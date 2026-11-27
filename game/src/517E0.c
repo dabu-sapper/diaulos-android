@@ -34,16 +34,23 @@ void func_80050BE0(void) {
     main_pool_pop_state(0x424B5550);
 }
 
-extern u8 D_801281C0;
+// PORT: the four save banks (N64: 0xC-byte entries at D_801281C0: flags, then the primary and backup copies, which
+// are host pointers here). A struct of host types, reached by index.
+typedef struct SaveBank {
+    s32 flags; // 1 loaded, 2 dirty
+    u8 *primary;
+    u8 *backup;
+} SaveBank;
+static SaveBank sSaveBanks[4];
 struct Func80050CACEntry {
     s32 unk0;
-    s32 unk4;
-    s32 unk8;
+    u8 *unk4; // PORT: was s32
+    u8 *unk8; // PORT: was s32
 };
-s32 func_80050CAC(s32 arg0, s32 arg1) {
+u8 *func_80050CAC(s32 arg0, s32 arg1) { // PORT: returns the bank's copy (was s32)
     struct Func80050CACEntry *temp_v0;
-    s32 var_v1 = 0;
-    temp_v0 = (struct Func80050CACEntry *)((u8 *)&D_801281C0 + (arg0 * 0xC));
+    u8 *var_v1 = NULL;
+    temp_v0 = (struct Func80050CACEntry *)((u8 *)&sSaveBanks[arg0]);
     if ((temp_v0->unk0 & 1) != 0) {
         if (arg1 == 0) {
             var_v1 = temp_v0->unk4;
@@ -101,37 +108,30 @@ s32 func_80050DE4(s32 arg0) {
 }
 
 extern s32 func_80050D20(s32, s32);
-extern u8 D_801281C4[];
-extern u8 D_801281C8[];
-s32 func_80050E88(s32 arg0, s32 arg1, s32 arg2) {
+u8 *func_80050E88(s32 arg0, s32 arg1, s32 arg2) { // PORT: returns the record (was s32)
     s32 temp_v0;
-    s32 var_v1;
+    u8 *var_v1;
     temp_v0 = func_80050D20(0x10, arg1);
     if (arg0 != 0) {
         goto block_2;
     }
-    var_v1 = *(s32 *)(D_801281C4 + (temp_v0 * 0xC)) + ((arg1 % 4) * 0xF00) + (arg2 * 0x180);
+    var_v1 = sSaveBanks[temp_v0].primary + ((arg1 % 4) * 0xF00) + (arg2 * 0x180);
     goto block_3;
 block_2:
-    var_v1 = *(s32 *)(D_801281C8 + (temp_v0 * 0xC)) + ((arg1 % 4) * 0xF00) + (arg2 * 0x180);
+    var_v1 = sSaveBanks[temp_v0].backup + ((arg1 % 4) * 0xF00) + (arg2 * 0x180);
 block_3:
     return var_v1;
 }
 
 extern s32 func_80050D20(s32, s32);
-extern u8 D_801281C4[];
-extern u8 D_801281C8[];
-s32 func_80050F60(arg0, arg1)
-s32 arg0;
-s32 arg1;
-{
+u8 *func_80050F60(s32 arg0, s32 arg1) { // PORT: returns the record (was s32)
     s32 temp_v0;
-    s32 var_a0;
-    s32 var_a2;
+    u8 *var_a0;
+    u8 *var_a2;
     s32 var_v1;
     temp_v0 = func_80050D20(0x11, arg1);
-    if (arg0 == 0) var_a2 = *(s32 *)(D_801281C4 + temp_v0 * 0xC);
-    else var_a2 = *(s32 *)(D_801281C8 + temp_v0 * 0xC);
+    if (arg0 == 0) var_a2 = sSaveBanks[temp_v0].primary;
+    else var_a2 = sSaveBanks[temp_v0].backup;
     if (arg1 > 0) {
         var_v1 = arg1 - 1;
     } else {
@@ -144,30 +144,26 @@ s32 arg1;
 }
 
 extern s32 func_80050D20(s32, s32);
-extern u8 D_801281C4[];
-extern u8 D_801281C8[];
 void *func_80051028(s32 arg0, s32 arg1) {
     s32 idx = func_80050D20(0x12, -1);
     void *result;
     if (arg0 == 0) {
-        result = (void *)(*(s32 *)(D_801281C4 + idx * 0xC) + (arg1 * 0x20C) + 0x200);
+        result = (void *)(sSaveBanks[idx].primary + (arg1 * 0x20C) + 0x200);
     } else {
-        result = (void *)(*(s32 *)(D_801281C8 + idx * 0xC) + (arg1 * 0x20C) + 0x200);
+        result = (void *)(sSaveBanks[idx].backup + (arg1 * 0x20C) + 0x200);
     }
     return result;
 }
 
 extern s32 func_80050D20(s32, s32);
-extern u8 D_801281C4[];
-extern u8 D_801281C8[];
 
 void *func_800510CC(s32 arg0) {
     s32 idx = func_80050D20(0x13, -1);
     void *result;
     if (arg0 == 0) {
-        result = (void *)(*(s32 *)(D_801281C4 + idx*0xC) + 0x618);
+        result = (void *)(sSaveBanks[idx].primary + 0x618);
     } else {
-        result = (void *)(*(s32 *)(D_801281C8 + idx*0xC) + 0x618);
+        result = (void *)(sSaveBanks[idx].backup + 0x618);
     }
     return result;
 }
@@ -177,20 +173,20 @@ void *func_80051138(s32 arg0) {
     s32 idx = func_80050D20(0x14, -1);
     void *result;
     if (arg0 == 0) {
-        result = (void *)(*(s32 *)(D_801281C4 + idx*0xC) + 0x1a0);
+        result = (void *)(sSaveBanks[idx].primary + 0x1a0);
     } else {
-        result = (void *)(*(s32 *)(D_801281C8 + idx*0xC) + 0x1a0);
+        result = (void *)(sSaveBanks[idx].backup + 0x1a0);
     }
     return result;
 }
 
-s32 func_800511A4(s32 arg0) {
+u8 *func_800511A4(s32 arg0) { // PORT: returns the record (was s32)
     s32 idx = func_80050D20(0x15, -1);
-    s32 result;
+    u8 *result;
     if (arg0 == 0) {
-        result = *(s32 *)(D_801281C4 + idx * 0xC);
+        result = sSaveBanks[idx].primary;
     } else {
-        result = *(s32 *)(D_801281C8 + idx * 0xC);
+        result = sSaveBanks[idx].backup;
     }
     return result;
 }
@@ -200,9 +196,9 @@ void *func_80051208(s32 arg0) {
     s32 idx = func_80050D20(0x16, -1);
     void *result;
     if (arg0 == 0) {
-        result = (void *)(*(s32 *)(D_801281C4 + idx*0xC) + 0x22d8);
+        result = (void *)(sSaveBanks[idx].primary + 0x22d8);
     } else {
-        result = (void *)(*(s32 *)(D_801281C8 + idx*0xC) + 0x22d8);
+        result = (void *)(sSaveBanks[idx].backup + 0x22d8);
     }
     return result;
 }
@@ -212,9 +208,9 @@ void *func_80051274(s32 arg0) {
     s32 idx = func_80050D20(0x17, -1);
     void *result;
     if (arg0 == 0) {
-        result = (void *)(*(s32 *)(D_801281C4 + idx*0xC) + 0x2c0e);
+        result = (void *)(sSaveBanks[idx].primary + 0x2c0e);
     } else {
-        result = (void *)(*(s32 *)(D_801281C8 + idx*0xC) + 0x2c0e);
+        result = (void *)(sSaveBanks[idx].backup + 0x2c0e);
     }
     return result;
 }
@@ -224,9 +220,9 @@ void *func_800512E0(s32 arg0) {
     s32 idx = func_80050D20(0x18, -1);
     void *result;
     if (arg0 == 0) {
-        result = (void *)(*(s32 *)(D_801281C4 + idx*0xC) + 0x66c);
+        result = (void *)(sSaveBanks[idx].primary + 0x66c);
     } else {
-        result = (void *)(*(s32 *)(D_801281C8 + idx*0xC) + 0x66c);
+        result = (void *)(sSaveBanks[idx].backup + 0x66c);
     }
     return result;
 }
@@ -236,9 +232,9 @@ void *func_8005134C(s32 arg0) {
     s32 idx = func_80050D20(0x19, -1);
     void *result;
     if (arg0 == 0) {
-        result = (void *)(*(s32 *)(D_801281C4 + idx*0xC) + 0x8bc);
+        result = (void *)(sSaveBanks[idx].primary + 0x8bc);
     } else {
-        result = (void *)(*(s32 *)(D_801281C8 + idx*0xC) + 0x8bc);
+        result = (void *)(sSaveBanks[idx].backup + 0x8bc);
     }
     return result;
 }
@@ -248,9 +244,9 @@ void *func_800513B8(s32 arg0) {
     s32 idx = func_80050D20(0x1a, -1);
     void *result;
     if (arg0 == 0) {
-        result = (void *)(*(s32 *)(D_801281C4 + idx*0xC) + 0x23cc);
+        result = (void *)(sSaveBanks[idx].primary + 0x23cc);
     } else {
-        result = (void *)(*(s32 *)(D_801281C8 + idx*0xC) + 0x23cc);
+        result = (void *)(sSaveBanks[idx].backup + 0x23cc);
     }
     return result;
 }
@@ -260,9 +256,9 @@ void *func_80051424(s32 arg0) {
     s32 idx = func_80050D20(0x1b, -1);
     void *result;
     if (arg0 == 0) {
-        result = (void *)(*(s32 *)(D_801281C4 + idx*0xC) + 0x285c);
+        result = (void *)(sSaveBanks[idx].primary + 0x285c);
     } else {
-        result = (void *)(*(s32 *)(D_801281C8 + idx*0xC) + 0x285c);
+        result = (void *)(sSaveBanks[idx].backup + 0x285c);
     }
     return result;
 }
@@ -272,9 +268,9 @@ void *func_80051490(s32 arg0) {
     s32 idx = func_80050D20(0x1c, -1);
     void *result;
     if (arg0 == 0) {
-        result = (void *)(*(s32 *)(D_801281C4 + idx*0xC) + 0x342c);
+        result = (void *)(sSaveBanks[idx].primary + 0x342c);
     } else {
-        result = (void *)(*(s32 *)(D_801281C8 + idx*0xC) + 0x342c);
+        result = (void *)(sSaveBanks[idx].backup + 0x342c);
     }
     return result;
 }
@@ -284,9 +280,9 @@ void *func_800514FC(s32 arg0) {
     s32 idx = func_80050D20(0x1d, -1);
     void *result;
     if (arg0 == 0) {
-        result = (void *)(*(s32 *)(D_801281C4 + idx*0xC) + 0x381c);
+        result = (void *)(sSaveBanks[idx].primary + 0x381c);
     } else {
-        result = (void *)(*(s32 *)(D_801281C8 + idx*0xC) + 0x381c);
+        result = (void *)(sSaveBanks[idx].backup + 0x381c);
     }
     return result;
 }
@@ -296,9 +292,9 @@ void *func_80051568(s32 arg0) {
     s32 idx = func_80050D20(0x1e, -1);
     void *result;
     if (arg0 == 0) {
-        result = (void *)(*(s32 *)(D_801281C4 + idx*0xC) + 0x3e64);
+        result = (void *)(sSaveBanks[idx].primary + 0x3e64);
     } else {
-        result = (void *)(*(s32 *)(D_801281C8 + idx*0xC) + 0x3e64);
+        result = (void *)(sSaveBanks[idx].backup + 0x3e64);
     }
     return result;
 }
@@ -332,7 +328,7 @@ void Save_WriteRecord(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 *temp_v0;
 
     _bcopy(arg0, arg1, arg2);
-    temp_v0 = (s32 *)((u8 *)&D_801281C0 + (arg3 * 0xC));
+    temp_v0 = (s32 *)((u8 *)&sSaveBanks[arg3]);
     *temp_v0 |= 2;
 }
 
@@ -343,7 +339,7 @@ void Save_CommitRecord(u8 *arg0, s32 arg1, s32 arg2) {
     if ((*arg0 & 2) != 0) {
         *arg0 &= 0xFFFD;
         func_80051610(arg0, arg1, 1);
-        temp_v0 = (s32 *)((u8 *)&D_801281C0 + (arg2 * 0xC));
+        temp_v0 = (s32 *)((u8 *)&sSaveBanks[arg2]);
         *temp_v0 |= 2;
     }
 }
@@ -353,19 +349,19 @@ void Save_InvalidateRecord(u8 *arg0, s32 arg1, s32 arg2) {
 
     if ((*arg0 & 2) != 0) {
         func_80051610(arg0, arg1, 0);
-        temp_v0 = (s32 *)((u8 *)&D_801281C0 + (arg2 * 0xC));
+        temp_v0 = (s32 *)((u8 *)&sSaveBanks[arg2]);
         *temp_v0 |= 2;
     }
 }
 
 typedef struct Func80051780Entry {
     s32 unk0;
-    s32 unk4;
-    s32 unk8;
+    u8 *unk4; // PORT: was s32
+    u8 *unk8; // PORT: was s32
 } Func80051780Entry;
-void Save_RestoreRecord(s32 arg0, s32 arg1, s32 arg2) {
-    Func80051780Entry *temp_v0 = (Func80051780Entry *)((u8 *)&D_801281C0 + arg2 * 0xC);
-    s32 v1 = arg0 - temp_v0->unk4;
+void Save_RestoreRecord(void *arg0, s32 arg1, s32 arg2) { // PORT: arg0 is the record (was s32)
+    Func80051780Entry *temp_v0 = (Func80051780Entry *)((u8 *)&sSaveBanks[arg2]);
+    s32 v1 = (u8 *)arg0 - temp_v0->unk4;
     _bcopy(temp_v0->unk8 + v1, arg0, arg1);
 }
 
@@ -374,7 +370,7 @@ void Save_ClearRecord(u8 *arg0, s32 arg1, s32 arg2) {
 
     _bzero(arg0, arg1);
     *arg0 |= 2;
-    temp_v0 = (s32 *)((u8 *)&D_801281C0 + (arg2 * 0xC));
+    temp_v0 = (s32 *)((u8 *)&sSaveBanks[arg2]);
     *temp_v0 |= 2;
 }
 
@@ -432,12 +428,12 @@ s32 func_80051A8C(u32 arg0, s32 arg1, s16 arg2) {
     u8 *entry = NULL;
 
     switch (arg0) {
-        case 16: entry = (u8 *)func_80050E88(0, D_800972C0, arg1); break;
-        case 17: entry = (u8 *)func_80050F60(0, arg1); break;
+        case 16: entry = func_80050E88(0, D_800972C0, arg1); break;
+        case 17: entry = func_80050F60(0, arg1); break;
         case 18: entry = (u8 *)func_80051028(0, arg1); break;
         case 19: entry = (u8 *)func_800510CC(0); break;
         case 20: entry = (u8 *)func_80051138(0); break;
-        case 21: entry = (u8 *)func_800511A4(0); break;
+        case 21: entry = func_800511A4(0); break;
         case 22: entry = (u8 *)func_80051208(0); break;
         case 23: entry = (u8 *)func_80051274(0); break;
         case 24: entry = (u8 *)func_800512E0(0); break;
@@ -458,12 +454,12 @@ s32 func_80051BF0(u32 arg0, void *arg1, s16 arg2) {
     s32 result;
 
     switch (arg0) {
-        case 16: entry = (u8 *)func_80050E88(0, D_800972C0, (s32)arg1); break;
-        case 17: entry = (u8 *)func_80050F60(0, arg1); break;
+        case 16: entry = func_80050E88(0, D_800972C0, (s32)arg1); break;
+        case 17: entry = func_80050F60(0, arg1); break;
         case 18: entry = (u8 *)func_80051028(0, (s32)arg1); break;
         case 19: entry = (u8 *)func_800510CC(0); break;
         case 20: entry = (u8 *)func_80051138(0); break;
-        case 21: entry = (u8 *)func_800511A4(0); break;
+        case 21: entry = func_800511A4(0); break;
         case 22: entry = (u8 *)func_80051208(0); break;
         case 23: entry = (u8 *)func_80051274(0); break;
         case 24: entry = (u8 *)func_800512E0(0); break;
@@ -489,10 +485,10 @@ void func_80051D5C(void) {
 void func_80051D64(s32 arg0, s32 arg1) {
     switch (arg0) {
         case 16:
-            Save_CommitRecord((u8 *)func_80050E88(0, D_800972C0, arg1), func_80050DE4(arg0), func_80050D20(arg0, D_800972C0));
+            Save_CommitRecord(func_80050E88(0, D_800972C0, arg1), func_80050DE4(arg0), func_80050D20(arg0, D_800972C0));
             break;
         case 17:
-            Save_CommitRecord((u8 *)func_80050F60(0, arg1), func_80050DE4(arg0), func_80050D20(arg0, arg1));
+            Save_CommitRecord(func_80050F60(0, arg1), func_80050DE4(arg0), func_80050D20(arg0, arg1));
             break;
         case 18:
             Save_CommitRecord(func_80051028(0, arg1), func_80050DE4(arg0), func_80050D20(arg0, -1));
@@ -504,7 +500,7 @@ void func_80051D64(s32 arg0, s32 arg1) {
             Save_CommitRecord(func_80051138(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 21:
-            Save_CommitRecord((u8 *)func_800511A4(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_CommitRecord(func_800511A4(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 22:
             Save_CommitRecord(func_80051208(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
@@ -539,10 +535,10 @@ void func_80051D64(s32 arg0, s32 arg1) {
 void func_80052150(s32 arg0, s32 arg1) {
     switch (arg0) {
         case 16:
-            Save_InvalidateRecord((u8 *)func_80050E88(0, D_800972C0, arg1), func_80050DE4(arg0), func_80050D20(arg0, D_800972C0));
+            Save_InvalidateRecord(func_80050E88(0, D_800972C0, arg1), func_80050DE4(arg0), func_80050D20(arg0, D_800972C0));
             break;
         case 17:
-            Save_InvalidateRecord((u8 *)func_80050F60(0, arg1), func_80050DE4(arg0), func_80050D20(arg0, arg1));
+            Save_InvalidateRecord(func_80050F60(0, arg1), func_80050DE4(arg0), func_80050D20(arg0, arg1));
             break;
         case 18:
             Save_InvalidateRecord(func_80051028(0, arg1), func_80050DE4(arg0), func_80050D20(arg0, -1));
@@ -554,7 +550,7 @@ void func_80052150(s32 arg0, s32 arg1) {
             Save_InvalidateRecord(func_80051138(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 21:
-            Save_InvalidateRecord((u8 *)func_800511A4(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_InvalidateRecord(func_800511A4(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 22:
             Save_InvalidateRecord(func_80051208(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
@@ -595,43 +591,43 @@ void func_8005253C(s32 arg0, s32 arg1) {
             Save_RestoreRecord(func_80050F60(0, arg1), func_80050DE4(arg0), func_80050D20(arg0, arg1));
             break;
         case 18:
-            Save_RestoreRecord((s32)func_80051028(0, arg1), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord(func_80051028(0, arg1), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 19:
-            Save_RestoreRecord((s32)func_800510CC(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord(func_800510CC(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 20:
-            Save_RestoreRecord((s32)func_80051138(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord(func_80051138(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 21:
             Save_RestoreRecord(func_800511A4(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 22:
-            Save_RestoreRecord((s32)func_80051208(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord(func_80051208(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 23:
-            Save_RestoreRecord((s32)func_80051274(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord(func_80051274(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 24:
-            Save_RestoreRecord((s32)func_800512E0(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord(func_800512E0(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 25:
-            Save_RestoreRecord((s32)func_8005134C(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord(func_8005134C(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 26:
-            Save_RestoreRecord((s32)func_800513B8(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord(func_800513B8(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 27:
-            Save_RestoreRecord((s32)func_80051424(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord(func_80051424(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 28:
-            Save_RestoreRecord((s32)func_80051490(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord(func_80051490(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 29:
-            Save_RestoreRecord((s32)func_800514FC(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord(func_800514FC(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 30:
-            Save_RestoreRecord((s32)func_80051568(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord(func_80051568(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
     }
 }
@@ -641,11 +637,11 @@ extern s32 D_800972C0;
 extern u8 D_801281F0[];
 extern void func_80054AF4(s32 arg0);
 extern void func_80060D70(u8 *arg0, u8 *arg1);
-extern s32 func_80050E88(s32 arg0, s32 arg1, s32 arg2);
+// PORT: func_80050E88 is defined above with host types
 extern void *func_80051028(s32 arg0, s32 arg1);
 extern void *func_800510CC(s32 arg0);
 extern void *func_80051138(s32 arg0);
-extern s32 func_800511A4(s32 arg0);
+// PORT: func_800511A4 is defined above with host types
 extern void *func_80051208(s32 arg0);
 extern void *func_80051274(s32 arg0);
 extern void *func_800512E0(s32 arg0);
@@ -686,12 +682,12 @@ void func_80052928(s32 arg0, s32 arg1) {
 
     switch (arg0) {
     case 16:
-        p16 = (u8 *)func_80050E88(0, D_800972C0, arg1);
+        p16 = func_80050E88(0, D_800972C0, arg1);
         Save_ClearRecord(p16, func_80050DE4(arg0), func_80050D20(arg0, D_800972C0));
         p16[4] = 0x50;
         return;
     case 17:
-        p17 = (u8 *)func_80050F60(0, arg1);
+        p17 = func_80050F60(0, arg1);
         Save_ClearRecord(p17, func_80050DE4(arg0), func_80050D20(arg0, arg1));
         p17[4] = 0x50;
         func_80060D70(p17 + 0x10, (arg1 << 5) + D_801281F0);
@@ -723,7 +719,7 @@ void func_80052928(s32 arg0, s32 arg1) {
         p20[0] |= 1;
         return;
     case 21:
-        p21 = (u8 *)func_800511A4(0);
+        p21 = func_800511A4(0);
         Save_ClearRecord(p21, func_80050DE4(arg0), func_80050D20(arg0, -1));
         *(u16 *)(p21 + 2) = 0xFFFF;
         p21[0] |= 1;
@@ -816,11 +812,10 @@ void func_80052928(s32 arg0, s32 arg1) {
 
 extern void func_80051D64(s32,s32);
 extern s32 D_800972C0;
-extern u8 D_801281C0;
 void func_80052ECC(s32 arg0) {
     s32 i;
     s32 saved;
-    if ((*(s32 *)((u8 *)&D_801281C0 + arg0 * 0xC) & 1) != 0) {
+    if ((*(s32 *)((u8 *)&sSaveBanks[arg0]) & 1) != 0) {
         saved = D_800972C0;
         switch (arg0) {
         case 0:
@@ -875,9 +870,8 @@ extern void func_800555B4(s32);
 extern void func_8005565C(s32);
 extern void func_8005577C(s32 arg0);
 extern void func_800557E4(s32 arg0);
-extern u8 D_801281C0;
 void func_8005314C(void) {
-    u8 *record = (u8 *)&D_801281C0;
+    u8 *record = (u8 *)&sSaveBanks[0]; // PORT: walks the banks
     s32 i = 0;
     do {
         if ((*(s32 *)record & 1) != 0) {
@@ -889,7 +883,7 @@ void func_8005314C(void) {
             }
         }
         i += 1;
-        record += 0xC;
+        record += sizeof(SaveBank); // PORT: was 0xC
     } while (i != 4);
     { extern s32 D_800972C0; D_800972C0 = 0; }
 }
@@ -939,7 +933,7 @@ s32 func_800532F0(s32 arg0) {
 s32 Deck_IsSaveEntryPresent(void *arg0, void *arg1) { return func_80051A8C(arg0, arg1, 1); }
 
 extern s32 Deck_IsSaveEntryPresent(void *arg0, void *arg1);
-extern s32 func_80050E88(s32 arg0, s32 arg1, s32 arg2);
+// PORT: func_80050E88 is defined above with host types
 extern void * func_80051028(s32 arg0, s32 arg1);
 extern s32 D_800972C0;
 s32 func_800533A4(s32 arg0, s32 arg1) {
@@ -964,7 +958,7 @@ s32 func_800533A4(s32 arg0, s32 arg1) {
 
 extern s8 *func_80060C08(s8 *, u8 *);
 extern s32 Deck_IsSaveEntryPresent(void *arg0, void *arg1);
-extern s32 func_80050E88(s32 arg0, s32 arg1, s32 arg2);
+// PORT: func_80050E88 is defined above with host types
 extern void * func_80051028(s32 arg0, s32 arg1);
 extern s32 D_800972C0;
 s32 func_80053440(s32 arg0, s32 arg1, u8 *arg2) {
@@ -974,8 +968,8 @@ s32 func_80053440(s32 arg0, s32 arg1, u8 *arg2) {
     if (Deck_IsSaveEntryPresent((void *)arg0, (void *)arg1)) {
         next = 0;
         switch (arg0) {
-        case 0x10: next = (u8 *)func_80050E88(0, D_800972C0, arg1) + 4; break;
-        case 0x11: next = (u8 *)func_80050F60(0, arg1) + 4; break;
+        case 0x10: next = func_80050E88(0, D_800972C0, arg1) + 4; break;
+        case 0x11: next = func_80050F60(0, arg1) + 4; break;
         case 0x12: next = (u8 *)func_80051028(0, arg1) + 4; break;
         }
         if (next != 0) result = (s32)func_80060C08((s8 *)arg2, next);
@@ -1007,12 +1001,12 @@ void func_80053584(void *arg0, s32 arg1) {
     if (arg1 == 0) {
         return;
     }
-    v0 = (u8 *)func_80050F60(0, arg0, arg1);
+    v0 = func_80050F60(0, (s32)(intptr_t)arg0); // PORT: the decomp passed a third (unused) argument
     func_80060D70(v0 + 0x10, arg1);
     func_80051BF0(0x11, arg0, 2);
 }
 
-extern s32 func_80050E88(s32 arg0, s32 arg1, s32 arg2);
+// PORT: func_80050E88 is defined above with host types
 extern void * func_80051028(s32 arg0, s32 arg1);
 extern s32 func_80051BF0(u32, void *, s16);
 extern void func_80060D70(u8 *, u8 *);
@@ -1021,13 +1015,13 @@ s32 func_800535D4(s32 arg0, s32 arg1, void *arg2, u8 *arg3, u16 arg4) {
     u8 *p;
     switch (arg0) {
     case 16:
-        p = (u8 *)func_80050E88(0, D_800972C0, arg1);
+        p = func_80050E88(0, D_800972C0, arg1);
         if (arg4 >= 0) *(u16 *)(p + 2) = arg4;
         if (arg3 != 0) func_80060D70(p + 4, arg3);
         func_80051BF0(arg0, (void *)arg1, 3);
         break;
     case 17:
-        p = (u8 *)func_80050F60(0, arg1);
+        p = func_80050F60(0, arg1);
         if (arg4 >= 0) *(u16 *)(p + 2) = arg4;
         if (arg3 != 0) func_80060D70(p + 4, arg3);
         func_80051BF0(arg0, (void *)arg1, 3);
@@ -1216,7 +1210,7 @@ void func_80053AC8(u16 *a0,u16 *a1){a0[0]=a1[0];a0[1]=a1[1];a0[2]=a1[2];func_800
 
 void func_80053B04(u16 *a0,u16 *a1){a0[0]=a1[0];a0[1]=a1[1];func_80060C08((s8 *)(a0+2),(u8 *)(a1+2));}
 
-s32 func_80050E88(s32 arg0, s32 arg1, s32 arg2);
+// PORT: func_80050E88 is defined above with host types
 void *func_80051028(s32 arg0, s32 arg1);
 void *func_800510CC(s32 arg0);
 void *func_80051208(s32 arg0);
@@ -1375,10 +1369,10 @@ s32 func_80053F04(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
     if ((arg2 < count) || ((arg2 == count) && (arg2 < capacity))) {
         switch (arg0) {
         case 0x10:
-            func_80051864((s32)arg3, (s32)((u8 *)func_80050E88(0, D_800972C0, arg1) + arg2 * 0x3C + 0x10));
+            func_80051864((s32)arg3, (s32)(func_80050E88(0, D_800972C0, arg1) + arg2 * 0x3C + 0x10));
             break;
         case 0x11:
-            func_80051864((s32)arg3, (s32)((u8 *)func_80050F60(0, arg1) + arg2 * 0x3C + 0x20));
+            func_80051864((s32)arg3, (s32)(func_80050F60(0, arg1) + arg2 * 0x3C + 0x20));
             break;
         case 0x12:
             entry = (u8 *)func_80051028(0, arg1);
@@ -1472,7 +1466,7 @@ void func_800542E4(s32 arg0, u8 arg1) {
 
 u8 func_8005431C(void) {
     u8 result = 0;
-    if ((*(s32 *)((u8 *)&D_801281C0 + (func_80050D20(0x13, -1) * 0xC)) & 1) != 0) {
+    if ((*(s32 *)((u8 *)&sSaveBanks[func_80050D20(0x13, -1)]) & 1) != 0) {
         result = *((u8 *)func_800510CC(0) + 1);
     }
     return result;
@@ -1483,7 +1477,7 @@ extern s32 func_80051BF0(u32, void *, s16);
 
 s32 func_8005437C(u8 arg0) {
     s32 result = 0;
-    if ((*(s32 *)((u8 *)&D_801281C0 + (func_80050D20(0x13, -1) * 0xC)) & 1) != 0) {
+    if ((*(s32 *)((u8 *)&sSaveBanks[func_80050D20(0x13, -1)]) & 1) != 0) {
         if (arg0 != *((u8 *)func_800510CC(0) + 1)) {
             *((u8 *)func_800510CC(0) + 1) = arg0;
             func_80051BF0(0x13, 0, 2);
@@ -1495,7 +1489,7 @@ s32 func_8005437C(u8 arg0) {
 
 u8 func_80054410(s32 arg0) {
     u8 result = 0;
-    if ((*(s32 *)((u8 *)&D_801281C0 + (func_80050D20(0x13, -1) * 0xC)) & 1) != 0 && arg0 < 0x10) {
+    if ((*(s32 *)((u8 *)&sSaveBanks[func_80050D20(0x13, -1)]) & 1) != 0 && arg0 < 0x10) {
         result = *((u8 *)func_800510CC(0) + arg0 + 0x2F);
     }
     return result;
@@ -1507,7 +1501,7 @@ extern s32 func_80051BF0(u32, void *, s16);
 s32 func_80054488(s32 arg0, u8 arg1) {
     s32 result = 0;
     u8 *record;
-    record = (u8 *)&D_801281C0 + (func_80050D20(0x13, -1) * 0xC);
+    record = (u8 *)&sSaveBanks[func_80050D20(0x13, -1)];
     if (arg0 < 0x10 && (*(s32 *)record & 1) != 0 &&
         arg1 != *(u8 *)((u8 *)func_800510CC(0) + arg0 + 0x2F)) {
         *(u8 *)((u8 *)func_800510CC(0) + arg0 + 0x2F) = arg1;
@@ -1519,7 +1513,7 @@ s32 func_80054488(s32 arg0, u8 arg1) {
 
 u8 func_8005453C(s32 arg0) {
     u8 result = 0;
-    if ((*(s32 *)((u8 *)&D_801281C0 + (func_80050D20(0x13, -1) * 0xC)) & 1) != 0 && arg0 < 9) {
+    if ((*(s32 *)((u8 *)&sSaveBanks[func_80050D20(0x13, -1)]) & 1) != 0 && arg0 < 9) {
         result = *((u8 *)func_800510CC(0) + arg0 + 0x3F);
     }
     return result;
@@ -1531,7 +1525,7 @@ extern s32 func_80051BF0(u32, void *, s16);
 s32 func_800545B4(s32 arg0, u8 arg1) {
     s32 result = 0;
     u8 *record;
-    record = (u8 *)&D_801281C0 + (func_80050D20(0x13, -1) * 0xC);
+    record = (u8 *)&sSaveBanks[func_80050D20(0x13, -1)];
     if (arg0 < 9 && (*(s32 *)record & 1) != 0 &&
         arg1 != *(u8 *)((u8 *)func_800510CC(0) + arg0 + 0x3F)) {
         *(u8 *)((u8 *)func_800510CC(0) + arg0 + 0x3F) = arg1;
@@ -1543,7 +1537,7 @@ s32 func_800545B4(s32 arg0, u8 arg1) {
 
 u8 func_80054668(s32 arg0) {
     u8 result = 0;
-    if ((*(s32 *)((u8 *)&D_801281C0 + (func_80050D20(0x13, -1) * 0xC)) & 1) != 0 && arg0 < 3) {
+    if ((*(s32 *)((u8 *)&sSaveBanks[func_80050D20(0x13, -1)]) & 1) != 0 && arg0 < 3) {
         result = *((u8 *)func_800510CC(0) + arg0 + 0x48);
     }
     return result;
@@ -1555,7 +1549,7 @@ extern s32 func_80051BF0(u32, void *, s16);
 s32 func_800546E0(s32 arg0, u8 arg1) {
     s32 result = 0;
     u8 *record;
-    record = (u8 *)&D_801281C0 + (func_80050D20(0x13, -1) * 0xC);
+    record = (u8 *)&sSaveBanks[func_80050D20(0x13, -1)];
     if (arg0 < 3 && (*(s32 *)record & 1) != 0 &&
         arg1 != *(u8 *)((u8 *)func_800510CC(0) + arg0 + 0x48)) {
         *(u8 *)((u8 *)func_800510CC(0) + arg0 + 0x48) = arg1;
@@ -1567,7 +1561,7 @@ s32 func_800546E0(s32 arg0, u8 arg1) {
 
 u8 func_80054794(void) {
     u8 result = 0;
-    if ((*(s32 *)((u8 *)&D_801281C0 + (func_80050D20(0x13, -1) * 0xC)) & 1) != 0) {
+    if ((*(s32 *)((u8 *)&sSaveBanks[func_80050D20(0x13, -1)]) & 1) != 0) {
         result = *((u8 *)func_800510CC(0) + 0x4B);
     }
     return result;
@@ -1577,7 +1571,7 @@ extern void * func_800510CC(s32 arg0);
 extern s32 func_80051BF0(u32, void *, s16);
 
 u8 func_800547F4(u8 arg0) {
-    if ((*(s32 *)((u8 *)&D_801281C0 + (func_80050D20(0x13, -1) * 0xC)) & 1) != 0 &&
+    if ((*(s32 *)((u8 *)&sSaveBanks[func_80050D20(0x13, -1)]) & 1) != 0 &&
         arg0 != *((u8 *)func_800510CC(0) + 0x4B)) {
         *((u8 *)func_800510CC(0) + 0x4B) = arg0;
         func_80051BF0(0x13, 0, 2);
@@ -1688,16 +1682,15 @@ void func_80054AF4(s32 arg0) {
 
 typedef struct { u8 bytes[0x20]; } Header54B7C;
 extern s32 func_80050D20(s32 arg0, s32 arg1);
-extern s32 func_800511A4(s32 arg0);
+// PORT: func_800511A4 is defined above with host types
 extern void func_80051864(s32 a0,s32 a1);
-extern u8 D_801281C0;
 void func_80054B7C(u8 *arg0, u8 *arg1, s32 arg2) {
     u8 *temp_v0;
     u8 *var_s0;
     u8 *var_s2;
     s32 var_s1;
-    if ((*(s32 *)((u8 *)&D_801281C0 + func_80050D20(0x15, -1) * 0xC) & 1) != 0) {
-        temp_v0 = (u8 *)func_800511A4(0);
+    if ((*(s32 *)((u8 *)&sSaveBanks[func_80050D20(0x15, -1)]) & 1) != 0) {
+        temp_v0 = func_800511A4(0);
         temp_v0[0] |= 2;
         *(Header54B7C *)(temp_v0 + 2) = *(Header54B7C *)arg0;
         *(u16 *)(temp_v0 + 0x22) = arg2;
@@ -1709,17 +1702,16 @@ void func_80054B7C(u8 *arg0, u8 *arg1, s32 arg2) {
 
 /* mkdraft:func_80054CC4 begin */
 extern s32 func_80050D20(s32 arg0, s32 arg1);
-extern s32 func_800511A4(s32 arg0);
+// PORT: func_800511A4 is defined above with host types
 extern void func_80051830(void *arg0, void *arg1);
-extern u8 D_801281C0;
 
 
 s32 func_80054CC4(u8 *arg0, u8 *arg1) {
     u8 *temp_v0;
     s32 var_s1;
     s16 result = 0;
-    if ((*(s32 *)((u8 *)&D_801281C0 + func_80050D20(0x15, -1) * 0xC) & 1) != 0) {
-        temp_v0 = (u8 *)func_800511A4(0);
+    if ((*(s32 *)((u8 *)&sSaveBanks[func_80050D20(0x15, -1)]) & 1) != 0) {
+        temp_v0 = func_800511A4(0);
         *(Header54B7C *)arg0 = *(Header54B7C *)(temp_v0 + 2);
         result = *(s16 *)(temp_v0 + 0x22);
         if (arg1 != NULL) {
@@ -1741,9 +1733,8 @@ s32 func_80054E10(u16 *arg0)
 }
 
 /* mkdraft:func_80054E48 begin */
-extern s32 func_80003E84(s32, s32, s32, s32);
+// PORT: func_80003E84 is declared in port_types.h
 extern s32 func_80003F54(s32);
-extern u8 D_801281C0;
 extern s32 D_800972B0[];
 
 
@@ -1753,7 +1744,7 @@ s32 func_80054E48(s32 arg0) {
     s32 temp;
     s32 count;
     s32 offset;
-    entry = (struct Func80050CACEntry *)((u8 *)&D_801281C0 + arg0 * 0xC);
+    entry = (struct Func80050CACEntry *)((u8 *)&sSaveBanks[arg0]);
     temp = (u32)D_800972B0[arg0] >> 7;
     result = 0;
     if ((entry->unk0 & 1) && (entry->unk0 & 2)) {
@@ -1808,34 +1799,34 @@ s32 func_80055028(void) {
     return result;
 }
 
-void Save_ResetBank(s32 arg0, u32 arg1) {
-    void *temp_v0;
+void Save_ResetBank(u8 *arg0, intptr_t arg) { // PORT: a pool function; the bank as a struct
+    u32 arg1 = (u32)arg;
 
     if ((arg1 >= 0x424E4B30U) && (arg1 < 0x424E4B34U)) {
-        temp_v0 = ((arg1 - 0x424E4B30) * 0xC) + &D_801281C0;
-        (*(s32 *)((u8 *)(temp_v0) + (4))) = 0;
-        (*(s32 *)((u8 *)(temp_v0) + (0))) = (s32) ((*(s32 *)((u8 *)(temp_v0) + (0))) & ~3);
-        (*(s32 *)((u8 *)(temp_v0) + (8))) = 0;
+        SaveBank *bank = &sSaveBanks[arg1 - 0x424E4B30];
+
+        bank->primary = NULL;
+        bank->flags &= ~3;
+        bank->backup = NULL;
     }
 }
 
 // PORT: main_pool_alloc_with_func is declared in main_pool.h
-extern s32 func_80003E84(s32, s32, s32, s32);
+// PORT: func_80003E84 is declared in port_types.h
 extern s32 D_800972B0[];
-extern u8 D_801281C0;
 s32 func_800550E8(s32 arg0) {
     s32 result = 0;
     s32 size;
     void *data;
     size = D_800972B0[arg0];
-    if (((struct Func80050CACEntry *)((u8 *)&D_801281C0 + arg0 * 0xC))->unk4 == 0) {
-        data = (void *)main_pool_alloc_with_func(size * 2, 0, arg0 + 0x424E4B30, (s32)Save_ResetBank);
+    if (((struct Func80050CACEntry *)((u8 *)&sSaveBanks[arg0]))->unk4 == 0) {
+        data = main_pool_alloc_with_func(size * 2, 0, arg0 + 0x424E4B30, (void *)Save_ResetBank);
         if (data != 0) {
             _bzero(data, size * 2);
-            ((struct Func80050CACEntry *)((u8 *)&D_801281C0 + arg0 * 0xC))->unk4 = (s32)data;
-            ((struct Func80050CACEntry *)((u8 *)&D_801281C0 + arg0 * 0xC))->unk8 = (s32)data + size;
-            func_80003E84((s32)data, arg0 << 7, (u32)size >> 7, 0);
-            func_80003E84(((struct Func80050CACEntry *)((u8 *)&D_801281C0 + arg0 * 0xC))->unk8, (arg0 << 7) + 0x200, (u32)size >> 7, 0);
+            sSaveBanks[arg0].primary = data; // PORT: host pointers (were s32)
+            sSaveBanks[arg0].backup = (u8 *)data + size;
+            func_80003E84(data, arg0 << 7, (u32)size >> 7, 0);
+            func_80003E84(((struct Func80050CACEntry *)((u8 *)&sSaveBanks[arg0]))->unk8, (arg0 << 7) + 0x200, (u32)size >> 7, 0);
             result = 1;
         }
     }
@@ -1878,14 +1869,14 @@ void func_80055260(s32 arg0, s32 arg1) {
         case 16:
             size = 384;
             slot = D_800972C0;
-            primary = (u8 *)func_80050E88(0, D_800972C0, arg1);
-            backup = (u8 *)func_80050E88(1, D_800972C0, arg1);
+            primary = func_80050E88(0, D_800972C0, arg1);
+            backup = func_80050E88(1, D_800972C0, arg1);
             break;
         case 17:
             slot = arg1;
             size = 1240;
-            primary = (u8 *)func_80050F60(0, arg1);
-            backup = (u8 *)func_80050F60(1, arg1);
+            primary = func_80050F60(0, arg1);
+            backup = func_80050F60(1, arg1);
             break;
         case 18:
             size = 524;
@@ -2088,12 +2079,11 @@ extern void func_800555B4(s32);
 extern void func_8005565C(s32);
 extern void func_8005577C(s32 arg0);
 extern void func_800557E4(s32 arg0);
-extern u8 D_801281C0;
 s32 func_80055948(s32 arg0) {
     s32 var_v1 = 0;
     s32 *temp_v0;
     if (arg0 >= 0 && arg0 < 4) {
-        temp_v0 = (s32 *)((u8 *)&D_801281C0 + arg0 * 0xC);
+        temp_v0 = (s32 *)((u8 *)&sSaveBanks[arg0]);
         if ((*temp_v0 & 1) == 0) {
             var_v1 = 0;
             if (func_800550E8(arg0) != 0) {
@@ -2127,7 +2117,7 @@ void func_80055A34(void) {
 
 s32 func_80055A74(s32 arg0) { extern s32 D_800972C0; s32 old = D_800972C0; if (arg0 >= 0 && arg0 < 6) D_800972C0 = arg0; return old; }
 
-extern s32 func_80050E88(s32 arg0, s32 arg1, s32 arg2);
+// PORT: func_80050E88 is defined above with host types
 extern s32 D_800972C0;
 s32 func_80055A9C(void *arg0, s32 arg1) {
     typedef struct { s32 words[96]; } Copy80055A9C;
@@ -2139,7 +2129,7 @@ s32 func_80055A9C(void *arg0, s32 arg1) {
     return result;
 }
 
-extern s32 func_80050E88(s32 arg0, s32 arg1, s32 arg2);
+// PORT: func_80050E88 is defined above with host types
 extern s32 func_80051BF0(u32, void *, s16);
 extern s32 D_800972C0;
 s32 func_80055B14(void *arg0, s32 arg1) {
@@ -2192,7 +2182,7 @@ u8 func_80055CCC(s32 arg0) {
     u8 padding[8];
 
     result = 0;
-    if ((*(s32 *)((u8 *)&D_801281C0 + (func_80050D20(0x1E, -1) * 0xC)) & 1) &&
+    if ((*(s32 *)((u8 *)&sSaveBanks[func_80050D20(0x1E, -1)]) & 1) &&
         (arg0 >= 0) && (arg0 < 0x22)) {
         func_80053B38(0x1E, 0, arg0, &result);
     }
@@ -2201,7 +2191,6 @@ u8 func_80055CCC(s32 arg0) {
 
 extern s32 func_80050D20(s32 arg0, s32 arg1);
 s32 func_80053B38(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
-extern u8 D_801281C0;
 u8 func_80055D44(s32 arg0)
 {
     u8 result;
@@ -2210,7 +2199,7 @@ u8 func_80055D44(s32 arg0)
     result = 0;
     check = arg0 + 0x22;
     idx = func_80050D20(0x1E, -1);
-    if ((*(s32 *)((u8 *)&D_801281C0 + idx * 0xC) & 1) && (arg0 + 0x22) >= 0x22 && (arg0 + 0x22) < 0x46) {
+    if ((*(s32 *)((u8 *)&sSaveBanks[idx]) & 1) && (arg0 + 0x22) >= 0x22 && (arg0 + 0x22) < 0x46) {
         func_80053B38(0x1E, 0, check, &result);
     }
     return result;
@@ -2227,7 +2216,7 @@ typedef struct {
 
 void func_80055DC4(s32 arg0, u8 arg1) {
     Temp80055DC4 temp;
-    if ((*(s32 *)((u8 *)&D_801281C0 + (func_80050D20(0x1E, -1) * 0xC)) & 1) != 0 &&
+    if ((*(s32 *)((u8 *)&sSaveBanks[func_80050D20(0x1E, -1)]) & 1) != 0 &&
         arg0 >= 0 && arg0 < 0x22) {
         func_80053B38(0x1E, 0, arg0, &temp.value);
         if (temp.value != arg1) {
@@ -2239,7 +2228,6 @@ void func_80055DC4(s32 arg0, u8 arg1) {
 extern s32 func_80050D20(s32 arg0, s32 arg1);
 s32 func_80053B38(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
 extern s32 func_80053F04(s32, s32, s32, u8 *);
-extern u8 D_801281C0;
 void func_80055E54(s32 arg0, u8 arg1)
 {
     s32 check;
@@ -2247,7 +2235,7 @@ void func_80055E54(s32 arg0, u8 arg1)
     u8 value;
     check = arg0 + 0x22;
     idx = func_80050D20(0x1E, -1);
-    if (((*(s32 *)((u8 *)&D_801281C0 + idx * 0xC) & 1) != 0) && ((arg0 + 0x22) >= 0x22) && ((arg0 + 0x22) < 0x46)) {
+    if (((*(s32 *)((u8 *)&sSaveBanks[idx]) & 1) != 0) && ((arg0 + 0x22) >= 0x22) && ((arg0 + 0x22) < 0x46)) {
         func_80053B38(0x1E, 0, check, &value);
         if (value != arg1) {
             func_80053F04(0x1E, 0, check, &arg1);
@@ -2321,7 +2309,6 @@ s32 func_80056184(void *arg0) {
 extern s32 func_80050D20(s32 arg0, s32 arg1);
 extern void func_80055EF0(void *arg0, s32 arg1);
 extern s32 func_80056184(void *arg0);
-extern u8 D_801281C0;
 s32 func_800561E4(void) {
     s32 result = 0;
     s32 index;
@@ -2330,7 +2317,7 @@ s32 func_800561E4(void) {
     u8 record[0x14];
     slot = func_80050D20(0x14, -1);
     index = 0;
-    if ((*(s32 *)((u8 *)&D_801281C0 + slot * 0xC) & 1) != 0) {
+    if ((*(s32 *)((u8 *)&sSaveBanks[slot]) & 1) != 0) {
         do {
             func_80055EF0(record, index);
             score = 0;
@@ -2348,7 +2335,6 @@ s32 func_800561E4(void) {
 
 extern s32 func_80050D20(s32 arg0, s32 arg1);
 extern void func_80055EF0(void *arg0, s32 arg1);
-extern u8 D_801281C0;
 s32 func_800562B8(s32 arg0)
 {
     s32 padding;
@@ -2358,7 +2344,7 @@ s32 func_800562B8(s32 arg0)
 
     idx = func_80050D20(0x14, -1);
     result = 0;
-    if ((*(s32 *)((u8 *)&D_801281C0 + idx * 0xC) & 1) != 0) {
+    if ((*(s32 *)((u8 *)&sSaveBanks[idx]) & 1) != 0) {
         func_80055EF0(data, arg0 ? 1 : 0);
         if (data[0xA] != 0) {
             result = 1;

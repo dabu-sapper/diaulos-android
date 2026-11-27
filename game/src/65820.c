@@ -65,6 +65,7 @@ s16 func_80064CDC(void) {
 
 #ifdef VERSION_US
 typedef s32 (*S1_FragmentEntry)(s32, s32);
+void Port_FragmentFree(uintptr_t romStart);
 extern u8 fragment24_ROM_START[];
 extern u8 fragment23_ROM_START[];
 s32 Fragment_LoadAndCall(s32 arg0, u8* romStart, u8* romEnd, u32 arg3, u32 arg4) {
@@ -75,7 +76,11 @@ s32 Fragment_LoadAndCall(s32 arg0, u8* romStart, u8* romEnd, u32 arg3, u32 arg4)
 
     result = func(arg3, arg4);
 
+#ifdef PORT_STATIC_FRAGMENTS
+    Port_FragmentFree((uintptr_t)romStart); // PORT: func is the statically linked entry, not the loaded image
+#else
     main_pool_try_free(func);
+#endif
 
     return result;
 }

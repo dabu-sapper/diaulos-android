@@ -29,6 +29,33 @@ static const struct PortFragmentEntry* Port_FindFragment(uintptr_t romStart) {
     return NULL;
 }
 
+// PORT: the loaded image of each fragment by ROM start: Fragment_Load returns the static C entry, so the callers that
+// free the image they got back (Fragment_LoadAndCall) free it through here
+static void* sPortFragmentBlock[0x100];
+static uintptr_t sPortFragmentRom[0x100];
+
+void Port_FragmentRemember(uintptr_t romStart, void* block) {
+    int i;
+    for (i = 0; i < 0x100; i++) {
+        if (sPortFragmentBlock[i] == NULL || sPortFragmentRom[i] == romStart) {
+            sPortFragmentBlock[i] = block;
+            sPortFragmentRom[i] = romStart;
+            return;
+        }
+    }
+}
+
+void Port_FragmentFree(uintptr_t romStart) {
+    int i;
+    for (i = 0; i < 0x100; i++) {
+        if (sPortFragmentBlock[i] != NULL && sPortFragmentRom[i] == romStart) {
+            main_pool_try_free(sPortFragmentBlock[i]);
+            sPortFragmentBlock[i] = NULL;
+            return;
+        }
+    }
+}
+
 void* Port_FragmentEntry(uintptr_t romStart) {
     const struct PortFragmentEntry* e = Port_FindFragment(romStart);
 

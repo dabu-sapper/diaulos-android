@@ -403,7 +403,7 @@ void func_8FC00FF8(void *dst, volatile u8 index) {
 
     if (index != 0) {
         func_80003F74((u8 *)((u32)scratch & ~7U), (end = D_15833A0 + index * 0x44) - 0x44, end, 0);
-        _bcopy((s32 *)((u32)scratch & ~7U), (s32)dst, 0x44);
+        _bcopy((s32 *)((u32)scratch & ~7U), dst, 0x44);
     }
 }
 #endif
@@ -449,9 +449,9 @@ void func_8FC01068(void) {
     s32 temp_v0;
 
     if (D_8FC02831 == 0) {
-        _bcopy(&D_8FC02865, (s32) &D_8FC0C2E5, 0x16);
-        _bcopy(&D_8FC075A5, (s32) &D_8FC0C4C1, 0x16);
-        _bcopy(&D_8FC02833, (s32) &D_8FC0C740, 0x20);
+        _bcopy(&D_8FC02865, &D_8FC0C2E5, 0x16);
+        _bcopy(&D_8FC075A5, &D_8FC0C4C1, 0x16);
+        _bcopy(&D_8FC02833, &D_8FC0C740, 0x20);
         func_8FC00FF8(&D_8FC0C468, D_8FC02858);
         func_8FC00FF8(&D_8FC0C644, D_8FC07598);
         func_8FC00F88();
@@ -618,13 +618,13 @@ void func_8FC01480(void) {
     u8 *record = (u8 *)((D_8FC02832 * 0x10) + &D_8FC0244C);
     switch (record[0]) {
     case 4:
-        _bcopy(*(s32 *)(record + 0xC), (s32)&D_8FC0C776, 0x20);
+        _bcopy(*(s32 *)(record + 0xC), &D_8FC0C776, 0x20);
         *(u16 *)((u8 *)&D_8FC0C768 + 0x2E) = 0x1F;
         *(u16 *)((u8 *)&D_8FC0C768 + 0xC) = 0;
         *(s32 *)((u8 *)&D_8FC0C768 + 0x30) = 0;
         break;
     case 5:
-        _bcopy(*(s32 *)(record + 0xC), (s32)&D_8FC0C776, 0x16);
+        _bcopy(*(s32 *)(record + 0xC), &D_8FC0C776, 0x16);
         *(u16 *)((u8 *)&D_8FC0C768 + 0x2E) = 0x15;
         *(u16 *)((u8 *)&D_8FC0C768 + 0xC) = 0;
         *(s32 *)((u8 *)&D_8FC0C768 + 0x30) = 1;

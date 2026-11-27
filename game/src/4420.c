@@ -593,6 +593,7 @@ void func_800047B0(S1_MainPoolState* arg0, u32 arg1, S1_Fragment* arg2) {
 typedef void (*S1_ret_func_80004454)(void);
 void *Port_FragmentEntry(uintptr_t romStart);
 void Port_FragmentLoaded(u32 slot, uintptr_t romStart);
+void Port_FragmentRemember(uintptr_t romStart, void *block);
 S1_ret_func_80004454 Fragment_Load(s32 arg0, u8* romStart, u8* romEnd) {
     void* addr = func_800042C0(romStart, romEnd, 0, 0);
 
@@ -601,6 +602,7 @@ S1_ret_func_80004454 Fragment_Load(s32 arg0, u8* romStart, u8* romEnd) {
 #ifdef PORT_STATIC_FRAGMENTS
         // PORT: fragment code is statically linked (game/src/port_fragments.c): return the C entry, not the image
         Port_FragmentLoaded(Port_FragmentSlotOf(addr, arg0), (uintptr_t)romStart);
+        Port_FragmentRemember((uintptr_t)romStart, addr);
         return (S1_ret_func_80004454)Port_FragmentEntry((uintptr_t)romStart);
 #endif
     }

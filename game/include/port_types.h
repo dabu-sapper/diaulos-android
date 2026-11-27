@@ -105,4 +105,7 @@ s32 func_8004D150(s32 x, s32 y, void *texture, s32 align, s32 flags, s32 arg5);
 s32 func_8004D19C(s32 x, s32 y, void *texture, s32 align, s32 arg4);
 void func_8004D1C4(s32 x, s32 y, s32 w, s32 h, void *texture, s32 align, s32 arg6);
 
+/* game/src/4420.c: EEPROM block transfers (arg0 is the buffer) */
+s32 func_80003E84(u8 *buffer, s32 block, s32 count, s32 write);
+
 #endif // PORT_TYPES_H
