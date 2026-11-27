@@ -14,7 +14,7 @@ void BgStage_DrawFrame(void);
 #ifdef VERSION_US
 extern s32 func_8004C8C0(u16);
 extern s32 func_8004D690(s32);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern u8 *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern void *func_81600E28(void *, s32, s32);
@@ -186,8 +186,8 @@ s32 func_828001FC(u8 *arg0)
 }
 
 /* mkdraft:fragment10_main begin */
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);

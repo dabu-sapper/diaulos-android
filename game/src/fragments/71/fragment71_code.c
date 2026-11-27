@@ -463,8 +463,8 @@ void func_8F300CAC(void) {
     } while (temp_v0 != 4);
 }
 
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_8004C09C(s32);

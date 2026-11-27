@@ -150,7 +150,7 @@ void func_8FA00694_padding(void) {}
 #endif
 
 #ifdef VERSION_US
-extern s32 main_pool_alloc(s32, s32);
+// PORT: main_pool_alloc is declared in main_pool.h
 extern u8* func_8004D878(u8*, s32, u8*);
 extern u8* D_8FA020A0;
 extern s32 D_8FA01950[], D_8FA01958[];
@@ -169,7 +169,7 @@ void func_8FA0071C(void) {
 #ifdef VERSION_US
 typedef struct { s16 x, y, z; } V3s;
 typedef struct { s32 w; } F75Arg4;
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 extern s32 func_80054410(s32);
@@ -722,8 +722,8 @@ void func_8FA017B0(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);

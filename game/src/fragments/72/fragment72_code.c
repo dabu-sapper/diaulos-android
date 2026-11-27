@@ -948,8 +948,8 @@ extern u8 StageContext_GetFadeMode(void);
 extern s32 StageFade_StartFromTransparent(s32 duration);
 void func_8F400020(void);
 void func_8F4009A4(void);
-extern void main_pool_pop_state(s32);
-extern void main_pool_push_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
 
 s32 func_8F401C30(s32 arg0) {
     Fragment72PlaybackResources *playback = &sState.playback[0];
@@ -1074,8 +1074,8 @@ extern s32 D_8F4020E4;
 extern void func_800226C0(s32);
 extern void func_8F4001CC(void);
 extern void *D_80087200;
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_8004C09C(s32);

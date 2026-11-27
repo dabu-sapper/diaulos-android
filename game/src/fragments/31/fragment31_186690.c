@@ -4,7 +4,7 @@
 #ifdef VERSION_US
 extern u8 *D_88234564;
 extern void Util_Free(void *);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_8821CE40(s32);
 extern s32 D_88234560;
 void func_88213410(void) {
@@ -88,7 +88,7 @@ void func_882011E0(s32);
 void func_88203744(s32);
 s32 func_8821DC48(s32, u8 *, u8 *, u8 *);
 void func_88A00D0C(s32);
-s32 main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 u8 *mem_pool_alloc(s32, s32);
 s32 mem_pool_try_init(s32, s32);
 

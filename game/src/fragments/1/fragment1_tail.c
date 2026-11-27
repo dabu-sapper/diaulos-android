@@ -52,7 +52,8 @@ s32 func_83503678(s32 arg0) {
 
 /* Keep jtbl_83503E64's first three words in the late-rodata block so the
  * compiler-generated jtbl_83503E50 precedes them at the retail boundary. */
-#pragma GLOBAL_ASM("hand_asm/fragments/1/func_83503720_manual.s")
+// PORT: func_83503720 (hand-maintained assembly in the decomp) is in C at the end of this file
+s32 func_83503720(s32);
 
 extern void func_83502EF0();
 s32 func_83503720(s32);
@@ -92,8 +93,8 @@ typedef struct {
 
 extern unk_D_83503E80 D_83503E80;
 
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
@@ -151,4 +152,72 @@ s32 func_83503918(s32 arg0, void *arg1) {
     return 0;
 }
 /* mkdraft:func_83503918 end */
+
+// PORT: C for the decomp's hand-maintained func_83503720 (hand_asm/fragments/1/func_83503720_manual.s), translated
+// from its instructions: the state machine of this fragment's loop (func_835038BC). The jump table jtbl_83503E64 holds
+// cases 0..4 at 0x83503758, 0x835037D4, 0x8350383C, 0x8350384C and 0x83503880.
+extern s32 D_83503DAC;
+extern s32 D_83503AC0;
+extern u8 D_83503F30[];
+extern u8 StageContext_GetFadeMode(void);
+extern void func_80021ED8(s32);
+extern void func_800225C4(s32);
+extern void StageContext_SetClearColor(u16);
+extern s32 StageFade_StartFromTransparent(s32);
+extern void func_87F034CC(void *);
+extern void func_87F0DC4C(void *);
+s32 func_83503720(s32 arg0) {
+    s32 *state = &D_83503BA8;
+
+    state[0] = arg0;
+    switch ((u32)arg0) {
+        case 0:
+            D_83503DAC = 0;
+            if (StageContext_GetFadeMode() != 0) {
+                break;
+            }
+            state[0] = 2;
+            if (((s16 *)&D_83503E80)[2] == 0 && ((s16 *)&D_83503E80)[0] == 1) {
+                func_80021ED8(0x58);
+            } else {
+                func_80021ED8(0x5F);
+            }
+            if (D_83503AC0 == 0) {
+                func_800226C0(0xA5, 0);
+                D_83503AC0 = 1;
+            }
+            break;
+        case 1:
+            D_83503F50 = 0;
+            if (state[5] == 1) {
+                D_83503DAC = func_83503678(D_83503DAC);
+            }
+            if (D_83503DAC >= 0x177A) {
+                func_800225C4(2);
+                state[0] = 3;
+                StageContext_SetClearColor(1);
+                StageFade_StartFromTransparent(0xF);
+            }
+            break;
+        case 2:
+            func_835035F0();
+            break;
+        case 3:
+            if (StageContext_GetFadeMode() == 1) {
+                state[2] = 2;
+                func_87F034CC(D_83503F30);
+                state[0] = 4;
+                state[4] = 0;
+            }
+            break;
+        case 4:
+            state[4]++;
+            if (state[4] >= 6) {
+                state[0] = 5;
+            }
+            break;
+    }
+    func_87F0DC4C(D_83503F58);
+    return state[0];
+}
 #endif

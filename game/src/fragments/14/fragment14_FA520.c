@@ -52,7 +52,7 @@ extern s32 func_800356CC(s32);
 extern s32 BinArchive_Open(s32, s32, s32, s32);
 extern s32 func_80071914(s32);
 extern s32 func_80071B20(s32, s32);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern void *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern u8 *func_81600E28(void *, s32, s32);
@@ -268,8 +268,8 @@ s32 func_8130251C();
 void func_81302854(void);
 extern void Fragment14_PreloadSelectionResource(u8 *arg0);
 s32 func_816031F4();
-s32 main_pool_pop_state(s32);
-s32 main_pool_push_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
 extern s32 D_1000000;
 extern s32 D_446E30;
 extern s32 D_447D00;

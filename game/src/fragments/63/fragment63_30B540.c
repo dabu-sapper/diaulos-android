@@ -33,8 +33,8 @@ void func_87E07BD0(void) {
     func_80054E48(3);
 }
 
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_80055948(s32);
 extern void func_8005493C(u16 *);
 extern void func_80054974(u16 *);
@@ -351,7 +351,7 @@ void func_87E081A0(void *arg0) {
 
 extern void func_87E080F8(s32);
 extern void func_87E01628(void);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 void func_87E082E4(void *arg0, s32 arg1) {
     *(s32 *)((u8 *)arg0 + 0) = arg1;
     if (arg1 != 1) {
@@ -514,7 +514,7 @@ void func_87E087B0(void *arg0) {
 
 extern void func_87E01628();
 extern void func_87E0AC6C(s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 
 void func_87E08810(s32 arg0) {
     func_87E0AC6C(arg0 + 0x24);

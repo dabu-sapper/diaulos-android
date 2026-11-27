@@ -18,8 +18,8 @@ typedef struct {
     /* 0x0A */ u8 pad_0A[0x1E];
 } Unk667B0; /* size = 0x28 */
 extern void func_80057944(u8);
-extern void main_pool_push_state(u32);
-extern void main_pool_pop_state(u32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_8006CC0C(void);
 extern void Fragment_Load(s32, void *, void *);
 extern s32 func_80064E38(void);

@@ -25,8 +25,8 @@ void func_87F06EAC(s32, u8*, u8*);
 void func_87F09EBC(u8*, s32);
 void func_87F0D48C(u8*, void*, void*);
 s32 func_87F0F480(void*);
-s32 main_pool_pop_state(s32);
-s32 main_pool_push_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
 void* GeoNode_CreateContainer(void*, void*);
 void* StageContext_Allocate(s8, s8, s8, s8, s8, s32);
 
@@ -317,7 +317,7 @@ extern u8 *D_86A46490[10];
 extern u8 *D_86A464B8;
 extern Fragment60Color D_86A464C0[6];
 extern void *MainPool_AllocState(s32, s32);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern void MainPool_FinalizeAllocation(void *);
 extern s32 func_80001FF0(void);
 extern void func_80055948(s32);

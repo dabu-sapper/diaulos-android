@@ -20,8 +20,8 @@ extern u8 fragment25_ROM_START[];
 extern u8 fragment26_ROM_START[];
 
 extern void func_80057944(u8);
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void Fragment_Load(s32, void *, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
 extern void Game_SetState(s32);

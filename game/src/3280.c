@@ -2,21 +2,21 @@
 
 
 #ifdef VERSION_US
-typedef struct PoolBlock3280 PoolBlock3280;
-typedef void (*PoolFunc3280)(u8 *, s32);
-struct PoolBlock3280 { PoolBlock3280 *prev; PoolBlock3280 *next; PoolFunc3280 func; s32 arg; };
-typedef struct PoolState3280 { s32 freeSpace; PoolBlock3280 *listHeadL; PoolBlock3280 *listHeadR; struct PoolState3280 *prev; } PoolState3280;
-typedef struct Pool3280 { OSMesg msgs[1]; OSMesgQueue queue; s32 available; PoolBlock3280 *start; PoolBlock3280 *end; PoolBlock3280 *listHeadL; PoolBlock3280 *listHeadR; PoolState3280 *mainState; } Pool3280;
-extern u8 D_800CCDB0[];
-extern OSMesgQueue D_800CCDB4;
-#define POOL3280 (*(Pool3280 *)D_800CCDB0)
-#define POOL_ALIGN16(v) (((v) + 0xF) & ~0xF)
+// PORT: the main pool with host pointers (declarations in game/include/main_pool.h). On the N64 the pool lives in
+// D_800CCDB0 (available at D_800CCDCC, mainState at D_800CCDE0) and a block header is 16 bytes; here the header holds
+// host pointers, so every 0x10 offset is sizeof(PoolBlock3280), and the pool is a host struct (after Plethron's
+// game/src/memory_main.c, which is the same code in Stadium 1).
+static Pool3280 sMainPool3280;
+#define POOL3280 sMainPool3280
+#define POOL_ALIGN16(v) (((v) + 0xF) & ~(uintptr_t)0xF)
+#define POOL_HDR sizeof(PoolBlock3280)
+
 void main_pool_init(void *arg0, void *arg1) {
-    POOL3280.start = (PoolBlock3280 *)(u32)(POOL_ALIGN16((u32)arg0) + 0x10);
-    POOL3280.end = (PoolBlock3280 *)(u32)(POOL_ALIGN16((u32)arg1 - 0xF) - 0x10);
-    POOL3280.available = (s32)POOL3280.end - (s32)POOL3280.start;
+    POOL3280.start = (PoolBlock3280 *)(POOL_ALIGN16((uintptr_t)arg0) + POOL_HDR);
+    POOL3280.end = (PoolBlock3280 *)(POOL_ALIGN16((uintptr_t)arg1 - 0xF) - POOL_HDR);
+    POOL3280.available = (uintptr_t)POOL3280.end - (uintptr_t)POOL3280.start;
     POOL3280.mainState = NULL;
-    POOL3280.listHeadL = (PoolBlock3280 *)((u8 *)POOL3280.start - 0x10);
+    POOL3280.listHeadL = (PoolBlock3280 *)((u8 *)POOL3280.start - POOL_HDR);
     POOL3280.listHeadL->prev = NULL;
     POOL3280.listHeadL->next = NULL;
     POOL3280.listHeadL->func = NULL;
@@ -26,137 +26,133 @@ void main_pool_init(void *arg0, void *arg1) {
     POOL3280.listHeadR->next = NULL;
     POOL3280.listHeadL->func = NULL;
     POOL3280.listHeadL->arg = 0;
-    osCreateMesgQueue(&D_800CCDB4, (OSMesg *)D_800CCDB0, 1);
-    osSendMesg(&D_800CCDB4, NULL, 0);
+    osCreateMesgQueue(&POOL3280.queue, POOL3280.msgs, 1);
+    osSendMesg(&POOL3280.queue, NULL, 0);
 }
 
-s32 main_pool_alloc_from_pool(s32 arg0, s32 arg1) {
+void *main_pool_alloc_from_pool(u32 arg0, s32 arg1) {
     PoolBlock3280 *newListHead;
-    s32 result;
-    arg0 = POOL_ALIGN16(arg0) + 0x10;
-    result = 0;
-    if ((arg0 != 0) && ((u32)arg0 <= (u32)POOL3280.available)) {
+    size_t size;
+    u8 *result;
+
+    size = POOL_ALIGN16(arg0) + POOL_HDR;
+    result = NULL;
+    if ((size != 0) && (size <= POOL3280.available)) {
         if (arg1 == 0) {
-            POOL3280.available -= arg0;
-            newListHead = (PoolBlock3280 *)((u8 *)POOL3280.listHeadL + arg0);
+            POOL3280.available -= size;
+            newListHead = (PoolBlock3280 *)((u8 *)POOL3280.listHeadL + size);
             POOL3280.listHeadL->next = newListHead;
             newListHead->prev = POOL3280.listHeadL;
             newListHead->next = NULL;
             newListHead->func = NULL;
             newListHead->arg = 0;
-            result = (s32)((u8 *)POOL3280.listHeadL + 0x10);
+            result = (u8 *)POOL3280.listHeadL + POOL_HDR;
             POOL3280.listHeadL = newListHead;
         } else if (arg1 == 1) {
-            POOL3280.available -= arg0;
-            newListHead = (PoolBlock3280 *)((u8 *)POOL3280.listHeadR - arg0);
+            POOL3280.available -= size;
+            newListHead = (PoolBlock3280 *)((u8 *)POOL3280.listHeadR - size);
             POOL3280.listHeadR->prev = newListHead;
             newListHead->next = POOL3280.listHeadR;
             newListHead->prev = NULL;
             newListHead->func = NULL;
             newListHead->arg = 0;
             POOL3280.listHeadR = newListHead;
-            result = (s32)((u8 *)newListHead + 0x10);
+            result = (u8 *)newListHead + POOL_HDR;
         }
+    }
+    if (result != NULL) { // PORT: a reused block is no longer a GPU render target (Stadion's memory_main.c)
+        Port_GfxForgetRenderTargets(result, size);
     }
     return result;
 }
 
-extern s32 main_pool_get_available(void);
-s32 func_800027F0(s32 arg0, s32 arg1) {
+s32 func_800027F0(void *arg0, s32 arg1) {
     PoolBlock3280 *target;
     PoolBlock3280 *block;
     // Callbacks may change the live heads; retain the requested header endpoint.
-    target = (PoolBlock3280 *)((u32)arg0 - 16U);
-    if ((u8 *)((u32)arg0 - 16U) < (u8 *)POOL3280.listHeadL) {
+    target = (PoolBlock3280 *)((u8 *)arg0 - POOL_HDR);
+    if (target < POOL3280.listHeadL) {
         do {
             POOL3280.listHeadL = POOL3280.listHeadL->prev;
             if (arg1 != 0 && POOL3280.listHeadL->func != NULL) {
-                POOL3280.listHeadL->func((u8 *)POOL3280.listHeadL + 16, POOL3280.listHeadL->arg);
+                POOL3280.listHeadL->func((u8 *)POOL3280.listHeadL + POOL_HDR, POOL3280.listHeadL->arg);
             }
-            POOL3280.available = POOL3280.available + (s32)POOL3280.listHeadL->next - (s32)POOL3280.listHeadL;
+            POOL3280.available += (uintptr_t)POOL3280.listHeadL->next - (uintptr_t)POOL3280.listHeadL;
             POOL3280.listHeadL->next = NULL;
         } while (target != POOL3280.listHeadL);
     } else {
         block = POOL3280.listHeadR;
-        if ((u32)target >= (u32)block) {
-            while ((u32)target >= (u32)block) {
+        if (target >= block) {
+            while (target >= block) {
                 if (arg1 != 0) {
                     if (block->func != NULL) {
-                        block->func((u8 *)block + 16, block->arg);
+                        block->func((u8 *)block + POOL_HDR, block->arg);
                     }
                     block = POOL3280.listHeadR;
                 }
                 POOL3280.listHeadR = block->next;
-                POOL3280.available = POOL3280.available + (s32)POOL3280.listHeadR - (s32)POOL3280.listHeadR->prev;
+                POOL3280.available += (uintptr_t)POOL3280.listHeadR - (uintptr_t)POOL3280.listHeadR->prev;
                 POOL3280.listHeadR->prev = NULL;
                 block = POOL3280.listHeadR;
             }
         }
     }
-    return main_pool_get_available();
+// PORT: main_pool_get_available is declared in main_pool.h
 }
 
-extern s32 main_pool_alloc_from_pool(s32, s32);
-extern u8 *main_pool_set_func(u8 *, s32, s32);
-s32 main_pool_alloc_with_func(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 result;
-    osRecvMesg(&D_800CCDB4, NULL, 1);
+void *main_pool_alloc_with_func(u32 arg0, s32 arg1, s32 arg2, void *arg3) {
+    void *result;
+
+    osRecvMesg(&POOL3280.queue, NULL, 1);
     result = main_pool_alloc_from_pool(arg0, arg1);
-    if (result != 0) {
-        main_pool_set_func((u8 *)(u32)result, arg2, arg3);
+    if (result != NULL) {
+        main_pool_set_func(result, arg2, arg3);
     }
-    osSendMesg(&D_800CCDB4, NULL, 0);
+    osSendMesg(&POOL3280.queue, NULL, 0);
     return result;
 }
 
-s32 main_pool_alloc(s32 arg0, s32 arg1) {
-    s32 result;
+void *main_pool_alloc(u32 arg0, s32 arg1) {
+    void *result;
 
-    osRecvMesg(&D_800CCDB4, NULL, 1);
+    osRecvMesg(&POOL3280.queue, NULL, 1);
     result = main_pool_alloc_from_pool(arg0, arg1);
-    osSendMesg(&D_800CCDB4, NULL, 0);
+    osSendMesg(&POOL3280.queue, NULL, 0);
     return result;
 }
 
-extern s32 func_800027F0(s32, s32);
-extern s32 main_pool_get_available(void);
-s32 main_pool_try_free(s32 arg0) {
-    if (arg0 != 0) {
-        osRecvMesg(&D_800CCDB4, NULL, 1);
+s32 main_pool_try_free(void *arg0) {
+    if (arg0 != NULL) {
+        osRecvMesg(&POOL3280.queue, NULL, 1);
         func_800027F0(arg0, 1);
-        osSendMesg(&D_800CCDB4, NULL, 0);
+        osSendMesg(&POOL3280.queue, NULL, 0);
     }
-    return main_pool_get_available();
+// PORT: main_pool_get_available is declared in main_pool.h
 }
 
-extern s32 main_pool_alloc_from_pool(s32, s32);
-extern u8 *main_pool_set_func(u8 *, s32, s32);
-extern s32 func_800027F0(s32, s32);
-u8 *main_pool_realloc(u8 *arg0, u32 arg1)
-{
-  PoolBlock3280 *prior = (PoolBlock3280 *) (((u8 *) arg0) - 0x10);
-  u8 *newaddr = 0;
-  osRecvMesg(&D_800CCDB4, NULL, 1);
-  if (prior->next == ((Pool3280 *) D_800CCDB0)->listHeadL)
-  {
-    u32 diff = ((u32) prior->next) - ((u32) arg0);
-    arg1 = (arg1 + 0xF) & (~0xF);
-    if ((diff >= arg1) || (((u32) (*((Pool3280 *) D_800CCDB0)).available) >= (arg1 - diff)))
-    {
-      s32 savedArg = prior->arg;
-      PoolFunc3280 savedFunc = prior->func;
-      func_800027F0((s32) arg0, 0);
-      newaddr = (u8 *) ((u32) main_pool_alloc_from_pool(arg1, 0));
-      main_pool_set_func(newaddr, savedArg, (s32) savedFunc);
+u8 *main_pool_realloc(void *arg0, u32 arg1) {
+    PoolBlock3280 *prior = (PoolBlock3280 *)((u8 *)arg0 - POOL_HDR);
+    u8 *newaddr = NULL;
+
+    osRecvMesg(&POOL3280.queue, NULL, 1);
+    if (prior->next == POOL3280.listHeadL) {
+        size_t diff = (uintptr_t)prior->next - (uintptr_t)arg0;
+        arg1 = (arg1 + 0xF) & ~0xF;
+        if ((diff >= arg1) || (POOL3280.available >= (arg1 - diff))) {
+            s32 savedArg = prior->arg;
+            PoolFunc3280 savedFunc = prior->func;
+            func_800027F0(arg0, 0);
+            newaddr = main_pool_alloc_from_pool(arg1, 0);
+            main_pool_set_func(newaddr, savedArg, (void *)savedFunc);
+        }
     }
-  }
-  osSendMesg(&D_800CCDB4, 0, 0);
-  return newaddr;
+    osSendMesg(&POOL3280.queue, 0, 0);
+    return newaddr;
 }
 
-extern s32 D_800CCDCC;
 s32 main_pool_get_available(void) {
-    s32 value = D_800CCDCC - 0x10;
+    // PORT: D_800CCDCC is POOL3280.available on the N64; the header is larger on the host
+    s32 value = (s32)(POOL3280.available - POOL_HDR);
 
     if (value < 0) {
         value = 0;
@@ -164,27 +160,27 @@ s32 main_pool_get_available(void) {
     return value;
 }
 
-extern PoolState3280 *D_800CCDE0;
 s32 main_pool_push_state(s32 arg0) {
     PoolState3280 *state;
     PoolBlock3280 *listHeadL;
     PoolBlock3280 *listHeadR;
-    s32 available;
-    osRecvMesg(&D_800CCDB4, NULL, 1);
+    size_t available;
+
+    osRecvMesg(&POOL3280.queue, NULL, 1);
     available = POOL3280.available;
     listHeadL = POOL3280.listHeadL;
     listHeadR = POOL3280.listHeadR;
-    state = (PoolState3280 *)(u32)main_pool_alloc_from_pool(0x10, 0);
+    state = main_pool_alloc_from_pool(sizeof(PoolState3280), 0);
     if (state != NULL) {
-        ((PoolBlock3280 *)((u8 *)state - 0x10))->arg = arg0;
+        ((PoolBlock3280 *)((u8 *)state - POOL_HDR))->arg = arg0;
         state->prev = POOL3280.mainState;
         state->freeSpace = available;
         state->listHeadL = listHeadL;
         state->listHeadR = listHeadR;
-        D_800CCDE0 = state;
+        POOL3280.mainState = state; // PORT: D_800CCDE0
     }
-    osSendMesg(&D_800CCDB4, NULL, 0);
-    return main_pool_get_available();
+    osSendMesg(&POOL3280.queue, NULL, 0);
+// PORT: main_pool_get_available is declared in main_pool.h
 }
 
 /* Restore through the requested checkpoint tag; zero pops one checkpoint. */
@@ -193,7 +189,8 @@ s32 main_pool_pop_state(s32 arg0) {
     PoolBlock3280 *list_head_l;
     PoolBlock3280 *list_head_r;
     PoolBlock3280 *block;
-    osRecvMesg(&D_800CCDB4, NULL, 1);
+
+    osRecvMesg(&POOL3280.queue, NULL, 1);
     do {
         state = POOL3280.mainState;
         list_head_l = state->listHeadL;
@@ -203,70 +200,92 @@ s32 main_pool_pop_state(s32 arg0) {
         if (arg0 == 0) {
             break;
         }
-        state = (PoolState3280 *)((u8 *)state - 16); /* Inspect the allocation header's tag. */
-        if (arg0 == ((PoolBlock3280 *)state)->arg) {
+        /* Inspect the allocation header's tag. */
+        if (arg0 == ((PoolBlock3280 *)((u8 *)state - POOL_HDR))->arg) {
             break;
         }
     } while (POOL3280.mainState != NULL);
     block = POOL3280.listHeadR;
-    while ((u32)block < (u32)list_head_r) {
+    while (block < list_head_r) {
         if (block->func != NULL) {
-            block->func((u8 *)block + 16, block->arg);
+            block->func((u8 *)block + POOL_HDR, block->arg);
         }
         block = block->next;
     }
     block = POOL3280.listHeadL->prev;
-    while ((u32)block >= (u32)list_head_l) {
+    while (block != NULL && block >= list_head_l) { // PORT: NULL ends the list (the N64 compared it as 0 < any address)
         if (block->func != NULL) {
-            block->func((u8 *)block + 16, block->arg);
+            block->func((u8 *)block + POOL_HDR, block->arg);
         }
         block = block->prev;
     }
     POOL3280.listHeadL = list_head_l;
     POOL3280.listHeadR = list_head_r;
-    osSendMesg(&D_800CCDB4, NULL, 0);
-    return main_pool_get_available();
+    osSendMesg(&POOL3280.queue, NULL, 0);
+// PORT: main_pool_get_available is declared in main_pool.h
 }
 
-u8 *main_pool_search(u32 arg0, s32 *arg1) {
+u8 *main_pool_search(uintptr_t arg0, s32 *arg1) {
     PoolBlock3280 *node;
     PoolBlock3280 *otherNode;
+
     node = POOL3280.listHeadL->prev;
     while (node != NULL) {
-        s32 isAddrLater = (arg0 >= (u32)((u8 *)node + 0x10));
+        s32 isAddrLater = (arg0 >= (uintptr_t)((u8 *)node + POOL_HDR));
         otherNode = node->next;
-        if (isAddrLater && (arg0 < ((u32)otherNode & 0xFFFFFFFF))) {
+        if (isAddrLater && (arg0 < (uintptr_t)otherNode)) {
             if (arg1 != NULL) {
                 *arg1 = node->arg;
             }
-            return (u8 *)node + 0x10;
+            return (u8 *)node + POOL_HDR;
         }
         node = node->prev;
     }
     node = POOL3280.listHeadR;
     otherNode = node->next;
     while (otherNode != NULL) {
-        s32 isAddrLater = (arg0 >= (u32)((u8 *)node + 0x10));
-        PoolBlock3280 *new_var = otherNode;
-        if (isAddrLater && (arg0 < ((u32)new_var & 0xFFFFFFFF))) {
+        s32 isAddrLater = (arg0 >= (uintptr_t)((u8 *)node + POOL_HDR));
+        if (isAddrLater && (arg0 < (uintptr_t)otherNode)) {
             if (arg1 != NULL) {
                 *arg1 = node->arg;
             }
-            return (u8 *)node + 0x10;
+            return (u8 *)node + POOL_HDR;
         }
         otherNode = (node = otherNode)->next;
     }
     return NULL;
 }
 
-u8 *main_pool_set_func(u8 *arg0, s32 arg1, s32 arg2) {
-    arg0 -= 0x10;
-    *(s32 *)(arg0 + 8) = arg2;
-    *(s32 *)(arg0 + 0xC) = arg1;
-    return arg0;
+u8 *main_pool_set_func(void *arg0, s32 arg1, void *arg2) {
+    PoolBlock3280 *node = (PoolBlock3280 *)((u8 *)arg0 - POOL_HDR);
+
+    node->func = (PoolFunc3280)arg2;
+    node->arg = arg1;
+    return (u8 *)node;
 }
 
-s32 MainPool_GetAllocationSize(u8 *arg0) { return *(s32 *)(arg0 - 0xC) - (s32)arg0; }
+// The bytes from the block to the next block's header (on the N64: the next pointer at -0xC minus the block)
+s32 MainPool_GetAllocationSize(void *arg0) {
+    PoolBlock3280 *node = (PoolBlock3280 *)((u8 *)arg0 - POOL_HDR);
 
-extern u8 D_800CCDB0[]; u8 *func_80002DF0(void) { return D_800CCDB0; }
+    return (s32)((uintptr_t)node->next - (uintptr_t)arg0);
+}
+
+u8 *func_80002DF0(void) {
+    return (u8 *)&POOL3280; // PORT: D_800CCDB0
+}
+
+// PORT: segment maps record "distance to the end of the pool" as their size, which spans unrelated later
+// allocations. The block header knows where this block really ends (the next header sits right after its data).
+size_t Port_PoolBlockSize(void *data) {
+    PoolBlock3280 *node = (PoolBlock3280 *)((u8 *)data - POOL_HDR);
+
+    if ((uintptr_t)data < (uintptr_t)POOL3280.start || (uintptr_t)data >= (uintptr_t)POOL3280.end) {
+        return 0;
+    }
+    if (node->next != NULL && (uintptr_t)node->next > (uintptr_t)data) {
+        return (uintptr_t)node->next - (uintptr_t)data;
+    }
+    return 0; // newest block: size unknown
+}
 #endif

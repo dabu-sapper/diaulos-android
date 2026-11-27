@@ -2,7 +2,7 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void* Fragment_Load(s32, u8*, u8*);
-s32 main_pool_try_free(s32);
+// PORT: main_pool_try_free is declared in main_pool.h
 
 
 
@@ -96,7 +96,7 @@ extern void Audio_StopProcessing(void);
 extern void Display_ClearFramebufferLine(s32);
 extern void Display_ApplyPendingVideoMode(void);
 extern void Display_WaitForFrames(s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
 extern void func_80064DF4(void);
 void Game_ShutdownAndLoadFragment(s32 arg0, s32 arg1) {
@@ -137,8 +137,8 @@ s32 func_80064E38(void) {
 #endif
 
 #ifdef VERSION_US
-extern void main_pool_pop_state(s32);
-extern void main_pool_push_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
 extern u8 D_82700000;
 extern u8 fragment22_ROM_START;
 void Game_State11_Options(void) {
@@ -184,9 +184,9 @@ void Game_ThreadInit(void) {
 extern s32 D_8009DE90;
 extern void func_8004B6E0(void);
 extern void func_80050BE0(void);
-extern void main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 extern void func_8005AEA0(void);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 void func_80064F54(void) {
     if (D_8009DE90 == 0) {
         D_8009DE90 = 1;

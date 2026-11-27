@@ -5,7 +5,7 @@
 extern void *D_800D0518;
 extern void *D_800D051C;
 extern s32 D_800D0510;
-extern s32 main_pool_alloc_with_func(s32, s32, s32, s32);
+// PORT: main_pool_alloc_with_func is declared in main_pool.h
 extern void Gfx_SwapDisplayListBuffer(void);
 void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1) {
     *(s16 *)((u8 *)&D_800D0518 + 0x10) = 0;
@@ -17,7 +17,7 @@ void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1) {
 
 extern void *D_800D0518;
 extern void *D_800D051C;
-extern void main_pool_try_free();
+// PORT: main_pool_try_free is declared in main_pool.h
 void Gfx_FreeDisplayListBuffers(void) { main_pool_try_free(D_800D051C); main_pool_try_free(D_800D0518); }
 
 void Gfx_SwapDisplayListBuffer(void) {

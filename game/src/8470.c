@@ -108,8 +108,8 @@ void Gfx_SetDefaultGeometryState(void) {
 
 extern void GfxImage_ResetCurrent(void);
 extern s32 func_8000339C(void);
-extern void Memmap_SetSegmentMap(s32, s32, s32);
-extern void Memmap_SetSegments(void *);
+// PORT: Memmap_SetSegmentMap is declared in memmap.h
+// PORT: Memmap_SetSegments is declared in memmap.h
 extern void Gfx_SetDefaultRenderState(void);
 extern void Gfx_SetDefaultGeometryState(void);
 void func_80007E18(void) {
@@ -206,7 +206,7 @@ typedef struct {
     s8 currentImage, status;
     s32 images[3];
 } StageContextRecord;
-extern s32 main_pool_alloc(s32, s32);
+// PORT: main_pool_alloc is declared in main_pool.h
 extern s32 Display_GetFramebufferClearColor(void);
 extern s32 func_800071A4(s32, s32, s32, s32, s32);
 extern void GfxImage_AttachDepthBuffer(u8 *, u8 *);

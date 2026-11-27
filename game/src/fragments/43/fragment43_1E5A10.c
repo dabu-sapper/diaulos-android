@@ -559,7 +559,7 @@ void func_8AC00FEC(void) {
 
 #ifdef VERSION_US
 extern s32 D_8AC086C0[];
-extern s32 main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 
 // Main-pool marks: the push mark (tag word, active byte) followed by the two
 // pop marks. 24 bytes, pinned at 0x8AC09798 by
@@ -600,7 +600,7 @@ typedef struct {
 
 extern void StageLoader_WaitForRetrace(void);
 
-extern s32 main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 
 void func_8AC01064(s32 arg0) {
     static Fragment43PoolPopMark sPoolPopMark;

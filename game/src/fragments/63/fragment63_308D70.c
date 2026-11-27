@@ -305,10 +305,10 @@ extern void func_87F0252C(u8 *, s32, s32, s32);
 extern u8 D_80126420;
 void func_87F024CC(void);
 extern u8 D_87E1B9C0;
-s32 main_pool_alloc(s32 arg0, s32 arg1);
+// PORT: main_pool_alloc is declared in main_pool.h
 extern u8 D_87E1B9D8;
 void func_87F024CC(void);
-s32 main_pool_alloc(s32 arg0, s32 arg1);
+// PORT: main_pool_alloc is declared in main_pool.h
 void func_87E06068(s32 arg0) {
     func_87F024CC();
     func_87F0252C(&D_87E1B9C0, arg0 + 0x18, main_pool_alloc(0x141C, 0), 0xD);
@@ -555,7 +555,7 @@ void func_87E06908(s32 arg0) {
 }
 
 /* mkdraft:func_87E069A4 begin */
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 extern s32 process_geo_layout(s32, void *);
@@ -624,7 +624,7 @@ void func_87E06B54(s32 arg0) {
 }
 
 /* mkdraft:func_87E06BCC begin */
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 extern s32 process_geo_layout(s32, void *);
@@ -656,7 +656,7 @@ void func_87E06BCC(u8 *arg0) {
 }
 /* mkdraft:func_87E06BCC end */
 
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 extern s32 process_geo_layout(s32, void *);
@@ -684,7 +684,7 @@ void func_87E06CB4(void *arg0) {
 
 void func_87E06D84(u8 *arg0) {}
 
-extern s32 main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 extern void func_87F0BD10(void);
 extern void PokeIcon_InitResourceArchives(void);
 extern void func_87E069A4(u8 *);
@@ -1159,7 +1159,7 @@ void func_87E07AC4(u8 *arg0, s32 arg1) {
 
 extern void func_87F02684(s32);
 extern void func_87E01628(void);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 void func_87E07B74(s32 arg0) {
     func_87F02684(arg0 + 0x18);
     func_87F02684(arg0 + 0x2C);

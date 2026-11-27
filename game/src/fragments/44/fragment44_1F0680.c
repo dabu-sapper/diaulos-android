@@ -1,7 +1,7 @@
 #include "global.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-s32 main_pool_alloc(s32, s32);
+// PORT: main_pool_alloc is declared in main_pool.h
 
 
 
@@ -127,7 +127,7 @@ void Fragment44_CullScrollRecordsBelow(void *arg0) {
     }
 }
 
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern void func_8AC00FFC(s32);
 extern void func_8AC01064(s32);
 

@@ -20,7 +20,7 @@ s32 GbSave_GetPortAvailability(s32 arg0);
 s32 func_8006A388(void);
 s32 func_8006A424(void);
 s32 func_8006CBB8(s32 arg0);
-void *main_pool_alloc(s32, s32);
+// PORT: main_pool_alloc is declared in main_pool.h
 
 typedef struct unk_func_80067300 {
     s16 unk_00;
@@ -122,8 +122,8 @@ extern u8 fragment8_ROM_START[];
 extern u8 fragment9_ROM_START[];
 extern u8 fragment57_ROM_START[];
 extern u8 fragment58_ROM_START[];
-void main_pool_push_state(s32);
-void main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void Audio_SetModeBlocking(s32, s32, s32);
 void func_80067454(Func800675A0Source *, void *);
 void func_800675F8(void *arg0) {
@@ -383,7 +383,7 @@ s32 func_8006A35C(s32);
 void func_8006CDA0(void *, void *);
 void func_8006A3B8(s32);
 s32 func_8006CAE0(s32, s32, s32, s32, s32, u16);
-void func_8006CB80(s32);
+void func_8006CB80(void *); // PORT: a block address
 void func_8006A180(void);
 void *func_8006B928(void);
 s32 func_8006C58C(void);

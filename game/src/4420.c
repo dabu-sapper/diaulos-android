@@ -4,9 +4,9 @@
 s32 Jpeg_DecodeMcus(void*, s16*, u32, u8, void*);
 s32 MainPool_AllocAligned(void*, s32, s32);
 void MainPool_ResetStateToOffset(u8*, s32);
-void Memmap_ClearFragmentMemmap(s32);
-s32 Memmap_GetFragmentBaseVaddr(s32);
-void Memmap_RelocateFragment(u32, void*);
+// PORT: Memmap_ClearFragmentMemmap is declared in memmap.h
+// PORT: Memmap_GetFragmentBaseVaddr is declared in memmap.h
+// PORT: Memmap_RelocateFragment is declared in memmap.h
 void Sched_SubmitTask(void*, s32);
 void Util_Free(s32);
 void* Util_Malloc(s32);
@@ -14,9 +14,9 @@ s32 func_8000204C(void);
 s32 func_80004BEC(u8*);
 void func_8000B780(u8*, void*, u8);
 s32 func_8000BA3C(u8*, void*, u8*, u16*, u8);
-s32 main_pool_alloc(s32, s32);
-u8* main_pool_realloc(u8*, u32);
-s32 main_pool_try_free(s32);
+// PORT: main_pool_alloc is declared in main_pool.h
+// PORT: main_pool_realloc is declared in main_pool.h
+// PORT: main_pool_try_free is declared in main_pool.h
 
 
 
@@ -497,60 +497,59 @@ u8 *func_80004458(s32 arg0, u8 *arg1, u8 *arg2) {
     return result;
 }
 
-extern u32 Memmap_GetSegmentBaseVaddr(u32);
-extern void Memmap_ClearSegmentMemmap(u32);
+// PORT: Memmap_GetSegmentBaseVaddr is declared in memmap.h
+// PORT: Memmap_ClearSegmentMemmap is declared in memmap.h
 void func_800045E0(void *base_addr, u32 addr) {
     u32 sp1C;
-    s32 temp_a0;
+    uintptr_t temp_a0; // PORT: a host pointer (was s32)
     if ((addr & 0xFF000000) == 0x82000000) {
         sp1C = addr & 0xFFFFFF;
         temp_a0 = Memmap_GetSegmentBaseVaddr(sp1C);
-        if (temp_a0 == (u32)base_addr) {
+        if (temp_a0 == (uintptr_t)base_addr) {
             Memmap_ClearSegmentMemmap(sp1C);
         }
     }
 }
 
 extern u8 *func_800042C0(u8 *, u8 *, s32, s32);
-extern s32 MainPool_GetAllocationSize(u8 *);
-extern void Memmap_SetSegmentMap(s32, u8 *, s32);
-extern void main_pool_set_func(u8 *, s32, void *);
 extern void func_800045E0(void *, u32);
 u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3) {
     u8 *vaddr = func_800042C0(rom_start, rom_end, arg3, 0);
     if (vaddr != NULL && id > 0) {
-        Memmap_SetSegmentMap(id, vaddr, MainPool_GetAllocationSize(vaddr));
+        Memmap_SetSegmentMap(id, (uintptr_t)vaddr, MainPool_GetAllocationSize(vaddr));
         main_pool_set_func(vaddr, id + 0x82000000, (void *)func_800045E0);
     }
     return vaddr;
 }
 
-void func_800046C0(u32 base_addr, u32 addr) {
+void func_800046C0(void *base_addr, u32 addr) { // PORT: base_addr is a host pointer (was u32)
     u32 sp1C;
-    u32 temp_a0;
 
     if ((addr & 0xFF000000) == 0x81000000) {
         sp1C = addr & 0xFFFFFF;
-        if (Memmap_GetFragmentBaseVaddr(sp1C) == base_addr) {
+        if (Memmap_GetFragmentBaseVaddr(sp1C) == (uintptr_t)base_addr) {
             Memmap_ClearFragmentMemmap(sp1C);
         }
     }
 }
 
+s32 Port_FragmentSlotOf(void *image, s32 fallback);
 void func_80004718(s32 arg0, u8 *arg1) {
     UNUSED s32 pad;
     s32 allocationSize;
     u32 sizeInRam;
+    Memmap_NormalizeFragmentHeader((struct Fragment *)arg1); // PORT: the header words are big-endian
+    arg0 = Port_FragmentSlotOf(arg1, arg0); // PORT: the slot from the image (callers compute it from host addresses)
     allocationSize = MainPool_GetAllocationSize(arg1);
     main_pool_set_func(arg1, arg0 + 0x81000000, (void *)func_800046C0);
-    sizeInRam = *(u32 *)(arg1 + 0x1C);
+    sizeInRam = ((struct Fragment *)arg1)->sizeInRam; // PORT: was *(u32 *)(arg1 + 0x1C)
     if ((u32)allocationSize < sizeInRam) {
         main_pool_realloc(arg1, sizeInRam);
         Memmap_RelocateFragment(arg0, arg1);
         return;
     }
     Memmap_RelocateFragment(arg0, arg1);
-    main_pool_realloc(arg1, *(u32 *)(arg1 + 0x1C));
+    main_pool_realloc(arg1, ((struct Fragment *)arg1)->sizeInRam);
 }
 
 #define RELOCATIONS_SIZE 1
@@ -580,17 +579,26 @@ struct S1_MainPoolBlock {
       s32 arg;
 };
 void func_800047B0(S1_MainPoolState* arg0, u32 arg1, S1_Fragment* arg2) {
+    Memmap_NormalizeFragmentHeader((struct Fragment *)arg2); // PORT: the header words are big-endian
+    arg1 = Port_FragmentSlotOf(arg2, arg1); // PORT
     Memmap_RelocateFragment(arg1, arg2);
-    MainPool_ResetStateToOffset(arg0, ((u32)arg2 + arg2->sizeInRam) - (u32)arg0->listHeadR);
+    MainPool_ResetStateToOffset((u8 *)arg0, ((uintptr_t)arg2 + arg2->sizeInRam) - (uintptr_t)arg0->listHeadR);
 }
 
 #define RELOCATIONS_SIZE 1
 typedef void (*S1_ret_func_80004454)(void);
+void *Port_FragmentEntry(uintptr_t romStart);
+void Port_FragmentLoaded(u32 slot, uintptr_t romStart);
 S1_ret_func_80004454 Fragment_Load(s32 arg0, u8* romStart, u8* romEnd) {
     void* addr = func_800042C0(romStart, romEnd, 0, 0);
 
     if (addr != NULL) {
         func_80004718(arg0, (S1_Fragment*)addr);
+#ifdef PORT_STATIC_FRAGMENTS
+        // PORT: fragment code is statically linked (game/src/port_fragments.c): return the C entry, not the image
+        Port_FragmentLoaded(Port_FragmentSlotOf(addr, arg0), (uintptr_t)romStart);
+        return (S1_ret_func_80004454)Port_FragmentEntry((uintptr_t)romStart);
+#endif
     }
     return addr;
 }

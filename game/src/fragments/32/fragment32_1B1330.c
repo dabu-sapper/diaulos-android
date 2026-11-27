@@ -124,8 +124,8 @@ extern s32 func_8800005C(void);
 extern void func_880002F4(u8 *arg0, s16 arg1);
 extern void func_880022F0(void);
 extern void func_88306E90(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, s8 arg5);
-extern s32 main_pool_pop_state(s32);
-extern s32 main_pool_push_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
 
 // Screen-mode switcher for fragment 32, storing arg0 in D_88308930. Mode 0
 // (or leaving mode 0) clears D_88308E05. Mode 1 (or coming from mode 0)
@@ -1860,7 +1860,7 @@ void func_88305020(void) {
     }
 }
 
-extern M2C_UNK main_pool_push_state(M2C_UNK);
+// PORT: main_pool_push_state is declared in main_pool.h
 #ifndef M2C_FIELD /* m2c --valid-syntax helpers */
 #define M2C_UNK s32
 #define M2C_UNK8 s8

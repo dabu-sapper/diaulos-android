@@ -57,7 +57,7 @@ void func_87E0AB9C(void) {
 }
 
 extern u8 D_87E1A200[];
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern s32 MainPool_AllocState(s32, s32);
 extern s32 process_geo_layout(s32, void *);
 extern void MainPool_FinalizeAllocation(s32);
@@ -69,7 +69,7 @@ void func_87E0ABBC(u8 *arg0) {
 
 extern void func_87F024CC(void);
 extern void func_87F0ADE0(void *, u32);
-extern void *main_pool_alloc(s32, s32);
+// PORT: main_pool_alloc is declared in main_pool.h
 
 void func_87E0AC0C(u8 *arg0) {
     s32 offset;

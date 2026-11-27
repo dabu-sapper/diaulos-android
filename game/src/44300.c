@@ -5,7 +5,7 @@
 extern s32 D_80094CF0; s32 func_80043700(s32 arg0, s32 arg1) { if (!arg0) { D_80094CF0 = arg1; } return 0; }
 
 extern u8 D_80094CF8;
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern s32 MainPool_AllocState(s32, s32);
 extern s32 process_geo_layout(s32, void *);
 extern void MainPool_FinalizeAllocation(s32);
@@ -48,7 +48,7 @@ typedef struct PokeIconList44300 {
     /* 0x18 */ s32 unk_18;
 } PokeIconList44300; // size = 0x1C
 
-extern void *main_pool_alloc(s32, s32);
+// PORT: main_pool_alloc is declared in main_pool.h
 extern void *func_800071A4(s32, s32, s32, s32, s32);
 extern void GfxImage_AttachDepthBuffer(u8 *, u8 *);
 

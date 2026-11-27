@@ -30,8 +30,8 @@ void func_8004C088(s32 arg0, s32 arg1) {
     D_80097120 = 0;
 }
 
-extern s32 main_pool_alloc(s32, s32);
-extern u8* main_pool_set_func(u8*, s32, s32);
+// PORT: main_pool_alloc is declared in main_pool.h
+// PORT: main_pool_set_func is declared in main_pool.h
 extern s32 D_80097120;
 extern void Fragment_Load(s32, void *, void *);
 extern u8 D_81000000[];
@@ -144,7 +144,7 @@ s32 func_8004C3EC(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 extern s32 func_8004C3B0(s32, s32);
-extern s32 main_pool_try_free(s32);
+// PORT: main_pool_try_free is declared in main_pool.h
 s32 func_8004C468(s32 arg0, s32 arg1) {
     s32 result;
     s32 value;

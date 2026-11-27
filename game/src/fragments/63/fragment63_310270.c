@@ -105,7 +105,7 @@ void func_87E0CB88(void) {
 }
 
 extern u8 D_87E1A400[];
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern s32 MainPool_AllocState(s32, s32);
 extern s32 process_geo_layout(s32, void *);
 extern void MainPool_FinalizeAllocation(s32);

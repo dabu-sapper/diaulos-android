@@ -388,6 +388,10 @@ def main():
                     report['alias of code the host lacks: ' + defined_at[a]] += 1; continue
                 report['alias of a C static (lifted separately: make it global) ' + defined_at[a]] += 1
             if im == '-':
+                # an address in no image of the map (the Game Boy emulator's code at 0x815xxxxx, loaded from a ROM range
+                # the decomp has not split, or a hardware register): the name stands for its address, as on the N64
+                if name.startswith('D_') and name[2:10].upper() == '%08X' % a:
+                    absyms.append((name, a)); report['outside every image: absolute'] += 1; continue
                 report['outside every image: ' + name] += 1; continue
             if a < 0x10000000:
                 absyms.append((name, a)); report['abs'] += 1; continue
@@ -519,6 +523,38 @@ def main():
         merged.append(sy)
     syms = merged
 
+    # Neighbours that are laid out on the host exactly as on the N64 (no pointers: every field at its N64 offset, so
+    # only the byte order differs) share one storage block too, each still lifted with its own type. The code reaches
+    # past a symbol into its neighbours through offsets from the first one (fragment1's D_83503BA8 + 0x30, a state block
+    # that the map splits into several words): with separate storage that read whatever the host linker put next.
+    def same_layout(ti, seen=()):
+        if ti < 0 or ti in seen: return False
+        _, n64s, hs, _, ops = g.tab[ti]
+        if n64s != hs: return False
+        for o in ops:
+            if o[1] != o[2] or o[5] != o[6]: return False
+            if o[0] == K_SCALAR: continue
+            if o[0] == K_REC:
+                if not same_layout(o[7], seen + (ti,)): return False
+                continue
+            if o[0] == K_BITS and o[8] == o[9]: continue
+            return False
+        return True
+    prev = None
+    for sy in syms:
+        ok = (same_layout(sy['tid']) and sy['name'] not in DECLARED_ONLY and sy['hostsize'] >= sy['n64ext'])
+        if (prev is not None and ok and prev['ok'] and sy['image'] == prev['sy']['image']
+                and sy['bss'] == prev['sy']['bss'] and sy['addr'] == prev['end']
+                and (sy['bss'] or sy['rom'] == prev['rom'] + (sy['addr'] - prev['base']['addr']))):
+            base = prev['base']
+            off = sy['addr'] - base['addr']
+            sy['in_block'] = (base['name'], off)
+            aliases.append((sy['name'], base['name'], off)); report['same-layout neighbour placed in one block'] += 1
+            base['hostsize'] = max(base['hostsize'], off + sy['hostsize'])
+            prev = dict(sy=sy, base=base, ok=True, end=sy['addr'] + max(sy['n64ext'], sy['hostsize']) if sy['bss'] else sy['addr'] + sy['n64ext'], rom=base['rom'])
+            continue
+        prev = dict(sy=sy, base=sy, ok=ok, end=sy['addr'] + (max(sy['n64ext'], sy['hostsize']) if sy['bss'] else sy['n64ext']), rom=sy['rom'])
+
     # host functions with an N64 address (function pointers in data)
     funcs = []
     for im in image_names:
@@ -532,6 +568,8 @@ def main():
         w('// No ROM data here: storage is filled at runtime from the user\'s ROM (src/port/data_lift.c).\n')
         w('#include <stdint.h>\n#include <stddef.h>\n#include "data_lift.h"\n\n')
         for sy in syms:
+            if 'in_block' in sy:  # storage inside an earlier neighbour's block (an alias, lift_aliases.ld)
+                w('extern unsigned char %s[];\n' % sy['name']); continue
             w('LIFT_STORAGE(%s, %d);\n' % (sy['name'], max(sy['hostsize'], 1)))
         w('\nconst LiftType gLiftTypes[] = {\n')
         opi = 0; allops = []

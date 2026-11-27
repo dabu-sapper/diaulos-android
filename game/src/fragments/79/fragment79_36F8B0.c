@@ -61,7 +61,7 @@ s32 func_8410009C(u8 *arg0) {
 
 extern u8 *D_8418C950;
 extern s32 D_8418C954;
-extern u8 *main_pool_alloc(s32 arg0, s32 arg1);
+// PORT: main_pool_alloc is declared in main_pool.h
 void func_84100134(void) {
     D_8418C950 = main_pool_alloc(0xB6D0, 0);
     _bzero(D_8418C950, 0xB6D0);
@@ -1432,7 +1432,7 @@ void func_84102E84(u16 arg0, u8 *arg1) {
 
 extern Gfx *D_800D0510;
 extern u8 *D_8418CA20[];
-extern void *func_80003240();
+// PORT: func_80003240 is declared in memmap.h
 extern void func_8100348C();
 extern void func_84102E84(u16, u8 *);
 void func_841031F4(u8 *record, void *arg1, s32 matrix) {
@@ -1462,7 +1462,7 @@ void func_841031F4(u8 *record, void *arg1, s32 matrix) {
 
 extern Gfx *D_800D0510;
 extern u8 *D_8418CB88;
-extern void *func_80003240();
+// PORT: func_80003240 is declared in memmap.h
 extern void func_8100348C();
 extern void func_84102E84(u16, u8 *);
 void func_841032F0(u8 *record, s32 matrix) {

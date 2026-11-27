@@ -12,7 +12,7 @@ void Gfx_SetScissorRect(Gfx**, s16, s16, s16, s16);
 #ifdef VERSION_US
 extern u8 *D_88234564;
 extern void Util_Free(void *);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_8821CE40(s32);
 extern s32 D_88234560;
 extern s32 func_8821BA34(u16, void *);
@@ -61,7 +61,7 @@ extern u16 D_8800EF42;
 extern u16 D_8800EF44;
 extern void D_88000E4C(void);
 extern void *D_80087200;
-extern s32 main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 extern s32 mem_pool_try_init(s32, s32);
 struct MemPool3A00;
 extern void *mem_pool_alloc(struct MemPool3A00 *, s32);

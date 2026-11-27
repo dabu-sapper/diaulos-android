@@ -780,7 +780,7 @@ s32 func_800506A4(u8 *arg0) {
 extern s32 D_801281B4;
 extern u8 D_815097B0[];
 extern u8 D_800CD020[];
-extern void *func_80003240();
+// PORT: func_80003240 is declared in memmap.h
 extern void Sched_InitClientQueue();
 extern void func_80005568();
 extern void func_80004F34();
@@ -824,9 +824,9 @@ loop:
 #endif
 
 #ifdef VERSION_US
-extern s32 main_pool_alloc(s32, s32);
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_alloc is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern s32 func_80064C88(void);
 extern s32 func_8005A014(s32);
 extern u8 *func_8006218C(s32, s32, s32, s32);
@@ -882,8 +882,8 @@ extern u8 D_801281B8;
 extern u8 D_81500000[];
 extern u8 D_15877A0[];
 extern u8 D_15B9B60[];
-extern void main_pool_push_state(s32);
-extern s32 main_pool_alloc(s32, s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_alloc is declared in main_pool.h
 extern void Fragment_Load(s32, void *, void *);
 extern s32 func_80047524(void);
 extern s32 func_80047558(s32, s32);
@@ -931,7 +931,7 @@ extern u8 D_801281B8;
 extern u8 GbTower_SetPollMask(u8);
 extern void Display_ApplyPendingVideoMode(void);
 extern void func_800055B0();
-extern void main_pool_pop_state();
+// PORT: main_pool_pop_state is declared in main_pool.h
 typedef struct Copy8_80050B40 { u8 bytes[8]; } Copy8_80050B40;
 void func_80050B40(void *arg0) {
     *(Copy8_80050B40 *)arg0 = *(Copy8_80050B40 *)((u8 *)D_801281B0 + 0x2208);

@@ -4,7 +4,7 @@
 #ifdef VERSION_US
 void func_87F0A5F0(s32 arg0) { s32 sp18[2]; _bcopy(&arg0, &sp18[0], 4); }
 
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern s32 MainPool_AllocState(s32, s32);
 extern s32 MainPool_AllocAligned(s32, s32, s32);
 extern void MainPool_FinalizeAllocation(s32);

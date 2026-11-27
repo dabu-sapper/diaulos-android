@@ -1439,8 +1439,8 @@ void func_8F8031F8(s32 id) {
     D_8F809FF0 = func_8005DA1C(D_8F809F98);
 }
 
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern s32 func_8005D8C0(void);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);

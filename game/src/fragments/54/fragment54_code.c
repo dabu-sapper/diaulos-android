@@ -5,7 +5,7 @@
 u8* MainPool_AllocState(s32, s32);
 void func_800086A4(s32);
 void func_80064D28(void);
-s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 
@@ -3090,8 +3090,8 @@ extern void func_87F00030();
 extern void func_87F01F34(void *);
 extern void func_87F06EAC(s32, s32 *, void *);
 extern void func_87F0F480(void *);
-extern void main_pool_pop_state(s32);
-extern void main_pool_push_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
 extern u8 D_446E30;
 extern s32 D_86606814;
 extern u8 D_86607320;

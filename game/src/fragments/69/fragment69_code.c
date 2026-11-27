@@ -13,8 +13,8 @@ s32 func_8004C09C(u16);
 void func_8004C398(void);
 s32 func_8004C8C0(s32);
 u8* func_8004D878(u8*, s32, u8*);
-s32 main_pool_pop_state(s32);
-s32 main_pool_push_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
 void* StageContext_Allocate(s8, s8, s8, s8, s8, s32);
 
 
@@ -609,7 +609,7 @@ extern u8 D_8F1DF288[];
 extern s32 D_8F1DECA4;
 extern Unk8F101318_AnimRec *D_8F1DECA0;
 extern Frag69Vec3s D_800948DC;
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern void *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern void ModelRenderer_InitDisplayRoots(void);

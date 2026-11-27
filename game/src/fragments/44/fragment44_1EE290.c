@@ -264,7 +264,7 @@ extern s32 func_8AF00360(s32);
 extern void func_8AC00FFC(s32);
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern u8 *MainPool_AllocState(s32, s32);
 extern s32 func_8004EB58(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
@@ -308,7 +308,7 @@ extern s32 func_8AF00360(s32);
 extern void func_8AC00FFC(s32);
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern u8 *MainPool_AllocState(s32, s32);
 extern s32 func_8004EB58(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
@@ -1305,8 +1305,8 @@ extern s16 *D_8AF2BA90[];
 extern s32 D_8AF2BA68;
 extern u8 D_8AF2BE88[];
 extern void func_8AC00FEC(void);
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);

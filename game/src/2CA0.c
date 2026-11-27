@@ -1,76 +1,73 @@
 #include "global.h"
 
 #ifdef VERSION_US
-extern u8 D_800CC5B0[]; void Memmap_SetSegmentMap(s32 index, s32 value1, s32 value2) { *(s32 *)(D_800CC5B0 + index * 8) = value1; *(s32 *)(D_800CC5B0 + index * 8 + 4) = value2; }
+// PORT: the segment and fragment maps hold host pointers. On the N64 they are s32 pairs at D_800CC5B0 (16 segments)
+// and D_800CC630 (240 fragments); the port keeps its own typed tables (game/include/memmap.h), and the code below is
+// the decomp's with uintptr_t addresses, following Stadium 1's src/memmap.c, which this file matches.
+struct MemoryMap gSegments[16];
+struct MemoryMap gFragments[240];
 
-extern u8 D_800CC5B0[]; s32 Memmap_GetSegmentBaseVaddr(s32 index) { return *(s32 *)(D_800CC5B0 + index * 8); }
+void Memmap_SetSegmentMap(u32 id, uintptr_t vaddr, size_t size) {
+    // PORT: translated display lists depend on these maps. Menus set the same map again every frame: only a change
+    // flushes them
+    if (gSegments[id].vaddr != vaddr || gSegments[id].size != size) {
+        Port_GfxFlushCache();
+    }
+    gSegments[id].vaddr = vaddr;
+    gSegments[id].size = size;
+}
 
-extern u8 D_800CC5B0[];
-u32 Memmap_GetSegmentVaddr(u32 mask) {
+uintptr_t Memmap_GetSegmentBaseVaddr(u32 id) {
+    return gSegments[id].vaddr;
+}
+
+uintptr_t Memmap_GetSegmentVaddr(uintptr_t mask) {
     if ((mask >> 0x1C) == 0) {
         u32 id = (mask & 0x0F000000) >> 0x18;
         u32 value = mask & 0x00FFFFFF;
-        if (*(u32 *)(D_800CC5B0 + id * 8) != 0) {
-            mask = *(u32 *)(D_800CC5B0 + id * 8) + value;
+        if (gSegments[id].vaddr != 0) {
+            mask = gSegments[id].vaddr + value;
         }
     }
     return mask;
 }
 
-s32 Memmap_GetSegmentVaddrMask(s32 arg0, s32 arg1) {
-    u8 *ptr = D_800CC5B0 + arg0 * 8;
-    u32 offset = (u32)arg1 - *(u32 *)(ptr + 0);
-    if (offset >= *(u32 *)(ptr + 4)) return 0;
-    return (arg0 << 24) | offset;
+u32 Memmap_GetSegmentVaddrMask(u32 i, uintptr_t addr) {
+    struct MemoryMap* entry = &gSegments[i];
+    size_t offset = addr - entry->vaddr;
+
+    if (offset >= entry->size) {
+        return 0;
+    }
+    return (i << 24) | offset;
 }
 
-extern u8 D_800CC5B0[]; void Memmap_ClearSegmentMemmap(s32 index) { *(s32 *)(D_800CC5B0 + index * 8) = 0; *(s32 *)(D_800CC5B0 + index * 8 + 4) = 0; }
-
-extern u8 D_800CC5B0[];
-extern u8 D_800CC630[];
-typedef struct SegmentEntry2CA0 {
-    void *base;
-    u32 size;
-} SegmentEntry2CA0;
+void Memmap_ClearSegmentMemmap(u32 id) {
+    Port_GfxFlushCache(); // PORT: translated display lists depend on these maps
+    gSegments[id].vaddr = 0;
+    gSegments[id].size = 0;
+}
 
 void Memmap_SetSegments(Gfx **gdl_p) {
-    SegmentEntry2CA0 *entry;
     Gfx *gdl;
     u32 segment;
 
     gdl = *gdl_p;
-    entry = (SegmentEntry2CA0 *)D_800CC5B0;
     for (segment = 0; segment < 16; segment++) {
-        gSPSegment(gdl++, segment, osVirtualToPhysical(entry[segment].base));
+        gSPSegment(gdl++, segment, gSegments[segment].vaddr); // PORT: the full host pointer, not a physical address
     }
     *gdl_p = gdl;
 }
 
-extern u32 Memmap_GetFragmentVaddr(u32);
-extern void Memmap_SetFragmentMap(s32, s32, s32);
-typedef struct MemmapFragment {
-    u32 inst[2];
-    char magic[8];
-    u32 headerSize;
-    u32 relocOffset;
-    u32 sizeInRom;
-    u32 sizeInRam;
-    char data[1];
-} MemmapFragment;
-
-typedef struct MemmapRelocTable {
-    u32 nRelocations;
-    u32 relocations[1];
-} MemmapRelocTable;
-
-void Memmap_RelocateFragment(u32 id, MemmapFragment *fragment) {
+void Memmap_RelocateFragment(u32 id, void *fragmentArg) {
+    struct Fragment *fragment = fragmentArg;
     u32 isLoNeg;
     u32 *luiRefs[32];
     u32 luiVals[32];
     u32 *luiInstRef;
     u32 *relocDataP;
     u32 relocSize;
-    MemmapRelocTable *relocInfo;
+    struct RelocTable *relocInfo;
     UNUSED u32 relocOffset;
     u32 reloc;
     u32 temp_v0_5;
@@ -78,32 +75,38 @@ void Memmap_RelocateFragment(u32 id, MemmapFragment *fragment) {
     u32 *regValP;
     UNUSED s32 pad;
 
+    Memmap_NormalizeFragmentHeader(fragment); // PORT: the header words are big-endian until swapped once
     relocOffset = fragment->relocOffset;
     relocSize = fragment->sizeInRam - fragment->relocOffset;
-    relocInfo = (MemmapRelocTable *)((u32)fragment->relocOffset + (u32)fragment);
+    relocInfo = (struct RelocTable *)((uintptr_t)fragment->relocOffset + (uintptr_t)fragment);
 
     osInvalICache(fragment, fragment->sizeInRam);
     osInvalDCache(fragment, fragment->sizeInRam);
-    Memmap_SetFragmentMap(id, (u32)fragment, fragment->sizeInRam);
+    Memmap_SetFragmentMap(id, (uintptr_t)fragment, fragment->sizeInRam);
+#ifdef PORT_STATIC_FRAGMENTS
+    // PORT: fragment code is linked into the executable, so there is nothing to relocate. The image stays as loaded
+    // (data blobs are read from it; their words still hold link-time addresses).
+    return;
+#endif
 
     for (i = 0; i < relocInfo->nRelocations; i++) {
         reloc = relocInfo->relocations[i];
-        relocDataP = (u32 *)((reloc & 0xFFFFFF) + (u32)fragment);
+        relocDataP = (u32 *)((reloc & 0xFFFFFF) + (uintptr_t)fragment);
 
         switch ((reloc & 0x7F000000) >> 24) {
-            case 2:
+            case R_MIPS_32:
                 *relocDataP = Memmap_GetFragmentVaddr(*relocDataP);
                 break;
-            case 4:
+            case R_MIPS_26:
                 *relocDataP =
                     (((u32)(Memmap_GetFragmentVaddr(((*relocDataP * 4) & 0x0FFFFFFC) + 0x80000000) & 0x0FFFFFFF) >> 2) |
                      (*relocDataP & 0xFC000000));
                 break;
-            case 5:
+            case R_MIPS_HI16:
                 luiRefs[(*relocDataP >> 0x10) & 0x1F] = relocDataP;
                 luiVals[(*relocDataP >> 0x10) & 0x1F] = *relocDataP;
                 break;
-            case 6:
+            case R_MIPS_LO16:
                 luiInstRef = luiRefs[(*relocDataP >> 0x15) & 0x1F];
                 regValP = &luiVals[(*relocDataP >> 0x15) & 0x1F];
 
@@ -115,51 +118,59 @@ void Memmap_RelocateFragment(u32 id, MemmapFragment *fragment) {
         }
     }
     if (relocSize != 0) {
-        _bzero((void *)((u32)fragment->relocOffset + (u32)fragment), relocSize);
+        bzero((void *)((uintptr_t)fragment->relocOffset + (uintptr_t)fragment), relocSize);
     }
     osWritebackDCache(fragment, fragment->sizeInRam);
 }
 
-extern u8 D_800CC630[]; void Memmap_SetFragmentMap(s32 index, s32 value1, s32 value2) { *(s32 *)(D_800CC630 + index * 8) = value1; *(s32 *)(D_800CC630 + index * 8 + 4) = value2; }
+void Memmap_SetFragmentMap(u32 id, uintptr_t vaddr, size_t size) {
+    if (id >= 240) { // PORT: guard the host table
+        return;
+    }
+    Port_GfxFlushCache(); // PORT: translated display lists depend on these maps
+    gFragments[id].vaddr = vaddr;
+    gFragments[id].size = size;
+}
 
-extern u8 D_800CC630[]; s32 Memmap_GetFragmentBaseVaddr(s32 index) { return *(s32 *)(D_800CC630 + index * 8); }
+uintptr_t Memmap_GetFragmentBaseVaddr(u32 id) {
+    return gFragments[id].vaddr;
+}
 
-u32 Memmap_GetFragmentVaddr(u32 arg0) {
-    u32 index;
-    u32 value;
+uintptr_t Memmap_GetFragmentVaddr(uintptr_t addr) {
+    if ((addr >= 0x81000000U) && (addr < 0x90000000U)) {
+        u32 index = ((addr & 0x0FF00000) >> 0x14) - 0x10;
+        u32 value = addr & 0xFFFFF;
 
-    if ((arg0 >= 0x81000000U) && (arg0 < 0x90000000U)) {
-        index = ((arg0 & 0x0FF00000) >> 0x14) - 0x10;
-        value = arg0 & 0xFFFFF;
-        if (*(u32 *)(D_800CC630 + index * 8) != 0) {
-            arg0 = *(u32 *)(D_800CC630 + index * 8) + value;
+        if (gFragments[index].vaddr != 0) {
+            addr = gFragments[index].vaddr + value;
         }
     }
-    return arg0;
+    return addr;
 }
 
-extern u8 D_800CC630[];
-s32 Memmap_GetFragmentVaddrMask(s32 arg0, s32 arg1) {
-    u8 *ptr = D_800CC630 + arg0 * 8;
-    u32 offset = (u32)arg1 - *(u32 *)(ptr + 0);
-    if (offset >= *(u32 *)(ptr + 4)) return 0;
-    return (((arg0 + 0x10) << 20) | 0x80000000) | offset;
+u32 Memmap_GetFragmentVaddrMask(u32 i, uintptr_t addr) {
+    struct MemoryMap *entry = &gFragments[i];
+    size_t offset = addr - entry->vaddr;
+
+    if (offset >= entry->size) {
+        return 0;
+    }
+    return (((i + 0x10) << 20) | 0x80000000) | offset;
 }
 
-extern u8 D_800CC630[]; void Memmap_ClearFragmentMemmap(s32 index) { *(s32 *)(D_800CC630 + index * 8) = 0; *(s32 *)(D_800CC630 + index * 8 + 4) = 0; }
+void Memmap_ClearFragmentMemmap(u32 id) {
+    Port_GfxFlushCache(); // PORT: translated display lists depend on these maps
+    gFragments[id].vaddr = 0;
+    gFragments[id].size = 0;
+}
 
-u32 Memmap_GetLoadedFragmentVaddr(u32 addr) {
-    typedef struct {
-        u32 vaddr;
-        u32 size;
-    } MemmapEntry;
-    MemmapEntry *fraglist;
+uintptr_t Memmap_GetLoadedFragmentVaddr(uintptr_t addr) {
+    struct MemoryMap *fraglist;
     s32 i;
-    s32 j;
 
-    for (i = 0, fraglist = (MemmapEntry *)D_800CC630; i < 0xF0; i++, fraglist++) {
+    for (i = 0, fraglist = gFragments; i < 0xF0; i++, fraglist++) {
         if (addr >= fraglist->vaddr) {
-            u32 diff = addr - fraglist->vaddr;
+            size_t diff = addr - fraglist->vaddr;
             if (diff < fraglist->size) {
                 return ((i + 0x10) << 0x14) | 0x80000000 | diff;
             }

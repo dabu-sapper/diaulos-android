@@ -292,7 +292,7 @@ void func_87F029B8(s32 arg0, u8 arg1) {
     func_87F029EC(&D_87F119C0, (u8 *)arg0, arg1);
 }
 
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern u8 *MainPool_AllocState(s32, s32);
 extern s32 MainPool_AllocAligned(void *, s32, s32);
 extern void *process_geo_layout(void *, void *);

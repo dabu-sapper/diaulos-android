@@ -1,7 +1,7 @@
 #include "229E0.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void Memmap_RelocateFragment(u32, void*);
+// PORT: Memmap_RelocateFragment is declared in memmap.h
 
 
 #ifdef VERSION_US

@@ -63,7 +63,7 @@ extern s32 D_8AB16F78;
 extern s32 func_8004C8C0(s32);
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(s32, s32);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 extern void *func_8004EB58(s32, s32);

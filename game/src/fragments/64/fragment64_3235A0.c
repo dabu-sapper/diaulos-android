@@ -289,7 +289,7 @@ extern s32 func_8004DCFC(u8 *cursor, s32 *errors);
 // implicit int result also keeps v0 reserved after the call (score 15).
 extern void MainPool_FinalizeAllocation(void *block);
 extern u8 *MainPool_AllocState(s32 size, s32 align);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 
 
 

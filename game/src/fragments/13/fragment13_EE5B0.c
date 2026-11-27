@@ -110,7 +110,7 @@ extern s32 func_82400020(void *);
 extern void func_82400108(void *);
 extern void Fragment13_InitGroupState(u8 *, s32, s32, s32);
 extern void Fragment13_SyncSceneSelections(u8 *, void *, void *);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 extern void ModelRenderer_InitDisplayRoots(void);
@@ -246,8 +246,8 @@ void func_824009AC(void) {
 }
 
 /* mkdraft:func_82400A9C begin */
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);

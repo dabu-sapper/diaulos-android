@@ -18,9 +18,9 @@ typedef struct {
 } F64Image;
 extern void func_87F09120(Gfx **, u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_87F09504(Gfx **, u8 *, s32, s32, u32, u32, u32, u32, u32, u32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 main_pool_get_available(void);
-extern s32 main_pool_alloc(s32, s32);
-extern void main_pool_try_free(void *);
+// PORT: main_pool_get_available is declared in main_pool.h
+// PORT: main_pool_alloc is declared in main_pool.h
+// PORT: main_pool_try_free is declared in main_pool.h
 s32 func_87F08280(F64Rec *arg0, s32 arg1, F64Image *arg2, u8 *arg3, Vtx *arg4, s32 arg5) {
     s32 i;
     F64Image *img;
@@ -166,7 +166,7 @@ typedef struct unk_func_87F08A94 {
     f32 unk_08;
     f32 unk_0C;
 } unk_func_87F08A94;
-extern s32 main_pool_alloc(s32, s32);
+// PORT: main_pool_alloc is declared in main_pool.h
 s32 func_87F08A94(unk_func_87F08A94 *arg0, u16 *arg1) {
     Vtx *var_s1;
     s32 var_s2;

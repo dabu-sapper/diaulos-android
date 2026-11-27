@@ -194,3 +194,32 @@ void rmonPrintf(const char* fmt, ...) {
     vfprintf(stderr, fmt, args);
     va_end(args);
 }
+
+// ---- Stadium 2 -------------------------------------------------------------------------------------------------------
+void _bzero(void* p, int n) { memset(p, 0, (size_t)n); }
+int _bcmp(const void* a, const void* b, int n) { return memcmp(a, b, (size_t)n) != 0; }
+void osSyncPrintf(const char* fmt, ...) { (void)fmt; }
+// osInitialize's common part (the port's osInitialize is empty too: os_devices.cpp)
+void __osInitialize_common(void) {}
+
+// TODO(port): the Transfer Pak. Until it is emulated, no controller has one: the game reads PFS_ERR_NOPACK (1).
+s32 osGbpakInit(void* mq, void* pfs, int channel) { (void)mq; (void)pfs; (void)channel; return 1; }
+s32 osGbpakPower(void* pfs, s32 flag) { (void)pfs; (void)flag; return 1; }
+s32 osGbpakGetStatus(void* pfs, u8* status) { (void)pfs; if (status) *status = 0; return 1; }
+s32 osGbpakReadWrite(void* pfs, uint16_t flag, uint16_t address, u8* buffer, uint16_t size) {
+    (void)pfs; (void)flag; (void)address; (void)buffer; (void)size;
+    return 1;
+}
+s32 osGbpakReadId(void* pfs, void* id, u8* status) { (void)pfs; (void)id; if (status) *status = 0; return 1; }
+s32 osGbpakCheckConnector(void* pfs, u8* status) { (void)pfs; if (status) *status = 0; return 1; }
+// No Controller Pak either: no bit set in the pattern
+s32 osPfsIsPlug(void* mq, u8* pattern) { (void)mq; if (pattern) *pattern = 0; return 0; }
+
+// Plethron's battle cross-check and route tools (xcheck.cpp) are not part of Diaulos yet: always inactive
+int Port_XcheckAnimActive(void) { return 0; }
+const char* Port_XcheckFramePath(void) { return NULL; }
+int Port_XcheckWantDraw(void) { return 0; }
+int Port_BattleBootActive(void) { return 0; }
+const char* Port_BattleFramePath(int* w, int* h) { (void)w; (void)h; return NULL; }
+void Port_BattleFrameWritten(void) {}
+int Port_MoveCoverageState(char* buf, int size) { (void)buf; (void)size; return 0; }

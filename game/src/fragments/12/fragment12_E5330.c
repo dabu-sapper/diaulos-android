@@ -33,7 +33,7 @@ void func_81400098(s32 arg0) {
     );
 }
 
-s32 main_pool_get_available();
+// PORT: main_pool_get_available is declared in main_pool.h
 s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 extern void func_81406AAC(s32 *, s32);
@@ -177,8 +177,8 @@ s32 func_81400398(void *arg0) {
     return func_8004D690(var_a1);
 }
 
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_8004C09C(s32);

@@ -38,7 +38,7 @@ void func_87E00030(void) {
 extern void func_8004C8C0();
 void func_87E00044(void) { func_8004C8C0(260); func_8004C8C0(424); }
 
-extern s32 main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 extern void func_87E02794(void *, s32);
 extern void func_87E03594(void *, s32);
 extern void func_87E0520C(void *, s32);
@@ -52,7 +52,7 @@ void func_87E0006C(void) {
 }
 
 extern void func_87E01628();
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 
 void func_87E000D4(void) {
     func_87E01628();
@@ -150,7 +150,7 @@ void func_87E00360(void) {
     }
 }
 
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern void *MainPool_AllocState(s32, s32);
 extern s32 process_geo_layout(void *, void *);
 extern void MainPool_FinalizeAllocation(void *);

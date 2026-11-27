@@ -247,7 +247,7 @@ extern s32 D_84195208[];
 extern s32 D_841951F8[];
 extern s32 D_84195200[];
 extern u8 *D_84193FA0;
-extern void *main_pool_alloc(s32, s32);
+// PORT: main_pool_alloc is declared in main_pool.h
 void BattleAnim_AllocateSideObjects(void) {
     D_84191200[0] = main_pool_alloc(2040, 0);
     D_84191200[1] = main_pool_alloc(2040, 0);

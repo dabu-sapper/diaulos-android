@@ -875,7 +875,7 @@ void Fragment6_InitializeSelectionState(void *arg0, void *memory, s32 setup_addr
     func_83100E98(state, (u8)D_8009F864);
 }
 
-extern void main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 extern void func_8004C09C(s32);
 extern void *func_8004D690(s32);
 extern void func_8004C8C0(s32);
@@ -920,7 +920,7 @@ extern void WidgetDefinitions_Draw(void *);
 extern void func_80008648(void);
 extern void StageLoader_WaitForRetrace(void);
 extern void func_8004C398();
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
 extern void func_83101D74(void *);
 extern void func_80008624(void);
@@ -1010,7 +1010,7 @@ void func_83102080(s32 arg0, s32 arg1) {
 
 extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void func_80055948(s32);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern u8 *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
@@ -1063,8 +1063,8 @@ void func_831021E8(s32 arg0, s32 arg1) {
 
 extern void func_83102080(s32, s32);
 extern void func_831020D0(s32, s32);
-extern void main_pool_pop_state(s32);
-extern void main_pool_push_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
 s32 fragment6_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x4642534C);
     func_831020D0(arg0, arg1);

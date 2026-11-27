@@ -272,7 +272,7 @@ void func_8600BA50(void) {
 }
 
 #include "color_adjustment.h"
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern u8 *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern s32 func_8004DDF4(s32);

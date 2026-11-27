@@ -160,7 +160,7 @@ void Fragment64_DrawExpandingPanel(Fragment64MotionState *state) {
 
 extern void func_87F0E390(u8 *, s32);
 extern s32 func_8004DC6C(s32);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern u8 *MainPool_AllocState(s32, s32);
 extern s32 func_8004EB58(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);

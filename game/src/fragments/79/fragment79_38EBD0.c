@@ -90,7 +90,7 @@ void func_8411F558(u8 *arg0, s32 arg1) {
     arg0[1] |= 0x10;
 }
 
-extern u8 *main_pool_alloc(s32, s32);
+// PORT: main_pool_alloc is declared in main_pool.h
 extern u8 *D_84193F80[2];
 extern u8 *D_84193F88;
 extern u8 *D_84193F8C;

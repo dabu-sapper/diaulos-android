@@ -882,7 +882,7 @@ void func_82902714(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_8290277C begin */
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern u8 *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(u8 *);
 extern void ModelRenderer_InitDisplayRoots(void);

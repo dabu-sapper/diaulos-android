@@ -177,8 +177,8 @@ void func_8F6004D4(void) {
 
 extern void func_8004E0F0(u8 *, s32, s32);
 extern void func_80003F74(u8 *, u8 *, u8 *, s32);
-extern s32 main_pool_alloc(s32, s32);
-extern s32 main_pool_try_free(s32);
+// PORT: main_pool_alloc is declared in main_pool.h
+// PORT: main_pool_try_free is declared in main_pool.h
 
 // Archive header at the input state's +0x28: `data` is the payload base and each 16-byte entry
 // from +0x10 holds that image's offset into it.
@@ -355,8 +355,8 @@ extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
 extern void func_8F60051C(void);
 extern s8 D_8F600BFF;
-extern void main_pool_pop_state(s32);
-extern s32 main_pool_push_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
 void func_8F6009F0(void) {
     s32 state = 0;
     s32 repeat;

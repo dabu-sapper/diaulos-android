@@ -3,8 +3,8 @@
 
 #ifdef VERSION_US
 extern u8 D_801281F0[];
-extern s32 main_pool_push_state();
-extern s32 main_pool_pop_state();
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_8004C594();
 extern void func_8004C8A0();
 extern void func_8005487C();
@@ -1819,7 +1819,7 @@ void Save_ResetBank(s32 arg0, u32 arg1) {
     }
 }
 
-extern s32 main_pool_alloc_with_func(s32, s32, s32, s32);
+// PORT: main_pool_alloc_with_func is declared in main_pool.h
 extern s32 func_80003E84(s32, s32, s32, s32);
 extern s32 D_800972B0[];
 extern u8 D_801281C0;

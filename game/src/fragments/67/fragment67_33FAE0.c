@@ -174,12 +174,12 @@ void func_829033DC(f32 *arg0, f32 arg1, f32 arg2) {
 #endif
 
 #ifdef VERSION_US
-s32 main_pool_get_available();
+// PORT: main_pool_get_available is declared in main_pool.h
 s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 void *func_80004B4C(s32, s32);
 extern void func_829061CC(s32, void *, s32 (*)(s32, s32));
-extern void main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 extern s32 D_82919D14;
 extern s32 D_82919D24;
 void func_82903444(void) {
@@ -1417,7 +1417,7 @@ extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_829054F8(void);
 extern void func_829051AC(void);
 extern u8 D_1000000[];

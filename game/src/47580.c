@@ -2,7 +2,7 @@
 #include <stdarg.h>
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-s32 main_pool_try_free(s32);
+// PORT: main_pool_try_free is declared in main_pool.h
 
 
 
@@ -14,8 +14,8 @@ struct FontHeightRecord {
     s32 unk08;
 };
 
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern u8 *func_800042C0(u8 *, u8 *, s32, s32);
 extern u32 D_437670;
 extern u32 D_437750;
@@ -435,7 +435,7 @@ void Font_FreeSetAsset(s32 arg0, s32 arg1)
 
 extern u8 *func_80047558(s32, s32);
 extern u16 D_80126F5A;
-extern u8 *main_pool_set_func(u8 *, s32, s32);
+// PORT: main_pool_set_func is declared in main_pool.h
 void func_80047398(s32 font, s32 width, s32 height) {
     s32 index;
     struct FontHeightRecord *record;
@@ -493,7 +493,7 @@ u8 *func_80047558(s32 arg0, s32 arg1) {
 }
 
 void func_80047670(void);
-extern s32 main_pool_alloc_with_func(s32, s32, s32, s32);
+// PORT: main_pool_alloc_with_func is declared in main_pool.h
 u8 *func_80047588(s32 flags, s32 side) {
     D_80126F50 = (u8 *)main_pool_alloc_with_func(0x80, side, 0x50524E54, (s32)func_80047348);
     if (D_80126F50 != NULL) {

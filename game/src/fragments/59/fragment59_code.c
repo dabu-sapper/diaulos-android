@@ -348,7 +348,7 @@ typedef struct {
 extern s32 func_80001FF0(void);
 extern void func_87F0C650(u8 *);
 extern void func_87F0C694(u8 *, s32);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern s32 MainPool_AllocState(s32, s32);
 extern s32 process_geo_layout(s32, void *);
 extern s32 func_8004EB58(s32, s32);
@@ -1188,8 +1188,8 @@ extern s32 D_1000000;
 extern u8 D_446E30[];
 extern u8 D_447D00[];
 
-extern s32 main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_80027EE0(s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);

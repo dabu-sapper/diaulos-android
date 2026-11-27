@@ -1,7 +1,7 @@
 #include "global.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-u32 func_80003240(u32);
+// PORT: func_80003240 is declared in memmap.h
 
 
 

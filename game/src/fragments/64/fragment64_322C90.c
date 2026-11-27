@@ -10,7 +10,7 @@ void fragment64_main(s32 value) {
 extern u8 D_87F11770[];
 extern u8 D_87F0F5B8[];
 extern u8 D_87F11750[];
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern u8 *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern void *process_geo_layout(void *, void *);

@@ -68,8 +68,8 @@ extern void func_88506618(void);
 extern u8 D_8850D6C8;
 extern s8 D_8850D6C9;
 extern s32 func_88504E94(s32);
-extern s32 main_pool_pop_state(s32);
-extern s32 main_pool_push_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
 extern void func_8005A0F4(s32);
 extern void func_88503830(s32, s32);
 extern void func_88507FA8(s32);

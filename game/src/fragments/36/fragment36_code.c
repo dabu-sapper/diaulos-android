@@ -112,7 +112,7 @@ s32 func_8870032C(void) {
     return result;
 }
 
-extern s32 main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 extern void *Util_Malloc(s32);
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C8C0(u16);
@@ -218,7 +218,7 @@ void func_88700364(u32 mode, u8 *output, u32 callback) {
     D_88701E00->error_flash = 0;
 }
 
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 void Util_Free(s32 arg0);
 s32 func_8000204C(void);
 void func_887009A0(void) {

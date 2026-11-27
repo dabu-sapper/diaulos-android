@@ -630,8 +630,8 @@ s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_80008514(s32);
 extern void func_80008574();
 extern void func_88C015DC();
-extern void main_pool_pop_state(s32);
-extern void main_pool_push_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
 s32 fragment41_main(s32 arg0, s32 arg1) {
     s32 sp24;
 

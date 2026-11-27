@@ -151,7 +151,7 @@ extern u8 fragment11_ROM_START[];
 extern u8 fragment12_ROM_START[];
 extern u8 fragment18_ROM_START[];
 extern u8 fragment19_ROM_START[];
-extern void *main_pool_alloc(s32, s32);
+// PORT: main_pool_alloc is declared in main_pool.h
 extern void func_80068A50(void *, void *);
 extern void Fragment_Load(s32, void *, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, void *);
@@ -204,8 +204,8 @@ extern u8 fragment80_ROM_START[];
 extern u8 fragment81_ROM_START[];
 extern u8 fragment82_ROM_START[];
 
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern SceneContext69650 *BattleScene_ResetParticipantModelFlags(s32);
 extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern void func_8006A180(void);

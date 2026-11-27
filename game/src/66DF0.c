@@ -17,8 +17,8 @@ typedef struct SceneContext661F0 {
     SceneNode661F0 *unk_30;
 } SceneContext661F0;
 extern SceneConfig661F0 D_8009DED0;
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern SceneContext661F0 *BattleScene_ResetParticipantModelFlags(s32);
 extern void *func_8006A1FC(s32);
 extern s32 func_8006A3B8(u16);

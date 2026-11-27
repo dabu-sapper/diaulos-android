@@ -964,7 +964,7 @@ extern u8 D_86306F50[];
 extern u8 D_86306F84[];
 extern u8 D_863075C0[];
 extern u8 D_86307428[];
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern u8 *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern void *process_geo_layout(void *, void *);
@@ -1644,8 +1644,8 @@ extern u8 D_863075E0[];
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_80027EE0(u16);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);

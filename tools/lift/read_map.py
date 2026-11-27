@@ -87,7 +87,7 @@ for line in mp:
     if not m:
         continue
     name, a, expr = m.group(2), int(m.group(1), 16), m.group(3).strip()
-    if not re.match(r"^D_[0-9A-Fa-f]+(_\w+)?$|^func_[0-9A-Fa-f]+$|^[A-Za-z_]\w*$", name) or name.startswith("_"):
+    if not re.match(r"^D_[0-9A-Fa-f]+\w*$|^func_[0-9A-Fa-f]+$|^[A-Za-z_]\w*$", name) or (name.startswith("_") and name != "_gp"):
         continue
     if re.match(r"^\(?[A-Za-z_]\w*(\s*\+\s*(0x[0-9a-fA-F]+|\d+))?\)?;?$", expr):
         placed = False
@@ -96,7 +96,9 @@ for line in mp:
                 if va <= a < va + max(size, 1):
                     v["provided"].setdefault(name, a)
                     placed = True
-        if not placed and a < 0x10000000:
+        # outside every section: a segment address, or another name for an address the decomp assigns outright
+        # (D_86728408x = D_86728408, where D_86728408 = 0x86728408 is fragment55 bss with no section)
+        if not placed and (a < 0x10000000 or name.startswith("D_")):
             absolute[name] = a
     elif re.match(r"^0x[0-9a-fA-F]+;?$", expr):
         absolute[name] = a  # an absolute value: a segment address or ROM offset (D_437610 = 0x437610)

@@ -862,7 +862,7 @@ void func_88503644(void) {
 extern s32 D_880068B4;
 extern void Util_Free(u8 *);
 extern void func_888002DC(void);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 void func_885037EC(void) {
     D_880068B4 = 1;
     Util_Free(D_8850D6D0);
@@ -874,11 +874,11 @@ typedef struct {
     u8 data[0x4C];
 } Fragment34Node;
 extern Fragment34Node D_8800ED50[];
-extern void main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 extern void func_88800020(void);
 extern void *Util_Malloc(s32);
 extern s32 GbSave_GetRecordCapacity(s32);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern s32 MainPool_AllocState(s32, s32);
 extern void *MainPool_AllocAligned(s32, s32, s32);
 extern void MainPool_FinalizeAllocation(s32);

@@ -963,8 +963,8 @@ extern u8 D_80128570[]; s32 func_80059AE0(s32 index) { return (*(u32 *)(D_801285
 extern s32 func_800587BC(s32 arg0);
 extern void func_800596D0(s32 arg0, u32 arg1);
 extern u8 func_8005D92C(s32 index);
-extern s32 main_pool_alloc_with_func(s32, s32, s32, void (*)(s32, u32));
-extern s32 main_pool_try_free(s32);
+// PORT: main_pool_alloc_with_func is declared in main_pool.h
+// PORT: main_pool_try_free is declared in main_pool.h
 extern u8 D_80128570[];
 s8 GbSave_LoadMainSave(s32 port) {
     s32 result = 0;
@@ -1014,8 +1014,8 @@ s8 GbSave_LoadMainSave(s32 port) {
 #endif
 
 #ifdef VERSION_US
-extern s32 main_pool_alloc_with_func(s32, s32, s32, void (*)(s32, u32));
-extern s32 main_pool_try_free(s32);
+// PORT: main_pool_alloc_with_func is declared in main_pool.h
+// PORT: main_pool_try_free is declared in main_pool.h
 extern s32 GbSave_ReadGiftDataAndSyncFlags(s32);
 extern void func_800596D0(s32 arg0, u32 arg1);
 extern u8 D_80128570[];
@@ -1041,8 +1041,8 @@ extern void func_80059670(s32 arg0);
 extern void func_800596D0(s32 arg0, u32 arg1);
 extern void func_8005AFF4(s32 arg0);
 extern s32 func_8005DB84(s32 arg0);
-extern s32 main_pool_alloc_with_func(s32, s32, s32, void (*)(s32, u32));
-extern s32 main_pool_try_free(s32);
+// PORT: main_pool_alloc_with_func is declared in main_pool.h
+// PORT: main_pool_try_free is declared in main_pool.h
 extern u8 D_80128570[];
 s32 func_80059DD0(s32 arg0)
 {

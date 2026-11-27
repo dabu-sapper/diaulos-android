@@ -120,7 +120,7 @@ extern u8 *func_87F0AEC0(void *, void *, s32, s32, s32, s32, s32);
 extern s32 func_87F0AFD0(u8 *, f32 *, f32 *, s16 *);
 extern void func_87F0B2F4(u8 *, s16 *, f32, f32, f32, s32, s32);
 extern void func_87E18504(void);
-extern u8 *main_pool_alloc(s32, s32);
+// PORT: main_pool_alloc is declared in main_pool.h
 
 typedef struct {
     s32 x;
@@ -172,7 +172,7 @@ void func_87E18828(u8 *arg0) {
 }
 
 extern void func_87E01628();
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 
 void func_87E189E8(s32 arg0) {
     func_87E01628();
@@ -206,7 +206,7 @@ M2C_UNK func_87E13480(M2C_UNK);                     /* extern */
 M2C_UNK func_87E13490();                            /* extern */
 M2C_UNK func_87E134C0();                            /* extern */
 void func_87E18828(u8 *arg0);                      /* extern */
-s32 main_pool_get_available();                      /* extern */
+/* PORT: main_pool_get_available is declared in main_pool.h */                      /* extern */
 M2C_UNK main_pool_push_state(M2C_UNK);              /* extern */
 extern M2C_UNK D_87E1B410;
 

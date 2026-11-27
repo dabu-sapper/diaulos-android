@@ -1297,7 +1297,7 @@ void func_82405718(void *dst, void *state) {
     // halves of a run of `la` only while that number stays the same, and retail
     // emits base's addiu after node's and end's. node starts one 56-byte
     // keyframe before base, at D_82408F40.
-    base = D_82408F78; node = (Fragment13ColorKeyframe *) ((u8 *) D_82408F78 - sizeof(Fragment13ColorKeyframe)); end = (Fragment13ColorKeyframe *) jtbl_82409058; do {
+    base = D_82408F78; node = (Fragment13ColorKeyframe *) ((u8 *) D_82408F78 - sizeof(Fragment13ColorKeyframe)); end = (Fragment13ColorKeyframe *) ((u8 *) D_82408F78 + (0x82409058 - 0x82408F78)); /* PORT: jtbl_82409058 is the end of D_82408F78 (no pointers: same layout on the host) */ do {
         if ((phase >= node->start) && (phase < node->end)) {
             *arg0 = node->color;
             return;

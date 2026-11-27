@@ -52,7 +52,7 @@ extern void *func_8004EB58(s32, s32);
 extern s32 func_8005049C(void *, s32);
 extern void Fragment16_InitGridState(void);
 extern s32 func_8200070C(void);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 
 // Fragment 16 (title screen) setup. Resets the menu state words, sets the
 // version-stamp delay D_82001D50 to half the current VI count plus 10, and
@@ -528,8 +528,8 @@ extern u8 D_1000000[];
 extern u8 D_446E30[], D_447D00[];
 extern s32 func_82001A78(void);
 extern void func_82000DE8(void);
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern s32 func_80055948(s32);
 extern void func_8005487C(void *);
 extern void Gfx_InitDisplayListBuffers(s32, s32);

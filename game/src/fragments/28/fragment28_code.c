@@ -2,12 +2,12 @@
 
 
 #ifdef VERSION_US
-extern void main_pool_push_state(s32 arg0);
-extern void main_pool_pop_state(s32 arg0);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1);
 extern void StageContext_Allocate(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 extern s32 func_80047588(s32 arg0, s32 arg1);
-extern u32 D_8FE00118;
+u32 D_8FE00118; // PORT: defined here: the link map places fragment28 at 0, so the lifter cannot give it storage
 extern u8 D_1000000[];
 extern u8 D_81000000[];
 extern u8 D_446E30[];

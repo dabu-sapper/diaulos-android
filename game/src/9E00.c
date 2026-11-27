@@ -2,7 +2,7 @@
 #include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-u32 Memmap_GetLoadedFragmentVaddr(u32);
+// PORT: Memmap_GetLoadedFragmentVaddr is declared in memmap.h
 
 
 

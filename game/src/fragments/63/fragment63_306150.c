@@ -6,7 +6,7 @@ u8* MainPool_AllocState(s32, s32);
 void MainPool_FinalizeAllocation(void*);
 void* func_800071A4(s32, s32, s32, s32, s32);
 s32 func_87F08E7C(u16, u16, u8, u8, s32);
-s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 void* GeoNode_CreateContainer(void*, void*);
 void* process_geo_layout(void*, void*);
 

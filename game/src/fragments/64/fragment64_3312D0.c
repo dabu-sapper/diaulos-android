@@ -66,8 +66,8 @@ s32 func_87F0E6B8(u8 *arg0, s8 arg1, u8 *arg2, s32 arg3, u8 arg4) {
 }
 
 extern s32 GbSave_GetRecordCapacity(s32);
-extern s32 main_pool_alloc(s32, s32);
-extern s32 main_pool_try_free(s32);
+// PORT: main_pool_alloc is declared in main_pool.h
+// PORT: main_pool_try_free is declared in main_pool.h
 extern u8 *func_8006218C(s32, s32, s32, s32);
 extern s8 Deck_ReadEntries(void *, s32, u8 *);
 extern s32 func_80062304(u8 *);
@@ -363,8 +363,8 @@ extern s32 func_8005DED8(s32);
 extern void func_87F0E9D8(void *, void *, s32);
 extern void func_87F0EEFC(void *, s32);
 extern void func_87F0EDDC(void *, u8);
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 
 typedef struct unk_func_87F0EFA0 {
     /* 0x000 */ u8 unk_000[18][0x5C];

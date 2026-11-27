@@ -115,7 +115,7 @@ s16 func_8006DE9C(s16 *arg0, s32 arg1)
 #endif
 
 #ifdef VERSION_US
-extern u32 Memmap_GetSegmentVaddr(u32);
+// PORT: Memmap_GetSegmentVaddr is declared in memmap.h
 extern void func_8006EA18(u8 *model, u8 *transforms, u8 *out);
 extern s16 func_8006DDE8(s16 *arg0, s32 arg1);
 extern void guMtxXFMF(f32 (*arg0)[4], f32, f32, f32, f32 *, f32 *, f32 *);
@@ -236,7 +236,7 @@ typedef struct {
 typedef struct unk_func_8006E1C8 {
     u32 unk_00[8];
 } unk_func_8006E1C8;
-extern u32 Memmap_GetSegmentVaddr(u32);
+// PORT: Memmap_GetSegmentVaddr is declared in memmap.h
 extern VertexNormalCounter *D_80128C70;
 extern Mtx D_80129038;
 void func_8006DEBC(u8 *arg0, u8 *arg1, f32 (*arg2)[4]);
@@ -270,7 +270,7 @@ void func_8006E2D0(void *arg0, void *arg1, void *arg2) {
 #endif
 
 #ifdef VERSION_US
-extern u32 Memmap_GetSegmentVaddr(u32);
+// PORT: Memmap_GetSegmentVaddr is declared in memmap.h
 typedef struct {
     f32 x;
     f32 y;
@@ -497,7 +497,7 @@ void func_8006E944(f32 (*arg0)[4], void *arg1, BlendWeight1F arg2) {
 #endif
 
 #ifdef VERSION_US
-extern u32 Memmap_GetSegmentVaddr(u32);
+// PORT: Memmap_GetSegmentVaddr is declared in memmap.h
 extern s16 Model_GetVertexClass(s16 *arg0, s32 arg1);
 extern s16 func_8006DE74(s16 *arg0, s32 arg1);
 void func_8006EA18(u8 *model, u8 *transforms, u8 *out) {
@@ -919,7 +919,7 @@ void func_8006F548(void *arg0, u8 *arg1, void *arg2, f32 arg3)
 #endif
 
 #ifdef VERSION_US
-extern u32 Memmap_GetSegmentVaddr(u32);
+// PORT: Memmap_GetSegmentVaddr is declared in memmap.h
 void func_8006F658(u8 *arg0, u8 *arg1, f32 arg2) {
     s16 *classes;
     s16 *indices;
@@ -946,7 +946,7 @@ void func_8006F658(u8 *arg0, u8 *arg1, f32 arg2) {
 #endif
 
 #ifdef VERSION_US
-extern u32 Memmap_GetSegmentVaddr(u32);
+// PORT: Memmap_GetSegmentVaddr is declared in memmap.h
 void Model_OffsetVertexHeightsByClass(u8 *arg0, u8 *arg1, f32 arg2) {
     s16 *classes;
     s16 *indices;
@@ -1295,7 +1295,7 @@ void func_8006FF80(Model_8006FF80 *model, Vtx *vtxBuf) {
 #endif
 
 #ifdef VERSION_US
-extern u32 Memmap_GetSegmentVaddr(u32);
+// PORT: Memmap_GetSegmentVaddr is declared in memmap.h
 extern void func_8006FF80();
 extern Mtx D_80129038;
 Gfx *Model_Draw(Gfx *arg0, void *arg1, s32 arg2) {
@@ -1314,11 +1314,11 @@ Gfx *Model_Draw(Gfx *arg0, void *arg1, s32 arg2) {
 #endif
 
 #ifdef VERSION_US
-extern s16 *func_80003240(s32);
+// PORT: func_80003240 is declared in memmap.h
 extern s32 D_8009491C;
 s16 ModelRenderer_GetObjectType(void) {
     s16 result;
-    result = *func_80003240(D_8009491C + 0x1A);
+    result = *(s16 *)func_80003240((uintptr_t)D_8009491C + 0x1A); // PORT: an s16 pointer
     return result;
 }
 #endif
@@ -1345,7 +1345,7 @@ void func_8007074C(void *arg0)
 
       *((s16 *) (((u8 *) state) + 2)) = 0;
       D_80129078 = 0;
-      result = func_80003240((s32) func_81003ECC);
+      result = func_80003240((uintptr_t)func_81003ECC);
       if (result != 0)
       {
         ((void (*)(void *)) result)(arg0);
@@ -1371,7 +1371,7 @@ void func_800707D0(void *arg0) {
             state[3] = 1;
         }
         state[2] = D_80094904[0];
-        ((void (*)(void))func_80003240((s32)func_81003F44))();
+        ((void (*)(void))func_80003240((uintptr_t)func_81003F44))();
     }
 }
 #endif

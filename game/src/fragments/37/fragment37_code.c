@@ -17,7 +17,7 @@ void func_88005B60(s32, void*, void*, void*);
 
 
 #ifdef VERSION_US
-extern void main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 extern void *Util_Malloc(s32);
 extern u8 *D_88804050;
 extern void func_8004C8C0(s32);
@@ -66,7 +66,7 @@ void func_88800020(void) {
 }
 
 extern void Util_Free(void *);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern u8 *D_88804050;
 void func_888002DC(void) {
     Util_Free(D_88804050);

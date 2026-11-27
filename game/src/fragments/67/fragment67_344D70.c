@@ -317,7 +317,7 @@ extern void func_829084E4(s32);
 extern void func_829086F8(void);
 extern void func_82908640(s32);
 extern u8 *MainPool_AllocState(s32, s32);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern s32 process_geo_layout(u8 *, void *);
 // D_8291A962, D_8291AB06, D_8291ACAA and D_8291AE4E are D_8291A7C0.records[0..3].active.
 extern u8 D_8291A962;
@@ -354,8 +354,8 @@ extern void func_80008514(s32);
 extern void func_80008574();
 extern void func_8004C8C0(s32);
 extern void func_8290894C();
-extern void main_pool_pop_state(s32);
-extern void main_pool_push_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
 extern u8 D_446E30;
 extern s32 func_80047588(s32 arg0, s32 arg1);
 extern void func_8004C09C(s32 arg0);

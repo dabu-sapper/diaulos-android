@@ -190,8 +190,8 @@ void func_88D005CC(void) {
     func_88A00D0C(pool);
 }
 
-extern void main_pool_push_state(s32 arg0);
-extern void main_pool_pop_state(s32 arg0);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1);
 extern s32 StageContext_Allocate(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 extern void func_8004C09C(s32 arg0);

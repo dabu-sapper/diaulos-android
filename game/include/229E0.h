@@ -1101,7 +1101,7 @@ typedef struct S1_unk_D_86002F34_00C_060 S1_unk_D_86002F34_00C_060;
 typedef struct S1_unk_D_86002F34_00C_024 S1_unk_D_86002F34_00C_024;
 typedef struct S1_unk_D_86002F34_00C_018 S1_unk_D_86002F34_00C_018;
 typedef s32 (*S1_func_D_86002F34_000_010)(s32, struct S1_GraphNode*);
-extern void *func_80003240();
+// PORT: func_80003240 is declared in memmap.h
 struct S1_GraphNode {
     /* 0x00 */ u8 unk_00;
     /* 0x01 */ u8 unk_01;
@@ -2382,7 +2382,7 @@ extern void GeoRender_BindTexture(SceneMaterialParameters *);
 extern void GeoRender_ApplyMaterialState(void);
 void GeoRender_SubmitMaterial(s16 format, Mtx *matrix) ;
 
-extern u32 Memmap_GetFragmentVaddr(Gfx **);
+// PORT: Memmap_GetFragmentVaddr is declared in memmap.h
 extern void GeoRender_ApplyMaterialState(void);
 extern s32 D_800949A0;
 extern s32 D_801261A4;
@@ -2420,7 +2420,7 @@ s32 ModelAnim_AdvanceCurveFrame(S1_unk_D_86002F58_004_000_040_raw* arg0, u16 arg
 
 extern s32 D_801263E0; void ModelAnim_ResetCurveContext(void) ;
 
-extern void * func_80003240();
+// PORT: func_80003240 is declared in memmap.h
 void func_8003E7B0(S1_unk_D_86002F58_004_000_040_raw *arg0, u16 arg1, s32 arg2) ;
 
 extern s32 D_801263E0; void ModelAnim_EndCurveContext(void) ;
@@ -2549,7 +2549,7 @@ void func_8003F4E8(u8 *arg0, u8 value) ;
 extern void *D_8009491C;
 s32 func_8003F4F4(void *arg0, s32 arg1) ;
 
-extern void *func_80003240();
+// PORT: func_80003240 is declared in memmap.h
 void *func_8003F54C(void *arg0) ;
 
 void func_8003F818(s32 *arg0, s32 arg1) ;
@@ -2585,7 +2585,7 @@ extern s32 D_80126458[];
 extern s16 D_8012651E;
 extern s16 D_80126518;
 extern s32 D_80126520;
-extern void *func_80003240();
+// PORT: func_80003240 is declared in memmap.h
 void geo_layout_cmd_branch_and_link(void)
 ;
 
@@ -2599,13 +2599,13 @@ void func_8003FB2C(void) ;
 extern s32 D_80126520;
 void geo_layout_cmd_jump(void) ;
 
-extern void * func_80003240();
+// PORT: func_80003240 is declared in memmap.h
 extern s16 D_8012651A;
 void func_8003FBE0(void) ;
 
 extern s16 D_8012651A;
 extern s32 D_80126458[];
-extern void * func_80003240();
+// PORT: func_80003240 is declared in memmap.h
 void geo_layout_cmd_27(void)
 ;
 
@@ -2883,7 +2883,7 @@ typedef struct SceneLoadContext {
 } SceneLoadContext;
 void PokeIcon_InitLoadContext(SceneLoadContext *context, s32 flags, s32 modelBufferSize) ;
 
-extern s32 main_pool_alloc(s32, s32);
+// PORT: main_pool_alloc is declared in main_pool.h
 SceneLoadContext *PokeIcon_AllocLoadContext(u32 flags) ;
 
 SceneLoadContext *PokeIcon_AllocSpecialModelContext(u16 modelId) ;
@@ -2897,7 +2897,7 @@ extern u8 fragment27_ROM_START[];
 extern OSThread D_80126530;
 void PokeIcon_InitResourceArchives(void) ;
 
-s32 main_pool_alloc(s32, s32);
+// PORT: main_pool_alloc is declared in main_pool.h
 s32 BinArchive_Open(s32, s32, s32, s32);
 extern s32 D_80126F28;
 extern s32 D_80126F2C;
@@ -2963,7 +2963,7 @@ s32 func_80042A64(s32 arg0) ;
 
 extern void *func_80004B4C(s32 arg0, s32 arg1);
 extern S1_MemoryBlock *MainPool_AllocState(s32 arg0, s32 arg1);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern void MainPool_FinalizeAllocation(S1_MemoryBlock *arg0);
 extern s32 D_80126F24;
 S1_arg1_func_80019420 *BattleAnim_LoadResourceTable(s32 arg0) ;

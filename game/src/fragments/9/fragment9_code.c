@@ -1608,8 +1608,8 @@ void func_8FB033F0(s32 arg0, s32 arg1) {
 
 extern void func_8FB032C4(s32, s32);
 extern void func_8FB03328(s32, s32);
-extern void main_pool_pop_state(s32);
-extern void main_pool_push_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
 s32 fragment9_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x52504D45);
     func_8FB03328(arg0, arg1);

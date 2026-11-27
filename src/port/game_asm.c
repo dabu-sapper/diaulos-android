@@ -2,6 +2,8 @@
 // hand_asm/), translated instruction by instruction. 32-bit wrapping arithmetic and arithmetic shifts are spelled
 // out where the MIPS code relies on them.
 #include "global.h"
+#include <math.h>
+#include <stdio.h>
 
 static u32 Be32(const u8* p) {
     return ((u32)p[0] << 24) | ((u32)p[1] << 16) | ((u32)p[2] << 8) | p[3];
@@ -260,4 +262,39 @@ void func_80021834(void* stateArg, s16* srArg, s16* outArg) {
         *(s32*)(state + 0x140 + i * 4) = v[i];
     }
     *(s16*)(state + 0x164) = (s16)msr;
+}
+
+// ---- hand_asm/C2C0 (func_8000B770): fabsf ---------------------------------------------------------------------------
+f32 func_8000B770(f32 x) {
+    return fabsf(x);
+}
+
+// ---- Not translated yet ---------------------------------------------------------------------------------------------
+// The decomp keeps these as hand-maintained assembly (hand_asm/23D10/func_80024974_manual.s, hand_asm/fragments/17/
+// func_82203E70_manual.s, hand_asm/fragments/49/func_86106784_rodata_manual.s). They are not on the way to the title
+// screen; until they are in C they say so once and do nothing.
+#define PORT_TODO_ASM(name)                                                             \
+    do {                                                                                \
+        static int sSaid;                                                               \
+        if (!sSaid) {                                                                   \
+            sSaid = 1;                                                                  \
+            fprintf(stderr, "[port] %s is still assembly in the decomp: skipped\n", name); \
+        }                                                                               \
+    } while (0)
+
+// TODO(port): the music cue player (hand_asm/23D10/func_80024974_manual.s)
+void func_80024974(s32 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4) {
+    PORT_TODO_ASM("func_80024974");
+}
+
+// TODO(port): hand_asm/fragments/17/func_82203E70_manual.s
+s32 func_82203E70(s32 arg0) {
+    PORT_TODO_ASM("func_82203E70");
+    return 0;
+}
+
+// TODO(port): hand_asm/fragments/49/func_86106784_rodata_manual.s
+s32 func_86106784(void) {
+    PORT_TODO_ASM("func_86106784");
+    return 0;
 }

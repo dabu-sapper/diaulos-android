@@ -759,14 +759,14 @@ s32 func_82E0248C(s32 arg0, u8 *arg1) {
 
 #ifdef VERSION_US
 extern s32 func_80001FF0(void);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern void* MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void*);
 extern s32 process_geo_layout(void*, void*);
 extern void* func_800071A4(s32, s32, s32, s32, s32);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_8003F018(void*);
-extern s32 main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 extern void func_82E04040(s32);
 extern void func_80021ED8(s32);
 extern u8 D_82E04EB0[], D_82E04F1C[], D_82E04F50[];
@@ -807,8 +807,8 @@ extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 extern void GfxImage_SetRenderTarget(Gfx **, void *);
 extern void func_82E02CA4(s32);
 extern s32 func_8004D690(s32);
-extern s32 main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void Geo_RenderRootNode(s32);
 extern void func_800503A4(void *);

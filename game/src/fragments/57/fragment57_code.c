@@ -8,7 +8,7 @@ void ModelAnim_SetFrame(u8*, s16);
 void func_80025CBC(s32);
 s32 func_80025D44(void);
 s32 func_8004C8C0(s32);
-s32 main_pool_alloc(s32, s32);
+// PORT: main_pool_alloc is declared in main_pool.h
 
 
 // Dialog geometry, transition state, counters and applied fraction.
@@ -737,8 +737,8 @@ extern u8 D_8330A4D0;
 extern s32 D_8330ABE0;
 extern void func_83303AB0(s32);
 extern void func_83305C1C(s32);
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern s32 Gfx_InitDisplayListBuffers(s32, s32);
 extern s32 PokeIcon_AllocLoadContext(s32);
 extern void func_833018E8(void);
@@ -806,7 +806,7 @@ void func_833019CC(void) {
     main_pool_pop_state('SWCH');
 }
 
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern void *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern void ModelRenderer_InitDisplayRoots(void);

@@ -289,7 +289,7 @@ extern s32 func_80042D54(u8 *, u16);
 extern s32 func_80042FBC(void *, s32);
 
 extern void ModelRenderer_InitDisplayRoots(void);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern void *MainPool_AllocState(s32, s32);
 extern void *process_geo_layout(void *, void *);
 extern void MainPool_FinalizeAllocation(void *);
@@ -510,8 +510,8 @@ extern s32 func_8004C398();
 extern s32 func_8005487C(u8 *);
 extern s32 func_80055028();
 extern s32 func_80055A34();
-extern s32 main_pool_pop_state(s32);
-extern s32 main_pool_push_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
 
 
 

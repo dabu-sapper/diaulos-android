@@ -2,7 +2,7 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 LabPC_OpenMessageDialog(); // the declaration this file uses below
-s32 main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 
 
 
@@ -1253,7 +1253,7 @@ extern u16 func_8005CB38(s8, s32);
 extern void func_8005EE88(s8, u32, void *);
 extern void func_88002AA8(u8 *, s32, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *);
 extern s32 func_880032C4(void *);
-extern void main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 
 #define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
 

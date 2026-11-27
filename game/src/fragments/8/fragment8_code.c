@@ -866,8 +866,8 @@ void func_82F01EC8(s32 arg0, s32 arg1) {
     Gfx_FreeDisplayListBuffers();
 }
 
-extern void main_pool_push_state(s32);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_get_available is declared in main_pool.h
 extern s32 MainPool_AllocState(s32, s32);
 extern void *func_81600E28(s32, s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
@@ -875,7 +875,7 @@ extern s32 func_82F01BAC(void *, s32, void *);
 extern void func_82F01DC4(s32, s32);
 extern void func_82F01D74(s32, s32);
 extern void func_82F01EC8(s32, s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern u8 D_82F032C0;
 s32 fragment8_main(s32 arg0, s32 arg1) {
     s32 state;

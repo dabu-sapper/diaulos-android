@@ -38,7 +38,7 @@ void func_80042BB0(u16 *arg0) {
 }
 
 extern u8 D_80094C64;
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern s32 MainPool_AllocState();
 extern s32 process_geo_layout();
 extern void MainPool_FinalizeAllocation();
@@ -67,7 +67,7 @@ typedef struct ModelPreviewState {
     u8 *depth;
     u8 selection[8];
 } ModelPreviewState;
-extern void *main_pool_alloc(s32, s32);
+// PORT: main_pool_alloc is declared in main_pool.h
 extern void *func_800071A4(s32, s32, s32, s32, s32);
 extern void GfxImage_AttachDepthBuffer(u8 *, u8 *);
 ModelPreviewState *ModelPreview_Create(void *resource, s32 width, s32 height) {

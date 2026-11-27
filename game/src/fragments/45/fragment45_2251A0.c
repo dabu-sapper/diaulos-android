@@ -847,7 +847,7 @@ s32 func_8AB01C04(s32 mode, void *record) {
 extern Gfx *D_800D0510;
 extern Gfx D_80094E00[];
 extern Gfx D_80094F50[];
-extern s32 main_pool_alloc(s32, s32);
+// PORT: main_pool_alloc is declared in main_pool.h
 extern u8 *func_8004D878(u8 *, s32, u8 *);
 extern void func_800504BC(s16 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
@@ -2411,9 +2411,9 @@ extern u8 D_47D310[];
 extern u8 D_48B920[];
 extern u8 D_8AB16478[];
 extern s32 D_8AB12CA8;
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
-extern s32 main_pool_alloc(s32, s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_alloc is declared in main_pool.h
 extern s32 func_80055948(s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);

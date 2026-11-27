@@ -643,7 +643,7 @@ typedef struct { u8 pad0[0x20]; u8 *unk20; u8 pad24[0x14]; u8 *unk38; u8 pad3C[0
 typedef struct { s32 x[2]; } Unk87E14FF4D;
 typedef struct { s32 id; u8 *owner; s32 unk8; s32 unkC; } Unk87E14FF4E;
 extern void func_87F0C094(void *, f32, f32, f32, f32, s32, s32);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern s32 MainPool_AllocState(s32, s32);
 extern s32 process_geo_layout(s32, void *);
 extern void MainPool_FinalizeAllocation(s32);

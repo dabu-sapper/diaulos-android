@@ -677,7 +677,7 @@ void func_87E1078C(void) {
 
 extern s32 D_87E1AA4C;
 extern u8 D_87E1EBA0;
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 typedef struct S1_MemoryBlock S1_MemoryBlock;
 extern u8 *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(S1_MemoryBlock *);
@@ -766,7 +766,7 @@ void func_87E109FC(s32 *arg0, s32 arg1) {
 
 /* mkdraft:func_87E10B30 begin */
 extern s32 func_8004DC6C(s32);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern s32 func_8004EB58(s32, s32);
 extern s32 func_8004DCFC(u8 *, s32 *);
 extern void func_87F0A6C8(s32, s32, s32 *, s32 *);

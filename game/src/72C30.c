@@ -3,14 +3,14 @@
 
 #ifdef VERSION_US
 extern s32 func_87F0EFA0;
-extern s32 (*func_80003240(s32 *))(s32 *);
+// PORT: func_80003240 is declared in memmap.h
 void Minigame_ProcessPlayerEvents(u8 *arg0, u8 arg1, s32 arg2) {
-    ((void (*)(u8 *, u8, s32))(void *)func_80003240(&func_87F0EFA0))(arg0, arg1, arg2);
+    ((void (*)(u8 *, u8, s32))(void *)func_80003240((uintptr_t)&func_87F0EFA0))(arg0, arg1, arg2);
 }
 
 extern s32 func_87F0EDDC;
 void Minigame_UpdateControllerState(u8 *arg0, u8 arg1) {
-    ((void (*)(u8 *, u8))(void *)func_80003240(&func_87F0EDDC))(arg0, arg1);
+    ((void (*)(u8 *, u8))(void *)func_80003240((uintptr_t)&func_87F0EDDC))(arg0, arg1);
 }
 
 typedef union unk_func_800720A8_1 {
@@ -150,7 +150,7 @@ extern u8 Fragment64_IncrementMatchingCounters;
 extern u8 D_801291E0;
 extern s8 D_8012B363;
 void Minigame_UpdatePlayerCounters(void) {
-    ((void (*)(void *, s8))(void *)func_80003240(&Fragment64_IncrementMatchingCounters))(&D_801291E0, D_8012B363);
+    ((void (*)(void *, s8))(void *)func_80003240((uintptr_t)&Fragment64_IncrementMatchingCounters))(&D_801291E0, D_8012B363);
 }
 
 struct unk_D_8012B3E8;
@@ -345,25 +345,25 @@ block_6:
 //@asm/us/nonmatchings/72C30/func_80072650.s
 void func_80072738_padding(void) {}
 
-s32 (*func_80003240(s32 *))(s32 *);
+// PORT: func_80003240 is declared in memmap.h; its result is called as s32 (*)(s32 *)
 extern u8 func_87F0EE0C;
 void Minigame_ProcessInput(u8 *arg0) {
-    func_80003240(&func_87F0EE0C)(&D_801291E0);
+    ((s32 (*)(s32 *))func_80003240((uintptr_t)&func_87F0EE0C))(&D_801291E0);
 }
 
 extern u8 func_87F0F390;
 void Minigame_ResetControllerPoll(u8 *arg0) {
-    func_80003240(&func_87F0F390)((s32 *)arg0);
+    ((s32 (*)(s32 *))func_80003240((uintptr_t)&func_87F0F390))((s32 *)arg0);
 }
 
 extern u8 func_87F0F3E4;
 void Minigame_ResetRoundPlayers(u8 *arg0) {
-    func_80003240(&func_87F0F3E4)((s32 *)arg0);
+    ((s32 (*)(s32 *))func_80003240((uintptr_t)&func_87F0F3E4))((s32 *)arg0);
 }
 
 #define SEG(x) (((((u32)(x)) & 0x0FF00000) >> 20) - 0x10)
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_80035424(s32);
 extern void func_80072184(u8 *);
 extern void Minigame_SetModeDefaults(u8 *);

@@ -5,6 +5,8 @@
 #else
 #define SYM(x) x
 #endif
+.globl SYM(_gp)
+.set SYM(_gp), 0x0
 .globl SYM(D_22E0)
 .set SYM(D_22E0), 0x22E0
 .globl SYM(D_5730)
@@ -103,6 +105,16 @@
 .set SYM(D_8210418C), 0x8210418C
 .globl SYM(D_82104210)
 .set SYM(D_82104210), 0x82104210
+.globl SYM(D_81500000)
+.set SYM(D_81500000), 0x81500000
+.globl SYM(D_81509440)
+.set SYM(D_81509440), 0x81509440
+.globl SYM(D_81509674)
+.set SYM(D_81509674), 0x81509674
+.globl SYM(D_815097B0)
+.set SYM(D_815097B0), 0x815097B0
+.globl SYM(D_B0000800)
+.set SYM(D_B0000800), 0xB0000800
 .globl SYM(fragment15_ROM_START)
 .set SYM(fragment15_ROM_START), 0x10CF70
 .globl SYM(fragment16_ROM_START)

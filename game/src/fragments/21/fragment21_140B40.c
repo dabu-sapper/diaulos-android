@@ -281,7 +281,7 @@ extern u8 *D_82508F84;
 extern u8 D_82508F68[];
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern void *MainPool_AllocState(s32, s32);
 extern s32 func_8004EB58(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
@@ -983,8 +983,8 @@ extern void func_8004C4B0();
 extern void *func_8004C874(s32, s32);
 extern void func_80049C70(s32 *, s32 *, void *);
 extern s32 func_8004E0F0(s32, s32, s32);
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 
 typedef struct { u8 pad[3]; u8 id; u8 rest[0x94]; } MsgEntry;
 typedef struct { u8 count; u8 pad[3]; MsgEntry e[8]; } MsgTable;

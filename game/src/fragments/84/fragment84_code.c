@@ -1098,8 +1098,8 @@ void func_8FC0231C(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void func_80047588(s32, s32);

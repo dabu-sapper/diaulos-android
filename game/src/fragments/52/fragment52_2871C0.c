@@ -174,7 +174,7 @@ typedef struct unk_func_86409280 {
     /* 0x1364 */ s32 unk_1364;
 } unk_func_86409280;
 extern void *func_8004C990(s32, s32);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 extern s32 process_geo_layout(s32, void *);

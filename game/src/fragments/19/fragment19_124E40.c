@@ -517,7 +517,7 @@ s32 func_823052FC(s32 arg0, s32 arg1) {
     return 0;
 }
 
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern u8 *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern void *process_geo_layout(void *, void *);

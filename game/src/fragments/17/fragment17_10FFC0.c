@@ -12,7 +12,7 @@ void func_8004989C(s32);
 void func_800498C4(void);
 void func_800499EC(void);
 u8 func_80050518(u8);
-s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 
 
 

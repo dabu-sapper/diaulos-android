@@ -475,7 +475,7 @@ void func_82101040(void *arg0) {
 }
 
 /* mkdraft:func_82101094 begin */
-extern void main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 extern s32 func_8004C09C(s32);
 extern s32 func_8004D690(s32);
 extern s32 func_8004DC6C(s32);
@@ -486,7 +486,7 @@ extern void func_800476A0(void *, s32);
 extern s32 func_800476FC(s32, s32);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_80047738(s32, s32, s32, s32);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern void *MainPool_AllocState(s32, s32);
 extern s32 func_8004EB58(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
@@ -615,7 +615,7 @@ void func_82101094(void *arg0, s32 arg1, s32 arg2) {
 /* mkdraft:func_82101094 end */
 
 extern void func_8004C398();
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 
 void func_82101420(s32 arg0) {
     func_8004C398();
@@ -639,7 +639,7 @@ extern void func_800086A4(s32 frames);
 extern u8 *func_80047588(s32 flags, s32 side);
 extern s32 func_80055948(s32 arg0);
 extern void func_80057944(u8 arg0);
-extern void main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 extern s32 func_82101E70(u8 *, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 extern s32 D_82103D94;
 extern s32 D_82103D98;
@@ -706,7 +706,7 @@ void func_82101648(s32 arg0) {
 }
 
 extern void func_8210144C(u8 *, s32);
-extern void main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 extern s32 D_82104174;
 s32 fragment25_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x50534C44);

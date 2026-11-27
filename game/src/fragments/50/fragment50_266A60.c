@@ -21,8 +21,8 @@ void func_87F061D0(void);
 void func_87F06EAC(s32, u8*, u8*);
 void func_87F09EBC(u8*, s32);
 s32 func_87F0F480(void*);
-s32 main_pool_pop_state(s32);
-s32 main_pool_push_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
 void SceneMotion_ResolvePlayerContacts(void);
 void* StageContext_Allocate(s8, s8, s8, s8, s8, s32);
 
@@ -1301,7 +1301,7 @@ extern void func_87F0455C(void);
 
 extern void func_8004DDF4(s32);
 
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 
 extern void *MainPool_AllocState(s32,s32);
 

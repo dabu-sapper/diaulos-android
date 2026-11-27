@@ -2483,7 +2483,7 @@ void func_830073F8(void *arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 typedef struct { u8 unk_00[8]; s16 coord_08; } Fragment7PanelNode;
 typedef struct {
     u8 unk_00000[28];
@@ -3481,7 +3481,7 @@ void Fragment7_InitializeRecordPanel(void *memory, s32 parent, void *panel_memor
 #endif
 
 #ifdef VERSION_US
-extern void main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 extern void func_8004C09C(s32);
 extern s32 func_8004C4B0(s32);
 extern void func_8004C8C0(s32);
@@ -3491,7 +3491,7 @@ extern void func_81801F60(u8 *);
 extern void WidgetTree_OpenMessagePanel_fragment4(u8 *);
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern u8 *MainPool_AllocState(s32, s32);
 extern s32 func_8004EB58(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
@@ -3627,7 +3627,7 @@ void func_8300A208(void) {
     extern void WidgetDefinitions_Draw(s32 *);
     extern void func_80008648();
     extern void func_8004C398(void);
-    extern void main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
     extern void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *, s32);
     extern void func_80008624(void);
     extern u8 D_8300FD00;

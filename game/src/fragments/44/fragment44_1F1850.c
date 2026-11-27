@@ -956,7 +956,7 @@ void func_8AF04F38(s32 arg0) {
 extern s32 func_8004DC6C(s32);
 extern s32 func_8004EB58(void *, s32);
 extern void *MainPool_AllocState(s32, s32);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern void MainPool_FinalizeAllocation(void *);
 extern void func_8AC00DF4(s32);
 extern s32 func_8004DCFC(u8 *, s32 *);
@@ -1902,7 +1902,7 @@ void func_8AF06EA4(void *volatile arg0) {
     D_8AF2C2F0 = 1;
 }
 
-s32 main_pool_alloc(s32, s32);
+// PORT: main_pool_alloc is declared in main_pool.h
 extern void Audio_InitializeBufferMemory(s32);
 extern void func_8AC00FFC(s32);
 extern s32 D_8AF2646C;

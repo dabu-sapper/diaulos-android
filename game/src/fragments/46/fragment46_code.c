@@ -17,8 +17,8 @@ s32 func_8005ED78(s32);
 s32 func_80064C88(void);
 void func_8AC0695C(void*, s32, s16, s16, s16, s16, s16, s16, s32, s32, s32);
 void func_8AC069C4(void*, s32, s16, s16, s16, s16, s16, s16, s32, s32, s32);
-s32 main_pool_pop_state(s32);
-s32 main_pool_push_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
 void* StageContext_Allocate(s8, s8, s8, s8, s8, s32);
 
 #ifndef FRAGMENT46_LOOKUP_ENTRY_DEFINED
@@ -160,7 +160,7 @@ void func_8AE00380(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 main_pool_alloc(s32, s32);
+// PORT: main_pool_alloc is declared in main_pool.h
 extern s16 D_8AE0A15E;
 extern s32 D_8AE0A164;
 extern void func_8004D878(void *, s16, s32);
@@ -294,7 +294,7 @@ extern void func_8004DCFC(u8 *, s32 *);
 extern s32 func_8004EB58(s32, s32);
 extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 
 s32 func_8AE00C1C(s32 arg0) {
     s32 state;
@@ -1386,7 +1386,7 @@ extern s32 func_8AE02398(s32, void *);
 extern s32 func_8AE02470(s32, void *);
 extern s32 func_8AE02568(s32, void *);
 extern s32 func_8AE026C8(s32, void *);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern u8 D_4494C0[];
 extern u8 D_47B920[];
 extern s32 D_8AE084B0;

@@ -1259,7 +1259,7 @@ extern void func_8004DCFC(u8 *, s32 *);
 extern void func_8004E308(void *, void *, void *);
 extern s32 func_8004EB58(s32, s32);
 extern void *func_8005049C(void *, s32);
-extern void *main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern void *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern s32 func_8004C4B0(s32);
@@ -1732,8 +1732,8 @@ s32 func_82303488(void) { s32 result = 0; s16 *counter = D_82305E68; if (func_82
 
 extern s32 func_82305A4C(void);
 extern void StageLoader_WaitForRetrace(void);
-extern s32 main_pool_pop_state(s32);
-extern s32 main_pool_push_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
 extern s32 func_8004D690(s32);
 extern void func_80008624(void);
 extern void func_82300020(s32);
@@ -1956,8 +1956,8 @@ extern void func_80055948(s32);
 extern void func_80055EF0(u8 *, s32);
 extern void func_80008624(void);
 extern void StageLoader_WaitForRetrace(void);
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern s32 func_82303A04(s32, s32);
 extern s32 func_82303B5C(void);
 extern s8 *D_82305A70;

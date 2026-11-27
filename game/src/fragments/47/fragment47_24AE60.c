@@ -6,7 +6,7 @@ void GeoRender_AdvanceFrameCounter(void);
 u8* MainPool_AllocState(s32, s32);
 void MainPool_FinalizeAllocation(void*);
 void func_800225C4(s32);
-s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 
 
 

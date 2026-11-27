@@ -1341,8 +1341,8 @@ void func_82D028B8(void) {
 }
 
 extern u8 D_82D23B60[];
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_82D028B8(void);
 extern void func_82D06D50(void);
 extern void func_80008624(void);

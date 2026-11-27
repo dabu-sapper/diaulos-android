@@ -129,7 +129,7 @@ void func_87E13268(Func87E13268_State *arg0) {
     extern u8 D_87E1EBC0;
     extern s32 process_geo_layout(s32, s32 *);
     extern s32 MainPool_AllocState(s32, s32);
-    extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
     extern void MainPool_FinalizeAllocation(s32);
 
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
@@ -149,7 +149,7 @@ extern u8 D_87E1AC40;
 extern u8 D_87E1EBC0;
 extern void GeoNode_CreateContainer(s32, void *);
 extern s32 MainPool_AllocState(s32, s32);
-s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern void MainPool_FinalizeAllocation(s32);
 void func_87E1331C(void *arg0) {
     s32 sp1C;

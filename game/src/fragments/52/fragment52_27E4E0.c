@@ -25,8 +25,8 @@ void func_87F09EBC(u8*, s32);
 void func_87F0C930(void*);
 void func_87F0CB24(void);
 s32 func_87F0F480(void*);
-s32 main_pool_pop_state(s32);
-s32 main_pool_push_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
 void* StageContext_Allocate(s8, s8, s8, s8, s8, s32);
 
 
@@ -2444,7 +2444,7 @@ typedef union S1_arg1_func_80010CA8 { struct { s16 unk_00; s8 unk_02; s8 unk_03;
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
 extern s32 func_8004DDF4(s32);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern u8 *MainPool_AllocState(s32, s32);
 extern s32 process_geo_layout(s32, void *);
 extern u8 *func_8004DF38(s32, s32, s32);

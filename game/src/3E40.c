@@ -6,13 +6,18 @@ s32 StageContext_IsHighResolution(void);
 
 
 #ifdef VERSION_US
-u32 Memmap_GetFragmentVaddr(u32);
-u32 Memmap_GetSegmentVaddr(u32);
+// PORT: Memmap_GetFragmentVaddr is declared in memmap.h
+// PORT: Memmap_GetSegmentVaddr is declared in memmap.h
 u32 func_8000339C(void);
-u32 func_80003240(u32 arg0) {
+// PORT: resolves an N64 address (physical, segmented, fragment or KSEG0) to a host pointer; uintptr_t (was u32). A
+// host pointer, which is above 4 GB (Port_ReserveLowAddressSpace), is returned as it is.
+uintptr_t func_80003240(uintptr_t arg0) {
     u32 sp18;
-    u32 var_v1;
+    uintptr_t var_v1;
 
+    if (arg0 > 0xFFFFFFFFu) {
+        return arg0;
+    }
     sp18 = 0;
     var_v1 = sp18;
     if (arg0 < func_8000339C()) {
@@ -34,18 +39,21 @@ void Util_Memcpy(u32 *dst, const u32 *src, s32 wordCount) {
     }
 }
 
-extern void main_pool_init(void *, s32);
+// PORT: main_pool_init is declared in main_pool.h
 extern void Dma_InitializeCompletionQueue(void);
 extern void *mem_pool_try_init(s32, s32);
 extern u32 D_800871F0;
 extern u32 D_800871F4;
 extern u8 D_80134470[];
 extern void *D_800CCDF0;
+extern unsigned char gPortHeap[96 * 1024 * 1024]; // PORT: src/port/stubs.c
 void Util_InitMainPools(void) {
     s32 size = osGetMemSize();
     D_800871F0 = size - 0x400000;
     D_800871F4 = size;
-    main_pool_init(D_80134470, size | 0x80000000);
+    // PORT: the pool spans RDRAM from the end of .bss (D_80134470) to the end of memory on the N64; the host has no
+    // fixed RDRAM, so it is carved out of a static arena (src/port/stubs.c), as in Stadion and Plethron
+    main_pool_init(gPortHeap, gPortHeap + sizeof(gPortHeap));
     Dma_InitializeCompletionQueue();
     D_800CCDF0 = mem_pool_try_init(0x10000, 0);
 }
@@ -86,21 +94,10 @@ void Util_DrawRect(Gfx** dlist, s32 ulx, s32 lrx, u16 color) {
     *dlist = gfx;
 }
 
-typedef struct PoolBlock3280 PoolBlock3280;
-typedef struct PoolState3280 PoolState3280;
-typedef struct Pool3280 {
-    OSMesg msgs[1];
-    OSMesgQueue queue;
-    s32 available;
-    PoolBlock3280 *start;
-    PoolBlock3280 *end;
-    PoolBlock3280 *listHeadL;
-    PoolBlock3280 *listHeadR;
-    PoolState3280 *mainState;
-} Pool3280;
+// PORT: Pool3280 is declared in main_pool.h
 
-extern Pool3280 *func_80002DF0(void);
-extern s32 main_pool_get_available(void);
+// PORT: func_80002DF0 is declared in main_pool.h
+// PORT: main_pool_get_available is declared in main_pool.h
 extern s32 HAL_Printf(s16, s16, const char *, ...);
 extern char D_800A1800[];
 extern char D_800A1818[];

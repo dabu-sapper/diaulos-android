@@ -3496,8 +3496,8 @@ extern void func_8002A830(void *);
 extern void func_84148680(void);
 extern s32 func_80001FF0(void);
 extern void func_841348C0(void);
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void * D_841951F0;
 extern void * D_841951F8[];
 extern u8 * D_84195200[];

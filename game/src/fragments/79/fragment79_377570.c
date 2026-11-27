@@ -85,7 +85,7 @@ extern s32 D_84190194;
 extern u8 *D_84193DD0;
 extern s32 func_8411E1F8(s32);
 extern s32 func_8006456C(s32);
-extern u32 func_80003240(u32);
+// PORT: func_80003240 is declared in memmap.h
 extern s32 func_84105DD0(void);
 void func_84107E70(void) {
     u8 *ptr;

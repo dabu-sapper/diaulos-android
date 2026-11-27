@@ -289,13 +289,13 @@ extern u8 D_83404688;
 extern u8 D_834043B8;
 extern void *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern void *func_80037E9C(void *, void *);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_8003F018(s32);
 extern void func_800428F8(s32);
 extern s32 func_800356CC(s32);
-extern s32 main_pool_alloc(s32, s32);
+// PORT: main_pool_alloc is declared in main_pool.h
 extern void _bzero(void *, s32);
 extern s32 BinArchive_Open(s32, s32, s32, s32);
 extern void *func_80004B4C(s32, s32);
@@ -1613,8 +1613,8 @@ void func_80055EF0(void *, s32);                /* extern */
 void func_80055F6C(void *, s32);                /* extern */
 void func_83400B98(void);                        /* extern */
 s32 func_87F0DBE0(u8 *, s32);                   /* extern */
-s32 main_pool_pop_state(s32);                   /* extern */
-s32 main_pool_push_state(s32);                  /* extern */
+/* PORT: main_pool_pop_state is declared in main_pool.h */                   /* extern */
+/* PORT: main_pool_push_state is declared in main_pool.h */                  /* extern */
 extern s32 D_1000000;
 extern u8 D_446E30;
 extern u8 D_447D00;

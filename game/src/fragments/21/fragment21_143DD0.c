@@ -21,8 +21,8 @@ s32 func_82502104(void);
 s32 func_82502114(void);
 extern u8 D_82508FD0[];
 extern void func_8004C4B0();
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern s16 D_82508F72;
 void func_82502854(s32 arg0);
 s16 func_825028E8(u8 *arg0);
@@ -367,8 +367,8 @@ s32 func_825045EC(void) {
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_80047588(s32, s32);

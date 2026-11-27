@@ -11,7 +11,7 @@ s32 func_80071940(s32 arg0, s32 arg1) {
     return arg1;
 }
 
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern s32 func_8004DDF4(s32);
 extern s32 func_8004DEF8(s32);
 extern s32 MainPool_AllocState(s32, s32);

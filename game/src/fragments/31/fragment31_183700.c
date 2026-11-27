@@ -6,7 +6,7 @@ extern void Util_Free(s32);
 extern void func_8821CE40(s32);
 extern void func_8822EA80();
 extern void func_888002DC();
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern s32 D_88234560;
 extern s32 D_88234564;
 extern s32 D_88234720;
@@ -73,7 +73,7 @@ s32 func_88204080(s32);
 s32 func_88205EB0(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void (*)());
 s32 func_8822E950();
 s32 func_88800020();
-s32 main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 s32 mem_pool_try_init(s32, s32);
 extern s32 D_80087200;
 extern s32 D_88000E4C;

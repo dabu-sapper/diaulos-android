@@ -2,8 +2,8 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8* func_800042C0(u8*, u8*, s32, s32);
-s32 main_pool_pop_state(s32);
-s32 main_pool_push_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
 
 
 #ifdef VERSION_US

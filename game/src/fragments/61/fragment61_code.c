@@ -20,8 +20,8 @@ void func_87F06EAC(s32, u8*, u8*);
 void func_87F09EBC(u8*, s32);
 void func_87F0D48C(u8*, void*, void*);
 s32 func_87F0F480(void*);
-s32 main_pool_pop_state(s32);
-s32 main_pool_push_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
 void* StageContext_Allocate(s8, s8, s8, s8, s8, s32);
 
 
@@ -270,7 +270,7 @@ extern s32 D_86B0E0A0;
 extern u8 *D_86B181C0;
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern s32 MainPool_AllocState(s32, s32);
 extern s32 process_geo_layout(s32, void *);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);

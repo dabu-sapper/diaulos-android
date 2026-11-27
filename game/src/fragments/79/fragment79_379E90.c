@@ -167,8 +167,8 @@ s32 func_8410580C(s32, u8 *, s32);
 void func_84111868(s32, u8 *, u8 *);
 void func_8411DBF4(s32);
 void func_8411F694(s32, u8 *, u8 *);
-s32 main_pool_alloc(s32, s32);
-s32 main_pool_get_available(void);
+// PORT: main_pool_alloc is declared in main_pool.h
+// PORT: main_pool_get_available is declared in main_pool.h
 extern u8 D_84183878[];
 extern u8 D_841838D4[];
 extern s32 D_84190518;

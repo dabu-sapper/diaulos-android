@@ -8,7 +8,7 @@ u8 *fragment38_main(void) {
 }
 
 typedef struct ModelPreviewState ModelPreviewState;
-extern s32 main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 extern void *Util_Malloc(s32);
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C8C0(s32);
@@ -37,7 +37,7 @@ void LabPC_InitEvolutionView(void) {
 }
 
 extern void Util_Free(void *arg0);
-extern void main_pool_pop_state(s32 arg0);
+// PORT: main_pool_pop_state is declared in main_pool.h
 void func_88900494(void) {
     Util_Free(D_88904190);
     main_pool_pop_state(0x45564F56);

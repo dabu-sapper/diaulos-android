@@ -36,8 +36,8 @@ extern void func_8130F7B8(s32, s32);
 extern void func_81300E34(void *);
 extern void func_813010B0(Fragment14SetupState *);
 
-extern void main_pool_pop_state(s32);
-extern void main_pool_push_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
+// PORT: main_pool_push_state is declared in main_pool.h
 extern void func_80057908(u8);
 extern s32 func_8005A0B4(s32);
 void func_81300020(s32 arg0) {

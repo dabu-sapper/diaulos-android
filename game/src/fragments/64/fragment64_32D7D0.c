@@ -89,7 +89,7 @@ s32 func_87F0AD98(func_87F0AD98Row *arg0, s32 arg1, s32 arg2) {
     return func_8006456C(*(u16 *)(entry + 0x16));
 }
 
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern void *MainPool_AllocState(s32, s32);
 extern void *MainPool_AllocAligned(void *, s32, s32);
 extern void MainPool_FinalizeAllocation(void *);

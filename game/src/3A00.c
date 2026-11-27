@@ -1,12 +1,12 @@
 #include "global.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-u8* main_pool_realloc(u8*, u32);
+// PORT: main_pool_realloc is declared in main_pool.h
 
 
 
 #ifdef VERSION_US
-s32 main_pool_alloc(s32, s32);
+// PORT: main_pool_alloc is declared in main_pool.h
 s32 mem_pool_init(s32, s32);
 s32 mem_pool_try_init(s32 arg0, s32 arg1) {
     s32 block;

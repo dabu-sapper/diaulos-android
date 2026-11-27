@@ -7,7 +7,7 @@ void MainPool_FinalizeAllocation(void*);
 s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 s32 func_8004C8C0(s32);
 s32 func_8004DDF4(s32);
-s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 void* GeoNode_CreateContainer(void*, void*);
 
 
@@ -857,7 +857,7 @@ s32 func_87E17EC8(u8 *arg0) {
     return *(s8 *)(arg0 + 1);
 }
 
-extern s32 main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 extern void func_87E03594(void *, s32);
 extern void func_87E03CEC(void *);
 void func_87E17ED0(void *arg0) {
@@ -868,7 +868,7 @@ void func_87E17ED0(void *arg0) {
 
 extern void func_87E01628();
 extern void func_87E03D28(s32);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 
 void func_87E17F14(s32 arg0) {
     func_87E03D28(arg0 + 0x30);
@@ -882,7 +882,7 @@ void func_87E17F48(void) {
     main_pool_pop_state(0x4D514D53);
 }
 
-extern s32 main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 extern void func_87E17ED0(void *);
 extern void func_87E18A14(void *, s32, s32);
 void func_87E17F74(void *arg0, void *arg1) {

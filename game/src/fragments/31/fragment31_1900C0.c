@@ -26,7 +26,7 @@ extern void func_882041E0(void);
 extern void func_882041F0(void);
 extern void func_88004014(void);
 extern void func_88200020(s32);
-extern s32 main_pool_push_state(s32);
+// PORT: main_pool_push_state is declared in main_pool.h
 extern s32 func_8800005C(void);
 extern s32 func_8005ED78(s8);
 extern void *ModelPreview_Create(void *, s32, s32);

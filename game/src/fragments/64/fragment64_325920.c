@@ -9,7 +9,7 @@ void func_87F02CB0(s32 arg0, s32 arg1) {
     func_87F02CE0(&D_80126420, (u8 *)arg0, arg1);
 }
 
-extern s32 main_pool_get_available(void);
+// PORT: main_pool_get_available is declared in main_pool.h
 extern u8 *MainPool_AllocState(s32, s32);
 extern s32 MainPool_AllocAligned(void *, s32, s32);
 extern void MainPool_FinalizeAllocation(void *);

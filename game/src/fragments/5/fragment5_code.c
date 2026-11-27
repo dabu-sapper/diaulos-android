@@ -280,8 +280,8 @@ void func_83200A84(s32 arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern void main_pool_push_state(s32 arg0);
-extern void main_pool_pop_state(s32 arg0);
+// PORT: main_pool_push_state is declared in main_pool.h
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_8320097C();
 extern void func_8320092C();
 extern void func_83200A84(s32 arg0, s32 arg1);

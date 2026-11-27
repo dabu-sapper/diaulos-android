@@ -32,7 +32,7 @@ M2C_UNK func_8004C8C0(M2C_UNK);                     /* extern */
 s32 func_8004C990(M2C_UNK, M2C_UNK);                /* extern */
 s8 func_800532C4(M2C_UNK);                          /* extern */
 s32 GbSave_GetRecordCapacity(M2C_UNK);                         /* extern */
-s32 main_pool_get_available();                      /* extern */
+/* PORT: main_pool_get_available is declared in main_pool.h */                      /* extern */
 M2C_UNK main_pool_push_state(M2C_UNK);              /* extern */
 
 void func_8822E950(void) {
@@ -60,7 +60,7 @@ void func_8822E950(void) {
     M2C_FIELD(D_88234970, s32 *, 0x18) = func_8004C990(0xF3, 0);
 }
 extern void Util_Free(void *);
-extern void main_pool_pop_state(s32);
+// PORT: main_pool_pop_state is declared in main_pool.h
 extern u8 **D_88234970;
 void func_8822EA80(void) {
     Util_Free(*(volatile void **)(&D_88234970));
