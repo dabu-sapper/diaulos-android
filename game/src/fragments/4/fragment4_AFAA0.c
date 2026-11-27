@@ -265,7 +265,7 @@ extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 void WidgetTexture_TileViewport(void *arg0, u8 red, u8 green, u8 blue) {
     u8 *texture;
     s32 x;
@@ -279,7 +279,7 @@ void WidgetTexture_TileViewport(void *arg0, u8 red, u8 green, u8 blue) {
     while (x < *(s16 *)(D_81805930 + 4)) {
         y = *(s16 *)(D_81805930 + 2);
         while (y < *(s16 *)(D_81805930 + 6)) {
-            func_8004D19C(x, y, (s32)texture, 0, 0);
+            func_8004D19C(x, y, texture, 0, 0);
             y += func_8004CA24((u16 *)texture);
         }
         x += func_8004CA10((u16 *)texture);
@@ -673,7 +673,7 @@ void WidgetTexture_DrawRecord(u8 *record, u8 *origin, f32 weight, s32 variant) {
     if (size <= 4096U) {
         func_81803868(texture, &destination, &source_rect);
     } else {
-        func_8004D19C(destination.x, destination.y, (s32)texture, 0, 1);
+        func_8004D19C(destination.x, destination.y, texture, 0, 1);
     }
 }
 

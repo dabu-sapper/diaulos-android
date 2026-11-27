@@ -744,7 +744,7 @@ f32 func_82403F10(void) {
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 void func_82403F58(void) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
@@ -755,7 +755,7 @@ void func_82403F58(void) {
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 void func_82404000(void) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);

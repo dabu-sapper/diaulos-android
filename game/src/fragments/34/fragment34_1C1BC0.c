@@ -707,7 +707,7 @@ extern s32 D_8800687C;
 void func_885059B8(void) {
     s32 i;
     s32 value;
-    s32 result;
+    void *result; // PORT: a pointer (was 32-bit)
     func_800498C4();
     func_800496A4(0x10, 1);
     result = func_8004C874(0x34, 6);
@@ -762,7 +762,7 @@ extern void func_88505038(void*, s32);
 void func_88505B58(void)
 {
   s32 index; // FAKE: never read; the declaration shifts temp numbering, diff score 20 when dropped.
-  s32 result;
+  void *result; // PORT: a pointer (was 32-bit)
   s32 mode_index;
   s16 temp_a0;
   s32 flags;

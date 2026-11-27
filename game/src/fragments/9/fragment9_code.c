@@ -1577,7 +1577,7 @@ extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern s32 D_8FB03DF0;
 void func_8FB03328(s32 arg0, s32 arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
     func_800060F4(0xF, 2);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);

@@ -133,7 +133,7 @@ extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
 extern u32 func_8003570C(void);
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_8004D1FC(void *);
 // Defined without parameters in fragment64; this caller passes the display
 // list it just queued, which is what keeps the address in a0 across the call.
@@ -160,7 +160,7 @@ extern void func_87F0CB68(void);
 // by 0.56, and func_87F0D600 is called with each slot's tile position.
 void func_864082A8(void) {
     u8 *state;
-    s32 tex_id;
+    void *tex_id; // PORT: a pointer (was 32-bit)
     u16 *tex;
     s32 i;
     f32 f, k, sc;

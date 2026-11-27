@@ -11,7 +11,7 @@ extern u8 D_82919DE0[];
 extern s32 D_82912328;
 extern Gfx *D_800D0510;
 
-extern s32 Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void MtxF_SetRotationTranslationF(MtxF_t *, Vec3f *, Vec3s *);
 extern void MtxF_ScaleRows(MtxF_t *, MtxF_t *, Vec3f *);
 extern void MtxF_ToFixed(s32, MtxF_t *);
@@ -21,7 +21,7 @@ void func_829062B0(s32 arg0) {
     Vec3s spB4;
     MtxF_t sp74;
     MtxF_t sp34;
-    s32 sp30;
+    void *sp30; // PORT: a pointer (was 32-bit)
     f32 temp_fv0;
     u8 *temp_a1;
     Gfx *temp_v0_2;
@@ -42,10 +42,10 @@ void func_829062B0(s32 arg0) {
     temp_v0_2 = D_800D0510;
     D_800D0510 = temp_v0_2 + 1;
     temp_v0_2->words.w0 = 0xDA380002;
-    temp_v0_2->words.w1 = sp30 & 0x1FFFFFFF;
+    temp_v0_2->words.w1 = (uintptr_t)sp30; // PORT: the host pointer (was & 0x1FFFFFFF)
     temp_v0_2 = D_800D0510;
     D_800D0510 = temp_v0_2 + 1;
-    gSPVertex(temp_v0_2, (u32)&D_82912328, 4, 0);
+    gSPVertex(temp_v0_2, &D_82912328, 4, 0); // PORT: was (u32)
     temp_v0_2 = D_800D0510;
     D_800D0510 = temp_v0_2 + 1;
     gSP2Triangles(temp_v0_2, 0, 1, 2, 0, 0, 2, 3, 0);

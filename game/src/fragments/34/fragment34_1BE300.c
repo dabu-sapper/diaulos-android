@@ -447,7 +447,7 @@ extern s32 func_880007B0(u8 *);
 extern void func_88002BA0(u8, u8, u8);
 extern s32 func_8004D27C(s32, s32, s32);
 extern void func_88002EC0(s16, s16, u16, u16, u8);
-extern s32 func_8004D19C(s16, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern s32 func_8004D334(s32, s32);
 extern void func_8004D40C(s32);
 extern void func_8004D5B8(s32, s32, s32, char *, s32);

@@ -267,10 +267,10 @@ void func_8600B100(u32 hold_animation) {
     func_8600A5B0((s16)(138.0f - additional_width * 0.5f), 16, (u16)((f32)func_8004CA10((u16 *)image) + additional_width), (u16)func_8004CA24((u16 *)image), image);
 }
 
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 void func_8600B328(u32 hold_animation) {
     static s32 animation_phase = 0;
-    s32 image;
+    void *image; // PORT: a pointer (was 32-bit)
 
     image = func_8004C990(402, D_8600D9D0[animation_phase / 2]);
     if (hold_animation == 0) {

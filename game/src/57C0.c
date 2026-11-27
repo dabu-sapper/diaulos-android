@@ -6,12 +6,22 @@ void profiler_log_vblank_time(void);
 
 
 #ifdef VERSION_US
+// PORT: the decomp reaches the task through N64 offsets (state at 0x1C, notifyFlag at 0x1E, the OSTask at 0x20, the
+// reply queue at 4); with host types those fields move, so the code below uses the struct.
+typedef struct S1_UnkStruct80001380 {
+    OSMesg mesg;
+    OSMesgQueue queue;
+    u16 state;
+    u16 notifyFlag;
+    OSTask task;
+} S1_UnkStruct80001380;
+
 extern void osWritebackDCacheAll(void);
 
 void Sched_ResetTaskState(u8 *arg0) {
     osWritebackDCacheAll();
-    *(u16 *)(arg0 + 0x1C) = 0;
-    *(u16 *)(arg0 + 0x1E) = 0;
+    ((S1_UnkStruct80001380 *)arg0)->state = 0; // PORT: was the u16 at 0x1C
+    ((S1_UnkStruct80001380 *)arg0)->notifyFlag = 0; // PORT: was the u16 at 0x1E
 }
 #endif
 
@@ -23,13 +33,6 @@ s32 func_80004BEC(u8 *arg0) {
 
 #ifdef VERSION_US
 extern s32 profiler_log_gfx_time(s32);
-typedef struct S1_UnkStruct80001380 {
-    OSMesg mesg;
-    OSMesgQueue queue;
-    u16 state;
-    u16 notifyFlag;
-    OSTask task;
-} S1_UnkStruct80001380;
 s32 func_80004C14(S1_UnkStruct80001380 *arg0) {
     s32 var_v1 = 0;
 
@@ -66,15 +69,16 @@ s32 func_80004C14(S1_UnkStruct80001380 *arg0) {
 #endif
 
 #ifdef VERSION_US
-s32 Sched_RequestTaskYield(u32 arg0) {
+s32 Sched_RequestTaskYield(void *arg) { // PORT: the task (was u32)
+    S1_UnkStruct80001380 *arg0 = arg;
     u32 temp_v0;
     s32 var_v1;
 
-    temp_v0 = *(u32 *)((u8 *)(u32)arg0 + 0x20);
+    temp_v0 = arg0->task.t.type;
     var_v1 = 0;
     if ((temp_v0 == 1) || (temp_v0 == 4)) {
-        if (*(u16 *)((u8 *)(u32)arg0 + 0x1C) == 1) {
-            *(u16 *)((u8 *)(u32)arg0 + 0x1C) = 2;
+        if (arg0->state == 1) {
+            arg0->state = 2;
             osSpTaskYield();
             var_v1 = 1;
         }
@@ -85,50 +89,51 @@ s32 Sched_RequestTaskYield(u32 arg0) {
 
 #ifdef VERSION_US
 extern s32 profiler_log_gfx_time(s32);
-s32 Sched_HandleRspCompletion(u8 *arg0) {
+s32 Sched_HandleRspCompletion(u8 *arg) {
+    S1_UnkStruct80001380 *arg0 = (S1_UnkStruct80001380 *)arg; // PORT: typed (were N64 offsets)
     s32 result;
     u32 taskType;
     u16 state;
 
     result = 0;
-    state = *(u16 *)(arg0 + 0x1C);
+    state = arg0->state;
     if (state == 2) {
-        if (osSpTaskYielded((OSTask *)(arg0 + 0x20)) == 0) {
-            taskType = *(s32 *)(arg0 + 0x20);
-            *(u16 *)(arg0 + 0x1C) = 3;
+        if (osSpTaskYielded(&arg0->task) == 0) {
+            taskType = arg0->task.t.type;
+            arg0->state = 3;
             switch (taskType) {
             case 1:
                 profiler_log_gfx_time(1);
-                if (*(u16 *)(arg0 + 0x1E) == 2) {
-                    osSendMesg((OSMesgQueue *)(arg0 + 4), (OSMesg)0x444F4E45, 0);
+                if (arg0->notifyFlag == 2) {
+                    osSendMesg(&arg0->queue, (OSMesg)0x444F4E45, 0);
                 }
                 break;
             case 4:
-                osSendMesg((OSMesgQueue *)(arg0 + 4), (OSMesg)0x444F4E45, 0);
+                osSendMesg(&arg0->queue, (OSMesg)0x444F4E45, 0);
                 break;
             }
         }
         result = 1;
     } else {
-        taskType = *(s32 *)(arg0 + 0x20);
+        taskType = arg0->task.t.type;
         switch (taskType) {
         case 2:
             if (state == 1) {
                 profiler_log_vblank_time();
-                osSendMesg((OSMesgQueue *)(arg0 + 4), (OSMesg)0x444F4E45, 0);
+                osSendMesg(&arg0->queue, (OSMesg)0x444F4E45, 0);
             }
             break;
         case 1:
             profiler_log_gfx_time(1);
-            if (*(u16 *)(arg0 + 0x1E) == 2) {
-                osSendMesg((OSMesgQueue *)(arg0 + 4), (OSMesg)0x444F4E45, 0);
+            if (arg0->notifyFlag == 2) {
+                osSendMesg(&arg0->queue, (OSMesg)0x444F4E45, 0);
             }
             break;
         case 4:
-            osSendMesg((OSMesgQueue *)(arg0 + 4), (OSMesg)0x444F4E45, 0);
+            osSendMesg(&arg0->queue, (OSMesg)0x444F4E45, 0);
             break;
         }
-        *(u16 *)(arg0 + 0x1C) = 3;
+        arg0->state = 3;
     }
     return result;
 }
@@ -137,12 +142,13 @@ s32 Sched_HandleRspCompletion(u8 *arg0) {
 #ifdef VERSION_US
 extern s32 profiler_log_gfx_time(s32);
 
-void Sched_HandleRdpCompletion(u8 *arg0) {
+void Sched_HandleRdpCompletion(u8 *arg) {
+    S1_UnkStruct80001380 *arg0 = (S1_UnkStruct80001380 *)arg; // PORT: typed (were N64 offsets)
     profiler_log_gfx_time(2);
-    if (*(u16 *)(arg0 + 0x1C) == 3) {
-        osSendMesg((OSMesgQueue *)(arg0 + 4), (OSMesg)0x444F4E45, 0);
+    if (arg0->state == 3) {
+        osSendMesg(&arg0->queue, (OSMesg)0x444F4E45, 0);
     }
-    *(u16 *)(arg0 + 0x1E) = 2;
+    arg0->notifyFlag = 2;
 }
 #endif
 
@@ -225,7 +231,7 @@ void Sched_InitClientQueue(S1_UnkStruct80083CA0_2* arg0, s32 arg1, s32 arg2) {
 #ifdef VERSION_US
 OSMesg func_80004F34(u8 *arg0) {
     OSMesg msg;
-    osRecvMesg((OSMesgQueue *)(arg0 + 0x1C0), &msg, 1);
+    osRecvMesg(&((S1_UnkStruct80083CA0_2 *)arg0)->unk_1C0, &msg, 1); // PORT: was the queue at 0x1C0
     return msg;
 }
 #endif
@@ -243,16 +249,19 @@ s32 Sched_TryReceiveClientQueue(S1_UnkStruct80083CA0_2* arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u32 D_800CD020[];
+
+// PORT: the scheduler's task and client state, which the decomp reaches as offsets 0xA08..0xA38 from its thread
+// D_800CD020 (names D_800CDA28 to D_800CDA58): pointers, so a host struct (port_types.h).
+SchedState gSched;
 
 void Sched_PromotePendingTasks(void) {
-    if (D_800CD020[0xA18 / 4] == 0 && D_800CD020[0xA20 / 4] != 0) {
-        D_800CD020[0xA18 / 4] = D_800CD020[0xA20 / 4];
-        D_800CD020[0xA20 / 4] = 0;
+    if (gSched.audioTask == 0 && gSched.nextAudioTask != 0) {
+        gSched.audioTask = gSched.nextAudioTask;
+        gSched.nextAudioTask = 0;
     }
-    if (D_800CD020[0xA1C / 4] == 0 && D_800CD020[0xA24 / 4] != 0) {
-        D_800CD020[0xA1C / 4] = D_800CD020[0xA24 / 4];
-        D_800CD020[0xA24 / 4] = 0;
+    if (gSched.gfxTask == 0 && gSched.nextGfxTask != 0) {
+        gSched.gfxTask = gSched.nextGfxTask;
+        gSched.nextGfxTask = 0;
     }
 }
 #endif
@@ -268,15 +277,15 @@ typedef struct SchedState57C0 {
     s16 shutdownCounter;
 } SchedState57C0;
 void Sched_NotifyClients(u32 arg0) {
-    S1_unk_D_800AA660 *var_s0 = *(S1_unk_D_800AA660 **)((u8 *)D_800CD020 + 0xA10);
+    S1_unk_D_800AA660 *var_s0 = gSched.clients;
     if (var_s0 != NULL) {
         do {
-            if (*(s16 *)((u8 *)D_800CD020 + 0xA38) == 0) {
+            if (gSched.shutdownCounter == 0) {
                 if (var_s0->eventFilter != 2) {
-                    osSendMesg((OSMesgQueue *)((u8 *)var_s0 + 0x1C0), (OSMesg)arg0, 0);
+                    osSendMesg(&var_s0->queue1, (OSMesg)(uintptr_t)arg0, 0); // PORT: was the queue at 0x1C0
                 }
             } else if (var_s0->eventFilter != 0) {
-                osSendMesg((OSMesgQueue *)((u8 *)var_s0 + 0x1C0), (OSMesg)arg0, 0);
+                osSendMesg(&var_s0->queue1, (OSMesg)(uintptr_t)arg0, 0); // PORT: was the queue at 0x1C0
             }
             var_s0 = var_s0->nextClient;
         } while (var_s0 != NULL);
@@ -294,37 +303,32 @@ void *Sched_TryStartTask(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u32 D_800CDA34;
-
 void Sched_StartPendingTask(void) {
-    if (D_800CD020[0xA14 / 4] == 0) {
-        D_800CDA34 = (u32)Sched_TryStartTask((void *)D_800CD020[0xA1C / 4]);
+    if (gSched.running == NULL) {
+        gSched.running = Sched_TryStartTask(gSched.gfxTask); // PORT: D_800CDA34 is the running task
     }
 }
 #endif
 
 #ifdef VERSION_US
-s32 Sched_RequestTaskYield(u32);
 
 s32 Sched_TryYieldActiveTask(void) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (D_800CDA34 != 0) {
-        var_v1 = Sched_RequestTaskYield(D_800CDA34);
+    if (gSched.running != NULL) {
+        var_v1 = Sched_RequestTaskYield(gSched.running);
     }
     return var_v1;
 }
 #endif
 
 #ifdef VERSION_US
-extern S1_unk_D_800AA660 *D_800CDA30;
-extern s16 D_800CDA58;
 extern void func_80064DF4(void);
 extern void Audio_StopProcessing(void);
 void Sched_HandlePreNMI(void) {
     S1_unk_D_800AA660 *var_s0;
-    var_s0 = D_800CDA30;
+    var_s0 = gSched.clients;
     if (var_s0 != NULL) {
         do {
             if (var_s0->eventFilter == 0) {
@@ -333,7 +337,7 @@ void Sched_HandlePreNMI(void) {
             var_s0 = var_s0->nextClient;
         } while (var_s0 != NULL);
     }
-    D_800CDA58 = 1;
+    gSched.shutdownCounter = 1;
     func_80064DF4();
     Audio_StopProcessing();
 }
@@ -351,12 +355,12 @@ extern s32 osAfterPreNMI(void);
 extern void *Sched_TryStartTask(void *);
 extern s32 Sched_TryYieldActiveTask(void);
 void func_800051B0(void) {
-    *(OSTime *)((u8 *)D_800CD020 + 0xA08) = osGetTime();
-    D_800CD020[0xA34 / 4]++;
+    gSched.lastRetrace = osGetTime();
+    gSched.retraceCount++;
 
-    if ((*(s16 *)((u8 *)D_800CD020 + 0xA38) > 0) && (*(s16 *)((u8 *)D_800CD020 + 0xA38) < 30)) {
-        (*(s16 *)((u8 *)D_800CD020 + 0xA38))++;
-        if (*(s16 *)((u8 *)D_800CD020 + 0xA38) == 26) {
+    if ((gSched.shutdownCounter > 0) && (gSched.shutdownCounter < 30)) {
+        (gSched.shutdownCounter)++;
+        if (gSched.shutdownCounter == 26) {
             while (osAfterPreNMI() != 0) {
                 *(vu32 *)PHYS_TO_K1(SP_STATUS_REG) = 0x8000;
             }
@@ -366,14 +370,14 @@ void func_800051B0(void) {
     Sched_PromotePendingTasks();
     func_80004FF4();
 
-    if (((void **)D_800CD020)[0xA18 / 4] != NULL) {
-        if (D_800CD020[0xA14 / 4] == 0) {
-            D_800CD020[0xA14 / 4] = (u32)Sched_TryStartTask(((void **)D_800CD020)[0xA18 / 4]);
+    if (gSched.audioTask != NULL) {
+        if (gSched.running == 0) {
+            gSched.running = Sched_TryStartTask(gSched.audioTask);
         } else {
             Sched_TryYieldActiveTask();
         }
-    } else if ((((void **)D_800CD020)[0xA1C / 4] != NULL) && (D_800CD020[0xA14 / 4] == 0)) {
-        D_800CD020[0xA14 / 4] = (u32)Sched_TryStartTask(((void **)D_800CD020)[0xA1C / 4]);
+    } else if ((gSched.gfxTask != NULL) && (gSched.running == 0)) {
+        gSched.running = Sched_TryStartTask(gSched.gfxTask);
     }
 
     Sched_NotifyClients('VTRE');
@@ -382,33 +386,33 @@ void func_800051B0(void) {
 
 #ifdef VERSION_US
 void Sched_HandleRspEvent(void) {
-    S1_UnkStruct80001380* sp24 = (S1_UnkStruct80001380 *)D_800CD020[0xA14 / 4];
-    s32 tmp = Sched_HandleRspCompletion((u8 *)D_800CD020[0xA14 / 4]);
+    S1_UnkStruct80001380* sp24 = (S1_UnkStruct80001380 *)gSched.running;
+    s32 tmp = Sched_HandleRspCompletion((u8 *)gSched.running);
 
-    D_800CD020[0xA14 / 4] = 0;
+    gSched.running = 0;
 
     if (tmp) {
-        D_800CD020[0xA14 / 4] = (u32)Sched_TryStartTask((void *)D_800CD020[0xA18 / 4]);
+        gSched.running = Sched_TryStartTask(gSched.audioTask);
     }
 
     if (sp24->state == 3) {
         switch (sp24->task.t.type) {
             case M_AUDTASK:
-                D_800CD020[0xA18 / 4] = 0;
-                D_800CD020[0xA28 / 4] = 0;
-                D_800CD020[0xA14 / 4] = (u32)Sched_TryStartTask((void *)D_800CD020[0xA1C / 4]);
+                gSched.audioTask = 0;
+                gSched.unkA28 = 0;
+                gSched.running = Sched_TryStartTask(gSched.gfxTask);
                 break;
 
             case M_GFXTASK:
-                if (((S1_UnkStruct80001380 *)D_800CD020[0xA1C / 4])->notifyFlag == 2) {
-                    D_800CD020[0xA1C / 4] = 0;
-                    D_800CD020[0xA2C / 4] = 0;
+                if (((S1_UnkStruct80001380 *)gSched.gfxTask)->notifyFlag == 2) {
+                    gSched.gfxTask = 0;
+                    gSched.unkA2C = 0;
                 }
                 break;
 
             case 4:
-                D_800CD020[0xA1C / 4] = 0;
-                D_800CD020[0xA30 / 4] = 0;
+                gSched.gfxTask = 0;
+                gSched.unkA30 = 0;
                 break;
         }
     }
@@ -417,16 +421,17 @@ void Sched_HandleRspEvent(void) {
 
 #ifdef VERSION_US
 void Sched_HandleRdpEvent(void) {
-    Sched_HandleRdpCompletion((u8 *)D_800CD020[0xA1C / 4]);
-    if (*(u16 *)((u8 *)D_800CD020[0xA1C / 4] + 0x1C) == 3) {
-        D_800CD020[0xA1C / 4] = 0;
-        D_800CD020[0xA2C / 4] = 0;
+    Sched_HandleRdpCompletion((u8 *)gSched.gfxTask);
+    if (*(u16 *)((u8 *)gSched.gfxTask + 0x1C) == 3) {
+        gSched.gfxTask = 0;
+        gSched.unkA2C = 0;
     }
 }
 #endif
 
 #ifdef VERSION_US
 extern OSMesgQueue D_800CDA10;
+extern u8 D_800CD020[]; // the scheduler thread (an OSThread)
 extern u8 D_800CD9D0[];
 extern void func_800051B0(void);
 extern void Sched_HandleRspEvent(void);
@@ -434,7 +439,9 @@ void func_800053D4(void *arg0) {
     s32 sp24;
 
     __osSetFpcCsr(0x01000C01);
-    osCreateMesgQueue(&D_800CDA10, D_800CD9D0, 0x10);
+    // PORT: 16 host OSMesgs do not fit in the 0x40 bytes at D_800CD9D0 (they ran into the queue D_800CDA10)
+    static OSMesg sSchedMsgs[0x10];
+    osCreateMesgQueue(&D_800CDA10, sSchedMsgs, 0x10);
     osViSetEvent(&D_800CDA10, 0x66, 1);
     osSetEventMesg(4, &D_800CDA10, 0x64);
     osSetEventMesg(9, &D_800CDA10, 0x65);
@@ -469,17 +476,18 @@ void func_800053D4(void *arg0) {
 #endif
 
 #ifdef VERSION_US
+extern u8 D_800CD020[]; // the scheduler thread (an OSThread)
 extern u8 D_800CD9D0[];
 extern void func_800053D4(void *);
 void Thread3_CreateThread(void) {
-    D_800CD020[0xA10 / 4] = 0;
-    D_800CD020[0xA14 / 4] = 0;
-    D_800CD020[0xA18 / 4] = 0;
-    D_800CD020[0xA1C / 4] = 0;
-    D_800CD020[0xA20 / 4] = 0;
-    D_800CD020[0xA24 / 4] = 0;
-    D_800CD020[0xA28 / 4] = 0;
-    D_800CD020[0xA2C / 4] = 0;
+    gSched.clients = 0;
+    gSched.running = 0;
+    gSched.audioTask = 0;
+    gSched.gfxTask = 0;
+    gSched.nextAudioTask = 0;
+    gSched.nextGfxTask = 0;
+    gSched.unkA28 = 0;
+    gSched.unkA2C = 0;
     osCreateThread((OSThread *)D_800CD020, 3, func_800053D4, NULL, &D_800CD9D0, 0x64);
     osStartThread((OSThread *)D_800CD020);
 }
@@ -489,10 +497,10 @@ void Thread3_CreateThread(void) {
 void func_80005568(S1_unk_D_800AA660 *arg0) {
     S1_unk_D_800AA660 *var_v1;
     S1_unk_D_800AA660 *var_a1;
-    if (*(S1_unk_D_800AA660 **)((u8 *)D_800CD020 + 0xA10) == NULL) {
-        *(S1_unk_D_800AA660 **)((u8 *)D_800CD020 + 0xA10) = arg0;
+    if (gSched.clients == NULL) {
+        gSched.clients = arg0;
     } else {
-        var_v1 = *(S1_unk_D_800AA660 **)((u8 *)D_800CD020 + 0xA10);
+        var_v1 = gSched.clients;
         var_a1 = var_v1->nextClient;
         while (var_a1 != NULL) {
             var_v1 = var_a1;
@@ -506,8 +514,8 @@ void func_80005568(S1_unk_D_800AA660 *arg0) {
 
 #ifdef VERSION_US
 void func_800055B0(S1_unk_D_800AA660 *arg0) {
-    S1_unk_D_800AA660 **var_v0 = (S1_unk_D_800AA660 **)((u8 *)D_800CD020 + 0xA10);
-    S1_unk_D_800AA660 *var_v1 = D_800CDA30;
+    S1_unk_D_800AA660 **var_v0 = &gSched.clients;
+    S1_unk_D_800AA660 *var_v1 = gSched.clients;
 
     while (var_v1 != NULL) {
         if (var_v1 == arg0) {
@@ -530,21 +538,21 @@ void Sched_SubmitTask(void *arg0, s32 arg1) {
         taskType = *(s32 *)((u8 *)arg0 + 0x20);
         switch (taskType) {
         case 2:
-            D_800CD020[0xA20 / 4] = (u32)arg0;
+            gSched.nextAudioTask = arg0;
             return;
         case 1:
-            if (arg1 != 0 && D_800CD020[0xA1C / 4] == 0) {
-                D_800CD020[0xA1C / 4] = (u32)arg0;
-                D_800CD020[0xA24 / 4] = 0;
+            if (arg1 != 0 && gSched.gfxTask == 0) {
+                gSched.gfxTask = arg0;
+                gSched.nextGfxTask = 0;
                 osSendMesg(&D_800CDA10, (OSMesg)0x67, 0);
                 return;
             }
-            D_800CD020[0xA24 / 4] = (u32)arg0;
+            gSched.nextGfxTask = arg0;
             return;
         case 4:
-            if (D_800CD020[0xA1C / 4] == 0) {
-                D_800CD020[0xA1C / 4] = (u32)arg0;
-                D_800CD020[0xA24 / 4] = 0;
+            if (gSched.gfxTask == 0) {
+                gSched.gfxTask = arg0;
+                gSched.nextGfxTask = 0;
                 osSendMesg(&D_800CDA10, (OSMesg)0x67, 0);
             }
             break;

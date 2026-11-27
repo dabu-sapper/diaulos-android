@@ -59,7 +59,7 @@ extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800495BC(s32, s32, const char*, ...);
 extern void func_800499EC(void);
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004D19C(s32, s32, void*, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_87F0C930(FadeTimer*);
 extern void func_87F0C7B0(FadeTimer*);
 s32 func_87F0C6F4(FadeTimer* timer) {

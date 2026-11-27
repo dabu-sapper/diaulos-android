@@ -4011,7 +4011,7 @@ extern void GeoRender_ApplyMaterialState(void);
 extern s32 D_86B0E7F4;
 void func_86B0B6CC(s32 arg0, s32 arg1) {
     s32 pad[2];
-    s32 temp_v0;
+    void *temp_v0; // PORT: a pointer (was 32-bit)
     if (arg0 == 5) {
         temp_v0 = func_8004C990(0x133, 0);
         gDPPipeSync(D_800D0510++);
@@ -4114,7 +4114,7 @@ extern s32 D_86B0E7F4;
 void func_86B0BA28(s32 arg0, s32 arg1) {
     s32 pad0[2];
     s32 alpha;
-    s32 temp_v0;
+    void *temp_v0; // PORT: a pointer (was 32-bit)
     s32 pad2[2];
     Gfx *pkt;
     if (arg0 == 5) {

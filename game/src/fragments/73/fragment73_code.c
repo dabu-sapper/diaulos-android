@@ -314,7 +314,7 @@ extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 s32 fragment73_main(s32 arg0, s32 arg1) {
-    s32 configuration;
+    void *configuration; // PORT: a pointer (was 32-bit)
     main_pool_push_state(0x42474D50);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     configuration = StageContext_Allocate(1, 0, 2, 0, 2, 1);

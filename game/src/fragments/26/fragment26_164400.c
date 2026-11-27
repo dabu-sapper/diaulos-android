@@ -34,7 +34,7 @@ typedef struct {
     u32 *addresses;
     Gfx *gfx;
 } ScrollingDualTextureState26;
-extern u32 Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 
 void DisplayList_InitScrollingDualTexture(s32 phase, ScrollingDualTextureState26 *state) {
     Gfx *gfx;

@@ -26,7 +26,7 @@ typedef struct {
     u32* addresses;
     Gfx* gfx;
 } Func810038BCState;
-extern void* Gfx_AllocDisplayList();
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern Gfx* DisplayList_BuildIndexedTextureSegment();
 extern u16 D_80094904;
 

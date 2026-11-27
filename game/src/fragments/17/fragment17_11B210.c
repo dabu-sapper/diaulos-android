@@ -578,7 +578,7 @@ s32 func_8220C6C4(Fragment17Panel *panel) {
 }
 
 void func_8220CB34(s32 x, s32 y, s32 width, s32 height) {
-    s32 resource;
+    void *resource; // PORT: a pointer (was 32-bit)
     s32 tile_width;
     s32 tile_height;
 
@@ -606,7 +606,7 @@ void func_8220CB34(s32 x, s32 y, s32 width, s32 height) {
 }
 
 void func_8220CE10(Fragment17Panel *panel) {
-    s32 resource;
+    void *resource; // PORT: a pointer (was 32-bit)
     Fragment17HalfPair position;
     struct {
         u8 r;
@@ -634,7 +634,7 @@ extern void Gfx_FillRectRgb(s16, s16, s16, s16, u8, u8, u8);
 extern u8 D_80094D90[];
 extern s16 D_82210C3A;
 extern s16 D_8220E060[];
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern s32 func_8006CEE8(u16);
 extern s32 func_8006CF70(s16);
 extern void func_8006D068(s8 *, s32, u16, s32, s32, s32);

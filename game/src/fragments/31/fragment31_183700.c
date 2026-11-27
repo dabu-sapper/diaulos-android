@@ -1056,7 +1056,7 @@ extern s32 func_80001FF0(void);
 extern void Gfx_SetScissorRect();
 extern void func_800498C4(void);
 extern void func_800499EC(void);
-extern s32 func_8004D19C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_880002F4(u8 *arg0, s16 arg1);
 extern u8 *func_88000308(u8 *arg0, s16 arg1);
 extern void func_880006BC(u8 *arg0);

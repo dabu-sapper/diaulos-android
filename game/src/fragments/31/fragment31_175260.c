@@ -278,23 +278,23 @@ void func_882027F0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
     f32 var_fv1;
     f32 var_fv0;
     u8 sp37;
-    s32 sp30;
-    s32 sp2C;
+    void *sp30; // PORT: a pointer (was 32-bit)
+    void *sp2C; // PORT: a pointer (was 32-bit)
 
     sp47 = func_88201FE0(arg0);
     func_880006E0(&D_88005FA0);
     if (sp47 != 0) {
         sp46 = func_80062D5C(sp47);
         sp45 = func_80062D98(sp47);
-        sp30 = (s32) func_8004C874(0x1F, 0xB);
+        sp30 = func_8004C874(0x1F, 0xB);
         func_800495F8(arg5, arg1, 0, "%s%d", sp30, func_80062E10(sp47));
         if ((sp46 == 0) || (sp46 == 1)) {
-            sp2C = (s32) func_8004C874(0x1F, 0xC);
+            sp2C = func_8004C874(0x1F, 0xC);
             func_800495F8(arg3, arg2, 0, "%s%s", sp2C, func_8004C874(0x1F, 0xE));
         } else {
             func_800495F8(arg3, arg2, 0, "%s%d", func_8004C874(0x1F, 0xC), sp46);
         }
-        sp30 = (s32) func_8004C874(0x1F, 0xD);
+        sp30 = func_8004C874(0x1F, 0xD);
         sp37 = func_80062DD4(sp47);
         // Both rounding operands are named f32 locals. uopt commutes add.s only when
         // one side is an interior expression node; with two leaves source order decides,
@@ -314,7 +314,7 @@ void func_882027F0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
     }
     // The mode select stays inline: naming it would take a stack slot and make the tail
     // call result spill instead of staying in $v0 for the beqz/or pair.
-    sp30 = (s32) func_8004C874(func_88A008CC(arg0) != 0 ? 0xB : 9, *arg0 - 1);
+    sp30 = func_8004C874(func_88A008CC(arg0) != 0 ? 0xB : 9, *arg0 - 1);
     if (sp30 != 0) {
         func_80048E30((u8 *) D_8800687C, arg3, arg1, (const char *) sp30, 1);
     }

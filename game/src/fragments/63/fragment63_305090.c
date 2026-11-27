@@ -451,12 +451,12 @@ extern Gfx *D_800D0510;
 extern Gfx D_80094E38[], D_80094F50[];
 extern void GfxImage_SetRenderTarget(Gfx **, void *);
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 
 void func_87E02538(u8 *arg0) {
     s32 width = 124;
     s32 height = 51;
-    s32 texture;
+    void *texture; // PORT: a pointer (was 32-bit)
     s32 frame;
     u8 *node;
     u8 *state;

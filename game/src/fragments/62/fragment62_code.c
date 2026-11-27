@@ -111,7 +111,7 @@ extern M2C_UNK D_447D00;
 extern s32 D_86C0036C;
 
 s32 func_86C001CC(s32 arg0, M2C_UNK arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x47424552);
     Gfx_InitDisplayListBuffers(0x10000, 0);

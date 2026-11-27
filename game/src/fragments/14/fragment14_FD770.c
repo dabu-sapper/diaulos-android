@@ -98,7 +98,7 @@ extern void func_800499EC(void);
 extern void func_81607408(void);
 void func_81305A10(void *arg0, void *arg1, f32 arg2) {
     s16 temp_a3;
-    s32 color;
+    void *color; // PORT: a pointer (was 32-bit)
 
     temp_a3 = *(s16 *)((u8 *)arg1 + 6);
     if (temp_a3 >= 0x10) {
@@ -193,7 +193,7 @@ void func_81305C54(void *arg0, void *arg1, f32 arg2) {
     s32 value;
     s32 flags;
     s32 valid;
-    s32 text;
+    void *text; // PORT: a pointer (was 32-bit)
     u8 *color;
 
     scale = func_8160762C(*(s16 *)((u8 *)arg0 + 0x7C),

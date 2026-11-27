@@ -20,7 +20,7 @@ extern s32 TrailEffect_Initialize(void);
 
 
 void func_82600020(u8 *arg0) {
-    s32 archive;
+    void *archive; // PORT: a pointer (was 32-bit)
     u8 *desc;
     s32 flag;
     s32 i;
@@ -175,7 +175,7 @@ extern u8 D_82615A80[];
 
 
 s32 func_826003BC(s32 arg0, void *arg1) {
-    s32 configuration;
+    void *configuration; // PORT: a pointer (was 32-bit)
     s32 mode;
     s32 state;
 

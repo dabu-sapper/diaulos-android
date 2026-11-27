@@ -753,7 +753,7 @@ typedef struct { u8 pad[0x87]; u8 opacity; } ParticleOpacityCopy26;
 typedef struct { u8 pad[0x14]; ParticleOpacityCopy26 *object; } ParticleMeshContextCopy26;
 typedef struct { s16 pad; s16 count; ParticleVertex26 *source; ParticleOpacityCopy26 *object; } ParticleCopyShort26;
 extern ParticleMeshCopy26 *D_80094920;
-extern void *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 void func_8100352C(s32 event, void *node)
 {
   s32 i;

@@ -319,11 +319,11 @@ extern s16 D_82001EA6;
 extern s16 D_82001EA8;
 extern s16 D_82001EAA;
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern u8 D_80094E38[];
 extern Gfx *D_800D0510;
 void Fragment16_DrawFadingOverlay(void) {
-    s32 texture;
+    void *texture; // PORT: a pointer (was 32-bit)
     if (D_82001EA0 != 0 && D_82001EA4.alpha > 0) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetEnvColor(D_800D0510++, 255, 255, 255, D_82001EA6);

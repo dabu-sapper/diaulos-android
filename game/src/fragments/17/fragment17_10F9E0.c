@@ -263,7 +263,7 @@ extern s32 D_8220E2D0;
 void func_822003EC(u32 arg0, s32 arg1) {
     s32 phase;
     s32 mode;
-    s32 configuration;
+    void *configuration; // PORT: a pointer (was 32-bit)
 
     switch (arg0) {
         case 0:

@@ -3517,7 +3517,7 @@ extern s32 D_86A0F370[4];
 extern s32 D_86A0F380[4];
 extern f32 D_86A0F390[7];
 extern void func_87F0D600(u8 *, s32, s32, s32, f32, f32);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 
 // Texture width (u16 at 0) or height (u16 at 2), unscaled.
 #define TEX_WIDTH(tex) ((f32)(u32)((u16 *)(tex))[0])
@@ -3910,7 +3910,7 @@ extern void GeoRender_ApplyMaterialState(void);
 extern s32 D_86A104EC;
 void func_86A0B8A4(s32 arg0, s32 arg1) {
     s32 pad[2];
-    s32 temp_v0;
+    void *temp_v0; // PORT: a pointer (was 32-bit)
 
     if (arg0 == 5) {
         temp_v0 = func_8004C990(0x133, 0);

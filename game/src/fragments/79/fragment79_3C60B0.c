@@ -1,7 +1,7 @@
 #include "global.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-u32 Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 void func_8410971C(s32);
 void func_841098C0(s32);
 s32 TexturedRibbonSheet_IsComplete(void);

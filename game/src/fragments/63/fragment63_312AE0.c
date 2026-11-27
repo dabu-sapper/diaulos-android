@@ -231,7 +231,7 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 
 void func_87E0F74C(s32 arg0, void *arg1)
 {
-  s32 temp_v0;
+  void *temp_v0; // PORT: a pointer (was 32-bit)
   s16 coords[2];
   s32 sp5C;
   s32 sp58;
@@ -451,7 +451,7 @@ extern void func_800504BC(s16 *);
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 void func_87E0FFA0(void *arg0, s32 arg1) {
-    s32 temp_v0;
+    void *temp_v0; // PORT: a pointer (was 32-bit)
     s32 sp40;
     s16 coords[2];
 

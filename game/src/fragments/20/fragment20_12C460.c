@@ -2445,7 +2445,7 @@ typedef struct Color {
     /* 0x03 */ u8 a;
 } Color;
 
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 
 void func_82608EC4(u8 *arg0, s32 arg1) {
     struct {
@@ -2484,7 +2484,7 @@ void func_82608EC4(u8 *arg0, s32 arg1) {
     for (i = 0; i < text->count; i++) {
         glyph = text->glyphs[i];
         if (glyph != NULL) {
-            func_8004D19C(cur_x, y + 9, (s32)glyph, 0, 0);
+            func_8004D19C(cur_x, y + 9, glyph, 0, 0);
             cur_x += *glyph;
         }
     }
@@ -2527,7 +2527,7 @@ extern s16 D_826156A8[];
 extern s16 D_8261DA4C;
 extern s16 D_8261DA4E;
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 
 
 
@@ -2535,7 +2535,7 @@ void func_8260933C(u8 *arg0, s32 arg1) {
     s32 i;
     u8 *border;
     s32 k;
-    s32 tex;
+    void *tex; // PORT: a pointer (was 32-bit)
     s32 x;
     s32 y;
     s16 cx;
@@ -3133,7 +3133,7 @@ void func_8260B424(void *arg0, s32 arg1) {
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 void func_8260B8CC(s32 x, s32 y, s32 width, s32 height) {
-    s32 resource;
+    void *resource; // PORT: a pointer (was 32-bit)
     s32 tile_width;
     s32 tile_height;
 
@@ -3168,7 +3168,7 @@ extern u8 D_80094E78[];
 // PORT: func_8004C990 is declared in port_types.h
 extern Gfx * D_800D0510;
 void func_8260BBA8(void *arg0, s32 arg1) {
-    s32 temp_v0;
+    void *temp_v0; // PORT: a pointer (was 32-bit)
     s16 sp4A;
     s16 sp48;
     struct Color { u8 r; u8 g; u8 b; u8 a; } sp44;
@@ -3248,7 +3248,7 @@ void func_8260BEF4(u8 *arg0, s32 arg1) {
     s32 pad3[2];    // FAKE: keeps sp6C at 0x6C; only 0x7A and 0x7C hold live values
     s32 sp6C;
     GfxColor *var_s0;
-    s32 temp_fp;
+    void *temp_fp; // PORT: a pointer (was 32-bit)
     s32 temp_v0_3;
     s32 var_s2;
     s32 var_s3;
@@ -3386,7 +3386,7 @@ void func_8260C2B0(u8 *arg0, s32 arg1) {
     }
 }
 
-extern void func_8004D150(s32, s32, s32, s32, s32, s32);
+// PORT: func_8004D150 is declared in port_types.h
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 D_80094E78[];
 extern Gfx * D_800D0510;
@@ -3404,7 +3404,7 @@ void func_8260C7D4(void *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_8260C988 begin */
-extern void func_8004D150(s32, s32, s32, s32, s32, s32);
+// PORT: func_8004D150 is declared in port_types.h
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 D_80094E78[];
 extern Gfx * D_800D0510;
@@ -3498,7 +3498,7 @@ extern s16 D_82615710[];
 extern s16 D_82615714[];
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s32);
 // PORT: func_80008494 is declared in port_types.h
-extern void func_8004D1C4(s32, s32, s32, s32, u8 *, s32, s32);
+// PORT: func_8004D1C4 is declared in port_types.h
 
 
 
@@ -3617,7 +3617,7 @@ void func_8260CF84(u8 *arg0, s32 arg1)
 // PORT: func_8004C990 is declared in port_types.h
 
 s32 func_8260D3F4(s32 arg0, s32 arg1, s32 arg2) {
-    s32 var_v0;
+    void *var_v0; // PORT: a pointer (was 32-bit)
 
     if (arg0 != 0) {
         var_v0 = func_8004C990(0x6D, 1);
@@ -3629,7 +3629,7 @@ s32 func_8260D3F4(s32 arg0, s32 arg1, s32 arg2) {
 
 /* mkdraft:func_8260D440 begin */
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s32);
-extern void func_8004D1C4(s32, s32, s32, s32, u8 *, s32, s32);
+// PORT: func_8004D1C4 is declared in port_types.h
 // PORT: func_80008494 is declared in port_types.h
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern u8 D_80094E78[];
@@ -3700,7 +3700,7 @@ void func_8260D440(void *arg0, s32 arg1) {
                     Gfx_SetScissorRect(&D_800D0510, 0, 0, img[0], img[1]);
                     ypos = pos.y + yofs + dy * (i / 3);
                 }
-                func_8004D1C4(xpos, ypos - sub, 0xA, 0, (s32)tex, 0, 0);
+                func_8004D1C4(xpos, ypos - sub, 0xA, 0, tex, 0, 0);
             }
             i++;
             walker += 2;
@@ -3718,7 +3718,7 @@ extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern u8 D_80094E78[];
 extern Gfx *D_800D0510;
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 // PORT: func_80008494 is declared in port_types.h
 
 
@@ -3796,7 +3796,7 @@ extern u8 D_82615734[];
 extern u8 D_80094E78[];
 extern Gfx * D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 typedef struct unk_func_8260DB98 {
     /* 0x00 */ u8 unk_00[0x04];
     /* 0x04 */ s16 unk_04;
@@ -3809,7 +3809,7 @@ typedef struct unk_func_8260DB98 {
 
 
 void func_8260DB98(u8 *arg0, s32 arg1) {
-    s32 tex;
+    void *tex; // PORT: a pointer (was 32-bit)
     Color *env;
     Color *prim;
     s16 x;
@@ -3877,7 +3877,7 @@ typedef struct unk_func_8260DD84 {
     /* 0x20 */ unk_func_8260DD84_entry unk_20[40];
 } unk_func_8260DD84;
 
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_82608054(u8 *arg0, u8 *arg1, s32 arg2);
 extern u8 D_80094E78[];
@@ -3914,13 +3914,13 @@ void func_8260DD84(u8 *arg0, s32 arg1) {
             gDPPipeSync(D_800D0510++);
             gDPSetEnvColor(D_800D0510++, prim.r, prim.g, prim.b, entry->unk_04);
             gDPSetPrimColor(D_800D0510++, 0, 0, env.r, env.g, env.b, 255);
-            func_8004D19C(x + entry->unk_08, y + entry->unk_0A, (s32)tex, 1, 0);
+            func_8004D19C(x + entry->unk_08, y + entry->unk_0A, tex, 1, 0);
         }
     }
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, prim.r, prim.g, prim.b, sub->unk_1E);
     gDPSetPrimColor(D_800D0510++, 0, 0, env.r, env.g, env.b, 255);
-    func_8004D19C(x + 74, y + 144, (s32)tex, 1, 0);
+    func_8004D19C(x + 74, y + 144, tex, 1, 0);
 }
 
 /* mkdraft:func_8260E03C begin */
@@ -4067,7 +4067,7 @@ void func_8260E4A8(void *arg0, s32 arg1) {
     s16 x;
     s16 y;
     s32 i;
-    s32 text;
+    void *text; // PORT: a pointer (was 32-bit)
     char buf[0x80];
     s16 *sub;
 
@@ -4098,13 +4098,13 @@ void func_8260E4A8(void *arg0, s32 arg1) {
 
 void func_8260E684(void *arg0, s32 arg1) {
     s16 *config;
-    s32 heading;
+    void *heading; // PORT: a pointer (was 32-bit)
     s32 offset_x;
     s32 offset_y;
     s32 info_x;
     s32 info_y;
     u8 *entries;
-    s32 text;
+    void *text; // PORT: a pointer (was 32-bit)
     char buffer[128];
     s16 coords[2];
     s32 i;
@@ -4253,7 +4253,7 @@ void func_8260EA60(void *arg0, s32 arg1) {
         g2 = D_800D0510++;
         g2->words.w0 = 0xE200001C;
         g2->words.w1 = 0x0F0A7008;
-        func_8004D19C(c.px + half + c.iconW - w / 2 - *(u16 *)asset - 4, c.py + 0x12, (s32)asset, 0, 0);
+        func_8004D19C(c.px + half + c.iconW - w / 2 - *(u16 *)asset - 4, c.py + 0x12, asset, 0, 0);
     }
     {
         s32 ty;
@@ -7277,7 +7277,7 @@ extern void func_826082C0(u8 *, u8 *, s32, s32);
 
 void func_82614630(void *arg0) {
     struct State { u8 pad[2]; s16 alpha; };
-    s32 result;
+    void *result; // PORT: a pointer (was 32-bit)
     struct Color { u8 r; u8 g; u8 b; } color1;
     struct Color color2;
     u16 flip;
@@ -7300,14 +7300,14 @@ void func_82614630(void *arg0) {
     }
 }
 
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_82607E40(u8 *, u8 *, u8 *, u8 *, s32);
 extern u8 D_80094E78[];
 extern u8 D_8261551C[];
 extern u8 D_82615520[];
 void func_8261479C(void *arg0) {
     struct State { u8 pad[0xA]; s16 index; s16 alpha; };
-    s32 result;
+    void *result; // PORT: a pointer (was 32-bit)
     struct Color { u8 r; u8 g; u8 b; } color1;
     struct Color color2;
 
@@ -7325,7 +7325,7 @@ extern u8 D_82615528;
 void func_826148D4(void *arg0) {
     struct State { u8 pad[0xE]; s16 index; s16 alpha; };
     struct Color { u8 r; u8 g; u8 b; };
-    s32 result;
+    void *result; // PORT: a pointer (was 32-bit)
     struct Color color1;
     struct Color color2;
 

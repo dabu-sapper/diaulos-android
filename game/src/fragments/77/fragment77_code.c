@@ -1463,7 +1463,7 @@ extern s32 D_1000000;
 extern u8 D_446E30[];
 extern u8 D_447D00[];
 s32 fragment77_main(s32 arg0, s32 arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x504D4544);
     if (!(func_8005D8C0() & 1)) {

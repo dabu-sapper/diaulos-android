@@ -27,7 +27,7 @@ typedef struct unk_func_8AC049A8_Node {
     unk_func_8AC049A8_State *state;
 } unk_func_8AC049A8_Node;
 extern s32 D_8AC07DDC;
-extern u32 Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 
 
     struct Fragment43Color3AFC {
@@ -50,7 +50,7 @@ typedef struct unk_D_8AC099C8 {
     void *unk_00;
     u8 unk_04;
 } unk_D_8AC099C8;
-extern s32 func_8004D19C(s32, s32, void *, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 
 
 void fragment43_main(void) {

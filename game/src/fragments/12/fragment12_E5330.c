@@ -200,7 +200,7 @@ extern u8 D_447D00[];
 extern s32 D_814077A4;
 extern s32 func_81400398(void *);
 s32 fragment12_main(s32 arg0, s32 arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
 
     D_814077AC = (u8 *)(u32)arg1;
     D_814077A4 = *(s32 *)(D_814077AC + 0x840);
@@ -596,7 +596,7 @@ void func_81401404(s32 arg0, s32 arg1, f32 arg2) {
 
 /* mkdraft:func_814014C8 begin */
 extern Gfx *D_800D0510;
-extern Gfx *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern void func_816083A4(void);
 
@@ -793,7 +793,7 @@ void func_814024B4(s32 x, s32 y, s32 index) {
 }
 
 s32 func_80049148(s32, s32, const char *, ...);
-s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 void func_81605950(void);
 void func_816059CC(s32, s32, s32, s32, u8 *);
 // Original footer format payloads, including the unused measurement debug string.
@@ -829,8 +829,8 @@ void Fragment12_DrawScrollingFooter(s32 single_copy, s32 include_suffix) {
     func_816059CC(38, 417, 219, 36, frame_color);
     func_816059CC(253, 417, 302, 36, frame_color);
     gSPDisplayList(D_800D0510++, D_80094E38);
-    func_8004D19C(54, 423, (s32)D_814077E0, 0, 0);
-    func_8004D19C(146, 423, (s32)D_814077E4, 0, 0);
+    func_8004D19C(54, 423, D_814077E0, 0, 0);
+    func_8004D19C(146, 423, D_814077E4, 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
     func_800498C4();
     func_800496A4(8, 1);

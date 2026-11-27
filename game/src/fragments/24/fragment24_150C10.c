@@ -361,7 +361,7 @@ s32 TeamRules_ValidateSelection(s16 *per_mon, s16 *team_error, u8 *rules, s32 co
 // PORT: func_8004C874 is declared in port_types.h
 
 s32 func_82B0173C(s32 arg0, s32 arg1) {
-    s32 result = 0;
+    void *result = 0; // PORT: a pointer (was 32-bit)
 
     switch (arg0) {
         case 1:
@@ -1293,14 +1293,14 @@ void func_82B02F78(u8 *arg0) {
 extern s16 *D_82B085FC[];
 extern s32 D_82B085F8;
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_82B0284C(u8 *arg0, u8 *arg1);
 extern u8 D_80094E38[];
 extern Gfx * D_800D0510;
 void func_82B0341C(u8 *arg0, s32 arg1) {
     s16 *table;
     u8 *tail;
-    s32 value;
+    void *value; // PORT: a pointer (was 32-bit)
     s16 coords[4];
     Gfx *gfx;
     func_82B0284C(arg0, (u8 *)coords);
@@ -1450,7 +1450,7 @@ extern void func_800495F8(s32, s32, s32, const char *, ...);
 extern void func_800499EC(void);
 void func_82B038BC(void *arg0) {
     struct { s16 x; s16 y; s32 pad[2]; } pair;
-    s32 color;
+    void *color; // PORT: a pointer (was 32-bit)
     func_82B0284C(arg0, (u8 *)&pair);
     func_800498C4();
     func_800496A4(0x10, 0);
@@ -1477,7 +1477,7 @@ extern void func_800495F8(s32, s32, s32, const char *, ...);
 extern void func_800499EC(void);
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_82B03934(s32, s32);
-extern void func_8004D150(s32, s32, s32, s32, u32, s32);
+// PORT: func_8004D150 is declared in port_types.h
 extern void func_8004C594(s32, s32);
 extern s32 func_8004C8A0(void *, s32, s32, s32);
 extern Gfx *D_800D0510;
@@ -1496,11 +1496,11 @@ void func_82B03978(u8 *arg0) {
     s16 *cur = &D_82B1245C;
     s32 pad[13]; // FAKE
     s32 i;
-    s32 arrow;
+    void *arrow; // PORT: a pointer (was 32-bit)
     u8 buffer[0x80];
     s16 coords[2];
     s32 flagA;
-    s32 flagB;
+    void *flagB; // PORT: a pointer (was 32-bit)
     s32 off;
     f32 f;
 
@@ -1596,7 +1596,7 @@ if (off) {} // FAKE
         }
         switch (i) {
         case 0:
-            flagB = (s32)func_8004C874(0x1B, D_82B08650[*(s16 *)((u8 *)*opt + 4)]);
+            flagB = func_8004C874(0x1B, D_82B08650[*(s16 *)((u8 *)*opt + 4)]);
             break;
         case 1:
             func_8004C594(2, *(s16 *)((u8 *)*opt + 6));
@@ -1694,7 +1694,7 @@ void func_82B04008(arg0)
 
 #ifdef VERSION_US
 extern void func_8004D998(s32, s32, u8 *, s32, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 // PORT: func_8004C990 is declared in port_types.h
 extern Gfx * D_800D0510;
 void func_82B041C8(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4) {
@@ -1848,7 +1848,7 @@ void func_82B04624(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4)
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 // PORT: func_8004C990 is declared in port_types.h
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern f32 D_80087E50[];
@@ -1985,7 +1985,7 @@ extern s16 D_82B12696[];
 void func_82B0504C(void *arg0) {
     struct { s16 x; s16 y; s32 pad[3]; } pair;
     s16 index;
-    s32 color;
+    void *color; // PORT: a pointer (was 32-bit)
     func_82B0284C(arg0, (u8 *)&pair);
     func_800498C4();
     func_800496A4(0x10, 0);
@@ -3378,7 +3378,7 @@ void func_82B07C88(void) { s32 var_s0; s32 var_s5; s32 temp_v0; s32 var_s1; s32 
 #ifdef VERSION_US
 extern s16 D_82B1269C;
 extern void Gfx_SetScissorRect();
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern u16 D_82B12454;
 // Advance archive image 333 opacity and draw it; zero also redraws the clipped background.
 void ImageFade_UpdateAndDraw(s32 skip_background) {
@@ -3408,7 +3408,7 @@ void ImageFade_UpdateAndDraw(s32 skip_background) {
         }
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetEnvColor(D_800D0510++, 255, 255, 50, D_82B1269C);
-        func_8004D19C(328, 199, (s32)image, 1, 0);
+        func_8004D19C(328, 199, image, 1, 0);
     }
 }
 #endif
@@ -3421,7 +3421,7 @@ extern s16 D_82B1269E;
 
 void func_82B07F84(s32 arg0) {
     s16 timer;
-    s32 str;
+    void *str; // PORT: a pointer (was 32-bit)
     s32 width;
     s32 pad1;
     s32 pad2;

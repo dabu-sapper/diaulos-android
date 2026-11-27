@@ -184,11 +184,11 @@ extern s32 D_82919D14;
 extern s32 D_82919D24;
 void func_82903444(void) {
     s32 sp1C;
-    s32 sp18;
+    void *sp18; // PORT: a pointer (was 32-bit)
     s32 temp_v0;
 
     main_pool_push_state(0x53544144);
-    sp18 = (s32)func_80004B4C(D_82919D14, D_82919D24);
+    sp18 = func_80004B4C(D_82919D14, D_82919D24);
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
     sp1C = temp_v0;
     func_829061CC(D_82919D24, (void *)temp_v0, (s32 (*)(s32, s32))sp18);
@@ -380,7 +380,7 @@ typedef struct GfxImage {
     /* 0x0C */ void *depth_p;
 } GfxImage;
 extern GfxImage *func_8000731C(void);
-extern void *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern Gfx *D_800D0510;
@@ -443,7 +443,7 @@ extern s32 D_82911FA0[];
 extern void func_829000CC(void);
 extern void func_829000F8(u8, u8, u8, u8);
 extern void func_829001E4(u8, u8, u8, u8);
-extern void func_8004D19C(s32, s32, void *, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 void func_82903CDC(void *arg0) {
     if (((u8 *)arg0)[0x18] & 1) {
         D_82919D18 = (void *)func_8004C990(0x43, ((s32 *)D_82911FA0)[((u8 *)D_82911FDD)[D_82919C10 * 0x14]]);
@@ -464,7 +464,7 @@ extern s32 D_82911FC0[];
 extern void func_829000CC(void);
 extern void func_829000F8(u8, u8, u8, u8);
 extern void func_829001E4(u8, u8, u8, u8);
-extern void func_8004D19C(s32, s32, void *, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 void func_82903DC0(void *arg0) {
     u8 *base;
     if (((u8 *)arg0)[0x18] & 1) {
@@ -483,7 +483,7 @@ extern u8 D_82911FDE[];
 extern s32 D_82911FB0[];
 extern void *D_82919C14;
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D19C(s32, s32, void *, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_829000CC(void);
 extern void func_829000F8(u8, u8, u8, u8);
 extern void func_829001E4(u8, u8, u8, u8);
@@ -500,7 +500,7 @@ void func_82903E70(void *arg0) {
 
 #ifdef VERSION_US
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D19C(s32, s32, void *, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_829000CC(void);
 extern void func_829000F8(u8, u8, u8, u8);
 extern void func_829001E4(u8, u8, u8, u8);
@@ -1427,7 +1427,7 @@ extern void func_829053F8(void);
 extern void func_82905488(void);
 extern void * D_82919C14;
 s32 func_829056A4(void *arg0, void *arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
     main_pool_push_state(0x434150);
     Gfx_InitDisplayListBuffers(0x18000, 0);
     sp24 = StageContext_Allocate(0, 1, 3, 1, 2, 1);

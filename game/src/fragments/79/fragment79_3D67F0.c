@@ -386,7 +386,7 @@ extern s32 func_800711B0(void);
 extern Gfx D_84187D48[];
 extern Gfx *func_84163380(Gfx *, S1_Vec3f *, S1_Vec3f *, S1_Vec3f *, f32, u8, u8, u8, u8);
 extern void Gfx_SetCombineMode(Gfx *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern u32 Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 // Builds ten nine-vertex rings, then draws front- and back-culled texture passes.
 Gfx* DoubleTextureTrail_DrawAll(Gfx* gfx) {
     s32 i;
@@ -401,7 +401,7 @@ Gfx* DoubleTextureTrail_DrawAll(Gfx* gfx) {
     TrailCameraView* camera;
     s32 texture_v;
     Vtx* vertex;
-    u32 vertex_buffer_address;
+    void *vertex_buffer_address; // PORT: a pointer (was 32-bit)
     f32 vertex_angle;
 
     camera = (TrailCameraView *)func_841094A4();

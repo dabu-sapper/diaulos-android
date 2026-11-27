@@ -90,7 +90,7 @@ void AuxiliaryEffect_Update(s16 arg0) {
     }
 }
 
-extern u32 Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern Gfx D_84188690[];
 extern u8 *D_80094908;
 extern void func_80070DEC(f32 [4][4], void *);

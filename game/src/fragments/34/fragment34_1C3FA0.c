@@ -410,7 +410,7 @@ void func_88507370(void) {
 /* mkdraft:func_88507370 end */
 
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_88002958(s32 *, s32, s32, s32);
+extern s32 func_88002958(u8 **, s32, s32, s32); // PORT: a string array
 // Returns the selected resource address as a 32-bit word.
 //@src/4CC20.c
 // PORT: func_8004C990 is declared in port_types.h
@@ -421,19 +421,18 @@ extern s32 D_8800EDE8;
 extern MenuResult D_88523018;
 void func_885075A8(void) {
     s8 pad;
-    s32 sp68[3];
+    u8 *sp68[3]; // PORT: string pointers (was s32[3])
     s32 var_s1;
     s32 var_s0;
 
     var_s0 = 0;
     *(s16 *)((u8 *)D_88523010 + 0x1E) = *(s16 *)((u8 *)D_88523010 + 0x1E) - 1;
-    var_s1 = (s32)sp68;
     if (D_80087200->buttonsPressed & 0x8000) {
         *(s16 *)((u8 *)D_88523010 + 0x1E) = 0;
     }
     if (*(s16 *)((u8 *)D_88523010 + 0x1E) <= 0) {
-        for (; var_s0 != 3; var_s0 += 1, var_s1 += 4) {
-            *(s32 *)var_s1 = func_8004C874(0x34, var_s0 + 0x14);
+        for (; var_s0 != 3; var_s0 += 1) { // PORT: indexed (walked sp68 with a 32-bit pointer)
+            sp68[var_s0] = func_8004C874(0x34, var_s0 + 0x14);
         }
         var_s1 = func_88002958(sp68, 3, 8, 1) & 0xFFFF;
         var_s0 = ((s32)*(u16 *)((u8 *)func_8004C990(0x79, 0)) + var_s1 + 0x35) & 0xFFFF;

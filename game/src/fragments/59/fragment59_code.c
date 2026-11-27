@@ -1217,7 +1217,7 @@ extern void func_87F0F480(void *);
 
 
 s32 func_86902134(s32 arg0, s32 arg1) {
-    s32 stage;
+    void *stage; // PORT: a pointer (was 32-bit)
     s32 pad; // FAKE: unused stack slot; the frame layout shifts without it (score 78).
     s32 flags;
     u8 *var_s0;
@@ -3093,7 +3093,7 @@ extern s32 func_8690C46C(void);
 
 extern void func_8690C7F0(s32);
 
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 
 extern u8 D_80094E78[], D_80094F50[];
 
@@ -4418,7 +4418,7 @@ extern s32 D_8691A2C4;
 
 void func_8690B2A8(s32 arg0, s32 arg1) {
     u8 *base;
-    s32 handle;
+    void *handle; // PORT: a pointer (was 32-bit)
     s32 index;
     s32 rem;
     s32 frame;
@@ -5138,7 +5138,7 @@ void func_8690CF8C(s32 arg0) {
 // instructions by the decomp team, Nov 27 2026, best_unmatched_drafts.c). `// FAKE` lines are dead code.
 extern s32 D_8690EF94[];
 void func_8690D000(s32 arg0, s32 arg1) {
-    s32 tex;
+    void *tex; // PORT: a pointer (was 32-bit)
     u8 *base;
     s32 value;
     s32 index;
@@ -5409,7 +5409,7 @@ extern Gfx* D_86911440;
 
 
 void func_8690DF90(s32 arg0, s32 arg1) {
-    s32 texture;
+    void *texture; // PORT: a pointer (was 32-bit)
 
     if (arg0 == 5) {
         gDPPipeSync(D_800D0510++);

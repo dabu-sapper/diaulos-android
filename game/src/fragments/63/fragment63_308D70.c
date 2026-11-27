@@ -483,7 +483,7 @@ extern u8 D_80094F50[];
 extern void GfxImage_SetRenderTarget(Gfx **, void *);
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 extern void func_87F0BD48(u8 *);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 
 // FAKE: K&R implicit-int parameter; the natural ANSI form fails to build because the already-matched caller func_87E079FC calls it with no arguments.
 
@@ -519,7 +519,7 @@ extern u8 D_80094E38[];
 extern void GfxImage_SetRenderTarget(Gfx **, void *);
 extern void GfxImage_FillCurrent(Gfx **, u16);
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 void func_87E06808(s32 arg0) {
     u8 *var_s1;
     s32 var_s2;

@@ -987,7 +987,7 @@ extern u8 D_8650DA38[];
 extern s32 D_86511900[];
 extern s32 D_86511910[];
 extern void func_87F0D600(u8 *, s32, s32, s32, f32, f32);
-extern s32 func_8004D19C(s32, u8 *, void *, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_87F061F0(void);
 extern void func_86502D80(s32);
 extern void func_86506B2C(s32);
@@ -2242,7 +2242,7 @@ extern void Gfx_FreeDisplayListBuffers(void);
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_87F0F480(void *);
 s32 Fragment53_RunScene(s32 arg0, void *context) {
-    s32 handle;
+    void *handle; // PORT: a pointer (was 32-bit)
 
     if (func_80001FF0() == 60) {
         D_8650C508 = 1.0f;

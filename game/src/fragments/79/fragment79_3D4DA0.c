@@ -291,7 +291,7 @@ s32 func_84165C2C(void) {
 
 extern Gfx D_84187BD8[];
 extern Gfx D_84188A70[];
-extern u32 Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void func_8007D454(void *, f32, f32, f32);
 // Draws each active owner-anchored stream: a marker_scale-scaled marker at the head sample,
 // then a 30-vertex strip from the 15 samples. Same body as Pokemon Stadium 1

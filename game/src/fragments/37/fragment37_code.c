@@ -595,7 +595,7 @@ extern void func_88002CB8(s32, s32, s32, s32);
 extern u8 func_8006461C(u8);
 extern s32 Envelope_Advance(u8 *);
 extern void *Color_SetRGB(void *, u8, u8, u8);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_880008B0(s32, s32, s32);
 extern s32 func_8006397C(u8);
 extern s32 func_800639C0(u8);

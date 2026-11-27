@@ -1931,7 +1931,7 @@ typedef struct unk_func_80039018 {
 
 unk_func_80039018 *func_80039018(unk_func_80039018 *arg0, s32 arg1) ;
 
-extern Gfx *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void MtxF_ToFixed(void *, S1_MtxF *);
 extern u8 D_80124F68;
 typedef struct {

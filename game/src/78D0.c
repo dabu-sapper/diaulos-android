@@ -2,63 +2,65 @@
 
 
 #ifdef VERSION_US
-extern void *D_800D0518;
-extern void *D_800D051C;
-extern s32 D_800D0510;
+extern Gfx *D_800D0510;
+
+// PORT: the two display list buffers. On the N64 they are words at D_800D0518 (buffer 0, buffer 1, the end of the
+// current one, the size) and a u16 index at D_800D0528; the buffers are host pointers here, so this is a struct.
+typedef struct DisplayListState {
+    Gfx *entries[2];
+    u8 *end; // allocations from the top of the current buffer (Gfx_AllocDisplayList) move it down
+    s32 size;
+    s16 index;
+} DisplayListState;
+static DisplayListState sDisplayLists;
+
 // PORT: main_pool_alloc_with_func is declared in main_pool.h
 extern void Gfx_SwapDisplayListBuffer(void);
 void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1) {
-    *(s16 *)((u8 *)&D_800D0518 + 0x10) = 0;
-    *(s32 *)((u8 *)&D_800D0518 + 0xC) = arg0;
-    D_800D0518 = (void *)main_pool_alloc_with_func(arg0, arg1, 0x44594E30, 0);
-    D_800D051C = (void *)main_pool_alloc_with_func(arg0, arg1, 0x44594E31, 0);
+    sDisplayLists.index = 0;
+    sDisplayLists.size = arg0;
+    sDisplayLists.entries[0] = main_pool_alloc_with_func(arg0, arg1, 0x44594E30, 0);
+    sDisplayLists.entries[1] = main_pool_alloc_with_func(arg0, arg1, 0x44594E31, 0);
     Gfx_SwapDisplayListBuffer();
 }
 
-extern void *D_800D0518;
-extern void *D_800D051C;
 // PORT: main_pool_try_free is declared in main_pool.h
-void Gfx_FreeDisplayListBuffers(void) { main_pool_try_free(D_800D051C); main_pool_try_free(D_800D0518); }
+void Gfx_FreeDisplayListBuffers(void) {
+    main_pool_try_free(sDisplayLists.entries[1]);
+    main_pool_try_free(sDisplayLists.entries[0]);
+}
 
 void Gfx_SwapDisplayListBuffer(void) {
-    struct DisplayListState {
-        s32 entries[3];
-        s32 size;
-        s16 index;
-    };
-    struct DisplayListState *state = (struct DisplayListState *)&D_800D0518;
-    s32 *entry;
+    DisplayListState *state = &sDisplayLists;
+    Gfx *entry;
+
     state->index = state->index ^ 1;
-    entry = state->entries + state->index;
-    state->entries[2] = *entry + state->size;
-    D_800D0510 = *entry;
+    entry = state->entries[state->index];
+    state->end = (u8 *)entry + state->size;
+    D_800D0510 = entry;
 }
 
 void Gfx_GetDisplayListRange(void **arg0, s32 *arg1) {
-    struct DisplayListState {
-        s32 entries[3];
-        s32 size;
-        s16 index;
-    };
-    struct DisplayListState *state = (struct DisplayListState *)&D_800D0518;
-    *arg1 = D_800D0510 - state->entries[state->index];
-    *arg0 = (void *)state->entries[state->index];
+    DisplayListState *state = &sDisplayLists;
+
+    *arg1 = (s32)((u8 *)D_800D0510 - (u8 *)state->entries[state->index]);
+    *arg0 = state->entries[state->index];
 }
 
-u32 Gfx_AllocDisplayList(s32 arg0) {
-    struct DisplayListState { s32 entries[3]; s32 size; s16 index; };
-    u32 value;
-    u32 result = 0;
+Gfx *Gfx_AllocDisplayList(s32 arg0) {
+    u8 *value;
+    Gfx *result = NULL;
+
     arg0 = (arg0 + 7) & ~7;
-    value = ((struct DisplayListState *)&D_800D0518)->entries[2] - arg0;
-    if (value >= (u32)D_800D0510) {
-        ((struct DisplayListState *)&D_800D0518)->entries[2] = value;
-        result = value;
+    value = sDisplayLists.end - arg0;
+    if (value >= (u8 *)D_800D0510) {
+        sDisplayLists.end = value;
+        result = (Gfx *)value;
     }
     return result;
 }
 
-extern s32 D_800D0520;
-extern s32 D_800D0510;
-s32 Gfx_GetDisplayListRemaining(void) { return D_800D0520 - D_800D0510; }
+s32 Gfx_GetDisplayListRemaining(void) {
+    return (s32)(sDisplayLists.end - (u8 *)D_800D0510);
+}
 #endif

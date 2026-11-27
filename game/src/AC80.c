@@ -16,9 +16,8 @@ void profiler_log_worker_time(s32 arg0) {
         u8 tail[0xA0];
     } ProfilerRecordWorker;
     extern u8 D_800D0F90;
-    extern OSTime D_800CDA28;
     if (arg0 == 0) {
-        ((ProfilerRecordWorker *)&D_800D0F90)[*(s16 *)((u8 *)&D_800D0F90 + 0x25A)].times[arg0] = D_800CDA28;
+        ((ProfilerRecordWorker *)&D_800D0F90)[*(s16 *)((u8 *)&D_800D0F90 + 0x25A)].times[arg0] = gSched.lastRetrace; // PORT: was D_800CDA28
     } else {
         ((ProfilerRecordWorker *)&D_800D0F90)[*(s16 *)((u8 *)&D_800D0F90 + 0x25A)].times[arg0] = osGetTime();
     }

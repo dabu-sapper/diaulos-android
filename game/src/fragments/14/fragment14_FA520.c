@@ -278,7 +278,7 @@ extern s32 D_8133197C;
 extern s32 D_81331984;
 
 s32 func_813029F0(s32 arg0, s32 arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
     s32 temp_v0;
 
     _bzero(&D_81317800, 0x1A188);

@@ -259,7 +259,7 @@ s32 TrailEffectPool_IsComplete(void) {
 extern u8 *D_8418CA20[256];
 extern Gfx D_84187C30[];
 extern Gfx D_84187CC0[];
-extern void *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void func_8007D454(void *, f32, f32, f32);
 // Draws the 26 pooled trails with texture D_8418CA20[arg1]: an unk014-scaled marker at each
 // active record's head sample, then a 20-vertex strip from its 10 samples. Same body as Pokemon

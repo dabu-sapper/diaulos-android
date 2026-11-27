@@ -12,11 +12,11 @@ s32 func_80071B20(s32 arg0, s32 arg1) {
 
 s32 func_80071B58(s32 arg0, s32 arg1, s32 arg2) {
     s32 offset;
-    s32 base;
+    void *base; // PORT: a pointer (was 32-bit)
     if (arg0 == 0) {
         return 0;
     }
-    base = (s32)func_80004B4C(arg0, arg1);
+    base = func_80004B4C(arg0, arg1);
     if (base == 0) {
         return 0;
     }

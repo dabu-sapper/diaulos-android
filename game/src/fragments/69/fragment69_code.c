@@ -1967,7 +1967,7 @@ extern u8 D_446E30[];
 extern u8 D_447D00[];
 extern u8 D_8F104D20[];
 s32 func_8F1037C4(s32 arg0, s32 arg1) {
-    s32 sp34;
+    void *sp34; // PORT: a pointer (was 32-bit)
     u8 *var_s1;
     s32 var_s0;
 

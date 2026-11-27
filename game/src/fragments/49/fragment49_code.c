@@ -3635,7 +3635,7 @@ extern s32 D_8610AD20;
 s32 fragment49_main(s32 arg0, s32 arg1) {
     u8 *ptr;
     u8 *end;
-    s32 stage;
+    void *stage; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x4D59524D);
     D_8610AD20 = (s32)D_8610AD28;

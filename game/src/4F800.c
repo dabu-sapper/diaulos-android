@@ -408,14 +408,14 @@ void UiImageNode_SetRenderState(u8 *node) {
 
 #ifdef VERSION_US
 extern s32 UiAnimationCursor_Step(u8 *);
-extern s32 func_8004D150(s32, s32, s32, s32, s32, s32);
+// PORT: func_8004D150 is declared in port_types.h
 extern Gfx D_80094F50[];
 // Resolves the animated image entry, clips it, and draws at its native dimensions.
 // Palette lookup is enabled only for CI images and restored before the default display list.
 //@src/4CC20.c
 void UiImageNode_DrawUnscaled(u8 *node, s32 x, s32 y) {
     u16 flags;
-    s32 image_address;
+    void *image_address; // PORT: a pointer (was 32-bit)
     s32 entry;
     Gfx *setup_packet;
     Gfx *restore_packet;
@@ -792,7 +792,7 @@ void GbTower_AudioThread(s32 arg0) {
     func_80005568(D_801281B4);
 loop:
     func_80004F34(D_801281B4);
-    if (*(s16 *)(D_800CD020 + 0xA38) >= 0x15) {
+    if (gSched.shutdownCounter >= 0x15) {
         goto loop;
     }
     callback(D_801281B4);
@@ -815,7 +815,7 @@ void GbTower_EmuThread(s32 arg0) {
     osStartThread((OSThread *)D_801281B4);
 loop:
     func_80004F34(D_801281B0);
-    if (*(s16 *)(D_800CD020 + 0xA38) >= 0x15) {
+    if (gSched.shutdownCounter >= 0x15) {
         goto loop;
     }
     callback2(D_801281B0);

@@ -394,7 +394,7 @@ extern void * D_82508680;
 void func_82504628(s32 arg0, u8 *arg1) {
     s32 state;
     s32 prev;
-    s32 config;
+    void *config; // PORT: a pointer (was 32-bit)
     s32 back;
 
     state = *(s16 *)(arg1 + 8);

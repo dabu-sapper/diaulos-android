@@ -206,7 +206,7 @@ extern Gfx D_80094F50[];
 extern f32 func_816092FC(void);
 extern f32 func_8160BCB0(f32, f32);
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 void func_8130D4E0(u8 *arg0, s16 *pos) {
     static f32 D_813120B0 = 0.0f;
     s32 i;

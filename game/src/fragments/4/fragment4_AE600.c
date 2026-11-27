@@ -111,7 +111,7 @@ s32 func_818008E4(s32 arg0) {
 #ifdef VERSION_US
 /* mkdraft:Gfx_SetupOrthoProjection begin */
 extern s32 func_8000731C(void);
-extern void *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern Mtx D_80094890;
 

@@ -19,6 +19,7 @@ static inline u16 Port_Swap16(u16 value) {
     return BE16SWAP(value);
 }
 #define PORT_BE32(x) Port_Swap32((u32)(x))
+#define PORT_BE16(x) Port_Swap16((u16)(x))
 
 // Read a big-endian value from memory.
 static inline u32 Port_ReadBE32(const void* source) {

@@ -1726,7 +1726,7 @@ void func_81405CC4(u8 *arg0, s32 arg1, s32 arg2) {
 extern void Fragment11_DrawThickPanelFrame(s32, s32, s32, s32);
 extern void func_81607B1C(s32, s32, s32, s32, f32, u8 *, u8 *);
 extern void func_816073A0(void *);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern u8 D_814078B0[];
 // Draw the animated image and label panels in mode-dependent layer order.
 void Fragment12_DrawImageAndLabelPanels(void *state, void *manager) {

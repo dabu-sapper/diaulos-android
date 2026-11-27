@@ -124,7 +124,7 @@ extern void GeoRender_ApplyMaterialState(void);
 
 void func_87F003F8(s32 arg0, s32 arg1) {
     u8 *state;
-    s32 handle;
+    void *handle; // PORT: a pointer (was 32-bit)
     u8 *display_list;
 
     if (arg0 == 5) {

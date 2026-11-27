@@ -107,7 +107,7 @@ extern s16 D_82508F74;
 extern Gfx D_82508760[];
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_82502120(void *, void *, s32, s32, s32);
 
 typedef struct { u8 r, g, b, a; } Func825001F8RGBA;
@@ -127,7 +127,7 @@ s32 func_825001F8(s32 arg0, void *arg1)
   s32 var_v0;
   u8 *temp_v1;
   s32 var_s0;
-  s32 packed;
+  void *packed; // PORT: a pointer (was 32-bit)
   s32 pad0; // FAKE: dummy local; without it prim/env move to sp+0x3C/sp+0x38 and the diff score is 64.
   s16 color[2];
   s32 pad1; // FAKE: dummy local; without it prim/env move to sp+0x3C/sp+0x38 and the diff score is 84.
@@ -218,7 +218,7 @@ f32 func_825003DC(u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
 extern Gfx *D_800D0510;
 extern u8 D_80094E78[];
 extern s32 func_8004D1FC(u8 *);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 // Four-byte colour word read as r, g, b, a by the G_SETENVCOLOR / G_SETPRIMCOLOR
@@ -257,7 +257,7 @@ void func_825004A4(s32 arg0, s32 arg1, u16 *arg2, f32 arg3, u8 *arg4, u8 *arg5, 
             GfxRect_DrawTextured((s16)(arg0 + x_offset), (s16)(arg1 + y_offset), (s16)draw_width, (s16)draw_height, 0, 0,
                                  (s32)ROUND_MAX(1024.0f / arg3), (s32)ROUND_MAX(1024.0f / arg3), 0);
         } else {
-            func_8004D19C(arg0, arg1, (s32)arg2, 0, 0);
+            func_8004D19C(arg0, arg1, arg2, 0, 0);
         }
     }
 }

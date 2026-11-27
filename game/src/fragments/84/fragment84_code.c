@@ -229,7 +229,7 @@ void func_8FC009C4(void) {
 #ifdef VERSION_US
 extern u8 D_8FC024DC[];
 void func_8FC00AC4(void) {
-    s32 temp_v0;
+    void *temp_v0; // PORT: a pointer (was 32-bit)
     u8 *var_s0;
     u8 *var_s1;
 
@@ -1113,7 +1113,7 @@ extern void Gfx_FreeDisplayListBuffers(void);
 extern void func_8FC02248(void);
 extern void func_8FC0231C(s32 arg0);
 s32 fragment84_main(s32 arg0, s32 arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x52434544);
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);

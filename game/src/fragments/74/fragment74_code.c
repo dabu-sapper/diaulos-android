@@ -87,7 +87,7 @@ void func_8F6000EC(s32 x, s32 y, u8* image) {
 
 extern Gfx D_80094E38[];
 extern u8 D_8F600C08[];
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern u8 D_800D0510[];
 void func_8F6001FC(void) {
     Gfx* packet;
@@ -99,7 +99,7 @@ void func_8F6001FC(void) {
         func_8F6000EC(172, 240, D_8F600C08);
     }
     func_8F60009C(coordinates, 340, 240);
-    func_8004D19C(coordinates[0], coordinates[1], (s32)D_8F600C08, 0, 0);
+    func_8004D19C(coordinates[0], coordinates[1], D_8F600C08, 0, 0);
 }
 
 extern void func_800498C4(void);
@@ -399,7 +399,7 @@ extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
 s32 fragment74_main(s32 arg0, s32 arg1) {
-    s32 sp1C;
+    void *sp1C; // PORT: a pointer (was 32-bit)
     main_pool_push_state(0x54524E56);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     sp1C = func_8004C09C(0x43);

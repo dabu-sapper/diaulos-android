@@ -34,7 +34,7 @@ extern f32 D_80088E50[];
 // gives retail's temp registers.
 extern s32 func_800504BC(s16 *);
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 
 // One channel of the prim/env pulse: from[i] * (1 - w) + to[i] * w.
 #define PULSE_CHANNEL(from, to, i) ((u32)((f32)(from)[i] * iw + (f32)(to)[i] * w) & 0xFF)

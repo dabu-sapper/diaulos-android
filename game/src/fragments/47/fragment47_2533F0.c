@@ -133,7 +133,7 @@ typedef struct {
 
 s32 func_8600CFDC(s32 arg0, void *arg1) {
     s32 temp_v0;
-    s32 sp20;
+    void *sp20; // PORT: a pointer (was 32-bit)
 
     if ((*(u8 *)((u8 *)arg1 + 0x2180)) == 4) {
         func_80027EE0(0xFFF);

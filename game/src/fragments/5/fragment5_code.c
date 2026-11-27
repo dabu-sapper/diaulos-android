@@ -18,7 +18,7 @@ void func_83200028(void *arg0, void *arg1, void *arg2) {
 
 /* mkdraft:func_83200078 begin */
 extern Gfx *D_800D0510;
-extern void *Gfx_AllocDisplayList(s32 arg0);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern s32 func_8004CA10(void *arg0);
 extern s32 func_8004CA24(void *arg0);
 extern s32 func_8004D1FC(void *arg0);
@@ -245,7 +245,7 @@ extern u8 D_83200D88[];
 extern u8 D_83200D90[];
 extern s32 D_83200DF8;
 void func_8320097C(s32 arg0, s32 arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
 
     Asset_LoadToSegment((s32) ((u32) ((s32) D_1000000 & 0x0F000000) >> 0x18), &D_446E30, D_447D00, 0);
     D_83200DF8 = 0;

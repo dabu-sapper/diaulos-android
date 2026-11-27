@@ -118,7 +118,7 @@ extern void func_8004C398(void);
 
 
 s32 func_83503918(s32 arg0, void *arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
 
     D_83503E80 = *(unk_D_83503E80 *)arg1;
     main_pool_push_state(0x474C4344);

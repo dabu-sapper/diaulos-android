@@ -935,7 +935,7 @@ extern s32 D_82E07610;
 extern u8 *D_82E05930;
 
 s32 func_82E0292C(s32 arg0, s16 *arg1) {
-    s32 configuration;
+    void *configuration; // PORT: a pointer (was 32-bit)
     u8 data[0x20];
 
     func_80055948(3);
@@ -1473,7 +1473,7 @@ void func_82E04734(void) {
 extern Gfx *D_800D0510;
 extern Gfx D_82E05550[];
 extern u8 D_82E0567D;
-extern Gfx *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 
 
@@ -1548,7 +1548,7 @@ s32 func_82E04AE4(s32 arg0, s32 arg1) {
 #ifdef VERSION_US
 /* mkdraft:func_82E04B28 begin */
 extern Gfx *D_800D0510;
-extern Gfx *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern u8 D_82E05578[];
 extern u8 D_82E0567D;

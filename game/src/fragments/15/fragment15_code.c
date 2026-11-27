@@ -18,7 +18,7 @@ extern void GfxImage_FillCurrent(void *, u16);
 extern void BgStage_DrawFrame(void);
 extern void func_80008648(void);
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
 void func_83F0002C(void) {
@@ -32,7 +32,7 @@ void func_83F0002C(void) {
 
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
-        func_8004D19C(x, y, (s32)image, 0, 0);
+        func_8004D19C(x, y, image, 0, 0);
         gSPDisplayList(D_800D0510++, D_80094F50);
     }
     func_80008648();
@@ -140,7 +140,7 @@ extern M2C_UNK D_446E30;
 extern M2C_UNK D_447D00;
 
 s32 func_83F002F4(s32 arg0, M2C_UNK arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x4C475657);
     Gfx_InitDisplayListBuffers(0x10000, 0);

@@ -196,7 +196,7 @@ s32 Strip400_Update(s32 alternate_anchor) {
     return 0;
 }
 
-extern void *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern Gfx D_841874A0[];
 Gfx *Strip400_Draw(Gfx *display_list) {
     s32 i;
@@ -666,7 +666,7 @@ extern u8 D_84187610[], D_84187614[], D_84187618[];
 extern f32 D_8418761C[];
 extern void AuxiliaryEffect_Spawn(s16, f32, f32, f32, s16, f32);
 extern Gfx *AuxiliaryEffect_Draw(s16, Gfx *);
-extern void * Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Radial20_RotateVertexOffset(f32 arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
 Gfx *Radial20_Draw(Gfx *display_list) {
     s32 slot_index;

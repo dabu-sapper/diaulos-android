@@ -525,7 +525,7 @@ void func_87E0520C(void *arg0, s32 arg1) {
 extern void GfxImage_SetRenderTarget(Gfx **, s32);
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
@@ -538,7 +538,7 @@ extern s32 D_87E19A34[];
 void func_87E05258(u8 *arg0) {
     u8 *node;
     u8 *child;
-    s32 handle;
+    void *handle; // PORT: a pointer (was 32-bit)
     s32 pad[4]; // FAKE: four unused homes; the frame is 0x80 with them and 0x70 without (diff score 10).
 
     node = *(u8 **)(arg0 + 0x14);

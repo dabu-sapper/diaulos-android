@@ -58,7 +58,7 @@ s32 func_886000F0(u16 species) {
 }
 
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 void func_88600170(s32 x, s32 y, s8 type) {
     s32 texture_index;
 

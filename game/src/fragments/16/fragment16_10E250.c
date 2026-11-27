@@ -546,13 +546,13 @@ extern void func_80047610(void);
 extern void func_80051D64(s32, s32);
 extern s32 func_80055028(void);
 s32 fragment16_main(s32 arg0, s32 arg1) {
-    s32 context;
+    void *context; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x5449544C);
     func_80055948(3);
     func_8005487C(D_82001ED0);
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    context = (s32)StageContext_Allocate(1, 0, 2, 0, 2, 1);
+    context = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     func_8004C09C(0x107);
     func_8004C4B0(0x16);
     func_8004C4B0(0x41);

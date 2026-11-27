@@ -83,7 +83,7 @@ s32 func_82A00178(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern void *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern Gfx *D_800D0510;
 extern Mtx D_80094890;
@@ -109,12 +109,12 @@ void func_82A001DC(x0, y0, x1, y1)
     s32 temp; // FAKE: holds the screen dimensions pointer, then y0; diff score 28 without it (separate locals).
     Vtx *vertices;
     Mtx *matrix;
-    s32 viewport; // FAKE: Vp * reused for y1; diff score 8 without it (a separate y1 local).
+    void *viewport; // FAKE: Vp * reused for y1; diff score 8 without it (a separate y1 local). // PORT: a pointer (was 32-bit)
 
     temp = func_8000731C();
     vertices = Gfx_AllocDisplayList(sizeof(Vtx) * 4);
     matrix = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
-    viewport = (s32)Gfx_AllocDisplayList(sizeof(Vp) * 1);
+    viewport = Gfx_AllocDisplayList(sizeof(Vp) * 1);
 
     Gfx_SetViewportDimensions((Vp *)viewport, ((s16 *)temp)[2], ((s16 *)temp)[3]);
 
@@ -720,7 +720,7 @@ void func_80047610(void);
 void func_8004C398(void);
 void Gfx_FreeDisplayListBuffers(void);
 s32 fragment23_main(s32 arg0, s32 arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x4641544C);
     Gfx_InitDisplayListBuffers(0x18000, 0);

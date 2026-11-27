@@ -293,7 +293,7 @@ typedef struct GfxImage {
     /* 0x0C */ void *depth_p;
 } GfxImage;
 extern GfxImage *func_8000731C(void);
-extern void *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern Gfx *D_800D0510;
@@ -378,7 +378,7 @@ extern u8 D_829172B4[];
 extern u8 D_8291BD6F[];
 extern void func_800468A0(s32);
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D19C(s32, s32, void *, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
@@ -575,7 +575,7 @@ extern u8 *D_80087200;
 
 s32 func_8290FB3C(s32 arg0, s32 arg1) {
     s16 var_s1;
-    s32 temp_s2;
+    void *temp_s2; // PORT: a pointer (was 32-bit)
     s32 temp_s6;
     s32 var_s0;
 

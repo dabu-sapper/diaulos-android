@@ -2,7 +2,7 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s8* HAL_Strcpy(s8*, s8*);
-s32 func_8004D150(s32, s32, s32, s32, s32, s32);
+// PORT: func_8004D150 is declared in port_types.h
 void func_81600A34(u8*, void*, s32, s32, s32, s32, s32);
 void func_81801420(void);
 
@@ -16,7 +16,7 @@ extern f32 __sinf(f32);
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern s16 D_82802890[][4][2];
 
 void func_82800620(s32 arg0, s32 arg1, f32 arg2) {
@@ -76,7 +76,7 @@ void func_82800984(s32 arg0, f32 arg1) {
 extern void func_82800864(f32, s16 *);
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 void func_82800AE0(u8 *arg0) {
     s16 coords[2];
 
@@ -101,7 +101,7 @@ extern Gfx *D_800D0510;
 // PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80049148(s32, s32, s32);
 extern s32 func_8004CA10(s32);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
@@ -118,10 +118,10 @@ extern u8 D_82802834;
 
 
 void func_82800BC8(s32 arg0, f32 arg1) {
-    s32 texture;
-    s32 label_a;
-    s32 label_b;
-    s32 label_c;
+    void *texture; // PORT: a pointer (was 32-bit)
+    void *label_a; // PORT: a pointer (was 32-bit)
+    void *label_b; // PORT: a pointer (was 32-bit)
+    void *label_c; // PORT: a pointer (was 32-bit)
     s32 width_a;
     s32 width_b;
     s32 width_c;
@@ -243,8 +243,8 @@ extern void func_800495F8();
 extern void func_800499EC(void);
 extern u8 D_82802838;
 void func_82801144(void) {
-    s32 result1;
-    s32 result2;
+    void *result1; // PORT: a pointer (was 32-bit)
+    void *result2; // PORT: a pointer (was 32-bit)
 
     result1 = func_8004C874(0x19, 0xE);
     result2 = func_8004C874(0x19, 0x12);
@@ -687,7 +687,7 @@ void func_82801D7C(u8 *arg0, s32 arg1, s32 arg2) {
     // Last panel color, a function-scope static at 0x82802A60; storing it inside
     // the call argument gives retail's store placement.
     static u8 *D_82802A60;
-    s32 text;
+    void *text; // PORT: a pointer (was 32-bit)
     s32 width;
     s32 lines;
     s32 height;
@@ -737,7 +737,7 @@ extern void func_81607408(void);
 
 
 void func_82801F88(u8 *arg0, s32 arg1) {
-    s32 text;
+    void *text; // PORT: a pointer (was 32-bit)
     s32 lines;
     s32 height;
     f32 ratio;
@@ -867,7 +867,7 @@ void func_82802224(u8 *arg0, void *arg1) {
     s32 i;
     s32 x;
     s32 y;
-    s32 value;
+    intptr_t value; // PORT: a string pointer or a number (was s32)
     u8 *kind;
     f32 scale;
     s16 rect[4];
@@ -911,7 +911,7 @@ void func_82802224(u8 *arg0, void *arg1) {
                     value = 128.0f * scale + 127.0f;
                     func_8004972C(value, value, 127, 255);
                 }
-                func_800495F8(rect[2] / 2 + rect[0], rect[1] + 7, 1, (s32)(arg0 + 28 + i * 12));
+                func_800495F8(rect[2] / 2 + rect[0], rect[1] + 7, 1, (const char *)(arg0 + 28 + i * 12)); // PORT: was cast to s32
                 func_800496A4(4, 0);
                 if (((s32 *)(arg0 + 84))[i] >= 0) {
                     value = func_8004C874(13, 9);

@@ -368,7 +368,7 @@ extern void func_82900254(s16, s16, u16, u16, s16, s16, s16, s16);
 extern Gfx *D_800D0510;
 
 void func_82901554(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
-    s32 var_v0;
+    void *var_v0; // PORT: a pointer (was 32-bit)
 
     var_v0 = func_8004C990(344, 0);
     func_829000A0();
@@ -944,7 +944,7 @@ extern M2C_UNK D_446E30;
 extern M2C_UNK D_447D00;
 
 s32 func_82902808(s32 arg0, M2C_UNK arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x4F50454E);
     Gfx_InitDisplayListBuffers(0x14000, 0);

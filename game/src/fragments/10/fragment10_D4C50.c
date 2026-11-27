@@ -210,7 +210,7 @@ extern u8 D_828029AC[];
 extern s32 D_82802A5C;
 
 s32 fragment10_main(s32 arg0, s16 *arg1) {
-    s32 configuration;
+    void *configuration; // PORT: a pointer (was 32-bit)
     s32 result;
 
     main_pool_push_state(0x43535050);

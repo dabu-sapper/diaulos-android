@@ -10,7 +10,7 @@ extern const f32 D_8418C788;
 extern void *D_8418CAB0;
 extern Gfx D_841877C0[];
 extern void FlatGrid16_BuildViewMatrix(void);
-extern void * Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 typedef struct {
     /* 0x0 */ u8 r;
     /* 0x1 */ u8 g;
@@ -67,7 +67,7 @@ extern Fragment79FlatGridState *D_84187790;
 extern s16 D_841A4D90;
 extern s16 D_841A4DA0, D_841A4DA2, D_841A4DA4;
 extern struct S1_TexturedRibbonSheet *D_84187840;
-extern void *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void func_80070C14(f32 *, f32 *, f32 *);
 extern void func_80070C68(Mtx *, f32, f32, f32, f32, f32, f32);
 extern u32 func_841094A4(void);

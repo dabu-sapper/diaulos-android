@@ -347,7 +347,15 @@ s32 func_8004C8C0(u16 arg0) { // PORT: the decomp's CC_CHECK form (retail's K&R 
             u32 count = PORT_BE32(value[0]); // PORT: the file is big-endian
 
             for (i = 1; i <= count; i++) {
+                u8 *header;
+
                 value[i] = PORT_BE32(PORT_BE32(value[i]) & 0xFFFFF);
+                // PORT: the texture header's u16 width, height and +6 are big-endian; swapped here, once per load
+                // (func_8004C990 returns the file + offset - 8 for entry i - 1)
+                header = (u8 *)value + PORT_BE32(value[i]) - 8;
+                ((u16 *)header)[0] = PORT_BE16(((u16 *)header)[0]);
+                ((u16 *)header)[1] = PORT_BE16(((u16 *)header)[1]);
+                ((u16 *)header)[3] = PORT_BE16(((u16 *)header)[3]);
             }
             result = 1;
         }
@@ -531,16 +539,15 @@ s32 func_8004CB7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, TextureRenderHeader *a
 }
 
 extern s32 func_8004CB7C(s32, s32, s32, s32, TextureRenderHeader *, s32, s32, s32);
-s32 func_8004D150(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+s32 func_8004D150(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) { // PORT: arg2 is the texture
     return func_8004CB7C(arg0, arg1, 0, 0, arg2, arg3, (s32) (u16) arg4, arg5);
 }
 
-extern s32 func_8004D150(s32, s32, s32, s32, s32, s32);
-s32 func_8004D19C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+s32 func_8004D19C(s32 a0, s32 a1, void *a2, s32 a3, s32 a4) { // PORT: a2 is the texture
     return func_8004D150(a0, a1, a2, a3, 0, a4);
 }
 
-void func_8004D1C4(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+void func_8004D1C4(s32 a0, s32 a1, s32 a2, s32 a3, void *a4, s32 a5, s32 a6) { // PORT: a4 is the texture
     func_8004CB7C(a0, a1, a2, a3, a4, a5, 0, a6);
 }
 
@@ -901,7 +908,7 @@ s32 func_8004DB5C(u8* cursor, s32* errors) {
 
 s32 func_8004DC6C(s32 arg0) {
     s32 temp_a0;
-    s32 var_v1;
+    void *var_v1; // PORT: a pointer (was 32-bit)
 
     var_v1 = 0;
     if (D_80097120 != 0) {
@@ -933,7 +940,7 @@ void func_8004DCFC(u8* cursor, s32* errors) {
 
 s32 func_8004DD1C(s32 arg0) {
     s32 temp_a0;
-    s32 var_v1;
+    void *var_v1; // PORT: a pointer (was 32-bit)
 
     var_v1 = 0;
     if (D_80097120 != 0) {
@@ -977,7 +984,7 @@ s32 func_8004DDAC(s32 arg0) {
 
 s32 func_8004DDF4(s32 arg0) {
     s32 temp_a0;
-    s32 var_v1;
+    void *var_v1; // PORT: a pointer (was 32-bit)
 
     var_v1 = 0;
     if (D_80097120 != 0) {

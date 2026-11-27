@@ -137,7 +137,7 @@ extern Gfx * D_800D0510;
 void Stage55_DrawAnimatedResource(s32 arg0, s32 arg1) {
     u32 advance;
     s32 frame;
-    s32 resource;
+    void *resource; // PORT: a pointer (was 32-bit)
     u8 *context;
     if (arg0 == 0) {
         func_8004C990(205, 0);
@@ -179,7 +179,7 @@ extern void GeoRender_ApplyMaterialState(void);
 extern u8 * func_8004CA60(u8 *);
 extern Gfx * D_800D0510;
 void func_86700318(s32 arg0, s32 arg1) {
-    s32 temp_v0;
+    void *temp_v0; // PORT: a pointer (was 32-bit)
     if (arg0 == 0) { D_8670C970 = func_8004C990(0xE3, 0); }
     if (arg0 == 5) {
         temp_v0 = func_8004C990(0xE3, D_8670BB84); D_8670C970 = temp_v0;
@@ -318,7 +318,7 @@ extern f32 D_8670B810[];
 extern u8 D_8670B950[];
 extern s32 D_8670B35C;
 extern f32 D_8670B360;
-extern Gfx *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 
 
 
@@ -4546,7 +4546,7 @@ extern s32 D_8670D888;
 extern s32 D_8670D8D8;
 
 s32 func_8670A96C(s32 arg0, u8 *arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
 
     D_8670FEB0 = arg1;
     if (M2C_FIELD(D_8670FEB0, u8 *, 0x2180) == 4) {

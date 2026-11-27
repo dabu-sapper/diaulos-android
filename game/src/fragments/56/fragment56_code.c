@@ -35,7 +35,7 @@ extern Gfx *D_800D0510;
 extern s32 func_86800020(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void Fragment56_TextureFadeCallback(s32 event, void *arg1) {
     s32 alpha;
-    s32 asset;
+    void *asset; // PORT: a pointer (was 32-bit)
     u32 texture_frame;
     u8 *node;
     if (event == 0) {
@@ -76,7 +76,7 @@ extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 extern Gfx * D_800D0510;
 void Fragment56_AnimatedTextureCallback(s32 event, void *node) {
-    s32 asset;
+    void *asset; // PORT: a pointer (was 32-bit)
     static s32 frame_counter;
     if (event == 0) {
         D_86808644 = func_8004C990(227, 0);
@@ -1176,16 +1176,18 @@ extern s32 D_86807EF4;
 extern s32 D_86807EF8;
 extern s32 D_86807F04;
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 void func_8680349C(s32 arg0) {
     s32 sp2C;
     s32 temp_lo;
     s32 temp_v0;
     if (arg0 == 0x64) {
+        void *texture; // PORT: was temp_v0 (s32)
+
         func_8004D19C(D_86807EE4, 0x1A, func_8004C990(0x194, D_868074C4), 0, 0);
-        temp_v0 = func_8004C990(0x194, D_868074C0);
-        func_8004D19C(D_86807EE8, 0x1A, temp_v0, 0, 0);
-        func_8004D19C(D_86807EEC, 0x1A, temp_v0, 0, 0);
+        texture = func_8004C990(0x194, D_868074C0);
+        func_8004D19C(D_86807EE8, 0x1A, texture, 0, 0);
+        func_8004D19C(D_86807EEC, 0x1A, texture, 0, 0);
         return;
     }
     if (arg0 >= 0xA) {
@@ -1309,7 +1311,7 @@ void func_868039F8(void) {
     gDPSetEnvColor(D_800D0510++, 0xFF, 0x64, 0x00, 0xFF);
     tex = (u8 *)func_8004C990(0x194, 10);
     if (*(u8 *)((u8 *)D_86808590 + 0x2180) != 4) {
-        func_8004D19C(0x88, 0x10, (s32)tex, 0, 0);
+        func_8004D19C(0x88, 0x10, tex, 0, 0);
         func_8680349C(D_86807C48);
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
@@ -2921,7 +2923,7 @@ extern s32 D_86808558;
 extern void * D_86808590;
 extern s32 D_868086C0[];
 s32 func_8680729C(s32 arg0, void *arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
     if (func_80001FF0() == 0x3C) { D_86807CC4 = 0x1E; D_86807CC8 = 1.0f; }
     else { D_86807CC4 = 0x19; D_86807CC8 = 1.4f; }
     D_86808590 = arg1;

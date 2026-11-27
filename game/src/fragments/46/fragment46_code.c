@@ -256,7 +256,7 @@ typedef struct { s16 key; u8 pad2[2]; s32 value; u8 pad8[8]; } Fragment46LookupE
 extern Fragment46LookupEntry D_8AE08508[];
 extern s32 D_8AE0A158;
 extern Mtx *D_8AE084DC;
-extern Gfx *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void MtxF_SetLookAt(f32 (*)[4], void *, void *, s16);
 extern void func_80070DEC(f32 (*)[4], f32 (*)[4]);
 extern void func_8AE004C0(Fragment46LookupEntry *, Mtx *, Mtx *, u8);
@@ -1448,7 +1448,7 @@ extern s32 D_8AE0A158;
 void func_8AE029D0(void) {
     s32 sp1C;
     s32 sp18;
-    s32 temp_v0;
+    void *temp_v0; // PORT: a pointer (was 32-bit)
     s32 temp_v0_2;
 
     ModelRenderer_InitDisplayRoots();
@@ -2225,7 +2225,7 @@ void func_8AE04EB8(s32 arg0, s32 arg1) {
 extern s32 D_8AE09940;
 extern s32 D_8AE0A158;
 typedef struct Fragment46CandidatePosition { s16 x; s16 y; } Fragment46CandidatePosition;
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 void func_8AE04FA8(s16 *arg0, s16 arg1, s16 arg2) {
     Fragment46LookupEntry *entry;
     s16 *cursor;
@@ -2254,7 +2254,7 @@ void func_8AE04FA8(s16 *arg0, s16 arg1, s16 arg2) {
 
 #ifdef VERSION_US
 extern s32 D_8AE09944;
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern s16 D_8AE084E0;
 void func_8AE050AC(s32 arg0, s16 arg1, s16 arg2) {
     s16 *record;
@@ -2286,7 +2286,7 @@ extern void func_8AE04BFC(s32, s32, u16);
 extern void func_8AE03D94(void);
 extern s32 func_80008648(void);
 extern s16 D_8AE09E6A;
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_8AE0043C(void);
 extern void Fragment46_BuildLookupMatrices(void);
 extern void func_8AE04478(void);
@@ -2865,7 +2865,7 @@ extern u8 fragment27_ROM_START[];
 
 
 s32 func_8AE0626C(s32 arg0, s32 arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
 
     D_8AE0A15C = arg1;
     switch (arg0) {

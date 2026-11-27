@@ -199,7 +199,7 @@ void func_88206508(void *arg0, u8 *arg1) {
 }
 
 // PORT: func_8004C990 is declared in port_types.h
-s32 func_8004D150(s32, s32, s32, s32, s32, s32);
+// PORT: func_8004D150 is declared in port_types.h
 extern s32 D_8823459C;
 extern s32 D_882345A0;
 extern s32 D_882345A4;
@@ -349,7 +349,7 @@ extern s32 D_8800ECD0;
 extern u8 *D_8800ECFC;
 extern u8 *D_8800ED04;
 extern u8 *D_8800ED00;
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_88002EC0(s16, s16, u16, u16, u8);
 extern void func_88000A5C(s16, s16, u32);
 extern void func_88000C2C(u16, s16, s16, s16, s16, u16, s16, s16, s16, s16);

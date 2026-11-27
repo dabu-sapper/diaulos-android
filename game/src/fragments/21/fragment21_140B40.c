@@ -25,7 +25,7 @@ extern s16 D_82508F74;
 extern Gfx D_82508760[];
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_82502120(void *, void *, s32, s32, s32);
 typedef struct { u8 r, g, b, a; } Func825001F8RGBA;
 extern u8 D_80094E78[];
@@ -169,7 +169,7 @@ s32 func_82500D68(s32 arg0, u8 *arg1) {
 extern Gfx *D_800D0510;
 extern u8 D_80094E78[];
 extern u8 D_80094F50[];
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 typedef struct unk_func_82500EF4 {
     /* 0x00 */ u8 r;
     /* 0x01 */ u8 g;

@@ -75,7 +75,7 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // The width is divided as it is loaded; the template's separate `tile_width /= 4` loads the
 // height through a different register (diff score 5).
 void func_82100214(s32 x, s32 y, s32 width, s32 height) {
-    s32 resource;
+    void *resource; // PORT: a pointer (was 32-bit)
     s32 tile_width;
     s32 tile_height;
 
@@ -165,7 +165,7 @@ void func_821006AC(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_82100764 begin */
 extern u8 D_80094F50[];
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 
 // Emits the E38 display list, an env colour and a prim colour that share the
 // 255*arg0 alpha, runs func_8004D19C on resource 0x12E, then emits the F50

@@ -25,7 +25,7 @@ typedef struct {
 } GlobalState81003B78h2;
 extern GlobalState81003B78h2 *D_8009491C;
 extern u16 D_80094904;
-extern void *Gfx_AllocDisplayList();
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 void DisplayList_InitSelectedTextureSegment(s32 arg0, TextureState81003B78h2 *state) {
     s32 index;
     u32 *textures;

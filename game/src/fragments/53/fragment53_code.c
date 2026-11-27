@@ -20,7 +20,7 @@ extern struct Fragment53Model D_8650E120[];
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern void *Gfx_AllocDisplayList(s32 arg0);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void GeoRender_ApplyMaterialState(void);
 extern Vtx D_8650C160[];
 extern s32 D_8650C5E0;
@@ -58,7 +58,7 @@ void func_86500020(s32 arg0, void *arg1)
 extern Gfx *D_800D0510;
 extern void GeoRender_ApplyMaterialState(void);
 extern Vtx D_8650BFC0;
-extern void *Gfx_AllocDisplayList(s32 arg0);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern Gfx D_8650C288[];
 extern s32 D_8650C5E4;
 extern s32 D_8650C814[];
@@ -190,7 +190,7 @@ extern Vtx D_8650BFD0;
 extern Vtx D_8650BFE0;
 extern Vtx D_8650BFF0;
 extern u8 D_8650DB80[];
-extern void *Gfx_AllocDisplayList(s32 arg0);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void GeoRender_ApplyMaterialState(void);
 
 

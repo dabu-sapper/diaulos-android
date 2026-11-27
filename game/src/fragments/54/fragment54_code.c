@@ -1709,8 +1709,8 @@ extern s32 D_86606E3C[];
 extern s32 D_86606E4C[][2];
 extern s32 D_86606E6C[][2];
 extern s32 D_86606E94[][2];
-extern s32 func_8004D150(s32, s32, s32, s32, s32, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D150 is declared in port_types.h
+// PORT: func_8004D19C is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 #define F54REC(r, o) (*(s32 *)((u8 *)(r) + (o)))
@@ -1813,11 +1813,11 @@ ox = D_8660680C + v; ox = ox; // FAKE
             if (D_8660680C == 0) {} else {
                 g = D_800D0510++; g->words.w0 = _SHIFTL(G_DL, 24, 8) | _SHIFTL(G_DL_PUSH, 16, 8) | _SHIFTL(0, 0, 16); g->words.w1 = (unsigned int)(D_80094E38);
                 tex = (u8 *)func_8004C990(0x19A, 0);
-                func_8004D19C(D_86606E6C[i][0] + D_86606808, D_86606E6C[i][1], (s32)tex, 0, 0);
+                func_8004D19C(D_86606E6C[i][0] + D_86606808, D_86606E6C[i][1], tex, 0, 0);
                 GfxRect_DrawTextured((s16)(*(u16 *)tex + D_86606E6C[i][0] + D_86606808), (s16)D_86606E6C[i][1],
                                      (s16)(0x36 - D_86606808 * 2), *(s16 *)(tex + 2), (*(u16 *)tex - 1) << 5, 0,
                                      0, 0x400, 0);
-                func_8004D150(*(u16 *)tex + D_86606E6C[i][0] - D_86606808 + 0x36, D_86606E6C[i][1], (s32)tex, 0, 1, 0);
+                func_8004D150(*(u16 *)tex + D_86606E6C[i][0] - D_86606808 + 0x36, D_86606E6C[i][1], tex, 0, 1, 0);
                 if (D_86606808 >= 0) {
                     if (D_86606714 == 0) {
                         D_86606808--;
@@ -3114,7 +3114,7 @@ void func_80047610(void);
 void func_8004C398(void);
 void Gfx_FreeDisplayListBuffers(void);
 s32 fragment54_main(s32 arg0, void *arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
 
     D_86607230 = arg1;
     if ((*(u8 *)((u8 *)(D_86607230) + (0x2180))) == 4) {

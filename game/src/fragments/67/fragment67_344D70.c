@@ -373,7 +373,7 @@ void func_80047610(void);
 void Gfx_FreeDisplayListBuffers(void);
 void func_8004C398(void);
 s32 func_82908A54(s32 arg0, s32 arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x454E44);
     Gfx_InitDisplayListBuffers(0x18000, 0);
@@ -2145,7 +2145,7 @@ void func_8290DED4_padding(void) {}
 #ifdef VERSION_US
 extern s32 D_8291B870;
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern u8 D_80094E38[];
 extern u8 D_800D0510;
 extern s16 D_8291B874;

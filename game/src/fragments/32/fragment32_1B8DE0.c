@@ -49,10 +49,10 @@ extern s32 func_80063270(u8);
 s32 func_88307BCC(s32 arg0, u8 arg1) {
     s32 value = func_88307AD0(arg0, arg1);
     s8 narrowed = value;
-    s32 result;
+    void *result; // PORT: a pointer (was 32-bit)
 
     if (value == -1) {
-        result = (s32)func_8004C874(0x28, 0x24);
+        result = func_8004C874(0x28, 0x24);
     } else {
         result = func_80063270(narrowed);
     }

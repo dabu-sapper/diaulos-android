@@ -597,7 +597,7 @@ u32 func_82B00BE0(u32 arg0, s32 arg1) {
     // 1 on the first pass only; func_82B002B8 skips its setup while this is nonzero.
     s32 first_frame;
     // StageContext_Allocate result, handed to func_80008514.
-    s32 configuration;
+    void *configuration; // PORT: a pointer (was 32-bit)
     // Loop state: 0 draws a stage frame, 1 loads and runs the requested fragment, 2 exits.
     s32 state;
     s32 var_s3;

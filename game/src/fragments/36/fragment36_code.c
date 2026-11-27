@@ -476,7 +476,7 @@ extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void func_8004B314(s32, s32, s32, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 

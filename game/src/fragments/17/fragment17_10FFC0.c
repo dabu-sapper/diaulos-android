@@ -778,7 +778,7 @@ s32 func_82201EB4(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern void *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern Gfx *D_800D0510;
 extern u8 D_80094F50[];
@@ -1006,7 +1006,7 @@ extern u8 D_8220E7F8[];
 extern Gfx *D_800D0510;
 extern s32 D_8220D784;
 extern Gfx D_8220D808[];
-extern s32 func_8004D150(s32, s32, s32, s32, s32, s32);
+// PORT: func_8004D150 is declared in port_types.h
 extern s32 func_82200E04(Func82201460Record *, s32, s32, u8, s32);
 
 
@@ -1030,7 +1030,7 @@ s32 func_82202718(s32 arg0, u8 *arg1)
   s32 var_a2;
   s32 var_t0;
   Func82201460Record *rec;
-  s32 result;
+  void *result; // PORT: a pointer (was 32-bit)
   s32 ret;
 
   var_a2 = 0;
@@ -1551,7 +1551,7 @@ void func_822037E4(void) {
     u8 *style; // FAKE: never read; diff score 10 without it and its assignment.
     u8 *old_color;
     u8 *new_color;
-    s32 font_id;
+    void *font_id; // PORT: a pointer (was 32-bit)
 
     if (((*(u16 *)((u8 *)&D_8220E4C0)) & 8) == 0) {
         return;
@@ -1567,9 +1567,9 @@ void func_822037E4(void) {
         font_id = 0;
         switch (record[5]) {
         case 0: break;
-        case 4: font_id = (s32)func_8004C874(23, 25); break;
-        case 3: font_id = (s32)func_8004C874(23, 26); break;
-        case 5: font_id = (s32)func_8004C874(23, 27); break;
+        case 4: font_id = func_8004C874(23, 25); break;
+        case 3: font_id = func_8004C874(23, 26); break;
+        case 5: font_id = func_8004C874(23, 27); break;
         }
         if (font_id != 0) {
             Font_EnableTwoCycleTexturing();

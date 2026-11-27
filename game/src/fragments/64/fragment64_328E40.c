@@ -37,7 +37,7 @@ void func_87F06240(s16 x, s16 y, f32 scaleX, f32 scaleY, s32 digit) {
     f32 heightBias;
     f32 stepXBias;
     f32 stepYBias;
-    s32 resourceAddress;
+    void *resourceAddress; // PORT: a pointer (was 32-bit)
     digit %= 10;
     resourceAddress = func_8004C990(0x1AD, D_87F10CD0[digit]);
     texture = (F64TextureExtent *)resourceAddress;

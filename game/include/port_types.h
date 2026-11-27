@@ -78,4 +78,31 @@ void *func_8004D690(s32 file);
 /* src/port/os_devices.cpp: a big-endian word of the loaded ROM (for the game's direct cartridge reads) */
 u32 port_rom_read_u32(u32 off);
 
+
+/* game/src/57C0.c: the scheduler's task and client state (N64: D_800CD020 + 0xA08..0xA38, D_800CDA28..D_800CDA58) */
+typedef struct SchedState {
+    /* 0xA08 */ OSTime lastRetrace;           // D_800CDA28
+    /* 0xA10 */ struct S1_unk_D_800AA660 *clients; // D_800CDA30, linked through nextClient
+    /* 0xA14 */ void *running;                // D_800CDA34: the task on the RSP
+    /* 0xA18 */ void *audioTask;
+    /* 0xA1C */ void *gfxTask;
+    /* 0xA20 */ void *nextAudioTask;
+    /* 0xA24 */ void *nextGfxTask;
+    /* 0xA28 */ s32 unkA28;
+    /* 0xA2C */ s32 unkA2C;
+    /* 0xA30 */ s32 unkA30;
+    /* 0xA34 */ u32 retraceCount;             // D_800CDA34 + 0x20 (read by fragments 40 and 41)
+    /* 0xA38 */ s16 shutdownCounter;          // D_800CDA58: counts up after a pre-NMI
+} SchedState;
+extern SchedState gSched;
+
+
+/* game/src/78D0.c: the frame's display list buffers */
+Gfx *Gfx_AllocDisplayList(s32 size);
+void Gfx_GetDisplayListRange(void **start, s32 *size);
+
+s32 func_8004D150(s32 x, s32 y, void *texture, s32 align, s32 flags, s32 arg5);
+s32 func_8004D19C(s32 x, s32 y, void *texture, s32 align, s32 arg4);
+void func_8004D1C4(s32 x, s32 y, s32 w, s32 h, void *texture, s32 align, s32 arg6);
+
 #endif // PORT_TYPES_H

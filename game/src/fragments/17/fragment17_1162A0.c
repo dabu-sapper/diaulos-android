@@ -156,7 +156,7 @@ s32 func_82206B64(s32 arg0) {
 }
 
 extern Gfx D_8220DA20[];
-extern Gfx *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_82206BA4(s32 x, s32 y, s32 width, s32 remaining_height, u8 *image,

@@ -63,7 +63,7 @@ extern u8 *D_8AF2D558[];
 extern u8 *D_8AF2D568[];
 extern u8 *D_8AF2D578[];
 extern s32 func_8AC010D4(u8 *arg0, u16 arg1, u16 arg2);
-extern s32 func_8004D19C(s32, s32, u8 *, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 
 
 

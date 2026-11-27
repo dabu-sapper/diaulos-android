@@ -788,7 +788,7 @@ void func_8AF0118C(s16 arg0, s16 arg1, void *arg2) {
     s16 temp_s1;
     s16 sp2C;
     s16 sp2A;
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
     s32 sp20;
 
     // arg0 scales by 4 and the table value contributes 40.0f * D_80087E50[index]; the
@@ -1334,7 +1334,7 @@ extern void func_80006158(void);
 
 s32 func_8AF02208(s32 arg0, s32 arg1) {
     UNUSED s32 pad;
-    s32 configuration;
+    void *configuration; // PORT: a pointer (was 32-bit)
     s32 i;
     u8 *archive;
 

@@ -203,7 +203,7 @@ s32 func_880007B0(u8 *arg0) {
 }
 
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 void func_88000808(u8 type, s16 x, s16 y, s32 arg3, s32 arg4) {
     s32 icon;
 

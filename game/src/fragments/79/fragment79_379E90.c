@@ -189,7 +189,7 @@ void func_8410AA18(void *arg0, s32 arg1, s32 arg2) {
     s32 sp30;
     s32 sp2C;
     s32 pad;
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
     s32 temp_v0_2;
 
     D_841910D8 = arg1;

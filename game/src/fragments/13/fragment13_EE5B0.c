@@ -270,7 +270,7 @@ extern u8 D_446E30[];
 extern u8 D_447D00[];
 
 s32 func_82400A9C(s32 arg0, s32 arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x6D524F4D);
     Gfx_InitDisplayListBuffers(0x31000, 0);

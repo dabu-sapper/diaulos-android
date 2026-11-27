@@ -1413,7 +1413,7 @@ void func_8007087C(void) {
 #endif
 
 #ifdef VERSION_US
-extern Gfx *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern Gfx *func_80070A4C(Gfx *);
 extern Gfx *Model_Draw(Gfx *, void *, s32);
 extern u8 D_8009F3D0[];
@@ -1421,7 +1421,7 @@ extern u8 D_8009F410[];
 Gfx *func_80070974(Gfx *arg0) {
     s16 *state;
     void *entry;
-    s32 matrix;
+    void *matrix; // PORT: a pointer (was 32-bit)
     Gfx *gfx;
 
     state = (s16 *)func_8003F54C((void *)D_8009491C);

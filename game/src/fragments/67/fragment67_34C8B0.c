@@ -277,7 +277,7 @@ void func_82910740(F67DisplayRecord* state, s32 x, s32 y, s32 width, s32 height)
 
 extern void Ui_DrawBorderedPanel(s32, s32, s32, s32, u16);
 extern Gfx D_80094E38[];
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 void func_82910B30(void) {
     s16 originX, originY;
     s32 stripWidth, textureHeight;
@@ -468,7 +468,7 @@ extern void func_8004C398(void);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 
 s32 func_8291199C(s32 arg0, s32 selection) {
-    s32 configuration;
+    void *configuration; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x474244);
     Gfx_InitDisplayListBuffers(0x10000, 0);

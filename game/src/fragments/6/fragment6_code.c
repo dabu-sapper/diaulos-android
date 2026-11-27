@@ -889,7 +889,7 @@ extern u8 D_831038C7[];
 extern u8 D_831038D0[];
 void func_83101D74(void *arg0) {
     void *temp_v0;
-    s32 temp_v1;
+    void *temp_v1; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x46425352);
     func_8004C09C(7);
@@ -901,9 +901,9 @@ void func_83101D74(void *arg0) {
     func_8004C594(1, ((u8 *)arg0)[0x40] + ((u8 *)arg0)[0x43] - 1);
     func_8004C594(2, ((u8 *)arg0)[0xCB]);
     func_817000A4();
-    temp_v1 = (s32)func_8004C874(0x2C, 0x3F);
+    temp_v1 = func_8004C874(0x2C, 0x3F);
     func_81700974(0, 0, 0x30, 0x10, temp_v1, D_831038C7, D_831038D0, 0);
-    temp_v1 = (s32)func_8004C874(0x2C, 0x40);
+    temp_v1 = func_8004C874(0x2C, 0x40);
     func_81700974(1, 0x280, 0x30, 8, temp_v1, D_831038C7, D_831038D0, 0);
     if (((u8 *)arg0)[0x1F] != 0) {
         func_81700C70(0);
@@ -1029,7 +1029,7 @@ extern u8 D_447D00[];
 extern u8 D_831039B0[];
 extern u8 *D_83103CA4;
 void func_831020D0(s32 arg0, s32 arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
     u8 *sp20;
 
     Asset_LoadToSegment((s32)(((u32)(s32)&D_1000000 & 0x0F000000) >> 24), &D_446E30, D_447D00, 0);

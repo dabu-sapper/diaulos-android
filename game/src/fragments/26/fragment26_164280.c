@@ -27,7 +27,7 @@ Gfx *DisplayList_BuildAnimatedModelTexture(Gfx *gfx, Func810059D0Addresses *addr
 }
 
 typedef struct { u8 pad[0x14]; Func810059D0Addresses *addresses; Gfx *gfx; } AnimatedModelTextureState26;
-extern u8 *D_8009491C; extern u16 D_80094904; extern void *func_8003F54C(void *); extern u32 Gfx_AllocDisplayList(s32);
+extern u8 *D_8009491C; extern u16 D_80094904; extern void *func_8003F54C(void *); // PORT: Gfx_AllocDisplayList is declared in port_types.h
 void func_81005AC0(s32 phase, AnimatedModelTextureState26 *state) {
     Gfx *gfx;
     Func810059D0Addresses *addresses;

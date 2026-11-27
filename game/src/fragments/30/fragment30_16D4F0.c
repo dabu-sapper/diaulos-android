@@ -341,7 +341,7 @@ void func_88100264(void) {
 
 extern Gfx *D_800D0510;
 extern s32 func_8000731C(void);
-extern void *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern Mtx D_80094890;
@@ -539,7 +539,7 @@ extern void BgStage_DrawFrame(void), func_80008648(void), func_88004180(void);
 
 extern void Gfx_SetScissorRect(Gfx **, s16,s16,s16,s32);
 
-extern void func_8004B35C(s32,s32,s32,s32,s32),func_8004D19C(s32,s32,s32,s32,s32);
+extern void func_8004B35C(s32,s32,s32,s32,s32); // PORT: func_8004D19C is declared in port_types.h
 
 extern s16 Envelope_Advance(void *);
 
@@ -941,7 +941,7 @@ M2C_UNK main_pool_push_state(M2C_UNK);              /* extern */
 extern s32 D_8800687C;
 
 s32 func_88102E78(s32 arg0, M2C_UNK arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x4C41424F);
     Gfx_InitDisplayListBuffers(0x14000, 0);

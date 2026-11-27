@@ -32,7 +32,7 @@ extern s16 D_8AF3A080, D_8AF3A082;
 extern u8 *D_8AF3A198, *D_8AF3A124;
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_8004B2CC(s32, s32, s32, s32, u8, u8, u8, s32);
 
 
@@ -206,13 +206,13 @@ void func_8AF2123C(void) {
     // PORT: func_8004C874 is declared in port_types.h
     u8 *archive;
     u8 *n;
-    s32 r;
+    void *r; // PORT: a pointer (was 32-bit)
     u8 *a;
     u8 *b;
     u8 packed;
     u8 tens;
     u8 ones;
-    s32 tensText;
+    void *tensText; // PORT: a pointer (was 32-bit)
     s32 onesChar;
     s32 tensChar;
 

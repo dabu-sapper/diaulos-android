@@ -292,7 +292,7 @@ extern ParticleRgb26 D_81006194, D_81006198, D_8100619C, D_810061A0;
 extern u8 *D_80094908;
 extern void func_80070DEC(f32 [4][4], void *);
 extern void MtxF_Copy(u32 *, u32 *);
-extern u32 Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 // Draws one species effect and advances its motion when the pool is enabled.
 Gfx *Particle31_DrawAndUpdateSpeciesEffect(Gfx *gfx, Func81005480Slot *raw_slot, void *raw_resources, s16 legacy_slot) {
     Mtx *matrix_out;

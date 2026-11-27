@@ -310,7 +310,7 @@ void func_80001B20(UNUSED void *arg0) {
     DisplayTask_Initialize(&DW.task);
 
     while (1) {
-        if (*(s16 *)(D_800CD020 + 0xA38) > 0) {
+        if (gSched.shutdownCounter > 0) {
             DisplayWorker_DrainEvents();
         } else {
             profiler_log_worker_time(0);

@@ -208,7 +208,7 @@ extern void GeoRender_ApplyMaterialState(void);
 void func_81900500(s32 arg0, s32 arg1) {
     s32 pad; // FAKE: unused stack slot the retail frame reserves (score 16 without it)
     Fragment2SceneObject *sceneObject;
-    s32 asset;
+    void *asset; // PORT: a pointer (was 32-bit)
 
     if (arg0 == 5) {
         sceneObject = D_8009491C;

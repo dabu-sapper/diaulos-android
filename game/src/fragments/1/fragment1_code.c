@@ -187,7 +187,7 @@ void func_83500708(void) {
     UNUSED s32 pad; // FAKE: unused slots; they place y at sp+0x88 and texture at sp+0x80 (score 18 without pad/pad2)
     s32 y;
     UNUSED s32 pad2;
-    s32 texture;
+    void *texture; // PORT: a pointer (was 32-bit)
     s32 i;
     u8 *image;
 
@@ -235,7 +235,7 @@ extern s32 D_83503AF0;
 // D_83503AE0 is the y before the first strip; D_83503BE8 scales the rectangle
 // sizes, the per-strip y step and the two texture scales.
 void func_83500C14(void) {
-    s32 archive;
+    void *archive; // PORT: a pointer (was 32-bit)
     s32 i;
     s32 pass;
     s32 y;
@@ -314,7 +314,7 @@ extern f32 D_83503BE8;
 
 
 void func_835012C8(void) {
-    s32 archive;
+    void *archive; // PORT: a pointer (was 32-bit)
     s32 y;
     s32 i;
     u8 *tex;
@@ -358,7 +358,7 @@ extern void func_800226C0(s32);
 #define ROUND_MAX3(x) ((x) + ((x) > 0 ? 0.5f : -0.5f))
 #define BE0 (*(f32 *)((u8 *)&D_83503BA8 + 0x38))
 void func_8350182C(void) {
-    s32 archive;
+    void *archive; // PORT: a pointer (was 32-bit)
     s32 i;
     s32 pass;
     s32 y;
@@ -440,7 +440,7 @@ void func_83501D3C(void) {
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
-extern s32 func_8004D19C();
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_800226C0(s32);
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_87F0DC3C(u8 *);

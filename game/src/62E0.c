@@ -89,7 +89,7 @@ void func_800058B4(UNUSED void *arg0) {
     scale = 1.0f;
     while (1) {
         func_80004F34(D_800CDA60);
-        if (*(s16 *)((u8 *)D_800CD020 + 0xA38) != 0) {
+        if (gSched.shutdownCounter != 0) {
             if ((u32)*(s32 *)(D_800CDA60 + 0x5E0) < 16) {
                 temp_v0 = func_80001FE4();
                 if (temp_v0 != NULL) {

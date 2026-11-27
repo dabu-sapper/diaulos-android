@@ -775,11 +775,11 @@ u8 *func_800429D8(s32 arg0, s32 arg1) {
 s32 func_80042A64(s32 arg0) { return 0; }
 
 S1_arg1_func_80019420 *BattleAnim_LoadResourceTable(s32 arg0) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
     S1_arg1_func_80019420 *sp20;
     S1_MemoryBlock *sp1C;
     sp20 = NULL;
-    sp24 = (s32)func_80004B4C(D_80126F24, arg0);
+    sp24 = func_80004B4C(D_80126F24, arg0);
     if (sp24 != 0) {
         sp1C = MainPool_AllocState(main_pool_get_available(), 0);
         sp20 = (S1_arg1_func_80019420 *)(sp24 + 0x20);

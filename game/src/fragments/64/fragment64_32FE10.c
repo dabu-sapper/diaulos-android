@@ -135,7 +135,7 @@ void func_87F0D600(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
     f32 var_fa1;
     f32 var_ft5;
     f32 var_fv1;
-    s32 temp_v0_2;
+    void *temp_v0_2; // PORT: a pointer (was 32-bit)
     s32 var_v0;
     u8 *temp_v0;
 

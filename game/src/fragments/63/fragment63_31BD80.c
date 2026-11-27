@@ -10,14 +10,14 @@ void func_8003F1DC(void*);
 /* mkdraft:func_87E18410 begin */
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16);
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
 extern s32 D_87E1B468[];
 
 void func_87E18410(u8 *arg0) {
-    s32 handle;
+    void *handle; // PORT: a pointer (was 32-bit)
     s32 *var_t7 = *(s32 **)(arg0 + 12);
 
     GfxImage_FillRectangle(&D_800D0510, 0, 0, 100, 26, 0xFFFE);

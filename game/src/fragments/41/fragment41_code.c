@@ -89,7 +89,7 @@ s32 func_88C00084(void) {
         ((Frag41_Rtc *)D_88C01A60)->unk02 = D_88C01A60->unk22;
         ((Frag41_Rtc *)D_88C01A60)->unk03 = D_88C01A60->unk23;
         ((Frag41_Rtc *)D_88C01A60)->unk04 = D_88C01A60->unk24;
-        ((Frag41_Rtc *)D_88C01A60)->unk08 = *(u32 *)((u8 *)&D_800CDA34 + 0x20);
+        ((Frag41_Rtc *)D_88C01A60)->unk08 = gSched.retraceCount /* PORT: was D_800CDA34 + 0x20 */;
         ((Frag41_Rtc *)D_88C01A60)->unk0C = 0;
     } else if (D_80087200->buttonsPressed & 0x1000) {
         func_800226C0(2);
@@ -106,7 +106,7 @@ s32 func_88C00084(void) {
         ((Frag41_Rtc *)D_88C01A60)->unk03 = D_88C01A60->unk23;
         D_88C01A60->unk24 = 59;
         ((Frag41_Rtc *)D_88C01A60)->unk04 = D_88C01A60->unk24;
-        ((Frag41_Rtc *)D_88C01A60)->unk08 = *(u32 *)((u8 *)&D_800CDA34 + 0x20);
+        ((Frag41_Rtc *)D_88C01A60)->unk08 = gSched.retraceCount /* PORT: was D_800CDA34 + 0x20 */;
         ((Frag41_Rtc *)D_88C01A60)->unk0C = 0;
     } else {
         input = Input_GetRepeatedDPad();
@@ -303,7 +303,7 @@ typedef struct {
 void func_88C00AB0(s32 arg0) {
     Frag41_Clock *clk = (Frag41_Clock *)D_88C01A60;
     // The frame counter at D_800CDA34 + 0x20 has no symbol of its own.
-    u32 now = *(u32 *)((u8 *)&D_800CDA34 + 0x20);
+    u32 now = gSched.retraceCount /* PORT: was D_800CDA34 + 0x20 */;
     s32 period;
 
     // The two arms compute the same value because the late timestamp is handled by
@@ -383,7 +383,7 @@ void MathUtil_BuildTransformMtx_fragment41(Mtx* arg0, f32 arg1, f32 arg2, f32 ar
 
 /* mkdraft:func_88C00CE4 begin */
 extern s32 func_8000731C(void);
-extern void *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
@@ -396,9 +396,9 @@ extern f32 D_88C01A4C;
 
 void func_88C00CE4(f32 arg0, s32 arg1) {
     s32 pad;
-    s32 sp50;
-    s32 sp4C;
-    s32 sp48;
+    void *sp50; // PORT: a pointer (was 32-bit)
+    void *sp4C; // PORT: a pointer (was 32-bit)
+    void *sp48; // PORT: a pointer (was 32-bit)
     s32 sp44;
     s16 *dims;
 
@@ -449,7 +449,7 @@ extern void GfxImage_FillCurrent(void *arg0, u16 arg1);
 extern s32 func_80008648(void);
 extern void BgStage_DrawFrame(void);
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004D19C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_88C006B8(void);
 extern void func_88C00CE4(f32 arg0, s32 arg1);
 
@@ -633,7 +633,7 @@ extern void func_88C015DC();
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
 s32 fragment41_main(s32 arg0, s32 arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x434C4544);
     Gfx_InitDisplayListBuffers(0x10000, 0);

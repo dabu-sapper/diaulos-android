@@ -1022,7 +1022,7 @@ extern u8 D_827032D4[];
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_800495F8(s32, s32, s32, const char *, ...);
@@ -1046,7 +1046,7 @@ void func_82702810(Fragment22RowEntry *entry) {
     if (texture != NULL) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetEnvColor(D_800D0510++, color->red, color->green, color->blue, alpha);
-        func_8004D19C(entry->position.x, entry->position.y, (s32)texture, 0, 0);
+        func_8004D19C(entry->position.x, entry->position.y, texture, 0, 0);
         GfxRect_DrawTextured(entry->position.x + texture->width, entry->position.y,
                      entry->width - texture->width, (s16)texture->height,
                      (texture->width - 1) << 5, 0, 0, 1024, 0);

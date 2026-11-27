@@ -59,7 +59,7 @@ void func_88200180(u8 arg0) {
 
 /* mkdraft:func_882001E8 begin */
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_8004D1FC(u8 *);
 extern Gfx *D_800D0510;
 extern Gfx D_88233718[];

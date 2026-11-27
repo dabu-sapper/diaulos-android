@@ -1484,7 +1484,7 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // func_8004C990 finds no resource or height is not positive, and passes the resource to
 // func_8004D1FC before drawing. Same body as func_82100214 (fragment25).
 void func_82302D2C(s32 x, s32 y, s32 width, s32 height) {
-    s32 resource;
+    void *resource; // PORT: a pointer (was 32-bit)
     s32 tile_width;
     s32 tile_height;
 

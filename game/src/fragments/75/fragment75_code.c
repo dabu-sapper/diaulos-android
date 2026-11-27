@@ -764,7 +764,7 @@ void func_8FA017B8(void) {
 
 #ifdef VERSION_US
 s32 fragment75_main(s32 arg0, s32 arg1) {
-    s32 configuration;
+    void *configuration; // PORT: a pointer (was 32-bit)
     main_pool_push_state(0x4D444C56);
     func_80055948(3);
     Gfx_InitDisplayListBuffers(0x10000, 0);

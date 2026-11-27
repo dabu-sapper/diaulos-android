@@ -42,7 +42,7 @@ void func_8FD000E4_padding(void) {}
 
 #ifdef VERSION_US
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 void func_8FD00124(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s32 value = func_8004C990((s32)arg2, (s32)arg3);
     func_8004D19C((s32)arg0, (s32)arg1, value, 0, 0);
@@ -831,17 +831,17 @@ extern s32 func_80063270(u8);
 extern s32 Type_ChartIndexToId(s32);
 extern void *func_8FD01AB8(u8);
 void func_8FD01B90(void) {
-    s32 value;
+    void *value; // PORT: a pointer (was 32-bit)
     s32 i;
     s32 best;
     s32 best_i;
-    value = (s32)func_8004C874(74, 10);
+    value = func_8004C874(74, 10);
     func_8004C54C(25, value);
-    value = (s32)func_8004C874(74, 10);
+    value = func_8004C874(74, 10);
     func_8004C54C(26, value);
-    value = (s32)func_8004C874(74, 11);
+    value = func_8004C874(74, 11);
     func_8004C54C(27, value);
-    value = (s32)func_8004C874(74, 11);
+    value = func_8004C874(74, 11);
     func_8004C54C(28, value);
     best = 0;
     best_i = 1;
@@ -947,7 +947,7 @@ extern void func_8FD01E58(s32);
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
 s32 fragment85_main(s32 arg0, s32 arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x52434544);
     sp24 = StageContext_Allocate(0, 1, 2, 0, 2, 1);

@@ -274,7 +274,7 @@ void func_88300640(void) {
 
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern s8 D_88308DFF;
 extern u8 D_88308E00;
 void func_8830088C(void) {
@@ -296,7 +296,7 @@ void func_8830088C(void) {
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern s32 func_8830602C(void);
 extern void func_8830639C(void);
 extern void func_8830610C(s16, s16, u16, u16);
@@ -851,7 +851,7 @@ void func_88301C00(s32 arg0) {
     s8 c8;
     u16 w;
     s32 t;
-    s32 t2;
+    void *t2; // PORT: a texture (was s32)
 
     if (func_8830609C() == 0) {
         func_800088DC();
@@ -2099,7 +2099,7 @@ extern s32 D_88601890;
 extern s32 D_88601898;
 
 s32 func_883059F0(s32 arg0, s32 arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
     s32 sp20;
 
     main_pool_push_state(0x424F4F4B);

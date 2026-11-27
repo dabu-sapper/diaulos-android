@@ -465,7 +465,7 @@ s32 func_81603404(s32 arg0, s32 arg1)
 
 extern s32 func_8004CA10(void *);
 extern s32 func_8004CA24(void *);
-extern s32 func_8004D19C(s32, s32, void *, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_8004D1FC(void *);
 void func_81602240(f32 x, f32 y, f32 width, f32 height, s16 s, s16 t, f32 hscale, f32 vscale);
 extern u32 D_800D0510;
@@ -520,7 +520,7 @@ void func_81603598(s32 x, s32 y, s32 imageIndex, s32 iconIndex, f32 alpha) {
 }
 
 extern void *D_8160BDB8;
-extern s32 func_8004D19C(s32, s32, void *, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 void func_81603984(s32 arg0, s32 arg1) {
     func_8004D19C(arg0, arg1, D_8160BDB8, 0, 0);
 }
@@ -830,7 +830,7 @@ extern void func_800496A4(s32, s32);
 extern void func_8004972C(u8, u8, u8, s32);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
-extern s32 func_8004D19C(s32, s32, void *, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_800495BC();
 extern const char D_8160C0C0[];
 
@@ -1009,7 +1009,7 @@ extern void func_816077B8(u16 arg0, u16 arg1, u16 arg2);
 extern void func_81606694(s32, s32, s32);
 extern void func_81606800(s32, s32);
 extern void func_8004D1FC(void *);
-extern s32 func_8004D19C(s32, s32, void *, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 
 // Draws a 16-row panel block plus two side panels and fifteen coloured rows.
 // arg0 is the byte address of a 16-entry row array (stride 0x1C), arg1 the
@@ -1132,7 +1132,7 @@ extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 extern void *D_8160BD94;
 extern void *D_8160BD90;
-extern s32 func_8004D19C(s32, s32, void *, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 void func_8160710C(s32 arg0, s32 arg1) {
     gSPDisplayList(GFX_DL++, D_80094E38);
     gDPSetRenderMode(GFX_DL++, 0x0F0A7008, 0);
@@ -1140,7 +1140,7 @@ void func_8160710C(s32 arg0, s32 arg1) {
     gSPDisplayList(GFX_DL++, D_80094F50);
 }
 
-extern s32 func_8004D19C(s32, s32, void *, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 void func_816071AC(s32 arg0, s32 arg1) {
     gSPDisplayList(GFX_DL++, D_80094E38);
     gDPSetRenderMode(GFX_DL++, 0x0F0A7008, 0);
@@ -1296,7 +1296,7 @@ extern void func_800499EC(void);
 // PORT: func_8004C874 is declared in port_types.h
 extern void *func_8004C8A0();
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004D19C(s32, s32, void *, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern u32 D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
@@ -1315,8 +1315,8 @@ extern u8 D_8160C10C[];
 void func_816078C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     static const char D_8160C110[8] = "%s%s";
     static const char D_8160C118[8] = "%s%s";
-    s32 format;
-    s32 text;
+    void *format; // PORT: a pointer (was 32-bit)
+    void *text; // PORT: a pointer (was 32-bit)
     char buf[0x80];
     s32 id;
     s32 width;
@@ -1360,7 +1360,7 @@ void func_816078C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 }
 
 /* mkdraft:func_81607B1C begin */
-extern void *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern void func_816083A4(void);
 extern u32 D_800D0510;
@@ -1396,7 +1396,7 @@ void func_81607B1C(s32 x, s32 y, s32 width, s32 height, f32 alpha, u8 *color1, u
 /* mkdraft:func_81607B1C end */
 
 /* mkdraft:func_81607DB0 begin */
-extern void *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern void func_816083A4(void);
 
@@ -1456,7 +1456,7 @@ void func_81608044(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 *arg5) 
 /* mkdraft:func_81608044 end */
 
 extern s32 func_8000731C(void);
-extern void *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern Mtx D_80094890;
 extern u32 D_800D0510;
@@ -1716,7 +1716,7 @@ extern void func_800499EC(void);
 
 void func_8160955C(s32 arg0, s32 arg1, s32 arg2) {
     u8 color[3];
-    s32 text;
+    void *text; // PORT: a pointer (was 32-bit)
     f32 t;
     s32 value;
     s32 period;
@@ -1747,7 +1747,7 @@ void func_8160955C(s32 arg0, s32 arg1, s32 arg2) {
 struct Color098 { u8 r, g, b; };
 extern s32 func_8004CA10(void *);
 extern s32 func_8004CA24(void *);
-extern s32 func_8004D19C(s32, s32, void *, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 void func_816098B0(void *arg0, struct Color098 *arg1) {
@@ -1766,7 +1766,7 @@ void func_816098B0(void *arg0, struct Color098 *arg1) {
 
 static const u16 D_8160C188[8] = { 0, 1, 2, 3, 4, 5, 6, 7 };
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004D19C(s32, s32, void *, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_8004D1FC(void *);
 void func_816099E0(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
     void *temp;

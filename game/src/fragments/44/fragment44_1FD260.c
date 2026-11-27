@@ -1757,8 +1757,8 @@ void func_8AF12EB8(void) {
     D_8AF316A0 = *(s16 *)((u8 *)D_8AF31184 + 8);
     D_8AF316A2 = *(s16 *)((u8 *)D_8AF31184 + 0xA);
     visible_rows = *(s16 *)((u8 *)D_8AF31184 + 0xE) / 20 - 1;
-    D_8AF316A8 = (s32)func_8004C874(0x3B, 0x3D);
-    D_8AF316AC = (s32)func_8004C874(0x3B, 0x46);
+    D_8AF316A8 = func_8004C874(0x3B, 0x3D);
+    D_8AF316AC = func_8004C874(0x3B, 0x46);
     func_8AC05ED4(page, 0x79615F75, (s32)D_8AF31088);
     func_8AC05ED4(page, 0x79615F73, (s32)D_8AF31100);
     func_8AC02C80(page, 0x725F6C5F, 0x725F725F, D_8AF31028);

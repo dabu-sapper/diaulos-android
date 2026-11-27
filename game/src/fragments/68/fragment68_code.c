@@ -255,7 +255,7 @@ extern void func_8004C398(void);
 
 /* Both incoming words have stack homes in the original entry-point ABI. */
 s32 fragment68_main(s32 selection, s32 unused) {
-    s32 configuration;
+    void *configuration; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x4442534C);
     Gfx_InitDisplayListBuffers(0x10000, 0);

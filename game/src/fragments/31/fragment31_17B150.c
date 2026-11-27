@@ -1104,7 +1104,7 @@ void func_8820B124(void) {
     s16 value;
     s8 digits[4];
     s32 j;
-    s32 tmp;
+    void *tmp; // PORT: a pointer (was 32-bit)
 
     record = (u8 *)(func_88207F18(1, D_88234700->index) + 8);
     func_800496A4(8, 2);
@@ -1215,7 +1215,7 @@ void func_8820B124(void) {
 
 void func_8820B6C8(void) {
     extern void func_88000808(u8, s16, s16, s32, s32);
-    extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+    // PORT: func_8004D19C is declared in port_types.h
     extern void func_800498C4(void);
     extern void func_800499EC(void);
     extern void func_88207D14(u8 *);
@@ -1232,7 +1232,7 @@ void func_8820B6C8(void) {
     s32 modes[4];
     s32 i;
     s32 x;
-    s32 label;
+    void *label; // PORT: a pointer (was 32-bit)
     char text[32];
     struct { u8 r,g,b; } color;
     s32 active;

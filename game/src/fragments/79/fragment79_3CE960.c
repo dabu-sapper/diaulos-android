@@ -23,7 +23,7 @@ typedef struct {
 } Fragment79GridCamera;
 extern Fragment79GridState *D_84187630;
 extern s16 D_841A4D70;
-extern void *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void func_80070C14(f32 *, f32 *, f32 *);
 extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *);
 extern void func_80070C68(Mtx *, f32, f32, f32, f32, f32, f32);
@@ -308,7 +308,7 @@ void RippleGrid16_BuildViewMatrix(void) {
 
 extern void *D_8418CAB8;
 extern Gfx D_84187660[];
-extern void * Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 Gfx* RippleGrid16_Draw(Gfx* display_list) {
     s32 row;
     s32 column;

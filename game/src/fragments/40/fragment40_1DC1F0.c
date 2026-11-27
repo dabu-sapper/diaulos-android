@@ -152,7 +152,7 @@ void func_88B003B0(s32 arg0) {
 
     state = (Func88B003B0State *)((u8 *)D_88B05F60 + 0x1C);
     // The frame counter at D_800CDA34 + 0x20 has no symbol of its own.
-    now = *(u32 *)((u8 *)&D_800CDA34 + 0x20);
+    now = gSched.retraceCount /* PORT: was D_800CDA34 + 0x20 */;
     ret = func_80025D44(arg0, now);
 
     // Each arm adds the frames elapsed since the stored unk8 timestamp. now is read
@@ -566,7 +566,7 @@ void MathUtil_BuildTransformMtx_fragment40(Mtx* arg0, f32 arg1, f32 arg2, f32 ar
 /* mkdraft:func_88B010A0 begin */
 extern Gfx *D_800D0510;
 extern s32 func_8000731C(void);
-extern void *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
@@ -625,7 +625,7 @@ void func_88B010A0(f32 arg0, s32 arg1) {
 
 extern Gfx *D_800D0510;
 extern s32 func_8000731C(void);
-extern void *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern Mtx D_80094890;
@@ -781,7 +781,7 @@ extern void BgStage_DrawFrame(void);
 extern void func_88B010A0(f32, s32);
 extern void func_8004B35C(s32, s32, s32, s32, u8 *);
 extern void func_88B01824(s32, s32, s32, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_88000808(u8, s16, s16, s32, s32);
 extern s32 func_80048E30(s32, s32, s32, s32, s32);
 extern void func_800495F8(s32, s32, s32, void *, s32);
@@ -1181,7 +1181,7 @@ void func_88B03B78(s32 arg0)
     *((u8 *) (temp_s0 + 5)) = 0;
   }
   *((s8 *) (temp_s0 + 2)) = (*((u16 *) temp_s0)) % 7;
-  *((s32 *) (temp_s0 + 8)) = D_800CDA34[8];
+  *((s32 *) (temp_s0 + 8)) = gSched.retraceCount; // PORT: was D_800CDA34[8]
   *((s16 *) (temp_s0 + 0xC)) = 0;
   *((s32 *) (((u8 *) D_88B05F60) + 0x248)) = 0;
   *((s8 *) (((u8 *) D_88B05F60) + 0)) = 3;
@@ -1269,7 +1269,7 @@ extern s32 D_88B05F68;
 extern s8 D_88006868;
 extern s32 D_8800687C;
 s32 fragment40_main(s32 arg0, s32 arg1) {
-    s32 temp_s0;
+    void *temp_s0; // PORT: a pointer (was 32-bit)
     s32 temp_a1;
     s32 temp_a2;
     void *var_s0;

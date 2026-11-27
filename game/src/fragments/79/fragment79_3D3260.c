@@ -209,7 +209,7 @@ s32 FourStreamTrail_IsComplete(void) {
 extern void *D_8418CAB4;
 extern Gfx D_84187AB8[];
 extern Gfx D_84187B20[];
-extern void *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 Gfx* FourStreamTrail_Draw(Gfx* arg0) {
     s32 i;
     s32 j;

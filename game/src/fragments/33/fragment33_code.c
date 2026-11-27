@@ -5,7 +5,7 @@
 void GeoRender_AdvanceFrameCounter(void);
 s32 func_80008648(void);
 s32 func_80048E30(u8*, s32, s32, const char*, s32);
-s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 s32 func_8004D1FC(u8*);
 void BgStage_DrawFrame(void);
 void Geo_RenderRootNode(u8*);
@@ -510,7 +510,7 @@ extern void func_80047610(void);
 extern void func_8004C398(void);
 extern void Gfx_FreeDisplayListBuffers(void);
 s32 fragment33_main(s32 arg0, s32 arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x5A4F4F4D);
     Gfx_InitDisplayListBuffers(0x14000, 0);

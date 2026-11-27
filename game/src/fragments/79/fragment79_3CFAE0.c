@@ -24,7 +24,7 @@ typedef struct {
 } Fragment79PhaseGridCamera;
 extern Fragment79PhaseGridState *D_841876E0;
 extern s16 D_841A4D80;
-extern void *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void func_80070C14(f32 *, f32 *, f32 *);
 extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *);
 extern void func_80070C68(Mtx *, f32, f32, f32, f32, f32, f32);
@@ -353,7 +353,7 @@ void PhaseGrid16_BuildViewMatrix(void) {
     func_80070C68(D_841876E0->matrix, eye_x, eye_y, eye_z, at_x, at_y, at_z);
 }
 
-extern void * Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void PhaseGrid16_BuildViewMatrix(void);
 Gfx* PhaseGrid16_Draw(Gfx* display_list) {
     s32 row;

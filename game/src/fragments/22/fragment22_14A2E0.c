@@ -188,7 +188,7 @@ void func_827000B8(void)
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern Gfx *D_800D0510;
 
-u32 Gfx_AllocDisplayList(s32);                  /* extern */
+/* PORT: Gfx_AllocDisplayList is declared in port_types.h */                  /* extern */
 void Gfx_SetVertexAttributes(Gfx *, s32, s16, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern Gfx D_82703250;
 
@@ -207,7 +207,7 @@ void func_8270030C(s32 arg0)
   s32 var_s6;
   s32 var_s0;
   s32 var_s7;
-  u32 temp_v0;
+  void *temp_v0; // PORT: a pointer (was 32-bit)
   u32 var_s1;
   temp_v0 = Gfx_AllocDisplayList(0x200);
   var_s1 = temp_v0;
@@ -516,7 +516,7 @@ extern s32 func_80055A34();
 
 
 u32 func_82700B84(s32 arg0, s32 arg1) {
-    s32 temp_s0;
+    void *temp_s0; // PORT: a pointer (was 32-bit)
     s32 var_s3;
 
     D_827031B8 = 0;

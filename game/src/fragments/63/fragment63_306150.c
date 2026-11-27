@@ -267,7 +267,7 @@ extern u8 D_80094F50[];
 extern void GfxImage_SetRenderTarget(Gfx **, s32);
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void Geo_RenderRootNode(s32);
 // The frame helpers forward the texture address returned by func_8004C990.
 //@src/fragments/63/fragment63_305090.c
@@ -281,7 +281,7 @@ extern s32 func_87E01834(s32);
 void func_87E031C0(void *arg0) {
     u8 *node;
     u8 *sub;
-    s32 texture;
+    void *texture; // PORT: a pointer (was 32-bit)
     s32 frame;
 
     node = *(u8 **)((u8 *)arg0 + 0x14);

@@ -1093,7 +1093,7 @@ extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
 s32 fragment72_main(s32 arg0, s32 arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x49434D4B);
     Gfx_InitDisplayListBuffers(0x18000, 0);

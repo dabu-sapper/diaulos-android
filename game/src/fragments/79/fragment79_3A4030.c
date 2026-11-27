@@ -3647,7 +3647,7 @@ extern u8 D_8419A0A2;
 extern u8 D_8419A0A3;
 
 u8 func_8413E2EC(s32 arg0, s32 arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x504D4254);
     Gfx_InitDisplayListBuffers(0x20000, 0);

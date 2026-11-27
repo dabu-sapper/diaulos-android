@@ -220,7 +220,7 @@ s32 func_82304520(s32 arg0, s32 arg1) {
     return 0;
 }
 
-extern Gfx *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern s32 func_80046540(s32, s32);
 extern s32 func_800464F8(s32, s32);
 extern void func_800459AC(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -405,7 +405,7 @@ s32 func_82304C88(s32 arg0, s32 arg1) {
 /* mkdraft:func_82304C88 end */
 
 /* mkdraft:func_82304F5C begin */
-extern Gfx *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern s32 func_80046540(s32, s32);
 extern s32 func_800464F8(s32, s32);
 extern void func_800459AC(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);

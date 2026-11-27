@@ -818,7 +818,7 @@ s32 func_8820E580(void) {
 extern s16 D_8800EF58;
 extern Gfx* D_800D0510;
 extern s32 func_8004D1FC(u8*);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_8820E6A4(void) {
     s32 category;

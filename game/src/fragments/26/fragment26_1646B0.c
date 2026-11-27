@@ -44,7 +44,7 @@ typedef struct Func81005F38State {
     Gfx *gfx;
 } Func81005F38State;
 
-extern Gfx *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void func_81005E00(Gfx *, u32 *);
 
 void func_81005F38(s32 arg0, Func81005F38State *state) {

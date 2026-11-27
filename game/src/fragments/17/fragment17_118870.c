@@ -92,7 +92,7 @@ extern Gfx *D_800D0510;
 extern Fragment17TextureRecord D_8220F290[];
 extern Fragment17TextureRecord D_8220F9D8[];
 extern Fragment17TextureRecord D_8220FFA8[];
-extern Gfx *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern Gfx D_8220DA20[];
 extern f32 D_80087E50[];
 extern s16 D_8220DA40;

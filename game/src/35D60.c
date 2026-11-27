@@ -27,7 +27,7 @@ void Audio_ThreadMain(void *unused) {
     while (1) {
         func_80004F34((u8 *)&D_80122B20);
         profiler_log_thread4_time();
-        if (D_80122A40 != 0 && *(s16 *)((u8 *)D_800CD020 + 0xA38) < 21) {
+        if (D_80122A40 != 0 && gSched.shutdownCounter < 21) {
             task = (OSTask *)Audio_BuildSchedulerTask();
             if (task != NULL) {
                 D_80122A48[D_80122B18].task = *task;

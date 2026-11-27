@@ -1665,7 +1665,7 @@ extern s32 func_87F0F480(void *);
 extern void func_86303974(void);
 extern void * D_863075D8;
 s32 Fragment51_Run(s32 arg0, void *arg1) {
-    s32 display;
+    void *display; // PORT: a pointer (was 32-bit)
     ControllerState *controller;
     ControllerState *controllers_end;
     main_pool_push_state(0x4D59524D);

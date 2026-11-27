@@ -350,7 +350,7 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 void func_8AB00858(s32 arg0, s32 arg1) {
     s32 var_s0;
     s32 var_s5;
-    s32 temp_v0;
+    void *temp_v0; // PORT: a pointer (was 32-bit)
     s32 var_s1;
     s32 var_s4;
 
@@ -386,7 +386,7 @@ loop_2:
 void func_8AB009E0(s32 arg0, s32 arg1) {
     s32 var_s0;
     s32 var_s5;
-    s32 temp_v0;
+    void *temp_v0; // PORT: a pointer (was 32-bit)
     s32 var_s1;
     s32 var_s4;
     s32 var_s2;
@@ -2442,8 +2442,8 @@ extern s32 func_80054E48(s32);
 extern void func_8AB04210(void);
 s32 TextInterface_Run(s32 arg0, u8 *configuration) {
     s32 index;
-    s32 stage;
-    s32 archive;
+    void *stage; // PORT: a pointer (was 32-bit)
+    void *archive; // PORT: a pointer (was 32-bit)
     void *resource;
 
     func_8AB00084();

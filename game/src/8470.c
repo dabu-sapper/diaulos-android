@@ -6,7 +6,7 @@ void Gfx_SwapDisplayListBuffer(void);
 
 
 #ifdef VERSION_US
-extern StageContextRecord *D_800D0554; // PORT: a pointer (was s32)
+StageContextRecord *D_800D0554; // PORT: a host pointer, defined here (the lifter placed it in an N64-sized block)
 extern Gfx *D_800D0510;
 extern Gfx D_800872D8[];
 void StageFade_Update(void) {
@@ -133,7 +133,7 @@ extern void func_8000B0F0(void);
 extern void TextRenderer_FlushQueuedStrings(Gfx **, s32);
 extern void draw_profiler(s32);
 extern void func_800034E4(Gfx **);
-extern u32 Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern s32 StageContext_IsHighResolution(void);
 void StageLoader_SetupFrame(void) {
     GfxImage_SetRenderTarget(&D_800D0510, D_800D0554->images[D_800D0554->currentImage]);
@@ -165,7 +165,7 @@ void StageLoader_SwapDisplayListAndReset(void) { Gfx_SwapDisplayListBuffer(); fu
 static DisplayFrameRequest sStageFrameRequest;
 #define D_800D0540 sStageFrameRequest
 extern void StageLoader_SetupFrame(void);
-extern void Gfx_GetDisplayListRange(void **, s32 *);
+// PORT: Gfx_GetDisplayListRange is declared in port_types.h
 void StageLoader_BeginFrame(void) {
     u8 *context;
     u8 *request;

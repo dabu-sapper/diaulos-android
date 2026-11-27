@@ -60,7 +60,7 @@ void func_83400038(s32 arg0) {
 void func_8340010C(Fragment58State *arg0) {
     extern s32 D_83403E14;
     // PORT: func_8004C990 is declared in port_types.h
-    extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+    // PORT: func_8004D19C is declared in port_types.h
     extern u8 *func_8004CA60(u8 *);
     extern Gfx *D_800D0510;
     extern void GfxRect_DrawTextured(s16,s16,s16,s16,s16,s16,s16,s16,s32);
@@ -68,7 +68,7 @@ void func_8340010C(Fragment58State *arg0) {
     extern u8 D_80094E38[], D_80094F50[];
     s32 w;
     s32 h;
-    s32 frame;
+    void *frame; // PORT: a pointer (was 32-bit)
     s32 tick;
     s32 x=arg0->unk08, y=arg0->unk0C;
     f32 scale = *(f32 *)&arg0->unk38;
@@ -994,7 +994,7 @@ void func_83401E64(void) {
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[], D_80094F50[];
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void Audio_SetPreset(u8);
 
 // Records copied wholesale by the stage setup cases below: D_83404848 gets
@@ -1027,7 +1027,7 @@ void func_834022F8(void) {
     s32 y2;
     s32 count;
     s32 unused; // FAKE: an unused local; it moves the two hoisted display-list temps to retail's stack slots.
-    s32 tex;
+    void *tex; // PORT: a pointer (was 32-bit)
     s32 sy;
 
     count = 4;
@@ -1627,7 +1627,7 @@ extern s32 D_83404244;
 
 
 s32 func_83403560(s32 arg0, s16 *arg1) {
-    s32 sp4C;
+    void *sp4C; // PORT: a pointer (was 32-bit)
     s32 sp48;
     u8 sp30[0x18];  /* 0x18-byte per-player record copied from func_80051138(0) + mode*0x18 + 0x1C by
                        func_80055EF0 and written back by func_80055F6C. */

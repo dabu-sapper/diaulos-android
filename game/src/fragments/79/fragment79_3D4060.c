@@ -209,7 +209,7 @@ s32 OwnerLinkedFourStream_IsComplete(void) {
 
 extern Gfx D_84187B78[];
 extern Gfx D_84188A70[];
-extern void *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void func_8007D454(void *, f32, f32, f32);
 // Draws each active owner-linked stream: a 0.09-scale marker (D_84188A70) at the head sample,
 // then a 30-vertex strip from the 15 samples. Same body as Pokemon Stadium 1

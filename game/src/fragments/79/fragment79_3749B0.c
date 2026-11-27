@@ -240,7 +240,7 @@ void func_841055D8(u8 *arg0) {
     func_84105CE8();
 }
 
-extern u32 Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void func_84103394(void *);
 extern void func_84103478(u8 *);
 extern void func_84105CF0(void);

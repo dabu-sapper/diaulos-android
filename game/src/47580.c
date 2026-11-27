@@ -1504,7 +1504,7 @@ void func_800498C4(void) {
 extern u8 D_80094E38[];
 extern u8 D_80095000[];
 // PORT: Util_Free is declared in port_types.h
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern Gfx * D_800D0510;
 extern u8 * D_80126F50;
 void func_800499EC(void) {

@@ -730,7 +730,7 @@ void func_8AF1A764(void) {
     func_8004E308(ers1, (s32 *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
     func_8004E308(ers2, (s32 *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
     func_8004E308(ers3, (s32 *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
-    D_8AF357B0 = (s32)func_8004C874(0x3B, 0x46);
+    D_8AF357B0 = func_8004C874(0x3B, 0x46);
     // FAKE: the (u32) conversion keeps the row offset as a separate *4 then *12;
     // without it IDO folds the row stride into one *48.
     func_8AF1A2B8(((Unk8AF19CB0 *)&D_8AF357D0) + D_8AF357AC + (u32)(D_8AF357AE * 4));

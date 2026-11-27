@@ -100,7 +100,7 @@ extern Gfx D_80094E38[];
 extern s32 func_8004D1FC(u8 *);
 
 void func_86000CCC(Fragment47TrailBuffer *arg0) {
-    s32 resource;
+    void *resource; // PORT: a pointer (was 32-bit)
     s32 inner_gradient;
     s32 outer_gradient;
     Fragment47TrailRecord *records;

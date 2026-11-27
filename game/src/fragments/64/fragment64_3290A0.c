@@ -181,13 +181,13 @@ extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
 extern void func_800504BC(s16 *);
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 
 void func_87F06804(u8 *node, struct unk_func_87F06804 color) {
     s32 x;
     s16 origin[2];
     s32 y;
-    s32 texture;
+    void *texture; // PORT: a pointer (was 32-bit)
 
     func_800504BC(origin);
     gSPDisplayList(D_800D0510++, D_80094E38);

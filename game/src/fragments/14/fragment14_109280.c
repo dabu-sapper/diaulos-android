@@ -250,7 +250,7 @@ extern void func_800499EC(void);
 extern void func_81608918(s32, s32, f32 *);
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004CA24(void *);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void func_81607408(void);
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
@@ -307,7 +307,7 @@ void func_81311650(Frag14State *arg0, void *arg1) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         func_8004D19C(arg0->box_x + 17,
                       arg0->box_y + arg0->box_height / 2 - func_8004CA24(gfx),
-                      (s32)gfx, 0, 0);
+                      gfx, 0, 0);
         gSPDisplayList(D_800D0510++, D_80094F50);
     }
     func_81607408();

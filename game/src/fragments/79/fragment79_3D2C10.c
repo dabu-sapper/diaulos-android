@@ -8,7 +8,7 @@ extern Gfx D_84187940[];
 extern Vtx D_841879D0[];
 // Returns a graphics-buffer address, or zero when space is exhausted.
 //@src/78D0.c
-extern u32 Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *);
 extern void func_80070C14(f32 *, f32 *, f32 *);
 Gfx* func_84163380(Gfx* arg0, Func841Vec3f* arg1, Func841Vec3f* arg2, Func841Vec3f* arg3, f32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8) {

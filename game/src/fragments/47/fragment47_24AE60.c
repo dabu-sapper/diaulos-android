@@ -1264,7 +1264,7 @@ extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 extern void Geo_RenderRootNode(s32);
 extern void func_8600AB6C(s32, s32, void *);
 extern void func_8600AE6C(u8 *);

@@ -431,7 +431,7 @@ extern void WidgetResources_DrawSelection(s32, void *, void *);
 extern s32 func_80062D98(u8);
 extern u8 *func_81602C68(s32);
 extern void func_818006FC(s32, s32, s32, f32);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 // FAKE: func_8004D998 is void in src/4CC20.c; an int-returning declaration keeps $v0 busy after
 // the call so the display-list pointers below land in $v1 as in the ROM.
 extern s32 func_8004D998(s32, s32, s32, s32, s32);
@@ -468,12 +468,12 @@ void func_82F00CF4(s32 arg0, u8 *arg1, s16 *arg2) {
         for (i = 0; i < 4; i++) {
             alpha = func_80062D98(mon[2 + i]);
             if (mon[2 + i] != 0) {
-                func_8004D19C(x + 0xC, y + i * 26 + 0x70, (s32)func_82F00020(alpha), 0, 0);
+                func_8004D19C(x + 0xC, y + i * 26 + 0x70, func_82F00020(alpha), 0, 0);
             }
         }
-        func_8004D19C(x + 0x3E, y + 0x4E, (s32)func_82F00020(func_8006397C(mon[0])), 0, 0);
+        func_8004D19C(x + 0x3E, y + 0x4E, func_82F00020(func_8006397C(mon[0])), 0, 0);
         if ((type = func_8006397C(mon[0])) != func_800639C0(mon[0])) {
-            func_8004D19C(x + 0x56, y + 0x4E, (s32)func_82F00020(func_800639C0(mon[0])), 0, 0);
+            func_8004D19C(x + 0x56, y + 0x4E, func_82F00020(func_800639C0(mon[0])), 0, 0);
         }
         func_8004D998(x + 0xC, y + 0x24, (s32)arg1 + 0x248, 0, 1);
         gSPDisplayList((*(Gfx **)D_800D0510)++, D_80094F50);
@@ -832,7 +832,7 @@ void WidgetTree_OpenMessagePanel_fragment4(u8 *arg0);
 void func_81801F60(u8 *arg0);
 void func_81801794(void);
 void func_82F01DC4(s32 arg0, s32 arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
 
     Asset_LoadToSegment((s32) ((u32) ((s32) D_1000000 & 0x0F000000) >> 0x18), &D_446E30, D_447D00, 0);
     Gfx_InitDisplayListBuffers(0x10000, 0);

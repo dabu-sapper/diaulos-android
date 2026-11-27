@@ -208,7 +208,7 @@ extern void func_8004C398(void);
 extern void Gfx_FreeDisplayListBuffers(void);
 extern void func_80057944(s32 arg0);
 s32 fragment42_main(s32 arg0, s32 arg1) {
-    s32 stage;
+    void *stage; // PORT: a pointer (was 32-bit)
     main_pool_push_state(0x4946554C);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     stage = StageContext_Allocate(1, 0, 2, 0, 2, 1);

@@ -113,7 +113,7 @@ void func_8AF1DCD4(void) {
     u8 *n0;
     u8 *root;
     u8 *snap;
-    s32 res;
+    void *res; // PORT: a pointer (was 32-bit)
 
     func_8AF00504(0x89);
     root = (u8 *)func_8AF003A8(0x89);

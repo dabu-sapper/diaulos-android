@@ -452,10 +452,10 @@ void func_8413F498(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
 
 #ifdef VERSION_US
 /* mkdraft:func_8413F5A8 begin */
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 
 void func_8413F5A8(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
-    s32 value = (s32)func_8004C990((s32)arg2, (s32)arg3);
+    s32 value = func_8004C990((s32)arg2, (s32)arg3);
     func_8004D19C((s32)arg0, (s32)arg1, value, 0, 0);
 }
 /* mkdraft:func_8413F5A8 end */
@@ -595,17 +595,17 @@ void func_8413FAE4(s16 arg0, s16 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8004D19C(s32,s32,s32,s32,s32);
+// PORT: func_8004D19C is declared in port_types.h
 void func_8413FB3C(s16 arg0, s16 arg1) {
     void *value = func_8004C990(0x22, 0);
-    func_8004D19C(arg0, arg1, (s32)value, 0, 0);
+    func_8004D19C(arg0, arg1, value, 0, 0);
 }
 #endif
 
 #ifdef VERSION_US
 void func_8413FB80(s16 arg0, s16 arg1) {
     void *value = func_8004C990(0x22, 1);
-    func_8004D19C(arg0, arg1, (s32)value, 0, 0);
+    func_8004D19C(arg0, arg1, value, 0, 0);
 }
 extern void *D_84190414;
 extern void *D_84190418;
@@ -2564,7 +2564,7 @@ extern s16 D_84186DF0;
 extern s16 D_84186DF8;
 extern s16 D_8419D7A4[];
 void func_8414491C(struct R { u8 pad[10]; s16 x; s16 y; } *arg0) {
-    s32 image;
+    void *image; // PORT: a pointer (was 32-bit)
     image = func_8004C874(0x10, 7);
     func_800495F8(arg0->x + D_84186DF0, arg0->y + D_84186DF4, 1, (void *)image);
     image = func_8004C874(0x10, 5);

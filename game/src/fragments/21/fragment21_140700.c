@@ -41,7 +41,7 @@ s32 func_82500780(s32 arg0, u8 *arg1) {
     s32 pad1;
     s16 *p;
     u8 *state;
-    s32 tex;
+    void *tex; // PORT: a pointer (was 32-bit)
     s32 show;
     s32 pad2[2];
     f32 alpha;

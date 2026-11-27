@@ -237,7 +237,7 @@ extern void func_833005F0(struct unk_8330084C *);
 
 #define gDL (*(Gfx **)&D_800D0510)
 
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: func_8004D19C is declared in port_types.h
 // PORT: C draft for the decomp's assembly (not a byte match; functionally checked against the retail
 // instructions by the decomp team, Nov 27 2026, best_unmatched_drafts.c). `// FAKE` lines are dead code.
 #define A2B0_I(o) (*(s32 *)((u8 *)&D_8330A2B0 + (o)))
@@ -4178,7 +4178,7 @@ extern f32 D_83308E30;
 extern s32 D_8330A4C4;
 
 s32 func_8330853C(s32 arg0, u8 *arg1) {
-    s32 sp24;
+    void *sp24; // PORT: a pointer (was 32-bit)
     u8 value;
 
     if (func_80001FF0() == 0x3C) {

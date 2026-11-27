@@ -124,7 +124,7 @@ void Ui_FillInsetRectangleB(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
 
 /* mkdraft:Ui_DrawGradientQuad begin */
 extern s32 func_8000731C(void);
-extern void *Gfx_AllocDisplayList(s32);
+// PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern Mtx D_80094890;
@@ -227,11 +227,11 @@ void func_8004AE3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
 extern Gfx *D_800D0510;
 extern s32 StageContext_IsHighResolution(void);
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D19C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
+// PORT: func_8004D19C is declared in port_types.h
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 void func_8004AF18(s32 arg0, s32 arg1) {
-    s32 result;
+    void *result; // PORT: a pointer (was 32-bit)
     if (StageContext_IsHighResolution() != 0) {
         result = func_8004C990(0x79, 0);
         if (result != 0) {
@@ -285,7 +285,7 @@ s32 func_8004B09C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 *arg4, u8 arg5, u8
     s32 sp6C;
     s16 temp_s0;
     s16 inset;
-    s32 temp_v0;
+    void *temp_v0; // PORT: a pointer (was 32-bit)
     s32 pad[6]; // FAKE: 0x18 unused bytes; without them the frame is 0x58 instead of 0x70 (score 466).
 
     sp6C = 0;

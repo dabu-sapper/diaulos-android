@@ -231,13 +231,13 @@ void func_87E00590(void) {
 }
 
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004D19C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern s32 func_8004D150(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+// PORT: func_8004D19C is declared in port_types.h
+// PORT: func_8004D150 is declared in port_types.h
 extern Gfx* D_800D0510;
 extern Gfx D_80094F50[];
 
 void func_87E005C0(void) {
-    s32 var_sp24;
+    void *var_sp24; // PORT: a pointer (was 32-bit)
 
     var_sp24 = func_8004C990(418, 0);
     func_8004D19C(0, 0, var_sp24, 0, 0);
@@ -718,7 +718,7 @@ extern u8 D_800CE100[];
 extern u8 D_87E1BA28[];
 extern void func_80035700(u32);
 s32 func_87E01424(s32 arg0, s32 arg1) {
-    s32 display;
+    void *display; // PORT: a pointer (was 32-bit)
     u8 *ptr;
     u8 *end;
 
