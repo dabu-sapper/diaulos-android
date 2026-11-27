@@ -1,14 +1,14 @@
 #!/bin/sh
 # Regenerates the data lifter tables (src/port/generated/lift_data.c, abs_syms.S, lift_aliases.ld).
-# Needs: a built pokestadium0 checkout (`make init && make rom`: its per-image link maps), a configured build/ here
-# whose libraries are built (`ninja -C build plethron` may fail to link; the objects are enough), and libclang
+# Needs: a built pokestadiumgs checkout (`make init && make rom`: build/pokestadiumgs-us.map), a configured build/ here
+# whose libraries are built (`ninja -C build diaulos` may fail to link; the libraries are enough), and libclang
 # (`pip install libclang`).
-# Usage: tools/lift/regen_lift.sh <pokestadium0 checkout>
+# Usage: tools/lift/regen_lift.sh <pokestadiumgs checkout>
 set -e
 root=$(cd "$(dirname "$0")/../.." && pwd)
 tmp=$(mktemp -d)
-python3 "$root/tools/lift/read_maps.py" "$1" "$tmp/syms.json"
-nm "$root/build/libstadium_game.a" > "$tmp/nm.txt"
+python3 "$root/tools/lift/read_map.py" "$1" "$tmp/syms.json"
+nm "$root/build/libdiaulos_game.a" > "$tmp/nm.txt"
 awk 'NF==2 && $1=="U"{print $2}' "$tmp/nm.txt" | sort -u > "$tmp/u.txt"
 awk 'NF==3 && $2 ~ /[TDBRCSVW]/{print $3}' "$tmp/nm.txt" | sort -u > "$tmp/d.txt"
 # Also every ROM symbol the sources name: a reference the optimizer drops at one -O level is kept at another
@@ -22,9 +22,9 @@ print('\\n'.join(sorted(names & ids)))" "$tmp/syms.json" "$tmp/ids.txt" > "$tmp/
 sort -u "$tmp/u.txt" "$tmp/named.txt" | comm -23 - "$tmp/d.txt" > "$tmp/undef.txt"
 # names the rest of the host already defines (everything but the generated storage)
 ( cd "$root/build" && nm libport_os.a libultraship/src/libultraship.a libultraship/libImGui.a \
-    $(find CMakeFiles/plethron.dir -name '*.o' ! -name 'lift_data.c.o') libstadium_game.a 2>/dev/null ) |
+    $(find CMakeFiles/diaulos.dir -name '*.o' ! -name 'lift_data.c.o' ! -name 'abs_syms.S.o') libdiaulos_game.a 2>/dev/null ) |
     awk 'NF==3 && $2 ~ /[TDBRCSVW]/ {print $3}' | sort -u > "$tmp/host_defined.txt"
 python3 "$root/tools/lift/collect_decls.py" "$tmp/undef.txt" "$tmp/decls.json"
 python3 "$root/tools/lift/gen_lift.py" "$tmp/syms.json" "$tmp/decls.json" "$tmp/nm.txt" "$tmp/undef.txt" \
     "$root/src/port/generated/lift_data.c" "$root/src/port/generated/abs_syms.S" "$tmp/host_defined.txt"
-rm -rf "$tmp"
+if [ -n "$LIFT_KEEP" ]; then echo "inputs kept in $tmp"; else rm -rf "$tmp"; fi

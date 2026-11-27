@@ -1,8 +1,9 @@
+#!/usr/bin/env python3 -I
 # Collect variable types (extern declarations of wanted names + file-scope definitions)
 # from every game TU with libclang. Records go into a shared type table keyed by name+layout hash.
 import clang.cindex as ci, json, sys, pathlib, hashlib
 from concurrent.futures import ProcessPoolExecutor
-root = pathlib.Path('/home/user/plethron')
+root = pathlib.Path(__file__).resolve().parent.parent.parent
 flags = [l.strip() for l in open(root/'tools/compile_flags.txt') if l.strip()]
 args = []
 for f in flags:
@@ -115,7 +116,7 @@ def one(path):
 if __name__ == '__main__':
     files = [p for p in sorted((root/'game/src').rglob('*.c')) if '/libultra/' not in str(p)]
     ext = {}; defs = {}; types = {}
-    with ProcessPoolExecutor(4) as ex:
+    with ProcessPoolExecutor() as ex:
         for path, e, d, ty, errs in ex.map(one, files):
             rel = path.replace(str(root)+'/', '')
             if errs: print('ERR', rel, errs[:1], file=sys.stderr)

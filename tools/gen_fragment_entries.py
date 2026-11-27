@@ -32,7 +32,7 @@ for i, l in enumerate(mp):
 import subprocess
 # C symbols carry a leading underscore in Mach-O (macOS) object files, not in ELF (Linux)
 CPFX = "_" if __import__("sys").platform == "darwin" else ""
-_nm = subprocess.run(["nm", "-g", str(root / "build/libstadium_game.a")], capture_output=True, text=True).stdout
+_nm = subprocess.run(["nm", "-g", str(root / "build/libdiaulos_game.a")], capture_output=True, text=True).stdout
 defined = {l.split()[2][len(CPFX):] for l in _nm.splitlines() if len(l.split()) == 3 and l.split()[1] in "TtDd"}
 rows, missing = [], []
 for name, f in sorted(frags.items(), key=lambda kv: int(kv[0][8:])):

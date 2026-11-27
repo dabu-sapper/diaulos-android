@@ -20,7 +20,7 @@ for l in mp:
     if m: syms.setdefault(m.group(2), int(m.group(1), 16))
 # C symbols carry a leading underscore in Mach-O (macOS) object files, not in ELF (Linux)
 CPFX = "_" if __import__("sys").platform == "darwin" else ""
-lib = root / "build/libstadium_game.a"
+lib = root / "build/libdiaulos_game.a"
 nm = subprocess.run(["nm", "-g", str(lib)], capture_output=True, text=True).stdout
 defined = set()
 for l in nm.splitlines():

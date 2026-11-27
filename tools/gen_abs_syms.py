@@ -10,7 +10,7 @@ decomp = pathlib.Path(__import__("os").environ.get("PORT_DECOMP_DIR", root.paren
 mapfile = decomp / "build/pokestadiumgs-us.map"
 # C symbols carry a leading underscore in Mach-O (macOS) object files, not in ELF (Linux)
 CPFX = "_" if __import__("sys").platform == "darwin" else ""
-lib = root / "build/libstadium_game.a"
+lib = root / "build/libdiaulos_game.a"
 nm = subprocess.run(["nm", "-g", str(lib)], capture_output=True, text=True).stdout
 undef, defd = set(), set()
 for l in nm.splitlines():
