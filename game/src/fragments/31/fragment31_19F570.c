@@ -1,5 +1,11 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_800226C0(u32);
+void func_88002720(s16*, u16, s32*);
+void func_8820C114(u8, s32);
+
+
 
 #ifdef VERSION_US
 extern s32 D_880068B8;
@@ -140,13 +146,12 @@ void func_8822C5EC(void) {
     }
 }
 
-extern void func_889033FC(void *, void *);
+extern void LabPC_DrawSelectableTextList(void *, void *);
 void func_8822C6AC(void) {
-    func_889033FC(*D_88234920, (u8 *)D_88234920 + 0x18);
+    LabPC_DrawSelectableTextList(*D_88234920, (u8 *)D_88234920 + 0x18);
 }
 
 extern void *Util_Malloc(s32);
-extern void _bzero(void *, s32);
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
 extern u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8, s32 *, s32 *, s32 *, s32 *, u8, u8);
 extern u8 D_8800ED50[];

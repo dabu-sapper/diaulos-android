@@ -3,7 +3,7 @@
 #ifdef VERSION_US
 
 void func_800248A0(void) {
-    func_80035068((u32)D_154F190 + 4, (u8 *)&D_800D1900, 8);
+    Audio_ReadRomBlocking((u32)D_154F190 + 4, (u8 *)&D_800D1900, 8);
     D_800D1900 += (u32)D_154F190;
 }
 

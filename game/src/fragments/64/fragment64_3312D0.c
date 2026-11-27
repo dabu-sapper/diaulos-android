@@ -33,7 +33,6 @@ void func_87F0E660(unk_func_87F0E660 *arg0) {
     }
 }
 
-extern void _bcopy(void *, void *, s32);
 s32 func_87F0E6B8(u8 *arg0, s8 arg1, u8 *arg2, s32 arg3, u8 arg4) {
     s32 found = 0;
     s32 i;
@@ -66,11 +65,11 @@ s32 func_87F0E6B8(u8 *arg0, s8 arg1, u8 *arg2, s32 arg3, u8 arg4) {
     return found;
 }
 
-extern s32 func_8005CAA4(s32);
+extern s32 GbSave_GetRecordCapacity(s32);
 extern s32 main_pool_alloc(s32, s32);
 extern s32 main_pool_try_free(s32);
 extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s8 func_80062390(void *, s32, u8 *);
+extern s8 Deck_ReadEntries(void *, s32, u8 *);
 extern s32 func_80062304(u8 *);
 extern s32 func_87F0E6B8(u8 *, s8, u8 *, s32, u8);
 s32 func_87F0E790(void *arg0, void *arg1, u8 arg2) {
@@ -80,12 +79,12 @@ s32 func_87F0E790(void *arg0, void *arg1, u8 arg2) {
     s32 result;
 
     result = 0;
-    count = func_8005CAA4(0x20);
+    count = GbSave_GetRecordCapacity(0x20);
     block = (void *)main_pool_alloc(count * 0x58, 0);
     handle = func_8006218C(0x20, (s32)arg0, 0, 0);
     if (handle != NULL) {
         if (func_87F0E6B8(arg1, -1, block,
-                          func_80062390(block, count, handle), arg2) != 0) {
+                          Deck_ReadEntries(block, count, handle), arg2) != 0) {
             result = 1;
         }
         func_80062304(handle);
@@ -95,7 +94,7 @@ s32 func_87F0E790(void *arg0, void *arg1, u8 arg2) {
 }
 
 /* mkdraft:func_87F0E84C begin */
-extern s32 Deck_ReadEntries(u8 *buffer, s32 remaining, u8 *handle);
+extern s8 Deck_ReadEntries(void *, s32, u8 *);
 extern s32 GbSave_GetRecordCapacity(s32 selector);
 extern s32 func_8005CB38(s32 arg0, s32 arg1);
 
@@ -364,7 +363,6 @@ extern s32 func_8005DED8(s32);
 extern void func_87F0E9D8(void *, void *, s32);
 extern void func_87F0EEFC(void *, s32);
 extern void func_87F0EDDC(void *, u8);
-extern u64 osGetTime(void);
 extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 
@@ -412,23 +410,23 @@ void func_87F0EFA0(unk_func_87F0EFA0 *arg0, u8 arg1, s32 arg2) {
     main_pool_pop_state(0x6D47426D);
 }
 
-extern void func_8005777C();
+extern void GbPak_PollConnection();
 
 void func_87F0F118(void) {
     s32 var_s0;
 
     var_s0 = 0;
     do {
-        func_8005777C();
+        GbPak_PollConnection();
         var_s0 += 1;
     } while (var_s0 != 0x10);
 }
 
-extern s32 func_8005A364();
+extern s32 GbTower_ValidatePortCartridge();
 extern void func_87F0EEFC(void *, s32);
 void func_87F0F158(void *arg0, s32 arg1) {
     if (((*(u32 *)((u8 *)arg0 + arg1 * 0x6C0 + 0x6B8) >> 31) != 0) &&
-        (func_8005A364(arg1) == 0)) {
+        (GbTower_ValidatePortCartridge(arg1) == 0)) {
         func_87F0EEFC(arg0, arg1);
     }
 }
@@ -447,7 +445,7 @@ void func_87F0F1C0(void *arg0, s32 arg1) {
 }
 
 extern s32 func_8006236C(u8 *, s32);
-extern void func_8006249C(void *, s32, u8 *);
+extern void Deck_WriteEntries(void *, s32, u8 *);
 void func_87F0F234(s32 arg0, s8 *arg1) {
     struct { u8 *handle; u32 unused[2]; } scratch;
     s32 type;
@@ -463,7 +461,7 @@ void func_87F0F234(s32 arg0, s8 *arg1) {
     scratch.handle = func_8006218C(type, arg0, slot, 2);
     if (scratch.handle != NULL) {
         func_8006236C(scratch.handle, arg1[0] - 1);
-        func_8006249C(arg1 + 4, 1, scratch.handle);
+        Deck_WriteEntries(arg1 + 4, 1, scratch.handle);
         func_80062304(scratch.handle);
     }
 }

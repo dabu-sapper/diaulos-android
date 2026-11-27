@@ -1,11 +1,13 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_88203A58(u8*);
+
+
 
 #ifdef VERSION_US
 extern s32 func_80063754();
 extern s16 func_88A00248(void *, s32 *, u8 **, void *, s32, s8);
-extern void _bcopy(void *, void *, s32);
-extern void _bzero(void *, s32);
 extern s8 D_88006868;
 extern s16 D_882345F0;
 extern u8 D_882345F8[];
@@ -230,7 +232,6 @@ void func_8820172C(u8 *arg0, u8 **arg1, s8 arg2) {
 }
 /* mkdraft:func_8820172C end */
 
-extern void _bzero(void *, s32);
 extern s32 func_80063754();
 extern void func_88201420(s32, s32);
 extern u8 D_88234630[];

@@ -47,7 +47,7 @@ extern s32 func_8006A3E0(void);
 extern s32 func_8006A424(void);
 extern void func_80055948(s32);
 extern u8 *func_8006218C(s32, s32, s32, s32);
-extern void func_8006249C(void *, s32, u8 *);
+extern void Deck_WriteEntries(void *, s32, u8 *);
 extern void func_80062304(u8 *);
 extern void func_80055028(void);
 s32 func_80068464(u8 *arg0) {
@@ -64,7 +64,7 @@ s32 func_80068464(u8 *arg0) {
         func_80055948(3);
         temp_v0 = func_8006218C(0x1A, 0, 0, 1);
         sp24 = temp_v0;
-        func_8006249C(temp_s0, 1, temp_v0);
+        Deck_WriteEntries(temp_s0, 1, temp_v0);
         func_80062304(sp24);
         func_80055028();
         result = 1;
@@ -121,7 +121,7 @@ extern s32 func_8006C644(void);
 extern void *func_8006C664(void);
 extern s32 func_80068464(u8 *);
 extern s32 Audio_SetModeBlocking(s32, s32, s32);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern void *Fragment_Load(s32, void *, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
 extern s32 main_pool_push_state(s32);
@@ -185,7 +185,7 @@ void func_800684F0(void) {
         switch (state) {
         case 7:
             Audio_SetModeBlocking(7, 0, 0);
-            func_800355E4(0x19);
+            Audio_RequestIfChanged(0x19);
             if (context->unk_34 != NULL) {
                 fragment_a = (((u32)D_81700000 & 0x0FF00000) >> 20) - 16;
                 fragment_b = (((u32)D_81600000 & 0x0FF00000) >> 20) - 16;
@@ -254,7 +254,7 @@ void func_800684F0(void) {
             state = 8;
             func_80026938((u16) func_8006AEB4());
             Audio_SetModeBlocking(8, func_8006A51C(func_8006A48C()), 0xB);
-            func_800355E4(0x5A);
+            Audio_RequestIfChanged(0x5A);
             fragment_a = (((u32)D_81100000 & 0x0FF00000) >> 20) - 16;
             Fragment_Load(fragment_a, fragment27_ROM_START, fragment28_ROM_START);
             fragment_b = (((u32)D_84100000 & 0x0FF00000) >> 20) - 16;

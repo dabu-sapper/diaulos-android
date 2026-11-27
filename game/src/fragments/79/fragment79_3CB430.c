@@ -250,10 +250,10 @@ Gfx *Strip400_Draw(Gfx *display_list) {
 
 typedef struct Radial20Node_79 { f32 unk_00; u8 unk_04; u8 pad_05[3]; f32 unk_08; f32 unk_0C; f32 unk_10; f32 unk_14; f32 unk_18; f32 unk_1C; f32 unk_20; f32 unk_24; u8 pad_28[0x20]; } Radial20Node_79;
 typedef struct Radial20_79 { s16 unk_000; s16 unk_002; s16 unk_004; s16 unk_006; u8 pad_008[0x40]; Radial20Node_79 unk_048[20]; } Radial20_79;
-extern u8 *D_84187530; extern s16 func_84169BA8(void);
+extern u8 *D_84187530; extern s16 AuxiliaryEffect_Alloc(void);
 void func_8415C530(void) {
     s16 temp_v0; s32 i; s32 j; Radial20_79 *var_a2; Radial20Node_79 *var_v1;
-    temp_v0=func_84169BA8(); var_a2=(Radial20_79 *)(D_84187530+0x3C8);
+    temp_v0=AuxiliaryEffect_Alloc(); var_a2=(Radial20_79 *)(D_84187530+0x3C8);
     for(i=0;i<10;i++) {
         var_a2->unk_000=0; var_a2->unk_004=0; var_a2->unk_006=0; var_v1=&var_a2->unk_048[0];
         for(j=0;j<20;j++,var_v1++) {
@@ -627,7 +627,7 @@ void Radial20_UpdateNodes(Fragment79RadialState *state) {
 }
 
 typedef struct Radial20Complete_79 { s16 unk_000; s16 unk_002; s16 unk_004; s16 unk_006; s16 unk_008; u8 pad_00A[0x3E]; Radial20Node_79 unk_048[20]; } Radial20Complete_79;
-extern void func_84169DBC(s16);
+extern void AuxiliaryEffect_Update(s16);
 s32 func_8415DAE4(void) {
     s32 i;
     s32 var_s2 = 0;
@@ -643,7 +643,7 @@ s32 func_8415DAE4(void) {
                 Radial20_UpdateNodes(var_s0);
                 var_s2++;
             }
-            func_84169DBC(var_s0->resource);
+            AuxiliaryEffect_Update(var_s0->resource);
         }
     }
     if (var_s2 > 0) return 0;

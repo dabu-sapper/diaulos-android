@@ -1,5 +1,12 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 ModelAnim_IsEventTrackDone(u8*);
+s32 ModelAnim_IsFinished(void*);
+s32 ModelAnim_SetSpeed(u8*, s32);
+void func_8002781C(u16, u8, void*);
+
+
 
 #ifdef VERSION_US
 extern void *D_87E1EB90;
@@ -198,7 +205,7 @@ void func_87E05AB0(void) {
 /* mkdraft:func_87E05BF0 begin */
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 typedef struct { u8 pad_60[0x60]; u8 red; u8 green; u8 blue; } Func87E0375CColor;
 
 void func_87E05BF0(s32 arg0, s32 arg1) {
@@ -216,7 +223,7 @@ void func_87E05BF0(s32 arg0, s32 arg1) {
         gSPSegment(D_800D0510++, 0xF,
                    *(void **)((u8 *)(*(void **)((u8 *)temp_a1 + 0x90)) + 8));
         gSPDisplayList(D_800D0510++, *(void **)((u8 *)temp_a1 + 0x8C));
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }}
 /* mkdraft:func_87E05BF0 end */
 
@@ -226,14 +233,14 @@ extern void func_80041FA0(s32, u16, Func80041FA0State);
 extern void func_800428F8(s32);
 extern void func_8003F114(void *, s32, s32, s32);
 extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
-extern void func_8003F3BC(s32, s32);
+extern void ModelAnim_SetEventTrack(s32, s32);
 void func_87E05CE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Func80041FA0State temp_a2 = D_87E1A174;
     func_80041FA0(arg0, (u16)arg1, temp_a2);
     func_800428F8(arg0);
     func_8003F114((void *)arg2, 0, 0, *(s32 *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)arg0 + 0x38) + 8)));
     ModelAnim_SetResourceAnimation(arg0, arg2, arg3);
-    func_8003F3BC(arg2, arg4);
+    ModelAnim_SetEventTrack(arg2, arg4);
 }
 
 typedef struct { f32 x, y, z; } Vec3f_87E05D74;
@@ -241,7 +248,7 @@ typedef struct { s16 x, y, z; } Vec3s_87E05D74;
 extern void func_8003F1DC(void *);
 extern u32 func_8003570C(void);
 extern u8 *D_87E19F64[][2];
-extern s32 func_8003F2C4(s32, void *, s32);
+extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
 void func_87E05D74(void) {
     u8 *obj;
     u8 *entry;
@@ -257,20 +264,20 @@ void func_87E05D74(void) {
             }
             if (ModelAnim_IsFinished((void *)((u8 *)D_87F119DC + 0x24))) {
                 if (*(s32 *)((u8 *)D_87E1EB90 + 4) == 2) {
-                    func_8003F2C4(*(s32 *)(obj + 0x90), (u8 *)D_87F119DC + 0x24, *(s32 *)(entry + 0x14));
+                    ModelAnim_SetResourceAnimation(*(s32 *)(obj + 0x90), (u8 *)D_87F119DC + 0x24, *(s32 *)(entry + 0x14));
                 } else {
                     r = func_8003570C() & 3;
-                    func_8003F2C4(*(s32 *)(obj + 0x90), (u8 *)D_87F119DC + 0x24, -1);
-                    func_8003F2C4(*(s32 *)(obj + 0x90), (u8 *)D_87F119DC + 0x24, *(s32 *)((u8 *)((s32 *)entry + r) + 4));
-                    func_8003F3BC((s32)((u8 *)D_87F119DC + 0x24), -1);
-                    func_8003F3BC((s32)((u8 *)D_87F119DC + 0x24), *(s32 *)((u8 *)((s32 *)entry + r) + 0x18));
+                    ModelAnim_SetResourceAnimation(*(s32 *)(obj + 0x90), (u8 *)D_87F119DC + 0x24, -1);
+                    ModelAnim_SetResourceAnimation(*(s32 *)(obj + 0x90), (u8 *)D_87F119DC + 0x24, *(s32 *)((u8 *)((s32 *)entry + r) + 4));
+                    ModelAnim_SetEventTrack((s32)((u8 *)D_87F119DC + 0x24), -1);
+                    ModelAnim_SetEventTrack((s32)((u8 *)D_87F119DC + 0x24), *(s32 *)((u8 *)((s32 *)entry + r) + 0x18));
                 }
             }
             // The redundant second 0x7C test is in the retail branch sequence.
             if ((*(s32 *)((u8 *)D_87F119DC + 0x7C) == 0) || ((*(s32 *)((u8 *)D_87F119DC + 0x7C) != 0) && ModelAnim_IsEventTrackDone((u8 *)D_87F119DC + 0x24))) {
                 if ((f32)func_8003570C() / 4294967296.0f < (f64)0.05f) {
-                    func_8003F3BC((s32)((u8 *)D_87F119DC + 0x24), -1);
-                    func_8003F3BC((s32)((u8 *)D_87F119DC + 0x24), *(s32 *)(entry + 0x28));
+                    ModelAnim_SetEventTrack((s32)((u8 *)D_87F119DC + 0x24), -1);
+                    ModelAnim_SetEventTrack((s32)((u8 *)D_87F119DC + 0x24), *(s32 *)(entry + 0x28));
                 }
             }
         }
@@ -473,8 +480,8 @@ void func_87E06290(u8 *arg0) {
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern void func_80007328(Gfx **, void *);
-extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
+extern void GfxImage_SetRenderTarget(Gfx **, void *);
+extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 extern void func_87F0BD48(u8 *);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 
@@ -486,9 +493,9 @@ void func_87E0664C(arg0) {
     u8 *var_s0;
     u8 *state;
 
-    func_80007328(&D_800D0510, *(void **)((u8 *)arg0 + 0x5C));
+    GfxImage_SetRenderTarget(&D_800D0510, *(void **)((u8 *)arg0 + 0x5C));
     state = *(u8 **)((u8 *)arg0 + 0x5C);
-    func_80007444(&D_800D0510, 0, 0, *(u16 *)(state + 4), *(u16 *)(state + 6), 0);
+    GfxImage_FillRectangle(&D_800D0510, 0, 0, *(u16 *)(state + 4), *(u16 *)(state + 6), 0);
     func_87F0BD48((u8 *)arg0 + 0x148);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, 0x00504340, 0);
@@ -509,7 +516,7 @@ u32 func_87E067F0(s32 arg0, s32 arg1) {
 
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern void GfxImage_SetRenderTarget(Gfx **, s32);
+extern void GfxImage_SetRenderTarget(Gfx **, void *);
 extern void GfxImage_FillCurrent(Gfx **, u16);
 extern s32 func_8004C990(s32, s32);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
@@ -551,7 +558,7 @@ void func_87E06908(s32 arg0) {
 extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern u8 D_87E19AB0;
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
 extern s32 func_8004C990(s32, s32);
@@ -567,7 +574,7 @@ void func_87E069A4(u8 *arg0) {
 
     state = MainPool_AllocState(main_pool_get_available(), 0);
     sp28 = state;
-    *(s32 *)((u8 *)arg0 + 0x160) = func_80040E80(state, &D_87E19AB0);
+    *(s32 *)((u8 *)arg0 + 0x160) = process_geo_layout(state, &D_87E19AB0);
     MainPool_FinalizeAllocation(sp28);
     *(s32 *)((u8 *)arg0 + 0x58) = func_87F08E7C(0x102, 0x17, 0, 2, 0xF000000);
     func_87F0BD30(arg0 + 0x148, 0x102, 0x17, 0xFFC85AFF);
@@ -620,7 +627,7 @@ void func_87E06B54(s32 arg0) {
 extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern u8 D_87E19AE4;
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
 
@@ -634,7 +641,7 @@ void func_87E06BCC(u8 *arg0) {
     u8 *record;
 
     state = MainPool_AllocState(main_pool_get_available(), 0);
-    *(s32 *)((u8 *)arg0 + 0x164) = func_80040E80(state, &D_87E19AE4);
+    *(s32 *)((u8 *)arg0 + 0x164) = process_geo_layout(state, &D_87E19AE4);
     MainPool_FinalizeAllocation(state);
     *(s32 *)((u8 *)arg0 + 0x150) = main_pool_alloc(0x750, 0);
     unk = func_87F08E7C(0x40, 0x40, 0, 2, 0xF000000);
@@ -859,14 +866,14 @@ void func_87E07330(void *arg0) {
 #ifdef CC_CHECK
     func_87E06EC0(0);
 #else
-    func_87E06EC0();
+    func_87E06EC0(PORT_MISSING_ARG);
 #endif
     (*(s32 *)((u8 *)(arg0) + (4))) = 2;
     func_87E0168C(0, 0x64, -1);
 }
 
 /* mkdraft:func_87E0736C begin */
-s32 func_800279C4();
+s32 Audio_PlayDefaultSound();
 extern void func_87E015F4(s32 arg0, s32 arg1);
 
 s32 func_87E07278(u8 *arg0);
@@ -903,7 +910,7 @@ void func_87E0736C(void *arg0) {
     case 1:
         if (*(u32 *)((u8 *)arg0 + 0x17C) >= 31U) {
             func_87E07330(arg0);
-            func_800279C4(0xCF05);
+            Audio_PlayDefaultSound(0xCF05);
             if (1) { } // karodo: the empty block boundary keeps the tail increment's
                        // temp in v0; without it uopt colors it v1 (diff score 40).
         }
@@ -1005,7 +1012,7 @@ void func_87E076E0(void *arg0) {
         }
     } else {
         if (buttons & 0x8000) {
-            func_800279C4(0xCF05, buttons);
+            Audio_PlayDefaultSound(0xCF05, buttons);
             // FAKE: redundant & 0xFF on a u8 read; deleting it moves the tail's
             // t-registers one slot behind the target starting at this load.
             *(u8 *)((u8 *)arg0 + 0x18C) = (*(u8 *)((u8 *)arg0 + 0x18C) & 0xFF) | 0x80;
@@ -1094,7 +1101,7 @@ void func_87E079FC(s32 arg0) {
 #ifdef CC_CHECK
     func_87E0664C(0);
 #else
-    func_87E0664C();
+    func_87E0664C(PORT_MISSING_ARG);
 #endif
     func_87E06808(arg0);
     BgStage_DrawFrame();

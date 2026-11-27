@@ -17,7 +17,7 @@ s16 D_8220D728[8] = { 0x50, -1, 2, 1, 2, 2, 2, 1 };
 Fragment17AnimKeys D_8220D738 = { 1, 4, D_8220D728 };
 s16 D_8220D740[8] = { 0x78, -1, 1, 1, 1, 2, 1, 1 };
 Fragment17AnimKeys D_8220D750 = { 1, 4, D_8220D740 };
-s32 D_8220D758[4] = { (s32)&D_8220D700, (s32)&D_8220D720, (s32)&D_8220D738, (s32)&D_8220D750 };
+uintptr_t D_8220D758[4] = { (uintptr_t)&D_8220D700, (uintptr_t)&D_8220D720, (uintptr_t)&D_8220D738, (uintptr_t)&D_8220D750 }; // PORT: pointers (s32 in the decomp)
 static s16 D_8220D768 = 0;
 static s16 D_8220D76C = 0;
 
@@ -112,7 +112,6 @@ s32 func_822000F0(s32 arg0, void *arg1) {
 /* mkdraft:func_822000F0 end */
 
 /* mkdraft:func_82200184 begin */
-extern void _bzero(void *, s32);
 extern u8 *func_80047588(s32 flags, s32 side);
 extern s32 func_8004C8C0(u16 arg0);
 extern s32 func_8004D690(s32 value);
@@ -243,7 +242,7 @@ extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern s32 func_8004C09C(s32);
 extern void func_80055948(s32);
 extern void func_80054E48(s32);
@@ -306,7 +305,7 @@ void func_822003EC(u32 arg0, s32 arg1) {
     }
     main_pool_push_state(0x47424348); // "GBCH"
     Gfx_InitDisplayListBuffers(0x20000, 0);
-    configuration = func_800082E0(1, 0, 2, 0, 2, 1);
+    configuration = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     func_8004C09C(263);
     func_80055948(3);
     func_82200184(&D_8220E2D0, arg1);

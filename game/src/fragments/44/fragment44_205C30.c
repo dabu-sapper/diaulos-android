@@ -1,5 +1,10 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s16 func_8AC01354(void*, s32);
+void func_8AF00130(s32);
+
+
 
 #ifdef VERSION_US
 // Not referenced by code or data (debug format strings); they open this file's .rodata.

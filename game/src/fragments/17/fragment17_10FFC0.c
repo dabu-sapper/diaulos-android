@@ -1,5 +1,20 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void Font_DisableTwoCycleTexturing(void);
+u8* MainPool_AllocState(s32, s32);
+void MainPool_FinalizeAllocation(void*);
+void func_800495BC(s32, s32, const char*, ...);
+void func_800495F8(s32, s32, s32, const char*, ...);
+void func_800496A4(s32, s32);
+void func_800497E4(s32, s32, s32, s32);
+void func_8004989C(s32);
+void func_800498C4(void);
+void func_800499EC(void);
+u8 func_80050518(u8);
+s32 main_pool_get_available(void);
+
+
 
 #ifdef VERSION_US
 extern u8 D_8220D79C[];
@@ -130,7 +145,6 @@ void func_82200918(void *arg0, u16 arg1) {
     }
 }
 
-extern void _bzero(void *, s32);
 void func_82200C3C(u8* arg0) {
     _bzero(arg0 + 36, 360);
 }
@@ -1350,7 +1364,6 @@ s32 func_82202FC8(s32 arg0, u8 *arg1) {
 
 extern u8 D_8220EB60[];
 extern char D_8220E0C0[];
-int sprintf(char *, const char *, ...);
 extern void func_8004C54C(s32, void *);
 extern u8 * func_8004C874(s32, s32);
 extern u8 D_8220E310[];

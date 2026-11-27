@@ -1,5 +1,10 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 LabPC_OpenMessageDialog(); // the declaration this file uses below
+s32 main_pool_pop_state(s32);
+
+
 
 #ifdef VERSION_US
 extern void Input_SetRepeatController(void *);
@@ -261,7 +266,7 @@ extern void func_8004D1FC();
 extern void func_8004D27C();
 extern void func_88002EC0(s16, s16, u16, u16, u8);
 extern void func_88000C2C(u16, s16, s16, s16, s16, u16, s16, s16, s16, s16);
-extern void func_80006F70();
+extern void Gfx_SetScissorRect();
 extern void func_880006BC();
 extern void *func_88000510(void *, s8);
 extern void func_880006E0();
@@ -387,7 +392,7 @@ void func_8822497C(void) {
     func_88000C2C((MENU->top == 0 && MENU->scroll == 0) ? 0 : 1, 0x196, 0xAE, 0x1A8, 0xAE,
                   (MENU->top == MENU->count - MENU->visible) ? 0 : 1, 0x1A8, 0x1A4, 0x1BC, 0x1A4);
 
-    func_80006F70(&D_800D0510, 0x15F, 0xBB, 0xA2, 0xE5);
+    Gfx_SetScissorRect(&D_800D0510, 0x15F, 0xBB, 0xA2, 0xE5);
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255);
     func_8004D334(0xEF, 0);
@@ -418,7 +423,7 @@ void func_8822497C(void) {
         }
         func_80048E30(D_8800687C, 0x187, y, func_80062CE0(entry), 1);
     }
-    func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
+    Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
 
     func_800496A4(4, 1);
     gDPPipeSync(D_800D0510++);
@@ -1239,7 +1244,6 @@ extern s8 D_88006868;
 extern void *func_8004C874(s32, void *);
 extern void func_88226378(void);
 extern void func_88226918(s32 arg0);
-extern void _bzero(void *, s32);
 extern s32 func_8003514C(void);
 extern void func_8004C8C0(s32);
 extern s32 func_8004C990(s32, s32);
@@ -1388,7 +1392,7 @@ void func_88227924(void) {
 }
 
 extern void *func_8004C874(s32, void *);
-extern s32 func_88903C50();
+extern s32 LabPC_OpenMessageDialog();
 extern void func_88903B00();
 extern u8 D_88000E4C[];
 extern void * D_88234880;
@@ -1396,7 +1400,7 @@ void func_88227974(void *arg0) {
     void *temp;
 
     temp = func_8004C874(0x1F, arg0);
-    func_88903C50(temp, 0x17C, 0x11F, 4, 0xFF, 0xAA, 0x8C, 2, 1, *(u8 **)D_88234880 + 0x2C, 0, func_88903B00, D_88000E4C);
+    LabPC_OpenMessageDialog(temp, 0x17C, 0x11F, 4, 0xFF, 0xAA, 0x8C, 2, 1, *(u8 **)D_88234880 + 0x2C, 0, func_88903B00, D_88000E4C);
 }
 
 extern void func_800226C0(s32);

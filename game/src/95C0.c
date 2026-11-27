@@ -109,11 +109,10 @@ void TextRenderer_ClearQueuedStrings(void) {
     D_80087314 = NULL;
 }
 
-extern void *memcpy(void *, const void *, s32); void *TextRenderer_FormatCopy(void *dest, const void *src, s32 size) { return (u8 *)memcpy(dest, src, size) + size; }
+void *TextRenderer_FormatCopy(void *dest, const void *src, s32 size) { return (u8 *)memcpy(dest, src, size) + size; }
 
 #include <stdarg.h>
 extern void *Util_Malloc(s32);
-extern s32 _Printf();
 extern void *D_80087310;
 typedef struct {
     s32 next;

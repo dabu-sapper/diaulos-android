@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u32 func_80003240(u32);
+
+
 
 #ifdef VERSION_US
 void func_8004E250(void *arg0, void *arg1) {

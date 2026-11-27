@@ -1,5 +1,29 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u8* Asset_LoadToSegment(s32, u8*, u8*, s32);
+void Gfx_FreeDisplayListBuffers(void);
+void Gfx_InitDisplayListBuffers(s32, s32);
+void func_80006148(void*);
+void func_80006158(void);
+void func_80008514(s32);
+void func_80008574(void);
+void func_80027EE0(u16);
+u8* func_80047588(s32, s32);
+void func_80047610(void);
+s32 func_8004C09C(u16);
+void func_8004C398(void);
+s32 func_80055948(s32);
+s32 func_87E0A620(void*);
+void func_87E11248(u8*);
+void func_87E1144C(s32, s32);
+void func_87E13654(void);
+void func_87F0DBE0(u8*, s32);
+void func_87F0EECC(void);
+void func_87F0EFA0(void*, u8, s32);
+void* StageContext_Allocate(s8, s8, s8, s8, s8, s32);
+
+
 
 #ifdef VERSION_US
 extern u8 *D_87E1BA20;
@@ -128,12 +152,12 @@ void func_87E00360(void) {
 
 extern s32 main_pool_get_available(void);
 extern void *MainPool_AllocState(s32, s32);
-extern s32 func_80040E80(void *, void *);
+extern s32 process_geo_layout(void *, void *);
 extern void MainPool_FinalizeAllocation(void *);
 extern void func_87F0E390(u8 *, s32);
 extern s32 func_8004D690(s32);
 extern void ModelRenderer_InitDisplayRoots(void);
-extern void *func_80037E9C(void *, void *);
+extern void *GeoNode_CreateContainer(void *, void *);
 extern void func_87E107B4(u8 *);
 extern void func_87E13380(u8 *);
 extern u8 D_87E19670[];
@@ -145,7 +169,7 @@ extern u8 D_87E1BA08;
 void func_87E00394(void) {
     void *pool = MainPool_AllocState(main_pool_get_available(), 0);
 
-    *(s32 *)(D_87E1BA20 + 0x20) = func_80040E80(pool, D_87E19670);
+    *(s32 *)(D_87E1BA20 + 0x20) = process_geo_layout(pool, D_87E19670);
     MainPool_FinalizeAllocation(pool);
     *(s32 *)(D_87E1BA20 + 0x3114) = 0;
     func_87F0E390(D_87E1BA20 + 0x3108, *(s32 *)D_87E1BA20);
@@ -157,10 +181,10 @@ void func_87E00394(void) {
     *(s32 *)(D_87E1BA20 + 0x14) = 0;
     *(s32 *)(D_87E1BA20 + 0x18) = 0;
     ModelRenderer_InitDisplayRoots();
-    func_80037E9C(NULL, &D_87E1B9C0);
-    func_80037E9C(NULL, &D_87E1B9D8);
-    func_80037E9C(NULL, &D_87E1B9F0);
-    func_80037E9C(NULL, &D_87E1BA08);
+    GeoNode_CreateContainer(NULL, &D_87E1B9C0);
+    GeoNode_CreateContainer(NULL, &D_87E1B9D8);
+    GeoNode_CreateContainer(NULL, &D_87E1B9F0);
+    GeoNode_CreateContainer(NULL, &D_87E1BA08);
     func_87E107B4(D_87E1BA20 + 0x24C8);
     *(s32 *)(D_87E1BA20 + 0x2E04) = 1;
     func_87E13380(D_87E1BA20 + 0x2E08);
@@ -296,9 +320,9 @@ void func_87E0072C(void) {
     }
 }
 
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern void func_87E0072C(void);
-extern void func_8000766C(Gfx **, s32, s32, s32, s32);
+extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern void func_87E11AB8(void);
 extern void func_87E079FC(u8 *);
 extern void func_87E0276C(u8 *);
@@ -312,9 +336,9 @@ extern void StageLoader_UpdateSegments(void);
 extern void func_80008648(void);
 
 void func_87E00A84(void) {
-    func_800088DC();
+    BgStage_DrawFrame();
     func_87E0072C();
-    func_8000766C(&D_800D0510, 0, 0, 320, 240);
+    GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 320, 240);
     if (*(s32 *)(D_87E1BA20 + 0x2E04) == 0) {
         func_87E11AB8();
     }
@@ -709,7 +733,7 @@ s32 func_87E01424(s32 arg0, s32 arg1) {
         ptr += 40;
     } while (ptr != end);
     Gfx_InitDisplayListBuffers(0x20000, 0);
-    display = func_800082E0(0, 0, 2, 1, 2, 1);
+    display = StageContext_Allocate(0, 0, 2, 1, 2, 1);
     D_87E1BA20 = D_87E1BA28;
     *(s32 *)D_87E1BA20 = arg1;
     func_87F0DBE0(D_87E1BA20 + 0x30F4, display);

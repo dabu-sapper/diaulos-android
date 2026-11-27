@@ -1,4 +1,9 @@
 #include "global.h"
+
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_8004E308(void*, void*, void*);
+void* func_8005049C(void*, s32);
+
 /* Two six-word bounds records used by the event callbacks and renderer. */
 typedef struct F66DimensionPair { s32 width, height; } F66DimensionPair;
 typedef struct F66OutputBounds {
@@ -48,9 +53,9 @@ typedef struct F66Timer {
 } F66Timer;
 
 #ifndef CC_CHECK
-struct F66Record;
-extern struct F66Record D_82E05968[100];
-#define F66_RECS ((F66RecView *)D_82E05968)
+// PORT: D_82E05968 is declared below as F66Record[100]; an array of the incomplete type is an error for clang
+extern u8 D_82E05968_bytes[] __asm__("D_82E05968");
+#define F66_RECS ((F66RecView *)D_82E05968_bytes)
 #else
 #define F66_RECS ((F66RecView *)0)
 #endif
@@ -916,7 +921,7 @@ extern s32 func_80055948(s32);
 extern void func_80055EF0(void *, s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern s32 func_8004C09C(s32);
 extern s32 func_8004C4B0(s32);
 extern u8 *func_80047588(s32, s32);
@@ -942,7 +947,7 @@ s32 func_82E0292C(s32 arg0, s16 *arg1) {
     }
     main_pool_push_state(0x454E4447);
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    configuration = func_800082E0(1, 1, 2, 0, 2, 1);
+    configuration = StageContext_Allocate(1, 1, 2, 0, 2, 1);
     func_8004C09C(0x107);
     func_8004C4B0(0x35);
     D_82E05930 = func_80047588(0x3F, 0);

@@ -1001,7 +1001,6 @@ extern s16 D_82615504[];
 extern s16 D_82615598[];
 extern s16 D_826155A4[];
 extern s32 func_8004C874(s32, s32);
-extern void _bzero(void *, s32);
 extern s32 func_826058CC(s32);
 typedef struct { u8 b[4]; } B4;                        /* 4-byte copy source/destination */
 typedef struct { u8 pad[0x1C]; u8 q[4][0x16]; } QT;    /* state + 0x1C, 4 x 0x16 */
@@ -1415,7 +1414,6 @@ void func_82605FE4(void *arg0, void *arg1)
 }
 /* mkdraft:func_82605FE4 end */
 
-extern void _bzero(void *, s32);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern s32 func_8004C874(s32, s32);
@@ -1508,7 +1506,6 @@ void func_82606548(void *arg0, void *arg1) {
 
 extern s32 func_82604C98(s32, s32, s32, s32);
 
-extern void _bzero(void *, s32);
 extern void func_82604D40(void *, void *);
 extern void func_82605110(void *, void *);
 extern void func_82605218(void *, void *);
@@ -2156,10 +2153,10 @@ void func_82607B74(void *arg0) {
     temp_v0 = (*(s16 *)((u8 *)(arg0) + (6)));
     switch (temp_v0) {                              /* irregular */
     case 1:
-        func_826067D4();
+        func_826067D4(PORT_MISSING_ARG);
         return;
     case 2:
-        func_82607528();
+        func_82607528(PORT_MISSING_ARG);
         return;
     case 3:
         func_82607790(arg0);
@@ -2348,7 +2345,7 @@ extern Gfx *D_800D0510;
 extern u8 D_80094E78[];
 extern s32 func_8004D1FC(u8 *);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern s32 func_8004C990(s32, s32);
 void func_8260899C(u8 *arg0, s32 arg1) {
     u8 *tex;
@@ -2389,7 +2386,7 @@ void func_8260899C(u8 *arg0, s32 arg1) {
 
         bias = (step > 0.0f) ? 0.5f : -0.5f;
 
-        func_80044270((s16)(x + 5), (s16)(y + 5), *(s16 *)(arg0 + 0x24) - 10, *(s16 *)(arg0 + 0x26) - 10, 0, 0, (s32)(bias + step), 0x400, 0);
+        GfxRect_DrawTextured((s16)(x + 5), (s16)(y + 5), *(s16 *)(arg0 + 0x24) - 10, *(s16 *)(arg0 + 0x26) - 10, 0, 0, (s32)(bias + step), 0x400, 0);
     }
 }
 
@@ -2671,7 +2668,7 @@ void func_82609868(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern void func_80046204(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_82609938(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 temp_v0;
@@ -2685,7 +2682,7 @@ void func_82609938(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
             if (temp_v0 < arg5) var_s0 = temp_v0;
             else var_s0 = arg5;
             func_80046204((arg3 * var_s1 * 2) + arg2, 0, 2, arg3, var_s0, 0, 0, arg3, var_s0 - 1, 0, 2, 2, 0, 0, 0, 0);
-            func_80044270((s16)arg0, (s16)(arg1 + var_s1), (s16)arg3, (s16)var_s0, 0, 0, 0x400, 0x400, 0);
+            GfxRect_DrawTextured((s16)arg0, (s16)(arg1 + var_s1), (s16)arg3, (s16)var_s0, 0, 0, 0x400, 0x400, 0);
             var_s1 += arg5;
         } while (var_s1 < arg4);
     }
@@ -3451,7 +3448,7 @@ void func_8260C988(void *arg0, s32 arg1) {
 
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC();
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern s32 func_8004C990(s32, s32);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern u8 D_80094E78[];
@@ -3492,14 +3489,14 @@ void func_8260CC24(u8 *arg0, s32 arg1, s32 arg2) {
         clipped = value >= 0x3E ? 0x3E : value;
         amount = arg1 == 0 ? value - clipped : clipped;
         if (amount > 0) {
-            func_80044270((s16)(x + i * 0x86 + 0xB), (s16)(y + (value - clipped) * arg1 + 9), *(s16 *)tex, (s16)amount, 0, (0x3E - amount) << 5, 0x400, 0x400, 0);
+            GfxRect_DrawTextured((s16)(x + i * 0x86 + 0xB), (s16)(y + (value - clipped) * arg1 + 9), *(s16 *)tex, (s16)amount, 0, (0x3E - amount) << 5, 0x400, 0x400, 0);
         }
     }
 }
 
 extern s16 D_82615710[];
 extern s16 D_82615714[];
-extern void func_80006F70(Gfx **, s16, s16, s16, s32);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s32);
 extern s32 func_80008494(void);
 extern void func_8004D1C4(s32, s32, s32, s32, u8 *, s32, s32);
 
@@ -3597,12 +3594,12 @@ void func_8260CF84(u8 *arg0, s32 arg1)
         {
           flag = 1;
           ypos = (y + yoff) + (ystride * row);
-          func_80006F70(&D_800D0510, xpos, ypos, *((s16 *) tex), *((u16 *) (tex + 2)));
+          Gfx_SetScissorRect(&D_800D0510, xpos, ypos, *((s16 *) tex), *((u16 *) (tex + 2)));
         }
         else
         {
           flag = 0;
-          func_80006F70(&D_800D0510, 0, 0, *((s16 *) (ctx + 0)), *((s16 *) (ctx + 2)));
+          Gfx_SetScissorRect(&D_800D0510, 0, 0, *((s16 *) (ctx + 0)), *((s16 *) (ctx + 2)));
           ypos = (y + yoff) + (ystride * row);
         }
         func_8004D1C4(xpos, ypos - dy, 0xA, 0, tex, 0, 0);
@@ -3613,7 +3610,7 @@ void func_8260CF84(u8 *arg0, s32 arg1)
   }
   if (flag != 0)
   {
-    func_80006F70(&D_800D0510, 0, 0, *((s16 *) (ctx + 0)), *((s16 *) (ctx + 2)));
+    Gfx_SetScissorRect(&D_800D0510, 0, 0, *((s16 *) (ctx + 0)), *((s16 *) (ctx + 2)));
   }
 }
 
@@ -3631,7 +3628,7 @@ s32 func_8260D3F4(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 /* mkdraft:func_8260D440 begin */
-extern void func_80006F70(Gfx **, s16, s16, s16, s32);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s32);
 extern void func_8004D1C4(s32, s32, s32, s32, u8 *, s32, s32);
 extern s32 func_80008494(void);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
@@ -3697,10 +3694,10 @@ void func_8260D440(void *arg0, s32 arg1) {
                 if (*(s16 *)(walker + 0x208) < 0xFF) {
                     flag = 1;
                     ypos = pos.y + yofs + dy * (i / 3);
-                    func_80006F70(&D_800D0510, xpos, ypos, tex[0], *(u16 *)((u8 *)tex + 2));
+                    Gfx_SetScissorRect(&D_800D0510, xpos, ypos, tex[0], *(u16 *)((u8 *)tex + 2));
                 } else {
                     flag = 0;
-                    func_80006F70(&D_800D0510, 0, 0, img[0], img[1]);
+                    Gfx_SetScissorRect(&D_800D0510, 0, 0, img[0], img[1]);
                     ypos = pos.y + yofs + dy * (i / 3);
                 }
                 func_8004D1C4(xpos, ypos - sub, 0xA, 0, (s32)tex, 0, 0);
@@ -3710,7 +3707,7 @@ void func_8260D440(void *arg0, s32 arg1) {
         } while (i < *(s16 *)(base + 6));
     }
     if (flag != 0) {
-        func_80006F70(&D_800D0510, 0, 0, img[0], img[1]);
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, img[0], img[1]);
     }
 }
 /* mkdraft:func_8260D440 end */
@@ -3720,7 +3717,7 @@ extern s32 func_8004C990(s32, s32);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern u8 D_80094E78[];
 extern Gfx *D_800D0510;
-extern void func_80006F70(Gfx **, s16, s16, s16, s32);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern s32 func_80008494(void);
 
@@ -3770,10 +3767,10 @@ void func_8260D820(u8 *arg0, s32 arg1) {
         if (*(s16 *)(base + 0xA + i * 2) > 0) {
             if (*(s16 *)(base + 0xA + i * 2) < 0xFF) {
                 flag = 1;
-                func_80006F70(&D_800D0510, (s16)(x + i * 0x86 + 0xB), (s16)(y + 9), 0x80, 0x80);
+                Gfx_SetScissorRect(&D_800D0510, (s16)(x + i * 0x86 + 0xB), (s16)(y + 9), 0x80, 0x80);
             } else {
                 flag = 0;
-                func_80006F70(&D_800D0510, 0, 0, *(s16 *)screen, *(s16 *)(screen + 2));
+                Gfx_SetScissorRect(&D_800D0510, 0, 0, *(s16 *)screen, *(s16 *)(screen + 2));
             }
             {
                 for (j = 0; j < *(s16 *)(base + 0x1A + i * 2); j++) {
@@ -3785,7 +3782,7 @@ void func_8260D820(u8 *arg0, s32 arg1) {
         }
         i++;
     } while (i < *(s16 *)(base + 4));
-    flag != 0 && (func_80006F70(&D_800D0510, 0, 0, *(s16 *)screen, *(s16 *)(screen + 2)), 1);
+    flag != 0 && (Gfx_SetScissorRect(&D_800D0510, 0, 0, *(s16 *)screen, *(s16 *)(screen + 2)), 1);
 }
 /* mkdraft:func_8260D820 end */
 
@@ -4463,7 +4460,7 @@ void func_8260F4E4(void *arg0) {
 }
 
 extern s32 func_8006456C(s32);
-extern s32 func_80064728(void *);
+extern s32 Pokemon_GetDisplaySpecies(void *);
 extern s32 func_8003F970(s32, u16);
 s32 func_8260F6C8(void *arg0, void **arg1, s32 arg2) {
     struct ResultSlot {
@@ -4482,7 +4479,7 @@ s32 func_8260F6C8(void *arg0, void **arg1, s32 arg2) {
 
     result.value = -1;
     temp_s5 = func_8006456C(*(u16 *)((u8 *)arg0 + 0x16));
-    temp_s6 = func_80064728(arg0);
+    temp_s6 = Pokemon_GetDisplaySpecies(arg0);
     temp_s7 = func_8003F970(*(u8 *)arg0, *(u16 *)((u8 *)arg0 + 0x16));
     i = 0;
     if (arg2 > 0) {
@@ -4490,7 +4487,7 @@ s32 func_8260F6C8(void *arg0, void **arg1, s32 arg2) {
 loop_2:
         entry = *ptr;
         temp_s2 = func_8006456C(*(u16 *)((u8 *)entry + 0x16));
-        temp_s3 = func_80064728(entry);
+        temp_s3 = Pokemon_GetDisplaySpecies(entry);
         temp_v0 = func_8003F970(*(u8 *)entry, *(u16 *)((u8 *)entry + 0x16));
         if ((temp_s6 == temp_s3) && (temp_s5 == temp_s2) && (temp_s7 == temp_v0)) {
             result.value = i;
@@ -5118,7 +5115,6 @@ s32 func_826101B4(s32 arg0) {
     return (*fp & 1) != 0;
 }
 
-extern void _bzero(void *, s32);
 extern s32 D_8261A5A0;
 
 extern s32 func_826101B4(s32);
@@ -5262,7 +5258,7 @@ void func_82610EE8(s16 *arg0) {
     switch (arg0[0]) {
         case 0:
             arg0[3]++;
-            if (func_82610D6C(arg0, frames) && (arg0[3] >= frames)) {
+            if (func_82610D6C(arg0 /* PORT: extra argument dropped: frames */) && (arg0[3] >= frames)) {
                 arg0[1] = 2;
                 arg0[3] = 0;
             }
@@ -6366,7 +6362,7 @@ void func_826131A4(u8 *arg0) {
     }
 }
 
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 void func_826132D8(void *arg0) {
     u8 *first;
     u8 *second;
@@ -6390,7 +6386,7 @@ void func_826132D8(void *arg0) {
                 func_8260675C(second);
                 kind = *(u16 *)(**(u8 ***)((u8 *)arg0 + 0x110) + 8) & 0xFF00;
                 if (kind == 0x300 || kind == 0x600) {
-                    func_800355E4(83);
+                    Audio_RequestIfChanged(83);
                 }
                 break;
             case 2:

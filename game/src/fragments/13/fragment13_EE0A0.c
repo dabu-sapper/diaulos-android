@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_8003F1DC(void*);
+
+
 
 #ifdef VERSION_US
 struct S1_Vec3f {
@@ -14,7 +18,7 @@ struct S1_Vec3s {
 };
 struct S1_MainPoolState;
 struct S1_unk_D_86002F58_004_000;
-extern struct S1_unk_D_86002F58_004_000 *func_80038894(struct S1_MainPoolState *, void *, s16, struct S1_Vec3f *, struct S1_Vec3s *, struct S1_Vec3f *);
+extern struct S1_unk_D_86002F58_004_000 *GeoNode_CreateModelPart(struct S1_MainPoolState *, void *, s16, struct S1_Vec3f *, struct S1_Vec3s *, struct S1_Vec3f *);
 extern struct S1_Vec3f D_82407350;
 extern struct S1_Vec3s D_8240735C;
 extern struct S1_Vec3f D_82407364;
@@ -28,7 +32,7 @@ void func_82400020(u8 *arg0) {
     rotation = D_8240735C;
     scale = D_82407364;
     for (i = 0; i < 8; i++) {
-        func_80038894(NULL, arg0 + i * 0x168, -1, &position, &rotation, &scale);
+        GeoNode_CreateModelPart(NULL, arg0 + i * 0x168, -1, &position, &rotation, &scale);
     }
     *(s32 *)(arg0 + 0xCA8) = 0;
 }

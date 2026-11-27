@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+
+
 
 #ifdef VERSION_US
 typedef struct {
@@ -17,7 +21,7 @@ typedef struct {
     RecordTrailPoint velocity;
     RecordTrailPoint points[256];
 } RecordTrail;
-typedef char RecordTrailSize[sizeof(RecordTrail) == 2068 ? 1 : -1];
+typedef char RecordTrailSize[sizeof(RecordTrail) == 2068 ? 1 : PORT_N64_LAYOUT_CHECK];
 extern void func_82603D70(RecordTrail *, s32, s32);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);

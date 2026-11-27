@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void Gfx_SwapDisplayListBuffer(void);
+
+
 
 #ifdef VERSION_US
 extern s32 D_800D0554;
@@ -105,13 +109,13 @@ void Gfx_SetDefaultGeometryState(void) {
 extern void GfxImage_ResetCurrent(void);
 extern s32 func_8000339C(void);
 extern void Memmap_SetSegmentMap(s32, s32, s32);
-extern void func_80002178(void *);
+extern void Memmap_SetSegments(void *);
 extern void Gfx_SetDefaultRenderState(void);
 extern void Gfx_SetDefaultGeometryState(void);
 void func_80007E18(void) {
     GfxImage_ResetCurrent();
     Memmap_SetSegmentMap(0, 0x80000000, func_8000339C());
-    func_80002178(&D_800D0510);
+    Memmap_SetSegments(&D_800D0510);
     Gfx_SetDefaultRenderState();
     Gfx_SetDefaultGeometryState();
 }
@@ -316,7 +320,7 @@ void StageLoader_WaitForRetrace(void) {
     }
 }
 
-extern Gfx *D_800D0510; void func_80008624(void) { func_80002178(&D_800D0510); }
+extern Gfx *D_800D0510; void func_80008624(void) { Memmap_SetSegments(&D_800D0510); }
 
 s32 func_80008648(void) {
     StageLoader_BeginFrame();

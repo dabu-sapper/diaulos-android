@@ -37,12 +37,12 @@ extern Rec28_82912DB8 D_82912DB8[];
 
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 extern void func_82902FE0(f32 *, f32 *, s16);
-extern void func_800371B4(void *, void *, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s32);
 
 // Publish the camera/floor state of the current stage into D_82919C38: the four
 // scale/offset floats from D_82919CE0, the position from func_82902FE0 offset by
 // the actor's 0x28/0x30 fields, then the per-slot record (D_82912DB8) height,
-// rotation and scale, and finally hand the result to func_800371B4.
+// rotation and scale, and finally hand the result to Camera_ComputeEyeFromAngles.
 
 
 void func_82903058(u8 *arg0, s32 arg1) {
@@ -70,7 +70,7 @@ void func_82903058(u8 *arg0, s32 arg1) {
     recordScale = *(f32 *)((u8 *)&D_82912DB8[arg0[0x1070]] + 0x10);
     *(f32 *)((u8 *)*(void **)((u8 *)&D_82919C38) + 0x2C) = recordScale;
     *(f32 *)((u8 *)&D_82919C38 + 0x88) = recordScale;
-    func_800371B4((u8 *)*(void **)((u8 *)&D_82919C38) + 0xB4, (u8 *)*(void **)((u8 *)&D_82919C38) + 0xA8, *(f32 *)((u8 *)&D_82919C38 + 0x74), *(s16 *)((u8 *)&D_82919C38 + 0x90), *(s16 *)((u8 *)&D_82919C38 + 0x92));
+    Camera_ComputeEyeFromAngles((u8 *)*(void **)((u8 *)&D_82919C38) + 0xB4, (u8 *)*(void **)((u8 *)&D_82919C38) + 0xA8, *(f32 *)((u8 *)&D_82919C38 + 0x74), *(s16 *)((u8 *)&D_82919C38 + 0x90), *(s16 *)((u8 *)&D_82919C38 + 0x92));
 }
 #endif
 
@@ -115,8 +115,8 @@ extern void func_8003F1DC(void *);
 extern s32 func_8006456C(u16);
 extern void func_800428F8(s32);
 extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F9AC(void *, s16, u16);
-extern void func_8003F2C4(s32, void *, s32);
+extern void SceneObject_SetModelVariant(void *, s16, u16);
+extern void ModelAnim_SetResourceAnimation(s32, void *, s32);
 extern void Vec3s_SetComponents(void *, s16, s16, s16);
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 // Four-byte color adjustment word func_8003F5AC writes through its first argument and
@@ -149,8 +149,8 @@ void func_82903298(void *arg0) {
     func_800428F8(*(s32 *)((u8 *)arg0 + 0));
     func_8003F114(model, 0, *(s16 *)((u8 *)arg0 + 0x106C),
                   **(s32 **)(*(u8 **)((u8 *)*(s32 *)((u8 *)arg0 + 0) + 0x38) + 8));
-    func_8003F9AC(model, *(s16 *)((u8 *)arg0 + 0x106C), *(u16 *)(D_82919C18 + 0x16));
-    func_8003F2C4(*(s32 *)((u8 *)arg0 + 0), model, 0);
+    SceneObject_SetModelVariant(model, *(s16 *)((u8 *)arg0 + 0x106C), *(u16 *)(D_82919C18 + 0x16));
+    ModelAnim_SetResourceAnimation(*(s32 *)((u8 *)arg0 + 0), model, 0);
     Vec3s_SetComponents((u8 *)arg0 + 0x22, 0, -0x4000, 0);
     Vec3f_SetComponentsDuplicate((u8 *)arg0 + 0x28, 0.0f, 0.0f, 0.0f);
     func_829031F4(arg0);
@@ -225,14 +225,14 @@ extern s16 D_82919D2E;
 extern s16 D_82919D30;
 extern f32 D_82919D34;
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
-extern void func_800371B4(void *, void *, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s32);
 void func_8290351C(void) {
     Vec3f_SetComponentsDuplicate((u8 *)D_82919C38 + 0xB4, D_82912098, D_8291209C, D_829120A0);
     *(f32 *)((u8 *)D_82919C38 + 0x2C) = 30.0f;
     D_82919D34 = 800.0f;
     D_82919D2E = 0;
     D_82919D30 = -0x4000;
-    func_800371B4((u8 *)D_82919C38 + 0xB4, (u8 *)D_82919C38 + 0xA8, D_82919D34, D_82919D2E, D_82919D30);
+    Camera_ComputeEyeFromAngles((u8 *)D_82919C38 + 0xB4, (u8 *)D_82919C38 + 0xA8, D_82919D34, D_82919D2E, D_82919D30);
 }
 #endif
 
@@ -646,7 +646,7 @@ extern f32 Math_StepToF(f32, f32, f32, f32);
 // speed[0], writes Math_StepToF(0x44, 0x4C, 0x48, 0x48) back to 0x44, fills `eye`
 // from the 0x3C/0x3E rotation, copies the pointee's 0xA8 vector into `position`,
 // calls func_80037120 to obtain the distance/rotation pair for eye vs position,
-// then calls func_800371B4 again with &position, pointee+0xA8 and the scale
+// then calls Camera_ComputeEyeFromAngles again with &position, pointee+0xA8 and the scale
 // distance * 0x44 * 0.7f. The trailing blocks decay 0xAC 0.85 of the way back to
 // 6.0 from the captured speed[0], the second one only while 6.0 < 0xAC <= 7.0.
 
@@ -671,12 +671,12 @@ void func_829043B4(u8 *arg0) {
     *(f32 *)((u8 *)&D_82919C38 + 0x44) =
         Math_StepToF(*(f32 *)((u8 *)&D_82919C38 + 0x44), *(f32 *)((u8 *)&D_82919C38 + 0x4C),
                      *(f32 *)((u8 *)&D_82919C38 + 0x48), *(f32 *)((u8 *)&D_82919C38 + 0x48));
-    func_800371B4(D_82919C88, &eye, *(f32 *)((u8 *)&D_82919C38 + 0x40),
+    Camera_ComputeEyeFromAngles(D_82919C88, &eye, *(f32 *)((u8 *)&D_82919C38 + 0x40),
                   *(s16 *)((u8 *)&D_82919C38 + 0x3C), *(s16 *)((u8 *)&D_82919C38 + 0x3E));
     Vec3f_SetComponentsDuplicate(&position, *(f32 *)((u8 *)D_82919C38 + 0xA8),
                                  *(f32 *)((u8 *)D_82919C38 + 0xAC), *(f32 *)((u8 *)D_82919C38 + 0xB0));
     func_80037120(&position, &eye, distance, &rotation[0], &rotation[1]);
-    func_800371B4(&position, (u8 *)D_82919C38 + 0xA8,
+    Camera_ComputeEyeFromAngles(&position, (u8 *)D_82919C38 + 0xA8,
                   *(f32 *)((u8 *)&D_82919C38 + 0x44) * distance[0] * 0.7f, rotation[0], rotation[1]);
     if (*(f32 *)((u8 *)D_82919C38 + 0xAC) <= 6.0f) {
         *(f32 *)((u8 *)D_82919C38 + 0xAC) = (speed[0] - 6.0f) * 0.85f + 6.0f;

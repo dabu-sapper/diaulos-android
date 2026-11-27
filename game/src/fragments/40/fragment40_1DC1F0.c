@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 func_88B046F0(void);
+
+
 extern u32 Credits_RandomRange(u32);
 
 
@@ -267,7 +271,7 @@ extern s32 D_88B05F70;
 extern s8 D_8800EF40;
 extern s8 D_8800EF41;
 extern s32 func_88B04950(void);
-extern s32 func_8005A228(s8);
+extern s32 GbTower_PollPortState(s8);
 extern s32 func_88B04420(void);
 
 extern u8 func_8005E03C(s32);
@@ -328,7 +332,7 @@ void func_88B007A0(void) {
     if (ST(u8, 0x46C) != 0) {
         if (ST(u8, 0x46C) == 2) {
             if (ST(s8, 0x46D) == 1) {
-                r = func_8005A228(D_88006868);
+                r = GbTower_PollPortState(D_88006868);
                 switch (r) {
                 case 1:
                     ST(s8, 0x46F) = 1;
@@ -370,7 +374,7 @@ void func_88B007A0(void) {
                     ST(s8, 0x46D) = 1;
                     func_800226C0(5);
                     ST(s8, 0x46F) = 2;
-                    r = func_8005A228(D_88006868);
+                    r = GbTower_PollPortState(D_88006868);
                     switch (r) {
                     case 1:
                         ST(s8, 0x46F) = 1;
@@ -773,7 +777,7 @@ extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
 extern s32 func_80001FF0(void);
 extern void func_88B003B0(s32);
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern void func_88B010A0(f32, s32);
 extern void func_8004B35C(s32, s32, s32, s32, u8 *);
 extern void func_88B01824(s32, s32, s32, s32);
@@ -914,7 +918,7 @@ void func_88B01FE0(s32 arg0) {
     }
 after_timers:
     func_88B003B0(arg0);
-    func_800088DC();
+    BgStage_DrawFrame();
 
     if (clock[3] == 17 && clock[4] == 59 && clock[5] == 59) {
         func_88B01C54(*(u8 **)(R2_S + 0x240), *(u8 **)(R2_S + 0x244), 0, 0, 640, 480);
@@ -1112,7 +1116,7 @@ extern void func_80055948(s32);
 extern s32 func_8005DA1C(s32);
 extern s32 func_8005D92C(s32);
 extern void func_8005DC48(s32, u8 *);
-extern s32 func_8005F37C(u8, void *, void *, void *, void *);
+extern s32 GbSave_ReadRtcTimeWithSavedOffset(u8, void *, void *, void *, void *);
 extern void func_8004C4B0(s32);
 extern void func_8004C8C0(s32);
 extern s32 func_8004C990(s32, s32);
@@ -1169,7 +1173,7 @@ void func_88B03B78(s32 arg0)
   *((s32 *) (((u8 *) D_88B05F60) + 0x240)) = func_8004D690(0x18);
   *((s32 *) (((u8 *) D_88B05F60) + 0x244)) = func_8004D690(0x2D);
   temp_s0 = ((u8 *) D_88B05F60) + 0x1C;
-  if (func_8005F37C(*((u8 *) (&D_88006868)), temp_s0, temp_s0 + 3, temp_s0 + 4, temp_s0 + 5) != 0)
+  if (GbSave_ReadRtcTimeWithSavedOffset(*((u8 *) (&D_88006868)), temp_s0, temp_s0 + 3, temp_s0 + 4, temp_s0 + 5) != 0)
   {
     *((s16 *) temp_s0) = 1;
     *((u8 *) (temp_s0 + 3)) = 1;
@@ -1298,7 +1302,6 @@ s32 fragment40_main(s32 arg0, s32 arg1) {
     return 0;
 }
 
-extern s32 strlen();
 void func_88B04170(void *arg0, s8 *arg1, s32 arg2) {
     *(s32 *)((u8 *)arg0 + 0) = (s32)arg1;
     *(u8 *)((u8 *)arg0 + 4) = 0;

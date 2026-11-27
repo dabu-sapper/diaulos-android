@@ -21,12 +21,11 @@ extern void *func_8AC06D8C(void *, u32, ...);
 const char D_8AB11A00[] = "\n";
 
 extern s32 func_8004C8C0(s32);
-extern void _bzero(void *, s32);
 extern s32 func_8004DC6C(s32);
 extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
 extern void *func_8004EB58(s32, s32);
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern void MainPool_FinalizeAllocation(s32);
 extern void func_8AC06E98(void *);
 extern void func_8AB01378(void *, u16 *, s16);
@@ -114,7 +113,7 @@ void *func_8AB080A0(void) {
     i = main_pool_get_available();
     pool = MainPool_AllocState(i, 0);
     D_8AB16A40 = func_8004EB58(pool, handle);
-    D_8AB16CC4 = func_80040E80(pool, D_8AB11284);
+    D_8AB16CC4 = process_geo_layout(pool, D_8AB11284);
     MainPool_FinalizeAllocation(pool);
     func_8AC06E98(D_8AB16A40);
     *(u16 *)((u8 *)D_8AB16A40 + 2) |= 1;
@@ -238,7 +237,7 @@ s32 func_8AB0896C(s32 arg0) {
     extern s32 func_8AB0A8D4(s32);
     extern s32 func_8AB0148C(s16);
     extern void *D_80087200;
-    extern s32 func_800279C4(s32);
+    extern s32 Audio_PlayDefaultSound(s32);
 
     s32 i;
 
@@ -266,7 +265,7 @@ s32 func_8AB0896C(s32 arg0) {
     case 25:
     case 26:
         if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x1000) != 0) {
-            func_800279C4(0xCF07);
+            Audio_PlayDefaultSound(0xCF07);
             arg0 = func_8AB0A2D8(0);
         }
         break;
@@ -412,7 +411,7 @@ s32 func_8AB08D3C(s32 arg0) {
 }
 
 extern void *D_80087200;
-extern s32 func_800279C4(s32);
+extern s32 Audio_PlayDefaultSound(s32);
 extern s32 func_8AB00548(void);
 extern void func_8AB00B78(s32);
 extern s32 func_8AB08F58(s32);
@@ -459,7 +458,7 @@ s32 func_8AB08DBC(s32 arg0) {
         if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
             *(u16 *)((u8 *)D_8AB16B9C + 2) = (u16)(*(u16 *)((u8 *)D_8AB16B9C + 2) & 0xFFFE);
             *(u16 *)((u8 *)D_8AB12688 + 2) = (u16)(*(u16 *)((u8 *)D_8AB12688 + 2) & 0xFFFE);
-            func_800279C4(0xCF0B);
+            Audio_PlayDefaultSound(0xCF0B);
             result = func_8AB08F58(0);
         } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
             result = func_8AB08D3C(0);
@@ -797,12 +796,11 @@ s32 func_8AB099BC(s32 arg0) {
 
 /* mkdraft:func_8AB09A28 begin */
 extern void func_8AB03394(void);
-extern void func_8AB02438(void);
-extern void func_8AB04BD4(void);
+extern void TextChoice_ShuffleAndRefresh(void);
+extern void TextPanels_UpdateVisibility(void);
 extern s32 func_8AB092F4(void);
 extern void func_8AB09428(void);
 extern s32 func_8AB00548(void);
-extern void _bzero(void *, s32);
 extern void func_8004C594(s32, s32);
 extern s32 func_8AB09BD8(s32);
 extern s32 func_8AB09E28(s32);
@@ -828,14 +826,14 @@ s32 func_8AB09A28(s32 arg0) {
     switch (arg0) {
         case 0:
             func_8AB03394();
-            func_8AB02438();
+            TextChoice_ShuffleAndRefresh();
             new_var = 1;
             D_8AB16CCC = new_var;
             D_8AB16CCE = 0;
             _bzero(&D_8AB16A60, 0x100);
             *(u16 *)((u8 *)D_8AB16A58 + 2) = (u16)(*(u16 *)((u8 *)D_8AB16A58 + 2) | 1);
             *(u16 *)((u8 *)D_8AB11D00 + 2) &= 0xFFFE;
-            func_8AB04BD4();
+            TextPanels_UpdateVisibility();
             // &D_8AB12668[4] is D_8AB12678 spelled through a different symbol: uopt CSE-merges
             // two D_8AB12678 address loads into one shared register here, which the retail
             // code does not do. The linked address is identical either way.
@@ -1009,7 +1007,7 @@ extern s16 D_8AB16CDA;
 extern s16 D_8AB12698;
 extern s32 D_8AB16CBC;
 extern void func_8AB01FBC(void);
-extern void func_8AB03ED4(void);
+extern void TextHighlight_AnimateScales(void);
 extern void func_8AB012A4(void);
 extern s32 func_8AB090B8(s32);
 s32 func_8AB09FC4(s32 arg0)
@@ -1026,7 +1024,7 @@ s32 func_8AB09FC4(s32 arg0)
             break;
         case 1:
             D_8AB16CDA += new_var;
-            func_8AB03ED4();
+            TextHighlight_AnimateScales();
             if (D_8AB16CDA >= 0xB) {
                 func_8AB012A4();
                 if (D_8AB12698 > 0) {
@@ -1040,7 +1038,7 @@ s32 func_8AB09FC4(s32 arg0)
 }
 
 extern s16 D_8AB16CDC;
-extern void Audio_PlayDefaultSound(u16);
+extern s32 Audio_PlayDefaultSound(s32);
 extern s32 func_8AB0A720(s32);
 s32 func_8AB0A074(s32 arg0) {
     s16 *counter = &D_8AB16CDC;
@@ -1204,17 +1202,17 @@ s32 func_8AB0A2D8(s32 arg0) {
             if (D_8AB16CDE < 0) {
                 D_8AB16CDE = 2;
             }
-            func_800279C4(0xCF01);
+            Audio_PlayDefaultSound(0xCF01);
         } else if (temp_v0 & 0x400) {
             D_8AB16CDE += 1;
             if (D_8AB16CDE >= 3) {
                 D_8AB16CDE = 0;
             }
-            func_800279C4(0xCF01);
+            Audio_PlayDefaultSound(0xCF01);
         } else if (M2C_FIELD(D_80087200, u16 *, 8) & 0x8000) {
             switch (D_8AB16CDE) {                   /* switch 2; irregular */
             case 0:                                 /* switch 2 */
-                func_800279C4(0xCF02);
+                Audio_PlayDefaultSound(0xCF02);
                 M2C_FIELD(D_8AB16B8C, u16 *, 2) = (u16) (M2C_FIELD(D_8AB16B8C, u16 *, 2) & 0xFFFD);
                 M2C_FIELD(D_8AB16B90, u16 *, 2) = (u16) (M2C_FIELD(D_8AB16B90, u16 *, 2) & 0xFFFD);
                 M2C_FIELD(D_8AB16B94, u16 *, 2) = (u16) (M2C_FIELD(D_8AB16B94, u16 *, 2) & 0xFFFD);
@@ -1250,7 +1248,7 @@ s32 func_8AB0A2D8(s32 arg0) {
                 var_sp18 = func_8AB08DBC(0);
                 break;
             case 1:                                 /* switch 2 */
-                func_800279C4(0xCF02);
+                Audio_PlayDefaultSound(0xCF02);
                 M2C_FIELD(D_8AB11D0C, s32 *, 0x10) = 1;
                 var_sp18 = func_8AB08D3C(0);
                 break;

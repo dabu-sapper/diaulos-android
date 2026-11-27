@@ -1,5 +1,11 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 func_80001FF0(void);
+s32 func_8004C990(s32, s32);
+s32 func_8004D19C(s32, s32, s32, s32, s32);
+
+
 
 #ifdef VERSION_US
 extern u8 *D_87F15B90;

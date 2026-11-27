@@ -332,14 +332,14 @@ void func_80027774(u16 arg0, u8 arg1) {
 }
 
 void func_800277C4(u16 resource_id, u8 mode) {
-    func_8002781C(resource_id, mode);
+    func_8002781C(resource_id, mode, PORT_MISSING_ARG); // PORT: the N64 passed the caller's stale a2
 }
 
 void func_800277F0(u16 resource_id, void *context) {
     func_8002781C(resource_id, 0, context);
 }
 
-extern void func_80027BD4(u16, u8, ResourceContext_80027774 *); /* linker alias of Audio_BuildAndDispatchSoundEvent; u8 2nd param = in-place narrowing */
+// extern void Audio_BuildAndDispatchSoundEvent(u16, u8, ResourceContext_80027774 *); /* PORT: conflicts with 229E0.h; linker alias of Audio_BuildAndDispatchSoundEvent; u8 2nd param = in-place narrowing */
 extern void func_80027E30(void);
 extern void func_80027F4C(void);
 
@@ -373,7 +373,7 @@ void func_8002781C(u16 arg0, u8 arg1, void *arg2) {
         default:
             event.kind = 0;
             if (arg1 >= 4) arg1 = 3;
-            func_80027BD4(arg0, arg1, &event);
+            Audio_BuildAndDispatchSoundEvent(arg0, arg1, &event);
             return;
     }
 }
@@ -399,7 +399,7 @@ void func_800278C0(u16 channel, u8 type, void *resource, f32 pitch) {
     if (type >= 4) {
         type = 3;
     }
-    func_80027BD4(channel, type, &context);
+    Audio_BuildAndDispatchSoundEvent(channel, type, &context);
 }
 
 void Audio_PlayDefaultSound(u16 id) {
@@ -446,7 +446,7 @@ void func_80027A28(u16 arg0, u8 arg1) {
  } break;
  default: break;
  }
- func_80027BD4(arg0, arg1, &context);
+ Audio_BuildAndDispatchSoundEvent(arg0, arg1, &context);
 }
 void Audio_BuildAndDispatchSoundEvent(u16 encoded, s32 offset, ResourceContext_80027774 *event) {
     u8 i;

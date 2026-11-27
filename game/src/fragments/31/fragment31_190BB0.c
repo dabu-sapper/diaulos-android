@@ -1,12 +1,22 @@
 #include "global.h"
 #include "controller.h"
+
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void Util_Free(s32);
+void* Util_Malloc(s32);
+void func_80047634(u16);
+void func_80047650(u16);
+s32 func_8004C594(s32, s32);
+void* func_8820137C(void*);
+s32 func_88A0083C(u8*);
+
 extern s32 func_8004D1FC(u8 *);
 extern s32 func_8004D27C(u8 *,s32,s32);
 extern void func_80049064(s32,s32,s32,const char *);
 extern void func_880006BC(void *);
 extern void func_880006E0(void *);
 extern void func_88002BA0(u8,u8,u8);
-extern void func_80006F70(Gfx **,s16,s16,s16,s16);
+extern void Gfx_SetScissorRect(Gfx **,s16,s16,s16,s16);
 extern void *Color_SetRGB(void *,u8,u8,u8);
 extern void *func_88A00938(void *);
 extern s32 func_80048E30(u8 *,s32,s32,const char *,s32);
@@ -422,9 +432,9 @@ void func_8821E5F8(void) {
     }
 }
 
-extern void func_889033FC(void *arg0, void *arg1);
+extern void LabPC_DrawSelectableTextList(void *arg0, void *arg1);
 void func_8821E710(void) {
-    func_889033FC((*(void **)((u8 *)(D_882347F0) + (0x14))), D_882347F0 + 0x18);
+    LabPC_DrawSelectableTextList((*(void **)((u8 *)(D_882347F0) + (0x14))), D_882347F0 + 0x18);
 }
 
 /* mkdraft:func_8821E73C begin */
@@ -540,9 +550,9 @@ void func_8821E964(void) {
 
 
 
-extern void func_889035FC(s32);
+extern void LabPC_DrawMoveDetails(s32);
 void func_8821EAD8(void) {
-    func_889035FC((D_882347F0 + 88));
+    LabPC_DrawMoveDetails((D_882347F0 + 88));
 }
 
 extern u32 D_882347F0;
@@ -855,7 +865,7 @@ void func_8821F01C(void) {
         title=func_8004C8A0(buffer,256,35,35);
         func_80048E30(D_8800687C,x,y,title,1);break;
     }
-    func_80006F70(&D_800D0510,left,top,303,height);
+    Gfx_SetScissorRect(&D_800D0510,left,top,303,height);
     switch(((unk_func_8821EE00_state *)D_882347F0)->unk_00) {
     case 0:case 1:case 2:case 3:
         entry=(*(s16 *)(((u8 *)((unk_func_8821EE00_state *)D_882347F0)->unk_10) + 10))+(*(u8 ***)((u8 *)((unk_func_8821EE00_state *)D_882347F0)->unk_0C));
@@ -893,7 +903,7 @@ void func_8821F01C(void) {
             text=(void *)func_800635E0((*entry)[9]);func_80048E30(D_8800687C,((unk_func_8821EE00_state *)D_882347F0)->text_x3,y,text,1);
         }break;
     }
-    func_80006F70(&D_800D0510,0,0,640,480);
+    Gfx_SetScissorRect(&D_800D0510,0,0,640,480);
     func_800499EC();
     func_880009A8(*(s32 *)(((u8 *)((unk_func_8821EE00_state *)D_882347F0)->unk_08)+44),left,(*(s16 *)(((u8 *)((unk_func_8821EE00_state *)D_882347F0)->unk_10) + 16)),303,((unk_func_8821EE00_state *)D_882347F0)->row_height,3,3);
     if(((unk_func_8821EE00_state *)D_882347F0)->delay!=0) {
@@ -1101,7 +1111,6 @@ void func_88220400(s32 mode, u8 *list) {
 
 extern void func_88220050(s32, u8 *);
 extern s32 func_88202FD4(void *, void *);
-extern void _bzero(void *, s32);
 extern s32 func_80063754(s32);
 extern s32 func_88220248(u8 *arg0);
 extern s32 func_882202E8(u8 species, u8 item);

@@ -7,10 +7,10 @@ void func_83200020(void) {
 
 #ifdef VERSION_US
 extern void func_81600F0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void func_818057D0(void *arg0, void *arg1, void *arg2);
+extern void WidgetResources_DrawRecords(void *arg0, void *arg1, void *arg2);
 void func_83200028(void *arg0, void *arg1, void *arg2) {
     func_81600F0C(*(void **)((u8 *)arg1 + 0x38), 0, 0, 0x280, 0x1E0);
-    func_818057D0(arg0, arg1, arg2);
+    WidgetResources_DrawRecords(arg0, arg1, arg2);
 }
 #endif
 
@@ -77,7 +77,7 @@ void func_83200078(void *arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4) {
 
 #ifdef VERSION_US
 /* mkdraft:func_83200484 begin */
-extern void WidgetResources_DrawRecords(s32 arg0, s32 arg1, s32 arg2);
+extern void WidgetResources_DrawRecords(void *arg0, void *arg1, void *arg2);
 extern u8 *WidgetTexture_GetDescriptor(void *arg0);
 extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
 extern void func_800496A4(s32 a0, s32 a1);
@@ -126,9 +126,8 @@ void func_83200484(void *arg0, u8 *arg1, void *arg2) {
 #endif
 
 #ifdef VERSION_US
-extern void _bzero(void *ptr, s32 size);
 extern u8 D_83200D38[];
-extern void func_81804954(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4);
+extern void WidgetState_Initialize(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4);
 extern void WidgetTree_OpenMessagePanel_fragment4(void *arg0);
 extern void *func_8004D690(s32 arg0);
 typedef struct {
@@ -144,7 +143,7 @@ typedef struct {
 } Frag5Resource;
 void func_83200744(Frag5Resource *arg0, s32 arg1) {
     _bzero(arg0, 0x48);
-    func_81804954(arg0, 0, 2, D_83200D38, arg1);
+    WidgetState_Initialize(arg0, 0, 2, D_83200D38, arg1);
     WidgetTree_OpenMessagePanel_fragment4(arg0);
     arg0->active = 1;
     arg0->resource0 = func_8004D690(0x18);
@@ -160,7 +159,7 @@ void func_83200744(Frag5Resource *arg0, s32 arg1) {
 extern void func_80064D28(void);
 extern void StageFade_StartFromOpaque(s32);
 extern s32 StageContext_GetFadeMode();
-extern void func_81804FD0(u8 *);
+extern void WidgetState_Update(u8 *);
 extern s32 func_81804A20(u8 *);
 extern void func_800225C4(s32);
 extern void StageFade_StartFromTransparent(s32);
@@ -177,7 +176,7 @@ s32 func_832007D4(s32 arg0) {
         }
         break;
     case 2:
-        func_81804FD0(D_83200DB0);
+        WidgetState_Update(D_83200DB0);
         if (((func_81804A20(D_83200DB0) != 0) &&
              ((D_80087200->buttonsPressed & 0x1000) != 0)) ||
             ((D_83200DB0[0x1D] == 0) &&
@@ -204,12 +203,12 @@ s32 func_832007D4(s32 arg0) {
 extern u8 D_83200DB0[];
 extern void BgStage_DrawFrame(void);
 extern void func_818017A8(void);
-extern void func_81805308(void *);
+extern void WidgetDefinitions_Draw(void *);
 extern void func_80008648(void);
 void func_832008F0(s32 arg0) {
     BgStage_DrawFrame();
     func_818017A8();
-    func_81805308(D_83200DB0);
+    WidgetDefinitions_Draw(D_83200DB0);
     func_80008648();
 }
 #endif

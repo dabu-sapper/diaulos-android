@@ -93,7 +93,7 @@ void func_87E01868(void) {
 /* mkdraft:func_87E01A5C begin */
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 typedef struct { u8 pad_60[0x60]; u8 red; u8 green; u8 blue; } Func87E0375CColor;
 
 void func_87E01A5C(s32 arg0, s32 arg1) {
@@ -111,7 +111,7 @@ void func_87E01A5C(s32 arg0, s32 arg1) {
         gSPSegment(D_800D0510++, 0xF,
                    *(void **)((u8 *)(*(void **)((u8 *)temp_a1 + 0xC)) + 8));
         gSPDisplayList(D_800D0510++, *(void **)((u8 *)temp_a1 + 8));
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }}
 /* mkdraft:func_87E01A5C end */
 
@@ -314,7 +314,7 @@ void func_87E02150(s32 *arg0) {
 
 /* mkdraft:func_87E021CC begin */
 extern void func_800226C0(s32);
-extern s32 func_800279C4(s32);
+extern s32 Audio_PlayDefaultSound(s32);
 extern u8 *func_87E016C8(void);
 extern void func_87E0168C(s32, s32, s32);
 extern s32 func_87E01F0C(u32);
@@ -363,14 +363,14 @@ s32 func_87E021CC(u32 arg0) {
             }
             *(s32 *)((u8 *)arg0 + 4) = (s32) ((*(s8 *)((u8 *)arg0 + 0x285) * 2) + *(s8 *)((u8 *)arg0 + 0x284));
             if (temp_a1 & 0xF00) {
-                func_800279C4(0xCF01);
+                Audio_PlayDefaultSound(0xCF01);
             }
         }
         if (temp_a1 & 0x8000) {
             func_87E01F44(arg0);
             *(s32 *)((u8 *)arg0 + 0) = 2;
             func_87E134E8();
-            func_800279C4(0xCF02);
+            Audio_PlayDefaultSound(0xCF02);
             func_87E0168C(3, 0x8C, 0xE);
         }
         if ((temp_a1 & 0x4000) && (func_87E13688() != 0)) {
@@ -420,7 +420,7 @@ void func_87E02438(void) {
 extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern u8 D_87E197CC;
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
 extern s32 func_800071A4(s32, s32, s32, s32, s32);
@@ -433,7 +433,7 @@ void func_87E02470(u8 *arg0) {
     u8 *record;
 
     state = MainPool_AllocState(main_pool_get_available(), 0);
-    *(s32 *)((u8 *)arg0 + 0x27C) = func_80040E80(state, &D_87E197CC);
+    *(s32 *)((u8 *)arg0 + 0x27C) = process_geo_layout(state, &D_87E197CC);
     MainPool_FinalizeAllocation(state);
     unk = func_87F08E7C(124, 51, 0, 2, 0xF000000);
     record = (u8 *)arg0 + 0x1C;

@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u8 func_8005431C(void);
+
+
 
 #ifdef VERSION_US
 void *func_8004C874(s32, s32);
@@ -81,7 +85,6 @@ s32 *func_8AF199D8(s16 arg0) {
     return var_v1;
 }
 
-extern void _bzero(void *, s32);
 extern s16 *D_8AF2BA90[];
 extern u8 D_8AF36F30[];
 s16 func_8AF19A1C(s16 arg0) {
@@ -175,7 +178,6 @@ extern s8 D_8AF29C40;
 extern s32 D_8AF357D0;
 extern s16 *D_8AF2BA90[];
 extern s16 *D_8AF2BAA8;
-extern void _bzero(void *, s32);
 extern void *func_8004C874(s32, s32);
 extern s32 func_8AF19BDC(u8);
 extern s32 func_8AF19AC4(u8);
@@ -362,7 +364,6 @@ extern s32 D_8AF2BAAC;
 extern s16 D_8AF35050;
 extern s8 D_8AF354A8;
 extern s32 D_8AF357D0;
-extern void _bzero(void *, s32);
 extern void *func_8004C874(s32, s32);
 void func_8AF1A0DC(s16 arg0) {
     s16 *p = &arg0;
@@ -437,7 +438,6 @@ extern u8 func_80062DD4(u8 arg0);
 extern u8 func_80062E10(u8 arg0);
 extern s32 func_8AF00020(void);
 extern s16 func_8AF01530(s16 arg0);
-extern int sprintf(char *, const char *, ...);
 extern s8 D_8AF29DC4;
 extern s8 D_8AF29DC8;
 extern s8 D_8AF29DCC;
@@ -580,7 +580,6 @@ void func_8AF1A2B8(void *arg0)
   }
 }
 
-extern void _bzero(void *, s32);
 extern s16 D_8AF357AC;
 extern s16 D_8AF357AE;
 extern u8 D_8AF357C0;

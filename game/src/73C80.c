@@ -42,8 +42,8 @@ typedef struct {
     u8 unk_888[12];
     u16 side_fields[2];
 } WholeCopySource2200;
-typedef char WholeCopySourceSizeCheck[sizeof(WholeCopySource2200)==2200?1:-1];
-typedef char WholeCopyDestinationSizeCheck[sizeof(WholeCopyDestination1128)==1128?1:-1];
+typedef char WholeCopySourceSizeCheck[sizeof(WholeCopySource2200)==2200? 1 : PORT_N64_LAYOUT_CHECK];
+typedef char WholeCopyDestinationSizeCheck[sizeof(WholeCopyDestination1128)==1128? 1 : PORT_N64_LAYOUT_CHECK];
 void func_800730BC(WholeCopyDestination1128 *arg0, WholeCopySource2200 *arg1) {
     s32 side;
     s32 slot;

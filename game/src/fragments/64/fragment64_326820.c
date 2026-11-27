@@ -6,7 +6,7 @@ extern s32 main_pool_get_available(void);
 extern u8 *MainPool_AllocState(s32, s32);
 extern s32 MainPool_AllocAligned(void *, s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
-extern void *func_80040E80(void *, void *);
+extern void *process_geo_layout(void *, void *);
 extern s32 func_8004C8C0(u16);
 extern void func_87F024F4(void *, u8 *, s32);
 extern u8 D_87F0FAA8[];
@@ -18,7 +18,7 @@ void func_87F03BB0(u8 *arg0, s32 arg1) {
     pool = MainPool_AllocState(main_pool_get_available(), 0);
     *(u8 **)(arg0 + 20) = (u8 *)MainPool_AllocAligned(pool, arg1 * 396, 4);
     *(u8 **)(arg0 + 24) = (u8 *)MainPool_AllocAligned(pool, arg1 * 32, 4);
-    *(void **)(arg0 + 28) = func_80040E80(pool, D_87F0FAA8);
+    *(void **)(arg0 + 28) = process_geo_layout(pool, D_87F0FAA8);
     MainPool_FinalizeAllocation(pool);
     func_8004C8C0(159);
     func_87F024F4(arg0, *(u8 **)(arg0 + 20), arg1);
@@ -137,7 +137,7 @@ extern u8 D_87F0F670[];
 extern Gfx D_87F0FA40[];
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 
 
 
@@ -168,7 +168,7 @@ void func_87F04018(s32 arg0, s32 arg1) {
                         state->environment.b, 0xFF);
         gSPSegment(D_800D0510++, 0xF, pixels);
         gSPDisplayList(D_800D0510++, D_87F0FA40);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
 }
 /* mkdraft:func_87F04018 end */

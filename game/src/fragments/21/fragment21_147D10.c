@@ -11,7 +11,6 @@ typedef struct F21Transition9680 {
 } F21Transition9680;
 static F21Transition9680 sTransition9680;
 
-extern void _bzero(void *, s32);
 extern s16 D_82509680;
 extern s16 D_82509686;
 void func_82507D90(void) {

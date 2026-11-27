@@ -1,6 +1,13 @@
 #include "global.h"
 #include "controller.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 func_80008648(void);
+s32 func_8004CA10(u16*);
+s32 func_8004CA24(u16*);
+s32 func_8004D1FC(u8*);
+
+
 
 #ifdef VERSION_US
 extern u8 *D_8AB11D0C;
@@ -48,7 +55,6 @@ extern s16 D_8AB126A0;
 extern u8 D_8AB13F00[];
 extern u8 *D_8AB13F28;
 extern s16 D_8AB13F2C;
-extern void _bzero(void *, s32);
 void func_8AB00084(void) {
     _bzero(D_8AB11D10, 0x958);
     _bzero(D_8AB12668, 0x10);
@@ -340,7 +346,7 @@ extern u8 D_80094E38[];
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 void func_8AB00858(s32 arg0, s32 arg1) {
     s32 var_s0;
     s32 var_s5;
@@ -363,7 +369,7 @@ void func_8AB00858(s32 arg0, s32 arg1) {
         var_s0 = var_s5;
 loop_2:
         if (var_s0 < 0x1E0) {
-            func_80044270(0, var_s0, 0x280, 0x20, 0, 0, 0x400, 0x400, 0);
+            GfxRect_DrawTextured(0, var_s0, 0x280, 0x20, 0, 0, 0x400, 0x400, 0);
         }
         var_s1 += 0x80;
         var_s0 += 0x80;
@@ -401,7 +407,7 @@ void func_8AB009E0(s32 arg0, s32 arg1) {
         var_s0 = var_s5;
 loop_2:
         if ((var_s0 >= 0x137) && (var_s0 < 0x1AE)) {
-            func_80044270(0x40, var_s0, var_s2, 0x20, 0x800, 0, 0x400, 0x400, 0);
+            GfxRect_DrawTextured(0x40, var_s0, var_s2, 0x20, 0x800, 0, 0x400, 0x400, 0);
         }
         var_s1 += 0x80;
         var_s0 += 0x80;
@@ -844,7 +850,7 @@ extern Gfx D_80094F50[];
 extern s32 main_pool_alloc(s32, s32);
 extern u8 *func_8004D878(u8 *, s32, u8 *);
 extern void func_800504BC(s16 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 
 s32 func_8AB01C88(s32 arg0, u8 *arg1) {
     s16 xy[2];
@@ -1916,11 +1922,9 @@ void func_8AB04038(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_80041E2C(void);
+extern void PokeIcon_InitResourceArchives(void);
 extern void func_8AC07A8C(void);
-extern u32 osGetCount(void);
 extern void func_80035700(u32);
-extern void _bzero(void *, s32);
 extern u8 D_8AB12CB0[];
 extern u8 *D_8AB14190;
 extern u8 D_8AB12F00[];
@@ -1970,7 +1974,7 @@ void func_8AB04210(void) {
     s32 i;
     u32 tag;
 
-    func_80041E2C();
+    PokeIcon_InitResourceArchives();
     func_8AC07A8C();
     {
         u32 c = osGetCount();
@@ -2185,7 +2189,7 @@ void func_8AB04ED8_padding(void) {}
 
 #ifdef VERSION_US
 /* mkdraft:func_8AB04EE8 begin */
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern void func_800468A0(s32);
 extern void func_8AB00858(s32, s32);
 extern void func_8AB009E0(s32, s32);
@@ -2214,7 +2218,7 @@ void func_8AB04EE8(s32 arg0) {
     s32 state;
     u32 obj;
 
-    func_800088DC();
+    BgStage_DrawFrame();
     if (D_8AB1418E > 0) {
         D_8AB1418E -= 1;
         if (D_8AB1418E == 0) {

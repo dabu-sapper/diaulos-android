@@ -1,4 +1,11 @@
 #include "global.h"
+
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_800225C4(s32);
+void func_80035424(s32);
+s32 func_82503988(void);
+void func_82507BFC(void);
+
 extern s16 D_82508F6E;
 extern u8 *D_82508F84;
 extern s16 D_82508F6A;
@@ -6,7 +13,7 @@ extern u8 D_82508D10[];
 extern s16 D_82508F7E;
 extern s16 D_82508F70;
 extern void *D_82508680;
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern void func_800226C0(s32);
 extern void *D_80087200;
 void func_8250202C(void);
@@ -252,7 +259,7 @@ extern void StageFade_StartFromOpaque();
 extern void StageLoader_WaitForRetrace(void);
 extern void func_80064D28();
 extern void func_8170024C();
-extern void func_825075B0();
+extern void Fragment21_UpdateContextAndRecords();
 extern void func_82502EBC();
 extern s32 func_82503F28();
 extern void func_8250202C(void);
@@ -273,7 +280,7 @@ s32 func_825043AC(s32 arg0, s32 arg1) {
     }
     do {
         func_80064D28();
-        func_825075B0();
+        Fragment21_UpdateContextAndRecords();
         func_8170024C();
         func_8250202C();
         func_82503840();
@@ -363,7 +370,7 @@ extern u8 D_447D00[];
 extern void main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_80047588(s32, s32);
 extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void func_80055948(s32);
@@ -377,7 +384,7 @@ extern void Gfx_FreeDisplayListBuffers(void);
 
 extern s32 D_82508D00;
 extern void StageLoader_WaitForRetrace(void);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern void func_80064D28();
 extern s32 func_825043AC(s32 arg0, s32 arg1);
 extern void func_825044D0(void);
@@ -395,7 +402,7 @@ void func_82504628(s32 arg0, u8 *arg1) {
     prev = state;
     main_pool_push_state(0x47594D4C); // 'GYML'
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    config = func_800082E0(1, 0, 2, 0, 2, 1);
+    config = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     func_80047588(28, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_80055948(3);
@@ -412,7 +419,7 @@ void func_82504628(s32 arg0, u8 *arg1) {
         main_pool_push_state(0x6C6F6F70); // 'loop'
         switch (state) {
             case 0:
-                func_800355E4(62);
+                Audio_RequestIfChanged(62);
                 prev = state;
                 state = func_82504BA0(&D_82508D00, state);
                 break;

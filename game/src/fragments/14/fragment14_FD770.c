@@ -1,5 +1,10 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_8004972C(s32, s32, s32, s32);
+void func_8004B314(s32, s32, s32, s32);
+
+
 
 #ifdef VERSION_US
 /* Preserve the original named zero word in this file's readonly data. */
@@ -496,7 +501,7 @@ void func_81306780(u8 *arg0) {
     flags = *(u16 *)(entry + 0xC);
     // FAKE: the first two tests reread entry + 0xC instead of flags; diff score 600 without it.
     if (*(u16 *)(entry + 0xC) & 0x8000) {
-        func_81306178();
+        Fragment14_ConfirmGridSelection(PORT_MISSING_ARG);
     } else if (*(u16 *)(entry + 0xC) & 0x4000) {
         func_813061E8(arg0);
     } else if (flags & 0x200) {
@@ -510,7 +515,7 @@ void func_81306780(u8 *arg0) {
     } else if (flags & 8) {
         func_813062C0(arg0);
     } else if (flags & 4) {
-        func_813063CC(arg0);
+        Fragment14_ScrollGridForward(arg0);
     }
 }
 

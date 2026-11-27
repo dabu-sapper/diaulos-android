@@ -235,7 +235,7 @@ extern u8 D_8220DBB4[];
 
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
-extern void func_80007328(Gfx **, s32, s32, u8 *);
+extern void GfxImage_SetRenderTarget(Gfx **, s32, s32, u8 *);
 extern void func_80045DB4(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
@@ -281,7 +281,7 @@ void func_82204804(s32 arg0) {
         }
     }
     state = (u8 *)(arg0 * 24 + (s32)&D_8220EB98);
-    func_80007328(&D_800D0510, *(s32 *)(state + 4), arg0, prim);
+    GfxImage_SetRenderTarget(&D_800D0510, *(s32 *)(state + 4), arg0, prim);
     gSPDisplayList(D_800D0510++, D_8220D860);
     gDPSetPrimColor2(D_800D0510++, 0, *(s16 *)(base + 0x10), prim[0], prim[1], prim[2], 0xFF);
     gDPSetEnvColor2(D_800D0510++, env[0], env[1], env[2], 0xFF);
@@ -335,7 +335,7 @@ void func_82204804(s32 arg0) {
 }
 
 extern u8 D_80094EC0[];
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 void func_8220510C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *base;
     u16 *hdr;
@@ -358,7 +358,7 @@ void func_8220510C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     count = func_822047BC(remaining, step);
     pix = func_8004CA60((u8 *)hdr);
     func_82204804(arg1);
-    func_800088DC();
+    BgStage_DrawFrame();
     gSPDisplayList(D_800D0510++, D_80094EC0);
     gDPSetEnvColor(D_800D0510++, 255, 255, 255, *(s16 *)(base + 0x12));
     state = (u8 *)(arg1 * 24 + (s32)&D_8220EB98);

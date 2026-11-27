@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 main_pool_alloc(s32, s32);
+
+
 
 #ifdef VERSION_US
 struct Fragment44RowJob {

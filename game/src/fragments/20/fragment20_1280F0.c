@@ -12,7 +12,6 @@ typedef struct {
 extern Func826002BCState *D_82615324;
 extern s32 func_800356CC(s32 arg0);
 extern s32 BinArchive_Open(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void _bzero(void *arg0, s32 arg1);
 extern void *func_80004B4C(s32 arg0, s32 arg1);
 extern s32 func_8006AFB4(s32 arg0);
 extern void func_80054CC4(u8 *arg0, s32 arg1);
@@ -149,7 +148,7 @@ extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern s32 func_8004C09C(s32);
 extern s32 func_8004C4B0(s32);
 extern u8 *func_80047588(s32, s32);
@@ -188,7 +187,7 @@ s32 func_826003BC(s32 arg0, void *arg1) {
         state = 0;
     }
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    configuration = func_800082E0(1, 0, 2, 0, 2, 1);
+    configuration = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     func_8004C09C(0x43);
     func_8004C4B0(0x29);
     func_8004C4B0(0x48);

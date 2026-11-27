@@ -8,7 +8,7 @@ extern u8 *D_8009491C;
 extern u8 *D_863075D8;
 extern s32 func_8004C990(s32, s32, Gfx **, u8 *);
 extern s32 func_8004CA60(s32);
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 
 
 
@@ -36,7 +36,7 @@ void func_86303F50(s32 arg0, s32 arg1) {
           _g->words.w0 = _SHIFTL(0xFB, 24, 8);
           _g->words.w1 = _SHIFTL(context[0x3D], 16, 8) | _SHIFTL(context[0x3E], 8, 8) | _SHIFTL(context[0x1D], 0, 8) | _SHIFTL(context[0x3C], 24, 8); }
         gSPDisplayList(D_800D0510++, *(s32 *)(D_863075D8 + 0x8F20));
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
 }
 /* mkdraft:func_86303F50 end */
@@ -47,7 +47,7 @@ extern u8 *D_8009491C;
 extern u8 *D_863075D8;
 extern s32 func_8004C990(s32, s32, Gfx **, u8 *);
 extern s32 func_8004CA60(s32);
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 
 
 
@@ -68,7 +68,7 @@ void func_863040C4(s32 arg0, s32 arg1) {
         }
         gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, node[0x1D]);
         gSPDisplayList(D_800D0510++, *(s32 *)(D_863075D8 + 0x8F20));
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
 }
 /* mkdraft:func_863040C4 end */

@@ -1,5 +1,12 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_8004B314(s32, s32, s32, s32);
+void func_8AC007B8(s32, s32, s32, s32);
+void func_8AC05F00(void*);
+void func_8AF02F18(void*);
+
+
 
 #ifdef VERSION_US
 typedef struct { u32 words[0x52C / 4]; } Snapshot_8AF1DB40;

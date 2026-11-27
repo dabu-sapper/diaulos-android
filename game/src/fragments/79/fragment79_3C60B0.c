@@ -1,9 +1,15 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u32 Gfx_AllocDisplayList(s32);
+void func_8410971C(s32);
+void func_841098C0(s32);
+s32 TexturedRibbonSheet_IsComplete(void);
+
+
 
 #ifdef VERSION_US
 extern void func_84169B80(void);
-extern void _bzero(void *, s32);
 extern u8 D_8419F070[];
 void func_84156820(void) {
     func_84169B80();
@@ -32,7 +38,7 @@ void func_84156870_padding(void) {}
 
 #ifdef VERSION_US
 void func_84156880(void) {
-    func_841098C0();
+    func_841098C0(PORT_MISSING_ARG);
 }
 #endif
 
@@ -45,7 +51,7 @@ void BattleAnim_EffectSecondaryOwnerAnchorPosition(f32 *position) {
 
 #ifdef VERSION_US
 void BattleAnim_EffectTertiaryOwnerBonePosition() {
-    func_841098C0();
+    func_841098C0(PORT_MISSING_ARG);
 }
 #endif
 
@@ -79,7 +85,7 @@ f32 func_84156940(void) {
 
 #ifdef VERSION_US
   void func_84156960(void) {
-      func_8410971C();
+      func_8410971C(PORT_MISSING_ARG);
   }
 #endif
 
@@ -240,7 +246,7 @@ void func_84156CC4(void) {
 
 #ifdef VERSION_US
 extern void BattleAnim_CalcVectorAtToDm(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
-extern void func_8415CC74(f32, f32, f32, f32, f32, f32, s16, u8, u8, u8, u8, u8, u8, u8, f32, f32, f32, s16);
+extern void Radial20_StartZVelocityWave(f32, f32, f32, f32, f32, f32, s16, u8, u8, u8, u8, u8, u8, u8, f32, f32, f32, s16);
 extern void TrailEffectPool_Start(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, f32, f32, f32, s16);
 extern s32 TrailEffectPool_IsComplete(void);
 
@@ -262,7 +268,7 @@ void BattleAnim_StartEffect19Radial20_EmitVariantD(void) {
     vy += 6.0f;
     scale = BattleAnim_EffectSecondaryOwnerModelScale();
     randomY = guRandom();
-    func_8415CC74(x, y, z, vx, (((randomY % 4) * 0.01f) + vy) - 0.02f, (vz - (((randomZ = guRandom()) % 5) * 0.3f)) + 0.6f, 2, 100, 200, 255, 200, 0, 100, 200, 0.1f, scale, 4.0f * scale, 60);
+    Radial20_StartZVelocityWave(x, y, z, vx, (((randomY % 4) * 0.01f) + vy) - 0.02f, (vz - (((randomZ = guRandom()) % 5) * 0.3f)) + 0.6f, 2, 100, 200, 255, 200, 0, 100, 200, 0.1f, scale, 4.0f * scale, 60);
 }
 #endif
 
@@ -302,15 +308,15 @@ s32 func_84156E8C(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8415DBBC();
+extern s32 Radial20_Draw();
 void func_84156EFC(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_8415DBBC(D_800D0510);
+    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = Radial20_Draw(D_800D0510);
 }
 #endif
 
 #ifdef VERSION_US
-extern void func_8415BBA0(f32, f32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Strip400_Initialize(f32, f32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_84156F50(void) {
     s32 sp3C;
     f32 sp38;
@@ -321,27 +327,27 @@ void func_84156F50(void) {
     func_84156980((s32)(u32)&sp34);
     sp30 = func_84156940();
     BattleAnim_ResetSharedEffectMatrix();
-    func_8415BBA0(sp34, sp38, sp3C, *(s32 *)&sp30, 0x64, 0xC8, 0xFF, 0, 0x64, 0xC8);
+    Strip400_Initialize(sp34, sp38, sp3C, *(s32 *)&sp30, 0x64, 0xC8, 0xFF, 0, 0x64, 0xC8);
 }
 #endif
 
 #ifdef VERSION_US
-extern void func_8415BD48(s32);
+extern void Strip400_Update(s32);
 void func_84156FC8(void) {
-    func_8415BD48(0);
+    Strip400_Update(0);
 }
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8415C2E0();
+extern s32 Strip400_Draw();
 void func_84156FE8(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_8415C2E0(D_800D0510);
+    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = Strip400_Draw(D_800D0510);
 }
 #endif
 
 #ifdef VERSION_US
-extern void func_8415BBA0(f32, f32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Strip400_Initialize(f32, f32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8415703C(void) {
     s32 sp3C;
     f32 sp38;
@@ -352,27 +358,27 @@ void func_8415703C(void) {
     func_841569C0((s32)(u32)&sp34);
     sp30 = func_841569A0();
     BattleAnim_ResetSharedEffectMatrix();
-    func_8415BBA0(sp34, sp38, sp3C, *(s32 *)&sp30, 0x64, 0xC8, 0xFF, 0, 0x64, 0xC8);
+    Strip400_Initialize(sp34, sp38, sp3C, *(s32 *)&sp30, 0x64, 0xC8, 0xFF, 0, 0x64, 0xC8);
 }
 #endif
 
 #ifdef VERSION_US
 void func_841570B4(void) {
-    func_8415BD48(1);
+    Strip400_Update(1);
 }
 #endif
 
 #ifdef VERSION_US
 void func_841570D4(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_8415C2E0(D_800D0510);
+    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = Strip400_Draw(D_800D0510);
 }
 #endif
 
 #ifdef VERSION_US
 extern f32 BattleAnim_EffectSecondaryOwnerModelScale(void);
 extern void BattleAnim_CalcVectorAtToDm2(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
-extern void func_84162798(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, f32, s16);
+extern void TexturedRibbonSheet_Start(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, f32, s16);
 void BattleAnim_StartEffect7TexturedRibbonSheet_Emit(void) {
     f32 jitterX;
     f32 jitterY;
@@ -399,18 +405,18 @@ void BattleAnim_StartEffect7TexturedRibbonSheet_Emit(void) {
     random = guRandom();
     jitterZ = 30.0f - (random % 60);
     z += scale * jitterZ;
-    func_84162798(x, y, z, vx, vy, vz, 255, 255, 0, 60, 0.3f, 30);
+    TexturedRibbonSheet_Start(x, y, z, vx, vy, vz, 255, 255, 0, 60, 0.3f, 30);
 }
 #endif
 
 #ifdef VERSION_US
 extern u16 D_841A4D4C;
-extern void func_84162660(void);
+extern void TexturedRibbonSheet_Init(void);
 extern void BattleAnim_StartEffect7TexturedRibbonSheet_Emit(void);
 void BattleAnim_StartEffect7TexturedRibbonSheet_Init(void) {
     D_841A4D4C = 0;
     BattleAnim_ResetSharedEffectMatrix();
-    func_84162660();
+    TexturedRibbonSheet_Init();
     BattleAnim_StartEffect7TexturedRibbonSheet_Emit();
 }
 #endif
@@ -424,20 +430,20 @@ s32 BattleAnim_StartEffect7TexturedRibbonSheet_Update(void) {
     if (*(s16 *)&D_841A4D4C < 0x6EA && (*(s16 *)&D_841A4D4C % 3) == 0) {
         BattleAnim_StartEffect7TexturedRibbonSheet_Emit();
     }
-    return func_84162C88();
+    return TexturedRibbonSheet_IsComplete();
 }
 #endif
 
 #ifdef VERSION_US
-extern s32 func_84162DE8();
+extern s32 TexturedRibbonSheet_Draw();
 void BattleAnim_StartEffect7TexturedRibbonSheet_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_84162DE8(D_800D0510);
+    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = TexturedRibbonSheet_Draw(D_800D0510);
 }
 #endif
 
 #ifdef VERSION_US
-extern void func_8415C884(f32, f32, f32, f32, f32, f32, s16, u8, u8, u8, u8, u8, u8, u8, f32, f32, f32, s16);
+extern void Radial20_StartYVelocityWave(f32, f32, f32, f32, f32, f32, s16, u8, u8, u8, u8, u8, u8, u8, f32, f32, f32, s16);
 extern f32 BattleAnim_EffectSecondaryOwnerModelScale(void);
 extern void BattleAnim_CalcVectorAtToDm(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void BattleAnim_StartEffect33Radial20_Emit(void) {
@@ -458,7 +464,7 @@ void BattleAnim_StartEffect33Radial20_Emit(void) {
     vy += 6.0f;
     scale = BattleAnim_EffectSecondaryOwnerModelScale();
     randomY = guRandom();
-    func_8415C884(
+    Radial20_StartYVelocityWave(
         x, y, z, vx, (((randomY % 5) * 0.1f) + vy) - 0.2f, (vz - (((randomZ = guRandom()) % 5) * 0.3f)) + 0.6f,
         2, 255, 255, 255, 100, 100,
         150, 150, 0.1f, scale, 3.0f * scale, 60);
@@ -492,12 +498,12 @@ s32 BattleAnim_StartEffect33Radial20_Update(void) {
 #ifdef VERSION_US
 void BattleAnim_StartEffect33Radial20_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_8415DBBC(D_800D0510);
+    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = Radial20_Draw(D_800D0510);
 }
 #endif
 
 #ifdef VERSION_US
-extern void func_8415BBA0(f32, f32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Strip400_Initialize(f32, f32, s32, s32, s32, s32, s32, s32, s32, s32);
 void BattleAnim_EndEffect32Radial20_Init(void) {
     s32 sp3C;
     f32 sp38;
@@ -508,25 +514,25 @@ void BattleAnim_EndEffect32Radial20_Init(void) {
     BattleAnim_EffectSecondaryOwnerBonePosition((s32)(u32)&sp34);
     sp30 = BattleAnim_EffectTertiaryOwnerModelScale();
     BattleAnim_ResetSharedEffectMatrix();
-    func_8415BBA0(sp34, sp38, sp3C, *(s32 *)&sp30, 0xFF, 0xFF, 0xFF, 0x64, 0x96, 0x96);
+    Strip400_Initialize(sp34, sp38, sp3C, *(s32 *)&sp30, 0xFF, 0xFF, 0xFF, 0x64, 0x96, 0x96);
 }
 #endif
 
 #ifdef VERSION_US
 void func_841576CC(void) {
-    func_8415BD48(0);
+    Strip400_Update(0);
 }
 #endif
 
 #ifdef VERSION_US
 void BattleAnim_EndEffect32Radial20_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_8415C2E0(D_800D0510);
+    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = Strip400_Draw(D_800D0510);
 }
 #endif
 
 #ifdef VERSION_US
-extern void func_8415BBA0(f32, f32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Strip400_Initialize(f32, f32, s32, s32, s32, s32, s32, s32, s32, s32);
 void BattleAnim_EndEffect33Radial20_Init(void) {
     s32 sp3C;
     f32 sp38;
@@ -537,20 +543,20 @@ void BattleAnim_EndEffect33Radial20_Init(void) {
     BattleAnim_EffectSecondaryOwnerBonePosition((s32)(u32)&sp34);
     sp30 = BattleAnim_EffectTertiaryOwnerModelScale();
     BattleAnim_ResetSharedEffectMatrix();
-    func_8415BBA0(sp34, sp38, sp3C, *(s32 *)&sp30, 0xFF, 0xFF, 0x64, 0x96, 0x96, 0);
+    Strip400_Initialize(sp34, sp38, sp3C, *(s32 *)&sp30, 0xFF, 0xFF, 0x64, 0x96, 0x96, 0);
 }
 #endif
 
 #ifdef VERSION_US
 void func_841577B8(void) {
-    func_8415BD48(0);
+    Strip400_Update(0);
 }
 #endif
 
 #ifdef VERSION_US
 void BattleAnim_EndEffect33Radial20_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_8415C2E0(D_800D0510);
+    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = Strip400_Draw(D_800D0510);
 }
 #endif
 
@@ -573,7 +579,7 @@ void BattleAnim_StartEffect98Radial20_EmitVariantD(void) {
     vy += 6.0f;
     scale = BattleAnim_EffectSecondaryOwnerModelScale();
     randomY = guRandom();
-    func_8415CC74(x, y, z, vx, (((randomY % 4) * 0.01f) + vy) - 0.02f, (vz - (((randomZ = guRandom()) % 5) * 0.3f)) + 0.6f, 2, 255, 255, 100, 255, 150, 150, 0, 0.1f, scale, 4.0f * scale, 60);
+    Radial20_StartZVelocityWave(x, y, z, vx, (((randomY % 4) * 0.01f) + vy) - 0.02f, (vz - (((randomZ = guRandom()) % 5) * 0.3f)) + 0.6f, 2, 255, 255, 100, 255, 150, 150, 0, 0.1f, scale, 4.0f * scale, 60);
 }
 #endif
 
@@ -604,17 +610,17 @@ s32 BattleAnim_StartEffect98Radial20_Update(void) {
 #ifdef VERSION_US
 void BattleAnim_StartEffect98Radial20_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_8415DBBC(D_800D0510);
+    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = Radial20_Draw(D_800D0510);
 }
 #endif
 
 #ifdef VERSION_US
 extern u16 D_841A4D54;
-extern void func_84166130(void);
+extern void TrailEffectPool_Init(void);
 void BattleAnim_StartEffect11Trail50Alt_Init(void) {
     D_841A4D54 = 0;
     BattleAnim_ResetSharedEffectMatrix();
-    func_84166130();
+    TrailEffectPool_Init();
 }
 #endif
 
@@ -667,7 +673,7 @@ extern u16 D_841A4D56;
 void BattleAnim_StartEffect57Trail50_Init(void) {
     D_841A4D56 = 0;
     BattleAnim_ResetSharedEffectMatrix();
-    func_84166130();
+    TrailEffectPool_Init();
 }
 #endif
 
@@ -714,29 +720,29 @@ void func_84157E58(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8415F0D0(s32);
-extern void func_841603A0(s32);
+extern void RippleGrid16_Initialize(s32);
+extern void PhaseGrid16_Initialize(s32);
 void BattleAnim_StartEffect42Trail40_Init(void) {
     s32 temp[3];
     extern void BattleAnim_EffectSecondaryOwnerAnchorPosition();
     BattleAnim_ResetSharedEffectMatrix();
     BattleAnim_EffectSecondaryOwnerAnchorPosition(temp);
-    func_8415F0D0(0x708);
+    RippleGrid16_Initialize(0x708);
 }
 #endif
 
 #ifdef VERSION_US
-extern void func_8415F9A0(void);
+extern void RippleGrid16_Update(void);
 void BattleAnim_StartEffect42Trail40_Update(void) {
-    func_8415F9A0();
+    RippleGrid16_Update();
 }
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8415FD8C();
+extern s32 RippleGrid16_Draw();
 void BattleAnim_StartEffect42Trail40_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_8415FD8C(D_800D0510);
+    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = RippleGrid16_Draw(D_800D0510);
 }
 #endif
 
@@ -746,22 +752,22 @@ void BattleAnim_StartEffect43Trail40Variant_Init(void) {
     extern void BattleAnim_EffectSecondaryOwnerAnchorPosition();
     BattleAnim_ResetSharedEffectMatrix();
     BattleAnim_EffectSecondaryOwnerAnchorPosition(temp);
-    func_841603A0(0x708);
+    PhaseGrid16_Initialize(0x708);
 }
 #endif
 
 #ifdef VERSION_US
-extern void func_84160CD8(void);
+extern void PhaseGrid16_Update(void);
 void BattleAnim_StartEffect43Trail40Variant_Update(void) {
-    func_84160CD8();
+    PhaseGrid16_Update();
 }
 #endif
 
 #ifdef VERSION_US
-extern s32 func_84161018();
+extern s32 PhaseGrid16_Draw();
 void BattleAnim_StartEffect43Trail40Variant_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_84161018(D_800D0510);
+    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = PhaseGrid16_Draw(D_800D0510);
 }
 #endif
 
@@ -769,25 +775,25 @@ void BattleAnim_StartEffect43Trail40Variant_Draw(void) {
 void BattleAnim_StartEffect44Trail40GridAlt_Init(void) {
     s32 temp[3];
     extern void BattleAnim_EffectSecondaryOwnerAnchorPosition();
-    extern void func_841614E0(s32);
+    extern void FlatGrid16_Initialize(s32);
     BattleAnim_ResetSharedEffectMatrix();
     BattleAnim_EffectSecondaryOwnerAnchorPosition(temp);
-    func_841614E0(0x708);
+    FlatGrid16_Initialize(0x708);
 }
 #endif
 
 #ifdef VERSION_US
-extern void func_84161DAC(void);
+extern void FlatGrid16_Update(void);
 void BattleAnim_StartEffect44Trail40GridAlt_Update(void) {
-    func_84161DAC();
+    FlatGrid16_Update();
 }
 #endif
 
 #ifdef VERSION_US
-extern s32 func_841621A4();
+extern s32 FlatGrid16_Draw();
 void BattleAnim_StartEffect44Trail40GridAlt_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_841621A4(D_800D0510);
+    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = FlatGrid16_Draw(D_800D0510);
 }
 #endif
 
@@ -860,14 +866,14 @@ s32 func_841580C8(void) {
 extern u16 D_841A4D00;
 extern u16 D_841A4D02;
 extern u8 D_841A4D08[];
-extern s32 func_84164280(s32);
+extern s32 FourStreamTrail_Draw(s32);
 extern s32 func_841650A8(s32);
 void BattleAnim_StartEffect45FourStreamTrail_Draw(void) {
     if (*(s16 *)&D_841A4D00 >= 2) {
         s32 temp = D_800D0510;
         D_800D0510 += 8;
         gSPMatrix((Gfx *)(u32)temp, &D_841A4D08, G_MTX_MODELVIEW | G_MTX_LOAD);
-        D_800D0510 = func_84164280(D_800D0510);
+        D_800D0510 = FourStreamTrail_Draw(D_800D0510);
     }
 }
 #endif
@@ -980,14 +986,14 @@ void BattleAnim_StartEffect67OwnerAnchoredFourStream_Draw(void) {
 
 #ifdef VERSION_US
 extern void BattleAnim_CalcVectorAtToDm(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
-extern void func_8415C644(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, f32, f32, f32, s32);
+extern void Radial20_StartStraight(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, f32, f32, f32, s32);
 void BattleAnim_StartEffect78Radial20_EmitVariantA(void) {
     f32 out[6];
     BattleAnim_CalcVectorAtToDm(&out[5], &out[4], &out[3], &out[2], &out[1], &out[0]);
     out[2] *= 6.0f;
     out[1] *= 6.0f;
     out[0] *= 6.0f;
-    func_8415C644(out[5], out[4], out[3], out[2], out[1], out[0], 5, 0xFF, 0xFF, 0xFF, 0xB4, 0.3f, 2.0f, 20.0f, 0x3C);
+    Radial20_StartStraight(out[5], out[4], out[3], out[2], out[1], out[0], 5, 0xFF, 0xFF, 0xFF, 0xB4, 0.3f, 2.0f, 20.0f, 0x3C);
 }
 #endif
 
@@ -1016,7 +1022,7 @@ s32 BattleAnim_StartEffect78Radial20_Update(void) {
 #ifdef VERSION_US
 void BattleAnim_StartEffect78Radial20_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_8415DBBC(D_800D0510);
+    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = Radial20_Draw(D_800D0510);
 }
 #endif
 
@@ -1076,27 +1082,27 @@ void BattleAnim_StartEffect26DoubleTextureTrail_Emit(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_84166F60(void);
+extern void DoubleTextureTrail_InitPool(void);
 extern void BattleAnim_StartEffect26DoubleTextureTrail_Emit(void);
 void BattleAnim_StartEffect26DoubleTextureTrail_Init(void) {
     BattleAnim_ResetSharedEffectMatrix();
-    func_84166F60();
+    DoubleTextureTrail_InitPool();
     BattleAnim_StartEffect26DoubleTextureTrail_Emit();
 }
 #endif
 
 #ifdef VERSION_US
-extern void func_841677C4(void);
+extern void DoubleTextureTrail_UpdateAll(void);
 void BattleAnim_StartEffect26DoubleTextureTrail_Update(void) {
-    func_841677C4();
+    DoubleTextureTrail_UpdateAll();
 }
 #endif
 
 #ifdef VERSION_US
-extern s32 func_84168000();
+extern s32 DoubleTextureTrail_DrawAll();
 void BattleAnim_StartEffect26DoubleTextureTrail_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_84168000(D_800D0510);
+    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = DoubleTextureTrail_DrawAll(D_800D0510);
 }
 #endif
 
@@ -1128,24 +1134,24 @@ void BattleAnim_StartEffect47SixSlotTrail_Emit(void) {
 
 #ifdef VERSION_US
 extern u16 D_841A4D48;
-extern void func_84168540(void);
+extern void BattleAnim_SixSlotTrail_ResetPool(void);
 extern void BattleAnim_StartEffect47SixSlotTrail_Emit(void);
 void BattleAnim_StartEffect47SixSlotTrail_Init(void) {
     D_841A4D48 = 0;
     BattleAnim_ResetSharedEffectMatrix();
-    func_84168540();
+    BattleAnim_SixSlotTrail_ResetPool();
     BattleAnim_StartEffect47SixSlotTrail_Emit();
 }
 #endif
 
 #ifdef VERSION_US
-extern s32 func_84169040(void);
+extern s32 BattleAnim_SixSlotTrail_UpdateAll(void);
 s32 BattleAnim_StartEffect47SixSlotTrail_Update(void) {
     (*(s16 *)&D_841A4D48) = (*(s16 *)&D_841A4D48) + 1;
     if ((*(s16 *)&D_841A4D48 % 10) == 0) {
         BattleAnim_StartEffect47SixSlotTrail_Emit();
     }
-    return func_84169040();
+    return BattleAnim_SixSlotTrail_UpdateAll();
 }
 #endif
 
@@ -1192,21 +1198,21 @@ void BattleAnim_StartEffect4DoubleTextureTrail_Emit(void) {
 extern void BattleAnim_StartEffect4DoubleTextureTrail_Emit(void);
 void BattleAnim_StartEffect4DoubleTextureTrail_Init(void) {
     BattleAnim_ResetSharedEffectMatrix();
-    func_84166F60();
+    DoubleTextureTrail_InitPool();
     BattleAnim_StartEffect4DoubleTextureTrail_Emit();
 }
 #endif
 
 #ifdef VERSION_US
 void BattleAnim_StartEffect4DoubleTextureTrail_Update(void) {
-    func_841677C4();
+    DoubleTextureTrail_UpdateAll();
 }
 #endif
 
 #ifdef VERSION_US
 void BattleAnim_StartEffect4DoubleTextureTrail_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_84168000(D_800D0510);
+    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = DoubleTextureTrail_DrawAll(D_800D0510);
 }
 #endif
 
@@ -1245,21 +1251,21 @@ void BattleAnim_StartEffect77DoubleTextureTrail_Emit(void) {
 extern void BattleAnim_StartEffect77DoubleTextureTrail_Emit(void);
 void BattleAnim_StartEffect77DoubleTextureTrail_Init(void) {
     BattleAnim_ResetSharedEffectMatrix();
-    func_84166F60();
+    DoubleTextureTrail_InitPool();
     BattleAnim_StartEffect77DoubleTextureTrail_Emit();
 }
 #endif
 
 #ifdef VERSION_US
 void BattleAnim_StartEffect77DoubleTextureTrail_Update(void) {
-    func_841677C4();
+    DoubleTextureTrail_UpdateAll();
 }
 #endif
 
 #ifdef VERSION_US
 void BattleAnim_StartEffect77DoubleTextureTrail_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_84168000(D_800D0510);
+    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = DoubleTextureTrail_DrawAll(D_800D0510);
 }
 #endif
 
@@ -1291,21 +1297,21 @@ void BattleAnim_StartEffect70DoubleTextureTrail_Emit(void) {
 extern void BattleAnim_StartEffect70DoubleTextureTrail_Emit(void);
 void BattleAnim_StartEffect70DoubleTextureTrail_Init(void) {
     BattleAnim_ResetSharedEffectMatrix();
-    func_84166F60();
+    DoubleTextureTrail_InitPool();
     BattleAnim_StartEffect70DoubleTextureTrail_Emit();
 }
 #endif
 
 #ifdef VERSION_US
 void BattleAnim_StartEffect70DoubleTextureTrail_Update(void) {
-    func_841677C4();
+    DoubleTextureTrail_UpdateAll();
 }
 #endif
 
 #ifdef VERSION_US
 void BattleAnim_StartEffect70DoubleTextureTrail_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_84168000(D_800D0510);
+    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = DoubleTextureTrail_DrawAll(D_800D0510);
 }
 #endif
 
@@ -1378,9 +1384,9 @@ extern void BattleAnim_StartEffect39CombinedTrail_EmitDoubleTexture(void);
 extern void BattleAnim_StartEffect39CombinedTrail_EmitSixSlot(void);
 void BattleAnim_StartEffect39CombinedTrail_Init(void) {
     BattleAnim_ResetSharedEffectMatrix();
-    func_84166F60();
+    DoubleTextureTrail_InitPool();
     BattleAnim_StartEffect39CombinedTrail_EmitDoubleTexture();
-    func_84168540();
+    BattleAnim_SixSlotTrail_ResetPool();
     BattleAnim_StartEffect39CombinedTrail_EmitSixSlot();
 }
 #endif
@@ -1392,8 +1398,8 @@ void BattleAnim_StartEffect39CombinedTrail_Update(void) {
     if ((*(s16 *)&D_841A4D50 % 10) == 0) {
         BattleAnim_StartEffect39CombinedTrail_EmitSixSlot();
     }
-    func_84169040();
-    func_841677C4();
+    BattleAnim_SixSlotTrail_UpdateAll();
+    DoubleTextureTrail_UpdateAll();
 }
 #endif
 
@@ -1401,7 +1407,7 @@ void BattleAnim_StartEffect39CombinedTrail_Update(void) {
 void BattleAnim_StartEffect39CombinedTrail_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
     s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp)
-    D_800D0510 = func_84168000(D_800D0510);
+    D_800D0510 = DoubleTextureTrail_DrawAll(D_800D0510);
     D_800D0510 = func_84169618(D_800D0510);
 }
 #endif

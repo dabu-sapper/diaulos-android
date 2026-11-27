@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 func_8004C990(s32, s32);
+
+
 extern s32 func_80062CE0(u8);
 
 #ifdef VERSION_US
@@ -259,8 +263,8 @@ void func_82F00818(s32 arg0, s32 arg1, s32 arg2) {
 /* mkdraft:func_82F00860 begin */
 extern f32 func_818055E0(void *, u8 *);
 extern u8 *func_818054D0(void *, u8);
-extern void func_818057D0(s32, void *, void *);
-extern void func_8180567C(s32, void *, void *);
+extern void WidgetResources_DrawRecords(s32, void *, void *);
+extern void WidgetResources_DrawSelection(s32, void *, void *);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
@@ -278,7 +282,7 @@ void func_82F00860(s32 arg0, void *arg1, void *arg2) {
     base = arg1;
     fade = func_818055E0(arg0, base);
     entry = func_818054D0(arg0, *(u8 *)(base + 0x1F));
-    func_818057D0(arg0, base, arg2);
+    WidgetResources_DrawRecords(arg0, base, arg2);
     func_800498C4();
     func_800496A4(8, 1);
     alpha = (s32)(255.0f * fade);
@@ -299,7 +303,7 @@ void func_82F00860(s32 arg0, void *arg1, void *arg2) {
         }
     }
     func_800499EC();
-    func_8180567C(arg0, base, arg2);
+    WidgetResources_DrawSelection(arg0, base, arg2);
 }
 /* mkdraft:func_82F00860 end */
 
@@ -422,8 +426,8 @@ u8 *func_82F00C2C(u8 *pokemon) {
     //!bug no return for a gender value other than 0, 1 or 2; $v0 still holds that value.
 }
 
-extern void WidgetResources_DrawRecords(s32, s32, s32);
-extern void WidgetResources_DrawSelection(s32, s32, s32);
+extern void WidgetResources_DrawRecords(s32, void *, void *);
+extern void WidgetResources_DrawSelection(s32, void *, void *);
 extern s32 func_80062D98(u8);
 extern u8 *func_81602C68(s32);
 extern void func_818006FC(s32, s32, s32, f32);
@@ -624,8 +628,8 @@ typedef struct unk_func_82F01958 {
     u8 unk_ECF;
     u8 unk_ED0[16];
 } unk_func_82F01958;
-extern void WidgetResources_DrawRecords(s32, s32, s32);
-extern void WidgetResources_DrawSelection(s32, s32, s32);
+extern void WidgetResources_DrawRecords(s32, void *, void *);
+extern void WidgetResources_DrawSelection(s32, void *, void *);
 extern void func_82F01658(s32, s32, s32, f32);
 void func_82F01958(void *arg0, void *arg1, s16 *arg2) {
     s32 value;
@@ -650,7 +654,6 @@ void func_82F019CC(void *arg0, void *arg1, s16 *arg2) {
 }
 
 extern s32 GbSave_GetPortAvailability(s32);
-extern void _bzero(void *, s32);
 extern void func_80057908(u8);
 extern u8 func_8005D92C(s32);
 extern s32 func_8005DF20(s32);
@@ -717,9 +720,8 @@ s32 func_82F01A5C(void *arg0) {
     return 1;
 }
 
-extern void _bzero(void *, s32);
 extern s32 func_82F01A5C(void *);
-extern void func_81804954(void *, s32, s32, void *, s32);
+extern void WidgetState_Initialize(void *, s32, s32, void *, s32);
 extern u8 D_82F03100[];
 s32 func_82F01BAC(void *arg0, s32 arg1, void *arg2) {
     _bzero(arg0, 0xEF8);
@@ -728,7 +730,7 @@ s32 func_82F01BAC(void *arg0, s32 arg1, void *arg2) {
     if (func_82F01A5C(arg0) == 0) {
         return 0;
     }
-    func_81804954(
+    WidgetState_Initialize(
         arg0,
         *(u8 *)((u8 *)(u32)*(s32 *)((u8 *)(u32)arg0 + 0xEF4) + 0x240),
         0xB,
@@ -740,7 +742,7 @@ s32 func_82F01BAC(void *arg0, s32 arg1, void *arg2) {
 
 extern void func_8180132C(s32);
 s32 func_81801388(s32, s32);
-extern void func_81804FD0(u8 *);
+extern void WidgetState_Update(u8 *);
 s32 func_82F00460(u8 *);
 extern void func_82F00580(u8 *);
 extern u8 D_82F02B28;
@@ -774,7 +776,7 @@ void func_80064D28(void);
 void func_81600AF0(s32 arg0, s32 arg1, s32 arg2);
 s32 func_82F01C34(s32 arg0) {
     func_80064D28();
-    func_81804FD0(&D_82F032C0);
+    WidgetState_Update(&D_82F032C0);
     if (func_82F00460(&D_82F032C0) != 0) {
         func_81600AF0((*(s32 *)((u8 *)(&D_82F032C0) + (4))), (s32) &D_82F02B28, 1);
         func_81600AF0((*(s32 *)((u8 *)(&D_82F032C0) + (4))), (s32) &D_82F02F48, 1);
@@ -801,12 +803,12 @@ s32 func_82F01C34(s32 arg0) {
 extern void func_80008648();
 extern void BgStage_DrawFrame();
 extern void func_818017A8();
-extern void func_81805308(s32 *);
+extern void WidgetDefinitions_Draw(s32 *);
 
 void func_82F01D38(s32 arg0) {
     BgStage_DrawFrame();
     func_818017A8();
-    func_81805308(&D_82F032C0);
+    WidgetDefinitions_Draw(&D_82F032C0);
     func_80008648();
 }
 

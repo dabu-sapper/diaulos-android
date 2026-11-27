@@ -10,7 +10,7 @@ extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern u32 func_8003570C(void);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
-extern s32 func_8003F210(void *, s32);
+extern s32 ModelAnim_SetAnimation(void *, s32);
 extern u8 * D_863075D8;
 void func_86304620(void) {
     if (*(s32 *)D_863075D8 == 2) {
@@ -22,7 +22,7 @@ void func_86304620(void) {
                 func_8003F1DC(D_87F119DC + 0x24);
                 func_8003F114(D_87F119DC + 0x24, 0, -1,
                               ((s32 (*)[2])(D_863075D8 + 0xE0))[*(s32 *)(D_87F119DC + 0x20)][D_8630745E]);
-                func_8003F210(D_87F119DC + 0x24, D_8630745F);
+                ModelAnim_SetAnimation(D_87F119DC + 0x24, D_8630745F);
             }
         }
     }
@@ -36,7 +36,7 @@ extern void func_86304620(void);
 extern void *func_87F025B8(u8 *, void (*)());
 extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
-extern s32 func_8003F210(void *, s32);
+extern s32 ModelAnim_SetAnimation(void *, s32);
 extern u32 func_8003570C(void);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
@@ -58,7 +58,7 @@ void func_8630470C(void) {
         func_8003F1DC(node + 0x24);
         anim = node + 0x24;
         func_8003F114(anim, 0, -1, ((s32 (*)[2])(D_863075D8 + 0xE0))[slot][*D_8630745C_ptr]);
-        func_8003F210(anim, *D_8630745D_ptr);
+        ModelAnim_SetAnimation(anim, *D_8630745D_ptr);
         ModelAnim_SetFrame(anim, (s16) (func_8003570C() % 41));
         ModelAnim_SetSpeed(anim, 0x17FFE);
         func_87F06430(node + 0x48, slot);

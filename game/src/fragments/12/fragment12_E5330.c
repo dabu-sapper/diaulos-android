@@ -1,5 +1,13 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 StageFade_StartFromOpaque(s32);
+s32 func_8000731C(void);
+void func_800086A4(s32);
+void func_80021ED8(s32);
+void func_80064D28(void);
+
+
 
 #ifdef VERSION_US
 extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
@@ -319,7 +327,7 @@ void Fragment11_DrawThickPanelFrame(s32, s32, s32, s32);
 void func_81607B1C(s32, s32, s32, s32, f32, u8 *, u8 *);
 void func_81607DB0(s32, s32, s32, s32, f32, u8 *, u8 *);
 void func_81608918(s32, s32, f32 *);
-void func_80006F70(Gfx **, s16, s16, s16, s16);
+void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 void func_800498C4(void);
 void func_800499EC(void);
 void func_800496A4(s32, s32);
@@ -355,7 +363,7 @@ void Fragment12_DrawChoicePanel(s32 x, s32 y, s32 width, s32 height, f32 transit
                          transition, D_81407834, D_81407837);
     }
     if (!(transition > 0.1f)) {
-        func_80006F70(&D_800D0510, (s16) inner_x, (s16) inner_y, (s16) inner_width, (s16) inner_height);
+        Gfx_SetScissorRect(&D_800D0510, (s16) inner_x, (s16) inner_y, (s16) inner_width, (s16) inner_height);
         func_800498C4();
         func_800496A4(16, 1);
         label_text = func_8004C874(17, 5);
@@ -368,7 +376,7 @@ void Fragment12_DrawChoicePanel(s32 x, s32 y, s32 width, s32 height, f32 transit
         // Reuse Y for the selected row offset before advancing the cursor phase.
         inner_y = selected_row * 30;
         func_81608918(x + 31, y + inner_y + 48, cursor_phase);
-        func_80006F70(&D_800D0510, 0, 0, 640, 480);
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
     }
 }
 
@@ -392,7 +400,7 @@ void Fragment12_DrawCompactChoicePanel(s32 x, s32 y, s32 width, s32 height, f32 
                          transition, D_81407844, D_81407847);
     }
     if (!(transition > 0.1f)) {
-        func_80006F70(&D_800D0510, (s16) inner_x, (s16) inner_y, (s16) inner_width, (s16) inner_height);
+        Gfx_SetScissorRect(&D_800D0510, (s16) inner_x, (s16) inner_y, (s16) inner_width, (s16) inner_height);
         func_800498C4();
         func_800496A4(8, 1);
         label_text = func_8004C874(17, 5);
@@ -405,7 +413,7 @@ void Fragment12_DrawCompactChoicePanel(s32 x, s32 y, s32 width, s32 height, f32 
         // Reuse Y for the selected row offset before advancing the cursor phase.
         inner_y = selected_row * 26;
         func_81608918(x + 31, y + inner_y + 40, cursor_phase);
-        func_80006F70(&D_800D0510, 0, 0, 640, 480);
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
     }
 }
 
@@ -447,13 +455,13 @@ void Fragment12_DrawMessagePanel(s32 x, s32 y, s32 width, s32 height, f32 transi
                          transition, D_81407854, D_81407857);
     }
     if (!(transition > 0.1f)) {
-        func_80006F70(&D_800D0510, (s16)(x + 8), (s16)(y + 8), (s16)(width - 19), (s16)(height - 19));
+        Gfx_SetScissorRect(&D_800D0510, (s16)(x + 8), (s16)(y + 8), (s16)(width - 19), (s16)(height - 19));
         func_800498C4();
         func_800496A4(16, 1);
         func_8004989C(30);
         func_800495F8(x + 85, y + line_offset + 16, 3, (const char *)message);
         func_800499EC();
-        func_80006F70(&D_800D0510, 0, 0, 640, 480);
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
     }
 }
 
@@ -474,13 +482,13 @@ void Fragment12_DrawValueMessagePanel(s32 x, s32 y, s32 width, s32 height, s32 v
     if (!(transition > 0.1f)) {
         func_8004C594(3, value);
         func_8004C8A0(formatted_text, 128, 17, 7);
-        func_80006F70(&D_800D0510, (s16)(x + 8), (s16)(y + 8), (s16)(width - 19), (s16)(height - 19));
+        Gfx_SetScissorRect(&D_800D0510, (s16)(x + 8), (s16)(y + 8), (s16)(width - 19), (s16)(height - 19));
         func_800498C4();
         func_800496A4(16, 1);
         func_8004989C(30);
         func_800495F8(x + 129, y + 16, 3, formatted_text);
         func_800499EC();
-        func_80006F70(&D_800D0510, 0, 0, 640, 480);
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
     }
 }
 
@@ -501,13 +509,13 @@ void Fragment12_DrawCompactValueMessagePanel(s32 x, s32 y, s32 width, s32 height
     if (!(transition > 0.1f)) {
         func_8004C594(3, value);
         func_8004C8A0(formatted_text, 128, 17, 7);
-        func_80006F70(&D_800D0510, (s16)(x + 8), (s16)(y + 8), (s16)(width - 19), (s16)(height - 19));
+        Gfx_SetScissorRect(&D_800D0510, (s16)(x + 8), (s16)(y + 8), (s16)(width - 19), (s16)(height - 19));
         func_800498C4();
         func_800496A4(8, 1);
         func_8004989C(26);
         func_800495F8((width / 2) + x, y + 14, 3, formatted_text);
         func_800499EC();
-        func_80006F70(&D_800D0510, 0, 0, 640, 480);
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
     }
 }
 
@@ -828,14 +836,14 @@ void Fragment12_DrawScrollingFooter(s32 single_copy, s32 include_suffix) {
     func_800496A4(8, 1);
     func_800495BC(80, 425, func_8004C874(17, 2));
     func_800495BC(172, 425, func_8004C874(17, 3));
-    func_80006F70(&D_800D0510, 261, 425, 286, 20);
+    Gfx_SetScissorRect(&D_800D0510, 261, 425, 286, 20);
     if (single_copy) {
         func_800495BC(547 - scroll_position, 425, D_814078E8, main_text, suffix);
     } else {
         func_800495BC(261 - scroll_position, 425, D_814078F0, main_text, suffix, main_text, suffix);
     }
     func_800499EC();
-    func_80006F70(&D_800D0510, 0, 0, 640, 480);
+    Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
 }
 
 // Existing initialized word after the footer state; its consumer is unknown.

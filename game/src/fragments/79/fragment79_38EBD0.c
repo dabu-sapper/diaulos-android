@@ -1,11 +1,18 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void ModelAnim_SetFrame(u8*, s16);
+s32 func_8411E1F8(s32);
+s32 ModelAnim_SetResourceAnimation(void*, u8*, s32);
+s32 SceneObject_SetModelVariant(u8*, s32, u16);
+
+
 
 #ifdef VERSION_US
 /* mkdraft:func_8411F340 begin */
-extern void func_80007328(Gfx **, void *);
+extern void GfxImage_SetRenderTarget(Gfx **, void *);
 extern void GfxImage_FillCurrent(Gfx **, u16);
-extern void func_8003C6B8(u8 *);
+extern void Geo_RenderRootNode(u8 *);
 extern Gfx *D_800D0510;
 
 typedef struct {
@@ -28,9 +35,9 @@ void func_8411F340(u8 *arg0, void *arg1) {
         *(s16 *)(sub + 0x1E) = 0;
         *(s16 *)(sub + 0x20) = 0x20;
         *(s16 *)(sub + 0x22) = 0x20;
-        func_80007328(&D_800D0510, arg1);
+        GfxImage_SetRenderTarget(&D_800D0510, arg1);
         GfxImage_FillCurrent(&D_800D0510, 0x4A53);
-        func_8003C6B8(arg0);
+        Geo_RenderRootNode(arg0);
         sub[1] &= ~0x10;
         *(UnkStruct8411F340 *)(sub + 0x18) = saved;
     }
@@ -61,8 +68,8 @@ void func_8411F400(s32 arg0, u8 *arg1) {
                   **(void ***)(*(u8 **)(*(u8 **)(arg1 + 0x5C0) + 0x38) + 8));
     index = func_8411E1F8(arg1);
     // FAKE: the (u32) round trip on D_84193DD0; diff score 20 without it.
-    func_8003F9AC(node, *(s16 *)(arg1 + 0x1A), *(u16 *)((u8 *)(u32)D_84193DD0 + (index << 4) + 0x14));
-    func_8003F2C4(*(void **)(arg1 + 0x5C0), node, 0);
+    SceneObject_SetModelVariant(node, *(s16 *)(arg1 + 0x1A), *(u16 *)((u8 *)(u32)D_84193DD0 + (index << 4) + 0x14));
+    ModelAnim_SetResourceAnimation(*(void **)(arg1 + 0x5C0), node, 0);
     ModelAnim_SetFrame(node, *(s16 *)(*(u8 **)(arg1 + 0x668) + 0x10));
     node[2] &= ~0x40;
     Vec3f_SetComponentsDuplicate((f32 *)(node + 0x24), 0.0f, 0.0f, 0.0f);

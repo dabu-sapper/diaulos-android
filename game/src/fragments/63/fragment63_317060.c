@@ -1,6 +1,11 @@
 #include "global.h"
 #include "color_adjustment.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 ModelAnim_HasCrossedFrame(void*, s16);
+s32 ModelAnim_SetSpeed(u8*, s32);
+
+
 
 #ifdef VERSION_US
 extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
@@ -280,8 +285,8 @@ extern s32 func_8006456C(s32);
 extern void func_80041FA0(u8 *, u16, ColorAdjustment);
 extern s32 func_80041FD0(u8 *, u16, ColorAdjustment, s32);
 extern void func_800428F8(u8 *);
-extern void func_8003F2C4(u8 *, u8 *, s32);
-extern void func_8003F3BC(void *, s32);
+extern void ModelAnim_SetResourceAnimation(u8 *, u8 *, s32);
+extern void ModelAnim_SetEventTrack(void *, s32);
 extern void func_8003F114(void *, s32, s32, s32);
 void func_87E14480(u8 *resource, Fragment63MonSlot *slot, u8 *model, s32 arg3, s32 arg4) {
     u8 *mon = slot->mon + 4;
@@ -298,8 +303,8 @@ void func_87E14480(u8 *resource, Fragment63MonSlot *slot, u8 *model, s32 arg3, s
     }
     func_800428F8(resource);
     func_8003F114(model, 0, 0, **(s32 **)(*(u8 **)(resource + 0x38) + 8));
-    func_8003F2C4(resource, model, arg3);
-    func_8003F3BC(model, arg4);
+    ModelAnim_SetResourceAnimation(resource, model, arg3);
+    ModelAnim_SetEventTrack(model, arg4);
     model[0x1D] = 0;
 }
 
@@ -397,8 +402,8 @@ s32 func_87E146DC(void *arg0, s32 arg1, s32 arg2) {
 
 extern s32 ModelAnim_IsFinished(void *);
 extern void ModelAnim_SetFrame(void *, s32);
-extern void ModelAnim_SetResourceAnimation(s32, void *, s32);
-extern void func_8003F3BC(void *, s32);
+extern void ModelAnim_SetResourceAnimation(u8 *, u8 *, s32);
+extern void ModelAnim_SetEventTrack(void *, s32);
 extern void * D_87F119DC;
 void func_87E14898(void *arg0) {
     s32 anim;
@@ -410,8 +415,8 @@ void func_87E14898(void *arg0) {
             anim = *(s32 *)(entry + 4);
             if (anim == *(s16 *)((u8 *)D_87F119DC + 0x64)) {
                 ModelAnim_SetResourceAnimation(*(s32 *)arg0, (u8 *)D_87F119DC + 0x24, *(s32 *)(entry + 0x10));
-                func_8003F3BC((u8 *)D_87F119DC + 0x24, -1);
-                func_8003F3BC((u8 *)D_87F119DC + 0x24, *(s32 *)(*(u8 **)((u8 *)arg0 + 0xC) + 0x14));
+                ModelAnim_SetEventTrack((u8 *)D_87F119DC + 0x24, -1);
+                ModelAnim_SetEventTrack((u8 *)D_87F119DC + 0x24, *(s32 *)(*(u8 **)((u8 *)arg0 + 0xC) + 0x14));
                 return;
             }
             ModelAnim_SetResourceAnimation(*(s32 *)arg0, (u8 *)D_87F119DC + 0x24, anim);
@@ -423,7 +428,7 @@ void func_87E14898(void *arg0) {
 
 extern s32 ModelAnim_IsEventTrackDone(u8 *);
 extern u32 func_8003570C(void);
-extern void ModelAnim_SetEventTrack(u8 *, s32);
+extern void ModelAnim_SetEventTrack(void *, s32);
 void func_87E14984(void *arg0) {
     s32 sp1C;
     s32 sp18;
@@ -640,10 +645,10 @@ typedef struct { s32 id; u8 *owner; s32 unk8; s32 unkC; } Unk87E14FF4E;
 extern void func_87F0C094(void *, f32, f32, f32, f32, s32, s32);
 extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern void MainPool_FinalizeAllocation(s32);
-extern void *func_80037E9C(s32, void *);
-extern void func_80041E2C(void);
+extern void *GeoNode_CreateContainer(s32, void *);
+extern void PokeIcon_InitResourceArchives(void);
 extern void func_8004DDF4(s32);
 extern void func_87E11E48(void *, u8 *, s32);
 extern void func_8004C8C0(s32);
@@ -651,7 +656,7 @@ extern u8 *MainPool_AllocAligned(s32, s32, s32);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 extern s32 func_87F08E3C(s32, s32);
 extern void func_87F0252C(void *, u8 *, u8 *, s32);
-extern s32 func_80041C98(s32);
+extern s32 PokeIcon_AllocLoadContext(s32);
 extern u8 D_87E1EBE0[];
 extern u8 D_87E1EBF8[];
 extern u8 D_87E1B1B0[];
@@ -676,15 +681,15 @@ void func_87E14FF4(u8 *arg0, s32 arg1) {
     *(f32 *)(arg0 + 0x16C) = 0.0f;
     func_87F0C094(&D_87E1EC10, 0.0f, 45.0f, 0.0f, 900.0f, -0x11C7, 0);
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    *(s32 *)(arg0 + 0x170) = func_80040E80(pool, D_87E1B1B0);
+    *(s32 *)(arg0 + 0x170) = process_geo_layout(pool, D_87E1B1B0);
     MainPool_FinalizeAllocation(pool);
-    func_80037E9C(0, D_87E1EBE0);
-    func_80037E9C(0, D_87E1EBF8);
+    GeoNode_CreateContainer(0, D_87E1EBE0);
+    GeoNode_CreateContainer(0, D_87E1EBF8);
     for (i = 0; i < 0x12; i++) {
         *(s32 *)(arg0 + i * 0xC + 0x88) = 0;
         *(u8 *)(arg0 + i * 0xC + 0x90) &= 0xFF7F;
     }
-    func_80041E2C();
+    PokeIcon_InitResourceArchives();
     func_8004DDF4(0xDC);
     func_8004DDF4(0xDD);
     func_87E11E48(D_87E1EBE0, arg0 + 0x64, 9);
@@ -695,8 +700,8 @@ void func_87E14FF4(u8 *arg0, s32 arg1) {
     a = (Unk87E14FF4Elem *)MainPool_AllocAligned(pool, 0x330C, 4);
     b = (Unk87E14FF4Elem *)MainPool_AllocAligned(pool, 0x18C, 4);
     c = (Unk87E14FF4Elem *)MainPool_AllocAligned(pool, 0x318, 4);
-    *(s32 *)(arg0 + 0x54) = func_80040E80(pool, D_87E1ACE0);
-    *(s32 *)(arg0 + 0x58) = func_80040E80(pool, D_87E1AD14);
+    *(s32 *)(arg0 + 0x54) = process_geo_layout(pool, D_87E1ACE0);
+    *(s32 *)(arg0 + 0x58) = process_geo_layout(pool, D_87E1AD14);
     *(s32 *)(arg0 + 0x5C) = WidgetTree_RunMessagePanelSilent(pool, 0xDC);
     *(s32 *)(arg0 + 0x60) = WidgetTree_RunMessagePanelSilent(pool, 0xDD);
     dd = (Unk87E14FF4D *)MainPool_AllocAligned(pool, 0x108, 4);
@@ -713,7 +718,7 @@ void func_87E14FF4(u8 *arg0, s32 arg1) {
     }
     for (i = 0; i < 1; i++) {
         b[i].unk20 = (u8 *)&e[i];
-        e[i].id = func_80041C98(5);
+        e[i].id = PokeIcon_AllocLoadContext(5);
         e[i].owner = arg0;
         e[i].unk8 = 0;
     }

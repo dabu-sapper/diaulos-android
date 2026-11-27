@@ -1,5 +1,21 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_800495BC(s32, s32, const char*, ...);
+void func_800496A4(s32, s32);
+void func_8004972C(s32, s32, s32, s32);
+void func_800498C4(void);
+void func_800499EC(void);
+void* func_8004B7A4(s32);
+s32 func_8004C4B0(s32);
+void func_8AC00738(void);
+void func_8AC007B8(s32, s32, s32, s32);
+void func_8AC05F00(void*);
+s32 func_8AC0665C(s16*, s16);
+s32 func_8AC0672C(void*, s16);
+void func_8AF02F18(void*);
+
+
 
 #ifdef VERSION_US
 typedef struct {
@@ -98,7 +114,6 @@ extern void *func_8004C874(s32, s32);
 extern s32 func_8004C54C(s32, s32);
 extern void func_8AF02DA4(s32, s32);
 extern void func_8004C594(s32, s16);
-extern void _bzero(s32 *, s32);
 extern void *D_8AF27150;
 extern s32 D_8AF340C0;
 extern s32 D_8AF34138;
@@ -273,7 +288,6 @@ s32 func_8AF16EB0(u8 arg0) {
 /* mkdraft:func_8AF16EF0 begin */
 extern void *func_8004C874(s32, s32);
 extern s32 func_8004C54C(s32, s32);
-extern void _bzero(s32 *, s32);
 extern s16 D_8AF263C4[];
 extern char D_8AF345F0[];
 extern char D_8AF29910[];
@@ -381,7 +395,6 @@ void func_8AF171D8(s32 arg0) {
     func_8004C594(2, D_8AF34800);
 }
 
-extern void _bzero(s32 *, s32);
 extern s16 D_8AF347F4;
 extern s16 D_8AF347F6;
 extern u8 D_8AF34808;

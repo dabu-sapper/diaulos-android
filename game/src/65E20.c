@@ -40,11 +40,10 @@ extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
 extern s32 main_pool_alloc(s32, s32);
 extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
-extern void _bzero(void *, s32);
 extern void Audio_ResetModeSelector(void);
 extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern void func_80026938(u16);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern s32 func_800718B8(s32);
 extern u32 func_8006C714(void);
 extern s32 Game_SetState(s32);
@@ -70,7 +69,7 @@ void func_80065220(u32 arg0, s32 arg1) {
     case 1:
         func_80026938((u16) arg1);
         Audio_SetModeBlocking(8, 0, 1);
-        func_800355E4(3);
+        Audio_RequestIfChanged(3);
         sp38 = main_pool_alloc(0x9DC, 0);
         _bzero((void *) sp38, 0x9DC);
         sp34 = main_pool_alloc(0x490, 0);
@@ -175,15 +174,15 @@ void func_80065220(u32 arg0, s32 arg1) {
 }
 /* mkdraft:func_80065220 end */
 
-extern void func_800354B4(s32, s32, s32);
-extern void func_800355E4(s32);
+extern s32 Audio_SetModeBlocking(s32, s32, s32);
+extern void Audio_RequestIfChanged(s32);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
 extern u8 D_82000000;
 extern u8 fragment16_ROM_START;
 extern u8 fragment17_ROM_START;
 s32 func_800657B0(void) {
-    func_800354B4(1, 0, 0);
-    func_800355E4(0x24);
+    Audio_SetModeBlocking(1, 0, 0);
+    Audio_RequestIfChanged(0x24);
     return Fragment_LoadAndCall(((u32)((s32)&D_82000000 & 0x0FF00000) >> 20) - 0x10,
         &fragment16_ROM_START, &fragment17_ROM_START, 0, 0);
 }
@@ -212,7 +211,7 @@ void func_80065814(u32 arg0) {
     selection = choices.values[arg0 % 6U];
     func_80026938(selection);
     Audio_SetModeBlocking(8, 19, 0);
-    func_800355E4(90);
+    Audio_RequestIfChanged(90);
     Fragment_Load(((u32)((s32)D_81100000 & 0x0FF00000) >> 20) - 16,
         fragment27_ROM_START, fragment28_ROM_START);
     Fragment_Load(((u32)((s32)D_84400000 & 0x0FF00000) >> 20) - 16,
@@ -233,11 +232,11 @@ void func_80065974(u32 arg0) {
         Audio_ResetRequestId();
         return;
     case 1:
-        func_800354B4(6, 0, 0);
+        Audio_SetModeBlocking(6, 0, 0);
         func_800727D4(1);
         Audio_ResetRequestId();
         if (((arg0 >> 1) % 3U) == 2) {
-            func_800354B4(0, 0, 0);
+            Audio_SetModeBlocking(0, 0, 0);
             Game_State17_Boot();
         }
         return;

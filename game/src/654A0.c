@@ -66,7 +66,6 @@ s32 func_80064980(u8 arg0) {
     return result;
 }
 
-extern void _bzero(s32 *, s32);
 extern s8 D_80128B50;
 extern u8 D_80128B58;
 

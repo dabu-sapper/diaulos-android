@@ -3,7 +3,6 @@
 
 #ifdef VERSION_US
 extern s32 MainPool_AllocAligned(s32, s32, s32);
-extern void _bzero(s32, s32);
 s32 func_80071940(s32 arg0, s32 arg1) {
     if (arg1 == 0) {
         arg1 = MainPool_AllocAligned(arg0, 0xAA8, 4);

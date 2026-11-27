@@ -5,7 +5,7 @@
 extern f32 D_8011EA90;
 extern u8 D_8008FC20[];
 extern s16 *D_8008E778;
-extern void func_8001CA3C(void *);
+extern void AudioSequence_Disable(void *);
 void AudioChannel_Update(void *arg0, s32 updateVolume, s32 updateFrequency) {
     typedef struct { u8 frequency:1; u8 volume:1; u8 pan:1; u8 other:5; } ChannelUpdateFlags;
     typedef struct { u32 reserved:9; u32 volumeChanged:1; u32 panChanged:1; u32 rest:21; } ChannelWordFlags;
@@ -71,7 +71,7 @@ void AudioSequence_Update(u8 *sequence) {
         (*(u16 *)(sequence + 0x12))--;
         if (*(u16 *)(sequence + 0x12) == 0) {
             if (sequence[1] == 2) {
-                func_8001CA3C(sequence);
+                AudioSequence_Disable(sequence);
                 return;
             }
         }

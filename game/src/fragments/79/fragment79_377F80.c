@@ -1,5 +1,12 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_84100030(u8*, u32);
+s32 func_84100054(u8*, s32);
+void func_84100348(u8*);
+u8 func_8411E244(void*, s32);
+
+
 
 #ifdef VERSION_US
 extern s32 D_84190180;
@@ -27,7 +34,7 @@ void func_84108728(void) {
 #ifdef CC_CHECK
     func_841086F0(0, NULL, NULL); // retail passes whatever is in a0-a2
 #else
-    func_841086F0();
+    func_841086F0(PORT_MISSING_ARG, PORT_MISSING_ARG, PORT_MISSING_ARG);
 #endif
     D_84190188 = 0;
 }
@@ -97,7 +104,7 @@ void func_841088CC(s32 arg0) {
 #ifdef CC_CHECK
     func_841086F0(0, NULL, NULL); // retail passes whatever is in a0-a2
 #else
-    func_841086F0();
+    func_841086F0(PORT_MISSING_ARG, PORT_MISSING_ARG, PORT_MISSING_ARG);
 #endif
     D_84190188 = 1;
     if (arg0 == 0x5B) {
@@ -653,14 +660,14 @@ void func_841098C0(s32 arg0) {
 }
 
 /* mkdraft:func_841098FC begin */
-extern s32 func_8003C9B8(u8 *, s16, ParticleVec3f *);
+extern s32 GeoRender_FindAnchorPosition(s32, s16, s32);
 extern f32 func_8411E1BC(u8 *);
 extern s32 func_8411E1F8(s32);
 
 
 
 void func_841098FC(ParticleVec3f *arg0) {
-    if (func_8003C9B8(D_8419019C, func_8411E22C(D_8419019C), arg0) == 0) {
+    if (GeoRender_FindAnchorPosition(D_8419019C, func_8411E22C(D_8419019C), arg0) == 0) {
         arg0->x = *(f32 *)(D_8419019C + 0x24);
         arg0->z = *(f32 *)(D_8419019C + 0x2C);
     }

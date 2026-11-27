@@ -1,6 +1,22 @@
 #include "global.h"
 #include "controller.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void Gfx_FreeDisplayListBuffers(void);
+void Util_Free(s32);
+u8* func_80047588(s32, s32);
+void func_80047610(void);
+void func_800495F8(s32, s32, s32, const char*, ...);
+void func_800496A4(s32, s32);
+void func_8004972C(s32, s32, s32, s32);
+void func_800498C4(void);
+void func_800499EC(void);
+s32 func_8004C09C(u16);
+void func_8004C398(void);
+void func_80057944(u8);
+void GfxImage_FillRectangle(Gfx**, s32, s32, s32, s32, u16);
+
+
 
 #ifdef VERSION_US
 typedef struct { u16 unk00; u8 unk02; u8 unk03; u8 unk04; } Frag41_Input;
@@ -204,7 +220,7 @@ extern char D_88C01A44[];
 extern char* D_88C01830[];
 
 void func_88C006B8(void) {
-    func_80007444(&D_800D0510, 50, 90, 293, 155, 0x7C67);
+    GfxImage_FillRectangle(&D_800D0510, 50, 90, 293, 155, 0x7C67);
     func_800498C4();
     func_800496A4(16, 2);
     func_8004972C(0x32, 0x80, 0xFF, 0xFF);
@@ -431,7 +447,7 @@ void func_88C00CE4(f32 arg0, s32 arg1) {
 extern u8 D_80094E38[];
 extern void GfxImage_FillCurrent(void *arg0, u16 arg1);
 extern s32 func_80008648(void);
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern s32 func_8004C990(s32 arg0, s32 arg1);
 extern s32 func_8004D19C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern void func_88C006B8(void);
@@ -451,7 +467,7 @@ void func_88C0107C(s32 arg0) {
     state = (Frag41_Input *)D_88C01A60;
     index = state->unk00 % 7;
     func_88C00AB0(arg0);
-    func_800088DC();
+    BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 1);
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_8004D19C(0x1C3, 0x2D, func_8004C990(0x1C3, 0), 0, 0);

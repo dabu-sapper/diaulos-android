@@ -1,6 +1,16 @@
 #include "global.h"
 #include "controller.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void Gfx_FreeDisplayListBuffers(void);
+s32 StageFade_StartFromOpaque(s32);
+void func_800086A4(s32);
+u8* func_80047588(s32, s32);
+void func_80047610(void);
+s32 func_8004C09C(u16);
+void func_80064D28(void);
+
+
 
 #ifdef VERSION_US
 s32 func_8FD00020(f32 arg0) {
@@ -214,7 +224,7 @@ void func_8FD008BC(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_8FD008E8(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s32 temp_v0;
     s32 temp_a2;
@@ -223,7 +233,7 @@ void func_8FD008E8(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     temp_a3 = arg3;
     if ((temp_a2 >= 7) && (temp_a3 >= 7)) {
         temp_v0 = temp_a2 - 6;
-        func_80044270((s16)(arg0 + 2), (s16)(arg1 + 2), (s16)temp_v0, (s16)(temp_a3 - 6), 0, 0, (0x10000 / temp_v0) & 0xFFFF, 0, 0);
+        GfxRect_DrawTextured((s16)(arg0 + 2), (s16)(arg1 + 2), (s16)temp_v0, (s16)(temp_a3 - 6), 0, 0, (0x10000 / temp_v0) & 0xFFFF, 0, 0);
     }
 }
 #endif
@@ -914,7 +924,6 @@ void func_8FD01DA8(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void _bzero(u8 *, s32);
 extern void func_8FD01B90();
 extern void func_8FD01DA8(u8 *);
 void func_8FD01E58(s32 arg0) {

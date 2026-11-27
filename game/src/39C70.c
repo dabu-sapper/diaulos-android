@@ -353,7 +353,7 @@ void func_8003A4CC(S1_GraphNode *arg0) {
 
     D_80094908 = arg;
     if ((arg->unk_CC.unk_00 != 1) && (arg->unk_00.unk_0C != NULL)) {
-        func_8003A2C8(&arg->unk_00);
+        Geo_ProcessNodeChildren(&arg->unk_00);
     }
     GeoOverlay_Draw(&arg->unk_CC, temp_s2);
     Gfx_ApplyScissorRect(&D_800D0510);
@@ -526,9 +526,9 @@ void Geo_NodeUpdateLights(S1_GraphNode *root) {
 
 /* mkdraft:func_8003B350 begin */
 extern u8 D_1000D90[];
-extern void func_800390D8(Mtx *);
-extern void func_8003D888(s16, Mtx *);
-extern void func_8003A370(s32);
+extern void GeoRender_CommitMatrix(Mtx *);
+extern void GeoRender_SubmitMaterial(s16, Mtx *);
+extern void Geo_PrepareShadowChildren(s32);
 
 
 
@@ -545,8 +545,8 @@ void func_8003B350(u8 *arg0) {
         Vec3s_SetComponents(&rotation, 0, *(s16 *)((u8 *)D_8009491C + 0x20), 0);
         MtxF_SetRotationTranslationF(((SceneTransformPool *)&D_80124F68)->matrices[((SceneTransformPool *)&D_80124F68)->top + 1].mf, &position, &rotation);
         ((SceneTransformPool *)&D_80124F68)->top++;
-        func_800390D8(NULL);
-        func_8003D888(0, ((SceneTransformPool *)&D_80124F68)->stack[((SceneTransformPool *)&D_80124F68)->top]);
+        GeoRender_CommitMatrix(NULL);
+        GeoRender_SubmitMaterial(0, ((SceneTransformPool *)&D_80124F68)->stack[((SceneTransformPool *)&D_80124F68)->top]);
         func_8003DA20((s32)D_1000D90, 1);
         ((SceneTransformPool *)&D_80124F68)->top--;
     }
@@ -555,9 +555,9 @@ void func_8003B350(u8 *arg0) {
     ((u8 **)&D_8009491C)[1] = arg0;
     for (index = 0; index < 128; index++) D_80124D68[index] = 0;
     if (*(u16 *)(arg0 + 0x28) & 1) {
-        func_8003A370((s32)arg0);
+        Geo_PrepareShadowChildren((s32)arg0);
     }
-    func_8003A2C8(arg0);
+    Geo_ProcessNodeChildren(arg0);
     D_80094920 = NULL;
 }
 /* mkdraft:func_8003B350 end */

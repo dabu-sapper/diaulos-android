@@ -1,5 +1,9 @@
 #include "229E0.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_80018810(void);
+
+
 #ifdef VERSION_US
 
 extern s32 D_80090B94;

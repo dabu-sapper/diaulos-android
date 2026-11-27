@@ -296,7 +296,7 @@ void func_800102BC(s32 arg0) {
     }
 }
 
-extern void func_8001CA3C(s32);
+extern void AudioSequence_Disable(s32);
 void func_80010334(s32 arg0)
 {
   s32 index;
@@ -307,7 +307,7 @@ void func_80010334(s32 arg0)
     {
       if (((((u32) (*((s32 *) (D_8011BE90 + (index * 0x160) + 0x346C)))) >> 31) != 0) && (arg0 == *((u8 *) (D_8011BE90 + (index * 0x160) + 0x3470))))
       {
-        func_8001CA3C(*((s32 *) ((D_8011BE90 + (index * 4)) + 0x604C)));
+        AudioSequence_Disable(*((s32 *) ((D_8011BE90 + (index * 4)) + 0x604C)));
       }
       index++;
     }
@@ -360,7 +360,7 @@ s32 func_800104A0(void *arg0, s32 arg1) {
 #endif
     s32 result = GbApu_Alloc(arg0, arg1);
     if (result != 0) {
-        result = func_800103C8(result, arg1);
+        result = func_800103C8(result /* PORT: extra argument dropped: arg1 */);
     }
     return result;
 }
@@ -371,7 +371,7 @@ s32 func_800104D8(void *arg0, s32 arg1) {
 #endif
     s32 result = func_80010510(arg0, arg1);
     if (result != 0) {
-        result = func_800103C8(result, arg1);
+        result = func_800103C8(result /* PORT: extra argument dropped: arg1 */);
     }
     return result;
 }

@@ -194,7 +194,6 @@ extern u8 D_8800ED50[];
 extern u8 D_88234758[];
 extern u8 *D_882347C4;
 extern void *Util_Malloc(s32 arg0);
-extern void _bzero(void *, s32);
 extern s32 func_80049290(s32 font, s32 flags, s32 text);
 extern s32 func_88002958();
 extern s32 func_88002AA8();

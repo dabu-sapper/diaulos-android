@@ -1,5 +1,11 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+char* HAL_Memset(char*, s32, u32);
+s32 Pokemon_GetDisplaySpecies(void *); // the declaration this file uses below
+void func_80049C70(s32*, s32*, u8*);
+
+
 /* Exact declarations visible before this split in the original translation unit. */
 extern u8 *D_84195200[];
 extern void func_84134CBC(u8, u8);
@@ -12,7 +18,7 @@ extern void func_84135B00(u16);
 extern void func_84136218(u8, u8);
 extern s32 func_841360C0(u8, s16, u16, u8, u8);
 extern void func_84136D40(u8);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 extern u8 * D_84195208[];
 extern void *D_841951F8[];
@@ -51,20 +57,20 @@ extern void func_8413425C(void);
 extern void func_8413425C(void);
 extern void func_84131760(void);
 extern void func_841383B4(u8,u8,u8);
-extern void func_84126CD0(void);
+extern void BattleMove_ResolveSelectedMoves(void);
 extern void func_841343FC(void);
 extern s32 D_841951DC;
 extern void func_84133440(void);
 extern u8 func_84134098(u8 arg0);
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_841362C8(u8 arg0);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern s32 D_841951C8;
 extern void * D_841951F0;
 extern void * D_841951F8[];
 extern u8 * D_84195208[];
 void func_84137DB8(void);
-void func_841347A0(void *arg0){u8 v;func_8413425C();func_84137DB8();((u8*)D_841951F0)[0x9C7]=(u8)0;do{((u8*)D_84195208[0])[0x28]=(u8)0;((u8*)D_84195208[1])[0x28]=(u8)0;((u8*)D_841951F8[0])[0x10]=(u8)0;((u8*)D_841951F8[1])[0x10]=(u8)0;D_841951C8=0;func_841362C8((u8)0);func_841362C8((u8)1);func_84131760();func_84137DB8();v=(u8)func_84134098((u8)0);func_841383B4((u8)v,(u8)func_84134098((u8)1),(u8)0);func_84126CD0();func_84134CBC((u8)0,(u8)0x5A);func_84136CA8();func_841343FC();func_84133440();func_84137DB8();}while(D_841951DC==0);}
+void func_841347A0(void *arg0){u8 v;func_8413425C();func_84137DB8();((u8*)D_841951F0)[0x9C7]=(u8)0;do{((u8*)D_84195208[0])[0x28]=(u8)0;((u8*)D_84195208[1])[0x28]=(u8)0;((u8*)D_841951F8[0])[0x10]=(u8)0;((u8*)D_841951F8[1])[0x10]=(u8)0;D_841951C8=0;func_841362C8((u8)0);func_841362C8((u8)1);func_84131760();func_84137DB8();v=(u8)func_84134098((u8)0);func_841383B4((u8)v,(u8)func_84134098((u8)1),(u8)0);BattleMove_ResolveSelectedMoves();func_84134CBC((u8)0,(u8)0x5A);BattleRecord_AdvanceWriteSlot();func_841343FC();func_84133440();func_84137DB8();}while(D_841951DC==0);}
 #endif
 
 #ifdef VERSION_US
@@ -440,7 +446,6 @@ void func_84135338(u8 arg0) {
 extern u16 D_84199D86;
 extern u8 D_8418615C, D_8419A006, D_8419A007, D_84199D82;
 extern u8 D_84199D80[];
-extern void _bzero(void *, s32);
 extern void BattleSnapshot_InitializeHeader(u8 *, u8, u8);
 extern u8 * D_84195200[];
 extern void * D_84195204;
@@ -1265,7 +1270,7 @@ void BattleSnapshot_AdvanceSideChanges(void) {
 
 #ifdef VERSION_US
 extern void func_8002B5B0(u8, u32);
-extern void func_8002B490(u8);
+extern void Audio_RequestSlot(u8);
 extern void func_8002BE44(u8);
 extern void func_8002C2A0(u16);
 
@@ -1284,7 +1289,7 @@ void func_84137404(u8 arg0, u16 arg1) {
         case 19:
         case 20:
         case 21:
-            func_8002B490(arg0);
+            Audio_RequestSlot(arg0);
             break;
         case 111:
             func_8002BE44(arg0);
@@ -3213,7 +3218,7 @@ f32 func_8413D358(u8 arg0) {
 #endif
 
 M2C_UNK func_80008648();                            /* extern */
-M2C_UNK func_800088DC();                            /* extern */
+M2C_UNK BgStage_DrawFrame();                            /* extern */
 M2C_UNK func_8002B1CC();                            /* extern */
 M2C_UNK func_80064D28();                            /* extern */
 M2C_UNK func_8410A608();                            /* extern */
@@ -3243,7 +3248,7 @@ void func_8413D37C(void) {
         func_84147228(0x1A, 0U, 0, 5, 3);
     } else {
         func_84134CBC(0U, 0x65U);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
     }
     func_84147228(0x18, 0U, 0, 7, 1);
     func_84134920();
@@ -3275,7 +3280,7 @@ void func_8413D37C(void) {
         BattleSnapshot_UpdateDisplay();
         BattleSnapshot_AdvanceSideChanges();
         func_84137CA4();
-        func_800088DC();
+        BgStage_DrawFrame();
         if (D_84186170 != 0) {
             func_8410A884();
         } else {
@@ -3313,13 +3318,11 @@ void func_8413D37C(void) {
 #endif
 
 #ifdef VERSION_US
-extern void _bcopy(void *, void *, s32);
-extern s32 func_80064728(void *);
+extern s32 Pokemon_GetDisplaySpecies(void *);
 extern u8 func_8006397C(u8);
 extern u8 func_800639C0(u8);
 extern ColorAdjustment func_8003F5AC(u8 *);
-extern void _bzero(void *, s32);
-void func_8413D6D4(u8 *arg0, u8 *arg1) { u8 i; _bzero(arg0, 0x54); arg0[0] = arg1[0]; *(u16 *)(arg0 + 0x2C) = func_80064728(arg1); arg0[1] = func_8006397C(arg0[0]); arg0[2] = func_800639C0(arg0[0]); _bcopy(arg1 + 2, arg0 + 5, 4); _bcopy(arg1 + 0x18, arg0 + 9, 4); *(u16 *)(arg0 + 0x2E) = *(u16 *)(arg1 + 0x16); _bcopy(arg1 + 0x2A, arg0 + 0x32, 0xA); _bcopy(arg1 + 0x2A, arg0 + 0x3C, 0xA); for (i = 0; i < 7; ++i) *(arg0 + i + 0x1E) = 7; *(ColorAdjustment *)(arg0 + 0x50) = func_8003F5AC(arg1); }
+void func_8413D6D4(u8 *arg0, u8 *arg1) { u8 i; _bzero(arg0, 0x54); arg0[0] = arg1[0]; *(u16 *)(arg0 + 0x2C) = Pokemon_GetDisplaySpecies(arg1); arg0[1] = func_8006397C(arg0[0]); arg0[2] = func_800639C0(arg0[0]); _bcopy(arg1 + 2, arg0 + 5, 4); _bcopy(arg1 + 0x18, arg0 + 9, 4); *(u16 *)(arg0 + 0x2E) = *(u16 *)(arg1 + 0x16); _bcopy(arg1 + 0x2A, arg0 + 0x32, 0xA); _bcopy(arg1 + 0x2A, arg0 + 0x3C, 0xA); for (i = 0; i < 7; ++i) *(arg0 + i + 0x1E) = 7; *(ColorAdjustment *)(arg0 + 0x50) = func_8003F5AC(arg1); }
 #endif
 
 #ifdef VERSION_US
@@ -3624,7 +3627,7 @@ M2C_UNK Asset_LoadToSegment(u32, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK StageFade_StartFromOpaque(M2C_UNK);         /* extern */
-s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+s32 StageContext_Allocate(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_80008514(s32);                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
 M2C_UNK func_80035424(M2C_UNK);                     /* extern */
@@ -3648,7 +3651,7 @@ u8 func_8413E2EC(s32 arg0, s32 arg1) {
 
     main_pool_push_state(0x504D4254);
     Gfx_InitDisplayListBuffers(0x20000, 0);
-    sp24 = func_800082E0(0, 1, 3, 1, 2, 1);
+    sp24 = StageContext_Allocate(0, 1, 3, 1, 2, 1);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_8004C09C(0x43);
     Battle_InitState(arg0, arg1);

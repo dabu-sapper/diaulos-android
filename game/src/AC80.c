@@ -1,5 +1,10 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 HAL_Printf(s16, s16, const char*, ...);
+s32 StageContext_IsHighResolution(void);
+
+
 
 #ifdef VERSION_US
 /* mkdraft:profiler_log_worker_time begin */
@@ -12,7 +17,6 @@ void profiler_log_worker_time(s32 arg0) {
     } ProfilerRecordWorker;
     extern u8 D_800D0F90;
     extern OSTime D_800CDA28;
-    extern OSTime osGetTime(void);
     if (arg0 == 0) {
         ((ProfilerRecordWorker *)&D_800D0F90)[*(s16 *)((u8 *)&D_800D0F90 + 0x25A)].times[arg0] = D_800CDA28;
     } else {
@@ -30,7 +34,6 @@ void profiler_log_worker_time(s32 arg0) {
 /* mkdraft:profiler_log_worker_time end */
 
 extern u8 D_800D0F90;
-extern OSTime osGetTime(void);
 typedef struct {
     s16 count;
     u8 pad[0x46];
@@ -47,7 +50,6 @@ void profiler_log_thread4_time(void) {
 }
 
 extern u8 D_800D0F90;
-extern OSTime osGetTime(void);
 typedef struct {
     s16 pad0;
     s16 count;
@@ -71,7 +73,6 @@ OSTime profiler_log_gfx_time(s32 arg0) {
 }
 
 extern u8 D_800D0F90;
-extern OSTime osGetTime(void);
 typedef struct {
     s16 pad0;
     s16 count;
@@ -320,7 +321,6 @@ void func_8000B0F0(void) {
     HAL_Printf(240, 220, D_800A1CE8, (profiler_2->gfxTimes[2] - profiler_2->gfxTimes[0]) * D_800A1CFC);
 }
 
-extern void _bzero(s32 *, s32);
 extern u8 D_800D0F90;
 
 void clear_profiler_data(void) {

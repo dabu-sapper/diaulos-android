@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+char* HAL_Memset(char*, s32, u32);
+
+
 
 #ifdef VERSION_US
 
@@ -118,7 +122,6 @@ s32 GbPak_ReadWriteRam(u8 port, u16 flags, s32 address, u8 *buffer, s32 size) {
 extern u8 D_801283B0;
 extern s32 GbPak_ReadCommand();
 extern s32 GbPak_WriteCommand();
-extern s32 _bcmp(const void *, const void *, s32);
 s32 GbPak_VerifyPattern(s32 arg0, u8 *arg1) {
     struct {
         u8 leading[8];

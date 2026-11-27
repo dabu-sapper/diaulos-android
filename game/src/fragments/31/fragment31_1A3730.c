@@ -9,7 +9,6 @@ typedef struct {
 extern F31TextMask D_88006020;
 extern void *func_8004C874(s32, s32);
 extern s32 func_882025B4(s32, u8);
-extern void _bzero(void *, s32);
 extern void LabPC_OpenMessageDialog(s8 *title, s16 x, s16 y, s32 style, u8 red, u8 green, u8 blue, u8 delay,
                                     u8 kind, s32 *done, s32 *cancel, s32 *extra, void (*callback)(void));
 extern s32 D_880068B4;

@@ -1,6 +1,11 @@
 #include "global.h"
 
-extern void func_87E0D520(void *);
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_87E126B4(s32);
+void func_87F0D5B8(u8*);
+
+
+extern void ListSlots_UpdateAlternatingAnimations(void *);
 extern void func_87E0C5E4(void *);
 extern void func_87E12BE8(void *);
 extern void func_87E15324(void *);
@@ -59,7 +64,7 @@ void func_87E07CB0(void) {
 
 /* mkdraft:func_87E07CD0 begin */
 extern s32 func_8003514C();
-extern void func_800279C4(s32);
+extern void Audio_PlayDefaultSound(s32);
 extern void func_87E07C90();
 extern void func_87E07CB0();
 extern void *D_80087200;
@@ -84,7 +89,7 @@ void func_87E07CD0(void) {
             if (value == D_87E1A180[*p]) {
                 ++*p;
                 if (*p == 0x1E) {
-                    func_800279C4(0xCF0C);
+                    Audio_PlayDefaultSound(0xCF0C);
                     func_87E07CB0();
                     var_v1 = *(u16 *)((u8 *)D_80087200 + 8);
                     *p = 0;
@@ -95,7 +100,7 @@ void func_87E07CD0(void) {
             if (var_v1 == D_87E1A1BC[*q]) {
                 ++*q;
                 if (*q == 0x1E) {
-                    func_800279C4(0xCF0C);
+                    Audio_PlayDefaultSound(0xCF0C);
                     func_87E07C90();
                     *q = 0;
                 }
@@ -487,7 +492,7 @@ void func_87E085CC(u8 *arg0, s32 arg1) {
         if (func_87E0835C(arg0, arg1)) *(s32 *)((u8 *)arg0 + 0x14) = 2;
         else *(s32 *)((u8 *)arg0 + 0x14) = 3;
     }
-    func_87E0D520((u8 *)arg0 + 0x8C);
+    ListSlots_UpdateAlternatingAnimations((u8 *)arg0 + 0x8C);
     func_87E0C5E4((u8 *)arg0 + 0x60);
     func_87E10EA8(36);
     func_87E10F2C(0);
@@ -804,7 +809,7 @@ s32 func_87E08E8C(u8 *state, s32 port, u32 threshold) {
 
 /* mkdraft:func_87E08EF0 begin */
 extern s32 func_80001FF0(void);
-extern void func_800279C4(s32);
+extern void Audio_PlayDefaultSound(s32);
 extern s32 func_87E0C664(s32 *);
 extern s32 ListSlots_UpdateState(u8 *);
 extern u8 *func_87E016C8(void);
@@ -848,7 +853,7 @@ void func_87E08EF0(void *arg0) {
         case 0:
             if (*(u32 *)((u8 *)arg0 + 0x7B8) >= 31) {
                 if (pressed & 0x8000) {
-                    func_800279C4(0xCF02);
+                    Audio_PlayDefaultSound(0xCF02);
                     func_87E0D8EC((u8 *)arg0 + 0x8C);
                     *(s32 *)((u8 *)arg0 + 8) = 1;
                 }
@@ -891,7 +896,7 @@ void func_87E08EF0(void *arg0) {
                     func_87E10F50(-1);
                     func_87E10EA8(-1);
                     func_87E10F2C(-1);
-                    func_800279C4(0xCF02);
+                    Audio_PlayDefaultSound(0xCF02);
                 }
                 if (*(s32 *)((u8 *)arg0 + 8) == 3) {
                     func_87E17DAC((u8 *)arg0 + 0x7BC, *(s8 *)((u8 *)arg0 + 0x494));
@@ -970,7 +975,7 @@ void func_87E08EF0(void *arg0) {
                     func_87E10F50(-1);
                     func_87E10EA8(-1);
                     func_87E10F2C(-1);
-                    func_800279C4(0xCF02);
+                    Audio_PlayDefaultSound(0xCF02);
                     func_87E0168C(3, 0x8C, 0xA);
                 }
             }
@@ -1006,7 +1011,7 @@ void func_87E094C0(void *arg0) {
 
 /* mkdraft:func_87E09514 begin */
 extern s32 func_80001FF0(void);
-extern void func_800279C4(s32);
+extern void Audio_PlayDefaultSound(s32);
 extern s32 func_87E07ED8(s32);
 extern s32 func_87E08E8C(u8 *, s32, u32);
 extern void func_87E085CC(u8 *, s32);
@@ -1042,7 +1047,7 @@ void func_87E09514(F63_088E0_Owner *arg0) {
         func_87E10EA8(-1);
         func_87E10F2C(-1);
         arg0->mode = 5;
-        func_800279C4(0xCF02);
+        Audio_PlayDefaultSound(0xCF02);
         return;
     }
     func_87E11B30(sp18);
@@ -1052,7 +1057,7 @@ void func_87E09514(F63_088E0_Owner *arg0) {
 
 /* mkdraft:func_87E09654 begin */
 extern s32 func_80001FF0(void);
-extern void func_800279C4(s32);
+extern void Audio_PlayDefaultSound(s32);
 extern s32 func_87E0C664(s32 *);
 extern s32 ListSlots_UpdateState(u8 *);
 extern void func_87E0168C(s32, s32, s32);
@@ -1174,7 +1179,7 @@ block_18:
                 func_87E10EA8(-1);
                 func_87E10F2C(-1);
                 *(u32 *)(arg0 + 0xC) = 5;
-                func_800279C4(0xCF02);
+                Audio_PlayDefaultSound(0xCF02);
             } else {
                 func_87E11B30(sp3C);
                 func_87E10F50(0);
@@ -1226,10 +1231,10 @@ s32 func_87E09BDC(void *arg0, s32 arg1) {
 
 extern s32 func_80001FF0(void);
 extern void func_80027774(u16, u8);
-extern void func_800279C4(s32);
+extern void Audio_PlayDefaultSound(s32);
 extern s32 func_87E0C664(s32 *);
 extern void func_87E0D6BC(void *);
-extern s32 func_87E0E88C(void *);
+extern s32 ListSlots_UpdateState(u8 *);
 extern void func_87E15478(s32);
 extern void func_87E154E4(s32);
 extern void func_87E14F98(s32);
@@ -1242,7 +1247,7 @@ void func_87E09C20(s32 arg0) {
 
     func_87E14F98(arg0 + 0x644);
     sp2C = func_87E0C664((s32 *)((u8 *)arg0 + 0x60));
-    var_v1 = func_87E0E88C((u8 *)arg0 + 0x8C);
+    var_v1 = ListSlots_UpdateState((u8 *)arg0 + 0x8C);
     if ((sp2C == 0) && (var_v1 == 0)) {
         if (*(u32 *)((u8 *)arg0 + 0x7B8) == 1) {
             func_80021ED8(0x39);
@@ -1296,7 +1301,7 @@ void func_87E09C20(s32 arg0) {
                 func_87E10F2C(0);
                 break;
             }
-            func_800279C4(0xCF02);
+            Audio_PlayDefaultSound(0xCF02);
             func_80021ED8(0x4F);
         }
     } else {
@@ -1356,7 +1361,7 @@ void func_87E09F20(u8 *arg0) {
                     func_87E10EA8(41);
                     func_87E10F2C(0);
                 }
-                func_800279C4(0xCF02);
+                Audio_PlayDefaultSound(0xCF02);
             }
         }
         func_87E07CD0();
@@ -1445,7 +1450,7 @@ void func_87E0A2D4(void *arg0) {
         }
         if (result != 0) {
             *(s32 *)((u8 *)arg0 + 4) = 8;
-            func_800279C4(0xCF02);
+            Audio_PlayDefaultSound(0xCF02);
             func_80021ED8(72);
             func_87E10F50(-1);
             func_87E10EA8(-1);

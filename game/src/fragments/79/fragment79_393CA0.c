@@ -1,5 +1,13 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+char* HAL_Memset(char*, s32, u32);
+s32 func_800636C0(u8, u8);
+u8 func_8006397C(u8);
+u8 func_800639C0(u8);
+s32 func_80064474(u8, u16);
+
+
 /* Existing retail debug literal immediately preceding this TU's early tables. */
 #ifdef VERSION_US
 const char D_8418AD80[] = "SendFightThread\n";
@@ -202,7 +210,7 @@ void func_841249D8(u8 arg0) {
 #ifdef VERSION_US
 extern u8 D_841951BF;
 extern void func_84136D40(u8);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 void func_84124A14(u8 arg0) {
     if (D_841951E6 == 2) {
         func_84136678(arg0, -1);
@@ -210,7 +218,7 @@ void func_84124A14(u8 arg0) {
         func_84134DD8(D_841951BF);
         func_84134CBC(arg0, 0x27);
         func_84136D40(3);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
     }
 }
 #endif
@@ -1147,14 +1155,14 @@ extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8 arg0, s16 arg1);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern s32 D_841951C8;
 void func_841268A0(void) {
     func_84136678(D_841951BC, -1);
     func_84135B00(0x5C);
     func_84134CBC(D_841951BC, 1);
-    func_84136CA8();
+    BattleRecord_AdvanceWriteSlot();
     D_841951D1 = 0;
     func_841265EC();
     BattleDamage_AccumulateBaseDamage();
@@ -1195,7 +1203,7 @@ extern u8 D_841951BF;
 extern u8 *D_84195208[];
 extern void func_84136678(u8, s16);
 extern void func_84135B00(u16);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 void func_84126A90(u8 arg0, u8 arg1, u8 arg2) {
     func_84136678(arg0, -1);
     if ((arg2 != 0) && (D_84195208[arg1][0xD] & 4)) {
@@ -1204,7 +1212,7 @@ void func_84126A90(u8 arg0, u8 arg1, u8 arg2) {
         func_84135B00(0xA4);
     }
     func_841246AC(arg1, D_841951BF);
-    func_84136CA8();
+    BattleRecord_AdvanceWriteSlot();
 }
 #endif
 
@@ -1217,7 +1225,7 @@ void func_84126B1C(u8 arg0, u8 arg1, u8 arg2) {
         func_84135B00(0x55);
     }
     func_841246AC(arg1, D_841951BF);
-    func_84136CA8();
+    BattleRecord_AdvanceWriteSlot();
 }
 #endif
 
@@ -1227,7 +1235,7 @@ void func_84126BA8(u8 arg0) {
     func_84136678(arg0, -1);
     func_84135B00(0xB5U);
     func_841246AC((1 - arg0) & 0xFF, D_841951BF);
-    func_84136CA8();
+    BattleRecord_AdvanceWriteSlot();
 }
 #endif
 
@@ -1236,7 +1244,7 @@ void func_84126BFC(u8 arg0) {
     func_84136678(arg0, -1);
     func_84135B00(0xB5U);
     func_84124594(arg0);
-    func_84136CA8();
+    BattleRecord_AdvanceWriteSlot();
 }
 #endif
 
@@ -1244,7 +1252,7 @@ void func_84126BFC(u8 arg0) {
 extern void func_841246AC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8 arg0, s16 arg1);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BF;
 extern u8 * D_8419520C[];
 void func_84126C3C(u8 arg0) {
@@ -1255,7 +1263,7 @@ void func_84126C3C(u8 arg0) {
         func_84135B00(0xB5);
     }
     func_841246AC((1 - arg0) & 0xFF, D_841951BF);
-    func_84136CA8();
+    BattleRecord_AdvanceWriteSlot();
 }
 #endif
 
@@ -1693,7 +1701,7 @@ void func_84127B00(void) {
         func_84135B00(0x92);
     }
     func_84134CBC(D_841951BC, 5);
-    func_84136CA8();
+    BattleRecord_AdvanceWriteSlot();
     func_841254E0();
 }
 #endif
@@ -1861,7 +1869,7 @@ void func_84128204(void)
       while (temp_v0_2 < 217);
     }
     // FAKE: xor-0 arithmetic nop; the promotion web its conversion node creates claims a
-    // uopt walk slot (the zero-instruction-temp family - see func_80019C08's documented xor-0).
+    // uopt walk slot (the zero-instruction-temp family - see AudioNote_SetResamplingRate's documented xor-0).
     D_841951C8 = ((s32) ((new_var = var_v1 ^ 0) * D_841951C8)) / 255;
     new_var2 = D_841951C8;
     // FAKE: multiply-by-zero spells the zero constant as an expression tree, keeping the
@@ -2036,7 +2044,7 @@ void func_841288DC(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8412D8C8(void);
+extern void BattleAnim_Table_84185F10_042(void);
 extern u8 func_80063660(u8);
 extern u8 func_80063690(u8);
 extern u8 func_84125080(void);
@@ -2055,14 +2063,14 @@ void func_84128954(void) {
 
     D_841951E7 = 0;
     if (D_84195208[D_841951BD][0xD] & 0x20) {
-        func_8412D8C8();
+        BattleAnim_Table_84185F10_042();
         if (D_841951D4 == 1) {
             D_841951E7 = 1;
         }
     } else if (func_80063660(D_841951C6) == 0x4F) {
         chance = func_80063690(D_841951C6);
         if (func_84125080() < chance) {
-            func_8412D8C8();
+            BattleAnim_Table_84185F10_042();
             if (D_841951D4 == 1) {
                 D_841951E7 = 2;
             }
@@ -2141,7 +2149,7 @@ extern void func_84134DD8(u8 arg0);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
 extern u8 D_841951BF;
@@ -2159,14 +2167,14 @@ void func_84128B4C(void) {
                 func_84136678(D_841951BD, -1);
                 func_84135B00(0x83);
                 func_84124768(D_841951BC);
-                func_84136CA8();
+                BattleRecord_AdvanceWriteSlot();
             }
             *(u16 *)(D_84195200[D_841951BC] + 0x26) = 0;
         }
         if (D_841951BF == 0xFB) {
             func_84134CBC(D_841951BC, 0x28);
             func_84134DD8(D_841951BF);
-            func_84136CA8();
+            BattleRecord_AdvanceWriteSlot();
         }
         func_841254E0();
     }
@@ -2177,7 +2185,7 @@ void func_84128B4C(void) {
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BD;
 extern u8 D_841951D2;
 extern u8 * D_84195208[];
@@ -2190,7 +2198,7 @@ void func_84128CB8(void) {
                 func_84136678(D_841951BD, -1);
                 func_84135B00(0x43);
                 func_84134CBC(D_841951BD, 0x41);
-                func_84136CA8();
+                BattleRecord_AdvanceWriteSlot();
             }
         }
     }
@@ -2322,7 +2330,7 @@ extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8 arg0, s16 arg1);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern u8 D_841951BF;
 extern s32 D_841951C8;
@@ -2358,7 +2366,7 @@ void func_84129180(void) {
             func_84134CBC(D_841951BC, 0x4A);
             break;
     }
-    func_84136CA8();
+    BattleRecord_AdvanceWriteSlot();
 }
 #endif
 
@@ -2367,7 +2375,7 @@ extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern s32 D_841951C8;
 extern u8 * D_84195200[];
@@ -2381,7 +2389,7 @@ void func_841292C4(void) {
     func_84136678(D_841951BC, -1);
     func_84135B00(0xBE);
     func_84134CBC(D_841951BC, 0x4A);
-    func_84136CA8();
+    BattleRecord_AdvanceWriteSlot();
 }
 #endif
 
@@ -2542,7 +2550,7 @@ extern void func_841253F4(void);
 extern void func_841254E0(void);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
 extern void * D_841951F8[];
@@ -2559,7 +2567,7 @@ void func_84129B60(void) {
         func_84136678(D_841951BC, -1);
         func_84135B00(0x8C);
         func_84124594(D_841951BC);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
         func_841254E0();
     } else {
         ((u8 *)D_841951F8[D_841951BC])[0] = 0xFF;
@@ -2663,7 +2671,7 @@ extern void func_84125424(u8 arg0);
 extern void func_841254E0(void);
 extern void func_84135B00(u16);
 extern void func_84136678(u8 arg0, s16 arg1);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern u8 D_841951BF;
 extern s8 D_841951C2;
@@ -2677,7 +2685,7 @@ void func_8412A028(void) {
             func_84136678(D_841951BC, -1);
             func_84135B00(0x35);
             func_84124594(D_841951BC);
-            func_84136CA8();
+            BattleRecord_AdvanceWriteSlot();
             func_841254E0();
         } else {
             D_84195208[D_841951BC][0xF] &= ~1;
@@ -2744,7 +2752,7 @@ extern void func_84133984(u8 arg0, u8 arg1);
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
 extern u8 D_841951BF;
@@ -2755,10 +2763,10 @@ void BattleAnim_Table_84185F10_004(void) {
         if (D_841951D2 != 0) func_84126B1C(D_841951BC, D_841951BD, 1);
         else {
             u8 value; do { value = func_84125080() & 7; } while (func_8412A23C(D_841951BD, value) != 0);
-            func_84124604(D_841951BD, D_841951BF); func_84136CA8(); func_84133984(D_841951BD, value); func_84136678(D_841951BD, -1);
+            func_84124604(D_841951BD, D_841951BF); BattleRecord_AdvanceWriteSlot(); func_84133984(D_841951BD, value); func_84136678(D_841951BD, -1);
             func_8004C54C(0x1C, D_84195200[D_841951BD] + 0x34); func_84135B00(0x45);
             if (D_84195200[D_841951BD][0x24] & 7) func_84134CBC(D_841951BD, 0x2F); else if (D_84195200[D_841951BD][0x24] & 0x20) func_84134CBC(D_841951BD, 0x2E); else func_84134CBC(D_841951BD, 0x2D);
-            func_84136CA8(); func_84131EAC(D_841951BD);
+            BattleRecord_AdvanceWriteSlot(); func_84131EAC(D_841951BD);
         }
     } else func_84126BA8(D_841951BC);
 }
@@ -2773,7 +2781,7 @@ extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84134DD8(u8 arg0);
 extern void func_84135068(u8 arg0, u8 arg1);
 extern void func_841350AC(u8 arg0, u8 arg1, u8 arg2);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern u8 D_841951BF;
 extern u8 D_841951C3;
@@ -2791,7 +2799,7 @@ void func_8412A454(void) {
             func_84135068(0, 0);
             func_84134CBC(D_841951BC, 0x28);
             func_84134DD8(D_841951BF);
-            func_84136CA8();
+            BattleRecord_AdvanceWriteSlot();
         }
         return;
     }
@@ -2885,7 +2893,7 @@ extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
 extern s32 D_841951C8;
@@ -2903,7 +2911,7 @@ void BattleAnim_Table_84185F10_008(void) {
         func_84136678(D_841951BC, -1);
         func_84135B00(0x38);
         func_84134CBC(D_841951BC, 0x14);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
     }
 }
 #endif
@@ -2930,7 +2938,7 @@ void BattleAnim_Table_84185F10_009(void) {
 extern void func_84124594(u8 arg0);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 void BattleAnim_Table_84185F10_010(void) {
     u8 *ptr = D_84195208[D_841951BC];
     if (ptr[0x10] & 4) {
@@ -2941,7 +2949,7 @@ void BattleAnim_Table_84185F10_010(void) {
     func_84136678(D_841951BC, -1);
     func_84135B00(0x58);
     func_84124594(D_841951BC);
-    func_84136CA8();
+    BattleRecord_AdvanceWriteSlot();
 }
 #endif
 
@@ -3061,7 +3069,7 @@ void func_8412AFE0(void) {
         func_84136678(D_841951BC, -1);
         func_84135B00(0x76);
         func_84124594(D_841951BC);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
         return;
     }
     func_84136678(D_841951BC, -1);
@@ -3084,12 +3092,11 @@ void func_8412AFE0(void) {
     func_84135B00(0x50);
     func_84134CBC(D_841951BC, 0);
     func_84134DD8(D_841951BF);
-    func_84136CA8();
+    BattleRecord_AdvanceWriteSlot();
 }
 #endif
 
 #ifdef VERSION_US
-void _bcopy(void *, void *, s32);
 void func_841352DC(u8 arg0);
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
@@ -3162,7 +3169,7 @@ void func_8412B1D4(void) {
 extern void func_84124594(u8 arg0);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern u8 D_841951C3;
 extern void * D_841951F8[];
@@ -3181,7 +3188,7 @@ void BattleAnim_Table_84185F10_015(void) {
         func_84136678(D_841951BC, -1);
         func_84135B00(0x4B);
         func_84124594(D_841951BC);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
     } else if (D_841951C3 == 0x41) {
         ptr = (u8 *)D_841951F8[D_841951BC];
         flags = ptr[0xB];
@@ -3194,7 +3201,7 @@ void BattleAnim_Table_84185F10_015(void) {
         func_84136678(D_841951BC, -1);
         func_84135B00(0x4C);
         func_84124594(D_841951BC);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
     }
 }
 #endif
@@ -3299,7 +3306,7 @@ extern void func_84134DD8(u8 arg0);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern u8 D_841951BF;
 extern u8 * D_84195200[];
@@ -3307,15 +3314,15 @@ extern u8 * D_84195208[];
 void func_8412BB9C(void) {
     u8 *resource; u8 flags; u16 value;
     flags = D_84195208[D_841951BC][0x10];
-    if (0x10 & flags) { func_84136678(D_841951BC,-1); func_84135B00(0x7E); func_84124594(D_841951BC); func_84136CA8(); return; }
+    if (0x10 & flags) { func_84136678(D_841951BC,-1); func_84135B00(0x7E); func_84124594(D_841951BC); BattleRecord_AdvanceWriteSlot(); return; }
     resource = D_84195200[D_841951BC];
-    if (((*(u16 *)(resource+0x28))>>2) >= *(u16 *)(resource+0x26)) { func_84136678(D_841951BC,-1); func_84135B00(0x7F); func_84124594(D_841951BC); func_84136CA8(); return; }
+    if (((*(u16 *)(resource+0x28))>>2) >= *(u16 *)(resource+0x26)) { func_84136678(D_841951BC,-1); func_84135B00(0x7F); func_84124594(D_841951BC); BattleRecord_AdvanceWriteSlot(); return; }
     D_84195208[D_841951BC][0x10] = flags | 0x10;
     value = (u8)func_8412676C(D_841951BC,2);
     *(u16 *)(D_84195208[D_841951BC]+0x46) = value;
     D_84195208[D_841951BC][0x1B] = 0; D_84195208[D_841951BC][0x1C] = 0;
     func_84136A9C(D_841951BC,-1,(s16)(-func_84126804(D_841951BC,value)),1);
-    func_84136678(D_841951BC,-1); func_84135B00(0x7C); func_84134CBC(D_841951BC,0); func_84134DD8(D_841951BF); func_84136CA8();
+    func_84136678(D_841951BC,-1); func_84135B00(0x7C); func_84134CBC(D_841951BC,0); func_84134DD8(D_841951BF); BattleRecord_AdvanceWriteSlot();
 }
 #endif
 
@@ -3377,7 +3384,7 @@ void func_8412BDF0(void) {
         }
     }
     func_84124594(D_841951BC);
-    func_84136CA8();
+    BattleRecord_AdvanceWriteSlot();
 }
 #endif
 
@@ -3437,14 +3444,14 @@ void func_8412C0AC(void) {
         func_84136678(D_841951BD, -1);
         func_84135B00(102);
         func_841246AC(D_841951BD, D_841951BF);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
     } else {
         id = D_841951BD;
         if ((D_84195208[id][0x10] & 0x10) || (D_84195208[id][0x10] & 0x80)) {
             func_84136678(id, -1);
             func_84135B00(87);
             func_841246AC(D_841951BD, D_841951BF);
-            func_84136CA8();
+            BattleRecord_AdvanceWriteSlot();
         } else if (D_841951D2 != 0) {
             func_84126B1C(D_841951BC, id, 1);
         } else {
@@ -3457,7 +3464,7 @@ void func_8412C0AC(void) {
                 func_841360C0(D_841951BD, -2, 60, 5, 13);
             }
             func_84124604(D_841951BD, D_841951BF);
-            func_84136CA8();
+            BattleRecord_AdvanceWriteSlot();
         }
     }
 }
@@ -3470,7 +3477,7 @@ void BattleAnim_Table_84185F10_023(void) {
     func_84135B00(0x87U);
     func_84134CBC(D_841951BC, 0U);
     func_84134DD8(D_841951BF);
-    func_84136CA8();
+    BattleRecord_AdvanceWriteSlot();
 }
 #endif
 
@@ -3514,7 +3521,7 @@ extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84134DD8(u8 arg0);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern u8 D_841951BF;
 extern u8 D_841951C3;
@@ -3523,11 +3530,11 @@ extern u8 * D_84195200[];
 extern u8 * D_84195208[];
 void func_8412C47C(void) {
     if (D_84195200[D_841951BC][0x24] & 7) { func_84126BA8(D_841951BC); func_841254E0(); return; }
-    if (D_84195208[D_841951BC][0x29] == 0) { D_84195208[D_841951BC][0x26] = D_841951BF; D_84195208[D_841951BC][0x27] = D_841951BF; func_84136CA8(); }
+    if (D_84195208[D_841951BC][0x29] == 0) { D_84195208[D_841951BC][0x26] = D_841951BF; D_84195208[D_841951BC][0x27] = D_841951BF; BattleRecord_AdvanceWriteSlot(); }
     D_841951C8 = 0; func_84136678(D_841951BC, -1); func_84134DD8(D_841951BF);
     switch (D_841951BF) { case 0xD: func_84135B00(0x51); func_84134CBC(D_841951BC, 0x16); break; case 0x4C: func_84135B00(0xAA); func_84134CBC(D_841951BC, 0x17); break; case 0x82: func_84135B00(0x9E); func_84134CBC(D_841951BC, 0x18); break; case 0x8F: func_84135B00(0x37); func_84134CBC(D_841951BC, 0x19); break; case 0x13: func_84135B00(0x69); func_84134CBC(D_841951BC, 0x1A); break; case 0x5B: func_84135B00(0x24); func_84134CBC(D_841951BC, 0x1B); break; }
     D_84195208[D_841951BC][0xF] |= 0x10; switch (D_841951BF) { case 0x13: D_84195208[D_841951BC][0xF] |= 0x40; break; case 0x5B: D_84195208[D_841951BC][0xF] |= 0x20; break; }
-    func_84136CA8(); if (D_841951C3 == 0x91) func_84125424(0xFE); else func_841254E0();
+    BattleRecord_AdvanceWriteSlot(); if (D_841951C3 == 0x91) func_84125424(0xFE); else func_841254E0();
 }
 #endif
 
@@ -3837,7 +3844,7 @@ extern void func_84124604(u8 arg0, u8 arg1);
 extern void func_84126A90(u8 arg0, u8 arg1, u8 arg2);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
 extern u8 D_841951BF;
@@ -3855,7 +3862,7 @@ void BattleAnim_Table_84185F10_036(void) {
         func_84135B00(0x6A);
         func_84124604(D_841951BD, D_841951BF);
         func_84134E30(5);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
     }
 }
 #endif
@@ -3868,7 +3875,7 @@ void BattleAnim_Table_84185F10_037(void) {
     func_84135B00(0x87U);
     func_84134CBC(D_841951BC, 0U);
     func_84134DD8(D_841951BF);
-    func_84136CA8();
+    BattleRecord_AdvanceWriteSlot();
 }
 #endif
 
@@ -4146,7 +4153,7 @@ extern void func_84124604(u8 arg0, u8 arg1);
 extern void func_84126BA8(u8 arg0);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
 extern u8 D_841951BF;
@@ -4159,7 +4166,7 @@ void BattleAnim_Table_84185F10_048(void) {
         func_84136678(D_841951BD, -1);
         func_84135B00(0xAE);
         func_84124604(D_841951BD, D_841951BF);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
     }
 }
 #endif
@@ -4313,7 +4320,7 @@ void BattleAnim_Table_84185FDC_001(void) {
         func_84135B00(0x74U);
         func_84134CBC(D_841951BC, 0U);
         func_84134DD8(D_841951BF);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
     }
 }
 #endif
@@ -4323,7 +4330,7 @@ extern void func_84124604(u8 arg0, u8 arg1);
 extern void func_84134E30(s32 arg0);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
 extern u8 D_841951BF;
@@ -4339,7 +4346,7 @@ void BattleAnim_Table_84185FDC_002(void) {
     func_84135B00(0x70);
     func_84134E30(5);
     func_84124604(D_841951BD, D_841951BF);
-    func_84136CA8();
+    BattleRecord_AdvanceWriteSlot();
 }
 #endif
 
@@ -4352,7 +4359,7 @@ extern void func_84134DD8(u8 arg0);
 extern void func_84134E30(s32 arg0);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
 extern u8 D_841951BF;
@@ -4370,12 +4377,12 @@ void func_8412E420(void) {
         ptr[0xD] |= 8;
         func_84134CBC(D_841951BC, 0);
         func_84134DD8(D_841951BF);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
         func_84136678(D_841951BC, -1);
         func_84135B00(0x84);
         func_84134E30(5);
         func_84124604(D_841951BD, D_841951BF);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
     }
 }
 #endif
@@ -4433,7 +4440,7 @@ void BattleAnim_Table_84185FDC_006(void) {
         func_84135B00(0x61U);
         func_84134DD8(D_841951BF);
         func_84134CBC(D_841951BC, 0U);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
     }
 }
 #endif
@@ -4688,7 +4695,7 @@ extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84134DD8(u8 arg0);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern u8 D_841951BF;
 extern void * D_841951F8[];
@@ -4696,7 +4703,7 @@ void BattleAnim_Table_84186004_006(void) {
     if ((((u8 *)D_841951F8[D_841951BC])[0xB] & 4) != 0) { func_84126BFC(D_841951BC); return; }
     ((u8 *)D_841951F8[D_841951BC])[0xB] = ((u8 *)D_841951F8[D_841951BC])[0xB] | 4; ((u8 *)D_841951F8[D_841951BC])[0xC] = 5;
     func_84136678(D_841951BC, -1); func_84135B00(0xA3); func_84134DD8(D_841951BF);
-    func_84134CBC(D_841951BC, 0); func_84136CA8();
+    func_84134CBC(D_841951BC, 0); BattleRecord_AdvanceWriteSlot();
 }
 #endif
 
@@ -4704,14 +4711,14 @@ void BattleAnim_Table_84186004_006(void) {
 extern void func_841254E0(void);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 void BattleAnim_Table_84186004_007(void) {
     if (((u8 *)D_841951F8[D_841951BD])[0xB] & 4) {
         D_841951D2 = 1;
         func_84136678(D_841951BD, -1);
         func_84135B00(0x73);
         func_841246AC(D_841951BD, D_841951BF);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
         func_841254E0();
     }
 }
@@ -4755,7 +4762,7 @@ extern void Battle_ApplySwitchInState(u8);
 extern s32 func_841262C4(u8 arg0);
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84134DD8(u8 arg0);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
 extern u8 D_841951BF;
@@ -4766,7 +4773,7 @@ void BattleAnim_Table_84186004_009(void) {
     if (func_841262C4(D_841951BC) != 0) {
         func_84134DD8(D_841951BF);
         func_84134CBC(D_841951BC, 0);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
         Battle_ApplySwitchInState(D_841951BC);
         if ((D_84195200[D_841951BC][0x24] & 7) == 0) {
             record = D_84195208[D_841951BC];
@@ -4880,19 +4887,19 @@ void BattleEffect_HealByWeather(void) {
 
 #ifdef VERSION_US
 void BattleAnim_Table_84186004_012(void) {
-    func_8412F49C();
+    BattleEffect_HealByWeather();
 }
 #endif
 
 #ifdef VERSION_US
 void BattleAnim_Table_84186004_013(void) {
-    func_8412F49C();
+    BattleEffect_HealByWeather();
 }
 #endif
 
 #ifdef VERSION_US
 void BattleAnim_Table_84186004_014(void) {
-    func_8412F49C();
+    BattleEffect_HealByWeather();
 }
 #endif
 
@@ -5061,7 +5068,7 @@ void BattleAnim_Table_84186004_046(void) {
             func_84135B00(0x8FU);
         }
         func_84124DEC(D_841951BC);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
     }
 }
 #endif
@@ -5074,7 +5081,7 @@ extern void func_84134E00(u8 arg0);
 extern void func_84134E30(s32 arg0);
 extern void func_84135B00(u16);
 extern void func_84136678(u8 arg0, s16 arg1);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BD;
 extern u8 D_841951BF;
 extern u8 D_841951D8;
@@ -5094,7 +5101,7 @@ void func_8412FD24(void) {
                 func_84134E30(5);
             case 0x1C:
             case 0x94:
-                func_84136CA8();
+                BattleRecord_AdvanceWriteSlot();
                 func_84136678(D_841951BD, -1);
                 if (D_841951D9 & 0xF0) {
                     func_84135B00(0x8E);
@@ -5127,7 +5134,7 @@ void func_8412FD24(void) {
                 func_84134E30(5);
                 break;
         }
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
     }
 }
 #endif
@@ -5154,7 +5161,7 @@ extern void func_84126BA8(u8 arg0);
 extern void func_84126FA0(u8);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
 extern u8 D_841951BF;
@@ -5170,13 +5177,13 @@ void func_8412FF80(void) {
         func_84126FA0(D_841951D9 & 0xF & 0xFF);
         func_84135B00(0x64);
         func_841246AC(D_841951BD, D_841951BF);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
         return;
     case 3:
         func_84136678(D_841951BC, -1);
         func_84135B00(0x30);
         func_841246AC(D_841951BD, D_841951BF);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
         return;
     case 0:
     default:
@@ -5244,7 +5251,7 @@ extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
@@ -5261,7 +5268,7 @@ void BattleAnim_Table_84186004_053(void) {
         func_84136678(D_841951BC, -1);
         func_84135B00(0x39);
         func_84134CBC(D_841951BC, 0x41);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
     }
 }
 #endif
@@ -5454,7 +5461,7 @@ void BattleAnim_Table_84186004_064(void) {
     func_84136678(D_841951BC, -1);
     func_84135B00(0xB5U);
     func_84124594(D_841951BC);
-    func_84136CA8();
+    BattleRecord_AdvanceWriteSlot();
 }
 #endif
 
@@ -5528,7 +5535,7 @@ extern void func_84126FA0(u8);
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern u8 D_841951D2;
 extern u8 D_841951D8;
@@ -5545,7 +5552,7 @@ void BattleAnim_Table_84186004_068(void) {
         func_84126FA0(7);
         func_84135B00(0x8F);
         func_84134CBC(D_841951BC, 0x4E);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
     }
 }
 #endif
@@ -5564,7 +5571,7 @@ void BattleAnim_Table_84186004_069(void) {
         func_84136678(D_841951BC, -1);
         func_84135B00(0x66U);
         func_841246AC((s32) D_841951BD, D_841951BF);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
         return;
     }
     func_84130EA8();
@@ -5592,7 +5599,7 @@ extern u8 func_84125080(void);
 void BattleAnim_Table_84186004_072(void) {
     u8 val;
 
-    func_8413005C();
+    BattleAnim_Table_84186004_050();
     do {
         val = func_841251B0(func_84125080()) & 3;
     } while (val == 0);
@@ -5642,7 +5649,7 @@ void BattleAnim_Table_84186004_076(void) {
     }
     func_84134DD8(D_841951BF);
     func_84136D40(0U);
-    func_84136CA8();
+    BattleRecord_AdvanceWriteSlot();
 }
 #endif
 
@@ -5665,7 +5672,7 @@ void func_84124798(u8);
 #endif
 
 s32 func_800630C0(u8);                              /* extern */
-M2C_UNK func_841562BC(u8, u8, M2C_UNK);             /* extern */
+M2C_UNK BattleMoveState_CopyPartyStatToRecord(u8, u8, M2C_UNK);             /* extern */
 
 void func_84130EA8(void) {
     func_84124798(D_841951BD);
@@ -5688,22 +5695,22 @@ void func_84130EA8(void) {
     if ((s16) D_841951E8 > 0) {
         if (M2C_FIELD(D_841951F8[D_841951BC], u8 *, 0x49A) != 0) {
             if (func_800630C0(D_841951BF) != 0) {
-                func_841562BC(D_841951BD, M2C_FIELD(D_841951F8[D_841951BD], u8 *, 0xA), 1);
+                BattleMoveState_CopyPartyStatToRecord(D_841951BD, M2C_FIELD(D_841951F8[D_841951BD], u8 *, 0xA), 1);
             } else {
-                func_841562BC(D_841951BD, M2C_FIELD(D_841951F8[D_841951BD], u8 *, 0xA), 4);
+                BattleMoveState_CopyPartyStatToRecord(D_841951BD, M2C_FIELD(D_841951F8[D_841951BD], u8 *, 0xA), 4);
             }
         }
         if (M2C_FIELD(D_841951F8[D_841951BD], u8 *, 0x49A) != 0) {
             if (func_800630C0(D_841951BF) != 0) {
-                func_841562BC(D_841951BC, M2C_FIELD(D_841951F8[D_841951BC], u8 *, 0xA), 0);
+                BattleMoveState_CopyPartyStatToRecord(D_841951BC, M2C_FIELD(D_841951F8[D_841951BC], u8 *, 0xA), 0);
             } else {
-                func_841562BC(D_841951BC, M2C_FIELD(D_841951F8[D_841951BC], u8 *, 0xA), 3);
+                BattleMoveState_CopyPartyStatToRecord(D_841951BC, M2C_FIELD(D_841951F8[D_841951BC], u8 *, 0xA), 3);
             }
         }
     }
     func_84124604(D_841951BD, D_841951BF);
     func_84136D40(2U);
-    func_84136CA8();
+    BattleRecord_AdvanceWriteSlot();
     func_84124A14(D_841951BD);
 }
 #endif
@@ -5721,7 +5728,7 @@ void BattleAnim_Table_84186004_078(void) {
         temp_v0 = D_84195208[D_841951BC];
         temp_v1 = (*(s32 *)((u8 *)(temp_v0) + (0x4C)));
         func_84135034((temp_v1 - (*(u8 *)((u8 *)(temp_v0) + (0x12)))) & 0xFF, (temp_v1 - 1) & 0xFF);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
     }
 }
 #endif
@@ -5775,7 +5782,7 @@ void func_84131174(void) {
     func_84124A7C();
     func_84136A9C(D_841951BD, -1, (s16) ((s16) D_841951E8 * -1), 2U);
     func_84124604(D_841951BD, D_841951BF);
-    func_84136CA8();
+    BattleRecord_AdvanceWriteSlot();
     func_84124A14(D_841951BD);
 }
 #endif
@@ -5791,13 +5798,13 @@ extern void func_84124A14(u8 arg0);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BD;
 extern u8 D_841951BF;
 extern u16 D_841951E8;
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
-void BattleAnim_Table_84186004_080(void) { func_84124798(D_841951BD); func_841248DC(D_841951BD); func_84124954(D_841951BD); func_841249D8(D_841951BD); if (D_84195208[D_841951BD][0x1B] == 0 || !(D_84195208[D_841951BD][0x10] & 0x10) || *(s16 *)&D_841951E8 < ((u16 *)D_84195200[D_841951BD])[0x13]) { func_84136678(D_841951BD, -1); switch (D_841951BF) { case 0x14: func_84135B00(0xA0); break; case 0x23: func_84135B00(0x72); break; case 0x53: func_84135B00(0xB7); break; case 0x80: func_84135B00(0x53); break; case 0xFA: func_84135B00(0xB7); break; } } func_84124A7C(); func_84136A9C(D_841951BD, -1, (s16)(-*(s16 *)&D_841951E8), 2); func_84124604(D_841951BD, D_841951BF); func_84136CA8(); func_84124A14(D_841951BD); }
+void BattleAnim_Table_84186004_080(void) { func_84124798(D_841951BD); func_841248DC(D_841951BD); func_84124954(D_841951BD); func_841249D8(D_841951BD); if (D_84195208[D_841951BD][0x1B] == 0 || !(D_84195208[D_841951BD][0x10] & 0x10) || *(s16 *)&D_841951E8 < ((u16 *)D_84195200[D_841951BD])[0x13]) { func_84136678(D_841951BD, -1); switch (D_841951BF) { case 0x14: func_84135B00(0xA0); break; case 0x23: func_84135B00(0x72); break; case 0x53: func_84135B00(0xB7); break; case 0x80: func_84135B00(0x53); break; case 0xFA: func_84135B00(0xB7); break; } } func_84124A7C(); func_84136A9C(D_841951BD, -1, (s16)(-*(s16 *)&D_841951E8), 2); func_84124604(D_841951BD, D_841951BF); BattleRecord_AdvanceWriteSlot(); func_84124A14(D_841951BD); }
 #endif
 
 #ifdef VERSION_US
@@ -5842,7 +5849,7 @@ extern void func_84126FA0(u8);
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BD;
 extern u8 D_841951D8;
 extern u8 D_841951D9;
@@ -5861,7 +5868,7 @@ void BattleAnim_Table_84186004_082(void) {
                 func_84135B00(0x8D);
             }
         }
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
     }
 }
 #endif
@@ -5908,7 +5915,7 @@ extern s32 func_8004C54C(s32, s32);
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8 arg0, s16 arg1);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951D2;
 extern u8 D_841951D3;
 extern u8 *D_84195200[];
@@ -5936,7 +5943,7 @@ void func_84131760(void) {
             func_8004C54C(28, D_84195200[i] + 0x34);
             func_84135B00(94);
             func_84134CBC(t, 65);
-            func_84136CA8();
+            BattleRecord_AdvanceWriteSlot();
         }
     }
 }
@@ -5949,7 +5956,6 @@ extern u16 Pokemon_GetDisplaySpecies(u8 *);
 extern void func_841567B8(u8, u8);
 extern void BattleMoveState_CopySelectedMoves(u8);
 extern void *D_84195204;
-extern void _bcopy(void *, void *, s32);
 extern s32 func_8004B7A4(s32);
 extern s32 func_8004C54C(s32, s32);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
@@ -6088,7 +6094,7 @@ extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern void * D_841951F8[];
 extern u8 * D_84195200[];
 void func_84131EAC(u8 arg0) {
@@ -6104,7 +6110,7 @@ void func_84131EAC(u8 arg0) {
             v0 = func_8412676C(arg0, 3);
             result = -func_84126804(arg0, v0);
             func_84136A9C(arg0, -1, result, 1);
-            func_84136CA8();
+            BattleRecord_AdvanceWriteSlot();
         }
     }
 }
@@ -6292,7 +6298,7 @@ extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern void * D_841951F0;
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
@@ -6307,14 +6313,14 @@ void func_841324EC(void) {
             case 2: func_84135B00(0x3B); func_84134CBC(0, 0x31); break;
             case 3: func_84135B00(0xB1); func_84134CBC(0, 0x30); break;
             }
-            func_84136CA8();
+            BattleRecord_AdvanceWriteSlot();
             if (((u8 *)D_841951F0)[0x9C4] == 3) {
                 for (i = 0; i < 2; ++i) {
                     if (!(D_84195208[i][0xF] & 0x20) && func_84126390((u8)i, 5) == 0 && func_84126390((u8)i, 4) == 0 && func_84126390((u8)i, 9) == 0) {
                         func_84136A9C((u8)i, -1, (s16)(-func_84126804((u8)i, func_8412676C((u8)i, 3))), 1);
                         func_84136678((u8)i, -1);
                         func_8004C54C(0x1A, D_84195200[i] + 0x34);
-                        func_84135B00(0xB3); func_84134CBC((u8)i, 0x48); func_84136CA8();
+                        func_84135B00(0xB3); func_84134CBC((u8)i, 0x48); BattleRecord_AdvanceWriteSlot();
                     }
                 }
             }
@@ -6325,7 +6331,7 @@ void func_841324EC(void) {
             case 2: func_84135B00(0x3A); func_84134CBC(0, 0x34); break;
             case 3: func_84135B00(0xB0); func_84134CBC(0, 0x33); break;
             }
-            func_84136CA8(); ((u8 *)D_841951F0)[0x9C4] = 0;
+            BattleRecord_AdvanceWriteSlot(); ((u8 *)D_841951F0)[0x9C4] = 0;
         }
     }
 }
@@ -6384,7 +6390,7 @@ extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8 arg0, s16 arg1);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
 void func_8413293C(void) {
@@ -6409,7 +6415,7 @@ void func_8413293C(void) {
                 func_84135B00(0x28);
                 func_84134CBC(id, 0x49);
             }
-            func_84136CA8();
+            BattleRecord_AdvanceWriteSlot();
         }
     }
 }
@@ -6426,7 +6432,7 @@ extern s32 func_8004C54C(s32, s32);
 extern s32 *func_800635E0(u8);
 extern void func_84135B00(u16);
 extern void func_84134CBC(u8, u8);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 *D_84195200[];
 
 void func_84132A94(void) {
@@ -6452,7 +6458,7 @@ void func_84132A94(void) {
         func_8004C54C(0x2A, func_800635E0(D_84195200[i][1]));
         func_84135B00(0x40);
         func_84134CBC(player, 0x4A);
-        func_84136CA8();
+        BattleRecord_AdvanceWriteSlot();
     }
 }
 /* mkdraft:func_84132A94 end */
@@ -6503,7 +6509,7 @@ extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
 extern void func_84136B9C(u8 arg0, s16 arg1, u16 arg2);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
 void func_84132D44(void) {
@@ -6518,7 +6524,7 @@ void func_84132D44(void) {
                     func_84136B9C(count, -1, 0);
                     func_84135B00(0x77);
                     func_84134CBC(count, 0x2C);
-                    func_84136CA8();
+                    BattleRecord_AdvanceWriteSlot();
                     D_84195200[count][0x24] = 0;
                 }
             }
@@ -6533,7 +6539,7 @@ extern s32 func_8004C54C(s32, s32);
 extern void func_84124594(u8 arg0);
 extern void func_84135B00(u16);
 extern void func_84136678(u8 arg0, s16 arg1);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern void * D_841951F8[];
 extern u8 * D_84195200[];
 void func_84132E40(void) {
@@ -6548,7 +6554,7 @@ void func_84132E40(void) {
                 func_8004C54C(0x1A, (s32)(D_84195200[i] + 0x34));
                 func_84135B00(0x59);
                 func_84124594(i);
-                func_84136CA8();
+                BattleRecord_AdvanceWriteSlot();
             }
         }
     }
@@ -6642,7 +6648,7 @@ void func_841331F8(void) {
                 func_8004C54C(0x1C, (s32)(D_84195200[i] + 0x34));
                 func_84135B00(0x31);
                 func_84124594(i);
-                func_84136CA8();
+                BattleRecord_AdvanceWriteSlot();
             }
         }
     }
@@ -6658,7 +6664,7 @@ extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern s32 func_841360C0(u8 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4);
 extern void func_84136678(u8 arg0, s16 arg1);
-extern void func_84136CA8(void);
+extern void BattleRecord_AdvanceWriteSlot(void);
 extern void * D_841951F8[];
 extern u8 * D_84195200[];
 s32 func_84133304(u8 arg0) {
@@ -6678,7 +6684,7 @@ s32 func_84133304(u8 arg0) {
             func_84136678(arg0, -1);
             func_84135B00(0x6F);
             func_84134CBC(arg0, 0x1C);
-            func_84136CA8();
+            BattleRecord_AdvanceWriteSlot();
             return 1;
         }
     }

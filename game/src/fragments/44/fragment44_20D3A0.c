@@ -3,7 +3,7 @@
 
 #ifdef VERSION_US
 extern void func_800504BC(s16 *);
-extern void func_8AC01160(s16, s16, s16, s16);
+extern void Fragment43_DrawDarkOverlayRect(s16, s16, s16, s16);
 extern s16 D_8AF39228;
 typedef struct {
     u8 pad0[4];
@@ -34,7 +34,7 @@ s32 func_8AF1F130(s32 arg0, Func8AF1F130Arg *arg1) {
                 s16 y;
                 x = scratch.angles[0] + arg1->x;
                 y = scratch.angles[1] + arg1->y;
-                func_8AC01160(x, y, arg1->z, arg1->w);
+                Fragment43_DrawDarkOverlayRect(x, y, arg1->z, arg1->w);
             }
         }
     }
@@ -225,7 +225,7 @@ extern s16 D_8AF39230[];
 extern u8 D_8AF27988[];
 extern u8 D_8AF27996[];
 
-extern s32 func_8AF1F490_halfwords(s16, s16);
+extern s32 func_8AF1F490(u8 arg0, s32 arg1);
 
 void func_8AF1F5F0(void) {
  u8 *var_s0;
@@ -261,7 +261,7 @@ void func_8AF1F5F0(void) {
           var_s0 += 2;
        } while (var_s0 != D_8AF27996);
        if (!var_s3) {
-          if (var_s1 == 132 || (func_8AF1F490_halfwords(*(s16 *)&D_8AF2D302, var_s1) && !func_8AF1F514(var_s1) && !func_8AF1E2F0(var_s4, 15))) {
+          if (var_s1 == 132 || (func_8AF1F490(*(s16 *)&D_8AF2D302, var_s1) && !func_8AF1F514(var_s1) && !func_8AF1E2F0(var_s4, 15))) {
              *var_s2++ = var_s1;
           }
        }
@@ -374,7 +374,6 @@ void func_8AF1F898(void) {
 }
 /* mkdraft:func_8AF1F978 begin */
 extern void func_8AC00FFC(s32);
-extern void _bzero(s32 *, s32);
 extern u8 *D_8AF3946C;
 extern u8 *D_8AF27970;
 void func_8AF1F378(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, s32 arg11, s32 arg12, const unk_func_8AF1F378 *arg13);
@@ -385,7 +384,7 @@ extern u8 *D_8AF39488;
 extern u8 *D_8AF3948C;
 extern u8 *D_8AF39490;
 extern u8 *D_8AF39494;
-extern void func_8AF02C28(u8 *, s16 *, s32 *, s32);
+extern void Fragment44_InitializeScrollList(u8 *, s16 *, s32 *, s32);
 extern void func_8AC0651C(void *, s16, s16, s16, s16);
 extern s32 func_8004C594(s32, s32);
 extern s32 D_8AF2BE28;
@@ -400,7 +399,7 @@ s32 func_8AF1F978(void) {
     // Filled below, then copied whole into D_8AF27970 + 0x28 by func_8AF1F378, whose
     // last statement is *(unk_func_8AF1F378 *)(arg0 + 0x28) = *arg13 (0x504 bytes).
     u8 area[0x504];
-    // Set to D_8AF27970 + 0x28 after the func_8AF02C28 call; its +0x18 and +0x20
+    // Set to D_8AF27970 + 0x28 after the Fragment44_InitializeScrollList call; its +0x18 and +0x20
     // fields are read below.
     u8 *node;
     // FAKE: buf is the address of area for the whole body. The extra stack slot sets the
@@ -463,7 +462,7 @@ s32 func_8AF1F978(void) {
     } else {
         func_8AF1F5F0();
     }
-    func_8AF02C28(D_8AF27970, D_8AF39230, &D_8AF2BE28, 0x45474931);
+    Fragment44_InitializeScrollList(D_8AF27970, D_8AF39230, &D_8AF2BE28, 0x45474931);
     node = D_8AF27970 + 0x28;
     *(s16 *)(node + 0x18) = 2;
     func_8AC0651C(&D_8AF39588, (*(s32 *)(node + 0x20) - 1) / 3, 0x3C, 3, 0xA);
@@ -688,7 +687,7 @@ void func_8AF1FCA4(void) {
         *(s16 *)(buf + 0x12) = 0;
         *(s32 *)(buf + 0x38) = 0;
         func_8AF1F378(D_8AF27970 + 0x52C, 0xA, x, y, 8, 0, 0, 0, 0x64, 0x64, 0x64, 4, 0xB, (const unk_func_8AF1F378 *)buf);
-        func_8AF02C28(D_8AF27970 + 0x52C, D_8AF27984, D_8AF2BE48, 0x45474932);
+        Fragment44_InitializeScrollList(D_8AF27970 + 0x52C, D_8AF27984, D_8AF2BE48, 0x45474932);
         *(s16 *)(D_8AF27970 + 0x56C) = 2;
     }
     {
@@ -728,7 +727,7 @@ void func_8AF1FCA4(void) {
         *(s32 *)(pb + 0x38) = 0;
         func_8AF1F378(p, 0xA, x, y, 8, 0, 0, 0, 0x64, 0x64, 0x64, 4, 0xB, (const unk_func_8AF1F378 *)buf);
         func_8AF1F898();
-        func_8AF02C28(p, D_8AF27974, &D_8AF2BE60, 0x45474933);
+        Fragment44_InitializeScrollList(p, D_8AF27974, &D_8AF2BE60, 0x45474933);
         *(s16 *)(p + 0x40) = 2;
         func_8AF1F978();
     }

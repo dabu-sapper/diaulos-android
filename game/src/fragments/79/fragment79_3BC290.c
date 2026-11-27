@@ -577,7 +577,7 @@ void func_8414D720(Frag79Entry *arg0, u8 arg1) {
 }
 extern u8 func_84154B24(void);
 extern void func_8414FC30(void *, u8);
-extern void func_84150268(void *, u8);
+extern void BattlePlan_UpdateMoveAccuracy(void *, u8);
 extern void func_8414D198(void *, u8);
 extern void func_84153E28(void *, u8);
 extern u8 func_80062D20(u8);
@@ -598,7 +598,7 @@ void BattleEffects_CopyOpposingMove(void *state) {
         view->moves[side] = view->moves[other];
     }
     func_8414FC30(state, side);
-    func_84150268(state, side);
+    BattlePlan_UpdateMoveAccuracy(state, side);
     func_8414D198(state, side);
     func_84153E28(state, side);
 }

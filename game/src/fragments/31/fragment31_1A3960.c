@@ -1,6 +1,12 @@
 #include "global.h"
 #include "controller.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void* Util_Malloc(s32);
+u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8, s32*, s32*, s32*, s32*, u8, u8);
+s32 func_882304B0(u8*, u8);
+
+
 
 #ifdef VERSION_US
 extern void Input_SetRepeatController(s32);

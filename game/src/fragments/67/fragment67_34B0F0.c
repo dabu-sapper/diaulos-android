@@ -548,7 +548,7 @@ extern s32 Asset_LoadToSegment(u32, s32 *, s32 *, s32);
 extern s32 Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
 extern s32 Gfx_FreeDisplayListBuffers(void);
 extern s32 Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern s32 func_80008514(s32);
 extern s32 func_80008574(void);
 extern s32 func_80047588(s32, s32);
@@ -584,7 +584,7 @@ s32 func_8290FB3C(s32 arg0, s32 arg1) {
     temp_s6 = func_800718B8(0xB);
     main_pool_push_state(0x524149);
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    temp_s2 = func_800082E0(1, 0, 2, 0, 2, 1);
+    temp_s2 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     func_80047588(0x1C, 0);
     func_8004C09C(7);
     D_8291BC48 = func_8004D690(0x19);

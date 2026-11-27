@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s8* HAL_Strcpy(s8*, s8*);
+
+
 // The three command lists D_813120E0's records point at.
 const s16 D_81312880[4] = { 96, 2, -1, 0 };
 const s16 D_81312888[4] = { 57, 2, -1, 0 };

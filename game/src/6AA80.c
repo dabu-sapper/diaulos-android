@@ -4,7 +4,7 @@
 #ifdef VERSION_US
 extern void main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern void Fragment_Load(s32, void *, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
 extern s32 Game_SetState(s32);
@@ -16,7 +16,7 @@ extern u8 fragment40_ROM_START;
 extern u8 fragment41_ROM_START;
 void func_80069E80(void) {
     main_pool_push_state(0x70727374);
-    func_800355E4(0x44);
+    Audio_RequestIfChanged(0x44);
     Fragment_Load(((u32) ((s32) &D_88000000 & 0x0FF00000) >> 20) - 0x10, &fragment29_ROM_START, &fragment30_ROM_START);
     Fragment_LoadAndCall(((u32) ((s32) &D_88B00000 & 0x0FF00000) >> 20) - 0x10, &fragment40_ROM_START, &fragment41_ROM_START, 0, 0);
     main_pool_pop_state(0x70727374);
@@ -26,7 +26,6 @@ void func_80069E80(void) {
 extern void main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
 extern void *main_pool_alloc(s32, s32);
-extern void _bzero(void *, s32);
 extern void func_8005487C(void *);
 extern void func_80054CC4(s32, s32);
 extern s32 func_80054E48(s32);
@@ -149,11 +148,10 @@ void *BattleScene_ResetParticipantModelFlags(s32 arg0) {
 #ifdef CC_CHECK
 extern void *func_80069F20(); void func_8006A160(void) { func_80069F20(0, 0, 0); }
 #else
-extern void *func_80069F20(); void func_8006A160(void) { func_80069F20(); }
+extern void *func_80069F20(); void func_8006A160(void) { func_80069F20(PORT_MISSING_ARG, PORT_MISSING_ARG, PORT_MISSING_ARG); }
 #endif
 
 extern s32 D_8009DF70;
-extern void _bzero(void *, s32);
 void func_8006A180(void) {
     u8 *ptr;
     if (D_8009DF70 != 0) {
@@ -724,7 +722,6 @@ typedef struct unk_D_8009DF70 {
     unk_D_8009DF70_2C *unk_2C;
 } unk_D_8009DF70;
 
-extern void _bcopy(void *, void *, s32);
 
 // For each of the four unk_08 entries, copies source group i (its 12-byte record and its six
 // 0x58-byte entries) from unk_2C into the unk_24 slot that unk_08[i] names; -1 selects the slot
@@ -766,7 +763,6 @@ s32 func_8006B0B8(void) {
 extern s32 D_8009DF70;
 extern void func_8006AFE4(s8 *, s8 *);
 extern s32 func_8006B07C(s8 *);
-extern void _bcopy(void *, void *, s32);
 
 typedef struct unk_func_8006B428 {
     u8 unk_00;
@@ -1148,7 +1144,6 @@ void *func_8006BF78(s32 arg0) {
 
 extern void *func_8006BF78(s32); void *func_8006C58C(void) { return func_8006BF78(0); }
 
-extern void _bcopy(void *, void *, s32);
 void func_8006C5AC(s32 arg0, void *arg1, s32 arg2, s32 arg3)
 {
   void *base;
@@ -1327,7 +1322,6 @@ extern s16 D_8009DF74; void func_8006CC0C(void) { D_8009DF74 = 0; }
 
 extern void *Util_Malloc(s32);
 extern void Util_Free(void *);
-extern void _bcopy(void *, void *, s32);
 extern void func_80054B7C();
 extern void func_80051D64(s32, s32);
 typedef struct PacketCC18B {

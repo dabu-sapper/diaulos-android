@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void* GeoNode_CreateContainer(void*, void*);
+
+
 
 #ifdef VERSION_US
 extern void GeoNode_CreateModelPart(s32, u8 *, s32, u8 *, u8 *, u8 *);
@@ -19,7 +23,7 @@ extern u8 D_8418D2A0[];
 void func_8410474C(void) {
     s32 i;
 
-    func_80037E9C(0, D_84190030);
+    GeoNode_CreateContainer(0, D_84190030);
     for (i = 0; i < 32; i++) {
         func_841046E0(&D_8418D2A0[i * 0x16C]);
         *(u32 *)&D_8418D2A0[i * 0x16C + 0x168] = 0;
@@ -111,7 +115,7 @@ s32 BattleAnim_IsModelAnimComplete(u8 *arg0) { s32 result = 0; if (*(s32 *)(arg0
 
 extern u8 D_8418C958[];
 extern s32 ParticleMath_HasBits(s32 *arg0, s32 arg1);
-extern s32 func_8003C9B8();
+extern s32 GeoRender_FindAnchorPosition();
 extern void func_8411DCCC(u8 *arg0, f32 *arg1);
 extern f32 func_8411E1BC(u8 *arg0);
 extern s32 func_8411E1D4(s32 arg0);
@@ -162,8 +166,8 @@ void func_84104A00(u8 *arg0) {
                 var = *(u8 *)(arg0 + 0x7E);
             }
             // The vector at arg0+0x38 is the third argument (a2) of
-            // func_8003C9B8; func_8411DCCC rewrites it when the call returns 0.
-            if (!func_8003C9B8(*(u8 **)(arg0 + 8), (s16)var, (f32 *)(arg0 + 0x38))) {
+            // GeoRender_FindAnchorPosition; func_8411DCCC rewrites it when the call returns 0.
+            if (!GeoRender_FindAnchorPosition(*(u8 **)(arg0 + 8), (s16)var, (f32 *)(arg0 + 0x38))) {
                 func_8411DCCC(*(u8 **)(arg0 + 8), (f32 *)(arg0 + 0x38));
             }
             if (obj != NULL) {

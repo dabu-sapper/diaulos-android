@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void* func_81600E28(void*, s32, s32);
+
+
 
 #ifdef VERSION_US
 // The 0x28-byte table at 0x831038E0. The bytes from +0x1F on are the
@@ -194,7 +198,7 @@ void func_831001A8(u8 *arg0) {
 /* mkdraft:func_831001A8 end */
 
 extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s8 func_80062390(void *, s32, u8 *);
+extern s8 Deck_ReadEntries(void *, s32, u8 *);
 extern void func_80062304(u8 *);
 extern void func_800226C0(s32);
 void func_83100584(void *arg0) {
@@ -204,7 +208,7 @@ void func_83100584(void *arg0) {
     temp_v0 = func_8006218C(0x18, 0, 0, 0);
     if (temp_v0 != NULL) {
         sp18 = temp_v0;
-        ((u8 *)arg0)[0x2EC] = func_80062390((u8 *)arg0 + 0xCC, 8, temp_v0);
+        ((u8 *)arg0)[0x2EC] = Deck_ReadEntries((u8 *)arg0 + 0xCC, 8, temp_v0);
         func_80062304(sp18);
         return;
     }
@@ -314,10 +318,10 @@ void func_8310065C(void *arg0, s32 arg1) {
 }
 
 extern void func_81600F0C(void *, s32, s32, s32, s32);
-extern void func_818057D0(void *, void *, void *);
+extern void WidgetResources_DrawRecords(void *, void *, void *);
 void func_83100A98(void *arg0, u8 *arg1, void *arg2) {
     func_81600F0C(*(void **)(arg1 + 0x5C), 0, 0, 0x280, 0x1E0);
-    func_818057D0(arg0, arg1, arg2);
+    WidgetResources_DrawRecords(arg0, arg1, arg2);
 }
 
 extern void func_81700D44(s32);
@@ -361,8 +365,8 @@ s32 func_83100B8C(void *arg0, u8 *arg1) {
 }
 
 extern f32 func_818055E0(void *, u8 *);
-extern void func_818057D0(void *, void *, void *);
-extern void func_81803964(void *, void *, f32, s32);
+extern void WidgetResources_DrawRecords(void *, void *, void *);
+extern void WidgetTexture_DrawRecord(void *, void *, f32, s32);
 extern u8 D_831022F8[];
 extern u8 D_83102318[];
 void func_83100BF8(void *arg0, u8 *arg1, void *arg2) {
@@ -370,15 +374,15 @@ void func_83100BF8(void *arg0, u8 *arg1, void *arg2) {
     f32 sp18;
 
     sp18 = func_818055E0(arg0, arg1);
-    func_818057D0(arg0, arg1, arg2);
+    WidgetResources_DrawRecords(arg0, arg1, arg2);
     temp_v0 = (*(u16 *)(arg1 + 0x60) - 1) / 2;
     switch (temp_v0) {
     case 1:
     case 3:
-        func_81803964(D_831022F8, arg2, sp18, 0);
+        WidgetTexture_DrawRecord(D_831022F8, arg2, sp18, 0);
         break;
     case 2:
-        func_81803964(D_83102318, arg2, sp18, 0);
+        WidgetTexture_DrawRecord(D_83102318, arg2, sp18, 0);
         break;
     }
 }
@@ -402,8 +406,8 @@ s32 func_83100CA4(void *arg0, u8 *arg1) {
 }
 
 extern f32 func_818055E0(void *, u8 *);
-extern void func_818057D0(void *, void *, void *);
-extern void func_81803964(void *, void *, f32, s32);
+extern void WidgetResources_DrawRecords(void *, void *, void *);
+extern void WidgetTexture_DrawRecord(void *, void *, f32, s32);
 extern u8 D_831023E8[];
 extern u8 D_83102408[];
 void func_83100D10(void *arg0, u8 *arg1, void *arg2) {
@@ -411,15 +415,15 @@ void func_83100D10(void *arg0, u8 *arg1, void *arg2) {
     f32 sp18;
 
     sp18 = func_818055E0(arg0, arg1);
-    func_818057D0(arg0, arg1, arg2);
+    WidgetResources_DrawRecords(arg0, arg1, arg2);
     temp_v0 = (*(u16 *)(arg1 + 0x62) - 1) / 2;
     switch (temp_v0) {
     case 1:
     case 3:
-        func_81803964(D_831023E8, arg2, sp18, 0);
+        WidgetTexture_DrawRecord(D_831023E8, arg2, sp18, 0);
         break;
     case 2:
-        func_81803964(D_83102408, arg2, sp18, 0);
+        WidgetTexture_DrawRecord(D_83102408, arg2, sp18, 0);
         break;
     }
 }
@@ -603,12 +607,12 @@ typedef struct {
 typedef struct { Fragment6TextRecord records[3]; } Fragment6TextList;
 extern Fragment6TextList D_83103168;
 extern u8 D_83102B4C[], D_83102B64[], D_83102F64[], D_831031C8[], D_831031E8[];
-extern void WidgetResources_DrawRecords(s32, s32, s32);
+extern void WidgetResources_DrawRecords(void *, void *, void *);
 extern void WidgetResources_DrawSelection(s32, s32, s32);
 extern void func_818042E4(void *, void *, void *, f32, s32);
 extern void WidgetText_DrawRecordListWithSetup(u8 *, void *, f32, s32);
 extern void WidgetText_DrawRecordWithSetup(void *, void *, f32, s32);
-extern void WidgetTexture_DrawRecord(u8 *, u8 *, f32, s32);
+extern void WidgetTexture_DrawRecord(void *, void *, f32, s32);
 extern u8 * func_818054D0(void *, u8);
 extern f32 func_818055E0(void *, u8 *);
 void Fragment6_DrawSelectionControls(void *definition, u8 *state, u8 *origin) {
@@ -706,11 +710,11 @@ void Fragment6_DrawAvailableEntryList(void *definition, u8 *state, s16 *origin) 
     func_800499EC();
     scroll = state[67];
     if (scroll > 0) {
-        func_81803964(D_83103208, origin, weight, 0);
+        WidgetTexture_DrawRecord(D_83103208, origin, weight, 0);
     }
     scroll = state[67];
     if (scroll + 10 <= state[203]) {
-        func_81803964(D_83103228, origin, weight, 0);
+        WidgetTexture_DrawRecord(D_83103228, origin, weight, 0);
     }
     WidgetResources_DrawSelection((s32)definition, (s32)state, (s32)origin);
 }
@@ -848,7 +852,6 @@ void func_83101C24(void *arg0, u8 *arg1, void *arg2) {
 typedef struct {
     u8 bytes[9];
 } Fragment6SelectionConfiguration;
-extern void _bzero(void *, s32);
 extern void WidgetState_Initialize(void *, s32, s32, void *, s32);
 extern u8 D_831038A0[];
 extern void func_831001A8(u8 *);
@@ -913,7 +916,7 @@ void func_83101D74(void *arg0) {
 
 extern void BgStage_DrawFrame(void);
 extern void func_818017A8(void);
-extern void func_81805308(void *);
+extern void WidgetDefinitions_Draw(void *);
 extern void func_80008648(void);
 extern void StageLoader_WaitForRetrace(void);
 extern void func_8004C398();
@@ -930,7 +933,7 @@ extern u8 D_82C00000[];
 void func_83101EB0(void) {
     BgStage_DrawFrame();
     func_818017A8();
-    func_81805308(D_831039B0);
+    WidgetDefinitions_Draw(D_831039B0);
     func_80008648();
     StageLoader_WaitForRetrace();
     func_8004C398();
@@ -943,7 +946,7 @@ void func_83101EB0(void) {
 
 extern void func_80064D28(void);
 extern void func_831001A8(u8 *);
-extern void func_81804FD0(u8 *);
+extern void WidgetState_Update(u8 *);
 extern s32 func_81801388(s32, s32);
 extern u8 D_831039B0[];
 s32 func_83101F5C(s32 arg0) {
@@ -957,7 +960,7 @@ s32 func_83101F5C(s32 arg0) {
     }
     func_831001A8(D_831039B0);
     if (var_s1 == 0) {
-        func_81804FD0(D_831039B0);
+        WidgetState_Update(D_831039B0);
     } else {
         var_s1 = func_81801388(5, 1);
     }
@@ -973,7 +976,7 @@ s32 func_83101F5C(s32 arg0) {
 extern void BgStage_DrawFrame(void);
 extern void func_818017A8(void);
 extern void func_8004C594(s32, s32);
-extern void func_81805308(void *);
+extern void WidgetDefinitions_Draw(void *);
 extern void func_80008648(void);
 extern void func_83101EB0(void);
 extern u8 D_831039B0[];
@@ -984,7 +987,7 @@ void func_83101FFC(s32 arg0) {
     func_818017A8();
     func_8004C594(1, D_831039B0[0x40] + D_831039B0[0x43] - 1);
     func_8004C594(2, D_83103A7B);
-    func_81805308(D_831039B0);
+    WidgetDefinitions_Draw(D_831039B0);
     func_80008648();
     if (D_83103A14 > 0) {
         func_83101EB0();
@@ -1019,7 +1022,7 @@ extern void func_80008514(s32);
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_81801794(void);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern u8 D_1000000;
 extern u8 D_446E30;
 extern u8 D_447D00[];
@@ -1043,7 +1046,7 @@ void func_831020D0(s32 arg0, s32 arg1) {
     func_800086A4(2);
     StageFade_StartFromOpaque(5);
     func_81801794();
-    func_800355E4(0x40);
+    Audio_RequestIfChanged(0x40);
 }
 
 extern void Gfx_FreeDisplayListBuffers();

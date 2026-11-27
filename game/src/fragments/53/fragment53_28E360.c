@@ -1,6 +1,16 @@
 #include "global.h"
 #include "controller.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void ModelAnim_SetAnimation(void *, s32); // the declaration this file uses below
+u8 StageContext_GetFadeMode(void);
+void StageContext_SetClearColor(u16);
+s32 StageFade_StartFromOpaque(s32);
+void func_800225C4(s32);
+s32 func_8004C990(s32, s32);
+void func_87F00688(void);
+
+
 typedef struct { s32 f00; s32 f04; s32 f08; s32 f0C; s32 f10; s32 f14; s32 f18; s32 f1C; s32 f20; s32 f24; s32 f28; s32 f2C; s32 f30; s32 f34; s32 f38; s32 f3C; s32 f40; s32 f44; s32 f48; s32 f4C; s32 f50; s32 f54; s32 f58; s32 f5C; } Ctrl5E0;
 
 #ifdef VERSION_US
@@ -318,16 +328,16 @@ extern s32 func_8004DDF4(s32);
 extern void func_81900020(void *);
 extern s32 main_pool_get_available(void);
 extern u8 *MainPool_AllocState(s32, s32);
-extern s32 func_80040E80(void *, void *);
+extern s32 process_geo_layout(void *, void *);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern F53Tint func_87F0AD50(void *, s32, s32);
 extern s32 func_8004DFEC(void *, s32, F53Tint);
-extern void func_86501D6C(void);
+extern void Fragment53_CountTrajectorySamplesInRange(void);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_87F01870(void *);
 extern void func_87F09EBC(void *, void *);
-extern void func_80041E2C(void);
+extern void PokeIcon_InitResourceArchives(void);
 extern void func_87F024CC(void);
 
 void func_865059A0(void) {
@@ -346,22 +356,22 @@ void func_865059A0(void) {
     D_8650DB74 = WidgetTree_RunMessagePanelSilent((s32)pool, 0x82);
     D_8650DB78 = WidgetTree_RunMessagePanelSilent((s32)pool, 0x83);
     D_8650DB7C = WidgetTree_RunMessagePanelSilent((s32)pool, 0xBE);
-    D_8650DB20 = (void *)func_80040E80(pool, D_8650D1E8);
-    D_8650DB24 = func_80040E80(pool, D_8650C760);
-    D_8650DB40[0] = func_80040E80(pool, D_8650CFC4);
-    D_8650DB40[1] = func_80040E80(pool, D_8650CFF8);
-    D_8650DB40[2] = func_80040E80(pool, D_8650D02C);
-    D_8650DB40[3] = func_80040E80(pool, D_8650D060);
-    D_8650DB70[0] = func_80040E80(pool, D_8650CEE0);
-    D_8650DB50[0] = func_80040E80(pool, D_8650C884);
-    D_8650DB50[1] = func_80040E80(pool, D_8650C940);
-    D_8650DB50[2] = func_80040E80(pool, D_8650C9FC);
-    D_8650DB50[3] = func_80040E80(pool, D_8650CAB8);
-    D_8650DB50[4] = func_80040E80(pool, D_8650CB74);
-    D_8650DB50[5] = func_80040E80(pool, D_8650CC30);
-    D_8650DB50[6] = func_80040E80(pool, D_8650CCEC);
-    D_8650DB50[7] = func_80040E80(pool, D_8650CDA8);
-    D_8650DB38[0] = func_80040E80(pool, (void *)D_8650DB18);
+    D_8650DB20 = (void *)process_geo_layout(pool, D_8650D1E8);
+    D_8650DB24 = process_geo_layout(pool, D_8650C760);
+    D_8650DB40[0] = process_geo_layout(pool, D_8650CFC4);
+    D_8650DB40[1] = process_geo_layout(pool, D_8650CFF8);
+    D_8650DB40[2] = process_geo_layout(pool, D_8650D02C);
+    D_8650DB40[3] = process_geo_layout(pool, D_8650D060);
+    D_8650DB70[0] = process_geo_layout(pool, D_8650CEE0);
+    D_8650DB50[0] = process_geo_layout(pool, D_8650C884);
+    D_8650DB50[1] = process_geo_layout(pool, D_8650C940);
+    D_8650DB50[2] = process_geo_layout(pool, D_8650C9FC);
+    D_8650DB50[3] = process_geo_layout(pool, D_8650CAB8);
+    D_8650DB50[4] = process_geo_layout(pool, D_8650CB74);
+    D_8650DB50[5] = process_geo_layout(pool, D_8650CC30);
+    D_8650DB50[6] = process_geo_layout(pool, D_8650CCEC);
+    D_8650DB50[7] = process_geo_layout(pool, D_8650CDA8);
+    D_8650DB38[0] = process_geo_layout(pool, (void *)D_8650DB18);
     MainPool_FinalizeAllocation(pool);
     for (i = 0; i < 4; i++) {
         D_86511698[i].kind = *(u8 *)(*(u8 **)((u8 *)D_8650DB10 + i * 0x6C0 + 8) + 4);
@@ -406,11 +416,11 @@ void func_865059A0(void) {
     D_8650C474 = 0;
     D_8650C4B4 = D_8650C498 - D_8650C4CC - 10;
     D_8650D9D4 = sqrtf((D_8650C4AC - D_8650C498) / 4.9) / D_8650C4B8 + 1.0f - 2.0f;
-    func_86501D6C();
+    Fragment53_CountTrajectorySamplesInRange();
     ModelRenderer_InitDisplayRoots();
     func_87F01870(D_8650DB10);
     func_87F09EBC(D_8650DA70, D_8650DB10);
-    func_80041E2C();
+    PokeIcon_InitResourceArchives();
     func_87F024CC();
 }
 #endif
@@ -452,7 +462,7 @@ extern u8 D_8650DA38[];
 extern u8 D_87F15B70[];
 extern void *D_8650DB10;
 extern void func_865059A0(void);
-extern void func_80037E9C(s32, void *);
+extern void GeoNode_CreateContainer(s32, void *);
 extern void func_87F0D48C(void *, void *, s32);
 extern void func_87F02CE0(void *, void *, s32);
 extern void func_87F03BB0(void *, s32);
@@ -460,15 +470,15 @@ extern void func_8003F018(void *);
 extern void func_8003F03C(void *, void *);
 extern void func_87F06430(void *, s32);
 extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F210(void *, s32);
+extern void ModelAnim_SetAnimation(void *, s32);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
-extern void func_8003F3BC(void *, s32);
+extern void ModelAnim_SetEventTrack(void *, s32);
 extern void func_80037E3C(void *, void *, s32);
-extern void func_86502958(void);
+extern void Fragment53_InitActorStateAndOrder(void);
 extern void func_86503B98(s32, void *);
-extern void func_8650455C(s32, void *);
+extern void Fragment53_UpdateActorModelHeights(s32, void *);
 extern void func_86504740(s32, void *);
 
 void func_86505EA8(void) {
@@ -480,8 +490,8 @@ void func_86505EA8(void) {
 
     func_865059A0();
     count = 4;
-    func_80037E9C(0, D_8650D9A0);
-    func_80037E9C(0, D_8650D9B8);
+    GeoNode_CreateContainer(0, D_8650D9A0);
+    GeoNode_CreateContainer(0, D_8650D9B8);
     func_87F0D48C(D_8650DA38, D_8650DB10, 0);
     func_87F02CE0(D_8650D9A0, D_8650D9F8, 150);
     func_87F03BB0(D_8650DA18, 50);
@@ -504,11 +514,11 @@ void func_86505EA8(void) {
         OBJ(D_8650E6C0)[i].sx = 0.095f;
         OBJ(D_8650E6C0)[i].y = 55.0f;
         func_8003F114(&OBJ(D_8650E6C0)[i], 0, -1, D_8650DB28[i]);
-        func_8003F210(&OBJ(D_8650E6C0)[i], 0);
+        ModelAnim_SetAnimation(&OBJ(D_8650E6C0)[i], 0);
         ModelAnim_SetSpeed((u8 *)&OBJ(D_8650E6C0)[i], 0x10000);
         ModelAnim_SetFrame((u8 *)&OBJ(D_8650E6C0)[i], guRandom() % 15 + 15);
         ModelAnim_SetEventFrame((u8 *)&OBJ(D_8650E6C0)[i], 0);
-        func_8003F3BC(&OBJ(D_8650E6C0)[i], 0);
+        ModelAnim_SetEventTrack(&OBJ(D_8650E6C0)[i], 0);
         D_86511698[i].animation = 0;
         func_8003F03C(&OBJ(D_8650F200)[i], D_8650D9A0);
         func_8003F018(&OBJ(D_865110F0)[i]);
@@ -559,7 +569,7 @@ void func_86505EA8(void) {
         OBJ(D_865110F0)[i].y = 0.0f;
         OBJ(D_865110F0)[i].z = 100.0f;
         func_80037E3C(&OBJ(D_8650E120)[i], func_86503B98, i);
-        func_80037E3C(&OBJ(D_8650DB80)[i], func_8650455C, i);
+        func_80037E3C(&OBJ(D_8650DB80)[i], Fragment53_UpdateActorModelHeights, i);
         func_80037E3C(&OBJ(D_8650F200)[i], func_86504740, i);
         func_80037E3C(OBJ2(D_865105B0)[i], func_86504EB0, i);
         func_8003F114(&OBJ(D_8650DB80)[i], 0, -1, D_8650DB40[i]);
@@ -572,7 +582,7 @@ void func_86505EA8(void) {
     D_8650FD40.sz = 1.0f;
     D_8650FD40.sx = 0.1f;
     D_8650FD40.sy = 0.5f;
-    func_86502958();
+    Fragment53_InitActorStateAndOrder();
 }
 #endif
 
@@ -924,20 +934,20 @@ s32 D_8650D1E4 = 0;
 u32 D_8650D1E8[64] = {
     0x0C00FFFF, 0x05000000, 0x0B00001E, 0x00000000,
     0x014000F0, 0x0000000F, 0x00000000, 0x000003E8,
-    0x08000000, (u32)func_86505858, 0x00000000, 0x05000000,
+    0x08000000, PORT_N64_FUNC(0x86505858) /* func_86505858 */, 0x00000000, 0x05000000,
     0x0D000000, 0x05000000, 0x14000000, 0x002D0019,
-    0xFFFFFF28, 0x08000000, (u32)func_865058CC, 0x00000000,
+    0xFFFFFF28, 0x08000000, PORT_N64_FUNC(0x865058CC) /* func_865058CC */, 0x00000000,
     0x14000000, 0x002D0019, 0x80808028, 0x08000000,
-    (u32)func_86505934, 0x00000000, 0x16646464, 0x0F000003,
+    PORT_N64_FUNC(0x86505934) /* func_86505934 */, 0x00000000, 0x16646464, 0x0F000003,
     0x05000000, 0x1F00FFFF, 0x00000000, 0x00000000,
     0xFFFF0000, 0x00640064, 0x00640000, 0x06000000,
-    0x05000000, 0x0A000000, (u32)D_80126420, 0x06000000,
-    0x0F000000, 0x05000000, 0x0A000000, (u32)D_8650D9A0,
-    0x0A000000, (u32)D_81900DE0, 0x06000000, 0x0F000001,
-    0x05000000, 0x0A000000, (u32)D_8650D9B8, 0x06000000,
-    0x0F000000, 0x05000000, 0x03000000, (u32)D_87F0F620,
+    0x05000000, 0x0A000000, PORT_N64_DATA(0x80126420) /* D_80126420 */, 0x06000000,
+    0x0F000000, 0x05000000, 0x0A000000, PORT_N64_DATA(0x8650D9A0) /* D_8650D9A0 */,
+    0x0A000000, PORT_N64_DATA(0x81900DE0) /* D_81900DE0 */, 0x06000000, 0x0F000001,
+    0x05000000, 0x0A000000, PORT_N64_DATA(0x8650D9B8) /* D_8650D9B8 */, 0x06000000,
+    0x0F000000, 0x05000000, 0x03000000, PORT_N64_DATA(0x87F0F620) /* D_87F0F620 */,
     0x06000000, 0x06000000, 0x06000000, 0x03000000,
-    (u32)D_87F0F530, 0x06000000, 0x01000000, 0x00000000,
+    PORT_N64_DATA(0x87F0F530) /* D_87F0F530 */, 0x06000000, 0x01000000, 0x00000000,
 };
 s32 D_8650D2E8 = 0;
 s32 D_8650D2EC[4] = {
@@ -1025,7 +1035,7 @@ void func_86507AFC(void) {
     gSPDisplayList(D_800D0510++, D_80094F50);
     g = D_800D0510++;
     g->words.w0 = 0xDE000000;
-    g->words.w1 = (u32)D_80094E38;
+    g->words.w1 = PORT_N64_DATA(0x80094E38) /* D_80094E38 */;
     for (i = 0; i < 4; i++) {
         func_87F061F0();
         gDPSetPrimColor(D_800D0510++, 0, 0, D_8650C680[i].prim_r, D_8650C680[i].prim_g, D_8650C680[i].prim_b,
@@ -1124,8 +1134,8 @@ extern s32 D_8650C62C;
 extern s32 D_8650DAD8;
 extern Ctrl5E0 D_8650C5E0;
 extern void *D_8650DB10;
-extern void func_800088DC(void);
-extern void func_8000766C(Gfx **, s32, s32, s32, s32);
+extern void BgStage_DrawFrame(void);
+extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern void func_800468A0(void *);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void Geo_RenderRootNode(void *);
@@ -1137,8 +1147,8 @@ extern void func_87F0A5BC(void *);
 extern void func_87F0C88C(void *);
 extern void func_80008648(void);
 void Fragment53_DrawSceneFrame(void) {
-    func_800088DC();
-    func_8000766C(&D_800D0510, 0, 0, 320, 240);
+    BgStage_DrawFrame();
+    GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 320, 240);
     func_800468A0(D_8650DB1C);
     if (D_8650C494 == 0) {
         GeoRender_AdvanceFrameCounter();
@@ -1201,7 +1211,7 @@ extern u8 D_8650F7A0[];
 extern u8 D_865118F8[];
 extern void func_8003F114(void *, s32, s32, s32);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
-extern void func_8003F3BC(void *, s32);
+extern void ModelAnim_SetEventTrack(void *, s32);
 extern void func_87F06430(void *, s32);
 extern void func_8003F1DC(void *);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
@@ -1216,7 +1226,7 @@ void Fragment53_InitActorModels(void) {
         ModelAnim_SetSpeed((u8 *)&D_8650E6C0[index], 0x20000);
         ModelAnim_SetFrame((u8 *)&D_8650E6C0[index], (s16)(guRandom() % 15 + 15));
         ModelAnim_SetEventFrame((u8 *)&D_8650E6C0[index], 0);
-        func_8003F3BC((u8 *)&D_8650E6C0[index], 0);
+        ModelAnim_SetEventTrack((u8 *)&D_8650E6C0[index], 0);
         func_87F06430(D_8650E6E4 + index * 0x168, index);
         *(f32 *)((u8 *)&D_8650E6C0[index] + 0x38) = 0.095f;
         *(f32 *)((u8 *)&D_8650E6C0[index] + 0x34) = 0.095f;
@@ -1301,8 +1311,8 @@ void func_86508890(void) {
             func_8003F1DC(&D_8650E6C0[i]);
             func_8003F114(&D_8650E120[i], 0, -1, D_8650DB28[i]);
             ModelAnim_SetEventFrame((u8 *)&D_8650E120[i], 0);
-            func_8003F3BC(&D_8650E120[i], 0);
-            func_8003F210(&D_8650E120[i], 0);
+            ModelAnim_SetEventTrack(&D_8650E120[i], 0);
+            ModelAnim_SetAnimation(&D_8650E120[i], 0);
             ModelAnim_SetFrame((u8 *)&D_8650E120[i], (s16)(guRandom() % 15 + 15));
             D_86511698[i].animation = 0;
         }
@@ -1653,7 +1663,7 @@ void func_86509318(void)
         if (((*((s32 *) (((u8 *) temp_s1) + 0x48))) >> 0x10) == 0x3C)
         {
           func_8003F114((u8 *) temp_s0, 0, -1, D_8650DB7C);
-          func_8003F210((u8 *) temp_s0, 0);
+          ModelAnim_SetAnimation((u8 *) temp_s0, 0);
           /* Same address as temp_s0, but written out again: uopt gives this
              recomputed node pointer an alias class relative to temp_s1, so as1
              can move the three model loads ahead of the three zero stores in the
@@ -1747,12 +1757,12 @@ extern f32 D_8650E150, D_8650E154, D_8650E158;
 extern f32 D_8650E2B8, D_8650E2BC, D_8650E2C0;
 extern f32 D_8650E420, D_8650E424, D_8650E428;
 extern f32 D_8650E588, D_8650E58C, D_8650E590;
-extern void func_800279C4(s32);
+extern void Audio_PlayDefaultSound(s32);
 extern void func_80021ED8(s32);
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F1DC(void *);
 extern u32 func_8003570C(void);
-extern void func_86502720(void);
+extern void Fragment53_InitRoundState(void);
 extern void func_86502B88(void);
 #define D9D8 (*(s32 *)&D_8650D9D8)
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
@@ -1769,7 +1779,7 @@ void func_8650952C(void) {
     if (D_8650C4B0) {} // FAKE
 
     if ((*(s32 *)(u8 *)&D_8650C494 == 0) && (D_8650C5E0.f34 == 1)) {
-        func_800279C4(0x1005);
+        Audio_PlayDefaultSound(0x1005);
     }
     if ((D_8650C5E0.f08 == -2) && (*(s32 *)(u8 *)&D_8650C494 == 0)) {
         switch (D_8650C5E0.f48) {
@@ -1933,7 +1943,7 @@ void func_8650952C(void) {
                 func_8003F114(D_8650F7A0 + i * 0x168, 0, -1, D_8650DB70[0]);
             }
         }
-        func_86502720();
+        Fragment53_InitRoundState();
         if (D_8650C5E0.f00 == D_8650C4B0) {
             func_86502B88();
             D_86511690 = -800.0f;
@@ -2023,7 +2033,7 @@ s32 func_86509E54(s32 arg0) {
             break;
         case 6:
             func_86509480();
-            func_86508B20();
+            Fragment53_UpdateStartState();
             break;
         case 9:
             func_81900214(*(s32 *)D_865118F8);
@@ -2050,7 +2060,7 @@ s32 func_86509E54(s32 arg0) {
             break;
         case 12:
             if (StageContext_GetFadeMode() == 1) {
-                func_86508484();
+                Fragment53_InitActorModels();
                 D_8650C5EC = 11;
                 StageFade_StartFromOpaque(10);
             }
@@ -2179,7 +2189,7 @@ void Fragment53_RunSceneTransition(void) {
             func_8003F1DC(secondary);
             func_8003F114(model, 0, -1, *resource);
             ModelAnim_SetEventFrame(model, 0);
-            func_8003F3BC(model, 0);
+            ModelAnim_SetEventTrack(model, 0);
             ModelAnim_SetAnimation(model, 0);
             ModelAnim_SetFrame(model, (s16)(guRandom() % 15 + 15));
             state++;
@@ -2212,7 +2222,7 @@ extern s32 func_80001FF0(void);
 extern void func_80027EE0(s32);
 extern void main_pool_push_state(s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_8004C09C(s32);
 extern void func_87F06EAC(s32, void *, void *);
 extern s32 func_8004DDF4(s32);
@@ -2245,7 +2255,7 @@ s32 Fragment53_RunScene(s32 arg0, void *context) {
     }
     main_pool_push_state(0x4D523031);
     Gfx_InitDisplayListBuffers(0x20000, 0);
-    handle = func_800082E0(0, 1, 3, 1, 2, 1);
+    handle = StageContext_Allocate(0, 1, 3, 1, 2, 1);
     func_8004C09C(0x127);
     func_87F06EAC(0x6B, &D_8650DAD8, D_8650DB10);
     func_8004DDF4(0x51);
@@ -2260,7 +2270,7 @@ s32 Fragment53_RunScene(s32 arg0, void *context) {
     D_8650DB18 = func_8004DEF8(0x3B);
     D_8650DB1C = (void *)func_8004D690(15);
     func_80047588(D_8650DAE0 | 5 | D_8650DA90, 0);
-    Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
+    Asset_LoadToSegment((0x01000000 /* D_1000000 */ & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_87F00030();
     func_87F01F34(D_8650DB10);
     func_86505EA8();

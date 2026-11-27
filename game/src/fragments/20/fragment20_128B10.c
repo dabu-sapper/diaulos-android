@@ -1,4 +1,16 @@
 #include "global.h"
+extern void GfxImage_FillRectangle(Gfx**, s32, s32, s32, s32, u16);
+typedef struct SceneLoadContext SceneLoadContext; // (229E0.h, included further down)
+extern SceneLoadContext* PokeIcon_AllocLoadContext(u32 flags);
+
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void StageContext_SetClearColor(u16);
+s32 StageFade_StartFromTransparent(s32);
+void func_800226C0(u32);
+s32 func_80043E70(u8*, s32);
+s32 func_8006AF28(s32, void*);
+s32 func_82614CE0(void);
+
 
 
 #ifdef VERSION_US
@@ -91,8 +103,8 @@ typedef struct {
     u8 unk_8A[6];
     RecordSelectionWorkingEntry groups[4][6];
 } RecordSelectionWorkingGrid;
-typedef char RecordSelectionWorkingEntrySize[sizeof(RecordSelectionWorkingEntry) == 88 ? 1 : -1];
-typedef char RecordSelectionWorkingGridSize[sizeof(RecordSelectionWorkingGrid) == 2256 ? 1 : -1];
+typedef char RecordSelectionWorkingEntrySize[sizeof(RecordSelectionWorkingEntry) == 88 ? 1 : PORT_N64_LAYOUT_CHECK];
+typedef char RecordSelectionWorkingGridSize[sizeof(RecordSelectionWorkingGrid) == 2256 ? 1 : PORT_N64_LAYOUT_CHECK];
 extern void func_80035700(u32);
 extern s32 func_8006AED4(s32, void *);
 extern void func_80071E48(void *, void *);
@@ -107,7 +119,7 @@ typedef struct {
     u8 unk_05[3];
     RecordPartyPackedPokemon pokemon[6];
 } RecordPartyPackedRow;
-typedef char RecordPartyPackedRowSize[sizeof(RecordPartyPackedRow) == 152 ? 1 : -1];
+typedef char RecordPartyPackedRowSize[sizeof(RecordPartyPackedRow) == 152 ? 1 : PORT_N64_LAYOUT_CHECK];
 void RecordSelection_PrepareTwoParties(u8 *context, s32 randomize) {
     u8 row_count;
     u8 *direct_first;
@@ -229,14 +241,13 @@ typedef struct {
     u8 unk_06[2];
     RecordSelectionWorkingEntry entries[12];
 } RecordSelectionPartyDescriptor;
-typedef char RecordSelectionPartyDescriptorSize[sizeof(RecordSelectionPartyDescriptor) == 1064 ? 1 : -1];
+typedef char RecordSelectionPartyDescriptorSize[sizeof(RecordSelectionPartyDescriptor) == 1064 ? 1 : PORT_N64_LAYOUT_CHECK];
 extern u8 D_826163A0[];
 extern s32 D_82615344;
 extern void func_80055F6C(void *, s32);
 extern void func_80051D64(s32, s32);
 extern s32 func_80054E48(s32);
 extern void func_84302148(void *, u8, s32);
-extern void _bzero(void *, s32);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 extern void *func_8004C874(s32, s32);
 // Refresh names and metadata; unassigned parties also receive scaled stat experience.
@@ -321,7 +332,7 @@ typedef struct {
     s16 selection;
     u8 unk_8A[6];
 } RecordSelectedPartyHeader;
-typedef char RecordSelectedPartyHeaderSize[sizeof(RecordSelectedPartyHeader) == 144 ? 1 : -1];
+typedef char RecordSelectedPartyHeaderSize[sizeof(RecordSelectedPartyHeader) == 144 ? 1 : PORT_N64_LAYOUT_CHECK];
 void RecordSelection_LoadSelectedParties(u8 *context, s32 load_records) {
     s32 side;
     s32 index;
@@ -422,7 +433,6 @@ typedef struct {
     u8 unk_00[136];
     s16 selection;
 } RecordTextSelectionView;
-extern void _bcopy(void *, void *, s32);
 typedef struct {
     u8 unk_00[52];
     s8 text[12];
@@ -432,8 +442,8 @@ typedef struct {
     u8 unk_00[144];
     RecordTextEntry88 groups[4][6];
 } RecordTextGridState;
-typedef char RecordTextEntrySizeCheck[sizeof(RecordTextEntry88) == 88 ? 1 : -1];
-typedef char RecordTextGridSizeCheck[sizeof(RecordTextGridState) == 2256 ? 1 : -1];
+typedef char RecordTextEntrySizeCheck[sizeof(RecordTextEntry88) == 88 ? 1 : PORT_N64_LAYOUT_CHECK];
+typedef char RecordTextGridSizeCheck[sizeof(RecordTextGridState) == 2256 ? 1 : PORT_N64_LAYOUT_CHECK];
 
 void RecordText_CopyUnassignedEntries(void *arg0) {
     RecordTextCopyContext *context = (RecordTextCopyContext *)arg0;
@@ -658,8 +668,7 @@ void RecordText_SelectAndMeasure(void *context, u8 records[][152]) {
     }
 }
 
-extern void *func_80041C98(u32);
-extern void func_80041E2C(void);
+extern void PokeIcon_InitResourceArchives(void);
 
 extern Func82615340StateX *D_82615340;
 typedef struct PokeIconList44300 PokeIconList44300Extern;
@@ -697,7 +706,7 @@ void func_826020C0(u8 *context)
   RecordSelectionPartyDescriptor *descriptor;
   s8 *member_cursor;
   u8 *row;
-  load_context = func_80041C98(1);
+  load_context = PokeIcon_AllocLoadContext(1);
   grid = (RecordSelectionWorkingGrid *) (*((u8 **) context));
   state = *((u8 **) context);
   table = *((u8 **) (context + 12));
@@ -837,7 +846,7 @@ void func_826020C0(u8 *context)
     RecordText_CopyUnassignedEntries(context);
     RecordText_SelectAndMeasure(context, *((u8 **) (context + 12)));
   }
-  func_80041E2C();
+  PokeIcon_InitResourceArchives();
   side = 0;
   do
   {
@@ -913,7 +922,6 @@ void func_82602708(u8 *arg0) {
 
 extern Gfx *D_800D0510;
 extern void GfxImage_FillCurrent(Gfx **, u16);
-extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
 void func_82602710(u8 *arg0) {
     struct CutoutRect {
         s16 enabled;
@@ -947,22 +955,22 @@ void func_82602710(u8 *arg0) {
     w4 = 640;
     h4 = 480 - rect->y - rect->h;
     if (w1 >= 0 && h1 >= 0) {
-        func_80007444(&D_800D0510, 0, 0, w1, h1, 1);
+        GfxImage_FillRectangle(&D_800D0510, 0, 0, w1, h1, 1);
     }
     if (w2 >= 0 && h2 >= 0) {
-        func_80007444(&D_800D0510, 0, rect->y, w2, h2, 1);
+        GfxImage_FillRectangle(&D_800D0510, 0, rect->y, w2, h2, 1);
     }
     if (w3 >= 0 && h3 >= 0) {
-        func_80007444(&D_800D0510, rect->x + rect->w, rect->y, w3, h3, 1);
+        GfxImage_FillRectangle(&D_800D0510, rect->x + rect->w, rect->y, w3, h3, 1);
     }
     if (w4 >= 0 && h4 >= 0) {
-        func_80007444(&D_800D0510, 0, rect->y + rect->h, w4, h4, 1);
+        GfxImage_FillRectangle(&D_800D0510, 0, rect->y + rect->h, w4, h4, 1);
     }
 }
 extern Func82615340StateX *D_82615340;
 extern void func_82602710(u8 *);
 extern void BgStage_DrawFrame(void);
-extern void func_826042A0(void);
+extern void TrailEffect_DrawAll(void);
 extern void func_82614BD0(void);
 extern void func_80008648(void);
 
@@ -970,7 +978,7 @@ void func_82602888(void) {
     func_80043E70(D_82615340->unk_04, 0);
     BgStage_DrawFrame();
     func_82602710(D_82615340);
-    func_826042A0();
+    TrailEffect_DrawAll();
     func_82614BD0();
     func_80008648();
 }
@@ -999,7 +1007,7 @@ void func_826028E0(Func826028E0StateX *arg0) {
 
 
 extern u8 StageContext_GetFadeMode(void);
-extern s32 func_800355E4(s32);
+extern s32 Audio_RequestIfChanged(s32);
 extern s32 func_80044144(void *);
 extern s32 func_82614F0C(void);
 
@@ -1013,7 +1021,7 @@ s32 func_82602930(s32 arg0) {
         if (func_80044144(D_82615340->unk_04) != 0) {
             result = 2;
             func_82614CE0();
-            func_800355E4(0x28);
+            Audio_RequestIfChanged(0x28);
         }
         break;
     case 2:
@@ -1277,7 +1285,7 @@ typedef struct {
     s16 width;
     s16 height;
 } RecordSelectionTextDimensions;
-typedef char RecordSelectionTextDimensionsSize[sizeof(RecordSelectionTextDimensions) == 4 ? 1 : -1];
+typedef char RecordSelectionTextDimensionsSize[sizeof(RecordSelectionTextDimensions) == 4 ? 1 : PORT_N64_LAYOUT_CHECK];
 extern void RecordNames_FormatTwoSlots(u8 *context);
 extern void RecordNames_LoadSelectedOrDefaultPair(u8 *context);
 extern void RecordNames_LoadTwoSlotsOptionalDefaults(u8 *context, s32 use_defaults);
@@ -1424,7 +1432,7 @@ void func_82603684(void) {
     func_80043E70(D_82615370->unk_04, 0);
     BgStage_DrawFrame();
     func_82602710(D_82615370);
-    func_826042A0();
+    TrailEffect_DrawAll();
     func_82614BD0();
     func_80008648();
 }
@@ -1509,9 +1517,9 @@ s32 func_82603870(s32 arg0) {
             result = 2;
             func_82614CE0();
             if (RecordOwners_AnyUnassigned() != 0 && func_826058CC(state[7]) != 0) {
-                func_800355E4(78);
+                Audio_RequestIfChanged(78);
             } else {
-                func_800355E4(39);
+                Audio_RequestIfChanged(39);
             }
         }
         break;

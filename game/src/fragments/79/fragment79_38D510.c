@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void* Vec3s_SetComponents(void*, s16, s16, s16);
+
+
 
 #ifdef VERSION_US
 s32 func_8411DC80(u16 arg0, s32 *arg1, s32 arg2) {
@@ -34,7 +38,7 @@ void func_8411DCCC(u8 *arg0, f32 *arg1) {
 
 extern u8 *D_841911E0;
 extern s32 D_84183AB0;
-extern s32 func_8003C9B8();
+extern s32 GeoRender_FindAnchorPosition();
 extern void Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 
 // Old-style (K&R) definition: in the retail build func_8411E084 calls
@@ -55,82 +59,82 @@ void *arg1;
         return;
     }
     if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0x33) {
-        func_8003C9B8(arg0, 9, arg1);
+        GeoRender_FindAnchorPosition(arg0, 9, arg1);
         return;
     }
     if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0x49) {
-        func_8003C9B8(arg0, 7, arg1);
+        GeoRender_FindAnchorPosition(arg0, 7, arg1);
         return;
     }
     if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0x57) {
-        func_8003C9B8(arg0, 7, arg1);
+        GeoRender_FindAnchorPosition(arg0, 7, arg1);
         return;
     }
     if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0x91) {
-        func_8003C9B8(arg0, 7, arg1);
+        GeoRender_FindAnchorPosition(arg0, 7, arg1);
         return;
     }
     if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xB8) {
-        func_8003C9B8(arg0, 9, arg1);
+        GeoRender_FindAnchorPosition(arg0, 9, arg1);
         return;
     }
     if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xD9) {
-        func_8003C9B8(arg0, 9, arg1);
+        GeoRender_FindAnchorPosition(arg0, 9, arg1);
         return;
     }
     if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xDA) {
-        func_8003C9B8(arg0, 2, arg1);
+        GeoRender_FindAnchorPosition(arg0, 2, arg1);
         return;
     }
     if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xE8) {
-        func_8003C9B8(arg0, 8, arg1);
+        GeoRender_FindAnchorPosition(arg0, 8, arg1);
         return;
     }
     if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xE9) {
-        func_8003C9B8(arg0, 4, arg1);
+        GeoRender_FindAnchorPosition(arg0, 4, arg1);
         return;
     }
     if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xE2) {
-        func_8003C9B8(arg0, 1, arg1);
+        GeoRender_FindAnchorPosition(arg0, 1, arg1);
         return;
     }
     if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xF5) {
-        func_8003C9B8(arg0, 9, arg1);
+        GeoRender_FindAnchorPosition(arg0, 9, arg1);
         return;
     }
     if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xB2) {
-        func_8003C9B8(arg0, 0xA, arg1);
+        GeoRender_FindAnchorPosition(arg0, 0xA, arg1);
         return;
     }
     if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xE9) {
-        func_8003C9B8(arg0, 4, arg1);
+        GeoRender_FindAnchorPosition(arg0, 4, arg1);
         return;
     }
     if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xF7) {
-        func_8003C9B8(arg0, 3, arg1);
+        GeoRender_FindAnchorPosition(arg0, 3, arg1);
         return;
     }
     if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xF9) {
-        func_8003C9B8(arg0, 9, arg1);
+        GeoRender_FindAnchorPosition(arg0, 9, arg1);
         return;
     }
     if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xFA) {
-        func_8003C9B8(arg0, 9, arg1);
+        GeoRender_FindAnchorPosition(arg0, 9, arg1);
         return;
     }
     if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xD0) {
-        func_8003C9B8(arg0, 3, arg1);
+        GeoRender_FindAnchorPosition(arg0, 3, arg1);
         return;
     }
     if (func_8411DC80((*(s16 *)((u8 *)arg0 + 0x1A)), &sp24, 4) != 0) {
-        func_8003C9B8(arg0, 9, arg1);
+        GeoRender_FindAnchorPosition(arg0, 9, arg1);
         return;
     }
-    if (func_8003C9B8(arg0, 0x64, arg1) == 0) {
-        func_8003C9B8(arg0, 9, arg1);
+    if (GeoRender_FindAnchorPosition(arg0, 0x64, arg1) == 0) {
+        GeoRender_FindAnchorPosition(arg0, 9, arg1);
         return;
     }
-    func_8003C9B8(arg0, 0x64, arg1);
+    GeoRender_FindAnchorPosition(arg0, 0x64, arg1);
 }
 
 #ifdef CC_CHECK
@@ -143,7 +147,7 @@ void func_8411E084(void *arg0, void *arg1) {
     func_8411DD8C(arg0, arg1);
 #else
 void func_8411E084(void) {
-    func_8411DD8C();
+    func_8411DD8C(PORT_MISSING_ARG, PORT_MISSING_ARG);
 #endif
 }
 
@@ -642,7 +646,7 @@ f32 func_8411EF90(u8 *arg0) {
     f32 values[2];
     f32 temp_fv1;
     f32 var_fa0;
-    func_8411E084(arg0, values - 1);
+    func_8411E084(/* PORT: extra argument dropped: arg0, values - 1 */);
     temp_fv1 = func_8411E1CC(arg0) * 0.5f;
     var_fa0 = values[0] - temp_fv1;
     if (values[0] < temp_fv1) {

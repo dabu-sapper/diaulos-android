@@ -1,6 +1,10 @@
 #include "global.h"
 #include "controller.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_87F0E390(u8*, s32);
+
+
 
 #ifdef VERSION_US
 // This file's .data (16-byte section at 0x87F0F600): two prim/env colour
@@ -402,7 +406,7 @@ extern u8 StageContext_GetFadeMode(void);
 extern void func_87F01934(void);
 extern void func_87F019A4(void);
 extern void func_87F019F0(void);
-extern void func_800279C4(s32);
+extern void Audio_PlayDefaultSound(s32);
 extern void func_80028014(void);
 
 // FAKE: two no-op spellings that shift uopt's colour walk, both semantically
@@ -470,7 +474,7 @@ s32 func_87F01A40(void) {
         break;
     }
     if (buttons & 0xC00) {
-        func_800279C4(0xCF01);
+        Audio_PlayDefaultSound(0xCF01);
     }
     if (D_87F0F610[0x3C] < 0xA0) {
         D_87F0F610[0x3C] += 0x14;

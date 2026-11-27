@@ -1,5 +1,13 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_800496A4(s32, s32);
+void func_8004989C(s32);
+void func_800498C4(void);
+void func_800499EC(void);
+void func_80064D28(void);
+
+
 
 #ifdef VERSION_US
 extern Gfx* D_800D0510;
@@ -389,7 +397,6 @@ void func_8FC00FD0(void) {
 #ifdef VERSION_US
 extern u8 D_15833A0[];
 extern void func_80003F74(u8 *, u8 *, u8 *, s32);
-void _bcopy(s32 *, s32, s32);
 void func_8FC00FF8(void *dst, volatile u8 index) {
     u8 scratch[0x44 + 16];
     u8 *end;
@@ -402,7 +409,6 @@ void func_8FC00FF8(void *dst, volatile u8 index) {
 #endif
 
 #ifdef VERSION_US
-void _bcopy(s32 *, s32, s32);
 void func_800226C0(s32);
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
@@ -608,7 +614,6 @@ extern u8 D_8FC02832;
 extern u8 D_8FC0244C;
 extern u8 D_8FC0C776;
 extern Fragment84TextEntryState D_8FC0C768;
-extern void _bcopy(s32 *, s32, s32);
 void func_8FC01480(void) {
     u8 *record = (u8 *)((D_8FC02832 * 0x10) + &D_8FC0244C);
     switch (record[0]) {
@@ -629,7 +634,6 @@ void func_8FC01480(void) {
 #endif
 
 #ifdef VERSION_US
-extern void _bcopy(s32 *, s32, s32);
 extern u8 D_8FC0244C;
 extern u8 D_8FC02832;
 extern u8 D_8FC0C776;
@@ -1082,7 +1086,6 @@ void func_8FC022F4(void) { func_8004C4B0(6); func_8004C4B0(75); }
 #endif
 
 #ifdef VERSION_US
-extern void _bzero(s32 *, s32);
 extern void func_8FC0135C();
 void func_8FC0231C(s32 arg0) {
     func_8FC0229C();

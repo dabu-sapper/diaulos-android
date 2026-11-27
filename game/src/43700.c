@@ -17,11 +17,11 @@ void func_80042B14(u8 *arg0) {
     *(u32 *)(arg0 + 4) = 0;
 }
 
-extern s32 func_80064728();
+extern s32 Pokemon_GetDisplaySpecies();
 extern void func_8003F5AC();
 void func_80042B20(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
     if (arg1 != 0) {
-        *arg3 = func_80064728(arg2);
+        *arg3 = Pokemon_GetDisplaySpecies(arg2);
         *(u16 *)(arg0 + 0) |= 1;
         func_8003F5AC(arg4, arg2);
     } else {
@@ -106,7 +106,7 @@ typedef struct { u8 unknown00[8]; void **models; } PreviewResourceModel;
 typedef struct { u8 unknown00[56]; PreviewResourceModel *model; } PreviewResourceView;
 typedef struct { u8 unknown00[64]; void *loadedCurve; } SceneAnimationResource;
 extern PreviewRotation D_800948DC;
-extern s32 func_80064728(u8 *);
+extern s32 Pokemon_GetDisplaySpecies(u8 *);
 extern f32 func_8004B888(s32);
 extern s32 func_8004B7E0(s32, FleetVec3f4C2E0 *);
 extern void func_8003F1DC(void *);
@@ -121,7 +121,7 @@ void ModelPreview_RefreshSelection(void *state) {
     u16 variant;
     if (selection->flags & 1) {
         record = (u8 *)selection->value;
-        species = func_80064728(record);
+        species = Pokemon_GetDisplaySpecies(record);
         variant = *(u16 *)(record + 0x16);
     } else {
         species = selection->value;

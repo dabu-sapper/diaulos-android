@@ -1,5 +1,17 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 func_80049148(s32, s32, const char*, ...);
+void func_800495BC(s32, s32, const char*, ...);
+void func_800496A4(s32, s32);
+void func_8004972C(s32, s32, s32, s32);
+void func_800498C4(void);
+void func_800499EC(void);
+void* func_8004C874(s32, s32);
+s32 func_81600DA8(void*, void*);
+void func_81608918(s32, s32, f32*);
+
+
 
 #ifdef VERSION_US
 s32 func_8130CE30(u8 *arg0) {
@@ -353,7 +365,7 @@ void func_8130DA04(u8 *arg0, void *arg1) {
 }
 /* mkdraft:func_8130DA04 end */
 
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 extern void func_81605908(s32, s32, s32, s32, s32 *);
 extern void func_81605950(void);
 extern void func_816059CC(s32, s32, s32, s32, s32 *);
@@ -410,7 +422,7 @@ void func_8130DEB8(u8 *arg0, void *arg1) {
             }
         }
         func_816048E0(rect.unk_00, rect.unk_02, rect.unk_04, rect.unk_06, fade);
-        func_80006F70(&D_800D0510, rect.unk_00 + 8, rect.unk_02 + 8, rect.unk_04 - 0x13, rect.unk_06 - 0x13);
+        Gfx_SetScissorRect(&D_800D0510, rect.unk_00 + 8, rect.unk_02 + 8, rect.unk_04 - 0x13, rect.unk_06 - 0x13);
         if (fade <= 0.1f && data[0] > 0 && data[0] < 0xFC) {
             func_81605908(x + 0x95, y + 0x74, 0x40, 0x40, &D_813120C4);
             func_81605950();

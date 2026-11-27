@@ -1,5 +1,24 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 Jpeg_DecodeMcus(void*, s16*, u32, u8, void*);
+s32 MainPool_AllocAligned(void*, s32, s32);
+void MainPool_ResetStateToOffset(u8*, s32);
+void Memmap_ClearFragmentMemmap(s32);
+s32 Memmap_GetFragmentBaseVaddr(s32);
+void Memmap_RelocateFragment(u32, void*);
+void Sched_SubmitTask(void*, s32);
+void Util_Free(s32);
+void* Util_Malloc(s32);
+s32 func_8000204C(void);
+s32 func_80004BEC(u8*);
+void func_8000B780(u8*, void*, u8);
+s32 func_8000BA3C(u8*, void*, u8*, u16*, u8);
+s32 main_pool_alloc(s32, s32);
+u8* main_pool_realloc(u8*, u32);
+s32 main_pool_try_free(s32);
+
+
 
 #ifdef VERSION_US
 u16 Jpeg_ReadBigEndianU16(const u8 *arg0) {
@@ -260,6 +279,9 @@ void Yay0_DecompressAndRelocate(u8* in_header, u8* memory) {
 
     osInvalICache(memory, header->decompressed_size2);
     osInvalDCache(memory, header->decompressed_size2);
+
+// Yay0 decompression, hand-written assembly (hand_asm/C2C0/func_8000B6C0.s); host version in src/port/game_asm.c
+void func_8000B6C0(void* src, void* dst);
 
     func_8000B6C0(in_header + header->header_size, memory);
 
@@ -641,7 +663,7 @@ S1_BinArchive* BinArchive_Open(u8* romStart, u8* romEnd, s32 arg2, s32 arg3) {
 }
 
 void func_800049B8(void) {
-    main_pool_try_free();
+    main_pool_try_free(PORT_MISSING_ARG);
 }
 
 struct S1_BinArchive;

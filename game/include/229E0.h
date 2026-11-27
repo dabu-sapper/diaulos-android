@@ -265,7 +265,7 @@ extern void Audio_BuildAndDispatchSoundEvent(u16, s32, ResourceContext_80027774 
 extern u8 D_80090D04[];
 void func_80027774(u16 arg0, u8 arg1) ;
 
-extern void func_8002781C(u16 resource_id, u8 mode, ...);
+extern void func_8002781C(u16 resource_id, u8 mode, void* resource); // PORT: variadic in the decomp (see 27590.c)
 void func_800277C4(u16 resource_id, u8 mode) ;
 
 void func_800277F0(u16 resource_id, void *context) ;
@@ -915,7 +915,6 @@ extern s32 D_80122A40;
 extern s32 D_80122B18;
 extern u32 D_800CD020[];
 extern s32 D_8009486C;
-extern void __osSetFpcCsr(s32);
 extern void Sched_InitClientQueue(void *, s32, s32);
 extern void func_80005568(void *);
 extern OSMesg func_80004F34(u8 *);
@@ -2045,7 +2044,7 @@ void Geo_NodeOrtho(void *root) ;
 void Geo_NodePerspective(void *root) ;
 
 extern void *D_80094908;
-extern void GfxImage_FillRectangle(Gfx **, s16, s16, s16, s16, s32);
+extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16); // as defined in src/7A50.c
 extern Gfx* D_800D0510;
 void Geo_NodeBackground(u8 *arg0) ;
 
@@ -2553,7 +2552,6 @@ s32 func_8003F4F4(void *arg0, s32 arg1) ;
 extern void *func_80003240();
 void *func_8003F54C(void *arg0) ;
 
-extern void _bzero(void *arg0, s32 arg1);
 void func_8003F818(s32 *arg0, s32 arg1) ;
 
 void func_8003F84C(u8 *arg0, u32 value1, u32 value2) ;
@@ -2842,7 +2840,6 @@ void func_8002B1A0(void);
 s32 func_80041430(s32, s32, s32, s32, s32, s32);
 void func_80041A18(void *arg0) ;
 
-extern void __osSetFpcCsr(s32);
 // Dispatcher passes an OSMesg (void*) that this handler reads as a
 // SceneWorkerMessageLoad (the typedef above func_800416C8's splice).
 extern void func_800416C8(SceneWorkerMessageLoad *);
@@ -2861,7 +2858,7 @@ typedef struct {
     OSMesgQueue queue;
     OSMesg messages[2];
 } SceneLoadQueue;
-typedef struct {
+typedef struct SceneLoadContext {
     u8 flags;
     u8 pending;
     u8 variant;

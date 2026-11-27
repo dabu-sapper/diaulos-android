@@ -869,7 +869,7 @@ extern Gfx *D_800D0510;
 extern u8 D_80094E38[], D_80094F50[];
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern void func_80025B54(u8);
+extern void Audio_SetPreset(u8);
 
 // Records copied wholesale by the stage setup cases below: D_83404848 gets
 // 0x40 bytes from D_83403D8C and D_83404188 gets 0xA4 bytes from D_83403CC4.
@@ -966,7 +966,7 @@ void func_834022F8(void) {
         STATE58(0xF) = 0xFF;
         STATE58(0x10) = 0x5A;
         D_83403F38 = 1;
-        func_80025B54(0xC);
+        Audio_SetPreset(0xC);
     }
     if (count == 1 && D_83403F34 >= 4) {
         if (D_83403F38 == 1) {
@@ -1064,8 +1064,8 @@ void func_83402B08(void) {
 extern f32 func_8004B888(s32);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void func_8003F2C4(s32, s32, s32);
-extern void func_8003F3BC(void *, s32);
+extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
+extern void ModelAnim_SetEventTrack(void *, s32);
 extern void *D_83404164;
 extern s32 D_834041B0;
 extern s32 D_8340424C;
@@ -1107,8 +1107,8 @@ void func_83402B10(void) {
     *(f32 *)(&D_83404688 + 0x38) = 0.0f;
     *(f32 *)(&D_83404688 + 0x34) = *(f32 *)(&D_83404688 + 0x38);
     *(f32 *)(&D_83404688 + 0x30) = *(f32 *)(&D_83404688 + 0x34);
-    func_8003F2C4(D_8340424C, (s32)&D_83404250, 0);
-    func_8003F3BC(&D_83404250, 0);
+    ModelAnim_SetResourceAnimation(D_8340424C, (s32)&D_83404250, 0);
+    ModelAnim_SetEventTrack(&D_83404250, 0);
     *(u8 *)(&D_83404250 + 2) = *(u8 *)(&D_83404250 + 2) & 0xFFBF;
     D_83404188.unk_14 = *(u8 *)((u8 *)*(void **)((u8 *)D_83404164 + 0x2D4) + 0x13B0);
     D_83404188.unk_18 = *(s8 *)((u8 *)*(void **)((u8 *)D_83404164 + 0x2D4) + 0x13B1);
@@ -1227,8 +1227,8 @@ extern s32 D_8340424C;
 extern s32 D_834047F0;
 extern s32 ModelAnim_IsFinished(u8 *);
 extern void func_80024480(s32, s32);
-extern void ModelAnim_SetResourceAnimation(s32, u8 *, s32);
-extern void ModelAnim_SetEventTrack(u8 *, s32);
+extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
+extern void ModelAnim_SetEventTrack(void *, s32);
 extern void func_83400038(s32);
 void func_83402F08(void) {
     if (ModelAnim_IsFinished(&D_83404250) == 1) {
@@ -1258,11 +1258,11 @@ extern void ModelAnim_SetFrame(u8 *arg0, s16 value);
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromOpaque(s32);
 extern s32 StageFade_StartFromTransparent(s32);
-extern void func_80025B54(u8);
+extern void Audio_SetPreset(u8);
 extern void func_80021ED8(s32);
 extern void func_800225C4(s32);
 extern void func_80025CBC(s32);
-extern void func_8003F210(u8 *, s16);
+extern void ModelAnim_SetAnimation(u8 *, s16);
 extern void func_83402DA8(void);
 extern void func_87F0DBFC(u8 *arg0, s32 arg1, u8 arg2, s32 arg3);
 extern void func_87F0DC3C(u8 *arg0);
@@ -1335,7 +1335,7 @@ s32 func_83402FE8(s32 arg0) {
         D_83404888 = D_83403DCC;
         *(s32 *)((u8 *)&D_83404188 + 0x10) = 1;
         func_8003F114(&D_834043B8, 0, -1, (void *)D_834047F8);
-        func_8003F210(&D_834043B8, 0);
+        ModelAnim_SetAnimation(&D_834043B8, 0);
         ModelAnim_SetFrame(&D_834043B8, 0);
         *(s32 *)((u8 *)&D_83404188 + 0xC) = 0;
         D_83404188.state = 4;
@@ -1350,7 +1350,7 @@ s32 func_83402FE8(s32 arg0) {
         switch (*(s32 *)((u8 *)&D_83404188 + 0x48)) {
         case 0:
             if (frame == (s32)(7.0f / D_83403C78)) {
-                func_80025B54(1);
+                Audio_SetPreset(1);
                 *(s32 *)((u8 *)&D_83404188 + 0x48) = 1;
             }
             break;
@@ -1469,7 +1469,7 @@ u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32); /* extern */
 void Gfx_FreeDisplayListBuffers(void);          /* extern */
 void Gfx_InitDisplayListBuffers(s32, s32);      /* extern */
 s32 func_80001FF0(void);                        /* extern */
-s32 func_800082E0(s32, s32, s32, s32, s32, s32); /* extern */
+s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32); /* extern */
 void func_80008514(s32);                        /* extern */
 void func_80008574(void);                       /* extern */
 s32 func_80047588(s32, s32);                    /* extern */
@@ -1518,7 +1518,7 @@ s32 func_83403560(s32 arg0, s16 *arg1) {
     D_8340416C = arg1;
     main_pool_push_state(0x504D5052);
     Gfx_InitDisplayListBuffers(0x20000, 0);
-    sp4C = func_800082E0(0, 1, 2, 1, 2, 1);
+    sp4C = StageContext_Allocate(0, 1, 2, 1, 2, 1);
     func_8004C09C(0x127);
     D_83404244 = func_8004D690(0x18);
     func_8004C4B0(0);

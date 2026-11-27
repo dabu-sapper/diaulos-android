@@ -1,6 +1,11 @@
 #include "global.h"
 #include "controller.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void* Util_Malloc(s32);
+int func_8004C874(s32, s32); // the declaration this file uses below
+
+
 
 #ifdef VERSION_US
 extern s32 D_880068B8;

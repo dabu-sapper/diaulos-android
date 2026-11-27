@@ -1,5 +1,11 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 func_80025D44(void);
+void func_80027774(u16, u8);
+void func_800503A4(u8*);
+
+
 
 #ifdef VERSION_US
 // Pointed to by D_8AB112BC in .data; it opens this file's .rodata.
@@ -22,7 +28,6 @@ extern s32 D_8AB16E50;
 extern s32 D_8AB12BA8;
 extern u8 D_8AB16D10[];
 extern u8 D_8AB126A8[];
-extern void _bzero(void *, s32);
 extern u8 D_8AB12CB0[];
 extern s16 D_8AB12CB2;
 extern s16 D_8AB12D46;
@@ -62,7 +67,7 @@ extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 extern void *func_8004EB58(s32, s32);
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern void func_8AC06E98(void *);
 extern void *func_8AC06D8C();
 extern void func_8AB01378(s32, void *, s16);
@@ -84,7 +89,7 @@ extern s32 func_8AB01C04(s32, void *);
 //    when bit i of D_8AB11D0C[0xE] is set mark the record active (*(s16 *)slot
 //    = 1) and bump D_8AB12690.
 // 3. Allocate the menu object (D_8AB16CF0) from the main pool via
-//    func_8004EB58, stash func_80040E80's result in D_8AB16F78, and mark the
+//    func_8004EB58, stash process_geo_layout's result in D_8AB16F78, and mark the
 //    object with bits 0x1/0x2 of its 16-bit header field at +2.
 // 4. Create the four per-player children ("pli1".."pli4",
 //    D_8AB16CF8[0..3]) and for each one clear header bit 0, set it back when
@@ -139,7 +144,7 @@ void *func_8AB0A950(void) {
     func_8004DCFC(temp_v0, 0);
     temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
     D_8AB16CF0 = func_8004EB58(temp_v0_2, temp_v0);
-    D_8AB16F78 = func_80040E80(temp_v0_2, &D_8AB112A4);
+    D_8AB16F78 = process_geo_layout(temp_v0_2, &D_8AB112A4);
     MainPool_FinalizeAllocation(temp_v0_2);
     func_8AC06E98(D_8AB16CF0);
     *(u16 *)((u8 *)D_8AB16CF0 + 2) |= 1;
@@ -268,7 +273,7 @@ extern s32 func_8AB0CA58(s32);
 extern s32 func_8AB0CD00(s32);
 extern s32 func_8AB0D08C(s32);
 extern s32 func_8AB0D20C(s32);
-extern s32 func_800279C4(s32);
+extern s32 Audio_PlayDefaultSound(s32);
 
 
 
@@ -295,7 +300,7 @@ s32 func_8AB0B24C(s32 arg0) {
     if (arg0 != 46) {
         if ((arg0 == 51) || (arg0 == 52) || (arg0 == 53)) {
             if (((*(u16 *)((u8 *)D_8AB13F28 + 8)) & 0x1000) != 0) {
-                func_800279C4(0xCF07);
+                Audio_PlayDefaultSound(0xCF07);
                 arg0 = func_8AB0CD00(0);
             }
         }
@@ -395,7 +400,7 @@ extern s16 D_8AB16F7C;
 extern s16 D_8AB16F60;
 extern u8 *D_8AB11D0C;
 extern s32 func_8AB0CA58(s32);
-extern void Audio_PlayDefaultSound(u16);
+extern s32 Audio_PlayDefaultSound(s32);
 s32 func_8AB0B54C(s32 arg0) {
     if (D_8AB16F6C <= 0) {
         D_8AB16F6C = 0;
@@ -491,7 +496,7 @@ s32 func_8AB0B74C(s32 arg0) {
 
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_8AB00B98(u8 *, u32);
-extern s32 func_800279C4(s32);
+extern s32 Audio_PlayDefaultSound(s32);
 extern s32 func_8AB00548(void);
 extern s32 func_8AB00B78(s32);
 extern s32 func_8AB0B96C(s32);
@@ -540,7 +545,7 @@ s32 func_8AB0B7CC(s32 arg0) {
         if (*(u16 *)((u8 *)D_8AB13F28 + 8) & 0x8000) {
             *(u16 *)((u8 *)D_8AB16E4C + 2) = (u16)(*(u16 *)((u8 *)D_8AB16E4C + 2) & 0xFFFE);
             *(u16 *)((u8 *)D_8AB12688 + 2) = (u16)(*(u16 *)((u8 *)D_8AB12688 + 2) & 0xFFFE);
-            func_800279C4(0xCF0B);
+            Audio_PlayDefaultSound(0xCF0B);
             result = func_8AB0B96C(0);
         } else if (*(u16 *)((u8 *)D_8AB13F28 + 8) & 0x4000) {
             result = func_8AB0B74C(0);
@@ -905,7 +910,6 @@ void func_8AB0BF80(void) {
 extern void func_8AB03394(void);
 extern void TextChoice_ShuffleAndRefresh(void);
 extern void TextPanels_UpdateVisibility(void);
-extern void _bzero(void *, s32);
 extern void func_8004C594(s32, s32);
 extern void *D_8AB16D08;
 extern u8 *D_8AB12668[];
@@ -1120,7 +1124,7 @@ s32 func_8AB0C9B0(void) {
 }
 
 extern void func_8AB01FBC(void);
-extern void func_8AB03ED4(void);
+extern void TextHighlight_AnimateScales(void);
 extern void func_8AB012A4(void);
 extern s32 func_8AB0BACC(s32);
 extern s32 func_8AB0B5E0(s32);
@@ -1137,7 +1141,7 @@ s32 func_8AB0C9B8(s32 arg0) {
         break;
     case 1:
         *p += 1;
-        func_8AB03ED4();
+        TextHighlight_AnimateScales();
         if (*p >= 0xB) {
             func_8AB012A4();
             result = func_8AB0BACC(0);
@@ -1204,7 +1208,7 @@ s32 func_8AB0CA58(s32 arg0) {
         *(u16 *)((u8 *)(*D_8AB12680_ptr) + 2) = (u16)(*(u16 *)((u8 *)(*D_8AB12680_ptr) + 2) & ~1);
         *(u16 *)((u8 *)(*D_8AB12684_ptr) + 2) = (u16)(*(u16 *)((u8 *)(*D_8AB12684_ptr) + 2) & ~1);
         func_8AB00BA4(0x66, 0, 0);
-        func_800279C4(0xCF06);
+        Audio_PlayDefaultSound(0xCF06);
         func_800225C4(0x28);
         D_8AB16F70 = 0;
         D_8AB16F74 = 0;
@@ -1329,7 +1333,7 @@ s32 func_8AB0CD00(s32 arg0)
             {
                 D_8AB16F96 = 2;
             }
-            func_800279C4(0xCF01);
+            Audio_PlayDefaultSound(0xCF01);
         }
         else
             if (temp_v0 & 0x400)
@@ -1339,7 +1343,7 @@ s32 func_8AB0CD00(s32 arg0)
             {
                 D_8AB16F96 = 0;
             }
-            func_800279C4(0xCF01);
+            Audio_PlayDefaultSound(0xCF01);
         }
         else
             if (temp_v0 & 0x8000)
@@ -1347,7 +1351,7 @@ s32 func_8AB0CD00(s32 arg0)
             switch (D_8AB16F96)
             {
                 case 0:
-                    func_800279C4(0xCF02);
+                    Audio_PlayDefaultSound(0xCF02);
                     *((u16 *) (((u8 *) D_8AB16E3C) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AB16E3C) + 2))) & 0xFFFD);
                     *((u16 *) (((u8 *) D_8AB16E40) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AB16E40) + 2))) & 0xFFFD);
                     *((u16 *) (((u8 *) D_8AB16E44) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AB16E44) + 2))) & 0xFFFD);
@@ -1379,7 +1383,7 @@ s32 func_8AB0CD00(s32 arg0)
                     break;
 
                 case 1:
-                    func_800279C4(0xCF02);
+                    Audio_PlayDefaultSound(0xCF02);
                     *((s32 *) (((u8 *) D_8AB11D0C) + 0x10)) = 1;
                     result = func_8AB0B74C(0);
                     break;

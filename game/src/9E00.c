@@ -1,6 +1,10 @@
 #include "global.h"
 #include "controller.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u32 Memmap_GetLoadedFragmentVaddr(u32);
+
+
 
 #ifdef VERSION_US
 void crash_screen_sleep(s32 ms) {
@@ -132,11 +136,10 @@ void crash_screen_draw_glyph(s32 x, s32 y, s32 glyph) {
     }
 }
 
-extern void *memcpy(void *, const void *, s32); void *crash_screen_copy_to_buf(void *dest, const void *src, s32 size) { return (u8 *)memcpy(dest, src, size) + size; }
+void *crash_screen_copy_to_buf(void *dest, const void *src, s32 size) { return (u8 *)memcpy(dest, src, size) + size; }
 
 #include <stdarg.h>
 extern u8 D_80087C20[];
-extern s32 _Printf();
 extern void crash_screen_draw_glyph(s32, s32, s32);
 void crash_screen_printf(s32 x, s32 y, const char *fmt, ...) {
     signed char *ptr;

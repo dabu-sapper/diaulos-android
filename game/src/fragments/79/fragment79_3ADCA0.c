@@ -1,5 +1,10 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 func_800061EC(void);
+u8* func_80047588(s32, s32);
+
+
 
 #ifdef VERSION_US
 extern u8 D_8419C0C0;
@@ -342,7 +347,7 @@ void func_8413F034(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_80044270(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_8413F060(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s32 temp_v0;
     s32 temp_a2;
@@ -351,13 +356,13 @@ void func_8413F060(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     temp_a3 = arg3;
     if ((temp_a2 >= 7) && (temp_a3 >= 7)) {
         temp_v0 = temp_a2 - 6;
-        func_80044270((s16)(arg0 + 2), (s16)(arg1 + 2), (s16)temp_v0, (s16)(temp_a3 - 6), 0, 0, (0x10000 / temp_v0) & 0xFFFF, 0, 0);
+        GfxRect_DrawTextured((s16)(arg0 + 2), (s16)(arg1 + 2), (s16)temp_v0, (s16)(temp_a3 - 6), 0, 0, (0x10000 / temp_v0) & 0xFFFF, 0, 0);
     }
 }
 #endif
 
 #ifdef VERSION_US
-extern void func_80044270(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_8413F12C(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s32 temp_v0;
     s32 temp_a2;
@@ -366,7 +371,7 @@ void func_8413F12C(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     temp_a3 = arg3;
     if ((temp_a2 >= 7) && (temp_a3 >= 7)) {
         temp_v0 = temp_a2 - 6;
-        func_80044270((s16)(arg0 + 2), (s16)(arg1 + 2), (s16)temp_v0, (s16)(temp_a3 - 6), 0, 0, (0x10000 / temp_v0) & 0xFFFF, 0, 0);
+        GfxRect_DrawTextured((s16)(arg0 + 2), (s16)(arg1 + 2), (s16)temp_v0, (s16)(temp_a3 - 6), 0, 0, (0x10000 / temp_v0) & 0xFFFF, 0, 0);
     }
 }
 #endif
@@ -379,9 +384,9 @@ void func_8413F1F8(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_80044270(s32,s32,s32,s32,s32,s32,s32,s32,s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_8413F224(s16 arg0, s16 arg1) {
-    func_80044270(arg0, arg1, 0x40, 0xE, 0, 0, 0x400, 0x400, 0);
+    GfxRect_DrawTextured(arg0, arg1, 0x40, 0xE, 0, 0, 0x400, 0x400, 0);
 }
 #endif
 
@@ -394,7 +399,7 @@ void func_8413F27C(void) {
 
 #ifdef VERSION_US
 void func_8413F2A8(s16 arg0, s16 arg1) {
-    func_80044270(arg0, arg1, 0x5E, 0x11, 0, 0, 0x400, 0x400, 0);
+    GfxRect_DrawTextured(arg0, arg1, 0x5E, 0x11, 0, 0, 0x400, 0x400, 0);
 }
 #endif
 
@@ -409,7 +414,7 @@ void func_8413F300(void) {
 void func_8413F32C(s16 arg0, s16 arg1, u8 arg2) {
     s32 temp_t7;
     temp_t7 = (arg2 & 0xFF) << 8;
-    func_80044270((s32)arg0, (s32)arg1, 8, 9, temp_t7, 0, 0x400, 0x400, 0);
+    GfxRect_DrawTextured((s32)arg0, (s32)arg1, 8, 9, temp_t7, 0, 0x400, 0x400, 0);
 }
 #endif
 
@@ -530,12 +535,12 @@ void func_8413F82C(void) {
 #ifdef VERSION_US
 extern u8 D_84186F88[];
 void func_8413F858(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
-    func_80044270((s32)arg0, (s32)arg1, (s32)(s16)(arg3 + 1), 6, 0, 0, 0x400, 0x400, 0);
+    GfxRect_DrawTextured((s32)arg0, (s32)arg1, (s32)(s16)(arg3 + 1), 6, 0, 0, 0x400, 0x400, 0);
     ParticleGfx_SetPrimColor_fragment79(D_84186F88[0], D_84186F88[1], D_84186F88[2], 0xFF);
     if (arg2 != arg3) {
-        func_80044270((s32)(s16)(arg0 + arg3 + 1), (s32)arg1, (s32)(s16)(arg2 - arg3), 6, 0x20, 0, 0, 0x400, 0);
+        GfxRect_DrawTextured((s32)(s16)(arg0 + arg3 + 1), (s32)arg1, (s32)(s16)(arg2 - arg3), 6, 0x20, 0, 0, 0x400, 0);
     }
-    func_80044270((s32)(s16)(arg0 + arg2 + 1), (s32)arg1, 1, 6, 0, 0, 0, 0x400, 0);
+    GfxRect_DrawTextured((s32)(s16)(arg0 + arg2 + 1), (s32)arg1, 1, 6, 0, 0, 0, 0x400, 0);
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
 }
 #endif
@@ -572,7 +577,7 @@ void func_8413FA34(void) {
 
 #ifdef VERSION_US
 void func_8413FA60(s16 arg0, s16 arg1) {
-    func_80044270(arg0, arg1, 0x10, 7, 0, 0, 0x400, 0x400, 0);
+    GfxRect_DrawTextured(arg0, arg1, 0x10, 7, 0, 0, 0x400, 0x400, 0);
 }
 #endif
 
@@ -585,7 +590,7 @@ void func_8413FAB8(void) {
 
 #ifdef VERSION_US
 void func_8413FAE4(s16 arg0, s16 arg1) {
-    func_80044270(arg0, arg1, 0x18, 0xE, 0, 0, 0x400, 0x400, 0);
+    GfxRect_DrawTextured(arg0, arg1, 0x18, 0xE, 0, 0, 0x400, 0x400, 0);
 }
 #endif
 
@@ -2254,7 +2259,6 @@ void func_84143D8C(u8 *arg0) {
 #ifdef VERSION_US
 extern s32 func_80064474(u8, u16);
 extern void func_80049628(s32, s32, s32);
-extern void _bcopy(const void *, void *, s32);
 extern void func_800495F8(s32, s32, s32, void *, ...);
 void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, s32 arg4) {
     u8 color;

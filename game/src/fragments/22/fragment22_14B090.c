@@ -1,6 +1,12 @@
 #include "global.h"
 #include "controller.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_8005314C(void);
+void func_8005487C(void*);
+s32 func_80055028(void);
+
+
 
 #ifdef VERSION_US
 typedef struct Fragment22RowPoint {
@@ -61,8 +67,8 @@ extern void func_800548C4(Quad800548C4 *);
 extern void func_80051D64(s32, s32);
 extern void func_82701300(void *, u8 *, s32);
 
-typedef char Fragment22RowEntrySizeCheck[sizeof(Fragment22RowEntry) == 40 ? 1 : -1];
-typedef char Fragment22RowOptionCountsSizeCheck[sizeof(Fragment22RowOptionCounts) == 10 ? 1 : -1];
+typedef char Fragment22RowEntrySizeCheck[sizeof(Fragment22RowEntry) == 40 ? 1 : PORT_N64_LAYOUT_CHECK];
+typedef char Fragment22RowOptionCountsSizeCheck[sizeof(Fragment22RowOptionCounts) == 10 ? 1 : PORT_N64_LAYOUT_CHECK];
 extern Fragment22RowOptionCounts D_82703280;
 extern u32 D_8270329C[];
 typedef struct Fragment22RowSelection {
@@ -1017,7 +1023,7 @@ extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern void *func_8004C874(s32, s32);
 extern void func_800495F8(s32, s32, s32, const char *, ...);
 extern void func_800498C4(void);
@@ -1041,7 +1047,7 @@ void func_82702810(Fragment22RowEntry *entry) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetEnvColor(D_800D0510++, color->red, color->green, color->blue, alpha);
         func_8004D19C(entry->position.x, entry->position.y, (s32)texture, 0, 0);
-        func_80044270(entry->position.x + texture->width, entry->position.y,
+        GfxRect_DrawTextured(entry->position.x + texture->width, entry->position.y,
                      entry->width - texture->width, (s16)texture->height,
                      (texture->width - 1) << 5, 0, 0, 1024, 0);
     }

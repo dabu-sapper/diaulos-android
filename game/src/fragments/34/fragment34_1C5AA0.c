@@ -581,7 +581,7 @@ void func_8850998C(void) {
 }
 
 extern u8 D_8850D6D8;
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
 void func_88509A38(void) {
     s32 i;
     s32 j;
@@ -590,7 +590,7 @@ void func_88509A38(void) {
     unk_D_88523050 *ball;
 
     k = 60;
-    func_80006F70(&D_800D0510, 0xF0, 0x50, 0xA2, 0x50);
+    Gfx_SetScissorRect(&D_800D0510, 0xF0, 0x50, 0xA2, 0x50);
     ball = (unk_D_88523050 *)D_88523050;
     for (i = 0; i < 2; i++, ball++) {
         if (ball->unk_00 == 0) {
@@ -627,7 +627,7 @@ void func_88509A38(void) {
             }
         }
     }
-    func_80006F70(&D_800D0510, *(s16 *)(&D_88523148 + 0), *(s16 *)(&D_88523148 + 2), *(s16 *)(&D_88523148 + 4),
+    Gfx_SetScissorRect(&D_800D0510, *(s16 *)(&D_88523148 + 0), *(s16 *)(&D_88523148 + 2), *(s16 *)(&D_88523148 + 4),
                   *(s16 *)(&D_88523148 + 6));
 }
 
@@ -1255,8 +1255,8 @@ void func_8850BACC(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5) {
                          0, (s32)mirror_step, (s16)step, 0);
 }
 
-extern void func_80007328(Gfx **, s32);
-extern void func_800088DC(void);
+extern void GfxImage_SetRenderTarget(Gfx **, s32);
+extern void BgStage_DrawFrame(void);
 extern void func_80045DB4(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 D_8852304C;
 extern u8 D_8850D330[];
@@ -1271,7 +1271,7 @@ void func_8850BDE8(void) {
 
     texture = (u8 *)func_8004C990(329, 0);
     second_texture = (u8 *)func_8004C990(329, 1);
-    func_80007328(&D_800D0510, D_8852304C);
+    GfxImage_SetRenderTarget(&D_800D0510, D_8852304C);
     gSPDisplayList(D_800D0510++, D_8850D330);
     func_80045DB4(func_8004CA60(second_texture), 256, 1, second_texture[4], second_texture[5],
                   *(u16 *)second_texture, *(u16 *)(second_texture + 2), 1, 0, 0, 0, 5, 5, 0, 1);
@@ -1295,7 +1295,7 @@ void func_8850BDE8(void) {
         D_8850D37C += 32.0f;
     }
     gDPPipeSync(D_800D0510++);
-    func_800088DC();
+    BgStage_DrawFrame();
 }
 
 
@@ -1393,7 +1393,7 @@ extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 extern s32 D_8850D670;
 extern u32 D_8850D674;
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
 extern void func_8850BDE8(void);
 extern void func_8850AFDC(u8 *, s16, s16, f32, s16, s16, s16);
 extern void func_8850BACC(s16, s16, f32, s16, s16, s16);
@@ -1410,7 +1410,7 @@ void func_8850C998(void) {
     }
     gSPDisplayList(D_800D0510++, D_80094DE0);
     gDPSetFillColor(D_800D0510++, 0x10001);
-    func_80006F70(&D_800D0510, SCISSOR_RECT->x, SCISSOR_RECT->y, SCISSOR_RECT->w, SCISSOR_RECT->h);
+    Gfx_SetScissorRect(&D_800D0510, SCISSOR_RECT->x, SCISSOR_RECT->y, SCISSOR_RECT->w, SCISSOR_RECT->h);
     gDPFillRectangle(D_800D0510++, SCISSOR_RECT->x, SCISSOR_RECT->y, SCISSOR_RECT->x + SCISSOR_RECT->w - 1, SCISSOR_RECT->y + SCISSOR_RECT->h - 1);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
@@ -1465,7 +1465,7 @@ void func_8850C998(void) {
         }
         gSPDisplayList(D_800D0510++, D_80094F50);
     }
-    func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
+    Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
 }
 /* mkdraft:func_8850C998 end */
 

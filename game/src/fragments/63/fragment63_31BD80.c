@@ -1,9 +1,14 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_8003F114(u8*, s16, s16, void*);
+void func_8003F1DC(void*);
+
+
 
 #ifdef VERSION_US
 /* mkdraft:func_87E18410 begin */
-extern void func_80007444(Gfx **, s32, s32, s32, s32, u16);
+extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern Gfx *D_800D0510;
@@ -15,7 +20,7 @@ void func_87E18410(u8 *arg0) {
     s32 handle;
     s32 *var_t7 = *(s32 **)(arg0 + 12);
 
-    func_80007444(&D_800D0510, 0, 0, 100, 26, 0xFFFE);
+    GfxImage_FillRectangle(&D_800D0510, 0, 0, 100, 26, 0xFFFE);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, G_RM_TEX_EDGE, G_RM_TEX_EDGE2);
     handle = func_8004C990(426, D_87E1B468[*var_t7]);
@@ -83,11 +88,11 @@ void func_87E18504(void) {
 }
 
 extern u8 *D_8009491C;
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 
 // In mode 5, draws the model at *(D_8009491C + 0x14): sets a gray environment color from byte
 // 0x3C of D_8009491C, binds segment 15 to the model's word at *(model + 4) + 8, runs the model's
-// display list and then calls func_8003CD84.
+// display list and then calls GeoRender_ApplyMaterialState.
 void func_87E18738(s32 arg0, s32 arg1) {
     u8 *obj;
     u8 *model;
@@ -105,7 +110,7 @@ void func_87E18738(s32 arg0, s32 arg1) {
         model = *(u8 **)(D_8009491C + 0x14);
         gSPSegment(D_800D0510++, 15, *(u32 *)(*(u8 **)(model + 4) + 8));
         gSPDisplayList(D_800D0510++, *(Gfx **)model);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
 }
 
@@ -192,7 +197,7 @@ void func_87E189E8(s32 arg0) {
 
 s32 MainPool_AllocState(s32, M2C_UNK);              /* extern */
 M2C_UNK MainPool_FinalizeAllocation(s32);           /* extern */
-s32 func_80040E80(s32, M2C_UNK *);                  /* extern */
+s32 process_geo_layout(s32, M2C_UNK *);                  /* extern */
 M2C_UNK func_8004C8C0(M2C_UNK, s32);                /* extern */
 M2C_UNK func_87E10E64(M2C_UNK);                     /* extern */
 M2C_UNK func_87E10EA8(M2C_UNK);                     /* extern */
@@ -230,7 +235,7 @@ void func_87E18A14(u8 *arg0, s32 arg1, s32 arg2) {
     func_8004C8C0(0x1AA, arg1);
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
     sp24 = temp_v0;
-    M2C_FIELD(arg0, s32 *, 0x24) = func_80040E80(temp_v0, &D_87E1B410);
+    M2C_FIELD(arg0, s32 *, 0x24) = process_geo_layout(temp_v0, &D_87E1B410);
     MainPool_FinalizeAllocation(sp24);
     func_87E18828(arg0);
     func_87E134C0();
@@ -344,7 +349,7 @@ extern u8 *func_87E016C8(void);
 extern s32 func_87F0E610(u8 *, u8 *);
 extern s32 func_87E18ECC(void *);
 extern s32 func_87E1369C(void);
-extern void func_800279C4(s32);
+extern void Audio_PlayDefaultSound(s32);
 extern void func_87E11BA4(s32);
 extern s8 func_87F0E650(u8 *);
 extern void Minigame_SetPlayerMask(s8);
@@ -384,7 +389,7 @@ s32 func_87E18F08(u8 *arg0) {
                 *(s32 *)arg0 = 0;
             }
             if (buttons & 0xC00) {
-                func_800279C4(0xCF01);
+                Audio_PlayDefaultSound(0xCF01);
             }
         }
         func_87E10EA8(*(s32 *)(arg0 + 0x28));
@@ -407,7 +412,7 @@ s32 func_87E18F08(u8 *arg0) {
             Minigame_SetPlayerMask(mask);
             func_87E18B0C(arg0);
             func_87E134E8();
-            func_800279C4(0xCF02);
+            Audio_PlayDefaultSound(0xCF02);
             *(s32 *)(arg0 + 4) = 2;
             switch (*(s32 *)arg0) {
             case 2:

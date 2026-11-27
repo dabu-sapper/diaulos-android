@@ -193,7 +193,7 @@ extern u8 *func_8410B330(u8 *);
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern s32 func_8411E140(s32);
 extern void func_8410B35C(u8 *, void *, s16);
-extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 
 void func_8410B420(u8 *arg0, void *arg1, s16 arg2) {
@@ -218,7 +218,7 @@ void func_8410B420(u8 *arg0, void *arg1, s16 arg2) {
     *(f32 *)(D_841911E8 + 0x88) = *(f32 *)(temp_v1 + 0x10);
     *(f32 *)(arg0 + 0x2C) = 45.0f;
     *(f32 *)(D_841911E8 + 0x88) = 45.0f;
-    func_800371B4(D_841911E8 + 0x50, arg0 + 0xA8, *(f32 *)(D_841911E8 + 0x74), *(s16 *)(D_841911E8 + 0x90), (s32)*(s16 *)(D_841911E8 + 0x92));
+    Camera_ComputeEyeFromAngles(D_841911E8 + 0x50, arg0 + 0xA8, *(f32 *)(D_841911E8 + 0x74), *(s16 *)(D_841911E8 + 0x90), (s32)*(s16 *)(D_841911E8 + 0x92));
     Vec3f_SetComponentsDuplicate((f32 *)(D_841911E8 + 0x68), *(f32 *)(arg0 + 0xA8), *(f32 *)(arg0 + 0xAC), *(f32 *)(arg0 + 0xB0));
 }
 /* mkdraft:func_8410B420 end */
@@ -257,10 +257,10 @@ void func_8410B60C(u8 *arg0, void *arg1, u8 *arg2, u8 *arg3) {
     s16 angle0;
 
     func_841203B4(arg2 + 0x44, 0.15f, 0.03f);
-    func_800371B4(arg3, (u8 *)target, *(f32 *)(arg2 + 0x40) * 1.3f, *(s16 *)(arg2 + 0x3C), *(s16 *)(arg2 + 0x3E));
+    Camera_ComputeEyeFromAngles(arg3, (u8 *)target, *(f32 *)(arg2 + 0x40) * 1.3f, *(s16 *)(arg2 + 0x3C), *(s16 *)(arg2 + 0x3E));
     Vec3f_SetComponentsDuplicate(pos, *(f32 *)(arg0 + 0xA8), *(f32 *)(arg0 + 0xAC), *(f32 *)(arg0 + 0xB0));
     func_80037120(pos, target, &distance, &angle0, &angle1);
-    func_800371B4((u8 *)pos, arg0 + 0xA8, *(f32 *)(arg2 + 0x44) * distance, angle0, angle1);
+    Camera_ComputeEyeFromAngles((u8 *)pos, arg0 + 0xA8, *(f32 *)(arg2 + 0x44) * distance, angle0, angle1);
     if (*(f32 *)(arg0 + 0xAC) <= 10.0f) {
         *(f32 *)(arg0 + 0xAC) = 10.0f;
     }
@@ -270,7 +270,7 @@ void func_8410B60C(u8 *arg0, void *arg1, u8 *arg2, u8 *arg3) {
 #ifdef VERSION_US
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
-extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern void func_841203B4(u8 *, f32, f32);
 void func_8410B704(u8 *arg0, void *arg1, u8 *arg2, u8 *arg3) {
@@ -534,10 +534,10 @@ void func_8410C400(u8 *arg0, u8 *arg1, f32 arg2, f32 arg3, f32 arg4, s16 arg5) {
         func_841203B4(D_841911E8 + 0x44, 0.15f, 0.03f);
         func_841203B4(arg0 + 0xB8, arg3, *(f32 *)(D_841911E8 + 0x44) * arg4);
         *(f32 *)(D_841911E8 + 0x54) = *(f32 *)(arg0 + 0xB8);
-        func_800371B4(D_841911E8 + 0x50, (u8 *)target, arg2, *(s16 *)(D_841911E8 + 0x3C), *(s16 *)(D_841911E8 + 0x3E));
+        Camera_ComputeEyeFromAngles(D_841911E8 + 0x50, (u8 *)target, arg2, *(s16 *)(D_841911E8 + 0x3C), *(s16 *)(D_841911E8 + 0x3E));
         Vec3f_SetComponentsDuplicate(pos, *(f32 *)(arg0 + 0xA8), *(f32 *)(arg0 + 0xAC), *(f32 *)(arg0 + 0xB0));
         func_80037120(pos, (u8 *)target, &distance, &angle0, &angle1);
-        func_800371B4((u8 *)pos, arg0 + 0xA8, *(f32 *)(D_841911E8 + 0x44) * distance, angle0, angle1);
+        Camera_ComputeEyeFromAngles((u8 *)pos, arg0 + 0xA8, *(f32 *)(D_841911E8 + 0x44) * distance, angle0, angle1);
         return;
     }
     func_8410BDA0(arg0, arg1);
@@ -548,7 +548,7 @@ void func_8410C400(u8 *arg0, u8 *arg1, f32 arg2, f32 arg3, f32 arg4, s16 arg5) {
 #ifdef VERSION_US
 /* mkdraft:func_8410C544 begin */
 // func_8410C544 battle-camera setter; sibling of func_8410B420 (same store pairs).
-// The func_800371B4 first argument must be spelled arg0 + 0xB4, not D_841911E8 + 0x10
+// The Camera_ComputeEyeFromAngles first argument must be spelled arg0 + 0xB4, not D_841911E8 + 0x10
 // (a different address: D_841911E8 = func_8410B330(arg0) = arg0 + 0x64, so +0x10 is
 // arg0 + 0x74): the target hoists `addiu a0, s0, 0xB4` out of arg0 across the
 // multu/mflo pair, which only schedules when a0 is arg0-relative.
@@ -560,7 +560,7 @@ extern s32 func_8411DC80(u16, s32 *, s32);
 extern s32 func_8411E140(s32);
 extern void func_84120BB4(u8 *, s32);
 extern void func_8410B974(u8 *, void *, s16, s32, s32);
-extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 
 
@@ -592,7 +592,7 @@ void func_8410C544(u8 *arg0, void *arg1, s32 arg2) {
     *(f32 *)(arg0 + 0xBC) = 0.0f;
     *(f32 *)(D_841911E8 + 0x58) = 0.0f;
     *(f32 *)(D_841911E8 + 0x74) = 50.0f;
-    func_800371B4(arg0 + 0xB4, arg0 + 0xA8, *(f32 *)(D_841911E8 + 0x74), *(s16 *)(D_841911E8 + 0x90), (s32)*(s16 *)(D_841911E8 + 0x92));
+    Camera_ComputeEyeFromAngles(arg0 + 0xB4, arg0 + 0xA8, *(f32 *)(D_841911E8 + 0x74), *(s16 *)(D_841911E8 + 0x90), (s32)*(s16 *)(D_841911E8 + 0x92));
     Vec3f_SetComponentsDuplicate((f32 *)(D_841911E8 + 0x68), *(f32 *)(arg0 + 0xA8), *(f32 *)(arg0 + 0xAC), *(f32 *)(arg0 + 0xB0));
 }
 /* mkdraft:func_8410C544 end */
@@ -603,7 +603,7 @@ extern u8 *D_841911E8;
 extern u8 *func_8410B330(u8 *);
 extern s32 BattleAnim_StepToS16(s16 *, s16, s16);
 extern void func_841203B4(u8 *, f32, f32);
-extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 
@@ -619,10 +619,10 @@ void func_8410C720(u8 *arg0, u8 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5) {
     func_841203B4(arg0 + 0xB8, arg3, *(f32 *)(D_841911E8 + 0x44) * arg4);
     *(f32 *)(D_841911E8 + 0x54) = *(f32 *)(arg0 + 0xB8);
     func_841203B4(D_841911E8 + 0x44, 0.15f, 0.03f);
-    func_800371B4(D_841911E8 + 0x50, (u8 *)target, arg2, *(s16 *)(D_841911E8 + 0x3C), *(s16 *)(D_841911E8 + 0x3E));
+    Camera_ComputeEyeFromAngles(D_841911E8 + 0x50, (u8 *)target, arg2, *(s16 *)(D_841911E8 + 0x3C), *(s16 *)(D_841911E8 + 0x3E));
     Vec3f_SetComponentsDuplicate(pos, *(f32 *)(arg0 + 0xA8), *(f32 *)(arg0 + 0xAC), *(f32 *)(arg0 + 0xB0));
     func_80037120((s32)pos, (s32)target, (s32 *)&distance, &angle0, &angle1);
-    func_800371B4((u8 *)pos, arg0 + 0xA8, *(f32 *)(D_841911E8 + 0x44) * distance, angle0, angle1);
+    Camera_ComputeEyeFromAngles((u8 *)pos, arg0 + 0xA8, *(f32 *)(D_841911E8 + 0x44) * distance, angle0, angle1);
 }
 #endif
 
@@ -637,10 +637,10 @@ void func_8410C840(u8 *arg0, void *arg1, u8 *arg2, u8 *arg3) {
 
     BattleAnim_StepToS16((s16 *)(arg2 + 0x3C), 0xAAA, 100);
     func_841203B4(arg2 + 0x44, 0.2f, 0.06f);
-    func_800371B4(arg3, (u8 *)target, *(f32 *)(arg2 + 0x40), *(s16 *)(arg2 + 0x3C), *(s16 *)(arg2 + 0x3E));
+    Camera_ComputeEyeFromAngles(arg3, (u8 *)target, *(f32 *)(arg2 + 0x40), *(s16 *)(arg2 + 0x3C), *(s16 *)(arg2 + 0x3E));
     Vec3f_SetComponentsDuplicate(pos, *(f32 *)(arg0 + 0xA8), *(f32 *)(arg0 + 0xAC), *(f32 *)(arg0 + 0xB0));
     func_80037120(pos, target, &distance, &angle0, &angle1);
-    func_800371B4((u8 *)pos, arg0 + 0xA8, *(f32 *)(arg2 + 0x44) * distance, angle0, angle1);
+    Camera_ComputeEyeFromAngles((u8 *)pos, arg0 + 0xA8, *(f32 *)(arg2 + 0x44) * distance, angle0, angle1);
     if (*(f32 *)(arg0 + 0xAC) <= 5.0f) {
         *(f32 *)(arg0 + 0xAC) = 5.0f;
     }
@@ -657,7 +657,7 @@ extern u8 *func_8410B330(u8 *);
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern s32 func_8411E140(s32);
 extern void func_8410B974(u8 *, void *, s16, s32, s32);
-extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 void func_8410C934(u8 *arg0, s32 arg1, s16 arg2) {
     s16 var_a2;
@@ -694,7 +694,7 @@ void func_8410C934(u8 *arg0, s32 arg1, s16 arg2) {
 #endif
 
 #ifdef VERSION_US
-extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 extern u8 * func_8410B330(u8 *);
 extern void func_8410B974(u8 *, void *, s16, s32, s32);
 extern s32 func_8411DC80(u16, s32 *, s32);
@@ -773,7 +773,7 @@ extern s32 func_8411DC80(u16, s32 *, s32);
 extern s32 func_8411E140(s32);
 extern void func_8410B8FC(f32 *, f32 *, s16);
 extern void func_8411E0A4(void *, void *, void *);
-extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 
 /* arg2 is an index into the 0x1C-byte camera parameter table at D_8418455C.
@@ -818,7 +818,7 @@ void func_8410CD3C(u8 *arg0, s32 arg1, s32 arg2) {
     *(f32 *)(D_841911E8 + 0x88) = *(f32 *)((u8 *)&D_8418455C + (arg2 * 0x1C) + 0x10);
     *(f32 *)(arg0 + 0x2C) = 45.0f;
     *(f32 *)(D_841911E8 + 0x88) = 45.0f;
-    func_800371B4(D_841911E8 + 0x50, arg0 + 0xA8, *(f32 *)(D_841911E8 + 0x74),
+    Camera_ComputeEyeFromAngles(D_841911E8 + 0x50, arg0 + 0xA8, *(f32 *)(D_841911E8 + 0x74),
                   *(s16 *)(D_841911E8 + 0x90), (s32)*(s16 *)(D_841911E8 + 0x92));
     Vec3f_SetComponentsDuplicate((f32 *)(D_841911E8 + 0x68), *(f32 *)(arg0 + 0xA8),
                                  *(f32 *)(arg0 + 0xAC), *(f32 *)(arg0 + 0xB0));
@@ -873,7 +873,7 @@ void func_8410D088(u8 *arg0, void *arg1) {
     func_8411E0A4(arg1, target, D_841911E8);
     func_80037120(target, D_841911E8 + 0x50, &distance, &angle0, &angle1);
     if (*(f32 *)(D_841911E8 + 0x80) < distance) {
-        func_800371B4((u8 *)target, D_841911E8 + 0x5C, *(f32 *)(D_841911E8 + 0x84) * 0.9f * distance, angle0, angle1);
+        Camera_ComputeEyeFromAngles((u8 *)target, D_841911E8 + 0x5C, *(f32 *)(D_841911E8 + 0x84) * 0.9f * distance, angle0, angle1);
         *(f32 *)(arg0 + 0xB8) = *(f32 *)(D_841911E8 + 0x60);
     }
 }
@@ -886,7 +886,7 @@ extern void func_8411E0A4(void *, void *, void *);
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 extern s32 func_8411DC80(u16, s32 *, s32);
-extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 extern u8 D_84183988;
 extern u8 *D_841911E8;
 
@@ -916,103 +916,103 @@ void func_8410D174(u8 *arg0, void *arg1) {
         offset = 2.0f;
     }
     if (distance > *(f32 *)(D_841911E8 + 0x80)) {
-        func_800371B4((u8 *)target, arg0 + 0xB4, distance * 0.2f + offset, angle0, angle1);
+        Camera_ComputeEyeFromAngles((u8 *)target, arg0 + 0xB4, distance * 0.2f + offset, angle0, angle1);
     } else if (distance > *(f32 *)(D_841911E8 + 0x80) * 0.9f) {
-        func_800371B4((u8 *)target, arg0 + 0xB4, distance * 0.3f + offset, angle0, angle1);
+        Camera_ComputeEyeFromAngles((u8 *)target, arg0 + 0xB4, distance * 0.3f + offset, angle0, angle1);
     } else if (distance > *(f32 *)(D_841911E8 + 0x80) * 0.8f) {
-        func_800371B4((u8 *)target, arg0 + 0xB4, distance * 0.4f + offset, angle0, angle1);
+        Camera_ComputeEyeFromAngles((u8 *)target, arg0 + 0xB4, distance * 0.4f + offset, angle0, angle1);
     } else if (distance > *(f32 *)(D_841911E8 + 0x80) * 0.7f) {
-        func_800371B4((u8 *)target, arg0 + 0xB4, distance * 0.5f + offset, angle0, angle1);
+        Camera_ComputeEyeFromAngles((u8 *)target, arg0 + 0xB4, distance * 0.5f + offset, angle0, angle1);
     } else if (distance > *(f32 *)(D_841911E8 + 0x80) * 0.6f) {
-        func_800371B4((u8 *)target, arg0 + 0xB4, distance * 0.6f + offset, angle0, angle1);
+        Camera_ComputeEyeFromAngles((u8 *)target, arg0 + 0xB4, distance * 0.6f + offset, angle0, angle1);
     } else if (distance > *(f32 *)(D_841911E8 + 0x80) * 0.5f) {
-        func_800371B4((u8 *)target, arg0 + 0xB4, distance * 0.7f + offset, angle0, angle1);
+        Camera_ComputeEyeFromAngles((u8 *)target, arg0 + 0xB4, distance * 0.7f + offset, angle0, angle1);
     } else if (distance > *(f32 *)(D_841911E8 + 0x80) * 0.4f) {
-        func_800371B4((u8 *)target, arg0 + 0xB4, distance * 0.8f, angle0, angle1);
+        Camera_ComputeEyeFromAngles((u8 *)target, arg0 + 0xB4, distance * 0.8f, angle0, angle1);
     } else if (distance > *(f32 *)(D_841911E8 + 0x80) * 0.3f) {
-        func_800371B4((u8 *)target, arg0 + 0xB4, distance * 0.9f, angle0, angle1);
+        Camera_ComputeEyeFromAngles((u8 *)target, arg0 + 0xB4, distance * 0.9f, angle0, angle1);
     } else if (distance > *(f32 *)(D_841911E8 + 0x80) * 0.2f) {
-        func_800371B4((u8 *)target, arg0 + 0xB4, distance * 0.9f, angle0, angle1);
+        Camera_ComputeEyeFromAngles((u8 *)target, arg0 + 0xB4, distance * 0.9f, angle0, angle1);
     } else if (distance > *(f32 *)(D_841911E8 + 0x80) * 0.1f) {
-        func_800371B4((u8 *)target, arg0 + 0xB4, distance * 0.9f, angle0, angle1);
+        Camera_ComputeEyeFromAngles((u8 *)target, arg0 + 0xB4, distance * 0.9f, angle0, angle1);
     } else {
-        func_800371B4((u8 *)target, arg0 + 0xB4, distance * 0.9f, angle0, angle1);
+        Camera_ComputeEyeFromAngles((u8 *)target, arg0 + 0xB4, distance * 0.9f, angle0, angle1);
     }
 }
 /* mkdraft:func_8410D174 end */
 #endif
 
 #ifdef VERSION_US
-extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 void BattleAnim_AdjustCameraDistanceMild(u8 *arg0, f32 distance, s16 angle_x, s16 angle_y, u8 *origin, u8 *target) {
     if (distance > *(f32 *)(arg0 + 128) * 1.5f) {
-        func_800371B4(origin, target, distance * 0.68f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.68f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 1.4f) {
-        func_800371B4(origin, target, distance * 0.71f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.71f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 1.3f) {
-        func_800371B4(origin, target, distance * 0.72f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.72f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 1.2f) {
-        func_800371B4(origin, target, distance * 0.73f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.73f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 1.1f) {
-        func_800371B4(origin, target, distance * 0.74f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.74f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 1.0f) {
-        func_800371B4(origin, target, distance * 0.75f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.75f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 0.9f) {
-        func_800371B4(origin, target, distance * 0.76f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.76f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 0.8f) {
-        func_800371B4(origin, target, distance * 0.78f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.78f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 0.7f) {
-        func_800371B4(origin, target, distance * 0.80f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.80f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 0.6f) {
-        func_800371B4(origin, target, distance * 0.86f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.86f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 0.5f) {
-        func_800371B4(origin, target, distance * 0.95f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.95f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 0.4f) {
-        func_800371B4(origin, target, distance * 0.99f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.99f, angle_x, angle_y);
     }
 }
 #endif
 
 #ifdef VERSION_US
-extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 void BattleAnim_AdjustCameraDistanceLowerBands(u8 *arg0, f32 distance, s16 angle_x, s16 angle_y, u8 *origin, u8 *target) {
     if (distance > *(f32 *)(arg0 + 128) * 1.6f) {
-        func_800371B4(origin, target, distance * 0.6f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.6f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 1.5f) {
-        func_800371B4(origin, target, distance * 0.75f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.75f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 1.4f) {
-        func_800371B4(origin, target, distance * 0.85f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.85f, angle_x, angle_y);
     }
 }
 #endif
 
 #ifdef VERSION_US
-extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 void BattleAnim_AdjustCameraDistanceStrong(u8 *arg0, f32 distance, s16 angle_x, s16 angle_y, u8 *origin, u8 *target) {
     if (distance > *(f32 *)(arg0 + 128) * 1.5f) {
-        func_800371B4(origin, target, distance * 0.3f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.3f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 1.4f) {
-        func_800371B4(origin, target, distance * 0.41f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.41f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 1.3f) {
-        func_800371B4(origin, target, distance * 0.42f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.42f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 1.2f) {
-        func_800371B4(origin, target, distance * 0.43f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.43f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 1.1f) {
-        func_800371B4(origin, target, distance * 0.44f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.44f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 1.0f) {
-        func_800371B4(origin, target, distance * 0.45f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.45f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 0.9f) {
-        func_800371B4(origin, target, distance * 0.56f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.56f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 0.8f) {
-        func_800371B4(origin, target, distance * 0.58f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.58f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 0.7f) {
-        func_800371B4(origin, target, distance * 0.6f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.6f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 0.6f) {
-        func_800371B4(origin, target, distance * 0.66f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.66f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 0.5f) {
-        func_800371B4(origin, target, distance * 0.75f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.75f, angle_x, angle_y);
     } else if (distance > *(f32 *)(arg0 + 128) * 0.4f) {
-        func_800371B4(origin, target, distance * 0.89f, angle_x, angle_y);
+        Camera_ComputeEyeFromAngles(origin, target, distance * 0.89f, angle_x, angle_y);
     }
 }
 #endif
@@ -1020,11 +1020,11 @@ void BattleAnim_AdjustCameraDistanceStrong(u8 *arg0, f32 distance, s16 angle_x, 
 #ifdef VERSION_US
 void BattleAnim_AdjustCameraDistance(u8 *arg0, f32 distance, s16 pitch, s16 angle, u8 *from, u8 *to) {
     if (distance > *(f32 *)(arg0 + 128) * 1.7f) {
-        func_800371B4(from, to, distance * 0.6f, pitch, angle);
+        Camera_ComputeEyeFromAngles(from, to, distance * 0.6f, pitch, angle);
     } else if (distance > *(f32 *)(arg0 + 128) * 1.6f) {
-        func_800371B4(from, to, distance * 0.75f, pitch, angle);
+        Camera_ComputeEyeFromAngles(from, to, distance * 0.75f, pitch, angle);
     } else if (distance > *(f32 *)(arg0 + 128) * 1.5f) {
-        func_800371B4(from, to, distance * 0.85f, pitch, angle);
+        Camera_ComputeEyeFromAngles(from, to, distance * 0.85f, pitch, angle);
     }
 }
 #endif
@@ -1036,7 +1036,7 @@ extern u8 *D_841911E8;
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 extern void func_841203B4(u8 *, f32, f32);
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 extern u8 *D_84193DD0;
 extern s32 func_8411E1F8(void *);
 extern void func_8411E0A4(void *, void *, void *);
@@ -1049,7 +1049,7 @@ extern void func_8411E0A4(void *, void *, void *);
 // D_841911E8->unk50/54/58 on later frames; arg1->unk7EA is then set to 1. Beyond
 // unk80 of the model the target is arg0->unkB4 and func_80037120 measures pos against
 // it; otherwise the target is unk5C, func_80037120 measures unk50 against it, and
-// func_800371B4 pulls target 0.9 of the way toward unk50. Both paths copy the target
+// Camera_ComputeEyeFromAngles pulls target 0.9 of the way toward unk50. Both paths copy the target
 // back into D_841911E8->unk5C/unk64 and arg0->unkB4/unkBC.
 //
 // `height` is D_841911E8->unk54 for move 0xE8 and in the near path, and the previous
@@ -1217,7 +1217,7 @@ void func_8410DFC4(u8 *arg0, void *arg1)
     var_fv0 = *((f32 *) (((u8 *) D_841911E8) + 0x54));
     height = *((f32 *) (((u8 *) D_841911E8) + 0x54));
     Vec3f_SetComponentsDuplicate(target, *((f32 *) (((u8 *) D_841911E8) + 0x5C)), var_fv0, *((f32 *) (((u8 *) D_841911E8) + 0x64)));
-    func_800371B4(D_841911E8 + 0x50, (u8 *) target, distance * 0.9f, angle0, angle1);
+    Camera_ComputeEyeFromAngles(D_841911E8 + 0x50, (u8 *) target, distance * 0.9f, angle0, angle1);
     *((f32 *) (((u8 *) D_841911E8) + 0x5C)) = target[0];
     *((f32 *) (((u8 *) arg0) + 0xB4)) = *((f32 *) (((u8 *) D_841911E8) + 0x5C));
     *((f32 *) (((u8 *) D_841911E8) + 0x64)) = target[2];
@@ -1308,7 +1308,7 @@ extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_84120BB4(u8 *, s32);
-extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 
 
 void func_8410E8E4(u8 *arg0, u8 *arg1) {
@@ -1328,7 +1328,7 @@ void func_8410E8E4(u8 *arg0, u8 *arg1) {
     sp38 = *(f32 *)(*(u8 **)(arg1 + 0x678) + 0xC);
     sp36 = *(s16 *)(*(u8 **)(arg1 + 0x678) + 0x10);
     sp34 = *(s16 *)(*(u8 **)(arg1 + 0x678) + 0x12) * func_8411E1D4((s32)arg1);
-    func_800371B4((u8 *)(arg0 + 0xB4), arg0 + 0xA8, sp38, sp36, sp34);
+    Camera_ComputeEyeFromAngles((u8 *)(arg0 + 0xB4), arg0 + 0xA8, sp38, sp36, sp34);
 }
 /* mkdraft:func_8410E8E4 end */
 #endif
@@ -1353,7 +1353,7 @@ void func_8410EA58(u8 *arg0, void *arg1, s16 arg2) {
     *(f32 *)(arg0 + 0x2C) = *(f32 *)(D_841911E8 + 0x88) = *(f32 *)(entry + 0x10);
     pos = (f32 *)eye;
     Vec3f_SetComponentsDuplicate(pos, 0.0f, 40.0f, 0.0f);
-    func_800371B4((u8 *)pos, arg0 + 0xA8, *(f32 *)(D_841911E8 + 0x74), *(s16 *)(D_841911E8 + 0x90), *(s16 *)(D_841911E8 + 0x92));
+    Camera_ComputeEyeFromAngles((u8 *)pos, arg0 + 0xA8, *(f32 *)(D_841911E8 + 0x74), *(s16 *)(D_841911E8 + 0x90), *(s16 *)(D_841911E8 + 0x92));
     pp = &pos; // FAKE
 }
 #endif
@@ -1375,7 +1375,7 @@ typedef struct unk_D_841844D0 {
 extern u8 *func_8410B330(u8 *);
 extern s32 func_80001FF0(void);
 extern void func_841203B4(u8 *, f32, f32);
-extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 
@@ -1408,10 +1408,10 @@ f32 func_8410EB50(FUNC_8410EB50_PARAMS) {
         *(f32 *)(D_841911E8 + 0x48) = ((unk_D_841844D0 *)D_841844D0)[*(s16 *)(D_841911E8 + 0x98)].unk18;
     }
     func_841203B4(D_841911E8 + 0x44, *(f32 *)(D_841911E8 + 0x4C), *(f32 *)(D_841911E8 + 0x48));
-    func_800371B4(arg0 + 0xB4, (u8 *)target, *(f32 *)(D_841911E8 + 0x40), *(s16 *)(D_841911E8 + 0x3C), *(s16 *)(D_841911E8 + 0x3E));
+    Camera_ComputeEyeFromAngles(arg0 + 0xB4, (u8 *)target, *(f32 *)(D_841911E8 + 0x40), *(s16 *)(D_841911E8 + 0x3C), *(s16 *)(D_841911E8 + 0x3E));
     Vec3f_SetComponentsDuplicate(pos, *(f32 *)(arg0 + 0xA8), *(f32 *)(arg0 + 0xAC), *(f32 *)(arg0 + 0xB0));
     func_80037120(pos, target, &distance, &angle0, &angle1);
-    func_800371B4((u8 *)pos, arg0 + 0xA8, *(f32 *)(D_841911E8 + 0x44) * distance, angle0, angle1);
+    Camera_ComputeEyeFromAngles((u8 *)pos, arg0 + 0xA8, *(f32 *)(D_841911E8 + 0x44) * distance, angle0, angle1);
     return distance;
 }
 #endif
@@ -1422,7 +1422,7 @@ extern void func_8411FEE8(s32);
 extern s32 D_841911EC;
 extern s32 D_84184148;
 void BattleAnim_ModelDispatch_072(void) {
-    if (func_8410EB50() <= 1.75f) {
+    if (func_8410EB50(PORT_MISSING_ARG, PORT_MISSING_ARG) <= 1.75f) {
         func_8411FEE8(0);
         (*(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8))) = (s32) D_84184148;
     }
@@ -1630,7 +1630,7 @@ void func_8410F3E8(u8 *arg0, void *arg1) {
         func_80037120(D_841911E8 + 0x50, sp28, &sp3C, &sp38, &sp3A);
         Vec3f_SetComponentsDuplicate(sp40, *(f32 *)(arg0 + 0xB4), *(f32 *)(arg0 + 0xB8), *(f32 *)(arg0 + 0xBC));
         func_80037120(sp40, D_841911E8 + 0x50, &sp3C, &sp38, &sp3A);
-        func_800371B4((u8 *)sp40, sp28, *(f32 *)&sp3C * *(f32 *)(D_841911E8 + 0x44), sp38, (s32)sp3A);
+        Camera_ComputeEyeFromAngles((u8 *)sp40, sp28, *(f32 *)&sp3C * *(f32 *)(D_841911E8 + 0x44), sp38, (s32)sp3A);
         func_8410B884(arg0, arg1, D_841911E8, sp36);
         if (func_80001FF0() == 0x32) {
             *(f32 *)(D_841911E8 + 0x48) *= 1.3f;
@@ -1639,10 +1639,10 @@ void func_8410F3E8(u8 *arg0, void *arg1) {
             *(f32 *)(D_841911E8 + 0x40) *= 1.3f;
             *(s16 *)(D_841911E8 + 0x3E) = sp34 * 0x1555;
         }
-        func_800371B4(D_841911E8 + 0x50, &sp4C, *(f32 *)(D_841911E8 + 0x40), *(s16 *)(D_841911E8 + 0x3C), *(s16 *)(D_841911E8 + 0x3E));
+        Camera_ComputeEyeFromAngles(D_841911E8 + 0x50, &sp4C, *(f32 *)(D_841911E8 + 0x40), *(s16 *)(D_841911E8 + 0x3C), *(s16 *)(D_841911E8 + 0x3E));
         Vec3f_SetComponentsDuplicate(sp40, *(f32 *)(arg0 + 0xA8), *(f32 *)(arg0 + 0xAC), *(f32 *)(arg0 + 0xB0));
         func_80037120((s32)sp40, (s32)&sp4C, &sp3C, &sp38, &sp3A);
-        func_800371B4((u8 *)sp40, arg0 + 0xA8, *(f32 *)&sp3C * *(f32 *)(D_841911E8 + 0x44), sp38, (s32)sp3A);
+        Camera_ComputeEyeFromAngles((u8 *)sp40, arg0 + 0xA8, *(f32 *)&sp3C * *(f32 *)(D_841911E8 + 0x44), sp38, (s32)sp3A);
         if (*(f32 *)&sp3C <= 1.75f) {
             *(s16 *)(D_841911E8 + 0xA2) = 1;
         }
@@ -1676,11 +1676,11 @@ void BattleAnim_ModelDispatch_148(u8 *arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 extern u8 * func_8410B330(u8 *);
 void BattleAnim_ModelDispatch_149(u8 *arg0, s32 arg1) {
     extern s32 BattleAnim_StepToS16(s16 *, s16, s16);
-    extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
+    extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
     D_841911E8 = func_8410B330(arg0);
     BattleAnim_StepToS16((s16 *)(D_841911E8 + 0x92), -0x8000, 0x71C);
     Camera_ComputeEyeFromAngles(arg0 + 0xA8, arg0 + 0xB4,
@@ -1691,7 +1691,7 @@ void BattleAnim_ModelDispatch_149(u8 *arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 extern u8 * func_8410B330(u8 *);
 extern s32 D_84184148;
 extern u8 * D_841911E8;
@@ -1706,11 +1706,11 @@ void func_8410F78C(u8 *arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 extern u8 * func_8410B330(u8 *);
 void BattleAnim_ModelDispatch_156(u8 *arg0, s32 arg1) {
     extern s32 BattleAnim_StepToS16(s16 *, s16, s16);
-    extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
+    extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
     D_841911E8 = func_8410B330(arg0);
     BattleAnim_StepToS16((s16 *)(D_841911E8 + 0x92), 0x4000, 0x71C);
     Camera_ComputeEyeFromAngles(arg0 + 0xA8, arg0 + 0xB4,
@@ -1831,7 +1831,7 @@ extern s32 D_84184148;
 extern u8 *func_8410B330(u8 *);
 extern void func_84120960(u8 *, s32);
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 void BattleAnim_ModelDispatch_029(u8 *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     *(f32 *)(arg0 + 0x2C) = 45.0f;
@@ -1854,7 +1854,7 @@ void BattleAnim_ModelDispatch_029(u8 *arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 void BattleAnim_ModelDispatch_030(u8 *arg0, s32 arg1) {
     u8 *temp_v0;
 
@@ -1960,7 +1960,7 @@ void func_84110118(u8 *arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 extern u8 * func_8410B330(u8 *arg0);
 extern void func_8410B884(u8 *arg0, void *arg1, u8 *arg2, s16 arg3);
 extern void func_8410C934(u8 *arg0, s32 arg1, s16 arg2);

@@ -2,6 +2,10 @@
 #include "color_adjustment.h"
 #include <stdarg.h>
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u16 Color_AdjustRGB5551(); // parameters of a type this file does not declare
+
+
 
 #ifdef VERSION_US
 s32 BinArchive_Open(s32, s32, s32, s32);
@@ -262,13 +266,8 @@ void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 extern s32 func_8004C3EC(s32 arg0, s32 arg1, s32 arg2);
-#ifdef CC_CHECK
-s32 func_8004C8C0(u16 arg0) {
-#else
-s32 func_8004C8C0(arg0)
-s32 arg0;
-{
-#endif
+extern s32 func_8004DD1C(s32);
+s32 func_8004C8C0(u16 arg0) { // PORT: the decomp's CC_CHECK form (retail's K&R definition reads all of a0)
     s32 sp18;
     s32 result;
     s32 i;
@@ -360,7 +359,7 @@ u8 *func_8004CB28(u8 *arg0) {
 
 extern Gfx *D_800D0510;
 extern void func_800459AC(u8*, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // Texture data begins after this eight-byte header; CI palettes follow the pixels.
 typedef struct TextureRenderHeader {
     u16 width;
@@ -454,12 +453,12 @@ s32 func_8004CB7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, TextureRenderHeader *a
                 draw_y = remaining_rows - chunk_height + arg1 - 1;
             }
             func_800459AC(chunk, arg4->format, arg4->size, arg4->width, chunk_height, 1, 0, 2, 2, 0, 0, 0, 0);
-            func_80044270((s16)x_origin, (s16)draw_y, (s16)remaining_width, (s16)chunk_height,
+            GfxRect_DrawTextured((s16)x_origin, (s16)draw_y, (s16)remaining_width, (s16)chunk_height,
                          (s16)s_start, (s16)t_start, (s16)dsdx, (s16)dtdy, arg7);
             if ((u16)arg6 & 0x100) {
                 //!bug Horizontal flips can make the mirrored s shift count negative.
                 s32 mirror_s = (arg4->width - 1) << (5 - s_start);
-                func_80044270((s16)(arg4->width + x_origin), (s16)draw_y, (s16)arg4->width, (s16)chunk_height,
+                GfxRect_DrawTextured((s16)(arg4->width + x_origin), (s16)draw_y, (s16)arg4->width, (s16)chunk_height,
                              mirror_s, (s16)t_start, -dsdx, (s16)dtdy, arg7);
             }
         }
@@ -531,7 +530,7 @@ void func_8004D40C(s32 arg0) {
     D_80128082 = (s16)arg0;
 }
 
-extern void *memcpy(void *, const void *, s32); void *func_8004D418(void *dest, const void *src, s32 size) { return (u8 *)memcpy(dest, src, size) + size; }
+void *func_8004D418(void *dest, const void *src, s32 size) { return (u8 *)memcpy(dest, src, size) + size; }
 
 extern s8 *D_80097140[];
 s32 func_8004D43C(s32 arg0, s32 arg1)
@@ -565,7 +564,7 @@ void func_8004D488(s32 x, s32 y, u8* text) {
         do {
             glyph = func_8004D43C(D_80128080.index, character);
             if (glyph >= 0) {
-                func_80044270((s16)x, (s16)y, (s16)width,
+                GfxRect_DrawTextured((s16)x, (s16)y, (s16)width,
                               *(s16*)(D_80128080.texture + 2),
                               (width * glyph) << 5, 0, 0x400, 0x400, 0);
             }
@@ -595,7 +594,6 @@ s32 func_8004D570(s32 arg0, s32 arg1, u8 *arg2) {
     return result;
 }
 
-extern s32 _Printf(void* (*)(void*, const void*, s32), void*, const char*, va_list);
 extern void func_8004D488(s32, s32, u8*);
 void func_8004D5B8(s32 x, s32 y, s32 alignment, const char* format, ...) {
     char text[256];
@@ -686,7 +684,7 @@ typedef union ResourceIconTint {
     Result_8004B9E0 result;
 } ResourceIconTint;
 extern S1_arg1_func_80010CA8 func_8003F5AC(u8*);
-extern s32 func_80064728(u8*);
+extern s32 Pokemon_GetDisplaySpecies(u8*);
 extern s32 func_8003F954(u16);
 extern s32 func_8006456C(s32);
 extern s32 func_8004B98C(s32);
@@ -708,7 +706,7 @@ u8* func_8004D878(u8* destination, s32 id, u8* mon) {
         } else {
             work.color.tint = func_8003F5AC(mon);
             work.mode = 0;
-            id = func_80064728(mon);
+            id = Pokemon_GetDisplaySpecies(mon);
             if (id == 0xEB) {
                 work.variant = func_8003F954(*(u16*)(mon + 0x16));
             }
@@ -725,7 +723,7 @@ u8* func_8004D878(u8* destination, s32 id, u8* mon) {
             }
             selected = &work;
             record = mon;
-            result = func_8004D720(destination, func_80064728(record), selected->mode == 1, selected->variant);
+            result = func_8004D720(destination, Pokemon_GetDisplaySpecies(record), selected->mode == 1, selected->variant);
             if (result != NULL && selected->color.tint.raw != 0) {
                 PokeIcon_AdjustImageColors((u16*)destination, 0x640, selected->color.tint);
             }
@@ -752,7 +750,7 @@ void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4) {
     }
 }
 
-s32 func_8004C8C0(u16);
+extern s32 func_8004C8C0(u16); extern s32 func_8004DD1C(s32);
 s32 func_8004DA18(void *arg0) {
     s32 var_s0;
 

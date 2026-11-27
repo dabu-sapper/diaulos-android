@@ -1,5 +1,11 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void GeoRender_ApplyMaterialState(void);
+void func_8003F018(s32);
+void func_8003F114(u8*, s16, s16, void*);
+
+
 
 #ifdef VERSION_US
 /* Model preview record initialized by ModelPreview_Create. */
@@ -60,7 +66,7 @@ extern void *D_827031C0;
 
 s32 ModelAnim_IsFinished(u8 *);
 s32 Vec3f_SetComponentsDuplicate(s32 *, f32, f32, s32);
-s32 func_8003F2C4(void *, u8 *, s16);
+s32 ModelAnim_SetResourceAnimation(void *, u8 *, s16);
 extern void *D_80087200;
 extern s32 D_82703360;
 extern s16 D_82703382;
@@ -155,8 +161,8 @@ void func_827000B8(void)
           // lower than retail (score 440).
           D_82703382 = guRandom() & 0xFFFF;
         }
-        func_8003F2C4(D_827031C0, sp1C, -1);
-        func_8003F2C4(D_827031C0, sp1C, *animPtr);
+        ModelAnim_SetResourceAnimation(D_827031C0, sp1C, -1);
+        ModelAnim_SetResourceAnimation(D_827031C0, sp1C, *animPtr);
       }
 
     }
@@ -351,7 +357,7 @@ extern Gfx D_80094E38[];
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_82700788(void) {
     Fragment22BackgroundTexture *texture;
     s32 slice;
@@ -369,7 +375,7 @@ void func_82700788(void) {
                       64, 1, 0, 0, 2, 7, 0, 0, 0);
         for (offset = 0, y = row; offset != 512; offset += 128, y += 128) {
             if (y < 480) {
-                func_80044270(0, (s16)y, 640, 64, 0, 0, 1024, 1024, 0);
+                GfxRect_DrawTextured(0, (s16)y, 640, 64, 0, 0, 1024, 1024, 0);
             }
         }
     }
@@ -495,7 +501,7 @@ extern s32 Fragment_Load(s32, s32 *, s32 *);
 extern s32 Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
 extern s32 Gfx_FreeDisplayListBuffers();
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern s32 func_80008514(s32);
 extern s32 func_80008574();
 extern s32 func_80047588(s32, s32);
@@ -517,7 +523,7 @@ u32 func_82700B84(s32 arg0, s32 arg1) {
     D_827031BC = 0;
     main_pool_push_state(0x4F50544E);
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    temp_s0 = func_800082E0(1, 0, 2, 0, 2, 1);
+    temp_s0 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     func_80047588(0x1C, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_80055A34();

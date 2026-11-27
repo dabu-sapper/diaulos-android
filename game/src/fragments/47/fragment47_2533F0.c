@@ -102,7 +102,7 @@ extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern s32 func_8004C09C(s32);
 extern u8 *func_80047588(s32, s32);
 extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
@@ -140,7 +140,7 @@ s32 func_8600CFDC(s32 arg0, void *arg1) {
     }
     main_pool_push_state(0x4D474B50);
     Gfx_InitDisplayListBuffers(0x30000, 0);
-    sp20 = func_800082E0(0, 1, 3, 1, 2, 1);
+    sp20 = StageContext_Allocate(0, 1, 3, 1, 2, 1);
     func_8004C09C(0x123);
     func_8004C8C0(0x97);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);

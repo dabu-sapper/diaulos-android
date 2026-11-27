@@ -1,5 +1,26 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u8 StageContext_GetFadeMode(void);
+void StageContext_SetClearColor(u16);
+s32 StageFade_StartFromOpaque(s32);
+s32 StageFade_StartFromTransparent(s32);
+void func_800086A4(s32);
+void func_80035424(s32);
+void func_8004657C(void);
+s32 func_8004C09C(u16);
+void func_80064D28(void);
+s32 func_8170024C(void);
+s32 func_81700B8C(s32, const char*);
+s32 func_81700C0C(s32);
+s32 func_81700D44(s32);
+void func_82305914(void);
+void func_82305988(u16, s32);
+void func_823059D4(void);
+void func_823059F0(void);
+void func_82305A0C(void);
+
+
 #ifdef VERSION_US
 
 // Wipe setup words at 0x82305E68, written by func_82302320. It is the first object of this
@@ -560,7 +581,6 @@ void func_82300F6C(void) {
 }
 /* mkdraft:func_82300F6C end */
 
-extern void _bzero(void *, s32);
 extern u32 D_82305D88;
 void func_82301088(void) {
     _bzero(&D_82305D88, 224);
@@ -1244,7 +1264,7 @@ extern void *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C874(s32, s32);
-extern void *func_80040E80(void *, void *);
+extern void *process_geo_layout(void *, void *);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_823053A8(void);
 extern void func_817000A4(void);
@@ -1352,7 +1372,7 @@ void func_82302320(s32 arg0, s32 arg1) {
     func_8004C4B0(0x2E);
     node = MainPool_AllocState((s32)main_pool_get_available(), 0);
     setup->unk_38 = func_8004EB58((s32)node, setup->unk_34);
-    D_82305EAC = (s32)func_80040E80(node, D_82305B34);
+    D_82305EAC = (s32)process_geo_layout(node, D_82305B34);
     MainPool_FinalizeAllocation(node);
     func_8004E308(func_8005049C((void *)setup->unk_38, 0x42414259), func_82301434, 0);
     func_8004E308(func_8005049C((void *)setup->unk_38, 0x4E494E54), func_82301434, 0);

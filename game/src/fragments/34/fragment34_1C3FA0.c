@@ -1,6 +1,12 @@
 #include "global.h"
 #include "controller.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void* Util_Malloc(s32);
+s32 func_80001FF0(void);
+void* func_88000578(void*, u8);
+
+
 #ifdef VERSION_US
 /* Runtime menu allocated by func_88507FA8 (48 bytes). */
 typedef struct F34ConfirmMenu {
@@ -72,14 +78,13 @@ extern u8 *func_8006218C(s32, s32, s32, s32);
 extern s32 Deck_WriteEntries(u8 *, s32, u8 *);
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
 extern s32 func_80062304(u8 *);
-extern void _bzero(void *, s32);
 extern s32 func_80063754(s32);
 extern s32 func_80058FD0(s32);
 extern s32 func_80059468(s32);
 extern s32 func_8005B078(s32);
 extern s32 func_8005B058(s32);
 extern void GbSave_RequirePakPresent(s32);
-extern void func_8005ADD8(s32);
+extern void GbTower_StartPortSession(s32);
 extern void func_8005B140(s32);
 extern void GbSave_SetSeenOwnedBits(s32, s32, u16, s32);
 
@@ -220,7 +225,7 @@ s32 func_88506B2C(void) {
             *(s16 *)((u8 *)D_88523010 + 0x26) += 1;
             GbSave_RequirePakPresent(
                 ((s8 *)&D_8850D6D8)[i * 0xA960]);
-            func_8005ADD8(((s8 *)&D_8850D6D8)[i * 0xA960]);
+            GbTower_StartPortSession(((s8 *)&D_8850D6D8)[i * 0xA960]);
         } else {
             break;
         }
@@ -235,7 +240,7 @@ s32 func_88506B2C(void) {
 /* mkdraft:func_8850716C begin */
 extern MenuResult D_88523018;
 
-s32 func_8005A228(s8);
+s32 GbTower_PollPortState(s8);
 s32 func_88506B2C();
 
 
@@ -248,7 +253,7 @@ void func_8850716C(void) {
     if (*(s16 *)((u8 *)(D_88523010) + (0x1E)) <= 0) {
         *(s16 *)((u8 *)(D_88523010) + (0x1E)) = 0;
         if (*(s16 *)((u8 *)(D_88523010) + (0x28)) == 1) {
-            temp_v0 = func_8005A228(*(s8 *)((u8 *)&D_8850D6D8 + (*(s16 *)((u8 *)(D_88523010) + (0x26)) * 0xA960)));
+            temp_v0 = GbTower_PollPortState(*(s8 *)((u8 *)&D_8850D6D8 + (*(s16 *)((u8 *)(D_88523010) + (0x26)) * 0xA960)));
             if (temp_v0 == 1) {
                 *(s16 *)((u8 *)(D_88523010) + (0x2C)) = 1;
             }
@@ -286,7 +291,7 @@ void func_8850716C(void) {
             *(s16 *)((u8 *)(D_88523010) + (0x28)) = 1;
             func_800226C0(5);
             *(s16 *)((u8 *)(D_88523010) + (0x2C)) = 2;
-            temp_v0 = func_8005A228(*(s8 *)((u8 *)&D_8850D6D8 + (*(s16 *)((u8 *)(D_88523010) + (0x26)) * 0xA960)));
+            temp_v0 = GbTower_PollPortState(*(s8 *)((u8 *)&D_8850D6D8 + (*(s16 *)((u8 *)(D_88523010) + (0x26)) * 0xA960)));
             if (temp_v0 == 1) {
                 *(s16 *)((u8 *)(D_88523010) + (0x2C)) = 1;
                 return;

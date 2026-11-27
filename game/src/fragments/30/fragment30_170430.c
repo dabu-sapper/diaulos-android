@@ -67,13 +67,13 @@ void func_881030BC(void) {
 
 /* mkdraft:func_881030F4 begin */
 extern void func_800226C0(s32);
-extern s32 func_8005A228(s8);
+extern s32 GbTower_PollPortState(s8);
 extern void func_88002720(void *, u16, void *);
 extern s8 D_8800EF40;
 extern s8 D_8800EF41;
 
 // Per-frame update of the GB Tower port menu state at D_88104E90. The u8 at +0xD0 counts
-// 0 -> 1 -> 2 and then runs the sequence held in the s8 at +0xD1: 1 runs the func_8005A228
+// 0 -> 1 -> 2 and then runs the sequence held in the s8 at +0xD1: 1 runs the GbTower_PollPortState
 // checks on port D_88006868 and stores 1 or 3 in the result byte +0xD3, while a result of 2
 // moves +0xD1 to 2 and loads the countdown +0xD2 with 3; 2 counts +0xD2 down and plays
 // func_800226C0(330) on its last frame, or clears +0xD1 and +0xD2 when it reaches 0; 0 calls
@@ -92,7 +92,7 @@ void func_881030F4(void) {
     if (*(u8 *)((u8 *)D_88104E90 + 0xD0) != 0) {
         if (*(u8 *)((u8 *)D_88104E90 + 0xD0) == 2) {
             if (*(s8 *)((u8 *)D_88104E90 + 0xD1) == 1) {
-                switch (func_8005A228(D_88006868)) {
+                switch (GbTower_PollPortState(D_88006868)) {
                     case 1:
                         *(s8 *)((u8 *)D_88104E90 + 0xD3) = 1;
                         break;
@@ -124,7 +124,7 @@ void func_881030F4(void) {
                     *(s8 *)((u8 *)D_88104E90 + 0xD1) = 1;
                     func_800226C0(5);
                     *(s8 *)((u8 *)D_88104E90 + 0xD3) = 2;
-                    switch (func_8005A228(D_88006868)) {
+                    switch (GbTower_PollPortState(D_88006868)) {
                         case 1:
                             *(s8 *)((u8 *)D_88104E90 + 0xD3) = 1;
                             break;
@@ -228,7 +228,6 @@ extern unk_func_881035C0 D_88006020;
 extern u8 D_8800686D[];
 extern u8 D_8800ED50[];
 extern void *Util_Malloc(s32);
-extern void _bzero(void *, s32);
 extern u8 func_88A01074(u8, u8, s32);
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
 extern u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8, s32 *, s32 *, s32 *, s32 *, u8, u8);

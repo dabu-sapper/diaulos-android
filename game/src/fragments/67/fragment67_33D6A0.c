@@ -1,6 +1,11 @@
 #include "global.h"
 #include "controller.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 StageFade_StartFromTransparent(s32);
+void func_80025CBC(s32);
+
+
 
 #ifdef VERSION_US
 extern s16 D_829188A8;
@@ -57,7 +62,7 @@ extern void func_8003F1DC();
 extern void func_80041FA0(s32, u16, Func80041FA0State);
 extern void func_800428F8(s32 arg0);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_8003F2C4(s32, s32, s32);
+extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
 
 
 
@@ -74,7 +79,7 @@ void func_82900C40(s32 arg0) {
                   *(s16 *)((u8 *)D_82911C60 + (D_82918858 * 0x14)),
                   *(s32 *)((u8 *)*(s32 **)((u8 *)*(s32 **)((u8 *)*(void **)(void *)arg0 + 0x38) + 8)));
     *(u8 *)((u8 *)((void *)arg0) + 6) &= 0xFFBF;
-    func_8003F2C4(*(s32 *)((void *)arg0), frame.temp, 0);
+    ModelAnim_SetResourceAnimation(*(s32 *)((void *)arg0), frame.temp, 0);
     Vec3f_SetComponentsDuplicate(
         (f32 *)((u8 *)((void *)arg0) + 0x28),
         0.0f, *(f32 *)((u8 *)&D_82911B94 + (D_82918858 * 0x1C)), 0.0f);
@@ -101,7 +106,7 @@ extern Fragment67CameraPreset D_82911B80[];
 extern s16 D_82918858;
 extern s16 D_829188AC;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_800371B4(void *, void *, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s32);
 extern s16 D_829188A8;
 extern s16 D_829188AA;
 void func_82900D78(void) {
@@ -110,7 +115,7 @@ void func_82900D78(void) {
     D_829188A8 = D_82911B80[D_82918858].pitch;
     D_829188AA = D_82911B80[D_82918858].yaw;
     D_829188AC = D_82911B80[D_82918858].dist;
-    func_800371B4((u8 *)D_829188A0 + 0xB4, (u8 *)D_829188A0 + 0xA8, D_829188AC, D_829188A8, D_829188AA);
+    Camera_ComputeEyeFromAngles((u8 *)D_829188A0 + 0xB4, (u8 *)D_829188A0 + 0xA8, D_829188AC, D_829188A8, D_829188AA);
 }
 #endif
 
@@ -207,8 +212,8 @@ extern u8 D_82911C6B[];
 extern s16 D_82918858;
 extern s32 D_829188C8;
 extern void ModelAnim_SetFrame(s32, s32);
-extern void func_8003F2C4(s32, s32, s32);
-extern void func_8003F3BC(s32, s32);
+extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
+extern void ModelAnim_SetEventTrack(s32, s32);
 
 
 void func_8290102C(void) {
@@ -223,9 +228,9 @@ void func_8290102C(void) {
                            (s16)((D_82911C6A[D_82918858 * 0x14] / frame + 1) * frame - D_82911C6A[D_82918858 * 0x14]));
     }
     if (D_829188C8 == D_82911C60[D_82918858 * 0x14 + 0xA]) {
-        func_8003F2C4(*(s32 *)D_8291889C, (s32)(D_8291889C + 4), D_82911C60[D_82918858 * 0x14 + 9]);
+        ModelAnim_SetResourceAnimation(*(s32 *)D_8291889C, (s32)(D_8291889C + 4), D_82911C60[D_82918858 * 0x14 + 9]);
         ModelAnim_SetFrame((s32)(D_8291889C + 4), D_82911C6B[D_82918858 * 0x14]);
-        func_8003F3BC((s32)(D_8291889C + 4), D_82911C68[D_82918858 * 0x14]);
+        ModelAnim_SetEventTrack((s32)(D_8291889C + 4), D_82911C68[D_82918858 * 0x14]);
         D_829188C8 = D_82911C6B[D_82918858 * 0x14];
         D_8291889C[0x1A2] = 1;
     } else {
@@ -239,23 +244,23 @@ extern s32 ModelAnim_IsAnimationDone(s32);
 extern s32 ModelAnim_IsEventTrackDone(s32);
 extern void ModelAnim_SetEventFrame(s32, s32);
 extern void ModelAnim_SetFrame(s32, s32);
-extern void func_8003F2C4(s32, s32, s32);
-extern void func_8003F3BC(s32, s32);
+extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
+extern void ModelAnim_SetEventTrack(s32, s32);
 extern s32 D_829188C8;
 
 // D_8291889C points at a model record: word 0 is passed with the record's
-// +4 animation state to func_8003F2C4, and byte 0x1A2 gates the update.
+// +4 animation state to ModelAnim_SetResourceAnimation, and byte 0x1A2 gates the update.
 // Switch on D_82918858 (its table jtbl_829173E0 is in this object's .rodata).
 void func_829011D0(void) {
     if (*(u8 *)((u8 *)D_8291889C + 0x1A2) != 0) {
         if (ModelAnim_IsAnimationDone(D_8291889C + 4) != 0) {
-            func_8003F2C4(*(s32 *)D_8291889C, D_8291889C + 4, 0);
+            ModelAnim_SetResourceAnimation(*(s32 *)D_8291889C, D_8291889C + 4, 0);
             ModelAnim_SetFrame(D_8291889C + 4, 0);
         }
         switch (D_82918858) {
             case 1:
                 if (ModelAnim_IsEventTrackDone(D_8291889C + 4) != 0) {
-                    func_8003F3BC(D_8291889C + 4, 0xFF);
+                    ModelAnim_SetEventTrack(D_8291889C + 4, 0xFF);
                 }
                 break;
             case 2:
@@ -263,7 +268,7 @@ void func_829011D0(void) {
             case 5:
             case 7:
                 if ((D_829188C8 % 50) == 0) {
-                    func_8003F3BC(D_8291889C + 4, 0);
+                    ModelAnim_SetEventTrack(D_8291889C + 4, 0);
                     ModelAnim_SetEventFrame(D_8291889C + 4, 0);
                 }
                 break;
@@ -297,7 +302,7 @@ s32 func_829012E4(void) {
     x = (s16) (D_829188B0[3] + D_829188B0[1] / 2);
     z = (s16) (D_829188B0[4] + D_829188B0[2] / 2);
     Vec3f_SetComponentsDuplicate(&D_829188D0, (f32) x, 0.0f, (f32) z);
-    func_800371B4(&D_829188D0, D_829188E0, *(f32 *) (D_82918868 + 0x2C), *(s16 *) (D_82918868 + 0x24), *(s16 *) (D_82918868 + 0x26));
+    Camera_ComputeEyeFromAngles(&D_829188D0, D_829188E0, *(f32 *) (D_82918868 + 0x2C), *(s16 *) (D_82918868 + 0x24), *(s16 *) (D_82918868 + 0x26));
     *(f32 *) (D_82918868 + 0) = *(f32 *) (D_829188E0 + 0);
     *(f32 *) (D_82918868 + 0x18) = ((f32) x - *(f32 *) (D_829188E0 + 0)) * 2;
     *(f32 *) (D_82918868 + 8) = *(f32 *) (D_829188E0 + 8);
@@ -311,7 +316,7 @@ s32 func_829012E4(void) {
 #ifdef VERSION_US
 extern s16 D_829188AC;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
+extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s32);
 extern void func_82900E54(void);
 extern void func_82900E98(void);
 extern void func_82900F80(void);
@@ -704,7 +709,7 @@ extern s32 D_829188EC;
 extern void func_8290102C(void);
 extern void func_829011D0(void);
 extern void func_82900FDC(void);
-extern void func_8002596C(s32);
+extern void Audio_ApplyCommandPreset(s32);
 extern void func_80025ACC(s32);
 
 
@@ -718,7 +723,7 @@ void func_829022E8(s32 arg0) {
         D_82918868[0x32] = ((u8 *)&((Record *)D_82911C60)[(u8)arg0])[0xE];
         *(u16 *)(D_829177F0 + 0x106A) = 1;
         func_8290102C();
-        func_8002596C(*(s32 *)((u8 *)&((Record *)D_82911C60)[(u8)arg0] + 4));
+        Audio_ApplyCommandPreset(*(s32 *)((u8 *)&((Record *)D_82911C60)[(u8)arg0] + 4));
         break;
     case 1:
         func_8290102C();
@@ -881,7 +886,7 @@ extern s32 main_pool_get_available(void);
 extern u8 *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(u8 *);
 extern void ModelRenderer_InitDisplayRoots(void);
-extern s32 func_80040E80(u8 *, void *);
+extern s32 process_geo_layout(u8 *, void *);
 extern u8 D_82911DB0[];
 extern u8 D_829177F0[];
 
@@ -889,7 +894,7 @@ s32 func_8290277C(void) {
     u8 *state;
 
     state = MainPool_AllocState(main_pool_get_available(), 0);
-    D_829188A4 = func_80040E80(state, D_82911DB0);
+    D_829188A4 = process_geo_layout(state, D_82911DB0);
     MainPool_FinalizeAllocation(state);
     ModelRenderer_InitDisplayRoots();
     (*(s16 *)(D_829177F0 + 0x1068)) = 0;
@@ -922,7 +927,7 @@ s32 func_8290277C(void) {
 M2C_UNK Asset_LoadToSegment(u32, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
-s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+s32 StageContext_Allocate(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_80008514(s32);                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
 M2C_UNK func_80047588(M2C_UNK, M2C_UNK);            /* extern */
@@ -943,7 +948,7 @@ s32 func_82902808(s32 arg0, M2C_UNK arg1) {
 
     main_pool_push_state(0x4F50454E);
     Gfx_InitDisplayListBuffers(0x14000, 0);
-    sp24 = func_800082E0(1, 0, 2, 1, 2, 1);
+    sp24 = StageContext_Allocate(1, 0, 2, 1, 2, 1);
     func_8004C09C(3);
     func_8004C4B0(0x16);
     func_8004C8C0(0x158);

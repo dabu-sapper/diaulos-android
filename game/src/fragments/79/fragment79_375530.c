@@ -1,5 +1,11 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 ParticleMath_HasBits(s32*, s32);
+s32 func_84100054(u8*, s32);
+s32 func_84100074(u8*, s32);
+
+
 
 #ifdef VERSION_US
 void func_84105CA0(u8 *arg0) {}

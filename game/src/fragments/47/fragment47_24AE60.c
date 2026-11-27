@@ -1,6 +1,14 @@
 #include "global.h"
 #include "controller.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void GeoRender_AdvanceFrameCounter(void);
+u8* MainPool_AllocState(s32, s32);
+void MainPool_FinalizeAllocation(void*);
+void func_800225C4(s32);
+s32 main_pool_get_available(void);
+
+
 
 #ifdef VERSION_US
 /* mkdraft:func_86004840 begin */
@@ -224,7 +232,7 @@ extern u8 D_8600D238[];
 extern u8 D_8600D720[];
 extern u8 D_8600D760[];
 extern s32 MathUtil_Random16(void);
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern s32 func_8004C8C0(u16 arg0);
 extern s32 func_80071940(s32 arg0, s32 arg1);
 extern void func_80071A40(s32 arg0, s16 *arg1);
@@ -265,7 +273,7 @@ void func_86004FDC(void *state, void *resource) {
     {
         void *allocation;
         allocation = MainPool_AllocState(main_pool_get_available(), 0);
-        *(void **)((u8 *)state + 0x6660) = func_80040E80(allocation, (u32)D_8600D238);
+        *(void **)((u8 *)state + 0x6660) = process_geo_layout(allocation, (u32)D_8600D238);
         MainPool_FinalizeAllocation(allocation);
     }
     func_8600CD10((u8 *)state + 0x8128, *(void **)((u8 *)state + 0x7580));
@@ -685,7 +693,7 @@ void func_86005A00(void *arg0, f32 *arg1, f32 *arg2) {
 /* mkdraft:func_86005A00 end */
 
 /* mkdraft:func_86005B3C begin */
-extern s32 func_8003F210(void *, s32);
+extern void ModelAnim_SetAnimation(void *, s32);
 
 extern s32 D_8600E0DC;
 extern f64 D_8600E100;
@@ -702,7 +710,7 @@ void func_86005B3C(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3, s32 arg4) {
         ((f32 *)(base + 0x8000))[0x7D] = (f32) *(f64 *)(arg3 + 0);
         ((f32 *)(base + 0x8000))[0x7E] = (f32) *(f64 *)(arg3 + 8);
         ((f32 *)(base + 0x8000))[0x7F] = (f32) *(f64 *)(arg3 + 0x10);
-        func_8003F210(node, 0);
+        ModelAnim_SetAnimation(node, 0);
         node[1] |= 1;
         ((f32 *)(arg0 + arg1 * 16 + arg2 * 4 + 0x8000))[0xBB4] = (f32) D_8600E100;
         if (arg4 != 0) {
@@ -710,7 +718,7 @@ void func_86005B3C(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3, s32 arg4) {
             ((f32 *)(base + 0x8000))[0x61E] = (f32) *(f64 *)(arg3 + 8);
             ((f32 *)(base + 0x8000))[0x61F] = (f32) *(f64 *)(arg3 + 0x10);
             node = base + 0x9850;
-            func_8003F210(node, 0);
+            ModelAnim_SetAnimation(node, 0);
             node[1] |= 1;
             ((f32 *)(arg0 + arg1 * 16 + arg2 * 4 + 0x8000))[0xBC4] = (f32) D_8600E100;
         }
@@ -1004,7 +1012,7 @@ extern void func_86005CB4(s32, f64, s32);
 extern s32 func_87F006AC(void);
 extern void func_87F006BC(void);
 extern s32 func_87F00930(void);
-extern void func_800279C4(s32);
+extern void Audio_PlayDefaultSound(s32);
 void func_8600666C(s32 state) {
     s32 count;
     s32 i;
@@ -1022,10 +1030,10 @@ void func_8600666C(s32 state) {
         }
         switch (func_87F006AC()) {
             case 1:
-                func_800279C4(12032);
+                Audio_PlayDefaultSound(12032);
                 break;
             case 2:
-                func_800279C4(12033);
+                Audio_PlayDefaultSound(12033);
                 break;
             case 3:
                 func_86007648(state, 3);
@@ -1061,7 +1069,7 @@ void func_86006774(s32 arg0) {
     }
 }
 
-extern void func_87F0A098(void *, s32, s32, s32, s32, s32, s32);
+extern void Fragment64_StartPlayerPanel(void *, s32, s32, s32, s32, s32, s32);
 void func_8600688C(u8 *arg0) {
     s32 flags[4];
     s32 all;
@@ -1073,9 +1081,9 @@ void func_8600688C(u8 *arg0) {
         all = all && flags[i];
     }
     if (all) {
-        func_87F0A098(arg0 + 0x751C, *(s32 *)(arg0 + 0x7580), 1, 0, 0, 0, 0);
+        Fragment64_StartPlayerPanel(arg0 + 0x751C, *(s32 *)(arg0 + 0x7580), 1, 0, 0, 0, 0);
     } else {
-        func_87F0A098(arg0 + 0x751C, *(s32 *)(arg0 + 0x7580), 1, flags[0], flags[1], flags[2], flags[3]);
+        Fragment64_StartPlayerPanel(arg0 + 0x751C, *(s32 *)(arg0 + 0x7580), 1, flags[0], flags[1], flags[2], flags[3]);
     }
 }
 
@@ -1257,7 +1265,7 @@ extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 extern s32 func_8004C990(s32, s32);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
-extern void func_8003C6B8(s32);
+extern void Geo_RenderRootNode(s32);
 extern void func_8600AB6C(s32, s32, void *);
 extern void func_8600AE6C(u8 *);
 extern f32 func_87C039D4(void *, void *, f32 *);
@@ -1299,7 +1307,7 @@ void func_86006F20(u8 *arg0) {
         if (func_87F00930() == 0) {
             GeoRender_AdvanceFrameCounter();
         }
-        func_8003C6B8(*(s32 *)(arg0 + 0x6660));
+        Geo_RenderRootNode(*(s32 *)(arg0 + 0x6660));
         i = 0;
         if ((*(u8 *)(*(u8 **)(arg0 + 0x7580) + 0x2180) == 4) == 0) {
             for (i = 0; i < 4; i++) {
@@ -1328,10 +1336,10 @@ void func_86006F20(u8 *arg0) {
             if (delta != ((struct { u8 pad[0xAF5C]; s32 x; } *)arg0)->x) {
                 if (delta != 0) {
                     if (delta == 1 || delta == 2 || delta == 3) {
-                        func_800279C4(0xCF00);
+                        Audio_PlayDefaultSound(0xCF00);
                     }
                 } else {
-                    func_800279C4(0xCF06);
+                    Audio_PlayDefaultSound(0xCF06);
                 }
                 ((struct { u8 pad[0xAF5C]; s32 x; } *)arg0)->x = delta;
             }

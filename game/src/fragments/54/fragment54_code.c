@@ -1,6 +1,13 @@
 #include "global.h"
 #include "controller.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u8* MainPool_AllocState(s32, s32);
+void func_800086A4(s32);
+void func_80064D28(void);
+s32 main_pool_get_available(void);
+
+
 // This file's .data, [0x866066F0, 0x86606EE0): D_866066F0, the D_866066F4 table
 // (read by func_86600678 and func_86602828) and D_8660670C here, the tables
 // from D_86606710 on just before func_866049D4, then func_866049D4's statics
@@ -26,7 +33,7 @@ static s32 D_8660AB00[2];
 
 #ifdef VERSION_US
 /* mkdraft:func_86600020 begin */
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 extern Gfx *D_800D0510;
 extern s32 D_86607218;
 extern s32 func_8004C990(s32, s32);
@@ -60,7 +67,7 @@ void func_86600020(s32 arg0, s32 arg1) {
         (*counter_ptr) = counter;
         gfx->words.w1 = (u32)func_8004CA60((u8 *)func_8004C990(0xE1, counter));
         gSPDisplayList(D_800D0510++, D_86606600);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
 }
 /* mkdraft:func_86600020 end */
@@ -101,7 +108,7 @@ extern s32 D_8660AAEC[];
 extern s32 D_866067E4[];
 extern s32 D_8660694C[][4];
 extern s32 D_86606ACC[];
-extern void func_800279C4(s32);
+extern void Audio_PlayDefaultSound(s32);
 typedef struct {
     /* 0x00 */ s32 unk00[3];
     /* 0x0C */ s32 xC;
@@ -198,7 +205,7 @@ void func_86600298(void) {
         }
         SG.x60[0] = AB10;
         SG.x40[e] = 2;
-        func_800279C4(0x2F03);
+        Audio_PlayDefaultSound(0x2F03);
         e = SG.x5C;
     } else {
         D_8660AAEC[SG.xC] = 0;
@@ -791,7 +798,7 @@ extern s32 D_86606B60;
 extern s32 D_8660AB00[];
 extern void ModelAnim_SetSpeed(void *, s32);
 extern void ModelAnim_SetEventFrame(void *, s16);
-extern void func_8003F3BC(void *, s32);
+extern void ModelAnim_SetEventTrack(void *, s32);
 extern s32 D_8660678C;
 #ifdef CC_CHECK
 /* No path returns a value. Preserve IDO's original return category below,
@@ -811,11 +818,11 @@ func_86601910(s32 arg0, void *arg1) {
   ModelAnim_SetSpeed(arg1, 0x10000);
   ModelAnim_SetEventFrame(arg1, 0);
   if ((D_8660AB00[0] != 0) && (D_8660AB00[1] != 0)) {
-    func_8003F3BC(arg1, 2);
+    ModelAnim_SetEventTrack(arg1, 2);
   } else if (D_8660AB00[0] != 0) {
-    func_8003F3BC(arg1, 0);
+    ModelAnim_SetEventTrack(arg1, 0);
   } else if (D_8660AB00[1] != 0) {
-    func_8003F3BC(arg1, 1);
+    ModelAnim_SetEventTrack(arg1, 1);
   }
   D_86606B60 = 0;
 }
@@ -827,10 +834,10 @@ extern u8 D_86607410[];
 extern s32 D_866066F4[];
 extern s32 D_86606748;
 extern s32 ModelAnim_IsFinished();
-extern s32 func_8003F210(void *, s32);
+extern s32 ModelAnim_SetAnimation(void *, s32);
 extern void ModelAnim_SetFrame(void *, s16);
 extern void ModelAnim_SetEventFrame(void *, s16);
-extern void func_8003F3BC(void *, s32);
+extern void ModelAnim_SetEventTrack(void *, s32);
 extern void func_80027A28(u16, u8);
 
 
@@ -843,9 +850,9 @@ void func_86601A04(void *arg0, s32 arg1) {
         if (*(s32 *)(D_8660A990 + index * 0x58 + 0x38) == 1) {
             if (ModelAnim_IsFinished(arg0) == 1 || D_86606748 == 0) {
                 ModelAnim_SetFrame(arg0, 0);
-                func_8003F210(D_86607410 + index * 0x168, 10);
+                ModelAnim_SetAnimation(D_86607410 + index * 0x168, 10);
                 ModelAnim_SetEventFrame(arg0, 0);
-                func_8003F3BC(arg0, 10);
+                ModelAnim_SetEventTrack(arg0, 10);
                 func_80027A28(0x2F08, (u8)index);
                 *(s32 *)(D_8660A990 + index * 0x58 + 0x38) = 0;
             }
@@ -853,8 +860,8 @@ void func_86601A04(void *arg0, s32 arg1) {
             *(s32 *)(D_8660A990 + index * 0x58 + 0x28) = 0;
             *(s32 *)(D_8660A990 + index * 0x58 + 4) = 0;
             ModelAnim_SetEventFrame(arg0, 0);
-            func_8003F3BC(arg0, 0);
-            func_8003F210(D_86607410 + index * 0x168, 0);
+            ModelAnim_SetEventTrack(arg0, 0);
+            ModelAnim_SetAnimation(D_86607410 + index * 0x168, 0);
         }
         break;
     case 0:
@@ -879,8 +886,8 @@ void func_86601A04(void *arg0, s32 arg1) {
             *(s32 *)(D_8660A990 + index * 0x58 + 0x28) = 0;
             *(s32 *)(D_8660A990 + index * 0x58 + 0x10) = 0;
             ModelAnim_SetEventFrame(arg0, 0);
-            func_8003F3BC(arg0, 0);
-            func_8003F210(D_86607410 + index * 0x168, 0);
+            ModelAnim_SetEventTrack(arg0, 0);
+            ModelAnim_SetAnimation(D_86607410 + index * 0x168, 0);
             *(f32 *)(D_866098A0 + index * 0x168 + 0x34) = 0.0f;
             *(f32 *)(D_866098A0 + index * 0x168 + 0x30) = 0.0f;
         }
@@ -1049,9 +1056,9 @@ extern s32 D_86606BC0[][4];
 extern s32 D_86606B84[];
 extern s32 D_86606BC4[];
 extern f32 D_86606718;
-extern void ModelAnim_SetAnimation(void *, s32);
+extern s32 ModelAnim_SetAnimation(void *, s32);
 extern void ModelAnim_SetEventFrame(void *, s16);
-extern void func_8003F3BC(void *, s32);
+extern void ModelAnim_SetEventTrack(void *, s32);
 extern void func_80027A28(u16, u8);
 extern u8 D_8660A990[];
 void func_86601F70(void *arg0, s32 arg1) {
@@ -1073,7 +1080,7 @@ void func_86601F70(void *arg0, s32 arg1) {
         *(s32 *)(record + 0x28) = 1;
         ModelAnim_SetAnimation(D_86607410 + arg1 * 0x168, 3);
         ModelAnim_SetEventFrame(arg0, 0);
-        func_8003F3BC(arg0, 3);
+        ModelAnim_SetEventTrack(arg0, 3);
         *(f32 *)(position + 0x24) = (f32)*(s32 *)((u8 *)D_86606B84 + arg1 * 0x10);
         *(f32 *)(position + 0x28) = (f32)*(s32 *)((u8 *)D_86606BC4 + arg1 * 0x10);
         func_80027A28((u16)(arg1 + 0x2F04), (u8)arg1);
@@ -1085,7 +1092,7 @@ void func_86601F70(void *arg0, s32 arg1) {
         *(s32 *)(record + 0x28) = 2;
         ModelAnim_SetAnimation(D_86607410 + arg1 * 0x168, 4);
         ModelAnim_SetEventFrame(arg0, 0);
-        func_8003F3BC(arg0, 4);
+        ModelAnim_SetEventTrack(arg0, 4);
         func_80027A28((u16)(arg1 + 0x2F04), (u8)arg1);
         break;
     case 3:
@@ -1095,7 +1102,7 @@ void func_86601F70(void *arg0, s32 arg1) {
         *(s32 *)(record + 0x28) = 3;
         ModelAnim_SetAnimation(D_86607410 + arg1 * 0x168, 1);
         ModelAnim_SetEventFrame(arg0, 0);
-        func_8003F3BC(arg0, 1);
+        ModelAnim_SetEventTrack(arg0, 1);
         func_80027A28((u16)(arg1 + 0x2F04), (u8)arg1);
         break;
     case 4:
@@ -1105,7 +1112,7 @@ void func_86601F70(void *arg0, s32 arg1) {
         *(s32 *)(record + 0x28) = 4;
         ModelAnim_SetAnimation(D_86607410 + arg1 * 0x168, 2);
         ModelAnim_SetEventFrame(arg0, 0);
-        func_8003F3BC(arg0, 2);
+        ModelAnim_SetEventTrack(arg0, 2);
         func_80027A28((u16)(arg1 + 0x2F04), (u8)arg1);
         break;
     default:
@@ -1198,8 +1205,8 @@ extern s32 D_8660AA34;
 extern s32 D_8660AA8C;
 extern s32 D_8660AAE4;
 extern u8 D_8660AAF0[];
-extern s32 func_8003F210(void *, s32);
-extern void func_8003F3BC(void *, s32);
+extern s32 ModelAnim_SetAnimation(void *, s32);
+extern void ModelAnim_SetEventTrack(void *, s32);
 extern void ModelAnim_SetEventFrame(void *, s16);
 extern void ModelAnim_SetFrame(void *, s16);
 extern void ModelAnim_SetSpeed(void *, s32);
@@ -1214,7 +1221,7 @@ void func_866023F4(s32 mode, void *arg1) {
     idx = *(s32 *)((u8 *)arg1 + 0x14);
     switch (mode) {
     case 0:
-        func_8003F210(arg1, 0);
+        ModelAnim_SetAnimation(arg1, 0);
         ModelAnim_SetFrame(arg1, 8);
         break;
     case 2:
@@ -1241,7 +1248,7 @@ void func_866023F4(s32 mode, void *arg1) {
                 break;
             case 1:
                 ModelAnim_SetFrame(arg1, 5);
-                func_8003F210(arg1, 0);
+                ModelAnim_SetAnimation(arg1, 0);
                 state[0xD]++;
                 if (state[0xD] >= 4) {
                     state[0xD] = 0;
@@ -1250,7 +1257,7 @@ void func_866023F4(s32 mode, void *arg1) {
                 break;
             case 2:
                 ModelAnim_SetFrame(arg1, 0);
-                func_8003F210(arg1, 0);
+                ModelAnim_SetAnimation(arg1, 0);
                 state[0xD]++;
                 if (state[0xD] >= 4) {
                     state[0xD] = 0;
@@ -1263,9 +1270,9 @@ void func_866023F4(s32 mode, void *arg1) {
                 }
                 if (D_86606734 == 0) {
                     if (state[0x19] == 5) {
-                        func_8003F3BC(arg1, 0);
+                        ModelAnim_SetEventTrack(arg1, 0);
                     } else {
-                        func_8003F3BC(arg1, 1);
+                        ModelAnim_SetEventTrack(arg1, 1);
                     }
                     if (*(s16 *)((u8 *)arg1 + 0x5C) >= 5) {
                         ModelAnim_SetEventFrame(arg1, 0);
@@ -1401,7 +1408,7 @@ extern u8 D_86606788;
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
 extern void func_8004DDF4(s32);
-extern void *func_80040E80(void *, void *);
+extern void *process_geo_layout(void *, void *);
 extern s32 WidgetTree_RunMessagePanelSilent(void *, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern F54Ret func_87F0AD50(void *, s32, s32);
@@ -1414,8 +1421,8 @@ extern void func_87F03700(void *, s32);
 extern void func_87F034F0(void *, void *, s32);
 extern void func_87F09EBC(void *, void *);
 extern void func_86600EEC(void);
-extern void func_80041E2C(void);
-extern void func_80037E9C(s32, void *);
+extern void PokeIcon_InitResourceArchives(void);
+extern void GeoNode_CreateContainer(s32, void *);
 extern void func_8003F018(void *);
 extern void func_8003F03C(void *, void *);
 extern void func_80037E3C(void *, void *, s32);
@@ -1440,10 +1447,10 @@ void func_86602828(void) {
     func_8004DDF4(0x39);
     func_8004DDF4(0xBE);
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    D_866073DC = func_80040E80(pool, D_86606C08);
-    D_866073E0 = func_80040E80(pool, D_86606D24);
-    D_86607400 = func_80040E80(pool, D_86606754);
-    D_86607404 = func_80040E80(pool, D_86606660);
+    D_866073DC = process_geo_layout(pool, D_86606C08);
+    D_866073E0 = process_geo_layout(pool, D_86606D24);
+    D_86607400 = process_geo_layout(pool, D_86606754);
+    D_86607404 = process_geo_layout(pool, D_86606660);
     D_866073F8 = WidgetTree_RunMessagePanelSilent(pool, 0x38);
     D_866073FC = WidgetTree_RunMessagePanelSilent(pool, 0x39);
     D_86607408 = WidgetTree_RunMessagePanelSilent(pool, 0xBE);
@@ -1486,13 +1493,13 @@ void func_86602828(void) {
     func_87F03700(D_86607298, 0x28);
     func_87F09EBC(&D_86607358, D_86607230);
     func_86600EEC();
-    func_80041E2C();
+    PokeIcon_InitResourceArchives();
     count = 4;
-    func_80037E9C(0, D_866071B8);
-    func_80037E9C(0, D_866071D0);
-    func_80037E9C(0, D_866071A0);
-    func_80037E9C(0, D_866071E8);
-    func_80037E9C(0, D_86607200);
+    GeoNode_CreateContainer(0, D_866071B8);
+    GeoNode_CreateContainer(0, D_866071D0);
+    GeoNode_CreateContainer(0, D_866071A0);
+    GeoNode_CreateContainer(0, D_866071E8);
+    GeoNode_CreateContainer(0, D_86607200);
     func_8003F03C(D_866080B8, D_866071A0);
     F54(D_866080B8, 0x30) = 1.0f;
     F54(D_866080B8, 0x38) = 1.0f;
@@ -1510,10 +1517,10 @@ void func_86602828(void) {
         F54(D_866079B0 + i * 0x168, 0x34) = 0.15f;
         F54(D_866079B0 + i * 0x168, 0x30) = 0.15f;
         F54(D_866079B0 + i * 0x168, 0x28) = 55.0f;
-        func_8003F210(D_866079B0 + i * 0x168, 5);
+        ModelAnim_SetAnimation(D_866079B0 + i * 0x168, 5);
         ModelAnim_SetFrame(D_866079B0 + i * 0x168, (s16)(guRandom() % 25));
         ModelAnim_SetEventFrame(D_866079B0 + i * 0x168, 0);
-        func_8003F3BC(D_866079B0 + i * 0x168, 0);
+        ModelAnim_SetEventTrack(D_866079B0 + i * 0x168, 0);
         ModelAnim_SetSpeed(D_866079B0 + i * 0x168, 0x10000);
         func_8003F018(D_86607410 + i * 0x168);
         F54(D_86607410 + i * 0x168, 0x30) = 0.7f;
@@ -1707,11 +1714,11 @@ void func_86604084(void) {
 #ifdef VERSION_US
 extern void *D_86607230;
 extern u8 D_86607320;
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(Gfx **, u16);
 extern s32 D_86606714;
 extern void GeoRender_AdvanceFrameCounter(void);
-extern void func_8003C6B8(void *);
+extern void Geo_RenderRootNode(void *);
 extern void *D_866073DC;
 extern void *D_866073E0;
 extern void func_87F0CB68(void);
@@ -1735,12 +1742,12 @@ extern void func_86604084(void);
 extern Gfx * D_800D0510;
 extern u8 D_86606788;
 void func_866040B8(void) {
-    func_800088DC();
+    BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 1);
     if (D_86606714 == 0) {
         GeoRender_AdvanceFrameCounter();
     }
-    func_8003C6B8(D_866073DC);
+    Geo_RenderRootNode(D_866073DC);
     if (*(u8 *)((u8 *)D_86607230 + 0x2180) != 4) {
         func_87F0CB68();
     }
@@ -1803,7 +1810,7 @@ void func_866040B8(void) {
     if (*(u8 *)((u8 *)D_86607230 + 0x2180) == 4) {
         func_87F0C88C(&D_86607310);
     }
-    func_8003C6B8(D_866073E0);
+    Geo_RenderRootNode(D_866073E0);
     func_80008648();
 }
 #endif
@@ -1822,8 +1829,8 @@ extern void ModelAnim_SetEventFrame(void *, s16);
 extern void ModelAnim_SetSpeed(void *, s32);
 extern void StageContext_SetClearColor(s32);
 extern s32 StageFade_StartFromTransparent(s32);
-extern void ModelAnim_SetAnimation(void *, s32);
-extern void func_8003F3BC(void *, s32);
+extern s32 ModelAnim_SetAnimation(void *, s32);
+extern void ModelAnim_SetEventTrack(void *, s32);
 extern u8 D_86606788;
 extern u8 D_86607410[];
 extern u8 D_866079B0[];
@@ -1843,7 +1850,7 @@ void func_86604370(void) {
         ModelAnim_SetFrame(anim, (s16)(guRandom() % 25));
         ModelAnim_SetSpeed(anim, 0x10000);
         ModelAnim_SetEventFrame(anim, 0);
-        func_8003F3BC(anim, 0);
+        ModelAnim_SetEventTrack(anim, 0);
         func_8003F1DC(a);
         func_8003F1DC(b);
         func_8003F1DC(c);
@@ -1877,7 +1884,7 @@ extern u8 D_866079B0[];
 extern u8 D_8660A990[];
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F1DC(void *);
-extern void func_8003F3BC(void *, s32);
+extern void ModelAnim_SetEventTrack(void *, s32);
 extern void ModelAnim_SetEventFrame(void *, s16);
 extern void ModelAnim_SetFrame(void *, s16);
 extern void ModelAnim_SetSpeed(void *, s32);
@@ -1909,8 +1916,8 @@ void func_866044F0(void) {
             func_8003F1DC(anim);
             func_8003F114(obj, 0, -1, *(s32 *)(D_866073E8 + i * 4));
             ModelAnim_SetEventFrame(obj, 0);
-            func_8003F3BC(obj, 0);
-            func_8003F210(obj, 0);
+            ModelAnim_SetEventTrack(obj, 0);
+            ModelAnim_SetAnimation(obj, 0);
             ModelAnim_SetFrame(obj, (s16)(guRandom() % 25));
             *(s32 *)(D_8660A990 + i * 0x58 + 0x28) = 0;
         }
@@ -1928,23 +1935,23 @@ void func_866044F0(void) {
                 switch (i) {
                 case 0:
                     *(s32 *)(D_8660A990 + i * 0x58 + 0x28) = 4;
-                    func_8003F3BC(anim, 2);
-                    func_8003F210(anim, 2);
+                    ModelAnim_SetEventTrack(anim, 2);
+                    ModelAnim_SetAnimation(anim, 2);
                     break;
                 case 1:
                     *(s32 *)(D_8660A990 + i * 0x58 + 0x28) = 1;
-                    func_8003F3BC(anim, 3);
-                    func_8003F210(anim, 3);
+                    ModelAnim_SetEventTrack(anim, 3);
+                    ModelAnim_SetAnimation(anim, 3);
                     break;
                 case 2:
                     *(s32 *)(D_8660A990 + i * 0x58 + 0x28) = 2;
-                    func_8003F3BC(anim, 4);
-                    func_8003F210(anim, 4);
+                    ModelAnim_SetEventTrack(anim, 4);
+                    ModelAnim_SetAnimation(anim, 4);
                     break;
                 case 3:
                     *(s32 *)(D_8660A990 + i * 0x58 + 0x28) = 3;
-                    func_8003F3BC(anim, 1);
-                    func_8003F210(anim, 1);
+                    ModelAnim_SetEventTrack(anim, 1);
+                    ModelAnim_SetAnimation(anim, 1);
                     break;
                 }
                 ModelAnim_SetEventFrame(anim, 0);
@@ -2050,7 +2057,7 @@ extern u8 D_8660A6B0[];
 extern u8 D_8660AAF0[];
 extern u8 D_86608220[];
 extern s32 D_86607408;
-extern void func_800279C4(s32);
+extern void Audio_PlayDefaultSound(s32);
 extern void func_86601188(s32, s32);
 extern void func_8003EF60(void *);
 extern u32 func_8003570C(void);
@@ -2153,8 +2160,8 @@ void func_866049D4(void) {
         m = M54(i);
         if ((ModelAnim_IsFinished(m) == 1) && (S54(0x74) < D_86606728)) {
             ModelAnim_SetEventFrame(m, 0);
-            func_8003F210(m, 0);
-            func_8003F3BC(m, 0);
+            ModelAnim_SetAnimation(m, 0);
+            ModelAnim_SetEventTrack(m, 0);
             ModelAnim_SetFrame(m, 0);
         }
         if ((R54(D_8660A990 + i * 0x58, 0x28) == 6) || (R54(D_8660A990 + i * 0x58, 0x28) == 8)) {
@@ -2178,20 +2185,20 @@ void func_866049D4(void) {
     } while (D_8660A990 + i * 0x58 < D_8660AAF0);
     if (S54(0xA4) == 0) {
         if (S54(0x74) == D_86606728) {
-            func_800279C4(0x2F0C);
-            func_800279C4(0x2F0D);
+            Audio_PlayDefaultSound(0x2F0C);
+            Audio_PlayDefaultSound(0x2F0D);
         }
         x1 = S54(0x74);
         if (x1 == D_86606728 + 0x14) {
-            func_800279C4(0x2F0E);
+            Audio_PlayDefaultSound(0x2F0E);
         }
         x2 = S54(0x74);
         if (x2 == D_86606728 + 0x28) {
-            func_800279C4(0x2F0F);
+            Audio_PlayDefaultSound(0x2F0F);
         }
         x3 = S54(0x74);
         if (x3 == D_86606728 + 0x3C) {
-            func_800279C4(0x2F10);
+            Audio_PlayDefaultSound(0x2F10);
         }
     }
     S54(0x74)++;
@@ -2215,9 +2222,9 @@ void func_866049D4(void) {
                 if (!(S54(0x74) < (1 - S54(0xA4)) * D_86606728 + 0x50)) {
                     if (R54(rec, 0x2C) != 0) {
                         m = M54(i);
-                        func_8003F210(m, 5);
+                        ModelAnim_SetAnimation(m, 5);
                         ModelAnim_SetEventFrame(m, 0);
-                        func_8003F3BC(m, 5);
+                        ModelAnim_SetEventTrack(m, 5);
                         ModelAnim_SetEventFrame(m, 0);
                         if (R54(rec, 0x50) == 0x6B) {
                             func_80027A28(0x2F11, (u8)i);
@@ -2263,8 +2270,8 @@ void func_866049D4(void) {
                         if (R54(rec, 0x30) > 8) {
                             R54(rec, 0x30) = 6;
                         }
-                        func_8003F210(m, R54(rec, 0x30));
-                        func_8003F3BC(m, R54(rec, 0x30));
+                        ModelAnim_SetAnimation(m, R54(rec, 0x30));
+                        ModelAnim_SetEventTrack(m, R54(rec, 0x30));
                         func_8003F114(q, 0, -1, (s32)D_86607404);
                     }
                 }
@@ -2274,21 +2281,21 @@ void func_866049D4(void) {
                 if (R54(rec, 0x2C) == 0) {
                     if ((R54(m, 0x48) >> 16) == 0x2B) {
                         r = func_8003570C() % 24;
-                        func_8003F210(m, 0xB);
+                        ModelAnim_SetAnimation(m, 0xB);
                         ModelAnim_SetEventFrame(m, (s16)r);
                         ModelAnim_SetFrame(m, (s16)r);
-                        func_8003F3BC(m, 0xB);
+                        ModelAnim_SetEventTrack(m, 0xB);
                         R54(rec, 0x28) = 8;
                     }
                 } else {
                     q = D_86609E40 + i * 0x168;
-                    func_8003F210(m, 9);
+                    ModelAnim_SetAnimation(m, 9);
                     ModelAnim_SetEventFrame(m, 0);
-                    func_8003F3BC(m, 9);
+                    ModelAnim_SetEventTrack(m, 9);
                     func_8003F1DC(q);
                     R54(rec, 0x2C) = 0;
                     func_8003F114(D_8660A3E0 + i * 0x168, 0, -1, D_86607408);
-                    func_8003F210(D_8660A3E0 + i * 0x168, 0);
+                    ModelAnim_SetAnimation(D_8660A3E0 + i * 0x168, 0);
                     (D_8660A3E0 + i * 0x168)[0x1D] = 0;
                     break;
                 }
@@ -2486,7 +2493,7 @@ extern u8 D_8660A990[];
 extern u8 D_86606788;
 extern void func_866055C8(void);
 extern void func_87F0CA58(void);
-extern void func_800279C4(s32);
+extern void Audio_PlayDefaultSound(s32);
 extern void func_86600CC4(void);
 extern void func_86600678(void);
 s32 func_866056B8(void) {
@@ -2546,7 +2553,7 @@ s32 func_866056B8(void) {
         *(s32 *)(D_8660A990 + 0x15C + *(s32 *)(&D_86606788 + 0x60) * 4) = 2;
         *(s32 *)(&D_86606788 + 0x40 + *(s32 *)(&D_86606788 + 0x5C) * 4) = 2;
         *(s32 *)(&D_86606788 + 0x60 + *(s32 *)(&D_86606788 + 0x5C) * 4) = *(s32 *)(&D_86606788 + 0x60);
-        func_800279C4(0x2F03);
+        Audio_PlayDefaultSound(0x2F03);
     }
     if (*(s32 *)(&D_86606788 + 0x0) + 8 == *(s32 *)(&D_86606788 + 0x10)) {
         D_86606744 = 0;
@@ -2826,7 +2833,7 @@ extern s32 D_8660672C;
 extern s32 D_866067A0;
 extern u8 D_86606884[];
 extern u8 D_8660AAF0[];
-extern s32 func_8003F210(void *, s32);
+extern s32 ModelAnim_SetAnimation(void *, s32);
 
 
 
@@ -2855,8 +2862,8 @@ void func_866061E0(void) {
             func_8003F1DC(anim);
             func_8003F114(entry, 0, -1, *(s32 *)model);
             ModelAnim_SetEventFrame(entry, 0);
-            func_8003F3BC(entry, 0);
-            func_8003F210(entry, 0);
+            ModelAnim_SetEventTrack(entry, 0);
+            ModelAnim_SetAnimation(entry, 0);
             ModelAnim_SetFrame(entry, (s16)(guRandom() % 25));
             node += 0x58;
             anim += 0x168;

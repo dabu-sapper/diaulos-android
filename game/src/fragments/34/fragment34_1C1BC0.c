@@ -1,8 +1,17 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s8* HAL_Strcpy(s8*, s8*);
+u8 func_8005D8CC(s32);
+u8 func_8005D92C(s32);
+void func_8005D9E0(s32, void*);
+s32 func_8005DDD4(s32);
+s32 func_8005DDF8(s32);
+
+
 
 #ifdef VERSION_US
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 struct TextureRenderHeader;
 extern struct TextureRenderHeader *func_8004C990(s32, s32);
 extern u16 *func_8004CA60(struct TextureRenderHeader *);
@@ -29,11 +38,11 @@ extern unk_D_885229B0 D_885229B0[];
 
 // Draw callback listed in the fragment34 table entry at 0x8850D24C; mode 5 appends the trade
 // slot's two texture segments and the caller's display list (arg1 + 0x14) to D_800D0510, calls
-// func_8003CD84 and returns 0. D_8009491C is the scene node being rendered (src/340C0.c); its
+// GeoRender_ApplyMaterialState and returns 0. D_8009491C is the scene node being rendered (src/340C0.c); its
 // word at 0x14 selects the D_885229B0 slot and its byte at 0x1D is the alpha of the black env
 // color. Segment 0xF loads entry slot + 0x190 from texture group 0x39 and segment 0xE loads the
 // slot's unk_004 from group 0x104, both through func_8004C990. A slot whose unk_004 is -1 gets
-// only the pipe sync and env color before func_8003CD84.
+// only the pipe sync and env color before GeoRender_ApplyMaterialState.
 s32 func_885045B0(s32 mode, void *arg1) {
     extern Gfx *D_800D0510;
     extern void *D_8009491C;
@@ -49,7 +58,7 @@ s32 func_885045B0(s32 mode, void *arg1) {
             gSPSegment(D_800D0510++, 0xE, func_8004CA60(func_8004C990(0x104, D_885229B0[index].unk_004)));
             gSPDisplayList(D_800D0510++, *(void **)((u8 *)arg1 + 0x14));
         }
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
     return 0;
 }
@@ -962,7 +971,7 @@ extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
 extern void func_8004972C(s32, s32, s32, s32);
 extern s32 Envelope_Advance(void *);
 extern void GeoRender_AdvanceFrameCounter(void);
-extern void func_8003C6B8(s32);
+extern void Geo_RenderRootNode(s32);
 extern s8 D_8852300C[];
 extern s32 D_88523000;
 extern void func_88504AF0(s16 x, s16 y);
@@ -1075,7 +1084,7 @@ void func_88506018(void) {
     }
     func_800499EC();
     GeoRender_AdvanceFrameCounter();
-    func_8003C6B8(D_88523000);
+    Geo_RenderRootNode(D_88523000);
     if (MENU_STATE == 1 && MENU_NODE(4) == 2) {
         func_88504D9C();
     }

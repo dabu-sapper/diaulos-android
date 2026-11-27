@@ -1,5 +1,13 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_800226C0(u32);
+s32 func_80071210(u8*);
+s32 func_8007126C(s32, s32, s32);
+s32 func_8130A570(void*, s32);
+void func_8130A5D0(u8*);
+
+
 // The record the owner's entry pointer at 0x940 leads to; bit 31 of its word at 0x40 is a flag.
 typedef struct unk_D_81303648_record {
     /* 0x00 */ u8 unk_00[0x40];
@@ -548,7 +556,7 @@ void func_813037F0(u8 *arg0) {
 
 extern s32 func_81306B0C(void *);
 extern void func_8130F5AC(void *);
-extern void func_81306E90(void *);
+extern void Fragment14_BeginGridClose(void *);
 void func_813038D0(unk_func_81303648 *arg0) {
     s32 order;
     s32 index;
@@ -565,7 +573,7 @@ void func_813038D0(unk_func_81303648 *arg0) {
         if (index >= 6 || arg0->slots[index].mon.species == 0) {
             arg0->unk_4DBD = 4;
             func_8130F5AC(arg0->unk_4DA0);
-            func_81306E90(arg0->unk_4DA0->unk_00D18);
+            Fragment14_BeginGridClose(arg0->unk_4DA0->unk_00D18);
             return;
         }
     } else {
@@ -575,7 +583,7 @@ void func_813038D0(unk_func_81303648 *arg0) {
         if (index < 0) {
             arg0->unk_4DBD = 4;
             func_8130F5AC(arg0->unk_4DA0);
-            func_81306E90(arg0->unk_4DA0->unk_00D18);
+            Fragment14_BeginGridClose(arg0->unk_4DA0->unk_00D18);
             for (index = 0; index < 6; index++) {
                 arg0->slots[index].mon.unk_01 = arg0->unk_4DBE[index];
             }

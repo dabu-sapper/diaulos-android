@@ -1,5 +1,12 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 func_8004C54C(s32, s32);
+s32 func_8004C594(s32, s32);
+void* func_8004C874(s32, s32);
+s32 func_8AF00020(void);
+
+
 
 #ifdef VERSION_US
 // Preserve the two debug strings ahead of the format string and switch tables.
@@ -359,7 +366,7 @@ extern s32 D_8AF2D488;
 extern void func_8AC05E40(s32, s32, void *);
 extern void func_8AC06400(void *, s32);
 extern s32 D_8AF2D420;
-extern s32 func_80041C98(s32);
+extern s32 PokeIcon_AllocLoadContext(s32);
 extern s32 D_8AF2BA88;
 extern u16 *D_8AF2BA84;
 extern void *ModelPreview_Create(s32, s32, s32);
@@ -367,7 +374,6 @@ extern void func_80042D74(void *, void *);
 extern s32 func_80042FBC(void *, s32);
 extern void func_8AF013D8();
 extern s16 D_8AF263C4[];
-extern int sprintf(char *, const char *, ...);
 extern void func_8004E308(s32, void *, s32);
 void func_8AF0ACDC(void) {
     s32 pad[2]; // FAKE
@@ -486,7 +492,7 @@ void func_8AF0ACDC(void) {
     }
     func_8AF0AAF8();
     D_8AF2D3CC = (void *)func_8AC06D8C(page, 0x706F6B65);
-    D_8AF2BA88 = func_80041C98(1);
+    D_8AF2BA88 = PokeIcon_AllocLoadContext(1);
     D_8AF2BA84 = ModelPreview_Create(D_8AF2BA88, 0x60, 0x70);
     func_8004E308((s32)D_8AF2D3CC, func_8AF0A850, 0);
     func_80042D74(D_8AF2BA84, func_8AF0A800);
@@ -612,13 +618,13 @@ void func_8AF0B724(s32 arg0, s32 arg1) {
 void func_8AF0B724(s32 arg0, s32 arg1);
 extern s16 D_8AF2D3D8;
 
-extern void func_8AF0AB84_word_arg(s32);
+// (func_8AF0AB84_word_arg in the decomp: a linker alias of func_8AF0AB84 declared with a word argument)
 void func_8AF0B7BC(s16 arg0)
 {
   int new_var;
   s16 *var_s1;
   s32 var_s0;
-  func_8AF0AB84_word_arg(arg0 & 0xFF);
+  func_8AF0AB84(arg0 & 0xFF);
   var_s1 = &D_8AF2D3D8;
   var_s0 = 0;
   do

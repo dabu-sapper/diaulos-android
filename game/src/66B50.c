@@ -31,9 +31,9 @@ extern s32 GbTower_RecvExitMesg(void);
 extern void func_80050B40(void *);
 extern s32 func_80064C88(void);
 extern void Game_ShutdownAndLoadFragment(s32, s32);
-extern void func_8005777C(void);
-extern void func_8005ADD8(s32);
-extern void func_8005A364(s32);
+extern void GbPak_PollConnection(void);
+extern void GbTower_StartPortSession(s32);
+extern void GbTower_ValidatePortCartridge(s32);
 extern void func_80051D64(s32, s32);
 extern void func_80054E48(s32);
 extern void Game_SetState(s32);
@@ -110,14 +110,14 @@ void func_80065F50(void) {
         main_pool_push_state(0x656D626B);
 
         for (s0 = 0; s0 != 16; s0++) {
-            func_8005777C();
+            GbPak_PollConnection();
         }
 
         for (s0 = 0; s0 < 4; s0++) {
             if (func_80064C88() == s0) {
-                func_8005ADD8(func_80064C88());
+                GbTower_StartPortSession(func_80064C88());
             } else {
-                func_8005A364(s0);
+                GbTower_ValidatePortCartridge(s0);
             }
         }
 

@@ -1,5 +1,12 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_8004B314(s32, s32, s32, s32);
+void func_8AC05F00(void*);
+s32 func_8AC06800(void*, s16);
+s32 func_8AC06834(void*, s16);
+
+
 extern void func_8AF00504(s32);
 extern s32 func_8AF003A8(s16);
 extern u8 *func_8AC06D8C(s32, s32);
@@ -94,7 +101,6 @@ void func_8AF20F64(u8* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8
     *(unk_func_8AF20F64*)(arg0 + 40) = *arg13;
 }
 
-extern void _bzero(void *, s32);
 void func_8AF20FF8(s32 arg0, u8 *destination) {
     unk_func_8AF20F64 packet;
     u8 *node;
@@ -132,7 +138,7 @@ extern s32 D_8AF3A000;
 extern s32 D_8AF3A004;
 extern s16 D_8AF3A008;
 extern void func_8AC06570(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5);
-extern s32 func_8AF02C28();
+extern s32 Fragment44_InitializeScrollList();
 
 
 
@@ -150,14 +156,14 @@ void func_8AF210FC(s16 arg0) {
     switch (D_8AF3A008) {
     case 0:
         func_8AF20FF8((s32)D_8AF3A000, D_8AF279B0);
-        func_8AF02C28(D_8AF279B0, D_8AF39A00, D_8AF2BE28, 0x494C5331);
+        Fragment44_InitializeScrollList(D_8AF279B0, D_8AF39A00, D_8AF2BE28, 0x494C5331);
         ptr = D_8AF279B0 + 0x28;
         *(s16 *)(ptr + 0x18) = 1;
         func_8AC06570(&D_8AF39FE0, *(s16 *)(ptr + 0x22), 0x41, 3, 2, 0xA);
         break;
     case 1:
         func_8AF20FF8((s32)D_8AF3A004, D_8AF279B0 + 0x52C);
-        func_8AF02C28(D_8AF279B0 + 0x52C, D_8AF39C00, D_8AF2BE48, 0x494C5332);
+        Fragment44_InitializeScrollList(D_8AF279B0 + 0x52C, D_8AF39C00, D_8AF2BE48, 0x494C5332);
         ptr = D_8AF279B0 + 0x554;
         *(s16 *)(ptr + 0x18) = 1;
         func_8AC06570(&D_8AF39FF0, *(s16 *)(ptr + 0x22), 0x41, 3, 2, 0xA);
@@ -198,7 +204,6 @@ void func_8AF2123C(void) {
     extern s32 func_8004B7A4(s32);
     extern void func_8004C54C(s32, s32);
     extern s32 func_8004C874(s32, s32);
-    extern int sprintf(char *, const char *, ...);
     u8 *archive;
     u8 *n;
     s32 r;

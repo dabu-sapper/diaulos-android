@@ -1,5 +1,11 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_80051830(void*, void*);
+s32 func_8006A600(u16, s32, s32);
+s32 func_800718B8(s32);
+
+
 
 #ifdef VERSION_US
 /* fragment9_code .rodata, 0x8FB038D0-0x8FB03B47: read-only tables and the
@@ -78,7 +84,6 @@ typedef struct {
     /* 0x04C */ unk_func_8FB02108_row rows[10];
 } unk_func_8FB02108;
 
-extern void _bcopy(const void *, void *, s32);
 s32 func_8FB000D0(u8 *destination, u8 *context) {
     switch (*(u16 *)*(void **)(context + 68)) {
         case 34:
@@ -505,7 +510,7 @@ s32 func_8FB00F78(void *arg0, void *arg1) {
     (*(u16 *)((u8 *)(arg0) + (0))) = (u16) (*(u16 *)((u8 *)(temp_v0) + (4)));
     (*(u16 *)((u8 *)(arg0) + (2))) = (u16) (*(u16 *)((u8 *)(temp_v0) + (6)));
     (*(s16 *)((u8 *)(arg0) + (4))) = (s16) ((*(u16 *)((u8 *)(temp_v0) + (0xC))) * 0x14);
-    if (func_8FB00C1C() != 0) {
+    if (func_8FB00C1C(PORT_MISSING_ARG, PORT_MISSING_ARG) != 0) {
         (*(s16 *)((u8 *)(arg0) + (6))) = (s16) ((*(u16 *)((u8 *)(arg0) + (0xC))) * 0x14);
         return 1;
     }
@@ -842,7 +847,7 @@ s32 func_8FB01C14(void *arg0, void *arg1, s32 arg2) {
     (*(u16 *)((u8 *)(arg0) + (6))) = 20;
     (*(s16 *)((u8 *)(arg0) + (8))) = 0;
     (*(u16 *)((u8 *)(arg0) + (0xA))) = (u16) ((*(u16 *)((u8 *)(*(void **)((u8 *)(arg1) + (0x44))) + (0xC))) - 1);
-    if (func_8FB01A74() != 0) {
+    if (func_8FB01A74(PORT_MISSING_ARG, PORT_MISSING_ARG) != 0) {
         var_v0 = (*(s32 *)((u8 *)(arg0) + (0x14)));
         var_v1 = 0;
         var_a0 = (u8 *)arg0;

@@ -85,7 +85,7 @@ extern u8 fragment82_ROM_START[];
 
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_80008514(s32);
 extern void func_80008574(void);
 extern void main_pool_push_state(s32);
@@ -93,7 +93,7 @@ extern void main_pool_pop_state(s32);
 extern s32 func_8006A328(u16);
 extern void func_8006A180(void);
 extern s32 Audio_SetModeBlocking(s32, s32, s32);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern void *func_8006CA54(s32);
 extern void Fragment_Load(s32, void *, void *);
 extern u32 Fragment_LoadAndCall(s32, void *, void *, u32, void *);
@@ -151,7 +151,7 @@ s32 func_800669C4(s32 arg0, u32 *arg1) {
     sp50 = 0;
     sp4C = 1;
     Gfx_InitDisplayListBuffers(0x18800, 0);
-    func_80008514(func_800082E0(1, 0, 2, 0, 2, 1));
+    func_80008514(StageContext_Allocate(1, 0, 2, 0, 2, 1));
     do {
         main_pool_push_state(0x63736C70);
         switch (arg0) {
@@ -159,7 +159,7 @@ s32 func_800669C4(s32 arg0, u32 *arg1) {
             func_8006A328(4);
             func_8006A180();
             Audio_SetModeBlocking(7, 0, 0);
-            func_800355E4(0x33);
+            Audio_RequestIfChanged(0x33);
             temp_s3 = func_8006CA54(sp50);
             Fragment_Load((((u32)D_81700000 & 0x0FF00000) >> 20) - 0x10, fragment18_ROM_START, fragment18_ROM_END);
             Fragment_Load((((u32)D_81600000 & 0x0FF00000) >> 20) - 0x10, fragment11_ROM_START, fragment11_ROM_END);
@@ -273,7 +273,7 @@ void func_80066D24(void) {
             func_80026938(func_8006AEB4());
             state = 8;
             Audio_SetModeBlocking(8, func_8006A51C(func_8006A48C()), func_8006AC70() + 1);
-            func_800355E4(0x5A);
+            Audio_RequestIfChanged(0x5A);
             Fragment_Load((((u32)D_81100000 & 0x0FF00000) >> 20) - 0x10, fragment27_ROM_START, fragment28_ROM_START);
             Fragment_LoadAndCall((((u32)D_84100000 & 0x0FF00000) >> 20) - 0x10, fragment79_ROM_START, fragment80_ROM_START, func_8006AEB4(), func_8006C664());
             break;

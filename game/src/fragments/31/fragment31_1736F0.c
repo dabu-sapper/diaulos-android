@@ -100,8 +100,6 @@ s32 func_88200598(s32 arg0, s32 arg1, s32 arg2) {
 /* mkdraft:func_882005F8 begin */
 extern s32 D_88A01C30;
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
-extern s32 _bcmp(const void *, const void *, s32);
-extern void _bzero(void *, s32);
 extern u8 *func_8006218C(s32, s32, s32, s32);
 extern s32 func_8006229C(u8 *);
 extern void func_88200470(s32, u8);
@@ -190,7 +188,6 @@ extern u8 D_88A01C60[];
 extern u8 D_88A01C64[];
 extern u8 *func_88A00710(s32, s16);
 extern s32 func_88A00978(u8 *, u8 *);
-extern s32 _bcmp(const void *, const void *, s32);
 extern void func_88200470(s32, u8);
 
 // For each of the four slots marked changed, reloads the current byte/word and
@@ -271,8 +268,6 @@ extern s32 D_88233760[];
 extern LabPCStorageList D_88234630[];
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
 extern s32 Deck_WriteEntries(void *, s32, u8 *);
-extern s32 _bcmp(const void *, const void *, s32);
-extern void _bzero(void *, s32);
 extern u8 *func_8006218C(s32, s32, s32, s32);
 extern s32 func_8006229C(u8 *);
 extern s32 func_8800005C(void);
@@ -543,7 +538,7 @@ extern void func_88A01990(void);
 extern void func_88200DCC(void);
 extern void func_88200EDC(void);
 extern s32 func_8005B120(s32);
-extern void func_8005ADD8(s32);
+extern void GbTower_StartPortSession(s32);
 extern void GbSave_RequirePakPresent(s32);
 extern void func_80052ECC(s32);
 extern void func_80054E48(s32);
@@ -553,7 +548,7 @@ extern void func_80054E48(s32);
 // D_88233750 is zero, re-reading the byte after every probe because the probe can
 // clear its own field. When any field's low bit is set (0x55) it also services the
 // GB Tower port D_88006868 through func_8005B120, GbSave_RequirePakPresent and
-// func_8005ADD8, then walks the three mask bytes at D_88233754 and passes slot+1
+// GbTower_StartPortSession, then walks the three mask bytes at D_88233754 and passes slot+1
 // to func_80052ECC and func_80054E48 for each byte with a bit in common with the
 // state byte. Returns 1 when D_882345E0 is zero or the port query succeeded; on
 // success the state byte and D_88233750 are cleared, otherwise D_88233750 is set.
@@ -597,7 +592,7 @@ s32 func_88201048(void) {
                 GbSave_RequirePakPresent(D_88006868);
             }
             if (ret != 0) {
-                func_8005ADD8(D_88006868);
+                GbTower_StartPortSession(D_88006868);
             }
         }
         var_s2 = &D_88233754;

@@ -78,7 +78,7 @@ void func_88A00938(u8 *arg0) {
 #ifdef CC_CHECK
     if (func_88A008CC((u8 *)0) != 0) {
 #else
-    if (func_88A008CC() != 0) {
+    if (func_88A008CC(PORT_MISSING_ARG) != 0) {
 #endif
         func_80063620(*arg0, arg0);
         return;
@@ -86,7 +86,6 @@ void func_88A00938(u8 *arg0) {
     func_800635E0(*arg0, arg0);
 }
 
-extern void _bcopy(u8 *, u8 *, s32);
 extern u8 D_88A01B80[];
 void func_88A00978(u8 *arg0, u8 *arg1) {
     u32 i;
@@ -181,7 +180,6 @@ extern u8 *func_8006218C(s32, s32, s32, s32);
 extern s32 func_8006229C(u8 *);
 extern u8 Deck_ReadEntries(u8 *, s32, u8 *);
 extern s32 GbSave_GetRecordCapacity(s32);
-extern void _bcopy(u8 *, u8 *, s32);
 extern u16 func_80053230(s32);
 extern void func_88A00978(u8 *, u8 *);
 extern void func_88A015A0(s32);

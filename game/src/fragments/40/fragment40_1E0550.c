@@ -1,5 +1,16 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 Deck_ReadEntries(u8*, s32, u8*);
+s32 Deck_WriteEntries(u8*, s32, u8*);
+u8 func_80055CCC(s32);
+u8 func_80055D44(s32);
+void func_80055DC4(s32, u8);
+void func_80055E54(s32, u8);
+u8* func_8006218C(s32, s32, s32, s32);
+s32 func_8006229C(u8*);
+
+
 
 #ifdef VERSION_US
 extern u8 D_88B05BE0[];

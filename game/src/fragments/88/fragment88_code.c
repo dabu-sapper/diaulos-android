@@ -186,7 +186,6 @@ u16 MysteryGift_SelectReward_fragment88(s32 decoration_flags_addr) {
     return result;
 }
 
-extern void _bzero(void *, s32);
 extern void *func_8004C874(s32, s32);
 extern u8 *func_80060EC8(void *, void *);
 extern u8 func_8005D92C(s32);

@@ -129,14 +129,13 @@ void func_8822128C(void) {
     }
 }
 
-extern void func_889033FC(void *, void *);
+extern void LabPC_DrawSelectableTextList(void *, void *);
 void func_8822157C(void) {
-    func_889033FC(*(void **)D_88234820, (u8 *)D_88234820 + 4);
+    LabPC_DrawSelectableTextList(*(void **)D_88234820, (u8 *)D_88234820 + 4);
 }
 
 /* mkdraft:func_882215A8 begin */
 extern void *Util_Malloc(s32 arg0);
-extern void _bzero(void *, s32);
 extern void *func_8004B7A4(s32 arg0);
 extern void *func_8004C874(s32 arg0, s32 arg1);
 extern s32 func_80063754(s32 arg0);

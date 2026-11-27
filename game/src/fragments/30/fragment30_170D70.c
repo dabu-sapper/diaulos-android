@@ -125,12 +125,12 @@ void func_881038A0(void) {
 // Transfer Pak check for the GB Tower screen. While the session flag unk_168 is set it reruns the
 // func_80052ECC/func_80054E48 setup for entry 3, or for entries 1 and 2 when unk_44 selects the
 // second list; otherwise it reads the pak status of port D_88006868, requires the pak to stay
-// inserted and calls func_8005ADD8 when the status is nonzero. Returns the status (1 when the
+// inserted and calls GbTower_StartPortSession when the status is nonzero. Returns the status (1 when the
 // unk_44 == 2 path runs); a zero result clears unk_168 so the screen returns to the pak prompt.
 extern s8 D_88006868;
 extern s32 func_8005B120(s32);
 extern void GbSave_RequirePakPresent(s32);
-extern void func_8005ADD8(s32);
+extern void GbTower_StartPortSession(s32);
 extern void func_80054A24(u8, s32);
 extern void func_80052ECC(s32);
 extern s32 func_80054E48(s32);
@@ -165,7 +165,7 @@ s32 func_88103A64(void) {
             GbSave_RequirePakPresent(D_88006868);
         }
         if (result != 0) {
-            func_8005ADD8(D_88006868);
+            GbTower_StartPortSession(D_88006868);
         }
     }
     if (result != 0) {
@@ -261,9 +261,9 @@ extern s8 D_8800EF41;
 extern unk_D_88A01C30 *D_88A01C30;
 extern unk_func_88103D30 *D_88A01C34;
 extern void func_88002720(s16 *cursor, u16 count, void *arg2);
-extern s32 func_8005A228(s8);
+extern s32 GbTower_PollPortState(s8);
 extern s32 func_88103A64(void);
-// Per-frame update. unk_16C counts up to 2 and then runs the func_8005A228 checks on port
+// Per-frame update. unk_16C counts up to 2 and then runs the GbTower_PollPortState checks on port
 // D_88006868 that set the result byte unk_16F; with unk_16C 0 it handles input: after
 // func_88103D30 set unk_164, A, B or a D-pad button (0xCF00) clears it; otherwise B and A
 // act on the list chosen by unk_44 and the D-pad moves a cursor through func_88002720.
@@ -278,7 +278,7 @@ void func_88103DC8(void) {
     if (D_88104EA0->unk_16C != 0) {
         if (D_88104EA0->unk_16C == 2) {
             if (D_88104EA0->unk_16D == 1) {
-                switch (func_8005A228(D_88006868)) {
+                switch (GbTower_PollPortState(D_88006868)) {
                     case 1:
                         D_88104EA0->unk_16F = 1;
                         break;
@@ -310,7 +310,7 @@ void func_88103DC8(void) {
                     D_88104EA0->unk_16D = 1;
                     func_800226C0(5);
                     D_88104EA0->unk_16F = 2;
-                    switch (func_8005A228(D_88006868)) {
+                    switch (GbTower_PollPortState(D_88006868)) {
                         case 1:
                             D_88104EA0->unk_16F = 1;
                             break;

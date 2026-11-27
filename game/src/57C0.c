@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void profiler_log_vblank_time(void);
+
+
 
 #ifdef VERSION_US
 extern void osWritebackDCacheAll(void);
@@ -14,7 +18,6 @@ void Sched_ResetTaskState(u8 *arg0) {
 #ifdef VERSION_US
 s32 func_80004BEC(u8 *arg0) {
     OSMesg msg;
-    return osRecvMesg((OSMesgQueue *)(arg0 + 4), &msg, 1);
 }
 #endif
 

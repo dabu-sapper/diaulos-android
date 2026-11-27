@@ -113,7 +113,6 @@ extern u8 D_8AF2FB58[];
 extern s16 D_8AF2F9CC;
 extern u16 D_8AF2F9CE;
 extern s32 D_8AF26A44;
-extern void _bzero(s32 *, s32);
 extern void *func_8AF00504(s16);
 extern s32 func_8AF003A8(s16);
 extern void func_8AC06E98(void *);
@@ -137,7 +136,7 @@ extern s32 func_8004C990(s32, s32);
 extern s32 func_80047738(s32, s32, s32, s32);
 extern s32 func_8004B7A4(s32);
 extern s32 func_8AC00FAC(u8);
-extern s32 func_80041C98(s32);
+extern s32 PokeIcon_AllocLoadContext(s32);
 extern s32 func_800437B4(void *, s32, s32, s32);
 extern void func_80043A0C(s32, s32, s32);
 extern s32 func_80043BD4(s32, s32, s32 (*)(void *));
@@ -224,7 +223,7 @@ void func_8AF0F2EC(void) {
     D_8AF2FA08[4] = (R2Obj *)func_8AC06D8C(root, 0x77695F35);
     D_8AF2FA08[5] = (R2Obj *)func_8AC06D8C(root, 0x77695F36);
     func_8AC02C80(root, 0x725F6C5F, 0x725F725F, D_8AF2F9A0);
-    D_8AF2BA88 = (void *)func_80041C98(1);
+    D_8AF2BA88 = (void *)PokeIcon_AllocLoadContext(1);
 
     switch (D_8AF2F9CE) {
     case 0:
@@ -761,7 +760,6 @@ void func_8AF10944(void) {
     }
 }
 
-extern void _bzero(s32 *, s32);
 extern s16 D_8AF26EF8[][2];
 struct MenuRGBA {
     u8 r;
@@ -1669,7 +1667,7 @@ void func_8AF12E7C(void) {
 
 extern void func_8004C4B0(s32);
 extern s32 func_8AF12E30(s16);
-extern s32 func_8AC039A4(s32, void *);
+extern s32 Fragment43_FillRectangleCallback(s32, void *);
 extern void func_8AC06400(void *, void *);
 extern void func_8AC0651C(void *, s16, s16, s16, s16);
 extern void func_8AC05ED4(s32, s32, s32);
@@ -1733,12 +1731,12 @@ void func_8AF12EB8(void) {
     fourth = func_8AC06D8C(page, 0x65727334);
     fifth = func_8AC06D8C(page, 0x65727335);
     sixth = func_8AC06D8C(page, 0x65727336);
-    func_8004E308(first, (void *)func_8AC039A4, (s32 *)0xFFF1);
-    func_8004E308(second, (void *)func_8AC039A4, (s32 *)0xFFF1);
-    func_8004E308(third, (void *)func_8AC039A4, (s32 *)0xFFF1);
-    func_8004E308(fourth, (void *)func_8AC039A4, (s32 *)0xFFF1);
-    func_8004E308(fifth, (void *)func_8AC039A4, (s32 *)0xFFF1);
-    func_8004E308(sixth, (void *)func_8AC039A4, (s32 *)0xFFF1);
+    func_8004E308(first, (void *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
+    func_8004E308(second, (void *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
+    func_8004E308(third, (void *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
+    func_8004E308(fourth, (void *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
+    func_8004E308(fifth, (void *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
+    func_8004E308(sixth, (void *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
     D_8AF31188 = (void *)func_8AC06D8C(page, 0x7469746C);
     *(s16 *)((u8 *)D_8AF31188 + 0x30) = 0x3B;
     *(s16 *)((u8 *)D_8AF31188 + 0x32) = 0x9F;

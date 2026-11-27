@@ -11,7 +11,6 @@ extern u8 func_80063804(u8);
 extern s32 func_886000F0(u16);
 extern s32 func_8800005C(void);
 extern s32 func_8005ECA4(s32), func_8005ED78(s32), func_8005EE4C(s32);
-extern void _bzero(void *, s32);
 extern s32 GbSave_GetUnownDexEntry(s32, u8);
 extern s32 main_pool_push_state(s32), main_pool_pop_state(s32);
 extern s32 mem_pool_try_init(s32, s32);

@@ -1,10 +1,12 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_8414FB24(u8*);
+
+
 
 #ifdef VERSION_US
 extern u8 func_84154B24(void);
-extern void _bzero(void *, s32);
-extern void _bcopy(void *, void *, s32);
 extern void func_80003F74(void *, void *, void *, s32);
 extern u8 D_15833A0[];
 extern u8 *D_841951F8[];
@@ -56,7 +58,6 @@ void func_8414A3E8(void) {
     } while (i != 2);
 }
 
-extern void _bzero(void *, s32);
 void func_8414A440(u8 *arg0, u8 arg1, u8 arg2) {
     s32 i;
     u8 *var_s0;
@@ -80,7 +81,6 @@ void func_8414A440(u8 *arg0, u8 arg1, u8 arg2) {
     } while (i != 0x80);
 }
 
-extern void _bzero(void *, s32);
 void func_8414A4E4(u8 *arg0, u8 arg1, u8 arg2, u8 arg3) {
     s32 i;
     u8 *var_s0;

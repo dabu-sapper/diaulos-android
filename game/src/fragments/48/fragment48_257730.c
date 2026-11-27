@@ -1,5 +1,13 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void ModelAnim_ClearEventTrack(u8*);
+void ModelAnim_ClearTransformChannel(u8*);
+void ModelAnim_SetEventFrame(u8*, s16);
+void ModelAnim_SetFrame(u8*, s16);
+s32 ModelAnim_SetSpeed(u8*, s32);
+
+
 
 #ifdef VERSION_US
 typedef u8 *(*Func87C01730Callback)(s32, s32);
@@ -191,8 +199,8 @@ void func_87C01A90(u8 *arg0) {
 }
 
 /* mkdraft:func_87C01CBC begin */
-extern void func_8003F210(void *, s32); /* alias of ModelAnim_SetAnimation */
-extern void func_8003F3BC(void *, s32); /* alias of ModelAnim_SetEventTrack */
+extern void ModelAnim_SetAnimation(void *, s32); /* alias of ModelAnim_SetAnimation */
+extern void ModelAnim_SetEventTrack(void *, s32); /* alias of ModelAnim_SetEventTrack */
 
 
 
@@ -203,7 +211,7 @@ void func_87C01CBC(u8 *player) {
 
     animation = *(s16 *)(player + 0x14);
     if (animation >= 0) {
-        func_8003F210(*(void **)player, animation);
+        ModelAnim_SetAnimation(*(void **)player, animation);
         ModelAnim_SetSpeed(*(u8 **)player, 0);
         ModelAnim_SetFrame(*(u8 **)player, (s16)(s32)*(f32 *)(player + 8));
         if (*(s32 *)(player + 0x20) != 0) {
@@ -213,14 +221,14 @@ void func_87C01CBC(u8 *player) {
             if (*(s32 *)(track + 4) == 0) {
                 frame = (s32)*(f32 *)(player + 0x10);
             }
-            func_8003F3BC(*(void **)player, *(s16 *)track);
+            ModelAnim_SetEventTrack(*(void **)player, *(s16 *)track);
             ModelAnim_SetEventFrame(*(u8 **)player, (s16)frame);
             return;
         }
         ModelAnim_ClearEventTrack(*(u8 **)player);
         return;
     }
-    ModelAnim_ClearTransformChannel(*(u8 **)player, animation);
+    ModelAnim_ClearTransformChannel(*(u8 **)player /* PORT: extra argument dropped: animation */);
     ModelAnim_ClearEventTrack(*(u8 **)player);
 }
 /* mkdraft:func_87C01CBC end */

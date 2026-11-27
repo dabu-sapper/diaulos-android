@@ -1,5 +1,10 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 Math_StepToS32(s32, s32, s32, s32);
+void* Vec3s_SetComponents(void*, s16, s16, s16);
+
+
 #ifdef VERSION_US
 extern s32 D_84191208;
 extern s32 D_8419120C;
@@ -408,8 +413,8 @@ extern AttachedModelDistanceRatio D_84183C98;
 extern AttachedModelStepReduction D_84183CA4;
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_80037120(u8 *, u8 *, f32 *, s16 *, s16 *);
-extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
-extern void func_8003F2C4(u8 *, u8 *, s16);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
+extern void ModelAnim_SetResourceAnimation(u8 *, u8 *, s16);
 
 // Places each of the two attached objects on the line from arg0->unk_024 to its own
 // unk_024, at a fraction of that distance, and steps its unk_020 rotation toward
@@ -426,12 +431,12 @@ void func_84120F5C(u8 *arg0, s16 step) {
     AttachedModelStepReduction reduction = D_84183CA4;
 
     for (i = 0; i < 2; i++) {
-        func_8003F2C4(*(u8 **)(arg0 + 0x5C0), arg0 + 0x2D8 + i * 368,
+        ModelAnim_SetResourceAnimation(*(u8 **)(arg0 + 0x5C0), arg0 + 0x2D8 + i * 368,
                       *(s16 *)(arg0 + 0x40));
         ModelAnim_SetFrame(arg0 + 0x2D8 + i * 368, (s16)(*(s32 *)(arg0 + 0x48) >> 16));
         func_80037120(arg0 + 0x24, arg0 + 0x2FC + i * 368, &distance, &rotationX,
                       &rotationY);
-        func_800371B4(arg0 + 0x24, arg0 + 0x2FC + i * 368, distance * ((f32 *)&ratio)[i],
+        Camera_ComputeEyeFromAngles(arg0 + 0x24, arg0 + 0x2FC + i * 368, distance * ((f32 *)&ratio)[i],
                       rotationX, rotationY);
         BattleAnim_StepToS16((s16 *)(arg0 + 0x2F8 + i * 368), *(s16 *)(arg0 + 0x20),
                              step - ((s16 *)&reduction)[i]);
@@ -772,7 +777,7 @@ void func_84121CAC(u8 *arg0) {
         func_841202F0((s16 *)(arg0 + 0x2F6 + i * 0x170), (s16 *)(arg0 + 0x1E));
         Vec3f_SetComponentsDuplicate((f32 *)(arg0 + 0x308 + i * 0x170), 1.0f, 1.0f, 1.0f);
         ModelAnim_SetFrame((u8 *)(arg0 + 0x2D8 + i * 0x170), (s16)((*(s32 *)(arg0 + 0x48)) >> 16));
-        func_8003F2C4(*(s32 *)(arg0 + 0x5C0), (s32)(arg0 + 0x2D8 + i * 0x170), *(s16 *)(arg0 + 0x40));
+        ModelAnim_SetResourceAnimation(*(s32 *)(arg0 + 0x5C0), (s32)(arg0 + 0x2D8 + i * 0x170), *(s16 *)(arg0 + 0x40));
     }
 }
 
@@ -817,7 +822,7 @@ void func_84121DE8(u8 *arg0) {
         *(f32 *)(arg0 + i * 0x170 + 0x300) = *(f32 *)(arg0 + 0x28) + sp5C.y;
         *(f32 *)(arg0 + i * 0x170 + 0x304) = *(f32 *)(arg0 + 0x2C) + sp5C.z;
         ModelAnim_SetFrame(arg0 + i * 0x170 + 0x2D8, *(s32 *)(arg0 + 0x48) >> 0x10);
-        func_8003F2C4(*(void **)(arg0 + 0x5C0), arg0 + i * 0x170 + 0x2D8, *(s16 *)(arg0 + 0x40));
+        ModelAnim_SetResourceAnimation(*(void **)(arg0 + 0x5C0), arg0 + i * 0x170 + 0x2D8, *(s16 *)(arg0 + 0x40));
     }
 
     if (*(s16 *)(arg0 + 0x442) >= 0 && *(s16 *)(arg0 + 0x442) < 0x4000) {
@@ -852,7 +857,7 @@ void func_8412230C(u8 *arg0) {
         func_841202F0((s16 *)(arg0 + i * 0x170 + 0x2F6), (s16 *)(arg0 + 0x1E));
         Vec3f_SetComponentsDuplicate((f32 *)(arg0 + i * 0x170 + 0x308), 1.0f, 1.0f, 1.0f);
         ModelAnim_SetFrame((f32 *)(arg0 + i * 0x170 + 0x2D8), *(s32 *)(arg0 + 0x48) >> 16);
-        func_8003F2C4(*(u8 **)(arg0 + 0x5C0), (f32 *)(arg0 + i * 0x170 + 0x2D8), *(s16 *)(arg0 + 0x40));
+        ModelAnim_SetResourceAnimation(*(u8 **)(arg0 + 0x5C0), (f32 *)(arg0 + i * 0x170 + 0x2D8), *(s16 *)(arg0 + 0x40));
     }
 }
 
@@ -904,7 +909,7 @@ void func_84122448(u8 *arg0) {
         *(f32 *)(arg0 + i * 0x170 + 0x300) = *(f32 *)(arg0 + 0x28) + sp64.y;
         *(f32 *)(arg0 + i * 0x170 + 0x304) = *(f32 *)(arg0 + 0x2C) + sp64.z;
         ModelAnim_SetFrame(arg0 + i * 0x170 + 0x2D8, *(s32 *)(arg0 + 0x48) >> 0x10);
-        func_8003F2C4(*(void **)(arg0 + 0x5C0), arg0 + i * 0x170 + 0x2D8, *(s16 *)(arg0 + 0x40));
+        ModelAnim_SetResourceAnimation(*(void **)(arg0 + 0x5C0), arg0 + i * 0x170 + 0x2D8, *(s16 *)(arg0 + 0x40));
     }
 
     fangle = *(s16 *)(arg0 + 0x442);

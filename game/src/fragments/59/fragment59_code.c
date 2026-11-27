@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 ModelAnim_IsFinished(void*);
+
+
 #ifdef VERSION_US
 typedef struct unk_D_8691A448_entry {
     /* 0x00 */ f32 x;
@@ -346,7 +350,7 @@ extern void func_87F0C650(u8 *);
 extern void func_87F0C694(u8 *, s32);
 extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern s32 func_8004EB58(s32, s32);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
@@ -354,8 +358,8 @@ extern s32 func_87F0AD98(s32, s32, s32);
 extern void func_8004DDF4(s32);
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
 extern void *func_8004DFEC(s32, s32, ColorAdjustment);
-extern s32 func_80041E2C();
-extern s32 func_80041C98(s32);
+extern s32 PokeIcon_InitResourceArchives();
+extern s32 PokeIcon_AllocLoadContext(s32);
 extern s32 func_800437B4(s32, s32, s32, s32);
 extern s32 func_8004BA70(s32);
 extern void ModelRenderer_InitDisplayRoots(void);
@@ -363,7 +367,7 @@ extern void func_87F024CC(void);
 extern void func_87F01870(s32);
 extern void func_87F01F34(s32);
 extern void func_87F00030(void);
-extern void func_80037E9C(s32, void *);
+extern void GeoNode_CreateContainer(s32, void *);
 extern void func_87F0252C(void *, void *, void *, s32);
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(u8 *);
@@ -374,7 +378,7 @@ extern s32 func_87F08E3C(s32, s32);
 extern s32 func_87F08DF8(s32, f32, f32, s32);
 extern void func_8003F018(u8 *);
 extern void func_80037E3C(u8 *, void *, s32);
-extern void func_8003F3BC(u8 *, s32);
+extern void ModelAnim_SetEventTrack(u8 *, s32);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
 extern void func_8003EF60(u8 *);
 extern void func_8690CF8C(s32);
@@ -384,7 +388,7 @@ extern void func_81900154(void);
 extern void func_81900020(s32);
 extern void func_8003F03C(u8 *, void *);
 extern void func_87F06430(u8 *, s32);
-extern void func_8003F210(u8 *, s32);
+extern void ModelAnim_SetAnimation(void *, s32);
 extern int guRandom(void);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_87F029B8(u8 *, s32);
@@ -486,7 +490,7 @@ void func_8690073C(void) {
         func_87F0C694(D_8691AD58 + 0x14, 0x14);
     }
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    *(s32 *)(D_8691AD58 + 8) = func_80040E80(pool, D_8690EBC0);
+    *(s32 *)(D_8691AD58 + 8) = process_geo_layout(pool, D_8690EBC0);
     for (i = 0; i < 4; i++) {
         (&D_8690FAB0)[i] = func_8004EB58(pool, D_8690FAD0[i]);
     }
@@ -500,9 +504,9 @@ void func_8690073C(void) {
     D_86919CF0[1] = WidgetTree_RunMessagePanelSilent(pool, 0x64);
     D_86919CF0[2] = WidgetTree_RunMessagePanelSilent(pool, 0x65);
     D_86919CF0[3] = WidgetTree_RunMessagePanelSilent(pool, 0x66);
-    D_86911290 = func_80040E80(pool, D_8690E124);
-    D_8691143C = func_80040E80(pool, D_8690E19C);
-    D_86919020 = func_80040E80(pool, D_8690E1D0);
+    D_86911290 = process_geo_layout(pool, D_8690E124);
+    D_8691143C = process_geo_layout(pool, D_8690E19C);
+    D_86919020 = process_geo_layout(pool, D_8690E1D0);
     MainPool_FinalizeAllocation(pool);
 
     for (i = 0; i < 4; i++) {
@@ -543,17 +547,17 @@ void func_8690073C(void) {
         }
     }
 
-    func_80041E2C();
-    D_8690F9E0 = func_800437B4(func_80041C98(1), 3, 0x28, 0x28);
+    PokeIcon_InitResourceArchives();
+    D_8690F9E0 = func_800437B4(PokeIcon_AllocLoadContext(1), 3, 0x28, 0x28);
     D_8690F9E4 = func_8004BA70(1);
     ModelRenderer_InitDisplayRoots();
     func_87F024CC();
     func_87F01870(*(s32 *)(D_8691AD58 + 0xC));
     func_87F01F34(*(s32 *)(D_8691AD58 + 0xC));
     func_87F00030();
-    func_80037E9C(0, D_8690F938);
-    func_80037E9C(0, D_8690F950);
-    func_80037E9C(0, D_8690F968);
+    GeoNode_CreateContainer(0, D_8690F938);
+    GeoNode_CreateContainer(0, D_8690F950);
+    GeoNode_CreateContainer(0, D_8690F968);
     func_87F0252C(D_8690F938, D_8690FAF0, D_8690FB08, 1);
     func_87F0252C(D_8690F950, D_8690FC98, D_8690FCB0, 1);
     func_87F0252C(D_8690F968, D_8690FE40, D_8690FE58, 1);
@@ -600,7 +604,7 @@ void func_8690073C(void) {
     func_8004C8C0(0x19D);
     func_8004C8C0(0x19F);
     func_8004C8C0(0x1A0);
-    func_80037E9C(0, D_8690F980);
+    GeoNode_CreateContainer(0, D_8690F980);
     func_87F0252C(D_8690F980, D_86911448, D_86911460, 0x50);
 
     for (i = 0; i < 4; i++) {
@@ -614,7 +618,7 @@ void func_8690073C(void) {
         *(f32 *)(D_86919D00 + i * 0x168 + 0x34) = 0.1f;
         *(f32 *)(D_86919D00 + i * 0x168 + 0x38) = 0.1f;
         func_8003F114(m, 0, -1, D_86919CF0[i]);
-        func_8003F3BC(m, 0);
+        ModelAnim_SetEventTrack(m, 0);
         ModelAnim_SetEventFrame(m, *(s16 *)(D_8690EBA0 + i * 8 + 2));
         func_8003EF60(m);
     }
@@ -640,7 +644,7 @@ void func_8690073C(void) {
     }
     func_8004C8C0(0x1A0);
     D_86911440 = (Gfx *)func_87F08DF8(func_8004C990(0x1A0, 0x13), 0.0f, 0.0f, 0x0F000000);
-    func_80037E9C(0, D_8690F920);
+    GeoNode_CreateContainer(0, D_8690F920);
     func_87F0252C(D_8690F920, &D_86911298, D_869112B0, 1);
     func_8690DF18();
     func_81900154();
@@ -654,7 +658,7 @@ void func_8690073C(void) {
         *(f32 *)(&D_86919040 + i * 0x168 + 0x34) = 0.06666667f;
         *(f32 *)(&D_86919040 + i * 0x168 + 0x30) = 0.06666667f;
         func_8003F114(&D_86919040 + i * 0x168, 0, -1, D_86919030[i]);
-        func_8003F210(&D_86919040 + i * 0x168, 0);
+        ModelAnim_SetAnimation(&D_86919040 + i * 0x168, 0);
         ModelAnim_SetFrame(&D_86919040 + i * 0x168, (s16)(guRandom() % 20));
     }
     for (i = 0; i < 4; i++) {
@@ -708,9 +712,9 @@ void func_8690073C(void) {
         for (i = 0; i < 4; i++) {
             func_8003F1DC(&D_86919040 + i * 0x168);
             func_8003F114(&D_869195E0 + i * 0x168, 0, -1, D_86919030[i]);
-            func_8003F210(&D_869195E0 + i * 0x168, 0);
+            ModelAnim_SetAnimation(&D_869195E0 + i * 0x168, 0);
             ModelAnim_SetFrame(&D_869195E0 + i * 0x168, (s16)(guRandom() % 20));
-            func_8003F3BC(&D_869195E0 + i * 0x168, 0);
+            ModelAnim_SetEventTrack(&D_869195E0 + i * 0x168, 0);
         }
         StageFade_StartFromOpaque(0x14);
         *(s32 *)D_8691AD58 = 4;
@@ -728,12 +732,12 @@ void func_8690073C(void) {
 extern s32 D_8690F9E0;
 extern void func_80043E70(s32, s32);
 extern Gfx *D_800D0510;
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(Gfx **, u16);
-extern void func_8000766C(Gfx **, s32, s32, s32, s32);
+extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern s32 func_87F00930(void);
 extern void GeoRender_AdvanceFrameCounter(void);
-extern void func_8003C6B8(u8 *);
+extern void Geo_RenderRootNode(u8 *);
 extern void func_87F07FE8(u8 *);
 extern void func_87F022F0(void);
 void func_86905804(void);
@@ -754,15 +758,15 @@ extern u8 D_8690F9E8;
 extern u8 * D_8691AD58;
 void func_86901414(void) {
     func_80043E70(D_8690F9E0, 1);
-    func_800088DC();
+    BgStage_DrawFrame();
     if (*(s32 *)D_8691AD58 == 8 || *(s32 *)D_8691AD58 == 9 || *(s32 *)D_8691AD58 == 10) {
         GfxImage_FillCurrent(&D_800D0510, 1);
     }
-    func_8000766C(&D_800D0510, 0, 0, 0x140, 0xF0);
+    GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 0x140, 0xF0);
     if (func_87F00930() == 0) {
         GeoRender_AdvanceFrameCounter();
     }
-    func_8003C6B8(*(u8 **)(D_8691AD58 + 8));
+    Geo_RenderRootNode(*(u8 **)(D_8691AD58 + 8));
     switch (*(u32 *)D_8691AD58) {
     case 0:
     case 1:
@@ -825,7 +829,7 @@ void func_869015F0(s32 arg0) {
 #ifdef VERSION_US
 extern void func_8690B984(void);
 extern void func_80027A28(s32, u8);
-extern s32 func_800279C4(s32);
+extern void Audio_PlayDefaultSound(s32);
 extern void func_87F0277C(u8 *);
 extern u8 D_86919B80[];
 extern u8 D_800CE060[];
@@ -910,7 +914,7 @@ void func_86901640(void) {
     A2A0(0x24)++;
     if (D_8691A448.unk_324 == 0) {
         if (A2A0(0x4C) == 50) {
-            func_800279C4(0x3F08);
+            Audio_PlayDefaultSound(0x3F08);
         }
         for (i = 0; i < 4; i += 2) {
             m = &D_869195E0 + i * 0x168;
@@ -1119,7 +1123,7 @@ void func_86901AA8(void) {
             i = 0;
             do {
                 func_8003F114(&D_86919040 + i * 0x168, 0, -1, *p);
-                func_8003F210(&D_86919040 + i * 0x168, 0);
+                ModelAnim_SetAnimation(&D_86919040 + i * 0x168, 0);
                 ModelAnim_SetFrame(&D_86919040 + i * 0x168, (s16)(guRandom() % 20));
                 p++;
                 i++;
@@ -1188,7 +1192,7 @@ extern s32 main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
 extern void func_80027EE0(s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_8004C09C(s32);
 extern void func_87F06EAC(s32, void *, void *);
 extern void func_87F09EBC(void *, void *);
@@ -1226,7 +1230,7 @@ s32 func_86902134(s32 arg0, s32 arg1) {
         func_80027EE0(0xFFF);
     }
     Gfx_InitDisplayListBuffers(0x20000, 0);
-    stage = func_800082E0(0, 0, 2, 1, 2, 1);
+    stage = StageContext_Allocate(0, 0, 2, 1, 2, 1);
     func_8004C09C(303);
     func_87F06EAC(103, &D_8690F9E8, *(void **)(D_8691AD58 + 0xC));
     func_87F09EBC(D_8690FA20, *(void **)(D_8691AD58 + 0xC));
@@ -2427,10 +2431,10 @@ void func_869054D4(void) {
         for (i = 0; i < 4; i++) {
             func_8003F1DC(&D_86919040 + i * 0x168);
             func_8003F114(&D_869195E0 + i * 0x168, 0, -1, D_86919030[i]);
-            func_8003F210(&D_869195E0 + i * 0x168, 0);
+            ModelAnim_SetAnimation(&D_869195E0 + i * 0x168, 0);
             frame = guRandom() % 20;
             ModelAnim_SetFrame(&D_869195E0 + i * 0x168, frame);
-            func_8003F3BC(&D_869195E0 + i * 0x168, 0);
+            ModelAnim_SetEventTrack(&D_869195E0 + i * 0x168, 0);
         }
         StageFade_StartFromOpaque(20);
         *(s32 *)D_8691AD58 = 4;
@@ -2494,7 +2498,7 @@ void func_86905804(void) {
 extern s32 D_8690F9E4;
 extern u32 D_8691A2E8;
 
-extern s32 func_800279C4(s32);
+extern void Audio_PlayDefaultSound(s32);
 extern s32 func_80043A0C(s32, s32, s32);
 extern s32 func_8004418C(s32, s32, s32, s32);
 
@@ -2511,13 +2515,13 @@ void func_8690580C(void) {
     }
     if (counter == 0) {
         if (*(s32 *)(D_8691A2A0 + 0x48) != 4) {
-            func_800279C4(0x3F07);
+            Audio_PlayDefaultSound(0x3F07);
         } else {
-            func_800279C4(0x3F0B);
+            Audio_PlayDefaultSound(0x3F0B);
         }
     }
     if (counter == 0x24) {
-        func_800279C4(0x3F03);
+        Audio_PlayDefaultSound(0x3F03);
     }
     if (counter == 0) {
         func_86902640();
@@ -3681,11 +3685,11 @@ void func_8690941C(void) {
         }
     } else if (frame < 0x3C) {
         if (frame < 0x3B) {
-            func_800279C4(0x3000);
+            Audio_PlayDefaultSound(0x3000);
         }
     } else if (frame < 0x5A) {
         if (frame == 0x3C) {
-            func_800279C4(0x3F01);
+            Audio_PlayDefaultSound(0x3F01);
         }
     } else if (frame < 0x82) {
         if (frame == 0x5A) {
@@ -3694,7 +3698,7 @@ void func_8690941C(void) {
             }
             if (func_86904D48() == W(0x10) || func_86904D48() == W(0x14) || func_86904D48() == W(0x18) ||
                 func_86904D48() == W(0x1C)) {
-                func_800279C4(0x3F05);
+                Audio_PlayDefaultSound(0x3F05);
                 D_8691AD90 = 1;
             } else {
                 D_8691AD90 = 0;
@@ -3703,7 +3707,7 @@ void func_8690941C(void) {
                 D_8691AD80[i] = guRandom() % 6;
             }
             if (W(0x38) + W(0x3C) + W(0x40) + W(0x44) == 0) {
-                func_800279C4(0x3F04);
+                Audio_PlayDefaultSound(0x3F04);
                 D_8691AD94 = 0;
             } else {
                 D_8691AD94 = 1;
@@ -3713,7 +3717,7 @@ void func_8690941C(void) {
             if (func_86904D48() == W(0x10 + i * 4)) {
                 if (frame == D_8691AD80[i] + 0x5A) {
                     if (D_8691A438[i]) {} // FAKE
-                    func_8003F210(&D_869195E0 + i * 0x168, 2);
+                    ModelAnim_SetAnimation(&D_869195E0 + i * 0x168, 2);
                     ModelAnim_SetFrame(&D_869195E0 + i * 0x168, 0xB);
                 }
             }
@@ -3721,17 +3725,17 @@ void func_8690941C(void) {
         for (i = 0; i < 4; i++) {
             if (W(0x10 + i * 4) >= func_86904D48() + 3 || func_86904D48() - 3 >= W(0x10 + i * 4)) {
                 if (frame == D_8691AD80[i] + 0x5A) {
-                    func_8003F210(&D_869195E0 + i * 0x168, 3);
+                    ModelAnim_SetAnimation(&D_869195E0 + i * 0x168, 3);
                     if (D_8691A438[i] == 0) {
-                        func_8003F3BC(&D_869195E0 + i * 0x168, 2);
+                        ModelAnim_SetEventTrack(&D_869195E0 + i * 0x168, 2);
                     }
                 }
             }
         }
         for (i = 0; i < 4; i++) {
             if (ModelAnim_IsFinished(&D_869195E0 + i * 0x168) && frame > D_8691AD80[i] + 0x5A) {
-                func_8003F210(&D_869195E0 + i * 0x168, 0);
-                func_8003F3BC(&D_869195E0 + i * 0x168, 0);
+                ModelAnim_SetAnimation(&D_869195E0 + i * 0x168, 0);
+                ModelAnim_SetEventTrack(&D_869195E0 + i * 0x168, 0);
             }
         }
         if (D_8691AD94 != 0) {
@@ -3741,13 +3745,13 @@ void func_8690941C(void) {
                 case 2:
                 case 3:
                     if (D_8691AD90 != 0) {
-                        func_800279C4(0x1D08);
+                        Audio_PlayDefaultSound(0x1D08);
                     } else {
-                        func_800279C4(0x1E09);
+                        Audio_PlayDefaultSound(0x1E09);
                     }
                     break;
                 case 4:
-                    func_800279C4(0x1C07);
+                    Audio_PlayDefaultSound(0x1C07);
                     break;
             }
         }
@@ -3769,14 +3773,14 @@ void func_8690941C(void) {
                     D_8691A2EC = 0x81;
                 }
             } else {
-                func_800279C4(0x3F06);
+                Audio_PlayDefaultSound(0x3F06);
             }
         }
     } else {
         for (i = 0; i < 4; i++) {
             if (ModelAnim_IsFinished(&D_869195E0 + i * 0x168)) {
-                func_8003F210(&D_869195E0 + i * 0x168, 0);
-                func_8003F3BC(&D_869195E0 + i * 0x168, 0);
+                ModelAnim_SetAnimation(&D_869195E0 + i * 0x168, 0);
+                ModelAnim_SetEventTrack(&D_869195E0 + i * 0x168, 0);
             }
         }
         if (D_8691AD94 != 0) {
@@ -3786,20 +3790,20 @@ void func_8690941C(void) {
                 case 2:
                 case 3:
                     if (D_8691AD90 != 0) {
-                        func_800279C4(0x1D08);
+                        Audio_PlayDefaultSound(0x1D08);
                     } else {
-                        func_800279C4(0x1E09);
+                        Audio_PlayDefaultSound(0x1E09);
                     }
                     break;
                 case 4:
-                    func_800279C4(0x1C07);
+                    Audio_PlayDefaultSound(0x1C07);
                     break;
             }
         }
     }
     for (i = 0; i < 4; i++) {
         if (ModelAnim_IsFinished(&D_869195E0 + i * 0x168)) {
-            func_8003F210(&D_869195E0 + i * 0x168, 0);
+            ModelAnim_SetAnimation(&D_869195E0 + i * 0x168, 0);
         }
     }
     if (frame >= 0xBE && W(0x48) < 5) {
@@ -3930,13 +3934,13 @@ extern void func_87F0C930(void *);
         case 2:                                          \
         case 3:                                          \
             if (D_8691ADA0 != 0) {                       \
-                func_800279C4(0x1D08);                   \
+                Audio_PlayDefaultSound(0x1D08);                   \
             } else {                                     \
-                func_800279C4(0x1E09);                   \
+                Audio_PlayDefaultSound(0x1E09);                   \
             }                                            \
             break;                                       \
         case 4:                                          \
-            func_800279C4(0x1C07);                       \
+            Audio_PlayDefaultSound(0x1C07);                       \
             break;                                       \
         }                                                \
     }
@@ -3989,7 +3993,7 @@ void func_86909FAC(void) {
         flag = 1;
         if (frame % 2) {
             if (W(0x194) != 0) {
-                func_800279C4(0x3209);
+                Audio_PlayDefaultSound(0x3209);
                 W(0x194) = 0;
             }
         } else {
@@ -4000,7 +4004,7 @@ void func_86909FAC(void) {
                     func_8003EF60(D_86919D00 + i * 0x168);
                     *(f32 *)(D_86919D00 + i * 0x168 + 0x28) = *(f32 *)(D_86919D00 + i * 0x168 + 0x28) + 0.61;
                     if (flag != 0) {
-                        func_800279C4(0x3209);
+                        Audio_PlayDefaultSound(0x3209);
                         flag = 0;
                         W(0x194) = 1;
                     }
@@ -4018,13 +4022,13 @@ void func_86909FAC(void) {
                 W(0x38 + i * 4) = func_869053B4(W(0x10 + i * 4));
             }
             if (W(0x10) == func_86904D48() || W(0x14) == func_86904D48() || W(0x18) == func_86904D48() || W(0x1C) == func_86904D48()) {
-                func_800279C4(0x3F05);
+                Audio_PlayDefaultSound(0x3F05);
                 D_8691ADA0 = 1;
             } else {
                 D_8691ADA0 = 0;
             }
             if (W(0x38) + W(0x3C) + W(0x40) + W(0x44) == 0) {
-                func_800279C4(0x3F04);
+                Audio_PlayDefaultSound(0x3F04);
                 D_8691ADA4 = 0;
             } else {
                 D_8691ADA4 = 1;
@@ -4038,7 +4042,7 @@ void func_86909FAC(void) {
         flag = 1;
         if ((frame - 0xD2) % 2) {
             if (W(0x194) != 0) {
-                func_800279C4(0x3209);
+                Audio_PlayDefaultSound(0x3209);
                 W(0x194) = 0;
             }
         } else {
@@ -4050,7 +4054,7 @@ void func_86909FAC(void) {
                     func_8003EF60(D_86919D00 + i * 0x168);
                     *(f32 *)(D_86919D00 + i * 0x168 + 0x28) = *(f32 *)(D_86919D00 + i * 0x168 + 0x28) + 0.61;
                     if (flag != 0) {
-                        func_800279C4(0x3209);
+                        Audio_PlayDefaultSound(0x3209);
                         flag = 0;
                         W(0x194) = 1;
                     }
@@ -4060,7 +4064,7 @@ void func_86909FAC(void) {
                 W(0x4C) = 0x121;
             }
             if (W(0x4C) != 0x121) {
-                func_800279C4(0x310A);
+                Audio_PlayDefaultSound(0x310A);
             }
         }
     } else if (frame < 0x154) {
@@ -4092,11 +4096,11 @@ void func_86909FAC(void) {
                     W(0x38 + i * 4) = W(0x38 + i * 4) - 1;
                     *(f32 *)(&D_86919D00[i * 0x168] + 0x28) = *(f32 *)(&D_86919D00[i * 0x168] + 0x28) + 0.61;
                     if (flag2 != 0) {
-                        func_800279C4(0x3209);
+                        Audio_PlayDefaultSound(0x3209);
                         flag2 = 0;
                     }
                 }
-                func_8003F210(&D_869195E0 + i * 0x168, 2);
+                ModelAnim_SetAnimation(&D_869195E0 + i * 0x168, 2);
                 if (ModelAnim_IsFinished(&D_869195E0 + i * 0x168)) {
                     ModelAnim_SetFrame(&D_869195E0 + i * 0x168, 0xA);
                 }
@@ -4113,8 +4117,8 @@ void func_86909FAC(void) {
                         W(0x38 + i * 4) = left - D_8691AD98;
                     }
                 }
-                func_8003F210(&D_869195E0 + i * 0x168, 1);
-                func_8003F3BC(&D_869195E0 + i * 0x168, 1);
+                ModelAnim_SetAnimation(&D_869195E0 + i * 0x168, 1);
+                ModelAnim_SetEventTrack(&D_869195E0 + i * 0x168, 1);
                 if (ModelAnim_IsFinished(&D_869195E0 + i * 0x168)) {
                     ModelAnim_SetFrame(&D_869195E0 + i * 0x168, 0xA);
                 }
@@ -4390,7 +4394,7 @@ extern Gfx *D_800D0510;
 extern u8 *D_8009491C;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004CA60(s32);
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 
 typedef struct {
     u32 unk00;
@@ -4467,7 +4471,7 @@ void func_8690B2A8(s32 arg0, s32 arg1) {
               segment->words.w0 = 0xDB06003C;
               segment->words.w1 = (u32)func_8004CA60(handle); }
             gSPDisplayList(D_800D0510++, D_8690E438[index].dlist);
-            func_8003CD84();
+            GeoRender_ApplyMaterialState();
             return;
         }
         gDPPipeSync(D_800D0510++);
@@ -4476,7 +4480,7 @@ void func_8690B2A8(s32 arg0, s32 arg1) {
           segment->words.w0 = 0xDB06003C;
           segment->words.w1 = (u32)func_8004CA60(handle); }
         gSPDisplayList(D_800D0510++, D_8690E438[index].dlist);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
 }
 /* mkdraft:func_8690B2A8 end */
@@ -4521,7 +4525,7 @@ void func_8690B848(void) {
 extern s32 D_8691AB68[4];
 extern u8 D_8690FA20[];
 extern void func_87F0C930(void *);
-extern void func_87F0A098(void *, void *, s32, s32, s32, s32, s32);
+extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
 void func_8690B89C(void) {
     s32 *p;
     s32 max;
@@ -4541,7 +4545,7 @@ void func_8690B89C(void) {
     if (*(u8 *)(*(u8 **)(D_8691AD58 + 0xC) + 0x2180) == 4) {
         func_87F0C930(D_8691AD58 + 0x14);
     } else {
-        func_87F0A098(D_8690FA20, *(void **)(D_8691AD58 + 0xC), 7, D_8691AB68[0], D_8691AB68[1], D_8691AB68[2], D_8691AB68[3]);
+        Fragment64_StartPlayerPanel(D_8690FA20, *(void **)(D_8691AD58 + 0xC), 7, D_8691AB68[0], D_8691AB68[1], D_8691AB68[2], D_8691AB68[3]);
     }
 }
 #endif
@@ -5230,7 +5234,7 @@ void func_8690DF18(void) {
 extern Gfx* D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004CA60(s32);
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 extern Gfx* D_86911440;
 
 
@@ -5248,7 +5252,7 @@ void func_8690DF90(s32 arg0, s32 arg1) {
         segment->words.w0 = 0xDB06003C;
         segment->words.w1 = (u32)func_8004CA60(texture); }
         gSPDisplayList(D_800D0510++, D_86911440);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
 }
 /* mkdraft:func_8690DF90 end */

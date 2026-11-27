@@ -1,5 +1,11 @@
 #include "229E0.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u8* func_800042C0(u8*, u8*, s32, s32);
+s32 main_pool_pop_state(s32);
+s32 main_pool_push_state(s32);
+
+
 #ifdef VERSION_US
 
 s32 D_80124D00[19];

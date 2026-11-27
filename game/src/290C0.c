@@ -703,7 +703,7 @@ void Audio_ResetQueueAndBitmap(void) {
     }
 }
 
-extern void func_8002A1FC(void);
+extern void Audio_ResetQueueAndBitmap(void);
 extern s8 D_80091AB4;
 extern u8 D_80091AF4, D_800D1B68[], D_800D26AA[], D_800D262E[], D_800D1B66[], D_800D1ACC[], D_800D1B6A[], D_800D1B6C[], D_800D1B6E[];
 extern u8 D_800D2680[2][12], D_800D26AC[], D_800D26AE[], D_800D1B38[], D_800D2698[], D_800D269A[], D_800D269C[], D_800D2648[], D_800D269E[];
@@ -765,7 +765,7 @@ extern u8 D_80091AB0;
 void func_8002A25C(void) {
     s32 i;
     s32 j;
-    func_8002A1FC();
+    Audio_ResetQueueAndBitmap();
     D_80091A14 = 0;
     D_80091A34 = 0;
     D_800D2638 = 0;
@@ -1446,7 +1446,7 @@ extern u8 D_80092058[], D_80092060[], D_80092068[], D_80092070[], D_80092078[], 
 extern u8 D_80092088[], D_80092090[], D_80092098[], D_800920A0[], D_800920A8[], D_800920B0[];
 extern u8 D_800920B8[], D_800920C0[], D_800920C8[], D_800920D0[], D_800920D8[], D_800920E0[];
 extern u8 D_800920E8[], D_800920F0[], D_800920F8[], D_80092100[];
-void func_80031564(void);
+void Audio_ClearCommandQueue(void);
 
 void func_8002C2E0(u8 arg0) {
     u32 i;
@@ -1589,7 +1589,7 @@ void func_8002C2E0(u8 arg0) {
         case 56:
             D_80091AF0 = 1;
             D_800D2610[arg0] = (D_800D1B88[arg0])->unk26;
-            func_80031564();
+            Audio_ClearCommandQueue();
             break;
         case 57:
             func_800314D4(8666);
@@ -2024,7 +2024,7 @@ void func_8002C2E0(u8 arg0) {
             seen_event_41 = 0;
             seen_event_37 = 0;
             seen_event_68 = 0;
-            func_80031564();
+            Audio_ClearCommandQueue();
             func_80031530(25);
             func_80028CA8(D_80091E28);
             break;
@@ -2426,7 +2426,7 @@ tail:
         percent = 100;
     }
     if (seen_event_41 != 0) {
-        func_80031564();
+        Audio_ClearCommandQueue();
         if (D_800D1AD2 == 15) {
             if (D_800D1B88[arg0]->unk26 != 0) {
                 func_80028CA8(D_80091E90);
@@ -2479,7 +2479,7 @@ tail:
             }
         }
     } else if (seen_event_37 != 0) {
-        func_80031564();
+        Audio_ClearCommandQueue();
         if (D_800D1AD2 == 15) {
             if (D_800D1B88[arg0]->unk26 != 0) {
                 func_80028CA8(D_80091E90);
@@ -2505,7 +2505,7 @@ tail:
         D_80091A4C = 1;
     } else if (seen_event_68 != 0) {
         if (percent >= 30) {
-            func_80031564();
+            Audio_ClearCommandQueue();
             if (D_800D1AD2 == 15) {
                 if (D_800D1B88[arg0]->unk26 != 0) {
                     func_80028CA8(D_80091E90);

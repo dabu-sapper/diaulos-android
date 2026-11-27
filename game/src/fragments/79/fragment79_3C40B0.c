@@ -465,7 +465,6 @@ void func_84155574(u8 *arg0, u8 arg1) {
 
 extern u8 func_80062D98(u8 move);
 extern u8 func_80062D5C(u8 move);
-extern void _bcopy(void *source, u8 *destination, s32 size);
 s32 BattleRecord_HasPoweredMoveOfType(u8 *record, u8 type) {
     s32 i;
     const u8 *cursor;

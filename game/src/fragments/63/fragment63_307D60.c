@@ -1,5 +1,14 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u8* MainPool_AllocState(s32, s32);
+void MainPool_FinalizeAllocation(void*);
+void* func_800071A4(s32, s32, s32, s32, s32);
+s32 func_87F08E7C(u16, u16, u8, u8, s32);
+s32 main_pool_get_available(void);
+void* process_geo_layout(void*, void*);
+
+
 
 #ifdef VERSION_US
 s32 func_87E043F0(u8 *arg0) {
@@ -101,7 +110,7 @@ void func_87E044B8(void) {
 /* mkdraft:func_87E0469C begin */
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 typedef struct { u8 pad_60[0x60]; u8 red; u8 green; u8 blue; } Func87E0375CColor;
 
 void func_87E0469C(s32 arg0, s32 arg1) {
@@ -119,7 +128,7 @@ void func_87E0469C(s32 arg0, s32 arg1) {
         gSPSegment(D_800D0510++, 0xF,
                    *(void **)((u8 *)(*(void **)((u8 *)temp_a1 + 0x4)) + 8));
         gSPDisplayList(D_800D0510++, *(void **)((u8 *)temp_a1 + 8));
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }}
 /* mkdraft:func_87E0469C end */
 
@@ -374,7 +383,7 @@ void func_87E04D2C(void *arg0) {
 
 /* mkdraft:func_87E04ED4 begin */
 extern void func_800226C0(s32);
-extern s32 func_800279C4(s32);
+extern s32 Audio_PlayDefaultSound(s32);
 extern void func_87E0168C(s32 arg0, u8 arg1, s32 arg2);
 extern u8 *func_87E016C8(void);
 extern void func_87E04AFC(void *arg0);
@@ -421,7 +430,7 @@ s32 func_87E04ED4(u8 *arg0) {
                 *(s32 *)(arg0 + 4) = var_a0;
             }
             if (sp32 & 0xC00) {
-                func_800279C4(0xCF01);
+                Audio_PlayDefaultSound(0xCF01);
             }
         }
         var_a0 = sp32 & 0x4000;
@@ -429,7 +438,7 @@ s32 func_87E04ED4(u8 *arg0) {
             func_87E04AFC(arg0);
             *(s32 *)arg0 = 2;
             func_87E134E8();
-            func_800279C4(0xCF02);
+            Audio_PlayDefaultSound(0xCF02);
             func_87E0168C(3, 0x8CU, 9);
         }
         if ((var_a0 != 0) && (func_87E13688() != 0)) {
@@ -487,7 +496,7 @@ void func_87E05148(void *arg0) {
     u8 *record;
 
     state = MainPool_AllocState(main_pool_get_available(), 0);
-    *(s32 *)((u8 *)arg0 + 0x26C) = func_80040E80(state, &D_87E19970);
+    *(s32 *)((u8 *)arg0 + 0x26C) = process_geo_layout(state, &D_87E19970);
     MainPool_FinalizeAllocation(state);
     unk = func_87F08E7C(100, 26, 0, 2, 0xF000000);
     record = (u8 *)arg0 + 0x1C;
@@ -513,8 +522,8 @@ void func_87E0520C(void *arg0, s32 arg1) {
     func_87E049A4(arg0);
 }
 
-extern void func_80007328(Gfx **, s32);
-extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
+extern void GfxImage_SetRenderTarget(Gfx **, s32);
+extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern Gfx *D_800D0510;
@@ -535,8 +544,8 @@ void func_87E05258(u8 *arg0) {
     node = *(u8 **)(arg0 + 0x14);
     while (node != NULL) {
         child = *(u8 **)(node + 0x20);
-        func_80007328(&D_800D0510, *(s32 *)(child + 4));
-        func_80007444(&D_800D0510, 0, 0, 100, 26, 0xFFFE);
+        GfxImage_SetRenderTarget(&D_800D0510, *(s32 *)(child + 4));
+        GfxImage_FillRectangle(&D_800D0510, 0, 0, 100, 26, 0xFFFE);
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, G_RM_TEX_EDGE, G_RM_TEX_EDGE2);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF279);

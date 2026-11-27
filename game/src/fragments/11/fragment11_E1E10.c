@@ -1,5 +1,20 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 Deck_FindFirstFreeTeamSlot(void);
+void func_800226C0(u32);
+void func_80051830(void*, void*);
+void func_80051864(s32, s32);
+void func_80051D64(s32, s32);
+s32 func_800533A4(s32, s32);
+s32 func_80053440(s32, s32, u8*);
+s32 func_800535D4(s32, s32, void*, u8*, u16);
+s32 func_80055028(void);
+s32 func_80055A74(s32);
+s32 func_80055A9C(void*, s32);
+s32 func_80055B14(void*, s32);
+
+
 
 #ifdef VERSION_US
 void func_8160A270(u8 *arg0) {
@@ -258,7 +273,7 @@ s32 func_8160A9CC(void) {
 #ifdef CC_CHECK
     return func_8160A8DC((u8 *)0) >= 6;
 #else
-    return func_8160A8DC() >= 6;
+    return func_8160A8DC(PORT_MISSING_ARG) >= 6;
 #endif
 }
 

@@ -1,6 +1,10 @@
 #include "global.h"
 #include "controller.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void* Util_Malloc(s32);
+
+
 
 #ifdef VERSION_US
 // The "9" digit string that func_88223120 measures with func_80049290. The function's

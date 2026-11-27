@@ -117,8 +117,6 @@ extern void *Util_Malloc(s32);
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C8C0(u16);
 extern s32 func_8003514C(void);
-extern void _bcopy(void *, void *, s32);
-extern void _bzero(void *, s32);
 extern void *func_8004C874(s32, s32);
 extern void func_8000612C(void);
 extern s32 func_80001FF0(void);

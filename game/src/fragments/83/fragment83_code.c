@@ -1,6 +1,10 @@
 #include "global.h"
 #include "controller.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_80064D28(void);
+
+
 // Shuffle-order state at 0x82C05E80 (file-scope bss, pinned by
 // linker_scripts/us/datamig_bss.ld). order[] holds slot ids 1..251.
 typedef struct Fragment83OrderState {
@@ -105,33 +109,33 @@ void func_82C003F8(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 #endif
 
 #ifdef VERSION_US
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 extern void func_82C003BC(u16 arg0, u16 arg1);
 void func_82C00444(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     if ((arg2 < 0x20) || (arg3 < 0x20)) return;
     func_82C003BC(0x101, 4);
-    func_80044270(arg0, arg1, arg2 - 16, 16, 0, 0, 1024, 1024, 0);
-    func_80044270(arg0, arg1 + 16, arg2 - 16, arg3 - 32, 0, 480, 1024, 0, 0);
-    func_80044270(arg0 + arg2 - 16, arg1, 16, 16, 0, 512, 1024, 1024, 0);
-    func_80044270(arg0 + arg2 - 16, arg1 + 16, 16, arg3 - 32, 0, 992, 1024, 0, 0);
-    func_80044270(arg0, arg1 + arg3 - 16, arg2 - 16, 16, 0, 1024, 1024, 1024, 0);
-    func_80044270(arg0 + arg2 - 16, arg1 + arg3 - 16, 16, 16, 0, 1536, 1024, 1024, 0);
+    GfxRect_DrawTextured(arg0, arg1, arg2 - 16, 16, 0, 0, 1024, 1024, 0);
+    GfxRect_DrawTextured(arg0, arg1 + 16, arg2 - 16, arg3 - 32, 0, 480, 1024, 0, 0);
+    GfxRect_DrawTextured(arg0 + arg2 - 16, arg1, 16, 16, 0, 512, 1024, 1024, 0);
+    GfxRect_DrawTextured(arg0 + arg2 - 16, arg1 + 16, 16, arg3 - 32, 0, 992, 1024, 0, 0);
+    GfxRect_DrawTextured(arg0, arg1 + arg3 - 16, arg2 - 16, 16, 0, 1024, 1024, 1024, 0);
+    GfxRect_DrawTextured(arg0 + arg2 - 16, arg1 + arg3 - 16, 16, 16, 0, 1536, 1024, 1024, 0);
 }
 #endif
 
 #ifdef VERSION_US
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 extern void func_82C003BC(u16 arg0, u16 arg1);
 void func_82C00624(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     if (arg2 < 6 || arg3 < 6) return;
     func_82C003BC(0x101,5);
-    func_80044270(arg0,arg1,3,arg3-3,0,0,0x400,0x400,0); func_80044270(arg0+3,arg1,arg2-6,3,0x40,0,0,0x400,0); func_80044270(arg0+arg2-3,arg1,3,arg3-3,0x60,0,0x400,0x400,0);
-    func_80044270(arg0,arg1+arg3-3,3,3,0xC0,0,0x400,0x400,0); func_80044270(arg0+3,arg1+arg3-3,arg2-6,3,0x100,0,0,0x400,0); func_80044270(arg0+arg2-3,arg1+arg3-3,3,3,0x60,0,0x400,0x400,0);
+    GfxRect_DrawTextured(arg0,arg1,3,arg3-3,0,0,0x400,0x400,0); GfxRect_DrawTextured(arg0+3,arg1,arg2-6,3,0x40,0,0,0x400,0); GfxRect_DrawTextured(arg0+arg2-3,arg1,3,arg3-3,0x60,0,0x400,0x400,0);
+    GfxRect_DrawTextured(arg0,arg1+arg3-3,3,3,0xC0,0,0x400,0x400,0); GfxRect_DrawTextured(arg0+3,arg1+arg3-3,arg2-6,3,0x100,0,0,0x400,0); GfxRect_DrawTextured(arg0+arg2-3,arg1+arg3-3,3,3,0x60,0,0x400,0x400,0);
 }
 #endif
 
 #ifdef VERSION_US
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 extern void func_82C003BC(u16 arg0, u16 arg1);
 void func_82C00804(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     u16 scale;
@@ -139,7 +143,7 @@ void func_82C00804(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     if (arg2 > 0 && arg3 > 0) {
         func_82C003BC(0x102, 0);
         scale = 0x10000 / arg2;
-        func_80044270(arg0, arg1, arg2, arg3, 0, 0, scale, 0, 0);
+        GfxRect_DrawTextured(arg0, arg1, arg2, arg3, 0, 0, scale, 0, 0);
     }
 }
 #endif
@@ -527,7 +531,7 @@ void func_82C01E24(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 extern u8 D_82C04924[];
 extern u8 D_82C04928[];
 extern Gfx D_82C04968[];
@@ -553,7 +557,7 @@ void func_82C01E98(void) {
                 } else {
                     func_82C00078(D_82C04924, 0xFF);
                 }
-                func_80044270((s16)(px[0] + 0x36), (s16)(px[1] + y + 0x31), 0x18, 0x14, 0, 0, 0x400, 0x400, 0);
+                GfxRect_DrawTextured((s16)(px[0] + 0x36), (s16)(px[1] + y + 0x31), 0x18, 0x14, 0, 0, 0x400, 0x400, 0);
                 i++;
                 y += 0x1A;
             } while (i < *(u8 *)((u8 *)&D_82C04C38 + 3));
@@ -1738,7 +1742,6 @@ void func_82C0423C(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_82C04350 begin */
-extern void _bzero(void *, s32);
 extern s32 func_82C0359C(s32 *, s32, u8 *);
 extern s32 func_82C03674(s32, s32, void *);
 extern s32 func_82C036E4(s32, s32, void *);

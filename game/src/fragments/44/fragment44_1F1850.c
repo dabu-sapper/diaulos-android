@@ -1828,7 +1828,7 @@ void func_8AF06E74() {
 #ifdef CC_CHECK
     temp_v0 = func_8AF04E2C((void *)0, 0);
 #else
-    temp_v0 = func_8AF04E2C();
+    temp_v0 = func_8AF04E2C(PORT_MISSING_ARG, PORT_MISSING_ARG);
 #endif
     if (temp_v0 != NULL) {
         func_800503A4(*temp_v0);
@@ -1903,7 +1903,7 @@ void func_8AF06EA4(void *volatile arg0) {
 }
 
 s32 main_pool_alloc(s32, s32);
-extern void func_80025F84(s32);
+extern void Audio_InitializeBufferMemory(s32);
 extern void func_8AC00FFC(s32);
 extern s32 D_8AF2646C;
 extern s32 D_8AF2C020;
@@ -1914,7 +1914,7 @@ void func_8AF070B4(void) {
         D_8AF2646C = 1;
         D_8AF2C020 = main_pool_alloc(0x8400, 0);
     }
-    func_80025F84(D_8AF2C020);
+    Audio_InitializeBufferMemory(D_8AF2C020);
 }
 
 extern void func_8002602C();

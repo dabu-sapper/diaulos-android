@@ -1,5 +1,9 @@
 #include "229E0.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void Memmap_RelocateFragment(u32, void*);
+
+
 #ifdef VERSION_US
 
 void Model_AdjustTextureColors(SceneTextureModel *model, S1_arg1_func_80010CA8 adjustment) {

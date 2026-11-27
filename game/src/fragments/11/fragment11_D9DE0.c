@@ -57,7 +57,7 @@ void func_81602240(f32 x, f32 y, f32 width, f32 height, s16 s, s16 t, f32 hscale
                             (s16)((vscale * 1024.0f) + ((vscale * 1024.0f > 0.0f) ? 0.5f : -0.5f)));
 }
 
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 
 void Fragment11_SetClippedScissor(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     if (arg3 < 0) {
@@ -66,7 +66,7 @@ void Fragment11_SetClippedScissor(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 
     if (arg4 < 0) {
         arg4 = 0;
     }
-    func_80006F70(arg0, arg1, arg2, arg3, arg4);
+    Gfx_SetScissorRect(arg0, arg1, arg2, arg3, arg4);
 }
 extern s32 func_8004C990(s32, s32);
 s32 func_81602940(s32 arg0) {
@@ -410,7 +410,7 @@ s32 func_81603368(s32 arg0) {
 
 extern s32 func_8005D8CC(s32);
 extern s32 func_80057A80(s32);
-extern s32 func_8005F37C(u8, u16 *, u8 *, u8 *, u8 *);
+extern s32 GbSave_ReadRtcTimeWithSavedOffset(u8, u16 *, u8 *, u8 *, u8 *);
 extern s32 func_8005DE68(s32);
 extern s32 func_8005DE8C(s32);
 extern s32 func_8005DDF8(s32);
@@ -443,7 +443,7 @@ s32 func_81603404(s32 arg0, s32 arg1)
     if (new_var == 2) {
         return 3;
     }
-    if ((arg1 & 0x80) && func_8005F37C((u8)arg0, &out0, &out1, &out2, &out3)) {
+    if ((arg1 & 0x80) && GbSave_ReadRtcTimeWithSavedOffset((u8)arg0, &out0, &out1, &out2, &out3)) {
         return 1;
     }
     if ((arg1 & 8) && !func_8005DE68(arg0)) {
@@ -644,7 +644,7 @@ void func_816048E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
        prototype to clang, so the host check needs the argument-less call spelled through a cast. */
     ((void (*)(void))Fragment11_DrawThickPanelFrame)();
 #else
-    Fragment11_DrawThickPanelFrame();
+    Fragment11_DrawThickPanelFrame(PORT_MISSING_ARG, PORT_MISSING_ARG, PORT_MISSING_ARG, PORT_MISSING_ARG);
 #endif
     func_81608044(arg0 + 8, arg1 + 8, arg2 - 0x13, arg3 - 0x13, 0.0f, &D_8160BE50);
 }
@@ -1836,7 +1836,6 @@ void func_81609A90(s16 *arg0, s16 *arg1) {
 
 extern u32 D_8160BDF4;
 extern void func_800226C0(s32);
-extern void _bzero(void *, s32);
 void func_81609CB8(void) { if ((D_8160BDF4 >> 31) != 0) func_800226C0(0xA5); if (((D_8160BDF4 << 1) >> 31) != 0) func_800226C0(0xA6); if (((D_8160BDF4 << 2) >> 31) != 0) func_800226C0(0xA9); if (((D_8160BDF4 << 3) >> 31) != 0) func_800226C0(0xA7); if (((D_8160BDF4 << 4) >> 31) != 0) func_800226C0(0xA8); if (((D_8160BDF4 << 5) >> 31) != 0) func_800226C0(0xAA); if (((D_8160BDF4 << 6) >> 31) != 0) func_800226C0(0xAC); if (*(u8 *)&D_8160BDF4 & 1) func_800226C0(0xAB); _bzero(&D_8160BDF4, 4); }
 
 // Builds a 5x4 grid of textured tiles per column: first fills the vertex buffer through the

@@ -1,6 +1,23 @@
 #include "global.h"
 #include "controller.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u8* Asset_LoadToSegment(s32, u8*, u8*, s32);
+void Gfx_FreeDisplayListBuffers(void);
+void Gfx_InitDisplayListBuffers(s32, s32);
+void func_80008514(s32);
+void func_80008574(void);
+u8* func_80047588(s32, s32);
+void func_80047610(void);
+s32 func_8004C09C(u16);
+void func_8004C398(void);
+s32 func_8004C8C0(s32);
+u8* func_8004D878(u8*, s32, u8*);
+s32 main_pool_pop_state(s32);
+s32 main_pool_push_state(s32);
+void* StageContext_Allocate(s8, s8, s8, s8, s8, s32);
+
+
 #ifdef VERSION_US
 // 0x81-entry table, DMA-loaded by func_8F1027F8 and given defaults by
 // func_8F100E78. This TU owns it: as1 shares one lui for
@@ -23,10 +40,10 @@ extern u8 D_1000000[];
 
 u32 D_8F103900[] = {
     0x0C00FFFF, 0x05000000, 0x0B00001E, 0x00000000, 0x014000F0, 0x00000000, 0x0000000A, 0x000004E2,
-    0x05000000, 0x0D000000, 0x05000000, 0x14000000, 0x002D0019, 0xFFFFFF28, 0x08000000, (u32)func_8F10008C,
-    0x00000000, 0x14000000, 0x002D0019, 0x80808028, 0x08000000, (u32)func_8F1000F4, 0x00000000, 0x16646464,
-    0x0F000003, 0x05000000, 0x0A000000, (u32)&D_80126420, 0x06000000, 0x06000000, 0x06000000, 0x06000000,
-    (u32)D_1000000,
+    0x05000000, 0x0D000000, 0x05000000, 0x14000000, 0x002D0019, 0xFFFFFF28, 0x08000000, PORT_N64_FUNC(0x8F10008C) /* func_8F10008C */,
+    0x00000000, 0x14000000, 0x002D0019, 0x80808028, 0x08000000, PORT_N64_FUNC(0x8F1000F4) /* func_8F1000F4 */, 0x00000000, 0x16646464,
+    0x0F000003, 0x05000000, 0x0A000000, PORT_N64_DATA(0x80126420) /* D_80126420 */, 0x06000000, 0x06000000, 0x06000000, 0x06000000,
+    0x01000000 /* D_1000000 */,
 };
 s32 D_8F103984 = 1;
 s32 D_8F103988 = -1;
@@ -511,8 +528,8 @@ void func_8F100C64(f32 arg0, void *arg1) {
 
     Vec3f_SetComponentsDuplicate(position, 0.0f, 250.0f / arg0, 0.0f);
     Camera_ComputeEyeFromAngles(position, output, 1.65e+03f / arg0, *(s16 *)((u8 *)arg1 + 0), *(s16 *)((u8 *)arg1 + 2));
-    func_80038E14(*(s32 *)((u8 *)(u32)D_8F1DECA4 + 0xC), output[0], output[1], output[2], position[0], position[1], position[2], 0);
-    GeoCamera_SetPerspective((void *)(u32)*(s32 *)((u8 *)(u32)D_8F1DECA4 + 0xC), 30.0f, 100.0f / arg0, 12800.0f / arg0);
+    func_80038E14(*(s32 *)((u8 *)PORT_N64_DATA(0x8F1DECA4) /* D_8F1DECA4 */ + 0xC), output[0], output[1], output[2], position[0], position[1], position[2], 0);
+    GeoCamera_SetPerspective((void *)(u32)*(s32 *)((u8 *)PORT_N64_DATA(0x8F1DECA4) /* D_8F1DECA4 */ + 0xC), 30.0f, 100.0f / arg0, 12800.0f / arg0);
 }
 #endif
 
@@ -535,7 +552,7 @@ void func_8F100D58(s32 arg0, void *arg1) {
 
 #ifdef VERSION_US
 extern void func_8004D1FC(u8 *);
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 void func_8F100DCC(void *arg0, void *arg1) {
     u8 *sp3C;
     void *temp_s0;
@@ -544,7 +561,7 @@ void func_8F100DCC(void *arg0, void *arg1) {
     *(u16 *)((u8 *)arg1 + 4) = (u16)(*(u16 *)((u8 *)arg1 + 4) & 0xFFFD);
     temp_s0 = arg1;
     func_8004D1FC(sp3C);
-    func_80044270(*(s16 *)((u8 *)temp_s0 + 0), *(s16 *)((u8 *)temp_s0 + 2),
+    GfxRect_DrawTextured(*(s16 *)((u8 *)temp_s0 + 0), *(s16 *)((u8 *)temp_s0 + 2),
         (s16)(*(u16 *)(u32)sp3C / 2), (s16)(*(u16 *)((u8 *)sp3C + 2) / 2), 0, 0, 0x800, 0x800, 0);
 }
 #endif
@@ -599,15 +616,15 @@ extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_8003F018(void *);
 extern void func_80037E3C(void *, void *, void *);
 extern s32 func_80041FD0(s32, u16, Fragment69PackedState, s32);
-extern s32 func_80040E80(void *, void *);
+extern s32 process_geo_layout(void *, void *);
 extern f32 func_8004B888(s32);
-extern s32 func_80041C98(s32);
-extern void func_80041E2C(void);
+extern s32 PokeIcon_AllocLoadContext(s32);
+extern void PokeIcon_InitResourceArchives(void);
 extern s32 func_800428F8(s32);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern s32 func_8003F2C4(s32, u8 *, s32);
-extern s32 func_8003F3BC(u8 *, s32);
+extern s32 ModelAnim_SetResourceAnimation(s32, u8 *, s32);
+extern s32 ModelAnim_SetEventTrack(u8 *, s32);
 extern void func_800476A0(void *, s32);
 extern void func_800476FC(void *, s32);
 extern s32 func_8004C990(s32, s32);
@@ -619,7 +636,7 @@ void func_8F100E78(void) {
     s32 i;
 
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    D_8F1DECA4 = func_80040E80(pool, D_8F103900);
+    D_8F1DECA4 = process_geo_layout(pool, D_8F103900);
     MainPool_FinalizeAllocation(pool);
     D_8F1DEE58 = 0;
     D_8F1DEE18 = 0;
@@ -637,8 +654,8 @@ void func_8F100E78(void) {
     func_8003F018(&D_8F1DECA8);
     func_8F100D58(D_8F1DEE24, &D_8F1DECCC);
     func_80037E3C(&D_8F1DECA8, func_8F100020, NULL);
-    D_8F1DECA0 = (Unk8F101318_AnimRec *)func_80041C98(5);
-    func_80041E2C();
+    D_8F1DECA0 = (Unk8F101318_AnimRec *)PokeIcon_AllocLoadContext(5);
+    PokeIcon_InitResourceArchives();
     D_8F1DEE34 = 0;
     func_80041FD0((s32)D_8F1DECA0, D_8F1DEE26, *(Fragment69PackedState *)&D_8F1DEE44, 0);
     func_800428F8((s32)D_8F1DECA0);
@@ -646,8 +663,8 @@ void func_8F100E78(void) {
     D_8F1DEE3C = D_8F1DEE38 = 0;
     func_8003F1DC(&D_8F1DECA8);
     func_8003F114(&D_8F1DECA8, 0, D_8F1DEE26, *(void **)(*(s32 *)(*(s32 *)((u8 *)D_8F1DECA0 + 0x38) + 8)));
-    func_8003F2C4((s32)D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
-    func_8003F3BC(&D_8F1DECA8, D_8F1DEE38);
+    ModelAnim_SetResourceAnimation((s32)D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
+    ModelAnim_SetEventTrack(&D_8F1DECA8, D_8F1DEE38);
     if (D_8F1DEE24 != 0) {
         D_8F1DEE4C = func_8004B888(D_8F1DEE24);
     } else {
@@ -1014,8 +1031,8 @@ extern s32 D_8F1DEE28;
 extern s32 D_8F1DEE2C;
 extern s32 D_8F1DEE38;
 extern s32 D_8F1DEE3C;
-extern s32 func_8003F2C4(s32, u8 *, s32);
-extern s32 func_8003F3BC(u8 *, s32);
+extern s32 ModelAnim_SetResourceAnimation(s32, u8 *, s32);
+extern s32 ModelAnim_SetEventTrack(u8 *, s32);
 
 
 
@@ -1048,11 +1065,11 @@ void func_8F101DA0(void) {
     func_8F100C64(D_8F1DEE4C, &D_8F1DEE50);
     if (D_80087200->buttonsPressed & 0x20) {
         D_8F1DEE28 = D_8F1DEE2C;
-        func_8003F2C4(D_8F1DECA0, &D_8F1DECA8, -1);
-        func_8003F2C4(D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
+        ModelAnim_SetResourceAnimation(D_8F1DECA0, &D_8F1DECA8, -1);
+        ModelAnim_SetResourceAnimation(D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
         D_8F1DEE38 = D_8F1DEE3C;
-        func_8003F3BC(&D_8F1DECA8, -1);
-        func_8003F3BC(&D_8F1DECA8, D_8F1DEE38);
+        ModelAnim_SetEventTrack(&D_8F1DECA8, -1);
+        ModelAnim_SetEventTrack(&D_8F1DECA8, D_8F1DEE38);
     }
     if (D_80087200->buttonsPressed & 0x1000) {
         if (D_8F103988 == -1) {
@@ -1184,7 +1201,7 @@ extern void *D_8F1DECB4;
 extern u8 D_8F1DECA8;
 extern s32 D_8F1DEE38;
 extern s32 D_8F1DEE3C;
-extern void ModelAnim_SetEventTrack(u8 *, s32);
+extern s32 ModelAnim_SetEventTrack(u8 *, s32);
 void func_8F102394(void) {
     void *object;
     void *temp_v0;
@@ -1648,8 +1665,8 @@ void func_8F102FB4(s32 arg0, s32 arg1) {
             // unchanged.
             z = D_8F1DEE38;
             D_8F1DEE3C = z + z;
-            func_8003F2C4(D_8F1DECA0, &D_8F1DECA8, z);
-            func_8003F3BC(&D_8F1DECA8, D_8F1DEE38);
+            ModelAnim_SetResourceAnimation(D_8F1DECA0, &D_8F1DECA8, z);
+            ModelAnim_SetEventTrack(&D_8F1DECA8, D_8F1DEE38);
             if (D_8F1DEE24 != 0) {
                 D_8F1DEE4C = func_8004B888(D_8F1DEE24);
             } else {
@@ -1667,9 +1684,9 @@ void func_8F102FB4(s32 arg0, s32 arg1) {
             }
         } else {
             D_8F1DEE28 = -1;
-            func_8003F2C4(D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
+            ModelAnim_SetResourceAnimation(D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
             D_8F1DEE38 = -1;
-            func_8003F3BC(&D_8F1DECA8, D_8F1DEE38);
+            ModelAnim_SetEventTrack(&D_8F1DECA8, D_8F1DEE38);
         }
     }
 }
@@ -1864,7 +1881,7 @@ s32 func_8F1037C4(s32 arg0, s32 arg1) {
 
     main_pool_push_state(0x4D444C56); // 'MDLV'
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    sp34 = func_800082E0(0, 1, 3, 1, 2, 1);
+    sp34 = StageContext_Allocate(0, 1, 3, 1, 2, 1);
     func_8004C09C(11);
     func_8004C8C0(51);
     func_8004C8C0(50);
@@ -1876,7 +1893,7 @@ s32 func_8F1037C4(s32 arg0, s32 arg1) {
         var_s1 += 0xC80;
     } while (var_s0 != 280);
     func_80047588(63, 0);
-    Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
+    Asset_LoadToSegment((0x01000000 /* D_1000000 */ & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_8F100E78();
     func_80008514(sp34);
     func_8F1036F4();

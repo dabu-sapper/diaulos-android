@@ -1,11 +1,17 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 GbSave_GetRecordCapacity(s32);
+s32 func_800532C4(s32);
+s32 func_8005CB38(s32, s32);
+void* mem_pool_alloc(void*, s32);
+
+
 
 #ifdef VERSION_US
 #include "global.h"
 
 extern u8 D_88A01C40[];
-extern void _bzero(void *, s32);
 extern u8 *func_8006218C(s32, s32, s32, s32);
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
 extern s32 func_8006229C(u8 *);

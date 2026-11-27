@@ -1,6 +1,10 @@
 #include "global.h"
 #include <stdarg.h>
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 main_pool_try_free(s32);
+
+
 
 #ifdef VERSION_US
 struct FontHeightRecord {
@@ -13,7 +17,6 @@ struct FontHeightRecord {
 extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 extern u8 *func_800042C0(u8 *, u8 *, s32, s32);
-extern void _bcopy(const void *, void *, s32);
 extern u32 D_437670;
 extern u32 D_437750;
 extern u8 *D_80126F50;
@@ -322,7 +325,7 @@ s32 func_80047158(s32 arg0) {
 }
 /* mkdraft:func_80047158 end */
 
-extern void *memcpy(void *, const void *, s32); void *func_800471B4(void *dest, const void *src, s32 size) { return (u8 *)memcpy(dest, src, size) + size; }
+void *func_800471B4(void *dest, const void *src, s32 size) { return (u8 *)memcpy(dest, src, size) + size; }
 
 extern u16 D_80094FB4;
 extern s32 func_8003514C(void);
@@ -490,7 +493,6 @@ u8 *func_80047558(s32 arg0, s32 arg1) {
 }
 
 void func_80047670(void);
-extern void _bzero(void *, s32);
 extern s32 main_pool_alloc_with_func(s32, s32, s32, s32);
 u8 *func_80047588(s32 flags, s32 side) {
     D_80126F50 = (u8 *)main_pool_alloc_with_func(0x80, side, 0x50524E54, (s32)func_80047348);
@@ -518,7 +520,6 @@ void func_80047670(void) {
 
 void Font_EnableLineBreak(void) { D_80126F50[0x7A] = (u8)(D_80126F50[0x7A] & ~4); }
 
-extern void _bzero(void *, s32);
 void func_800476A0(u8 *arg0, s32 arg1) {
     s32 index;
 
@@ -843,7 +844,6 @@ struct FontItemGroup {
     u8 unk08[8];
 };
 extern void *Util_Malloc(s32);
-extern void _bzero(void *, s32);
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 void func_8004803C(u8 *state, u8 *input, s32 *x, s32 y, s32 append) {
@@ -1257,7 +1257,6 @@ void func_80049064(s32 x, s32 y, s32 mode, const char *text) {
 
 extern void *Util_Malloc(s32);
 extern void Util_Free(void *);
-extern s32 _Printf(void *(*)(void *, const void *, s32), void *, const char *, va_list);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 s32 func_80049148(s32 font, s32 flags, const char *format, ...) {
     const s32 renderFlag = 0;

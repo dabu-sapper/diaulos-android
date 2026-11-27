@@ -1,6 +1,10 @@
 #include "global.h"
 #include "14640.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32* func_8001A4C0(s32, s32);
+
+
 #ifdef VERSION_US
 s32 func_80013A40(u32 devAddr, u8 *ramAddr, u32 size, s32 medium) {
     AudioFrameDmaReq *req;
@@ -437,7 +441,7 @@ s32 func_80014A5C(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 extern u8 D_8011BE90[];
-extern void func_8001CA3C(void *);
+extern void AudioSequence_Disable(void *);
 extern void func_8001F7F0(void *);
 /* Bitfield view of the slot byte at offset 0: bit 7 is set and bit 6 cleared
    when the slot becomes active (the 0x80/0xBF masks in this function). */
@@ -450,7 +454,7 @@ s32 func_80014AA8(s32 arg0, s32 arg1, s32 arg2) {
     s32 result;
 
     obj = *(u8 **)(D_8011BE90 + arg0 * 4 + 0x604C);
-    func_8001CA3C(obj);
+    AudioSequence_Disable(obj);
     value = 0xFF;
     index = *(u16 *)(*(u8 **)(D_8011BE90 + 0x2BD0) + arg1 * 2);
     count = (*(u8 **)(D_8011BE90 + 0x2BD0))[index++];
@@ -584,7 +588,6 @@ extern s32 func_80010ABC(s32, s32, s32, s32);
 extern SoundFont *D_8011EA68;
 extern s32 func_80015148(s32, s32);
 extern s32 func_8001519C(s32);
-extern void _bcopy(const void *, void *, s32);
 s32 func_80014E68(s32 arg0, s32 arg1, void *arg2) {
     u32 size;
     AudioTable *table;
@@ -862,7 +865,7 @@ void func_80015570(s32 a0, s32 a1, s32 a2, s32 a3) {}
 
 // Same code as Majora's Mask AudioLoad_Dma (src/audio/lib/load.c). D_8008FA70 is the DMA
 // handler function pointer that func_80015A40 sets.
-extern s32 D_8008FA70;
+extern uintptr_t D_8008FA70; // PORT: function pointer (s32 in the decomp)
 s32 func_80015584(void *arg0, s32 priority, s32 direction, s32 devAddr, s32 ramAddr, s32 size,
                   void *reqQueue, s32 medium, void *dmaFuncType) {
     OSIoMesg *mesg = arg0;
@@ -1044,7 +1047,7 @@ extern s32 func_80017070(s32);
 extern void func_80016624(s32);
 void func_80015A10(s32 arg0) { func_80016148(arg0); func_80017070(arg0); func_80016624(arg0); }
 
-extern s32 D_8008FA70; void func_80015A40(s32 value) { D_8008FA70 = value; }
+extern uintptr_t D_8008FA70; void func_80015A40(uintptr_t value) { D_8008FA70 = value; }
 
 extern s32 D_8008FA74; void func_80015A4C(s32 value) { D_8008FA74 = value; }
 
@@ -2091,7 +2094,7 @@ void func_800179B4_padding(void) {}
 void func_800179B4_padding2(void) {}
 
 // File data before func_800179CC's static, in retail order (rom.yaml .data window 0x90670).
-s32 D_8008FA70 = (s32)osEPiStartDma;
+uintptr_t D_8008FA70 = (uintptr_t)osEPiStartDma; // PORT: function pointer (s32 in the decomp)
 s32 D_8008FA74 = 0;
 s32 D_8008FA78 = 0;
 
@@ -2111,7 +2114,6 @@ void func_800179CC(s32 arg0, s32 arg1, s8 *arg2) {
 }
 
 extern OSMesgQueue D_800D1320;
-extern s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 extern u8 D_800D1378;
 void func_80017A38(void) {
     struct { s32 pad; void *value[2]; } sp20;

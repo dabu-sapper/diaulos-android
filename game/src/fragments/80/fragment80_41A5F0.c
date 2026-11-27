@@ -19,7 +19,7 @@ typedef struct Fragment80DamageContext {
     u32 *parameters;
     u8 *attacker, *defender;
 } Fragment80DamageContext;
-typedef char Fragment80DamageContextSizeCheck[sizeof(Fragment80DamageContext)==32 ? 1 : -1];
+typedef char Fragment80DamageContextSizeCheck[sizeof(Fragment80DamageContext)==32 ? 1 : PORT_N64_LAYOUT_CHECK];
 extern s32 Species_HasType_fragment80(u8 *, s32);
 extern u8 func_8006397C(u8);
 extern u8 func_800639C0(u8);

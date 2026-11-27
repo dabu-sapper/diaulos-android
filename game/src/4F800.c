@@ -781,7 +781,6 @@ extern s32 D_801281B4;
 extern u8 D_815097B0[];
 extern u8 D_800CD020[];
 extern void *func_80003240();
-extern void __osSetFpcCsr();
 extern void Sched_InitClientQueue();
 extern void func_80005568();
 extern void func_80004F34();
@@ -837,7 +836,6 @@ extern s32 func_80062304(u8 *);
 extern s32 func_8004C09C(u16);
 extern u8 *func_8004D878(u8 *, s32, u8 *);
 extern void func_8004C398(void);
-extern void _bzero(void *, s32);
 // Builds six 40-by-40 RGBA16 party-icon slots for the GB Tower state at +0x2204.
 // Deck_ReadEntries supplies the party records; func_8004D878 renders each icon.
 //@src/615D0.c

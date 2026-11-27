@@ -1,5 +1,20 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void Font_DisableTwoCycleTexturing(void);
+void Font_EnableTwoCycleTexturing(void);
+void GeoRender_AdvanceFrameCounter(void);
+void StageContext_SetClearColor(u16);
+s32 StageFade_StartFromTransparent(s32);
+void func_800495F8(s32, s32, s32, const char*, ...);
+void func_800496A4(s32, s32);
+void func_8004972C(s32, s32, s32, s32);
+void func_800497E4(s32, s32, s32, s32);
+void func_800498C4(void);
+void func_800499EC(void);
+void* func_8004C874(s32, s32);
+
+
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
@@ -762,10 +777,10 @@ extern s32 D_83503BA8;
 extern s32 D_83503F50;
 extern u8 D_83503F58[];
 extern void GfxImage_FillCurrent(void *, u16);
-extern void func_8000766C(Gfx **, s32, s32, s32, s32);
+extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern void func_80008648(void);
-extern void func_800088DC(void);
-extern void func_8003C6B8(u8 *);
+extern void BgStage_DrawFrame(void);
+extern void Geo_RenderRootNode(u8 *);
 extern void func_800468A0(s32);
 extern void func_83501D3C(void);
 extern void func_83501DC0(void);
@@ -774,11 +789,11 @@ extern void func_87F0DFB4(void *);
 
 
 void func_83502EF0(void) {
-    func_800088DC();
+    BgStage_DrawFrame();
     if (D_83503F50 == 0) {
         GfxImage_FillCurrent(&D_800D0510, 1);
     } else {
-        func_8000766C(&D_800D0510, 0, 0, 0x280, 0x1E0);
+        GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 0x280, 0x1E0);
         func_800468A0(D_83503F50);
     }
     /* Case labels are listed out of numeric order: ido emits the compare chain in
@@ -809,7 +824,7 @@ void func_83502EF0(void) {
             break;
     }
     GeoRender_AdvanceFrameCounter();
-    func_8003C6B8(D_83503F54);
+    Geo_RenderRootNode(D_83503F54);
     func_87F0DFB4(&D_83503F58);
     func_80008648();
 }

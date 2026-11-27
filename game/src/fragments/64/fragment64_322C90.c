@@ -17,7 +17,7 @@ extern void *process_geo_layout(void *, void *);
 extern s32 func_8004C8C0(u16);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_87F08E3C(void *, s32);
-extern void *func_80037E9C(void *, void *);
+extern void *GeoNode_CreateContainer(void *, void *);
 extern void func_87F0252C(void *, void *, u8 *, s32);
 
 void func_87F00030(void) {
@@ -34,7 +34,7 @@ void func_87F00030(void) {
     func_8004C8C0(360);
     *(s32 *)((u8 *)D_87F11768 + 24) = func_87F08E3C((void *)func_8004C990(360, 0), 0x0F000000);
     *(s32 *)((u8 *)D_87F11768 + 28) = func_87F08E3C((void *)func_8004C990(360, 3), 0x0F000000);
-    func_80037E9C(NULL, D_87F11750);
+    GeoNode_CreateContainer(NULL, D_87F11750);
     func_87F0252C(D_87F11750, (u8 *)D_87F11768 + 32, (u8 *)D_87F11768 + 52, 1);
 }
 
@@ -118,7 +118,7 @@ void func_87F00138(void) {
 extern Gfx *D_800D0510;
 extern s32 D_87F0F5EC[];
 extern u8 *func_8004CA60(u8 *);
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 
 
 
@@ -142,7 +142,7 @@ void func_87F003F8(s32 arg0, s32 arg1) {
             gDPSetCombine(D_800D0510++, 0x30FFFF, 0x5FFEF238);
             gSPSegment(D_800D0510++, 15, func_8004CA60((u8 *)handle));
             gSPDisplayList(D_800D0510++, display_list);
-            func_8003CD84();
+            GeoRender_ApplyMaterialState();
         }
     }
 }

@@ -1,4 +1,11 @@
 #include "global.h"
+
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s8* HAL_Strcpy(s8*, s8*);
+s32 func_8004D150(s32, s32, s32, s32, s32, s32);
+void func_81600A34(u8*, void*, s32, s32, s32, s32, s32);
+void func_81801420(void);
+
 extern s32 func_800472E0(s32);
 extern void func_81607408(void);
 extern f32 D_8280283C, D_82802840;
@@ -403,7 +410,6 @@ loop:
 }
 
 /* mkdraft:func_82801510 begin */
-extern void _bzero(void *, s32);
 extern s32 func_8004C8C0(u16);
 extern void func_80054210(void *);
 extern s32 func_80055948(s32);
@@ -847,7 +853,7 @@ void func_828020C4(u8 *arg0)
 }
 /* mkdraft:func_828020C4 end */
 
-extern void func_80006F70(Gfx **, s32, s32, s32, s32);
+extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
 extern void func_81603598(s32, s32, s32, s32, f32);
 extern void func_81608918(s32, s32, void *);
 extern f32 func_818014A8(void);
@@ -887,7 +893,7 @@ void func_82802224(u8 *arg0, void *arg1) {
                 }
             }
             if (kind[24] != 2) {
-                func_80006F70(&D_800D0510, 0, 0, 640, 145);
+                Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 145);
                 func_81603598(x, y - 73, ((s32 *)(arg0 + 100))[i], i, 1.0f);
                 func_81607408();
             }

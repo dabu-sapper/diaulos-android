@@ -1,5 +1,10 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_800086A4(s32);
+void func_80064D28(void);
+
+
 
 #ifdef VERSION_US
 void func_86100020(s8 *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4) {
@@ -182,7 +187,7 @@ void func_86100790(void) {
 /* mkdraft:func_86100790 end */
 
 extern s32 func_87F0C930(s32);
-extern s32 func_87F0A098(void *, void *, s32, u32, u32, u32, u32);
+extern s32 Fragment64_StartPlayerPanel(void *, void *, s32, u32, u32, u32, u32);
 extern s32 D_8610AD20;
 void func_861007D8(void) {
     s32 v0 = *(s32 *)&D_8610AD20;
@@ -192,7 +197,7 @@ void func_861007D8(void) {
     }
     *(s32 *)((u8 *)(u32)v0 + 0x97DC) = 1;
     v0 = *(s32 *)&D_8610AD20;
-    func_87F0A098((void *)((u8 *)(u32)v0 + 0x9704), (void *)*(s32 *)((u8 *)(u32)v0), 0,
+    Fragment64_StartPlayerPanel((void *)((u8 *)(u32)v0 + 0x9704), (void *)*(s32 *)((u8 *)(u32)v0), 0,
                   *(u32 *)((u8 *)(u32)v0 + 0x708) & 0x100000,
                   *(u32 *)((u8 *)(u32)v0 + 0x894) & 0x100000,
                   *(u32 *)((u8 *)(u32)v0 + 0xA20) & 0x100000,
@@ -282,12 +287,12 @@ void func_861008E8(void) {
     }
 }
 
-extern void *func_87F0A3E8(void *);
+extern void *Fragment64_UpdateBounceAndConfirm(void *);
 extern void func_86109394(void);
 extern void func_861094BC(s32);
 void func_86100A58(void) {
     func_86109394();
-    if (func_87F0A3E8((void *)((u8 *)(u32)D_8610AD20 + 0x9704)) != NULL) {
+    if (Fragment64_UpdateBounceAndConfirm((void *)((u8 *)(u32)D_8610AD20 + 0x9704)) != NULL) {
         if (*(u8 *)((u8 *)(u32)*(s32 *)((u8 *)(u32)D_8610AD20) + 0x2180) == 1) {
             func_861094BC(2);
         } else {
@@ -1484,7 +1489,7 @@ void func_86103B74(void) {
 
 void func_86103C48(void) {
     extern void func_86104BEC(void *node);
-    extern s32 func_8003F210(void *model, s32 anim);
+    extern void ModelAnim_SetAnimation(void *, s32);
     f32 random;
     u8 *model;
     u8 *node;
@@ -1531,7 +1536,7 @@ void func_86103C48(void) {
         if (duration < *(s32 *)((u8 *)D_87F119DC + 28)) {
             *(s32 *)((u8 *)D_87F119DC + 12) &= ~0x400000;
             if (*(s32 *)((u8 *)D_87F119DC + 12) & 0x100000) {
-                func_8003F210(model, 6);
+                ModelAnim_SetAnimation(model, 6);
                 ModelAnim_SetFrame(model, func_8003570C() % 26);
             }
         }
@@ -1564,10 +1569,10 @@ void func_86103C48(void) {
                 *(s32 *)((u8 *)D_87F119DC + 12) |= 0x200000;
                 *(s16 *)(model + 32) = (s16)(func_8003570C() & 0xFFFF);
             }
-            func_8003F210(model, 9);
+            ModelAnim_SetAnimation(model, 9);
             (*(s16 **)(model + 68))[3] = 49;
         } else {
-            func_8003F210(model, 8);
+            ModelAnim_SetAnimation(model, 8);
             if (ModelAnim_IsFinished(model)) ModelAnim_SetFrame(model, 14);
         }
         func_86100874();
@@ -1746,7 +1751,7 @@ void func_86104BEC(void *arg0) {
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F1DC(void *);
-extern s32 func_8003F210(void *, s32);
+extern void ModelAnim_SetAnimation(void *, s32);
 extern void func_80035A10(f32 *);
 extern void func_86109EAC(void *, s32, s32);
 extern void func_86104A3C(void);
@@ -1764,7 +1769,7 @@ void func_86104CAC(void) {
             model = record + 36;
             func_8003F1DC(model);
             func_8003F114(model, 0, -1, *(s32 *)((u8 *)D_8610AD20 + i * 4 + 1740));
-            func_8003F210(model, 2);
+            ModelAnim_SetAnimation(model, 2);
             ModelAnim_SetFrame(model, (s16)(func_8003570C() % 10));
             *(u8 **)pool = record;
             if ((*(u8 *)(*(u8 **)D_8610AD20 + 8578) & (1 << i)) != 0) {
@@ -1914,7 +1919,7 @@ extern s32 D_8610AD20;
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F1DC(void *);
-extern s32 func_8003F210(void *, s32);
+extern void ModelAnim_SetAnimation(void *, s32);
 extern void func_87F06430(void *, s32);
 
 
@@ -1932,7 +1937,7 @@ void func_86105508(void) {
             // Model at +0x24; the +0x6CC table holds this record's model id.
             func_8003F1DC(record + 0x24);
             func_8003F114(record + 0x24, 0, -1, *(s32 *)(*(s32 *)&D_8610AD20 + var_s2 * 4 + 0x6CC));
-            func_8003F210(record + 0x24, 2);
+            ModelAnim_SetAnimation(record + 0x24, 2);
             ModelAnim_SetFrame(record + 0x24, (s16)(func_8003570C() % 10));
             func_87F06430(record + 0x48, var_s2);
             *(f32 *)(record + 0x5C) = 0.025f;
@@ -2102,7 +2107,7 @@ extern u8 D_8610A10C;
 extern s32 D_8610AD20;
 extern void *D_87F119DC;
 extern s32 func_80001FF0(void);
-extern void func_800279C4(s32);
+extern void Audio_PlayDefaultSound(s32);
 extern void func_861072AC(f32);
 
 
@@ -2156,12 +2161,12 @@ void func_86105CD8(void) {
                            (*(f32 *)((u8 *)(u32)D_8610AD20 + 0x9774) * 0.5f)) * 2;
             if (func_80001FF0() == period || period == func_80001FF0() * 2 ||
                 period == func_80001FF0() * 3) {
-                func_800279C4(0xCF00);
+                Audio_PlayDefaultSound(0xCF00);
             }
             // FAKE: the dead D_8610AD20 * 0 operand steers IDO's colouring of the
             // address web; `period == 0` scores 135 instead of 0.
             if (period == (u32)D_8610AD20 * 0) {
-                func_800279C4(0xCF06);
+                Audio_PlayDefaultSound(0xCF06);
             }
         }
     }
@@ -2812,7 +2817,7 @@ extern s32 main_pool_get_available(void);
 extern void *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern s32 func_8004DDF4(s32);
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
 extern s32 func_87F08E3C(void *, s32);
@@ -2820,11 +2825,11 @@ extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 extern Func86107A20Tint func_87F0AD50(s32, s32, s32);
 extern void *func_8004DFEC(s32, s32, Func86107A20Tint);
 extern void ModelRenderer_InitDisplayRoots(void);
-extern void func_80037E9C(s32, void *);
+extern void GeoNode_CreateContainer(s32, void *);
 extern void func_861075DC(void);
 extern void func_86107360(void);
-extern void func_80041E2C(void);
-extern s32 func_80041C98(s32);
+extern void PokeIcon_InitResourceArchives(void);
+extern s32 PokeIcon_AllocLoadContext(s32);
 extern Func86107A20Tint D_8610A1E4;
 extern void func_80041FA0(s32, s32, Func86107A20Tint);
 extern void func_800428F8(s32);
@@ -2870,10 +2875,10 @@ void func_86107A20(void) {
         func_87F08E3C((void *)func_8004C990(0xDD, D_8610A10C), 0x0F000000);
     func_8004DDF4(0x6E);
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    *(s32 *)((u8 *)D_8610AD20 + 0x38) = func_80040E80((s32)pool, D_8610A114);
-    *(s32 *)((u8 *)D_8610AD20 + 0x6C0) = func_80040E80((s32)pool, D_8610A8F8);
-    *(s32 *)((u8 *)D_8610AD20 + 0x6C4) = func_80040E80((s32)pool, D_8610A9D8);
-    *(s32 *)((u8 *)D_8610AD20 + 0x6C8) = func_80040E80((s32)pool, D_8610A0D8);
+    *(s32 *)((u8 *)D_8610AD20 + 0x38) = process_geo_layout((s32)pool, D_8610A114);
+    *(s32 *)((u8 *)D_8610AD20 + 0x6C0) = process_geo_layout((s32)pool, D_8610A8F8);
+    *(s32 *)((u8 *)D_8610AD20 + 0x6C4) = process_geo_layout((s32)pool, D_8610A9D8);
+    *(s32 *)((u8 *)D_8610AD20 + 0x6C8) = process_geo_layout((s32)pool, D_8610A0D8);
     *(s32 *)((u8 *)D_8610AD20 + 0x6DC) = WidgetTree_RunMessagePanelSilent((s32)pool, 0x6E);
     MainPool_FinalizeAllocation(pool);
     for (i = 0; i < 4; i++) {
@@ -2884,13 +2889,13 @@ void func_86107A20(void) {
         MainPool_FinalizeAllocation(pool);
     }
     ModelRenderer_InitDisplayRoots();
-    func_80037E9C(0, &D_8610ACF0);
-    func_80037E9C(0, &D_8610AD08);
+    GeoNode_CreateContainer(0, &D_8610ACF0);
+    GeoNode_CreateContainer(0, &D_8610AD08);
     func_861075DC();
     func_86107360();
-    func_80041E2C();
+    PokeIcon_InitResourceArchives();
     for (i = 0; i * 4 < 4; i++) {
-        *(s32 *)((u8 *)D_8610AD20 + i * 4 + 0x6E4) = func_80041C98(1);
+        *(s32 *)((u8 *)D_8610AD20 + i * 4 + 0x6E4) = PokeIcon_AllocLoadContext(1);
     }
     func_80041FA0(*(s32 *)((u8 *)D_8610AD20 + 0x6E4), 0x7C, D_8610A1E4);
     func_800428F8(*(s32 *)((u8 *)D_8610AD20 + 0x6E4));
@@ -3680,7 +3685,7 @@ void func_86109F58(void) {
 
 extern s32 main_pool_get_available(void);
 extern void *MainPool_AllocState(s32, s32);
-extern void *process_geo_layout(void *, void *);
+extern s32 process_geo_layout(s32, void *);
 extern void MainPool_FinalizeAllocation(void *);
 extern void *func_87F08DF8(void *, f32, f32, s32);
 extern void func_87F0252C(void *, void *, void *, s32);

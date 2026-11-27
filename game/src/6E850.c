@@ -585,7 +585,8 @@ void func_8006EB54(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAni
 #endif
 
 #ifdef VERSION_US
-extern void func_8006E944_weight(f32 (*)[4], void *, f32);
+extern void func_8006E944(f32 (*arg0)[4], void *arg1, BlendWeight1F arg2);
+#define func_8006E944(a, b, w) func_8006E944((a), (b), (BlendWeight1F){ (w) }) // PORT: callers pass the f32 the struct wraps
 
 void func_8006ED10(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAnimVertex *out) {
     s32 i;
@@ -612,7 +613,7 @@ void func_8006ED10(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAni
                 func_8006E858(transforms, &vertex->position, D_8009F1E4[func_8006DE08(classes, i)]);
                 break;
             case 5:
-                func_8006E944_weight(transforms, &vertex->position, D_8009F1E4[func_8006DDE8(classes, i)]);
+                func_8006E944(transforms, &vertex->position, D_8009F1E4[func_8006DDE8(classes, i)]);
                 break;
             case 2:
                 blend = &vertex->position;

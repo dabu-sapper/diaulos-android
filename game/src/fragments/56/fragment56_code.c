@@ -1,5 +1,21 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 Fragment64_UpdateBounceAndConfirm(void*);
+u8 StageContext_GetFadeMode(void);
+s32 StageFade_StartFromOpaque(s32);
+void func_800086A4(s32);
+void func_80021ED8(s32);
+void func_80064D28(void);
+void func_81900214(s32);
+void func_87F00688(void);
+u32 func_87F006AC(void);
+s32 func_87F006BC(void);
+void func_87F02328(void);
+s32 func_87F0C6F4(void*);
+void func_87F0D5B8(u8*);
+
+
 
 #ifdef VERSION_US
 s32 func_86800020(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -14,7 +30,7 @@ extern s32 D_8680863C;
 extern s32 D_8682F2A8;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 extern Gfx *D_800D0510;
 extern s32 func_86800020(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void Fragment56_TextureFadeCallback(s32 event, void *arg1) {
@@ -42,7 +58,7 @@ void Fragment56_TextureFadeCallback(s32 event, void *arg1) {
         gDPSetCombine(D_800D0510++, 0xFF97FF, 0xFFFCFE38);
         gSPSegment(D_800D0510++, 15, func_8004CA60((u8 *)asset));
         gSPDisplayList(D_800D0510++, D_8680863C);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
         if (*(s32 *)((u8 *)&D_8682F2A8 + 0xC) == 0 && D_8682F2A8 < 9) {
             (*(u32 *)(node + 0x14))++;
         }
@@ -57,7 +73,7 @@ extern s32 D_86808640;
 extern s32 D_8682F2B4;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 extern Gfx * D_800D0510;
 void Fragment56_AnimatedTextureCallback(s32 event, void *node) {
     s32 asset;
@@ -76,7 +92,7 @@ void Fragment56_AnimatedTextureCallback(s32 event, void *node) {
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
         gSPSegment(D_800D0510++, 15, func_8004CA60((u8 *)D_86808644));
         gSPDisplayList(D_800D0510++, D_86808640);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
 }
 
@@ -685,7 +701,7 @@ extern s32 D_86807C7C;
 extern s32 D_86807C80;
 extern s32 D_86807CA0;
 extern s32 D_86807CA4;
-extern s32 func_8003F210(void *, s32);
+extern s32 ModelAnim_SetAnimation(void *, s32);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 struct Func3EC34;
 extern s32 ModelAnim_IsFinished(struct Func3EC34 *);
@@ -739,56 +755,56 @@ s32 func_86801E8C(s32 arg0, void *arg1) {
 if (*(s32 *)(state + 28) == 2) {
 if (D_86807C80 == 0 && mode != 10) {
 *(s32 *)(state + 16) = 1;
-func_8003F210(D_868086C8 + index * 360, 1);
+ModelAnim_SetAnimation(D_868086C8 + index * 360, 1);
 } else { switch (mode) {
 case 0:
  *(s32 *)(state + 16) = 1;
-func_8003F210(D_868086C8 + index * 360, 1);  break;
+ModelAnim_SetAnimation(D_868086C8 + index * 360, 1);  break;
 case 2:
  *(s32 *)(state + 16) = 7;
-func_8003F210(D_868086C8 + index * 360, 7);  break;
+ModelAnim_SetAnimation(D_868086C8 + index * 360, 7);  break;
 case 3:
  *(s32 *)(state + 16) = 5;
-func_8003F210(D_868086C8 + index * 360, 5);  break;
+ModelAnim_SetAnimation(D_868086C8 + index * 360, 5);  break;
 case 11: case 12:
 if (D_86807CA0 == 1) { *(s32 *)(state + 16) = 1;
-func_8003F210(D_868086C8 + index * 360, 1); } break;
+ModelAnim_SetAnimation(D_868086C8 + index * 360, 1); } break;
 } } }
 else if (*(s32 *)(state + 28) == 1) {
 if (D_86807C80 == 0 && mode != 12) {
 *(s32 *)(state + 16) = 3;
-func_8003F210(D_868086C8 + index * 360, 3);
+ModelAnim_SetAnimation(D_868086C8 + index * 360, 3);
 } else { switch (mode) {
 case 0:
  *(s32 *)(state + 16) = 3;
-func_8003F210(D_868086C8 + index * 360, 3);  break;
+ModelAnim_SetAnimation(D_868086C8 + index * 360, 3);  break;
 case 1:
  *(s32 *)(state + 16) = 4;
-func_8003F210(D_868086C8 + index * 360, 4);  break;
+ModelAnim_SetAnimation(D_868086C8 + index * 360, 4);  break;
 case 2:
  *(s32 *)(state + 16) = 8;
-func_8003F210(D_868086C8 + index * 360, 8);  break;
+ModelAnim_SetAnimation(D_868086C8 + index * 360, 8);  break;
 case 10: case 11:
 if (D_86807CA0 == 1) { *(s32 *)(state + 16) = 3;
-func_8003F210(D_868086C8 + index * 360, 3); } break;
+ModelAnim_SetAnimation(D_868086C8 + index * 360, 3); } break;
 } } }
 else if (*(s32 *)(state + 28) == 3) {
 if (D_86807C80 == 0 && mode != 11) {
 *(s32 *)(state + 16) = 2;
-func_8003F210(D_868086C8 + index * 360, 2);
+ModelAnim_SetAnimation(D_868086C8 + index * 360, 2);
 } else { switch (mode) {
 case 0:
  *(s32 *)(state + 16) = 2;
-func_8003F210(D_868086C8 + index * 360, 2);  break;
+ModelAnim_SetAnimation(D_868086C8 + index * 360, 2);  break;
 case 1:
  *(s32 *)(state + 16) = 6;
-func_8003F210(D_868086C8 + index * 360, 6);  break;
+ModelAnim_SetAnimation(D_868086C8 + index * 360, 6);  break;
 case 3:
  *(s32 *)(state + 16) = 9;
-func_8003F210(D_868086C8 + index * 360, 9);  break;
+ModelAnim_SetAnimation(D_868086C8 + index * 360, 9);  break;
 case 10: case 12:
 if (D_86807CA0 == 1) { *(s32 *)(state + 16) = 2;
-func_8003F210(D_868086C8 + index * 360, 2); } break;
+ModelAnim_SetAnimation(D_868086C8 + index * 360, 2); } break;
 } } }
  } }
 mode = *(s32 *)(state + 16);
@@ -798,15 +814,15 @@ Fragment56_UpdateBallisticModels(index);
 if (ModelAnim_IsFinished((struct Func3EC34 *)model)) {
 switch (*(s32 *)(state + 16)) {
 case 5: case 7: case 10: *(s32 *)(state + 16) = 1;
-func_8003F210(model, 1); break;
+ModelAnim_SetAnimation(model, 1); break;
 case 4: case 8: case 12: *(s32 *)(state + 16) = 3;
-func_8003F210(model, 3); break;
+ModelAnim_SetAnimation(model, 3); break;
 case 6: case 9: case 11: *(s32 *)(state + 16) = 2;
-func_8003F210(model, 2); break;
+ModelAnim_SetAnimation(model, 2); break;
 case 13:
 *(s32 *)(state + 28) = 2;
 *(s32 *)(state + 16) = 1;
-func_8003F210(model, 1); break;
+ModelAnim_SetAnimation(model, 1); break;
 }
 }
 mode = *(s32 *)(state + 16);
@@ -833,11 +849,11 @@ typedef struct Fragment56MovingModel {
 
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
-extern void *func_80037E9C(void *, void *);
+extern void *GeoNode_CreateContainer(void *, void *);
 extern s32 func_8004DDF4(s32);
 extern s32 main_pool_get_available(void);
 extern u8 *MainPool_AllocState(s32, s32);
-extern s32 func_80040E80(void *, void *);
+extern s32 process_geo_layout(void *, void *);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern Fragment56Tint func_87F0AD50(s32, s32, s32);
@@ -849,7 +865,7 @@ extern void func_87F03700(void *, s32);
 extern void func_87F034F0(void *, u8 *, s32);
 extern void func_87F01870(void *);
 extern void func_87F09EBC(u8 *, void *);
-extern void func_80041E2C(void);
+extern void PokeIcon_InitResourceArchives(void);
 extern void func_87F024CC(void);
 extern void func_81900020(void *);
 extern void func_8003F03C(void *, void *);
@@ -911,16 +927,16 @@ void func_86802740(void) {
         func_87F0C650(D_86808630);
         func_87F0C694(D_86808630, 0x14);
     }
-    func_80037E9C(NULL, D_868084D0);
+    GeoNode_CreateContainer(NULL, D_868084D0);
     D_8682CCF8 = 0x90;
     func_8004DDF4(D_8682CCF8);
     func_8004DDF4(0x91);
     func_8004DDF4(0xB9);
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    D_868086C4 = func_80040E80(pool, D_86807D08);
+    D_868086C4 = process_geo_layout(pool, D_86807D08);
     D_8682CD10 = (void *)WidgetTree_RunMessagePanelSilent((s32)pool, 0x91);
-    D_8682CD14 = (void *)func_80040E80(pool, D_86807B70);
-    D_8682CCFC = (void *)func_80040E80(pool, D_86807BA4);
+    D_8682CD14 = (void *)process_geo_layout(pool, D_86807B70);
+    D_8682CCFC = (void *)process_geo_layout(pool, D_86807BA4);
     MainPool_FinalizeAllocation(pool);
     for (i = 0; i < 4; i++) {
         *(s32 *)(GROUP(i) + 0x2C) = 0x90;
@@ -960,12 +976,12 @@ void func_86802740(void) {
     func_87F034F0(D_87F15B70, D_868085E8, 0x28);
     func_87F01870(SAVE);
     func_87F09EBC(D_868084F0, SAVE);
-    func_80041E2C();
+    PokeIcon_InitResourceArchives();
     func_87F024CC();
     Fragment56_InitStateRecords();
     D_8682F2FC = D_86807C54 / D_86807C50;
     D_8682F304 = D_8682F2FC * 7.0 + D_86807C4C;
-    func_80037E9C(NULL, D_868084D0);
+    GeoNode_CreateContainer(NULL, D_868084D0);
     func_81900020(D_8682F308);
     // A variable bound: retail compares against a stack copy of 4 (slt, not slti).
     count = 4;
@@ -990,7 +1006,7 @@ void func_86802740(void) {
             *(f32 *)(D_86808C68 + i * 0x168 + 0x38) = 0.045f;
         *(f32 *)(D_86808C68 + i * 0x168 + 0x28) = 56.0f;
         func_8003F114(D_86808C68 + i * 0x168, 0, -1, (void *)D_8682CD00[i]);
-        func_8003F210(D_86808C68 + i * 0x168, 0);
+        ModelAnim_SetAnimation(D_86808C68 + i * 0x168, 0);
         ModelAnim_SetFrame(D_86808C68 + i * 0x168, guRandom() % 24);
         func_87F06430((f32 *)(D_8681E3AC + i * 0x168), i);
         D_8681E388[i].position[1] += 7.0f * D_8682F300 * D_86807CC8;
@@ -1320,15 +1336,15 @@ void func_86803EA4(void) {
 }
 
 extern Gfx *D_800D0510;
-extern void func_800088DC(void);
-extern void func_8000766C(Gfx **, s32, s32, s32, s32);
+extern void BgStage_DrawFrame(void);
+extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern void func_800468A0(s32);
 extern s32 D_8682F2B4;
 extern s32 D_8682F2A8;
 extern s32 D_8682F2B8;
 extern s32 D_868086C4;
 extern void GeoRender_AdvanceFrameCounter(void);
-extern void func_8003C6B8(s32);
+extern void Geo_RenderRootNode(s32);
 extern s32 D_86808558;
 extern void *D_86808590;
 extern u8 D_868084F0[];
@@ -1344,14 +1360,14 @@ void func_86802EE8(void);
 extern void func_86803EA4(void);
 extern s32 D_868086C0[];
 void func_86803ED8(void) {
-    func_800088DC();
-    func_8000766C(&D_800D0510, 0, 0, 0x140, 0xF0);
+    BgStage_DrawFrame();
+    GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 0x140, 0xF0);
     func_800468A0(D_868086C0[0]);
     if (D_8682F2B4 == 0) {
         GeoRender_AdvanceFrameCounter();
     }
     if (D_8682F2A8 != 1) {
-        func_8003C6B8(D_868086C4);
+        Geo_RenderRootNode(D_868086C4);
     }
     switch (D_8682F2A8) {
     case 9:
@@ -1390,7 +1406,7 @@ void func_86803ED8(void) {
         break;
     case 1:
         func_868039F8();
-        func_8003C6B8(D_868086C4);
+        Geo_RenderRootNode(D_868086C4);
         func_86803EA4();
         break;
     case 7:
@@ -1487,7 +1503,7 @@ extern s32 D_86807C7C;
 extern s32 D_86807C78;
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
-extern void func_8003F3BC(u8 *, s32);
+extern void ModelAnim_SetEventTrack(u8 *, s32);
 // Per-slot views: entry record, falling model, group state and the group's player model.
 #define DROP_MODELS ((Fragment56PointModelView (*)[40])D_86809208)
 #define ENTRY (D_8682CD18 + i * 1600 + j * 40)
@@ -1547,10 +1563,10 @@ void func_868044D4(void) {
                                 *(s32 *)((u8 *)GROUP + 0x30) = 1;
                                 GROUP->mode = 13;
                                 *(s32 *)((u8 *)GROUP + 0x1C) = 1;
-                                func_8003F210(PLAYER, 13);
+                                ModelAnim_SetAnimation(PLAYER, 13);
                                 ModelAnim_SetFrame(PLAYER, 0);
                                 ModelAnim_SetEventFrame(PLAYER, 0);
-                                func_8003F3BC(PLAYER, 0);
+                                ModelAnim_SetEventTrack(PLAYER, 0);
                                 func_8680422C(i);
                                 *(s32 *)(ENTRY + 0x1C) = 0;
                             }
@@ -1563,7 +1579,7 @@ void func_868044D4(void) {
                             *(s32 *)((u8 *)GROUP + 0x44) = i * 2 + 1;
                             *(s32 *)(ENTRY + 0x1C) = 0;
                             GROUP->mode += 9;
-                            func_8003F210(PLAYER, GROUP->mode);
+                            ModelAnim_SetAnimation(PLAYER, GROUP->mode);
                             *(s32 *)((u8 *)GROUP + 0x14) += 1;
                         }
                     }
@@ -1654,7 +1670,7 @@ extern void *D_8682F308;
 extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
 extern void ModelAnim_SetFrame(u8 *, s16);
-extern void func_8003F3BC(u8 *, s32);
+extern void ModelAnim_SetEventTrack(u8 *, s32);
 extern void func_81900164(s32, f32, f32, f32, s32);
 extern void func_87F0C930(void *);
 
@@ -1682,23 +1698,23 @@ void func_86804C5C(void) {
             *(s32 *)((u8 *)&D_8682EE18[i] + 0x18) = 1;
             *(s32 *)((u8 *)&D_8682EE18[i] + 0x10) = 14;
             count++;
-            func_8003F210(&D_868086C8[i * 0x168], 14);
+            ModelAnim_SetAnimation(&D_868086C8[i * 0x168], 14);
             ModelAnim_SetFrame(&D_868086C8[i * 0x168], 0);
         } else {
             *(s32 *)((u8 *)&D_8682EE18[i] + 0x10) = 15;
-            func_8003F210(&D_868086C8[i * 0x168], 15);
+            ModelAnim_SetAnimation(&D_868086C8[i * 0x168], 15);
             ModelAnim_SetFrame(&D_868086C8[i * 0x168], 0);
             ModelAnim_SetEventFrame(&D_868086C8[i * 0x168], 0);
-            func_8003F3BC(&D_868086C8[i * 0x168], 1);
+            ModelAnim_SetEventTrack(&D_868086C8[i * 0x168], 1);
         }
     }
     if (count == 4) {
         for (i = 0; i < 4; i++) {
             *(s32 *)((u8 *)&D_8682EE18[i] + 0x10) = 15;
-            func_8003F210(&D_868086C8[i * 0x168], 15);
+            ModelAnim_SetAnimation(&D_868086C8[i * 0x168], 15);
             ModelAnim_SetFrame(&D_868086C8[i * 0x168], 0);
             ModelAnim_SetEventFrame(&D_868086C8[i * 0x168], 0);
-            func_8003F3BC(&D_868086C8[i * 0x168], 1);
+            ModelAnim_SetEventTrack(&D_868086C8[i * 0x168], 1);
         }
     }
     D_8682F2A8 = 7;
@@ -2067,7 +2083,7 @@ extern void func_8680537C(void);
 extern void func_868044D4(void);
 extern void func_868048C8(void);
 extern void func_86804C5C(void);
-extern void func_800279C4(u16);
+extern void Audio_PlayDefaultSound(u16);
 void Fragment56_UpdatePoolCompletion(void) {
     static s32 drain_counter = 0;
     s32 group_index;
@@ -2097,7 +2113,7 @@ void Fragment56_UpdatePoolCompletion(void) {
                     drain_counter++;
                 }
                 if (drain_counter == 5) {
-                    func_800279C4(0xCF06);
+                    Audio_PlayDefaultSound(0xCF06);
                 }
                 if (drain_counter >= 31) {
                     func_86804C5C();
@@ -2155,7 +2171,7 @@ void Fragment56_InitModelGroups(void) {
         }
         func_8003F1DC(D_868086C8 + group_index * 0x168);
         func_8003F114(D_86808C68 + group_index * 0x168, 0, -1, (void *)D_8682CD00[group_index]);
-        func_8003F210(D_86808C68 + group_index * 0x168, 0);
+        ModelAnim_SetAnimation(D_86808C68 + group_index * 0x168, 0);
         ModelAnim_SetFrame(D_86808C68 + group_index * 0x168, (s16)(guRandom() % 24));
         func_87F06430((f32 *)(D_86808C8C + group_index * 0x168), group_index);
         *(f32 *)(D_86808C68 + group_index * 0x168 + 0x38) = scale;
@@ -2309,7 +2325,7 @@ extern f32 D_86808060;
 extern f32 D_86808064;
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 typedef struct S1_unk_D_86002F58_004_000 S1_unk_D_86002F58_004_000;
-extern s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *, s32);
+extern s32 ModelAnim_SetAnimation(void *, s32);
 
 // Updates four model trajectories and selects companion animations at negative depth.
 void Fragment56_UpdateMovingModels(void) {
@@ -2368,7 +2384,7 @@ extern void func_800225C4(s32);
 extern void func_800226C0(s32);
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
-extern void Audio_PlayDefaultSound(s32);
+extern void Audio_PlayDefaultSound(u16);
 extern s32 D_8682F2A8;
 void func_868063CC(void) {
     s32 temp_v0;
@@ -2426,7 +2442,7 @@ void func_8680649C(void) {
             D_868086C8[i * 0x168 + 0xA1] = 0;
             D_868086C8[i * 0x168 + 0xA2] = 0;
             *(s32 *)(&((u8 *)D_8682EE18)[i * 0x124] + 0x10) = 1;
-            func_8003F210(&D_868086C8[i * 0x168], 1);
+            ModelAnim_SetAnimation(&D_868086C8[i * 0x168], 1);
             ModelAnim_SetFrame(&D_868086C8[i * 0x168], (s16)(guRandom() % 10));
             i++;
         } while (i != 4);
@@ -2529,7 +2545,7 @@ extern s32 D_86807C88;
 extern s32 D_86807CA8;
 extern s32 D_86807CB8;
 extern s32 D_86807CBC;
-extern void func_8680671C(s32, s32);
+extern void Fragment56_UpdateModelGridTransforms(void);
 
 
 
@@ -2657,7 +2673,7 @@ s32 arg0;
         }
     }
     if (var_a1 != 0) {
-        func_8680671C(arg0, var_a1);
+        Fragment56_UpdateModelGridTransforms(/* PORT: extra argument dropped: arg0, var_a1 */);
     }
 }
 
@@ -2665,7 +2681,7 @@ extern s32 D_8680806C;
 typedef struct Func3EC34 { u8 pad[0x44]; u8 *value44; s32 value48; } Func3EC34;
 extern s32 ModelAnim_IsFinished(Func3EC34 *);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
-extern s32 ModelAnim_SetEventTrack(void *, s32);
+extern void ModelAnim_SetEventTrack(u8 *, s32);
 extern void func_80027A28(u16, u8);
 extern void func_8680422C(s32);
 extern void Fragment56_UpdateBallisticModels(s32);
@@ -2694,7 +2710,7 @@ void Fragment56_UpdateModelAnimations(void) {
                 ModelAnim_SetEventTrack(node, 1);
             }
             if (state->state == 14) {
-                func_8003F210(node, 14);
+                ModelAnim_SetAnimation(node, 14);
                 ModelAnim_SetFrame(node, 14);
                 state->ticks = 14;
                 node[0x1D] = 255;
@@ -2710,7 +2726,7 @@ void Fragment56_UpdateModelAnimations(void) {
             }
             Fragment56_UpdateBallisticModels(model_index);
             if (state->ticks >= 70) {
-                func_8003F210(node, 14);
+                ModelAnim_SetAnimation(node, 14);
                 ModelAnim_SetFrame(node, 14);
                 node[0x1D] = 255;
                 state->ticks = 14;
@@ -2760,7 +2776,7 @@ s32 func_86806E94(s32 arg0) {
         break;
     case 7:
         func_81900214(D_8682F308);
-        func_86806CD8();
+        Fragment56_UpdateModelAnimations();
         if (Fragment64_UpdateBounceAndConfirm(D_868084F0) != 0) {
             if (((u8 *)D_86808590)[0x2180] == 1) {
                 D_8682F2B0 = 2;
@@ -2796,15 +2812,15 @@ s32 func_86806E94(s32 arg0) {
         break;
     case 1:
         func_8680660C();
-        func_868058C0();
+        Fragment56_UpdatePoolCompletion();
         break;
     case 6:
-        func_86806CD8();
+        Fragment56_UpdateModelAnimations();
         func_86805C88();
         break;
     case 12:
         if (StageContext_GetFadeMode() == 1) {
-            func_86805AA4();
+            Fragment56_InitModelGroups();
             D_8682F2A8 = 11;
             StageFade_StartFromOpaque(10);
         }
@@ -2854,7 +2870,7 @@ void Fragment56_RunSceneLoop(void) {
             func_8003F1DC(&((u8 *)D_8681E388)[i * 0x168]);
             func_8003F114(&D_868086C8[i * 0x168], 0, -1, (void *)D_8682CD00[i]);
             *(s32 *)(&((u8 *)D_8682EE18)[i * 0x124] + 0x10) = 1;
-            func_8003F210(&D_868086C8[i * 0x168], 1);
+            ModelAnim_SetAnimation(&D_868086C8[i * 0x168], 1);
             ModelAnim_SetFrame(&D_868086C8[i * 0x168], (s16)(guRandom() % 10));
             i++;
         } while (i != 4);

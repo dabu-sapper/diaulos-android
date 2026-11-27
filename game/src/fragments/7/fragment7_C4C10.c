@@ -2,7 +2,6 @@
 
 
 #ifdef VERSION_US
-extern void _bzero(void *, s32);
 extern void func_8300A9E0(void *);
 void func_8300A9E0(void *arg0) {
     s32 index;

@@ -1,8 +1,17 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 func_80008648(void);
+s32 func_8004C990(s32, s32);
+void func_81600F0C(u8*, s16, s16, s16, s16);
+void func_81607408(void);
+void func_816098B0(void*, void*);
+void func_82802224(u8*, void*);
+void BgStage_DrawFrame(void);
+
+
 
 #ifdef VERSION_US
-extern void _bzero(void *, s32);
 extern s32 func_8004C8C0(u16);
 extern s32 func_8004D690(s32);
 extern s32 main_pool_get_available(void);
@@ -30,7 +39,7 @@ extern u8 D_82802874[];
 void func_828000CC(u8 *arg0) {
     s32 flags;
 
-    func_800088DC();
+    BgStage_DrawFrame();
     func_81607408();
     if (1) {} // karodo: diff score 55 without it.
     // Word at +4 of the s16 parameter block that func_82800020 stores at +0xB8.
@@ -181,7 +190,7 @@ extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern s32 func_8004C09C(s32);
 extern u8 *func_80047588(s32, s32);
 extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
@@ -207,7 +216,7 @@ s32 fragment10_main(s32 arg0, s16 *arg1) {
     main_pool_push_state(0x43535050);
     if ((*(s32 *)(arg1 + 2) << 5) >= 0) {
         Gfx_InitDisplayListBuffers(0x10000, 0);
-        configuration = func_800082E0(1, 0, 2, 0, 2, 1);
+        configuration = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     }
     func_8004C09C(0x107);
     func_816031AC();

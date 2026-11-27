@@ -64,12 +64,11 @@ typedef struct F80BattleParameters {
     u8 move_weight;
     u8 unk2F[21];
 } F80BattleParameters;
-typedef char F80BattleParametersSize[sizeof(F80BattleParameters)==0x44 ? 1 : -1];
+typedef char F80BattleParametersSize[sizeof(F80BattleParameters)==0x44 ? 1 : PORT_N64_LAYOUT_CHECK];
 extern F80BattleParameters D_84203A40;
 extern u8 TeamCandidate_SelectLead_fragment80(F84202744State *);
 extern u8 D_15833A0[], D_1587718[];
 extern void func_80003F74(u8 *, u8 *, u8 *, s32);
-extern void _bcopy(const void *, void *, s32);
 void TeamParameters_Load_fragment80(u8 arg0) {
     s32 offset = arg0 * 0x4E0;
     u8 mode = ((u8 *)D_84203B54 + offset)[0x49A];
@@ -92,8 +91,7 @@ typedef struct Fragment80CandidateList {
     u8 count, unk01[3];
     F84202744State entries[8];
 } Fragment80CandidateList;
-typedef char Fragment80CandidateListSizeCheck[sizeof(Fragment80CandidateList)==132 ? 1 : -1];
-extern void _bzero(void *, s32);
+typedef char Fragment80CandidateListSizeCheck[sizeof(Fragment80CandidateList)==132 ? 1 : PORT_N64_LAYOUT_CHECK];
 extern s32 TeamMember_SumMatchupValues_fragment80(u8, u8, u8);
 extern u8 *func_842034B0(u8 *, u8 *);
 extern u32 func_8003570C(void);
@@ -134,7 +132,7 @@ typedef struct Fragment80DamageContext {
     F80BattleParameters *parameters;
     u8 *attacker, *defender;
 } Fragment80DamageContext;
-typedef char Fragment80DamageContextSize[sizeof(Fragment80DamageContext)==32 ? 1 : -1];
+typedef char Fragment80DamageContextSize[sizeof(Fragment80DamageContext)==32 ? 1 : PORT_N64_LAYOUT_CHECK];
 extern void func_842016BC(u8, unk_func_842016BC *);
 extern void func_8420168C(void *);
 
@@ -151,7 +149,7 @@ typedef struct Fragment80MatchupTeam {
     Fragment80MatchupRecord members[6];
     u8 unk228[0x2B8];
 } Fragment80MatchupTeam;
-typedef char Fragment80MatchupTeamSize[sizeof(Fragment80MatchupTeam)==0x4E0 ? 1 : -1];
+typedef char Fragment80MatchupTeamSize[sizeof(Fragment80MatchupTeam)==0x4E0 ? 1 : PORT_N64_LAYOUT_CHECK];
 /* mkdraft:func_8420199C begin */
 extern F80BattleParameters D_84203A40;
 extern void func_842016BC(u8, unk_func_842016BC *);
@@ -293,7 +291,7 @@ void TeamScores_Rank_fragment80(u8 arg0) {
     }
 }
 
-typedef char F80SelectionRecordSizes[(sizeof(F84202744Entry)==12 && sizeof(F842029A8Record)==0x4E0 && sizeof(F842029A8State)==132) ? 1 : -1];
+typedef char F80SelectionRecordSizes[(sizeof(F84202744Entry)==12 && sizeof(F842029A8Record)==0x4E0 && sizeof(F842029A8State)==132) ? 1 : PORT_N64_LAYOUT_CHECK];
 void TeamCandidates_VisitMembers_fragment80(u8 arg0) {
     s32 i;
     s32 j;
@@ -327,7 +325,7 @@ typedef struct Fragment80BattleTeam {
     Fragment80BattleRecord members[6];
     u8 unk_228[696];
 } Fragment80BattleTeam;
-typedef char Fragment80BattleRecordSizes[(sizeof(Fragment80BattleRecord)==88 && sizeof(Fragment80BattleTeam)==1248) ? 1 : -1];
+typedef char Fragment80BattleRecordSizes[(sizeof(Fragment80BattleRecord)==88 && sizeof(Fragment80BattleTeam)==1248) ? 1 : PORT_N64_LAYOUT_CHECK];
 s32 TeamCandidate_PassesRules_fragment80(F84202744State *state) {
     Fragment80BattleRecord *first;
     Fragment80BattleRecord *second;
@@ -366,7 +364,7 @@ typedef struct Fragment80WeaknessTeam {
     Fragment80WeaknessMember members[6];
     u8 unk228[0x2B8];
 } Fragment80WeaknessTeam;
-typedef char Fragment80WeaknessTeamSize[sizeof(Fragment80WeaknessTeam)==0x4E0 ? 1 : -1];
+typedef char Fragment80WeaknessTeamSize[sizeof(Fragment80WeaknessTeam)==0x4E0 ? 1 : PORT_N64_LAYOUT_CHECK];
 void TeamCandidate_ApplySharedWeakness_fragment80(F84202744State *state) {
     u8 *first;
     u16 weak[3];

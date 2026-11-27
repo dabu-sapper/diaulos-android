@@ -1,5 +1,14 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_8003F114(u8*, s16, s16, void*);
+void func_8003F1DC(void*);
+void func_87E11E18(s32, s32);
+void func_87F0ADE0(u8*, u32);
+u8* func_87F0AEC0(void*, void*, s32, s32, s32, s32, s32);
+s32 func_87F0AFD0(u8*, f32*, f32*, s16*);
+
+
 
 #ifdef VERSION_US
 int ListSlots_FindSelectedRecord(void *context) {
@@ -771,7 +780,7 @@ void func_87E0E2C8(void *arg0) {
 
 /* mkdraft:func_87E0E32C begin */
 extern void func_8002781C(s32, u8, void *);
-extern s32 func_800279C4(s32);
+extern void Audio_PlayDefaultSound(u16);
 extern void func_87E015F4(s32 arg0, s32 arg1);
 
 
@@ -795,7 +804,7 @@ void func_87E0E32C(void) {
     if (*(s32 *)(*(u8 **)((u8 *)D_87F119DC + 0x38) + 0x88) == 0) {
         func_87E0E2C8(D_87F119DC);
         func_87F026E8(D_87F119D8, D_87F119DC);
-        func_800279C4(0xCF0C);
+        Audio_PlayDefaultSound(0xCF0C);
     }
 }
 /* mkdraft:func_87E0E32C end */
@@ -963,7 +972,7 @@ s32 ListSlots_UpdateState(u8 *state) {
     return result;
 }
 
-extern void func_80007444(Gfx **, s32, s32, s32, s32, u16);
+extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern s32 func_8004D1FC(u8 *);
@@ -1009,7 +1018,7 @@ void ListSlots_DrawPanel(void *context) {
         rounded = (s32)(angle - 0.5f);
     }
     pulse = 1.0f - D_80088E50[(u16)rounded >> 4];
-    func_80007444(&D_800D0510, 0, 0, 320, 36, 0xFFFE);
+    GfxImage_FillRectangle(&D_800D0510, 0, 0, 320, 36, 0xFFFE);
     func_87F0BD48(&entry->background);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetTextureFilter(D_800D0510++, G_TF_POINT);

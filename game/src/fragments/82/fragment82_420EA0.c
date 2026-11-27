@@ -45,7 +45,7 @@ typedef struct Fragment82DeckEntry {
     u8 unk_41[3];
 } Fragment82DeckEntry;
 typedef char Fragment82DeckEntrySizeCheck[
-    (sizeof(Fragment82DeckEntry) == 68 && sizeof(Fragment82DeckEntryFlags) == 1) ? 1 : -1];
+    (sizeof(Fragment82DeckEntry) == 68 && sizeof(Fragment82DeckEntryFlags) == 1) ? 1 : PORT_N64_LAYOUT_CHECK];
 
 typedef struct Fragment82StoredDeck {
     s8 name[20];
@@ -61,7 +61,7 @@ typedef struct Fragment82StoredDecks {
     Fragment82StoredDeck entries[8];
 } Fragment82StoredDecks;
 typedef char Fragment82StoredDeckSizeCheck[
-    (sizeof(Fragment82StoredDeck) == 68 && sizeof(Fragment82StoredDecks) == 548) ? 1 : -1];
+    (sizeof(Fragment82StoredDeck) == 68 && sizeof(Fragment82StoredDecks) == 548) ? 1 : PORT_N64_LAYOUT_CHECK];
 
 // The species mask stores 256 bits, including the unused tail bits.
 void SpeciesMask_Invert_fragment82(u8 *mask) {
@@ -156,7 +156,7 @@ void DeckMenu_LoadEntries_fragment82(void) {
         u32 header;
         Fragment82DeckEntry entries[8];
     } Fragment82WordDeckArchive;
-    typedef char ArchiveSizeCheck[(sizeof(Fragment82WordDeckArchive) == 548) ? 1 : -1];
+    typedef char ArchiveSizeCheck[(sizeof(Fragment82WordDeckArchive) == 548) ? 1 : PORT_N64_LAYOUT_CHECK];
     s32 i;
     u8 *handle;
     handle = func_8006218C(24, 0, 0, 0);
@@ -171,13 +171,13 @@ void DeckMenu_LoadEntries_fragment82(void) {
 extern u8 D_82D23938;
 extern u8 D_82D2393C[];
 extern u8 *func_8006218C(s32, s32, s32, s32);
-extern void func_8006249C(void *, s32, u8 *);
+extern void Deck_WriteEntries(void *, s32, u8 *);
 extern void func_80062304(u8 *);
 void func_82D00444(void) {
     u8 *sp1C;
 
     sp1C = func_8006218C(0x18, 0, 0, 1);
-    func_8006249C(D_82D2393C, D_82D23938, sp1C);
+    Deck_WriteEntries(D_82D2393C, D_82D23938, sp1C);
     func_80062304(sp1C);
 }
 void func_82D00444_padding(void) {}
@@ -287,7 +287,7 @@ typedef struct Fragment82SettingsFlagWord {
     u32 flag26 : 1;
     u32 bits25_0 : 26;
 } Fragment82SettingsFlagWord;
-typedef char Fragment82SettingsFlagsSizeCheck[(sizeof(Fragment82SettingsFlagWord) == 4) ? 1 : -1];
+typedef char Fragment82SettingsFlagsSizeCheck[(sizeof(Fragment82SettingsFlagWord) == 4) ? 1 : PORT_N64_LAYOUT_CHECK];
 extern Fragment82SettingsFlagWord D_82D23930;
 extern s8 D_82D238D8[], D_82D238F0[];
 extern s8 D_82D23838[];
@@ -1020,7 +1020,6 @@ void func_82D01E4C(void) {
 }
 
 /* mkdraft:func_82D01EB8 begin */
-extern void _bzero(void *, s32);
 
 
 
@@ -1348,7 +1347,6 @@ extern void func_82D028B8(void);
 extern void func_82D06D50(void);
 extern void func_80008624(void);
 extern void StageLoader_WaitForRetrace(void);
-extern s32 _bcmp(const void *, const void *, s32);
 extern void func_82D0284C(void);
 s32 fragment82_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x524C4544);

@@ -1,5 +1,12 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void* GeoNode_CreateContainer(void*, void*);
+void func_800476A0(u8*, s32);
+s32 func_800476FC(s32, s32);
+s32 func_80047738(s32, s32, s32, s32);
+
+
 
 #ifdef VERSION_US
 void func_87E0F170(void) {
@@ -265,7 +272,7 @@ void func_87E0F74C(s32 arg0, void *arg1)
           if ((*((u32 *) ((((u8 *) ((u32) D_87E1EBB8)) + ((*((s32 *) (((u8 *) arg1) + 0x20))) * 0x18C)) + 0x2E8))) & ((0, 0x10000000)))
         {
           *((u32 *) ((((u8 *) ((u32) D_87E1EBB8)) + ((*((s32 *) (((u8 *) arg1) + 0x20))) * 0x18C)) + 0x2E8)) &= 0xEFFFFFFF;
-          func_800279C4(0xCF01);
+          Audio_PlayDefaultSound(0xCF01);
  goto dummy_label_651682; dummy_label_651682: ; /* FAKE: empty statement keeps the two state-3 exits apart; diff score 65 without it */
         }
         if ((*((u16 *) (controller + 6))) == 0xB0)
@@ -442,7 +449,7 @@ extern u8 D_80094F50[];
 extern void func_800504BC(s16 *);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 void func_87E0FFA0(void *arg0, s32 arg1) {
     s32 temp_v0;
     s32 sp40;
@@ -454,7 +461,7 @@ void func_87E0FFA0(void *arg0, s32 arg1) {
         temp_v0 = func_8004C990(*(u16 *)((u8 *)arg0 + 0x24), arg1);
         sp40 = temp_v0;
         func_8004D1FC((u8 *)(u32)temp_v0);
-        func_80044270((s16)(*(s16 *)((u8 *)arg0 + 8) + coords[0]),
+        GfxRect_DrawTextured((s16)(*(s16 *)((u8 *)arg0 + 8) + coords[0]),
                       (s16)(*(s16 *)((u8 *)arg0 + 0xA) + coords[1]),
                       *(s16 *)((u8 *)(u32)sp40),
                       *(s16 *)((u8 *)(u32)sp40 + 2),

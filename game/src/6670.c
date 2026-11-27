@@ -65,7 +65,6 @@ extern void Cont_BlockEepromQueue(void); extern OSMesgQueue D_800CE100;
 void Cont_StartReadInputs(void) { Cont_BlockEepromQueue(); osContStartReadData(&D_800CE100); }
 
 /* mkdraft:func_80005F0C begin */
-extern s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 extern void Cont_NoBlockEepromQueue(void);
 extern s32 GbPak_PollConnection();
 extern s32 func_80077424(OSContPad *);
@@ -234,9 +233,6 @@ void Cont_NoBlockEepromQueue(void) { extern OSMesgQueue D_800CE150; osSendMesg(&
 
 void Cont_InitEepromQueue(void) { extern OSMesgQueue D_800CE150; extern OSMesg D_800CE14C; osCreateMesgQueue(&D_800CE150, &D_800CE14C, 1); osSendMesg(&D_800CE150, NULL, OS_MESG_NOBLOCK); }
 
-extern void osCreateMesgQueue(OSMesgQueue *, OSMesg *, s32);
-extern void osSetEventMesg(OSEvent, OSMesgQueue *, OSMesg);
-extern s32 osContInit(OSMesgQueue *, u8 *, OSContStatus *);
 extern s32 osEepromProbe(OSMesgQueue *);
 extern OSMesgQueue D_800CE100;
 void Cont_InitEepromQueue(void);

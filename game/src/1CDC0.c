@@ -282,7 +282,7 @@ void func_8001C744(void *arg0, s32 arg1) {
 }
 
 void func_8001C744();
-void func_8001AAD8();
+void AudioNotePool_Clear();
 void func_8001C794(s32 arg0)
 {
   u32 new_var;
@@ -295,7 +295,7 @@ void func_8001C794(s32 arg0)
     i++;
   }
   while (i != 6);
-  func_8001AAD8((void *) ((u32) (arg0 + 0x90)));
+  AudioNotePool_Clear((void *) ((u32) (arg0 + 0x90)));
   *((u8 *) ((u32) ((arg0 & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu))) = (u8) ((*((u8 *) ((u32) arg0))) & 0xFF7F);
 }
 
@@ -2337,14 +2337,14 @@ void Audio_UpdateSequencesAndNotes(s32 update_index) {
     func_80019DE4();
 }
 
-extern void func_8001B8D0(void *);
+extern void AudioSequence_Update(u8 *);
 void func_8001F7A0(void *arg0) {
     s32 temp_t8;
 
     if (*(s32 *)((u8 *)arg0 + 0xDC) > 0) {
         do {
             func_8001ED64(arg0);
-            func_8001B8D0(arg0);
+            AudioSequence_Update(arg0);
             temp_t8 = --(*(s32 *)((u8 *)arg0 + 0xDC));
         } while (temp_t8 > 0);
     }

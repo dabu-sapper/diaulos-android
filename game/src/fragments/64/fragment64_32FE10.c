@@ -64,7 +64,7 @@ extern s32 func_8004C990(s32, s32);
 extern s32 func_87F08E3C(void *, s32);
 extern s32 main_pool_get_available(void);
 extern u8 *MainPool_AllocState(s32, s32);
-extern void *func_80040E80(void *, void *);
+extern void *process_geo_layout(void *, void *);
 extern void MainPool_FinalizeAllocation(void *);
 extern s32 main_pool_alloc(s32, s32);
 extern void func_87F0252C(void *, void *, u8 *, s32);
@@ -84,7 +84,7 @@ void func_87F0D48C(u8 *arg0, void *arg1, void *arg2) {
     if (arg2 != NULL) {
         *(s32 *)(arg0 + 36) = func_87F08E3C((void *)func_8004C990(372, 0), 0x0F000000);
         pool = MainPool_AllocState(main_pool_get_available(), 0);
-        *(void **)(arg0 + 32) = func_80040E80(pool, D_87F112C0);
+        *(void **)(arg0 + 32) = process_geo_layout(pool, D_87F112C0);
         MainPool_FinalizeAllocation(pool);
         objects = (u8 *)main_pool_alloc(1584, 0);
         data = (unk_func_87F0D48C *)main_pool_alloc(48, 0);
@@ -234,7 +234,7 @@ s32 func_87F0D96C(s32 arg0, unk_func_87F0D96C *arg1) {
 extern Gfx *D_800D0510;
 extern unk_func_87F0D96C *D_8009491C;
 extern u8 *func_8004CA60(u8 *);
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 
 // Color byte view of unk_3C, whose four bytes gDPSetEnvColor takes as separate
 // r/g/b/a arguments.
@@ -242,7 +242,7 @@ extern void func_8003CD84(void);
 typedef struct { u8 r, g, b, a; } Color87F0DA08;
 
 // Emits the RDP combine and env-color packets, segment 0xF from the main-pool object at
-// 0x174, and the display list at node->unk_08 + 0x24, then calls func_8003CD84. Runs
+// 0x174, and the display list at node->unk_08 + 0x24, then calls GeoRender_ApplyMaterialState. Runs
 // only when arg0 is 5 and bit 13 of the word at node->unk_08 + node->unk_00 * 0x18
 // + 0x21A4 is set.
 
@@ -263,7 +263,7 @@ void func_87F0DA08(s32 arg0, s32 arg1) {
         gDPSetEnvColor(D_800D0510++, ((Color87F0DA08 *)&state->unk_3C)->r, ((Color87F0DA08 *)&state->unk_3C)->g, ((Color87F0DA08 *)&state->unk_3C)->b, ((Color87F0DA08 *)&state->unk_3C)->a);
         gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)func_8004C990(0x174, 0)));
         gSPDisplayList(D_800D0510++, *(void **)(node->unk_08 + 0x24));
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
 }
 /* mkdraft:func_87F0DA08 end */
@@ -277,7 +277,7 @@ extern void func_80037E3C(void *, s32 (*)(s32, unk_func_87F0D96C *), void *);
 // at arg0 + 0xC with func_87F025B8, initializes the object's model node at +0x24 with
 // that data and installs func_87F0D96C as the node callback. The callback data
 // (object + 0x38, the node's unk_14) receives arg1 and `source`, the node whose
-// unk_1E/unk_24/unk_30 fields func_87F0D96C copies into this node. func_867068EC
+// unk_1E/unk_24/unk_30 fields func_87F0D96C copies into this node. Stage55_SpawnVariantEffect
 // passes another pool object's model node as `source`. Pool functions:
 //@src/fragments/64/fragment64_324FB0.c
 void func_87F0DB3C(u8 *arg0, s32 arg1, unk_func_87F0D96C *source) {

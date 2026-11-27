@@ -22,12 +22,12 @@ extern Gfx *D_800D0510;
 extern s32 func_88216D98(s8, s8);
 extern s32 func_88216E28(s8, s8);
 extern void func_800496A4(s32, s32);
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 extern void func_88217C90(s8, s16, s16);
 
 extern void func_800226C0(s32);
 extern void func_800619E8(u8 *);
-extern s32 func_88902E8C(u8 *, s32);
+extern s32 LabPC_FindLevelUpEvolution(u8 *, s32);
 extern s32 func_88902E4C(u32 *, u8 *, s8);
 extern s32 func_8821C0B0(void);
 extern void func_8822AF00(void *);
@@ -57,7 +57,7 @@ void LabPC_FinishStatChangeAnimation(void) {
         old_hp = *(u16 *)(data + 40);
         func_800619E8(data);
         *(u16 *)(data + 38) += *(u16 *)(data + 40) - old_hp;
-        if (func_88902E8C(data, 0) != 0 || func_88902E4C(&move_cursor, data, D_88006868) != 0) {
+        if (LabPC_FindLevelUpEvolution(data, 0) != 0 || func_88902E4C(&move_cursor, data, D_88006868) != 0) {
             D_8823474E = 3;
             return;
         }
@@ -99,7 +99,7 @@ void LabPC_DrawStatChangeValues(void) {
     motion = *(LabPCStatFieldMotion **)(D_8800EF50 + 4);
     y = ((LabPCWindowCoordinates *)D_88006880)->y - delta;
     func_800496A4(4, 1);
-    func_80006F70(&D_800D0510, 0, ((LabPCWindowCoordinates *)D_88006880)->y, 640, 20);
+    Gfx_SetScissorRect(&D_800D0510, 0, ((LabPCWindowCoordinates *)D_88006880)->y, 640, 20);
     for (i = 0; i != 2; i++) {
         if (motion->fields[i] != -1) {
             field = motion->fields[i] + 2;
@@ -107,7 +107,7 @@ void LabPC_DrawStatChangeValues(void) {
             func_88217C90(field, y + 20, motion->new_values[i]);
         }
     }
-    func_80006F70(&D_800D0510, 48, 147, 544, 280);
+    Gfx_SetScissorRect(&D_800D0510, 48, 147, 544, 280);
 }
 
 void LabPC_StartStatChangeAnimation(void) {

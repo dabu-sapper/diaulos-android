@@ -269,7 +269,6 @@ void DisplayWorker_DrainEvents(void) {
 }
 #endif
 
-extern void __osSetFpcCsr(u32);
 extern void func_80001FA8(u8 *, u8, u8, u8, u8, s32, s32, s32);
 extern void Sched_InitClientQueue(void *, s32, s32);
 extern void func_80005568(void *);

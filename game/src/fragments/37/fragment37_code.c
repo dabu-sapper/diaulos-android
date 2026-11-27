@@ -1,6 +1,20 @@
 #include "global.h"
 #include "controller.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s8* HAL_Strcpy(s8*, s8*);
+void Input_SetRepeatController(s32);
+s32 func_80049148(s32, s32, const char*, ...);
+s32 func_8004C54C(s32, s32);
+s32 func_8004C594(s32, s32);
+void* func_8004C8A0(void*, s32, s32, s32);
+s32 func_80061B88(s32, u16);
+s32* func_800635E0(u8);
+s32 func_80064474(u8, u16);
+void func_88000288(void*, s16, s16, s16, u8, u8, u8, u8);
+void func_88005B60(s32, void*, void*, void*);
+
+
 
 #ifdef VERSION_US
 extern void main_pool_push_state(s32);
@@ -567,9 +581,9 @@ extern u8 *D_88803EF0[];
 extern u8 *D_8800ECC4, *D_8800ECC8, *D_8800ECC0;
 extern s32 D_8800ECF8, D_8800ECDC, D_8800ECF0, D_8800ECD8, D_8800ECF4;
 extern s32 func_80043678(s32);
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern void func_88002C2C(u8, u8, u8);
-extern void func_80006F70(Gfx **, s32, s32, s32, s32);
+extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
 extern s32 func_8004CA10(u8 *);
 extern void func_88002BA0(s32, s32, s32);
 extern void func_8004D334(s32, s32);
@@ -616,17 +630,17 @@ void func_88801554(void) {
 
     str = func_8004C874(38, 43);
     DS32(0xC) = func_80043678(DS32(8));
-    func_800088DC();
+    BgStage_DrawFrame();
     gSPDisplayList(D_800D0510++, D_80094E38);
     if (DU8(0x10) == 0) {
         func_8004D1FC(D_8800ECC4);
         func_88002C2C(DU8(0x34A), DU8(0x34B), DU8(0x34C));
         if (DS32(0x14) == 0) {
-            func_80006F70(&D_800D0510, 66, 244, 262, 129);
+            Gfx_SetScissorRect(&D_800D0510, 66, 244, 262, 129);
         }
         GfxRect_DrawTextured(66, 244, 507, 129, 0, 0, SCALE((f32)func_8004CA10(D_8800ECC4), (f32)func_8004CA10(D_8800ECC4), 507.0f), 0, 0);
         if (DS32(0x14) == 0) {
-            func_80006F70(&D_800D0510, 0, 0, 640, 480);
+            Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
         }
         if (DU8(0x11) != 0) {
             GfxRect_DrawTextured(66, 407, 507, 32, 0, 0, SCALE((f32)func_8004CA10(D_8800ECC4), (f32)func_8004CA10(D_8800ECC4), 507.0f), 0, 0);

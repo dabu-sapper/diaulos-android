@@ -1,5 +1,10 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+void func_82204488(s16*);
+
+
 #ifdef VERSION_US
 /* mkdraft:Fragment17_OptionColorCallback begin */
 extern s32 D_82210610[];
@@ -388,7 +393,7 @@ extern f32 D_8220DBB8[];
 extern s32 D_8220EC38;
 extern void *D_8220DA08;
 extern s32 func_8004C990(s32, s32);
-extern s32 func_80050640(u8 *);
+extern s32 UiAnimationCursor_Step(u8 *);
 extern s32 func_8004D1FC(u8 *);
 
 
@@ -419,7 +424,7 @@ s32 func_822064DC(s32 arg0, void *arg1) {
         }
         if (show != 0) {
             texture = (u16 *)func_8004C990(*(u16 *)((u8 *)arg1 + 0x24),
-                                           func_80050640(*(u8 **)((u8 *)arg1 + 0x34)));
+                                           UiAnimationCursor_Step(*(u8 **)((u8 *)arg1 + 0x34)));
             scale = D_8220DBB8[index];
             if ((texture != NULL) && (scale > 0.0f)) {
                 width = (f32)(u32)texture[0] * scale;
@@ -490,7 +495,6 @@ static F17SceneHeader sSceneHeader[1] = { 0 };
 static s32 sSceneValue[1] = { 0 };
 static F17ScenePair sScenePair[1] = { 0 };
 
-extern void _bzero(void *, s32);
 extern s32 func_80054CC4(u8 *, u8 *);
 
 // Clears the scene record, then stores arg0 and arg1/arg2. +0x10 stays zero when

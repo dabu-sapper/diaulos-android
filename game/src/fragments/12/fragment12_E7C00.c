@@ -1,5 +1,11 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s8* HAL_Strcpy(s8*, s8*);
+void func_80023110(s32, s32);
+u8* func_8004D878(u8*, s32, u8*);
+
+
 typedef struct Fragment12Row {
     /* 0x000 */ f32 values[0x80];
     /* 0x200 */ f32 unk_200;
@@ -491,7 +497,7 @@ s32 func_81403938(s32 arg0)
     while (slotOffset != 8);
     if (found)
     {
-        func_80023110(1, *((s32 *) (arg0 + 0xCC4)), 0);
+        func_80023110(1, *((s32 *) (arg0 + 0xCC4)) /* PORT: extra argument dropped: 0 */);
     }
 }
 
@@ -570,11 +576,11 @@ void func_81403B7C(u8 *arg0, void *arg1)
     }
     ;
     if ((*((f32 *) (arg0 + 0xCB0))) > 410.0f) {
-        func_80023110(0, *((s32 *) (arg0 + 0xCC4)), 0);
+        func_80023110(0, *((s32 *) (arg0 + 0xCC4)) /* PORT: extra argument dropped: 0 */);
     } else if ((*((f32 *) (arg0 + 0xCB0))) > 150.0f) {
-        func_80023110(0, *((s32 *) (arg0 + 0xCC4)), 1);
+        func_80023110(0, *((s32 *) (arg0 + 0xCC4)) /* PORT: extra argument dropped: 1 */);
     } else if ((*((f32 *) (arg0 + 0xCB0))) > 20.0f) {
-        func_80023110(0, *((s32 *) (arg0 + 0xCC4)), 2);
+        func_80023110(0, *((s32 *) (arg0 + 0xCC4)) /* PORT: extra argument dropped: 2 */);
     }
     func_81403828(arg0, out);
     func_81600A34(arg1, arg0, result, out[0], out[1], out[2], out[3]);
@@ -849,11 +855,11 @@ void func_8140438C(void *arg0, void *arg1) {
     }
 }
 
-extern void func_81400A50(s32, s32, s32, s32, f32, s32, s32, void *);
-extern void func_81400884(s32, s32, s32, s32, f32, s32, s32, void *);
-extern void func_81400C24(s32, s32, s32, s32, f32, s32);
-extern void func_81400DE8(s32, s32, s32, s32, s32, f32, s32);
-extern void func_81400FA4(s32, s32, s32, s32, s32, f32, s32);
+extern void Fragment12_DrawCompactChoicePanel(s32, s32, s32, s32, f32, s32, s32, void *);
+extern void Fragment12_DrawChoicePanel(s32, s32, s32, s32, f32, s32, s32, void *);
+extern void Fragment12_DrawMessagePanel(s32, s32, s32, s32, f32, s32);
+extern void Fragment12_DrawValueMessagePanel(s32, s32, s32, s32, s32, f32, s32);
+extern void Fragment12_DrawCompactValueMessagePanel(s32, s32, s32, s32, s32, f32, s32);
 extern void func_81403E7C(void *arg0, s16 *arg1);
 extern s32 func_81600DA8(void *, void *);
 void func_81404470(void *arg0, void *arg1) {
@@ -863,21 +869,21 @@ void func_81404470(void *arg0, void *arg1) {
         func_81403E7C(arg0, rect);
         switch (*(u8 *)((u8 *)arg0 + 0xE)) {
         case 1:
-            func_81400A50(rect[0], rect[1], rect[2], rect[3], 1.0f - *(f32 *)((u8 *)arg0 + 4) / 16, 0,
+            Fragment12_DrawCompactChoicePanel(rect[0], rect[1], rect[2], rect[3], 1.0f - *(f32 *)((u8 *)arg0 + 4) / 16, 0,
                           *(s8 *)((u8 *)arg0 + 0x10), (u8 *)arg0 + 8);
             break;
         case 0:
-            func_81400884(rect[0], rect[1], rect[2], rect[3], 1.0f - *(f32 *)((u8 *)arg0 + 4) / 16, 0,
+            Fragment12_DrawChoicePanel(rect[0], rect[1], rect[2], rect[3], 1.0f - *(f32 *)((u8 *)arg0 + 4) / 16, 0,
                           *(s8 *)((u8 *)arg0 + 0x10), (u8 *)arg0 + 8);
             break;
         case 2:
-            func_81400C24(rect[0], rect[1], rect[2], rect[3], 1.0f - *(f32 *)((u8 *)arg0 + 4) / 16, 0);
+            Fragment12_DrawMessagePanel(rect[0], rect[1], rect[2], rect[3], 1.0f - *(f32 *)((u8 *)arg0 + 4) / 16, 0);
             break;
         case 3:
-            func_81400DE8(rect[0], rect[1], rect[2], rect[3], *(s32 *)arg0, 1.0f - *(f32 *)((u8 *)arg0 + 4) / 16, 0);
+            Fragment12_DrawValueMessagePanel(rect[0], rect[1], rect[2], rect[3], *(s32 *)arg0, 1.0f - *(f32 *)((u8 *)arg0 + 4) / 16, 0);
             break;
         case 4:
-            func_81400FA4(rect[0], rect[1], rect[2], rect[3], *(s32 *)arg0, 1.0f - *(f32 *)((u8 *)arg0 + 4) / 16, 0);
+            Fragment12_DrawCompactValueMessagePanel(rect[0], rect[1], rect[2], rect[3], *(s32 *)arg0, 1.0f - *(f32 *)((u8 *)arg0 + 4) / 16, 0);
             break;
         }
     }
@@ -1472,8 +1478,8 @@ void func_814054CC(u8 *arg0, void *arg1)
 }
 
 /* mkdraft:func_81405514 begin */
-extern s32 func_81404E68(void *arg0);
-extern void func_8140487C(void *arg0, void *arg1, s32 arg2);
+extern s32 Fragment12_HandleSelectionInput(void *arg0);
+extern void Fragment12_GetInterpolatedPanelRect(void *state, s16 *rect, s32 remap_mode);
 extern void func_81600A34(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
 
@@ -1501,7 +1507,7 @@ void func_81405514(void *arg0, void *arg1) {
             result = func_81404CA4(arg0);
             break;
         case 2:
-            result = func_81404E68(arg0);
+            result = Fragment12_HandleSelectionInput(arg0);
             break;
         case 3:
             result = func_814050EC(arg0);
@@ -1517,8 +1523,8 @@ void func_81405514(void *arg0, void *arg1) {
             break;
     }
     if (func_81404700(arg0) != 0) {
-        func_8140487C(arg0, first, 0);
-        func_8140487C(arg0, second, 1);
+        Fragment12_GetInterpolatedPanelRect(arg0, first, 0);
+        Fragment12_GetInterpolatedPanelRect(arg0, second, 1);
         if (*(s8 *)((u8 *)arg0 + 9) >= 2)
             func_81600A34(arg1, (u8 *)arg0 + 1, 0, second[0], second[1], second[2], second[3]);
         func_81600A34(arg1, arg0, (void *)result, first[0], first[1], first[2], first[3]);
@@ -1530,7 +1536,7 @@ void func_81405514(void *arg0, void *arg1) {
         if (*(u8 *)((u8 *)arg0 + 6) != 0) {
             if (*(s8 *)((u8 *)arg0 + 9) >= 2)
                 func_814053E4(arg0, arg1, (void *)result);
-            func_8140487C(arg0, third, 0);
+            Fragment12_GetInterpolatedPanelRect(arg0, third, 0);
             func_81600A34(arg1, arg0, (void *)result, third[0], third[1], third[2], third[3]);
             if (*(s8 *)((u8 *)arg0 + 9) < 2)
                 func_814053E4(arg0, arg1, (void *)result);
@@ -1773,7 +1779,7 @@ typedef struct Fragment12SelectionPayloads {
 } Fragment12SelectionPayloads;
 extern void func_81604944(s32, s32, s32, s32, s32 *, s32 *);
 extern void func_81405CC4(u8 *, s32, s32);
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
 extern u8 D_814078B8[];
 extern void Fragment12_GetInterpolatedPanelRect(void *state, s16 *rect, s32 remap_mode);
 // Draw selection panels and their content in the current animation/layer order.
@@ -1810,7 +1816,7 @@ void Fragment12_DrawSelectionPanels(u8 *state, void *manager) {
         }
         if (func_81600DA8(manager, state) != 0) {
             Fragment12_GetInterpolatedPanelRect(state, fourth, 0);
-            func_80006F70(&D_800D0510, 0, 0, 640, 480);
+            Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
             func_81604944((s32) fourth[0], (s32) fourth[1], (s32) fourth[2], (s32) fourth[3], (s32 *)func_81602D70((s32) (*(u8 *)(state + 7))), (s32 *)D_814078B8);
 
             if ((*(s8 *)(state + 16)) >= 0) {

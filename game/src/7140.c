@@ -1,8 +1,12 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void Util_Free(s32);
+void* Util_Malloc(s32);
+
+
 
 #ifdef VERSION_US
-extern void _bzero(void *, s32);
 
 OSPiHandle *func_80006540(void) {
     static OSPiHandle sramHandle;

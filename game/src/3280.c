@@ -136,7 +136,7 @@ u8 *main_pool_realloc(u8 *arg0, u32 arg1)
 {
   PoolBlock3280 *prior = (PoolBlock3280 *) (((u8 *) arg0) - 0x10);
   u8 *newaddr = 0;
-  osRecvMesg(&D_800CCDB4, 0, 1);
+  osRecvMesg(&D_800CCDB4, NULL, 1);
   if (prior->next == ((Pool3280 *) D_800CCDB0)->listHeadL)
   {
     u32 diff = ((u32) prior->next) - ((u32) arg0);

@@ -280,7 +280,7 @@ void func_88306404(s32 arg0) {
     (*(s8 *)((u8 *)(temp_v0) + (4))) = 1;
 }
 
-s32 func_800601A4(s8, s32);
+s32 GbSave_GetUnownDexEntry(s8, s32);
 extern s8 D_88006868;
 extern u8 *D_88601890;
 extern void **D_88601898;
@@ -297,7 +297,7 @@ void func_88306430(void)
   {
     do
     {
-      temp_t9 = func_800601A4(D_88006868, var_s0 & (0xFF & 0xFF)) * 2;
+      temp_t9 = GbSave_GetUnownDexEntry(D_88006868, var_s0 & (0xFF & 0xFF)) * 2;
       new_var = 4;
       new_var = 1;
       var_s0 += new_var;

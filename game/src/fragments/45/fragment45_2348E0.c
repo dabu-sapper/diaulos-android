@@ -1,5 +1,13 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 HAL_Strcmp(const s8*, const s8*);
+void TextChoice_ShuffleAndRefresh(void);
+s32 func_8004C594(s32, s32);
+u16 func_8AB023EC(u32);
+void func_8AB03394(void);
+
+
 
 #ifdef VERSION_US
 // Pointed to by D_8AB112F8 in .data; it opens this file's .rodata.
@@ -66,7 +74,7 @@ extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 extern void *func_8004EB58(s32, s32);
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern void func_8AC06E98(void *);
 extern void *func_8AC06D8C();
 extern void func_8004E308(void *, void *, void *);
@@ -90,7 +98,7 @@ void *func_8AB0F87C(void) {
     func_8004DCFC(temp_v0, 0);
     temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
     D_8AB17250 = func_8004EB58(temp_v0_2, temp_v0);
-    D_8AB17438 = (u8 *)func_80040E80(temp_v0_2, &D_8AB112E0);
+    D_8AB17438 = (u8 *)process_geo_layout(temp_v0_2, &D_8AB112E0);
     MainPool_FinalizeAllocation(temp_v0_2);
     func_8AC06E98(D_8AB17250);
     *(u16 *)((u8 *)D_8AB17250 + 2) |= 1;
@@ -395,7 +403,7 @@ extern void func_87F006BC(void);
 extern u32 func_87F006AC(void);
 extern void func_800225C4(s32);
 extern void func_8AB00BA4(s32, s32, s32);
-extern void func_8003C6B8(u8 *);
+extern void Geo_RenderRootNode(u8 *);
 s32 func_8AB10248(s32 arg0) {
     s32 result = 64;
 
@@ -425,7 +433,7 @@ s32 func_8AB10248(s32 arg0) {
         }
         break;
     case 2:
-        func_8003C6B8(D_8AB17438);
+        Geo_RenderRootNode(D_8AB17438);
         break;
     }
     return result;

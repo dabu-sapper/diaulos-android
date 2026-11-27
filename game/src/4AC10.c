@@ -3,7 +3,7 @@
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern void func_80044270(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
+extern void GfxRect_DrawTextured(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
 void Ui_DrawTexturedRect8x8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     s32 local0;
     s32 local1;
@@ -16,7 +16,7 @@ void Ui_DrawTexturedRect8x8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) 
     gDPPipeSync(D_800D0510++);
     gDPSetTile(D_800D0510++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 2, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0);
     gDPSetTileSize(D_800D0510++, G_TX_RENDERTILE, 0, 0, 0x1C, 0x1C);
-    func_80044270((s16)arg0, (s16)arg1, (s16)arg2, (s16)arg3, 0, 0, local0, local1, 0);
+    GfxRect_DrawTextured((s16)arg0, (s16)arg1, (s16)arg2, (s16)arg3, 0, 0, local0, local1, 0);
 }
 
 extern u8 D_1000FD0[];
@@ -270,7 +270,7 @@ void Ui_DrawAnimatedTextureMarker(s16 arg0, s16 arg1)
 }
 
 /* mkdraft:func_8004B09C begin */
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
+extern void GfxRect_DrawTextured(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
 extern s32 func_8004D1FC(u8 *arg0);
 extern f32 D_80087E50[];
 extern Gfx D_800950D8[];
@@ -325,7 +325,7 @@ void func_8004B314(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 extern u8 *func_8004CA60(void *texture);
 extern void func_800459AC(u8 *image, u8 format, u8 size, u16 width, s32 height, s32 swapped, s32 palette, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
+extern void GfxRect_DrawTextured(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
 
 // Draws a nine-slice frame from the single texture in arg4. The four corners are drawn at the texture's own size and
 // the four edges are stretched between them; an edge passes 0 for the texture coordinate of the axis it stretches,

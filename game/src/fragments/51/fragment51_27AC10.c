@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_86305C48(void*, void*, f32);
+
+
 
 #ifdef VERSION_US
 /* mkdraft:func_86304DF0 begin */

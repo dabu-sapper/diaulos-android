@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+int func_8AB023EC(); // the declaration this file uses below
+
+
 extern void *D_80087200;
 extern u16 D_8AB1268E;
 extern void func_8AB00B78(s32);
@@ -78,7 +82,6 @@ s32 func_8AB05A6C(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern void _bzero(void *, s32);
 extern void *D_8AB11D00;
 extern u8 *D_8AB11D0C;
 extern u8 D_8AB126A8[];
@@ -133,7 +136,7 @@ extern s32 main_pool_get_available();
 extern s32 func_8004DC6C(s32);
 extern s32 func_8004DCFC(s32, s32);
 extern void *func_8004EB58(s32, s32);
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern s32 TextLabel_DrawCallback(s32, u8 *);
 extern s32 func_8AC00270(s32, u8 *);
 extern s32 func_8AC0444C(s32, u8 *);
@@ -156,7 +159,7 @@ void *func_8AB05B88(void) {
     func_8004DCFC(temp_v0, 0);
     var_s0 = (void **)MainPool_AllocState(main_pool_get_available(), 0);
     D_8AB167A0 = func_8004EB58((s32)var_s0, temp_v0);
-    D_8AB16A14 = func_80040E80((s32)var_s0, &D_8AB1124C);
+    D_8AB16A14 = process_geo_layout((s32)var_s0, &D_8AB1124C);
     MainPool_FinalizeAllocation((s32)var_s0);
     func_8AC06E98(D_8AB167A0);
     *(u16 *)((u8 *)D_8AB167A0 + 2) |= 1;
@@ -519,7 +522,6 @@ extern void *D_8AB16A0C;
 extern void *D_8AB16A10;
 extern s32 HAL_Strcmp(const s8 *, const s8 *);
 extern void TextChoice_ShuffleAndRefresh(void);
-extern void _bzero(void *, s32);
 extern void func_8004C594(s32, s32);
 extern void func_8AB03394(void);
 extern void func_8AB04AE4(void);
@@ -832,7 +834,7 @@ extern s16 D_8AB12694;
 extern s32 func_8AB073F4(s32);
 extern void func_8AB00B98(u8 *, u32);
 extern void func_8AB01FBC(void);
-extern void func_8AB03ED4(void);
+extern void TextHighlight_AnimateScales(void);
 extern s32 func_8AB0699C(s32);
 s32 func_8AB072EC(s32 arg0)
 {
@@ -850,7 +852,7 @@ s32 func_8AB072EC(s32 arg0)
             break;
         case 1:
             D_8AB16A2A += step;
-            func_8AB03ED4();
+            TextHighlight_AnimateScales();
             end = D_8AB12678;
             if (D_8AB16A2A >= 0xB) {
                 ptr = D_8AB12668;

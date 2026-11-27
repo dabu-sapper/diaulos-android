@@ -1,5 +1,16 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 StageFade_StartFromOpaque(s32);
+void func_800086A4(s32);
+void func_80064D28(void);
+void func_81600954(void*);
+void func_81600B30(void*);
+void func_816018CC(s32);
+void func_82400438(u8*);
+void Fragment13_UpdateGroupScene(u8*, void*);
+
+
 
 #ifdef VERSION_US
 extern u32 D_800D0510;
@@ -225,10 +236,10 @@ void func_824009AC(void) {
         }
         func_816018CC(0);
         func_81600954(D_8240AA68);
-        func_82406A78(D_824090A0, D_8240AA68);
+        Fragment13_UpdateGroupScene(D_824090A0, D_8240AA68);
         func_81600B30(D_8240AA68);
         func_82400438(&D_82409308);
-        func_82407228(D_824090A0, &D_82409308, D_82409FC0);
+        Fragment13_SyncSceneSelections(D_824090A0, &D_82409308, D_82409FC0);
         func_82400880();
         state = func_824008C4(state);
     } while (state != 3);
@@ -239,7 +250,7 @@ extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_80008514(s32);
 extern void func_80008574(void);
 extern s32 func_8004C09C(s32);
@@ -263,7 +274,7 @@ s32 func_82400A9C(s32 arg0, s32 arg1) {
 
     main_pool_push_state(0x6D524F4D);
     Gfx_InitDisplayListBuffers(0x31000, 0);
-    sp24 = func_800082E0(0, 0, 3, 1, 2, 1);
+    sp24 = StageContext_Allocate(0, 0, 3, 1, 2, 1);
     func_8004C09C(0x23);
     _bzero(D_824090A0, 0x268);
     fragment3_main(D_824092EC);

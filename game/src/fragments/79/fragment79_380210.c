@@ -1,6 +1,10 @@
 #include "global.h"
 #include "controller.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 func_8411E1F8(s32);
+
+
 extern u8 *D_841911E0;
 extern u8 *D_841911E8;
 extern u8 D_8418393C;
@@ -111,7 +115,7 @@ extern u8 *D_841911E8;
 extern u8 *D_84193DD0;
 extern u8 *D_84193FA0;
 extern s32 D_8419120C;
-extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern u8 * func_8410B330(u8 *);
 void BattleAnim_UpdateCameraFromInput(u8 *arg0, u8 *arg1) {
@@ -141,7 +145,7 @@ void BattleAnim_UpdateCameraFromInput(u8 *arg0, u8 *arg1) {
     if (D_80087200->stickYNorm != 0.0f) {
         *(s16 *)(D_841911E8 + 144) += (s16)(D_80087200->stickYNorm * 8.0f);
     }
-    func_800371B4(*(u8 **)D_841911E8 + 180, *(u8 **)D_841911E8 + 168,
+    Camera_ComputeEyeFromAngles(*(u8 **)D_841911E8 + 180, *(u8 **)D_841911E8 + 168,
         *(f32 *)(D_841911E8 + 116), *(s16 *)(D_841911E8 + 144), *(s16 *)(D_841911E8 + 146));
 }
 #endif

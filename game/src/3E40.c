@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 StageContext_IsHighResolution(void);
+
+
 
 #ifdef VERSION_US
 u32 Memmap_GetFragmentVaddr(u32);

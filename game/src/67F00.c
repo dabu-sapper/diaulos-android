@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 func_8006A400(s32);
+
+
 
 #ifdef VERSION_US
 extern u8 D_83500000[];
@@ -9,7 +13,7 @@ extern u8 fragment2_ROM_START[];
 extern u8 fragment64_ROM_START[];
 extern u8 fragment65_ROM_START[];
 void Audio_ResetModeSelector(void);
-s32 Audio_SetModeBlocking(s32 mode, s32 arg1, s32 arg2);
+void Audio_SetModeBlocking(s32, s32, s32); // the declaration this file uses below
 void Fragment_Load(s32, void *, void *);
 s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
 s32 GbSave_GetPortAvailability(s32 arg0);
@@ -120,7 +124,7 @@ extern u8 fragment57_ROM_START[];
 extern u8 fragment58_ROM_START[];
 void main_pool_push_state(s32);
 void main_pool_pop_state(s32);
-void func_800354B4(s32, s32, s32);
+extern void Audio_SetModeBlocking(s32, s32, s32);
 void func_80067454(Func800675A0Source *, void *);
 void func_800675F8(void *arg0) {
     Func800675A0Source *sp2C;
@@ -132,7 +136,7 @@ void func_800675F8(void *arg0) {
     main_pool_push_state(0x777A7063);
     sp2C = main_pool_alloc(0x248, 0);
     sp28 = main_pool_alloc(0x64, 0);
-    func_800354B4(0xA, 0, 0);
+    Audio_SetModeBlocking(0xA, 0, 0);
     main_pool_push_state(0x77617A61);
     func_80067454(sp2C, arg0);
     Fragment_Load((((u32)D_81600000 & 0x0FF00000) >> 20) - 0x10,
@@ -148,7 +152,7 @@ void func_800675F8(void *arg0) {
     }
     main_pool_pop_state(0x77617A61);
     if (sp24 != 0) {
-        func_800354B4(0xC, 0, 0);
+        Audio_SetModeBlocking(0xC, 0, 0);
         main_pool_push_state(0x77617A61);
         Fragment_Load((((u32)D_81A00000 & 0x0FF00000) >> 20) - 0x10,
             fragment3_ROM_START, fragment4_ROM_START);
@@ -391,7 +395,7 @@ void func_8006AE90(s32);
 void *func_8006BAC4(void);
 s32 func_8006AEB4(void);
 void func_80026938(u16);
-void func_800355E4(s32);
+void Audio_RequestIfChanged(s32);
 void *func_8006C664(void);
 s32 func_8006C644(void);
 s32 func_8006AC90(void);
@@ -536,7 +540,7 @@ void func_80067B8C(void) {
             } else {
                 Audio_SetModeBlocking(8, sp2C4, func_8006AC70() + 1);
             }
-            func_800355E4(0x5A);
+            Audio_RequestIfChanged(0x5A);
             Fragment_Load((((u32)D_81100000 & 0x0FF00000) >> 20) - 0x10, fragment27_ROM_START, fragment28_ROM_START);
             temp_s0_3 = func_8006AEB4();
             if (temp_s0_3 >= 0) {

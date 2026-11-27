@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 func_800535D4(s32, s32, void*, u8*, u16);
+
+
 
 #ifdef VERSION_US
 extern s32 func_8003514C(void);
@@ -165,7 +169,6 @@ u8 *func_80060DDC(u8 *arg0, s8 *arg1) {
     }
 }
 
-extern void _bcopy(const void *, void *, s32);
 extern s8 *func_80060C08(s8 *, u8 *);
 extern s8 *func_80060D1C(s8 *, u8 *);
 extern u8 *func_80060EC8(void *, void *);
@@ -432,13 +435,13 @@ u16 Pokemon_GetDVForStat(s32 stat, u16 dvs) {
     return result;
 }
 
-extern u8 func_80063838(u8, u8);
+extern u8 Pokemon_GetBaseStat(u8, u8);
 u32 Pokemon_CalculateStat(s32 stat, s32 species, u16 stat_exp, u16 level, u16 dvs) {
     u16 result;
     u16 base;
     u16 dv;
     s32 effort;
-    base = func_80063838((u8)species, (u8)stat);
+    base = Pokemon_GetBaseStat((u8)species, (u8)stat);
     dv = Pokemon_GetDVForStat(stat, dvs);
     effort = StatExpSqrt(stat_exp);
     if (stat == 0) {
@@ -459,7 +462,7 @@ u16 Pokemon_ClampCurrentStat(s32 stat, s32 species, u16 stat_exp, u16 level, u16
         s32 maximum;
     } limits;
 
-    func_80063838((u8)species, (u8)stat);
+    Pokemon_GetBaseStat((u8)species, (u8)stat);
     Pokemon_GetDVForStat(stat, dvs);
     limits.minimum = Pokemon_CalculateStat(stat, species, 0, level, dvs);
     limits.maximum = Pokemon_CalculateStat(stat, species, stat_exp, level, dvs);
@@ -614,8 +617,8 @@ void func_80062054(u8 *arg0) {
 }
 
 extern void func_8005D2BC(s32, s32, s32, s32);
-extern s32 func_8005CBA0(s32);
-extern s32 func_8005CAA4(s32);
+extern s32 GbSave_GetRecordSize(s32);
+extern s32 GbSave_GetRecordCapacity(s32);
 extern s32 func_8005CF20(s32, s32, s32);
 void func_800620E8(u8 *arg0) {
     u8 *s0;
@@ -626,8 +629,8 @@ void func_800620E8(u8 *arg0) {
     if (s0[0] != 0) {
         s0[4] = s0[4] | 1;
     }
-    *(u16 *)(s0 + 8) = func_8005CBA0(s0[1]);
-    *(u16 *)(s0 + 6) = func_8005CAA4(s0[1]);
+    *(u16 *)(s0 + 8) = GbSave_GetRecordSize(s0[1]);
+    *(u16 *)(s0 + 6) = GbSave_GetRecordCapacity(s0[1]);
     s0[5] = func_8005CF20(s0[1], s0[2], s0[3]);
     if (s0[0] == 2) {
         *(u16 *)(s0 + 0xA) = s0[5];
@@ -700,7 +703,7 @@ s32 func_80062304(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] &
 s32 func_8006236C(u8 *arg0, s32 arg1) { s32 result = 0; if (arg0[5] >= arg1) { *(u16 *)(arg0 + 10) = arg1; result = 1; } return result; }
 
 extern s32 func_80053B38(s32, s32, s32, u8 *);
-extern s32 func_8005D698(s32, s32, s32, s32, u8 *);
+extern s32 GbSave_ReadRecord(s32, s32, s32, s32, u8 *);
 s32 Deck_ReadEntries(u8 *buffer, s32 remaining, u8 *handle) {
     s32 cursor;
     s32 success;
@@ -712,7 +715,7 @@ s32 Deck_ReadEntries(u8 *buffer, s32 remaining, u8 *handle) {
             success = func_80053B38(handle[1], handle[3], cursor, buffer);
             break;
         case 0x20:
-            success = func_8005D698(handle[1], handle[2], handle[3], cursor, buffer);
+            success = GbSave_ReadRecord(handle[1], handle[2], handle[3], cursor, buffer);
             break;
         }
         if (success == 0) {
@@ -726,7 +729,7 @@ s32 Deck_ReadEntries(u8 *buffer, s32 remaining, u8 *handle) {
 }
 
 extern s32 func_80053F04(s32, s32, s32, u8 *);
-extern s32 func_8005D778(s32, s32, s32, s32, u8 *);
+extern s32 GbSave_WriteRecord(s32, s32, s32, s32, u8 *);
 extern s32 func_8005370C(s32, s32);
 extern s32 func_8005CF20(s32, s32, s32);
 s32 Deck_WriteEntries(u8 *buffer, s32 remaining, u8 *handle) {
@@ -741,7 +744,7 @@ s32 Deck_WriteEntries(u8 *buffer, s32 remaining, u8 *handle) {
             handle[5] = func_8005370C(handle[1], handle[3]);
             break;
         case 0x20:
-            success = func_8005D778(handle[1], handle[2], handle[3], cursor, buffer);
+            success = GbSave_WriteRecord(handle[1], handle[2], handle[3], cursor, buffer);
             handle[5] = func_8005CF20(handle[1], handle[2], handle[3]);
             break;
         }
@@ -765,7 +768,6 @@ s32 func_800625E0(s32 arg0, s32 arg1) {
 extern s32 func_80062C24(s32);
 extern s32 func_80063754(s32);
 extern s8 * HAL_Strcpy(s8 *, s8 *);
-extern void _bcopy(const void *, void *, s32);
 extern void * func_8004C874(s32, s32);
 extern u16 func_80060A4C(const u8* arg0);
 extern s8 * func_80060C98(s8 *arg0, u8 *arg1, s32 arg2);

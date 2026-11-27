@@ -254,13 +254,13 @@ s32 MoveRules_MatchesEffect_fragment81(u8 move) {
     return 0;
 }
 
-extern u8 func_80063838(u8, u8);
+extern u8 Pokemon_GetBaseStat(u8, u8);
 s32 func_84300648(u8 arg0) {
     u16 result = 0;
     s32 index;
 
     for (index = 0; index < 6; index++) {
-        result += func_80063838(arg0, index);
+        result += Pokemon_GetBaseStat(arg0, index);
     }
     return result;
 }
@@ -294,7 +294,7 @@ u8 HeldItem_IsRedundantForType_fragment81(u8 species, u8 held_item) {
 extern u8 HeldItem_IsRedundantForType_fragment81(u8, u8);
 extern u8 *D_84302C80;
 // The initializer clears this 24-byte N64 state. Its caller passes the
-// rule-table flag as 0/1; see func_82601298.
+// rule-table flag as 0/1; see RecordSelection_InitializePartyRecords.
 //@src/fragments/20/fragment20_128B10.c
 typedef struct Fragment81SelectionState {
     u8 count;
@@ -890,7 +890,6 @@ extern u32 Pokemon_CalculateStat(s32, s32, u16, u16, u16);
 extern u8 *func_80060EC8(void *, void *);
 extern s32 func_80061B88(s32, u16);
 extern s32 func_800625E0(s32, s32);
-extern void _bzero(void *, s32);
 extern u8 func_84300BE8(void);
 extern u8 func_843016CC(u8 *);
 extern void func_84301BA4(u8 *);
@@ -980,7 +979,6 @@ s32 func_843020F0(void) {
     return 0;
 }
 
-extern void _bzero(void *, s32);
 extern void func_80035700(u32);
 extern s32 func_8006A424(void);
 extern void func_84301DEC(void *);

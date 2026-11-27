@@ -1053,7 +1053,7 @@ extern u8 D_8800686C;
 extern s32 D_882345C8;
 extern s16 Envelope_Advance();
 extern s32 func_80001FF0(void);
-extern void func_80006F70();
+extern void Gfx_SetScissorRect();
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern s32 func_8004D19C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
@@ -1131,11 +1131,11 @@ void func_88212EA0(void)
       func_80049064(0xA9 + i * 0x12C, 0x53, 1, func_8004C874(0x22, i + 0x15));
     }
 
-    func_80006F70(&D_800D0510, 0x34, 0x7D, 0xDF, 0xF2);
+    Gfx_SetScissorRect(&D_800D0510, 0x34, 0x7D, 0xDF, 0xF2);
     func_88212A94(0, *((u8 *) (((u8 *) values) + 3)));
-    func_80006F70(&D_800D0510, 0x16B, 0x7D, 0xDF, 0xF2);
+    Gfx_SetScissorRect(&D_800D0510, 0x16B, 0x7D, 0xDF, 0xF2);
     func_88212A94(1, *((u8 *) (((u8 *) values) + 7)));
-    func_80006F70(&D_800D0510, 0x2C, 0x48, 0x229, 0x17F);
+    Gfx_SetScissorRect(&D_800D0510, 0x2C, 0x48, 0x229, 0x17F);
     func_880006E0(&D_88005FA0);
     func_88212E00();
     func_88005F08();

@@ -67,7 +67,6 @@ void func_80071DD8(s32 arg0) {
 }
 /* mkdraft:func_80071DD8 end */
 
-extern void _bzero(void *, s32);
 extern s32 func_80061B88(s32, s32);
 extern u32 Pokemon_CalculateStat(s32, s32, u16, u16, u16);
 extern char *HAL_Strcpy(char *, const char *);

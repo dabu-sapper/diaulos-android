@@ -94,7 +94,7 @@ void func_86C00148(void) {
 M2C_UNK Asset_LoadToSegment(u32, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
-s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+s32 StageContext_Allocate(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_80008514(s32);                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
 s32 func_80047588(M2C_UNK, M2C_UNK);                /* extern */
@@ -115,7 +115,7 @@ s32 func_86C001CC(s32 arg0, M2C_UNK arg1) {
 
     main_pool_push_state(0x47424552);
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    sp24 = func_800082E0(0, 1, 2, 0, 2, 1);
+    sp24 = StageContext_Allocate(0, 1, 2, 0, 2, 1);
     func_8004C09C(0x107);
     func_8004C4B0(0x35);
     D_86C0036C = func_80047588(0x3F, 0);

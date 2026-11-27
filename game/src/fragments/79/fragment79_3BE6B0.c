@@ -3,16 +3,16 @@
 
 #ifdef VERSION_US
 extern void func_8414FC30(u8 *, u8);
-extern void func_84150268(u8 *, u8);
+extern void BattlePlan_UpdateMoveAccuracy(u8 *, u8);
 extern void func_8414D198(u8 *, u8);
 extern void func_84153E28(u8 *, u8);
-extern void func_8414D348(u8 *, u8);
+extern void BattleEffects_PlanResidualDamage(u8 *, u8);
 void func_8414EE20(u8 *arg0, u8 arg1) {
     func_8414FC30(arg0, (u8)arg1);
-    func_84150268(arg0, (u8)arg1);
+    BattlePlan_UpdateMoveAccuracy(arg0, (u8)arg1);
     func_8414D198(arg0, (u8)arg1);
     func_84153E28(arg0, (u8)arg1);
-    func_8414D348(arg0, (u8)arg1);
+    BattleEffects_PlanResidualDamage(arg0, (u8)arg1);
 }
 
 /* mkdraft:func_8414EE88 begin */

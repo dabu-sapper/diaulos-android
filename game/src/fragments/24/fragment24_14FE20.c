@@ -1,5 +1,13 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 StageFade_StartFromOpaque(s32);
+void func_800086A4(s32);
+void func_80064D28(void);
+s32 func_8170024C(void);
+s32 func_82B07ABC(void);
+
+
 
 #ifdef VERSION_US
 s32 func_82B00020(u8 *arg0) {
@@ -411,7 +419,6 @@ s32 func_82B006D8(s32 arg0, s32 arg1) {
 /* mkdraft:func_82B006D8 end */
 
 extern s32 D_82B08520;
-extern void _bcopy(const void *, void *, s32);
 
 typedef struct StagePhotoBlob StagePhotoBlob;
 typedef struct StageUploadEntry StageUploadEntry;
@@ -554,7 +561,7 @@ extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_80008514(s32);
 extern void func_80008574(void);
 extern void func_80008624(void);
@@ -589,7 +596,7 @@ u32 func_82B00BE0(u32 arg0, s32 arg1) {
     s32 *request = &D_82B12448;
     // 1 on the first pass only; func_82B002B8 skips its setup while this is nonzero.
     s32 first_frame;
-    // func_800082E0 result, handed to func_80008514.
+    // StageContext_Allocate result, handed to func_80008514.
     s32 configuration;
     // Loop state: 0 draws a stage frame, 1 loads and runs the requested fragment, 2 exits.
     s32 state;
@@ -604,7 +611,7 @@ u32 func_82B00BE0(u32 arg0, s32 arg1) {
     main_pool_push_state(0x4556534C);
     D_82B08520 = arg1;
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    configuration = func_800082E0(1, 0, 2, 0, 2, 1);
+    configuration = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     func_80047588(0x1C, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_80055948(3);

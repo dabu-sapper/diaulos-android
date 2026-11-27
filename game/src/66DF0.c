@@ -17,7 +17,6 @@ typedef struct SceneContext661F0 {
     SceneNode661F0 *unk_30;
 } SceneContext661F0;
 extern SceneConfig661F0 D_8009DED0;
-extern void _bzero(void *, s32);
 extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 extern SceneContext661F0 *BattleScene_ResetParticipantModelFlags(s32);
@@ -25,7 +24,7 @@ extern void *func_8006A1FC(s32);
 extern s32 func_8006A3B8(u16);
 extern s32 func_8006ACCC(s32);
 extern s32 Audio_SetModeBlocking(s32, s32, s32);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern void *Fragment_Load(s32, void *, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
 extern s32 func_8006A444(s32);
@@ -102,7 +101,7 @@ void func_800661F0(void) {
             fragment_a = (((u32)D_8AC00000 & 0x0FF00000) >> 20) - 16;
             fragment_b = (((u32)D_8AF00000 & 0x0FF00000) >> 20) - 16;
             Audio_SetModeBlocking(4, 0, 0);
-            func_800355E4(7);
+            Audio_RequestIfChanged(7);
             Fragment_Load(fragment_a, fragment43_ROM_START, fragment43_ROM_END);
             value = Fragment_LoadAndCall(fragment_b, fragment44_ROM_START, fragment44_ROM_END, mode, (u32)context->unk_30);
             switch (value) {
@@ -162,7 +161,7 @@ void func_800661F0(void) {
             func_80026938((u16)func_8006AEB4());
             state = 5;
             Audio_SetModeBlocking(8, 18, 0);
-            func_800355E4(90);
+            Audio_RequestIfChanged(90);
             Fragment_Load(fragment_a, fragment27_ROM_START, fragment27_ROM_END);
             value = func_8006AEB4();
             Fragment_LoadAndCall(fragment_b, fragment79_ROM_START, fragment79_ROM_END, value, (u32)func_8006C664());

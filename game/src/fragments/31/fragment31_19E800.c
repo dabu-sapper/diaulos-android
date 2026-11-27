@@ -1,5 +1,11 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void LabPC_OpenMessageDialog(s8*, s16, s16, s32, u8, u8, u8, u8, u8, s32*, s32*, s32*, void*);
+void* func_8004C8A0(void*, s32, s32, s32);
+u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8, s32*, s32*, s32*, s32*, u8, u8);
+
+
 
 #ifdef VERSION_US
 extern s32 D_882345F4;
@@ -298,7 +304,6 @@ extern u8 D_8800686D[], D_8800ED50[];
 
 extern void *Util_Malloc(s32);
 
-extern void _bzero(void *, s32);
 
 extern void D_88000E4C(void);
 

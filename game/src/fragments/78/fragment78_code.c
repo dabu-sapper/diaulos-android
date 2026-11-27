@@ -29,7 +29,7 @@ void func_8F900020(s32 arg0, s32 arg1, s32 arg2) {
 }
 /* mkdraft:func_8F900020 end */
 
-extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
+extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_80049628(s32, s32, s32);
@@ -40,7 +40,7 @@ void func_8F9000D0(void) {
     s32 index;
     F78EditorState *state = &D_8F911650;
 
-    func_80007444(&D_800D0510, state->numeric.geometry[0], state->numeric.geometry[1], 0x20, 0x16, 1);
+    GfxImage_FillRectangle(&D_800D0510, state->numeric.geometry[0], state->numeric.geometry[1], 0x20, 0x16, 1);
     func_800498C4();
     func_800496A4(4, 0);
     for (index = state->numeric.last; index >= 0; index--) {
@@ -83,7 +83,7 @@ extern s32 D_8F91163C;
 extern s32 D_8F911644;
 extern s32 D_8F911648;
 extern void GfxImage_FillCurrent(void *arg0, u16 arg1);
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
 extern u8 func_80060AAC(u8 arg0);
 
@@ -110,7 +110,7 @@ void func_8F900284(void)
   u16 (*walk)[0x11];
   u8 *cell;
   s32 *fmt;
-  func_800088DC();
+  BgStage_DrawFrame();
  GfxImage_FillCurrent(&D_800D0510, 1U); func_800498C4(); func_800496A4(0x10, 0); func_800495F8(0x140, 0x1E, 1, &D_8F9015B0); func_800496A4(4, 0); walk = D_8F901534; var_s0 = 0; do { func_8F900200((u8 *) walk, var_s0 == D_8F911644); var_s0 += 1; walk += 1; } while (var_s0 != 3); func_8004972C(0xFF, 0xFF, 0xFF, 0xFF); func_800495BC(0x46, 0x4B, &D_8F9015BC, D_8F91163C); fmt = &D_8F9015C4; n = 0; col = 0; do { func_800495BC((col * 0x22) + 0xB4, 0x4B, fmt, col); n++; col = n; } while (n < 8); var_fp = 0; var_v0 = 0; do { temp_s0 = (var_v0 * 8) + D_8F911638;
     temp_s3 = (var_v0 * 0x16) + 0x69; func_800495BC(0x46, temp_s3, &D_8F9015C8, temp_s0); cell = &D_8F901630 + temp_s0; n = 0; col = 0; do { func_800495BC((col * 0x22) + 0xB4, temp_s3, &D_8F9015D0, (s32) cell[col]); if (D_8F901530 != 0) { func_80049628((col * 0x10) + 0x1CC, temp_s3, func_80060AAC(cell[col])); } else { func_80049628((col * 0x10) + 0x1CC, temp_s3, (s32) cell[col]); } n++; col = n; } while (n < 8); if (col) { } //karodo
     var_fp++;

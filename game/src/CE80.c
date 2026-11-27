@@ -1,5 +1,16 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void AudioStream_OpenChannel(void*, s32, void*);
+void Audio_UpdateSequencesAndNotes(s32);
+s32 GbApu_Alloc(void*, s32);
+void func_8001544C(u32, u8*, u32, s32);
+void func_80019580(void*, s32);
+u32 func_8001FFB0(u8*, u32);
+void func_80020018(u8*);
+void func_80020038(u8*);
+
+
 // Audio command encoders for the RSP audio microcode this driver builds lists
 // for. Opcodes and field layouts follow Majora's Mask include/PR/abi.h
 // (A_RESAMPLE 0x05, A_SETBUFF 0x08, A_DMEMMOVE 0x0A, A_MIXER 0x0C,
@@ -419,6 +430,9 @@ void func_8000CCF0(s32 arg0)
     u8 *entry;
     s32 new_var;
     u8 *target;
+
+// Copies 32 bytes from a1 to a0, hand-written assembly (hand_asm/20860/func_8001FC60.s); host version in src/port/game_asm.c
+void func_8001FC60(void* dst, const void* src);
 
     i = 0;
     offset = 0;

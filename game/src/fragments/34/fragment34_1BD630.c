@@ -1,5 +1,10 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void ModelRenderer_InitDisplayRoots(void);
+u8 StageContext_GetFadeMode(void);
+
+
 
 #ifdef VERSION_US
 /* mkdraft:func_88500020 begin */
@@ -130,7 +135,7 @@ void func_88500460(s32 arg0) {
 #endif
 
 M2C_UNK func_80008648();                            /* extern */
-M2C_UNK func_800088DC();                            /* extern */
+M2C_UNK BgStage_DrawFrame();                            /* extern */
 M2C_UNK func_80049064(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK func_800496A4(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_800498C4();                            /* extern */
@@ -142,7 +147,7 @@ extern s32 D_880068B8;
 extern s32 D_8850D670;
 
 void func_88500494(void) {
-    func_800088DC();
+    BgStage_DrawFrame();
     if (D_880068B8 != 0) {
         func_8850C998();
         if (D_8850D670 == 1) {
@@ -336,7 +341,7 @@ extern u8 D_8850D6C8;
 extern s8 D_8850D6C9;
 extern s32 D_88523018;
 
-s32 func_80041C98(s32);          /* extern */
+s32 PokeIcon_AllocLoadContext(s32);          /* extern */
 s32 func_800476A0(s32 *, s32);   /* extern */
 s32 func_800476FC(s32 *, s32);   /* extern */
 s32 func_8004C4B0(s32);          /* extern */
@@ -392,7 +397,7 @@ s32 func_885009D0(void) {
     func_8004C4B0(0xC);
     func_8004C4B0(8);
     ModelRenderer_InitDisplayRoots();
-    D_80128C64 = func_80041C98(1);
+    D_80128C64 = PokeIcon_AllocLoadContext(1);
     D_880068B4 = D_880068B8 = 1;
     D_8850D670 = 0;
     D_8850D674 = 0;
@@ -424,7 +429,7 @@ s32 func_885009D0(void) {
 M2C_UNK Font_EnableLineBreak();                     /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
-s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+s32 StageContext_Allocate(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_80008514(s32);                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
 M2C_UNK func_800086A4(M2C_UNK);                     /* extern */
@@ -443,7 +448,7 @@ s32 func_88500C10(s32 arg0, M2C_UNK arg1) {
 
     main_pool_push_state(0x504D4558);
     Gfx_InitDisplayListBuffers(0x14000, 0);
-    sp24 = func_800082E0(1, 0, 2, 0, 2, 1);
+    sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     func_8004C09C(0xB);
     D_8800687C = func_80047588(0x1C, 0);
     Font_EnableLineBreak();

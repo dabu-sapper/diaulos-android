@@ -1,4 +1,26 @@
 #include "global.h"
+
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u8* Asset_LoadToSegment(s32, u8*, u8*, s32);
+void* Fragment_Load(s32, u8*, u8*);
+void Gfx_FreeDisplayListBuffers(void);
+void Gfx_InitDisplayListBuffers(s32, s32);
+void func_80008514(s32);
+void func_80008574(void);
+u8* func_80047588(s32, s32);
+void func_80047610(void);
+s32 func_8004C09C(u16);
+void func_8004C398(void);
+s32 func_8004C4B0(s32);
+s32 func_8004C8C0(s32);
+s32 func_8005ED78(s32);
+s32 func_80064C88(void);
+void func_8AC0695C(void*, s32, s16, s16, s16, s16, s16, s16, s32, s32, s32);
+void func_8AC069C4(void*, s32, s16, s16, s16, s16, s16, s16, s32, s32, s32);
+s32 main_pool_pop_state(s32);
+s32 main_pool_push_state(s32);
+void* StageContext_Allocate(s8, s8, s8, s8, s8, s32);
+
 #ifndef FRAGMENT46_LOOKUP_ENTRY_DEFINED
 #define FRAGMENT46_LOOKUP_ENTRY_DEFINED
 typedef struct { s16 key; u8 pad2[2]; s32 value; u8 pad8[8]; } Fragment46LookupEntry;
@@ -304,7 +326,7 @@ void func_8AE00CBC(f32 arg0) {
 
 #ifdef VERSION_US
 /* mkdraft:func_8AE00CC8 begin */
-extern void *func_80040E80(s32, void *);
+extern void *process_geo_layout(s32, void *);
 extern void func_8AE01F74(void);
 extern s32 D_8AE084B0;
 extern s32 D_8AE084B4;
@@ -325,9 +347,9 @@ s32 func_8AE00CC8(s32 arg0) {
     D_8AE08490 = ((s32 (*)(s32, s32))D_8AE084B0)(0, 0);
     D_8AE08494 = ((s32 (*)(s32, s32))D_8AE084B4)(0, 0);
     D_8AE08498 = ((s32 (*)(s32, s32))D_8AE084B8)(0, 0);
-    D_8AE084A4 = func_80040E80(arg0, D_8AE07928);
-    D_8AE084A8 = func_80040E80(arg0, D_8AE079A4);
-    D_8AE084AC = func_80040E80(arg0, D_8AE07A20);
+    D_8AE084A4 = process_geo_layout(arg0, D_8AE07928);
+    D_8AE084A8 = process_geo_layout(arg0, D_8AE079A4);
+    D_8AE084AC = process_geo_layout(arg0, D_8AE07A20);
     D_8AE084C0 = *(void **)((u8 *)D_8AE084A4 + 0xC);
     D_8AE084C4 = *(void **)((u8 *)D_8AE084A8 + 0xC);
     D_8AE084C8 = *(void **)((u8 *)D_8AE084AC + 0xC);
@@ -625,7 +647,6 @@ void Fragment46_FindNeighborVariants(s16 arg0, s16 arg1) {
 #ifdef VERSION_US
 extern u8 D_8AE09850;
 extern void Fragment46_FindNeighborVariants(s16, s16);
-extern void _bzero(void *, s32);
 extern void func_8AE01394(void);
 extern s32 Fragment46_CollectRecordData(u8 *arg0, s16 arg1, s16 arg2);
 extern s16 D_8AE084E0;
@@ -919,7 +940,6 @@ extern void func_8AE00040(void);
 extern void func_8AE0014C(void);
 extern void func_8AE01EA4(void);
 extern u8 D_8AE07AE0[], D_8AE07DC0[], D_8AE080D0[];
-extern void _bcopy(const void *, void *, s32);
 extern s16 D_8AE08504;
 extern s16 D_8AE09E68;
 extern s16 D_8AE09E6A;
@@ -975,7 +995,6 @@ void func_8AE01F74(void) {
 
 #ifdef VERSION_US
 extern u8 D_8AE07AE0[], D_8AE07DC0[], D_8AE080D0[];
-extern void _bcopy(const void *, void *, s32);
 extern Fragment46LookupEntry *func_8AE05B24(void);
 extern void func_8AE0575C(void *);
 extern void Fragment46_UpdateSelectionVisibility(void);
@@ -1558,7 +1577,6 @@ s32 func_8AE03214(s16 arg0) {
 
 #ifdef VERSION_US
 extern char D_8AE09B60[];
-extern void _bzero(void *, s32);
 s32 func_8AE032C8(arg0, arg1)
 volatile int arg0;
 s32 arg1;
@@ -1573,7 +1591,6 @@ s32 arg1;
 
 #ifdef VERSION_US
 extern s16 D_8AE09E68;
-extern void _bzero(void *, s32);
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern void func_800495BC(s32, s32, const char *, ...);
 extern void func_8004C54C(s32, s32);
@@ -1645,7 +1662,6 @@ extern void func_800495BC(s32, s32, const char *, ...);
 extern s32 func_8AE032C8();
 extern void func_8004C54C(s32, s32);
 extern void func_8004C8A0(void *, s32, s32, s32);
-extern void _bzero(void *, s32);
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern s32 func_8AE03214(s16 arg0);
 extern s16 D_8AE098B0;
@@ -1723,7 +1739,6 @@ void func_8AE035BC(s32 arg0, s32 arg1, u8 *arg2) {
 #endif
 
 #ifdef VERSION_US
-extern void _bzero(void *, s32);
 extern s32 func_8AE032C8();
 extern void func_8004C54C(s32, s32);
 extern void func_8004C8A0(void *, s32, s32, s32);
@@ -1743,7 +1758,6 @@ void func_8AE038DC(s32 arg0, s32 arg1, void *arg2) {
 
 #ifdef VERSION_US
 extern s16 D_8AE09E68;
-extern void _bzero(void *, s32);
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern void func_800495BC(s32, s32, const char *, ...);
 extern void func_8004C54C(s32, s32);
@@ -1768,15 +1782,12 @@ void Fragment46_DrawCategoryDetails(s32 arg0, s32 arg1, u8 *arg2) {
     if (arg2[0] != 7) {
         if (arg2[0] & 1) {
             if ((s8)label[0] == 0) sprintf(label, D_8AE09ABC);
-            else sprintf(label, "%s%s", label, D_8AE09ABC);
         }
         if (arg2[0] & 2) {
             if ((s8)label[0] == 0) sprintf(label, D_8AE09AC4);
-            else sprintf(label, "%s%s", label, D_8AE09AC4);
         }
         if (arg2[0] & 4) {
             if ((s8)label[0] == 0) sprintf(label, D_8AE09ACC);
-            else sprintf(label, "%s%s", label, D_8AE09ACC);
         }
     }
     if (D_8AE09E64 >= 4) func_800495BC(arg0, arg1, label);
@@ -1795,7 +1806,6 @@ void Fragment46_DrawCategoryDetails(s32 arg0, s32 arg1, u8 *arg2) {
 
 #ifdef VERSION_US
 extern void func_800495BC(s32, s32, const char *, ...);
-extern void _bzero(void *, s32);
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern void func_8004C54C(s32, s32);
 extern void func_8004C8A0(void *, s32, s32, s32);
@@ -2265,11 +2275,11 @@ extern s32 D_8AE07924;
 extern s16 D_8AE084F8, D_8AE084FA;
 extern u16 D_8AE08506;
 extern s32 D_8AE098D8, D_8AE098E0, D_8AE098E8;
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(void *, u16);
 extern void func_8006D2C0(void);
 extern void GeoRender_AdvanceFrameCounter(void);
-extern void func_8003C6B8(u8 *);
+extern void Geo_RenderRootNode(u8 *);
 extern void func_800503A4(u8 *);
 extern void func_8AE04618(s16, s16, s16, s16);
 extern void func_8AE04BFC(s32, s32, u16);
@@ -2303,19 +2313,19 @@ extern s32 D_8AE09E64;
 extern u8 D_8AE09ED8;
 void Fragment46_DrawSelectionFrame(void) {
 
-    func_800088DC();
+    BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 0x29);
     func_8006D2C0();
     GeoRender_AdvanceFrameCounter();
     switch (D_8AE098B0) {
     case 0:
-        func_8003C6B8(D_8AE084A4);
+        Geo_RenderRootNode(D_8AE084A4);
         break;
     case 1:
-        func_8003C6B8(D_8AE084A8);
+        Geo_RenderRootNode(D_8AE084A8);
         break;
     case 2:
-        func_8003C6B8(D_8AE084AC);
+        Geo_RenderRootNode(D_8AE084AC);
         break;
     }
     Fragment46_BuildLookupMatrices();
@@ -2904,7 +2914,7 @@ s32 func_8AE0626C(s32 arg0, s32 arg1) {
     }
     main_pool_push_state(0x424D4150);
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    sp24 = func_800082E0(0, 1, 2, 1, 2, 1);
+    sp24 = StageContext_Allocate(0, 1, 2, 1, 2, 1);
     func_8004C09C(0x10B);
     func_8004C8C0(0x1B);
     func_8004C8C0(0x2E);

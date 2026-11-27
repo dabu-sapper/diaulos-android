@@ -218,7 +218,7 @@ void func_863060CC(s32 arg0) {
 #ifdef CC_CHECK
     if (func_86305E70(0) != 0) {
 #else
-    if (func_86305E70() != 0) {
+    if (func_86305E70(PORT_MISSING_ARG) != 0) {
 #endif
         func_86305FD8(arg0);
     }

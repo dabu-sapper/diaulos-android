@@ -51,7 +51,6 @@ typedef struct PokeIconList44300 {
 extern void *main_pool_alloc(s32, s32);
 extern void *func_800071A4(s32, s32, s32, s32, s32);
 extern void GfxImage_AttachDepthBuffer(u8 *, u8 *);
-extern void _bzero(void *, s32);
 
 // Same code as Pokemon Stadium's PokeIcon_CreateRenderList (src/poke_icon.c): allocates
 // arg1 slots, each with an arg2 x arg3 16-bit color image cleared to 0 and sharing the
@@ -93,7 +92,7 @@ PokeIconList44300 *func_800437B4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return list;
 }
-extern s32 func_80064728();
+extern s32 Pokemon_GetDisplaySpecies();
 extern s32 func_8004BA34(s32);
 extern void func_8004B7E0(s32, void *);
 extern f32 func_8004B888(s32);
@@ -112,7 +111,7 @@ s32 func_80043950(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             temp_s0 = (u8 *)(temp_v0 + offset);
             *((u16 *)temp_s0) = 0;
             if (arg2 != 0) {
-                var_a0 = func_80064728(arg3);
+                var_a0 = Pokemon_GetDisplaySpecies(arg3);
                 *((u16 *)temp_s0) |= 2;
             } else {
                 var_a0 = arg3;
@@ -244,7 +243,7 @@ s32 func_80043BD4(Func80043BD4State *arg0, s32 arg1, s32 arg2) {
 /* mkdraft:func_80043C14 begin */
 extern s8 D_80094CF4;
 extern Gfx *D_800D0510;
-extern u16 Pokemon_GetDisplaySpecies(u8 *);
+extern s32 Pokemon_GetDisplaySpecies();
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
@@ -327,8 +326,8 @@ void func_80043C14(PokeIconList44300 *arg0, s32 arg1) {
 
 typedef union { s32 word; s8 bytes[4]; } Adj44300;
 
-extern u16 func_80037B08(u16, Adj44300);
-extern u16 Pokemon_GetDisplaySpecies(u8 *);
+extern u16 Color_AdjustRGB5551(u16, Adj44300);
+extern s32 Pokemon_GetDisplaySpecies();
 extern s32 func_8006456C(s32);
 extern s32 func_800427B8(s32);
 extern s32 func_800428F8(s32);
@@ -366,7 +365,7 @@ s32 func_80043E70(u8 *arg0, s32 arg1) {
                     u16 *pixels = *(u16 **)(image + 8);
 
                     for (i = 0; i < total; i++, pixels++) {
-                        *pixels = func_80037B08(*pixels, adjustment);
+                        *pixels = Color_AdjustRGB5551(*pixels, adjustment);
                     }
                 }
             }

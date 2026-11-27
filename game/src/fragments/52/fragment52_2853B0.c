@@ -1,12 +1,18 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void* func_80035A10(void*);
+void func_8003F114(u8*, s16, s16, void*);
+void func_8003F1DC(void*);
+
+
 
 #ifdef VERSION_US
 /* mkdraft:func_86406EF0 begin */
 extern u8 *D_86416C00;
 extern u8 *D_87F119DC;
 extern u32 func_8003570C(void);
-extern void func_8003F210(void *, s32);
+extern void ModelAnim_SetAnimation(void *, s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern s32 ModelAnim_HasCrossedFrame(u8 *, s16);
 extern void func_87C03B60(void *, void *, void *);
@@ -23,7 +29,7 @@ void func_86406EF0(void) {
         break;
     case 2:
         if (*(s16 *)(D_87F119DC + 0x64) != 1) {
-            func_8003F210(D_87F119DC + 0x24, 1);
+            ModelAnim_SetAnimation(D_87F119DC + 0x24, 1);
             ModelAnim_SetFrame(D_87F119DC + 0x24, (s16)(func_8003570C() % 7U));
         }
         *(f32 *)(node + 0x18) += 3.5f;
@@ -67,7 +73,7 @@ void func_8640708C(void) {
         if (node != NULL) {
             func_8003F1DC(node + 0x24);
             func_8003F114(node + 0x24, 0, -1, *(void **)(D_86416C00 + 0x788 + i * 4));
-            func_8003F210(node + 0x24, 0);
+            ModelAnim_SetAnimation(node + 0x24, 0);
             ModelAnim_SetFrame(node + 0x24, (s16)(func_8003570C() & 0xF));
             rec = D_86416C00 + 0xCB8C + i * 0x5C;
             *(u8 **)(node + 0x20) = rec;

@@ -5,7 +5,7 @@
 #ifdef VERSION_US
 extern void* PokeIcon_AllocLoadContext(s32 arg0);
 extern void PokeIcon_InitResourceArchives(void);
-extern u16* func_80042C68(void* arg0, s32 arg1, s32 arg2);
+extern u16* ModelPreview_Create(void* arg0, s32 arg1, s32 arg2);
 extern u16* D_8F000924;
 extern s32 D_8F00092C;
 extern s32 D_8F000920;
@@ -15,7 +15,7 @@ void func_8F000020(s32 arg0) {
 
     var_v0 = PokeIcon_AllocLoadContext(5);
     PokeIcon_InitResourceArchives();
-    D_8F000924 = func_80042C68(var_v0, 128, 128);
+    D_8F000924 = ModelPreview_Create(var_v0, 128, 128);
     *D_8F000924 &= 0xFEFF;
     D_8F00092C = 0;
     D_8F000920 = 0;

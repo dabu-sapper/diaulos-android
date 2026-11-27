@@ -478,20 +478,20 @@ extern s32 D_8F809F98, D_8F809F9C, D_8F809FA0, D_8F809FA4;
 extern u8 *D_8F809FA8, *D_8F809FB0;
 extern u8 D_8F803BF0, D_8F803BF4, D_8F803E08;
 extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s32 func_80062390(void*, s32, u8*);
+extern s32 Deck_ReadEntries(void*, s32, u8*);
 extern s32 func_80062304(u8*);
 void func_8F8012C0(u8 slot) {
     u8* data;
 
     if (slot == 0) {
         data = func_8006218C(0x20, D_8F809F98, 0, 0);
-        D_8F803BF0 = func_80062390(&D_8F803BF4, 6, data);
+        D_8F803BF0 = Deck_ReadEntries(&D_8F803BF4, 6, data);
         D_8F809FA0 = D_8F803BF0;
         D_8F809FA8 = &D_8F803BF4;
     } else {
         data = func_8006218C(0x21, D_8F809F98, slot - 1, 0);
         *((u8*)&D_8F803E08 + slot * 0x6F8 - 0x6F8) =
-            func_80062390((u8*)&D_8F803E08 + slot * 0x6F8 - 0x6F4, 30, data);
+            Deck_ReadEntries((u8*)&D_8F803E08 + slot * 0x6F8 - 0x6F4, 30, data);
         D_8F809FA0 = *((u8*)&D_8F803E08 + slot * 0x6F8 - 0x6F8);
         D_8F809FA8 = (u8*)&D_8F803E08 + slot * 0x6F8 - 0x6F4;
     }
@@ -506,7 +506,7 @@ extern u16 D_8F809FF0;
 extern u8 D_8F803BF0;
 extern u8 D_8F803BF4;
 extern void func_8005DAC8(s32, u16);
-extern void func_8006249C(void *, s32, u8 *);
+extern void Deck_WriteEntries(void *, s32, u8 *);
 extern void func_8005B058(s32);
 extern void func_80059468(s32);
 extern s32 func_80062304(u8 *);
@@ -516,11 +516,11 @@ void func_8F8013FC(u8 arg0) {
     func_8005DAC8(D_8F809F98, D_8F809FF0);
     if (arg0 == 0) {
         sp1C = func_8006218C(0x20, D_8F809F98, 0, 1);
-        func_8006249C(&D_8F803BF4, (s32)D_8F803BF0, sp1C);
+        Deck_WriteEntries(&D_8F803BF4, (s32)D_8F803BF0, sp1C);
         func_8005B058(D_8F809F98);
     } else {
         sp1C = func_8006218C(0x21, D_8F809F98, arg0 - 1, 1);
-        func_8006249C((u8 *)&D_8F803E08 + (s32)arg0 * 0x6F8 - 0x6F4,
+        Deck_WriteEntries((u8 *)&D_8F803E08 + (s32)arg0 * 0x6F8 - 0x6F4,
                       *(u8 *)((u8 *)&D_8F803E08 + (s32)arg0 * 0x6F8 - 0x6F8),
                       sp1C);
         func_80059468(D_8F809F98);
@@ -560,7 +560,6 @@ extern u8 *D_8F809FB0;
 extern u8 func_80073450(u8);
 extern u8 func_800735A0(u8);
 extern u8 func_80073540(u8);
-extern void _bcopy(const void*, void*, s32);
 extern s8 D_8F809FCE;
 void func_8F8015A8(void) {
     s32 kind = D_8F8034CC[D_8F809FB4][0];
@@ -676,8 +675,8 @@ extern s32 func_80061B88(s32, u16);
 extern void func_800619E8(u8*);
 extern s32 func_800647C8(u8);
 extern s8* HAL_Strcpy(s8*, s8*);
-extern u16 func_80061ADC(s32, s32, u16, u16, u16);
-extern s16 func_8006183C(s32, s32, s32, s32, s32);
+extern u16 Pokemon_StatExpForTarget(s32, s32, u16, u16, u16);
+extern s16 Pokemon_CalculateStat(s32, s32, s32, s32, s32);
 extern u8* func_80060DDC(u8*, s8*);
 extern void func_8F8012C0(u8);
 void func_8F801988(void) {
@@ -737,39 +736,39 @@ void func_8F801988(void) {
         }
         break;
     case 25:
-        *(u16*)(D_8F809FB0 + 12) = func_80061ADC(0, D_8F809FB0[0], D_8F809FD6, D_8F809FB0[0x1D],
+        *(u16*)(D_8F809FB0 + 12) = Pokemon_StatExpForTarget(0, D_8F809FB0[0], D_8F809FD6, D_8F809FB0[0x1D],
                                                *(u16*)(D_8F809FB0 + 22));
-        *(u16*)(D_8F809FB0 + 40) = func_8006183C(0, D_8F809FB0[0], *(u16*)(D_8F809FB0 + 12),
+        *(u16*)(D_8F809FB0 + 40) = Pokemon_CalculateStat(0, D_8F809FB0[0], *(u16*)(D_8F809FB0 + 12),
                                                D_8F809FB0[0x1D], *(u16*)(D_8F809FB0 + 22));
         break;
     case 26:
-        *(u16*)(D_8F809FB0 + 14) = func_80061ADC(1, D_8F809FB0[0], D_8F809FD6, D_8F809FB0[0x1D],
+        *(u16*)(D_8F809FB0 + 14) = Pokemon_StatExpForTarget(1, D_8F809FB0[0], D_8F809FD6, D_8F809FB0[0x1D],
                                                *(u16*)(D_8F809FB0 + 22));
-        *(u16*)(D_8F809FB0 + 42) = func_8006183C(1, D_8F809FB0[0], *(u16*)(D_8F809FB0 + 14),
+        *(u16*)(D_8F809FB0 + 42) = Pokemon_CalculateStat(1, D_8F809FB0[0], *(u16*)(D_8F809FB0 + 14),
                                                D_8F809FB0[0x1D], *(u16*)(D_8F809FB0 + 22));
         break;
     case 27:
-        *(u16*)(D_8F809FB0 + 16) = func_80061ADC(2, D_8F809FB0[0], D_8F809FD6, D_8F809FB0[0x1D],
+        *(u16*)(D_8F809FB0 + 16) = Pokemon_StatExpForTarget(2, D_8F809FB0[0], D_8F809FD6, D_8F809FB0[0x1D],
                                                *(u16*)(D_8F809FB0 + 22));
-        *(u16*)(D_8F809FB0 + 44) = func_8006183C(2, D_8F809FB0[0], *(u16*)(D_8F809FB0 + 16),
+        *(u16*)(D_8F809FB0 + 44) = Pokemon_CalculateStat(2, D_8F809FB0[0], *(u16*)(D_8F809FB0 + 16),
                                                D_8F809FB0[0x1D], *(u16*)(D_8F809FB0 + 22));
         break;
     case 28:
-        *(u16*)(D_8F809FB0 + 18) = func_80061ADC(3, D_8F809FB0[0], D_8F809FD6, D_8F809FB0[0x1D],
+        *(u16*)(D_8F809FB0 + 18) = Pokemon_StatExpForTarget(3, D_8F809FB0[0], D_8F809FD6, D_8F809FB0[0x1D],
                                                *(u16*)(D_8F809FB0 + 22));
-        *(u16*)(D_8F809FB0 + 46) = func_8006183C(3, D_8F809FB0[0], *(u16*)(D_8F809FB0 + 18),
+        *(u16*)(D_8F809FB0 + 46) = Pokemon_CalculateStat(3, D_8F809FB0[0], *(u16*)(D_8F809FB0 + 18),
                                                D_8F809FB0[0x1D], *(u16*)(D_8F809FB0 + 22));
         break;
     case 29:
-        *(u16*)(D_8F809FB0 + 20) = func_80061ADC(4, D_8F809FB0[0], D_8F809FD6, D_8F809FB0[0x1D],
+        *(u16*)(D_8F809FB0 + 20) = Pokemon_StatExpForTarget(4, D_8F809FB0[0], D_8F809FD6, D_8F809FB0[0x1D],
                                                *(u16*)(D_8F809FB0 + 22));
-        *(u16*)(D_8F809FB0 + 48) = func_8006183C(4, D_8F809FB0[0], *(u16*)(D_8F809FB0 + 20),
+        *(u16*)(D_8F809FB0 + 48) = Pokemon_CalculateStat(4, D_8F809FB0[0], *(u16*)(D_8F809FB0 + 20),
                                                D_8F809FB0[0x1D], *(u16*)(D_8F809FB0 + 22));
         break;
     case 30:
-        *(u16*)(D_8F809FB0 + 20) = func_80061ADC(5, D_8F809FB0[0], D_8F809FD6, D_8F809FB0[0x1D],
+        *(u16*)(D_8F809FB0 + 20) = Pokemon_StatExpForTarget(5, D_8F809FB0[0], D_8F809FD6, D_8F809FB0[0x1D],
                                                *(u16*)(D_8F809FB0 + 22));
-        *(u16*)(D_8F809FB0 + 50) = func_8006183C(5, D_8F809FB0[0], *(u16*)(D_8F809FB0 + 20),
+        *(u16*)(D_8F809FB0 + 50) = Pokemon_CalculateStat(5, D_8F809FB0[0], *(u16*)(D_8F809FB0 + 20),
                                                D_8F809FB0[0x1D], *(u16*)(D_8F809FB0 + 22));
         break;
     case 31:
@@ -1265,7 +1264,7 @@ extern u8 D_8F8044EC[];
 extern u16 D_8F809FE6, D_8F809FF0;
 extern void Input_SetRepeatController(s32);
 extern s32 func_8005A134(s32);
-extern void func_8005F37C(s32, s32, s32, s32, s32);
+extern void GbSave_ReadRtcTimeWithSavedOffset(s32, s32, s32, s32, s32);
 extern void *func_8005EE88(s32, s32, void*);
 extern s32 func_8005DA1C(s32);
 void func_8F8031F8(s32 id) {
@@ -1281,7 +1280,7 @@ void func_8F8031F8(s32 id) {
     D_8F809FB8 = 0;
     Input_SetRepeatController(D_80087200);
     func_8005A134(D_8F809F98);
-    func_8005F37C((u8)D_8F809F98, (s32)&D_8F809FE6, (s32)&D_8F809FE8, (s32)&D_8F809FE9, (s32)&D_8F809FEA);
+    GbSave_ReadRtcTimeWithSavedOffset((u8)D_8F809F98, (s32)&D_8F809FE6, (s32)&D_8F809FE8, (s32)&D_8F809FE9, (s32)&D_8F809FEA);
     D_8F809FE4 = 0;
     func_8F8012C0((u8)D_8F809F9C);
     for (index = 0; index < 14; index++) {

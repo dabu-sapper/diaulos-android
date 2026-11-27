@@ -1,5 +1,11 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u8 Audio_LookupScaledRatio_fragment79(u16, u16);
+s32 func_84126E88(u16);
+s32 func_84126EDC(u16);
+
+
 
 #ifdef VERSION_US
 // Not referenced by code or data (debug format strings); they open this file's .rodata.
@@ -238,7 +244,6 @@ u8 func_84148BB4(u8 arg0) {
 }
 
 /* mkdraft:func_84148C74 begin */
-extern void _bzero(void *, s32);
 extern u8 func_84155D5C(u8 arg0, u8 arg1, u8 arg2);
 
 
@@ -282,7 +287,6 @@ extern u8 D_8419D7B0[];
 extern u8 *D_841951F8[];
 extern u8 *func_84154B0C(void);
 extern void BattleState_PushSnapshot(void);
-extern void _bzero(void *, s32);
 extern void func_84148A4C(u8 *);
 extern u8 func_80062CE0(u8);
 extern s32 func_84156800(u8 *, s32);
@@ -750,7 +754,6 @@ void func_84149D0C(void *arg0) {
 }
 
 /* mkdraft:func_84149D54 begin */
-extern void _bzero(void *, s32);
 extern u8 *func_84154B0C(void);
 extern s32 *func_8414A3A0(u8);
 extern s8 func_80062D20(u8);
@@ -837,11 +840,11 @@ u8 func_84149F30(u8 *arg0) {
     return 0;
 }
 
-extern void func_84124410(u8 *, u8, u8, u8 *);
+extern void Battle_ApplyAccuracyEvasionStages(u8 *, u8, u8, u8 *);
 void func_84149F74(u8 *arg0) {
     u8 *value = *(u8 **)(arg0 + 8);
     if (!(value[0x15] & 8)) {
-        func_84124410(arg0 + 2, (*(u8 **)(arg0 + 4))[0x12], value[0x13], arg0);
+        Battle_ApplyAccuracyEvasionStages(arg0 + 2, (*(u8 **)(arg0 + 4))[0x12], value[0x13], arg0);
     }
 }
 

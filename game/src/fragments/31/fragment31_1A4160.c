@@ -1,5 +1,11 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_800496A4(s32, s32);
+void func_88230D80(s16*, s16*);
+void StorageList_DrawCategoryLabel(s16, s16, u8, u8, u8);
+
+
 
 #ifdef VERSION_US
 extern void func_800226C0(s32);
@@ -48,9 +54,9 @@ void func_88230FF4(void) {
     func_88230D80(&half, &alpha);
     func_800496A4(4, 1);
     if (half < D_8800EF58) {
-        func_88217DA8(D_882349C0->x, D_882349C0->y, D_882349C0->unk_00[0], D_882349C0->unk_00[1], alpha);
+        StorageList_DrawCategoryLabel(D_882349C0->x, D_882349C0->y, D_882349C0->unk_00[0], D_882349C0->unk_00[1], alpha);
     } else {
-        func_88217DA8(D_882349C0->x, D_882349C0->y, (**(u8 ***)D_882345F4)[8], (*(u8 **)D_882345F4)[4], -alpha);
+        StorageList_DrawCategoryLabel(D_882349C0->x, D_882349C0->y, (**(u8 ***)D_882345F4)[8], (*(u8 **)D_882345F4)[4], -alpha);
     }
 }
 

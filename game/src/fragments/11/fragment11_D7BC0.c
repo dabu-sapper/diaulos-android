@@ -749,7 +749,6 @@ void func_816013EC(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 }
 
 extern u8 *D_8008720C;
-extern void *osViGetCurrentFramebuffer(void);
 extern s32 func_800356CC(s32);
 extern void Dma_CopyChunks(s32, s32, s32);
 extern void func_800226C0(s32);

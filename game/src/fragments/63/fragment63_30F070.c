@@ -353,7 +353,7 @@ void func_87E0C390(void *arg0) {
 #ifdef CC_CHECK
     func_87E0BB5C(0);
 #else
-    func_87E0BB5C();
+    func_87E0BB5C(PORT_MISSING_ARG);
 #endif
 }
 
@@ -376,7 +376,7 @@ void func_87E0C3F8(void *arg0) {
 #ifdef CC_CHECK
     func_87E0BEB4(0);
 #else
-    func_87E0BEB4();
+    func_87E0BEB4(PORT_MISSING_ARG);
 #endif
 }
 
@@ -424,7 +424,7 @@ extern void func_87E0BB5C(); extern void func_87E0BFFC(s32, s32, s32);
 #ifdef CC_CHECK
 void func_87E0C590(s32 arg0, s32 arg1) { func_87E0BB5C(0); func_87E0BFFC(arg0, arg1, 1); }
 #else
-void func_87E0C590(s32 arg0, s32 arg1) { func_87E0BB5C(); func_87E0BFFC(arg0, arg1, 1); }
+void func_87E0C590(s32 arg0, s32 arg1) { func_87E0BB5C(PORT_MISSING_ARG); func_87E0BFFC(arg0, arg1, 1); }
 #endif
 
 void WidgetTree_RunMessagePanelSilent_fragment63(s32 arg0, s32 arg1) {
@@ -473,7 +473,7 @@ s32 func_87E0C664(s32 *arg0) {
 }
 
 /* mkdraft:func_87E0C6CC begin */
-extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
+extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 extern s32 func_8004C990(s32, s32);
 extern u8 D_80094E38[];
@@ -489,7 +489,7 @@ void func_87E0C6CC(void *arg0) {
     s32 var_s0;
 
     temp_s1 = *(void **)((u8 *)arg0 + 0xC);
-    func_80007444(&D_800D0510, 0, 0, 0x7C, 0x1C, 0xFFFE);
+    GfxImage_FillRectangle(&D_800D0510, 0, 0, 0x7C, 0x1C, 0xFFFE);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetTextureFilter(D_800D0510++, G_TF_POINT);
     gDPSetRenderMode(D_800D0510++, 0x0F0A7008, 0);

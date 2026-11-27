@@ -1,5 +1,11 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 func_8004C4B0(s32);
+s32 func_8004D19C(s32, s32, s32, s32, s32);
+s32 func_8004D1FC(u8*);
+
+
 
 #ifdef VERSION_US
 typedef struct Fragment82MenuLabels { u8 kind, selection, first_text, second_text; } Fragment82MenuLabels;
@@ -102,7 +108,7 @@ extern s32 func_8004CA38(u8 *);
 extern s32 func_8004CA4C(u8 *);
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern int func_80044270(s32, s32, int, int, int, int, int, int, int);
+extern int GfxRect_DrawTextured(s32, s32, int, int, int, int, int, int, int);
 extern Gfx D_82D07210[];
 void func_82D02DA8(void *arg0) {
     u8 *asset;
@@ -122,19 +128,19 @@ void func_82D02DA8(void *arg0) {
     ParticleGfx_SetPrimColor_fragment82(row->primary.r, row->primary.g, row->primary.b, row->primary.a);
     func_800459AC((s32)texture, format, size, image_width, 64, 1, 0, 0, 0, 7, 7, 0, 0);
     for (y = 0; y < 512; y += 128) {
-        func_80044270(0, (s16)y, 640, 64, 0, 0, 0x400, 0x400, 0);
+        GfxRect_DrawTextured(0, (s16)y, 640, 64, 0, 0, 0x400, 0x400, 0);
     }
     texture += 0x1000;
     func_800459AC((s32)texture, format, size, image_width, 64, 1, 0, 0, 0, 7, 7, 0, 0);
     for (y = 64; y != 576; y += 128) {
-        func_80044270(0, (s16)y, 640, 64, 0, 0, 0x400, 0x400, 0);
+        GfxRect_DrawTextured(0, (s16)y, 640, 64, 0, 0, 0x400, 0x400, 0);
     }
 }
 
 /* Clipped rectangle drawing with signed-halfword coordinates and increments.
  * The address-keyed declaration above preserves the legacy caller context. */
 //@src/44E70.c
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern int GfxRect_DrawTextured(s32, s32, int, int, int, int, int, int, int);
 
 void func_82D02F78(s16 x, s16 y, u16 width, u16 height) {
     if (width >= 48 && height >= 48) {
@@ -165,7 +171,7 @@ void func_82D03144(s16 x, s16 y, u16 width, u16 height) {
 }
 
 void func_82D03324(s16 arg0, s16 arg1, s32 arg2) {
-    func_80044270((s32)arg0, (s32)arg1, (s16)arg2, 0x28, 0, 0, 0x400, 0x400, 0);
+    GfxRect_DrawTextured((s32)arg0, (s32)arg1, (s16)arg2, 0x28, 0, 0, 0x400, 0x400, 0);
 }
 
 void func_82D03380(s16 x, s16 y, u16 width) {
@@ -184,15 +190,15 @@ void func_82D03380(s16 x, s16 y, u16 width) {
         texture = func_8004CA60(asset);
         func_800459AC((s32)texture, format, size, value, 80, 1, 0, 2, 2, 0, 0, 0, 0);
         if (row_width >= 49) {
-            func_80044270(x, y, (s16)(row_width - 48), 80, 0, 0, 0, 0x400, 0);
+            GfxRect_DrawTextured(x, y, (s16)(row_width - 48), 80, 0, 0, 0, 0x400, 0);
         }
-        func_80044270((s16)(x + row_width - 48), y, 48, 80, 0, 0, 0x400, 0x400, 0);
+        GfxRect_DrawTextured((s16)(x + row_width - 48), y, 48, 80, 0, 0, 0x400, 0x400, 0);
         func_800459AC((s32)(texture + 0xF00), format, size, value, 14, 1, 0, 2, 2, 0, 0, 0, 0);
         if (row_width >= 49) {
-            func_80044270(x, (s16)(y + 80), (s16)(row_width - 48), 14, 0, 0, 0, 0x400, 0);
+            GfxRect_DrawTextured(x, (s16)(y + 80), (s16)(row_width - 48), 14, 0, 0, 0, 0x400, 0);
         }
         value = (s16)(x + row_width - 48);
-        func_80044270((s16)value, (s16)(y + 80), 48, 14, 0, 0, 0x400, 0x400, 0);
+        GfxRect_DrawTextured((s16)value, (s16)(y + 80), 48, 14, 0, 0, 0x400, 0x400, 0);
     }
 }
 
@@ -212,7 +218,7 @@ void func_82D03778(s16 x, s16 y, u16 width, u16 height) {
     s32 w = width;
     if (w > 0 && height > 0) {
         func_82D02D20(0x102, 0);
-        func_80044270(x, y, (s16)w, (s16)height, 0, 0, (0x10000 / w) & 0xFFFF, 0, 0);
+        GfxRect_DrawTextured(x, y, (s16)w, (s16)height, 0, 0, (0x10000 / w) & 0xFFFF, 0, 0);
     }
 }
 
@@ -260,7 +266,7 @@ void func_82D03BEC(s16 arg0, s16 arg1, u16 arg2) {
     sp34 = (s32)(D_80087E50[(s32)D_82D07280 >> 4] * 2);
     D_82D07280 += 0x2000;
     func_82D02D5C(arg0, (s16)(arg1 - sp34), 0x1C, 0);
-    func_80044270(arg0, (s16)(arg1 + arg2 + sp34), 0x20, 0xA, 0, 0x120, 0x400, -0x400, 0);
+    GfxRect_DrawTextured(arg0, (s16)(arg1 + arg2 + sp34), 0x20, 0xA, 0, 0x120, 0x400, -0x400, 0);
 }
 
 extern u8 D_82D071D8[];

@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void* Util_Malloc(s32);
+
+
 
 #ifdef VERSION_US
 extern u8 *D_88234564;

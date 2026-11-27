@@ -158,7 +158,6 @@ s32 func_80073638(u8 *arg0, u8 *arg1, s32 arg2)
 
 }
 
-extern void _bzero(void *dst, s32 size);
 s32 func_80073638(u8 *arg0, u8 *arg1, s32 arg2);
 
 s32 func_80073828(s8 *str1, s8 *str2) {

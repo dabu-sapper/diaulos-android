@@ -1,8 +1,17 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 func_80048E30(u8*, s32, s32, const char*, s32);
+void func_80049064(s32, s32, s32, const char*);
+void func_800495F8(s32, s32, s32, const char*, ...);
+s32 func_80049668(s32);
+void func_800496A4(s32, s32);
+void* func_8004C874(s32, s32);
+
+
 
 #ifdef VERSION_US
-extern void func_8004300C();
+extern void ModelPreview_TryCopySelection();
 extern void func_88600020();
 extern void func_88600074();
 extern void func_88004FF0();
@@ -10,7 +19,7 @@ extern u16 D_88308934;
 extern u8 D_88308E06[];
 extern u8 D_88308E09[];
 extern s8 D_88308E04;
-void func_88300020(s32 arg0, s32 arg1) { func_8004300C(arg0); func_88600020(arg1); func_88600074(arg0); }
+void func_88300020(s32 arg0, s32 arg1) { ModelPreview_TryCopySelection(arg0); func_88600020(arg1); func_88600074(arg0); }
 
 extern u8 *D_8860189C;
 extern s32 D_88601898;
@@ -215,10 +224,10 @@ void func_8830058C(u8 value) {
 
 s32 func_8004C990(s32, s32);
 extern void func_8004D1FC(s32);
-extern void func_80044270(s32,s32,s32,s32,s32,s32,s32,s32,s32);
+extern void GfxRect_DrawTextured(s32,s32,s32,s32,s32,s32,s32,s32,s32);
 void func_883005B8(s32 arg0) {
     func_8004D1FC(func_8004C990(0x108, arg0 + 1));
-    func_80044270((s32) (s16) ((arg0 * 0x3C) + 0x43), 0xD5, 0x3C, 0x3E, -0x10, -0x10, 0x400, 0x400, 0);
+    GfxRect_DrawTextured((s32) (s16) ((arg0 * 0x3C) + 0x43), 0xD5, 0x3C, 0x3E, -0x10, -0x10, 0x400, 0x400, 0);
 }
 
 extern s32 D_8800687C;
@@ -844,7 +853,6 @@ extern M2C_UNK main_pool_push_state(M2C_UNK);
 M2C_UNK Audio_InitializeBufferMemory(M2C_UNK *);    /* extern */
 u8 *ModelPreview_Create(s32, M2C_UNK, M2C_UNK);     /* extern */
 s32 Util_Malloc(M2C_UNK);                           /* extern */
-M2C_UNK _bcopy(u8 *, M2C_UNK *, M2C_UNK);           /* extern */
 M2C_UNK func_80042D74(void *, M2C_UNK *);           /* extern */
 M2C_UNK func_80042FE4(u8 *, u16);                   /* extern */
 M2C_UNK func_8004C948(M2C_UNK);                     /* extern */
@@ -1044,7 +1052,7 @@ M2C_UNK Font_EnableLineBreak();                     /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK Util_Free(s32);                             /* extern */
-s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+s32 StageContext_Allocate(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_80008514(s32);                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
 M2C_UNK func_8002602C();                            /* extern */
@@ -1069,7 +1077,7 @@ s32 func_883059F0(s32 arg0, s32 arg1) {
 
     main_pool_push_state(0x424F4F4B);
     Gfx_InitDisplayListBuffers(0x14000, 0);
-    sp24 = func_800082E0(1, 0, 2, 0, 2, 1);
+    sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     func_8004C09C(7);
     D_8800687C = func_80047588(0x1C, 0);
     Font_EnableLineBreak();

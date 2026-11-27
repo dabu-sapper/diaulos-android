@@ -1,5 +1,16 @@
 #include "global.h"
 #include "controller.h"
+
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void GeoRender_AdvanceFrameCounter(void);
+s32 func_80008648(void);
+s32 func_80048E30(u8*, s32, s32, const char*, s32);
+s32 func_8004D19C(s32, s32, s32, s32, s32);
+s32 func_8004D1FC(u8*);
+void BgStage_DrawFrame(void);
+void Geo_RenderRootNode(u8*);
+void GfxImage_ClearDepthRectangle(Gfx**, s32, s32, s32, s32);
+
 extern s32 D_8800687C;
 
 
@@ -142,7 +153,7 @@ void func_884001CC(u8 *arg0) {
     Vec3f_SetComponentsDuplicate((f32 *)((u8 *)*(u32 *)(arg0 + 0x1C) + 0x30), scale, scale, scale);
 }
 
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 extern u8 *func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -162,10 +173,10 @@ void func_88400284(s32 arg0) {
     var_s3 = 0;
     do {
         func_800459AC(var_s2, temp_v0[4], temp_v0[5], 0xA0, 0x18, 1, 0, 2, 2, 0, 0, 0, 0);
-        func_80044270(0, var_s0, 0xA0, 0x18, -0x10, -0x10, 0x400, 0x400, 0);
-        func_80044270(0xA0, var_s0, 0xA0, 0x18, 0x13F0, -0x10, -0x400, 0x400, 0);
-        func_80044270(0, var_s1, 0xA0, 0x18, -0x10, 0x2F0, 0x400, -0x400, 0);
-        func_80044270(0xA0, var_s1, 0xA0, 0x18, 0x13F0, 0x2F0, -0x400, -0x400, 0);
+        GfxRect_DrawTextured(0, var_s0, 0xA0, 0x18, -0x10, -0x10, 0x400, 0x400, 0);
+        GfxRect_DrawTextured(0xA0, var_s0, 0xA0, 0x18, 0x13F0, -0x10, -0x400, 0x400, 0);
+        GfxRect_DrawTextured(0, var_s1, 0xA0, 0x18, -0x10, 0x2F0, 0x400, -0x400, 0);
+        GfxRect_DrawTextured(0xA0, var_s1, 0xA0, 0x18, 0x13F0, 0x2F0, -0x400, -0x400, 0);
         var_s3 += 1;
         var_s2 += 0xF00;
         var_s0 += 0x18;
@@ -173,7 +184,7 @@ void func_88400284(s32 arg0) {
     } while (var_s3 != 5);
 }
 
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32); //@src/44E70.c
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 
 // Draws a frame around (x, y, width, height) from 8x8 texture tiles: the top edge, the left and
 // right edges, the two bottom corners and the bottom edge, selecting each tile by its s
@@ -205,13 +216,13 @@ void func_88400610(void) {
     s32 species;
     s32 name_id;
     func_884001CC((u8 *)D_884017E0);
-    func_800088DC();
+    BgStage_DrawFrame();
     func_88400284(0);
     gDPPipeSync(D_800D0510++);
     gDPSetTexturePersp(D_800D0510++, G_TP_PERSP);
-    func_8000766C(&D_800D0510, 0, 0, 320, 240);
+    GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 320, 240);
     GeoRender_AdvanceFrameCounter();
-    func_8003C6B8(D_884017E0->layout);
+    Geo_RenderRootNode(D_884017E0->layout);
     if (func_886000F0(D_884017E0->species) == 1) func_88400284(1);
     gSPDisplayList(D_800D0510++, D_80094DE0);
     gDPSetFillColor(D_800D0510++, 0x67FF67FF);

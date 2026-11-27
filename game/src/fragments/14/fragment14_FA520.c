@@ -57,7 +57,7 @@ extern void *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern u8 *func_81600E28(void *, s32, s32);
 extern void func_81300830(void *, s32, u8 *, u8 *);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern u8 D_81317800[];
 s32 func_8130251C() {
     s32 pad[2]; // FAKE
@@ -74,7 +74,7 @@ s32 func_8130251C() {
     D_81327800.unk_A174 = func_81600E28(blk, 1, 0x1C);
     MainPool_FinalizeAllocation(blk);
     func_81300830(D_81317800, D_81327800.unk_A178, D_81327800.unk_A17C, D_81327800.unk_A170);
-    func_800355E4(0x1B);
+    Audio_RequestIfChanged(0x1B);
 }
 
 
@@ -106,7 +106,7 @@ extern s32 StageContext_GetFadeMode(void);
 extern s32 StageFade_StartFromTransparent(s32);
 extern void func_800225C4(s32);
 extern void func_81700D44(s32);
-extern s32 func_81300B50(void *);
+extern s32 Fragment14_GetSelectionExitStatus(void *);
 extern void func_8130267C(u8 *);
 extern s32 D_81311D50;
 extern s32 D_81311D54;
@@ -130,7 +130,7 @@ s32 func_813026D0(s32 arg0) {
         }
         break;
     case 1:
-        switch (func_81300B50(D_81317800)) {
+        switch (Fragment14_GetSelectionExitStatus(D_81317800)) {
         case -1:
             func_800225C4(10);
             D_81331984 = 1;
@@ -256,8 +256,7 @@ s32 Asset_LoadToSegment(u32, s32 *, s32 *, s32);
 s32 Gfx_FreeDisplayListBuffers();
 s32 Gfx_InitDisplayListBuffers(s32, s32);
 s32 StageLoader_WaitForRetrace();
-s32 _bzero(s32 *, s32);
-s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 s32 func_80008494();
 s32 func_80008514(s32);
 s32 func_80008574();
@@ -267,7 +266,7 @@ s32 func_8004C09C(s32);
 s32 func_8004C398();
 s32 func_8130251C();
 void func_81302854(void);
-s32 func_81302920(s32);
+extern void Fragment14_PreloadSelectionResource(u8 *arg0);
 s32 func_816031F4();
 s32 main_pool_pop_state(s32);
 s32 main_pool_push_state(s32);
@@ -290,10 +289,11 @@ s32 func_813029F0(s32 arg0, s32 arg1) {
     sp24 = temp_v0;
     if (D_81311D50 != 0) {
         Gfx_InitDisplayListBuffers(0x1D800, 0);
-        sp24 = func_800082E0(1, 0, 2, 0, 2, 1);
+        sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     }
     func_8004C09C(0xF);
-    D_81331970 = func_81302920(D_8133197C);
+    Fragment14_PreloadSelectionResource(D_8133197C);
+    D_81331970 = NULL; // PORT: the N64 stored the v0 the void function above left; see its definition
     func_80047588(0x1C, 0);
     func_816031F4();
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);

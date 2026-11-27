@@ -1,5 +1,10 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void Display_ClearFramebufferLine(u16);
+s32 Display_GetFramebufferClearColor(void);
+
+
 
 #ifdef VERSION_US
 extern u32 D_800CE040;
@@ -58,8 +63,7 @@ void func_800057DC(void) {
         Display_ClearFramebufferLine(((((D_800CE048 * (15 - D_800CE040)) >> 4) << 11) |
                        (((D_800CE04C * (15 - D_800CE040)) >> 4) << 6) |
                        (((D_800CE050 * (15 - D_800CE040)) >> 4) << 1) | 1) &
-                          0xFFFF,
-                      D_800CE040);
+                          0xFFFF /* PORT: extra argument dropped: D_800CE040 */);
     }
 }
 
@@ -71,7 +75,6 @@ typedef struct {
 
 extern u8 D_800CD020[];
 extern u8 D_800CDA60[];
-extern void __osSetFpcCsr(s32);
 extern void func_80005568(void *);
 extern void func_80004F34(void *);
 extern struct_80001FE4 *func_80001FE4(void);

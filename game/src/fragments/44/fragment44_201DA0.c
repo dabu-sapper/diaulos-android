@@ -1,5 +1,15 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_8004B314(s32, s32, s32, s32);
+void func_8AC00738(void);
+void func_8AC007B8(s32, s32, s32, s32);
+void func_8AC05F00(void*);
+s32 func_8AC0665C(s16*, s16);
+s32 func_8AC0672C(void*, s16);
+void func_8AF02F18(void*);
+
+
 
 #ifdef VERSION_US
 /* mkdraft:func_8AF13B30 begin */
@@ -12,7 +22,6 @@ extern s32 func_8004C594(s32 index,s32 value);
 extern void *func_8004C874(s32 arg0, s32 arg1);
 extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_8AF00020(void);
-extern int sprintf(char *, const char *, ...);
 
 extern s32 D_8AF26940;
 extern s8 D_8AF297B0;
@@ -205,7 +214,6 @@ void func_8AF13B30(void *arg0) {
 extern u8 D_8AF31E40;
 extern u8 D_8AF31E48[];
 extern void *D_8AF32E10;
-extern void _bzero(void *, s32);
 extern s32 func_80064800(u8 arg0);
 extern u8 func_80062F68(u8 arg0);
 extern u8 func_80063014(u8 arg0);

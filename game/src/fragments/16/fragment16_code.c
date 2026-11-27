@@ -1,6 +1,11 @@
 #include "global.h"
 #include "controller.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u32 func_800033A8(void);
+s32 func_8003514C(void);
+
+
 
 #ifdef VERSION_US
 // The initializer clears this 0x144-byte state: a 22-byte header,
@@ -18,7 +23,6 @@ static F16State1D58 sState1D58;
 extern s32 func_8005633C(void);
 extern s32 func_8004D690(s32);
 extern u8 D_82001ED6;
-extern void _bzero(void *, s32);
 void Fragment16_InitGridState(void) {
     F16State1D58 *state = &sState1D58;
 

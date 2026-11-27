@@ -1,5 +1,14 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void GbMail_ImportRecord(u8*, u8*);
+s32 GbPak_DetectRam(s32, u8*);
+s32 GbPak_InitializePorts(void);
+u8 GbTower_SetPollMask(u8);
+s8* HAL_Strcpy(s8*, s8*);
+s32 func_80062008(s32);
+
+
 #ifdef VERSION_US
 extern void Game_ShutdownAndLoadFragment(s32, s32);
 extern s32 GbTower_CheckPakRemoved(s32, u8);
@@ -337,7 +346,6 @@ s32 func_8005818C(s32 index) {
 #endif
 
 #ifdef VERSION_US
-extern void _bcopy(const void *, void *, s32);
 typedef struct { u8 bytes[0x4DF]; } GbSaveBackupBlock4DF;
 typedef struct { u8 bytes[0x34]; } GbSaveBackupBlock34;
 typedef struct { u8 bytes[8]; } GbSaveBackupHeader8;
@@ -1177,7 +1185,6 @@ extern u8 D_80128744[];
 extern s32 D_80128748;
 extern u8 D_8012874D;
 extern u8 D_80128575[];
-extern void _bzero(s32, s32);
 extern u8 D_80128570[];
 void GbSave_ResetPortCache(u8 port) {
     GbSavePortView *record;
@@ -1206,7 +1213,7 @@ void GbSave_ResetPortCache(u8 port) {
 extern u8 D_80097374[];
 extern s32 GbPak_IsCartOff(s32);
 extern s32 GbPak_IsCartOn(s32);
-extern s32 func_80056F7C(s32);
+extern s32 GbPak_InitializeCartridge(s32);
 extern s32 GbTower_VerifyPakStillInserted(s32, u8 *);
 extern s32 GbSave_IdentifyFormat(s32 arg0);
 extern u8 D_80128570[];
@@ -1229,7 +1236,7 @@ s32 GbTower_PollPortState(s32 arg0) {
         result = 1;
         break;
     case 3:
-        if (func_80056F7C(arg0) != 0) {
+        if (GbPak_InitializeCartridge(arg0) != 0) {
             result = 3;
             if (GbSave_IdentifyFormat(arg0) == *(u8 *)(D_80128570 + arg0 * 0x70 + 4)) {
                 if (GbTower_VerifyPakStillInserted(arg0, D_80128570 + arg0 * 0x70 + 0x28) != 0) {
@@ -1624,7 +1631,7 @@ void func_8005AD58(s32 arg0) {
 
 #ifdef VERSION_US
 extern void func_80055948(s32);
-extern s32 func_80056870(s32, u8 *, void *);
+extern s32 GbPak_ReadIdAndDetectRam(s32, u8 *, void *);
 extern void func_80054E48(s32);
 extern void func_8005AD58(s32 arg0);
 extern u8 D_80128570[];
@@ -1633,7 +1640,7 @@ void GbTower_StartPortSession(s32 arg0) {
     u8 flag;
     if (D_80128748 & (1 << arg0)) {
         func_80055948(3);
-        if (func_80056870(arg0, &flag, (s32 *)(D_80128570 + arg0 * 112) + 10) == 0) {
+        if (GbPak_ReadIdAndDetectRam(arg0, &flag, (s32 *)(D_80128570 + arg0 * 112) + 10) == 0) {
             Game_ShutdownAndLoadFragment(arg0, 2);
         }
         *(s32 *)(D_80128570 + arg0 * 112) |= 0x80000000;
@@ -1664,7 +1671,7 @@ s32 func_8005AEA0(void) {
         GbSave_ResetPortCache((u8)i);
         if (D_8012874D & (1 << i)) {
             entry[5] = 2;
-            entry[4] = func_8005805C(i);
+            entry[4] = GbSave_IdentifyFormat(i);
             if (entry[4]) {
                 D_80128748 |= 1 << i;
                 if (GbPak_DetectRam(i, entry + 0x28) == 0) {
@@ -2371,7 +2378,6 @@ void GbSave_ClampInventoryPacket(u8 *data) {
 #ifdef VERSION_US
 extern u8 D_801285D0[];
 extern u8 D_801285D8[];
-extern void _bzero(s32, s32);
 void func_8005C52C(s32 arg0, s32 arg1) {
     s32 v0 = *(s32 *)(D_801285D0 + arg1 * 112);
     _bzero(arg0, 0x98);
@@ -3217,7 +3223,6 @@ extern u8 D_801285B8[]; u8 func_8005D948(s32 index) { return D_801285B8[index * 
 #endif
 
 #ifdef VERSION_US
-extern void _bzero(s32, s32);
 extern s32 func_8005DA1C(s32 arg0);
 extern s32 func_8005DC48(s32 arg0, s32 arg1);
 extern u8 D_80128570[];
@@ -3584,7 +3589,6 @@ void func_8005E524(u8 arg0, s32 arg1) {
 
 #ifdef VERSION_US
 extern u8 D_80128570[];
-extern void _bzero(s32, s32);
 extern void func_8005E350(s32, s32, s32, s32);
 extern void func_8005E524(u8, s32);
 void func_8005E5D8(s32 arg0) {
@@ -4417,7 +4421,6 @@ s32 GbSave_GetUnownDexEntry(s32 index, u8 entry) {
 extern u8 D_80097354[];
 extern s32 GbPak_ValidateAndRefresh(s32, u8 *, u8 *);
 extern s32 GbTower_CheckPakRemoved(s32, u8);
-extern void _bzero(s32, s32);
 extern s32 func_80057BCC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern u8 D_80128570[];
 extern s32 D_80128748;

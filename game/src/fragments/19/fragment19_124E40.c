@@ -303,7 +303,7 @@ extern s32 func_82301428(void);
 extern s32 func_82303D84(u32);
 extern void *func_8004C990(s32, s32);
 extern void func_82304608(s32, s32, void *, u8 *, u8 *, s32);
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 
 
 
@@ -343,7 +343,7 @@ s32 func_823049A8(s32 arg0, s32 arg1) {
                       (s32)*(u16 *)((u8 *)sprite + 2) / 2,
                       sprite, color, shade,
                       *(u8 *)((u8 *)D_8009491C + 0x1D));
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
     return 0;
 }
@@ -398,7 +398,7 @@ s32 func_82304C88(s32 arg0, s32 arg1) {
         sp28[1] = env[4] * weight / max;
         sp28[2] = env[5] * weight / max;
         func_82304608(-((s32)coords[0] / 2), (s32)coords[1] / 2 - 7, coords, sp2C, sp28, *(u8 *)((u8 *)D_8009491C + 0x1D));
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
     }
     return 0;
 }
@@ -520,7 +520,7 @@ s32 func_823052FC(s32 arg0, s32 arg1) {
 extern s32 main_pool_get_available(void);
 extern u8 *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
-extern void *func_80040E80(void *, void *);
+extern void *process_geo_layout(void *, void *);
 extern void func_8003F018(void *);
 extern void func_80037E3C(void *, void *, s32);
 extern void func_8003F114(void *, s32, s32, void *);
@@ -572,9 +572,9 @@ void func_823053A8(void) {
     D_82306AF8.unk_2 = 0;
     D_82306AF8.unk_4 = 0;
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    sp4C = func_80040E80(pool, D_82305C70);
-    sp48 = func_80040E80(pool, D_82305CA4);
-    sp44 = func_80040E80(pool, D_82305CD8);
+    sp4C = process_geo_layout(pool, D_82305C70);
+    sp48 = process_geo_layout(pool, D_82305CA4);
+    sp44 = process_geo_layout(pool, D_82305CD8);
     MainPool_FinalizeAllocation(pool);
     for (i = 0; i < 4; i++) {
         bb = D_82305BB0[i];
@@ -761,7 +761,7 @@ void func_82305914(void) {
         func_823055DC(D_82306AF8);
         return;
     case 3:
-        func_8230570C(D_82306AF8);
+        func_8230570C(D_82306AF8, PORT_MISSING_ARG);
         return;
     case 4:
         func_8230583C(D_82306AF8);

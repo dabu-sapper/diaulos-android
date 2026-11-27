@@ -34,7 +34,7 @@ extern s32 func_8006B0B8(void);
 extern void *func_8006BAC4(void);
 extern s32 func_8006AEB4(void);
 extern void func_80026938(u16);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern void *func_8006C664(void);
 extern void *func_8006C644(void);
 extern s32 func_8006A328(u16);
@@ -111,7 +111,7 @@ void func_80069370(void) {
             func_80026938((u16)func_8006AEB4());
             Audio_SetModeBlocking(8, 0, 0x28);
             state = 8;
-            func_800355E4(0x5A);
+            Audio_RequestIfChanged(0x5A);
             Fragment_Load((((u32)D_81100000 & 0x0FF00000) >> 20) - 16, fragment27_ROM_START, fragment28_ROM_START);
             Fragment_LoadAndCall((((u32)D_84100000 & 0x0FF00000) >> 20) - 16,
                                  fragment79_ROM_START, fragment80_ROM_START, (u32)func_8006AEB4(), (u32)func_8006C664());
@@ -187,7 +187,7 @@ s32 func_800697B8(void) {
 }
 /* mkdraft:func_800697B8 end */
 
-extern s32 func_800354B4(s32, s32, s32);
+extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern s32 func_8006A388(void);
 extern void (*Fragment_Load(s32, u8 *, u8 *))(void);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
@@ -202,7 +202,7 @@ void func_80069868(void) {
     // FAKE: a one-element array preserves the retail halfword packet stack slot.
     s16 var_v0[1];
 
-    func_800354B4(12, 0, 0);
+    Audio_SetModeBlocking(12, 0, 0);
     var_v0[0] = func_8006A388();
     Fragment_Load((((u32)&D_87F00000 & 0x0FF00000) >> 20) - 16,
                   fragment64_ROM_START, fragment65_ROM_START);
@@ -236,7 +236,7 @@ extern s32 func_80069750(s32);
 extern s32 func_800697B8(void);
 extern void func_80069868(void);
 extern s32 Audio_SetModeBlocking(s32, s32, s32);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 extern s32 Game_SetState(s32);
@@ -338,7 +338,7 @@ void func_80069900(void) {
         case 6:
             func_80026938((u16)func_8006AEB4());
             Audio_SetModeBlocking(8, func_8006A51C(func_8006A48C()), func_8006AC70() + 1);
-            func_800355E4(0x5A);
+            Audio_RequestIfChanged(0x5A);
             Fragment_Load((((u32)D_81100000 & 0x0FF00000) >> 20) - 16, fragment27_ROM_START, fragment28_ROM_START);
             Fragment_LoadAndCall((((u32)D_84100000 & 0x0FF00000) >> 20) - 16, fragment79_ROM_START, fragment80_ROM_START, (u32)func_8006AEB4(), (u32)func_8006C664());
             state = func_80069750(8);

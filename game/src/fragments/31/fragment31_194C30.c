@@ -177,9 +177,9 @@ void func_88221C54(void) {
     }
 }
 
-extern void func_889033FC(void *, void *);
+extern void LabPC_DrawSelectableTextList(void *, void *);
 void func_88221F28(void) {
-    func_889033FC(*(void **)D_88234830, (u8 *)D_88234830 + 4);
+    LabPC_DrawSelectableTextList(*(void **)D_88234830, (u8 *)D_88234830 + 4);
 }
 
 typedef struct {
@@ -215,7 +215,6 @@ extern s32 func_8821B8C8(void);
 extern s32 func_8821B8EC(u8);
 extern s32 func_8821B95C(void);
 extern s32 func_8821B468(void);
-extern void _bzero(void *, s32);
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
 extern s32 func_88216D98(s8, s8);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, void *, void *, void *, void *, s32, s32);

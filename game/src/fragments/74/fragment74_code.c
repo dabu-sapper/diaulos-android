@@ -23,7 +23,6 @@ extern s16 D_8F600C00;
 extern s16 D_8F600C02;
 extern s16 D_8F600C04;
 extern s16 D_8F600C06;
-extern void _bzero(void *, s32);
 
 
 void func_8F600020(s32 arg0) {
@@ -68,7 +67,7 @@ void func_8F60009C(s16 *arg0, s32 arg1, s32 arg2) {
 
 extern u8* func_8004CA60(u8*);
 extern void func_800459AC(u8*, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_8F6000EC(s32 x, s32 y, u8* image) {
     u8* pixels;
     s32 offset;
@@ -79,7 +78,7 @@ void func_8F6000EC(s32 x, s32 y, u8* image) {
         /* This setup grouping preserves IDO's matched prologue schedule. */
         currentX = (s16)x; pixels = func_8004CA60(image); for (offset = 0, currentY = y; offset < 128; offset += 64) {
             func_800459AC(pixels, image[4], image[5], *(u16*)image, 32, 1, 0, 2, 2, 0, 0, 0, 0);
-            func_80044270((s16)currentX, (s16)currentY, (s16)(*(u16*)image * 2), 64, 0, 0, 512, 512, 0);
+            GfxRect_DrawTextured((s16)currentX, (s16)currentY, (s16)(*(u16*)image * 2), 64, 0, 0, 512, 512, 0);
             pixels += 0x1000;
             currentY += 64;
         }

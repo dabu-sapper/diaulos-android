@@ -1,6 +1,19 @@
 #include "global.h"
 #include "controller.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u8 StageContext_GetFadeMode(void);
+s32 StageFade_StartFromOpaque(s32);
+void StageLoader_WaitForRetrace(void);
+void func_80008624(void);
+void func_800086A4(s32);
+void func_80035424(s32);
+s32 func_8004C09C(u16);
+void func_8004C398(void);
+s32 func_8004C4B0(s32);
+void func_80064D28(void);
+
+
 
 #ifdef VERSION_US
 // State halfwords and flags, with the separate saved argument pair.
@@ -739,7 +752,6 @@ void func_825064A4(Fragment21PoolNode *arg0) {
     func_800499EC();
 }
 
-extern void _bzero(s16 *, s32);
 extern void func_8004C8C0(s32);
 void func_8250684C(void) {
     func_8004C8C0(0x4B);
@@ -998,7 +1010,6 @@ void Fragment21_CreateType1RecordWithValues(s32 arg0, Fragment21Color *arg1, s16
 }
 
 extern s16 D_82508FFC;
-extern void _bzero(s16 *, s32);
 extern void * Fragment21_FindRecord(s32, s32);
 void func_82506FB8(s32 arg0)
 {
@@ -1267,7 +1278,7 @@ extern s16 D_8250901A;
 extern s16 D_8250901C;
 extern s16 D_8250901E;
 extern Gfx *D_800D0510;
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 extern void func_8250610C(Fragment21PoolNode *);
 extern void func_825064A4(Fragment21PoolNode *);
 
@@ -1329,7 +1340,7 @@ void func_8250771C(void)
         if (node->id == 1)
         {
           draw = 1;
-          func_80006F70(&D_800D0510, D_82509018, D_8250901A, D_8250901C, D_8250901E);
+          Gfx_SetScissorRect(&D_800D0510, D_82509018, D_8250901A, D_8250901C, D_8250901E);
         }
       }
       if (node->variant == 1)
@@ -1347,7 +1358,7 @@ void func_8250771C(void)
 
   if (draw != 0)
   {
-    func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
+    Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
   }
 }
 

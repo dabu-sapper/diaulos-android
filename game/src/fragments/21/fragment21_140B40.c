@@ -1,5 +1,14 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void* func_80004B4C(s32, s32);
+void func_80051D64(s32, s32);
+s32 func_80054E48(s32);
+void func_80055F6C(void*, s32);
+s32 func_82507BBC(void);
+void func_82507BD0(void);
+
+
 /* Declarations carried over from fragment21_13FFA0.c, which this file
  * continued before func_82500780 was given its own file. */
 #ifdef VERSION_US
@@ -425,7 +434,7 @@ finished:
 #ifdef VERSION_US
 extern u16 D_82508F8A;
 extern void func_825085E4(void);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern u8 D_82508F68[];
 void func_825015D8(u16 arg0)
 {
@@ -446,33 +455,33 @@ void func_825015D8(u16 arg0)
     func_825085E4();
     switch (arg0) {
         case 0x100:
-            func_800355E4(0x45);
+            Audio_RequestIfChanged(0x45);
             flags = D_82508F8A;
             flags |= 2;
             D_82508F8A = *new_var;
             break;
         case 0x101:
-            func_800355E4(0x55);
+            Audio_RequestIfChanged(0x55);
             flags = D_82508F8A;
             flags &= 0xFFFD;
             flags |= 8;
             D_82508F8A = *new_var;
             break;
         case 0x200:
-            func_800355E4(0x5B);
+            Audio_RequestIfChanged(0x5B);
             flags = D_82508F8A;
             flags |= 2;
             flags |= 4;
             D_82508F8A = *new_var;
             break;
         case 0x201:
-            func_800355E4(0x5C);
+            Audio_RequestIfChanged(0x5C);
             flags = D_82508F8A;
             flags |= 2;
             D_82508F8A = *new_var;
             break;
         case 0x300:
-            func_800355E4(0x54);
+            Audio_RequestIfChanged(0x54);
             flags = D_82508F8A;
             flags |= 2;
             flags |= 8;
@@ -480,14 +489,14 @@ void func_825015D8(u16 arg0)
             D_82508F8A = *new_var;
             break;
         case 0x301:
-            func_800355E4(0x5D);
+            Audio_RequestIfChanged(0x5D);
             flags = D_82508F8A;
             flags |= 2;
             flags |= 4;
             D_82508F8A = *new_var;
             break;
         default:
-            func_800355E4(0x45);
+            Audio_RequestIfChanged(0x45);
             break;
     }
 }
@@ -695,10 +704,10 @@ void func_8250202C(void) {
 extern s16 D_82508F8C;
 extern u16 D_82508F88;
 extern s32 D_82508F9C[];
-extern void func_8250850C(void);
+extern void CellularTransition_Draw(void);
 extern s32 func_8250865C(void);
 extern void func_800503A4(s32);
-void func_825020A8(void) { u32 index; if (D_82508F8C != 0) { func_8250850C(); if (func_8250865C() != 0) { index = D_82508F88 & 0xFF; func_800503A4(D_82508F9C[index]); } } }
+void func_825020A8(void) { u32 index; if (D_82508F8C != 0) { CellularTransition_Draw(); if (func_8250865C() != 0) { index = D_82508F88 & 0xFF; func_800503A4(D_82508F9C[index]); } } }
 #endif
 
 #ifdef VERSION_US
@@ -926,7 +935,6 @@ extern void *D_82508680;
 extern s32 BinArchive_Open(s32, s32, s32, s32);
 extern s32 func_800356CC(s32);
 extern void func_80055EF0(void *, s32);
-extern void _bzero(void *, s32);
 void func_82502854(s32 arg0) {
     static struct { s32 archive; s16 unk4; s16 unk6; } D_82508D08 = { 0 };
     s32 enabled;
@@ -1208,7 +1216,7 @@ extern s32 D_825087E4;
 extern s32 func_8004D690(s32);
 extern void func_800226C0(s32);
 extern void func_8004C8C0(s32);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern s32 func_82502DDC(void *, s32, u16);
 extern s32 func_82502E20(void *, s32, s32);
 extern s32 func_82502E60(s32, s32, s32, void *, u16);
@@ -1394,7 +1402,7 @@ void func_82502EBC(s32 arg0, s32 arg1) {
         }
     }
     if (arg1 == 0 && v4C != -1) {
-        func_800355E4(v4C);
+        Audio_RequestIfChanged(v4C);
     }
     func_8004E308(func_8005049C((void *)*dlp, 0x725F6274), func_82500020, 0);
     func_8004E308(func_8005049C((void *)*dlp, 0x72756C65), func_82500020, 0);

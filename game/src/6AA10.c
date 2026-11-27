@@ -8,7 +8,6 @@ void func_80069E10_padding2(void) {}
 void func_80069E10_padding3(void) {}
 void func_80069E10_padding4(void) {}
 
-extern void _bzero(void *, s32);
 extern void main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
 extern void Game_SetState(s32);

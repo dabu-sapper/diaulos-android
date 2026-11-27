@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u8 func_842034A0(void);
+
+
 
 #ifdef VERSION_US
 s32 fragment80_main(const u8 *arg0) {

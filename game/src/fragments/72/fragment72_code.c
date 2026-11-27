@@ -1,5 +1,20 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void Font_DisableTwoCycleTexturing(void);
+void Font_EnableTwoCycleTexturing(void);
+void Ui_DrawGradientPanel(s32, s32, s32, s32, s32, s32);
+void func_800495BC(s32, s32, const char*, ...);
+void func_800495F8(s32, s32, s32, const char*, ...);
+void func_800496A4(s32, s32);
+void func_8004972C(s32, s32, s32, s32);
+void func_800497E4(s32, s32, s32, s32);
+void func_800498C4(void);
+void func_800499EC(void);
+void* func_8004B7A4(s32);
+void* func_8004C874(s32, s32);
+
+
 
 
 #ifdef VERSION_US
@@ -548,10 +563,9 @@ void func_8F400C58(void) {
 }
 /* mkdraft:func_8F400C58 end */
 
-extern void _bzero(void *, s32);
-extern s32 func_80041C98(s32);
+extern s32 PokeIcon_AllocLoadContext(s32);
 extern u8 *func_8004BA70(s32);
-extern void func_80041E2C(void);
+extern void PokeIcon_InitResourceArchives(void);
 
 /* The fragment's 0x48-byte runtime block is sState, which
  * linker_scripts/us/datamig_bss.ld pins at 0x8F4020C0. */
@@ -578,7 +592,7 @@ void func_8F400DE8(void) {
     _bzero(block, 0x48);
     block->unk_02 = 0x98;
     block->unk_04 = -1;
-    block->unk_08 = func_80041C98(5);
+    block->unk_08 = PokeIcon_AllocLoadContext(5);
     block->unk_0C = 0;
     block->unk_10 = 0;
     block->unk_14 = 0;
@@ -586,7 +600,7 @@ void func_8F400DE8(void) {
     block->unk_1C = (s32)func_8004BA70(0);
     block->unk_20 = (s32)func_8004BA70(1);
     block->unk_24 = 0;
-    func_80041E2C();
+    PokeIcon_InitResourceArchives();
 }
 
 void func_8F400E74(s32 arg0, s32 arg1, s32 arg2) {
@@ -796,7 +810,7 @@ void func_8F401828(void) {
 
 extern void GfxImage_FillCurrent(void *, u16);
 extern s32 func_80008648(void);
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern void func_80043E70(s32, s32);
 extern void func_8F400EE0(s32, s32);
 extern void func_8F401464(void);
@@ -815,7 +829,7 @@ void func_8F401918(s32 arg0) {
     if (*(void **)(state + 0x10) != NULL) {
         func_80043E70((s32)*(void **)(state + 0x10), 1);
     }
-    func_800088DC();
+    BgStage_DrawFrame();
     if (*(s16 *)(state + 4) != 0) {
         GfxImage_FillCurrent(&D_800D0510, 0x7BDF);
         if (*(s16 *)(state + 4) > 0) {

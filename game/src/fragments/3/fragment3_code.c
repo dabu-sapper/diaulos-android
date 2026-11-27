@@ -18,7 +18,7 @@ void fragment3_main(void *arg0) {
 }
 
 /* mkdraft:func_81A00074 begin */
-extern s32 func_8005A228(s32);
+extern s32 GbTower_PollPortState(s32);
 extern void func_800226C0(s32);
 extern s32 func_8005B120(s32);
 extern s32 GbTower_CheckPakRemoved(s32, u8);
@@ -29,9 +29,9 @@ extern s32 GbTower_CheckPakRemoved(s32, u8);
 // Field 0x10 gates the whole body until its counter reaches 3, and 0x14 stays set only while no
 // transfer completed this frame. State 0 starts a save flush with func_8005B120: a set result
 // means the flush finished without a pak (sound 0x11, result -1), otherwise state 1 waits on
-// func_8005A228 to pick the result index. State 2 counts field 4 down, sounding 0x14A at 1 and
+// GbTower_PollPortState to pick the result index. State 2 counts field 4 down, sounding 0x14A at 1 and
 // returning to state 0 at or below 0. GbTower_CheckPakRemoved runs once the state is 0 again, and
-// func_8005A228 is re-read after a started flush to refine the index it reported.
+// GbTower_PollPortState is re-read after a started flush to refine the index it reported.
 //@{src/fragments/30/fragment30_170D70.c}
 
 
@@ -44,7 +44,7 @@ s32 func_81A00074(void *arg0, s32 arg1) {
         return 0;
     }
     if (*(s32 *)((u8 *)arg0 + 0) == 1) {
-        status = func_8005A228(arg1);
+        status = GbTower_PollPortState(arg1);
         switch (status) {
         case 1:
             *(s32 *)((u8 *)arg0 + 8) = 1;
@@ -76,7 +76,7 @@ s32 func_81A00074(void *arg0, s32 arg1) {
             func_800226C0(5);
             *(s32 *)((u8 *)arg0 + 0) = 1;
             *(s32 *)((u8 *)arg0 + 8) = 2;
-            status = func_8005A228(arg1);
+            status = GbTower_PollPortState(arg1);
             switch (status) {
             case 1:
                 *(s32 *)((u8 *)arg0 + 8) = 1;
@@ -99,7 +99,7 @@ s32 func_81A00074(void *arg0, s32 arg1) {
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
-extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
+extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 extern s32 StageContext_IsHighResolution(void);
 extern s32 func_8004C594(s32, s32);
 extern void *func_8004C874(s32, s32);
@@ -111,7 +111,7 @@ extern void func_80049064(s32, s32, s32, const char *);
 extern void func_800499EC(void);
 void func_81A005FC(s32 x, s32 y, s32 width, s32 height);
 
-// Draws the fragment's message box: a filled rectangle (func_80007444) framed by func_81A005FC,
+// Draws the fragment's message box: a filled rectangle (GfxImage_FillRectangle) framed by func_81A005FC,
 // sized by whether field 0x8 is -1, then the strings of text group 39 centered at x = 320 (high
 // resolution) or 160 through func_80049064 mode 1. Field 0x8 = -1 draws string 9 only; 0, 2 and 3
 // draw string 9, the func_8004C8A0 result or string 11 on the first line, and every value other
@@ -146,7 +146,7 @@ void func_81A0022C(void *arg0) {
             x = 100;
             y = 163;
         }
-        func_80007444(&D_800D0510, x - 16, y - 16, width + 32, height + 32, 0x6001);
+        GfxImage_FillRectangle(&D_800D0510, x - 16, y - 16, width + 32, height + 32, 0x6001);
         gSPDisplayList(D_800D0510++, D_80094E38);
         func_81A005FC(x - 22, y - 22, width + 44, height + 44);
         gSPDisplayList(D_800D0510++, D_80094F50);
@@ -162,7 +162,7 @@ void func_81A0022C(void *arg0) {
             x = 50;
             y = 82;
         }
-        func_80007444(&D_800D0510, x - 8, y - 8, width + 16, height + 16, 0x6001);
+        GfxImage_FillRectangle(&D_800D0510, x - 8, y - 8, width + 16, height + 16, 0x6001);
         gSPDisplayList(D_800D0510++, D_80094E38);
         func_81A005FC(x - 11, y - 11, width + 22, height + 22);
         gSPDisplayList(D_800D0510++, D_80094F50);

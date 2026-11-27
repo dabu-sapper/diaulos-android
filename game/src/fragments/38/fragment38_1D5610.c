@@ -220,13 +220,13 @@ void LabPC_HandleChoiceInput(void) {
     }
 }
 
-extern void func_889033FC(void *arg0, void *arg1);
+extern void LabPC_DrawSelectableTextList(void *arg0, void *arg1);
 void func_88900ADC(void) {
-    func_889033FC(*(void **)(D_88904190 + 4), D_88904190 + 8);
+    LabPC_DrawSelectableTextList(*(void **)(D_88904190 + 4), D_88904190 + 8);
 }
 
 typedef struct LabPCChoiceDialog LabPCChoiceDialog;
-extern void func_889034DC(LabPCChoiceDialog *);
+extern void LabPC_InitTwoChoiceDialog(LabPCChoiceDialog *);
 extern void LabPC_HandleChoiceInput(void);
 extern u8 func_88004804(s32,s32,s16,s16,s32,s32,u8,u8,u8,
                          s32 *,s32 *,s32 *,s32 *,u8,u8);
@@ -253,7 +253,7 @@ void LabPC_OpenChoiceWindow(s32 mode) {
         style = 2;
         break;
     }
-    func_889034DC((LabPCChoiceDialog *)(D_88904190 + 4));
+    LabPC_InitTwoChoiceDialog((LabPCChoiceDialog *)(D_88904190 + 4));
     slot = func_88004804(
         (s32)(D_88904190 + 8), 0, x, y, style, 1,
         *(u8 *)(D_88904190 + 297), *(u8 *)(D_88904190 + 298), *(u8 *)(D_88904190 + 299),
@@ -303,9 +303,9 @@ void LabPC_HandleMovePaneInput(void) {
     }
 }
 
-extern void func_889035FC(void *arg0);
+extern void LabPC_DrawMoveDetails(void *arg0);
 void func_88900D8C(void) {
-    func_889035FC(D_88904190 + 0x48);
+    LabPC_DrawMoveDetails(D_88904190 + 0x48);
 }
 
 extern void func_889035A0(void *, u8 *, s16, s16);
@@ -363,7 +363,7 @@ extern s32 func_88902CF0(void *, u8 *, s8);
 
 extern void func_800619E8(void *);
 
-extern s32 func_8003F2C4(void *, void *, s32);
+extern s32 ModelAnim_SetResourceAnimation(void *, void *, s32);
 
 extern s32 ModelAnim_IsFinished(void *);
 
@@ -448,7 +448,7 @@ void func_88900F54(void) {
             while (func_8000204C() == 0) {}
             func_80042F94(*(u8 * *)(D_88904190 + 96), *(u8 * *)(D_88904190 + 104));
 
-            func_8003F2C4(*(void **)((*(u8 **)(D_88904190 + 96)) + 20), *(void **)((*(u8 **)(D_88904190 + 96)) + 28), *(s8 *)(D_88904190 + 309));
+            ModelAnim_SetResourceAnimation(*(void **)((*(u8 **)(D_88904190 + 96)) + 20), *(void **)((*(u8 **)(D_88904190 + 96)) + 28), *(s8 *)(D_88904190 + 309));
             *(s32 *)(*(u8 **)(*(u8 * *)(D_88904190 + 96) + 28) + 76) = 0;
             *(u16 *)*(u8 * *)(D_88904190 + 96) &= 0xFFFB;
             *(s32 *)(D_88904190 + 288) = 3;
@@ -504,7 +504,7 @@ void func_88900F54(void) {
         if ((*(u8 *)(D_88904190 + 296) & 4) && ModelAnim_IsFinished(*(void **)(*(u8 * *)(D_88904190 + 96) + 28))) {
 
             if (*(s8 *)(D_88904190 + 309) == *(s16 *)(*(u8 **)((*(u8 **)(D_88904190 + 96)) + 28) + 64)) {
-                func_8003F2C4(*(void **)((*(u8 **)(D_88904190 + 96)) + 20), *(void **)((*(u8 **)(D_88904190 + 96)) + 28), 1);
+                ModelAnim_SetResourceAnimation(*(void **)((*(u8 **)(D_88904190 + 96)) + 20), *(void **)((*(u8 **)(D_88904190 + 96)) + 28), 1);
                 *(u16 *)*(u8 * *)(D_88904190 + 96) |= 4;
                 *(u8 *)(D_88904190 + 296) |= 8;
                 break;
@@ -587,7 +587,7 @@ extern u8 D_88903E10[];
 extern u8 D_88903E48[];
 extern f32 D_80087E50[];
 extern s32 func_80043678(u8 *);
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern s32 func_8004D1FC(u8 *);
 extern s32 func_8004D27C(u8 *, s32, s32);
 extern void func_88002C2C(s32, s32, s32);
@@ -606,7 +606,7 @@ extern s32 func_8004C54C(s32, void *);
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_80048E30(u8 *, s32, s32, void *, s32);
 extern void func_800499EC(void);
-extern void func_80006F70(Gfx **, s16, s16, s32, s32);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s32, s32);
 extern void func_880015F4(s16, s16, s32, s32, s32, s32, s32, s32);
 
 #define GW(a, b) { Gfx *g_ = D_800D0510++; ((u32 *)g_)[0] = (a); ((u32 *)g_)[1] = (b); }
@@ -630,7 +630,7 @@ void func_88901A24(void) {
         }
     }
     *(s32 *)(D_88904190 + 0x64) = func_80043678(*(u8 **)(D_88904190 + 0x60));
-    func_800088DC();
+    BgStage_DrawFrame();
     GW(0xDE000000, (u32)D_80094E38);
     func_8004D1FC(D_8800ECC4);
     func_8004D27C(D_8800ECC0, 0x80, 1);
@@ -750,7 +750,7 @@ void func_88901A24(void) {
                     break;
             }
             GW(0xFA000000 | (pct & 0xFF), -1);
-            func_80006F70(&D_800D0510, PX(0xF1), PY(0xA4), 0xD0, 0x8D);
+            Gfx_SetScissorRect(&D_800D0510, PX(0xF1), PY(0xA4), 0xD0, 0x8D);
             tex = *(u8 **)(D_88904190 + 0x64);
             y = *(s8 *)(D_88904190 + 0x12E) + 0xA4;
             for (i = 0; i != 0x8D; y++, i++, tex += 0x1A0) {
@@ -771,13 +771,13 @@ void func_88901A24(void) {
             switch (*(s32 *)(D_88904190 + 0x120)) {
                 case 13:
                 case 14:
-                    func_80006F70(&D_800D0510, PX(0xF1), PY(0xA4), 0x62, 0x8D);
+                    Gfx_SetScissorRect(&D_800D0510, PX(0xF1), PY(0xA4), 0x62, 0x8D);
                     break;
             }
             func_880015F4(PX(0xF1), PY(0xA4), 0xD0, 0x8D, *(s32 *)(D_88904190 + 0x64), 0, 2, 0);
             break;
     }
-    func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
+    Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
 }
 
 #undef GW

@@ -1,5 +1,99 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u8 StageContext_GetFadeMode(void);
+void StageContext_SetClearColor(u16);
+s32 StageFade_StartFromTransparent(s32);
+void func_80035424(s32);
+s32 func_8004D690(s32);
+void func_8AC006F4(void);
+void func_8AC00DE8(void);
+s32 func_8AC06D8C(s32, s32);
+void func_8AF07160(void);
+s32 func_8AF07180(void);
+void func_8AF073B4(void);
+s16 func_8AF0769C(void);
+void func_8AF07954(void);
+void func_8AF07AAC(s32);
+s32 func_8AF07BC0(void);
+void func_8AF07C84(void);
+void func_8AF08000(void);
+s16 func_8AF087D4(void);
+void func_8AF0894C(void);
+void func_8AF08CB4(void);
+s16 func_8AF09130(void);
+void func_8AF09B2C(void);
+void func_8AF09CF4(void);
+s16 func_8AF0A0B4(void);
+void func_8AF0A244(void);
+void func_8AF0ACDC(void);
+s16 func_8AF0B544(void);
+void func_8AF0B850(void);
+void func_8AF0D7C8(void);
+s16 func_8AF0E190(void);
+void func_8AF0E838(void);
+void func_8AF0F2EC(void);
+s32 func_8AF1000C(void);
+void func_8AF1043C(void);
+void func_8AF10D08(void);
+s16 func_8AF113D8(void);
+void func_8AF12398(void);
+void func_8AF12EB8(void);
+s32 func_8AF133C0(void);
+void func_8AF13718(void);
+void func_8AF14648(void);
+s16 func_8AF14BE8(void);
+void func_8AF14D3C(void);
+void func_8AF15F28(void);
+s16 func_8AF16064(void);
+void func_8AF1666C(void);
+void func_8AF169A4(void);
+s16 func_8AF16D2C(void);
+void func_8AF16DC8(void);
+void func_8AF17264(void);
+s16 func_8AF174DC(void);
+void func_8AF176C4(void);
+void func_8AF181F4(void);
+s16 func_8AF18888(void);
+void func_8AF19850(void);
+void func_8AF1A764(void);
+s16 func_8AF1AE30(void);
+void func_8AF1B23C(void);
+void func_8AF1B5E0(void);
+s16 func_8AF1B770(void);
+void func_8AF1B910(void);
+void func_8AF1BB9C(void);
+s16 func_8AF1BF38(void);
+void func_8AF1C31C(void);
+void func_8AF1C830(void);
+s16 func_8AF1CE2C(void);
+void func_8AF1DB30(void);
+void func_8AF1DCD4(void);
+s16 func_8AF1E034(void);
+void func_8AF1E1F4(void);
+void func_8AF1E54C(void);
+s16 func_8AF1E840(void);
+void func_8AF1E8E4(void);
+void func_8AF1EAF4(void);
+s16 func_8AF1EEA8(void);
+void func_8AF1F038(void);
+void func_8AF1FCA4(void);
+s16 func_8AF2078C(void);
+void func_8AF208D0(void);
+void func_8AF20B7C(void);
+s16 func_8AF20DB0(void);
+void func_8AF20E4C(void);
+void func_8AF2123C(void);
+s16 func_8AF21610(void);
+void func_8AF21864(void);
+void func_8AF233B4(void);
+s16 func_8AF23B64(void);
+void func_8AF2447C(void);
+void func_8AF25028(void);
+s16 func_8AF25974(void);
+void func_8AF263AC(void);
+
+
 
 #ifdef VERSION_US
 s32 func_8003514C();
@@ -106,7 +200,7 @@ void func_8AF00304(s16 arg0, s32 arg1)
   void *temp_v0;
   if ((arg0 == 0x89) || (arg0 == 0x92))
   {
-    temp_v0 = func_8AC06D8C(arg1 ^ 0, 0x70696330, arg1);
+    temp_v0 = func_8AC06D8C(arg1 ^ 0, 0x70696330 /* PORT: extra argument dropped: arg1 */);
     if (temp_v0 != 0)
     {
       *((u16 *) (((u8 *) temp_v0) + 2)) = (u16) ((*((u16 *) (((u8 *) temp_v0) + 2))) & 0xFFFE);
@@ -114,7 +208,6 @@ void func_8AF00304(s16 arg0, s32 arg1)
   }
 }
 
-extern int sprintf(char *s, const char *fmt, ...);
 /* The explicit sizes reproduce the retail .rodata layout: the two strings sit
  * back to back at 0x8AF28760 and 0x8AF28768, so "%02d" takes 5 bytes plus 3
  * zero bytes and the error string takes 38 plus 2. src/fragments/12/
@@ -906,7 +999,7 @@ void func_8AF017A4(void) {
 }
 extern void func_8AF10540(void);
 extern void func_8AF0BB04(void);
-extern void func_800088DC(void);
+extern void BgStage_DrawFrame(void);
 extern s32 func_8AC00840(void);
 extern void Font_EndTexturedTextRendering_fragment44(void);
 extern void func_80046634(s32);
@@ -926,7 +1019,7 @@ void func_8AF01910(void) {
     func_8AF10540();
     func_8AF0BB04();
     func_8AF017A4();
-    func_800088DC();
+    BgStage_DrawFrame();
     if (func_8AC00840() != 0) {
         if (D_8AF2BACC != 0) {
             Font_EndTexturedTextRendering_fragment44();
@@ -1111,7 +1204,7 @@ extern s16 D_8AF2BA6E;
 extern s16 D_8AF2BA74;
 extern s32 D_8AF2BDD8;
 extern void Fragment43_CopyMenuColors(void);
-extern void func_80041E2C(void);
+extern void PokeIcon_InitResourceArchives(void);
 extern void func_8AC0011C(u8 *bias);
 extern void func_8AF07960(s16 arg0, s16 arg1);
 extern void func_8AF25870(s16 arg0);
@@ -1137,7 +1230,7 @@ void func_8AF01FFC(void) {
     void *temp_v1;
 
     bias = 0x14141400;
-    func_80041E2C();
+    PokeIcon_InitResourceArchives();
     D_8AF2BA68 = 0;
     D_8AF2BA74 = 0;
     D_8AF2BAC8 = 0;
@@ -1216,7 +1309,7 @@ extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
-extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
+extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern s32 func_8004C09C(s32);
 extern s32 func_80055948(s32);
 extern void func_8005487C();
@@ -1251,7 +1344,7 @@ s32 func_8AF02208(s32 arg0, s32 arg1) {
     func_8AC00FEC();
     main_pool_push_state(0x504D4C43);
     Gfx_InitDisplayListBuffers(0x14000, 0);
-    configuration = func_800082E0(1, 0, 2, 0, 2, 1);
+    configuration = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     func_8004C09C(0x15F);
     func_80055948(3);
     func_8005487C(D_8AF2BE88);

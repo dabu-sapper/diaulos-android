@@ -2,7 +2,6 @@
 
 
 #ifdef VERSION_US
-extern void _bcopy(u8 *, u8 *, s32);
 extern void main_pool_pop_state(s32);
 extern void main_pool_push_state(s32);
 s32 func_800356CC(s32 arg0);

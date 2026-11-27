@@ -48,7 +48,6 @@ void Memmap_SetSegments(Gfx **gdl_p) {
 
 extern u32 Memmap_GetFragmentVaddr(u32);
 extern void Memmap_SetFragmentMap(s32, s32, s32);
-extern void _bzero(void *, s32);
 typedef struct MemmapFragment {
     u32 inst[2];
     char magic[8];

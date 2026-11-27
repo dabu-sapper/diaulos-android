@@ -219,7 +219,7 @@ extern s32 func_8004D1FC(u8 *);
 extern s32 func_8004D27C(u8 *, s32, s32);
 extern void func_88002EC0(s16, s16, u16, u16, u8);
 extern void func_88000C2C(u16, s16, s16, s16, s16, u16, s16, s16, s16, s16);
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 extern s32 func_8004D334(s32, s32);
 extern void func_8004D40C(s32);
 extern void func_8004D5B8(s32, s32, s32, const char *, ...);
@@ -321,7 +321,7 @@ void func_88223850(void) {
     func_88002EC0(0x126, 0x19F, 0x69, 0x11, 2);
     func_88000C2C((F(0xE, s16) == 0 && F(0x26, s16) == 0) ? 0 : 1, 0x141, 0xC4, 0x153, 0xC4,
                   ((u16)F(0x10, u16) - F(0x12, u8) == F(0xE, s16)) ? 0 : 1, 0x153, 0x1A3, 0x167, 0x1A3);
-    func_80006F70(&D_800D0510, 0x126, 0xD1, 0x69, 0xCE);
+    Gfx_SetScissorRect(&D_800D0510, 0x126, 0xD1, 0x69, 0xCE);
     g = D_800D0510++;
     g->words.w1 = 0;
     g->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8);
@@ -341,7 +341,7 @@ void func_88223850(void) {
         func_880006E0(func_88000510(buf, c));
         func_80048E30(D_8800687C, 0x145, y, func_80063270(c), 1);
     }
-    func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
+    Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
     func_800496A4(4, 1);
     func_880006E0(D_88005FA0);
     func_80048E30(D_8800687C, 0xB2, 0x9D, func_8004C874(0x25, 0x34), 1);

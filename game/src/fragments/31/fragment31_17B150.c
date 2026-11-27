@@ -1,5 +1,19 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u8* func_8004D878(u8*, s32, u8*);
+s32 func_80053524(s32, u8*);
+void* func_8005EE88(s32, s32, void*);
+void func_880006BC(u8*);
+void func_88005C7C(void);
+void func_88005F08(void);
+void func_88206668(void);
+void func_88206714(s32**, u8);
+void func_88206CC0(s32**, u8, s32, s16, void*, void*, void*);
+void func_88207D80(u8, s32, s16, void*, void*, u16);
+void Gfx_SetScissorRect(Gfx**, s16, s16, s16, s16);
+
+
 
 #ifdef VERSION_US
 extern void Util_Free(s32);
@@ -1287,11 +1301,11 @@ void func_8820B6C8(void) {
                 }
                 func_80049064(x,83,1,label);
             }
-            func_80006F70(&D_800D0510,71,125,197,161);
+            Gfx_SetScissorRect(&D_800D0510,71,125,197,161);
             func_8820ACD0(0,(u8)modes[0]);
-            func_80006F70(&D_800D0510,368,125,197,161);
+            Gfx_SetScissorRect(&D_800D0510,368,125,197,161);
             func_8820ACD0(1,(u8)modes[1]);
-            func_80006F70(&D_800D0510,44,72,553,383);
+            Gfx_SetScissorRect(&D_800D0510,44,72,553,383);
             func_880006E0(D_88005FA0);
             func_88000488((s32 *)((u8 *)D_88234700+132),0);
             if(*(s32 *)((u8 *)D_88234700+4)) func_8820B020();

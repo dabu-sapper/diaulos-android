@@ -1,6 +1,16 @@
 #include "global.h"
 #include "color_adjustment.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u8* MainPool_AllocState(s32, s32);
+void MainPool_FinalizeAllocation(void*);
+s32 WidgetTree_RunMessagePanelSilent(s32, s32);
+s32 func_8004C8C0(s32);
+s32 func_8004DDF4(s32);
+s32 main_pool_get_available(void);
+void* GeoNode_CreateContainer(void*, void*);
+
+
 
 #ifdef VERSION_US
 extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
@@ -708,7 +718,7 @@ void func_87E179F4(u8 *arg0, s32 arg1) {
     *(void **)(arg0 + 0x14) = (void *)process_geo_layout(pool, &D_87E1B2DC);
     MainPool_FinalizeAllocation(pool);
     *(void **)(arg0 + 0x18) = (void *)func_87F08E3C(func_8004C990(0x1B2, 6), 0x0F000000);
-    func_80037E9C(0, &D_87E1EC70);
+    GeoNode_CreateContainer(0, &D_87E1EC70);
     func_87F0252C(&D_87E1EC70, arg0 + 0x1C, arg0 + 0x30, 2);
     func_87F0252C(&D_87E1EC70, arg0 + 0x454, arg0 + 0x468, 8);
     func_87E15A08(arg0 + 0x348);
@@ -717,7 +727,7 @@ void func_87E179F4(u8 *arg0, s32 arg1) {
 /* mkdraft:func_87E17B34 begin */
 extern u8 D_800CE060[];
 extern s32 func_87E17484(void *);
-extern void func_800279C4(s32);
+extern void Audio_PlayDefaultSound(s32);
 extern void func_87F0277C(void *);
 
 
@@ -757,7 +767,7 @@ s32 func_87E17B34(void *arg0) {
             if (value != -1) {
                 ((s8 *)D_87E1EC88)[1] = 4;
                 *(s32 *)((u8 *)D_87E1EC88 + 4) = 0;
-                func_800279C4(0xCF0A);
+                Audio_PlayDefaultSound(0xCF0A);
             }
         }
         break;

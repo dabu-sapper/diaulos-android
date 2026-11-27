@@ -1,4 +1,8 @@
 #include "global.h"
+
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_800542E4(s32, u8);
+
 extern Gfx D_80094E38[], D_80094F50[];
 typedef struct unk_func_8AC049A8_State {
     u8 unk_00[0x24];
@@ -183,7 +187,7 @@ void func_8AC002D8(s16 arg0, s16 arg1, u8 arg2)
   temp_a2 = ((func_800542B0(arg1) & 0xFFFF) & (~temp_v1)) & 0xFF;
   if (arg2 != 0)
   {
-    func_800542E4(arg1, (temp_v1 | temp_a2) & 0xFF, temp_a2);
+    func_800542E4(arg1, (temp_v1 | temp_a2) & 0xFF/* PORT: extra argument dropped: temp_a2 */);
   }
 }
 #endif
@@ -1192,7 +1196,6 @@ s32 func_8AC02564(s32 arg0, void *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern void _bzero(void *, s32);
 extern s32 func_8AC06D8C(s32, s32);
 extern void func_8004E308(s32, s32 *, s32 *);
 void func_8AC02770(s32 arg0, s32 arg1, void *arg2, s16 arg3) {
@@ -1207,7 +1210,6 @@ void func_8AC02770(s32 arg0, s32 arg1, void *arg2, s16 arg3) {
 #endif
 
 #ifdef VERSION_US
-extern void _bzero(void *, s32);
 extern s32 func_8AC06D8C(s32, s32);
 extern void func_8004E308(s32, s32 *, s32 *);
 void func_8AC027D0(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
@@ -1368,7 +1370,6 @@ s32 Fragment43_SecondaryTextureCallback(s32 arg0, void *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern void _bzero(void *, s32);
 extern s32 func_8AC06D8C(s32, s32);
 extern void func_8004E308(s32, s32 *, s32 *);
 extern s32 Fragment43_SecondaryTextureCallback(s32, void *);
@@ -2946,7 +2947,7 @@ void func_8AC06F28(void) {
     /* IDO preserves the incoming registers for this unprototyped call. */
     ((void (*)())func_8AC06EC0)();
 #else
-    func_8AC06EC0();
+    func_8AC06EC0(PORT_MISSING_ARG, PORT_MISSING_ARG);
 #endif
 }
 #endif

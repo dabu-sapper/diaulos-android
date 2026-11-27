@@ -1,6 +1,13 @@
 #include "global.h"
 #include "controller.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 StageFade_StartFromOpaque(s32);
+void func_800086A4(s32);
+void func_80064D28(void);
+s32 func_82604170(void);
+
+
 
 #ifdef VERSION_US
 s32 D_82615330 = 0;
@@ -56,12 +63,12 @@ extern void func_80008648();
 extern void BgStage_DrawFrame();
 extern void func_826005FC();
 extern void func_82602710(s32);
-extern void func_826042A0();
+extern void TrailEffect_DrawAll();
 s32 D_8261533C = 1;
 void func_826007E4(void) {
     BgStage_DrawFrame();
     func_82602710(D_82615330);
-    func_826042A0();
+    TrailEffect_DrawAll();
     if (D_8261533C != 0) {
         func_826005FC();
     }

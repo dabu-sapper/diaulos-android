@@ -167,11 +167,11 @@ void func_885011EC(u8* arg0) {
 #endif
 
 s32 func_8004C874(s32, s32);                         /* extern */
-M2C_UNK func_88903C50(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, u8 *, M2C_UNK *, void (*)()); /* extern */
+M2C_UNK LabPC_OpenMessageDialog(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, u8 *, M2C_UNK *, void (*)()); /* extern */
 extern M2C_UNK D_88000E4C;
 
 void func_88501274(s16 arg0) {
-    func_88903C50(func_8004C874(0x34, arg0), 0x141, 0x108, 4, 0xFF, 0xAA, 0x8C, 0, 2, M2C_FIELD(D_8850D6D0, s32 *, 4) + 0x2C, D_8850D6D0 + 0x88, &D_88000E4C, func_8000612C);
+    LabPC_OpenMessageDialog(func_8004C874(0x34, arg0), 0x141, 0x108, 4, 0xFF, 0xAA, 0x8C, 0, 2, M2C_FIELD(D_8850D6D0, s32 *, 4) + 0x2C, D_8850D6D0 + 0x88, &D_88000E4C, func_8000612C);
 }
 s32 func_8850130C(u8 *arg0, s32 arg1, s32 arg2) {
     s32 result = 0;
@@ -201,7 +201,6 @@ extern s8 D_8850E361;
 extern s8 D_88518CC1;
 extern u8 D_8850D6D8;
 extern u8 D_8850E368;
-extern void _bcopy(void *, void *, s32);
 u8 *func_88500CF0(u8 arg0);
 
 typedef struct {
@@ -442,7 +441,7 @@ extern s32 func_8004D1FC(s32);
 extern s32 func_8004CA10(s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 extern void func_88000808(u8, s16, s16, s32, s32);
-extern s32 func_80006F70(Gfx **, s16, s16, s16, s16);
+extern s32 Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 extern void func_88001144(s16, s16, s16, s16, s32);
 extern s32 func_880007B0(u8 *);
 extern void func_88002BA0(u8, u8, u8);
@@ -545,7 +544,7 @@ void func_88501AE8(void) {
         gSPDisplayList(D_800D0510++, D_80094F50);
     }
     gSPDisplayList(D_800D0510++, D_80094DE0);
-    func_80006F70(&D_800D0510, 56, 112, 527, 335);
+    Gfx_SetScissorRect(&D_800D0510, 56, 112, 527, 335);
 
     col = 0;
     xoff = 0;
@@ -598,7 +597,7 @@ void func_88501AE8(void) {
     col = 0;
     xoff = 0;
 
-    func_80006F70(&D_800D0510, 0, 0, 640, 480);
+    Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
     gDPPipeSync(D_800D0510++);
     gDPSetFillColor(D_800D0510++, 0x7D3F7D3F);
     for (i = 0, x = STH(0x94); i < STB(0x2D); i++, x += 24) {
@@ -661,7 +660,7 @@ void func_88501AE8(void) {
         }
         func_8004D5B8(x, 88, 1, "%d", i + 1);
     }
-    func_80006F70(&D_800D0510, 56, 112, 527, 335);
+    Gfx_SetScissorRect(&D_800D0510, 56, 112, 527, 335);
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 0xE6, 0xFF, 0xF0, 0xFF);
     for (; col != nrows; col++, xoff += 527) {
@@ -785,7 +784,7 @@ void func_88501AE8(void) {
         }
     }
 
-    func_80006F70(&D_800D0510, 0, 0, 640, 480);
+    Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
     if (STH(0x56) == 0) {
         func_800495F8(STH(0xA2), 87, 1, (char *)base->rows[CUR_SEL].name);
     }

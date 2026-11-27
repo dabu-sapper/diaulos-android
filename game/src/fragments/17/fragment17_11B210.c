@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 func_8004C4B0(s32);
+
+
 
 #ifdef VERSION_US
 // Three adjacent halfwords used by the panel-state helpers.
@@ -54,7 +58,6 @@ void func_8220B850(Fragment17Slot *slot) {
     }
 }
 
-extern void _bzero(s32 *, s32);
 extern void func_8004C8C0(s32);
 extern u8 D_82210B60;
 
@@ -79,7 +82,7 @@ void func_8220B930(void) {
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern s32 func_8004D1FC(u8 *);
-extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 void func_8220B984(void) {
     f32 bias;
@@ -109,7 +112,7 @@ void func_8220B984(void) {
                 func_8004D1FC((u8 *)texture);
                 gDPPipeSync(D_800D0510++);
                 gDPSetEnvColor(D_800D0510++, 255, 255, 255, slot->unk_04);
-                func_80044270((s16)(s32)((f32)slot->unk_0C - width / 2),
+                GfxRect_DrawTextured((s16)(s32)((f32)slot->unk_0C - width / 2),
                               (s16)(s32)((f32)slot->unk_0E - height / 2),
                               draw_width, (s32)(bias + height), 0, 0,
                               (s32)(1024.0f / scale_x), (s32)(1024.0f / scale_y), 0);
@@ -505,7 +508,7 @@ void func_8220C470(Fragment17Panel *panel) {
         x = panel->pair_0A.x + panel->pair_12.x;
         y = panel->pair_0A.y + panel->pair_12.y;
         bias = (step > 0.0f) ? 0.5f : -0.5f;
-        func_80044270(x + 5, y + 5, panel->pair_06.x - 10, panel->pair_06.y - 10, 0, 0, (s32)(bias + step), 1024, 0);
+        GfxRect_DrawTextured(x + 5, y + 5, panel->pair_06.x - 10, panel->pair_06.y - 10, 0, 0, (s32)(bias + step), 1024, 0);
     }
 }
 extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
@@ -583,21 +586,21 @@ void func_8220CB34(s32 x, s32 y, s32 width, s32 height) {
     tile_width = ((u16 *)resource)[0];
     tile_height = ((u16 *)resource)[1];
     tile_width /= 4;
-    func_80044270(x, y, tile_width, tile_height, 0, 0, 1024, 1024, 0);
-    func_80044270(x + tile_width, y, width - tile_width * 2, tile_height,
+    GfxRect_DrawTextured(x, y, tile_width, tile_height, 0, 0, 1024, 1024, 0);
+    GfxRect_DrawTextured(x + tile_width, y, width - tile_width * 2, tile_height,
                   tile_width << 5, 0, 0, 1024, 0);
-    func_80044270(x + width - tile_width, y, tile_width, tile_height,
+    GfxRect_DrawTextured(x + width - tile_width, y, tile_width, tile_height,
                   tile_width << 5, 0, 1024, 1024, 0);
-    func_80044270(x, y + tile_height, tile_width, height - tile_height * 2,
+    GfxRect_DrawTextured(x, y + tile_height, tile_width, height - tile_height * 2,
                   (tile_width * 2) << 5, 0, 1024, 0, 0);
-    func_80044270(x, y + height - tile_height, tile_width, tile_height,
+    GfxRect_DrawTextured(x, y + height - tile_height, tile_width, tile_height,
                   (tile_width * 2) << 5, 0, 1024, 1024, 0);
-    func_80044270(x + tile_width, y + height - tile_height,
+    GfxRect_DrawTextured(x + tile_width, y + height - tile_height,
                   width - tile_width * 2, tile_height,
                   (tile_width * 3) << 5, 0, 0, 1024, 0);
-    func_80044270(x + width - tile_width, y + height - tile_height,
+    GfxRect_DrawTextured(x + width - tile_width, y + height - tile_height,
                   tile_width, tile_height, (tile_width * 3) << 5, 0, 1024, 1024, 0);
-    func_80044270(x + width - tile_width, y + tile_height,
+    GfxRect_DrawTextured(x + width - tile_width, y + tile_height,
                   tile_width, height - tile_height * 2,
                   (tile_width * 3) << 5, 0, 1024, 0, 0);
 }

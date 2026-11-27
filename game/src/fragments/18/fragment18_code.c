@@ -9,7 +9,6 @@ typedef struct unk_D_81700DB0 {
 
 
 #ifdef VERSION_US
-extern void _bzero(void *, s32);
 extern s32 func_8004C8C0(s32);
 extern void fragment18_main(u8 *);
 extern s32 func_8170031C(u8 *);
@@ -227,7 +226,6 @@ s32 func_8170031C(u8 *arg0) {
     }
 }
 
-extern void _bzero(void *, s32);
 extern s32 func_8004C8C0(s32);
 extern void func_81700020(u8 *);
 extern s32 func_8170031C(u8 *);

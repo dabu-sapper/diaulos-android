@@ -592,7 +592,7 @@ void func_8000DDC0(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8001C95C.s")
 
-#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8001CA3C.s")
+#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/AudioSequence_Disable.s")
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8001CA7C.s")
 
@@ -1152,7 +1152,7 @@ void func_80033DC0(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_80034CE0.s")
 
-#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_80034D00.s")
+#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/GbAudio_QueueChannelReset.s")
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_80034D0C.s")
 
@@ -3046,7 +3046,7 @@ void func_8005AA70(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8005CD88.s")
 
-#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8005CDDC.s")
+#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/GbSave_GetCrystalRecordCount.s")
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8005CF40.s")
 
@@ -3174,7 +3174,7 @@ void func_8005AA70(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8005F30C.s")
 
-#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8005F3E0.s")
+#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/GbSave_WriteRtcTime.s")
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8005F4B4.s")
 
@@ -3288,7 +3288,7 @@ void func_8005AA70(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/StatExpSqrt.s")
 
-#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8006179C.s")
+#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/Pokemon_GetDVForStat.s")
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_800617CC.s")
 

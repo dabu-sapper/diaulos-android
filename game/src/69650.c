@@ -5,7 +5,6 @@
 #pragma pack(1)
 typedef struct { s32 a; s32 b; u8 c; } Copy9Layout;
 #pragma pack(0)
-extern void _bzero(void *, s32);
 void func_80068A50(void *arg0, void *arg1) {
     if (arg0 != NULL) {
         _bzero(arg0, 0x5C);
@@ -220,7 +219,7 @@ extern s32 func_8006AEB4(void);
 extern void func_80026938(u16);
 extern s32 func_8006A48C(void);
 extern s32 func_8006A51C(s32);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern void *func_8006C664(void);
 extern u8 *func_8006C644(void);
 extern s32 func_8006A328(u16);
@@ -315,7 +314,7 @@ void func_80068E14(void) {
             func_80026938(func_8006AEB4());
             state = 8;
             Audio_SetModeBlocking(8, func_8006A51C(func_8006A48C()), 0xA);
-            func_800355E4(0x5A);
+            Audio_RequestIfChanged(0x5A);
             Fragment_Load((((u32)D_81100000 & 0x0FF00000) >> 20) - 0x10, fragment27_ROM_START, fragment28_ROM_START);
             temp_s0 = func_8006AEB4();
             Fragment_LoadAndCall((((u32)D_84100000 & 0x0FF00000) >> 20) - 0x10, fragment79_ROM_START, fragment80_ROM_START, temp_s0, func_8006C664());

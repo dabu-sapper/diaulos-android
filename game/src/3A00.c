@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u8* main_pool_realloc(u8*, u32);
+
+
 
 #ifdef VERSION_US
 s32 main_pool_alloc(s32, s32);
@@ -49,7 +53,7 @@ void *mem_pool_alloc(MemPool3A00 *node, s32 size) {
     MemPoolBlock3A00 *freeBlock;
     void *addr;
 
-    osRecvMesg(&node->queue, 0, 1);
+    osRecvMesg(&node->queue, NULL, 1);
 
     addr = NULL;
     size = ((size + 3) & ~3) + sizeof(MemPoolBlock3A00);

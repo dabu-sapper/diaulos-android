@@ -67,7 +67,6 @@ extern s8 D_8AF29230;
 extern s8 D_8AF29234;
 extern s8 D_8AF29238;
 extern s8 D_8AF2923C;
-extern int sprintf(char *, const char *, ...);
 extern s32 func_8004C594(s32 index, s32 value);
 extern void *func_8004C8A0(void *dst, s32 size, s32 arg2, s32 arg3);
 
@@ -180,7 +179,6 @@ extern u8 func_80062E10(u8 arg0);
 extern u8 func_80062D98(u8 arg0);
 extern s32 func_8AF00020(void);
 extern s16 func_8AF01530(s16 arg0);
-extern int sprintf(char *, const char *, ...);
 
 extern s32 D_8AF26940;
 extern s8 D_8AF292A0;
@@ -363,7 +361,6 @@ init_2:
 }
 /* mkdraft:func_8AF0C6F8 end */
 
-extern void _bzero(s32 *, s32);
 extern s16 func_8AF0C6F8(u8 *);
 extern u8 D_8AF2D5C8[];
 extern u8 D_8AF2D758[];

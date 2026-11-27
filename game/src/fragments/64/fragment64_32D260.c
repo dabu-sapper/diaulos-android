@@ -2,7 +2,6 @@
 
 
 #ifdef VERSION_US
-extern void _bcopy(void *, void *, s32);
 void func_87F0A5F0(s32 arg0) { s32 sp18[2]; _bcopy(&arg0, &sp18[0], 4); }
 
 extern s32 main_pool_get_available(void);

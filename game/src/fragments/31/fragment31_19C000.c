@@ -1,5 +1,12 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void* Util_Malloc(s32);
+void func_800226C0(u32);
+void func_88002720(s16*, u16, s32*);
+void func_88004990(u8, u8);
+
+
 
 #ifdef VERSION_US
 extern void Input_SetRepeatController(s32);

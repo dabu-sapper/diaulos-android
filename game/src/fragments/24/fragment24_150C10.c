@@ -1,5 +1,9 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+s32 func_800718B8(s32);
+
+
 
 #ifdef VERSION_US
 // State and selection parameters occupy this loader-cleared runtime prefix.
@@ -456,7 +460,7 @@ void *func_82B018CC(void *arg0, s32 arg1) {
 extern u8 D_82B12450[0xFF8];
 extern s16 D_82B12470;
 extern s32 func_82B011C0(s32, s32);
-extern s32 func_82B0128C(s16 *, s16 *, u8 *, s32, u8 *);
+extern s32 TeamRules_ValidateSelection(s16 *, s16 *, u8 *, s32, u8 *);
 typedef struct CupPanelPoint { s16 x; s16 y; } CupPanelPoint;
 typedef struct CupPanelFade { s16 active; s16 tick; } CupPanelFade;
 typedef struct CupPanelInitState {
@@ -500,7 +504,7 @@ void Panel_InitCupSelection(void *context) {
         selection_context = D_82B12450;
         for (slot_index = 0; slot_index < 2; slot_index++) {
             if (((u16 *)(selection_context + 0xBDC))[slot_index] != 0 ||
-                func_82B0128C(NULL, NULL, rules, ((s16 *)(selection_context + 0xBC8))[slot_index], ((u8 **)(selection_context + 0xBCC))[slot_index]) != 0) {
+                TeamRules_ValidateSelection(NULL, NULL, rules, ((s16 *)(selection_context + 0xBC8))[slot_index], ((u8 **)(selection_context + 0xBCC))[slot_index]) != 0) {
                 panel->flags &= ~2;
             }
         }
@@ -859,7 +863,6 @@ void func_82B025E0(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void _bzero(void *, s32);
 void func_82B026E8(State02198 *arg0, s32 arg1, s32 arg2) {
     _bzero(arg0, 112);
     arg0->unk_00 = arg1;
@@ -1714,7 +1717,7 @@ void func_82B041C8(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4) {
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 void func_82B042D8(arg0, arg1, arg2, arg3, arg4, arg5)
     s16 arg0;
     s16 arg1;
@@ -1731,7 +1734,7 @@ void func_82B042D8(arg0, arg1, arg2, arg3, arg4, arg5)
         if (var_a1 == 0xFF) { gDPSetRenderMode(D_800D0510++, 0x0F0A7008, 0); } else { gDPSetRenderMode(D_800D0510++, 0x00504240, 0); }
         if (arg3 != 0) { gDPSetEnvColor(D_800D0510++, 0xFF, 0xAA, 0, var_a1); } else { gDPSetEnvColor(D_800D0510++, 0x82, 0x82, 0x82, var_a1); }
         coords = (s16 *)gfx;
-        func_80044270(arg0, arg1, coords[0], coords[1], 0, 0, 0x400, 0x400, 0);
+        GfxRect_DrawTextured(arg0, arg1, coords[0], coords[1], 0, 0, 0x400, 0x400, 0);
     }
 }
 #endif
@@ -2071,11 +2074,11 @@ void func_82B05494(void *arg0, s32 arg1) {
     case 3: func_82B0373C(arg0); break;
     case 4: func_82B038BC(arg0); break;
     case 5: func_82B03978(arg0); break;
-    case 6: func_82B03F38(); break;
-    case 7: func_82B04008(); break;
-    case 8: func_82B04718(); break;
+    case 6: func_82B03F38(PORT_MISSING_ARG); break;
+    case 7: func_82B04008(PORT_MISSING_ARG); break;
+    case 8: func_82B04718(PORT_MISSING_ARG); break;
     case 9: func_82B0504C(arg0); break;
-    case 10: func_82B050E8(); break;
+    case 10: func_82B050E8(PORT_MISSING_ARG); break;
     }
 }
 #endif
@@ -2144,8 +2147,6 @@ extern void *D_82B126A4;
 extern u8 D_82B12450[0xFF8];
 extern s32 func_8004C8C0(s32);
 extern void HAL_Strcpy(void *, s32);
-extern void _bzero(void *, s32);
-extern void _bcopy(void *, void *, s32);
 
 s32 func_82B05654(void *arg0, u32 arg1, s16 arg2, u8 *arg3, s32 arg4, s32 arg5) {
     F24State12450 *st = &sState12450;
@@ -2446,7 +2447,6 @@ void func_82B062BC(void) {
 #endif
 
 #ifdef VERSION_US
-extern void _bzero(void *, s32);
 extern void *func_8004C874(s32, s32);
 extern void HAL_Strcpy(void *, s32);
 s16 D_82B0865C[10] = { 0x1E, 0x2D, 0x3C, 0x4B, 0, 0, 0, 0, 0, 0 };
@@ -3370,14 +3370,14 @@ void func_82B07BEC(void) {
 extern u8 D_80094E38[];
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern Gfx * D_800D0510;
-void func_82B07C88(void) { s32 var_s0; s32 var_s5; s32 temp_v0; s32 var_s1; s32 var_s4; temp_v0 = func_8004C990(0x152, 0); gSPDisplayList(D_800D0510++, D_80094E38); gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0); gDPSetEnvColor(D_800D0510++, 0xC8, 0xBE, 0xA0, 0xFF); var_s4 = 0; var_s5 = 0; do { func_800459AC(((*(u16 *)((u8 *)temp_v0 + 0)) << 5) * var_s4 + func_8004CA60((u8 *)temp_v0), *(u8 *)((u8 *)temp_v0 + 4), *(u8 *)((u8 *)temp_v0 + 5), *(u16 *)((u8 *)temp_v0 + 0), 0x20, 1, 0, 0, 2, 7, 0, 0, 0); var_s1 = 0; var_s0 = var_s5; loop_2: if (var_s0 < 0x1E0) func_80044270(0, var_s0, 0x280, 0x20, 0, 0, 0x400, 0x400, 0); var_s1 += 0x80; var_s0 += 0x80; if (var_s1 != 0x200) goto loop_2; var_s4 += 1; var_s5 += 0x20; } while (var_s4 != 4); }
+void func_82B07C88(void) { s32 var_s0; s32 var_s5; s32 temp_v0; s32 var_s1; s32 var_s4; temp_v0 = func_8004C990(0x152, 0); gSPDisplayList(D_800D0510++, D_80094E38); gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0); gDPSetEnvColor(D_800D0510++, 0xC8, 0xBE, 0xA0, 0xFF); var_s4 = 0; var_s5 = 0; do { func_800459AC(((*(u16 *)((u8 *)temp_v0 + 0)) << 5) * var_s4 + func_8004CA60((u8 *)temp_v0), *(u8 *)((u8 *)temp_v0 + 4), *(u8 *)((u8 *)temp_v0 + 5), *(u16 *)((u8 *)temp_v0 + 0), 0x20, 1, 0, 0, 2, 7, 0, 0, 0); var_s1 = 0; var_s0 = var_s5; loop_2: if (var_s0 < 0x1E0) GfxRect_DrawTextured(0, var_s0, 0x280, 0x20, 0, 0, 0x400, 0x400, 0); var_s1 += 0x80; var_s0 += 0x80; if (var_s1 != 0x200) goto loop_2; var_s4 += 1; var_s5 += 0x20; } while (var_s4 != 4); }
 #endif
 
 #ifdef VERSION_US
 extern s16 D_82B1269C;
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect();
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern u16 D_82B12454;
 // Advance archive image 333 opacity and draw it; zero also redraws the clipped background.
@@ -3403,7 +3403,7 @@ void ImageFade_UpdateAndDraw(s32 skip_background) {
     if (alpha > 0) {
         x = 328 - (s32)image[0] / 2;
         if (skip_background == 0) {
-            func_80006F70(&D_800D0510, x, 199, (s16)image[0], image[1]);
+            Gfx_SetScissorRect(&D_800D0510, x, 199, (s16)image[0], image[1]);
             func_82B07C88();
         }
         gSPDisplayList(D_800D0510++, D_80094E38);
@@ -3415,7 +3415,7 @@ void ImageFade_UpdateAndDraw(s32 skip_background) {
 
 #ifdef VERSION_US
 /* mkdraft:func_82B07F84 begin */
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect();
 extern u16 D_82B12454;
 extern s16 D_82B1269E;
 
@@ -3450,7 +3450,7 @@ void func_82B07F84(s32 arg0) {
         width = func_80049148(0x10, 0, (void *)str);
         x = 0x140 - width / 2;
         if (arg0 == 0) {
-            func_80006F70(&D_800D0510, x, 0xCA, width, 0x18);
+            Gfx_SetScissorRect(&D_800D0510, x, 0xCA, width, 0x18);
             func_82B07C88();
         }
         func_800498C4();
@@ -3472,7 +3472,7 @@ extern s16 D_82B12696[];
 extern s16 D_82B12452;
 extern s16 D_82B12D10;
 extern Gfx *D_800D0510;
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect();
 extern void *func_82B00F14(s32);
 extern s32 func_82B00F68(s32);
 extern void func_82B0284C(u8 *, u8 *);
@@ -3531,14 +3531,14 @@ s32 func_82B080D0(void) {
                 count = func_81700B2C(i);
                 if (count > 0) {
                     if (func_81700B58(i)) {
-                        func_80006F70(&D_800D0510, (s16)(pos[0] - count), (s16)(pos[1] - 10), (s16)count, 0x1C);
+                        Gfx_SetScissorRect(&D_800D0510, (s16)(pos[0] - count), (s16)(pos[1] - 10), (s16)count, 0x1C);
                     } else {
-                        func_80006F70(&D_800D0510, pos[0], (s16)(pos[1] - 10), (s16)count, 0x1C);
+                        Gfx_SetScissorRect(&D_800D0510, pos[0], (s16)(pos[1] - 10), (s16)count, 0x1C);
                     }
                     func_82B07C88();
                 }
             }
-            func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
+            Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
         }
         func_81700908();
         // s16 cursor: +0x38 elements per entry is the entry stride 0x70, and
@@ -3600,7 +3600,7 @@ s32 func_82B080D0(void) {
             }
             cursor += 0x38;
         } while (cursor != &D_82B12D10);
-        func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
         func_82B07BEC();
         ImageFade_UpdateAndDraw(fullscreen);
         func_82B07F84(fullscreen);

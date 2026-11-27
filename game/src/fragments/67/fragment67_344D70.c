@@ -1,5 +1,13 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void MainPool_FinalizeAllocation(void*);
+void ModelRenderer_InitDisplayRoots(void);
+s32 WidgetTree_RunMessagePanelSilent(s32, s32);
+s32 func_8290E438(s32, s32);
+s32 ModelAnim_SetAnimation(void*, s32);
+
+
 
 // Model display object at 0x004 of each D_8291A7C0 record. func_8003F018 attaches it to a
 // display root, func_8003F114 initializes it, and the ModelAnim_* functions read its animation
@@ -257,12 +265,12 @@ void func_82908800(void) {
 
 #ifdef VERSION_US
 extern void func_800086A4(s32);
-extern void func_800355E4(s32);
+extern void Audio_RequestIfChanged(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern s32 D_8291B864;
 void func_82908854(void) {
     func_800086A4(0x14);
-    func_800355E4(0x51);
+    Audio_RequestIfChanged(0x51);
     StageFade_StartFromOpaque(0x10);
     D_8291B864 = 1;
 }
@@ -310,7 +318,7 @@ extern void func_829086F8(void);
 extern void func_82908640(s32);
 extern u8 *MainPool_AllocState(s32, s32);
 extern s32 main_pool_get_available(void);
-extern s32 func_80040E80(u8 *, void *);
+extern s32 process_geo_layout(u8 *, void *);
 // D_8291A962, D_8291AB06, D_8291ACAA and D_8291AE4E are D_8291A7C0.records[0..3].active.
 extern u8 D_8291A962;
 extern u8 D_8291AB06;
@@ -321,7 +329,7 @@ void func_8290894C(void) {
     u8 *pool;
 
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    D_8291B868 = func_80040E80(pool, &D_82912E80);
+    D_8291B868 = process_geo_layout(pool, &D_82912E80);
     D_8291B86C = WidgetTree_RunMessagePanelSilent((s32)pool, 166);
     MainPool_FinalizeAllocation((s32)pool);
     ModelRenderer_InitDisplayRoots();
@@ -1069,7 +1077,7 @@ void func_8290ACA8(void) {
         func_8003F1DC(model);
         func_8003F018((s32)model);
         func_8003F114(model, 0, -1, D_8291B86C);
-        func_8003F210(model, 0);
+        ModelAnim_SetAnimation(model, 0);
         model[1] &= ~1;
         Vec3f_SetComponentsDuplicate((f32 *)scale, 0.5f, 0.5f, 0.5f);
         Vec3f_SetComponentsDuplicate((f32 *)position, ((f32 *)origin)[0], ((f32 *)origin)[1], ((f32 *)origin)[2]);
@@ -1512,9 +1520,9 @@ void func_8290BC84(u8 *arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8003F2C4(s32, u8 *, s32);
+extern s32 ModelAnim_SetResourceAnimation(s32, unk_D_8291A7C0_000_004 *, s32);
 extern s32 ModelAnim_IsFinished(u8 *);
-extern void func_800371B4(f32 *, f32 *, f32, s16, s16);
+extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
 void func_8290BCF0(void) {
     f32 step;
     s32 i;
@@ -1544,13 +1552,13 @@ void func_8290BCF0(void) {
             }
             if (D_8291B862 == 0x29) {
                 if (*(s16 *)((u8 *)&D_8291A7C0 + i * 0x1A4 + 0x1E) == 3) {
-                    func_8003F2C4(*(s32 *)((u8 *)&D_8291A7C0 + i * 0x1A4), p + i * 0x1A4 + 4, 5);
+                    ModelAnim_SetResourceAnimation(*(s32 *)((u8 *)&D_8291A7C0 + i * 0x1A4), p + i * 0x1A4 + 4, 5);
                 } else if (*(s16 *)((u8 *)&D_8291A7C0 + i * 0x1A4 + 0x1E) == 6) {
-                    func_8003F2C4(*(s32 *)((u8 *)&D_8291A7C0 + i * 0x1A4), p + i * 0x1A4 + 4, 4);
+                    ModelAnim_SetResourceAnimation(*(s32 *)((u8 *)&D_8291A7C0 + i * 0x1A4), p + i * 0x1A4 + 4, 4);
                 } else if (*(s16 *)((u8 *)&D_8291A7C0 + i * 0x1A4 + 0x1E) == 9) {
-                    func_8003F2C4(*(s32 *)((u8 *)&D_8291A7C0 + i * 0x1A4), p + i * 0x1A4 + 4, 6);
+                    ModelAnim_SetResourceAnimation(*(s32 *)((u8 *)&D_8291A7C0 + i * 0x1A4), p + i * 0x1A4 + 4, 6);
                 } else {
-                    func_8003F2C4(*(s32 *)((u8 *)&D_8291A7C0 + i * 0x1A4), p + i * 0x1A4 + 4, 2);
+                    ModelAnim_SetResourceAnimation(*(s32 *)((u8 *)&D_8291A7C0 + i * 0x1A4), p + i * 0x1A4 + 4, 2);
                 }
             }
             if (ModelAnim_IsFinished(p + i * 0x1A4 + 4) != 0) {
@@ -1584,12 +1592,12 @@ void Scene67_UpdateAlternatingAnimationMotion(void) {
                 else D_8291A7C0.records[i].position[0] -= 3.0f;
             }
             if (D_8291B862 == 41) {
-                if (D_8291A7C0.records[i].model.modelId == 154) func_8003F2C4(D_8291A7C0.records[i].loadContext, model, 2);
-                if (D_8291A7C0.records[i].model.modelId == 157) func_8003F2C4(D_8291A7C0.records[i].loadContext, model, 2);
-                if (D_8291A7C0.records[i].model.modelId == 160) func_8003F2C4(D_8291A7C0.records[i].loadContext, model, 2);
-                if (D_8291A7C0.records[i].model.modelId == 243) func_8003F2C4(D_8291A7C0.records[i].loadContext, model, 2);
-                if (D_8291A7C0.records[i].model.modelId == 244) func_8003F2C4(D_8291A7C0.records[i].loadContext, model, 2);
-                if (D_8291A7C0.records[i].model.modelId == 245) func_8003F2C4(D_8291A7C0.records[i].loadContext, model, 2);
+                if (D_8291A7C0.records[i].model.modelId == 154) ModelAnim_SetResourceAnimation(D_8291A7C0.records[i].loadContext, model, 2);
+                if (D_8291A7C0.records[i].model.modelId == 157) ModelAnim_SetResourceAnimation(D_8291A7C0.records[i].loadContext, model, 2);
+                if (D_8291A7C0.records[i].model.modelId == 160) ModelAnim_SetResourceAnimation(D_8291A7C0.records[i].loadContext, model, 2);
+                if (D_8291A7C0.records[i].model.modelId == 243) ModelAnim_SetResourceAnimation(D_8291A7C0.records[i].loadContext, model, 2);
+                if (D_8291A7C0.records[i].model.modelId == 244) ModelAnim_SetResourceAnimation(D_8291A7C0.records[i].loadContext, model, 2);
+                if (D_8291A7C0.records[i].model.modelId == 245) ModelAnim_SetResourceAnimation(D_8291A7C0.records[i].loadContext, model, 2);
             }
             if (ModelAnim_IsFinished(model)) ModelAnim_SetFrame(model, 0);
             Scene67_UpdateRecordTransform(i);
@@ -1685,7 +1693,7 @@ void Scene67_UpdateDepthMotion(void) {
                 record->model.unk_002 &= 0xFFDF;
             }
             Scene67_UpdateRecordTransform(i);
-            if (record->model.modelId == 0xE3) func_8003F2C4(record->loadContext, (u8 *)&record->model, 8);
+            if (record->model.modelId == 0xE3) ModelAnim_SetResourceAnimation(record->loadContext, (u8 *)&record->model, 8);
             if (record->model.modelId == 0xE3 && ModelAnim_IsFinished((u8 *)&record->model)) ModelAnim_SetFrame((u8 *)&record->model, 0);
             if (record->position[2] <= -210.0f) record->model.unk_001 &= ~1;
             else record->model.unk_001 |= 1;
@@ -1710,11 +1718,11 @@ void Scene67_UpdateHeadingMotion(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
         if (D_8291A7C0.records[i].active == 1) {
-            if (func_80001FF0() == 50) func_800371B4(D_8291A7C0.records[i].position, position, 3.6000001f, 0, D_8291A7C0.records[i].rotation[1]);
-            else func_800371B4(D_8291A7C0.records[i].position, position, 3.0f, 0, D_8291A7C0.records[i].rotation[1]);
+            if (func_80001FF0() == 50) Camera_ComputeEyeFromAngles(D_8291A7C0.records[i].position, position, 3.6000001f, 0, D_8291A7C0.records[i].rotation[1]);
+            else Camera_ComputeEyeFromAngles(D_8291A7C0.records[i].position, position, 3.0f, 0, D_8291A7C0.records[i].rotation[1]);
             Vec3f_SetComponentsDuplicate(D_8291A7C0.records[i].position, position[0], position[1], position[2]);
             Scene67_UpdateRecordTransform(i);
-            if (D_8291A7C0.records[i].model.modelId == 0x92 || D_8291A7C0.records[i].model.modelId == 0x90 || D_8291A7C0.records[i].model.modelId == 0xA4) func_8003F2C4(D_8291A7C0.records[i].loadContext, (u8 *)&D_8291A7C0.records[i].model, 9);
+            if (D_8291A7C0.records[i].model.modelId == 0x92 || D_8291A7C0.records[i].model.modelId == 0x90 || D_8291A7C0.records[i].model.modelId == 0xA4) ModelAnim_SetResourceAnimation(D_8291A7C0.records[i].loadContext, (u8 *)&D_8291A7C0.records[i].model, 9);
             if ((D_8291A7C0.records[i].model.modelId == 0x92 || D_8291A7C0.records[i].model.modelId == 0x90 || D_8291A7C0.records[i].model.modelId == 0xA4) && ModelAnim_IsFinished((u8 *)&D_8291A7C0.records[i].model)) ModelAnim_SetFrame((u8 *)&D_8291A7C0.records[i].model, 0);
             if (D_8291A7C0.records[i].position[2] >= 100.0f) {
                 D_8291A7C0.records[i].active = 0;
@@ -1738,8 +1746,8 @@ void Scene67_UpdateSpinningHeadingMotion(void) {
         if (D_8291A7C0.records[i].active == 1) {
             D_8291A7C0.records[i].model.unk_002 &= ~0x20;
             D_8291A7C0.records[i].model.alpha = Math_StepToS32(D_8291A7C0.records[i].model.alpha, 255, 40, 40);
-            if (func_80001FF0() == 50) func_800371B4(D_8291A7C0.records[i].position, position, 10.8f, D_8291A7C0.records[i].rotation[0], D_8291A7C0.records[i].rotation[1]);
-            else func_800371B4(D_8291A7C0.records[i].position, position, 9.0f, D_8291A7C0.records[i].rotation[0], D_8291A7C0.records[i].rotation[1]);
+            if (func_80001FF0() == 50) Camera_ComputeEyeFromAngles(D_8291A7C0.records[i].position, position, 10.8f, D_8291A7C0.records[i].rotation[0], D_8291A7C0.records[i].rotation[1]);
+            else Camera_ComputeEyeFromAngles(D_8291A7C0.records[i].position, position, 9.0f, D_8291A7C0.records[i].rotation[0], D_8291A7C0.records[i].rotation[1]);
             Vec3f_SetComponentsDuplicate(D_8291A7C0.records[i].position, position[0], position[1], position[2]);
             D_8291A7C0.records[i].rotation[2] -= 0x71C;
             Scene67_UpdateRecordTransform(i);
@@ -1807,10 +1815,10 @@ void Scene67_UpdateStaggeredAnimations(void) {
         record = &D_8291A7C0.records[i];
         if (record->active == 1) {
             model = (u8 *)&record->model;
-            if (record->unk_1A0 == 0) func_8003F2C4(record->loadContext, model, config[i]);
+            if (record->unk_1A0 == 0) ModelAnim_SetResourceAnimation(record->loadContext, model, config[i]);
             record->unk_1A0++;
             record->model.alpha = Math_StepToS32(record->model.alpha, 255, 40, 40);
-            if (ModelAnim_IsFinished(model)) func_8003F2C4(record->loadContext, model, 0);
+            if (ModelAnim_IsFinished(model)) ModelAnim_SetResourceAnimation(record->loadContext, model, 0);
             Scene67_UpdateRecordTransform(i);
         }
     }

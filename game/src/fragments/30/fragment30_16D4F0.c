@@ -1,5 +1,23 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void Input_SetRepeatController(s32);
+void func_800476A0(u8*, s32);
+s32 func_800476FC(s32, s32);
+s32 func_80047738(s32, s32, s32, s32);
+s32 func_8004C4B0(s32);
+s32 func_8004D690(s32);
+u8 func_8005D8CC(s32);
+u8 func_8005D92C(s32);
+s32 func_8005DA1C(s32);
+s32 func_8005DC48(s32, s32);
+s32 func_8005DDD4(s32);
+s32 func_8005DE8C(s32);
+s32 func_8005DF70(s32);
+u8 func_8005DF98(s32);
+s32 func_80064C88(void);
+
+
 
 #ifdef VERSION_US
 s32 func_88100020(void)
@@ -373,7 +391,7 @@ void func_88100C80(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *arg5) {
 
 extern s32 func_8004D1FC(u8 *);
 extern s32 func_8004D27C(u8 *, s32, s32);
-extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern Gfx *D_800D0510;
 
 void func_8810106C(u8 *arg0, u8 *arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7,
@@ -383,7 +401,7 @@ void func_8810106C(u8 *arg0, u8 *arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 
     gDPPipeSync(D_800D0510++);
     gDPSetPrimColor(D_800D0510++, 0, 0, arg4, arg5, arg6, arg7);
     gDPSetEnvColor(D_800D0510++, arg8, arg9, arg10, 255);
-    func_80044270(arg2, arg3, *(s16 *)arg0, *(s16 *)(arg0 + 2), -16, -16, 1024, 1024, G_CYC_2CYCLE);
+    GfxRect_DrawTextured(arg2, arg3, *(s16 *)arg0, *(s16 *)(arg0 + 2), -16, -16, 1024, 1024, G_CYC_2CYCLE);
 }
 
 /* mkdraft:func_88101184 begin */
@@ -517,9 +535,9 @@ extern u8 D_8800686C;
 
 extern u16 D_8800686A;
 
-extern void func_800088DC(void), func_80008648(void), func_88004180(void);
+extern void BgStage_DrawFrame(void), func_80008648(void), func_88004180(void);
 
-extern void func_80006F70(Gfx **, s16,s16,s16,s32);
+extern void Gfx_SetScissorRect(Gfx **, s16,s16,s16,s32);
 
 extern void func_8004B35C(s32,s32,s32,s32,s32),func_8004D19C(s32,s32,s32,s32,s32);
 
@@ -551,7 +569,7 @@ void func_8810179C(s32 arg0) {
     s32 y;
     s32 width;
     s32 height;
-    func_800088DC();
+    BgStage_DrawFrame();
     if (!D_880068B8) {
         x=120;
         y=182;
@@ -560,7 +578,7 @@ void func_8810179C(s32 arg0) {
     }
     else if (*(s32 *)(D_88104E80+24)==0) { x=43; y=25; width=553; height=422; }
     else { x=0; y=0; width=640; height=480; }
-    func_80006F70(&D_800D0510,(s16)x,(s16)y,(s16)width,height);
+    Gfx_SetScissorRect(&D_800D0510,(s16)x,(s16)y,(s16)width,height);
     func_881015A8(D_880068AC,x,y,width,height);
     if (arg0 && D_880068B8) {
         func_88100C80(*(s16 *)(D_88104E80+40)+9,*(s16 *)(D_88104E80+42)+9,*(u16 *)(D_88104E80+44)-18,*(u16 *)(D_88104E80+46)-18,D_88104DB8,D_88104DBC);
@@ -642,7 +660,7 @@ void func_8810179C(s32 arg0) {
             func_880009A8(active,D_88104DC0[selection],D_88104DD0[selection],D_88104DE0[selection],D_88104DF0[selection],0,0);
         }
     }
-    func_80006F70(&D_800D0510,0,0,640,480);
+    Gfx_SetScissorRect(&D_800D0510,0,0,640,480);
     if (D_88104E80[7]==0) {
         gSPDisplayList(D_800D0510++,D_80094E00);
         func_8004D19C(483,350,func_8004C990(245,D_88104E80[20]+1),0,0x200000);
@@ -909,7 +927,7 @@ s32 func_881024F8(s32 arg0) {
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK Util_Free(u8 *);                            /* extern */
-s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+s32 StageContext_Allocate(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_80008514(s32);                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
 s32 func_80047588(M2C_UNK, M2C_UNK);                /* extern */
@@ -927,7 +945,7 @@ s32 func_88102E78(s32 arg0, M2C_UNK arg1) {
 
     main_pool_push_state(0x4C41424F);
     Gfx_InitDisplayListBuffers(0x14000, 0);
-    sp24 = func_800082E0(1, 0, 2, 0, 2, 1);
+    sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     func_8004C09C(7);
     D_8800687C = func_80047588(0xC, 0);
     func_881024F8(arg0);

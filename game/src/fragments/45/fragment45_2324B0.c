@@ -145,7 +145,6 @@ extern u8 *D_8AB17104;
 extern u8 *D_8AB17108;
 extern u8 D_8AB16FD0[];
 extern u8 D_8AB126A8[];
-extern void _bzero(void *, s32);
 extern u8 D_8AB12CB0[];
 extern s16 D_8AB12CB2;
 extern s16 D_8AB12D46;
@@ -184,7 +183,7 @@ extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 extern void *func_8004EB58(s32, s32);
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern void *func_8AC06D8C();
 extern void func_8AB01378(s32, void *, s16);
 extern s32 func_8AB00548(void);
@@ -239,7 +238,7 @@ void *func_8AB0D5F4(void) {
     func_8004DCFC(temp_v0, 0);
     temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
     D_8AB16FA0 = func_8004EB58(temp_v0_2, temp_v0);
-    D_8AB17234 = func_80040E80(temp_v0_2, &D_8AB112C8);
+    D_8AB17234 = process_geo_layout(temp_v0_2, &D_8AB112C8);
     MainPool_FinalizeAllocation(temp_v0_2);
     *(u16 *)((u8 *)D_8AB16FA0 + 2) |= 1;
     *(u16 *)((u8 *)D_8AB16FA0 + 2) |= 2;
@@ -558,7 +557,7 @@ s32 TextMode8_HandlePromptState(s32 phase) {
 
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_80021ED8(s32);
-extern void func_8003C6B8(s32);
+extern void Geo_RenderRootNode(s32);
 extern s32 func_8004C54C(s32, s32);
 extern s32 func_8004C874(s32, s32);
 extern void func_800225C4(s32);
@@ -607,7 +606,7 @@ s32 func_8AB0E4BC(s32 arg0) {
         }
         break;
     case 2:
-        func_8003C6B8(D_8AB17234);
+        Geo_RenderRootNode(D_8AB17234);
         break;
     }
     return sp1C;
@@ -875,7 +874,6 @@ extern void *D_8AB16FC8;
 extern void func_8AB03394(void);
 extern void TextChoice_ShuffleAndRefresh(void);
 extern void TextMode8_InitCpuAnswerSettings(void);
-extern void _bzero(void *, s32);
 extern void TextPanels_UpdateVisibility(void);
 extern s32 func_8004C594(s32, s32);
 extern void TextMode8_HandleAnswerInput(void);
@@ -1045,7 +1043,7 @@ s32 TextMode8_HandleRowCleanupState(s32 phase) {
 }
 
 extern void func_8AB01FBC(void);
-extern void func_8AB03ED4(void);
+extern void TextHighlight_AnimateScales(void);
 extern void func_8AB012A4(void);
 extern s32 TextMode8_HandlePrePromptState(s32);
 extern s16 D_8AB17246;
@@ -1059,7 +1057,7 @@ s32 func_8AB0F484(s32 arg0) {
         break;
     case 1:
         *counter += 1;
-        func_8AB03ED4();
+        TextHighlight_AnimateScales();
         if (*counter >= 0xB) {
             func_8AB012A4();
             result = TextMode8_HandlePrePromptState(0);
@@ -1131,7 +1129,7 @@ s32 func_8AB0F5F8(s32 arg0) {
         break;
     case 1:
         *counter += 1;
-        func_8AB03ED4();
+        TextHighlight_AnimateScales();
         func_8AB00618();
         if (*counter >= 0x79) {
             func_800226C0(3);

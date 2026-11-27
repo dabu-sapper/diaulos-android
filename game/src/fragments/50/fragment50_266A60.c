@@ -1,5 +1,32 @@
 #include "global.h"
 
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u8* Asset_LoadToSegment(s32, u8*, u8*, s32);
+void Gfx_FreeDisplayListBuffers(void);
+void Gfx_InitDisplayListBuffers(s32, s32);
+u8 StageContext_GetFadeMode(void);
+void func_80006148(void*);
+void func_80006158(void);
+void func_80008514(s32);
+void func_80008574(void);
+void func_800086A4(s32);
+void func_80027EE0(u16);
+u8* func_80047588(s32, s32);
+void func_80047610(void);
+s32 func_8004C09C(u16);
+void func_8004C398(void);
+s32 func_8004C8C0(s32);
+void func_80064D28(void);
+void func_87F061D0(void);
+void func_87F06EAC(s32, u8*, u8*);
+void func_87F09EBC(u8*, s32);
+s32 func_87F0F480(void*);
+s32 main_pool_pop_state(s32);
+s32 main_pool_push_state(s32);
+void SceneMotion_ResolvePlayerContacts(void);
+void* StageContext_Allocate(s8, s8, s8, s8, s8, s32);
+
+
 
 #ifdef VERSION_US
 extern void *D_8620E198;
@@ -90,7 +117,7 @@ extern Gfx *D_800D0510;
 extern void *D_8620E198;
 extern u8 D_8620DF60[];
 extern s32 D_8620DF90;
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 
 
 
@@ -116,7 +143,7 @@ void func_86200344(s32 arg0, s32 arg1) {
                     gSP1Triangle(D_800D0510++, 0, 1, 2, 0);
                     vtx += 0x30;
                 }
-                func_8003CD84();
+                GeoRender_ApplyMaterialState();
             }
             i += 1;
         } while (i < D_8620DF90);
@@ -307,8 +334,8 @@ s32 func_86200870(void *arg0) {
 
 #ifdef VERSION_US
 typedef struct CollisionDirection3 { f32 x, y, z; } CollisionDirection3;
-extern f32 func_86207EB0(f32 *, f32 *, f32 *);
-extern s32 func_86207A80(f32, f32, f32, f32, f32, f32, f32, f32);
+extern f32 Geometry_ComputePlaneParameter(f32 *, f32 *, f32 *);
+extern s32 Geometry_IsPointInTriangleXZ(f32, f32, f32, f32, f32, f32, f32, f32);
 s32 SceneCollision_TestBoundedPlaneHit(u8 *node, f32 *plane, f32 limit, f32 *first, f32 *second, f32 *third) {
     s32 result;
     f32 distance;
@@ -318,11 +345,11 @@ s32 SceneCollision_TestBoundedPlaneHit(u8 *node, f32 *plane, f32 limit, f32 *fir
     direction.x = -plane[0];
     direction.y = -plane[1];
     direction.z = -plane[2];
-    distance = func_86207EB0(plane, (f32 *)(node + 72), (f32 *)&direction);
+    distance = Geometry_ComputePlaneParameter(plane, (f32 *)(node + 72), (f32 *)&direction);
     if (distance >= 0.0f && distance <= limit) {
         hit_x = *(f32 *)(node + 72) + direction.x * distance;
         hit_z = *(f32 *)(node + 80) + direction.z * distance;
-        if (func_86207A80(hit_x, hit_z, first[0], first[2], second[0], second[2], third[0], third[2])) result = 1;
+        if (Geometry_IsPointInTriangleXZ(hit_x, hit_z, first[0], first[2], second[0], second[2], third[0], third[2])) result = 1;
     }
     return result;
 }
@@ -468,7 +495,7 @@ void func_86201300(void *arg0, void *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern f32 func_86207EB0();
+extern f32 Geometry_ComputePlaneParameter();
 void func_86201418(s32 arg0, s32 arg1, void *arg2) {
     struct Point { f32 x; f32 y; f32 z; };
     struct Point direction;
@@ -478,7 +505,7 @@ void func_86201418(s32 arg0, s32 arg1, void *arg2) {
     direction.x = 0.0f;
     direction.z = 0.0f;
     direction.y = -1.0f;
-    distance = func_86207EB0(arg0, arg2, &direction);
+    distance = Geometry_ComputePlaneParameter(arg0, arg2, &direction);
     *(f32 *)((u8 *)arg1 + 0x48) = ((struct Point *)arg2)->x;
     *(f32 *)((u8 *)arg1 + 0x4C) = ((struct Point *)arg2)->y + direction.y * distance;
     *(f32 *)((u8 *)arg1 + 0x50) = ((struct Point *)arg2)->z;
@@ -1034,7 +1061,6 @@ void func_862028F0(void) {
 
 #ifdef VERSION_US
 extern void func_80035700(u32);
-extern OSTime osGetTime(void);
 extern void func_8620169C(void);
 extern void func_862028F0(void);
 extern s32 func_80001FF0(void);
@@ -1185,7 +1211,7 @@ extern s32 main_pool_get_available(void);
 
 extern void *MainPool_AllocState(s32,s32);
 
-extern void *func_80040E80(void *,void *);
+extern void *process_geo_layout(void *,void *);
 
 extern void *func_8004DF38(void *,s32,s32);
 
@@ -1195,7 +1221,7 @@ extern void MainPool_FinalizeAllocation(void *);
 
 extern void ModelRenderer_InitDisplayRoots(void);
 
-extern void func_80037E9C(s32,void *);
+extern void GeoNode_CreateContainer(s32,void *);
 
 extern void func_87F024CC(void);
 
@@ -1239,21 +1265,21 @@ func_8004DDF4(155);
 func_8004DDF4(153);
 func_87F0C094(((u8 *)D_8620E198)+112,56.0f,47.0f,56.0f,2708.0f,-9185,8192);
 pool=(s32)MainPool_AllocState(main_pool_get_available(),0);
-*(void **)(((u8 *)D_8620E198)+240)=func_80040E80(pool,D_86208038);
+*(void **)(((u8 *)D_8620E198)+240)=process_geo_layout(pool,D_86208038);
 *(void **)(((u8 *)D_8620E198)+300)=func_8004DF38(pool,153,0);
 *(void **)(((u8 *)D_8620E198)+304)=func_8004DF38(pool,153,1);
 *(void **)(((u8 *)D_8620E198)+308)=func_8004DF38(pool,153,2);
 *(void **)(((u8 *)D_8620E198)+312)=func_8004DF38(pool,153,3);
-*(void **)(((u8 *)D_8620E198)+316)=func_80040E80(pool,D_862093B8);
+*(void **)(((u8 *)D_8620E198)+316)=process_geo_layout(pool,D_862093B8);
 *(void **)(((u8 *)D_8620E198)+320)=func_8004DF38(pool,155,0);
 *(void **)(((u8 *)D_8620E198)+324)=func_8004DF38(pool,155,1);
 *(void **)(((u8 *)D_8620E198)+328)=func_8004DF38(pool,155,2);
 for(i=0;i<4;i++) ((unk_func_86202E94 *)D_8620E198)->unk_72254[i]=MainPool_AllocAligned(pool,*(s32 *)(D_8620DF60+i*12+8)*48,8);
 MainPool_FinalizeAllocation(pool);
 ModelRenderer_InitDisplayRoots();
-func_80037E9C(0,D_8620E180);
-func_80037E9C(0,D_8620E168);
-func_80037E9C(0,D_8620E150);
+GeoNode_CreateContainer(0,D_8620E180);
+GeoNode_CreateContainer(0,D_8620E168);
+GeoNode_CreateContainer(0,D_8620E150);
 func_87F024CC();
 func_87F02CB0(((u8 *)D_8620E198)+0x73B88,128);
 func_87F0252C(D_8620E180,((u8 *)D_8620E198)+372,((u8 *)D_8620E198)+392,128);
@@ -1461,7 +1487,7 @@ void SceneMotion_RunSubsteps(void) {
         func_87F0277C((u8 *)D_8620E198 + 372);
         func_87F0277C((u8 *)D_8620E198 + 60808);
         func_87F0277C((u8 *)D_8620E198 + 466332);
-        if (*(s32 *)((u8 *)D_8620E198 + 474028) > 0) func_86205A7C();
+        if (*(s32 *)((u8 *)D_8620E198 + 474028) > 0) SceneMotion_ResolvePlayerContacts();
         func_86202574();
         func_862025E0();
         func_86203B08();
@@ -1501,12 +1527,12 @@ void SceneFlags_MarkWhenCountsMatch(void) {
 
 #ifdef VERSION_US
 extern void *D_8620E198;
-extern void *func_87F0A3E8(void *);
+extern void *Fragment64_UpdateBounceAndConfirm(void *);
 extern void SceneFlags_MarkWhenCountsMatch(void);
 extern void SceneMotion_RunSubsteps(void);
 extern void func_86200020(s32 arg0);
 void func_86203ED8(void) {
-    if (func_87F0A3E8((u8 *)D_8620E198 + 0x73C54) != NULL) {
+    if (Fragment64_UpdateBounceAndConfirm((u8 *)D_8620E198 + 0x73C54) != NULL) {
         if (*(u8 *)((u8 *)*(void **)((u8 *)D_8620E198 + 0xF4) + 0x2180) == 1) {
             func_86200020(2);
         } else {
@@ -1535,7 +1561,7 @@ void func_86203F50(s32 n, s32 x, s32 y, u8 r1, u8 g1, u8 b1, u8 r2, u8 g2, u8 b2
 
 #ifdef VERSION_US
 extern void func_8004D1FC(void *);
-extern void func_80044270(s32, s32, s16, s16, s32, s32, s32, s32, s32);
+extern void GfxRect_DrawTextured(s32, s32, s16, s16, s32, s32, s32, s32, s32);
 extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 extern void func_87F061F0(void);
 extern s32 func_80001FF0(void);
@@ -1564,7 +1590,7 @@ void func_862040AC(void) {
         ya = (f32)p[1] * scale;
         if (ya > 0.0f) { by = 0.5f; } else { by = -0.5f; }
 
-        func_80044270(0x1C, 0x10, (s16)(s32)(bx + xa), (s16)(s32)(by + ya), 0, 0, 0x500, 0x500, 0);
+        GfxRect_DrawTextured(0x1C, 0x10, (s16)(s32)(bx + xa), (s16)(s32)(by + ya), 0, 0, 0x500, 0x500, 0);
         p = (u16 *)func_8004C990(0x1B2, *((u8 *)D_8620E198 + 0x73CB9));
         func_8004D1FC(p);
 
@@ -1573,7 +1599,7 @@ void func_862040AC(void) {
         ya = (f32)p[1] * scale;
         if (ya > 0.0f) { by = 0.5f; } else { by = -0.5f; }
 
-        func_80044270(0x61, 0x10, (s16)(s32)(bx + xa), (s16)(s32)(by + ya), 0, 0, 0x500, 0x500, 0);
+        GfxRect_DrawTextured(0x61, 0x10, (s16)(s32)(bx + xa), (s16)(s32)(by + ya), 0, 0, 0x500, 0x500, 0);
         p = (u16 *)func_8004C990(0x1B2, *((u8 *)D_8620E198 + 0x73CBA));
         func_8004D1FC(p);
 
@@ -1582,7 +1608,7 @@ void func_862040AC(void) {
         ya = (f32)p[1] * scale;
         if (ya > 0.0f) { by = 0.5f; } else { by = -0.5f; }
 
-        func_80044270(0xA6, 0x10, (s16)(s32)(bx + xa), (s16)(s32)(by + ya), 0, 0, 0x500, 0x500, 0);
+        GfxRect_DrawTextured(0xA6, 0x10, (s16)(s32)(bx + xa), (s16)(s32)(by + ya), 0, 0, 0x500, 0x500, 0);
         p = (u16 *)func_8004C990(0x1B2, *((u8 *)D_8620E198 + 0x73CBB));
         func_8004D1FC(p);
 
@@ -1591,7 +1617,7 @@ void func_862040AC(void) {
         ya = (f32)p[1] * scale;
         if (ya > 0.0f) { by = 0.5f; } else { by = -0.5f; }
 
-        func_80044270(0xEB, 0x10, (s16)(s32)(bx + xa), (s16)(s32)(by + ya), 0, 0, 0x500, 0x500, 0);
+        GfxRect_DrawTextured(0xEB, 0x10, (s16)(s32)(bx + xa), (s16)(s32)(by + ya), 0, 0, 0x500, 0x500, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
     func_87F0D600((u8 *)D_8620E198 + 0xF8, 0, 0x1C, 0x10, scale, scale);
     func_87F0D600((u8 *)D_8620E198 + 0xF8, 1, 0x61, 0x10, scale, scale);
@@ -1703,7 +1729,7 @@ extern s32 func_8620392C(void);
 extern void func_87F0C930(void *);
 extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
 extern void func_80028118(s32);
-extern void func_800279C4(s32);
+extern void Audio_PlayDefaultSound(s32);
 
 typedef struct {
     /* 0x00000 */ u8 pad0[0x73BA8];
@@ -1773,9 +1799,9 @@ void func_86204A9C(void) {
     amount = (((unk_func_86204A9C *)D_8620E198)->unk73BAC + (first >> 1) - 1) / (func_80001FF0() >> 1);
     if (((unk_func_86204A9C *)D_8620E198)->unk73BAC % (func_80001FF0() >> 1) == 0 && amount < 4) {
         if (amount == 0) {
-            func_800279C4(0xCF06);
+            Audio_PlayDefaultSound(0xCF06);
         } else {
-            func_800279C4(0xCF00);
+            Audio_PlayDefaultSound(0xCF00);
         }
     }
 }
@@ -1783,12 +1809,12 @@ void func_86204A9C(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_86206334();
+extern void SceneModel_InitPlayers();
 void func_86204EB8(void) {
     if (StageContext_GetFadeMode() == 1) {
         func_8620736C();
         func_86206304();
-        func_86206334();
+        SceneModel_InitPlayers();
         StageFade_StartFromOpaque(0x14);
         (*(s32 *)((u8 *)(D_8620E198) + (0xE8))) = 3;
         func_87F00688();
@@ -1953,7 +1979,7 @@ s32 func_86205308(s32 arg0, s32 arg1) {
         func_80027EE0(4095);
     }
     Gfx_InitDisplayListBuffers(0x20000, 0);
-    var_v0 = func_800082E0(0, 0, 2, 1, 2, 1);
+    var_v0 = StageContext_Allocate(0, 0, 2, 1, 2, 1);
     func_8004C09C(295);
     func_87F09EBC((u8 *)D_8620E198 + 0x73C54, *(s32 *)((u8 *)D_8620E198 + 0xF4));
     func_8004C8C0(307);

@@ -76,7 +76,7 @@ extern void *D_8009491C;
 extern Gfx *D_800D0510;
 extern void *func_8004C990(s32, s32);
 extern void *func_8004CA60(void *);
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 extern u8 D_864095D0[];
 
 
@@ -110,7 +110,7 @@ void func_86408F84(s32 arg0, s32 arg1) {
                   _SHIFTL(env[0], 24, 8))));
             gSPSegment(D_800D0510++, 15, func_8004CA60(func_8004C990(384, 0)));
             gSPDisplayList(D_800D0510++, *(void **)(state + 8));
-            func_8003CD84();
+            GeoRender_ApplyMaterialState();
         }
     }
 }
@@ -177,7 +177,7 @@ extern void *func_8004C990(s32, s32);
 extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
-extern s32 func_80040E80(s32, void *);
+extern s32 process_geo_layout(s32, void *);
 extern s32 func_87F08E3C(void *, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
 extern u8 D_86409840[];
@@ -189,7 +189,7 @@ void func_86409280(unk_func_86409280 *arg0, void *arg1) {
 
     func_8004C8C0(384);
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    arg0->unk_1364 = func_80040E80(pool, D_86409840);
+    arg0->unk_1364 = process_geo_layout(pool, D_86409840);
     MainPool_FinalizeAllocation(pool);
     dl = func_87F08E3C(func_8004C990(384, 0), 0x0F000000);
     func_87F0252C(arg1, arg0, arg0->unk_0014, 12);

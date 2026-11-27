@@ -67,7 +67,6 @@ extern void func_82204444(void);
 extern void func_82204744(void);
 extern s32 func_822047BC(s32 arg0, s32 arg1);
 /* mkdraft:Fragment17_InitFadeState begin */
-extern void _bzero(u8 *, size_t);
 extern s32 func_8004D690(s32);
 extern s32 StageContext_GetFadeMode(void);
 extern s32 D_8220EC40;
@@ -114,7 +113,7 @@ extern void * D_8220DA08;
 void func_822069A4(void) { s16 *count_ptr = &D_8220EC44; if (*count_ptr > 0) { gSPDisplayList(D_800D0510++, D_8220DBC8); gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, *count_ptr); func_80046634(((s32 *)D_8220DA08)[1]); } }
 
 /* mkdraft:func_82206A2C begin */
-extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 extern void func_800468A0(s32 arg0);
 extern void func_81600F0C(void *, s32, s32, s32, s32);
 
@@ -137,14 +136,14 @@ void func_82206A2C(void) {
         var_s1 = var_s4 + 2;
         if (*(s16 *)var_s0 > 0) {
             do {
-                func_80006F70(&D_800D0510, *(s16 *)(var_s0 + 2), *(s16 *)(var_s0 + 4), *(s16 *)(var_s0 + 6), *(s16 *)(var_s0 + 8));
+                Gfx_SetScissorRect(&D_800D0510, *(s16 *)(var_s0 + 2), *(s16 *)(var_s0 + 4), *(s16 *)(var_s0 + 6), *(s16 *)(var_s0 + 8));
                 func_81600F0C(*(s32 *)base, *(s16 *)var_s1, *(s16 *)(var_s1 + 2), *(s16 *)(var_s1 + 4), *(s16 *)(var_s1 + 6));
                 var_s2 += 1;
                 var_s0 += 8;
                 var_s1 += 8;
             } while (var_s2 < *(s16 *)var_s4);
         }
-        func_80006F70(&D_800D0510, 0, 0, 640, 480);
+        Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
     }
     if ((*D_8220EC48_ptr) > 0) {
         (*D_8220EC48_ptr)--;
@@ -260,7 +259,7 @@ extern s16 D_8220DA80[];
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void func_82206BA4(s32, s32, s32, s32, u8 *, s32, s32, s32, s32, s32);
-extern void func_8003CD84(void);
+extern void GeoRender_ApplyMaterialState(void);
 extern Fragment17TextureRecord D_8220F290[];
 
 s32 func_82206FBC(s32 mode, void *node)
@@ -318,7 +317,7 @@ s32 func_82206FBC(s32 mode, void *node)
     }
 
       func_82206BA4(((s16 *) (((s32) D_8220DA80) + offset))[0], y, texture->width, texture->height, func_8004CA60((u8 *) texture), texture->format, texture->size, record->tile_height, record->tile_count, 1);
-      func_8003CD84();
+      GeoRender_ApplyMaterialState();
       break;
 
   }
@@ -389,7 +388,7 @@ s32 func_822072D0(s32 mode, void *node) {
                      ((s16 *)((s32)D_8220DAC8 + offset))[1],
                      texture->width, texture->height, pixels, texture->format,
                      texture->size, record->tile_height, record->tile_count, 1);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
         break;
     }
     return 0;
@@ -456,7 +455,7 @@ s32 func_822075D0(s32 mode, void *node) {
                      ((s16 *)((s32)D_8220DB0C + offset))[1],
                      texture->width, texture->height, pixels, texture->format,
                      texture->size, record->tile_height, record->tile_count, 1);
-        func_8003CD84();
+        GeoRender_ApplyMaterialState();
         break;
     }
     return 0;
@@ -522,7 +521,7 @@ void func_82207714(s32 arg0) {
 extern void func_8005487C(u8 *);
 extern void func_82206854(s32, s32, s32);
 extern s32 func_800562B8(s32);
-extern void func_822068E0(void);
+extern void Fragment17_InitFadeState(void);
 extern s32 func_800071A4(s32, s32, s32, s32, s32);
 extern s32 func_8004EB58(u8 *, s32);
 extern s32 func_8005049C(s32, s32);
@@ -543,7 +542,7 @@ extern void func_8220BF68(s32);
 extern s32 func_82205A14(s32, void *);
 extern s32 func_82205A48(s32, void *);
 extern s32 func_82205A8C(s32, void *);
-extern s32 func_82205B00(s32, void *);
+extern s32 Fragment17_OptionColorCallback(s32, void *);
 extern s32 func_82205C14(s32, void *);
 extern s32 func_82205CE8(s32, void *);
 extern s32 func_82205D78(s32, void *);
@@ -612,7 +611,7 @@ void func_8220792C(void *arg0, s32 arg1) {
     (*(s16 *)((u8 *)(temp_s0) + 2)) = 0;
     (*(s16 *)((u8 *)(temp_s0) + 4)) = 0;
     (*(s32 *)((u8 *)(D_8220DA08) + 0)) = -1;
-    func_822068E0();
+    Fragment17_InitFadeState();
     var_s2_2 = (u8 *)&D_8220EB98, var_s2 = D_8220EBE0;
     do {
         temp_s0_2 = var_s2_2;
@@ -637,9 +636,9 @@ void func_8220792C(void *arg0, s32 arg1) {
     func_8004E308(func_8005049C(D_8220DA14, 0x66757369), func_82205E04, 3);
     func_8004E308(func_8005049C(D_8220DA14, 0x6F70746E), func_82205E04, 4);
     func_8004E308(func_8005049C(D_8220DA14, 0x636F6D69), func_82205E04, 5);
-    func_8004E308(func_8005049C(D_8220DA14, 0x66755F6D), func_82205B00, 3);
-    func_8004E308(func_8005049C(D_8220DA14, 0x6F705F6D), func_82205B00, 4);
-    func_8004E308(func_8005049C(D_8220DA14, 0x636F5F6D), func_82205B00, 5);
+    func_8004E308(func_8005049C(D_8220DA14, 0x66755F6D), Fragment17_OptionColorCallback, 3);
+    func_8004E308(func_8005049C(D_8220DA14, 0x6F705F6D), Fragment17_OptionColorCallback, 4);
+    func_8004E308(func_8005049C(D_8220DA14, 0x636F5F6D), Fragment17_OptionColorCallback, 5);
     func_8004E308(func_8005049C(D_8220DA14, 0x63617274), (s32 (*)(s32, void *)) func_822067C4, 0);
     func_8004E308(func_8005049C(D_8220DA14, 0x6D6F5F6C), (s32 (*)(s32, void *)) func_82206804, 0);
     func_8004E308(D_8220DA18, func_82205C14, 0);

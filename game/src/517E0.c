@@ -328,7 +328,6 @@ void func_80051610(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern void _bcopy(void *, void *, s32);
 void Save_WriteRecord(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 *temp_v0;
 
@@ -370,7 +369,6 @@ void Save_RestoreRecord(s32 arg0, s32 arg1, s32 arg2) {
     _bcopy(temp_v0->unk8 + v1, arg0, arg1);
 }
 
-extern void _bzero(void *, s32);
 void Save_ClearRecord(u8 *arg0, s32 arg1, s32 arg2) {
     s32 *temp_v0;
 
@@ -391,8 +389,6 @@ void func_80051830(void *arg0, void *arg1) {
 
 extern void func_800615D0(s32,s32); void func_80051864(s32 a0,s32 a1){func_800615D0(a1,a0);}
 
-extern void _bcopy(void *, void *, s32);
-extern void _bzero(void *, s32);
 void func_80051890(u8 *arg0, u8 *arg1) {
     u8 *temp_a3 = arg0;
     struct Flags { u8 pad[0x40]; unsigned char f4:1; unsigned char f5:1; unsigned char f6:1; unsigned char f7:1; unsigned char f8:1; unsigned char f9:1; unsigned char reserved:2; };
@@ -1193,9 +1189,9 @@ void func_80053908(s32 arg0, s32 arg1) {
         func_80051BF0(arg0, (u8 *) arg1, 2);
     }
 }
-extern void func_80062614(void);
+extern void GbMail_ImportRecord(void);
 void func_80053A30(void) {
-    func_80062614();
+    GbMail_ImportRecord();
 }
 
 void func_80053A50(u8 *arg0, u8 *arg1) {
@@ -1232,7 +1228,6 @@ void *func_80051424(s32 arg0);
 void *func_80051490(s32 arg0);
 void *func_800514FC(s32 arg0);
 void *func_80051568(s32 arg0);
-extern void _bcopy(void *, void *, s32);
 void func_80051830(void *arg0, void *arg1);
 void func_80051890(u8 *arg0, u8 *arg1);
 extern s32 D_800972C0;
@@ -1286,7 +1281,7 @@ s32 func_80053B38(s32 arg0, s32 arg1, s32 arg2, u8 *arg3)
 #ifdef CC_CHECK
         ((void (*)()) func_80053A30)(arg3, (((u8 *) func_80051208(0)) + (arg2 * 0x2F)) + 2);
 #else
-        func_80053A30(arg3, (((u8 *) func_80051208(0)) + (arg2 * 0x2F)) + 2);
+        func_80053A30(/* PORT: extra argument dropped: arg3, (((u8 *) func_80051208(0)) + (arg2 * 0x2F)) + 2 */);
 #endif
         break;
 
@@ -1294,7 +1289,7 @@ s32 func_80053B38(s32 arg0, s32 arg1, s32 arg2, u8 *arg3)
 #ifdef CC_CHECK
         ((void (*)()) func_80053A30)(arg3, (((u8 *) func_80051274(0)) + (arg2 * 0x2F)) + 2);
 #else
-        func_80053A30(arg3, (((u8 *) func_80051274(0)) + (arg2 * 0x2F)) + 2);
+        func_80053A30(/* PORT: extra argument dropped: arg3, (((u8 *) func_80051274(0)) + (arg2 * 0x2F)) + 2 */);
 #endif
         break;
 
@@ -1443,7 +1438,6 @@ void func_80054210(Pair80054210 *arg0) {
     *arg0 = *v0;
 }
 
-extern s32 _bcmp(const void *, const void *, s32);
 typedef struct Func80054248Pair {
     s32 a;
     s32 b;
@@ -1598,7 +1592,6 @@ void func_8005487C(Quad8005487C *arg0) {
     *arg0 = *v0;
 }
 
-extern s32 _bcmp(const void *, const void *, s32);
 extern void * func_80051138(s32 arg0);
 extern s32 func_80051BF0(u32, void *, s16);
 
@@ -1625,7 +1618,6 @@ void func_8005493C(Pair8005493C *arg0) {
     *arg0 = *v0;
 }
 
-extern s32 _bcmp(const void *, const void *, s32);
 typedef struct Func80054974Pair {
     s32 a;
     s32 b;
@@ -1753,7 +1745,6 @@ extern s32 func_80003E84(s32, s32, s32, s32);
 extern s32 func_80003F54(s32);
 extern u8 D_801281C0;
 extern s32 D_800972B0[];
-extern void _bcopy(void *, void *, s32);
 
 
 s32 func_80054E48(s32 arg0) {
@@ -1830,7 +1821,6 @@ void Save_ResetBank(s32 arg0, u32 arg1) {
 
 extern s32 main_pool_alloc_with_func(s32, s32, s32, s32);
 extern s32 func_80003E84(s32, s32, s32, s32);
-extern void _bzero(void *, s32);
 extern s32 D_800972B0[];
 extern u8 D_801281C0;
 s32 func_800550E8(s32 arg0) {
@@ -2274,7 +2264,6 @@ void func_80055EF0(void *arg0, s32 arg1) {
     }
 }
 
-extern s32 _bcmp(const void *, const void *, s32);
 extern void * func_80051138(s32 arg0);
 extern s32 func_80051BF0(u32, void *, s16);
 void func_80055F6C(void *arg0, s32 arg1) {
