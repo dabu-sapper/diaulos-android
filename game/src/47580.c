@@ -7,12 +7,20 @@
 
 
 #ifdef VERSION_US
+static u8 sFontHeader[4]; // PORT: see func_80046980
 struct FontHeightRecord {
     s16 unk00;
     s16 height;
     u8 *data;
-    s32 unk08;
+    u8 *unk08; // PORT: data + the bitmap offset (was s32)
 };
+// PORT: the six font records (12 bytes each on the N64, at offset 0 of the 0x80-byte font state D_80126F50) and the
+// font archive pointer (at 0x48) hold host pointers, so they are kept here; the state block keeps its N64 byte layout
+// for the fields from 0x48 on (the cached texture at 0x4C, the font stack at 0x74, flags at 0x7A..0x7E). There is
+// one font state at a time.
+static struct FontHeightRecord sFontRecords[6];
+static void *sFontArchive;
+#define FONT_BITMAP_OFFSET ((u16)((sFontHeader[2] << 8) | sFontHeader[3])) // PORT: was D_80126F5A (big-endian u16)
 
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
@@ -20,46 +28,46 @@ extern u8 *func_800042C0(u8 *, u8 *, s32, s32);
 extern u32 D_437670;
 extern u32 D_437750;
 extern u8 *D_80126F50;
-struct FontTableHeader {
-    u8 mode;
-    u8 extraCount;
-    u16 bitmapOffset;
-    u32 tables[3];
-};
-extern u8 D_80126F58[];
 extern u8 D_80126F68[0x60];
 extern u8 D_80126FC8[0x80];
 extern u8 D_80127048[0x53];
 
-/* Byte-array view of the variable-sized ROM image, including its header. */
-struct FontTableBlob { u8 bytes[1]; };
+// PORT: the font header the decomp keeps at D_80126F58: mode, extra count and bitmap offset bytes, then three u32
+// table pointers (D_80126F5C, D_80126F60, D_80126F64). The pointers are host pointers here, so they live apart.
+static u8 *sFontTables[3];
+#define D_80126F58 sFontHeader
+#define D_80126F5C sFontTables[0]
+#define D_80126F60 sFontTables[1]
+#define D_80126F64 sFontTables[2]
+
 u8 *func_80046980(void) {
     u8 *blob;
     s32 count;
+    u32 offset;
 
     main_pool_push_state(0x414E4B50);
     D_80126F50 = NULL;
     D_80126F58[0] = 0xFF;
     blob = func_800042C0((u8 *)&D_437670, (u8 *)&D_437750, 0, 0);
     if (blob != NULL) {
-        *(struct FontTableHeader *)D_80126F58 = *(struct FontTableHeader *)blob;
-        if (((struct FontTableHeader *)blob)->tables[0] != 0) {
-            _bcopy(&((struct FontTableBlob *)blob)->bytes[((struct FontTableHeader *)blob)->tables[0]], D_80126F68, 0x60);
-            ((struct FontTableHeader *)D_80126F58)->tables[0] = (u32)D_80126F68;
+        // the ROM header: u8 mode, u8 extraCount, u16 bitmap offset, then three big-endian table offsets
+        _bcopy(blob, D_80126F58, 4);
+        sFontTables[0] = sFontTables[1] = sFontTables[2] = NULL;
+        if ((offset = PORT_BE32(((u32 *)blob)[1])) != 0) {
+            _bcopy(blob + offset, D_80126F68, 0x60);
+            D_80126F5C = D_80126F68;
         }
-        if (((struct FontTableHeader *)blob)->tables[1] != 0) {
-            u8 *copySource;
+        if ((offset = PORT_BE32(((u32 *)blob)[2])) != 0) {
             count = 0x60;
-            copySource = &((struct FontTableBlob *)blob)->bytes[((struct FontTableHeader *)blob)->tables[1]];
             if (D_80126F58[1] < 0x21) {
                 count = D_80126F58[1] + 0x60;
             }
-            _bcopy(copySource, D_80126FC8, count);
-            ((struct FontTableHeader *)D_80126F58)->tables[1] = (u32)D_80126FC8;
+            _bcopy(blob + offset, D_80126FC8, count);
+            D_80126F60 = D_80126FC8;
         }
-        if (((struct FontTableHeader *)blob)->tables[2] != 0) {
-            _bcopy(&((struct FontTableBlob *)blob)->bytes[((struct FontTableHeader *)blob)->tables[2]], D_80127048, 0x53);
-            ((struct FontTableHeader *)D_80126F58)->tables[2] = (u32)D_80127048;
+        if ((offset = PORT_BE32(((u32 *)blob)[3])) != 0) {
+            _bcopy(blob + offset, D_80127048, 0x53);
+            D_80126F64 = D_80127048;
         }
     }
     main_pool_pop_state(0x414E4B50);
@@ -101,7 +109,7 @@ s32 func_80046B2C(u8 *state, s32 mode, s32 font) {
     result = 0;
     if (state != NULL) {
         index = func_80047104(font);
-        if (((struct FontHeightRecord *)state)[index].data != 0) {
+        if (sFontRecords[index].data != NULL) {
             result = func_80046AC0(state, mode, font);
             state[0x7A] &= ~2;
         }
@@ -222,9 +230,6 @@ void func_80046F2C(u8 *arg0, s32 arg1) {
     arg0[0x79] = (u8)arg1;
 }
 
-extern u8 *D_80126F5C;
-extern u8 *D_80126F60;
-extern u8 *D_80126F64;
 s32 func_80046F34(u16 arg0) {
     s32 result;
     s32 index;
@@ -242,8 +247,6 @@ s32 func_80046F34(u16 arg0) {
     return result;
 }
 
-extern u8 * D_80126F5C;
-extern u8 * D_80126F60;
 s32 func_80047058(u16 arg0) {
     s32 result;
     s32 code;
@@ -335,7 +338,7 @@ s32 func_800471D8(u8 *font, s32 unused, u16 glyph) {
 
     index = func_800470B8(glyph);
     /* The font record stores its byte-width table pointer at +4. */
-    width = *(u8 *)(index + *(s32 *)(font + 4));
+    width = ((struct FontHeightRecord *)font)->data[index]; // PORT: the record's data pointer (was the word at +4)
     if (func_8003514C() == 0 && (D_80094FB4 & 1)) {
         width = *(s16 *)(font + 2);
     }
@@ -359,7 +362,7 @@ s32 func_80047244(u8 *state, s32 font) {
     } else {
         index = func_80047104(font);
     }
-    record = &((struct FontHeightState *)state)->fonts[index];
+    record = &sFontRecords[index];
     if (record->data != 0) {
         result = record->height;
     }
@@ -418,23 +421,22 @@ s32 func_80047318(u8 *arg0)
   return var_v1;
 }
 
-void func_80047348(s32 arg0, s32 arg1) {
+void func_80047348(u8 *arg0, intptr_t arg1) { // PORT: a pool function
     D_80126F50 = 0;
 }
 
-void Font_FreeSetAsset(s32 arg0, s32 arg1)
+void Font_FreeSetAsset(u8 *arg0, intptr_t arg1) // PORT: a pool function
 {
   s32 temp_v1;
   ;
   if (D_80126F50 != 0)
   {
-    *((s32 *) (((u8 *) (D_80126F50 + ((arg1 * 6) * 2))) + 4)) = 0;
-    *((s32 *) (((u8 *) (D_80126F50 + ((arg1 * 6) * 2))) + 8)) = 0;
+    sFontRecords[arg1].data = NULL; // PORT: was the record's words at 4 and 8
+    sFontRecords[arg1].unk08 = NULL;
   }
 }
 
-extern u8 *func_80047558(s32, s32);
-extern u16 D_80126F5A;
+extern u8 *func_80047558(void *, s32);
 // PORT: main_pool_set_func is declared in main_pool.h
 void func_80047398(s32 font, s32 width, s32 height) {
     s32 index;
@@ -442,14 +444,14 @@ void func_80047398(s32 font, s32 width, s32 height) {
     u8 *data;
 
     index = func_80047104(font);
-    record = &((struct FontHeightState *)D_80126F50)->fonts[index];
+    record = &sFontRecords[index];
     if (record->data == NULL) {
-        data = func_80047558(*(s32 *)(D_80126F50 + 0x48), font);
+        data = func_80047558(sFontArchive, font); // PORT: was the word at 0x48
         record->unk00 = width;
         record->height = height;
         record->data = data;
-        record->unk08 = D_80126F5A + (s32)data;
-        main_pool_set_func(data, index, (s32)Font_FreeSetAsset);
+        record->unk08 = data + FONT_BITMAP_OFFSET;
+        main_pool_set_func(data, index, (void *)Font_FreeSetAsset);
         D_80126F50[0x7E] = font;
     }
 }
@@ -480,26 +482,27 @@ void func_80047444(s32 arg0) {
 }
 
 extern u32 D_446E30;
-extern void *BinArchive_Open(void *, void *, s32, s32);
+// PORT: BinArchive_Open is declared in port_types.h
 void *func_80047524(void) {
     return BinArchive_Open(&D_437750, &D_446E30, 1, 1);
 }
 
-extern void *func_80004B4C(s32, s32);
+// PORT: func_80004B4C is declared in port_types.h
 s32 func_80047104(s32);
 
-u8 *func_80047558(s32 arg0, s32 arg1) {
+u8 *func_80047558(void *arg0, s32 arg1) { // PORT: arg0 is the archive
     return func_80004B4C(arg0, func_80047104(arg1));
 }
 
 void func_80047670(void);
 // PORT: main_pool_alloc_with_func is declared in main_pool.h
 u8 *func_80047588(s32 flags, s32 side) {
-    D_80126F50 = (u8 *)main_pool_alloc_with_func(0x80, side, 0x50524E54, (s32)func_80047348);
+    D_80126F50 = (u8 *)main_pool_alloc_with_func(0x80, side, 0x50524E54, (void *)func_80047348);
     if (D_80126F50 != NULL) {
         _bzero(D_80126F50, 0x80);
         func_80047670();
-        *(void **)(D_80126F50 + 0x48) = func_80047524();
+        memset(sFontRecords, 0, sizeof(sFontRecords)); // PORT: the records were in the zeroed block
+        sFontArchive = func_80047524(); // PORT: was stored at 0x48
         func_80047444(flags);
         D_80094FB4 = 0;
     }
@@ -843,7 +846,7 @@ struct FontItemGroup {
     u16 *asset;
     u8 unk08[8];
 };
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 void func_8004803C(u8 *state, u8 *input, s32 *x, s32 y, s32 append) {
@@ -1107,7 +1110,7 @@ s32 func_80048830(u8 *state, s32 x, s32 y, s32 character, s32 draw) {
     s32 tile;
 
     index = func_80047104(((struct FontHeightState *)state)->fontStack[state[0x7B]]);
-    record = &((struct FontHeightState *)state)->fonts[index];
+    record = &sFontRecords[index];
     width = func_800471D8((u8 *)record, index, character);
     if (x < -0x27F || x >= 0x281) {
         draw = 0;
@@ -1121,7 +1124,7 @@ s32 func_80048830(u8 *state, s32 x, s32 y, s32 character, s32 draw) {
                 state[0x7A] |= 2;
                 gDPLoadMultiBlock(
                     D_800D0510++,
-                    record->unk08 + D_80126F5A * record->unk00 * record->height,
+                    record->unk08 + FONT_BITMAP_OFFSET * record->unk00 * record->height, // PORT
                     0x100,
                     1,
                     G_IM_FMT_I,
@@ -1138,8 +1141,9 @@ s32 func_80048830(u8 *state, s32 x, s32 y, s32 character, s32 draw) {
                 );
             }
         }
-        if (*(s32 *)(state + 0x4C) != (0, record->unk08 + offset)) {
-            *(s32 *)(state + 0x4C) = record->unk08 + offset;
+        // PORT: the last loaded glyph, kept as the low 32 bits of its host address (an identity check only)
+        if (*(u32 *)(state + 0x4C) != (u32)(uintptr_t)(record->unk08 + offset)) {
+            *(u32 *)(state + 0x4C) = (u32)(uintptr_t)(record->unk08 + offset);
             gDPLoadTextureBlock(
                 D_800D0510++,
                 record->unk08 + offset,
@@ -1255,8 +1259,8 @@ void func_80049064(s32 x, s32 y, s32 mode, const char *text) {
     func_80048E30(state, x, y, text, 1);
 }
 
-extern void *Util_Malloc(s32);
-extern void Util_Free(void *);
+// PORT: Util_Malloc is declared in port_types.h
+// PORT: Util_Free is declared in port_types.h
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 s32 func_80049148(s32 font, s32 flags, const char *format, ...) {
     const s32 renderFlag = 0;
@@ -1287,7 +1291,7 @@ s32 func_80049148(s32 font, s32 flags, const char *format, ...) {
     }
     state[0x78] = flags;
     index = func_80047104(font);
-    record = &((struct FontHeightState *)state)->fonts[index];
+    record = &sFontRecords[index];
     if (record->data != NULL) {
         text = work.text;
         va_start(args, format);
@@ -1302,8 +1306,8 @@ s32 func_80049148(s32 font, s32 flags, const char *format, ...) {
     return work.width;
 }
 
-extern void *Util_Malloc(s32);
-extern void Util_Free(void *);
+// PORT: Util_Malloc is declared in port_types.h
+// PORT: Util_Free is declared in port_types.h
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 s32 func_80049290(s32 font, s32 flags, const char *text) {
     u8 *state;
@@ -1330,7 +1334,7 @@ s32 func_80049290(s32 font, s32 flags, const char *text) {
         func_80046AC0(state, 0, (s32)font);
     }
     state[0x78] = (u8)flags;
-    if (((struct FontStateView *)state)->fonts[func_80047104((s32)font)].unk04 != 0) {
+    if (sFontRecords[func_80047104((s32)font)].data != NULL) { // PORT
         result = func_80048E30(state, 0, 0, text, 0);
     }
     Util_Free(state);
@@ -1499,7 +1503,7 @@ void func_800498C4(void) {
 
 extern u8 D_80094E38[];
 extern u8 D_80095000[];
-extern void Util_Free(void *);
+// PORT: Util_Free is declared in port_types.h
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 extern Gfx * D_800D0510;
 extern u8 * D_80126F50;

@@ -171,7 +171,7 @@ s32 func_81601FA0(u8 arg0) {
     return 3;
 }
 
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 s32 *func_816020BC(u8 arg0) {
     s32 *result;
     s32 *temp_v0;

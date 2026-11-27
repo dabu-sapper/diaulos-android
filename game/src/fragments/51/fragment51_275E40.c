@@ -199,7 +199,7 @@ void func_863004E8(void) {
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 extern u8 D_863070F0[];
@@ -990,7 +990,7 @@ extern void func_87F0D48C(void *, void *, s32);
 extern void func_863048D4(void);
 extern void func_86303C00(void *);
 extern void func_87F00688(void);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_86300120(void);
 extern void func_86301E14(void);
 extern void func_86301E54(void);
@@ -1164,7 +1164,7 @@ extern s32 D_86307380;
 extern s32 D_863073CC;
 extern s32 D_86307418;
 extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *arg0);
 extern s32 func_80001FF0(void);
 extern void func_87F061F0(void);
@@ -1649,15 +1649,15 @@ extern u8 D_447D00[];
 extern void func_80027EE0(u16);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern s32 func_8004C09C(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_8004C09C is declared in port_types.h
 extern s32 func_8004C8C0(u16);
 extern void func_87F09EBC(void *, void *);
 extern void func_87F06EAC(s32, void *, void *);
 extern void func_87F061D0(void);
 extern u8 *func_80047588(s32, s32);
 extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
-extern void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);

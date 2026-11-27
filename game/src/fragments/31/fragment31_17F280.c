@@ -3,7 +3,7 @@
 
 
 #ifdef VERSION_US
-extern void Util_Free(s32);
+// PORT: Util_Free is declared in port_types.h
 extern void func_8821CE40(s32);
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern s32 D_88234560;
@@ -94,7 +94,7 @@ void func_8820C114(u8 slot, s32 list) {
 // PORT: mem_pool_alloc is declared in main_pool.h
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C8C0(u16);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 D_882345D0;
 extern s8 D_88006868;
 extern s32 func_800606F4(s32);
@@ -112,7 +112,7 @@ extern void func_88205EB0(
     s16, s16, s16, s16, s16, s16, s16, s16, s16, s16,
     s16, s16, s16, s16, s16, s16, s16, s16, s16, s16,
     s16, s16, s16, s16, s16, s16, u8, u8, void (*)(void));
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern u8 D_8800686D;
 extern void* func_8004C8A0(void*, s32, s32, s32);
 extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
@@ -290,7 +290,7 @@ void func_8820CAE4(u8 slot, u8 type) {
     }
 }
 
-extern void* Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern void* D_8800EF54;
 extern void func_800226C0(s32);
 extern void func_88231AE8(void);
@@ -393,7 +393,7 @@ void func_8820CE2C(void) {
     *(u8*)D_88234710 ^= 1;
 }
 
-extern void* func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s16 D_8800EF58;
 extern s32 D_88234564;
 extern u8 D_88006020[];
@@ -862,7 +862,7 @@ void func_8820E6A4(void) {
 extern void* Color_SetRGB(void*, u8, u8, u8);
 extern void func_880006E0(void*);
 extern void func_800496A4(s32, s32);
-extern void* func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void* D_8800687C;
 extern void func_80048E30(void*, s16, s16, void*, s32);
 void func_8820E9BC(void) {

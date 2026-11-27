@@ -1,7 +1,7 @@
 #include "global.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void* Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 void func_800226C0(u32);
 void func_88002720(s16*, u16, s32*);
 void func_88004990(u8, u8);
@@ -27,7 +27,7 @@ typedef struct {
 extern u32 D_882348A0;
 extern s32 D_880068B4;
 extern void func_88001900(void);
-extern void Util_Free(s32);
+// PORT: Util_Free is declared in port_types.h
 void func_88228DA8(void) {
     Cleanup_88228DA8 *state = (Cleanup_88228DA8 *)D_882348A0;
 
@@ -70,7 +70,7 @@ void func_88228F08(void) {
     func_8821D930((D_882348A0 + 4));
 }
 
-s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 s32 func_88002AA8(void *, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *);
 s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern s32 D_88233900;

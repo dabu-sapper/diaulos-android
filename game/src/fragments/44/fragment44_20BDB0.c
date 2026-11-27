@@ -78,8 +78,8 @@ extern u8 D_8AF37E10[];
 extern s16 D_8AF37798;
 extern s16 D_8AF2BA90[];
 extern void func_8AF1DB40(void);
-extern s32 func_8004C874(s32, s32);
-extern void func_8004C54C(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
+// PORT: func_8004C54C is declared in port_types.h
 extern s32 func_8004C594(s32, s32);
 extern s32 func_8AF01718(void *, s32);
 extern s32 func_8AF02DA4(void *, s32);

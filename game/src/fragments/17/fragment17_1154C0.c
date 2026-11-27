@@ -392,7 +392,7 @@ extern u8 D_80094E38[];
 extern f32 D_8220DBB8[];
 extern s32 D_8220EC38;
 extern void *D_8220DA08;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 UiAnimationCursor_Step(u8 *);
 extern s32 func_8004D1FC(u8 *);
 

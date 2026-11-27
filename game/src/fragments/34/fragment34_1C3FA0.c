@@ -2,7 +2,7 @@
 #include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void* Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 s32 func_80001FF0(void);
 void* func_88000578(void*, u8);
 
@@ -24,7 +24,7 @@ typedef struct MenuResult {
     s32 unk_08;
 } MenuResult;
 
-extern void Util_Free(s32);
+// PORT: Util_Free is declared in port_types.h
 extern s32 D_880068B4;
 extern F34ConfirmMenu *D_88523010;
 
@@ -409,11 +409,11 @@ void func_88507370(void) {
 }
 /* mkdraft:func_88507370 end */
 
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_88002958(s32 *, s32, s32, s32);
 // Returns the selected resource address as a 32-bit word.
 //@src/4CC20.c
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_880048D4(s32, s32, s16, s16, s32, s32, u8, u8, u8,
                            s32 *, s32 *, s32 *, s32 *, u8, u8, s32);
 extern void D_88000E4C(void);

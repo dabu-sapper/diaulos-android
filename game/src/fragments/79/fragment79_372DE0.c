@@ -130,7 +130,7 @@ void func_841037A0(S1_MtxF* arg0) {
     if (D_84190070 < 0x16C) {
         MtxF_ToFixed(&D_84190074->unk_0000[D_84190070], arg0);
 
-        gSPMatrix(D_800D0510++, (u32)&D_84190074->unk_0000[D_84190070] & 0x1FFFFFFF,
+        gSPMatrix(D_800D0510++, PORT_PHYS(&D_84190074->unk_0000[D_84190070]),
                   G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
         D_84190070++;

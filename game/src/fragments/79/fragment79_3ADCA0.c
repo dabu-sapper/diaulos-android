@@ -8,7 +8,7 @@ u8* func_80047588(s32, s32);
 
 #ifdef VERSION_US
 extern u8 D_8419C0C0;
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 
 // The 48 name slots at D_8419C0C0 (the table ends at D_8419D7A0); func_8413E490 searches them by tag.
 typedef struct unk_D_8419C0C0 {
@@ -312,7 +312,7 @@ void func_8413ED28(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 #endif
 
 #ifdef VERSION_US
-extern void *func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D1FC(void *);
 void func_8413EDCC(void) {
     void *value = func_8004C990(0x21, 3);
@@ -624,7 +624,7 @@ void func_8413FBC4(s16 arg0, s16 arg1, u8 arg2) {
 #ifdef VERSION_US
 extern u16 D_84186DE8;
 extern s32 func_80049148(s32, s32, s32);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern u16 D_84186DE0;
 extern u16 D_84186DEC;
 extern s16 D_8419D7A4[];
@@ -2559,7 +2559,7 @@ extern s16 D_8419D7A6;
 extern void *D_8419A0B0;
 extern void func_80048E30(void *, s32, s32, s32, s32);
 extern void func_800495F8(s32, s32, s32, void *, ...);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s16 D_84186DF0;
 extern s16 D_84186DF8;
 extern s16 D_8419D7A4[];
@@ -2579,7 +2579,7 @@ extern u8 *D_84195200[];
 extern u8 D_84186FFC[];
 extern s16 D_84186DF0;
 extern s16 D_84186DFC;
-extern void func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern s32 func_8004C8A0(void *, s32, s32, s32);
 extern void func_800495F8(s32, s32, s32, void *, ...);
 void func_84144A00(void *arg0) {
@@ -2654,7 +2654,7 @@ void func_84144B98(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_800495BC(s32, s32, s32 *);
 extern u16 D_8419D7A0;
 void func_84144BF4(void *arg0) { s32 resource = func_8004C874(0x16, 0); *(s16 *)((u8 *)arg0 + 0xA) = *(s16 *)((u8 *)arg0 + 0xA) - 1; if (*(s16 *)((u8 *)arg0 + 0xA) < -(s32)D_8419D7A0) { *(s16 *)((u8 *)arg0 + 0xA) = 0; } func_800495BC(*(s16 *)((u8 *)arg0 + 0xA), *(s16 *)((u8 *)arg0 + 0xC), (s32 *)resource); func_800495BC(*(s16 *)((u8 *)arg0 + 0xA) + D_8419D7A0, *(s16 *)((u8 *)arg0 + 0xC), (s32 *)resource); }

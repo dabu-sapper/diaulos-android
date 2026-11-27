@@ -132,7 +132,7 @@ void GeoOverlay_DrawFadeQuad(S1_unk_D_86002F34_00C_0CC* arg0, S1_unk_D_86002F34_
         gDPSetCombineMode(D_800D0510++, G_CC_SHADE, G_CC_SHADE);
         gDPSetRenderMode(D_800D0510++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
 
-        gSPVertex(D_800D0510++, (u32)temp_v0 & 0x1FFFFFFF, 4, 0);
+        gSPVertex(D_800D0510++, PORT_PHYS(temp_v0), 4, 0);
         gSP2Triangles(D_800D0510++, 0, 1, 2, 0, 0, 2, 3, 0);
     }
 
@@ -197,7 +197,7 @@ void GeoOverlay_DrawRotatingQuad(S1_unk_D_86002F34_00C_0CC* arg0, UNUSED S1_unk_
         gDPSetCombineMode(D_800D0510++, G_CC_SHADE, G_CC_SHADE);
         gDPSetRenderMode(D_800D0510++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
 
-        gSPVertex(D_800D0510++, (u32)temp_v0 & 0x1FFFFFFF, 8, 0);
+        gSPVertex(D_800D0510++, PORT_PHYS(temp_v0), 8, 0);
         gSP2Triangles(D_800D0510++, 0, 4, 1, 0, 1, 4, 5, 0);
         gSP2Triangles(D_800D0510++, 1, 5, 2, 0, 2, 5, 6, 0);
         gSP2Triangles(D_800D0510++, 2, 6, 7, 0, 2, 7, 3, 0);
@@ -219,7 +219,7 @@ void GeoOverlay_DrawRotatingQuad(S1_unk_D_86002F34_00C_0CC* arg0, UNUSED S1_unk_
 
         gSPTexture(D_800D0510++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
 
-        gSPVertex(D_800D0510++, (u32)temp_v0 & 0x1FFFFFFF, 4, 0);
+        gSPVertex(D_800D0510++, PORT_PHYS(temp_v0), 4, 0);
         gSP2Triangles(D_800D0510++, 0, 1, 2, 0, 0, 2, 3, 0);
 
         gSPTexture(D_800D0510++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_OFF);
@@ -243,8 +243,8 @@ void GeoOverlay_Draw(S1_unk_D_86002F34_00C_0CC* arg0, S1_unk_D_86002F34_00C_040*
         gDPSetCycleType(D_800D0510++, G_CYC_1CYCLE);
         gSPClearGeometryMode(D_800D0510++, G_ZBUFFER | G_LIGHTING);
         gSPPerspNormalize(D_800D0510++, 0xFFFF);
-        gSPMatrix(D_800D0510++, (u32)arg1->mtx & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-        gSPMatrix(D_800D0510++, (u32)&D_80094890 & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+        gSPMatrix(D_800D0510++, PORT_PHYS(arg1->mtx), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+        gSPMatrix(D_800D0510++, PORT_PHYS(&D_80094890), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
         if ((arg0->unk_00 == 1) || (arg0->unk_00 == 2) || (arg0->unk_00 == 3)) {
             GeoOverlay_DrawFadeQuad(arg0, arg1);
@@ -341,7 +341,7 @@ void func_8003A4CC(S1_GraphNode *arg0) {
     temp_s0->vp->vp.vscale[1] = temp_s0->height * 2;
     temp_s0->vp->vp.vscale[2] = 0x1FF;
 
-    gSPViewport(D_800D0510++, (u32)temp_s0->vp & 0x1FFFFFFF);
+    gSPViewport(D_800D0510++, PORT_PHYS(temp_s0->vp));
     gDPSetScissorFrac(D_800D0510++, G_SC_NON_INTERLACE, temp_s0->x * 4.0f, temp_s0->y * 4.0f,
                       (temp_s0->x + temp_s0->width) * 4.0f, (temp_s0->y + temp_s0->height) * 4.0f);
 
@@ -387,7 +387,7 @@ void Geo_NodeModelRoot(void *root) {
         ModelAnim_ResetEventContext();
         func_80039070(0);
         GeoRender_ResetTransformStack();
-        gSPMatrix(D_800D0510++, (u32)((SceneTransformPool *)&D_80124F68)->stack[((SceneTransformPool *)&D_80124F68)->top] & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+        gSPMatrix(D_800D0510++, PORT_PHYS(((SceneTransformPool *)&D_80124F68)->stack[((SceneTransformPool *)&D_80124F68)->top]), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
         D_80094910 = node;
         Geo_ProcessNodeChildren(root);
         D_80094910 = NULL;
@@ -410,7 +410,7 @@ void Geo_NodeModelPartRoot(void *root) {
 void Geo_NodeOrtho(void *root) {
     if (D_80094914 == NULL && ((S1_GraphNode *)root)->unk_0C != NULL) {
         gSPPerspNormalize(D_800D0510++, 0xFFFF);
-        gSPMatrix(D_800D0510++, (u32)((S1_unk_D_86002F34_00C *)D_80094908)->unk_40.mtx & 0x1FFFFFFF,
+        gSPMatrix(D_800D0510++, PORT_PHYS(((S1_unk_D_86002F34_00C *)D_80094908)->unk_40.mtx),
                   G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
         Geo_NodeModelPartRoot(root);
     }
@@ -418,11 +418,11 @@ void Geo_NodeOrtho(void *root) {
 
 void Geo_NodePerspective(void *root) {
     if (D_80094914 == NULL && ((S1_GraphNode *)root)->unk_0C != NULL) {
-        gSPLookAt(D_800D0510++, (u32)(((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.lookat) & 0x1FFFFFFF);
+        gSPLookAt(D_800D0510++, PORT_PHYS((((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.lookat)));
         gSPPerspNormalize(D_800D0510++, ((S1_unk_D_86002F34_00C *)D_80094908)->unk_24.perspNorm);
-        gSPMatrix(D_800D0510++, (u32)((S1_unk_D_86002F34_00C *)D_80094908)->unk_24.mtx & 0x1FFFFFFF,
+        gSPMatrix(D_800D0510++, PORT_PHYS(((S1_unk_D_86002F34_00C *)D_80094908)->unk_24.mtx),
                   G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-        gSPMatrix(D_800D0510++, (u32)((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.p_mtxf & 0x1FFFFFFF,
+        gSPMatrix(D_800D0510++, PORT_PHYS(((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.p_mtxf),
                   G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
         Geo_NodeModelPartRoot(root);
     }
@@ -899,7 +899,7 @@ void Geo_NodeShadow(S1_unk_D_86002F34_alt12 *node) {
         }
         gDPSetFogColor(D_800D0510++, 255, 255, 255, 0);
         gDPSetPrimColor(D_800D0510++, 0, ((S1_unk_D_86002F58_004_000 *)D_8009491C)->materialAlpha, 255, 255, 255, 255);
-        func_8003DA20((u32)commands & 0x1FFFFFFF, 1);
+        func_8003DA20(PORT_PHYS(commands), 1);
         Geo_ProcessNodeChildren(node);
         ((SceneTransformPool *)&D_80124F68)->top--;
     }

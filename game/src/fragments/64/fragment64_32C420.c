@@ -127,7 +127,7 @@ typedef struct {
 } Fragment64TextureSize;
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[], D_80094F50[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);

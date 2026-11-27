@@ -6,7 +6,7 @@
 extern Gfx *D_800D0510;
 extern u8 *D_8009491C;
 extern u8 *D_863075D8;
-extern s32 func_8004C990(s32, s32, Gfx **, u8 *);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004CA60(s32);
 extern void GeoRender_ApplyMaterialState(void);
 
@@ -21,7 +21,7 @@ void func_86303F50(s32 arg0, s32 arg1) {
         // declaration shared with func_863040C4 is what the call uses. $a2/$a3
         // already hold the Gfx cursor and the node at this point, so the two extra
         // arguments add no instructions.
-        gSPSegment(D_800D0510++, 0xF, func_8004CA60(func_8004C990(0x97, 0, &D_800D0510, context)));
+        gSPSegment(D_800D0510++, 0xF, func_8004CA60(func_8004C990(0x97, 0) /* PORT: two extra arguments dropped */));
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0x309BFF, 0x5FFEFE38);
         /* G_SETPRIMCOLOR, m = l = context[0x1D], RGBA = context[0xA0..0xA3].
@@ -45,7 +45,7 @@ void func_86303F50(s32 arg0, s32 arg1) {
 extern Gfx *D_800D0510;
 extern u8 *D_8009491C;
 extern u8 *D_863075D8;
-extern s32 func_8004C990(s32, s32, Gfx **, u8 *);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004CA60(s32);
 extern void GeoRender_ApplyMaterialState(void);
 
@@ -56,7 +56,7 @@ void func_863040C4(s32 arg0, s32 arg1) {
 
     if (arg0 == 5) {
         node = D_8009491C;
-        gSPSegment(D_800D0510++, 0xF, func_8004CA60(func_8004C990(0x97, 0, &D_800D0510, node)));
+        gSPSegment(D_800D0510++, 0xF, func_8004CA60(func_8004C990(0x97, 0) /* PORT: two extra arguments dropped */));
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0x371BFF, 0x5FFEFE38);
         {

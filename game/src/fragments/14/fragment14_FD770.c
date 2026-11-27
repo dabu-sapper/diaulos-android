@@ -92,7 +92,7 @@ extern void func_816048E0(s32, s32, s32, s32, f32);
 extern void func_816073A0(void *);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_800495BC(s32, s32, s32);
 extern void func_800499EC(void);
 extern void func_81607408(void);

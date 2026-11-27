@@ -55,9 +55,9 @@ void func_8AF09C34(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
 // instead of the lwl/lwr pairs a pointer cast produces.
 typedef struct { u16 h[7]; } Hdr14_8AF09CF4; extern Hdr14_8AF09CF4 D_8AF2D258; extern s32 D_8AF26938; void func_8AF09CC8(void) { _bzero(&D_8AF2D258, 0xE); D_8AF26938 = 0; }
 
-void func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 s32 func_8004C594(s32, s32);
-void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 void func_8AC02C80(s32, s32, s32, s32 *);
 void func_8AC05E40(s32, s32, s32 *);
 void func_8AC05ED4(s32, s32, s32 *);

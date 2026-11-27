@@ -121,9 +121,9 @@ extern s32 D_82210578;
 extern s32 StageContext_GetFadeMode(void);
 extern s32 StageContext_GetFadeMode(void); extern void func_800086A4(s32); extern void StageFade_StartFromOpaque(s32); extern void func_80064D28(void); extern void func_8220B930(void); extern void func_8220C340(void); extern void func_82204148(void); extern s32 func_82208A1C(s32); extern void func_800548C4(void *); extern void func_80051D64(s32, s32); extern s32 D_8220DA0C; extern u8 D_8220EC28[];
 extern s32 StageFade_StartFromTransparent(s32);
-extern s32 func_800071A4(s32, s32, s32, s32, s32);
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D690(s32);
+// PORT: func_800071A4 is declared in port_types.h
+// PORT: func_8004C990 is declared in port_types.h
+// PORT: func_8004D690 is declared in port_types.h
 extern s32 func_8004EB58(u8 *, s32);
 extern s32 func_8005049C(s32, s32);
 extern s32 func_80054E10(s32);
@@ -179,7 +179,7 @@ extern void *D_80087200;
 extern void *D_8220DA44[];
 extern void *D_8220DA98[];
 extern void *D_8220DADC[];
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void *process_geo_layout(struct S1_MemoryBlock *, void *);
 extern void BgStage_DrawFrame();
 extern void Font_DisableTwoCycleTexturing(void);

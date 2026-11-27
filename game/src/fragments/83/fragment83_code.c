@@ -92,7 +92,7 @@ void func_82C003B4(void) {
 }
 
 #ifdef VERSION_US
-extern void *func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D1FC(void *);
 void func_82C003BC(u16 arg0, u16 arg1) {
     void *value = func_8004C990(arg0, arg1);
@@ -585,7 +585,7 @@ void func_82C01FE4(void) {
 extern s32 D_82C04C54;
 extern s8 D_82C04C8C;
 extern u8 D_82C05E90;
-extern s8 * func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_80049064(s32 arg0, s32 arg1, s32 arg2, s8 *text);
 extern void func_800496A4(s32 arg0, s32 arg1);
 extern void func_8004972C(u8 r, u8 g, u8 b, u8 a);
@@ -1279,7 +1279,7 @@ void func_82C03574(void) { func_8004C4B0(21); func_8004C4B0(19); }
 #ifdef VERSION_US
 extern s8 * HAL_Strcpy(s8 *, s8 *);
 extern s32 func_8004C594(s32, s32);
-extern s8 * func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_82C026D4(s32 arg0);
 s32 func_82C0359C(s32 *arg0, s32 arg1, u8 *arg2) {
@@ -1304,7 +1304,7 @@ s32 func_82C0359C(s32 *arg0, s32 arg1, u8 *arg2) {
 
 #ifdef VERSION_US
 extern s8 *HAL_Strcpy(s8 *, s8 *);
-extern s8 *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 s32 func_82C03674(s32 arg0, s32 arg1, void *arg2) {
     s32 var_v1;
 
@@ -1569,7 +1569,7 @@ s32 func_82C03D50(s32 arg0, s32 arg1, s32 arg2) {
 
 #ifdef VERSION_US
 extern s8 * HAL_Strcpy(s8 *, s8 *);
-extern s8 * func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 s32 func_82C03DC0(s32 arg0, s32 arg1, void *arg2) {
     s32 var_v1;
 
@@ -1613,7 +1613,7 @@ s32 func_82C03EE0(s8 *arg0, s32 arg1, s32 arg2) {
 #ifdef VERSION_US
 typedef struct { u8 pad[0x40]; s32 unk40; } Unk82C03F40;
 extern s8 * HAL_Strcpy(s8 *, s8 *);
-extern s8 * func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 s32 func_82C03F40(s32 arg0, s32 arg1, void *arg2) {
     s32 var_v1;
 
@@ -1628,7 +1628,7 @@ s32 func_82C03F40(s32 arg0, s32 arg1, void *arg2) {
 #endif
 
 #ifdef VERSION_US
-extern s8 * func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 s32 func_82C03FB4(s32 arg0, s32 arg1, void *arg2) {
     HAL_Strcpy(arg0 + 4, func_8004C874(0x15, 0x10));
     if ((arg1 & 0xFF00) != 0x200 || (*(s16 *)((u8 *)arg2 + 0x34)) == 5) {
@@ -1675,7 +1675,7 @@ s32 func_82C0405C(s32 arg0, s32 arg1, void *arg2) {
 
 #ifdef VERSION_US
 extern s8 *HAL_Strcpy(s8 *, s8 *);
-extern s8 *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 s32 func_82C0412C(s32 arg0, s32 arg1, void *arg2) {
     s32 var_v1;
 
@@ -1806,7 +1806,7 @@ void func_82C04350(void) {
 #ifdef VERSION_US
 extern s32 D_82C04C50;
 extern s32 D_82C04C54;
-extern s32 func_8004C54C(s32, s8 *);
+// PORT: func_8004C54C is declared in port_types.h
 
 // Mode-indexed window setup for the menu whose context pointer sits in
 // D_82C04C50; the mode is the u16 at offset 0x34 of that context. Every
@@ -1876,7 +1876,7 @@ void func_82C04778(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8004C09C(s32);
+// PORT: func_8004C09C is declared in port_types.h
 extern void func_82C04350(void);
 extern void func_82C0458C(void);
 extern void func_82C03524(void);

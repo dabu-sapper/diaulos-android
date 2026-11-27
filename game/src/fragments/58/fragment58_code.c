@@ -59,7 +59,7 @@ void func_83400038(s32 arg0) {
 
 void func_8340010C(Fragment58State *arg0) {
     extern s32 D_83403E14;
-    extern s32 func_8004C990(s32, s32);
+    // PORT: func_8004C990 is declared in port_types.h
     extern s32 func_8004D19C(s32, s32, s32, s32, s32);
     extern u8 *func_8004CA60(u8 *);
     extern Gfx *D_800D0510;
@@ -297,8 +297,8 @@ extern void func_800428F8(s32);
 extern s32 func_800356CC(s32);
 // PORT: main_pool_alloc is declared in main_pool.h
 extern void _bzero(void *, s32);
-extern s32 BinArchive_Open(s32, s32, s32, s32);
-extern void *func_80004B4C(s32, s32);
+// PORT: BinArchive_Open is declared in port_types.h
+// PORT: func_80004B4C is declared in port_types.h
 extern void func_8003F03C(s32, void *);
 typedef union { s32 word; s8 bytes[4]; } State_83400B98;
 extern State_83400B98 D_83403EFC;
@@ -638,8 +638,8 @@ extern s32 D_834048FC[1];
 extern s32 D_83403C7C;
 extern s32 D_834047F0;
 extern void func_8004989C(s32);
-extern void func_8004C54C(s32, s32);
-extern s32 func_8004C874();
+// PORT: func_8004C54C is declared in port_types.h
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_8004C8A0(void *, s32, s32, s32);
 extern void func_8340010C(Fragment58State *);
 
@@ -993,7 +993,7 @@ void func_83401E64(void) {
 
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[], D_80094F50[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern void Audio_SetPreset(u8);
 
@@ -1595,16 +1595,16 @@ u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32); /* extern */
 void Gfx_FreeDisplayListBuffers(void);          /* extern */
 void Gfx_InitDisplayListBuffers(s32, s32);      /* extern */
 s32 func_80001FF0(void);                        /* extern */
-s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32); /* extern */
-void func_80008514(s32);                        /* extern */
+/* PORT: StageContext_Allocate is declared in port_types.h */ /* extern */
+/* PORT: func_80008514 is declared in port_types.h */                        /* extern */
 void func_80008574(void);                       /* extern */
 s32 func_80047588(s32, s32);                    /* extern */
 s32 func_80047610(void);                        /* extern */
-s32 func_8004C09C(s32);                         /* extern */
+/* PORT: func_8004C09C is declared in port_types.h */                         /* extern */
 s32 func_8004C398(void);                        /* extern */
 s32 func_8004C4B0(s32);                         /* extern */
 s32 func_8004C8C0(s32);                         /* extern */
-s32 func_8004D690(s32);                         /* extern */
+/* PORT: func_8004D690 is declared in port_types.h */                         /* extern */
 void func_80051D64(s32, s32);                   /* extern */
 void func_8005487C(void *);                     /* extern */
 void func_800548C4(void *);                     /* extern */

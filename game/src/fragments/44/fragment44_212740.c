@@ -344,7 +344,7 @@ extern struct Cursor44 *D_8AF3A6E0;
 
 extern void *D_8AF3A5D8, *D_8AF3A5DC, *D_8AF3A5E0, *D_8AF3A5E4, *D_8AF3A5E8, *D_8AF3A5EC, *D_8AF3A5F0, *D_8AF3A664;
 
-extern s32 func_8004C8C0(s32), func_8004C990(s32,s32);
+extern s32 func_8004C8C0(s32); // PORT: func_8004C990 is declared in port_types.h
 
 extern void func_800476A0(void *,s32), func_800476FC(void *,s32);
 

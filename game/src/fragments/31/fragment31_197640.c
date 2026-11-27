@@ -16,7 +16,7 @@ void func_882243C0(void) {
     D_880068B8 = 0;
 }
 
-extern void Util_Free(s32);
+// PORT: Util_Free is declared in port_types.h
 extern s32 D_880068B4;
 extern u32 D_88234860;
 void func_882243E8(void) {
@@ -281,7 +281,7 @@ extern void func_8004972C();
 extern void func_800499EC();
 extern void func_8004B314();
 extern void func_8004B2CC();
-extern void *func_8004C874();
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 Envelope_Advance();
 extern u8 *func_88000308(u8 *, s16);
 extern s32 func_80062D98(u8);
@@ -483,7 +483,7 @@ const char D_882343B4[] = "";
 const char D_882343B8[] = "";
 const char D_882343BC[] = "";
 
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern s32 D_880068B4;
 extern u32 D_88234860;
 extern u8 D_88234758[];
@@ -1061,7 +1061,7 @@ extern void func_8004D27C();
 extern void func_8004D1FC();
 extern void func_8004D40C();
 extern void func_8004D5B8();
-extern void *func_8004C874();
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_88000FC4();
 extern void GfxRect_DrawTextured();
 extern s32 func_8003514C();
@@ -1241,12 +1241,12 @@ const char D_882343CC[] = "";
 
 extern u8 D_88000E4C[];
 extern s8 D_88006868;
-extern void *func_8004C874(s32, void *);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_88226378(void);
 extern void func_88226918(s32 arg0);
 extern s32 func_8003514C(void);
 extern void func_8004C8C0(s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u16 func_800532C4(s32);
 extern void func_80053524(s32, void *);
 extern u16 func_8005CB38(s8, s32);
@@ -1356,7 +1356,7 @@ typedef struct Func882277F8Data {
     s32 *arrayA;
     s32 *arrayB;
 } Func882277F8Data;
-extern void Util_Free(s32);
+// PORT: Util_Free is declared in port_types.h
 extern void * D_88234880;
 void func_882277F8(void) {
     u32 i;
@@ -1391,7 +1391,7 @@ void func_88227924(void) {
     D_880068B8 = 1;
 }
 
-extern void *func_8004C874(s32, void *);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 LabPC_OpenMessageDialog();
 extern void func_88903B00();
 extern u8 D_88000E4C[];
@@ -1557,7 +1557,7 @@ extern void func_800498C4(void);
 
 extern void func_800496A4(s32,s32);
 
-extern void func_8004C54C(s32,void *);
+// PORT: func_8004C54C is declared in port_types.h
 
 extern void func_8004989C(s32);
 

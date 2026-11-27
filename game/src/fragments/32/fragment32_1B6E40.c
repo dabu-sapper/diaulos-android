@@ -437,7 +437,7 @@ extern u8 D_88601896;
 extern s8 D_88601894[];
 extern s32 func_80001FF0(void);
 extern void func_88001C6C(void *, u16, u8, s16, u8, s16, s16, s16, s16, s16, s32);
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern s32 func_80060110(s32);
 extern s32 func_80064700(s32);
 void func_883064C8(s32);
@@ -525,7 +525,7 @@ extern u8 D_88601896;
 extern s8 D_88601894[];
 extern s32 func_80001FF0(void);
 extern void func_88001C6C(void *, u16, u8, s16, u8, s16, s16, s16, s16, s16, s32);
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern s32 func_80060110(s32);
 extern s32 func_80064700(s32);
 void func_883064C8(s32);

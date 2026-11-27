@@ -233,7 +233,7 @@ typedef struct unk_func_87F0339C {
 extern void *D_8009491C;
 extern Gfx *D_800D0510;
 extern Gfx D_87F0F7A0[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 void func_87F0339C(s32 arg0, void *arg1) {

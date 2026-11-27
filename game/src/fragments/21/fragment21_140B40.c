@@ -1,7 +1,7 @@
 #include "global.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void* func_80004B4C(s32, s32);
+// PORT: func_80004B4C is declared in port_types.h
 void func_80051D64(s32, s32);
 s32 func_80054E48(s32);
 void func_80055F6C(void*, s32);
@@ -24,7 +24,7 @@ extern s16 D_82508F6A;
 extern s16 D_82508F74;
 extern Gfx D_82508760[];
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_82502120(void *, void *, s32, s32, s32);
 typedef struct { u8 r, g, b, a; } Func825001F8RGBA;
@@ -120,7 +120,7 @@ extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern void *D_82508FAC[];
 extern s16 D_82508F94;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 s32 func_82500D68(s32 arg0, u8 *arg1) {
@@ -191,7 +191,7 @@ void func_82500EF4(s32 x, s32 y, s32 tex, u8 *env, u8 *prim) {
 #ifdef VERSION_US
 extern u16 D_82508F88;
 extern s16 D_82508F92;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 void func_82500EF4(s32, s32, s32, u8 *, u8 *);
 typedef struct unk_func_82501034 {
     /* 0x00 */ u32 unk_00;
@@ -980,7 +980,7 @@ void func_82502528(void) {
 extern s32 D_82508D08;
 extern s32 func_8006AB68(s32, s32, s32);
 extern void func_8004C4B0();
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_80049C70(s32 *, s32 *, void *);
 extern s32 func_8004E0F0(s32, s32, s32);
 // PORT: main_pool_push_state is declared in main_pool.h
@@ -1044,7 +1044,7 @@ extern u8 D_82508F68[];
 extern s16 D_82508F72;
 extern u8 D_82508FCC[];
 extern void *D_82508680;
-extern s32 BinArchive_Open(s32, s32, s32, s32);
+// PORT: BinArchive_Open is declared in port_types.h
 extern s32 func_800356CC(s32);
 extern void func_80055EF0(void *, s32);
 void func_82502854(s32 arg0) {
@@ -1325,7 +1325,7 @@ extern s32 D_82508D00;
 extern s32 D_82508D04;
 extern s32 D_825087E0;
 extern s32 D_825087E4;
-extern s32 func_8004D690(s32);
+// PORT: func_8004D690 is declared in port_types.h
 extern void func_800226C0(s32);
 extern void func_8004C8C0(s32);
 extern void Audio_RequestIfChanged(s32);
@@ -1339,7 +1339,7 @@ extern void func_81700C70(s32);
 extern void func_825012B4(void);
 extern void func_82502960(void);
 extern void func_8004DCFC(u8 *, s32 *);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_8004EB58(s32, s32);
 void func_82502EBC(s32 arg0, s32 arg1) {
     static struct { s16 unk0; s16 unk2; s16 unk4; s16 unk6; } D_82508F70;

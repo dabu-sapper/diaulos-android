@@ -114,7 +114,7 @@ s32 func_822000F0(s32 arg0, void *arg1) {
 /* mkdraft:func_82200184 begin */
 extern u8 *func_80047588(s32 flags, s32 side);
 extern s32 func_8004C8C0(u16 arg0);
-extern s32 func_8004D690(s32 value);
+// PORT: func_8004D690 is declared in port_types.h
 extern s32 func_8004DC6C(s32 arg0);
 extern void func_8004DCFC(u8 *cursor, s32 *flags);
 extern void func_8004E308(void *arg0, void *arg1, void *arg2);
@@ -242,13 +242,13 @@ s32 func_82200374(void) {
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern s32 func_8004C09C(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_8004C09C is declared in port_types.h
 extern void func_80055948(s32);
 extern void func_80054E48(s32);
 extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
-extern void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);

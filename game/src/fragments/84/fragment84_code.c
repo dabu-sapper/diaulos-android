@@ -25,7 +25,7 @@ void func_8FC00078(u16 arg0, u16 arg1, u16 arg2, u16 arg3) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8004C990(s32, s32, s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D1FC(s32);
 void func_8FC000F4(s32 arg0, s32 arg1) {
     s32 temp_a2;
@@ -35,7 +35,7 @@ void func_8FC000F4(s32 arg0, s32 arg1) {
     new_var = 0xFFFF;
     temp_a2 = arg0 & new_var;
     temp_a3 = arg1 & new_var;
-    func_8004D1FC(func_8004C990(temp_a2, temp_a3, temp_a2, temp_a3));
+    func_8004D1FC(func_8004C990(temp_a2, temp_a3) /* PORT: two extra arguments dropped */);
 }
 void func_8FC000F4_padding(void) {}
 #endif
@@ -148,7 +148,7 @@ void func_8FC00774(void) {
 
 #ifdef VERSION_US
 extern void func_80049064(s32, s32, s32, s32);
-s32 func_8004C874(s32, u8);
+// PORT: func_8004C874 is declared in port_types.h
 extern u8 D_8FC0242F;
 extern u8 D_8FC02831;
 void func_8FC007E0(void) {
@@ -162,7 +162,7 @@ void func_8FC007E0(void) {
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800495BC(s32, s32, const char *, ...);
 extern void func_80049064(s32, s32, s32, s32);
-extern s32 func_8004C874(s32, u8);
+// PORT: func_8004C874 is declared in port_types.h
 extern u8 D_8FC0244C;
 extern u8 D_8FC02830;
 void func_8FC0082C(u8 *item) {
@@ -1100,11 +1100,11 @@ void func_8FC0231C(s32 arg0) {
 #ifdef VERSION_US
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
+// PORT: StageContext_Allocate is declared in port_types.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void func_80047588(s32, s32);
-extern void func_8004C09C(s32);
-extern void func_80008514(s32);
+// PORT: func_8004C09C is declared in port_types.h
+// PORT: func_80008514 is declared in port_types.h
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80008574(void);

@@ -262,7 +262,7 @@ extern u8 *D_82103DC8[3];
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
-extern u8 *func_8004C990(s32, u16);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D19C(s32, s32, u8 *, s32, s32);
 void func_82102444(s32 arg0, s32 arg1) {
     static s32 D_82103DB8 = 150;

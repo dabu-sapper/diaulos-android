@@ -1175,7 +1175,7 @@ typedef struct {
     s32 fixed_status[4];
     s32 saved_status[8];
 } Fragment7RuleDrawState;
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void WidgetResources_DrawSelection(s32, void *, void *);
 void Fragment7_DrawRuleSelectionList(s32 definition, void *memory, void *origin_memory) {
     Fragment7DrawOrigin *origin = origin_memory;
@@ -3482,7 +3482,7 @@ void Fragment7_InitializeRecordPanel(void *memory, s32 parent, void *panel_memor
 
 #ifdef VERSION_US
 // PORT: main_pool_push_state is declared in main_pool.h
-extern void func_8004C09C(s32);
+// PORT: func_8004C09C is declared in port_types.h
 extern s32 func_8004C4B0(s32);
 extern void func_8004C8C0(s32);
 extern void fragment3_main(void *);
@@ -3826,8 +3826,8 @@ void func_8300A5B4(s32 arg0, s32 arg1) {
 
 #ifdef VERSION_US
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_80008514(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_80008514 is declared in port_types.h
 void func_8300A6B0(s32 arg0, s32 arg1) {
     main_pool_push_state(0x4D535F31);
     Gfx_InitDisplayListBuffers(0x10000, 0);

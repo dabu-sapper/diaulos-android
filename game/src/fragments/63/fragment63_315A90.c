@@ -72,7 +72,7 @@ void func_87E121AC(s32 arg0, s32 arg1) {
     }
 }
 extern u32 D_87E1AB64;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void *func_87F025B8(void *, void (*)(void));
 extern s32 func_87F08E3C(s32, s32);
 extern void func_87F0AFD0(void *, void *, void *, void *);
@@ -207,7 +207,7 @@ void func_87E126B4(s32 arg0) {
 }
 
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 void func_87E126D4(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     u8 *var_s0;
     u8 *var_s2 = *(u8 **)(arg0 + 12);

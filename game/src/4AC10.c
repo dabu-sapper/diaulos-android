@@ -140,7 +140,7 @@ void Ui_DrawGradientQuad(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *a
     matrix = Gfx_AllocDisplayList(0x40);
     viewport = Gfx_AllocDisplayList(0x10);
     Gfx_SetViewportDimensions(viewport, dims[2], dims[3]);
-    gSPViewport(D_800D0510++, (u32)viewport & 0x1FFFFFFF);
+    gSPViewport(D_800D0510++, PORT_PHYS(viewport));
     guOrtho(matrix, 0.5f, (f32)(u16)dims[2] - 0.5f, (f32)(u16)dims[3] - 0.5f, 0.5f, -2.0f, 2.0f, 1.0f);
     Gfx_SetVertexAttributes(vertices, (s16)arg0, (s16)arg1, -1, 0, 0, arg4[0], arg4[1], arg4[2], 0xFF);
     Gfx_SetVertexAttributes(vertices + 1, (s16)(arg0 + arg2), (s16)arg1, -1, 0, 0, arg4[0], arg4[1], arg4[2], 0xFF);
@@ -153,9 +153,9 @@ void Ui_DrawGradientQuad(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *a
     gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFE793C);
     gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
     gSPPerspNormalize(D_800D0510++, 0xFFFF);
-    gSPMatrix(D_800D0510++, (u32)matrix & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-    gSPMatrix(D_800D0510++, (u32)&D_80094890 & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-    gSPVertex(D_800D0510++, (u32)vertices & 0x1FFFFFFF, 4, 0);
+    gSPMatrix(D_800D0510++, PORT_PHYS(matrix), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+    gSPMatrix(D_800D0510++, PORT_PHYS(&D_80094890), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+    gSPVertex(D_800D0510++, PORT_PHYS(vertices), 4, 0);
     gSP2Triangles(D_800D0510++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
 /* mkdraft:Ui_DrawGradientQuad end */
@@ -226,7 +226,7 @@ void func_8004AE3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
 
 extern Gfx *D_800D0510;
 extern s32 StageContext_IsHighResolution(void);
-extern s32 func_8004C990(s32 arg0, s32 arg1);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D19C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];

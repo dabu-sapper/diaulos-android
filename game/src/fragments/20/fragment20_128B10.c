@@ -249,7 +249,7 @@ extern void func_80051D64(s32, s32);
 extern s32 func_80054E48(s32);
 extern void func_84302148(void *, u8, s32);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 // Refresh names and metadata; unassigned parties also receive scaled stat experience.
 void RecordSelection_InitializePartyRecords(u8 *context, s32 enabled, s32 suppress_unassigned_flag, s32 profile, s32 update_history) {
     s32 side;

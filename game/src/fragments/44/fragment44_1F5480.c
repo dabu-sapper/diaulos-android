@@ -91,7 +91,7 @@ extern s16 D_8AF2C656;
 extern s16 D_8AF26550;
 extern s16 D_8AF2C658;
 extern s16 D_8AF2BDDC;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004E308(s32, s32 *, s32 *);
 extern s32 func_8AC00270(s32, u8 *);
 extern void func_8AC02770(s32, s32, void *, s16);

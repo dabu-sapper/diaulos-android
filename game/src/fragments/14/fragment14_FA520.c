@@ -49,7 +49,7 @@ typedef struct F14SelectionByte {
 
 extern void func_8000612C(void);
 extern s32 func_800356CC(s32);
-extern s32 BinArchive_Open(s32, s32, s32, s32);
+// PORT: BinArchive_Open is declared in port_types.h
 extern s32 func_80071914(s32);
 extern s32 func_80071B20(s32, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -217,7 +217,7 @@ void func_81302854(void) {
     } while (state != 4);
 }
 
-extern s32 func_8004D690(s32);
+// PORT: func_8004D690 is declared in port_types.h
 void Fragment14_PreloadSelectionResource(u8 *arg0) {
     u16 message;
     u8 *metadata = *(u8 **)(arg0 + 0x940);
@@ -256,13 +256,13 @@ s32 Asset_LoadToSegment(u32, s32 *, s32 *, s32);
 s32 Gfx_FreeDisplayListBuffers();
 s32 Gfx_InitDisplayListBuffers(s32, s32);
 s32 StageLoader_WaitForRetrace();
-s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-s32 func_80008494();
-s32 func_80008514(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_80008494 is declared in port_types.h
+// PORT: func_80008514 is declared in port_types.h
 s32 func_80008574();
 s32 func_80008624();
 s32 func_80047588(s32, s32);
-s32 func_8004C09C(s32);
+// PORT: func_8004C09C is declared in port_types.h
 s32 func_8004C398();
 s32 func_8130251C();
 void func_81302854(void);

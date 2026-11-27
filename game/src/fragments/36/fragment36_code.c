@@ -113,11 +113,11 @@ s32 func_8870032C(void) {
 }
 
 // PORT: main_pool_push_state is declared in main_pool.h
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C8C0(u16);
 extern s32 func_8003514C(void);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_8000612C(void);
 extern s32 func_80001FF0(void);
 extern u16 D_88701B00[], D_88701BD4[], D_88701CC4[];
@@ -219,7 +219,7 @@ void func_88700364(u32 mode, u8 *output, u32 callback) {
 }
 
 // PORT: main_pool_pop_state is declared in main_pool.h
-void Util_Free(s32 arg0);
+// PORT: Util_Free is declared in port_types.h
 s32 func_8000204C(void);
 void func_887009A0(void) {
     Util_Free((s32) D_88701E00);
@@ -468,8 +468,8 @@ s16 func_887011E8(s16 arg0)
 extern u8 D_80094DE0[];
 extern u8 D_80094E38[];
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_80049064(s32, s32, s32, const char *);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);

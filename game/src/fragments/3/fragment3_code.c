@@ -102,7 +102,7 @@ extern Gfx D_80094F50[];
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 extern s32 StageContext_IsHighResolution(void);
 extern s32 func_8004C594(s32, s32);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
@@ -213,7 +213,7 @@ void func_81A005F0(u8 *arg0) {
 }
 
 extern s32 StageContext_IsHighResolution(void);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 

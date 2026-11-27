@@ -51,7 +51,7 @@ void func_88103058(void) {
 }
 
 extern void *D_88104E90;
-extern void Util_Free(void *);
+// PORT: Util_Free is declared in port_types.h
 extern s32 D_880068B4;
 void func_88103080(void) {
     Input_SetRepeatController(D_80087200);
@@ -166,13 +166,13 @@ extern void *D_88104E90;
 extern s32 D_8800687C;
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_80049064(s32, s32, s32, s32);
 extern void func_800499EC(void);
 extern s32 func_800472E0(s32);
 extern void func_8004989C(s32);
 extern s32 *func_800635E0(u8);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_80048E30(s32, s32, s32, void *, s32);
 extern void func_88002820(s32, s32, s32, s32, s32, s32, void *);
@@ -227,7 +227,7 @@ typedef struct {
 extern unk_func_881035C0 D_88006020;
 extern u8 D_8800686D[];
 extern u8 D_8800ED50[];
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern u8 func_88A01074(u8, u8, s32);
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
 extern u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8, s32 *, s32 *, s32 *, s32 *, u8, u8);

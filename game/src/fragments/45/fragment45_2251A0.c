@@ -208,7 +208,7 @@ extern Copy34 D_8AB110FC;
 extern Copy34 D_8AB11060;
 extern Copy34 D_8AB11094;
 extern Copy34 D_8AB16508;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 void func_8AB00478(void) {
     Copy34 *src;
     Copy34 *dst;
@@ -220,7 +220,7 @@ void func_8AB00478(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 void func_8AB004E0(void) {
     Copy34 *src;
     Copy34 *dst;
@@ -232,7 +232,7 @@ void func_8AB004E0(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 void func_8AB00548(void) {
     Copy34 *src;
     Copy34 *dst;
@@ -244,7 +244,7 @@ void func_8AB00548(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 void func_8AB005B0(void) {
     Copy34 *src;
     Copy34 *dst;
@@ -327,7 +327,7 @@ void func_8AB00618(void) {
 #ifdef VERSION_US
 extern Copy34 D_8AB110C8;
 extern void func_8AB00618(void);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 void func_8AB007E0(void) {
     Copy34 *src;
     Copy34 *dst;
@@ -343,7 +343,7 @@ void func_8AB007E0(void) {
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
@@ -443,7 +443,7 @@ void func_8AB00BA4(s32 event, s32 parameter, s32 variant) {
 
 #ifdef VERSION_US
 extern Gfx D_8AB11168[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern Gfx * D_800D0510;
 void func_8AB00BC4(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) {
     gSPDisplayList(D_800D0510++, D_8AB11168);
@@ -471,7 +471,7 @@ void func_8AB00BC4(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern Gfx * D_800D0510;
 extern Gfx D_8AB11168[];
 void func_8AB00FF8(s16 arg0, s16 arg1) {
@@ -485,7 +485,7 @@ void func_8AB00FF8(s16 arg0, s16 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern Gfx * D_800D0510;
 extern Gfx D_8AB11168[];
 void func_8AB01140(s16 arg0, s16 arg1) {
@@ -663,7 +663,7 @@ update:
 
 #ifdef VERSION_US
 extern u8 D_8AB1678A;
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_80026068(u32);
 extern s16 D_8AB16788;
 void func_8AB016E4(u8 arg0) {
@@ -1520,8 +1520,8 @@ extern u8 D_8AB126A8[];
 extern u8 D_8AB14218[];
 extern void func_8AB00430(void);
 extern void func_8AB0130C(s16);
-extern void *func_8004C874(s32, s32);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
+// PORT: func_8004C54C is declared in port_types.h
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern s32 HAL_Strcmp(const s8 *, const s8 *);
 typedef struct { u16 a; u16 b; } P2;
@@ -2417,18 +2417,18 @@ extern s32 D_8AB12CA8;
 extern s32 func_80055948(s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_80008514(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
-extern s32 func_8004C09C(s32);
-extern s32 func_8004D690(s32);
+// PORT: func_8004C09C is declared in port_types.h
+// PORT: func_8004D690 is declared in port_types.h
 extern void func_8004C398(void);
 extern void func_80027EE0(u16);
 extern void func_87F00030(void);
 extern void fragment64_main(s32);
 extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
-extern s32 BinArchive_Open(u8 *, u8 *, s32, s32);
-extern void *func_80004B4C(s32, s32);
+// PORT: BinArchive_Open is declared in port_types.h
+// PORT: func_80004B4C is declared in port_types.h
 extern u8 *func_80047588(s32, s32);
 extern void func_800476A0(u8 *, s32);
 extern s32 func_800476FC(s32, s32);

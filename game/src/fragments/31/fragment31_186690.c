@@ -3,7 +3,7 @@
 
 #ifdef VERSION_US
 extern u8 *D_88234564;
-extern void Util_Free(void *);
+// PORT: Util_Free is declared in port_types.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_8821CE40(s32);
 extern s32 D_88234560;
@@ -81,7 +81,7 @@ extern void Input_SetRepeatController(void *);
 s32 func_80001FF0();
 s32 func_8004C4B0(s32);
 s32 func_8004C8C0(s32);
-s32 func_8004C990(s32, u8);
+// PORT: func_8004C990 is declared in port_types.h
 s32 func_88001C6C(u8 *, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_88005B60(s32, s32 *, s32 *, s32 *);
 void func_882011E0(s32);
@@ -188,7 +188,7 @@ typedef struct {
     u8 otherColumn;
 } StorageListMessage;
 extern void *D_8800EF54;
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern void func_800226C0(s32);
 extern void func_88232E30(s32);
 extern u8 * StorageList_GetEntry(s32, u8);
@@ -400,7 +400,7 @@ void func_88214394(void) {
 
 
 extern s16 D_8800EF58;
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_88206508(void *, u8 *);
 extern void func_882206A0(s32);
 extern s32 func_88200D04(s32);
@@ -961,7 +961,7 @@ extern u8 *StorageList_GetEntry(s32, u8); extern void func_8004989C(s32); extern
 extern void func_80047650(s32);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 extern void func_80049064(s32, s32, s32, s32);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 void func_88215D4C(void) { u8 *p; p = StorageList_GetEntry(1, *D_88234730); if (((s8 *)p)[0x66] != 0) { func_8004989C(0x20); func_800496A4(0x10, 2); func_80047634(1); func_80049064(0x13F, 0x154, 1, (s32)p); func_80047650(1); func_800496A4(8, 1); func_80048E30((u8 *)D_8800687C, 0xD5, 0x196, (const char *)(p + 0x66), 1); func_800496A4(4, 1); func_80048E30((u8 *)D_8800687C, 0x13E, 0x19A, (const char *)func_8004C874(0xD, 9), 1); func_80049668(0); func_800495F8(0x161, 0x19A, 0, "%05d", *(u16 *)(p + 0x72)); } }
 
 /* mkdraft:func_88215E54 begin */
@@ -1099,7 +1099,7 @@ extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void func_800496A4(s32, s32);
 extern void func_80049064(s32, s32, s32, s32);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_88000808(u8, s32, s32, s32, s32);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_880006BC(Color88217F70 *);

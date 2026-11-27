@@ -147,8 +147,9 @@ void func_80069370(void) {
 s32 func_80069750(s32 arg0) {
     OSIntMask mask = osSetIntMask(OS_IM_NONE);
 
-    if ((*(volatile u32 *)0xA4600010 & 3) == 0) {
-        if ((*(volatile u32 *)0xB0000504 & 0xFFFF) != 0xA460) {
+    // PORT: the PI is never busy here, and the cartridge word is read from the loaded ROM
+    if (1) {
+        if ((port_rom_read_u32(0x504) & 0xFFFF) != 0xA460) {
             arg0 = -32;
         }
     }

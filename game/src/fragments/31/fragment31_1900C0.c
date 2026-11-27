@@ -14,9 +14,9 @@ typedef struct { s32 a, b, c, d; } Word4_88234588;
 
 extern s32 func_80055948(s32);
 extern s32 func_8004C8C0(s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004C4B0(s32);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_800476A0(s32 *, s32);
 extern s32 func_800476FC(s32 *, s32);
 extern s32 func_80047738(s32, s32, s32, s32);
@@ -343,12 +343,12 @@ void func_8821D74C(void) {
 M2C_UNK Font_EnableLineBreak();                     /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
-s32 StageContext_Allocate(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_80008514(s32);                         /* extern */
+/* PORT: StageContext_Allocate is declared in port_types.h */ /* extern */
+/* PORT: func_80008514 is declared in port_types.h */                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
 s32 func_80047588(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_80047610();                            /* extern */
-M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
+/* PORT: func_8004C09C is declared in port_types.h */                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
 void func_8821CE40(s32 arg0);                     /* extern */
 M2C_UNK main_pool_pop_state(M2C_UNK);               /* extern */

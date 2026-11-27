@@ -166,7 +166,7 @@ void func_885011EC(u8* arg0) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-s32 func_8004C874(s32, s32);                         /* extern */
+/* PORT: func_8004C874 is declared in port_types.h */                         /* extern */
 M2C_UNK LabPC_OpenMessageDialog(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, u8 *, M2C_UNK *, void (*)()); /* extern */
 extern M2C_UNK D_88000E4C;
 
@@ -805,7 +805,7 @@ extern s32 D_88804054;
 extern s32 func_88504E94(u8);
 extern s32 fragment29_main(u8);
 extern s32 func_80063754(s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_80047738(s32, s32, s32, s32);
 
 // Picks the value passed to func_88501274: 26 after clearing the word at
@@ -860,7 +860,7 @@ void func_88503644(void) {
 }
 
 extern s32 D_880068B4;
-extern void Util_Free(u8 *);
+// PORT: Util_Free is declared in port_types.h
 extern void func_888002DC(void);
 // PORT: main_pool_pop_state is declared in main_pool.h
 void func_885037EC(void) {
@@ -876,7 +876,7 @@ typedef struct {
 extern Fragment34Node D_8800ED50[];
 // PORT: main_pool_push_state is declared in main_pool.h
 extern void func_88800020(void);
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern s32 GbSave_GetRecordCapacity(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h

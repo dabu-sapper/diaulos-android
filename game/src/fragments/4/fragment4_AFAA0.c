@@ -247,8 +247,8 @@ void func_81801F80(u8 *arg0) {
     func_8004C4B0(*(s16 *)arg0);
 }
 
-extern s32 func_8004C990(s32, s32);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
+// PORT: func_8004C874 is declared in port_types.h
 extern u8 D_81805D40[];
 u8 *WidgetTexture_GetDescriptor(void *arg0) {
     u8 *value;

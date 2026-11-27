@@ -144,7 +144,7 @@ void func_814002E8(void) {
 }
 
 extern s32 func_8006CBB8(s32);
-extern s32 func_8004D690(s32);
+// PORT: func_8004D690 is declared in port_types.h
 s32 func_81400398(void *arg0) {
     typedef struct { u8 pad_0034[0x34]; s16 kind; u8 pad_0036[4]; u16 value; } Header;
     typedef struct { u8 pad_0000[0x844]; Header *header; u8 pad_0848[0x54]; s16 value_89C; s16 value_89E; } State;
@@ -180,15 +180,15 @@ s32 func_81400398(void *arg0) {
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_8004C09C(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_8004C09C is declared in port_types.h
 extern void func_80047588(s32, s32);
 extern void func_8004C8C0(s32);
 extern void func_8160317C(void);
 extern void func_814005B0(void);
 extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void func_81400124(void);
-extern void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 extern void func_814002E8(void);
 extern void func_81407310(u8 *);
 extern void func_80008574(void);
@@ -250,7 +250,7 @@ M2C_UNK func_800476A0(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_800476FC(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_80047738(M2C_UNK, u8 *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8004C4B0(M2C_UNK);                     /* extern */
-u8 *func_8004C990(M2C_UNK, M2C_UNK);                /* extern */
+/* PORT: func_8004C990 is declared in port_types.h */                /* extern */
 extern u8 *D_814077C4;
 extern u8 *D_814077C8;
 extern u8 *D_814077CC;
@@ -333,7 +333,7 @@ void func_800499EC(void);
 void func_800496A4(s32, s32);
 void func_800495BC(s32, s32, const char *, ...);
 void func_800495F8(s32, s32, s32, const char *, ...);
-void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern u8 D_8140782C[];
 extern u8 D_81407830[];
 extern u8 D_81407834[];
@@ -624,7 +624,7 @@ void func_814014C8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
     gSPClearGeometryMode(D_800D0510++, G_ZBUFFER | G_LIGHTING);
     gDPSetCombine(D_800D0510++, 0xFC40C281, 0xFF87FFFF);
     gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
-    gSPVertex(D_800D0510++, (u32)vtx & 0x1FFFFFFF, 4, 0);
+    gSPVertex(D_800D0510++, PORT_PHYS(vtx), 4, 0);
     gSP2Triangles(D_800D0510++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
 /* mkdraft:func_814014C8 end */

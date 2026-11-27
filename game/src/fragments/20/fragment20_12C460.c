@@ -233,7 +233,7 @@ s32 func_826046D0(s32 arg0, s32 arg1) {
     return result;
 }
 
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_826043F8(s16 *, s16 *, s32, s32);
 s32 func_82604720(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 result;
@@ -271,7 +271,7 @@ s32 func_826047C4(s32 arg0, s32 arg1) {
 }
 
 extern s16 D_82615532[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 s32 func_82604814(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 result;
 
@@ -320,7 +320,7 @@ end:
     return result;
 }
 
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 
 s32 func_826049A0(s32 *arg0, s32 arg1) {
     s32 result;
@@ -356,7 +356,7 @@ s32 func_826049A0(s32 *arg0, s32 arg1) {
 }
 
 extern s16 D_82615542[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 s32 func_82604A78(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 result;
     s32 next;
@@ -505,7 +505,7 @@ typedef struct Func82604D40Desc {
 
 extern u8 D_826153E0[];
 extern s16 D_82615504[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_82604CF0(s32, s32, s32, s32);
 
 
@@ -725,7 +725,7 @@ void func_82605110(void *arg0, void *arg1) {
     *out = func_82604720(out + 1, *(u16 *)(state + 8), *(s16 *)(state + 0xA), *(s8 *)(state + 0xF));
 }
 
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_82604814(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_826049A0(s32 *arg0, s32 arg1);
 extern s32 func_82604A78(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -780,7 +780,7 @@ extern s16 D_82615550[];
 extern s16 D_8261555C[];
 extern s16 D_82615568[];
 extern s16 D_82615580[];
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 
 
 
@@ -901,7 +901,7 @@ void func_826053A4(void *arg0, void *arg1) {
 
 
 /* mkdraft:func_826057A8 begin */
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern s32 func_800472E0(u8 *);
 
@@ -1000,7 +1000,7 @@ s32 func_826058CC(s32 arg0) {
 extern s16 D_82615504[];
 extern s16 D_82615598[];
 extern s16 D_826155A4[];
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_826058CC(s32);
 typedef struct { u8 b[4]; } B4;                        /* 4-byte copy source/destination */
 typedef struct { u8 pad[0x1C]; u8 q[4][0x16]; } QT;    /* state + 0x1C, 4 x 0x16 */
@@ -1414,9 +1414,9 @@ void func_82605FE4(void *arg0, void *arg1)
 }
 /* mkdraft:func_82605FE4 end */
 
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_80049148(s32, s32, const char *, ...);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_82614F40(u16 *, u16 *, u16, s32);
 extern void func_826150A4(s8 *, s32, u16, s32, s32, int);
 extern s16 D_82615504[];
@@ -2288,7 +2288,7 @@ extern u8 D_80094E78[];
 extern s32 func_8004D1FC(u8 *);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 
 typedef struct unk_func_8260850C {
     /* 0x00 */ u8 unk_00[0x24];
@@ -2346,7 +2346,7 @@ extern u8 D_80094E78[];
 extern s32 func_8004D1FC(u8 *);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 void func_8260899C(u8 *arg0, s32 arg1) {
     u8 *tex;
     s32 unused[2];
@@ -2526,7 +2526,7 @@ extern u8 D_80094E38[];
 extern s16 D_826156A8[];
 extern s16 D_8261DA4C;
 extern s16 D_8261DA4E;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 
 
@@ -2839,7 +2839,7 @@ void func_82609D84(void *arg0, s32 arg1) {
 }
 /* mkdraft:func_82609D84 end */
 
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
@@ -3129,7 +3129,7 @@ void func_8260B424(void *arg0, s32 arg1) {
 
 
 /* mkdraft:func_8260B8CC begin */
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 void func_8260B8CC(s32 x, s32 y, s32 width, s32 height) {
@@ -3165,7 +3165,7 @@ extern s32 func_8004D1FC(u8 *);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern void func_8260B8CC(s32, s32, s32, s32);
 extern u8 D_80094E78[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern Gfx * D_800D0510;
 void func_8260BBA8(void *arg0, s32 arg1) {
     s32 temp_v0;
@@ -3387,7 +3387,7 @@ void func_8260C2B0(u8 *arg0, s32 arg1) {
 }
 
 extern void func_8004D150(s32, s32, s32, s32, s32, s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 D_80094E78[];
 extern Gfx * D_800D0510;
 void func_8260C7D4(void *arg0, s32 arg1) {
@@ -3405,7 +3405,7 @@ void func_8260C7D4(void *arg0, s32 arg1) {
 
 /* mkdraft:func_8260C988 begin */
 extern void func_8004D150(s32, s32, s32, s32, s32, s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 D_80094E78[];
 extern Gfx * D_800D0510;
 extern s16 D_82615708[];
@@ -3449,7 +3449,7 @@ void func_8260C988(void *arg0, s32 arg1) {
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC();
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern u8 D_80094E78[];
 extern Gfx * D_800D0510;
@@ -3497,7 +3497,7 @@ void func_8260CC24(u8 *arg0, s32 arg1, s32 arg2) {
 extern s16 D_82615710[];
 extern s16 D_82615714[];
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s32);
-extern s32 func_80008494(void);
+// PORT: func_80008494 is declared in port_types.h
 extern void func_8004D1C4(s32, s32, s32, s32, u8 *, s32, s32);
 
 
@@ -3614,7 +3614,7 @@ void func_8260CF84(u8 *arg0, s32 arg1)
   }
 }
 
-s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 
 s32 func_8260D3F4(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_v0;
@@ -3630,7 +3630,7 @@ s32 func_8260D3F4(s32 arg0, s32 arg1, s32 arg2) {
 /* mkdraft:func_8260D440 begin */
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s32);
 extern void func_8004D1C4(s32, s32, s32, s32, u8 *, s32, s32);
-extern s32 func_80008494(void);
+// PORT: func_80008494 is declared in port_types.h
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern u8 D_80094E78[];
 extern Gfx * D_800D0510;
@@ -3713,13 +3713,13 @@ void func_8260D440(void *arg0, s32 arg1) {
 /* mkdraft:func_8260D440 end */
 
 /* mkdraft:func_8260D820 begin */
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern u8 D_80094E78[];
 extern Gfx *D_800D0510;
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern s32 func_80008494(void);
+// PORT: func_80008494 is declared in port_types.h
 
 
 
@@ -3795,7 +3795,7 @@ extern u8 D_82615730[];
 extern u8 D_82615734[];
 extern u8 D_80094E78[];
 extern Gfx * D_800D0510;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 typedef struct unk_func_8260DB98 {
     /* 0x00 */ u8 unk_00[0x04];
@@ -3878,7 +3878,7 @@ typedef struct unk_func_8260DD84 {
 } unk_func_8260DD84;
 
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_82608054(u8 *arg0, u8 *arg1, s32 arg2);
 extern u8 D_80094E78[];
 extern Gfx * D_800D0510;
@@ -4040,7 +4040,7 @@ void func_8260E2C4(void *arg0, s32 arg1) {
     }
 }
 
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_800495F8(s32, s32, s32, s32);
 extern u8 D_82615744[];
 extern void func_800496A4(s32 a0, s32 a1);
@@ -7270,7 +7270,7 @@ void func_82614570(void *arg0) {
 extern Gfx *D_800D0510;
 extern u8 D_80094E78[];
 extern s16 D_826157B8[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_826082C0(u8 *, u8 *, s32, s32);
 
 
@@ -7578,7 +7578,7 @@ void func_82614F40(u16 *arg0, u16 *arg1, u16 arg2, s32 arg3) {
 
 /* mkdraft:func_826150A4 begin */
 extern s8 *HAL_Strcpy(s8 *, s8 *);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 
 // FAKE: arg5 is int rather than the s32 (long) used elsewhere in this file; the comparison
 // against arg4 + 1 then colors its result v1/a1/a2 as the target does instead of t1/t2/v1.

@@ -12,7 +12,7 @@ void func_800497E4(s32, s32, s32, s32);
 void func_800498C4(void);
 void func_800499EC(void);
 void* func_8004B7A4(s32);
-void* func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 
 
 
@@ -418,7 +418,7 @@ void func_8F4001CC(void)
 }
 
 extern void *func_800437B4(void *, s32, s32, s32);
-extern void *func_800071A4(s32, s32, s32, s32, s32);
+// PORT: func_800071A4 is declared in port_types.h
 extern s32 func_80043B8C(void *, s32, u16);
 
 // Sets up the pair values from the mode at 0x3C, then creates the render list and
@@ -1077,13 +1077,13 @@ extern void *D_80087200;
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_8004C09C(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_8004C09C is declared in port_types.h
 extern void func_8004C4B0(s32);
 extern void func_80047588(s32, s32);
 extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void func_8F400DE8(void);
-extern void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 extern void func_8F401D88(void);
 extern void func_80008574(void);
 extern void func_80047610(void);

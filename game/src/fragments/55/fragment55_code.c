@@ -91,7 +91,7 @@ typedef struct State86703DF4 {
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 extern u8 D_8670BA40[];
@@ -109,7 +109,7 @@ void func_86700020(s32 arg0, s32 arg1) {
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 extern u8 D_8670BA40[];
@@ -131,7 +131,7 @@ extern s32 D_8670B394;
 extern s32 D_8670C958;
 extern u32 func_8003570C(void);
 extern void GeoRender_ApplyMaterialState(void);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 * func_8004CA60(u8 *);
 extern Gfx * D_800D0510;
 void Stage55_DrawAnimatedResource(s32 arg0, s32 arg1) {
@@ -175,7 +175,7 @@ extern s32 D_8670C970;
 extern s32 D_8670BB84;
 extern s32 D_8670C96C;
 extern void GeoRender_ApplyMaterialState(void);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 * func_8004CA60(u8 *);
 extern Gfx * D_800D0510;
 void func_86700318(s32 arg0, s32 arg1) {
@@ -199,7 +199,7 @@ extern s32 D_8670AB90[];
 extern State86703DF4 D_86728408[];
 extern s32 D_8670C968;
 extern void *D_8670C964;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 
@@ -278,7 +278,7 @@ void func_86700588(s32 arg0, s32 arg1) {
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 extern s32 D_8670AB90[];
@@ -4517,13 +4517,13 @@ void Stage55_RunStage(void) {
 M2C_UNK Asset_LoadToSegment(u32, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
-s32 StageContext_Allocate(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_80008514(s32);                         /* extern */
+/* PORT: StageContext_Allocate is declared in port_types.h */ /* extern */
+/* PORT: func_80008514 is declared in port_types.h */                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
 M2C_UNK func_80027EE0(M2C_UNK);                     /* extern */
 M2C_UNK func_80047588(s32, M2C_UNK);                /* extern */
 M2C_UNK func_80047610();                            /* extern */
-M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
+/* PORT: func_8004C09C is declared in port_types.h */                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
 M2C_UNK func_8004C8C0(M2C_UNK);                     /* extern */
 M2C_UNK func_86706E34();                            /* extern */

@@ -7,7 +7,7 @@ u8 StageContext_GetFadeMode(void);
 void StageContext_SetClearColor(u16);
 s32 StageFade_StartFromOpaque(s32);
 void func_800225C4(s32);
-s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 void func_87F00688(void);
 
 
@@ -2222,19 +2222,19 @@ extern s32 func_80001FF0(void);
 extern void func_80027EE0(s32);
 // PORT: main_pool_push_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_8004C09C(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_8004C09C is declared in port_types.h
 extern void func_87F06EAC(s32, void *, void *);
 extern s32 func_8004DDF4(s32);
 extern void func_8004C8C0(s32);
 extern s32 func_8004DEF8(s32);
-extern s32 func_8004D690(s32);
+// PORT: func_8004D690 is declared in port_types.h
 extern void func_80047588(u32, s32);
 extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void func_87F00030(void);
 extern void func_87F01F34(void *);
 extern void func_86505EA8(void);
-extern void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);

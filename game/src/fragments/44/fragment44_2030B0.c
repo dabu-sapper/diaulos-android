@@ -2,7 +2,7 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 func_8004C8C0(s32);
-s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 void func_8004E308(void*, void*, void*);
 void func_8AC02C80(s32, s32, s32, void*);
 void func_8AC05ED4(s32, s32, s32);

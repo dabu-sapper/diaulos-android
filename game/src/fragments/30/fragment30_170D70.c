@@ -64,7 +64,7 @@ extern u8 D_88104E80[];
 extern void func_80035700(u32);
 extern u32 func_8003570C(void);
 extern void *func_8004B7A4(s32);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern u8 *func_80060D70(u8 *, u8 *);
 extern void func_800619E8(u8 *);
 extern s32 func_80061B88(s32, u16);
@@ -184,7 +184,7 @@ void func_88103B90(void) {
     D_880068B8 = 0;
 }
 
-extern void Util_Free(void *);
+// PORT: Util_Free is declared in port_types.h
 void func_88103BB8(void) {
     u32 var_s0;
     s32 offset;
@@ -387,7 +387,7 @@ extern s32 func_80049290(s32 font, s32 flags, const char *text);
 extern void func_8004D5B8(s32 x, s32 y, s32 alignment, const char* format, ...);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
-extern void *func_8004C874(s32 arg0, s32 arg1);
+// PORT: func_8004C874 is declared in port_types.h
 extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_8004D334(s32 archive, s32 entry);
 extern void func_8004D40C(s32 arg0);
@@ -397,7 +397,7 @@ extern void func_88000FC4(s32, s32, s32, s32, s16, s16);
 extern void func_88002820(s32, s32, s32, s32, s32, s32, void *);
 extern void func_88002BA0(u8 arg0, u8 arg1, u8 arg2);
 extern void *func_8004B7A4(s32);
-extern s32 func_8004C54C(s32 arg0, s32 arg1);
+// PORT: func_8004C54C is declared in port_types.h
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
@@ -496,14 +496,14 @@ void func_88104214(void)
 /* mkdraft:func_88104214 end */
 
 
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern s32 func_8005CB38(s32, s32);
 extern s32 func_8005EE88(s32, s32, void *);
 extern s32 func_800532C4(s32);
 extern s32 func_80053524(s32, void *);
 extern s32 func_8800005C(void);
-extern void *func_8004C874(s32, s32);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
+// PORT: func_8004C54C is declared in port_types.h
 extern s32 func_88004804(void *, s32, s32, s32, s32, s32, s32, s32, s32, void *, void *, void *, void *, s32, s32);
 extern void func_88103DC8(void);
 extern void func_88104214(void);

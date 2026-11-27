@@ -85,8 +85,8 @@ extern u8 fragment82_ROM_START[];
 
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_80008514(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h

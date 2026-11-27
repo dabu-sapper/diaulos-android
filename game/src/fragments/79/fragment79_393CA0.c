@@ -135,7 +135,7 @@ extern void func_84136678(u8, s16);
 extern void func_84135B00(u16);
 extern void func_84136218(u8, u8);
 extern s32 func_841360C0(u8, s16, u16, u8, u8);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 void func_84124798(u8 arg0) {
     u8 other = 1 - arg0;
 
@@ -182,7 +182,7 @@ void func_841248DC(u8 arg0) {
 extern u8 D_841951E7;
 extern u8 D_841951C6;
 extern s32 *func_800635E0(u8);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 void func_84124954(u8 arg0) {
     switch (D_841951E7) {
     case 1:
@@ -321,7 +321,7 @@ void func_84124DEC(u8 arg0) {
 
 #ifdef VERSION_US
 extern s32 func_8004B7A4(s32);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
 void func_84124E44(u8 arg0) {
@@ -451,7 +451,7 @@ extern u8 func_80062D5C(u8);
 extern u8 func_80062DD4(u8);
 extern u8 func_80062D20(u8);
 extern s32 *func_80062CE0(u8);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 // Loads move metadata, records its move slot, and selects its effect command stream.
 // The copy includes the 0xFF terminator and is limited to the 30-byte command buffer.
 void Battle_LoadMoveCommandStream(u8 move_id) {
@@ -1351,7 +1351,7 @@ s32 func_84126F2C(u8 arg0, u16 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 void func_84126FA0(u8 arg0) {
     switch (arg0) {
     case 0:
@@ -1436,7 +1436,7 @@ extern void func_841566D0(u8, u8, u8);
 extern s32 *func_80062CE0(u8);
 extern void func_84136B9C(u8, s16, u16);
 extern void BattleRecord_AdvanceWriteSlot(void);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern void func_84124594(u8 arg0);
 extern void func_84124E44(u8 arg0);
 extern u8 func_84125080(void);
@@ -1623,7 +1623,7 @@ extern u8 D_841854DC[];
 extern u8 D_841854E8[];
 extern void BattleMoveState_UpdateMoveSlot(u8, u8);
 extern void BattleRecord_AdvanceWriteSlot(void);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern s32 *func_80062CE0(u8);
 extern s32 func_84124EFC(u8 arg0, u8 *arg1);
 extern s32 func_84134D04(void);
@@ -2141,7 +2141,7 @@ void func_84128B30(void) {
 
 #ifdef VERSION_US
 extern s16 D_841951EC;
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern void func_84124768(u8 arg0);
 extern void func_841254E0(void);
 extern void func_84134CBC(u8 arg0, u8 arg1);
@@ -2617,7 +2617,7 @@ s32 func_84129D3C(void) {
 
 #ifdef VERSION_US
 s32 func_80063270(u8);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern u8 func_84125080(void);
 extern s32 func_84129C8C(u8);
 extern void func_84135B40(u16);
@@ -2742,7 +2742,7 @@ s32 func_8412A23C(u8 arg0,u8 arg1){s32 result=arg1;u8 *ptr=D_841951F8[arg0];u8 *
 
 #ifdef VERSION_US
 extern s32 func_8412A23C(u8, u8);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern void func_84124604(u8 arg0, u8 arg1);
 extern u8 func_84125080(void);
 extern void func_84126BA8(u8 arg0);
@@ -3801,7 +3801,7 @@ s32 func_8412CFE4(u8 arg0, u8 arg1) {
 
 #ifdef VERSION_US
 extern s32 func_80063270(u8);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern u8 func_84125080(void);
 extern s32 func_8412CFE4(u8 arg0, u8 arg1);
 extern void func_84135B40(u16);
@@ -3958,7 +3958,7 @@ void BattleAnim_Table_84185F10_040(void) {
 
 #ifdef VERSION_US
 extern s32 *func_80062CE0(u8);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern void func_8004C594(s32, s32);
 extern u8 func_84125080(void);
 extern s32 func_841263D8(u8 arg0, u8 arg1);
@@ -4589,7 +4589,7 @@ extern u8 D_84185454[];
 extern s8 D_841951C1;
 extern u8 func_84125080(void);
 extern void BattleRecord_AdvanceWriteSlot(void);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern u8 func_80063454(u8, u8, u8, s32);
 extern void func_84124604(u8 arg0, u8 arg1);
 extern void func_841254E0(void);
@@ -5212,7 +5212,7 @@ void BattleAnim_Table_84186004_050(void) {
 
 #ifdef VERSION_US
 extern s32 func_8004B7A4(s32);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern u8 D_841951BC;
 extern u8 D_841951BD;
 extern u8 * D_84195200[];
@@ -5910,8 +5910,8 @@ void Battle_RunSideCommandSequence(u8 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void *func_8004C874(s32, s32);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
+// PORT: func_8004C54C is declared in port_types.h
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8 arg0, s16 arg1);
@@ -5957,7 +5957,7 @@ extern void func_841567B8(u8, u8);
 extern void BattleMoveState_CopySelectedMoves(u8);
 extern void *D_84195204;
 extern s32 func_8004B7A4(s32);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 extern void * D_841951F8[];
 extern u8 * D_84195200[];
@@ -6089,7 +6089,7 @@ s32 Battle_ApplyResidualStatusDamage(u8 side) {
 #ifdef VERSION_US
 extern s32 func_8412676C(u8, u8);
 extern u16 func_84126804(u8, u16);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
@@ -6234,7 +6234,7 @@ void func_84132300(void) {
 
 #ifdef VERSION_US
 extern void BattleCommand_RunSequence(void);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern void func_841266C4(void);
 extern void func_84135B8C(u8 arg0, u16 arg1);
 extern void func_84136720(u8 arg0, u8 arg1, s16 arg2);
@@ -6293,7 +6293,7 @@ void Battle_ResolveFutureSight(void) {
 #ifdef VERSION_US
 extern s32 func_8412676C(u8, u8);
 extern u16 func_84126804(u8, u16);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
@@ -6339,7 +6339,7 @@ void func_841324EC(void) {
 
 #ifdef VERSION_US
 extern void BattleRecord_AdvanceWriteSlot(void);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern s32 *func_80062CE0(u8);
 extern void func_84124594(u8 arg0);
 extern void func_84124E44(u8 arg0);
@@ -6385,7 +6385,7 @@ void Battle_ApplyTrappingDamage(void) {
 
 #ifdef VERSION_US
 extern void func_8004C594(s32, s32);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8 arg0, s16 arg1);
@@ -6428,7 +6428,7 @@ extern s32 func_841267B4(u8, u8);
 extern u16 func_84126850(u8, u16);
 extern void func_84136A9C(u8, s16, s16, u8);
 extern void func_84136678(u8, s16);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern s32 *func_800635E0(u8);
 extern void func_84135B00(u16);
 extern void func_84134CBC(u8, u8);
@@ -6466,7 +6466,7 @@ void func_84132A94(void) {
 
 #ifdef VERSION_US
 extern void BattleRecord_AdvanceWriteSlot(void);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern s32 * func_800635E0(u8);
 extern u8 func_80063660(u8);
 extern void func_84134CBC(u8, u8);
@@ -6503,7 +6503,7 @@ void Battle_ProcessPpRestoringHeldItems(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern u8 func_84125080(void);
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
@@ -6535,7 +6535,7 @@ void func_84132D44(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern void func_84124594(u8 arg0);
 extern void func_84135B00(u16);
 extern void func_84136678(u8 arg0, s16 arg1);

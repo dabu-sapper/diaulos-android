@@ -20,7 +20,7 @@ typedef struct {
 extern u32 D_882348B0;
 extern s32 D_880068B4;
 extern void func_88001900(void);
-extern void Util_Free(s32);
+// PORT: Util_Free is declared in port_types.h
 void func_88229138(void) {
     Cleanup_88229138 *state = (Cleanup_88229138 *)D_882348B0;
 
@@ -46,7 +46,7 @@ extern void func_88004990(u8, s32);
 extern void func_88002720(void *, u16, void *);
 extern s32 func_88201048(void);
 extern s32 func_8004C8A0(void *, s32, s32, s32);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_800472B8(s32);
 extern s32 Envelope_Advance(void *);
 
@@ -178,13 +178,13 @@ void func_882295BC(void) {
     func_8821D930((D_882348B0 + 4));
 }
 
-extern void *Util_Malloc(u32);
+// PORT: Util_Malloc is declared in port_types.h
 extern u8 D_88006020[];
 extern u8 D_8800ED50[];
 extern u32 Credits_RandomRange(u32);
 extern s32 func_80001FF0(void);
-extern s32 func_8004C54C(s32, s32);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
 extern s32 func_88002AA8(void *, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);

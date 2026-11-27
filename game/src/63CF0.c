@@ -86,7 +86,7 @@ s32 Type_ChartIndexToId(s32 arg0) {
     }
     return 0;
 }
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern u8 D_80097FD8[];
 s32 func_80063270(u8 arg0) {
     s32 result;

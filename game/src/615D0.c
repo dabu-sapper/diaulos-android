@@ -133,7 +133,7 @@ s8 *func_80060C98(s8 *arg0, u8 *arg1, s32 arg2) {
     return result;
 }
 
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 s8 *func_80060D1C(s8 *arg0, u8 *arg1) {
     if (arg1[0] == 0x5D) {
@@ -639,7 +639,7 @@ void func_800620E8(u8 *arg0) {
     }
 }
 
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern void func_80062054(u8 *);
 extern void func_800620E8(u8 *);
 u8 *func_8006218C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -697,7 +697,7 @@ extern void func_80052150(s32, s32); extern void Util_Free(void *);
 s32 func_8006229C(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] & 1)) { func_80052150(arg0[1], arg0[3]); result = 1; } Util_Free(arg0); return result; }
 
 extern s32 func_80051D64(s32, s32);
-extern void Util_Free(void *);
+// PORT: Util_Free is declared in port_types.h
 s32 func_80062304(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] & 1)) { func_80051D64(arg0[1], arg0[3]); result = 1; } Util_Free(arg0); return result; }
 
 s32 func_8006236C(u8 *arg0, s32 arg1) { s32 result = 0; if (arg0[5] >= arg1) { *(u16 *)(arg0 + 10) = arg1; result = 1; } return result; }
@@ -768,7 +768,7 @@ s32 func_800625E0(s32 arg0, s32 arg1) {
 extern s32 func_80062C24(s32);
 extern s32 func_80063754(s32);
 extern s8 * HAL_Strcpy(s8 *, s8 *);
-extern void * func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern u16 func_80060A4C(const u8* arg0);
 extern s8 * func_80060C98(s8 *arg0, u8 *arg1, s32 arg2);
 extern void func_80060E48(void *arg0, void *arg1);

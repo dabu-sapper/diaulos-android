@@ -231,7 +231,7 @@ extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern u8 *func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void func_833005F0(struct unk_8330084C *);
 
@@ -730,7 +730,7 @@ extern void func_80041FA0(s32, u16, ColorAdjustment);
 extern u32 func_8003570C(void);
 // Declared non-void here: retail never reuses $v0 after this call.
 extern s32 func_800428F8(s32);
-extern void *func_80004B4C(s32, s32);
+// PORT: func_80004B4C is declared in port_types.h
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern u8 D_8330A4D0;
@@ -820,7 +820,7 @@ extern void func_87F02CE0(void *, void *, s32);
 extern void func_8003F018(void *);
 extern void func_8003F03C(s32, void *);
 extern s32 func_800356CC(s32);
-extern s32 BinArchive_Open(s32, s32, s32, s32);
+// PORT: BinArchive_Open is declared in port_types.h
 extern s32 D_833090E0;
 extern s32 D_8330A4C8;
 extern s32 D_8330ABE8[];
@@ -1171,8 +1171,8 @@ extern s32 D_833090AC;
 extern s32 D_8330ABD8;
 
 void func_8004989C(s32);
-s32 func_8004C54C(s32, s32);
-void *func_8004C874(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
+// PORT: func_8004C874 is declared in port_types.h
 void *func_8004C8A0(void *, s32, s32, s32);
 void func_8330084C(unk_8330084C *arg0);
 void func_83302088(void *);
@@ -1295,7 +1295,7 @@ extern u8 D_80094F50[];
 s32 D_833091F8 = 0;
 s32 D_833091FC = 15;
 s32 D_83309200 = 0;
-extern u8 *func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void func_80045DB4(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
@@ -4156,16 +4156,16 @@ s32 Gfx_FreeDisplayListBuffers();               /* extern */
 s32 Gfx_InitDisplayListBuffers(s32, s32); /* extern */
 s32 fragment3_main(s32 *);                  /* extern */
 s32 func_80001FF0();                                /* extern */
-s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32); /* extern */
-s32 func_80008514(s32);                         /* extern */
+/* PORT: StageContext_Allocate is declared in port_types.h */ /* extern */
+/* PORT: func_80008514 is declared in port_types.h */                         /* extern */
 s32 func_80008574();                            /* extern */
 s32 func_800086A4(s32);                     /* extern */
 s32 func_80047588(s32, s32);            /* extern */
 s32 func_80047610();                            /* extern */
-s32 func_8004C09C(s32);                     /* extern */
+/* PORT: func_8004C09C is declared in port_types.h */                     /* extern */
 s32 func_8004C398();                            /* extern */
 s32 func_8004C4B0(s32);                     /* extern */
-s32 func_8004D690(s32);                         /* extern */
+/* PORT: func_8004D690 is declared in port_types.h */                         /* extern */
 s32 func_80057908(s32);                         /* extern */
 s32 func_80057944(s32);                         /* extern */
 s32 func_8005A134(s32);                         /* extern */

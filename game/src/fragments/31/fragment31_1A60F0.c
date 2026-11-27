@@ -41,7 +41,7 @@ extern void func_882033B0(void *, void *);
 extern void func_88217F70(s16, s16, u8, u8);
 extern s32 func_88902B70(u8 *);
 extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 
 extern void LabPC_DrawMoveFieldHighlight(void);
 extern void LabPC_DrawMoveFieldValue(void);

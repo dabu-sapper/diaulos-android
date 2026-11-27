@@ -4,7 +4,7 @@
 // PORT: MainPool_AllocAligned is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-void* func_800071A4(s32, s32, s32, s32, s32);
+// PORT: func_800071A4 is declared in port_types.h
 s32 func_87F08E7C(u16, u16, u8, u8, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 void* GeoNode_CreateContainer(void*, void*);
@@ -135,7 +135,7 @@ extern void *D_87F119DC;
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 extern void *D_87E1EB78;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 void func_87E02B60(void) {
     u8 *obj;
@@ -216,7 +216,7 @@ void D_87E03018(void) {}
 
 extern s32 GbSave_GetPortAvailability(s32);
 extern u8 func_8005D92C(s32 index);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 void func_87E03020(void *arg0) {
     s32 result = -1;
@@ -266,7 +266,7 @@ extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 extern void GfxImage_SetRenderTarget(Gfx **, s32);
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 extern void Geo_RenderRootNode(s32);
 // The frame helpers forward the texture address returned by func_8004C990.

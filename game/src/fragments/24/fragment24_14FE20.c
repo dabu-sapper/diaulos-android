@@ -63,7 +63,7 @@ extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
 extern void func_80061F44(u8 *);
 extern s32 func_80062304(u8 *);
 extern u8 *func_8004D878(u8 *, s32, u8 *);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 
 // Refreshes both controller-port records (0x4D30 bytes each) at D_82B087C0, then
@@ -137,7 +137,7 @@ extern u8 D_82B0853C[];
 
 extern u8 D_82B08540[];
 
-extern void func_8004C09C(s32);
+// PORT: func_8004C09C is declared in port_types.h
 
 extern void func_8004C4B0(s32);
 
@@ -561,8 +561,8 @@ u32 func_82B00B78(void) {
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_80008514(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
 extern void func_80008624(void);
 extern void func_8004C398(void);

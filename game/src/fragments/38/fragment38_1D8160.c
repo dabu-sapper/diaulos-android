@@ -41,7 +41,7 @@ typedef struct LabPCMoveNameColor {
 extern LabPCMoveNameColor *func_88000510(LabPCMoveNameColor *, s8);
 extern u8 func_80062D98(u8);
 extern s32 *func_80062CE0(u8);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 const char D_88903FE0[] = "<COL1,PUSH,%d,%d,%d,255>%s<COL1,POP>";
 char *LabPC_FormatColoredMoveName(char *output, u8 move) {
     LabPCMoveNameColor color;

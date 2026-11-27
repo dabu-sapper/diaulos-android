@@ -8,7 +8,7 @@ s32 StageFade_StartFromTransparent(s32);
 void func_800086A4(s32);
 void func_80035424(s32);
 void func_8004657C(void);
-s32 func_8004C09C(u16);
+// PORT: func_8004C09C is declared in port_types.h
 void func_80064D28(void);
 s32 func_8170024C(void);
 s32 func_81700B8C(s32, const char*);
@@ -651,7 +651,7 @@ extern Gfx *D_800D0510;
 extern u8 D_80094E78[];
 extern f32 D_80088E50[];
 extern u16 D_82305E72;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern s32 MathUtil_Random16(void);
 
@@ -1112,7 +1112,7 @@ s32 func_82301D78(s32 arg0, s32 arg1) {
     return 0;
 }
 
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_82301DA0(s32 x, s32 y, s32 width, s32 height) {
@@ -1263,7 +1263,7 @@ extern void *func_8005049C(void *, s32);
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 func_8004C4B0(s32);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void *process_geo_layout(void *, void *);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_823053A8(void);
@@ -1449,7 +1449,7 @@ void func_82302B44(void) {
 }
 
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_82302B8C(s32 x, s32 y, s32 width, s32 height, unk_func_82302B8C *color, s32 flip) {
@@ -1476,7 +1476,7 @@ void func_82302B8C(s32 x, s32 y, s32 width, s32 height, unk_func_82302B8C *color
     }
 }
 
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
@@ -1734,7 +1734,7 @@ extern s32 func_82305A4C(void);
 extern void StageLoader_WaitForRetrace(void);
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
-extern s32 func_8004D690(s32);
+// PORT: func_8004D690 is declared in port_types.h
 extern void func_80008624(void);
 extern void func_82300020(s32);
 extern s32 func_80001FF0(void);

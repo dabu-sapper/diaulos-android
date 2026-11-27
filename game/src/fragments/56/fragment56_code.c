@@ -28,7 +28,7 @@ extern u8 *D_8009491C;
 extern s32 D_86807CCC[];
 extern s32 D_8680863C;
 extern s32 D_8682F2A8;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 extern Gfx *D_800D0510;
@@ -71,7 +71,7 @@ void Fragment56_TextureFadeCallback(s32 event, void *arg1) {
 extern s32 D_86808644;
 extern s32 D_86808640;
 extern s32 D_8682F2B4;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 extern Gfx * D_800D0510;
@@ -1175,7 +1175,7 @@ extern s32 D_86807EEC;
 extern s32 D_86807EF4;
 extern s32 D_86807EF8;
 extern s32 D_86807F04;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 void func_8680349C(s32 arg0) {
     s32 sp2C;
@@ -1206,7 +1206,7 @@ extern s32 D_8682EE2C[];
 extern s32 D_86807EB0[];
 extern s32 D_86807EC0[3][3];
 extern s32 D_868074C0;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
@@ -2887,18 +2887,18 @@ extern s32 func_80001FF0(void);
 extern void func_80027EE0(u16);
 // PORT: main_pool_push_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 StageContext_Allocate(s32,s32,s32,s32,s32,s32);
-extern void func_8004C09C(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_8004C09C is declared in port_types.h
 extern void func_8004C8C0(s32);
 extern s32 func_87F08E3C(s32,s32);
-extern s32 func_8004D690(s32);
+// PORT: func_8004D690 is declared in port_types.h
 extern void func_87F06EAC(s32,s32 *,void *);
 extern void func_80047588(s32,s32);
 extern u8 *Asset_LoadToSegment(s32,u8 *,u8 *,s32);
 extern void func_87F00030(void);
 extern void func_87F01F34(void *);
 extern void func_86802740(void);
-extern void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 extern void Fragment56_RunSceneLoop(void);
 extern void func_80008574(void);
 extern void func_80047610(void);
@@ -2916,7 +2916,7 @@ extern s32 D_8682F2B0;
 extern u8 D_1000000;
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 D_86808558;
 extern void * D_86808590;
 extern s32 D_868086C0[];

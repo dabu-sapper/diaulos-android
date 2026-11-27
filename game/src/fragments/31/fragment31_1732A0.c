@@ -1,7 +1,7 @@
 #include "global.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void* Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 
 
 

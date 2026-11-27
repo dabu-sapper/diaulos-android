@@ -661,7 +661,7 @@ extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800495BC(s32, s32, const char *, ...);
 extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 void Fragment6_DrawAvailableEntryList(void *definition, u8 *state, s16 *origin) {
     s32 selected;
     s32 i;
@@ -876,8 +876,8 @@ void Fragment6_InitializeSelectionState(void *arg0, void *memory, s32 setup_addr
 }
 
 // PORT: main_pool_push_state is declared in main_pool.h
-extern void func_8004C09C(s32);
-extern void *func_8004D690(s32);
+// PORT: func_8004C09C is declared in port_types.h
+// PORT: func_8004D690 is declared in port_types.h
 extern void func_8004C8C0(s32);
 extern void WidgetTree_OpenMessagePanel_fragment4(void *);
 extern void func_8004C594(s32, s32);
@@ -1014,11 +1014,11 @@ extern void func_80055948(s32);
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
+// PORT: StageContext_Allocate is declared in port_types.h
 extern void func_80047588(s32, s32);
 extern void Fragment6_InitializeSelectionState(void *, void *, s32);
 extern void func_83101D74(void *);
-extern void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_81801794(void);

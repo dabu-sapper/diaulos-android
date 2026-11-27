@@ -16,8 +16,14 @@ void Audio_ThreadMain(void *unused) {
     osCreateMesgQueue(&D_80122AB4, &D_80122AB0, 1);
     osSendMesg(&D_80122A4C, (OSMesg)0x444F4E45, OS_MESG_NOBLOCK);
     osSendMesg(&D_80122AB4, (OSMesg)0x444F4E45, OS_MESG_NOBLOCK);
-    Audio_InitializeTaskState();
-    func_80025C50(2);
+    // PORT: the sound engine (the Ocarina of Time / Majora's Mask audio library) reaches its context by N64 offsets,
+    // which do not fit the host's pointers yet: until it is ported, the audio thread only follows the retraces
+    if (!Port_AudioEnabled()) {
+        D_80122A40 = 0;
+    } else {
+        Audio_InitializeTaskState();
+        func_80025C50(2);
+    }
     while (1) {
         func_80004F34((u8 *)&D_80122B20);
         profiler_log_thread4_time();
@@ -41,6 +47,9 @@ void Thread4_CreateThread(void) {
 }
 
 void func_8003539C(void) {
+    if (!Port_AudioEnabled()) { // PORT: see Audio_ThreadMain
+        return;
+    }
     func_80021BBC();
 }
 

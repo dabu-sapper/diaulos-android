@@ -293,7 +293,7 @@ void func_8830780C(unk_func_8830780C *arg0, s8 arg1) {
 }
 /* mkdraft:func_8830780C end */
 
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 // Tiles texture 6 of archive 264 over the rectangle (x, y, width, height),
 // with Gfx_SetScissorRect clipping to (clip_x, clip_y, clip_width, clip_height); the calls in

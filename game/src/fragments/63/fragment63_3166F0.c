@@ -110,7 +110,7 @@ void func_87E13248(void) {
 }
 
 extern s32 D_87E1ACA0;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_87F08E3C(s32, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
 extern void func_87E131D8(void *arg0);

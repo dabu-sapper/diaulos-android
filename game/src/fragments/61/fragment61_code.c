@@ -6,15 +6,15 @@ void Gfx_FreeDisplayListBuffers(void);
 void Gfx_InitDisplayListBuffers(s32, s32);
 void ModelAnim_SetEventFrame(u8*, s16);
 void func_80006158(void);
-void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 void func_80008574(void);
 void func_80027EE0(u16);
 void func_800280EC(void);
 u8* func_80047588(s32, s32);
 void func_80047610(void);
-s32 func_8004C09C(u16);
+// PORT: func_8004C09C is declared in port_types.h
 void func_8004C398(void);
-s32 func_8004D690(s32);
+// PORT: func_8004D690 is declared in port_types.h
 void func_80064D28(void);
 void func_87F06EAC(s32, u8*, u8*);
 void func_87F09EBC(u8*, s32);
@@ -22,7 +22,7 @@ void func_87F0D48C(u8*, void*, void*);
 s32 func_87F0F480(void*);
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
-void* StageContext_Allocate(s8, s8, s8, s8, s8, s32);
+// PORT: StageContext_Allocate is declared in port_types.h
 
 
 
@@ -284,7 +284,7 @@ extern void func_87F024F4(void *, void *, s32);
 extern void GeoNode_CreateContainer(s32, void *);
 extern void func_87F0252C(void *, void *, void *, s32);
 extern void func_8004C8C0(s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_87F08DF8(s32, f32, f32, s32);
 extern void func_8004DDF4(s32);
 #include "color_adjustment.h"
@@ -4005,7 +4005,7 @@ void func_86B0B608(s32 arg0) {
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 extern s32 D_86B0E7F4;
@@ -4107,7 +4107,7 @@ void func_86B0B9A0(void) {
 #ifdef VERSION_US
 extern u8 *D_8009491C;
 extern void GeoRender_ApplyMaterialState(void);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 * func_8004CA60(u8 *);
 extern Gfx * D_800D0510;
 extern s32 D_86B0E7F4;

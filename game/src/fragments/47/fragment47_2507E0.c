@@ -165,7 +165,7 @@ u8 *func_8600AAA4(s32 arg0) {
 
 extern s32 func_8004C8C0(s32);
 extern void func_87F061D0(void);
-s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 D_8600DE10;
 extern s32 D_8600DE14;
 extern s32 D_8600DE18;

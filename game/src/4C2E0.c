@@ -5,7 +5,7 @@
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
 s32 func_800356CC(s32 arg0);
-s32 func_8004C4A4(void);
+// PORT: func_8004C4A4 is declared in port_types.h
 extern u8 *func_800042C0(u8 *, u8 *, s32, s32);
 extern u8 D_801270B0;
 s32 func_8004B6E0(void) {
@@ -35,7 +35,7 @@ s32 func_8004B754(s32 a) {
     return r;
 }
 
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 void *func_8004B7A4(s32 arg0) {
     void *result = NULL;
     s32 value = func_8004B754(arg0);

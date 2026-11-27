@@ -10,8 +10,9 @@ void* Fragment_Load(s32, u8*, u8*);
 s32 func_80064C20(s32 arg0) {
     OSIntMask mask = osSetIntMask(OS_IM_NONE);
 
-    if ((*(volatile u32 *)0xA4600010 & 3) == 0) {
-        if ((*(volatile u32 *)0xB0000E38 & 0xFFFF) != 0x828A) {
+    // PORT: the PI is never busy here, and the cartridge word is read from the loaded ROM
+    if (1) {
+        if ((port_rom_read_u32(0xE38) & 0xFFFF) != 0x828A) {
             arg0 = -16;
         }
     }

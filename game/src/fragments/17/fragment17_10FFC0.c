@@ -80,7 +80,7 @@ void func_822006CC(F822006CC_Particle *arg0, s32 arg1, s32 arg2) {
     arg0->unkA = (s16)(s32)(D_80087E50[index] * radius + (f32)arg2);
 }
 
-extern s32 func_8004C990();
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 extern Gfx D_8220D7B0[];
@@ -289,7 +289,7 @@ s32 func_82200E04(struct Func82201460Record *arg0, s32 x, s32 y, u8 kind, s32 ar
 }
 
 extern u8 D_80094E38[];
-extern s32 func_8004C990();
+// PORT: func_8004C990 is declared in port_types.h
 extern Gfx *D_800D0510;
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -740,7 +740,7 @@ s32 func_82201D30(u8 *arg0) {
     return 1;
 }
 
-s32 func_8004C990();
+// PORT: func_8004C990 is declared in port_types.h
 extern s16 D_8220D788;
 extern u8 D_8220E368[];
 s32 func_82201EB4(s32 arg0, u8 *arg1) {
@@ -754,7 +754,7 @@ s32 func_82201EB4(s32 arg0, u8 *arg1) {
         if (temp_v1 == 0) {
             arg1[1] |= 4;
             sp18 = temp_v1;
-            func_8004C990(*(u16 *)(arg1 + 0x24), *(u16 *)(arg1 + 0x26), arg1);
+            func_8004C990(*(u16 *)(arg1 + 0x24), *(u16 *)(arg1 + 0x26)); // PORT: the decomp passed a third (unused) argument
         } else {
             *(u16 *)(arg1 + 2) &= 0xFFFD;
         }
@@ -811,7 +811,7 @@ void func_82201FBC(s32 x0, s32 y0, s32 x1, s32 y1) {
 
     Gfx_SetViewportDimensions(viewport, ((s16 *)dims)[2], ((s16 *)dims)[3]);
 
-    gSPViewport(D_800D0510++, (u32)viewport & 0x1FFFFFFF);
+    gSPViewport(D_800D0510++, PORT_PHYS(viewport));
 
     guOrtho(matrix, 0.5f, (u16)((s16 *)dims)[2] - 0.5f, (u16)((s16 *)dims)[3] - 0.5f, 0.5f, -2.0f,
             2.0f, 1.0f);
@@ -828,11 +828,11 @@ void func_82201FBC(s32 x0, s32 y0, s32 x1, s32 y1) {
     gDPSetRenderMode(D_800D0510++, 0x00504240, 0);
     gSPTexture(D_800D0510++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
     gSPPerspNormalize(D_800D0510++, 0xFFFF);
-    gSPMatrix(D_800D0510++, (u32)matrix & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-    gSPMatrix(D_800D0510++, (u32)&D_80094890 & 0x1FFFFFFF,
+    gSPMatrix(D_800D0510++, PORT_PHYS(matrix), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+    gSPMatrix(D_800D0510++, PORT_PHYS(&D_80094890),
               G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
     func_8004D1FC((u8 *)func_8004C990(14, 1));
-    gSPVertex(D_800D0510++, (u32)vertices & 0x1FFFFFFF, 4, 0);
+    gSPVertex(D_800D0510++, PORT_PHYS(vertices), 4, 0);
     gSP2Triangles(D_800D0510++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
 
@@ -1078,7 +1078,7 @@ s32 func_82202718(s32 arg0, u8 *arg1)
       if (func_8220158C(entry) != 0)
       {
         p = ((u8 *) (&D_8220E378)) + (index * 0x3C);
-        result = func_8004C990(*((u16 *) (arg1 + 0x24)), *((u16 *) (arg1 + 0x26)), (u8 *) var_a2);
+        result = func_8004C990(*((u16 *) (arg1 + 0x24)), *((u16 *) (arg1 + 0x26))); // PORT: the decomp passed a third (unused) argument
         *((s16 *) (arg1 + 8)) = (*((s16 *) (p + 0x20))) + (*((s16 *) (p + 0x38)));
         *((s16 *) (arg1 + 0xA)) = (*((s16 *) (p + 0x22))) + (*((s16 *) (p + 0x3A)));
         if (var_a2 != 0)
@@ -1321,8 +1321,8 @@ s32 func_82202E0C(s32 arg0, u8 *arg1) {
 }
 
 extern u8 D_8220E310[];
-extern u8 *func_8004C874(s32, s32);
-extern void func_8004C54C(s32, void *);
+// PORT: func_8004C874 is declared in port_types.h
+// PORT: func_8004C54C is declared in port_types.h
 typedef struct F82202FC8_Record { u8 pad0[5]; u8 type; u8 pad6[2]; u8 payload[12]; } F82202FC8_Record;
 extern u16 D_8220E4C0;
 s32 func_82202FC8(s32 arg0, u8 *arg1) {
@@ -1364,8 +1364,8 @@ s32 func_82202FC8(s32 arg0, u8 *arg1) {
 
 extern u8 D_8220EB60[];
 extern char D_8220E0C0[];
-extern void func_8004C54C(s32, void *);
-extern u8 * func_8004C874(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
+// PORT: func_8004C874 is declared in port_types.h
 extern u8 D_8220E310[];
 extern u16 D_8220E4C0;
 s32 func_822030BC(s32 arg0, u8 *arg1) {
@@ -1605,7 +1605,7 @@ void func_822037E4(void) {
 }
 /* mkdraft:func_822037E4 end */
 
-extern void *StageContext_GetCurrentImage(void);
+// PORT: StageContext_GetCurrentImage is declared in port_types.h
 extern void BgStage_DrawFrame(void);
 extern void func_81600F0C(s32, s16, s16, s16, s32);
 extern void Gfx_SetScissorRect(Gfx **, s32, s32, s16, s32);

@@ -2,7 +2,7 @@
 #include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void* Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 
 
 
@@ -21,7 +21,7 @@ void func_88222690(void) {
     D_880068B8 = 0;
 }
 
-extern void Util_Free(s32);
+// PORT: Util_Free is declared in port_types.h
 extern void Input_SetRepeatController(s32);
 extern s32 D_880068B4;
 extern s32 D_88234840;
@@ -191,7 +191,7 @@ extern s32 D_88234840;
 extern void func_880008B0(s16, s16, s16);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 extern void func_80049668(s32);
 extern void func_88000EC0(s8 *, s16, s32);
@@ -275,7 +275,7 @@ extern u8 D_8800ED50[];
 extern u8 D_88234758[];
 extern const char D_88234390[];
 extern s32 func_80049290(s32 font, s32 flags, const char *text);
-extern void *func_8004C874(s32 arg0, s32 arg1);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 
 // Allocates a 0x20-byte object at D_88234840 whose first word points at entry

@@ -49,7 +49,7 @@ void func_87E15874(f32 *arg0, f32 *arg1, f32 *arg2) {
 
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 void func_87E15920(s32 arg0, s32 arg1) {
@@ -70,7 +70,7 @@ void func_87E15920(s32 arg0, s32 arg1) {
 void func_87E15920_padding(void) {}
 
 s32 process_geo_layout(s32, s32 *);
-s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 s32 func_87F08E3C(s32, s32);
 extern u8 D_87E1B310;
 void func_87E15A08(void *arg0) {
@@ -613,7 +613,7 @@ s32 func_87E176A0(s32 arg0, s32 arg1) {
 
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 void func_87E176FC(s32 arg0, s32 arg1) {
@@ -696,7 +696,7 @@ extern u8 D_87E1EC70;
 extern void func_87F0C094(void *, f32, f32, f32, f32, s32, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
 extern s32 process_geo_layout(s32, s32 *);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_87E156A0(void *arg0);
 extern void func_87E15A08(void *arg0);
 extern s32 func_87F08E3C(s32, s32);

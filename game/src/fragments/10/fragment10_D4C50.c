@@ -2,7 +2,7 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 func_80008648(void);
-s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 void func_81600F0C(u8*, s16, s16, s16, s16);
 void func_81607408(void);
 void func_816098B0(void*, void*);
@@ -13,7 +13,7 @@ void BgStage_DrawFrame(void);
 
 #ifdef VERSION_US
 extern s32 func_8004C8C0(u16);
-extern s32 func_8004D690(s32);
+// PORT: func_8004D690 is declared in port_types.h
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
@@ -190,12 +190,12 @@ s32 func_828001FC(u8 *arg0)
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern s32 func_8004C09C(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_8004C09C is declared in port_types.h
 extern u8 *func_80047588(s32, s32);
 extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
-extern void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 extern void func_80008624(void);
 extern void func_800086A4(s32);
 extern void StageLoader_WaitForRetrace(void);

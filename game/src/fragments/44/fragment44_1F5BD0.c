@@ -111,7 +111,7 @@ extern void func_8AF05C10(void *);
 extern s32 func_8AF05E94(void *);
 extern void func_8AF05EE0(void *);
 extern void func_8004C8C0(s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 
 // Copies the pending table selection into D_8AF26570 and reinitializes the
 // 0xAB resource, then commits the selection to the current object. When

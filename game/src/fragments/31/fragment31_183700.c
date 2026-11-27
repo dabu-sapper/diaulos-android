@@ -2,7 +2,7 @@
 
 
 #ifdef VERSION_US
-extern void Util_Free(s32);
+// PORT: Util_Free is declared in port_types.h
 extern void func_8821CE40(s32);
 extern void func_8822EA80();
 extern void func_888002DC();
@@ -62,7 +62,7 @@ extern s32 D_882346F0;
 extern s32 D_882346F4;
 extern s32 D_88234724;
 void Input_SetRepeatController(s32);
-s32 Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 s32 func_80001FF0();
 s32 func_8004C4B0(s32);
 void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
@@ -429,7 +429,7 @@ typedef struct LabPCListExchangeMotion {
 extern s32 D_88234720;
 extern void *D_8800EF54;
 extern s8 **D_8823466C[];
-s32 Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern void func_800226C0(s32);
 extern void func_88232820(s32);
 
@@ -528,7 +528,7 @@ extern s32 D_80087200;
 extern s32 D_880068B4;
 extern s16 D_8800EF58;
 extern u8 D_88006020[];
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_88206508(s32, void *);
 extern void func_800226C0(s32);
 extern void func_88001900(void);
@@ -1027,7 +1027,7 @@ void func_88212A94(u8 column, u8 limit) {
 /* mkdraft:func_88212A94 end */
 
 extern s16 D_8800EF58;
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_80049064(s32, s32, s32, s32);
 extern void func_80048E30(s32, s16, s16, s32, s32);
 extern void func_800496A4(s32, s32);

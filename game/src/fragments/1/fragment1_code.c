@@ -12,12 +12,12 @@ void func_8004972C(s32, s32, s32, s32);
 void func_800497E4(s32, s32, s32, s32);
 void func_800498C4(void);
 void func_800499EC(void);
-void* func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 extern s32 D_835040D8;
@@ -438,7 +438,7 @@ void func_83501D3C(void) {
 }
 
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern s32 func_8004D19C();
 extern void func_800226C0(s32);
@@ -678,7 +678,7 @@ void func_83501DC0(void) {
 
 /* mkdraft:func_83502BFC begin */
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 extern s32 D_83503D34[4];

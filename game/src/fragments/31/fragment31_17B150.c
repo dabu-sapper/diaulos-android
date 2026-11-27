@@ -16,7 +16,7 @@ void Gfx_SetScissorRect(Gfx**, s16, s16, s16, s16);
 
 
 #ifdef VERSION_US
-extern void Util_Free(s32);
+// PORT: Util_Free is declared in port_types.h
 extern void func_888002DC(void);
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_8821CE40(s32);
@@ -114,7 +114,7 @@ extern s32 D_80087200;
 extern s32 D_882346F0;
 extern s32 D_880068B8;
 extern s32 D_880068B4;
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern s32 func_80049290(s32, s32, const char *);
 extern s32 func_80001FF0(void);
@@ -310,7 +310,7 @@ typedef struct {
     u8 index;
 } unk_func_88208FF0;
 
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern void func_800226C0(s32);
 extern s32 func_88207F18(s32, u8);
 extern void func_882322B8(void);
@@ -905,7 +905,7 @@ extern s32 func_880007B0(u8 *arg0);
 extern void func_88000EC0(s8 *arg0, s16 arg1, s32 arg2);
 extern void func_80049064(s32, s32, s32, s32);
 extern void func_800496A4(s32, s32);
-s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 
 // Byte view of D_88234700 for this function; the repo file already declares the
 // symbol with its field layout.
@@ -1048,7 +1048,7 @@ void func_8820AF54(void) {
 
 extern void func_80049064(s32, s32, s32, s32);
 extern void func_800496A4(s32, s32);
-s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern unk_D_88234700 *D_88234700;
 
 void func_8820B020(void) {

@@ -1443,14 +1443,14 @@ void func_8F8031F8(s32 id) {
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern s32 func_8005D8C0(void);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
+// PORT: StageContext_Allocate is declared in port_types.h
 extern s32 func_80047588(s32, s32);
-extern void func_8004C09C(s32);
+// PORT: func_8004C09C is declared in port_types.h
 extern void func_8004C4B0(s32);
 extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void func_8F8031F8(s32);
 extern void func_80057908(s32);
-extern void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_8F803130(void);

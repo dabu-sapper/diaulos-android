@@ -8,8 +8,8 @@ s32 Jpeg_DecodeMcus(void*, s16*, u32, u8, void*);
 // PORT: Memmap_GetFragmentBaseVaddr is declared in memmap.h
 // PORT: Memmap_RelocateFragment is declared in memmap.h
 void Sched_SubmitTask(void*, s32);
-void Util_Free(s32);
-void* Util_Malloc(s32);
+// PORT: Util_Free is declared in port_types.h
+// PORT: Util_Malloc is declared in port_types.h
 s32 func_8000204C(void);
 s32 func_80004BEC(u8*);
 void func_8000B780(u8*, void*, u8);
@@ -159,9 +159,9 @@ void Jpeg_BuildDspOutput(S1_unk_func_80003680_sp90* arg0, u8(arg1)[2][0x80], S1_
     arg0->unk_00 = 0;
     arg0->chromaSubsamplingMode = arg2->chromaSubsamplingMode;
     arg0->unk_04 = 1;
-    arg0->outputBufferA = (u32)&arg1[0] & 0x1FFFFFFF;
-    arg0->outputBufferB = (u32)&arg1[1] & 0x1FFFFFFF;
-    arg0->outputBufferC = (u32)&arg1[1] & 0x1FFFFFFF;
+    arg0->outputBufferA = PORT_PHYS(&arg1[0]);
+    arg0->outputBufferB = PORT_PHYS(&arg1[1]);
+    arg0->outputBufferC = PORT_PHYS(&arg1[1]);
 }
 
 typedef struct S1_UnkStruct80001380 S1_UnkStruct80001380;
@@ -298,7 +298,7 @@ void func_8000B6C0(void* src, void* dst);
 }
 
 extern OSMesgQueue D_800CD000;
-extern void Storage_QueueSramTransfer(s32, u8 *, s32, s32, OSMesgQueue *, s32);
+// PORT: Storage_QueueSramTransfer is declared in port_types.h
 void Dma_ReadChunks(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_s0;
     for (; arg2 > 0; arg2 -= var_s0) {
@@ -310,8 +310,8 @@ void Dma_ReadChunks(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-extern void Storage_QueueFlashTransfer(s32, s32, s16, OSMesgQueue *, s32);
-s32 func_80003E84(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+// PORT: Storage_QueueFlashTransfer is declared in port_types.h
+s32 func_80003E84(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) { // PORT: arg0 is the buffer (was s32)
     OSMesg message;
     while (arg2 > 0) {
         Storage_QueueFlashTransfer(arg3, arg0, (s16)arg1, &D_800CD000, 0);
@@ -328,7 +328,7 @@ s32 func_80003E84(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 s32 func_80003F54(s32 arg0) { return osFlashSectorErase(arg0 << 7); }
 
-extern void Dma_QueueRomRead(s32, u8 *, u8 *, s32, OSMesgQueue *, s32);
+// PORT: Dma_QueueRomRead is declared in port_types.h
 void func_80003F74(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     s32 remaining = arg2 - arg1;
     s32 chunk;
@@ -342,7 +342,7 @@ void func_80003F74(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     }
 }
 
-extern void Storage_QueueRomWrite(u8 *, u8 *, s32, OSMesgQueue *, s32);
+// PORT: Storage_QueueRomWrite is declared in port_types.h
 void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2) {
     s32 remaining = arg2 - arg1;
     s32 chunk;
@@ -375,8 +375,8 @@ typedef struct PresJpegHeader {
 // reset to just past the decoded bytes, or to its previous value on failure.
 // `src` is freed in every case. Sub-pool functions:
 //@src/3A00.c
-s32 func_800040D0(void *pool, void *src, PresJpegHeader *file, s32 side) {
-    s32 buffer;
+u8 *func_800040D0(void *pool, void *src, PresJpegHeader *file, s32 side) { // PORT: returns the buffer (was s32)
+    u8 *buffer;
     s32 previous_offset;
     s32 decoded_size;
 
@@ -387,15 +387,15 @@ s32 func_800040D0(void *pool, void *src, PresJpegHeader *file, s32 side) {
         previous_offset = *(s32 *)((u8 *)pool + 4);
         buffer = MainPool_AllocAligned(pool, file->outputSize + 0x100, 0x10);
     }
-    if (buffer != 0) {
+    if (buffer != NULL) {
         decoded_size = Jpeg_DecodeImage(buffer, func_800040C4((u8 *)file), (u8 *)file + file->dataOffset);
         if (decoded_size == 0) {
             if (pool == NULL) {
                 main_pool_try_free(buffer);
-                buffer = 0;
+                buffer = NULL;
             } else {
                 MainPool_ResetStateToOffset(pool, previous_offset);
-                buffer = 0;
+                buffer = NULL;
             }
         } else if (pool == NULL) {
             if (side == 0) {
@@ -409,9 +409,9 @@ s32 func_800040D0(void *pool, void *src, PresJpegHeader *file, s32 side) {
     return buffer;
 }
 
-u8 *func_800041E4(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3) {
+u8 *func_800041E4(void *arg0, u8 *arg1, u8 *arg2, s32 arg3) { // PORT: arg0 is a sub-pool state (was s32)
     u8 *result;
-    if (arg0 == 0) {
+    if (arg0 == NULL) {
         result = main_pool_alloc(*(s32 *)(arg2 + 0x10), arg3);
     } else {
         result = MainPool_AllocAligned(arg0, *(s32 *)(arg2 + 0x10), 0x10);
@@ -423,9 +423,9 @@ u8 *func_800041E4(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     return result;
 }
 
-u8 *func_80004254(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3, s32 arg4, s32 arg5) {
+u8 *func_80004254(void *arg0, u8 *arg1, u8 *arg2, s32 arg3, s32 arg4, s32 arg5) { // PORT: arg0 was s32
     u8 *result;
-    if (arg0 == 0) {
+    if (arg0 == NULL) {
         result = main_pool_alloc(arg4, arg5);
     } else {
         result = MainPool_AllocAligned(arg0, arg4, 0x10);
@@ -439,7 +439,7 @@ u8 *func_80004254(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3, s32 arg4, s32 arg5) {
 u8 *func_800042C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     u8 *header;
     u8 *data;
-    u8 *result;
+    u8 *result = NULL; // PORT: was left unset when an allocation failed
     s32 mode;
     if (arg2 == 0) {
         mode = 1;
@@ -449,16 +449,18 @@ u8 *func_800042C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     header = main_pool_alloc(0x18, mode);
     if (header != NULL) {
         func_80003F74(header, arg0, arg0 + 0x18, arg3);
-        if (*(u32 *)header == 0x50455253 && *(u32 *)(header + 4) == 0x2D535A50) {
+        if (PORT_BE32(*(u32 *)header) == 0x50455253 && PORT_BE32(*(u32 *)(header + 4)) == 0x2D535A50) { // PORT: BE
             data = main_pool_alloc(((arg1 - arg0) + 0xF) & ~0xF, mode);
             if (data != NULL) {
                 func_80003F74(data, arg0, arg1, arg3);
+                Port_FixPersHeader(data); // PORT
                 result = func_800041E4(0, data, data, arg2);
             }
-        } else if (*(u32 *)header == 0x50524553 && *(u32 *)(header + 4) == 0x4A504547) {
+        } else if (PORT_BE32(*(u32 *)header) == 0x50524553 && PORT_BE32(*(u32 *)(header + 4)) == 0x4A504547) { // PORT
             data = main_pool_alloc(((arg1 - arg0) + 0xF) & ~0xF, mode);
             if (data != NULL) {
                 func_80003F74(data, arg0, arg1, arg3);
+                Port_FixPresJpegHeader(data); // PORT
                 result = func_800040D0(0, data, data, arg2);
             }
         } else {
@@ -469,7 +471,7 @@ u8 *func_800042C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     return result;
 }
 
-u8 *func_80004458(s32 arg0, u8 *arg1, u8 *arg2) {
+u8 *func_80004458(void *arg0, u8 *arg1, u8 *arg2) { // PORT: arg0 is a sub-pool state (was s32)
     u8 *header;
     u8 *data;
     u8 *result;
@@ -477,16 +479,18 @@ u8 *func_80004458(s32 arg0, u8 *arg1, u8 *arg2) {
     header = main_pool_alloc(0x18, 1);
     if (header != NULL) {
         func_80003F74(header, arg1, arg1 + 0x18, 0);
-        if (*(u32 *)header == 0x50455253 && *(u32 *)(header + 4) == 0x2D535A50) {
+        if (PORT_BE32(*(u32 *)header) == 0x50455253 && PORT_BE32(*(u32 *)(header + 4)) == 0x2D535A50) { // PORT: BE
             data = main_pool_alloc(((arg2 - arg1) + 0xF) & ~0xF, 1);
             if (data != NULL) {
                 func_80003F74(data, arg1, arg2, 0);
+                Port_FixPersHeader(data); // PORT
                 result = func_800041E4(arg0, data, data, -1);
             }
-        } else if (*(u32 *)header == 0x50524553 && *(u32 *)(header + 4) == 0x4A504547) {
+        } else if (PORT_BE32(*(u32 *)header) == 0x50524553 && PORT_BE32(*(u32 *)(header + 4)) == 0x4A504547) { // PORT
             data = main_pool_alloc(((arg2 - arg1) + 0xF) & ~0xF, 1);
             if (data != NULL) {
                 func_80003F74(data, arg1, arg2, 0);
+                Port_FixPresJpegHeader(data); // PORT
                 result = func_800040D0(arg0, data, data, -1);
             }
         } else {
@@ -499,7 +503,7 @@ u8 *func_80004458(s32 arg0, u8 *arg1, u8 *arg2) {
 
 // PORT: Memmap_GetSegmentBaseVaddr is declared in memmap.h
 // PORT: Memmap_ClearSegmentMemmap is declared in memmap.h
-void func_800045E0(void *base_addr, u32 addr) {
+void func_800045E0(void *base_addr, intptr_t addr) { // PORT: the pool block's arg (was u32)
     u32 sp1C;
     uintptr_t temp_a0; // PORT: a host pointer (was s32)
     if ((addr & 0xFF000000) == 0x82000000) {
@@ -512,7 +516,7 @@ void func_800045E0(void *base_addr, u32 addr) {
 }
 
 extern u8 *func_800042C0(u8 *, u8 *, s32, s32);
-extern void func_800045E0(void *, u32);
+extern void func_800045E0(void *, intptr_t);
 u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3) {
     u8 *vaddr = func_800042C0(rom_start, rom_end, arg3, 0);
     if (vaddr != NULL && id > 0) {
@@ -522,7 +526,7 @@ u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3) {
     return vaddr;
 }
 
-void func_800046C0(void *base_addr, u32 addr) { // PORT: base_addr is a host pointer (was u32)
+void func_800046C0(void *base_addr, intptr_t addr) { // PORT: base_addr is a host pointer (was u32)
     u32 sp1C;
 
     if ((addr & 0xFF000000) == 0x81000000) {
@@ -612,11 +616,63 @@ struct S1_BinArchive {
         };
         s32 raw;
     };
-    /* 0x04 */ u32 romStart; // BinArchive_Open's romStart, kept for on-demand file loads
+    /* 0x04 */ u32 romStart; // BinArchive_Open's romStart, kept for on-demand file loads (PORT: a ROM offset)
     /* 0x08 */ u32 total_size;
     /* 0x0C */ u32 num_files;
 };
-S1_BinArchive* BinArchive_Open(u8* romStart, u8* romEnd, s32 arg2, s32 arg3) {
+// PORT: archive headers and file tables are big-endian words; the first holds two u16 (flags, fragment id)
+static void BinArchive_SwapHeader(S1_BinArchive *a) {
+    u8 *b = (u8 *)a;
+    u16 flags = (u16)((b[0] << 8) | b[1]);
+    u16 id = (u16)((b[2] << 8) | b[3]);
+
+    a->flags = flags;
+    a->fragmentModuleId = id;
+    Port_SwapWords((u32 *)a + 1, 3);
+}
+
+static void BinArchive_SwapTable(S1_BinArchive *a) {
+    Port_SwapWords((u32 *)a + 4, a->num_files * 4);
+}
+
+// PORT: a file table entry keeps the loaded copy of its file in a 32-bit word: host pointers go through handles
+#define PORT_HANDLE_MAX 0x10000
+static void *sPortHandlePtrs[PORT_HANDLE_MAX];
+static u32 sPortHandleCount = 1;
+
+u32 Port_PtrToHandle(void *p) {
+    u32 i;
+
+    if (p == NULL) {
+        return 0;
+    }
+    for (i = sPortHandleCount - 1; i >= 1; i--) {
+        if (sPortHandlePtrs[i] == p) {
+            return i;
+        }
+    }
+    if (sPortHandleCount >= PORT_HANDLE_MAX) {
+        return 0;
+    }
+    sPortHandlePtrs[sPortHandleCount] = p;
+    return sPortHandleCount++;
+}
+
+void *Port_HandleToPtr(u32 h) {
+    return (h != 0 && h < sPortHandleCount) ? sPortHandlePtrs[h] : NULL;
+}
+
+void Port_FixPersHeader(void *h) {
+    Port_SwapWords((u32 *)h + 2, 4);
+}
+
+void Port_FixPresJpegHeader(void *h) {
+    Port_SwapWords((u32 *)h + 2, 2);
+}
+
+void *BinArchive_Open(void *romStartArg, void *romEndArg, s32 arg2, s32 arg3) { // PORT: types as in port_types.h
+    u8 *romStart = romStartArg;
+    u8 *romEnd = romEndArg;
     S1_BinArchive* ret = NULL;
     u32 sp28;
     u32 sp28_2;
@@ -627,6 +683,8 @@ S1_BinArchive* BinArchive_Open(u8* romStart, u8* romEnd, s32 arg2, s32 arg3) {
             newaddr = func_800042C0(romStart, romEnd, 0, 0);
             ret = newaddr;
             if (newaddr != NULL) {
+                BinArchive_SwapHeader(ret); // PORT
+                BinArchive_SwapTable(ret); // PORT
                 newaddr[0] |= 1;
             }
             break;
@@ -635,11 +693,14 @@ S1_BinArchive* BinArchive_Open(u8* romStart, u8* romEnd, s32 arg2, s32 arg3) {
             newaddr = func_800042C0(romStart, romStart + 0x20, 0, 0);
             ret = newaddr;
             if (newaddr != NULL) {
+                BinArchive_SwapHeader(ret); // PORT
                 sp28 = (ret->num_files * 0x10) + 0x10;
                 main_pool_try_free(ret);
                 newaddr = func_800042C0(romStart, romStart + sp28, 0, 0);
                 ret = newaddr;
                 if (newaddr != NULL) {
+                    BinArchive_SwapHeader(ret); // PORT
+                    BinArchive_SwapTable(ret); // PORT
                     *newaddr |= 2;
                     if (arg3 == 1) {
                         *newaddr |= 4;
@@ -652,10 +713,15 @@ S1_BinArchive* BinArchive_Open(u8* romStart, u8* romEnd, s32 arg2, s32 arg3) {
             newaddr = func_800042C0(romStart, romStart + 0x20, 1, 0);
             ret = newaddr;
             if (newaddr != NULL) {
+                BinArchive_SwapHeader(ret); // PORT
                 sp28_2 = (ret->num_files * 0x10) + 0x10;
                 main_pool_try_free(ret);
                 newaddr = func_800042C0(romStart, romStart + sp28_2, 1, 0);
                 ret = newaddr;
+                if (newaddr != NULL) { // PORT
+                    BinArchive_SwapHeader(ret);
+                    BinArchive_SwapTable(ret);
+                }
                 if ((newaddr != NULL) && (arg3 == 1)) {
                     *newaddr |= 4;
                 }
@@ -664,31 +730,32 @@ S1_BinArchive* BinArchive_Open(u8* romStart, u8* romEnd, s32 arg2, s32 arg3) {
     }
 
     if (ret != NULL) {
-        ret->romStart = romStart;
+        ret->romStart = (u32)(uintptr_t)romStart; // PORT: a ROM offset, which fits
     }
 
     return ret;
 }
 
-void func_800049B8(void) {
-    main_pool_try_free(PORT_MISSING_ARG);
+// PORT: the decomp writes these wrappers without parameters; they pass a0..a2 through
+void func_800049B8(void *archive) {
+    main_pool_try_free(archive);
 }
 
 struct S1_BinArchive;
 struct S1_BinArchiveFile4420;
 extern u8 * func_800042C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3);
-extern u8 * func_80004458(s32 arg0, u8 *arg1, u8 *arg2);
+extern u8 * func_80004458(void *arg0, u8 *arg1, u8 *arg2);
 u8 *func_800049D8(S1_MainPoolState *arg0, struct S1_BinArchive *arg1, struct S1_BinArchiveFile4420 *arg2) {
     UNUSED s32 pad;
     u8 *start;
     u8 *end;
     u8 *result;
-    start = (u8 *)(*(u32 *)arg2 + *(u32 *)((u8 *)arg1 + 4));
+    start = (u8 *)(uintptr_t)(*(u32 *)arg2 + *(u32 *)((u8 *)arg1 + 4)); // PORT: ROM offsets
     end = start + *(u32 *)((u8 *)arg2 + 4);
     if (arg0 == NULL) {
         result = func_800042C0(start, end, 0, 0);
     } else {
-        result = func_80004458((s32)arg0, start, end);
+        result = func_80004458(arg0, start, end);
     }
     return result;
 }
@@ -714,37 +781,38 @@ s32 file_number;
         if (archive->flags & 1) {
             result = (u8 *)archive + file->offset;
         } else if (!(archive->flags & 4) && file->cachedPtr != 0) {
-            result = (u8 *)file->cachedPtr;
+            result = Port_HandleToPtr(file->cachedPtr); // PORT: a handle (Port_PtrToHandle)
         } else {
             result = func_800049D8(poolState, archive, file);
             if (result != NULL) {
-                if (*(u32 *)(result + 8) == 0x46524147 && *(u32 *)(result + 0xC) == 0x4D454E54) {
+                if (PORT_BE32(*(u32 *)(result + 8)) == 0x46524147 && PORT_BE32(*(u32 *)(result + 0xC)) == 0x4D454E54) {
                     if (poolState == NULL) {
                         func_80004718(archive->fragmentModuleId, result);
                     } else {
                         func_800047B0(poolState, archive->fragmentModuleId, (S1_Fragment *)result);
                     }
                 }
-                file->cachedPtr = (u32)result;
+                file->cachedPtr = Port_PtrToHandle(result); // PORT: was (u32)result
             }
         }
     }
     return result;
 }
 
-void *func_80004B4C(s32 arg0, s32 arg1) {
+void *func_80004B4C(void *arg0, s32 arg1) { // PORT: arg0 is the archive (was s32)
     return func_80004A40(NULL, (S1_BinArchive *)arg0, arg1);
 }
 
-void func_80004B78(void) {
-    func_80004A40();
+void *func_80004B78(void *poolState, void *archive, s32 file_number) {
+    return func_80004A40(poolState, archive, file_number);
 }
 
-typedef struct { u32 offset; u32 size; s32 cachedPtr; u32 pad; } BinFile;
+typedef struct { u32 offset; u32 size; u32 cachedPtr; u32 pad; } BinFile;
 typedef struct { u32 raw0; u32 romStart; u32 total_size; u32 num_files; BinFile files[1]; } BinArchive;
-s32 BinArchive_GetCachedFile(BinArchive *archive, s32 file_number) {
-    s32 result = 0;
-    if ((u32)file_number < archive->num_files) result = archive->files[file_number].cachedPtr;
+void *BinArchive_GetCachedFile(void *archiveArg, s32 file_number) { // PORT: returns the pointer (was s32)
+    BinArchive *archive = archiveArg;
+    void *result = NULL;
+    if ((u32)file_number < archive->num_files) result = Port_HandleToPtr(archive->files[file_number].cachedPtr);
     return result;
 }
 #endif

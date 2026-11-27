@@ -74,7 +74,7 @@ void func_86408D4C(void)
 /* mkdraft:func_86408F84 begin */
 extern void *D_8009491C;
 extern Gfx *D_800D0510;
-extern void *func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void *func_8004CA60(void *);
 extern void GeoRender_ApplyMaterialState(void);
 extern u8 D_864095D0[];
@@ -173,7 +173,7 @@ typedef struct unk_func_86409280 {
     /* 0x12A4 */ unk_func_86409280_record unk_12A4[12];
     /* 0x1364 */ s32 unk_1364;
 } unk_func_86409280;
-extern void *func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h

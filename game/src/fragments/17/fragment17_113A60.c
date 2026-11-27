@@ -233,7 +233,7 @@ extern u8 D_8220DBAC[];
 extern u8 D_8220DBB0[];
 extern u8 D_8220DBB4[];
 
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GfxImage_SetRenderTarget(Gfx **, s32, s32, u8 *);
 extern void func_80045DB4(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);

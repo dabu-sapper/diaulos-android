@@ -87,9 +87,9 @@ void GfxImage_SetRenderTarget(Gfx **displayList, GfxImage *image) {
     gDPPipeSync(list++);
     if (image->depth_p != 0) {
         gDPSetDepthSource(list++, G_ZS_PIXEL);
-        gDPSetDepthImage(list++, (u32)(((GfxImage *)image->depth_p))->img_p & 0x1FFFFFFF);
+        gDPSetDepthImage(list++, PORT_PHYS((((GfxImage *)image->depth_p))->img_p));
     }
-    gDPSetColorImage(list++, image->fmt, image->size, image->width, (u32)image->img_p & 0x1FFFFFFF);
+    gDPSetColorImage(list++, image->fmt, image->size, image->width, PORT_PHYS(image->img_p));
     D_80087220 = (S1_unk_D_80068BB0 *)image;
     Gfx_SetScissorRect(&list, 0, 0, image->width, image->height);
     *displayList = list;
@@ -101,13 +101,13 @@ void GfxImage_FillRectangle(Gfx **displayList, s32 x, s32 y, s32 width, s32 heig
         gDPPipeSync(list++);
         gDPSetCycleType(list++, G_CYC_FILL);
         gDPSetRenderMode(list++, G_RM_NOOP, G_RM_NOOP2);
-        if (((S1_unk_D_80068BB0 *)(u32)D_80087220)->depth_p != 0) {
-            S1_unk_D_80068BB0 *depth = (S1_unk_D_80068BB0 *)((S1_unk_D_80068BB0 *)(u32)D_80087220)->depth_p;
-            gDPSetColorImage(list++, depth->fmt, depth->size, depth->width, (u32)depth->img_p & 0x1FFFFFFF);
+        if (((S1_unk_D_80068BB0 *)D_80087220)->depth_p != 0) {
+            S1_unk_D_80068BB0 *depth = (S1_unk_D_80068BB0 *)((S1_unk_D_80068BB0 *)D_80087220)->depth_p;
+            gDPSetColorImage(list++, depth->fmt, depth->size, depth->width, PORT_PHYS(depth->img_p));
             gDPSetFillColor(list++, 0xFFFCFFFC);
             gDPFillRectangle(list++, x, y, x + width - 1, y + height - 1);
             gDPPipeSync(list++);
-            gDPSetColorImage(list++, ((S1_unk_D_80068BB0 *)(u32)D_80087220)->fmt, ((S1_unk_D_80068BB0 *)(u32)D_80087220)->size, ((S1_unk_D_80068BB0 *)(u32)D_80087220)->width, (u32)((S1_unk_D_80068BB0 *)(u32)D_80087220)->img_p & 0x1FFFFFFF);
+            gDPSetColorImage(list++, ((S1_unk_D_80068BB0 *)D_80087220)->fmt, ((S1_unk_D_80068BB0 *)D_80087220)->size, ((S1_unk_D_80068BB0 *)D_80087220)->width, PORT_PHYS(((S1_unk_D_80068BB0 *)D_80087220)->img_p));
         }
         gDPPipeSync(list++);
         gDPSetFillColor(list++, (color << 16) | color);
@@ -123,11 +123,11 @@ void GfxImage_ClearDepthRectangle(Gfx **displayList, s32 x, s32 y, s32 width, s3
         gDPPipeSync(list++);
         gDPSetCycleType(list++, G_CYC_FILL);
         gDPSetRenderMode(list++, G_RM_NOOP, G_RM_NOOP2);
-        gDPSetColorImage(list++, depth->fmt, depth->size, depth->width, (u32)depth->img_p & 0x1FFFFFFF);
+        gDPSetColorImage(list++, depth->fmt, depth->size, depth->width, PORT_PHYS(depth->img_p));
         gDPSetFillColor(list++, 0xFFFCFFFC);
         gDPFillRectangle(list++, x, y, x + width - 1, y + height - 1);
         gDPPipeSync(list++);
-        gDPSetColorImage(list++, D_80087220->fmt, D_80087220->size, D_80087220->width, (u32)D_80087220->img_p & 0x1FFFFFFF);
+        gDPSetColorImage(list++, D_80087220->fmt, D_80087220->size, D_80087220->width, PORT_PHYS(D_80087220->img_p));
         *displayList = list;
     }
 }

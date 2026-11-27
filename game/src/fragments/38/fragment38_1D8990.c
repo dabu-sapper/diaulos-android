@@ -51,12 +51,12 @@ typedef struct LabPCMessageDialog {
 extern s32 func_800472B8(s32);
 extern void func_88002820(s16,s16,s8,u8 **,u16,s16,LabPCTextMask *);
 extern void func_880009A8(s32,s16,s16,s16,s16,s16,s16);
-extern void *func_8004C874(s32,s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern u8 *func_88002AA8(u8 *,s32,u8 **,u16,s32,s16,s16,s16,s16,s16,s16,s32,s16,void *);
 extern u8 func_88004804(s32,s32,s16,s16,s32,s32,u8,u8,u8,s32 *,s32 *,s32 *,s32 *,u8,u8);
 extern s8 *HAL_Strcpy(s8 *,s8 *);
-extern void *Util_Malloc(s32);
-extern void Util_Free(s32);
+// PORT: Util_Malloc is declared in port_types.h
+// PORT: Util_Free is declared in port_types.h
 extern void Input_SetRepeatController(s32);
 extern void func_88001900(void);
 extern u8 D_88006020[];

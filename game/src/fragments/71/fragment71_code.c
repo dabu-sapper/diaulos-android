@@ -4,7 +4,7 @@
 #ifdef VERSION_US
 extern void func_800476A0(void *, s32);
 extern void func_800476FC(void *, s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_80047738(s32, s32, s32, s32);
 extern void func_80054210(void *);
 extern void func_8005487C(void *);
@@ -45,7 +45,7 @@ extern void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_800497E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
-extern void *func_8004C874(s32 arg0, s32 arg1);
+// PORT: func_8004C874 is declared in port_types.h
 
 extern s8 D_8F300E3C;
 extern s8 D_8F300E44;
@@ -466,15 +466,15 @@ void func_8F300CAC(void) {
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_8004C09C(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_8004C09C is declared in port_types.h
 extern void func_8004C4B0(s32);
 extern void func_8004C8C0(s32);
 extern void func_80047588(s32, s32);
 extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void func_80055A34(void);
 extern void func_8F300020(void);
-extern void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 extern void func_8F300CAC(void);
 extern void func_80008574(void);
 extern void func_80055028(void);

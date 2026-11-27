@@ -68,7 +68,7 @@ typedef struct ModelPreviewState {
     u8 selection[8];
 } ModelPreviewState;
 // PORT: main_pool_alloc is declared in main_pool.h
-extern void *func_800071A4(s32, s32, s32, s32, s32);
+// PORT: func_800071A4 is declared in port_types.h
 extern void GfxImage_AttachDepthBuffer(u8 *, u8 *);
 ModelPreviewState *ModelPreview_Create(void *resource, s32 width, s32 height) {
     ModelPreviewState *state;

@@ -9,7 +9,7 @@ void func_8003F1DC(void*);
 #ifdef VERSION_US
 /* mkdraft:func_87E18410 begin */
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];

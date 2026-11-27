@@ -45,7 +45,7 @@ extern Gfx* D_800D0510;
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void* process_geo_layout(void*, void*);
 extern void func_8004C8C0(s32);
-extern void* func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void* func_8004CA60(void*);
 extern Gfx* func_87F08E3C(void*, s32);
 extern void func_87F0252C(void*, F52Group*, F52Item*, s32);

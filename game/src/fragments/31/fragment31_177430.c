@@ -57,7 +57,7 @@ extern u8 *D_882346D0[];
 extern s16 D_882346C8;
 extern u16 D_882346CA;
 extern s32 func_88002958(u8 **, u16, s32, s16);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 
 void func_882041F0(void) {
     // Four bytes at 0x88234694 that menu->unk10 points at; as a function-scope
@@ -108,7 +108,7 @@ extern void func_8820C258(void);
 extern void func_88213530(void);
 extern void func_882041E0(void);
 extern void Input_SetRepeatController(s32);
-extern void Util_Free(void *);
+// PORT: Util_Free is declared in port_types.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern s32 D_80087200;
 extern s32 D_88234560;

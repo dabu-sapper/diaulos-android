@@ -84,7 +84,7 @@ void func_82D02D00(void) {
 }
 
 /* Legacy resource-selection calls use default argument promotions. */
-extern s32 func_8004C990();
+// PORT: func_8004C990 is declared in port_types.h
 void func_82D02D20(s32 arg0, s32 arg1)
 {
   s32 temp_a2;
@@ -93,7 +93,7 @@ void func_82D02D20(s32 arg0, s32 arg1)
   new_var = 0xFFFF;
   temp_a2 = arg0 & new_var;
   temp_a3 = arg1 & new_var;
-  func_8004D1FC(func_8004C990(temp_a2, temp_a3, temp_a2, temp_a3));
+  func_8004D1FC(func_8004C990(temp_a2, temp_a3) /* PORT: two extra arguments dropped */);
 }
 
 void func_82D02D5C(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
@@ -101,7 +101,7 @@ void func_82D02D5C(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     func_8004D19C((s32)arg0, (s32)arg1, value, 0, 0);
 }
 
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 extern s32 func_8004CA38(u8 *);
@@ -275,7 +275,7 @@ extern void Ui_DrawAnimatedTextureMarker(s32, s32);
 extern void func_80049064(s32, s32, s32, s32);
 extern void func_800496A4(s32, s32);
 extern void func_800498C4(void);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_800499EC(void);
 extern void func_8004972C(s32, s32, s32, s32);
 extern u8 D_82D06FA0[];
@@ -506,7 +506,7 @@ extern void Ui_DrawAnimatedTextureMarker(s32, s32);
 extern void func_80049064(s32, s32, s32, s32);
 extern void func_800496A4(s32, s32);
 extern void func_800498C4(void);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 void func_82D049A0(void *arg0) {
     Fragment82MenuRow *row = arg0;
     Fragment82MenuLabels *labels = row->data;
@@ -1242,7 +1242,7 @@ extern u16 D_82D23D90, D_82D23D92, D_82D23D94;
 extern char D_82D0732C[];
 extern s32 func_80049148(s32, s32, void *);
 extern s32 func_800472E0(void *);
-extern void func_8004C09C(s32);
+// PORT: func_8004C09C is declared in port_types.h
 extern void func_82D02C98(void);
 extern void func_82D02D00(void);
 void func_82D06D50(void) {

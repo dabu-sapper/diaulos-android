@@ -170,6 +170,9 @@ s32 osFlashSectorErase(u32 page_num);
 // A call site that passes fewer arguments than the callee takes (tools/fix_arg_counts.py): on the N64 the callee read
 // whatever its argument registers held. Audit each use against the disassembly.
 #define PORT_MISSING_ARG 0
+// An address for the RSP/RDP. The N64 masks a KSEG0 address to a physical one (& 0x1FFFFFFF); the host renderer takes
+// the host pointer as it is.
+#define PORT_PHYS(x) ((uintptr_t)(x))
 // The decomp's compile-time struct size checks (typedef char X[sizeof(T) == N ? 1 : -1]) hold for the N64's 32-bit
 // layout; on a 64-bit host a struct holding pointers is larger, so the check passes there (1) instead of failing (-1).
 #define PORT_N64_LAYOUT_CHECK 1

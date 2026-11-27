@@ -57,7 +57,7 @@ void func_8822C374(s32 arg0) {
 
 extern u8 **D_88234920;
 extern void func_80049064(s32, s32, s32, const char *);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_8800005C(void);
 
 void func_8822C4A0(void) {
@@ -96,7 +96,7 @@ void func_8822C53C(void) {
     D_88234714 = 1;
 }
 
-extern void Util_Free(s32);
+// PORT: Util_Free is declared in port_types.h
 extern s32 D_880068B4;
 extern u8 **D_88234920;
 void func_8822C570(void) {
@@ -151,7 +151,7 @@ void func_8822C6AC(void) {
     LabPC_DrawSelectableTextList(*D_88234920, (u8 *)D_88234920 + 0x18);
 }
 
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
 extern u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8, s32 *, s32 *, s32 *, s32 *, u8, u8);
 extern u8 D_8800ED50[];
@@ -352,7 +352,7 @@ extern s32 D_882345D0;
 extern s32 D_88234930;
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 extern void func_88000EC0(s8 *, s16, s32);
 extern void func_80049628(s32, s32, s32);

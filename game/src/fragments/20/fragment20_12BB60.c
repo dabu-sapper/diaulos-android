@@ -23,7 +23,7 @@ typedef struct {
 } RecordTrail;
 typedef char RecordTrailSize[sizeof(RecordTrail) == 2068 ? 1 : PORT_N64_LAYOUT_CHECK];
 extern void func_82603D70(RecordTrail *, s32, s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern Gfx *D_800D0510;
 extern Gfx D_80094E78[];

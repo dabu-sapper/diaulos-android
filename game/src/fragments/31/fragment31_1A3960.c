@@ -2,7 +2,7 @@
 #include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void* Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8, s32*, s32*, s32*, s32*, u8, u8);
 s32 func_882304B0(u8*, u8);
 
@@ -22,7 +22,7 @@ extern s32 D_882346F4;
 extern u32 D_882349A0;
 void func_88001900(void);
 extern s32 D_880068B4;
-void Util_Free(s32 arg0);
+// PORT: Util_Free is declared in port_types.h
 void func_88230708(void) {
     if ((*(s32 *)((u8 *)(D_882349A0) + (0xE4))) != 0) {
         func_88001900();
@@ -35,8 +35,8 @@ void func_88230708(void) {
 }
 
 extern void func_800226C0(s32);
-extern s32 func_8004C54C(s32 index,s32 value);
-extern void *func_8004C874(s32 arg0, s32 arg1);
+// PORT: func_8004C54C is declared in port_types.h
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80063754(s32 arg0);
 extern void func_88002720(void *, u16, void *);
 extern void func_88004990(u8, s32);
@@ -119,7 +119,7 @@ void func_882309B0(void) {
 extern void func_88214330();
 extern u32 D_882349B0;
 void func_88001900(void);
-void Util_Free(s32 arg0);
+// PORT: Util_Free is declared in port_types.h
 void func_882309D8(void) {
     if ((*(s32 *)((u8 *)(D_882349B0) + (0xE8))) != 0) {
         func_88001900();
@@ -172,8 +172,8 @@ extern u8 D_8800EE80[];
 extern u8 D_8800EECC[];
 extern void D_88000E4C(void);
 extern u8 *D_88234620;
-extern void Util_Free(s32 arg0);
-extern s32 func_8004C54C(s32 index,s32 value);
+// PORT: Util_Free is declared in port_types.h
+// PORT: func_8004C54C is declared in port_types.h
 extern void func_882309B0(void);
 extern void func_882309D8(void);
 extern void func_88230A88(void);

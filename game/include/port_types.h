@@ -1,0 +1,81 @@
+/* PORT: host types for N64 records that several files share and that hold pointers. The decomp spells them as
+ * byte offsets and s32 words, which only works with 32-bit pointers. */
+#ifndef PORT_TYPES_H
+#define PORT_TYPES_H
+
+#include <stdint.h>
+
+/* A frame for the display worker (game/src/dp_intro.c: Display_QueueFramebufferRequest) */
+typedef struct DisplayFrameRequest {
+    /* 0x0 */ u8 b[4];     // buffer mode, video mode A, video mode B, buffer index
+    /* 0x4 */ void *dl;    // display list (data_ptr of the task)
+    /* 0x8 */ u32 dlSize;
+    /* 0xC */ uintptr_t c; // frame id, or the framebuffer (struct FramebufferInfo *) in the crash-screen request
+} DisplayFrameRequest;
+
+/* The stage context (game/src/8470.c, StageContext_Allocate): 0x24 bytes on the N64, the images are pointers */
+typedef struct StageContextRecord {
+    /* 0x00 */ s16 width, height, left, right, top, bottom;
+    /* 0x0C */ s8 resolution, mode, imageCount, depthFlag, type;
+    /* 0x11 */ u8 fadeMode, duration, progress;
+    /* 0x14 */ u16 clearColor;
+    /* 0x16 */ s8 currentImage, status;
+    /* 0x18 */ void *images[3];
+} StageContextRecord;
+
+/* A request for the storage thread (game/src/7140.c): ROM, SRAM and flash transfers. 0x2C bytes on the N64. */
+typedef struct StorageRequest {
+    /* 0x00 */ u8 command; // 0xF0 ROM read, 0xF2/0xF3 SRAM read/write, 0xF4 ROM write, 0xF5/0xF6 flash read/write
+    /* 0x01 */ u8 pad01[0x1B];
+    /* 0x1C */ u32 devAddr;
+    /* 0x20 */ void *dramAddr;
+    /* 0x24 */ s32 size;
+    /* 0x28 */ OSMesgQueue *replyQueue;
+} StorageRequest;
+s32 Dma_QueueRomRead(s32 arg0, void *dram, uintptr_t devAddr, s32 size, OSMesgQueue *reply, s32 jam);
+s32 Storage_QueueRomWrite(void *dram, uintptr_t devAddr, s32 size, OSMesgQueue *reply, s32 jam);
+s32 Storage_QueueSramTransfer(s32 write, void *dram, uintptr_t devAddr, s32 size, OSMesgQueue *reply, s32 jam);
+s32 Storage_QueueFlashTransfer(s32 write, void *dram, s16 page, OSMesgQueue *reply, s32 jam);
+void *Util_Malloc(s32 size);
+void Util_Free(void *addr);
+
+/* game/src/8470.c and game/src/dp_intro.c */
+StageContextRecord *StageContext_Allocate(s8 resolution, s8 mode, s8 imageCount, s8 depthFlag, s8 type, s32 allocate);
+void func_80008514(void *context);
+void *func_80008494(void);
+void *StageContext_GetCurrentImage(void);
+void Display_QueueFramebufferRequest(void *request);
+void *func_800071A4(s32 fmt, s32 size, s32 width, s32 height, s32 side);
+
+/* src/port/stubs.c: whether the sound engine runs (PORT_AUDIO=1; off until it is ported) */
+int Port_AudioEnabled(void);
+
+
+/* game/src/4420.c: ROM archives (a 0x10-byte header and 0x10-byte file entries) and the loaders */
+void *BinArchive_Open(void *romStart, void *romEnd, s32 mode, s32 noCache);
+void func_800049B8(void *archive);
+void *func_80004B4C(void *archive, s32 file_number);
+void *func_80004B78(void *poolState, void *archive, s32 file_number);
+void *BinArchive_GetCachedFile(void *archive, s32 file_number);
+u32 Port_PtrToHandle(void *p);
+void *Port_HandleToPtr(u32 h);
+void Port_FixPersHeader(void *h);
+void Port_FixPresJpegHeader(void *h);
+
+
+/* game/src/4CC20.c: the resource manager (text, textures, images, icons and model archives) */
+void *func_8004C09C(u16 flags);
+void *func_8004C3B0(void *archive, s32 file_number);
+void *func_8004C3EC(void *archive, s32 file_number, s32 useCache);
+s32 func_8004C468(void *archive, s32 file_number);
+void *func_8004C4A4(void);
+s32 func_8004C54C(s32 index, const void *string);
+void *func_8004C874(s32 file, s32 entry);
+void *func_8004C990(s32 file, s32 entry);
+void *func_8004D690(s32 file);
+
+
+/* src/port/os_devices.cpp: a big-endian word of the loaded ROM (for the game's direct cartridge reads) */
+u32 port_rom_read_u32(u32 off);
+
+#endif // PORT_TYPES_H

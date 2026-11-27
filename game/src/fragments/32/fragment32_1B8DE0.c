@@ -44,7 +44,7 @@ s32 func_88307AD0(s32 list, s8 offset) {
 }
 
 extern s32 func_88307AD0(s32, s8);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80063270(u8);
 s32 func_88307BCC(s32 arg0, u8 arg1) {
     s32 value = func_88307AD0(arg0, arg1);

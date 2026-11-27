@@ -69,7 +69,7 @@ void func_83200078(void *arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4) {
     gSPClearGeometryMode(D_800D0510++, G_ZBUFFER | G_LIGHTING);
     gDPSetCombineMode(D_800D0510++, G_CC_BLENDPEDECALA, G_CC_BLENDPEDECALA);
     gDPSetRenderMode(D_800D0510++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
-    gSPVertex(D_800D0510++, (u32)vertices & 0x1FFFFFFF, 4, 0);
+    gSPVertex(D_800D0510++, PORT_PHYS(vertices), 4, 0);
     gSP2Triangles(D_800D0510++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
 /* mkdraft:func_83200078 end */
@@ -83,7 +83,7 @@ extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
 extern void func_800496A4(s32 a0, s32 a1);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
-extern void *func_8004C874(s32 arg0, s32 arg1);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_818055E0(void *arg0, void *arg1);
 extern Gfx *D_800D0510;
 
@@ -129,7 +129,7 @@ void func_83200484(void *arg0, u8 *arg1, void *arg2) {
 extern u8 D_83200D38[];
 extern void WidgetState_Initialize(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4);
 extern void WidgetTree_OpenMessagePanel_fragment4(void *arg0);
-extern void *func_8004D690(s32 arg0);
+// PORT: func_8004D690 is declared in port_types.h
 typedef struct {
     u8 pad00[0x1E];
     u8 active;
@@ -228,13 +228,13 @@ void func_8320092C(s32 arg0, s32 arg1) {
 #ifdef VERSION_US
 extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_8004C09C(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_8004C09C is declared in port_types.h
 extern void func_8004C4B0(s32);
 extern void func_8004C8C0(s32);
 extern s32 func_80047588(s32, s32);
-extern void func_8004C54C(s32, s32);
-extern void func_80008514(s32);
+// PORT: func_8004C54C is declared in port_types.h
+// PORT: func_80008514 is declared in port_types.h
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_81801794(void);

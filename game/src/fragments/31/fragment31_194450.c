@@ -11,7 +11,7 @@ void func_882211D0(void) {
     D_880068B8 = 0;
 }
 
-extern void Util_Free(void *);
+// PORT: Util_Free is declared in port_types.h
 extern void func_88001900();
 extern s32 D_880068B4;
 extern s16 D_88234748;
@@ -40,7 +40,7 @@ extern u8 func_88903B00[];
 extern void LabPC_OpenMessageDialog(s8 *title, s16 x, s16 y, s32 style, u8 red, u8 green, u8 blue, u8 delay,
                                     u8 kind, s32 *done, s32 *cancel, s32 *extra, void (*callback)(void));
 extern void func_800226C0(s32);
-extern void func_8004C54C(s32, void *);
+// PORT: func_8004C54C is declared in port_types.h
 extern s8 *func_8004C8A0(void *, s32, s32, s32);
 extern void *func_800635E0(u8);
 extern u8 func_8006397C(u8);
@@ -135,9 +135,9 @@ void func_8822157C(void) {
 }
 
 /* mkdraft:func_882215A8 begin */
-extern void *Util_Malloc(s32 arg0);
+// PORT: Util_Malloc is declared in port_types.h
 extern void *func_8004B7A4(s32 arg0);
-extern void *func_8004C874(s32 arg0, s32 arg1);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80063754(s32 arg0);
 extern u8 func_8006397C(u8 arg0);
 extern u8 func_800639C0(u8 arg0);

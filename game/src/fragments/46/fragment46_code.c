@@ -5,11 +5,11 @@ u8* Asset_LoadToSegment(s32, u8*, u8*, s32);
 void* Fragment_Load(s32, u8*, u8*);
 void Gfx_FreeDisplayListBuffers(void);
 void Gfx_InitDisplayListBuffers(s32, s32);
-void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 void func_80008574(void);
 u8* func_80047588(s32, s32);
 void func_80047610(void);
-s32 func_8004C09C(u16);
+// PORT: func_8004C09C is declared in port_types.h
 void func_8004C398(void);
 s32 func_8004C4B0(s32);
 s32 func_8004C8C0(s32);
@@ -19,7 +19,7 @@ void func_8AC0695C(void*, s32, s16, s16, s16, s16, s16, s16, s32, s32, s32);
 void func_8AC069C4(void*, s32, s16, s16, s16, s16, s16, s16, s32, s32, s32);
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
-void* StageContext_Allocate(s8, s8, s8, s8, s8, s32);
+// PORT: StageContext_Allocate is declared in port_types.h
 
 #ifndef FRAGMENT46_LOOKUP_ENTRY_DEFINED
 #define FRAGMENT46_LOOKUP_ENTRY_DEFINED
@@ -108,7 +108,7 @@ void func_8AE0014C(void) {
 extern s32 D_8AE09B44;
 extern s16 D_8AE09B48;
 extern s16 D_8AE09B54;
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern void Fragment46_PlaySound(s32 sound);
 void func_8AE001D4(void) {
@@ -122,7 +122,7 @@ void func_8AE001D4(void) {
 #ifdef VERSION_US
 extern s16 D_8AE084EC;
 extern s32 func_80049148(s32, s32, const char *, ...);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void Fragment46_PlaySound(s32 sound);
 extern s32 D_8AE09B44;
 extern s16 D_8AE09B48;
@@ -1361,18 +1361,18 @@ s32 func_8AE028F8(s32 arg0, Fragment46Owner028F8 *arg1) {
 
 #ifdef VERSION_US
 /* mkdraft:func_8AE029D0 begin */
-extern s32 BinArchive_Open(void *, void *, s32, s32);
+// PORT: BinArchive_Open is declared in port_types.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void ModelRenderer_InitDisplayRoots(void);
-extern void *func_80004B4C(s32, s32);
+// PORT: func_80004B4C is declared in port_types.h
 extern void func_800476A0(u8 *, s32);
 extern s32 func_800476FC(s32, s32);
 extern s32 func_80047738(s32, s32, s32, s32);
 extern s32 func_8004B7A4(s32);
-extern void func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern void func_8004C8A0(void *, s32, s32, s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004E308(s32, s32 (*)(s32, void *), s32);
 extern void func_8005053C(void *, u8 *);
 extern void func_80050578(void *, s32);
@@ -1551,7 +1551,7 @@ void func_8AE029D0(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 s32 func_8AE03214(s16 arg0) {
     s32 value;
     if (arg0 < 2) {
@@ -1593,7 +1593,7 @@ s32 arg1;
 extern s16 D_8AE09E68;
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern void func_800495BC(s32, s32, const char *, ...);
-extern void func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern void func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_8AE03214(s16 arg0);
 extern s32 func_8AE032C8();
@@ -1660,7 +1660,7 @@ extern char *D_8AE09AC4;
 extern char *D_8AE09ACC;
 extern void func_800495BC(s32, s32, const char *, ...);
 extern s32 func_8AE032C8();
-extern void func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern void func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern s32 func_8AE03214(s16 arg0);
@@ -1740,7 +1740,7 @@ void func_8AE035BC(s32 arg0, s32 arg1, u8 *arg2) {
 
 #ifdef VERSION_US
 extern s32 func_8AE032C8();
-extern void func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern void func_8004C8A0(void *, s32, s32, s32);
 extern void func_800495BC(s32, s32, const char *, ...);
 extern s32 D_8AE09E64;
@@ -1760,7 +1760,7 @@ void func_8AE038DC(s32 arg0, s32 arg1, void *arg2) {
 extern s16 D_8AE09E68;
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern void func_800495BC(s32, s32, const char *, ...);
-extern void func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern void func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_8AE03214(s16 arg0);
 extern s32 func_8AE032C8();
@@ -1807,7 +1807,7 @@ void Fragment46_DrawCategoryDetails(s32 arg0, s32 arg1, u8 *arg2) {
 #ifdef VERSION_US
 extern void func_800495BC(s32, s32, const char *, ...);
 extern s32 func_80049148(s32, s32, const char *, ...);
-extern void func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern void func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_8AE03214(s16 arg0);
 extern s32 func_8AE032C8();
@@ -1855,7 +1855,7 @@ extern void func_800498C4(void);
 extern void func_80049668(s32);
 extern void func_800496A4(s32, s32);
 extern void func_800495F8(s32, s32, s32, const char *);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_800499EC(void);
 extern void *func_8AE01564(s16, s16);
 extern void func_8AE035BC(s32, s32, u8 *);
@@ -2831,7 +2831,7 @@ void func_8AE06118(void) {
 #endif
 
 #ifdef VERSION_US
-extern void *func_80004B4C(s32, s32);
+// PORT: func_80004B4C is declared in port_types.h
 void *func_8AE06198(s32 arg0, s32 arg1, u16 arg2) { void *base; void *result; u8 *entry; s32 offset; s32 sentinel; base = func_80004B4C(arg0, arg1); offset = *(s32 *)((u8 *)base + arg2 * 4); result = (void *)(offset + (s32)base); entry = (u8 *)result; sentinel = -1; for (;;) { if (*(s16 *)entry == sentinel) break; if (*(s32 *)(entry + 4)) *(s32 *)(entry + 4) += (s32)base; if (*(s32 *)(entry + 8)) *(s32 *)(entry + 8) += (s32)base; if (*(s32 *)(entry + 0xC)) *(s32 *)(entry + 0xC) += (s32)base; if (*(s32 *)(entry + 0x10)) *(s32 *)(entry + 0x10) += (s32)base; if (*(s32 *)(entry + 0x14)) *(s32 *)(entry + 0x14) += (s32)base; if (*(s32 *)(entry + 0x18)) *(s32 *)(entry + 0x18) += (s32)base; if (*(s32 *)(entry + 0x1C)) *(s32 *)(entry + 0x1C) += (s32)base; if (*(s32 *)(entry + 0x20)) *(s32 *)(entry + 0x20) += (s32)base; entry += 0x28; } return result; }
 #endif
 

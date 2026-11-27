@@ -29,7 +29,7 @@ typedef struct unk_D_8291BC68 {
 static unk_D_8291BC68 D_8291BC68;
 
 #ifdef VERSION_US
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 void func_8290E5F0(void) {
     s32 i;
 
@@ -310,7 +310,7 @@ void func_8290EFA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *arg5, u
     sp78 = Gfx_AllocDisplayList(sizeof(Vp) * 1);
     Gfx_SetViewportDimensions(sp78, temp_s1->width, temp_s1->height);
 
-    gSPViewport(D_800D0510++, (u32)sp78 & 0x1FFFFFFF);
+    gSPViewport(D_800D0510++, PORT_PHYS(sp78));
 
     guOrtho(sp7C, 0.5f, temp_s1->width - 0.5f, temp_s1->height - 0.5f, 0.5f, -2.0f, 2.0f, 1.0f);
     Gfx_SetVertexAttributes(&temp_s2[0], arg0, arg1, -1, 0, 0, arg4[0], arg4[1], arg4[2], arg6);
@@ -325,9 +325,9 @@ void func_8290EFA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *arg5, u
     gDPSetCombineMode(D_800D0510++, G_CC_SHADE, G_CC_SHADE);
     gDPSetRenderMode(D_800D0510++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
     gSPPerspNormalize(D_800D0510++, 0xFFFF);
-    gSPMatrix(D_800D0510++, (u32)sp7C & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-    gSPMatrix(D_800D0510++, (u32)&D_80094890 & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-    gSPVertex(D_800D0510++, (u32)temp_s2 & 0x1FFFFFFF, 4, 0);
+    gSPMatrix(D_800D0510++, PORT_PHYS(sp7C), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+    gSPMatrix(D_800D0510++, PORT_PHYS(&D_80094890), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+    gSPVertex(D_800D0510++, PORT_PHYS(temp_s2), 4, 0);
     gSP2Triangles(D_800D0510++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
 #endif
@@ -377,7 +377,7 @@ extern u8 D_829172B0[];
 extern u8 D_829172B4[];
 extern u8 D_8291BD6F[];
 extern void func_800468A0(s32);
-extern void *func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D19C(s32, s32, void *, s32, s32);
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern void func_800498C4(void);
@@ -548,16 +548,16 @@ extern s32 Asset_LoadToSegment(u32, s32 *, s32 *, s32);
 extern s32 Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
 extern s32 Gfx_FreeDisplayListBuffers(void);
 extern s32 Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern s32 func_80008514(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_80008514 is declared in port_types.h
 extern s32 func_80008574(void);
 extern s32 func_80047588(s32, s32);
 extern s32 func_80047610(void);
-extern s32 func_8004C09C(s32);
+// PORT: func_8004C09C is declared in port_types.h
 extern s32 func_8004C398(void);
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C8C0(s32);
-extern s32 func_8004D690(s32);
+// PORT: func_8004D690 is declared in port_types.h
 extern s32 func_800718B8(s32);
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h

@@ -61,7 +61,7 @@ void func_818006FC(s32 arg0, s32 arg1, s32 arg2, f32 alpha, s16 arg4, s16 arg5) 
 #endif
 
 #ifdef VERSION_US
-s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 
 s32 func_818008E4(s32 arg0) {
     switch (arg0) {
@@ -123,11 +123,11 @@ void Gfx_SetupOrthoProjection(void) {
     matrix = Gfx_AllocDisplayList(0x40);
     viewport = Gfx_AllocDisplayList(0x10);
     Gfx_SetViewportDimensions(viewport, dims[2], dims[3]);
-    gSPViewport((*(Gfx **)&D_800D0510)++, (u32)viewport & 0x1FFFFFFF);
+    gSPViewport((*(Gfx **)&D_800D0510)++, PORT_PHYS(viewport));
     guOrtho(matrix, 0.5f, (f32)(u16)dims[2] - 0.5f, (f32)(u16)dims[3] - 0.5f, 0.5f, -2.0f, 2.0f, 1.0f);
     gSPPerspNormalize((*(Gfx **)&D_800D0510)++, 0xFFFF);
-    gSPMatrix((*(Gfx **)&D_800D0510)++, (u32)matrix & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-    gSPMatrix((*(Gfx **)&D_800D0510)++, (u32)&D_80094890 & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+    gSPMatrix((*(Gfx **)&D_800D0510)++, PORT_PHYS(matrix), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+    gSPMatrix((*(Gfx **)&D_800D0510)++, PORT_PHYS(&D_80094890), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 }
 /* mkdraft:Gfx_SetupOrthoProjection end */
 #endif

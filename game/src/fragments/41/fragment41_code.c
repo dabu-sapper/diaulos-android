@@ -3,7 +3,7 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void Gfx_FreeDisplayListBuffers(void);
-void Util_Free(s32);
+// PORT: Util_Free is declared in port_types.h
 u8* func_80047588(s32, s32);
 void func_80047610(void);
 void func_800495F8(s32, s32, s32, const char*, ...);
@@ -11,7 +11,7 @@ void func_800496A4(s32, s32);
 void func_8004972C(s32, s32, s32, s32);
 void func_800498C4(void);
 void func_800499EC(void);
-s32 func_8004C09C(u16);
+// PORT: func_8004C09C is declared in port_types.h
 void func_8004C398(void);
 void func_80057944(u8);
 void GfxImage_FillRectangle(Gfx**, s32, s32, s32, s32, u16);
@@ -385,7 +385,7 @@ void MathUtil_BuildTransformMtx_fragment41(Mtx* arg0, f32 arg1, f32 arg2, f32 ar
 extern s32 func_8000731C(void);
 extern void *Gfx_AllocDisplayList(s32);
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void MathUtil_BuildTransformMtx_fragment41(Mtx *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern char D_88C01850[];
@@ -407,7 +407,7 @@ void func_88C00CE4(f32 arg0, s32 arg1) {
     sp4C = Gfx_AllocDisplayList(0x40);
     sp48 = Gfx_AllocDisplayList(0x10);
     Gfx_SetViewportDimensions((void *)sp48, dims[2], dims[3]);
-    gSPViewport(D_800D0510++, (u32)sp48 & 0x1FFFFFFF);
+    gSPViewport(D_800D0510++, PORT_PHYS(sp48));
     guOrtho((Mtx *)sp50, -320.0f, 320.0f, -240.0f, 240.0f, -2.0f, 2.0f, 1.0f);
     MathUtil_BuildTransformMtx_fragment41((Mtx *)sp4C, 1.0f, 1.0f, 1.0f, arg0, 0.0f, 0.0f, 1.0f, D_88C01A48, D_88C01A4C, 0.0f);
     gDPPipeSync(D_800D0510++);
@@ -437,9 +437,9 @@ void func_88C00CE4(f32 arg0, s32 arg1) {
     }
     gSPPerspNormalize(D_800D0510++, 0xFFFF);
     func_8004D1FC(func_8004C990(0x1C1, sp44));
-    gSPMatrix(D_800D0510++, (u32)sp50 & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-    gSPMatrix(D_800D0510++, (u32)sp4C & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-    gSPVertex(D_800D0510++, (u32)D_88C01850 & 0x1FFFFFFF, 4, 0);
+    gSPMatrix(D_800D0510++, PORT_PHYS(sp50), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+    gSPMatrix(D_800D0510++, PORT_PHYS(sp4C), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+    gSPVertex(D_800D0510++, PORT_PHYS(D_88C01850), 4, 0);
     gSP2Triangles(D_800D0510++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
 /* mkdraft:func_88C00CE4 end */
@@ -448,7 +448,7 @@ extern u8 D_80094E38[];
 extern void GfxImage_FillCurrent(void *arg0, u16 arg1);
 extern s32 func_80008648(void);
 extern void BgStage_DrawFrame(void);
-extern s32 func_8004C990(s32 arg0, s32 arg1);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D19C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern void func_88C006B8(void);
 extern void func_88C00CE4(f32 arg0, s32 arg1);
@@ -544,7 +544,7 @@ extern void func_8005A034(s32);
 extern s32 func_8005D92C(s32);
 extern s32 GbSave_ReadRtcTimeWithSavedOffset(u8, u16 *, u8 *, u8 *, u8 *);
 extern s32 func_8005F3B0(s32, s32, s32, s32, s32);
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern u32 D_800CDA34;
 
 // Fields func_88C015DC writes into the 0x30-byte block D_88C01A60 points at.
@@ -626,8 +626,8 @@ void func_88C015DC(void) {
 /* mkdraft:func_88C015DC end */
 
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_80008514(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_80008514 is declared in port_types.h
 extern void func_80008574();
 extern void func_88C015DC();
 // PORT: main_pool_pop_state is declared in main_pool.h

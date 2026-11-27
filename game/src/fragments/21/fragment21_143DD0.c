@@ -249,7 +249,7 @@ end:
 
 #ifdef VERSION_US
 extern s16 D_82508F72;
-extern void func_8004C09C();
+// PORT: func_8004C09C is declared in port_types.h
 extern void func_8004C4B0();
 extern void func_8004C398();
 extern void func_80008624();
@@ -370,12 +370,12 @@ extern u8 D_447D00[];
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
+// PORT: StageContext_Allocate is declared in port_types.h
 extern void func_80047588(s32, s32);
 extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void func_80055948(s32);
 extern void func_82502854(s32);
-extern void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 extern s32 func_8006D268(s32);
 extern s32 func_82504BA0(s32 *, s32);
 extern void func_80008574(void);

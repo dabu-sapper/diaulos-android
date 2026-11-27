@@ -99,7 +99,7 @@ s32 func_813000E4(void *arg0) {
 
 extern s32 func_81700B8C(s32, char *);
 extern s32 func_81700CDC(s32);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void Fragment14_UpdatePanelState(u8 *, void *);
 extern s32 Fragment14_GetPanelResult(u8 *);
 extern f32 Fragment14_InterpolatePanelRectangle(u8 *, u8 *);

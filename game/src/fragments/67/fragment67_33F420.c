@@ -3,7 +3,7 @@
 
 #ifdef VERSION_US
 extern void func_8004C8C0(s32);
-s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 D_829188F8;
 extern s32 D_829188FC;
 extern s32 D_82918900;

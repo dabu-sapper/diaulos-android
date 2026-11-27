@@ -72,7 +72,7 @@ void *Util_Malloc(s32 arg0) {
 
 
 // PORT: mem_pool_free is declared in main_pool.h
-void Util_Free(s32 arg0) {
+void Util_Free(void *arg0) { // PORT: an address (was s32)
     mem_pool_free(D_800CCDF0, arg0);
 }
 
@@ -120,10 +120,10 @@ void func_800034E4(Gfx **dlist) {
         s32 listHeadR;
         s32 end;
 
-        start = (((u32)pool->start & 0x1FFFFFFF) >> 15) + 30;
-        listHeadL = (((u32)pool->listHeadL & 0x1FFFFFFF) >> 15) + 30;
-        listHeadR = ((((u32)pool->listHeadR & 0x1FFFFFFF) - D_800871F0) >> 15) + 30;
-        end = ((((u32)pool->end & 0x1FFFFFFF) - D_800871F0) >> 15) + 30;
+        start = ((PORT_PHYS(pool->start)) >> 15) + 30;
+        listHeadL = ((PORT_PHYS(pool->listHeadL)) >> 15) + 30;
+        listHeadR = (((PORT_PHYS(pool->listHeadR)) - D_800871F0) >> 15) + 30;
+        end = (((PORT_PHYS(pool->end)) - D_800871F0) >> 15) + 30;
 
         Util_DrawRect(dlist, 30, start, 0xFBCB);
         Util_DrawRect(dlist, start, listHeadL, 0xFFCB);
@@ -137,10 +137,10 @@ void func_800034E4(Gfx **dlist) {
         s32 listHeadR;
         s32 end;
 
-        start = (((u32)pool->start & 0x1FFFFFFF) >> 15) + 30;
-        listHeadL = (((u32)pool->listHeadL & 0x1FFFFFFF) >> 15) + 30;
-        listHeadR = ((((u32)pool->listHeadR & 0x1FFFFFFF) - D_800871F0) >> 15) + 30;
-        end = ((((u32)pool->end & 0x1FFFFFFF) - D_800871F0) >> 15) + 30;
+        start = ((PORT_PHYS(pool->start)) >> 15) + 30;
+        listHeadL = ((PORT_PHYS(pool->listHeadL)) >> 15) + 30;
+        listHeadR = (((PORT_PHYS(pool->listHeadR)) - D_800871F0) >> 15) + 30;
+        end = (((PORT_PHYS(pool->end)) - D_800871F0) >> 15) + 30;
 
         Util_DrawRect(dlist, 30, start, 0xFBCB);
         Util_DrawRect(dlist, start, listHeadR, 0xFFCB);

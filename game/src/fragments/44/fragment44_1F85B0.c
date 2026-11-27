@@ -1,9 +1,9 @@
 #include "global.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 s32 func_8004C594(s32, s32);
-void* func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 s32 func_8AF00020(void);
 
 
@@ -16,7 +16,7 @@ s32 func_8AF00020(void);
 extern s32 D_8AF2698C[];
 extern u8 *D_8AF2D510[];
 extern u8 *D_8AF2D558[];
-s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 s32 func_8004C8C0(u16);
 
 // Fills the 18 pointer slots D_8AF2D510 to D_8AF2D558 (D_8AF2D558 is the slot just past
@@ -182,7 +182,7 @@ s32 func_8AF0A850(s32 arg0, void *arg1) {
     return 0;
 }
 
-s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 D_8AF2D428;
 extern s32 D_8AF2D42C;
 extern s32 D_8AF2D430;

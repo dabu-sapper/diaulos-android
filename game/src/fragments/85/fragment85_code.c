@@ -7,7 +7,7 @@ s32 StageFade_StartFromOpaque(s32);
 void func_800086A4(s32);
 u8* func_80047588(s32, s32);
 void func_80047610(void);
-s32 func_8004C09C(u16);
+// PORT: func_8004C09C is declared in port_types.h
 void func_80064D28(void);
 
 
@@ -41,7 +41,7 @@ void func_8FD000E4_padding(void) {}
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 void func_8FD00124(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s32 value = func_8004C990((s32)arg2, (s32)arg3);
@@ -182,7 +182,7 @@ void func_8FD005B4(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 #endif
 
 #ifdef VERSION_US
-s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D1FC(s32);
 
 void func_8FD00654(void) {
@@ -216,7 +216,7 @@ void func_8FD00680(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 #endif
 
 #ifdef VERSION_US
-s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 
 void func_8FD008BC(void) {
     func_8004D1FC(func_8004C990(0x1F, 0));
@@ -368,7 +368,7 @@ extern void func_8004972C(s32 a0,s32 a1,s32 a2,s32 a3);
 extern void func_8004989C(s32 arg0);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 
 extern s16 D_8FD020C0;
 extern s16 D_8FD020C4;
@@ -794,7 +794,7 @@ void func_8FD01A78(void) {
 #endif
 
 #ifdef VERSION_US
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 
 void *func_8FD01AB8(u8 arg0) {
     switch (arg0) {
@@ -822,8 +822,8 @@ void *func_8FD01AB8(u8 arg0) {
 #ifdef VERSION_US
 // Initializes message slots 25-30 and 42-44 using measured lookup-table entries.
 // The final type lookup uses the completed scan index, 18, as in the retail code.
-extern void *func_8004C874(s32, s32);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
+// PORT: func_8004C54C is declared in port_types.h
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern s32 *func_80062CE0(u8);
 extern s32 *func_800635E0(u8);
@@ -940,8 +940,8 @@ void func_8FD01E58(s32 arg0) {
 
 #ifdef VERSION_US
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_80008514(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_80008514 is declared in port_types.h
 extern void func_80008574();
 extern void func_8FD01E58(s32);
 // PORT: main_pool_pop_state is declared in main_pool.h

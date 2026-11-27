@@ -2,7 +2,7 @@
 
 
 #ifdef VERSION_US
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_8004C594(s32, s32);
 extern s32 func_80049148(s32 font, s32 flags, const char *format, ...);
@@ -248,7 +248,7 @@ extern void func_800498C4(void);
 extern void func_8004989C(s32);
 extern void func_800499EC(void);
 extern void func_81608918(s32, s32, f32 *);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004CA24(void *);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_81607408(void);

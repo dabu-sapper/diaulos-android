@@ -148,10 +148,10 @@ void func_8822B9C4(void) {
 }
 
 extern s32 *func_800635E0(u8);
-extern s32 func_8004C54C(s32, s32);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_88001900(void);
-extern void Util_Free(s32);
+// PORT: Util_Free is declared in port_types.h
 
 void func_8822B9EC(void) {
     if (*(s32 *)(D_88234910 + 400) != 0) {
@@ -302,7 +302,7 @@ extern u8 D_88233910[], D_88233914[], D_8823391C[];
 
 extern u8 D_8800686D[], D_8800ED50[];
 
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 
 
 extern void D_88000E4C(void);

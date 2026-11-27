@@ -653,7 +653,7 @@ typedef struct unk_func_8AC01354 {
     u8 unk_16[10];
 } unk_func_8AC01354;
 
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern s32 HAL_Strcmp(const s8 *, const s8 *);
 s16 func_8AC01354(unk_func_8AC01354 *arg0, s32 arg1) {
@@ -1132,7 +1132,7 @@ extern s32 func_8AC02564(s32, void *);
 
 extern void func_800504BC(s16 *);
 
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 
 s32 func_8AC02564(s32 arg0, void *arg1) {
     u8 *s0 = *(u8 **)((u8 *)arg1 + 0x20);
@@ -1281,7 +1281,7 @@ s32 func_8AC02898(s32 arg0, struct Fragment43RenderState *arg1) {
 
 #ifdef VERSION_US
 extern u8 D_8AC099BC;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_800504BC(s16 *);
 s32 func_8AC02998(s32 arg0, void *arg1) {
     void *temp_v1;
@@ -1309,7 +1309,7 @@ extern s32 func_8004CA4C(u8 *);
 extern void func_80046204(s32, s32, s32, u32, u32, u32, u32, u32, u32, s32, s32, s32, s32, s32, s32, s32);
 extern Gfx D_8AC07C50[];
 extern u32 D_8AC07D20;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_800504BC(s16 *);
 extern Gfx * D_800D0510;
 extern u8 D_8AC099BC;
@@ -1379,7 +1379,7 @@ extern s32 func_8AC02998(s32, void *);
 extern s32 func_8AC02D04(s32, void *);
 extern s32 func_8AC03050(s32, void *);
 extern u8 D_8AC099BC;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_800504BC(s16 *);
 void func_8AC02C80(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     s32 v0;
@@ -1430,7 +1430,7 @@ extern s32 func_8004CA38(u8 *);
 extern s32 func_8004CA4C(u8 *);
 extern void func_80046204(s32, s32, s32, u32, u32, u32, u32, u32, u32, s32, s32, s32, s32, s32, s32, s32);
 extern Gfx D_8AC07C50[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_800504BC(s16 *);
 extern Gfx * D_800D0510;
 extern u8 D_8AC099BC;
@@ -1516,7 +1516,7 @@ extern s32 func_8004CA4C(u8 *);
 extern void func_80046204(s32, s32, s32, u32, u32, u32, u32, u32, u32, s32, s32, s32, s32, s32, s32, s32);
 extern Gfx D_8AC07C50[];
 extern u32 D_8AC07D20;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_800504BC(s16 *);
 extern Gfx * D_800D0510;
 extern u8 D_8AC099BC;
@@ -1828,7 +1828,7 @@ typedef struct F43D24State {
     F43D24Color prim, env;
 } F43D24State;
 extern Gfx D_8AC07CD8[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_800504BC(s16 *);
 extern s32 func_8AC010D4(u8 *arg0, u16 arg1, u16 arg2);
 extern Gfx * D_800D0510;
@@ -2007,7 +2007,7 @@ s32 func_8AC0456C(s32 arg0, void *arg1) {
 extern s16 D_8AC08508[];
 extern f32 D_80087E50[];
 extern char D_8AC08208[];
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 s32 func_8AC04604(s32 arg0, void *arg1) { s32 red; s16 index; s16 *entry; char *buffer; f32 value; f32 inverse; index=*(s16 *)((u8 *)arg1+0x22); switch(arg0) { case 0: D_8AC08508[index]=0; break; case 1: entry=&D_8AC08508[index]; value=D_80087E50[(u16)*entry>>4]*0.5f+0.5f; inverse=1.0f-value; buffer=D_8AC08208+(index<<7); red=(s32)(240.0f*value+255.0f*inverse); sprintf(buffer,D_8AC07FBC,red,(s32)(155.0f*value+150.0f*inverse),(s32)(100.0f*value+255.0f*inverse),red,(s32)(155.0f*value+150.0f*inverse),(s32)(100.0f*value+255.0f*inverse)); func_8004C54C(0x47,(s32)buffer); *entry+=0x790; } return 0; }
 #endif
 
@@ -2735,7 +2735,7 @@ typedef struct F43A94State {
     s16 kind;
     F43A94Sub sub;
 } F43A94State;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 void func_8AC06A94(F43A94State *a, F43A94Owner *b, F43A94Node *c, void *arg3)
 {
     s32 unused;

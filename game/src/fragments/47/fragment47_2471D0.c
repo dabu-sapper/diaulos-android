@@ -96,7 +96,7 @@ typedef struct {
 extern Fragment47TrailColorTable D_8600D1A0;
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 
 void func_86000CCC(Fragment47TrailBuffer *arg0) {

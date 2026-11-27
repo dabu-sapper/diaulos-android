@@ -516,8 +516,8 @@ extern u8 D_8AB126A8[], D_8AB127A8[], D_8AB12668[], D_8AB17110[];
 extern u8 *D_8AB12688;
 extern u16 D_8AB1268E;
 extern s32 D_8AB12CBC, D_8AB12D50, D_8AB12DE4, D_8AB12E78;
-extern s32 func_8004C54C(s32, s32);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
+// PORT: func_8004C874 is declared in port_types.h
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_8AB00B98(u8 *, u32);
 extern void func_8AB004E0(void);
@@ -558,8 +558,8 @@ s32 TextMode8_HandlePromptState(s32 phase) {
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_80021ED8(s32);
 extern void Geo_RenderRootNode(s32);
-extern s32 func_8004C54C(s32, s32);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_800225C4(s32);
 extern void func_87F005F0(f32, f32);
 extern void func_87F006BC(void);

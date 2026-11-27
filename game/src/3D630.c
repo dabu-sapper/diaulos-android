@@ -66,7 +66,7 @@ void GeoRender_ApplyMaterialState(void) {
     func_8003CB3C(D_800D0510++, ((SceneMaterialState *)D_801263A8)->combineMode, ((SceneMaterialState *)D_801263A8)->primitiveLevel);
     gSPSetGeometryMode(D_800D0510++, G_SHADE | G_CULL_BACK | G_SHADING_SMOOTH);
     gSPClearGeometryMode(D_800D0510++, G_FOG | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR);
-    gSPLookAt(D_800D0510++, (u32)((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.lookat & 0x1FFFFFFF);
+    gSPLookAt(D_800D0510++, PORT_PHYS(((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.lookat));
     if (D_80094910->unknown1D != 0) {
         gSPSetGeometryMode(D_800D0510++, G_FOG);
     }
@@ -235,7 +235,7 @@ void GeoRender_SubmitMaterial(s16 format, Mtx *matrix) {
         }
         if (matrix != ((SceneMaterialState *)D_801263A8)->unknown0C) {
             ((SceneMaterialState *)D_801263A8)->unknown0C = matrix;
-            gSPMatrix(D_800D0510++, (u32)matrix & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+            gSPMatrix(D_800D0510++, PORT_PHYS(matrix), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
         }
     }
 }

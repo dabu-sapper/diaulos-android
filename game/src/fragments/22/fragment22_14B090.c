@@ -1021,10 +1021,10 @@ extern u8 D_827032D0[];
 extern u8 D_827032D4[];
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_800495F8(s32, s32, s32, const char *, ...);
 extern void func_800498C4(void);
 extern void func_8004972C(s32, s32, s32, s32);

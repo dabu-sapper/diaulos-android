@@ -2,7 +2,7 @@
 #include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 u8* func_88002AA8(u8*, s32, u8**, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void*);
 
 
@@ -60,7 +60,7 @@ extern void func_88202FA0(void *a0, u8 *a1);
 extern s32 func_88204050(void);
 extern void func_88221034(s16 arg0, s16 arg1, s32 arg2, s32 arg3);
 extern void func_887009A0(void);
-void Util_Free(s32 arg0);
+// PORT: Util_Free is declared in port_types.h
 
 
 void func_88220BDC(void) {
@@ -120,7 +120,7 @@ void func_88220BDC(void) {
     Util_Free((s32)D_88234800);
 }
 
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern void func_88700364(u32, u8 *, u32);
 extern s32 func_887002F4(void);
 extern s32 func_8870032C(void);
@@ -160,7 +160,7 @@ extern u32 D_88234810;
 void Input_SetRepeatController(s32 value);
 void func_88001900(void);
 extern s32 D_880068B4;
-void Util_Free(s32 arg0);
+// PORT: Util_Free is declared in port_types.h
 void func_88220F4C(void) {
     if (D_88234660 != 0) {
         func_88220AD0((*(s16 *)((u8 *)(D_88234810) + (0x23C))), (*(s16 *)((u8 *)(D_88234810) + (0x23E))));

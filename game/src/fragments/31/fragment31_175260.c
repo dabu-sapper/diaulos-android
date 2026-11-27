@@ -243,7 +243,7 @@ extern u8 func_88201FE0(u8 *);
 extern s32 func_88A008CC(u8 *);
 extern void func_880006E0(Color88217F70 *);
 extern Color88217F70 *func_88000510(Color88217F70 *, s8);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern u8 func_80062D5C(u8);
 extern u8 func_80062D98(u8);
 extern u8 func_80062DD4(u8);

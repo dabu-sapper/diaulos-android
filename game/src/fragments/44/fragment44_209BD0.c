@@ -50,7 +50,7 @@ extern s32 D_8AF37594;
 extern s32 D_8AF37598;
 extern s32 D_8AF3759C;
 extern s32 func_800472E0(void *);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 
 s32 func_8AF1BA18(s32 arg0, u8 *arg1) {
     switch (arg0) {

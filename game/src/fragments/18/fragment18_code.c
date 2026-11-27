@@ -116,7 +116,7 @@ s32 func_8170024C(void)
 
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern u16 *func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern s32 func_8004D19C(s32, s32, u16 *, s32, s32);
 extern void func_800498C4(void);
@@ -241,7 +241,7 @@ s32 func_81700908(void)
 
 /* mkdraft:func_81700974 begin */
 extern u8 D_81700DB0[];
-extern u16 *func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_80049148(s32, s32, const char *, ...);
 
 // Fills in the 0x24-byte move record D_81700DB0[arg0] and returns 1, or returns 0

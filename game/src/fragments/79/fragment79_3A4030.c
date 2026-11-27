@@ -43,7 +43,7 @@ extern void func_84134E00(u8 arg0);
 extern void func_8413523C(u8, u8);
 extern void (*D_84185EB0[])(void);
 extern void func_84136D84(void);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void *D_84195204;
 extern void func_84135C78(u8 arg0, s16 arg1, u16 arg2, u16 arg3);
 extern void func_84137DB8(void);
@@ -3627,12 +3627,12 @@ M2C_UNK Asset_LoadToSegment(u32, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK StageFade_StartFromOpaque(M2C_UNK);         /* extern */
-s32 StageContext_Allocate(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_80008514(s32);                         /* extern */
+/* PORT: StageContext_Allocate is declared in port_types.h */ /* extern */
+/* PORT: func_80008514 is declared in port_types.h */                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
 M2C_UNK func_80035424(M2C_UNK);                     /* extern */
 M2C_UNK func_80047610();                            /* extern */
-M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
+/* PORT: func_8004C09C is declared in port_types.h */                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
 M2C_UNK func_8410AA18(s32, s32, u8 *);              /* extern */
 void func_8413D37C(void);

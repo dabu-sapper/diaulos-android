@@ -27,9 +27,9 @@ extern u8 **D_88234970;
 /* PORT: MainPool_AllocAligned is declared in main_pool.h */       /* extern */
 /* PORT: MainPool_AllocState is declared in main_pool.h */              /* extern */
 /* PORT: MainPool_FinalizeAllocation is declared in main_pool.h */           /* extern */
-u8 **Util_Malloc(M2C_UNK);                          /* extern */
+/* PORT: Util_Malloc is declared in port_types.h */                          /* extern */
 M2C_UNK func_8004C8C0(M2C_UNK);                     /* extern */
-s32 func_8004C990(M2C_UNK, M2C_UNK);                /* extern */
+/* PORT: func_8004C990 is declared in port_types.h */                /* extern */
 s8 func_800532C4(M2C_UNK);                          /* extern */
 s32 GbSave_GetRecordCapacity(M2C_UNK);                         /* extern */
 /* PORT: main_pool_get_available is declared in main_pool.h */                      /* extern */
@@ -59,7 +59,7 @@ void func_8822E950(void) {
     func_8004C8C0(0xF3);
     M2C_FIELD(D_88234970, s32 *, 0x18) = func_8004C990(0xF3, 0);
 }
-extern void Util_Free(void *);
+// PORT: Util_Free is declared in port_types.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern u8 **D_88234970;
 void func_8822EA80(void) {
@@ -199,7 +199,7 @@ extern s32 func_880007B0(u8 *);
 extern void func_88000488(s32 *, s32);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 extern s32 func_80064474(u8, u16);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_80049064(s32, s32, s32, const char *);
 extern void func_800499EC(void);
 extern void func_800498C4(void);
@@ -452,7 +452,7 @@ void func_882300E4(void) {
 extern u8 D_88006020[];
 extern u8 D_8800ED50[];
 extern u32 D_88234980;
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 

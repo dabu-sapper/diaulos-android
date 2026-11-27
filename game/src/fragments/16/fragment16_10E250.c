@@ -40,7 +40,7 @@ extern s32 D_82001EB4;
 extern s32 D_82001EC4;
 extern s32 D_82001EC8;
 extern s32 D_82001EAC;
-extern void *BinArchive_Open(s32, s32, s32, s32);
+// PORT: BinArchive_Open is declared in port_types.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 func_80001FF0(void);
@@ -112,7 +112,7 @@ extern s32 D_82001CD4;
 extern s16 D_82001C10[];
 extern Fragment16Color D_82001CF0, D_82001CF4, D_82001CF8, D_82001CFC;
 extern char D_82001D10[], D_82001D24[], D_82001D2C[];
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800495F8(s32, s32, s32, const char *, ...);
@@ -534,13 +534,13 @@ extern s32 func_80055948(s32);
 extern void func_8005487C(void *);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
-extern void *StageContext_Allocate(s8, s8, s8, s8, s8, s32);
-extern s32 func_8004C09C(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_8004C09C is declared in port_types.h
 extern void func_8004C4B0(s32);
 extern s32 func_8004C8C0(u16);
 extern u8 *func_80047588(s32, s32);
 extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
-extern void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_80051D64(s32, s32);

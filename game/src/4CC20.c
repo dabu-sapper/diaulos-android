@@ -8,31 +8,58 @@ u16 Color_AdjustRGB5551(); // parameters of a type this file does not declare
 
 
 #ifdef VERSION_US
-s32 BinArchive_Open(s32, s32, s32, s32);
-extern void func_800049B8(s32);
-void *func_80004B4C(s32, s32);
+// PORT: BinArchive_Open is declared in port_types.h
+// PORT: func_800049B8 is declared in port_types.h
+// PORT: func_80004B4C is declared in port_types.h
 s32 func_800356CC(s32);
-extern s32 D_80097124;
-extern s32 D_80097128;
-void func_8004C020(void) {
-    s32 sp1C;
-    s32 temp_v0;
 
-    temp_v0 = BinArchive_Open(func_800356CC(2), 0, 2, 1);
-    sp1C = temp_v0;
-    D_80097124 = (s32)func_80004B4C(temp_v0, 0x41);
-    D_80097128 = (s32)func_80004B4C(sp1C, 0);
-    func_800049B8(sp1C);
+// PORT: the resource manager the decomp reaches through raw offsets into the 0x22C-byte block at D_80097120, as a
+// struct with host pointers. On the N64: flags at 0, the archive pointers at 4..0x28 and the values at 0x2C + i * 4
+// (1..9 numbers for #nn in text, 0xA..0x7F string pointers). The text loaded at boot (file 0x41 and file 0 of the
+// message archive, D_80097124 and D_80097128) is kept here too.
+typedef struct ResourceManager {
+    /* 0x00 */ u16 flags;
+    /* 0x04 */ void *archives[10]; // by flag: 1, 2, 4, 8 (three), 0x100, 0x10, 0x20, 0x40
+    /* 0x2C */ intptr_t values[128];
+} ResourceManager;
+enum {
+    RM_TEXTURES = 0, // +0x04, ROM archive 1
+    RM_TEXT = 1,     // +0x08, ROM archive 2
+    RM_IMAGES = 2,   // +0x0C, ROM archive 8
+    RM_ICONS = 3,    // +0x10, 0x14, 0x18: ROM archives 4, 0x11, 0x12 (normal, alternate, special icons)
+    RM_ICONS_ALT = 4,
+    RM_ICONS_SPECIAL = 5,
+};
+static ResourceManager *sResourceManager; // PORT: was D_80097120 (s32)
+static void *sBootText41;                 // PORT: was D_80097124 (s32)
+static void *sBootText0;                  // PORT: was D_80097128 (s32)
+#define D_80097120 sResourceManager
+
+// PORT: the archive's file table entry (see 4420.c); its cachedPtr word holds a handle (Port_PtrToHandle)
+typedef struct ResourceFile {
+    u32 offset;
+    u32 size;
+    u32 cached;
+    u32 pad;
+} ResourceFile;
+#define RM_FILE(archive, i) ((ResourceFile *)((u8 *)(archive) + 0x10) + (i))
+#define RM_NUM_FILES(archive) (((u32 *)(archive))[3])
+
+void func_8004C020(void) {
+    void *archive;
+
+    archive = BinArchive_Open((void *)(uintptr_t)func_800356CC(2), 0, 2, 1);
+    sBootText41 = func_80004B4C(archive, 0x41);
+    sBootText0 = func_80004B4C(archive, 0);
+    func_800049B8(archive);
 }
 
-void func_8004C088(s32 arg0, s32 arg1) {
-    extern s32 D_80097120;
-    D_80097120 = 0;
+void func_8004C088(u8 *block, intptr_t arg) {
+    D_80097120 = NULL;
 }
 
 // PORT: main_pool_alloc is declared in main_pool.h
 // PORT: main_pool_set_func is declared in main_pool.h
-extern s32 D_80097120;
 extern void Fragment_Load(s32, void *, void *);
 extern u8 D_81000000[];
 typedef struct TextureSelectionState {
@@ -44,131 +71,174 @@ extern TextureSelectionState D_80128080;
 extern u8 fragment26_ROM_START[];
 extern u8 fragment27_ROM_START[];
 
-s32 func_8004C09C(u16 flags) {
-    s32 cachedState;
-    s32 state;
+static void *ResourceManager_Open(s32 romArchive, s32 noCache) {
+    return BinArchive_Open((void *)(uintptr_t)func_800356CC(romArchive), 0, 1, noCache);
+}
+
+void *func_8004C09C(u16 flags) { // PORT: returns the manager (was s32)
+    ResourceManager *state;
     s32 i;
 
-    cachedState = D_80097120;
-    if (cachedState == 0) {
-        if ((state = main_pool_alloc(0x22C, 0)) != 0) {
-            main_pool_set_func((u8*)(u32)state, 0, (s32)func_8004C088);
-            if ((*(u16*)(u32)state = flags) & 1) {
-                *(s32 *)((u8 *)(u32)state + 4) = BinArchive_Open(func_800356CC(1), 0, 1, 0);
+    state = D_80097120;
+    if (state == NULL) {
+        if ((state = main_pool_alloc(sizeof(ResourceManager), 0)) != NULL) {
+            main_pool_set_func(state, 0, (void *)func_8004C088);
+            if ((state->flags = flags) & 1) {
+                state->archives[0] = ResourceManager_Open(1, 0);
             } else {
-                *(s32 *)((u8 *)(u32)state + 4) = 0;
+                state->archives[0] = NULL;
             }
-            if (*(u16 *)(u32)state & 2) {
-                *(s32 *)((u8 *)(u32)state + 8) = BinArchive_Open(func_800356CC(2), 0, 1, 0);
-                *(s32 *)((u8 *)(u32)*(s32 *)((u8 *)(u32)state + 8) + 0x428) = D_80097124;
-                *(s32 *)((u8 *)(u32)*(s32 *)((u8 *)(u32)state + 8) + 0x18) = D_80097128;
+            if (state->flags & 2) {
+                state->archives[1] = ResourceManager_Open(2, 0);
+                // the boot text goes in the text archive's cache: files 0x41 and 0
+                RM_FILE(state->archives[1], 0x41)->cached = Port_PtrToHandle(sBootText41);
+                RM_FILE(state->archives[1], 0)->cached = Port_PtrToHandle(sBootText0);
             } else {
-                *(s32 *)((u8 *)(u32)state + 8) = 0;
+                state->archives[1] = NULL;
             }
             for (i = 0; i < 128; i++) {
-                *(s32*)((u8*)(u32)state + 0x2C + i * 4) = 0;
+                state->values[i] = 0;
             }
-            if (*(u16 *)(u32)state & 4) {
-                *(s32 *)((u8 *)(u32)state + 0xC) = BinArchive_Open(func_800356CC(8), 0, 1, 0);
+            if (state->flags & 4) {
+                state->archives[2] = ResourceManager_Open(8, 0);
             } else {
-                *(s32 *)((u8 *)(u32)state + 0xC) = 0;
+                state->archives[2] = NULL;
             }
-            if (*(u16 *)(u32)state & 8) {
-                *(s32 *)((u8 *)(u32)state + 0x10) = BinArchive_Open(func_800356CC(4), 0, 1, 0);
-                *(s32 *)((u8 *)(u32)state + 0x14) = BinArchive_Open(func_800356CC(0x11), 0, 1, 0);
-                *(s32 *)((u8 *)(u32)state + 0x18) = BinArchive_Open(func_800356CC(0x12), 0, 1, 0);
+            if (state->flags & 8) {
+                state->archives[3] = ResourceManager_Open(4, 0);
+                state->archives[4] = ResourceManager_Open(0x11, 0);
+                state->archives[5] = ResourceManager_Open(0x12, 0);
             } else {
-                *(s32 *)((u8 *)(u32)state + 0x10) = 0;
-                *(s32 *)((u8 *)(u32)state + 0x14) = 0;
-                *(s32 *)((u8 *)(u32)state + 0x18) = 0;
+                state->archives[3] = NULL;
+                state->archives[4] = NULL;
+                state->archives[5] = NULL;
             }
-            if (*(u16 *)(u32)state & 0x100) {
-                *(s32 *)((u8 *)(u32)state + 0x1C) = BinArchive_Open(func_800356CC(3), 0, 1, 0);
+            if (state->flags & 0x100) {
+                state->archives[6] = ResourceManager_Open(3, 0);
             } else {
-                *(s32 *)((u8 *)(u32)state + 0x1C) = 0;
+                state->archives[6] = NULL;
             }
-            if (*(u16 *)(u32)state & 0x10) {
-                *(s32 *)((u8 *)(u32)state + 0x20) = BinArchive_Open(func_800356CC(0xD), 0, 1, 0);
+            if (state->flags & 0x10) {
+                state->archives[7] = ResourceManager_Open(0xD, 0);
             } else {
-                *(s32 *)((u8 *)(u32)state + 0x20) = 0;
+                state->archives[7] = NULL;
             }
-            if (*(u16 *)(u32)state & 0x20) {
-                *(s32 *)((u8 *)(u32)state + 0x24) = BinArchive_Open(func_800356CC(0xC), 0, 1, 1);
-                Fragment_Load(((((u32)&D_81000000 & 0x0FF00000) >> 20) - 0x10), &fragment26_ROM_START, &fragment27_ROM_START);
+            if (state->flags & 0x20) {
+                state->archives[8] = ResourceManager_Open(0xC, 1);
+                Fragment_Load((((0x81000000u & 0x0FF00000) >> 20) - 0x10), &fragment26_ROM_START, // PORT: D_81000000's slot
+                              &fragment27_ROM_START);
             } else {
-                *(s32 *)((u8 *)(u32)state + 0x24) = 0;
+                state->archives[8] = NULL;
             }
-            if (*(u16 *)(u32)state & 0x40) {
-                *(s32 *)((u8 *)(u32)state + 0x28) = BinArchive_Open(func_800356CC(0xF), 0, 1, 0);
+            if (state->flags & 0x40) {
+                state->archives[9] = ResourceManager_Open(0xF, 0);
             } else {
-                *(s32 *)((u8 *)(u32)state + 0x28) = 0;
+                state->archives[9] = NULL;
             }
             D_80097120 = state;
             D_80128080.index = -1;
             D_80128080.spacing = 0;
             D_80128080.texture = NULL;
         }
-    } else {
-        state = cachedState;
     }
     return state;
 }
 
-extern s32 D_80097120; void func_8004C398(void) { D_80097120 = 0; }
+void func_8004C398(void) {
+    D_80097120 = NULL;
+}
 
-void func_8004C3A4(s32 unused, u8 *arg1) { *(s32 *)arg1 = 0; }
+// the pool function of a cached file: forgets it in the file table when the pool frees it
+void func_8004C3A4(u8 *unused, intptr_t arg1) {
+    *(u32 *)arg1 = 0;
+}
 
-s32 func_8004C3B0(s32 arg0, s32 arg1) {
-    s32 result;
-    u8 *entry;
-    result = 0;
-    if (arg0 != 0 && arg1 >= 0) {
-        entry = (u8 *)((u8 *)(u32)arg0 + arg1 * 0x10 + 0x10);
-        if ((u32)arg1 < (u32)*(s32 *)((u8 *)(u32)arg0 + 0xC) && entry != NULL) {
-            result = *(s32 *)(entry + 8);
+void *func_8004C3B0(void *arg0, s32 arg1) { // PORT: host pointers (was s32)
+    void *result = NULL;
+
+    if (arg0 != NULL && arg1 >= 0) {
+        if ((u32)arg1 < RM_NUM_FILES(arg0)) {
+            result = Port_HandleToPtr(RM_FILE(arg0, arg1)->cached);
         }
     }
     return result;
 }
 
-s32 func_8004C3EC(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result;
+void *func_8004C3EC(void *arg0, s32 arg1, s32 arg2) {
+    void *result;
+
     result = func_8004C3B0(arg0, arg1);
-    if (result == 0 || arg2 == 0) {
-        result = (s32)func_80004B4C(arg0, arg1);
-        if (result != 0) {
-            main_pool_set_func((u8*)(u32)result, arg0 + 0x18 + arg1 * 0x10, (s32)func_8004C3A4);
+    if (result == NULL || arg2 == 0) {
+        result = func_80004B4C(arg0, arg1);
+        if (result != NULL) {
+            main_pool_set_func(result, (intptr_t)&RM_FILE(arg0, arg1)->cached, (void *)func_8004C3A4);
         }
     }
     return result;
 }
 
-extern s32 func_8004C3B0(s32, s32);
 // PORT: main_pool_try_free is declared in main_pool.h
-s32 func_8004C468(s32 arg0, s32 arg1) {
-    s32 result;
-    s32 value;
-    result = 0;
+s32 func_8004C468(void *arg0, s32 arg1) {
+    s32 result = 0;
+    void *value;
+
     value = func_8004C3B0(arg0, arg1);
-    if (value != 0) {
+    if (value != NULL) {
         main_pool_try_free(value);
         result = 1;
     }
     return result;
 }
 
-extern s32 D_80097120; s32 func_8004C4A4(void) { return D_80097120; }
+void *func_8004C4A4(void) {
+    return D_80097120;
+}
 
-extern s32 D_80097120; extern s32 func_8004C3EC(s32,s32,s32); s32 func_8004C4B0(s32 value){s32 result=0; s32 ptr=D_80097120; if(ptr!=0&&*(s32*)((u8*)(u32)ptr+8)!=0&&func_8004C3EC(*(s32*)((u8*)(u32)ptr+8),value,1)!=0)result=1; return result;}
+s32 func_8004C4B0(s32 value) {
+    s32 result = 0;
+    ResourceManager *ptr = D_80097120;
 
-extern s32 D_80097120; extern s32 func_8004C468(s32,s32); s32 func_8004C504(s32 value){s32 result=0; s32 ptr=D_80097120; if(ptr!=0&&*(s32*)((u8*)(u32)ptr+8)!=0)result=func_8004C468(*(s32*)((u8*)(u32)ptr+8),value); return result;}
+    if (ptr != NULL && ptr->archives[RM_TEXT] != NULL && func_8004C3EC(ptr->archives[RM_TEXT], value, 1) != NULL) {
+        result = 1;
+    }
+    return result;
+}
 
-extern s32 D_80097120; s32 func_8004C54C(s32 index,s32 value){s32 result=0; s32 ptr=D_80097120; if(ptr!=0&&*(s32*)((u8*)(u32)ptr+8)!=0&&index>=0xA&&index<0x80){*(s32*)((u8*)(u32)ptr+index*4+0x2C)=value; result=1;} return result;}
+s32 func_8004C504(s32 value) {
+    s32 result = 0;
+    ResourceManager *ptr = D_80097120;
 
-extern s32 D_80097120; s32 func_8004C594(s32 index,s32 value){s32 result=0; s32 ptr=D_80097120; if(ptr!=0&&*(s32*)((u8*)(u32)ptr+8)!=0&&index>0&&index<10&&value>=0){*(s32*)((u8*)(u32)ptr+index*4+0x2C)=value; result=1;} return result;}
+    if (ptr != NULL && ptr->archives[RM_TEXT] != NULL) {
+        result = func_8004C468(ptr->archives[RM_TEXT], value);
+    }
+    return result;
+}
+
+// sets string #index (0xA..0x7F) for text substitution
+s32 func_8004C54C(s32 index, const void *value) { // PORT: value is a string pointer (was s32)
+    s32 result = 0;
+    ResourceManager *ptr = D_80097120;
+
+    if (ptr != NULL && ptr->archives[RM_TEXT] != NULL && index >= 0xA && index < 0x80) {
+        ptr->values[index] = (intptr_t)value;
+        result = 1;
+    }
+    return result;
+}
+
+// sets number #index (1..9) for text substitution
+s32 func_8004C594(s32 index, s32 value) {
+    s32 result = 0;
+    ResourceManager *ptr = D_80097120;
+
+    if (ptr != NULL && ptr->archives[RM_TEXT] != NULL && index > 0 && index < 10 && value >= 0) {
+        ptr->values[index] = value;
+        result = 1;
+    }
+    return result;
+}
 
 extern char D_800A4520[];
-extern s32 D_80097120;
 void func_8004C5E0(s8* output, s32 capacity, s8* input) {
     s8* number;
     s8* start;
@@ -186,7 +256,7 @@ void func_8004C5E0(s8* output, s32 capacity, s8* input) {
                 code = cursor[1] + code * 10 - '0';
                 cursor += 2;
                 if (code > 0 && (number = formatted, code < 10)) {
-                    sprintf((char*)formatted, D_800A4520, *(s32*)((u8*)(u32)D_80097120 + code * 4 + 0x2C));
+                    sprintf((char*)formatted, D_800A4520, (s32)D_80097120->values[code]);
                     if (*number != 0) {
                         do {
                             if (output - start < capacity - 1) {
@@ -196,7 +266,7 @@ void func_8004C5E0(s8* output, s32 capacity, s8* input) {
                         } while (*number != 0);
                     }
                 } else if (code >= 10 && code < 128) {
-                    s8* replacement = *(s8**)((u8*)(u32)D_80097120 + code * 4 + 0x2C);
+                    s8* replacement = (s8*)D_80097120->values[code];
                     if (replacement != NULL) {
                         s8* scan;
                         s32 value = *replacement;
@@ -224,27 +294,28 @@ void func_8004C5E0(s8* output, s32 capacity, s8* input) {
     *output = 0;
 }
 
+// A text file: a big-endian count, then that many big-endian offsets of the strings from the file start
 void* func_8004C7A0(void* destination, s32 capacity, s32 archiveId, s32 entryId) {
     void* result = NULL;
-    s32 table;
+    u8 *table;
     u8* text;
     if (archiveId >= 0) {
-        table = 0;
+        table = NULL;
         switch (archiveId) {
         case 0x41:
-            table = D_80097124;
+            table = sBootText41;
             break;
         case 0:
-            table = D_80097128;
+            table = sBootText0;
             break;
         default:
-            if (D_80097120 != 0) {
-                table = func_8004C3B0(*(s32*)((u8*)(u32)D_80097120 + 8), archiveId);
+            if (D_80097120 != NULL) {
+                table = func_8004C3B0(D_80097120->archives[RM_TEXT], archiveId);
             }
             break;
         }
-        if (table != 0 && entryId >= 0 && (u32)entryId < *(u32*)(u32)table) {
-            text = (u8*)(*(u32*)((u8*)(u32)table + entryId * 4 + 4) + (u32)table);
+        if (table != NULL && entryId >= 0 && (u32)entryId < PORT_BE32(*(u32 *)table)) { // PORT: BE
+            text = table + PORT_BE32(*(u32 *)(table + entryId * 4 + 4));
             if (destination == NULL) {
                 result = text;
             } else {
@@ -256,7 +327,6 @@ void* func_8004C7A0(void* destination, s32 capacity, s32 archiveId, s32 entryId)
     return result;
 }
 
-extern void *func_8004C7A0(void *, s32, s32, s32);
 void *func_8004C874(s32 arg0, s32 arg1) {
     return func_8004C7A0(NULL, 0, arg0, arg1);
 }
@@ -265,25 +335,19 @@ void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return func_8004C7A0(arg0, arg1, arg2, arg3);
 }
 
-extern s32 func_8004C3EC(s32 arg0, s32 arg1, s32 arg2);
-extern s32 func_8004DD1C(s32);
+// Loads texture file arg0 and masks its entry offsets to 20 bits (the top bits hold flags)
 s32 func_8004C8C0(u16 arg0) { // PORT: the decomp's CC_CHECK form (retail's K&R definition reads all of a0)
-    s32 sp18;
-    s32 result;
-    s32 i;
-    s32 value;
-    result = 0;
-    if (D_80097120 != 0) {
-        sp18 = 0;
-        value = func_8004C3EC(*(s32 *)((u8 *)(u32)D_80097120 + 4), arg0, 1);
-        result = sp18;
-        if (value != 0) {
-            i = 0;
-            if (*(s32 *)(u32)value != 0) {
-                do {
-                    i++;
-                    *(s32 *)((u8 *)(u32)value + i * 4) &= 0xFFFFF;
-                } while ((u32)i < (u32)*(s32 *)(u32)value);
+    s32 result = 0;
+    u32 i;
+    u32 *value;
+
+    if (D_80097120 != NULL) {
+        value = func_8004C3EC(D_80097120->archives[RM_TEXTURES], arg0, 1);
+        if (value != NULL) {
+            u32 count = PORT_BE32(value[0]); // PORT: the file is big-endian
+
+            for (i = 1; i <= count; i++) {
+                value[i] = PORT_BE32(PORT_BE32(value[i]) & 0xFFFFF);
             }
             result = 1;
         }
@@ -292,28 +356,27 @@ s32 func_8004C8C0(u16 arg0) { // PORT: the decomp's CC_CHECK form (retail's K&R 
 }
 
 s32 func_8004C948(s32 arg0) {
-    s32 temp_a0;
-    s32 var_v1;
+    s32 var_v1 = 0;
 
-    var_v1 = 0;
-    if (D_80097120 != 0) {
-        temp_a0 = (*(s32 *)((u8 *)(D_80097120) + (4)));
-        if (temp_a0 != 0) {
+    if (D_80097120 != NULL) {
+        void *temp_a0 = D_80097120->archives[RM_TEXTURES];
+
+        if (temp_a0 != NULL) {
             var_v1 = func_8004C468(temp_a0, arg0);
         }
     }
     return var_v1;
 }
 
-extern s32 func_8004C3B0(s32, s32);
-s32 func_8004C990(s32 arg0, s32 arg1) {
-    s32 var_v1;
-    s32 temp_v0;
-    var_v1 = 0;
-    if (D_80097120 != 0) {
-        temp_v0 = func_8004C3B0(*(s32 *)((u8 *)(u32)D_80097120 + 4), arg0);
-        if (temp_v0 != 0 && arg1 >= 0 && (u32)arg1 < (u32)*(s32 *)(u32)temp_v0) {
-            var_v1 = *(s32 *)((u8 *)(u32)temp_v0 + arg1 * 4 + 4) + temp_v0 - 8;
+// Texture arg1 of texture file arg0: the entry offsets count from 8 bytes before their own word
+void *func_8004C990(s32 arg0, s32 arg1) { // PORT: returns the texture (was s32)
+    u8 *var_v1 = NULL;
+    u8 *temp_v0;
+
+    if (D_80097120 != NULL) {
+        temp_v0 = func_8004C3B0(D_80097120->archives[RM_TEXTURES], arg0);
+        if (temp_v0 != NULL && arg1 >= 0 && (u32)arg1 < PORT_BE32(*(u32 *)temp_v0)) {
+            var_v1 = temp_v0 + PORT_BE32(*(u32 *)(temp_v0 + arg1 * 4 + 4)) - 8;
         }
     }
     return var_v1;
@@ -512,7 +575,7 @@ s32 func_8004D334(s32 archive, s32 entry) {
     s32 result;
     result = 0;
     D_80128080.texture = (u8*)func_8004C990(archive, entry);
-    if (D_80128080.texture != NULL && *(s32*)((u8*)(u32)D_80097120 + 4) != 0) {
+    if (D_80128080.texture != NULL && D_80097120->archives[RM_TEXTURES] != NULL) {
         D_80128080.index = func_8004D314(archive, entry);
         if (D_80128080.index >= 0) {
             result = 1;
@@ -618,35 +681,34 @@ void func_8004D5B8(s32 x, s32 y, s32 alignment, const char* format, ...) {
     }
 }
 
-extern s32 D_80097120;
-extern s32 func_8004C3EC(s32, s32, s32);
-s32 func_8004D690(s32 value) { s32 result = 0; s32 ptr = D_80097120; if (ptr != 0 && *(s32 *)((u8 *)(u32)ptr + 0xC) != 0) result = func_8004C3EC(*(s32 *)((u8 *)(u32)ptr + 0xC), value, 1); return result; }
+// PORT: func_8004C3EC is declared in port_types.h
+void *func_8004D690(s32 value) { void *result = NULL; ResourceManager *ptr = D_80097120; if (ptr != NULL && ptr->archives[RM_IMAGES] != NULL) result = func_8004C3EC(ptr->archives[RM_IMAGES], value, 1); return result; } // PORT: host pointers
 
-extern s32 func_8004C468(s32, s32);
-s32 func_8004D6D8(s32 value) { s32 result = 0; s32 ptr = D_80097120; if (ptr != 0 && *(s32 *)((u8 *)(u32)ptr + 0xC) != 0) result = func_8004C468(*(s32 *)((u8 *)(u32)ptr + 0xC), value); return result; }
+// PORT: func_8004C468 is declared in port_types.h
+s32 func_8004D6D8(s32 value) { s32 result = 0; ResourceManager *ptr = D_80097120; if (ptr != NULL && ptr->archives[RM_IMAGES] != NULL) result = func_8004C468(ptr->archives[RM_IMAGES], value); return result; } // PORT
 
 extern void func_80003F74(u8*, u8*, u8*, s32);
 u8* func_8004D720(u8* destination, s32 id, s32 alternate, s32 variant) {
     u8* result = NULL;
-    u8* normalArchive = *(u8**)((u8*)(u32)D_80097120 + 0x10);
-    u8* alternateArchive = *(u8**)((u8*)(u32)D_80097120 + 0x14);
-    u8* specialArchive = *(u8**)((u8*)(u32)D_80097120 + 0x18);
+    u8* normalArchive = D_80097120->archives[RM_ICONS]; // PORT: typed (were raw offsets)
+    u8* alternateArchive = D_80097120->archives[RM_ICONS_ALT];
+    u8* specialArchive = D_80097120->archives[RM_ICONS_SPECIAL];
     u8* entry;
     u8* start;
     u8* end;
     if (normalArchive != NULL && alternateArchive != NULL && specialArchive != NULL) {
         if (id > 0 && id < 0x118) {
             if (id == 0xEB) {
-                entry = (u8*)((u32)specialArchive + (u32)variant * 0x10);
-                start = (u8*)(*(u32*)(specialArchive + 4) + *(u32*)(entry + 0x10));
+                entry = specialArchive + (u32)variant * 0x10;
+                start = (u8*)(uintptr_t)(*(u32*)(specialArchive + 4) + *(u32*)(entry + 0x10)); // PORT: ROM offsets
                 end = *(u32*)(entry + 0x14) + start;
             } else if (alternate != 0) {
-                entry = (u8*)((u32)alternateArchive + (u32)id * 0x10);
-                start = (u8*)(*(u32*)(alternateArchive + 4) + *(u32*)entry);
+                entry = alternateArchive + (u32)id * 0x10;
+                start = (u8*)(uintptr_t)(*(u32*)(alternateArchive + 4) + *(u32*)entry); // PORT: ROM offsets
                 end = *(u32*)(entry + 4) + start;
             } else {
-                entry = (u8*)((u32)normalArchive + (u32)id * 0x10);
-                start = (u8*)(*(u32*)(normalArchive + 4) + *(u32*)entry);
+                entry = normalArchive + (u32)id * 0x10;
+                start = (u8*)(uintptr_t)(*(u32*)(normalArchive + 4) + *(u32*)entry); // PORT: ROM offsets
                 end = *(u32*)(entry + 4) + start;
             }
             func_80003F74(destination, start, end, 0);
@@ -897,7 +959,7 @@ s32 func_8004DD64(s32 arg0) {
     return var_v1;
 }
 
-s32 func_8004C3B0(s32, s32);
+// PORT: func_8004C3B0 is declared in port_types.h
 
 s32 func_8004DDAC(s32 arg0) {
     s32 temp_a0;
@@ -927,7 +989,7 @@ s32 func_8004DDF4(s32 arg0) {
     return var_v1;
 }
 
-extern s32 func_80004B78(s32, s32, s32);
+// PORT: func_80004B78 is declared in port_types.h
 s32 func_8004DE3C(s32 arg0, s32 arg1) {
     s32 temp_a1;
     s32 var_v1;
@@ -941,8 +1003,7 @@ s32 func_8004DE3C(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
-extern s32 D_80097120;
-extern s32 func_8004C3B0(s32, s32);
+// PORT: func_8004C3B0 is declared in port_types.h
 typedef struct HandlerResult_DE84D { u8 pad[8]; s32 *table; } HandlerResult_DE84D;
 s32 func_8004DE84(s32 arg0, s32 arg1) {
     s32 var_v1;

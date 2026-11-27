@@ -291,7 +291,7 @@ void Fragment44_ShiftActiveScrollRecords(void *arg0, s16 delta) {
     } while (i < 36);
 }
 
-extern void *func_800071A4(s32, s32, s32, s32, s32);
+// PORT: func_800071A4 is declared in port_types.h
 void Fragment44_InitializeScrollList(s32 arg0, s32 arg1, void *job, s32 tag) {
     s32 config;
     u8 *saved_config;

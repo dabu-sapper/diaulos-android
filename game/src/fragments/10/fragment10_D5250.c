@@ -15,7 +15,7 @@ extern f32 __sinf(f32);
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 extern s16 D_82802890[][4][2];
 
@@ -75,7 +75,7 @@ void func_82800984(s32 arg0, f32 arg1) {
 
 extern void func_82800864(f32, s16 *);
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 void func_82800AE0(u8 *arg0) {
     s16 coords[2];
@@ -97,8 +97,8 @@ s32 func_82800BB4(u8 *arg0) {
 
 /* mkdraft:func_82800BC8 begin */
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80049148(s32, s32, s32);
 extern s32 func_8004CA10(s32);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
@@ -233,7 +233,7 @@ void func_8280105C(u8 *arg0, s16 *arg1, s32 arg2) {
 // Unreferenced static empty function: the trailing jr ra; nop at 0x8280113C
 // that IDO keeps because statics are never dead-stripped.
 static void func_8280113C(void) {}
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void Fragment11_DrawBorderedPanelFill(s32, s32, s32, s32, s32, void *);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
@@ -292,7 +292,7 @@ extern void func_8005D9E0(s32, void *);
 // uopt emit the comparison with the result as the first operand
 // (`beq $v0,$s6`); a u8 return type emits `beq $s6,$v0`, one differing word.
 extern s32 func_8005D8CC(s32);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern u8 D_82802914[];
 
 

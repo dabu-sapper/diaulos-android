@@ -5,17 +5,17 @@
 u8* Asset_LoadToSegment(s32, u8*, u8*, s32);
 void Gfx_FreeDisplayListBuffers(void);
 void Gfx_InitDisplayListBuffers(s32, s32);
-void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 void func_80008574(void);
 u8* func_80047588(s32, s32);
 void func_80047610(void);
-s32 func_8004C09C(u16);
+// PORT: func_8004C09C is declared in port_types.h
 void func_8004C398(void);
 s32 func_8004C8C0(s32);
 u8* func_8004D878(u8*, s32, u8*);
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
-void* StageContext_Allocate(s8, s8, s8, s8, s8, s32);
+// PORT: StageContext_Allocate is declared in port_types.h
 
 
 #ifdef VERSION_US
@@ -627,7 +627,7 @@ extern s32 ModelAnim_SetResourceAnimation(s32, u8 *, s32);
 extern s32 ModelAnim_SetEventTrack(u8 *, s32);
 extern void func_800476A0(void *, s32);
 extern void func_800476FC(void *, s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_80047738(s32, s32, void *, s32);
 
 void func_8F100E78(void) {

@@ -130,7 +130,7 @@ u8 *func_87F03884(u8 *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4,
 
 /* mkdraft:func_87F039F0 begin */
 extern void GeoRender_ApplyMaterialState(void);
-extern s32 func_8004C990(s32, s32, void *);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004CA60(s32);
 extern u8 *D_8009491C;
 extern Gfx *D_800D0510;
@@ -171,14 +171,14 @@ void func_87F039F0(s32 arg0, s32 arg1) {
             index = *(u16 *)(entry + 0x1A);
             index %= 16;
             index /= 2;
-            texture = func_8004CA60(func_8004C990(0xE0, D_87F0F660[index], entry));
+            texture = func_8004CA60(func_8004C990(0xE0, D_87F0F660[index]) /* PORT: an extra argument dropped */);
             list = (u8 *)D_87F0F880;
             break;
         case 1:
             index = *(u16 *)(entry + 0x1A);
             index %= 16;
             index /= 2;
-            texture = func_8004CA60(func_8004C990(0xE1, D_87F0F668[index], entry));
+            texture = func_8004CA60(func_8004C990(0xE1, D_87F0F668[index]) /* PORT: an extra argument dropped */);
             list = (u8 *)D_87F0F960;
             break;
         }

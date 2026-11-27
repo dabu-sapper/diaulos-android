@@ -7,12 +7,12 @@
 #include <stdint.h>
 
 typedef struct PoolBlock3280 PoolBlock3280;
-typedef void (*PoolFunc3280)(u8 *, s32);
+typedef void (*PoolFunc3280)(u8 *, intptr_t);
 struct PoolBlock3280 {
     PoolBlock3280 *prev;
     PoolBlock3280 *next;
     PoolFunc3280 func;
-    s32 arg;
+    intptr_t arg; // PORT: an id (0x81000000 + slot) or a host address the function clears (was s32)
 };
 typedef struct PoolState3280 {
     size_t freeSpace;
@@ -34,7 +34,7 @@ typedef struct Pool3280 {
 void main_pool_init(void *start, void *end);
 void *main_pool_alloc_from_pool(u32 size, s32 side);
 s32 func_800027F0(void *addr, s32 runBlockFunc);
-void *main_pool_alloc_with_func(u32 size, s32 side, s32 arg, void *func);
+void *main_pool_alloc_with_func(u32 size, s32 side, intptr_t arg, void *func);
 void *main_pool_alloc(u32 size, s32 side);
 s32 main_pool_try_free(void *addr);
 u8 *main_pool_realloc(void *addr, u32 size);
@@ -42,7 +42,7 @@ s32 main_pool_get_available(void);
 s32 main_pool_push_state(s32 arg);
 s32 main_pool_pop_state(s32 arg);
 u8 *main_pool_search(uintptr_t addr, s32 *arg);
-u8 *main_pool_set_func(void *block, s32 arg, void *func);
+u8 *main_pool_set_func(void *block, intptr_t arg, void *func);
 s32 MainPool_GetAllocationSize(void *block);
 u8 *func_80002DF0(void);
 size_t Port_PoolBlockSize(void *data);

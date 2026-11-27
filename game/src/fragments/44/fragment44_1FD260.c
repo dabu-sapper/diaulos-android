@@ -16,8 +16,8 @@ s32 func_8AF0EFF0(void *arg0) {
 extern s32 func_8004C594(s32, s32);
 extern u8 func_8006397C(u8);
 extern u8 func_800639C0(u8);
-extern void *func_8004C874(s32, s32);
-extern s32 func_8004C54C(u32, void *);
+// PORT: func_8004C874 is declared in port_types.h
+// PORT: func_8004C54C is declared in port_types.h
 extern s16 func_8AF01530(s16);
 extern s16 D_8AF263C4[];
 extern char *D_8AF26A30;
@@ -132,7 +132,7 @@ extern void func_8004C4B0();
 extern s32 func_8004C8C0(s32);
 extern void func_800476A0(void *, s32);
 extern void func_800476FC(void *, s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_80047738(s32, s32, s32, s32);
 extern s32 func_8004B7A4(s32);
 extern s32 func_8AC00FAC(u8);
@@ -144,7 +144,7 @@ extern void func_8AC02770(s32, s32, void *, s16);
 extern void func_8AF0F1A0(s32, void *);
 extern s32 func_8AF0F040(s32, void *);
 extern s32 func_8AF0EFF0(void *);
-extern s32 func_8004C54C(u32, void *);
+// PORT: func_8004C54C is declared in port_types.h
 extern s16 D_8AF2D302;
 extern u8 D_8AF2D303;
 extern s16 *D_8AF2BAB4;

@@ -153,7 +153,7 @@ void func_8822D750(void) {
 }
 
 extern s32 D_880068B4;
-extern void Util_Free(void *);
+// PORT: Util_Free is declared in port_types.h
 void func_8822D778(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B4 = 1;
@@ -189,9 +189,9 @@ void func_8822D874(void) {
     func_8821D930(D_88234940 + 4);
 }
 
-extern void *Util_Malloc(s32);
-extern void *func_8004C874(s32, s32);
-extern s32 func_8004C54C(s32, s32);
+// PORT: Util_Malloc is declared in port_types.h
+// PORT: func_8004C874 is declared in port_types.h
+// PORT: func_8004C54C is declared in port_types.h
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_8800005C(void);
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);

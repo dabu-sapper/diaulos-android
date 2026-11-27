@@ -47,7 +47,7 @@ void func_87E1374C(void) {
 
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 void func_87E13848(s32 arg0, s32 arg1) {

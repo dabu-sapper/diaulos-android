@@ -5,7 +5,7 @@
 s8* HAL_Strcpy(s8*, s8*);
 void Input_SetRepeatController(s32);
 s32 func_80049148(s32, s32, const char*, ...);
-s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 s32 func_8004C594(s32, s32);
 void* func_8004C8A0(void*, s32, s32, s32);
 s32 func_80061B88(s32, u16);
@@ -18,10 +18,10 @@ void func_88005B60(s32, void*, void*, void*);
 
 #ifdef VERSION_US
 // PORT: main_pool_push_state is declared in main_pool.h
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern u8 *D_88804050;
 extern void func_8004C8C0(s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_88004FF0(s32);
 extern void func_8004C4B0(s32);
 extern void *D_80128C64;
@@ -65,7 +65,7 @@ void func_88800020(void) {
     }
 }
 
-extern void Util_Free(void *);
+// PORT: Util_Free is declared in port_types.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern u8 *D_88804050;
 void func_888002DC(void) {
@@ -247,7 +247,7 @@ extern s16 D_8800EF58;
 extern struct Color88800DC0 *func_88000510(struct Color88800DC0 *, s8);
 extern void func_880006E0(struct Color88800DC0 *);
 extern void func_880006BC(void *);
-extern const char *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern const char *func_80062CE0(u8);
 extern u8 func_80062D98(u8);
 extern u8 func_80062D5C(u8);
@@ -377,7 +377,7 @@ extern Color88800DC0 *func_88000510(Color88800DC0 *, s8);
 extern void func_880006E0(Color88800DC0 *);
 extern u8 func_80062D98(u8);
 extern const char *func_80062CE0(u8);
-extern const char *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_8004972C(s32, s32, s32, s32);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 void func_88800DC0(s8 index, u8 alpha) {

@@ -100,7 +100,7 @@ s32 func_800027F0(void *arg0, s32 arg1) {
 // PORT: main_pool_get_available is declared in main_pool.h
 }
 
-void *main_pool_alloc_with_func(u32 arg0, s32 arg1, s32 arg2, void *arg3) {
+void *main_pool_alloc_with_func(u32 arg0, s32 arg1, intptr_t arg2, void *arg3) { // PORT: arg2 was s32
     void *result;
 
     osRecvMesg(&POOL3280.queue, NULL, 1);
@@ -139,7 +139,7 @@ u8 *main_pool_realloc(void *arg0, u32 arg1) {
         size_t diff = (uintptr_t)prior->next - (uintptr_t)arg0;
         arg1 = (arg1 + 0xF) & ~0xF;
         if ((diff >= arg1) || (POOL3280.available >= (arg1 - diff))) {
-            s32 savedArg = prior->arg;
+            intptr_t savedArg = prior->arg; // PORT: was s32
             PoolFunc3280 savedFunc = prior->func;
             func_800027F0(arg0, 0);
             newaddr = main_pool_alloc_from_pool(arg1, 0);
@@ -235,7 +235,7 @@ u8 *main_pool_search(uintptr_t arg0, s32 *arg1) {
         otherNode = node->next;
         if (isAddrLater && (arg0 < (uintptr_t)otherNode)) {
             if (arg1 != NULL) {
-                *arg1 = node->arg;
+                *arg1 = (s32)node->arg;
             }
             return (u8 *)node + POOL_HDR;
         }
@@ -247,7 +247,7 @@ u8 *main_pool_search(uintptr_t arg0, s32 *arg1) {
         s32 isAddrLater = (arg0 >= (uintptr_t)((u8 *)node + POOL_HDR));
         if (isAddrLater && (arg0 < (uintptr_t)otherNode)) {
             if (arg1 != NULL) {
-                *arg1 = node->arg;
+                *arg1 = (s32)node->arg;
             }
             return (u8 *)node + POOL_HDR;
         }
@@ -256,7 +256,7 @@ u8 *main_pool_search(uintptr_t arg0, s32 *arg1) {
     return NULL;
 }
 
-u8 *main_pool_set_func(void *arg0, s32 arg1, void *arg2) {
+u8 *main_pool_set_func(void *arg0, intptr_t arg1, void *arg2) { // PORT: arg1 was s32
     PoolBlock3280 *node = (PoolBlock3280 *)((u8 *)arg0 - POOL_HDR);
 
     node->func = (PoolFunc3280)arg2;

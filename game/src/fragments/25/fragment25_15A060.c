@@ -13,7 +13,7 @@ s32 func_800561E4(void);
 #ifdef VERSION_US
 /* mkdraft:func_82100020 begin */
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
@@ -66,7 +66,7 @@ void func_82100020(s32 x, s32 y, s32 width, s32 height, u8 *prim, u8 *env) {
 }
 /* mkdraft:func_82100020 end */
 
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
@@ -277,7 +277,7 @@ s32 func_82100B2C(s32 a, void *p) {
 }
 
 extern u8 *D_8210418C;
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80049148(u16, s32, s32, void *);
 s32 func_82100B6C(s32 arg0, void *arg1) {
     if (arg0 == 1) {
@@ -476,15 +476,15 @@ void func_82101040(void *arg0) {
 
 /* mkdraft:func_82101094 begin */
 // PORT: main_pool_push_state is declared in main_pool.h
-extern s32 func_8004C09C(s32);
-extern s32 func_8004D690(s32);
+// PORT: func_8004C09C is declared in port_types.h
+// PORT: func_8004D690 is declared in port_types.h
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(void *, s32 *);
 extern s32 func_8004C8C0(s32);
 extern s32 func_8004C4B0(s32);
 extern void func_800476A0(void *, s32);
 extern s32 func_800476FC(s32, s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_80047738(s32, s32, s32, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
@@ -633,8 +633,8 @@ extern u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
 extern s32 Fragment_LoadAndCall(s32 arg0, u8 *romStart, u8 *romEnd, u32 arg3, u32 arg4);
 extern void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1);
 extern s32 StageFade_StartFromOpaque(s32 duration);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_80008514(s32 arg0);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_80008514 is declared in port_types.h
 extern void func_800086A4(s32 frames);
 extern u8 *func_80047588(s32 flags, s32 side);
 extern s32 func_80055948(s32 arg0);

@@ -4550,7 +4550,7 @@ u8 func_800606F4(s32 arg0) {
 extern void func_8006136C(u8 *, u8 *);
 extern void func_80062BD4(void *, s32, s32);
 extern void *func_8004B7A4(s32);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_80060E48(void *, void *);
 extern s32 func_8005CF20(s32, s32, s32);
 extern s32 HAL_Strcmp(const s8 *, const s8 *);

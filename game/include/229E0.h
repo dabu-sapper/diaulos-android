@@ -943,7 +943,7 @@ s32 Audio_StopProcessing(void) ;
 extern s32 func_80025D44(void);
 s32 Audio_WaitForPendingTasks(void) ;
 
-extern void *func_80008494();
+// PORT: func_80008494 is declared in port_types.h
 void func_80035424(s32 arg0) ;
 
 void Audio_SetProcessingEnabled(s32 enabled) ;
@@ -2888,7 +2888,7 @@ SceneLoadContext *PokeIcon_AllocLoadContext(u32 flags) ;
 
 SceneLoadContext *PokeIcon_AllocSpecialModelContext(u16 modelId) ;
 
-extern s32 BinArchive_Open(s32, s32, s32, s32);
+// PORT: BinArchive_Open is declared in port_types.h
 typedef void (*SceneFragmentEntry)(void);
 extern SceneFragmentEntry Fragment_Load(s32, u8 *, u8 *);
 extern u8 D_81000000[];
@@ -2898,7 +2898,7 @@ extern OSThread D_80126530;
 void PokeIcon_InitResourceArchives(void) ;
 
 // PORT: main_pool_alloc is declared in main_pool.h
-s32 BinArchive_Open(s32, s32, s32, s32);
+// PORT: BinArchive_Open is declared in port_types.h
 extern s32 D_80126F28;
 extern s32 D_80126F2C;
 void func_80041F14(void) ;
@@ -2911,7 +2911,7 @@ typedef Func80041FA0State Func80041FA0Packed;
 extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
 void func_80041FA0(s32 arg0, u16 arg1, Func80041FA0State arg2) ;
 
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern OSMesgQueue D_80126F00;
 s32 func_800421E0(u8 *arg0, s32 arg1, s32 arg2) ;
 
@@ -2936,7 +2936,7 @@ typedef struct {
     s32 size;
     S1_arg1_func_80010CA8 adjustment;
 } SceneLoadResult;
-extern void Util_Free(void *);
+// PORT: Util_Free is declared in port_types.h
 s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *context, SceneLoadResult *message) ;
 
 extern s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *, SceneLoadResult *);
@@ -2961,7 +2961,7 @@ void func_800429A0(s32 arg0) ;
 
 s32 func_80042A64(s32 arg0) ;
 
-extern void *func_80004B4C(s32 arg0, s32 arg1);
+// PORT: func_80004B4C is declared in port_types.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h

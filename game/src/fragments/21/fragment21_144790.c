@@ -8,7 +8,7 @@ void StageLoader_WaitForRetrace(void);
 void func_80008624(void);
 void func_800086A4(s32);
 void func_80035424(s32);
-s32 func_8004C09C(u16);
+// PORT: func_8004C09C is declared in port_types.h
 void func_8004C398(void);
 s32 func_8004C4B0(s32);
 void func_80064D28(void);
@@ -34,7 +34,7 @@ static F21State8FF0 sState8FF0;
 static F21Pair9004 sPair9004 = { 0 };
 static s32 sWord9008 = 0; // D_82509008, the saved default word (Fragment21_SetRecordDefaults arg0)
 
-s32 func_8004D690(s32);
+// PORT: func_8004D690 is declared in port_types.h
 extern s32 *D_825087F0;
 
 void func_82504810(void) {
@@ -44,7 +44,7 @@ void func_82504810(void) {
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_800495BC(s32, s32, const char *, ...);
 extern void func_800499EC(void);
 extern s32 * D_825087F0;
@@ -473,7 +473,7 @@ typedef struct {
     u16 width;
     u16 height;
 } Fragment21TextureHeader;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void Fragment21_DrawTexturedBorder(s32 x, s32 y, s32 width, s32 height) {
@@ -614,8 +614,8 @@ extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern s16 D_82509016;
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern void func_8004C54C(s32, void *);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);

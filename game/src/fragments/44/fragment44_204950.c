@@ -110,8 +110,8 @@ extern s32 func_8AC06D8C(s32, s32);
 extern void func_8AC05ED4(s32, s32, s32);
 extern void func_8AC02C80(s32, s32, s32, void *);
 extern void func_8AC0651C(void *, s16, s16, s16, s16);
-extern void *func_8004C874(s32, s32);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
+// PORT: func_8004C54C is declared in port_types.h
 extern void func_8AF02DA4(s32, s32);
 extern void func_8004C594(s32, s16);
 extern void *D_8AF27150;
@@ -286,8 +286,8 @@ s32 func_8AF16EB0(u8 arg0) {
 }
 
 /* mkdraft:func_8AF16EF0 begin */
-extern void *func_8004C874(s32, s32);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
+// PORT: func_8004C54C is declared in port_types.h
 extern s16 D_8AF263C4[];
 extern char D_8AF345F0[];
 extern char D_8AF29910[];

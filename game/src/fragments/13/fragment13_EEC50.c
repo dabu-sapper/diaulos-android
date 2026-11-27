@@ -97,7 +97,7 @@ void Fragment13_DrawClippedTextureRect(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s
 }
 
 extern void func_8004C8C0(s32);
-s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 D_82407830;
 extern s32 D_82407834;
 extern s32 D_82407838;
@@ -221,7 +221,7 @@ void Fragment13_DrawColoredPanelFill(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 
 }
 
 extern void func_800496A4(s32, s32);
-extern void func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern s32 func_8004C8A0(void *, s32, s32, s32);
 extern void func_800495F8(s32, s32, s32, const char *, ...);
 void func_82401DD4(s32 arg0) {
@@ -257,7 +257,7 @@ void func_82401FE0(s32 arg0, s32 arg1) {
 
 extern void func_800498C4(void);
 extern void func_800499EC(void);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_800495BC(s32, s32, s32);
 void Fragment13_DrawSelectionFooter(s32 arg0, s32 arg1) {
     Gfx *packet;
@@ -286,7 +286,7 @@ extern void func_82401DD4(s32);
 extern void func_82401F08(s32, s32);
 extern void func_800499EC(void);
 extern void func_800496A4(s32, s32);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_800495BC(s32, s32, s32);
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
@@ -314,7 +314,7 @@ extern void func_82401E30(s32, s32);
 extern void func_82401F08(s32, s32);
 extern void func_800499EC(void);
 extern void func_800496A4(s32, s32);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_800495BC(s32, s32, s32);
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
@@ -793,10 +793,10 @@ s32 func_82404230(void *arg0) {
     return (s32) (((f32) (-((s32) (*((s16 *) (6 + ((u8 *) arg0))))))) + (((f32) ((*((s16 *) (((u8 *) arg0) + 2))) - (-((s32) (*((s16 *) (((u8 *) arg0) + 6))))))) * D_8160BD08((*((f32 *) (((u8 *) arg0) + 0x1C))) / ((f32) 8))));
 }
 
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_800472E0(s32);
 extern s16 func_80049148(s32, s32, s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 void func_8240429C(u8 *arg0) {
     *(s32 *)(arg0 + 8) = func_8004C874(0x3C, 0x3E);
     *(s32 *)(arg0 + 0xC) = func_8004C874(0x3C, 0x3F);

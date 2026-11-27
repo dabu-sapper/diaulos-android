@@ -2,7 +2,7 @@
 
 
 #ifdef VERSION_US
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 s32 func_87E01720(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     u32 index;
 
@@ -423,7 +423,7 @@ void func_87E02438(void) {
 extern s32 process_geo_layout(s32, void *);
 extern u8 D_87E197CC;
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
-extern s32 func_800071A4(s32, s32, s32, s32, s32);
+// PORT: func_800071A4 is declared in port_types.h
 
 void func_87E02470(u8 *arg0) {
     s32 state;

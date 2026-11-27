@@ -321,7 +321,7 @@ extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
 extern void *func_87F025B8(void *, void *);
 extern void func_87F0AFD0(void *, void *, void *, void *);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 
 
 
@@ -518,7 +518,7 @@ extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern void GfxImage_SetRenderTarget(Gfx **, void *);
 extern void GfxImage_FillCurrent(Gfx **, u16);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 void func_87E06808(s32 arg0) {
     u8 *var_s1;
@@ -561,7 +561,7 @@ void func_87E06908(s32 arg0) {
 extern s32 process_geo_layout(s32, void *);
 extern u8 D_87E19AB0;
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_87F0BD30(u8 *, u16, u16, s32);
 
 
@@ -603,7 +603,7 @@ void func_87E069A4(u8 *arg0) {
 }
 /* mkdraft:func_87E069A4 end */
 
-s32 func_800071A4(s32, s32, s32, s32, s32);
+// PORT: func_800071A4 is declared in port_types.h
 
 void func_87E06B18(void *arg0) {
     (*(s32 *)((u8 *)(arg0) + (0x5C))) = func_800071A4(0, 2, 0x102, 0x17, 0);
@@ -663,7 +663,7 @@ extern s32 process_geo_layout(s32, void *);
 extern u8 D_87E19B18;
 extern s32 func_87F08E3C(s32, s32);
 extern s32 func_87F08DF8(s32, s32, s32, s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 void func_87E06CB4(void *arg0) {
     s32 state;
 

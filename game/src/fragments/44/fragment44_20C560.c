@@ -126,8 +126,8 @@ extern s32 D_8AF38828;
 extern u8 D_8AF37FD8[];
 extern u8 D_8AF38008[];
 extern void func_8AF02DA4(void *, void *);
-extern s32 func_8004C874(s32, s32);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
+// PORT: func_8004C54C is declared in port_types.h
 // Returns 1 on success. The return type also decides the register of the last
 // reload: declaring it void selects v0 instead of v1. //@{src/4CC20.c}
 extern s32 func_8004C594(s32, s32);

@@ -154,7 +154,7 @@ void func_884001CC(u8 *arg0) {
 }
 
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
-extern u8 *func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_8800528C(s32);
@@ -407,10 +407,10 @@ extern u8 D_88401740;
 extern s32 D_80128C64;
 extern void func_8004C4B0(s32);
 extern void func_8004C8C0(s32);
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern s8 func_8006397C(u8);
 extern s8 func_800639C0(u8);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80049290(s32, s32, s32);
 extern s32 func_80001FF0(void);
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -494,18 +494,18 @@ void func_88401364(s32 arg0) {
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_8004C09C(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_8004C09C is declared in port_types.h
 extern s32 func_80047588(s32, s32);
 extern s32 D_8800687C;
 extern void Font_EnableLineBreak(void);
 extern void func_88401364(s32);
-extern void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 extern void func_88400F48(void);
 extern void func_8840104C(void);
 extern void func_88401200(void);
 extern void func_80008574(void);
-extern void Util_Free(void *);
+// PORT: Util_Free is declared in port_types.h
 extern void func_80047610(void);
 extern void func_8004C398(void);
 extern void Gfx_FreeDisplayListBuffers(void);

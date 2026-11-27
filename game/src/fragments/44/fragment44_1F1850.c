@@ -403,7 +403,7 @@ s32 func_8AF03F14(s32 arg0, s32 arg1) {
 
 extern s32 D_8AF26470;
 extern s32 D_8AF2BF78;
-extern s32 func_8004C874(u16, u16);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_800472E0(s32);
 s32 func_8AF03F4C(s32 arg0, void *arg1) {
     union { s32 i; s32 pad[5]; } width;
@@ -712,7 +712,7 @@ extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800495F8(s32, s32, s32, void *, s32);
 extern void func_800499EC(void);
-extern s32 func_8004C874(u16, u16);
+// PORT: func_8004C874 is declared in port_types.h
 void func_8AF04894(s32 arg0, u8 *arg1) {
     s16 pos[5];
     switch (arg0) {
@@ -1635,9 +1635,9 @@ extern void func_8AC00824(void);
 
 extern void func_8AF258B4(s32, s16);
 
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 
-extern void Util_Free(void *);
+// PORT: Util_Free is declared in port_types.h
 
 s32 func_8AF065DC(void *arg0) {
     s32 pad0[4]; /* FAKE: reserve the original frame's unused local slots. */

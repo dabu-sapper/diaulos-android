@@ -67,7 +67,7 @@ extern void func_82204444(void);
 extern void func_82204744(void);
 extern s32 func_822047BC(s32 arg0, s32 arg1);
 /* mkdraft:Fragment17_InitFadeState begin */
-extern s32 func_8004D690(s32);
+// PORT: func_8004D690 is declared in port_types.h
 extern s32 StageContext_GetFadeMode(void);
 extern s32 D_8220EC40;
 extern s16 D_8220EC44;
@@ -256,7 +256,7 @@ typedef struct Fragment17TextureRecord {
 } Fragment17TextureRecord;
 extern s16 D_8220DA5A[];
 extern s16 D_8220DA80[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void func_82206BA4(s32, s32, s32, s32, u8 *, s32, s32, s32, s32, s32);
 extern void GeoRender_ApplyMaterialState(void);
@@ -522,7 +522,7 @@ extern void func_8005487C(u8 *);
 extern void func_82206854(s32, s32, s32);
 extern s32 func_800562B8(s32);
 extern void Fragment17_InitFadeState(void);
-extern s32 func_800071A4(s32, s32, s32, s32, s32);
+// PORT: func_800071A4 is declared in port_types.h
 extern s32 func_8004EB58(u8 *, s32);
 extern s32 func_8005049C(s32, s32);
 extern void func_8004E308(s32, s32 (*)(s32, void *), s32);
@@ -783,7 +783,7 @@ void func_8220792C(void *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_822083C4 begin */
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);

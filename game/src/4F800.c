@@ -242,7 +242,7 @@ void Ui_DrawMirroredTextureBorder(s32 x, s32 y, s32 width, s32 height, TextureRe
 #endif
 
 #ifdef VERSION_US
-extern s32 func_80008494(void);
+// PORT: func_80008494 is declared in port_types.h
 extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
 extern void Ui_DrawGradientQuad(s32, s32, s32, s32, u8 *, u8 *);
 extern Gfx *D_800D0510;
@@ -257,7 +257,7 @@ typedef union UiPanelTint {
     u8 rgba[4];
     struct { u8 r, g, b, a; } channels;
 } UiPanelTint;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 // Fills the panel interior, draws its texture border, then traverses child nodes.
 void UiPanelNode_Draw(u8 *node, s32 x, s32 y) {
     s32 fill_value;
@@ -833,7 +833,7 @@ extern u8 *func_8006218C(s32, s32, s32, s32);
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
 extern s32 func_80062304(u8 *);
 
-extern s32 func_8004C09C(u16);
+// PORT: func_8004C09C is declared in port_types.h
 extern u8 *func_8004D878(u8 *, s32, u8 *);
 extern void func_8004C398(void);
 // Builds six 40-by-40 RGBA16 party-icon slots for the GB Tower state at +0x2204.

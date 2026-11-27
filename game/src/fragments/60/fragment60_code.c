@@ -7,14 +7,14 @@ s32 Fragment64_UpdateBounceAndConfirm(void*);
 void Gfx_FreeDisplayListBuffers(void);
 void Gfx_InitDisplayListBuffers(s32, s32);
 void func_80006158(void);
-void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 void func_80008574(void);
 void func_80021ED8(s32);
 void func_80027EE0(u16);
 void func_8003F03C(s32, void*);
 u8* func_80047588(s32, s32);
 void func_80047610(void);
-s32 func_8004C09C(u16);
+// PORT: func_8004C09C is declared in port_types.h
 void func_8004C398(void);
 s32 func_8004DDF4(s32);
 u32 func_87F006AC(void);
@@ -28,7 +28,7 @@ s32 func_87F0F480(void*);
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
 void* GeoNode_CreateContainer(void*, void*);
-void* StageContext_Allocate(s8, s8, s8, s8, s8, s32);
+// PORT: StageContext_Allocate is declared in port_types.h
 
 
 #ifdef VERSION_US
@@ -284,7 +284,7 @@ void func_86A004AC(void) {
 }
 
 #ifdef VERSION_US
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *D_86A464E0[10]; extern s32 D_86A46510[4]; extern u8 *D_86A46520[10];
 extern u8 *D_86A464D8; extern s32 D_86A464DC; extern u8 *D_86A46508;
 extern void func_87F00688();
@@ -3904,7 +3904,7 @@ void func_86A0B7F0(s32 arg0) {
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 extern s32 D_86A104EC;

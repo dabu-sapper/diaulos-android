@@ -1320,8 +1320,8 @@ extern s16 D_8009DF74; void func_8006CBFC(void) { D_8009DF74 = 1; }
 
 extern s16 D_8009DF74; void func_8006CC0C(void) { D_8009DF74 = 0; }
 
-extern void *Util_Malloc(s32);
-extern void Util_Free(void *);
+// PORT: Util_Malloc is declared in port_types.h
+// PORT: Util_Free is declared in port_types.h
 extern void func_80054B7C();
 extern void func_80051D64(s32, s32);
 typedef struct PacketCC18B {

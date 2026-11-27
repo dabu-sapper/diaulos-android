@@ -102,7 +102,7 @@ typedef struct {
     Particle_8AC075A8 particles[16];
 } Entry_8AC07A8C;
 extern Entry_8AC07A8C D_8AC099D0[3];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 
 // x/y pair view of a particle's scale; func_8AC075A8 reads the scale through it for the size test.
 typedef struct {

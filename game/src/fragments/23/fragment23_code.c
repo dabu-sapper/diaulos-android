@@ -89,7 +89,7 @@ extern Gfx *D_800D0510;
 extern Mtx D_80094890;
 extern s32 func_8000731C(void);
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 
 // Draws a textured band from (x0, y0) to (x1, y1) in an orthographic screen projection: a quad
@@ -118,7 +118,7 @@ void func_82A001DC(x0, y0, x1, y1)
 
     Gfx_SetViewportDimensions((Vp *)viewport, ((s16 *)temp)[2], ((s16 *)temp)[3]);
 
-    gSPViewport(D_800D0510++, (u32)viewport & 0x1FFFFFFF);
+    gSPViewport(D_800D0510++, PORT_PHYS(viewport));
 
     guOrtho(matrix, 0.5f, (u16)((s16 *)temp)[2] - 0.5f, (u16)((s16 *)temp)[3] - 0.5f, 0.5f, -2.0f, 2.0f,
             1.0f);
@@ -136,10 +136,10 @@ void func_82A001DC(x0, y0, x1, y1)
     gDPSetRenderMode(D_800D0510++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
     gSPTexture(D_800D0510++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
     gSPPerspNormalize(D_800D0510++, 0xFFFF);
-    gSPMatrix(D_800D0510++, (u32)matrix & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-    gSPMatrix(D_800D0510++, (u32)&D_80094890 & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+    gSPMatrix(D_800D0510++, PORT_PHYS(matrix), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+    gSPMatrix(D_800D0510++, PORT_PHYS(&D_80094890), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
     func_8004D1FC((u8 *)func_8004C990(14, 1));
-    gSPVertex(D_800D0510++, (u32)vertices & 0x1FFFFFFF, 4, 0);
+    gSPVertex(D_800D0510++, PORT_PHYS(vertices), 4, 0);
     gSP2Triangles(D_800D0510++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
 
@@ -537,7 +537,7 @@ void func_82A00C84(s32 arg0, s32 arg1) {
 
 extern Gfx *D_800D0510;
 extern u8 D_82A018B8[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
@@ -575,7 +575,7 @@ void func_82A01098(void) {
 extern u32 D_82A01900;
 extern u8 D_82A01904[];
 extern u8 D_82A0190C[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 
@@ -703,15 +703,15 @@ void func_82A016C4(void) {
 }
 
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_80008514(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_80008514 is declared in port_types.h
 extern void func_80008574();
 extern void func_8004C8C0(s32);
 extern void func_82A00C84(s32, s32);
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
 extern u8 D_446E30;
-extern void func_8004C09C(s32 arg0);
+// PORT: func_8004C09C is declared in port_types.h
 extern s32 func_80047588(s32 arg0, s32 arg1);
 u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
 extern u8 D_1000000[];

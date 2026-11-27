@@ -735,15 +735,15 @@ extern s32 func_80055948(s32);
 extern s32 func_80054E48(s32);
 extern void Gfx_InitDisplayListBuffers(s32,s32);
 extern void Gfx_FreeDisplayListBuffers(void);
-extern s32 StageContext_Allocate(s8,s8,s8,s8,s8,s32);
-extern s32 func_8004C09C(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_8004C09C is declared in port_types.h
 extern s32 func_8004C8C0(u16);
-extern s32 func_8004C990(s32,s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8* func_80047588(s32,s32);
 extern u8* Asset_LoadToSegment(s32,u8*,u8*,s32);
 extern u8 D_1000000[],D_446E30[],D_447D00[];
 extern s32 D_8FA02028;
-extern void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
 extern void func_80051D64(s32,s32);
 extern void func_80047610(void);

@@ -165,8 +165,8 @@ typedef struct {
     s16 *times;
     u8 *values;
 } ParticleSplineFive26;
-extern void *Util_Malloc(s32);
-extern void Util_Free(void *);
+// PORT: Util_Malloc is declared in port_types.h
+// PORT: Util_Free is declared in port_types.h
 
 u8 *func_81000E54(u8 *dest, ParticleSplineFive26 *settings, u32 frame) {
     u8 *times;

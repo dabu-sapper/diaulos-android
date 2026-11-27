@@ -91,9 +91,9 @@ extern void func_8AC02C80(s32, s32, s32, void *);
 
 extern void func_8AC05ED4(s32, s32, void *);
 
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 
-extern void func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 
 extern s16 *func_8AF01718(void *, s16);
 

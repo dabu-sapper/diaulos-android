@@ -108,7 +108,7 @@ extern void Font_EnableTwoCycleTexturing(void);
 extern void Font_DisableTwoCycleTexturing(void);
 extern void func_8004972C(s32,s32,s32,s32);
 extern void func_800497E4(s32,s32,s32,s32);
-extern void* func_8004C874(s32,s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_800495F8(s32,s32,s32,const char*,...);
 extern void func_800499EC(void);
 extern s16 D_8F600BC0[];
@@ -347,8 +347,8 @@ s32 func_8F600948(s32 arg0) {
     return sp1C;
 }
 
-extern s32 StageContext_Allocate(s8, s8, s8, s8, s8, s32);
-extern void func_80008514(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
@@ -387,7 +387,7 @@ void func_8F6009F0(void) {
 }
 
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 func_8004C09C(s32);
+// PORT: func_8004C09C is declared in port_types.h
 extern void func_8004C4B0(s32);
 extern void func_80047588(s32, s32);
 extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);

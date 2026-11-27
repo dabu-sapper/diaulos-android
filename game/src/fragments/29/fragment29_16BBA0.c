@@ -9,7 +9,7 @@ typedef struct {
     void (*update)(void), (*tick)(void), (*done)(void);
 } F29Callbacks;
 extern F29Callbacks D_8800EF50;
-extern void Util_Free(void *);
+// PORT: Util_Free is declared in port_types.h
 
 extern s32 func_80001FF0(void);
 void func_88005B60(s32 mode, void (*update)(void), void (*tick)(void), void (*done)(void)) {

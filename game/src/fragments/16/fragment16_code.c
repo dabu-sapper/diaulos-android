@@ -21,7 +21,7 @@ typedef struct F16State1D58 {
 static F16State1D58 sState1D58;
 
 extern s32 func_8005633C(void);
-extern s32 func_8004D690(s32);
+// PORT: func_8004D690 is declared in port_types.h
 extern u8 D_82001ED6;
 void Fragment16_InitGridState(void) {
     F16State1D58 *state = &sState1D58;
@@ -318,7 +318,7 @@ extern Fragment16Fade D_82001EA4;
 extern s16 D_82001EA6;
 extern s16 D_82001EA8;
 extern s16 D_82001EAA;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern u8 D_80094E38[];
 extern Gfx *D_800D0510;

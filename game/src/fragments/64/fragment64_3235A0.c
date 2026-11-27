@@ -33,7 +33,7 @@ extern f32 D_80088E50[];
 // Declared with a return value so $v0 counts as live after the call, which
 // gives retail's temp registers.
 extern s32 func_800504BC(s16 *);
-extern s32 func_8004C990(u32, u32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 
 // One channel of the prim/env pulse: from[i] * (1 - w) + to[i] * w.

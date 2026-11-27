@@ -161,7 +161,7 @@ void func_8220B478(void) {
 }
 /* mkdraft:func_8220B478 end */
 
-s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s16 D_822109C0;
 extern s32 D_822109D4;
 

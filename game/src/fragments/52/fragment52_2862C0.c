@@ -132,7 +132,7 @@ extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
 extern u32 func_8003570C(void);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_8004D1FC(void *);
 // Defined without parameters in fragment64; this caller passes the display

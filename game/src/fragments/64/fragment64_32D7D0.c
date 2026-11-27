@@ -130,7 +130,7 @@ void func_87F0ADE0(u8 *arg0, u32 count) {
 
 extern u8 *func_87F025B8(void *, void *);
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
-extern void *func_800071A4(s32, s32, s32, s32, s32);
+// PORT: func_800071A4 is declared in port_types.h
 u8 *func_87F0AEC0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     u8 *entry;
     s32 *state;

@@ -20,7 +20,7 @@ typedef struct F64RectMetrics { s16 width; s16 height; s32 stepX; s32 stepY; } F
 
 /* mkdraft:func_87F06240 begin */
 extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
-extern s32 func_8004C990(s32 arg0, s32 arg1);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *arg0);
 
 extern s32 D_87F10CD0[];

@@ -185,7 +185,7 @@ void func_87E0F33C(void) {
 
 extern void *D_8009491C;
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 void func_87E0F664(s32 arg0, s32 arg1) {
@@ -215,7 +215,7 @@ extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 extern Gfx *D_800D0510;
 extern void func_800504BC(s16 *);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern u32 func_8003570C(void);
 extern u8 D_800CE060[];
@@ -447,7 +447,7 @@ extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 extern void func_800504BC(s16 *);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 void func_87E0FFA0(void *arg0, s32 arg1) {
@@ -631,7 +631,7 @@ s32 func_87E10598(s32 arg0, void *arg1) {
 }
 
 extern s32 func_87E10598(s32, void *);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 D_87E1A5EC[];
 extern s32 D_87E1A620[];
 extern s32 D_87E1A684[];
@@ -682,7 +682,7 @@ typedef struct S1_MemoryBlock S1_MemoryBlock;
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *, void *);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_87F08DF8(void *, f32, f32, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
 void func_87E107B4(void *arg0) {
@@ -915,12 +915,12 @@ void func_87E11088(void *arg0, s32 arg1) {
     *(s32 *)((u8 *)arg0 + 4) = func_8004C990(0x165, D_87E1A6E8[index]);
 }
 
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u32 D_87E1EBB8;
 void func_87E110E4(void *arg0, s32 arg1) { u8 *base = (u8 *)(u32)D_87E1EBB8; s32 index = (s32)*(s8 *)(base + 0x938); s32 result = (((*(u8 **)(base + 0x2C4))[0x2182] & (1 << index)) != 0) ? 4 : 0; *(s32 *)((u8 *)arg0 + 4) = func_8004C990(0x1B5, result + index); }
 
 extern u8 D_87E1AA40[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u32 D_87E1EBB8;
 void func_87E11148(void *arg0, s32 arg1) {
     u8 digit;
@@ -1113,7 +1113,7 @@ void func_87E1162C(s32 *arg0, s32 *arg1, s32 *arg2) {
 /* mkdraft:func_87E1162C end */
 
 extern void *func_8005049C(void *, s32);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_87E0F188(s32);
 extern s32 func_87E11534(s32, s32, u8 *, u8, u8);
 void func_87E11850(s32 arg0) {
@@ -1202,7 +1202,7 @@ void func_87E11AB8(void) {
 }
 
 extern u8 D_87E1A4B0[];
-extern void func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 void func_87E11B30(s32 arg0) {
     u8 *var_a1;
     u8 *temp_v0;
@@ -1217,8 +1217,8 @@ void func_87E11B30(s32 arg0) {
     func_8004C54C(0x15, (s32)var_a1);
 }
 
-extern s32 func_8004C874(s32, s32);
-extern void func_8004C54C(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
+// PORT: func_8004C54C is declared in port_types.h
 extern s32 func_80054668(s32);
 void func_87E11BA4(s32 arg0) {
     s32 sp1C;
@@ -1244,8 +1244,8 @@ void func_87E11BA4(s32 arg0) {
 
 extern s32 func_8004C594(s32, s32);
 extern u8 D_87E1A4B4[];
-extern void func_8004C54C(s32, s32);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
+// PORT: func_8004C874 is declared in port_types.h
 void func_87E11C38(s32 arg0) {
     u8 *entry;
     if ((arg0 < 5) || (arg0 >= 10)) {

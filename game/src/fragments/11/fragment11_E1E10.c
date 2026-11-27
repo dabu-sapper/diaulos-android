@@ -316,7 +316,7 @@ extern void func_816099E0(s32, s32, f32, f32);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_800495BC(s32, s32, const char *, ...);
 extern void func_800499EC(void);
 extern s32 func_80049148();
@@ -426,9 +426,9 @@ extern void func_81605F94(s32, s32, s32, u8 *, f32);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_800495BC(s32, s32, const char *, ...);
 extern void func_800499EC(void);
 extern Gfx *D_800D0510;

@@ -5,7 +5,7 @@ u8 StageContext_GetFadeMode(void);
 void StageContext_SetClearColor(u16);
 s32 StageFade_StartFromTransparent(s32);
 void func_80035424(s32);
-s32 func_8004D690(s32);
+// PORT: func_8004D690 is declared in port_types.h
 void func_8AC006F4(void);
 void func_8AC00DE8(void);
 s32 func_8AC06D8C(s32, s32);
@@ -772,7 +772,7 @@ void func_8AF01020(s16 arg0, s16 arg1) {
 /* mkdraft:func_8AF0118C begin */
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 extern s32 func_8004D1FC(u8 *);
@@ -1309,22 +1309,22 @@ extern void func_8AC00FEC(void);
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern s32 func_8004C09C(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_8004C09C is declared in port_types.h
 extern s32 func_80055948(s32);
 extern void func_8005487C();
 extern s32 func_8004C8C0(u16);
-extern s32 func_8004C990(s32, s32);
-extern u8 *BinArchive_Open(u8 *, u8 *, s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
+// PORT: BinArchive_Open is declared in port_types.h
 extern u8 D_47B920[];
 extern u8 D_47D310[];
-extern void *func_80004B4C(s32, s32);
+// PORT: func_80004B4C is declared in port_types.h
 extern u8 *func_80047588(s32, s32);
 extern s32 func_8004C4B0(s32);
 extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 extern void func_8AF01FFC(void);
-extern void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
 extern s32 func_80051D64(s32, s32);
 extern s32 func_80054E48(s32);

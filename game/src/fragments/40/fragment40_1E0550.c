@@ -26,7 +26,7 @@ void func_88B043B8(u8 arg0) {
 }
 
 extern u8 D_88B05CF8[];
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 void *func_88B043EC(u8 arg0) {
     return func_8004C874(0x3C, D_88B05CF8[arg0]);
 }
@@ -76,7 +76,7 @@ extern u8 D_88B05F80[];
 extern s32 func_88B04468(void);
 extern s32 func_88B0449C(void);
 extern void *func_88B04420(u16 arg0);
-extern s32 func_8004C54C(s32 index, s32 value);
+// PORT: func_8004C54C is declared in port_types.h
 extern u32 Credits_RandomRange(u32 arg0);
 typedef struct {
     u16 unk_0;
@@ -597,7 +597,7 @@ s32 func_88B0552C(u16 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern u16 D_88B05F6C;
 extern u16 D_88B05F6E;
 extern s32 D_88B069F4;
-extern s32 func_8004C54C(s32 index, s32 value);
+// PORT: func_8004C54C is declared in port_types.h
 extern void *func_88B04420(u16);
 extern s32 func_88B04698(void);
 

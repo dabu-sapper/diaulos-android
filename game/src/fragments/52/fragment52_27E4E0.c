@@ -10,12 +10,12 @@ void ModelAnim_SetFrame(u8*, s16);
 s32 ModelAnim_SetSpeed(u8*, s32);
 void func_80006148(void*);
 void func_80006158(void);
-void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 void func_80008574(void);
 void func_80027EE0(u16);
 u8* func_80047588(s32, s32);
 void func_80047610(void);
-s32 func_8004C09C(u16);
+// PORT: func_8004C09C is declared in port_types.h
 void func_8004C398(void);
 s32 func_8004C8C0(s32);
 void func_864081E8(void);
@@ -27,7 +27,7 @@ void func_87F0CB24(void);
 s32 func_87F0F480(void*);
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
-void* StageContext_Allocate(s8, s8, s8, s8, s8, s32);
+// PORT: StageContext_Allocate is declared in port_types.h
 
 
 
@@ -188,7 +188,7 @@ void func_864002CC(void) {
 
 #ifdef VERSION_US
 extern s32 func_80001FF0(void);
-void * func_8004C990();
+// PORT: func_8004C990 is declared in port_types.h
 extern void *func_8004CA60(void *);
 extern void GeoRender_ApplyMaterialState(void);
 extern Gfx *D_800D0510;
@@ -456,7 +456,7 @@ void func_86400DDC(s32 arg0, s32 arg1)
     {
       Gfx *segment = (*((Gfx **) (&D_800D0510)))++;
       segment->words.w0 = 0xDB06003C;
-      segment->words.w1 = (u32) func_8004CA60(func_8004C990(0x96, alpha, &D_800D0510));
+      segment->words.w1 = (u32) func_8004CA60(func_8004C990(0x96, alpha) /* PORT: an extra argument dropped */);
     }
     {
       Gfx *_g = (Gfx *) ((*((Gfx **) (&D_800D0510)))++);
@@ -2451,7 +2451,7 @@ extern u8 *func_8004DF38(s32, s32, s32);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
 extern s32 func_8004E018(s32, s32, s32, ColorAdjustment);
-void * func_8004C990();
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_87F08E3C(void *, s32);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_87F024CC(void);

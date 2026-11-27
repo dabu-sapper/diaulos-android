@@ -6,7 +6,7 @@ void func_80049064(s32, s32, s32, const char*);
 void func_800495F8(s32, s32, s32, const char*, ...);
 s32 func_80049668(s32);
 void func_800496A4(s32, s32);
-void* func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 
 
 
@@ -222,7 +222,7 @@ void func_8830058C(u8 value) {
     } while (D_88308E09 != &D_88308E06[index]);
 }
 
-s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D1FC(s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_883005B8(s32 arg0) {
@@ -273,7 +273,7 @@ void func_88300640(void) {
 }
 
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 extern s8 D_88308DFF;
 extern u8 D_88308E00;
@@ -295,7 +295,7 @@ void func_8830088C(void) {
 
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 extern s32 func_8830602C(void);
 extern void func_8830639C(void);
@@ -1879,11 +1879,11 @@ void func_88305020(void) {
 
 M2C_UNK Audio_InitializeBufferMemory(M2C_UNK *);    /* extern */
 u8 *ModelPreview_Create(s32, M2C_UNK, M2C_UNK);     /* extern */
-s32 Util_Malloc(M2C_UNK);                           /* extern */
+/* PORT: Util_Malloc is declared in port_types.h */                           /* extern */
 M2C_UNK func_80042D74(void *, M2C_UNK *);           /* extern */
 M2C_UNK func_80042FE4(u8 *, u16);                   /* extern */
 M2C_UNK func_8004C948(M2C_UNK);                     /* extern */
-s32 func_8004D690(M2C_UNK);                         /* extern */
+/* PORT: func_8004D690 is declared in port_types.h */                         /* extern */
 s32 func_8800005C();                                /* extern */
 void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32); /* extern */
 s16 func_88002958(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
@@ -2078,14 +2078,14 @@ void func_883051E4(s32 arg0, s32 arg1) {
 M2C_UNK Font_EnableLineBreak();                     /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK Util_Free(s32);                             /* extern */
-s32 StageContext_Allocate(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_80008514(s32);                         /* extern */
+/* PORT: Util_Free is declared in port_types.h */                             /* extern */
+/* PORT: StageContext_Allocate is declared in port_types.h */ /* extern */
+/* PORT: func_80008514 is declared in port_types.h */                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
 M2C_UNK func_8002602C();                            /* extern */
 s32 func_80047588(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_80047610();                            /* extern */
-M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
+/* PORT: func_8004C09C is declared in port_types.h */                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
 void func_88304F5C(void);
 void func_88305020(void);                            /* extern */

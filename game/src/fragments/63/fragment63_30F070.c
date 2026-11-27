@@ -91,7 +91,7 @@ void func_87E0B884(void *arg0) {
 }
 /* mkdraft:func_87E0B884 end */
 
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 
 void func_87E0B9F0(void *arg0) {
     s32 var_s1;
@@ -475,7 +475,7 @@ s32 func_87E0C664(s32 *arg0) {
 /* mkdraft:func_87E0C6CC begin */
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 

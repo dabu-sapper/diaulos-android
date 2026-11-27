@@ -31,7 +31,7 @@ extern s32 D_825087AC;
 extern s32 D_825087B0;
 extern s32 D_825087B4;
 extern s32 D_825087B8;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_800226C0(s32);
 s32 func_82500780(s32 arg0, u8 *arg1) {
     static s16 D_82508F7C;

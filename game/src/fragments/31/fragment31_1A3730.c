@@ -7,7 +7,7 @@ typedef struct {
     u8 *flags;
 } F31TextMask;
 extern F31TextMask D_88006020;
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_882025B4(s32, u8);
 extern void LabPC_OpenMessageDialog(s8 *title, s16 x, s16 y, s32 style, u8 red, u8 green, u8 blue, u8 delay,
                                     u8 kind, s32 *done, s32 *cancel, s32 *extra, void (*callback)(void));
@@ -17,7 +17,7 @@ extern s32 func_88903B00[];
 extern void D_88000E4C(void);
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
 extern s32 func_800635E0(u8);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 extern s32 func_80063754(u8);
 extern void *func_8004C8A0(void *, s32, s32, s32);
 s32 func_882304B0(u8 *node, u8 index) {

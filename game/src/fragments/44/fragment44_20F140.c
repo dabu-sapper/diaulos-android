@@ -13,8 +13,8 @@ extern u8 *func_8AC06D8C(s32, s32);
 extern void func_8AC02C80(s32, s32, s32, u8 *);
 extern void func_8004E308(u8 *, void *, s32);
 extern u8 func_8AF01654(u8);
-extern void func_8004C54C(s32, s32);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
+// PORT: func_8004C874 is declared in port_types.h
 extern u8 D_8AF39A00[], D_8AF39C00[];
 extern u8 D_8AF3A010[];
 extern u8 D_8AF37799;
@@ -202,8 +202,8 @@ void func_8AF2123C(void) {
     extern u8 func_8AF01654(u8);
     extern void func_8AF1E32C(void *, u8);
     extern s32 func_8004B7A4(s32);
-    extern void func_8004C54C(s32, s32);
-    extern s32 func_8004C874(s32, s32);
+    // PORT: func_8004C54C is declared in port_types.h
+    // PORT: func_8004C874 is declared in port_types.h
     u8 *archive;
     u8 *n;
     s32 r;
@@ -863,8 +863,8 @@ extern void func_8AF21EE0(void);
 extern s16 func_8AF21C04(void);
 extern void func_8AF21FBC(s16);
 extern s32 func_8AC07AF4(s32, s32, u8 *, u8 *);
-extern s32 func_8004C874(s32, s32);
-extern void func_8004C54C(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
+// PORT: func_8004C54C is declared in port_types.h
 extern void func_80021ED8(s32);
 extern void func_8AF00130(s32);
 void func_8AF22608(s16 arg0) {
@@ -1069,7 +1069,7 @@ void func_8AF22608(s16 arg0) {
 
 
 extern void func_8004C8C0(s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_800476A0(u8 *, s32);
 extern void func_800476FC(u8 *, s32);
 extern void func_80047738(s32, s32, s32, s32);

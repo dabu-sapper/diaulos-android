@@ -1,7 +1,7 @@
 #include "global.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 
 
 extern s32 func_80062CE0(u8);
@@ -120,7 +120,7 @@ void func_82F001CC(u8 *arg0, u8 *arg1, s32 arg2) {
 }
 
 /* mkdraft:func_82F00460 begin */
-s32 func_8004C54C(s32 index, s32 value);
+// PORT: func_8004C54C is declared in port_types.h
 
 u8 *func_8004D878(u8 *destination, s32 id, u8 *mon);
 void func_82F001CC(u8 *, u8 *, s32);
@@ -398,7 +398,7 @@ void func_82F00B28(void *arg0, s32 arg1) {
 extern s32 func_80064474(u8, u16);
 extern s32 func_800647C8(u8);
 extern s32 HAL_Strcmp(const s8 *, const s8 *);
-extern u8 *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern u8 D_82F031CC[];
 // Returns the gender-symbol string shown after a Pokemon's name. func_80064474
 // returns 0 (genderless), 1 or 2 from the species byte at +0x0 and the word at
@@ -753,15 +753,15 @@ void func_80064D28(void);
 extern u8 D_82F032C0;
 void func_81600AF0(s32 arg0, s32 arg1, s32 arg2);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_80008514(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_80008514 is declared in port_types.h
 extern void func_8004C8C0(s32);
 extern u8 D_446E30;
 extern u8 D_82F031C8;
 u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
 extern u8 D_1000000[];
 extern u8 D_447D00[];
-extern void func_8004C09C(s32 arg0);
+// PORT: func_8004C09C is declared in port_types.h
 s32 func_8004C4B0(s32 value);
 void WidgetTree_OpenMessagePanel_fragment4(u8 *arg0);
 void func_81801F60(u8 *arg0);
@@ -825,7 +825,7 @@ void func_82F01D74(s32 arg0, s32 arg1) {
     } while (var_s0 != 1);
 }
 
-s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
+// PORT: StageContext_Allocate is declared in port_types.h
 u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
 s32 func_8004C4B0(s32 value);
 void WidgetTree_OpenMessagePanel_fragment4(u8 *arg0);

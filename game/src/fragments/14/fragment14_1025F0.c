@@ -1092,8 +1092,8 @@ extern void func_800496A4(s32 a0, s32 a1);
 extern void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
-extern s32 func_8004C54C(s32 index, s32 value);
-extern void *func_8004C874(s32 arg0, s32 arg1);
+// PORT: func_8004C54C is declared in port_types.h
+// PORT: func_8004C874 is declared in port_types.h
 extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_816048E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
 extern void func_816054D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);

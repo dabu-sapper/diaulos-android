@@ -2,7 +2,7 @@
 
 
 #ifdef VERSION_US
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 /* Original read-only fallback records, including their measured zero words. */
 const u32 D_800A5150[] = { 0 };
 const u32 D_800A5154[] = { 0, 0, 0 };

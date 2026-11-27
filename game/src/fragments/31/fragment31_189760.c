@@ -11,7 +11,7 @@ void Gfx_SetScissorRect(Gfx**, s16, s16, s16, s16);
 
 #ifdef VERSION_US
 extern u8 *D_88234564;
-extern void Util_Free(void *);
+// PORT: Util_Free is declared in port_types.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_8821CE40(s32);
 extern s32 D_88234560;
@@ -21,7 +21,7 @@ typedef struct Color88217F70 {
     u8 green;
     u8 blue;
 } Color88217F70;
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 D_8800687C;
 extern u8 * D_88234730;
 extern s32 D_882346F0;
@@ -67,7 +67,7 @@ struct MemPool3A00;
 // PORT: mem_pool_alloc is declared in main_pool.h
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C8C0(u16);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_80049290(s32, s32, const char *);
 extern s32 func_80001FF0(void);
 extern void func_882011E0(void *);
@@ -307,7 +307,7 @@ extern s32 func_88203FB4(void);
 
 extern void func_8821E13C(s32);
 
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 
 extern void func_88903B00(void);
 
@@ -513,7 +513,7 @@ extern void func_8004972C(s32, s32, s32, s32);
 extern s32 func_80049290(s32, s32, const char *);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 extern void func_80049628(s32, s32, s32);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern u8 * D_88234740;
 void StorageList_DrawCategoryLabel(s16 x, s16 y, u8 category, u8 ordinal, u8 alpha) {
     const char *text;

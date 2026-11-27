@@ -2,7 +2,7 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 func_80001FF0(void);
-void* func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 s32 func_87F0E610(u8*, u8*);
 
 
@@ -180,7 +180,7 @@ extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
 extern void func_800504BC(s16 *);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 
 void func_87F06804(u8 *node, struct unk_func_87F06804 color) {
@@ -631,7 +631,7 @@ func_87F06734(arg0, arg1, arg2);
 }
 extern Gfx *D_800D0510;
 extern f32 D_80087E50[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D1FC(void *);
 extern void func_800495F8(s32, s32, s32, s32);
 extern void func_800496A4(s32, s32);

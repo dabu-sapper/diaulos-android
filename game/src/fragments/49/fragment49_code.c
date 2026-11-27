@@ -2142,7 +2142,7 @@ void func_86105950(void) {
 extern u8 D_8610A0D0[];
 extern Gfx D_8610A970[];
 extern void GeoRender_ApplyMaterialState(void);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 * func_8004CA60(u8 *);
 extern void * D_8009491C;
 extern Gfx * D_800D0510;
@@ -2299,7 +2299,7 @@ void func_86105CD8(void) {
 
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 void func_86105F68(s32 arg0, s32 arg1) {
@@ -2670,7 +2670,7 @@ void func_86106C54(void) {
 
 extern u8 D_8610A890[];
 extern void GeoRender_ApplyMaterialState(void);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 * func_8004CA60(u8 *);
 extern void * D_8009491C;
 extern Gfx * D_800D0510;
@@ -3611,8 +3611,8 @@ extern u8 D_800CE060[];
 extern u8 D_800CE100[];
 extern void func_80006148(void *);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_8004C09C(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_8004C09C is declared in port_types.h
 extern void func_87F09EBC(void *, s32);
 extern void func_87F06EAC(s32, void *, s32);
 extern void func_8004C8C0(s32);
@@ -3623,7 +3623,7 @@ extern u8 D_446E30[];
 extern u8 D_447D00[];
 extern void Asset_LoadToSegment(s32, void *, void *, s32);
 extern void func_86107A20(void);
-extern void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
 extern void func_80006158(void);
 extern void func_80047610(void);
@@ -3794,7 +3794,7 @@ extern void func_87F0252C(void *, void *, void *, s32);
 extern u8 D_8610A1F0[];
 extern u32 func_8003570C(void);
 extern void func_8004C8C0(s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 * func_8004CA60(u8 *);
 void func_86109F78(void *arg0, void *arg1) {
     u8 *ptr;

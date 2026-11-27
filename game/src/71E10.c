@@ -1,7 +1,7 @@
 #include "global.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-s32 func_8004D690(s32);
+// PORT: func_8004D690 is declared in port_types.h
 
 
 

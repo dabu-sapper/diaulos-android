@@ -1,12 +1,12 @@
 #include "global.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void* Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 
 
 
 #ifdef VERSION_US
-extern void Util_Free(void *);
+// PORT: Util_Free is declared in port_types.h
 extern void *D_882346F8;
 
 void func_88205DB0(void) {
@@ -48,7 +48,7 @@ extern s32 D_882345BC;
 extern s32 D_882345C0;
 extern s32 D_882345C4;
 extern s32 func_8004C8C0(u16 arg0);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_88200020(u8 count);
 
 
@@ -198,7 +198,7 @@ void func_88206508(void *arg0, u8 *arg1) {
                  &D_880068B4, &D_880068B8, func_88903B00, D_88000E4C);
 }
 
-s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 s32 func_8004D150(s32, s32, s32, s32, s32, s32);
 extern s32 D_8823459C;
 extern s32 D_882345A0;

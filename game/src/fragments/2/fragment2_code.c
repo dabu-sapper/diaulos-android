@@ -39,7 +39,7 @@ extern s32 D_8190083C;
 extern f32 D_81900830;
 extern s16 D_81900834;
 extern s32 D_81900DE0;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 D_81900DF8;
 extern s32 process_geo_layout(void *, void *);
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -199,7 +199,7 @@ extern Gfx *D_800D0510;
 extern void *D_8009491C;
 extern Fragment2Color D_81900784[];
 extern s32 D_81900838;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 

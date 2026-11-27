@@ -9,7 +9,7 @@ u8 *fragment38_main(void) {
 
 typedef struct ModelPreviewState ModelPreviewState;
 // PORT: main_pool_push_state is declared in main_pool.h
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C8C0(s32);
 extern void func_88004FF0(s32);
@@ -36,7 +36,7 @@ void LabPC_InitEvolutionView(void) {
     func_80042D74(*(u8 **)(D_88904190 + 96), (s32)func_88005714);
 }
 
-extern void Util_Free(void *arg0);
+// PORT: Util_Free is declared in port_types.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 void func_88900494(void) {
     Util_Free(D_88904190);
@@ -595,13 +595,13 @@ extern s32 func_8004CA10(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern void func_88002CB8(s16, s16, s32, s32);
 extern void func_88002EC0(s16, s16, s32, s32, s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004989C(s32);
 extern s32 func_88900528(s32);
-extern s32 func_8004C54C(s32, void *);
+// PORT: func_8004C54C is declared in port_types.h
 
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_80048E30(u8 *, s32, s32, void *, s32);
@@ -784,12 +784,12 @@ void func_88901A24(void) {
 #undef PX
 #undef PY
 
-extern void *BinArchive_Open();
+// PORT: BinArchive_Open is declared in port_types.h
 extern u8 LabPC_FindFireStoneEvolution(u8 species);
 extern u8 LabPC_FindLeafStoneEvolution(u8 species);
 extern s32 LabPC_FindLevelUpEvolution(u8 *pokemon, s32 use_clock);
 extern u8 LabPC_FindWaterStoneEvolution(u8 species);
-extern void *func_80004B4C(s32 arg0, s32 arg1);
+// PORT: func_80004B4C is declared in port_types.h
 extern s32 func_800356CC(s32 arg0);
 extern u8 func_88903084(u8 arg0);
 extern u8 func_8890311C(u8 arg0);

@@ -2,7 +2,7 @@
 
 
 #ifdef VERSION_US
-void *func_80004B4C(s32, s32);
+// PORT: func_80004B4C is declared in port_types.h
 s32 func_80071B20(s32 arg0, s32 arg1) {
     if ((arg1 < 0) || (arg1 >= 5)) {
         return 0;

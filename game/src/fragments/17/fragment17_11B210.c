@@ -41,7 +41,7 @@ typedef struct Fragment17SlotFrame {
 } Fragment17SlotFrame;
 
 extern Fragment17SlotFrame D_8220E1D0[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 
 void func_8220B850(Fragment17Slot *slot) {
     Fragment17SlotFrame *entry;
@@ -647,7 +647,7 @@ extern void func_8004972C(s32, s32, s32, s32);
 extern void func_8004989C(s32);
 extern void func_800498C4(void);
 extern s32 func_800499EC(void);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 
 s32 func_8220CF9C(Fragment17Panel *panel, s32 arg1) {
     s8 *text;
@@ -709,7 +709,7 @@ extern void func_8004972C(s32, s32, s32, s32);
 extern void func_8004989C(s32);
 extern void func_800498C4(void);
 extern s32 func_800499EC(void);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s16 D_8220E068;
 extern s16 D_82210C3C;
 

@@ -17,9 +17,9 @@ void func_8AF02F18(void*);
 #define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
 extern u8 D_8AF31E40;
 extern void *func_8004B7A4(s32 arg0);
-extern s32 func_8004C54C(s32 index,s32 value);
+// PORT: func_8004C54C is declared in port_types.h
 extern s32 func_8004C594(s32 index,s32 value);
-extern void *func_8004C874(s32 arg0, s32 arg1);
+// PORT: func_8004C874 is declared in port_types.h
 extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_8AF00020(void);
 
@@ -400,9 +400,9 @@ extern void func_800476A0(u8 *arg0, s32 arg1);
 extern s32 func_800476FC(s32 arg0, s32 arg1);
 extern s32 func_80047738(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_8004C4B0(s32 value);
-extern void *func_8004C874(s32 arg0, s32 arg1);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_8004C8C0(u16 arg0);
-extern s32 func_8004C990(s32 arg0, s32 arg1);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 func_80063804(u8 arg0);
 extern s32 func_800643CC(s32 arg0, s32 arg1, s32 arg2);
 extern void func_8AC02C80(s32 arg0, s32 arg1, s32 arg2, void *arg3);

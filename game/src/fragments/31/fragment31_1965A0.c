@@ -11,7 +11,7 @@ void func_88223320(void) {
     D_880068B8 = 0;
 }
 
-extern void Util_Free(s32);
+// PORT: Util_Free is declared in port_types.h
 extern s32 D_880068B4;
 extern s32 D_88234850;
 void func_88223348(void) {
@@ -230,7 +230,7 @@ extern void *func_88000510(void *, s8);
 extern void func_880006E0(void *);
 extern s32 func_80063270(u8);
 extern void func_80048E30(void *, s32, s32, s32, s32);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_80049064(s32, s32, s32, const char *);
 extern void func_8004972C();
 extern void func_800499EC();
@@ -378,7 +378,7 @@ void func_88223850(void) {
     }
 }
 
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern s32 func_88004804(s32, s32, s16, s16, s32, s32, s32, s32, s32,
                          void (*)(void), void (*)(void), void (*)(void),
                          void (*)(void), s32, s32);

@@ -13,7 +13,7 @@ s32 func_8005DDF8(s32);
 #ifdef VERSION_US
 extern void GeoRender_ApplyMaterialState(void);
 struct TextureRenderHeader;
-extern struct TextureRenderHeader *func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u16 *func_8004CA60(struct TextureRenderHeader *);
 // Slot records indexed from 0 (index - 1 is compared with D_88523009); field offsets are
 // Stadium 1 TradeSlotInfo + 6, from the accesses in func_88505264.
@@ -253,7 +253,7 @@ typedef struct TextureRenderHeader {
     u16 unk_06;
 } TextureRenderHeader;
 
-extern TextureRenderHeader *func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u16 *func_8004CA60(TextureRenderHeader *);
 extern void func_800459AC(u16 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
@@ -337,7 +337,7 @@ void func_88504EAC(void) {
 
 extern s32 D_880068B4;
 extern void *D_885229A0;
-extern void Util_Free(void *);
+// PORT: Util_Free is declared in port_types.h
 void func_88504EB8(void) {
     D_880068B4 = 1;
     Util_Free(D_885229A0);
@@ -699,7 +699,7 @@ void func_885057F4(void) {
 
 extern void func_800498C4(void);
 extern void func_800496A4(s32 arg0, s32 arg1);
-extern s32 func_8004C874(s32 arg0, s32 arg1);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_80048E30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern void func_800499EC(void);
 extern void func_88504D9C(void);
@@ -754,7 +754,7 @@ extern s8 D_88523009;
 extern unk_D_885229B0 D_885229B0[];
 extern u8 D_885229A8;
 extern s32 D_880068B8;
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_88505038(void*, s32);
 
 
@@ -1090,7 +1090,7 @@ void func_88506018(void) {
     }
 }
 
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 extern s32 D_885229B8;
 extern u8 D_8800ED50;
 extern void func_88505EDC(void);

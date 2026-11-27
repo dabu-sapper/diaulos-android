@@ -65,7 +65,7 @@ extern void *D_8800EF54;
 extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
 extern s32 func_88216D98(s8, s8);
 extern s32 func_88216E28(s8, s8);
-extern void *Util_Malloc(s32);
+// PORT: Util_Malloc is declared in port_types.h
 void func_882310A0(void) {
     func_88005B60(1, func_88230F5C, func_88230FF4, func_88230EE0);
     D_882349C0 = Util_Malloc(8);

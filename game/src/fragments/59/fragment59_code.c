@@ -373,7 +373,7 @@ extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(u8 *);
 extern void func_8003F114(u8 *, s32, s32, s32);
 extern s32 func_8004C8C0(s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_87F08E3C(s32, s32);
 extern s32 func_87F08DF8(s32, f32, f32, s32);
 extern void func_8003F018(u8 *);
@@ -1192,8 +1192,8 @@ extern u8 D_447D00[];
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_80027EE0(s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_8004C09C(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_8004C09C is declared in port_types.h
 extern void func_87F06EAC(s32, void *, void *);
 extern void func_87F09EBC(void *, void *);
 extern void func_8004DDF4(s32);
@@ -1203,7 +1203,7 @@ extern void func_80047588(s32, s32);
 extern void Asset_LoadToSegment(s32, void *, void *, s32);
 extern void func_80006148(void *);
 extern void func_8690073C(void);
-extern void func_80008514(s32);
+// PORT: func_80008514 is declared in port_types.h
 extern void func_869020CC(void);
 extern void func_80008574(void);
 extern void func_80006158(void);
@@ -3107,7 +3107,7 @@ extern u8 D_80094F50[];
 
 extern s32 func_87F0A688(s32, s32, s32);
 
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 
 void func_86907614(void) {
     s32 timer = *(s32 *)(D_8691A2A0 + 76);
@@ -4392,7 +4392,7 @@ void func_8690AD3C(s32 arg0)
 /* mkdraft:func_8690B2A8 begin */
 extern Gfx *D_800D0510;
 extern u8 *D_8009491C;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004CA60(s32);
 extern void GeoRender_ApplyMaterialState(void);
 
@@ -5401,7 +5401,7 @@ void func_8690DF18(void) {
 #ifdef VERSION_US
 /* mkdraft:func_8690DF90 begin */
 extern Gfx* D_800D0510;
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004CA60(s32);
 extern void GeoRender_ApplyMaterialState(void);
 extern Gfx* D_86911440;

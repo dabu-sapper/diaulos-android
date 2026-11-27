@@ -589,7 +589,7 @@ extern void func_800498C4(void);
 extern void func_800496A4(s32 a0, s32 a1);
 extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);
 extern void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
-extern const char *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_800499EC(void);
 extern s32 func_81601EAC(u8, u8);
 extern s32 func_81304884(u8 *arg0, s32 arg1);

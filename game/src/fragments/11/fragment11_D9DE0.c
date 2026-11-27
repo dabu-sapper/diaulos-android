@@ -68,7 +68,7 @@ void Fragment11_SetClippedScissor(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 
     }
     Gfx_SetScissorRect(arg0, arg1, arg2, arg3, arg4);
 }
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 s32 func_81602940(s32 arg0) {
     switch (arg0) {
     case 7:
@@ -237,7 +237,7 @@ void func_81602DA4(s32 arg0) {
 
 extern void func_8004C8C0(s32);
 extern void func_8004C4B0(s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 D_8160BD50;
 extern s32 D_8160BD54;
 extern s32 D_8160BD58;
@@ -854,7 +854,7 @@ extern u8 func_80062D98(u8);
 extern s32 func_80062CE0(u8);
 extern s32 func_80063270(u8);
 extern u8 func_80062DD4(u8);
-extern s32 func_8004C874();
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80049148();
 extern void func_800495BC();
 extern void func_800496A4();
@@ -1292,10 +1292,10 @@ extern void func_800495F8();
 extern void func_800496A4();
 extern void func_800498C4(void);
 extern void func_800499EC(void);
-extern s32 func_8004C54C();
-extern s32 func_8004C874();
+// PORT: func_8004C54C is declared in port_types.h
+// PORT: func_8004C874 is declared in port_types.h
 extern void *func_8004C8A0();
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D19C(s32, s32, void *, s32, s32);
 extern u32 D_800D0510;
 extern u8 D_80094E38[];
@@ -1390,7 +1390,7 @@ void func_81607B1C(s32 x, s32 y, s32 width, s32 height, f32 alpha, u8 *color1, u
     gSPClearGeometryMode((*(Gfx **)&D_800D0510)++, G_ZBUFFER | G_LIGHTING);
     gDPSetCombine((*(Gfx **)&D_800D0510)++, 0x71FEE3, 0x44FE793C);
     gDPSetRenderMode((*(Gfx **)&D_800D0510)++, 0x0F0A4000, 0);
-    gSPVertex((*(Gfx **)&D_800D0510)++, (u32)vertex & 0x1FFFFFFF, 4, 0);
+    gSPVertex((*(Gfx **)&D_800D0510)++, PORT_PHYS(vertex), 4, 0);
     gSP2Triangles((*(Gfx **)&D_800D0510)++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
 /* mkdraft:func_81607B1C end */
@@ -1429,7 +1429,7 @@ void func_81607DB0(s32 x, s32 y, s32 width, s32 height, f32 unused, u8 *color1, 
     gSPClearGeometryMode((*(Gfx **)&D_800D0510)++, G_ZBUFFER | G_LIGHTING);
     gDPSetCombine((*(Gfx **)&D_800D0510)++, 0x71FEE3, 0x44FE793C);
     gDPSetRenderMode((*(Gfx **)&D_800D0510)++, 0x00504240, 0);
-    gSPVertex((*(Gfx **)&D_800D0510)++, (u32)vertex & 0x1FFFFFFF, 4, 0);
+    gSPVertex((*(Gfx **)&D_800D0510)++, PORT_PHYS(vertex), 4, 0);
     gSP2Triangles((*(Gfx **)&D_800D0510)++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
 /* mkdraft:func_81607DB0 end */
@@ -1468,11 +1468,11 @@ void func_816083A4(void) {
     matrix = Gfx_AllocDisplayList(0x40);
     viewport = Gfx_AllocDisplayList(0x10);
     Gfx_SetViewportDimensions(viewport, dims[2], dims[3]);
-    gSPViewport((*(Gfx **)&D_800D0510)++, (u32)viewport & 0x1FFFFFFF);
+    gSPViewport((*(Gfx **)&D_800D0510)++, PORT_PHYS(viewport));
     guOrtho(matrix, 0.5f, (f32)(u16)dims[2] - 0.5f, (f32)(u16)dims[3] - 0.5f, 0.5f, -2.0f, 2.0f, 1.0f);
     gSPPerspNormalize((*(Gfx **)&D_800D0510)++, 0xFFFF);
-    gSPMatrix((*(Gfx **)&D_800D0510)++, (u32)matrix & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-    gSPMatrix((*(Gfx **)&D_800D0510)++, (u32)&D_80094890 & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+    gSPMatrix((*(Gfx **)&D_800D0510)++, PORT_PHYS(matrix), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+    gSPMatrix((*(Gfx **)&D_800D0510)++, PORT_PHYS(&D_80094890), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 }
 
 extern void *D_8160BDB4;
@@ -1509,7 +1509,7 @@ void func_8160877C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
 extern s32 HAL_Strcmp(const s8 *, const s8 *);
 extern s32 func_80064474(u8, u16);
 extern s32 func_800647C8(u8);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 // Selects the gender text shown after a Pokemon's name. func_80064474 reads the
 // species byte at D_80098313[species * 22] and the u16 at +0x16 and returns
 // 0 (genderless), 1 or 2; cases 1 and 2 use text 29 and 30 of table 13.
@@ -1535,7 +1535,7 @@ s32 func_816087C8(u8 *arg0) {
 
 extern s32 func_80064474(u8, u16);
 extern void func_800495BC(s32, s32, s32);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 void func_81608890(s32 arg0, s32 arg1, u8 *arg2) {
     s32 status;
     status = func_80064474(arg2[0], *(u16 *)(arg2 + 0x16));
@@ -1705,7 +1705,7 @@ extern s32 D_8160BE90;
 extern const u8 D_8160C180[];
 extern f32 __sinf(f32);
 extern f32 func_816092FC(void);
-extern s32 func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(u8, u8, u8, s32);
@@ -1765,7 +1765,7 @@ void func_816098B0(void *arg0, struct Color098 *arg1) {
 }
 
 static const u16 D_8160C188[8] = { 0, 1, 2, 3, 4, 5, 6, 7 };
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D19C(s32, s32, void *, s32, s32);
 extern void func_8004D1FC(void *);
 void func_816099E0(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
@@ -1881,7 +1881,7 @@ void func_81609DC0(void (*arg0)(s32, s32, s32 *, s32 *, s32), u8 *arg1, s32 arg2
     }
     for (i = 0; i < 5; i++) {
         for (j = 0; j < 1; j++) {
-            F11_GFX(0x01014028, (u32)&buf[(i + j * 1) * 20] & 0x1FFFFFFF);
+            F11_GFX(0x01014028, PORT_PHYS(&buf[(i + j * 1) * 20]));
             for (k2 = 0; k2 < 5; k2++) {
                 for (j2 = 0; j2 < 4; j2++) {
                     x = i * 0x80 + k2 * 0x20;

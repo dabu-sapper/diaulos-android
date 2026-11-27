@@ -8,7 +8,7 @@ extern u8 D_8800EF30[];
 extern s16 D_8800EF32;
 extern s32 Envelope_Advance(void *);
 extern s32 func_8004C8C0();
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 D_8800EF3C;
 void func_88004FF0(s32 archive) {
     s32 entry;
@@ -92,7 +92,7 @@ extern u8 *D_8800ECC4;
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
 extern void func_8004C594(s32, s32);
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_800472E0(u8 *);
 extern s32 func_88002958(u8 **, u16, s32, s16);

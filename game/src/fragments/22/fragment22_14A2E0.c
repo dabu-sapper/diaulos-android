@@ -278,7 +278,7 @@ extern Fragment22ModelPreview *D_827031C4;
 extern void *D_82703358;
 extern u8 D_827031CC[], D_8270321C[], D_82703340[], D_82703350[];
 extern f32 D_827032F0;
-extern s32 func_8004C09C(u32);
+// PORT: func_8004C09C is declared in port_types.h
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C8C0(u16);
 extern void func_827013F0(void *, void *);
@@ -354,7 +354,7 @@ typedef struct Fragment22BackgroundTexture {
 } Fragment22BackgroundTexture;
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
@@ -501,8 +501,8 @@ extern s32 Fragment_Load(s32, s32 *, s32 *);
 extern s32 Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
 extern s32 Gfx_FreeDisplayListBuffers();
 extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern s32 func_80008514(s32);
+// PORT: StageContext_Allocate is declared in port_types.h
+// PORT: func_80008514 is declared in port_types.h
 extern s32 func_80008574();
 extern s32 func_80047588(s32, s32);
 extern s32 func_80047610();

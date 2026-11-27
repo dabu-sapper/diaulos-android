@@ -140,7 +140,7 @@ M2C_UNK func_80049064(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK func_800496A4(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_800498C4();                            /* extern */
 M2C_UNK func_800499EC();                            /* extern */
-s32 func_8004C874(M2C_UNK, M2C_UNK);                /* extern */
+/* PORT: func_8004C874 is declared in port_types.h */                /* extern */
 M2C_UNK func_88004180();                            /* extern */
 M2C_UNK func_8850C998();                            /* extern */
 extern s32 D_880068B8;
@@ -346,7 +346,7 @@ s32 func_800476A0(s32 *, s32);   /* extern */
 s32 func_800476FC(s32 *, s32);   /* extern */
 s32 func_8004C4B0(s32);          /* extern */
 s32 func_8004C8C0(s32);          /* extern */
-s32 func_8004C990(s32, s32);     /* extern */
+/* PORT: func_8004C990 is declared in port_types.h */     /* extern */
 s32 func_88004014(void);         /* extern */
 s32 func_88504A54(void);         /* extern */
 s32 func_8850C948(void);         /* extern */
@@ -429,13 +429,13 @@ s32 func_885009D0(void) {
 M2C_UNK Font_EnableLineBreak();                     /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
-s32 StageContext_Allocate(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_80008514(s32);                         /* extern */
+/* PORT: StageContext_Allocate is declared in port_types.h */ /* extern */
+/* PORT: func_80008514 is declared in port_types.h */                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
 M2C_UNK func_800086A4(M2C_UNK);                     /* extern */
 s32 func_80047588(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_80047610();                            /* extern */
-M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
+/* PORT: func_8004C09C is declared in port_types.h */                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
 M2C_UNK func_8850089C();                            /* extern */
 M2C_UNK func_885009D0();                            /* extern */

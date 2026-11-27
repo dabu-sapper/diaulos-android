@@ -2,8 +2,8 @@
 #include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void Util_Free(s32);
-void* Util_Malloc(s32);
+// PORT: Util_Free is declared in port_types.h
+// PORT: Util_Malloc is declared in port_types.h
 void func_80047634(u16);
 void func_80047650(u16);
 s32 func_8004C594(s32, s32);
@@ -152,8 +152,8 @@ extern void func_8821DE04(void);
 extern void func_8821EB00(void);
 extern s32 func_8821E73C();
 extern s32 func_88202158();
-extern void *func_8004C874(s32, s32);
-extern s32 func_8004C54C(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
+// PORT: func_8004C54C is declared in port_types.h
 extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void LabPC_OpenMessageDialog(s8 *title,s16 x,s16 y,s32 style,u8 red,u8 green,u8 blue,u8 delay,u8 kind,s32 *done,s32 *cancel,s32 *extra,void (*callback)(void));
 
@@ -282,7 +282,7 @@ extern u32 D_882347F0;
 extern s32 D_882345F4;
 extern char *LabPC_FormatColoredMoveName(char *output, u8 move);
 extern void LabPC_OpenMessageDialog(s8 *title,s16 x,s16 y,s32 style,u8 red,u8 green,u8 blue,u8 delay,u8 kind,s32 *done,s32 *cancel,s32 *extra,void (*callback)(void));
-extern s32 func_8004C54C(s32 index,s32 value);
+// PORT: func_8004C54C is declared in port_types.h
 extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_88903B00(void);
 

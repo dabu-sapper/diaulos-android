@@ -60,7 +60,7 @@ typedef struct unk_func_87F0D48C {
 } unk_func_87F0D48C;
 
 extern s32 func_8004C8C0(u16);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_87F08E3C(void *, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
@@ -112,7 +112,7 @@ void func_87F0D5B8(u8 *arg0) {
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
-extern s32 func_8004C990(s32 arg0, s32 arg1);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *arg0);
 extern Gfx *D_800D0510;
 

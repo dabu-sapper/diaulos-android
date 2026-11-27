@@ -186,7 +186,7 @@ u16 MysteryGift_SelectReward_fragment88(s32 decoration_flags_addr) {
     return result;
 }
 
-extern void *func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern u8 *func_80060EC8(void *, void *);
 extern u8 func_8005D92C(s32);
 extern void func_8005E1F0(u8, void *);

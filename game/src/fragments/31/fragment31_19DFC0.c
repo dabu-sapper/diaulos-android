@@ -2,8 +2,8 @@
 #include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void* Util_Malloc(s32);
-int func_8004C874(s32, s32); // the declaration this file uses below
+// PORT: Util_Malloc is declared in port_types.h
+/* PORT: func_8004C874 is declared in port_types.h */ // the declaration this file uses below
 
 
 
@@ -18,7 +18,7 @@ extern s32 D_88234660;
 void Input_SetRepeatController(s32 value);
 extern void func_88001900();
 extern s32 D_880068B4;
-extern void Util_Free(s32);
+// PORT: Util_Free is declared in port_types.h
 extern u32 D_882348F0;
 void func_8822AD4C(void) {
     if (D_88234660 != 0) {
@@ -70,7 +70,7 @@ extern volatile unsigned char D_8800ED50;
 extern void *func_8004B7A4(s32 arg0);
 extern s32 func_8004C594(s32 index, s32 value);
 extern s32 func_88002AA8();
-s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 s32 func_8004C8A0(void *, s32, s32, s32);
 s32 func_88004804(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern char *func_8822AE2C(char *, u8, u8);
@@ -174,7 +174,7 @@ extern void func_800496A4(s32, s32);
 // this file; a pointer-returning declaration here conflicts with it. Only the
 // value is forwarded to func_80048E30, so the return type does not affect
 // codegen. Without this line the build fails on "conflicting types".
-extern int func_8004C874(s32, s32);
+// PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 extern void func_80049668(s32);
 extern void func_800495F8(s32, s32, s32, const char *, ...);
@@ -213,7 +213,7 @@ void func_8822B2D8(void) {
 void func_8822B240(void);
 void func_8822B24C(void);
 void func_8822B284(void);
-s32 func_8004C54C(s32, s32);
+// PORT: func_8004C54C is declared in port_types.h
 s32 func_8004C8A0(void *, s32, s32, s32);
 s32 func_800635E0(u8);
 s32 func_88004804(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);

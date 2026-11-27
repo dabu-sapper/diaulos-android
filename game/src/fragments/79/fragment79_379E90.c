@@ -144,15 +144,15 @@ void func_8410A9D4_tail_void(void) {
 /* mkdraft:func_8410AA18 begin */
 typedef union { s32 word; s8 bytes[4]; } Func80041FA0State;
 
-s32 BinArchive_Open(s32, s32, s32, s32);
+// PORT: BinArchive_Open is declared in port_types.h
 void GeoCamera_SetPerspective(u8 *, f32, f32, f32);
 void GfxImage_AttachDepthBuffer(u32, s32);
 void GfxImage_Initialize(s32, s32, s32, s32, s32, s32);
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 void ModelRenderer_InitDisplayRoots(void);
-s32 func_80004B4C(s32, s32);
-u32 func_800071A4(s32, s32, s32, s32, s32);
+// PORT: func_80004B4C is declared in port_types.h
+// PORT: func_800071A4 is declared in port_types.h
 s32 func_800356CC(s32);
 void GeoNode_CreateCamera(s32, u8 *, s32, s32, s32, s32);
 u32 process_geo_layout(s32, void *);

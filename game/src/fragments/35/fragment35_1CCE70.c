@@ -6,7 +6,7 @@ typedef struct Fragment35Rgba {
     u8 r, g, b, a;
 } Fragment35Rgba;
 extern void func_8004C8C0(s32);
-extern s32 func_8004C990(s32, s32);
+// PORT: func_8004C990 is declared in port_types.h
 extern s32 func_80001FF0(void);
 extern s32 D_886018A8;
 extern s32 D_886018AC;
