@@ -18,7 +18,7 @@ void GeoNode_Init(S1_GraphNode* arg0, u8 arg1) {
 
 void func_80037E3C(S1_GraphNode* arg0, S1_func_D_86002F34_000_010 arg1, void* arg2) {
     if (arg1 != NULL) {
-        arg1 = func_80003240(arg1);
+        arg1 = (S1_func_D_86002F34_000_010)func_80003240((uintptr_t)arg1); // PORT: the N64 address of a function
     }
 
     if (arg0 != NULL) {
@@ -86,26 +86,28 @@ S1_unk_D_86002F34_alt1* GeoNode_CreateType4(S1_MemoryBlock* arg0, S1_unk_D_86002
     return arg1;
 }
 
-void *func_800380B8(S1_MainPoolState *arg0, s32 arg1, s16 arg2) {
+// PORT: typed node pointers (was s32), and the host size of a graph node (was 0x18)
+void *func_800380B8(S1_MainPoolState *arg0, S1_GraphNode *arg1, s16 arg2) {
     if (arg0 != NULL) {
-        arg1 = (s32)(u32)MainPool_AllocAligned(arg0, 0x18, 4);
+        arg1 = MainPool_AllocAligned(arg0, sizeof(S1_GraphNode), 4);
     }
-    if (arg1 != 0) {
-        GeoNode_Init((S1_GraphNode *)arg1, 5U);
-        *(u8 *)(arg1 + 2) = *(u8 *)(arg1 + 2) | (arg2 & 7);
+    if (arg1 != NULL) {
+        GeoNode_Init(arg1, 5U);
+        arg1->unk_02 |= (arg2 & 7);
     }
-    return (void *)arg1;
+    return arg1;
 }
 
-void *func_8003811C(S1_MainPoolState *arg0, s32 arg1, s16 arg2) {
+// PORT: typed node pointers (was s32), and the host size of a graph node (was 0x18)
+void *func_8003811C(S1_MainPoolState *arg0, S1_GraphNode *arg1, s16 arg2) {
     if (arg0 != NULL) {
-        arg1 = (s32)(u32)MainPool_AllocAligned(arg0, 0x18, 4);
+        arg1 = MainPool_AllocAligned(arg0, sizeof(S1_GraphNode), 4);
     }
-    if (arg1 != 0) {
-        GeoNode_Init((S1_GraphNode *)arg1, 6);
-        *(u8 *)(arg1 + 2) = *(u8 *)(arg1 + 2) | (arg2 & 7);
+    if (arg1 != NULL) {
+        GeoNode_Init(arg1, 6);
+        arg1->unk_02 |= (arg2 & 7);
     }
-    return (void *)arg1;
+    return arg1;
 }
 
 S1_unk_D_86002F34_alt16* GeoNode_CreateBackground(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt16* arg1, u8 arg2, u8 arg3, u8 arg4) {
@@ -123,24 +125,20 @@ S1_unk_D_86002F34_alt16* GeoNode_CreateBackground(S1_MainPoolState* arg0, S1_unk
     return arg1;
 }
 
-s32 func_8003820C(s32 arg0, s32 arg1) {
-    s32 var_a2;
-
-    var_a2 = arg1;
-    if (arg0 != 0) {
-        var_a2 = (s32)(u32)MainPool_AllocAligned((void *)(u32)arg0, 0x18, 4);
+// PORT: typed pointers (was s32), and the host size of a graph node (was 0x18)
+void *func_8003820C(S1_MainPoolState *arg0, S1_GraphNode *arg1) {
+    if (arg0 != NULL) {
+        arg1 = MainPool_AllocAligned(arg0, sizeof(S1_GraphNode), 4);
     }
-    if (var_a2 != 0) {
-        arg1 = var_a2;
-        GeoNode_Init((S1_GraphNode *) var_a2, 8U);
-        var_a2 = arg1;
+    if (arg1 != NULL) {
+        GeoNode_Init(arg1, 8U);
     }
-    return var_a2;
+    return arg1;
 }
 
-S1_unk_D_8690A610* GeoNode_CreateFog(s32 arg0, S1_unk_D_8690A610* arg1, s16 arg2, s16 arg3, u8 r, u8 g, u8 b, u8 a) {
-    if (arg0 != 0) {
-        arg1 = MainPool_AllocAligned((void *)(u32)arg0, sizeof(S1_unk_D_8690A610), 4);
+S1_unk_D_8690A610* GeoNode_CreateFog(S1_MainPoolState *arg0, S1_unk_D_8690A610* arg1, s16 arg2, s16 arg3, u8 r, u8 g, u8 b, u8 a) { // PORT: a pool pointer (was s32)
+    if (arg0 != NULL) {
+        arg1 = MainPool_AllocAligned(arg0, sizeof(S1_unk_D_8690A610), 4);
     }
 
     if (arg1 != NULL) {
@@ -209,43 +207,35 @@ S1_unk_D_86002F34_alt19* GeoNode_CreateAmbientLight(S1_MainPoolState* arg0, S1_u
     return arg1;
 }
 
-s32 func_80038474(s32 arg0, s32 arg1) {
-    s32 var_a2;
-
-    var_a2 = arg1;
-    if (arg0 != 0) {
-        var_a2 = (s32)(u32)MainPool_AllocAligned((void *)(u32)arg0, 0x18, 4);
+// PORT: typed pointers (was s32), and the host size of a graph node (was 0x18)
+void *func_80038474(S1_MainPoolState *arg0, S1_GraphNode *arg1) {
+    if (arg0 != NULL) {
+        arg1 = MainPool_AllocAligned(arg0, sizeof(S1_GraphNode), 4);
     }
-    if (var_a2 != 0) {
-        arg1 = var_a2;
-        GeoNode_Init((S1_GraphNode *) var_a2, 0x1DU);
-        var_a2 = arg1;
+    if (arg1 != NULL) {
+        GeoNode_Init(arg1, 0x1DU);
     }
-    return var_a2;
+    return arg1;
 }
 
-S1_GraphNode *func_800384C0(void *arg0, S1_GraphNode *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u16 arg8) {
-    S1_GraphNode *new_var;
-    u8 *new_var2;
-    if (arg0 != 0) {
-        arg1 = MainPool_AllocAligned(arg0, 0x30, 4);
+// PORT: a typed node (GeoShadowContextNode, port_types.h) for the N64's 0x30 bytes at raw offsets; the three tables
+// are host pointers (were s32)
+S1_GraphNode *func_800384C0(S1_MainPoolState *arg0, GeoShadowContextNode *arg1, s32 arg2, void *arg3, s32 arg4, void *arg5, s32 arg6, void *arg7, u16 arg8) {
+    if (arg0 != NULL) {
+        arg1 = MainPool_AllocAligned(arg0, sizeof(GeoShadowContextNode), 4);
     }
-    if (arg1 != 0) {
-        ((s32 *)(((u8 *)arg1) + 0x18))[0] = arg3;
-        ((s32 *)(((u8 *)arg1) + 0x1C))[0] = arg5;
-        ((s32 *)(((u8 *)arg1) + 0x20))[0] = arg7;
-        ((u8 *)arg1)[0x24] = (u8)arg2;
-        ((u8 *)arg1)[0x25] = (u8)arg4;
-        ((u16 *)(((u8 *)arg1) + 0x26))[0] = (u16)arg6;
-        new_var2 = (u8 *)arg1;
-        ((u16 *)(((u8 *)arg1) + 0x28))[0] = arg8;
-        ((s32 *)(new_var2 + 0x2C))[0] = 0;
-        GeoNode_Init(arg1, 0xE);
+    if (arg1 != NULL) {
+        arg1->table0 = arg3;
+        arg1->table1 = arg5;
+        arg1->table2 = arg7;
+        arg1->count0 = (u8)arg2;
+        arg1->count1 = (u8)arg4;
+        arg1->count2 = (u16)arg6;
+        arg1->flag = arg8;
+        arg1->unk_2C = 0;
+        GeoNode_Init(&arg1->node, 0xE);
     }
-    if (1) {
-        new_var = arg1;
-    }
-    return new_var;
+    return (S1_GraphNode *)arg1;
 }
 
 S1_unk_D_86002F34_alt12* GeoNode_CreateShadow(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt12* arg1, s16 arg2, s16 arg3, s16 arg4,
@@ -355,7 +345,7 @@ S1_unk_D_86002F34_alt7* GeoNode_CreateDisplayListPart(S1_MainPoolState* arg0, S1
 }
 
 S1_unk_D_86002F58_004_000 *GeoNode_CreateModelPart(S1_MainPoolState *pool, void *storage, s16 model, S1_Vec3f *position, S1_Vec3s *rotation, S1_Vec3f *scale) {
-    if (pool != NULL) storage = MainPool_AllocAligned(pool, 0x168, 4);
+    if (pool != NULL) storage = MainPool_AllocAligned(pool, sizeof(S1_unk_D_86002F58_004_000), 4); // PORT: the host size (was 0x168)
     if (storage != NULL) {
         S1_unk_D_86002F58_004_000 *node = storage;
         node->animType = 0;
@@ -374,7 +364,7 @@ S1_unk_D_86002F58_004_000 *GeoNode_CreateModelPart(S1_MainPoolState *pool, void 
         node->unk_040.unk_0C = 0x10000;
         node->unk_040.unk_12 = 0;
         node->unk_054.unk_00 = 0;
-        *(s16 *)((u8 *)node + 0x56) = 0;
+        *(s16 *)((u8 *)&node->unk_054 + 2) = 0; // PORT: the halfword after unk_054.unk_00 (was node + 0x56)
         node->unk_054.unk_04 = NULL;
         node->unk_054.unk_08 = 0;
         node->unk_054.unk_0A = 0;
@@ -384,27 +374,29 @@ S1_unk_D_86002F58_004_000 *GeoNode_CreateModelPart(S1_MainPoolState *pool, void 
     return storage;
 }
 
-void *func_8003899C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
-    if (arg0 != 0) {
-        arg1 = (s32) MainPool_AllocAligned((void *) arg0, sizeof(S1_unk_D_86002F34_alt8), 4);
+// PORT: typed pointers (were s32)
+void *func_8003899C(S1_MainPoolState *arg0, S1_unk_D_86002F34_alt8 *arg1, s32 arg2, Gfx *arg3, void *arg4) {
+    if (arg0 != NULL) {
+        arg1 = MainPool_AllocAligned(arg0, sizeof(S1_unk_D_86002F34_alt8), 4);
     }
-    if (arg1 != 0) {
-        ((S1_unk_D_86002F34_alt8 *) arg1)->unk_18 = (Gfx *) arg3;
+    if (arg1 != NULL) {
+        arg1->unk_18 = arg3;
         if (arg4 == NULL) {
-            MtxF_Identity((f32 *) &((S1_unk_D_86002F34_alt8 *) arg1)->unk_1C);
+            MtxF_Identity((f32 *)&arg1->unk_1C);
         } else {
-            MtxF_Copy((u32 *) &((S1_unk_D_86002F34_alt8 *) arg1)->unk_1C, (u32 *) arg4);
+            MtxF_Copy((u32 *)&arg1->unk_1C, (u32 *)arg4);
         }
-        GeoNode_Init((S1_GraphNode *) arg1, 0x17);
-        ((S1_unk_D_86002F34_alt8 *) arg1)->unk_00.unk_03 = (u8) arg2;
+        GeoNode_Init((S1_GraphNode *)arg1, 0x17);
+        arg1->unk_00.unk_03 = (u8)arg2;
     }
-    return (void *) arg1;
+    return arg1;
 }
 
-void *GeoNode_CreateDisplayListMatrixFromTransform(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+// PORT: typed pointers (were s32)
+void *GeoNode_CreateDisplayListMatrixFromTransform(S1_MainPoolState *arg0, void *arg1, s32 arg2, Gfx *arg3, S1_Vec3f *arg4, S1_Vec3s *arg5) {
     f32 temp[4][4];
     MtxF_SetRotationTranslationF(temp, (Vec3f35784 *)arg4, (Vec3s35AA0 *)arg5);
-    func_8003899C(arg0, arg1, arg2, arg3, temp);
+    return func_8003899C(arg0, arg1, arg2, arg3, temp); // PORT: return the node (fell off the end)
 }
 
 S1_unk_D_86002F34_alt9* GeoNode_CreateScale(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt9* arg1, s32 arg2, Gfx* arg3, S1_Vec3f* arg4,
@@ -544,40 +536,48 @@ void GeoCamera_SetBackground(S1_unk_D_86002F34_00C* arg0, s16 arg1, s16 arg2, u8
     }
 }
 
+// PORT: the graph node fields (were void * at their N64 offsets 4, 8 and 0xC)
 void func_80038F8C(void *arg0, void *arg1) {
-    void *temp_v0;
-    void *temp_v1;
+    S1_GraphNode *parent = arg0;
+    S1_GraphNode *child = arg1;
+    S1_GraphNode *first;
+    S1_GraphNode *last;
 
-    if ((arg0 != NULL) && (arg1 != NULL)) {
-        temp_v0 = (*(void **)((u8 *)(arg0) + (0xC)));
-        if (temp_v0 == NULL) {
-            (*(void **)((u8 *)(arg0) + (0xC))) = arg1;
-            (*(void **)((u8 *)(arg1) + (4))) = arg1;
-            (*(void **)((u8 *)(arg1) + (8))) = arg1;
+    if ((parent != NULL) && (child != NULL)) {
+        first = (S1_GraphNode *)parent->unk_0C;
+        if (first == NULL) {
+            parent->unk_0C = (void *)child;
+            child->unk_04 = child;
+            child->unk_08 = child;
             return;
         }
-        temp_v1 = (*(void **)((u8 *)(temp_v0) + (4)));
-        (*(void **)((u8 *)(arg1) + (8))) = temp_v0;
-        (*(void **)((u8 *)(arg1) + (4))) = temp_v1;
-        (*(void **)((u8 *)(temp_v0) + (4))) = arg1;
-        (*(void **)((u8 *)(temp_v1) + (8))) = arg1;
+        last = first->unk_04;
+        child->unk_08 = first;
+        child->unk_04 = last;
+        first->unk_04 = child;
+        last->unk_08 = child;
     }
 }
 
-void GraphNode_RemoveChild(GraphNode38FD4 *root, GraphNodeLink *node) {
-    node->prev->next = node->next;
-    node->next->prev = node->prev;
-    if (node == root->child) {
-        if (node == node->next) {
-            root->child = NULL;
+// PORT: S1_GraphNode (the decomp's views GraphNodeLink and GraphNode38FD4 put the fields at their N64 offsets)
+void GraphNode_RemoveChild(GraphNode38FD4 *rootArg, GraphNodeLink *nodeArg) {
+    S1_GraphNode *root = (S1_GraphNode *)rootArg;
+    S1_GraphNode *node = (S1_GraphNode *)nodeArg;
+
+    node->unk_04->unk_08 = node->unk_08;
+    node->unk_08->unk_04 = node->unk_04;
+    if (node == (S1_GraphNode *)root->unk_0C) {
+        if (node == node->unk_08) {
+            root->unk_0C = NULL;
         } else {
-            root->child = node->next;
+            root->unk_0C = (void *)node->unk_08;
         }
     }
 }
 
+// PORT: S1_GraphNode (the view unk_func_80039018 puts the fields at their N64 offsets)
 unk_func_80039018 *func_80039018(unk_func_80039018 *arg0, s32 arg1) {
-    unk_func_80039018 *var_v1 = arg0->unk_0C;
+    S1_GraphNode *var_v1 = (S1_GraphNode *)((S1_GraphNode *)arg0)->unk_0C;
     s32 var_v0;
 
     if (var_v1 != NULL) {
@@ -585,7 +585,7 @@ unk_func_80039018 *func_80039018(unk_func_80039018 *arg0, s32 arg1) {
             var_v1 = var_v1->unk_08;
         }
     }
-    return var_v1;
+    return (unk_func_80039018 *)var_v1;
 }
 
 #endif

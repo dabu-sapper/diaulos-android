@@ -9,6 +9,9 @@ s32 StageContext_IsHighResolution(void);
 // PORT: Memmap_GetFragmentVaddr is declared in memmap.h
 // PORT: Memmap_GetSegmentVaddr is declared in memmap.h
 u32 func_8000339C(void);
+void *Port_VResolve(uintptr_t addr); // PORT: game/src/port_memmap.c
+int Port_SlotIsDataBlob(u32 slot); // PORT: game/src/port_fragments.c
+void *Lift_Resolve(u32 addr); // PORT: src/port/data_lift.c
 // PORT: resolves an N64 address (physical, segmented, fragment or KSEG0) to a host pointer; uintptr_t (was u32). A
 // host pointer, which is above 4 GB (Port_ReserveLowAddressSpace), is returned as it is.
 uintptr_t func_80003240(uintptr_t arg0) {
@@ -17,6 +20,17 @@ uintptr_t func_80003240(uintptr_t arg0) {
 
     if (arg0 > 0xFFFFFFFFu) {
         return arg0;
+    }
+    // PORT: N64 addresses of data the port keeps elsewhere, in the order the display list translator resolves them
+    // (src/port/gfx_translate.cpp): relocated data blobs, loaded data-only fragments, then lifted data and code.
+    if (Port_VResolve(arg0) != NULL) {
+        return (uintptr_t)Port_VResolve(arg0);
+    }
+    if (arg0 >= 0x81000000U && arg0 < 0x90000000U && Port_SlotIsDataBlob(((arg0 & 0x0FF00000) >> 20) - 0x10)) {
+        return Memmap_GetFragmentVaddr(arg0);
+    }
+    if (arg0 >= 0x80000000U && (uintptr_t)Lift_Resolve((u32)arg0) > 0xFFFFFFFFu) {
+        return (uintptr_t)Lift_Resolve((u32)arg0);
     }
     sp18 = 0;
     var_v1 = sp18;

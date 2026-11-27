@@ -1813,15 +1813,15 @@ S1_unk_D_86002F34_alt13* GeoNode_CreateType3(S1_MemoryBlock* arg0, S1_unk_D_8600
 
 S1_unk_D_86002F34_alt1* GeoNode_CreateType4(S1_MemoryBlock* arg0, S1_unk_D_86002F34_alt1* arg1, s16 arg2) ;
 
-void *func_800380B8(S1_MainPoolState *arg0, s32 arg1, s16 arg2) ;
+void *func_800380B8(S1_MainPoolState *arg0, S1_GraphNode *arg1, s16 arg2) ; // PORT: typed
 
-void *func_8003811C(S1_MainPoolState *arg0, s32 arg1, s16 arg2) ;
+void *func_8003811C(S1_MainPoolState *arg0, S1_GraphNode *arg1, s16 arg2) ; // PORT: typed
 
 S1_unk_D_86002F34_alt16* GeoNode_CreateBackground(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt16* arg1, u8 arg2, u8 arg3, u8 arg4) ;
 
-s32 func_8003820C(s32 arg0, s32 arg1) ;
+void *func_8003820C(S1_MainPoolState *arg0, S1_GraphNode *arg1) ; // PORT: typed
 
-S1_unk_D_8690A610* GeoNode_CreateFog(s32 arg0, S1_unk_D_8690A610* arg1, s16 arg2, s16 arg3, u8 r, u8 g, u8 b, u8 a) ;
+S1_unk_D_8690A610* GeoNode_CreateFog(S1_MainPoolState *arg0, S1_unk_D_8690A610* arg1, s16 arg2, s16 arg3, u8 r, u8 g, u8 b, u8 a) ;
 
 extern S1_Vec3s D_800948DC;
 typedef struct {
@@ -1858,9 +1858,21 @@ void func_800383DC(void *arg0, s16 arg1, s16 arg2) ;
 
 S1_unk_D_86002F34_alt19* GeoNode_CreateAmbientLight(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt19* arg1, u8 r, u8 g, u8 b) ;
 
-s32 func_80038474(s32 arg0, s32 arg1) ;
+void *func_80038474(S1_MainPoolState *arg0, S1_GraphNode *arg1) ; // PORT: typed
 
-S1_GraphNode *func_800384C0(void *arg0, S1_GraphNode *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u16 arg8) ;
+// PORT: the shadow context node (type 0xE) as a host struct; on the N64 0x30 bytes reached at raw offsets
+typedef struct GeoShadowContextNode {
+    /* 0x00 */ S1_GraphNode node;
+    /* 0x18 */ void *table0;
+    /* 0x1C */ void *table1;
+    /* 0x20 */ void *table2;
+    /* 0x24 */ u8 count0;
+    /* 0x25 */ u8 count1;
+    /* 0x26 */ u16 count2;
+    /* 0x28 */ u16 flag;
+    /* 0x2C */ s32 unk_2C;
+} GeoShadowContextNode;
+S1_GraphNode *func_800384C0(S1_MainPoolState *arg0, GeoShadowContextNode *arg1, s32 arg2, void *arg3, s32 arg4, void *arg5, s32 arg6, void *arg7, u16 arg8) ;
 
 S1_unk_D_86002F34_alt12* GeoNode_CreateShadow(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt12* arg1, s16 arg2, s16 arg3, s16 arg4,
                                     s16 arg5) ;
@@ -1881,10 +1893,9 @@ S1_unk_D_86002F34_alt7* GeoNode_CreateDisplayListPart(S1_MainPoolState* arg0, S1
 S1_unk_D_86002F58_004_000 *GeoNode_CreateModelPart(S1_MainPoolState *pool, void *storage, s16 model, S1_Vec3f *position, S1_Vec3s *rotation, S1_Vec3f *scale) ;
 
 extern void MtxF_Identity(f32 *arg0);
-void *func_8003899C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) ;
+void *func_8003899C(S1_MainPoolState *arg0, S1_unk_D_86002F34_alt8 *arg1, s32 arg2, Gfx *arg3, void *arg4) ; // PORT: typed
 
-extern void *func_8003899C(s32, s32, s32, s32, void *);
-void *GeoNode_CreateDisplayListMatrixFromTransform(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) ;
+void *GeoNode_CreateDisplayListMatrixFromTransform(S1_MainPoolState *arg0, void *arg1, s32 arg2, Gfx *arg3, S1_Vec3f *arg4, S1_Vec3s *arg5) ; // PORT: typed
 
 S1_unk_D_86002F34_alt9* GeoNode_CreateScale(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt9* arg1, s32 arg2, Gfx* arg3, S1_Vec3f* arg4,
                                    f32 arg5) ;
@@ -2625,8 +2636,6 @@ void func_8003FD34(void *arg0) ;
 
 extern S1_MainPoolState *D_80126450;
 extern void func_8003FD34(void *);
-extern void *func_800380B8(S1_MainPoolState *, s32, s16);
-extern void *func_8003811C(S1_MainPoolState *, s32, s16);
 void geo_layout_cmd_attach_node(void) ;
 
 extern s16 D_80126518;
@@ -2653,7 +2662,6 @@ void geo_layout_cmd_create_perspective(void) ;
 
 void geo_layout_cmd_create_background(void) ;
 
-extern s32 func_8003820C(s32, s32);
 void geo_layout_cmd_create_clear_depth(void) ;
 
 void geo_layout_cmd_noop(void) ;
@@ -2666,7 +2674,6 @@ void geo_layout_cmd_create_light(void) ;
 
 void geo_layout_cmd_28(void) ;
 
-s32 func_80038474(s32, s32);
 
 void geo_layout_cmd_29(void) ;
 

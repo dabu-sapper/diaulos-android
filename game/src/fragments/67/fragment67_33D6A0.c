@@ -73,10 +73,10 @@ void func_82900C40(s32 arg0) {
     frame.temp = (s32)((void *)arg0) + 4;
     func_8003F1DC(frame.temp);
     func_80041FA0(*(s32 *)((void *)arg0),
-                 *(u16 *)((u8 *)D_82911C60 + (D_82918858 * 0x14)), frame.state);
+                 Port_ReadBE16((u8 *)D_82911C60 + (D_82918858 * 0x14)), frame.state); // PORT: a big-endian ROM table
     func_800428F8(*(s32 *)((void *)arg0));
     func_8003F114(frame.temp, 0,
-                  *(s16 *)((u8 *)D_82911C60 + (D_82918858 * 0x14)),
+                  (s16)Port_ReadBE16((u8 *)D_82911C60 + (D_82918858 * 0x14)), // PORT: a big-endian ROM table
                   *(s32 *)((u8 *)*(s32 **)((u8 *)*(s32 **)((u8 *)*(void **)(void *)arg0 + 0x38) + 8)));
     *(u8 *)((u8 *)((void *)arg0) + 6) &= 0xFFBF;
     ModelAnim_SetResourceAnimation(*(s32 *)((void *)arg0), frame.temp, 0);
@@ -124,10 +124,10 @@ extern s16 D_82918858;
 extern u8 D_82911D70[];
 extern u8 D_829188C0[];
 void func_82900E54(void) {
-    *(s16 *)(D_829188C0 + 0) = *(s16 *)(D_82911D70 + D_82918858 * 8 + 0);
-    *(s16 *)(D_829188C0 + 2) = *(s16 *)(D_82911D70 + D_82918858 * 8 + 2);
-    *(s16 *)(D_829188C0 + 4) = *(s16 *)(D_82911D70 + D_82918858 * 8 + 4);
-    *(s16 *)(D_829188C0 + 6) = *(s16 *)(D_82911D70 + D_82918858 * 8 + 6);
+    *(s16 *)(D_829188C0 + 0) = (s16)Port_ReadBE16(D_82911D70 + D_82918858 * 8 + 0); // PORT: a big-endian ROM table
+    *(s16 *)(D_829188C0 + 2) = (s16)Port_ReadBE16(D_82911D70 + D_82918858 * 8 + 2); // PORT: a big-endian ROM table
+    *(s16 *)(D_829188C0 + 4) = (s16)Port_ReadBE16(D_82911D70 + D_82918858 * 8 + 4); // PORT: a big-endian ROM table
+    *(s16 *)(D_829188C0 + 6) = (s16)Port_ReadBE16(D_82911D70 + D_82918858 * 8 + 6); // PORT: a big-endian ROM table
 }
 #endif
 
@@ -136,13 +136,13 @@ extern s16 D_82918858;
 extern u8 D_82911D00[];
 extern s16 D_829188B0[];
 void func_82900E98(void) {
-    D_829188B0[0] = ((s16 *)((u8 *)D_82911D00 + D_82918858 * 14))[0];
-    D_829188B0[1] = ((s16 *)((u8 *)D_82911D00 + D_82918858 * 14))[1];
-    D_829188B0[2] = ((s16 *)((u8 *)D_82911D00 + D_82918858 * 14))[2];
-    D_829188B0[3] = ((s16 *)((u8 *)D_82911D00 + D_82918858 * 14))[3];
-    D_829188B0[4] = ((s16 *)((u8 *)D_82911D00 + D_82918858 * 14))[4];
-    D_829188B0[5] = ((s16 *)((u8 *)D_82911D00 + D_82918858 * 14))[5];
-    D_829188B0[6] = ((s16 *)((u8 *)D_82911D00 + D_82918858 * 14))[6];
+    D_829188B0[0] = (s16)Port_ReadBE16((u8 *)D_82911D00 + D_82918858 * 14 + 0 * 2); // PORT: a big-endian ROM table
+    D_829188B0[1] = (s16)Port_ReadBE16((u8 *)D_82911D00 + D_82918858 * 14 + 1 * 2); // PORT: a big-endian ROM table
+    D_829188B0[2] = (s16)Port_ReadBE16((u8 *)D_82911D00 + D_82918858 * 14 + 2 * 2); // PORT: a big-endian ROM table
+    D_829188B0[3] = (s16)Port_ReadBE16((u8 *)D_82911D00 + D_82918858 * 14 + 3 * 2); // PORT: a big-endian ROM table
+    D_829188B0[4] = (s16)Port_ReadBE16((u8 *)D_82911D00 + D_82918858 * 14 + 4 * 2); // PORT: a big-endian ROM table
+    D_829188B0[5] = (s16)Port_ReadBE16((u8 *)D_82911D00 + D_82918858 * 14 + 5 * 2); // PORT: a big-endian ROM table
+    D_829188B0[6] = (s16)Port_ReadBE16((u8 *)D_82911D00 + D_82918858 * 14 + 6 * 2); // PORT: a big-endian ROM table
 }
 #endif
 
@@ -723,7 +723,7 @@ void func_829022E8(s32 arg0) {
         D_82918868[0x32] = ((u8 *)&((Record *)D_82911C60)[(u8)arg0])[0xE];
         *(u16 *)(D_829177F0 + 0x106A) = 1;
         func_8290102C();
-        Audio_ApplyCommandPreset(*(s32 *)((u8 *)&((Record *)D_82911C60)[(u8)arg0] + 4));
+        Audio_ApplyCommandPreset((s32)Port_ReadBE32((u8 *)&((Record *)D_82911C60)[(u8)arg0] + 4)); // PORT: a big-endian ROM table
         break;
     case 1:
         func_8290102C();
@@ -748,7 +748,7 @@ void func_829022E8(s32 arg0) {
     case 3: {
         func_829011D0();
         if (D_82918868[0x32] == ((u8 *)&((Record *)D_82911C60)[(u8)arg0])[0x11]) {
-            func_80025ACC(*(s32 *)((u8 *)&((Record *)D_82911C60)[(u8)arg0] + 4));
+            func_80025ACC((s32)Port_ReadBE32((u8 *)&((Record *)D_82911C60)[(u8)arg0] + 4)); // PORT: a big-endian ROM table
             if (D_829188EC == 0) {
                 *(u16 *)(D_829177F0 + 0x106A) = 5;
             } else {

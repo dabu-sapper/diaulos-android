@@ -1,446 +1,451 @@
 #include "229E0.h"
+#include "port_endian.h"
+#include <stdio.h>
 
 #ifdef VERSION_US
 
-void geo_layout_cmd_branch_and_link(void)
-{
-  s32 p = D_80126520;
-  s32 i = D_8012651A;
-  if (D_8012651A)
-  {
-  }
-  D_80126458[i] = p + 8;
-  D_8012651A = i + 1;
-  D_80126458[D_8012651A] = (D_80126518 << 16) + D_8012651E;
-  D_8012651A = D_8012651A + 1;
-  D_8012651E = D_8012651A;
-  D_80126520 = (s32) func_80003240(*((s32 *) (((u8 *) p) + 4)));
+/*
+ * PORT: the geo layout processor, rewritten for the host after Stadium 1's (Stadion's game/src/geo_layout.c), whose
+ * command set and layouts this one shares; Stadium 2 adds commands 0x27 to 0x2A, and 0x17 takes a flag.
+ *
+ * On the N64 the command pointer, the return stack and the node list are s32 words (D_80126520, D_80126458,
+ * D_80126498). Here they hold host pointers, in typed statics. Layouts are read where they lie, in one of three forms
+ * (gGeoPacked):
+ *   1: big-endian ROM words with 32-bit link addresses: model blobs and byte-typed lifted data;
+ *   2: lifted data typed as 32-bit words: the same words in host byte order;
+ *   0: anything else, read as host words.
+ * Pointers in a layout are 32-bit N64 addresses. Data pointers are resolved here with func_80003240; display lists are
+ * kept as N64 addresses, which the display list translator resolves when it draws them.
+ */
+int Lift_IsRaw(const void *host);
+int Lift_ScalarSize(const void *host);
+int Lift_IsLifted(const void *host);
+int Port_VIsRaw(const void *p);
+
+static S1_MainPoolState *sGeoPool;          // D_80126450
+static S1_GraphNode *sGeoRootNode;          // D_80126454
+static uintptr_t sGeoStack[16];             // D_80126458: return addresses and saved indices
+static S1_GraphNode *sGeoNodeList[32];      // D_80126498
+static s16 sGeoNodeIndex;                   // D_80126518
+static s16 sGeoStackIndex;                  // D_8012651A
+static s16 sGeoReturnIndex;                 // D_8012651E
+static u8 *sGeoCmd;                         // D_80126520
+static int sGeoForm;
+
+static void GeoSetCmd(u8 *p) {
+    sGeoCmd = p;
+    if (p == NULL) {
+        sGeoForm = 0;
+    } else if (Port_VIsRaw(p) || Lift_IsRaw(p)) {
+        sGeoForm = 1;
+    } else if (Lift_ScalarSize(p) == 4) {
+        sGeoForm = 2;
+    } else {
+        sGeoForm = Lift_IsLifted(p) ? 1 : 0;
+    }
 }
 
+static u32 GeoWord(s32 offset) {
+    u32 w = *(u32 *)&sGeoCmd[offset & ~3];
+    return sGeoForm == 1 ? PORT_BE32(w) : w;
+}
+
+#define GL_U8(offset) ((u8)(GeoWord(offset) >> (24 - 8 * ((offset) & 3))))
+#define GL_S16(offset) ((s16)(GeoWord(offset) >> (16 - 8 * ((offset) & 2))))
+#define GL_U32(offset) GeoWord(offset)
+#define GL_ADDR(offset) ((uintptr_t)GeoWord(offset))
+#define GL_DATA(offset) ((void *)func_80003240(GL_ADDR(offset)))
+#define GL_GFX(offset) ((Gfx *)GL_ADDR(offset))
+#define GL_VEC3S(offset) (&(S1_Vec3s){ GL_S16(offset), GL_S16((offset) + 2), GL_S16((offset) + 4) })
+
+// The value of a pointer variable at N64 address addr (commands 0x27 and 0x2A jump through one).
+static uintptr_t GeoReadPointerVar(uintptr_t addr) {
+    u8 *p = (u8 *)func_80003240(addr);
+    if (p == NULL) {
+        return 0;
+    }
+    if (Port_VIsRaw(p) || Lift_IsRaw(p)) {
+        return PORT_BE32(*(u32 *)p);
+    }
+    if (Lift_ScalarSize(p) == 4) {
+        return *(u32 *)p;
+    }
+    return *(uintptr_t *)p;
+}
+
+// 0x00: branch and link, saving the node index and return index
+void geo_layout_cmd_branch_and_link(void) {
+    sGeoStack[sGeoStackIndex++] = (uintptr_t)(sGeoCmd + 8);
+    sGeoStack[sGeoStackIndex++] = (sGeoNodeIndex << 16) + sGeoReturnIndex;
+    sGeoReturnIndex = sGeoStackIndex;
+    GeoSetCmd(GL_DATA(4));
+}
+
+// 0x2A: branch and link through a pointer variable
 void geo_layout_cmd_2A(void) {
-    s32 new_var;
-    s32 p = D_80126520;
-    s32 i = D_8012651A;
-    if (D_8012651A)
-    {
-    }
-    new_var = p;
-    D_80126458[i] = p + 8;
-    D_8012651A = i + 1;
-    D_80126458[D_8012651A] = (D_80126518 << 16) + D_8012651E;
-    D_8012651A = D_8012651A + 1;
-    D_8012651E = D_8012651A;
-    D_80126520 = (s32)func_80003240(*((s32 *) (*((s32 **) (new_var + 4)))));
+    uintptr_t target = GeoReadPointerVar(GL_ADDR(4));
+    sGeoStack[sGeoStackIndex++] = (uintptr_t)(sGeoCmd + 8);
+    sGeoStack[sGeoStackIndex++] = (sGeoNodeIndex << 16) + sGeoReturnIndex;
+    sGeoReturnIndex = sGeoStackIndex;
+    GeoSetCmd((u8 *)func_80003240(target));
 }
 
+// 0x01: end of a layout: return from the last branch and link
 void func_8003FB2C(void) {
-    s16 temp_v0;
-    D_8012651A = D_8012651E;
-    temp_v0 = D_8012651A - 1;
-    D_8012651A = temp_v0;
-    D_8012651E = D_80126458[temp_v0] & 0xFFFF;
-    D_80126518 = (u32)D_80126458[D_8012651A] >> 16;
-    temp_v0 = D_8012651A - 1;
-    D_8012651A = temp_v0;
-    D_80126520 = D_80126458[temp_v0];
+    sGeoStackIndex = sGeoReturnIndex;
+    sGeoStackIndex--;
+    sGeoReturnIndex = sGeoStack[sGeoStackIndex] & 0xFFFF;
+    sGeoNodeIndex = (u32)sGeoStack[sGeoStackIndex] >> 16;
+    sGeoStackIndex--;
+    GeoSetCmd((u8 *)sGeoStack[sGeoStackIndex]);
 }
 
+// 0x02: jump
 void geo_layout_cmd_jump(void) {
-    void *p = (void *)(u32)D_80126520;
-    D_80126520 = (s32)func_80003240(*(s32 *)((u8 *)p + 4));
+    GeoSetCmd(GL_DATA(4));
 }
 
+// 0x03: branch
 void func_8003FBE0(void) {
-    s32 (*command)[2] = (s32 (*)[2])D_80126520;
-    D_80126458[D_8012651A] = D_80126520 + 8;
-    D_8012651A++;
-    D_80126520 = (s32)func_80003240((*command)[1]);
+    sGeoStack[sGeoStackIndex++] = (uintptr_t)(sGeoCmd + 8);
+    GeoSetCmd(GL_DATA(4));
 }
 
-void geo_layout_cmd_27(void)
-{
-    s32 new_var;
-    s32 i = D_8012651A;
-    s32 p = D_80126520;
-    new_var = p;
-    D_80126458[i] = p + 8;
-    if (D_80126520)
-    {
-    }
-    D_8012651A = i + 1;
-    D_80126520 = (s32)func_80003240(*((s32 *) (*((s32 **) (new_var + 4)))));
+// 0x27: branch through a pointer variable
+void geo_layout_cmd_27(void) {
+    uintptr_t target = GeoReadPointerVar(GL_ADDR(4));
+    sGeoStack[sGeoStackIndex++] = (uintptr_t)(sGeoCmd + 8);
+    GeoSetCmd((u8 *)func_80003240(target));
 }
 
-void geo_layout_cmd_return(void) { s16 temp_v0; temp_v0 = D_8012651A - 1; D_8012651A = temp_v0; D_80126520 = D_80126458[temp_v0]; }
+// 0x04: return
+void geo_layout_cmd_return(void) {
+    GeoSetCmd((u8 *)sGeoStack[--sGeoStackIndex]);
+}
 
 void geo_layout_cmd_open_node(void) {
-    s32 i = D_80126518;
-    s32 *table = D_80126498;
-    table[i + 1] = table[i];
-    D_80126518 = i + 1;
-    D_80126520 += 4;
+    sGeoNodeList[sGeoNodeIndex + 1] = sGeoNodeList[sGeoNodeIndex];
+    sGeoNodeIndex++;
+    sGeoCmd += 4;
 }
 
 void geo_layout_cmd_close_node(void) {
-    D_80126518--;
-    D_80126520 += 4;
+    sGeoNodeIndex--;
+    sGeoCmd += 4;
 }
 
 void func_8003FD34(void *arg0) {
-    s32 *entry;
-    s16 index;
     if (arg0 != NULL) {
-        index = D_80126518;
-        entry = &D_80126498[index];
-        *entry = (s32)arg0;
-        if (index == 0) {
-            if (D_80126454 == NULL) {
-                D_80126454 = arg0;
+        sGeoNodeList[sGeoNodeIndex] = arg0;
+        if (sGeoNodeIndex == 0) {
+            if (sGeoRootNode == NULL) {
+                sGeoRootNode = arg0;
             }
         } else {
-            func_80038F8C(entry[-1], arg0);
+            func_80038F8C(sGeoNodeList[sGeoNodeIndex - 1], arg0);
         }
     }
 }
 
 void geo_layout_cmd_attach_node(void) {
-    struct Cmd {
-        u8 pad[4];
-        void *child;
-    } *cmd;
-
-    cmd = (struct Cmd *)(u32)D_80126520;
-    func_8003FD34(cmd->child);
-    D_80126520 += 8;
+    func_8003FD34(GL_DATA(4));
+    sGeoCmd += 8;
 }
 
+// 0x08: set the current node's callback. The function's N64 address is resolved by func_80037E3C.
 void func_8003FDD0(void) {
-    S1_unk_D_800ABE00_cmd8 *cmd = (S1_unk_D_800ABE00_cmd8 *)(u32)D_80126520;
-    S1_GraphNode *node = (S1_GraphNode *)D_80126498[D_80126518];
+    S1_GraphNode *node = sGeoNodeList[sGeoNodeIndex];
     if (node != NULL) {
-        func_80037E3C(node, cmd->callback, cmd->callbackData);
+        func_80037E3C(node, (S1_func_D_86002F34_000_010)GL_ADDR(4), GL_DATA(8));
     }
-    D_80126520 += sizeof(S1_unk_D_800ABE00_cmd8);
+    sGeoCmd += 0xC;
 }
 
 void func_8003FE2C(void) {
-    func_8003FD34(GeoNode_CreateContainer(D_80126450, NULL));
-    D_80126520 += 4;
+    func_8003FD34(GeoNode_CreateContainer(sGeoPool, NULL));
+    sGeoCmd += 4;
 }
 
 void geo_layout_cmd_create_reference(void) {
-    struct Cmd {
-        u8 pad[4];
-        S1_GraphNode *reference;
-    } *cmd;
-
-    cmd = (struct Cmd *)(u32)D_80126520;
-    func_8003FD34(GeoNode_CreateWithReference(D_80126450, NULL, cmd->reference));
-    D_80126520 += 8;
+    func_8003FD34(GeoNode_CreateWithReference(sGeoPool, NULL, GL_DATA(4)));
+    sGeoCmd += 8;
 }
 
 void func_8003FEB8(void) {
-    S1_unk_D_800ABE00_cmdB *cmd = (S1_unk_D_800ABE00_cmdB *)(u32)D_80126520;
-    S1_unk_D_86002F34_00C *node = GeoNode_CreateCamera(D_80126450, NULL, (s16)cmd->viewportX, (s16)cmd->viewportY, cmd->viewportWidth, cmd->viewportHeight);
+    S1_unk_D_86002F34_00C *node =
+        GeoNode_CreateCamera(sGeoPool, NULL, (u16)GL_S16(4), (u16)GL_S16(6), GL_S16(8), GL_S16(0xA));
     if (node != NULL) {
-        node->unk_24.fovy = (f32)cmd->fovy;
-        Vec3f_FromVec3s(&node->unk_60.at, &cmd->lookAt);
-        Camera_ComputeEyeFromAngles(&node->unk_60.at, &node->unk_60.eye, (f32)cmd->eyeDistance, (cmd->yaw << 15) / 180, (cmd->pitch << 15) / 180);
+        node->unk_24.fovy = (f32)(u16)GL_S16(2);
+        Vec3f_FromVec3s(&node->unk_60.at, GL_VEC3S(0xC));
+        Camera_ComputeEyeFromAngles(&node->unk_60.at, &node->unk_60.eye, (f32)GL_S16(0x16), (GL_S16(0x12) << 15) / 180,
+                                    (GL_S16(0x14) << 15) / 180);
     }
     func_8003FD34(node);
-    D_80126520 += 0x18;
+    sGeoCmd += 0x18;
 }
 
 void geo_layout_cmd_create_type3(void) {
-    struct Cmd {
-        u8 command;
-        u8 pad;
-        s16 value;
-    } *cmd;
-
-    cmd = (struct Cmd *)(u32)D_80126520;
-    func_8003FD34(GeoNode_CreateType3((S1_MemoryBlock *)D_80126450, NULL, cmd->value));
-    D_80126520 += 4;
+    func_8003FD34(GeoNode_CreateType3((S1_MemoryBlock *)sGeoPool, NULL, GL_S16(2)));
+    sGeoCmd += 4;
 }
 
 void geo_layout_cmd_create_type4(void) {
-    struct Cmd {
-        u8 command;
-        u8 pad;
-        s16 value;
-    } *cmd;
-
-    cmd = (struct Cmd *)(u32)D_80126520;
-    func_8003FD34(GeoNode_CreateType4((S1_MemoryBlock *)D_80126450, NULL, cmd->value));
-    D_80126520 += 4;
+    func_8003FD34(GeoNode_CreateType4((S1_MemoryBlock *)sGeoPool, NULL, GL_S16(2)));
+    sGeoCmd += 4;
 }
 
 void geo_layout_cmd_create_ortho(void) {
-    struct Cmd {
-        u8 command;
-        u8 pad;
-        s16 value;
-    } *cmd;
-
-    cmd = (struct Cmd *)(u32)D_80126520;
-    func_8003FD34(func_800380B8(D_80126450, 0, cmd->value));
-    D_80126520 += 4;
+    func_8003FD34(func_800380B8(sGeoPool, 0, GL_S16(2)));
+    sGeoCmd += 4;
 }
 
 void geo_layout_cmd_create_perspective(void) {
-    struct Cmd {
-        u8 command;
-        u8 pad;
-        s16 value;
-    } *cmd;
-
-    cmd = (struct Cmd *)(u32)D_80126520;
-    func_8003FD34(func_8003811C(D_80126450, 0, cmd->value));
-    D_80126520 += 4;
+    func_8003FD34(func_8003811C(sGeoPool, 0, GL_S16(2)));
+    sGeoCmd += 4;
 }
 
 void geo_layout_cmd_create_background(void) {
-    struct TargetCmd16 { u8 cmd; u8 r; u8 g; u8 b; } *cmd;
-    cmd = (struct TargetCmd16 *)(u32)D_80126520;
-    func_8003FD34(GeoNode_CreateBackground(D_80126450, NULL, cmd->r, cmd->g, cmd->b));
-    D_80126520 += sizeof(struct TargetCmd16);
+    func_8003FD34(GeoNode_CreateBackground(sGeoPool, NULL, GL_U8(1), GL_U8(2), GL_U8(3)));
+    sGeoCmd += 4;
 }
 
 void geo_layout_cmd_create_clear_depth(void) {
-    func_8003FD34((void *)(S1_uintptr_t)func_8003820C((s32)(S1_uintptr_t)D_80126450, 0));
-    D_80126520 += 4;
+    func_8003FD34(func_8003820C(sGeoPool, NULL));
+    sGeoCmd += 4;
 }
 
 void geo_layout_cmd_noop(void) {
 }
 
 void geo_layout_cmd_create_fog(void) {
-    S1_unk_D_800ABE00_cmd13* cmd = (S1_unk_D_800ABE00_cmd13*)D_80126520;
-
-    func_8003FD34(GeoNode_CreateFog((s32)(S1_uintptr_t)D_80126450, NULL, cmd->fogNear, cmd->fogFar, cmd->r, cmd->g, cmd->b, 0xFF));
-
-    D_80126520 += sizeof(S1_unk_D_800ABE00_cmd13);
+    func_8003FD34(GeoNode_CreateFog(sGeoPool, NULL, GL_S16(4), GL_S16(6), GL_U8(1), GL_U8(2), GL_U8(3), 0xFF));
+    sGeoCmd += 8;
 }
 
 void geo_layout_cmd_create_light(void) {
-    S1_unk_D_800ABE00_cmd14 *cmd = (S1_unk_D_800ABE00_cmd14 *)(u32)D_80126520;
-    func_8003FD34(GeoNode_CreateLight(D_80126450, NULL, (cmd->pitch << 15) / 180, (cmd->yaw << 15) / 180, cmd->r, cmd->g, cmd->b, cmd->a));
-    D_80126520 += 12;
+    func_8003FD34(GeoNode_CreateLight(sGeoPool, NULL, (GL_S16(4) << 15) / 180, (GL_S16(6) << 15) / 180, GL_U8(8),
+                                      GL_U8(9), GL_U8(0xA), GL_U8(0xB)));
+    sGeoCmd += 0xC;
 }
 
 void geo_layout_cmd_28(void) {
-    s32 *node = (s32 *)D_80126498[D_80126518];
+    S1_GraphNode *node = sGeoNodeList[sGeoNodeIndex];
     if (node != NULL) {
-        *((u8 *)node + 2) |= 1;
+        node->unk_02 |= 1;
     }
-    D_80126520 += 4;
+    sGeoCmd += 4;
 }
 
 void geo_layout_cmd_29(void) {
-    func_8003FD34((void *)(S1_uintptr_t)func_80038474((s32)(S1_uintptr_t)D_80126450, 0));
-    D_80126520 += 4;
+    func_8003FD34(func_80038474(sGeoPool, NULL));
+    sGeoCmd += 4;
 }
 
- void geo_layout_cmd_skip(void) { D_80126520 += 0xC; }
+void geo_layout_cmd_skip(void) {
+    sGeoCmd += 0xC;
+}
 
 void geo_layout_cmd_create_ambient_light(void) {
-    S1_unk_D_800ABE00_cmd16* cmd = (S1_unk_D_800ABE00_cmd16*)D_80126520;
-
-    func_8003FD34(GeoNode_CreateAmbientLight(D_80126450, NULL, cmd->r, cmd->g, cmd->b));
-
-    D_80126520 += sizeof(S1_unk_D_800ABE00_cmd16);
+    func_8003FD34(GeoNode_CreateAmbientLight(sGeoPool, NULL, GL_U8(1), GL_U8(2), GL_U8(3)));
+    sGeoCmd += 4;
 }
 
+// 0x17: shadow context: three counts and the tables they size.
 void geo_layout_cmd_17(void) {
-    s32 var_v1;
-
-    var_v1 = 0;
-    if ((*(u8 *)((u8 *)(D_80126520) + (1))) & 1) {
-        var_v1 = 1;
-    }
-    func_8003FD34(func_800384C0(D_80126450, 0, (*(s16 *)((u8 *)(D_80126520) + (2))), (*(s32 *)((u8 *)(D_80126520) + (8))), (s32) (*(s16 *)((u8 *)(D_80126520) + (4))), (*(s32 *)((u8 *)(D_80126520) + (0xC))), (s32) (*(s16 *)((u8 *)(D_80126520) + (6))), (*(s32 *)((u8 *)(D_80126520) + (0x10))), var_v1));
-    D_80126520 += 0x14;
+    func_8003FD34(func_800384C0(sGeoPool, NULL, GL_S16(2), GL_DATA(8), GL_S16(4), GL_DATA(0xC), GL_S16(6),
+                                GL_DATA(0x10), GL_U8(1) & 1));
+    sGeoCmd += 0x14;
 }
 
 void geo_layout_cmd_create_shadow(void) {
-    S1_unk_D_800ABE00_cmd18* cmd = (S1_unk_D_800ABE00_cmd18*)D_80126520;
-
-    func_8003FD34(GeoNode_CreateShadow(D_80126450, NULL, cmd->unk_01, cmd->unk_04, cmd->unk_06, cmd->unk_02));
-
-    D_80126520 += sizeof(S1_unk_D_800ABE00_cmd18);
+    func_8003FD34(GeoNode_CreateShadow(sGeoPool, NULL, GL_U8(1), GL_S16(4), GL_S16(6), GL_S16(2)));
+    sGeoCmd += 8;
 }
 
 void geo_layout_cmd_create_cull_distance(void) {
-    S1_unk_D_800ABE00_cmd19* cmd = (S1_unk_D_800ABE00_cmd19*)D_80126520;
-
-    func_8003FD34(GeoNode_CreateCullDistance(D_80126450, NULL, cmd->nearDistance, cmd->farDistance));
-
-    D_80126520 += sizeof(S1_unk_D_800ABE00_cmd19);
+    func_8003FD34(GeoNode_CreateCullDistance(sGeoPool, NULL, GL_S16(4), GL_S16(6)));
+    sGeoCmd += 8;
 }
 
 void geo_layout_cmd_create_switch_case(void) {
-    S1_unk_D_800ABE00_cmd1A* cmd = (S1_unk_D_800ABE00_cmd1A*)D_80126520;
-
-    func_8003FD34(GeoNode_CreateSwitchCase(D_80126450, NULL, cmd->unk_01, cmd->caseIndex));
-
-    D_80126520 += sizeof(S1_unk_D_800ABE00_cmd1A);
+    func_8003FD34(GeoNode_CreateSwitchCase(sGeoPool, NULL, GL_U8(1), GL_S16(2)));
+    sGeoCmd += 4;
 }
 
 void geo_layout_cmd_create_translate_rotate(void) {
-    S1_Vec3s sp30;
-    S1_Vec3f sp24;
-    UNUSED s32 pad;
-    S1_unk_D_800ABE00_cmd1B* cmd = (S1_unk_D_800ABE00_cmd1B*)D_80126520;
+    S1_Vec3s rotation;
+    S1_Vec3f translation;
 
-    Vec3f_FromVec3s(&sp24, &cmd->translation);
-    Vec3s_SetComponents(&sp30, (cmd->rotX << 0xF) / 180, (cmd->rotY << 0xF) / 180, (cmd->rotZ << 0xF) / 180);
-    func_8003FD34(GeoNode_CreateTranslateRotate(D_80126450, NULL, &sp24, &sp30));
-
-    D_80126520 += sizeof(S1_unk_D_800ABE00_cmd1B);
+    Vec3f_FromVec3s(&translation, GL_VEC3S(0xA));
+    Vec3s_SetComponents(&rotation, (GL_S16(4) << 15) / 180, (GL_S16(6) << 15) / 180, (GL_S16(8) << 15) / 180);
+    func_8003FD34(GeoNode_CreateTranslateRotate(sGeoPool, NULL, &translation, &rotation));
+    sGeoCmd += 0x10;
 }
 
 void geo_layout_cmd_create_translate(void) {
-    S1_Vec3f sp24;
-    S1_unk_D_800ABE00_cmd1C* cmd = (S1_unk_D_800ABE00_cmd1C*)D_80126520;
+    S1_Vec3f translation;
 
-    sp24.x = cmd->translateX / 65536.0f;
-    sp24.y = cmd->translateY / 65536.0f;
-    sp24.z = cmd->translateZ / 65536.0f;
-    func_8003FD34(GeoNode_CreateTranslate(D_80126450, NULL, &sp24));
-
-    D_80126520 += sizeof(S1_unk_D_800ABE00_cmd1C);
+    translation.x = GL_U32(4) / 65536.0f;
+    translation.y = GL_U32(8) / 65536.0f;
+    translation.z = GL_U32(0xC) / 65536.0f;
+    func_8003FD34(GeoNode_CreateTranslate(sGeoPool, NULL, &translation));
+    sGeoCmd += 0x10;
 }
 
 void geo_layout_cmd_create_animated_part(void) {
-    S1_Vec3f sp3C;
-    s16 var_a3 = 1;
-    S1_unk_D_800ABE00_cmd1D* cmd = (S1_unk_D_800ABE00_cmd1D*)D_80126520;
+    S1_Vec3f translation;
+    s16 flags = 1;
 
-    sp3C.x = cmd->translateX / 65536.0f;
-    sp3C.y = cmd->translateY / 65536.0f;
-    sp3C.z = cmd->translateZ / 65536.0f;
-
-    if (cmd->flags & 1) {
-        var_a3 = 0;
+    translation.x = GL_U32(0x10) / 65536.0f;
+    translation.y = GL_U32(0x14) / 65536.0f;
+    translation.z = GL_U32(0x18) / 65536.0f;
+    if (GL_U8(2) & 1) {
+        flags = 0;
     }
-
-    if (cmd->flags & 2) {
-        var_a3 |= 2;
+    if (GL_U8(2) & 2) {
+        flags |= 2;
     }
-
-    func_8003FD34(
-        GeoNode_CreateAnimatedPart(D_80126450, NULL, cmd->partIndex, var_a3, cmd->animIndex, &cmd->rotationA, &cmd->rotationB, &sp3C));
-
-    D_80126520 += sizeof(S1_unk_D_800ABE00_cmd1D);
+    func_8003FD34(GeoNode_CreateAnimatedPart(sGeoPool, NULL, GL_U8(1), flags, GL_U8(3), GL_VEC3S(4), GL_VEC3S(0xA),
+                                             &translation));
+    sGeoCmd += 0x1C;
 }
 
 void geo_layout_cmd_create_display_list_part(void) {
-    S1_unk_D_800ABE00_cmd1E* cmd = (S1_unk_D_800ABE00_cmd1E*)D_80126520;
-
-    func_8003FD34(GeoNode_CreateDisplayListPart(D_80126450, NULL, cmd->partIndex, cmd->displayList, cmd->unk_02));
-
-    D_80126520 += sizeof(S1_unk_D_800ABE00_cmd1E);
+    func_8003FD34(GeoNode_CreateDisplayListPart(sGeoPool, NULL, GL_U8(1), GL_GFX(4), GL_S16(2)));
+    sGeoCmd += 8;
 }
 
 void geo_layout_cmd_create_model_part(void) {
-    S1_Vec3s sp40;
-    S1_Vec3f sp34;
-    S1_Vec3f sp28;
-    S1_unk_D_86002F58_004_000* tmp;
-    S1_unk_D_800ABE00_cmd1F* cmd = (S1_unk_D_800ABE00_cmd1F*)D_80126520;
+    S1_Vec3s rotation;
+    S1_Vec3f position;
+    S1_Vec3f scale;
 
-    Vec3f_FromVec3s(&sp34, &cmd->position);
-
-    sp28.x = cmd->scaleX / 100.0f;
-    sp28.y = cmd->scaleY / 100.0f;
-    sp28.z = cmd->scaleZ / 100.0f;
-
-    Vec3s_SetComponents(&sp40, (cmd->rotX << 0xF) / 180, (cmd->rotY << 0xF) / 180, (cmd->rotZ << 0xF) / 180);
-    tmp = GeoNode_CreateModelPart(D_80126450, NULL, cmd->modelIndex, &sp34, &sp40, &sp28);
-    func_8003FD34(tmp);
-
-    D_80126520 += sizeof(S1_unk_D_800ABE00_cmd1F);
+    Vec3f_FromVec3s(&position, GL_VEC3S(0xA));
+    scale.x = GL_S16(0x10) / 100.0f;
+    scale.y = GL_S16(0x12) / 100.0f;
+    scale.z = GL_S16(0x14) / 100.0f;
+    Vec3s_SetComponents(&rotation, (GL_S16(4) << 15) / 180, (GL_S16(6) << 15) / 180, (GL_S16(8) << 15) / 180);
+    func_8003FD34(GeoNode_CreateModelPart(sGeoPool, NULL, GL_S16(2), &position, &rotation, &scale));
+    sGeoCmd += 0x18;
 }
 
 void geo_layout_cmd_create_display_list_matrix(void) {
-    S1_Vec3f sp34;
-    S1_Vec3s sp2C;
-    void *node;
-    S1_unk_D_800ABE00_cmd20 *cmd = (S1_unk_D_800ABE00_cmd20 *)D_80126520;
-    Vec3f_FromVec3s(&sp34, &cmd->position);
-    Vec3s_SetComponents(&sp2C, (cmd->rotX << 15) / 180, (cmd->rotY << 15) / 180, (cmd->rotZ << 15) / 180);
-    node = GeoNode_CreateDisplayListMatrixFromTransform((s32)D_80126450, 0, cmd->partIndex, (s32)cmd->displayList, (s32)&sp34, (s32)&sp2C);
-    func_8003FD34(node);
-    D_80126520 += sizeof(S1_unk_D_800ABE00_cmd20);
+    S1_Vec3f position;
+    S1_Vec3s rotation;
+
+    Vec3f_FromVec3s(&position, GL_VEC3S(0xA));
+    Vec3s_SetComponents(&rotation, (GL_S16(4) << 15) / 180, (GL_S16(6) << 15) / 180, (GL_S16(8) << 15) / 180);
+    func_8003FD34(
+        GeoNode_CreateDisplayListMatrixFromTransform(sGeoPool, NULL, GL_U8(1), GL_GFX(0x10), &position, &rotation));
+    sGeoCmd += 0x14;
 }
 
 void geo_layout_cmd_create_scale(void) {
-    S1_Vec3f sp2C;
-    S1_unk_D_86002F34_alt9* tmp;
-    S1_unk_D_800ABE00_cmd21* cmd = (S1_unk_D_800ABE00_cmd21*)D_80126520;
+    S1_Vec3f position;
 
-    Vec3f_FromVec3s(&sp2C, &cmd->position);
-    tmp = GeoNode_CreateScale(D_80126450, NULL, cmd->partIndex, cmd->displayList, &sp2C, cmd->scale / 65536.0f);
-    func_8003FD34(tmp);
-
-    D_80126520 += sizeof(S1_unk_D_800ABE00_cmd21);
+    Vec3f_FromVec3s(&position, GL_VEC3S(2));
+    func_8003FD34(GeoNode_CreateScale(sGeoPool, NULL, GL_U8(1), GL_GFX(0xC), &position, GL_U32(8) / 65536.0f));
+    sGeoCmd += 0x10;
 }
 
 void geo_layout_cmd_create_display_list(void) {
-    S1_unk_D_800ABE00_cmd22* cmd = (S1_unk_D_800ABE00_cmd22*)D_80126520;
-
-    func_8003FD34(GeoNode_CreateDisplayList(D_80126450, NULL, cmd->partIndex, cmd->displayList));
-
-    D_80126520 += sizeof(S1_unk_D_800ABE00_cmd22);
+    func_8003FD34(GeoNode_CreateDisplayList(sGeoPool, NULL, GL_U8(1), GL_GFX(4)));
+    sGeoCmd += 8;
 }
 
 void geo_layout_cmd_create_shadow_texture(void) {
-    S1_unk_D_800ABE00_cmd23* cmd = (S1_unk_D_800ABE00_cmd23*)D_80126520;
-
-    func_8003FD34(GeoNode_CreateShadowTexture(D_80126450, NULL, cmd->colorOverrideFlag, cmd->eventFrame, cmd->displayList, cmd->textureIndex1, cmd->textureIndex2,
-                                cmd->r, cmd->g, cmd->b, cmd->a));
-
-    D_80126520 += sizeof(S1_unk_D_800ABE00_cmd23);
+    func_8003FD34(GeoNode_CreateShadowTexture(sGeoPool, NULL, GL_U8(1), GL_S16(2), GL_GFX(4), GL_S16(8), GL_S16(0xA),
+                                              GL_U8(0xC), GL_U8(0xD), GL_U8(0xE), GL_U8(0xF)));
+    sGeoCmd += 0x10;
 }
 
 void geo_layout_cmd_create_anchor(void) {
-    S1_unk_D_800ABE00_cmd24* cmd = (S1_unk_D_800ABE00_cmd24*)D_80126520;
-
-    func_8003FD34(GeoNode_CreateAnchor(D_80126450, NULL, cmd->anchorId));
-
-    D_80126520 += sizeof(S1_unk_D_800ABE00_cmd24);
+    func_8003FD34(GeoNode_CreateAnchor(sGeoPool, NULL, GL_S16(2)));
+    sGeoCmd += 4;
 }
 
 void geo_layout_cmd_set_node_flag4(void) {
-    u8 *entry = (u8 *)D_80126498[D_80126518];
-    if (entry != 0) { entry[2] |= 4; }
-    D_80126520 += 4;
+    S1_GraphNode *node = sGeoNodeList[sGeoNodeIndex];
+    if (node != NULL) {
+        node->unk_02 |= 4;
+    }
+    sGeoCmd += 4;
 }
 
 void geo_layout_cmd_create_group(void) {
-    S1_unk_D_800ABE00_cmd26* cmd = (S1_unk_D_800ABE00_cmd26*)D_80126520;
-
-    func_8003FD34(GeoNode_CreateGroup(D_80126450, NULL, cmd->unk_01, cmd->unk_04, cmd->unk_06, cmd->unk_08, cmd->unk_0A,
-                                cmd->unk_02, cmd->unk_03, cmd->unk_0C, cmd->r, cmd->g, cmd->b, cmd->a));
-
-    D_80126520 += sizeof(S1_unk_D_800ABE00_cmd26);
+    func_8003FD34(GeoNode_CreateGroup(sGeoPool, NULL, GL_U8(1), GL_S16(4), GL_S16(6), GL_S16(8), GL_S16(0xA), GL_U8(2),
+                                      (s8)GL_U8(3), (s32)GL_U32(0xC), GL_U8(0x10), GL_U8(0x11), GL_U8(0x12),
+                                      GL_U8(0x13)));
+    sGeoCmd += 0x14;
 }
 
+// PORT: D_80094BB4 in the decomp's data
+static void (*sGeoLayoutJumpTable[])(void) = {
+    geo_layout_cmd_branch_and_link,
+    func_8003FB2C,
+    geo_layout_cmd_jump,
+    func_8003FBE0,
+    geo_layout_cmd_return,
+    geo_layout_cmd_open_node,
+    geo_layout_cmd_close_node,
+    geo_layout_cmd_attach_node,
+    func_8003FDD0,
+    func_8003FE2C,
+    geo_layout_cmd_create_reference,
+    func_8003FEB8,
+    geo_layout_cmd_create_type3,
+    geo_layout_cmd_create_type4,
+    geo_layout_cmd_create_ortho,
+    geo_layout_cmd_create_perspective,
+    geo_layout_cmd_create_background,
+    geo_layout_cmd_create_clear_depth,
+    geo_layout_cmd_noop,
+    geo_layout_cmd_create_fog,
+    geo_layout_cmd_create_light,
+    geo_layout_cmd_skip,
+    geo_layout_cmd_create_ambient_light,
+    geo_layout_cmd_17,
+    geo_layout_cmd_create_shadow,
+    geo_layout_cmd_create_cull_distance,
+    geo_layout_cmd_create_switch_case,
+    geo_layout_cmd_create_translate_rotate,
+    geo_layout_cmd_create_translate,
+    geo_layout_cmd_create_animated_part,
+    geo_layout_cmd_create_display_list_part,
+    geo_layout_cmd_create_model_part,
+    geo_layout_cmd_create_display_list_matrix,
+    geo_layout_cmd_create_scale,
+    geo_layout_cmd_create_display_list,
+    geo_layout_cmd_create_shadow_texture,
+    geo_layout_cmd_create_anchor,
+    geo_layout_cmd_set_node_flag4,
+    geo_layout_cmd_create_group,
+    geo_layout_cmd_27,
+    geo_layout_cmd_28,
+    geo_layout_cmd_29,
+    geo_layout_cmd_2A,
+};
+
 void *process_geo_layout(S1_MemoryBlock *pool, void *script) {
-    D_80126454 = NULL;
-    D_80126518 = 0;
-    D_8012651A = 2;
-    D_8012651E = 2;
-    D_80126520 = (s32)func_80003240(script);
-    D_80126450 = (S1_MainPoolState *)pool;
+    sGeoRootNode = NULL;
+    sGeoNodeIndex = 0;
+    sGeoStackIndex = 2;
+    sGeoReturnIndex = 2;
+    GeoSetCmd((u8 *)func_80003240((uintptr_t)script));
+    sGeoPool = (S1_MainPoolState *)pool;
     D_80094BB0 = 0;
-    D_80126498[0] = 0;
-    D_80126458[0] = 0;
-    D_80126458[1] = 0;
-    while (D_80126520 != 0) {
-        D_80094BB4[*((u8 *)(u32)D_80126520)]();
+    sGeoNodeList[0] = NULL;
+    sGeoStack[0] = 0;
+    sGeoStack[1] = 0;
+    while (sGeoCmd != NULL) {
+        u8 op = GL_U8(0);
+        if (op >= sizeof(sGeoLayoutJumpTable) / sizeof(sGeoLayoutJumpTable[0])) {
+            fprintf(stderr, "[geo] bad command 0x%02x at %p\n", op, (void *)sGeoCmd);
+            break;
+        }
+        sGeoLayoutJumpTable[op]();
     }
-    return D_80126454;
+    return sGeoRootNode;
 }
 
 #endif
