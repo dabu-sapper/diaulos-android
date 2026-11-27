@@ -4,8 +4,9 @@
 #ifdef VERSION_US
 typedef struct { s16 unk0,unk2,unk4,unk6,unk8,unkA,unkC,unkE; } AnimBlock;
 typedef struct { char pad[0x168]; AnimBlock blocks[2]; s16 index; } AnimState;
-extern void func_80021834(void *, s32, s32);
-void Anim_UpdateDoubleBufferedTransform(AnimState *arg0, AnimBlock *arg1, s32 arg2, s32 arg3) {
+// PORT: the two sample buffers are pointers (they were s32, which truncates them on a 64-bit host)
+void func_80021834(void *, s16 *, s16 *);
+void Anim_UpdateDoubleBufferedTransform(AnimState *arg0, AnimBlock *arg1, void *arg2, void *arg3) { // PORT: pointers, were s32
     AnimBlock *dst = &arg0->blocks[arg0->index];
     dst->unk0 = (s16)(((((arg1->unk0 - 0x20) << 10) * 0x3333 + 0x4000) >> 15) * 2);
     dst->unk2 = (s16)(((((arg1->unk2 - 0x20) << 10) * 0x3333 + 0x4000) >> 15) * 2);
@@ -54,7 +55,7 @@ typedef struct S1_unk_arg1_func_80045D60 {
 // hand-written assembly (src/unk_220C0.s); host versions in src/port/game_asm.c
 void func_800214C0(s16 arg0, s16 arg1, void* arg2, s16* out);
 void func_800215B4(void* arg0, s16 arg1, s16 arg2, s16* curves);
-void Anim_BuildTransformCurves(S1_unk_arg0_func_80045A80* arg0, S1_unk_arg1_func_80045A80* arg1, s16* arg2, s16* arg3, s16* arg4, s16* arg5, S1_AnimBlock19* arg6, s32 arg7) {
+void Anim_BuildTransformCurves(S1_unk_arg0_func_80045A80* arg0, S1_unk_arg1_func_80045A80* arg1, s16* arg2, s16* arg3, s16* arg4, s16* arg5, S1_AnimBlock19* arg6, void* arg7) { // PORT: arg7 is a pointer, was s32
     s32 i;
     s16 sp44[40];
 
@@ -70,13 +71,13 @@ void Anim_BuildTransformCurves(S1_unk_arg0_func_80045A80* arg0, S1_unk_arg1_func
 
 
 #ifdef CC_CHECK
-    Anim_UpdateDoubleBufferedTransform((AnimState *)arg0, (AnimBlock *)arg1, (s32)arg0, arg7);
+    Anim_UpdateDoubleBufferedTransform((AnimState *)arg0, (AnimBlock *)arg1, (void *)arg0, arg7);
 #else
     Anim_UpdateDoubleBufferedTransform(arg0, arg1, arg0, arg7);
 #endif
 }
 
-s32 func_80020330(S1_unk_arg0_func_80045A80 *arg0, S1_unk_arg1_func_80045D60 *arg1, s32 arg2) {
+s32 func_80020330(S1_unk_arg0_func_80045A80 *arg0, S1_unk_arg1_func_80045D60 *arg1, void *arg2) { // PORT: arg2 is a pointer, was s32
     S1_unk_arg1_func_80045A80 header;
     s16 spC8[4];
     s16 spC0[4];
@@ -185,7 +186,7 @@ s32 func_800205C0(GS_DecodeState* state, void* arg1) {
         }
 
         state->unk_0000.unk_18A--;
-        Anim_BuildTransformCurves(state, LARc, Nc, bc, Mc, xmaxc, xM, (s32)arg1);
+        Anim_BuildTransformCurves(state, LARc, Nc, bc, Mc, xmaxc, xM, (void *)arg1);
     }
 
     state->unk_25BC = (pos & ~0x1F) - bitsLeft + 32;

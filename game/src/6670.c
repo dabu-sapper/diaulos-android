@@ -67,7 +67,6 @@ void Cont_StartReadInputs(void) { Cont_BlockEepromQueue(); osContStartReadData(&
 /* mkdraft:func_80005F0C begin */
 extern void Cont_NoBlockEepromQueue(void);
 extern s32 GbPak_PollConnection();
-extern s32 func_80077424(OSContPad *);
 extern OSMesgQueue D_800CE100;
 
 // Reads the four controller slots once per call: latches the raw pad buttons,
@@ -97,7 +96,7 @@ void func_80005F0C(void) {
 
     var_s1 = D_800CE060;
     osRecvMesg(&D_800CE100, NULL, 1);
-    func_80077424(D_800CE130);
+    osContGetReadData(D_800CE130);
     Cont_NoBlockEepromQueue();
     var_s2 = 0;
     do {

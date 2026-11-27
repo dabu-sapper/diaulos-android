@@ -920,7 +920,157 @@ void func_8F802324(u8 character) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/77/fragment77_code/func_8F8023B8.s")
+// PORT: C draft for the decomp's assembly (not a byte match; functionally checked against the retail
+// instructions by the decomp team, Nov 27 2026, best_unmatched_drafts.c). `// FAKE` lines are dead code.
+#define SEL_X (*px)
+#define SEL_Y (*py)
+typedef struct { s16 x; s16 y; s16 cur; s8 buf[18]; u16 cap; } Ed8F8023B8;
+/* PORT: the editor fields live inside D_8F809FC0 (0x8F809FC8..0x8F809FE1), shared with func_8F801FC4. */
+#define sEd (*(Ed8F8023B8 *)((u8 *)&D_8F809FC0 + 8))
+s32 func_8F8023B8(void)
+{
+  s32 raw;
+  s32 result = 0;
+  s16 input;
+  s32 buttons;
+  u8 ch;
+  s32 i;
+  int new_var2;
+  s16 t;
+  s16 *px = &sEd.x;
+  s16 *py = &sEd.y;
+  u16 *new_var;
+  s16 *pcur = &sEd.cur;
+  s8 *pbuf = sEd.buf;
+  raw = Input_GetRepeatedDPad();
+  input = raw;
+  if (raw)
+  {
+    func_800226C0(1);
+    switch (input)
+    {
+      case 0x200:
+        t = (*px) - 1;
+        if (t < 0)
+      {
+        t = 14;
+      }
+        *px = t;
+        break;
+
+      case 0x100:
+        t = (*px) + 1;
+        if (t >= 15)
+      {
+        t = 0;
+      }
+        *px = t;
+        break;
+
+      case 0x800:
+        input = (*py) - 1;
+        if (input < 0)
+      {
+        input = 6;
+      }
+        *py = input;
+        break;
+
+      case 0x400:
+        input = (*py) + 1;
+        if (input >= 7)
+      {
+        input = 0;
+      }
+        *py = input;
+        break;
+
+    }
+
+  }
+  buttons = D_80087200->buttonsPressed;
+  if (buttons & 0x8000)
+  {
+    t = *px;
+    input = *py;
+    ch = D_8F8037DC[(input * 15) + t];
+    new_var2 = 0xA5;
+    func_800226C0(2);
+    if (ch != new_var2)
+    {
+      func_8F802324(ch);
+    }
+    else
+    {
+      result = 1;
+    }
+  }
+  else
+    if (buttons & 0x4000)
+  {
+    result = 2;
+  }
+  else
+    if (buttons & 0x1000)
+  {
+    t = 14;
+    input = 6;
+    *px = t;
+    *py = input;
+  }
+  else
+    if (buttons & 8)
+  {
+    *pbuf = 0;
+    *pcur = 0;
+  }
+  else
+    if (((((((((buttons & 4) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu)
+  {
+    t = *pcur;
+    if (t > 0)
+    {
+      t = t - 1;
+      *pcur = t;
+    }
+  }
+  else
+    if (buttons & 2)
+  {
+    t = *pcur;
+    if (t > 0)
+    {
+      t -= 1;
+      *pcur = t;
+      new_var = &sEd.cap;
+      new_var += 0;
+      for (i = t; i < (*new_var); i++)
+      {
+        D_8F809FC0.text.buffer[i] = D_8F809FC0.text.buffer[i - (-1)];
+      }
+
+    }
+  }
+  else
+    if (buttons & 1)
+  {
+    do
+    {
+      t = *pcur;
+      if (t < (sEd.cap - 1))
+      {
+        t = t + 1;
+        *pcur = t;
+      }
+    }
+    while (0);
+  }
+  return result;
+}
+
+#undef SEL_X
+#undef SEL_Y
+#undef sEd
 
 extern s32 func_8F8023B8(void);
 extern s32 func_8F8006B0(void);

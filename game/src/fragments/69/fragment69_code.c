@@ -1693,7 +1693,99 @@ void func_8F102FB4(s32 arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/69/fragment69_code/func_8F103194.s")
+// PORT: C draft for the decomp's assembly (not a byte match; functionally checked against the retail
+// instructions by the decomp team, Nov 27 2026, best_unmatched_drafts.c). `// FAKE` lines are dead code.
+extern s32 D_8F1DEE20;
+extern u16 D_8F1DEE26;
+extern u8 D_8F1DECA8;
+extern s32 func_8003F2C4(s32, u8 *, s32);
+extern void func_8F102FB4(s32, s32);
+
+typedef struct {
+    u8 unk0[4];
+    u8 unk4;
+} Unk8F103194_Res;
+
+typedef struct {
+    u8 unk0[0x2C];
+    Unk8F103194_Res *(*unk2C)(s32, s32);
+} Unk8F103194_Obj;
+
+s32 func_8F103194(void) {
+    Unk8F103194_Obj *obj;
+    Unk8F103194_Res *res;
+    s32 done = 0;
+    Unk8F101318_AnimRec *anim;
+    s32 cur;
+    u32 sum;
+
+    do {
+    if (D_8F1DEE28 == 0) {
+        D_8F1DEE44 = 0;
+        D_8F1DEE5C = 0;
+        func_80041FD0(D_8F1DECA0, D_8F1DEE26, *(Fragment69PackedState *)&D_8F1DEE44, 0);
+        func_8F102FB4(1, 1);
+        obj = D_8F1DECB4;
+        res = obj->unk2C(0, 0);
+        anim = D_8F1DECA0;
+        D_8F1039A8 = anim->unk2C;
+        if (D_8F1039BC < D_8F1039A8) {
+            D_8F1039BC = D_8F1039A8;
+            D_8F1039B4 = D_8F1DEE24;
+        }
+        D_8F1039C4 = 0;
+        if (res->unk4 > 0) {
+            func_8003F2C4(anim, &D_8F1DECA8, D_8F1DEE28);
+            D_8F1039AC = D_8F1DECA0->unk34;
+            if (D_8F1039C0 < D_8F1039AC) {
+                D_8F1039C0 = D_8F1039AC;
+                D_8F1039B8 = (&D_8F1DEE20)[1];
+            }
+            if (D_8F1039C4 < D_8F1039AC) {
+                D_8F1039C4 = D_8F1039AC;
+            }
+            D_8F1DEE28++;
+        } else {
+            sum = D_8F1039A8 + D_8F1039C4;
+            if (D_8F1039B0 < sum) {
+                D_8F1039B0 = sum;
+                D_8F1039A4 = D_8F1DEE24;
+            }
+            D_8F1DEE24++;
+            if (D_8F1DEE24 >= 0x119) {
+                done = 1;
+            }
+        }
+    } else {
+        obj = D_8F1DECB4;
+        res = obj->unk2C(0, 0);
+        func_8003F2C4(D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
+        D_8F1039AC = D_8F1DECA0->unk34;
+        if (D_8F1039C0 < D_8F1039AC) {
+            D_8F1039C0 = D_8F1039AC;
+            D_8F1039B8 = (&D_8F1DEE20)[1];
+        }
+        if (D_8F1039C4 < D_8F1039AC) {
+            D_8F1039C4 = D_8F1039AC;
+        }
+        D_8F1DEE28++;
+        if (D_8F1DEE28 >= res->unk4) {
+            cur = D_8F1DEE24;
+            if (D_8F1039B0 < (D_8F1039A8 + D_8F1039C4)) {
+                D_8F1039B0 = D_8F1039A8 + D_8F1039C4;
+                D_8F1039A4 = cur;
+            }
+            D_8F1DEE28 = 0;
+    if (cur == 0) {} // FAKE
+            (&D_8F1DEE20)[1] = cur + 1;
+            if (*(volatile s32 *)&D_8F1DEE24 >= 0x119) {
+                done = 1;
+            }
+        }
+    }
+    } while (0);
+    return done;
+}
 #endif
 
 #ifdef VERSION_US

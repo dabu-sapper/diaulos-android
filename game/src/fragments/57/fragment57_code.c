@@ -216,8 +216,6 @@ void func_833003B0(s32 arg0) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/57/fragment57_code/func_833005F0.s")
-
 typedef struct unk_8330084C {
     /* 0x00 */ u8 unk_00[8];
     /* 0x08 */ s32 unk_08;
@@ -235,9 +233,62 @@ extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern u8 *func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
-extern void func_833005F0(void *);
+extern void func_833005F0(struct unk_8330084C *);
 
 #define gDL (*(Gfx **)&D_800D0510)
+
+extern void func_8004D19C(s32, s32, s32, s32, s32);
+// PORT: C draft for the decomp's assembly (not a byte match; functionally checked against the retail
+// instructions by the decomp team, Nov 27 2026, best_unmatched_drafts.c). `// FAKE` lines are dead code.
+#define A2B0_I(o) (*(s32 *)((u8 *)&D_8330A2B0 + (o)))
+
+void func_833005F0(unk_8330084C *arg0) {
+    s32 x = arg0->unk_08;
+    s32 y = arg0->unk_0C;
+    s32 w = (s32)((f32)arg0->unk_10 * arg0->unk_2C);
+    s32 h = (s32)((f32)arg0->unk_14 * arg0->unk_2C);
+    s32 scale;
+    s32 alpha;
+    u8 *tex;
+    static s32 D_833090CC = 0;
+    static s32 D_833090D0 = 0;
+    s32 *pd;
+
+    if (D_833090CC == 0) {} // FAKE
+    if (++D_833090D0 >= 30) {
+        D_833090D0 = 0;
+    }
+    gSPDisplayList(gDL++, D_80094E38);
+    if (D_833090CC == 0) {} // FAKE
+    gDPPipeSync(gDL++);
+    scale = 1;
+    if (A2B0_I(0x54) < 0) {
+        scale = 10;
+    }
+    alpha = D_833090CC + A2B0_I(0x54) * 10 * scale;
+    if (alpha >= 255) {
+        alpha = 255;
+        A2B0_I(0x54) = 2;
+    }
+    if (alpha < 0) {
+        alpha = 0;
+        A2B0_I(0x54) = 1;
+    }
+    gDPSetPrimColor(gDL++, 0, 0, 255, 255, 255, alpha);
+    gDPSetRenderMode(gDL++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+    gDPSetCombine(gDL++, 0xFFB3FF, 0xFF64FE7F);
+    D_833090CC = alpha;
+    if (D_83308E38[A2B0_I(0x08)] >= 16) {
+        pd = &D_833090D0; alpha = *pd / 10; tex = func_8004C990(0x164, alpha);
+        if (*(s32 *)((u8 *)arg0 + 0x1C) == 1 && A2B0_I(0x54) != 0) {
+            func_8004D19C(x + w - 0x1B, y + h - 0x1E, tex, 1, 0);
+        }
+    }
+    gSPDisplayList(gDL++, D_80094F50);
+}
+
+#undef A2B0_I
+
 
 // The result of func_8004CA60() is parked in an untyped temp `p` first, so the
 // copy into the callee-saved `tex` register is emitted at loop entry, after

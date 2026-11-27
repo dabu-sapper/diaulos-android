@@ -675,12 +675,124 @@ void func_82501CDC(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/21/fragment21_140B40/func_82501D18.s")
+// PORT: C draft for the decomp's assembly (not a byte match; functionally checked against the retail
+// instructions by the decomp team, Nov 27 2026, best_unmatched_drafts.c). `// FAKE` lines are dead code.
+typedef struct Fragment21Fade {
+    /* 0x00 */ u16 id;
+    /* 0x02 */ u16 flags;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 timer;
+    /* 0x08 */ s16 state;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ s16 alpha;
+    /* 0x0E */ s16 unk_0E;
+    /* 0x10 */ s16 unk_10;
+    /* 0x12 */ u8 unk_12[0x34 - 0x12];
+    /* 0x34 */ s16 unk_34[2];
+    /* 0x38 */ s16 unk_38[2];
+} Fragment21Fade;
+
+extern s16 D_825087D4;
+extern s16 D_825087D8;
+extern s16 D_825087DC;
+extern void func_800226C0(s32);
+extern void func_800225C4(s32);
+extern s32 func_80001FF0(void);
+extern void func_82508620(void);
+extern s32 func_82508670(void);
+#define ROUND_L(x) (((x) > 0.0f ? 0.5f : -0.5f) + (x))
+
+void func_82501D18(Fragment21Fade *fade)
+{
+  s16 dur;
+  s32 idx;
+  s16 new_var;
+  f32 t;
+  idx = fade->id & 0xFF;
+  switch (fade->state)
+  {
+    case 0:
+      dur = D_825087DC;
+      fade->timer++;
+      if (fade->timer < dur)
+    {
+      t = ((f32) fade->timer) / ((f32) dur);
+      if (fade->timer == 1)
+      {
+        func_800226C0(0x11C);
+      }
+      if (idx)
+      {
+      }
+      fade->unk_10 = ((s32) ((((((f32) (0x30 - fade->unk_38[idx])) * t) > 0.0f) ? (0.5f) : (-0.5f)) + (((f32) (0x30 - fade->unk_38[idx])) * t))) + fade->unk_38[idx];
+    }
+    else
+      if (fade->timer < (D_825087D8 + dur))
+    {
+      t = ((f32) (fade->timer - dur)) / ((f32) D_825087D8);
+      fade->unk_10 = 0x30;
+      fade->unk_0E = ((s16) ((((((f32) (0x30 - fade->unk_34[idx])) * t) > 0.0f) ? (0.5f) : (-0.5f)) + (((0, (f32) (0x30 - fade->unk_34[idx]))) * t))) + fade->unk_34[idx];
+    }
+    else
+    {
+      fade->timer = 0;
+      fade->state = 1;
+      fade->flags &= ~1;
+      fade->unk_0E = 0x30;
+      fade->unk_10 = 0x30;
+      func_800226C0(*((s32 *) (D_82508F84 + 4)));
+    }
+      break;
+
+    case 1:
+      dur = D_825087D4;
+      fade->timer++;
+      new_var = fade->timer;
+      if (new_var < dur)
+    {
+      fade->alpha = 0xFF - ((s32) (((((f32) new_var) * 255.0f) / ((f32) dur)) + ((((((f32) new_var) * 255.0f) / ((f32) dur)) > 0.0f) ? (0.5f) : (-0.5f))));
+    }
+    else
+    {
+      fade->timer = 0;
+      fade->state = 2;
+      fade->alpha = 0;
+      func_82508620();
+      if (fade->flags & 8)
+      {
+        func_800225C4(func_80001FF0() * 2);
+      }
+    }
+      break;
+
+    case 2:
+      if (func_82508670())
+    {
+      fade->state = 100;
+      fade->timer = 0;
+    }
+      break;
+
+    case 100:
+      fade->unk_04 = 0;
+      fade->timer = 0;
+      fade->state = 0;
+      if ((fade->flags & 0xFF) & 0x10)
+    {
+      Audio_RequestIfChanged(*((s32 *) D_82508F84));
+    }
+      break;
+
+  }
+
+}
+#undef ROUND_L
+
+#undef ROUND_L
 #endif
 
 #ifdef VERSION_US
 extern void func_82501814(u16 *);
-extern void func_82501D18(u16 *);
 void func_82508268(void);
 extern s16 D_82508F8C;
 extern u16 D_82508F88;

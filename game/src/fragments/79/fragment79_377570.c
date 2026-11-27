@@ -252,7 +252,71 @@ void func_84108358(void) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/79/fragment79_377570/func_841083B0.s")
+// PORT: C draft for the decomp's assembly (not a byte match; functionally checked against the retail
+// instructions by the decomp team, Nov 27 2026, best_unmatched_drafts.c). `// FAKE` lines are dead code.
+extern s32 D_84190198;
+void func_841083B0(void) {
+    s32 index;
+
+    switch (D_8416A214) {
+        case 10:
+        case 15:
+        case 22:
+        case 154:
+        case 163:
+        case 206:
+        case 210:
+        case 211:
+        case 231:
+        case 232:
+            D_8416A210 = 0;
+            switch (*(s16 *)((u8 *)(u32)D_84190194 + 0x1A)) {
+                case 0x23:
+                case 0x34:
+                case 0x42:
+                case 0x47:
+                case 0x69:
+                case 0x7B:
+                case 0x86:
+                case 0xB0:
+                case 0xB5:
+                case 0xBE:
+                case 0xCD:
+                case 0xD1:
+                case 0xD4:
+                case 0xD9:
+                case 0xF8:
+                case 0xFA:
+                    D_8416A210 = 1;
+                    break;
+            }
+            break;
+        case 217:
+            if (D_84193DD0[9] & 0x40) { D_8416A210 = 1; } else { D_8416A210 = 0; }
+            break;
+        case 168:
+            if (D_84193DD0[9] & 0x20) { D_8416A210 = 1; } else { D_8416A210 = 0; }
+            break;
+        case 173:
+            index = func_8411E1F8(D_84190198);
+            if ((*(u16 *)((u8 *)(u32)D_84193DD0 + (index << 4) + 0x10) & 7) == 0) {
+                D_8416A210 = 0;
+            } else if ((D_84193DD0[9] & 7) == 1) {
+                D_8416A210 = 1;
+            } else {
+                D_8416A210 = 2;
+            }
+            break;
+        case 274:
+        case 290:
+        case 292:
+        case 298:
+        case 299:
+            func_84108358();
+            break;
+    }
+    D_84190170 += 4;
+}
 
 void func_84108630(void) {
     D_84190178 = 1;

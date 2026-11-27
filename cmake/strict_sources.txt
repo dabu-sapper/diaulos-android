@@ -1,0 +1,2 @@
+# Game sources compiled with the type-safety groups as errors (see PORT_STRICT_GROUPS in CMakeLists.txt).
+# One file per line, relative to the repository root. None yet.

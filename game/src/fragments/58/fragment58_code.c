@@ -274,9 +274,135 @@ s32 func_83400AFC(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/58/fragment58_code/func_83400B98.s")
-
+// PORT: C draft for the decomp's assembly (not a byte match; functionally checked against the retail
+// instructions by the decomp team, Nov 27 2026, best_unmatched_drafts.c). `// FAKE` lines are dead code.
+extern s32 D_834047F0;
+extern s16 *D_8340416C;
+extern s32 D_83404248;
+extern s32 D_834047F8;
+extern s32 D_83404800;
+extern s32 D_83404148[7];
+extern s32 D_8340424C;
+extern u8 D_83404250;
+extern void *D_83404164;
+extern u8 D_83404688;
+extern u8 D_834043B8;
+extern void *MainPool_AllocState(s32, s32);
+extern void MainPool_FinalizeAllocation(void *);
+extern s32 main_pool_get_available(void);
+extern void *func_80037E9C(void *, void *);
+extern void ModelRenderer_InitDisplayRoots(void);
+extern void func_8003F018(s32);
+extern void func_800428F8(s32);
+extern s32 func_800356CC(s32);
+extern s32 main_pool_alloc(s32, s32);
+extern void _bzero(void *, s32);
+extern s32 BinArchive_Open(s32, s32, s32, s32);
+extern void *func_80004B4C(s32, s32);
+extern void func_8003F03C(s32, void *);
+typedef union { s32 word; s8 bytes[4]; } State_83400B98;
+extern State_83400B98 D_83403EFC;
+extern void func_80041FA0(s32, u16, State_83400B98);
+extern void *D_83404168;
+extern u8 D_83404130[];
 typedef struct { s32 w[8]; } F58Blob;
+extern F58Blob D_83404808;
+extern F58Blob D_83404828;
+extern u8 D_83403E20[];
+extern s32 func_80041C98(s32);
+extern s32 func_80040E80(void *, void *);
+extern s32 WidgetTree_RunMessagePanelSilent(void *, s32);
+extern void func_8004DDF4(s32);
+extern void func_80041E2C(void);
+extern void func_87F024CC(void);
+extern void func_87F02CE0(void *, void *, s32);
+typedef struct { u8 pad[0x24]; f32 x, y, z; f32 sx, sy, sz; u8 pad2[0x168 - 0x3C]; } Obj_83400B98;
+#define OBJS_83400B98 ((Obj_83400B98 *)&D_83404250)
+#define OBJS2_83400B98 ((Obj_83400B98 *)&D_834043B8)
+#define OBJ3_83400B98 (*(Obj_83400B98 *)&D_83404688)
+#define SLOTS_83400B98 (&D_8340424C)
+void func_83400B98(void)
+{
+  s32 *new_var2;
+  s32 *slot;
+  Obj_83400B98 *obj;
+  Obj_83400B98 *new_var;
+  void *pool;
+  f32 new_var3;
+  D_834047F0 = 0x53;
+  if ((*D_8340416C) != 0)
+  {
+    D_834047F0 = 0xCF;
+  }
+  func_8004DDF4(0xDE);
+  func_8004DDF4(0xD9);
+  pool = MainPool_AllocState(main_pool_get_available(), 0);
+  D_83404248 = func_80040E80(pool, D_83403E20);
+  D_834047F8 = WidgetTree_RunMessagePanelSilent(pool, 0xDE);
+  D_83404800 = WidgetTree_RunMessagePanelSilent(pool, 0xD9);
+  MainPool_FinalizeAllocation(pool);
+  ModelRenderer_InitDisplayRoots();
+  func_80041E2C();
+  func_80037E9C(0, (void *) D_83404130);
+  func_80037E9C(0, (void *) D_83404148);
+  func_87F024CC();
+  func_87F02CE0(D_83404130, &D_83404808, 200);
+  func_87F02CE0(D_83404148, &D_83404828, 99);
+  for (slot = &D_8340424C; slot < ((&D_8340424C) + 1); slot++)
+  {
+    if ((*slot = func_80041C98(1)) == 0)
+    {
+      break;
+    }
+  }
+
+  new_var2 = &D_8340424C;
+  new_var = (Obj_83400B98 *) (&D_83404250);
+  for (obj = new_var, slot = new_var2; obj < (new_var + 1); obj++, slot++)
+  {
+    func_8003F018((s32) obj);
+    obj->x = 0.0f;
+    obj->z = 0.0f;
+    obj->y = 0.0f;
+    if (D_83403EFC.word) {} // FAKE
+    obj->sx = 4.0f;
+    obj->sz = 4.0f;
+    obj->sy = 4.0f;
+    *slot = func_80041C98(1);
+    func_80041FA0(*slot, D_834047F0, (0, D_83403EFC));
+    func_800428F8(*slot);
+    D_83404168 = (void *) main_pool_alloc(0x7F8, 0);
+    _bzero(D_83404168, 0x7F8);
+    D_83404164 = D_83404168;
+    *((s16 *) (((u8 *) D_83404164) + 0x658)) = D_834047F0 & 0xFFFFu;
+    *((s32 *) (((u8 *) D_83404164) + 0x2D0)) = BinArchive_Open(func_800356CC(0), 0, 1, 1);
+    *((void **) (((u8 *) D_83404164) + 0x2D4)) = func_80004B4C(*((s32 *) (((u8 *) D_83404164) + 0x2D0)), (*((s16 *) (((u8 *) D_83404164) + 0x658))) - 1);
+  }
+
+  func_8003F03C((s32) (&(*((Obj_83400B98 *) (&D_83404688)))), D_83404130);
+  new_var3 = ((*((Obj_83400B98 *) (&D_83404688))).sz = 0.0f);
+  (*((Obj_83400B98 *) (&D_83404688))).sx = ((*((Obj_83400B98 *) (&D_83404688))).sy = new_var3);
+  (*((Obj_83400B98 *) (&D_83404688))).x = 0.0f;
+  (*((Obj_83400B98 *) (&D_83404688))).z = 0.0f;
+  (*((Obj_83400B98 *) (&D_83404688))).y = 0.0f;
+  for (obj = (Obj_83400B98 *) (&D_834043B8); obj < (((Obj_83400B98 *) (&D_834043B8)) + 1); obj++)
+  {
+    func_8003F03C((s32) obj, D_83404130);
+    obj->x = 0.0f;
+    obj->z = 0.0f;
+    obj->y = 0.0f;
+    obj->sx = 1.0f;
+    obj->sz = 1.0f;
+    obj->sy = 1.0f;
+  }
+
+}
+
+#undef OBJS_83400B98
+#undef OBJS2_83400B98
+#undef OBJ3_83400B98
+#undef SLOTS_83400B98
+
 // Position block inside the D_83404188 state record.
 typedef struct { u8 unk_00[0x4C]; f32 x; f32 y; f32 z; } F58Pos;
 typedef struct { u8 unk_00[0x10]; u8 c[8]; f32 unk_18; u8 unk_1C[4]; f32 unk_20; f32 unk_24; f32 unk_28; } F58Sub;
@@ -1485,7 +1611,7 @@ void func_800548C4(void *);                     /* extern */
 s32 func_80055028(void);                        /* extern */
 void func_80055EF0(void *, s32);                /* extern */
 void func_80055F6C(void *, s32);                /* extern */
-s32 func_83400B98(void);                        /* extern */
+void func_83400B98(void);                        /* extern */
 s32 func_87F0DBE0(u8 *, s32);                   /* extern */
 s32 main_pool_pop_state(s32);                   /* extern */
 s32 main_pool_push_state(s32);                  /* extern */

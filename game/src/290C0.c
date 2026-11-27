@@ -95,7 +95,256 @@ u8 Audio_LookupScaledRatio(u16 numerator, u16 denominator) {
     return D_8009210C[index * 2 + 1];
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/290C0/func_80028540.s")
+// PORT: C draft for the decomp's assembly (not a byte match; functionally checked against the retail
+// instructions by the decomp team, Nov 27 2026, best_unmatched_drafts.c): the battle damage estimate.
+typedef struct { u8 unk00[0x1D]; u8 unk1D; u8 unk1E[8]; u16 unk26; u16 unk28; } BattleCtx_8540;
+typedef struct { u8 unk00; u8 unk01; u8 unk02; u8 pad03[0x2F]; u16 unk32; u16 unk34; u8 pad36[2]; u16 unk38; u16 unk3A; } BattleMon_8540;
+extern u8 func_80062D20(u8);
+extern u8 func_80062D5C(u8);
+extern u8 func_80062D98(u8);
+u8 func_80063454(u8 arg0, u8 arg1, u8 arg2, s32 arg3);
+
+/* Damage calculation. side = attacking side (0/1), move = move id (1..0xFB).
+ * Returns the damage (capped at 998) or a negative code for special moves. */
+u32 func_80028540(u8 side, u32 move) {
+    BattleMon_8540 *atk;
+    BattleMon_8540 *def;
+    BattleCtx_8540 *ctx28;
+    BattleCtx_8540 *ctx24;
+    s32 isSpecial;
+    u32 a;
+    u32 d;
+    u32 r;
+    f32 scale;
+    f32 f;
+    u8 moveId;
+    u8 effect;
+    u8 power;
+    u8 type;
+
+    scale = 1.0f;
+    isSpecial = 0;
+    if (side >= 2) {
+        return 0;
+    }
+    if (move == 0 || move >= 0xFC) {
+        return 0;
+    }
+    atk = (BattleMon_8540 *)D_800D1B80[side];
+    def = (BattleMon_8540 *)D_800D1B80[side ^ 1];
+    ctx28 = (BattleCtx_8540 *)D_800D1B88[side];
+    ctx24 = (BattleCtx_8540 *)D_800D1B88[side ^ 1];
+    moveId = move;
+    effect = func_80062D20(moveId);
+    power = func_80062D5C(moveId);
+    type = func_80062D98(moveId);
+    if (type >= 0x14) {
+        isSpecial = 1;
+    }
+    switch (effect) {
+    case 29:
+        scale = 3.0f; break;
+    case 104:
+        scale = 3.0f; break;
+    case 44:
+    case 77:
+        scale = 2.0f; break;
+    case 99:
+        power = Audio_LookupScaledRatio(ctx28->unk26, ctx28->unk28); break;
+    case 40:
+        return ctx24->unk26 / 2;
+    case 41:
+        return power;
+    case 87:
+        return ctx28->unk1D;
+    case 88:
+        return ctx28->unk1D;
+    case 126:
+        power = 0x40; break;
+    case 121:
+        power = 0x33; break;
+    case 123:
+        power = 0x33; break;
+    case 89:
+    case 144:
+        return -2;
+    case 38:
+        return -1;
+    case 7:
+        return -3;
+    case 154:
+        return -6;
+    case 135:
+        return -7;
+    case 26:
+        return -8;
+    case 122:
+        return -9;
+    case 91:
+        return -10;
+    case 127:
+        return -11;
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 14:
+    case 15:
+    case 16:
+    case 30:
+    case 32:
+    case 35:
+    case 46:
+    case 47:
+    case 50:
+    case 51:
+    case 52:
+    case 53:
+    case 54:
+    case 55:
+    case 56:
+    case 57:
+    case 65:
+    case 79:
+    case 82:
+    case 83:
+    case 85:
+    case 93:
+    case 95:
+    case 97:
+    case 102:
+    case 111:
+    case 115:
+    case 116:
+    case 124:
+    case 132:
+    case 133:
+    case 134:
+    case 136:
+    case 137:
+    case 142:
+    case 143:
+    case 153:
+    case 156:
+        return -5;
+    case 1:
+    case 18:
+    case 19:
+    case 20:
+    case 21:
+    case 22:
+    case 23:
+    case 24:
+    case 28:
+    case 33:
+    case 49:
+    case 58:
+    case 59:
+    case 60:
+    case 61:
+    case 62:
+    case 63:
+    case 64:
+    case 66:
+    case 67:
+    case 84:
+    case 86:
+    case 90:
+    case 94:
+    case 98:
+    case 100:
+    case 106:
+    case 107:
+    case 109:
+    case 112:
+    case 113:
+    case 114:
+    case 118:
+    case 120:
+        return -4;
+    case 25:
+    case 37:
+    case 43:
+    case 78:
+    case 96:
+    case 110:
+    case 130:
+    case 131:
+    case 141:
+        return 0;
+    case 0:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 8:
+    case 17:
+    case 27:
+    case 31:
+    case 34:
+    case 36:
+    case 39:
+    case 42:
+    case 45:
+    case 48:
+    case 68:
+    case 69:
+    case 70:
+    case 71:
+    case 72:
+    case 73:
+    case 74:
+    case 75:
+    case 76:
+    case 80:
+    case 81:
+    case 92:
+    case 101:
+    case 103:
+    case 105:
+    case 108:
+    case 117:
+    case 119:
+    case 125:
+    case 128:
+    case 129:
+    case 138:
+    case 139:
+    case 140:
+    case 145:
+    case 146:
+    case 147:
+    case 148:
+    case 149:
+    case 150:
+    case 151:
+    case 152:
+    case 155:
+        break;
+    default:
+        return 0;
+    }
+    if (isSpecial == 0) {
+        d = def->unk34;
+        a = atk->unk32;
+    } else {
+        d = def->unk3A;
+        a = atk->unk38;
+    }
+    f = (u32)(((ctx28->unk1D * 2) / 5 + 2) * power * a / d) / 50;
+    f = f * ((f32)func_80063454(type, def->unk01, def->unk02, 0 /* PORT: a3 = 0 in the retail code */) / 10.0f);
+    if (type == atk->unk01 || type == atk->unk02) {
+        f = f * 1.5;
+    }
+    f = f * scale;
+    r = f;
+    if (r >= 999) {
+        r = 998;
+    }
+    return r;
+}
 
 void Audio_SwapSoundCandidates(u8 *arg0, u8 *arg1) { if (*arg0 != *arg1) { u8 temp = *arg0; *arg0 = *arg1; *arg1 = temp; } }
 

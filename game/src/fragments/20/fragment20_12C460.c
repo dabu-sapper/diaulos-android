@@ -4216,7 +4216,74 @@ void func_8260E684(void *arg0, s32 arg1) {
     }
     func_800499EC();
 }
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/20/fragment20_12C460/func_8260EA60.s")
+// PORT: C draft for the decomp's assembly (not a byte match; functionally checked against the retail
+// instructions by the decomp team, Nov 27 2026, best_unmatched_drafts.c). `// FAKE` lines are dead code.
+extern s32 func_80049148(s32, s32, const char *, ...);
+extern u8 D_80094E38[];
+void func_8260EA60(void *arg0, s32 arg1) {
+    s32 p0;
+    s32 p1;
+    s32 p2;
+    s32 half;
+    u8 *state;
+    s32 w;
+    Gfx *g1;
+    Gfx *g2;
+    struct { s16 y; s16 x; s16 px; s16 py; s32 iconW; } c;
+    char *text;
+    s32 q;
+    s32 buffer[32];
+    u8 *asset;
+    s32 *bp;
+
+    state = *(u8 **)D_8261A5A0;
+    half = *(s16 *)((u8 *)arg0 + 0x24) / 2;
+    c.iconW = 0;
+    asset = (u8 *)func_8004C990(0x11C, 0);
+    c.px = *(s16 *)((u8 *)arg0 + 0x14) + *(s16 *)((u8 *)arg0 + 0x10);
+    c.py = *(s16 *)((u8 *)arg0 + 0x16) + *(s16 *)((u8 *)arg0 + 0x12);
+    if (*(s8 *)(state + 0xF) != 0) {
+        c.iconW = (*(u16 *)asset + 4) / 2;
+    }
+    func_82614F40((u16 *)&c.x, (u16 *)&c.y, *(u16 *)(state + 8), *(s16 *)(state + 0xA));
+    text = (char *)func_8004C874(c.x, c.y);
+    if (text != NULL && *(s8 *)(state + 0xF) != 0) {
+        w = func_80049148(8, 0, text);
+        gSPDisplayList(D_800D0510++, D_80094E38);
+        g2 = D_800D0510++;
+        g2->words.w0 = 0xE200001C;
+        g2->words.w1 = 0x0F0A7008;
+        func_8004D19C(c.px + half + c.iconW - w / 2 - *(u16 *)asset - 4, c.py + 0x12, (s32)asset, 0, 0);
+    }
+    {
+        s32 ty;
+        volatile s32 lx;
+        s32 tx;
+        lx = c.px + half;
+        func_800498C4();
+        func_800496A4(8, 0);
+        if (text != NULL) {
+            tx = lx + c.iconW;
+            ty = c.py + 0x14;
+            func_8004972C(0x80, 0x80, 0x80, 0x80);
+            func_800495F8(lx + c.iconW + 2, ty + 2, 1, (s32)text);
+            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            func_800495F8(tx, ty, 1, (s32)text);
+        }
+        ty = lx + 2;
+        _bzero(buffer, 0x80);
+        func_826150A4((s8 *)buffer, 0x80, *(u16 *)(state + 8), *(s16 *)(state + 0xA),
+                      *(s16 *)(state + 0x88), *(s16 *)(*(u8 **)&D_8261A5A0 + 0x14));
+        bp = buffer;
+        func_8004972C(0x80, 0x80, 0x80, 0x80);
+        tx = (u32)c.py + 0x30;
+        if (text == 0) {} // FAKE
+        func_800495F8(ty, tx + 2, 1, (s32)bp);
+        func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+        func_800495F8(lx, tx, 1, (s32)bp);
+        func_800499EC();
+}
+}
 
 /* mkdraft:func_8260ED40 begin */
 extern s32 func_8006CEE8(u16);

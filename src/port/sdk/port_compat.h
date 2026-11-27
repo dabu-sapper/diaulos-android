@@ -41,7 +41,8 @@ extern "C" {
 
 // Flash (os_internal_flash.h / os_flash.h)
 #define FLASH_BLOCK_SIZE 128
-#define FLASH_PAGE_SIZE 128
+#define FLASH_PAGE_SIZE 0xF /* libultra os_flash.h: the PI page size setting, not bytes */
+#define FLASH_SIZE 0x20000
 #define FLASH_START_ADDR 0x08000000
 #define FLASH_CMD_REG 0x10000
 #define FLASH_CMD_CHIP_ERASE 0x3C000000
@@ -55,6 +56,13 @@ extern "C" {
 #define FLASH_STATUS_ERASE_BUSY 0x02
 #define FLASH_STATUS_ERASE_OK 0 /* libultra os_flash.h values; the game's callers test == -1 / != 0 */
 #define FLASH_STATUS_ERASE_ERROR -1
+#define FLASH_STATUS_WRITE_BUSY 1
+#define FLASH_STATUS_WRITE_OK 0
+#define FLASH_STATUS_WRITE_ERROR -1
+#define FLASH_VERSION_MX_B_AND_D 0x00C2001D
+#define FLASH_VERSION_MEI 0x003200F1
+#define OLD_FLASH 0 /* MX_PROTO_A, MX_A and MX_C */
+#define NEW_FLASH 1 /* MX_B_AND_D and Matsushita */
 #define FLASH_VERSION_MX_PROTO_A 0x00C20000
 #define FLASH_VERSION_MX_A 0x00C20001
 #define FLASH_VERSION_MX_C 0x00C2001E
@@ -69,6 +77,16 @@ extern OSMesg __osFlashMsgBuf[1];
 extern s32 __osFlashVersion;
 extern u32 __osFlashID[4];
 u32 __osFlashGetAddr(u32 page_num);
+// the flash library (game/lib/ultralib/src/flash; os_flash.h)
+OSPiHandle* osFlashReInit(u8 latency, u8 pulse, u8 page_size, u8 rel_duration, u32 start);
+void osFlashReadStatus(u8* flash_status);
+void osFlashReadId(u32* flash_type, u32* flash_maker);
+void osFlashClearStatus(void);
+s32 osFlashAllErase(void);
+void osFlashChange(u32 flash_num);
+void osFlashAllEraseThrough(void);
+void osFlashSectorEraseThrough(u32 page_num);
+s32 osFlashCheckEraseEnd(void);
 #define DEVICE_TYPE_FLASH 0x08
 
 // Threads
@@ -128,6 +146,7 @@ u32 __osDisableInt(void);
 void __osRestoreInt(u32);
 
 
+#ifndef __cplusplus
 // libm and libultra pieces the decomp calls without a declaration (IDO's implicit int)
 float sqrtf(float);
 float sinf(float);
@@ -136,6 +155,7 @@ float cosf(float);
 void _bzero();
 void _bcopy();
 int _bcmp();
+#endif
 void osSyncPrintf(const char* fmt, ...);
 void __osInitialize_common(void);
 OSPiHandle* osFlashInit(void);

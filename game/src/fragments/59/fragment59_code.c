@@ -5134,7 +5134,176 @@ void func_8690CF8C(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/59/fragment59_code/func_8690D000.s")
+// PORT: C draft for the decomp's assembly (not a byte match; functionally checked against the retail
+// instructions by the decomp team, Nov 27 2026, best_unmatched_drafts.c). `// FAKE` lines are dead code.
+extern s32 D_8690EF94[];
+void func_8690D000(s32 arg0, s32 arg1) {
+    s32 tex;
+    u8 *base;
+    s32 value;
+    s32 index;
+
+    if (arg0 != 5) {
+        return;
+    }
+    base = D_8009491C;
+    index = *(s32 *)(base + 0x14);
+    switch (*(s32 *)(D_8691A2A0 + 0x70)) {
+        case 0:
+            switch (index) {
+                case 0:
+                    value = *(s32 *)(D_8691A2A0 + 0x28) / 100;
+                    if (value == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value]);
+                    break;
+                case 1:
+                    value = *(s32 *)(D_8691A2A0 + 0x28);
+                    if (value / 100 == 0 && value / 10 % 10 == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value / 10 % 10]);
+                    break;
+                case 2:
+                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x28) % 10]);
+                    break;
+                case 3:
+                    value = *(s32 *)(D_8691A2A0 + 0x2C) / 100;
+                    if (value == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value]);
+                    break;
+                case 4:
+                    value = *(s32 *)(D_8691A2A0 + 0x2C);
+                    if (value / 100 == 0 && value / 10 % 10 == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value / 10 % 10]);
+                    break;
+                case 5:
+                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x2C) % 10]);
+                    break;
+                case 6:
+                    value = *(s32 *)(D_8691A2A0 + 0x30) / 100;
+                    if (value == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value]);
+                    break;
+                case 7:
+                    value = *(s32 *)(D_8691A2A0 + 0x30);
+                    if (value / 100 == 0 && value / 10 % 10 == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value / 10 % 10]);
+                    break;
+                case 8:
+                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x30) % 10]);
+                    break;
+                case 9:
+                    value = *(s32 *)(D_8691A2A0 + 0x34) / 100;
+                    if (value == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value]);
+                    break;
+                case 10:
+                    value = *(s32 *)(D_8691A2A0 + 0x34);
+                    if (value / 100 == 0 && value / 10 % 10 == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value / 10 % 10]);
+                    break;
+                case 11:
+                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x34) % 10]);
+                    break;
+            }
+            break;
+        case 1:
+            switch (index) {
+                case 0:
+                    tex = func_8004C990(415, 10);
+                    break;
+                case 1:
+                    value = *(s32 *)(D_8691A2A0 + 0x10) / 10 % 10;
+                    if (value == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value]);
+                    break;
+                case 2:
+                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x10) % 10]);
+                    break;
+                case 3:
+                    tex = func_8004C990(415, 10);
+                    break;
+                case 4:
+                    value = *(s32 *)(D_8691A2A0 + 0x14) / 10 % 10;
+                    if (value == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value]);
+                    break;
+                case 5:
+                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x14) % 10]);
+                    break;
+                case 6:
+                    tex = func_8004C990(415, 10);
+                    break;
+                case 7:
+                    value = *(s32 *)(D_8691A2A0 + 0x18) / 10 % 10;
+                    if (value == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value]);
+                    break;
+                case 8:
+                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x18) % 10]);
+                    break;
+                case 9:
+                    tex = func_8004C990(415, 10);
+                    break;
+                case 10:
+                    value = *(s32 *)(D_8691A2A0 + 0x1C) / 10 % 10;
+                    if (value == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value]);
+                    break;
+                case 11:
+                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x1C) % 10]);
+                    break;
+            }
+            break;
+        case 2:
+            goto end;
+    }
+    index = (s32)D_800D0510++;
+    ((Gfx *)index)->words.w1 = 0;
+    ((Gfx *)index)->words.w0 = 0xE7000000;
+    switch (*(s32 *)(D_8691A2A0 + 0x70)) {
+        case 0:
+            gDPSetPrimColor(D_800D0510++, 0, 0, 255, 255, 255, 255);
+            gDPSetEnvColor(D_800D0510++, 0, 0, 0, 255);
+            gDPSetCombine(D_800D0510++, 0x30FFFF, 0xFFFFF238);
+            break;
+        case 1:
+            gDPSetPrimColor(D_800D0510++, 0, 0, 255, 200, 0, 255);
+            gDPSetEnvColor(D_800D0510++, 0, 0, 0, 255);
+            gDPSetCombine(D_800D0510++, 0x30FFFF, 0xFFFFF238);
+            break;
+    }
+    {
+        Gfx *segment = D_800D0510++;
+        segment->words.w0 = 0xDB06003C;
+        segment->words.w1 = (u32)func_8004CA60(tex);
+    }
+    gSPDisplayList(D_800D0510++, D_86911294);
+end:
+    GeoRender_ApplyMaterialState();
+}
 #endif
 
 #ifdef VERSION_US
