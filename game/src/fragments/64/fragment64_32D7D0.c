@@ -90,9 +90,9 @@ s32 func_87F0AD98(func_87F0AD98Row *arg0, s32 arg1, s32 arg2) {
 }
 
 // PORT: main_pool_get_available is declared in main_pool.h
-extern void *MainPool_AllocState(s32, s32);
-extern void *MainPool_AllocAligned(void *, s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_AllocAligned is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void func_87F024F4(void *, u8 *, s32);
 void func_87F0ADE0(u8 *arg0, u32 count) {
     u8 *nodes;

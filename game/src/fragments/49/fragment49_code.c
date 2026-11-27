@@ -2916,8 +2916,8 @@ void func_86107A10_padding(void) {}
 
 typedef union { s32 word; s8 bytes[4]; } Func86107A20Tint;
 // PORT: main_pool_get_available is declared in main_pool.h
-extern void *MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 func_8004DDF4(s32);
 extern s32 process_geo_layout(s32, void *);
 extern void func_87F0C650(void *);
@@ -3786,9 +3786,9 @@ void func_86109F58(void) {
 }
 
 // PORT: main_pool_get_available is declared in main_pool.h
-extern void *MainPool_AllocState(s32, s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
 extern s32 process_geo_layout(s32, void *);
-extern void MainPool_FinalizeAllocation(void *);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *func_87F08DF8(void *, f32, f32, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
 extern u8 D_8610A1F0[];

@@ -74,7 +74,7 @@ s32 func_88205EB0(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s3
 s32 func_8822E950();
 s32 func_88800020();
 // PORT: main_pool_push_state is declared in main_pool.h
-s32 mem_pool_try_init(s32, s32);
+// PORT: mem_pool_try_init is declared in main_pool.h
 extern s32 D_80087200;
 extern s32 D_88000E4C;
 extern s32 D_880068B4;

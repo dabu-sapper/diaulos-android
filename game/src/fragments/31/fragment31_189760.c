@@ -62,9 +62,9 @@ extern u16 D_8800EF44;
 extern void D_88000E4C(void);
 extern void *D_80087200;
 // PORT: main_pool_push_state is declared in main_pool.h
-extern s32 mem_pool_try_init(s32, s32);
+// PORT: mem_pool_try_init is declared in main_pool.h
 struct MemPool3A00;
-extern void *mem_pool_alloc(struct MemPool3A00 *, s32);
+// PORT: mem_pool_alloc is declared in main_pool.h
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C8C0(u16);
 extern s32 func_8004C990(s32, s32);

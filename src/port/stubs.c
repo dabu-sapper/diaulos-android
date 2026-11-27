@@ -19,8 +19,9 @@ typedef uint64_t u64;
 void _bcopy(void* src, void* dst, s32 n) { memmove(dst, src, (size_t)n); }
 void __bcopy(void* src, void* dst, s32 n) { memmove(dst, src, (size_t)n); }
 
-float __sinf(float x) { return sinf(x); }
-float __cosf(float x) { return cosf(x); }
+// through double: glibc exports __sinf as its own sinf, so calling sinf here would call this function again
+float __sinf(float x) { return (float)sin((double)x); }
+float __cosf(float x) { return (float)cos((double)x); }
 u64 __ull_rem(u64 a, u64 b) { return a % b; }
 float __ull_to_f(u64 a) { return (float)a; }
 

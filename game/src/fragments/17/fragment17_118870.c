@@ -156,7 +156,7 @@ extern s32 func_8220D630(void);
 extern s32 func_8220D670(void);
 // PORT: main_pool_get_available is declared in main_pool.h
 extern u32 func_800060E8(void);
-extern u8 *MainPool_AllocState(s32, s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
 extern u8 *func_8004CA60(u8 *);
 extern u8 D_8220DA6C[];
 extern u8 D_8220DAB8[];
@@ -186,7 +186,7 @@ extern void Font_DisableTwoCycleTexturing(void);
 extern void Font_EnableTwoCycleTexturing(void);
 extern void Geo_RenderRootNode(s32);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
-extern void MainPool_FinalizeAllocation(struct S1_MemoryBlock *);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void StageContext_SetClearColor(u16);
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);

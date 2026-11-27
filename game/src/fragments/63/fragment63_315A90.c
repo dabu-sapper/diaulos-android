@@ -148,9 +148,9 @@ void func_87E12568(s32 arg0) {
 // PORT: main_pool_alloc is declared in main_pool.h
     extern void func_87F0252C(void *, void *, void *, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
-    extern s32 MainPool_AllocState(s32, s32);
+    // PORT: MainPool_AllocState is declared in a header (memmap.h, main_pool.h)
     extern s32 process_geo_layout(s32, s32 *);
-    extern void MainPool_FinalizeAllocation(s32);
+    // PORT: MainPool_FinalizeAllocation is declared in a header (memmap.h, main_pool.h)
     extern void func_87E123B8(s32);
 
     sp24 = (u8 *)main_pool_alloc(0xC60, 0);

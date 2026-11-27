@@ -166,7 +166,7 @@ void func_88D004C8(void) {
 }
 /* mkdraft:func_88D004C8 end */
 
-extern s32 mem_pool_try_init(s32, s32);
+// PORT: mem_pool_try_init is declared in main_pool.h
 extern void func_80057908(s32);
 extern s32 func_8005DA1C(s32);
 extern u8 func_8005D92C(s32);

@@ -170,8 +170,8 @@ void func_8FA0071C(void) {
 typedef struct { s16 x, y, z; } V3s;
 typedef struct { s32 w; } F75Arg4;
 // PORT: main_pool_get_available is declared in main_pool.h
-extern s32 MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 func_80054410(s32);
 extern void func_8FA010B0(s16, s16, u8);
 extern void func_8FA01110(s16);

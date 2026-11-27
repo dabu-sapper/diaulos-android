@@ -3,8 +3,8 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void GeoRender_AdvanceFrameCounter(void);
-u8* MainPool_AllocState(s32, s32);
-void MainPool_FinalizeAllocation(void*);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 void func_800225C4(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 

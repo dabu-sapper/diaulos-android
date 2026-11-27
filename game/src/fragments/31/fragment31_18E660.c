@@ -81,7 +81,7 @@ void StorageList_BuildPointers(s32 detect_marker) {
 }
 
 struct MemPool3A00;
-extern void *mem_pool_alloc(struct MemPool3A00 *, s32);
+// PORT: mem_pool_alloc is declared in main_pool.h
 typedef struct {
     s32 references[3];
     u8 count;

@@ -1011,8 +1011,8 @@ void func_83102080(s32 arg0, s32 arg1) {
 extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void func_80055948(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
-extern u8 *MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_80047588(s32, s32);

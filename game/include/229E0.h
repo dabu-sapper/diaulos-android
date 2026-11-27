@@ -9,7 +9,7 @@ extern void func_80021ED8(s32);
 extern u8 D_800D2B58;
 extern void GbAudio_UpdateSquare1Registers(u8);
 /* Stadium 1 transfer helper: allocates a typed block from the supplied pool. */
-extern void *MainPool_AllocAligned(void *, size_t, s32);
+// PORT: MainPool_AllocAligned is declared in main_pool.h
 extern Vtx *func_800398F8();
 
 extern unsigned char D_80090137[0x100];
@@ -2748,14 +2748,14 @@ void Model_AdjustTextureColors(SceneTextureModel *model, S1_arg1_func_80010CA8 a
 
 typedef struct { s32 unused0; s32 unused1; s32 offset; s32 size; } CandidateJpegHeader;
 extern s32 Jpeg_DecodeImage(u32, s32, u8 *);
-extern void MainPool_ResetStateToOffset(void *, s32);
+// PORT: MainPool_ResetStateToOffset is declared in main_pool.h
 void *func_80041130(void *arg0, void *arg1, s32 arg2, CandidateJpegHeader *arg3) ;
 
 extern void Yay0_DecompressAndRelocate(u8 *, u8 *);
 u8 *func_800411F0(void *arg0, u8 *arg1, s32 arg2, u8 *arg3) ;
 
 extern void Util_Memcpy(u32 *, const u32 *, s32);
-extern void *MainPool_AllocAligned(void *, size_t, s32);
+// PORT: MainPool_AllocAligned is declared in main_pool.h
 void *func_8004124C(void *arg0, void *arg1, s32 arg2, s32 arg3, u32 arg4) ;
 
 extern void func_80003F74(u8 *, u8 *, u8 *, s32);
@@ -2809,8 +2809,8 @@ void Fragment_ProcessGeoLayoutList(S1_MemoryBlock* arg0, S1_arg1_func_80019420* 
 
 /* mkdraft:func_800416C8 begin */
 typedef struct { s16 kind; s16 id; s16 buffer; s8 variant; u8 unknown07; OSMesgQueue *reply; void *data; s32 source; u8 *destination; s32 size; S1_arg1_func_80010CA8 adjustment; } SceneWorkerMessageLoad;
-extern u8 *MainPool_InitState(u8 *, s32);
-extern void MainPool_FinalizeAllocation(S1_MemoryBlock *);
+// PORT: MainPool_InitState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern OSThread D_80126530;
 
 void func_800416C8(SceneWorkerMessageLoad *message) ;
@@ -2829,8 +2829,8 @@ typedef struct {
     s32 size;
     S1_arg1_func_80010CA8 adjustment;
 } SceneWorkerMessage;
-extern u8 *MainPool_InitState(u8 *, s32);
-extern void MainPool_FinalizeAllocation(S1_MemoryBlock *);
+// PORT: MainPool_InitState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern OSThread D_80126530;
 void PokeIcon_LoadResourceList(SceneWorkerMessage *message) ;
 
@@ -2962,9 +2962,9 @@ void func_800429A0(s32 arg0) ;
 s32 func_80042A64(s32 arg0) ;
 
 extern void *func_80004B4C(s32 arg0, s32 arg1);
-extern S1_MemoryBlock *MainPool_AllocState(s32 arg0, s32 arg1);
+// PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
-extern void MainPool_FinalizeAllocation(S1_MemoryBlock *arg0);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 D_80126F24;
 S1_arg1_func_80019420 *BattleAnim_LoadResourceTable(s32 arg0) ;
 

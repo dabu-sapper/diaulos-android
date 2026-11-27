@@ -2,7 +2,7 @@
 #include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-u8* MainPool_AllocState(s32, s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
 void func_800086A4(s32);
 void func_80064D28(void);
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -1411,7 +1411,7 @@ extern void func_87F0C694(void *, s32);
 extern void func_8004DDF4(s32);
 extern void *process_geo_layout(void *, void *);
 extern s32 WidgetTree_RunMessagePanelSilent(void *, s32);
-extern void MainPool_FinalizeAllocation(void *);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern F54Ret func_87F0AD50(void *, s32, s32);
 extern s32 func_8004DFEC(void *, s32, F54Ret);
 extern void func_8660278C(void);

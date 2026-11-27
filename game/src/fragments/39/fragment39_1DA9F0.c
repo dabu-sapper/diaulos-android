@@ -183,7 +183,7 @@ extern s32 GbSave_GetRecordCapacity(s32);
 extern u16 func_80053230(s32);
 extern void func_88A00978(u8 *, u8 *);
 extern void func_88A015A0(s32);
-extern u8 *mem_pool_alloc(s32, s32);
+// PORT: mem_pool_alloc is declared in main_pool.h
 extern u8 *D_88A01C60;
 extern u8 *D_88A01C64;
 

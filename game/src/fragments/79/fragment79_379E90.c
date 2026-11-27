@@ -148,8 +148,8 @@ s32 BinArchive_Open(s32, s32, s32, s32);
 void GeoCamera_SetPerspective(u8 *, f32, f32, f32);
 void GfxImage_AttachDepthBuffer(u32, s32);
 void GfxImage_Initialize(s32, s32, s32, s32, s32, s32);
-s32 MainPool_AllocState(s32, s32);
-void MainPool_FinalizeAllocation(s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 void ModelRenderer_InitDisplayRoots(void);
 s32 func_80004B4C(s32, s32);
 u32 func_800071A4(s32, s32, s32, s32, s32);

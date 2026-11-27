@@ -292,8 +292,8 @@ void Fragment46_BuildLookupMatrices(void) {
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 extern s32 func_8004EB58(s32, s32);
-extern s32 MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
 
 s32 func_8AE00C1C(s32 arg0) {
@@ -1362,8 +1362,8 @@ s32 func_8AE028F8(s32 arg0, Fragment46Owner028F8 *arg1) {
 #ifdef VERSION_US
 /* mkdraft:func_8AE029D0 begin */
 extern s32 BinArchive_Open(void *, void *, s32, s32);
-extern s32 MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void *func_80004B4C(s32, s32);
 extern void func_800476A0(u8 *, s32);

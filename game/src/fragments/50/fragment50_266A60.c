@@ -1303,15 +1303,15 @@ extern void func_8004DDF4(s32);
 
 // PORT: main_pool_get_available is declared in main_pool.h
 
-extern void *MainPool_AllocState(s32,s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
 
 extern void *process_geo_layout(void *,void *);
 
 extern void *func_8004DF38(void *,s32,s32);
 
-extern void *MainPool_AllocAligned(void *,s32,s32);
+// PORT: MainPool_AllocAligned is declared in main_pool.h
 
-extern void MainPool_FinalizeAllocation(void *);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 
 extern void ModelRenderer_InitDisplayRoots(void);
 

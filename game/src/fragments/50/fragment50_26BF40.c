@@ -470,10 +470,10 @@ void SceneModel_InitPlayers(void) {
 
 #ifdef VERSION_US
 #include "color_adjustment.h"
-extern void *MainPool_AllocState(s32, s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
-extern void MainPool_FinalizeAllocation(void *);
-extern void *MainPool_AllocAligned(void *, u32, s32);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
+// PORT: MainPool_AllocAligned is declared in main_pool.h
 extern void func_8004DDF4(s32);
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
 extern s32 func_8004E018(void *, s32, s32, ColorAdjustment);

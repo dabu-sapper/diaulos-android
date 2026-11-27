@@ -83,9 +83,9 @@ extern u8 D_83503F30;
 extern s32 D_83503F54;
 extern s32 D_83503F6C;
 extern u8 D_83503F70;
-extern s32 MainPool_AllocState(s32, s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
-extern void MainPool_FinalizeAllocation(s32);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 void ModelRenderer_InitDisplayRoots(void);
 void func_87F02CB0(s32 arg0, s32 arg1);
 void func_8003F018(s32 arg0);

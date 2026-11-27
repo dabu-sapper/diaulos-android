@@ -111,8 +111,8 @@ extern void func_82400108(void *);
 extern void Fragment13_InitGroupState(u8 *, s32, s32, s32);
 extern void Fragment13_SyncSceneSelections(u8 *, void *, void *);
 // PORT: main_pool_get_available is declared in main_pool.h
-extern s32 MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void ModelRenderer_InitDisplayRoots(void);
 extern s32 func_80071AA0(s32, s32);
 extern void func_80071A40(s32, s16 *);

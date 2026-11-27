@@ -151,9 +151,9 @@ void func_87E00360(void) {
 }
 
 // PORT: main_pool_get_available is declared in main_pool.h
-extern void *MainPool_AllocState(s32, s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
 extern s32 process_geo_layout(void *, void *);
-extern void MainPool_FinalizeAllocation(void *);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void func_87F0E390(u8 *, s32);
 extern s32 func_8004D690(s32);
 extern void ModelRenderer_InitDisplayRoots(void);

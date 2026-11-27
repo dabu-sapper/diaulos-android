@@ -464,8 +464,8 @@ s32 func_822075D0(s32 mode, void *node) {
 struct S1_MemoryBlock;
 typedef s32 (*Fragment17NodeCallback)(s32, void *);
 // PORT: main_pool_get_available is declared in main_pool.h
-extern u8 *MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(struct S1_MemoryBlock *);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(struct S1_MemoryBlock *, void *);
 extern void func_8003F018(s32);
 extern void func_80037E3C(void *, Fragment17NodeCallback, void *);

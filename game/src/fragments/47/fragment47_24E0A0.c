@@ -652,7 +652,7 @@ void func_86009A90(Fragment47CurvePrefix *config, f64 first_angle, f64 second_an
     destination[2] = config->center_z + (f64)__sinf((f32)second_angle) * projection;
 }
 
-extern s32 MainPool_AllocAligned(s32, s32, s32);
+// PORT: MainPool_AllocAligned is declared in main_pool.h
 s32 func_86009BE0(s32 arg0, s32 arg1) {
     return MainPool_AllocAligned(arg0, 8, 4);
 }

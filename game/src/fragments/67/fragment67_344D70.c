@@ -1,7 +1,7 @@
 #include "global.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void MainPool_FinalizeAllocation(void*);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 void ModelRenderer_InitDisplayRoots(void);
 s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 s32 func_8290E438(s32, s32);
@@ -316,7 +316,7 @@ extern void func_82908594(void);
 extern void func_829084E4(s32);
 extern void func_829086F8(void);
 extern void func_82908640(s32);
-extern u8 *MainPool_AllocState(s32, s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
 extern s32 process_geo_layout(u8 *, void *);
 // D_8291A962, D_8291AB06, D_8291ACAA and D_8291AE4E are D_8291A7C0.records[0..3].active.

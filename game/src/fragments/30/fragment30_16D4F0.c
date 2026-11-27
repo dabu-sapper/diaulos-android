@@ -758,7 +758,7 @@ extern s32 D_880068AC;
 extern u8 D_88A01C30[];
 extern u8 D_88A01C34[];
 extern u8 D_88A01C38[];
-extern u32 mem_pool_try_init(s32, s32);
+// PORT: mem_pool_try_init is declared in main_pool.h
 extern u8 *Util_Malloc(s32);
 extern s32 func_8800005C(void);
 extern void func_88004014(void);

@@ -195,8 +195,8 @@ void func_87E189E8(s32 arg0) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-s32 MainPool_AllocState(s32, M2C_UNK);              /* extern */
-M2C_UNK MainPool_FinalizeAllocation(s32);           /* extern */
+/* PORT: MainPool_AllocState is declared in main_pool.h */              /* extern */
+/* PORT: MainPool_FinalizeAllocation is declared in main_pool.h */           /* extern */
 s32 process_geo_layout(s32, M2C_UNK *);                  /* extern */
 M2C_UNK func_8004C8C0(M2C_UNK, s32);                /* extern */
 M2C_UNK func_87E10E64(M2C_UNK);                     /* extern */

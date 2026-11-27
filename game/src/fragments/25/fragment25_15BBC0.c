@@ -22,7 +22,7 @@ u8 *func_82101B80(u8 *arg0)
 }
 
 /* mkdraft:func_82101B94 begin */
-extern void *MainPool_AllocAligned(void *, size_t, s32);
+// PORT: MainPool_AllocAligned is declared in main_pool.h
 extern void func_82102D34(f32 *);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);

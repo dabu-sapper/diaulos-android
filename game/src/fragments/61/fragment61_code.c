@@ -271,10 +271,10 @@ extern u8 *D_86B181C0;
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
-extern s32 MainPool_AllocState(s32, s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
 extern s32 process_geo_layout(s32, void *);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_87F024CC(void);
 extern void func_87F01870(void *);

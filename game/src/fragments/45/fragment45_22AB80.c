@@ -130,8 +130,8 @@ extern void func_8AC05E40(void *, u32, u8 *);
 extern void func_8AC00DF4(void *);
 extern void func_8AC06E98(void *);
 extern void *func_8AC06D8C(void *, u32, ...);
-extern void MainPool_FinalizeAllocation(s32);
-extern s32 MainPool_AllocState(s32, s32);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
+// PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
 extern s32 func_8004DC6C(s32);
 extern s32 func_8004DCFC(s32, s32);

@@ -41,8 +41,8 @@ extern s32 D_82001EC4;
 extern s32 D_82001EC8;
 extern s32 D_82001EAC;
 extern void *BinArchive_Open(s32, s32, s32, s32);
-extern s32 MainPool_AllocState(s32, s32);
-extern s32 MainPool_FinalizeAllocation(s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 func_80001FF0(void);
 extern s32 func_800356CC(s32);
 extern s32 func_8004DC6C(s32, s16 *);

@@ -563,7 +563,7 @@ void func_81600E04(void *arg0)
   }
 }
 
-extern void *MainPool_AllocAligned(void *, s32, s32);
+// PORT: MainPool_AllocAligned is declared in main_pool.h
 typedef struct unk_func_81600E28_List {
     /* 0x00 */ u8 *head;
     /* 0x04 */ u8 *tail;

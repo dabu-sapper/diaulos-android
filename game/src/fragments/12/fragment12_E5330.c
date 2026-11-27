@@ -34,8 +34,8 @@ void func_81400098(s32 arg0) {
 }
 
 // PORT: main_pool_get_available is declared in main_pool.h
-s32 MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void func_81406AAC(s32 *, s32);
 extern void func_81406EA8(s32 *);
 s32 func_81600E28(s32, s32, s32);

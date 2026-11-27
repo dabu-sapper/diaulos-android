@@ -760,8 +760,8 @@ s32 func_82E0248C(s32 arg0, u8 *arg1) {
 #ifdef VERSION_US
 extern s32 func_80001FF0(void);
 // PORT: main_pool_get_available is declared in main_pool.h
-extern void* MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(void*);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 process_geo_layout(void*, void*);
 extern void* func_800071A4(s32, s32, s32, s32, s32);
 extern void ModelRenderer_InitDisplayRoots(void);

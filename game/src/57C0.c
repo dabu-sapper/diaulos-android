@@ -168,7 +168,7 @@ struct S1_GbTowerLaunchData {
 };
 struct S1_unk_D_800AA660 {
     /* 0x0000 */ OSThread thread;
-    /* 0x01B0 */ char unk01B0[0x10];
+    /* 0x01B0 */ OSMesg unk01B0[4]; // PORT: the client queue's messages (was char[0x10])
     /* 0x01C0 */ OSMesgQueue queue1;
     /* 0x01D8 */ struct S1_unk_D_800AA660* nextClient; // Sched_AddClient/NotifyClients linked-list traversal
     /* 0x01DC */ s32 eventFilter; // Sched_InitClientQueue's arg1; gates which broadcast events this client receives
@@ -182,10 +182,9 @@ struct S1_unk_D_800AA660 {
 };
 struct S1_UnkStruct80083CA0_2 {
     /* 0x000 */ OSThread thread;
-    /* 0x1B0 */ OSMesg unk_1B0;
-    /* 0x1B4 */ char unk1B4[0xC];
+    /* 0x1B0 */ OSMesg unk_1B0[4]; // PORT: the queue's 4 messages (was OSMesg + char[0xC])
     /* 0x1C0 */ OSMesgQueue unk_1C0;
-    /* 0x1D8 */ s32 nextClient; // same layout as S1_unk_D_800AA660's nextClient
+    /* 0x1D8 */ struct S1_unk_D_800AA660* nextClient; // same layout as S1_unk_D_800AA660's nextClient (PORT: a pointer, was s32)
     /* 0x1DC */ s32 eventFilter; // Sched_InitClientQueue's arg1
     /* 0x1E0 */ u8 unk1E0[0x800];
     /* 0x9E0 */ S1_UnkArray4* normalFramebuffer; // DisplayWorker_ProcessFrame's default osViSwapBuffer source
@@ -219,7 +218,7 @@ struct S1_UnkStruct80083CA0_2 {
 void Sched_InitClientQueue(S1_UnkStruct80083CA0_2* arg0, s32 arg1, s32 arg2) {
     arg0->eventFilter = arg1;
     arg0->nextClient = 0;
-    osCreateMesgQueue(&arg0->unk_1C0, &arg0->unk_1B0, arg2);
+    osCreateMesgQueue(&arg0->unk_1C0, arg0->unk_1B0, arg2);
 }
 #endif
 

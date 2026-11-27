@@ -556,8 +556,8 @@ void func_87E06908(s32 arg0) {
 
 /* mkdraft:func_87E069A4 begin */
 // PORT: main_pool_get_available is declared in main_pool.h
-extern s32 MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 process_geo_layout(s32, void *);
 extern u8 D_87E19AB0;
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
@@ -625,8 +625,8 @@ void func_87E06B54(s32 arg0) {
 
 /* mkdraft:func_87E06BCC begin */
 // PORT: main_pool_get_available is declared in main_pool.h
-extern s32 MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 process_geo_layout(s32, void *);
 extern u8 D_87E19AE4;
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
@@ -657,8 +657,8 @@ void func_87E06BCC(u8 *arg0) {
 /* mkdraft:func_87E06BCC end */
 
 // PORT: main_pool_get_available is declared in main_pool.h
-extern s32 MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 process_geo_layout(s32, void *);
 extern u8 D_87E19B18;
 extern s32 func_87F08E3C(s32, s32);

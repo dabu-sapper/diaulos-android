@@ -287,8 +287,8 @@ extern u8 D_83404250;
 extern void *D_83404164;
 extern u8 D_83404688;
 extern u8 D_834043B8;
-extern void *MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
 extern void *func_80037E9C(void *, void *);
 extern void ModelRenderer_InitDisplayRoots(void);

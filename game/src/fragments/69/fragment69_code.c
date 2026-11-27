@@ -610,8 +610,8 @@ extern s32 D_8F1DECA4;
 extern Unk8F101318_AnimRec *D_8F1DECA0;
 extern Frag69Vec3s D_800948DC;
 // PORT: main_pool_get_available is declared in main_pool.h
-extern void *MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_8003F018(void *);
 extern void func_80037E3C(void *, void *, void *);

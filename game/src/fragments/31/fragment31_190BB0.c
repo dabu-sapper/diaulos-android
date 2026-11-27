@@ -84,7 +84,7 @@ u8 *func_8821DA70(s32 arg0) {
 
 extern s32 GbSave_GetRecordCapacity(s32);
 extern s32 func_80053230(s32);
-extern void *mem_pool_alloc(void *, s32);
+// PORT: mem_pool_alloc is declared in main_pool.h
 extern s32 func_80001FF0(void);
 extern void func_88001C6C(void *, u16, u8, s16, u8, s16, s16, s16, s16, s16, s32);
 
@@ -109,7 +109,7 @@ void func_8821DAC0(void *pool, u8 **arg1, u8 **arg2) {
 extern u16 D_882345F0;
 extern s32 GbSave_GetRecordCapacity(s32);
 extern s32 func_80053230(s32);
-extern void *mem_pool_alloc(void *, s32);
+// PORT: mem_pool_alloc is declared in main_pool.h
 extern s32 func_80001FF0(void);
 extern void func_88001C6C(void *, u16, u8, s16, u8, s16, s16, s16, s16, s16, s32);
 void func_8821DC48(void *pool, u8 *arg1, u8 *arg2, u8 *arg3) {

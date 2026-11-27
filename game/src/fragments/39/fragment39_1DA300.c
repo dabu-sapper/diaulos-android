@@ -4,7 +4,7 @@
 s32 GbSave_GetRecordCapacity(s32);
 s32 func_800532C4(s32);
 s32 func_8005CB38(s32, s32);
-void* mem_pool_alloc(void*, s32);
+// PORT: mem_pool_alloc is declared in main_pool.h
 
 
 

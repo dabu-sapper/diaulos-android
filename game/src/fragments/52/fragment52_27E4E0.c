@@ -2445,10 +2445,10 @@ extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
 extern s32 func_8004DDF4(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
-extern u8 *MainPool_AllocState(s32, s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
 extern s32 process_geo_layout(s32, void *);
 extern u8 *func_8004DF38(s32, s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
 extern s32 func_8004E018(s32, s32, s32, ColorAdjustment);
 void * func_8004C990();

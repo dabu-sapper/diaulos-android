@@ -6,9 +6,9 @@ extern s32 D_80094CF0; s32 func_80043700(s32 arg0, s32 arg1) { if (!arg0) { D_80
 
 extern u8 D_80094CF8;
 // PORT: main_pool_get_available is declared in main_pool.h
-extern s32 MainPool_AllocState(s32, s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
 extern s32 process_geo_layout(s32, void *);
-extern void MainPool_FinalizeAllocation(s32);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void GeoCamera_SetViewport(void *, s16, s16, s16, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 void func_80043714(void *arg0, s32 arg1, s32 arg2) {

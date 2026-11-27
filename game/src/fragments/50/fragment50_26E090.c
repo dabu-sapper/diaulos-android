@@ -20,8 +20,8 @@ extern void func_80037E3C(struct S1_GraphNode *, AuxGraphCallback, void *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 // PORT: main_pool_get_available is declared in main_pool.h
-extern u8 *MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(struct S1_MemoryBlock *);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(struct S1_MemoryBlock *, void *);
 extern s32 func_87F08DF8(void *, f32, f32, s32);
 extern void func_87F024F4(void *, u8 *, s32);

@@ -1,9 +1,9 @@
 #include "global.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-s32 MainPool_AllocAligned(void*, s32, s32);
-u8* MainPool_AllocState(s32, s32);
-void MainPool_FinalizeAllocation(void*);
+// PORT: MainPool_AllocAligned is declared in main_pool.h
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 void* func_800071A4(s32, s32, s32, s32, s32);
 s32 func_87F08E7C(u16, u16, u8, u8, s32);
 // PORT: main_pool_get_available is declared in main_pool.h

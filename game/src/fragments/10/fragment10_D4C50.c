@@ -15,8 +15,8 @@ void BgStage_DrawFrame(void);
 extern s32 func_8004C8C0(u16);
 extern s32 func_8004D690(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
-extern u8 *MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *func_81600E28(void *, s32, s32);
 extern void func_82801510(void *, s32, s32, s32, s32);
 

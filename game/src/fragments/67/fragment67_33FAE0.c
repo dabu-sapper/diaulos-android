@@ -175,8 +175,8 @@ void func_829033DC(f32 *arg0, f32 arg1, f32 arg2) {
 
 #ifdef VERSION_US
 // PORT: main_pool_get_available is declared in main_pool.h
-s32 MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 void *func_80004B4C(s32, s32);
 extern void func_829061CC(s32, void *, s32 (*)(s32, s32));
 // PORT: main_pool_push_state is declared in main_pool.h

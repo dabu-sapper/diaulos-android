@@ -2,8 +2,8 @@
 #include "color_adjustment.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-u8* MainPool_AllocState(s32, s32);
-void MainPool_FinalizeAllocation(void*);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 s32 func_8004C8C0(s32);
 s32 func_8004DDF4(s32);

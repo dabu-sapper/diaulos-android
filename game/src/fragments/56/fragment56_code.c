@@ -852,10 +852,10 @@ extern void func_87F0C694(void *, s32);
 extern void *GeoNode_CreateContainer(void *, void *);
 extern s32 func_8004DDF4(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
-extern u8 *MainPool_AllocState(s32, s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
 extern s32 process_geo_layout(void *, void *);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern Fragment56Tint func_87F0AD50(s32, s32, s32);
 extern s32 func_8004DFEC(void *, s32, Fragment56Tint);
 extern void ModelRenderer_InitDisplayRoots(void);

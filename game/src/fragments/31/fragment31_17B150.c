@@ -102,8 +102,8 @@ void func_88208010(u8 arg0, u8 arg1, u8 arg2) {
 extern unk_D_88234700 *D_88234700;
 // PORT: main_pool_push_state is declared in main_pool.h
 extern void func_88800020(void);
-extern s32 mem_pool_try_init(s32, s32);
-extern void *mem_pool_alloc(void *, s32);
+// PORT: mem_pool_try_init is declared in main_pool.h
+// PORT: mem_pool_alloc is declared in main_pool.h
 extern s32 func_8004C4B0(s32);
 extern void func_882011E0(void *);
 extern void func_88A00D0C(void *);

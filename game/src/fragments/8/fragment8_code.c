@@ -868,9 +868,9 @@ void func_82F01EC8(s32 arg0, s32 arg1) {
 
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
-extern s32 MainPool_AllocState(s32, s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
 extern void *func_81600E28(s32, s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 func_82F01BAC(void *, s32, void *);
 extern void func_82F01DC4(s32, s32);
 extern void func_82F01D74(s32, s32);

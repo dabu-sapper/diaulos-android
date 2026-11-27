@@ -53,8 +53,8 @@ extern s32 BinArchive_Open(s32, s32, s32, s32);
 extern s32 func_80071914(s32);
 extern s32 func_80071B20(s32, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
-extern void *MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern u8 *func_81600E28(void *, s32, s32);
 extern void func_81300830(void *, s32, u8 *, u8 *);
 extern void Audio_RequestIfChanged(s32);

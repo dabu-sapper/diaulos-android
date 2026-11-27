@@ -460,9 +460,9 @@ extern u8 D_82A01A18[];
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(s32, s32 *);
 // PORT: main_pool_get_available is declared in main_pool.h
-extern void *MainPool_AllocState(s32, s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
 extern u8 *func_8004EB58(void *, s32);
-extern void MainPool_FinalizeAllocation(void *);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *func_8005049C(void *, s32);
 extern void func_8004E308(void *, void *, s32);
 extern void func_8005053C(void *, u8 *);

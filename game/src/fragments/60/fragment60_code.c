@@ -316,9 +316,9 @@ extern u8 *D_86A46480[4];
 extern u8 *D_86A46490[10];
 extern u8 *D_86A464B8;
 extern Fragment60Color D_86A464C0[6];
-extern void *MainPool_AllocState(s32, s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
-extern void MainPool_FinalizeAllocation(void *);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 func_80001FF0(void);
 extern void func_80055948(s32);
 extern void func_8005493C(u16 *);

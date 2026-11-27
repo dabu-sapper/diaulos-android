@@ -265,9 +265,9 @@ extern void func_8AC00FFC(s32);
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 // PORT: main_pool_get_available is declared in main_pool.h
-extern u8 *MainPool_AllocState(s32, s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
 extern s32 func_8004EB58(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 
 u8 *func_8AF00410(s16 arg0) {
     u8 *found;
@@ -309,9 +309,9 @@ extern void func_8AC00FFC(s32);
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 // PORT: main_pool_get_available is declared in main_pool.h
-extern u8 *MainPool_AllocState(s32, s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
 extern s32 func_8004EB58(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 D_8AF2BACC;
 extern s32 func_8AC00DF4();
 typedef struct F44LoadInputs {

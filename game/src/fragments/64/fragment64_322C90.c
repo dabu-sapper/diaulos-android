@@ -11,8 +11,8 @@ extern u8 D_87F11770[];
 extern u8 D_87F0F5B8[];
 extern u8 D_87F11750[];
 // PORT: main_pool_get_available is declared in main_pool.h
-extern u8 *MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(void *, void *);
 extern s32 func_8004C8C0(u16);
 extern s32 func_8004C990(s32, s32);

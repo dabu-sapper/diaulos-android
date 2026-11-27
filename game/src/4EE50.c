@@ -83,7 +83,7 @@ void func_8004E308(TargetGraphNode* arg0, TargetGraphCallback arg1, void* arg2) 
     }
 }
 
-extern s32 MainPool_AllocAligned(s32, s32, s32);
+// PORT: MainPool_AllocAligned is declared in main_pool.h
 void func_8004E298(s32, u8, s32, s16, s16, s16, s16);
 s32 func_8004E368(s32 arg0, s32 arg1) {
     if (arg0 != 0) {

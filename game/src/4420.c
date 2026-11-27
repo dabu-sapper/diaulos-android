@@ -2,8 +2,8 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 Jpeg_DecodeMcus(void*, s16*, u32, u8, void*);
-s32 MainPool_AllocAligned(void*, s32, s32);
-void MainPool_ResetStateToOffset(u8*, s32);
+// PORT: MainPool_AllocAligned is declared in main_pool.h
+// PORT: MainPool_ResetStateToOffset is declared in main_pool.h
 // PORT: Memmap_ClearFragmentMemmap is declared in memmap.h
 // PORT: Memmap_GetFragmentBaseVaddr is declared in memmap.h
 // PORT: Memmap_RelocateFragment is declared in memmap.h

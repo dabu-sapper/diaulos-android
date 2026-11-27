@@ -487,9 +487,9 @@ extern s32 func_800476FC(s32, s32);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_80047738(s32, s32, s32, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
-extern void *MainPool_AllocState(s32, s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
 extern s32 func_8004EB58(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *func_8005049C(void *, s32);
 void *func_82101728(void *arg0, s32 arg1, u8 *arg2, void *arg3, s32 arg4);
 extern s32 func_82100AEC(s32, void *);
@@ -732,7 +732,7 @@ typedef struct {
 
 extern s32 func_821016F0(void *);
 extern void *func_8005049C(void *, s32);
-extern void *MainPool_AllocAligned(void *, s32, s32);
+// PORT: MainPool_AllocAligned is declared in main_pool.h
 
 
 

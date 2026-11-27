@@ -41,7 +41,7 @@ void Util_Memcpy(u32 *dst, const u32 *src, s32 wordCount) {
 
 // PORT: main_pool_init is declared in main_pool.h
 extern void Dma_InitializeCompletionQueue(void);
-extern void *mem_pool_try_init(s32, s32);
+// PORT: mem_pool_try_init is declared in main_pool.h
 extern u32 D_800871F0;
 extern u32 D_800871F4;
 extern u8 D_80134470[];
@@ -65,13 +65,13 @@ extern u32 D_800871F0; u32 func_800033A8(void) { return D_800871F0; }
 
 extern void * D_800CCDF0;
 struct MemPool3A00;
-extern void *mem_pool_alloc(struct MemPool3A00 *, s32);
+// PORT: mem_pool_alloc is declared in main_pool.h
 void *Util_Malloc(s32 arg0) {
     return mem_pool_alloc(D_800CCDF0, arg0);
 }
 
 
-extern void mem_pool_free(void *, s32);
+// PORT: mem_pool_free is declared in main_pool.h
 void Util_Free(s32 arg0) {
     mem_pool_free(D_800CCDF0, arg0);
 }

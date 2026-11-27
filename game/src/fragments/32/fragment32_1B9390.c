@@ -13,8 +13,8 @@ extern s32 func_8800005C(void);
 extern s32 func_8005ECA4(s32), func_8005ED78(s32), func_8005EE4C(s32);
 extern s32 GbSave_GetUnownDexEntry(s32, u8);
 extern s32 main_pool_push_state(s32), main_pool_pop_state(s32);
-extern s32 mem_pool_try_init(s32, s32);
-extern void *mem_pool_alloc(void *, s32);
+// PORT: mem_pool_try_init is declared in main_pool.h
+// PORT: mem_pool_alloc is declared in main_pool.h
 extern s32 GbSave_GetRecordCapacity(s32);
 extern s32 func_8005CB38(s32, s32);
 extern u8 *func_8006218C(s32, s32, s32, s32);

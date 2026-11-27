@@ -49,8 +49,8 @@ s32 func_8F200020(s32 kind, TargetGraphNode* node) {
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
-extern s32 MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(u8*, s32*);
 extern s32 func_8004EB58(s32, s32);

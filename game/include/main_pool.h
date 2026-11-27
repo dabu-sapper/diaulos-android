@@ -48,4 +48,34 @@ u8 *func_80002DF0(void);
 size_t Port_PoolBlockSize(void *data);
 void Port_GfxForgetRenderTargets(const void *addr, size_t size);
 
+/* game/src/3A00.c: first-fit pools and bump states carved from the main pool */
+typedef struct MemPoolBlock3A00 {
+    struct MemPoolBlock3A00 *next;
+    u32 size;
+} MemPoolBlock3A00;
+typedef struct MemPool3A00 {
+    OSMesg msgs[1];
+    OSMesgQueue queue;
+    u32 available;
+    MemPoolBlock3A00 *firstBlock;
+    MemPoolBlock3A00 freeList;
+} MemPool3A00;
+/* Laid out as Stadium 1's MainPoolState on the host (freeSpace, listHeadL, listHeadR, prev) */
+typedef struct BumpState3A00 {
+    s32 freeSpace;
+    uintptr_t used;
+    u8 *base;
+    u8 *bump;
+} BumpState3A00;
+void *mem_pool_try_init(u32 size, s32 side);
+void *mem_pool_init(void *pool, s32 size);
+void *mem_pool_alloc(void *pool, s32 size);
+void mem_pool_free(void *pool, void *addr);
+void *MainPool_AllocState(s32 size, s32 side);
+void MainPool_FinalizeAllocation(void *state);
+void *MainPool_InitState(void *block, s32 size);
+void *MainPool_AllocAligned(void *state, s32 size, s32 align);
+void MainPool_ResetStateToOffset(void *state, s32 size);
+void MainPool_ResetState(void *state);
+
 #endif // MAIN_POOL_H

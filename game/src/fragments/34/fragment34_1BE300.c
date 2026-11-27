@@ -879,9 +879,9 @@ extern void func_88800020(void);
 extern void *Util_Malloc(s32);
 extern s32 GbSave_GetRecordCapacity(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
-extern s32 MainPool_AllocState(s32, s32);
-extern void *MainPool_AllocAligned(s32, s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_AllocAligned is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 func_8004C8C0(s32);
 extern s32 func_8003514C(void);
 extern u8 *func_8006218C(s32, s32, s32, s32);

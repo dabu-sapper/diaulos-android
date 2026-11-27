@@ -24,9 +24,9 @@ extern u8 **D_88234970;
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-s32 MainPool_AllocAligned(s32, s32, M2C_UNK);       /* extern */
-s32 MainPool_AllocState(s32, M2C_UNK);              /* extern */
-M2C_UNK MainPool_FinalizeAllocation(s32);           /* extern */
+/* PORT: MainPool_AllocAligned is declared in main_pool.h */       /* extern */
+/* PORT: MainPool_AllocState is declared in main_pool.h */              /* extern */
+/* PORT: MainPool_FinalizeAllocation is declared in main_pool.h */           /* extern */
 u8 **Util_Malloc(M2C_UNK);                          /* extern */
 M2C_UNK func_8004C8C0(M2C_UNK);                     /* extern */
 s32 func_8004C990(M2C_UNK, M2C_UNK);                /* extern */

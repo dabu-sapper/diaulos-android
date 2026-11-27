@@ -2,8 +2,8 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void Font_DisableTwoCycleTexturing(void);
-u8* MainPool_AllocState(s32, s32);
-void MainPool_FinalizeAllocation(void*);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 void func_800495BC(s32, s32, const char*, ...);
 void func_800495F8(s32, s32, s32, const char*, ...);
 void func_800496A4(s32, s32);

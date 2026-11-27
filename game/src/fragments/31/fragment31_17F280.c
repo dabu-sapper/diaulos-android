@@ -90,8 +90,8 @@ void func_8820C114(u8 slot, s32 list) {
 }
 
 // PORT: main_pool_push_state is declared in main_pool.h
-extern s32 mem_pool_try_init(s32, s32);
-extern void* mem_pool_alloc(void*, s32);
+// PORT: mem_pool_try_init is declared in main_pool.h
+// PORT: mem_pool_alloc is declared in main_pool.h
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C8C0(u16);
 extern s32 func_8004C990(s32, s32);

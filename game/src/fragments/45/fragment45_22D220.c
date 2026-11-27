@@ -23,10 +23,10 @@ const char D_8AB11A00[] = "\n";
 extern s32 func_8004C8C0(s32);
 extern s32 func_8004DC6C(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
-extern s32 MainPool_AllocState(s32, s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
 extern void *func_8004EB58(s32, s32);
 extern s32 process_geo_layout(s32, void *);
-extern void MainPool_FinalizeAllocation(s32);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void func_8AC06E98(void *);
 extern void func_8AB01378(void *, u16 *, s16);
 extern s32 func_8AB00548(void);

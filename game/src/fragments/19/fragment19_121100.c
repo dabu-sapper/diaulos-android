@@ -1260,8 +1260,8 @@ extern void func_8004E308(void *, void *, void *);
 extern s32 func_8004EB58(s32, s32);
 extern void *func_8005049C(void *, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
-extern void *MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C874(s32, s32);
 extern void *process_geo_layout(void *, void *);

@@ -679,8 +679,8 @@ extern s32 D_87E1AA4C;
 extern u8 D_87E1EBA0;
 // PORT: main_pool_get_available is declared in main_pool.h
 typedef struct S1_MemoryBlock S1_MemoryBlock;
-extern u8 *MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(S1_MemoryBlock *);
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *, void *);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_87F08DF8(void *, f32, f32, s32);
@@ -1328,7 +1328,7 @@ typedef struct {
     s32 listHeadR;
     s32 prev;
 } MainPoolState;
-extern s32 MainPool_AllocAligned(MainPoolState *, s32, s32);
+// PORT: MainPool_AllocAligned is declared in main_pool.h
 extern s32 func_87F08E3C(void *, s32);
 
 void func_87E11E48(s32 *arg0, s32 arg1, s32 arg2) {

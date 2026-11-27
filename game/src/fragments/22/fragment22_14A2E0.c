@@ -290,9 +290,9 @@ extern s32 func_80042FBC(void *, s32);
 
 extern void ModelRenderer_InitDisplayRoots(void);
 // PORT: main_pool_get_available is declared in main_pool.h
-extern void *MainPool_AllocState(s32, s32);
+// PORT: MainPool_AllocState is declared in main_pool.h
 extern void *process_geo_layout(void *, void *);
-extern void MainPool_FinalizeAllocation(void *);
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void func_82700020(void *);
 typedef struct Fragment22Vec3f { f32 x, y, z; } Fragment22Vec3f;
 /* Camera prefix shared with the geometry renderer. */
