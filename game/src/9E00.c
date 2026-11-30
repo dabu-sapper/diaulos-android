@@ -1,8 +1,8 @@
 #include "global.h"
 #include "controller.h"
+#include "9E00.h"
 
 
-#ifdef VERSION_US
 void crash_screen_sleep(s32 ms) {
     u64 cycles = OS_USEC_TO_CYCLES(ms * 1000LL); // why not just do OS_NSEC_TO_CYCLES and not multiply by 1000LL?
 
@@ -10,7 +10,6 @@ void crash_screen_sleep(s32 ms) {
     while (osGetTime() < cycles) {}
 }
 
-extern u16 D_80087E00[];
 extern void Cont_StartReadInputs(void);
 extern void func_80005F0C(void);
 void crash_screen_wait_for_button_combo(void) {
@@ -39,32 +38,8 @@ void crash_screen_wait_for_button_combo(void) {
     } while (result == 0);
 }
 
-typedef struct {
-    u8 threadAndStack[0x9CC];
-    u16 *frameBuf;
-    u16 width;
-    u16 height;
-} CrashScreenView;
-extern u8 D_800D05B0[];
 #define CRASH_SCREEN (*(CrashScreenView *)D_800D05B0)
-extern u32 D_80087CA0[];
-extern char *D_80087DA0[];
 extern f32 func_80002090(void);
-extern char D_800A1B44[];
-extern char D_800A1B54[];
-extern char D_800A1B74[];
-extern char D_800A1B94[];
-extern char D_800A1BB4[];
-extern char D_800A1BD4[];
-extern char D_800A1BF4[];
-extern char D_800A1C14[];
-extern char D_800A1C34[];
-extern char D_800A1C54[];
-extern char D_800A1C74[];
-extern char D_800A1C94[];
-extern char D_800A1CA8[];
-extern char D_800A1CB4[];
-extern char D_800A1CC0[];
 void crash_screen_draw_rect(s32 x, s32 y, s32 width, s32 height) {
     u16* ptr;
     s32 i;
@@ -135,7 +110,6 @@ void crash_screen_draw_glyph(s32 x, s32 y, s32 glyph) {
 extern void *memcpy(void *, const void *, s32); void *crash_screen_copy_to_buf(void *dest, const void *src, s32 size) { return (u8 *)memcpy(dest, src, size) + size; }
 
 #include <stdarg.h>
-extern u8 D_80087C20[];
 extern s32 _Printf();
 extern void crash_screen_draw_glyph(s32, s32, s32);
 void crash_screen_printf(s32 x, s32 y, const char *fmt, ...) {
@@ -161,8 +135,6 @@ void crash_screen_printf(s32 x, s32 y, const char *fmt, ...) {
     va_end(args);
 }
 
-extern char D_800A1B14[];
-extern char D_800A1B20[];
 void crash_screen_print_fpr(s32 x, s32 y, s32 regNum, void* addr) {
     u32 bits;
     s32 exponent;
@@ -176,9 +148,6 @@ void crash_screen_print_fpr(s32 x, s32 y, s32 regNum, void* addr) {
     }
 }
 
-extern char D_800A1B30[];
-extern char D_800A1B3C[];
-extern s32 D_80087DE8[];
 void crash_screen_print_fpcsr(u32 fpcsr) {
     s32 i;
     u32 bit = 1 << 17;
@@ -282,10 +251,6 @@ OSThread* crash_screen_get_faulted_thread(void) {
     return NULL;
 }
 
-extern OSMesgQueue D_800D0F60;
-extern OSThread *crash_screen_get_faulted_thread(void);
-extern void crash_screen_wait_for_button_combo(void);
-extern void crash_screen_draw(OSThread *);
 void crash_screen_thread_entry(void *arg0) {
     void *msg;
     OSThread *thread;
@@ -305,7 +270,6 @@ forever:
     goto forever;
 }
 
-extern u8 D_800D05B0[];
 void func_80009EB4(s32 arg0, s32 arg1, s32 arg2) {
     s32 *arg1p = &arg1;
     s32 *arg2p = &arg2;
@@ -314,9 +278,7 @@ void func_80009EB4(s32 arg0, s32 arg1, s32 arg2) {
     *(s16 *)(D_800D05B0 + 0x9D2) = *arg2p;
 }
 
-extern void *D_800D0F78;
 extern s32 func_8000339C(void);
-extern void crash_screen_thread_entry(void *);
 void crash_screen_init(void) {
     s32 result;
     result = (func_8000339C() | 0xA0000000) + 0xFFFDA800;
@@ -358,4 +320,3 @@ void crash_screen_printf_with_bg(s16 x, s16 y, const char* fmt, ...) {
 
     va_end(args);
 }
-#endif

@@ -1,14 +1,12 @@
 #include "global.h"
 #include "14640.h"
+#include "186C0.h"
 
 // Audio thread update (Majora's Mask audio_thread.c order) onwards; split from 14640.c at
 // func_80017AC0, which starts 16-aligned right after 14640.c's .data and .rodata end padding.
 
-#ifdef VERSION_US
 extern u8 D_8011BE90[];
-extern u8 D_8011E0F0[];
 extern u8 *D_80121EDC[];
-extern OSMesgQueue D_8011DFC0;
 extern void *D_80122A28;
 extern void *D_80122A2C;
 extern void func_8001068C(s32 arg0);
@@ -26,7 +24,6 @@ extern s32 func_80014A18(s32 arg0, s32 arg1, s32 arg2);
 extern s32 func_80014A5C(s32 arg0, s32 arg1, s32 arg2);
 extern void func_80015A10(s32 arg0);
 extern void func_80017A38(void);
-extern s32 func_80017B00(void);
 extern void func_80013A8C(void);
 extern u32 osSetIntMask(u32);
 s32 func_80017AC0(void) {
@@ -45,11 +42,7 @@ s32 func_80017AC0(void) {
 // the task a DRAM stack (D_8008FC90). Returns the RSP task to run this frame, or NULL; the
 // task waiting for the last update of a multi-update frame is kept in D_8008FA80.
 extern void *D_8008FA80;
-extern void *D_80122A20;
-extern u8 D_80000460[];
-extern u64 D_80086EF0[];
 extern u64 D_800871D0[];
-extern u8 D_8008FC90[];
 extern void func_8000C6D8(void);
 extern s32 func_80011B78(void);
 extern void func_800195C0(void *, s32);
@@ -220,13 +213,9 @@ s32 func_80017B00(void) {
 extern void func_800185A8(s32, s32);
 extern void func_800185E8(s32, s32);
 extern s32 func_800193B8(s32);
-extern f32 D_8008EB94[];
-extern s16 D_8011EA80;
 extern void func_8001F7A0(u8 *);
 extern void func_8001CA14(u8 *);
 extern s32 ResourceCatalog_SetEntry(s32, s32, s32, s32);
-typedef struct { u32 enabled : 1; u32 finished : 1; u32 muted : 1; u32 seqDmaInProgress : 1; u32 fontDmaInProgress : 1; u32 recalculateVolume : 1; u32 stopScript : 1; u32 applyBend : 1; } F78Flags;
-typedef struct { u32 pad : 8; u32 hi : 1; } FDBits;
 void func_80018078(AudioCmd *cmd) {
     s32 i;
     u8 *note;
@@ -384,12 +373,6 @@ void func_800185A8(s32 arg0, s32 arg1) { u8 *ptr = D_80121EDC[arg0]; if (arg1 ==
 
 void func_800185E8(s32 arg0, s32 arg1) { if (arg1 != 0) { u8 *ptr = D_80121EDC[arg0]; ptr[1] = 1; *(s16 *)(ptr + 0x14) = arg1; *(s16 *)(ptr + 0x12) = arg1; *(f32 *)(ptr + 0x1C) = 0.0f; *(f32 *)(ptr + 0x20) = 0.0f; } }
 
-extern OSMesgQueue D_801221C0;
-extern OSMesgQueue D_801221D8;
-extern OSMesgQueue D_801221F0;
-extern OSMesg D_80122208[];
-extern OSMesg D_8012220C[];
-extern OSMesg D_80122210[];
 
 void func_80018620(void) {
     D_8011BE90[0x6314] = 0;
@@ -465,10 +448,7 @@ void func_80018810(void) {
 }
 
 
-
-
 extern void func_80018078(AudioCmd *);
-extern void func_80018CFC(u8 *, u8 *);
 extern void func_80018ED4(u8 *, AudioCmd *);
 
 // Same code as Ocarina of Time Audio_ProcessCmd (src/code/audio_thread.c); GS treats every
@@ -541,7 +521,6 @@ void func_8001895C(u32 msg) {
     }
 }
 
-extern OSMesgQueue D_8011DFC0;
 u32 func_80018A10(s32 *arg0) {
     void *sp1C;
 
@@ -559,9 +538,6 @@ void func_80018A74(void) {
 
 void func_80018A94(s32 arg0, s32 *arg1, s32 *arg2) { s32 offset = arg0 * 0x14; *arg1 = (*(u8 **)(D_8011BE90 + 0x2BD8))[offset + 2]; *arg2 = (*(u8 **)(D_8011BE90 + 0x2BD8))[offset + 3]; }
 
-extern OSMesgQueue *D_801221B4;
-extern u8 D_8011F2E5;
-typedef unsigned char AccByte;
 s32 func_80018ACC(void) { struct { s32 msg; s32 spare; } local; if (osRecvMesg(D_801221B4, (OSMesg *)&local.msg, 0) == -1) return 0; if (local.msg != D_8011F2E5) return -1; return 1; }
 
 extern u8 D_8011BE90[];
@@ -574,13 +550,7 @@ void func_80018B24() {
         status = -1;
     } while (osRecvMesg(*(OSMesgQueue **)(D_8011BE90 + 0x6324), &msg, 0) != status);
 }
-extern void func_80018B24();
-extern void func_80018810(void);
 extern s32 func_800187AC(void);
-typedef struct {
-    s32 leading_pad;
-    s32 message;
-} Func80018B78Locals;
 extern void func_80018728(s32 arg0, s32 arg1);
 s32 func_80018B78(s32 arg0) {
     s32 status;
@@ -606,7 +576,6 @@ s32 func_80018B78(s32 arg0) {
 }
 
 extern s32 D_8008FA78;
-extern s32 func_80018B78(s32 arg0);
 extern u8 D_8011BE90[];
 void func_80018C14(void) {
     volatile s32 *word_ptr;
@@ -647,16 +616,6 @@ extern s32 D_8011EBD0; void func_80018CF0(void) { D_8011EBD0 = 0; }
 
 // Flag byte at offset 0 of a sequence player; func_80018CFC sets recalculateVolume (0x04)
 // and applyBend (0x01). Names follow the Majora's Mask SequencePlayer bitfield.
-typedef struct SequencePlayerFlags {
-    /* 0x00 */ u8 enabled : 1;
-    /* 0x00 */ u8 finished : 1;
-    /* 0x00 */ u8 muted : 1;
-    /* 0x00 */ u8 seqDmaInProgress : 1;
-    /* 0x00 */ u8 fontDmaInProgress : 1;
-    /* 0x00 */ u8 recalculateVolume : 1;
-    /* 0x00 */ u8 stopScript : 1;
-    /* 0x00 */ u8 applyBend : 1;
-} SequencePlayerFlags;
 
 // Same code as Majora's Mask AudioThread_ProcessSeqPlayerCmd (src/audio/lib/thread.c).
 // arg1 is an 8-byte audio command: opcode at 0x0, argument bytes at 0x2 and 0x3, data at 0x4.
@@ -744,19 +703,6 @@ extern void func_80011864(s16 *filter, s32 lowPassCutoff, s32 highPassCutoff);
 // Flag bytes at offsets 0 and 1 of a sequence channel; func_80018ED4 writes muted (0x10 in
 // byte 0) and the change flags in byte 1. Names follow the Majora's Mask SequenceChannel
 // bitfields.
-typedef struct SequenceChannelFlags {
-    /* 0x00 */ u8 enabled : 1;
-    /* 0x00 */ u8 finished : 1;
-    /* 0x00 */ u8 stopScript : 1;
-    /* 0x00 */ u8 muted : 1;
-    /* 0x00 */ u8 hasInstrument : 1;
-    /* 0x00 */ u8 stereoHeadsetEffects : 1;
-    /* 0x00 */ u8 largeNotes : 1;
-    /* 0x00 */ u8 unused : 1;
-    /* 0x01 */ u8 changeFreqScale : 1;
-    /* 0x01 */ u8 changeVolume : 1;
-    /* 0x01 */ u8 changePan : 1;
-} SequenceChannelFlags;
 
 // Close to Majora's Mask AudioThread_ProcessChannelCmd (src/audio/lib/thread.c); GS has one
 // extra opcode, 0x15, which stores the command's unsigned byte as a u16 at channel + 0x2A.
@@ -1059,4 +1005,3 @@ u32 func_800194A0(void) {
 void func_8001951C(void) {
     func_80018620();
 }
-#endif

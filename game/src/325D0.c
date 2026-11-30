@@ -1,6 +1,6 @@
 #include "229E0.h"
+#include "325D0.h"
 
-#ifdef VERSION_US
 
 void GbAudio_QueueRegisterWrite(u16 address, u8 value, u16 delay) {
     u8 index = address;
@@ -19,60 +19,10 @@ u8 GbAudio_GetRegisterValue(u16 arg0)
 }
 
 /* mkdraft:func_80031A6C begin */
-extern u8 *D_800D2B24;
-extern u8 *D_800D2B28;
-extern u8 D_800D2B30[];
-extern u8 D_800D27A0[];
-extern u16 D_800D27C6;
-extern f32 D_800D2B1C;
-typedef struct {
-    u32 time;
-    u16 freq;
-    u8 pad6[2];
-    u32 sweepPeriod;
-    u32 sweepNext;
-    s16 volume;
-    s16 step;
-    u32 envPeriod;
-    u32 envNext;
-    u16 duty_ticks[2];
-    s16 unk20;
-    u8 phase;
-    u8 pad23;
-    u32 nextPhase;
-    u32 period;
-    u32 length;
-    u8 enabled;
-} GbPulse1State;
 extern GbPulse1State D_800D26B0;
-extern u8 D_800D2710[];
-typedef struct {
-    u32 time;
-    u8 sampleId;
-    u8 pad5[3];
-    u32 pos;
-    f32 pitchStep;
-    f32 frac;
-    f32 volume;
-    f32 step;
-    u32 envPeriod;
-    u32 envNext;
-    u32 length;
-    u8 enabled;
-} GbNoiseState;
 
-typedef struct {
-    u8 sampleId;
-    f32 pitchStep;
-} GbNoiseEntry;
-
-typedef struct {
-    u32 rom;
-    u32 size;
-} GbNoiseSample;
 
 extern GbNoiseState D_800D2730;
-
 
 
 void func_80031A6C(s32 arg0, void *arg1)
@@ -146,14 +96,10 @@ void func_80031A6C(s32 arg0, void *arg1)
 /* mkdraft:func_80031A6C end */
 
 /* mkdraft:func_80031C84 begin */
-extern u8 D_800D2B18;
-extern s8 D_800D2B19;
-extern f32 D_800D2B1C;
 
 s16 func_80031F00();                                /* extern */
 s16 func_80032A28();                                /* extern */
 void func_80031E6C(u16);                            /* extern */
-
 
 
 s32 func_80031C84(s16 *arg0, s32 arg1) {
@@ -698,4 +644,3 @@ s16 func_80032A28(void) {
     return sample;
 }
 
-#endif

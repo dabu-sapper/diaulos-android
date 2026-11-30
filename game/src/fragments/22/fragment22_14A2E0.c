@@ -1,35 +1,11 @@
 #include "global.h"
+#include "fragment22.h"
 
 
-#ifdef VERSION_US
 /* Model preview record initialized by ModelPreview_Create. */
 //@src/43700.c
-typedef struct Fragment22ModelPreview {
-    u16 flags, clear_color;
-    s16 width, height;
-    void *callback;
-    s16 countdown, rotation_step;
-    f32 scale;
-    void *resource;
-    void *layout;
-    u8 *model;
-    u8 *image;
-    u8 *depth;
-    u8 selection[8];
-} Fragment22ModelPreview;
 
-typedef struct {
-    void *data;
-    s16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-    s16 unk_10;
-} Fragment22PreviewState;
 
-extern s32 D_82703360;
 extern s32 func_80001FF0(void);
 
 /* Shared by func_82700020 and func_827000B8. Defined in this file so that IDO's
@@ -56,16 +32,11 @@ void func_82700020(void *arg0) {
 
 /* mkdraft:func_827000B8 begin */
 extern Fragment22ModelPreview *D_827031C4;
-extern void *D_827031C0;
 
 s32 ModelAnim_IsFinished(u8 *);
 s32 Vec3f_SetComponentsDuplicate(s32 *, f32, f32, s32);
 s32 func_8003F2C4(void *, u8 *, s16);
 extern void *D_80087200;
-extern s32 D_82703360;
-extern s16 D_82703382;
-extern s32 D_82703384;
-
 
 
 void func_827000B8(void)
@@ -184,8 +155,6 @@ extern Gfx *D_800D0510;
 
 u32 Gfx_AllocDisplayList(s32);                  /* extern */
 void Gfx_SetVertexAttributes(Gfx *, s32, s16, s32, s32, s32, s32, s32, s32, s32); /* extern */
-extern Gfx D_82703250;
-
 
 
 void func_8270030C(s32 arg0)
@@ -242,7 +211,6 @@ void func_8270030C(s32 arg0)
 }
 /* mkdraft:func_8270030C end */
 
-extern s32 D_827031C8;
 s32 func_82700598(s32 arg0, s32 arg1) {
     if ((arg0 != 0) && (arg0 == 5) && (D_827031C8 != 0)) {
         func_8270030C(D_827031C8);
@@ -257,21 +225,10 @@ void func_827005E4(u16 *arg0, u8 *arg1) {
     arg0[2] = (arg1[1] & 1) != 0;
 }
 
-typedef struct Fragment22GraphNode {
-    u8 unk_00, unk_01, unk_02, unk_03;
-    struct Fragment22GraphNode *unk_04;
-    struct Fragment22GraphNode *unk_08;
-    u8 *camera;
-    s32 (*callback)(s32, struct Fragment22GraphNode *);
-    void *unk_14;
-} Fragment22GraphNode;
-extern void *D_827031C0;
 extern s32 D_827031B4;
 extern void func_827030D0(s32);
 extern Fragment22ModelPreview *D_827031C4;
-extern void *D_82703358;
 extern u8 D_827031CC[], D_8270321C[], D_82703340[], D_82703350[];
-extern f32 D_827032F0;
 extern s32 func_8004C09C(u32);
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C8C0(u16);
@@ -287,26 +244,10 @@ extern s32 main_pool_get_available(void);
 extern void *MainPool_AllocState(s32, s32);
 extern void *process_geo_layout(void *, void *);
 extern void MainPool_FinalizeAllocation(void *);
-extern void func_82700020(void *);
-typedef struct Fragment22Vec3f { f32 x, y, z; } Fragment22Vec3f;
 /* Camera prefix shared with the geometry renderer. */
 //@src/229E0.c
-typedef struct Fragment22Camera {
-    Fragment22GraphNode node;
-    Vp *viewport;
-    s16 x, y, width, height;
-    Mtx *projection;
-    u16 perspective_normalization;
-    f32 fovy, aspect, near_plane, far_plane, perspective_scale;
-    Mtx *ortho;
-    f32 left, right, bottom, top, ortho_near, ortho_far, ortho_scale;
-    f32 (*view_matrix)[4];
-    f32 view[4][4];
-    LookAt *look_at;
-    Fragment22Vec3f eye, at, up;
-} Fragment22Camera;
 
-extern void Camera_ComputeEyeFromAngles(Fragment22Vec3f *, Fragment22Vec3f *, f32, s16, s16);
+extern void Camera_ComputeEyeFromAngles(Vec3f *, Vec3f *, f32, s16, s16);
 void func_82700604(void) {
     Fragment22Camera *camera;
     void *pool;
@@ -339,13 +280,6 @@ void func_82700604(void) {
     func_82700020(model);
 }
 
-typedef struct Fragment22BackgroundTexture {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} Fragment22BackgroundTexture;
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern s32 func_8004C990(s32, s32);
@@ -353,13 +287,13 @@ extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_82700788(void) {
-    Fragment22BackgroundTexture *texture;
+    TextureRenderHeader *texture;
     s32 slice;
     s32 row;
     s32 offset;
     s32 y;
 
-    texture = (Fragment22BackgroundTexture *)func_8004C990(339, 0);
+    texture = (TextureRenderHeader *)func_8004C990(339, 0);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
     gDPSetEnvColor(D_800D0510++, 255, 255, 230, 255);
@@ -377,7 +311,6 @@ void func_82700788(void) {
 
 extern s32 func_80043678(void *);
 extern void BgStage_DrawFrame(void);
-extern void func_82700788(void);
 extern void Geo_RenderRootNode(void *);
 extern void func_82702F70(void);
 extern void func_80008648(void);
@@ -390,7 +323,6 @@ void func_82700924(void) {
     func_80008648();
 }
 
-extern s32 func_82703188(void);
 s32 func_82700978(void) {
     return func_82703188();
 }
@@ -400,7 +332,6 @@ extern s32 StageContext_GetFadeMode(void);
 extern void func_827030D0(s32);
 extern void StageFade_StartFromTransparent(s32);
 extern void func_800225C4(s32);
-extern u32 D_827031B8;
 extern s32 D_827031BC;
 s32 func_82700998(s32 state) {
     s32 next_state;
@@ -451,7 +382,6 @@ s32 func_82700998(s32 state) {
     return next_state;
 }
 
-extern void func_82700604(void);
 extern void func_80008624(void);
 extern s32 StageContext_GetFadeMode(void);
 extern void func_800086A4(s32);
@@ -459,7 +389,6 @@ extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
 extern void func_82702658(void);
 extern void func_827000B8(void);
-extern void func_82700924(void);
 extern s32 func_82700998(s32);
 extern void StageLoader_WaitForRetrace(void);
 void func_82700AF4(void) {
@@ -488,7 +417,6 @@ void func_82700AF4(void) {
 extern s32 D_1000000, D_446E30, D_447D00, D_82D00000, D_88700000;
 extern s32 fragment36_ROM_START, fragment37_ROM_START, fragment82_ROM_START, fragment83_ROM_START;
 extern s32 D_827031B0, D_827031B4, D_827031BC;
-extern u32 D_827031B8;
 extern u8 D_82703340[], D_82703350[];
 extern s32 Asset_LoadToSegment(u32, s32 *, s32 *, s32);
 extern s32 Fragment_Load(s32, s32 *, s32 *);
@@ -506,7 +434,6 @@ extern s32 func_80055028();
 extern s32 func_80055A34();
 extern s32 main_pool_pop_state(s32);
 extern s32 main_pool_push_state(s32);
-
 
 
 u32 func_82700B84(s32 arg0, s32 arg1) {
@@ -554,4 +481,3 @@ u32 func_82700B84(s32 arg0, s32 arg1) {
     return D_827031B8;
 }
 /* mkdraft:func_82700B84 end */
-#endif

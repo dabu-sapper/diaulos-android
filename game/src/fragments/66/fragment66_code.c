@@ -1,68 +1,26 @@
 #include "global.h"
+#include "fragment66.h"
 /* Two six-word bounds records used by the event callbacks and renderer. */
-typedef struct F66DimensionPair { s32 width, height; } F66DimensionPair;
-typedef struct F66OutputBounds {
-    s32 left, right, top, bottom;
-    F66DimensionPair dimensions;
-} F66OutputBounds;
 static F66OutputBounds sFirstBounds;
 static F66OutputBounds sSecondBounds;
 
-#ifdef VERSION_US
-typedef struct F66ViewState {
-    s32 value;
-    s32 x;
-    s32 y;
-    s32 unused0C;
-    s32 secondX;
-    s32 secondY;
-} F66ViewState;
-typedef struct F66OwnedViewPrefix {
-    F66ViewState state;
-    s32 dimensions[2];
-} F66OwnedViewPrefix;
 static u8 sBoundsToViewGap[0x7D0];
 static F66OwnedViewPrefix sOwnedView;
 static u8 sViewToEventGap[0x2918];
 extern F66ViewState D_82E06138;
-extern s32 D_82E0713C;
 extern s32 D_82E05650;
-extern s32 D_82E07130;
-extern s32 D_82E07620[];
-extern s32 D_82E077B0[];
-extern s32 D_82E07940[];
-extern s32 D_82E07AD0[];
 
-typedef struct F66RecView {
-    s32 state;
-    s32 x;
-    s32 adjusted;
-    s32 old;
-    s32 source;
-} F66RecView;
-
-typedef struct F66Timer {
-    s32 unk0;
-    void *owner;
-    s32 time;
-} F66Timer;
 
 #ifndef CC_CHECK
-struct F66Record;
-extern struct F66Record D_82E05968[100];
+F66RecView;
+extern F66RecView D_82E05968[100];
 #define F66_RECS ((F66RecView *)D_82E05968)
 #else
 #define F66_RECS ((F66RecView *)0)
 #endif
 #define F66_TIMERS ((F66Timer *)&D_82E07130)
-typedef struct F66TimerTable {
-    F66Timer timers[100];
-    s32 unk4B0;
-    s32 unk4B4;
-} F66TimerTable;
 extern F66TimerTable D_82E04F84;
 extern s32 func_82E00E5C(s32, u8 *);
-
 
 
 s32 func_82E00020(s32 arg0, u8 *arg1) {
@@ -104,10 +62,7 @@ s32 func_82E00020(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
-extern s32 D_82E07130;
 extern f32 D_80087E50[];
 // Depends on the file's existing func_82E00020 declarations: F66RecView,
 // F66Timer, D_82E05968, F66_RECS and F66_TIMERS (fragment66_code.c).
@@ -155,9 +110,7 @@ s32 func_82E0048C(s32 phase, u8 *memory) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 /* Same storage as D_82E06138 (aliases.ld), with the callback's coordinate view.
  * Keep the direct scalar store separate from the following structured accesses. */
 extern F66ViewState D_82E06138_view;
@@ -187,12 +140,8 @@ s32 func_82E00700(s32 kind, u8* event) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
-extern s32 D_82E075E4;
 extern s32 D_82E05650;
-extern s32 D_82E07130;
 s32 func_82E007F0(s32 arg0, u8 *arg1) {
     switch (arg0) {
     case 0:
@@ -207,21 +156,11 @@ s32 func_82E007F0(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82E00868 begin */
 extern s32 D_82E05650;
 extern s32 D_82E05948;
 extern s32 D_82E0594C;
-extern s32 D_82E05950;
-extern s32 D_82E05954;
-extern s32 D_82E05958;
-extern s32 D_82E05960;
-extern s32 D_82E05964;
-extern s32 D_82E06144;
-extern s32 D_82E06150;
-extern s32 D_82E06154;
 
 /* Copy event bounds and dimensions, scaling by 5/6 in the alternate mode.
  * The loader clears the owned runtime records after consuming relocations. */
@@ -280,15 +219,9 @@ s32 func_82E00868(s32 kind, void *data) {
     return 0;
 }
 /* mkdraft:func_82E00868 end */
-#endif
 
-#ifdef VERSION_US
 extern s32 D_82E07C60[], D_82E07DF0[], D_82E07F80[], D_82E08110[], D_82E082A0[], D_82E08430[], D_82E088E0[], D_82E08750[];
-extern s32 D_82E06168[];
 extern F66ViewState D_82E06138;
-extern s32 D_82E07130;
-extern s32 D_82E085C0[];
-extern u8 *D_82E085C4[];
 extern s32 func_8004C874(s32, s32);
 extern void func_800498C4(void);
 extern void Font_EnableTwoCycleTexturing(void);
@@ -413,9 +346,7 @@ s32 func_82E00E5C(s32 kind, u8 *event) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_82E0710C, D_82E07110, D_82E07114, D_82E07118, D_82E0711C, D_82E07120, D_82E07124;
 s32 func_82E017E0(s32 kind, u8* event) {
     switch (kind) {
@@ -445,9 +376,7 @@ s32 func_82E017E0(s32 kind, u8* event) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_82E05650;
 s32 func_82E01898(s32 kind, u8* event) {
     s32 numerator = 5;
@@ -467,11 +396,7 @@ s32 func_82E01898(s32 kind, u8* event) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
-extern s32 D_82E07128;
-extern s32 D_82E0615C;
 s32 func_82E019B0(s32 arg0, u8 *arg1) {
     switch (arg0) {
         case 0:
@@ -484,20 +409,11 @@ s32 func_82E019B0(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82E01A00 begin */
 extern F66ViewState D_82E06138;
 extern s32 D_82E05650;
 
-extern s32 D_82E05954;
-extern s32 D_82E05958;
-extern s32 D_82E05960;
-extern s32 D_82E05964;
-extern s32 D_82E06150;
-extern s32 D_82E06154;
-extern s32 D_82E07108;
 
 /* Initialize the alternate bounds and the view dimensions from node parameters. */
 s32 func_82E01A00(s32 kind, u8 *state)
@@ -542,17 +458,8 @@ s32 func_82E01A00(s32 kind, u8 *state)
   return 0;
 }
 /* mkdraft:func_82E01A00 end */
-#endif
 
-#ifdef VERSION_US
-extern s32 D_82E07610;
-extern s32 D_82E07614;
-extern s32 D_82E07618;
 extern u8 *D_80087200;
-extern u8 *D_82E075E8;
-extern u8 *D_82E075EC;
-extern u8 *D_82E075F0;
-extern s32 D_82E05440;
 s32 func_82E01CE8(s32 kind, u8 *event) {
     static s32 D_82E05444 = 1;
     static s32 D_82E05448 = 0;
@@ -684,14 +591,7 @@ s32 func_82E01CE8(s32 kind, u8 *event) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
-extern u8 *D_82E075E8;
-extern u8 *D_82E075EC;
-extern u8 *D_82E075F0;
-extern s32 D_82E07614;
-extern s32 D_82E07618;
 s32 func_82E02378(s32 arg0, u8 *arg1) {
     switch (arg0) {
     case 0:
@@ -729,10 +629,7 @@ s32 func_82E02378(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
-extern s16 D_82E06158;
 extern s32 D_82E05650;
 s32 func_82E0248C(s32 arg0, u8 *arg1) {
     s32 mode;
@@ -750,9 +647,7 @@ s32 func_82E0248C(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80001FF0(void);
 extern s32 main_pool_get_available(void);
 extern void* MainPool_AllocState(s32, s32);
@@ -767,10 +662,6 @@ extern void func_80021ED8(s32);
 extern u8 D_82E04EB0[], D_82E04F1C[], D_82E04F50[];
 extern u8 D_82E05660[], D_82E057C8[];
 extern s32 D_82E05650, D_82E05654, D_82E05658, D_82E0565C;
-extern s32 D_82E0543C;
-extern void* D_82E07600;
-extern void* D_82E07604;
-extern void* D_82E07608;
 void func_82E02508(void) {
     void* pool;
     if (func_80001FF0() == 60) {
@@ -793,9 +684,7 @@ void func_82E02508(void) {
     func_82E04040(D_82E0543C++);
     func_80021ED8(0x52);
 }
-#endif
 
-#ifdef VERSION_US
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(Gfx **, s32);
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
@@ -811,16 +700,7 @@ extern void func_80008648(void);
 extern void func_82E02EB0(s32, s32, s32);
 extern void func_82E02F00(s32, s32, u8);
 extern Gfx *D_800D0510;
-extern s32 D_82E0543C;
 extern s32 D_82E05654;
-extern u8 D_82E06163;
-extern s32 D_82E06164;
-extern s32 D_82E07130;
-extern s32 D_82E075F4;
-extern u8 *D_82E0760C;
-extern void *D_82E07600;
-extern void *D_82E07604;
-extern void *D_82E07608;
 void func_82E02658(void) {
     BgStage_DrawFrame();
     if (D_82E0543C != 8) {
@@ -855,14 +735,10 @@ void func_82E02658(void) {
     func_800503A4(D_82E0760C);
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromTransparent(s32);
-extern void func_82E030B0(void);
 extern void func_800225C4(s32);
-extern s32 D_82E05440;
 
 s32 func_82E02828(s32 arg0) {
     s32 state = arg0;
@@ -888,9 +764,7 @@ s32 func_82E02828(s32 arg0) {
     }
     return state;
 }
-#endif
 
-#ifdef VERSION_US
 extern void StageFade_StartFromOpaque(s32);
 extern void func_800086A4(s32);
 extern void func_80064D28();
@@ -908,9 +782,7 @@ void func_82E028D0(void) {
         func_82E02658();
     } while (var_s0 != 3);
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82E0292C begin */
 extern s32 func_80055948(s32);
 extern void func_80055EF0(void *, s32);
@@ -926,8 +798,6 @@ extern void func_80008514(s32);
 extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern s32 D_82E07610;
-extern u8 *D_82E05930;
 
 s32 func_82E0292C(s32 arg0, s16 *arg1) {
     s32 configuration;
@@ -958,18 +828,13 @@ s32 func_82E0292C(s32 arg0, s16 *arg1) {
     return D_82E07610;
 }
 /* mkdraft:func_82E0292C end */
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern u8 D_82E05450[];
 void Font_EndTexturedTextRendering_fragment66(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (u32)D_82E05450; }
-#endif
 
 void func_82E02A9C(void) {
 }
 
-#ifdef VERSION_US
 /* mkdraft:func_82E02AA4 begin */
 void func_82E02AA4(s32 arg0) {
     s32 i;
@@ -992,9 +857,7 @@ void func_82E02AA4(s32 arg0) {
     }
 }
 /* mkdraft:func_82E02AA4 end */
-#endif
 
-#ifdef VERSION_US
 extern void Font_EndTexturedTextRendering_fragment66();
 extern void func_82E02AA4(s32);
 
@@ -1002,9 +865,6 @@ void func_82E02CA4(s32 arg0) {
     Font_EndTexturedTextRendering_fragment66();
     func_82E02AA4(arg0);
 }
-#endif
-
-#ifdef VERSION_US
 
 
 void func_82E02CCC(s32 arg0, s32 arg1, s32 arg2)
@@ -1015,9 +875,7 @@ void func_82E02CCC(s32 arg0, s32 arg1, s32 arg2)
   s32 c0;
  do { c0 = arg0; height = 0xF0; for (var_t4 = arg1; var_t4 < (arg1 + height); var_t4 += 6) { temp_t5 = var_t4 + 6; { Gfx *_g = D_800D0510++; _g->words.w1 = (u32) arg2; _g->words.w0 = 0xFD10013F; } { Gfx *_g = D_800D0510++; _g->words.w1 = 0x07080200; _g->words.w0 = 0xF510A000; } arg2 += 0xF00; { Gfx *_g = D_800D0510++; _g->words.w1 = 0; _g->words.w0 = 0xE6000000; } { Gfx *_g = D_800D0510++; _g->words.w0 = 0xF4000000; _g->words.w1 = 0x074FC014; } gDPPipeSync(D_800D0510++); { Gfx *_g = D_800D0510++; _g->words.w1 = 0x80200; _g->words.w0 = 0xF510A000; } { Gfx *_g = D_800D0510++; _g->words.w0 = 0xF2000000; _g->words.w1 = 0x4FC014; } { Gfx *_g = D_800D0510++; _g->words.w0 = (((((c0 + 0x140) << 2) & 0xFFF) << 0xC) | 0xE4000000) | ((temp_t5 << 2) & 0xFFF); _g->words.w1 = (((c0 << 2) & 0xFFF) << 0xC) | ((var_t4 << 2) & 0xFFF); } { Gfx *_g = D_800D0510++; _g->words.w1 = 0; _g->words.w0 = 0xE1000000; } { Gfx *_g = D_800D0510++; _g->words.w0 = 0xF1000000; _g->words.w1 = 0x04000400; } } } while (0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void Font_EndTexturedTextRendering_fragment66(void);
 extern void func_82E02CCC(s32, s32, s32);
 void func_82E02EB0(s32 arg0, s32 arg1, s32 arg2) {
@@ -1027,10 +885,7 @@ void func_82E02EB0(s32 arg0, s32 arg1, s32 arg2) {
 void func_82E02EB0_padding(void) {}
 void func_82E02EB0_padding2(void) {}
 void func_82E02EB0_padding3(void) {}
-#endif
 
-#ifdef VERSION_US
-extern Gfx D_82E05500[];
 void func_82E02F00(s32 x, s32 y, u8 opacity) {
     gSPDisplayList(D_800D0510++, D_82E05500);
     gDPSetEnvColor(D_800D0510++, 0, 0, 0, 255 - opacity);
@@ -1038,18 +893,12 @@ void func_82E02F00(s32 x, s32 y, u8 opacity) {
                            (x + 320) << 2, (y + 240) << 2,
                            G_TX_RENDERTILE, 0, 0, 0x400, 0x400);
 }
-#endif
 
-#ifdef VERSION_US
-typedef struct F66Phase { s32 start, rise, hold, fall, w10, w14; } F66Phase;
 #define PH82E05950 ((F66Phase *)&D_82E05950)
 extern void func_8003F114(u8*, s32, s32, s32);
 extern void func_8003F1DC(void*);
-extern void func_82E0393C(void);
 extern f32 D_80088E50[];
 extern f32 D_82E05684, D_82E05688, D_82E057EC, D_82E057F0;
-extern s16 D_82E057E8;
-extern u8 D_82E057E5;
 
 void func_82E030B0(void) {
     s32 i;
@@ -1203,12 +1052,7 @@ void func_82E030B0(void) {
     *(s16 *)(D_82E057C8 + 0x20) = rot;
     *(s16 *)(D_82E05660 + 0x20) = *(s16 *)(D_82E057C8 + 0x20);
 }
-#endif
 
-#ifdef VERSION_US
-extern void func_82E0393C(void);
-
-extern s32 D_82E08A80[];
 
 void func_82E0393C(void) {
     f32 ratio;
@@ -1313,15 +1157,12 @@ void func_82E0393C(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8003F1DC(void*);
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(u8*, s32*);
 extern s32 func_8004EB58(s32, s32);
 extern void func_82E0424C(s32);
-extern void func_82E04734(void);
 void func_82E04040(s32 scene) {
     void* allocation;
     u8* resource;
@@ -1382,9 +1223,7 @@ void func_82E04040(s32 scene) {
     func_82E0424C(scene);
     func_82E04734();
 }
-#endif
 
-#ifdef VERSION_US
 void func_82E0424C(s32 arg0) {
     s32 pad[5];
     s32 i;
@@ -1441,17 +1280,8 @@ void func_82E0424C(s32 arg0) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
-typedef struct F66Record {
-    s32 state;
-    s32 x;
-    s32 adjusted;
-    s32 old;
-    s32 source;
-} F66Record;
-extern F66Record D_82E05968[100];
+extern F66RecView D_82E05968[100];
 extern s32 D_82E05948, D_82E0594C;
 void func_82E04734(void) {
     s32 i;
@@ -1462,15 +1292,10 @@ void func_82E04734(void) {
         D_82E05968[i].old = D_82E05968[i].source;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern Gfx D_82E05550[];
-extern u8 D_82E0567D;
 extern Gfx *Gfx_AllocDisplayList(s32);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
-
 
 
 void func_82E047C4(s32 arg0) {
@@ -1525,12 +1350,9 @@ void func_82E047C4(s32 arg0) {
         if (count == 0xF510A000) { }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void GeoRender_ApplyMaterialState();
 extern void func_82E047C4(s32);
-extern void *D_82E07600;
 s32 func_82E04AE4(s32 arg0, s32 arg1) {
     if ((arg0 != 0) && (arg0 == 5)) {
         func_82E047C4((*(s32 *)((u8 *)(D_82E07600) + (8))));
@@ -1538,16 +1360,11 @@ s32 func_82E04AE4(s32 arg0, s32 arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82E04B28 begin */
 extern Gfx *D_800D0510;
 extern Gfx *Gfx_AllocDisplayList(s32);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
-extern u8 D_82E05578[];
-extern u8 D_82E0567D;
-extern u8 D_82E057E5;
 
 void func_82E04B28(s32 arg0) {
     Vtx *vertices;
@@ -1600,9 +1417,7 @@ void func_82E04B28(s32 arg0) {
     }
 }
 /* mkdraft:func_82E04B28 end */
-#endif
 
-#ifdef VERSION_US
 extern void func_82E04B28(s32);
 s32 func_82E04E60(s32 arg0, s32 arg1) {
     if ((arg0 != 0) && (arg0 == 5)) {
@@ -1611,4 +1426,3 @@ s32 func_82E04E60(s32 arg0, s32 arg1) {
     }
     return 0;
 }
-#endif

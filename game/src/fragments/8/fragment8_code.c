@@ -1,8 +1,8 @@
 #include "global.h"
+#include "fragment8.h"
 
 extern s32 func_80062CE0(u8);
 
-#ifdef VERSION_US
 s32 func_82F00020(u32 arg0) {
     switch (arg0) {
     case 7:
@@ -49,7 +49,6 @@ s32 func_82F00020(u32 arg0) {
 
 extern s32 func_80064800(u8 arg0);
 extern s32 Pokemon_GetMoveLearnLevelForVersion(u8 version, u8 species, u8 move, u8 level);
-
 
 
 void func_82F001CC(u8 *arg0, u8 *arg1, s32 arg2) {
@@ -120,7 +119,6 @@ s32 func_8004C54C(s32 index, s32 value);
 
 u8 *func_8004D878(u8 *destination, s32 id, u8 *mon);
 void func_82F001CC(u8 *, u8 *, s32);
-
 
 
 s32 func_82F00460(u8 *arg0) {
@@ -214,7 +212,6 @@ void func_82F006F4(void *arg0) {
         *(u8 *)((u8 *)arg0 - ((s32)0 - (s32)*(u8 *)((u8 *)arg0 + 0xECF)) + 0xED0);
 }
 
-extern void func_82F006F4(void *);
 void func_82F00730(void *arg0, s32 arg1) {
     if (arg1 == 1) {
         (*(s8 *)((u8 *)(arg0) + (0x1E))) = 0;
@@ -236,7 +233,6 @@ void func_82F00788(void *arg0) {
         *(u8 *)((u8 *)arg0 - ((s32)0 - (s32)*(u8 *)((u8 *)arg0 + 0xECF)) + 0xED0);
 }
 
-extern void func_82F00788(void *);
 void func_82F007C0(void *arg0, s32 arg1) {
     if (arg1 == 1) {
         (*(s8 *)((u8 *)(arg0) + (0x1E))) = 0;
@@ -337,7 +333,6 @@ extern s32 func_80062F98(u8);
 extern s32 func_80063044(u8);
 
 
-
 void func_82F00B28(void *arg0, s32 arg1) {
     u8 *base = (u8 *)(u32)arg0;
     s32 result[2];
@@ -395,7 +390,6 @@ extern s32 func_80064474(u8, u16);
 extern s32 func_800647C8(u8);
 extern s32 HAL_Strcmp(const s8 *, const s8 *);
 extern u8 *func_8004C874(s32, s32);
-extern u8 D_82F031CC[];
 // Returns the gender-symbol string shown after a Pokemon's name. func_80064474
 // returns 0 (genderless), 1 or 2 from the species byte at +0x0 and the word at
 // +0x16. Species 29 and 32 (Nidoran) get the empty string D_82F031CC while the
@@ -434,11 +428,9 @@ extern s32 func_8004D998(s32, s32, s32, s32, s32);
 extern void func_800495F8();
 extern u8 func_8006397C(u8);
 extern u8 func_800639C0(u8);
-extern u8 *func_82F00C2C(u8 *);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 // 0x58-byte party records; arg1[0xECE] selects one (1-based) from the array at arg1 + 0x38.
-typedef struct { u8 b[0x58]; } MonRec58;
 void func_82F00CF4(s32 arg0, u8 *arg1, s16 *arg2) {
     s16 x;
     u8 *mon;
@@ -619,11 +611,6 @@ void func_82F01658(s32 x, s32 y, s32 arg2, f32 arg3) {
     func_800499EC();
 }
 
-typedef struct unk_func_82F01958 {
-    u8 unk_000[3791];
-    u8 unk_ECF;
-    u8 unk_ED0[16];
-} unk_func_82F01958;
 extern void WidgetResources_DrawRecords(s32, s32, s32);
 extern void WidgetResources_DrawSelection(s32, s32, s32);
 extern void func_82F01658(s32, s32, s32, f32);
@@ -658,10 +645,6 @@ extern s32 func_8005DF20(s32);
 // 0x58-byte record. func_82F01A5C copies it verbatim from the 0x60-byte
 // roster entries into the six-entry buffer at arg0 + 0x38, so only its size
 // and the word-aligned copy are established.
-typedef struct {
-    s32 unk_00[0x16];
-} unk_func_82F01A5C;
-
 
 
 s32 func_82F01A5C(void *arg0) {
@@ -718,9 +701,7 @@ s32 func_82F01A5C(void *arg0) {
 }
 
 extern void _bzero(void *, s32);
-extern s32 func_82F01A5C(void *);
 extern void func_81804954(void *, s32, s32, void *, s32);
-extern u8 D_82F03100[];
 s32 func_82F01BAC(void *arg0, s32 arg1, void *arg2) {
     _bzero(arg0, 0xEF8);
     *(s32 *)((u8 *)(u32)arg0 + 0xEF4) = (s32)arg2;
@@ -741,21 +722,13 @@ s32 func_82F01BAC(void *arg0, s32 arg1, void *arg2) {
 extern void func_8180132C(s32);
 s32 func_81801388(s32, s32);
 extern void func_81804FD0(u8 *);
-s32 func_82F00460(u8 *);
-extern void func_82F00580(u8 *);
-extern u8 D_82F02B28;
-extern u8 D_82F02F48;
-extern u8 D_82F0305C;
-extern u8 D_82F030CC;
 void func_80064D28(void);
-extern u8 D_82F032C0;
 void func_81600AF0(s32 arg0, s32 arg1, s32 arg2);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_80008514(s32);
 extern void func_8004C8C0(s32);
 extern u8 D_446E30;
-extern u8 D_82F031C8;
 u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
 extern u8 D_1000000[];
 extern u8 D_447D00[];
@@ -769,7 +742,6 @@ extern void StageFade_StartFromOpaque(s32);
 void func_81801794(void);
 extern void func_80021ED8(s32);
 s32 func_81801388(s32, s32);
-s32 func_82F00460(u8 *);
 void func_80064D28(void);
 void func_81600AF0(s32 arg0, s32 arg1, s32 arg2);
 s32 func_82F01C34(s32 arg0) {
@@ -874,7 +846,6 @@ extern void func_82F01DC4(s32, s32);
 extern void func_82F01D74(s32, s32);
 extern void func_82F01EC8(s32, s32);
 extern void main_pool_pop_state(s32);
-extern u8 D_82F032C0;
 s32 fragment8_main(s32 arg0, s32 arg1) {
     s32 state;
     s32 result;
@@ -890,4 +861,3 @@ s32 fragment8_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x544D434E);
     return 0;
 }
-#endif

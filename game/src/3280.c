@@ -1,14 +1,12 @@
 #include "global.h"
+#include "3280.h"
 
 
-#ifdef VERSION_US
 typedef struct PoolBlock3280 PoolBlock3280;
-typedef void (*PoolFunc3280)(u8 *, s32);
 struct PoolBlock3280 { PoolBlock3280 *prev; PoolBlock3280 *next; PoolFunc3280 func; s32 arg; };
 typedef struct PoolState3280 { s32 freeSpace; PoolBlock3280 *listHeadL; PoolBlock3280 *listHeadR; struct PoolState3280 *prev; } PoolState3280;
 typedef struct Pool3280 { OSMesg msgs[1]; OSMesgQueue queue; s32 available; PoolBlock3280 *start; PoolBlock3280 *end; PoolBlock3280 *listHeadL; PoolBlock3280 *listHeadR; PoolState3280 *mainState; } Pool3280;
 extern u8 D_800CCDB0[];
-extern OSMesgQueue D_800CCDB4;
 #define POOL3280 (*(Pool3280 *)D_800CCDB0)
 #define POOL_ALIGN16(v) (((v) + 0xF) & ~0xF)
 void main_pool_init(void *arg0, void *arg1) {
@@ -154,7 +152,6 @@ u8 *main_pool_realloc(u8 *arg0, u32 arg1)
   return newaddr;
 }
 
-extern s32 D_800CCDCC;
 s32 main_pool_get_available(void) {
     s32 value = D_800CCDCC - 0x10;
 
@@ -269,4 +266,3 @@ u8 *main_pool_set_func(u8 *arg0, s32 arg1, s32 arg2) {
 s32 MainPool_GetAllocationSize(u8 *arg0) { return *(s32 *)(arg0 - 0xC) - (s32)arg0; }
 
 extern u8 D_800CCDB0[]; u8 *func_80002DF0(void) { return D_800CCDB0; }
-#endif

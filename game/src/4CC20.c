@@ -1,15 +1,12 @@
 #include "global.h"
 #include "color_adjustment.h"
 #include <stdarg.h>
+#include "4CC20.h"
 
-
-#ifdef VERSION_US
 s32 BinArchive_Open(s32, s32, s32, s32);
 extern void func_800049B8(s32);
 void *func_80004B4C(s32, s32);
 s32 func_800356CC(s32);
-extern s32 D_80097124;
-extern s32 D_80097128;
 void func_8004C020(void) {
     s32 sp1C;
     s32 temp_v0;
@@ -31,11 +28,6 @@ extern u8* main_pool_set_func(u8*, s32, s32);
 extern s32 D_80097120;
 extern void Fragment_Load(s32, void *, void *);
 extern u8 D_81000000[];
-typedef struct TextureSelectionState {
-    /* 0x00 */ s16 index;
-    /* 0x02 */ s16 spacing;
-    /* 0x04 */ u8* texture;
-} TextureSelectionState;
 extern TextureSelectionState D_80128080;
 extern u8 fragment26_ROM_START[];
 extern u8 fragment27_ROM_START[];
@@ -163,7 +155,6 @@ extern s32 D_80097120; s32 func_8004C54C(s32 index,s32 value){s32 result=0; s32 
 
 extern s32 D_80097120; s32 func_8004C594(s32 index,s32 value){s32 result=0; s32 ptr=D_80097120; if(ptr!=0&&*(s32*)((u8*)(u32)ptr+8)!=0&&index>0&&index<10&&value>=0){*(s32*)((u8*)(u32)ptr+index*4+0x2C)=value; result=1;} return result;}
 
-extern char D_800A4520[];
 extern s32 D_80097120;
 void func_8004C5E0(s8* output, s32 capacity, s8* input) {
     s8* number;
@@ -362,13 +353,6 @@ extern Gfx *D_800D0510;
 extern void func_800459AC(u8*, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // Texture data begins after this eight-byte header; CI palettes follow the pixels.
-typedef struct TextureRenderHeader {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} TextureRenderHeader;
 
 s32 func_8004CB7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, TextureRenderHeader *arg4, s32 arg5, s32 arg6, s32 arg7) {
     s32 result;
@@ -678,9 +662,6 @@ void PokeIcon_AdjustImageColors(u16* arg0, s32 a1, S1_arg1_func_80010CA8 arg2) {
     // clang-format on
 }
 
-typedef struct Result_8004B9E0 {
-    s32 value;
-} Result_8004B9E0;
 typedef union ResourceIconTint {
     S1_arg1_func_80010CA8 tint;
     Result_8004B9E0 result;
@@ -1072,4 +1053,3 @@ u8* func_8004E0F0(u8* destination, s32 id, s32 index) {
     }
     return destination;
 }
-#endif

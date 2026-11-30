@@ -1,10 +1,9 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment33.h"
 extern s32 D_8800687C;
 
 
-#ifdef VERSION_US
-extern s32 D_884017E4;
 s32 func_88400020(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
         D_884017E4 = arg1;
@@ -74,40 +73,9 @@ void ModelPreview_UpdateAutoRotation_fragment33(void *state) {
 }
 /* mkdraft:ModelPreview_UpdateAutoRotation_fragment33 end */
 
-extern void ModelPreview_UpdateAutoRotation_fragment33(void *);
 // Preview state for fragment 33. Offsets 0x00-0x2F follow the ModelPreviewState layout that
 // ModelPreview_Create initializes; func_88401364 performs the same initialization inline.
 //@src/43700.c
-typedef struct unk_D_884017E0 {
-    /* 0x00 */ u16 flags;
-    /* 0x02 */ u16 clearColor;
-    /* 0x04 */ s16 width;
-    /* 0x06 */ s16 height;
-    /* 0x08 */ void *callback;
-    /* 0x0C */ s16 countdown;
-    /* 0x0E */ s16 rotationStep;
-    /* 0x10 */ f32 scale;
-    /* 0x14 */ s32 resource;
-    /* 0x18 */ u8 *layout;
-    /* 0x1C */ u8 *model;
-    /* 0x20 */ u8 *image;
-    /* 0x24 */ u8 *depth;
-    /* 0x28 */ u16 selectionFlags;
-    /* 0x2C */ u32 selectionValue;
-    /* 0x30 */ u8 unk_30;
-    /* 0x31 */ u8 unk_31;
-    /* 0x32 */ u16 species; // passed to func_80042FE4, which calls ModelPreview_SetSelection
-    /* 0x34 */ s8 unk_34;
-    /* 0x35 */ s8 unk_35;
-    /* 0x38 */ s32 unk_38;
-    /* 0x3C */ s16 unk_3C;
-    /* 0x3E */ s16 unk_3E;
-    /* 0x40 */ s16 unk_40;
-    /* 0x42 */ s16 unk_42;
-    /* 0x44 */ s16 unk_44;
-    /* 0x46 */ s16 unk_46;
-    /* 0x48 */ s16 unk_48; // func_884001CC reloads countdown from this after manual rotation
-} unk_D_884017E0; // size = 0x4C
 
 extern unk_D_884017E0 *D_884017E0;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
@@ -283,8 +251,6 @@ extern s32 func_80001FF0(void);
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
-extern void func_88400610(void);
-extern f32 D_884017D0;
 void func_88400F48(void) {
     s32 count;
     s32 i;
@@ -307,15 +273,9 @@ extern void func_800226C0(s32);
 extern void func_80026068(u32);
 extern s32 func_80026098(void);
 extern void func_80064D28(void);
-extern void func_88400610(void);
 
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-} PreviewRotation;
 
-extern PreviewRotation D_800948DC;
+extern Vec3s D_800948DC;
 
 // Species preview loop. Button input is ignored while the GB audio channel mask is nonzero
 // and for three more frames after it becomes 0; then B (0x4000) queues sound 0x48 and exits,
@@ -354,7 +314,7 @@ void func_8840104C(void) {
             }
             D_884017E0->countdown = 0;
             D_884017E0->rotationStep = 256;
-            *(PreviewRotation *)(D_884017E0->model + 0x1E) = D_800948DC;
+            *(Vec3s *)(D_884017E0->model + 0x1E) = D_800948DC;
         }
         func_88400610();
     } while (exitRequested == 0);
@@ -363,10 +323,8 @@ void func_8840104C(void) {
 
 extern s32 func_80001FF0(void);
 extern void func_80064D28(void);
-extern void func_88400610(void);
 extern void func_88600020(void *);
 extern void StageFade_StartFromTransparent(s32);
-extern f32 D_884017D4;
 void func_88401200(void) {
     u16 count;
     s32 i;
@@ -392,7 +350,6 @@ void func_88401200(void) {
     func_88600020(D_884017E0);
 }
 
-extern u8 D_88401740;
 extern s32 D_80128C64;
 extern void func_8004C4B0(s32);
 extern void func_8004C8C0(s32);
@@ -490,9 +447,6 @@ extern s32 D_8800687C;
 extern void Font_EnableLineBreak(void);
 extern void func_88401364(s32);
 extern void func_80008514(s32);
-extern void func_88400F48(void);
-extern void func_8840104C(void);
-extern void func_88401200(void);
 extern void func_80008574(void);
 extern void Util_Free(void *);
 extern void func_80047610(void);
@@ -520,4 +474,3 @@ s32 fragment33_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x5A4F4F4D);
     return 0;
 }
-#endif

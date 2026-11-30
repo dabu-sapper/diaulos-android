@@ -1,10 +1,7 @@
 #include "229E0.h"
+#include "audio_cue_dispatch.h"
 
-#ifdef VERSION_US
 
-extern u8 D_800901B0;
-extern u8 D_800901B4;
-extern u32 D_800901B8;
 extern u8 D_80090BAC;
 extern u32 func_800194A0(void);
 extern void func_80025294(s32, s32, s32);
@@ -272,4 +269,3 @@ default: return;
 }
 D_800901B8 = arg0;
 }
-#endif

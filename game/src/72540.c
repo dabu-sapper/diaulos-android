@@ -1,7 +1,7 @@
 #include "global.h"
+#include "72540.h"
 
 
-#ifdef VERSION_US
 extern s32 MainPool_AllocAligned(s32, s32, s32);
 extern void _bzero(s32, s32);
 s32 func_80071940(s32 arg0, s32 arg1) {
@@ -79,4 +79,3 @@ s32 func_80071ADC(s32 arg0, s32 arg1) {
     }
     return 0;
 }
-#endif

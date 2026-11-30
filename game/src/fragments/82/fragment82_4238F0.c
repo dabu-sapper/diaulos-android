@@ -1,38 +1,16 @@
 #include "global.h"
+#include "fragment82.h"
 
-
-#ifdef VERSION_US
-typedef struct Fragment82MenuLabels { u8 kind, selection, first_text, second_text; } Fragment82MenuLabels;
-
-typedef struct Fragment82Rectangle { s16 x, y, width, height; } Fragment82Rectangle;
 
 /* Shared clipping rectangle, loaded as four halfwords by the draw traversal. */
-typedef struct Fragment82GlobalState {
-    s16 x, y;
-    u16 width, height;
-} Fragment82GlobalState;
 extern Fragment82GlobalState D_82D07198;
 
-typedef struct Fragment82MenuColor { u8 r, g, b, a; } Fragment82MenuColor;
-typedef struct Fragment82MenuRow {
-    u8 kind, index;
-    s16 start_x, start_y, delta_x, delta_y;
-    u8 flags, phase, timer, unk_0D[3];
-    void *data;
-    s16 x, y;
-    u16 width, height;
-    u8 unk_1C[4];
-    Fragment82MenuColor primary, secondary;
-} Fragment82MenuRow;
 extern void func_82D00020(u8);
-extern void func_82D067A0(u8 *);
-extern void func_82D05BD8(u8 *);
 extern void func_82D02B44(s16, s16, u16, u16);
 extern Fragment82MenuRow D_82D06FB4[11];
 extern Fragment82Rectangle D_82D0716C, D_82D07174, D_82D0717C;
-extern u8 D_82D07190;
 extern u8 D_82D07184, D_82D07188, D_82D0718C, D_82D07194;
-extern Fragment82MenuColor D_82D06F90, D_82D06F94, D_82D06F98, D_82D06F9C;
+extern Color_RGBA8 D_82D06F90, D_82D06F94, D_82D06F98, D_82D06F9C;
 
 extern Gfx* D_800D0510;
 void ParticleGfx_SetPrimColor_fragment82(u8 r, u8 g, u8 b, u8 a) {
@@ -103,7 +81,6 @@ extern s32 func_8004CA4C(u8 *);
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern int func_80044270(s32, s32, int, int, int, int, int, int, int);
-extern Gfx D_82D07210[];
 void func_82D02DA8(void *arg0) {
     u8 *asset;
     s32 image_width;
@@ -235,10 +212,7 @@ void func_82D039E4(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     func_82D03598(arg0, arg1, arg2, arg3);
 }
 
-extern u8 D_82D07248[];
-extern void ParticleGfx_SetPrimColor_fragment82(u8 r, u8 g, u8 b, u8 a);
 extern void func_82D02D5C(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
-extern void func_82D039E4(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
 void func_82D03A5C(s16 arg0, s16 arg1, u16 arg2, f32 arg3) {
     s32 x;
     if (arg2 < 0x14) {
@@ -253,7 +227,6 @@ void func_82D03A5C(s16 arg0, s16 arg1, u16 arg2, f32 arg3) {
 }
 
 extern f32 D_80087E50[];
-extern u16 D_82D07280;
 extern void func_82D02D5C(s16, s16, u16, u16);
 void func_82D03BEC(s16 arg0, s16 arg1, u16 arg2) {
     s32 sp34;
@@ -263,7 +236,6 @@ void func_82D03BEC(s16 arg0, s16 arg1, u16 arg2) {
     func_80044270(arg0, (s16)(arg1 + arg2 + sp34), 0x20, 0xA, 0, 0x120, 0x400, -0x400, 0);
 }
 
-extern u8 D_82D071D8[];
 extern Gfx D_80094DE0[];
 extern void Ui_DrawAnimatedTextureMarker(s32, s32);
 extern void func_80049064(s32, s32, s32, s32);
@@ -272,7 +244,6 @@ extern void func_800498C4(void);
 extern s32 func_8004C874(s32, s32);
 extern void func_800499EC(void);
 extern void func_8004972C(s32, s32, s32, s32);
-extern u8 D_82D06FA0[];
 extern u16 D_82D23D90, D_82D23D92, D_82D23D94;
 extern u8 D_82D07310[], D_82D07318[], D_82D07320[], D_82D07324[];
 extern void func_800495BC(s32, s32, s32, s32);
@@ -283,13 +254,6 @@ extern void func_8004AF18(s32, s32);
 extern s32 func_8004C594(s32, s32);
 extern void func_8004C8A0(u8 *, s32, s32, s32);
 extern void func_82D03BEC(s16, s16, u16);
-typedef struct {
-    u32 a : 2;
-    u32 bit29 : 1;
-    u32 b : 2;
-    u32 bit26 : 1;
-    u32 rest : 26;
-} Fragment82Flags;
 // Scissored fill rect with each corner clamped at 0, comparing the base value (v > -off) like retail.
 #define SCIS_CLAMP(v, off) ((v) > -(off) ? (v) + (off) : 0)
 #define SCIS_RECT(x0, ox0, y0, oy0, x1, ox1, y1, oy1)                                          \
@@ -494,7 +458,6 @@ skip:
 }
 
 extern u16 D_82D23D98[2], D_82D23D9A;
-extern u8 D_82D071D8[];
 extern void func_8004989C(s32);
 extern void Ui_DrawAnimatedTextureMarker(s32, s32);
 extern void func_80049064(s32, s32, s32, s32);
@@ -593,17 +556,13 @@ void func_82D04C44(void *arg0) {
     }
 }
 
-extern Fragment82MenuColor D_82D06FA4, D_82D06FA8, D_82D06FAC, D_82D06FB0;
+extern Color_RGBA8 D_82D06FA4, D_82D06FA8, D_82D06FAC, D_82D06FB0;
 extern Gfx D_80094DE0[];
 extern Gfx D_80094E38[];
-extern void func_82D02AC8(u16 arg0, u16 arg1, u16 arg2, u16 arg3);
 extern void func_8004D878(void *, u16, s32);
 extern void func_8004D998(s32, s32, void *, s32, s32);
 extern s32 func_800647C8(s32);
 extern void func_8004B314(s32, s32, s32, s32);
-extern void func_82D03144(s16 x, s16 y, u16 width, u16 height);
-extern void func_82D0396C(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
-extern void func_82D03A5C(s16 arg0, s16 arg1, u16 arg2, f32 arg3);
 #define SCIS_RECT_G(pkt, ulx, uly, lrx, lry) \
 { \
     g = (Gfx *)(pkt); \
@@ -622,29 +581,6 @@ extern void func_82D03A5C(s16 arg0, s16 arg1, u16 arg2, f32 arg3);
     g->words.w0 = (_SHIFTL(G_FILLRECT, 24, 8) | _SHIFTL(MAX((lrx), 0), 14, 10) | _SHIFTL(((uly) > -(h) ? (uly) + (h) : 0), 2, 10)); \
     g->words.w1 = (_SHIFTL(MAX((ulx), 0), 14, 10) | _SHIFTL(MAX((uly), 0), 2, 10)); \
 }
-typedef struct G82Group {
-    s32 active;
-    u8 flags;
-    u8 present[6];
-    u8 pad0B;
-    u16 ids[6];
-    u16 prev[6];
-    u8 pad24[4];
-    u8 img[6][0xC80];
-} G82Group;
-typedef struct G82Data {
-    s16 scroll;
-    u8 pad2[2];
-    u16 value4;
-    u8 pad6[6];
-    s8 col;
-    s8 row;
-    s8 top;
-    u8 padF[0x10E - 0xF];
-    u8 start;
-    u8 pad10F;
-    G82Group groups[6];
-} G82Data;
 void func_82D04DC8(Fragment82MenuRow *row) {
     G82Group *grp;
     s32 k;
@@ -768,9 +704,8 @@ void func_82D04DC8(Fragment82MenuRow *row) {
 }
 
 
-extern Fragment82MenuColor D_82D06FA4;
+extern Color_RGBA8 D_82D06FA4;
 extern Gfx D_80094DE0[];
-extern void func_82D02AC8(u16 arg0, u16 arg1, u16 arg2, u16 arg3);
 extern void func_82D02B44(s16 x, s16 y, u16 width, u16 height);
 void func_82D0599C(void *arg0) {
     Fragment82MenuRow *row = arg0;
@@ -794,10 +729,6 @@ void func_82D0599C(void *arg0) {
     func_82D02B44(D_82D07198.x, D_82D07198.y, D_82D07198.width, D_82D07198.height);
 }
 
-extern void func_82D03CC0(Fragment82MenuRow *);
-extern void func_82D049A0(void *);
-extern void func_82D04DC8(Fragment82MenuRow *);
-extern void func_82D0599C(void *);
 void func_82D05BD8(u8 *row) {
     if (row != 0 && (row[0xA] & 1)) {
         switch (row[0]) {
@@ -825,7 +756,6 @@ void func_82D05C90(void) {
 }
 
 extern u8 D_82D07184;
-typedef struct { u8 pad0[2]; s16 value2; u8 pad4[2]; s16 value6; u8 pad8[2]; u8 flagsA; u8 valueB; u8 countC; u8 padD[7]; s16 output14; } Fragment82BaseRateState;
 void func_82D05CF4(Fragment82BaseRateState *arg0) {
     if (D_82D07184 >= arg0->countC) {
         arg0->flagsA |= 1;
@@ -833,7 +763,6 @@ void func_82D05CF4(Fragment82BaseRateState *arg0) {
     }
 }
 
-extern u8 D_82D06F9B;
 void func_82D05D74(u8 *arg0) {
     typedef struct { u8 pad0[6]; s16 value6; u8 pad8[2]; u8 flagsA; u8 valueB; u8 countC; u8 padD[0x16]; u8 output23; u8 pad24[3]; u8 output27; } LocalRateState;
     LocalRateState *s = (LocalRateState *)arg0;
@@ -850,7 +779,6 @@ void func_82D05D74(u8 *arg0) {
 }
 
 extern u8 D_82D07188;
-typedef struct { u8 pad0[6]; s16 value6; u8 pad8[2]; u8 flagsA; u8 valueB; u8 countC; u8 padD[7]; s16 output14; } Fragment82State;
 void func_82D05E38(Fragment82State *arg0) {
     if (D_82D07188 >= arg0->countC) {
         arg0->flagsA |= 1;
@@ -858,8 +786,6 @@ void func_82D05E38(Fragment82State *arg0) {
     }
 }
 
-extern u8 D_82D06F97;
-typedef struct { u8 pad0[6]; s16 value6; u8 pad8[2]; u8 flagsA; u8 valueB; u8 countC; u8 padD[0x16]; u8 output23; } Fragment82RateState;
 void func_82D05EB4(Fragment82RateState *arg0) {
     if (D_82D07188 >= arg0->countC) {
         if (arg0->countC == 0) {
@@ -954,7 +880,6 @@ void func_82D0639C(u8 *arg0) {
 }
 
 extern u8 D_82D07194;
-typedef struct { u8 pad0[2]; s16 value2; u8 pad4[2]; s16 value6; u8 pad8[2]; u8 flagsA; u8 valueB; u8 countC; u8 padD[7]; s16 output14; u8 pad16[2]; s16 value18; } Fragment82OffsetState;
 void func_82D06488(Fragment82OffsetState *arg0) {
     if (D_82D07194 >= arg0->countC) {
         arg0->flagsA |= 1;
@@ -967,8 +892,6 @@ void func_82D06488(Fragment82OffsetState *arg0) {
     }
 }
 
-extern void func_82D05F30(u8 *arg0);
-extern void func_82D0639C(u8 *arg0);
 void func_82D06514(u8 *arg0) {
     s32 count;
 
@@ -996,10 +919,6 @@ void func_82D06514(u8 *arg0) {
     }
     arg0[0xC] = count - 1;
 }
-extern void func_82D05D74(u8 *);
-extern void func_82D06040(u8 *);
-extern void func_82D05EB4(Fragment82RateState *arg0);
-extern void func_82D06488(Fragment82OffsetState *arg0);
 void func_82D065C0(u8 *arg0) {
     s32 count;
 
@@ -1216,7 +1135,6 @@ void func_82D06B34(u8 index, u8 phase, s32 delay) {
     }
 }
 
-extern u8 D_82D06FC4[];
 void func_82D06C9C(u8 arg0, s32 arg1) { *(s32 *)(D_82D06FC4 + (arg0 * 0x28)) = arg1; }
 
 void func_82D06CC0(Fragment82MenuRow *row) {
@@ -1233,12 +1151,9 @@ void func_82D06CC0(Fragment82MenuRow *row) {
 }
 
 extern u16 D_82D23D90, D_82D23D92, D_82D23D94;
-extern char D_82D0732C[];
 extern s32 func_80049148(s32, s32, void *);
 extern s32 func_800472E0(void *);
 extern void func_8004C09C(s32);
-extern void func_82D02C98(void);
-extern void func_82D02D00(void);
 void func_82D06D50(void) {
     s32 width, height;
     Fragment82MenuRow *rows;
@@ -1268,4 +1183,3 @@ void func_82D06D50(void) {
     D_82D06FB4[0].flags |= 1;
     D_82D06FB4[1].flags |= 1;
 }
-#endif

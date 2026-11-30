@@ -1,19 +1,14 @@
 #include "global.h"
+#include "fragment40.h"
 
 extern u32 Credits_RandomRange(u32);
 
 
-#ifdef VERSION_US
 /* mkdraft:func_88B00020 begin */
-extern u8 D_88B05810[];
-extern void *D_88B05F60;
 extern s32 func_80023110();
 extern s32 func_8004C54C(s32 index, s32 value);
 extern void *func_8004C874(s32 arg0, s32 arg1);
 extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_88B04170(void *arg0, s8 *arg1, s32 arg2);
-
-
 
 
 void func_88B00020(s16 arg0) {
@@ -80,13 +75,6 @@ void func_88B00020(s16 arg0) {
 }
 /* mkdraft:func_88B00020 end */
 
-extern void *D_88B05F60;
-typedef struct {
-    s16 x;
-    s16 y;
-    u16 w;
-    u16 h;
-} Func88B00288Rect;
 void func_88B00288(Func88B00288Rect *arg0, Func88B00288Rect *arg1, s32 arg2) {
     f32 scale;
     f32 value;
@@ -128,17 +116,6 @@ extern void func_800226C0(s32);
 // func_88C00AB0, whose asm is at asm/us/nonmatchings/fragments/41/fragment41_code/
 // func_88C00AB0.s, runs the same cascade on the clock at D_88C01A60.
 // unkC (a u16 at 0x28) is also read by func_88B01C54 in this file for its alpha ramp.
-typedef struct {
-    u8 unk0[2];
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
-    u16 pad06;
-    u32 unk8;
-    u16 unkC;
-} Func88B003B0State;
-
 
 
 void func_88B003B0(s32 arg0) {
@@ -263,24 +240,17 @@ void func_88B00700(s16 *arg0) {
 extern s8 D_88006868;
 extern s32 D_88B05F64;
 extern s16 D_88B05F6C;
-extern s32 D_88B05F70;
 extern s8 D_8800EF40;
 extern s8 D_8800EF41;
-extern s32 func_88B04950(void);
 extern s32 func_8005A228(s8);
 extern s32 func_88B04420(void);
 
 extern u8 func_8005E03C(s32);
 extern s32 func_88B04A08(u16);
-extern void func_88B05650(s16 *);
 extern s32 func_88B0552C(u16, s32, s32, s32);
-extern s32 func_88B041C4(u8 *);
 extern s32 func_88B04BB4(void);
 extern s32 func_8005F9A4(s32, u16);
 extern s32 func_88B048C4(void);
-void func_88B00288(Func88B00288Rect *arg0, Func88B00288Rect *arg1, s32 arg2);
-void func_88B00690(s16 *arg0);
-void func_88B00700(s16 *arg0);
 
 #define ST(t, o) (*(t *)((u8 *)D_88B05F60 + (o)))
 
@@ -524,19 +494,9 @@ void func_88B007A0(void) {
     }
 }
 
-typedef float S1_MtxF_t[4][4];
-typedef union {
-    S1_MtxF_t mf;
-    struct {
-        float xx, yx, zx, wx,
-              xy, yy, zy, wy,
-              xz, yz, zz, wz,
-              xw, yw, zw, ww;
-    };
-} S1_MtxF;
 void MathUtil_BuildTransformMtx_fragment40(Mtx* arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9,
                    f32 argA) {
-    S1_MtxF sp20;
+    MtxF sp20;
 
     guRotateF(sp20.mf, arg4, arg5, arg6, arg7);
 
@@ -566,8 +526,6 @@ extern void *Gfx_AllocDisplayList(s32);
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);
-extern Vtx D_88B05AF0[];
-
 
 
 void func_88B010A0(f32 arg0, s32 arg1) {
@@ -701,10 +659,8 @@ void func_88B01824(s32 x, s32 y, s32 width, s32 height) {
 /* mkdraft:func_88B01824 end */
 
 /* mkdraft:func_88B01A60 begin */
-extern u8 D_88B05B30[];
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern Gfx * D_800D0510;
-
 
 
 void func_88B01A60(u8 *tex, s32 left, s32 top, s32 width, s32 height) {
@@ -725,11 +681,9 @@ void func_88B01A60(u8 *tex, s32 left, s32 top, s32 width, s32 height) {
 }
 /* mkdraft:func_88B01A60 end */
 
-extern u8 D_88B05B60[];
 extern s32 func_80001FF0(void);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern Gfx * D_800D0510;
-extern void * D_88B05F60;
 void func_88B01C54(u8 *tex0, u8 *tex1, s32 left, s32 top, s32 width, s32 height) {
     Gfx *gfx;
     s32 x;
@@ -756,17 +710,10 @@ void func_88B01C54(u8 *tex0, u8 *tex1, s32 left, s32 top, s32 width, s32 height)
     }
 }
 
-extern u8 D_88B05B90[];
-extern u8 D_88B05B94[];
-extern u8 D_88B05B98[][3];
-extern u8 D_88B05BB0[][3];
-extern u16 D_88B05BC8[];
-extern u8 D_88B05BD8[];
 extern u8 D_8800686C;
 extern s8 D_88006868;
 extern s32 D_8800687C;
 extern u8 D_8800686D[];
-extern u16 D_8800686A;
 extern s8 D_8800EF40;
 extern Gfx D_80094E00[];
 extern Gfx D_80094E38[];
@@ -1057,9 +1004,7 @@ void func_88B038E8(void) {
 
 extern void func_800226C0(s32);
 extern void func_80064D28(void);
-extern void func_88B007A0(void);
 extern void func_88B01FE0(s32);
-extern void *D_88B05F60;
 extern s8 D_8800EF40;
 void func_88B039E4(void) {
     func_800226C0(4);
@@ -1096,14 +1041,11 @@ void func_88B03A70(void) {
 
 extern s8 D_88006868;
 extern u8 D_8800686D[];
-extern void *D_88B05F60;
 extern s32 D_8800ECC0;
 extern s32 D_8800ECC4;
 extern s32 D_88B05F64;
-extern s32 D_88B05F68;
 extern s16 D_88B05F6C;
 extern s16 D_88B05F6E;
-extern s32 D_88B05F70;
 extern s32 func_80001FF0(void);
 extern void func_80057908(u8);
 extern void func_8005A014(s32);
@@ -1120,14 +1062,10 @@ extern s32 func_8004D690(s32);
 extern s32 func_800635E0(s32);
 extern s32 func_800562B8(s32);
 extern void func_81C007A4(u8, u16);
-extern void func_88B04724(void);
 extern s32 func_88B04ADC(u16);
 extern s32 func_88B04C38(u16);
 extern void func_88004014(void);
 extern void *Util_Malloc(s32);
-
-
-
 
 
 void func_88B03B78(s32 arg0)
@@ -1249,9 +1187,6 @@ extern void func_8004C09C(s32);
 extern s32 func_80047588(s32, s32);
 extern void func_88B03B78(s32);
 extern void func_80008514(s32);
-extern void func_88B038E8(void);
-extern void func_88B039E4(void);
-extern void func_88B03A70(void);
 extern void func_80008574(void);
 extern s32 func_88B0552C(u16, s32, s32, s32);
 extern void GbTower_StartPortSession(s8, s32);
@@ -1260,8 +1195,6 @@ extern void func_80047610(void);
 extern void func_8004C398(void);
 extern void Gfx_FreeDisplayListBuffers(void);
 extern void func_80057944(u8);
-extern void *D_88B05F60;
-extern s32 D_88B05F68;
 extern s8 D_88006868;
 extern s32 D_8800687C;
 s32 fragment40_main(s32 arg0, s32 arg1) {
@@ -1316,7 +1249,6 @@ extern s32 func_8003514C(void);
 extern void func_800226C0(s32);
 
 
-
 s32 func_88B041C4(u8 *arg0) {
     s32 result;
     u8 value;
@@ -1359,4 +1291,3 @@ s32 func_88B041C4(u8 *arg0) {
     return result;
 }
 /* mkdraft:func_88B041C4 end */
-#endif

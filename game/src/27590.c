@@ -1,22 +1,14 @@
 #include "229E0.h"
+#include "27590.h"
 
-#ifdef VERSION_US
 
 // Sounds per bank, summed by Audio_BuildAndDispatchSoundEvent.
 const u8 D_800A3990[] = { 8, 15, 18, 12, 8, 11, 13, 6, 26, 12, 12, 7, 25 };
 
 extern u32 func_800194A0(void);
 
-typedef struct {
-    u8 unk_00;  /* upper limit of result: the loop stops once result passes it */
-    u8 unk_01;
-    u16 unk_02; /* scaled by the random draw to form the loop's sum target */
-} AudioTuneRecord_80026990;
 
 extern AudioTuneRecord_80026990 D_800918DC[];
-extern u16 D_80091814[];        /* per-index weights accumulated into sum */
-extern f32 D_800918BC[4][2];    /* per-column (arg0 & 3) scale bases, 8-byte stride */
-extern f32 D_800918C0[4][2];    /* second scale table read when the draw is >= 0x3FFF */
 
 /* Selects a weighted result for one of the audio columns in arg0's low two bits.
    The fourth random draw picks which of the two scale tables is used, then the
@@ -228,7 +220,6 @@ u8 Audio_FindLowestPriorityChannel(AudioChannelGroup *state, u8 channel) {
     return best;
 }
 
-void func_80027634(void);
 
 void func_80027490(void) {
     u8 i;
@@ -353,7 +344,6 @@ extern void func_80027F4C(void);
 #endif
 
 
-
 void func_8002781C(u16 arg0, u8 arg1, void *arg2) {
     AudioChannelEvent event;
 
@@ -377,8 +367,6 @@ void func_8002781C(u16 arg0, u8 arg1, void *arg2) {
             return;
     }
 }
-
-
 
 
 void func_800278C0(u16 channel, u8 type, void *resource, f32 pitch) {
@@ -600,4 +588,3 @@ void func_80028118(u8 arg0) {
     D_80090BB4 = arg0 + 1;
 }
 
-#endif

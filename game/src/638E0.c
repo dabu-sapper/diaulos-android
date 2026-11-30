@@ -1,9 +1,8 @@
 #include "global.h"
+#include "638E0.h"
 
 
-#ifdef VERSION_US
 extern s32 func_8004C874(s32, s32);
-extern void *D_800A5080;
 s32 *func_80062CE0(u8 arg0) {
     s32 *temp_v0;
     s32 *var_v1;
@@ -27,7 +26,6 @@ u8 func_80062DD4(u8 arg0) { extern u8 D_8009782D[]; if (arg0 > 0 && arg0 < 0xFC)
 
 u8 func_80062E10(u8 arg0) { extern u8 D_8009782E[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009782E[arg0 * 6]; return 0; }
 
-extern u8 D_8009782E[];
 u8 func_80062E4C(u8 arg0) {
     s32 temp_a0;
     u8 temp_a1;
@@ -111,4 +109,3 @@ s32 func_80063044(u8 arg0) {
 }
 
 extern u8 func_80062D98(u8);s32 func_800630C0(u8 arg0){return func_80062D98(arg0)<0x14;}
-#endif

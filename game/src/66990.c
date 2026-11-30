@@ -1,8 +1,6 @@
 #include "global.h"
+#include "66990.h"
 
-
-#ifdef VERSION_US
-extern s32 D_8009DEC0;
 
 void func_80065D90(s32 arg0) {
     D_8009DEC0 = arg0;
@@ -10,13 +8,11 @@ void func_80065D90(s32 arg0) {
 
 extern u8 D_81600000[];
 extern u8 D_81800000[];
-extern u8 D_82100000[];
 
 extern u8 fragment11_ROM_START[];
 extern u8 fragment12_ROM_START[];
 extern u8 fragment4_ROM_START[];
 extern u8 fragment5_ROM_START[];
-extern u8 fragment25_ROM_START[];
 extern u8 fragment26_ROM_START[];
 
 extern void func_80057944(u8);
@@ -79,5 +75,4 @@ void func_80065D9C(void) {
 
     main_pool_pop_state(0x70736C64);
 }
-#endif
 

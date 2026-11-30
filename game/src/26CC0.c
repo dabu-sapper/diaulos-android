@@ -1,12 +1,7 @@
 #include "229E0.h"
+#include "26CC0.h"
 
-#ifdef VERSION_US
 
-extern s32 D_80090B94;
-extern s32 D_80090B98;
-extern s32 func_800265B0(u32 arg0, s32 arg1);
-
-extern s32 D_80090B5C;
 extern s32 func_80018B78(s32 arg0);
 extern void func_8002AAFC(s32);
 void func_800260C0(s32 kind, s32 category, s32 request) {
@@ -318,4 +313,3 @@ void func_80026938(u16 arg0) {
     D_80090B70 = entry->first;
 }
 
-#endif

@@ -1,10 +1,8 @@
 #include "global.h"
+#include "8470.h"
 
 
-#ifdef VERSION_US
-extern s32 D_800D0554;
 extern Gfx *D_800D0510;
-extern Gfx D_800872D8[];
 void StageFade_Update(void) {
     u8 alpha, red, green, blue;
     if (((u8 *)(u32)D_800D0554)[0x11] != 0) {
@@ -106,8 +104,6 @@ extern void GfxImage_ResetCurrent(void);
 extern s32 func_8000339C(void);
 extern void Memmap_SetSegmentMap(s32, s32, s32);
 extern void func_80002178(void *);
-extern void Gfx_SetDefaultRenderState(void);
-extern void Gfx_SetDefaultGeometryState(void);
 void func_80007E18(void) {
     GfxImage_ResetCurrent();
     Memmap_SetSegmentMap(0, 0x80000000, func_8000339C());
@@ -116,21 +112,14 @@ void func_80007E18(void) {
     Gfx_SetDefaultGeometryState();
 }
 
-extern Mtx D_800D0558;
-extern Mtx D_80087238;
-extern Vp D_80087278;
-extern Vp D_80087288;
-extern s32 D_80087230;
 extern s32 D_80087234;
 extern void GfxImage_SetRenderTarget(Gfx **, s32);
 extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
-extern void StageFade_Update(void);
 extern void func_8000B0F0(void);
 extern void TextRenderer_FlushQueuedStrings(Gfx **, s32);
 extern void draw_profiler(s32);
 extern void func_800034E4(Gfx **);
 extern u32 Gfx_AllocDisplayList(s32);
-extern s32 StageContext_IsHighResolution(void);
 void StageLoader_SetupFrame(void) {
     GfxImage_SetRenderTarget(&D_800D0510, ((s32 *)((u8 *)(u32)D_800D0554 + 0x18))[*(s8 *)((u8 *)(u32)D_800D0554 + 0x16)]);
     guOrtho(&D_800D0558, 0.0f, 320.0f, 0.0f, 240.0f, -2.0f, 2.0f, 1.0f);
@@ -157,10 +146,6 @@ void StageLoader_SetupFrame(void) {
 
 void StageLoader_SwapDisplayListAndReset(void) { Gfx_SwapDisplayListBuffer(); func_80007E18(); }
 
-extern s32 D_800D0540;
-extern s32 D_800D0544;
-extern s32 D_800D0548;
-extern void StageLoader_SetupFrame(void);
 extern void Gfx_GetDisplayListRange(void **, s32 *);
 void StageLoader_BeginFrame(void) {
     u8 *context;
@@ -180,7 +165,6 @@ void StageLoader_BeginFrame(void) {
     }
 }
 
-extern void BgStage_DrawFrame(void);
 void func_80008188(void) {
     typedef struct { s16 width, height; s16 left, right, top, bottom; } ClearFrameRect;
     BgStage_DrawFrame();
@@ -194,14 +178,6 @@ void func_80008188(void) {
     gDPSetCycleType(D_800D0510++, G_CYC_1CYCLE);
 }
 
-typedef struct {
-    s16 width, height, left, right, top, bottom;
-    s8 resolution, mode, imageCount, depthFlag, type;
-    u8 fadeMode, duration, progress;
-    u16 clearColor;
-    s8 currentImage, status;
-    s32 images[3];
-} StageContextRecord;
 extern s32 main_pool_alloc(s32, s32);
 extern s32 Display_GetFramebufferClearColor(void);
 extern s32 func_800071A4(s32, s32, s32, s32, s32);
@@ -290,8 +266,6 @@ void func_80008514(s32 arg0) {
     StageLoader_SwapDisplayListAndReset();
 }
 
-extern void func_80008188(void);
-extern void StageLoader_BeginFrame(void);
 extern void Display_WaitForFrames(s32);
 void func_80008574(void) {
     if (D_800D0554 != 0) {
@@ -328,7 +302,6 @@ s32 func_80008648(void) {
     return *(s8 *)((u8 *)(u32)D_800D0554 + 0x17);
 }
 
-extern void StageLoader_SwapDisplayListAndReset(void);
 void func_800086A4(s32 frames) {
     s32 *request;
     while (frames-- > 0) {
@@ -395,10 +368,6 @@ void BgStage_DrawFrame(void) {
     }
 }
 
-typedef struct {
-    u8 pad16[0x16];
-    s8 index16;
-} Func80008944State;
 s32 StageContext_GetCurrentImage(void) {
     s32 result = 0;
     if (D_800D0554 != 0) {
@@ -411,4 +380,3 @@ s32 StageContext_GetCurrentImage(void) {
 s32 func_80008970(void) { s32 value = 0; if (D_800D0554 != 0) { value = *(s8 *)((u8 *)(u32)D_800D0554 + 0x17); } return value; }
 
 s32 StageContext_IsHighResolution(void) { extern s32 D_800D0554; s32 value = 0; if (D_800D0554 != 0) { value = ((s8 *)((u8 *)(u32)D_800D0554))[0xC] == 1; } return value; }
-#endif

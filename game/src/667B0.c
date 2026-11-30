@@ -1,22 +1,11 @@
 #include "global.h"
+#include "667B0.h"
 
 
-#ifdef VERSION_US
 extern u8 fragment11_ROM_START[];
 extern u8 fragment12_ROM_START[];
 extern u8 fragment17_ROM_START[];
-extern u8 fragment18_ROM_START[];
 extern u8 D_81600000[];
-extern u8 D_82200000[];
-extern s32 D_8009DEB0;
-typedef struct {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ u16 unk_08;
-    /* 0x0A */ u8 pad_0A[0x1E];
-} Unk667B0; /* size = 0x28 */
 extern void func_80057944(u8);
 extern void main_pool_push_state(u32);
 extern void main_pool_pop_state(u32);
@@ -87,4 +76,3 @@ void Game_State02_Run(void) {
             break;
     }
 }
-#endif

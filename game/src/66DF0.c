@@ -1,21 +1,7 @@
 #include "global.h"
+#include "66DF0.h"
 
 
-#ifdef VERSION_US
-typedef struct SceneNode661F0 {
-    u8 unk_00;
-    u8 unk_01;
-    s8 unk_02;
-    u8 unk_03;
-    void *unk_04;
-    void *unk_08;
-} SceneNode661F0;
-typedef struct SceneConfig661F0 { s32 words[4]; } SceneConfig661F0;
-typedef struct SceneContext661F0 {
-    u8 unk_00[0x2C];
-    void *unk_2C;
-    SceneNode661F0 *unk_30;
-} SceneContext661F0;
 extern SceneConfig661F0 D_8009DED0;
 extern void _bzero(void *, s32);
 extern s32 main_pool_push_state(s32);
@@ -46,36 +32,11 @@ extern void func_80026938(u16);
 extern void *func_8006C664(void);
 extern void *func_8006C644(void);
 extern s32 Game_SetState(s32);
-extern u8 D_8AC00000[];
-extern u8 D_8AF00000[];
-extern u8 D_82600000[];
-extern u8 D_84200000[];
 extern u8 D_81600000[];
-extern u8 D_81400000[];
-extern u8 D_81100000[];
-extern u8 D_84100000[];
 extern u8 D_87F00000[];
-extern u8 D_8AB00000[];
 extern u8 fragment11_ROM_START[];
 extern u8 fragment12_ROM_START[];
-extern u8 fragment20_ROM_START[];
 extern u8 fragment27_ROM_START[];
-extern u8 fragment43_ROM_START[];
-extern u8 fragment44_ROM_START[];
-extern u8 fragment45_ROM_START[];
-extern u8 fragment64_ROM_START[];
-extern u8 fragment79_ROM_START[];
-extern u8 fragment80_ROM_START[];
-extern u8 fragment43_ROM_END[];
-extern u8 fragment44_ROM_END[];
-extern u8 fragment20_ROM_END[];
-extern u8 fragment80_ROM_END[];
-extern u8 fragment11_ROM_END[];
-extern u8 fragment12_ROM_END[];
-extern u8 fragment27_ROM_END[];
-extern u8 fragment79_ROM_END[];
-extern u8 fragment64_ROM_END[];
-extern u8 fragment45_ROM_END[];
 void func_800661F0(void) {
     u32 state;
     u32 mode;
@@ -190,4 +151,3 @@ void func_800661F0(void) {
     main_pool_pop_state(0x706D7063);
     Game_SetState(3);
 }
-#endif

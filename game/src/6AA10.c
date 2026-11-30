@@ -1,7 +1,7 @@
 #include "global.h"
+#include "6AA10.h"
 
 
-#ifdef VERSION_US
 void func_80069E10(void) {}
 void func_80069E10_padding(void) {}
 void func_80069E10_padding2(void) {}
@@ -19,4 +19,3 @@ void Game_State18_Run(void) {
     main_pool_pop_state(0x62747063);
     Game_SetState(2);
 }
-#endif

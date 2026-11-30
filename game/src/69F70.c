@@ -1,12 +1,6 @@
 #include "global.h"
+#include "69F70.h"
 
-
-#ifdef VERSION_US
-typedef struct SceneConfig69900 { s32 words[4]; } SceneConfig69900;
-typedef struct SceneContext69900 {
-    u8 unk_00[0x2C];
-    void *unk_2C;
-} SceneContext69900;
 
 extern SceneConfig69900 D_8009DF40;
 extern SceneContext69900 *BattleScene_ResetParticipantModelFlags(s32);
@@ -42,22 +36,10 @@ extern s32 func_8006A2F8(u16);
 extern s32 func_8006A2EC(void);
 extern s32 Game_SetState(s32);
 
-extern u8 D_82600000[];
-extern u8 D_84200000[];
 extern u8 D_81600000[];
-extern u8 D_81400000[];
-extern u8 D_81100000[];
-extern u8 D_84100000[];
-extern u8 fragment20_ROM_START[];
-extern u8 fragment21_ROM_START[];
-extern u8 fragment80_ROM_START[];
-extern u8 fragment81_ROM_START[];
 extern u8 fragment11_ROM_START[];
 extern u8 fragment12_ROM_START[];
-extern u8 fragment13_ROM_START[];
 extern u8 fragment27_ROM_START[];
-extern u8 fragment28_ROM_START[];
-extern u8 fragment79_ROM_START[];
 
 void func_80069370(void) {
     u32 state;
@@ -162,7 +144,6 @@ extern s32 func_8006A388(void);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
 extern u8 D_82900000;
 extern u8 D_82E00000;
-extern u8 fragment66_ROM_START[];
 extern u8 fragment67_ROM_START[];
 extern u8 fragment68_ROM_START[];
 
@@ -193,10 +174,6 @@ extern void (*Fragment_Load(s32, u8 *, u8 *))(void);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
 extern u8 D_87F00000;
 extern u8 D_83400000;
-extern u8 fragment64_ROM_START[];
-extern u8 fragment65_ROM_START[];
-extern u8 fragment58_ROM_START[];
-extern u8 fragment59_ROM_START[];
 
 void func_80069868(void) {
     // FAKE: a one-element array preserves the retail halfword packet stack slot.
@@ -233,38 +210,18 @@ extern void *func_8006C644(void);
 extern void *func_8006C664(void);
 extern void *func_8006B928(void);
 extern s32 func_80069750(s32);
-extern s32 func_800697B8(void);
-extern void func_80069868(void);
 extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern void func_800355E4(s32);
 extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 extern s32 Game_SetState(s32);
-extern u8 D_81700000[];
 extern u8 D_81600000[];
-extern u8 D_81300000[];
-extern u8 D_82600000[];
-extern u8 D_84200000[];
-extern u8 D_81400000[];
-extern u8 D_84100000[];
-extern u8 D_81100000[];
 extern u8 fragment67_ROM_START[];
 extern u8 fragment68_ROM_START[];
-extern u8 fragment18_ROM_START[];
-extern u8 fragment19_ROM_START[];
 extern u8 fragment11_ROM_START[];
-extern u8 fragment11_ROM_END[];
 extern u8 fragment12_ROM_START[];
-extern u8 fragment13_ROM_START[];
-extern u8 fragment14_ROM_START[];
 extern u8 fragment15_ROM_START[];
-extern u8 fragment20_ROM_START[];
-extern u8 fragment21_ROM_START[];
-extern u8 fragment80_ROM_START[];
-extern u8 fragment81_ROM_START[];
 extern u8 fragment27_ROM_START[];
-extern u8 fragment28_ROM_START[];
-extern u8 fragment79_ROM_START[];
 
 void func_80069900(void) {
     s32 state;
@@ -386,4 +343,3 @@ void func_80069900(void) {
         Game_SetState(3);
     }
 }
-#endif

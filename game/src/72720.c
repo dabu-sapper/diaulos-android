@@ -1,7 +1,7 @@
 #include "global.h"
+#include "72720.h"
 
 
-#ifdef VERSION_US
 void *func_80004B4C(s32, s32);
 s32 func_80071B20(s32 arg0, s32 arg1) {
     if ((arg1 < 0) || (arg1 >= 5)) {
@@ -24,20 +24,6 @@ s32 func_80071B58(s32 arg0, s32 arg1, s32 arg2) {
     return base + offset + 4;
 }
 
-typedef struct {
-    u8 bytes[0x58];
-} CopyFillDstRecord;
-
-typedef struct {
-    u8 bytes[0x18];
-} CopyFillSrcRecord;
-
-typedef struct {
-    u8 unk00[4];
-    u8 count;
-    u8 unk05[3];
-    CopyFillSrcRecord records[1];
-} CopyFillInput;
 
 void func_80071E48(void *, void *);
 void func_80071BB8(CopyFillDstRecord *arg0, CopyFillInput *arg1) {
@@ -53,4 +39,3 @@ void func_80071BB8(CopyFillDstRecord *arg0, CopyFillInput *arg1) {
 }
 
 f32 func_80071CA0(f32 arg0, f32 *arg1) { s32 value = (s32)arg0; *arg1 = (f32)value; return arg0 - *arg1; }
-#endif

@@ -1,23 +1,14 @@
 #include "global.h"
+#include "fragment14.h"
 
 // The empty record func_8130251C copies into the selection slots.
 const u8 D_813122A0[16] = { 0 };
 
 // The fragment's work area; the pointers at 0xA170/0xA174 are the ones other functions read as
 // D_81331970/D_81331974.
-typedef struct unk_D_81327800 {
-    /* 0x0000 */ u8 unk_0000[0xA170];
-    /* 0xA170 */ u8 *unk_A170;
-    /* 0xA174 */ void *unk_A174;
-    /* 0xA178 */ s32 unk_A178;
-    /* 0xA17C */ u8 *unk_A17C;
-    /* 0xA180 */ s32 unk_A180;
-} unk_D_81327800;
 extern unk_D_81327800 D_81327800;
 
 
-#ifdef VERSION_US
-extern void *D_81331970;
 extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
 void func_81302390(void *arg0) {
     func_81600A34(arg0, D_81331970, 0, 0, 0, 0x280, 0x1E0);
@@ -43,9 +34,6 @@ void func_81302438(void *arg0) {
     }
 }
 
-typedef struct F14SelectionByte {
-    u8 value;
-} F14SelectionByte;
 
 extern void func_8000612C(void);
 extern s32 func_800356CC(s32);
@@ -58,7 +46,6 @@ extern void MainPool_FinalizeAllocation(void *);
 extern u8 *func_81600E28(void *, s32, s32);
 extern void func_81300830(void *, s32, u8 *, u8 *);
 extern void func_800355E4(s32);
-extern u8 D_81317800[];
 s32 func_8130251C() {
     s32 pad[2]; // FAKE
     void *blk;
@@ -78,11 +65,7 @@ s32 func_8130251C() {
 }
 
 
-
-extern void *D_81331974;
-extern u8 D_81317800[];
 extern void BgStage_DrawFrame(void);
-extern void func_81302438(void *);
 extern void Fragment14_DrawSelectionState(void *, void *);
 extern void func_80008648(void);
 void func_81302634(void) {
@@ -107,14 +90,7 @@ extern s32 StageFade_StartFromTransparent(s32);
 extern void func_800225C4(s32);
 extern void func_81700D44(s32);
 extern s32 func_81300B50(void *);
-extern void func_8130267C(u8 *);
-extern s32 D_81311D50;
-extern s32 D_81311D54;
 extern s32 D_81311D60;
-extern s32 D_8133197C;
-extern s32 D_81331984;
-extern u8 D_81317800[];
-
 
 
 s32 func_813026D0(s32 arg0) {
@@ -194,9 +170,6 @@ extern void func_8170024C(void);
 extern void func_8130209C(u8 *, void *);
 extern void func_81600B30(void *);
 extern s32 func_813026D0(s32);
-extern void func_81302390(void *arg0);
-extern void func_81302634(void);
-extern u8 D_81317800[];
 void func_81302854(void) {
     s32 state = 0;
 
@@ -265,8 +238,6 @@ s32 func_80008624();
 s32 func_80047588(s32, s32);
 s32 func_8004C09C(s32);
 s32 func_8004C398();
-s32 func_8130251C();
-void func_81302854(void);
 s32 func_81302920(s32);
 s32 func_816031F4();
 s32 main_pool_pop_state(s32);
@@ -274,9 +245,6 @@ s32 main_pool_push_state(s32);
 extern s32 D_1000000;
 extern s32 D_446E30;
 extern s32 D_447D00;
-extern s32 D_81311D50;
-extern s32 D_8133197C;
-extern s32 D_81331984;
 
 s32 func_813029F0(s32 arg0, s32 arg1) {
     s32 sp24;
@@ -318,4 +286,3 @@ s32 func_813029F0(s32 arg0, s32 arg1) {
     return D_81331984 == 0 ? 1 : 0;
 }
 /* mkdraft:func_813029F0 end */
-#endif

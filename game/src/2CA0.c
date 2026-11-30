@@ -1,6 +1,6 @@
 #include "global.h"
+#include "2CA0.h"
 
-#ifdef VERSION_US
 extern u8 D_800CC5B0[]; void Memmap_SetSegmentMap(s32 index, s32 value1, s32 value2) { *(s32 *)(D_800CC5B0 + index * 8) = value1; *(s32 *)(D_800CC5B0 + index * 8 + 4) = value2; }
 
 extern u8 D_800CC5B0[]; s32 Memmap_GetSegmentBaseVaddr(s32 index) { return *(s32 *)(D_800CC5B0 + index * 8); }
@@ -28,10 +28,6 @@ extern u8 D_800CC5B0[]; void Memmap_ClearSegmentMemmap(s32 index) { *(s32 *)(D_8
 
 extern u8 D_800CC5B0[];
 extern u8 D_800CC630[];
-typedef struct SegmentEntry2CA0 {
-    void *base;
-    u32 size;
-} SegmentEntry2CA0;
 
 void Memmap_SetSegments(Gfx **gdl_p) {
     SegmentEntry2CA0 *entry;
@@ -49,20 +45,7 @@ void Memmap_SetSegments(Gfx **gdl_p) {
 extern u32 Memmap_GetFragmentVaddr(u32);
 extern void Memmap_SetFragmentMap(s32, s32, s32);
 extern void _bzero(void *, s32);
-typedef struct MemmapFragment {
-    u32 inst[2];
-    char magic[8];
-    u32 headerSize;
-    u32 relocOffset;
-    u32 sizeInRom;
-    u32 sizeInRam;
-    char data[1];
-} MemmapFragment;
 
-typedef struct MemmapRelocTable {
-    u32 nRelocations;
-    u32 relocations[1];
-} MemmapRelocTable;
 
 void Memmap_RelocateFragment(u32 id, MemmapFragment *fragment) {
     u32 isLoNeg;
@@ -168,4 +151,3 @@ u32 Memmap_GetLoadedFragmentVaddr(u32 addr) {
     }
     return 0;
 }
-#endif

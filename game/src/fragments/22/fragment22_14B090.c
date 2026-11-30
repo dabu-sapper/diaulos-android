@@ -1,74 +1,13 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment22.h"
 
-
-#ifdef VERSION_US
-typedef struct Fragment22RowPoint {
-    s16 x;
-    s16 y;
-} Fragment22RowPoint;
-
-typedef struct Fragment22RowEntry {
-    s16 kind;
-    s16 row_index;
-    s16 unk_04;
-    s16 state;
-    s16 counter;
-    s16 width;
-    s16 alpha;
-    Fragment22RowPoint layout_position;
-    Fragment22RowPoint position;
-    Fragment22RowPoint animation_start;
-    Fragment22RowPoint animation_target;
-    s16 unk_1e;
-    s16 selection;
-    s16 option_count;
-    u32 payload;
-} Fragment22RowEntry;
-
-typedef struct Fragment22RowOptionCounts {
-    s16 values[5];
-} Fragment22RowOptionCounts;
-
-typedef struct {
-    s32 a;
-    s32 b;
-    s32 c;
-    s32 d;
-} Quad800548C4;
-
-typedef struct Fragment22Menu {
-    s16 unk_00;
-    s16 state;
-    s16 unk_04;
-    s16 selection;
-    s16 unk_08;
-    s16 unk_0a;
-    u16 flags;
-    s16 row_counter;
-    s16 unk_10;
-    s16 unk_12;
-    s16 alpha;
-    s16 unk_16;
-    void *unk_18;
-    void *unk_1c;
-    Quad800548C4 *settings;
-    Quad800548C4 settings_backup;
-    Fragment22RowEntry rows[16];
-} Fragment22Menu;
 extern void func_800226C0(s32);
 extern void func_800548C4(Quad800548C4 *);
 extern void func_80051D64(s32, s32);
 extern void func_82701300(void *, u8 *, s32);
 
-typedef char Fragment22RowEntrySizeCheck[sizeof(Fragment22RowEntry) == 40 ? 1 : -1];
-typedef char Fragment22RowOptionCountsSizeCheck[sizeof(Fragment22RowOptionCounts) == 10 ? 1 : -1];
 extern Fragment22RowOptionCounts D_82703280;
-extern u32 D_8270329C[];
-typedef struct Fragment22RowSelection {
-    s16 selection;
-    s16 count;
-} Fragment22RowSelection;
 extern s32 func_80035160(s32);
 extern void func_80025C50(u32);
 extern void func_8002A7E8(s32);
@@ -129,13 +68,12 @@ void *func_82700E70(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
 }
 
 void func_82700EC8(void *arg0) {
-    struct Pair { s16 x, y; };
     struct State {
         u8 pad[0xA];
         s16 width;
         s16 unused;
-        struct Pair current;
-        struct Pair previous;
+        Vec2s current;
+        Vec2s previous;
     };
     struct State *state = arg0;
     state->width = 0xC0;
@@ -212,8 +150,6 @@ s32 D_827032B8 = 8;
 /* mkdraft:func_82701188 begin */
 extern s32 D_827032B8;
 
-
-
 void func_82701188(void* arg0) {
     Fragment22RowEntry* entry;
     s32 total;
@@ -260,7 +196,6 @@ void func_82701278(void* arg0) {
 
 /* mkdraft:func_82701300 begin */
 
-
 void func_82701300(void *arg0, u8 *arg1, s32 arg2) {
     s32 index;
     void *entry;
@@ -302,8 +237,6 @@ void func_82701300(void *arg0, u8 *arg1, s32 arg2) {
 // `lui $at` of back-to-back field stores as retail does. The FAKE zero index z
 // keeps uopt from holding the record's address in a register.
 static Fragment22Menu D_827034E0;
-extern u16 D_827034EC;
-extern u8 D_82703514[];
 extern Quad800548C4 *D_82703500;
 extern s32 func_8004C8C0(s32);
 
@@ -351,8 +284,6 @@ s32 func_827013F0(Quad800548C4 *arg0, void *arg1) {
     return (D_827034EC & 1) != 0;
 }
 
-extern u16 D_827034EC;
-extern u8 D_82703514[];
 s32 func_827015A4(s32 arg0, s32 arg1) {
     s32 result;
     void *entry;
@@ -370,7 +301,6 @@ s32 func_827015A4(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_8270160C begin */
-
 
 void func_8270160C(void *arg0) {
     s32 pad[2];
@@ -688,7 +618,6 @@ void func_82701DF4(Fragment22Menu *menu) {
     }
 }
 
-
 void func_82701F7C(Fragment22Menu *menu) {
     s32 previous;
     s32 confirmed;
@@ -833,7 +762,6 @@ void func_82702220(Fragment22Menu *menu) {
 }
 /* mkdraft:func_82702220 end */
 
-
 void func_82702364(Fragment22Menu *menu) {
     s32 previous;
     s32 confirmed;
@@ -933,12 +861,6 @@ void func_827025F0(void *arg0) {
 }
 
 extern Fragment22Menu D_827034E0;
-extern s16 D_827034E2;
-extern void func_8270160C(void *);
-extern void func_82702220(Fragment22Menu *);
-extern void func_827010F0(void *);
-extern void func_82701188(void *);
-extern void func_82701278(void *);
 
 s32 func_82702658(void) {
     Fragment22Menu *menu = &D_827034E0;
@@ -1003,16 +925,6 @@ s32 func_82702658(void) {
     return (D_827034EC & 1U) != 0;
 }
 
-typedef struct Fragment22TextureHeader {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} Fragment22TextureHeader;
-extern u8 D_827032C0[];
-extern u8 D_827032D0[];
-extern u8 D_827032D4[];
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern s32 func_8004C990(s32, s32);
@@ -1026,7 +938,7 @@ extern void func_800496A4(s32, s32);
 extern void func_800499EC(void);
 
 void func_82702810(Fragment22RowEntry *entry) {
-    Fragment22TextureHeader *texture;
+    TextureRenderHeader *texture;
     struct RowColor {
         u8 red;
         u8 green;
@@ -1034,7 +946,7 @@ void func_82702810(Fragment22RowEntry *entry) {
     } *color;
     s32 alpha;
 
-    texture = (Fragment22TextureHeader *)func_8004C990(247, 0);
+    texture = (TextureRenderHeader *)func_8004C990(247, 0);
     alpha = entry->alpha * 160 / 255;
     color = (struct RowColor *)&D_827032C0[entry->kind * 3];
     if (texture != NULL) {
@@ -1064,7 +976,6 @@ void func_82702954(void *record, s32 selected) {
 }
 
 /* mkdraft:func_82702A2C begin */
-
 
 void func_82702A2C(void *arg0, s32 arg1) {
     struct Panel {
@@ -1107,8 +1018,6 @@ void func_82702A2C(void *arg0, s32 arg1) {
     func_800499EC();
 }
 /* mkdraft:func_82702A2C end */
-
-extern s32 D_827032E4;
 
 void func_82702BC8(arg0, arg1)
 void *arg0;
@@ -1218,11 +1127,7 @@ void func_82702E78(void *record) {
 }
 
 /* mkdraft:func_82702F70 begin */
-extern s16 D_827034F6;
-extern s16 *D_827034F8;
 extern void Ui_DrawAnimatedTextureMarker(s16, s16);
-
-
 
 s32 func_82702F70(void) {
     s32 i;
@@ -1265,10 +1170,6 @@ s32 func_82702F70(void) {
 /* mkdraft:func_82702F70 end */
 
 /* mkdraft:func_827030D0 begin */
-extern s16 D_827034E4;
-extern s16 D_827034EE;
-
-
 
 s32 func_827030D0(s32 arg0) {
     s32 var_v1;
@@ -1308,7 +1209,6 @@ s32 func_827030D0(s32 arg0) {
 }
 /* mkdraft:func_827030D0 end */
 
-extern s16 D_827034EA;
 s32 func_82703188(void) {
     s32 result = -2;
     if (D_827034EC & 1) {
@@ -1316,4 +1216,3 @@ s32 func_82703188(void) {
     }
     return result;
 }
-#endif

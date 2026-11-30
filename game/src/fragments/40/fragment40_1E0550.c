@@ -1,20 +1,17 @@
 #include "global.h"
+#include "fragment40.h"
 
 
-#ifdef VERSION_US
-extern u8 D_88B05BE0[];
 s32 func_88B04380(u8 arg0) {
     // FAKE: the whole body must stay on one source line; split over lines (same tokens) it does not match (diff score 60)
     struct unk_D_88B05BE0 { u16 pad; u16 value; }; struct unk_D_88B05BE0 *p = (struct unk_D_88B05BE0 *)D_88B05BE0; s32 result = 0; while (result < 34) { if (arg0 == p->value) break; result++; p++; } return result & 0xFF;
 }
 
-extern u8 D_88B05BE3[];
 extern s32 *func_800635E0(u8);
 void func_88B043B8(u8 arg0) {
     func_800635E0(D_88B05BE3[arg0 * 4]);
 }
 
-extern u8 D_88B05CF8[];
 extern void *func_8004C874(s32, s32);
 void *func_88B043EC(u8 arg0) {
     return func_8004C874(0x3C, D_88B05CF8[arg0]);
@@ -31,7 +28,6 @@ void *func_88B04420(u16 arg0) {
     }
 }
 
-extern u8 D_88B05BE0[];
 s32 func_88B04468(void) {
     u8 *ptr = D_88B05BE0;
     s32 i = 0;
@@ -44,7 +40,6 @@ s32 func_88B04468(void) {
     return i & 0xFF;
 }
 
-extern u8 D_88B05C68[];
 s32 func_88B0449C(void) {
     u8 *ptr = D_88B05C68;
     s32 i = 0;
@@ -57,21 +52,11 @@ s32 func_88B0449C(void) {
     return i & 0xFF;
 }
 
-extern u8 D_88B05BE0[];
-extern u8 D_88B05C68[];
 extern u16 D_88B05F6E;
 extern u32 D_88B05F64;
-extern u8 D_88B05F80[];
-extern s32 func_88B04468(void);
-extern s32 func_88B0449C(void);
 extern void *func_88B04420(u16 arg0);
 extern s32 func_8004C54C(s32 index, s32 value);
 extern u32 Credits_RandomRange(u32 arg0);
-typedef struct {
-    u16 unk_0;
-    u16 unk_2;
-} Unk4;
-
 
 
 s32 func_88B044D0(s32 arg0) {
@@ -116,7 +101,6 @@ s32 func_88B044D0(s32 arg0) {
     return 0;
 }
 
-extern u8 D_88B05868[];
 extern u16 D_88B05F6E;
 extern s32 func_88B04380(u8);
 s32 func_88B04698(void) {
@@ -130,7 +114,6 @@ s32 func_88B04698(void) {
     }
 }
 
-extern s32 func_88B04698(void);
 s32 func_88B046F0(void) {
     s32 result;
     if (func_88B04698() < 3) result = 1;
@@ -138,11 +121,6 @@ s32 func_88B046F0(void) {
     return result;
 }
 
-extern u8 D_88B05F80[];
-extern u8 D_88B05F82[];
-extern u8 D_88B0636C[];
-extern u8 D_88B069AC[];
-extern u8 D_88B069CE[];
 void func_88B04724(void) {
     u32 index;
     void *handle;
@@ -189,8 +167,6 @@ void func_88B04724(void) {
 }
 
 extern u8 D_88006868[];
-extern u16 D_88B05D1C;
-extern void *func_88B043EC(u8 arg0);
 extern s32 func_8005F9A4(s32, u16);
 s32 func_88B048C4(void)
 {
@@ -203,8 +179,6 @@ s32 func_88B048C4(void)
 
 extern s32 HAL_Strcmp(s8 *, s8 *);
 extern s8 D_8800686D[];
-extern u8 D_88B05F80[];
-extern u8 D_88B05F82[];
 s32 func_88B04950(void) {
     s32 result;
     u8 *ptr;
@@ -249,7 +223,6 @@ s32 func_88B04A08(u16 arg0) {
     return result;
 }
 
-extern u8 D_88B0636C[];
 s32 func_88B04ADC(u16 arg0) {
     s32 result;
     u8 *ptr;
@@ -272,7 +245,6 @@ s32 func_88B04ADC(u16 arg0) {
     return result;
 }
 
-extern u8 D_88B069CE[];
 u32 func_88B04BB4(void) {
     u32 count;
     u8 *ptr;
@@ -288,8 +260,6 @@ u32 func_88B04BB4(void) {
 extern s32 HAL_Strcmp(s8 *, s8 *);
 extern s8 D_8800686D[];
 extern u8 D_88006868[];
-extern u8 D_88B05F80[];
-
 
 
 s32 func_88B04C38(u16 arg0) {
@@ -393,8 +363,6 @@ s32 func_88B04C38(u16 arg0) {
 /* mkdraft:func_88B04C38 end */
 
 extern s8 *HAL_Strcpy(s8 *, s8 *);
-extern u16 D_8800686A;
-extern u8 D_88B05868[];
 extern u16 D_88B05F6E;
 extern s32 func_88B04380(u8);
 void func_88B04F70(s8 *arg0, u16 arg1) {
@@ -403,15 +371,6 @@ void func_88B04F70(s8 *arg0, u16 arg1) {
     HAL_Strcpy(arg0 + 4, D_8800686D);
 }
 
-typedef struct Entry16 {
-    u8 data[16];
-} Entry16;
-typedef struct {
-    u8 pad[0x3EA];
-    u8 count;
-    u8 unk_3EB;
-    Entry16 entries[100];
-} EntryList_88B04FB0;
 void func_88B04FB0(u16 arg0) {
     void *handle;
     Entry16 *entry;
@@ -451,11 +410,6 @@ void func_88B05250(arg0, arg1)
 }
 
 // D_88B05F80: the deck count byte, then 50 entries of 0x14 bytes (D_88B05F82).
-typedef struct {
-    /* 0x00 */ u8 count;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 entries[50][0x14];
-} DeckList_88B052B0;
 
 // Records arg0 in the deck entry for the current player (D_88006868 word at +2 and name
 // D_8800686D). Without one, it takes the next free entry or, when all 50 are used, the entry
@@ -500,9 +454,6 @@ void func_88B052B0(u16 arg0) {
     func_8006229C(handle);
 }
 
-extern u8 D_88B069AC[];
-extern u8 D_88B069CE[];
-extern s32 D_88B069F4;
 void func_88B05494(u16 arg0) {
     s32 result;
     u8 index;
@@ -526,11 +477,8 @@ void func_88B05494(u16 arg0) {
 
 /* mkdraft:func_88B0552C begin */
 extern u32 D_88B05F64;
-extern s32 D_88B05F68;
 extern u16 D_88B05F6C;
 extern u16 D_88B05F6E;
-extern void func_88B04FB0(u16 arg0);
-extern void func_88B052B0(u16 arg0);
 extern void func_80052ECC(s32 arg0);
 extern void func_80054E48(s32 arg0);
 extern s32 func_8005B120(s8 arg0);
@@ -585,11 +533,8 @@ s32 func_88B0552C(u16 arg0, s32 arg1, s32 arg2, s32 arg3) {
 /* mkdraft:func_88B05650 begin */
 extern u16 D_88B05F6C;
 extern u16 D_88B05F6E;
-extern s32 D_88B069F4;
 extern s32 func_8004C54C(s32 index, s32 value);
 extern void *func_88B04420(u16);
-extern s32 func_88B04698(void);
-
 
 
 void func_88B05650(s16 *arg0) {
@@ -650,4 +595,3 @@ void func_88B05650(s16 *arg0) {
     }
 }
 /* mkdraft:func_88B05650 end */
-#endif

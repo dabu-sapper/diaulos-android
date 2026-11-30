@@ -1,10 +1,7 @@
 #include "229E0.h"
+#include "25B20.h"
 
-#ifdef VERSION_US
 
-extern u8 D_80090A9C;
-extern u8 D_80090A94[2][4];
-extern u8 D_80090A90;
 void func_80024F20(u32 arg0, s32 arg1, s32 arg2) {
     u8 *enabled = &D_80090A9C;
     s8 preset;
@@ -367,9 +364,6 @@ void func_80025848(s32 arg0) {
 }
 
 /* mkdraft:func_800258F4 begin */
-extern u8 D_80090AB4;
-extern u8 D_80090AB0[];
-extern u8 D_80090AAC[];
 
 // Flips bit 0 of the byte at 0x80090AB4, then sends that byte in bits 8-15 of
 // command 0x0604xxxx for arg0 1..18 (18 cases, all reaching one shared body).
@@ -529,4 +523,3 @@ void Audio_SetPreset(s32 preset) {
     func_8001874C(0x06030000 | ((u8)bank << 8), (s8)sound);
 }
 
-#endif

@@ -1,39 +1,7 @@
 #include "global.h"
+#include "C890.h"
 
 
-#ifdef VERSION_US
-typedef struct {
-    u8 codeOffs[16];
-    u16 codesA[16];
-    u16 codesB[16];
-    u8 *symbols;
-} JpegHuffmanTable;
-typedef struct {
-    u8 *inputBuffer;
-    u8 chromaSubsamplingMode;
-    u8 subsamplingVariant;
-    JpegHuffmanTable *dcLumaTable;
-    JpegHuffmanTable *acLumaTable;
-    JpegHuffmanTable *dcChromaTable;
-    JpegHuffmanTable *acChromaTable;
-    s8 unk_18;
-} JpegMcuConfig;
-typedef struct {
-    s32 readOffset;
-    u8 bitCount;
-    u8 lastByteWasFF;
-    u32 bitAccumulator;
-    s16 lumaDcPred;
-    s16 chromaDcPred1;
-    s16 chromaDcPred2;
-} JpegMcuState;
-extern u8 *D_800D1210;
-extern s32 D_800D1214;
-extern u8 D_800D1218;
-extern u8 Jpeg_LastByteWasFF;
-extern u32 D_800D121C;
-extern s32 Jpeg_DecodeBlock(JpegHuffmanTable *, JpegHuffmanTable *, s16 *, s16 *);
-extern s32 Jpeg_DecodeHuffmanSymbol(JpegHuffmanTable *, s16 *, s8 *);
 extern u16 Jpeg_ReadBits(u8);
 s32 Jpeg_DecodeMcus(JpegMcuConfig* config, s16* output, u32 mcuCount, u8 resume, JpegMcuState* state) {
     u16 lumaBlocks;
@@ -220,4 +188,3 @@ u16 Jpeg_ReadBits(u8 len) {
     D_800D1218 += len;
     return ret;
 }
-#endif

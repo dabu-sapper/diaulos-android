@@ -1,7 +1,7 @@
 #include "global.h"
+#include "fragment14.h"
 
 
-#ifdef VERSION_US
 /* Preserve the original named zero word in this file's readonly data. */
 const u32 D_813124D0[1] = {0};
 
@@ -49,16 +49,8 @@ f32 func_813056A0(void *arg0) {
 
 f32 func_8130571C(void *arg0) { u8 *base = (u8 *)arg0; f32 result = 1.0f; if (base[0x87] == 3) { result = (f32)base[0x82] / (f32)base[0x86]; } return result; }
 
-extern f32 func_813056A0(void *);
 extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
-struct Fragment14GridRectangle {
-    s16 x, y, width, height;
-};
-struct Fragment14GridOrigin {
-    u32 header;
-    s16 x, y;
-};
 
 f32 Fragment14_ComputeGridRectangles(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 progress;
@@ -68,18 +60,18 @@ f32 Fragment14_ComputeGridRectangles(void *arg0, void *arg1, void *arg2, void *a
     progress = func_813056A0(arg0);
     width = D_8160BD18(progress);
     height = D_8160BD1C(progress);
-    ((struct Fragment14GridRectangle *)arg1)->width = (s16)(148.0f * width);
-    ((struct Fragment14GridRectangle *)arg1)->height = (s16)(41.0f * height);
-    ((struct Fragment14GridRectangle *)arg1)->x = (s16)(((struct Fragment14GridOrigin *)arg0)->x + (148 - ((struct Fragment14GridRectangle *)arg1)->width) / 2);
-    ((struct Fragment14GridRectangle *)arg1)->y = (s16)(((struct Fragment14GridOrigin *)arg0)->y + (41 - ((struct Fragment14GridRectangle *)arg1)->height) / 2);
-    ((struct Fragment14GridRectangle *)arg2)->width = (s16)(440.0f * width);
-    ((struct Fragment14GridRectangle *)arg2)->height = (s16)(143.0f * height);
-    ((struct Fragment14GridRectangle *)arg2)->x = (s16)((f32)((struct Fragment14GridOrigin *)arg0)->x + (440 - ((struct Fragment14GridRectangle *)arg2)->width) / 2);
-    ((struct Fragment14GridRectangle *)arg2)->y = (s16)((f32)((struct Fragment14GridOrigin *)arg0)->y + 30.0f + (143 - ((struct Fragment14GridRectangle *)arg2)->height) / 2);
-    ((struct Fragment14GridRectangle *)arg3)->width = (s16)(302.0f * width);
-    ((struct Fragment14GridRectangle *)arg3)->height = (s16)(67.0f * height);
-    ((struct Fragment14GridRectangle *)arg3)->x = (s16)((f32)((struct Fragment14GridOrigin *)arg0)->x + (302 - ((struct Fragment14GridRectangle *)arg3)->width) / 2);
-    ((struct Fragment14GridRectangle *)arg3)->y = (s16)((f32)((struct Fragment14GridOrigin *)arg0)->y + 162.0f + (67 - ((struct Fragment14GridRectangle *)arg3)->height) / 2);
+    ((Fragment14PanelRect *)arg1)->width = (s16)(148.0f * width);
+    ((Fragment14PanelRect *)arg1)->height = (s16)(41.0f * height);
+    ((Fragment14PanelRect *)arg1)->x = (s16)(((struct Fragment14GridOrigin *)arg0)->x + (148 - ((Fragment14PanelRect *)arg1)->width) / 2);
+    ((Fragment14PanelRect *)arg1)->y = (s16)(((struct Fragment14GridOrigin *)arg0)->y + (41 - ((Fragment14PanelRect *)arg1)->height) / 2);
+    ((Fragment14PanelRect *)arg2)->width = (s16)(440.0f * width);
+    ((Fragment14PanelRect *)arg2)->height = (s16)(143.0f * height);
+    ((Fragment14PanelRect *)arg2)->x = (s16)((f32)((struct Fragment14GridOrigin *)arg0)->x + (440 - ((Fragment14PanelRect *)arg2)->width) / 2);
+    ((Fragment14PanelRect *)arg2)->y = (s16)((f32)((struct Fragment14GridOrigin *)arg0)->y + 30.0f + (143 - ((Fragment14PanelRect *)arg2)->height) / 2);
+    ((Fragment14PanelRect *)arg3)->width = (s16)(302.0f * width);
+    ((Fragment14PanelRect *)arg3)->height = (s16)(67.0f * height);
+    ((Fragment14PanelRect *)arg3)->x = (s16)((f32)((struct Fragment14GridOrigin *)arg0)->x + (302 - ((Fragment14PanelRect *)arg3)->width) / 2);
+    ((Fragment14PanelRect *)arg3)->y = (s16)((f32)((struct Fragment14GridOrigin *)arg0)->y + 162.0f + (67 - ((Fragment14PanelRect *)arg3)->height) / 2);
     return progress;
 }
 
@@ -134,7 +126,6 @@ void Fragment14_ComputeGridCursorPosition(u8 *arg0, s16 *arg1) {
 extern f32 func_80071CA0(f32 value, f32 *whole);
 
 
-
 void func_81305BA8(void *arg0, s32 *arg1, s32 *arg2) {
     s32 offset;
     f32 whole;
@@ -165,9 +156,6 @@ extern s32 func_81601980(s32 *, s32);
 extern s32 func_81601FA0(u8);
 extern u8 *func_81602108(u8);
 extern f32 func_8160762C(s32, s32, s32 *, s32 *);
-extern void func_81305BA8(void *, s32 *, s32 *);
-extern void Fragment14_ComputeGridCursorPosition(u8 *, s16 *);
-
 
 
 void func_81305C54(void *arg0, void *arg1, f32 arg2) {
@@ -178,9 +166,9 @@ void func_81305C54(void *arg0, void *arg1, f32 arg2) {
     s32 j;
     s32 index;
     s32 offsetY;
-    struct Fragment14GridRectangle rect2;
-    struct Fragment14GridRectangle workrect;
-    struct Fragment14GridRectangle rect1;
+    Fragment14PanelRect rect2;
+    Fragment14PanelRect workrect;
+    Fragment14PanelRect rect1;
     s16 cursor[2];
     s32 stepX;
     s32 stepY;
@@ -266,7 +254,6 @@ void func_81305C54(void *arg0, void *arg1, f32 arg2) {
 }
 /* mkdraft:func_81305C54 end */
 
-extern s32 func_81305634(void *);
 extern Gfx *D_800D0510;
 extern void func_8004989C(s32);
 extern s32 func_816020BC(u8);
@@ -298,7 +285,6 @@ void func_81305FB4(void *arg0, void *arg1, f32 arg2) {
     }
 }
 
-extern f32 Fragment14_ComputeGridRectangles(void *, void *, void *, void *);
 extern void func_81305A10(void *, void *, f32);
 extern void func_81305C54(void *, void *, f32);
 extern void func_81305FB4(void *, void *, f32);
@@ -344,16 +330,11 @@ void func_813061E8(u8 *arg0) {
 }
 
 extern void func_800226C0(s32);
-extern f32 D_81311F70;
 // The cursor cell (column, row) at +8, copied to +0xC as the previous cell.
-typedef struct unk_D_813064E8 {
-    /* 0x0 */ s16 x;
-    /* 0x2 */ s16 y;
-} unk_D_813064E8;
 
 void func_81306208(u8 *arg0) {
     if (*(s16 *)(arg0 + 8) > 0) {
-        *(unk_D_813064E8 *)(arg0 + 0xC) = *(unk_D_813064E8 *)(arg0 + 8);
+        *(Vec2s *)(arg0 + 0xC) = *(Vec2s *)(arg0 + 8);
         *(s16 *)(arg0 + 8) -= 1;
         arg0[0x87] = 2;
         arg0[0x83] = 0;
@@ -366,7 +347,7 @@ void func_81306264(u8 *arg0) {
     if (*(s16 *)(arg0 + 8) > 0) {
         return;
     }
-    *(unk_D_813064E8 *)(arg0 + 0xC) = *(unk_D_813064E8 *)(arg0 + 8);
+    *(Vec2s *)(arg0 + 0xC) = *(Vec2s *)(arg0 + 8);
     *(s16 *)(arg0 + 8) += 1;
     arg0[0x87] = 2;
     arg0[0x83] = 0;
@@ -427,7 +408,7 @@ void func_813064E8(u8 *arg0) {
     s32 distance;
 
     if (*(s16 *)(arg0 + 0xA) > 0) {
-        *(unk_D_813064E8 *)(arg0 + 0xC) = *(unk_D_813064E8 *)(arg0 + 8);
+        *(Vec2s *)(arg0 + 0xC) = *(Vec2s *)(arg0 + 8);
         *(s16 *)(arg0 + 0xA) -= 1;
         arg0[0x87] = 2;
         arg0[0x83] = 0;
@@ -460,7 +441,7 @@ void func_8130662C(u8 *grid) {
     s32 distance;
 
     if (*(s16 *)(grid + 0xA) < 3) {
-        *(unk_D_813064E8 *)(grid + 0xC) = *(unk_D_813064E8 *)(grid + 8);
+        *(Vec2s *)(grid + 0xC) = *(Vec2s *)(grid + 8);
         *(s16 *)(grid + 0xA) += 1;
         grid[0x87] = 2;
         grid[0x83] = 0;
@@ -519,7 +500,7 @@ void Fragment14_UpdateGridCursorStep(u8 *arg0) {
     if (count >= arg0[0x85]) {
         arg0[0x83] = 0;
         arg0[0x87] = 1;
-        *(unk_D_813064E8 *)(arg0 + 0xC) = *(unk_D_813064E8 *)(arg0 + 8);
+        *(Vec2s *)(arg0 + 0xC) = *(Vec2s *)(arg0 + 8);
     } else {
         arg0[0x83] = count + 1;
     }
@@ -557,7 +538,6 @@ void func_813069B0(u8 *arg0) {
     *(f32 *)(arg0 + 0x78) = 0.0f;
 }
 
-extern void func_81306780(u8 *);
 extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
 void Fragment14_UpdateGridState(u8 *arg0, void *arg1) {
     s32 active = 0;
@@ -614,7 +594,7 @@ void Fragment14_ResetGrid(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     *(s16 *)(arg0 + 0xA) = 0;
     *(s32 *)arg0 = 0;
     *(s16 *)(arg0 + 0x7C) = 0;
-    *(unk_D_813064E8 *)(arg0 + 0xC) = *(unk_D_813064E8 *)(arg0 + 8);
+    *(Vec2s *)(arg0 + 0xC) = *(Vec2s *)(arg0 + 8);
     *(s16 *)(arg0 + 4) = arg1;
     *(s16 *)(arg0 + 6) = arg2;
     arg0[0x87] = 0;
@@ -629,13 +609,9 @@ void Fragment14_ResetGrid(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
 /* mkdraft:func_81306C18 begin */
 extern s32 func_816021E8(u8 *, u8);
 extern f32 func_8160762C(s32, s32, s32 *, s32 *);
-typedef struct Fragment14GridEntrySet {
-    s32 unk_00[8];
-} Fragment14GridEntrySet;
 
 
-
-void func_81306C18(u8 *arg0, s32 arg1, Fragment14GridEntrySet *arg2, s32 arg3) {
+void func_81306C18(u8 *arg0, s32 arg1, unk_D_8130EB04 *arg2, s32 arg3) {
     s32 i;
     s32 value;
     s32 count;
@@ -645,7 +621,7 @@ void func_81306C18(u8 *arg0, s32 arg1, Fragment14GridEntrySet *arg2, s32 arg3) {
 
     *(s32 *)arg0 = arg3;
     if (arg2 != NULL) {
-        *(Fragment14GridEntrySet *)(arg0 + 0x54) = *arg2;
+        *(unk_D_8130EB04 *)(arg0 + 0x54) = *arg2;
     } else {
         func_81601A38((s32 *)(arg0 + 0x54), 0);
     }
@@ -708,7 +684,7 @@ void func_81306C18(u8 *arg0, s32 arg1, Fragment14GridEntrySet *arg2, s32 arg3) {
         *(s16 *)(arg0 + 0x0A) = over;
     }
     arg0[0x8A] = *(s16 *)(arg0 + 0x7C);
-    *(unk_D_813064E8 *)(arg0 + 0xC) = *(unk_D_813064E8 *)(arg0 + 8);
+    *(Vec2s *)(arg0 + 0xC) = *(Vec2s *)(arg0 + 8);
     *(f32 *)(arg0 + 0x74) = func_8160762C(*(s16 *)(arg0 + 0x7C), arg0[0x84] - 3, &out_a, &out_b);
     arg0[0x85] = 4;
     arg0[0x86] = 2;
@@ -734,4 +710,3 @@ void Fragment14_BeginGridClose(u8 *arg0) {
     }
     *(s32 *)arg0 = 0;
 }
-#endif
