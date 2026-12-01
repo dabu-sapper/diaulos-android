@@ -693,7 +693,7 @@ extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, 
 extern Gfx *D_800D0510;
 extern u8 D_80094F50[];
 extern Mtx D_80094890;
-extern s32 func_8000731C(void);
+extern GfxImage *func_8000731C(void); // PORT: returns the bound GfxImage (was s32)
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern s32 func_8004D1FC(u8 *);
 
@@ -1338,7 +1338,7 @@ s32 func_8220336C(s32 arg0, s32 arg1) { gDPPipeSync(D_800D0510++); gDPSetEnvColo
 extern void func_82200D28(void *, s32);
 extern void func_822014D8(void);
 extern void Fragment17_ResetAnimationEntries(s32);
-extern void *func_8004EB58(s32, s32);
+extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 extern void *func_8005049C(void *, s32); // PORT: void * where the definition takes a pointer
 extern s32 func_8004E308(void *, s32 (*)(s32, u8 *), void *); // PORT: void * where the definition takes a pointer
 extern void func_8005053C(void *, u8 *);

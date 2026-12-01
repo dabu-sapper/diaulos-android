@@ -22,9 +22,10 @@ typedef struct unk_D_82911E50_Bytes {
     s8 bytes[4];
 } unk_D_82911E50_Bytes;
 
+// PORT: two image pointers (func_8004C990; were s32)
 typedef struct unk_D_82911E50_Pair {
-    s32 unk_00;
-    s32 unk_04;
+    void *unk_00;
+    void *unk_04;
 } unk_D_82911E50_Pair;
 
 typedef struct unk_D_82911E50 {

@@ -14,7 +14,7 @@ extern u8 *D_8620E198;
 extern void func_87F02684(void *);
 extern void func_87F0277C(void *);
 extern u8 D_87F15B70[];
-extern s32 func_8004DDF4(s32);
+extern void *func_8004DDF4(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);

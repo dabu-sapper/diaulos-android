@@ -66,7 +66,7 @@ void func_822069A4(void) { s16 *count_ptr = &D_8220EC44; if (*count_ptr > 0) { g
 
 /* mkdraft:func_82206A2C begin */
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
-extern void func_800468A0(s32 arg0);
+extern void func_800468A0(u8 *arg0);
 extern void func_81600F0C(void *, s32, s32, s32, s32);
 
 
@@ -109,7 +109,7 @@ s32 func_82206B64(s32 arg0) {
 
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
-extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_82206BA4(s32 x, s32 y, s32 width, s32 remaining_height, u8 *image,
                    s32 format, s32 size, s32 rows_per_strip, s32 strip_count, s32 swapped) {
     s32 index;
@@ -148,7 +148,7 @@ void func_82206BA4(s32 x, s32 y, s32 width, s32 remaining_height, u8 *image,
                                     (s16)offset, 255, 255, 255, 255);
             Gfx_SetVertexAttributes(vertices + 3, (s16)right_x, (s16)y, 0, (s16)(width << 5), 0,
                                     255, 255, 255, 255);
-            func_800459AC((s32)strip_image, format, size, width, strip_height, swapped,
+            func_800459AC((u8 *)strip_image, format, size, width, strip_height, swapped,
                           0, 2, 2, 0, 0, 0, 0);
             gSPVertex(D_800D0510++, vertices, 4, 0);
             gSP2Triangles(D_800D0510++, 0, 1, 2, 0, 0, 2, 3, 0);
@@ -442,7 +442,7 @@ extern void func_82206854(s32, s32, s32);
 extern s32 func_800562B8(s32);
 extern void Fragment17_InitFadeState(void);
 // PORT: func_800071A4 is declared in port_types.h
-extern s32 func_8004EB58(u8 *, s32);
+extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 extern void *func_8005049C(void *, s32); // PORT: void * where the definition takes a pointer
 extern void func_8004E308(void *, s32 (*)(s32, void *), void *); // PORT: void * where the definition takes a pointer
 extern void func_8005053C(void *arg0, u8 *arg1);// PORT: as defined in game/src/4F800.c

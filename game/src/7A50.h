@@ -20,7 +20,7 @@ void GfxImage_Initialize(GfxImage *arg0, s32 fmt, s32 size, s32 width, s32 heigh
 // PORT: func_800071A4 is declared in port_types.h
 void GfxImage_AttachDepthBuffer(u8 *arg0, u8 *arg1);
 void GfxImage_ResetCurrent(void);
-s32 func_8000731C(void);
+GfxImage *func_8000731C(void); // PORT: returns the bound GfxImage (was s32)
 void GfxImage_SetRenderTarget(Gfx **displayList, GfxImage *image);
 void GfxImage_FillCurrent(void *arg0, u16 arg1);
 

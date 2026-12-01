@@ -1164,9 +1164,9 @@ void func_82E0393C(void) {
 }
 
 // PORT: func_8003F1DC is declared in port_types.h
-extern s32 func_8004DC6C(s32);
+extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8*, s32*);
-extern s32 func_8004EB58(s32, s32);
+extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 extern void func_82E0424C(s32);
 void func_82E04040(s32 scene) {
     void* allocation;

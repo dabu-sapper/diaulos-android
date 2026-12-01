@@ -329,7 +329,7 @@ void func_88100264(void) {
 }
 
 extern Gfx *D_800D0510;
-extern s32 func_8000731C(void);
+extern GfxImage *func_8000731C(void); // PORT: returns the bound GfxImage (was s32)
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);

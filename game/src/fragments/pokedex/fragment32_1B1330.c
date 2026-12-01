@@ -688,7 +688,7 @@ extern s32 func_80043064(void *);
 extern s32 func_80043678(void *);
 extern void func_886013BC(s32, s32);
 extern void func_88005390();
-extern void func_800468A0(s32);
+extern void func_800468A0(u8 *);
 extern s32 func_8800005C(void);
 extern void func_88000C2C(u16, s16, s16, s16, s16, u16, s16, s16, s16, s16);
 extern void func_88307938();

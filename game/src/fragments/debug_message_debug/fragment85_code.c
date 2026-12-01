@@ -42,7 +42,7 @@ void func_8FD00124(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     func_8004D19C((s32)arg0, (s32)arg1, value, 0, 0);
 }
 
-extern void func_800459AC(s32, s32, s32, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(u8 *, s32, s32, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 

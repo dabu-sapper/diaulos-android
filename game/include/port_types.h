@@ -49,6 +49,7 @@ void *func_800071A4(s32 fmt, s32 size, s32 width, s32 height, s32 side);
 
 /* src/port/stubs.c: whether the sound engine runs (PORT_AUDIO=1; off until it is ported) */
 int Port_AudioEnabled(void);
+void Port_SpinWait(void); // PORT: lets other threads run during a busy wait (src/port/os_devices.cpp)
 
 
 /* game/src/4420.c: ROM archives (a 0x10-byte header and 0x10-byte file entries) and the loaders */

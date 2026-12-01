@@ -1,6 +1,9 @@
 #include "global.h"
 #include "fragment67.h"
 
+// PORT: .bss in the decomp's assembly; a pointer here, so the port defines it (the lifter sizes .bss as N64 words)
+void *D_8291BC48;
+
 
 extern unk_D_8291BC50 D_8291BC50;
 
@@ -323,7 +326,7 @@ void func_8290F374(arg0, arg1, arg2, arg3, arg4)
 }
 
 extern Gfx D_80094E38[];
-extern void func_800468A0(s32);
+extern void func_800468A0(u8 *);
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 extern s32 func_80049148(s32, s32, const char *, ...);

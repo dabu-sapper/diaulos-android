@@ -2,6 +2,9 @@
 #include "controller.h"
 #include "fragment67.h"
 
+// PORT: .bss in the decomp's assembly; a pointer here, so the port defines it (the lifter sizes .bss as N64 words)
+void *D_8291BE74;
+
 
 extern F67DisplayRecord D_8291BE80, D_8291BE98;
 void func_800476A0(void *, s32);
@@ -334,7 +337,7 @@ void func_82911418(void) {
     func_800499EC();
 }
 
-extern void func_800468A0(s32);
+extern void func_800468A0(u8 *);
 void func_829115E0(void) {
     func_800468A0(D_8291BE74);
     gSPDisplayList(D_800D0510++, D_80094E38);

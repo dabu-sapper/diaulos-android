@@ -242,11 +242,11 @@ s32 func_8AF003A8(s16 arg0) {
 extern s32 D_8AF2BF10;
 extern s32 func_8AF00360(s32);
 extern void func_8AC00FFC(s32);
-extern s32 func_8004DC6C(s32);
+extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern s32 func_8004EB58(s32, s32);
+extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 
 u8 *func_8AF00410(s16 arg0) {
@@ -286,11 +286,11 @@ extern u8 *func_8AF0017C(s16);
 extern s32 D_8AF2BF10;
 extern s32 func_8AF00360(s32);
 extern void func_8AC00FFC(s32);
-extern s32 func_8004DC6C(s32);
+extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern s32 func_8004EB58(s32, s32);
+extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 func_8AC00DF4();
 
@@ -933,7 +933,7 @@ void func_8AF017A4(void) {
 }
 extern void BgStage_DrawFrame(void);
 extern s32 func_8AC00840(void);
-extern void func_80046634(s32);
+extern void func_80046634(u8 *);
 extern void func_8AC00F04(s32);
 extern void func_8AC005D8(void);
 extern void func_80008648(void);

@@ -184,8 +184,8 @@ void func_88600CC8(u16 species) {
 
 extern Gfx *D_800D0510;
 extern u8 *func_8004CA60(u8 *);
-extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80045DB4(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_80045DB4(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_88600D64(s32 translucent) {
     s32 combine_mode;
     s32 i;
@@ -224,13 +224,13 @@ void func_88600D64(s32 translucent) {
             }
         }
     }
-    func_800459AC((s32)func_8004CA60((u8 *)D_88601930.first),
+    func_800459AC((u8 *)func_8004CA60((u8 *)D_88601930.first),
                   ((TextureRenderHeader *)D_88601930.first)->format,
                   ((TextureRenderHeader *)D_88601930.first)->size,
                   ((TextureRenderHeader *)D_88601930.first)->width,
                   ((TextureRenderHeader *)D_88601930.first)->height,
                   1, 0, 0, 0, 5, 5, D_88601920, D_88601921);
-    func_80045DB4((s32)func_8004CA60((u8 *)D_88601934), 256, 1,
+    func_80045DB4((u8 *)func_8004CA60((u8 *)D_88601934), 256, 1,
                   ((TextureRenderHeader *)D_88601934)->format,
                   ((TextureRenderHeader *)D_88601934)->size,
                   ((TextureRenderHeader *)D_88601934)->width,

@@ -2476,7 +2476,7 @@ void func_86706D3C(s32 arg0) {
 
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
-extern s32 func_8004DDF4(s32);
+extern void *func_8004DDF4(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);

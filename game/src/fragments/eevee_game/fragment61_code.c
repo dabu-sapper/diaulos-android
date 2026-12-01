@@ -453,7 +453,7 @@ void func_86B00A3C(void) {
 }
 
 extern void BgStage_DrawFrame(void);
-extern void func_800468A0(s32);
+extern void func_800468A0(u8 *);
 extern Gfx *D_800D0510;
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern s32 func_87F00930(void);

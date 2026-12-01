@@ -125,7 +125,7 @@ extern s32 ModelAnim_IsFinished(void*);
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 extern s32 func_80043678(void*);
 extern void BgStage_DrawFrame(void);
-extern void func_800468A0(s32);
+extern void func_800468A0(u8 *);
 extern Gfx* D_800D0510;
 extern Gfx D_80094E38[];
 extern void Ui_DrawAnimatedTextureMarker(s16, s16);

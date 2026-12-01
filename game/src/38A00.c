@@ -174,13 +174,15 @@ void *GeoNode_CreateLight(S1_MainPoolState *pool, void *storage, s16 pitch, s16 
     return light;
 }
 
+// PORT: typed through SceneDirectionalLight (were its N64 offsets 0x20 and 0x28..0x2B)
 void func_80038390(void *arg0, S1_Vec3s *arg1, u8 arg2, u8 arg3, u8 arg4) {
-    if (arg0 != NULL) {
-        *(S1_Vec3s *)((u8 *)arg0 + 0x20) = *arg1;
-        ((u8 *)arg0)[0x28] = arg2;
-        ((u8 *)arg0)[0x29] = arg3;
-        ((u8 *)arg0)[0x2A] = arg4;
-        ((u8 *)arg0)[0x2B] = 1;
+    SceneDirectionalLight *light = arg0;
+    if (light != NULL) {
+        light->direction = *arg1;
+        light->red = arg2;
+        light->green = arg3;
+        light->blue = arg4;
+        light->overrideDirection = 1;
     }
 }
 

@@ -743,7 +743,7 @@ else ModelAnim_SetSpeed(model, 0x10000);
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
 extern void *GeoNode_CreateContainer(void *, void *);
-extern s32 func_8004DDF4(s32);
+extern void *func_8004DDF4(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
@@ -1170,7 +1170,7 @@ void func_86803EA4(void) {
 extern Gfx *D_800D0510;
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
-extern void func_800468A0(s32);
+extern void func_800468A0(u8 *);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void func_87F07FE8(void *);

@@ -357,9 +357,9 @@ void Save_InvalidateRecord(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *unk4; // PORT: was s32
     u8 *unk8; // PORT: was s32
 void Save_RestoreRecord(void *arg0, s32 arg1, s32 arg2) { // PORT: arg0 is the record (was s32)
-    Func80051780Entry *temp_v0 = (Func80051780Entry *)((u8 *)&sSaveBanks[arg2]);
-    s32 v1 = (u8 *)arg0 - temp_v0->unk4;
-    _bcopy(temp_v0->unk8 + v1, arg0, arg1);
+    SaveBank *temp_v0 = &sSaveBanks[arg2]; // PORT: typed (the decomp's Func80051780Entry view has s32 copies)
+    s32 v1 = (u8 *)arg0 - temp_v0->primary;
+    _bcopy(temp_v0->backup + v1, arg0, arg1);
 }
 
 void Save_ClearRecord(u8 *arg0, s32 arg1, s32 arg2) {
@@ -367,7 +367,7 @@ void Save_ClearRecord(u8 *arg0, s32 arg1, s32 arg2) {
 
     _bzero(arg0, arg1);
     *arg0 |= 2;
-    temp_v0 = (s32 *)((u8 *)&sSaveBanks[arg2]);
+    temp_v0 = &sSaveBanks[arg2].flags; // PORT: typed
     *temp_v0 |= 2;
 }
 
@@ -1666,17 +1666,17 @@ extern s32 D_800972B0[];
 
 
 s32 func_80054E48(s32 arg0) {
-    Func80051780Entry *entry;
+    SaveBank *entry; // PORT: typed (the decomp's Func80051780Entry view has s32 copies)
     s32 result;
     s32 temp;
     s32 count;
     s32 offset;
-    entry = (struct Func80050CACEntry *)((u8 *)&sSaveBanks[arg0]);
+    entry = &sSaveBanks[arg0];
     temp = (u32)D_800972B0[arg0] >> 7;
     result = 0;
-    if ((entry->unk0 & 1) && (entry->unk0 & 2)) {
+    if ((entry->flags & 1) && (entry->flags & 2)) {
         result = 1;
-        _bcopy((void *)entry->unk4, (void *)entry->unk8, (u32)D_800972B0[arg0]);
+        _bcopy((void *)entry->primary, (void *)entry->backup, (u32)D_800972B0[arg0]);
         count = 0;
         while (func_80003F54(arg0) == -1) {
             count++;
@@ -1686,7 +1686,7 @@ s32 func_80054E48(s32 arg0) {
         }
         count = 0;
         offset = arg0 << 7;
-        while (func_80003E84(entry->unk4, offset, temp, 1) == -1) {
+        while (func_80003E84(entry->primary, offset, temp, 1) == -1) {
             count++;
             if (count == 4) {
                 return -1;
@@ -1701,13 +1701,13 @@ s32 func_80054E48(s32 arg0) {
         }
         count = 0;
         offset += 0x200;
-        while (func_80003E84(entry->unk8, offset, temp, 1) == -1) {
+        while (func_80003E84(entry->backup, offset, temp, 1) == -1) {
             count++;
             if (count == 4) {
                 return -1;
             }
         }
-        entry->unk0 &= ~2;
+        entry->flags &= ~2;
     }
     return result;
 }

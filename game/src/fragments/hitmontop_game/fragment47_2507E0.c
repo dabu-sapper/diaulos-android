@@ -15,7 +15,7 @@ s32 func_8600A1C0(f32 arg0) {
 }
 
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8600A20C(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7,
                    s32 arg8, s32 arg9) {
     s32 y;
@@ -80,7 +80,7 @@ void func_8600A20C(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u
             }
             d0 = arg0;
             if (y + height > 0 && y < 320) {
-                func_800459AC((s32)start, arg7, arg8, arg4, count, arg9, 0, 2, 2, 0, 0, 0, 0);
+                func_800459AC((u8 *)start, arg7, arg8, arg4, count, arg9, 0, 2, 2, 0, 0, 0, 0);
                 GfxRect_DrawTextured(d0, y, width, height, -16, -16, w, h, 0);
             }
             y = y + height;

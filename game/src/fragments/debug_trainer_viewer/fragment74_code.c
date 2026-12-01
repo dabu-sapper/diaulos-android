@@ -50,7 +50,7 @@ void func_8F60009C(s16 *arg0, s32 arg1, s32 arg2) {
 }
 
 extern u8* func_8004CA60(u8*);
-extern void func_800459AC(u8*, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_8F6000EC(s32 x, s32 y, u8* image) {
     u8* pixels;

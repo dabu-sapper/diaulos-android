@@ -8,6 +8,13 @@
 // emits a lui per store.
 ControllerState D_800CE060[4];
 
+// PORT: the per-port pointers (controller.h) are .data in the decomp's assembly, initialized to the records above. The
+// data lifter cannot point them at records defined in C, so they are defined here with the same initializers.
+ControllerState *D_80087200 = &D_800CE060[0];
+ControllerState *D_80087204 = &D_800CE060[1];
+ControllerState *D_80087208 = &D_800CE060[2];
+ControllerState *D_8008720C = &D_800CE060[3];
+
 extern u8 D_800CE118;
 
 // Clears the four controller records and, for each port bit set in D_800CE118

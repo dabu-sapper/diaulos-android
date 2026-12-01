@@ -188,7 +188,7 @@ void func_8600BA50(void) {
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern s32 func_8004DDF4(s32);
+extern void *func_8004DDF4(s32);
 extern void *func_8004DFEC(s32, s32, ColorAdjustment);
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
 void func_8600CD10(void **arg0, s32 arg1) {

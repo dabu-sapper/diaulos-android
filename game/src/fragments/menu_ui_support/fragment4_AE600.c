@@ -101,7 +101,7 @@ s32 func_818008E4(s32 arg0) {
 }
 
 /* mkdraft:Gfx_SetupOrthoProjection begin */
-extern s32 func_8000731C(void);
+extern GfxImage *func_8000731C(void); // PORT: returns the bound GfxImage (was s32)
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern Mtx D_80094890;

@@ -1033,7 +1033,7 @@ void MtxF_SetRotationScaleTranslation(MtxF *matrix, S1_Vec3f *position, S1_Vec3s
 
 void MtxF_SetRotationAndScaledTranslation(MtxF *matrix, S1_Vec3f *position, S1_Vec3s *rotation, S1_Vec3f *scale) ;
 
-void func_80036714(void *a0,s32 a1,s32 a2,s32 a3,f32 a4);
+void func_80036714(void *a0,void *a1,void *a2,void *a3,f32 a4); // PORT: pointers (were s32)
 
 void MtxF_SetOrthonormalBasis(f32 matrix[4][4], Vec3f *up_direction, Vec3f *position, s32 rotation_y) ;
 
@@ -1597,7 +1597,7 @@ void MtxF_TransformVec3s(MtxF* arg0, S1_Vec3s* arg1) ;
 
 void MtxF_ToFixed(void *destination, MtxF *source) ;
 
-extern void func_80036714(void *, s32, s32, s32, f32);
+extern void func_80036714(void *, void *, void *, void *, f32); // PORT: pointers (were s32)
 extern void MtxF_SetRotationTranslationF(f32 matrix[4][4], Vec3f *position, Vec3s *rotation);
 void MtxF_BuildTransform(MtxF *arg0, S1_Vec3f *arg1, S1_Vec3s *arg2, S1_Vec3f *arg3, MtxF *arg4, MtxF *arg5) ;
 
@@ -1784,14 +1784,15 @@ unk_func_80039018 *func_80039018(unk_func_80039018 *arg0, s32 arg1) ;
 
 extern void MtxF_ToFixed(void *, MtxF *);
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
-extern u8 D_80124F68;
 typedef struct {
     MtxF matrices[64];
     Mtx *stack[32];
     s8 flags[32];
     s32 top;
 } SceneTransformPool;
-void func_80039070(s32 arg0) ;
+// PORT: defined in C (39C70.c): the host pool holds pointers, larger than the N64 one the lifter would size
+extern SceneTransformPool D_80124F68;
+void func_80039070(Mtx *arg0) ; // PORT: a fixed-point matrix (was s32)
 
 void GeoRender_CommitMatrix(Mtx *fixed) ;
 
@@ -1801,10 +1802,8 @@ void GeoRender_PushMultipliedMatrix(MtxF *matrix, Mtx *fixed) ;
 
 Mtx *GeoRender_PushScaledMatrix(S1_Vec3f *scale, Mtx *fixed) ;
 
-extern u8 D_80124F68;
 void *func_8003936C(s32 arg0) ;
 
-extern u8 D_80124F68;
 
 void *GeoRender_GetMatrix(s32 arg0) ;
 
@@ -1838,9 +1837,9 @@ extern void *D_80094924[];
 void Geo_ProcessNodeChildren(void *root) ;
 
 extern s32 D_80124D60;
-extern void func_8003B690(s32);
-extern void Geo_PrepareAnimatedPart(s32);
-void Geo_PrepareShadowChildren(s32 root) ;
+extern void func_8003B690(void *);
+extern void Geo_PrepareAnimatedPart(void *);
+void Geo_PrepareShadowChildren(void *root) ; // PORT: node pointers (were s32)
 
 extern s32 D_80124D60;
 extern void *D_80094924[];
@@ -1857,12 +1856,13 @@ extern void Geo_ProcessNodeChildren(void *);
 void func_8003A4CC(S1_GraphNode *arg0) ;
 /* mkdraft:func_8003A4CC end */
 
-extern s32 D_8009490C;
+extern void *D_8009490C; // PORT: a node pointer (was s32)
 extern void Geo_ProcessNodeChildren(void *);
-void Geo_NodeType3Pass(s32 arg0) ;
+void Geo_NodeType3Pass(void *arg0) ;
 
 typedef struct {
-    u8 pad[0x1A];
+    S1_GraphNode node; // PORT: the graph node header (was u8 pad[0x1A], N64 offsets), as Stadion's unk_D_86002F34_alt1
+    s16 unk_18;
     u16 unk_1A;
     s8 lightCount;
     s8 unknown1D;
@@ -1877,7 +1877,6 @@ extern void ModelAnim_ResetCurveContext(void);
 extern void ModelAnim_ResetEventContext(void);
 extern void Geo_ProcessNodeChildren(void *);
 extern Gfx* D_800D0510;
-extern u8 D_80124F68;
 void Geo_NodeModelRoot(void *root) ;
 
 extern S1_unk_D_86002F34_00C *D_80094914;
@@ -1939,7 +1938,6 @@ void Geo_NodeUpdateLights(S1_GraphNode *root) ;
 
 extern void Geo_ProcessNodeChildren(void *root);
 extern void * D_80094908;
-extern u8 D_80124F68;
 void Geo_NodeCullDistance(S1_GraphNode *root) ;
 
 extern void * D_80094924[];
@@ -1954,16 +1952,16 @@ extern Mtx *GeoRender_PushScaledMatrix(S1_Vec3f *, Mtx *);
 void func_8003B600(u8 *arg0) ;
 
 Mtx *GeoRender_PushScaledMatrix(S1_Vec3f *, Mtx *);
-extern void Geo_PrepareShadowChildren(s32);
+extern void Geo_PrepareShadowChildren(void *);
 extern s32 D_8009499C;
 
-void func_8003B690(s32 arg0) ;
+void func_8003B690(void *arg0) ;
 
 extern void func_8003E8C8(S1_Vec3f *, S1_Vec3s *, S1_Vec3f *, s32);
 extern void MtxF_SetRotationScaleTranslation(MtxF *, S1_Vec3f *, S1_Vec3s *, S1_Vec3f *);
 extern void MtxF_SetRotationAndScaledTranslation(MtxF *, S1_Vec3f *, S1_Vec3s *, S1_Vec3f *);
 extern void func_800393F0(S1_Vec3f *);
-extern s32 D_80124D68[];
+extern Mtx *D_80124D68[]; // PORT: pointers (were s32), defined in 39C70.c
 extern s32 D_80126190;
 typedef struct {
     S1_Vec3f vectors[32];
@@ -1971,17 +1969,16 @@ typedef struct {
 } SceneScaleStack;
 extern void GeoRender_CommitMatrix(Mtx *fixed);
 extern void * D_80094908;
-extern u8 D_80124F68;
 extern u8 D_80126010;
 extern void Geo_ProcessNodeChildren(void *root);
 extern u8 * D_80094920;
-void Geo_NodeAnimatedPart(s32 root) ;
+void Geo_NodeAnimatedPart(void *root) ;
 
-void Geo_PrepareAnimatedPart(s32 root) ;
+void Geo_PrepareAnimatedPart(void *root) ;
 
-extern s32 D_80124D68[];
+extern Mtx *D_80124D68[]; // PORT: pointers (were s32), defined in 39C70.c
 extern void GeoRender_SubmitMaterial(s16, Mtx *);
-extern void func_8003DA20(s32, s32);
+extern void func_8003DA20(Gfx *, s32); // PORT: the display list (was s32)
 extern void Geo_ProcessNodeChildren(void *);
 void func_8003BC48(void *arg0) ;
 
@@ -1995,38 +1992,33 @@ extern void ModelAnim_EndCurveContext(void);
 extern void ModelAnim_EndEventContext(void);
 extern void GeoRender_SetMaterialParams(S1_Color_RGBA8_u32, u8, u32);
 extern void func_800707D0(void *);
-extern void func_80070860(s32);
+extern void func_80070860(void *); // PORT: the display object (was s32)
 extern void Geo_ProcessNodeChildren(void *);
-extern u8 D_80124F68;
 void Geo_NodeModelPart(void *root) ;
 
 extern void GeoRender_PushMultipliedMatrix(MtxF *, Mtx *);
 extern void GeoRender_SubmitMaterial(s16, Mtx *);
-extern void func_8003DA20(s32, s32);
-extern s32 D_80126008;
+extern void func_8003DA20(Gfx *, s32); // PORT: the display list (was s32)
+// PORT: D_80126008 is the transform pool's top (D_80124F68.top)
 extern void Geo_ProcessNodeChildren(void *);
-extern u8 D_80124F68;
 void func_8003BEF0(void *arg0) ;
 
 extern Mtx *GeoRender_SetMatrix(MtxF *, Mtx *);
 extern void Geo_ProcessNodeChildren(void *);
 extern void * D_80094908;
-extern u8 D_80124F68;
 void func_8003BF9C(void *arg0) ;
 
 extern void Geo_ProcessNodeChildren(void *);
-extern u8 D_80124F68;
 void Geo_NodeDisplayList(void *arg0) ;
 
 extern u8 *D_80094920;
 extern void *D_8009491C;
-extern void func_8003EE20(s32 *, s32, s32);
-extern void GeoRender_SetMaterialTexture(s32, Color_RGBA8_u32, void *, void *, s32);
+extern void func_8003EE20(void **, void *, s32); // PORT: pointers (were s32)
+extern void GeoRender_SetMaterialTexture(s32, Color_RGBA8_u32, void *, void *, Gfx *);
 extern void Geo_ProcessNodeChildren(void *);
 void Geo_NodeShadowTexture(void *root) ;
 
 extern void *D_8009491C;
-extern u8 D_80124F68;
 typedef struct {
     u16 id;
     u8 unknown02;
@@ -2063,7 +2055,6 @@ extern S1_Vec3f *GeoRender_FindAnchorPosition(u8 *, s16, S1_Vec3f *);
 extern u8 D_1000C80[];
 extern u8 D_1000D08[];
 extern Gfx* D_800D0510;
-extern u8 D_80124F68;
 // Project the model shadow onto y = 0 and fade it with height.
 void Geo_NodeShadow(S1_unk_D_86002F34_alt12 *node) ;
 
@@ -2235,11 +2226,11 @@ extern s32 D_800949A0;
 extern s32 D_801261A4;
 extern Gfx* D_800D0510;
 extern u8 D_801261B1;
-void func_8003DA20(s32 arg0, s32 arg1) ;
+void func_8003DA20(Gfx *arg0, s32 arg1) ; // PORT: the display list (was s32)
 
 void GeoRender_SetMaterialParams(S1_Color_RGBA8_u32 color, u8 level, u32 flags) ;
 
-void GeoRender_SetMaterialTexture(s32 arg0, Color_RGBA8_u32 arg1, void *arg2, void *arg3, s32 arg4) ;
+void GeoRender_SetMaterialTexture(s32 arg0, Color_RGBA8_u32 arg1, void *arg2, void *arg3, Gfx *arg4) ;
 
 extern Gfx* D_800D0510;
 extern void * D_801263A8;
@@ -2284,15 +2275,15 @@ s32 ModelAnim_SetSpeed(u8 *arg0, s32 arg1) ;
 void ModelAnim_SetFrame(u8 *arg0, s16 value) ;
 
 typedef struct { char pad[0x40]; struct { s16 pad0; void *data; s32 frame; s32 speed; } curve; } ModelAnim;
-s32 ModelAnim_HasCrossedFrame(ModelAnim *arg0, s16 arg1) ;
+s32 ModelAnim_HasCrossedFrame(void *arg0, s16 arg1) ;
 
 typedef struct { s16 flags; char pad2[4]; s16 fallback; char pad8[2]; u16 frameCount; } EventData;
-s32 ModelAnim_IsAnimationDone(ModelAnim *arg0) ;
+s32 ModelAnim_IsAnimationDone(void *arg0) ;
 
-s32 ModelAnim_IsFinished(Func3EC34 *arg0) ;
+s32 ModelAnim_IsFinished(void *arg0) ;
 
 typedef struct { u8 pad[0x48]; s32 value48; s32 value4C; } Func3EC54;
-s32 func_8003EC54(Func3EC54 *arg0) ;
+s32 func_8003EC54(void *arg0) ;
 
 typedef struct { u16 keyCount; u16 baseIndex; } EventIndex;
 s32 ModelAnim_ResolveEventIndex(s32 arg0, EventIndex* arg1, s32 arg2) ;
@@ -2315,7 +2306,8 @@ void ModelAnim_BeginEventContext(S1_unk_D_86002F58_004_000_054 *state, u16 rende
 extern s32 D_80126410; void ModelAnim_EndEventContext(void) ;
 
 extern u8 D_801263F0[];
-void func_8003EE20(s32 *arg0, s32 arg1, s32 arg2) ;
+void func_8003EE20(void **arg0, void *arg1, s32 arg2) ;
+void *Port_DescAt(void *base, int idx, size_t hostStride); // PORT: src/port/gfx_translate.cpp
 
 void ModelAnim_ClearEventTrack(u8 *arg0) ;
 
@@ -2582,7 +2574,7 @@ extern u32 Color_AdjustRGBA8(u32, S1_arg1_func_80010CA8);
 void Model_AdjustTextureColors(SceneTextureModel *model, S1_arg1_func_80010CA8 adjustment) ;
 
 typedef struct { s32 unused0; s32 unused1; s32 offset; s32 size; } CandidateJpegHeader;
-extern s32 Jpeg_DecodeImage(u32, s32, u8 *);
+extern s32 Jpeg_DecodeImage(u8 *, s32, u8 *); // PORT: the output buffer (was u32)
 // PORT: MainPool_ResetStateToOffset is declared in main_pool.h
 void *func_80041130(void *arg0, void *arg1, s32 arg2, CandidateJpegHeader *arg3) ;
 

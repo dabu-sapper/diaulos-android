@@ -122,7 +122,8 @@ void Gfx_DrawTextureRgba16Ia8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8* arg4, 
     GfxRect_DrawTextured(arg0, arg1, arg2, arg3, 0, 0, 0x400, 0x400, arg7);
 }
 
-void func_800459AC(s32 image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette,
+// PORT: image is a host pointer (was s32) in these texture loaders
+void func_800459AC(u8 *image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette,
                    s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt) {
     u32 loadSize;
     u32 increment;
@@ -169,7 +170,7 @@ void func_800459AC(s32 image, s32 format, s32 size, u32 width, u32 height, s32 s
     if (swapped != 0) {
         dxt = 0;
     }
-    gDPSetTextureImage(D_800D0510++, format, loadSize, 1, (u8 *)image);
+    gDPSetTextureImage(D_800D0510++, format, loadSize, 1, image);
     gDPSetTile(D_800D0510++, format, loadSize, 0, 0, G_TX_LOADTILE, 0,
                cmt, maskt, shiftt, cms, masks, shifts);
     gDPLoadSync(D_800D0510++);
@@ -181,7 +182,7 @@ void func_800459AC(s32 image, s32 format, s32 size, u32 width, u32 height, s32 s
     gDPSetTileSize(D_800D0510++, renderTile, 0, 0, (width - 1) << 2, (height - 1) << 2);
 }
 
-void func_80045DB4(s32 image, s32 tmem, s32 tile, s32 format, s32 size, u32 width, u32 height,
+void func_80045DB4(u8 *image, s32 tmem, s32 tile, s32 format, s32 size, u32 width, u32 height,
                    s32 swapped, s32 palette, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt) {
     u32 loadSize;
     u32 increment;
@@ -228,7 +229,7 @@ void func_80045DB4(s32 image, s32 tmem, s32 tile, s32 format, s32 size, u32 widt
     if (swapped != 0) {
         dxt = 0;
     }
-    gDPSetTextureImage(D_800D0510++, format, loadSize, 1, (u8 *)image);
+    gDPSetTextureImage(D_800D0510++, format, loadSize, 1, image);
     gDPSetTile(D_800D0510++, format, loadSize, 0, tmem, G_TX_LOADTILE, 0,
                cmt, maskt, shiftt, cms, masks, shifts);
     gDPLoadSync(D_800D0510++);
@@ -240,7 +241,7 @@ void func_80045DB4(s32 image, s32 tmem, s32 tile, s32 format, s32 size, u32 widt
     gDPSetTileSize(D_800D0510++, renderTile, 0, 0, (width - 1) << 2, (height - 1) << 2);
 }
 
-void func_80046204(s32 image, s32 format, s32 size, u32 width, u32 height, u32 uls, u32 ult, u32 lrs,
+void func_80046204(u8 *image, s32 format, s32 size, u32 width, u32 height, u32 uls, u32 ult, u32 lrs,
                    u32 lrt, s32 palette, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt) {
     Gfx *loadCommand;
     u32 renderLine;
@@ -265,7 +266,7 @@ void func_80046204(s32 image, s32 format, s32 size, u32 width, u32 height, u32 u
     default:
         return;
     }
-    gDPSetTextureImage(D_800D0510++, format, size, width, (u8 *)image);
+    gDPSetTextureImage(D_800D0510++, format, size, width, image);
     loadCommand = D_800D0510++;
     gDPSetTile(loadCommand, format, size, loadLine, 0, G_TX_LOADTILE, 0,
               cmt, maskt, shiftt, cms, masks, shifts);
@@ -310,7 +311,7 @@ void func_8004657C(void) {
     gDPSetScissor(D_800D0510++, G_SC_NON_INTERLACE, 0, 0, width, height);
 }
 
-void func_80046634(s32 image) {
+void func_80046634(u8 *image) {
     s32 y;
     s32 x;
     s32 width;
@@ -331,7 +332,7 @@ void func_80046634(s32 image) {
     }
     for (y = 0; y < height; y += step) {
         for (x = 0; x < width; x += step) {
-            gDPLoadTextureBlock(D_800D0510++, (u8 *)image, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0,
+            gDPLoadTextureBlock(D_800D0510++, image, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0,
                                G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
             image += 0x200;
             gSPTextureRectangle(D_800D0510++, x << 2, y << 2, (x + step) << 2, (y + step) << 2,
@@ -340,8 +341,8 @@ void func_80046634(s32 image) {
     }
 }
 
-extern void func_80046634(s32);
-void func_800468A0(s32 arg0) { func_8004657C(); func_80046634(arg0); }
+extern void func_80046634(u8 *);
+void func_800468A0(u8 *arg0) { func_8004657C(); func_80046634(arg0); }
 
 void Gfx_SetVertexAttributes(Vtx* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9) {
     arg0->v.ob[0] = arg1;

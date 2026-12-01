@@ -108,10 +108,10 @@ s32 func_822000F0(s32 arg0, void *arg1) {
 extern u8 *func_80047588(s32 flags, s32 side);
 extern s32 func_8004C8C0(u16 arg0);
 // PORT: func_8004D690 is declared in port_types.h
-extern s32 func_8004DC6C(s32 arg0);
+extern void *func_8004DC6C(s32 arg0);
 extern void func_8004DCFC(u8 *cursor, s32 *flags);
 extern void func_8004E308(void *arg0, void *arg1, void *arg2);
-extern s32 func_8004EB58(s32 pool_state, s32 arg1);
+extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 extern void *func_8005049C(void *arg0, s32 arg1);
 extern void func_8005053C(void *arg0, u8 *arg1);
 extern void func_80050578(void *arg0, s32 arg1);

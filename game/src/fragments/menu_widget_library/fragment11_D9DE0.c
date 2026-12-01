@@ -1344,7 +1344,7 @@ void func_81608044(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 *arg5) 
 }
 /* mkdraft:func_81608044 end */
 
-extern s32 func_8000731C(void);
+extern GfxImage *func_8000731C(void); // PORT: returns the bound GfxImage (was s32)
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern Mtx D_80094890;
@@ -1460,7 +1460,7 @@ void func_81608918(s32 arg0, s32 arg1, f32 *arg2) {
 s32 func_816089E0(void) {
     s32 *cached_image = &D_8160BE80;
     s32 previous;
-    s32 target;
+    GfxImage *target; // PORT: a pointer (was s32)
 
     target = func_8000731C();
     if ((target != 0) && (*(s32 *)((u8 *)target + 8) != 0)) {

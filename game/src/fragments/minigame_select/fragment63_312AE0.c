@@ -737,9 +737,9 @@ void func_87E109FC(s32 *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_87E10B30 begin */
-extern s32 func_8004DC6C(s32);
+extern void *func_8004DC6C(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
-extern s32 func_8004EB58(s32, s32);
+extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 extern s32 func_8004DCFC(u8 *, s32 *);
 extern void func_87F0A6C8(TreeNode_80050428 *arg0, s32 arg1, u32 *arg2, u32 *arg3);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32D260.c
 extern void func_87E1087C(s32 *, s32);

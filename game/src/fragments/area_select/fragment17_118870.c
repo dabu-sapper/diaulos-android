@@ -44,7 +44,7 @@ extern s32 StageFade_StartFromTransparent(s32);
 // PORT: func_800071A4 is declared in port_types.h
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D690 is declared in port_types.h
-extern s32 func_8004EB58(u8 *, s32);
+extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 extern void *func_8005049C(void *, s32); // PORT: void * where the definition takes a pointer
 extern s32 func_80054E10(u16 *arg0);// PORT: as defined in game/src/517E0.c
 extern s32 func_800562B8(s32);
@@ -85,9 +85,9 @@ extern void func_80037E3C(void *, Fragment17NodeCallback, void *);
 extern void GeoRender_ApplyMaterialState(void);
 // PORT: func_8003F018 is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80046634();
-extern void func_800468A0(s32 arg0);
+extern void func_800468A0(u8 *arg0);
 extern void func_800495BC(s32, s32, const char *);
 extern void func_800495F8(s32, s32, s32, const char *, ...);
 extern void func_800496A4(s32, s32);
@@ -632,7 +632,7 @@ void func_8220A1C4(s32 texture) {
             Gfx_SetVertexAttributes(vertices + 1, (s16)left_x, bottom_y, 0, 0, strip_height << 5, 255, 255, 255, 255);
             Gfx_SetVertexAttributes(vertices + 2, (s16)right_x, bottom_y, 0, (s16)(width << 5), texture_t, 255, 255, 255, 255);
             Gfx_SetVertexAttributes(vertices + 3, (s16)right_x, (s16)y, 0, (s16)(width << 5), 0, 255, 255, 255, 255);
-            func_800459AC((s32)(image + pixel_offset), ((Fragment17TextureHeader *)texture)->format,
+            func_800459AC((u8 *)(image + pixel_offset), ((Fragment17TextureHeader *)texture)->format,
                           ((Fragment17TextureHeader *)texture)->size, width, strip_height,
                           1, 0, 2, 2, 0, 0, 0, 0);
             gSPVertex(D_800D0510++, vertices, 4, 0);
@@ -706,7 +706,7 @@ void func_8220A608(s32 texture) {
             Gfx_SetVertexAttributes(vertices + 1, (s16)left_x, bottom_y, 0, 0, strip_height << 5, 255, 255, 255, 255);
             Gfx_SetVertexAttributes(vertices + 2, (s16)right_x, bottom_y, 0, (s16)(width << 5), texture_t, 255, 255, 255, 255);
             Gfx_SetVertexAttributes(vertices + 3, (s16)right_x, (s16)y, 0, (s16)(width << 5), 0, 255, 255, 255, 255);
-            func_800459AC((s32)(image + index * (width * 48)), ((Fragment17TextureHeader *)texture)->format,
+            func_800459AC((u8 *)(image + index * (width * 48)), ((Fragment17TextureHeader *)texture)->format,
                           ((Fragment17TextureHeader *)texture)->size, width, strip_height,
                           1, 0, 2, 2, 0, 0, 0, 0);
             gSPVertex(D_800D0510++, vertices, 4, 0);

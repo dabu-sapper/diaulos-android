@@ -24,12 +24,16 @@ struct FontTableBlob { u8 bytes[1]; };
 struct PackedWord { s32 value; };
 #pragma pack(0)
 
+// PORT: the font records the decomp keeps at the start of this 0x80-byte block hold a pointer, so the port keeps them
+// in sFontRecords (47580.c); the block keeps their N64 size (6 records of 0xC bytes) so the fields after them stay at
+// the offsets the code also reads as bytes (state[0x74 + n], state[0x78..0x7B]).
 struct FontHeightState {
-    struct FontHeightRecord fonts[6];
+    u8 fonts[6][0xC];
     u8 unk48[0x2C];
     u8 fontStack[4];
     u8 attributes[8];
 };
+_Static_assert(sizeof(struct FontHeightState) == 0x80, "font state block");
 
 struct FontQueuedItem {
     s16 x;

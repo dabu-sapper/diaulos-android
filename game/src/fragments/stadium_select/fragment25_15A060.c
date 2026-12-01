@@ -443,7 +443,7 @@ void func_82101040(void *arg0) {
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: func_8004C09C is declared in port_types.h
 // PORT: func_8004D690 is declared in port_types.h
-extern s32 func_8004DC6C(s32);
+extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(void *, s32 *);
 extern s32 func_8004C8C0(s32);
 extern s32 func_8004C4B0(s32);
@@ -453,7 +453,7 @@ extern s32 func_800476FC(s32, s32);
 extern s32 func_80047738(s32, s32, s32, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern s32 func_8004EB58(s32, s32);
+extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *func_8005049C(void *, s32);
 extern s32 func_82100AEC(s32, void *);

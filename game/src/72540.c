@@ -12,7 +12,7 @@ s32 func_80071940(s32 arg0, s32 arg1) {
 }
 
 // PORT: main_pool_get_available is declared in main_pool.h
-extern s32 func_8004DDF4(s32);
+extern void *func_8004DDF4(s32);
 extern s32 func_8004DEF8(s32);
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);

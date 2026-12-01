@@ -1181,7 +1181,7 @@ s32 D_833091FC = 15;
 s32 D_83309200 = 0;
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
-extern void func_80045DB4(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_80045DB4(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 // Emits the translucent full-screen pass for the "whited out" fade: two sprite
 // images (0x137, tiles 1 and 0), a fixed pstate, then two gDPSetTileSize commands

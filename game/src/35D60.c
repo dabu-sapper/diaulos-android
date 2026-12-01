@@ -101,16 +101,24 @@ s32 Audio_SetModeBlocking(s32 mode, s32 arg1, s32 arg2) {
     if (mode != D_80094860) {
         D_80094860 = mode;
         changed = 1;
+        if (!Port_AudioEnabled()) { // PORT: no sound engine runs (Audio_ThreadMain): nothing to wait for
+            if (D_80094860 == 11) {
+                D_80094860 = 2;
+            }
+            return changed;
+        }
         do {
             tick = *(volatile s32 *)&D_8009486C;
             func_8003539C();
             while (tick == *(volatile s32 *)&D_8009486C) {
+                Port_SpinWait(); // PORT: lets the audio thread run
             }
         } while (func_80025D44() != 0);
         func_800260C0(mode, arg1, arg2);
         while (func_80026298() == 0) {
             readyTick = *(volatile s32 *)&D_8009486C;
             while (readyTick == *(volatile s32 *)&D_8009486C) {
+                Port_SpinWait(); // PORT: lets the audio thread run
             }
         }
         Audio_ResetCategoryState();

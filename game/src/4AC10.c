@@ -91,7 +91,7 @@ void Ui_FillInsetRectangleB(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
 }
 
 /* mkdraft:Ui_DrawGradientQuad begin */
-extern s32 func_8000731C(void);
+extern GfxImage *func_8000731C(void); // PORT: returns the bound GfxImage (was s32)
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);

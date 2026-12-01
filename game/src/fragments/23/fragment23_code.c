@@ -80,7 +80,7 @@ s32 func_82A00178(s32 arg0, u8 *arg1) {
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern Gfx *D_800D0510;
 extern Mtx D_80094890;
-extern s32 func_8000731C(void);
+extern GfxImage *func_8000731C(void); // PORT: returns the bound GfxImage (was s32)
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
@@ -100,20 +100,21 @@ void func_82A001DC(x0, y0, x1, y1)
     s16 y1;
 {
     s32 temp; // FAKE: holds the screen dimensions pointer, then y0; diff score 28 without it (separate locals).
+    GfxImage *image; // PORT: the screen dimensions pointer is a GfxImage pointer and does not fit temp
     Vtx *vertices;
     Mtx *matrix;
     void *viewport; // FAKE: Vp * reused for y1; diff score 8 without it (a separate y1 local). // PORT: a pointer (was 32-bit)
 
-    temp = func_8000731C();
+    image = func_8000731C();
     vertices = Gfx_AllocDisplayList(sizeof(Vtx) * 4);
     matrix = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
     viewport = Gfx_AllocDisplayList(sizeof(Vp) * 1);
 
-    Gfx_SetViewportDimensions((Vp *)viewport, ((s16 *)temp)[2], ((s16 *)temp)[3]);
+    Gfx_SetViewportDimensions((Vp *)viewport, image->width, image->height);
 
     gSPViewport(D_800D0510++, PORT_PHYS(viewport));
 
-    guOrtho(matrix, 0.5f, (u16)((s16 *)temp)[2] - 0.5f, (u16)((s16 *)temp)[3] - 0.5f, 0.5f, -2.0f, 2.0f,
+    guOrtho(matrix, 0.5f, image->width - 0.5f, image->height - 0.5f, 0.5f, -2.0f, 2.0f,
             1.0f);
     temp = y0;
     Gfx_SetVertexAttributes(&vertices[0], x0 - 3, temp, -1, 0, 2048, 0xFF, 0xFF, 0xFF, 0xFF);
@@ -420,11 +421,11 @@ void func_82A00BF4(void)
   }
   while (var_s0 != 4);
 }
-extern s32 func_8004DC6C(s32);
+extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/src/4CC20.c
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern u8 *func_8004EB58(void *, s32);
+extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *func_8005049C(void *, s32);
 extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer

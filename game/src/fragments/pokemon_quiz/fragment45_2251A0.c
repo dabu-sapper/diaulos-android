@@ -1942,7 +1942,7 @@ void func_8AB04ED8_padding(void) {}
 
 /* mkdraft:func_8AB04EE8 begin */
 extern void BgStage_DrawFrame(void);
-extern void func_800468A0(s32);
+extern void func_800468A0(u8 *);
 extern void func_8AB00858(s32, s32);
 extern void func_8AB009E0(s32, s32);
 extern void func_8AB0234C(void);

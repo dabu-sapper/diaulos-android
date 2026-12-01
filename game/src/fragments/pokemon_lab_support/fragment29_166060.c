@@ -610,7 +610,7 @@ u16 func_880014A4(s32 arg0, u16 arg1) {
 /* mkdraft:func_880015F4 begin */
 extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 extern void func_800459AC(s32 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80046204(s32, s32, s32, u32, u32, u32, u32, u32, u32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_80046204(u8 *, s32, s32, u32, u32, u32, u32, u32, u32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 func_88001234(s32, u16, s32);
 
 

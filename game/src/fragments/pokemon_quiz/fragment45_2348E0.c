@@ -56,12 +56,12 @@ extern void *D_8AB17360, *D_8AB17364, *D_8AB17368, *D_8AB1736C, *D_8AB17370, *D_
 extern void *D_8AB17410, *D_8AB17414, *D_8AB1741C, *D_8AB17420, *D_8AB17424, *D_8AB17418;
 extern void *D_8AB17428, *D_8AB1742C, *D_8AB17430, *D_8AB17434;
 extern s16 D_8AB12690;
-extern s32 func_8004DC6C(s32);
+extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/src/4CC20.c
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void *func_8004EB58(s32, s32);
+extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern void func_8AC06E98(void *);
 extern void *func_8AC06D8C();

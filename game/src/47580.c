@@ -1261,12 +1261,6 @@ extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 s32 func_80049290(s32 font, s32 flags, const char *text) {
     u8 *state;
     s32 result;
-    struct FontStateView {
-        struct { s32 unk00, unk04, unk08; } fonts[6];
-        u8 unk48[0x2C];
-        u8 fontStack[4];
-        u8 attributes[8];
-    };
 
     result = 0;
     if (D_80126F58[0] != 0) {
@@ -1276,9 +1270,9 @@ s32 func_80049290(s32 font, s32 flags, const char *text) {
     if (state == 0) {
         return 0;
     }
-    *(struct FontStateView *)state = *(struct FontStateView *)D_80126F50;
+    *(struct FontHeightState *)state = *(struct FontHeightState *)D_80126F50;
     if (font == 0) {
-        font = ((struct FontStateView *)state)->fontStack[state[0x7B]];
+        font = ((struct FontHeightState *)state)->fontStack[state[0x7B]];
     } else {
         func_80046AC0(state, 0, (s32)font);
     }
@@ -1360,10 +1354,11 @@ void func_800493B0(s32 x, s32 y, s32 mode, const char *format, va_list args) {
 }
 
 void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...) {
-    void *args;
+    va_list args; // PORT: va_start (the decomp took the address after arg2, the N64 stack layout)
     if (arg2 != 0) {
-        args = (void *)(&arg2 + 1);
+        va_start(args, arg2);
         func_800493B0(arg0, arg1, 0, arg2, args);
+        va_end(args);
     }
 }
 

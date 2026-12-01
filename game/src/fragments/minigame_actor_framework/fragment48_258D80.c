@@ -148,7 +148,7 @@ void *func_87C03370(s32 arg0, s32 arg1) {
     extern u8 D_87C04168[];
     extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
     // PORT: MainPool_AllocAligned is declared in a header (memmap.h, main_pool.h)
-    extern s32 func_8004DE3C(s32, s32);
+    extern void *func_8004DE3C(void *, s32); // PORT: as defined in 4CC20.c
     extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
     extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
     extern void func_87C02080(u8 *, f64, u8 *);

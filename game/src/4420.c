@@ -101,17 +101,6 @@ void func_800039C8(S1_UnkStruct80001380 *arg0, void *arg1) {
 
     osCreateMesgQueue(&arg0->queue, &arg0->mesg, 1);
 }
-void func_80003A78(u8 *arg0, u8 *arg1, u8 *arg2) {
-    *(u32 *)(arg0 + 0x00) = *(u32 *)(arg2 + 0x14);
-    *(u8 *)(arg0 + 0x04) = *(u8 *)(arg2 + 0x00);
-    *(u8 *)(arg0 + 0x05) = 2;
-    *(u32 *)(arg0 + 0x08) = (u32)arg1;
-    *(u32 *)(arg0 + 0x0C) = (u32)(arg1 + 0xA8);
-    *(u32 *)(arg0 + 0x10) = (u32)(arg1 + 0x54);
-    *(u32 *)(arg0 + 0x14) = (u32)(arg1 + 0xFC);
-    *(u8 *)(arg0 + 0x18) = *(u8 *)(arg2 + 0x01);
-}
-
 typedef struct S1_unk_func_80003680_sp90 S1_unk_func_80003680_sp90;
 typedef struct S1_unk_func_80003680_sp300 S1_unk_func_80003680_sp300;
 struct S1_unk_func_80003680_sp300 {
@@ -125,13 +114,15 @@ struct S1_unk_func_80003680_sp300 {
     /* 0x10 */ u8* start_of_frame;
     /* 0x14 */ u8* start_of_scan;
 };
+// PORT: the words are uintptr_t (were s32): the task data the port's JPEG task reads (src/port/jpeg_task.cpp,
+// JpegTaskData), with host addresses, as in Stadion
 struct S1_unk_func_80003680_sp90 {
-    /* 0x00 */ s32 unk_00; // Jpeg_BuildDspOutput: always 0
-    /* 0x04 */ s32 unk_04; // Jpeg_BuildDspOutput: always 1
-    /* 0x08 */ s32 chromaSubsamplingMode; // mirrors S1_unk_func_80003680_sp300's chromaSubsamplingMode
-    /* 0x0C */ s32 outputBufferA; // (u32)&arg1[0], segment-masked
-    /* 0x10 */ s32 outputBufferB; // (u32)&arg1[1], segment-masked
-    /* 0x14 */ s32 outputBufferC; // Jpeg_BuildDspOutput: also (u32)&arg1[1] - same value as outputBufferB
+    /* 0x00 */ uintptr_t unk_00; // Jpeg_BuildDspOutput: always 0; the macroblock address while decoding
+    /* 0x04 */ uintptr_t unk_04; // Jpeg_BuildDspOutput: always 1
+    /* 0x08 */ uintptr_t chromaSubsamplingMode; // mirrors S1_unk_func_80003680_sp300's chromaSubsamplingMode
+    /* 0x0C */ uintptr_t outputBufferA; // (u32)&arg1[0], segment-masked
+    /* 0x10 */ uintptr_t outputBufferB; // (u32)&arg1[1], segment-masked
+    /* 0x14 */ uintptr_t outputBufferC; // Jpeg_BuildDspOutput: also (u32)&arg1[1] - same value as outputBufferB
 };
 void Jpeg_BuildDspOutput(S1_unk_func_80003680_sp90* arg0, u8(arg1)[2][0x80], S1_unk_func_80003680_sp300* arg2) {
     arg0->unk_00 = 0;
@@ -154,8 +145,9 @@ struct S1_unk_func_80003680_sp60 {
       s16 chromaDcPred1;
       s16 chromaDcPred2;
 };
+// PORT: the input buffer is a pointer (was s32), so this view matches C890.h's JpegMcuConfig on the host
 struct S1_unk_func_80003680_sp27 {
-      s32 unk_00;
+      u8 *unk_00;
       u8 chromaSubsamplingMode;
       u8 subsamplingVariant;
       S1_JpegHuffmanTable* dcLumaTable;
@@ -170,7 +162,24 @@ struct S1_JpegHuffmanTable {
       u16 codesB[16];
       u8* symbols;
 };
-s32 Jpeg_DecodeImage(u32 addr, s32 arg1, u8 *arg2)
+
+// PORT: typed (were N64 offsets and 32-bit pointers), as Stadion's Jpeg_BuildDspInput: the four tables are elements
+// 0, 2, 1 and 3 (the N64's +0, +0xA8, +0x54, +0xFC)
+void func_80003A78(u8 *arg0v, u8 *arg1v, u8 *arg2v) {
+    S1_unk_func_80003680_sp27 *arg0 = (S1_unk_func_80003680_sp27 *)arg0v;
+    S1_JpegHuffmanTable *arg1 = (S1_JpegHuffmanTable *)arg1v;
+    S1_unk_func_80003680_sp300 *arg2 = (S1_unk_func_80003680_sp300 *)arg2v;
+    arg0->unk_00 = arg2->start_of_scan;
+    arg0->chromaSubsamplingMode = arg2->chromaSubsamplingMode;
+    arg0->subsamplingVariant = 2;
+    arg0->dcLumaTable = &arg1[0];
+    arg0->acLumaTable = &arg1[2];
+    arg0->dcChromaTable = &arg1[1];
+    arg0->acChromaTable = &arg1[3];
+    arg0->unk_18 = arg2->hasRestartMarkers;
+}
+
+s32 Jpeg_DecodeImage(u8 *addr, s32 arg1, u8 *arg2) // PORT: addr is the output buffer (was u32)
 {
   S1_UnkStruct80001380 sp318;
   S1_unk_func_80003680_sp300 sp300;
@@ -208,11 +217,11 @@ s32 Jpeg_DecodeImage(u32 addr, s32 arg1, u8 *arg2)
       {
         return 0;
       }
-      if (Jpeg_DecodeMcus(&sp74, addr, 1, var_s4 & 0xFF, &sp60) != 0)
+      if (Jpeg_DecodeMcus(&sp74, (s16 *)addr, 1, var_s4 & 0xFF, &sp60) != 0)
       {
         return 0;
       }
-      sp90.unk_00 = addr & 0x1FFFFFFF;
+      sp90.unk_00 = (uintptr_t)addr; // PORT: the host address (was masked to a physical one)
       Sched_SubmitTask(&sp318, 1);
       var_s4 = 1;
       func_80004BEC(&sp318);
@@ -585,6 +594,12 @@ static void BinArchive_SwapHeader(S1_BinArchive *a) {
 
 static void BinArchive_SwapTable(S1_BinArchive *a) {
     Port_SwapWords((u32 *)a + 4, a->num_files * 4);
+}
+
+// PORT: for archives the scene loader reads itself (41B60.c's func_8004186C)
+void BinArchive_SwapHeaderAndTable(S1_BinArchive *a) {
+    BinArchive_SwapHeader(a);
+    BinArchive_SwapTable(a);
 }
 
 // PORT: a file table entry keeps the loaded copy of its file in a 32-bit word: host pointers go through handles

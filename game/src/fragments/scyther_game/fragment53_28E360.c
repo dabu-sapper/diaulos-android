@@ -241,7 +241,7 @@ s32 func_86505934(s32 arg0, void *arg1) {
 extern u32 D_8650D1E8[];
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
-extern s32 func_8004DDF4(s32);
+extern void *func_8004DDF4(s32);
 extern void func_81900020(void *);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
@@ -941,7 +941,7 @@ extern Gfx *D_800D0510;
 extern Ctrl5E0 D_8650C5E0;
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
-extern void func_800468A0(void *);
+extern void func_800468A0(u8 *);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void Geo_RenderRootNode(void *);
 extern void func_87F07FE8(void *);
@@ -1929,7 +1929,7 @@ extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
 extern void func_87F06EAC(s32, void *, void *);
-extern s32 func_8004DDF4(s32);
+extern void *func_8004DDF4(s32);
 extern void func_8004C8C0(s32);
 extern s32 func_8004DEF8(s32);
 // PORT: func_8004D690 is declared in port_types.h

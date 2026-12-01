@@ -525,7 +525,7 @@ void MathUtil_BuildTransformMtx_fragment40(Mtx* arg0, f32 arg1, f32 arg2, f32 ar
 
 /* mkdraft:func_88B010A0 begin */
 extern Gfx *D_800D0510;
-extern s32 func_8000731C(void);
+extern GfxImage *func_8000731C(void); // PORT: returns the bound GfxImage (was s32)
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
 // PORT: func_8004C990 is declared in port_types.h
@@ -582,7 +582,7 @@ void func_88B010A0(f32 arg0, s32 arg1) {
 /* mkdraft:func_88B010A0 end */
 
 extern Gfx *D_800D0510;
-extern s32 func_8000731C(void);
+extern GfxImage *func_8000731C(void); // PORT: returns the bound GfxImage (was s32)
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);

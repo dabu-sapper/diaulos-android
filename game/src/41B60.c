@@ -98,7 +98,7 @@ void *func_80041130(void *arg0, void *arg1, s32 arg2, CandidateJpegHeader *arg3)
         sp1C = arg1;
     }
     if (sp1C != NULL) {
-            result = Jpeg_DecodeImage((u32)sp1C, arg3->size + 0x100, (u8 *)arg3 + arg3->offset);
+            result = Jpeg_DecodeImage(sp1C, arg3->size + 0x100, (u8 *)arg3 + arg3->offset);
         if (arg1 == NULL) {
             if (result == 0) {
                 MainPool_ResetStateToOffset(arg0, sp18);
@@ -415,22 +415,24 @@ void PokeIcon_LoadResourceList(SceneWorkerMessageLoad *message) {
 
 /* mkdraft:func_8004186C begin */
 
-// Fragment structure reached through the offset in fragment[0]; its words at
-// +0xC..+0x18 are fragment-relative offsets that are converted to addresses
-// after func_80041430 returns the fragment.
-
-
+// Loads an animation file. D_80126F1C is an archive (header and table only) whose files are archives themselves; the
+// request's id picks the nested archive and its buffer field the file in it. The file starts with the offset of its
+// curve header (unk_func_8004186C), whose words at +0xC..+0x18 are file-relative offsets that become addresses here.
+// PORT: typed archive accesses (were s32 addresses and raw offsets). The nested archive's header and table are read
+// big-endian from ROM and swapped (BinArchive_SwapHeaderAndTable), as BinArchive_Open does. The file stays
+// big-endian: it is registered as a data blob (Port_VAlloc) so the animation reader (3EA20.c) reads it as ROM data,
+// and the header's offsets are rewritten (big-endian) to the blob's pseudo addresses, which func_80003240 resolves.
 void func_8004186C(void *arg0)
 {
-    u8 *base;
-    u8 *table;
+    S1_BinArchive *base;
+    S1_BinArchiveFile4420 *table;
     u8 *temp;
     S1_MemoryBlock *pool;
-    u8 *record;
+    u32 record; // PORT: a ROM offset (was u8 *)
     unk_func_8004186C *result;
     u8 *aligned;
-    u8 *node;
-    s32 *fragment;
+    S1_BinArchive *node;
+    u8 *fragment;
     s32 count;
     s32 size;
     s32 used;
@@ -438,32 +440,40 @@ void func_8004186C(void *arg0)
     // parameter; name the SceneWorkerMessageLoad layout for the field accesses.
     SceneWorkerMessageLoad *message = (SceneWorkerMessageLoad *)arg0;
 
-    base = (u8 *)D_80126F1C;
-    table = ((u8 (*)[0x10])base)[message->id] + 0x10;
+    base = (S1_BinArchive *)D_80126F1C;
+    table = (S1_BinArchiveFile4420 *)((u8 *)base + 0x10) + message->id;
     pool = (S1_MemoryBlock *)MainPool_InitState(message->destination, message->size);
     result = NULL;
     temp = Util_Malloc(47);
     if (temp != NULL) {
-        record = (u8 *)(*(s32 *)table + *(s32 *)(base + 4));
-        aligned = (u8 *)(((u32)temp + 0xF) & ~0xF);
-        func_80003F74(aligned, record, record + 0x20, 0);
-        count = *(s32 *)(aligned + 0xC);
+        record = table->offset + base->romStart;
+        aligned = (u8 *)(((uintptr_t)temp + 0xF) & ~(uintptr_t)0xF);
+        func_80003F74(aligned, (u8 *)(uintptr_t)record, (u8 *)(uintptr_t)record + 0x20, 0);
+        count = Port_ReadBE32(aligned + 0xC); // PORT: big-endian num_files
         Util_Free(temp);
         size = count << 4;
         node = MainPool_AllocAligned(pool, size + 0x10, 0x10);
         if (node != NULL) {
-            func_80003F74(node, record, record + size + 0x10, 0);
-            *(u32 *)(node + 4) = (u32)record;
-            *(u16 *)(node + 0) |= 2;
-            *(u16 *)(node + 0) |= 4;
-            fragment = (s32 *)func_80041430((s32)pool, 0, (s32)node, message->buffer,
-                                            D_80126F2C, 0xF000);
+            func_80003F74((u8 *)node, (u8 *)(uintptr_t)record, (u8 *)(uintptr_t)record + size + 0x10, 0);
+            BinArchive_SwapHeaderAndTable(node); // PORT
+            node->romStart = record;
+            node->flags |= 2;
+            node->flags |= 4;
+            fragment = func_80041430(pool, NULL, node, message->buffer, D_80126F2C, 0xF000);
             if (fragment != NULL) {
-                result = (unk_func_8004186C *)((u8 *)fragment + fragment[0]);
-                result->unk_0C = (s32)fragment + result->unk_0C;
-                result->unk_10 = (s32)fragment + result->unk_10;
-                result->unk_14 = (s32)fragment + result->unk_14;
-                result->unk_18 = (s32)fragment + result->unk_18;
+                u32 vbase;
+                u32 i;
+
+                result = (unk_func_8004186C *)(fragment + Port_ReadBE32(fragment));
+                vbase = Port_VAlloc(fragment, (u32)((u8 *)message->destination + message->size - fragment), 0);
+                for (i = 0; i < 4; i++) {
+                    u8 *w = (u8 *)&result->unk_0C + i * 4;
+                    u32 v = vbase + Port_ReadBE32(w);
+                    w[0] = v >> 24;
+                    w[1] = v >> 16;
+                    w[2] = v >> 8;
+                    w[3] = v;
+                }
             }
         }
     }

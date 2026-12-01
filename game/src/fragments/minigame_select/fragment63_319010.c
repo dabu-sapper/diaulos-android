@@ -7,7 +7,7 @@
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 s32 func_8004C8C0(s32);
-s32 func_8004DDF4(s32);
+void *func_8004DDF4(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 void* GeoNode_CreateContainer(void*, void*);
 

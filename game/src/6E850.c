@@ -1200,7 +1200,7 @@ void func_800707D0(void *arg0) {
     }
 }
 
-extern s16 D_80129078; void func_80070860(s32 arg0) { D_80129078++; }
+extern s16 D_80129078; void func_80070860(void *arg0) { D_80129078++; } // PORT: arg0 is the display object (was s32)
 
 extern void MtxF_Copy(u32 *, u32 *);
 extern u32 *func_8003936C(s32);

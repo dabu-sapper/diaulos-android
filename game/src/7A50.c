@@ -55,15 +55,26 @@ void GfxImage_Initialize(GfxImage *arg0, s32 fmt, s32 size, s32 width, s32 heigh
 // PORT: main_pool_alloc is declared in main_pool.h
 void *func_800071A4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) { void *result; s32 bytes; u32 doubled; doubled = (arg2 * arg3) * 2; switch (arg1) { case 0: bytes = (arg2 * arg3 + 1) / 2; break; case 1: bytes = arg2 * arg3; break; case 2: bytes = doubled; break; case 3: bytes = arg2 * arg3 * 4; break; } result = main_pool_alloc(bytes + 0x50, arg4); if (result != NULL) GfxImage_Initialize(result, arg0, arg1, arg2, arg3, (uintptr_t)((u8 *)result + 0x10)); /* PORT: was (u32) */ return result; }
 
-void GfxImage_AttachDepthBuffer(u8 *arg0, u8 *arg1) { if (*(u16 *)(arg1 + 2) == 2) { if (*(u16 *)(arg1 + 4) == *(u16 *)(arg0 + 4)) { if (*(u16 *)(arg1 + 6) == *(u16 *)(arg0 + 6)) *(u32 *)(arg0 + 0xC) = (u32)arg1; } } }
+// PORT: typed through GfxImage (was a u32 store at +0xC, which on the host is the high half of img_p)
+void GfxImage_AttachDepthBuffer(u8 *arg0, u8 *arg1) {
+    GfxImage *image = (GfxImage *)arg0;
+    GfxImage *depth = (GfxImage *)arg1;
+    if (depth->size == 2) {
+        if (depth->width == image->width) {
+            if (depth->height == image->height) {
+                image->depth_p = depth;
+            }
+        }
+    }
+}
 
 void GfxImage_ResetCurrent(void) {
     D_80087220 = 0;
     GfxRect_SetBounds(&D_800D0530, 0, 0, 0, 0);
 }
 
-s32 func_8000731C(void) {
-    return (s32)D_80087220;
+GfxImage *func_8000731C(void) { // PORT: a pointer (was s32)
+    return (GfxImage *)D_80087220;
 }
 
 void GfxImage_SetRenderTarget(Gfx **displayList, GfxImage *image) {

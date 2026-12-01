@@ -730,7 +730,7 @@ extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern void func_80008648(void);
 extern void BgStage_DrawFrame(void);
 extern void Geo_RenderRootNode(u8 *);
-extern void func_800468A0(s32);
+extern void func_800468A0(u8 *);
 extern void func_83502BFC(void);
 extern void func_87F0DFB4(void *);
 

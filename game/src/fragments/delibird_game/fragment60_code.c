@@ -17,7 +17,7 @@ u8* func_80047588(s32, s32);
 void func_80047610(void);
 // PORT: func_8004C09C is declared in port_types.h
 void func_8004C398(void);
-s32 func_8004DDF4(s32);
+void *func_8004DDF4(s32);
 u32 func_87F006AC(void);
 s32 func_87F006BC(void);
 s32 func_87F01A40(void);

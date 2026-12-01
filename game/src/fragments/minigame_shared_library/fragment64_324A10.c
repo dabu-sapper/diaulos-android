@@ -88,10 +88,10 @@ extern u8 *D_87F11980;
 extern s32 func_87F01DA0(s32, void *);
 extern void func_87F01E8C(s32, u8 *);
 extern void func_87F0E390(u8 *, s32);
-extern s32 func_8004DC6C(s32);
+extern void *func_8004DC6C(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern s32 func_8004EB58(s32, s32);
+extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void func_8004DCFC(u8 *, s32 *);
 extern void *func_87F0AB08(TreeNode_80050428 *arg0, s32 arg1, void (*arg2)(s32, u8 *), void *arg3);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32D260.c

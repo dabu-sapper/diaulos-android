@@ -955,7 +955,7 @@ void func_82905488(void) {
 }
 
 /* mkdraft:func_829054F8 begin */
-extern s32 func_8004DDF4(s32);
+extern void *func_8004DDF4(s32);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 extern s32 func_80055948(s32);
 extern void ModelRenderer_InitDisplayRoots(void);

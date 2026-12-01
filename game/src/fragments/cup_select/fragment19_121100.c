@@ -240,7 +240,7 @@ void func_823003B4(s16 *arg0) {
         }
     }
 }
-extern void func_800468A0(s32);
+extern void func_800468A0(u8 *);
 extern s16 D_82305E68[];
 s32 func_823008CC(s32 arg0) {
     s32 pad0; // FAKE
@@ -1078,10 +1078,10 @@ void func_82302258(u8 *arg0) {
 
 extern s16 D_82305E68[];
 extern s32 func_8004C8C0(u16);
-extern s32 func_8004DC6C(s32);
+extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 extern void func_8004E308(void *, void *, void *);
-extern s32 func_8004EB58(s32, s32);
+extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 extern void *func_8005049C(void *, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h

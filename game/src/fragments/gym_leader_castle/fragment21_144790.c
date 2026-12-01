@@ -58,7 +58,7 @@ void func_8250483C(void) {
 
 extern void func_80008648();
 extern void BgStage_DrawFrame();
-extern void func_800468A0(s32);
+extern void func_800468A0(u8 *);
 extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 extern void func_8250483C();
 void func_8250498C(void) {

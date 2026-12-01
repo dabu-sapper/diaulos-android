@@ -833,7 +833,7 @@ void func_86301E54(void) {
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(void *, void *);
-extern s32 func_8004DDF4(s32);
+extern void *func_8004DDF4(s32);
 extern u8 *func_8004DF38(s32, s32, s32);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 extern void *func_8004DFEC(s32, s32, Fragment51InitTint);

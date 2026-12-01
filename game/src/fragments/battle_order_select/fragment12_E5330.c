@@ -3,7 +3,7 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 StageFade_StartFromOpaque(s32);
-s32 func_8000731C(void);
+GfxImage *func_8000731C(void); // PORT: returns the bound GfxImage (was s32)
 void func_800086A4(s32);
 void func_80021ED8(s32);
 void func_80064D28(void);
@@ -54,7 +54,7 @@ extern void BgStage_DrawFrame();
 extern void func_81400098(s32);
 extern void func_81407118(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_order_select/fragment12_E7C00.c
 void func_81400194(void) {
-    s32 temp_v0;
+    GfxImage *temp_v0; // PORT: a pointer (was s32)
 
     BgStage_DrawFrame();
     temp_v0 = func_8000731C();

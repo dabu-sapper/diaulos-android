@@ -240,17 +240,14 @@ void GeoRender_SubmitMaterial(s16 format, Mtx *matrix) {
     }
 }
 
-void func_8003DA20(s32 arg0, s32 arg1) {
+// PORT: arg0 is the display list (was s32), as Stadion's GeoRender_SubmitDisplayList
+void func_8003DA20(Gfx *arg0, s32 arg1) {
     if (D_800949A0 != 0 && !(D_801261A4 & 2) && D_801261B1 > 0) {
-        if (arg0 != 0) {
-            if ((u32)arg0 >= 0x81000000U && (u32)arg0 < 0x90000000U) {
-                Gfx *command = D_800D0510++;
-                command->words.w0 = 0xDE000000;
-                command->words.w1 = Memmap_GetFragmentVaddr((Gfx **)arg0);
+        if (arg0 != NULL) {
+            if ((uintptr_t)arg0 >= 0x81000000U && (uintptr_t)arg0 < 0x90000000U) {
+                gSPDisplayList(D_800D0510++, (Gfx *)Memmap_GetFragmentVaddr((uintptr_t)arg0));
             } else {
-                Gfx *command = D_800D0510++;
-                command->words.w1 = arg0;
-                command->words.w0 = 0xDE000000;
+                gSPDisplayList(D_800D0510++, arg0);
             }
         }
         if (arg1 != 0) GeoRender_ApplyMaterialState();
@@ -263,7 +260,7 @@ void GeoRender_SetMaterialParams(S1_Color_RGBA8_u32 color, u8 level, u32 flags) 
     D_801261B0.unknown02 = flags;
 }
 
-void GeoRender_SetMaterialTexture(s32 arg0, Color_RGBA8_u32 arg1, void *arg2, void *arg3, s32 arg4) {
+void GeoRender_SetMaterialTexture(s32 arg0, Color_RGBA8_u32 arg1, void *arg2, void *arg3, Gfx *arg4) { // PORT: arg4 is a list (was s32)
     D_801261B0.mode = arg0;
     D_801261B0.primitiveColor.rgba = arg1.rgba;
     D_801261B0.texture = arg2;

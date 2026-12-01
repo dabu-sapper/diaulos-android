@@ -1061,7 +1061,7 @@ extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 extern s32 func_8004CA38(u8 *);
 extern s32 func_8004CA4C(u8 *);
-extern void func_80046204(s32, s32, s32, u32, u32, u32, u32, u32, u32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_80046204(u8 *, s32, s32, u32, u32, u32, u32, u32, u32, s32, s32, s32, s32, s32, s32, s32);
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_800504BC(s16 *);
 extern Gfx * D_800D0510;
@@ -1093,7 +1093,7 @@ s32 Fragment43_SecondaryTextureCallback(s32 arg0, void *arg1) {
                 right = state->x;
                 bottom = state->y + state->height;
                 gSPDisplayList(D_800D0510++, D_8AC07C50);
-                func_80046204((s32)state->second, state->format, state->size,
+                func_80046204((u8 *)state->second, state->format, state->size,
                     state->second_width, state->height, 4, 0, 4, (state->height - 1) << 2,
                     0, G_TX_CLAMP, G_TX_CLAMP, 0, 0, 0, 0);
                 gDPPipeSync(D_800D0510++);
@@ -1149,7 +1149,7 @@ extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 extern s32 func_8004CA38(u8 *);
 extern s32 func_8004CA4C(u8 *);
-extern void func_80046204(s32, s32, s32, u32, u32, u32, u32, u32, u32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_80046204(u8 *, s32, s32, u32, u32, u32, u32, u32, u32, s32, s32, s32, s32, s32, s32, s32);
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_800504BC(s16 *);
 extern Gfx * D_800D0510;
@@ -1181,7 +1181,7 @@ s32 Fragment43_DualTextureCallback(s32 arg0, void *arg1) {
                 right = state->x + state->second_width;
                 bottom = state->y;
                 gSPDisplayList(D_800D0510++, D_8AC07C50);
-                func_80046204((s32)state->image, state->format, state->size,
+                func_80046204((u8 *)state->image, state->format, state->size,
                     state->width, state->height, 0, 0, state->width - 1, state->height - 1,
                     0, G_TX_CLAMP, G_TX_CLAMP, 0, 0, 0, 0);
                 gSPTextureRectangle(D_800D0510++, left << 2, top << 2,
@@ -1226,7 +1226,7 @@ extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 extern s32 func_8004CA38(u8 *);
 extern s32 func_8004CA4C(u8 *);
-extern void func_80046204(s32, s32, s32, u32, u32, u32, u32, u32, u32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_80046204(u8 *, s32, s32, u32, u32, u32, u32, u32, u32, s32, s32, s32, s32, s32, s32, s32);
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_800504BC(s16 *);
 extern Gfx * D_800D0510;
@@ -1259,7 +1259,7 @@ s32 Fragment43_ClippedTextureCallback(s32 arg0, void *arg1) {
                 right = state->x;
                 bottom = state->y + state->height - 1;
                 gSPDisplayList(D_800D0510++, D_8AC07C50);
-                func_80046204((s32)state->image, state->format, state->size,
+                func_80046204((u8 *)state->image, state->format, state->size,
                     state->width, state->height, 0, 0, state->width - 1, state->height,
                     0, G_TX_CLAMP, G_TX_CLAMP, 0, 0, 0, 0);
                 gSPTextureRectangle(D_800D0510++, left << 2, top << 2,
@@ -1288,7 +1288,7 @@ extern s32 func_8004CA24(u16 *);
 extern s32 func_8004CA38(u8 *);
 extern s32 func_8004CA4C(u8 *);
 extern u8 *func_8004CA60(u8 *);
-extern void func_80045DB4(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_80045DB4(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_800504BC(s16 *);
 extern Gfx *D_800D0510;
 
@@ -1360,14 +1360,14 @@ s32 func_8AC033B8(s32 arg0, void *arg1) {
         tile->left += tile->dleft;
         tile->top += tile->dtop;
         if (tile->mode != 2) {
-            func_80045DB4((s32)data, 0, 0, (u32)format, (u32)size, width, height, 1, 0,
+            func_80045DB4((u8 *)data, 0, 0, (u32)format, (u32)size, width, height, 1, 0,
                           tile->cms0, tile->cmt0, 5, 5, tile->shiftS0, tile->shiftT0);
-            func_80045DB4((s32)data, 0x100, 1, (u32)format, (u32)size, width, height, 1, 0,
+            func_80045DB4((u8 *)data, 0x100, 1, (u32)format, (u32)size, width, height, 1, 0,
                           tile->cms1, tile->cmt1, 5, 5, tile->shiftS1, tile->shiftT1);
         } else {
-            func_80045DB4((s32)data, 0, 0, (u32)format, (u32)size, width, height, 1, 0,
+            func_80045DB4((u8 *)data, 0, 0, (u32)format, (u32)size, width, height, 1, 0,
                           tile->cms0, tile->cmt0, 6, 6, tile->shiftS0, tile->shiftT0);
-            func_80045DB4((s32)data, 0, 1, (u32)format, (u32)size, width, height, 1, 0,
+            func_80045DB4((u8 *)data, 0, 1, (u32)format, (u32)size, width, height, 1, 0,
                           tile->cms1, tile->cmt1, 6, 6, tile->shiftS1, tile->shiftT1);
         }
         gDPSetTileSize(D_800D0510++, 0, tile->x, tile->y, tile->x + width - 1, tile->y + height - 1);

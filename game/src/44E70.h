@@ -19,7 +19,7 @@ void Gfx_DrawTextureRgba16Ia8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8* arg4, 
 s32 func_800464F8(s32 arg0, s32 arg1);
 s32 func_80046540(s32 arg0, s32 arg1);
 void func_8004657C(void);
-void func_800468A0(s32 arg0);
+void func_800468A0(u8 *arg0);
 void Gfx_SetViewportDimensions(void *arg0, s16 arg1, s16 arg2);
 
 #endif // _44E70_H_

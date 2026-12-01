@@ -270,8 +270,8 @@ void func_87F012BC(s32 arg0, void *arg1) {
 // D_87F0F610 + arg0 * 4: resource at +0x14, player node at +0x20); arg1 is the
 // bank id. func_87F01870 calls it with (0, 118) for the one-player mode and
 // (1, 194), (2, 121) for the two-player mode.
-extern s32 func_8004DC6C(s32 id);
-extern s32 func_8004EB58(s32 resource, s32 arg1);
+extern void *func_8004DC6C(s32 id);
+extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 extern void func_87F0AA80(void *node, s32 id, void *data);
 extern void *func_87F0AB08(void *node, s32 id, void (*callback)(s32, void *), void *arg);
 extern s32 func_87F01110(s32, u8 *);

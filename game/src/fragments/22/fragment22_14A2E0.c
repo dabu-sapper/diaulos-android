@@ -156,7 +156,7 @@ void func_827000B8(void)
 /* mkdraft:func_827000B8 end */
 
 /* mkdraft:func_8270030C begin */
-extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern Gfx *D_800D0510;
 
 /* PORT: Gfx_AllocDisplayList is declared in port_types.h */                  /* extern */
@@ -290,7 +290,7 @@ extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
-extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_82700788(void) {
     TextureRenderHeader *texture;
@@ -304,7 +304,7 @@ void func_82700788(void) {
     gDPSetRenderMode(D_800D0510++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
     gDPSetEnvColor(D_800D0510++, 255, 255, 230, 255);
     for (slice = 0, row = 0; slice < 2U; slice++, row += 64) {
-        func_800459AC((s32)(func_8004CA60((u8 *)texture) + (texture->width * 64 * slice) / 2),
+        func_800459AC((u8 *)(func_8004CA60((u8 *)texture) + (texture->width * 64 * slice) / 2),
                       texture->format, texture->size, texture->width,
                       64, 1, 0, 0, 2, 7, 0, 0, 0);
         for (offset = 0, y = row; offset != 512; offset += 128, y += 128) {

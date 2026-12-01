@@ -52,6 +52,7 @@ typedef struct { u32 raw0; u32 romStart; u32 total_size; u32 num_files; BinFile 
 
 
 /* Function prototypes */
+void BinArchive_SwapHeaderAndTable(S1_BinArchive *a); // PORT: swaps a big-endian archive header and file table
 u16 Jpeg_ReadBigEndianU16(const u8 *arg0);
 void func_80003838(S1_JpegMarkerState4420 *arg0, u8 *arg1);
 void func_800039C8(S1_UnkStruct80001380 *arg0, void *arg1);

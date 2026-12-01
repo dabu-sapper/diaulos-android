@@ -353,7 +353,7 @@ extern void func_87F0E390(u8 *, u8 *);
 
 extern void func_8004C4B0(s32);
 
-extern s32 func_8004DC6C(s32);
+extern void *func_8004DC6C(s32);
 
 // PORT: main_pool_get_available is declared in main_pool.h
 
@@ -363,7 +363,7 @@ extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as 
 
 extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
 
-extern s32 func_8004EB58(s32, s32);
+extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 

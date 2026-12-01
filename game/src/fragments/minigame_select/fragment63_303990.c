@@ -239,7 +239,7 @@ void func_87E005C0(void) {
 
 extern Gfx D_80094E38[];
 extern Gfx D_80094DE0[];
-extern void func_800468A0(u32);
+extern void func_800468A0(u8 *);
 void func_87E00648(s32 arg0) {
     switch (arg0) {
         case 2:
@@ -259,7 +259,7 @@ void func_87E00648(s32 arg0) {
 
 extern Gfx *D_800D0510;
 extern void func_87E00648(s32);
-extern void func_80046634(s32 image);
+extern void func_80046634(u8 *image);
 
 
 void func_87E0072C(void) {
