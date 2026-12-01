@@ -490,7 +490,16 @@ extern "C" void Port_ProcessControllerInitRequests(void) {
         }
         // Both initialization and polling run on the window thread: the CVar map and partially installed
         // controller mappings must never be read by polling while initialization is changing them.
-        request->completion.set_value(LUS_osContInit(request->mq, request->bits, request->status));
+        int32_t result = LUS_osContInit(request->mq, request->bits, request->status);
+        // libultraship sets only the port bits. Stadium 2 also checks each port's status type (func_8000644C keeps a
+        // port only when it reports a standard controller), so report one on every connected port.
+        for (int i = 0; i < 4; i++) {
+            if (*request->bits & (1 << i)) {
+                request->status[i].type = CONT_TYPE_NORMAL;
+                request->status[i].err_no = 0;
+            }
+        }
+        request->completion.set_value(result);
     }
 }
 
