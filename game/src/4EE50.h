@@ -3,9 +3,104 @@
 
 #include "global.h"
 
+// The 2D UI layout system. A layout is a big-endian command stream stored in resource archive 6 (func_8004DC6C);
+// UiScript_Build (func_8004EB58) runs it and allocates a tree of UiNodes from a main-pool state. 4F800.c draws the
+// tree (func_800503A4) and finds nodes by their four-character id (func_8005049C), to which the screens attach
+// callbacks (func_8004E308).
+//
+// PORT: the nodes are host structs. The N64 node held 32-bit pointers at 0x10..0x20 (a 0x24-byte header); here
+// they are host pointers, so every field from 0x10 on moves. Code must reach nodes through these types, never through
+// raw N64 offsets. The offsets below are the N64 ones, taken from the decomp's accesses (func_8004E298..func_8004E610
+// write every field; UiPanelNode_Draw, UiImageNode_* and UiTextNode_Draw read them).
+
+typedef enum UiNodeType {
+    /* 0 */ UI_NODE_GROUP,
+    /* 1 */ UI_NODE_ROOT, // id 'ROOT'
+    /* 2 */ UI_NODE_PANEL,
+    /* 3 */ UI_NODE_IMAGE,
+    /* 4 */ UI_NODE_TEXT
+} UiNodeType;
+
+// UiNode.status
+#define UI_NODE_STATUS_ACTIVE (1 << 0)  // traversed: the callback runs and the node draws
+#define UI_NODE_STATUS_VISIBLE (1 << 1) // the node's own graphic is drawn (children are traversed regardless)
+
+typedef struct UiNode UiNode;
+// Called with event 0 when attached (func_8004E308) and with event 1 before every draw.
+typedef s32 (*UiNodeCallback)(s32 event, UiNode *node);
+
+struct UiNode {
+    /* 0x00 */ u8 type; // UiNodeType
+    /* 0x01 */ u8 flags;
+    /* 0x02 */ u16 status;
+    /* 0x04 */ s32 id; // four characters, e.g. 'titl'
+    /* 0x08 */ s16 x; // relative to the parent
+    /* 0x0A */ s16 y;
+    /* 0x0C */ s16 width;
+    /* 0x0E */ s16 height;
+    /* 0x10 */ UiNode *next; // circular sibling list
+    /* 0x14 */ UiNode *prev;
+    /* 0x18 */ UiNode *children;
+    /* 0x1C */ UiNodeCallback callback;
+    /* 0x20 */ void *userData;
+}; // size = 0x24 on the N64
+
+// A filled box with a four-corner texture border (type 2, 0x48 bytes on the N64).
+typedef struct UiPanelNode {
+    /* 0x00 */ UiNode node;
+    /* 0x24 */ s16 fillX;
+    /* 0x26 */ s16 fillY;
+    /* 0x28 */ s16 fillWidth;
+    /* 0x2A */ s16 fillHeight;
+    /* 0x2C */ u16 borderImages[4][2]; // archive and entry of the top-left, top-right, bottom-left, bottom-right corners
+    /* 0x3C */ u8 fillColor[4];        // RGBA; alpha 0xFF selects a gradient to fillColor2 or a fill-mode rectangle
+    /* 0x40 */ u8 fillColor2[4];
+    /* 0x44 */ u8 borderColor[4];      // environment color of the border
+} UiPanelNode;
+
+// An image from an archive, drawn at its size or as a scaled grid of 16x16 tiles (type 3, 0x38 bytes on the N64).
+typedef struct UiImageNode {
+    /* 0x00 */ UiNode node;
+    /* 0x24 */ u16 archive;
+    /* 0x26 */ u16 entry;
+    /* 0x28 */ u8 renderMode;   // low nibble: combiner (1 modulate by prim, 2 prim/env lerp); high nibble: render mode
+    /* 0x29 */ u8 tiled;
+    /* 0x2A */ u8 tilesWide;
+    /* 0x2B */ u8 tilesHigh;
+    /* 0x2C */ u8 primColor[4]; // RGBA
+    /* 0x30 */ u8 envColor[4];
+    /* 0x34 */ u8 *animation;   // animation cursor (func_8005053C), or NULL
+} UiImageNode;
+
+// A string from an archive (type 4, 0x34 bytes on the N64).
+typedef struct UiTextNode {
+    /* 0x00 */ UiNode node;
+    /* 0x24 */ u16 font;
+    /* 0x26 */ s8 spacing;
+    /* 0x27 */ u8 align;     // low nibble: 0 centered, 1 right-aligned, else left-aligned
+    /* 0x28 */ u8 color[4];  // RGBA
+    /* 0x2C */ u8 color2[4]; // second color; two-cycle shading when it differs from color
+    /* 0x30 */ u16 archive;
+    /* 0x32 */ u16 entry;
+} UiTextNode;
+
+// One entry of the command table (D_80097150), indexed by a command's first halfword.
+typedef struct UiScriptOp {
+    void (*run)(void);
+    s32 size; // bytes of the command, read by the validator (func_8004EB40)
+} UiScriptOp;
+
+// The commands are read in place from the big-endian layout. Offsets are into the command.
+#define UI_CMD_U8(cmd, offset) (((u8 *)(cmd))[offset])
+#define UI_CMD_U16(cmd, offset) ((u16)Port_ReadBE16((u8 *)(cmd) + (offset)))
+#define UI_CMD_S16(cmd, offset) ((s16)Port_ReadBE16((u8 *)(cmd) + (offset)))
+#define UI_CMD_S32(cmd, offset) ((s32)Port_ReadBE32((u8 *)(cmd) + (offset)))
+
+extern UiScriptOp D_80097150[20];
 
 /* Function prototypes */
-void func_8004E250(void *arg0, void *arg1);
+void func_8004E250(UiNode *parent, UiNode *child);
+void func_8004E308(UiNode *node, UiNodeCallback callback, void *userData);
 void func_8004E7B8(void);
 void func_8004E7FC(void);
 void func_8004E828(void);
@@ -13,8 +108,9 @@ void func_8004E868(void);
 void func_8004E8D0(void);
 void func_8004E9C8(void);
 void func_8004EA60(void);
+s32 func_8004EB1C(s32 value);
 u16 func_8004EB38(u16 *arg0);
 s32 func_8004EB40(u16 *arg0);
-s32 func_8004EB58(s32 arg0, s32 arg1);
+UiNode *func_8004EB58(void *pool, void *script);
 
 #endif // _4EE50_H_

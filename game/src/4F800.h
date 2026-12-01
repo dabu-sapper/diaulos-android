@@ -5,14 +5,8 @@
 
 typedef struct Pair4EC00G { u8 bytes[4]; } Pair4EC00G;
 
-typedef void (*CallbackNode_8004ECD4)();
-
-typedef void (*RenderNode_8004ECD4)();
-
-typedef struct Node_8004ECD4 {
-    u8 type; u8 pad1; u16 flags; u8 pad4[4]; s16 x; s16 y; u8 padC[8];
-    struct Node_8004ECD4 *next; u8 pad18[4]; CallbackNode_8004ECD4 callback;
-} Node_8004ECD4;
+// PORT: the UI node types (Node_8004ECD4, TreeNode_80050428) are UiNode and its kinds in 4EE50.h
+#include "4EE50.h"
 
 typedef union UiPanelImageKey {
     struct { u16 archive, entry; } id;
@@ -25,15 +19,6 @@ typedef union UiPanelTint {
     struct { u8 r, g, b, a; } channels;
 } UiPanelTint;
 
-typedef void (*Callback_800503A4)();
-
-typedef struct TreeNode_80050428 {
-    u8 pad0[4];
-    s32 id;
-    u8 pad8[12];
-    struct TreeNode_80050428 *next;
-    struct TreeNode_80050428 *children;
-} TreeNode_80050428;
 
 typedef void (*CallbackThread_80050700)();
 
@@ -46,20 +31,20 @@ s32 func_8004EC7C(s16 x, s16 y);
 void func_8004EE30(u8 *arg0, const u8 *arg1);
 void func_8004EE94(void);
 void Ui_DrawMirroredTextureBorder(s32 x, s32 y, s32 width, s32 height, TextureRenderHeader *texture);
-void UiPanelNode_Draw(u8 *node, s32 x, s32 y);
-void UiImageNode_SetRenderState(u8 *node);
-void UiImageNode_DrawTiled(u8 *node, s32 x, s32 y);
-void func_800501A0(u8 *arg0, s32 arg1, s32 arg2);
-void UiTextNode_Draw(u8 *node, s32 x, s32 y);
-void func_800503A4(u8 *arg0);
-void * func_8005049C(TreeNode_80050428 *arg0, s32 arg1);
+void UiPanelNode_Draw(UiNode *node, s32 x, s32 y);
+void UiImageNode_SetRenderState(UiImageNode *node);
+void UiImageNode_DrawTiled(UiImageNode *node, s32 x, s32 y);
+void func_800501A0(UiNode *arg0, s32 arg1, s32 arg2);
+void UiTextNode_Draw(UiNode *node, s32 x, s32 y);
+void func_800503A4(UiNode *arg0);
+UiNode *func_8005049C(UiNode *arg0, s32 arg1);
 void func_800504BC(s16 *arg0);
 void func_80050528(u8 *arg0);
-void func_8005053C(void *arg0, u8 *arg1);
-void func_80050578(u8 *arg0, s32 arg1);
+void func_8005053C(UiImageNode *arg0, u8 *arg1);
+void func_80050578(UiImageNode *arg0, s32 arg1);
 s32 UiAnimationCursor_NextFrame(u8 *cursor);
 s32 UiAnimationCursor_Step(u8 *cursor);
-s32 func_800506A4(u8 *arg0);
+s32 func_800506A4(UiImageNode *arg0);
 void GbTower_AudioThread(s32 arg0);
 void GbTower_EmuThread(s32 arg0);
 u8 * GbTower_LoadPartyIcons(void);

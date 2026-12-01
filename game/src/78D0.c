@@ -16,6 +16,9 @@ static DisplayListState sDisplayLists;
 
 // PORT: main_pool_alloc_with_func is declared in main_pool.h
 void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1) {
+    // PORT: arg0 is the N64 size (8-byte commands); a host command is sizeof(Gfx), so the buffers scale with it (as in
+    // Stadion's gfx_buffer.c). Without this the title screen's list ran past its buffer into the stage context.
+    arg0 = arg0 / 8 * (s32)sizeof(Gfx);
     sDisplayLists.index = 0;
     sDisplayLists.size = arg0;
     sDisplayLists.entries[0] = main_pool_alloc_with_func(arg0, arg1, 0x44594E30, 0);

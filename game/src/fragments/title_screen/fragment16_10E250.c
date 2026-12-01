@@ -1,6 +1,7 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment16.h"
+#include "4420.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8 StageContext_GetFadeMode(void);
@@ -29,11 +30,10 @@ extern s32 D_82001EB4;
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 func_80001FF0(void);
 extern s32 func_800356CC(s32);
-extern s32 func_8004DC6C(s32, s16 *);
+// PORT: the UI layout functions (func_8004E308, func_8004EB58, func_8005049C) are declared in 4EE50.h and 4F800.h
+#include "4F800.h"
+extern void *func_8004DC6C(s32); // PORT: as defined in game/src/4CC20.c (the decomp passed a second argument)
 extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/src/4CC20.c
-extern s32 func_8004E308(void *, s32 (*)(s32, u8 *), void *); // PORT: void * where the definition takes a pointer
-extern void *func_8004EB58(s32, s32);
-extern void *func_8005049C(void *, s32); // PORT: void * where the definition takes a pointer
 // PORT: main_pool_get_available is declared in main_pool.h
 
 // Fragment 16 (title screen) setup. Resets the menu state words, sets the
@@ -45,10 +45,10 @@ extern void *func_8005049C(void *, s32); // PORT: void * where the definition ta
 // func_8004E308. Finishes by resetting the fade state (func_8200070C) and
 // caching resource 0x10's word at offset 0xC in D_82001EB4.
 void func_82000DE8(void) {
-    s32 sp20;
-    s32 temp_v0;
-    s32 sp1C;
-    s32 temp_v0_2;
+    void *sp20; // PORT: the layout script and pool state are pointers (were s32)
+    void *temp_v0;
+    void *sp1C;
+    void *temp_v0_2;
 
     Fragment16_InitGridState();
     D_82001CD4 = 0;
@@ -64,21 +64,21 @@ void func_82000DE8(void) {
     D_82001EBC = D_82001EBE;
     D_82001EC0 = 0x170;
     D_82001CD0 = NULL;
-    temp_v0 = func_8004DC6C(0xA1, &D_82001EBE);
-    if (temp_v0 != 0) {
+    temp_v0 = func_8004DC6C(0xA1);
+    if (temp_v0 != NULL) {
         sp20 = temp_v0;
         func_8004DCFC(temp_v0, 0);
         temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
         sp1C = temp_v0_2;
         D_82001CD0 = func_8004EB58(temp_v0_2, sp20);
         MainPool_FinalizeAllocation(sp1C);
-        func_8004E308(func_8005049C(D_82001CD0, 0x7469746C), func_82000D10, 0);
-        func_8004E308(func_8005049C(D_82001CD0, 0x6B75726F), (s32 (*)(s32, u8 *)) func_82000D24, 0);
-        func_8004E308(func_8005049C(D_82001CD0, 0x6D6F6A69), (s32 (*)(s32, u8 *)) func_82000D64, 0);
-        func_8004E308(func_8005049C(D_82001CD0, 0x45585041), (s32 (*)(s32, u8 *)) func_82000D80, 0);
+        func_8004E308(func_8005049C(D_82001CD0, 0x7469746C), (UiNodeCallback) func_82000D10, NULL);
+        func_8004E308(func_8005049C(D_82001CD0, 0x6B75726F), (UiNodeCallback) func_82000D24, NULL);
+        func_8004E308(func_8005049C(D_82001CD0, 0x6D6F6A69), (UiNodeCallback) func_82000D64, NULL);
+        func_8004E308(func_8005049C(D_82001CD0, 0x45585041), (UiNodeCallback) func_82000D80, NULL);
     }
     func_8200070C();
-    D_82001EB4 = (*(s32 *)((u8 *)(BinArchive_Open(func_800356CC(0x10), 0, 1, 1)) + (0xC)));
+    D_82001EB4 = ((S1_BinArchive *)BinArchive_Open(func_800356CC(0x10), 0, 1, 1))->num_files; // PORT: typed (was +0xC)
 }
 
 extern s32 D_82001EB0, D_82001EB4;
@@ -218,13 +218,12 @@ void func_82001344(void) {
 
 extern s32 func_8006D268(s32);
 extern void BgStage_DrawFrame(void);
-extern void func_800503A4(void *);
+// PORT: func_800503A4 is declared in 4F800.h
 extern void func_80008648(void);
 void func_820014C4(void) {
     BgStage_DrawFrame();
     if (func_8006D268(0x202) != 0 && ((D_80087200->buttonsPressed) & 4) != 0) {
-        (*(s16 *)((u8 *)&D_82001D58 + 4)) =
-            (s16)((*(s16 *)((u8 *)&D_82001D58 + 4) + 1) % 3);
+        sState1D58.controls[2] = (s16)((sState1D58.controls[2] + 1) % 3); // PORT: was D_82001D58 + 4
     }
     func_820006B8();
     func_800503A4(D_82001CD0);
@@ -317,7 +316,7 @@ s32 Fragment16_HandleListInput(void) {
 
 s32 func_8200180C(void) {
     s32 result = 0;
-    if (D_82001D58 == 0) result = 1;
+    if (sState1D58.controls[0] == 0) result = 1; // PORT: was D_82001D58
     return result;
 }
 

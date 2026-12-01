@@ -6,7 +6,7 @@
 typedef struct F16State1D58 {
     // State, adjacent control, current selection, target selection.
     s16 controls[4];
-    s32 resources[3];
+    void *resources[3]; // PORT: images (func_8004D690; was s32)
     s16 fill_counter;
     s8 cells[15][20];
 } F16State1D58;
@@ -42,7 +42,8 @@ s32 func_82001A78(void);
 s32 fragment16_main(s32 arg0, s32 arg1);
 void Fragment16_InitGridState(void);
 s32 func_82000098(void);
-void func_820001F0(s16 *arg0);
+void func_820001F0(F16State1D58 *arg0); // PORT: typed (was s16 *)
+extern F16State1D58 sState1D58; // PORT: D_82001D58 (fragment16_code.c)
 void func_820006B8(void);
 s32 func_8200070C(void);
 void Fragment16_DrawFadingOverlay(void);

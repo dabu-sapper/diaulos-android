@@ -3,406 +3,351 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: func_80003240 is declared in memmap.h
+// PORT: MainPool_AllocAligned is declared in main_pool.h
 
+// PORT: the builder's state (bss at 0x80128090..0x80128120) is defined here with host types: it holds pointers.
+/* 0x80128090 */ void *D_80128090;     // main-pool state the nodes are allocated from
+/* 0x80128094 */ UiNode *D_80128094;   // the first top-level node: the tree func_8004EB58 returns
+/* 0x80128098 */ u8 *D_80128098;       // the command being run; NULL ends the script
+/* 0x8012809C */ s32 D_8012809C;       // nesting depth
+/* 0x801280A0 */ UiNode *D_801280A0[32]; // last node made at each depth
 
+void func_8004E7AC(void);
 
-void func_8004E250(void *arg0, void *arg1) {
-    void *temp_v0;
-    void *temp_v1;
+// PORT: the command table (was lifted .data, N64 function addresses), defined here. Commands 3..14 are unused.
+UiScriptOp D_80097150[20] = {
+    /* 0x00 */ { func_8004E7AC, 4 }, // end
+    /* 0x01 */ { func_8004E7B8, 4 }, // begin children of the last node
+    /* 0x02 */ { func_8004E7FC, 4 }, // end children
+    { NULL, 0 }, { NULL, 0 }, { NULL, 0 }, { NULL, 0 }, { NULL, 0 }, { NULL, 0 },
+    { NULL, 0 }, { NULL, 0 }, { NULL, 0 }, { NULL, 0 }, { NULL, 0 }, { NULL, 0 },
+    /* 0x0F */ { func_8004E828, 0x10 }, // root
+    /* 0x10 */ { func_8004E868, 0x10 }, // group
+    /* 0x11 */ { func_8004E8D0, 0x34 }, // panel
+    /* 0x12 */ { func_8004E9C8, 0x18 }, // image
+    /* 0x13 */ { func_8004EA60, 0x24 }, // text
+};
 
-    if ((arg0 != NULL) && (arg1 != NULL)) {
-        temp_v0 = (*(void **)((u8 *)(arg0) + (0x18)));
-        if (temp_v0 == NULL) {
-            (*(void **)((u8 *)(arg0) + (0x18))) = arg1;
-            (*(void **)((u8 *)(arg1) + (0x10))) = arg1;
-            (*(void **)((u8 *)(arg1) + (0x14))) = arg1;
+// Appends child to parent's circular child list.
+void func_8004E250(UiNode *parent, UiNode *child) {
+    UiNode *first;
+    UiNode *last;
+
+    if ((parent != NULL) && (child != NULL)) {
+        first = parent->children;
+        if (first == NULL) {
+            parent->children = child;
+            child->next = child;
+            child->prev = child;
             return;
         }
-        temp_v1 = (*(void **)((u8 *)(temp_v0) + (0x10)));
-        (*(void **)((u8 *)(arg1) + (0x14))) = temp_v0;
-        (*(void **)((u8 *)(arg1) + (0x10))) = temp_v1;
-        (*(void **)((u8 *)(temp_v0) + (0x10))) = arg1;
-        (*(void **)((u8 *)(temp_v1) + (0x14))) = arg1;
+        last = first->next;
+        child->prev = first;
+        child->next = last;
+        first->next = child;
+        last->prev = child;
     }
 }
 
-void func_8004E298(s32 arg0, u8 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
-    typedef struct {
-        /* 0x00 */ u8 type;
-        /* 0x01 */ u8 flags;
-        /* 0x02 */ u16 status;
-        /* 0x04 */ s32 value;
-        /* 0x08 */ s16 a;
-        /* 0x0A */ s16 b;
-        /* 0x0C */ s16 c;
-        /* 0x0E */ s16 d;
-        /* 0x10 */ s32 next;
-        /* 0x14 */ s32 prev;
-        /* 0x18 */ s32 unk18;
-        /* 0x1C */ s32 unk1C;
-        /* 0x20 */ s32 unk20;
-    } TargetNodeInit;
-    TargetNodeInit *node = (TargetNodeInit *)(u32)arg0;
+// Initializes the common node header. The node starts active and visible, alone in its sibling list.
+void func_8004E298(UiNode *node, u8 type, s32 id, s16 x, s16 y, s16 width, s16 height) {
     if (node != NULL) {
-        node->type = arg1;
+        node->type = type;
         node->flags = 0;
         node->status = 0;
-        node->value = arg2;
-        node->a = arg3;
-        node->b = arg4;
-        node->c = arg5;
-        node->d = arg6;
-        node->status |= 1;
-        node->next = arg0;
-        node->prev = arg0;
-        node->unk18 = 0;
-        node->unk1C = 0;
-        node->unk20 = 0;
-        node->status |= 2;
+        node->id = id;
+        node->x = x;
+        node->y = y;
+        node->width = width;
+        node->height = height;
+        node->status |= UI_NODE_STATUS_ACTIVE;
+        node->next = node;
+        node->prev = node;
+        node->children = NULL;
+        node->callback = NULL;
+        node->userData = NULL;
+        node->status |= UI_NODE_STATUS_VISIBLE;
     }
 }
 
-typedef struct TargetGraphNode TargetGraphNode;
-typedef s32 (*TargetGraphCallback)(s32, struct TargetGraphNode*);
-struct TargetGraphNode {
-    u8 pad_00[0x1C];
-    TargetGraphCallback unk_1C;
-    void* unk_20;
-};
-void func_8004E308(TargetGraphNode* arg0, TargetGraphCallback arg1, void* arg2) {
-    if (arg1 != NULL) {
-        arg1 = func_80003240(arg1);
+// Attaches a callback to node and calls it with event 0.
+void func_8004E308(UiNode *node, UiNodeCallback callback, void *userData) {
+    if (callback != NULL) {
+        callback = (UiNodeCallback)func_80003240((uintptr_t)callback);
     }
 
-    if (arg0 != NULL) {
-        arg0->unk_20 = arg2;
-        arg0->unk_1C = arg1;
-        if (arg1 != NULL) {
-            arg1(0, arg0);
+    if (node != NULL) {
+        node->userData = userData;
+        node->callback = callback;
+        if (callback != NULL) {
+            callback(0, node);
         }
     }
 }
 
-// PORT: MainPool_AllocAligned is declared in main_pool.h
-void func_8004E298(s32, u8, s32, s16, s16, s16, s16);
-s32 func_8004E368(s32 arg0, s32 arg1) {
-    if (arg0 != 0) {
-        arg1 = MainPool_AllocAligned(arg0, 0x24, 4);
+// The node makers allocate from pool when it is given, else initialize the node passed in.
+UiNode *func_8004E368(void *pool, UiNode *node) {
+    if (pool != NULL) {
+        node = MainPool_AllocAligned(pool, sizeof(UiNode), 4);
     }
-    if (arg1 != 0) {
-        func_8004E298(arg1, 1, 0x524F4F54, 0, 0, 0, 0);
+    if (node != NULL) {
+        func_8004E298(node, UI_NODE_ROOT, 0x524F4F54, 0, 0, 0, 0);
     }
-    return arg1;
+    return node;
 }
 
-s32 func_8004E3C8(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
-s32 arg0;
-s32 arg1;
-s32 arg2;
-s16 arg3;
-s16 arg4;
-s16 arg5;
-s16 arg6;
-{
-    if (arg0 != 0) {
-        arg1 = MainPool_AllocAligned(arg0, 0x24, 4);
+UiNode *func_8004E3C8(void *pool, UiNode *node, s32 id, s16 x, s16 y, s16 width, s16 height) {
+    if (pool != NULL) {
+        node = MainPool_AllocAligned(pool, sizeof(UiNode), 4);
     }
-    if (arg1 != 0) {
-        func_8004E298(arg1, 0, arg2, arg3, arg4, arg5, arg6);
+    if (node != NULL) {
+        func_8004E298(node, UI_NODE_GROUP, id, x, y, width, height);
     }
-    return arg1;
+    return node;
 }
 
-s32 func_8004E438(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14, arg15, arg16, arg17, arg18, arg19, arg20, arg21)
-s32 arg0;
-s32 arg1;
-s32 arg2;
-s16 arg3;
-s16 arg4;
-s16 arg5;
-s16 arg6;
-s16 arg7;
-s16 arg8;
-s16 arg9;
-s16 arg10;
-u16 arg11;
-u16 arg12;
-u16 arg13;
-u16 arg14;
-u16 arg15;
-u16 arg16;
-u16 arg17;
-u16 arg18;
-s32 *arg19;
-s32 *arg20;
-s32 *arg21;
-{
-    if (arg0 != 0) {
-        arg1 = MainPool_AllocAligned(arg0, 0x48, 4);
+// PORT: the three colors are passed as their big-endian RGBA bytes (were s32 words read from the command).
+UiPanelNode *func_8004E438(void *pool, UiPanelNode *panel, s32 id, s16 x, s16 y, s16 width, s16 height, s16 fillX,
+                           s16 fillY, s16 fillWidth, s16 fillHeight, u16 image0Archive, u16 image0Entry,
+                           u16 image1Archive, u16 image1Entry, u16 image2Archive, u16 image2Entry, u16 image3Archive,
+                           u16 image3Entry, const u8 *fillColor, const u8 *fillColor2, const u8 *borderColor) {
+    if (pool != NULL) {
+        panel = MainPool_AllocAligned(pool, sizeof(UiPanelNode), 4);
     }
-    if (arg1 != 0) {
-        *(s16 *)(arg1 + 0x24) = arg7;
-        *(s16 *)(arg1 + 0x26) = arg8;
-        *(s16 *)(arg1 + 0x28) = arg9;
-        *(s16 *)(arg1 + 0x2A) = arg10;
-        *(u16 *)(arg1 + 0x2C) = arg11;
-        *(u16 *)(arg1 + 0x2E) = arg12;
-        *(u16 *)(arg1 + 0x30) = arg13;
-        *(u16 *)(arg1 + 0x32) = arg14;
-        *(u16 *)(arg1 + 0x34) = arg15;
-        *(u16 *)(arg1 + 0x36) = arg16;
-        *(u16 *)(arg1 + 0x38) = arg17;
-        *(u16 *)(arg1 + 0x3A) = arg18;
-        *(s32 *)(arg1 + 0x3C) = *arg19;
-        *(s32 *)(arg1 + 0x40) = *arg20;
-        *(s32 *)(arg1 + 0x44) = *arg21;
-        func_8004E298(arg1, 2, arg2, arg3, arg4, arg5, arg6);
+    if (panel != NULL) {
+        panel->fillX = fillX;
+        panel->fillY = fillY;
+        panel->fillWidth = fillWidth;
+        panel->fillHeight = fillHeight;
+        panel->borderImages[0][0] = image0Archive;
+        panel->borderImages[0][1] = image0Entry;
+        panel->borderImages[1][0] = image1Archive;
+        panel->borderImages[1][1] = image1Entry;
+        panel->borderImages[2][0] = image2Archive;
+        panel->borderImages[2][1] = image2Entry;
+        panel->borderImages[3][0] = image3Archive;
+        panel->borderImages[3][1] = image3Entry;
+        memcpy(panel->fillColor, fillColor, 4);
+        memcpy(panel->fillColor2, fillColor2, 4);
+        memcpy(panel->borderColor, borderColor, 4);
+        func_8004E298(&panel->node, UI_NODE_PANEL, id, x, y, width, height);
     }
-    return arg1;
+    return panel;
 }
 
-s32 func_8004E52C(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12)
-s32 arg0;
-s32 arg1;
-s32 arg2;
-s16 arg3;
-s16 arg4;
-s16 arg5;
-s16 arg6;
-u16 arg7;
-u16 arg8;
-u8 arg9;
-u8 arg10;
-u8 arg11;
-u8 arg12;
-{
-    if (arg0 != 0) {
-        arg1 = MainPool_AllocAligned(arg0, 0x38, 4);
+UiImageNode *func_8004E52C(void *pool, UiImageNode *image, s32 id, s16 x, s16 y, s16 width, s16 height, u16 archive,
+                           u16 entry, u8 flags, u8 tiled, u8 tilesWide, u8 tilesHigh) {
+    if (pool != NULL) {
+        image = MainPool_AllocAligned(pool, sizeof(UiImageNode), 4);
     }
-    if (arg1 != 0) {
-        *(u16 *)(arg1 + 0x24) = arg7;
-        *(u16 *)(arg1 + 0x26) = arg8;
-        *(u8 *)(arg1 + 0x28) = 1;
-        *(u8 *)(arg1 + 0x29) = arg10;
-        *(u8 *)(arg1 + 0x2A) = arg11;
-        *(u8 *)(arg1 + 0x2B) = arg12;
-        *(s32 *)(arg1 + 0x2C) = -1;
-        *(s32 *)(arg1 + 0x30) = 0xFF;
-        *(s32 *)(arg1 + 0x34) = 0;
-        func_8004E298(arg1, 3, arg2, arg3, arg4, arg5, arg6);
-        if (arg9 & 1) {
-            *(u8 *)(arg1 + 1) |= 2;
+    if (image != NULL) {
+        image->archive = archive;
+        image->entry = entry;
+        image->renderMode = 1;
+        image->tiled = tiled;
+        image->tilesWide = tilesWide;
+        image->tilesHigh = tilesHigh;
+        // PORT: the N64 stored the words -1 and 0xFF: white, and opaque black
+        image->primColor[0] = image->primColor[1] = image->primColor[2] = image->primColor[3] = 0xFF;
+        image->envColor[0] = image->envColor[1] = image->envColor[2] = 0;
+        image->envColor[3] = 0xFF;
+        image->animation = NULL;
+        func_8004E298(&image->node, UI_NODE_IMAGE, id, x, y, width, height);
+        if (flags & 1) {
+            image->node.flags |= 2;
         }
-        if (arg9 & 2) {
-            *(u8 *)(arg1 + 1) |= 1;
+        if (flags & 2) {
+            image->node.flags |= 1;
         }
     }
-    return arg1;
+    return image;
 }
 
-s32 func_8004E610(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13)
-s32 arg0;
-s32 arg1;
-s32 arg2;
-s16 arg3;
-s16 arg4;
-s16 arg5;
-s16 arg6;
-u16 arg7;
-s32 *arg8;
-s32 *arg9;
-u8 arg10;
-u8 arg11;
-u16 arg12;
-u16 arg13;
-{
-    if (arg0 != 0) {
-        arg1 = MainPool_AllocAligned(arg0, 52, 4);
+UiTextNode *func_8004E610(void *pool, UiTextNode *text, s32 id, s16 x, s16 y, s16 width, s16 height, u16 font,
+                          const u8 *color, const u8 *color2, u8 align, u8 alignHigh, u16 archive, u16 entry) {
+    if (pool != NULL) {
+        text = MainPool_AllocAligned(pool, sizeof(UiTextNode), 4);
     }
 
-    if (arg1 != 0) {
-        *(u16 *)(arg1 + 0x24) = arg7;
-        switch (arg7) {
+    if (text != NULL) {
+        text->font = font;
+        switch (font) {
         case 1:
-            *(s8 *)(arg1 + 0x26) = 10;
+            text->spacing = 10;
             break;
         case 2:
-            *(s8 *)(arg1 + 0x26) = 12;
+            text->spacing = 12;
             break;
         case 4:
-            *(s8 *)(arg1 + 0x26) = 16;
+            text->spacing = 16;
             break;
         case 8:
-            *(s8 *)(arg1 + 0x26) = 20;
+            text->spacing = 20;
             break;
         case 16:
-            *(s8 *)(arg1 + 0x26) = 24;
+            text->spacing = 24;
             break;
         case 32:
-            *(s8 *)(arg1 + 0x26) = 32;
+            text->spacing = 32;
             break;
         default:
-            *(s8 *)(arg1 + 0x26) = -2;
+            text->spacing = -2;
             break;
         }
 
-        *(s8 *)(arg1 + 0x26) += 2;
+        text->spacing += 2;
         {
-            s16 shifted_high = arg11 << 4;
-            *(u8 *)(arg1 + 0x27) = shifted_high | (arg10 & 0xF);
+            s16 shifted_high = alignHigh << 4;
+            text->align = shifted_high | (align & 0xF);
         }
-        *(s32 *)(arg1 + 0x28) = *arg8;
-        *(s32 *)(arg1 + 0x2C) = *arg9;
-        *(u16 *)(arg1 + 0x30) = arg12;
-        *(u16 *)(arg1 + 0x32) = arg13;
-        func_8004E298(arg1, 4, arg2, arg3, arg4, arg5, arg6);
+        memcpy(text->color, color, 4);
+        memcpy(text->color2, color2, 4);
+        text->archive = archive;
+        text->entry = entry;
+        func_8004E298(&text->node, UI_NODE_TEXT, id, x, y, width, height);
     }
 
-    return arg1;
+    return text;
 }
 
-void func_8004E748(s32 arg0) {
+// Links a new node after the last one at the current depth (or under the parent opened by command 1).
+void func_8004E748(UiNode *node) {
     s32 index;
-    s32 *entry;
-    if (arg0 != 0) {
+    UiNode **entry;
+
+    if (node != NULL) {
         index = D_8012809C;
         entry = &D_801280A0[index];
-        entry[0] = arg0;
+        entry[0] = node;
         if (index == 0) {
-            if (D_80128094 == 0) {
-                D_80128094 = arg0;
+            if (D_80128094 == NULL) {
+                D_80128094 = node;
             }
         } else {
-            func_8004E250((void *)(u32)entry[-1], (void *)(u32)arg0);
+            func_8004E250(entry[-1], node);
         }
     }
 }
 
-extern s32 D_80128098; void func_8004E7AC(void) { D_80128098 = 0; }
+// Command 0: end of the script.
+void func_8004E7AC(void) {
+    D_80128098 = NULL;
+}
 
+// Command 1: the nodes that follow are children of the last node made.
 void func_8004E7B8(void) {
     s32 i = D_8012809C;
-    s32 *table = D_801280A0;
+    UiNode **table = D_801280A0;
     table[i + 1] = table[i];
     D_8012809C = i + 1;
     D_80128098 += 4;
 }
 
-extern s32 D_80128098;
+// Command 2: back to the parent's level.
 void func_8004E7FC(void) {
     D_8012809C -= 1;
     D_80128098 += 4;
 }
 
-s32 func_8004E368(s32, s32);
-extern void func_8004E748(s32);
-
+// Command 0xF (0x10 bytes): the root node.
 void func_8004E828(void) {
-    func_8004E748(func_8004E368(D_80128090, 0));
+    func_8004E748(func_8004E368(D_80128090, NULL));
     D_80128098 += 0x10;
 }
 
-s32 func_8004E3C8();
+// The header of the node commands: halfword command, then id (4), x (8), y (A), width (C), height (E).
+// PORT: every command field is read big-endian through UI_CMD_* (was a struct read in place).
+
+// Command 0x10 (0x10 bytes): a group node.
 void func_8004E868(void) {
-    struct Command {
-        u8 pad_00[4];
-        s32 value;
-        s16 arg3;
-        s16 arg4;
-        u16 arg5;
-        u16 arg6;
-    } *cmd;
-    cmd = (struct Command *)(u32)D_80128098;
-    func_8004E748(func_8004E3C8(D_80128090, 0, cmd->value, cmd->arg3, cmd->arg4, cmd->arg5, cmd->arg6));
+    u8 *cmd = D_80128098;
+
+    func_8004E748(func_8004E3C8(D_80128090, NULL, UI_CMD_S32(cmd, 0x04), UI_CMD_S16(cmd, 0x08), UI_CMD_S16(cmd, 0x0A),
+                                UI_CMD_U16(cmd, 0x0C), UI_CMD_U16(cmd, 0x0E)));
     D_80128098 += 0x10;
 }
 
-s32 func_8004E438();
+// Command 0x11 (0x34 bytes): a panel. 0x10 fill rectangle (4 halfwords), 0x18 four corner images (archive and
+// entry halfwords), 0x28 fill color, 0x2C second fill color, 0x30 border color (RGBA).
 void func_8004E8D0(void) {
-    struct Command {
-        u8 pad_00[4]; s32 value; s16 arg3; s16 arg4; u16 arg5; u16 arg6;
-        s16 arg7; s16 arg8; s16 arg9; s16 arg10;
-        u16 arg11; u16 arg12; u16 arg13; u16 arg14; u16 arg15; u16 arg16; u16 arg17; u16 arg18;
-        s32 local1_value; s32 local2_value; s32 local3_value;
-    } *cmd;
-    s32 result;
-    s32 local1;
-    s32 local2;
-    s32 local3;
-    cmd = (struct Command *)(u32)D_80128098;
-    local1 = cmd->local1_value;
-    local2 = cmd->local2_value;
-    local3 = cmd->local3_value;
-    result = func_8004E438(D_80128090, 0, cmd->value, cmd->arg3, cmd->arg4, cmd->arg5, cmd->arg6, cmd->arg7, cmd->arg8, cmd->arg9, cmd->arg10, cmd->arg11, cmd->arg12, cmd->arg13, cmd->arg14, cmd->arg15, cmd->arg16, cmd->arg17, cmd->arg18, &local1, &local2, &local3);
-    func_8004E748(result);
+    u8 *cmd = D_80128098;
+    UiPanelNode *result;
+
+    result = func_8004E438(D_80128090, NULL, UI_CMD_S32(cmd, 0x04), UI_CMD_S16(cmd, 0x08), UI_CMD_S16(cmd, 0x0A),
+                           UI_CMD_U16(cmd, 0x0C), UI_CMD_U16(cmd, 0x0E), UI_CMD_S16(cmd, 0x10), UI_CMD_S16(cmd, 0x12),
+                           UI_CMD_S16(cmd, 0x14), UI_CMD_S16(cmd, 0x16), UI_CMD_U16(cmd, 0x18), UI_CMD_U16(cmd, 0x1A),
+                           UI_CMD_U16(cmd, 0x1C), UI_CMD_U16(cmd, 0x1E), UI_CMD_U16(cmd, 0x20), UI_CMD_U16(cmd, 0x22),
+                           UI_CMD_U16(cmd, 0x24), UI_CMD_U16(cmd, 0x26), cmd + 0x28, cmd + 0x2C, cmd + 0x30);
+    func_8004E748(&result->node);
     D_80128098 += 0x34;
 }
 
-s32 func_8004E52C();
+// Command 0x12 (0x18 bytes): an image. 0x10 archive, 0x12 entry, 0x14 flags, 0x15 tiled, 0x16/0x17 tile grid.
 void func_8004E9C8(void) {
-    struct Command {
-        u8 pad_00[4];
-        s32 value;
-        s16 arg3;
-        s16 arg4;
-        u16 arg5;
-        u16 arg6;
-        u16 arg7;
-        u16 arg8;
-        u8 arg9;
-        u8 arg10;
-        u8 arg11;
-        u8 arg12;
-    } *cmd;
-    cmd = (struct Command *)(u32)D_80128098;
-    func_8004E748(func_8004E52C(D_80128090, 0, cmd->value, cmd->arg3, cmd->arg4, cmd->arg5, cmd->arg6, cmd->arg7, cmd->arg8, cmd->arg9, cmd->arg10, cmd->arg11, cmd->arg12));
+    u8 *cmd = D_80128098;
+    UiImageNode *result;
+
+    result = func_8004E52C(D_80128090, NULL, UI_CMD_S32(cmd, 0x04), UI_CMD_S16(cmd, 0x08), UI_CMD_S16(cmd, 0x0A),
+                           UI_CMD_U16(cmd, 0x0C), UI_CMD_U16(cmd, 0x0E), UI_CMD_U16(cmd, 0x10), UI_CMD_U16(cmd, 0x12),
+                           UI_CMD_U8(cmd, 0x14), UI_CMD_U8(cmd, 0x15), UI_CMD_U8(cmd, 0x16), UI_CMD_U8(cmd, 0x17));
+    func_8004E748(&result->node);
     D_80128098 += 0x18;
 }
 
-s32 func_8004E610();
-s32 func_8004EB1C(s32);
+// Command 0x13 (0x24 bytes): a text. 0x10 font size code, 0x14 color, 0x18 second color, 0x1C/0x1D alignment,
+// 0x20 archive, 0x22 entry.
 void func_8004EA60(void) {
-    struct Command {
-        u8 pad_00[4]; s32 value; s16 arg3; s16 arg4; u16 arg5; u16 arg6;
-        s32 shift; s32 local1_value; s32 local2_value; u8 arg10; u8 arg11; u16 pad_1E; u16 arg12; u16 arg13;
-    } *cmd;
-    s32 shift;
-    s32 local1;
-    s32 local2;
-    cmd = (struct Command *)(u32)D_80128098;
-    local1 = cmd->local1_value;
-    local2 = cmd->local2_value;
-    shift = func_8004EB1C(cmd->shift);
-    func_8004E748(func_8004E610(D_80128090, 0, cmd->value, cmd->arg3, cmd->arg4, cmd->arg5, cmd->arg6, shift, &local1, &local2, cmd->arg10, cmd->arg11, cmd->arg12, cmd->arg13));
+    u8 *cmd = D_80128098;
+    s32 font;
+    UiTextNode *result;
+
+    font = func_8004EB1C(UI_CMD_S32(cmd, 0x10));
+    result = func_8004E610(D_80128090, NULL, UI_CMD_S32(cmd, 0x04), UI_CMD_S16(cmd, 0x08), UI_CMD_S16(cmd, 0x0A),
+                           UI_CMD_U16(cmd, 0x0C), UI_CMD_U16(cmd, 0x0E), font, cmd + 0x14, cmd + 0x18,
+                           UI_CMD_U8(cmd, 0x1C), UI_CMD_U8(cmd, 0x1D), UI_CMD_U16(cmd, 0x20), UI_CMD_U16(cmd, 0x22));
+    func_8004E748(&result->node);
     D_80128098 += 0x24;
 }
 
-s32 func_8004EB1C(s32 value) { s32 result = value; if (value > 0) result = 1 << (value + 31); return result; }
+// Size code to font: 1 << (value - 1) for value > 0.
+// PORT: the decomp's 1 << (value + 31) relies on the MIPS shift using the count's low five bits
+s32 func_8004EB1C(s32 value) {
+    s32 result = value;
+    if (value > 0) {
+        result = 1 << ((value + 31) & 31);
+    }
+    return result;
+}
 
-u16 func_8004EB38(u16 *arg0) { return *arg0; }
+// The command at arg0 (PORT: read big-endian).
+u16 func_8004EB38(u16 *arg0) {
+    return UI_CMD_U16(arg0, 0);
+}
 
-s32 func_8004EB40(u16 *arg0) { u16 index = *arg0; return *(s32 *)(D_80097154 + (index * 8)); }
+// The size of the command at arg0.
+s32 func_8004EB40(u16 *arg0) {
+    u16 index = UI_CMD_U16(arg0, 0);
+    return D_80097150[index].size;
+}
 
-s32 func_8004EB58(s32 arg0, s32 arg1) {
-    typedef struct CallbackEntry {
-        void (*callback)(void);
-        s32 unused;
-    } CallbackEntry;
-    s32 current;
+// Runs the layout script, allocating its nodes from pool, and returns the tree.
+// PORT: pool and script are pointers (were s32)
+UiNode *func_8004EB58(void *pool, void *script) {
+    u8 *current;
     u16 index;
 
-    D_80128090 = arg0;
-    D_80128094 = 0;
-    D_80128098 = func_80003240(arg1);
+    D_80128090 = pool;
+    D_80128094 = NULL;
+    D_80128098 = (u8 *)func_80003240((uintptr_t)script);
     D_8012809C = 0;
-    D_801280A0[0] = 0;
+    D_801280A0[0] = NULL;
     current = D_80128098;
-    if (current != 0) {
+    if (current != NULL) {
         do {
-            index = *(u16 *)(u32)current;
-            ((CallbackEntry *)D_80097150)[index].callback();
+            index = UI_CMD_U16(current, 0);
+            D_80097150[index].run();
             current = D_80128098;
-        } while (current != 0);
+        } while (current != NULL);
     }
     return D_80128094;
 }

@@ -423,7 +423,7 @@ u8 *func_8004CB28(u8 *arg0) {
 }
 
 extern Gfx *D_800D0510;
-extern void func_800459AC(u8*, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // Texture data begins after this eight-byte header; CI palettes follow the pixels.
 
@@ -803,32 +803,35 @@ void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4) {
     }
 }
 
-extern s32 func_8004C8C0(u16); extern s32 func_8004DD1C(s32);
+#include "4EE50.h"
+// PORT: the validators read the UI script command big-endian (UI_CMD_*)
+extern s32 func_8004C8C0(u16); extern void *func_8004DD1C(s32);
+// Checks that the four border images of a panel command (0x11) are loaded.
 s32 func_8004DA18(void *arg0) {
     s32 var_s0;
 
     var_s0 = 1;
-    if (func_8004C8C0((*(u16 *)((u8 *)(arg0) + (0x18)))) == 0) {
+    if (func_8004C8C0(UI_CMD_U16(arg0, 0x18)) == 0) {
         var_s0 = 0;
     }
-    if (func_8004C8C0((*(u16 *)((u8 *)(arg0) + (0x1C)))) == 0) {
+    if (func_8004C8C0(UI_CMD_U16(arg0, 0x1C)) == 0) {
         var_s0 = 0;
     }
-    if (func_8004C8C0((*(u16 *)((u8 *)(arg0) + (0x20)))) == 0) {
+    if (func_8004C8C0(UI_CMD_U16(arg0, 0x20)) == 0) {
         var_s0 = 0;
     }
-    if (func_8004C8C0((*(u16 *)((u8 *)(arg0) + (0x24)))) == 0) {
+    if (func_8004C8C0(UI_CMD_U16(arg0, 0x24)) == 0) {
         var_s0 = 0;
     }
     return var_s0;
 }
 
-extern s32 func_8004C8C0(u16); extern s32 func_8004DD1C(s32);
+// Checks the image of an image command (0x12).
 s32 func_8004DA8C(u8 *arg0) {
     s32 result = 1;
     if (arg0[0x15] == 0) {
-        if (func_8004C8C0(*(u16 *)(arg0 + 0x10)) == 0) result = 0;
-    } else if (func_8004DD1C(*(u16 *)(arg0 + 0x12)) == 0) {
+        if (func_8004C8C0(UI_CMD_U16(arg0, 0x10)) == 0) result = 0;
+    } else if (func_8004DD1C(UI_CMD_U16(arg0, 0x12)) == NULL) {
         result = 0;
     }
     return result;
@@ -844,8 +847,8 @@ s32 func_8004DAF0(void *arg0, s32 *arg1) {
     s32 flags;
 
     result.value = 1;
-    flags = func_8004EB1C(*(s32 *)((u8 *)arg0 + 0x10));
-    if (func_8004C4B0(*(u16 *)((u8 *)arg0 + 0x20)) == 0) {
+    flags = func_8004EB1C(UI_CMD_S32(arg0, 0x10));
+    if (func_8004C4B0(UI_CMD_U16(arg0, 0x20)) == 0) {
         result.value = 0;
     }
     if (arg1 != NULL) {
@@ -890,30 +893,20 @@ s32 func_8004DB5C(u8* cursor, s32* errors) {
     return result;
 }
 
-s32 func_8004DC6C(s32 arg0) {
-    s32 temp_a0;
-    void *var_v1; // PORT: a pointer (was 32-bit)
-
-    var_v1 = 0;
-    if (D_80097120 != 0) {
-        temp_a0 = (*(s32 *)((u8 *)(D_80097120) + (0x1C)));
-        if (temp_a0 != 0) {
-            var_v1 = func_8004C3EC(temp_a0, arg0, 1);
-        }
+// PORT: the resource manager's archives typed (were raw offsets 0x1C, 0x20 and 0x24, archives 6..8), and the files
+// returned as pointers (were s32)
+void *func_8004DC6C(s32 arg0) {
+    void *var_v1 = NULL;
+    if (D_80097120 != NULL && D_80097120->archives[6] != NULL) {
+        var_v1 = func_8004C3EC(D_80097120->archives[6], arg0, 1);
     }
     return var_v1;
 }
 
 s32 func_8004DCB4(s32 arg0) {
-    s32 temp_a0;
-    s32 var_v1;
-
-    var_v1 = 0;
-    if (D_80097120 != 0) {
-        temp_a0 = (*(s32 *)((u8 *)(D_80097120) + (0x1C)));
-        if (temp_a0 != 0) {
-            var_v1 = func_8004C468(temp_a0, arg0);
-        }
+    s32 var_v1 = 0;
+    if (D_80097120 != NULL && D_80097120->archives[6] != NULL) {
+        var_v1 = func_8004C468(D_80097120->archives[6], arg0);
     }
     return var_v1;
 }
@@ -922,74 +915,43 @@ void func_8004DCFC(u8* cursor, s32* errors) {
     func_8004DB5C(cursor, errors);
 }
 
-s32 func_8004DD1C(s32 arg0) {
-    s32 temp_a0;
-    void *var_v1; // PORT: a pointer (was 32-bit)
-
-    var_v1 = 0;
-    if (D_80097120 != 0) {
-        temp_a0 = (*(s32 *)((u8 *)(D_80097120) + (0x20)));
-        if (temp_a0 != 0) {
-            var_v1 = func_8004C3EC(temp_a0, arg0, 1);
-        }
+void *func_8004DD1C(s32 arg0) {
+    void *var_v1 = NULL;
+    if (D_80097120 != NULL && D_80097120->archives[7] != NULL) {
+        var_v1 = func_8004C3EC(D_80097120->archives[7], arg0, 1);
     }
     return var_v1;
 }
 
 s32 func_8004DD64(s32 arg0) {
-    s32 temp_a0;
-    s32 var_v1;
-
-    var_v1 = 0;
-    if (D_80097120 != 0) {
-        temp_a0 = (*(s32 *)((u8 *)(D_80097120) + (0x20)));
-        if (temp_a0 != 0) {
-            var_v1 = func_8004C468(temp_a0, arg0);
-        }
+    s32 var_v1 = 0;
+    if (D_80097120 != NULL && D_80097120->archives[7] != NULL) {
+        var_v1 = func_8004C468(D_80097120->archives[7], arg0);
     }
     return var_v1;
 }
 
-// PORT: func_8004C3B0 is declared in port_types.h
-
-s32 func_8004DDAC(s32 arg0) {
-    s32 temp_a0;
-    s32 var_v1;
-
-    var_v1 = 0;
-    if (D_80097120 != 0) {
-        temp_a0 = (*(s32 *)((u8 *)(D_80097120) + (0x20)));
-        if (temp_a0 != 0) {
-            var_v1 = func_8004C3B0(temp_a0, arg0);
-        }
+void *func_8004DDAC(s32 arg0) {
+    void *var_v1 = NULL;
+    if (D_80097120 != NULL && D_80097120->archives[7] != NULL) {
+        var_v1 = func_8004C3B0(D_80097120->archives[7], arg0);
     }
     return var_v1;
 }
 
-s32 func_8004DDF4(s32 arg0) {
-    s32 temp_a0;
-    void *var_v1; // PORT: a pointer (was 32-bit)
-
-    var_v1 = 0;
-    if (D_80097120 != 0) {
-        temp_a0 = (*(s32 *)((u8 *)(D_80097120) + (0x24)));
-        if (temp_a0 != 0) {
-            var_v1 = func_8004C3EC(temp_a0, arg0, 0);
-        }
+void *func_8004DDF4(s32 arg0) {
+    void *var_v1 = NULL;
+    if (D_80097120 != NULL && D_80097120->archives[8] != NULL) {
+        var_v1 = func_8004C3EC(D_80097120->archives[8], arg0, 0);
     }
     return var_v1;
 }
 
 // PORT: func_80004B78 is declared in port_types.h
-s32 func_8004DE3C(s32 arg0, s32 arg1) {
-    s32 temp_a1;
-    s32 var_v1;
-    var_v1 = 0;
-    if (D_80097120 != 0) {
-        temp_a1 = *(s32 *)((u8 *)(D_80097120) + 0x24);
-        if (temp_a1 != 0) {
-            var_v1 = func_80004B78(arg0, temp_a1, arg1);
-        }
+void *func_8004DE3C(void *arg0, s32 arg1) { // PORT: arg0 is a pool state (was s32)
+    void *var_v1 = NULL;
+    if (D_80097120 != NULL && D_80097120->archives[8] != NULL) {
+        var_v1 = func_80004B78(arg0, D_80097120->archives[8], arg1);
     }
     return var_v1;
 }

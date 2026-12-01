@@ -1,6 +1,7 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment16.h"
+#include "4EE50.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u32 func_800033A8(void);
@@ -11,7 +12,10 @@ s32 func_8003514C(void);
 // The initializer clears this 0x144-byte state: a 22-byte header,
 // a 15-by-20 signed-byte grid, and natural trailing alignment.
 //@src/2CA0.c
-static F16State1D58 sState1D58;
+// PORT: not static: the decomp's asm-side names D_82001D58 (controls[0]), D_82001D5C (controls[2]), D_82001D6C
+// (fill_counter) and D_82001E70 (cells, 14 rows in) are this object on the N64; on the host they would be separate
+// lifted storage, so every access goes through it (fragment16.h).
+F16State1D58 sState1D58;
 
 extern s32 func_8005633C(void);
 // PORT: func_8004D690 is declared in port_types.h
@@ -32,10 +36,10 @@ extern void func_800226C0(s32);
 s32 func_82000098(void) {
     s32 ret = 0;
     F16State1D58 *state = &sState1D58;
-    if (*(s16 *)((u8 *)&D_82001D58 + 4) < *(s16 *)((u8 *)&D_82001D58 + 6)) {
+    if (state->controls[2] < state->controls[3]) { // PORT: was D_82001D58 + 4 / + 6
         state->controls[0] = 1;
         state->controls[1] = 0;
-        D_82001D6C = -1;
+        state->fill_counter = -1; // PORT: was D_82001D6C
         ret = 1;
         func_800226C0(350);
     }
@@ -58,15 +62,15 @@ void Fragment16_UpdateGridFill(void) {
     s16 *flag;
     F16State1D58 *state = &sState1D58;
 
-    flag = &D_82001D58;
+    flag = &state->controls[0]; // PORT: was &D_82001D58
     if (*flag == 1) {
         found = 1;
-        sel = &D_82001D6C;
+        sel = &state->fill_counter; // PORT: was &D_82001D6C
         if (*sel < 300) {
             *sel = *sel + 1;
         }
         level = 14;
-        base = (s8 *)D_82001E70;
+        base = &state->cells[14][0] - 0x16; // PORT: was D_82001E70 (row 14 is read at base + 0x16, the N64 offset of cells)
         for (; level >= 0; level--) {
             index = 0;
             p = base + 0x16;
@@ -89,7 +93,7 @@ void Fragment16_UpdateGridFill(void) {
             controls[1] = 0;
             selection = controls[3];
             D_82001ED6 = selection;
-            D_82001D5C = selection;
+            controls[2] = selection; // PORT: was D_82001D5C
             func_800548C4((Quad800548C4 *)D_82001ED0);
         }
     }
@@ -102,7 +106,7 @@ extern u8 D_80094E38[];
 extern void func_8004657C(void);
 
 
-void func_820001F0(s16 *arg0) {
+void func_820001F0(F16State1D58 *arg0) { // PORT: typed (was s16 *)
     s32 x;
     s32 y;
     s32 width;
@@ -117,11 +121,11 @@ void func_820001F0(s16 *arg0) {
     step = 32;
     for (y = 0; y < height; y += step) {
         for (x = 0; x < width; x += step) {
-            s32 texture;
+            u8 *texture; // PORT: a pointer (was s32)
 
             index = (y / step) * 20 + (x / step);
-            texture = ((s32 *)((u8 *)arg0 + 8))[arg0[3]] + index * 0x200;
-            if (((s8 *)arg0)[index + 0x16] == 5) {
+            texture = (u8 *)arg0->resources[arg0->controls[3]] + index * 0x200;
+            if (arg0->cells[0][index] == 5) {
                 gDPLoadTextureBlock(D_800D0510++, (u8 *)(texture), G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0,
                                     G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
                 gSPTextureRectangle(D_800D0510++, x << 2, y << 2, (x + step) << 2, (y + step) << 2, G_TX_RENDERTILE,
@@ -132,11 +136,11 @@ void func_820001F0(s16 *arg0) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     for (y = 0; y < height; y += step) {
         for (x = 0; x < width; x += step) {
-            s32 texture;
+            u8 *texture; // PORT: a pointer (was s32)
 
             index = (y / step) * 20 + (x / step);
-            texture = ((s32 *)((u8 *)arg0 + 8))[arg0[3]] + index * 0x200;
-            alpha = ((s8 *)arg0)[index + 0x16] * 255 / 5;
+            texture = (u8 *)arg0->resources[arg0->controls[3]] + index * 0x200;
+            alpha = arg0->cells[0][index] * 255 / 5;
             if (alpha > 0 && alpha < 255) {
                 gDPPipeSync(D_800D0510++);
                 gDPSetEnvColor(D_800D0510++, 255, 255, 255, alpha);
@@ -150,12 +154,11 @@ void func_820001F0(s16 *arg0) {
 }
 /* mkdraft:func_820001F0 end */
 
-extern void func_800468A0(s32);
+extern void func_800468A0(u8 *);
 void func_820006B8(void) {
-    s16 *base = &D_82001D58;
-    s32 *table = (s32 *)((u8 *)base + 8);
-    func_800468A0(table[*(s16 *)((u8 *)base + 4)]);
-    if (*base == 1) {
+    F16State1D58 *base = &sState1D58; // PORT: typed (was D_82001D58 and raw offsets)
+    func_800468A0(base->resources[base->controls[2]]);
+    if (base->controls[0] == 1) {
         func_820001F0(base);
     }
 }
@@ -307,9 +310,10 @@ void func_82000CE0(void) {
     }
 }
 
+// The title logo ('titl'): modulate by the primitive color, opaque render mode.
 s32 func_82000D10(s32 arg0, u8 *arg1) {
     if (arg0 == 0) {
-        arg1[0x28] = 0x21;
+        ((UiImageNode *)arg1)->renderMode = 0x21; // PORT: typed (was arg1[0x28])
     }
     return 0;
 }

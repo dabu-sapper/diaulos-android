@@ -288,12 +288,8 @@ extern u8 D_80095110[];
 extern u8 D_80095114[];
 extern s32 D_80097124;
 extern s32 D_80097128;
-extern u8 D_80097150[];
-extern u8 D_80097154[];
-extern s32 D_800971F0;
-extern u8* D_800971F4;
-extern s32 D_800971F8;
-extern u8* D_800971FC;
+// PORT: D_80097150 (the UI script command table) is declared in 4EE50.h
+// PORT: D_800971F0..D_800971FC (the UI nodes being drawn) are defined in 4F800.c
 extern Gfx D_80097250[];
 extern Gfx D_80097278[];
 extern u8 D_800972E0[12];
@@ -572,11 +568,8 @@ extern u8 D_801270B4[];
 extern u8 D_801270B8[];
 extern u8 D_801270BA[];
 extern u8 D_801270BC[];
-extern s32 D_80128090;
-extern s32 D_80128094;
-extern s32 D_8012809C;
-extern s32 D_801280A0[];
-extern u8 D_80128128[];
+// PORT: D_80128090..D_801280A0 (the UI script builder state) are defined in 4EE50.c
+// PORT: D_80128128 (the UI draw offset stack) is defined in 4F800.c
 extern s32 D_801281B0;
 extern s32 D_801281B4;
 extern u8 D_801281B8;
@@ -1618,10 +1611,8 @@ extern s8 D_829188F0;
 extern s8 D_829188F1;
 extern s8 D_829188F2;
 extern s8 D_829188F3;
-extern s32 D_829188F8;
-extern s32 D_829188FC;
-extern s32 D_82918900;
-extern s32 D_82918904;
+// PORT: D_829188F8/D_829188FC and D_82918900/D_82918904 are two image pairs (unk_D_82911E50_Pair), defined in C in
+// fragment67_33F420.c
 extern u8 D_82918960;
 extern s8 D_8291896C;
 extern s8 D_8291896D;
@@ -1633,7 +1624,7 @@ extern s8 D_82918972;
 extern s8 D_82918973;
 extern f32 D_82918974;
 extern f32 D_82918978;
-extern s32 D_82918984;
+// PORT: D_82918984 is D_82918980.unk_04 (fragment67_33F420.c)
 extern u8 D_82918990[];
 extern s16 D_829199F8;
 extern s16 D_829199FC;
@@ -1712,14 +1703,14 @@ extern f32 D_8291BC08[];
 extern s16 D_8291BC10[];
 extern s32 D_8291BC40;
 extern s32 D_8291BC44;
-extern s32 D_8291BC48;
+extern void *D_8291BC48; // PORT: an image (func_8004D690; was s32), defined in C
 extern s16 D_8291BC52;
 extern s16 D_8291BC58;
 extern u8 D_8291BD6F[];
 extern u8 D_8291BE6E;
 extern u8 D_8291BE6F;
 extern s32 D_8291BE70;
-extern s32 D_8291BE74;
+extern void *D_8291BE74; // PORT: an image (func_8004D690; was s32), defined in C
 extern s16 D_8291BE7A;
 extern s16 D_8291BE8C;
 extern u8 D_8291BEB0[];

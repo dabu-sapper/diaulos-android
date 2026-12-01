@@ -1,8 +1,16 @@
 #include "global.h"
 #include "4F800.h"
+#include "4EE50.h"
+
+// PORT: the draw state (lifted .data and bss on the N64) is defined here with host types.
+/* 0x800971F0 */ UiNode *D_800971F0;      // the tree being drawn (func_800503A4)
+/* 0x800971F4 */ UiPanelNode *D_800971F4; // the panel whose children are being drawn
+/* 0x800971F8 */ UiImageNode *D_800971F8; // the image whose children are being drawn
+/* 0x800971FC */ UiTextNode *D_800971FC;  // the text whose children are being drawn
+/* 0x80128120 */ s32 D_80128120;          // depth of the offset stack
+/* 0x80128128 */ u8 D_80128128[0x88];     // offset stack: (s16 x, s16 y) per depth
 
 
-extern s32 D_80128120;
 void func_8004EC00(s32 arg0, s32 arg1) {
     s32 index;
     Pair4EC00G *entry;
@@ -19,7 +27,7 @@ void func_8004EC00(s32 arg0, s32 arg1) {
     *(s16 *)((u8 *)entry2 + 2) = arg1;
 }
 
-extern s32 D_80128120; void func_8004EC5C(void) { if (D_80128120 > 0) { D_80128120--; } }
+void func_8004EC5C(void) { if (D_80128120 > 0) { D_80128120--; } }
 
 // Returns 1 if (x, y) lies within x = -640..640 and y = -479..480, else 0.
 // Callers (UiPanelNode_Draw, UiImageNode_DrawUnscaled, UiTextNode_Draw) branch past their following code when it returns 0.
@@ -34,23 +42,33 @@ s32 func_8004EC7C(s16 x, s16 y) {
     return in_bounds;
 }
 
-extern s32 D_80128120;
-extern void func_8004EC00();
-extern void func_8004EC5C(void);
-extern RenderNode_8004ECD4 D_80097200[];
-void func_8004ECD4(void *arg0, s32 arg1, s32 arg2) {
-    Node_8004ECD4 *head;
-    Node_8004ECD4 *node;
-    CallbackNode_8004ECD4 callback;
+void func_8004EC00(s32 arg0, s32 arg1);
+void func_8004ECD4(UiNode *arg0, s32 arg1, s32 arg2);
+void func_8004EC5C(void);
+void func_8004EE04(UiNode *arg0, s32 arg1, s32 arg2);
+void func_800501A0(UiNode *arg0, s32 arg1, s32 arg2);
+void UiPanelNode_Draw(UiNode *node, s32 x, s32 y);
+void UiTextNode_Draw(UiNode *node, s32 x, s32 y);
+// PORT: the node drawers by UiNodeType (was lifted .data, N64 function addresses), defined here
+typedef void (*UiNodeDrawFunc)(UiNode *node, s32 x, s32 y);
+UiNodeDrawFunc D_80097200[6] = {
+    func_8004ECD4, func_8004EE04, UiPanelNode_Draw, func_800501A0, UiTextNode_Draw, NULL,
+};
+
+// Draws the children of arg0 at (arg1, arg2) plus each child's offset.
+void func_8004ECD4(UiNode *arg0, s32 arg1, s32 arg2) {
+    UiNode *head;
+    UiNode *node;
+    UiNodeCallback callback;
     Pair4EC00G pair;
     s16 *coords;
-    head = *(Node_8004ECD4 **)((u8 *)arg0 + 0x18);
+    head = arg0->children;
     node = head;
     coords = (s16 *)pair.bytes;
     if (head != NULL) {
         do {
             func_8004EC00(arg1, arg2);
-            if (node->flags & 1) {
+            if (node->status & UI_NODE_STATUS_ACTIVE) {
                 callback = node->callback;
                 if (callback != NULL) {
                     callback(1, node);
@@ -66,10 +84,9 @@ void func_8004ECD4(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern void func_8004ECD4(void *, s32, s32);
-void func_8004EE04(u8 *arg0, s32 arg1, s32 arg2) {
-    arg1 += *(s16 *)(arg0 + 8);
-    arg2 += *(s16 *)(arg0 + 10);
+void func_8004EE04(UiNode *arg0, s32 arg1, s32 arg2) {
+    arg1 += arg0->x;
+    arg2 += arg0->y;
     func_8004ECD4(arg0, arg1, arg2);
 }
 
@@ -97,7 +114,7 @@ void func_8004EE94(void) {
 //@src/4CC20.c
 
 extern u8 *func_8004CA60(TextureRenderHeader *texture);
-extern void func_800459AC(s32 image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette, s32 cms,
+extern void func_800459AC(u8 *image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette, s32 cms,
                           s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
 extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 
@@ -115,14 +132,14 @@ void func_8004EE9C(s32 x, s32 y, s32 width, s32 height, TextureRenderHeader *top
 
     if ((topLeft != NULL) && (topRight != NULL) && (bottomLeft != NULL) && (bottomRight != NULL)) {
         image = func_8004CA60(topLeft);
-        func_800459AC((s32)image, topLeft->format, topLeft->size, topLeft->width, topLeft->height, 1, 0, 2,
+        func_800459AC((u8 *)image, topLeft->format, topLeft->size, topLeft->width, topLeft->height, 1, 0, 2,
                       2, 0, 0, 0, 0);
         first_corner_width = topLeft->width;
         first_corner_height = topLeft->height;
         GfxRect_DrawTextured(x, y, first_corner_width, first_corner_height, 0, 0, 0x400, 0x400, 0);
 
         // Top edge, then the top-right corner.
-        func_800459AC((s32)func_8004CA60(topRight), topRight->format, topRight->size, topRight->width, topRight->height, 1,
+        func_800459AC((u8 *)func_8004CA60(topRight), topRight->format, topRight->size, topRight->width, topRight->height, 1,
                       0, 2, 2, 0, 0, 0, 0);
         GfxRect_DrawTextured(topLeft->width + x, y, width - topLeft->width - topRight->width, topRight->height, 0, 0,
                              0, 0x400, 0);
@@ -130,7 +147,7 @@ void func_8004EE9C(s32 x, s32 y, s32 width, s32 height, TextureRenderHeader *top
         GfxRect_DrawTextured(right - topRight->width, y, topRight->width, topRight->height, 0, 0, 0x400, 0x400, 0);
 
         // Left edge, then the bottom-left corner.
-        func_800459AC((s32)func_8004CA60(bottomLeft), bottomLeft->format, bottomLeft->size, bottomLeft->width,
+        func_800459AC((u8 *)func_8004CA60(bottomLeft), bottomLeft->format, bottomLeft->size, bottomLeft->width,
                       bottomLeft->height, 1, 0, 2, 2, 0, 0, 0, 0);
         GfxRect_DrawTextured(x, topLeft->height + y, bottomLeft->width, height - topLeft->height - bottomLeft->height,
                              0, 0, 0x400, 0, 0);
@@ -139,7 +156,7 @@ void func_8004EE9C(s32 x, s32 y, s32 width, s32 height, TextureRenderHeader *top
                              0);
 
         // Bottom edge, right edge, then the bottom-right corner.
-        func_800459AC((s32)func_8004CA60(bottomRight), bottomRight->format, bottomRight->size, bottomRight->width,
+        func_800459AC((u8 *)func_8004CA60(bottomRight), bottomRight->format, bottomRight->size, bottomRight->width,
                       bottomRight->height, 1, 0, 2, 2, 0, 0, 0, 0);
         GfxRect_DrawTextured(bottomLeft->width + x, bottom - bottomLeft->height,
                              width - bottomLeft->width - bottomRight->width, bottomRight->height, 0, 0, 0, 0x400, 0);
@@ -161,7 +178,7 @@ void Ui_DrawMirroredTextureBorder(s32 x, s32 y, s32 width, s32 height, TextureRe
     s32 vertical;
 
     if (texture != NULL) {
-        func_800459AC((s32)func_8004CA60(texture), texture->format, texture->size,
+        func_800459AC((u8 *)func_8004CA60(texture), texture->format, texture->size,
                       texture->width, texture->height, 1, 0, 2, 2, 0, 0, 0, 0);
         vertical = (texture->height - 1) << 5;
         GfxRect_DrawTextured(x, y, texture->width, texture->height,
@@ -214,7 +231,8 @@ extern Gfx *D_800D0510;
 extern Gfx D_80094DB8[], D_80094DE0[], D_80097218[];
 // PORT: func_8004C990 is declared in port_types.h
 // Fills the panel interior, draws its texture border, then traverses child nodes.
-void UiPanelNode_Draw(u8 *node, s32 x, s32 y) {
+void UiPanelNode_Draw(UiNode *base, s32 x, s32 y) {
+    UiPanelNode *panel = (UiPanelNode *)base;
     s32 fill_value;
     u16 *key_fields;
     s32 same_keys;
@@ -232,51 +250,51 @@ void UiPanelNode_Draw(u8 *node, s32 x, s32 y) {
 
     func_80008494();
     key_fields = (u16 *)&top_left;
-    key_fields[0] = *(u16 *)(node + 44);
-    key_fields[1] = *(u16 *)(node + 46);
+    key_fields[0] = panel->borderImages[0][0];
+    key_fields[1] = panel->borderImages[0][1];
     key_fields = (u16 *)&top_right;
-    key_fields[0] = *(u16 *)(node + 48);
-    key_fields[1] = *(u16 *)(node + 50);
+    key_fields[0] = panel->borderImages[1][0];
+    key_fields[1] = panel->borderImages[1][1];
     key_fields = (u16 *)&bottom_left;
-    key_fields[0] = *(u16 *)(node + 52);
-    key_fields[1] = *(u16 *)(node + 54);
+    key_fields[0] = panel->borderImages[2][0];
+    key_fields[1] = panel->borderImages[2][1];
     key_fields = (u16 *)&bottom_right;
-    key_fields[0] = *(u16 *)(node + 56);
-    key_fields[1] = *(u16 *)(node + 58);
+    key_fields[0] = panel->borderImages[3][0];
+    key_fields[1] = panel->borderImages[3][1];
     same_keys = 0;
     if (top_left.packed == top_right.packed && top_left.packed == bottom_left.packed &&
         top_left.packed == bottom_right.packed) {
         same_keys = 1;
     }
-    if (node[63] != 0xFF) {
+    if (panel->fillColor[3] != 0xFF) {
         fill_mode = 0;
     } else {
-        node[67] = 0xFF;
-        if (*(u32 *)(node + 64) != *(u32 *)(node + 60)) {
+        panel->fillColor2[3] = 0xFF;
+        if (memcmp(panel->fillColor2, panel->fillColor, 4) != 0) {
             fill_mode = 1;
         } else {
             fill_mode = 2;
         }
     }
-    fill_x = *(s16 *)(node + 36) + x;
-    fill_y = *(s16 *)(node + 38) + y;
-    if (*(u16 *)(node + 2) & 2) {
-        if (func_8004EC7C((s16)x, (s16)y) != 0 && *(s16 *)(node + 40) > 0 && *(s16 *)(node + 42) > 0) {
+    fill_x = panel->fillX + x;
+    fill_y = panel->fillY + y;
+    if (panel->node.status & UI_NODE_STATUS_VISIBLE) {
+        if (func_8004EC7C((s16)x, (s16)y) != 0 && panel->fillWidth > 0 && panel->fillHeight > 0) {
             switch (fill_mode) {
             case 0:
                 gSPDisplayList(D_800D0510++, D_80094DB8);
-                Gfx_FillRectRgba(fill_x, fill_y, *(s16 *)(node + 40), *(s16 *)(node + 42),
-                                 node[60], node[61], node[62], node[63]);
-                tint = *(UiPanelTint *)(node + 68);
+                Gfx_FillRectRgba(fill_x, fill_y, panel->fillWidth, panel->fillHeight,
+                                 panel->fillColor[0], panel->fillColor[1], panel->fillColor[2], panel->fillColor[3]);
+                memcpy(tint.rgba, panel->borderColor, 4);
                 break;
             case 1:
-                func_8004EE30(first_rgb, node + 60);
-                func_8004EE30(second_rgb, node + 64);
-                Ui_DrawGradientQuad(fill_x, fill_y, *(s16 *)(node + 40), *(s16 *)(node + 42), first_rgb, second_rgb);
+                func_8004EE30(first_rgb, panel->fillColor);
+                func_8004EE30(second_rgb, panel->fillColor2);
+                Ui_DrawGradientQuad(fill_x, fill_y, panel->fillWidth, panel->fillHeight, first_rgb, second_rgb);
                 tint.packed = 0xFFFFFFFF;
                 break;
             case 2:
-                func_8004EE4C(&packed_fill, node + 60);
+                func_8004EE4C(&packed_fill, panel->fillColor);
                 gSPDisplayList(D_800D0510++, D_80094DE0);
                 {
                     Gfx *color_packet = D_800D0510++;
@@ -288,42 +306,42 @@ void UiPanelNode_Draw(u8 *node, s32 x, s32 y) {
                     Gfx *fill_packet = D_800D0510++;
                     // The RDP rectangle ends at the inclusive lower-right pixel.
                     fill_packet->words.w0 =
-                        _SHIFTL(fill_y + *(s16 *)(node + 42) - 1, 2, 10) |
-                        (_SHIFTL(fill_x - (1 - *(s16 *)(node + 40)), 14, 10) | _SHIFTL(G_FILLRECT, 24, 8)),
+                        _SHIFTL(fill_y + panel->fillHeight - 1, 2, 10) |
+                        (_SHIFTL(fill_x - (1 - panel->fillWidth), 14, 10) | _SHIFTL(G_FILLRECT, 24, 8)),
                     fill_packet->words.w1 = _SHIFTL(fill_x, 14, 10) | _SHIFTL(fill_y, 2, 10);
                 }
-                tint = *(UiPanelTint *)(node + 68);
+                memcpy(tint.rgba, panel->borderColor, 4);
                 break;
             }
             gSPDisplayList(D_800D0510++, D_80097218);
             gDPSetEnvColor(D_800D0510++, tint.channels.r, tint.channels.g, tint.channels.b, tint.channels.a);
             if (!same_keys) {
-                func_8004EE9C(x, y, *(s16 *)(node + 12), *(s16 *)(node + 14),
-                              (TextureRenderHeader *)func_8004C990(*(u16 *)(node + 44), *(u16 *)(node + 46)),
-                              (TextureRenderHeader *)func_8004C990(*(u16 *)(node + 48), *(u16 *)(node + 50)),
-                              (TextureRenderHeader *)func_8004C990(*(u16 *)(node + 52), *(u16 *)(node + 54)),
-                              (TextureRenderHeader *)func_8004C990(*(u16 *)(node + 56), *(u16 *)(node + 58)));
+                func_8004EE9C(x, y, panel->node.width, panel->node.height,
+                              (TextureRenderHeader *)func_8004C990(panel->borderImages[0][0], panel->borderImages[0][1]),
+                              (TextureRenderHeader *)func_8004C990(panel->borderImages[1][0], panel->borderImages[1][1]),
+                              (TextureRenderHeader *)func_8004C990(panel->borderImages[2][0], panel->borderImages[2][1]),
+                              (TextureRenderHeader *)func_8004C990(panel->borderImages[3][0], panel->borderImages[3][1]));
             } else {
-                Ui_DrawMirroredTextureBorder(x, y, *(s16 *)(node + 12), *(s16 *)(node + 14),
-                              (TextureRenderHeader *)func_8004C990(*(u16 *)(node + 52), *(u16 *)(node + 54)));
+                Ui_DrawMirroredTextureBorder(x, y, panel->node.width, panel->node.height,
+                              (TextureRenderHeader *)func_8004C990(panel->borderImages[2][0], panel->borderImages[2][1]));
             }
         }
     }
-    D_800971F4 = node;
-    func_8004ECD4(node, x, y);
+    D_800971F4 = panel;
+    func_8004ECD4(&panel->node, x, y);
     D_800971F4 = NULL;
 }
 
 // Selects the image combiner and render mode, then loads primary and environment colors.
-void UiImageNode_SetRenderState(u8 *node) {
+void UiImageNode_SetRenderState(UiImageNode *node) {
     s32 enabled;
     Color_RGBA8 *primary;
     Color_RGBA8 *environment;
 
-    primary = (Color_RGBA8 *)(node + 44);
-    environment = (Color_RGBA8 *)(node + 48);
+    primary = (Color_RGBA8 *)node->primColor;
+    environment = (Color_RGBA8 *)node->envColor;
     enabled = 1;
-    switch (node[40] & 0xF) {
+    switch (node->renderMode & 0xF) {
     case 1:
         gSPDisplayList(D_800D0510++, D_80097250);
         gDPSetCombineMode(D_800D0510++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
@@ -338,7 +356,7 @@ void UiImageNode_SetRenderState(u8 *node) {
         break;
     }
     if (enabled) {
-        switch (node[40] & 0xF0) {
+        switch (node->renderMode & 0xF0) {
         default:
             gDPSetRenderMode(D_800D0510++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
             break;
@@ -359,7 +377,7 @@ extern Gfx D_80094F50[];
 // Resolves the animated image entry, clips it, and draws at its native dimensions.
 // Palette lookup is enabled only for CI images and restored before the default display list.
 //@src/4CC20.c
-void UiImageNode_DrawUnscaled(u8 *node, s32 x, s32 y) {
+void UiImageNode_DrawUnscaled(UiImageNode *node, s32 x, s32 y) {
     u16 flags;
     void *image_address; // PORT: a pointer (was 32-bit)
     s32 entry;
@@ -370,9 +388,9 @@ void UiImageNode_DrawUnscaled(u8 *node, s32 x, s32 y) {
     u8 *animation;
 
     image_address = 0;
-    entry = *(u16 *)(node + 38);
+    entry = node->entry;
     flags = 0;
-    if ((animation = *(u8 **)(node + 52)) != NULL) {
+    if ((animation = node->animation) != NULL) {
         animated_entry = UiAnimationCursor_Step(animation);
         if (animated_entry >= 0) {
             entry = animated_entry;
@@ -381,15 +399,15 @@ void UiImageNode_DrawUnscaled(u8 *node, s32 x, s32 y) {
         }
     }
     if (entry >= 0) {
-        image_address = func_8004C990(*(u16 *)(node + 36), entry);
+        image_address = func_8004C990(node->archive, entry);
     }
-    if (node[1] & 1) {
+    if (node->node.flags & 1) {
         flags = 1;
     }
-    if (node[1] & 2) {
+    if (node->node.flags & 2) {
         flags |= 2;
     }
-    if (node[1] & 4) {
+    if (node->node.flags & 4) {
         flags |= 0x100;
     }
     if (image_address != 0 && func_8004EC7C((s16)x, (s16)y) != 0) {
@@ -408,29 +426,29 @@ void UiImageNode_DrawUnscaled(u8 *node, s32 x, s32 y) {
     }
 }
 
-extern s32 func_8004DDAC(s32);
+extern void *func_8004DDAC(s32);
 // Scales a row-major grid of 16-by-16 RGBA16 tiles to the node dimensions.
 // Each tile occupies 512 bytes in the image returned by the current resource pack.
 //@src/4CC20.c
-void UiImageNode_DrawTiled(u8 *node, s32 x, s32 y) {
+void UiImageNode_DrawTiled(UiImageNode *node, s32 x, s32 y) {
     s32 row;
     s32 column;
     s32 draw_x;
     f32 scale;
     f32 rounding;
     f32 vertical_scale;
-    s32 image_address;
+    u8 *image_address; // PORT: a pointer (was s32)
     s32 tile_width;
     s32 tile_height;
     s32 dsdx;
     f32 unrounded;
 
-    tile_width = node[42] * 16;
-    tile_height = node[43] * 16;
+    tile_width = node->tilesWide * 16;
+    tile_height = node->tilesHigh * 16;
     if (tile_width > 0 && tile_height > 0) {
-        scale = (f32)*(s16 *)(node + 12) / tile_width;
-        vertical_scale = (f32)*(s16 *)(node + 14) / tile_height;
-        image_address = func_8004DDAC(*(u16 *)(node + 38));
+        scale = (f32)node->node.width / tile_width;
+        vertical_scale = (f32)node->node.height / tile_height;
+        image_address = func_8004DDAC(node->entry);
         rounding = (16.0f * scale) > 0.0f ? 0.5f : -0.5f;
         unrounded = (16.0f * scale);
         tile_width = (s32)(rounding + unrounded);
@@ -444,12 +462,12 @@ void UiImageNode_DrawTiled(u8 *node, s32 x, s32 y) {
         scale = 1024.0f / vertical_scale;
         rounding = scale > 0.0f ? 0.5f : -0.5f;
         gSPDisplayList(D_800D0510++, D_80097278);
-        for (row = 0; row < node[43]; row++) {
+        for (row = 0; row < node->tilesHigh; row++) {
             column = 0;
-            if (node[42] > 0) {
+            if (node->tilesWide > 0) {
                 draw_x = x;
                 do {
-                    gDPLoadTextureBlock(D_800D0510++, image_address + (node[42] * row + column) * 512,
+                    gDPLoadTextureBlock(D_800D0510++, image_address + (node->tilesWide * row + column) * 512,
                                         G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0,
                                         G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
                     GfxRect_DrawTextured((s16)draw_x, (s16)(tile_height * row + y),
@@ -457,25 +475,25 @@ void UiImageNode_DrawTiled(u8 *node, s32 x, s32 y) {
                                          (s16)(s32)(rounding + scale), 0);
                     draw_x += tile_width;
                     column++;
-                } while (column < node[42]);
+                } while (column < node->tilesWide);
             }
         }
     }
 }
 
-extern void UiImageNode_DrawUnscaled(u8 *, s32, s32);
-extern void func_8004ECD4(void *, s32, s32);
-void func_800501A0(u8 *arg0, s32 arg1, s32 arg2) {
-    if (*(u16 *)(arg0 + 2) & 2) {
-        if (*(u8 *)(arg0 + 0x29) == 0) {
+void func_800501A0(UiNode *base, s32 arg1, s32 arg2) {
+    UiImageNode *arg0 = (UiImageNode *)base;
+
+    if (arg0->node.status & UI_NODE_STATUS_VISIBLE) {
+        if (arg0->tiled == 0) {
             UiImageNode_DrawUnscaled(arg0, arg1, arg2);
         } else {
             UiImageNode_DrawTiled(arg0, arg1, arg2);
         }
     }
-    D_800971F8 = (s32)arg0;
-    func_8004ECD4(arg0, arg1, arg2);
-    D_800971F8 = 0;
+    D_800971F8 = arg0;
+    func_8004ECD4(&arg0->node, arg1, arg2);
+    D_800971F8 = NULL;
 }
 
 extern void *func_8004C8A0(void *, s32, s32, s32);
@@ -494,7 +512,8 @@ extern void func_800499EC(void);
 // then traverses child nodes through func_8004ECD4.
 //@src/47580.c
 //@src/4CC20.c
-void UiTextNode_Draw(u8 *node, s32 x, s32 y) {
+void UiTextNode_Draw(UiNode *base, s32 x, s32 y) {
+    UiTextNode *node = (UiTextNode *)base;
     u16 *archive_key;
     u8 *secondary_color;
     u8 *primary_color;
@@ -506,15 +525,15 @@ void UiTextNode_Draw(u8 *node, s32 x, s32 y) {
     const char *text;
     s32 text_width;
 
-    archive_key = (u16 *)(node + 48);
+    archive_key = &node->archive;
     two_colors = 0;
     draw_x = x;
-    if (*(u16 *)(node + 2) & 2) {
-        text = func_8004C8A0(buffer, 512, archive_key[0], *(u16 *)(node + 50));
-        font_id = *(u16 *)(node + 36);
+    if (node->node.status & UI_NODE_STATUS_VISIBLE) {
+        text = func_8004C8A0(buffer, 512, archive_key[0], node->entry);
+        font_id = node->font;
         if (font_id != 0 && text != NULL) {
             text_width = func_80049148(font_id, 0, text);
-            alignment = func_80050518(node[39]);
+            alignment = func_80050518(node->align);
             switch (alignment) {
                 case 0:
                     draw_x = x - text_width / 2;
@@ -525,12 +544,12 @@ void UiTextNode_Draw(u8 *node, s32 x, s32 y) {
             }
             if (func_8004EC7C((s16)draw_x, (s16)y) != 0) {
                 func_800498C4();
-                secondary_color = node + 44;
-                func_800496A4(*(u16 *)(node + 36), 0);
-                func_8004989C(*(s8 *)(node + 38));
-                primary_color = node + 40;
+                secondary_color = node->color2;
+                func_800496A4(node->font, 0);
+                func_8004989C(node->spacing);
+                primary_color = node->color;
                 func_8004972C(primary_color[0], primary_color[1], primary_color[2], primary_color[3]);
-                if (*(u32 *)secondary_color != *(u32 *)(node + 40)) {
+                if (memcmp(secondary_color, node->color, 4) != 0) {
                     two_colors = 1;
                     Font_EnableTwoCycleTexturing();
                     func_800497E4(secondary_color[0], secondary_color[1],
@@ -545,32 +564,30 @@ void UiTextNode_Draw(u8 *node, s32 x, s32 y) {
         }
     }
     D_800971FC = node;
-    func_8004ECD4(node, x, y);
+    func_8004ECD4(&node->node, x, y);
     D_800971FC = NULL;
 }
 
-extern void func_8004EE04(u8 *, s32, s32);
-void func_800503A4(u8 *arg0) {
-    if (arg0 != NULL && (*(u16 *)(arg0 + 2) & 1)) {
+// Draws the tree arg0 if it is active.
+void func_800503A4(UiNode *arg0) {
+    if (arg0 != NULL && (arg0->status & UI_NODE_STATUS_ACTIVE)) {
         D_80128120 = 0;
         *(s16 *)(D_80128128 + 0) = 0;
         *(s16 *)(D_80128128 + 2) = 0;
-        D_800971F0 = (s32)arg0;
-        if (*(Callback_800503A4 *)(arg0 + 0x1C) != NULL) {
-            (*(Callback_800503A4 *)(arg0 + 0x1C))(1, arg0);
+        D_800971F0 = arg0;
+        if (arg0->callback != NULL) {
+            arg0->callback(1, arg0);
         }
         func_8004EE04(arg0, 0, 0);
-        D_800971F0 = 0;
+        D_800971F0 = NULL;
     }
 }
 
-void *func_80050428(arg0, arg1)
-TreeNode_80050428 *arg0;
-s32 arg1;
-{
-    TreeNode_80050428 *first;
-    TreeNode_80050428 *node;
-    void *result;
+// Finds the node with id arg1 in the tree arg0, depth first.
+UiNode *func_80050428(UiNode *arg0, s32 arg1) {
+    UiNode *first;
+    UiNode *node;
+    UiNode *result;
     result = NULL;
     first = arg0->children;
     if (arg1 == arg0->id) {
@@ -588,12 +605,12 @@ s32 arg1;
     return result;
 }
 
-void *func_8005049C(TreeNode_80050428 *arg0, s32 arg1) {
+UiNode *func_8005049C(UiNode *arg0, s32 arg1) {
     return func_80050428(arg0, arg1);
 }
 
 void func_800504BC(s16 *arg0) {
-    if (D_800971F0 != 0) {
+    if (D_800971F0 != NULL) {
         arg0[0] = *(s16 *)(D_80128128 + D_80128120 * 4);
         arg0[1] = *(s16 *)(D_80128128 + D_80128120 * 4 + 2);
         return;
@@ -612,14 +629,14 @@ void func_80050528(u8 *arg0) {
     *(s32 *)(arg0 + 8) = 0;
 }
 
-void func_8005053C(void *arg0, u8 *arg1) {
+void func_8005053C(UiImageNode *arg0, u8 *arg1) {
     if (arg0 != NULL) {
         func_80050528(arg1);
-        (*(u8 **)((u8 *)(arg0) + (0x34))) = arg1;
+        arg0->animation = arg1;
     }
 }
 
-void func_80050578(u8 *arg0, s32 arg1) { if (arg0 != NULL) { u8 *value = *(u8 **)(arg0 + 0x34); if (value != NULL) { *(s16 *)(value + 0) = -1; *(s16 *)(value + 2) = 0; *(s32 *)(value + 8) = arg1; } } }
+void func_80050578(UiImageNode *arg0, s32 arg1) { if (arg0 != NULL) { u8 *value = arg0->animation; if (value != NULL) { *(s16 *)(value + 0) = -1; *(s16 *)(value + 2) = 0; *(s32 *)(value + 8) = arg1; } } }
 
 // Advances the entry index at duration boundaries and returns the next frame counter.
 // The header stores flags, an entry count, and a 32-bit address of four-byte entries.
@@ -665,11 +682,11 @@ s32 UiAnimationCursor_Step(u8 *cursor) {
     return result;
 }
 
-s32 func_800506A4(u8 *arg0) {
+s32 func_800506A4(UiImageNode *arg0) {
     s32 result = 0;
     u8 *value;
     u8 *sub;
-    value = *(u8 **)(arg0 + 0x34);
+    value = arg0->animation;
     if (value != NULL) {
         sub = *(u8 **)(value + 8);
         if (sub != NULL) {
