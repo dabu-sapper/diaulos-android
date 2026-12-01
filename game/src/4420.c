@@ -571,19 +571,7 @@ S1_ret_func_80004454 Fragment_Load(s32 arg0, u8* romStart, u8* romEnd) {
     return addr;
 }
 
-typedef struct S1_BinArchive S1_BinArchive;
-struct S1_BinArchive {
-    union {
-        struct {
-            /* 0x00 */ u16 flags; // bit0=preloaded-flat, bit1=lazy/two-pass load, bit2=arg3 variant, bit7=buffered load
-            /* 0x02 */ u16 fragmentModuleId; // BinArchive_Open's arg3; Fragment_Register's arg0 for FRAGMENT-tagged files
-        };
-        s32 raw;
-    };
-    /* 0x04 */ u32 romStart; // BinArchive_Open's romStart, kept for on-demand file loads (PORT: a ROM offset)
-    /* 0x08 */ u32 total_size;
-    /* 0x0C */ u32 num_files;
-};
+// PORT: S1_BinArchive is in 4420.h (41B60.c reads archives too)
 // PORT: archive headers and file tables are big-endian words; the first holds two u16 (flags, fragment id)
 static void BinArchive_SwapHeader(S1_BinArchive *a) {
     u8 *b = (u8 *)a;

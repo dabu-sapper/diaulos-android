@@ -114,3 +114,66 @@ int Port_SlotIsDataBlob(u32 slot) {
 
     return rom != 0 && Port_FindFragment(rom) == NULL;
 }
+
+// PORT (from Stadion's Port_ResolveCode): the N64 address of a function to its host C function, through the table of
+// every decompiled function by fragment ROM and link address (src/port/generated/port_func_table.c,
+// tools/gen_func_table.py). Geo layouts in ROM data (model blobs) name their node callbacks this way. A trampoline
+// ("j target") is followed to its target. MIPS code with no C counterpart resolves to NULL, and the callback is dropped.
+struct PortFuncEntry {
+    unsigned rom;
+    unsigned addr;
+    void* fn;
+};
+extern const struct PortFuncEntry gPortFuncTable[];
+extern const unsigned gPortFuncTableCount;
+
+void* Port_ResolveCode(uintptr_t addr) {
+    static int depth;
+    unsigned rom = 0;
+    unsigned lo = 0;
+    unsigned hi = gPortFuncTableCount;
+    uintptr_t orig = addr;
+
+    if (addr > 0xFFFFFFFFu || addr == 0) {
+        return (void*)addr; // already a host pointer
+    }
+    if (Port_VLinkOf(addr) != 0) {
+        addr = Port_VLinkOf(addr); // a data blob's pointer (Port_RelocateDataBlob): look up its link address
+    }
+    if (addr >= 0x81000000 && addr < 0x90000000) {
+        rom = Port_SlotRom(((addr & 0x0FF00000) >> 20) - 0x10);
+    }
+    while (lo < hi) {
+        unsigned mid = (lo + hi) / 2;
+        const struct PortFuncEntry* e = &gPortFuncTable[mid];
+        if (e->rom < rom || (e->rom == rom && e->addr < addr)) {
+            lo = mid + 1;
+        } else {
+            hi = mid;
+        }
+    }
+    if (lo < gPortFuncTableCount && gPortFuncTable[lo].rom == rom && gPortFuncTable[lo].addr == addr) {
+        return gPortFuncTable[lo].fn;
+    }
+    if (depth < 4) {
+        const u8* p = (const u8*)func_80003240(orig);
+        if (p != NULL && (uintptr_t)p > 0xFFFFFFFFu) {
+            u32 insn = Port_ReadBE32(p);
+            if ((insn >> 26) == 2) { // j target
+                u32 target = (u32)((addr & 0xF0000000) | ((insn & 0x03FFFFFF) << 2));
+                void* fn;
+                depth++;
+                fn = Port_ResolveCode(target);
+                depth--;
+                if (fn != NULL) {
+                    return fn;
+                }
+            }
+        }
+    }
+    if (PORT_GETENV_ONCE("PORT_TRACE_GEO")) {
+        fprintf(stderr, "[code] unresolved %08lx (link %08lx, slot rom 0x%x)\n", (unsigned long)orig,
+                (unsigned long)addr, rom);
+    }
+    return NULL; // MIPS code with no host counterpart
+}

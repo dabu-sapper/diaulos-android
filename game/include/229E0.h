@@ -1710,7 +1710,7 @@ typedef struct GeoShadowContextNode {
     /* 0x25 */ u8 count1;
     /* 0x26 */ u16 count2;
     /* 0x28 */ u16 flag;
-    /* 0x2C */ s32 unk_2C;
+    /* 0x2C */ void *entry; // the model blob whose entry returns its table (Fragment_ProcessGeoLayout); was s32 unk_2C
 } GeoShadowContextNode;
 S1_GraphNode *func_800384C0(S1_MainPoolState *arg0, GeoShadowContextNode *arg1, s32 arg2, void *arg3, s32 arg4, void *arg5, s32 arg6, void *arg7, u16 arg8) ;
 
@@ -2334,8 +2334,8 @@ s32 ModelAnim_IsEventTrackNearEnd(u8 *arg0) ;
 s32 ModelAnim_IsEventTrackDone(u8 *arg0) ;
 
 extern S1_GraphNode* GeoNode_CreateContainer(S1_MainPoolState*, S1_GraphNode*);
-extern u8 D_80126420[];
-extern u8 D_80126438[];
+extern S1_GraphNode D_80126420; // PORT: the two display roots are graph nodes (host size 0x30, was u8[])
+extern S1_GraphNode D_80126438;
 void ModelRenderer_InitDisplayRoots(void) ;
 
 /* PORT: func_8003F03C is declared in port_types.h */ // PORT: host types, as in 3FBE0.c
@@ -2364,11 +2364,9 @@ typedef struct {
     void **eventTracks;
 } SceneAnimationBank;
 typedef SceneAnimationBank *(*SceneAnimationBankGetter)(s32, s32);
-typedef struct {
-    S1_GraphNode node;
-    u8 unknown18[0x14];
-    SceneAnimationBankGetter getAnimationBank;
-} SceneAnimationAsset;
+// PORT: the decomp's view of the type 0xE node (getAnimationBank at N64 0x2C); on the host it is GeoShadowContextNode,
+// whose entry is a model blob: Port_SceneAnimationBank returns the table its MIPS entry would
+typedef GeoShadowContextNode SceneAnimationAsset;
 s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation) ;
 
 extern s32 func_80042ADC(u8 *);
@@ -2593,10 +2591,10 @@ u8 *func_800411F0(void *arg0, u8 *arg1, s32 arg2, u8 *arg3) ;
 
 extern void Util_Memcpy(u32 *, const u32 *, s32);
 // PORT: MainPool_AllocAligned is declared in main_pool.h
-void *func_8004124C(void *arg0, void *arg1, s32 arg2, s32 arg3, u32 arg4) ;
+void *func_8004124C(void *arg0, void *arg1, u8 *arg2, s32 arg3, u32 arg4) ; // PORT: host types, as in 41B60.c
 
 extern void func_80003F74(u8 *, u8 *, u8 *, s32);
-s32 Fragment_LoadResourceFromRomRange(s32 pool, s32 destination, s32 start, s32 end, s32 buffer, s32 capacity) ;
+// PORT: Fragment_LoadResourceFromRomRange is declared in port_types.h
 
 #define RELOCATIONS_SIZE 1
 typedef struct S1_Fragment S1_Fragment;
@@ -2611,10 +2609,7 @@ struct S1_Fragment {
 };
 void func_800413A0(S1_MainPoolState* arg0, u32 arg1, S1_Fragment* arg2) ;
 
-extern s32 Fragment_LoadResourceFromRomRange(s32, s32, s32, s32, s32, s32);
-s32 func_800413E8(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 arg4, s32 arg5) ;
-
-s32 func_80041430(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) ;
+// PORT: Fragment_LoadResourceFromRomRange, func_800413E8 and func_80041430 are declared in port_types.h
 
 typedef struct SceneProcessedModel SceneProcessedModel;
 typedef SceneProcessedModel *(*SceneModelEntry)(s32, s32);
@@ -2630,16 +2625,15 @@ struct SceneProcessedModel {
     void *eventTracks;
     SceneModelEntry entry;
 };
-typedef struct {
-    S1_GraphNode node;
-    u8 unknown18[0x14];
-    SceneModelEntry entry;
-} SceneGeometryNode;
+// PORT: the decomp's view of the type 0xE node (entry at N64 0x2C); on the host it is GeoShadowContextNode
+typedef GeoShadowContextNode SceneGeometryNode;
 extern void *process_geo_layout(S1_MemoryBlock *, void *);
 // K&R definition (no prototype): this file's caller of the narrowed `u8 format`
 // formal must forward the cached s16 format word as a full lw; a prototyped
 // form narrows it to lbu at the call. The callee reads lbu either way.
-SceneProcessedModel *Fragment_ProcessGeoLayout();
+SceneProcessedModel *Fragment_ProcessGeoLayout(S1_MemoryBlock *pool, void *blob, S1_arg1_func_80010CA8 adjustment,
+                                               u8 format, s32 special); // PORT: prototyped; the entry is the model blob
+SceneProcessedModel *Port_SceneModelOf(void *blob); // PORT: 41B60.c
 
 extern void *process_geo_layout(S1_MemoryBlock *, void *);
 void Fragment_ProcessGeoLayoutList(S1_MemoryBlock* arg0, S1_arg1_func_80019420* arg1) ;
@@ -2658,10 +2652,10 @@ void func_800416C8(SceneWorkerMessageLoad *message) ;
 extern OSThread D_80126530;
 void PokeIcon_LoadResourceList(SceneWorkerMessageLoad *message) ;
 
-s32 func_80041430(s32, s32, s32, s32, s32, s32);
+// PORT: func_80041430 is declared in port_types.h
 extern OSThread D_80126530;
 void func_8002B1A0(void);
-s32 func_80041430(s32, s32, s32, s32, s32, s32);
+// PORT: func_80041430 is declared in port_types.h
 void func_80041A18(void *arg0) ;
 
 // Dispatcher passes an OSMesg (void*) that this handler reads as a
@@ -2699,7 +2693,7 @@ typedef struct SceneLoadContext {
     SceneAnimationBank *loadedModel;
     void *loadedBackground;
     void *loadedCurve;
-    u32 unknown44;
+    void *unknown44; // PORT: a pointer (kind 8 load result; was u32)
     S1_arg1_func_80010CA8 colorAdjust;
     u16 species;
     u16 unknown4E;
@@ -2723,8 +2717,8 @@ void PokeIcon_InitResourceArchives(void) ;
 
 // PORT: main_pool_alloc is declared in main_pool.h
 // PORT: BinArchive_Open is declared in port_types.h
-extern s32 D_80126F28;
-extern s32 D_80126F2C;
+extern void *D_80126F28; // PORT: an archive (was s32)
+extern u8 *D_80126F2C; // PORT: the loader buffer (was s32)
 void func_80041F14(void) ;
 
 extern s16 D_8009F428[];
@@ -2744,7 +2738,7 @@ extern OSMesgQueue D_80126F00;
 extern OSMesgQueue D_80126F00;
 // PORT: func_8004239C is declared in port_types.h
 
-u32 Model_FindLowestTextureAddress(SceneTextureModel *model) ;
+void *Model_FindLowestTextureAddress(SceneTextureModel *model) ; // PORT: host types, as in 41B60.c
 
 typedef struct {
     s16 kind;
@@ -2788,7 +2782,7 @@ extern s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *, SceneLoadResult 
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern s32 D_80126F24;
+extern void *D_80126F24; // PORT: an archive (was s32)
 S1_arg1_func_80019420 *BattleAnim_LoadResourceTable(s32 arg0) ;
 
 s32 func_80042ADC(u8 *arg0) ;

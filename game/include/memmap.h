@@ -58,6 +58,7 @@ void Port_VFree(void* host);
 u32 Port_VAlloc(void* host, u32 size, u32 link);
 void* Port_VResolve(uintptr_t addr);
 int Port_VIsRaw(const void* p);
+void* Port_ResolveCode(uintptr_t addr); // game/src/port_fragments.c
 u32 Port_VLinkOf(uintptr_t addr);
 u32 Port_VAddrOfLink(void* host, u32 linkAddr);
 uintptr_t Port_CallBlobEntry(void* frag, s32 a0, s32 a1);

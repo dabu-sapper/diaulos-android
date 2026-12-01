@@ -3,13 +3,13 @@
 
 
 void ModelRenderer_InitDisplayRoots(void) {
-    GeoNode_CreateContainer(0, D_80126420);
-    GeoNode_CreateContainer(0, D_80126438);
+    GeoNode_CreateContainer(0, &D_80126420);
+    GeoNode_CreateContainer(0, &D_80126438);
 }
 
 // PORT: the model object is a host pointer (was s32); field accesses typed
 void func_8003F018(S1_unk_D_86002F58_004_000 *arg0) {
-    func_8003F03C(arg0, D_80126420);
+    func_8003F03C(arg0, &D_80126420);
 }
 
 void func_8003F03C(S1_unk_D_86002F58_004_000 *arg0, void *arg1) {
@@ -20,7 +20,7 @@ void func_8003F03C(S1_unk_D_86002F58_004_000 *arg0, void *arg1) {
 
 void ModelRenderer_AttachSecondaryDisplayObject(void *arg0) {
     GeoNode_CreateModelPart(NULL, arg0, 0, &D_800948D0, &D_800948DC, (S1_Vec3f *) D_800948E4);
-    func_80038F8C(D_80126438, arg0);
+    func_80038F8C(&D_80126438, arg0);
     ((S1_unk_D_86002F58_004_000 *)arg0)->unk_000.unk_01 &= ~1; // PORT: typed (was a raw +1 byte)
 }
 
@@ -54,12 +54,36 @@ void func_8003F1DC(void *arg0) {
     ((S1_unk_D_86002F58_004_000 *)arg0)->unk_000.unk_01 &= ~1;
 }
 
+// PORT: the decomp calls the type 0xE node's getAnimationBank (N64 +0x2C). On the host that field is
+// GeoShadowContextNode.entry and holds the model blob, whose MIPS entry cannot run: arg 0 returns the host
+// SceneProcessedModel Fragment_ProcessGeoLayout built for the blob (the same host layout as SceneAnimationBank's counts
+// and track lists), and other args the blob's big-endian table (Port_CallBlobEntry). A model built in C keeps a host
+// function there.
+_Static_assert(offsetof(SceneAnimationBank, transformCount) == offsetof(SceneProcessedModel, transformCount), "");
+_Static_assert(offsetof(SceneAnimationBank, eventCount) == offsetof(SceneProcessedModel, eventCount), "");
+_Static_assert(offsetof(SceneAnimationBank, transformTracks) == offsetof(SceneProcessedModel, transformTracks), "");
+_Static_assert(offsetof(SceneAnimationBank, eventTracks) == offsetof(SceneProcessedModel, eventTracks), "");
+static void *Port_SceneAnimationBank(void *assetArg, s32 arg) {
+    SceneAnimationAsset *asset = assetArg;
+
+    if (asset == NULL || asset->entry == NULL) {
+        return NULL;
+    }
+    if (Port_VIsRaw(asset->entry)) {
+        if (arg == 0 && Port_SceneModelOf(asset->entry) != NULL) {
+            return Port_SceneModelOf(asset->entry);
+        }
+        return (void *)func_80003240(Port_CallBlobEntry(asset->entry, arg, 0));
+    }
+    return ((SceneAnimationBankGetter)asset->entry)(arg, 0);
+}
+
 s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation) {
     s32 result = 0;
     SceneAnimationBank *bank;
     if (object->unk_000.unk_0C != NULL) {
-        if (((SceneAnimationAsset *)object->unk_000.unk_0C)->getAnimationBank != NULL) {
-            bank = ((SceneAnimationAsset *)object->unk_000.unk_0C)->getAnimationBank(0, 0);
+        if (((SceneAnimationAsset *)object->unk_000.unk_0C)->entry != NULL) {
+            bank = Port_SceneAnimationBank(object->unk_000.unk_0C, 0);
             if (bank != NULL) {
                 if (animation == -1) {
                     ModelAnim_ClearTransformChannel((u8 *)object);
@@ -80,7 +104,7 @@ s32 ModelAnim_SetResourceAnimation(SceneLoadContext *resource, u8 *object, s32 a
     SceneAnimationBank *bank;
     S1_unk_D_86002F58_004_000_040 *channel;
     asset = (SceneAnimationAsset *)((S1_unk_D_86002F58_004_000 *)object)->unk_000.unk_0C;
-    bank = asset->getAnimationBank(0, 0);
+    bank = Port_SceneAnimationBank(asset, 0);
     channel = &((S1_unk_D_86002F58_004_000 *)object)->unk_040;
     if (animation == -1) {
         ModelAnim_ClearTransformChannel((u8 *)object);
@@ -89,7 +113,7 @@ s32 ModelAnim_SetResourceAnimation(SceneLoadContext *resource, u8 *object, s32 a
             s32 format;
             format = func_80042ADC((u8 *)bank);
             if (format >= 0) {
-                func_800422B4(resource, format, *(u16 *)bank, ((SceneAnimationTransfer *)bank->transformTracks)[animation].second);
+                func_800422B4(resource, format, *(u16 *)bank, (u16)(uintptr_t)bank->transformTracks[animation]); // PORT: the host list keeps each word whole; .second is its low half
                 func_80042968(resource);
             }
         }
@@ -104,7 +128,7 @@ s32 ModelAnim_SetEventTrack(void *arg0, s32 arg1) {
     SceneAnimationAsset *data;
     SceneAnimationBank *result;
     data = (SceneAnimationAsset *)((S1_unk_D_86002F58_004_000 *)arg0)->unk_000.unk_0C;
-    result = data->getAnimationBank(0, 0);
+    result = Port_SceneAnimationBank(data, 0);
     if (arg1 == -1) {
         ModelAnim_ClearEventTrack(arg0);
     } else if (arg1 < result->eventCount) {
@@ -132,7 +156,7 @@ s32 func_8003F4F4(void *arg0, s32 arg1) {
     if (arg0 == NULL) arg0 = D_8009491C;
     if (arg0 != NULL) {
         entry = ((S1_unk_D_86002F58_004_000 *)arg0)->unk_000.unk_0C; // PORT: typed (were raw +0xC and +0x2C reads)
-        result = (s32)(intptr_t)((SceneAnimationAsset *)entry)->getAnimationBank(arg1, 0);
+        result = (s32)(intptr_t)Port_SceneAnimationBank(entry, arg1); // PORT: callers read it as a flag
     }
     return result;
 }
@@ -144,9 +168,17 @@ void *func_8003F54C(void *arg0) {
 
     entry = ((S1_unk_D_86002F58_004_000 *)arg0)->unk_000.unk_0C; // PORT: typed (were raw +0xC and +0x2C reads)
     if (entry != NULL) {
-        value = ((SceneAnimationAsset *)entry)->getAnimationBank(0, 0);
-        if (*(void **)((u8 *)value + 0x18) != NULL) {
-            result = func_80003240(*(void **)((u8 *)value + 0x18));
+        // PORT: the table's word at +0x18 is past SceneProcessedModel's fields: read it from the blob's table
+        if (Port_VIsRaw(((SceneAnimationAsset *)entry)->entry)) {
+            const u8 *table = (const u8 *)func_80003240(Port_CallBlobEntry(((SceneAnimationAsset *)entry)->entry, 0, 0));
+            if (table != NULL && Port_ReadBE32(table + 0x18) != 0) {
+                result = (void *)func_80003240(Port_ReadBE32(table + 0x18));
+            }
+        } else {
+            value = Port_SceneAnimationBank(entry, 0);
+            if (*(void **)((u8 *)value + 0x18) != NULL) {
+                result = (void *)func_80003240((uintptr_t)*(void **)((u8 *)value + 0x18));
+            }
         }
     }
     return result;

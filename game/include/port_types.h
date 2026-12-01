@@ -137,5 +137,11 @@ void func_80042968(struct SceneLoadContext *arg0);
 void func_800429A0(struct SceneLoadContext *arg0);
 s32 func_80042A64(struct SceneLoadContext *arg0);
 u8 *func_800429D8(struct SceneLoadContext *arg0, s32 arg1);
+struct S1_BinArchive;
+struct S1_BinArchiveFile4420;
+void *Fragment_LoadResourceFromRomRange(void *pool, void *destination, u32 start, u32 end, u8 *buffer, s32 capacity);
+void *func_800413E8(void *arg0, void *arg1, struct S1_BinArchive *arg2, struct S1_BinArchiveFile4420 *arg3, u8 *arg4, s32 arg5);
+void *func_80041430(void *arg0, void *arg1, void *arg2, s32 arg3, u8 *arg4, s32 arg5);
+s32 Port_FragmentSlotOf(void *image, s32 fallback);
 
 #endif // PORT_TYPES_H

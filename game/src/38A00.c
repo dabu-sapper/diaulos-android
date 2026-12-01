@@ -18,7 +18,7 @@ void GeoNode_Init(S1_GraphNode* arg0, u8 arg1) {
 
 void func_80037E3C(S1_GraphNode* arg0, S1_func_D_86002F34_000_010 arg1, void* arg2) {
     if (arg1 != NULL) {
-        arg1 = (S1_func_D_86002F34_000_010)func_80003240((uintptr_t)arg1); // PORT: the N64 address of a function
+        arg1 = (S1_func_D_86002F34_000_010)Port_ResolveCode((uintptr_t)arg1); // PORT: the N64 address of a function
     }
 
     if (arg0 != NULL) {
@@ -232,7 +232,7 @@ S1_GraphNode *func_800384C0(S1_MainPoolState *arg0, GeoShadowContextNode *arg1, 
         arg1->count1 = (u8)arg4;
         arg1->count2 = (u16)arg6;
         arg1->flag = arg8;
-        arg1->unk_2C = 0;
+        arg1->entry = NULL;
         GeoNode_Init(&arg1->node, 0xE);
     }
     return (S1_GraphNode *)arg1;

@@ -24,6 +24,21 @@ typedef struct PresJpegHeader {
 
 typedef void (*S1_ret_func_80004454)(void);
 
+// PORT: moved here from 4420.c so the scene loader (41B60.c) reads archives through it too
+typedef struct S1_BinArchive S1_BinArchive;
+struct S1_BinArchive {
+    union {
+        struct {
+            /* 0x00 */ u16 flags; // bit0=preloaded-flat, bit1=lazy/two-pass load, bit2=arg3 variant, bit7=buffered load
+            /* 0x02 */ u16 fragmentModuleId; // BinArchive_Open's arg3; Fragment_Register's arg0 for FRAGMENT-tagged files
+        };
+        s32 raw;
+    };
+    /* 0x04 */ u32 romStart; // BinArchive_Open's romStart, kept for on-demand file loads (PORT: a ROM offset)
+    /* 0x08 */ u32 total_size;
+    /* 0x0C */ u32 num_files;
+};
+
 typedef struct S1_BinArchiveFile4420 {
     u32 offset;
     u32 size;

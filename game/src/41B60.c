@@ -1,14 +1,64 @@
 #include "229E0.h"
 #include "41B60.h"
+#include "4420.h" // PORT: S1_BinArchive
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: Memmap_RelocateFragment is declared in memmap.h
 
 
 
+// PORT (from Stadion's func_80018C40): a model loaded from ROM keeps its texture and palette tables in the blob as
+// big-endian records (0xC bytes, 32-bit addresses), and the texels they point at are big-endian too. The node is the
+// type 0xE node (GeoShadowContextNode); SceneTextureModel's host layout does not match it.
+static void Port_AdjustBlobTextureColors(GeoShadowContextNode *node, S1_arg1_func_80010CA8 adjustment) {
+    const u8 *t = node->table0;
+    const u8 *c = node->table1;
+    s32 i;
+    s32 j;
+
+    for (i = 0; t != NULL && i < node->count0; i++, t += 0xC) {
+        u8 *tex = (u8 *)func_80003240(Port_ReadBE32(t + 8));
+        s32 n = (s16)Port_ReadBE16(t + 6);
+        if (t[0] != 0 || tex == NULL) {
+            continue;
+        }
+        if (t[1] == 2) {
+            for (j = 0; j < n; j++, tex += 2) {
+                u16 v = Color_AdjustRGB5551(Port_ReadBE16(tex), adjustment);
+                tex[0] = v >> 8;
+                tex[1] = v;
+            }
+        } else if (t[1] == 3) {
+            for (j = 0; j < n; j++, tex += 4) {
+                u32 v = Color_AdjustRGBA8(Port_ReadBE32(tex), adjustment);
+                tex[0] = v >> 24;
+                tex[1] = v >> 16;
+                tex[2] = v >> 8;
+                tex[3] = v;
+            }
+        }
+    }
+    for (i = 0; c != NULL && i < node->count1; i++, c += 0xC) {
+        u8 *tex = (u8 *)func_80003240(Port_ReadBE32(c + 4));
+        s32 n = (s32)Port_ReadBE32(c);
+        if (tex == NULL) {
+            continue;
+        }
+        for (j = 0; j < n; j++, tex += 2) {
+            u16 v = Color_AdjustRGB5551(Port_ReadBE16(tex), adjustment);
+            tex[0] = v >> 8;
+            tex[1] = v;
+        }
+    }
+}
+
 void Model_AdjustTextureColors(SceneTextureModel *model, S1_arg1_func_80010CA8 adjustment) {
     s32 i;
     s32 j;
+    if (Port_VIsRaw(((GeoShadowContextNode *)model)->table0) || Port_VIsRaw(((GeoShadowContextNode *)model)->table1)) {
+        Port_AdjustBlobTextureColors((GeoShadowContextNode *)model, adjustment); // PORT: see above
+        return;
+    }
     SceneTextureData *texture = model->textures;
     ScenePaletteData *palette = model->palettes;
     for (i = 0; i < model->textureCount; i++, texture++) {
@@ -77,7 +127,7 @@ u8 *func_800411F0(void *arg0, u8 *arg1, s32 arg2, u8 *arg3) {
     return var_a1;
 }
 
-void *func_8004124C(void *arg0, void *arg1, s32 arg2, s32 arg3, u32 arg4) {
+void *func_8004124C(void *arg0, void *arg1, u8 *arg2, s32 arg3, u32 arg4) { // PORT: arg2 is the buffer (was s32)
     void *var_a0;
     void *sp1C;
 
@@ -88,61 +138,72 @@ void *func_8004124C(void *arg0, void *arg1, s32 arg2, s32 arg3, u32 arg4) {
     }
     if (var_a0 != NULL) {
         sp1C = var_a0;
-        Util_Memcpy(var_a0, arg2 + arg3, arg4 >> 2);
+        Util_Memcpy(var_a0, (u32 *)(arg2 + arg3), arg4 >> 2);
     }
     return var_a0;
 }
 
-s32 Fragment_LoadResourceFromRomRange(s32 pool, s32 destination, s32 start, s32 end, s32 buffer, s32 capacity) {
+// PORT: pool, destination and buffer are host pointers (were s32); start and end are ROM addresses. The file headers
+// are big-endian (as in 4420.c's loaders).
+void *Fragment_LoadResourceFromRomRange(void *pool, void *destination, u32 start, u32 end, u8 *buffer, s32 capacity) {
     u32 size = (end - start + 0xF) & ~0xF;
-    s32 result = 0;
+    void *result = NULL;
     u32 *header;
     if ((u32)capacity >= size) {
         header = (u32 *)buffer;
-        func_80003F74((u8 *)buffer, (u8 *)start, (u8 *)end, 0);
-        if (header[0] == 0x50455253 && header[1] == 0x2D535A50) {
-            result = (s32)func_800411F0((void *)pool, (u8 *)destination, buffer, (u8 *)buffer);
-        } else if (header[0] == 0x50524553 && header[1] == 0x4A504547) {
-            result = (s32)func_80041130((void *)pool, (void *)destination, buffer, (CandidateJpegHeader *)buffer);
+        func_80003F74(buffer, (u8 *)(uintptr_t)start, (u8 *)(uintptr_t)end, 0);
+        if (PORT_BE32(header[0]) == 0x50455253 && PORT_BE32(header[1]) == 0x2D535A50) {
+            Port_FixPersHeader(buffer);
+            result = func_800411F0(pool, destination, 0, buffer);
+        } else if (PORT_BE32(header[0]) == 0x50524553 && PORT_BE32(header[1]) == 0x4A504547) {
+            Port_FixPresJpegHeader(buffer);
+            result = func_80041130(pool, destination, 0, (CandidateJpegHeader *)buffer);
         } else {
-            result = (s32)func_8004124C((void *)pool, (void *)destination, buffer, 0, size);
+            result = func_8004124C(pool, destination, buffer, 0, size);
         }
     }
     return result;
 }
 
+// PORT: a model blob's pointer words are rewritten to its pseudo base (Port_RelocateDataBlob) before the relocation
+// table is released by the pool reset, as in Stadion's Fragment_RelocateAndCommit
 void func_800413A0(S1_MainPoolState* arg0, u32 arg1, S1_Fragment* arg2) {
+    Memmap_NormalizeFragmentHeader((struct Fragment *)arg2);
+    arg1 = Port_FragmentSlotOf(arg2, arg1);
     Memmap_RelocateFragment(arg1, arg2);
-    MainPool_ResetStateToOffset(arg0, ((u32)arg2 + arg2->sizeInRam) - (u32)arg0->listHeadR);
+    Port_RelocateDataBlob((struct Fragment *)arg2);
+    MainPool_ResetStateToOffset(arg0, ((uintptr_t)arg2 + arg2->sizeInRam) - (uintptr_t)arg0->listHeadR);
 }
 
-s32 func_800413E8(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 arg4, s32 arg5) {
-    s32 sum1 = arg3[0] + arg2[1];
-    s32 sum2 = sum1 + arg3[1];
+void *func_800413E8(void *arg0, void *arg1, S1_BinArchive *arg2, S1_BinArchiveFile4420 *arg3, u8 *arg4, s32 arg5) {
+    u32 sum1 = arg3->offset + arg2->romStart;
+    u32 sum2 = sum1 + arg3->size;
     return Fragment_LoadResourceFromRomRange(arg0, arg1, sum1, sum2, arg4, arg5);
 }
 
-s32 func_80041430(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    s32 base = arg2;
-    s32 result = 0;
-    s32 *entry;
-    if ((u32)arg3 < *(u32 *)((u8 *)base + 0xC)) {
-        if (*(u16 *)base & 1) {
-            result = (arg2 += *(s32 *)((u8 *)base + arg3 * 0x10 + 0x10));
+// PORT: typed through S1_BinArchive and its file table (were raw offsets from s32 addresses). The file's cached copy
+// is a handle (Port_PtrToHandle), as in 4420.c's func_80004A40.
+void *func_80041430(void *arg0, void *arg1, void *arg2, s32 arg3, u8 *arg4, s32 arg5) {
+    S1_BinArchive *base = arg2;
+    void *result = NULL;
+    S1_BinArchiveFile4420 *entry;
+    if ((u32)arg3 < base->num_files) {
+        entry = (S1_BinArchiveFile4420 *)((u8 *)base + 0x10 + arg3 * 0x10);
+        if (base->flags & 1) {
+            result = (u8 *)base + entry->offset;
         } else {
-            if (!(*(u16 *)base & 4)) {
-                if (*(s32 *)((u8 *)base + arg3 * 0x10 + 0x18) != 0) {
-                    result = *(s32 *)((u8 *)base + arg3 * 0x10 + 0x18);
+            if (!(base->flags & 4)) {
+                if (entry->cachedPtr != 0) {
+                    result = Port_HandleToPtr(entry->cachedPtr);
                     goto done;
                 }
             }
-            entry = (s32 *)((u8 *)base + arg3 * 0x10 + 0x10);
-            result = func_800413E8(arg0, arg1, (s32 *)base, entry, arg4, arg5);
-            if (result != 0 && arg1 == 0) {
-                if (*(s32 *)(result + 8) == 0x46524147 && *(s32 *)(result + 12) == 0x4D454E54) {
-                    func_800413A0((S1_MainPoolState *)arg0, *(u16 *)((u8 *)base + 2), (S1_Fragment *)result);
+            result = func_800413E8(arg0, arg1, base, entry, arg4, arg5);
+            if (result != NULL && arg1 == NULL) {
+                if (PORT_BE32(((u32 *)result)[2]) == 0x46524147 && PORT_BE32(((u32 *)result)[3]) == 0x4D454E54) {
+                    func_800413A0((S1_MainPoolState *)arg0, base->fragmentModuleId, (S1_Fragment *)result);
                 }
-                entry[2] = result;
+                entry->cachedPtr = Port_PtrToHandle(result);
             }
         }
     }
@@ -150,6 +211,125 @@ done:
     return result;
 }
 
+#ifdef PORT_STATIC_FRAGMENTS
+// PORT (from Stadion's Fragment_ProcessGeoLayout): a model is a data blob whose entry is a small MIPS function that
+// returns the model's table (`lui; addiu; ... jr ra`). It cannot run on the host, so the table's address is decoded
+// from those instructions. The table and the lists it points at stay big-endian with 32-bit addresses in the blob;
+// this builds the host SceneProcessedModel the game then uses, and remembers it for the blob (Port_SceneModelOf), since
+// the game later asks the blob's entry for the same table (ModelAnim_SetAnimation and the like).
+#define PORT_SCENE_MODELS 64
+static struct {
+    void *blob;
+    SceneProcessedModel *model;
+} sPortSceneModels[PORT_SCENE_MODELS];
+static s32 sPortSceneModelNext;
+
+SceneProcessedModel *Port_SceneModelOf(void *blob) {
+    s32 i;
+
+    for (i = 0; i < PORT_SCENE_MODELS; i++) {
+        if (sPortSceneModels[i].blob == blob && blob != NULL) {
+            return sPortSceneModels[i].model;
+        }
+    }
+    return NULL;
+}
+
+static void Port_RememberSceneModel(void *blob, SceneProcessedModel *model) {
+    s32 i;
+
+    for (i = 0; i < PORT_SCENE_MODELS; i++) {
+        if (sPortSceneModels[i].blob == blob) {
+            sPortSceneModels[i].model = model;
+            return;
+        }
+    }
+    sPortSceneModels[sPortSceneModelNext].blob = blob;
+    sPortSceneModels[sPortSceneModelNext].model = model;
+    sPortSceneModelNext = (sPortSceneModelNext + 1) % PORT_SCENE_MODELS;
+}
+
+// The address list at `list` (count big-endian words) as host words: addresses stay 32-bit (func_80003240 resolves
+// them), and the resource-animation lists hold two u16 per word.
+static void **Port_SceneModelList(S1_MemoryBlock *pool, u32 list, s32 count) {
+    const u8 *src = (const u8 *)func_80003240(list);
+    void **out;
+    s32 i;
+
+    if (src == NULL || count == 0) {
+        return NULL;
+    }
+    out = MainPool_AllocAligned(pool, count * sizeof(void *), 8);
+    if (out != NULL) {
+        for (i = 0; i < count; i++) {
+            out[i] = (void *)(uintptr_t)Port_ReadBE32(src + i * 4);
+        }
+    }
+    return out;
+}
+
+SceneProcessedModel *Fragment_ProcessGeoLayout(S1_MemoryBlock *pool, void *blob, S1_arg1_func_80010CA8 adjustment,
+                                               u8 format, s32 special) {
+    const u8 *code = (const u8 *)blob;
+    u32 tableLink = 0;
+    u32 pseudo;
+    const u8 *table;
+    SceneProcessedModel *model;
+    void **geometry;
+    s32 i;
+
+    for (i = 0; i < 12 && tableLink == 0; i++) {
+        u32 w = Port_ReadBE32(code + 0x20 + i * 4);
+        if ((w >> 26) == 0x0F) { // lui
+            u32 next = Port_ReadBE32(code + 0x24 + i * 4);
+            if ((next >> 26) == 0x09 && ((next >> 21) & 31) == ((w >> 16) & 31)) { // addiu on the same register
+                tableLink = (w << 16) + (s32)(s16)(next & 0xFFFF);
+            }
+        }
+    }
+    if (tableLink == 0) {
+        return NULL;
+    }
+    pseudo = Port_VAddrOfLink(blob, tableLink);
+    table = (const u8 *)func_80003240(pseudo != 0 ? pseudo : tableLink);
+    if (table == NULL) {
+        return NULL;
+    }
+    model = MainPool_AllocAligned(pool, sizeof(SceneProcessedModel), 8);
+    if (model == NULL) {
+        return NULL;
+    }
+    bzero(model, sizeof(*model));
+    model->species = Port_ReadBE16(table);
+    model->geometryCount = table[3];
+    model->transformCount = table[4];
+    model->eventCount = table[5];
+    model->unknown06[0] = table[6];
+    model->unknown06[1] = table[7];
+    geometry = Port_SceneModelList(pool, Port_ReadBE32(table + 8), model->geometryCount);
+    model->transformTracks = Port_SceneModelList(pool, Port_ReadBE32(table + 0xC), model->transformCount);
+    model->eventTracks = Port_SceneModelList(pool, Port_ReadBE32(table + 0x10), model->eventCount);
+    model->geometry = geometry;
+    model->entry = (SceneModelEntry)blob;
+    for (i = 0; i < model->geometryCount; i++) {
+        SceneGeometryNode *node;
+        node = process_geo_layout(pool, model->geometry[i]);
+        if (node != NULL && node->node.unk_00 == 14) {
+            node->entry = blob;
+            if (adjustment.raw != 0) {
+                Model_AdjustTextureColors((SceneTextureModel *)node, adjustment);
+            }
+        }
+        model->geometry[i] = node;
+    }
+    model->format = format & 0xF;
+    if (special != 0) {
+        model->format |= 0x80;
+    }
+    Port_RememberSceneModel(blob, model);
+    return model;
+}
+#else
 SceneProcessedModel *Fragment_ProcessGeoLayout(pool, entry, adjustment, format, special)
 S1_MemoryBlock *pool;
 SceneModelEntry entry;
@@ -178,6 +358,7 @@ s32 special;
     }
     return model;
 }
+#endif
 
 void Fragment_ProcessGeoLayoutList(S1_MemoryBlock* arg0, S1_arg1_func_80019420* arg1) {
     while (arg1->unk_00) {
@@ -190,16 +371,16 @@ void Fragment_ProcessGeoLayoutList(S1_MemoryBlock* arg0, S1_arg1_func_80019420* 
 }
 
 void func_800416C8(SceneWorkerMessageLoad *message) {
-    s32 fragment;
+    void *fragment; // PORT: a pointer (was s32)
     s32 buffer;
     S1_MemoryBlock *pool;
     s32 used;
 
     buffer = message->buffer;
     pool = (S1_MemoryBlock *)MainPool_InitState(message->destination, message->size);
-    fragment = func_80041430((s32)pool, 0, *(s32 *)((u8 *)&D_80126530 + 0x9E8), message->id,
-                             *(s32 *)((u8 *)&D_80126530 + 0x9FC), 0xF000);
-    if (fragment != 0) {
+    fragment = func_80041430(pool, NULL, D_80126F18, message->id,
+                             D_80126F2C, 0xF000);
+    if (fragment != NULL) {
         message->data = Fragment_ProcessGeoLayout(pool, fragment, message->adjustment, buffer, message->variant);
     } else {
         message->data = NULL;
@@ -210,7 +391,7 @@ void func_800416C8(SceneWorkerMessageLoad *message) {
 }
 
 void PokeIcon_LoadResourceList(SceneWorkerMessageLoad *message) {
-    s32 fragment;
+    u8 *fragment; // PORT: a pointer (was s32)
     S1_MemoryBlock *pool;
     s32 count = 0;
     S1_arg1_func_80019420 **output = message->data;
@@ -218,9 +399,9 @@ void PokeIcon_LoadResourceList(SceneWorkerMessageLoad *message) {
     pool = (S1_MemoryBlock *)MainPool_InitState(message->destination, message->size);
     ids = (s16 *)message->source;
     while (*ids != -1) {
-        fragment = func_80041430((s32)pool, 0, *(s32 *)((u8 *)&D_80126530 + 0x9F4), *ids,
-                                 *(s32 *)((u8 *)&D_80126530 + 0x9FC), 0xF000);
-        if (fragment == 0) {
+        fragment = func_80041430(pool, NULL, D_80126F24, *ids,
+                                 D_80126F2C, 0xF000);
+        if (fragment == NULL) {
             break;
         }
         output[count] = (S1_arg1_func_80019420 *)(fragment + 0x20);
@@ -297,15 +478,17 @@ void func_8004186C(void *arg0)
 }
 /* mkdraft:func_8004186C end */
 
+// PORT: arg0 is a SceneLoadResult (its id at +2, data at +0xC, destination at +0x14), typed (was raw offsets)
 void func_80041A18(void *arg0) {
-    s32 temp_v0;
+    SceneLoadResult *message = arg0;
+    void *temp_v0;
 
-    temp_v0 = func_80041430(0, (*(s32 *)((u8 *)(arg0) + (0x14))), (*(s32 *)((u8 *)(&D_80126530) + (0x9F8))), (*(s16 *)((u8 *)(arg0) + (2))), (*(s32 *)((u8 *)(&D_80126530) + (0x9FC))), 0xF000);
-    if (temp_v0 != 0) {
-        (*(s32 *)((u8 *)(arg0) + (0xC))) = temp_v0;
+    temp_v0 = func_80041430(NULL, message->destination, D_80126F28, message->id, D_80126F2C, 0xF000);
+    if (temp_v0 != NULL) {
+        message->data = temp_v0;
         return;
     }
-    (*(s32 *)((u8 *)(arg0) + (0xC))) = 0;
+    message->data = NULL;
 }
 
 void func_80041A78(void *arg0) {
@@ -402,13 +585,17 @@ SceneLoadContext *PokeIcon_AllocSpecialModelContext(u16 modelId) {
     return context;
 }
 
+// PORT: the archives are separate globals after D_80126F00; the decomp reached them as D_80126530 + 0x9E8..0x9FC.
+// 0x80126F18 and 0x80126F20 have no symbol in the decomp's map (they are .bss), so the port defines them here.
+void *D_80126F18;
+void *D_80126F20;
 void PokeIcon_InitResourceArchives(void) {
-    *(s32 *)((u8 *)&D_80126530 + 0x9e8) = BinArchive_Open(func_800356CC(6), 0, 1, 1);
-    *(s32 *)((u8 *)&D_80126530 + 0x9f4) = BinArchive_Open(func_800356CC(5), 0, 1, 1);
-    *(s32 *)((u8 *)&D_80126530 + 0x9ec) = BinArchive_Open(func_800356CC(7), 0, 1, 1);
-    *(s32 *)((u8 *)&D_80126530 + 0x9f0) = BinArchive_Open(func_800356CC(14), 0, 1, 1);
-    *(s32 *)((u8 *)&D_80126530 + 0x9F8) = 0;
-    *(s32 *)((u8 *)&D_80126530 + 0x9FC) = main_pool_alloc(0xF000, 1);
+    D_80126F18 = BinArchive_Open(func_800356CC(6), 0, 1, 1);
+    D_80126F24 = BinArchive_Open(func_800356CC(5), 0, 1, 1);
+    D_80126F1C = BinArchive_Open(func_800356CC(7), 0, 1, 1);
+    D_80126F20 = BinArchive_Open(func_800356CC(14), 0, 1, 1);
+    D_80126F28 = 0;
+    D_80126F2C = main_pool_alloc(0xF000, 1);
     Fragment_Load(((((u32)D_81000000 & 0x0FF00000) >> 20) - 0x10), fragment26_ROM_START, fragment27_ROM_START);
 }
 
@@ -572,28 +759,45 @@ s32 func_8004239C(SceneLoadContext *arg0, s32 arg1) {
     return result;
 }
 
-u32 Model_FindLowestTextureAddress(SceneTextureModel *model) {
-    u32 result = 0;
+// PORT: returns a host pointer (was u32). A model loaded from ROM keeps its texture table in the blob as big-endian
+// records with 32-bit addresses (see Port_AdjustBlobTextureColors); the lowest texel address is resolved to host memory.
+void *Model_FindLowestTextureAddress(SceneTextureModel *model) {
+    if (model->node.unk_00 == 14 && Port_VIsRaw(((GeoShadowContextNode *)model)->table0)) {
+        GeoShadowContextNode *node = (GeoShadowContextNode *)model;
+        const u8 *t = node->table0;
+        u32 lowest = 0xFFFFFFFF;
+        s32 i;
+        for (i = 0; i < node->count0; i++, t += 0xC) {
+            u32 a = Port_ReadBE32(t + 8);
+            if (a != 0 && a < lowest) {
+                lowest = a;
+            }
+        }
+        return (lowest != 0xFFFFFFFF) ? (void *)func_80003240(lowest) : NULL;
+    }
+    {
+    uintptr_t result = 0;
     s32 count;
-    u32 minimum;
+    uintptr_t minimum;
     s32 i;
     SceneTextureData *entry;
     if (model->node.unk_00 == 14) {
         count = model->textureCount;
-        minimum = 0xFFFFFFFF;
+        minimum = UINTPTR_MAX;
         for (i = 0; i < count; i++) {
             entry = &model->textures[i];
             if (entry->texture != NULL) {
-                if ((u32)entry->texture < minimum) {
-                    minimum = (u32)entry->texture;
+                if ((uintptr_t)entry->texture < minimum) {
+                    minimum = (uintptr_t)entry->texture;
                 }
             }
         }
-        if (minimum != 0xFFFFFFFF) {
+        if (minimum != UINTPTR_MAX) {
             result = minimum;
         }
     }
-    return result;
+    return (void *)result;
+    }
 }
 
 s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *context, SceneLoadResult *message) {
@@ -612,15 +816,15 @@ s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *context, SceneLoadResult 
             context->colorAdjust = message->adjustment;
             context->species = message->variant;
             if (message->variant == 1) {
-                u32 address;
+                void *address; // PORT: a host pointer (was u32)
                 address = Model_FindLowestTextureAddress(((SceneProcessedModel *)context->loadedModel)->geometry[0]);
-                if (address != 0) {
-                    func_80041430(0, address, *(s32 *)((u8 *)&D_80126530 + 0x9F0), message->id,
-                                  *(s32 *)((u8 *)&D_80126530 + 0x9FC), 0xF000);
+                if (address != NULL) {
+                    func_80041430(NULL, address, D_80126F20, message->id,
+                                  D_80126F2C, 0xF000);
                 }
             }
             context->animationBuffers[buffer] = (u8 *)context->modelBuffers[buffer] + context->modelSize;
-            if ((u32)context->animationBuffers[buffer] < (u32)context->modelBuffers[buffer] + context->modelBufferSize) {
+            if ((uintptr_t)context->animationBuffers[buffer] < (uintptr_t)context->modelBuffers[buffer] + context->modelBufferSize) { // PORT: uintptr_t (was u32)
                 context->animationBufferSizes[buffer] = context->modelBufferSize - context->modelSize;
                 result = 1;
                 break;
@@ -651,7 +855,7 @@ s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *context, SceneLoadResult 
             if (context->flags & 4) {
                 context->variant ^= 1;
             }
-            context->unknown44 = (u32)message->data;
+            context->unknown44 = message->data; // PORT: a pointer (unknown44 was u32)
         }
         result = 1;
         break;

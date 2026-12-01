@@ -553,7 +553,9 @@ extern OSMesg D_80122208[];
 extern OSMesg D_8012220C[];
 extern OSMesg D_80122210[];
 extern void* D_80122A20;
-extern s32 D_80126F1C;
+extern void *D_80126F1C; // PORT: an archive (was s32)
+extern void *D_80126F18; // PORT: the model archive (the decomp reaches it as D_80126530 + 0x9E8)
+extern void *D_80126F20; // PORT: an archive (the decomp reaches it as D_80126530 + 0x9F0)
 extern s32 D_80126F40;
 extern u8 D_80126F58[];
 extern u16 D_80126F5A;

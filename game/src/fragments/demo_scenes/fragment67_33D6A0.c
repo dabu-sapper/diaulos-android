@@ -68,6 +68,51 @@ void func_82900C40(unk_D_8291A7C0_000 *record) { // PORT: typed record accesses 
     D_829188C8 = 0;
 }
 
+extern Fragment67CameraPreset D_82911B80[];
+// PORT: D_829188A0 is the scene camera (S1_unk_D_86002F34_00C); its fields were raw N64 offsets. The decomp's s32
+// reads of fovy and the eye were register-passing stand-ins for the f32 parameters the callees take.
+void func_82900D78(void) {
+    Vec3f_SetComponentsDuplicate((f32 *)&D_829188A0->unk_60.at, D_82911B80[D_82918858].x, D_82911B80[D_82918858].y,
+                                 D_82911B80[D_82918858].z);
+    D_829188A8 = D_82911B80[D_82918858].pitch;
+    D_829188AA = D_82911B80[D_82918858].yaw;
+    D_829188AC = D_82911B80[D_82918858].dist;
+    Camera_ComputeEyeFromAngles(&D_829188A0->unk_60.at, &D_829188A0->unk_60.eye, D_829188AC, D_829188A8, D_829188AA);
+}
+
+void func_82900E54(void) {
+    *(s16 *)(D_829188C0 + 0) = (s16)Port_ReadBE16(D_82911D70 + D_82918858 * 8 + 0); // PORT: a big-endian ROM table
+    *(s16 *)(D_829188C0 + 2) = (s16)Port_ReadBE16(D_82911D70 + D_82918858 * 8 + 2); // PORT: a big-endian ROM table
+    *(s16 *)(D_829188C0 + 4) = (s16)Port_ReadBE16(D_82911D70 + D_82918858 * 8 + 4); // PORT: a big-endian ROM table
+    *(s16 *)(D_829188C0 + 6) = (s16)Port_ReadBE16(D_82911D70 + D_82918858 * 8 + 6); // PORT: a big-endian ROM table
+}
+
+void func_82900E98(void) {
+    D_829188B0[0] = (s16)Port_ReadBE16((u8 *)D_82911D00 + D_82918858 * 14 + 0 * 2); // PORT: a big-endian ROM table
+    D_829188B0[1] = (s16)Port_ReadBE16((u8 *)D_82911D00 + D_82918858 * 14 + 1 * 2); // PORT: a big-endian ROM table
+    D_829188B0[2] = (s16)Port_ReadBE16((u8 *)D_82911D00 + D_82918858 * 14 + 2 * 2); // PORT: a big-endian ROM table
+    D_829188B0[3] = (s16)Port_ReadBE16((u8 *)D_82911D00 + D_82918858 * 14 + 3 * 2); // PORT: a big-endian ROM table
+    D_829188B0[4] = (s16)Port_ReadBE16((u8 *)D_82911D00 + D_82918858 * 14 + 4 * 2); // PORT: a big-endian ROM table
+    D_829188B0[5] = (s16)Port_ReadBE16((u8 *)D_82911D00 + D_82918858 * 14 + 5 * 2); // PORT: a big-endian ROM table
+    D_829188B0[6] = (s16)Port_ReadBE16((u8 *)D_82911D00 + D_82918858 * 14 + 6 * 2); // PORT: a big-endian ROM table
+}
+
+void func_82900EFC(void) {
+    GeoCamera_SetViewport(D_829188A0, D_829188A0->unk_18.x, D_829188A0->unk_18.y, D_829188A0->unk_18.width,
+                          D_829188A0->unk_18.height);
+    GeoCamera_SetPerspective(D_829188A0, D_829188A0->unk_24.fovy, 20.0f, 6400.0f);
+    func_80038E14(D_829188A0, D_829188A0->unk_60.eye.x, D_829188A0->unk_60.eye.y, D_829188A0->unk_60.eye.z,
+                  D_829188A0->unk_60.at.x, D_829188A0->unk_60.at.y, D_829188A0->unk_60.at.z, 0);
+}
+
+void func_82900F80(void) {
+    D_829188A0->unk_18.x = *(s16 *)(D_829188C0 + 0);
+    D_829188A0->unk_18.y = *(s16 *)(D_829188C0 + 2);
+    D_829188A0->unk_18.width = *(s16 *)(D_829188C0 + 4);
+    D_829188A0->unk_18.height = *(s16 *)(D_829188C0 + 6);
+    func_82900EFC();
+}
+
 extern void func_82900D78();
 extern void func_82900E98();
 extern void func_8290299C(u8);
