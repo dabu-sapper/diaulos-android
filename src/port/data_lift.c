@@ -132,6 +132,22 @@ static void* findFunc(uint32_t addr) {
     return NULL;
 }
 
+static void* findHostData(uint32_t addr) {
+    uint32_t lo = 0, hi = gLiftHostDataCount;
+    while (lo < hi) {
+        uint32_t mid = (lo + hi) / 2;
+        if (gLiftHostData[mid].addr < addr) {
+            lo = mid + 1;
+        } else {
+            hi = mid;
+        }
+    }
+    if (lo < gLiftHostDataCount && gLiftHostData[lo].addr == addr) {
+        return gLiftHostData[lo].fn;
+    }
+    return NULL;
+}
+
 static const LiftPart* findPart(uint32_t addr) {
     for (uint32_t i = 0; i < gLiftPartCount; i++) {
         if (addr >= gLiftParts[i].vram && addr - gLiftParts[i].vram < gLiftParts[i].size) {
@@ -378,6 +394,11 @@ static void* resolve(uint32_t v, int pointee) {
     }
     if (v < 0x80000000u || v >= 0xA0000000u) {
         return (void*)(uintptr_t)v; // segment addresses, offsets and small numbers stay as they are
+    }
+    // the start of data the port defines in C (an end pointer of a lifted symbol could share the address)
+    void* hostData = findHostData(v);
+    if (hostData != NULL) {
+        return hostData;
     }
     const LiftSym* s = findSym(v);
     if (s != NULL && v == s->addr + s->n64Ext && v != s->addr && pointee != s->type && findPart(v) != NULL &&

@@ -72,6 +72,9 @@ extern const uint32_t gLiftBounds[];
 extern const uint32_t gLiftBoundCount;
 extern const LiftFunc gLiftFuncs[];
 extern const uint32_t gLiftFuncCount;
+// Data the port defines in C (not lifted) at the N64 address of its decomp symbol; lifted pointers to it resolve here.
+extern const LiftFunc gLiftHostData[];
+extern const uint32_t gLiftHostDataCount;
 extern const LiftPart gLiftParts[];
 extern const uint32_t gLiftPartCount;
 

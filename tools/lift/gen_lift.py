@@ -561,6 +561,12 @@ def main():
         for n, a in images[im]['defined'].items():
             if n in host_funcs: funcs.append((a, n))
     funcs = sorted(set(funcs))
+    # data the host defines in C that the lifted data points at (e.g. pointers initialized to a C-defined array)
+    hdata = []
+    for im in image_names:
+        for n, a in images[im]['defined'].items():
+            if n in host_data and n not in host_funcs: hdata.append((a, n))
+    hdata = sorted(dict(sorted(set(hdata), reverse=True)).items())
 
     with open(out_c, 'w') as f:
         w = f.write
@@ -605,6 +611,12 @@ def main():
         w('\nconst LiftFunc gLiftFuncs[] = {\n')
         for a, n in funcs: w('    { 0x%08X, (void*)%s },\n' % (a, n))
         w('};\nconst uint32_t gLiftFuncCount = %d;\n' % len(funcs))
+        w('\n')
+        for a, n in hdata: w('extern unsigned char %s[];\n' % n)
+        w('\nconst LiftFunc gLiftHostData[] = {\n')
+        for a, n in hdata: w('    { 0x%08X, (void*)%s },\n' % (a, n))
+        if not hdata: w('    { 0, 0 },\n')
+        w('};\nconst uint32_t gLiftHostDataCount = %d;\n' % len(hdata))
         # parts: where every image's bytes come from (lazy lifts of unnamed data use it)
         w('\nconst LiftPart gLiftParts[] = {\n')
         nparts = 0

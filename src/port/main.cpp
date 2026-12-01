@@ -28,6 +28,8 @@
 
 extern "C" void Main(void); // game entry (game/src/main.c): starts libultra and the idle thread
 extern "C" void Port_InputFinish();
+extern "C" void Lift_LoadImage(int image);
+extern "C" void Lift_AuditAll(void);
 extern "C" void Port_ReserveLowAddressSpace(void);
 
 #if defined(_WIN32)
@@ -197,6 +199,10 @@ static int RunGame(int argc, char** argv) {
         fflush(nullptr);
         _exit(0);
     }
+    // The resident image's data (asm-side data, src/port/data_lift.c) is in place before the game starts, as the N64's
+    // boot code copies it from ROM; fragments are lifted as they load (Port_FragmentLoaded).
+    Lift_LoadImage(0);
+    Lift_AuditAll();
     Main();
     // The window must be driven from the process's main thread; game threads run on host threads.
     while (Port::PumpFrame()) {

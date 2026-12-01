@@ -10,10 +10,6 @@ extern unsigned char D_80086EF0[];
 extern unsigned char D_800871D0[];
 LIFT_STORAGE(D_800871F0, 16);
 extern unsigned char D_800871F4[];
-LIFT_STORAGE(D_80087200, 8);
-LIFT_STORAGE(D_80087204, 8);
-LIFT_STORAGE(D_80087208, 8);
-LIFT_STORAGE(D_8008720C, 8);
 LIFT_STORAGE(D_80087210, 16);
 extern unsigned char D_80087214[];
 LIFT_STORAGE(D_80087220, 32);
@@ -140,7 +136,7 @@ LIFT_STORAGE(D_800948E4, 36);
 extern unsigned char D_80094900[];
 extern unsigned char D_80094904[];
 LIFT_STORAGE(D_80094908, 8);
-LIFT_STORAGE(D_8009490C, 4);
+LIFT_STORAGE(D_8009490C, 8);
 LIFT_STORAGE(D_80094910, 8);
 LIFT_STORAGE(D_80094914, 8);
 LIFT_STORAGE(D_80094918, 8);
@@ -181,12 +177,6 @@ LIFT_STORAGE(D_80097124, 12);
 extern unsigned char D_80097128[];
 extern unsigned char D_8009712C[];
 LIFT_STORAGE(D_80097140, 32);
-LIFT_STORAGE(D_80097150, 164);
-extern unsigned char D_800971F0[];
-LIFT_STORAGE(D_800971F4, 8);
-LIFT_STORAGE(D_800971F8, 4);
-LIFT_STORAGE(D_800971FC, 8);
-LIFT_STORAGE(D_80097200, 48);
 LIFT_STORAGE(D_80097218, 112);
 LIFT_STORAGE(D_80097250, 80);
 LIFT_STORAGE(D_80097278, 112);
@@ -394,12 +384,9 @@ LIFT_STORAGE(D_80122A40, 8);
 LIFT_STORAGE(D_80122A48, 368);
 LIFT_STORAGE(D_80122B18, 8);
 LIFT_STORAGE(D_80122B20, 9120);
-LIFT_STORAGE(D_80124D50, 5216);
+LIFT_STORAGE(D_80124D50, 24);
 extern unsigned char D_80124D60[];
-extern unsigned char D_80124D68[];
-extern unsigned char D_80124F68[];
-extern unsigned char D_80126008[];
-extern unsigned char D_80126010[];
+LIFT_STORAGE(D_80126010, 416);
 extern unsigned char D_80126190[];
 extern unsigned char D_801261A0[];
 extern unsigned char D_801261A4[];
@@ -441,14 +428,7 @@ extern unsigned char D_801270A8[];
 extern unsigned char D_801270AC[];
 extern unsigned char D_801270B0[];
 LIFT_STORAGE(D_80128080, 16);
-LIFT_STORAGE(D_80128090, 1256);
-extern unsigned char D_80128094[];
-extern unsigned char D_80128098[];
-extern unsigned char D_8012809C[];
-extern unsigned char D_801280A0[];
-extern unsigned char D_80128120[];
-extern unsigned char D_80128128[];
-extern unsigned char D_801281B0[];
+LIFT_STORAGE(D_801281B0, 968);
 extern unsigned char D_801281B4[];
 extern unsigned char D_801281B8[];
 LIFT_STORAGE(D_801285B8, 1564);
@@ -920,8 +900,6 @@ extern unsigned char D_82305E70[];
 extern unsigned char D_82305E72[];
 extern unsigned char D_82305E84[];
 extern unsigned char D_82305E8C[];
-extern unsigned char D_82305E94[];
-extern unsigned char D_82305E98[];
 LIFT_STORAGE(D_82305EA0, 16);
 extern unsigned char D_82305EA4[];
 extern unsigned char D_82305EA8[];
@@ -1302,7 +1280,7 @@ LIFT_STORAGE(D_82918868, 52);
 LIFT_STORAGE(D_8291889C, 8);
 LIFT_STORAGE(D_829188A0, 8);
 LIFT_STORAGE(D_829188A4, 8);
-LIFT_STORAGE(D_829188A8, 224);
+LIFT_STORAGE(D_829188A8, 80);
 extern unsigned char D_829188AA[];
 extern unsigned char D_829188AC[];
 extern unsigned char D_829188B0[];
@@ -1312,14 +1290,9 @@ extern unsigned char D_829188D0[];
 extern unsigned char D_829188E0[];
 extern unsigned char D_829188EC[];
 extern unsigned char D_829188F0[];
-extern unsigned char D_829188F8[];
-extern unsigned char D_829188FC[];
-extern unsigned char D_82918900[];
-extern unsigned char D_82918904[];
-extern unsigned char D_82918960[];
+LIFT_STORAGE(D_82918960, 32);
 extern unsigned char D_82918974[];
 extern unsigned char D_82918978[];
-extern unsigned char D_82918980[];
 LIFT_STORAGE(D_82918990, 4216);
 extern unsigned char D_829199F8[];
 extern unsigned char D_829199FC[];
@@ -1370,12 +1343,10 @@ LIFT_STORAGE(D_8291BC00, 20);
 extern unsigned char D_8291BC04[];
 LIFT_STORAGE(D_8291BC40, 568);
 extern unsigned char D_8291BC44[];
-extern unsigned char D_8291BC48[];
 extern unsigned char D_8291BC50[];
 extern unsigned char D_8291BC68[];
 LIFT_STORAGE(D_8291BE6E, 16);
 extern unsigned char D_8291BE70[];
-extern unsigned char D_8291BE74[];
 extern unsigned char D_8291BE78[];
 LIFT_STORAGE(D_8291BE80, 52);
 extern unsigned char D_8291BE98[];
@@ -1774,8 +1745,6 @@ extern unsigned char D_83503E48[];
 LIFT_STORAGE(D_83503E80, 612);
 extern unsigned char D_83503E88[];
 extern unsigned char D_83503F30[];
-extern unsigned char D_83503F50[];
-extern unsigned char D_83503F54[];
 extern unsigned char D_83503F6C[];
 extern unsigned char D_83503F70[];
 extern unsigned char D_835040D8[];
@@ -5179,71 +5148,69 @@ const LiftType gLiftTypes[] = {
     { 1, 1, 0, 1 }, // s1u
     { 8, 8, 1, 1 }, // s8u
     { 4, 4, 2, 1 }, // s4u
-    { 4, 8, 3, 1 }, // p:r:struct ControllerState@controller.h:10
-    { 40, 48, 4, 4 }, // r:struct ControllerState@controller.h:10
-    { 4, 4, 8, 2 }, // r:OSContStatus@controller.h:92
-    { 6, 20, 10, 2 }, // r:OSContPad@controller.h:98
-    { 2, 2, 12, 1 }, // s2s
-    { 4, 8, 13, 1 }, // p:r:struct S1_unk_D_80068BB0@7A50.h:6
-    { 16, 24, 14, 3 }, // r:struct S1_unk_D_80068BB0@7A50.h:6
-    { 4, 4, 17, 1 }, // s4s
-    { 64, 64, 18, 1 }, // r:MtxS@types.h:4
-    { 16, 16, 19, 1 }, // as4s[4]
-    { 16, 16, 20, 2 }, // r:Vp@gbi.h:1128
-    { 8, 16, 22, 2 }, // r:union Gfx@gbi.h:1702
-    { 4, 8, 24, 1 }, // p:?
-    { 4, 8, 25, 1 }, // p:s4s
-    { 4, 8, 26, 1 }, // p:s1u
-    { 2, 2, 27, 1 }, // s2u
-    { 4, 4, 28, 1 }, // f4
-    { 4, 8, 29, 1 }, // p:s2s
-    { 32, 32, 30, 1 }, // r:struct Copy32_1A360@1A360.h:7
-    { 1, 1, 31, 1 }, // s1s
-    { 4, 4, 32, 1 }, // as1u[4]
-    { 3, 3, 33, 1 }, // r:struct Color_80026938@229E0.h:168
-    { 12, 12, 34, 1 }, // r:Candidate27F7CRecord@229E0.h:219
-    { 12, 12, 35, 1 }, // af4[3]
-    { 8, 8, 36, 1 }, // r:PackedRecord@229E0.h:182
-    { 16, 16, 37, 1 }, // as1u[16]
-    { 8, 8, 38, 1 }, // af4[2]
-    { 4, 4, 39, 2 }, // r:AudioTuneRecord_80026990@27590.h:7
-    { 128, 128, 41, 1 }, // ar:GbNoiseEntry@325D0.h:42[16]
-    { 8, 8, 42, 2 }, // r:GbNoiseEntry@325D0.h:42
-    { 4, 8, 44, 1 }, // fp
-    { 6, 6, 45, 2 }, // r:struct Func80034E5CRecord@229E0.h:856
-    { 56, 64, 47, 5 }, // r:AudioSpec@10BB0.h:238
-    { 24, 24, 52, 4 }, // r:ReverbSettings@10BB0.h:19
-    { 12, 12, 56, 1 }, // r:struct Vec3f@math.h:8
-    { 6, 6, 57, 1 }, // r:struct Vec3s@math.h:14
-    { 4, 8, 58, 1 }, // p:r:ModelFrame@229E0.h:1864
-    { 40, 48, 59, 5 }, // r:ModelFrame@229E0.h:1864
-    { 120, 120, 64, 3 }, // r:Lights7@gbi.h:1369
-    { 16, 16, 67, 4 }, // r:Light@gbi.h:1318
-    { 4, 8, 71, 1 }, // p:r:struct S1_unk_D_86002F34_00C@229E0.h:1122
-    { 240, 304, 72, 22 }, // r:struct S1_unk_D_86002F34_00C@229E0.h:1122
-    { 24, 48, 94, 6 }, // r:struct S1_GraphNode@229E0.h:1061
-    { 64, 64, 100, 1 }, // r:MtxF@types.h:14
-    { 16, 16, 101, 1 }, // af4[4]
-    { 32, 32, 102, 1 }, // r:LookAt@gbi.h:1374
-    { 44, 44, 103, 1 }, // as4s[11]
-    { 16, 16, 104, 1 }, // r:struct S1_arg1_func_81407874_014_000_010@229E0.h:2092
-    { 512, 512, 105, 1 }, // as2u[256]
-    { 4, 8, 106, 1 }, // p:s1s
-    { 2, 2, 107, 1 }, // as1u[2]
-    { 6, 6, 108, 1 }, // r:struct unk_D_8009DEA4@65E20.h:9
-    { 16, 16, 109, 1 }, // r:struct SceneConfig661F0@66DF0.h:16
-    { 16, 16, 110, 1 }, // r:struct SceneConfig674D0@674D0.h:7
-    { 16, 16, 111, 1 }, // r:struct SceneConfig67B8C@67F00.h:28
-    { 16, 16, 112, 1 }, // r:struct SceneConfig68F90@68F90.h:7
-    { 16, 16, 113, 1 }, // r:struct SceneConfig69650@69650.h:11
-    { 16, 16, 114, 1 }, // r:struct SceneConfig69900@69F70.h:7
-    { 12, 12, 115, 1 }, // r:struct AudioHeapInitSizes@14640.h:224
-    { 8, 8, 116, 1 }, // f8
-    { 24, 40, 117, 4 }, // r:struct OSMesgQueue@message.h:47
-    { 432, 456, 121, 9 }, // r:struct OSThread@thread.h:50
-    { 4, 8, 130, 1 }, // p:r:struct OSThread@thread.h:50
-    { 16, 16, 131, 2 }, // r:__OSThreadprofile@thread.h:44
-    { 4, 8, 133, 1 }, // r:LUS_OSMesg@message.h:10
+    { 2, 2, 3, 1 }, // s2s
+    { 4, 8, 4, 1 }, // p:r:struct S1_unk_D_80068BB0@7A50.h:6
+    { 16, 24, 5, 3 }, // r:struct S1_unk_D_80068BB0@7A50.h:6
+    { 4, 4, 8, 1 }, // s4s
+    { 64, 64, 9, 1 }, // r:MtxS@types.h:4
+    { 16, 16, 10, 1 }, // as4s[4]
+    { 16, 16, 11, 2 }, // r:Vp@gbi.h:1128
+    { 8, 16, 13, 2 }, // r:union Gfx@gbi.h:1702
+    { 4, 8, 15, 1 }, // p:?
+    { 4, 8, 16, 1 }, // p:s4s
+    { 4, 8, 17, 1 }, // p:s1u
+    { 2, 2, 18, 1 }, // s2u
+    { 4, 4, 19, 1 }, // f4
+    { 4, 8, 20, 1 }, // p:s2s
+    { 32, 32, 21, 1 }, // r:struct Copy32_1A360@1A360.h:7
+    { 1, 1, 22, 1 }, // s1s
+    { 4, 4, 23, 1 }, // as1u[4]
+    { 3, 3, 24, 1 }, // r:struct Color_80026938@229E0.h:168
+    { 12, 12, 25, 1 }, // r:Candidate27F7CRecord@229E0.h:219
+    { 12, 12, 26, 1 }, // af4[3]
+    { 8, 8, 27, 1 }, // r:PackedRecord@229E0.h:182
+    { 16, 16, 28, 1 }, // as1u[16]
+    { 8, 8, 29, 1 }, // af4[2]
+    { 4, 4, 30, 2 }, // r:AudioTuneRecord_80026990@27590.h:7
+    { 128, 128, 32, 1 }, // ar:GbNoiseEntry@325D0.h:42[16]
+    { 8, 8, 33, 2 }, // r:GbNoiseEntry@325D0.h:42
+    { 4, 8, 35, 1 }, // fp
+    { 6, 6, 36, 2 }, // r:struct Func80034E5CRecord@229E0.h:856
+    { 56, 64, 38, 5 }, // r:AudioSpec@10BB0.h:238
+    { 24, 24, 43, 4 }, // r:ReverbSettings@10BB0.h:19
+    { 12, 12, 47, 1 }, // r:struct Vec3f@math.h:8
+    { 6, 6, 48, 1 }, // r:struct Vec3s@math.h:14
+    { 4, 8, 49, 1 }, // p:r:ModelFrame@229E0.h:1863
+    { 40, 72, 50, 10 }, // r:ModelFrame@229E0.h:1863
+    { 24, 48, 60, 6 }, // r:struct S1_GraphNode@229E0.h:1061
+    { 240, 304, 66, 22 }, // r:struct S1_unk_D_86002F34_00C@229E0.h:1122
+    { 64, 64, 88, 1 }, // r:MtxF@types.h:14
+    { 16, 16, 89, 1 }, // af4[4]
+    { 32, 32, 90, 1 }, // r:LookAt@gbi.h:1374
+    { 16, 16, 91, 4 }, // r:Light@gbi.h:1318
+    { 120, 120, 95, 3 }, // r:Lights7@gbi.h:1369
+    { 4, 8, 98, 1 }, // p:r:struct S1_unk_D_86002F34_00C@229E0.h:1122
+    { 44, 44, 99, 1 }, // as4s[11]
+    { 16, 16, 100, 1 }, // r:struct S1_arg1_func_81407874_014_000_010@229E0.h:2083
+    { 512, 512, 101, 1 }, // as2u[256]
+    { 4, 8, 102, 1 }, // p:s1s
+    { 2, 2, 103, 1 }, // as1u[2]
+    { 6, 6, 104, 1 }, // r:struct unk_D_8009DEA4@65E20.h:9
+    { 16, 16, 105, 1 }, // r:struct SceneConfig661F0@66DF0.h:16
+    { 16, 16, 106, 1 }, // r:struct SceneConfig674D0@674D0.h:7
+    { 16, 16, 107, 1 }, // r:struct SceneConfig67B8C@67F00.h:28
+    { 16, 16, 108, 1 }, // r:struct SceneConfig68F90@68F90.h:7
+    { 16, 16, 109, 1 }, // r:struct SceneConfig69650@69650.h:11
+    { 16, 16, 110, 1 }, // r:struct SceneConfig69900@69F70.h:7
+    { 12, 12, 111, 1 }, // r:struct AudioHeapInitSizes@14640.h:224
+    { 8, 8, 112, 1 }, // f8
+    { 24, 40, 113, 4 }, // r:struct OSMesgQueue@message.h:47
+    { 432, 456, 117, 9 }, // r:struct OSThread@thread.h:50
+    { 4, 8, 126, 1 }, // p:r:struct OSThread@thread.h:50
+    { 16, 16, 127, 2 }, // r:__OSThreadprofile@thread.h:44
+    { 4, 8, 129, 1 }, // r:LUS_OSMesg@message.h:10
+    { 4, 4, 130, 2 }, // r:OSContStatus@controller.h:92
+    { 6, 20, 132, 2 }, // r:OSContPad@controller.h:98
     { 4, 8, 134, 1 }, // p:r:union Gfx@gbi.h:1702
     { 8, 8, 135, 1 }, // r:struct S1_unk_D_800A7440@structs.h:60
     { 24, 40, 136, 5 }, // r:GbApuChannelSlot@CE80.h:54
@@ -5283,8 +5250,8 @@ const LiftType gLiftTypes[] = {
     { 84, 88, 387, 2 }, // r:AudioChannelPrefix@1CDC0.h:18
     { 4, 8, 389, 1 }, // p:r:struct OSMesgQueue@message.h:47
     { 104, 184, 390, 22 }, // r:AudioThreadTaskBuffer@229E0.h:902
-    { 24, 40, 412, 4 }, // r:SceneMaterialParameters@229E0.h:2150
-    { 40, 72, 416, 9 }, // r:struct SceneMaterialState@229E0.h:2119
+    { 24, 40, 412, 4 }, // r:SceneMaterialParameters@229E0.h:2141
+    { 40, 72, 416, 9 }, // r:struct SceneMaterialState@229E0.h:2110
     { 24, 48, 425, 7 }, // r:struct S1_unk_D_800ABCC0@229E0.h:1299
     { 28, 28, 432, 4 }, // r:struct S1_unk_D_86002F58_004_000_040_004@structs.h:161
     { 10, 10, 436, 2 }, // r:struct S1_unk_D_800ABCC0_008@229E0.h:1290
@@ -5525,139 +5492,130 @@ const LiftType gLiftTypes[] = {
     { 20, 20, 1086, 1 }, // r:struct F66RecView@fragment66.h:27
     { 24, 24, 1087, 1 }, // r:struct F66ViewState@fragment66.h:13
     { 28, 28, 1088, 4 }, // r:struct Fragment67CameraPreset@fragment67.h:11
-    { 36, 40, 1092, 6 }, // r:struct unk_D_82911E50@fragment67.h:30
-    { 8, 8, 1098, 1 }, // r:struct unk_D_82911E50_Pair@fragment67.h:25
-    { 16, 16, 1099, 1 }, // r:Vec4@fragment67.h:76
-    { 28, 28, 1100, 5 }, // r:struct Rec28_82912DB8@fragment67.h:41
-    { 4, 4, 1105, 1 }, // r:Scene67Direction@fragment67.h:170
-    { 16, 16, 1106, 2 }, // r:unk_D_82913820@fragment67.h:165
-    { 308, 308, 1108, 3 }, // r:unk_D_829139C0@fragment67.h:159
-    { 18, 18, 1111, 3 }, // r:Fragment67Entry@fragment67.h:136
-    { 68, 80, 1114, 6 }, // r:struct F67UiRow@fragment67.h:210
-    { 68, 68, 1120, 2 }, // r:struct F67TextRow@fragment67.h:233
-    { 68, 72, 1122, 2 }, // r:struct F67ColorRow@fragment67.h:228
-    { 4212, 4736, 1124, 3 }, // r:struct unk_D_8291A7C0@fragment67.h:122
-    { 420, 472, 1127, 41 }, // r:struct unk_D_8291A7C0_000@fragment67.h:108
-    { 208, 352, 1168, 15 }, // r:struct SceneLoadContext@229E0.h:2679
-    { 20, 32, 1183, 5 }, // r:SceneAnimationBank@229E0.h:2358
-    { 32, 56, 1188, 5 }, // r:SceneLoadQueue@229E0.h:2675
-    { 24, 48, 1193, 6 }, // r:struct S1_unk_D_86002F58_004_000_000@structs.h:102
-    { 44, 72, 1199, 5 }, // r:struct S1_unk_D_86002F58_004_000_00C@structs.h:120
-    { 24, 48, 1204, 3 }, // r:struct S1_unk_D_86002F58_004_000_004@structs.h:114
-    { 112, 168, 1207, 20 }, // r:struct S1_unk_D_86002F58_004_000_010@structs.h:141
-    { 12, 16, 1227, 3 }, // r:struct S1_unk_D_86002F58_004_000_010_024@structs.h:135
-    { 20, 32, 1230, 5 }, // r:struct S1_unk_D_86002F58_004_000_054_004@229E0.h:1381
-    { 4, 8, 1235, 1 }, // p:r:struct unk_D_8291A7C0_000@fragment67.h:108
-    { 4, 8, 1236, 1 }, // p:r:struct S1_GraphNode@229E0.h:1061
-    { 4, 4, 1237, 1 }, // r:struct unk_D_82911E50_Bytes@fragment67.h:21
-    { 112, 112, 1238, 2 }, // r:F67TextBlock@fragment67.h:80
-    { 360, 408, 1240, 32 }, // r:struct S1_unk_D_86002F58_004_000@229E0.h:1355
-    { 20, 20, 1272, 3 }, // r:struct unk_D_8291BC50@fragment67.h:172
-    { 518, 518, 1275, 4 }, // r:struct unk_D_8291BC68@fragment67.h:185
-    { 6, 6, 1279, 1 }, // r:struct F67Flow@fragment67.h:204
-    { 24, 24, 1280, 6 }, // r:struct F67DisplayRecord@fragment67.h:194
-    { 4, 8, 1286, 1 }, // p:r:struct Unk8F101318_AnimRec@fragment69.h:29
-    { 56, 56, 1287, 6 }, // r:struct Unk8F101318_AnimRec@fragment69.h:29
-    { 32, 48, 1293, 4 }, // r:Fragment7TextRecord@fragment7.h:61
-    { 8, 8, 1297, 1 }, // r:Fragment7ListRect@fragment7.h:71
-    { 8, 8, 1298, 1 }, // r:struct Rect02424@fragment7.h:85
-    { 8, 8, 1299, 1 }, // r:Pair@fragment7.h:205
-    { 40, 40, 1300, 1 }, // r:Table088A0@fragment7.h:366
-    { 8, 8, 1301, 1 }, // as1u[8]
-    { 57424, 57424, 1302, 4 }, // r:Fragment7StageArena@fragment7.h:461
-    { 4, 4, 1306, 1 }, // r:F75Arg4@fragment75.h:6
-    { 48, 56, 1307, 4 }, // r:struct F76MenuEntry@fragment76.h:7
-    { 34, 34, 1311, 1 }, // as2u[17]
-    { 36, 36, 1312, 1 }, // r:F78EditorState@fragment78.h:7
-    { 12, 12, 1313, 1 }, // r:struct unk_D_841833E0@fragment79.h:55
-    { 6, 6, 1314, 1 }, // r:struct ActorOscillationStep@fragment79.h:122
-    { 6, 6, 1315, 1 }, // r:struct AfterimageRotation@fragment79.h:128
-    { 26, 26, 1316, 1 }, // as2s[13]
-    { 2, 2, 1317, 1 }, // r:struct AccuracyStageRatio@fragment79.h:134
-    { 32, 32, 1318, 1 }, // r:struct S1_unk_D_843C2C00_024@fragment79_3C60B0.c:816
-    { 4, 8, 1319, 1 }, // p:r:struct Strip400State_79@fragment79.h:551
-    { 6456, 6464, 1320, 7 }, // r:struct Strip400State_79@fragment79.h:551
-    { 16, 16, 1327, 1 }, // r:struct Strip400Node_79@fragment79.h:544
-    { 4, 8, 1328, 1 }, // p:r:Fragment79GridState@fragment79.h:623
-    { 7188, 7200, 1329, 6 }, // r:Fragment79GridState@fragment79.h:623
-    { 448, 448, 1335, 1 }, // ar:Fragment79GridNode@fragment79.h:617[16]
-    { 28, 28, 1336, 2 }, // r:Fragment79GridNode@fragment79.h:617
-    { 4, 8, 1338, 1 }, // p:r:Fragment79PhaseGridState@fragment79.h:646
-    { 8212, 8224, 1339, 6 }, // r:Fragment79PhaseGridState@fragment79.h:646
-    { 512, 512, 1345, 1 }, // ar:Fragment79PhaseGridNode@fragment79.h:639[16]
-    { 32, 32, 1346, 3 }, // r:Fragment79PhaseGridNode@fragment79.h:639
-    { 4, 8, 1349, 1 }, // p:r:Fragment79FlatGridState@fragment79.h:662
-    { 7188, 7200, 1350, 6 }, // r:Fragment79FlatGridState@fragment79.h:662
-    { 4, 8, 1356, 1 }, // p:r:struct S1_TexturedRibbonSheet@fragment79_3D0D70.c:19
-    { 856, 864, 1357, 6 }, // r:struct S1_TexturedRibbonSheet@fragment79_3D0D70.c:19
-    { 80, 80, 1363, 4 }, // r:struct S1_TexturedRibbonSheetNode@fragment79_3D0D70.c:10
-    { 5, 5, 1367, 1 }, // r:struct S1_unk_D_84389CE0@fragment79_3D7DD0.c:35
-    { 4, 8, 1368, 1 }, // p:r:struct unk_D_84190074@fragment79.h:37
-    { 23360, 23360, 1369, 1 }, // r:struct unk_D_84190074@fragment79.h:37
-    { 11, 11, 1370, 2 }, // r:struct unk_D_84190218@fragment79.h:63
-    { 24, 32, 1372, 3 }, // r:struct unk_D_84195248@fragment79.h:207
-    { 20, 20, 1375, 3 }, // r:struct unk_D_8419A008@fragment79.h:224
-    { 864, 872, 1378, 8 }, // r:TrailPoolRecord@fragment79.h:738
-    { 80, 80, 1386, 2 }, // r:TrailPoolSample@fragment79.h:725
-    { 68, 68, 1388, 4 }, // r:struct F80BattleParameters@fragment80.h:48
-    { 12, 12, 1392, 3 }, // r:F84202744Entry@fragment80.h:13
-    { 132, 132, 1395, 5 }, // r:struct F842029A8State@fragment80.h:29
-    { 16, 16, 1400, 3 }, // r:F84202744State@fragment80.h:21
-    { 4, 8, 1403, 1 }, // p:r:struct F842029A8Record@fragment80.h:39
-    { 1248, 1248, 1404, 4 }, // r:struct F842029A8Record@fragment80.h:39
-    { 88, 88, 1408, 1 }, // as1u[88]
-    { 148, 296, 1409, 3 }, // r:struct Fragment81TypeRow@fragment81.h:41
-    { 8, 16, 1412, 2 }, // r:struct Fragment81TypeEntry@fragment81.h:36
-    { 8, 16, 1414, 2 }, // r:struct Fragment81RulePrefix@fragment81.h:13
-    { 24, 32, 1416, 5 }, // r:struct Fragment81SelectionState@fragment81.h:18
-    { 4, 8, 1421, 1 }, // p:r:struct Fragment81RulePrefix@fragment81.h:13
-    { 782, 782, 1422, 10 }, // r:struct Fragment81MovePoolsPrefix@fragment81.h:48
-    { 40, 48, 1432, 7 }, // r:struct Fragment82MenuRow@fragment82.h:85
-    { 8, 8, 1439, 1 }, // r:struct Fragment82Rectangle@fragment82.h:78
-    { 8, 8, 1440, 1 }, // r:struct Fragment82GlobalState@fragment82.h:80
-    { 4, 4, 1441, 3 }, // r:struct Fragment82SettingsFlagWord@fragment82.h:49
-    { 8, 8, 1444, 1 }, // r:Blob@fragment83_code.c:1627
-    { 30, 30, 1445, 1 }, // as2u[15]
-    { 16, 16, 1446, 1 }, // r:struct Fragment87MapObjectTemplate@fragment87.h:7
-    { 40, 40, 1447, 1 }, // r:struct Fragment87ActorTemplate@fragment87.h:11
-    { 36, 36, 1448, 1 }, // ar:struct Fragment88GiftPokemon@fragment88.h:7[6]
-    { 6, 6, 1449, 2 }, // r:struct Fragment88GiftPokemon@fragment88.h:7
-    { 50, 50, 1451, 3 }, // r:struct Fragment88GiftTeam@fragment88.h:13
+    { 36, 40, 1092, 6 }, // r:struct unk_D_82911E50@fragment67.h:31
+    { 8, 16, 1098, 2 }, // r:struct unk_D_82911E50_Pair@fragment67.h:26
+    { 16, 16, 1100, 1 }, // r:Vec4@fragment67.h:77
+    { 28, 28, 1101, 5 }, // r:struct Rec28_82912DB8@fragment67.h:42
+    { 4, 4, 1106, 1 }, // r:Scene67Direction@fragment67.h:171
+    { 16, 16, 1107, 2 }, // r:unk_D_82913820@fragment67.h:166
+    { 308, 308, 1109, 3 }, // r:unk_D_829139C0@fragment67.h:160
+    { 18, 18, 1112, 3 }, // r:Fragment67Entry@fragment67.h:137
+    { 68, 80, 1115, 6 }, // r:struct F67UiRow@fragment67.h:211
+    { 68, 68, 1121, 2 }, // r:struct F67TextRow@fragment67.h:234
+    { 68, 72, 1123, 2 }, // r:struct F67ColorRow@fragment67.h:229
+    { 4212, 4736, 1125, 3 }, // r:struct unk_D_8291A7C0@fragment67.h:123
+    { 420, 472, 1128, 41 }, // r:struct unk_D_8291A7C0_000@fragment67.h:109
+    { 208, 352, 1169, 15 }, // r:struct SceneLoadContext@229E0.h:2671
+    { 20, 32, 1184, 5 }, // r:SceneAnimationBank@229E0.h:2350
+    { 32, 56, 1189, 5 }, // r:SceneLoadQueue@229E0.h:2667
+    { 24, 48, 1194, 6 }, // r:struct S1_unk_D_86002F58_004_000_000@structs.h:102
+    { 44, 72, 1200, 5 }, // r:struct S1_unk_D_86002F58_004_000_00C@structs.h:120
+    { 24, 48, 1205, 3 }, // r:struct S1_unk_D_86002F58_004_000_004@structs.h:114
+    { 112, 168, 1208, 20 }, // r:struct S1_unk_D_86002F58_004_000_010@structs.h:141
+    { 12, 16, 1228, 3 }, // r:struct S1_unk_D_86002F58_004_000_010_024@structs.h:135
+    { 20, 32, 1231, 5 }, // r:struct S1_unk_D_86002F58_004_000_054_004@229E0.h:1381
+    { 4, 8, 1236, 1 }, // p:r:struct unk_D_8291A7C0_000@fragment67.h:109
+    { 4, 8, 1237, 1 }, // p:r:struct S1_GraphNode@229E0.h:1061
+    { 4, 4, 1238, 1 }, // r:struct unk_D_82911E50_Bytes@fragment67.h:21
+    { 112, 112, 1239, 2 }, // r:F67TextBlock@fragment67.h:81
+    { 360, 408, 1241, 32 }, // r:struct S1_unk_D_86002F58_004_000@229E0.h:1355
+    { 20, 20, 1273, 3 }, // r:struct unk_D_8291BC50@fragment67.h:173
+    { 518, 518, 1276, 4 }, // r:struct unk_D_8291BC68@fragment67.h:186
+    { 6, 6, 1280, 1 }, // r:struct F67Flow@fragment67.h:205
+    { 24, 24, 1281, 6 }, // r:struct F67DisplayRecord@fragment67.h:195
+    { 4, 8, 1287, 1 }, // p:r:struct Unk8F101318_AnimRec@fragment69.h:29
+    { 56, 56, 1288, 6 }, // r:struct Unk8F101318_AnimRec@fragment69.h:29
+    { 32, 48, 1294, 4 }, // r:Fragment7TextRecord@fragment7.h:61
+    { 8, 8, 1298, 1 }, // r:Fragment7ListRect@fragment7.h:71
+    { 8, 8, 1299, 1 }, // r:struct Rect02424@fragment7.h:85
+    { 8, 8, 1300, 1 }, // r:Pair@fragment7.h:205
+    { 40, 40, 1301, 1 }, // r:Table088A0@fragment7.h:366
+    { 8, 8, 1302, 1 }, // as1u[8]
+    { 57424, 57424, 1303, 4 }, // r:Fragment7StageArena@fragment7.h:461
+    { 4, 4, 1307, 1 }, // r:F75Arg4@fragment75.h:6
+    { 48, 56, 1308, 4 }, // r:struct F76MenuEntry@fragment76.h:7
+    { 34, 34, 1312, 1 }, // as2u[17]
+    { 36, 36, 1313, 1 }, // r:F78EditorState@fragment78.h:7
+    { 12, 12, 1314, 1 }, // r:struct unk_D_841833E0@fragment79.h:55
+    { 6, 6, 1315, 1 }, // r:struct ActorOscillationStep@fragment79.h:122
+    { 6, 6, 1316, 1 }, // r:struct AfterimageRotation@fragment79.h:128
+    { 26, 26, 1317, 1 }, // as2s[13]
+    { 2, 2, 1318, 1 }, // r:struct AccuracyStageRatio@fragment79.h:134
+    { 32, 32, 1319, 1 }, // r:struct S1_unk_D_843C2C00_024@fragment79_3C60B0.c:816
+    { 4, 8, 1320, 1 }, // p:r:struct Strip400State_79@fragment79.h:551
+    { 6456, 6464, 1321, 7 }, // r:struct Strip400State_79@fragment79.h:551
+    { 16, 16, 1328, 1 }, // r:struct Strip400Node_79@fragment79.h:544
+    { 4, 8, 1329, 1 }, // p:r:Fragment79GridState@fragment79.h:623
+    { 7188, 7200, 1330, 6 }, // r:Fragment79GridState@fragment79.h:623
+    { 448, 448, 1336, 1 }, // ar:Fragment79GridNode@fragment79.h:617[16]
+    { 28, 28, 1337, 2 }, // r:Fragment79GridNode@fragment79.h:617
+    { 4, 8, 1339, 1 }, // p:r:Fragment79PhaseGridState@fragment79.h:646
+    { 8212, 8224, 1340, 6 }, // r:Fragment79PhaseGridState@fragment79.h:646
+    { 512, 512, 1346, 1 }, // ar:Fragment79PhaseGridNode@fragment79.h:639[16]
+    { 32, 32, 1347, 3 }, // r:Fragment79PhaseGridNode@fragment79.h:639
+    { 4, 8, 1350, 1 }, // p:r:Fragment79FlatGridState@fragment79.h:662
+    { 7188, 7200, 1351, 6 }, // r:Fragment79FlatGridState@fragment79.h:662
+    { 4, 8, 1357, 1 }, // p:r:struct S1_TexturedRibbonSheet@fragment79_3D0D70.c:19
+    { 856, 864, 1358, 6 }, // r:struct S1_TexturedRibbonSheet@fragment79_3D0D70.c:19
+    { 80, 80, 1364, 4 }, // r:struct S1_TexturedRibbonSheetNode@fragment79_3D0D70.c:10
+    { 5, 5, 1368, 1 }, // r:struct S1_unk_D_84389CE0@fragment79_3D7DD0.c:35
+    { 4, 8, 1369, 1 }, // p:r:struct unk_D_84190074@fragment79.h:37
+    { 23360, 23360, 1370, 1 }, // r:struct unk_D_84190074@fragment79.h:37
+    { 11, 11, 1371, 2 }, // r:struct unk_D_84190218@fragment79.h:63
+    { 24, 32, 1373, 3 }, // r:struct unk_D_84195248@fragment79.h:207
+    { 20, 20, 1376, 3 }, // r:struct unk_D_8419A008@fragment79.h:224
+    { 864, 872, 1379, 8 }, // r:TrailPoolRecord@fragment79.h:738
+    { 80, 80, 1387, 2 }, // r:TrailPoolSample@fragment79.h:725
+    { 68, 68, 1389, 4 }, // r:struct F80BattleParameters@fragment80.h:48
+    { 12, 12, 1393, 3 }, // r:F84202744Entry@fragment80.h:13
+    { 132, 132, 1396, 5 }, // r:struct F842029A8State@fragment80.h:29
+    { 16, 16, 1401, 3 }, // r:F84202744State@fragment80.h:21
+    { 4, 8, 1404, 1 }, // p:r:struct F842029A8Record@fragment80.h:39
+    { 1248, 1248, 1405, 4 }, // r:struct F842029A8Record@fragment80.h:39
+    { 88, 88, 1409, 1 }, // as1u[88]
+    { 148, 296, 1410, 3 }, // r:struct Fragment81TypeRow@fragment81.h:41
+    { 8, 16, 1413, 2 }, // r:struct Fragment81TypeEntry@fragment81.h:36
+    { 8, 16, 1415, 2 }, // r:struct Fragment81RulePrefix@fragment81.h:13
+    { 24, 32, 1417, 5 }, // r:struct Fragment81SelectionState@fragment81.h:18
+    { 4, 8, 1422, 1 }, // p:r:struct Fragment81RulePrefix@fragment81.h:13
+    { 782, 782, 1423, 10 }, // r:struct Fragment81MovePoolsPrefix@fragment81.h:48
+    { 40, 48, 1433, 7 }, // r:struct Fragment82MenuRow@fragment82.h:85
+    { 8, 8, 1440, 1 }, // r:struct Fragment82Rectangle@fragment82.h:78
+    { 8, 8, 1441, 1 }, // r:struct Fragment82GlobalState@fragment82.h:80
+    { 4, 4, 1442, 3 }, // r:struct Fragment82SettingsFlagWord@fragment82.h:49
+    { 8, 8, 1445, 1 }, // r:Blob@fragment83_code.c:1627
+    { 30, 30, 1446, 1 }, // as2u[15]
+    { 16, 16, 1447, 1 }, // r:struct Fragment87MapObjectTemplate@fragment87.h:7
+    { 40, 40, 1448, 1 }, // r:struct Fragment87ActorTemplate@fragment87.h:11
+    { 36, 36, 1449, 1 }, // ar:struct Fragment88GiftPokemon@fragment88.h:7[6]
+    { 6, 6, 1450, 2 }, // r:struct Fragment88GiftPokemon@fragment88.h:7
+    { 50, 50, 1452, 3 }, // r:struct Fragment88GiftTeam@fragment88.h:13
 };
-const uint32_t gLiftTypeCount = 447;
-const int32_t gLiftGfxType = 14; // display-list commands (data_lift.c liftElems)
+const uint32_t gLiftTypeCount = 445;
+const int32_t gLiftGfxType = 10; // display-list commands (data_lift.c liftElems)
 
 const LiftOp gLiftOps[] = {
     { 0, 0, 0, 1, 1, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 8, 1, 8, 8, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 4, 0, 0, 0, 0 },
-    { 0, 0, 0, 2, 10, 2, 2, -1, 0, 0, 0, 0 },
-    { 0, 20, 20, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 32, 32, 4, 1, 4, 8, 5, 0, 0, 0, 0 },
-    { 1, 36, 40, 4, 1, 4, 8, 6, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
-    { 0, 2, 2, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
-    { 0, 0, 0, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
-    { 0, 2, 2, 1, 3, 1, 1, -1, 0, 0, 0, 0 },
-    { 0, 0, 0, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 9, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 5, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 4, 2, 2, -1, 0, 0, 0, 0 },
     { 1, 8, 8, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
-    { 1, 12, 16, 4, 1, 4, 8, 9, 0, 0, 0, 0 },
+    { 1, 12, 16, 4, 1, 4, 8, 5, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 4, 16, 16, 12, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 4, 16, 16, 8, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 4, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 8, 8, 2, 4, 2, 2, -1, 0, 0, 0, 0 },
     { 3, 0, 0, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 3, 4, 8, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 1, 0, 0, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 10, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 6, 0, 0, 0, 0 },
     { 1, 0, 0, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 3, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 8, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 1, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
@@ -5669,7 +5627,7 @@ const LiftOp gLiftOps[] = {
     { 0, 0, 0, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 2, 2, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 16, 8, 8, 32, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 16, 8, 8, 28, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 1, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 2, 0, 0, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
@@ -5677,7 +5635,7 @@ const LiftOp gLiftOps[] = {
     { 0, 2, 2, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 1, 6, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 12, 16, 4, 1, 4, 8, 36, 0, 0, 0, 0 },
+    { 1, 12, 16, 4, 1, 4, 8, 32, 0, 0, 0, 0 },
     { 0, 16, 24, 2, 3, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 24, 32, 4, 8, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 1, 1, 1, -1, 0, 0, 0, 0 },
@@ -5686,55 +5644,60 @@ const LiftOp gLiftOps[] = {
     { 0, 18, 18, 2, 3, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 3, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 40, 0, 0, 0, 0 },
-    { 0, 0, 0, 1, 26, 1, 1, -1, 0, 0, 0, 0 },
-    { 0, 26, 26, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
-    { 0, 28, 28, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
-    { 0, 32, 32, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 36, 40, 4, 1, 4, 8, 41, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 36, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
-    { 0, 4, 4, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 8, 8, 0, 7, 16, 16, 42, 0, 0, 0, 0 },
-    { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
-    { 0, 4, 4, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
-    { 0, 8, 8, 2, 3, 2, 2, -1, 0, 0, 0, 0 },
-    { 0, 14, 14, 1, 1, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 44, 0, 0, 0, 0 },
-    { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 4, 8, 4, 1, 4, 8, 45, 0, 0, 0, 0 },
-    { 1, 8, 16, 4, 1, 4, 8, 45, 0, 0, 0, 0 },
-    { 1, 12, 24, 4, 1, 4, 8, 44, 0, 0, 0, 0 },
+    { 1, 4, 8, 4, 1, 4, 8, 37, 0, 0, 0, 0 },
+    { 1, 8, 16, 4, 1, 4, 8, 37, 0, 0, 0, 0 },
+    { 1, 12, 24, 4, 1, 4, 8, 38, 0, 0, 0, 0 },
     { 2, 16, 32, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 1, 20, 40, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
-    { 1, 24, 48, 4, 1, 4, 8, 13, 0, 0, 0, 0 },
+    { 0, 24, 48, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
+    { 0, 28, 52, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
+    { 0, 32, 56, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
+    { 1, 36, 64, 4, 1, 4, 8, 43, 0, 0, 0, 0 },
+    { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
+    { 1, 4, 8, 4, 1, 4, 8, 37, 0, 0, 0, 0 },
+    { 1, 8, 16, 4, 1, 4, 8, 37, 0, 0, 0, 0 },
+    { 1, 12, 24, 4, 1, 4, 8, 38, 0, 0, 0, 0 },
+    { 2, 16, 32, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
+    { 1, 20, 40, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
+    { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
+    { 1, 4, 8, 4, 1, 4, 8, 37, 0, 0, 0, 0 },
+    { 1, 8, 16, 4, 1, 4, 8, 37, 0, 0, 0, 0 },
+    { 1, 12, 24, 4, 1, 4, 8, 38, 0, 0, 0, 0 },
+    { 2, 16, 32, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
+    { 1, 20, 40, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
+    { 1, 24, 48, 4, 1, 4, 8, 9, 0, 0, 0, 0 },
     { 0, 28, 56, 2, 4, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 36, 64, 4, 1, 4, 8, 11, 0, 0, 0, 0 },
+    { 1, 36, 64, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
     { 0, 40, 72, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 44, 76, 4, 5, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 64, 96, 4, 1, 4, 8, 11, 0, 0, 0, 0 },
+    { 1, 64, 96, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
     { 0, 68, 104, 4, 7, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 96, 136, 4, 1, 4, 8, 46, 0, 0, 0, 0 },
-    { 4, 100, 144, 0, 4, 16, 16, 47, 0, 0, 0, 0 },
-    { 1, 164, 208, 4, 1, 4, 8, 48, 0, 0, 0, 0 },
+    { 1, 96, 136, 4, 1, 4, 8, 39, 0, 0, 0, 0 },
+    { 4, 100, 144, 0, 4, 16, 16, 40, 0, 0, 0, 0 },
+    { 1, 164, 208, 4, 1, 4, 8, 41, 0, 0, 0, 0 },
     { 0, 168, 216, 4, 9, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 204, 256, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 208, 260, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 212, 264, 2, 10, 2, 2, -1, 0, 0, 0, 0 },
     { 1, 232, 288, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
     { 0, 236, 296, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
-    { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 4, 8, 4, 1, 4, 8, 45, 0, 0, 0, 0 },
-    { 1, 8, 16, 4, 1, 4, 8, 45, 0, 0, 0, 0 },
-    { 1, 12, 24, 4, 1, 4, 8, 44, 0, 0, 0, 0 },
-    { 2, 16, 32, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
-    { 1, 20, 40, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 4, 16, 16, 47, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 4, 16, 16, 40, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
     { 4, 0, 0, 0, 2, 16, 16, 42, 0, 0, 0, 0 },
+    { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
+    { 0, 4, 4, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
+    { 0, 8, 8, 2, 3, 2, 2, -1, 0, 0, 0, 0 },
+    { 0, 14, 14, 1, 1, 1, 1, -1, 0, 0, 0, 0 },
+    { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
+    { 0, 4, 4, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
+    { 4, 8, 8, 0, 7, 16, 16, 42, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 38, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 11, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 16, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 256, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 22, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 18, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 6, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
@@ -5745,24 +5708,28 @@ const LiftOp gLiftOps[] = {
     { 0, 0, 0, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 8, 1, 8, 8, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 64, 0, 0, 0, 0 },
-    { 1, 4, 8, 4, 1, 4, 8, 64, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 60, 0, 0, 0, 0 },
+    { 1, 4, 8, 4, 1, 4, 8, 60, 0, 0, 0, 0 },
     { 0, 8, 16, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 20, 32, 4, 1, 4, 8, 67, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 64, 0, 0, 0, 0 },
+    { 1, 20, 32, 4, 1, 4, 8, 63, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 60, 0, 0, 0, 0 },
     { 0, 4, 8, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 8, 16, 4, 1, 4, 8, 65, 0, 0, 0, 0 },
-    { 1, 12, 24, 4, 1, 4, 8, 64, 0, 0, 0, 0 },
+    { 1, 8, 16, 4, 1, 4, 8, 61, 0, 0, 0, 0 },
+    { 1, 12, 24, 4, 1, 4, 8, 60, 0, 0, 0, 0 },
     { 0, 16, 32, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 20, 36, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 28, 48, 4, 1, 4, 8, 66, 0, 0, 0, 0 },
+    { 1, 28, 48, 4, 1, 4, 8, 62, 0, 0, 0, 0 },
     { 0, 32, 56, 8, 31, 8, 8, -1, 0, 0, 0, 0 },
     { 0, 280, 304, 4, 38, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 64, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 60, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 8, 8, 8, 1, 8, 8, -1, 0, 0, 0, 0 },
     { 3, 0, 0, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 14, 0, 0, 0, 0 },
+    { 0, 0, 0, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
+    { 0, 2, 2, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
+    { 0, 0, 0, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
+    { 0, 2, 2, 1, 3, 1, 1, -1, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 10, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 4, 2, 2, -1, 0, 0, 0, 0 },
     { 1, 0, 0, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
     { 0, 4, 8, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
@@ -5772,9 +5739,9 @@ const LiftOp gLiftOps[] = {
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 1, 4, 8, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
     { 0, 8, 16, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 73, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 71, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 2501, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 75, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 73, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 38, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 38, 38, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 21, 4, 4, -1, 0, 0, 0, 0 },
@@ -5807,13 +5774,13 @@ const LiftOp gLiftOps[] = {
     { 1, 0, 0, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
     { 0, 4, 8, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 6, 10, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 85, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 85, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 83, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 83, 0, 0, 0, 0 },
     { 0, 4, 8, 1, 6, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 12, 16, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 24, 28, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 28, 32, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 44, 48, 0, 2, 36, 48, 86, 0, 0, 0, 0 },
+    { 4, 44, 48, 0, 2, 36, 48, 84, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 1, 4, 8, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 1, 8, 16, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
@@ -5823,7 +5790,7 @@ const LiftOp gLiftOps[] = {
     { 0, 2, 2, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 6, 6, 1, 14, 1, 1, -1, 0, 0, 0, 0 },
     { 1, 20, 24, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
-    { 4, 24, 32, 0, 3, 720, 792, 88, 0, 0, 0, 0 },
+    { 4, 24, 32, 0, 3, 720, 792, 86, 0, 0, 0, 0 },
     { 0, 2184, 2408, 1, 3124, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 5308, 5532, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 5312, 5536, 1, 5360, 1, 1, -1, 0, 0, 0, 0 },
@@ -5857,20 +5824,20 @@ const LiftOp gLiftOps[] = {
     { 0, 26, 26, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 30, 30, 1, 1, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 32, 32, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 40, 40, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
-    { 1, 44, 48, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
-    { 1, 48, 56, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
-    { 1, 52, 64, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
-    { 1, 56, 72, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
-    { 1, 60, 80, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
+    { 1, 40, 40, 4, 1, 4, 8, 3, 0, 0, 0, 0 },
+    { 1, 44, 48, 4, 1, 4, 8, 3, 0, 0, 0, 0 },
+    { 1, 48, 56, 4, 1, 4, 8, 3, 0, 0, 0, 0 },
+    { 1, 52, 64, 4, 1, 4, 8, 3, 0, 0, 0, 0 },
+    { 1, 56, 72, 4, 1, 4, 8, 3, 0, 0, 0, 0 },
+    { 1, 60, 80, 4, 1, 4, 8, 3, 0, 0, 0, 0 },
     { 0, 64, 88, 1, 560, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 624, 648, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
-    { 1, 628, 656, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
-    { 1, 632, 664, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
-    { 1, 636, 672, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
-    { 1, 640, 680, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
-    { 1, 644, 688, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
-    { 1, 648, 696, 4, 1, 4, 8, 89, 0, 0, 0, 0 },
+    { 1, 624, 648, 4, 1, 4, 8, 3, 0, 0, 0, 0 },
+    { 1, 628, 656, 4, 1, 4, 8, 3, 0, 0, 0, 0 },
+    { 1, 632, 664, 4, 1, 4, 8, 3, 0, 0, 0, 0 },
+    { 1, 636, 672, 4, 1, 4, 8, 3, 0, 0, 0, 0 },
+    { 1, 640, 680, 4, 1, 4, 8, 3, 0, 0, 0, 0 },
+    { 1, 644, 688, 4, 1, 4, 8, 3, 0, 0, 0, 0 },
+    { 1, 648, 696, 4, 1, 4, 8, 87, 0, 0, 0, 0 },
     { 0, 652, 704, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 5, 656, 712, 4, 1, 4, 4, -1, 0, 0, 1, 0 },
     { 5, 656, 712, 4, 1, 4, 4, -1, 1, 1, 3, 0 },
@@ -5893,36 +5860,36 @@ const LiftOp gLiftOps[] = {
     { 1, 8, 16, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 1, 12, 24, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 2232, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 2232, 2232, 4, 128, 4, 8, 91, 0, 0, 0, 0 },
-    { 4, 2744, 3256, 0, 128, 20, 32, 92, 0, 0, 0, 0 },
+    { 1, 2232, 2232, 4, 128, 4, 8, 89, 0, 0, 0, 0 },
+    { 4, 2744, 3256, 0, 128, 20, 32, 90, 0, 0, 0, 0 },
     { 0, 5304, 7352, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 5312, 7360, 0, 32, 88, 136, 93, 0, 0, 0, 0 },
-    { 1, 8128, 11712, 4, 1, 4, 8, 64, 0, 0, 0, 0 },
-    { 1, 8132, 11720, 4, 1, 4, 8, 64, 0, 0, 0, 0 },
+    { 4, 5312, 7360, 0, 32, 88, 136, 91, 0, 0, 0, 0 },
+    { 1, 8128, 11712, 4, 1, 4, 8, 60, 0, 0, 0, 0 },
+    { 1, 8132, 11720, 4, 1, 4, 8, 60, 0, 0, 0, 0 },
     { 0, 8136, 11728, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 8148, 11744, 4, 1, 4, 8, 67, 0, 0, 0, 0 },
+    { 1, 8148, 11744, 4, 1, 4, 8, 63, 0, 0, 0, 0 },
     { 0, 8152, 11752, 1, 128, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 8280, 11880, 4, 1, 4, 8, 93, 0, 0, 0, 0 },
+    { 1, 8280, 11880, 4, 1, 4, 8, 91, 0, 0, 0, 0 },
     { 0, 8284, 11888, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 8288, 11896, 0, 2, 100, 128, 94, 0, 0, 0, 0 },
+    { 4, 8288, 11896, 0, 2, 100, 128, 92, 0, 0, 0, 0 },
     { 0, 8488, 12152, 1, 160, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 8648, 12312, 4, 1, 4, 8, 64, 0, 0, 0, 0 },
-    { 1, 8652, 12320, 4, 1, 4, 8, 64, 0, 0, 0, 0 },
+    { 1, 8648, 12312, 4, 1, 4, 8, 60, 0, 0, 0, 0 },
+    { 1, 8652, 12320, 4, 1, 4, 8, 60, 0, 0, 0, 0 },
     { 0, 8656, 12328, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 8668, 12344, 4, 1, 4, 8, 67, 0, 0, 0, 0 },
+    { 1, 8668, 12344, 4, 1, 4, 8, 63, 0, 0, 0, 0 },
     { 0, 8672, 12352, 1, 1996, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 10668, 14352, 4, 1, 4, 8, 95, 0, 0, 0, 0 },
+    { 1, 10668, 14352, 4, 1, 4, 8, 93, 0, 0, 0, 0 },
     { 0, 10672, 14360, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 10680, 14368, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 10684, 14372, 1, 256, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 10940, 14628, 1, 260, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 11200, 14888, 4, 1, 4, 8, 96, 0, 0, 0, 0 },
-    { 1, 11204, 14896, 4, 1, 4, 8, 96, 0, 0, 0, 0 },
-    { 1, 11208, 14904, 4, 1, 4, 8, 96, 0, 0, 0, 0 },
+    { 1, 11200, 14888, 4, 1, 4, 8, 94, 0, 0, 0, 0 },
+    { 1, 11204, 14896, 4, 1, 4, 8, 94, 0, 0, 0, 0 },
+    { 1, 11208, 14904, 4, 1, 4, 8, 94, 0, 0, 0, 0 },
     { 0, 11212, 14912, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 1, 11216, 14920, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
     { 0, 11220, 14928, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 11224, 14936, 4, 1, 4, 8, 97, 0, 0, 0, 0 },
+    { 1, 11224, 14936, 4, 1, 4, 8, 95, 0, 0, 0, 0 },
     { 0, 11228, 14944, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 11230, 14946, 1, 18, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 11248, 14964, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
@@ -5941,12 +5908,12 @@ const LiftOp gLiftOps[] = {
     { 0, 11544, 15260, 1, 1872, 1, 1, -1, 0, 0, 0, 0 },
     { 1, 13416, 17136, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
     { 0, 13420, 17144, 1, 11232, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 24652, 28376, 4, 5, 4, 8, 98, 0, 0, 0, 0 },
+    { 1, 24652, 28376, 4, 5, 4, 8, 96, 0, 0, 0, 0 },
     { 0, 24672, 28416, 1, 696, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 25368, 29112, 2, 10, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 25388, 29136, 4, 1, 4, 8, 63, 0, 0, 0, 0 },
+    { 1, 25388, 29136, 4, 1, 4, 8, 59, 0, 0, 0, 0 },
     { 0, 25392, 29144, 1, 96, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 25488, 29240, 0, 256, 8, 16, 99, 0, 0, 0, 0 },
+    { 4, 25488, 29240, 0, 256, 8, 16, 97, 0, 0, 0, 0 },
     { 5, 0, 0, 4, 1, 4, 4, -1, 0, 0, 1, 0 },
     { 5, 0, 0, 4, 1, 4, 4, -1, 1, 1, 3, 0 },
     { 5, 0, 0, 4, 1, 4, 4, -1, 4, 4, 2, 0 },
@@ -5957,31 +5924,31 @@ const LiftOp gLiftOps[] = {
     { 1, 8, 16, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 1, 12, 24, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 4, 8, 4, 1, 4, 8, 91, 0, 0, 0, 0 },
+    { 1, 4, 8, 4, 1, 4, 8, 89, 0, 0, 0, 0 },
     { 1, 8, 16, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
     { 0, 12, 24, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 4, 7, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 32, 32, 4, 1, 4, 8, 63, 0, 0, 0, 0 },
-    { 1, 36, 40, 4, 1, 4, 8, 64, 0, 0, 0, 0 },
-    { 1, 40, 48, 4, 1, 4, 8, 64, 0, 0, 0, 0 },
+    { 1, 32, 32, 4, 1, 4, 8, 59, 0, 0, 0, 0 },
+    { 1, 36, 40, 4, 1, 4, 8, 60, 0, 0, 0, 0 },
+    { 1, 40, 48, 4, 1, 4, 8, 60, 0, 0, 0, 0 },
     { 0, 44, 56, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 56, 72, 4, 1, 4, 8, 67, 0, 0, 0, 0 },
+    { 1, 56, 72, 4, 1, 4, 8, 63, 0, 0, 0, 0 },
     { 1, 60, 80, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 0, 64, 88, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 66, 90, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 68, 96, 4, 1, 4, 8, 63, 0, 0, 0, 0 },
+    { 1, 68, 96, 4, 1, 4, 8, 59, 0, 0, 0, 0 },
     { 1, 72, 104, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 0, 76, 112, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 3, 80, 120, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
-    { 1, 84, 128, 4, 1, 4, 8, 85, 0, 0, 0, 0 },
+    { 1, 84, 128, 4, 1, 4, 8, 83, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 2, 2, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
     { 1, 12, 16, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
     { 1, 16, 24, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
     { 0, 20, 32, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 28, 40, 4, 1, 4, 8, 22, 0, 0, 0, 0 },
+    { 1, 28, 40, 4, 1, 4, 8, 18, 0, 0, 0, 0 },
     { 0, 32, 48, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 1, 36, 56, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
     { 0, 40, 64, 1, 60, 1, 1, -1, 0, 0, 0, 0 },
@@ -5998,8 +5965,8 @@ const LiftOp gLiftOps[] = {
     { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 6, 6, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 8, 8, 4, 1, 4, 8, 15, 0, 0, 0, 0 },
-    { 1, 12, 16, 4, 1, 4, 8, 15, 0, 0, 0, 0 },
+    { 1, 8, 8, 4, 1, 4, 8, 11, 0, 0, 0, 0 },
+    { 1, 12, 16, 4, 1, 4, 8, 11, 0, 0, 0, 0 },
     { 1, 16, 24, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 56, 1, 1, -1, 0, 0, 0, 0 },
     { 1, 56, 56, 4, 16, 4, 8, 0, 0, 0, 0, 0 },
@@ -6007,22 +5974,22 @@ const LiftOp gLiftOps[] = {
     { 3, 4, 8, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 2, 2, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 4, 8, 4, 1, 4, 8, 63, 0, 0, 0, 0 },
+    { 1, 4, 8, 4, 1, 4, 8, 59, 0, 0, 0, 0 },
     { 1, 8, 16, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 0, 12, 24, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 3, 16, 32, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
-    { 1, 20, 40, 4, 1, 4, 8, 85, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 97, 0, 0, 0, 0 },
+    { 1, 20, 40, 4, 1, 4, 8, 83, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 95, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 19, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 15, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 80, 1, 1, -1, 0, 0, 0, 0 },
     { 1, 80, 80, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 63, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 59, 0, 0, 0, 0 },
     { 1, 0, 0, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
-    { 1, 4, 8, 4, 1, 4, 8, 64, 0, 0, 0, 0 },
-    { 1, 8, 16, 4, 1, 4, 8, 64, 0, 0, 0, 0 },
+    { 1, 4, 8, 4, 1, 4, 8, 60, 0, 0, 0, 0 },
+    { 1, 8, 16, 4, 1, 4, 8, 60, 0, 0, 0, 0 },
     { 0, 12, 24, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 24, 40, 4, 1, 4, 8, 67, 0, 0, 0, 0 },
+    { 1, 24, 40, 4, 1, 4, 8, 63, 0, 0, 0, 0 },
     { 0, 28, 48, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 32, 56, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
     { 1, 40, 64, 4, 1, 4, 8, 1, 0, 0, 0, 0 },
@@ -6043,7 +6010,7 @@ const LiftOp gLiftOps[] = {
     { 0, 0, 0, 1, 12, 1, 1, -1, 0, 0, 0, 0 },
     { 1, 12, 16, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 1, 16, 24, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
-    { 1, 20, 32, 4, 1, 4, 8, 14, 0, 0, 0, 0 },
+    { 1, 20, 32, 4, 1, 4, 8, 10, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 1, 4, 8, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 1, 8, 16, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
@@ -6055,37 +6022,37 @@ const LiftOp gLiftOps[] = {
     { 0, 36, 64, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 2, 2, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 4, 8, 4, 1, 4, 8, 110, 0, 0, 0, 0 },
-    { 1, 8, 16, 4, 1, 4, 8, 111, 0, 0, 0, 0 },
-    { 1, 12, 24, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
-    { 1, 16, 32, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
-    { 1, 20, 40, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
+    { 1, 4, 8, 4, 1, 4, 8, 108, 0, 0, 0, 0 },
+    { 1, 8, 16, 4, 1, 4, 8, 109, 0, 0, 0, 0 },
+    { 1, 12, 24, 4, 1, 4, 8, 3, 0, 0, 0, 0 },
+    { 1, 16, 32, 4, 1, 4, 8, 3, 0, 0, 0, 0 },
+    { 1, 20, 40, 4, 1, 4, 8, 3, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 2, 2, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 2, 4, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 12, 12, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 2, 3, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 113, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 111, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 4, 8, 4, 1, 4, 8, 114, 0, 0, 0, 0 },
-    { 1, 8, 16, 4, 1, 4, 8, 114, 0, 0, 0, 0 },
-    { 1, 12, 24, 4, 1, 4, 8, 113, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 114, 0, 0, 0, 0 },
-    { 1, 4, 8, 4, 1, 4, 8, 114, 0, 0, 0, 0 },
+    { 1, 4, 8, 4, 1, 4, 8, 112, 0, 0, 0, 0 },
+    { 1, 8, 16, 4, 1, 4, 8, 112, 0, 0, 0, 0 },
+    { 1, 12, 24, 4, 1, 4, 8, 111, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 112, 0, 0, 0, 0 },
+    { 1, 4, 8, 4, 1, 4, 8, 112, 0, 0, 0, 0 },
     { 2, 8, 16, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 0, 12, 24, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 1, 4, 8, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 118, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 116, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 12, 12, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 14, 14, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 15, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 8, 8, 0, 4, 24, 24, 121, 0, 0, 0, 0 },
+    { 4, 8, 8, 0, 4, 24, 24, 119, 0, 0, 0, 0 },
     { 0, 104, 104, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 108, 108, 1, 3, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
@@ -6096,23 +6063,23 @@ const LiftOp gLiftOps[] = {
     { 0, 0, 0, 4, 42, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 4, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 3, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 4, 4, 4, 127, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 4, 4, 4, 125, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 2, 16, 16, 130, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 4, 4, 4, 128, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 2, 16, 16, 128, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 4, 4, 4, 126, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 12, 12, 1, 16, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 28, 28, 4, 6, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 52, 56, 4, 1, 4, 8, 132, 0, 0, 0, 0 },
+    { 1, 52, 56, 4, 1, 4, 8, 130, 0, 0, 0, 0 },
     { 0, 56, 64, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 6, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 6, 6, 2, 3, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 132, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 130, 0, 0, 0, 0 },
     { 0, 4, 8, 1, 56, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 2, 2, 1, 58, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 136, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 134, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 3, 1, 1, -1, 0, 0, 0, 0 },
@@ -6132,7 +6099,7 @@ const LiftOp gLiftOps[] = {
     { 0, 4, 4, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 360, 1, 1, -1, 0, 0, 0, 0 },
     { 1, 360, 360, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
-    { 1, 364, 368, 4, 1, 4, 8, 146, 0, 0, 0, 0 },
+    { 1, 364, 368, 4, 1, 4, 8, 144, 0, 0, 0, 0 },
     { 0, 368, 376, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
@@ -6150,23 +6117,23 @@ const LiftOp gLiftOps[] = {
     { 1, 720, 720, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 0, 724, 728, 2, 14, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 7, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 154, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 152, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 116, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 116, 116, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 120, 120, 1, 8, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 128, 128, 0, 2, 4, 4, 127, 0, 0, 0, 0 },
+    { 4, 128, 128, 0, 2, 4, 4, 125, 0, 0, 0, 0 },
     { 0, 136, 136, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 156, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 154, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 1, 4, 8, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 4, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 8, 8, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 20, 20, 0, 256, 8, 8, 157, 0, 0, 0, 0 },
+    { 4, 20, 20, 0, 256, 8, 8, 155, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 10, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 20, 20, 1, 40, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 60, 60, 0, 4, 4, 4, 127, 0, 0, 0, 0 },
-    { 4, 76, 76, 0, 16, 100, 100, 160, 0, 0, 0, 0 },
+    { 4, 60, 60, 0, 4, 4, 4, 125, 0, 0, 0, 0 },
+    { 4, 76, 76, 0, 16, 100, 100, 158, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 26, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 52, 52, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 56, 56, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
@@ -6177,7 +6144,7 @@ const LiftOp gLiftOps[] = {
     { 0, 88, 88, 2, 4, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 96, 96, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 4, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 163, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 161, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 4, 2, 2, -1, 0, 0, 0, 0 },
     { 1, 8, 8, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 0, 12, 16, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
@@ -6194,13 +6161,13 @@ const LiftOp gLiftOps[] = {
     { 0, 0, 0, 2, 12, 2, 2, -1, 0, 0, 0, 0 },
     { 1, 24, 24, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 1, 28, 32, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
-    { 1, 32, 40, 4, 1, 4, 8, 168, 0, 0, 0, 0 },
+    { 1, 32, 40, 4, 1, 4, 8, 166, 0, 0, 0, 0 },
     { 0, 36, 48, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 52, 64, 0, 16, 40, 40, 169, 0, 0, 0, 0 },
+    { 4, 52, 64, 0, 16, 40, 40, 167, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 18, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 36, 36, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 168, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 166, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 8, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 8, 8, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 10, 10, 1, 18, 1, 1, -1, 0, 0, 0, 0 },
@@ -6211,11 +6178,11 @@ const LiftOp gLiftOps[] = {
     { 0, 0, 0, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 1, 108, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 6, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 176, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 174, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 2, 2, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 1, 40, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 178, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 176, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 8, 1, 1, -1, 0, 0, 0, 0 },
     { 1, 8, 8, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 3, 1, 1, -1, 0, 0, 0, 0 },
@@ -6229,28 +6196,28 @@ const LiftOp gLiftOps[] = {
     { 2, 12, 24, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 2, 16, 32, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 2, 20, 40, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 185, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 183, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 12, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 12, 12, 0, 2, 16, 16, 186, 0, 0, 0, 0 },
+    { 4, 12, 12, 0, 2, 16, 16, 184, 0, 0, 0, 0 },
     { 0, 44, 44, 1, 20, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 64, 64, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 68, 68, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 70, 70, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 72, 72, 1, 92, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 164, 168, 0, 2, 96, 104, 187, 0, 0, 0, 0 },
+    { 4, 164, 168, 0, 2, 96, 104, 185, 0, 0, 0, 0 },
     { 0, 356, 376, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 364, 384, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 8, 8, 1, 8, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 188, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 186, 0, 0, 0, 0 },
     { 0, 4, 8, 1, 1, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 5, 9, 1, 91, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 12, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 12, 12, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 16, 16, 4, 1, 4, 8, 189, 0, 0, 0, 0 },
+    { 1, 16, 16, 4, 1, 4, 8, 187, 0, 0, 0, 0 },
     { 0, 20, 24, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 187, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 185, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 7, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 1, 4, 8, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
@@ -6261,34 +6228,34 @@ const LiftOp gLiftOps[] = {
     { 0, 1, 1, 1, 11, 1, 1, -1, 0, 0, 0, 0 },
     { 1, 0, 0, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
     { 0, 4, 8, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 52, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 48, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 6, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 12, 12, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 16, 16, 1, 10, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 26, 26, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 28, 28, 1, 8, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 36, 36, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 198, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 196, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 1, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 1, 1, 1, 7, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 8, 8, 0, 2, 44, 44, 199, 0, 0, 0, 0 },
+    { 4, 8, 8, 0, 2, 44, 44, 197, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 16, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 16, 16, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 20, 20, 1, 24, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 17, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 202, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 13, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 200, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 12, 12, 1, 1, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 13, 13, 1, 3, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 16, 16, 0, 8, 68, 68, 203, 0, 0, 0, 0 },
+    { 4, 16, 16, 0, 8, 68, 68, 201, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 68, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 205, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 203, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 2, 2, 2, 3, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 207, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 205, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 2, 2, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 209, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 207, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 4, 2, 2, -1, 0, 0, 0, 0 },
     { 1, 8, 8, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 0, 12, 16, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
@@ -6313,7 +6280,7 @@ const LiftOp gLiftOps[] = {
     { 0, 12, 12, 2, 8, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 28, 28, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 40, 40, 1, 364, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 214, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 212, 0, 0, 0, 0 },
     { 1, 0, 0, 4, 6, 4, 8, -1, 0, 0, 0, 0 },
     { 0, 24, 48, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 28, 52, 1, 1, 1, 1, -1, 0, 0, 0, 0 },
@@ -6331,10 +6298,10 @@ const LiftOp gLiftOps[] = {
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 1, 17, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 24, 24, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 32, 32, 4, 1, 4, 8, 219, 0, 0, 0, 0 },
+    { 1, 32, 32, 4, 1, 4, 8, 217, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 15, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 222, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 11, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 220, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 1, 4, 8, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
     { 0, 8, 16, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
@@ -6343,12 +6310,12 @@ const LiftOp gLiftOps[] = {
     { 0, 22, 30, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 24, 32, 2, 35, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 94, 102, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 96, 104, 4, 1, 4, 8, 18, 0, 0, 0, 0 },
+    { 1, 96, 104, 4, 1, 4, 8, 14, 0, 0, 0, 0 },
     { 0, 100, 112, 2, 7, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 114, 126, 1, 6, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 120, 132, 4, 5, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 140, 152, 2, 135, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 224, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 222, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 96, 1, 1, -1, 0, 0, 0, 0 },
     { 5, 0, 0, 4, 1, 4, 4, -1, 0, 0, 1, 0 },
     { 5, 0, 0, 4, 1, 4, 4, -1, 1, 1, 1, 0 },
@@ -6364,7 +6331,7 @@ const LiftOp gLiftOps[] = {
     { 0, 0, 0, 2, 4, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 8, 8, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 12, 12, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 230, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 228, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 32, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 32, 32, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 34, 34, 1, 3, 1, 1, -1, 0, 0, 0, 0 },
@@ -6376,15 +6343,15 @@ const LiftOp gLiftOps[] = {
     { 0, 10, 10, 1, 8, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 18, 18, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 20, 20, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 24, 24, 0, 16, 24, 24, 232, 0, 0, 0, 0 },
+    { 4, 24, 24, 0, 16, 24, 24, 230, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 6, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 234, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 232, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 2, 5, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 14, 14, 1, 26, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 236, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 234, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 331, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 13, 4, 4, 238, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 13, 4, 4, 236, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 16, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 16, 1, 1, -1, 0, 0, 0, 0 },
@@ -6395,16 +6362,16 @@ const LiftOp gLiftOps[] = {
     { 0, 8, 8, 1, 12, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 20, 20, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 24, 24, 1, 28, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 18, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 14, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 1, 4, 8, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
-    { 1, 8, 16, 4, 1, 4, 8, 18, 0, 0, 0, 0 },
+    { 1, 8, 16, 4, 1, 4, 8, 14, 0, 0, 0, 0 },
     { 0, 12, 24, 2, 4, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 20, 32, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 7, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 3, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 248, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 246, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 2, 2, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 1, 44, 1, 1, -1, 0, 0, 0, 0 },
@@ -6413,11 +6380,11 @@ const LiftOp gLiftOps[] = {
     { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 17, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 7, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 254, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 252, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 64, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 64, 64, 4, 6, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 257, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 255, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 8, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 8, 8, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 13, 4, 4, -1, 0, 0, 0, 0 },
@@ -6425,25 +6392,25 @@ const LiftOp gLiftOps[] = {
     { 0, 0, 0, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 2, 2, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 1, 4, 8, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 11, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 2, 2, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 8, 8, 1, 8, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 262, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 260, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 8, 8, 0, 4, 8, 8, 265, 0, 0, 0, 0 },
+    { 4, 8, 8, 0, 4, 8, 8, 263, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 4, 16, 16, 28, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 4, 16, 16, 24, 0, 0, 0, 0 },
     { 0, 0, 0, 8, 3, 8, 8, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 8, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 3, 4, 4, 271, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 3, 4, 4, 269, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 12, 12, 0, 4, 12, 12, 26, 0, 0, 0, 0 },
+    { 4, 12, 12, 0, 4, 12, 12, 22, 0, 0, 0, 0 },
     { 0, 60, 60, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 10, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 10, 10, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
@@ -6453,12 +6420,12 @@ const LiftOp gLiftOps[] = {
     { 0, 0, 0, 4, 6, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 24, 24, 1, 8, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 32, 32, 4, 8, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 64, 64, 4, 1, 4, 8, 276, 0, 0, 0, 0 },
+    { 1, 64, 64, 4, 1, 4, 8, 274, 0, 0, 0, 0 },
     { 0, 68, 72, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 12, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 12, 12, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 28, 28, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 32, 32, 4, 1, 4, 8, 275, 0, 0, 0, 0 },
+    { 1, 32, 32, 4, 1, 4, 8, 273, 0, 0, 0, 0 },
     { 0, 36, 40, 1, 3, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 39, 43, 1, 27, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 66, 70, 2, 3, 2, 2, -1, 0, 0, 0, 0 },
@@ -6504,10 +6471,10 @@ const LiftOp gLiftOps[] = {
     { 0, 80, 80, 1, 20, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 100, 100, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 6, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 60, 16, 16, 288, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 60, 16, 16, 286, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 60, 16, 16, 12, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 60, 16, 16, 8, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 20, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 20, 20, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 24, 24, 1, 6, 1, 1, -1, 0, 0, 0, 0 },
@@ -6521,7 +6488,7 @@ const LiftOp gLiftOps[] = {
     { 0, 56, 56, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 60, 60, 1, 300, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 180, 2, 2, -1, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 60, 360, 360, 290, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 60, 360, 360, 288, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 48, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 48, 48, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 60, 60, 1, 300, 1, 1, -1, 0, 0, 0, 0 },
@@ -6555,7 +6522,7 @@ const LiftOp gLiftOps[] = {
     { 0, 0, 0, 4, 6, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 7, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 20, 360, 360, 302, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 20, 360, 360, 300, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 20, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 20, 20, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 24, 24, 1, 6, 1, 1, -1, 0, 0, 0, 0 },
@@ -6567,8 +6534,8 @@ const LiftOp gLiftOps[] = {
     { 0, 36, 36, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 48, 48, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 60, 60, 1, 300, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 40, 360, 360, 302, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 20, 24, 24, 306, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 40, 360, 360, 300, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 20, 24, 24, 304, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 8, 8, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 12, 12, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
@@ -6606,7 +6573,7 @@ const LiftOp gLiftOps[] = {
     { 0, 184, 184, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 196, 196, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 208, 208, 4, 5, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 228, 228, 0, 2, 20, 20, 312, 0, 0, 0, 0 },
+    { 4, 228, 228, 0, 2, 20, 20, 310, 0, 0, 0, 0 },
     { 0, 268, 268, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 20, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 17, 4, 4, -1, 0, 0, 0, 0 },
@@ -6624,7 +6591,7 @@ const LiftOp gLiftOps[] = {
     { 0, 140, 140, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 8, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 4, 8, 4, 1, 4, 8, 10, 0, 0, 0, 0 },
+    { 1, 4, 8, 4, 1, 4, 8, 6, 0, 0, 0, 0 },
     { 0, 8, 16, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 20, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 20, 20, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
@@ -6633,25 +6600,25 @@ const LiftOp gLiftOps[] = {
     { 0, 0, 0, 1, 20, 1, 1, -1, 0, 0, 0, 0 },
     { 1, 20, 24, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
     { 1, 24, 32, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 3, 32, 48, 325, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 3, 32, 48, 323, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 4, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 8, 8, 1, 8, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 16, 16, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 1, 20, 24, 4, 3, 4, 8, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 4, 4, 0, 4, 8, 8, 29, 0, 0, 0, 0 },
+    { 4, 4, 4, 0, 4, 8, 8, 25, 0, 0, 0, 0 },
     { 0, 36, 36, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 52, 52, 1, 16, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 68, 68, 0, 4, 8, 8, 29, 0, 0, 0, 0 },
+    { 4, 68, 68, 0, 4, 8, 8, 25, 0, 0, 0, 0 },
     { 0, 100, 100, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 116, 116, 0, 4, 8, 8, 29, 0, 0, 0, 0 },
-    { 4, 148, 148, 0, 4, 8, 8, 29, 0, 0, 0, 0 },
+    { 4, 116, 116, 0, 4, 8, 8, 25, 0, 0, 0, 0 },
+    { 4, 148, 148, 0, 4, 8, 8, 25, 0, 0, 0, 0 },
     { 0, 180, 180, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 196, 196, 4, 5, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 216, 216, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 232, 232, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 248, 248, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 264, 264, 0, 4, 28, 28, 327, 0, 0, 0, 0 },
+    { 4, 264, 264, 0, 4, 28, 28, 325, 0, 0, 0, 0 },
     { 0, 376, 376, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 392, 392, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 408, 408, 1, 20, 1, 1, -1, 0, 0, 0, 0 },
@@ -6660,7 +6627,7 @@ const LiftOp gLiftOps[] = {
     { 0, 3608, 3608, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 3624, 3624, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 3640, 3640, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 3656, 3656, 0, 4, 2, 2, 53, 0, 0, 0, 0 },
+    { 4, 3656, 3656, 0, 4, 2, 2, 49, 0, 0, 0, 0 },
     { 0, 3664, 3664, 1, 12, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 3676, 3676, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 3680, 3680, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
@@ -6668,13 +6635,13 @@ const LiftOp gLiftOps[] = {
     { 0, 3692, 3692, 1, 8, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 3700, 3700, 2, 4, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 3708, 3708, 1, 8, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 3716, 3716, 0, 3, 20, 20, 328, 0, 0, 0, 0 },
+    { 4, 3716, 3716, 0, 3, 20, 20, 326, 0, 0, 0, 0 },
     { 0, 3776, 3776, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 3780, 3780, 1, 1980, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 5760, 5760, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 5764, 5764, 0, 4, 8, 8, 29, 0, 0, 0, 0 },
+    { 4, 5764, 5764, 0, 4, 8, 8, 25, 0, 0, 0, 0 },
     { 0, 5796, 5796, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 5800, 5800, 0, 5, 8, 8, 29, 0, 0, 0, 0 },
+    { 4, 5800, 5800, 0, 5, 8, 8, 25, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 8, 8, 4, 5, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 5, 4, 4, -1, 0, 0, 0, 0 },
@@ -6686,18 +6653,18 @@ const LiftOp gLiftOps[] = {
     { 0, 28, 28, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 20, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 20, 24, 4, 1, 4, 8, 333, 0, 0, 0, 0 },
-    { 1, 24, 32, 4, 1, 4, 8, 334, 0, 0, 0, 0 },
+    { 1, 20, 24, 4, 1, 4, 8, 331, 0, 0, 0, 0 },
+    { 1, 24, 32, 4, 1, 4, 8, 332, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 84, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 84, 84, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 96, 96, 1, 300, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 16, 16, 1, 6, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 22, 22, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 5, 8, 8, 142, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 5, 8, 8, 140, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 20, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 20, 24, 4, 1, 4, 8, 337, 0, 0, 0, 0 },
-    { 1, 24, 32, 4, 1, 4, 8, 338, 0, 0, 0, 0 },
+    { 1, 20, 24, 4, 1, 4, 8, 335, 0, 0, 0, 0 },
+    { 1, 24, 32, 4, 1, 4, 8, 336, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 84, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 84, 84, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 96, 96, 1, 300, 1, 1, -1, 0, 0, 0, 0 },
@@ -6709,7 +6676,7 @@ const LiftOp gLiftOps[] = {
     { 0, 0, 0, 4, 13, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
     { 1, 0, 0, 4, 1, 4, 8, 2, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 100, 12, 24, 345, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 100, 12, 24, 343, 0, 0, 0, 0 },
     { 0, 1200, 2400, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 1, 4, 8, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
@@ -6725,8 +6692,9 @@ const LiftOp gLiftOps[] = {
     { 0, 9, 9, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 13, 13, 1, 8, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 24, 24, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 32, 32, 4, 1, 4, 8, 350, 0, 0, 0, 0 },
-    { 0, 0, 0, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
+    { 1, 32, 32, 4, 1, 4, 8, 348, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
+    { 1, 4, 8, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 8, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 8, 8, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
@@ -6736,8 +6704,8 @@ const LiftOp gLiftOps[] = {
     { 0, 0, 0, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 12, 12, 1, 1, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 14, 12, 12, 26, 0, 0, 0, 0 },
-    { 4, 168, 168, 0, 14, 6, 6, 246, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 14, 12, 12, 22, 0, 0, 0, 0 },
+    { 4, 168, 168, 0, 14, 6, 6, 244, 0, 0, 0, 0 },
     { 0, 252, 252, 4, 14, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 6, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 6, 6, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
@@ -6752,15 +6720,15 @@ const LiftOp gLiftOps[] = {
     { 0, 4, 4, 1, 64, 1, 1, -1, 0, 0, 0, 0 },
     { 1, 0, 0, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
     { 0, 4, 8, 1, 64, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 10, 420, 472, 361, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 10, 420, 472, 359, 0, 0, 0, 0 },
     { 0, 4200, 4720, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 4204, 4724, 1, 7, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 362, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 360, 0, 0, 0, 0 },
     { 0, 4, 8, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 8, 16, 4, 1, 4, 8, 365, 0, 0, 0, 0 },
-    { 1, 12, 24, 4, 1, 4, 8, 365, 0, 0, 0, 0 },
-    { 1, 16, 32, 4, 1, 4, 8, 366, 0, 0, 0, 0 },
-    { 1, 20, 40, 4, 1, 4, 8, 368, 0, 0, 0, 0 },
+    { 1, 8, 16, 4, 1, 4, 8, 363, 0, 0, 0, 0 },
+    { 1, 12, 24, 4, 1, 4, 8, 363, 0, 0, 0, 0 },
+    { 1, 16, 32, 4, 1, 4, 8, 364, 0, 0, 0, 0 },
+    { 1, 20, 40, 4, 1, 4, 8, 366, 0, 0, 0, 0 },
     { 0, 24, 48, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 28, 56, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 32, 60, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
@@ -6768,14 +6736,14 @@ const LiftOp gLiftOps[] = {
     { 0, 40, 68, 4, 6, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 64, 92, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 68, 96, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 72, 104, 4, 1, 4, 8, 110, 0, 0, 0, 0 },
+    { 1, 72, 104, 4, 1, 4, 8, 108, 0, 0, 0, 0 },
     { 0, 76, 112, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 84, 120, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 86, 122, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 88, 128, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 92, 136, 4, 1, 4, 8, 370, 0, 0, 0, 0 },
+    { 1, 92, 136, 4, 1, 4, 8, 368, 0, 0, 0, 0 },
     { 0, 96, 144, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
-    { 4, 100, 152, 0, 4, 16, 16, 47, 0, 0, 0, 0 },
+    { 4, 100, 152, 0, 4, 16, 16, 40, 0, 0, 0, 0 },
     { 0, 164, 216, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 168, 220, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 172, 224, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
@@ -6803,76 +6771,76 @@ const LiftOp gLiftOps[] = {
     { 1, 24, 48, 4, 2, 4, 8, -1, 0, 0, 0, 0 },
     { 0, 32, 64, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 36, 68, 4, 5, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 56, 88, 4, 1, 4, 8, 363, 0, 0, 0, 0 },
+    { 1, 56, 88, 4, 1, 4, 8, 361, 0, 0, 0, 0 },
     { 1, 60, 96, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 1, 64, 104, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 1, 68, 112, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 0, 72, 120, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 74, 122, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 76, 124, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
-    { 4, 80, 128, 0, 4, 32, 56, 364, 0, 0, 0, 0 },
+    { 4, 80, 128, 0, 4, 32, 56, 362, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 6, 6, 1, 6, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 12, 16, 4, 1, 4, 8, 15, 0, 0, 0, 0 },
-    { 1, 16, 24, 4, 1, 4, 8, 15, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 64, 0, 0, 0, 0 },
-    { 1, 4, 8, 4, 1, 4, 8, 64, 0, 0, 0, 0 },
+    { 1, 12, 16, 4, 1, 4, 8, 11, 0, 0, 0, 0 },
+    { 1, 16, 24, 4, 1, 4, 8, 11, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 60, 0, 0, 0, 0 },
+    { 1, 4, 8, 4, 1, 4, 8, 60, 0, 0, 0, 0 },
     { 0, 8, 16, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 20, 32, 4, 1, 4, 8, 67, 0, 0, 0, 0 },
+    { 1, 20, 32, 4, 1, 4, 8, 63, 0, 0, 0, 0 },
     { 1, 24, 40, 4, 2, 4, 8, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 4, 8, 4, 1, 4, 8, 365, 0, 0, 0, 0 },
-    { 1, 8, 16, 4, 1, 4, 8, 365, 0, 0, 0, 0 },
-    { 1, 12, 24, 4, 1, 4, 8, 366, 0, 0, 0, 0 },
-    { 1, 16, 32, 4, 1, 4, 8, 368, 0, 0, 0, 0 },
-    { 0, 20, 40, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 4, 4, 8, 367, 0, 0, 0, 0 },
+    { 1, 4, 8, 4, 1, 4, 8, 363, 0, 0, 0, 0 },
+    { 1, 8, 16, 4, 1, 4, 8, 363, 0, 0, 0, 0 },
+    { 1, 12, 24, 4, 1, 4, 8, 364, 0, 0, 0, 0 },
     { 1, 16, 32, 4, 1, 4, 8, 366, 0, 0, 0, 0 },
-    { 1, 20, 40, 4, 1, 4, 8, 368, 0, 0, 0, 0 },
+    { 0, 20, 40, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 4, 4, 8, 365, 0, 0, 0, 0 },
+    { 1, 16, 32, 4, 1, 4, 8, 364, 0, 0, 0, 0 },
+    { 1, 20, 40, 4, 1, 4, 8, 366, 0, 0, 0, 0 },
     { 0, 24, 48, 1, 16, 1, 1, -1, 0, 0, 0, 0 },
     { 2, 40, 64, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 4, 4, 8, 367, 0, 0, 0, 0 },
-    { 1, 16, 32, 4, 1, 4, 8, 366, 0, 0, 0, 0 },
-    { 1, 20, 40, 4, 1, 4, 8, 368, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 4, 4, 8, 365, 0, 0, 0, 0 },
+    { 1, 16, 32, 4, 1, 4, 8, 364, 0, 0, 0, 0 },
+    { 1, 20, 40, 4, 1, 4, 8, 366, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 3, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 8, 8, 1, 16, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 24, 24, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 36, 40, 4, 1, 4, 8, 369, 0, 0, 0, 0 },
+    { 1, 36, 40, 4, 1, 4, 8, 367, 0, 0, 0, 0 },
     { 0, 40, 48, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 44, 52, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 46, 54, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 48, 56, 4, 1, 4, 8, 64, 0, 0, 0, 0 },
-    { 1, 52, 64, 4, 1, 4, 8, 64, 0, 0, 0, 0 },
+    { 1, 48, 56, 4, 1, 4, 8, 60, 0, 0, 0, 0 },
+    { 1, 52, 64, 4, 1, 4, 8, 60, 0, 0, 0, 0 },
     { 0, 56, 72, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 68, 88, 4, 1, 4, 8, 67, 0, 0, 0, 0 },
+    { 1, 68, 88, 4, 1, 4, 8, 63, 0, 0, 0, 0 },
     { 1, 72, 96, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 0, 76, 104, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 80, 112, 4, 1, 4, 8, 64, 0, 0, 0, 0 },
-    { 1, 84, 120, 4, 1, 4, 8, 64, 0, 0, 0, 0 },
+    { 1, 80, 112, 4, 1, 4, 8, 60, 0, 0, 0, 0 },
+    { 1, 84, 120, 4, 1, 4, 8, 60, 0, 0, 0, 0 },
     { 0, 88, 128, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 100, 144, 4, 1, 4, 8, 67, 0, 0, 0, 0 },
+    { 1, 100, 144, 4, 1, 4, 8, 63, 0, 0, 0, 0 },
     { 1, 104, 152, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 0, 108, 160, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 2, 2, 1, 6, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 8, 8, 4, 1, 4, 8, 367, 0, 0, 0, 0 },
+    { 1, 8, 8, 4, 1, 4, 8, 365, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 2, 2, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 2, 4, 2, 2, -1, 0, 0, 0, 0 },
     { 1, 12, 16, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 1, 16, 24, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 361, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 45, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 359, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 37, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 4, 27, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 4, 8, 4, 1, 4, 8, 365, 0, 0, 0, 0 },
-    { 1, 8, 16, 4, 1, 4, 8, 365, 0, 0, 0, 0 },
-    { 1, 12, 24, 4, 1, 4, 8, 366, 0, 0, 0, 0 },
-    { 1, 16, 32, 4, 1, 4, 8, 368, 0, 0, 0, 0 },
+    { 1, 4, 8, 4, 1, 4, 8, 363, 0, 0, 0, 0 },
+    { 1, 8, 16, 4, 1, 4, 8, 363, 0, 0, 0, 0 },
+    { 1, 12, 24, 4, 1, 4, 8, 364, 0, 0, 0, 0 },
+    { 1, 16, 32, 4, 1, 4, 8, 366, 0, 0, 0, 0 },
     { 0, 20, 40, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 24, 48, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 28, 52, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
@@ -6880,14 +6848,14 @@ const LiftOp gLiftOps[] = {
     { 0, 36, 60, 4, 6, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 60, 84, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 64, 88, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 68, 96, 4, 1, 4, 8, 110, 0, 0, 0, 0 },
+    { 1, 68, 96, 4, 1, 4, 8, 108, 0, 0, 0, 0 },
     { 0, 72, 104, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 80, 112, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 82, 114, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 84, 120, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 88, 128, 4, 1, 4, 8, 370, 0, 0, 0, 0 },
+    { 1, 88, 128, 4, 1, 4, 8, 368, 0, 0, 0, 0 },
     { 0, 92, 136, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
-    { 4, 96, 144, 0, 4, 16, 16, 47, 0, 0, 0, 0 },
+    { 4, 96, 144, 0, 4, 16, 16, 40, 0, 0, 0, 0 },
     { 0, 160, 208, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 164, 212, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 168, 216, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
@@ -6914,7 +6882,7 @@ const LiftOp gLiftOps[] = {
     { 0, 14, 14, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 18, 18, 1, 3, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 21, 21, 1, 3, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 381, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 379, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 32, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 32, 32, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 36, 36, 1, 8, 1, 1, -1, 0, 0, 0, 0 },
@@ -6928,7 +6896,7 @@ const LiftOp gLiftOps[] = {
     { 0, 0, 0, 2, 4, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 4, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 5, 8, 8, 387, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 5, 8, 8, 385, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 8, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 57408, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 57408, 57408, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
@@ -6947,58 +6915,58 @@ const LiftOp gLiftOps[] = {
     { 0, 0, 0, 2, 13, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 8, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 400, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 398, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 4, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 8, 8, 4, 8, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 40, 40, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 44, 48, 4, 1, 4, 8, 228, 0, 0, 0, 0 },
+    { 1, 44, 48, 4, 1, 4, 8, 226, 0, 0, 0, 0 },
     { 0, 48, 56, 1, 6, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 54, 62, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 56, 64, 0, 400, 16, 16, 401, 0, 0, 0, 0 },
+    { 4, 56, 64, 0, 400, 16, 16, 399, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 4, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 403, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 401, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 3, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 6, 6, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 8, 8, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 12, 16, 4, 1, 4, 8, 228, 0, 0, 0, 0 },
-    { 1, 16, 24, 4, 1, 4, 8, 11, 0, 0, 0, 0 },
-    { 4, 20, 32, 0, 16, 448, 448, 404, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 16, 28, 28, 405, 0, 0, 0, 0 },
+    { 1, 12, 16, 4, 1, 4, 8, 226, 0, 0, 0, 0 },
+    { 1, 16, 24, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
+    { 4, 20, 32, 0, 16, 448, 448, 402, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 16, 28, 28, 403, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 6, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 24, 24, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 407, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 405, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 3, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 6, 6, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 8, 8, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 12, 16, 4, 1, 4, 8, 228, 0, 0, 0, 0 },
-    { 1, 16, 24, 4, 1, 4, 8, 11, 0, 0, 0, 0 },
-    { 4, 20, 32, 0, 16, 512, 512, 408, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 16, 32, 32, 409, 0, 0, 0, 0 },
+    { 1, 12, 16, 4, 1, 4, 8, 226, 0, 0, 0, 0 },
+    { 1, 16, 24, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
+    { 4, 20, 32, 0, 16, 512, 512, 406, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 16, 32, 32, 407, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 6, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 24, 24, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 28, 28, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 411, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 409, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 3, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 6, 6, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 8, 8, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 12, 16, 4, 1, 4, 8, 228, 0, 0, 0, 0 },
-    { 1, 16, 24, 4, 1, 4, 8, 11, 0, 0, 0, 0 },
-    { 4, 20, 32, 0, 16, 448, 448, 404, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 413, 0, 0, 0, 0 },
+    { 1, 12, 16, 4, 1, 4, 8, 226, 0, 0, 0, 0 },
+    { 1, 16, 24, 4, 1, 4, 8, 7, 0, 0, 0, 0 },
+    { 4, 20, 32, 0, 16, 448, 448, 402, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 411, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 5, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 10, 10, 1, 3, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 16, 16, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 24, 24, 4, 1, 4, 8, 228, 0, 0, 0, 0 },
+    { 1, 24, 24, 4, 1, 4, 8, 226, 0, 0, 0, 0 },
     { 0, 28, 32, 1, 28, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 56, 64, 0, 10, 80, 80, 414, 0, 0, 0, 0 },
+    { 4, 56, 64, 0, 10, 80, 80, 412, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 1, 1, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 8, 8, 4, 10, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 48, 48, 0, 2, 16, 16, 228, 0, 0, 0, 0 },
+    { 4, 48, 48, 0, 2, 16, 16, 226, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 5, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 417, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 365, 64, 64, 46, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 2, 4, 4, 116, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 415, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 365, 64, 64, 39, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 2, 4, 4, 114, 0, 0, 0, 0 },
     { 0, 8, 8, 1, 3, 1, 1, -1, 0, 0, 0, 0 },
     { 1, 0, 0, 4, 2, 4, 8, 0, 0, 0, 0, 0 },
     { 0, 8, 16, 1, 8, 1, 1, -1, 0, 0, 0, 0 },
@@ -7010,10 +6978,10 @@ const LiftOp gLiftOps[] = {
     { 0, 10, 10, 1, 3, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 16, 16, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 28, 28, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
-    { 1, 32, 32, 4, 1, 4, 8, 228, 0, 0, 0, 0 },
+    { 1, 32, 32, 4, 1, 4, 8, 226, 0, 0, 0, 0 },
     { 0, 36, 40, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 48, 52, 1, 16, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 64, 68, 0, 10, 80, 80, 422, 0, 0, 0, 0 },
+    { 4, 64, 68, 0, 10, 80, 80, 420, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 1, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 4, 4, 4, 19, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
@@ -7027,19 +6995,19 @@ const LiftOp gLiftOps[] = {
     { 0, 1, 1, 1, 6, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 7, 7, 1, 9, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 16, 16, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 4, 20, 20, 0, 7, 16, 16, 426, 0, 0, 0, 0 },
+    { 4, 20, 20, 0, 7, 16, 16, 424, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 3, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 3, 3, 1, 9, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 12, 12, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 428, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 426, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 9, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 9, 9, 1, 67, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 76, 76, 0, 6, 88, 88, 429, 0, 0, 0, 0 },
+    { 4, 76, 76, 0, 6, 88, 88, 427, 0, 0, 0, 0 },
     { 0, 604, 604, 1, 644, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 88, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 2, 2, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
-    { 4, 4, 8, 0, 18, 8, 16, 431, 0, 0, 0, 0 },
+    { 4, 4, 8, 0, 18, 8, 16, 429, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 1, 1, 1, -1, 0, 0, 0, 0 },
     { 1, 4, 8, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
     { 1, 0, 0, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
@@ -7048,8 +7016,8 @@ const LiftOp gLiftOps[] = {
     { 0, 4, 4, 4, 2, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 12, 12, 2, 2, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 16, 16, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 1, 20, 24, 4, 1, 4, 8, 432, 0, 0, 0, 0 },
-    { 1, 0, 0, 4, 1, 4, 8, 432, 0, 0, 0, 0 },
+    { 1, 20, 24, 4, 1, 4, 8, 430, 0, 0, 0, 0 },
+    { 1, 0, 0, 4, 1, 4, 8, 430, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 2, 2, 1, 100, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 102, 102, 1, 80, 1, 1, -1, 0, 0, 0, 0 },
@@ -7076,11 +7044,11 @@ const LiftOp gLiftOps[] = {
     { 0, 0, 0, 2, 15, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 16, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 40, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 0, 0, 0, 6, 6, 6, 445, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 6, 6, 6, 443, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 2, 2, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 12, 1, 1, -1, 0, 0, 0, 0 },
-    { 4, 12, 12, 0, 6, 6, 6, 445, 0, 0, 0, 0 },
+    { 4, 12, 12, 0, 6, 6, 6, 443, 0, 0, 0, 0 },
     { 0, 48, 48, 1, 2, 1, 1, -1, 0, 0, 0, 0 },
 };
 
@@ -7091,101 +7059,97 @@ const LiftSym gLiftSyms[] = {
     { 0x800871D0, 0x8, 1, 1, 0, 0, 0x87DD0, D_800871D0 }, // D_800871D0
     { 0x800871F0, 0x4, 1, 2, 0, 0, 0x87DF0, D_800871F0 }, // D_800871F0
     { 0x800871F4, 0xC, 3, 2, 0, 0, 0x87DF4, D_800871F4 }, // D_800871F4
-    { 0x80087200, 0x4, 1, 3, 0, 0, 0x87E00, D_80087200 }, // D_80087200
-    { 0x80087204, 0x4, 1, 3, 0, 0, 0x87E04, D_80087204 }, // D_80087204
-    { 0x80087208, 0x4, 1, 3, 0, 0, 0x87E08, D_80087208 }, // D_80087208
-    { 0x8008720C, 0x4, 1, 3, 0, 0, 0x87E0C, D_8008720C }, // D_8008720C
-    { 0x80087210, 0x4, 2, 7, 0, 0, 0x87E10, D_80087210 }, // D_80087210
-    { 0x80087214, 0xC, 6, 7, 0, 0, 0x87E14, D_80087214 }, // D_80087214
-    { 0x80087220, 0x10, 4, 8, 0, 0, 0x87E20, D_80087220 }, // D_80087220
-    { 0x80087230, 0x4, 1, 10, 0, 0, 0x87E30, D_80087230 }, // D_80087230
-    { 0x80087234, 0x4, 1, 10, 0, 0, 0x87E34, D_80087234 }, // D_80087234
-    { 0x80087238, 0x40, 1, 11, 0, 0, 0x87E38, D_80087238 }, // D_80087238
-    { 0x80087278, 0x10, 1, 13, 0, 0, 0x87E78, D_80087278 }, // D_80087278
-    { 0x80087288, 0x10, 1, 13, 0, 0, 0x87E88, D_80087288 }, // D_80087288
-    { 0x800872D8, 0x38, 7, 14, 0, 0, 0x87ED8, D_800872D8 }, // D_800872D8
-    { 0x80087310, 0x4, 1, 15, 0, 0, 0x87F10, D_80087310 }, // D_80087310
-    { 0x80087314, 0x4, 1, 16, 0, 0, 0x87F14, D_80087314 }, // D_80087314
-    { 0x80087318, 0x8, 2, 10, 0, 0, 0x87F18, D_80087318 }, // D_80087318
+    { 0x80087210, 0x4, 2, 3, 0, 0, 0x87E10, D_80087210 }, // D_80087210
+    { 0x80087214, 0xC, 6, 3, 0, 0, 0x87E14, D_80087214 }, // D_80087214
+    { 0x80087220, 0x10, 4, 4, 0, 0, 0x87E20, D_80087220 }, // D_80087220
+    { 0x80087230, 0x4, 1, 6, 0, 0, 0x87E30, D_80087230 }, // D_80087230
+    { 0x80087234, 0x4, 1, 6, 0, 0, 0x87E34, D_80087234 }, // D_80087234
+    { 0x80087238, 0x40, 1, 7, 0, 0, 0x87E38, D_80087238 }, // D_80087238
+    { 0x80087278, 0x10, 1, 9, 0, 0, 0x87E78, D_80087278 }, // D_80087278
+    { 0x80087288, 0x10, 1, 9, 0, 0, 0x87E88, D_80087288 }, // D_80087288
+    { 0x800872D8, 0x38, 7, 10, 0, 0, 0x87ED8, D_800872D8 }, // D_800872D8
+    { 0x80087310, 0x4, 1, 11, 0, 0, 0x87F10, D_80087310 }, // D_80087310
+    { 0x80087314, 0x4, 1, 12, 0, 0, 0x87F14, D_80087314 }, // D_80087314
+    { 0x80087318, 0x8, 2, 6, 0, 0, 0x87F18, D_80087318 }, // D_80087318
     { 0x80087320, 0x980, 2432, 0, 0, 0, 0x87F20, D_80087320 }, // D_80087320
     { 0x80087CA0, 0x100, 64, 2, 0, 0, 0x888A0, D_80087CA0 }, // D_80087CA0
-    { 0x80087DA0, 0x48, 18, 17, 0, 0, 0x889A0, D_80087DA0 }, // D_80087DA0
-    { 0x80087DE8, 0x18, 6, 10, 0, 0, 0x889E8, D_80087DE8 }, // D_80087DE8
-    { 0x80087E00, 0x20, 16, 18, 0, 0, 0x88A00, D_80087E00 }, // D_80087E00
-    { 0x80087E50, 0x1000, 1024, 19, 0, 0, 0x88A50, D_80087E50 }, // D_80087E50
-    { 0x80088E50, 0x4000, 4096, 19, 0, 0, 0x89A50, D_80088E50 }, // D_80088E50
-    { 0x8008CE50, 0x810, 1032, 7, 0, 0, 0x8DA50, D_8008CE50 }, // D_8008CE50
+    { 0x80087DA0, 0x48, 18, 13, 0, 0, 0x889A0, D_80087DA0 }, // D_80087DA0
+    { 0x80087DE8, 0x18, 6, 6, 0, 0, 0x889E8, D_80087DE8 }, // D_80087DE8
+    { 0x80087E00, 0x20, 16, 14, 0, 0, 0x88A00, D_80087E00 }, // D_80087E00
+    { 0x80087E50, 0x1000, 1024, 15, 0, 0, 0x88A50, D_80087E50 }, // D_80087E50
+    { 0x80088E50, 0x4000, 4096, 15, 0, 0, 0x89A50, D_80088E50 }, // D_80088E50
+    { 0x8008CE50, 0x810, 1032, 3, 0, 0, 0x8DA50, D_8008CE50 }, // D_8008CE50
     { 0x8008D660, 0x1F0, 496, 0, 0, 0, 0x8E260, D_8008D660 }, // D_8008D660
-    { 0x8008D850, 0x690, 840, 7, 0, 0, 0x8E450, D_8008D850 }, // D_8008D850
-    { 0x8008DEE0, 0x690, 840, 7, 0, 0, 0x8EAE0, D_8008DEE0 }, // D_8008DEE0
-    { 0x8008E778, 0x1C, 7, 20, 0, 0, 0x8F378, D_8008E778 }, // D_8008E778
-    { 0x8008E794, 0x200, 128, 19, 0, 0, 0x8F394, D_8008E794 }, // D_8008E794
-    { 0x8008E994, 0x200, 128, 19, 0, 0, 0x8F594, D_8008E994 }, // D_8008E994
-    { 0x8008EB94, 0x400, 256, 19, 0, 0, 0x8F794, D_8008EB94 }, // D_8008EB94
-    { 0x8008EF94, 0x200, 128, 19, 0, 0, 0x8FB94, D_8008EF94 }, // D_8008EF94
+    { 0x8008D850, 0x690, 840, 3, 0, 0, 0x8E450, D_8008D850 }, // D_8008D850
+    { 0x8008DEE0, 0x690, 840, 3, 0, 0, 0x8EAE0, D_8008DEE0 }, // D_8008DEE0
+    { 0x8008E778, 0x1C, 7, 16, 0, 0, 0x8F378, D_8008E778 }, // D_8008E778
+    { 0x8008E794, 0x200, 128, 15, 0, 0, 0x8F394, D_8008E794 }, // D_8008E794
+    { 0x8008E994, 0x200, 128, 15, 0, 0, 0x8F594, D_8008E994 }, // D_8008E994
+    { 0x8008EB94, 0x400, 256, 15, 0, 0, 0x8F794, D_8008EB94 }, // D_8008EB94
+    { 0x8008EF94, 0x200, 128, 15, 0, 0, 0x8FB94, D_8008EF94 }, // D_8008EF94
     { 0x8008F194, 0x30, 48, 0, 0, 0, 0x8FD94, D_8008F194 }, // D_8008F194
-    { 0x8008F1C4, 0x20, 1, 21, 0, 0, 0x8FDC4, D_8008F1C4 }, // D_8008F1C4
-    { 0x8008F1E4, 0x20, 1, 21, 0, 0, 0x8FDE4, D_8008F1E4 }, // D_8008F1E4
-    { 0x8008F204, 0x104, 130, 18, 0, 0, 0x8FE04, D_8008F204 }, // D_8008F204
-    { 0x8008F308, 0x1FC, 127, 19, 0, 0, 0x8FF08, D_8008F308 }, // D_8008F308
-    { 0x8008F508, 0x1FC, 127, 19, 0, 0, 0x90108, D_8008F508 }, // D_8008F508
-    { 0x8008F708, 0x1FC, 127, 19, 0, 0, 0x90308, D_8008F708 }, // D_8008F708
-    { 0x8008F904, 0x84, 33, 19, 0, 0, 0x90504, D_8008F904 }, // D_8008F904
+    { 0x8008F1C4, 0x20, 1, 17, 0, 0, 0x8FDC4, D_8008F1C4 }, // D_8008F1C4
+    { 0x8008F1E4, 0x20, 1, 17, 0, 0, 0x8FDE4, D_8008F1E4 }, // D_8008F1E4
+    { 0x8008F204, 0x104, 130, 14, 0, 0, 0x8FE04, D_8008F204 }, // D_8008F204
+    { 0x8008F308, 0x1FC, 127, 15, 0, 0, 0x8FF08, D_8008F308 }, // D_8008F308
+    { 0x8008F508, 0x1FC, 127, 15, 0, 0, 0x90108, D_8008F508 }, // D_8008F508
+    { 0x8008F708, 0x1FC, 127, 15, 0, 0, 0x90308, D_8008F708 }, // D_8008F708
+    { 0x8008F904, 0x84, 33, 15, 0, 0, 0x90504, D_8008F904 }, // D_8008F904
     { 0x8008F988, 0xB8, 184, 0, 0, 0, 0x90588, D_8008F988 }, // D_8008F988
-    { 0x8008FA40, 0x4, 1, 10, 0, 0, 0x90640, D_8008FA40 }, // D_8008FA40
-    { 0x8008FA44, 0x8, 2, 10, 0, 0, 0x90644, D_8008FA44 }, // D_8008FA44
+    { 0x8008FA40, 0x4, 1, 6, 0, 0, 0x90640, D_8008FA40 }, // D_8008FA40
+    { 0x8008FA44, 0x8, 2, 6, 0, 0, 0x90644, D_8008FA44 }, // D_8008FA44
     { 0x8008FA4C, 0x4, 1, 2, 0, 0, 0x9064C, D_8008FA4C }, // D_8008FA4C
     { 0x8008FA50, 0x4, 1, 2, 0, 0, 0x90650, D_8008FA50 }, // D_8008FA50
     { 0x8008FA54, 0x4, 1, 2, 0, 0, 0x90654, D_8008FA54 }, // D_8008FA54
     { 0x8008FA58, 0x18, 6, 2, 0, 0, 0x90658, D_8008FA58 }, // D_8008FA58
     { 0x8008FAA0, 0x4, 4, 0, 0, 0, 0x906A0, Audio_AiHdwrBugFlag }, // Audio_AiHdwrBugFlag
-    { 0x8008FAA4, 0x14, 10, 7, 0, 0, 0x906A4, D_8008FAA4 }, // D_8008FAA4
+    { 0x8008FAA4, 0x14, 10, 3, 0, 0, 0x906A4, D_8008FAA4 }, // D_8008FAA4
     { 0x8008FAB8, 0x160, 352, 0, 0, 0, 0x906B8, D_8008FAB8 }, // D_8008FAB8
-    { 0x8008FC18, 0x4, 1, 15, 0, 0, 0x90818, D_8008FC18 }, // D_8008FC18
-    { 0x8008FC1C, 0x4, 1, 15, 0, 0, 0x9081C, D_8008FC1C }, // D_8008FC1C
+    { 0x8008FC18, 0x4, 1, 11, 0, 0, 0x90818, D_8008FC18 }, // D_8008FC18
+    { 0x8008FC1C, 0x4, 1, 11, 0, 0, 0x9081C, D_8008FC1C }, // D_8008FC1C
     { 0x8008FC20, 0x470, 1136, 0, 0, 0, 0x90820, D_8008FC20 }, // D_8008FC20
-    { 0x80090090, 0x4, 1, 10, 0, 0, 0x90C90, D_80090090 }, // D_80090090
+    { 0x80090090, 0x4, 1, 6, 0, 0, 0x90C90, D_80090090 }, // D_80090090
     { 0x80090094, 0x4, 4, 0, 0, 0, 0x90C94, D_80090094 }, // D_80090094
-    { 0x80090098, 0x4, 1, 10, 0, 0, 0x90C98, D_80090098 }, // D_80090098
+    { 0x80090098, 0x4, 1, 6, 0, 0, 0x90C98, D_80090098 }, // D_80090098
     { 0x8009009C, 0x11C, 284, 0, 0, 0, 0x90C9C, D_8009009C }, // D_8009009C
     { 0x800901B8, 0x4, 1, 2, 0, 0, 0x90DB8, D_800901B8 }, // D_800901B8
     { 0x800901BC, 0x68, 104, 0, 0, 0, 0x90DBC, D_800901BC }, // D_800901BC
-    { 0x80090224, 0x4, 1, 10, 0, 0, 0x90E24, D_80090224 }, // D_80090224
-    { 0x80090228, 0x4, 1, 10, 0, 0, 0x90E28, D_80090228 }, // D_80090228
-    { 0x8009022C, 0x3F0, 252, 10, 0, 0, 0x90E2C, D_8009022C }, // D_8009022C
-    { 0x8009061C, 0x30, 3, 12, 0, 0, 0x9121C, D_8009061C }, // D_8009061C
-    { 0x8009064C, 0x4, 1, 19, 0, 0, 0x9124C, D_8009064C }, // D_8009064C
+    { 0x80090224, 0x4, 1, 6, 0, 0, 0x90E24, D_80090224 }, // D_80090224
+    { 0x80090228, 0x4, 1, 6, 0, 0, 0x90E28, D_80090228 }, // D_80090228
+    { 0x8009022C, 0x3F0, 252, 6, 0, 0, 0x90E2C, D_8009022C }, // D_8009022C
+    { 0x8009061C, 0x30, 3, 8, 0, 0, 0x9121C, D_8009061C }, // D_8009061C
+    { 0x8009064C, 0x4, 1, 15, 0, 0, 0x9124C, D_8009064C }, // D_8009064C
     { 0x80090650, 0x400, 1024, 0, 0, 0, 0x91250, D_80090650 }, // D_80090650
-    { 0x80090A50, 0x4, 1, 10, 0, 0, 0x91650, D_80090A50 }, // D_80090A50
+    { 0x80090A50, 0x4, 1, 6, 0, 0, 0x91650, D_80090A50 }, // D_80090A50
     { 0x80090A54, 0x4, 4, 0, 0, 0, 0x91654, D_80090A54 }, // D_80090A54
     { 0x80090A74, 0xC, 12, 0, 0, 0, 0x91674, D_80090A74 }, // D_80090A74
-    { 0x80090A80, 0x10, 4, 10, 0, 0, 0x91680, D_80090A80 }, // D_80090A80
+    { 0x80090A80, 0x10, 4, 6, 0, 0, 0x91680, D_80090A80 }, // D_80090A80
     { 0x80090A90, 0x14, 20, 0, 0, 0, 0x91690, D_80090A90 }, // D_80090A90
     { 0x80090AAC, 0x14, 20, 0, 0, 0, 0x916AC, D_80090AAC }, // D_80090AAC
     { 0x80090AC0, 0x10, 4, 2, 0, 0, 0x916C0, D_80090AC0 }, // D_80090AC0
     { 0x80090AD0, 0x8C, 140, 0, 0, 0, 0x916D0, D_80090AD0 }, // D_80090AD0
-    { 0x80090B5C, 0x4, 1, 10, 0, 0, 0x9175C, D_80090B5C }, // D_80090B5C
-    { 0x80090B60, 0x4, 1, 10, 0, 0, 0x91760, D_80090B60 }, // D_80090B60
+    { 0x80090B5C, 0x4, 1, 6, 0, 0, 0x9175C, D_80090B5C }, // D_80090B5C
+    { 0x80090B60, 0x4, 1, 6, 0, 0, 0x91760, D_80090B60 }, // D_80090B60
     { 0x80090B64, 0x8, 8, 0, 0, 0, 0x91764, D_80090B64 }, // D_80090B64
-    { 0x80090B6C, 0x4, 2, 7, 0, 0, 0x9176C, D_80090B6C }, // D_80090B6C
-    { 0x80090B70, 0x10, 8, 7, 0, 0, 0x91770, D_80090B70 }, // D_80090B70
+    { 0x80090B6C, 0x4, 2, 3, 0, 0, 0x9176C, D_80090B6C }, // D_80090B6C
+    { 0x80090B70, 0x10, 8, 3, 0, 0, 0x91770, D_80090B70 }, // D_80090B70
     { 0x80090B80, 0x14, 20, 0, 0, 0, 0x91780, D_80090B80 }, // D_80090B80
-    { 0x80090B94, 0x4, 1, 10, 0, 0, 0x91794, D_80090B94 }, // D_80090B94
-    { 0x80090B98, 0x4, 1, 10, 0, 0, 0x91798, D_80090B98 }, // D_80090B98
+    { 0x80090B94, 0x4, 1, 6, 0, 0, 0x91794, D_80090B94 }, // D_80090B94
+    { 0x80090B98, 0x4, 1, 6, 0, 0, 0x91798, D_80090B98 }, // D_80090B98
     { 0x80090B9C, 0x4, 4, 0, 0, 0, 0x9179C, D_80090B9C }, // D_80090B9C
-    { 0x80090BA0, 0x4, 2, 18, 0, 0, 0x917A0, D_80090BA0 }, // D_80090BA0
+    { 0x80090BA0, 0x4, 2, 14, 0, 0, 0x917A0, D_80090BA0 }, // D_80090BA0
     { 0x80090BA4, 0x14, 20, 0, 0, 0, 0x917A4, D_80090BA4 }, // D_80090BA4
-    { 0x80090BB8, 0xC, 1, 25, 0, 0, 0x917B8, D_80090BB8 }, // D_80090BB8
-    { 0x80090C78, 0xC, 1, 25, 0, 0, 0x91878, D_80090C78 }, // D_80090C78
-    { 0x80090C84, 0x78, 15, 27, 0, 0, 0x91884, D_80090C84 }, // D_80090C84
-    { 0x80090CFC, 0x8, 1, 27, 0, 0, 0x918FC, D_80090CFC }, // D_80090CFC
+    { 0x80090BB8, 0xC, 1, 21, 0, 0, 0x917B8, D_80090BB8 }, // D_80090BB8
+    { 0x80090C78, 0xC, 1, 21, 0, 0, 0x91878, D_80090C78 }, // D_80090C78
+    { 0x80090C84, 0x78, 15, 23, 0, 0, 0x91884, D_80090C84 }, // D_80090C84
+    { 0x80090CFC, 0x8, 1, 23, 0, 0, 0x918FC, D_80090CFC }, // D_80090CFC
     { 0x80090D04, 0x4, 4, 0, 0, 0, 0x91904, D_80090D04 }, // D_80090D04
-    { 0x80090D08, 0x8, 4, 18, 0, 0, 0x91908, D_80090D08 }, // D_80090D08
-    { 0x80090D10, 0x8, 4, 18, 0, 0, 0x91910, D_80090D10 }, // D_80090D10
-    { 0x80090D18, 0x8, 4, 18, 0, 0, 0x91918, D_80090D18 }, // D_80090D18
-    { 0x80090D20, 0x8, 4, 18, 0, 0, 0x91920, D_80090D20 }, // D_80090D20
+    { 0x80090D08, 0x8, 4, 14, 0, 0, 0x91908, D_80090D08 }, // D_80090D08
+    { 0x80090D10, 0x8, 4, 14, 0, 0, 0x91910, D_80090D10 }, // D_80090D10
+    { 0x80090D18, 0x8, 4, 14, 0, 0, 0x91918, D_80090D18 }, // D_80090D18
+    { 0x80090D20, 0x8, 4, 14, 0, 0, 0x91920, D_80090D20 }, // D_80090D20
     { 0x80090D28, 0xBD0, 3024, 0, 0, 0, 0x91928, D_80090D28 }, // D_80090D28
-    { 0x80091900, 0x10C, 134, 18, 0, 0, 0x92500, D_80091900 }, // D_80091900
+    { 0x80091900, 0x10C, 134, 14, 0, 0, 0x92500, D_80091900 }, // D_80091900
     { 0x80091A0C, 0x14, 20, 0, 0, 0, 0x9260C, D_80091A0C }, // D_80091A0C
     { 0x80091A20, 0x4, 1, 2, 0, 0, 0x92620, D_80091A20 }, // D_80091A20
     { 0x80091A24, 0x4, 1, 2, 0, 0, 0x92624, D_80091A24 }, // D_80091A24
@@ -7193,355 +7157,339 @@ const LiftSym gLiftSyms[] = {
     { 0x80091A2C, 0x4, 1, 2, 0, 0, 0x9262C, D_80091A2C }, // D_80091A2C
     { 0x80091A30, 0x4, 1, 2, 0, 0, 0x92630, D_80091A30 }, // D_80091A30
     { 0x80091A34, 0x74, 116, 0, 0, 0, 0x92634, D_80091A34 }, // D_80091A34
-    { 0x80091AA8, 0x4, 1, 10, 0, 0, 0x926A8, D_80091AA8 }, // D_80091AA8
+    { 0x80091AA8, 0x4, 1, 6, 0, 0, 0x926A8, D_80091AA8 }, // D_80091AA8
     { 0x80091AAC, 0x18, 24, 0, 0, 0, 0x926AC, D_80091AAC }, // D_80091AAC
-    { 0x80091AC4, 0x4, 1, 10, 0, 0, 0x926C4, D_80091AC4 }, // D_80091AC4
+    { 0x80091AC4, 0x4, 1, 6, 0, 0, 0x926C4, D_80091AC4 }, // D_80091AC4
     { 0x80091AC8, 0x40, 64, 0, 0, 0, 0x926C8, D_80091AC8 }, // D_80091AC8
-    { 0x80091B08, 0x4, 1, 10, 0, 0, 0x92708, D_80091B08 }, // D_80091B08
-    { 0x80091B0C, 0x4, 1, 10, 0, 0, 0x9270C, D_80091B0C }, // D_80091B0C
-    { 0x80091B10, 0x4, 2, 18, 0, 0, 0x92710, D_80091B10 }, // D_80091B10
+    { 0x80091B08, 0x4, 1, 6, 0, 0, 0x92708, D_80091B08 }, // D_80091B08
+    { 0x80091B0C, 0x4, 1, 6, 0, 0, 0x9270C, D_80091B0C }, // D_80091B0C
+    { 0x80091B10, 0x4, 2, 14, 0, 0, 0x92710, D_80091B10 }, // D_80091B10
     { 0x80091B90, 0x588, 1416, 0, 0, 0, 0x92790, D_80091B90 }, // D_80091B90
-    { 0x80092120, 0x400, 8, 31, 0, 0, 0x92D20, D_80092120 }, // D_80092120
+    { 0x80092120, 0x400, 8, 27, 0, 0, 0x92D20, D_80092120 }, // D_80092120
     { 0x80092520, 0xCC, 204, 0, 0, 0, 0x93120, D_80092520 }, // D_80092520
-    { 0x800925EC, 0x34, 26, 18, 0, 0, 0x931EC, D_800925EC }, // D_800925EC
-    { 0x80092620, 0x5FA, 255, 34, 0, 0, 0x93220, D_80092620 }, // D_80092620
-    { 0x80094454, 0x11C, 71, 17, 0, 0, 0x95054, D_80094454 }, // D_80094454
-    { 0x80094570, 0x10, 4, 10, 0, 0, 0x95170, D_80094570 }, // D_80094570
-    { 0x80094658, 0x1F8, 9, 35, 0, 0, 0x95258, D_80094658 }, // D_80094658
-    { 0x80094850, 0x10, 4, 10, 0, 0, 0x95450, D_80094850 }, // D_80094850
-    { 0x80094860, 0x4, 1, 10, 0, 0, 0x95460, D_80094860 }, // D_80094860
-    { 0x80094864, 0x4, 1, 10, 0, 0, 0x95464, D_80094864 }, // D_80094864
-    { 0x80094868, 0x4, 1, 10, 0, 0, 0x95468, D_80094868 }, // D_80094868
-    { 0x8009486C, 0x4, 1, 10, 0, 0, 0x9546C, D_8009486C }, // D_8009486C
-    { 0x80094870, 0x20, 8, 10, 0, 0, 0x95470, D_80094870 }, // D_80094870
-    { 0x80094890, 0x40, 1, 11, 0, 0, 0x95490, D_80094890 }, // D_80094890
-    { 0x800948D0, 0xC, 1, 37, 0, 0, 0x954D0, D_800948D0 }, // D_800948D0
-    { 0x800948DC, 0x6, 1, 38, 0, 0, 0x954DC, D_800948DC }, // D_800948DC
+    { 0x800925EC, 0x34, 26, 14, 0, 0, 0x931EC, D_800925EC }, // D_800925EC
+    { 0x80092620, 0x5FA, 255, 30, 0, 0, 0x93220, D_80092620 }, // D_80092620
+    { 0x80094454, 0x11C, 71, 13, 0, 0, 0x95054, D_80094454 }, // D_80094454
+    { 0x80094570, 0x10, 4, 6, 0, 0, 0x95170, D_80094570 }, // D_80094570
+    { 0x80094658, 0x1F8, 9, 31, 0, 0, 0x95258, D_80094658 }, // D_80094658
+    { 0x80094850, 0x10, 4, 6, 0, 0, 0x95450, D_80094850 }, // D_80094850
+    { 0x80094860, 0x4, 1, 6, 0, 0, 0x95460, D_80094860 }, // D_80094860
+    { 0x80094864, 0x4, 1, 6, 0, 0, 0x95464, D_80094864 }, // D_80094864
+    { 0x80094868, 0x4, 1, 6, 0, 0, 0x95468, D_80094868 }, // D_80094868
+    { 0x8009486C, 0x4, 1, 6, 0, 0, 0x9546C, D_8009486C }, // D_8009486C
+    { 0x80094870, 0x20, 8, 6, 0, 0, 0x95470, D_80094870 }, // D_80094870
+    { 0x80094890, 0x40, 1, 7, 0, 0, 0x95490, D_80094890 }, // D_80094890
+    { 0x800948D0, 0xC, 1, 33, 0, 0, 0x954D0, D_800948D0 }, // D_800948D0
+    { 0x800948DC, 0x6, 1, 34, 0, 0, 0x954DC, D_800948DC }, // D_800948DC
     { 0x800948E4, 0x1C, 28, 0, 0, 0, 0x954E4, D_800948E4 }, // D_800948E4
-    { 0x80094900, 0x4, 1, 10, 0, 0, 0x95500, D_80094900 }, // D_80094900
-    { 0x80094904, 0x4, 2, 18, 0, 0, 0x95504, D_80094904 }, // D_80094904
-    { 0x80094908, 0x4, 1, 15, 0, 0, 0x95508, D_80094908 }, // D_80094908
-    { 0x8009490C, 0x4, 1, 10, 0, 0, 0x9550C, D_8009490C }, // D_8009490C
-    { 0x80094910, 0x4, 1, 39, 0, 0, 0x95510, D_80094910 }, // D_80094910
-    { 0x80094914, 0x4, 1, 43, 0, 0, 0x95514, D_80094914 }, // D_80094914
-    { 0x80094918, 0x4, 1, 15, 0, 0, 0x95518, D_80094918 }, // D_80094918
-    { 0x8009491C, 0x4, 1, 15, 0, 0, 0x9551C, D_8009491C }, // D_8009491C
-    { 0x80094920, 0x4, 1, 17, 0, 0, 0x95520, D_80094920 }, // D_80094920
-    { 0x80094924, 0x78, 30, 15, 0, 0, 0x95524, D_80094924 }, // D_80094924
-    { 0x8009499C, 0x4, 1, 10, 0, 0, 0x9559C, D_8009499C }, // D_8009499C
-    { 0x800949A0, 0x4, 1, 10, 0, 0, 0x955A0, D_800949A0 }, // D_800949A0
-    { 0x800949A4, 0x108, 6, 49, 0, 0, 0x955A4, D_800949A4 }, // D_800949A4
-    { 0x80094AAC, 0xF0, 15, 50, 0, 0, 0x956AC, D_80094AAC }, // D_80094AAC
-    { 0x80094B9C, 0x14, 10, 7, 0, 0, 0x9579C, D_80094B9C }, // D_80094B9C
-    { 0x80094BB0, 0x4, 1, 15, 0, 0, 0x957B0, D_80094BB0 }, // D_80094BB0
-    { 0x80094BB4, 0xAC, 43, 33, 0, 0, 0x957B4, D_80094BB4 }, // D_80094BB4
-    { 0x80094C60, 0x4, 1, 10, 0, 0, 0x95860, D_80094C60 }, // D_80094C60
+    { 0x80094900, 0x4, 1, 6, 0, 0, 0x95500, D_80094900 }, // D_80094900
+    { 0x80094904, 0x4, 2, 14, 0, 0, 0x95504, D_80094904 }, // D_80094904
+    { 0x80094908, 0x4, 1, 11, 0, 0, 0x95508, D_80094908 }, // D_80094908
+    { 0x8009490C, 0x4, 1, 11, 0, 0, 0x9550C, D_8009490C }, // D_8009490C
+    { 0x80094910, 0x4, 1, 35, 0, 0, 0x95510, D_80094910 }, // D_80094910
+    { 0x80094914, 0x4, 1, 44, 0, 0, 0x95514, D_80094914 }, // D_80094914
+    { 0x80094918, 0x4, 1, 11, 0, 0, 0x95518, D_80094918 }, // D_80094918
+    { 0x8009491C, 0x4, 1, 11, 0, 0, 0x9551C, D_8009491C }, // D_8009491C
+    { 0x80094920, 0x4, 1, 13, 0, 0, 0x95520, D_80094920 }, // D_80094920
+    { 0x80094924, 0x78, 30, 11, 0, 0, 0x95524, D_80094924 }, // D_80094924
+    { 0x8009499C, 0x4, 1, 6, 0, 0, 0x9559C, D_8009499C }, // D_8009499C
+    { 0x800949A0, 0x4, 1, 6, 0, 0, 0x955A0, D_800949A0 }, // D_800949A0
+    { 0x800949A4, 0x108, 6, 45, 0, 0, 0x955A4, D_800949A4 }, // D_800949A4
+    { 0x80094AAC, 0xF0, 15, 46, 0, 0, 0x956AC, D_80094AAC }, // D_80094AAC
+    { 0x80094B9C, 0x14, 10, 3, 0, 0, 0x9579C, D_80094B9C }, // D_80094B9C
+    { 0x80094BB0, 0x4, 1, 11, 0, 0, 0x957B0, D_80094BB0 }, // D_80094BB0
+    { 0x80094BB4, 0xAC, 43, 29, 0, 0, 0x957B4, D_80094BB4 }, // D_80094BB4
+    { 0x80094C60, 0x4, 1, 6, 0, 0, 0x95860, D_80094C60 }, // D_80094C60
     { 0x80094C64, 0x8C, 140, 0, 0, 0, 0x95864, D_80094C64 }, // D_80094C64
-    { 0x80094CF0, 0x4, 1, 10, 0, 0, 0x958F0, D_80094CF0 }, // D_80094CF0
+    { 0x80094CF0, 0x4, 1, 6, 0, 0, 0x958F0, D_80094CF0 }, // D_80094CF0
     { 0x80094CF4, 0x8C, 140, 0, 0, 0, 0x958F4, D_80094CF4 }, // D_80094CF4
-    { 0x80094D80, 0x10, 8, 7, 0, 0, 0x95980, D_80094D80 }, // D_80094D80
-    { 0x80094D90, 0x28, 5, 14, 0, 0, 0x95990, D_80094D90 }, // D_80094D90
-    { 0x80094DB8, 0x28, 5, 14, 0, 0, 0x959B8, D_80094DB8 }, // D_80094DB8
-    { 0x80094DE0, 0x58, 11, 14, 0, 0, 0x959E0, D_80094DE0 }, // D_80094DE0
-    { 0x80094E38, 0x118, 35, 14, 0, 0, 0x95A38, D_80094E38 }, // D_80094E38
-    { 0x80094F50, 0x20, 4, 14, 0, 0, 0x95B50, D_80094F50 }, // D_80094F50
-    { 0x80094F70, 0x30, 6, 14, 0, 0, 0x95B70, D_80094F70 }, // D_80094F70
-    { 0x80094FA0, 0x4, 2, 7, 0, 0, 0x95BA0, D_80094FA0 }, // D_80094FA0
-    { 0x80094FA4, 0x4, 2, 7, 0, 0, 0x95BA4, D_80094FA4 }, // D_80094FA4
-    { 0x80094FA8, 0x4, 2, 7, 0, 0, 0x95BA8, D_80094FA8 }, // D_80094FA8
-    { 0x80094FAC, 0x4, 2, 7, 0, 0, 0x95BAC, D_80094FAC }, // D_80094FAC
-    { 0x80094FB0, 0x4, 2, 7, 0, 0, 0x95BB0, D_80094FB0 }, // D_80094FB0
-    { 0x80094FB4, 0x4, 2, 18, 0, 0, 0x95BB4, D_80094FB4 }, // D_80094FB4
-    { 0x80094FB8, 0x48, 9, 14, 0, 0, 0x95BB8, D_80094FB8 }, // D_80094FB8
+    { 0x80094D80, 0x10, 8, 3, 0, 0, 0x95980, D_80094D80 }, // D_80094D80
+    { 0x80094D90, 0x28, 5, 10, 0, 0, 0x95990, D_80094D90 }, // D_80094D90
+    { 0x80094DB8, 0x28, 5, 10, 0, 0, 0x959B8, D_80094DB8 }, // D_80094DB8
+    { 0x80094DE0, 0x58, 11, 10, 0, 0, 0x959E0, D_80094DE0 }, // D_80094DE0
+    { 0x80094E38, 0x118, 35, 10, 0, 0, 0x95A38, D_80094E38 }, // D_80094E38
+    { 0x80094F50, 0x20, 4, 10, 0, 0, 0x95B50, D_80094F50 }, // D_80094F50
+    { 0x80094F70, 0x30, 6, 10, 0, 0, 0x95B70, D_80094F70 }, // D_80094F70
+    { 0x80094FA0, 0x4, 2, 3, 0, 0, 0x95BA0, D_80094FA0 }, // D_80094FA0
+    { 0x80094FA4, 0x4, 2, 3, 0, 0, 0x95BA4, D_80094FA4 }, // D_80094FA4
+    { 0x80094FA8, 0x4, 2, 3, 0, 0, 0x95BA8, D_80094FA8 }, // D_80094FA8
+    { 0x80094FAC, 0x4, 2, 3, 0, 0, 0x95BAC, D_80094FAC }, // D_80094FAC
+    { 0x80094FB0, 0x4, 2, 3, 0, 0, 0x95BB0, D_80094FB0 }, // D_80094FB0
+    { 0x80094FB4, 0x4, 2, 14, 0, 0, 0x95BB4, D_80094FB4 }, // D_80094FB4
+    { 0x80094FB8, 0x48, 9, 10, 0, 0, 0x95BB8, D_80094FB8 }, // D_80094FB8
     { 0x80095000, 0xD0, 208, 0, 0, 0, 0x95C00, D_80095000 }, // D_80095000
-    { 0x800950D0, 0x8, 4, 7, 0, 0, 0x95CD0, D_800950D0 }, // D_800950D0
-    { 0x800950D8, 0x38, 7, 14, 0, 0, 0x95CD8, D_800950D8 }, // D_800950D8
+    { 0x800950D0, 0x8, 4, 3, 0, 0, 0x95CD0, D_800950D0 }, // D_800950D0
+    { 0x800950D8, 0x38, 7, 10, 0, 0, 0x95CD8, D_800950D8 }, // D_800950D8
     { 0x80095110, 0x10, 16, 0, 0, 0, 0x95D10, D_80095110 }, // D_80095110
-    { 0x80095120, 0x2000, 16, 51, 0, 0, 0x95D20, D_80095120 }, // D_80095120
-    { 0x80097124, 0x4, 1, 10, 0, 0, 0x97D24, D_80097124 }, // D_80097124
-    { 0x80097128, 0x4, 1, 10, 0, 0, 0x97D28, D_80097128 }, // D_80097128
-    { 0x8009712C, 0x4, 2, 7, 0, 0, 0x97D2C, D_8009712C }, // D_8009712C
-    { 0x80097140, 0x10, 4, 52, 0, 0, 0x97D40, D_80097140 }, // D_80097140
-    { 0x80097150, 0xA0, 160, 0, 0, 0, 0x97D50, D_80097150 }, // D_80097150
-    { 0x800971F0, 0x4, 1, 10, 0, 0, 0x97DF0, D_800971F0 }, // D_800971F0
-    { 0x800971F4, 0x4, 1, 17, 0, 0, 0x97DF4, D_800971F4 }, // D_800971F4
-    { 0x800971F8, 0x4, 1, 10, 0, 0, 0x97DF8, D_800971F8 }, // D_800971F8
-    { 0x800971FC, 0x4, 1, 17, 0, 0, 0x97DFC, D_800971FC }, // D_800971FC
-    { 0x80097200, 0x18, 6, 33, 0, 0, 0x97E00, D_80097200 }, // D_80097200
-    { 0x80097218, 0x38, 7, 14, 0, 0, 0x97E18, D_80097218 }, // D_80097218
-    { 0x80097250, 0x28, 5, 14, 0, 0, 0x97E50, D_80097250 }, // D_80097250
-    { 0x80097278, 0x38, 7, 14, 0, 0, 0x97E78, D_80097278 }, // D_80097278
-    { 0x800972B0, 0x10, 4, 10, 0, 0, 0x97EB0, D_800972B0 }, // D_800972B0
-    { 0x800972C0, 0x20, 8, 10, 0, 0, 0x97EC0, D_800972C0 }, // D_800972C0
+    { 0x80095120, 0x2000, 16, 47, 0, 0, 0x95D20, D_80095120 }, // D_80095120
+    { 0x80097124, 0x4, 1, 6, 0, 0, 0x97D24, D_80097124 }, // D_80097124
+    { 0x80097128, 0x4, 1, 6, 0, 0, 0x97D28, D_80097128 }, // D_80097128
+    { 0x8009712C, 0x4, 2, 3, 0, 0, 0x97D2C, D_8009712C }, // D_8009712C
+    { 0x80097140, 0x10, 4, 48, 0, 0, 0x97D40, D_80097140 }, // D_80097140
+    { 0x80097218, 0x38, 7, 10, 0, 0, 0x97E18, D_80097218 }, // D_80097218
+    { 0x80097250, 0x28, 5, 10, 0, 0, 0x97E50, D_80097250 }, // D_80097250
+    { 0x80097278, 0x38, 7, 10, 0, 0, 0x97E78, D_80097278 }, // D_80097278
+    { 0x800972B0, 0x10, 4, 6, 0, 0, 0x97EB0, D_800972B0 }, // D_800972B0
+    { 0x800972C0, 0x20, 8, 6, 0, 0, 0x97EC0, D_800972C0 }, // D_800972C0
     { 0x800972E0, 0x3A0, 928, 0, 0, 0, 0x97EE0, D_800972E0 }, // D_800972E0
-    { 0x80097680, 0x4, 1, 17, 0, 0, 0x98280, D_80097680 }, // D_80097680
+    { 0x80097680, 0x4, 1, 13, 0, 0, 0x98280, D_80097680 }, // D_80097680
     { 0x80097684, 0x287C, 10364, 0, 0, 0, 0x98284, D_80097684 }, // D_80097684
     { 0x8009D278, 0xC18, 3096, 0, 0, 0, 0x9DE78, D_8009D278 }, // D_8009D278
-    { 0x8009DE90, 0x4, 1, 10, 0, 0, 0x9EA90, D_8009DE90 }, // D_8009DE90
-    { 0x8009DE94, 0xC, 3, 10, 0, 0, 0x9EA94, D_8009DE94 }, // D_8009DE94
-    { 0x8009DEA0, 0x4, 1, 10, 0, 0, 0x9EAA0, D_8009DEA0 }, // D_8009DEA0
-    { 0x8009DEA4, 0xC, 2, 54, 0, 0, 0x9EAA4, D_8009DEA4 }, // D_8009DEA4
-    { 0x8009DEB0, 0x10, 4, 10, 0, 0, 0x9EAB0, D_8009DEB0 }, // D_8009DEB0
-    { 0x8009DEC0, 0x10, 4, 10, 0, 0, 0x9EAC0, D_8009DEC0 }, // D_8009DEC0
-    { 0x8009DED0, 0x10, 1, 55, 0, 0, 0x9EAD0, D_8009DED0 }, // D_8009DED0
-    { 0x8009DEF0, 0x8, 4, 18, 0, 0, 0x9EAF0, D_8009DEF0 }, // D_8009DEF0
-    { 0x8009DEF8, 0x10, 1, 56, 0, 0, 0x9EAF8, D_8009DEF8 }, // D_8009DEF8
-    { 0x8009DF10, 0x10, 1, 57, 0, 0, 0x9EB10, D_8009DF10 }, // D_8009DF10
-    { 0x8009DF20, 0x10, 1, 58, 0, 0, 0x9EB20, D_8009DF20 }, // D_8009DF20
-    { 0x8009DF30, 0x10, 1, 59, 0, 0, 0x9EB30, D_8009DF30 }, // D_8009DF30
-    { 0x8009DF40, 0x10, 1, 60, 0, 0, 0x9EB40, D_8009DF40 }, // D_8009DF40
-    { 0x8009DF50, 0x20, 2, 60, 0, 0, 0x9EB50, D_8009DF50 }, // D_8009DF50
-    { 0x8009DF70, 0x4, 1, 10, 0, 0, 0x9EB70, D_8009DF70 }, // D_8009DF70
-    { 0x8009DF74, 0x4, 2, 7, 0, 0, 0x9EB74, D_8009DF74 }, // D_8009DF74
-    { 0x8009DF78, 0x10, 4, 10, 0, 0, 0x9EB78, D_8009DF78 }, // D_8009DF78
-    { 0x8009DF88, 0x18, 6, 10, 0, 0, 0x9EB88, D_8009DF88 }, // D_8009DF88
+    { 0x8009DE90, 0x4, 1, 6, 0, 0, 0x9EA90, D_8009DE90 }, // D_8009DE90
+    { 0x8009DE94, 0xC, 3, 6, 0, 0, 0x9EA94, D_8009DE94 }, // D_8009DE94
+    { 0x8009DEA0, 0x4, 1, 6, 0, 0, 0x9EAA0, D_8009DEA0 }, // D_8009DEA0
+    { 0x8009DEA4, 0xC, 2, 50, 0, 0, 0x9EAA4, D_8009DEA4 }, // D_8009DEA4
+    { 0x8009DEB0, 0x10, 4, 6, 0, 0, 0x9EAB0, D_8009DEB0 }, // D_8009DEB0
+    { 0x8009DEC0, 0x10, 4, 6, 0, 0, 0x9EAC0, D_8009DEC0 }, // D_8009DEC0
+    { 0x8009DED0, 0x10, 1, 51, 0, 0, 0x9EAD0, D_8009DED0 }, // D_8009DED0
+    { 0x8009DEF0, 0x8, 4, 14, 0, 0, 0x9EAF0, D_8009DEF0 }, // D_8009DEF0
+    { 0x8009DEF8, 0x10, 1, 52, 0, 0, 0x9EAF8, D_8009DEF8 }, // D_8009DEF8
+    { 0x8009DF10, 0x10, 1, 53, 0, 0, 0x9EB10, D_8009DF10 }, // D_8009DF10
+    { 0x8009DF20, 0x10, 1, 54, 0, 0, 0x9EB20, D_8009DF20 }, // D_8009DF20
+    { 0x8009DF30, 0x10, 1, 55, 0, 0, 0x9EB30, D_8009DF30 }, // D_8009DF30
+    { 0x8009DF40, 0x10, 1, 56, 0, 0, 0x9EB40, D_8009DF40 }, // D_8009DF40
+    { 0x8009DF50, 0x20, 2, 56, 0, 0, 0x9EB50, D_8009DF50 }, // D_8009DF50
+    { 0x8009DF70, 0x4, 1, 6, 0, 0, 0x9EB70, D_8009DF70 }, // D_8009DF70
+    { 0x8009DF74, 0x4, 2, 3, 0, 0, 0x9EB74, D_8009DF74 }, // D_8009DF74
+    { 0x8009DF78, 0x10, 4, 6, 0, 0, 0x9EB78, D_8009DF78 }, // D_8009DF78
+    { 0x8009DF88, 0x18, 6, 6, 0, 0, 0x9EB88, D_8009DF88 }, // D_8009DF88
     { 0x8009DFA0, 0x20, 32, 0, 0, 0, 0x9EBA0, D_8009DFA0 }, // D_8009DFA0
-    { 0x8009DFC0, 0x204, 258, 7, 0, 0, 0x9EBC0, D_8009DFC0 }, // D_8009DFC0
+    { 0x8009DFC0, 0x204, 258, 3, 0, 0, 0x9EBC0, D_8009DFC0 }, // D_8009DFC0
     { 0x8009E1C4, 0x204, 516, 0, 0, 0, 0x9EDC4, D_8009E1C4 }, // D_8009E1C4
-    { 0x8009E3C8, 0x204, 258, 18, 0, 0, 0x9EFC8, D_8009E3C8 }, // D_8009E3C8
-    { 0x8009E5CC, 0x204, 258, 7, 0, 0, 0x9F1CC, D_8009E5CC }, // D_8009E5CC
-    { 0x8009E7D0, 0x204, 258, 7, 0, 0, 0x9F3D0, D_8009E7D0 }, // D_8009E7D0
-    { 0x8009E9D4, 0x204, 258, 7, 0, 0, 0x9F5D4, D_8009E9D4 }, // D_8009E9D4
-    { 0x8009EBD8, 0x204, 258, 7, 0, 0, 0x9F7D8, D_8009EBD8 }, // D_8009EBD8
-    { 0x8009EDDC, 0x204, 258, 7, 0, 0, 0x9F9DC, D_8009EDDC }, // D_8009EDDC
-    { 0x8009EFE0, 0x204, 258, 7, 0, 0, 0x9FBE0, D_8009EFE0 }, // D_8009EFE0
-    { 0x8009F1E4, 0x44, 17, 19, 0, 0, 0x9FDE4, D_8009F1E4 }, // D_8009F1E4
-    { 0x8009F3B0, 0x40, 4, 47, 0, 0, 0x9FFB0, D_8009F3B0 }, // D_8009F3B0
+    { 0x8009E3C8, 0x204, 258, 14, 0, 0, 0x9EFC8, D_8009E3C8 }, // D_8009E3C8
+    { 0x8009E5CC, 0x204, 258, 3, 0, 0, 0x9F1CC, D_8009E5CC }, // D_8009E5CC
+    { 0x8009E7D0, 0x204, 258, 3, 0, 0, 0x9F3D0, D_8009E7D0 }, // D_8009E7D0
+    { 0x8009E9D4, 0x204, 258, 3, 0, 0, 0x9F5D4, D_8009E9D4 }, // D_8009E9D4
+    { 0x8009EBD8, 0x204, 258, 3, 0, 0, 0x9F7D8, D_8009EBD8 }, // D_8009EBD8
+    { 0x8009EDDC, 0x204, 258, 3, 0, 0, 0x9F9DC, D_8009EDDC }, // D_8009EDDC
+    { 0x8009EFE0, 0x204, 258, 3, 0, 0, 0x9FBE0, D_8009EFE0 }, // D_8009EFE0
+    { 0x8009F1E4, 0x44, 17, 15, 0, 0, 0x9FDE4, D_8009F1E4 }, // D_8009F1E4
+    { 0x8009F3B0, 0x40, 4, 40, 0, 0, 0x9FFB0, D_8009F3B0 }, // D_8009F3B0
     { 0x8009F410, 0x18, 24, 0, 0, 0, 0xA0010, D_8009F410 }, // D_8009F410
-    { 0x8009F428, 0x20, 16, 7, 0, 0, 0xA0028, D_8009F428 }, // D_8009F428
-    { 0x8009F448, 0x28, 5, 14, 0, 0, 0xA0048, D_8009F448 }, // D_8009F448
-    { 0x8009F828, 0x48, 18, 10, 0, 0, 0xA0428, D_8009F828 }, // D_8009F828
+    { 0x8009F428, 0x20, 16, 3, 0, 0, 0xA0028, D_8009F428 }, // D_8009F428
+    { 0x8009F448, 0x28, 5, 10, 0, 0, 0xA0048, D_8009F448 }, // D_8009F448
+    { 0x8009F828, 0x48, 18, 6, 0, 0, 0xA0428, D_8009F828 }, // D_8009F828
     { 0x8009F870, 0x860, 2144, 0, 0, 0, 0xA0470, D_8009F870 }, // D_8009F870
-    { 0x800A17F0, 0x10, 4, 19, 0, 0, 0xA23F0, D_800A17F0 }, // D_800A17F0
+    { 0x800A17F0, 0x10, 4, 15, 0, 0, 0xA23F0, D_800A17F0 }, // D_800A17F0
     { 0x800A1800, 0x110, 272, 0, 0, 0, 0xA2400, D_800A1800 }, // D_800A1800
     { 0x800A1B14, 0x1E0, 480, 0, 0, 0, 0xA2714, D_800A1B14 }, // D_800A1B14
-    { 0x800A1CF4, 0x4, 1, 19, 0, 0, 0xA28F4, D_800A1CF4 }, // D_800A1CF4
-    { 0x800A1CF8, 0x4, 1, 19, 0, 0, 0xA28F8, D_800A1CF8 }, // D_800A1CF8
-    { 0x800A1CFC, 0xC8, 50, 19, 0, 0, 0xA28FC, D_800A1CFC }, // D_800A1CFC
-    { 0x800A2660, 0x4, 1, 19, 0, 0, 0xA3260, D_800A2660 }, // D_800A2660
-    { 0x800A2664, 0x132C, 1227, 19, 0, 0, 0xA3264, D_800A2664 }, // D_800A2664
-    { 0x800A42A2, 0x2, 1, 7, 0, 0, 0xA4EA2, D_800A42A2 }, // D_800A42A2
-    { 0x800A42A4, 0xC, 1, 61, 0, 0, 0xA4EA4, D_800A42A4 }, // D_800A42A4
-    { 0x800A42B0, 0x4, 1, 19, 0, 0, 0xA4EB0, D_800A42B0 }, // D_800A42B0
-    { 0x800A42B4, 0x26C, 155, 19, 0, 0, 0xA4EB4, D_800A42B4 }, // D_800A42B4
+    { 0x800A1CF4, 0x4, 1, 15, 0, 0, 0xA28F4, D_800A1CF4 }, // D_800A1CF4
+    { 0x800A1CF8, 0x4, 1, 15, 0, 0, 0xA28F8, D_800A1CF8 }, // D_800A1CF8
+    { 0x800A1CFC, 0xC8, 50, 15, 0, 0, 0xA28FC, D_800A1CFC }, // D_800A1CFC
+    { 0x800A2660, 0x4, 1, 15, 0, 0, 0xA3260, D_800A2660 }, // D_800A2660
+    { 0x800A2664, 0x132C, 1227, 15, 0, 0, 0xA3264, D_800A2664 }, // D_800A2664
+    { 0x800A42A2, 0x2, 1, 3, 0, 0, 0xA4EA2, D_800A42A2 }, // D_800A42A2
+    { 0x800A42A4, 0xC, 1, 57, 0, 0, 0xA4EA4, D_800A42A4 }, // D_800A42A4
+    { 0x800A42B0, 0x4, 1, 15, 0, 0, 0xA4EB0, D_800A42B0 }, // D_800A42B0
+    { 0x800A42B4, 0x26C, 155, 15, 0, 0, 0xA4EB4, D_800A42B4 }, // D_800A42B4
     { 0x800A4520, 0xB60, 2912, 0, 0, 0, 0xA5120, D_800A4520 }, // D_800A4520
-    { 0x800A5080, 0x10, 4, 15, 0, 0, 0xA5C80, D_800A5080 }, // D_800A5080
-    { 0x800A5A00, 0x8, 1, 62, 0, 0, 0xA6600, D_800A5A00 }, // D_800A5A00
-    { 0x800A5A08, 0x258, 75, 62, 0, 0, 0xA6608, D_800A5A08 }, // D_800A5A08
+    { 0x800A5080, 0x10, 4, 11, 0, 0, 0xA5C80, D_800A5080 }, // D_800A5080
+    { 0x800A5A00, 0x8, 1, 58, 0, 0, 0xA6600, D_800A5A00 }, // D_800A5A00
+    { 0x800A5A08, 0x258, 75, 58, 0, 0, 0xA6608, D_800A5A08 }, // D_800A5A08
     { 0x800A63D0, 0x1630, 710, 1, 0, 0, 0xA6FD0, D_800A63D0 }, // D_800A63D0
     { 0x800A7A00, 0x420, 132, 1, 0, 0, 0xA8600, D_800A7A00 }, // D_800A7A00
     { 0x800A7E20, 0x60, 96, 0, 0, 0, 0xA8A20, D_800A7E20 }, // D_800A7E20
     { 0x800AB3C4, 0x8, 8, 0, 0, 1, 0x0, D_800AB3C4 }, // D_800AB3C4
-    { 0x800AB3CC, 0x18, 1, 63, 0, 1, 0x0, D_800AB3CC }, // D_800AB3CC
-    { 0x800AB3E4, 0x18, 1, 63, 0, 1, 0x0, D_800AB3E4 }, // D_800AB3E4
+    { 0x800AB3CC, 0x18, 1, 59, 0, 1, 0x0, D_800AB3CC }, // D_800AB3CC
+    { 0x800AB3E4, 0x18, 1, 59, 0, 1, 0x0, D_800AB3E4 }, // D_800AB3E4
     { 0x800AB400, 0x6C, 108, 0, 0, 1, 0x0, D_800AB400 }, // D_800AB400
-    { 0x800AB46C, 0x4, 1, 19, 0, 1, 0x0, D_800AB46C }, // D_800AB46C
-    { 0x800AB49C, 0x4, 1, 10, 0, 1, 0x0, D_800AB49C }, // D_800AB49C
+    { 0x800AB46C, 0x4, 1, 15, 0, 1, 0x0, D_800AB46C }, // D_800AB46C
+    { 0x800AB49C, 0x4, 1, 6, 0, 1, 0x0, D_800AB49C }, // D_800AB49C
     { 0x800AB4A0, 0x100, 32, 1, 0, 1, 0x0, D_800AB4A0 }, // D_800AB4A0
     { 0x800AB5A0, 0x408, 129, 1, 0, 1, 0x0, D_800AB5A0 }, // D_800AB5A0
     { 0x800AB9A8, 0xC08, 385, 1, 0, 1, 0x0, D_800AB9A8 }, // D_800AB9A8
     { 0x800AC5B0, 0x10000, 8192, 1, 0, 1, 0x0, D_800AC5B0 }, // D_800AC5B0
     { 0x800CC5B0, 0x80, 16, 1, 0, 1, 0x0, D_800CC5B0 }, // D_800CC5B0
-    { 0x800CCDB4, 0x18, 1, 63, 0, 1, 0x0, D_800CCDB4 }, // D_800CCDB4
-    { 0x800CCDCC, 0x14, 5, 10, 0, 1, 0x0, D_800CCDCC }, // D_800CCDCC
-    { 0x800CCDF0, 0x10, 4, 15, 0, 1, 0x0, D_800CCDF0 }, // D_800CCDF0
+    { 0x800CCDB4, 0x18, 1, 59, 0, 1, 0x0, D_800CCDB4 }, // D_800CCDB4
+    { 0x800CCDCC, 0x14, 5, 6, 0, 1, 0x0, D_800CCDCC }, // D_800CCDCC
+    { 0x800CCDF0, 0x10, 4, 11, 0, 1, 0x0, D_800CCDF0 }, // D_800CCDF0
     { 0x800CCE00, 0x200, 512, 0, 0, 1, 0x0, D_800CCE00 }, // D_800CCE00
-    { 0x800CD000, 0x18, 1, 63, 0, 1, 0x0, D_800CD000 }, // D_800CD000
-    { 0x800CD018, 0x8, 2, 15, 0, 1, 0x0, D_800CD018 }, // D_800CD018
+    { 0x800CD000, 0x18, 1, 59, 0, 1, 0x0, D_800CD000 }, // D_800CD000
+    { 0x800CD018, 0x8, 2, 11, 0, 1, 0x0, D_800CD018 }, // D_800CD018
     { 0x800CD020, 0x9B0, 620, 2, 0, 1, 0x0, D_800CD020 }, // D_800CD020
     { 0x800CD9D0, 0x40, 64, 0, 0, 1, 0x0, D_800CD9D0 }, // D_800CD9D0
-    { 0x800CDA10, 0x18, 1, 63, 0, 1, 0x0, D_800CDA10 }, // D_800CDA10
-    { 0x800CDA34, 0x24, 9, 10, 0, 1, 0x0, D_800CDA34 }, // D_800CDA34
-    { 0x800CDA58, 0x8, 4, 7, 0, 1, 0x0, D_800CDA58 }, // D_800CDA58
+    { 0x800CDA10, 0x18, 1, 59, 0, 1, 0x0, D_800CDA10 }, // D_800CDA10
+    { 0x800CDA34, 0x24, 9, 6, 0, 1, 0x0, D_800CDA34 }, // D_800CDA34
+    { 0x800CDA58, 0x8, 4, 3, 0, 1, 0x0, D_800CDA58 }, // D_800CDA58
     { 0x800CDA60, 0x5E0, 1504, 0, 0, 1, 0x0, D_800CDA60 }, // D_800CDA60
     { 0x800CE040, 0x8, 2, 2, 0, 1, 0x0, D_800CE040 }, // D_800CE040
-    { 0x800CE048, 0x4, 1, 10, 0, 1, 0x0, D_800CE048 }, // D_800CE048
-    { 0x800CE04C, 0x4, 1, 10, 0, 1, 0x0, D_800CE04C }, // D_800CE04C
+    { 0x800CE048, 0x4, 1, 6, 0, 1, 0x0, D_800CE048 }, // D_800CE048
+    { 0x800CE04C, 0x4, 1, 6, 0, 1, 0x0, D_800CE04C }, // D_800CE04C
     { 0x800CE050, 0x10, 16, 0, 0, 1, 0x0, D_800CE050 }, // D_800CE050
     { 0x800CE070, 0x18, 24, 0, 0, 1, 0x0, D_800CE070 }, // D_800CE070
-    { 0x800CE100, 0x18, 1, 63, 0, 1, 0x0, D_800CE100 }, // D_800CE100
+    { 0x800CE100, 0x18, 1, 59, 0, 1, 0x0, D_800CE100 }, // D_800CE100
     { 0x800CE118, 0x8, 8, 0, 0, 1, 0x0, D_800CE118 }, // D_800CE118
-    { 0x800CE120, 0x10, 4, 5, 0, 1, 0x0, D_800CE120 }, // D_800CE120
-    { 0x800CE130, 0x18, 4, 6, 0, 1, 0x0, D_800CE130 }, // D_800CE130
-    { 0x800CE148, 0x4, 1, 15, 0, 1, 0x0, D_800CE148 }, // D_800CE148
-    { 0x800CE14C, 0x4, 1, 15, 0, 1, 0x0, D_800CE14C }, // D_800CE14C
-    { 0x800CE150, 0x18, 1, 63, 0, 1, 0x0, D_800CE150 }, // D_800CE150
-    { 0x800CE170, 0x2010, 19, 64, 0, 1, 0x0, D_800CE170 }, // D_800CE170
+    { 0x800CE120, 0x10, 4, 64, 0, 1, 0x0, D_800CE120 }, // D_800CE120
+    { 0x800CE130, 0x18, 4, 65, 0, 1, 0x0, D_800CE130 }, // D_800CE130
+    { 0x800CE148, 0x4, 1, 11, 0, 1, 0x0, D_800CE148 }, // D_800CE148
+    { 0x800CE14C, 0x4, 1, 11, 0, 1, 0x0, D_800CE14C }, // D_800CE14C
+    { 0x800CE150, 0x18, 1, 59, 0, 1, 0x0, D_800CE150 }, // D_800CE150
+    { 0x800CE170, 0x2010, 19, 60, 0, 1, 0x0, D_800CE170 }, // D_800CE170
     { 0x800D0320, 0x1C, 28, 0, 0, 1, 0x0, D_800D0320 }, // D_800D0320
-    { 0x800D033C, 0xC0, 48, 15, 0, 1, 0x0, D_800D033C }, // D_800D033C
-    { 0x800D03FC, 0x40, 16, 15, 0, 1, 0x0, D_800D03FC }, // D_800D03FC
-    { 0x800D043C, 0x4, 1, 15, 0, 1, 0x0, D_800D043C }, // D_800D043C
-    { 0x800D0440, 0x4, 1, 15, 0, 1, 0x0, D_800D0440 }, // D_800D0440
-    { 0x800D0444, 0x18, 1, 63, 0, 1, 0x0, D_800D0444 }, // D_800D0444
-    { 0x800D045C, 0x18, 1, 63, 0, 1, 0x0, D_800D045C }, // D_800D045C
-    { 0x800D0474, 0x90, 6, 63, 0, 1, 0x0, D_800D0474 }, // D_800D0474
-    { 0x800D0510, 0x8, 2, 68, 0, 1, 0x0, D_800D0510 }, // D_800D0510
-    { 0x800D0518, 0x4, 1, 15, 0, 1, 0x0, D_800D0518 }, // D_800D0518
-    { 0x800D051C, 0x4, 1, 15, 0, 1, 0x0, D_800D051C }, // D_800D051C
-    { 0x800D0520, 0x10, 4, 10, 0, 1, 0x0, D_800D0520 }, // D_800D0520
-    { 0x800D0530, 0x10, 2, 69, 0, 1, 0x0, D_800D0530 }, // D_800D0530
-    { 0x800D0540, 0x4, 1, 10, 0, 1, 0x0, D_800D0540 }, // D_800D0540
-    { 0x800D0544, 0x4, 1, 10, 0, 1, 0x0, D_800D0544 }, // D_800D0544
-    { 0x800D0548, 0xC, 3, 10, 0, 1, 0x0, D_800D0548 }, // D_800D0548
-    { 0x800D0558, 0x40, 1, 11, 0, 1, 0x0, D_800D0558 }, // D_800D0558
-    { 0x800D05A0, 0x10, 4, 68, 0, 1, 0x0, D_800D05A0 }, // D_800D05A0
+    { 0x800D033C, 0xC0, 48, 11, 0, 1, 0x0, D_800D033C }, // D_800D033C
+    { 0x800D03FC, 0x40, 16, 11, 0, 1, 0x0, D_800D03FC }, // D_800D03FC
+    { 0x800D043C, 0x4, 1, 11, 0, 1, 0x0, D_800D043C }, // D_800D043C
+    { 0x800D0440, 0x4, 1, 11, 0, 1, 0x0, D_800D0440 }, // D_800D0440
+    { 0x800D0444, 0x18, 1, 59, 0, 1, 0x0, D_800D0444 }, // D_800D0444
+    { 0x800D045C, 0x18, 1, 59, 0, 1, 0x0, D_800D045C }, // D_800D045C
+    { 0x800D0474, 0x90, 6, 59, 0, 1, 0x0, D_800D0474 }, // D_800D0474
+    { 0x800D0510, 0x8, 2, 66, 0, 1, 0x0, D_800D0510 }, // D_800D0510
+    { 0x800D0518, 0x4, 1, 11, 0, 1, 0x0, D_800D0518 }, // D_800D0518
+    { 0x800D051C, 0x4, 1, 11, 0, 1, 0x0, D_800D051C }, // D_800D051C
+    { 0x800D0520, 0x10, 4, 6, 0, 1, 0x0, D_800D0520 }, // D_800D0520
+    { 0x800D0530, 0x10, 2, 67, 0, 1, 0x0, D_800D0530 }, // D_800D0530
+    { 0x800D0540, 0x4, 1, 6, 0, 1, 0x0, D_800D0540 }, // D_800D0540
+    { 0x800D0544, 0x4, 1, 6, 0, 1, 0x0, D_800D0544 }, // D_800D0544
+    { 0x800D0548, 0xC, 3, 6, 0, 1, 0x0, D_800D0548 }, // D_800D0548
+    { 0x800D0558, 0x40, 1, 7, 0, 1, 0x0, D_800D0558 }, // D_800D0558
+    { 0x800D05A0, 0x10, 4, 66, 0, 1, 0x0, D_800D05A0 }, // D_800D05A0
     { 0x800D05B0, 0x9B0, 2480, 0, 0, 1, 0x0, D_800D05B0 }, // D_800D05B0
-    { 0x800D0F60, 0x18, 1, 63, 0, 1, 0x0, D_800D0F60 }, // D_800D0F60
-    { 0x800D0F78, 0x4, 1, 15, 0, 1, 0x0, D_800D0F78 }, // D_800D0F78
+    { 0x800D0F60, 0x18, 1, 59, 0, 1, 0x0, D_800D0F60 }, // D_800D0F60
+    { 0x800D0F78, 0x4, 1, 11, 0, 1, 0x0, D_800D0F78 }, // D_800D0F78
     { 0x800D0F90, 0x280, 640, 0, 0, 1, 0x0, D_800D0F90 }, // D_800D0F90
-    { 0x800D1210, 0x4, 1, 17, 0, 1, 0x0, D_800D1210 }, // D_800D1210
-    { 0x800D1214, 0x4, 1, 10, 0, 1, 0x0, D_800D1214 }, // D_800D1214
+    { 0x800D1210, 0x4, 1, 13, 0, 1, 0x0, D_800D1210 }, // D_800D1210
+    { 0x800D1214, 0x4, 1, 6, 0, 1, 0x0, D_800D1214 }, // D_800D1214
     { 0x800D1218, 0x4, 4, 0, 0, 1, 0x0, D_800D1218 }, // D_800D1218
     { 0x800D121C, 0x4, 1, 2, 0, 1, 0x0, D_800D121C }, // D_800D121C
-    { 0x800D1220, 0xC0, 8, 70, 0, 1, 0x0, D_800D1220 }, // D_800D1220
-    { 0x800D12F0, 0x10, 4, 10, 0, 1, 0x0, D_800D12F0 }, // D_800D12F0
-    { 0x800D1300, 0x20, 8, 10, 0, 1, 0x0, D_800D1300 }, // D_800D1300
-    { 0x800D1320, 0x18, 1, 63, 0, 1, 0x0, D_800D1320 }, // D_800D1320
-    { 0x800D1338, 0x40, 16, 15, 0, 1, 0x0, D_800D1338 }, // D_800D1338
+    { 0x800D1220, 0xC0, 8, 68, 0, 1, 0x0, D_800D1220 }, // D_800D1220
+    { 0x800D12F0, 0x10, 4, 6, 0, 1, 0x0, D_800D12F0 }, // D_800D12F0
+    { 0x800D1300, 0x20, 8, 6, 0, 1, 0x0, D_800D1300 }, // D_800D1300
+    { 0x800D1320, 0x18, 1, 59, 0, 1, 0x0, D_800D1320 }, // D_800D1320
+    { 0x800D1338, 0x40, 16, 11, 0, 1, 0x0, D_800D1338 }, // D_800D1338
     { 0x800D1378, 0x40, 64, 0, 0, 1, 0x0, D_800D1378 }, // D_800D1378
-    { 0x800D13B8, 0x400, 64, 71, 0, 1, 0x0, D_800D13B8 }, // D_800D13B8
+    { 0x800D13B8, 0x400, 64, 69, 0, 1, 0x0, D_800D13B8 }, // D_800D13B8
     { 0x800D1900, 0x8, 8, 0, 0, 1, 0x0, D_800D1900 }, // D_800D1900
     { 0x800D1910, 0x7C, 124, 0, 0, 1, 0x0, D_800D1910 }, // D_800D1910
-    { 0x800D198C, 0x4, 1, 15, 0, 1, 0x0, D_800D198C }, // D_800D198C
-    { 0x800D1990, 0x10, 4, 20, 0, 1, 0x0, D_800D1990 }, // D_800D1990
-    { 0x800D19A0, 0xC8, 100, 18, 0, 1, 0x0, D_800D19A0 }, // D_800D19A0
-    { 0x800D1A70, 0x8, 2, 10, 0, 1, 0x0, D_800D1A70 }, // D_800D1A70
-    { 0x800D1A78, 0x8, 2, 10, 0, 1, 0x0, D_800D1A78 }, // D_800D1A78
+    { 0x800D198C, 0x4, 1, 11, 0, 1, 0x0, D_800D198C }, // D_800D198C
+    { 0x800D1990, 0x10, 4, 16, 0, 1, 0x0, D_800D1990 }, // D_800D1990
+    { 0x800D19A0, 0xC8, 100, 14, 0, 1, 0x0, D_800D19A0 }, // D_800D19A0
+    { 0x800D1A70, 0x8, 2, 6, 0, 1, 0x0, D_800D1A70 }, // D_800D1A70
+    { 0x800D1A78, 0x8, 2, 6, 0, 1, 0x0, D_800D1A78 }, // D_800D1A78
     { 0x800D1A80, 0x10, 16, 0, 0, 1, 0x0, D_800D1A80 }, // D_800D1A80
     { 0x800D1ACC, 0x8, 8, 0, 0, 1, 0x0, D_800D1ACC }, // D_800D1ACC
-    { 0x800D1AD4, 0x4, 1, 10, 0, 1, 0x0, D_800D1AD4 }, // D_800D1AD4
+    { 0x800D1AD4, 0x4, 1, 6, 0, 1, 0x0, D_800D1AD4 }, // D_800D1AD4
     { 0x800D1B3A, 0x6, 6, 0, 0, 1, 0x0, D_800D1B3A }, // D_800D1B3A
     { 0x800D1B5E, 0x6, 6, 0, 0, 1, 0x0, D_800D1B5E }, // D_800D1B5E
     { 0x800D1B6A, 0x6, 6, 0, 0, 1, 0x0, D_800D1B6A }, // D_800D1B6A
-    { 0x800D1B70, 0x8, 2, 72, 0, 1, 0x0, D_800D1B70 }, // D_800D1B70
-    { 0x800D1B78, 0x4, 1, 17, 0, 1, 0x0, D_800D1B78 }, // D_800D1B78
-    { 0x800D1B7C, 0x4, 1, 17, 0, 1, 0x0, D_800D1B7C }, // D_800D1B7C
-    { 0x800D1B80, 0x4, 1, 17, 0, 1, 0x0, D_800D1B80 }, // D_800D1B80
-    { 0x800D1B88, 0x8, 2, 74, 0, 1, 0x0, D_800D1B88 }, // D_800D1B88
+    { 0x800D1B70, 0x8, 2, 70, 0, 1, 0x0, D_800D1B70 }, // D_800D1B70
+    { 0x800D1B78, 0x4, 1, 13, 0, 1, 0x0, D_800D1B78 }, // D_800D1B78
+    { 0x800D1B7C, 0x4, 1, 13, 0, 1, 0x0, D_800D1B7C }, // D_800D1B7C
+    { 0x800D1B80, 0x4, 1, 13, 0, 1, 0x0, D_800D1B80 }, // D_800D1B80
+    { 0x800D1B88, 0x8, 2, 72, 0, 1, 0x0, D_800D1B88 }, // D_800D1B88
     { 0x800D1B90, 0x8, 8, 0, 0, 1, 0x0, D_800D1B90 }, // D_800D1B90
-    { 0x800D1B98, 0x54, 1, 76, 0, 1, 0x0, D_800D1B98 }, // D_800D1B98
-    { 0x800D1BEC, 0x54, 1, 76, 0, 1, 0x0, D_800D1BEC }, // D_800D1BEC
-    { 0x800D1C40, 0x8, 2, 17, 0, 1, 0x0, D_800D1C40 }, // D_800D1C40
-    { 0x800D1C48, 0x4E0, 1, 77, 0, 1, 0x0, D_800D1C48 }, // D_800D1C48
-    { 0x800D2128, 0x4E0, 1, 77, 0, 1, 0x0, D_800D2128 }, // D_800D2128
-    { 0x800D2630, 0x4, 1, 10, 0, 1, 0x0, D_800D2630 }, // D_800D2630
-    { 0x800D2634, 0x4, 1, 10, 0, 1, 0x0, D_800D2634 }, // D_800D2634
+    { 0x800D1B98, 0x54, 1, 74, 0, 1, 0x0, D_800D1B98 }, // D_800D1B98
+    { 0x800D1BEC, 0x54, 1, 74, 0, 1, 0x0, D_800D1BEC }, // D_800D1BEC
+    { 0x800D1C40, 0x8, 2, 13, 0, 1, 0x0, D_800D1C40 }, // D_800D1C40
+    { 0x800D1C48, 0x4E0, 1, 75, 0, 1, 0x0, D_800D1C48 }, // D_800D1C48
+    { 0x800D2128, 0x4E0, 1, 75, 0, 1, 0x0, D_800D2128 }, // D_800D2128
+    { 0x800D2630, 0x4, 1, 6, 0, 1, 0x0, D_800D2630 }, // D_800D2630
+    { 0x800D2634, 0x4, 1, 6, 0, 1, 0x0, D_800D2634 }, // D_800D2634
     { 0x800D2638, 0x8, 2, 2, 0, 1, 0x0, D_800D2638 }, // D_800D2638
     { 0x800D2640, 0x8, 2, 2, 0, 1, 0x0, D_800D2640 }, // D_800D2640
     { 0x800D2648, 0x67, 103, 0, 0, 1, 0x0, D_800D2648 }, // D_800D2648
-    { 0x800D26B0, 0x34, 1, 79, 0, 1, 0x0, D_800D26B0 }, // D_800D26B0
-    { 0x800D26E8, 0x28, 1, 80, 0, 1, 0x0, D_800D26E8 }, // D_800D26E8
+    { 0x800D26B0, 0x34, 1, 77, 0, 1, 0x0, D_800D26B0 }, // D_800D26B0
+    { 0x800D26E8, 0x28, 1, 78, 0, 1, 0x0, D_800D26E8 }, // D_800D26E8
     { 0x800D2710, 0x20, 32, 0, 0, 1, 0x0, D_800D2710 }, // D_800D2710
-    { 0x800D2730, 0x2C, 1, 81, 0, 1, 0x0, D_800D2730 }, // D_800D2730
+    { 0x800D2730, 0x2C, 1, 79, 0, 1, 0x0, D_800D2730 }, // D_800D2730
     { 0x800D275C, 0x4, 1, 2, 0, 1, 0x0, D_800D275C }, // D_800D275C
-    { 0x800D2760, 0x60, 1, 82, 0, 1, 0x0, D_800D2760 }, // D_800D2760
-    { 0x800D27C0, 0x8, 1, 83, 0, 1, 0x0, D_800D27C0 }, // D_800D27C0
+    { 0x800D2760, 0x60, 1, 80, 0, 1, 0x0, D_800D2760 }, // D_800D2760
+    { 0x800D27C0, 0x8, 1, 81, 0, 1, 0x0, D_800D27C0 }, // D_800D27C0
     { 0x800D2AD8, 0x8, 8, 0, 0, 1, 0x0, D_800D2AD8 }, // D_800D2AD8
-    { 0x800D2AE0, 0x4, 1, 10, 0, 1, 0x0, D_800D2AE0 }, // D_800D2AE0
+    { 0x800D2AE0, 0x4, 1, 6, 0, 1, 0x0, D_800D2AE0 }, // D_800D2AE0
     { 0x800D2AE4, 0x34, 13, 2, 0, 1, 0x0, D_800D2AE4 }, // D_800D2AE4
     { 0x800D2B18, 0x4, 4, 0, 0, 1, 0x0, D_800D2B18 }, // D_800D2B18
-    { 0x800D2B1C, 0x8, 2, 19, 0, 1, 0x0, D_800D2B1C }, // D_800D2B1C
-    { 0x800D2B24, 0x4, 1, 17, 0, 1, 0x0, D_800D2B24 }, // D_800D2B24
-    { 0x800D2B28, 0x8, 2, 17, 0, 1, 0x0, D_800D2B28 }, // D_800D2B28
+    { 0x800D2B1C, 0x8, 2, 15, 0, 1, 0x0, D_800D2B1C }, // D_800D2B1C
+    { 0x800D2B24, 0x4, 1, 13, 0, 1, 0x0, D_800D2B24 }, // D_800D2B24
+    { 0x800D2B28, 0x8, 2, 13, 0, 1, 0x0, D_800D2B28 }, // D_800D2B28
     { 0x800D2B30, 0x14, 20, 0, 0, 1, 0x0, D_800D2B30 }, // D_800D2B30
-    { 0x800D2B44, 0x2, 1, 18, 0, 1, 0x0, D_800D2B44 }, // D_800D2B44
+    { 0x800D2B44, 0x2, 1, 14, 0, 1, 0x0, D_800D2B44 }, // D_800D2B44
     { 0x800D2B46, 0x6, 6, 0, 0, 1, 0x0, D_800D2B46 }, // D_800D2B46
-    { 0x800D2B4C, 0x2, 1, 18, 0, 1, 0x0, D_800D2B4C }, // D_800D2B4C
+    { 0x800D2B4C, 0x2, 1, 14, 0, 1, 0x0, D_800D2B4C }, // D_800D2B4C
     { 0x800D2B4E, 0x2, 2, 0, 0, 1, 0x0, D_800D2B4E }, // D_800D2B4E
     { 0x800D2B50, 0x4, 1, 2, 0, 1, 0x0, D_800D2B50 }, // D_800D2B50
     { 0x800D2B54, 0x8, 8, 0, 0, 1, 0x0, D_800D2B54 }, // D_800D2B54
-    { 0x800D2B5C, 0x2, 1, 18, 0, 1, 0x0, D_800D2B5C }, // D_800D2B5C
+    { 0x800D2B5C, 0x2, 1, 14, 0, 1, 0x0, D_800D2B5C }, // D_800D2B5C
     { 0x800D2B5E, 0x2, 2, 0, 0, 1, 0x0, D_800D2B5E }, // D_800D2B5E
-    { 0x800D2B60, 0x2, 1, 18, 0, 1, 0x0, D_800D2B60 }, // D_800D2B60
+    { 0x800D2B60, 0x2, 1, 14, 0, 1, 0x0, D_800D2B60 }, // D_800D2B60
     { 0x800D2B62, 0x2, 2, 0, 0, 1, 0x0, D_800D2B62 }, // D_800D2B62
-    { 0x800D2B64, 0x2, 1, 18, 0, 1, 0x0, D_800D2B64 }, // D_800D2B64
-    { 0x800D2B66, 0x2, 1, 18, 0, 1, 0x0, D_800D2B66 }, // D_800D2B66
+    { 0x800D2B64, 0x2, 1, 14, 0, 1, 0x0, D_800D2B64 }, // D_800D2B64
+    { 0x800D2B66, 0x2, 1, 14, 0, 1, 0x0, D_800D2B66 }, // D_800D2B66
     { 0x800D2B68, 0x14, 20, 0, 0, 1, 0x0, D_800D2B68 }, // D_800D2B68
     { 0x800D2B8C, 0xE, 14, 0, 0, 1, 0x0, D_800D2B8C }, // D_800D2B8C
-    { 0x800D2B9A, 0x2, 1, 18, 0, 1, 0x0, D_800D2B9A }, // D_800D2B9A
+    { 0x800D2B9A, 0x2, 1, 14, 0, 1, 0x0, D_800D2B9A }, // D_800D2B9A
     { 0x800D2B9C, 0xC, 12, 0, 0, 1, 0x0, D_800D2B9C }, // D_800D2B9C
-    { 0x800D2BA8, 0x6, 3, 7, 0, 1, 0x0, D_800D2BA8 }, // D_800D2BA8
+    { 0x800D2BA8, 0x6, 3, 3, 0, 1, 0x0, D_800D2BA8 }, // D_800D2BA8
     { 0x800D2BAE, 0x1B2, 434, 0, 0, 1, 0x0, D_800D2BAE }, // D_800D2BAE
-    { 0x800D2D60, 0x18, 1, 63, 0, 1, 0x0, D_800D2D60 }, // D_800D2D60
-    { 0x800D2D78, 0x4, 1, 84, 0, 1, 0x0, D_800D2D78 }, // D_800D2D78
-    { 0x800D2D7C, 0x4, 1, 15, 0, 1, 0x0, D_800D2D7C }, // D_800D2D7C
+    { 0x800D2D60, 0x18, 1, 59, 0, 1, 0x0, D_800D2D60 }, // D_800D2D60
+    { 0x800D2D78, 0x4, 1, 82, 0, 1, 0x0, D_800D2D78 }, // D_800D2D78
+    { 0x800D2D7C, 0x4, 1, 11, 0, 1, 0x0, D_800D2D7C }, // D_800D2D7C
     { 0x800D2D80, 0x10000, 65536, 0, 0, 1, 0x0, D_800D2D80 }, // D_800D2D80
-    { 0x8011BE90, 0x6B90, 1, 90, 0, 1, 0x0, gAudioContext }, // gAudioContext
-    { 0x80122A20, 0x4, 1, 15, 0, 1, 0x0, D_80122A20 }, // D_80122A20
-    { 0x80122A24, 0x4, 1, 33, 0, 1, 0x0, D_80122A24 }, // D_80122A24
-    { 0x80122A28, 0x4, 1, 15, 0, 1, 0x0, D_80122A28 }, // D_80122A28
-    { 0x80122A2C, 0x14, 5, 15, 0, 1, 0x0, D_80122A2C }, // D_80122A2C
-    { 0x80122A40, 0x8, 2, 10, 0, 1, 0x0, D_80122A40 }, // D_80122A40
-    { 0x80122A48, 0xD0, 2, 106, 0, 1, 0x0, D_80122A48 }, // D_80122A48
-    { 0x80122B18, 0x8, 2, 10, 0, 1, 0x0, D_80122B18 }, // D_80122B18
-    { 0x80122B20, 0x21C0, 20, 64, 0, 1, 0x0, D_80122B20 }, // D_80122B20
+    { 0x8011BE90, 0x6B90, 1, 88, 0, 1, 0x0, gAudioContext }, // gAudioContext
+    { 0x80122A20, 0x4, 1, 11, 0, 1, 0x0, D_80122A20 }, // D_80122A20
+    { 0x80122A24, 0x4, 1, 29, 0, 1, 0x0, D_80122A24 }, // D_80122A24
+    { 0x80122A28, 0x4, 1, 11, 0, 1, 0x0, D_80122A28 }, // D_80122A28
+    { 0x80122A2C, 0x14, 5, 11, 0, 1, 0x0, D_80122A2C }, // D_80122A2C
+    { 0x80122A40, 0x8, 2, 6, 0, 1, 0x0, D_80122A40 }, // D_80122A40
+    { 0x80122A48, 0xD0, 2, 104, 0, 1, 0x0, D_80122A48 }, // D_80122A48
+    { 0x80122B18, 0x8, 2, 6, 0, 1, 0x0, D_80122B18 }, // D_80122B18
+    { 0x80122B20, 0x21C0, 20, 60, 0, 1, 0x0, D_80122B20 }, // D_80122B20
     { 0x80124D50, 0x10, 4, 2, 0, 1, 0x0, D_80124D50 }, // D_80124D50
-    { 0x80124D60, 0x8, 2, 10, 0, 1, 0x0, D_80124D60 }, // D_80124D60
-    { 0x80124D68, 0x200, 128, 10, 0, 1, 0x0, D_80124D68 }, // D_80124D68
-    { 0x80124F68, 0x10A0, 4256, 0, 0, 1, 0x0, D_80124F68 }, // D_80124F68
-    { 0x80126008, 0x8, 2, 10, 0, 1, 0x0, D_80126008 }, // D_80126008
+    { 0x80124D60, 0x8, 2, 6, 0, 1, 0x0, D_80124D60 }, // D_80124D60
     { 0x80126010, 0x180, 384, 0, 0, 1, 0x0, D_80126010 }, // D_80126010
-    { 0x80126190, 0x10, 4, 10, 0, 1, 0x0, D_80126190 }, // D_80126190
-    { 0x801261A0, 0x4, 1, 10, 0, 1, 0x0, D_801261A0 }, // D_801261A0
-    { 0x801261A4, 0x4, 1, 10, 0, 1, 0x0, D_801261A4 }, // D_801261A4
-    { 0x801261A8, 0x8, 2, 10, 0, 1, 0x0, D_801261A8 }, // D_801261A8
-    { 0x801261B0, 0x18, 1, 107, 0, 1, 0x0, D_801261B0 }, // D_801261B0
-    { 0x801261C8, 0x1E0, 12, 108, 0, 1, 0x0, D_801261C8 }, // D_801261C8
-    { 0x801263A8, 0x4, 1, 15, 0, 1, 0x0, D_801263A8 }, // D_801263A8
-    { 0x801263AC, 0x4, 1, 10, 0, 1, 0x0, D_801263AC }, // D_801263AC
-    { 0x801263B0, 0x30, 2, 109, 0, 1, 0x0, D_801263B0 }, // D_801263B0
-    { 0x801263E0, 0x10, 4, 10, 0, 1, 0x0, D_801263E0 }, // D_801263E0
+    { 0x80126190, 0x10, 4, 6, 0, 1, 0x0, D_80126190 }, // D_80126190
+    { 0x801261A0, 0x4, 1, 6, 0, 1, 0x0, D_801261A0 }, // D_801261A0
+    { 0x801261A4, 0x4, 1, 6, 0, 1, 0x0, D_801261A4 }, // D_801261A4
+    { 0x801261A8, 0x8, 2, 6, 0, 1, 0x0, D_801261A8 }, // D_801261A8
+    { 0x801261B0, 0x18, 1, 105, 0, 1, 0x0, D_801261B0 }, // D_801261B0
+    { 0x801261C8, 0x1E0, 12, 106, 0, 1, 0x0, D_801261C8 }, // D_801261C8
+    { 0x801263A8, 0x4, 1, 11, 0, 1, 0x0, D_801263A8 }, // D_801263A8
+    { 0x801263AC, 0x4, 1, 6, 0, 1, 0x0, D_801263AC }, // D_801263AC
+    { 0x801263B0, 0x30, 2, 107, 0, 1, 0x0, D_801263B0 }, // D_801263B0
+    { 0x801263E0, 0x10, 4, 6, 0, 1, 0x0, D_801263E0 }, // D_801263E0
     { 0x801263F0, 0x20, 32, 0, 0, 1, 0x0, D_801263F0 }, // D_801263F0
-    { 0x80126410, 0x10, 4, 10, 0, 1, 0x0, D_80126410 }, // D_80126410
-    { 0x80126420, 0x18, 1, 45, 0, 1, 0x0, D_80126420 }, // D_80126420
-    { 0x80126438, 0x18, 1, 45, 0, 1, 0x0, D_80126438 }, // D_80126438
-    { 0x80126450, 0x4, 1, 112, 0, 1, 0x0, D_80126450 }, // D_80126450
-    { 0x80126454, 0x4, 1, 15, 0, 1, 0x0, D_80126454 }, // D_80126454
-    { 0x80126458, 0x40, 16, 10, 0, 1, 0x0, D_80126458 }, // D_80126458
-    { 0x80126498, 0x80, 32, 10, 0, 1, 0x0, D_80126498 }, // D_80126498
-    { 0x80126518, 0x2, 1, 7, 0, 1, 0x0, D_80126518 }, // D_80126518
-    { 0x8012651A, 0x4, 2, 7, 0, 1, 0x0, D_8012651A }, // D_8012651A
-    { 0x8012651E, 0x2, 1, 7, 0, 1, 0x0, D_8012651E }, // D_8012651E
-    { 0x80126520, 0x10, 4, 10, 0, 1, 0x0, D_80126520 }, // D_80126520
-    { 0x80126530, 0x870, 5, 64, 0, 1, 0x0, D_80126530 }, // D_80126530
-    { 0x80126EE0, 0x20, 8, 15, 0, 1, 0x0, D_80126EE0 }, // D_80126EE0
-    { 0x80126F00, 0x18, 1, 63, 0, 1, 0x0, D_80126F00 }, // D_80126F00
-    { 0x80126F1C, 0x8, 2, 15, 0, 1, 0x0, D_80126F1C }, // D_80126F1C
-    { 0x80126F24, 0x4, 1, 15, 0, 1, 0x0, D_80126F24 }, // D_80126F24
-    { 0x80126F28, 0x4, 1, 15, 0, 1, 0x0, D_80126F28 }, // D_80126F28
-    { 0x80126F2C, 0x14, 5, 17, 0, 1, 0x0, D_80126F2C }, // D_80126F2C
-    { 0x80126F40, 0x10, 4, 10, 0, 1, 0x0, D_80126F40 }, // D_80126F40
-    { 0x80126F50, 0x8, 2, 17, 0, 1, 0x0, D_80126F50 }, // D_80126F50
+    { 0x80126410, 0x10, 4, 6, 0, 1, 0x0, D_80126410 }, // D_80126410
+    { 0x80126420, 0x18, 1, 37, 0, 1, 0x0, D_80126420 }, // D_80126420
+    { 0x80126438, 0x18, 1, 37, 0, 1, 0x0, D_80126438 }, // D_80126438
+    { 0x80126450, 0x4, 1, 110, 0, 1, 0x0, D_80126450 }, // D_80126450
+    { 0x80126454, 0x4, 1, 11, 0, 1, 0x0, D_80126454 }, // D_80126454
+    { 0x80126458, 0x40, 16, 6, 0, 1, 0x0, D_80126458 }, // D_80126458
+    { 0x80126498, 0x80, 32, 6, 0, 1, 0x0, D_80126498 }, // D_80126498
+    { 0x80126518, 0x2, 1, 3, 0, 1, 0x0, D_80126518 }, // D_80126518
+    { 0x8012651A, 0x4, 2, 3, 0, 1, 0x0, D_8012651A }, // D_8012651A
+    { 0x8012651E, 0x2, 1, 3, 0, 1, 0x0, D_8012651E }, // D_8012651E
+    { 0x80126520, 0x10, 4, 6, 0, 1, 0x0, D_80126520 }, // D_80126520
+    { 0x80126530, 0x870, 5, 60, 0, 1, 0x0, D_80126530 }, // D_80126530
+    { 0x80126EE0, 0x20, 8, 11, 0, 1, 0x0, D_80126EE0 }, // D_80126EE0
+    { 0x80126F00, 0x18, 1, 59, 0, 1, 0x0, D_80126F00 }, // D_80126F00
+    { 0x80126F1C, 0x8, 2, 11, 0, 1, 0x0, D_80126F1C }, // D_80126F1C
+    { 0x80126F24, 0x4, 1, 11, 0, 1, 0x0, D_80126F24 }, // D_80126F24
+    { 0x80126F28, 0x4, 1, 11, 0, 1, 0x0, D_80126F28 }, // D_80126F28
+    { 0x80126F2C, 0x14, 5, 13, 0, 1, 0x0, D_80126F2C }, // D_80126F2C
+    { 0x80126F40, 0x10, 4, 6, 0, 1, 0x0, D_80126F40 }, // D_80126F40
+    { 0x80126F50, 0x8, 2, 13, 0, 1, 0x0, D_80126F50 }, // D_80126F50
     { 0x80126F58, 0x2, 2, 0, 0, 1, 0x0, D_80126F58 }, // D_80126F58
-    { 0x80126F5A, 0x2, 1, 18, 0, 1, 0x0, D_80126F5A }, // D_80126F5A
-    { 0x80126F5C, 0x4, 1, 17, 0, 1, 0x0, D_80126F5C }, // D_80126F5C
-    { 0x80126F60, 0x4, 1, 17, 0, 1, 0x0, D_80126F60 }, // D_80126F60
-    { 0x80126F64, 0x4, 1, 17, 0, 1, 0x0, D_80126F64 }, // D_80126F64
+    { 0x80126F5A, 0x2, 1, 14, 0, 1, 0x0, D_80126F5A }, // D_80126F5A
+    { 0x80126F5C, 0x4, 1, 13, 0, 1, 0x0, D_80126F5C }, // D_80126F5C
+    { 0x80126F60, 0x4, 1, 13, 0, 1, 0x0, D_80126F60 }, // D_80126F60
+    { 0x80126F64, 0x4, 1, 13, 0, 1, 0x0, D_80126F64 }, // D_80126F64
     { 0x80126F68, 0x140, 320, 0, 0, 1, 0x0, D_80126F68 }, // D_80126F68
-    { 0x801270A8, 0x4, 1, 10, 0, 1, 0x0, D_801270A8 }, // D_801270A8
-    { 0x801270AC, 0x4, 1, 10, 0, 1, 0x0, D_801270AC }, // D_801270AC
+    { 0x801270A8, 0x4, 1, 6, 0, 1, 0x0, D_801270A8 }, // D_801270A8
+    { 0x801270AC, 0x4, 1, 6, 0, 1, 0x0, D_801270AC }, // D_801270AC
     { 0x801270B0, 0xFD0, 4048, 0, 0, 1, 0x0, D_801270B0 }, // D_801270B0
-    { 0x80128080, 0x8, 1, 115, 0, 1, 0x0, D_80128080 }, // D_80128080
-    { 0x80128090, 0x4, 1, 10, 0, 1, 0x0, D_80128090 }, // D_80128090
-    { 0x80128094, 0x4, 1, 10, 0, 1, 0x0, D_80128094 }, // D_80128094
-    { 0x80128098, 0x4, 1, 10, 0, 1, 0x0, D_80128098 }, // D_80128098
-    { 0x8012809C, 0x4, 1, 10, 0, 1, 0x0, D_8012809C }, // D_8012809C
-    { 0x801280A0, 0x80, 32, 10, 0, 1, 0x0, D_801280A0 }, // D_801280A0
-    { 0x80128120, 0x8, 2, 10, 0, 1, 0x0, D_80128120 }, // D_80128120
-    { 0x80128128, 0x88, 136, 0, 0, 1, 0x0, D_80128128 }, // D_80128128
-    { 0x801281B0, 0x4, 1, 10, 0, 1, 0x0, D_801281B0 }, // D_801281B0
-    { 0x801281B4, 0x4, 1, 10, 0, 1, 0x0, D_801281B4 }, // D_801281B4
+    { 0x80128080, 0x8, 1, 113, 0, 1, 0x0, D_80128080 }, // D_80128080
+    { 0x801281B0, 0x4, 1, 6, 0, 1, 0x0, D_801281B0 }, // D_801281B0
+    { 0x801281B4, 0x4, 1, 6, 0, 1, 0x0, D_801281B4 }, // D_801281B4
     { 0x801281B8, 0x3C0, 960, 0, 0, 1, 0x0, D_801281B8 }, // D_801281B8
     { 0x801285B8, 0x178, 376, 0, 0, 1, 0x0, D_801285B8 }, // D_801285B8
-    { 0x80128730, 0x10, 4, 10, 0, 1, 0x0, D_80128730 }, // D_80128730
+    { 0x80128730, 0x10, 4, 6, 0, 1, 0x0, D_80128730 }, // D_80128730
     { 0x80128740, 0x8, 8, 0, 0, 1, 0x0, D_80128740 }, // D_80128740
-    { 0x80128748, 0x4, 1, 10, 0, 1, 0x0, D_80128748 }, // D_80128748
+    { 0x80128748, 0x4, 1, 6, 0, 1, 0x0, D_80128748 }, // D_80128748
     { 0x8012874C, 0x488, 1160, 0, 0, 1, 0x0, D_8012874C }, // D_8012874C
     { 0x80128BD8, 0x8, 8, 0, 0, 1, 0x0, D_80128BD8 }, // D_80128BD8
-    { 0x80128BE0, 0x4, 1, 10, 0, 1, 0x0, D_80128BE0 }, // D_80128BE0
-    { 0x80128BE4, 0x4, 1, 10, 0, 1, 0x0, D_80128BE4 }, // D_80128BE4
-    { 0x80128BE8, 0x2, 1, 7, 0, 1, 0x0, D_80128BE8 }, // D_80128BE8
-    { 0x80128BEA, 0x6, 3, 7, 0, 1, 0x0, D_80128BEA }, // D_80128BEA
+    { 0x80128BE0, 0x4, 1, 6, 0, 1, 0x0, D_80128BE0 }, // D_80128BE0
+    { 0x80128BE4, 0x4, 1, 6, 0, 1, 0x0, D_80128BE4 }, // D_80128BE4
+    { 0x80128BE8, 0x2, 1, 3, 0, 1, 0x0, D_80128BE8 }, // D_80128BE8
+    { 0x80128BEA, 0x6, 3, 3, 0, 1, 0x0, D_80128BEA }, // D_80128BEA
     { 0x80128BF0, 0x10, 16, 0, 0, 1, 0x0, D_80128BF0 }, // D_80128BF0
     { 0x80128C00, 0x4, 1, 2, 0, 1, 0x0, D_80128C00 }, // D_80128C00
     { 0x80128C04, 0x4, 1, 2, 0, 1, 0x0, D_80128C04 }, // D_80128C04
@@ -7564,152 +7512,152 @@ const LiftSym gLiftSyms[] = {
     { 0x80128C48, 0x4, 1, 2, 0, 1, 0x0, D_80128C48 }, // D_80128C48
     { 0x80128C4C, 0x4, 1, 2, 0, 1, 0x0, D_80128C4C }, // D_80128C4C
     { 0x80128C50, 0x4, 1, 2, 0, 1, 0x0, D_80128C50 }, // D_80128C50
-    { 0x80128C54, 0x4, 1, 19, 0, 1, 0x0, D_80128C54 }, // D_80128C54
-    { 0x80128C58, 0x4, 1, 19, 0, 1, 0x0, D_80128C58 }, // D_80128C58
-    { 0x80128C5C, 0x4, 1, 116, 0, 1, 0x0, D_80128C5C }, // D_80128C5C
-    { 0x80128C60, 0x4, 1, 10, 0, 1, 0x0, D_80128C60 }, // D_80128C60
-    { 0x80128C64, 0xC, 3, 15, 0, 1, 0x0, D_80128C64 }, // D_80128C64
-    { 0x80128C70, 0x8, 2, 117, 0, 1, 0x0, D_80128C70 }, // D_80128C70
-    { 0x80128C78, 0x3C0, 16, 119, 0, 1, 0x0, D_80128C78 }, // D_80128C78
-    { 0x80129038, 0x40, 1, 11, 0, 1, 0x0, D_80129038 }, // D_80129038
-    { 0x80129078, 0x8, 4, 7, 0, 1, 0x0, D_80129078 }, // D_80129078
-    { 0x80129080, 0xA0, 10, 47, 0, 1, 0x0, D_80129080 }, // D_80129080
-    { 0x80129120, 0xC0, 12, 47, 0, 1, 0x0, D_80129120 }, // D_80129120
+    { 0x80128C54, 0x4, 1, 15, 0, 1, 0x0, D_80128C54 }, // D_80128C54
+    { 0x80128C58, 0x4, 1, 15, 0, 1, 0x0, D_80128C58 }, // D_80128C58
+    { 0x80128C5C, 0x4, 1, 114, 0, 1, 0x0, D_80128C5C }, // D_80128C5C
+    { 0x80128C60, 0x4, 1, 6, 0, 1, 0x0, D_80128C60 }, // D_80128C60
+    { 0x80128C64, 0xC, 3, 11, 0, 1, 0x0, D_80128C64 }, // D_80128C64
+    { 0x80128C70, 0x8, 2, 115, 0, 1, 0x0, D_80128C70 }, // D_80128C70
+    { 0x80128C78, 0x3C0, 16, 117, 0, 1, 0x0, D_80128C78 }, // D_80128C78
+    { 0x80129038, 0x40, 1, 7, 0, 1, 0x0, D_80129038 }, // D_80129038
+    { 0x80129078, 0x8, 4, 3, 0, 1, 0x0, D_80129078 }, // D_80129078
+    { 0x80129080, 0xA0, 10, 40, 0, 1, 0x0, D_80129080 }, // D_80129080
+    { 0x80129120, 0xC0, 12, 40, 0, 1, 0x0, D_80129120 }, // D_80129120
     { 0x801291E0, 0x2184, 8580, 0, 0, 1, 0x0, D_801291E0 }, // D_801291E0
-    { 0x8012B364, 0x4, 1, 10, 0, 1, 0x0, D_8012B364 }, // D_8012B364
-    { 0x8012B368, 0x70, 1, 120, 0, 1, 0x0, D_8012B368 }, // D_8012B368
-    { 0x8012B3E8, 0x10, 1, 122, 0, 1, 0x0, D_8012B3E8 }, // D_8012B3E8
-    { 0x8012B3F8, 0x18, 6, 10, 0, 1, 0x0, D_8012B3F8 }, // D_8012B3F8
-    { 0x8012B410, 0x140, 320, 22, 0, 1, 0x0, D_8012B410 }, // D_8012B410
+    { 0x8012B364, 0x4, 1, 6, 0, 1, 0x0, D_8012B364 }, // D_8012B364
+    { 0x8012B368, 0x70, 1, 118, 0, 1, 0x0, D_8012B368 }, // D_8012B368
+    { 0x8012B3E8, 0x10, 1, 120, 0, 1, 0x0, D_8012B3E8 }, // D_8012B3E8
+    { 0x8012B3F8, 0x18, 6, 6, 0, 1, 0x0, D_8012B3F8 }, // D_8012B3F8
+    { 0x8012B410, 0x140, 320, 18, 0, 1, 0x0, D_8012B410 }, // D_8012B410
     { 0x80134470, 0x4, 4, 0, 0, 1, 0x0, D_80134470 }, // D_80134470
     { 0x81000000, 0x180, 384, 0, 21, 0, 0x0, D_81000000 }, // D_81000000
-    { 0x81006020, 0xD8, 18, 174, 21, 0, 0x6020, D_81006020 }, // D_81006020
-    { 0x810060F8, 0x24, 18, 7, 21, 0, 0x60F8, D_810060F8 }, // D_810060F8
-    { 0x8100611C, 0x30, 12, 19, 21, 0, 0x611C, D_8100611C }, // D_8100611C
-    { 0x8100614C, 0xC, 1, 37, 21, 0, 0x614C, D_8100614C }, // D_8100614C
-    { 0x81006158, 0xC, 1, 37, 21, 0, 0x6158, D_81006158 }, // D_81006158
-    { 0x81006164, 0x24, 3, 37, 21, 0, 0x6164, D_81006164 }, // D_81006164
-    { 0x81006188, 0xC, 1, 37, 21, 0, 0x6188, D_81006188 }, // D_81006188
-    { 0x81006194, 0x3, 1, 137, 21, 0, 0x6194, D_81006194 }, // D_81006194
-    { 0x81006198, 0x3, 1, 137, 21, 0, 0x6198, D_81006198 }, // D_81006198
-    { 0x8100619C, 0x3, 1, 137, 21, 0, 0x619C, D_8100619C }, // D_8100619C
-    { 0x810061A0, 0xF, 5, 137, 21, 0, 0x61A0, D_810061A0 }, // D_810061A0
-    { 0x810061B0, 0x5D0, 186, 14, 21, 0, 0x61B0, D_810061B0 }, // D_810061B0
-    { 0x81006780, 0x4, 1, 175, 21, 0, 0x6780, D_81006780 }, // D_81006780
-    { 0x81006784, 0x4, 1, 10, 21, 0, 0x6784, D_81006784 }, // D_81006784
-    { 0x81006788, 0x4, 1, 10, 21, 0, 0x6788, D_81006788 }, // D_81006788
-    { 0x8100678C, 0xC14, 773, 177, 21, 0, 0x678C, D_8100678C }, // D_8100678C
+    { 0x81006020, 0xD8, 18, 172, 21, 0, 0x6020, D_81006020 }, // D_81006020
+    { 0x810060F8, 0x24, 18, 3, 21, 0, 0x60F8, D_810060F8 }, // D_810060F8
+    { 0x8100611C, 0x30, 12, 15, 21, 0, 0x611C, D_8100611C }, // D_8100611C
+    { 0x8100614C, 0xC, 1, 33, 21, 0, 0x614C, D_8100614C }, // D_8100614C
+    { 0x81006158, 0xC, 1, 33, 21, 0, 0x6158, D_81006158 }, // D_81006158
+    { 0x81006164, 0x24, 3, 33, 21, 0, 0x6164, D_81006164 }, // D_81006164
+    { 0x81006188, 0xC, 1, 33, 21, 0, 0x6188, D_81006188 }, // D_81006188
+    { 0x81006194, 0x3, 1, 135, 21, 0, 0x6194, D_81006194 }, // D_81006194
+    { 0x81006198, 0x3, 1, 135, 21, 0, 0x6198, D_81006198 }, // D_81006198
+    { 0x8100619C, 0x3, 1, 135, 21, 0, 0x619C, D_8100619C }, // D_8100619C
+    { 0x810061A0, 0xF, 5, 135, 21, 0, 0x61A0, D_810061A0 }, // D_810061A0
+    { 0x810061B0, 0x5D0, 186, 10, 21, 0, 0x61B0, D_810061B0 }, // D_810061B0
+    { 0x81006780, 0x4, 1, 173, 21, 0, 0x6780, D_81006780 }, // D_81006780
+    { 0x81006784, 0x4, 1, 6, 21, 0, 0x6784, D_81006784 }, // D_81006784
+    { 0x81006788, 0x4, 1, 6, 21, 0, 0x6788, D_81006788 }, // D_81006788
+    { 0x8100678C, 0xC14, 773, 175, 21, 0, 0x678C, D_8100678C }, // D_8100678C
     { 0x81100000, 0x20, 32, 0, 22, 0, 0x0, D_81100000 }, // D_81100000
     { 0x81100254, 0x1C, 7, 2, 22, 0, 0x254, D_81100254 }, // D_81100254
     { 0x81300000, 0x20, 32, 0, 7, 0, 0x0, D_81300000 }, // D_81300000
     { 0x81311D30, 0x20, 32, 0, 7, 0, 0x11D30, D_81311D30 }, // D_81311D30
-    { 0x81311D50, 0x4, 1, 10, 7, 0, 0x11D50, D_81311D50 }, // D_81311D50
-    { 0x81311D54, 0xC, 3, 10, 7, 0, 0x11D54, D_81311D54 }, // D_81311D54
-    { 0x81311D60, 0x24, 9, 10, 7, 0, 0x11D60, D_81311D60 }, // D_81311D60
+    { 0x81311D50, 0x4, 1, 6, 7, 0, 0x11D50, D_81311D50 }, // D_81311D50
+    { 0x81311D54, 0xC, 3, 6, 7, 0, 0x11D54, D_81311D54 }, // D_81311D54
+    { 0x81311D60, 0x24, 9, 6, 7, 0, 0x11D60, D_81311D60 }, // D_81311D60
     { 0x81311D84, 0x6C, 108, 0, 7, 0, 0x11D84, D_81311D84 }, // D_81311D84
-    { 0x81311DF0, 0x24, 9, 10, 7, 0, 0x11DF0, D_81311DF0 }, // D_81311DF0
-    { 0x81311E14, 0x48, 18, 10, 7, 0, 0x11E14, D_81311E14 }, // D_81311E14
+    { 0x81311DF0, 0x24, 9, 6, 7, 0, 0x11DF0, D_81311DF0 }, // D_81311DF0
+    { 0x81311E14, 0x48, 18, 6, 7, 0, 0x11E14, D_81311E14 }, // D_81311E14
     { 0x81311E5C, 0xE4, 228, 0, 7, 0, 0x11E5C, D_81311E5C }, // D_81311E5C
-    { 0x81311F40, 0x30, 12, 10, 7, 0, 0x11F40, D_81311F40 }, // D_81311F40
-    { 0x81311F70, 0x10, 4, 19, 7, 0, 0x11F70, D_81311F70 }, // D_81311F70
-    { 0x81311F90, 0xC, 3, 19, 7, 0, 0x11F90, D_81311F90 }, // D_81311F90
-    { 0x81311F9C, 0x4, 1, 19, 7, 0, 0x11F9C, D_81311F9C }, // D_81311F9C
+    { 0x81311F40, 0x30, 12, 6, 7, 0, 0x11F40, D_81311F40 }, // D_81311F40
+    { 0x81311F70, 0x10, 4, 15, 7, 0, 0x11F70, D_81311F70 }, // D_81311F70
+    { 0x81311F90, 0xC, 3, 15, 7, 0, 0x11F90, D_81311F90 }, // D_81311F90
+    { 0x81311F9C, 0x4, 1, 15, 7, 0, 0x11F9C, D_81311F9C }, // D_81311F9C
     { 0x81311FA0, 0xFF, 255, 0, 7, 0, 0x11FA0, D_81311FA0 }, // D_81311FA0
-    { 0x813120A0, 0x4, 1, 10, 7, 0, 0x120A0, D_813120A0 }, // D_813120A0
-    { 0x813120A4, 0x4, 1, 10, 7, 0, 0x120A4, D_813120A4 }, // D_813120A4
+    { 0x813120A0, 0x4, 1, 6, 7, 0, 0x120A0, D_813120A0 }, // D_813120A0
+    { 0x813120A4, 0x4, 1, 6, 7, 0, 0x120A4, D_813120A4 }, // D_813120A4
     { 0x813120A8, 0x8, 8, 0, 7, 0, 0x120A8, D_813120A8 }, // D_813120A8
     { 0x81312170, 0x130, 304, 0, 7, 0, 0x12170, D_81312170 }, // D_81312170
     { 0x81312A40, 0x23A0, 9120, 0, 7, 0, 0x12A40, D_81312A40 }, // D_81312A40
     { 0x81317800, 0x4, 4, 0, 7, 1, 0x0, D_81317800 }, // D_81317800
-    { 0x81327800, 0xA184, 1, 140, 7, 1, 0x0, D_81327800 }, // D_81327800
-    { 0x81331984, 0x4, 1, 10, 7, 1, 0x0, D_81331984 }, // D_81331984
+    { 0x81327800, 0xA184, 1, 138, 7, 1, 0x0, D_81327800 }, // D_81327800
+    { 0x81331984, 0x4, 1, 6, 7, 1, 0x0, D_81331984 }, // D_81331984
     { 0x81400000, 0x20, 32, 0, 5, 0, 0x0, D_81400000 }, // D_81400000
-    { 0x814077A0, 0x4, 1, 10, 5, 0, 0x77A0, D_814077A0 }, // D_814077A0
-    { 0x814077A4, 0x4, 1, 10, 5, 0, 0x77A4, D_814077A4 }, // D_814077A4
-    { 0x814077A8, 0x4, 1, 10, 5, 0, 0x77A8, D_814077A8 }, // D_814077A8
-    { 0x814077AC, 0x8, 2, 17, 5, 0, 0x77AC, D_814077AC }, // D_814077AC
-    { 0x814077B4, 0x4, 1, 10, 5, 0, 0x77B4, D_814077B4 }, // D_814077B4
-    { 0x814077B8, 0x8, 2, 10, 5, 0, 0x77B8, D_814077B8 }, // D_814077B8
-    { 0x814077C0, 0x4, 1, 17, 5, 0, 0x77C0, D_814077C0 }, // D_814077C0
-    { 0x814077C4, 0x4, 1, 17, 5, 0, 0x77C4, D_814077C4 }, // D_814077C4
-    { 0x814077C8, 0x4, 1, 17, 5, 0, 0x77C8, D_814077C8 }, // D_814077C8
-    { 0x814077CC, 0x4, 1, 17, 5, 0, 0x77CC, D_814077CC }, // D_814077CC
-    { 0x814077D0, 0x4, 1, 17, 5, 0, 0x77D0, D_814077D0 }, // D_814077D0
-    { 0x814077D4, 0x4, 1, 17, 5, 0, 0x77D4, D_814077D4 }, // D_814077D4
-    { 0x814077D8, 0x4, 1, 17, 5, 0, 0x77D8, D_814077D8 }, // D_814077D8
-    { 0x814077DC, 0x4, 1, 17, 5, 0, 0x77DC, D_814077DC }, // D_814077DC
-    { 0x814077E0, 0x4, 1, 17, 5, 0, 0x77E0, D_814077E0 }, // D_814077E0
-    { 0x814077E4, 0x4, 1, 17, 5, 0, 0x77E4, D_814077E4 }, // D_814077E4
-    { 0x814077E8, 0x4, 1, 17, 5, 0, 0x77E8, D_814077E8 }, // D_814077E8
-    { 0x814077EC, 0x4, 1, 17, 5, 0, 0x77EC, D_814077EC }, // D_814077EC
-    { 0x814077F0, 0x4, 1, 17, 5, 0, 0x77F0, D_814077F0 }, // D_814077F0
-    { 0x814077F4, 0x4, 1, 17, 5, 0, 0x77F4, D_814077F4 }, // D_814077F4
-    { 0x814077F8, 0x4, 1, 17, 5, 0, 0x77F8, D_814077F8 }, // D_814077F8
-    { 0x814077FC, 0x4, 1, 17, 5, 0, 0x77FC, D_814077FC }, // D_814077FC
-    { 0x81407800, 0x4, 1, 17, 5, 0, 0x7800, D_81407800 }, // D_81407800
-    { 0x81407804, 0x4, 1, 17, 5, 0, 0x7804, D_81407804 }, // D_81407804
-    { 0x81407808, 0x4, 1, 17, 5, 0, 0x7808, D_81407808 }, // D_81407808
-    { 0x8140780C, 0x4, 1, 17, 5, 0, 0x780C, D_8140780C }, // D_8140780C
-    { 0x81407810, 0x4, 1, 17, 5, 0, 0x7810, D_81407810 }, // D_81407810
-    { 0x81407814, 0x4, 1, 17, 5, 0, 0x7814, D_81407814 }, // D_81407814
-    { 0x81407818, 0x4, 1, 17, 5, 0, 0x7818, D_81407818 }, // D_81407818
-    { 0x8140781C, 0x4, 1, 17, 5, 0, 0x781C, D_8140781C }, // D_8140781C
-    { 0x81407820, 0x4, 1, 17, 5, 0, 0x7820, D_81407820 }, // D_81407820
-    { 0x81407824, 0x4, 1, 17, 5, 0, 0x7824, D_81407824 }, // D_81407824
-    { 0x81407828, 0x4, 1, 17, 5, 0, 0x7828, D_81407828 }, // D_81407828
+    { 0x814077A0, 0x4, 1, 6, 5, 0, 0x77A0, D_814077A0 }, // D_814077A0
+    { 0x814077A4, 0x4, 1, 6, 5, 0, 0x77A4, D_814077A4 }, // D_814077A4
+    { 0x814077A8, 0x4, 1, 6, 5, 0, 0x77A8, D_814077A8 }, // D_814077A8
+    { 0x814077AC, 0x8, 2, 13, 5, 0, 0x77AC, D_814077AC }, // D_814077AC
+    { 0x814077B4, 0x4, 1, 6, 5, 0, 0x77B4, D_814077B4 }, // D_814077B4
+    { 0x814077B8, 0x8, 2, 6, 5, 0, 0x77B8, D_814077B8 }, // D_814077B8
+    { 0x814077C0, 0x4, 1, 13, 5, 0, 0x77C0, D_814077C0 }, // D_814077C0
+    { 0x814077C4, 0x4, 1, 13, 5, 0, 0x77C4, D_814077C4 }, // D_814077C4
+    { 0x814077C8, 0x4, 1, 13, 5, 0, 0x77C8, D_814077C8 }, // D_814077C8
+    { 0x814077CC, 0x4, 1, 13, 5, 0, 0x77CC, D_814077CC }, // D_814077CC
+    { 0x814077D0, 0x4, 1, 13, 5, 0, 0x77D0, D_814077D0 }, // D_814077D0
+    { 0x814077D4, 0x4, 1, 13, 5, 0, 0x77D4, D_814077D4 }, // D_814077D4
+    { 0x814077D8, 0x4, 1, 13, 5, 0, 0x77D8, D_814077D8 }, // D_814077D8
+    { 0x814077DC, 0x4, 1, 13, 5, 0, 0x77DC, D_814077DC }, // D_814077DC
+    { 0x814077E0, 0x4, 1, 13, 5, 0, 0x77E0, D_814077E0 }, // D_814077E0
+    { 0x814077E4, 0x4, 1, 13, 5, 0, 0x77E4, D_814077E4 }, // D_814077E4
+    { 0x814077E8, 0x4, 1, 13, 5, 0, 0x77E8, D_814077E8 }, // D_814077E8
+    { 0x814077EC, 0x4, 1, 13, 5, 0, 0x77EC, D_814077EC }, // D_814077EC
+    { 0x814077F0, 0x4, 1, 13, 5, 0, 0x77F0, D_814077F0 }, // D_814077F0
+    { 0x814077F4, 0x4, 1, 13, 5, 0, 0x77F4, D_814077F4 }, // D_814077F4
+    { 0x814077F8, 0x4, 1, 13, 5, 0, 0x77F8, D_814077F8 }, // D_814077F8
+    { 0x814077FC, 0x4, 1, 13, 5, 0, 0x77FC, D_814077FC }, // D_814077FC
+    { 0x81407800, 0x4, 1, 13, 5, 0, 0x7800, D_81407800 }, // D_81407800
+    { 0x81407804, 0x4, 1, 13, 5, 0, 0x7804, D_81407804 }, // D_81407804
+    { 0x81407808, 0x4, 1, 13, 5, 0, 0x7808, D_81407808 }, // D_81407808
+    { 0x8140780C, 0x4, 1, 13, 5, 0, 0x780C, D_8140780C }, // D_8140780C
+    { 0x81407810, 0x4, 1, 13, 5, 0, 0x7810, D_81407810 }, // D_81407810
+    { 0x81407814, 0x4, 1, 13, 5, 0, 0x7814, D_81407814 }, // D_81407814
+    { 0x81407818, 0x4, 1, 13, 5, 0, 0x7818, D_81407818 }, // D_81407818
+    { 0x8140781C, 0x4, 1, 13, 5, 0, 0x781C, D_8140781C }, // D_8140781C
+    { 0x81407820, 0x4, 1, 13, 5, 0, 0x7820, D_81407820 }, // D_81407820
+    { 0x81407824, 0x4, 1, 13, 5, 0, 0x7824, D_81407824 }, // D_81407824
+    { 0x81407828, 0x4, 1, 13, 5, 0, 0x7828, D_81407828 }, // D_81407828
     { 0x8140782C, 0x44, 68, 0, 5, 0, 0x782C, D_8140782C }, // D_8140782C
     { 0x814078B0, 0x20, 32, 0, 5, 0, 0x78B0, D_814078B0 }, // D_814078B0
-    { 0x81407BB0, 0x8, 2, 17, 5, 0, 0x7BB0, D_81407BB0 }, // D_81407BB0
+    { 0x81407BB0, 0x8, 2, 13, 5, 0, 0x7BB0, D_81407BB0 }, // D_81407BB0
     { 0x81407BB8, 0x11B8, 4536, 0, 5, 0, 0x7BB8, D_81407BB8 }, // D_81407BB8
-    { 0x81420B20, 0x4, 1, 10, 5, 1, 0x0, D_81420B20 }, // D_81420B20
+    { 0x81420B20, 0x4, 1, 6, 5, 1, 0x0, D_81420B20 }, // D_81420B20
     { 0x81600000, 0x20, 32, 0, 4, 0, 0x0, D_81600000 }, // D_81600000
-    { 0x8160BD00, 0x4, 1, 33, 4, 0, 0xBD00, D_8160BD00 }, // D_8160BD00
-    { 0x8160BD04, 0x4, 1, 33, 4, 0, 0xBD04, D_8160BD04 }, // D_8160BD04
-    { 0x8160BD08, 0x10, 4, 33, 4, 0, 0xBD08, D_8160BD08 }, // D_8160BD08
-    { 0x8160BD18, 0x4, 1, 33, 4, 0, 0xBD18, D_8160BD18 }, // D_8160BD18
-    { 0x8160BD1C, 0x14, 5, 33, 4, 0, 0xBD1C, D_8160BD1C }, // D_8160BD1C
+    { 0x8160BD00, 0x4, 1, 29, 4, 0, 0xBD00, D_8160BD00 }, // D_8160BD00
+    { 0x8160BD04, 0x4, 1, 29, 4, 0, 0xBD04, D_8160BD04 }, // D_8160BD04
+    { 0x8160BD08, 0x10, 4, 29, 4, 0, 0xBD08, D_8160BD08 }, // D_8160BD08
+    { 0x8160BD18, 0x4, 1, 29, 4, 0, 0xBD18, D_8160BD18 }, // D_8160BD18
+    { 0x8160BD1C, 0x14, 5, 29, 4, 0, 0xBD1C, D_8160BD1C }, // D_8160BD1C
     { 0x8160BD30, 0x20, 32, 0, 4, 0, 0xBD30, D_8160BD30 }, // D_8160BD30
-    { 0x8160BD50, 0x4, 1, 10, 4, 0, 0xBD50, D_8160BD50 }, // D_8160BD50
-    { 0x8160BD54, 0x4, 1, 10, 4, 0, 0xBD54, D_8160BD54 }, // D_8160BD54
-    { 0x8160BD58, 0x4, 1, 10, 4, 0, 0xBD58, D_8160BD58 }, // D_8160BD58
-    { 0x8160BD5C, 0x4, 1, 10, 4, 0, 0xBD5C, D_8160BD5C }, // D_8160BD5C
-    { 0x8160BD60, 0x4, 1, 10, 4, 0, 0xBD60, D_8160BD60 }, // D_8160BD60
+    { 0x8160BD50, 0x4, 1, 6, 4, 0, 0xBD50, D_8160BD50 }, // D_8160BD50
+    { 0x8160BD54, 0x4, 1, 6, 4, 0, 0xBD54, D_8160BD54 }, // D_8160BD54
+    { 0x8160BD58, 0x4, 1, 6, 4, 0, 0xBD58, D_8160BD58 }, // D_8160BD58
+    { 0x8160BD5C, 0x4, 1, 6, 4, 0, 0xBD5C, D_8160BD5C }, // D_8160BD5C
+    { 0x8160BD60, 0x4, 1, 6, 4, 0, 0xBD60, D_8160BD60 }, // D_8160BD60
     { 0x8160BD64, 0x8, 8, 0, 4, 0, 0xBD64, D_8160BD64 }, // D_8160BD64
-    { 0x8160BD6C, 0x8, 2, 15, 4, 0, 0xBD6C, D_8160BD6C }, // D_8160BD6C
-    { 0x8160BD74, 0x4, 1, 10, 4, 0, 0xBD74, D_8160BD74 }, // D_8160BD74
-    { 0x8160BD78, 0x4, 1, 15, 4, 0, 0xBD78, D_8160BD78 }, // D_8160BD78
-    { 0x8160BD7C, 0x4, 1, 10, 4, 0, 0xBD7C, D_8160BD7C }, // D_8160BD7C
-    { 0x8160BD80, 0x4, 1, 10, 4, 0, 0xBD80, D_8160BD80 }, // D_8160BD80
-    { 0x8160BD84, 0x4, 1, 10, 4, 0, 0xBD84, D_8160BD84 }, // D_8160BD84
-    { 0x8160BD88, 0x4, 1, 10, 4, 0, 0xBD88, D_8160BD88 }, // D_8160BD88
-    { 0x8160BD8C, 0x4, 1, 10, 4, 0, 0xBD8C, D_8160BD8C }, // D_8160BD8C
-    { 0x8160BD90, 0x4, 1, 15, 4, 0, 0xBD90, D_8160BD90 }, // D_8160BD90
-    { 0x8160BD94, 0x4, 1, 15, 4, 0, 0xBD94, D_8160BD94 }, // D_8160BD94
-    { 0x8160BD98, 0x4, 1, 10, 4, 0, 0xBD98, D_8160BD98 }, // D_8160BD98
-    { 0x8160BD9C, 0x4, 1, 10, 4, 0, 0xBD9C, D_8160BD9C }, // D_8160BD9C
-    { 0x8160BDA0, 0x4, 1, 10, 4, 0, 0xBDA0, D_8160BDA0 }, // D_8160BDA0
-    { 0x8160BDA4, 0x4, 1, 10, 4, 0, 0xBDA4, D_8160BDA4 }, // D_8160BDA4
-    { 0x8160BDA8, 0x4, 1, 10, 4, 0, 0xBDA8, D_8160BDA8 }, // D_8160BDA8
-    { 0x8160BDAC, 0x4, 1, 10, 4, 0, 0xBDAC, D_8160BDAC }, // D_8160BDAC
-    { 0x8160BDB0, 0x4, 1, 10, 4, 0, 0xBDB0, D_8160BDB0 }, // D_8160BDB0
-    { 0x8160BDB4, 0x4, 1, 15, 4, 0, 0xBDB4, D_8160BDB4 }, // D_8160BDB4
-    { 0x8160BDB8, 0x4, 1, 15, 4, 0, 0xBDB8, D_8160BDB8 }, // D_8160BDB8
-    { 0x8160BDBC, 0x4, 1, 10, 4, 0, 0xBDBC, D_8160BDBC }, // D_8160BDBC
-    { 0x8160BDC0, 0x4, 1, 10, 4, 0, 0xBDC0, D_8160BDC0 }, // D_8160BDC0
+    { 0x8160BD6C, 0x8, 2, 11, 4, 0, 0xBD6C, D_8160BD6C }, // D_8160BD6C
+    { 0x8160BD74, 0x4, 1, 6, 4, 0, 0xBD74, D_8160BD74 }, // D_8160BD74
+    { 0x8160BD78, 0x4, 1, 11, 4, 0, 0xBD78, D_8160BD78 }, // D_8160BD78
+    { 0x8160BD7C, 0x4, 1, 6, 4, 0, 0xBD7C, D_8160BD7C }, // D_8160BD7C
+    { 0x8160BD80, 0x4, 1, 6, 4, 0, 0xBD80, D_8160BD80 }, // D_8160BD80
+    { 0x8160BD84, 0x4, 1, 6, 4, 0, 0xBD84, D_8160BD84 }, // D_8160BD84
+    { 0x8160BD88, 0x4, 1, 6, 4, 0, 0xBD88, D_8160BD88 }, // D_8160BD88
+    { 0x8160BD8C, 0x4, 1, 6, 4, 0, 0xBD8C, D_8160BD8C }, // D_8160BD8C
+    { 0x8160BD90, 0x4, 1, 11, 4, 0, 0xBD90, D_8160BD90 }, // D_8160BD90
+    { 0x8160BD94, 0x4, 1, 11, 4, 0, 0xBD94, D_8160BD94 }, // D_8160BD94
+    { 0x8160BD98, 0x4, 1, 6, 4, 0, 0xBD98, D_8160BD98 }, // D_8160BD98
+    { 0x8160BD9C, 0x4, 1, 6, 4, 0, 0xBD9C, D_8160BD9C }, // D_8160BD9C
+    { 0x8160BDA0, 0x4, 1, 6, 4, 0, 0xBDA0, D_8160BDA0 }, // D_8160BDA0
+    { 0x8160BDA4, 0x4, 1, 6, 4, 0, 0xBDA4, D_8160BDA4 }, // D_8160BDA4
+    { 0x8160BDA8, 0x4, 1, 6, 4, 0, 0xBDA8, D_8160BDA8 }, // D_8160BDA8
+    { 0x8160BDAC, 0x4, 1, 6, 4, 0, 0xBDAC, D_8160BDAC }, // D_8160BDAC
+    { 0x8160BDB0, 0x4, 1, 6, 4, 0, 0xBDB0, D_8160BDB0 }, // D_8160BDB0
+    { 0x8160BDB4, 0x4, 1, 11, 4, 0, 0xBDB4, D_8160BDB4 }, // D_8160BDB4
+    { 0x8160BDB8, 0x4, 1, 11, 4, 0, 0xBDB8, D_8160BDB8 }, // D_8160BDB8
+    { 0x8160BDBC, 0x4, 1, 6, 4, 0, 0xBDBC, D_8160BDBC }, // D_8160BDBC
+    { 0x8160BDC0, 0x4, 1, 6, 4, 0, 0xBDC0, D_8160BDC0 }, // D_8160BDC0
     { 0x8160BDC4, 0x8, 8, 0, 4, 0, 0xBDC4, D_8160BDC4 }, // D_8160BDC4
-    { 0x8160BDCC, 0x4, 1, 10, 4, 0, 0xBDCC, D_8160BDCC }, // D_8160BDCC
-    { 0x8160BDD0, 0x4, 1, 10, 4, 0, 0xBDD0, D_8160BDD0 }, // D_8160BDD0
-    { 0x8160BDD4, 0x4, 1, 10, 4, 0, 0xBDD4, D_8160BDD4 }, // D_8160BDD4
-    { 0x8160BDD8, 0x4, 1, 10, 4, 0, 0xBDD8, D_8160BDD8 }, // D_8160BDD8
-    { 0x8160BDDC, 0x4, 1, 10, 4, 0, 0xBDDC, D_8160BDDC }, // D_8160BDDC
-    { 0x8160BDE0, 0x4, 1, 10, 4, 0, 0xBDE0, D_8160BDE0 }, // D_8160BDE0
-    { 0x8160BDE4, 0x4, 1, 10, 4, 0, 0xBDE4, D_8160BDE4 }, // D_8160BDE4
-    { 0x8160BDE8, 0x4, 1, 10, 4, 0, 0xBDE8, D_8160BDE8 }, // D_8160BDE8
-    { 0x8160BDEC, 0x4, 1, 10, 4, 0, 0xBDEC, D_8160BDEC }, // D_8160BDEC
-    { 0x8160BDF0, 0x4, 1, 10, 4, 0, 0xBDF0, D_8160BDF0 }, // D_8160BDF0
+    { 0x8160BDCC, 0x4, 1, 6, 4, 0, 0xBDCC, D_8160BDCC }, // D_8160BDCC
+    { 0x8160BDD0, 0x4, 1, 6, 4, 0, 0xBDD0, D_8160BDD0 }, // D_8160BDD0
+    { 0x8160BDD4, 0x4, 1, 6, 4, 0, 0xBDD4, D_8160BDD4 }, // D_8160BDD4
+    { 0x8160BDD8, 0x4, 1, 6, 4, 0, 0xBDD8, D_8160BDD8 }, // D_8160BDD8
+    { 0x8160BDDC, 0x4, 1, 6, 4, 0, 0xBDDC, D_8160BDDC }, // D_8160BDDC
+    { 0x8160BDE0, 0x4, 1, 6, 4, 0, 0xBDE0, D_8160BDE0 }, // D_8160BDE0
+    { 0x8160BDE4, 0x4, 1, 6, 4, 0, 0xBDE4, D_8160BDE4 }, // D_8160BDE4
+    { 0x8160BDE8, 0x4, 1, 6, 4, 0, 0xBDE8, D_8160BDE8 }, // D_8160BDE8
+    { 0x8160BDEC, 0x4, 1, 6, 4, 0, 0xBDEC, D_8160BDEC }, // D_8160BDEC
+    { 0x8160BDF0, 0x4, 1, 6, 4, 0, 0xBDF0, D_8160BDF0 }, // D_8160BDF0
     { 0x8160BDF4, 0x4, 1, 2, 4, 0, 0xBDF4, D_8160BDF4 }, // D_8160BDF4
     { 0x8160BDF8, 0x64, 100, 0, 4, 0, 0xBDF8, D_8160BDF8 }, // D_8160BDF8
-    { 0x8160BE5C, 0x4, 1, 10, 4, 0, 0xBE5C, D_8160BE5C }, // D_8160BE5C
+    { 0x8160BE5C, 0x4, 1, 6, 4, 0, 0xBE5C, D_8160BE5C }, // D_8160BE5C
     { 0x8160BE60, 0x4, 1, 2, 4, 0, 0xBE60, D_8160BE60 }, // D_8160BE60
     { 0x8160BE64, 0x4, 1, 2, 4, 0, 0xBE64, D_8160BE64 }, // D_8160BE64
     { 0x8160BE68, 0x4, 1, 2, 4, 0, 0xBE68, D_8160BE68 }, // D_8160BE68
@@ -7718,924 +7666,915 @@ const LiftSym gLiftSyms[] = {
     { 0x8160BE74, 0x4, 1, 2, 4, 0, 0xBE74, D_8160BE74 }, // D_8160BE74
     { 0x8160BE78, 0x4, 1, 2, 4, 0, 0xBE78, D_8160BE78 }, // D_8160BE78
     { 0x8160BE7C, 0x4, 1, 2, 4, 0, 0xBE7C, D_8160BE7C }, // D_8160BE7C
-    { 0x8160BE80, 0x4, 1, 10, 4, 0, 0xBE80, D_8160BE80 }, // D_8160BE80
+    { 0x8160BE80, 0x4, 1, 6, 4, 0, 0xBE80, D_8160BE80 }, // D_8160BE80
     { 0x8160BE84, 0x8, 8, 0, 4, 0, 0xBE84, D_8160BE84 }, // D_8160BE84
-    { 0x8160BE8C, 0x4, 1, 10, 4, 0, 0xBE8C, D_8160BE8C }, // D_8160BE8C
-    { 0x8160BE90, 0x10, 4, 10, 4, 0, 0xBE90, D_8160BE90 }, // D_8160BE90
+    { 0x8160BE8C, 0x4, 1, 6, 4, 0, 0xBE8C, D_8160BE8C }, // D_8160BE8C
+    { 0x8160BE90, 0x10, 4, 6, 4, 0, 0xBE90, D_8160BE90 }, // D_8160BE90
     { 0x8160BEA0, 0x9F, 159, 0, 4, 0, 0xBEA0, D_8160BEA0 }, // D_8160BEA0
-    { 0x8160BF40, 0x4, 1, 19, 4, 0, 0xBF40, D_8160BF40 }, // D_8160BF40
-    { 0x8160BF44, 0x4, 1, 19, 4, 0, 0xBF44, D_8160BF44 }, // D_8160BF44
-    { 0x8160BF48, 0x4, 1, 19, 4, 0, 0xBF48, D_8160BF48 }, // D_8160BF48
-    { 0x8160BF4C, 0x4, 1, 19, 4, 0, 0xBF4C, D_8160BF4C }, // D_8160BF4C
-    { 0x8160BF50, 0x170, 92, 19, 4, 0, 0xBF50, D_8160BF50 }, // D_8160BF50
+    { 0x8160BF40, 0x4, 1, 15, 4, 0, 0xBF40, D_8160BF40 }, // D_8160BF40
+    { 0x8160BF44, 0x4, 1, 15, 4, 0, 0xBF44, D_8160BF44 }, // D_8160BF44
+    { 0x8160BF48, 0x4, 1, 15, 4, 0, 0xBF48, D_8160BF48 }, // D_8160BF48
+    { 0x8160BF4C, 0x4, 1, 15, 4, 0, 0xBF4C, D_8160BF4C }, // D_8160BF4C
+    { 0x8160BF50, 0x170, 92, 15, 4, 0, 0xBF50, D_8160BF50 }, // D_8160BF50
     { 0x8160C2E0, 0x1490, 5264, 0, 4, 0, 0xC2E0, D_8160C2E0 }, // D_8160C2E0
     { 0x81700000, 0x20, 32, 0, 11, 0, 0x0, D_81700000 }, // D_81700000
-    { 0x81700DA0, 0x10, 4, 10, 11, 0, 0xDA0, D_81700DA0 }, // D_81700DA0
+    { 0x81700DA0, 0x10, 4, 6, 11, 0, 0xDA0, D_81700DA0 }, // D_81700DA0
     { 0x81700DB0, 0xD0, 208, 0, 11, 0, 0xDB0, D_81700DB0 }, // D_81700DB0
     { 0x81800000, 0x20, 32, 0, 36, 0, 0x0, D_81800000 }, // D_81800000
-    { 0x81805930, 0x10, 4, 17, 36, 0, 0x5930, D_81805930 }, // D_81805930
-    { 0x81805940, 0x20, 4, 14, 36, 0, 0x5940, D_81805940 }, // D_81805940
-    { 0x81805960, 0x2F0, 94, 14, 36, 0, 0x5960, D_81805960 }, // D_81805960
-    { 0x81805C50, 0x10, 4, 225, 36, 0, 0x5C50, D_81805C50 }, // D_81805C50
-    { 0x81805C60, 0x4, 1, 19, 36, 0, 0x5C60, D_81805C60 }, // D_81805C60
-    { 0x81805CD4, 0x4, 1, 19, 36, 0, 0x5CD4, D_81805CD4 }, // D_81805CD4
-    { 0x81805CD8, 0x8, 2, 19, 36, 0, 0x5CD8, D_81805CD8 }, // D_81805CD8
+    { 0x81805930, 0x10, 4, 13, 36, 0, 0x5930, D_81805930 }, // D_81805930
+    { 0x81805940, 0x20, 4, 10, 36, 0, 0x5940, D_81805940 }, // D_81805940
+    { 0x81805960, 0x2F0, 94, 10, 36, 0, 0x5960, D_81805960 }, // D_81805960
+    { 0x81805C50, 0x10, 4, 223, 36, 0, 0x5C50, D_81805C50 }, // D_81805C50
+    { 0x81805C60, 0x4, 1, 15, 36, 0, 0x5C60, D_81805C60 }, // D_81805C60
+    { 0x81805CD4, 0x4, 1, 15, 36, 0, 0x5CD4, D_81805CD4 }, // D_81805CD4
+    { 0x81805CD8, 0x8, 2, 15, 36, 0, 0x5CD8, D_81805CD8 }, // D_81805CD8
     { 0x81805CE0, 0x28, 40, 0, 36, 0, 0x5CE0, D_81805CE0 }, // D_81805CE0
-    { 0x81805D08, 0x8, 1, 62, 36, 0, 0x5D08, D_81805D08 }, // D_81805D08
-    { 0x81805D10, 0x8, 1, 62, 36, 0, 0x5D10, D_81805D10 }, // D_81805D10
-    { 0x81805D18, 0x8, 1, 62, 36, 0, 0x5D18, D_81805D18 }, // D_81805D18
-    { 0x81805D20, 0x8, 1, 62, 36, 0, 0x5D20, D_81805D20 }, // D_81805D20
-    { 0x81805D28, 0x8, 1, 62, 36, 0, 0x5D28, D_81805D28 }, // D_81805D28
-    { 0x81805D30, 0x10, 2, 62, 36, 0, 0x5D30, D_81805D30 }, // D_81805D30
+    { 0x81805D08, 0x8, 1, 58, 36, 0, 0x5D08, D_81805D08 }, // D_81805D08
+    { 0x81805D10, 0x8, 1, 58, 36, 0, 0x5D10, D_81805D10 }, // D_81805D10
+    { 0x81805D18, 0x8, 1, 58, 36, 0, 0x5D18, D_81805D18 }, // D_81805D18
+    { 0x81805D20, 0x8, 1, 58, 36, 0, 0x5D20, D_81805D20 }, // D_81805D20
+    { 0x81805D28, 0x8, 1, 58, 36, 0, 0x5D28, D_81805D28 }, // D_81805D28
+    { 0x81805D30, 0x10, 2, 58, 36, 0, 0x5D30, D_81805D30 }, // D_81805D30
     { 0x81805D40, 0x8, 8, 0, 36, 0, 0x5D40, D_81805D40 }, // D_81805D40
-    { 0x81805D48, 0x70, 7, 226, 36, 0, 0x5D48, D_81805D48 }, // D_81805D48
-    { 0x81805F68, 0x4, 1, 19, 36, 0, 0x5F68, D_81805F68 }, // D_81805F68
-    { 0x81805F6C, 0x4, 1, 19, 36, 0, 0x5F6C, D_81805F6C }, // D_81805F6C
-    { 0x81805F70, 0x4, 1, 19, 36, 0, 0x5F70, D_81805F70 }, // D_81805F70
-    { 0x81805F74, 0x4, 1, 19, 36, 0, 0x5F74, D_81805F74 }, // D_81805F74
-    { 0x81805F78, 0x4, 1, 19, 36, 0, 0x5F78, D_81805F78 }, // D_81805F78
-    { 0x81805F7C, 0x4, 1, 19, 36, 0, 0x5F7C, D_81805F7C }, // D_81805F7C
-    { 0x81805F80, 0x10, 4, 19, 36, 0, 0x5F80, D_81805F80 }, // D_81805F80
+    { 0x81805D48, 0x70, 7, 224, 36, 0, 0x5D48, D_81805D48 }, // D_81805D48
+    { 0x81805F68, 0x4, 1, 15, 36, 0, 0x5F68, D_81805F68 }, // D_81805F68
+    { 0x81805F6C, 0x4, 1, 15, 36, 0, 0x5F6C, D_81805F6C }, // D_81805F6C
+    { 0x81805F70, 0x4, 1, 15, 36, 0, 0x5F70, D_81805F70 }, // D_81805F70
+    { 0x81805F74, 0x4, 1, 15, 36, 0, 0x5F74, D_81805F74 }, // D_81805F74
+    { 0x81805F78, 0x4, 1, 15, 36, 0, 0x5F78, D_81805F78 }, // D_81805F78
+    { 0x81805F7C, 0x4, 1, 15, 36, 0, 0x5F7C, D_81805F7C }, // D_81805F7C
+    { 0x81805F80, 0x10, 4, 15, 36, 0, 0x5F80, D_81805F80 }, // D_81805F80
     { 0x81805F90, 0x8, 8, 0, 36, 0, 0x5F90, D_81805F90 }, // D_81805F90
-    { 0x81805F98, 0x4, 1, 19, 36, 0, 0x5F98, D_81805F98 }, // D_81805F98
-    { 0x81805F9C, 0x34, 13, 19, 36, 0, 0x5F9C, D_81805F9C }, // D_81805F9C
-    { 0x81805FD0, 0x10, 4, 19, 36, 0, 0x5FD0, D_81805FD0 }, // D_81805FD0
-    { 0x81805FE0, 0x10, 2, 227, 36, 0, 0x5FE0, D_81805FE0 }, // D_81805FE0
+    { 0x81805F98, 0x4, 1, 15, 36, 0, 0x5F98, D_81805F98 }, // D_81805F98
+    { 0x81805F9C, 0x34, 13, 15, 36, 0, 0x5F9C, D_81805F9C }, // D_81805F9C
+    { 0x81805FD0, 0x10, 4, 15, 36, 0, 0x5FD0, D_81805FD0 }, // D_81805FD0
+    { 0x81805FE0, 0x10, 2, 225, 36, 0, 0x5FE0, D_81805FE0 }, // D_81805FE0
     { 0x81805FF0, 0x7C0, 1984, 0, 36, 0, 0x5FF0, D_81805FF0 }, // D_81805FF0
     { 0x81900000, 0x20, 32, 0, 13, 0, 0x0, D_81900000 }, // D_81900000
-    { 0x81900710, 0x4, 2, 7, 13, 0, 0x710, D_81900710 }, // D_81900710
-    { 0x81900714, 0x4, 1, 19, 13, 0, 0x714, D_81900714 }, // D_81900714
-    { 0x81900718, 0x4, 1, 10, 13, 0, 0x718, D_81900718 }, // D_81900718
+    { 0x81900710, 0x4, 2, 3, 13, 0, 0x710, D_81900710 }, // D_81900710
+    { 0x81900714, 0x4, 1, 15, 13, 0, 0x714, D_81900714 }, // D_81900714
+    { 0x81900718, 0x4, 1, 6, 13, 0, 0x718, D_81900718 }, // D_81900718
     { 0x8190071C, 0x68, 104, 0, 13, 0, 0x71C, D_8190071C }, // D_8190071C
-    { 0x81900784, 0x70, 4, 152, 13, 0, 0x784, D_81900784 }, // D_81900784
+    { 0x81900784, 0x70, 4, 150, 13, 0, 0x784, D_81900784 }, // D_81900784
     { 0x81900800, 0x20, 32, 0, 13, 0, 0x800, D_81900800 }, // D_81900800
-    { 0x81900830, 0x4, 1, 19, 13, 0, 0x830, D_81900830 }, // D_81900830
-    { 0x81900834, 0x4, 2, 7, 13, 0, 0x834, D_81900834 }, // D_81900834
-    { 0x81900838, 0x4, 1, 10, 13, 0, 0x838, D_81900838 }, // D_81900838
-    { 0x8190083C, 0x4, 1, 10, 13, 0, 0x83C, D_8190083C }, // D_8190083C
-    { 0x81900840, 0x200, 128, 10, 13, 0, 0x840, D_81900840 }, // D_81900840
+    { 0x81900830, 0x4, 1, 15, 13, 0, 0x830, D_81900830 }, // D_81900830
+    { 0x81900834, 0x4, 2, 3, 13, 0, 0x834, D_81900834 }, // D_81900834
+    { 0x81900838, 0x4, 1, 6, 13, 0, 0x838, D_81900838 }, // D_81900838
+    { 0x8190083C, 0x4, 1, 6, 13, 0, 0x83C, D_8190083C }, // D_8190083C
+    { 0x81900840, 0x200, 128, 6, 13, 0, 0x840, D_81900840 }, // D_81900840
     { 0x81900DE0, 0x4, 4, 0, 13, 1, 0x0, D_81900DE0 }, // D_81900DE0
-    { 0x81900DF8, 0x4, 1, 10, 13, 1, 0x0, D_81900DF8 }, // D_81900DF8
+    { 0x81900DF8, 0x4, 1, 6, 13, 1, 0x0, D_81900DF8 }, // D_81900DF8
     { 0x81A00000, 0x20, 32, 0, 25, 0, 0x0, D_81A00000 }, // D_81A00000
     { 0x81B00000, 0x20, 32, 0, 88, 0, 0x0, D_81B00000 }, // D_81B00000
     { 0x81B00FB0, 0x120, 288, 0, 88, 0, 0xFB0, D_81B00FB0 }, // D_81B00FB0
     { 0x81C00000, 0x20, 32, 0, 89, 0, 0x0, D_81C00000 }, // D_81C00000
     { 0x81C00830, 0x1C0, 448, 0, 89, 0, 0x830, D_81C00830 }, // D_81C00830
     { 0x82000000, 0x20, 32, 0, 9, 0, 0x0, D_82000000 }, // D_82000000
-    { 0x82001C10, 0x28, 20, 7, 9, 0, 0x1C10, D_82001C10 }, // D_82001C10
+    { 0x82001C10, 0x28, 20, 3, 9, 0, 0x1C10, D_82001C10 }, // D_82001C10
     { 0x82001C38, 0x98, 152, 0, 9, 0, 0x1C38, D_82001C38 }, // D_82001C38
-    { 0x82001CD0, 0x4, 1, 15, 9, 0, 0x1CD0, D_82001CD0 }, // D_82001CD0
-    { 0x82001CD4, 0x4, 1, 10, 9, 0, 0x1CD4, D_82001CD4 }, // D_82001CD4
-    { 0x82001CF0, 0x3, 1, 137, 9, 0, 0x1CF0, D_82001CF0 }, // D_82001CF0
-    { 0x82001CF4, 0x3, 1, 137, 9, 0, 0x1CF4, D_82001CF4 }, // D_82001CF4
-    { 0x82001CF8, 0x3, 1, 137, 9, 0, 0x1CF8, D_82001CF8 }, // D_82001CF8
-    { 0x82001CFC, 0x3, 1, 137, 9, 0, 0x1CFC, D_82001CFC }, // D_82001CFC
+    { 0x82001CD0, 0x4, 1, 11, 9, 0, 0x1CD0, D_82001CD0 }, // D_82001CD0
+    { 0x82001CD4, 0x4, 1, 6, 9, 0, 0x1CD4, D_82001CD4 }, // D_82001CD4
+    { 0x82001CF0, 0x3, 1, 135, 9, 0, 0x1CF0, D_82001CF0 }, // D_82001CF0
+    { 0x82001CF4, 0x3, 1, 135, 9, 0, 0x1CF4, D_82001CF4 }, // D_82001CF4
+    { 0x82001CF8, 0x3, 1, 135, 9, 0, 0x1CF8, D_82001CF8 }, // D_82001CF8
+    { 0x82001CFC, 0x3, 1, 135, 9, 0, 0x1CFC, D_82001CFC }, // D_82001CFC
     { 0x82001D10, 0x40, 64, 0, 9, 0, 0x1D10, D_82001D10 }, // D_82001D10
-    { 0x82001D50, 0x8, 2, 10, 9, 0, 0x1D50, D_82001D50 }, // D_82001D50
-    { 0x82001D58, 0x4, 2, 7, 9, 0, 0x1D58, D_82001D58 }, // D_82001D58
-    { 0x82001D5C, 0x4, 2, 7, 9, 0, 0x1D5C, D_82001D5C }, // D_82001D5C
-    { 0x82001D6C, 0x104, 130, 7, 9, 0, 0x1D6C, D_82001D6C }, // D_82001D6C
+    { 0x82001D50, 0x8, 2, 6, 9, 0, 0x1D50, D_82001D50 }, // D_82001D50
+    { 0x82001D58, 0x4, 2, 3, 9, 0, 0x1D58, D_82001D58 }, // D_82001D58
+    { 0x82001D5C, 0x4, 2, 3, 9, 0, 0x1D5C, D_82001D5C }, // D_82001D5C
+    { 0x82001D6C, 0x104, 130, 3, 9, 0, 0x1D6C, D_82001D6C }, // D_82001D6C
     { 0x82001E70, 0x30, 48, 0, 9, 0, 0x1E70, D_82001E70 }, // D_82001E70
-    { 0x82001EA0, 0x2, 1, 7, 9, 0, 0x1EA0, D_82001EA0 }, // D_82001EA0
-    { 0x82001EA2, 0x2, 1, 18, 9, 0, 0x1EA2, D_82001EA2 }, // D_82001EA2
-    { 0x82001EA4, 0x4, 1, 141, 9, 0, 0x1EA4, D_82001EA4 }, // D_82001EA4
-    { 0x82001EA8, 0x2, 1, 7, 9, 0, 0x1EA8, D_82001EA8 }, // D_82001EA8
-    { 0x82001EAA, 0x2, 1, 7, 9, 0, 0x1EAA, D_82001EAA }, // D_82001EAA
-    { 0x82001EAC, 0x4, 1, 10, 9, 0, 0x1EAC, D_82001EAC }, // D_82001EAC
-    { 0x82001EB0, 0x4, 1, 10, 9, 0, 0x1EB0, D_82001EB0 }, // D_82001EB0
-    { 0x82001EB4, 0x4, 1, 10, 9, 0, 0x1EB4, D_82001EB4 }, // D_82001EB4
+    { 0x82001EA0, 0x2, 1, 3, 9, 0, 0x1EA0, D_82001EA0 }, // D_82001EA0
+    { 0x82001EA2, 0x2, 1, 14, 9, 0, 0x1EA2, D_82001EA2 }, // D_82001EA2
+    { 0x82001EA4, 0x4, 1, 139, 9, 0, 0x1EA4, D_82001EA4 }, // D_82001EA4
+    { 0x82001EA8, 0x2, 1, 3, 9, 0, 0x1EA8, D_82001EA8 }, // D_82001EA8
+    { 0x82001EAA, 0x2, 1, 3, 9, 0, 0x1EAA, D_82001EAA }, // D_82001EAA
+    { 0x82001EAC, 0x4, 1, 6, 9, 0, 0x1EAC, D_82001EAC }, // D_82001EAC
+    { 0x82001EB0, 0x4, 1, 6, 9, 0, 0x1EB0, D_82001EB0 }, // D_82001EB0
+    { 0x82001EB4, 0x4, 1, 6, 9, 0, 0x1EB4, D_82001EB4 }, // D_82001EB4
     { 0x82001EB8, 0x4, 4, 0, 9, 0, 0x1EB8, D_82001EB8 }, // D_82001EB8
-    { 0x82001EBC, 0x2, 1, 7, 9, 0, 0x1EBC, D_82001EBC }, // D_82001EBC
-    { 0x82001EBE, 0x2, 1, 7, 9, 0, 0x1EBE, D_82001EBE }, // D_82001EBE
-    { 0x82001EC0, 0x4, 2, 7, 9, 0, 0x1EC0, D_82001EC0 }, // D_82001EC0
-    { 0x82001EC4, 0x4, 1, 10, 9, 0, 0x1EC4, D_82001EC4 }, // D_82001EC4
-    { 0x82001EC8, 0x8, 2, 10, 9, 0, 0x1EC8, D_82001EC8 }, // D_82001EC8
+    { 0x82001EBC, 0x2, 1, 3, 9, 0, 0x1EBC, D_82001EBC }, // D_82001EBC
+    { 0x82001EBE, 0x2, 1, 3, 9, 0, 0x1EBE, D_82001EBE }, // D_82001EBE
+    { 0x82001EC0, 0x4, 2, 3, 9, 0, 0x1EC0, D_82001EC0 }, // D_82001EC0
+    { 0x82001EC4, 0x4, 1, 6, 9, 0, 0x1EC4, D_82001EC4 }, // D_82001EC4
+    { 0x82001EC8, 0x8, 2, 6, 9, 0, 0x1EC8, D_82001EC8 }, // D_82001EC8
     { 0x82001ED0, 0x1D4, 468, 0, 9, 0, 0x1ED0, D_82001ED0 }, // D_82001ED0
     { 0x82200000, 0x20, 32, 0, 10, 0, 0x0, D_82200000 }, // D_82200000
-    { 0x8220D770, 0x8, 2, 10, 10, 0, 0xD770, D_8220D770 }, // D_8220D770
-    { 0x8220D778, 0x4, 1, 10, 10, 0, 0xD778, D_8220D778 }, // D_8220D778
-    { 0x8220D77C, 0x4, 1, 19, 10, 0, 0xD77C, D_8220D77C }, // D_8220D77C
-    { 0x8220D780, 0x4, 1, 19, 10, 0, 0xD780, D_8220D780 }, // D_8220D780
-    { 0x8220D784, 0x4, 1, 10, 10, 0, 0xD784, D_8220D784 }, // D_8220D784
-    { 0x8220D788, 0x4, 2, 7, 10, 0, 0xD788, D_8220D788 }, // D_8220D788
-    { 0x8220D78C, 0x4, 1, 19, 10, 0, 0xD78C, D_8220D78C }, // D_8220D78C
-    { 0x8220D790, 0x4, 1, 19, 10, 0, 0xD790, D_8220D790 }, // D_8220D790
-    { 0x8220D794, 0x8, 2, 10, 10, 0, 0xD794, D_8220D794 }, // D_8220D794
+    { 0x8220D770, 0x8, 2, 6, 10, 0, 0xD770, D_8220D770 }, // D_8220D770
+    { 0x8220D778, 0x4, 1, 6, 10, 0, 0xD778, D_8220D778 }, // D_8220D778
+    { 0x8220D77C, 0x4, 1, 15, 10, 0, 0xD77C, D_8220D77C }, // D_8220D77C
+    { 0x8220D780, 0x4, 1, 15, 10, 0, 0xD780, D_8220D780 }, // D_8220D780
+    { 0x8220D784, 0x4, 1, 6, 10, 0, 0xD784, D_8220D784 }, // D_8220D784
+    { 0x8220D788, 0x4, 2, 3, 10, 0, 0xD788, D_8220D788 }, // D_8220D788
+    { 0x8220D78C, 0x4, 1, 15, 10, 0, 0xD78C, D_8220D78C }, // D_8220D78C
+    { 0x8220D790, 0x4, 1, 15, 10, 0, 0xD790, D_8220D790 }, // D_8220D790
+    { 0x8220D794, 0x8, 2, 6, 10, 0, 0xD794, D_8220D794 }, // D_8220D794
     { 0x8220D79C, 0x14, 20, 0, 10, 0, 0xD79C, D_8220D79C }, // D_8220D79C
-    { 0x8220D7B0, 0x38, 7, 14, 10, 0, 0xD7B0, D_8220D7B0 }, // D_8220D7B0
-    { 0x8220D7E8, 0x4, 1, 10, 10, 0, 0xD7E8, D_8220D7E8 }, // D_8220D7E8
-    { 0x8220D7EC, 0x4, 1, 10, 10, 0, 0xD7EC, D_8220D7EC }, // D_8220D7EC
+    { 0x8220D7B0, 0x38, 7, 10, 10, 0, 0xD7B0, D_8220D7B0 }, // D_8220D7B0
+    { 0x8220D7E8, 0x4, 1, 6, 10, 0, 0xD7E8, D_8220D7E8 }, // D_8220D7E8
+    { 0x8220D7EC, 0x4, 1, 6, 10, 0, 0xD7EC, D_8220D7EC }, // D_8220D7EC
     { 0x8220D800, 0x8, 8, 0, 10, 0, 0xD800, D_8220D800 }, // D_8220D800
-    { 0x8220D808, 0x38, 7, 14, 10, 0, 0xD808, D_8220D808 }, // D_8220D808
+    { 0x8220D808, 0x38, 7, 10, 10, 0, 0xD808, D_8220D808 }, // D_8220D808
     { 0x8220D840, 0x4, 1, 2, 10, 0, 0xD840, D_8220D840 }, // D_8220D840
     { 0x8220D844, 0x4, 1, 2, 10, 0, 0xD844, D_8220D844 }, // D_8220D844
-    { 0x8220D848, 0x4, 1, 10, 10, 0, 0xD848, D_8220D848 }, // D_8220D848
-    { 0x8220D84C, 0x4, 1, 10, 10, 0, 0xD84C, D_8220D84C }, // D_8220D84C
-    { 0x8220D850, 0x4, 1, 10, 10, 0, 0xD850, D_8220D850 }, // D_8220D850
-    { 0x8220D854, 0x4, 1, 10, 10, 0, 0xD854, D_8220D854 }, // D_8220D854
-    { 0x8220D858, 0x4, 1, 10, 10, 0, 0xD858, D_8220D858 }, // D_8220D858
-    { 0x8220D85C, 0x4, 1, 10, 10, 0, 0xD85C, D_8220D85C }, // D_8220D85C
+    { 0x8220D848, 0x4, 1, 6, 10, 0, 0xD848, D_8220D848 }, // D_8220D848
+    { 0x8220D84C, 0x4, 1, 6, 10, 0, 0xD84C, D_8220D84C }, // D_8220D84C
+    { 0x8220D850, 0x4, 1, 6, 10, 0, 0xD850, D_8220D850 }, // D_8220D850
+    { 0x8220D854, 0x4, 1, 6, 10, 0, 0xD854, D_8220D854 }, // D_8220D854
+    { 0x8220D858, 0x4, 1, 6, 10, 0, 0xD858, D_8220D858 }, // D_8220D858
+    { 0x8220D85C, 0x4, 1, 6, 10, 0, 0xD85C, D_8220D85C }, // D_8220D85C
     { 0x8220D860, 0x1A8, 424, 0, 10, 0, 0xD860, D_8220D860 }, // D_8220D860
-    { 0x8220DA08, 0x4, 1, 15, 10, 0, 0xDA08, D_8220DA08 }, // D_8220DA08
-    { 0x8220DA0C, 0x4, 1, 10, 10, 0, 0xDA0C, D_8220DA0C }, // D_8220DA0C
-    { 0x8220DA10, 0x4, 1, 10, 10, 0, 0xDA10, D_8220DA10 }, // D_8220DA10
+    { 0x8220DA08, 0x4, 1, 11, 10, 0, 0xDA08, D_8220DA08 }, // D_8220DA08
+    { 0x8220DA0C, 0x4, 1, 6, 10, 0, 0xDA0C, D_8220DA0C }, // D_8220DA0C
+    { 0x8220DA10, 0x4, 1, 6, 10, 0, 0xDA10, D_8220DA10 }, // D_8220DA10
     { 0x8220DA14, 0xC, 12, 0, 10, 0, 0xDA14, D_8220DA14 }, // D_8220DA14
-    { 0x8220DA20, 0x20, 4, 14, 10, 0, 0xDA20, D_8220DA20 }, // D_8220DA20
-    { 0x8220DA40, 0x4, 2, 7, 10, 0, 0xDA40, D_8220DA40 }, // D_8220DA40
-    { 0x8220DA44, 0x14, 5, 15, 10, 0, 0xDA44, D_8220DA44 }, // D_8220DA44
-    { 0x8220DA5A, 0x12, 9, 7, 10, 0, 0xDA5A, D_8220DA5A }, // D_8220DA5A
+    { 0x8220DA20, 0x20, 4, 10, 10, 0, 0xDA20, D_8220DA20 }, // D_8220DA20
+    { 0x8220DA40, 0x4, 2, 3, 10, 0, 0xDA40, D_8220DA40 }, // D_8220DA40
+    { 0x8220DA44, 0x14, 5, 11, 10, 0, 0xDA44, D_8220DA44 }, // D_8220DA44
+    { 0x8220DA5A, 0x12, 9, 3, 10, 0, 0xDA5A, D_8220DA5A }, // D_8220DA5A
     { 0x8220DA6C, 0x14, 20, 0, 10, 0, 0xDA6C, D_8220DA6C }, // D_8220DA6C
-    { 0x8220DA80, 0x14, 10, 7, 10, 0, 0xDA80, D_8220DA80 }, // D_8220DA80
-    { 0x8220DA94, 0x4, 2, 7, 10, 0, 0xDA94, D_8220DA94 }, // D_8220DA94
-    { 0x8220DA98, 0x10, 4, 15, 10, 0, 0xDA98, D_8220DA98 }, // D_8220DA98
-    { 0x8220DAAA, 0xE, 7, 7, 10, 0, 0xDAAA, D_8220DAAA }, // D_8220DAAA
+    { 0x8220DA80, 0x14, 10, 3, 10, 0, 0xDA80, D_8220DA80 }, // D_8220DA80
+    { 0x8220DA94, 0x4, 2, 3, 10, 0, 0xDA94, D_8220DA94 }, // D_8220DA94
+    { 0x8220DA98, 0x10, 4, 11, 10, 0, 0xDA98, D_8220DA98 }, // D_8220DA98
+    { 0x8220DAAA, 0xE, 7, 3, 10, 0, 0xDAAA, D_8220DAAA }, // D_8220DAAA
     { 0x8220DAB8, 0x10, 16, 0, 10, 0, 0xDAB8, D_8220DAB8 }, // D_8220DAB8
-    { 0x8220DAC8, 0x10, 4, 127, 10, 0, 0xDAC8, D_8220DAC8 }, // D_8220DAC8
-    { 0x8220DAD8, 0x4, 2, 7, 10, 0, 0xDAD8, D_8220DAD8 }, // D_8220DAD8
-    { 0x8220DADC, 0x10, 4, 15, 10, 0, 0xDADC, D_8220DADC }, // D_8220DADC
-    { 0x8220DAEE, 0xE, 7, 7, 10, 0, 0xDAEE, D_8220DAEE }, // D_8220DAEE
+    { 0x8220DAC8, 0x10, 4, 125, 10, 0, 0xDAC8, D_8220DAC8 }, // D_8220DAC8
+    { 0x8220DAD8, 0x4, 2, 3, 10, 0, 0xDAD8, D_8220DAD8 }, // D_8220DAD8
+    { 0x8220DADC, 0x10, 4, 11, 10, 0, 0xDADC, D_8220DADC }, // D_8220DADC
+    { 0x8220DAEE, 0xE, 7, 3, 10, 0, 0xDAEE, D_8220DAEE }, // D_8220DAEE
     { 0x8220DAFC, 0x10, 16, 0, 10, 0, 0xDAFC, D_8220DAFC }, // D_8220DAFC
-    { 0x8220DB0C, 0x10, 4, 127, 10, 0, 0xDB0C, D_8220DB0C }, // D_8220DB0C
+    { 0x8220DB0C, 0x10, 4, 125, 10, 0, 0xDB0C, D_8220DB0C }, // D_8220DB0C
     { 0x8220DB1C, 0x50, 80, 0, 10, 0, 0xDB1C, D_8220DB1C }, // D_8220DB1C
     { 0x8220DB8C, 0xB, 11, 0, 10, 0, 0xDB8C, D_8220DB8C }, // D_8220DB8C
-    { 0x8220DB98, 0x3, 1, 137, 10, 0, 0xDB98, D_8220DB98 }, // D_8220DB98
-    { 0x8220DB9C, 0x4, 2, 7, 10, 0, 0xDB9C, D_8220DB9C }, // D_8220DB9C
-    { 0x8220DBA0, 0x4, 2, 7, 10, 0, 0xDBA0, D_8220DBA0 }, // D_8220DBA0
-    { 0x8220DBA4, 0x4, 2, 7, 10, 0, 0xDBA4, D_8220DBA4 }, // D_8220DBA4
+    { 0x8220DB98, 0x3, 1, 135, 10, 0, 0xDB98, D_8220DB98 }, // D_8220DB98
+    { 0x8220DB9C, 0x4, 2, 3, 10, 0, 0xDB9C, D_8220DB9C }, // D_8220DB9C
+    { 0x8220DBA0, 0x4, 2, 3, 10, 0, 0xDBA0, D_8220DBA0 }, // D_8220DBA0
+    { 0x8220DBA4, 0x4, 2, 3, 10, 0, 0xDBA4, D_8220DBA4 }, // D_8220DBA4
     { 0x8220DBA8, 0x10, 16, 0, 10, 0, 0xDBA8, D_8220DBA8 }, // D_8220DBA8
-    { 0x8220DBB8, 0x10, 4, 19, 10, 0, 0xDBB8, D_8220DBB8 }, // D_8220DBB8
+    { 0x8220DBB8, 0x10, 4, 15, 10, 0, 0xDBB8, D_8220DBB8 }, // D_8220DBB8
     { 0x8220DBC8, 0x38, 56, 0, 10, 0, 0xDBC8, D_8220DBC8 }, // D_8220DBC8
-    { 0x8220DEB0, 0x28, 5, 14, 10, 0, 0xDEB0, D_8220DEB0 }, // D_8220DEB0
-    { 0x8220DED8, 0x8, 2, 15, 10, 0, 0xDED8, D_8220DED8 }, // D_8220DED8
-    { 0x8220DEE0, 0x10, 2, 142, 10, 0, 0xDEE0, D_8220DEE0 }, // D_8220DEE0
-    { 0x8220DEF0, 0x4, 1, 19, 10, 0, 0xDEF0, D_8220DEF0 }, // D_8220DEF0
-    { 0x8220DEF4, 0x1C, 1, 143, 10, 0, 0xDEF4, D_8220DEF4 }, // D_8220DEF4
-    { 0x8220E010, 0x8, 1, 14, 10, 0, 0xE010, D_8220E010 }, // D_8220E010
-    { 0x8220E048, 0x4, 1, 19, 10, 0, 0xE048, D_8220E048 }, // D_8220E048
-    { 0x8220E04C, 0x4, 1, 19, 10, 0, 0xE04C, D_8220E04C }, // D_8220E04C
-    { 0x8220E050, 0x4, 1, 19, 10, 0, 0xE050, D_8220E050 }, // D_8220E050
-    { 0x8220E054, 0xC, 6, 7, 10, 0, 0xE054, D_8220E054 }, // D_8220E054
-    { 0x8220E060, 0x8, 4, 7, 10, 0, 0xE060, D_8220E060 }, // D_8220E060
-    { 0x8220E068, 0x4, 2, 7, 10, 0, 0xE068, D_8220E068 }, // D_8220E068
-    { 0x8220E06C, 0x4, 1, 10, 10, 0, 0xE06C, D_8220E06C }, // D_8220E06C
-    { 0x8220E070, 0x50, 20, 10, 10, 0, 0xE070, D_8220E070 }, // D_8220E070
+    { 0x8220DEB0, 0x28, 5, 10, 10, 0, 0xDEB0, D_8220DEB0 }, // D_8220DEB0
+    { 0x8220DED8, 0x8, 2, 11, 10, 0, 0xDED8, D_8220DED8 }, // D_8220DED8
+    { 0x8220DEE0, 0x10, 2, 140, 10, 0, 0xDEE0, D_8220DEE0 }, // D_8220DEE0
+    { 0x8220DEF0, 0x4, 1, 15, 10, 0, 0xDEF0, D_8220DEF0 }, // D_8220DEF0
+    { 0x8220DEF4, 0x1C, 1, 141, 10, 0, 0xDEF4, D_8220DEF4 }, // D_8220DEF4
+    { 0x8220E010, 0x8, 1, 10, 10, 0, 0xE010, D_8220E010 }, // D_8220E010
+    { 0x8220E048, 0x4, 1, 15, 10, 0, 0xE048, D_8220E048 }, // D_8220E048
+    { 0x8220E04C, 0x4, 1, 15, 10, 0, 0xE04C, D_8220E04C }, // D_8220E04C
+    { 0x8220E050, 0x4, 1, 15, 10, 0, 0xE050, D_8220E050 }, // D_8220E050
+    { 0x8220E054, 0xC, 6, 3, 10, 0, 0xE054, D_8220E054 }, // D_8220E054
+    { 0x8220E060, 0x8, 4, 3, 10, 0, 0xE060, D_8220E060 }, // D_8220E060
+    { 0x8220E068, 0x4, 2, 3, 10, 0, 0xE068, D_8220E068 }, // D_8220E068
+    { 0x8220E06C, 0x4, 1, 6, 10, 0, 0xE06C, D_8220E06C }, // D_8220E06C
+    { 0x8220E070, 0x50, 20, 6, 10, 0, 0xE070, D_8220E070 }, // D_8220E070
     { 0x8220E0C0, 0x8, 8, 0, 10, 0, 0xE0C0, D_8220E0C0 }, // D_8220E0C0
-    { 0x8220E0C8, 0x4, 1, 19, 10, 0, 0xE0C8, D_8220E0C8 }, // D_8220E0C8
-    { 0x8220E0CC, 0x104, 65, 19, 10, 0, 0xE0CC, D_8220E0CC }, // D_8220E0CC
-    { 0x8220E1D0, 0xFC, 21, 144, 10, 0, 0xE1D0, D_8220E1D0 }, // D_8220E1D0
-    { 0x8220E2D0, 0x24, 9, 10, 10, 0, 0xE2D0, D_8220E2D0 }, // D_8220E2D0
-    { 0x8220E2F6, 0x2, 1, 7, 10, 0, 0xE2F6, D_8220E2F6 }, // D_8220E2F6
+    { 0x8220E0C8, 0x4, 1, 15, 10, 0, 0xE0C8, D_8220E0C8 }, // D_8220E0C8
+    { 0x8220E0CC, 0x104, 65, 15, 10, 0, 0xE0CC, D_8220E0CC }, // D_8220E0CC
+    { 0x8220E1D0, 0xFC, 21, 142, 10, 0, 0xE1D0, D_8220E1D0 }, // D_8220E1D0
+    { 0x8220E2D0, 0x24, 9, 6, 10, 0, 0xE2D0, D_8220E2D0 }, // D_8220E2D0
+    { 0x8220E2F6, 0x2, 1, 3, 10, 0, 0xE2F6, D_8220E2F6 }, // D_8220E2F6
     { 0x8220E2F8, 0x20, 32, 0, 10, 0, 0xE2F8, D_8220E2F8 }, // D_8220E2F8
     { 0x8220E338, 0x28, 40, 0, 10, 0, 0xE338, D_8220E338 }, // D_8220E338
-    { 0x8220E360, 0x4, 1, 15, 10, 0, 0xE360, D_8220E360 }, // D_8220E360
-    { 0x8220E364, 0x4, 1, 17, 10, 0, 0xE364, D_8220E364 }, // D_8220E364
+    { 0x8220E360, 0x4, 1, 11, 10, 0, 0xE360, D_8220E360 }, // D_8220E360
+    { 0x8220E364, 0x4, 1, 13, 10, 0, 0xE364, D_8220E364 }, // D_8220E364
     { 0x8220E368, 0x8, 8, 0, 10, 0, 0xE368, D_8220E368 }, // D_8220E368
-    { 0x8220E378, 0x3A, 29, 7, 10, 0, 0xE378, D_8220E378 }, // D_8220E378
-    { 0x8220E3B2, 0x2, 1, 7, 10, 0, 0xE3B2, D_8220E3B2 }, // D_8220E3B2
-    { 0x8220E3B4, 0x3A, 29, 7, 10, 0, 0xE3B4, D_8220E3B4 }, // D_8220E3B4
-    { 0x8220E3EE, 0x2, 1, 7, 10, 0, 0xE3EE, D_8220E3EE }, // D_8220E3EE
-    { 0x8220E3F0, 0x3A, 29, 7, 10, 0, 0xE3F0, D_8220E3F0 }, // D_8220E3F0
-    { 0x8220E42A, 0x2, 1, 7, 10, 0, 0xE42A, D_8220E42A }, // D_8220E42A
-    { 0x8220E42C, 0x3A, 29, 7, 10, 0, 0xE42C, D_8220E42C }, // D_8220E42C
-    { 0x8220E466, 0x2, 1, 7, 10, 0, 0xE466, D_8220E466 }, // D_8220E466
+    { 0x8220E378, 0x3A, 29, 3, 10, 0, 0xE378, D_8220E378 }, // D_8220E378
+    { 0x8220E3B2, 0x2, 1, 3, 10, 0, 0xE3B2, D_8220E3B2 }, // D_8220E3B2
+    { 0x8220E3B4, 0x3A, 29, 3, 10, 0, 0xE3B4, D_8220E3B4 }, // D_8220E3B4
+    { 0x8220E3EE, 0x2, 1, 3, 10, 0, 0xE3EE, D_8220E3EE }, // D_8220E3EE
+    { 0x8220E3F0, 0x3A, 29, 3, 10, 0, 0xE3F0, D_8220E3F0 }, // D_8220E3F0
+    { 0x8220E42A, 0x2, 1, 3, 10, 0, 0xE42A, D_8220E42A }, // D_8220E42A
+    { 0x8220E42C, 0x3A, 29, 3, 10, 0, 0xE42C, D_8220E42C }, // D_8220E42C
+    { 0x8220E466, 0x2, 1, 3, 10, 0, 0xE466, D_8220E466 }, // D_8220E466
     { 0x8220E468, 0x50, 80, 0, 10, 0, 0xE468, D_8220E468 }, // D_8220E468
-    { 0x8220E4B8, 0x4, 1, 10, 10, 0, 0xE4B8, D_8220E4B8 }, // D_8220E4B8
-    { 0x8220E4BC, 0x4, 1, 10, 10, 0, 0xE4BC, D_8220E4BC }, // D_8220E4BC
-    { 0x8220E4C0, 0x8, 4, 18, 10, 0, 0xE4C0, D_8220E4C0 }, // D_8220E4C0
+    { 0x8220E4B8, 0x4, 1, 6, 10, 0, 0xE4B8, D_8220E4B8 }, // D_8220E4B8
+    { 0x8220E4BC, 0x4, 1, 6, 10, 0, 0xE4BC, D_8220E4BC }, // D_8220E4BC
+    { 0x8220E4C0, 0x8, 4, 14, 10, 0, 0xE4C0, D_8220E4C0 }, // D_8220E4C0
     { 0x8220E4C8, 0x4, 4, 0, 10, 0, 0xE4C8, D_8220E4C8 }, // D_8220E4C8
-    { 0x8220E4CC, 0x2, 1, 7, 10, 0, 0xE4CC, D_8220E4CC }, // D_8220E4CC
-    { 0x8220E4CE, 0x2, 1, 7, 10, 0, 0xE4CE, D_8220E4CE }, // D_8220E4CE
-    { 0x8220E4D0, 0x10, 4, 17, 10, 0, 0xE4D0, D_8220E4D0 }, // D_8220E4D0
-    { 0x8220E4E0, 0x318, 198, 10, 10, 0, 0xE4E0, D_8220E4E0 }, // D_8220E4E0
+    { 0x8220E4CC, 0x2, 1, 3, 10, 0, 0xE4CC, D_8220E4CC }, // D_8220E4CC
+    { 0x8220E4CE, 0x2, 1, 3, 10, 0, 0xE4CE, D_8220E4CE }, // D_8220E4CE
+    { 0x8220E4D0, 0x10, 4, 13, 10, 0, 0xE4D0, D_8220E4D0 }, // D_8220E4D0
+    { 0x8220E4E0, 0x318, 198, 6, 10, 0, 0xE4E0, D_8220E4E0 }, // D_8220E4E0
     { 0x8220E7F8, 0x378, 888, 0, 10, 0, 0xE7F8, D_8220E7F8 }, // D_8220E7F8
-    { 0x8220EB70, 0x10, 8, 7, 10, 0, 0xEB70, D_8220EB70 }, // D_8220EB70
-    { 0x8220EB80, 0x4, 2, 7, 10, 0, 0xEB80, D_8220EB80 }, // D_8220EB80
-    { 0x8220EB84, 0x4, 2, 7, 10, 0, 0xEB84, D_8220EB84 }, // D_8220EB84
-    { 0x8220EB88, 0x4, 1, 15, 10, 0, 0xEB88, D_8220EB88 }, // D_8220EB88
-    { 0x8220EB90, 0x4, 1, 10, 10, 0, 0xEB90, D_8220EB90 }, // D_8220EB90
-    { 0x8220EB98, 0x48, 36, 7, 10, 0, 0xEB98, D_8220EB98 }, // D_8220EB98
+    { 0x8220EB70, 0x10, 8, 3, 10, 0, 0xEB70, D_8220EB70 }, // D_8220EB70
+    { 0x8220EB80, 0x4, 2, 3, 10, 0, 0xEB80, D_8220EB80 }, // D_8220EB80
+    { 0x8220EB84, 0x4, 2, 3, 10, 0, 0xEB84, D_8220EB84 }, // D_8220EB84
+    { 0x8220EB88, 0x4, 1, 11, 10, 0, 0xEB88, D_8220EB88 }, // D_8220EB88
+    { 0x8220EB90, 0x4, 1, 6, 10, 0, 0xEB90, D_8220EB90 }, // D_8220EB90
+    { 0x8220EB98, 0x48, 36, 3, 10, 0, 0xEB98, D_8220EB98 }, // D_8220EB98
     { 0x8220EBE0, 0x58, 88, 0, 10, 0, 0xEBE0, D_8220EBE0 }, // D_8220EBE0
-    { 0x8220EC38, 0x8, 2, 10, 10, 0, 0xEC38, D_8220EC38 }, // D_8220EC38
-    { 0x8220EC40, 0x4, 1, 10, 10, 0, 0xEC40, D_8220EC40 }, // D_8220EC40
-    { 0x8220EC44, 0x2, 1, 7, 10, 0, 0xEC44, D_8220EC44 }, // D_8220EC44
-    { 0x8220EC46, 0x2, 1, 7, 10, 0, 0xEC46, D_8220EC46 }, // D_8220EC46
-    { 0x8220EC48, 0x63C, 798, 7, 10, 0, 0xEC48, D_8220EC48 }, // D_8220EC48
+    { 0x8220EC38, 0x8, 2, 6, 10, 0, 0xEC38, D_8220EC38 }, // D_8220EC38
+    { 0x8220EC40, 0x4, 1, 6, 10, 0, 0xEC40, D_8220EC40 }, // D_8220EC40
+    { 0x8220EC44, 0x2, 1, 3, 10, 0, 0xEC44, D_8220EC44 }, // D_8220EC44
+    { 0x8220EC46, 0x2, 1, 3, 10, 0, 0xEC46, D_8220EC46 }, // D_8220EC46
+    { 0x8220EC48, 0x63C, 798, 3, 10, 0, 0xEC48, D_8220EC48 }, // D_8220EC48
     { 0x8220F284, 0xC, 12, 0, 10, 0, 0xF284, D_8220F284 }, // D_8220F284
-    { 0x8220F290, 0x744, 5, 145, 10, 0, 0xF290, D_8220F290 }, // D_8220F290
-    { 0x8220F9D8, 0x5D0, 4, 145, 10, 0, 0xF9D8, D_8220F9D8 }, // D_8220F9D8
-    { 0x8220FFA8, 0x5D0, 4, 145, 10, 0, 0xFFA8, D_8220FFA8 }, // D_8220FFA8
+    { 0x8220F290, 0x744, 5, 143, 10, 0, 0xF290, D_8220F290 }, // D_8220F290
+    { 0x8220F9D8, 0x5D0, 4, 143, 10, 0, 0xF9D8, D_8220F9D8 }, // D_8220F9D8
+    { 0x8220FFA8, 0x5D0, 4, 143, 10, 0, 0xFFA8, D_8220FFA8 }, // D_8220FFA8
     { 0x82210578, 0x70, 112, 0, 10, 0, 0x10578, D_82210578 }, // D_82210578
-    { 0x822105E8, 0x2, 1, 7, 10, 0, 0x105E8, D_822105E8 }, // D_822105E8
+    { 0x822105E8, 0x2, 1, 3, 10, 0, 0x105E8, D_822105E8 }, // D_822105E8
     { 0x822105EA, 0x6, 6, 0, 10, 0, 0x105EA, D_822105EA }, // D_822105EA
-    { 0x822105F0, 0x4, 2, 7, 10, 0, 0x105F0, D_822105F0 }, // D_822105F0
-    { 0x822105F4, 0x2, 1, 7, 10, 0, 0x105F4, D_822105F4 }, // D_822105F4
-    { 0x822105F6, 0x2, 1, 7, 10, 0, 0x105F6, D_822105F6 }, // D_822105F6
-    { 0x822105F8, 0x2, 1, 7, 10, 0, 0x105F8, D_822105F8 }, // D_822105F8
-    { 0x822105FA, 0x2, 1, 7, 10, 0, 0x105FA, D_822105FA }, // D_822105FA
-    { 0x822105FC, 0x2, 1, 7, 10, 0, 0x105FC, D_822105FC }, // D_822105FC
-    { 0x822105FE, 0x2, 1, 7, 10, 0, 0x105FE, D_822105FE }, // D_822105FE
-    { 0x82210610, 0x18, 6, 10, 10, 0, 0x10610, D_82210610 }, // D_82210610
-    { 0x82210628, 0x18, 6, 10, 10, 0, 0x10628, D_82210628 }, // D_82210628
-    { 0x82210640, 0x2, 1, 7, 10, 0, 0x10640, D_82210640 }, // D_82210640
-    { 0x82210642, 0x2, 1, 7, 10, 0, 0x10642, D_82210642 }, // D_82210642
-    { 0x82210644, 0x2, 1, 7, 10, 0, 0x10644, D_82210644 }, // D_82210644
-    { 0x82210646, 0x2, 1, 7, 10, 0, 0x10646, D_82210646 }, // D_82210646
+    { 0x822105F0, 0x4, 2, 3, 10, 0, 0x105F0, D_822105F0 }, // D_822105F0
+    { 0x822105F4, 0x2, 1, 3, 10, 0, 0x105F4, D_822105F4 }, // D_822105F4
+    { 0x822105F6, 0x2, 1, 3, 10, 0, 0x105F6, D_822105F6 }, // D_822105F6
+    { 0x822105F8, 0x2, 1, 3, 10, 0, 0x105F8, D_822105F8 }, // D_822105F8
+    { 0x822105FA, 0x2, 1, 3, 10, 0, 0x105FA, D_822105FA }, // D_822105FA
+    { 0x822105FC, 0x2, 1, 3, 10, 0, 0x105FC, D_822105FC }, // D_822105FC
+    { 0x822105FE, 0x2, 1, 3, 10, 0, 0x105FE, D_822105FE }, // D_822105FE
+    { 0x82210610, 0x18, 6, 6, 10, 0, 0x10610, D_82210610 }, // D_82210610
+    { 0x82210628, 0x18, 6, 6, 10, 0, 0x10628, D_82210628 }, // D_82210628
+    { 0x82210640, 0x2, 1, 3, 10, 0, 0x10640, D_82210640 }, // D_82210640
+    { 0x82210642, 0x2, 1, 3, 10, 0, 0x10642, D_82210642 }, // D_82210642
+    { 0x82210644, 0x2, 1, 3, 10, 0, 0x10644, D_82210644 }, // D_82210644
+    { 0x82210646, 0x2, 1, 3, 10, 0, 0x10646, D_82210646 }, // D_82210646
     { 0x82210648, 0x68, 104, 0, 10, 0, 0x10648, D_82210648 }, // D_82210648
-    { 0x822106B0, 0x4, 1, 19, 10, 0, 0x106B0, D_822106B0 }, // D_822106B0
-    { 0x822106B4, 0x2, 1, 7, 10, 0, 0x106B4, D_822106B4 }, // D_822106B4
-    { 0x822106B6, 0x2, 1, 18, 10, 0, 0x106B6, D_822106B6 }, // D_822106B6
-    { 0x822106B8, 0x2, 1, 7, 10, 0, 0x106B8, D_822106B8 }, // D_822106B8
-    { 0x822106BA, 0x4, 2, 7, 10, 0, 0x106BA, D_822106BA }, // D_822106BA
-    { 0x822106BE, 0x2, 1, 7, 10, 0, 0x106BE, D_822106BE }, // D_822106BE
-    { 0x822106C0, 0x4, 2, 7, 10, 0, 0x106C0, D_822106C0 }, // D_822106C0
-    { 0x822106C4, 0x4, 1, 19, 10, 0, 0x106C4, D_822106C4 }, // D_822106C4
-    { 0x822106C8, 0x4, 1, 19, 10, 0, 0x106C8, D_822106C8 }, // D_822106C8
-    { 0x822106CC, 0x2, 1, 7, 10, 0, 0x106CC, D_822106CC }, // D_822106CC
-    { 0x822106CE, 0x2, 1, 7, 10, 0, 0x106CE, D_822106CE }, // D_822106CE
-    { 0x822106D0, 0x2, 1, 7, 10, 0, 0x106D0, D_822106D0 }, // D_822106D0
-    { 0x822106D2, 0x2, 1, 7, 10, 0, 0x106D2, D_822106D2 }, // D_822106D2
-    { 0x822106D4, 0x2, 1, 7, 10, 0, 0x106D4, D_822106D4 }, // D_822106D4
-    { 0x822106D6, 0x2, 1, 7, 10, 0, 0x106D6, D_822106D6 }, // D_822106D6
-    { 0x822106D8, 0x170, 1, 147, 10, 0, 0x106D8, D_822106D8 }, // D_822106D8
-    { 0x822109B4, 0xC, 3, 10, 10, 1, 0x0, D_822109B4 }, // D_822109B4
-    { 0x822109C0, 0x8, 4, 7, 10, 1, 0x0, D_822109C0 }, // D_822109C0
-    { 0x822109C8, 0x4, 2, 7, 10, 1, 0x0, D_822109C8 }, // D_822109C8
+    { 0x822106B0, 0x4, 1, 15, 10, 0, 0x106B0, D_822106B0 }, // D_822106B0
+    { 0x822106B4, 0x2, 1, 3, 10, 0, 0x106B4, D_822106B4 }, // D_822106B4
+    { 0x822106B6, 0x2, 1, 14, 10, 0, 0x106B6, D_822106B6 }, // D_822106B6
+    { 0x822106B8, 0x2, 1, 3, 10, 0, 0x106B8, D_822106B8 }, // D_822106B8
+    { 0x822106BA, 0x4, 2, 3, 10, 0, 0x106BA, D_822106BA }, // D_822106BA
+    { 0x822106BE, 0x2, 1, 3, 10, 0, 0x106BE, D_822106BE }, // D_822106BE
+    { 0x822106C0, 0x4, 2, 3, 10, 0, 0x106C0, D_822106C0 }, // D_822106C0
+    { 0x822106C4, 0x4, 1, 15, 10, 0, 0x106C4, D_822106C4 }, // D_822106C4
+    { 0x822106C8, 0x4, 1, 15, 10, 0, 0x106C8, D_822106C8 }, // D_822106C8
+    { 0x822106CC, 0x2, 1, 3, 10, 0, 0x106CC, D_822106CC }, // D_822106CC
+    { 0x822106CE, 0x2, 1, 3, 10, 0, 0x106CE, D_822106CE }, // D_822106CE
+    { 0x822106D0, 0x2, 1, 3, 10, 0, 0x106D0, D_822106D0 }, // D_822106D0
+    { 0x822106D2, 0x2, 1, 3, 10, 0, 0x106D2, D_822106D2 }, // D_822106D2
+    { 0x822106D4, 0x2, 1, 3, 10, 0, 0x106D4, D_822106D4 }, // D_822106D4
+    { 0x822106D6, 0x2, 1, 3, 10, 0, 0x106D6, D_822106D6 }, // D_822106D6
+    { 0x822106D8, 0x170, 1, 145, 10, 0, 0x106D8, D_822106D8 }, // D_822106D8
+    { 0x822109B4, 0xC, 3, 6, 10, 1, 0x0, D_822109B4 }, // D_822109B4
+    { 0x822109C0, 0x8, 4, 3, 10, 1, 0x0, D_822109C0 }, // D_822109C0
+    { 0x822109C8, 0x4, 2, 3, 10, 1, 0x0, D_822109C8 }, // D_822109C8
     { 0x822109CC, 0x4, 4, 0, 10, 1, 0x0, D_822109CC }, // D_822109CC
-    { 0x822109D4, 0x4, 1, 10, 10, 1, 0x0, D_822109D4 }, // D_822109D4
-    { 0x822109D8, 0x180, 16, 148, 10, 1, 0x0, D_822109D8 }, // D_822109D8
+    { 0x822109D4, 0x4, 1, 6, 10, 1, 0x0, D_822109D4 }, // D_822109D4
+    { 0x822109D8, 0x180, 16, 146, 10, 1, 0x0, D_822109D8 }, // D_822109D8
     { 0x82210B60, 0xD0, 208, 0, 10, 1, 0x0, D_82210B60 }, // D_82210B60
-    { 0x82210C30, 0x2, 1, 7, 10, 1, 0x0, D_82210C30 }, // D_82210C30
-    { 0x82210C32, 0x2, 1, 7, 10, 1, 0x0, D_82210C32 }, // D_82210C32
-    { 0x82210C34, 0x2, 1, 7, 10, 1, 0x0, D_82210C34 }, // D_82210C34
-    { 0x82210C36, 0x2, 1, 7, 10, 1, 0x0, D_82210C36 }, // D_82210C36
-    { 0x82210C38, 0x2, 1, 7, 10, 1, 0x0, D_82210C38 }, // D_82210C38
-    { 0x82210C3A, 0x2, 1, 7, 10, 1, 0x0, D_82210C3A }, // D_82210C3A
-    { 0x82210C3C, 0x4, 2, 7, 10, 1, 0x0, D_82210C3C }, // D_82210C3C
-    { 0x82210C40, 0x4, 1, 10, 10, 1, 0x0, D_82210C40 }, // D_82210C40
+    { 0x82210C30, 0x2, 1, 3, 10, 1, 0x0, D_82210C30 }, // D_82210C30
+    { 0x82210C32, 0x2, 1, 3, 10, 1, 0x0, D_82210C32 }, // D_82210C32
+    { 0x82210C34, 0x2, 1, 3, 10, 1, 0x0, D_82210C34 }, // D_82210C34
+    { 0x82210C36, 0x2, 1, 3, 10, 1, 0x0, D_82210C36 }, // D_82210C36
+    { 0x82210C38, 0x2, 1, 3, 10, 1, 0x0, D_82210C38 }, // D_82210C38
+    { 0x82210C3A, 0x2, 1, 3, 10, 1, 0x0, D_82210C3A }, // D_82210C3A
+    { 0x82210C3C, 0x4, 2, 3, 10, 1, 0x0, D_82210C3C }, // D_82210C3C
+    { 0x82210C40, 0x4, 1, 6, 10, 1, 0x0, D_82210C40 }, // D_82210C40
     { 0x82210C44, 0x4, 4, 0, 10, 1, 0x0, D_82210C44 }, // D_82210C44
     { 0x82300000, 0x20, 32, 0, 12, 0, 0x0, D_82300000 }, // D_82300000
-    { 0x82305A70, 0x4, 1, 52, 12, 0, 0x5A70, D_82305A70 }, // D_82305A70
+    { 0x82305A70, 0x4, 1, 48, 12, 0, 0x5A70, D_82305A70 }, // D_82305A70
     { 0x82305A74, 0x110, 272, 0, 12, 0, 0x5A74, D_82305A74 }, // D_82305A74
-    { 0x82305B94, 0x4, 1, 10, 12, 0, 0x5B94, D_82305B94 }, // D_82305B94
-    { 0x82305B98, 0x4, 1, 10, 12, 0, 0x5B98, D_82305B98 }, // D_82305B98
-    { 0x82305B9C, 0x4, 2, 7, 12, 0, 0x5B9C, D_82305B9C }, // D_82305B9C
-    { 0x82305BA0, 0x3, 1, 137, 12, 0, 0x5BA0, D_82305BA0 }, // D_82305BA0
-    { 0x82305BA4, 0xC, 4, 137, 12, 0, 0x5BA4, D_82305BA4 }, // D_82305BA4
-    { 0x82305BB0, 0x10, 4, 127, 12, 0, 0x5BB0, D_82305BB0 }, // D_82305BB0
+    { 0x82305B94, 0x4, 1, 6, 12, 0, 0x5B94, D_82305B94 }, // D_82305B94
+    { 0x82305B98, 0x4, 1, 6, 12, 0, 0x5B98, D_82305B98 }, // D_82305B98
+    { 0x82305B9C, 0x4, 2, 3, 12, 0, 0x5B9C, D_82305B9C }, // D_82305B9C
+    { 0x82305BA0, 0x3, 1, 135, 12, 0, 0x5BA0, D_82305BA0 }, // D_82305BA0
+    { 0x82305BA4, 0xC, 4, 135, 12, 0, 0x5BA4, D_82305BA4 }, // D_82305BA4
+    { 0x82305BB0, 0x10, 4, 125, 12, 0, 0x5BB0, D_82305BB0 }, // D_82305BB0
     { 0x82305BC0, 0x18, 24, 0, 12, 0, 0x5BC0, D_82305BC0 }, // D_82305BC0
-    { 0x82305BD8, 0x10, 4, 127, 12, 0, 0x5BD8, D_82305BD8 }, // D_82305BD8
+    { 0x82305BD8, 0x10, 4, 125, 12, 0, 0x5BD8, D_82305BD8 }, // D_82305BD8
     { 0x82305BE8, 0x28, 40, 0, 12, 0, 0x5BE8, D_82305BE8 }, // D_82305BE8
-    { 0x82305C10, 0x4, 1, 10, 12, 0, 0x5C10, D_82305C10 }, // D_82305C10
-    { 0x82305C14, 0x4, 1, 10, 12, 0, 0x5C14, D_82305C14 }, // D_82305C14
-    { 0x82305C18, 0x8, 2, 10, 12, 0, 0x5C18, D_82305C18 }, // D_82305C18
-    { 0x82305C20, 0x20, 4, 14, 12, 0, 0x5C20, D_82305C20 }, // D_82305C20
-    { 0x82305C40, 0x20, 4, 14, 12, 0, 0x5C40, D_82305C40 }, // D_82305C40
-    { 0x82305C60, 0x4, 1, 10, 12, 0, 0x5C60, D_82305C60 }, // D_82305C60
-    { 0x82305C64, 0xC, 3, 10, 12, 0, 0x5C64, D_82305C64 }, // D_82305C64
+    { 0x82305C10, 0x4, 1, 6, 12, 0, 0x5C10, D_82305C10 }, // D_82305C10
+    { 0x82305C14, 0x4, 1, 6, 12, 0, 0x5C14, D_82305C14 }, // D_82305C14
+    { 0x82305C18, 0x8, 2, 6, 12, 0, 0x5C18, D_82305C18 }, // D_82305C18
+    { 0x82305C20, 0x20, 4, 10, 12, 0, 0x5C20, D_82305C20 }, // D_82305C20
+    { 0x82305C40, 0x20, 4, 10, 12, 0, 0x5C40, D_82305C40 }, // D_82305C40
+    { 0x82305C60, 0x4, 1, 6, 12, 0, 0x5C60, D_82305C60 }, // D_82305C60
+    { 0x82305C64, 0xC, 3, 6, 12, 0, 0x5C64, D_82305C64 }, // D_82305C64
     { 0x82305C70, 0x118, 280, 0, 12, 0, 0x5C70, D_82305C70 }, // D_82305C70
     { 0x82305D88, 0xE0, 56, 2, 12, 0, 0x5D88, D_82305D88 }, // D_82305D88
-    { 0x82305E68, 0x4, 2, 7, 12, 0, 0x5E68, D_82305E68 }, // D_82305E68
-    { 0x82305E6C, 0x2, 1, 7, 12, 0, 0x5E6C, D_82305E6C }, // D_82305E6C
-    { 0x82305E6E, 0x2, 1, 7, 12, 0, 0x5E6E, D_82305E6E }, // D_82305E6E
-    { 0x82305E70, 0x2, 1, 7, 12, 0, 0x5E70, D_82305E70 }, // D_82305E70
-    { 0x82305E72, 0x12, 9, 18, 12, 0, 0x5E72, D_82305E72 }, // D_82305E72
-    { 0x82305E84, 0x8, 4, 18, 12, 0, 0x5E84, D_82305E84 }, // D_82305E84
-    { 0x82305E8C, 0x8, 8, 0, 12, 0, 0x5E8C, D_82305E8C }, // D_82305E8C
-    { 0x82305E94, 0x4, 1, 10, 12, 0, 0x5E94, D_82305E94 }, // D_82305E94
-    { 0x82305E98, 0x4, 1, 10, 12, 0, 0x5E98, D_82305E98 }, // D_82305E98
+    { 0x82305E68, 0x4, 2, 3, 12, 0, 0x5E68, D_82305E68 }, // D_82305E68
+    { 0x82305E6C, 0x2, 1, 3, 12, 0, 0x5E6C, D_82305E6C }, // D_82305E6C
+    { 0x82305E6E, 0x2, 1, 3, 12, 0, 0x5E6E, D_82305E6E }, // D_82305E6E
+    { 0x82305E70, 0x2, 1, 3, 12, 0, 0x5E70, D_82305E70 }, // D_82305E70
+    { 0x82305E72, 0x12, 9, 14, 12, 0, 0x5E72, D_82305E72 }, // D_82305E72
+    { 0x82305E84, 0x8, 4, 14, 12, 0, 0x5E84, D_82305E84 }, // D_82305E84
+    { 0x82305E8C, 0x10, 16, 0, 12, 0, 0x5E8C, D_82305E8C }, // D_82305E8C
     { 0x82305EA0, 0x4, 4, 0, 12, 0, 0x5EA0, D_82305EA0 }, // D_82305EA0
-    { 0x82305EA4, 0x4, 1, 10, 12, 0, 0x5EA4, D_82305EA4 }, // D_82305EA4
-    { 0x82305EA8, 0x4, 1, 10, 12, 0, 0x5EA8, D_82305EA8 }, // D_82305EA8
+    { 0x82305EA4, 0x4, 1, 6, 12, 0, 0x5EA4, D_82305EA4 }, // D_82305EA4
+    { 0x82305EA8, 0x4, 1, 6, 12, 0, 0x5EA8, D_82305EA8 }, // D_82305EA8
     { 0x82305EAC, 0x4, 4, 0, 12, 0, 0x5EAC, D_82305EAC }, // D_82305EAC
-    { 0x82305EB4, 0x2, 1, 7, 12, 0, 0x5EB4, D_82305EB4 }, // D_82305EB4
-    { 0x82305EB6, 0x2, 1, 7, 12, 0, 0x5EB6, D_82305EB6 }, // D_82305EB6
-    { 0x82305EB8, 0x2, 1, 7, 12, 0, 0x5EB8, D_82305EB8 }, // D_82305EB8
-    { 0x82305EBA, 0x2, 1, 7, 12, 0, 0x5EBA, D_82305EBA }, // D_82305EBA
-    { 0x82305EBC, 0x2, 1, 7, 12, 0, 0x5EBC, D_82305EBC }, // D_82305EBC
-    { 0x82305EBE, 0x2, 1, 7, 12, 0, 0x5EBE, D_82305EBE }, // D_82305EBE
-    { 0x82305EC0, 0x2, 1, 7, 12, 0, 0x5EC0, D_82305EC0 }, // D_82305EC0
-    { 0x82305EC2, 0x2, 1, 7, 12, 0, 0x5EC2, D_82305EC2 }, // D_82305EC2
-    { 0x82305EC4, 0x2, 1, 7, 12, 0, 0x5EC4, D_82305EC4 }, // D_82305EC4
-    { 0x82305EC6, 0x2, 1, 7, 12, 0, 0x5EC6, D_82305EC6 }, // D_82305EC6
-    { 0x82305EC8, 0x2, 1, 7, 12, 0, 0x5EC8, D_82305EC8 }, // D_82305EC8
-    { 0x82305ECA, 0x2, 1, 7, 12, 0, 0x5ECA, D_82305ECA }, // D_82305ECA
-    { 0x82305ECC, 0x2, 1, 7, 12, 0, 0x5ECC, D_82305ECC }, // D_82305ECC
-    { 0x82305ECE, 0x2, 1, 7, 12, 0, 0x5ECE, D_82305ECE }, // D_82305ECE
-    { 0x82305ED0, 0x2, 1, 7, 12, 0, 0x5ED0, D_82305ED0 }, // D_82305ED0
-    { 0x82305ED2, 0x2, 1, 7, 12, 0, 0x5ED2, D_82305ED2 }, // D_82305ED2
-    { 0x82305ED4, 0x2, 1, 7, 12, 0, 0x5ED4, D_82305ED4 }, // D_82305ED4
-    { 0x82305ED6, 0x2, 1, 7, 12, 0, 0x5ED6, D_82305ED6 }, // D_82305ED6
-    { 0x82305ED8, 0x4, 2, 7, 12, 0, 0x5ED8, D_82305ED8 }, // D_82305ED8
-    { 0x82305EDC, 0x2, 1, 7, 12, 0, 0x5EDC, D_82305EDC }, // D_82305EDC
-    { 0x82305EDE, 0x2, 1, 7, 12, 0, 0x5EDE, D_82305EDE }, // D_82305EDE
-    { 0x82305EE0, 0x4, 1, 19, 12, 0, 0x5EE0, D_82305EE0 }, // D_82305EE0
-    { 0x82305EE4, 0x2, 1, 7, 12, 0, 0x5EE4, D_82305EE4 }, // D_82305EE4
-    { 0x82305EE6, 0x2, 1, 7, 12, 0, 0x5EE6, D_82305EE6 }, // D_82305EE6
-    { 0x82305EE8, 0x95C, 1198, 7, 12, 0, 0x5EE8, D_82305EE8 }, // D_82305EE8
-    { 0x82306850, 0x4, 2, 7, 12, 0, 0x6850, D_82306850 }, // D_82306850
-    { 0x82306854, 0xC, 3, 17, 12, 0, 0x6854, D_82306854 }, // D_82306854
-    { 0x82306860, 0x40, 4, 149, 12, 0, 0x6860, D_82306860 }, // D_82306860
-    { 0x823068A0, 0x10, 1, 149, 12, 0, 0x68A0, D_823068A0 }, // D_823068A0
-    { 0x823068B0, 0x40, 4, 149, 12, 0, 0x68B0, D_823068B0 }, // D_823068B0
-    { 0x823068F0, 0x10, 4, 150, 12, 0, 0x68F0, D_823068F0 }, // D_823068F0
-    { 0x82306900, 0x10, 4, 150, 12, 0, 0x6900, D_82306900 }, // D_82306900
-    { 0x82306910, 0x20, 8, 127, 12, 0, 0x6910, D_82306910 }, // D_82306910
-    { 0x82306930, 0x10, 4, 150, 12, 0, 0x6930, D_82306930 }, // D_82306930
-    { 0x82306940, 0x10, 4, 150, 12, 0, 0x6940, D_82306940 }, // D_82306940
-    { 0x82306950, 0x20, 8, 127, 12, 0, 0x6950, D_82306950 }, // D_82306950
-    { 0x82306970, 0x10, 4, 127, 12, 0, 0x6970, D_82306970 }, // D_82306970
+    { 0x82305EB4, 0x2, 1, 3, 12, 0, 0x5EB4, D_82305EB4 }, // D_82305EB4
+    { 0x82305EB6, 0x2, 1, 3, 12, 0, 0x5EB6, D_82305EB6 }, // D_82305EB6
+    { 0x82305EB8, 0x2, 1, 3, 12, 0, 0x5EB8, D_82305EB8 }, // D_82305EB8
+    { 0x82305EBA, 0x2, 1, 3, 12, 0, 0x5EBA, D_82305EBA }, // D_82305EBA
+    { 0x82305EBC, 0x2, 1, 3, 12, 0, 0x5EBC, D_82305EBC }, // D_82305EBC
+    { 0x82305EBE, 0x2, 1, 3, 12, 0, 0x5EBE, D_82305EBE }, // D_82305EBE
+    { 0x82305EC0, 0x2, 1, 3, 12, 0, 0x5EC0, D_82305EC0 }, // D_82305EC0
+    { 0x82305EC2, 0x2, 1, 3, 12, 0, 0x5EC2, D_82305EC2 }, // D_82305EC2
+    { 0x82305EC4, 0x2, 1, 3, 12, 0, 0x5EC4, D_82305EC4 }, // D_82305EC4
+    { 0x82305EC6, 0x2, 1, 3, 12, 0, 0x5EC6, D_82305EC6 }, // D_82305EC6
+    { 0x82305EC8, 0x2, 1, 3, 12, 0, 0x5EC8, D_82305EC8 }, // D_82305EC8
+    { 0x82305ECA, 0x2, 1, 3, 12, 0, 0x5ECA, D_82305ECA }, // D_82305ECA
+    { 0x82305ECC, 0x2, 1, 3, 12, 0, 0x5ECC, D_82305ECC }, // D_82305ECC
+    { 0x82305ECE, 0x2, 1, 3, 12, 0, 0x5ECE, D_82305ECE }, // D_82305ECE
+    { 0x82305ED0, 0x2, 1, 3, 12, 0, 0x5ED0, D_82305ED0 }, // D_82305ED0
+    { 0x82305ED2, 0x2, 1, 3, 12, 0, 0x5ED2, D_82305ED2 }, // D_82305ED2
+    { 0x82305ED4, 0x2, 1, 3, 12, 0, 0x5ED4, D_82305ED4 }, // D_82305ED4
+    { 0x82305ED6, 0x2, 1, 3, 12, 0, 0x5ED6, D_82305ED6 }, // D_82305ED6
+    { 0x82305ED8, 0x4, 2, 3, 12, 0, 0x5ED8, D_82305ED8 }, // D_82305ED8
+    { 0x82305EDC, 0x2, 1, 3, 12, 0, 0x5EDC, D_82305EDC }, // D_82305EDC
+    { 0x82305EDE, 0x2, 1, 3, 12, 0, 0x5EDE, D_82305EDE }, // D_82305EDE
+    { 0x82305EE0, 0x4, 1, 15, 12, 0, 0x5EE0, D_82305EE0 }, // D_82305EE0
+    { 0x82305EE4, 0x2, 1, 3, 12, 0, 0x5EE4, D_82305EE4 }, // D_82305EE4
+    { 0x82305EE6, 0x2, 1, 3, 12, 0, 0x5EE6, D_82305EE6 }, // D_82305EE6
+    { 0x82305EE8, 0x95C, 1198, 3, 12, 0, 0x5EE8, D_82305EE8 }, // D_82305EE8
+    { 0x82306850, 0x4, 2, 3, 12, 0, 0x6850, D_82306850 }, // D_82306850
+    { 0x82306854, 0xC, 3, 13, 12, 0, 0x6854, D_82306854 }, // D_82306854
+    { 0x82306860, 0x40, 4, 147, 12, 0, 0x6860, D_82306860 }, // D_82306860
+    { 0x823068A0, 0x10, 1, 147, 12, 0, 0x68A0, D_823068A0 }, // D_823068A0
+    { 0x823068B0, 0x40, 4, 147, 12, 0, 0x68B0, D_823068B0 }, // D_823068B0
+    { 0x823068F0, 0x10, 4, 148, 12, 0, 0x68F0, D_823068F0 }, // D_823068F0
+    { 0x82306900, 0x10, 4, 148, 12, 0, 0x6900, D_82306900 }, // D_82306900
+    { 0x82306910, 0x20, 8, 125, 12, 0, 0x6910, D_82306910 }, // D_82306910
+    { 0x82306930, 0x10, 4, 148, 12, 0, 0x6930, D_82306930 }, // D_82306930
+    { 0x82306940, 0x10, 4, 148, 12, 0, 0x6940, D_82306940 }, // D_82306940
+    { 0x82306950, 0x20, 8, 125, 12, 0, 0x6950, D_82306950 }, // D_82306950
+    { 0x82306970, 0x10, 4, 125, 12, 0, 0x6970, D_82306970 }, // D_82306970
     { 0x82306980, 0x168, 360, 0, 12, 0, 0x6980, D_82306980 }, // D_82306980
-    { 0x82306AE8, 0x4, 1, 17, 12, 0, 0x6AE8, D_82306AE8 }, // D_82306AE8
-    { 0x82306AEC, 0x4, 2, 18, 12, 0, 0x6AEC, D_82306AEC }, // D_82306AEC
-    { 0x82306AF0, 0x4, 1, 128, 12, 0, 0x6AF0, D_82306AF0 }, // D_82306AF0
-    { 0x82306AF4, 0x4, 1, 128, 12, 0, 0x6AF4, D_82306AF4 }, // D_82306AF4
+    { 0x82306AE8, 0x4, 1, 13, 12, 0, 0x6AE8, D_82306AE8 }, // D_82306AE8
+    { 0x82306AEC, 0x4, 2, 14, 12, 0, 0x6AEC, D_82306AEC }, // D_82306AEC
+    { 0x82306AF0, 0x4, 1, 126, 12, 0, 0x6AF0, D_82306AF0 }, // D_82306AF0
+    { 0x82306AF4, 0x4, 1, 126, 12, 0, 0x6AF4, D_82306AF4 }, // D_82306AF4
     { 0x82306AF8, 0x4, 4, 0, 12, 0, 0x6AF8, D_82306AF8 }, // D_82306AF8
-    { 0x82306AFC, 0x4, 2, 7, 12, 0, 0x6AFC, D_82306AFC }, // D_82306AFC
-    { 0x82306B00, 0xBC0, 4, 151, 12, 0, 0x6B00, D_82306B00 }, // D_82306B00
+    { 0x82306AFC, 0x4, 2, 3, 12, 0, 0x6AFC, D_82306AFC }, // D_82306AFC
+    { 0x82306B00, 0xBC0, 4, 149, 12, 0, 0x6B00, D_82306B00 }, // D_82306B00
     { 0x82400000, 0x20, 32, 0, 6, 0, 0x0, D_82400000 }, // D_82400000
-    { 0x82407350, 0xC, 1, 37, 6, 0, 0x7350, D_82407350 }, // D_82407350
-    { 0x8240735C, 0x6, 1, 38, 6, 0, 0x735C, D_8240735C }, // D_8240735C
-    { 0x82407364, 0xC, 1, 37, 6, 0, 0x7364, D_82407364 }, // D_82407364
-    { 0x82407370, 0x3C, 1, 131, 6, 0, 0x7370, D_82407370 }, // D_82407370
-    { 0x82407458, 0xF8, 62, 135, 6, 0, 0x7458, D_82407458 }, // D_82407458
-    { 0x82407550, 0x4, 1, 10, 6, 0, 0x7550, D_82407550 }, // D_82407550
-    { 0x82407554, 0x4, 1, 10, 6, 0, 0x7554, D_82407554 }, // D_82407554
-    { 0x82407558, 0x4, 1, 10, 6, 0, 0x7558, D_82407558 }, // D_82407558
-    { 0x8240755C, 0x4, 1, 10, 6, 0, 0x755C, D_8240755C }, // D_8240755C
-    { 0x82407560, 0x4, 1, 10, 6, 0, 0x7560, D_82407560 }, // D_82407560
-    { 0x82407564, 0x4, 1, 10, 6, 0, 0x7564, D_82407564 }, // D_82407564
-    { 0x82407568, 0x8, 2, 10, 6, 0, 0x7568, D_82407568 }, // D_82407568
+    { 0x82407350, 0xC, 1, 33, 6, 0, 0x7350, D_82407350 }, // D_82407350
+    { 0x8240735C, 0x6, 1, 34, 6, 0, 0x735C, D_8240735C }, // D_8240735C
+    { 0x82407364, 0xC, 1, 33, 6, 0, 0x7364, D_82407364 }, // D_82407364
+    { 0x82407370, 0x3C, 1, 129, 6, 0, 0x7370, D_82407370 }, // D_82407370
+    { 0x82407458, 0xF8, 62, 133, 6, 0, 0x7458, D_82407458 }, // D_82407458
+    { 0x82407550, 0x4, 1, 6, 6, 0, 0x7550, D_82407550 }, // D_82407550
+    { 0x82407554, 0x4, 1, 6, 6, 0, 0x7554, D_82407554 }, // D_82407554
+    { 0x82407558, 0x4, 1, 6, 6, 0, 0x7558, D_82407558 }, // D_82407558
+    { 0x8240755C, 0x4, 1, 6, 6, 0, 0x755C, D_8240755C }, // D_8240755C
+    { 0x82407560, 0x4, 1, 6, 6, 0, 0x7560, D_82407560 }, // D_82407560
+    { 0x82407564, 0x4, 1, 6, 6, 0, 0x7564, D_82407564 }, // D_82407564
+    { 0x82407568, 0x8, 2, 6, 6, 0, 0x7568, D_82407568 }, // D_82407568
     { 0x82407570, 0x2DC, 732, 0, 6, 0, 0x7570, D_82407570 }, // D_82407570
-    { 0x8240784C, 0x4, 1, 10, 6, 0, 0x784C, D_8240784C }, // D_8240784C
-    { 0x82407850, 0x4, 1, 10, 6, 0, 0x7850, D_82407850 }, // D_82407850
-    { 0x82407854, 0x4, 1, 10, 6, 0, 0x7854, D_82407854 }, // D_82407854
-    { 0x82407858, 0x4, 1, 10, 6, 0, 0x7858, D_82407858 }, // D_82407858
-    { 0x8240785C, 0x4, 1, 10, 6, 0, 0x785C, D_8240785C }, // D_8240785C
-    { 0x82407860, 0x4, 1, 10, 6, 0, 0x7860, D_82407860 }, // D_82407860
-    { 0x82407864, 0x4, 1, 10, 6, 0, 0x7864, D_82407864 }, // D_82407864
-    { 0x82407868, 0x8, 2, 10, 6, 0, 0x7868, D_82407868 }, // D_82407868
-    { 0x82407870, 0x3, 1, 137, 6, 0, 0x7870, D_82407870 }, // D_82407870
+    { 0x8240784C, 0x4, 1, 6, 6, 0, 0x784C, D_8240784C }, // D_8240784C
+    { 0x82407850, 0x4, 1, 6, 6, 0, 0x7850, D_82407850 }, // D_82407850
+    { 0x82407854, 0x4, 1, 6, 6, 0, 0x7854, D_82407854 }, // D_82407854
+    { 0x82407858, 0x4, 1, 6, 6, 0, 0x7858, D_82407858 }, // D_82407858
+    { 0x8240785C, 0x4, 1, 6, 6, 0, 0x785C, D_8240785C }, // D_8240785C
+    { 0x82407860, 0x4, 1, 6, 6, 0, 0x7860, D_82407860 }, // D_82407860
+    { 0x82407864, 0x4, 1, 6, 6, 0, 0x7864, D_82407864 }, // D_82407864
+    { 0x82407868, 0x8, 2, 6, 6, 0, 0x7868, D_82407868 }, // D_82407868
+    { 0x82407870, 0x3, 1, 135, 6, 0, 0x7870, D_82407870 }, // D_82407870
     { 0x82407874, 0x1C, 28, 0, 6, 0, 0x7874, D_82407874 }, // D_82407874
     { 0x82407DE8, 0xC, 12, 0, 6, 0, 0x7DE8, D_82407DE8 }, // D_82407DE8
     { 0x82408160, 0xC, 12, 0, 6, 0, 0x8160, D_82408160 }, // D_82408160
     { 0x82408A60, 0x14, 20, 0, 6, 0, 0x8A60, D_82408A60 }, // D_82408A60
-    { 0x82408BA0, 0x4, 1, 19, 6, 0, 0x8BA0, D_82408BA0 }, // D_82408BA0
-    { 0x82408BA4, 0x4, 1, 19, 6, 0, 0x8BA4, D_82408BA4 }, // D_82408BA4
-    { 0x82408BA8, 0x4, 1, 19, 6, 0, 0x8BA8, D_82408BA8 }, // D_82408BA8
-    { 0x82408BAC, 0x4, 1, 19, 6, 0, 0x8BAC, D_82408BAC }, // D_82408BAC
+    { 0x82408BA0, 0x4, 1, 15, 6, 0, 0x8BA0, D_82408BA0 }, // D_82408BA0
+    { 0x82408BA4, 0x4, 1, 15, 6, 0, 0x8BA4, D_82408BA4 }, // D_82408BA4
+    { 0x82408BA8, 0x4, 1, 15, 6, 0, 0x8BA8, D_82408BA8 }, // D_82408BA8
+    { 0x82408BAC, 0x4, 1, 15, 6, 0, 0x8BAC, D_82408BAC }, // D_82408BAC
     { 0x82408BB0, 0x4, 4, 0, 6, 0, 0x8BB0, D_82408BB0 }, // D_82408BB0
-    { 0x82408BB4, 0x4, 1, 19, 6, 0, 0x8BB4, D_82408BB4 }, // D_82408BB4
-    { 0x82408BB8, 0x8, 2, 10, 6, 0, 0x8BB8, D_82408BB8 }, // D_82408BB8
+    { 0x82408BB4, 0x4, 1, 15, 6, 0, 0x8BB4, D_82408BB4 }, // D_82408BB4
+    { 0x82408BB8, 0x8, 2, 6, 6, 0, 0x8BB8, D_82408BB8 }, // D_82408BB8
     { 0x82408BC0, 0x18, 24, 0, 6, 0, 0x8BC0, D_82408BC0 }, // D_82408BC0
-    { 0x82408BD8, 0x8, 2, 19, 6, 0, 0x8BD8, D_82408BD8 }, // D_82408BD8
-    { 0x82408BE0, 0x88, 68, 7, 6, 0, 0x8BE0, D_82408BE0 }, // D_82408BE0
-    { 0x82408EE0, 0x20, 16, 18, 6, 0, 0x8EE0, D_82408EE0 }, // D_82408EE0
+    { 0x82408BD8, 0x8, 2, 15, 6, 0, 0x8BD8, D_82408BD8 }, // D_82408BD8
+    { 0x82408BE0, 0x88, 68, 3, 6, 0, 0x8BE0, D_82408BE0 }, // D_82408BE0
+    { 0x82408EE0, 0x20, 16, 14, 6, 0, 0x8EE0, D_82408EE0 }, // D_82408EE0
     { 0x82408F00, 0x4, 4, 0, 6, 0, 0x8F00, D_82408F00 }, // D_82408F00
-    { 0x82408F04, 0x4, 1, 19, 6, 0, 0x8F04, D_82408F04 }, // D_82408F04
-    { 0x82408F08, 0x4, 1, 19, 6, 0, 0x8F08, D_82408F08 }, // D_82408F08
-    { 0x82408F0C, 0x4, 1, 19, 6, 0, 0x8F0C, D_82408F0C }, // D_82408F0C
-    { 0x82408F10, 0x4, 1, 19, 6, 0, 0x8F10, D_82408F10 }, // D_82408F10
-    { 0x82408F14, 0xC, 3, 19, 6, 0, 0x8F14, D_82408F14 }, // D_82408F14
-    { 0x82408F20, 0xC, 1, 37, 6, 0, 0x8F20, D_82408F20 }, // D_82408F20
-    { 0x82408F2C, 0xC, 1, 37, 6, 0, 0x8F2C, D_82408F2C }, // D_82408F2C
+    { 0x82408F04, 0x4, 1, 15, 6, 0, 0x8F04, D_82408F04 }, // D_82408F04
+    { 0x82408F08, 0x4, 1, 15, 6, 0, 0x8F08, D_82408F08 }, // D_82408F08
+    { 0x82408F0C, 0x4, 1, 15, 6, 0, 0x8F0C, D_82408F0C }, // D_82408F0C
+    { 0x82408F10, 0x4, 1, 15, 6, 0, 0x8F10, D_82408F10 }, // D_82408F10
+    { 0x82408F14, 0xC, 3, 15, 6, 0, 0x8F14, D_82408F14 }, // D_82408F14
+    { 0x82408F20, 0xC, 1, 33, 6, 0, 0x8F20, D_82408F20 }, // D_82408F20
+    { 0x82408F2C, 0xC, 1, 33, 6, 0, 0x8F2C, D_82408F2C }, // D_82408F2C
     { 0x82408F38, 0x8, 8, 0, 6, 0, 0x8F38, D_82408F38 }, // D_82408F38
-    { 0x82408F40, 0x38, 1, 138, 6, 0, 0x8F40, D_82408F40 }, // D_82408F40
-    { 0x82408F78, 0x118, 5, 138, 6, 0, 0x8F78, D_82408F78 }, // D_82408F78
+    { 0x82408F40, 0x38, 1, 136, 6, 0, 0x8F40, D_82408F40 }, // D_82408F40
+    { 0x82408F78, 0x118, 5, 136, 6, 0, 0x8F78, D_82408F78 }, // D_82408F78
     { 0x824090A0, 0x1E4, 484, 0, 6, 0, 0x90A0, D_824090A0 }, // D_824090A0
-    { 0x82409284, 0x4, 1, 10, 6, 0, 0x9284, D_82409284 }, // D_82409284
-    { 0x82409288, 0x28, 10, 10, 6, 0, 0x9288, D_82409288 }, // D_82409288
-    { 0x824092B0, 0x3C, 15, 10, 6, 0, 0x92B0, D_824092B0 }, // D_824092B0
+    { 0x82409284, 0x4, 1, 6, 6, 0, 0x9284, D_82409284 }, // D_82409284
+    { 0x82409288, 0x28, 10, 6, 6, 0, 0x9288, D_82409288 }, // D_82409288
+    { 0x824092B0, 0x3C, 15, 6, 6, 0, 0x92B0, D_824092B0 }, // D_824092B0
     { 0x824092EC, 0xCCC, 3276, 0, 6, 0, 0x92EC, D_824092EC }, // D_824092EC
-    { 0x82409FB8, 0x4, 1, 10, 6, 0, 0x9FB8, D_82409FB8 }, // D_82409FB8
-    { 0x82409FBC, 0x4, 1, 10, 6, 0, 0x9FBC, D_82409FBC }, // D_82409FBC
+    { 0x82409FB8, 0x4, 1, 6, 6, 0, 0x9FB8, D_82409FB8 }, // D_82409FB8
+    { 0x82409FBC, 0x4, 1, 6, 6, 0, 0x9FBC, D_82409FBC }, // D_82409FBC
     { 0x82409FC0, 0x150, 336, 0, 6, 0, 0x9FC0, D_82409FC0 }, // D_82409FC0
-    { 0x8240AA68, 0x4, 1, 15, 6, 1, 0x0, D_8240AA68 }, // D_8240AA68
+    { 0x8240AA68, 0x4, 1, 11, 6, 1, 0x0, D_8240AA68 }, // D_8240AA68
     { 0x82500000, 0x20, 32, 0, 15, 0, 0x0, D_82500000 }, // D_82500000
-    { 0x82508680, 0x4, 1, 15, 15, 0, 0x8680, D_82508680 }, // D_82508680
+    { 0x82508680, 0x4, 1, 11, 15, 0, 0x8680, D_82508680 }, // D_82508680
     { 0x82508684, 0x4, 4, 0, 15, 0, 0x8684, D_82508684 }, // D_82508684
-    { 0x82508688, 0x44, 17, 10, 15, 0, 0x8688, D_82508688 }, // D_82508688
+    { 0x82508688, 0x44, 17, 6, 15, 0, 0x8688, D_82508688 }, // D_82508688
     { 0x825086CC, 0x94, 148, 0, 15, 0, 0x86CC, D_825086CC }, // D_825086CC
-    { 0x82508760, 0x30, 6, 14, 15, 0, 0x8760, D_82508760 }, // D_82508760
-    { 0x82508790, 0x4, 2, 18, 15, 0, 0x8790, D_82508790 }, // D_82508790
-    { 0x82508794, 0x4, 2, 18, 15, 0, 0x8794, D_82508794 }, // D_82508794
+    { 0x82508760, 0x30, 6, 10, 15, 0, 0x8760, D_82508760 }, // D_82508760
+    { 0x82508790, 0x4, 2, 14, 15, 0, 0x8790, D_82508790 }, // D_82508790
+    { 0x82508794, 0x4, 2, 14, 15, 0, 0x8794, D_82508794 }, // D_82508794
     { 0x82508798, 0x4, 4, 0, 15, 0, 0x8798, D_82508798 }, // D_82508798
-    { 0x8250879C, 0x4, 1, 10, 15, 0, 0x879C, D_8250879C }, // D_8250879C
-    { 0x825087A0, 0x4, 1, 10, 15, 0, 0x87A0, D_825087A0 }, // D_825087A0
-    { 0x825087A4, 0x4, 1, 10, 15, 0, 0x87A4, D_825087A4 }, // D_825087A4
-    { 0x825087A8, 0x4, 1, 10, 15, 0, 0x87A8, D_825087A8 }, // D_825087A8
-    { 0x825087AC, 0x4, 1, 10, 15, 0, 0x87AC, D_825087AC }, // D_825087AC
-    { 0x825087B0, 0x4, 1, 10, 15, 0, 0x87B0, D_825087B0 }, // D_825087B0
-    { 0x825087B4, 0x4, 1, 10, 15, 0, 0x87B4, D_825087B4 }, // D_825087B4
-    { 0x825087B8, 0x4, 1, 10, 15, 0, 0x87B8, D_825087B8 }, // D_825087B8
-    { 0x825087BC, 0x4, 2, 7, 15, 0, 0x87BC, D_825087BC }, // D_825087BC
-    { 0x825087E0, 0x4, 1, 10, 15, 0, 0x87E0, D_825087E0 }, // D_825087E0
-    { 0x825087E4, 0xC, 3, 10, 15, 0, 0x87E4, D_825087E4 }, // D_825087E4
-    { 0x825087F0, 0x10, 4, 16, 15, 0, 0x87F0, D_825087F0 }, // D_825087F0
-    { 0x82508800, 0x4, 1, 10, 15, 0, 0x8800, D_82508800 }, // D_82508800
-    { 0x82508804, 0x4, 1, 10, 15, 0, 0x8804, D_82508804 }, // D_82508804
-    { 0x82508808, 0x4, 1, 10, 15, 0, 0x8808, D_82508808 }, // D_82508808
-    { 0x8250880C, 0x4, 1, 10, 15, 0, 0x880C, D_8250880C }, // D_8250880C
-    { 0x82508810, 0x4, 1, 10, 15, 0, 0x8810, D_82508810 }, // D_82508810
-    { 0x82508814, 0x14, 5, 10, 15, 0, 0x8814, D_82508814 }, // D_82508814
-    { 0x82508828, 0x28, 20, 7, 15, 0, 0x8828, D_82508828 }, // D_82508828
-    { 0x82508D00, 0x4, 1, 10, 15, 0, 0x8D00, D_82508D00 }, // D_82508D00
+    { 0x8250879C, 0x4, 1, 6, 15, 0, 0x879C, D_8250879C }, // D_8250879C
+    { 0x825087A0, 0x4, 1, 6, 15, 0, 0x87A0, D_825087A0 }, // D_825087A0
+    { 0x825087A4, 0x4, 1, 6, 15, 0, 0x87A4, D_825087A4 }, // D_825087A4
+    { 0x825087A8, 0x4, 1, 6, 15, 0, 0x87A8, D_825087A8 }, // D_825087A8
+    { 0x825087AC, 0x4, 1, 6, 15, 0, 0x87AC, D_825087AC }, // D_825087AC
+    { 0x825087B0, 0x4, 1, 6, 15, 0, 0x87B0, D_825087B0 }, // D_825087B0
+    { 0x825087B4, 0x4, 1, 6, 15, 0, 0x87B4, D_825087B4 }, // D_825087B4
+    { 0x825087B8, 0x4, 1, 6, 15, 0, 0x87B8, D_825087B8 }, // D_825087B8
+    { 0x825087BC, 0x4, 2, 3, 15, 0, 0x87BC, D_825087BC }, // D_825087BC
+    { 0x825087E0, 0x4, 1, 6, 15, 0, 0x87E0, D_825087E0 }, // D_825087E0
+    { 0x825087E4, 0xC, 3, 6, 15, 0, 0x87E4, D_825087E4 }, // D_825087E4
+    { 0x825087F0, 0x10, 4, 12, 15, 0, 0x87F0, D_825087F0 }, // D_825087F0
+    { 0x82508800, 0x4, 1, 6, 15, 0, 0x8800, D_82508800 }, // D_82508800
+    { 0x82508804, 0x4, 1, 6, 15, 0, 0x8804, D_82508804 }, // D_82508804
+    { 0x82508808, 0x4, 1, 6, 15, 0, 0x8808, D_82508808 }, // D_82508808
+    { 0x8250880C, 0x4, 1, 6, 15, 0, 0x880C, D_8250880C }, // D_8250880C
+    { 0x82508810, 0x4, 1, 6, 15, 0, 0x8810, D_82508810 }, // D_82508810
+    { 0x82508814, 0x14, 5, 6, 15, 0, 0x8814, D_82508814 }, // D_82508814
+    { 0x82508828, 0x28, 20, 3, 15, 0, 0x8828, D_82508828 }, // D_82508828
+    { 0x82508D00, 0x4, 1, 6, 15, 0, 0x8D00, D_82508D00 }, // D_82508D00
     { 0x82508D04, 0x4, 4, 0, 15, 0, 0x8D04, D_82508D04 }, // D_82508D04
-    { 0x82508D08, 0x4, 1, 10, 15, 0, 0x8D08, D_82508D08 }, // D_82508D08
-    { 0x82508D0E, 0x2, 1, 7, 15, 0, 0x8D0E, D_82508D0E }, // D_82508D0E
+    { 0x82508D08, 0x4, 1, 6, 15, 0, 0x8D08, D_82508D08 }, // D_82508D08
+    { 0x82508D0E, 0x2, 1, 3, 15, 0, 0x8D0E, D_82508D0E }, // D_82508D0E
     { 0x82508D10, 0x25C, 604, 0, 15, 0, 0x8D10, D_82508D10 }, // D_82508D10
-    { 0x82508F6C, 0x2, 1, 7, 15, 0, 0x8F6C, D_82508F6C }, // D_82508F6C
-    { 0x82508F6E, 0x2, 1, 7, 15, 0, 0x8F6E, D_82508F6E }, // D_82508F6E
-    { 0x82508F70, 0x2, 1, 7, 15, 0, 0x8F70, D_82508F70 }, // D_82508F70
-    { 0x82508F72, 0x2, 1, 7, 15, 0, 0x8F72, D_82508F72 }, // D_82508F72
-    { 0x82508F74, 0x6, 3, 7, 15, 0, 0x8F74, D_82508F74 }, // D_82508F74
-    { 0x82508F7A, 0x2, 1, 7, 15, 0, 0x8F7A, D_82508F7A }, // D_82508F7A
-    { 0x82508F7E, 0x2, 1, 7, 15, 0, 0x8F7E, D_82508F7E }, // D_82508F7E
-    { 0x82508F80, 0x4, 1, 10, 15, 0, 0x8F80, D_82508F80 }, // D_82508F80
-    { 0x82508F84, 0x4, 1, 17, 15, 0, 0x8F84, D_82508F84 }, // D_82508F84
-    { 0x82508F88, 0x2, 1, 18, 15, 0, 0x8F88, D_82508F88 }, // D_82508F88
-    { 0x82508F8A, 0x2, 1, 18, 15, 0, 0x8F8A, D_82508F8A }, // D_82508F8A
-    { 0x82508F8C, 0x6, 3, 7, 15, 0, 0x8F8C, D_82508F8C }, // D_82508F8C
-    { 0x82508F92, 0x2, 1, 7, 15, 0, 0x8F92, D_82508F92 }, // D_82508F92
-    { 0x82508F94, 0x2, 1, 7, 15, 0, 0x8F94, D_82508F94 }, // D_82508F94
-    { 0x82508F96, 0x2, 1, 7, 15, 0, 0x8F96, D_82508F96 }, // D_82508F96
-    { 0x82508F98, 0x4, 2, 7, 15, 0, 0x8F98, D_82508F98 }, // D_82508F98
-    { 0x82508F9C, 0x8, 2, 10, 15, 0, 0x8F9C, D_82508F9C }, // D_82508F9C
-    { 0x82508FA4, 0x8, 2, 15, 15, 0, 0x8FA4, D_82508FA4 }, // D_82508FA4
-    { 0x82508FAC, 0x20, 8, 15, 15, 0, 0x8FAC, D_82508FAC }, // D_82508FAC
+    { 0x82508F6C, 0x2, 1, 3, 15, 0, 0x8F6C, D_82508F6C }, // D_82508F6C
+    { 0x82508F6E, 0x2, 1, 3, 15, 0, 0x8F6E, D_82508F6E }, // D_82508F6E
+    { 0x82508F70, 0x2, 1, 3, 15, 0, 0x8F70, D_82508F70 }, // D_82508F70
+    { 0x82508F72, 0x2, 1, 3, 15, 0, 0x8F72, D_82508F72 }, // D_82508F72
+    { 0x82508F74, 0x6, 3, 3, 15, 0, 0x8F74, D_82508F74 }, // D_82508F74
+    { 0x82508F7A, 0x2, 1, 3, 15, 0, 0x8F7A, D_82508F7A }, // D_82508F7A
+    { 0x82508F7E, 0x2, 1, 3, 15, 0, 0x8F7E, D_82508F7E }, // D_82508F7E
+    { 0x82508F80, 0x4, 1, 6, 15, 0, 0x8F80, D_82508F80 }, // D_82508F80
+    { 0x82508F84, 0x4, 1, 13, 15, 0, 0x8F84, D_82508F84 }, // D_82508F84
+    { 0x82508F88, 0x2, 1, 14, 15, 0, 0x8F88, D_82508F88 }, // D_82508F88
+    { 0x82508F8A, 0x2, 1, 14, 15, 0, 0x8F8A, D_82508F8A }, // D_82508F8A
+    { 0x82508F8C, 0x6, 3, 3, 15, 0, 0x8F8C, D_82508F8C }, // D_82508F8C
+    { 0x82508F92, 0x2, 1, 3, 15, 0, 0x8F92, D_82508F92 }, // D_82508F92
+    { 0x82508F94, 0x2, 1, 3, 15, 0, 0x8F94, D_82508F94 }, // D_82508F94
+    { 0x82508F96, 0x2, 1, 3, 15, 0, 0x8F96, D_82508F96 }, // D_82508F96
+    { 0x82508F98, 0x4, 2, 3, 15, 0, 0x8F98, D_82508F98 }, // D_82508F98
+    { 0x82508F9C, 0x8, 2, 6, 15, 0, 0x8F9C, D_82508F9C }, // D_82508F9C
+    { 0x82508FA4, 0x8, 2, 11, 15, 0, 0x8FA4, D_82508FA4 }, // D_82508FA4
+    { 0x82508FAC, 0x20, 8, 11, 15, 0, 0x8FAC, D_82508FAC }, // D_82508FAC
     { 0x82508FCC, 0x24, 36, 0, 15, 0, 0x8FCC, D_82508FCC }, // D_82508FCC
-    { 0x82508FF0, 0x68C, 1, 159, 15, 0, 0x8FF0, D_82508FF0 }, // D_82508FF0
-    { 0x82509680, 0x4, 2, 7, 15, 0, 0x9680, D_82509680 }, // D_82509680
-    { 0x82509684, 0x2, 1, 18, 15, 0, 0x9684, D_82509684 }, // D_82509684
-    { 0x82509686, 0xCBA, 1629, 7, 15, 0, 0x9686, D_82509686 }, // D_82509686
+    { 0x82508FF0, 0x68C, 1, 157, 15, 0, 0x8FF0, D_82508FF0 }, // D_82508FF0
+    { 0x82509680, 0x4, 2, 3, 15, 0, 0x9680, D_82509680 }, // D_82509680
+    { 0x82509684, 0x2, 1, 14, 15, 0, 0x9684, D_82509684 }, // D_82509684
+    { 0x82509686, 0xCBA, 1629, 3, 15, 0, 0x9686, D_82509686 }, // D_82509686
     { 0x82600000, 0x20, 32, 0, 14, 0, 0x0, D_82600000 }, // D_82600000
-    { 0x82615324, 0xC, 3, 153, 14, 0, 0x15324, D_82615324 }, // D_82615324
-    { 0x82615340, 0x4, 1, 155, 14, 0, 0x15340, D_82615340 }, // D_82615340
-    { 0x82615344, 0x4, 1, 10, 14, 0, 0x15344, D_82615344 }, // D_82615344
-    { 0x82615348, 0x28, 10, 10, 14, 0, 0x15348, D_82615348 }, // D_82615348
-    { 0x82615370, 0x4, 1, 155, 14, 0, 0x15370, D_82615370 }, // D_82615370
-    { 0x82615374, 0x4, 1, 10, 14, 0, 0x15374, D_82615374 }, // D_82615374
-    { 0x82615378, 0xC, 3, 10, 14, 0, 0x15378, D_82615378 }, // D_82615378
-    { 0x82615384, 0xC, 3, 10, 14, 0, 0x15384, D_82615384 }, // D_82615384
-    { 0x82615390, 0x10, 4, 10, 14, 0, 0x15390, D_82615390 }, // D_82615390
-    { 0x826153A0, 0x10, 4, 10, 14, 0, 0x153A0, D_826153A0 }, // D_826153A0
-    { 0x826153B0, 0x8, 1, 157, 14, 0, 0x153B0, D_826153B0 }, // D_826153B0
-    { 0x826153B8, 0x8, 1, 157, 14, 0, 0x153B8, D_826153B8 }, // D_826153B8
-    { 0x826153C0, 0x4, 1, 10, 14, 0, 0x153C0, D_826153C0 }, // D_826153C0
-    { 0x826153C4, 0x4, 1, 10, 14, 0, 0x153C4, D_826153C4 }, // D_826153C4
-    { 0x826153C8, 0x4, 1, 10, 14, 0, 0x153C8, D_826153C8 }, // D_826153C8
-    { 0x826153CC, 0x4, 1, 10, 14, 0, 0x153CC, D_826153CC }, // D_826153CC
-    { 0x826153D0, 0x4, 1, 10, 14, 0, 0x153D0, D_826153D0 }, // D_826153D0
-    { 0x826153D4, 0x4, 1, 10, 14, 0, 0x153D4, D_826153D4 }, // D_826153D4
-    { 0x826153D8, 0x4, 1, 10, 14, 0, 0x153D8, D_826153D8 }, // D_826153D8
-    { 0x826153DC, 0x4, 1, 10, 14, 0, 0x153DC, D_826153DC }, // D_826153DC
+    { 0x82615324, 0xC, 3, 151, 14, 0, 0x15324, D_82615324 }, // D_82615324
+    { 0x82615340, 0x4, 1, 153, 14, 0, 0x15340, D_82615340 }, // D_82615340
+    { 0x82615344, 0x4, 1, 6, 14, 0, 0x15344, D_82615344 }, // D_82615344
+    { 0x82615348, 0x28, 10, 6, 14, 0, 0x15348, D_82615348 }, // D_82615348
+    { 0x82615370, 0x4, 1, 153, 14, 0, 0x15370, D_82615370 }, // D_82615370
+    { 0x82615374, 0x4, 1, 6, 14, 0, 0x15374, D_82615374 }, // D_82615374
+    { 0x82615378, 0xC, 3, 6, 14, 0, 0x15378, D_82615378 }, // D_82615378
+    { 0x82615384, 0xC, 3, 6, 14, 0, 0x15384, D_82615384 }, // D_82615384
+    { 0x82615390, 0x10, 4, 6, 14, 0, 0x15390, D_82615390 }, // D_82615390
+    { 0x826153A0, 0x10, 4, 6, 14, 0, 0x153A0, D_826153A0 }, // D_826153A0
+    { 0x826153B0, 0x8, 1, 155, 14, 0, 0x153B0, D_826153B0 }, // D_826153B0
+    { 0x826153B8, 0x8, 1, 155, 14, 0, 0x153B8, D_826153B8 }, // D_826153B8
+    { 0x826153C0, 0x4, 1, 6, 14, 0, 0x153C0, D_826153C0 }, // D_826153C0
+    { 0x826153C4, 0x4, 1, 6, 14, 0, 0x153C4, D_826153C4 }, // D_826153C4
+    { 0x826153C8, 0x4, 1, 6, 14, 0, 0x153C8, D_826153C8 }, // D_826153C8
+    { 0x826153CC, 0x4, 1, 6, 14, 0, 0x153CC, D_826153CC }, // D_826153CC
+    { 0x826153D0, 0x4, 1, 6, 14, 0, 0x153D0, D_826153D0 }, // D_826153D0
+    { 0x826153D4, 0x4, 1, 6, 14, 0, 0x153D4, D_826153D4 }, // D_826153D4
+    { 0x826153D8, 0x4, 1, 6, 14, 0, 0x153D8, D_826153D8 }, // D_826153D8
+    { 0x826153DC, 0x4, 1, 6, 14, 0, 0x153DC, D_826153DC }, // D_826153DC
     { 0x826153E0, 0x124, 292, 0, 14, 0, 0x153E0, D_826153E0 }, // D_826153E0
-    { 0x82615504, 0x18, 12, 7, 14, 0, 0x15504, D_82615504 }, // D_82615504
+    { 0x82615504, 0x18, 12, 3, 14, 0, 0x15504, D_82615504 }, // D_82615504
     { 0x8261551C, 0x10, 16, 0, 14, 0, 0x1551C, D_8261551C }, // D_8261551C
-    { 0x8261552C, 0x6, 3, 7, 14, 0, 0x1552C, D_8261552C }, // D_8261552C
-    { 0x82615532, 0x1E, 15, 7, 14, 0, 0x15532, D_82615532 }, // D_82615532
-    { 0x82615550, 0xC, 6, 7, 14, 0, 0x15550, D_82615550 }, // D_82615550
-    { 0x8261555C, 0xC, 6, 7, 14, 0, 0x1555C, D_8261555C }, // D_8261555C
-    { 0x82615568, 0x18, 12, 7, 14, 0, 0x15568, D_82615568 }, // D_82615568
-    { 0x82615580, 0x18, 12, 7, 14, 0, 0x15580, D_82615580 }, // D_82615580
-    { 0x82615598, 0xC, 6, 7, 14, 0, 0x15598, D_82615598 }, // D_82615598
-    { 0x826155A4, 0xC, 6, 7, 14, 0, 0x155A4, D_826155A4 }, // D_826155A4
-    { 0x826155F4, 0x4, 1, 10, 14, 0, 0x155F4, D_826155F4 }, // D_826155F4
-    { 0x826155F8, 0x4, 1, 10, 14, 0, 0x155F8, D_826155F8 }, // D_826155F8
-    { 0x826155FC, 0x4, 1, 10, 14, 0, 0x155FC, D_826155FC }, // D_826155FC
-    { 0x82615600, 0x4, 1, 10, 14, 0, 0x15600, D_82615600 }, // D_82615600
-    { 0x82615604, 0x4, 1, 10, 14, 0, 0x15604, D_82615604 }, // D_82615604
+    { 0x8261552C, 0x6, 3, 3, 14, 0, 0x1552C, D_8261552C }, // D_8261552C
+    { 0x82615532, 0x1E, 15, 3, 14, 0, 0x15532, D_82615532 }, // D_82615532
+    { 0x82615550, 0xC, 6, 3, 14, 0, 0x15550, D_82615550 }, // D_82615550
+    { 0x8261555C, 0xC, 6, 3, 14, 0, 0x1555C, D_8261555C }, // D_8261555C
+    { 0x82615568, 0x18, 12, 3, 14, 0, 0x15568, D_82615568 }, // D_82615568
+    { 0x82615580, 0x18, 12, 3, 14, 0, 0x15580, D_82615580 }, // D_82615580
+    { 0x82615598, 0xC, 6, 3, 14, 0, 0x15598, D_82615598 }, // D_82615598
+    { 0x826155A4, 0xC, 6, 3, 14, 0, 0x155A4, D_826155A4 }, // D_826155A4
+    { 0x826155F4, 0x4, 1, 6, 14, 0, 0x155F4, D_826155F4 }, // D_826155F4
+    { 0x826155F8, 0x4, 1, 6, 14, 0, 0x155F8, D_826155F8 }, // D_826155F8
+    { 0x826155FC, 0x4, 1, 6, 14, 0, 0x155FC, D_826155FC }, // D_826155FC
+    { 0x82615600, 0x4, 1, 6, 14, 0, 0x15600, D_82615600 }, // D_82615600
+    { 0x82615604, 0x4, 1, 6, 14, 0, 0x15604, D_82615604 }, // D_82615604
     { 0x82615608, 0x3B, 59, 0, 14, 0, 0x15608, D_82615608 }, // D_82615608
     { 0x82615644, 0x1B, 27, 0, 14, 0, 0x15644, D_82615644 }, // D_82615644
     { 0x82615660, 0x48, 72, 0, 14, 0, 0x15660, D_82615660 }, // D_82615660
-    { 0x826156A8, 0x10, 8, 7, 14, 0, 0x156A8, D_826156A8 }, // D_826156A8
-    { 0x826156B8, 0x3, 1, 137, 14, 0, 0x156B8, D_826156B8 }, // D_826156B8
-    { 0x826156BC, 0x3, 1, 137, 14, 0, 0x156BC, D_826156BC }, // D_826156BC
-    { 0x826156C0, 0x4, 2, 7, 14, 0, 0x156C0, D_826156C0 }, // D_826156C0
-    { 0x826156C4, 0x4, 2, 7, 14, 0, 0x156C4, D_826156C4 }, // D_826156C4
+    { 0x826156A8, 0x10, 8, 3, 14, 0, 0x156A8, D_826156A8 }, // D_826156A8
+    { 0x826156B8, 0x3, 1, 135, 14, 0, 0x156B8, D_826156B8 }, // D_826156B8
+    { 0x826156BC, 0x3, 1, 135, 14, 0, 0x156BC, D_826156BC }, // D_826156BC
+    { 0x826156C0, 0x4, 2, 3, 14, 0, 0x156C0, D_826156C0 }, // D_826156C0
+    { 0x826156C4, 0x4, 2, 3, 14, 0, 0x156C4, D_826156C4 }, // D_826156C4
     { 0x826156C8, 0x8, 8, 0, 14, 0, 0x156C8, D_826156C8 }, // D_826156C8
-    { 0x826156D0, 0x4, 2, 7, 14, 0, 0x156D0, D_826156D0 }, // D_826156D0
-    { 0x826156D4, 0x4, 2, 7, 14, 0, 0x156D4, D_826156D4 }, // D_826156D4
-    { 0x826156D8, 0x4, 2, 7, 14, 0, 0x156D8, D_826156D8 }, // D_826156D8
-    { 0x826156DC, 0x4, 2, 7, 14, 0, 0x156DC, D_826156DC }, // D_826156DC
-    { 0x826156E0, 0x4, 2, 7, 14, 0, 0x156E0, D_826156E0 }, // D_826156E0
-    { 0x826156E4, 0x4, 2, 7, 14, 0, 0x156E4, D_826156E4 }, // D_826156E4
-    { 0x826156E8, 0x4, 2, 7, 14, 0, 0x156E8, D_826156E8 }, // D_826156E8
-    { 0x826156EC, 0x4, 2, 7, 14, 0, 0x156EC, D_826156EC }, // D_826156EC
+    { 0x826156D0, 0x4, 2, 3, 14, 0, 0x156D0, D_826156D0 }, // D_826156D0
+    { 0x826156D4, 0x4, 2, 3, 14, 0, 0x156D4, D_826156D4 }, // D_826156D4
+    { 0x826156D8, 0x4, 2, 3, 14, 0, 0x156D8, D_826156D8 }, // D_826156D8
+    { 0x826156DC, 0x4, 2, 3, 14, 0, 0x156DC, D_826156DC }, // D_826156DC
+    { 0x826156E0, 0x4, 2, 3, 14, 0, 0x156E0, D_826156E0 }, // D_826156E0
+    { 0x826156E4, 0x4, 2, 3, 14, 0, 0x156E4, D_826156E4 }, // D_826156E4
+    { 0x826156E8, 0x4, 2, 3, 14, 0, 0x156E8, D_826156E8 }, // D_826156E8
+    { 0x826156EC, 0x4, 2, 3, 14, 0, 0x156EC, D_826156EC }, // D_826156EC
     { 0x826156F0, 0xC, 12, 0, 14, 0, 0x156F0, D_826156F0 }, // D_826156F0
-    { 0x82615708, 0x4, 2, 7, 14, 0, 0x15708, D_82615708 }, // D_82615708
-    { 0x8261570C, 0x4, 2, 7, 14, 0, 0x1570C, D_8261570C }, // D_8261570C
-    { 0x82615710, 0x4, 2, 7, 14, 0, 0x15710, D_82615710 }, // D_82615710
-    { 0x82615714, 0x4, 2, 7, 14, 0, 0x15714, D_82615714 }, // D_82615714
-    { 0x82615718, 0x4, 2, 7, 14, 0, 0x15718, D_82615718 }, // D_82615718
-    { 0x8261571C, 0x4, 2, 7, 14, 0, 0x1571C, D_8261571C }, // D_8261571C
+    { 0x82615708, 0x4, 2, 3, 14, 0, 0x15708, D_82615708 }, // D_82615708
+    { 0x8261570C, 0x4, 2, 3, 14, 0, 0x1570C, D_8261570C }, // D_8261570C
+    { 0x82615710, 0x4, 2, 3, 14, 0, 0x15710, D_82615710 }, // D_82615710
+    { 0x82615714, 0x4, 2, 3, 14, 0, 0x15714, D_82615714 }, // D_82615714
+    { 0x82615718, 0x4, 2, 3, 14, 0, 0x15718, D_82615718 }, // D_82615718
+    { 0x8261571C, 0x4, 2, 3, 14, 0, 0x1571C, D_8261571C }, // D_8261571C
     { 0x82615720, 0x3C, 60, 0, 14, 0, 0x15720, D_82615720 }, // D_82615720
-    { 0x8261575C, 0x4, 2, 7, 14, 0, 0x1575C, D_8261575C }, // D_8261575C
-    { 0x82615760, 0x4, 2, 7, 14, 0, 0x15760, D_82615760 }, // D_82615760
-    { 0x82615764, 0x4, 2, 7, 14, 0, 0x15764, D_82615764 }, // D_82615764
-    { 0x82615768, 0x4, 1, 10, 14, 0, 0x15768, D_82615768 }, // D_82615768
-    { 0x8261576C, 0x4, 1, 10, 14, 0, 0x1576C, D_8261576C }, // D_8261576C
-    { 0x82615770, 0x4, 1, 10, 14, 0, 0x15770, D_82615770 }, // D_82615770
-    { 0x82615774, 0x4, 1, 10, 14, 0, 0x15774, D_82615774 }, // D_82615774
-    { 0x82615778, 0x4, 1, 10, 14, 0, 0x15778, D_82615778 }, // D_82615778
-    { 0x82615794, 0x4, 1, 10, 14, 0, 0x15794, D_82615794 }, // D_82615794
-    { 0x82615798, 0x4, 1, 10, 14, 0, 0x15798, D_82615798 }, // D_82615798
-    { 0x8261579C, 0xC, 3, 10, 14, 0, 0x1579C, D_8261579C }, // D_8261579C
-    { 0x826157A8, 0x4, 2, 7, 14, 0, 0x157A8, D_826157A8 }, // D_826157A8
-    { 0x826157AC, 0x4, 2, 7, 14, 0, 0x157AC, D_826157AC }, // D_826157AC
-    { 0x826157B0, 0x8, 4, 7, 14, 0, 0x157B0, D_826157B0 }, // D_826157B0
-    { 0x826157B8, 0x18, 12, 7, 14, 0, 0x157B8, D_826157B8 }, // D_826157B8
+    { 0x8261575C, 0x4, 2, 3, 14, 0, 0x1575C, D_8261575C }, // D_8261575C
+    { 0x82615760, 0x4, 2, 3, 14, 0, 0x15760, D_82615760 }, // D_82615760
+    { 0x82615764, 0x4, 2, 3, 14, 0, 0x15764, D_82615764 }, // D_82615764
+    { 0x82615768, 0x4, 1, 6, 14, 0, 0x15768, D_82615768 }, // D_82615768
+    { 0x8261576C, 0x4, 1, 6, 14, 0, 0x1576C, D_8261576C }, // D_8261576C
+    { 0x82615770, 0x4, 1, 6, 14, 0, 0x15770, D_82615770 }, // D_82615770
+    { 0x82615774, 0x4, 1, 6, 14, 0, 0x15774, D_82615774 }, // D_82615774
+    { 0x82615778, 0x4, 1, 6, 14, 0, 0x15778, D_82615778 }, // D_82615778
+    { 0x82615794, 0x4, 1, 6, 14, 0, 0x15794, D_82615794 }, // D_82615794
+    { 0x82615798, 0x4, 1, 6, 14, 0, 0x15798, D_82615798 }, // D_82615798
+    { 0x8261579C, 0xC, 3, 6, 14, 0, 0x1579C, D_8261579C }, // D_8261579C
+    { 0x826157A8, 0x4, 2, 3, 14, 0, 0x157A8, D_826157A8 }, // D_826157A8
+    { 0x826157AC, 0x4, 2, 3, 14, 0, 0x157AC, D_826157AC }, // D_826157AC
+    { 0x826157B0, 0x8, 4, 3, 14, 0, 0x157B0, D_826157B0 }, // D_826157B0
+    { 0x826157B8, 0x18, 12, 3, 14, 0, 0x157B8, D_826157B8 }, // D_826157B8
     { 0x826157D0, 0xC18, 3096, 0, 14, 0, 0x157D0, D_826157D0 }, // D_826157D0
-    { 0x826163E8, 0x40A0, 8, 158, 14, 0, 0x163E8, D_826163E8 }, // D_826163E8
-    { 0x8261A488, 0x814, 1, 158, 14, 1, 0x0, D_8261A488 }, // D_8261A488
-    { 0x8261DA4C, 0x2, 1, 7, 14, 1, 0x0, D_8261DA4C }, // D_8261DA4C
-    { 0x8261DA4E, 0x22, 17, 7, 14, 1, 0x0, D_8261DA4E }, // D_8261DA4E
+    { 0x826163E8, 0x40A0, 8, 156, 14, 0, 0x163E8, D_826163E8 }, // D_826163E8
+    { 0x8261A488, 0x814, 1, 156, 14, 1, 0x0, D_8261A488 }, // D_8261A488
+    { 0x8261DA4C, 0x2, 1, 3, 14, 1, 0x0, D_8261DA4C }, // D_8261DA4C
+    { 0x8261DA4E, 0x22, 17, 3, 14, 1, 0x0, D_8261DA4E }, // D_8261DA4E
     { 0x82700000, 0x20, 32, 0, 16, 0, 0x0, D_82700000 }, // D_82700000
-    { 0x827031B0, 0x4, 1, 10, 16, 0, 0x31B0, D_827031B0 }, // D_827031B0
-    { 0x827031B4, 0x4, 1, 10, 16, 0, 0x31B4, D_827031B4 }, // D_827031B4
+    { 0x827031B0, 0x4, 1, 6, 16, 0, 0x31B0, D_827031B0 }, // D_827031B0
+    { 0x827031B4, 0x4, 1, 6, 16, 0, 0x31B4, D_827031B4 }, // D_827031B4
     { 0x827031B8, 0x4, 1, 2, 16, 0, 0x31B8, D_827031B8 }, // D_827031B8
-    { 0x827031BC, 0x4, 1, 10, 16, 0, 0x31BC, D_827031BC }, // D_827031BC
-    { 0x827031C0, 0x4, 1, 15, 16, 0, 0x31C0, D_827031C0 }, // D_827031C0
-    { 0x827031C4, 0x4, 1, 162, 16, 0, 0x31C4, D_827031C4 }, // D_827031C4
-    { 0x827031C8, 0x4, 1, 10, 16, 0, 0x31C8, D_827031C8 }, // D_827031C8
+    { 0x827031BC, 0x4, 1, 6, 16, 0, 0x31BC, D_827031BC }, // D_827031BC
+    { 0x827031C0, 0x4, 1, 11, 16, 0, 0x31C0, D_827031C0 }, // D_827031C0
+    { 0x827031C4, 0x4, 1, 160, 16, 0, 0x31C4, D_827031C4 }, // D_827031C4
+    { 0x827031C8, 0x4, 1, 6, 16, 0, 0x31C8, D_827031C8 }, // D_827031C8
     { 0x827031CC, 0x84, 132, 0, 16, 0, 0x31CC, D_827031CC }, // D_827031CC
-    { 0x82703250, 0x8, 1, 14, 16, 0, 0x3250, D_82703250 }, // D_82703250
-    { 0x82703280, 0xA, 1, 164, 16, 0, 0x3280, D_82703280 }, // D_82703280
+    { 0x82703250, 0x8, 1, 10, 16, 0, 0x3250, D_82703250 }, // D_82703250
+    { 0x82703280, 0xA, 1, 162, 16, 0, 0x3280, D_82703280 }, // D_82703280
     { 0x8270329C, 0x14, 5, 2, 16, 0, 0x329C, D_8270329C }, // D_8270329C
     { 0x827032C0, 0x18, 24, 0, 16, 0, 0x32C0, D_827032C0 }, // D_827032C0
-    { 0x827032D8, 0xA, 1, 165, 16, 0, 0x32D8, D_827032D8 }, // D_827032D8
-    { 0x827032E4, 0x4, 1, 10, 16, 0, 0x32E4, D_827032E4 }, // D_827032E4
-    { 0x827032E8, 0x6, 1, 166, 16, 0, 0x32E8, D_827032E8 }, // D_827032E8
-    { 0x827032F0, 0x50, 20, 19, 16, 0, 0x32F0, D_827032F0 }, // D_827032F0
+    { 0x827032D8, 0xA, 1, 163, 16, 0, 0x32D8, D_827032D8 }, // D_827032D8
+    { 0x827032E4, 0x4, 1, 6, 16, 0, 0x32E4, D_827032E4 }, // D_827032E4
+    { 0x827032E8, 0x6, 1, 164, 16, 0, 0x32E8, D_827032E8 }, // D_827032E8
+    { 0x827032F0, 0x50, 20, 15, 16, 0, 0x32F0, D_827032F0 }, // D_827032F0
     { 0x82703340, 0x18, 24, 0, 16, 0, 0x3340, D_82703340 }, // D_82703340
-    { 0x82703358, 0x8, 2, 15, 16, 0, 0x3358, D_82703358 }, // D_82703358
+    { 0x82703358, 0x8, 2, 11, 16, 0, 0x3358, D_82703358 }, // D_82703358
     { 0x82703360, 0x22, 34, 0, 16, 0, 0x3360, D_82703360 }, // D_82703360
-    { 0x82703382, 0x2, 1, 7, 16, 0, 0x3382, D_82703382 }, // D_82703382
-    { 0x82703384, 0x144, 81, 10, 16, 0, 0x3384, D_82703384 }, // D_82703384
-    { 0x827034E0, 0x2B4, 1, 167, 16, 0, 0x34E0, D_827034E0 }, // D_827034E0
+    { 0x82703382, 0x2, 1, 3, 16, 0, 0x3382, D_82703382 }, // D_82703382
+    { 0x82703384, 0x144, 81, 6, 16, 0, 0x3384, D_82703384 }, // D_82703384
+    { 0x827034E0, 0x2B4, 1, 165, 16, 0, 0x34E0, D_827034E0 }, // D_827034E0
     { 0x82800000, 0x20, 32, 0, 3, 0, 0x0, D_82800000 }, // D_82800000
-    { 0x82802830, 0x4, 1, 19, 3, 0, 0x2830, D_82802830 }, // D_82802830
+    { 0x82802830, 0x4, 1, 15, 3, 0, 0x2830, D_82802830 }, // D_82802830
     { 0x82802834, 0x8, 8, 0, 3, 0, 0x2834, D_82802834 }, // D_82802834
-    { 0x8280283C, 0x4, 1, 19, 3, 0, 0x283C, D_8280283C }, // D_8280283C
-    { 0x82802840, 0x4, 1, 19, 3, 0, 0x2840, D_82802840 }, // D_82802840
-    { 0x82802844, 0x6, 2, 125, 3, 0, 0x2844, D_82802844 }, // D_82802844
-    { 0x8280284C, 0x6, 2, 125, 3, 0, 0x284C, D_8280284C }, // D_8280284C
-    { 0x82802854, 0x4, 1, 19, 3, 0, 0x2854, D_82802854 }, // D_82802854
-    { 0x82802858, 0x4, 1, 19, 3, 0, 0x2858, D_82802858 }, // D_82802858
+    { 0x8280283C, 0x4, 1, 15, 3, 0, 0x283C, D_8280283C }, // D_8280283C
+    { 0x82802840, 0x4, 1, 15, 3, 0, 0x2840, D_82802840 }, // D_82802840
+    { 0x82802844, 0x6, 2, 123, 3, 0, 0x2844, D_82802844 }, // D_82802844
+    { 0x8280284C, 0x6, 2, 123, 3, 0, 0x284C, D_8280284C }, // D_8280284C
+    { 0x82802854, 0x4, 1, 15, 3, 0, 0x2854, D_82802854 }, // D_82802854
+    { 0x82802858, 0x4, 1, 15, 3, 0, 0x2858, D_82802858 }, // D_82802858
     { 0x8280285C, 0x34, 52, 0, 3, 0, 0x285C, D_8280285C }, // D_8280285C
-    { 0x82802890, 0x20, 2, 126, 3, 0, 0x2890, D_82802890 }, // D_82802890
+    { 0x82802890, 0x20, 2, 124, 3, 0, 0x2890, D_82802890 }, // D_82802890
     { 0x828028B0, 0x10, 16, 0, 3, 0, 0x28B0, D_828028B0 }, // D_828028B0
-    { 0x828028C0, 0x14, 5, 128, 3, 0, 0x28C0, D_828028C0 }, // D_828028C0
-    { 0x828028D4, 0x20, 1, 129, 3, 0, 0x28D4, D_828028D4 }, // D_828028D4
-    { 0x828028F4, 0x20, 2, 126, 3, 0, 0x28F4, D_828028F4 }, // D_828028F4
+    { 0x828028C0, 0x14, 5, 126, 3, 0, 0x28C0, D_828028C0 }, // D_828028C0
+    { 0x828028D4, 0x20, 1, 127, 3, 0, 0x28D4, D_828028D4 }, // D_828028D4
+    { 0x828028F4, 0x20, 2, 124, 3, 0, 0x28F4, D_828028F4 }, // D_828028F4
     { 0x82802914, 0x148, 328, 0, 3, 0, 0x2914, D_82802914 }, // D_82802914
-    { 0x82802A5C, 0x4, 1, 10, 3, 0, 0x2A5C, D_82802A5C }, // D_82802A5C
+    { 0x82802A5C, 0x4, 1, 6, 3, 0, 0x2A5C, D_82802A5C }, // D_82802A5C
     { 0x82900000, 0x20, 32, 0, 66, 0, 0x0, D_82900000 }, // D_82900000
     { 0x82911B00, 0x80, 128, 0, 66, 0, 0x11B00, D_82911B00 }, // D_82911B00
-    { 0x82911B80, 0x1C, 1, 348, 66, 0, 0x11B80, D_82911B80 }, // D_82911B80
+    { 0x82911B80, 0x1C, 1, 346, 66, 0, 0x11B80, D_82911B80 }, // D_82911B80
     { 0x82911C60, 0x1D4, 468, 0, 66, 0, 0x11C60, D_82911C60 }, // D_82911C60
-    { 0x82911E34, 0x4, 1, 10, 66, 0, 0x11E34, D_82911E34 }, // D_82911E34
-    { 0x82911E38, 0x8, 2, 10, 66, 0, 0x11E38, D_82911E38 }, // D_82911E38
-    { 0x82911E40, 0x10, 4, 52, 66, 0, 0x11E40, D_82911E40 }, // D_82911E40
-    { 0x82911E50, 0x120, 8, 349, 66, 0, 0x11E50, D_82911E50 }, // D_82911E50
-    { 0x82911F70, 0x30, 6, 14, 66, 0, 0x11F70, D_82911F70 }, // D_82911F70
-    { 0x82911FA0, 0x10, 4, 10, 66, 0, 0x11FA0, D_82911FA0 }, // D_82911FA0
-    { 0x82911FB0, 0x10, 4, 10, 66, 0, 0x11FB0, D_82911FB0 }, // D_82911FB0
-    { 0x82911FC0, 0x10, 4, 10, 66, 0, 0x11FC0, D_82911FC0 }, // D_82911FC0
-    { 0x82911FD0, 0x4, 1, 19, 66, 0, 0x11FD0, D_82911FD0 }, // D_82911FD0
-    { 0x82911FD4, 0x4, 1, 19, 66, 0, 0x11FD4, D_82911FD4 }, // D_82911FD4
-    { 0x82911FD8, 0x8, 2, 10, 66, 0, 0x11FD8, D_82911FD8 }, // D_82911FD8
+    { 0x82911E34, 0x4, 1, 6, 66, 0, 0x11E34, D_82911E34 }, // D_82911E34
+    { 0x82911E38, 0x8, 2, 6, 66, 0, 0x11E38, D_82911E38 }, // D_82911E38
+    { 0x82911E40, 0x10, 4, 48, 66, 0, 0x11E40, D_82911E40 }, // D_82911E40
+    { 0x82911E50, 0x120, 8, 347, 66, 0, 0x11E50, D_82911E50 }, // D_82911E50
+    { 0x82911F70, 0x30, 6, 10, 66, 0, 0x11F70, D_82911F70 }, // D_82911F70
+    { 0x82911FA0, 0x10, 4, 6, 66, 0, 0x11FA0, D_82911FA0 }, // D_82911FA0
+    { 0x82911FB0, 0x10, 4, 6, 66, 0, 0x11FB0, D_82911FB0 }, // D_82911FB0
+    { 0x82911FC0, 0x10, 4, 6, 66, 0, 0x11FC0, D_82911FC0 }, // D_82911FC0
+    { 0x82911FD0, 0x4, 1, 15, 66, 0, 0x11FD0, D_82911FD0 }, // D_82911FD0
+    { 0x82911FD4, 0x4, 1, 15, 66, 0, 0x11FD4, D_82911FD4 }, // D_82911FD4
+    { 0x82911FD8, 0x8, 2, 6, 66, 0, 0x11FD8, D_82911FD8 }, // D_82911FD8
     { 0x82911FE0, 0xB8, 184, 0, 66, 0, 0x11FE0, D_82911FE0 }, // D_82911FE0
-    { 0x82912098, 0x4, 1, 19, 66, 0, 0x12098, D_82912098 }, // D_82912098
-    { 0x8291209C, 0x4, 1, 19, 66, 0, 0x1209C, D_8291209C }, // D_8291209C
-    { 0x829120A0, 0x4, 1, 19, 66, 0, 0x120A0, D_829120A0 }, // D_829120A0
-    { 0x829120A4, 0x4, 1, 10, 66, 0, 0x120A4, D_829120A4 }, // D_829120A4
-    { 0x829120A8, 0x10, 1, 351, 66, 0, 0x120A8, D_829120A8 }, // D_829120A8
+    { 0x82912098, 0x4, 1, 15, 66, 0, 0x12098, D_82912098 }, // D_82912098
+    { 0x8291209C, 0x4, 1, 15, 66, 0, 0x1209C, D_8291209C }, // D_8291209C
+    { 0x829120A0, 0x4, 1, 15, 66, 0, 0x120A0, D_829120A0 }, // D_829120A0
+    { 0x829120A4, 0x4, 1, 6, 66, 0, 0x120A4, D_829120A4 }, // D_829120A4
+    { 0x829120A8, 0x10, 1, 349, 66, 0, 0x120A8, D_829120A8 }, // D_829120A8
     { 0x829120C0, 0x268, 616, 0, 66, 0, 0x120C0, D_829120C0 }, // D_829120C0
-    { 0x82912328, 0x48, 18, 10, 66, 0, 0x12328, D_82912328 }, // D_82912328
-    { 0x82912370, 0xC, 3, 19, 66, 0, 0x12370, D_82912370 }, // D_82912370
-    { 0x8291237C, 0xC, 3, 19, 66, 0, 0x1237C, D_8291237C }, // D_8291237C
-    { 0x82912388, 0xC, 3, 19, 66, 0, 0x12388, D_82912388 }, // D_82912388
-    { 0x82912394, 0x10, 4, 19, 66, 0, 0x12394, D_82912394 }, // D_82912394
-    { 0x829123A4, 0x10, 4, 19, 66, 0, 0x123A4, D_829123A4 }, // D_829123A4
-    { 0x829123B4, 0xC, 3, 19, 66, 0, 0x123B4, D_829123B4 }, // D_829123B4
-    { 0x829123C0, 0xC, 3, 19, 66, 0, 0x123C0, D_829123C0 }, // D_829123C0
-    { 0x829123CC, 0xC, 3, 19, 66, 0, 0x123CC, D_829123CC }, // D_829123CC
-    { 0x829123D8, 0x10, 4, 19, 66, 0, 0x123D8, D_829123D8 }, // D_829123D8
-    { 0x829123E8, 0x10, 4, 19, 66, 0, 0x123E8, D_829123E8 }, // D_829123E8
-    { 0x829123F8, 0x10, 4, 19, 66, 0, 0x123F8, D_829123F8 }, // D_829123F8
-    { 0x82912408, 0x10, 4, 19, 66, 0, 0x12408, D_82912408 }, // D_82912408
-    { 0x82912418, 0xC, 3, 19, 66, 0, 0x12418, D_82912418 }, // D_82912418
-    { 0x82912424, 0xC, 3, 19, 66, 0, 0x12424, D_82912424 }, // D_82912424
-    { 0x82912430, 0xC, 3, 19, 66, 0, 0x12430, D_82912430 }, // D_82912430
-    { 0x8291243C, 0x10, 4, 19, 66, 0, 0x1243C, D_8291243C }, // D_8291243C
-    { 0x8291244C, 0x10, 4, 19, 66, 0, 0x1244C, D_8291244C }, // D_8291244C
-    { 0x8291245C, 0x10, 4, 19, 66, 0, 0x1245C, D_8291245C }, // D_8291245C
-    { 0x8291246C, 0x10, 4, 19, 66, 0, 0x1246C, D_8291246C }, // D_8291246C
-    { 0x8291247C, 0x10, 4, 19, 66, 0, 0x1247C, D_8291247C }, // D_8291247C
+    { 0x82912328, 0x48, 18, 6, 66, 0, 0x12328, D_82912328 }, // D_82912328
+    { 0x82912370, 0xC, 3, 15, 66, 0, 0x12370, D_82912370 }, // D_82912370
+    { 0x8291237C, 0xC, 3, 15, 66, 0, 0x1237C, D_8291237C }, // D_8291237C
+    { 0x82912388, 0xC, 3, 15, 66, 0, 0x12388, D_82912388 }, // D_82912388
+    { 0x82912394, 0x10, 4, 15, 66, 0, 0x12394, D_82912394 }, // D_82912394
+    { 0x829123A4, 0x10, 4, 15, 66, 0, 0x123A4, D_829123A4 }, // D_829123A4
+    { 0x829123B4, 0xC, 3, 15, 66, 0, 0x123B4, D_829123B4 }, // D_829123B4
+    { 0x829123C0, 0xC, 3, 15, 66, 0, 0x123C0, D_829123C0 }, // D_829123C0
+    { 0x829123CC, 0xC, 3, 15, 66, 0, 0x123CC, D_829123CC }, // D_829123CC
+    { 0x829123D8, 0x10, 4, 15, 66, 0, 0x123D8, D_829123D8 }, // D_829123D8
+    { 0x829123E8, 0x10, 4, 15, 66, 0, 0x123E8, D_829123E8 }, // D_829123E8
+    { 0x829123F8, 0x10, 4, 15, 66, 0, 0x123F8, D_829123F8 }, // D_829123F8
+    { 0x82912408, 0x10, 4, 15, 66, 0, 0x12408, D_82912408 }, // D_82912408
+    { 0x82912418, 0xC, 3, 15, 66, 0, 0x12418, D_82912418 }, // D_82912418
+    { 0x82912424, 0xC, 3, 15, 66, 0, 0x12424, D_82912424 }, // D_82912424
+    { 0x82912430, 0xC, 3, 15, 66, 0, 0x12430, D_82912430 }, // D_82912430
+    { 0x8291243C, 0x10, 4, 15, 66, 0, 0x1243C, D_8291243C }, // D_8291243C
+    { 0x8291244C, 0x10, 4, 15, 66, 0, 0x1244C, D_8291244C }, // D_8291244C
+    { 0x8291245C, 0x10, 4, 15, 66, 0, 0x1245C, D_8291245C }, // D_8291245C
+    { 0x8291246C, 0x10, 4, 15, 66, 0, 0x1246C, D_8291246C }, // D_8291246C
+    { 0x8291247C, 0x10, 4, 15, 66, 0, 0x1247C, D_8291247C }, // D_8291247C
     { 0x8291248C, 0x14, 20, 0, 66, 0, 0x1248C, D_8291248C }, // D_8291248C
-    { 0x829124A0, 0x30, 6, 14, 66, 0, 0x124A0, D_829124A0 }, // D_829124A0
-    { 0x829124D0, 0x8E8, 285, 14, 66, 0, 0x124D0, D_829124D0 }, // D_829124D0
-    { 0x82912DB8, 0xC4, 7, 352, 66, 0, 0x12DB8, D_82912DB8 }, // D_82912DB8
-    { 0x82912E80, 0x90, 36, 15, 66, 0, 0x12E80, D_82912E80 }, // D_82912E80
-    { 0x82912F10, 0x8, 2, 10, 66, 0, 0x12F10, D_82912F10 }, // D_82912F10
-    { 0x82912F18, 0x30, 6, 14, 66, 0, 0x12F18, D_82912F18 }, // D_82912F18
-    { 0x82912F48, 0x38, 7, 14, 66, 0, 0x12F48, D_82912F48 }, // D_82912F48
-    { 0x82912F80, 0x4, 1, 10, 66, 0, 0x12F80, D_82912F80 }, // D_82912F80
+    { 0x829124A0, 0x30, 6, 10, 66, 0, 0x124A0, D_829124A0 }, // D_829124A0
+    { 0x829124D0, 0x8E8, 285, 10, 66, 0, 0x124D0, D_829124D0 }, // D_829124D0
+    { 0x82912DB8, 0xC4, 7, 350, 66, 0, 0x12DB8, D_82912DB8 }, // D_82912DB8
+    { 0x82912E80, 0x90, 36, 11, 66, 0, 0x12E80, D_82912E80 }, // D_82912E80
+    { 0x82912F10, 0x8, 2, 6, 66, 0, 0x12F10, D_82912F10 }, // D_82912F10
+    { 0x82912F18, 0x30, 6, 10, 66, 0, 0x12F18, D_82912F18 }, // D_82912F18
+    { 0x82912F48, 0x38, 7, 10, 66, 0, 0x12F48, D_82912F48 }, // D_82912F48
+    { 0x82912F80, 0x4, 1, 6, 66, 0, 0x12F80, D_82912F80 }, // D_82912F80
     { 0x82912F84, 0x1F4, 500, 0, 66, 0, 0x12F84, D_82912F84 }, // D_82912F84
-    { 0x82913178, 0x54, 42, 18, 66, 0, 0x13178, D_82913178 }, // D_82913178
+    { 0x82913178, 0x54, 42, 14, 66, 0, 0x13178, D_82913178 }, // D_82913178
     { 0x829131CC, 0x64, 100, 0, 66, 0, 0x131CC, D_829131CC }, // D_829131CC
-    { 0x82913784, 0x24, 6, 246, 66, 0, 0x13784, D_82913784 }, // D_82913784
-    { 0x829137A8, 0x38, 28, 7, 66, 0, 0x137A8, D_829137A8 }, // D_829137A8
-    { 0x829137E0, 0x40, 16, 353, 66, 0, 0x137E0, D_829137E0 }, // D_829137E0
-    { 0x82913820, 0x1A0, 26, 354, 66, 0, 0x13820, D_82913820 }, // D_82913820
-    { 0x829139C0, 0x134, 1, 355, 66, 0, 0x139C0, D_829139C0 }, // D_829139C0
-    { 0x829168AC, 0xFC, 21, 37, 66, 0, 0x168AC, D_829168AC }, // D_829168AC
-    { 0x829169A8, 0xFC, 21, 37, 66, 0, 0x169A8, D_829169A8 }, // D_829169A8
-    { 0x82916AA4, 0x10, 4, 19, 66, 0, 0x16AA4, D_82916AA4 }, // D_82916AA4
-    { 0x82916AB4, 0x10, 4, 19, 66, 0, 0x16AB4, D_82916AB4 }, // D_82916AB4
-    { 0x82916AC4, 0x10, 4, 19, 66, 0, 0x16AC4, D_82916AC4 }, // D_82916AC4
-    { 0x82916AD4, 0xC, 3, 19, 66, 0, 0x16AD4, D_82916AD4 }, // D_82916AD4
-    { 0x82916AE0, 0xC, 3, 19, 66, 0, 0x16AE0, D_82916AE0 }, // D_82916AE0
-    { 0x82916AEC, 0xC, 3, 19, 66, 0, 0x16AEC, D_82916AEC }, // D_82916AEC
-    { 0x82916AF8, 0x10, 4, 19, 66, 0, 0x16AF8, D_82916AF8 }, // D_82916AF8
-    { 0x82916B08, 0x10, 4, 19, 66, 0, 0x16B08, D_82916B08 }, // D_82916B08
-    { 0x82916B18, 0x10, 4, 19, 66, 0, 0x16B18, D_82916B18 }, // D_82916B18
-    { 0x82916B28, 0x10, 4, 19, 66, 0, 0x16B28, D_82916B28 }, // D_82916B28
-    { 0x82916B38, 0x10, 4, 19, 66, 0, 0x16B38, D_82916B38 }, // D_82916B38
-    { 0x82916B48, 0xC, 3, 19, 66, 0, 0x16B48, D_82916B48 }, // D_82916B48
-    { 0x82916B54, 0xC, 3, 19, 66, 0, 0x16B54, D_82916B54 }, // D_82916B54
-    { 0x82916B60, 0xC, 3, 19, 66, 0, 0x16B60, D_82916B60 }, // D_82916B60
-    { 0x82916B6C, 0x14, 5, 19, 66, 0, 0x16B6C, D_82916B6C }, // D_82916B6C
-    { 0x82916B80, 0x2E2, 41, 356, 66, 0, 0x16B80, D_82916B80 }, // D_82916B80
-    { 0x82916E64, 0x54, 42, 7, 66, 0, 0x16E64, D_82916E64 }, // D_82916E64
+    { 0x82913784, 0x24, 6, 244, 66, 0, 0x13784, D_82913784 }, // D_82913784
+    { 0x829137A8, 0x38, 28, 3, 66, 0, 0x137A8, D_829137A8 }, // D_829137A8
+    { 0x829137E0, 0x40, 16, 351, 66, 0, 0x137E0, D_829137E0 }, // D_829137E0
+    { 0x82913820, 0x1A0, 26, 352, 66, 0, 0x13820, D_82913820 }, // D_82913820
+    { 0x829139C0, 0x134, 1, 353, 66, 0, 0x139C0, D_829139C0 }, // D_829139C0
+    { 0x829168AC, 0xFC, 21, 33, 66, 0, 0x168AC, D_829168AC }, // D_829168AC
+    { 0x829169A8, 0xFC, 21, 33, 66, 0, 0x169A8, D_829169A8 }, // D_829169A8
+    { 0x82916AA4, 0x10, 4, 15, 66, 0, 0x16AA4, D_82916AA4 }, // D_82916AA4
+    { 0x82916AB4, 0x10, 4, 15, 66, 0, 0x16AB4, D_82916AB4 }, // D_82916AB4
+    { 0x82916AC4, 0x10, 4, 15, 66, 0, 0x16AC4, D_82916AC4 }, // D_82916AC4
+    { 0x82916AD4, 0xC, 3, 15, 66, 0, 0x16AD4, D_82916AD4 }, // D_82916AD4
+    { 0x82916AE0, 0xC, 3, 15, 66, 0, 0x16AE0, D_82916AE0 }, // D_82916AE0
+    { 0x82916AEC, 0xC, 3, 15, 66, 0, 0x16AEC, D_82916AEC }, // D_82916AEC
+    { 0x82916AF8, 0x10, 4, 15, 66, 0, 0x16AF8, D_82916AF8 }, // D_82916AF8
+    { 0x82916B08, 0x10, 4, 15, 66, 0, 0x16B08, D_82916B08 }, // D_82916B08
+    { 0x82916B18, 0x10, 4, 15, 66, 0, 0x16B18, D_82916B18 }, // D_82916B18
+    { 0x82916B28, 0x10, 4, 15, 66, 0, 0x16B28, D_82916B28 }, // D_82916B28
+    { 0x82916B38, 0x10, 4, 15, 66, 0, 0x16B38, D_82916B38 }, // D_82916B38
+    { 0x82916B48, 0xC, 3, 15, 66, 0, 0x16B48, D_82916B48 }, // D_82916B48
+    { 0x82916B54, 0xC, 3, 15, 66, 0, 0x16B54, D_82916B54 }, // D_82916B54
+    { 0x82916B60, 0xC, 3, 15, 66, 0, 0x16B60, D_82916B60 }, // D_82916B60
+    { 0x82916B6C, 0x14, 5, 15, 66, 0, 0x16B6C, D_82916B6C }, // D_82916B6C
+    { 0x82916B80, 0x2E2, 41, 354, 66, 0, 0x16B80, D_82916B80 }, // D_82916B80
+    { 0x82916E64, 0x54, 42, 3, 66, 0, 0x16E64, D_82916E64 }, // D_82916E64
     { 0x82916EB8, 0x408, 1032, 0, 66, 0, 0x16EB8, D_82916EB8 }, // D_82916EB8
     { 0x829172D0, 0x8, 8, 0, 66, 0, 0x172D0, D_829172D0 }, // D_829172D0
-    { 0x829172D8, 0x44, 1, 357, 66, 0, 0x172D8, D_829172D8 }, // D_829172D8
-    { 0x829173D0, 0x60, 24, 19, 66, 0, 0x173D0, D_829173D0 }, // D_829173D0
+    { 0x829172D8, 0x44, 1, 355, 66, 0, 0x172D8, D_829172D8 }, // D_829172D8
+    { 0x829173D0, 0x60, 24, 15, 66, 0, 0x173D0, D_829173D0 }, // D_829173D0
     { 0x82917430, 0x8, 8, 0, 66, 0, 0x17430, D_82917430 }, // D_82917430
-    { 0x82917438, 0x98, 19, 62, 66, 0, 0x17438, D_82917438 }, // D_82917438
-    { 0x829174D0, 0x8, 1, 62, 66, 0, 0x174D0, D_829174D0 }, // D_829174D0
-    { 0x829174D8, 0x4, 1, 19, 66, 0, 0x174D8, D_829174D8 }, // D_829174D8
-    { 0x829174DC, 0x4, 1, 19, 66, 0, 0x174DC, D_829174DC }, // D_829174DC
+    { 0x82917438, 0x98, 19, 58, 66, 0, 0x17438, D_82917438 }, // D_82917438
+    { 0x829174D0, 0x8, 1, 58, 66, 0, 0x174D0, D_829174D0 }, // D_829174D0
+    { 0x829174D8, 0x4, 1, 15, 66, 0, 0x174D8, D_829174D8 }, // D_829174D8
+    { 0x829174DC, 0x4, 1, 15, 66, 0, 0x174DC, D_829174DC }, // D_829174DC
     { 0x829174E0, 0x2E0, 736, 0, 66, 0, 0x174E0, D_829174E0 }, // D_829174E0
-    { 0x829177F0, 0x1074, 1, 360, 66, 0, 0x177F0, D_829177F0 }, // D_829177F0
+    { 0x829177F0, 0x1074, 1, 358, 66, 0, 0x177F0, D_829177F0 }, // D_829177F0
     { 0x82918868, 0x34, 52, 0, 66, 0, 0x18868, D_82918868 }, // D_82918868
-    { 0x8291889C, 0x4, 1, 371, 66, 0, 0x1889C, D_8291889C }, // D_8291889C
-    { 0x829188A0, 0x4, 1, 43, 66, 0, 0x188A0, D_829188A0 }, // D_829188A0
-    { 0x829188A4, 0x4, 1, 372, 66, 0, 0x188A4, D_829188A4 }, // D_829188A4
-    { 0x829188A8, 0x2, 1, 7, 66, 0, 0x188A8, D_829188A8 }, // D_829188A8
-    { 0x829188AA, 0x2, 1, 7, 66, 0, 0x188AA, D_829188AA }, // D_829188AA
-    { 0x829188AC, 0x4, 2, 7, 66, 0, 0x188AC, D_829188AC }, // D_829188AC
-    { 0x829188B0, 0x10, 8, 7, 66, 0, 0x188B0, D_829188B0 }, // D_829188B0
+    { 0x8291889C, 0x4, 1, 369, 66, 0, 0x1889C, D_8291889C }, // D_8291889C
+    { 0x829188A0, 0x4, 1, 44, 66, 0, 0x188A0, D_829188A0 }, // D_829188A0
+    { 0x829188A4, 0x4, 1, 370, 66, 0, 0x188A4, D_829188A4 }, // D_829188A4
+    { 0x829188A8, 0x2, 1, 3, 66, 0, 0x188A8, D_829188A8 }, // D_829188A8
+    { 0x829188AA, 0x2, 1, 3, 66, 0, 0x188AA, D_829188AA }, // D_829188AA
+    { 0x829188AC, 0x4, 2, 3, 66, 0, 0x188AC, D_829188AC }, // D_829188AC
+    { 0x829188B0, 0x10, 8, 3, 66, 0, 0x188B0, D_829188B0 }, // D_829188B0
     { 0x829188C0, 0x8, 8, 0, 66, 0, 0x188C0, D_829188C0 }, // D_829188C0
-    { 0x829188C8, 0x8, 2, 10, 66, 0, 0x188C8, D_829188C8 }, // D_829188C8
-    { 0x829188D0, 0x10, 4, 19, 66, 0, 0x188D0, D_829188D0 }, // D_829188D0
+    { 0x829188C8, 0x8, 2, 6, 66, 0, 0x188C8, D_829188C8 }, // D_829188C8
+    { 0x829188D0, 0x10, 4, 15, 66, 0, 0x188D0, D_829188D0 }, // D_829188D0
     { 0x829188E0, 0xC, 12, 0, 66, 0, 0x188E0, D_829188E0 }, // D_829188E0
-    { 0x829188EC, 0x4, 1, 10, 66, 0, 0x188EC, D_829188EC }, // D_829188EC
+    { 0x829188EC, 0x4, 1, 6, 66, 0, 0x188EC, D_829188EC }, // D_829188EC
     { 0x829188F0, 0x8, 8, 0, 66, 0, 0x188F0, D_829188F0 }, // D_829188F0
-    { 0x829188F8, 0x4, 1, 10, 66, 0, 0x188F8, D_829188F8 }, // D_829188F8
-    { 0x829188FC, 0x4, 1, 10, 66, 0, 0x188FC, D_829188FC }, // D_829188FC
-    { 0x82918900, 0x4, 1, 10, 66, 0, 0x18900, D_82918900 }, // D_82918900
-    { 0x82918904, 0x5C, 23, 10, 66, 0, 0x18904, D_82918904 }, // D_82918904
     { 0x82918960, 0x14, 20, 0, 66, 0, 0x18960, D_82918960 }, // D_82918960
-    { 0x82918974, 0x4, 1, 19, 66, 0, 0x18974, D_82918974 }, // D_82918974
-    { 0x82918978, 0x8, 2, 19, 66, 0, 0x18978, D_82918978 }, // D_82918978
-    { 0x82918980, 0x8, 1, 350, 66, 0, 0x18980, D_82918980 }, // D_82918980
+    { 0x82918974, 0x4, 1, 15, 66, 0, 0x18974, D_82918974 }, // D_82918974
+    { 0x82918978, 0x8, 2, 15, 66, 0, 0x18978, D_82918978 }, // D_82918978
     { 0x82918990, 0x1068, 4200, 0, 66, 0, 0x18990, D_82918990 }, // D_82918990
-    { 0x829199F8, 0x4, 2, 7, 66, 0, 0x199F8, D_829199F8 }, // D_829199F8
-    { 0x829199FC, 0xC, 6, 7, 66, 0, 0x199FC, D_829199FC }, // D_829199FC
-    { 0x82919A08, 0x80, 32, 15, 66, 0, 0x19A08, D_82919A08 }, // D_82919A08
+    { 0x829199F8, 0x4, 2, 3, 66, 0, 0x199F8, D_829199F8 }, // D_829199F8
+    { 0x829199FC, 0xC, 6, 3, 66, 0, 0x199FC, D_829199FC }, // D_829199FC
+    { 0x82919A08, 0x80, 32, 11, 66, 0, 0x19A08, D_82919A08 }, // D_82919A08
     { 0x82919A88, 0x188, 392, 0, 66, 0, 0x19A88, D_82919A88 }, // D_82919A88
-    { 0x82919C10, 0x4, 1, 10, 66, 0, 0x19C10, D_82919C10 }, // D_82919C10
-    { 0x82919C14, 0x4, 1, 15, 66, 0, 0x19C14, D_82919C14 }, // D_82919C14
-    { 0x82919C18, 0x8, 2, 17, 66, 0, 0x19C18, D_82919C18 }, // D_82919C18
+    { 0x82919C10, 0x4, 1, 6, 66, 0, 0x19C10, D_82919C10 }, // D_82919C10
+    { 0x82919C14, 0x4, 1, 11, 66, 0, 0x19C14, D_82919C14 }, // D_82919C14
+    { 0x82919C18, 0x8, 2, 13, 66, 0, 0x19C18, D_82919C18 }, // D_82919C18
     { 0x82919C20, 0x18, 24, 0, 66, 0, 0x19C20, D_82919C20 }, // D_82919C20
-    { 0x82919C38, 0x50, 20, 15, 66, 0, 0x19C38, D_82919C38 }, // D_82919C38
+    { 0x82919C38, 0x50, 20, 11, 66, 0, 0x19C38, D_82919C38 }, // D_82919C38
     { 0x82919C88, 0x42, 66, 0, 66, 0, 0x19C88, D_82919C88 }, // D_82919C88
-    { 0x82919CCA, 0x16, 11, 7, 66, 0, 0x19CCA, D_82919CCA }, // D_82919CCA
+    { 0x82919CCA, 0x16, 11, 3, 66, 0, 0x19CCA, D_82919CCA }, // D_82919CCA
     { 0x82919CE0, 0x4, 4, 0, 66, 0, 0x19CE0, D_82919CE0 }, // D_82919CE0
-    { 0x82919CE4, 0x4, 1, 19, 66, 0, 0x19CE4, D_82919CE4 }, // D_82919CE4
-    { 0x82919CE8, 0x8, 2, 19, 66, 0, 0x19CE8, D_82919CE8 }, // D_82919CE8
-    { 0x82919CF0, 0x20, 8, 19, 66, 0, 0x19CF0, D_82919CF0 }, // D_82919CF0
+    { 0x82919CE4, 0x4, 1, 15, 66, 0, 0x19CE4, D_82919CE4 }, // D_82919CE4
+    { 0x82919CE8, 0x8, 2, 15, 66, 0, 0x19CE8, D_82919CE8 }, // D_82919CE8
+    { 0x82919CF0, 0x20, 8, 15, 66, 0, 0x19CF0, D_82919CF0 }, // D_82919CF0
     { 0x82919D10, 0x4, 4, 0, 66, 0, 0x19D10, D_82919D10 }, // D_82919D10
-    { 0x82919D14, 0x4, 1, 10, 66, 0, 0x19D14, D_82919D14 }, // D_82919D14
-    { 0x82919D18, 0x4, 1, 15, 66, 0, 0x19D18, D_82919D18 }, // D_82919D18
-    { 0x82919D1C, 0x8, 2, 10, 66, 0, 0x19D1C, D_82919D1C }, // D_82919D1C
-    { 0x82919D24, 0x8, 2, 10, 66, 0, 0x19D24, D_82919D24 }, // D_82919D24
-    { 0x82919D2E, 0x2, 1, 7, 66, 0, 0x19D2E, D_82919D2E }, // D_82919D2E
-    { 0x82919D30, 0x4, 2, 7, 66, 0, 0x19D30, D_82919D30 }, // D_82919D30
-    { 0x82919D34, 0x14, 5, 19, 66, 0, 0x19D34, D_82919D34 }, // D_82919D34
-    { 0x82919D48, 0x70, 1, 374, 66, 0, 0x19D48, D_82919D48 }, // D_82919D48
-    { 0x82919DC0, 0x4, 1, 10, 66, 0, 0x19DC0, D_82919DC0 }, // D_82919DC0
-    { 0x82919DC4, 0x4, 1, 15, 66, 0, 0x19DC4, D_82919DC4 }, // D_82919DC4
-    { 0x82919DC8, 0x8, 2, 10, 66, 0, 0x19DC8, D_82919DC8 }, // D_82919DC8
+    { 0x82919D14, 0x4, 1, 6, 66, 0, 0x19D14, D_82919D14 }, // D_82919D14
+    { 0x82919D18, 0x4, 1, 11, 66, 0, 0x19D18, D_82919D18 }, // D_82919D18
+    { 0x82919D1C, 0x8, 2, 6, 66, 0, 0x19D1C, D_82919D1C }, // D_82919D1C
+    { 0x82919D24, 0x8, 2, 6, 66, 0, 0x19D24, D_82919D24 }, // D_82919D24
+    { 0x82919D2E, 0x2, 1, 3, 66, 0, 0x19D2E, D_82919D2E }, // D_82919D2E
+    { 0x82919D30, 0x4, 2, 3, 66, 0, 0x19D30, D_82919D30 }, // D_82919D30
+    { 0x82919D34, 0x14, 5, 15, 66, 0, 0x19D34, D_82919D34 }, // D_82919D34
+    { 0x82919D48, 0x70, 1, 372, 66, 0, 0x19D48, D_82919D48 }, // D_82919D48
+    { 0x82919DC0, 0x4, 1, 6, 66, 0, 0x19DC0, D_82919DC0 }, // D_82919DC0
+    { 0x82919DC4, 0x4, 1, 11, 66, 0, 0x19DC4, D_82919DC4 }, // D_82919DC4
+    { 0x82919DC8, 0x8, 2, 6, 66, 0, 0x19DC8, D_82919DC8 }, // D_82919DC8
     { 0x82919DD0, 0x5B0, 1456, 0, 66, 0, 0x19DD0, D_82919DD0 }, // D_82919DD0
-    { 0x8291A380, 0x8, 2, 10, 66, 0, 0x1A380, D_8291A380 }, // D_8291A380
-    { 0x8291A388, 0x438, 3, 375, 66, 0, 0x1A388, D_8291A388 }, // D_8291A388
-    { 0x8291A7C0, 0x1074, 1, 360, 66, 0, 0x1A7C0, D_8291A7C0 }, // D_8291A7C0
+    { 0x8291A380, 0x8, 2, 6, 66, 0, 0x1A380, D_8291A380 }, // D_8291A380
+    { 0x8291A388, 0x438, 3, 373, 66, 0, 0x1A388, D_8291A388 }, // D_8291A388
+    { 0x8291A7C0, 0x1074, 1, 358, 66, 0, 0x1A7C0, D_8291A7C0 }, // D_8291A7C0
     { 0x8291B838, 0x20, 32, 0, 66, 1, 0x0, D_8291B838 }, // D_8291B838
-    { 0x8291B858, 0x4, 1, 10, 66, 1, 0x0, D_8291B858 }, // D_8291B858
-    { 0x8291B85C, 0x2, 1, 7, 66, 1, 0x0, D_8291B85C }, // D_8291B85C
-    { 0x8291B85E, 0x2, 1, 7, 66, 1, 0x0, D_8291B85E }, // D_8291B85E
-    { 0x8291B860, 0x2, 1, 7, 66, 1, 0x0, D_8291B860 }, // D_8291B860
-    { 0x8291B862, 0x2, 1, 7, 66, 1, 0x0, D_8291B862 }, // D_8291B862
-    { 0x8291B864, 0x4, 1, 10, 66, 1, 0x0, D_8291B864 }, // D_8291B864
+    { 0x8291B858, 0x4, 1, 6, 66, 1, 0x0, D_8291B858 }, // D_8291B858
+    { 0x8291B85C, 0x2, 1, 3, 66, 1, 0x0, D_8291B85C }, // D_8291B85C
+    { 0x8291B85E, 0x2, 1, 3, 66, 1, 0x0, D_8291B85E }, // D_8291B85E
+    { 0x8291B860, 0x2, 1, 3, 66, 1, 0x0, D_8291B860 }, // D_8291B860
+    { 0x8291B862, 0x2, 1, 3, 66, 1, 0x0, D_8291B862 }, // D_8291B862
+    { 0x8291B864, 0x4, 1, 6, 66, 1, 0x0, D_8291B864 }, // D_8291B864
     { 0x8291B868, 0x4, 4, 0, 66, 1, 0x0, D_8291B868 }, // D_8291B868
-    { 0x8291B86C, 0x4, 1, 10, 66, 1, 0x0, D_8291B86C }, // D_8291B86C
-    { 0x8291B870, 0x4, 1, 10, 66, 1, 0x0, D_8291B870 }, // D_8291B870
-    { 0x8291B874, 0x2, 1, 7, 66, 1, 0x0, D_8291B874 }, // D_8291B874
-    { 0x8291B876, 0x2, 1, 7, 66, 1, 0x0, D_8291B876 }, // D_8291B876
-    { 0x8291B878, 0x2, 1, 7, 66, 1, 0x0, D_8291B878 }, // D_8291B878
-    { 0x8291B87A, 0x6, 3, 7, 66, 1, 0x0, D_8291B87A }, // D_8291B87A
-    { 0x8291BC00, 0x4, 1, 10, 66, 1, 0x0, D_8291BC00 }, // D_8291BC00
-    { 0x8291BC04, 0x10, 8, 7, 66, 1, 0x0, D_8291BC04 }, // D_8291BC04
-    { 0x8291BC40, 0x4, 1, 10, 66, 1, 0x0, D_8291BC40 }, // D_8291BC40
-    { 0x8291BC44, 0x4, 1, 10, 66, 1, 0x0, D_8291BC44 }, // D_8291BC44
-    { 0x8291BC48, 0x8, 8, 0, 66, 1, 0x0, D_8291BC48 }, // D_8291BC48
-    { 0x8291BC50, 0x14, 1, 376, 66, 1, 0x0, D_8291BC50 }, // D_8291BC50
-    { 0x8291BC68, 0x206, 1, 377, 66, 1, 0x0, D_8291BC68 }, // D_8291BC68
+    { 0x8291B86C, 0x4, 1, 6, 66, 1, 0x0, D_8291B86C }, // D_8291B86C
+    { 0x8291B870, 0x4, 1, 6, 66, 1, 0x0, D_8291B870 }, // D_8291B870
+    { 0x8291B874, 0x2, 1, 3, 66, 1, 0x0, D_8291B874 }, // D_8291B874
+    { 0x8291B876, 0x2, 1, 3, 66, 1, 0x0, D_8291B876 }, // D_8291B876
+    { 0x8291B878, 0x2, 1, 3, 66, 1, 0x0, D_8291B878 }, // D_8291B878
+    { 0x8291B87A, 0x6, 3, 3, 66, 1, 0x0, D_8291B87A }, // D_8291B87A
+    { 0x8291BC00, 0x4, 1, 6, 66, 1, 0x0, D_8291BC00 }, // D_8291BC00
+    { 0x8291BC04, 0x10, 8, 3, 66, 1, 0x0, D_8291BC04 }, // D_8291BC04
+    { 0x8291BC40, 0x4, 1, 6, 66, 1, 0x0, D_8291BC40 }, // D_8291BC40
+    { 0x8291BC44, 0xC, 3, 6, 66, 1, 0x0, D_8291BC44 }, // D_8291BC44
+    { 0x8291BC50, 0x14, 1, 374, 66, 1, 0x0, D_8291BC50 }, // D_8291BC50
+    { 0x8291BC68, 0x206, 1, 375, 66, 1, 0x0, D_8291BC68 }, // D_8291BC68
     { 0x8291BE6E, 0x2, 2, 0, 66, 1, 0x0, D_8291BE6E }, // D_8291BE6E
-    { 0x8291BE70, 0x4, 1, 10, 66, 1, 0x0, D_8291BE70 }, // D_8291BE70
-    { 0x8291BE74, 0x4, 1, 10, 66, 1, 0x0, D_8291BE74 }, // D_8291BE74
-    { 0x8291BE78, 0x6, 1, 378, 66, 1, 0x0, D_8291BE78 }, // D_8291BE78
-    { 0x8291BE80, 0x18, 1, 379, 66, 1, 0x0, D_8291BE80 }, // D_8291BE80
-    { 0x8291BE98, 0x18, 1, 379, 66, 1, 0x0, D_8291BE98 }, // D_8291BE98
+    { 0x8291BE70, 0x8, 2, 6, 66, 1, 0x0, D_8291BE70 }, // D_8291BE70
+    { 0x8291BE78, 0x6, 1, 376, 66, 1, 0x0, D_8291BE78 }, // D_8291BE78
+    { 0x8291BE80, 0x18, 1, 377, 66, 1, 0x0, D_8291BE80 }, // D_8291BE80
+    { 0x8291BE98, 0x18, 1, 377, 66, 1, 0x0, D_8291BE98 }, // D_8291BE98
     { 0x8291BEB0, 0x4, 4, 0, 66, 1, 0x0, D_8291BEB0 }, // D_8291BEB0
     { 0x82A00000, 0x20, 32, 0, 17, 0, 0x0, D_82A00000 }, // D_82A00000
-    { 0x82A01898, 0x10, 4, 10, 17, 0, 0x1898, D_82A01898 }, // D_82A01898
-    { 0x82A018A8, 0x4, 2, 7, 17, 0, 0x18A8, D_82A018A8 }, // D_82A018A8
-    { 0x82A018AC, 0x4, 2, 7, 17, 0, 0x18AC, D_82A018AC }, // D_82A018AC
+    { 0x82A01898, 0x10, 4, 6, 17, 0, 0x1898, D_82A01898 }, // D_82A01898
+    { 0x82A018A8, 0x4, 2, 3, 17, 0, 0x18A8, D_82A018A8 }, // D_82A018A8
+    { 0x82A018AC, 0x4, 2, 3, 17, 0, 0x18AC, D_82A018AC }, // D_82A018AC
     { 0x82A018B0, 0x4, 1, 2, 17, 0, 0x18B0, D_82A018B0 }, // D_82A018B0
-    { 0x82A018B4, 0x4, 1, 10, 17, 0, 0x18B4, D_82A018B4 }, // D_82A018B4
+    { 0x82A018B4, 0x4, 1, 6, 17, 0, 0x18B4, D_82A018B4 }, // D_82A018B4
     { 0x82A018B8, 0x48, 72, 0, 17, 0, 0x18B8, D_82A018B8 }, // D_82A018B8
     { 0x82A01900, 0x4, 1, 2, 17, 0, 0x1900, D_82A01900 }, // D_82A01900
     { 0x82A01904, 0x90, 144, 0, 17, 0, 0x1904, D_82A01904 }, // D_82A01904
-    { 0x82A01994, 0x4, 1, 10, 17, 0, 0x1994, D_82A01994 }, // D_82A01994
-    { 0x82A01998, 0x2, 1, 7, 17, 0, 0x1998, D_82A01998 }, // D_82A01998
-    { 0x82A0199A, 0x12, 9, 7, 17, 0, 0x199A, D_82A0199A }, // D_82A0199A
-    { 0x82A019B8, 0x4, 1, 17, 17, 0, 0x19B8, D_82A019B8 }, // D_82A019B8
-    { 0x82A019BC, 0x4, 1, 17, 17, 0, 0x19BC, D_82A019BC }, // D_82A019BC
-    { 0x82A019C0, 0x8, 2, 17, 17, 0, 0x19C0, D_82A019C0 }, // D_82A019C0
+    { 0x82A01994, 0x4, 1, 6, 17, 0, 0x1994, D_82A01994 }, // D_82A01994
+    { 0x82A01998, 0x2, 1, 3, 17, 0, 0x1998, D_82A01998 }, // D_82A01998
+    { 0x82A0199A, 0x12, 9, 3, 17, 0, 0x199A, D_82A0199A }, // D_82A0199A
+    { 0x82A019B8, 0x4, 1, 13, 17, 0, 0x19B8, D_82A019B8 }, // D_82A019B8
+    { 0x82A019BC, 0x4, 1, 13, 17, 0, 0x19BC, D_82A019BC }, // D_82A019BC
+    { 0x82A019C0, 0x8, 2, 13, 17, 0, 0x19C0, D_82A019C0 }, // D_82A019C0
     { 0x82A019C8, 0x5C, 92, 0, 17, 0, 0x19C8, D_82A019C8 }, // D_82A019C8
     { 0x82B00000, 0x20, 32, 0, 18, 0, 0x0, D_82B00000 }, // D_82B00000
-    { 0x82B08520, 0x4, 1, 10, 18, 0, 0x8520, D_82B08520 }, // D_82B08520
-    { 0x82B08524, 0x4, 1, 10, 18, 0, 0x8524, D_82B08524 }, // D_82B08524
-    { 0x82B08528, 0x4, 1, 10, 18, 0, 0x8528, D_82B08528 }, // D_82B08528
-    { 0x82B0852C, 0x4, 1, 10, 18, 0, 0x852C, D_82B0852C }, // D_82B0852C
-    { 0x82B08530, 0xC, 6, 18, 18, 0, 0x8530, D_82B08530 }, // D_82B08530
+    { 0x82B08520, 0x4, 1, 6, 18, 0, 0x8520, D_82B08520 }, // D_82B08520
+    { 0x82B08524, 0x4, 1, 6, 18, 0, 0x8524, D_82B08524 }, // D_82B08524
+    { 0x82B08528, 0x4, 1, 6, 18, 0, 0x8528, D_82B08528 }, // D_82B08528
+    { 0x82B0852C, 0x4, 1, 6, 18, 0, 0x852C, D_82B0852C }, // D_82B0852C
+    { 0x82B08530, 0xC, 6, 14, 18, 0, 0x8530, D_82B08530 }, // D_82B08530
     { 0x82B0853C, 0x2C, 44, 0, 18, 0, 0x853C, D_82B0853C }, // D_82B0853C
-    { 0x82B085B8, 0x4, 2, 7, 18, 0, 0x85B8, D_82B085B8 }, // D_82B085B8
-    { 0x82B085BC, 0x3, 1, 137, 18, 0, 0x85BC, D_82B085BC }, // D_82B085BC
-    { 0x82B085C0, 0x3, 1, 137, 18, 0, 0x85C0, D_82B085C0 }, // D_82B085C0
-    { 0x82B085C4, 0x3, 1, 137, 18, 0, 0x85C4, D_82B085C4 }, // D_82B085C4
-    { 0x82B085C8, 0x3, 1, 137, 18, 0, 0x85C8, D_82B085C8 }, // D_82B085C8
+    { 0x82B085B8, 0x4, 2, 3, 18, 0, 0x85B8, D_82B085B8 }, // D_82B085B8
+    { 0x82B085BC, 0x3, 1, 135, 18, 0, 0x85BC, D_82B085BC }, // D_82B085BC
+    { 0x82B085C0, 0x3, 1, 135, 18, 0, 0x85C0, D_82B085C0 }, // D_82B085C0
+    { 0x82B085C4, 0x3, 1, 135, 18, 0, 0x85C4, D_82B085C4 }, // D_82B085C4
+    { 0x82B085C8, 0x3, 1, 135, 18, 0, 0x85C8, D_82B085C8 }, // D_82B085C8
     { 0x82B085CC, 0xB, 11, 0, 18, 0, 0x85CC, D_82B085CC }, // D_82B085CC
-    { 0x82B085D8, 0x3, 1, 137, 18, 0, 0x85D8, D_82B085D8 }, // D_82B085D8
-    { 0x82B085DC, 0x4, 1, 128, 18, 0, 0x85DC, D_82B085DC }, // D_82B085DC
-    { 0x82B085E0, 0x4, 1, 10, 18, 0, 0x85E0, D_82B085E0 }, // D_82B085E0
-    { 0x82B085E4, 0x4, 1, 10, 18, 0, 0x85E4, D_82B085E4 }, // D_82B085E4
-    { 0x82B085E8, 0x4, 1, 10, 18, 0, 0x85E8, D_82B085E8 }, // D_82B085E8
-    { 0x82B085EC, 0x4, 1, 10, 18, 0, 0x85EC, D_82B085EC }, // D_82B085EC
-    { 0x82B085F0, 0x3, 1, 137, 18, 0, 0x85F0, D_82B085F0 }, // D_82B085F0
-    { 0x82B085F4, 0x3, 1, 137, 18, 0, 0x85F4, D_82B085F4 }, // D_82B085F4
-    { 0x82B085F8, 0x4, 1, 10, 18, 0, 0x85F8, D_82B085F8 }, // D_82B085F8
-    { 0x82B085FC, 0x14, 5, 20, 18, 0, 0x85FC, D_82B085FC }, // D_82B085FC
-    { 0x82B08610, 0xC, 6, 7, 18, 0, 0x8610, D_82B08610 }, // D_82B08610
-    { 0x82B0861C, 0x14, 5, 127, 18, 0, 0x861C, D_82B0861C }, // D_82B0861C
-    { 0x82B08630, 0x8, 4, 7, 18, 0, 0x8630, D_82B08630 }, // D_82B08630
-    { 0x82B08638, 0xC, 6, 7, 18, 0, 0x8638, D_82B08638 }, // D_82B08638
-    { 0x82B08644, 0x4, 2, 7, 18, 0, 0x8644, D_82B08644 }, // D_82B08644
-    { 0x82B08648, 0x8, 4, 7, 18, 0, 0x8648, D_82B08648 }, // D_82B08648
-    { 0x82B087C0, 0x4D30, 1, 171, 18, 0, 0x87C0, D_82B087C0 }, // D_82B087C0
-    { 0x82B107C0, 0x1A62, 1, 172, 18, 1, 0x0, D_82B107C0 }, // D_82B107C0
-    { 0x82B12222, 0x2, 1, 7, 18, 1, 0x0, D_82B12222 }, // D_82B12222
-    { 0x82B12224, 0x4, 2, 7, 18, 1, 0x0, D_82B12224 }, // D_82B12224
+    { 0x82B085D8, 0x3, 1, 135, 18, 0, 0x85D8, D_82B085D8 }, // D_82B085D8
+    { 0x82B085DC, 0x4, 1, 126, 18, 0, 0x85DC, D_82B085DC }, // D_82B085DC
+    { 0x82B085E0, 0x4, 1, 6, 18, 0, 0x85E0, D_82B085E0 }, // D_82B085E0
+    { 0x82B085E4, 0x4, 1, 6, 18, 0, 0x85E4, D_82B085E4 }, // D_82B085E4
+    { 0x82B085E8, 0x4, 1, 6, 18, 0, 0x85E8, D_82B085E8 }, // D_82B085E8
+    { 0x82B085EC, 0x4, 1, 6, 18, 0, 0x85EC, D_82B085EC }, // D_82B085EC
+    { 0x82B085F0, 0x3, 1, 135, 18, 0, 0x85F0, D_82B085F0 }, // D_82B085F0
+    { 0x82B085F4, 0x3, 1, 135, 18, 0, 0x85F4, D_82B085F4 }, // D_82B085F4
+    { 0x82B085F8, 0x4, 1, 6, 18, 0, 0x85F8, D_82B085F8 }, // D_82B085F8
+    { 0x82B085FC, 0x14, 5, 16, 18, 0, 0x85FC, D_82B085FC }, // D_82B085FC
+    { 0x82B08610, 0xC, 6, 3, 18, 0, 0x8610, D_82B08610 }, // D_82B08610
+    { 0x82B0861C, 0x14, 5, 125, 18, 0, 0x861C, D_82B0861C }, // D_82B0861C
+    { 0x82B08630, 0x8, 4, 3, 18, 0, 0x8630, D_82B08630 }, // D_82B08630
+    { 0x82B08638, 0xC, 6, 3, 18, 0, 0x8638, D_82B08638 }, // D_82B08638
+    { 0x82B08644, 0x4, 2, 3, 18, 0, 0x8644, D_82B08644 }, // D_82B08644
+    { 0x82B08648, 0x8, 4, 3, 18, 0, 0x8648, D_82B08648 }, // D_82B08648
+    { 0x82B087C0, 0x4D30, 1, 169, 18, 0, 0x87C0, D_82B087C0 }, // D_82B087C0
+    { 0x82B107C0, 0x1A62, 1, 170, 18, 1, 0x0, D_82B107C0 }, // D_82B107C0
+    { 0x82B12222, 0x2, 1, 3, 18, 1, 0x0, D_82B12222 }, // D_82B12222
+    { 0x82B12224, 0x4, 2, 3, 18, 1, 0x0, D_82B12224 }, // D_82B12224
     { 0x82B12228, 0x1220, 4640, 0, 18, 1, 0x0, D_82B12228 }, // D_82B12228
     { 0x82C00000, 0x20, 32, 0, 84, 0, 0x0, D_82C00000 }, // D_82C00000
     { 0x82C04900, 0x68, 104, 0, 84, 0, 0x4900, D_82C04900 }, // D_82C04900
-    { 0x82C04968, 0x38, 7, 14, 84, 0, 0x4968, D_82C04968 }, // D_82C04968
-    { 0x82C049A0, 0x38, 7, 14, 84, 0, 0x49A0, D_82C049A0 }, // D_82C049A0
-    { 0x82C049D8, 0x38, 7, 14, 84, 0, 0x49D8, D_82C049D8 }, // D_82C049D8
+    { 0x82C04968, 0x38, 7, 10, 84, 0, 0x4968, D_82C04968 }, // D_82C04968
+    { 0x82C049A0, 0x38, 7, 10, 84, 0, 0x49A0, D_82C049A0 }, // D_82C049A0
+    { 0x82C049D8, 0x38, 7, 10, 84, 0, 0x49D8, D_82C049D8 }, // D_82C049D8
     { 0x82C04A10, 0x220, 544, 0, 84, 0, 0x4A10, D_82C04A10 }, // D_82C04A10
-    { 0x82C04C30, 0x2, 1, 18, 84, 0, 0x4C30, D_82C04C30 }, // D_82C04C30
-    { 0x82C04C32, 0x2, 1, 18, 84, 0, 0x4C32, D_82C04C32 }, // D_82C04C32
-    { 0x82C04C34, 0x4, 2, 18, 84, 0, 0x4C34, D_82C04C34 }, // D_82C04C34
+    { 0x82C04C30, 0x2, 1, 14, 84, 0, 0x4C30, D_82C04C30 }, // D_82C04C30
+    { 0x82C04C32, 0x2, 1, 14, 84, 0, 0x4C32, D_82C04C32 }, // D_82C04C32
+    { 0x82C04C34, 0x4, 2, 14, 84, 0, 0x4C34, D_82C04C34 }, // D_82C04C34
     { 0x82C04C38, 0x6, 6, 0, 84, 0, 0x4C38, D_82C04C38 }, // D_82C04C38
-    { 0x82C04C3E, 0x4, 2, 7, 84, 0, 0x4C3E, D_82C04C3E }, // D_82C04C3E
-    { 0x82C04C42, 0x2, 2, 22, 84, 0, 0x4C42, D_82C04C42 }, // D_82C04C42
-    { 0x82C04C44, 0x2, 1, 7, 84, 0, 0x4C44, D_82C04C44 }, // D_82C04C44
-    { 0x82C04C46, 0x2, 1, 7, 84, 0, 0x4C46, D_82C04C46 }, // D_82C04C46
-    { 0x82C04C48, 0x2, 1, 7, 84, 0, 0x4C48, D_82C04C48 }, // D_82C04C48
-    { 0x82C04C4A, 0x6, 3, 7, 84, 0, 0x4C4A, D_82C04C4A }, // D_82C04C4A
-    { 0x82C04C50, 0x4, 1, 10, 84, 0, 0x4C50, D_82C04C50 }, // D_82C04C50
+    { 0x82C04C3E, 0x4, 2, 3, 84, 0, 0x4C3E, D_82C04C3E }, // D_82C04C3E
+    { 0x82C04C42, 0x2, 2, 18, 84, 0, 0x4C42, D_82C04C42 }, // D_82C04C42
+    { 0x82C04C44, 0x2, 1, 3, 84, 0, 0x4C44, D_82C04C44 }, // D_82C04C44
+    { 0x82C04C46, 0x2, 1, 3, 84, 0, 0x4C46, D_82C04C46 }, // D_82C04C46
+    { 0x82C04C48, 0x2, 1, 3, 84, 0, 0x4C48, D_82C04C48 }, // D_82C04C48
+    { 0x82C04C4A, 0x6, 3, 3, 84, 0, 0x4C4A, D_82C04C4A }, // D_82C04C4A
+    { 0x82C04C50, 0x4, 1, 6, 84, 0, 0x4C50, D_82C04C50 }, // D_82C04C50
     { 0x82C04C54, 0xCBC, 3260, 0, 84, 0, 0x4C54, D_82C04C54 }, // D_82C04C54
     { 0x82C05E82, 0x14E, 334, 0, 84, 1, 0x0, D_82C05E82 }, // D_82C05E82
-    { 0x82D00000, 0x20, 8, 10, 83, 0, 0x0, D_82D00000 }, // D_82D00000
+    { 0x82D00000, 0x20, 8, 6, 83, 0, 0x0, D_82D00000 }, // D_82D00000
     { 0x82D06F80, 0x34, 52, 0, 83, 0, 0x6F80, D_82D06F80 }, // D_82D06F80
-    { 0x82D06FB4, 0x1B8, 11, 436, 83, 0, 0x6FB4, D_82D06FB4 }, // D_82D06FB4
-    { 0x82D0716C, 0x8, 1, 437, 83, 0, 0x716C, D_82D0716C }, // D_82D0716C
-    { 0x82D07174, 0x8, 1, 437, 83, 0, 0x7174, D_82D07174 }, // D_82D07174
-    { 0x82D0717C, 0x8, 1, 437, 83, 0, 0x717C, D_82D0717C }, // D_82D0717C
+    { 0x82D06FB4, 0x1B8, 11, 434, 83, 0, 0x6FB4, D_82D06FB4 }, // D_82D06FB4
+    { 0x82D0716C, 0x8, 1, 435, 83, 0, 0x716C, D_82D0716C }, // D_82D0716C
+    { 0x82D07174, 0x8, 1, 435, 83, 0, 0x7174, D_82D07174 }, // D_82D07174
+    { 0x82D0717C, 0x8, 1, 435, 83, 0, 0x717C, D_82D0717C }, // D_82D0717C
     { 0x82D07184, 0x14, 20, 0, 83, 0, 0x7184, D_82D07184 }, // D_82D07184
-    { 0x82D07198, 0x8, 1, 438, 83, 0, 0x7198, D_82D07198 }, // D_82D07198
+    { 0x82D07198, 0x8, 1, 436, 83, 0, 0x7198, D_82D07198 }, // D_82D07198
     { 0x82D071D8, 0x38, 56, 0, 83, 0, 0x71D8, D_82D071D8 }, // D_82D071D8
-    { 0x82D07210, 0x38, 7, 14, 83, 0, 0x7210, D_82D07210 }, // D_82D07210
+    { 0x82D07210, 0x38, 7, 10, 83, 0, 0x7210, D_82D07210 }, // D_82D07210
     { 0x82D07248, 0x38, 56, 0, 83, 0, 0x7248, D_82D07248 }, // D_82D07248
-    { 0x82D07280, 0x90, 72, 18, 83, 0, 0x7280, D_82D07280 }, // D_82D07280
+    { 0x82D07280, 0x90, 72, 14, 83, 0, 0x7280, D_82D07280 }, // D_82D07280
     { 0x82D07310, 0x11C, 284, 0, 83, 0, 0x7310, D_82D07310 }, // D_82D07310
     { 0x82D23828, 0x6, 6, 0, 83, 1, 0x0, D_82D23828 }, // D_82D23828
     { 0x82D23830, 0xC, 12, 0, 83, 1, 0x0, D_82D23830 }, // D_82D23830
-    { 0x82D238D8, 0x4, 4, 22, 83, 1, 0x0, D_82D238D8 }, // D_82D238D8
+    { 0x82D238D8, 0x4, 4, 18, 83, 1, 0x0, D_82D238D8 }, // D_82D238D8
     { 0x82D238EC, 0x8, 8, 0, 83, 1, 0x0, D_82D238EC }, // D_82D238EC
     { 0x82D23904, 0x4, 4, 0, 83, 1, 0x0, D_82D23904 }, // D_82D23904
     { 0x82D23926, 0x2, 2, 0, 83, 1, 0x0, D_82D23926 }, // D_82D23926
-    { 0x82D23928, 0x4, 2, 18, 83, 1, 0x0, D_82D23928 }, // D_82D23928
-    { 0x82D23930, 0x4, 1, 439, 83, 1, 0x0, D_82D23930 }, // D_82D23930
+    { 0x82D23928, 0x4, 2, 14, 83, 1, 0x0, D_82D23928 }, // D_82D23928
+    { 0x82D23930, 0x4, 1, 437, 83, 1, 0x0, D_82D23930 }, // D_82D23930
     { 0x82D23938, 0x8, 8, 0, 83, 1, 0x0, D_82D23938 }, // D_82D23938
     { 0x82D23B60, 0x4, 4, 0, 83, 1, 0x0, D_82D23B60 }, // D_82D23B60
     { 0x82D23D84, 0x2, 2, 0, 83, 1, 0x0, D_82D23D84 }, // D_82D23D84
-    { 0x82D23D86, 0x2, 1, 18, 83, 1, 0x0, D_82D23D86 }, // D_82D23D86
-    { 0x82D23D88, 0x2, 1, 18, 83, 1, 0x0, D_82D23D88 }, // D_82D23D88
-    { 0x82D23D8A, 0x4, 2, 18, 83, 1, 0x0, D_82D23D8A }, // D_82D23D8A
-    { 0x82D23D90, 0x2, 1, 18, 83, 1, 0x0, D_82D23D90 }, // D_82D23D90
-    { 0x82D23D92, 0x2, 1, 18, 83, 1, 0x0, D_82D23D92 }, // D_82D23D92
-    { 0x82D23D94, 0x4, 2, 18, 83, 1, 0x0, D_82D23D94 }, // D_82D23D94
-    { 0x82D23D98, 0x4, 2, 18, 83, 1, 0x0, D_82D23D98 }, // D_82D23D98
+    { 0x82D23D86, 0x2, 1, 14, 83, 1, 0x0, D_82D23D86 }, // D_82D23D86
+    { 0x82D23D88, 0x2, 1, 14, 83, 1, 0x0, D_82D23D88 }, // D_82D23D88
+    { 0x82D23D8A, 0x4, 2, 14, 83, 1, 0x0, D_82D23D8A }, // D_82D23D8A
+    { 0x82D23D90, 0x2, 1, 14, 83, 1, 0x0, D_82D23D90 }, // D_82D23D90
+    { 0x82D23D92, 0x2, 1, 14, 83, 1, 0x0, D_82D23D92 }, // D_82D23D92
+    { 0x82D23D94, 0x4, 2, 14, 83, 1, 0x0, D_82D23D94 }, // D_82D23D94
+    { 0x82D23D98, 0x4, 2, 14, 83, 1, 0x0, D_82D23D98 }, // D_82D23D98
     { 0x82E00000, 0x20, 32, 0, 65, 0, 0x0, D_82E00000 }, // D_82E00000
     { 0x82E04EB0, 0xD4, 212, 0, 65, 0, 0x4EB0, D_82E04EB0 }, // D_82E04EB0
-    { 0x82E04F84, 0x4B8, 1, 344, 65, 0, 0x4F84, D_82E04F84 }, // D_82E04F84
-    { 0x82E0543C, 0x4, 1, 10, 65, 0, 0x543C, D_82E0543C }, // D_82E0543C
-    { 0x82E05440, 0x4, 1, 10, 65, 0, 0x5440, D_82E05440 }, // D_82E05440
+    { 0x82E04F84, 0x4B8, 1, 342, 65, 0, 0x4F84, D_82E04F84 }, // D_82E04F84
+    { 0x82E0543C, 0x4, 1, 6, 65, 0, 0x543C, D_82E0543C }, // D_82E0543C
+    { 0x82E05440, 0x4, 1, 6, 65, 0, 0x5440, D_82E05440 }, // D_82E05440
     { 0x82E05450, 0xB0, 176, 0, 65, 0, 0x5450, D_82E05450 }, // D_82E05450
-    { 0x82E05500, 0x50, 10, 14, 65, 0, 0x5500, D_82E05500 }, // D_82E05500
-    { 0x82E05550, 0x28, 5, 14, 65, 0, 0x5550, D_82E05550 }, // D_82E05550
+    { 0x82E05500, 0x50, 10, 10, 65, 0, 0x5500, D_82E05500 }, // D_82E05500
+    { 0x82E05550, 0x28, 5, 10, 65, 0, 0x5550, D_82E05550 }, // D_82E05550
     { 0x82E05578, 0xD8, 216, 0, 65, 0, 0x5578, D_82E05578 }, // D_82E05578
-    { 0x82E05650, 0x4, 1, 10, 65, 0, 0x5650, D_82E05650 }, // D_82E05650
+    { 0x82E05650, 0x4, 1, 6, 65, 0, 0x5650, D_82E05650 }, // D_82E05650
     { 0x82E05654, 0x4, 4, 0, 65, 0, 0x5654, D_82E05654 }, // D_82E05654
-    { 0x82E05658, 0x4, 1, 10, 65, 0, 0x5658, D_82E05658 }, // D_82E05658
-    { 0x82E0565C, 0x4, 1, 10, 65, 0, 0x565C, D_82E0565C }, // D_82E0565C
+    { 0x82E05658, 0x4, 1, 6, 65, 0, 0x5658, D_82E05658 }, // D_82E05658
+    { 0x82E0565C, 0x4, 1, 6, 65, 0, 0x565C, D_82E0565C }, // D_82E0565C
     { 0x82E05660, 0x24, 36, 0, 65, 0, 0x5660, D_82E05660 }, // D_82E05660
-    { 0x82E05684, 0x4, 1, 19, 65, 0, 0x5684, D_82E05684 }, // D_82E05684
-    { 0x82E05688, 0x140, 80, 19, 65, 0, 0x5688, D_82E05688 }, // D_82E05688
+    { 0x82E05684, 0x4, 1, 15, 65, 0, 0x5684, D_82E05684 }, // D_82E05684
+    { 0x82E05688, 0x140, 80, 15, 65, 0, 0x5688, D_82E05688 }, // D_82E05688
     { 0x82E057C8, 0x20, 32, 0, 65, 0, 0x57C8, D_82E057C8 }, // D_82E057C8
-    { 0x82E057E8, 0x4, 2, 7, 65, 0, 0x57E8, D_82E057E8 }, // D_82E057E8
-    { 0x82E057EC, 0x4, 1, 19, 65, 0, 0x57EC, D_82E057EC }, // D_82E057EC
-    { 0x82E057F0, 0x140, 80, 19, 65, 0, 0x57F0, D_82E057F0 }, // D_82E057F0
-    { 0x82E05930, 0x8, 2, 17, 65, 0, 0x5930, D_82E05930 }, // D_82E05930
-    { 0x82E05948, 0x4, 1, 10, 65, 0, 0x5948, D_82E05948 }, // D_82E05948
-    { 0x82E0594C, 0x4, 1, 10, 65, 0, 0x594C, D_82E0594C }, // D_82E0594C
-    { 0x82E05950, 0x4, 1, 10, 65, 0, 0x5950, D_82E05950 }, // D_82E05950
-    { 0x82E05954, 0x4, 1, 10, 65, 0, 0x5954, D_82E05954 }, // D_82E05954
-    { 0x82E05958, 0x4, 1, 10, 65, 0, 0x5958, D_82E05958 }, // D_82E05958
-    { 0x82E05960, 0x4, 1, 10, 65, 0, 0x5960, D_82E05960 }, // D_82E05960
-    { 0x82E05964, 0x4, 1, 10, 65, 0, 0x5964, D_82E05964 }, // D_82E05964
-    { 0x82E05968, 0x7D0, 100, 346, 65, 0, 0x5968, D_82E05968 }, // D_82E05968
-    { 0x82E06138, 0x18, 1, 347, 65, 0, 0x6138, D_82E06138 }, // D_82E06138
-    { 0x82E06150, 0x4, 1, 10, 65, 0, 0x6150, D_82E06150 }, // D_82E06150
-    { 0x82E06154, 0x4, 1, 10, 65, 0, 0x6154, D_82E06154 }, // D_82E06154
-    { 0x82E06158, 0x4, 2, 7, 65, 0, 0x6158, D_82E06158 }, // D_82E06158
-    { 0x82E0615C, 0x4, 1, 10, 65, 0, 0x615C, D_82E0615C }, // D_82E0615C
+    { 0x82E057E8, 0x4, 2, 3, 65, 0, 0x57E8, D_82E057E8 }, // D_82E057E8
+    { 0x82E057EC, 0x4, 1, 15, 65, 0, 0x57EC, D_82E057EC }, // D_82E057EC
+    { 0x82E057F0, 0x140, 80, 15, 65, 0, 0x57F0, D_82E057F0 }, // D_82E057F0
+    { 0x82E05930, 0x8, 2, 13, 65, 0, 0x5930, D_82E05930 }, // D_82E05930
+    { 0x82E05948, 0x4, 1, 6, 65, 0, 0x5948, D_82E05948 }, // D_82E05948
+    { 0x82E0594C, 0x4, 1, 6, 65, 0, 0x594C, D_82E0594C }, // D_82E0594C
+    { 0x82E05950, 0x4, 1, 6, 65, 0, 0x5950, D_82E05950 }, // D_82E05950
+    { 0x82E05954, 0x4, 1, 6, 65, 0, 0x5954, D_82E05954 }, // D_82E05954
+    { 0x82E05958, 0x4, 1, 6, 65, 0, 0x5958, D_82E05958 }, // D_82E05958
+    { 0x82E05960, 0x4, 1, 6, 65, 0, 0x5960, D_82E05960 }, // D_82E05960
+    { 0x82E05964, 0x4, 1, 6, 65, 0, 0x5964, D_82E05964 }, // D_82E05964
+    { 0x82E05968, 0x7D0, 100, 344, 65, 0, 0x5968, D_82E05968 }, // D_82E05968
+    { 0x82E06138, 0x18, 1, 345, 65, 0, 0x6138, D_82E06138 }, // D_82E06138
+    { 0x82E06150, 0x4, 1, 6, 65, 0, 0x6150, D_82E06150 }, // D_82E06150
+    { 0x82E06154, 0x4, 1, 6, 65, 0, 0x6154, D_82E06154 }, // D_82E06154
+    { 0x82E06158, 0x4, 2, 3, 65, 0, 0x6158, D_82E06158 }, // D_82E06158
+    { 0x82E0615C, 0x4, 1, 6, 65, 0, 0x615C, D_82E0615C }, // D_82E0615C
     { 0x82E06163, 0x1, 1, 0, 65, 0, 0x6163, D_82E06163 }, // D_82E06163
-    { 0x82E06164, 0x4, 1, 10, 65, 0, 0x6164, D_82E06164 }, // D_82E06164
-    { 0x82E06168, 0x3A8, 234, 10, 65, 0, 0x6168, D_82E06168 }, // D_82E06168
-    { 0x82E07108, 0x4, 1, 10, 65, 1, 0x0, D_82E07108 }, // D_82E07108
-    { 0x82E0710C, 0x4, 1, 10, 65, 1, 0x0, D_82E0710C }, // D_82E0710C
-    { 0x82E07110, 0x4, 1, 10, 65, 1, 0x0, D_82E07110 }, // D_82E07110
-    { 0x82E07114, 0x4, 1, 10, 65, 1, 0x0, D_82E07114 }, // D_82E07114
-    { 0x82E07118, 0x4, 1, 10, 65, 1, 0x0, D_82E07118 }, // D_82E07118
-    { 0x82E0711C, 0x4, 1, 10, 65, 1, 0x0, D_82E0711C }, // D_82E0711C
-    { 0x82E07120, 0x4, 1, 10, 65, 1, 0x0, D_82E07120 }, // D_82E07120
-    { 0x82E07124, 0x4, 1, 10, 65, 1, 0x0, D_82E07124 }, // D_82E07124
-    { 0x82E07128, 0x4, 1, 10, 65, 1, 0x0, D_82E07128 }, // D_82E07128
-    { 0x82E07130, 0x4, 1, 10, 65, 1, 0x0, D_82E07130 }, // D_82E07130
-    { 0x82E0713C, 0x4, 1, 10, 65, 1, 0x0, D_82E0713C }, // D_82E0713C
-    { 0x82E075E4, 0x4, 1, 10, 65, 1, 0x0, D_82E075E4 }, // D_82E075E4
-    { 0x82E075E8, 0x4, 1, 17, 65, 1, 0x0, D_82E075E8 }, // D_82E075E8
-    { 0x82E075EC, 0x4, 1, 17, 65, 1, 0x0, D_82E075EC }, // D_82E075EC
-    { 0x82E075F0, 0x4, 1, 17, 65, 1, 0x0, D_82E075F0 }, // D_82E075F0
-    { 0x82E075F4, 0x4, 1, 10, 65, 1, 0x0, D_82E075F4 }, // D_82E075F4
-    { 0x82E07600, 0x4, 1, 15, 65, 1, 0x0, D_82E07600 }, // D_82E07600
-    { 0x82E07604, 0x4, 1, 15, 65, 1, 0x0, D_82E07604 }, // D_82E07604
-    { 0x82E07608, 0x4, 1, 15, 65, 1, 0x0, D_82E07608 }, // D_82E07608
-    { 0x82E0760C, 0x4, 1, 17, 65, 1, 0x0, D_82E0760C }, // D_82E0760C
-    { 0x82E07610, 0x4, 1, 10, 65, 1, 0x0, D_82E07610 }, // D_82E07610
-    { 0x82E07614, 0x4, 1, 10, 65, 1, 0x0, D_82E07614 }, // D_82E07614
-    { 0x82E07618, 0x4, 1, 10, 65, 1, 0x0, D_82E07618 }, // D_82E07618
-    { 0x82E07620, 0x4, 1, 10, 65, 1, 0x0, D_82E07620 }, // D_82E07620
-    { 0x82E077B0, 0x4, 1, 10, 65, 1, 0x0, D_82E077B0 }, // D_82E077B0
-    { 0x82E07940, 0x4, 1, 10, 65, 1, 0x0, D_82E07940 }, // D_82E07940
-    { 0x82E07AD0, 0x4, 1, 10, 65, 1, 0x0, D_82E07AD0 }, // D_82E07AD0
-    { 0x82E07C60, 0x4, 1, 10, 65, 1, 0x0, D_82E07C60 }, // D_82E07C60
-    { 0x82E07DF0, 0x4, 1, 10, 65, 1, 0x0, D_82E07DF0 }, // D_82E07DF0
-    { 0x82E07F80, 0x4, 1, 10, 65, 1, 0x0, D_82E07F80 }, // D_82E07F80
-    { 0x82E08110, 0x4, 1, 10, 65, 1, 0x0, D_82E08110 }, // D_82E08110
-    { 0x82E082A0, 0x4, 1, 10, 65, 1, 0x0, D_82E082A0 }, // D_82E082A0
-    { 0x82E08430, 0x4, 1, 10, 65, 1, 0x0, D_82E08430 }, // D_82E08430
-    { 0x82E085C0, 0x4, 1, 10, 65, 1, 0x0, D_82E085C0 }, // D_82E085C0
-    { 0x82E085C4, 0x4, 1, 17, 65, 1, 0x0, D_82E085C4 }, // D_82E085C4
-    { 0x82E08750, 0x4, 1, 10, 65, 1, 0x0, D_82E08750 }, // D_82E08750
-    { 0x82E088E0, 0x4, 1, 10, 65, 1, 0x0, D_82E088E0 }, // D_82E088E0
-    { 0x82E08A80, 0x4, 1, 10, 65, 1, 0x0, D_82E08A80 }, // D_82E08A80
+    { 0x82E06164, 0x4, 1, 6, 65, 0, 0x6164, D_82E06164 }, // D_82E06164
+    { 0x82E06168, 0x3A8, 234, 6, 65, 0, 0x6168, D_82E06168 }, // D_82E06168
+    { 0x82E07108, 0x4, 1, 6, 65, 1, 0x0, D_82E07108 }, // D_82E07108
+    { 0x82E0710C, 0x4, 1, 6, 65, 1, 0x0, D_82E0710C }, // D_82E0710C
+    { 0x82E07110, 0x4, 1, 6, 65, 1, 0x0, D_82E07110 }, // D_82E07110
+    { 0x82E07114, 0x4, 1, 6, 65, 1, 0x0, D_82E07114 }, // D_82E07114
+    { 0x82E07118, 0x4, 1, 6, 65, 1, 0x0, D_82E07118 }, // D_82E07118
+    { 0x82E0711C, 0x4, 1, 6, 65, 1, 0x0, D_82E0711C }, // D_82E0711C
+    { 0x82E07120, 0x4, 1, 6, 65, 1, 0x0, D_82E07120 }, // D_82E07120
+    { 0x82E07124, 0x4, 1, 6, 65, 1, 0x0, D_82E07124 }, // D_82E07124
+    { 0x82E07128, 0x4, 1, 6, 65, 1, 0x0, D_82E07128 }, // D_82E07128
+    { 0x82E07130, 0x4, 1, 6, 65, 1, 0x0, D_82E07130 }, // D_82E07130
+    { 0x82E0713C, 0x4, 1, 6, 65, 1, 0x0, D_82E0713C }, // D_82E0713C
+    { 0x82E075E4, 0x4, 1, 6, 65, 1, 0x0, D_82E075E4 }, // D_82E075E4
+    { 0x82E075E8, 0x4, 1, 13, 65, 1, 0x0, D_82E075E8 }, // D_82E075E8
+    { 0x82E075EC, 0x4, 1, 13, 65, 1, 0x0, D_82E075EC }, // D_82E075EC
+    { 0x82E075F0, 0x4, 1, 13, 65, 1, 0x0, D_82E075F0 }, // D_82E075F0
+    { 0x82E075F4, 0x4, 1, 6, 65, 1, 0x0, D_82E075F4 }, // D_82E075F4
+    { 0x82E07600, 0x4, 1, 11, 65, 1, 0x0, D_82E07600 }, // D_82E07600
+    { 0x82E07604, 0x4, 1, 11, 65, 1, 0x0, D_82E07604 }, // D_82E07604
+    { 0x82E07608, 0x4, 1, 11, 65, 1, 0x0, D_82E07608 }, // D_82E07608
+    { 0x82E0760C, 0x4, 1, 13, 65, 1, 0x0, D_82E0760C }, // D_82E0760C
+    { 0x82E07610, 0x4, 1, 6, 65, 1, 0x0, D_82E07610 }, // D_82E07610
+    { 0x82E07614, 0x4, 1, 6, 65, 1, 0x0, D_82E07614 }, // D_82E07614
+    { 0x82E07618, 0x4, 1, 6, 65, 1, 0x0, D_82E07618 }, // D_82E07618
+    { 0x82E07620, 0x4, 1, 6, 65, 1, 0x0, D_82E07620 }, // D_82E07620
+    { 0x82E077B0, 0x4, 1, 6, 65, 1, 0x0, D_82E077B0 }, // D_82E077B0
+    { 0x82E07940, 0x4, 1, 6, 65, 1, 0x0, D_82E07940 }, // D_82E07940
+    { 0x82E07AD0, 0x4, 1, 6, 65, 1, 0x0, D_82E07AD0 }, // D_82E07AD0
+    { 0x82E07C60, 0x4, 1, 6, 65, 1, 0x0, D_82E07C60 }, // D_82E07C60
+    { 0x82E07DF0, 0x4, 1, 6, 65, 1, 0x0, D_82E07DF0 }, // D_82E07DF0
+    { 0x82E07F80, 0x4, 1, 6, 65, 1, 0x0, D_82E07F80 }, // D_82E07F80
+    { 0x82E08110, 0x4, 1, 6, 65, 1, 0x0, D_82E08110 }, // D_82E08110
+    { 0x82E082A0, 0x4, 1, 6, 65, 1, 0x0, D_82E082A0 }, // D_82E082A0
+    { 0x82E08430, 0x4, 1, 6, 65, 1, 0x0, D_82E08430 }, // D_82E08430
+    { 0x82E085C0, 0x4, 1, 6, 65, 1, 0x0, D_82E085C0 }, // D_82E085C0
+    { 0x82E085C4, 0x4, 1, 13, 65, 1, 0x0, D_82E085C4 }, // D_82E085C4
+    { 0x82E08750, 0x4, 1, 6, 65, 1, 0x0, D_82E08750 }, // D_82E08750
+    { 0x82E088E0, 0x4, 1, 6, 65, 1, 0x0, D_82E088E0 }, // D_82E088E0
+    { 0x82E08A80, 0x4, 1, 6, 65, 1, 0x0, D_82E08A80 }, // D_82E08A80
     { 0x82F00000, 0x20, 32, 0, 80, 0, 0x0, D_82F00000 }, // D_82F00000
     { 0x82F02B28, 0x34, 52, 0, 80, 0, 0x2B28, D_82F02B28 }, // D_82F02B28
     { 0x82F02F48, 0x34, 52, 0, 80, 0, 0x2F48, D_82F02F48 }, // D_82F02F48
@@ -8644,863 +8583,861 @@ const LiftSym gLiftSyms[] = {
     { 0x82F031C8, 0xC08, 3080, 0, 80, 0, 0x31C8, D_82F031C8 }, // D_82F031C8
     { 0x8300BC40, 0xC0, 192, 0, 69, 0, 0xBC40, D_8300BC40 }, // D_8300BC40
     { 0x8300BE3C, 0x80, 128, 0, 69, 0, 0xBE3C, D_8300BE3C }, // D_8300BE3C
-    { 0x8300BEBC, 0x20, 1, 382, 69, 0, 0xBEBC, D_8300BEBC }, // D_8300BEBC
+    { 0x8300BEBC, 0x20, 1, 380, 69, 0, 0xBEBC, D_8300BEBC }, // D_8300BEBC
     { 0x8300C01C, 0xC0, 192, 0, 69, 0, 0xC01C, D_8300C01C }, // D_8300C01C
-    { 0x8300C0F4, 0x8, 1, 383, 69, 0, 0xC0F4, D_8300C0F4 }, // D_8300C0F4
-    { 0x8300C0FC, 0x8, 1, 383, 69, 0, 0xC0FC, D_8300C0FC }, // D_8300C0FC
+    { 0x8300C0F4, 0x8, 1, 381, 69, 0, 0xC0F4, D_8300C0F4 }, // D_8300C0F4
+    { 0x8300C0FC, 0x8, 1, 381, 69, 0, 0xC0FC, D_8300C0FC }, // D_8300C0FC
     { 0x8300C29C, 0x48, 72, 0, 69, 0, 0xC29C, D_8300C29C }, // D_8300C29C
     { 0x8300C314, 0xC0, 192, 0, 69, 0, 0xC314, D_8300C314 }, // D_8300C314
-    { 0x8300C3EC, 0x8, 1, 384, 69, 0, 0xC3EC, D_8300C3EC }, // D_8300C3EC
-    { 0x8300C3F4, 0x8, 1, 383, 69, 0, 0xC3F4, D_8300C3F4 }, // D_8300C3F4
+    { 0x8300C3EC, 0x8, 1, 382, 69, 0, 0xC3EC, D_8300C3EC }, // D_8300C3EC
+    { 0x8300C3F4, 0x8, 1, 381, 69, 0, 0xC3F4, D_8300C3F4 }, // D_8300C3F4
     { 0x8300C3FC, 0x60, 96, 0, 69, 0, 0xC3FC, D_8300C3FC }, // D_8300C3FC
-    { 0x8300C45C, 0x8, 1, 384, 69, 0, 0xC45C, D_8300C45C }, // D_8300C45C
+    { 0x8300C45C, 0x8, 1, 382, 69, 0, 0xC45C, D_8300C45C }, // D_8300C45C
     { 0x8300CD00, 0x34, 52, 0, 69, 0, 0xCD00, D_8300CD00 }, // D_8300CD00
     { 0x8300CEA0, 0xC0, 192, 0, 69, 0, 0xCEA0, D_8300CEA0 }, // D_8300CEA0
     { 0x8300D164, 0x34, 52, 0, 69, 0, 0xD164, D_8300D164 }, // D_8300D164
     { 0x8300D4B4, 0x18, 24, 0, 69, 0, 0xD4B4, D_8300D4B4 }, // D_8300D4B4
-    { 0x8300D4CC, 0x20, 1, 382, 69, 0, 0xD4CC, D_8300D4CC }, // D_8300D4CC
+    { 0x8300D4CC, 0x20, 1, 380, 69, 0, 0xD4CC, D_8300D4CC }, // D_8300D4CC
     { 0x8300D4EC, 0x90, 144, 0, 69, 0, 0xD4EC, D_8300D4EC }, // D_8300D4EC
     { 0x8300D908, 0x60, 96, 0, 69, 0, 0xD908, D_8300D908 }, // D_8300D908
     { 0x8300DBE4, 0x80, 128, 0, 69, 0, 0xDBE4, D_8300DBE4 }, // D_8300DBE4
     { 0x8300EA14, 0x60, 96, 0, 69, 0, 0xEA14, D_8300EA14 }, // D_8300EA14
-    { 0x8300EE88, 0x20, 1, 382, 69, 0, 0xEE88, D_8300EE88 }, // D_8300EE88
+    { 0x8300EE88, 0x20, 1, 380, 69, 0, 0xEE88, D_8300EE88 }, // D_8300EE88
     { 0x8300F118, 0x40, 64, 0, 69, 0, 0xF118, D_8300F118 }, // D_8300F118
     { 0x8300F360, 0x40, 64, 0, 69, 0, 0xF360, D_8300F360 }, // D_8300F360
     { 0x8300F6C8, 0xF4, 244, 0, 69, 0, 0xF6C8, D_8300F6C8 }, // D_8300F6C8
-    { 0x8300F7BC, 0x1C, 7, 127, 69, 0, 0xF7BC, D_8300F7BC }, // D_8300F7BC
+    { 0x8300F7BC, 0x1C, 7, 125, 69, 0, 0xF7BC, D_8300F7BC }, // D_8300F7BC
     { 0x8300F82C, 0x4, 4, 0, 69, 0, 0xF82C, D_8300F82C }, // D_8300F82C
     { 0x8300F84C, 0x4, 4, 0, 69, 0, 0xF84C, D_8300F84C }, // D_8300F84C
-    { 0x8300F86C, 0x8, 2, 10, 69, 0, 0xF86C, D_8300F86C }, // D_8300F86C
-    { 0x8300F874, 0x8, 2, 10, 69, 0, 0xF874, D_8300F874 }, // D_8300F874
-    { 0x8300F87C, 0x8, 2, 10, 69, 0, 0xF87C, D_8300F87C }, // D_8300F87C
-    { 0x8300F884, 0x8, 2, 10, 69, 0, 0xF884, D_8300F884 }, // D_8300F884
+    { 0x8300F86C, 0x8, 2, 6, 69, 0, 0xF86C, D_8300F86C }, // D_8300F86C
+    { 0x8300F874, 0x8, 2, 6, 69, 0, 0xF874, D_8300F874 }, // D_8300F874
+    { 0x8300F87C, 0x8, 2, 6, 69, 0, 0xF87C, D_8300F87C }, // D_8300F87C
+    { 0x8300F884, 0x8, 2, 6, 69, 0, 0xF884, D_8300F884 }, // D_8300F884
     { 0x8300F88C, 0x4, 4, 0, 69, 0, 0xF88C, D_8300F88C }, // D_8300F88C
-    { 0x8300F890, 0x8, 2, 10, 69, 0, 0xF890, D_8300F890 }, // D_8300F890
-    { 0x8300F898, 0x8, 2, 10, 69, 0, 0xF898, D_8300F898 }, // D_8300F898
+    { 0x8300F890, 0x8, 2, 6, 69, 0, 0xF890, D_8300F890 }, // D_8300F890
+    { 0x8300F898, 0x8, 2, 6, 69, 0, 0xF898, D_8300F898 }, // D_8300F898
     { 0x8300F8A0, 0x38, 56, 0, 69, 0, 0xF8A0, D_8300F8A0 }, // D_8300F8A0
-    { 0x8300F918, 0x8, 1, 385, 69, 0, 0xF918, D_8300F918 }, // D_8300F918
+    { 0x8300F918, 0x8, 1, 383, 69, 0, 0xF918, D_8300F918 }, // D_8300F918
     { 0x8300F920, 0x3A0, 928, 0, 69, 0, 0xF920, D_8300F920 }, // D_8300F920
     { 0x8300FD00, 0x2780, 10112, 0, 69, 0, 0xFD00, D_8300FD00 }, // D_8300FD00
     { 0x8303FD00, 0x4, 4, 0, 69, 1, 0x0, D_8303FD00 }, // D_8303FD00
     { 0x8304FB84, 0x4, 4, 0, 69, 1, 0x0, D_8304FB84 }, // D_8304FB84
     { 0x8304FBCC, 0x5, 5, 0, 69, 1, 0x0, D_8304FBCC }, // D_8304FBCC
-    { 0x8304FC2C, 0x4, 1, 10, 69, 1, 0x0, D_8304FC2C }, // D_8304FC2C
-    { 0x8304FD00, 0xE050, 1, 388, 69, 1, 0x0, D_8304FD00 }, // D_8304FD00
+    { 0x8304FC2C, 0x4, 1, 6, 69, 1, 0x0, D_8304FC2C }, // D_8304FC2C
+    { 0x8304FD00, 0xE050, 1, 386, 69, 1, 0x0, D_8304FD00 }, // D_8304FD00
     { 0x83100000, 0x20, 32, 0, 58, 0, 0x0, D_83100000 }, // D_83100000
     { 0x83102290, 0x34, 52, 0, 58, 0, 0x2290, D_83102290 }, // D_83102290
     { 0x831022F8, 0x40, 64, 0, 58, 0, 0x22F8, D_831022F8 }, // D_831022F8
     { 0x831023E8, 0x40, 64, 0, 58, 0, 0x23E8, D_831023E8 }, // D_831023E8
     { 0x83102B4C, 0x30, 48, 0, 58, 0, 0x2B4C, D_83102B4C }, // D_83102B4C
     { 0x83102F64, 0x18, 24, 0, 58, 0, 0x2F64, D_83102F64 }, // D_83102F64
-    { 0x83103168, 0x60, 1, 324, 58, 0, 0x3168, D_83103168 }, // D_83103168
+    { 0x83103168, 0x60, 1, 322, 58, 0, 0x3168, D_83103168 }, // D_83103168
     { 0x831031C8, 0x80, 128, 0, 58, 0, 0x31C8, D_831031C8 }, // D_831031C8
     { 0x831034C4, 0x80, 128, 0, 58, 0, 0x34C4, D_831034C4 }, // D_831034C4
     { 0x831038A0, 0x40, 64, 0, 58, 0, 0x38A0, D_831038A0 }, // D_831038A0
     { 0x831039B0, 0x2F4, 756, 0, 58, 0, 0x39B0, D_831039B0 }, // D_831039B0
-    { 0x83103CA4, 0x7EC, 507, 17, 58, 0, 0x3CA4, D_83103CA4 }, // D_83103CA4
-    { 0x83200CF8, 0xC, 1, 270, 47, 0, 0xCF8, D_83200CF8 }, // D_83200CF8
+    { 0x83103CA4, 0x7EC, 507, 13, 58, 0, 0x3CA4, D_83103CA4 }, // D_83103CA4
+    { 0x83200CF8, 0xC, 1, 268, 47, 0, 0xCF8, D_83200CF8 }, // D_83200CF8
     { 0x83200D38, 0x18, 24, 0, 47, 0, 0xD38, D_83200D38 }, // D_83200D38
     { 0x83200D88, 0x1C, 28, 0, 47, 0, 0xD88, D_83200D88 }, // D_83200D88
-    { 0x83200DA4, 0x4, 1, 19, 47, 0, 0xDA4, D_83200DA4 }, // D_83200DA4
-    { 0x83200DA8, 0x4, 1, 19, 47, 0, 0xDA8, D_83200DA8 }, // D_83200DA8
-    { 0x83200DAC, 0x4, 1, 19, 47, 0, 0xDAC, D_83200DAC }, // D_83200DAC
+    { 0x83200DA4, 0x4, 1, 15, 47, 0, 0xDA4, D_83200DA4 }, // D_83200DA4
+    { 0x83200DA8, 0x4, 1, 15, 47, 0, 0xDA8, D_83200DA8 }, // D_83200DA8
+    { 0x83200DAC, 0x4, 1, 15, 47, 0, 0xDAC, D_83200DAC }, // D_83200DAC
     { 0x83200DB0, 0x48, 72, 0, 47, 0, 0xDB0, D_83200DB0 }, // D_83200DB0
-    { 0x83200DF8, 0x218, 134, 10, 47, 0, 0xDF8, D_83200DF8 }, // D_83200DF8
+    { 0x83200DF8, 0x218, 134, 6, 47, 0, 0xDF8, D_83200DF8 }, // D_83200DF8
     { 0x83300000, 0x20, 32, 0, 55, 0, 0x0, D_83300000 }, // D_83300000
-    { 0x83308760, 0x10, 8, 7, 55, 0, 0x8760, D_83308760 }, // D_83308760
-    { 0x83308770, 0x32C, 406, 7, 55, 0, 0x8770, D_83308770 }, // D_83308770
-    { 0x83308A9C, 0x390, 456, 7, 55, 0, 0x8A9C, D_83308A9C }, // D_83308A9C
-    { 0x83308E2C, 0x4, 1, 10, 55, 0, 0x8E2C, D_83308E2C }, // D_83308E2C
-    { 0x83308E30, 0x4, 1, 19, 55, 0, 0x8E30, D_83308E30 }, // D_83308E30
-    { 0x83308E34, 0x4, 1, 17, 55, 0, 0x8E34, D_83308E34 }, // D_83308E34
-    { 0x83308E38, 0x1C, 7, 10, 55, 0, 0x8E38, D_83308E38 }, // D_83308E38
-    { 0x83308E54, 0x30, 2, 298, 55, 0, 0x8E54, D_83308E54 }, // D_83308E54
-    { 0x83308E84, 0x18, 6, 10, 55, 0, 0x8E84, D_83308E84 }, // D_83308E84
-    { 0x83308E9C, 0xCC, 3, 309, 55, 0, 0x8E9C, D_83308E9C }, // D_83308E9C
+    { 0x83308760, 0x10, 8, 3, 55, 0, 0x8760, D_83308760 }, // D_83308760
+    { 0x83308770, 0x32C, 406, 3, 55, 0, 0x8770, D_83308770 }, // D_83308770
+    { 0x83308A9C, 0x390, 456, 3, 55, 0, 0x8A9C, D_83308A9C }, // D_83308A9C
+    { 0x83308E2C, 0x4, 1, 6, 55, 0, 0x8E2C, D_83308E2C }, // D_83308E2C
+    { 0x83308E30, 0x4, 1, 15, 55, 0, 0x8E30, D_83308E30 }, // D_83308E30
+    { 0x83308E34, 0x4, 1, 13, 55, 0, 0x8E34, D_83308E34 }, // D_83308E34
+    { 0x83308E38, 0x1C, 7, 6, 55, 0, 0x8E38, D_83308E38 }, // D_83308E38
+    { 0x83308E54, 0x30, 2, 296, 55, 0, 0x8E54, D_83308E54 }, // D_83308E54
+    { 0x83308E84, 0x18, 6, 6, 55, 0, 0x8E84, D_83308E84 }, // D_83308E84
+    { 0x83308E9C, 0xCC, 3, 307, 55, 0, 0x8E9C, D_83308E9C }, // D_83308E9C
     { 0x83308F68, 0x114, 276, 0, 55, 0, 0x8F68, D_83308F68 }, // D_83308F68
-    { 0x8330907C, 0x30, 12, 10, 55, 0, 0x907C, D_8330907C }, // D_8330907C
-    { 0x833090AC, 0x4, 1, 10, 55, 0, 0x90AC, D_833090AC }, // D_833090AC
-    { 0x833090B0, 0x1C, 7, 10, 55, 0, 0x90B0, D_833090B0 }, // D_833090B0
-    { 0x833090CC, 0x4, 1, 10, 55, 0, 0x90CC, D_833090CC }, // D_833090CC
-    { 0x833090D0, 0x4, 1, 10, 55, 0, 0x90D0, D_833090D0 }, // D_833090D0
-    { 0x833090D4, 0x4, 2, 7, 55, 0, 0x90D4, D_833090D4 }, // D_833090D4
-    { 0x833090D8, 0x4, 2, 7, 55, 0, 0x90D8, D_833090D8 }, // D_833090D8
-    { 0x833090DC, 0x4, 2, 7, 55, 0, 0x90DC, D_833090DC }, // D_833090DC
-    { 0x833090E0, 0xFC, 63, 10, 55, 0, 0x90E0, D_833090E0 }, // D_833090E0
-    { 0x833091DC, 0x4, 1, 310, 55, 0, 0x91DC, D_833091DC }, // D_833091DC
-    { 0x833091E0, 0x4, 1, 310, 55, 0, 0x91E0, D_833091E0 }, // D_833091E0
-    { 0x833091E4, 0x8, 2, 19, 55, 0, 0x91E4, D_833091E4 }, // D_833091E4
-    { 0x833091EC, 0x4, 1, 19, 55, 0, 0x91EC, D_833091EC }, // D_833091EC
-    { 0x8330A240, 0x18, 6, 10, 55, 0, 0xA240, D_8330A240 }, // D_8330A240
-    { 0x8330A258, 0x18, 6, 10, 55, 0, 0xA258, D_8330A258 }, // D_8330A258
-    { 0x8330A270, 0x18, 6, 10, 55, 0, 0xA270, D_8330A270 }, // D_8330A270
+    { 0x8330907C, 0x30, 12, 6, 55, 0, 0x907C, D_8330907C }, // D_8330907C
+    { 0x833090AC, 0x4, 1, 6, 55, 0, 0x90AC, D_833090AC }, // D_833090AC
+    { 0x833090B0, 0x1C, 7, 6, 55, 0, 0x90B0, D_833090B0 }, // D_833090B0
+    { 0x833090CC, 0x4, 1, 6, 55, 0, 0x90CC, D_833090CC }, // D_833090CC
+    { 0x833090D0, 0x4, 1, 6, 55, 0, 0x90D0, D_833090D0 }, // D_833090D0
+    { 0x833090D4, 0x4, 2, 3, 55, 0, 0x90D4, D_833090D4 }, // D_833090D4
+    { 0x833090D8, 0x4, 2, 3, 55, 0, 0x90D8, D_833090D8 }, // D_833090D8
+    { 0x833090DC, 0x4, 2, 3, 55, 0, 0x90DC, D_833090DC }, // D_833090DC
+    { 0x833090E0, 0xFC, 63, 6, 55, 0, 0x90E0, D_833090E0 }, // D_833090E0
+    { 0x833091DC, 0x4, 1, 308, 55, 0, 0x91DC, D_833091DC }, // D_833091DC
+    { 0x833091E0, 0x4, 1, 308, 55, 0, 0x91E0, D_833091E0 }, // D_833091E0
+    { 0x833091E4, 0x8, 2, 15, 55, 0, 0x91E4, D_833091E4 }, // D_833091E4
+    { 0x833091EC, 0x4, 1, 15, 55, 0, 0x91EC, D_833091EC }, // D_833091EC
+    { 0x8330A240, 0x18, 6, 6, 55, 0, 0xA240, D_8330A240 }, // D_8330A240
+    { 0x8330A258, 0x18, 6, 6, 55, 0, 0xA258, D_8330A258 }, // D_8330A258
+    { 0x8330A270, 0x18, 6, 6, 55, 0, 0xA270, D_8330A270 }, // D_8330A270
     { 0x8330A288, 0x1C, 28, 0, 55, 0, 0xA288, D_8330A288 }, // D_8330A288
-    { 0x8330A2A4, 0x4, 1, 310, 55, 0, 0xA2A4, D_8330A2A4 }, // D_8330A2A4
-    { 0x8330A2A8, 0x8, 2, 10, 55, 0, 0xA2A8, D_8330A2A8 }, // D_8330A2A8
-    { 0x8330A2B0, 0x110, 1, 311, 55, 0, 0xA2B0, D_8330A2B0 }, // D_8330A2B0
-    { 0x8330A4C4, 0x4, 1, 10, 55, 0, 0xA4C4, D_8330A4C4 }, // D_8330A4C4
+    { 0x8330A2A4, 0x4, 1, 308, 55, 0, 0xA2A4, D_8330A2A4 }, // D_8330A2A4
+    { 0x8330A2A8, 0x8, 2, 6, 55, 0, 0xA2A8, D_8330A2A8 }, // D_8330A2A8
+    { 0x8330A2B0, 0x110, 1, 309, 55, 0, 0xA2B0, D_8330A2B0 }, // D_8330A2B0
+    { 0x8330A4C4, 0x4, 1, 6, 55, 0, 0xA4C4, D_8330A4C4 }, // D_8330A4C4
     { 0x8330A4C8, 0x4, 4, 0, 55, 0, 0xA4C8, D_8330A4C8 }, // D_8330A4C8
-    { 0x8330A4CC, 0x4, 1, 10, 55, 0, 0xA4CC, D_8330A4CC }, // D_8330A4CC
+    { 0x8330A4CC, 0x4, 1, 6, 55, 0, 0xA4CC, D_8330A4CC }, // D_8330A4CC
     { 0x8330A4D0, 0x1B0, 432, 0, 55, 0, 0xA4D0, D_8330A4D0 }, // D_8330A4D0
-    { 0x8330A680, 0x120, 72, 10, 55, 0, 0xA680, D_8330A680 }, // D_8330A680
+    { 0x8330A680, 0x120, 72, 6, 55, 0, 0xA680, D_8330A680 }, // D_8330A680
     { 0x8330A7A0, 0x48, 72, 0, 55, 0, 0xA7A0, D_8330A7A0 }, // D_8330A7A0
-    { 0x8330A7E8, 0x120, 72, 10, 55, 0, 0xA7E8, D_8330A7E8 }, // D_8330A7E8
+    { 0x8330A7E8, 0x120, 72, 6, 55, 0, 0xA7E8, D_8330A7E8 }, // D_8330A7E8
     { 0x8330A908, 0x48, 72, 0, 55, 0, 0xA908, D_8330A908 }, // D_8330A908
-    { 0x8330A950, 0x120, 72, 10, 55, 0, 0xA950, D_8330A950 }, // D_8330A950
+    { 0x8330A950, 0x120, 72, 6, 55, 0, 0xA950, D_8330A950 }, // D_8330A950
     { 0x8330AA70, 0x24, 36, 0, 55, 0, 0xAA70, D_8330AA70 }, // D_8330AA70
-    { 0x8330AA94, 0x4, 1, 19, 55, 0, 0xAA94, D_8330AA94 }, // D_8330AA94
-    { 0x8330AA98, 0x4, 1, 19, 55, 0, 0xAA98, D_8330AA98 }, // D_8330AA98
-    { 0x8330AA9C, 0x13C, 79, 19, 55, 0, 0xAA9C, D_8330AA9C }, // D_8330AA9C
-    { 0x8330ABD8, 0x4, 1, 10, 55, 0, 0xABD8, D_8330ABD8 }, // D_8330ABD8
-    { 0x8330ABDC, 0x4, 1, 10, 55, 0, 0xABDC, D_8330ABDC }, // D_8330ABDC
-    { 0x8330ABE0, 0x8, 2, 10, 55, 0, 0xABE0, D_8330ABE0 }, // D_8330ABE0
-    { 0x8330ABE8, 0x4, 1, 10, 55, 0, 0xABE8, D_8330ABE8 }, // D_8330ABE8
-    { 0x8330ABEC, 0x4, 1, 10, 55, 0, 0xABEC, D_8330ABEC }, // D_8330ABEC
-    { 0x8330ABF0, 0x4, 1, 10, 55, 0, 0xABF0, D_8330ABF0 }, // D_8330ABF0
-    { 0x8330ABF4, 0x4, 1, 10, 55, 0, 0xABF4, D_8330ABF4 }, // D_8330ABF4
-    { 0x8330AC08, 0x8, 2, 10, 55, 0, 0xAC08, D_8330AC08 }, // D_8330AC08
-    { 0x8330AC20, 0x4, 1, 10, 55, 0, 0xAC20, D_8330AC20 }, // D_8330AC20
-    { 0x8330AC58, 0x4, 1, 10, 55, 0, 0xAC58, D_8330AC58 }, // D_8330AC58
-    { 0x8330AC5C, 0x4, 1, 19, 55, 0, 0xAC5C, D_8330AC5C }, // D_8330AC5C
-    { 0x8330AC60, 0x8, 2, 19, 55, 0, 0xAC60, D_8330AC60 }, // D_8330AC60
-    { 0x8330ACCC, 0x4, 1, 19, 55, 0, 0xACCC, D_8330ACCC }, // D_8330ACCC
-    { 0x8330ACD0, 0x4, 1, 19, 55, 0, 0xACD0, D_8330ACD0 }, // D_8330ACD0
-    { 0x8330ACD4, 0x4, 1, 19, 55, 0, 0xACD4, D_8330ACD4 }, // D_8330ACD4
-    { 0x8330ACD8, 0x4, 1, 19, 55, 0, 0xACD8, D_8330ACD8 }, // D_8330ACD8
-    { 0x8330ACDC, 0x4, 1, 19, 55, 0, 0xACDC, D_8330ACDC }, // D_8330ACDC
+    { 0x8330AA94, 0x4, 1, 15, 55, 0, 0xAA94, D_8330AA94 }, // D_8330AA94
+    { 0x8330AA98, 0x4, 1, 15, 55, 0, 0xAA98, D_8330AA98 }, // D_8330AA98
+    { 0x8330AA9C, 0x13C, 79, 15, 55, 0, 0xAA9C, D_8330AA9C }, // D_8330AA9C
+    { 0x8330ABD8, 0x4, 1, 6, 55, 0, 0xABD8, D_8330ABD8 }, // D_8330ABD8
+    { 0x8330ABDC, 0x4, 1, 6, 55, 0, 0xABDC, D_8330ABDC }, // D_8330ABDC
+    { 0x8330ABE0, 0x8, 2, 6, 55, 0, 0xABE0, D_8330ABE0 }, // D_8330ABE0
+    { 0x8330ABE8, 0x4, 1, 6, 55, 0, 0xABE8, D_8330ABE8 }, // D_8330ABE8
+    { 0x8330ABEC, 0x4, 1, 6, 55, 0, 0xABEC, D_8330ABEC }, // D_8330ABEC
+    { 0x8330ABF0, 0x4, 1, 6, 55, 0, 0xABF0, D_8330ABF0 }, // D_8330ABF0
+    { 0x8330ABF4, 0x4, 1, 6, 55, 0, 0xABF4, D_8330ABF4 }, // D_8330ABF4
+    { 0x8330AC08, 0x8, 2, 6, 55, 0, 0xAC08, D_8330AC08 }, // D_8330AC08
+    { 0x8330AC20, 0x4, 1, 6, 55, 0, 0xAC20, D_8330AC20 }, // D_8330AC20
+    { 0x8330AC58, 0x4, 1, 6, 55, 0, 0xAC58, D_8330AC58 }, // D_8330AC58
+    { 0x8330AC5C, 0x4, 1, 15, 55, 0, 0xAC5C, D_8330AC5C }, // D_8330AC5C
+    { 0x8330AC60, 0x8, 2, 15, 55, 0, 0xAC60, D_8330AC60 }, // D_8330AC60
+    { 0x8330ACCC, 0x4, 1, 15, 55, 0, 0xACCC, D_8330ACCC }, // D_8330ACCC
+    { 0x8330ACD0, 0x4, 1, 15, 55, 0, 0xACD0, D_8330ACD0 }, // D_8330ACD0
+    { 0x8330ACD4, 0x4, 1, 15, 55, 0, 0xACD4, D_8330ACD4 }, // D_8330ACD4
+    { 0x8330ACD8, 0x4, 1, 15, 55, 0, 0xACD8, D_8330ACD8 }, // D_8330ACD8
+    { 0x8330ACDC, 0x4, 1, 15, 55, 0, 0xACDC, D_8330ACDC }, // D_8330ACDC
     { 0x83400000, 0x20, 32, 0, 56, 0, 0x0, D_83400000 }, // D_83400000
-    { 0x83403780, 0x4F8, 636, 7, 56, 0, 0x3780, D_83403780 }, // D_83403780
-    { 0x83403C78, 0x4, 1, 19, 56, 0, 0x3C78, D_83403C78 }, // D_83403C78
-    { 0x83403C7C, 0x4, 1, 10, 56, 0, 0x3C7C, D_83403C7C }, // D_83403C7C
-    { 0x83403C80, 0x44, 1, 313, 56, 0, 0x3C80, D_83403C80 }, // D_83403C80
-    { 0x83403CC4, 0xA4, 1, 314, 56, 0, 0x3CC4, D_83403CC4 }, // D_83403CC4
-    { 0x83403D68, 0x14, 5, 10, 56, 0, 0x3D68, D_83403D68 }, // D_83403D68
-    { 0x83403D7C, 0x4, 1, 19, 56, 0, 0x3D7C, D_83403D7C }, // D_83403D7C
-    { 0x83403D80, 0xC, 3, 19, 56, 0, 0x3D80, D_83403D80 }, // D_83403D80
-    { 0x83403D8C, 0x40, 1, 315, 56, 0, 0x3D8C, D_83403D8C }, // D_83403D8C
-    { 0x83403DCC, 0x3C, 1, 316, 56, 0, 0x3DCC, D_83403DCC }, // D_83403DCC
-    { 0x83403E08, 0xC, 3, 10, 56, 0, 0x3E08, D_83403E08 }, // D_83403E08
-    { 0x83403E14, 0x4, 1, 10, 56, 0, 0x3E14, D_83403E14 }, // D_83403E14
-    { 0x83403E18, 0x4, 2, 7, 56, 0, 0x3E18, D_83403E18 }, // D_83403E18
-    { 0x83403E1C, 0x4, 2, 7, 56, 0, 0x3E1C, D_83403E1C }, // D_83403E1C
+    { 0x83403780, 0x4F8, 636, 3, 56, 0, 0x3780, D_83403780 }, // D_83403780
+    { 0x83403C78, 0x4, 1, 15, 56, 0, 0x3C78, D_83403C78 }, // D_83403C78
+    { 0x83403C7C, 0x4, 1, 6, 56, 0, 0x3C7C, D_83403C7C }, // D_83403C7C
+    { 0x83403C80, 0x44, 1, 311, 56, 0, 0x3C80, D_83403C80 }, // D_83403C80
+    { 0x83403CC4, 0xA4, 1, 312, 56, 0, 0x3CC4, D_83403CC4 }, // D_83403CC4
+    { 0x83403D68, 0x14, 5, 6, 56, 0, 0x3D68, D_83403D68 }, // D_83403D68
+    { 0x83403D7C, 0x4, 1, 15, 56, 0, 0x3D7C, D_83403D7C }, // D_83403D7C
+    { 0x83403D80, 0xC, 3, 15, 56, 0, 0x3D80, D_83403D80 }, // D_83403D80
+    { 0x83403D8C, 0x40, 1, 313, 56, 0, 0x3D8C, D_83403D8C }, // D_83403D8C
+    { 0x83403DCC, 0x3C, 1, 314, 56, 0, 0x3DCC, D_83403DCC }, // D_83403DCC
+    { 0x83403E08, 0xC, 3, 6, 56, 0, 0x3E08, D_83403E08 }, // D_83403E08
+    { 0x83403E14, 0x4, 1, 6, 56, 0, 0x3E14, D_83403E14 }, // D_83403E14
+    { 0x83403E18, 0x4, 2, 3, 56, 0, 0x3E18, D_83403E18 }, // D_83403E18
+    { 0x83403E1C, 0x4, 2, 3, 56, 0, 0x3E1C, D_83403E1C }, // D_83403E1C
     { 0x83403E20, 0xDC, 220, 0, 56, 0, 0x3E20, D_83403E20 }, // D_83403E20
-    { 0x83403EFC, 0x4, 1, 269, 56, 0, 0x3EFC, D_83403EFC }, // D_83403EFC
-    { 0x83404130, 0x18, 6, 10, 56, 0, 0x4130, D_83404130 }, // D_83404130
-    { 0x83404148, 0x1C, 7, 10, 56, 0, 0x4148, D_83404148 }, // D_83404148
-    { 0x83404164, 0x4, 1, 15, 56, 0, 0x4164, D_83404164 }, // D_83404164
-    { 0x83404168, 0x4, 1, 17, 56, 0, 0x4168, D_83404168 }, // D_83404168
-    { 0x8340416C, 0x4, 1, 20, 56, 0, 0x416C, D_8340416C }, // D_8340416C
+    { 0x83403EFC, 0x4, 1, 267, 56, 0, 0x3EFC, D_83403EFC }, // D_83403EFC
+    { 0x83404130, 0x18, 6, 6, 56, 0, 0x4130, D_83404130 }, // D_83404130
+    { 0x83404148, 0x1C, 7, 6, 56, 0, 0x4148, D_83404148 }, // D_83404148
+    { 0x83404164, 0x4, 1, 11, 56, 0, 0x4164, D_83404164 }, // D_83404164
+    { 0x83404168, 0x4, 1, 13, 56, 0, 0x4168, D_83404168 }, // D_83404168
+    { 0x8340416C, 0x4, 1, 16, 56, 0, 0x416C, D_8340416C }, // D_8340416C
     { 0x83404170, 0x18, 24, 0, 56, 0, 0x4170, D_83404170 }, // D_83404170
-    { 0x83404188, 0x90, 1, 317, 56, 0, 0x4188, D_83404188 }, // D_83404188
+    { 0x83404188, 0x90, 1, 315, 56, 0, 0x4188, D_83404188 }, // D_83404188
     { 0x83404228, 0x1C, 28, 0, 56, 0, 0x4228, D_83404228 }, // D_83404228
-    { 0x83404244, 0x4, 1, 10, 56, 0, 0x4244, D_83404244 }, // D_83404244
+    { 0x83404244, 0x4, 1, 6, 56, 0, 0x4244, D_83404244 }, // D_83404244
     { 0x83404248, 0x4, 4, 0, 56, 0, 0x4248, D_83404248 }, // D_83404248
-    { 0x8340424C, 0x4, 1, 10, 56, 0, 0x424C, D_8340424C }, // D_8340424C
+    { 0x8340424C, 0x4, 1, 6, 56, 0, 0x424C, D_8340424C }, // D_8340424C
     { 0x83404250, 0x24, 36, 0, 56, 0, 0x4250, D_83404250 }, // D_83404250
-    { 0x83404274, 0x144, 81, 19, 56, 0, 0x4274, D_83404274 }, // D_83404274
+    { 0x83404274, 0x144, 81, 15, 56, 0, 0x4274, D_83404274 }, // D_83404274
     { 0x834043B8, 0x168, 360, 0, 56, 0, 0x43B8, D_834043B8 }, // D_834043B8
     { 0x83404688, 0x24, 36, 0, 56, 0, 0x4688, D_83404688 }, // D_83404688
-    { 0x834046AC, 0x144, 81, 19, 56, 0, 0x46AC, D_834046AC }, // D_834046AC
-    { 0x834047F0, 0x8, 2, 10, 56, 0, 0x47F0, D_834047F0 }, // D_834047F0
-    { 0x834047F8, 0x8, 2, 10, 56, 0, 0x47F8, D_834047F8 }, // D_834047F8
-    { 0x83404800, 0x8, 2, 10, 56, 0, 0x4800, D_83404800 }, // D_83404800
-    { 0x83404808, 0x20, 1, 318, 56, 0, 0x4808, D_83404808 }, // D_83404808
-    { 0x83404828, 0x20, 1, 318, 56, 0, 0x4828, D_83404828 }, // D_83404828
-    { 0x83404848, 0x40, 1, 315, 56, 0, 0x4848, D_83404848 }, // D_83404848
-    { 0x834048B8, 0x4, 1, 10, 56, 0, 0x48B8, D_834048B8 }, // D_834048B8
-    { 0x834048C4, 0x4, 1, 19, 56, 0, 0x48C4, D_834048C4 }, // D_834048C4
-    { 0x834048C8, 0x4, 1, 19, 56, 0, 0x48C8, D_834048C8 }, // D_834048C8
-    { 0x834048CC, 0x4, 1, 19, 56, 0, 0x48CC, D_834048CC }, // D_834048CC
-    { 0x834048D0, 0x4, 1, 19, 56, 0, 0x48D0, D_834048D0 }, // D_834048D0
-    { 0x834048D4, 0x4, 1, 19, 56, 0, 0x48D4, D_834048D4 }, // D_834048D4
-    { 0x834048D8, 0x4, 1, 19, 56, 0, 0x48D8, D_834048D8 }, // D_834048D8
-    { 0x834048DC, 0x4, 1, 19, 56, 0, 0x48DC, D_834048DC }, // D_834048DC
-    { 0x834048F4, 0x4, 1, 19, 56, 0, 0x48F4, D_834048F4 }, // D_834048F4
-    { 0x834048F8, 0x4, 1, 19, 56, 0, 0x48F8, D_834048F8 }, // D_834048F8
-    { 0x834048FC, 0x4, 1, 10, 56, 0, 0x48FC, D_834048FC }, // D_834048FC
-    { 0x83404900, 0x6A0, 424, 10, 56, 0, 0x4900, D_83404900 }, // D_83404900
+    { 0x834046AC, 0x144, 81, 15, 56, 0, 0x46AC, D_834046AC }, // D_834046AC
+    { 0x834047F0, 0x8, 2, 6, 56, 0, 0x47F0, D_834047F0 }, // D_834047F0
+    { 0x834047F8, 0x8, 2, 6, 56, 0, 0x47F8, D_834047F8 }, // D_834047F8
+    { 0x83404800, 0x8, 2, 6, 56, 0, 0x4800, D_83404800 }, // D_83404800
+    { 0x83404808, 0x20, 1, 316, 56, 0, 0x4808, D_83404808 }, // D_83404808
+    { 0x83404828, 0x20, 1, 316, 56, 0, 0x4828, D_83404828 }, // D_83404828
+    { 0x83404848, 0x40, 1, 313, 56, 0, 0x4848, D_83404848 }, // D_83404848
+    { 0x834048B8, 0x4, 1, 6, 56, 0, 0x48B8, D_834048B8 }, // D_834048B8
+    { 0x834048C4, 0x4, 1, 15, 56, 0, 0x48C4, D_834048C4 }, // D_834048C4
+    { 0x834048C8, 0x4, 1, 15, 56, 0, 0x48C8, D_834048C8 }, // D_834048C8
+    { 0x834048CC, 0x4, 1, 15, 56, 0, 0x48CC, D_834048CC }, // D_834048CC
+    { 0x834048D0, 0x4, 1, 15, 56, 0, 0x48D0, D_834048D0 }, // D_834048D0
+    { 0x834048D4, 0x4, 1, 15, 56, 0, 0x48D4, D_834048D4 }, // D_834048D4
+    { 0x834048D8, 0x4, 1, 15, 56, 0, 0x48D8, D_834048D8 }, // D_834048D8
+    { 0x834048DC, 0x4, 1, 15, 56, 0, 0x48DC, D_834048DC }, // D_834048DC
+    { 0x834048F4, 0x4, 1, 15, 56, 0, 0x48F4, D_834048F4 }, // D_834048F4
+    { 0x834048F8, 0x4, 1, 15, 56, 0, 0x48F8, D_834048F8 }, // D_834048F8
+    { 0x834048FC, 0x4, 1, 6, 56, 0, 0x48FC, D_834048FC }, // D_834048FC
+    { 0x83404900, 0x6A0, 424, 6, 56, 0, 0x4900, D_83404900 }, // D_83404900
     { 0x83500000, 0x20, 32, 0, 2, 0, 0x0, D_83500000 }, // D_83500000
-    { 0x83503AC0, 0x4, 1, 10, 2, 0, 0x3AC0, D_83503AC0 }, // D_83503AC0
-    { 0x83503AC4, 0x4, 1, 10, 2, 0, 0x3AC4, D_83503AC4 }, // D_83503AC4
-    { 0x83503AC8, 0xC, 3, 10, 2, 0, 0x3AC8, D_83503AC8 }, // D_83503AC8
-    { 0x83503AD4, 0xC, 3, 10, 2, 0, 0x3AD4, D_83503AD4 }, // D_83503AD4
-    { 0x83503AE0, 0x8, 2, 10, 2, 0, 0x3AE0, D_83503AE0 }, // D_83503AE0
-    { 0x83503AE8, 0x4, 1, 10, 2, 0, 0x3AE8, D_83503AE8 }, // D_83503AE8
-    { 0x83503AEC, 0x4, 1, 10, 2, 0, 0x3AEC, D_83503AEC }, // D_83503AEC
-    { 0x83503AF0, 0x4, 1, 10, 2, 0, 0x3AF0, D_83503AF0 }, // D_83503AF0
-    { 0x83503AF4, 0xC, 3, 10, 2, 0, 0x3AF4, D_83503AF4 }, // D_83503AF4
-    { 0x83503B00, 0xA8, 1, 123, 2, 0, 0x3B00, D_83503B00 }, // D_83503B00
-    { 0x83503BA8, 0x8, 2, 10, 2, 0, 0x3BA8, D_83503BA8 }, // D_83503BA8
-    { 0x83503BB0, 0x4, 1, 10, 2, 0, 0x3BB0, D_83503BB0 }, // D_83503BB0
-    { 0x83503BB4, 0x8, 2, 10, 2, 0, 0x3BB4, D_83503BB4 }, // D_83503BB4
-    { 0x83503BBC, 0x8, 2, 10, 2, 0, 0x3BBC, D_83503BBC }, // D_83503BBC
-    { 0x83503BC4, 0x8, 2, 10, 2, 0, 0x3BC4, D_83503BC4 }, // D_83503BC4
-    { 0x83503BCC, 0x14, 5, 10, 2, 0, 0x3BCC, D_83503BCC }, // D_83503BCC
-    { 0x83503BE4, 0x4, 1, 19, 2, 0, 0x3BE4, D_83503BE4 }, // D_83503BE4
-    { 0x83503BE8, 0x4, 1, 19, 2, 0, 0x3BE8, D_83503BE8 }, // D_83503BE8
+    { 0x83503AC0, 0x4, 1, 6, 2, 0, 0x3AC0, D_83503AC0 }, // D_83503AC0
+    { 0x83503AC4, 0x4, 1, 6, 2, 0, 0x3AC4, D_83503AC4 }, // D_83503AC4
+    { 0x83503AC8, 0xC, 3, 6, 2, 0, 0x3AC8, D_83503AC8 }, // D_83503AC8
+    { 0x83503AD4, 0xC, 3, 6, 2, 0, 0x3AD4, D_83503AD4 }, // D_83503AD4
+    { 0x83503AE0, 0x8, 2, 6, 2, 0, 0x3AE0, D_83503AE0 }, // D_83503AE0
+    { 0x83503AE8, 0x4, 1, 6, 2, 0, 0x3AE8, D_83503AE8 }, // D_83503AE8
+    { 0x83503AEC, 0x4, 1, 6, 2, 0, 0x3AEC, D_83503AEC }, // D_83503AEC
+    { 0x83503AF0, 0x4, 1, 6, 2, 0, 0x3AF0, D_83503AF0 }, // D_83503AF0
+    { 0x83503AF4, 0xC, 3, 6, 2, 0, 0x3AF4, D_83503AF4 }, // D_83503AF4
+    { 0x83503B00, 0xA8, 1, 121, 2, 0, 0x3B00, D_83503B00 }, // D_83503B00
+    { 0x83503BA8, 0x8, 2, 6, 2, 0, 0x3BA8, D_83503BA8 }, // D_83503BA8
+    { 0x83503BB0, 0x4, 1, 6, 2, 0, 0x3BB0, D_83503BB0 }, // D_83503BB0
+    { 0x83503BB4, 0x8, 2, 6, 2, 0, 0x3BB4, D_83503BB4 }, // D_83503BB4
+    { 0x83503BBC, 0x8, 2, 6, 2, 0, 0x3BBC, D_83503BBC }, // D_83503BBC
+    { 0x83503BC4, 0x8, 2, 6, 2, 0, 0x3BC4, D_83503BC4 }, // D_83503BC4
+    { 0x83503BCC, 0x14, 5, 6, 2, 0, 0x3BCC, D_83503BCC }, // D_83503BCC
+    { 0x83503BE4, 0x4, 1, 15, 2, 0, 0x3BE4, D_83503BE4 }, // D_83503BE4
+    { 0x83503BE8, 0x4, 1, 15, 2, 0, 0x3BE8, D_83503BE8 }, // D_83503BE8
     { 0x83503BEC, 0x34, 52, 0, 2, 0, 0x3BEC, D_83503BEC }, // D_83503BEC
-    { 0x83503C20, 0x4, 2, 18, 2, 0, 0x3C20, D_83503C20 }, // D_83503C20
+    { 0x83503C20, 0x4, 2, 14, 2, 0, 0x3C20, D_83503C20 }, // D_83503C20
     { 0x83503C24, 0xB8, 184, 0, 2, 0, 0x3C24, D_83503C24 }, // D_83503C24
-    { 0x83503D34, 0x10, 4, 10, 2, 0, 0x3D34, D_83503D34 }, // D_83503D34
-    { 0x83503D44, 0x4, 1, 10, 2, 0, 0x3D44, D_83503D44 }, // D_83503D44
-    { 0x83503D48, 0x4, 1, 10, 2, 0, 0x3D48, D_83503D48 }, // D_83503D48
-    { 0x83503D4C, 0x54, 21, 10, 2, 0, 0x3D4C, D_83503D4C }, // D_83503D4C
-    { 0x83503DA0, 0x4, 1, 19, 2, 0, 0x3DA0, D_83503DA0 }, // D_83503DA0
-    { 0x83503DA4, 0x4, 1, 19, 2, 0, 0x3DA4, D_83503DA4 }, // D_83503DA4
-    { 0x83503DA8, 0x4, 1, 19, 2, 0, 0x3DA8, D_83503DA8 }, // D_83503DA8
-    { 0x83503DAC, 0x94, 37, 10, 2, 0, 0x3DAC, D_83503DAC }, // D_83503DAC
-    { 0x83503E40, 0x4, 1, 19, 2, 0, 0x3E40, D_83503E40 }, // D_83503E40
-    { 0x83503E44, 0x4, 1, 19, 2, 0, 0x3E44, D_83503E44 }, // D_83503E44
-    { 0x83503E48, 0x18, 3, 62, 2, 0, 0x3E48, D_83503E48 }, // D_83503E48
-    { 0x83503E80, 0x8, 1, 124, 2, 0, 0x3E80, D_83503E80 }, // D_83503E80
-    { 0x83503E88, 0xA8, 1, 123, 2, 0, 0x3E88, D_83503E88 }, // D_83503E88
-    { 0x83503F30, 0x20, 32, 0, 2, 0, 0x3F30, D_83503F30 }, // D_83503F30
-    { 0x83503F50, 0x4, 1, 10, 2, 0, 0x3F50, D_83503F50 }, // D_83503F50
-    { 0x83503F54, 0x18, 24, 0, 2, 0, 0x3F54, D_83503F54 }, // D_83503F54
-    { 0x83503F6C, 0x4, 1, 10, 2, 0, 0x3F6C, D_83503F6C }, // D_83503F6C
+    { 0x83503D34, 0x10, 4, 6, 2, 0, 0x3D34, D_83503D34 }, // D_83503D34
+    { 0x83503D44, 0x4, 1, 6, 2, 0, 0x3D44, D_83503D44 }, // D_83503D44
+    { 0x83503D48, 0x4, 1, 6, 2, 0, 0x3D48, D_83503D48 }, // D_83503D48
+    { 0x83503D4C, 0x54, 21, 6, 2, 0, 0x3D4C, D_83503D4C }, // D_83503D4C
+    { 0x83503DA0, 0x4, 1, 15, 2, 0, 0x3DA0, D_83503DA0 }, // D_83503DA0
+    { 0x83503DA4, 0x4, 1, 15, 2, 0, 0x3DA4, D_83503DA4 }, // D_83503DA4
+    { 0x83503DA8, 0x4, 1, 15, 2, 0, 0x3DA8, D_83503DA8 }, // D_83503DA8
+    { 0x83503DAC, 0x94, 37, 6, 2, 0, 0x3DAC, D_83503DAC }, // D_83503DAC
+    { 0x83503E40, 0x4, 1, 15, 2, 0, 0x3E40, D_83503E40 }, // D_83503E40
+    { 0x83503E44, 0x4, 1, 15, 2, 0, 0x3E44, D_83503E44 }, // D_83503E44
+    { 0x83503E48, 0x18, 3, 58, 2, 0, 0x3E48, D_83503E48 }, // D_83503E48
+    { 0x83503E80, 0x8, 1, 122, 2, 0, 0x3E80, D_83503E80 }, // D_83503E80
+    { 0x83503E88, 0xA8, 1, 121, 2, 0, 0x3E88, D_83503E88 }, // D_83503E88
+    { 0x83503F30, 0x3C, 60, 0, 2, 0, 0x3F30, D_83503F30 }, // D_83503F30
+    { 0x83503F6C, 0x4, 1, 6, 2, 0, 0x3F6C, D_83503F6C }, // D_83503F6C
     { 0x83503F70, 0x168, 360, 0, 2, 0, 0x3F70, D_83503F70 }, // D_83503F70
-    { 0x835040D8, 0x4, 1, 10, 2, 0, 0x40D8, D_835040D8 }, // D_835040D8
+    { 0x835040D8, 0x4, 1, 6, 2, 0, 0x40D8, D_835040D8 }, // D_835040D8
     { 0x835040DC, 0x4, 4, 0, 2, 0, 0x40DC, D_835040DC }, // D_835040DC
-    { 0x835040E0, 0x4, 1, 19, 2, 0, 0x40E0, D_835040E0 }, // D_835040E0
+    { 0x835040E0, 0x4, 1, 15, 2, 0, 0x40E0, D_835040E0 }, // D_835040E0
     { 0x83F00000, 0x20, 32, 0, 8, 0, 0x0, D_83F00000 }, // D_83F00000
-    { 0x83F003F0, 0x10, 4, 10, 8, 0, 0x3F0, D_83F003F0 }, // D_83F003F0
+    { 0x83F003F0, 0x10, 4, 6, 8, 0, 0x3F0, D_83F003F0 }, // D_83F003F0
     { 0x84100000, 0x20, 32, 0, 79, 0, 0x0, D_84100000 }, // D_84100000
-    { 0x84162A30, 0x10, 4, 242, 79, 0, 0x62A30, D_84162A30 }, // D_84162A30
-    { 0x8416A170, 0x50, 10, 14, 79, 0, 0x6A170, D_8416A170 }, // D_8416A170
-    { 0x8416A1C0, 0x50, 10, 14, 79, 0, 0x6A1C0, D_8416A1C0 }, // D_8416A1C0
+    { 0x84162A30, 0x10, 4, 240, 79, 0, 0x62A30, D_84162A30 }, // D_84162A30
+    { 0x8416A170, 0x50, 10, 10, 79, 0, 0x6A170, D_8416A170 }, // D_8416A170
+    { 0x8416A1C0, 0x50, 10, 10, 79, 0, 0x6A1C0, D_8416A1C0 }, // D_8416A1C0
     { 0x84172A18, 0x18, 24, 0, 79, 0, 0x72A18, D_84172A18 }, // D_84172A18
-    { 0x84182154, 0x63C, 399, 10, 79, 0, 0x82154, D_84182154 }, // D_84182154
+    { 0x84182154, 0x63C, 399, 6, 79, 0, 0x82154, D_84182154 }, // D_84182154
     { 0x84182A5C, 0x4, 4, 0, 79, 0, 0x82A5C, D_84182A5C }, // D_84182A5C
-    { 0x84182A60, 0x980, 304, 340, 79, 0, 0x82A60, D_84182A60 }, // D_84182A60
+    { 0x84182A60, 0x980, 304, 338, 79, 0, 0x82A60, D_84182A60 }, // D_84182A60
     { 0x841833E0, 0x320, 800, 0, 79, 0, 0x833E0, D_841833E0 }, // D_841833E0
-    { 0x84183700, 0x78, 30, 10, 79, 0, 0x83700, D_84183700 }, // D_84183700
-    { 0x84183778, 0x78, 30, 10, 79, 0, 0x83778, D_84183778 }, // D_84183778
-    { 0x841837F0, 0x80, 32, 10, 79, 0, 0x837F0, D_841837F0 }, // D_841837F0
+    { 0x84183700, 0x78, 30, 6, 79, 0, 0x83700, D_84183700 }, // D_84183700
+    { 0x84183778, 0x78, 30, 6, 79, 0, 0x83778, D_84183778 }, // D_84183778
+    { 0x841837F0, 0x80, 32, 6, 79, 0, 0x837F0, D_841837F0 }, // D_841837F0
     { 0x84183870, 0xC0, 192, 0, 79, 0, 0x83870, D_84183870 }, // D_84183870
-    { 0x84183930, 0xC, 3, 10, 79, 0, 0x83930, D_84183930 }, // D_84183930
+    { 0x84183930, 0xC, 3, 6, 79, 0, 0x83930, D_84183930 }, // D_84183930
     { 0x8418393C, 0x84, 132, 0, 79, 0, 0x8393C, D_8418393C }, // D_8418393C
-    { 0x841839C0, 0xC, 1, 37, 79, 0, 0x839C0, D_841839C0 }, // D_841839C0
-    { 0x841839CC, 0xC, 1, 37, 79, 0, 0x839CC, D_841839CC }, // D_841839CC
-    { 0x841839E0, 0xC, 3, 10, 79, 0, 0x839E0, D_841839E0 }, // D_841839E0
-    { 0x841839EC, 0x8, 2, 10, 79, 0, 0x839EC, D_841839EC }, // D_841839EC
-    { 0x841839F4, 0x10, 4, 10, 79, 0, 0x839F4, D_841839F4 }, // D_841839F4
-    { 0x84183A04, 0x8, 2, 10, 79, 0, 0x83A04, D_84183A04 }, // D_84183A04
-    { 0x84183A0C, 0xC, 3, 10, 79, 0, 0x83A0C, D_84183A0C }, // D_84183A0C
-    { 0x84183A18, 0x10, 4, 10, 79, 0, 0x83A18, D_84183A18 }, // D_84183A18
+    { 0x841839C0, 0xC, 1, 33, 79, 0, 0x839C0, D_841839C0 }, // D_841839C0
+    { 0x841839CC, 0xC, 1, 33, 79, 0, 0x839CC, D_841839CC }, // D_841839CC
+    { 0x841839E0, 0xC, 3, 6, 79, 0, 0x839E0, D_841839E0 }, // D_841839E0
+    { 0x841839EC, 0x8, 2, 6, 79, 0, 0x839EC, D_841839EC }, // D_841839EC
+    { 0x841839F4, 0x10, 4, 6, 79, 0, 0x839F4, D_841839F4 }, // D_841839F4
+    { 0x84183A04, 0x8, 2, 6, 79, 0, 0x83A04, D_84183A04 }, // D_84183A04
+    { 0x84183A0C, 0xC, 3, 6, 79, 0, 0x83A0C, D_84183A0C }, // D_84183A0C
+    { 0x84183A18, 0x10, 4, 6, 79, 0, 0x83A18, D_84183A18 }, // D_84183A18
     { 0x84183A28, 0x28, 40, 0, 79, 0, 0x83A28, D_84183A28 }, // D_84183A28
-    { 0x84183A50, 0xC, 3, 10, 79, 0, 0x83A50, D_84183A50 }, // D_84183A50
-    { 0x84183A5C, 0x34, 13, 10, 79, 0, 0x83A5C, D_84183A5C }, // D_84183A5C
+    { 0x84183A50, 0xC, 3, 6, 79, 0, 0x83A50, D_84183A50 }, // D_84183A50
+    { 0x84183A5C, 0x34, 13, 6, 79, 0, 0x83A5C, D_84183A5C }, // D_84183A5C
     { 0x84183A90, 0x18, 6, 2, 79, 0, 0x83A90, D_84183A90 }, // D_84183A90
     { 0x84183AA8, 0x8, 8, 0, 79, 0, 0x83AA8, D_84183AA8 }, // D_84183AA8
-    { 0x84183AB0, 0x12C, 75, 10, 79, 0, 0x83AB0, D_84183AB0 }, // D_84183AB0
-    { 0x84183BDC, 0xC, 6, 18, 79, 0, 0x83BDC, D_84183BDC }, // D_84183BDC
-    { 0x84183BE8, 0x8, 4, 18, 79, 0, 0x83BE8, D_84183BE8 }, // D_84183BE8
-    { 0x84183BF0, 0xC, 6, 18, 79, 0, 0x83BF0, D_84183BF0 }, // D_84183BF0
-    { 0x84183BFC, 0x8, 4, 18, 79, 0, 0x83BFC, D_84183BFC }, // D_84183BFC
-    { 0x84183C04, 0x8, 4, 18, 79, 0, 0x83C04, D_84183C04 }, // D_84183C04
-    { 0x84183C0C, 0x8, 4, 18, 79, 0, 0x83C0C, D_84183C0C }, // D_84183C0C
-    { 0x84183C14, 0x8, 4, 18, 79, 0, 0x83C14, D_84183C14 }, // D_84183C14
-    { 0x84183C1C, 0x8, 4, 18, 79, 0, 0x83C1C, D_84183C1C }, // D_84183C1C
-    { 0x84183C24, 0x8, 4, 18, 79, 0, 0x83C24, D_84183C24 }, // D_84183C24
-    { 0x84183C2C, 0x8, 4, 18, 79, 0, 0x83C2C, D_84183C2C }, // D_84183C2C
-    { 0x84183C34, 0x10, 8, 18, 79, 0, 0x83C34, D_84183C34 }, // D_84183C34
-    { 0x84183C44, 0x10, 8, 18, 79, 0, 0x83C44, D_84183C44 }, // D_84183C44
-    { 0x84183C54, 0xC, 6, 18, 79, 0, 0x83C54, D_84183C54 }, // D_84183C54
-    { 0x84183C60, 0xC, 6, 18, 79, 0, 0x83C60, D_84183C60 }, // D_84183C60
-    { 0x84183C6C, 0x8, 4, 18, 79, 0, 0x83C6C, D_84183C6C }, // D_84183C6C
+    { 0x84183AB0, 0x12C, 75, 6, 79, 0, 0x83AB0, D_84183AB0 }, // D_84183AB0
+    { 0x84183BDC, 0xC, 6, 14, 79, 0, 0x83BDC, D_84183BDC }, // D_84183BDC
+    { 0x84183BE8, 0x8, 4, 14, 79, 0, 0x83BE8, D_84183BE8 }, // D_84183BE8
+    { 0x84183BF0, 0xC, 6, 14, 79, 0, 0x83BF0, D_84183BF0 }, // D_84183BF0
+    { 0x84183BFC, 0x8, 4, 14, 79, 0, 0x83BFC, D_84183BFC }, // D_84183BFC
+    { 0x84183C04, 0x8, 4, 14, 79, 0, 0x83C04, D_84183C04 }, // D_84183C04
+    { 0x84183C0C, 0x8, 4, 14, 79, 0, 0x83C0C, D_84183C0C }, // D_84183C0C
+    { 0x84183C14, 0x8, 4, 14, 79, 0, 0x83C14, D_84183C14 }, // D_84183C14
+    { 0x84183C1C, 0x8, 4, 14, 79, 0, 0x83C1C, D_84183C1C }, // D_84183C1C
+    { 0x84183C24, 0x8, 4, 14, 79, 0, 0x83C24, D_84183C24 }, // D_84183C24
+    { 0x84183C2C, 0x8, 4, 14, 79, 0, 0x83C2C, D_84183C2C }, // D_84183C2C
+    { 0x84183C34, 0x10, 8, 14, 79, 0, 0x83C34, D_84183C34 }, // D_84183C34
+    { 0x84183C44, 0x10, 8, 14, 79, 0, 0x83C44, D_84183C44 }, // D_84183C44
+    { 0x84183C54, 0xC, 6, 14, 79, 0, 0x83C54, D_84183C54 }, // D_84183C54
+    { 0x84183C60, 0xC, 6, 14, 79, 0, 0x83C60, D_84183C60 }, // D_84183C60
+    { 0x84183C6C, 0x8, 4, 14, 79, 0, 0x83C6C, D_84183C6C }, // D_84183C6C
     { 0x84183C74, 0x8, 8, 0, 79, 0, 0x83C74, D_84183C74 }, // D_84183C74
-    { 0x84183C7C, 0x14, 10, 18, 79, 0, 0x83C7C, D_84183C7C }, // D_84183C7C
-    { 0x84183C90, 0x8, 2, 19, 79, 0, 0x83C90, D_84183C90 }, // D_84183C90
-    { 0x84183C98, 0xC, 1, 37, 79, 0, 0x83C98, D_84183C98 }, // D_84183C98
-    { 0x84183CA4, 0x6, 1, 38, 79, 0, 0x83CA4, D_84183CA4 }, // D_84183CA4
-    { 0x84183CAC, 0xC, 1, 37, 79, 0, 0x83CAC, D_84183CAC }, // D_84183CAC
-    { 0x84183CB8, 0x6, 1, 394, 79, 0, 0x83CB8, D_84183CB8 }, // D_84183CB8
-    { 0x84183CC0, 0xC, 3, 19, 79, 0, 0x83CC0, D_84183CC0 }, // D_84183CC0
-    { 0x84183CCC, 0x10, 4, 19, 79, 0, 0x83CCC, D_84183CCC }, // D_84183CCC
-    { 0x84183CDC, 0x6, 1, 395, 79, 0, 0x83CDC, D_84183CDC }, // D_84183CDC
-    { 0x84183CE4, 0xC, 3, 19, 79, 0, 0x83CE4, D_84183CE4 }, // D_84183CE4
-    { 0x84183CF0, 0x10, 4, 19, 79, 0, 0x83CF0, D_84183CF0 }, // D_84183CF0
-    { 0x84183D00, 0xC, 1, 37, 79, 0, 0x83D00, D_84183D00 }, // D_84183D00
-    { 0x84183D0C, 0x6, 1, 38, 79, 0, 0x83D0C, D_84183D0C }, // D_84183D0C
-    { 0x84183D14, 0xC, 1, 37, 79, 0, 0x83D14, D_84183D14 }, // D_84183D14
-    { 0x84183D20, 0x6, 1, 38, 79, 0, 0x83D20, D_84183D20 }, // D_84183D20
-    { 0x84183D28, 0xC, 1, 37, 79, 0, 0x83D28, D_84183D28 }, // D_84183D28
-    { 0x84183D34, 0x6, 1, 38, 79, 0, 0x83D34, D_84183D34 }, // D_84183D34
-    { 0x84183D3C, 0xC, 1, 37, 79, 0, 0x83D3C, D_84183D3C }, // D_84183D3C
-    { 0x84183D50, 0x4, 1, 10, 79, 0, 0x83D50, D_84183D50 }, // D_84183D50
+    { 0x84183C7C, 0x14, 10, 14, 79, 0, 0x83C7C, D_84183C7C }, // D_84183C7C
+    { 0x84183C90, 0x8, 2, 15, 79, 0, 0x83C90, D_84183C90 }, // D_84183C90
+    { 0x84183C98, 0xC, 1, 33, 79, 0, 0x83C98, D_84183C98 }, // D_84183C98
+    { 0x84183CA4, 0x6, 1, 34, 79, 0, 0x83CA4, D_84183CA4 }, // D_84183CA4
+    { 0x84183CAC, 0xC, 1, 33, 79, 0, 0x83CAC, D_84183CAC }, // D_84183CAC
+    { 0x84183CB8, 0x6, 1, 392, 79, 0, 0x83CB8, D_84183CB8 }, // D_84183CB8
+    { 0x84183CC0, 0xC, 3, 15, 79, 0, 0x83CC0, D_84183CC0 }, // D_84183CC0
+    { 0x84183CCC, 0x10, 4, 15, 79, 0, 0x83CCC, D_84183CCC }, // D_84183CCC
+    { 0x84183CDC, 0x6, 1, 393, 79, 0, 0x83CDC, D_84183CDC }, // D_84183CDC
+    { 0x84183CE4, 0xC, 3, 15, 79, 0, 0x83CE4, D_84183CE4 }, // D_84183CE4
+    { 0x84183CF0, 0x10, 4, 15, 79, 0, 0x83CF0, D_84183CF0 }, // D_84183CF0
+    { 0x84183D00, 0xC, 1, 33, 79, 0, 0x83D00, D_84183D00 }, // D_84183D00
+    { 0x84183D0C, 0x6, 1, 34, 79, 0, 0x83D0C, D_84183D0C }, // D_84183D0C
+    { 0x84183D14, 0xC, 1, 33, 79, 0, 0x83D14, D_84183D14 }, // D_84183D14
+    { 0x84183D20, 0x6, 1, 34, 79, 0, 0x83D20, D_84183D20 }, // D_84183D20
+    { 0x84183D28, 0xC, 1, 33, 79, 0, 0x83D28, D_84183D28 }, // D_84183D28
+    { 0x84183D34, 0x6, 1, 34, 79, 0, 0x83D34, D_84183D34 }, // D_84183D34
+    { 0x84183D3C, 0xC, 1, 33, 79, 0, 0x83D3C, D_84183D3C }, // D_84183D3C
+    { 0x84183D50, 0x4, 1, 6, 79, 0, 0x83D50, D_84183D50 }, // D_84183D50
     { 0x84183D54, 0x3F4, 1012, 0, 79, 0, 0x83D54, D_84183D54 }, // D_84183D54
-    { 0x84184148, 0x4, 1, 10, 79, 0, 0x84148, D_84184148 }, // D_84184148
+    { 0x84184148, 0x4, 1, 6, 79, 0, 0x84148, D_84184148 }, // D_84184148
     { 0x8418414C, 0x1070, 4208, 0, 79, 0, 0x8414C, D_8418414C }, // D_8418414C
-    { 0x841851BC, 0x1A, 1, 396, 79, 0, 0x851BC, D_841851BC }, // D_841851BC
+    { 0x841851BC, 0x1A, 1, 394, 79, 0, 0x851BC, D_841851BC }, // D_841851BC
     { 0x84185258, 0x2B8, 696, 0, 79, 0, 0x85258, D_84185258 }, // D_84185258
-    { 0x84185C3C, 0x274, 157, 17, 79, 0, 0x85C3C, D_84185C3C }, // D_84185C3C
-    { 0x84185EB0, 0x2A0, 168, 33, 79, 0, 0x85EB0, D_84185EB0 }, // D_84185EB0
+    { 0x84185C3C, 0x274, 157, 13, 79, 0, 0x85C3C, D_84185C3C }, // D_84185C3C
+    { 0x84185EB0, 0x2A0, 168, 29, 79, 0, 0x85EB0, D_84185EB0 }, // D_84185EB0
     { 0x84186150, 0x10, 16, 0, 79, 0, 0x86150, D_84186150 }, // D_84186150
-    { 0x84186160, 0x4, 1, 17, 79, 0, 0x86160, D_84186160 }, // D_84186160
-    { 0x84186164, 0x4, 1, 17, 79, 0, 0x86164, D_84186164 }, // D_84186164
-    { 0x84186168, 0x4, 1, 17, 79, 0, 0x86168, D_84186168 }, // D_84186168
-    { 0x8418616C, 0x4, 1, 17, 79, 0, 0x8616C, D_8418616C }, // D_8418616C
+    { 0x84186160, 0x4, 1, 13, 79, 0, 0x86160, D_84186160 }, // D_84186160
+    { 0x84186164, 0x4, 1, 13, 79, 0, 0x86164, D_84186164 }, // D_84186164
+    { 0x84186168, 0x4, 1, 13, 79, 0, 0x86168, D_84186168 }, // D_84186168
+    { 0x8418616C, 0x4, 1, 13, 79, 0, 0x8616C, D_8418616C }, // D_8418616C
     { 0x84186170, 0x9B0, 2480, 0, 79, 0, 0x86170, D_84186170 }, // D_84186170
-    { 0x84186B20, 0x40, 8, 14, 79, 0, 0x86B20, D_84186B20 }, // D_84186B20
+    { 0x84186B20, 0x40, 8, 10, 79, 0, 0x86B20, D_84186B20 }, // D_84186B20
     { 0x84186B60, 0x40, 64, 0, 79, 0, 0x86B60, D_84186B60 }, // D_84186B60
-    { 0x84186BA0, 0x4, 2, 18, 79, 0, 0x86BA0, D_84186BA0 }, // D_84186BA0
-    { 0x84186BA4, 0x4, 2, 18, 79, 0, 0x86BA4, D_84186BA4 }, // D_84186BA4
-    { 0x84186BA8, 0x4, 2, 18, 79, 0, 0x86BA8, D_84186BA8 }, // D_84186BA8
-    { 0x84186BAC, 0x4, 2, 18, 79, 0, 0x86BAC, D_84186BAC }, // D_84186BAC
-    { 0x84186BB0, 0x4, 2, 18, 79, 0, 0x86BB0, D_84186BB0 }, // D_84186BB0
-    { 0x84186BB4, 0x4, 2, 18, 79, 0, 0x86BB4, D_84186BB4 }, // D_84186BB4
-    { 0x84186BB8, 0x4, 2, 18, 79, 0, 0x86BB8, D_84186BB8 }, // D_84186BB8
-    { 0x84186BBC, 0x4, 2, 7, 79, 0, 0x86BBC, D_84186BBC }, // D_84186BBC
-    { 0x84186BC0, 0x4, 2, 7, 79, 0, 0x86BC0, D_84186BC0 }, // D_84186BC0
-    { 0x84186BC4, 0x4, 2, 18, 79, 0, 0x86BC4, D_84186BC4 }, // D_84186BC4
-    { 0x84186BC8, 0x4, 2, 18, 79, 0, 0x86BC8, D_84186BC8 }, // D_84186BC8
-    { 0x84186BCC, 0x4, 2, 7, 79, 0, 0x86BCC, D_84186BCC }, // D_84186BCC
-    { 0x84186BD0, 0x4, 2, 7, 79, 0, 0x86BD0, D_84186BD0 }, // D_84186BD0
-    { 0x84186BD4, 0x4, 2, 7, 79, 0, 0x86BD4, D_84186BD4 }, // D_84186BD4
-    { 0x84186BD8, 0x4, 2, 7, 79, 0, 0x86BD8, D_84186BD8 }, // D_84186BD8
-    { 0x84186BDC, 0x4, 2, 7, 79, 0, 0x86BDC, D_84186BDC }, // D_84186BDC
-    { 0x84186BE0, 0x4, 2, 7, 79, 0, 0x86BE0, D_84186BE0 }, // D_84186BE0
-    { 0x84186BE4, 0x4, 2, 7, 79, 0, 0x86BE4, D_84186BE4 }, // D_84186BE4
-    { 0x84186BE8, 0x4, 2, 7, 79, 0, 0x86BE8, D_84186BE8 }, // D_84186BE8
-    { 0x84186BEC, 0x4, 2, 7, 79, 0, 0x86BEC, D_84186BEC }, // D_84186BEC
-    { 0x84186BF0, 0x4, 2, 18, 79, 0, 0x86BF0, D_84186BF0 }, // D_84186BF0
-    { 0x84186BF4, 0x4, 2, 18, 79, 0, 0x86BF4, D_84186BF4 }, // D_84186BF4
-    { 0x84186BF8, 0x4, 2, 18, 79, 0, 0x86BF8, D_84186BF8 }, // D_84186BF8
-    { 0x84186BFC, 0x4, 2, 18, 79, 0, 0x86BFC, D_84186BFC }, // D_84186BFC
-    { 0x84186C00, 0xC, 6, 18, 79, 0, 0x86C00, D_84186C00 }, // D_84186C00
-    { 0x84186C0C, 0x4, 2, 18, 79, 0, 0x86C0C, D_84186C0C }, // D_84186C0C
-    { 0x84186C10, 0x4, 2, 7, 79, 0, 0x86C10, D_84186C10 }, // D_84186C10
-    { 0x84186C14, 0x4, 2, 7, 79, 0, 0x86C14, D_84186C14 }, // D_84186C14
-    { 0x84186C18, 0x4, 2, 7, 79, 0, 0x86C18, D_84186C18 }, // D_84186C18
-    { 0x84186C1C, 0x4, 2, 7, 79, 0, 0x86C1C, D_84186C1C }, // D_84186C1C
-    { 0x84186C20, 0x4, 2, 7, 79, 0, 0x86C20, D_84186C20 }, // D_84186C20
-    { 0x84186C24, 0x4, 2, 7, 79, 0, 0x86C24, D_84186C24 }, // D_84186C24
-    { 0x84186C28, 0x4, 2, 7, 79, 0, 0x86C28, D_84186C28 }, // D_84186C28
-    { 0x84186C2C, 0x4, 2, 18, 79, 0, 0x86C2C, D_84186C2C }, // D_84186C2C
-    { 0x84186C30, 0x4, 2, 18, 79, 0, 0x86C30, D_84186C30 }, // D_84186C30
-    { 0x84186C34, 0x2, 1, 7, 79, 0, 0x86C34, D_84186C34 }, // D_84186C34
-    { 0x84186C36, 0x2, 1, 7, 79, 0, 0x86C36, D_84186C36 }, // D_84186C36
-    { 0x84186C38, 0x2, 1, 7, 79, 0, 0x86C38, D_84186C38 }, // D_84186C38
-    { 0x84186C3A, 0x2, 1, 7, 79, 0, 0x86C3A, D_84186C3A }, // D_84186C3A
-    { 0x84186C3C, 0x2, 1, 7, 79, 0, 0x86C3C, D_84186C3C }, // D_84186C3C
-    { 0x84186C3E, 0x2, 1, 7, 79, 0, 0x86C3E, D_84186C3E }, // D_84186C3E
-    { 0x84186C40, 0x2, 1, 7, 79, 0, 0x86C40, D_84186C40 }, // D_84186C40
-    { 0x84186C42, 0x2, 1, 7, 79, 0, 0x86C42, D_84186C42 }, // D_84186C42
-    { 0x84186C44, 0x8, 4, 7, 79, 0, 0x86C44, D_84186C44 }, // D_84186C44
-    { 0x84186C4C, 0x8, 4, 7, 79, 0, 0x86C4C, D_84186C4C }, // D_84186C4C
-    { 0x84186C54, 0x2, 1, 7, 79, 0, 0x86C54, D_84186C54 }, // D_84186C54
-    { 0x84186C56, 0x2, 1, 7, 79, 0, 0x86C56, D_84186C56 }, // D_84186C56
-    { 0x84186C58, 0x2, 1, 7, 79, 0, 0x86C58, D_84186C58 }, // D_84186C58
-    { 0x84186C5A, 0x2, 1, 7, 79, 0, 0x86C5A, D_84186C5A }, // D_84186C5A
-    { 0x84186C5C, 0x2, 1, 7, 79, 0, 0x86C5C, D_84186C5C }, // D_84186C5C
-    { 0x84186C5E, 0x2, 1, 7, 79, 0, 0x86C5E, D_84186C5E }, // D_84186C5E
-    { 0x84186C60, 0x2, 1, 7, 79, 0, 0x86C60, D_84186C60 }, // D_84186C60
-    { 0x84186C62, 0x2, 1, 7, 79, 0, 0x86C62, D_84186C62 }, // D_84186C62
-    { 0x84186C64, 0x8, 4, 7, 79, 0, 0x86C64, D_84186C64 }, // D_84186C64
-    { 0x84186C6C, 0x8, 4, 7, 79, 0, 0x86C6C, D_84186C6C }, // D_84186C6C
-    { 0x84186C74, 0x8, 4, 7, 79, 0, 0x86C74, D_84186C74 }, // D_84186C74
-    { 0x84186C7C, 0x8, 4, 7, 79, 0, 0x86C7C, D_84186C7C }, // D_84186C7C
-    { 0x84186C84, 0x8, 4, 7, 79, 0, 0x86C84, D_84186C84 }, // D_84186C84
-    { 0x84186C8C, 0x4, 2, 18, 79, 0, 0x86C8C, D_84186C8C }, // D_84186C8C
-    { 0x84186C90, 0x4, 2, 18, 79, 0, 0x86C90, D_84186C90 }, // D_84186C90
-    { 0x84186C94, 0x4, 2, 18, 79, 0, 0x86C94, D_84186C94 }, // D_84186C94
-    { 0x84186C98, 0x4, 2, 18, 79, 0, 0x86C98, D_84186C98 }, // D_84186C98
-    { 0x84186C9C, 0x4, 2, 7, 79, 0, 0x86C9C, D_84186C9C }, // D_84186C9C
-    { 0x84186CA0, 0x4, 2, 7, 79, 0, 0x86CA0, D_84186CA0 }, // D_84186CA0
-    { 0x84186CA4, 0x4, 2, 7, 79, 0, 0x86CA4, D_84186CA4 }, // D_84186CA4
-    { 0x84186CA8, 0x4, 2, 7, 79, 0, 0x86CA8, D_84186CA8 }, // D_84186CA8
-    { 0x84186CAC, 0x4, 2, 7, 79, 0, 0x86CAC, D_84186CAC }, // D_84186CAC
-    { 0x84186CB0, 0x4, 2, 7, 79, 0, 0x86CB0, D_84186CB0 }, // D_84186CB0
-    { 0x84186CB4, 0x4, 2, 7, 79, 0, 0x86CB4, D_84186CB4 }, // D_84186CB4
-    { 0x84186CB8, 0x4, 2, 7, 79, 0, 0x86CB8, D_84186CB8 }, // D_84186CB8
-    { 0x84186CBC, 0x4, 2, 7, 79, 0, 0x86CBC, D_84186CBC }, // D_84186CBC
-    { 0x84186CC0, 0x4, 2, 7, 79, 0, 0x86CC0, D_84186CC0 }, // D_84186CC0
-    { 0x84186CC4, 0x4, 2, 7, 79, 0, 0x86CC4, D_84186CC4 }, // D_84186CC4
-    { 0x84186CC8, 0x4, 2, 7, 79, 0, 0x86CC8, D_84186CC8 }, // D_84186CC8
-    { 0x84186CCC, 0x4, 2, 7, 79, 0, 0x86CCC, D_84186CCC }, // D_84186CCC
-    { 0x84186CD0, 0x4, 2, 18, 79, 0, 0x86CD0, D_84186CD0 }, // D_84186CD0
-    { 0x84186CD4, 0x4, 2, 18, 79, 0, 0x86CD4, D_84186CD4 }, // D_84186CD4
-    { 0x84186CD8, 0x8, 4, 18, 79, 0, 0x86CD8, D_84186CD8 }, // D_84186CD8
-    { 0x84186CE0, 0x4, 2, 18, 79, 0, 0x86CE0, D_84186CE0 }, // D_84186CE0
-    { 0x84186CE4, 0x4, 2, 18, 79, 0, 0x86CE4, D_84186CE4 }, // D_84186CE4
-    { 0x84186CE8, 0x4, 2, 18, 79, 0, 0x86CE8, D_84186CE8 }, // D_84186CE8
-    { 0x84186CEC, 0x4, 2, 18, 79, 0, 0x86CEC, D_84186CEC }, // D_84186CEC
-    { 0x84186CF0, 0x4, 2, 7, 79, 0, 0x86CF0, D_84186CF0 }, // D_84186CF0
-    { 0x84186CF4, 0x4, 2, 7, 79, 0, 0x86CF4, D_84186CF4 }, // D_84186CF4
-    { 0x84186CF8, 0x4, 2, 7, 79, 0, 0x86CF8, D_84186CF8 }, // D_84186CF8
-    { 0x84186CFC, 0x4, 2, 7, 79, 0, 0x86CFC, D_84186CFC }, // D_84186CFC
-    { 0x84186D00, 0x4, 2, 7, 79, 0, 0x86D00, D_84186D00 }, // D_84186D00
-    { 0x84186D04, 0x4, 2, 7, 79, 0, 0x86D04, D_84186D04 }, // D_84186D04
-    { 0x84186D08, 0x4, 2, 7, 79, 0, 0x86D08, D_84186D08 }, // D_84186D08
-    { 0x84186D0C, 0x4, 2, 7, 79, 0, 0x86D0C, D_84186D0C }, // D_84186D0C
-    { 0x84186D10, 0x4, 2, 7, 79, 0, 0x86D10, D_84186D10 }, // D_84186D10
-    { 0x84186D14, 0x4, 2, 7, 79, 0, 0x86D14, D_84186D14 }, // D_84186D14
-    { 0x84186D18, 0x4, 2, 7, 79, 0, 0x86D18, D_84186D18 }, // D_84186D18
-    { 0x84186D1C, 0x4, 2, 7, 79, 0, 0x86D1C, D_84186D1C }, // D_84186D1C
-    { 0x84186D20, 0x4, 2, 7, 79, 0, 0x86D20, D_84186D20 }, // D_84186D20
-    { 0x84186D24, 0x4, 2, 7, 79, 0, 0x86D24, D_84186D24 }, // D_84186D24
-    { 0x84186D28, 0x4, 2, 7, 79, 0, 0x86D28, D_84186D28 }, // D_84186D28
-    { 0x84186D2C, 0x4, 2, 7, 79, 0, 0x86D2C, D_84186D2C }, // D_84186D2C
-    { 0x84186D30, 0x4, 2, 7, 79, 0, 0x86D30, D_84186D30 }, // D_84186D30
-    { 0x84186D34, 0x4, 2, 7, 79, 0, 0x86D34, D_84186D34 }, // D_84186D34
-    { 0x84186D38, 0x4, 2, 7, 79, 0, 0x86D38, D_84186D38 }, // D_84186D38
-    { 0x84186D3C, 0x4, 2, 18, 79, 0, 0x86D3C, D_84186D3C }, // D_84186D3C
-    { 0x84186D40, 0x4, 2, 18, 79, 0, 0x86D40, D_84186D40 }, // D_84186D40
-    { 0x84186D44, 0x4, 2, 18, 79, 0, 0x86D44, D_84186D44 }, // D_84186D44
-    { 0x84186D48, 0x4, 2, 18, 79, 0, 0x86D48, D_84186D48 }, // D_84186D48
-    { 0x84186D4C, 0x4, 2, 7, 79, 0, 0x86D4C, D_84186D4C }, // D_84186D4C
-    { 0x84186D50, 0x4, 2, 7, 79, 0, 0x86D50, D_84186D50 }, // D_84186D50
-    { 0x84186D54, 0x4, 2, 7, 79, 0, 0x86D54, D_84186D54 }, // D_84186D54
-    { 0x84186D58, 0x4, 2, 7, 79, 0, 0x86D58, D_84186D58 }, // D_84186D58
-    { 0x84186D5C, 0x4, 2, 7, 79, 0, 0x86D5C, D_84186D5C }, // D_84186D5C
-    { 0x84186D60, 0x4, 2, 7, 79, 0, 0x86D60, D_84186D60 }, // D_84186D60
-    { 0x84186D64, 0x4, 2, 7, 79, 0, 0x86D64, D_84186D64 }, // D_84186D64
-    { 0x84186D68, 0x4, 2, 7, 79, 0, 0x86D68, D_84186D68 }, // D_84186D68
-    { 0x84186D6C, 0x4, 2, 7, 79, 0, 0x86D6C, D_84186D6C }, // D_84186D6C
-    { 0x84186D70, 0x4, 2, 7, 79, 0, 0x86D70, D_84186D70 }, // D_84186D70
-    { 0x84186D74, 0x4, 2, 7, 79, 0, 0x86D74, D_84186D74 }, // D_84186D74
-    { 0x84186D78, 0x4, 2, 7, 79, 0, 0x86D78, D_84186D78 }, // D_84186D78
-    { 0x84186D7C, 0x4, 2, 7, 79, 0, 0x86D7C, D_84186D7C }, // D_84186D7C
-    { 0x84186D80, 0x4, 2, 7, 79, 0, 0x86D80, D_84186D80 }, // D_84186D80
-    { 0x84186D84, 0x4, 2, 7, 79, 0, 0x86D84, D_84186D84 }, // D_84186D84
-    { 0x84186D88, 0x4, 2, 7, 79, 0, 0x86D88, D_84186D88 }, // D_84186D88
-    { 0x84186D8C, 0x4, 2, 7, 79, 0, 0x86D8C, D_84186D8C }, // D_84186D8C
-    { 0x84186D90, 0x8, 4, 7, 79, 0, 0x86D90, D_84186D90 }, // D_84186D90
-    { 0x84186D98, 0x4, 2, 7, 79, 0, 0x86D98, D_84186D98 }, // D_84186D98
-    { 0x84186D9C, 0x4, 2, 7, 79, 0, 0x86D9C, D_84186D9C }, // D_84186D9C
-    { 0x84186DA0, 0x4, 2, 7, 79, 0, 0x86DA0, D_84186DA0 }, // D_84186DA0
-    { 0x84186DA4, 0x4, 2, 7, 79, 0, 0x86DA4, D_84186DA4 }, // D_84186DA4
-    { 0x84186DA8, 0x4, 2, 7, 79, 0, 0x86DA8, D_84186DA8 }, // D_84186DA8
-    { 0x84186DAC, 0x4, 2, 7, 79, 0, 0x86DAC, D_84186DAC }, // D_84186DAC
-    { 0x84186DB0, 0x4, 2, 7, 79, 0, 0x86DB0, D_84186DB0 }, // D_84186DB0
-    { 0x84186DB4, 0x4, 2, 7, 79, 0, 0x86DB4, D_84186DB4 }, // D_84186DB4
-    { 0x84186DB8, 0x4, 2, 7, 79, 0, 0x86DB8, D_84186DB8 }, // D_84186DB8
-    { 0x84186DBC, 0x4, 2, 7, 79, 0, 0x86DBC, D_84186DBC }, // D_84186DBC
-    { 0x84186DC0, 0x4, 2, 7, 79, 0, 0x86DC0, D_84186DC0 }, // D_84186DC0
-    { 0x84186DC4, 0x4, 2, 7, 79, 0, 0x86DC4, D_84186DC4 }, // D_84186DC4
-    { 0x84186DC8, 0x4, 2, 7, 79, 0, 0x86DC8, D_84186DC8 }, // D_84186DC8
-    { 0x84186DCC, 0x4, 2, 7, 79, 0, 0x86DCC, D_84186DCC }, // D_84186DCC
-    { 0x84186DD0, 0x4, 2, 7, 79, 0, 0x86DD0, D_84186DD0 }, // D_84186DD0
-    { 0x84186DD4, 0x4, 2, 7, 79, 0, 0x86DD4, D_84186DD4 }, // D_84186DD4
-    { 0x84186DD8, 0x4, 2, 18, 79, 0, 0x86DD8, D_84186DD8 }, // D_84186DD8
-    { 0x84186DDC, 0x4, 2, 18, 79, 0, 0x86DDC, D_84186DDC }, // D_84186DDC
-    { 0x84186DE0, 0x4, 2, 18, 79, 0, 0x86DE0, D_84186DE0 }, // D_84186DE0
-    { 0x84186DE4, 0x4, 2, 18, 79, 0, 0x86DE4, D_84186DE4 }, // D_84186DE4
-    { 0x84186DE8, 0x4, 2, 18, 79, 0, 0x86DE8, D_84186DE8 }, // D_84186DE8
-    { 0x84186DEC, 0x4, 2, 18, 79, 0, 0x86DEC, D_84186DEC }, // D_84186DEC
-    { 0x84186DF0, 0x4, 2, 7, 79, 0, 0x86DF0, D_84186DF0 }, // D_84186DF0
-    { 0x84186DF4, 0x4, 2, 7, 79, 0, 0x86DF4, D_84186DF4 }, // D_84186DF4
-    { 0x84186DF8, 0x4, 2, 7, 79, 0, 0x86DF8, D_84186DF8 }, // D_84186DF8
-    { 0x84186DFC, 0x4, 2, 7, 79, 0, 0x86DFC, D_84186DFC }, // D_84186DFC
-    { 0x84186E00, 0x4, 2, 18, 79, 0, 0x86E00, D_84186E00 }, // D_84186E00
-    { 0x84186E04, 0x4, 2, 18, 79, 0, 0x86E04, D_84186E04 }, // D_84186E04
-    { 0x84186E08, 0x4, 2, 18, 79, 0, 0x86E08, D_84186E08 }, // D_84186E08
-    { 0x84186E0C, 0x4, 2, 18, 79, 0, 0x86E0C, D_84186E0C }, // D_84186E0C
-    { 0x84186E10, 0x4, 2, 7, 79, 0, 0x86E10, D_84186E10 }, // D_84186E10
-    { 0x84186E14, 0x4, 2, 7, 79, 0, 0x86E14, D_84186E14 }, // D_84186E14
-    { 0x84186E18, 0x4, 2, 18, 79, 0, 0x86E18, D_84186E18 }, // D_84186E18
-    { 0x84186E1C, 0x4, 2, 18, 79, 0, 0x86E1C, D_84186E1C }, // D_84186E1C
-    { 0x84186E20, 0x4, 2, 18, 79, 0, 0x86E20, D_84186E20 }, // D_84186E20
-    { 0x84186E24, 0x4, 2, 18, 79, 0, 0x86E24, D_84186E24 }, // D_84186E24
-    { 0x84186E28, 0x4, 2, 18, 79, 0, 0x86E28, D_84186E28 }, // D_84186E28
-    { 0x84186E2C, 0x4, 2, 18, 79, 0, 0x86E2C, D_84186E2C }, // D_84186E2C
-    { 0x84186E30, 0x4, 2, 18, 79, 0, 0x86E30, D_84186E30 }, // D_84186E30
-    { 0x84186E34, 0x4, 2, 18, 79, 0, 0x86E34, D_84186E34 }, // D_84186E34
-    { 0x84186E38, 0x4, 2, 18, 79, 0, 0x86E38, D_84186E38 }, // D_84186E38
-    { 0x84186E3C, 0x4, 2, 7, 79, 0, 0x86E3C, D_84186E3C }, // D_84186E3C
-    { 0x84186E40, 0x4, 2, 7, 79, 0, 0x86E40, D_84186E40 }, // D_84186E40
-    { 0x84186E44, 0x4, 2, 7, 79, 0, 0x86E44, D_84186E44 }, // D_84186E44
-    { 0x84186E48, 0x4, 2, 7, 79, 0, 0x86E48, D_84186E48 }, // D_84186E48
-    { 0x84186E4C, 0x4, 2, 18, 79, 0, 0x86E4C, D_84186E4C }, // D_84186E4C
-    { 0x84186E50, 0x4, 2, 18, 79, 0, 0x86E50, D_84186E50 }, // D_84186E50
-    { 0x84186E54, 0x4, 2, 18, 79, 0, 0x86E54, D_84186E54 }, // D_84186E54
-    { 0x84186E58, 0x4, 2, 18, 79, 0, 0x86E58, D_84186E58 }, // D_84186E58
-    { 0x84186E5C, 0x4, 2, 18, 79, 0, 0x86E5C, D_84186E5C }, // D_84186E5C
-    { 0x84186E60, 0x4, 2, 18, 79, 0, 0x86E60, D_84186E60 }, // D_84186E60
-    { 0x84186E64, 0x4, 2, 18, 79, 0, 0x86E64, D_84186E64 }, // D_84186E64
-    { 0x84186E68, 0x4, 2, 18, 79, 0, 0x86E68, D_84186E68 }, // D_84186E68
-    { 0x84186E6C, 0x4, 2, 7, 79, 0, 0x86E6C, D_84186E6C }, // D_84186E6C
-    { 0x84186E70, 0x4, 2, 7, 79, 0, 0x86E70, D_84186E70 }, // D_84186E70
-    { 0x84186E74, 0x4, 2, 7, 79, 0, 0x86E74, D_84186E74 }, // D_84186E74
-    { 0x84186E78, 0x4, 2, 7, 79, 0, 0x86E78, D_84186E78 }, // D_84186E78
-    { 0x84186E7C, 0x4, 2, 7, 79, 0, 0x86E7C, D_84186E7C }, // D_84186E7C
-    { 0x84186E80, 0x4, 2, 7, 79, 0, 0x86E80, D_84186E80 }, // D_84186E80
-    { 0x84186E84, 0x4, 2, 7, 79, 0, 0x86E84, D_84186E84 }, // D_84186E84
-    { 0x84186E88, 0x4, 2, 7, 79, 0, 0x86E88, D_84186E88 }, // D_84186E88
-    { 0x84186E8C, 0x4, 2, 18, 79, 0, 0x86E8C, D_84186E8C }, // D_84186E8C
-    { 0x84186E90, 0x4, 2, 18, 79, 0, 0x86E90, D_84186E90 }, // D_84186E90
-    { 0x84186E94, 0x4, 2, 18, 79, 0, 0x86E94, D_84186E94 }, // D_84186E94
-    { 0x84186E98, 0x4, 2, 18, 79, 0, 0x86E98, D_84186E98 }, // D_84186E98
-    { 0x84186E9C, 0x4, 2, 7, 79, 0, 0x86E9C, D_84186E9C }, // D_84186E9C
-    { 0x84186EA0, 0x4, 2, 7, 79, 0, 0x86EA0, D_84186EA0 }, // D_84186EA0
-    { 0x84186EA4, 0x4, 2, 18, 79, 0, 0x86EA4, D_84186EA4 }, // D_84186EA4
-    { 0x84186EA8, 0x4, 2, 18, 79, 0, 0x86EA8, D_84186EA8 }, // D_84186EA8
-    { 0x84186EAC, 0x4, 2, 18, 79, 0, 0x86EAC, D_84186EAC }, // D_84186EAC
-    { 0x84186EB0, 0x4, 2, 18, 79, 0, 0x86EB0, D_84186EB0 }, // D_84186EB0
-    { 0x84186EB4, 0x4, 2, 7, 79, 0, 0x86EB4, D_84186EB4 }, // D_84186EB4
-    { 0x84186EB8, 0x4, 2, 7, 79, 0, 0x86EB8, D_84186EB8 }, // D_84186EB8
-    { 0x84186EBC, 0x4, 2, 7, 79, 0, 0x86EBC, D_84186EBC }, // D_84186EBC
-    { 0x84186EC0, 0x4, 2, 7, 79, 0, 0x86EC0, D_84186EC0 }, // D_84186EC0
-    { 0x84186EC4, 0x4, 2, 7, 79, 0, 0x86EC4, D_84186EC4 }, // D_84186EC4
-    { 0x84186EC8, 0x4, 2, 7, 79, 0, 0x86EC8, D_84186EC8 }, // D_84186EC8
-    { 0x84186ECC, 0x4, 2, 7, 79, 0, 0x86ECC, D_84186ECC }, // D_84186ECC
-    { 0x84186ED0, 0x4, 2, 18, 79, 0, 0x86ED0, D_84186ED0 }, // D_84186ED0
-    { 0x84186ED4, 0x4, 2, 18, 79, 0, 0x86ED4, D_84186ED4 }, // D_84186ED4
-    { 0x84186ED8, 0x4, 2, 18, 79, 0, 0x86ED8, D_84186ED8 }, // D_84186ED8
-    { 0x84186EDC, 0x4, 2, 18, 79, 0, 0x86EDC, D_84186EDC }, // D_84186EDC
-    { 0x84186EE0, 0x4, 2, 18, 79, 0, 0x86EE0, D_84186EE0 }, // D_84186EE0
-    { 0x84186EE4, 0x4, 2, 18, 79, 0, 0x86EE4, D_84186EE4 }, // D_84186EE4
-    { 0x84186EE8, 0x4, 2, 18, 79, 0, 0x86EE8, D_84186EE8 }, // D_84186EE8
-    { 0x84186EEC, 0x4, 2, 18, 79, 0, 0x86EEC, D_84186EEC }, // D_84186EEC
-    { 0x84186EF0, 0x4, 2, 18, 79, 0, 0x86EF0, D_84186EF0 }, // D_84186EF0
-    { 0x84186EF4, 0x4, 2, 18, 79, 0, 0x86EF4, D_84186EF4 }, // D_84186EF4
-    { 0x84186EF8, 0x4, 2, 18, 79, 0, 0x86EF8, D_84186EF8 }, // D_84186EF8
-    { 0x84186EFC, 0x4, 2, 18, 79, 0, 0x86EFC, D_84186EFC }, // D_84186EFC
+    { 0x84186BA0, 0x4, 2, 14, 79, 0, 0x86BA0, D_84186BA0 }, // D_84186BA0
+    { 0x84186BA4, 0x4, 2, 14, 79, 0, 0x86BA4, D_84186BA4 }, // D_84186BA4
+    { 0x84186BA8, 0x4, 2, 14, 79, 0, 0x86BA8, D_84186BA8 }, // D_84186BA8
+    { 0x84186BAC, 0x4, 2, 14, 79, 0, 0x86BAC, D_84186BAC }, // D_84186BAC
+    { 0x84186BB0, 0x4, 2, 14, 79, 0, 0x86BB0, D_84186BB0 }, // D_84186BB0
+    { 0x84186BB4, 0x4, 2, 14, 79, 0, 0x86BB4, D_84186BB4 }, // D_84186BB4
+    { 0x84186BB8, 0x4, 2, 14, 79, 0, 0x86BB8, D_84186BB8 }, // D_84186BB8
+    { 0x84186BBC, 0x4, 2, 3, 79, 0, 0x86BBC, D_84186BBC }, // D_84186BBC
+    { 0x84186BC0, 0x4, 2, 3, 79, 0, 0x86BC0, D_84186BC0 }, // D_84186BC0
+    { 0x84186BC4, 0x4, 2, 14, 79, 0, 0x86BC4, D_84186BC4 }, // D_84186BC4
+    { 0x84186BC8, 0x4, 2, 14, 79, 0, 0x86BC8, D_84186BC8 }, // D_84186BC8
+    { 0x84186BCC, 0x4, 2, 3, 79, 0, 0x86BCC, D_84186BCC }, // D_84186BCC
+    { 0x84186BD0, 0x4, 2, 3, 79, 0, 0x86BD0, D_84186BD0 }, // D_84186BD0
+    { 0x84186BD4, 0x4, 2, 3, 79, 0, 0x86BD4, D_84186BD4 }, // D_84186BD4
+    { 0x84186BD8, 0x4, 2, 3, 79, 0, 0x86BD8, D_84186BD8 }, // D_84186BD8
+    { 0x84186BDC, 0x4, 2, 3, 79, 0, 0x86BDC, D_84186BDC }, // D_84186BDC
+    { 0x84186BE0, 0x4, 2, 3, 79, 0, 0x86BE0, D_84186BE0 }, // D_84186BE0
+    { 0x84186BE4, 0x4, 2, 3, 79, 0, 0x86BE4, D_84186BE4 }, // D_84186BE4
+    { 0x84186BE8, 0x4, 2, 3, 79, 0, 0x86BE8, D_84186BE8 }, // D_84186BE8
+    { 0x84186BEC, 0x4, 2, 3, 79, 0, 0x86BEC, D_84186BEC }, // D_84186BEC
+    { 0x84186BF0, 0x4, 2, 14, 79, 0, 0x86BF0, D_84186BF0 }, // D_84186BF0
+    { 0x84186BF4, 0x4, 2, 14, 79, 0, 0x86BF4, D_84186BF4 }, // D_84186BF4
+    { 0x84186BF8, 0x4, 2, 14, 79, 0, 0x86BF8, D_84186BF8 }, // D_84186BF8
+    { 0x84186BFC, 0x4, 2, 14, 79, 0, 0x86BFC, D_84186BFC }, // D_84186BFC
+    { 0x84186C00, 0xC, 6, 14, 79, 0, 0x86C00, D_84186C00 }, // D_84186C00
+    { 0x84186C0C, 0x4, 2, 14, 79, 0, 0x86C0C, D_84186C0C }, // D_84186C0C
+    { 0x84186C10, 0x4, 2, 3, 79, 0, 0x86C10, D_84186C10 }, // D_84186C10
+    { 0x84186C14, 0x4, 2, 3, 79, 0, 0x86C14, D_84186C14 }, // D_84186C14
+    { 0x84186C18, 0x4, 2, 3, 79, 0, 0x86C18, D_84186C18 }, // D_84186C18
+    { 0x84186C1C, 0x4, 2, 3, 79, 0, 0x86C1C, D_84186C1C }, // D_84186C1C
+    { 0x84186C20, 0x4, 2, 3, 79, 0, 0x86C20, D_84186C20 }, // D_84186C20
+    { 0x84186C24, 0x4, 2, 3, 79, 0, 0x86C24, D_84186C24 }, // D_84186C24
+    { 0x84186C28, 0x4, 2, 3, 79, 0, 0x86C28, D_84186C28 }, // D_84186C28
+    { 0x84186C2C, 0x4, 2, 14, 79, 0, 0x86C2C, D_84186C2C }, // D_84186C2C
+    { 0x84186C30, 0x4, 2, 14, 79, 0, 0x86C30, D_84186C30 }, // D_84186C30
+    { 0x84186C34, 0x2, 1, 3, 79, 0, 0x86C34, D_84186C34 }, // D_84186C34
+    { 0x84186C36, 0x2, 1, 3, 79, 0, 0x86C36, D_84186C36 }, // D_84186C36
+    { 0x84186C38, 0x2, 1, 3, 79, 0, 0x86C38, D_84186C38 }, // D_84186C38
+    { 0x84186C3A, 0x2, 1, 3, 79, 0, 0x86C3A, D_84186C3A }, // D_84186C3A
+    { 0x84186C3C, 0x2, 1, 3, 79, 0, 0x86C3C, D_84186C3C }, // D_84186C3C
+    { 0x84186C3E, 0x2, 1, 3, 79, 0, 0x86C3E, D_84186C3E }, // D_84186C3E
+    { 0x84186C40, 0x2, 1, 3, 79, 0, 0x86C40, D_84186C40 }, // D_84186C40
+    { 0x84186C42, 0x2, 1, 3, 79, 0, 0x86C42, D_84186C42 }, // D_84186C42
+    { 0x84186C44, 0x8, 4, 3, 79, 0, 0x86C44, D_84186C44 }, // D_84186C44
+    { 0x84186C4C, 0x8, 4, 3, 79, 0, 0x86C4C, D_84186C4C }, // D_84186C4C
+    { 0x84186C54, 0x2, 1, 3, 79, 0, 0x86C54, D_84186C54 }, // D_84186C54
+    { 0x84186C56, 0x2, 1, 3, 79, 0, 0x86C56, D_84186C56 }, // D_84186C56
+    { 0x84186C58, 0x2, 1, 3, 79, 0, 0x86C58, D_84186C58 }, // D_84186C58
+    { 0x84186C5A, 0x2, 1, 3, 79, 0, 0x86C5A, D_84186C5A }, // D_84186C5A
+    { 0x84186C5C, 0x2, 1, 3, 79, 0, 0x86C5C, D_84186C5C }, // D_84186C5C
+    { 0x84186C5E, 0x2, 1, 3, 79, 0, 0x86C5E, D_84186C5E }, // D_84186C5E
+    { 0x84186C60, 0x2, 1, 3, 79, 0, 0x86C60, D_84186C60 }, // D_84186C60
+    { 0x84186C62, 0x2, 1, 3, 79, 0, 0x86C62, D_84186C62 }, // D_84186C62
+    { 0x84186C64, 0x8, 4, 3, 79, 0, 0x86C64, D_84186C64 }, // D_84186C64
+    { 0x84186C6C, 0x8, 4, 3, 79, 0, 0x86C6C, D_84186C6C }, // D_84186C6C
+    { 0x84186C74, 0x8, 4, 3, 79, 0, 0x86C74, D_84186C74 }, // D_84186C74
+    { 0x84186C7C, 0x8, 4, 3, 79, 0, 0x86C7C, D_84186C7C }, // D_84186C7C
+    { 0x84186C84, 0x8, 4, 3, 79, 0, 0x86C84, D_84186C84 }, // D_84186C84
+    { 0x84186C8C, 0x4, 2, 14, 79, 0, 0x86C8C, D_84186C8C }, // D_84186C8C
+    { 0x84186C90, 0x4, 2, 14, 79, 0, 0x86C90, D_84186C90 }, // D_84186C90
+    { 0x84186C94, 0x4, 2, 14, 79, 0, 0x86C94, D_84186C94 }, // D_84186C94
+    { 0x84186C98, 0x4, 2, 14, 79, 0, 0x86C98, D_84186C98 }, // D_84186C98
+    { 0x84186C9C, 0x4, 2, 3, 79, 0, 0x86C9C, D_84186C9C }, // D_84186C9C
+    { 0x84186CA0, 0x4, 2, 3, 79, 0, 0x86CA0, D_84186CA0 }, // D_84186CA0
+    { 0x84186CA4, 0x4, 2, 3, 79, 0, 0x86CA4, D_84186CA4 }, // D_84186CA4
+    { 0x84186CA8, 0x4, 2, 3, 79, 0, 0x86CA8, D_84186CA8 }, // D_84186CA8
+    { 0x84186CAC, 0x4, 2, 3, 79, 0, 0x86CAC, D_84186CAC }, // D_84186CAC
+    { 0x84186CB0, 0x4, 2, 3, 79, 0, 0x86CB0, D_84186CB0 }, // D_84186CB0
+    { 0x84186CB4, 0x4, 2, 3, 79, 0, 0x86CB4, D_84186CB4 }, // D_84186CB4
+    { 0x84186CB8, 0x4, 2, 3, 79, 0, 0x86CB8, D_84186CB8 }, // D_84186CB8
+    { 0x84186CBC, 0x4, 2, 3, 79, 0, 0x86CBC, D_84186CBC }, // D_84186CBC
+    { 0x84186CC0, 0x4, 2, 3, 79, 0, 0x86CC0, D_84186CC0 }, // D_84186CC0
+    { 0x84186CC4, 0x4, 2, 3, 79, 0, 0x86CC4, D_84186CC4 }, // D_84186CC4
+    { 0x84186CC8, 0x4, 2, 3, 79, 0, 0x86CC8, D_84186CC8 }, // D_84186CC8
+    { 0x84186CCC, 0x4, 2, 3, 79, 0, 0x86CCC, D_84186CCC }, // D_84186CCC
+    { 0x84186CD0, 0x4, 2, 14, 79, 0, 0x86CD0, D_84186CD0 }, // D_84186CD0
+    { 0x84186CD4, 0x4, 2, 14, 79, 0, 0x86CD4, D_84186CD4 }, // D_84186CD4
+    { 0x84186CD8, 0x8, 4, 14, 79, 0, 0x86CD8, D_84186CD8 }, // D_84186CD8
+    { 0x84186CE0, 0x4, 2, 14, 79, 0, 0x86CE0, D_84186CE0 }, // D_84186CE0
+    { 0x84186CE4, 0x4, 2, 14, 79, 0, 0x86CE4, D_84186CE4 }, // D_84186CE4
+    { 0x84186CE8, 0x4, 2, 14, 79, 0, 0x86CE8, D_84186CE8 }, // D_84186CE8
+    { 0x84186CEC, 0x4, 2, 14, 79, 0, 0x86CEC, D_84186CEC }, // D_84186CEC
+    { 0x84186CF0, 0x4, 2, 3, 79, 0, 0x86CF0, D_84186CF0 }, // D_84186CF0
+    { 0x84186CF4, 0x4, 2, 3, 79, 0, 0x86CF4, D_84186CF4 }, // D_84186CF4
+    { 0x84186CF8, 0x4, 2, 3, 79, 0, 0x86CF8, D_84186CF8 }, // D_84186CF8
+    { 0x84186CFC, 0x4, 2, 3, 79, 0, 0x86CFC, D_84186CFC }, // D_84186CFC
+    { 0x84186D00, 0x4, 2, 3, 79, 0, 0x86D00, D_84186D00 }, // D_84186D00
+    { 0x84186D04, 0x4, 2, 3, 79, 0, 0x86D04, D_84186D04 }, // D_84186D04
+    { 0x84186D08, 0x4, 2, 3, 79, 0, 0x86D08, D_84186D08 }, // D_84186D08
+    { 0x84186D0C, 0x4, 2, 3, 79, 0, 0x86D0C, D_84186D0C }, // D_84186D0C
+    { 0x84186D10, 0x4, 2, 3, 79, 0, 0x86D10, D_84186D10 }, // D_84186D10
+    { 0x84186D14, 0x4, 2, 3, 79, 0, 0x86D14, D_84186D14 }, // D_84186D14
+    { 0x84186D18, 0x4, 2, 3, 79, 0, 0x86D18, D_84186D18 }, // D_84186D18
+    { 0x84186D1C, 0x4, 2, 3, 79, 0, 0x86D1C, D_84186D1C }, // D_84186D1C
+    { 0x84186D20, 0x4, 2, 3, 79, 0, 0x86D20, D_84186D20 }, // D_84186D20
+    { 0x84186D24, 0x4, 2, 3, 79, 0, 0x86D24, D_84186D24 }, // D_84186D24
+    { 0x84186D28, 0x4, 2, 3, 79, 0, 0x86D28, D_84186D28 }, // D_84186D28
+    { 0x84186D2C, 0x4, 2, 3, 79, 0, 0x86D2C, D_84186D2C }, // D_84186D2C
+    { 0x84186D30, 0x4, 2, 3, 79, 0, 0x86D30, D_84186D30 }, // D_84186D30
+    { 0x84186D34, 0x4, 2, 3, 79, 0, 0x86D34, D_84186D34 }, // D_84186D34
+    { 0x84186D38, 0x4, 2, 3, 79, 0, 0x86D38, D_84186D38 }, // D_84186D38
+    { 0x84186D3C, 0x4, 2, 14, 79, 0, 0x86D3C, D_84186D3C }, // D_84186D3C
+    { 0x84186D40, 0x4, 2, 14, 79, 0, 0x86D40, D_84186D40 }, // D_84186D40
+    { 0x84186D44, 0x4, 2, 14, 79, 0, 0x86D44, D_84186D44 }, // D_84186D44
+    { 0x84186D48, 0x4, 2, 14, 79, 0, 0x86D48, D_84186D48 }, // D_84186D48
+    { 0x84186D4C, 0x4, 2, 3, 79, 0, 0x86D4C, D_84186D4C }, // D_84186D4C
+    { 0x84186D50, 0x4, 2, 3, 79, 0, 0x86D50, D_84186D50 }, // D_84186D50
+    { 0x84186D54, 0x4, 2, 3, 79, 0, 0x86D54, D_84186D54 }, // D_84186D54
+    { 0x84186D58, 0x4, 2, 3, 79, 0, 0x86D58, D_84186D58 }, // D_84186D58
+    { 0x84186D5C, 0x4, 2, 3, 79, 0, 0x86D5C, D_84186D5C }, // D_84186D5C
+    { 0x84186D60, 0x4, 2, 3, 79, 0, 0x86D60, D_84186D60 }, // D_84186D60
+    { 0x84186D64, 0x4, 2, 3, 79, 0, 0x86D64, D_84186D64 }, // D_84186D64
+    { 0x84186D68, 0x4, 2, 3, 79, 0, 0x86D68, D_84186D68 }, // D_84186D68
+    { 0x84186D6C, 0x4, 2, 3, 79, 0, 0x86D6C, D_84186D6C }, // D_84186D6C
+    { 0x84186D70, 0x4, 2, 3, 79, 0, 0x86D70, D_84186D70 }, // D_84186D70
+    { 0x84186D74, 0x4, 2, 3, 79, 0, 0x86D74, D_84186D74 }, // D_84186D74
+    { 0x84186D78, 0x4, 2, 3, 79, 0, 0x86D78, D_84186D78 }, // D_84186D78
+    { 0x84186D7C, 0x4, 2, 3, 79, 0, 0x86D7C, D_84186D7C }, // D_84186D7C
+    { 0x84186D80, 0x4, 2, 3, 79, 0, 0x86D80, D_84186D80 }, // D_84186D80
+    { 0x84186D84, 0x4, 2, 3, 79, 0, 0x86D84, D_84186D84 }, // D_84186D84
+    { 0x84186D88, 0x4, 2, 3, 79, 0, 0x86D88, D_84186D88 }, // D_84186D88
+    { 0x84186D8C, 0x4, 2, 3, 79, 0, 0x86D8C, D_84186D8C }, // D_84186D8C
+    { 0x84186D90, 0x8, 4, 3, 79, 0, 0x86D90, D_84186D90 }, // D_84186D90
+    { 0x84186D98, 0x4, 2, 3, 79, 0, 0x86D98, D_84186D98 }, // D_84186D98
+    { 0x84186D9C, 0x4, 2, 3, 79, 0, 0x86D9C, D_84186D9C }, // D_84186D9C
+    { 0x84186DA0, 0x4, 2, 3, 79, 0, 0x86DA0, D_84186DA0 }, // D_84186DA0
+    { 0x84186DA4, 0x4, 2, 3, 79, 0, 0x86DA4, D_84186DA4 }, // D_84186DA4
+    { 0x84186DA8, 0x4, 2, 3, 79, 0, 0x86DA8, D_84186DA8 }, // D_84186DA8
+    { 0x84186DAC, 0x4, 2, 3, 79, 0, 0x86DAC, D_84186DAC }, // D_84186DAC
+    { 0x84186DB0, 0x4, 2, 3, 79, 0, 0x86DB0, D_84186DB0 }, // D_84186DB0
+    { 0x84186DB4, 0x4, 2, 3, 79, 0, 0x86DB4, D_84186DB4 }, // D_84186DB4
+    { 0x84186DB8, 0x4, 2, 3, 79, 0, 0x86DB8, D_84186DB8 }, // D_84186DB8
+    { 0x84186DBC, 0x4, 2, 3, 79, 0, 0x86DBC, D_84186DBC }, // D_84186DBC
+    { 0x84186DC0, 0x4, 2, 3, 79, 0, 0x86DC0, D_84186DC0 }, // D_84186DC0
+    { 0x84186DC4, 0x4, 2, 3, 79, 0, 0x86DC4, D_84186DC4 }, // D_84186DC4
+    { 0x84186DC8, 0x4, 2, 3, 79, 0, 0x86DC8, D_84186DC8 }, // D_84186DC8
+    { 0x84186DCC, 0x4, 2, 3, 79, 0, 0x86DCC, D_84186DCC }, // D_84186DCC
+    { 0x84186DD0, 0x4, 2, 3, 79, 0, 0x86DD0, D_84186DD0 }, // D_84186DD0
+    { 0x84186DD4, 0x4, 2, 3, 79, 0, 0x86DD4, D_84186DD4 }, // D_84186DD4
+    { 0x84186DD8, 0x4, 2, 14, 79, 0, 0x86DD8, D_84186DD8 }, // D_84186DD8
+    { 0x84186DDC, 0x4, 2, 14, 79, 0, 0x86DDC, D_84186DDC }, // D_84186DDC
+    { 0x84186DE0, 0x4, 2, 14, 79, 0, 0x86DE0, D_84186DE0 }, // D_84186DE0
+    { 0x84186DE4, 0x4, 2, 14, 79, 0, 0x86DE4, D_84186DE4 }, // D_84186DE4
+    { 0x84186DE8, 0x4, 2, 14, 79, 0, 0x86DE8, D_84186DE8 }, // D_84186DE8
+    { 0x84186DEC, 0x4, 2, 14, 79, 0, 0x86DEC, D_84186DEC }, // D_84186DEC
+    { 0x84186DF0, 0x4, 2, 3, 79, 0, 0x86DF0, D_84186DF0 }, // D_84186DF0
+    { 0x84186DF4, 0x4, 2, 3, 79, 0, 0x86DF4, D_84186DF4 }, // D_84186DF4
+    { 0x84186DF8, 0x4, 2, 3, 79, 0, 0x86DF8, D_84186DF8 }, // D_84186DF8
+    { 0x84186DFC, 0x4, 2, 3, 79, 0, 0x86DFC, D_84186DFC }, // D_84186DFC
+    { 0x84186E00, 0x4, 2, 14, 79, 0, 0x86E00, D_84186E00 }, // D_84186E00
+    { 0x84186E04, 0x4, 2, 14, 79, 0, 0x86E04, D_84186E04 }, // D_84186E04
+    { 0x84186E08, 0x4, 2, 14, 79, 0, 0x86E08, D_84186E08 }, // D_84186E08
+    { 0x84186E0C, 0x4, 2, 14, 79, 0, 0x86E0C, D_84186E0C }, // D_84186E0C
+    { 0x84186E10, 0x4, 2, 3, 79, 0, 0x86E10, D_84186E10 }, // D_84186E10
+    { 0x84186E14, 0x4, 2, 3, 79, 0, 0x86E14, D_84186E14 }, // D_84186E14
+    { 0x84186E18, 0x4, 2, 14, 79, 0, 0x86E18, D_84186E18 }, // D_84186E18
+    { 0x84186E1C, 0x4, 2, 14, 79, 0, 0x86E1C, D_84186E1C }, // D_84186E1C
+    { 0x84186E20, 0x4, 2, 14, 79, 0, 0x86E20, D_84186E20 }, // D_84186E20
+    { 0x84186E24, 0x4, 2, 14, 79, 0, 0x86E24, D_84186E24 }, // D_84186E24
+    { 0x84186E28, 0x4, 2, 14, 79, 0, 0x86E28, D_84186E28 }, // D_84186E28
+    { 0x84186E2C, 0x4, 2, 14, 79, 0, 0x86E2C, D_84186E2C }, // D_84186E2C
+    { 0x84186E30, 0x4, 2, 14, 79, 0, 0x86E30, D_84186E30 }, // D_84186E30
+    { 0x84186E34, 0x4, 2, 14, 79, 0, 0x86E34, D_84186E34 }, // D_84186E34
+    { 0x84186E38, 0x4, 2, 14, 79, 0, 0x86E38, D_84186E38 }, // D_84186E38
+    { 0x84186E3C, 0x4, 2, 3, 79, 0, 0x86E3C, D_84186E3C }, // D_84186E3C
+    { 0x84186E40, 0x4, 2, 3, 79, 0, 0x86E40, D_84186E40 }, // D_84186E40
+    { 0x84186E44, 0x4, 2, 3, 79, 0, 0x86E44, D_84186E44 }, // D_84186E44
+    { 0x84186E48, 0x4, 2, 3, 79, 0, 0x86E48, D_84186E48 }, // D_84186E48
+    { 0x84186E4C, 0x4, 2, 14, 79, 0, 0x86E4C, D_84186E4C }, // D_84186E4C
+    { 0x84186E50, 0x4, 2, 14, 79, 0, 0x86E50, D_84186E50 }, // D_84186E50
+    { 0x84186E54, 0x4, 2, 14, 79, 0, 0x86E54, D_84186E54 }, // D_84186E54
+    { 0x84186E58, 0x4, 2, 14, 79, 0, 0x86E58, D_84186E58 }, // D_84186E58
+    { 0x84186E5C, 0x4, 2, 14, 79, 0, 0x86E5C, D_84186E5C }, // D_84186E5C
+    { 0x84186E60, 0x4, 2, 14, 79, 0, 0x86E60, D_84186E60 }, // D_84186E60
+    { 0x84186E64, 0x4, 2, 14, 79, 0, 0x86E64, D_84186E64 }, // D_84186E64
+    { 0x84186E68, 0x4, 2, 14, 79, 0, 0x86E68, D_84186E68 }, // D_84186E68
+    { 0x84186E6C, 0x4, 2, 3, 79, 0, 0x86E6C, D_84186E6C }, // D_84186E6C
+    { 0x84186E70, 0x4, 2, 3, 79, 0, 0x86E70, D_84186E70 }, // D_84186E70
+    { 0x84186E74, 0x4, 2, 3, 79, 0, 0x86E74, D_84186E74 }, // D_84186E74
+    { 0x84186E78, 0x4, 2, 3, 79, 0, 0x86E78, D_84186E78 }, // D_84186E78
+    { 0x84186E7C, 0x4, 2, 3, 79, 0, 0x86E7C, D_84186E7C }, // D_84186E7C
+    { 0x84186E80, 0x4, 2, 3, 79, 0, 0x86E80, D_84186E80 }, // D_84186E80
+    { 0x84186E84, 0x4, 2, 3, 79, 0, 0x86E84, D_84186E84 }, // D_84186E84
+    { 0x84186E88, 0x4, 2, 3, 79, 0, 0x86E88, D_84186E88 }, // D_84186E88
+    { 0x84186E8C, 0x4, 2, 14, 79, 0, 0x86E8C, D_84186E8C }, // D_84186E8C
+    { 0x84186E90, 0x4, 2, 14, 79, 0, 0x86E90, D_84186E90 }, // D_84186E90
+    { 0x84186E94, 0x4, 2, 14, 79, 0, 0x86E94, D_84186E94 }, // D_84186E94
+    { 0x84186E98, 0x4, 2, 14, 79, 0, 0x86E98, D_84186E98 }, // D_84186E98
+    { 0x84186E9C, 0x4, 2, 3, 79, 0, 0x86E9C, D_84186E9C }, // D_84186E9C
+    { 0x84186EA0, 0x4, 2, 3, 79, 0, 0x86EA0, D_84186EA0 }, // D_84186EA0
+    { 0x84186EA4, 0x4, 2, 14, 79, 0, 0x86EA4, D_84186EA4 }, // D_84186EA4
+    { 0x84186EA8, 0x4, 2, 14, 79, 0, 0x86EA8, D_84186EA8 }, // D_84186EA8
+    { 0x84186EAC, 0x4, 2, 14, 79, 0, 0x86EAC, D_84186EAC }, // D_84186EAC
+    { 0x84186EB0, 0x4, 2, 14, 79, 0, 0x86EB0, D_84186EB0 }, // D_84186EB0
+    { 0x84186EB4, 0x4, 2, 3, 79, 0, 0x86EB4, D_84186EB4 }, // D_84186EB4
+    { 0x84186EB8, 0x4, 2, 3, 79, 0, 0x86EB8, D_84186EB8 }, // D_84186EB8
+    { 0x84186EBC, 0x4, 2, 3, 79, 0, 0x86EBC, D_84186EBC }, // D_84186EBC
+    { 0x84186EC0, 0x4, 2, 3, 79, 0, 0x86EC0, D_84186EC0 }, // D_84186EC0
+    { 0x84186EC4, 0x4, 2, 3, 79, 0, 0x86EC4, D_84186EC4 }, // D_84186EC4
+    { 0x84186EC8, 0x4, 2, 3, 79, 0, 0x86EC8, D_84186EC8 }, // D_84186EC8
+    { 0x84186ECC, 0x4, 2, 3, 79, 0, 0x86ECC, D_84186ECC }, // D_84186ECC
+    { 0x84186ED0, 0x4, 2, 14, 79, 0, 0x86ED0, D_84186ED0 }, // D_84186ED0
+    { 0x84186ED4, 0x4, 2, 14, 79, 0, 0x86ED4, D_84186ED4 }, // D_84186ED4
+    { 0x84186ED8, 0x4, 2, 14, 79, 0, 0x86ED8, D_84186ED8 }, // D_84186ED8
+    { 0x84186EDC, 0x4, 2, 14, 79, 0, 0x86EDC, D_84186EDC }, // D_84186EDC
+    { 0x84186EE0, 0x4, 2, 14, 79, 0, 0x86EE0, D_84186EE0 }, // D_84186EE0
+    { 0x84186EE4, 0x4, 2, 14, 79, 0, 0x86EE4, D_84186EE4 }, // D_84186EE4
+    { 0x84186EE8, 0x4, 2, 14, 79, 0, 0x86EE8, D_84186EE8 }, // D_84186EE8
+    { 0x84186EEC, 0x4, 2, 14, 79, 0, 0x86EEC, D_84186EEC }, // D_84186EEC
+    { 0x84186EF0, 0x4, 2, 14, 79, 0, 0x86EF0, D_84186EF0 }, // D_84186EF0
+    { 0x84186EF4, 0x4, 2, 14, 79, 0, 0x86EF4, D_84186EF4 }, // D_84186EF4
+    { 0x84186EF8, 0x4, 2, 14, 79, 0, 0x86EF8, D_84186EF8 }, // D_84186EF8
+    { 0x84186EFC, 0x4, 2, 14, 79, 0, 0x86EFC, D_84186EFC }, // D_84186EFC
     { 0x84186F00, 0x120, 288, 0, 79, 0, 0x86F00, D_84186F00 }, // D_84186F00
-    { 0x84187020, 0x10, 4, 10, 79, 0, 0x87020, D_84187020 }, // D_84187020
+    { 0x84187020, 0x10, 4, 6, 79, 0, 0x87020, D_84187020 }, // D_84187020
     { 0x84187030, 0x8, 8, 0, 79, 0, 0x87030, D_84187030 }, // D_84187030
-    { 0x84187038, 0x4, 2, 18, 79, 0, 0x87038, D_84187038 }, // D_84187038
+    { 0x84187038, 0x4, 2, 14, 79, 0, 0x87038, D_84187038 }, // D_84187038
     { 0x8418703C, 0x34, 52, 0, 79, 0, 0x8703C, D_8418703C }, // D_8418703C
-    { 0x84187070, 0x20, 1, 398, 79, 0, 0x87070, D_84187070 }, // D_84187070
-    { 0x84187090, 0x20, 1, 398, 79, 0, 0x87090, D_84187090 }, // D_84187090
-    { 0x841870B0, 0x20, 1, 398, 79, 0, 0x870B0, D_841870B0 }, // D_841870B0
-    { 0x841870D0, 0x20, 1, 398, 79, 0, 0x870D0, D_841870D0 }, // D_841870D0
-    { 0x841870F0, 0x20, 1, 398, 79, 0, 0x870F0, D_841870F0 }, // D_841870F0
-    { 0x84187110, 0x20, 1, 398, 79, 0, 0x87110, D_84187110 }, // D_84187110
-    { 0x84187130, 0x20, 1, 398, 79, 0, 0x87130, D_84187130 }, // D_84187130
-    { 0x84187150, 0x20, 1, 398, 79, 0, 0x87150, D_84187150 }, // D_84187150
-    { 0x84187170, 0x20, 1, 398, 79, 0, 0x87170, D_84187170 }, // D_84187170
-    { 0x84187190, 0x20, 1, 398, 79, 0, 0x87190, D_84187190 }, // D_84187190
-    { 0x841871B0, 0x20, 1, 398, 79, 0, 0x871B0, D_841871B0 }, // D_841871B0
-    { 0x841871D0, 0x20, 1, 398, 79, 0, 0x871D0, D_841871D0 }, // D_841871D0
-    { 0x841871F0, 0x20, 1, 398, 79, 0, 0x871F0, D_841871F0 }, // D_841871F0
-    { 0x84187210, 0x20, 1, 398, 79, 0, 0x87210, D_84187210 }, // D_84187210
-    { 0x84187230, 0x20, 1, 398, 79, 0, 0x87230, D_84187230 }, // D_84187230
-    { 0x84187250, 0x20, 1, 398, 79, 0, 0x87250, D_84187250 }, // D_84187250
-    { 0x84187270, 0x20, 1, 398, 79, 0, 0x87270, D_84187270 }, // D_84187270
-    { 0x84187290, 0x20, 1, 398, 79, 0, 0x87290, D_84187290 }, // D_84187290
-    { 0x841872B0, 0x20, 1, 398, 79, 0, 0x872B0, D_841872B0 }, // D_841872B0
-    { 0x841872D0, 0x20, 1, 398, 79, 0, 0x872D0, D_841872D0 }, // D_841872D0
-    { 0x841872F0, 0x20, 1, 398, 79, 0, 0x872F0, D_841872F0 }, // D_841872F0
-    { 0x84187310, 0x20, 1, 398, 79, 0, 0x87310, D_84187310 }, // D_84187310
-    { 0x84187330, 0x4, 1, 17, 79, 0, 0x87330, D_84187330 }, // D_84187330
-    { 0x84187334, 0x4, 1, 15, 79, 0, 0x87334, D_84187334 }, // D_84187334
-    { 0x84187338, 0x78, 15, 14, 79, 0, 0x87338, D_84187338 }, // D_84187338
-    { 0x841873B0, 0x68, 13, 14, 79, 0, 0x873B0, D_841873B0 }, // D_841873B0
-    { 0x84187498, 0x8, 2, 399, 79, 0, 0x87498, D_84187498 }, // D_84187498
-    { 0x841874A0, 0x90, 18, 14, 79, 0, 0x874A0, D_841874A0 }, // D_841874A0
-    { 0x84187530, 0x8, 2, 17, 79, 0, 0x87530, D_84187530 }, // D_84187530
-    { 0x84187538, 0x88, 17, 14, 79, 0, 0x87538, D_84187538 }, // D_84187538
-    { 0x841875C0, 0x50, 10, 14, 79, 0, 0x875C0, D_841875C0 }, // D_841875C0
+    { 0x84187070, 0x20, 1, 396, 79, 0, 0x87070, D_84187070 }, // D_84187070
+    { 0x84187090, 0x20, 1, 396, 79, 0, 0x87090, D_84187090 }, // D_84187090
+    { 0x841870B0, 0x20, 1, 396, 79, 0, 0x870B0, D_841870B0 }, // D_841870B0
+    { 0x841870D0, 0x20, 1, 396, 79, 0, 0x870D0, D_841870D0 }, // D_841870D0
+    { 0x841870F0, 0x20, 1, 396, 79, 0, 0x870F0, D_841870F0 }, // D_841870F0
+    { 0x84187110, 0x20, 1, 396, 79, 0, 0x87110, D_84187110 }, // D_84187110
+    { 0x84187130, 0x20, 1, 396, 79, 0, 0x87130, D_84187130 }, // D_84187130
+    { 0x84187150, 0x20, 1, 396, 79, 0, 0x87150, D_84187150 }, // D_84187150
+    { 0x84187170, 0x20, 1, 396, 79, 0, 0x87170, D_84187170 }, // D_84187170
+    { 0x84187190, 0x20, 1, 396, 79, 0, 0x87190, D_84187190 }, // D_84187190
+    { 0x841871B0, 0x20, 1, 396, 79, 0, 0x871B0, D_841871B0 }, // D_841871B0
+    { 0x841871D0, 0x20, 1, 396, 79, 0, 0x871D0, D_841871D0 }, // D_841871D0
+    { 0x841871F0, 0x20, 1, 396, 79, 0, 0x871F0, D_841871F0 }, // D_841871F0
+    { 0x84187210, 0x20, 1, 396, 79, 0, 0x87210, D_84187210 }, // D_84187210
+    { 0x84187230, 0x20, 1, 396, 79, 0, 0x87230, D_84187230 }, // D_84187230
+    { 0x84187250, 0x20, 1, 396, 79, 0, 0x87250, D_84187250 }, // D_84187250
+    { 0x84187270, 0x20, 1, 396, 79, 0, 0x87270, D_84187270 }, // D_84187270
+    { 0x84187290, 0x20, 1, 396, 79, 0, 0x87290, D_84187290 }, // D_84187290
+    { 0x841872B0, 0x20, 1, 396, 79, 0, 0x872B0, D_841872B0 }, // D_841872B0
+    { 0x841872D0, 0x20, 1, 396, 79, 0, 0x872D0, D_841872D0 }, // D_841872D0
+    { 0x841872F0, 0x20, 1, 396, 79, 0, 0x872F0, D_841872F0 }, // D_841872F0
+    { 0x84187310, 0x20, 1, 396, 79, 0, 0x87310, D_84187310 }, // D_84187310
+    { 0x84187330, 0x4, 1, 13, 79, 0, 0x87330, D_84187330 }, // D_84187330
+    { 0x84187334, 0x4, 1, 11, 79, 0, 0x87334, D_84187334 }, // D_84187334
+    { 0x84187338, 0x78, 15, 10, 79, 0, 0x87338, D_84187338 }, // D_84187338
+    { 0x841873B0, 0x68, 13, 10, 79, 0, 0x873B0, D_841873B0 }, // D_841873B0
+    { 0x84187498, 0x8, 2, 397, 79, 0, 0x87498, D_84187498 }, // D_84187498
+    { 0x841874A0, 0x90, 18, 10, 79, 0, 0x874A0, D_841874A0 }, // D_841874A0
+    { 0x84187530, 0x8, 2, 13, 79, 0, 0x87530, D_84187530 }, // D_84187530
+    { 0x84187538, 0x88, 17, 10, 79, 0, 0x87538, D_84187538 }, // D_84187538
+    { 0x841875C0, 0x50, 10, 10, 79, 0, 0x875C0, D_841875C0 }, // D_841875C0
     { 0x84187610, 0xC, 12, 0, 79, 0, 0x87610, D_84187610 }, // D_84187610
-    { 0x8418761C, 0x14, 5, 19, 79, 0, 0x8761C, D_8418761C }, // D_8418761C
-    { 0x84187630, 0x8, 2, 402, 79, 0, 0x87630, D_84187630 }, // D_84187630
-    { 0x84187660, 0x80, 16, 14, 79, 0, 0x87660, D_84187660 }, // D_84187660
-    { 0x841876E0, 0x8, 2, 406, 79, 0, 0x876E0, D_841876E0 }, // D_841876E0
-    { 0x84187710, 0x80, 16, 14, 79, 0, 0x87710, D_84187710 }, // D_84187710
-    { 0x84187790, 0x8, 2, 410, 79, 0, 0x87790, D_84187790 }, // D_84187790
-    { 0x841877C0, 0x80, 16, 14, 79, 0, 0x877C0, D_841877C0 }, // D_841877C0
-    { 0x84187840, 0x8, 2, 412, 79, 0, 0x87840, D_84187840 }, // D_84187840
-    { 0x84187888, 0x50, 10, 14, 79, 0, 0x87888, D_84187888 }, // D_84187888
-    { 0x841878D8, 0x68, 13, 14, 79, 0, 0x878D8, D_841878D8 }, // D_841878D8
-    { 0x84187940, 0x90, 18, 14, 79, 0, 0x87940, D_84187940 }, // D_84187940
-    { 0x841879D0, 0xA0, 10, 228, 79, 0, 0x879D0, D_841879D0 }, // D_841879D0
-    { 0x84187A70, 0x8, 2, 17, 79, 0, 0x87A70, D_84187A70 }, // D_84187A70
-    { 0x84187AB8, 0x68, 13, 14, 79, 0, 0x87AB8, D_84187AB8 }, // D_84187AB8
-    { 0x84187B20, 0x50, 10, 14, 79, 0, 0x87B20, D_84187B20 }, // D_84187B20
-    { 0x84187B70, 0x8, 2, 17, 79, 0, 0x87B70, D_84187B70 }, // D_84187B70
-    { 0x84187B78, 0x58, 11, 14, 79, 0, 0x87B78, D_84187B78 }, // D_84187B78
-    { 0x84187BD0, 0x8, 2, 17, 79, 0, 0x87BD0, D_84187BD0 }, // D_84187BD0
-    { 0x84187BD8, 0x58, 11, 14, 79, 0, 0x87BD8, D_84187BD8 }, // D_84187BD8
-    { 0x84187C30, 0x50, 10, 14, 79, 0, 0x87C30, D_84187C30 }, // D_84187C30
-    { 0x84187CC0, 0x80, 16, 14, 79, 0, 0x87CC0, D_84187CC0 }, // D_84187CC0
-    { 0x84187D40, 0x8, 2, 17, 79, 0, 0x87D40, D_84187D40 }, // D_84187D40
-    { 0x84187D48, 0x78, 15, 14, 79, 0, 0x87D48, D_84187D48 }, // D_84187D48
-    { 0x84187DC0, 0x4, 1, 17, 79, 0, 0x87DC0, D_84187DC0 }, // D_84187DC0
-    { 0x84187DC4, 0xA, 2, 415, 79, 0, 0x87DC4, D_84187DC4 }, // D_84187DC4
-    { 0x84187DD0, 0x70, 14, 14, 79, 0, 0x87DD0, D_84187DD0 }, // D_84187DD0
-    { 0x84187E40, 0x8, 2, 17, 79, 0, 0x87E40, D_84187E40 }, // D_84187E40
-    { 0x84188690, 0xA8, 21, 14, 79, 0, 0x88690, D_84188690 }, // D_84188690
-    { 0x84188A70, 0x3B0, 118, 14, 79, 0, 0x88A70, D_84188A70 }, // D_84188A70
-    { 0x84188E20, 0x4, 1, 19, 79, 0, 0x88E20, D_84188E20 }, // D_84188E20
-    { 0x84188E24, 0x4, 1, 19, 79, 0, 0x88E24, D_84188E24 }, // D_84188E24
-    { 0x84188E28, 0x4, 1, 19, 79, 0, 0x88E28, D_84188E28 }, // D_84188E28
-    { 0x84188E2C, 0x9F4, 637, 19, 79, 0, 0x88E2C, D_84188E2C }, // D_84188E2C
-    { 0x84189C30, 0x8, 1, 62, 79, 0, 0x89C30, D_84189C30 }, // D_84189C30
-    { 0x84189C38, 0x8, 1, 62, 79, 0, 0x89C38, D_84189C38 }, // D_84189C38
-    { 0x84189C40, 0x4, 1, 19, 79, 0, 0x89C40, D_84189C40 }, // D_84189C40
-    { 0x84189C44, 0x4, 1, 19, 79, 0, 0x89C44, D_84189C44 }, // D_84189C44
-    { 0x84189C48, 0x4, 1, 19, 79, 0, 0x89C48, D_84189C48 }, // D_84189C48
-    { 0x84189C4C, 0x8, 2, 19, 79, 0, 0x89C4C, D_84189C4C }, // D_84189C4C
-    { 0x84189C54, 0x4, 1, 19, 79, 0, 0x89C54, D_84189C54 }, // D_84189C54
-    { 0x84189C58, 0x8, 2, 19, 79, 0, 0x89C58, D_84189C58 }, // D_84189C58
-    { 0x84189C60, 0x8, 2, 19, 79, 0, 0x89C60, D_84189C60 }, // D_84189C60
-    { 0x84189C68, 0x8, 1, 62, 79, 0, 0x89C68, D_84189C68 }, // D_84189C68
-    { 0x84189C70, 0x4, 1, 19, 79, 0, 0x89C70, D_84189C70 }, // D_84189C70
-    { 0x84189C74, 0x4, 1, 19, 79, 0, 0x89C74, D_84189C74 }, // D_84189C74
-    { 0x84189C78, 0x8, 1, 62, 79, 0, 0x89C78, D_84189C78 }, // D_84189C78
-    { 0x84189C80, 0x4, 1, 19, 79, 0, 0x89C80, D_84189C80 }, // D_84189C80
-    { 0x84189C84, 0x4, 1, 19, 79, 0, 0x89C84, D_84189C84 }, // D_84189C84
-    { 0x84189C88, 0x4, 1, 19, 79, 0, 0x89C88, D_84189C88 }, // D_84189C88
-    { 0x84189C8C, 0x4, 1, 19, 79, 0, 0x89C8C, D_84189C8C }, // D_84189C8C
-    { 0x84189C90, 0x4, 1, 19, 79, 0, 0x89C90, D_84189C90 }, // D_84189C90
-    { 0x84189C94, 0x4, 1, 19, 79, 0, 0x89C94, D_84189C94 }, // D_84189C94
-    { 0x84189C98, 0x4, 1, 19, 79, 0, 0x89C98, D_84189C98 }, // D_84189C98
-    { 0x84189C9C, 0x4, 1, 19, 79, 0, 0x89C9C, D_84189C9C }, // D_84189C9C
-    { 0x84189CA0, 0x8, 2, 19, 79, 0, 0x89CA0, D_84189CA0 }, // D_84189CA0
-    { 0x84189CA8, 0x8, 1, 62, 79, 0, 0x89CA8, D_84189CA8 }, // D_84189CA8
-    { 0x84189CB0, 0x4, 1, 19, 79, 0, 0x89CB0, D_84189CB0 }, // D_84189CB0
-    { 0x84189CB4, 0x4, 1, 19, 79, 0, 0x89CB4, D_84189CB4 }, // D_84189CB4
-    { 0x84189CB8, 0x4, 1, 19, 79, 0, 0x89CB8, D_84189CB8 }, // D_84189CB8
-    { 0x84189CBC, 0x4, 1, 19, 79, 0, 0x89CBC, D_84189CBC }, // D_84189CBC
-    { 0x84189CC0, 0x4, 1, 19, 79, 0, 0x89CC0, D_84189CC0 }, // D_84189CC0
-    { 0x84189CC4, 0x4, 1, 19, 79, 0, 0x89CC4, D_84189CC4 }, // D_84189CC4
-    { 0x84189CC8, 0x4, 1, 19, 79, 0, 0x89CC8, D_84189CC8 }, // D_84189CC8
-    { 0x84189CCC, 0x4, 1, 19, 79, 0, 0x89CCC, D_84189CCC }, // D_84189CCC
-    { 0x84189CD0, 0x4, 1, 19, 79, 0, 0x89CD0, D_84189CD0 }, // D_84189CD0
-    { 0x84189CD4, 0x4, 1, 19, 79, 0, 0x89CD4, D_84189CD4 }, // D_84189CD4
-    { 0x84189CD8, 0x4, 1, 19, 79, 0, 0x89CD8, D_84189CD8 }, // D_84189CD8
-    { 0x84189CDC, 0x4, 1, 19, 79, 0, 0x89CDC, D_84189CDC }, // D_84189CDC
-    { 0x84189CE0, 0x4, 1, 19, 79, 0, 0x89CE0, D_84189CE0 }, // D_84189CE0
-    { 0x84189CE4, 0x4, 1, 19, 79, 0, 0x89CE4, D_84189CE4 }, // D_84189CE4
-    { 0x84189CE8, 0x4, 1, 19, 79, 0, 0x89CE8, D_84189CE8 }, // D_84189CE8
-    { 0x84189CEC, 0x4, 1, 19, 79, 0, 0x89CEC, D_84189CEC }, // D_84189CEC
-    { 0x84189CF0, 0x4, 1, 19, 79, 0, 0x89CF0, D_84189CF0 }, // D_84189CF0
-    { 0x84189CF4, 0x4, 1, 19, 79, 0, 0x89CF4, D_84189CF4 }, // D_84189CF4
-    { 0x84189CF8, 0x4, 1, 19, 79, 0, 0x89CF8, D_84189CF8 }, // D_84189CF8
-    { 0x84189CFC, 0x4, 1, 19, 79, 0, 0x89CFC, D_84189CFC }, // D_84189CFC
-    { 0x84189D00, 0x4, 1, 19, 79, 0, 0x89D00, D_84189D00 }, // D_84189D00
-    { 0x84189D04, 0x4, 1, 19, 79, 0, 0x89D04, D_84189D04 }, // D_84189D04
-    { 0x84189D08, 0x4, 1, 19, 79, 0, 0x89D08, D_84189D08 }, // D_84189D08
-    { 0x84189D0C, 0x4, 1, 19, 79, 0, 0x89D0C, D_84189D0C }, // D_84189D0C
-    { 0x84189D10, 0x4, 1, 19, 79, 0, 0x89D10, D_84189D10 }, // D_84189D10
-    { 0x84189D14, 0x4, 1, 19, 79, 0, 0x89D14, D_84189D14 }, // D_84189D14
-    { 0x84189D18, 0x4, 1, 19, 79, 0, 0x89D18, D_84189D18 }, // D_84189D18
-    { 0x84189D1C, 0x4, 1, 19, 79, 0, 0x89D1C, D_84189D1C }, // D_84189D1C
-    { 0x84189D20, 0x8, 1, 62, 79, 0, 0x89D20, D_84189D20 }, // D_84189D20
-    { 0x84189D28, 0x4, 1, 19, 79, 0, 0x89D28, D_84189D28 }, // D_84189D28
-    { 0x84189D2C, 0x4, 1, 19, 79, 0, 0x89D2C, D_84189D2C }, // D_84189D2C
-    { 0x84189D30, 0x4, 1, 19, 79, 0, 0x89D30, D_84189D30 }, // D_84189D30
-    { 0x84189D34, 0x4, 1, 19, 79, 0, 0x89D34, D_84189D34 }, // D_84189D34
-    { 0x84189D38, 0x4, 1, 19, 79, 0, 0x89D38, D_84189D38 }, // D_84189D38
-    { 0x84189D3C, 0xC4, 49, 19, 79, 0, 0x89D3C, D_84189D3C }, // D_84189D3C
+    { 0x8418761C, 0x14, 5, 15, 79, 0, 0x8761C, D_8418761C }, // D_8418761C
+    { 0x84187630, 0x8, 2, 400, 79, 0, 0x87630, D_84187630 }, // D_84187630
+    { 0x84187660, 0x80, 16, 10, 79, 0, 0x87660, D_84187660 }, // D_84187660
+    { 0x841876E0, 0x8, 2, 404, 79, 0, 0x876E0, D_841876E0 }, // D_841876E0
+    { 0x84187710, 0x80, 16, 10, 79, 0, 0x87710, D_84187710 }, // D_84187710
+    { 0x84187790, 0x8, 2, 408, 79, 0, 0x87790, D_84187790 }, // D_84187790
+    { 0x841877C0, 0x80, 16, 10, 79, 0, 0x877C0, D_841877C0 }, // D_841877C0
+    { 0x84187840, 0x8, 2, 410, 79, 0, 0x87840, D_84187840 }, // D_84187840
+    { 0x84187888, 0x50, 10, 10, 79, 0, 0x87888, D_84187888 }, // D_84187888
+    { 0x841878D8, 0x68, 13, 10, 79, 0, 0x878D8, D_841878D8 }, // D_841878D8
+    { 0x84187940, 0x90, 18, 10, 79, 0, 0x87940, D_84187940 }, // D_84187940
+    { 0x841879D0, 0xA0, 10, 226, 79, 0, 0x879D0, D_841879D0 }, // D_841879D0
+    { 0x84187A70, 0x8, 2, 13, 79, 0, 0x87A70, D_84187A70 }, // D_84187A70
+    { 0x84187AB8, 0x68, 13, 10, 79, 0, 0x87AB8, D_84187AB8 }, // D_84187AB8
+    { 0x84187B20, 0x50, 10, 10, 79, 0, 0x87B20, D_84187B20 }, // D_84187B20
+    { 0x84187B70, 0x8, 2, 13, 79, 0, 0x87B70, D_84187B70 }, // D_84187B70
+    { 0x84187B78, 0x58, 11, 10, 79, 0, 0x87B78, D_84187B78 }, // D_84187B78
+    { 0x84187BD0, 0x8, 2, 13, 79, 0, 0x87BD0, D_84187BD0 }, // D_84187BD0
+    { 0x84187BD8, 0x58, 11, 10, 79, 0, 0x87BD8, D_84187BD8 }, // D_84187BD8
+    { 0x84187C30, 0x50, 10, 10, 79, 0, 0x87C30, D_84187C30 }, // D_84187C30
+    { 0x84187CC0, 0x80, 16, 10, 79, 0, 0x87CC0, D_84187CC0 }, // D_84187CC0
+    { 0x84187D40, 0x8, 2, 13, 79, 0, 0x87D40, D_84187D40 }, // D_84187D40
+    { 0x84187D48, 0x78, 15, 10, 79, 0, 0x87D48, D_84187D48 }, // D_84187D48
+    { 0x84187DC0, 0x4, 1, 13, 79, 0, 0x87DC0, D_84187DC0 }, // D_84187DC0
+    { 0x84187DC4, 0xA, 2, 413, 79, 0, 0x87DC4, D_84187DC4 }, // D_84187DC4
+    { 0x84187DD0, 0x70, 14, 10, 79, 0, 0x87DD0, D_84187DD0 }, // D_84187DD0
+    { 0x84187E40, 0x8, 2, 13, 79, 0, 0x87E40, D_84187E40 }, // D_84187E40
+    { 0x84188690, 0xA8, 21, 10, 79, 0, 0x88690, D_84188690 }, // D_84188690
+    { 0x84188A70, 0x3B0, 118, 10, 79, 0, 0x88A70, D_84188A70 }, // D_84188A70
+    { 0x84188E20, 0x4, 1, 15, 79, 0, 0x88E20, D_84188E20 }, // D_84188E20
+    { 0x84188E24, 0x4, 1, 15, 79, 0, 0x88E24, D_84188E24 }, // D_84188E24
+    { 0x84188E28, 0x4, 1, 15, 79, 0, 0x88E28, D_84188E28 }, // D_84188E28
+    { 0x84188E2C, 0x9F4, 637, 15, 79, 0, 0x88E2C, D_84188E2C }, // D_84188E2C
+    { 0x84189C30, 0x8, 1, 58, 79, 0, 0x89C30, D_84189C30 }, // D_84189C30
+    { 0x84189C38, 0x8, 1, 58, 79, 0, 0x89C38, D_84189C38 }, // D_84189C38
+    { 0x84189C40, 0x4, 1, 15, 79, 0, 0x89C40, D_84189C40 }, // D_84189C40
+    { 0x84189C44, 0x4, 1, 15, 79, 0, 0x89C44, D_84189C44 }, // D_84189C44
+    { 0x84189C48, 0x4, 1, 15, 79, 0, 0x89C48, D_84189C48 }, // D_84189C48
+    { 0x84189C4C, 0x8, 2, 15, 79, 0, 0x89C4C, D_84189C4C }, // D_84189C4C
+    { 0x84189C54, 0x4, 1, 15, 79, 0, 0x89C54, D_84189C54 }, // D_84189C54
+    { 0x84189C58, 0x8, 2, 15, 79, 0, 0x89C58, D_84189C58 }, // D_84189C58
+    { 0x84189C60, 0x8, 2, 15, 79, 0, 0x89C60, D_84189C60 }, // D_84189C60
+    { 0x84189C68, 0x8, 1, 58, 79, 0, 0x89C68, D_84189C68 }, // D_84189C68
+    { 0x84189C70, 0x4, 1, 15, 79, 0, 0x89C70, D_84189C70 }, // D_84189C70
+    { 0x84189C74, 0x4, 1, 15, 79, 0, 0x89C74, D_84189C74 }, // D_84189C74
+    { 0x84189C78, 0x8, 1, 58, 79, 0, 0x89C78, D_84189C78 }, // D_84189C78
+    { 0x84189C80, 0x4, 1, 15, 79, 0, 0x89C80, D_84189C80 }, // D_84189C80
+    { 0x84189C84, 0x4, 1, 15, 79, 0, 0x89C84, D_84189C84 }, // D_84189C84
+    { 0x84189C88, 0x4, 1, 15, 79, 0, 0x89C88, D_84189C88 }, // D_84189C88
+    { 0x84189C8C, 0x4, 1, 15, 79, 0, 0x89C8C, D_84189C8C }, // D_84189C8C
+    { 0x84189C90, 0x4, 1, 15, 79, 0, 0x89C90, D_84189C90 }, // D_84189C90
+    { 0x84189C94, 0x4, 1, 15, 79, 0, 0x89C94, D_84189C94 }, // D_84189C94
+    { 0x84189C98, 0x4, 1, 15, 79, 0, 0x89C98, D_84189C98 }, // D_84189C98
+    { 0x84189C9C, 0x4, 1, 15, 79, 0, 0x89C9C, D_84189C9C }, // D_84189C9C
+    { 0x84189CA0, 0x8, 2, 15, 79, 0, 0x89CA0, D_84189CA0 }, // D_84189CA0
+    { 0x84189CA8, 0x8, 1, 58, 79, 0, 0x89CA8, D_84189CA8 }, // D_84189CA8
+    { 0x84189CB0, 0x4, 1, 15, 79, 0, 0x89CB0, D_84189CB0 }, // D_84189CB0
+    { 0x84189CB4, 0x4, 1, 15, 79, 0, 0x89CB4, D_84189CB4 }, // D_84189CB4
+    { 0x84189CB8, 0x4, 1, 15, 79, 0, 0x89CB8, D_84189CB8 }, // D_84189CB8
+    { 0x84189CBC, 0x4, 1, 15, 79, 0, 0x89CBC, D_84189CBC }, // D_84189CBC
+    { 0x84189CC0, 0x4, 1, 15, 79, 0, 0x89CC0, D_84189CC0 }, // D_84189CC0
+    { 0x84189CC4, 0x4, 1, 15, 79, 0, 0x89CC4, D_84189CC4 }, // D_84189CC4
+    { 0x84189CC8, 0x4, 1, 15, 79, 0, 0x89CC8, D_84189CC8 }, // D_84189CC8
+    { 0x84189CCC, 0x4, 1, 15, 79, 0, 0x89CCC, D_84189CCC }, // D_84189CCC
+    { 0x84189CD0, 0x4, 1, 15, 79, 0, 0x89CD0, D_84189CD0 }, // D_84189CD0
+    { 0x84189CD4, 0x4, 1, 15, 79, 0, 0x89CD4, D_84189CD4 }, // D_84189CD4
+    { 0x84189CD8, 0x4, 1, 15, 79, 0, 0x89CD8, D_84189CD8 }, // D_84189CD8
+    { 0x84189CDC, 0x4, 1, 15, 79, 0, 0x89CDC, D_84189CDC }, // D_84189CDC
+    { 0x84189CE0, 0x4, 1, 15, 79, 0, 0x89CE0, D_84189CE0 }, // D_84189CE0
+    { 0x84189CE4, 0x4, 1, 15, 79, 0, 0x89CE4, D_84189CE4 }, // D_84189CE4
+    { 0x84189CE8, 0x4, 1, 15, 79, 0, 0x89CE8, D_84189CE8 }, // D_84189CE8
+    { 0x84189CEC, 0x4, 1, 15, 79, 0, 0x89CEC, D_84189CEC }, // D_84189CEC
+    { 0x84189CF0, 0x4, 1, 15, 79, 0, 0x89CF0, D_84189CF0 }, // D_84189CF0
+    { 0x84189CF4, 0x4, 1, 15, 79, 0, 0x89CF4, D_84189CF4 }, // D_84189CF4
+    { 0x84189CF8, 0x4, 1, 15, 79, 0, 0x89CF8, D_84189CF8 }, // D_84189CF8
+    { 0x84189CFC, 0x4, 1, 15, 79, 0, 0x89CFC, D_84189CFC }, // D_84189CFC
+    { 0x84189D00, 0x4, 1, 15, 79, 0, 0x89D00, D_84189D00 }, // D_84189D00
+    { 0x84189D04, 0x4, 1, 15, 79, 0, 0x89D04, D_84189D04 }, // D_84189D04
+    { 0x84189D08, 0x4, 1, 15, 79, 0, 0x89D08, D_84189D08 }, // D_84189D08
+    { 0x84189D0C, 0x4, 1, 15, 79, 0, 0x89D0C, D_84189D0C }, // D_84189D0C
+    { 0x84189D10, 0x4, 1, 15, 79, 0, 0x89D10, D_84189D10 }, // D_84189D10
+    { 0x84189D14, 0x4, 1, 15, 79, 0, 0x89D14, D_84189D14 }, // D_84189D14
+    { 0x84189D18, 0x4, 1, 15, 79, 0, 0x89D18, D_84189D18 }, // D_84189D18
+    { 0x84189D1C, 0x4, 1, 15, 79, 0, 0x89D1C, D_84189D1C }, // D_84189D1C
+    { 0x84189D20, 0x8, 1, 58, 79, 0, 0x89D20, D_84189D20 }, // D_84189D20
+    { 0x84189D28, 0x4, 1, 15, 79, 0, 0x89D28, D_84189D28 }, // D_84189D28
+    { 0x84189D2C, 0x4, 1, 15, 79, 0, 0x89D2C, D_84189D2C }, // D_84189D2C
+    { 0x84189D30, 0x4, 1, 15, 79, 0, 0x89D30, D_84189D30 }, // D_84189D30
+    { 0x84189D34, 0x4, 1, 15, 79, 0, 0x89D34, D_84189D34 }, // D_84189D34
+    { 0x84189D38, 0x4, 1, 15, 79, 0, 0x89D38, D_84189D38 }, // D_84189D38
+    { 0x84189D3C, 0xC4, 49, 15, 79, 0, 0x89D3C, D_84189D3C }, // D_84189D3C
     { 0x8418AF68, 0x264, 612, 0, 79, 0, 0x8AF68, D_8418AF68 }, // D_8418AF68
-    { 0x8418B1CC, 0x5B4, 365, 19, 79, 0, 0x8B1CC, D_8418B1CC }, // D_8418B1CC
-    { 0x8418B9A0, 0xB20, 356, 62, 79, 0, 0x8B9A0, D_8418B9A0 }, // D_8418B9A0
-    { 0x8418C5F0, 0x4, 1, 19, 79, 0, 0x8C5F0, D_8418C5F0 }, // D_8418C5F0
-    { 0x8418C5F4, 0x4, 1, 19, 79, 0, 0x8C5F4, D_8418C5F4 }, // D_8418C5F4
-    { 0x8418C5F8, 0x8, 2, 19, 79, 0, 0x8C5F8, D_8418C5F8 }, // D_8418C5F8
-    { 0x8418C600, 0x8, 1, 62, 79, 0, 0x8C600, D_8418C600 }, // D_8418C600
-    { 0x8418C608, 0x8, 1, 62, 79, 0, 0x8C608, D_8418C608 }, // D_8418C608
-    { 0x8418C610, 0x8, 1, 62, 79, 0, 0x8C610, D_8418C610 }, // D_8418C610
-    { 0x8418C618, 0x4, 1, 19, 79, 0, 0x8C618, D_8418C618 }, // D_8418C618
-    { 0x8418C61C, 0x164, 89, 19, 79, 0, 0x8C61C, D_8418C61C }, // D_8418C61C
-    { 0x8418C780, 0x8, 1, 62, 79, 0, 0x8C780, D_8418C780 }, // D_8418C780
-    { 0x8418C788, 0x8, 2, 19, 79, 0, 0x8C788, D_8418C788 }, // D_8418C788
-    { 0x8418C790, 0x1C0, 56, 62, 79, 0, 0x8C790, D_8418C790 }, // D_8418C790
-    { 0x8418C950, 0x4, 1, 17, 79, 0, 0x8C950, D_8418C950 }, // D_8418C950
-    { 0x8418C954, 0x4, 1, 10, 79, 0, 0x8C954, D_8418C954 }, // D_8418C954
+    { 0x8418B1CC, 0x5B4, 365, 15, 79, 0, 0x8B1CC, D_8418B1CC }, // D_8418B1CC
+    { 0x8418B9A0, 0xB20, 356, 58, 79, 0, 0x8B9A0, D_8418B9A0 }, // D_8418B9A0
+    { 0x8418C5F0, 0x4, 1, 15, 79, 0, 0x8C5F0, D_8418C5F0 }, // D_8418C5F0
+    { 0x8418C5F4, 0x4, 1, 15, 79, 0, 0x8C5F4, D_8418C5F4 }, // D_8418C5F4
+    { 0x8418C5F8, 0x8, 2, 15, 79, 0, 0x8C5F8, D_8418C5F8 }, // D_8418C5F8
+    { 0x8418C600, 0x8, 1, 58, 79, 0, 0x8C600, D_8418C600 }, // D_8418C600
+    { 0x8418C608, 0x8, 1, 58, 79, 0, 0x8C608, D_8418C608 }, // D_8418C608
+    { 0x8418C610, 0x8, 1, 58, 79, 0, 0x8C610, D_8418C610 }, // D_8418C610
+    { 0x8418C618, 0x4, 1, 15, 79, 0, 0x8C618, D_8418C618 }, // D_8418C618
+    { 0x8418C61C, 0x164, 89, 15, 79, 0, 0x8C61C, D_8418C61C }, // D_8418C61C
+    { 0x8418C780, 0x8, 1, 58, 79, 0, 0x8C780, D_8418C780 }, // D_8418C780
+    { 0x8418C788, 0x8, 2, 15, 79, 0, 0x8C788, D_8418C788 }, // D_8418C788
+    { 0x8418C790, 0x1C0, 56, 58, 79, 0, 0x8C790, D_8418C790 }, // D_8418C790
+    { 0x8418C950, 0x4, 1, 13, 79, 0, 0x8C950, D_8418C950 }, // D_8418C950
+    { 0x8418C954, 0x4, 1, 6, 79, 0, 0x8C954, D_8418C954 }, // D_8418C954
     { 0x8418C958, 0xC8, 200, 0, 79, 0, 0x8C958, D_8418C958 }, // D_8418C958
-    { 0x8418CA20, 0x400, 256, 17, 79, 0, 0x8CA20, D_8418CA20 }, // D_8418CA20
-    { 0x8418D240, 0x20, 16, 7, 79, 0, 0x8D240, D_8418D240 }, // D_8418D240
+    { 0x8418CA20, 0x400, 256, 13, 79, 0, 0x8CA20, D_8418CA20 }, // D_8418CA20
+    { 0x8418D240, 0x20, 16, 3, 79, 0, 0x8D240, D_8418D240 }, // D_8418D240
     { 0x8418D260, 0x2E10, 11792, 0, 79, 0, 0x8D260, D_8418D260 }, // D_8418D260
-    { 0x84190070, 0x4, 1, 10, 79, 0, 0x90070, D_84190070 }, // D_84190070
-    { 0x84190074, 0x4, 1, 416, 79, 0, 0x90074, D_84190074 }, // D_84190074
-    { 0x84190078, 0x18, 6, 10, 79, 0, 0x90078, D_84190078 }, // D_84190078
-    { 0x84190090, 0x8, 2, 17, 79, 0, 0x90090, D_84190090 }, // D_84190090
+    { 0x84190070, 0x4, 1, 6, 79, 0, 0x90070, D_84190070 }, // D_84190070
+    { 0x84190074, 0x4, 1, 414, 79, 0, 0x90074, D_84190074 }, // D_84190074
+    { 0x84190078, 0x18, 6, 6, 79, 0, 0x90078, D_84190078 }, // D_84190078
+    { 0x84190090, 0x8, 2, 13, 79, 0, 0x90090, D_84190090 }, // D_84190090
     { 0x84190098, 0x7C, 124, 0, 79, 0, 0x90098, D_84190098 }, // D_84190098
-    { 0x84190114, 0x3C, 15, 17, 79, 0, 0x90114, D_84190114 }, // D_84190114
-    { 0x84190150, 0x4, 1, 17, 79, 0, 0x90150, D_84190150 }, // D_84190150
-    { 0x84190154, 0x4, 1, 10, 79, 0, 0x90154, D_84190154 }, // D_84190154
-    { 0x84190158, 0x8, 4, 7, 79, 0, 0x90158, D_84190158 }, // D_84190158
-    { 0x84190160, 0x4, 2, 7, 79, 0, 0x90160, D_84190160 }, // D_84190160
-    { 0x84190164, 0xC, 6, 7, 79, 0, 0x90164, D_84190164 }, // D_84190164
-    { 0x84190170, 0x4, 1, 10, 79, 0, 0x90170, D_84190170 }, // D_84190170
-    { 0x84190174, 0x4, 1, 10, 79, 0, 0x90174, D_84190174 }, // D_84190174
-    { 0x84190178, 0x8, 2, 10, 79, 0, 0x90178, D_84190178 }, // D_84190178
-    { 0x84190180, 0x4, 1, 10, 79, 0, 0x90180, D_84190180 }, // D_84190180
-    { 0x84190184, 0x4, 1, 10, 79, 0, 0x90184, D_84190184 }, // D_84190184
-    { 0x84190188, 0x4, 1, 10, 79, 0, 0x90188, D_84190188 }, // D_84190188
-    { 0x8419018C, 0x4, 1, 10, 79, 0, 0x9018C, D_8419018C }, // D_8419018C
-    { 0x84190190, 0x4, 1, 10, 79, 0, 0x90190, D_84190190 }, // D_84190190
+    { 0x84190114, 0x3C, 15, 13, 79, 0, 0x90114, D_84190114 }, // D_84190114
+    { 0x84190150, 0x4, 1, 13, 79, 0, 0x90150, D_84190150 }, // D_84190150
+    { 0x84190154, 0x4, 1, 6, 79, 0, 0x90154, D_84190154 }, // D_84190154
+    { 0x84190158, 0x8, 4, 3, 79, 0, 0x90158, D_84190158 }, // D_84190158
+    { 0x84190160, 0x4, 2, 3, 79, 0, 0x90160, D_84190160 }, // D_84190160
+    { 0x84190164, 0xC, 6, 3, 79, 0, 0x90164, D_84190164 }, // D_84190164
+    { 0x84190170, 0x4, 1, 6, 79, 0, 0x90170, D_84190170 }, // D_84190170
+    { 0x84190174, 0x4, 1, 6, 79, 0, 0x90174, D_84190174 }, // D_84190174
+    { 0x84190178, 0x8, 2, 6, 79, 0, 0x90178, D_84190178 }, // D_84190178
+    { 0x84190180, 0x4, 1, 6, 79, 0, 0x90180, D_84190180 }, // D_84190180
+    { 0x84190184, 0x4, 1, 6, 79, 0, 0x90184, D_84190184 }, // D_84190184
+    { 0x84190188, 0x4, 1, 6, 79, 0, 0x90188, D_84190188 }, // D_84190188
+    { 0x8419018C, 0x4, 1, 6, 79, 0, 0x9018C, D_8419018C }, // D_8419018C
+    { 0x84190190, 0x4, 1, 6, 79, 0, 0x90190, D_84190190 }, // D_84190190
     { 0x84190194, 0x4, 4, 0, 79, 0, 0x90194, D_84190194 }, // D_84190194
-    { 0x84190198, 0x4, 1, 17, 79, 0, 0x90198, D_84190198 }, // D_84190198
-    { 0x8419019C, 0x8, 2, 17, 79, 0, 0x9019C, D_8419019C }, // D_8419019C
-    { 0x841901A4, 0x4, 1, 10, 79, 0, 0x901A4, D_841901A4 }, // D_841901A4
-    { 0x841901A8, 0x4, 1, 10, 79, 0, 0x901A8, D_841901A8 }, // D_841901A8
-    { 0x841901AC, 0x4, 1, 10, 79, 0, 0x901AC, D_841901AC }, // D_841901AC
+    { 0x84190198, 0x4, 1, 13, 79, 0, 0x90198, D_84190198 }, // D_84190198
+    { 0x8419019C, 0x8, 2, 13, 79, 0, 0x9019C, D_8419019C }, // D_8419019C
+    { 0x841901A4, 0x4, 1, 6, 79, 0, 0x901A4, D_841901A4 }, // D_841901A4
+    { 0x841901A8, 0x4, 1, 6, 79, 0, 0x901A8, D_841901A8 }, // D_841901A8
+    { 0x841901AC, 0x4, 1, 6, 79, 0, 0x901AC, D_841901AC }, // D_841901AC
     { 0x841901B0, 0x4, 1, 2, 79, 0, 0x901B0, D_841901B0 }, // D_841901B0
     { 0x841901B4, 0x4, 4, 0, 79, 0, 0x901B4, D_841901B4 }, // D_841901B4
     { 0x841901B8, 0x8, 2, 2, 79, 0, 0x901B8, D_841901B8 }, // D_841901B8
-    { 0x841901C0, 0x20, 8, 10, 79, 0, 0x901C0, D_841901C0 }, // D_841901C0
-    { 0x841901E0, 0x20, 8, 10, 79, 0, 0x901E0, D_841901E0 }, // D_841901E0
-    { 0x84190200, 0x4, 1, 10, 79, 0, 0x90200, D_84190200 }, // D_84190200
-    { 0x84190204, 0x4, 1, 10, 79, 0, 0x90204, D_84190204 }, // D_84190204
-    { 0x84190208, 0x4, 1, 10, 79, 0, 0x90208, D_84190208 }, // D_84190208
+    { 0x841901C0, 0x20, 8, 6, 79, 0, 0x901C0, D_841901C0 }, // D_841901C0
+    { 0x841901E0, 0x20, 8, 6, 79, 0, 0x901E0, D_841901E0 }, // D_841901E0
+    { 0x84190200, 0x4, 1, 6, 79, 0, 0x90200, D_84190200 }, // D_84190200
+    { 0x84190204, 0x4, 1, 6, 79, 0, 0x90204, D_84190204 }, // D_84190204
+    { 0x84190208, 0x4, 1, 6, 79, 0, 0x90208, D_84190208 }, // D_84190208
     { 0x8419020C, 0x22, 34, 0, 79, 0, 0x9020C, D_8419020C }, // D_8419020C
     { 0x84190230, 0x1E4, 484, 0, 79, 0, 0x90230, D_84190230 }, // D_84190230
-    { 0x84190414, 0x4, 1, 15, 79, 0, 0x90414, D_84190414 }, // D_84190414
-    { 0x84190418, 0x4, 1, 15, 79, 0, 0x90418, D_84190418 }, // D_84190418
+    { 0x84190414, 0x4, 1, 11, 79, 0, 0x90414, D_84190414 }, // D_84190414
+    { 0x84190418, 0x4, 1, 11, 79, 0, 0x90418, D_84190418 }, // D_84190418
     { 0x8419041C, 0xFC, 252, 0, 79, 0, 0x9041C, D_8419041C }, // D_8419041C
-    { 0x84190518, 0x4, 1, 10, 79, 0, 0x90518, D_84190518 }, // D_84190518
-    { 0x8419051C, 0x4, 1, 10, 79, 0, 0x9051C, D_8419051C }, // D_8419051C
-    { 0x84190520, 0xBB8, 1500, 7, 79, 0, 0x90520, D_84190520 }, // D_84190520
-    { 0x841910D8, 0x4, 1, 10, 79, 0, 0x910D8, D_841910D8 }, // D_841910D8
-    { 0x841910DC, 0x4, 1, 17, 79, 0, 0x910DC, D_841910DC }, // D_841910DC
+    { 0x84190518, 0x4, 1, 6, 79, 0, 0x90518, D_84190518 }, // D_84190518
+    { 0x8419051C, 0x4, 1, 6, 79, 0, 0x9051C, D_8419051C }, // D_8419051C
+    { 0x84190520, 0xBB8, 1500, 3, 79, 0, 0x90520, D_84190520 }, // D_84190520
+    { 0x841910D8, 0x4, 1, 6, 79, 0, 0x910D8, D_841910D8 }, // D_841910D8
+    { 0x841910DC, 0x4, 1, 13, 79, 0, 0x910DC, D_841910DC }, // D_841910DC
     { 0x841910E0, 0x100, 256, 0, 79, 0, 0x910E0, D_841910E0 }, // D_841910E0
-    { 0x841911E0, 0x4, 1, 17, 79, 0, 0x911E0, D_841911E0 }, // D_841911E0
-    { 0x841911E4, 0x4, 1, 17, 79, 0, 0x911E4, D_841911E4 }, // D_841911E4
-    { 0x841911E8, 0x4, 1, 17, 79, 0, 0x911E8, D_841911E8 }, // D_841911E8
-    { 0x841911EC, 0x8, 2, 10, 79, 0, 0x911EC, D_841911EC }, // D_841911EC
-    { 0x841911F4, 0x4, 1, 10, 79, 0, 0x911F4, D_841911F4 }, // D_841911F4
+    { 0x841911E0, 0x4, 1, 13, 79, 0, 0x911E0, D_841911E0 }, // D_841911E0
+    { 0x841911E4, 0x4, 1, 13, 79, 0, 0x911E4, D_841911E4 }, // D_841911E4
+    { 0x841911E8, 0x4, 1, 13, 79, 0, 0x911E8, D_841911E8 }, // D_841911E8
+    { 0x841911EC, 0x8, 2, 6, 79, 0, 0x911EC, D_841911EC }, // D_841911EC
+    { 0x841911F4, 0x4, 1, 6, 79, 0, 0x911F4, D_841911F4 }, // D_841911F4
     { 0x841911F8, 0x8, 8, 0, 79, 0, 0x911F8, D_841911F8 }, // D_841911F8
-    { 0x84191200, 0x8, 2, 17, 79, 0, 0x91200, D_84191200 }, // D_84191200
-    { 0x84191208, 0x4, 1, 17, 79, 0, 0x91208, D_84191208 }, // D_84191208
-    { 0x8419120C, 0x4, 1, 17, 79, 0, 0x9120C, D_8419120C }, // D_8419120C
+    { 0x84191200, 0x8, 2, 13, 79, 0, 0x91200, D_84191200 }, // D_84191200
+    { 0x84191208, 0x4, 1, 13, 79, 0, 0x91208, D_84191208 }, // D_84191208
+    { 0x8419120C, 0x4, 1, 13, 79, 0, 0x9120C, D_8419120C }, // D_8419120C
     { 0x84191210, 0x2BC0, 11200, 0, 79, 0, 0x91210, D_84191210 }, // D_84191210
-    { 0x84193DD0, 0x8, 2, 17, 79, 0, 0x93DD0, D_84193DD0 }, // D_84193DD0
+    { 0x84193DD0, 0x8, 2, 13, 79, 0, 0x93DD0, D_84193DD0 }, // D_84193DD0
     { 0x84193DD8, 0x1A8, 424, 0, 79, 0, 0x93DD8, D_84193DD8 }, // D_84193DD8
-    { 0x84193F80, 0x8, 2, 17, 79, 0, 0x93F80, D_84193F80 }, // D_84193F80
-    { 0x84193F88, 0x4, 1, 17, 79, 0, 0x93F88, D_84193F88 }, // D_84193F88
-    { 0x84193F8C, 0x4, 1, 17, 79, 0, 0x93F8C, D_84193F8C }, // D_84193F8C
-    { 0x84193F90, 0x4, 1, 19, 79, 0, 0x93F90, D_84193F90 }, // D_84193F90
-    { 0x84193F94, 0x4, 1, 19, 79, 0, 0x93F94, D_84193F94 }, // D_84193F94
-    { 0x84193F98, 0x4, 1, 19, 79, 0, 0x93F98, D_84193F98 }, // D_84193F98
-    { 0x84193F9C, 0x4, 1, 19, 79, 0, 0x93F9C, D_84193F9C }, // D_84193F9C
-    { 0x84193FA0, 0x4, 1, 17, 79, 0, 0x93FA0, D_84193FA0 }, // D_84193FA0
-    { 0x84193FA4, 0xC, 3, 10, 79, 0, 0x93FA4, D_84193FA4 }, // D_84193FA4
-    { 0x84193FB0, 0x10E0, 10, 64, 79, 0, 0x93FB0, D_84193FB0 }, // D_84193FB0
-    { 0x84195160, 0x4, 1, 15, 79, 0, 0x95160, D_84195160 }, // D_84195160
-    { 0x84195164, 0x18, 1, 63, 79, 0, 0x95164, D_84195164 }, // D_84195164
+    { 0x84193F80, 0x8, 2, 13, 79, 0, 0x93F80, D_84193F80 }, // D_84193F80
+    { 0x84193F88, 0x4, 1, 13, 79, 0, 0x93F88, D_84193F88 }, // D_84193F88
+    { 0x84193F8C, 0x4, 1, 13, 79, 0, 0x93F8C, D_84193F8C }, // D_84193F8C
+    { 0x84193F90, 0x4, 1, 15, 79, 0, 0x93F90, D_84193F90 }, // D_84193F90
+    { 0x84193F94, 0x4, 1, 15, 79, 0, 0x93F94, D_84193F94 }, // D_84193F94
+    { 0x84193F98, 0x4, 1, 15, 79, 0, 0x93F98, D_84193F98 }, // D_84193F98
+    { 0x84193F9C, 0x4, 1, 15, 79, 0, 0x93F9C, D_84193F9C }, // D_84193F9C
+    { 0x84193FA0, 0x4, 1, 13, 79, 0, 0x93FA0, D_84193FA0 }, // D_84193FA0
+    { 0x84193FA4, 0xC, 3, 6, 79, 0, 0x93FA4, D_84193FA4 }, // D_84193FA4
+    { 0x84193FB0, 0x10E0, 10, 60, 79, 0, 0x93FB0, D_84193FB0 }, // D_84193FB0
+    { 0x84195160, 0x4, 1, 11, 79, 0, 0x95160, D_84195160 }, // D_84195160
+    { 0x84195164, 0x18, 1, 59, 79, 0, 0x95164, D_84195164 }, // D_84195164
     { 0x84195180, 0x38, 56, 0, 79, 0, 0x95180, D_84195180 }, // D_84195180
-    { 0x841951B8, 0x4, 1, 10, 79, 0, 0x951B8, D_841951B8 }, // D_841951B8
+    { 0x841951B8, 0x4, 1, 6, 79, 0, 0x951B8, D_841951B8 }, // D_841951B8
     { 0x841951BC, 0xC, 12, 0, 79, 0, 0x951BC, D_841951BC }, // D_841951BC
-    { 0x841951C8, 0x4, 1, 10, 79, 0, 0x951C8, D_841951C8 }, // D_841951C8
-    { 0x841951CC, 0x2, 1, 18, 79, 0, 0x951CC, D_841951CC }, // D_841951CC
-    { 0x841951CE, 0x2, 1, 18, 79, 0, 0x951CE, D_841951CE }, // D_841951CE
+    { 0x841951C8, 0x4, 1, 6, 79, 0, 0x951C8, D_841951C8 }, // D_841951C8
+    { 0x841951CC, 0x2, 1, 14, 79, 0, 0x951CC, D_841951CC }, // D_841951CC
+    { 0x841951CE, 0x2, 1, 14, 79, 0, 0x951CE, D_841951CE }, // D_841951CE
     { 0x841951D0, 0xC, 12, 0, 79, 0, 0x951D0, D_841951D0 }, // D_841951D0
-    { 0x841951DC, 0x4, 1, 10, 79, 0, 0x951DC, D_841951DC }, // D_841951DC
-    { 0x841951E0, 0x4, 1, 10, 79, 0, 0x951E0, D_841951E0 }, // D_841951E0
+    { 0x841951DC, 0x4, 1, 6, 79, 0, 0x951DC, D_841951DC }, // D_841951DC
+    { 0x841951E0, 0x4, 1, 6, 79, 0, 0x951E0, D_841951E0 }, // D_841951E0
     { 0x841951E4, 0x4, 4, 0, 79, 0, 0x951E4, D_841951E4 }, // D_841951E4
-    { 0x841951E8, 0x2, 1, 18, 79, 0, 0x951E8, D_841951E8 }, // D_841951E8
-    { 0x841951EA, 0x2, 1, 18, 79, 0, 0x951EA, D_841951EA }, // D_841951EA
-    { 0x841951EC, 0x4, 2, 7, 79, 0, 0x951EC, D_841951EC }, // D_841951EC
-    { 0x841951F0, 0x8, 2, 15, 79, 0, 0x951F0, D_841951F0 }, // D_841951F0
-    { 0x841951F8, 0x4, 1, 15, 79, 0, 0x951F8, D_841951F8 }, // D_841951F8
-    { 0x841951FC, 0x4, 1, 15, 79, 0, 0x951FC, D_841951FC }, // D_841951FC
-    { 0x84195200, 0x4, 1, 17, 79, 0, 0x95200, D_84195200 }, // D_84195200
-    { 0x84195204, 0x4, 1, 15, 79, 0, 0x95204, D_84195204 }, // D_84195204
-    { 0x84195208, 0x4, 1, 17, 79, 0, 0x95208, D_84195208 }, // D_84195208
-    { 0x8419520C, 0x4, 1, 17, 79, 0, 0x9520C, D_8419520C }, // D_8419520C
+    { 0x841951E8, 0x2, 1, 14, 79, 0, 0x951E8, D_841951E8 }, // D_841951E8
+    { 0x841951EA, 0x2, 1, 14, 79, 0, 0x951EA, D_841951EA }, // D_841951EA
+    { 0x841951EC, 0x4, 2, 3, 79, 0, 0x951EC, D_841951EC }, // D_841951EC
+    { 0x841951F0, 0x8, 2, 11, 79, 0, 0x951F0, D_841951F0 }, // D_841951F0
+    { 0x841951F8, 0x4, 1, 11, 79, 0, 0x951F8, D_841951F8 }, // D_841951F8
+    { 0x841951FC, 0x4, 1, 11, 79, 0, 0x951FC, D_841951FC }, // D_841951FC
+    { 0x84195200, 0x4, 1, 13, 79, 0, 0x95200, D_84195200 }, // D_84195200
+    { 0x84195204, 0x4, 1, 11, 79, 0, 0x95204, D_84195204 }, // D_84195204
+    { 0x84195208, 0x4, 1, 13, 79, 0, 0x95208, D_84195208 }, // D_84195208
+    { 0x8419520C, 0x4, 1, 13, 79, 0, 0x9520C, D_8419520C }, // D_8419520C
     { 0x84195210, 0x38, 56, 0, 79, 0, 0x95210, D_84195210 }, // D_84195210
-    { 0x84195248, 0x30, 2, 419, 79, 0, 0x95248, D_84195248 }, // D_84195248
+    { 0x84195248, 0x30, 2, 417, 79, 0, 0x95248, D_84195248 }, // D_84195248
     { 0x84195278, 0x4, 4, 0, 79, 0, 0x95278, D_84195278 }, // D_84195278
-    { 0x8419527C, 0x4, 1, 10, 79, 0, 0x9527C, D_8419527C }, // D_8419527C
+    { 0x8419527C, 0x4, 1, 6, 79, 0, 0x9527C, D_8419527C }, // D_8419527C
     { 0x84195280, 0x4D7C, 19836, 0, 79, 0, 0x95280, D_84195280 }, // D_84195280
-    { 0x84199FFC, 0x8, 4, 18, 79, 0, 0x99FFC, D_84199FFC }, // D_84199FFC
+    { 0x84199FFC, 0x8, 4, 14, 79, 0, 0x99FFC, D_84199FFC }, // D_84199FFC
     { 0x8419A004, 0x4, 4, 0, 79, 0, 0x9A004, D_8419A004 }, // D_8419A004
-    { 0x8419A008, 0x14, 1, 420, 79, 0, 0x9A008, D_8419A008 }, // D_8419A008
+    { 0x8419A008, 0x14, 1, 418, 79, 0, 0x9A008, D_8419A008 }, // D_8419A008
     { 0x8419A020, 0x4, 1, 2, 79, 0, 0x9A020, D_8419A020 }, // D_8419A020
     { 0x8419A024, 0x8C, 140, 0, 79, 0, 0x9A024, D_8419A024 }, // D_8419A024
-    { 0x8419A0B0, 0x8, 2, 15, 79, 0, 0x9A0B0, D_8419A0B0 }, // D_8419A0B0
+    { 0x8419A0B0, 0x8, 2, 11, 79, 0, 0x9A0B0, D_8419A0B0 }, // D_8419A0B0
     { 0x8419A0B8, 0x36E8, 14056, 0, 79, 0, 0x9A0B8, D_8419A0B8 }, // D_8419A0B8
-    { 0x8419D7A0, 0x4, 2, 18, 79, 0, 0x9D7A0, D_8419D7A0 }, // D_8419D7A0
-    { 0x8419D7A4, 0xC, 6, 7, 79, 0, 0x9D7A4, D_8419D7A4 }, // D_8419D7A4
+    { 0x8419D7A0, 0x4, 2, 14, 79, 0, 0x9D7A0, D_8419D7A0 }, // D_8419D7A0
+    { 0x8419D7A4, 0xC, 6, 3, 79, 0, 0x9D7A4, D_8419D7A4 }, // D_8419D7A4
     { 0x8419D7B0, 0x1670, 5744, 0, 79, 0, 0x9D7B0, D_8419D7B0 }, // D_8419D7B0
-    { 0x8419F070, 0x1B00, 8, 421, 79, 0, 0x9F070, D_8419F070 }, // D_8419F070
-    { 0x841A4D00, 0x2, 1, 18, 79, 0, 0xA4D00, D_841A4D00 }, // D_841A4D00
-    { 0x841A4D02, 0x2, 1, 18, 79, 0, 0xA4D02, D_841A4D02 }, // D_841A4D02
-    { 0x841A4D04, 0x2, 1, 18, 79, 0, 0xA4D04, D_841A4D04 }, // D_841A4D04
-    { 0x841A4D06, 0x2, 1, 18, 79, 0, 0xA4D06, D_841A4D06 }, // D_841A4D06
+    { 0x8419F070, 0x1B00, 8, 419, 79, 0, 0x9F070, D_8419F070 }, // D_8419F070
+    { 0x841A4D00, 0x2, 1, 14, 79, 0, 0xA4D00, D_841A4D00 }, // D_841A4D00
+    { 0x841A4D02, 0x2, 1, 14, 79, 0, 0xA4D02, D_841A4D02 }, // D_841A4D02
+    { 0x841A4D04, 0x2, 1, 14, 79, 0, 0xA4D04, D_841A4D04 }, // D_841A4D04
+    { 0x841A4D06, 0x2, 1, 14, 79, 0, 0xA4D06, D_841A4D06 }, // D_841A4D06
     { 0x841A4D08, 0x40, 64, 0, 79, 0, 0xA4D08, D_841A4D08 }, // D_841A4D08
-    { 0x841A4D48, 0x2, 1, 18, 79, 0, 0xA4D48, D_841A4D48 }, // D_841A4D48
-    { 0x841A4D4A, 0x2, 1, 18, 79, 0, 0xA4D4A, D_841A4D4A }, // D_841A4D4A
-    { 0x841A4D4C, 0x2, 1, 18, 79, 0, 0xA4D4C, D_841A4D4C }, // D_841A4D4C
-    { 0x841A4D4E, 0x2, 1, 18, 79, 0, 0xA4D4E, D_841A4D4E }, // D_841A4D4E
-    { 0x841A4D50, 0x2, 1, 18, 79, 0, 0xA4D50, D_841A4D50 }, // D_841A4D50
-    { 0x841A4D52, 0x2, 1, 18, 79, 0, 0xA4D52, D_841A4D52 }, // D_841A4D52
-    { 0x841A4D54, 0x2, 1, 18, 79, 0, 0xA4D54, D_841A4D54 }, // D_841A4D54
-    { 0x841A4D56, 0xA, 5, 18, 79, 0, 0xA4D56, D_841A4D56 }, // D_841A4D56
-    { 0x841A4D60, 0x2, 1, 7, 79, 0, 0xA4D60, D_841A4D60 }, // D_841A4D60
-    { 0x841A4D62, 0x2, 1, 7, 79, 0, 0xA4D62, D_841A4D62 }, // D_841A4D62
-    { 0x841A4D64, 0xC, 6, 7, 79, 0, 0xA4D64, D_841A4D64 }, // D_841A4D64
-    { 0x841A4D70, 0x10, 8, 7, 79, 0, 0xA4D70, D_841A4D70 }, // D_841A4D70
-    { 0x841A4D80, 0x10, 8, 7, 79, 0, 0xA4D80, D_841A4D80 }, // D_841A4D80
-    { 0x841A4D90, 0x10, 8, 7, 79, 0, 0xA4D90, D_841A4D90 }, // D_841A4D90
-    { 0x841A4DA0, 0x2, 1, 7, 79, 0, 0xA4DA0, D_841A4DA0 }, // D_841A4DA0
-    { 0x841A4DA2, 0x2, 1, 7, 79, 0, 0xA4DA2, D_841A4DA2 }, // D_841A4DA2
-    { 0x841A4DA4, 0xC, 6, 7, 79, 0, 0xA4DA4, D_841A4DA4 }, // D_841A4DA4
-    { 0x841A4DB0, 0x2, 1, 7, 79, 0, 0xA4DB0, D_841A4DB0 }, // D_841A4DB0
-    { 0x841A4DB2, 0x2, 1, 7, 79, 0, 0xA4DB2, D_841A4DB2 }, // D_841A4DB2
-    { 0x841A4DB4, 0xC, 6, 7, 79, 0, 0xA4DB4, D_841A4DB4 }, // D_841A4DB4
-    { 0x841A4DC0, 0x2, 1, 7, 79, 0, 0xA4DC0, D_841A4DC0 }, // D_841A4DC0
-    { 0x841A4DC2, 0x2, 1, 7, 79, 0, 0xA4DC2, D_841A4DC2 }, // D_841A4DC2
-    { 0x841A4DC4, 0x4E2C, 10006, 7, 79, 0, 0xA4DC4, D_841A4DC4 }, // D_841A4DC4
+    { 0x841A4D48, 0x2, 1, 14, 79, 0, 0xA4D48, D_841A4D48 }, // D_841A4D48
+    { 0x841A4D4A, 0x2, 1, 14, 79, 0, 0xA4D4A, D_841A4D4A }, // D_841A4D4A
+    { 0x841A4D4C, 0x2, 1, 14, 79, 0, 0xA4D4C, D_841A4D4C }, // D_841A4D4C
+    { 0x841A4D4E, 0x2, 1, 14, 79, 0, 0xA4D4E, D_841A4D4E }, // D_841A4D4E
+    { 0x841A4D50, 0x2, 1, 14, 79, 0, 0xA4D50, D_841A4D50 }, // D_841A4D50
+    { 0x841A4D52, 0x2, 1, 14, 79, 0, 0xA4D52, D_841A4D52 }, // D_841A4D52
+    { 0x841A4D54, 0x2, 1, 14, 79, 0, 0xA4D54, D_841A4D54 }, // D_841A4D54
+    { 0x841A4D56, 0xA, 5, 14, 79, 0, 0xA4D56, D_841A4D56 }, // D_841A4D56
+    { 0x841A4D60, 0x2, 1, 3, 79, 0, 0xA4D60, D_841A4D60 }, // D_841A4D60
+    { 0x841A4D62, 0x2, 1, 3, 79, 0, 0xA4D62, D_841A4D62 }, // D_841A4D62
+    { 0x841A4D64, 0xC, 6, 3, 79, 0, 0xA4D64, D_841A4D64 }, // D_841A4D64
+    { 0x841A4D70, 0x10, 8, 3, 79, 0, 0xA4D70, D_841A4D70 }, // D_841A4D70
+    { 0x841A4D80, 0x10, 8, 3, 79, 0, 0xA4D80, D_841A4D80 }, // D_841A4D80
+    { 0x841A4D90, 0x10, 8, 3, 79, 0, 0xA4D90, D_841A4D90 }, // D_841A4D90
+    { 0x841A4DA0, 0x2, 1, 3, 79, 0, 0xA4DA0, D_841A4DA0 }, // D_841A4DA0
+    { 0x841A4DA2, 0x2, 1, 3, 79, 0, 0xA4DA2, D_841A4DA2 }, // D_841A4DA2
+    { 0x841A4DA4, 0xC, 6, 3, 79, 0, 0xA4DA4, D_841A4DA4 }, // D_841A4DA4
+    { 0x841A4DB0, 0x2, 1, 3, 79, 0, 0xA4DB0, D_841A4DB0 }, // D_841A4DB0
+    { 0x841A4DB2, 0x2, 1, 3, 79, 0, 0xA4DB2, D_841A4DB2 }, // D_841A4DB2
+    { 0x841A4DB4, 0xC, 6, 3, 79, 0, 0xA4DB4, D_841A4DB4 }, // D_841A4DB4
+    { 0x841A4DC0, 0x2, 1, 3, 79, 0, 0xA4DC0, D_841A4DC0 }, // D_841A4DC0
+    { 0x841A4DC2, 0x2, 1, 3, 79, 0, 0xA4DC2, D_841A4DC2 }, // D_841A4DC2
+    { 0x841A4DC4, 0x4E2C, 10006, 3, 79, 0, 0xA4DC4, D_841A4DC4 }, // D_841A4DC4
     { 0x84200000, 0x20, 32, 0, 81, 0, 0x0, D_84200000 }, // D_84200000
-    { 0x842034C0, 0x4, 2, 18, 81, 0, 0x34C0, D_842034C0 }, // D_842034C0
-    { 0x842034C4, 0x4, 2, 18, 81, 0, 0x34C4, D_842034C4 }, // D_842034C4
-    { 0x842034C8, 0x8, 4, 18, 81, 0, 0x34C8, D_842034C8 }, // D_842034C8
+    { 0x842034C0, 0x4, 2, 14, 81, 0, 0x34C0, D_842034C0 }, // D_842034C0
+    { 0x842034C4, 0x4, 2, 14, 81, 0, 0x34C4, D_842034C4 }, // D_842034C4
+    { 0x842034C8, 0x8, 4, 14, 81, 0, 0x34C8, D_842034C8 }, // D_842034C8
     { 0x842034D0, 0x2C0, 704, 0, 81, 0, 0x34D0, D_842034D0 }, // D_842034D0
-    { 0x84203A40, 0x44, 1, 423, 81, 0, 0x3A40, D_84203A40 }, // D_84203A40
-    { 0x84203A88, 0xC, 1, 424, 81, 0, 0x3A88, D_84203A88 }, // D_84203A88
-    { 0x84203AD0, 0x84, 1, 425, 81, 0, 0x3AD0, D_84203AD0 }, // D_84203AD0
-    { 0x84203B54, 0x4, 1, 427, 81, 0, 0x3B54, D_84203B54 }, // D_84203B54
-    { 0x84203B58, 0x4, 1, 15, 81, 0, 0x3B58, D_84203B58 }, // D_84203B58
+    { 0x84203A40, 0x44, 1, 421, 81, 0, 0x3A40, D_84203A40 }, // D_84203A40
+    { 0x84203A88, 0xC, 1, 422, 81, 0, 0x3A88, D_84203A88 }, // D_84203A88
+    { 0x84203AD0, 0x84, 1, 423, 81, 0, 0x3AD0, D_84203AD0 }, // D_84203AD0
+    { 0x84203B54, 0x4, 1, 425, 81, 0, 0x3B54, D_84203B54 }, // D_84203B54
+    { 0x84203B58, 0x4, 1, 11, 81, 0, 0x3B58, D_84203B58 }, // D_84203B58
     { 0x84203B5C, 0x774, 1908, 0, 81, 0, 0x3B5C, D_84203B5C }, // D_84203B5C
     { 0x84300000, 0x20, 32, 0, 82, 0, 0x0, D_84300000 }, // D_84300000
     { 0x84302280, 0x138, 312, 0, 82, 0, 0x2280, D_84302280 }, // D_84302280
-    { 0x84302564, 0x250, 4, 430, 82, 0, 0x2564, D_84302564 }, // D_84302564
-    { 0x843028DC, 0x100, 32, 432, 82, 0, 0x28DC, D_843028DC }, // D_843028DC
+    { 0x84302564, 0x250, 4, 428, 82, 0, 0x2564, D_84302564 }, // D_84302564
+    { 0x843028DC, 0x100, 32, 430, 82, 0, 0x28DC, D_843028DC }, // D_843028DC
     { 0x843029DC, 0x38, 56, 0, 82, 0, 0x29DC, D_843029DC }, // D_843029DC
-    { 0x84302A44, 0x38, 7, 432, 82, 0, 0x2A44, D_84302A44 }, // D_84302A44
-    { 0x84302C80, 0x8, 2, 17, 82, 0, 0x2C80, D_84302C80 }, // D_84302C80
-    { 0x84302C88, 0x18, 1, 433, 82, 0, 0x2C88, D_84302C88 }, // D_84302C88
-    { 0x84302CA0, 0x30E, 1, 435, 82, 0, 0x2CA0, D_84302CA0 }, // D_84302CA0
+    { 0x84302A44, 0x38, 7, 430, 82, 0, 0x2A44, D_84302A44 }, // D_84302A44
+    { 0x84302C80, 0x8, 2, 13, 82, 0, 0x2C80, D_84302C80 }, // D_84302C80
+    { 0x84302C88, 0x18, 1, 431, 82, 0, 0x2C88, D_84302C88 }, // D_84302C88
+    { 0x84302CA0, 0x30E, 1, 433, 82, 0, 0x2CA0, D_84302CA0 }, // D_84302CA0
     { 0x84302FAE, 0x782, 1922, 0, 82, 0, 0x2FAE, D_84302FAE }, // D_84302FAE
     { 0x84400000, 0x20, 32, 0, 87, 0, 0x0, D_84400000 }, // D_84400000
-    { 0x84400B28, 0x118, 70, 17, 87, 0, 0xB28, D_84400B28 }, // D_84400B28
+    { 0x84400B28, 0x118, 70, 13, 87, 0, 0xB28, D_84400B28 }, // D_84400B28
     { 0x84400F30, 0x8, 2, 2, 87, 0, 0xF30, D_84400F30 }, // D_84400F30
     { 0x84400F38, 0x418, 1048, 0, 87, 0, 0xF38, D_84400F38 }, // D_84400F38
     { 0x86000000, 0x20, 32, 0, 44, 0, 0x0, D_86000000 }, // D_86000000
-    { 0x8600D1A0, 0x28, 1, 264, 44, 0, 0xD1A0, D_8600D1A0 }, // D_8600D1A0
-    { 0x8600D1C8, 0x20, 4, 62, 44, 0, 0xD1C8, D_8600D1C8 }, // D_8600D1C8
-    { 0x8600D1E8, 0xC, 1, 37, 44, 0, 0xD1E8, D_8600D1E8 }, // D_8600D1E8
-    { 0x8600D1F4, 0x6, 1, 38, 44, 0, 0xD1F4, D_8600D1F4 }, // D_8600D1F4
-    { 0x8600D1FC, 0xC, 1, 37, 44, 0, 0xD1FC, D_8600D1FC }, // D_8600D1FC
-    { 0x8600D208, 0x10, 4, 10, 44, 0, 0xD208, D_8600D208 }, // D_8600D208
-    { 0x8600D218, 0x1C, 7, 10, 44, 0, 0xD218, D_8600D218 }, // D_8600D218
-    { 0x8600D234, 0x4, 1, 17, 44, 0, 0xD234, D_8600D234 }, // D_8600D234
+    { 0x8600D1A0, 0x28, 1, 262, 44, 0, 0xD1A0, D_8600D1A0 }, // D_8600D1A0
+    { 0x8600D1C8, 0x20, 4, 58, 44, 0, 0xD1C8, D_8600D1C8 }, // D_8600D1C8
+    { 0x8600D1E8, 0xC, 1, 33, 44, 0, 0xD1E8, D_8600D1E8 }, // D_8600D1E8
+    { 0x8600D1F4, 0x6, 1, 34, 44, 0, 0xD1F4, D_8600D1F4 }, // D_8600D1F4
+    { 0x8600D1FC, 0xC, 1, 33, 44, 0, 0xD1FC, D_8600D1FC }, // D_8600D1FC
+    { 0x8600D208, 0x10, 4, 6, 44, 0, 0xD208, D_8600D208 }, // D_8600D208
+    { 0x8600D218, 0x1C, 7, 6, 44, 0, 0xD218, D_8600D218 }, // D_8600D218
+    { 0x8600D234, 0x4, 1, 13, 44, 0, 0xD234, D_8600D234 }, // D_8600D234
     { 0x8600D238, 0x88, 136, 0, 44, 0, 0xD238, D_8600D238 }, // D_8600D238
-    { 0x8600D2C0, 0xC, 1, 37, 44, 0, 0xD2C0, D_8600D2C0 }, // D_8600D2C0
-    { 0x8600D2CC, 0x100, 4, 266, 44, 0, 0xD2CC, D_8600D2CC }, // D_8600D2CC
-    { 0x8600D3D0, 0x18, 1, 267, 44, 0, 0xD3D0, D_8600D3D0 }, // D_8600D3D0
+    { 0x8600D2C0, 0xC, 1, 33, 44, 0, 0xD2C0, D_8600D2C0 }, // D_8600D2C0
+    { 0x8600D2CC, 0x100, 4, 264, 44, 0, 0xD2CC, D_8600D2CC }, // D_8600D2CC
+    { 0x8600D3D0, 0x18, 1, 265, 44, 0, 0xD3D0, D_8600D3D0 }, // D_8600D3D0
     { 0x8600D490, 0x40, 64, 0, 44, 0, 0xD490, D_8600D490 }, // D_8600D490
     { 0x8600D720, 0x6C, 108, 0, 44, 0, 0xD720, D_8600D720 }, // D_8600D720
     { 0x8600D7F0, 0x10, 16, 0, 44, 0, 0xD7F0, D_8600D7F0 }, // D_8600D7F0
-    { 0x8600D800, 0x40, 16, 10, 44, 0, 0xD800, D_8600D800 }, // D_8600D800
-    { 0x8600D840, 0x8, 1, 62, 44, 0, 0xD840, D_8600D840 }, // D_8600D840
-    { 0x8600D848, 0x8, 1, 62, 44, 0, 0xD848, D_8600D848 }, // D_8600D848
-    { 0x8600D850, 0x8, 1, 62, 44, 0, 0xD850, D_8600D850 }, // D_8600D850
-    { 0x8600D858, 0x8, 1, 62, 44, 0, 0xD858, D_8600D858 }, // D_8600D858
-    { 0x8600D860, 0x8, 1, 62, 44, 0, 0xD860, D_8600D860 }, // D_8600D860
-    { 0x8600D868, 0x8, 1, 62, 44, 0, 0xD868, D_8600D868 }, // D_8600D868
-    { 0x8600D870, 0x8, 1, 62, 44, 0, 0xD870, D_8600D870 }, // D_8600D870
-    { 0x8600D878, 0x8, 1, 62, 44, 0, 0xD878, D_8600D878 }, // D_8600D878
-    { 0x8600D880, 0x8, 1, 62, 44, 0, 0xD880, D_8600D880 }, // D_8600D880
-    { 0x8600D888, 0x8, 1, 62, 44, 0, 0xD888, D_8600D888 }, // D_8600D888
-    { 0x8600D890, 0x8, 1, 62, 44, 0, 0xD890, D_8600D890 }, // D_8600D890
-    { 0x8600D898, 0x8, 1, 62, 44, 0, 0xD898, D_8600D898 }, // D_8600D898
-    { 0x8600D8A0, 0x8, 2, 19, 44, 0, 0xD8A0, D_8600D8A0 }, // D_8600D8A0
-    { 0x8600D8A8, 0x8, 1, 62, 44, 0, 0xD8A8, D_8600D8A8 }, // D_8600D8A8
-    { 0x8600D8B0, 0x8, 1, 62, 44, 0, 0xD8B0, D_8600D8B0 }, // D_8600D8B0
-    { 0x8600D8B8, 0x4, 1, 19, 44, 0, 0xD8B8, D_8600D8B8 }, // D_8600D8B8
-    { 0x8600D8BC, 0x4, 1, 19, 44, 0, 0xD8BC, D_8600D8BC }, // D_8600D8BC
-    { 0x8600D8C0, 0x4, 1, 19, 44, 0, 0xD8C0, D_8600D8C0 }, // D_8600D8C0
-    { 0x8600D8C4, 0x4, 1, 19, 44, 0, 0xD8C4, D_8600D8C4 }, // D_8600D8C4
-    { 0x8600D8C8, 0x4, 1, 19, 44, 0, 0xD8C8, D_8600D8C8 }, // D_8600D8C8
-    { 0x8600D8CC, 0xA4, 41, 19, 44, 0, 0xD8CC, D_8600D8CC }, // D_8600D8CC
-    { 0x8600D970, 0x18, 1, 267, 44, 0, 0xD970, D_8600D970 }, // D_8600D970
-    { 0x8600D988, 0x8, 1, 62, 44, 0, 0xD988, D_8600D988 }, // D_8600D988
+    { 0x8600D800, 0x40, 16, 6, 44, 0, 0xD800, D_8600D800 }, // D_8600D800
+    { 0x8600D840, 0x8, 1, 58, 44, 0, 0xD840, D_8600D840 }, // D_8600D840
+    { 0x8600D848, 0x8, 1, 58, 44, 0, 0xD848, D_8600D848 }, // D_8600D848
+    { 0x8600D850, 0x8, 1, 58, 44, 0, 0xD850, D_8600D850 }, // D_8600D850
+    { 0x8600D858, 0x8, 1, 58, 44, 0, 0xD858, D_8600D858 }, // D_8600D858
+    { 0x8600D860, 0x8, 1, 58, 44, 0, 0xD860, D_8600D860 }, // D_8600D860
+    { 0x8600D868, 0x8, 1, 58, 44, 0, 0xD868, D_8600D868 }, // D_8600D868
+    { 0x8600D870, 0x8, 1, 58, 44, 0, 0xD870, D_8600D870 }, // D_8600D870
+    { 0x8600D878, 0x8, 1, 58, 44, 0, 0xD878, D_8600D878 }, // D_8600D878
+    { 0x8600D880, 0x8, 1, 58, 44, 0, 0xD880, D_8600D880 }, // D_8600D880
+    { 0x8600D888, 0x8, 1, 58, 44, 0, 0xD888, D_8600D888 }, // D_8600D888
+    { 0x8600D890, 0x8, 1, 58, 44, 0, 0xD890, D_8600D890 }, // D_8600D890
+    { 0x8600D898, 0x8, 1, 58, 44, 0, 0xD898, D_8600D898 }, // D_8600D898
+    { 0x8600D8A0, 0x8, 2, 15, 44, 0, 0xD8A0, D_8600D8A0 }, // D_8600D8A0
+    { 0x8600D8A8, 0x8, 1, 58, 44, 0, 0xD8A8, D_8600D8A8 }, // D_8600D8A8
+    { 0x8600D8B0, 0x8, 1, 58, 44, 0, 0xD8B0, D_8600D8B0 }, // D_8600D8B0
+    { 0x8600D8B8, 0x4, 1, 15, 44, 0, 0xD8B8, D_8600D8B8 }, // D_8600D8B8
+    { 0x8600D8BC, 0x4, 1, 15, 44, 0, 0xD8BC, D_8600D8BC }, // D_8600D8BC
+    { 0x8600D8C0, 0x4, 1, 15, 44, 0, 0xD8C0, D_8600D8C0 }, // D_8600D8C0
+    { 0x8600D8C4, 0x4, 1, 15, 44, 0, 0xD8C4, D_8600D8C4 }, // D_8600D8C4
+    { 0x8600D8C8, 0x4, 1, 15, 44, 0, 0xD8C8, D_8600D8C8 }, // D_8600D8C8
+    { 0x8600D8CC, 0xA4, 41, 15, 44, 0, 0xD8CC, D_8600D8CC }, // D_8600D8CC
+    { 0x8600D970, 0x18, 1, 265, 44, 0, 0xD970, D_8600D970 }, // D_8600D970
+    { 0x8600D988, 0x8, 1, 58, 44, 0, 0xD988, D_8600D988 }, // D_8600D988
     { 0x8600D9F0, 0x78, 120, 0, 44, 0, 0xD9F0, D_8600D9F0 }, // D_8600D9F0
     { 0x8600DA74, 0x24, 36, 0, 44, 0, 0xDA74, D_8600DA74 }, // D_8600DA74
     { 0x8600DAA4, 0x8, 8, 0, 44, 0, 0xDAA4, D_8600DAA4 }, // D_8600DAA4
@@ -9511,717 +9448,717 @@ const LiftSym gLiftSyms[] = {
     { 0x8600DC58, 0x4, 4, 0, 44, 0, 0xDC58, D_8600DC58 }, // D_8600DC58
     { 0x8600DC70, 0x8, 8, 0, 44, 0, 0xDC70, D_8600DC70 }, // D_8600DC70
     { 0x8600DC84, 0x190, 400, 0, 44, 0, 0xDC84, D_8600DC84 }, // D_8600DC84
-    { 0x8600DE14, 0x4, 1, 10, 44, 0, 0xDE14, D_8600DE14 }, // D_8600DE14
-    { 0x8600DE18, 0x4, 1, 10, 44, 0, 0xDE18, D_8600DE18 }, // D_8600DE18
-    { 0x8600DE1C, 0x4, 1, 10, 44, 0, 0xDE1C, D_8600DE1C }, // D_8600DE1C
-    { 0x8600DE20, 0x8, 2, 10, 44, 0, 0xDE20, D_8600DE20 }, // D_8600DE20
+    { 0x8600DE14, 0x4, 1, 6, 44, 0, 0xDE14, D_8600DE14 }, // D_8600DE14
+    { 0x8600DE18, 0x4, 1, 6, 44, 0, 0xDE18, D_8600DE18 }, // D_8600DE18
+    { 0x8600DE1C, 0x4, 1, 6, 44, 0, 0xDE1C, D_8600DE1C }, // D_8600DE1C
+    { 0x8600DE20, 0x8, 2, 6, 44, 0, 0xDE20, D_8600DE20 }, // D_8600DE20
     { 0x8600DE30, 0x8, 8, 0, 44, 0, 0xDE30, D_8600DE30 }, // D_8600DE30
-    { 0x8600DE38, 0x8, 1, 62, 44, 0, 0xDE38, D_8600DE38 }, // D_8600DE38
-    { 0x8600DE40, 0x8, 1, 62, 44, 0, 0xDE40, D_8600DE40 }, // D_8600DE40
-    { 0x8600DE48, 0x8, 1, 62, 44, 0, 0xDE48, D_8600DE48 }, // D_8600DE48
+    { 0x8600DE38, 0x8, 1, 58, 44, 0, 0xDE38, D_8600DE38 }, // D_8600DE38
+    { 0x8600DE40, 0x8, 1, 58, 44, 0, 0xDE40, D_8600DE40 }, // D_8600DE40
+    { 0x8600DE48, 0x8, 1, 58, 44, 0, 0xDE48, D_8600DE48 }, // D_8600DE48
     { 0x8600DE50, 0x18, 24, 0, 44, 0, 0xDE50, D_8600DE50 }, // D_8600DE50
-    { 0x8600DE68, 0x10, 2, 62, 44, 0, 0xDE68, D_8600DE68 }, // D_8600DE68
-    { 0x8600DE78, 0x10, 2, 62, 44, 0, 0xDE78, D_8600DE78 }, // D_8600DE78
-    { 0x8600DE88, 0x18, 3, 62, 44, 0, 0xDE88, D_8600DE88 }, // D_8600DE88
+    { 0x8600DE68, 0x10, 2, 58, 44, 0, 0xDE68, D_8600DE68 }, // D_8600DE68
+    { 0x8600DE78, 0x10, 2, 58, 44, 0, 0xDE78, D_8600DE78 }, // D_8600DE78
+    { 0x8600DE88, 0x18, 3, 58, 44, 0, 0xDE88, D_8600DE88 }, // D_8600DE88
     { 0x8600DEA0, 0xFC, 252, 0, 44, 0, 0xDEA0, D_8600DEA0 }, // D_8600DEA0
     { 0x8600DFA0, 0x24, 36, 0, 44, 0, 0xDFA0, D_8600DFA0 }, // D_8600DFA0
-    { 0x8600DFD8, 0x8, 1, 62, 44, 0, 0xDFD8, D_8600DFD8 }, // D_8600DFD8
-    { 0x8600DFE0, 0x18, 3, 62, 44, 0, 0xDFE0, D_8600DFE0 }, // D_8600DFE0
+    { 0x8600DFD8, 0x8, 1, 58, 44, 0, 0xDFD8, D_8600DFD8 }, // D_8600DFD8
+    { 0x8600DFE0, 0x18, 3, 58, 44, 0, 0xDFE0, D_8600DFE0 }, // D_8600DFE0
     { 0x8600DFF8, 0x20, 32, 0, 44, 0, 0xDFF8, D_8600DFF8 }, // D_8600DFF8
-    { 0x8600E018, 0x8, 1, 62, 44, 0, 0xE018, D_8600E018 }, // D_8600E018
-    { 0x8600E020, 0x8, 1, 62, 44, 0, 0xE020, D_8600E020 }, // D_8600E020
-    { 0x8600E028, 0x10, 2, 62, 44, 0, 0xE028, D_8600E028 }, // D_8600E028
+    { 0x8600E018, 0x8, 1, 58, 44, 0, 0xE018, D_8600E018 }, // D_8600E018
+    { 0x8600E020, 0x8, 1, 58, 44, 0, 0xE020, D_8600E020 }, // D_8600E020
+    { 0x8600E028, 0x10, 2, 58, 44, 0, 0xE028, D_8600E028 }, // D_8600E028
     { 0x8600E038, 0x70, 112, 0, 44, 0, 0xE038, D_8600E038 }, // D_8600E038
-    { 0x8600E0A8, 0x20, 4, 62, 44, 0, 0xE0A8, D_8600E0A8 }, // D_8600E0A8
+    { 0x8600E0A8, 0x20, 4, 58, 44, 0, 0xE0A8, D_8600E0A8 }, // D_8600E0A8
     { 0x8600E0DC, 0x8, 8, 0, 44, 0, 0xE0DC, D_8600E0DC }, // D_8600E0DC
     { 0x8600E0E8, 0xF4, 244, 0, 44, 0, 0xE0E8, D_8600E0E8 }, // D_8600E0E8
-    { 0x8601569C, 0x4, 1, 10, 44, 1, 0x0, D_8601569C }, // D_8601569C
+    { 0x8601569C, 0x4, 1, 6, 44, 1, 0x0, D_8601569C }, // D_8601569C
     { 0x86019060, 0x4, 4, 0, 44, 1, 0x0, D_86019060 }, // D_86019060
     { 0x86100000, 0x20, 32, 0, 46, 0, 0x0, D_86100000 }, // D_86100000
-    { 0x8610A0A0, 0x10, 4, 10, 46, 0, 0xA0A0, D_8610A0A0 }, // D_8610A0A0
-    { 0x8610A0B0, 0x10, 4, 10, 46, 0, 0xA0B0, D_8610A0B0 }, // D_8610A0B0
-    { 0x8610A0C0, 0x10, 4, 10, 46, 0, 0xA0C0, D_8610A0C0 }, // D_8610A0C0
+    { 0x8610A0A0, 0x10, 4, 6, 46, 0, 0xA0A0, D_8610A0A0 }, // D_8610A0A0
+    { 0x8610A0B0, 0x10, 4, 6, 46, 0, 0xA0B0, D_8610A0B0 }, // D_8610A0B0
+    { 0x8610A0C0, 0x10, 4, 6, 46, 0, 0xA0C0, D_8610A0C0 }, // D_8610A0C0
     { 0x8610A0D0, 0x114, 276, 0, 46, 0, 0xA0D0, D_8610A0D0 }, // D_8610A0D0
-    { 0x8610A1E4, 0xC, 3, 269, 46, 0, 0xA1E4, D_8610A1E4 }, // D_8610A1E4
+    { 0x8610A1E4, 0xC, 3, 267, 46, 0, 0xA1E4, D_8610A1E4 }, // D_8610A1E4
     { 0x8610A1F0, 0x60, 96, 0, 46, 0, 0xA1F0, D_8610A1F0 }, // D_8610A1F0
-    { 0x8610A7A0, 0xB0, 44, 10, 46, 0, 0xA7A0, D_8610A7A0 }, // D_8610A7A0
+    { 0x8610A7A0, 0xB0, 44, 6, 46, 0, 0xA7A0, D_8610A7A0 }, // D_8610A7A0
     { 0x8610A890, 0xA0, 160, 0, 46, 0, 0xA890, D_8610A890 }, // D_8610A890
-    { 0x8610A970, 0x68, 13, 14, 46, 0, 0xA970, D_8610A970 }, // D_8610A970
+    { 0x8610A970, 0x68, 13, 10, 46, 0, 0xA970, D_8610A970 }, // D_8610A970
     { 0x8610A9D8, 0x29C, 668, 0, 46, 0, 0xA9D8, D_8610A9D8 }, // D_8610A9D8
-    { 0x8610AC74, 0x4, 1, 19, 46, 0, 0xAC74, D_8610AC74 }, // D_8610AC74
-    { 0x8610AC78, 0x4, 1, 19, 46, 0, 0xAC78, D_8610AC78 }, // D_8610AC78
-    { 0x8610AC7C, 0x74, 29, 19, 46, 0, 0xAC7C, D_8610AC7C }, // D_8610AC7C
+    { 0x8610AC74, 0x4, 1, 15, 46, 0, 0xAC74, D_8610AC74 }, // D_8610AC74
+    { 0x8610AC78, 0x4, 1, 15, 46, 0, 0xAC78, D_8610AC78 }, // D_8610AC78
+    { 0x8610AC7C, 0x74, 29, 15, 46, 0, 0xAC7C, D_8610AC7C }, // D_8610AC7C
     { 0x8610ACF0, 0x30, 48, 0, 46, 0, 0xACF0, D_8610ACF0 }, // D_8610ACF0
-    { 0x8610AD20, 0x8, 2, 10, 46, 0, 0xAD20, D_8610AD20 }, // D_8610AD20
+    { 0x8610AD20, 0x8, 2, 6, 46, 0, 0xAD20, D_8610AD20 }, // D_8610AD20
     { 0x8610AD28, 0x16A8, 5800, 0, 46, 0, 0xAD28, D_8610AD28 }, // D_8610AD28
     { 0x86200000, 0x20, 32, 0, 48, 0, 0x0, D_86200000 }, // D_86200000
-    { 0x86208030, 0x4, 1, 10, 48, 0, 0x8030, D_86208030 }, // D_86208030
-    { 0x86208034, 0x4, 1, 10, 48, 0, 0x8034, D_86208034 }, // D_86208034
+    { 0x86208030, 0x4, 1, 6, 48, 0, 0x8030, D_86208030 }, // D_86208030
+    { 0x86208034, 0x4, 1, 6, 48, 0, 0x8034, D_86208034 }, // D_86208034
     { 0x86208038, 0xEF0, 3824, 0, 48, 0, 0x8038, D_86208038 }, // D_86208038
-    { 0x86208F28, 0x140, 5, 272, 48, 0, 0x8F28, D_86208F28 }, // D_86208F28
-    { 0x862090A8, 0x4, 1, 15, 48, 0, 0x90A8, D_862090A8 }, // D_862090A8
-    { 0x862090AC, 0x4, 1, 15, 48, 0, 0x90AC, D_862090AC }, // D_862090AC
-    { 0x862090B0, 0x4, 1, 15, 48, 0, 0x90B0, D_862090B0 }, // D_862090B0
-    { 0x862090B4, 0xC, 3, 15, 48, 0, 0x90B4, D_862090B4 }, // D_862090B4
-    { 0x862090C0, 0x130, 76, 19, 48, 0, 0x90C0, D_862090C0 }, // D_862090C0
+    { 0x86208F28, 0x140, 5, 270, 48, 0, 0x8F28, D_86208F28 }, // D_86208F28
+    { 0x862090A8, 0x4, 1, 11, 48, 0, 0x90A8, D_862090A8 }, // D_862090A8
+    { 0x862090AC, 0x4, 1, 11, 48, 0, 0x90AC, D_862090AC }, // D_862090AC
+    { 0x862090B0, 0x4, 1, 11, 48, 0, 0x90B0, D_862090B0 }, // D_862090B0
+    { 0x862090B4, 0xC, 3, 11, 48, 0, 0x90B4, D_862090B4 }, // D_862090B4
+    { 0x862090C0, 0x130, 76, 15, 48, 0, 0x90C0, D_862090C0 }, // D_862090C0
     { 0x862091F0, 0x40, 16, 2, 48, 0, 0x91F0, D_862091F0 }, // D_862091F0
     { 0x86209270, 0xA0, 160, 0, 48, 0, 0x9270, D_86209270 }, // D_86209270
     { 0x86209350, 0xE0, 224, 0, 48, 0, 0x9350, D_86209350 }, // D_86209350
     { 0x8620DF60, 0x30, 48, 0, 48, 0, 0xDF60, D_8620DF60 }, // D_8620DF60
-    { 0x8620DF90, 0x1C0, 112, 10, 48, 0, 0xDF90, D_8620DF90 }, // D_8620DF90
+    { 0x8620DF90, 0x1C0, 112, 6, 48, 0, 0xDF90, D_8620DF90 }, // D_8620DF90
     { 0x8620E150, 0x48, 72, 0, 48, 0, 0xE150, D_8620E150 }, // D_8620E150
-    { 0x8620E198, 0x8, 2, 15, 48, 0, 0xE198, D_8620E198 }, // D_8620E198
+    { 0x8620E198, 0x8, 2, 11, 48, 0, 0xE198, D_8620E198 }, // D_8620E198
     { 0x8620E1A0, 0x1240, 4672, 0, 48, 0, 0xE1A0, D_8620E1A0 }, // D_8620E1A0
     { 0x86300000, 0x20, 32, 0, 49, 0, 0x0, D_86300000 }, // D_86300000
     { 0x86306EA0, 0x118, 280, 0, 49, 0, 0x6EA0, D_86306EA0 }, // D_86306EA0
-    { 0x86306FB8, 0x28, 5, 142, 49, 0, 0x6FB8, D_86306FB8 }, // D_86306FB8
-    { 0x86307020, 0xA0, 20, 14, 49, 0, 0x7020, D_86307020 }, // D_86307020
+    { 0x86306FB8, 0x28, 5, 140, 49, 0, 0x6FB8, D_86306FB8 }, // D_86306FB8
+    { 0x86307020, 0xA0, 20, 10, 49, 0, 0x7020, D_86307020 }, // D_86307020
     { 0x863070F0, 0xA0, 160, 0, 49, 0, 0x70F0, D_863070F0 }, // D_863070F0
-    { 0x86307190, 0x60, 12, 29, 49, 0, 0x7190, D_86307190 }, // D_86307190
+    { 0x86307190, 0x60, 12, 25, 49, 0, 0x7190, D_86307190 }, // D_86307190
     { 0x863071F0, 0xC4, 196, 0, 49, 0, 0x71F0, D_863071F0 }, // D_863071F0
-    { 0x863072B4, 0x4, 1, 10, 49, 0, 0x72B4, D_863072B4 }, // D_863072B4
-    { 0x863072B8, 0x30, 4, 274, 49, 0, 0x72B8, D_863072B8 }, // D_863072B8
-    { 0x863072E8, 0x4, 1, 10, 49, 0, 0x72E8, D_863072E8 }, // D_863072E8
-    { 0x863072EC, 0xC, 4, 125, 49, 0, 0x72EC, D_863072EC }, // D_863072EC
-    { 0x863072F8, 0x130, 4, 275, 49, 0, 0x72F8, D_863072F8 }, // D_863072F8
+    { 0x863072B4, 0x4, 1, 6, 49, 0, 0x72B4, D_863072B4 }, // D_863072B4
+    { 0x863072B8, 0x30, 4, 272, 49, 0, 0x72B8, D_863072B8 }, // D_863072B8
+    { 0x863072E8, 0x4, 1, 6, 49, 0, 0x72E8, D_863072E8 }, // D_863072E8
+    { 0x863072EC, 0xC, 4, 123, 49, 0, 0x72EC, D_863072EC }, // D_863072EC
+    { 0x863072F8, 0x130, 4, 273, 49, 0, 0x72F8, D_863072F8 }, // D_863072F8
     { 0x86307428, 0x3C, 60, 0, 49, 0, 0x7428, D_86307428 }, // D_86307428
-    { 0x86307464, 0xAC, 43, 19, 49, 0, 0x7464, D_86307464 }, // D_86307464
+    { 0x86307464, 0xAC, 43, 15, 49, 0, 0x7464, D_86307464 }, // D_86307464
     { 0x86307510, 0x30, 48, 0, 49, 0, 0x7510, D_86307510 }, // D_86307510
-    { 0x86307540, 0x4, 1, 19, 49, 0, 0x7540, D_86307540 }, // D_86307540
-    { 0x86307544, 0x4, 1, 19, 49, 0, 0x7544, D_86307544 }, // D_86307544
-    { 0x86307548, 0x38, 14, 19, 49, 0, 0x7548, D_86307548 }, // D_86307548
-    { 0x86307580, 0x4, 1, 19, 49, 0, 0x7580, D_86307580 }, // D_86307580
-    { 0x86307584, 0x4, 1, 19, 49, 0, 0x7584, D_86307584 }, // D_86307584
-    { 0x86307588, 0x4, 1, 19, 49, 0, 0x7588, D_86307588 }, // D_86307588
-    { 0x8630758C, 0x4, 1, 19, 49, 0, 0x758C, D_8630758C }, // D_8630758C
-    { 0x86307590, 0x4, 1, 19, 49, 0, 0x7590, D_86307590 }, // D_86307590
-    { 0x86307594, 0x4, 1, 19, 49, 0, 0x7594, D_86307594 }, // D_86307594
-    { 0x86307598, 0x4, 1, 19, 49, 0, 0x7598, D_86307598 }, // D_86307598
-    { 0x8630759C, 0x4, 1, 19, 49, 0, 0x759C, D_8630759C }, // D_8630759C
-    { 0x863075A0, 0x4, 1, 19, 49, 0, 0x75A0, D_863075A0 }, // D_863075A0
-    { 0x863075A4, 0x4, 1, 19, 49, 0, 0x75A4, D_863075A4 }, // D_863075A4
-    { 0x863075A8, 0x4, 1, 19, 49, 0, 0x75A8, D_863075A8 }, // D_863075A8
-    { 0x863075AC, 0x4, 1, 19, 49, 0, 0x75AC, D_863075AC }, // D_863075AC
-    { 0x863075B0, 0x4, 1, 19, 49, 0, 0x75B0, D_863075B0 }, // D_863075B0
-    { 0x863075B4, 0xC, 3, 19, 49, 0, 0x75B4, D_863075B4 }, // D_863075B4
+    { 0x86307540, 0x4, 1, 15, 49, 0, 0x7540, D_86307540 }, // D_86307540
+    { 0x86307544, 0x4, 1, 15, 49, 0, 0x7544, D_86307544 }, // D_86307544
+    { 0x86307548, 0x38, 14, 15, 49, 0, 0x7548, D_86307548 }, // D_86307548
+    { 0x86307580, 0x4, 1, 15, 49, 0, 0x7580, D_86307580 }, // D_86307580
+    { 0x86307584, 0x4, 1, 15, 49, 0, 0x7584, D_86307584 }, // D_86307584
+    { 0x86307588, 0x4, 1, 15, 49, 0, 0x7588, D_86307588 }, // D_86307588
+    { 0x8630758C, 0x4, 1, 15, 49, 0, 0x758C, D_8630758C }, // D_8630758C
+    { 0x86307590, 0x4, 1, 15, 49, 0, 0x7590, D_86307590 }, // D_86307590
+    { 0x86307594, 0x4, 1, 15, 49, 0, 0x7594, D_86307594 }, // D_86307594
+    { 0x86307598, 0x4, 1, 15, 49, 0, 0x7598, D_86307598 }, // D_86307598
+    { 0x8630759C, 0x4, 1, 15, 49, 0, 0x759C, D_8630759C }, // D_8630759C
+    { 0x863075A0, 0x4, 1, 15, 49, 0, 0x75A0, D_863075A0 }, // D_863075A0
+    { 0x863075A4, 0x4, 1, 15, 49, 0, 0x75A4, D_863075A4 }, // D_863075A4
+    { 0x863075A8, 0x4, 1, 15, 49, 0, 0x75A8, D_863075A8 }, // D_863075A8
+    { 0x863075AC, 0x4, 1, 15, 49, 0, 0x75AC, D_863075AC }, // D_863075AC
+    { 0x863075B0, 0x4, 1, 15, 49, 0, 0x75B0, D_863075B0 }, // D_863075B0
+    { 0x863075B4, 0xC, 3, 15, 49, 0, 0x75B4, D_863075B4 }, // D_863075B4
     { 0x863075C0, 0x18, 24, 0, 49, 0, 0x75C0, D_863075C0 }, // D_863075C0
-    { 0x863075D8, 0x8, 2, 15, 49, 0, 0x75D8, D_863075D8 }, // D_863075D8
+    { 0x863075D8, 0x8, 2, 11, 49, 0, 0x75D8, D_863075D8 }, // D_863075D8
     { 0x863075E0, 0x10C0, 4288, 0, 49, 0, 0x75E0, D_863075E0 }, // D_863075E0
     { 0x86400000, 0x20, 32, 0, 50, 0, 0x0, D_86400000 }, // D_86400000
     { 0x864095D0, 0x58, 88, 0, 50, 0, 0x95D0, D_864095D0 }, // D_864095D0
-    { 0x86409628, 0x20, 8, 103, 50, 0, 0x9628, D_86409628 }, // D_86409628
-    { 0x86409648, 0x20, 8, 19, 50, 0, 0x9648, D_86409648 }, // D_86409648
+    { 0x86409628, 0x20, 8, 101, 50, 0, 0x9628, D_86409628 }, // D_86409628
+    { 0x86409648, 0x20, 8, 15, 50, 0, 0x9648, D_86409648 }, // D_86409648
     { 0x86409668, 0x184, 388, 0, 50, 0, 0x9668, D_86409668 }, // D_86409668
-    { 0x864097EC, 0x4, 1, 10, 50, 0, 0x97EC, D_864097EC }, // D_864097EC
+    { 0x864097EC, 0x4, 1, 6, 50, 0, 0x97EC, D_864097EC }, // D_864097EC
     { 0x864097F0, 0x90, 144, 0, 50, 0, 0x97F0, D_864097F0 }, // D_864097F0
     { 0x864098C0, 0x300, 768, 0, 50, 0, 0x98C0, D_864098C0 }, // D_864098C0
-    { 0x86409BC0, 0x10, 4, 19, 50, 0, 0x9BC0, D_86409BC0 }, // D_86409BC0
+    { 0x86409BC0, 0x10, 4, 15, 50, 0, 0x9BC0, D_86409BC0 }, // D_86409BC0
     { 0x86409BD0, 0x68, 104, 0, 50, 0, 0x9BD0, D_86409BD0 }, // D_86409BD0
-    { 0x86409C38, 0x38, 14, 19, 50, 0, 0x9C38, D_86409C38 }, // D_86409C38
+    { 0x86409C38, 0x38, 14, 15, 50, 0, 0x9C38, D_86409C38 }, // D_86409C38
     { 0x86409C70, 0x1380, 4992, 0, 50, 0, 0x9C70, D_86409C70 }, // D_86409C70
-    { 0x86416C00, 0x4, 1, 17, 50, 1, 0x0, D_86416C00 }, // D_86416C00
+    { 0x86416C00, 0x4, 1, 13, 50, 1, 0x0, D_86416C00 }, // D_86416C00
     { 0x86500000, 0x20, 32, 0, 51, 0, 0x0, D_86500000 }, // D_86500000
-    { 0x8650BFC0, 0x10, 1, 228, 51, 0, 0xBFC0, D_8650BFC0 }, // D_8650BFC0
-    { 0x8650BFD0, 0x10, 1, 228, 51, 0, 0xBFD0, D_8650BFD0 }, // D_8650BFD0
-    { 0x8650BFE0, 0x10, 1, 228, 51, 0, 0xBFE0, D_8650BFE0 }, // D_8650BFE0
-    { 0x8650BFF0, 0x10, 1, 228, 51, 0, 0xBFF0, D_8650BFF0 }, // D_8650BFF0
-    { 0x8650C160, 0x10, 1, 228, 51, 0, 0xC160, D_8650C160 }, // D_8650C160
-    { 0x8650C288, 0x40, 8, 14, 51, 0, 0xC288, D_8650C288 }, // D_8650C288
+    { 0x8650BFC0, 0x10, 1, 226, 51, 0, 0xBFC0, D_8650BFC0 }, // D_8650BFC0
+    { 0x8650BFD0, 0x10, 1, 226, 51, 0, 0xBFD0, D_8650BFD0 }, // D_8650BFD0
+    { 0x8650BFE0, 0x10, 1, 226, 51, 0, 0xBFE0, D_8650BFE0 }, // D_8650BFE0
+    { 0x8650BFF0, 0x10, 1, 226, 51, 0, 0xBFF0, D_8650BFF0 }, // D_8650BFF0
+    { 0x8650C160, 0x10, 1, 226, 51, 0, 0xC160, D_8650C160 }, // D_8650C160
+    { 0x8650C288, 0x40, 8, 10, 51, 0, 0xC288, D_8650C288 }, // D_8650C288
     { 0x8650C348, 0xBC, 188, 0, 51, 0, 0xC348, D_8650C348 }, // D_8650C348
-    { 0x8650C404, 0x4, 1, 10, 51, 0, 0xC404, D_8650C404 }, // D_8650C404
-    { 0x8650C408, 0x24, 9, 10, 51, 0, 0xC408, D_8650C408 }, // D_8650C408
-    { 0x8650C42C, 0x8, 2, 10, 51, 0, 0xC42C, D_8650C42C }, // D_8650C42C
-    { 0x8650C434, 0x28, 10, 10, 51, 0, 0xC434, D_8650C434 }, // D_8650C434
-    { 0x8650C45C, 0x4, 1, 10, 51, 0, 0xC45C, D_8650C45C }, // D_8650C45C
-    { 0x8650C46C, 0x4, 1, 10, 51, 0, 0xC46C, D_8650C46C }, // D_8650C46C
-    { 0x8650C470, 0x4, 1, 10, 51, 0, 0xC470, D_8650C470 }, // D_8650C470
-    { 0x8650C474, 0x4, 1, 10, 51, 0, 0xC474, D_8650C474 }, // D_8650C474
-    { 0x8650C478, 0x4, 1, 19, 51, 0, 0xC478, D_8650C478 }, // D_8650C478
-    { 0x8650C47C, 0x4, 1, 19, 51, 0, 0xC47C, D_8650C47C }, // D_8650C47C
-    { 0x8650C480, 0x14, 5, 10, 51, 0, 0xC480, D_8650C480 }, // D_8650C480
-    { 0x8650C494, 0x4, 1, 10, 51, 0, 0xC494, D_8650C494 }, // D_8650C494
-    { 0x8650C498, 0x4, 1, 10, 51, 0, 0xC498, D_8650C498 }, // D_8650C498
-    { 0x8650C49C, 0x10, 4, 10, 51, 0, 0xC49C, D_8650C49C }, // D_8650C49C
-    { 0x8650C4AC, 0x4, 1, 10, 51, 0, 0xC4AC, D_8650C4AC }, // D_8650C4AC
-    { 0x8650C4B0, 0x4, 1, 10, 51, 0, 0xC4B0, D_8650C4B0 }, // D_8650C4B0
-    { 0x8650C4B4, 0x4, 1, 10, 51, 0, 0xC4B4, D_8650C4B4 }, // D_8650C4B4
-    { 0x8650C4B8, 0x4, 1, 19, 51, 0, 0xC4B8, D_8650C4B8 }, // D_8650C4B8
-    { 0x8650C4BC, 0x4, 1, 10, 51, 0, 0xC4BC, D_8650C4BC }, // D_8650C4BC
-    { 0x8650C4C0, 0x4, 1, 10, 51, 0, 0xC4C0, D_8650C4C0 }, // D_8650C4C0
-    { 0x8650C4C4, 0x4, 1, 10, 51, 0, 0xC4C4, D_8650C4C4 }, // D_8650C4C4
-    { 0x8650C4C8, 0x4, 1, 10, 51, 0, 0xC4C8, D_8650C4C8 }, // D_8650C4C8
-    { 0x8650C4CC, 0x4, 1, 10, 51, 0, 0xC4CC, D_8650C4CC }, // D_8650C4CC
-    { 0x8650C4D0, 0x4, 1, 19, 51, 0, 0xC4D0, D_8650C4D0 }, // D_8650C4D0
-    { 0x8650C4D4, 0x4, 1, 10, 51, 0, 0xC4D4, D_8650C4D4 }, // D_8650C4D4
-    { 0x8650C4D8, 0x4, 1, 19, 51, 0, 0xC4D8, D_8650C4D8 }, // D_8650C4D8
-    { 0x8650C4DC, 0x4, 1, 10, 51, 0, 0xC4DC, D_8650C4DC }, // D_8650C4DC
-    { 0x8650C4E0, 0x4, 1, 10, 51, 0, 0xC4E0, D_8650C4E0 }, // D_8650C4E0
-    { 0x8650C4F0, 0x4, 1, 10, 51, 0, 0xC4F0, D_8650C4F0 }, // D_8650C4F0
-    { 0x8650C4F4, 0x4, 1, 19, 51, 0, 0xC4F4, D_8650C4F4 }, // D_8650C4F4
-    { 0x8650C4F8, 0x4, 1, 19, 51, 0, 0xC4F8, D_8650C4F8 }, // D_8650C4F8
-    { 0x8650C4FC, 0x4, 1, 19, 51, 0, 0xC4FC, D_8650C4FC }, // D_8650C4FC
-    { 0x8650C500, 0x4, 1, 10, 51, 0, 0xC500, D_8650C500 }, // D_8650C500
-    { 0x8650C504, 0x4, 1, 10, 51, 0, 0xC504, D_8650C504 }, // D_8650C504
-    { 0x8650C508, 0x4, 1, 19, 51, 0, 0xC508, D_8650C508 }, // D_8650C508
-    { 0x8650C50C, 0xC0, 12, 277, 51, 0, 0xC50C, D_8650C50C }, // D_8650C50C
-    { 0x8650C5CC, 0x14, 5, 10, 51, 0, 0xC5CC, D_8650C5CC }, // D_8650C5CC
-    { 0x8650C5E0, 0x60, 1, 278, 51, 0, 0xC5E0, D_8650C5E0 }, // D_8650C5E0
-    { 0x8650C640, 0x40, 4, 228, 51, 0, 0xC640, D_8650C640 }, // D_8650C640
-    { 0x8650C680, 0xA8, 6, 279, 51, 0, 0xC680, D_8650C680 }, // D_8650C680
-    { 0x8650C728, 0x4, 1, 10, 51, 0, 0xC728, D_8650C728 }, // D_8650C728
-    { 0x8650C744, 0x4, 1, 10, 51, 0, 0xC744, D_8650C744 }, // D_8650C744
+    { 0x8650C404, 0x4, 1, 6, 51, 0, 0xC404, D_8650C404 }, // D_8650C404
+    { 0x8650C408, 0x24, 9, 6, 51, 0, 0xC408, D_8650C408 }, // D_8650C408
+    { 0x8650C42C, 0x8, 2, 6, 51, 0, 0xC42C, D_8650C42C }, // D_8650C42C
+    { 0x8650C434, 0x28, 10, 6, 51, 0, 0xC434, D_8650C434 }, // D_8650C434
+    { 0x8650C45C, 0x4, 1, 6, 51, 0, 0xC45C, D_8650C45C }, // D_8650C45C
+    { 0x8650C46C, 0x4, 1, 6, 51, 0, 0xC46C, D_8650C46C }, // D_8650C46C
+    { 0x8650C470, 0x4, 1, 6, 51, 0, 0xC470, D_8650C470 }, // D_8650C470
+    { 0x8650C474, 0x4, 1, 6, 51, 0, 0xC474, D_8650C474 }, // D_8650C474
+    { 0x8650C478, 0x4, 1, 15, 51, 0, 0xC478, D_8650C478 }, // D_8650C478
+    { 0x8650C47C, 0x4, 1, 15, 51, 0, 0xC47C, D_8650C47C }, // D_8650C47C
+    { 0x8650C480, 0x14, 5, 6, 51, 0, 0xC480, D_8650C480 }, // D_8650C480
+    { 0x8650C494, 0x4, 1, 6, 51, 0, 0xC494, D_8650C494 }, // D_8650C494
+    { 0x8650C498, 0x4, 1, 6, 51, 0, 0xC498, D_8650C498 }, // D_8650C498
+    { 0x8650C49C, 0x10, 4, 6, 51, 0, 0xC49C, D_8650C49C }, // D_8650C49C
+    { 0x8650C4AC, 0x4, 1, 6, 51, 0, 0xC4AC, D_8650C4AC }, // D_8650C4AC
+    { 0x8650C4B0, 0x4, 1, 6, 51, 0, 0xC4B0, D_8650C4B0 }, // D_8650C4B0
+    { 0x8650C4B4, 0x4, 1, 6, 51, 0, 0xC4B4, D_8650C4B4 }, // D_8650C4B4
+    { 0x8650C4B8, 0x4, 1, 15, 51, 0, 0xC4B8, D_8650C4B8 }, // D_8650C4B8
+    { 0x8650C4BC, 0x4, 1, 6, 51, 0, 0xC4BC, D_8650C4BC }, // D_8650C4BC
+    { 0x8650C4C0, 0x4, 1, 6, 51, 0, 0xC4C0, D_8650C4C0 }, // D_8650C4C0
+    { 0x8650C4C4, 0x4, 1, 6, 51, 0, 0xC4C4, D_8650C4C4 }, // D_8650C4C4
+    { 0x8650C4C8, 0x4, 1, 6, 51, 0, 0xC4C8, D_8650C4C8 }, // D_8650C4C8
+    { 0x8650C4CC, 0x4, 1, 6, 51, 0, 0xC4CC, D_8650C4CC }, // D_8650C4CC
+    { 0x8650C4D0, 0x4, 1, 15, 51, 0, 0xC4D0, D_8650C4D0 }, // D_8650C4D0
+    { 0x8650C4D4, 0x4, 1, 6, 51, 0, 0xC4D4, D_8650C4D4 }, // D_8650C4D4
+    { 0x8650C4D8, 0x4, 1, 15, 51, 0, 0xC4D8, D_8650C4D8 }, // D_8650C4D8
+    { 0x8650C4DC, 0x4, 1, 6, 51, 0, 0xC4DC, D_8650C4DC }, // D_8650C4DC
+    { 0x8650C4E0, 0x4, 1, 6, 51, 0, 0xC4E0, D_8650C4E0 }, // D_8650C4E0
+    { 0x8650C4F0, 0x4, 1, 6, 51, 0, 0xC4F0, D_8650C4F0 }, // D_8650C4F0
+    { 0x8650C4F4, 0x4, 1, 15, 51, 0, 0xC4F4, D_8650C4F4 }, // D_8650C4F4
+    { 0x8650C4F8, 0x4, 1, 15, 51, 0, 0xC4F8, D_8650C4F8 }, // D_8650C4F8
+    { 0x8650C4FC, 0x4, 1, 15, 51, 0, 0xC4FC, D_8650C4FC }, // D_8650C4FC
+    { 0x8650C500, 0x4, 1, 6, 51, 0, 0xC500, D_8650C500 }, // D_8650C500
+    { 0x8650C504, 0x4, 1, 6, 51, 0, 0xC504, D_8650C504 }, // D_8650C504
+    { 0x8650C508, 0x4, 1, 15, 51, 0, 0xC508, D_8650C508 }, // D_8650C508
+    { 0x8650C50C, 0xC0, 12, 275, 51, 0, 0xC50C, D_8650C50C }, // D_8650C50C
+    { 0x8650C5CC, 0x14, 5, 6, 51, 0, 0xC5CC, D_8650C5CC }, // D_8650C5CC
+    { 0x8650C5E0, 0x60, 1, 276, 51, 0, 0xC5E0, D_8650C5E0 }, // D_8650C5E0
+    { 0x8650C640, 0x40, 4, 226, 51, 0, 0xC640, D_8650C640 }, // D_8650C640
+    { 0x8650C680, 0xA8, 6, 277, 51, 0, 0xC680, D_8650C680 }, // D_8650C680
+    { 0x8650C728, 0x4, 1, 6, 51, 0, 0xC728, D_8650C728 }, // D_8650C728
+    { 0x8650C744, 0x4, 1, 6, 51, 0, 0xC744, D_8650C744 }, // D_8650C744
     { 0x8650C760, 0xB4, 180, 0, 51, 0, 0xC760, D_8650C760 }, // D_8650C760
-    { 0x8650C814, 0x4, 1, 10, 51, 0, 0xC814, D_8650C814 }, // D_8650C814
-    { 0x8650C830, 0x4, 1, 10, 51, 0, 0xC830, D_8650C830 }, // D_8650C830
-    { 0x8650C84C, 0x4, 1, 10, 51, 0, 0xC84C, D_8650C84C }, // D_8650C84C
-    { 0x8650C868, 0x4, 1, 10, 51, 0, 0xC868, D_8650C868 }, // D_8650C868
+    { 0x8650C814, 0x4, 1, 6, 51, 0, 0xC814, D_8650C814 }, // D_8650C814
+    { 0x8650C830, 0x4, 1, 6, 51, 0, 0xC830, D_8650C830 }, // D_8650C830
+    { 0x8650C84C, 0x4, 1, 6, 51, 0, 0xC84C, D_8650C84C }, // D_8650C84C
+    { 0x8650C868, 0x4, 1, 6, 51, 0, 0xC868, D_8650C868 }, // D_8650C868
     { 0x8650C884, 0x5E4, 1508, 0, 51, 0, 0xC884, D_8650C884 }, // D_8650C884
-    { 0x8650CEA8, 0x38, 7, 14, 51, 0, 0xCEA8, D_8650CEA8 }, // D_8650CEA8
+    { 0x8650CEA8, 0x38, 7, 10, 51, 0, 0xCEA8, D_8650CEA8 }, // D_8650CEA8
     { 0x8650CEE0, 0x38, 56, 0, 51, 0, 0xCEE0, D_8650CEE0 }, // D_8650CEE0
-    { 0x8650CF18, 0x80, 16, 14, 51, 0, 0xCF18, D_8650CF18 }, // D_8650CF18
-    { 0x8650CF98, 0x18, 3, 14, 51, 0, 0xCF98, D_8650CF98 }, // D_8650CF98
-    { 0x8650CFB0, 0x10, 4, 10, 51, 0, 0xCFB0, D_8650CFB0 }, // D_8650CFB0
-    { 0x8650CFC0, 0x4, 1, 10, 51, 0, 0xCFC0, D_8650CFC0 }, // D_8650CFC0
+    { 0x8650CF18, 0x80, 16, 10, 51, 0, 0xCF18, D_8650CF18 }, // D_8650CF18
+    { 0x8650CF98, 0x18, 3, 10, 51, 0, 0xCF98, D_8650CF98 }, // D_8650CF98
+    { 0x8650CFB0, 0x10, 4, 6, 51, 0, 0xCFB0, D_8650CFB0 }, // D_8650CFB0
+    { 0x8650CFC0, 0x4, 1, 6, 51, 0, 0xCFC0, D_8650CFC0 }, // D_8650CFC0
     { 0x8650CFC4, 0xD0, 208, 0, 51, 0, 0xCFC4, D_8650CFC4 }, // D_8650CFC4
-    { 0x8650D094, 0x4, 1, 19, 51, 0, 0xD094, D_8650D094 }, // D_8650D094
-    { 0x8650D098, 0x4, 1, 19, 51, 0, 0xD098, D_8650D098 }, // D_8650D098
-    { 0x8650D09C, 0x4, 1, 19, 51, 0, 0xD09C, D_8650D09C }, // D_8650D09C
-    { 0x8650D0A0, 0x4, 1, 19, 51, 0, 0xD0A0, D_8650D0A0 }, // D_8650D0A0
-    { 0x8650D0A4, 0x4, 1, 10, 51, 0, 0xD0A4, D_8650D0A4 }, // D_8650D0A4
-    { 0x8650D0A8, 0x4, 1, 10, 51, 0, 0xD0A8, D_8650D0A8 }, // D_8650D0A8
-    { 0x8650D0AC, 0x4, 1, 19, 51, 0, 0xD0AC, D_8650D0AC }, // D_8650D0AC
-    { 0x8650D0B0, 0x4, 1, 19, 51, 0, 0xD0B0, D_8650D0B0 }, // D_8650D0B0
-    { 0x8650D0B4, 0x10, 4, 10, 51, 0, 0xD0B4, D_8650D0B4 }, // D_8650D0B4
-    { 0x8650D0C4, 0xC, 3, 19, 51, 0, 0xD0C4, D_8650D0C4 }, // D_8650D0C4
-    { 0x8650D0D0, 0x4, 1, 19, 51, 0, 0xD0D0, D_8650D0D0 }, // D_8650D0D0
-    { 0x8650D0D4, 0x58, 22, 10, 51, 0, 0xD0D4, D_8650D0D4 }, // D_8650D0D4
-    { 0x8650D12C, 0x4, 1, 19, 51, 0, 0xD12C, D_8650D12C }, // D_8650D12C
-    { 0x8650D430, 0x60, 12, 14, 51, 0, 0xD430, D_8650D430 }, // D_8650D430
+    { 0x8650D094, 0x4, 1, 15, 51, 0, 0xD094, D_8650D094 }, // D_8650D094
+    { 0x8650D098, 0x4, 1, 15, 51, 0, 0xD098, D_8650D098 }, // D_8650D098
+    { 0x8650D09C, 0x4, 1, 15, 51, 0, 0xD09C, D_8650D09C }, // D_8650D09C
+    { 0x8650D0A0, 0x4, 1, 15, 51, 0, 0xD0A0, D_8650D0A0 }, // D_8650D0A0
+    { 0x8650D0A4, 0x4, 1, 6, 51, 0, 0xD0A4, D_8650D0A4 }, // D_8650D0A4
+    { 0x8650D0A8, 0x4, 1, 6, 51, 0, 0xD0A8, D_8650D0A8 }, // D_8650D0A8
+    { 0x8650D0AC, 0x4, 1, 15, 51, 0, 0xD0AC, D_8650D0AC }, // D_8650D0AC
+    { 0x8650D0B0, 0x4, 1, 15, 51, 0, 0xD0B0, D_8650D0B0 }, // D_8650D0B0
+    { 0x8650D0B4, 0x10, 4, 6, 51, 0, 0xD0B4, D_8650D0B4 }, // D_8650D0B4
+    { 0x8650D0C4, 0xC, 3, 15, 51, 0, 0xD0C4, D_8650D0C4 }, // D_8650D0C4
+    { 0x8650D0D0, 0x4, 1, 15, 51, 0, 0xD0D0, D_8650D0D0 }, // D_8650D0D0
+    { 0x8650D0D4, 0x58, 22, 6, 51, 0, 0xD0D4, D_8650D0D4 }, // D_8650D0D4
+    { 0x8650D12C, 0x4, 1, 15, 51, 0, 0xD12C, D_8650D12C }, // D_8650D12C
+    { 0x8650D430, 0x60, 12, 10, 51, 0, 0xD430, D_8650D430 }, // D_8650D430
     { 0x8650D490, 0x1E8, 488, 0, 51, 0, 0xD490, D_8650D490 }, // D_8650D490
-    { 0x8650D678, 0x328, 101, 62, 51, 0, 0xD678, D_8650D678 }, // D_8650D678
+    { 0x8650D678, 0x328, 101, 58, 51, 0, 0xD678, D_8650D678 }, // D_8650D678
     { 0x8650D9A0, 0x30, 48, 0, 51, 0, 0xD9A0, D_8650D9A0 }, // D_8650D9A0
-    { 0x8650D9D4, 0x4, 1, 10, 51, 0, 0xD9D4, D_8650D9D4 }, // D_8650D9D4
-    { 0x8650D9D8, 0x8, 2, 17, 51, 0, 0xD9D8, D_8650D9D8 }, // D_8650D9D8
-    { 0x8650D9E0, 0x18, 6, 10, 51, 0, 0xD9E0, D_8650D9E0 }, // D_8650D9E0
+    { 0x8650D9D4, 0x4, 1, 6, 51, 0, 0xD9D4, D_8650D9D4 }, // D_8650D9D4
+    { 0x8650D9D8, 0x8, 2, 13, 51, 0, 0xD9D8, D_8650D9D8 }, // D_8650D9D8
+    { 0x8650D9E0, 0x18, 6, 6, 51, 0, 0xD9E0, D_8650D9E0 }, // D_8650D9E0
     { 0x8650D9F8, 0x98, 152, 0, 51, 0, 0xD9F8, D_8650D9F8 }, // D_8650D9F8
     { 0x8650DA90, 0x48, 18, 2, 51, 0, 0xDA90, D_8650DA90 }, // D_8650DA90
-    { 0x8650DAD8, 0x8, 2, 10, 51, 0, 0xDAD8, D_8650DAD8 }, // D_8650DAD8
+    { 0x8650DAD8, 0x8, 2, 6, 51, 0, 0xDAD8, D_8650DAD8 }, // D_8650DAD8
     { 0x8650DAE0, 0x30, 12, 2, 51, 0, 0xDAE0, D_8650DAE0 }, // D_8650DAE0
-    { 0x8650DB10, 0x8, 2, 15, 51, 0, 0xDB10, D_8650DB10 }, // D_8650DB10
-    { 0x8650DB18, 0x4, 1, 10, 51, 0, 0xDB18, D_8650DB18 }, // D_8650DB18
-    { 0x8650DB1C, 0x4, 1, 15, 51, 0, 0xDB1C, D_8650DB1C }, // D_8650DB1C
-    { 0x8650DB20, 0x4, 1, 15, 51, 0, 0xDB20, D_8650DB20 }, // D_8650DB20
-    { 0x8650DB24, 0x4, 1, 10, 51, 0, 0xDB24, D_8650DB24 }, // D_8650DB24
-    { 0x8650DB28, 0x10, 4, 10, 51, 0, 0xDB28, D_8650DB28 }, // D_8650DB28
-    { 0x8650DB38, 0x8, 2, 10, 51, 0, 0xDB38, D_8650DB38 }, // D_8650DB38
-    { 0x8650DB40, 0x10, 4, 10, 51, 0, 0xDB40, D_8650DB40 }, // D_8650DB40
-    { 0x8650DB50, 0x20, 8, 10, 51, 0, 0xDB50, D_8650DB50 }, // D_8650DB50
-    { 0x8650DB70, 0x4, 1, 10, 51, 0, 0xDB70, D_8650DB70 }, // D_8650DB70
-    { 0x8650DB74, 0x4, 1, 10, 51, 0, 0xDB74, D_8650DB74 }, // D_8650DB74
-    { 0x8650DB78, 0x4, 1, 10, 51, 0, 0xDB78, D_8650DB78 }, // D_8650DB78
-    { 0x8650DB7C, 0x4, 1, 10, 51, 0, 0xDB7C, D_8650DB7C }, // D_8650DB7C
+    { 0x8650DB10, 0x8, 2, 11, 51, 0, 0xDB10, D_8650DB10 }, // D_8650DB10
+    { 0x8650DB18, 0x4, 1, 6, 51, 0, 0xDB18, D_8650DB18 }, // D_8650DB18
+    { 0x8650DB1C, 0x4, 1, 11, 51, 0, 0xDB1C, D_8650DB1C }, // D_8650DB1C
+    { 0x8650DB20, 0x4, 1, 11, 51, 0, 0xDB20, D_8650DB20 }, // D_8650DB20
+    { 0x8650DB24, 0x4, 1, 6, 51, 0, 0xDB24, D_8650DB24 }, // D_8650DB24
+    { 0x8650DB28, 0x10, 4, 6, 51, 0, 0xDB28, D_8650DB28 }, // D_8650DB28
+    { 0x8650DB38, 0x8, 2, 6, 51, 0, 0xDB38, D_8650DB38 }, // D_8650DB38
+    { 0x8650DB40, 0x10, 4, 6, 51, 0, 0xDB40, D_8650DB40 }, // D_8650DB40
+    { 0x8650DB50, 0x20, 8, 6, 51, 0, 0xDB50, D_8650DB50 }, // D_8650DB50
+    { 0x8650DB70, 0x4, 1, 6, 51, 0, 0xDB70, D_8650DB70 }, // D_8650DB70
+    { 0x8650DB74, 0x4, 1, 6, 51, 0, 0xDB74, D_8650DB74 }, // D_8650DB74
+    { 0x8650DB78, 0x4, 1, 6, 51, 0, 0xDB78, D_8650DB78 }, // D_8650DB78
+    { 0x8650DB7C, 0x4, 1, 6, 51, 0, 0xDB7C, D_8650DB7C }, // D_8650DB7C
     { 0x8650DB80, 0x24, 36, 0, 51, 0, 0xDB80, D_8650DB80 }, // D_8650DB80
-    { 0x8650DBA8, 0x164, 89, 19, 51, 0, 0xDBA8, D_8650DBA8 }, // D_8650DBA8
-    { 0x8650E120, 0x168, 1, 280, 51, 0, 0xE120, D_8650E120 }, // D_8650E120
-    { 0x8650E2B8, 0x4, 1, 19, 51, 0, 0xE2B8, D_8650E2B8 }, // D_8650E2B8
-    { 0x8650E2BC, 0x4, 1, 19, 51, 0, 0xE2BC, D_8650E2BC }, // D_8650E2BC
-    { 0x8650E2C0, 0x154, 85, 19, 51, 0, 0xE2C0, D_8650E2C0 }, // D_8650E2C0
-    { 0x8650E420, 0x4, 1, 19, 51, 0, 0xE420, D_8650E420 }, // D_8650E420
-    { 0x8650E424, 0x4, 1, 19, 51, 0, 0xE424, D_8650E424 }, // D_8650E424
-    { 0x8650E428, 0x154, 85, 19, 51, 0, 0xE428, D_8650E428 }, // D_8650E428
-    { 0x8650E588, 0x4, 1, 19, 51, 0, 0xE588, D_8650E588 }, // D_8650E588
-    { 0x8650E58C, 0x4, 1, 19, 51, 0, 0xE58C, D_8650E58C }, // D_8650E58C
-    { 0x8650E590, 0x130, 76, 19, 51, 0, 0xE590, D_8650E590 }, // D_8650E590
-    { 0x8650E6C0, 0x168, 1, 280, 51, 0, 0xE6C0, D_8650E6C0 }, // D_8650E6C0
+    { 0x8650DBA8, 0x164, 89, 15, 51, 0, 0xDBA8, D_8650DBA8 }, // D_8650DBA8
+    { 0x8650E120, 0x168, 1, 278, 51, 0, 0xE120, D_8650E120 }, // D_8650E120
+    { 0x8650E2B8, 0x4, 1, 15, 51, 0, 0xE2B8, D_8650E2B8 }, // D_8650E2B8
+    { 0x8650E2BC, 0x4, 1, 15, 51, 0, 0xE2BC, D_8650E2BC }, // D_8650E2BC
+    { 0x8650E2C0, 0x154, 85, 15, 51, 0, 0xE2C0, D_8650E2C0 }, // D_8650E2C0
+    { 0x8650E420, 0x4, 1, 15, 51, 0, 0xE420, D_8650E420 }, // D_8650E420
+    { 0x8650E424, 0x4, 1, 15, 51, 0, 0xE424, D_8650E424 }, // D_8650E424
+    { 0x8650E428, 0x154, 85, 15, 51, 0, 0xE428, D_8650E428 }, // D_8650E428
+    { 0x8650E588, 0x4, 1, 15, 51, 0, 0xE588, D_8650E588 }, // D_8650E588
+    { 0x8650E58C, 0x4, 1, 15, 51, 0, 0xE58C, D_8650E58C }, // D_8650E58C
+    { 0x8650E590, 0x130, 76, 15, 51, 0, 0xE590, D_8650E590 }, // D_8650E590
+    { 0x8650E6C0, 0x168, 1, 278, 51, 0, 0xE6C0, D_8650E6C0 }, // D_8650E6C0
     { 0x8650EC60, 0x5A0, 1440, 0, 51, 0, 0xEC60, D_8650EC60 }, // D_8650EC60
-    { 0x8650F200, 0x168, 1, 281, 51, 0, 0xF200, D_8650F200 }, // D_8650F200
+    { 0x8650F200, 0x168, 1, 279, 51, 0, 0xF200, D_8650F200 }, // D_8650F200
     { 0x8650F7A0, 0x28, 40, 0, 51, 0, 0xF7A0, D_8650F7A0 }, // D_8650F7A0
-    { 0x8650F7C8, 0x578, 350, 19, 51, 0, 0xF7C8, D_8650F7C8 }, // D_8650F7C8
-    { 0x8650FD40, 0x2D0, 2, 282, 51, 0, 0xFD40, D_8650FD40 }, // D_8650FD40
+    { 0x8650F7C8, 0x578, 350, 15, 51, 0, 0xF7C8, D_8650F7C8 }, // D_8650F7C8
+    { 0x8650FD40, 0x2D0, 2, 280, 51, 0, 0xFD40, D_8650FD40 }, // D_8650FD40
     { 0x86510010, 0x5A0, 1440, 0, 51, 0, 0x10010, D_86510010 }, // D_86510010
     { 0x865105B0, 0x4, 4, 0, 51, 1, 0x0, D_865105B0 }, // D_865105B0
     { 0x865110F0, 0x4, 4, 0, 51, 1, 0x0, D_865110F0 }, // D_865110F0
-    { 0x86511690, 0x4, 1, 19, 51, 1, 0x0, D_86511690 }, // D_86511690
-    { 0x86511698, 0x98, 1, 283, 51, 1, 0x0, D_86511698 }, // D_86511698
-    { 0x86511738, 0x4, 1, 10, 51, 1, 0x0, D_86511738 }, // D_86511738
-    { 0x8651173C, 0x4, 1, 10, 51, 1, 0x0, D_8651173C }, // D_8651173C
-    { 0x86511740, 0x4, 1, 10, 51, 1, 0x0, D_86511740 }, // D_86511740
-    { 0x865117B0, 0x4, 1, 10, 51, 1, 0x0, D_865117B0 }, // D_865117B0
-    { 0x865117B4, 0x4, 1, 10, 51, 1, 0x0, D_865117B4 }, // D_865117B4
-    { 0x865117D0, 0x4, 1, 10, 51, 1, 0x0, D_865117D0 }, // D_865117D0
-    { 0x865117D4, 0x4, 1, 10, 51, 1, 0x0, D_865117D4 }, // D_865117D4
-    { 0x865117D8, 0x4, 1, 10, 51, 1, 0x0, D_865117D8 }, // D_865117D8
-    { 0x86511848, 0x4, 1, 10, 51, 1, 0x0, D_86511848 }, // D_86511848
-    { 0x8651184C, 0x4, 1, 10, 51, 1, 0x0, D_8651184C }, // D_8651184C
-    { 0x86511868, 0x4, 1, 10, 51, 1, 0x0, D_86511868 }, // D_86511868
-    { 0x8651186C, 0x4, 1, 10, 51, 1, 0x0, D_8651186C }, // D_8651186C
-    { 0x86511870, 0x4, 1, 10, 51, 1, 0x0, D_86511870 }, // D_86511870
-    { 0x865118E0, 0x4, 1, 10, 51, 1, 0x0, D_865118E0 }, // D_865118E0
-    { 0x865118E4, 0x4, 1, 10, 51, 1, 0x0, D_865118E4 }, // D_865118E4
+    { 0x86511690, 0x4, 1, 15, 51, 1, 0x0, D_86511690 }, // D_86511690
+    { 0x86511698, 0x98, 1, 281, 51, 1, 0x0, D_86511698 }, // D_86511698
+    { 0x86511738, 0x4, 1, 6, 51, 1, 0x0, D_86511738 }, // D_86511738
+    { 0x8651173C, 0x4, 1, 6, 51, 1, 0x0, D_8651173C }, // D_8651173C
+    { 0x86511740, 0x4, 1, 6, 51, 1, 0x0, D_86511740 }, // D_86511740
+    { 0x865117B0, 0x4, 1, 6, 51, 1, 0x0, D_865117B0 }, // D_865117B0
+    { 0x865117B4, 0x4, 1, 6, 51, 1, 0x0, D_865117B4 }, // D_865117B4
+    { 0x865117D0, 0x4, 1, 6, 51, 1, 0x0, D_865117D0 }, // D_865117D0
+    { 0x865117D4, 0x4, 1, 6, 51, 1, 0x0, D_865117D4 }, // D_865117D4
+    { 0x865117D8, 0x4, 1, 6, 51, 1, 0x0, D_865117D8 }, // D_865117D8
+    { 0x86511848, 0x4, 1, 6, 51, 1, 0x0, D_86511848 }, // D_86511848
+    { 0x8651184C, 0x4, 1, 6, 51, 1, 0x0, D_8651184C }, // D_8651184C
+    { 0x86511868, 0x4, 1, 6, 51, 1, 0x0, D_86511868 }, // D_86511868
+    { 0x8651186C, 0x4, 1, 6, 51, 1, 0x0, D_8651186C }, // D_8651186C
+    { 0x86511870, 0x4, 1, 6, 51, 1, 0x0, D_86511870 }, // D_86511870
+    { 0x865118E0, 0x4, 1, 6, 51, 1, 0x0, D_865118E0 }, // D_865118E0
+    { 0x865118E4, 0x4, 1, 6, 51, 1, 0x0, D_865118E4 }, // D_865118E4
     { 0x865118F8, 0x4, 4, 0, 51, 1, 0x0, D_865118F8 }, // D_865118F8
-    { 0x86511900, 0x4, 1, 10, 51, 1, 0x0, D_86511900 }, // D_86511900
-    { 0x86511910, 0x4, 1, 10, 51, 1, 0x0, D_86511910 }, // D_86511910
-    { 0x865119A0, 0x4, 1, 19, 51, 1, 0x0, D_865119A0 }, // D_865119A0
-    { 0x865119B8, 0x4, 1, 10, 51, 1, 0x0, D_865119B8 }, // D_865119B8
+    { 0x86511900, 0x4, 1, 6, 51, 1, 0x0, D_86511900 }, // D_86511900
+    { 0x86511910, 0x4, 1, 6, 51, 1, 0x0, D_86511910 }, // D_86511910
+    { 0x865119A0, 0x4, 1, 15, 51, 1, 0x0, D_865119A0 }, // D_865119A0
+    { 0x865119B8, 0x4, 1, 6, 51, 1, 0x0, D_865119B8 }, // D_865119B8
     { 0x86600000, 0x20, 32, 0, 52, 0, 0x0, D_86600000 }, // D_86600000
     { 0x86606520, 0xA0, 160, 0, 52, 0, 0x6520, D_86606520 }, // D_86606520
     { 0x86606600, 0xC4, 196, 0, 52, 0, 0x6600, D_86606600 }, // D_86606600
-    { 0x866066C4, 0x28, 10, 10, 52, 0, 0x66C4, D_866066C4 }, // D_866066C4
-    { 0x866066EC, 0x4, 1, 10, 52, 0, 0x66EC, D_866066EC }, // D_866066EC
+    { 0x866066C4, 0x28, 10, 6, 52, 0, 0x66C4, D_866066C4 }, // D_866066C4
+    { 0x866066EC, 0x4, 1, 6, 52, 0, 0x66EC, D_866066EC }, // D_866066EC
     { 0x866071A0, 0x78, 120, 0, 52, 0, 0x71A0, D_866071A0 }, // D_866071A0
-    { 0x86607218, 0x4, 1, 10, 52, 0, 0x7218, D_86607218 }, // D_86607218
-    { 0x8660721C, 0x4, 1, 19, 52, 0, 0x721C, D_8660721C }, // D_8660721C
-    { 0x86607220, 0x4, 1, 19, 52, 0, 0x7220, D_86607220 }, // D_86607220
-    { 0x86607224, 0x18, 1, 284, 52, 0, 0x7224, D_86607224 }, // D_86607224
+    { 0x86607218, 0x4, 1, 6, 52, 0, 0x7218, D_86607218 }, // D_86607218
+    { 0x8660721C, 0x4, 1, 15, 52, 0, 0x721C, D_8660721C }, // D_8660721C
+    { 0x86607220, 0x4, 1, 15, 52, 0, 0x7220, D_86607220 }, // D_86607220
+    { 0x86607224, 0x18, 1, 282, 52, 0, 0x7224, D_86607224 }, // D_86607224
     { 0x86607260, 0x28, 40, 0, 52, 0, 0x7260, D_86607260 }, // D_86607260
-    { 0x86607288, 0x10, 4, 10, 52, 0, 0x7288, D_86607288 }, // D_86607288
+    { 0x86607288, 0x10, 4, 6, 52, 0, 0x7288, D_86607288 }, // D_86607288
     { 0x86607298, 0x84, 132, 0, 52, 0, 0x7298, D_86607298 }, // D_86607298
-    { 0x8660731C, 0x4, 1, 10, 52, 0, 0x731C, D_8660731C }, // D_8660731C
+    { 0x8660731C, 0x4, 1, 6, 52, 0, 0x731C, D_8660731C }, // D_8660731C
     { 0x86607320, 0x8, 8, 0, 52, 0, 0x7320, D_86607320 }, // D_86607320
-    { 0x86607328, 0x30, 12, 10, 52, 0, 0x7328, D_86607328 }, // D_86607328
+    { 0x86607328, 0x30, 12, 6, 52, 0, 0x7328, D_86607328 }, // D_86607328
     { 0x86607358, 0x20, 32, 0, 52, 0, 0x7358, D_86607358 }, // D_86607358
-    { 0x86607378, 0x64, 25, 10, 52, 0, 0x7378, D_86607378 }, // D_86607378
-    { 0x866073DC, 0x4, 1, 15, 52, 0, 0x73DC, D_866073DC }, // D_866073DC
-    { 0x866073E0, 0x8, 2, 15, 52, 0, 0x73E0, D_866073E0 }, // D_866073E0
+    { 0x86607378, 0x64, 25, 6, 52, 0, 0x7378, D_86607378 }, // D_86607378
+    { 0x866073DC, 0x4, 1, 11, 52, 0, 0x73DC, D_866073DC }, // D_866073DC
+    { 0x866073E0, 0x8, 2, 11, 52, 0, 0x73E0, D_866073E0 }, // D_866073E0
     { 0x866073E8, 0x10, 16, 0, 52, 0, 0x73E8, D_866073E8 }, // D_866073E8
-    { 0x866073F8, 0x4, 1, 10, 52, 0, 0x73F8, D_866073F8 }, // D_866073F8
-    { 0x866073FC, 0x4, 1, 10, 52, 0, 0x73FC, D_866073FC }, // D_866073FC
-    { 0x86607400, 0x4, 1, 15, 52, 0, 0x7400, D_86607400 }, // D_86607400
-    { 0x86607404, 0x4, 1, 15, 52, 0, 0x7404, D_86607404 }, // D_86607404
-    { 0x86607408, 0x8, 2, 10, 52, 0, 0x7408, D_86607408 }, // D_86607408
+    { 0x866073F8, 0x4, 1, 6, 52, 0, 0x73F8, D_866073F8 }, // D_866073F8
+    { 0x866073FC, 0x4, 1, 6, 52, 0, 0x73FC, D_866073FC }, // D_866073FC
+    { 0x86607400, 0x4, 1, 11, 52, 0, 0x7400, D_86607400 }, // D_86607400
+    { 0x86607404, 0x4, 1, 11, 52, 0, 0x7404, D_86607404 }, // D_86607404
+    { 0x86607408, 0x8, 2, 6, 52, 0, 0x7408, D_86607408 }, // D_86607408
     { 0x86607410, 0x30, 48, 0, 52, 0, 0x7410, D_86607410 }, // D_86607410
-    { 0x8660746C, 0x13C, 158, 7, 52, 0, 0x746C, D_8660746C }, // D_8660746C
-    { 0x866075D4, 0x13C, 158, 7, 52, 0, 0x75D4, D_866075D4 }, // D_866075D4
-    { 0x8660773C, 0x13C, 158, 7, 52, 0, 0x773C, D_8660773C }, // D_8660773C
-    { 0x866078A4, 0x10C, 134, 7, 52, 0, 0x78A4, D_866078A4 }, // D_866078A4
+    { 0x8660746C, 0x13C, 158, 3, 52, 0, 0x746C, D_8660746C }, // D_8660746C
+    { 0x866075D4, 0x13C, 158, 3, 52, 0, 0x75D4, D_866075D4 }, // D_866075D4
+    { 0x8660773C, 0x13C, 158, 3, 52, 0, 0x773C, D_8660773C }, // D_8660773C
+    { 0x866078A4, 0x10C, 134, 3, 52, 0, 0x78A4, D_866078A4 }, // D_866078A4
     { 0x866079B0, 0x1210, 4624, 0, 52, 0, 0x79B0, D_866079B0 }, // D_866079B0
     { 0x866098A0, 0x5A4, 1444, 0, 52, 1, 0x0, D_866098A0 }, // D_866098A0
     { 0x8660A3E0, 0x4, 4, 0, 52, 1, 0x0, D_8660A3E0 }, // D_8660A3E0
     { 0x8660A6B0, 0x4, 4, 0, 52, 1, 0x0, D_8660A6B0 }, // D_8660A6B0
-    { 0x8660A980, 0x4, 1, 10, 52, 1, 0x0, D_8660A980 }, // D_8660A980
+    { 0x8660A980, 0x4, 1, 6, 52, 1, 0x0, D_8660A980 }, // D_8660A980
     { 0x8660A990, 0x4, 4, 0, 52, 1, 0x0, D_8660A990 }, // D_8660A990
     { 0x8660A998, 0x4, 4, 0, 52, 1, 0x0, D_8660A998 }, // D_8660A998
-    { 0x8660A9A4, 0x4, 1, 10, 52, 1, 0x0, D_8660A9A4 }, // D_8660A9A4
+    { 0x8660A9A4, 0x4, 1, 6, 52, 1, 0x0, D_8660A9A4 }, // D_8660A9A4
     { 0x8660A9AC, 0x4, 4, 0, 52, 1, 0x0, D_8660A9AC }, // D_8660A9AC
-    { 0x8660A9B8, 0x4, 1, 10, 52, 1, 0x0, D_8660A9B8 }, // D_8660A9B8
-    { 0x8660A9DC, 0x4, 1, 10, 52, 1, 0x0, D_8660A9DC }, // D_8660A9DC
-    { 0x8660AA10, 0x4, 1, 10, 52, 1, 0x0, D_8660AA10 }, // D_8660AA10
-    { 0x8660AA34, 0x4, 1, 10, 52, 1, 0x0, D_8660AA34 }, // D_8660AA34
-    { 0x8660AA68, 0x4, 1, 10, 52, 1, 0x0, D_8660AA68 }, // D_8660AA68
-    { 0x8660AA8C, 0x4, 1, 10, 52, 1, 0x0, D_8660AA8C }, // D_8660AA8C
-    { 0x8660AAC0, 0x4, 1, 10, 52, 1, 0x0, D_8660AAC0 }, // D_8660AAC0
-    { 0x8660AAE4, 0x4, 1, 10, 52, 1, 0x0, D_8660AAE4 }, // D_8660AAE4
-    { 0x8660AAEC, 0x4, 1, 10, 52, 1, 0x0, D_8660AAEC }, // D_8660AAEC
+    { 0x8660A9B8, 0x4, 1, 6, 52, 1, 0x0, D_8660A9B8 }, // D_8660A9B8
+    { 0x8660A9DC, 0x4, 1, 6, 52, 1, 0x0, D_8660A9DC }, // D_8660A9DC
+    { 0x8660AA10, 0x4, 1, 6, 52, 1, 0x0, D_8660AA10 }, // D_8660AA10
+    { 0x8660AA34, 0x4, 1, 6, 52, 1, 0x0, D_8660AA34 }, // D_8660AA34
+    { 0x8660AA68, 0x4, 1, 6, 52, 1, 0x0, D_8660AA68 }, // D_8660AA68
+    { 0x8660AA8C, 0x4, 1, 6, 52, 1, 0x0, D_8660AA8C }, // D_8660AA8C
+    { 0x8660AAC0, 0x4, 1, 6, 52, 1, 0x0, D_8660AAC0 }, // D_8660AAC0
+    { 0x8660AAE4, 0x4, 1, 6, 52, 1, 0x0, D_8660AAE4 }, // D_8660AAE4
+    { 0x8660AAEC, 0x4, 1, 6, 52, 1, 0x0, D_8660AAEC }, // D_8660AAEC
     { 0x8660AAF0, 0x4, 4, 0, 52, 1, 0x0, D_8660AAF0 }, // D_8660AAF0
-    { 0x8660AB00, 0x8, 2, 10, 52, 1, 0x0, D_8660AB00 }, // D_8660AB00
-    { 0x8660AB18, 0x18, 6, 19, 52, 1, 0x0, D_8660AB18 }, // D_8660AB18
-    { 0x8660AB30, 0x18, 6, 19, 52, 1, 0x0, D_8660AB30 }, // D_8660AB30
+    { 0x8660AB00, 0x8, 2, 6, 52, 1, 0x0, D_8660AB00 }, // D_8660AB00
+    { 0x8660AB18, 0x18, 6, 15, 52, 1, 0x0, D_8660AB18 }, // D_8660AB18
+    { 0x8660AB30, 0x18, 6, 15, 52, 1, 0x0, D_8660AB30 }, // D_8660AB30
     { 0x86700000, 0x20, 32, 0, 53, 0, 0x0, D_86700000 }, // D_86700000
-    { 0x8670AB90, 0x28, 10, 10, 53, 0, 0xAB90, D_8670AB90 }, // D_8670AB90
-    { 0x8670B350, 0x4, 1, 19, 53, 0, 0xB350, D_8670B350 }, // D_8670B350
-    { 0x8670B354, 0x8, 2, 19, 53, 0, 0xB354, D_8670B354 }, // D_8670B354
-    { 0x8670B35C, 0x4, 1, 10, 53, 0, 0xB35C, D_8670B35C }, // D_8670B35C
-    { 0x8670B360, 0x4, 1, 19, 53, 0, 0xB360, D_8670B360 }, // D_8670B360
-    { 0x8670B364, 0x4, 1, 10, 53, 0, 0xB364, D_8670B364 }, // D_8670B364
-    { 0x8670B368, 0xC, 3, 10, 53, 0, 0xB368, D_8670B368 }, // D_8670B368
-    { 0x8670B374, 0x10, 4, 10, 53, 0, 0xB374, D_8670B374 }, // D_8670B374
-    { 0x8670B384, 0x4, 1, 19, 53, 0, 0xB384, D_8670B384 }, // D_8670B384
-    { 0x8670B388, 0x4, 1, 10, 53, 0, 0xB388, D_8670B388 }, // D_8670B388
-    { 0x8670B38C, 0x4, 1, 10, 53, 0, 0xB38C, D_8670B38C }, // D_8670B38C
-    { 0x8670B390, 0x4, 1, 10, 53, 0, 0xB390, D_8670B390 }, // D_8670B390
-    { 0x8670B394, 0x4, 1, 10, 53, 0, 0xB394, D_8670B394 }, // D_8670B394
-    { 0x8670B398, 0x4, 1, 10, 53, 0, 0xB398, D_8670B398 }, // D_8670B398
-    { 0x8670B39C, 0x4, 1, 10, 53, 0, 0xB39C, D_8670B39C }, // D_8670B39C
-    { 0x8670B3A0, 0x4, 1, 10, 53, 0, 0xB3A0, D_8670B3A0 }, // D_8670B3A0
-    { 0x8670B3A4, 0x4, 1, 10, 53, 0, 0xB3A4, D_8670B3A4 }, // D_8670B3A4
-    { 0x8670B3A8, 0x4, 1, 10, 53, 0, 0xB3A8, D_8670B3A8 }, // D_8670B3A8
-    { 0x8670B3AC, 0x4, 1, 10, 53, 0, 0xB3AC, D_8670B3AC }, // D_8670B3AC
-    { 0x8670B3B0, 0x4, 1, 10, 53, 0, 0xB3B0, D_8670B3B0 }, // D_8670B3B0
-    { 0x8670B3B4, 0x4, 1, 10, 53, 0, 0xB3B4, D_8670B3B4 }, // D_8670B3B4
-    { 0x8670B3B8, 0x4, 1, 10, 53, 0, 0xB3B8, D_8670B3B8 }, // D_8670B3B8
-    { 0x8670B3BC, 0x4, 1, 10, 53, 0, 0xB3BC, D_8670B3BC }, // D_8670B3BC
-    { 0x8670B3C0, 0x4, 1, 10, 53, 0, 0xB3C0, D_8670B3C0 }, // D_8670B3C0
-    { 0x8670B3C4, 0x4, 1, 19, 53, 0, 0xB3C4, D_8670B3C4 }, // D_8670B3C4
-    { 0x8670B3C8, 0x4, 1, 19, 53, 0, 0xB3C8, D_8670B3C8 }, // D_8670B3C8
-    { 0x8670B3CC, 0x4, 1, 19, 53, 0, 0xB3CC, D_8670B3CC }, // D_8670B3CC
-    { 0x8670B3D0, 0x4, 1, 10, 53, 0, 0xB3D0, D_8670B3D0 }, // D_8670B3D0
-    { 0x8670B3D4, 0x10, 1, 12, 53, 0, 0xB3D4, D_8670B3D4 }, // D_8670B3D4
-    { 0x8670B414, 0x50, 5, 12, 53, 0, 0xB414, D_8670B414 }, // D_8670B414
-    { 0x8670B464, 0x70, 28, 17, 53, 0, 0xB464, D_8670B464 }, // D_8670B464
-    { 0x8670B4D4, 0x10, 4, 17, 53, 0, 0xB4D4, D_8670B4D4 }, // D_8670B4D4
-    { 0x8670B4E4, 0x10, 4, 17, 53, 0, 0xB4E4, D_8670B4E4 }, // D_8670B4E4
-    { 0x8670B4F4, 0xB4, 45, 17, 53, 0, 0xB4F4, D_8670B4F4 }, // D_8670B4F4
+    { 0x8670AB90, 0x28, 10, 6, 53, 0, 0xAB90, D_8670AB90 }, // D_8670AB90
+    { 0x8670B350, 0x4, 1, 15, 53, 0, 0xB350, D_8670B350 }, // D_8670B350
+    { 0x8670B354, 0x8, 2, 15, 53, 0, 0xB354, D_8670B354 }, // D_8670B354
+    { 0x8670B35C, 0x4, 1, 6, 53, 0, 0xB35C, D_8670B35C }, // D_8670B35C
+    { 0x8670B360, 0x4, 1, 15, 53, 0, 0xB360, D_8670B360 }, // D_8670B360
+    { 0x8670B364, 0x4, 1, 6, 53, 0, 0xB364, D_8670B364 }, // D_8670B364
+    { 0x8670B368, 0xC, 3, 6, 53, 0, 0xB368, D_8670B368 }, // D_8670B368
+    { 0x8670B374, 0x10, 4, 6, 53, 0, 0xB374, D_8670B374 }, // D_8670B374
+    { 0x8670B384, 0x4, 1, 15, 53, 0, 0xB384, D_8670B384 }, // D_8670B384
+    { 0x8670B388, 0x4, 1, 6, 53, 0, 0xB388, D_8670B388 }, // D_8670B388
+    { 0x8670B38C, 0x4, 1, 6, 53, 0, 0xB38C, D_8670B38C }, // D_8670B38C
+    { 0x8670B390, 0x4, 1, 6, 53, 0, 0xB390, D_8670B390 }, // D_8670B390
+    { 0x8670B394, 0x4, 1, 6, 53, 0, 0xB394, D_8670B394 }, // D_8670B394
+    { 0x8670B398, 0x4, 1, 6, 53, 0, 0xB398, D_8670B398 }, // D_8670B398
+    { 0x8670B39C, 0x4, 1, 6, 53, 0, 0xB39C, D_8670B39C }, // D_8670B39C
+    { 0x8670B3A0, 0x4, 1, 6, 53, 0, 0xB3A0, D_8670B3A0 }, // D_8670B3A0
+    { 0x8670B3A4, 0x4, 1, 6, 53, 0, 0xB3A4, D_8670B3A4 }, // D_8670B3A4
+    { 0x8670B3A8, 0x4, 1, 6, 53, 0, 0xB3A8, D_8670B3A8 }, // D_8670B3A8
+    { 0x8670B3AC, 0x4, 1, 6, 53, 0, 0xB3AC, D_8670B3AC }, // D_8670B3AC
+    { 0x8670B3B0, 0x4, 1, 6, 53, 0, 0xB3B0, D_8670B3B0 }, // D_8670B3B0
+    { 0x8670B3B4, 0x4, 1, 6, 53, 0, 0xB3B4, D_8670B3B4 }, // D_8670B3B4
+    { 0x8670B3B8, 0x4, 1, 6, 53, 0, 0xB3B8, D_8670B3B8 }, // D_8670B3B8
+    { 0x8670B3BC, 0x4, 1, 6, 53, 0, 0xB3BC, D_8670B3BC }, // D_8670B3BC
+    { 0x8670B3C0, 0x4, 1, 6, 53, 0, 0xB3C0, D_8670B3C0 }, // D_8670B3C0
+    { 0x8670B3C4, 0x4, 1, 15, 53, 0, 0xB3C4, D_8670B3C4 }, // D_8670B3C4
+    { 0x8670B3C8, 0x4, 1, 15, 53, 0, 0xB3C8, D_8670B3C8 }, // D_8670B3C8
+    { 0x8670B3CC, 0x4, 1, 15, 53, 0, 0xB3CC, D_8670B3CC }, // D_8670B3CC
+    { 0x8670B3D0, 0x4, 1, 6, 53, 0, 0xB3D0, D_8670B3D0 }, // D_8670B3D0
+    { 0x8670B3D4, 0x10, 1, 8, 53, 0, 0xB3D4, D_8670B3D4 }, // D_8670B3D4
+    { 0x8670B414, 0x50, 5, 8, 53, 0, 0xB414, D_8670B414 }, // D_8670B414
+    { 0x8670B464, 0x70, 28, 13, 53, 0, 0xB464, D_8670B464 }, // D_8670B464
+    { 0x8670B4D4, 0x10, 4, 13, 53, 0, 0xB4D4, D_8670B4D4 }, // D_8670B4D4
+    { 0x8670B4E4, 0x10, 4, 13, 53, 0, 0xB4E4, D_8670B4E4 }, // D_8670B4E4
+    { 0x8670B4F4, 0xB4, 45, 13, 53, 0, 0xB4F4, D_8670B4F4 }, // D_8670B4F4
     { 0x8670B5E8, 0x38, 56, 0, 53, 0, 0xB5E8, D_8670B5E8 }, // D_8670B5E8
     { 0x8670B660, 0x1B0, 432, 0, 53, 0, 0xB660, D_8670B660 }, // D_8670B660
-    { 0x8670B810, 0x40, 16, 19, 53, 0, 0xB810, D_8670B810 }, // D_8670B810
-    { 0x8670B850, 0x10, 1, 228, 53, 0, 0xB850, D_8670B850 }, // D_8670B850
+    { 0x8670B810, 0x40, 16, 15, 53, 0, 0xB810, D_8670B810 }, // D_8670B810
+    { 0x8670B850, 0x10, 1, 226, 53, 0, 0xB850, D_8670B850 }, // D_8670B850
     { 0x8670B950, 0x30, 48, 0, 53, 0, 0xB950, D_8670B950 }, // D_8670B950
     { 0x8670B9A4, 0x134, 308, 0, 53, 0, 0xB9A4, D_8670B9A4 }, // D_8670B9A4
-    { 0x8670BAD8, 0x4, 1, 10, 53, 0, 0xBAD8, D_8670BAD8 }, // D_8670BAD8
-    { 0x8670BADC, 0x4, 1, 10, 53, 0, 0xBADC, D_8670BADC }, // D_8670BADC
-    { 0x8670BAE0, 0x4, 1, 10, 53, 0, 0xBAE0, D_8670BAE0 }, // D_8670BAE0
-    { 0x8670BAE4, 0x4, 1, 10, 53, 0, 0xBAE4, D_8670BAE4 }, // D_8670BAE4
-    { 0x8670BAE8, 0x4, 1, 19, 53, 0, 0xBAE8, D_8670BAE8 }, // D_8670BAE8
-    { 0x8670BB48, 0x68, 1, 285, 53, 0, 0xBB48, gStage55MainState }, // gStage55MainState
-    { 0x8670BBB0, 0x188, 98, 10, 53, 0, 0xBBB0, D_8670BBB0 }, // D_8670BBB0
-    { 0x8670BD38, 0x2C, 11, 10, 53, 0, 0xBD38, D_8670BD38 }, // D_8670BD38
-    { 0x8670BD64, 0x10, 4, 10, 53, 0, 0xBD64, D_8670BD64 }, // D_8670BD64
-    { 0x8670BD74, 0x10, 4, 10, 53, 0, 0xBD74, D_8670BD74 }, // D_8670BD74
-    { 0x8670BD84, 0x14, 5, 10, 53, 0, 0xBD84, D_8670BD84 }, // D_8670BD84
-    { 0x8670BD98, 0x4, 1, 19, 53, 0, 0xBD98, D_8670BD98 }, // D_8670BD98
-    { 0x8670BD9C, 0x18, 6, 19, 53, 0, 0xBD9C, D_8670BD9C }, // D_8670BD9C
-    { 0x8670BDB4, 0x4, 1, 10, 53, 0, 0xBDB4, D_8670BDB4 }, // D_8670BDB4
-    { 0x8670BDB8, 0x4, 1, 10, 53, 0, 0xBDB8, D_8670BDB8 }, // D_8670BDB8
-    { 0x8670BDBC, 0x4, 1, 10, 53, 0, 0xBDBC, D_8670BDBC }, // D_8670BDBC
+    { 0x8670BAD8, 0x4, 1, 6, 53, 0, 0xBAD8, D_8670BAD8 }, // D_8670BAD8
+    { 0x8670BADC, 0x4, 1, 6, 53, 0, 0xBADC, D_8670BADC }, // D_8670BADC
+    { 0x8670BAE0, 0x4, 1, 6, 53, 0, 0xBAE0, D_8670BAE0 }, // D_8670BAE0
+    { 0x8670BAE4, 0x4, 1, 6, 53, 0, 0xBAE4, D_8670BAE4 }, // D_8670BAE4
+    { 0x8670BAE8, 0x4, 1, 15, 53, 0, 0xBAE8, D_8670BAE8 }, // D_8670BAE8
+    { 0x8670BB48, 0x68, 1, 283, 53, 0, 0xBB48, gStage55MainState }, // gStage55MainState
+    { 0x8670BBB0, 0x188, 98, 6, 53, 0, 0xBBB0, D_8670BBB0 }, // D_8670BBB0
+    { 0x8670BD38, 0x2C, 11, 6, 53, 0, 0xBD38, D_8670BD38 }, // D_8670BD38
+    { 0x8670BD64, 0x10, 4, 6, 53, 0, 0xBD64, D_8670BD64 }, // D_8670BD64
+    { 0x8670BD74, 0x10, 4, 6, 53, 0, 0xBD74, D_8670BD74 }, // D_8670BD74
+    { 0x8670BD84, 0x14, 5, 6, 53, 0, 0xBD84, D_8670BD84 }, // D_8670BD84
+    { 0x8670BD98, 0x4, 1, 15, 53, 0, 0xBD98, D_8670BD98 }, // D_8670BD98
+    { 0x8670BD9C, 0x18, 6, 15, 53, 0, 0xBD9C, D_8670BD9C }, // D_8670BD9C
+    { 0x8670BDB4, 0x4, 1, 6, 53, 0, 0xBDB4, D_8670BDB4 }, // D_8670BDB4
+    { 0x8670BDB8, 0x4, 1, 6, 53, 0, 0xBDB8, D_8670BDB8 }, // D_8670BDB8
+    { 0x8670BDBC, 0x4, 1, 6, 53, 0, 0xBDBC, D_8670BDBC }, // D_8670BDBC
     { 0x8670C6D0, 0x168, 360, 0, 53, 0, 0xC6D0, D_8670C6D0 }, // D_8670C6D0
-    { 0x8670C838, 0x18, 1, 286, 53, 0, 0xC838, D_8670C838 }, // D_8670C838
-    { 0x8670C854, 0x4, 1, 10, 53, 0, 0xC854, D_8670C854 }, // D_8670C854
-    { 0x8670C858, 0x4, 1, 10, 53, 0, 0xC858, D_8670C858 }, // D_8670C858
-    { 0x8670C85C, 0x4, 1, 19, 53, 0, 0xC85C, D_8670C85C }, // D_8670C85C
-    { 0x8670C860, 0x10, 4, 10, 53, 0, 0xC860, D_8670C860 }, // D_8670C860
-    { 0x8670C870, 0x4, 1, 10, 53, 0, 0xC870, D_8670C870 }, // D_8670C870
-    { 0x8670C874, 0x4, 1, 10, 53, 0, 0xC874, D_8670C874 }, // D_8670C874
-    { 0x8670C878, 0x4, 1, 19, 53, 0, 0xC878, D_8670C878 }, // D_8670C878
-    { 0x8670C87C, 0x4, 2, 7, 53, 0, 0xC87C, D_8670C87C }, // D_8670C87C
-    { 0x8670C880, 0x4, 1, 19, 53, 0, 0xC880, D_8670C880 }, // D_8670C880
-    { 0x8670C884, 0x4, 1, 19, 53, 0, 0xC884, D_8670C884 }, // D_8670C884
-    { 0x8670C88C, 0x4, 1, 10, 53, 0, 0xC88C, D_8670C88C }, // D_8670C88C
-    { 0x8670C890, 0x4, 1, 19, 53, 0, 0xC890, D_8670C890 }, // D_8670C890
-    { 0x8670C894, 0x8, 2, 19, 53, 0, 0xC894, D_8670C894 }, // D_8670C894
-    { 0x8670C89C, 0x4, 1, 19, 53, 0, 0xC89C, D_8670C89C }, // D_8670C89C
-    { 0x8670C8A0, 0x4, 1, 19, 53, 0, 0xC8A0, D_8670C8A0 }, // D_8670C8A0
-    { 0x8670C8A4, 0x4, 1, 19, 53, 0, 0xC8A4, D_8670C8A4 }, // D_8670C8A4
-    { 0x8670C8A8, 0x58, 22, 19, 53, 0, 0xC8A8, D_8670C8A8 }, // D_8670C8A8
-    { 0x8670C900, 0x58, 22, 17, 53, 0, 0xC900, D_8670C900 }, // D_8670C900
-    { 0x8670C958, 0x4, 1, 10, 53, 0, 0xC958, D_8670C958 }, // D_8670C958
-    { 0x8670C95C, 0x4, 1, 15, 53, 0, 0xC95C, D_8670C95C }, // D_8670C95C
+    { 0x8670C838, 0x18, 1, 284, 53, 0, 0xC838, D_8670C838 }, // D_8670C838
+    { 0x8670C854, 0x4, 1, 6, 53, 0, 0xC854, D_8670C854 }, // D_8670C854
+    { 0x8670C858, 0x4, 1, 6, 53, 0, 0xC858, D_8670C858 }, // D_8670C858
+    { 0x8670C85C, 0x4, 1, 15, 53, 0, 0xC85C, D_8670C85C }, // D_8670C85C
+    { 0x8670C860, 0x10, 4, 6, 53, 0, 0xC860, D_8670C860 }, // D_8670C860
+    { 0x8670C870, 0x4, 1, 6, 53, 0, 0xC870, D_8670C870 }, // D_8670C870
+    { 0x8670C874, 0x4, 1, 6, 53, 0, 0xC874, D_8670C874 }, // D_8670C874
+    { 0x8670C878, 0x4, 1, 15, 53, 0, 0xC878, D_8670C878 }, // D_8670C878
+    { 0x8670C87C, 0x4, 2, 3, 53, 0, 0xC87C, D_8670C87C }, // D_8670C87C
+    { 0x8670C880, 0x4, 1, 15, 53, 0, 0xC880, D_8670C880 }, // D_8670C880
+    { 0x8670C884, 0x4, 1, 15, 53, 0, 0xC884, D_8670C884 }, // D_8670C884
+    { 0x8670C88C, 0x4, 1, 6, 53, 0, 0xC88C, D_8670C88C }, // D_8670C88C
+    { 0x8670C890, 0x4, 1, 15, 53, 0, 0xC890, D_8670C890 }, // D_8670C890
+    { 0x8670C894, 0x8, 2, 15, 53, 0, 0xC894, D_8670C894 }, // D_8670C894
+    { 0x8670C89C, 0x4, 1, 15, 53, 0, 0xC89C, D_8670C89C }, // D_8670C89C
+    { 0x8670C8A0, 0x4, 1, 15, 53, 0, 0xC8A0, D_8670C8A0 }, // D_8670C8A0
+    { 0x8670C8A4, 0x4, 1, 15, 53, 0, 0xC8A4, D_8670C8A4 }, // D_8670C8A4
+    { 0x8670C8A8, 0x58, 22, 15, 53, 0, 0xC8A8, D_8670C8A8 }, // D_8670C8A8
+    { 0x8670C900, 0x58, 22, 13, 53, 0, 0xC900, D_8670C900 }, // D_8670C900
+    { 0x8670C958, 0x4, 1, 6, 53, 0, 0xC958, D_8670C958 }, // D_8670C958
+    { 0x8670C95C, 0x4, 1, 11, 53, 0, 0xC95C, D_8670C95C }, // D_8670C95C
     { 0x8670C960, 0x4, 4, 0, 53, 0, 0xC960, D_8670C960 }, // D_8670C960
-    { 0x8670C964, 0x4, 1, 15, 53, 0, 0xC964, D_8670C964 }, // D_8670C964
+    { 0x8670C964, 0x4, 1, 11, 53, 0, 0xC964, D_8670C964 }, // D_8670C964
     { 0x8670C968, 0x4, 4, 0, 53, 0, 0xC968, D_8670C968 }, // D_8670C968
-    { 0x8670C96C, 0x4, 1, 10, 53, 0, 0xC96C, D_8670C96C }, // D_8670C96C
+    { 0x8670C96C, 0x4, 1, 6, 53, 0, 0xC96C, D_8670C96C }, // D_8670C96C
     { 0x8670C970, 0x4, 4, 0, 53, 0, 0xC970, D_8670C970 }, // D_8670C970
-    { 0x8670C974, 0x4, 1, 19, 53, 0, 0xC974, D_8670C974 }, // D_8670C974
-    { 0x8670C978, 0x4, 1, 15, 53, 0, 0xC978, D_8670C978 }, // D_8670C978
+    { 0x8670C974, 0x4, 1, 15, 53, 0, 0xC974, D_8670C974 }, // D_8670C974
+    { 0x8670C978, 0x4, 1, 11, 53, 0, 0xC978, D_8670C978 }, // D_8670C978
     { 0x8670C97C, 0x4, 4, 0, 53, 0, 0xC97C, D_8670C97C }, // D_8670C97C
-    { 0x8670C980, 0xF00, 4, 287, 53, 0, 0xC980, D_8670C980 }, // D_8670C980
-    { 0x8670D880, 0x8, 2, 10, 53, 0, 0xD880, D_8670D880 }, // D_8670D880
-    { 0x8670D888, 0x30, 12, 10, 53, 0, 0xD888, D_8670D888 }, // D_8670D888
+    { 0x8670C980, 0xF00, 4, 285, 53, 0, 0xC980, D_8670C980 }, // D_8670C980
+    { 0x8670D880, 0x8, 2, 6, 53, 0, 0xD880, D_8670D880 }, // D_8670D880
+    { 0x8670D888, 0x30, 12, 6, 53, 0, 0xD888, D_8670D888 }, // D_8670D888
     { 0x8670D8B8, 0x20, 32, 0, 53, 0, 0xD8B8, D_8670D8B8 }, // D_8670D8B8
-    { 0x8670D8D8, 0x48, 18, 10, 53, 0, 0xD8D8, D_8670D8D8 }, // D_8670D8D8
+    { 0x8670D8D8, 0x48, 18, 6, 53, 0, 0xD8D8, D_8670D8D8 }, // D_8670D8D8
     { 0x8670D920, 0x1740, 5952, 0, 53, 0, 0xD920, D_8670D920 }, // D_8670D920
     { 0x8670F868, 0x4, 4, 0, 53, 1, 0x0, D_8670F868 }, // D_8670F868
     { 0x8670F880, 0x4, 4, 0, 53, 1, 0x0, D_8670F880 }, // D_8670F880
-    { 0x8670FEB0, 0x4, 1, 15, 53, 1, 0x0, D_8670FEB0 }, // D_8670FEB0
+    { 0x8670FEB0, 0x4, 1, 11, 53, 1, 0x0, D_8670FEB0 }, // D_8670FEB0
     { 0x8670FEB8, 0x4, 4, 0, 53, 1, 0x0, D_8670FEB8 }, // D_8670FEB8
-    { 0x8670FEC4, 0x4, 1, 15, 53, 1, 0x0, D_8670FEC4 }, // D_8670FEC4
-    { 0x8670FEC8, 0x4, 1, 10, 53, 1, 0x0, D_8670FEC8 }, // D_8670FEC8
-    { 0x8670FED8, 0x4, 1, 10, 53, 1, 0x0, D_8670FED8 }, // D_8670FED8
-    { 0x8670FEDC, 0x4, 1, 10, 53, 1, 0x0, D_8670FEDC }, // D_8670FEDC
-    { 0x8670FEE0, 0x4, 1, 10, 53, 1, 0x0, D_8670FEE0 }, // D_8670FEE0
-    { 0x8670FEE4, 0x4, 1, 10, 53, 1, 0x0, D_8670FEE4 }, // D_8670FEE4
-    { 0x8670FEE8, 0x4, 1, 10, 53, 1, 0x0, D_8670FEE8 }, // D_8670FEE8
-    { 0x8670FEEC, 0x4, 1, 10, 53, 1, 0x0, D_8670FEEC }, // D_8670FEEC
-    { 0x8670FEF0, 0x4, 1, 10, 53, 1, 0x0, D_8670FEF0 }, // D_8670FEF0
-    { 0x8670FEF4, 0x4, 1, 10, 53, 1, 0x0, D_8670FEF4 }, // D_8670FEF4
-    { 0x8670FEF8, 0x4, 1, 10, 53, 1, 0x0, D_8670FEF8 }, // D_8670FEF8
-    { 0x8670FEFC, 0x4, 1, 10, 53, 1, 0x0, D_8670FEFC }, // D_8670FEFC
-    { 0x8670FF00, 0x4, 1, 10, 53, 1, 0x0, D_8670FF00 }, // D_8670FF00
-    { 0x8670FF08, 0x30, 12, 10, 53, 1, 0x0, D_8670FF08 }, // D_8670FF08
-    { 0x8670FF38, 0x4, 1, 10, 53, 1, 0x0, D_8670FF38 }, // D_8670FF38
-    { 0x8670FF4C, 0x4, 1, 10, 53, 1, 0x0, D_8670FF4C }, // D_8670FF4C
-    { 0x8670FF50, 0x4, 1, 10, 53, 1, 0x0, D_8670FF50 }, // D_8670FF50
-    { 0x8670FF54, 0x4, 1, 15, 53, 1, 0x0, D_8670FF54 }, // D_8670FF54
-    { 0x8670FF58, 0x4, 1, 10, 53, 1, 0x0, D_8670FF58 }, // D_8670FF58
-    { 0x867100C8, 0x168, 1, 290, 53, 1, 0x0, D_867100C8 }, // D_867100C8
-    { 0x86710668, 0x168, 1, 291, 53, 1, 0x0, D_86710668 }, // D_86710668
-    { 0x86710C08, 0x4, 1, 19, 53, 1, 0x0, D_86710C08 }, // D_86710C08
-    { 0x86710C20, 0x168, 1, 290, 53, 1, 0x0, D_86710C20 }, // D_86710C20
-    { 0x867111C0, 0x168, 1, 290, 53, 1, 0x0, D_867111C0 }, // D_867111C0
-    { 0x86711760, 0x15180, 4, 293, 53, 1, 0x0, D_86711760 }, // D_86711760
-    { 0x867268E0, 0x168, 1, 294, 53, 1, 0x0, D_867268E0 }, // D_867268E0
-    { 0x86726A48, 0x168, 1, 294, 53, 1, 0x0, D_86726A48 }, // D_86726A48
-    { 0x86726BB0, 0x168, 1, 294, 53, 1, 0x0, D_86726BB0 }, // D_86726BB0
-    { 0x86726D18, 0x168, 1, 294, 53, 1, 0x0, D_86726D18 }, // D_86726D18
-    { 0x86726E80, 0x168, 1, 294, 53, 1, 0x0, D_86726E80 }, // D_86726E80
-    { 0x86726FE8, 0x168, 1, 294, 53, 1, 0x0, D_86726FE8 }, // D_86726FE8
-    { 0x86727150, 0x168, 1, 294, 53, 1, 0x0, D_86727150 }, // D_86727150
-    { 0x867272B8, 0x168, 1, 294, 53, 1, 0x0, D_867272B8 }, // D_867272B8
-    { 0x86727420, 0x168, 1, 294, 53, 1, 0x0, D_86727420 }, // D_86727420
-    { 0x86727588, 0x168, 1, 294, 53, 1, 0x0, D_86727588 }, // D_86727588
-    { 0x867276F0, 0x168, 1, 290, 53, 1, 0x0, D_867276F0 }, // D_867276F0
+    { 0x8670FEC4, 0x4, 1, 11, 53, 1, 0x0, D_8670FEC4 }, // D_8670FEC4
+    { 0x8670FEC8, 0x4, 1, 6, 53, 1, 0x0, D_8670FEC8 }, // D_8670FEC8
+    { 0x8670FED8, 0x4, 1, 6, 53, 1, 0x0, D_8670FED8 }, // D_8670FED8
+    { 0x8670FEDC, 0x4, 1, 6, 53, 1, 0x0, D_8670FEDC }, // D_8670FEDC
+    { 0x8670FEE0, 0x4, 1, 6, 53, 1, 0x0, D_8670FEE0 }, // D_8670FEE0
+    { 0x8670FEE4, 0x4, 1, 6, 53, 1, 0x0, D_8670FEE4 }, // D_8670FEE4
+    { 0x8670FEE8, 0x4, 1, 6, 53, 1, 0x0, D_8670FEE8 }, // D_8670FEE8
+    { 0x8670FEEC, 0x4, 1, 6, 53, 1, 0x0, D_8670FEEC }, // D_8670FEEC
+    { 0x8670FEF0, 0x4, 1, 6, 53, 1, 0x0, D_8670FEF0 }, // D_8670FEF0
+    { 0x8670FEF4, 0x4, 1, 6, 53, 1, 0x0, D_8670FEF4 }, // D_8670FEF4
+    { 0x8670FEF8, 0x4, 1, 6, 53, 1, 0x0, D_8670FEF8 }, // D_8670FEF8
+    { 0x8670FEFC, 0x4, 1, 6, 53, 1, 0x0, D_8670FEFC }, // D_8670FEFC
+    { 0x8670FF00, 0x4, 1, 6, 53, 1, 0x0, D_8670FF00 }, // D_8670FF00
+    { 0x8670FF08, 0x30, 12, 6, 53, 1, 0x0, D_8670FF08 }, // D_8670FF08
+    { 0x8670FF38, 0x4, 1, 6, 53, 1, 0x0, D_8670FF38 }, // D_8670FF38
+    { 0x8670FF4C, 0x4, 1, 6, 53, 1, 0x0, D_8670FF4C }, // D_8670FF4C
+    { 0x8670FF50, 0x4, 1, 6, 53, 1, 0x0, D_8670FF50 }, // D_8670FF50
+    { 0x8670FF54, 0x4, 1, 11, 53, 1, 0x0, D_8670FF54 }, // D_8670FF54
+    { 0x8670FF58, 0x4, 1, 6, 53, 1, 0x0, D_8670FF58 }, // D_8670FF58
+    { 0x867100C8, 0x168, 1, 288, 53, 1, 0x0, D_867100C8 }, // D_867100C8
+    { 0x86710668, 0x168, 1, 289, 53, 1, 0x0, D_86710668 }, // D_86710668
+    { 0x86710C08, 0x4, 1, 15, 53, 1, 0x0, D_86710C08 }, // D_86710C08
+    { 0x86710C20, 0x168, 1, 288, 53, 1, 0x0, D_86710C20 }, // D_86710C20
+    { 0x867111C0, 0x168, 1, 288, 53, 1, 0x0, D_867111C0 }, // D_867111C0
+    { 0x86711760, 0x15180, 4, 291, 53, 1, 0x0, D_86711760 }, // D_86711760
+    { 0x867268E0, 0x168, 1, 292, 53, 1, 0x0, D_867268E0 }, // D_867268E0
+    { 0x86726A48, 0x168, 1, 292, 53, 1, 0x0, D_86726A48 }, // D_86726A48
+    { 0x86726BB0, 0x168, 1, 292, 53, 1, 0x0, D_86726BB0 }, // D_86726BB0
+    { 0x86726D18, 0x168, 1, 292, 53, 1, 0x0, D_86726D18 }, // D_86726D18
+    { 0x86726E80, 0x168, 1, 292, 53, 1, 0x0, D_86726E80 }, // D_86726E80
+    { 0x86726FE8, 0x168, 1, 292, 53, 1, 0x0, D_86726FE8 }, // D_86726FE8
+    { 0x86727150, 0x168, 1, 292, 53, 1, 0x0, D_86727150 }, // D_86727150
+    { 0x867272B8, 0x168, 1, 292, 53, 1, 0x0, D_867272B8 }, // D_867272B8
+    { 0x86727420, 0x168, 1, 292, 53, 1, 0x0, D_86727420 }, // D_86727420
+    { 0x86727588, 0x168, 1, 292, 53, 1, 0x0, D_86727588 }, // D_86727588
+    { 0x867276F0, 0x168, 1, 288, 53, 1, 0x0, D_867276F0 }, // D_867276F0
     { 0x86727C90, 0x4, 4, 0, 53, 1, 0x0, D_86727C90 }, // D_86727C90
     { 0x86727CB0, 0x4, 4, 0, 53, 1, 0x0, D_86727CB0 }, // D_86727CB0
-    { 0x86727CD8, 0x4, 1, 10, 53, 1, 0x0, D_86727CD8 }, // D_86727CD8
+    { 0x86727CD8, 0x4, 1, 6, 53, 1, 0x0, D_86727CD8 }, // D_86727CD8
     { 0x86727CE8, 0x4, 1, 2, 53, 1, 0x0, D_86727CE8 }, // D_86727CE8
-    { 0x86728328, 0x4, 1, 10, 53, 1, 0x0, D_86728328 }, // D_86728328
-    { 0x86728344, 0x4, 1, 10, 53, 1, 0x0, D_86728344 }, // D_86728344
+    { 0x86728328, 0x4, 1, 6, 53, 1, 0x0, D_86728328 }, // D_86728328
+    { 0x86728344, 0x4, 1, 6, 53, 1, 0x0, D_86728344 }, // D_86728344
     { 0x86728348, 0x4, 4, 0, 53, 1, 0x0, D_86728348 }, // D_86728348
     { 0x86728358, 0x4, 4, 0, 53, 1, 0x0, D_86728358 }, // D_86728358
-    { 0x86728408, 0xAC, 1, 295, 53, 1, 0x0, D_86728408 }, // D_86728408
-    { 0x867284E8, 0x4, 1, 10, 53, 1, 0x0, D_867284E8 }, // D_867284E8
-    { 0x8672855C, 0x4, 1, 10, 53, 1, 0x0, D_8672855C }, // D_8672855C
-    { 0x86728594, 0x4, 1, 10, 53, 1, 0x0, D_86728594 }, // D_86728594
-    { 0x86728608, 0x4, 1, 10, 53, 1, 0x0, D_86728608 }, // D_86728608
-    { 0x86728640, 0x4, 1, 10, 53, 1, 0x0, D_86728640 }, // D_86728640
-    { 0x867286B4, 0x4, 1, 10, 53, 1, 0x0, D_867286B4 }, // D_867286B4
+    { 0x86728408, 0xAC, 1, 293, 53, 1, 0x0, D_86728408 }, // D_86728408
+    { 0x867284E8, 0x4, 1, 6, 53, 1, 0x0, D_867284E8 }, // D_867284E8
+    { 0x8672855C, 0x4, 1, 6, 53, 1, 0x0, D_8672855C }, // D_8672855C
+    { 0x86728594, 0x4, 1, 6, 53, 1, 0x0, D_86728594 }, // D_86728594
+    { 0x86728608, 0x4, 1, 6, 53, 1, 0x0, D_86728608 }, // D_86728608
+    { 0x86728640, 0x4, 1, 6, 53, 1, 0x0, D_86728640 }, // D_86728640
+    { 0x867286B4, 0x4, 1, 6, 53, 1, 0x0, D_867286B4 }, // D_867286B4
     { 0x867286B8, 0x4, 4, 0, 53, 1, 0x0, D_867286B8 }, // D_867286B8
     { 0x86800000, 0x20, 32, 0, 54, 0, 0x0, D_86800000 }, // D_86800000
-    { 0x868074C0, 0x4, 1, 10, 54, 0, 0x74C0, D_868074C0 }, // D_868074C0
-    { 0x868074C4, 0x2C, 11, 10, 54, 0, 0x74C4, D_868074C4 }, // D_868074C4
-    { 0x868074F0, 0x28, 10, 10, 54, 0, 0x74F0, D_868074F0 }, // D_868074F0
-    { 0x86807A74, 0xFC, 63, 17, 54, 0, 0x7A74, D_86807A74 }, // D_86807A74
+    { 0x868074C0, 0x4, 1, 6, 54, 0, 0x74C0, D_868074C0 }, // D_868074C0
+    { 0x868074C4, 0x2C, 11, 6, 54, 0, 0x74C4, D_868074C4 }, // D_868074C4
+    { 0x868074F0, 0x28, 10, 6, 54, 0, 0x74F0, D_868074F0 }, // D_868074F0
+    { 0x86807A74, 0xFC, 63, 13, 54, 0, 0x7A74, D_86807A74 }, // D_86807A74
     { 0x86807B70, 0x54, 84, 0, 54, 0, 0x7B70, D_86807B70 }, // D_86807B70
-    { 0x86807BC4, 0x78, 5, 298, 54, 0, 0x7BC4, D_86807BC4 }, // D_86807BC4
-    { 0x86807C3C, 0x4, 1, 10, 54, 0, 0x7C3C, D_86807C3C }, // D_86807C3C
-    { 0x86807C40, 0x4, 1, 10, 54, 0, 0x7C40, D_86807C40 }, // D_86807C40
-    { 0x86807C44, 0x4, 1, 10, 54, 0, 0x7C44, D_86807C44 }, // D_86807C44
-    { 0x86807C48, 0x4, 1, 10, 54, 0, 0x7C48, D_86807C48 }, // D_86807C48
-    { 0x86807C4C, 0x4, 1, 10, 54, 0, 0x7C4C, D_86807C4C }, // D_86807C4C
-    { 0x86807C50, 0x4, 1, 19, 54, 0, 0x7C50, D_86807C50 }, // D_86807C50
-    { 0x86807C54, 0x8, 2, 19, 54, 0, 0x7C54, D_86807C54 }, // D_86807C54
-    { 0x86807C5C, 0x4, 1, 10, 54, 0, 0x7C5C, D_86807C5C }, // D_86807C5C
-    { 0x86807C60, 0xC, 3, 19, 54, 0, 0x7C60, D_86807C60 }, // D_86807C60
-    { 0x86807C6C, 0x4, 1, 10, 54, 0, 0x7C6C, D_86807C6C }, // D_86807C6C
-    { 0x86807C70, 0x8, 2, 10, 54, 0, 0x7C70, D_86807C70 }, // D_86807C70
-    { 0x86807C78, 0x4, 1, 10, 54, 0, 0x7C78, D_86807C78 }, // D_86807C78
-    { 0x86807C7C, 0x4, 1, 10, 54, 0, 0x7C7C, D_86807C7C }, // D_86807C7C
-    { 0x86807C80, 0x4, 1, 10, 54, 0, 0x7C80, D_86807C80 }, // D_86807C80
-    { 0x86807C84, 0x4, 1, 19, 54, 0, 0x7C84, D_86807C84 }, // D_86807C84
-    { 0x86807C88, 0x4, 1, 10, 54, 0, 0x7C88, D_86807C88 }, // D_86807C88
-    { 0x86807C8C, 0x4, 1, 10, 54, 0, 0x7C8C, D_86807C8C }, // D_86807C8C
-    { 0x86807C90, 0x4, 1, 10, 54, 0, 0x7C90, D_86807C90 }, // D_86807C90
-    { 0x86807C94, 0x4, 1, 19, 54, 0, 0x7C94, D_86807C94 }, // D_86807C94
-    { 0x86807C98, 0x4, 1, 19, 54, 0, 0x7C98, D_86807C98 }, // D_86807C98
-    { 0x86807C9C, 0x4, 1, 19, 54, 0, 0x7C9C, D_86807C9C }, // D_86807C9C
-    { 0x86807CA0, 0x4, 1, 10, 54, 0, 0x7CA0, D_86807CA0 }, // D_86807CA0
-    { 0x86807CA4, 0x4, 1, 10, 54, 0, 0x7CA4, D_86807CA4 }, // D_86807CA4
-    { 0x86807CA8, 0x4, 1, 10, 54, 0, 0x7CA8, D_86807CA8 }, // D_86807CA8
+    { 0x86807BC4, 0x78, 5, 296, 54, 0, 0x7BC4, D_86807BC4 }, // D_86807BC4
+    { 0x86807C3C, 0x4, 1, 6, 54, 0, 0x7C3C, D_86807C3C }, // D_86807C3C
+    { 0x86807C40, 0x4, 1, 6, 54, 0, 0x7C40, D_86807C40 }, // D_86807C40
+    { 0x86807C44, 0x4, 1, 6, 54, 0, 0x7C44, D_86807C44 }, // D_86807C44
+    { 0x86807C48, 0x4, 1, 6, 54, 0, 0x7C48, D_86807C48 }, // D_86807C48
+    { 0x86807C4C, 0x4, 1, 6, 54, 0, 0x7C4C, D_86807C4C }, // D_86807C4C
+    { 0x86807C50, 0x4, 1, 15, 54, 0, 0x7C50, D_86807C50 }, // D_86807C50
+    { 0x86807C54, 0x8, 2, 15, 54, 0, 0x7C54, D_86807C54 }, // D_86807C54
+    { 0x86807C5C, 0x4, 1, 6, 54, 0, 0x7C5C, D_86807C5C }, // D_86807C5C
+    { 0x86807C60, 0xC, 3, 15, 54, 0, 0x7C60, D_86807C60 }, // D_86807C60
+    { 0x86807C6C, 0x4, 1, 6, 54, 0, 0x7C6C, D_86807C6C }, // D_86807C6C
+    { 0x86807C70, 0x8, 2, 6, 54, 0, 0x7C70, D_86807C70 }, // D_86807C70
+    { 0x86807C78, 0x4, 1, 6, 54, 0, 0x7C78, D_86807C78 }, // D_86807C78
+    { 0x86807C7C, 0x4, 1, 6, 54, 0, 0x7C7C, D_86807C7C }, // D_86807C7C
+    { 0x86807C80, 0x4, 1, 6, 54, 0, 0x7C80, D_86807C80 }, // D_86807C80
+    { 0x86807C84, 0x4, 1, 15, 54, 0, 0x7C84, D_86807C84 }, // D_86807C84
+    { 0x86807C88, 0x4, 1, 6, 54, 0, 0x7C88, D_86807C88 }, // D_86807C88
+    { 0x86807C8C, 0x4, 1, 6, 54, 0, 0x7C8C, D_86807C8C }, // D_86807C8C
+    { 0x86807C90, 0x4, 1, 6, 54, 0, 0x7C90, D_86807C90 }, // D_86807C90
+    { 0x86807C94, 0x4, 1, 15, 54, 0, 0x7C94, D_86807C94 }, // D_86807C94
+    { 0x86807C98, 0x4, 1, 15, 54, 0, 0x7C98, D_86807C98 }, // D_86807C98
+    { 0x86807C9C, 0x4, 1, 15, 54, 0, 0x7C9C, D_86807C9C }, // D_86807C9C
+    { 0x86807CA0, 0x4, 1, 6, 54, 0, 0x7CA0, D_86807CA0 }, // D_86807CA0
+    { 0x86807CA4, 0x4, 1, 6, 54, 0, 0x7CA4, D_86807CA4 }, // D_86807CA4
+    { 0x86807CA8, 0x4, 1, 6, 54, 0, 0x7CA8, D_86807CA8 }, // D_86807CA8
     { 0x86807CAC, 0x4, 4, 0, 54, 0, 0x7CAC, D_86807CAC }, // D_86807CAC
-    { 0x86807CB0, 0x4, 1, 19, 54, 0, 0x7CB0, D_86807CB0 }, // D_86807CB0
-    { 0x86807CB4, 0x4, 1, 10, 54, 0, 0x7CB4, D_86807CB4 }, // D_86807CB4
-    { 0x86807CB8, 0x4, 1, 10, 54, 0, 0x7CB8, D_86807CB8 }, // D_86807CB8
-    { 0x86807CBC, 0x4, 1, 10, 54, 0, 0x7CBC, D_86807CBC }, // D_86807CBC
-    { 0x86807CC0, 0x4, 1, 19, 54, 0, 0x7CC0, D_86807CC0 }, // D_86807CC0
-    { 0x86807CC4, 0x4, 1, 10, 54, 0, 0x7CC4, D_86807CC4 }, // D_86807CC4
-    { 0x86807CC8, 0x4, 1, 19, 54, 0, 0x7CC8, D_86807CC8 }, // D_86807CC8
-    { 0x86807CCC, 0x30, 12, 10, 54, 0, 0x7CCC, D_86807CCC }, // D_86807CCC
+    { 0x86807CB0, 0x4, 1, 15, 54, 0, 0x7CB0, D_86807CB0 }, // D_86807CB0
+    { 0x86807CB4, 0x4, 1, 6, 54, 0, 0x7CB4, D_86807CB4 }, // D_86807CB4
+    { 0x86807CB8, 0x4, 1, 6, 54, 0, 0x7CB8, D_86807CB8 }, // D_86807CB8
+    { 0x86807CBC, 0x4, 1, 6, 54, 0, 0x7CBC, D_86807CBC }, // D_86807CBC
+    { 0x86807CC0, 0x4, 1, 15, 54, 0, 0x7CC0, D_86807CC0 }, // D_86807CC0
+    { 0x86807CC4, 0x4, 1, 6, 54, 0, 0x7CC4, D_86807CC4 }, // D_86807CC4
+    { 0x86807CC8, 0x4, 1, 15, 54, 0, 0x7CC8, D_86807CC8 }, // D_86807CC8
+    { 0x86807CCC, 0x30, 12, 6, 54, 0, 0x7CCC, D_86807CCC }, // D_86807CCC
     { 0x86807D08, 0xE8, 232, 0, 54, 0, 0x7D08, D_86807D08 }, // D_86807D08
-    { 0x86807DF0, 0x4, 1, 10, 54, 0, 0x7DF0, D_86807DF0 }, // D_86807DF0
-    { 0x86807DF4, 0x4, 1, 19, 54, 0, 0x7DF4, D_86807DF4 }, // D_86807DF4
-    { 0x86807DF8, 0x4, 1, 19, 54, 0, 0x7DF8, D_86807DF8 }, // D_86807DF8
-    { 0x86807DFC, 0x1C, 7, 19, 54, 0, 0x7DFC, D_86807DFC }, // D_86807DFC
-    { 0x86807E18, 0x10, 4, 10, 54, 0, 0x7E18, D_86807E18 }, // D_86807E18
-    { 0x86807E28, 0x14, 5, 10, 54, 0, 0x7E28, D_86807E28 }, // D_86807E28
-    { 0x86807E3C, 0x4, 1, 10, 54, 0, 0x7E3C, D_86807E3C }, // D_86807E3C
-    { 0x86807E40, 0x70, 4, 299, 54, 0, 0x7E40, D_86807E40 }, // D_86807E40
-    { 0x86807EB0, 0x10, 4, 10, 54, 0, 0x7EB0, D_86807EB0 }, // D_86807EB0
-    { 0x86807EC0, 0x24, 3, 300, 54, 0, 0x7EC0, D_86807EC0 }, // D_86807EC0
-    { 0x86807EE4, 0x4, 1, 10, 54, 0, 0x7EE4, D_86807EE4 }, // D_86807EE4
-    { 0x86807EE8, 0x4, 1, 10, 54, 0, 0x7EE8, D_86807EE8 }, // D_86807EE8
-    { 0x86807EEC, 0x8, 2, 10, 54, 0, 0x7EEC, D_86807EEC }, // D_86807EEC
-    { 0x86807EF4, 0x4, 1, 10, 54, 0, 0x7EF4, D_86807EF4 }, // D_86807EF4
-    { 0x86807EF8, 0xC, 3, 10, 54, 0, 0x7EF8, D_86807EF8 }, // D_86807EF8
-    { 0x86807F04, 0x4, 1, 10, 54, 0, 0x7F04, D_86807F04 }, // D_86807F04
+    { 0x86807DF0, 0x4, 1, 6, 54, 0, 0x7DF0, D_86807DF0 }, // D_86807DF0
+    { 0x86807DF4, 0x4, 1, 15, 54, 0, 0x7DF4, D_86807DF4 }, // D_86807DF4
+    { 0x86807DF8, 0x4, 1, 15, 54, 0, 0x7DF8, D_86807DF8 }, // D_86807DF8
+    { 0x86807DFC, 0x1C, 7, 15, 54, 0, 0x7DFC, D_86807DFC }, // D_86807DFC
+    { 0x86807E18, 0x10, 4, 6, 54, 0, 0x7E18, D_86807E18 }, // D_86807E18
+    { 0x86807E28, 0x14, 5, 6, 54, 0, 0x7E28, D_86807E28 }, // D_86807E28
+    { 0x86807E3C, 0x4, 1, 6, 54, 0, 0x7E3C, D_86807E3C }, // D_86807E3C
+    { 0x86807E40, 0x70, 4, 297, 54, 0, 0x7E40, D_86807E40 }, // D_86807E40
+    { 0x86807EB0, 0x10, 4, 6, 54, 0, 0x7EB0, D_86807EB0 }, // D_86807EB0
+    { 0x86807EC0, 0x24, 3, 298, 54, 0, 0x7EC0, D_86807EC0 }, // D_86807EC0
+    { 0x86807EE4, 0x4, 1, 6, 54, 0, 0x7EE4, D_86807EE4 }, // D_86807EE4
+    { 0x86807EE8, 0x4, 1, 6, 54, 0, 0x7EE8, D_86807EE8 }, // D_86807EE8
+    { 0x86807EEC, 0x8, 2, 6, 54, 0, 0x7EEC, D_86807EEC }, // D_86807EEC
+    { 0x86807EF4, 0x4, 1, 6, 54, 0, 0x7EF4, D_86807EF4 }, // D_86807EF4
+    { 0x86807EF8, 0xC, 3, 6, 54, 0, 0x7EF8, D_86807EF8 }, // D_86807EF8
+    { 0x86807F04, 0x4, 1, 6, 54, 0, 0x7F04, D_86807F04 }, // D_86807F04
     { 0x86807F08, 0x8, 2, 2, 54, 0, 0x7F08, D_86807F08 }, // D_86807F08
     { 0x86807F10, 0x138, 312, 0, 54, 0, 0x7F10, D_86807F10 }, // D_86807F10
-    { 0x8680804C, 0x4, 1, 10, 54, 0, 0x804C, D_8680804C }, // D_8680804C
-    { 0x86808050, 0x10, 4, 19, 54, 0, 0x8050, D_86808050 }, // D_86808050
-    { 0x86808060, 0x4, 1, 19, 54, 0, 0x8060, D_86808060 }, // D_86808060
-    { 0x86808064, 0x8, 2, 19, 54, 0, 0x8064, D_86808064 }, // D_86808064
-    { 0x8680806C, 0x4, 1, 10, 54, 0, 0x806C, D_8680806C }, // D_8680806C
-    { 0x86808070, 0x460, 280, 10, 54, 0, 0x8070, D_86808070 }, // D_86808070
+    { 0x8680804C, 0x4, 1, 6, 54, 0, 0x804C, D_8680804C }, // D_8680804C
+    { 0x86808050, 0x10, 4, 15, 54, 0, 0x8050, D_86808050 }, // D_86808050
+    { 0x86808060, 0x4, 1, 15, 54, 0, 0x8060, D_86808060 }, // D_86808060
+    { 0x86808064, 0x8, 2, 15, 54, 0, 0x8064, D_86808064 }, // D_86808064
+    { 0x8680806C, 0x4, 1, 6, 54, 0, 0x806C, D_8680806C }, // D_8680806C
+    { 0x86808070, 0x460, 280, 6, 54, 0, 0x8070, D_86808070 }, // D_86808070
     { 0x868084D0, 0x18, 24, 0, 54, 0, 0x84D0, D_868084D0 }, // D_868084D0
-    { 0x868084E8, 0x8, 2, 17, 54, 0, 0x84E8, D_868084E8 }, // D_868084E8
+    { 0x868084E8, 0x8, 2, 13, 54, 0, 0x84E8, D_868084E8 }, // D_868084E8
     { 0x868084F0, 0x20, 32, 0, 54, 0, 0x84F0, D_868084F0 }, // D_868084F0
-    { 0x86808510, 0x48, 18, 10, 54, 0, 0x8510, D_86808510 }, // D_86808510
-    { 0x86808558, 0x8, 2, 10, 54, 0, 0x8558, D_86808558 }, // D_86808558
-    { 0x86808560, 0x30, 12, 10, 54, 0, 0x8560, D_86808560 }, // D_86808560
-    { 0x86808590, 0x8, 2, 15, 54, 0, 0x8590, D_86808590 }, // D_86808590
+    { 0x86808510, 0x48, 18, 6, 54, 0, 0x8510, D_86808510 }, // D_86808510
+    { 0x86808558, 0x8, 2, 6, 54, 0, 0x8558, D_86808558 }, // D_86808558
+    { 0x86808560, 0x30, 12, 6, 54, 0, 0x8560, D_86808560 }, // D_86808560
+    { 0x86808590, 0x8, 2, 11, 54, 0, 0x8590, D_86808590 }, // D_86808590
     { 0x86808598, 0xA4, 164, 0, 54, 0, 0x8598, D_86808598 }, // D_86808598
-    { 0x8680863C, 0x4, 1, 10, 54, 0, 0x863C, D_8680863C }, // D_8680863C
-    { 0x86808640, 0x4, 1, 10, 54, 0, 0x8640, D_86808640 }, // D_86808640
+    { 0x8680863C, 0x4, 1, 6, 54, 0, 0x863C, D_8680863C }, // D_8680863C
+    { 0x86808640, 0x4, 1, 6, 54, 0, 0x8640, D_86808640 }, // D_86808640
     { 0x86808644, 0x4, 4, 0, 54, 0, 0x8644, D_86808644 }, // D_86808644
-    { 0x86808648, 0x50, 20, 10, 54, 0, 0x8648, D_86808648 }, // D_86808648
-    { 0x86808698, 0x14, 5, 10, 54, 0, 0x8698, D_86808698 }, // D_86808698
+    { 0x86808648, 0x50, 20, 6, 54, 0, 0x8648, D_86808648 }, // D_86808648
+    { 0x86808698, 0x14, 5, 6, 54, 0, 0x8698, D_86808698 }, // D_86808698
     { 0x868086AC, 0x14, 5, 2, 54, 0, 0x86AC, D_868086AC }, // D_868086AC
-    { 0x868086C0, 0x4, 1, 10, 54, 0, 0x86C0, D_868086C0 }, // D_868086C0
+    { 0x868086C0, 0x4, 1, 6, 54, 0, 0x86C0, D_868086C0 }, // D_868086C0
     { 0x868086C4, 0x43C, 1084, 0, 54, 0, 0x86C4, D_868086C4 }, // D_868086C4
     { 0x86808C68, 0x1688, 5768, 0, 54, 0, 0x8C68, D_86808C68 }, // D_86808C68
-    { 0x86817308, 0x7080, 4, 301, 54, 1, 0x0, D_86817308 }, // D_86817308
-    { 0x8681E388, 0x5A0, 4, 303, 54, 1, 0x0, D_8681E388 }, // D_8681E388
+    { 0x86817308, 0x7080, 4, 299, 54, 1, 0x0, D_86817308 }, // D_86817308
+    { 0x8681E388, 0x5A0, 4, 301, 54, 1, 0x0, D_8681E388 }, // D_8681E388
     { 0x8681E928, 0x4, 4, 0, 54, 1, 0x0, D_8681E928 }, // D_8681E928
-    { 0x8681EBF8, 0xE100, 4, 304, 54, 1, 0x0, D_8681EBF8 }, // D_8681EBF8
-    { 0x8682CCF8, 0x4, 1, 10, 54, 1, 0x0, D_8682CCF8 }, // D_8682CCF8
-    { 0x8682CCFC, 0x4, 1, 15, 54, 1, 0x0, D_8682CCFC }, // D_8682CCFC
-    { 0x8682CD00, 0x4, 1, 10, 54, 1, 0x0, D_8682CD00 }, // D_8682CD00
-    { 0x8682CD10, 0x4, 1, 15, 54, 1, 0x0, D_8682CD10 }, // D_8682CD10
-    { 0x8682CD14, 0x4, 1, 15, 54, 1, 0x0, D_8682CD14 }, // D_8682CD14
+    { 0x8681EBF8, 0xE100, 4, 302, 54, 1, 0x0, D_8681EBF8 }, // D_8681EBF8
+    { 0x8682CCF8, 0x4, 1, 6, 54, 1, 0x0, D_8682CCF8 }, // D_8682CCF8
+    { 0x8682CCFC, 0x4, 1, 11, 54, 1, 0x0, D_8682CCFC }, // D_8682CCFC
+    { 0x8682CD00, 0x4, 1, 6, 54, 1, 0x0, D_8682CD00 }, // D_8682CD00
+    { 0x8682CD10, 0x4, 1, 11, 54, 1, 0x0, D_8682CD10 }, // D_8682CD10
+    { 0x8682CD14, 0x4, 1, 11, 54, 1, 0x0, D_8682CD14 }, // D_8682CD14
     { 0x8682CD18, 0x4, 4, 0, 54, 1, 0x0, D_8682CD18 }, // D_8682CD18
     { 0x8682CD20, 0x4, 4, 0, 54, 1, 0x0, D_8682CD20 }, // D_8682CD20
-    { 0x8682E618, 0x780, 4, 305, 54, 1, 0x0, D_8682E618 }, // D_8682E618
-    { 0x8682ED98, 0x80, 4, 307, 54, 1, 0x0, D_8682ED98 }, // D_8682ED98
-    { 0x8682EE18, 0x490, 4, 308, 54, 1, 0x0, D_8682EE18 }, // D_8682EE18
-    { 0x8682F2A8, 0x4, 1, 10, 54, 1, 0x0, D_8682F2A8 }, // D_8682F2A8
-    { 0x8682F2B0, 0x4, 1, 10, 54, 1, 0x0, D_8682F2B0 }, // D_8682F2B0
-    { 0x8682F2B4, 0x4, 1, 10, 54, 1, 0x0, D_8682F2B4 }, // D_8682F2B4
-    { 0x8682F2B8, 0x4, 1, 10, 54, 1, 0x0, D_8682F2B8 }, // D_8682F2B8
-    { 0x8682F2BC, 0x4, 1, 10, 54, 1, 0x0, D_8682F2BC }, // D_8682F2BC
-    { 0x8682F2D4, 0x4, 1, 10, 54, 1, 0x0, D_8682F2D4 }, // D_8682F2D4
-    { 0x8682F2E4, 0x4, 1, 10, 54, 1, 0x0, D_8682F2E4 }, // D_8682F2E4
-    { 0x8682F2EC, 0x4, 1, 10, 54, 1, 0x0, D_8682F2EC }, // D_8682F2EC
-    { 0x8682F2FC, 0x4, 1, 19, 54, 1, 0x0, D_8682F2FC }, // D_8682F2FC
-    { 0x8682F300, 0x4, 1, 19, 54, 1, 0x0, D_8682F300 }, // D_8682F300
-    { 0x8682F304, 0x4, 1, 19, 54, 1, 0x0, D_8682F304 }, // D_8682F304
-    { 0x8682F308, 0x4, 1, 15, 54, 1, 0x0, D_8682F308 }, // D_8682F308
-    { 0x8682F30C, 0x4, 1, 19, 54, 1, 0x0, D_8682F30C }, // D_8682F30C
-    { 0x8682F310, 0x4, 1, 10, 54, 1, 0x0, D_8682F310 }, // D_8682F310
+    { 0x8682E618, 0x780, 4, 303, 54, 1, 0x0, D_8682E618 }, // D_8682E618
+    { 0x8682ED98, 0x80, 4, 305, 54, 1, 0x0, D_8682ED98 }, // D_8682ED98
+    { 0x8682EE18, 0x490, 4, 306, 54, 1, 0x0, D_8682EE18 }, // D_8682EE18
+    { 0x8682F2A8, 0x4, 1, 6, 54, 1, 0x0, D_8682F2A8 }, // D_8682F2A8
+    { 0x8682F2B0, 0x4, 1, 6, 54, 1, 0x0, D_8682F2B0 }, // D_8682F2B0
+    { 0x8682F2B4, 0x4, 1, 6, 54, 1, 0x0, D_8682F2B4 }, // D_8682F2B4
+    { 0x8682F2B8, 0x4, 1, 6, 54, 1, 0x0, D_8682F2B8 }, // D_8682F2B8
+    { 0x8682F2BC, 0x4, 1, 6, 54, 1, 0x0, D_8682F2BC }, // D_8682F2BC
+    { 0x8682F2D4, 0x4, 1, 6, 54, 1, 0x0, D_8682F2D4 }, // D_8682F2D4
+    { 0x8682F2E4, 0x4, 1, 6, 54, 1, 0x0, D_8682F2E4 }, // D_8682F2E4
+    { 0x8682F2EC, 0x4, 1, 6, 54, 1, 0x0, D_8682F2EC }, // D_8682F2EC
+    { 0x8682F2FC, 0x4, 1, 15, 54, 1, 0x0, D_8682F2FC }, // D_8682F2FC
+    { 0x8682F300, 0x4, 1, 15, 54, 1, 0x0, D_8682F300 }, // D_8682F300
+    { 0x8682F304, 0x4, 1, 15, 54, 1, 0x0, D_8682F304 }, // D_8682F304
+    { 0x8682F308, 0x4, 1, 11, 54, 1, 0x0, D_8682F308 }, // D_8682F308
+    { 0x8682F30C, 0x4, 1, 15, 54, 1, 0x0, D_8682F30C }, // D_8682F30C
+    { 0x8682F310, 0x4, 1, 6, 54, 1, 0x0, D_8682F310 }, // D_8682F310
     { 0x86900000, 0x20, 32, 0, 57, 0, 0x0, D_86900000 }, // D_86900000
     { 0x8690E1D0, 0x34, 52, 0, 57, 0, 0xE1D0, D_8690E1D0 }, // D_8690E1D0
-    { 0x8690E264, 0x60, 24, 10, 57, 0, 0xE264, D_8690E264 }, // D_8690E264
-    { 0x8690E2DC, 0x60, 24, 10, 57, 0, 0xE2DC, D_8690E2DC }, // D_8690E2DC
-    { 0x8690E438, 0x110, 17, 319, 57, 0, 0xE438, D_8690E438 }, // D_8690E438
+    { 0x8690E264, 0x60, 24, 6, 57, 0, 0xE264, D_8690E264 }, // D_8690E264
+    { 0x8690E2DC, 0x60, 24, 6, 57, 0, 0xE2DC, D_8690E2DC }, // D_8690E2DC
+    { 0x8690E438, 0x110, 17, 317, 57, 0, 0xE438, D_8690E438 }, // D_8690E438
     { 0x8690E548, 0x4, 1, 2, 57, 0, 0xE548, D_8690E548 }, // D_8690E548
-    { 0x8690E54C, 0x8, 2, 16, 57, 0, 0xE54C, D_8690E54C }, // D_8690E54C
+    { 0x8690E54C, 0x8, 2, 12, 57, 0, 0xE54C, D_8690E54C }, // D_8690E54C
     { 0x8690E554, 0x4, 1, 2, 57, 0, 0xE554, D_8690E554 }, // D_8690E554
-    { 0x8690E558, 0x24, 1, 320, 57, 0, 0xE558, D_8690E558 }, // D_8690E558
-    { 0x8690E7BC, 0x108, 22, 322, 57, 0, 0xE7BC, D_8690E7BC }, // D_8690E7BC
-    { 0x8690E8CC, 0x20, 8, 10, 57, 0, 0xE8CC, D_8690E8CC }, // D_8690E8CC
-    { 0x8690E8EC, 0x3C, 15, 10, 57, 0, 0xE8EC, D_8690E8EC }, // D_8690E8EC
-    { 0x8690E928, 0x1C, 7, 10, 57, 0, 0xE928, D_8690E928 }, // D_8690E928
-    { 0x8690E944, 0x10, 4, 10, 57, 0, 0xE944, D_8690E944 }, // D_8690E944
-    { 0x8690E954, 0x3C, 15, 10, 57, 0, 0xE954, D_8690E954 }, // D_8690E954
+    { 0x8690E558, 0x24, 1, 318, 57, 0, 0xE558, D_8690E558 }, // D_8690E558
+    { 0x8690E7BC, 0x108, 22, 320, 57, 0, 0xE7BC, D_8690E7BC }, // D_8690E7BC
+    { 0x8690E8CC, 0x20, 8, 6, 57, 0, 0xE8CC, D_8690E8CC }, // D_8690E8CC
+    { 0x8690E8EC, 0x3C, 15, 6, 57, 0, 0xE8EC, D_8690E8EC }, // D_8690E8EC
+    { 0x8690E928, 0x1C, 7, 6, 57, 0, 0xE928, D_8690E928 }, // D_8690E928
+    { 0x8690E944, 0x10, 4, 6, 57, 0, 0xE944, D_8690E944 }, // D_8690E944
+    { 0x8690E954, 0x3C, 15, 6, 57, 0, 0xE954, D_8690E954 }, // D_8690E954
     { 0x8690E990, 0x198, 408, 0, 57, 0, 0xE990, D_8690E990 }, // D_8690E990
-    { 0x8690EB28, 0x14, 5, 10, 57, 0, 0xEB28, D_8690EB28 }, // D_8690EB28
-    { 0x8690EB3C, 0x4, 1, 19, 57, 0, 0xEB3C, D_8690EB3C }, // D_8690EB3C
-    { 0x8690EB40, 0x4, 1, 19, 57, 0, 0xEB40, D_8690EB40 }, // D_8690EB40
-    { 0x8690EB44, 0x4, 1, 19, 57, 0, 0xEB44, D_8690EB44 }, // D_8690EB44
-    { 0x8690EB48, 0x4, 1, 19, 57, 0, 0xEB48, D_8690EB48 }, // D_8690EB48
-    { 0x8690EB4C, 0x54, 21, 19, 57, 0, 0xEB4C, D_8690EB4C }, // D_8690EB4C
+    { 0x8690EB28, 0x14, 5, 6, 57, 0, 0xEB28, D_8690EB28 }, // D_8690EB28
+    { 0x8690EB3C, 0x4, 1, 15, 57, 0, 0xEB3C, D_8690EB3C }, // D_8690EB3C
+    { 0x8690EB40, 0x4, 1, 15, 57, 0, 0xEB40, D_8690EB40 }, // D_8690EB40
+    { 0x8690EB44, 0x4, 1, 15, 57, 0, 0xEB44, D_8690EB44 }, // D_8690EB44
+    { 0x8690EB48, 0x4, 1, 15, 57, 0, 0xEB48, D_8690EB48 }, // D_8690EB48
+    { 0x8690EB4C, 0x54, 21, 15, 57, 0, 0xEB4C, D_8690EB4C }, // D_8690EB4C
     { 0x8690EBA0, 0x3F4, 1012, 0, 57, 0, 0xEBA0, D_8690EBA0 }, // D_8690EBA0
-    { 0x8690EF94, 0x97C, 607, 10, 57, 0, 0xEF94, D_8690EF94 }, // D_8690EF94
-    { 0x8690F910, 0x10, 2, 62, 57, 0, 0xF910, D_8690F910 }, // D_8690F910
+    { 0x8690EF94, 0x97C, 607, 6, 57, 0, 0xEF94, D_8690EF94 }, // D_8690EF94
+    { 0x8690F910, 0x10, 2, 58, 57, 0, 0xF910, D_8690F910 }, // D_8690F910
     { 0x8690F920, 0x78, 120, 0, 57, 0, 0xF920, D_8690F920 }, // D_8690F920
-    { 0x8690F998, 0x8, 2, 10, 57, 0, 0xF998, D_8690F998 }, // D_8690F998
-    { 0x8690F9A0, 0x1C, 1, 323, 57, 0, 0xF9A0, D_8690F9A0 }, // D_8690F9A0
-    { 0x8690F9C0, 0x1C, 1, 323, 57, 0, 0xF9C0, D_8690F9C0 }, // D_8690F9C0
+    { 0x8690F998, 0x8, 2, 6, 57, 0, 0xF998, D_8690F998 }, // D_8690F998
+    { 0x8690F9A0, 0x1C, 1, 321, 57, 0, 0xF9A0, D_8690F9A0 }, // D_8690F9A0
+    { 0x8690F9C0, 0x1C, 1, 321, 57, 0, 0xF9C0, D_8690F9C0 }, // D_8690F9C0
     { 0x8690F9E0, 0x4, 4, 0, 57, 0, 0xF9E0, D_8690F9E0 }, // D_8690F9E0
-    { 0x8690F9E4, 0x4, 1, 10, 57, 0, 0xF9E4, D_8690F9E4 }, // D_8690F9E4
+    { 0x8690F9E4, 0x4, 1, 6, 57, 0, 0xF9E4, D_8690F9E4 }, // D_8690F9E4
     { 0x8690F9E8, 0x8, 8, 0, 57, 0, 0xF9E8, D_8690F9E8 }, // D_8690F9E8
-    { 0x8690F9F0, 0x30, 12, 10, 57, 0, 0xF9F0, D_8690F9F0 }, // D_8690F9F0
+    { 0x8690F9F0, 0x30, 12, 6, 57, 0, 0xF9F0, D_8690F9F0 }, // D_8690F9F0
     { 0x8690FA20, 0x20, 32, 0, 57, 0, 0xFA20, D_8690FA20 }, // D_8690FA20
-    { 0x8690FA40, 0x48, 18, 10, 57, 0, 0xFA40, D_8690FA40 }, // D_8690FA40
+    { 0x8690FA40, 0x48, 18, 6, 57, 0, 0xFA40, D_8690FA40 }, // D_8690FA40
     { 0x8690FA88, 0x28, 40, 0, 57, 0, 0xFA88, D_8690FA88 }, // D_8690FA88
-    { 0x8690FAB0, 0x8, 2, 10, 57, 0, 0xFAB0, D_8690FAB0 }, // D_8690FAB0
+    { 0x8690FAB0, 0x8, 2, 6, 57, 0, 0xFAB0, D_8690FAB0 }, // D_8690FAB0
     { 0x8690FAB8, 0x8, 8, 0, 57, 0, 0xFAB8, D_8690FAB8 }, // D_8690FAB8
-    { 0x8690FAC0, 0x4, 1, 10, 57, 0, 0xFAC0, D_8690FAC0 }, // D_8690FAC0
-    { 0x8690FAC4, 0x4, 1, 10, 57, 0, 0xFAC4, D_8690FAC4 }, // D_8690FAC4
-    { 0x8690FAC8, 0x4, 1, 10, 57, 0, 0xFAC8, D_8690FAC8 }, // D_8690FAC8
-    { 0x8690FACC, 0x4, 1, 10, 57, 0, 0xFACC, D_8690FACC }, // D_8690FACC
-    { 0x8690FAD0, 0x10, 4, 10, 57, 0, 0xFAD0, D_8690FAD0 }, // D_8690FAD0
-    { 0x8690FAE0, 0x10, 4, 10, 57, 0, 0xFAE0, D_8690FAE0 }, // D_8690FAE0
+    { 0x8690FAC0, 0x4, 1, 6, 57, 0, 0xFAC0, D_8690FAC0 }, // D_8690FAC0
+    { 0x8690FAC4, 0x4, 1, 6, 57, 0, 0xFAC4, D_8690FAC4 }, // D_8690FAC4
+    { 0x8690FAC8, 0x4, 1, 6, 57, 0, 0xFAC8, D_8690FAC8 }, // D_8690FAC8
+    { 0x8690FACC, 0x4, 1, 6, 57, 0, 0xFACC, D_8690FACC }, // D_8690FACC
+    { 0x8690FAD0, 0x10, 4, 6, 57, 0, 0xFAD0, D_8690FAD0 }, // D_8690FAD0
+    { 0x8690FAE0, 0x10, 4, 6, 57, 0, 0xFAE0, D_8690FAE0 }, // D_8690FAE0
     { 0x8690FAF0, 0x1A4, 420, 0, 57, 0, 0xFAF0, D_8690FAF0 }, // D_8690FAF0
-    { 0x8690FC94, 0x4, 1, 10, 57, 0, 0xFC94, D_8690FC94 }, // D_8690FC94
+    { 0x8690FC94, 0x4, 1, 6, 57, 0, 0xFC94, D_8690FC94 }, // D_8690FC94
     { 0x8690FC98, 0x1A4, 420, 0, 57, 0, 0xFC98, D_8690FC98 }, // D_8690FC98
-    { 0x8690FE3C, 0x4, 1, 10, 57, 0, 0xFE3C, D_8690FE3C }, // D_8690FE3C
+    { 0x8690FE3C, 0x4, 1, 6, 57, 0, 0xFE3C, D_8690FE3C }, // D_8690FE3C
     { 0x8690FE40, 0x1A4, 420, 0, 57, 0, 0xFE40, D_8690FE40 }, // D_8690FE40
-    { 0x8690FFE4, 0x4, 1, 10, 57, 0, 0xFFE4, D_8690FFE4 }, // D_8690FFE4
+    { 0x8690FFE4, 0x4, 1, 6, 57, 0, 0xFFE4, D_8690FFE4 }, // D_8690FFE4
     { 0x8690FFE8, 0x12A8, 4776, 0, 57, 0, 0xFFE8, D_8690FFE8 }, // D_8690FFE8
-    { 0x86911290, 0x4, 1, 10, 57, 0, 0x11290, D_86911290 }, // D_86911290
-    { 0x86911294, 0x4, 1, 10, 57, 0, 0x11294, D_86911294 }, // D_86911294
+    { 0x86911290, 0x4, 1, 6, 57, 0, 0x11290, D_86911290 }, // D_86911290
+    { 0x86911294, 0x4, 1, 6, 57, 0, 0x11294, D_86911294 }, // D_86911294
     { 0x86911298, 0x1A4, 420, 0, 57, 0, 0x11298, D_86911298 }, // D_86911298
-    { 0x8691143C, 0x4, 1, 10, 57, 0, 0x1143C, D_8691143C }, // D_8691143C
-    { 0x86911440, 0x8, 2, 68, 57, 0, 0x11440, D_86911440 }, // D_86911440
+    { 0x8691143C, 0x4, 1, 6, 57, 0, 0x1143C, D_8691143C }, // D_8691143C
+    { 0x86911440, 0x8, 2, 66, 57, 0, 0x11440, D_86911440 }, // D_86911440
     { 0x86911448, 0x2888, 10376, 0, 57, 0, 0x11448, D_86911448 }, // D_86911448
-    { 0x86919020, 0x10, 4, 10, 57, 1, 0x0, D_86919020 }, // D_86919020
-    { 0x86919030, 0x1270, 1180, 10, 57, 1, 0x0, D_86919030 }, // D_86919030
-    { 0x8691A2C4, 0x24, 9, 10, 57, 1, 0x0, D_8691A2C4 }, // D_8691A2C4
+    { 0x86919020, 0x10, 4, 6, 57, 1, 0x0, D_86919020 }, // D_86919020
+    { 0x86919030, 0x1270, 1180, 6, 57, 1, 0x0, D_86919030 }, // D_86919030
+    { 0x8691A2C4, 0x24, 9, 6, 57, 1, 0x0, D_8691A2C4 }, // D_8691A2C4
     { 0x8691A2E8, 0x4, 1, 2, 57, 1, 0x0, D_8691A2E8 }, // D_8691A2E8
-    { 0x8691A2EC, 0x14, 5, 10, 57, 1, 0x0, D_8691A2EC }, // D_8691A2EC
-    { 0x8691A768, 0x10, 4, 10, 57, 1, 0x0, D_8691A768 }, // D_8691A768
-    { 0x8691A778, 0x648, 402, 10, 57, 1, 0x0, D_8691A778 }, // D_8691A778
+    { 0x8691A2EC, 0x14, 5, 6, 57, 1, 0x0, D_8691A2EC }, // D_8691A2EC
+    { 0x8691A768, 0x10, 4, 6, 57, 1, 0x0, D_8691A768 }, // D_8691A768
+    { 0x8691A778, 0x648, 402, 6, 57, 1, 0x0, D_8691A778 }, // D_8691A778
     { 0x86A00000, 0x20, 32, 0, 59, 0, 0x0, D_86A00000 }, // D_86A00000
-    { 0x86A0D4D0, 0x4, 1, 10, 59, 0, 0xD4D0, D_86A0D4D0 }, // D_86A0D4D0
-    { 0x86A0D4D4, 0x4, 1, 10, 59, 0, 0xD4D4, D_86A0D4D4 }, // D_86A0D4D4
-    { 0x86A0D4D8, 0x4, 1, 19, 59, 0, 0xD4D8, D_86A0D4D8 }, // D_86A0D4D8
-    { 0x86A0D4DC, 0x4, 1, 19, 59, 0, 0xD4DC, D_86A0D4DC }, // D_86A0D4DC
-    { 0x86A0D4E0, 0x4, 1, 19, 59, 0, 0xD4E0, D_86A0D4E0 }, // D_86A0D4E0
-    { 0x86A0D4E4, 0x4, 1, 19, 59, 0, 0xD4E4, D_86A0D4E4 }, // D_86A0D4E4
-    { 0x86A0D4E8, 0x10, 4, 19, 59, 0, 0xD4E8, D_86A0D4E8 }, // D_86A0D4E8
+    { 0x86A0D4D0, 0x4, 1, 6, 59, 0, 0xD4D0, D_86A0D4D0 }, // D_86A0D4D0
+    { 0x86A0D4D4, 0x4, 1, 6, 59, 0, 0xD4D4, D_86A0D4D4 }, // D_86A0D4D4
+    { 0x86A0D4D8, 0x4, 1, 15, 59, 0, 0xD4D8, D_86A0D4D8 }, // D_86A0D4D8
+    { 0x86A0D4DC, 0x4, 1, 15, 59, 0, 0xD4DC, D_86A0D4DC }, // D_86A0D4DC
+    { 0x86A0D4E0, 0x4, 1, 15, 59, 0, 0xD4E0, D_86A0D4E0 }, // D_86A0D4E0
+    { 0x86A0D4E4, 0x4, 1, 15, 59, 0, 0xD4E4, D_86A0D4E4 }, // D_86A0D4E4
+    { 0x86A0D4E8, 0x10, 4, 15, 59, 0, 0xD4E8, D_86A0D4E8 }, // D_86A0D4E8
     { 0x86A0D4F8, 0x140, 320, 0, 59, 0, 0xD4F8, D_86A0D4F8 }, // D_86A0D4F8
-    { 0x86A0D638, 0x180, 24, 12, 59, 0, 0xD638, D_86A0D638 }, // D_86A0D638
-    { 0x86A0D7B8, 0xD8, 54, 19, 59, 0, 0xD7B8, D_86A0D7B8 }, // D_86A0D7B8
-    { 0x86A0D890, 0x94, 37, 19, 59, 0, 0xD890, D_86A0D890 }, // D_86A0D890
-    { 0x86A0D924, 0x16D0, 1, 326, 59, 0, 0xD924, D_86A0D924 }, // D_86A0D924
-    { 0x86A0EFF4, 0x4, 1, 10, 59, 0, 0xEFF4, D_86A0EFF4 }, // D_86A0EFF4
+    { 0x86A0D638, 0x180, 24, 8, 59, 0, 0xD638, D_86A0D638 }, // D_86A0D638
+    { 0x86A0D7B8, 0xD8, 54, 15, 59, 0, 0xD7B8, D_86A0D7B8 }, // D_86A0D7B8
+    { 0x86A0D890, 0x94, 37, 15, 59, 0, 0xD890, D_86A0D890 }, // D_86A0D890
+    { 0x86A0D924, 0x16D0, 1, 324, 59, 0, 0xD924, D_86A0D924 }, // D_86A0D924
+    { 0x86A0EFF4, 0x4, 1, 6, 59, 0, 0xEFF4, D_86A0EFF4 }, // D_86A0EFF4
     { 0x86A0F004, 0x150, 336, 0, 59, 0, 0xF004, D_86A0F004 }, // D_86A0F004
-    { 0x86A0F154, 0x30, 4, 26, 59, 0, 0xF154, D_86A0F154 }, // D_86A0F154
+    { 0x86A0F154, 0x30, 4, 22, 59, 0, 0xF154, D_86A0F154 }, // D_86A0F154
     { 0x86A0F184, 0xF4, 244, 0, 59, 0, 0xF184, D_86A0F184 }, // D_86A0F184
-    { 0x86A0F278, 0x24, 9, 19, 59, 0, 0xF278, D_86A0F278 }, // D_86A0F278
-    { 0x86A0F29C, 0x10, 4, 19, 59, 0, 0xF29C, D_86A0F29C }, // D_86A0F29C
-    { 0x86A0F2AC, 0x4, 1, 19, 59, 0, 0xF2AC, D_86A0F2AC }, // D_86A0F2AC
-    { 0x86A0F2B0, 0x4, 1, 19, 59, 0, 0xF2B0, D_86A0F2B0 }, // D_86A0F2B0
-    { 0x86A0F2B4, 0x4, 1, 19, 59, 0, 0xF2B4, D_86A0F2B4 }, // D_86A0F2B4
-    { 0x86A0F2B8, 0x4, 1, 19, 59, 0, 0xF2B8, D_86A0F2B8 }, // D_86A0F2B8
-    { 0x86A0F2BC, 0x18, 6, 19, 59, 0, 0xF2BC, D_86A0F2BC }, // D_86A0F2BC
-    { 0x86A0F2D4, 0x30, 6, 157, 59, 0, 0xF2D4, D_86A0F2D4 }, // D_86A0F2D4
-    { 0x86A0F304, 0x20, 8, 10, 59, 0, 0xF304, D_86A0F304 }, // D_86A0F304
-    { 0x86A0F324, 0x10, 4, 10, 59, 0, 0xF324, D_86A0F324 }, // D_86A0F324
-    { 0x86A0F334, 0x10, 4, 10, 59, 0, 0xF334, D_86A0F334 }, // D_86A0F334
-    { 0x86A0F344, 0x2C, 11, 19, 59, 0, 0xF344, D_86A0F344 }, // D_86A0F344
-    { 0x86A0F370, 0x10, 4, 10, 59, 0, 0xF370, D_86A0F370 }, // D_86A0F370
-    { 0x86A0F380, 0x10, 4, 10, 59, 0, 0xF380, D_86A0F380 }, // D_86A0F380
-    { 0x86A0F390, 0x4F0, 316, 19, 59, 0, 0xF390, D_86A0F390 }, // D_86A0F390
+    { 0x86A0F278, 0x24, 9, 15, 59, 0, 0xF278, D_86A0F278 }, // D_86A0F278
+    { 0x86A0F29C, 0x10, 4, 15, 59, 0, 0xF29C, D_86A0F29C }, // D_86A0F29C
+    { 0x86A0F2AC, 0x4, 1, 15, 59, 0, 0xF2AC, D_86A0F2AC }, // D_86A0F2AC
+    { 0x86A0F2B0, 0x4, 1, 15, 59, 0, 0xF2B0, D_86A0F2B0 }, // D_86A0F2B0
+    { 0x86A0F2B4, 0x4, 1, 15, 59, 0, 0xF2B4, D_86A0F2B4 }, // D_86A0F2B4
+    { 0x86A0F2B8, 0x4, 1, 15, 59, 0, 0xF2B8, D_86A0F2B8 }, // D_86A0F2B8
+    { 0x86A0F2BC, 0x18, 6, 15, 59, 0, 0xF2BC, D_86A0F2BC }, // D_86A0F2BC
+    { 0x86A0F2D4, 0x30, 6, 155, 59, 0, 0xF2D4, D_86A0F2D4 }, // D_86A0F2D4
+    { 0x86A0F304, 0x20, 8, 6, 59, 0, 0xF304, D_86A0F304 }, // D_86A0F304
+    { 0x86A0F324, 0x10, 4, 6, 59, 0, 0xF324, D_86A0F324 }, // D_86A0F324
+    { 0x86A0F334, 0x10, 4, 6, 59, 0, 0xF334, D_86A0F334 }, // D_86A0F334
+    { 0x86A0F344, 0x2C, 11, 15, 59, 0, 0xF344, D_86A0F344 }, // D_86A0F344
+    { 0x86A0F370, 0x10, 4, 6, 59, 0, 0xF370, D_86A0F370 }, // D_86A0F370
+    { 0x86A0F380, 0x10, 4, 6, 59, 0, 0xF380, D_86A0F380 }, // D_86A0F380
+    { 0x86A0F390, 0x4F0, 316, 15, 59, 0, 0xF390, D_86A0F390 }, // D_86A0F390
     { 0x86A0F880, 0x60, 96, 0, 59, 0, 0xF880, D_86A0F880 }, // D_86A0F880
-    { 0x86A0F8E0, 0x4, 1, 10, 59, 0, 0xF8E0, D_86A0F8E0 }, // D_86A0F8E0
-    { 0x86A0F8E4, 0x4, 1, 10, 59, 0, 0xF8E4, D_86A0F8E4 }, // D_86A0F8E4
+    { 0x86A0F8E0, 0x4, 1, 6, 59, 0, 0xF8E0, D_86A0F8E0 }, // D_86A0F8E0
+    { 0x86A0F8E4, 0x4, 1, 6, 59, 0, 0xF8E4, D_86A0F8E4 }, // D_86A0F8E4
     { 0x86A0F8E8, 0x8, 8, 0, 59, 0, 0xF8E8, D_86A0F8E8 }, // D_86A0F8E8
-    { 0x86A0F8F0, 0x30, 12, 10, 59, 0, 0xF8F0, D_86A0F8F0 }, // D_86A0F8F0
+    { 0x86A0F8F0, 0x30, 12, 6, 59, 0, 0xF8F0, D_86A0F8F0 }, // D_86A0F8F0
     { 0x86A0F920, 0x20, 32, 0, 59, 0, 0xF920, D_86A0F920 }, // D_86A0F920
-    { 0x86A0F940, 0x48, 18, 10, 59, 0, 0xF940, D_86A0F940 }, // D_86A0F940
+    { 0x86A0F940, 0x48, 18, 6, 59, 0, 0xF940, D_86A0F940 }, // D_86A0F940
     { 0x86A0F988, 0x1CC, 460, 0, 59, 0, 0xF988, D_86A0F988 }, // D_86A0F988
-    { 0x86A0FB54, 0x4, 1, 10, 59, 0, 0xFB54, D_86A0FB54 }, // D_86A0FB54
+    { 0x86A0FB54, 0x4, 1, 6, 59, 0, 0xFB54, D_86A0FB54 }, // D_86A0FB54
     { 0x86A0FB58, 0x1A4, 420, 0, 59, 0, 0xFB58, D_86A0FB58 }, // D_86A0FB58
-    { 0x86A0FCFC, 0x4, 1, 10, 59, 0, 0xFCFC, D_86A0FCFC }, // D_86A0FCFC
-    { 0x86A0FD00, 0x4, 1, 10, 59, 0, 0xFD00, D_86A0FD00 }, // D_86A0FD00
-    { 0x86A0FD04, 0x4, 1, 10, 59, 0, 0xFD04, D_86A0FD04 }, // D_86A0FD04
-    { 0x86A0FD08, 0x4, 1, 10, 59, 0, 0xFD08, D_86A0FD08 }, // D_86A0FD08
-    { 0x86A0FD0C, 0x4, 1, 10, 59, 0, 0xFD0C, D_86A0FD0C }, // D_86A0FD0C
-    { 0x86A0FD10, 0x4, 1, 10, 59, 0, 0xFD10, D_86A0FD10 }, // D_86A0FD10
-    { 0x86A0FD14, 0x4, 1, 10, 59, 0, 0xFD14, D_86A0FD14 }, // D_86A0FD14
-    { 0x86A0FD18, 0x4, 1, 10, 59, 0, 0xFD18, D_86A0FD18 }, // D_86A0FD18
-    { 0x86A0FD1C, 0x4, 1, 10, 59, 0, 0xFD1C, D_86A0FD1C }, // D_86A0FD1C
-    { 0x86A0FD20, 0x4, 1, 10, 59, 0, 0xFD20, D_86A0FD20 }, // D_86A0FD20
-    { 0x86A0FD24, 0x4, 1, 10, 59, 0, 0xFD24, D_86A0FD24 }, // D_86A0FD24
-    { 0x86A0FD28, 0x4, 1, 10, 59, 0, 0xFD28, D_86A0FD28 }, // D_86A0FD28
-    { 0x86A0FD2C, 0x4, 1, 10, 59, 0, 0xFD2C, D_86A0FD2C }, // D_86A0FD2C
-    { 0x86A0FD30, 0x8, 2, 10, 59, 0, 0xFD30, D_86A0FD30 }, // D_86A0FD30
-    { 0x86A0FD38, 0x168, 1, 329, 59, 0, 0xFD38, D_86A0FD38 }, // D_86A0FD38
+    { 0x86A0FCFC, 0x4, 1, 6, 59, 0, 0xFCFC, D_86A0FCFC }, // D_86A0FCFC
+    { 0x86A0FD00, 0x4, 1, 6, 59, 0, 0xFD00, D_86A0FD00 }, // D_86A0FD00
+    { 0x86A0FD04, 0x4, 1, 6, 59, 0, 0xFD04, D_86A0FD04 }, // D_86A0FD04
+    { 0x86A0FD08, 0x4, 1, 6, 59, 0, 0xFD08, D_86A0FD08 }, // D_86A0FD08
+    { 0x86A0FD0C, 0x4, 1, 6, 59, 0, 0xFD0C, D_86A0FD0C }, // D_86A0FD0C
+    { 0x86A0FD10, 0x4, 1, 6, 59, 0, 0xFD10, D_86A0FD10 }, // D_86A0FD10
+    { 0x86A0FD14, 0x4, 1, 6, 59, 0, 0xFD14, D_86A0FD14 }, // D_86A0FD14
+    { 0x86A0FD18, 0x4, 1, 6, 59, 0, 0xFD18, D_86A0FD18 }, // D_86A0FD18
+    { 0x86A0FD1C, 0x4, 1, 6, 59, 0, 0xFD1C, D_86A0FD1C }, // D_86A0FD1C
+    { 0x86A0FD20, 0x4, 1, 6, 59, 0, 0xFD20, D_86A0FD20 }, // D_86A0FD20
+    { 0x86A0FD24, 0x4, 1, 6, 59, 0, 0xFD24, D_86A0FD24 }, // D_86A0FD24
+    { 0x86A0FD28, 0x4, 1, 6, 59, 0, 0xFD28, D_86A0FD28 }, // D_86A0FD28
+    { 0x86A0FD2C, 0x4, 1, 6, 59, 0, 0xFD2C, D_86A0FD2C }, // D_86A0FD2C
+    { 0x86A0FD30, 0x8, 2, 6, 59, 0, 0xFD30, D_86A0FD30 }, // D_86A0FD30
+    { 0x86A0FD38, 0x168, 1, 327, 59, 0, 0xFD38, D_86A0FD38 }, // D_86A0FD38
     { 0x86A0FEA0, 0x648, 1608, 0, 59, 0, 0xFEA0, D_86A0FEA0 }, // D_86A0FEA0
-    { 0x86A104E8, 0x4, 1, 10, 59, 0, 0x104E8, D_86A104E8 }, // D_86A104E8
-    { 0x86A104EC, 0x4, 1, 10, 59, 0, 0x104EC, D_86A104EC }, // D_86A104EC
+    { 0x86A104E8, 0x4, 1, 6, 59, 0, 0x104E8, D_86A104E8 }, // D_86A104E8
+    { 0x86A104EC, 0x4, 1, 6, 59, 0, 0x104EC, D_86A104EC }, // D_86A104EC
     { 0x86A104F0, 0xC90, 3216, 0, 59, 0, 0x104F0, D_86A104F0 }, // D_86A104F0
-    { 0x86A11180, 0x4, 1, 10, 59, 0, 0x11180, D_86A11180 }, // D_86A11180
+    { 0x86A11180, 0x4, 1, 6, 59, 0, 0x11180, D_86A11180 }, // D_86A11180
     { 0x86A11184, 0x4, 1, 2, 59, 0, 0x11184, D_86A11184 }, // D_86A11184
-    { 0x86A11188, 0x8, 2, 17, 59, 0, 0x11188, D_86A11188 }, // D_86A11188
+    { 0x86A11188, 0x8, 2, 13, 59, 0, 0x11188, D_86A11188 }, // D_86A11188
     { 0x86A11190, 0xD40, 3392, 0, 59, 0, 0x11190, D_86A11190 }, // D_86A11190
     { 0x86A1AAD0, 0x10018, 65560, 0, 59, 1, 0x0, D_86A1AAD0 }, // D_86A1AAD0
-    { 0x86A2DD30, 0x10000, 32768, 18, 59, 1, 0x0, D_86A2DD30 }, // D_86A2DD30
+    { 0x86A2DD30, 0x10000, 32768, 14, 59, 1, 0x0, D_86A2DD30 }, // D_86A2DD30
     { 0x86A40FA0, 0x561C, 22044, 0, 59, 1, 0x0, D_86A40FA0 }, // D_86A40FA0
     { 0x86B00000, 0x20, 32, 0, 60, 0, 0x0, D_86B00000 }, // D_86B00000
-    { 0x86B0D160, 0x4, 1, 10, 60, 0, 0xD160, D_86B0D160 }, // D_86B0D160
-    { 0x86B0D164, 0x4, 1, 10, 60, 0, 0xD164, D_86B0D164 }, // D_86B0D164
-    { 0x86B0D168, 0x4, 1, 19, 60, 0, 0xD168, D_86B0D168 }, // D_86B0D168
-    { 0x86B0D16C, 0x4, 1, 19, 60, 0, 0xD16C, D_86B0D16C }, // D_86B0D16C
-    { 0x86B0D170, 0x4, 1, 19, 60, 0, 0xD170, D_86B0D170 }, // D_86B0D170
-    { 0x86B0D174, 0x4, 1, 19, 60, 0, 0xD174, D_86B0D174 }, // D_86B0D174
-    { 0x86B0D178, 0x4, 1, 19, 60, 0, 0xD178, D_86B0D178 }, // D_86B0D178
-    { 0x86B0D17C, 0x10, 4, 19, 60, 0, 0xD17C, D_86B0D17C }, // D_86B0D17C
+    { 0x86B0D160, 0x4, 1, 6, 60, 0, 0xD160, D_86B0D160 }, // D_86B0D160
+    { 0x86B0D164, 0x4, 1, 6, 60, 0, 0xD164, D_86B0D164 }, // D_86B0D164
+    { 0x86B0D168, 0x4, 1, 15, 60, 0, 0xD168, D_86B0D168 }, // D_86B0D168
+    { 0x86B0D16C, 0x4, 1, 15, 60, 0, 0xD16C, D_86B0D16C }, // D_86B0D16C
+    { 0x86B0D170, 0x4, 1, 15, 60, 0, 0xD170, D_86B0D170 }, // D_86B0D170
+    { 0x86B0D174, 0x4, 1, 15, 60, 0, 0xD174, D_86B0D174 }, // D_86B0D174
+    { 0x86B0D178, 0x4, 1, 15, 60, 0, 0xD178, D_86B0D178 }, // D_86B0D178
+    { 0x86B0D17C, 0x10, 4, 15, 60, 0, 0xD17C, D_86B0D17C }, // D_86B0D17C
     { 0x86B0D18C, 0x68, 104, 0, 60, 0, 0xD18C, D_86B0D18C }, // D_86B0D18C
-    { 0x86B0D1F4, 0x4, 1, 19, 60, 0, 0xD1F4, D_86B0D1F4 }, // D_86B0D1F4
-    { 0x86B0D1F8, 0x4, 1, 19, 60, 0, 0xD1F8, D_86B0D1F8 }, // D_86B0D1F8
-    { 0x86B0D1FC, 0x10, 4, 19, 60, 0, 0xD1FC, D_86B0D1FC }, // D_86B0D1FC
-    { 0x86B0D20C, 0xC8, 50, 19, 60, 0, 0xD20C, D_86B0D20C }, // D_86B0D20C
-    { 0x86B0D2D4, 0xB0, 44, 19, 60, 0, 0xD2D4, D_86B0D2D4 }, // D_86B0D2D4
+    { 0x86B0D1F4, 0x4, 1, 15, 60, 0, 0xD1F4, D_86B0D1F4 }, // D_86B0D1F4
+    { 0x86B0D1F8, 0x4, 1, 15, 60, 0, 0xD1F8, D_86B0D1F8 }, // D_86B0D1F8
+    { 0x86B0D1FC, 0x10, 4, 15, 60, 0, 0xD1FC, D_86B0D1FC }, // D_86B0D1FC
+    { 0x86B0D20C, 0xC8, 50, 15, 60, 0, 0xD20C, D_86B0D20C }, // D_86B0D20C
+    { 0x86B0D2D4, 0xB0, 44, 15, 60, 0, 0xD2D4, D_86B0D2D4 }, // D_86B0D2D4
     { 0x86B0D384, 0x4B4, 1204, 0, 60, 0, 0xD384, D_86B0D384 }, // D_86B0D384
     { 0x86B0D838, 0x4, 1, 2, 60, 0, 0xD838, D_86B0D838 }, // D_86B0D838
     { 0x86B0D83C, 0x4, 1, 2, 60, 0, 0xD83C, D_86B0D83C }, // D_86B0D83C
@@ -10229,215 +10166,215 @@ const LiftSym gLiftSyms[] = {
     { 0x86B0D844, 0x4, 1, 2, 60, 0, 0xD844, D_86B0D844 }, // D_86B0D844
     { 0x86B0D848, 0x44, 17, 2, 60, 0, 0xD848, D_86B0D848 }, // D_86B0D848
     { 0x86B0D88C, 0x64, 100, 0, 60, 0, 0xD88C, D_86B0D88C }, // D_86B0D88C
-    { 0x86B0D8F0, 0xA0, 40, 10, 60, 0, 0xD8F0, D_86B0D8F0 }, // D_86B0D8F0
-    { 0x86B0D990, 0x18, 6, 10, 60, 0, 0xD990, D_86B0D990 }, // D_86B0D990
+    { 0x86B0D8F0, 0xA0, 40, 6, 60, 0, 0xD8F0, D_86B0D8F0 }, // D_86B0D8F0
+    { 0x86B0D990, 0x18, 6, 6, 60, 0, 0xD990, D_86B0D990 }, // D_86B0D990
     { 0x86B0D9A8, 0x14C, 332, 0, 60, 0, 0xD9A8, D_86B0D9A8 }, // D_86B0D9A8
-    { 0x86B0DAF4, 0x20, 4, 142, 60, 0, 0xDAF4, D_86B0DAF4 }, // D_86B0DAF4
-    { 0x86B0DB14, 0x60, 4, 298, 60, 0, 0xDB14, D_86B0DB14 }, // D_86B0DB14
-    { 0x86B0DB74, 0xA0, 4, 335, 60, 0, 0xDB74, D_86B0DB74 }, // D_86B0DB74
-    { 0x86B0DC14, 0x458, 139, 142, 60, 0, 0xDC14, D_86B0DC14 }, // D_86B0DC14
+    { 0x86B0DAF4, 0x20, 4, 140, 60, 0, 0xDAF4, D_86B0DAF4 }, // D_86B0DAF4
+    { 0x86B0DB14, 0x60, 4, 296, 60, 0, 0xDB14, D_86B0DB14 }, // D_86B0DB14
+    { 0x86B0DB74, 0xA0, 4, 333, 60, 0, 0xDB74, D_86B0DB74 }, // D_86B0DB74
+    { 0x86B0DC14, 0x458, 139, 140, 60, 0, 0xDC14, D_86B0DC14 }, // D_86B0DC14
     { 0x86B0E070, 0x30, 48, 0, 60, 0, 0xE070, D_86B0E070 }, // D_86B0E070
-    { 0x86B0E0A0, 0x4, 1, 10, 60, 0, 0xE0A0, D_86B0E0A0 }, // D_86B0E0A0
-    { 0x86B0E0A4, 0x4, 1, 10, 60, 0, 0xE0A4, D_86B0E0A4 }, // D_86B0E0A4
-    { 0x86B0E0A8, 0x8, 2, 15, 60, 0, 0xE0A8, D_86B0E0A8 }, // D_86B0E0A8
-    { 0x86B0E0B0, 0x30, 12, 10, 60, 0, 0xE0B0, D_86B0E0B0 }, // D_86B0E0B0
+    { 0x86B0E0A0, 0x4, 1, 6, 60, 0, 0xE0A0, D_86B0E0A0 }, // D_86B0E0A0
+    { 0x86B0E0A4, 0x4, 4, 0, 60, 0, 0xE0A4, D_86B0E0A4 }, // D_86B0E0A4
+    { 0x86B0E0A8, 0x8, 2, 11, 60, 0, 0xE0A8, D_86B0E0A8 }, // D_86B0E0A8
+    { 0x86B0E0B0, 0x30, 12, 6, 60, 0, 0xE0B0, D_86B0E0B0 }, // D_86B0E0B0
     { 0x86B0E0E0, 0x20, 32, 0, 60, 0, 0xE0E0, D_86B0E0E0 }, // D_86B0E0E0
-    { 0x86B0E100, 0x48, 18, 10, 60, 0, 0xE100, D_86B0E100 }, // D_86B0E100
+    { 0x86B0E100, 0x48, 18, 6, 60, 0, 0xE100, D_86B0E100 }, // D_86B0E100
     { 0x86B0E148, 0x40, 64, 0, 60, 0, 0xE148, D_86B0E148 }, // D_86B0E148
-    { 0x86B0E188, 0x4, 1, 10, 60, 0, 0xE188, D_86B0E188 }, // D_86B0E188
-    { 0x86B0E18C, 0x4, 1, 10, 60, 0, 0xE18C, D_86B0E18C }, // D_86B0E18C
-    { 0x86B0E190, 0x4, 1, 10, 60, 0, 0xE190, D_86B0E190 }, // D_86B0E190
-    { 0x86B0E194, 0x4, 1, 10, 60, 0, 0xE194, D_86B0E194 }, // D_86B0E194
-    { 0x86B0E198, 0x4, 1, 10, 60, 0, 0xE198, D_86B0E198 }, // D_86B0E198
-    { 0x86B0E19C, 0x4, 1, 10, 60, 0, 0xE19C, D_86B0E19C }, // D_86B0E19C
-    { 0x86B0E1A0, 0x4, 1, 10, 60, 0, 0xE1A0, D_86B0E1A0 }, // D_86B0E1A0
-    { 0x86B0E1A4, 0x4, 1, 10, 60, 0, 0xE1A4, D_86B0E1A4 }, // D_86B0E1A4
+    { 0x86B0E188, 0x4, 1, 6, 60, 0, 0xE188, D_86B0E188 }, // D_86B0E188
+    { 0x86B0E18C, 0x4, 1, 6, 60, 0, 0xE18C, D_86B0E18C }, // D_86B0E18C
+    { 0x86B0E190, 0x4, 1, 6, 60, 0, 0xE190, D_86B0E190 }, // D_86B0E190
+    { 0x86B0E194, 0x4, 1, 6, 60, 0, 0xE194, D_86B0E194 }, // D_86B0E194
+    { 0x86B0E198, 0x4, 1, 6, 60, 0, 0xE198, D_86B0E198 }, // D_86B0E198
+    { 0x86B0E19C, 0x4, 1, 6, 60, 0, 0xE19C, D_86B0E19C }, // D_86B0E19C
+    { 0x86B0E1A0, 0x4, 1, 6, 60, 0, 0xE1A0, D_86B0E1A0 }, // D_86B0E1A0
+    { 0x86B0E1A4, 0x4, 1, 6, 60, 0, 0xE1A4, D_86B0E1A4 }, // D_86B0E1A4
     { 0x86B0E1A8, 0x648, 1608, 0, 60, 0, 0xE1A8, D_86B0E1A8 }, // D_86B0E1A8
-    { 0x86B0E7F0, 0x4, 1, 10, 60, 0, 0xE7F0, D_86B0E7F0 }, // D_86B0E7F0
-    { 0x86B0E7F4, 0x4, 1, 10, 60, 0, 0xE7F4, D_86B0E7F4 }, // D_86B0E7F4
+    { 0x86B0E7F0, 0x4, 1, 6, 60, 0, 0xE7F0, D_86B0E7F0 }, // D_86B0E7F0
+    { 0x86B0E7F4, 0x4, 1, 6, 60, 0, 0xE7F4, D_86B0E7F4 }, // D_86B0E7F4
     { 0x86B0E7F8, 0x1A4, 420, 0, 60, 0, 0xE7F8, D_86B0E7F8 }, // D_86B0E7F8
-    { 0x86B0E99C, 0x4, 1, 10, 60, 0, 0xE99C, D_86B0E99C }, // D_86B0E99C
+    { 0x86B0E99C, 0x4, 1, 6, 60, 0, 0xE99C, D_86B0E99C }, // D_86B0E99C
     { 0x86B0E9A0, 0x1C20, 7200, 0, 60, 0, 0xE9A0, D_86B0E9A0 }, // D_86B0E9A0
     { 0x86B12AD0, 0x18, 24, 0, 60, 1, 0x0, D_86B12AD0 }, // D_86B12AD0
-    { 0x86B12AE8, 0x4F90, 10184, 18, 60, 1, 0x0, D_86B12AE8 }, // D_86B12AE8
+    { 0x86B12AE8, 0x4F90, 10184, 14, 60, 1, 0x0, D_86B12AE8 }, // D_86B12AE8
     { 0x86B17A78, 0x4C0, 1216, 0, 60, 1, 0x0, D_86B17A78 }, // D_86B17A78
     { 0x86B17F48, 0x4, 4, 0, 60, 1, 0x0, D_86B17F48 }, // D_86B17F48
-    { 0x86B180D4, 0x4, 1, 10, 60, 1, 0x0, D_86B180D4 }, // D_86B180D4
-    { 0x86B180D8, 0x4, 1, 68, 60, 1, 0x0, D_86B180D8 }, // D_86B180D8
-    { 0x86B180E0, 0x4, 1, 17, 60, 1, 0x0, D_86B180E0 }, // D_86B180E0
-    { 0x86B180F8, 0x4, 1, 10, 60, 1, 0x0, D_86B180F8 }, // D_86B180F8
-    { 0x86B18108, 0x4, 1, 10, 60, 1, 0x0, D_86B18108 }, // D_86B18108
-    { 0x86B18118, 0x4, 1, 10, 60, 1, 0x0, D_86B18118 }, // D_86B18118
-    { 0x86B18128, 0x4, 1, 10, 60, 1, 0x0, D_86B18128 }, // D_86B18128
-    { 0x86B18150, 0x4, 1, 10, 60, 1, 0x0, D_86B18150 }, // D_86B18150
+    { 0x86B180D4, 0x4, 1, 6, 60, 1, 0x0, D_86B180D4 }, // D_86B180D4
+    { 0x86B180D8, 0x4, 1, 66, 60, 1, 0x0, D_86B180D8 }, // D_86B180D8
+    { 0x86B180E0, 0x4, 1, 13, 60, 1, 0x0, D_86B180E0 }, // D_86B180E0
+    { 0x86B180F8, 0x4, 1, 6, 60, 1, 0x0, D_86B180F8 }, // D_86B180F8
+    { 0x86B18108, 0x4, 1, 6, 60, 1, 0x0, D_86B18108 }, // D_86B18108
+    { 0x86B18118, 0x4, 1, 6, 60, 1, 0x0, D_86B18118 }, // D_86B18118
+    { 0x86B18128, 0x4, 1, 6, 60, 1, 0x0, D_86B18128 }, // D_86B18128
+    { 0x86B18150, 0x4, 1, 6, 60, 1, 0x0, D_86B18150 }, // D_86B18150
     { 0x86B18178, 0x4, 4, 0, 60, 1, 0x0, D_86B18178 }, // D_86B18178
-    { 0x86B1817C, 0x4, 1, 17, 60, 1, 0x0, D_86B1817C }, // D_86B1817C
-    { 0x86B18180, 0x4, 1, 17, 60, 1, 0x0, D_86B18180 }, // D_86B18180
-    { 0x86B181A8, 0x4, 1, 10, 60, 1, 0x0, D_86B181A8 }, // D_86B181A8
-    { 0x86B181C0, 0x4, 1, 17, 60, 1, 0x0, D_86B181C0 }, // D_86B181C0
+    { 0x86B1817C, 0x4, 1, 13, 60, 1, 0x0, D_86B1817C }, // D_86B1817C
+    { 0x86B18180, 0x4, 1, 13, 60, 1, 0x0, D_86B18180 }, // D_86B18180
+    { 0x86B181A8, 0x4, 1, 6, 60, 1, 0x0, D_86B181A8 }, // D_86B181A8
+    { 0x86B181C0, 0x4, 1, 13, 60, 1, 0x0, D_86B181C0 }, // D_86B181C0
     { 0x86B181C8, 0x4, 4, 0, 60, 1, 0x0, D_86B181C8 }, // D_86B181C8
-    { 0x86B181F0, 0x1C, 1, 336, 60, 1, 0x0, D_86B181F0 }, // D_86B181F0
-    { 0x86B18210, 0x4, 2, 18, 60, 1, 0x0, D_86B18210 }, // D_86B18210
-    { 0x86B18214, 0x4, 1, 10, 60, 1, 0x0, D_86B18214 }, // D_86B18214
-    { 0x86B18218, 0x4, 1, 10, 60, 1, 0x0, D_86B18218 }, // D_86B18218
+    { 0x86B181F0, 0x1C, 1, 334, 60, 1, 0x0, D_86B181F0 }, // D_86B181F0
+    { 0x86B18210, 0x4, 2, 14, 60, 1, 0x0, D_86B18210 }, // D_86B18210
+    { 0x86B18214, 0x4, 1, 6, 60, 1, 0x0, D_86B18214 }, // D_86B18214
+    { 0x86B18218, 0x4, 1, 6, 60, 1, 0x0, D_86B18218 }, // D_86B18218
     { 0x86C00320, 0x4C, 76, 0, 61, 0, 0x320, D_86C00320 }, // D_86C00320
-    { 0x86C0036C, 0xF4, 61, 10, 61, 0, 0x36C, D_86C0036C }, // D_86C0036C
+    { 0x86C0036C, 0xF4, 61, 6, 61, 0, 0x36C, D_86C0036C }, // D_86C0036C
     { 0x87C00000, 0x20, 32, 0, 45, 0, 0x0, D_87C00000 }, // D_87C00000
-    { 0x87C03CD0, 0x30, 6, 14, 45, 0, 0x3CD0, D_87C03CD0 }, // D_87C03CD0
+    { 0x87C03CD0, 0x30, 6, 10, 45, 0, 0x3CD0, D_87C03CD0 }, // D_87C03CD0
     { 0x87C03D00, 0x90, 144, 0, 45, 0, 0x3D00, D_87C03D00 }, // D_87C03D00
-    { 0x87C03D90, 0x8, 1, 62, 45, 0, 0x3D90, D_87C03D90 }, // D_87C03D90
-    { 0x87C03D98, 0x8, 1, 62, 45, 0, 0x3D98, D_87C03D98 }, // D_87C03D98
-    { 0x87C03DA0, 0x8, 1, 62, 45, 0, 0x3DA0, D_87C03DA0 }, // D_87C03DA0
-    { 0x87C03DA8, 0x8, 1, 62, 45, 0, 0x3DA8, D_87C03DA8 }, // D_87C03DA8
-    { 0x87C03DB0, 0x8, 1, 62, 45, 0, 0x3DB0, D_87C03DB0 }, // D_87C03DB0
-    { 0x87C03DB8, 0x8, 1, 62, 45, 0, 0x3DB8, D_87C03DB8 }, // D_87C03DB8
-    { 0x87C03DC0, 0x8, 1, 62, 45, 0, 0x3DC0, D_87C03DC0 }, // D_87C03DC0
-    { 0x87C03DC8, 0x8, 1, 62, 45, 0, 0x3DC8, D_87C03DC8 }, // D_87C03DC8
-    { 0x87C03DD0, 0x8, 1, 62, 45, 0, 0x3DD0, D_87C03DD0 }, // D_87C03DD0
-    { 0x87C03DD8, 0x8, 1, 62, 45, 0, 0x3DD8, D_87C03DD8 }, // D_87C03DD8
-    { 0x87C03DE0, 0x8, 1, 62, 45, 0, 0x3DE0, D_87C03DE0 }, // D_87C03DE0
-    { 0x87C03DE8, 0x8, 1, 62, 45, 0, 0x3DE8, D_87C03DE8 }, // D_87C03DE8
-    { 0x87C03DF0, 0x8, 1, 62, 45, 0, 0x3DF0, D_87C03DF0 }, // D_87C03DF0
-    { 0x87C03DF8, 0x8, 1, 62, 45, 0, 0x3DF8, D_87C03DF8 }, // D_87C03DF8
+    { 0x87C03D90, 0x8, 1, 58, 45, 0, 0x3D90, D_87C03D90 }, // D_87C03D90
+    { 0x87C03D98, 0x8, 1, 58, 45, 0, 0x3D98, D_87C03D98 }, // D_87C03D98
+    { 0x87C03DA0, 0x8, 1, 58, 45, 0, 0x3DA0, D_87C03DA0 }, // D_87C03DA0
+    { 0x87C03DA8, 0x8, 1, 58, 45, 0, 0x3DA8, D_87C03DA8 }, // D_87C03DA8
+    { 0x87C03DB0, 0x8, 1, 58, 45, 0, 0x3DB0, D_87C03DB0 }, // D_87C03DB0
+    { 0x87C03DB8, 0x8, 1, 58, 45, 0, 0x3DB8, D_87C03DB8 }, // D_87C03DB8
+    { 0x87C03DC0, 0x8, 1, 58, 45, 0, 0x3DC0, D_87C03DC0 }, // D_87C03DC0
+    { 0x87C03DC8, 0x8, 1, 58, 45, 0, 0x3DC8, D_87C03DC8 }, // D_87C03DC8
+    { 0x87C03DD0, 0x8, 1, 58, 45, 0, 0x3DD0, D_87C03DD0 }, // D_87C03DD0
+    { 0x87C03DD8, 0x8, 1, 58, 45, 0, 0x3DD8, D_87C03DD8 }, // D_87C03DD8
+    { 0x87C03DE0, 0x8, 1, 58, 45, 0, 0x3DE0, D_87C03DE0 }, // D_87C03DE0
+    { 0x87C03DE8, 0x8, 1, 58, 45, 0, 0x3DE8, D_87C03DE8 }, // D_87C03DE8
+    { 0x87C03DF0, 0x8, 1, 58, 45, 0, 0x3DF0, D_87C03DF0 }, // D_87C03DF0
+    { 0x87C03DF8, 0x8, 1, 58, 45, 0, 0x3DF8, D_87C03DF8 }, // D_87C03DF8
     { 0x87C03E00, 0xD8, 216, 0, 45, 0, 0x3E00, D_87C03E00 }, // D_87C03E00
-    { 0x87C03ED8, 0x1B0, 54, 62, 45, 0, 0x3ED8, D_87C03ED8 }, // D_87C03ED8
+    { 0x87C03ED8, 0x1B0, 54, 58, 45, 0, 0x3ED8, D_87C03ED8 }, // D_87C03ED8
     { 0x87C04088, 0x40, 64, 0, 45, 0, 0x4088, D_87C04088 }, // D_87C04088
-    { 0x87C040C8, 0xA0, 5, 268, 45, 0, 0x40C8, D_87C040C8 }, // D_87C040C8
+    { 0x87C040C8, 0xA0, 5, 266, 45, 0, 0x40C8, D_87C040C8 }, // D_87C040C8
     { 0x87C04168, 0x68, 104, 0, 45, 0, 0x4168, D_87C04168 }, // D_87C04168
-    { 0x87C04250, 0x8, 2, 19, 45, 0, 0x4250, D_87C04250 }, // D_87C04250
-    { 0x87C04258, 0x8, 1, 62, 45, 0, 0x4258, D_87C04258 }, // D_87C04258
-    { 0x87C04260, 0x8, 1, 62, 45, 0, 0x4260, D_87C04260 }, // D_87C04260
-    { 0x87C04268, 0x8, 1, 62, 45, 0, 0x4268, D_87C04268 }, // D_87C04268
+    { 0x87C04250, 0x8, 2, 15, 45, 0, 0x4250, D_87C04250 }, // D_87C04250
+    { 0x87C04258, 0x8, 1, 58, 45, 0, 0x4258, D_87C04258 }, // D_87C04258
+    { 0x87C04260, 0x8, 1, 58, 45, 0, 0x4260, D_87C04260 }, // D_87C04260
+    { 0x87C04268, 0x8, 1, 58, 45, 0, 0x4268, D_87C04268 }, // D_87C04268
     { 0x87C04270, 0x400, 1024, 0, 45, 0, 0x4270, D_87C04270 }, // D_87C04270
     { 0x87D00000, 0x20, 32, 0, 64, 0, 0x0, D_87D00000 }, // D_87D00000
-    { 0x87D007D0, 0x4, 1, 19, 64, 0, 0x7D0, D_87D007D0 }, // D_87D007D0
-    { 0x87D007D4, 0xC, 3, 19, 64, 0, 0x7D4, D_87D007D4 }, // D_87D007D4
-    { 0x87D007E0, 0x50, 20, 19, 64, 0, 0x7E0, D_87D007E0 }, // D_87D007E0
+    { 0x87D007D0, 0x4, 1, 15, 64, 0, 0x7D0, D_87D007D0 }, // D_87D007D0
+    { 0x87D007D4, 0xC, 3, 15, 64, 0, 0x7D4, D_87D007D4 }, // D_87D007D4
+    { 0x87D007E0, 0x50, 20, 15, 64, 0, 0x7E0, D_87D007E0 }, // D_87D007E0
     { 0x87E00000, 0x20, 32, 0, 62, 0, 0x0, D_87E00000 }, // D_87E00000
     { 0x87E19670, 0xCC, 204, 0, 62, 0, 0x19670, D_87E19670 }, // D_87E19670
-    { 0x87E1973C, 0x30, 12, 10, 62, 0, 0x1973C, D_87E1973C }, // D_87E1973C
-    { 0x87E1976C, 0x30, 12, 19, 62, 0, 0x1976C, D_87E1976C }, // D_87E1976C
+    { 0x87E1973C, 0x30, 12, 6, 62, 0, 0x1973C, D_87E1973C }, // D_87E1973C
+    { 0x87E1976C, 0x30, 12, 15, 62, 0, 0x1976C, D_87E1976C }, // D_87E1976C
     { 0x87E1979C, 0x64, 100, 0, 62, 0, 0x1979C, D_87E1979C }, // D_87E1979C
-    { 0x87E19800, 0x18, 6, 19, 62, 0, 0x19800, D_87E19800 }, // D_87E19800
-    { 0x87E19818, 0x18, 6, 19, 62, 0, 0x19818, D_87E19818 }, // D_87E19818
-    { 0x87E19830, 0x18, 6, 19, 62, 0, 0x19830, D_87E19830 }, // D_87E19830
+    { 0x87E19800, 0x18, 6, 15, 62, 0, 0x19800, D_87E19800 }, // D_87E19800
+    { 0x87E19818, 0x18, 6, 15, 62, 0, 0x19818, D_87E19818 }, // D_87E19818
+    { 0x87E19830, 0x18, 6, 15, 62, 0, 0x19830, D_87E19830 }, // D_87E19830
     { 0x87E19848, 0x11C, 284, 0, 62, 0, 0x19848, D_87E19848 }, // D_87E19848
-    { 0x87E19964, 0xC, 3, 10, 62, 0, 0x19964, D_87E19964 }, // D_87E19964
+    { 0x87E19964, 0xC, 3, 6, 62, 0, 0x19964, D_87E19964 }, // D_87E19964
     { 0x87E19970, 0xC4, 196, 0, 62, 0, 0x19970, D_87E19970 }, // D_87E19970
-    { 0x87E19A34, 0x10, 4, 10, 62, 0, 0x19A34, D_87E19A34 }, // D_87E19A34
-    { 0x87E19A44, 0x30, 4, 339, 62, 0, 0x19A44, D_87E19A44 }, // D_87E19A44
-    { 0x87E19A74, 0x3C, 5, 339, 62, 0, 0x19A74, D_87E19A74 }, // D_87E19A74
+    { 0x87E19A34, 0x10, 4, 6, 62, 0, 0x19A34, D_87E19A34 }, // D_87E19A34
+    { 0x87E19A44, 0x30, 4, 337, 62, 0, 0x19A44, D_87E19A44 }, // D_87E19A44
+    { 0x87E19A74, 0x3C, 5, 337, 62, 0, 0x19A74, D_87E19A74 }, // D_87E19A74
     { 0x87E19AB0, 0x9C, 156, 0, 62, 0, 0x19AB0, D_87E19AB0 }, // D_87E19AB0
     { 0x87E19B4C, 0x30, 12, 2, 62, 0, 0x19B4C, D_87E19B4C }, // D_87E19B4C
     { 0x87E19B7C, 0x30, 48, 0, 62, 0, 0x19B7C, D_87E19B7C }, // D_87E19B7C
-    { 0x87E19F64, 0x60, 12, 340, 62, 0, 0x19F64, D_87E19F64 }, // D_87E19F64
-    { 0x87E19FC4, 0x90, 12, 26, 62, 0, 0x19FC4, D_87E19FC4 }, // D_87E19FC4
-    { 0x87E1A054, 0x90, 12, 26, 62, 0, 0x1A054, D_87E1A054 }, // D_87E1A054
+    { 0x87E19F64, 0x60, 12, 338, 62, 0, 0x19F64, D_87E19F64 }, // D_87E19F64
+    { 0x87E19FC4, 0x90, 12, 22, 62, 0, 0x19FC4, D_87E19FC4 }, // D_87E19FC4
+    { 0x87E1A054, 0x90, 12, 22, 62, 0, 0x1A054, D_87E1A054 }, // D_87E1A054
     { 0x87E1A0E4, 0x90, 144, 0, 62, 0, 0x1A0E4, D_87E1A0E4 }, // D_87E1A0E4
-    { 0x87E1A174, 0xC, 3, 269, 62, 0, 0x1A174, D_87E1A174 }, // D_87E1A174
-    { 0x87E1A180, 0x3C, 30, 18, 62, 0, 0x1A180, D_87E1A180 }, // D_87E1A180
-    { 0x87E1A1BC, 0x3C, 30, 18, 62, 0, 0x1A1BC, D_87E1A1BC }, // D_87E1A1BC
-    { 0x87E1A1F8, 0x4, 1, 10, 62, 0, 0x1A1F8, D_87E1A1F8 }, // D_87E1A1F8
-    { 0x87E1A1FC, 0x4, 1, 10, 62, 0, 0x1A1FC, D_87E1A1FC }, // D_87E1A1FC
+    { 0x87E1A174, 0xC, 3, 267, 62, 0, 0x1A174, D_87E1A174 }, // D_87E1A174
+    { 0x87E1A180, 0x3C, 30, 14, 62, 0, 0x1A180, D_87E1A180 }, // D_87E1A180
+    { 0x87E1A1BC, 0x3C, 30, 14, 62, 0, 0x1A1BC, D_87E1A1BC }, // D_87E1A1BC
+    { 0x87E1A1F8, 0x4, 1, 6, 62, 0, 0x1A1F8, D_87E1A1F8 }, // D_87E1A1F8
+    { 0x87E1A1FC, 0x4, 1, 6, 62, 0, 0x1A1FC, D_87E1A1FC }, // D_87E1A1FC
     { 0x87E1A200, 0x34, 52, 0, 62, 0, 0x1A200, D_87E1A200 }, // D_87E1A200
-    { 0x87E1A234, 0xC, 3, 19, 62, 0, 0x1A234, D_87E1A234 }, // D_87E1A234
+    { 0x87E1A234, 0xC, 3, 15, 62, 0, 0x1A234, D_87E1A234 }, // D_87E1A234
     { 0x87E1A240, 0x12C, 300, 0, 62, 0, 0x1A240, D_87E1A240 }, // D_87E1A240
-    { 0x87E1A36C, 0x48, 6, 26, 62, 0, 0x1A36C, D_87E1A36C }, // D_87E1A36C
-    { 0x87E1A3B4, 0x4C, 19, 19, 62, 0, 0x1A3B4, D_87E1A3B4 }, // D_87E1A3B4
+    { 0x87E1A36C, 0x48, 6, 22, 62, 0, 0x1A36C, D_87E1A36C }, // D_87E1A36C
+    { 0x87E1A3B4, 0x4C, 19, 15, 62, 0, 0x1A3B4, D_87E1A3B4 }, // D_87E1A3B4
     { 0x87E1A400, 0x34, 52, 0, 62, 0, 0x1A400, D_87E1A400 }, // D_87E1A400
-    { 0x87E1A434, 0x30, 4, 26, 62, 0, 0x1A434, D_87E1A434 }, // D_87E1A434
-    { 0x87E1A464, 0x30, 4, 26, 62, 0, 0x1A464, D_87E1A464 }, // D_87E1A464
-    { 0x87E1A494, 0x1C, 7, 10, 62, 0, 0x1A494, D_87E1A494 }, // D_87E1A494
+    { 0x87E1A434, 0x30, 4, 22, 62, 0, 0x1A434, D_87E1A434 }, // D_87E1A434
+    { 0x87E1A464, 0x30, 4, 22, 62, 0, 0x1A464, D_87E1A464 }, // D_87E1A464
+    { 0x87E1A494, 0x1C, 7, 6, 62, 0, 0x1A494, D_87E1A494 }, // D_87E1A494
     { 0x87E1A4B0, 0x2C, 44, 0, 62, 0, 0x1A4B0, D_87E1A4B0 }, // D_87E1A4B0
-    { 0x87E1A4DC, 0x8, 2, 10, 62, 0, 0x1A4DC, D_87E1A4DC }, // D_87E1A4DC
-    { 0x87E1A4E4, 0xC8, 50, 10, 62, 0, 0x1A4E4, D_87E1A4E4 }, // D_87E1A4E4
-    { 0x87E1A5AC, 0x10, 4, 10, 62, 0, 0x1A5AC, D_87E1A5AC }, // D_87E1A5AC
-    { 0x87E1A5BC, 0x4, 1, 10, 62, 0, 0x1A5BC, D_87E1A5BC }, // D_87E1A5BC
+    { 0x87E1A4DC, 0x8, 2, 6, 62, 0, 0x1A4DC, D_87E1A4DC }, // D_87E1A4DC
+    { 0x87E1A4E4, 0xC8, 50, 6, 62, 0, 0x1A4E4, D_87E1A4E4 }, // D_87E1A4E4
+    { 0x87E1A5AC, 0x10, 4, 6, 62, 0, 0x1A5AC, D_87E1A5AC }, // D_87E1A5AC
+    { 0x87E1A5BC, 0x4, 1, 6, 62, 0, 0x1A5BC, D_87E1A5BC }, // D_87E1A5BC
     { 0x87E1A5C0, 0x18, 24, 0, 62, 0, 0x1A5C0, D_87E1A5C0 }, // D_87E1A5C0
     { 0x87E1A5E4, 0x8, 8, 0, 62, 0, 0x1A5E4, D_87E1A5E4 }, // D_87E1A5E4
-    { 0x87E1A5EC, 0x34, 13, 10, 62, 0, 0x1A5EC, D_87E1A5EC }, // D_87E1A5EC
-    { 0x87E1A620, 0x64, 25, 10, 62, 0, 0x1A620, D_87E1A620 }, // D_87E1A620
-    { 0x87E1A684, 0x64, 25, 10, 62, 0, 0x1A684, D_87E1A684 }, // D_87E1A684
-    { 0x87E1A6E8, 0x64, 25, 10, 62, 0, 0x1A6E8, D_87E1A6E8 }, // D_87E1A6E8
+    { 0x87E1A5EC, 0x34, 13, 6, 62, 0, 0x1A5EC, D_87E1A5EC }, // D_87E1A5EC
+    { 0x87E1A620, 0x64, 25, 6, 62, 0, 0x1A620, D_87E1A620 }, // D_87E1A620
+    { 0x87E1A684, 0x64, 25, 6, 62, 0, 0x1A684, D_87E1A684 }, // D_87E1A684
+    { 0x87E1A6E8, 0x64, 25, 6, 62, 0, 0x1A6E8, D_87E1A6E8 }, // D_87E1A6E8
     { 0x87E1A74C, 0x20, 8, 2, 62, 0, 0x1A74C, D_87E1A74C }, // D_87E1A74C
     { 0x87E1A76C, 0x18, 6, 2, 62, 0, 0x1A76C, D_87E1A76C }, // D_87E1A76C
     { 0x87E1A784, 0x14, 5, 2, 62, 0, 0x1A784, D_87E1A784 }, // D_87E1A784
     { 0x87E1A798, 0x24, 9, 2, 62, 0, 0x1A798, D_87E1A798 }, // D_87E1A798
-    { 0x87E1A800, 0x1C, 7, 10, 62, 0, 0x1A800, D_87E1A800 }, // D_87E1A800
-    { 0x87E1A81C, 0x1C, 7, 10, 62, 0, 0x1A81C, D_87E1A81C }, // D_87E1A81C
+    { 0x87E1A800, 0x1C, 7, 6, 62, 0, 0x1A800, D_87E1A800 }, // D_87E1A800
+    { 0x87E1A81C, 0x1C, 7, 6, 62, 0, 0x1A81C, D_87E1A81C }, // D_87E1A81C
     { 0x87E1A870, 0x30, 48, 0, 62, 0, 0x1A870, D_87E1A870 }, // D_87E1A870
-    { 0x87E1A8A0, 0x1C, 7, 10, 62, 0, 0x1A8A0, D_87E1A8A0 }, // D_87E1A8A0
-    { 0x87E1A8BC, 0x1C, 7, 10, 62, 0, 0x1A8BC, D_87E1A8BC }, // D_87E1A8BC
-    { 0x87E1A988, 0x18, 6, 10, 62, 0, 0x1A988, D_87E1A988 }, // D_87E1A988
-    { 0x87E1A9A0, 0x1C, 7, 10, 62, 0, 0x1A9A0, D_87E1A9A0 }, // D_87E1A9A0
-    { 0x87E1A9BC, 0x1C, 7, 10, 62, 0, 0x1A9BC, D_87E1A9BC }, // D_87E1A9BC
+    { 0x87E1A8A0, 0x1C, 7, 6, 62, 0, 0x1A8A0, D_87E1A8A0 }, // D_87E1A8A0
+    { 0x87E1A8BC, 0x1C, 7, 6, 62, 0, 0x1A8BC, D_87E1A8BC }, // D_87E1A8BC
+    { 0x87E1A988, 0x18, 6, 6, 62, 0, 0x1A988, D_87E1A988 }, // D_87E1A988
+    { 0x87E1A9A0, 0x1C, 7, 6, 62, 0, 0x1A9A0, D_87E1A9A0 }, // D_87E1A9A0
+    { 0x87E1A9BC, 0x1C, 7, 6, 62, 0, 0x1A9BC, D_87E1A9BC }, // D_87E1A9BC
     { 0x87E1AA10, 0x3C, 60, 0, 62, 0, 0x1AA10, D_87E1AA10 }, // D_87E1AA10
-    { 0x87E1AA4C, 0x34, 13, 10, 62, 0, 0x1AA4C, D_87E1AA4C }, // D_87E1AA4C
+    { 0x87E1AA4C, 0x34, 13, 6, 62, 0, 0x1AA4C, D_87E1AA4C }, // D_87E1AA4C
     { 0x87E1AA80, 0x60, 96, 0, 62, 0, 0x1AA80, D_87E1AA80 }, // D_87E1AA80
-    { 0x87E1AAE0, 0x34, 13, 10, 62, 0, 0x1AAE0, D_87E1AAE0 }, // D_87E1AAE0
-    { 0x87E1AB14, 0x1C, 7, 10, 62, 0, 0x1AB14, D_87E1AB14 }, // D_87E1AB14
+    { 0x87E1AAE0, 0x34, 13, 6, 62, 0, 0x1AAE0, D_87E1AAE0 }, // D_87E1AAE0
+    { 0x87E1AB14, 0x1C, 7, 6, 62, 0, 0x1AB14, D_87E1AB14 }, // D_87E1AB14
     { 0x87E1AB30, 0x34, 52, 0, 62, 0, 0x1AB30, D_87E1AB30 }, // D_87E1AB30
     { 0x87E1AB64, 0x60, 24, 2, 62, 0, 0x1AB64, D_87E1AB64 }, // D_87E1AB64
     { 0x87E1ABC4, 0x60, 24, 2, 62, 0, 0x1ABC4, D_87E1ABC4 }, // D_87E1ABC4
     { 0x87E1AC24, 0x7C, 124, 0, 62, 0, 0x1AC24, D_87E1AC24 }, // D_87E1AC24
-    { 0x87E1ACA0, 0x40, 16, 10, 62, 0, 0x1ACA0, D_87E1ACA0 }, // D_87E1ACA0
+    { 0x87E1ACA0, 0x40, 16, 6, 62, 0, 0x1ACA0, D_87E1ACA0 }, // D_87E1ACA0
     { 0x87E1ACE0, 0x68, 104, 0, 62, 0, 0x1ACE0, D_87E1ACE0 }, // D_87E1ACE0
     { 0x87E1AD88, 0x20, 32, 0, 62, 0, 0x1AD88, D_87E1AD88 }, // D_87E1AD88
-    { 0x87E1ADA8, 0x18, 6, 10, 62, 0, 0x1ADA8, D_87E1ADA8 }, // D_87E1ADA8
-    { 0x87E1ADC0, 0x3A8, 18, 341, 62, 0, 0x1ADC0, D_87E1ADC0 }, // D_87E1ADC0
-    { 0x87E1B168, 0x48, 18, 19, 62, 0, 0x1B168, D_87E1B168 }, // D_87E1B168
+    { 0x87E1ADA8, 0x18, 6, 6, 62, 0, 0x1ADA8, D_87E1ADA8 }, // D_87E1ADA8
+    { 0x87E1ADC0, 0x3A8, 18, 339, 62, 0, 0x1ADC0, D_87E1ADC0 }, // D_87E1ADC0
+    { 0x87E1B168, 0x48, 18, 15, 62, 0, 0x1B168, D_87E1B168 }, // D_87E1B168
     { 0x87E1B1B0, 0x194, 404, 0, 62, 0, 0x1B1B0, D_87E1B1B0 }, // D_87E1B1B0
-    { 0x87E1B344, 0x60, 8, 26, 62, 0, 0x1B344, D_87E1B344 }, // D_87E1B344
-    { 0x87E1B3A4, 0x10, 4, 10, 62, 0, 0x1B3A4, D_87E1B3A4 }, // D_87E1B3A4
-    { 0x87E1B3B4, 0x10, 4, 10, 62, 0, 0x1B3B4, D_87E1B3B4 }, // D_87E1B3B4
-    { 0x87E1B3C4, 0x10, 4, 10, 62, 0, 0x1B3C4, D_87E1B3C4 }, // D_87E1B3C4
-    { 0x87E1B3D4, 0x10, 4, 10, 62, 0, 0x1B3D4, D_87E1B3D4 }, // D_87E1B3D4
-    { 0x87E1B3E4, 0x10, 4, 10, 62, 0, 0x1B3E4, D_87E1B3E4 }, // D_87E1B3E4
-    { 0x87E1B3F4, 0x10, 4, 10, 62, 0, 0x1B3F4, D_87E1B3F4 }, // D_87E1B3F4
-    { 0x87E1B404, 0xC, 3, 10, 62, 0, 0x1B404, D_87E1B404 }, // D_87E1B404
-    { 0x87E1B410, 0x34, 13, 10, 62, 0, 0x1B410, D_87E1B410 }, // D_87E1B410
-    { 0x87E1B444, 0x24, 3, 342, 62, 0, 0x1B444, D_87E1B444 }, // D_87E1B444
-    { 0x87E1B468, 0x228, 138, 10, 62, 0, 0x1B468, D_87E1B468 }, // D_87E1B468
-    { 0x87E1B690, 0x2F0, 188, 19, 62, 0, 0x1B690, D_87E1B690 }, // D_87E1B690
+    { 0x87E1B344, 0x60, 8, 22, 62, 0, 0x1B344, D_87E1B344 }, // D_87E1B344
+    { 0x87E1B3A4, 0x10, 4, 6, 62, 0, 0x1B3A4, D_87E1B3A4 }, // D_87E1B3A4
+    { 0x87E1B3B4, 0x10, 4, 6, 62, 0, 0x1B3B4, D_87E1B3B4 }, // D_87E1B3B4
+    { 0x87E1B3C4, 0x10, 4, 6, 62, 0, 0x1B3C4, D_87E1B3C4 }, // D_87E1B3C4
+    { 0x87E1B3D4, 0x10, 4, 6, 62, 0, 0x1B3D4, D_87E1B3D4 }, // D_87E1B3D4
+    { 0x87E1B3E4, 0x10, 4, 6, 62, 0, 0x1B3E4, D_87E1B3E4 }, // D_87E1B3E4
+    { 0x87E1B3F4, 0x10, 4, 6, 62, 0, 0x1B3F4, D_87E1B3F4 }, // D_87E1B3F4
+    { 0x87E1B404, 0xC, 3, 6, 62, 0, 0x1B404, D_87E1B404 }, // D_87E1B404
+    { 0x87E1B410, 0x34, 13, 6, 62, 0, 0x1B410, D_87E1B410 }, // D_87E1B410
+    { 0x87E1B444, 0x24, 3, 340, 62, 0, 0x1B444, D_87E1B444 }, // D_87E1B444
+    { 0x87E1B468, 0x228, 138, 6, 62, 0, 0x1B468, D_87E1B468 }, // D_87E1B468
+    { 0x87E1B690, 0x2F0, 188, 15, 62, 0, 0x1B690, D_87E1B690 }, // D_87E1B690
     { 0x87E1B980, 0xA0, 160, 0, 62, 0, 0x1B980, D_87E1B980 }, // D_87E1B980
-    { 0x87E1BA20, 0x8, 2, 17, 62, 0, 0x1BA20, D_87E1BA20 }, // D_87E1BA20
+    { 0x87E1BA20, 0x8, 2, 13, 62, 0, 0x1BA20, D_87E1BA20 }, // D_87E1BA20
     { 0x87E1BA28, 0x3128, 12584, 0, 62, 0, 0x1BA28, D_87E1BA28 }, // D_87E1BA28
-    { 0x87E1EB50, 0x10, 4, 15, 62, 0, 0x1EB50, D_87E1EB50 }, // D_87E1EB50
+    { 0x87E1EB50, 0x10, 4, 11, 62, 0, 0x1EB50, D_87E1EB50 }, // D_87E1EB50
     { 0x87E1EB60, 0x18, 24, 0, 62, 0, 0x1EB60, D_87E1EB60 }, // D_87E1EB60
-    { 0x87E1EB78, 0x8, 2, 15, 62, 0, 0x1EB78, D_87E1EB78 }, // D_87E1EB78
-    { 0x87E1EB80, 0x10, 4, 15, 62, 0, 0x1EB80, D_87E1EB80 }, // D_87E1EB80
-    { 0x87E1EB90, 0x10, 4, 15, 62, 0, 0x1EB90, D_87E1EB90 }, // D_87E1EB90
+    { 0x87E1EB78, 0x8, 2, 11, 62, 0, 0x1EB78, D_87E1EB78 }, // D_87E1EB78
+    { 0x87E1EB80, 0x10, 4, 11, 62, 0, 0x1EB80, D_87E1EB80 }, // D_87E1EB80
+    { 0x87E1EB90, 0x10, 4, 11, 62, 0, 0x1EB90, D_87E1EB90 }, // D_87E1EB90
     { 0x87E1EBA0, 0x18, 24, 0, 62, 0, 0x1EBA0, D_87E1EBA0 }, // D_87E1EBA0
     { 0x87E1EBB8, 0x8, 2, 2, 62, 0, 0x1EBB8, D_87E1EBB8 }, // D_87E1EBB8
     { 0x87E1EBC0, 0x18, 24, 0, 62, 0, 0x1EBC0, D_87E1EBC0 }, // D_87E1EBC0
-    { 0x87E1EBD8, 0x8, 2, 17, 62, 0, 0x1EBD8, D_87E1EBD8 }, // D_87E1EBD8
+    { 0x87E1EBD8, 0x8, 2, 13, 62, 0, 0x1EBD8, D_87E1EBD8 }, // D_87E1EBD8
     { 0x87E1EBE0, 0xA8, 168, 0, 62, 0, 0x1EBE0, D_87E1EBE0 }, // D_87E1EBE0
-    { 0x87E1EC88, 0x8, 2, 15, 62, 0, 0x1EC88, D_87E1EC88 }, // D_87E1EC88
-    { 0x87E1EC90, 0x670, 412, 343, 62, 0, 0x1EC90, D_87E1EC90 }, // D_87E1EC90
+    { 0x87E1EC88, 0x8, 2, 11, 62, 0, 0x1EC88, D_87E1EC88 }, // D_87E1EC88
+    { 0x87E1EC90, 0x670, 412, 341, 62, 0, 0x1EC90, D_87E1EC90 }, // D_87E1EC90
     { 0x87F00000, 0x20, 32, 0, 63, 0, 0x0, D_87F00000 }, // D_87F00000
     { 0x87F0F530, 0xBC, 188, 0, 63, 0, 0xF530, D_87F0F530 }, // D_87F0F530
-    { 0x87F0F5EC, 0x14, 5, 10, 63, 0, 0xF5EC, D_87F0F5EC }, // D_87F0F5EC
+    { 0x87F0F5EC, 0x14, 5, 6, 63, 0, 0xF5EC, D_87F0F5EC }, // D_87F0F5EC
     { 0x87F0F620, 0x20, 32, 0, 63, 0, 0xF620, D_87F0F620 }, // D_87F0F620
-    { 0x87F0F640, 0x10, 4, 10, 63, 0, 0xF640, D_87F0F640 }, // D_87F0F640
-    { 0x87F0F650, 0x10, 4, 10, 63, 0, 0xF650, D_87F0F650 }, // D_87F0F650
+    { 0x87F0F640, 0x10, 4, 6, 63, 0, 0xF640, D_87F0F640 }, // D_87F0F640
+    { 0x87F0F650, 0x10, 4, 6, 63, 0, 0xF650, D_87F0F650 }, // D_87F0F650
     { 0x87F0F660, 0x20, 32, 0, 63, 0, 0xF660, D_87F0F660 }, // D_87F0F660
-    { 0x87F0F6C0, 0x68, 13, 14, 63, 0, 0xF6C0, D_87F0F6C0 }, // D_87F0F6C0
+    { 0x87F0F6C0, 0x68, 13, 10, 63, 0, 0xF6C0, D_87F0F6C0 }, // D_87F0F6C0
     { 0x87F0F728, 0x38, 56, 0, 63, 0, 0xF728, D_87F0F728 }, // D_87F0F728
-    { 0x87F0F7A0, 0x68, 13, 14, 63, 0, 0xF7A0, D_87F0F7A0 }, // D_87F0F7A0
+    { 0x87F0F7A0, 0x68, 13, 10, 63, 0, 0xF7A0, D_87F0F7A0 }, // D_87F0F7A0
     { 0x87F0F808, 0x38, 56, 0, 63, 0, 0xF808, D_87F0F808 }, // D_87F0F808
-    { 0x87F0F880, 0x68, 13, 14, 63, 0, 0xF880, D_87F0F880 }, // D_87F0F880
+    { 0x87F0F880, 0x68, 13, 10, 63, 0, 0xF880, D_87F0F880 }, // D_87F0F880
     { 0x87F0F8E8, 0x38, 56, 0, 63, 0, 0xF8E8, D_87F0F8E8 }, // D_87F0F8E8
-    { 0x87F0F960, 0x68, 13, 14, 63, 0, 0xF960, D_87F0F960 }, // D_87F0F960
+    { 0x87F0F960, 0x68, 13, 10, 63, 0, 0xF960, D_87F0F960 }, // D_87F0F960
     { 0x87F0F9C8, 0x38, 56, 0, 63, 0, 0xF9C8, D_87F0F9C8 }, // D_87F0F9C8
-    { 0x87F0FA40, 0x68, 13, 14, 63, 0, 0xFA40, D_87F0FA40 }, // D_87F0FA40
+    { 0x87F0FA40, 0x68, 13, 10, 63, 0, 0xFA40, D_87F0FA40 }, // D_87F0FA40
     { 0x87F0FAA8, 0x38, 56, 0, 63, 0, 0xFAA8, D_87F0FAA8 }, // D_87F0FAA8
-    { 0x87F0FAE0, 0x4, 1, 10, 63, 0, 0xFAE0, D_87F0FAE0 }, // D_87F0FAE0
-    { 0x87F0FAE4, 0x24, 9, 10, 63, 0, 0xFAE4, D_87F0FAE4 }, // D_87F0FAE4
-    { 0x87F0FB08, 0x4, 1, 10, 63, 0, 0xFB08, D_87F0FB08 }, // D_87F0FB08
-    { 0x87F0FB0C, 0x20, 8, 10, 63, 0, 0xFB0C, D_87F0FB0C }, // D_87F0FB0C
+    { 0x87F0FAE0, 0x4, 1, 6, 63, 0, 0xFAE0, D_87F0FAE0 }, // D_87F0FAE0
+    { 0x87F0FAE4, 0x24, 9, 6, 63, 0, 0xFAE4, D_87F0FAE4 }, // D_87F0FAE4
+    { 0x87F0FB08, 0x4, 1, 6, 63, 0, 0xFB08, D_87F0FB08 }, // D_87F0FB08
+    { 0x87F0FB0C, 0x20, 8, 6, 63, 0, 0xFB0C, D_87F0FB0C }, // D_87F0FB0C
     { 0x87F0FB2C, 0x9C, 156, 0, 63, 0, 0xFB2C, D_87F0FB2C }, // D_87F0FB2C
-    { 0x87F0FBC8, 0xA0, 20, 14, 63, 0, 0xFBC8, D_87F0FBC8 }, // D_87F0FBC8
-    { 0x87F10CD0, 0x30, 12, 10, 63, 0, 0x10CD0, D_87F10CD0 }, // D_87F10CD0
+    { 0x87F0FBC8, 0xA0, 20, 10, 63, 0, 0xFBC8, D_87F0FBC8 }, // D_87F0FBC8
+    { 0x87F10CD0, 0x30, 12, 6, 63, 0, 0x10CD0, D_87F10CD0 }, // D_87F10CD0
     { 0x87F10D00, 0x6C, 27, 2, 63, 0, 0x10D00, D_87F10D00 }, // D_87F10D00
     { 0x87F10D6C, 0x8, 2, 2, 63, 0, 0x10D6C, D_87F10D6C }, // D_87F10D6C
     { 0x87F10D74, 0x8, 2, 2, 63, 0, 0x10D74, D_87F10D74 }, // D_87F10D74
@@ -10482,95 +10419,95 @@ const LiftSym gLiftSyms[] = {
     { 0x87F11148, 0x8, 2, 2, 63, 0, 0x11148, D_87F11148 }, // D_87F11148
     { 0x87F11164, 0x8, 2, 2, 63, 0, 0x11164, D_87F11164 }, // D_87F11164
     { 0x87F11180, 0x10, 4, 2, 63, 0, 0x11180, D_87F11180 }, // D_87F11180
-    { 0x87F11190, 0x60, 12, 14, 63, 0, 0x11190, D_87F11190 }, // D_87F11190
+    { 0x87F11190, 0x60, 12, 10, 63, 0, 0x11190, D_87F11190 }, // D_87F11190
     { 0x87F1121C, 0x8, 8, 0, 63, 0, 0x1121C, D_87F1121C }, // D_87F1121C
     { 0x87F11234, 0x8, 8, 0, 63, 0, 0x11234, D_87F11234 }, // D_87F11234
     { 0x87F11298, 0x8, 8, 0, 63, 0, 0x11298, D_87F11298 }, // D_87F11298
     { 0x87F112B0, 0xD0, 208, 0, 63, 0, 0x112B0, D_87F112B0 }, // D_87F112B0
-    { 0x87F11380, 0x50, 10, 14, 63, 0, 0x11380, D_87F11380 }, // D_87F11380
+    { 0x87F11380, 0x50, 10, 10, 63, 0, 0x11380, D_87F11380 }, // D_87F11380
     { 0x87F113D0, 0x60, 96, 0, 63, 0, 0x113D0, D_87F113D0 }, // D_87F113D0
-    { 0x87F11430, 0x4, 1, 10, 63, 0, 0x11430, D_87F11430 }, // D_87F11430
-    { 0x87F11434, 0x4, 1, 10, 63, 0, 0x11434, D_87F11434 }, // D_87F11434
-    { 0x87F11438, 0x4, 1, 19, 63, 0, 0x11438, D_87F11438 }, // D_87F11438
-    { 0x87F1143C, 0x4, 1, 19, 63, 0, 0x1143C, D_87F1143C }, // D_87F1143C
-    { 0x87F11440, 0x4, 1, 19, 63, 0, 0x11440, D_87F11440 }, // D_87F11440
-    { 0x87F11444, 0x4, 1, 19, 63, 0, 0x11444, D_87F11444 }, // D_87F11444
-    { 0x87F11448, 0x4, 1, 19, 63, 0, 0x11448, D_87F11448 }, // D_87F11448
-    { 0x87F1144C, 0x4, 1, 19, 63, 0, 0x1144C, D_87F1144C }, // D_87F1144C
-    { 0x87F11450, 0x10, 4, 19, 63, 0, 0x11450, D_87F11450 }, // D_87F11450
-    { 0x87F11460, 0x10, 4, 19, 63, 0, 0x11460, D_87F11460 }, // D_87F11460
-    { 0x87F11470, 0x10, 4, 19, 63, 0, 0x11470, D_87F11470 }, // D_87F11470
-    { 0x87F11480, 0x4, 1, 19, 63, 0, 0x11480, D_87F11480 }, // D_87F11480
-    { 0x87F11484, 0xC, 3, 19, 63, 0, 0x11484, D_87F11484 }, // D_87F11484
+    { 0x87F11430, 0x4, 1, 6, 63, 0, 0x11430, D_87F11430 }, // D_87F11430
+    { 0x87F11434, 0x4, 1, 6, 63, 0, 0x11434, D_87F11434 }, // D_87F11434
+    { 0x87F11438, 0x4, 1, 15, 63, 0, 0x11438, D_87F11438 }, // D_87F11438
+    { 0x87F1143C, 0x4, 1, 15, 63, 0, 0x1143C, D_87F1143C }, // D_87F1143C
+    { 0x87F11440, 0x4, 1, 15, 63, 0, 0x11440, D_87F11440 }, // D_87F11440
+    { 0x87F11444, 0x4, 1, 15, 63, 0, 0x11444, D_87F11444 }, // D_87F11444
+    { 0x87F11448, 0x4, 1, 15, 63, 0, 0x11448, D_87F11448 }, // D_87F11448
+    { 0x87F1144C, 0x4, 1, 15, 63, 0, 0x1144C, D_87F1144C }, // D_87F1144C
+    { 0x87F11450, 0x10, 4, 15, 63, 0, 0x11450, D_87F11450 }, // D_87F11450
+    { 0x87F11460, 0x10, 4, 15, 63, 0, 0x11460, D_87F11460 }, // D_87F11460
+    { 0x87F11470, 0x10, 4, 15, 63, 0, 0x11470, D_87F11470 }, // D_87F11470
+    { 0x87F11480, 0x4, 1, 15, 63, 0, 0x11480, D_87F11480 }, // D_87F11480
+    { 0x87F11484, 0xC, 3, 15, 63, 0, 0x11484, D_87F11484 }, // D_87F11484
     { 0x87F11530, 0x1A0, 416, 0, 63, 0, 0x11530, D_87F11530 }, // D_87F11530
-    { 0x87F116D0, 0x4, 1, 19, 63, 0, 0x116D0, D_87F116D0 }, // D_87F116D0
-    { 0x87F116D4, 0x4, 1, 19, 63, 0, 0x116D4, D_87F116D4 }, // D_87F116D4
-    { 0x87F116D8, 0x4, 1, 19, 63, 0, 0x116D8, D_87F116D8 }, // D_87F116D8
-    { 0x87F116DC, 0x4, 1, 19, 63, 0, 0x116DC, D_87F116DC }, // D_87F116DC
-    { 0x87F116E0, 0x4, 1, 19, 63, 0, 0x116E0, D_87F116E0 }, // D_87F116E0
-    { 0x87F116E4, 0x4, 1, 19, 63, 0, 0x116E4, D_87F116E4 }, // D_87F116E4
-    { 0x87F116E8, 0x4, 1, 19, 63, 0, 0x116E8, D_87F116E8 }, // D_87F116E8
-    { 0x87F116EC, 0x4, 1, 19, 63, 0, 0x116EC, D_87F116EC }, // D_87F116EC
-    { 0x87F116F0, 0x4, 1, 19, 63, 0, 0x116F0, D_87F116F0 }, // D_87F116F0
-    { 0x87F116F4, 0x4, 1, 19, 63, 0, 0x116F4, D_87F116F4 }, // D_87F116F4
-    { 0x87F116F8, 0x4, 1, 19, 63, 0, 0x116F8, D_87F116F8 }, // D_87F116F8
-    { 0x87F116FC, 0x4, 1, 19, 63, 0, 0x116FC, D_87F116FC }, // D_87F116FC
-    { 0x87F11700, 0x4, 1, 19, 63, 0, 0x11700, D_87F11700 }, // D_87F11700
-    { 0x87F11704, 0xC, 3, 19, 63, 0, 0x11704, D_87F11704 }, // D_87F11704
-    { 0x87F11710, 0x4, 1, 19, 63, 0, 0x11710, D_87F11710 }, // D_87F11710
-    { 0x87F11714, 0x4, 1, 19, 63, 0, 0x11714, D_87F11714 }, // D_87F11714
-    { 0x87F11718, 0x4, 1, 19, 63, 0, 0x11718, D_87F11718 }, // D_87F11718
-    { 0x87F1171C, 0x4, 1, 19, 63, 0, 0x1171C, D_87F1171C }, // D_87F1171C
-    { 0x87F11720, 0x4, 1, 19, 63, 0, 0x11720, D_87F11720 }, // D_87F11720
-    { 0x87F11724, 0x4, 1, 19, 63, 0, 0x11724, D_87F11724 }, // D_87F11724
-    { 0x87F11728, 0x8, 2, 19, 63, 0, 0x11728, D_87F11728 }, // D_87F11728
-    { 0x87F11730, 0x8, 1, 62, 63, 0, 0x11730, D_87F11730 }, // D_87F11730
-    { 0x87F11738, 0x8, 1, 62, 63, 0, 0x11738, D_87F11738 }, // D_87F11738
-    { 0x87F11740, 0x10, 4, 19, 63, 0, 0x11740, D_87F11740 }, // D_87F11740
+    { 0x87F116D0, 0x4, 1, 15, 63, 0, 0x116D0, D_87F116D0 }, // D_87F116D0
+    { 0x87F116D4, 0x4, 1, 15, 63, 0, 0x116D4, D_87F116D4 }, // D_87F116D4
+    { 0x87F116D8, 0x4, 1, 15, 63, 0, 0x116D8, D_87F116D8 }, // D_87F116D8
+    { 0x87F116DC, 0x4, 1, 15, 63, 0, 0x116DC, D_87F116DC }, // D_87F116DC
+    { 0x87F116E0, 0x4, 1, 15, 63, 0, 0x116E0, D_87F116E0 }, // D_87F116E0
+    { 0x87F116E4, 0x4, 1, 15, 63, 0, 0x116E4, D_87F116E4 }, // D_87F116E4
+    { 0x87F116E8, 0x4, 1, 15, 63, 0, 0x116E8, D_87F116E8 }, // D_87F116E8
+    { 0x87F116EC, 0x4, 1, 15, 63, 0, 0x116EC, D_87F116EC }, // D_87F116EC
+    { 0x87F116F0, 0x4, 1, 15, 63, 0, 0x116F0, D_87F116F0 }, // D_87F116F0
+    { 0x87F116F4, 0x4, 1, 15, 63, 0, 0x116F4, D_87F116F4 }, // D_87F116F4
+    { 0x87F116F8, 0x4, 1, 15, 63, 0, 0x116F8, D_87F116F8 }, // D_87F116F8
+    { 0x87F116FC, 0x4, 1, 15, 63, 0, 0x116FC, D_87F116FC }, // D_87F116FC
+    { 0x87F11700, 0x4, 1, 15, 63, 0, 0x11700, D_87F11700 }, // D_87F11700
+    { 0x87F11704, 0xC, 3, 15, 63, 0, 0x11704, D_87F11704 }, // D_87F11704
+    { 0x87F11710, 0x4, 1, 15, 63, 0, 0x11710, D_87F11710 }, // D_87F11710
+    { 0x87F11714, 0x4, 1, 15, 63, 0, 0x11714, D_87F11714 }, // D_87F11714
+    { 0x87F11718, 0x4, 1, 15, 63, 0, 0x11718, D_87F11718 }, // D_87F11718
+    { 0x87F1171C, 0x4, 1, 15, 63, 0, 0x1171C, D_87F1171C }, // D_87F1171C
+    { 0x87F11720, 0x4, 1, 15, 63, 0, 0x11720, D_87F11720 }, // D_87F11720
+    { 0x87F11724, 0x4, 1, 15, 63, 0, 0x11724, D_87F11724 }, // D_87F11724
+    { 0x87F11728, 0x8, 2, 15, 63, 0, 0x11728, D_87F11728 }, // D_87F11728
+    { 0x87F11730, 0x8, 1, 58, 63, 0, 0x11730, D_87F11730 }, // D_87F11730
+    { 0x87F11738, 0x8, 1, 58, 63, 0, 0x11738, D_87F11738 }, // D_87F11738
+    { 0x87F11740, 0x10, 4, 15, 63, 0, 0x11740, D_87F11740 }, // D_87F11740
     { 0x87F11750, 0x18, 24, 0, 63, 0, 0x11750, D_87F11750 }, // D_87F11750
-    { 0x87F11768, 0x8, 2, 200, 63, 0, 0x11768, D_87F11768 }, // D_87F11768
+    { 0x87F11768, 0x8, 2, 198, 63, 0, 0x11768, D_87F11768 }, // D_87F11768
     { 0x87F11770, 0x210, 528, 0, 63, 0, 0x11770, D_87F11770 }, // D_87F11770
-    { 0x87F11980, 0x8, 2, 17, 63, 0, 0x11980, D_87F11980 }, // D_87F11980
+    { 0x87F11980, 0x8, 2, 13, 63, 0, 0x11980, D_87F11980 }, // D_87F11980
     { 0x87F11988, 0x60, 96, 0, 63, 0, 0x11988, D_87F11988 }, // D_87F11988
-    { 0x87F119E8, 0x4, 1, 19, 63, 0, 0x119E8, D_87F119E8 }, // D_87F119E8
-    { 0x87F119EC, 0x4, 1, 19, 63, 0, 0x119EC, D_87F119EC }, // D_87F119EC
-    { 0x87F119F0, 0x4, 1, 10, 63, 0, 0x119F0, D_87F119F0 }, // D_87F119F0
-    { 0x87F119F4, 0x4, 1, 10, 63, 0, 0x119F4, D_87F119F4 }, // D_87F119F4
-    { 0x87F119F8, 0x8, 2, 10, 63, 0, 0x119F8, D_87F119F8 }, // D_87F119F8
+    { 0x87F119E8, 0x4, 1, 15, 63, 0, 0x119E8, D_87F119E8 }, // D_87F119E8
+    { 0x87F119EC, 0x4, 1, 15, 63, 0, 0x119EC, D_87F119EC }, // D_87F119EC
+    { 0x87F119F0, 0x4, 1, 6, 63, 0, 0x119F0, D_87F119F0 }, // D_87F119F0
+    { 0x87F119F4, 0x4, 1, 6, 63, 0, 0x119F4, D_87F119F4 }, // D_87F119F4
+    { 0x87F119F8, 0x8, 2, 6, 63, 0, 0x119F8, D_87F119F8 }, // D_87F119F8
     { 0x87F11A00, 0x1750, 5968, 0, 63, 0, 0x11A00, D_87F11A00 }, // D_87F11A00
     { 0x87F13BD8, 0x4, 4, 0, 63, 1, 0x0, D_87F13BD8 }, // D_87F13BD8
     { 0x87F15B70, 0x4, 4, 0, 63, 1, 0x0, D_87F15B70 }, // D_87F15B70
-    { 0x87F15B88, 0x4, 1, 17, 63, 1, 0x0, D_87F15B88 }, // D_87F15B88
-    { 0x87F15B90, 0x4, 1, 17, 63, 1, 0x0, D_87F15B90 }, // D_87F15B90
+    { 0x87F15B88, 0x4, 1, 13, 63, 1, 0x0, D_87F15B88 }, // D_87F15B88
+    { 0x87F15B90, 0x4, 1, 13, 63, 1, 0x0, D_87F15B90 }, // D_87F15B90
     { 0x87F15B98, 0x4, 4, 0, 63, 1, 0x0, D_87F15B98 }, // D_87F15B98
     { 0x87F15BB0, 0x4, 4, 0, 63, 1, 0x0, D_87F15BB0 }, // D_87F15BB0
     { 0x87F15BB8, 0x4, 1, 2, 63, 1, 0x0, D_87F15BB8 }, // D_87F15BB8
     { 0x88000000, 0x20, 32, 0, 24, 0, 0x0, D_88000000 }, // D_88000000
-    { 0x88005FA0, 0x3, 1, 179, 24, 0, 0x5FA0, D_88005FA0 }, // D_88005FA0
+    { 0x88005FA0, 0x3, 1, 177, 24, 0, 0x5FA0, D_88005FA0 }, // D_88005FA0
     { 0x88005FA4, 0x64, 100, 0, 24, 0, 0x5FA4, D_88005FA4 }, // D_88005FA4
-    { 0x88006020, 0x8, 1, 181, 24, 0, 0x6020, D_88006020 }, // D_88006020
+    { 0x88006020, 0x8, 1, 179, 24, 0, 0x6020, D_88006020 }, // D_88006020
     { 0x88006028, 0x8, 8, 0, 24, 0, 0x6028, D_88006028 }, // D_88006028
-    { 0x88006030, 0x830, 262, 14, 24, 0, 0x6030, D_88006030 }, // D_88006030
-    { 0x88006860, 0x8, 2, 10, 24, 0, 0x6860, D_88006860 }, // D_88006860
+    { 0x88006030, 0x830, 262, 10, 24, 0, 0x6030, D_88006030 }, // D_88006030
+    { 0x88006860, 0x8, 2, 6, 24, 0, 0x6860, D_88006860 }, // D_88006860
     { 0x88006868, 0xC28, 3112, 0, 24, 0, 0x6868, D_88006868 }, // D_88006868
-    { 0x8800ECC0, 0x4, 1, 15, 24, 1, 0x0, D_8800ECC0 }, // D_8800ECC0
-    { 0x8800ECC4, 0x4, 1, 15, 24, 1, 0x0, D_8800ECC4 }, // D_8800ECC4
-    { 0x8800ECC8, 0x4, 1, 17, 24, 1, 0x0, D_8800ECC8 }, // D_8800ECC8
-    { 0x8800ECCC, 0x4, 1, 10, 24, 1, 0x0, D_8800ECCC }, // D_8800ECCC
-    { 0x8800ECD0, 0x4, 1, 10, 24, 1, 0x0, D_8800ECD0 }, // D_8800ECD0
-    { 0x8800ECD4, 0x4, 1, 10, 24, 1, 0x0, D_8800ECD4 }, // D_8800ECD4
-    { 0x8800ECD8, 0x4, 1, 10, 24, 1, 0x0, D_8800ECD8 }, // D_8800ECD8
-    { 0x8800ECDC, 0x4, 1, 10, 24, 1, 0x0, D_8800ECDC }, // D_8800ECDC
-    { 0x8800ECE0, 0x4, 1, 10, 24, 1, 0x0, D_8800ECE0 }, // D_8800ECE0
-    { 0x8800ECE4, 0x4, 1, 10, 24, 1, 0x0, D_8800ECE4 }, // D_8800ECE4
-    { 0x8800ECE8, 0x4, 1, 10, 24, 1, 0x0, D_8800ECE8 }, // D_8800ECE8
-    { 0x8800ECEC, 0x4, 1, 10, 24, 1, 0x0, D_8800ECEC }, // D_8800ECEC
-    { 0x8800ECF0, 0x4, 1, 10, 24, 1, 0x0, D_8800ECF0 }, // D_8800ECF0
-    { 0x8800ECF4, 0x4, 1, 17, 24, 1, 0x0, D_8800ECF4 }, // D_8800ECF4
-    { 0x8800ECF8, 0x4, 1, 17, 24, 1, 0x0, D_8800ECF8 }, // D_8800ECF8
-    { 0x8800ECFC, 0x4, 1, 17, 24, 1, 0x0, D_8800ECFC }, // D_8800ECFC
-    { 0x8800ED00, 0x4, 1, 17, 24, 1, 0x0, D_8800ED00 }, // D_8800ED00
-    { 0x8800ED04, 0x4, 1, 17, 24, 1, 0x0, D_8800ED04 }, // D_8800ED04
+    { 0x8800ECC0, 0x4, 1, 11, 24, 1, 0x0, D_8800ECC0 }, // D_8800ECC0
+    { 0x8800ECC4, 0x4, 1, 11, 24, 1, 0x0, D_8800ECC4 }, // D_8800ECC4
+    { 0x8800ECC8, 0x4, 1, 13, 24, 1, 0x0, D_8800ECC8 }, // D_8800ECC8
+    { 0x8800ECCC, 0x4, 1, 6, 24, 1, 0x0, D_8800ECCC }, // D_8800ECCC
+    { 0x8800ECD0, 0x4, 1, 6, 24, 1, 0x0, D_8800ECD0 }, // D_8800ECD0
+    { 0x8800ECD4, 0x4, 1, 6, 24, 1, 0x0, D_8800ECD4 }, // D_8800ECD4
+    { 0x8800ECD8, 0x4, 1, 6, 24, 1, 0x0, D_8800ECD8 }, // D_8800ECD8
+    { 0x8800ECDC, 0x4, 1, 6, 24, 1, 0x0, D_8800ECDC }, // D_8800ECDC
+    { 0x8800ECE0, 0x4, 1, 6, 24, 1, 0x0, D_8800ECE0 }, // D_8800ECE0
+    { 0x8800ECE4, 0x4, 1, 6, 24, 1, 0x0, D_8800ECE4 }, // D_8800ECE4
+    { 0x8800ECE8, 0x4, 1, 6, 24, 1, 0x0, D_8800ECE8 }, // D_8800ECE8
+    { 0x8800ECEC, 0x4, 1, 6, 24, 1, 0x0, D_8800ECEC }, // D_8800ECEC
+    { 0x8800ECF0, 0x4, 1, 6, 24, 1, 0x0, D_8800ECF0 }, // D_8800ECF0
+    { 0x8800ECF4, 0x4, 1, 13, 24, 1, 0x0, D_8800ECF4 }, // D_8800ECF4
+    { 0x8800ECF8, 0x4, 1, 13, 24, 1, 0x0, D_8800ECF8 }, // D_8800ECF8
+    { 0x8800ECFC, 0x4, 1, 13, 24, 1, 0x0, D_8800ECFC }, // D_8800ECFC
+    { 0x8800ED00, 0x4, 1, 13, 24, 1, 0x0, D_8800ED00 }, // D_8800ED00
+    { 0x8800ED04, 0x4, 1, 13, 24, 1, 0x0, D_8800ED04 }, // D_8800ED04
     { 0x8800ED08, 0x4, 4, 0, 24, 1, 0x0, D_8800ED08 }, // D_8800ED08
     { 0x8800ED28, 0x4, 4, 0, 24, 1, 0x0, D_8800ED28 }, // D_8800ED28
     { 0x8800ED30, 0x5, 5, 0, 24, 1, 0x0, D_8800ED30 }, // D_8800ED30
@@ -10580,1683 +10517,1683 @@ const LiftSym gLiftSyms[] = {
     { 0x8800EE34, 0x4, 4, 0, 24, 1, 0x0, D_8800EE34 }, // D_8800EE34
     { 0x8800EE80, 0x4, 4, 0, 24, 1, 0x0, D_8800EE80 }, // D_8800EE80
     { 0x8800EECC, 0x4, 4, 0, 24, 1, 0x0, D_8800EECC }, // D_8800EECC
-    { 0x8800EF18, 0x4, 4, 22, 24, 1, 0x0, D_8800EF18 }, // D_8800EF18
-    { 0x8800EF20, 0x4, 4, 22, 24, 1, 0x0, D_8800EF20 }, // D_8800EF20
+    { 0x8800EF18, 0x4, 4, 18, 24, 1, 0x0, D_8800EF18 }, // D_8800EF18
+    { 0x8800EF20, 0x4, 4, 18, 24, 1, 0x0, D_8800EF20 }, // D_8800EF20
     { 0x8800EF30, 0x4, 4, 0, 24, 1, 0x0, D_8800EF30 }, // D_8800EF30
     { 0x8800EF3C, 0x6, 6, 0, 24, 1, 0x0, D_8800EF3C }, // D_8800EF3C
-    { 0x8800EF42, 0x2, 1, 18, 24, 1, 0x0, D_8800EF42 }, // D_8800EF42
-    { 0x8800EF44, 0x4, 2, 18, 24, 1, 0x0, D_8800EF44 }, // D_8800EF44
-    { 0x8800EF50, 0x18, 1, 183, 24, 1, 0x0, D_8800EF50 }, // D_8800EF50
+    { 0x8800EF42, 0x2, 1, 14, 24, 1, 0x0, D_8800EF42 }, // D_8800EF42
+    { 0x8800EF44, 0x4, 2, 14, 24, 1, 0x0, D_8800EF44 }, // D_8800EF44
+    { 0x8800EF50, 0x18, 1, 181, 24, 1, 0x0, D_8800EF50 }, // D_8800EF50
     { 0x88100000, 0x20, 32, 0, 26, 0, 0x0, D_88100000 }, // D_88100000
-    { 0x88104D60, 0x1C, 7, 19, 26, 0, 0x4D60, D_88104D60 }, // D_88104D60
+    { 0x88104D60, 0x1C, 7, 15, 26, 0, 0x4D60, D_88104D60 }, // D_88104D60
     { 0x88104D7C, 0xC, 12, 0, 26, 0, 0x4D7C, D_88104D7C }, // D_88104D7C
-    { 0x88104D88, 0x8, 1, 14, 26, 0, 0x4D88, D_88104D88 }, // D_88104D88
+    { 0x88104D88, 0x8, 1, 10, 26, 0, 0x4D88, D_88104D88 }, // D_88104D88
     { 0x88104DB8, 0x8, 8, 0, 26, 0, 0x4DB8, D_88104DB8 }, // D_88104DB8
-    { 0x88104DC0, 0x10, 8, 7, 26, 0, 0x4DC0, D_88104DC0 }, // D_88104DC0
-    { 0x88104DD0, 0x10, 8, 7, 26, 0, 0x4DD0, D_88104DD0 }, // D_88104DD0
-    { 0x88104DE0, 0x10, 8, 7, 26, 0, 0x4DE0, D_88104DE0 }, // D_88104DE0
-    { 0x88104DF0, 0x10, 8, 18, 26, 0, 0x4DF0, D_88104DF0 }, // D_88104DF0
-    { 0x88104E00, 0x50, 20, 19, 26, 0, 0x4E00, D_88104E00 }, // D_88104E00
+    { 0x88104DC0, 0x10, 8, 3, 26, 0, 0x4DC0, D_88104DC0 }, // D_88104DC0
+    { 0x88104DD0, 0x10, 8, 3, 26, 0, 0x4DD0, D_88104DD0 }, // D_88104DD0
+    { 0x88104DE0, 0x10, 8, 3, 26, 0, 0x4DE0, D_88104DE0 }, // D_88104DE0
+    { 0x88104DF0, 0x10, 8, 14, 26, 0, 0x4DF0, D_88104DF0 }, // D_88104DF0
+    { 0x88104E00, 0x50, 20, 15, 26, 0, 0x4E00, D_88104E00 }, // D_88104E00
     { 0x88104E50, 0x18, 24, 0, 26, 0, 0x4E50, D_88104E50 }, // D_88104E50
-    { 0x88104E68, 0x4, 1, 19, 26, 0, 0x4E68, D_88104E68 }, // D_88104E68
-    { 0x88104E6C, 0x4, 1, 19, 26, 0, 0x4E6C, D_88104E6C }, // D_88104E6C
+    { 0x88104E68, 0x4, 1, 15, 26, 0, 0x4E68, D_88104E68 }, // D_88104E68
+    { 0x88104E6C, 0x4, 1, 15, 26, 0, 0x4E6C, D_88104E6C }, // D_88104E6C
     { 0x88104E70, 0x10, 16, 0, 26, 0, 0x4E70, D_88104E70 }, // D_88104E70
-    { 0x88104E80, 0x10, 4, 17, 26, 0, 0x4E80, D_88104E80 }, // D_88104E80
-    { 0x88104E90, 0x10, 4, 15, 26, 0, 0x4E90, D_88104E90 }, // D_88104E90
-    { 0x88104EA0, 0xF10, 964, 184, 26, 0, 0x4EA0, D_88104EA0 }, // D_88104EA0
+    { 0x88104E80, 0x10, 4, 13, 26, 0, 0x4E80, D_88104E80 }, // D_88104E80
+    { 0x88104E90, 0x10, 4, 11, 26, 0, 0x4E90, D_88104E90 }, // D_88104E90
+    { 0x88104EA0, 0xF10, 964, 182, 26, 0, 0x4EA0, D_88104EA0 }, // D_88104EA0
     { 0x88200000, 0x20, 32, 0, 27, 0, 0x0, D_88200000 }, // D_88200000
     { 0x88233700, 0x18, 24, 0, 27, 0, 0x33700, D_88233700 }, // D_88233700
-    { 0x88233718, 0x38, 7, 14, 27, 0, 0x33718, D_88233718 }, // D_88233718
-    { 0x88233750, 0x4, 1, 10, 27, 0, 0x33750, D_88233750 }, // D_88233750
+    { 0x88233718, 0x38, 7, 10, 27, 0, 0x33718, D_88233718 }, // D_88233718
+    { 0x88233750, 0x4, 1, 6, 27, 0, 0x33750, D_88233750 }, // D_88233750
     { 0x88233754, 0xC, 12, 0, 27, 0, 0x33754, D_88233754 }, // D_88233754
-    { 0x88233760, 0x10, 4, 10, 27, 0, 0x33760, D_88233760 }, // D_88233760
-    { 0x88233770, 0x10, 8, 18, 27, 0, 0x33770, D_88233770 }, // D_88233770
+    { 0x88233760, 0x10, 4, 6, 27, 0, 0x33760, D_88233760 }, // D_88233760
+    { 0x88233770, 0x10, 8, 14, 27, 0, 0x33770, D_88233770 }, // D_88233770
     { 0x88233780, 0xC, 12, 0, 27, 0, 0x33780, D_88233780 }, // D_88233780
-    { 0x88233790, 0x30, 6, 14, 27, 0, 0x33790, D_88233790 }, // D_88233790
+    { 0x88233790, 0x30, 6, 10, 27, 0, 0x33790, D_88233790 }, // D_88233790
     { 0x882337C0, 0x140, 320, 0, 27, 0, 0x337C0, D_882337C0 }, // D_882337C0
-    { 0x88233900, 0x10, 4, 10, 27, 0, 0x33900, D_88233900 }, // D_88233900
+    { 0x88233900, 0x10, 4, 6, 27, 0, 0x33900, D_88233900 }, // D_88233900
     { 0x88233910, 0x460, 1120, 0, 27, 0, 0x33910, D_88233910 }, // D_88233910
     { 0x882344F0, 0x70, 112, 0, 27, 0, 0x344F0, D_882344F0 }, // D_882344F0
-    { 0x88234560, 0x4, 1, 10, 27, 0, 0x34560, D_88234560 }, // D_88234560
-    { 0x88234564, 0x4, 1, 17, 27, 0, 0x34564, D_88234564 }, // D_88234564
-    { 0x88234568, 0x14, 5, 17, 27, 0, 0x34568, D_88234568 }, // D_88234568
-    { 0x8823457C, 0x4, 1, 17, 27, 0, 0x3457C, D_8823457C }, // D_8823457C
-    { 0x88234580, 0x8, 2, 10, 27, 0, 0x34580, D_88234580 }, // D_88234580
-    { 0x88234588, 0x10, 1, 168, 27, 0, 0x34588, D_88234588 }, // D_88234588
-    { 0x88234598, 0x4, 1, 10, 27, 0, 0x34598, D_88234598 }, // D_88234598
-    { 0x8823459C, 0x4, 1, 10, 27, 0, 0x3459C, D_8823459C }, // D_8823459C
-    { 0x882345A0, 0x4, 1, 10, 27, 0, 0x345A0, D_882345A0 }, // D_882345A0
-    { 0x882345A4, 0x4, 1, 10, 27, 0, 0x345A4, D_882345A4 }, // D_882345A4
-    { 0x882345A8, 0x4, 1, 10, 27, 0, 0x345A8, D_882345A8 }, // D_882345A8
-    { 0x882345AC, 0x4, 1, 10, 27, 0, 0x345AC, D_882345AC }, // D_882345AC
-    { 0x882345B0, 0x4, 1, 10, 27, 0, 0x345B0, D_882345B0 }, // D_882345B0
-    { 0x882345B4, 0x4, 1, 10, 27, 0, 0x345B4, D_882345B4 }, // D_882345B4
-    { 0x882345B8, 0x4, 1, 10, 27, 0, 0x345B8, D_882345B8 }, // D_882345B8
-    { 0x882345BC, 0x4, 1, 10, 27, 0, 0x345BC, D_882345BC }, // D_882345BC
-    { 0x882345C0, 0x4, 1, 10, 27, 0, 0x345C0, D_882345C0 }, // D_882345C0
-    { 0x882345C4, 0x4, 1, 10, 27, 0, 0x345C4, D_882345C4 }, // D_882345C4
-    { 0x882345C8, 0x4, 1, 10, 27, 0, 0x345C8, D_882345C8 }, // D_882345C8
-    { 0x882345CC, 0x4, 1, 17, 27, 0, 0x345CC, D_882345CC }, // D_882345CC
-    { 0x882345D0, 0x4, 1, 17, 27, 0, 0x345D0, D_882345D0 }, // D_882345D0
+    { 0x88234560, 0x4, 1, 6, 27, 0, 0x34560, D_88234560 }, // D_88234560
+    { 0x88234564, 0x4, 1, 13, 27, 0, 0x34564, D_88234564 }, // D_88234564
+    { 0x88234568, 0x14, 5, 13, 27, 0, 0x34568, D_88234568 }, // D_88234568
+    { 0x8823457C, 0x4, 1, 13, 27, 0, 0x3457C, D_8823457C }, // D_8823457C
+    { 0x88234580, 0x8, 2, 6, 27, 0, 0x34580, D_88234580 }, // D_88234580
+    { 0x88234588, 0x10, 1, 166, 27, 0, 0x34588, D_88234588 }, // D_88234588
+    { 0x88234598, 0x4, 1, 6, 27, 0, 0x34598, D_88234598 }, // D_88234598
+    { 0x8823459C, 0x4, 1, 6, 27, 0, 0x3459C, D_8823459C }, // D_8823459C
+    { 0x882345A0, 0x4, 1, 6, 27, 0, 0x345A0, D_882345A0 }, // D_882345A0
+    { 0x882345A4, 0x4, 1, 6, 27, 0, 0x345A4, D_882345A4 }, // D_882345A4
+    { 0x882345A8, 0x4, 1, 6, 27, 0, 0x345A8, D_882345A8 }, // D_882345A8
+    { 0x882345AC, 0x4, 1, 6, 27, 0, 0x345AC, D_882345AC }, // D_882345AC
+    { 0x882345B0, 0x4, 1, 6, 27, 0, 0x345B0, D_882345B0 }, // D_882345B0
+    { 0x882345B4, 0x4, 1, 6, 27, 0, 0x345B4, D_882345B4 }, // D_882345B4
+    { 0x882345B8, 0x4, 1, 6, 27, 0, 0x345B8, D_882345B8 }, // D_882345B8
+    { 0x882345BC, 0x4, 1, 6, 27, 0, 0x345BC, D_882345BC }, // D_882345BC
+    { 0x882345C0, 0x4, 1, 6, 27, 0, 0x345C0, D_882345C0 }, // D_882345C0
+    { 0x882345C4, 0x4, 1, 6, 27, 0, 0x345C4, D_882345C4 }, // D_882345C4
+    { 0x882345C8, 0x4, 1, 6, 27, 0, 0x345C8, D_882345C8 }, // D_882345C8
+    { 0x882345CC, 0x4, 1, 13, 27, 0, 0x345CC, D_882345CC }, // D_882345CC
+    { 0x882345D0, 0x4, 1, 13, 27, 0, 0x345D0, D_882345D0 }, // D_882345D0
     { 0x882345D4, 0x1C, 28, 0, 27, 0, 0x345D4, D_882345D4 }, // D_882345D4
-    { 0x882345F0, 0x4, 2, 7, 27, 0, 0x345F0, D_882345F0 }, // D_882345F0
-    { 0x882345F4, 0x4, 1, 17, 27, 0, 0x345F4, D_882345F4 }, // D_882345F4
+    { 0x882345F0, 0x4, 2, 3, 27, 0, 0x345F0, D_882345F0 }, // D_882345F0
+    { 0x882345F4, 0x4, 1, 13, 27, 0, 0x345F4, D_882345F4 }, // D_882345F4
     { 0x882345F8, 0x28, 40, 0, 27, 0, 0x345F8, D_882345F8 }, // D_882345F8
-    { 0x88234620, 0x10, 4, 17, 27, 0, 0x34620, D_88234620 }, // D_88234620
-    { 0x88234630, 0xC, 1, 191, 27, 0, 0x34630, D_88234630 }, // D_88234630
-    { 0x8823463C, 0xC, 1, 193, 27, 0, 0x3463C, D_8823463C }, // D_8823463C
-    { 0x88234648, 0x18, 2, 191, 27, 0, 0x34648, D_88234648 }, // D_88234648
+    { 0x88234620, 0x10, 4, 13, 27, 0, 0x34620, D_88234620 }, // D_88234620
+    { 0x88234630, 0xC, 1, 189, 27, 0, 0x34630, D_88234630 }, // D_88234630
+    { 0x8823463C, 0xC, 1, 191, 27, 0, 0x3463C, D_8823463C }, // D_8823463C
+    { 0x88234648, 0x18, 2, 189, 27, 0, 0x34648, D_88234648 }, // D_88234648
     { 0x88234660, 0x4, 4, 0, 27, 0, 0x34660, D_88234660 }, // D_88234660
-    { 0x88234664, 0x8, 2, 15, 27, 0, 0x34664, D_88234664 }, // D_88234664
-    { 0x8823466C, 0x4, 1, 195, 27, 0, 0x3466C, D_8823466C }, // D_8823466C
-    { 0x88234670, 0x10, 4, 195, 27, 0, 0x34670, D_88234670 }, // D_88234670
-    { 0x88234680, 0x30, 1, 196, 27, 0, 0x34680, D_88234680 }, // D_88234680
+    { 0x88234664, 0x8, 2, 11, 27, 0, 0x34664, D_88234664 }, // D_88234664
+    { 0x8823466C, 0x4, 1, 193, 27, 0, 0x3466C, D_8823466C }, // D_8823466C
+    { 0x88234670, 0x10, 4, 193, 27, 0, 0x34670, D_88234670 }, // D_88234670
+    { 0x88234680, 0x30, 1, 194, 27, 0, 0x34680, D_88234680 }, // D_88234680
     { 0x882346B0, 0x18, 24, 0, 27, 0, 0x346B0, D_882346B0 }, // D_882346B0
-    { 0x882346C8, 0x2, 1, 7, 27, 0, 0x346C8, D_882346C8 }, // D_882346C8
-    { 0x882346CA, 0x6, 3, 18, 27, 0, 0x346CA, D_882346CA }, // D_882346CA
-    { 0x882346D0, 0x20, 8, 17, 27, 0, 0x346D0, D_882346D0 }, // D_882346D0
-    { 0x882346F0, 0x4, 1, 10, 27, 0, 0x346F0, D_882346F0 }, // D_882346F0
-    { 0x882346F4, 0x4, 1, 10, 27, 0, 0x346F4, D_882346F4 }, // D_882346F4
-    { 0x882346F8, 0x8, 2, 15, 27, 0, 0x346F8, D_882346F8 }, // D_882346F8
-    { 0x88234700, 0x10, 4, 197, 27, 0, 0x34700, D_88234700 }, // D_88234700
-    { 0x88234710, 0x4, 1, 15, 27, 0, 0x34710, D_88234710 }, // D_88234710
-    { 0x88234714, 0x4, 1, 10, 27, 0, 0x34714, D_88234714 }, // D_88234714
-    { 0x88234718, 0x8, 2, 10, 27, 0, 0x34718, D_88234718 }, // D_88234718
-    { 0x88234720, 0x4, 1, 10, 27, 0, 0x34720, D_88234720 }, // D_88234720
-    { 0x88234724, 0xC, 3, 10, 27, 0, 0x34724, D_88234724 }, // D_88234724
-    { 0x88234730, 0x10, 4, 17, 27, 0, 0x34730, D_88234730 }, // D_88234730
-    { 0x88234740, 0x4, 1, 17, 27, 0, 0x34740, D_88234740 }, // D_88234740
-    { 0x88234744, 0x2, 1, 18, 27, 0, 0x34744, D_88234744 }, // D_88234744
-    { 0x88234746, 0x2, 2, 22, 27, 0, 0x34746, D_88234746 }, // D_88234746
-    { 0x88234748, 0x2, 1, 7, 27, 0, 0x34748, D_88234748 }, // D_88234748
-    { 0x8823474A, 0x2, 1, 7, 27, 0, 0x3474A, D_8823474A }, // D_8823474A
+    { 0x882346C8, 0x2, 1, 3, 27, 0, 0x346C8, D_882346C8 }, // D_882346C8
+    { 0x882346CA, 0x6, 3, 14, 27, 0, 0x346CA, D_882346CA }, // D_882346CA
+    { 0x882346D0, 0x20, 8, 13, 27, 0, 0x346D0, D_882346D0 }, // D_882346D0
+    { 0x882346F0, 0x4, 1, 6, 27, 0, 0x346F0, D_882346F0 }, // D_882346F0
+    { 0x882346F4, 0x4, 1, 6, 27, 0, 0x346F4, D_882346F4 }, // D_882346F4
+    { 0x882346F8, 0x8, 2, 11, 27, 0, 0x346F8, D_882346F8 }, // D_882346F8
+    { 0x88234700, 0x10, 4, 195, 27, 0, 0x34700, D_88234700 }, // D_88234700
+    { 0x88234710, 0x4, 1, 11, 27, 0, 0x34710, D_88234710 }, // D_88234710
+    { 0x88234714, 0x4, 1, 6, 27, 0, 0x34714, D_88234714 }, // D_88234714
+    { 0x88234718, 0x8, 2, 6, 27, 0, 0x34718, D_88234718 }, // D_88234718
+    { 0x88234720, 0x4, 1, 6, 27, 0, 0x34720, D_88234720 }, // D_88234720
+    { 0x88234724, 0xC, 3, 6, 27, 0, 0x34724, D_88234724 }, // D_88234724
+    { 0x88234730, 0x10, 4, 13, 27, 0, 0x34730, D_88234730 }, // D_88234730
+    { 0x88234740, 0x4, 1, 13, 27, 0, 0x34740, D_88234740 }, // D_88234740
+    { 0x88234744, 0x2, 1, 14, 27, 0, 0x34744, D_88234744 }, // D_88234744
+    { 0x88234746, 0x2, 2, 18, 27, 0, 0x34746, D_88234746 }, // D_88234746
+    { 0x88234748, 0x2, 1, 3, 27, 0, 0x34748, D_88234748 }, // D_88234748
+    { 0x8823474A, 0x2, 1, 3, 27, 0, 0x3474A, D_8823474A }, // D_8823474A
     { 0x8823474C, 0x4, 4, 0, 27, 0, 0x3474C, D_8823474C }, // D_8823474C
-    { 0x88234750, 0x8, 2, 200, 27, 0, 0x34750, D_88234750 }, // D_88234750
+    { 0x88234750, 0x8, 2, 198, 27, 0, 0x34750, D_88234750 }, // D_88234750
     { 0x88234758, 0x10, 16, 0, 27, 0, 0x34758, D_88234758 }, // D_88234758
-    { 0x88234768, 0x4, 1, 10, 27, 0, 0x34768, D_88234768 }, // D_88234768
-    { 0x8823476C, 0xC, 3, 10, 27, 0, 0x3476C, D_8823476C }, // D_8823476C
-    { 0x88234778, 0x4, 1, 10, 27, 0, 0x34778, D_88234778 }, // D_88234778
-    { 0x8823477C, 0x4, 1, 10, 27, 0, 0x3477C, D_8823477C }, // D_8823477C
+    { 0x88234768, 0x4, 1, 6, 27, 0, 0x34768, D_88234768 }, // D_88234768
+    { 0x8823476C, 0xC, 3, 6, 27, 0, 0x3476C, D_8823476C }, // D_8823476C
+    { 0x88234778, 0x4, 1, 6, 27, 0, 0x34778, D_88234778 }, // D_88234778
+    { 0x8823477C, 0x4, 1, 6, 27, 0, 0x3477C, D_8823477C }, // D_8823477C
     { 0x88234780, 0x30, 48, 0, 27, 0, 0x34780, D_88234780 }, // D_88234780
-    { 0x882347B0, 0x4, 1, 10, 27, 0, 0x347B0, D_882347B0 }, // D_882347B0
+    { 0x882347B0, 0x4, 1, 6, 27, 0, 0x347B0, D_882347B0 }, // D_882347B0
     { 0x882347B4, 0x4, 1, 2, 27, 0, 0x347B4, D_882347B4 }, // D_882347B4
     { 0x882347B8, 0x4, 4, 0, 27, 0, 0x347B8, D_882347B8 }, // D_882347B8
-    { 0x882347BC, 0x4, 2, 18, 27, 0, 0x347BC, D_882347BC }, // D_882347BC
-    { 0x882347C0, 0x4, 1, 10, 27, 0, 0x347C0, D_882347C0 }, // D_882347C0
-    { 0x882347C4, 0xC, 3, 201, 27, 0, 0x347C4, D_882347C4 }, // D_882347C4
-    { 0x882347D0, 0x10, 4, 10, 27, 0, 0x347D0, D_882347D0 }, // D_882347D0
-    { 0x882347E0, 0x4, 1, 17, 27, 0, 0x347E0, D_882347E0 }, // D_882347E0
-    { 0x882347E4, 0xC, 3, 10, 27, 0, 0x347E4, D_882347E4 }, // D_882347E4
+    { 0x882347BC, 0x4, 2, 14, 27, 0, 0x347BC, D_882347BC }, // D_882347BC
+    { 0x882347C0, 0x4, 1, 6, 27, 0, 0x347C0, D_882347C0 }, // D_882347C0
+    { 0x882347C4, 0xC, 3, 199, 27, 0, 0x347C4, D_882347C4 }, // D_882347C4
+    { 0x882347D0, 0x10, 4, 6, 27, 0, 0x347D0, D_882347D0 }, // D_882347D0
+    { 0x882347E0, 0x4, 1, 13, 27, 0, 0x347E0, D_882347E0 }, // D_882347E0
+    { 0x882347E4, 0xC, 3, 6, 27, 0, 0x347E4, D_882347E4 }, // D_882347E4
     { 0x882347F0, 0x10, 4, 2, 27, 0, 0x347F0, D_882347F0 }, // D_882347F0
-    { 0x88234800, 0x10, 4, 200, 27, 0, 0x34800, D_88234800 }, // D_88234800
+    { 0x88234800, 0x10, 4, 198, 27, 0, 0x34800, D_88234800 }, // D_88234800
     { 0x88234810, 0x10, 4, 2, 27, 0, 0x34810, D_88234810 }, // D_88234810
-    { 0x88234820, 0x10, 4, 15, 27, 0, 0x34820, D_88234820 }, // D_88234820
-    { 0x88234830, 0x10, 4, 15, 27, 0, 0x34830, D_88234830 }, // D_88234830
-    { 0x88234840, 0x10, 4, 10, 27, 0, 0x34840, D_88234840 }, // D_88234840
-    { 0x88234850, 0x10, 4, 10, 27, 0, 0x34850, D_88234850 }, // D_88234850
+    { 0x88234820, 0x10, 4, 11, 27, 0, 0x34820, D_88234820 }, // D_88234820
+    { 0x88234830, 0x10, 4, 11, 27, 0, 0x34830, D_88234830 }, // D_88234830
+    { 0x88234840, 0x10, 4, 6, 27, 0, 0x34840, D_88234840 }, // D_88234840
+    { 0x88234850, 0x10, 4, 6, 27, 0, 0x34850, D_88234850 }, // D_88234850
     { 0x88234860, 0x10, 4, 2, 27, 0, 0x34860, D_88234860 }, // D_88234860
-    { 0x88234870, 0x10, 4, 17, 27, 0, 0x34870, D_88234870 }, // D_88234870
-    { 0x88234880, 0x10, 4, 15, 27, 0, 0x34880, D_88234880 }, // D_88234880
+    { 0x88234870, 0x10, 4, 13, 27, 0, 0x34870, D_88234870 }, // D_88234870
+    { 0x88234880, 0x10, 4, 11, 27, 0, 0x34880, D_88234880 }, // D_88234880
     { 0x88234890, 0x10, 4, 2, 27, 0, 0x34890, D_88234890 }, // D_88234890
     { 0x882348A0, 0x10, 4, 2, 27, 0, 0x348A0, D_882348A0 }, // D_882348A0
     { 0x882348B0, 0x10, 4, 2, 27, 0, 0x348B0, D_882348B0 }, // D_882348B0
     { 0x882348C0, 0x10, 4, 2, 27, 0, 0x348C0, D_882348C0 }, // D_882348C0
-    { 0x882348D0, 0x10, 4, 10, 27, 0, 0x348D0, D_882348D0 }, // D_882348D0
-    { 0x882348E0, 0x10, 4, 10, 27, 0, 0x348E0, D_882348E0 }, // D_882348E0
+    { 0x882348D0, 0x10, 4, 6, 27, 0, 0x348D0, D_882348D0 }, // D_882348D0
+    { 0x882348E0, 0x10, 4, 6, 27, 0, 0x348E0, D_882348E0 }, // D_882348E0
     { 0x882348F0, 0x10, 4, 2, 27, 0, 0x348F0, D_882348F0 }, // D_882348F0
-    { 0x88234900, 0x10, 4, 10, 27, 0, 0x34900, D_88234900 }, // D_88234900
+    { 0x88234900, 0x10, 4, 6, 27, 0, 0x34900, D_88234900 }, // D_88234900
     { 0x88234910, 0x10, 4, 2, 27, 0, 0x34910, D_88234910 }, // D_88234910
-    { 0x88234920, 0x10, 4, 200, 27, 0, 0x34920, D_88234920 }, // D_88234920
-    { 0x88234930, 0x4, 1, 10, 27, 0, 0x34930, D_88234930 }, // D_88234930
+    { 0x88234920, 0x10, 4, 198, 27, 0, 0x34920, D_88234920 }, // D_88234920
+    { 0x88234930, 0x4, 1, 6, 27, 0, 0x34930, D_88234930 }, // D_88234930
     { 0x88234934, 0xC, 12, 0, 27, 0, 0x34934, D_88234934 }, // D_88234934
     { 0x88234940, 0x10, 4, 2, 27, 0, 0x34940, D_88234940 }, // D_88234940
-    { 0x88234950, 0x10, 4, 15, 27, 0, 0x34950, D_88234950 }, // D_88234950
-    { 0x88234960, 0x10, 4, 10, 27, 0, 0x34960, D_88234960 }, // D_88234960
-    { 0x88234970, 0x10, 4, 200, 27, 0, 0x34970, D_88234970 }, // D_88234970
+    { 0x88234950, 0x10, 4, 11, 27, 0, 0x34950, D_88234950 }, // D_88234950
+    { 0x88234960, 0x10, 4, 6, 27, 0, 0x34960, D_88234960 }, // D_88234960
+    { 0x88234970, 0x10, 4, 198, 27, 0, 0x34970, D_88234970 }, // D_88234970
     { 0x88234980, 0x10, 4, 2, 27, 0, 0x34980, D_88234980 }, // D_88234980
-    { 0x88234990, 0x10, 4, 200, 27, 0, 0x34990, D_88234990 }, // D_88234990
+    { 0x88234990, 0x10, 4, 198, 27, 0, 0x34990, D_88234990 }, // D_88234990
     { 0x882349A0, 0x10, 4, 2, 27, 0, 0x349A0, D_882349A0 }, // D_882349A0
     { 0x882349B0, 0x10, 4, 2, 27, 0, 0x349B0, D_882349B0 }, // D_882349B0
-    { 0x882349C0, 0x10, 4, 204, 27, 0, 0x349C0, D_882349C0 }, // D_882349C0
-    { 0x882349D0, 0x96C0, 9648, 206, 27, 0, 0x349D0, D_882349D0 }, // D_882349D0
+    { 0x882349C0, 0x10, 4, 202, 27, 0, 0x349C0, D_882349C0 }, // D_882349C0
+    { 0x882349D0, 0x96C0, 9648, 204, 27, 0, 0x349D0, D_882349D0 }, // D_882349D0
     { 0x88300000, 0x20, 32, 0, 28, 0, 0x0, D_88300000 }, // D_88300000
     { 0x88308740, 0x1E0, 480, 0, 28, 0, 0x8740, D_88308740 }, // D_88308740
-    { 0x88308920, 0x4, 1, 19, 28, 0, 0x8920, D_88308920 }, // D_88308920
-    { 0x88308924, 0xC, 3, 19, 28, 0, 0x8924, D_88308924 }, // D_88308924
-    { 0x88308930, 0x4, 1, 10, 28, 0, 0x8930, D_88308930 }, // D_88308930
-    { 0x88308934, 0x4, 2, 18, 28, 0, 0x8934, D_88308934 }, // D_88308934
-    { 0x88308938, 0x4, 1, 17, 28, 0, 0x8938, D_88308938 }, // D_88308938
+    { 0x88308920, 0x4, 1, 15, 28, 0, 0x8920, D_88308920 }, // D_88308920
+    { 0x88308924, 0xC, 3, 15, 28, 0, 0x8924, D_88308924 }, // D_88308924
+    { 0x88308930, 0x4, 1, 6, 28, 0, 0x8930, D_88308930 }, // D_88308930
+    { 0x88308934, 0x4, 2, 14, 28, 0, 0x8934, D_88308934 }, // D_88308934
+    { 0x88308938, 0x4, 1, 13, 28, 0, 0x8938, D_88308938 }, // D_88308938
     { 0x8830893C, 0x4, 4, 0, 28, 0, 0x893C, D_8830893C }, // D_8830893C
-    { 0x88308940, 0x8, 2, 10, 28, 0, 0x8940, D_88308940 }, // D_88308940
-    { 0x88308948, 0x14, 5, 10, 28, 0, 0x8948, D_88308948 }, // D_88308948
-    { 0x8830895C, 0x4, 1, 10, 28, 0, 0x895C, D_8830895C }, // D_8830895C
+    { 0x88308940, 0x8, 2, 6, 28, 0, 0x8940, D_88308940 }, // D_88308940
+    { 0x88308948, 0x14, 5, 6, 28, 0, 0x8948, D_88308948 }, // D_88308948
+    { 0x8830895C, 0x4, 1, 6, 28, 0, 0x895C, D_8830895C }, // D_8830895C
     { 0x88308960, 0x4, 4, 0, 28, 0, 0x8960, D_88308960 }, // D_88308960
-    { 0x88308964, 0x4, 1, 10, 28, 0, 0x8964, D_88308964 }, // D_88308964
+    { 0x88308964, 0x4, 1, 6, 28, 0, 0x8964, D_88308964 }, // D_88308964
     { 0x88308968, 0x480, 1152, 0, 28, 0, 0x8968, D_88308968 }, // D_88308968
-    { 0x88308DE8, 0x4, 1, 17, 28, 0, 0x8DE8, D_88308DE8 }, // D_88308DE8
-    { 0x88308DEC, 0x4, 1, 10, 28, 0, 0x8DEC, D_88308DEC }, // D_88308DEC
-    { 0x88308DF0, 0x4, 1, 15, 28, 0, 0x8DF0, D_88308DF0 }, // D_88308DF0
-    { 0x88308DF4, 0x4, 1, 10, 28, 0, 0x8DF4, D_88308DF4 }, // D_88308DF4
-    { 0x88308DF8, 0x4, 2, 18, 28, 0, 0x8DF8, D_88308DF8 }, // D_88308DF8
+    { 0x88308DE8, 0x4, 1, 13, 28, 0, 0x8DE8, D_88308DE8 }, // D_88308DE8
+    { 0x88308DEC, 0x4, 1, 6, 28, 0, 0x8DEC, D_88308DEC }, // D_88308DEC
+    { 0x88308DF0, 0x4, 1, 11, 28, 0, 0x8DF0, D_88308DF0 }, // D_88308DF0
+    { 0x88308DF4, 0x4, 1, 6, 28, 0, 0x8DF4, D_88308DF4 }, // D_88308DF4
+    { 0x88308DF8, 0x4, 2, 14, 28, 0, 0x8DF8, D_88308DF8 }, // D_88308DF8
     { 0x88308DFC, 0x6, 6, 0, 28, 0, 0x8DFC, D_88308DFC }, // D_88308DFC
-    { 0x88308E02, 0x2, 1, 7, 28, 0, 0x8E02, D_88308E02 }, // D_88308E02
+    { 0x88308E02, 0x2, 1, 3, 28, 0, 0x8E02, D_88308E02 }, // D_88308E02
     { 0x88308E04, 0x38, 56, 0, 28, 0, 0x8E04, D_88308E04 }, // D_88308E04
-    { 0x88308E50, 0x18, 6, 10, 28, 0, 0x8E50, D_88308E50 }, // D_88308E50
+    { 0x88308E50, 0x18, 6, 6, 28, 0, 0x8E50, D_88308E50 }, // D_88308E50
     { 0x88308E98, 0x8, 8, 0, 28, 0, 0x8E98, D_88308E98 }, // D_88308E98
-    { 0x88308EA0, 0x4, 1, 10, 28, 0, 0x8EA0, D_88308EA0 }, // D_88308EA0
-    { 0x88308EA4, 0x4, 1, 17, 28, 0, 0x8EA4, D_88308EA4 }, // D_88308EA4
-    { 0x88308EA8, 0x4, 1, 17, 28, 0, 0x8EA8, D_88308EA8 }, // D_88308EA8
-    { 0x88308EAC, 0x4, 1, 17, 28, 0, 0x8EAC, D_88308EAC }, // D_88308EAC
+    { 0x88308EA0, 0x4, 1, 6, 28, 0, 0x8EA0, D_88308EA0 }, // D_88308EA0
+    { 0x88308EA4, 0x4, 1, 13, 28, 0, 0x8EA4, D_88308EA4 }, // D_88308EA4
+    { 0x88308EA8, 0x4, 1, 13, 28, 0, 0x8EA8, D_88308EA8 }, // D_88308EA8
+    { 0x88308EAC, 0x4, 1, 13, 28, 0, 0x8EAC, D_88308EAC }, // D_88308EAC
     { 0x88308EB0, 0x4, 4, 0, 28, 0, 0x8EB0, D_88308EB0 }, // D_88308EB0
-    { 0x88308EB4, 0x2, 1, 7, 28, 0, 0x8EB4, D_88308EB4 }, // D_88308EB4
-    { 0x88308EB6, 0x2, 1, 7, 28, 0, 0x8EB6, D_88308EB6 }, // D_88308EB6
-    { 0x88308EB8, 0x8, 4, 7, 28, 0, 0x8EB8, D_88308EB8 }, // D_88308EB8
-    { 0x88308EC0, 0x10, 8, 7, 28, 0, 0x8EC0, D_88308EC0 }, // D_88308EC0
-    { 0x88308ED0, 0x20, 8, 10, 28, 0, 0x8ED0, D_88308ED0 }, // D_88308ED0
-    { 0x88308EF0, 0x20, 8, 10, 28, 0, 0x8EF0, D_88308EF0 }, // D_88308EF0
-    { 0x88308F10, 0x19A0, 3280, 7, 28, 0, 0x8F10, D_88308F10 }, // D_88308F10
+    { 0x88308EB4, 0x2, 1, 3, 28, 0, 0x8EB4, D_88308EB4 }, // D_88308EB4
+    { 0x88308EB6, 0x2, 1, 3, 28, 0, 0x8EB6, D_88308EB6 }, // D_88308EB6
+    { 0x88308EB8, 0x8, 4, 3, 28, 0, 0x8EB8, D_88308EB8 }, // D_88308EB8
+    { 0x88308EC0, 0x10, 8, 3, 28, 0, 0x8EC0, D_88308EC0 }, // D_88308EC0
+    { 0x88308ED0, 0x20, 8, 6, 28, 0, 0x8ED0, D_88308ED0 }, // D_88308ED0
+    { 0x88308EF0, 0x20, 8, 6, 28, 0, 0x8EF0, D_88308EF0 }, // D_88308EF0
+    { 0x88308F10, 0x19A0, 3280, 3, 28, 0, 0x8F10, D_88308F10 }, // D_88308F10
     { 0x88400000, 0x20, 32, 0, 29, 0, 0x0, D_88400000 }, // D_88400000
     { 0x88401740, 0x90, 144, 0, 29, 0, 0x1740, D_88401740 }, // D_88401740
-    { 0x884017D0, 0x4, 1, 19, 29, 0, 0x17D0, D_884017D0 }, // D_884017D0
-    { 0x884017D4, 0xC, 3, 19, 29, 0, 0x17D4, D_884017D4 }, // D_884017D4
-    { 0x884017E0, 0x4, 1, 208, 29, 0, 0x17E0, D_884017E0 }, // D_884017E0
-    { 0x884017E4, 0x26C, 155, 10, 29, 0, 0x17E4, D_884017E4 }, // D_884017E4
+    { 0x884017D0, 0x4, 1, 15, 29, 0, 0x17D0, D_884017D0 }, // D_884017D0
+    { 0x884017D4, 0xC, 3, 15, 29, 0, 0x17D4, D_884017D4 }, // D_884017D4
+    { 0x884017E0, 0x4, 1, 206, 29, 0, 0x17E0, D_884017E0 }, // D_884017E0
+    { 0x884017E4, 0x26C, 155, 6, 29, 0, 0x17E4, D_884017E4 }, // D_884017E4
     { 0x88500000, 0x20, 32, 0, 30, 0, 0x0, D_88500000 }, // D_88500000
     { 0x8850D228, 0x94, 148, 0, 30, 0, 0xD228, D_8850D228 }, // D_8850D228
-    { 0x8850D2BC, 0x4, 2, 18, 30, 0, 0xD2BC, D_8850D2BC }, // D_8850D2BC
-    { 0x8850D2C0, 0x2, 1, 18, 30, 0, 0xD2C0, D_8850D2C0 }, // D_8850D2C0
-    { 0x8850D2C2, 0xE, 7, 7, 30, 0, 0xD2C2, D_8850D2C2 }, // D_8850D2C2
-    { 0x8850D2E0, 0x4, 2, 7, 30, 0, 0xD2E0, D_8850D2E0 }, // D_8850D2E0
-    { 0x8850D2E4, 0x4, 2, 7, 30, 0, 0xD2E4, D_8850D2E4 }, // D_8850D2E4
-    { 0x8850D2E8, 0x4, 2, 7, 30, 0, 0xD2E8, D_8850D2E8 }, // D_8850D2E8
+    { 0x8850D2BC, 0x4, 2, 14, 30, 0, 0xD2BC, D_8850D2BC }, // D_8850D2BC
+    { 0x8850D2C0, 0x2, 1, 14, 30, 0, 0xD2C0, D_8850D2C0 }, // D_8850D2C0
+    { 0x8850D2C2, 0xE, 7, 3, 30, 0, 0xD2C2, D_8850D2C2 }, // D_8850D2C2
+    { 0x8850D2E0, 0x4, 2, 3, 30, 0, 0xD2E0, D_8850D2E0 }, // D_8850D2E0
+    { 0x8850D2E4, 0x4, 2, 3, 30, 0, 0xD2E4, D_8850D2E4 }, // D_8850D2E4
+    { 0x8850D2E8, 0x4, 2, 3, 30, 0, 0xD2E8, D_8850D2E8 }, // D_8850D2E8
     { 0x8850D2EC, 0x84, 132, 0, 30, 0, 0xD2EC, D_8850D2EC }, // D_8850D2EC
     { 0x8850D380, 0x1B0, 432, 0, 30, 0, 0xD380, D_8850D380 }, // D_8850D380
-    { 0x8850D670, 0x4, 1, 10, 30, 0, 0xD670, D_8850D670 }, // D_8850D670
-    { 0x8850D674, 0x4, 1, 10, 30, 0, 0xD674, D_8850D674 }, // D_8850D674
-    { 0x8850D678, 0x14, 1, 210, 30, 0, 0xD678, D_8850D678 }, // D_8850D678
+    { 0x8850D670, 0x4, 1, 6, 30, 0, 0xD670, D_8850D670 }, // D_8850D670
+    { 0x8850D674, 0x4, 1, 6, 30, 0, 0xD674, D_8850D674 }, // D_8850D674
+    { 0x8850D678, 0x14, 1, 208, 30, 0, 0xD678, D_8850D678 }, // D_8850D678
     { 0x8850D6C8, 0x4, 4, 0, 30, 0, 0xD6C8, D_8850D6C8 }, // D_8850D6C8
-    { 0x8850D6CC, 0x4, 1, 10, 30, 0, 0xD6CC, D_8850D6CC }, // D_8850D6CC
-    { 0x8850D6D0, 0x8, 2, 17, 30, 0, 0xD6D0, D_8850D6D0 }, // D_8850D6D0
-    { 0x8850D6D8, 0x8, 8, 22, 30, 0, 0xD6D8, D_8850D6D8 }, // D_8850D6D8
-    { 0x8850D6E0, 0xC80, 1, 211, 30, 0, 0xD6E0, D_8850D6E0 }, // D_8850D6E0
+    { 0x8850D6CC, 0x4, 1, 6, 30, 0, 0xD6CC, D_8850D6CC }, // D_8850D6CC
+    { 0x8850D6D0, 0x8, 2, 13, 30, 0, 0xD6D0, D_8850D6D0 }, // D_8850D6D0
+    { 0x8850D6D8, 0x8, 8, 18, 30, 0, 0xD6D8, D_8850D6D8 }, // D_8850D6D8
+    { 0x8850D6E0, 0xC80, 1, 209, 30, 0, 0xD6E0, D_8850D6E0 }, // D_8850D6E0
     { 0x8850E361, 0x128F, 4751, 0, 30, 0, 0xE361, D_8850E361 }, // D_8850E361
-    { 0x88518038, 0x4, 4, 22, 30, 1, 0x0, D_88518038 }, // D_88518038
-    { 0x88518040, 0xC80, 1, 211, 30, 1, 0x0, D_88518040 }, // D_88518040
-    { 0x88518CC1, 0x4, 4, 22, 30, 1, 0x0, D_88518CC1 }, // D_88518CC1
+    { 0x88518038, 0x4, 4, 18, 30, 1, 0x0, D_88518038 }, // D_88518038
+    { 0x88518040, 0xC80, 1, 209, 30, 1, 0x0, D_88518040 }, // D_88518040
+    { 0x88518CC1, 0x4, 4, 18, 30, 1, 0x0, D_88518CC1 }, // D_88518CC1
     { 0x88522998, 0x4, 4, 0, 30, 1, 0x0, D_88522998 }, // D_88522998
-    { 0x885229A0, 0x4, 1, 15, 30, 1, 0x0, D_885229A0 }, // D_885229A0
+    { 0x885229A0, 0x4, 1, 11, 30, 1, 0x0, D_885229A0 }, // D_885229A0
     { 0x885229A8, 0x4, 4, 0, 30, 1, 0x0, D_885229A8 }, // D_885229A8
-    { 0x885229B0, 0x194, 1, 212, 30, 1, 0x0, D_885229B0 }, // D_885229B0
+    { 0x885229B0, 0x194, 1, 210, 30, 1, 0x0, D_885229B0 }, // D_885229B0
     { 0x88522B49, 0x4, 4, 0, 30, 1, 0x0, D_88522B49 }, // D_88522B49
     { 0x88523000, 0x4, 4, 0, 30, 1, 0x0, D_88523000 }, // D_88523000
-    { 0x88523004, 0x4, 1, 10, 30, 1, 0x0, D_88523004 }, // D_88523004
+    { 0x88523004, 0x4, 1, 6, 30, 1, 0x0, D_88523004 }, // D_88523004
     { 0x88523008, 0x8, 8, 0, 30, 1, 0x0, D_88523008 }, // D_88523008
-    { 0x88523010, 0x4, 1, 213, 30, 1, 0x0, D_88523010 }, // D_88523010
-    { 0x88523018, 0xC, 1, 215, 30, 1, 0x0, D_88523018 }, // D_88523018
-    { 0x88523030, 0x1C, 1, 216, 30, 1, 0x0, D_88523030 }, // D_88523030
-    { 0x8852304C, 0x4, 1, 10, 30, 1, 0x0, D_8852304C }, // D_8852304C
+    { 0x88523010, 0x4, 1, 211, 30, 1, 0x0, D_88523010 }, // D_88523010
+    { 0x88523018, 0xC, 1, 213, 30, 1, 0x0, D_88523018 }, // D_88523018
+    { 0x88523030, 0x1C, 1, 214, 30, 1, 0x0, D_88523030 }, // D_88523030
+    { 0x8852304C, 0x4, 1, 6, 30, 1, 0x0, D_8852304C }, // D_8852304C
     { 0x88523050, 0x4, 4, 0, 30, 1, 0x0, D_88523050 }, // D_88523050
-    { 0x885230F0, 0xC, 1, 217, 30, 1, 0x0, D_885230F0 }, // D_885230F0
+    { 0x885230F0, 0xC, 1, 215, 30, 1, 0x0, D_885230F0 }, // D_885230F0
     { 0x88523100, 0x4, 4, 0, 30, 1, 0x0, D_88523100 }, // D_88523100
     { 0x88523148, 0x4, 4, 0, 30, 1, 0x0, D_88523148 }, // D_88523148
     { 0x88600000, 0x20, 32, 0, 31, 0, 0x0, D_88600000 }, // D_88600000
-    { 0x88601500, 0x10, 4, 52, 31, 0, 0x1500, D_88601500 }, // D_88601500
+    { 0x88601500, 0x10, 4, 48, 31, 0, 0x1500, D_88601500 }, // D_88601500
     { 0x88601510, 0x14, 20, 0, 31, 0, 0x1510, D_88601510 }, // D_88601510
-    { 0x88601524, 0x288, 18, 218, 31, 0, 0x1524, D_88601524 }, // D_88601524
-    { 0x886017AC, 0x4, 1, 10, 31, 0, 0x17AC, D_886017AC }, // D_886017AC
-    { 0x886017B0, 0xF0, 30, 14, 31, 0, 0x17B0, D_886017B0 }, // D_886017B0
+    { 0x88601524, 0x288, 18, 216, 31, 0, 0x1524, D_88601524 }, // D_88601524
+    { 0x886017AC, 0x4, 1, 6, 31, 0, 0x17AC, D_886017AC }, // D_886017AC
+    { 0x886017B0, 0xF0, 30, 10, 31, 0, 0x17B0, D_886017B0 }, // D_886017B0
     { 0x886018A0, 0x8, 8, 0, 31, 0, 0x18A0, D_886018A0 }, // D_886018A0
-    { 0x886018A8, 0x4, 1, 10, 31, 0, 0x18A8, D_886018A8 }, // D_886018A8
-    { 0x886018AC, 0x4, 1, 10, 31, 0, 0x18AC, D_886018AC }, // D_886018AC
-    { 0x886018B0, 0x4, 1, 10, 31, 0, 0x18B0, D_886018B0 }, // D_886018B0
-    { 0x886018B4, 0x4, 1, 10, 31, 0, 0x18B4, D_886018B4 }, // D_886018B4
+    { 0x886018A8, 0x4, 1, 6, 31, 0, 0x18A8, D_886018A8 }, // D_886018A8
+    { 0x886018AC, 0x4, 1, 6, 31, 0, 0x18AC, D_886018AC }, // D_886018AC
+    { 0x886018B0, 0x4, 1, 6, 31, 0, 0x18B0, D_886018B0 }, // D_886018B0
+    { 0x886018B4, 0x4, 1, 6, 31, 0, 0x18B4, D_886018B4 }, // D_886018B4
     { 0x886018B8, 0x4, 4, 0, 31, 0, 0x18B8, D_886018B8 }, // D_886018B8
-    { 0x886018BC, 0x4, 1, 10, 31, 0, 0x18BC, D_886018BC }, // D_886018BC
+    { 0x886018BC, 0x4, 1, 6, 31, 0, 0x18BC, D_886018BC }, // D_886018BC
     { 0x886018C0, 0x4, 4, 0, 31, 0, 0x18C0, D_886018C0 }, // D_886018C0
-    { 0x886018C4, 0x4, 1, 10, 31, 0, 0x18C4, D_886018C4 }, // D_886018C4
-    { 0x886018C8, 0x8, 2, 10, 31, 0, 0x18C8, D_886018C8 }, // D_886018C8
-    { 0x886018D0, 0x10, 4, 19, 31, 0, 0x18D0, D_886018D0 }, // D_886018D0
-    { 0x886018E0, 0x10, 4, 19, 31, 0, 0x18E0, D_886018E0 }, // D_886018E0
-    { 0x886018F0, 0x10, 4, 19, 31, 0, 0x18F0, D_886018F0 }, // D_886018F0
-    { 0x88601900, 0xC, 3, 19, 31, 0, 0x1900, D_88601900 }, // D_88601900
-    { 0x8860190C, 0x4, 1, 10, 31, 0, 0x190C, D_8860190C }, // D_8860190C
+    { 0x886018C4, 0x4, 1, 6, 31, 0, 0x18C4, D_886018C4 }, // D_886018C4
+    { 0x886018C8, 0x8, 2, 6, 31, 0, 0x18C8, D_886018C8 }, // D_886018C8
+    { 0x886018D0, 0x10, 4, 15, 31, 0, 0x18D0, D_886018D0 }, // D_886018D0
+    { 0x886018E0, 0x10, 4, 15, 31, 0, 0x18E0, D_886018E0 }, // D_886018E0
+    { 0x886018F0, 0x10, 4, 15, 31, 0, 0x18F0, D_886018F0 }, // D_886018F0
+    { 0x88601900, 0xC, 3, 15, 31, 0, 0x1900, D_88601900 }, // D_88601900
+    { 0x8860190C, 0x4, 1, 6, 31, 0, 0x190C, D_8860190C }, // D_8860190C
     { 0x88601910, 0x14, 20, 0, 31, 0, 0x1910, D_88601910 }, // D_88601910
-    { 0x88601924, 0x4, 1, 19, 31, 0, 0x1924, D_88601924 }, // D_88601924
-    { 0x88601928, 0x8, 2, 19, 31, 0, 0x1928, D_88601928 }, // D_88601928
-    { 0x88601930, 0x8, 1, 219, 31, 0, 0x1930, D_88601930 }, // D_88601930
+    { 0x88601924, 0x4, 1, 15, 31, 0, 0x1924, D_88601924 }, // D_88601924
+    { 0x88601928, 0x8, 2, 15, 31, 0, 0x1928, D_88601928 }, // D_88601928
+    { 0x88601930, 0x8, 1, 217, 31, 0, 0x1930, D_88601930 }, // D_88601930
     { 0x88700000, 0x20, 32, 0, 32, 0, 0x0, D_88700000 }, // D_88700000
-    { 0x88701B00, 0xD4, 106, 18, 32, 0, 0x1B00, D_88701B00 }, // D_88701B00
-    { 0x88701BD4, 0xF0, 120, 18, 32, 0, 0x1BD4, D_88701BD4 }, // D_88701BD4
-    { 0x88701CC4, 0x110, 136, 18, 32, 0, 0x1CC4, D_88701CC4 }, // D_88701CC4
-    { 0x88701DD4, 0xA, 5, 18, 32, 0, 0x1DD4, D_88701DD4 }, // D_88701DD4
-    { 0x88701E00, 0x170, 92, 221, 32, 0, 0x1E00, D_88701E00 }, // D_88701E00
+    { 0x88701B00, 0xD4, 106, 14, 32, 0, 0x1B00, D_88701B00 }, // D_88701B00
+    { 0x88701BD4, 0xF0, 120, 14, 32, 0, 0x1BD4, D_88701BD4 }, // D_88701BD4
+    { 0x88701CC4, 0x110, 136, 14, 32, 0, 0x1CC4, D_88701CC4 }, // D_88701CC4
+    { 0x88701DD4, 0xA, 5, 14, 32, 0, 0x1DD4, D_88701DD4 }, // D_88701DD4
+    { 0x88701E00, 0x170, 92, 219, 32, 0, 0x1E00, D_88701E00 }, // D_88701E00
     { 0x88800000, 0x20, 32, 0, 33, 0, 0x0, D_88800000 }, // D_88800000
-    { 0x88803EF0, 0x160, 88, 17, 33, 0, 0x3EF0, D_88803EF0 }, // D_88803EF0
-    { 0x88804050, 0x4, 1, 17, 33, 0, 0x4050, D_88804050 }, // D_88804050
-    { 0x88804054, 0x4, 1, 10, 33, 0, 0x4054, D_88804054 }, // D_88804054
-    { 0x88804058, 0xC38, 782, 10, 33, 0, 0x4058, D_88804058 }, // D_88804058
+    { 0x88803EF0, 0x160, 88, 13, 33, 0, 0x3EF0, D_88803EF0 }, // D_88803EF0
+    { 0x88804050, 0x4, 1, 13, 33, 0, 0x4050, D_88804050 }, // D_88804050
+    { 0x88804054, 0x4, 1, 6, 33, 0, 0x4054, D_88804054 }, // D_88804054
+    { 0x88804058, 0xC38, 782, 6, 33, 0, 0x4058, D_88804058 }, // D_88804058
     { 0x88900000, 0x20, 32, 0, 34, 0, 0x0, D_88900000 }, // D_88900000
     { 0x88903E10, 0x1D0, 464, 0, 34, 0, 0x3E10, D_88903E10 }, // D_88903E10
     { 0x88904170, 0x20, 32, 0, 34, 0, 0x4170, D_88904170 }, // D_88904170
-    { 0x88904190, 0x10, 4, 17, 34, 0, 0x4190, D_88904190 }, // D_88904190
-    { 0x889041A0, 0x10, 16, 22, 34, 0, 0x41A0, D_889041A0 }, // D_889041A0
-    { 0x889041B0, 0x4, 1, 17, 34, 0, 0x41B0, D_889041B0 }, // D_889041B0
-    { 0x889041B4, 0x4, 1, 10, 34, 0, 0x41B4, D_889041B4 }, // D_889041B4
+    { 0x88904190, 0x10, 4, 13, 34, 0, 0x4190, D_88904190 }, // D_88904190
+    { 0x889041A0, 0x10, 16, 18, 34, 0, 0x41A0, D_889041A0 }, // D_889041A0
+    { 0x889041B0, 0x4, 1, 13, 34, 0, 0x41B0, D_889041B0 }, // D_889041B0
+    { 0x889041B4, 0x4, 1, 6, 34, 0, 0x41B4, D_889041B4 }, // D_889041B4
     { 0x889041B8, 0xB38, 2872, 0, 34, 0, 0x41B8, D_889041B8 }, // D_889041B8
     { 0x88A00000, 0x20, 32, 0, 35, 0, 0x0, D_88A00000 }, // D_88A00000
-    { 0x88A01B70, 0xF4, 61, 10, 35, 0, 0x1B70, D_88A01B70 }, // D_88A01B70
-    { 0x88A01C64, 0x28C, 163, 17, 35, 0, 0x1C64, D_88A01C64 }, // D_88A01C64
+    { 0x88A01B70, 0xF4, 61, 6, 35, 0, 0x1B70, D_88A01B70 }, // D_88A01B70
+    { 0x88A01C64, 0x28C, 163, 13, 35, 0, 0x1C64, D_88A01C64 }, // D_88A01C64
     { 0x88B00000, 0x20, 32, 0, 37, 0, 0x0, D_88B00000 }, // D_88B00000
     { 0x88B05810, 0x2E0, 736, 0, 37, 0, 0x5810, D_88B05810 }, // D_88B05810
-    { 0x88B05AF0, 0x40, 4, 228, 37, 0, 0x5AF0, D_88B05AF0 }, // D_88B05AF0
+    { 0x88B05AF0, 0x40, 4, 226, 37, 0, 0x5AF0, D_88B05AF0 }, // D_88B05AF0
     { 0x88B05B30, 0x98, 152, 0, 37, 0, 0x5B30, D_88B05B30 }, // D_88B05B30
-    { 0x88B05BC8, 0x10, 8, 18, 37, 0, 0x5BC8, D_88B05BC8 }, // D_88B05BC8
+    { 0x88B05BC8, 0x10, 8, 14, 37, 0, 0x5BC8, D_88B05BC8 }, // D_88B05BC8
     { 0x88B05BD8, 0x144, 324, 0, 37, 0, 0x5BD8, D_88B05BD8 }, // D_88B05BD8
-    { 0x88B05D1C, 0x54, 42, 18, 37, 0, 0x5D1C, D_88B05D1C }, // D_88B05D1C
-    { 0x88B05F60, 0x4, 1, 15, 37, 0, 0x5F60, D_88B05F60 }, // D_88B05F60
-    { 0x88B05F64, 0x4, 1, 10, 37, 0, 0x5F64, D_88B05F64 }, // D_88B05F64
-    { 0x88B05F68, 0x4, 1, 10, 37, 0, 0x5F68, D_88B05F68 }, // D_88B05F68
-    { 0x88B05F6C, 0x2, 1, 7, 37, 0, 0x5F6C, D_88B05F6C }, // D_88B05F6C
-    { 0x88B05F6E, 0x2, 1, 7, 37, 0, 0x5F6E, D_88B05F6E }, // D_88B05F6E
-    { 0x88B05F70, 0x10, 4, 10, 37, 0, 0x5F70, D_88B05F70 }, // D_88B05F70
+    { 0x88B05D1C, 0x54, 42, 14, 37, 0, 0x5D1C, D_88B05D1C }, // D_88B05D1C
+    { 0x88B05F60, 0x4, 1, 11, 37, 0, 0x5F60, D_88B05F60 }, // D_88B05F60
+    { 0x88B05F64, 0x4, 1, 6, 37, 0, 0x5F64, D_88B05F64 }, // D_88B05F64
+    { 0x88B05F68, 0x4, 1, 6, 37, 0, 0x5F68, D_88B05F68 }, // D_88B05F68
+    { 0x88B05F6C, 0x2, 1, 3, 37, 0, 0x5F6C, D_88B05F6C }, // D_88B05F6C
+    { 0x88B05F6E, 0x2, 1, 3, 37, 0, 0x5F6E, D_88B05F6E }, // D_88B05F6E
+    { 0x88B05F70, 0x10, 4, 6, 37, 0, 0x5F70, D_88B05F70 }, // D_88B05F70
     { 0x88B05F80, 0x4, 4, 0, 37, 0, 0x5F80, D_88B05F80 }, // D_88B05F80
     { 0x88B0636C, 0x10, 16, 0, 37, 0, 0x636C, D_88B0636C }, // D_88B0636C
     { 0x88B069AC, 0x48, 72, 0, 37, 0, 0x69AC, D_88B069AC }, // D_88B069AC
-    { 0x88B069F4, 0x2CC, 179, 10, 37, 0, 0x69F4, D_88B069F4 }, // D_88B069F4
-    { 0x88C01830, 0x20, 8, 17, 38, 0, 0x1830, D_88C01830 }, // D_88C01830
+    { 0x88B069F4, 0x2CC, 179, 6, 37, 0, 0x69F4, D_88B069F4 }, // D_88B069F4
+    { 0x88C01830, 0x20, 8, 13, 38, 0, 0x1830, D_88C01830 }, // D_88C01830
     { 0x88C01850, 0x70, 112, 0, 38, 0, 0x1850, D_88C01850 }, // D_88C01850
-    { 0x88C018C0, 0x10, 8, 18, 38, 0, 0x18C0, D_88C018C0 }, // D_88C018C0
+    { 0x88C018C0, 0x10, 8, 14, 38, 0, 0x18C0, D_88C018C0 }, // D_88C018C0
     { 0x88C01924, 0x124, 292, 0, 38, 0, 0x1924, D_88C01924 }, // D_88C01924
-    { 0x88C01A48, 0x4, 1, 19, 38, 0, 0x1A48, D_88C01A48 }, // D_88C01A48
-    { 0x88C01A4C, 0x4, 1, 19, 38, 0, 0x1A4C, D_88C01A4C }, // D_88C01A4C
-    { 0x88C01A50, 0x4, 1, 19, 38, 0, 0x1A50, D_88C01A50 }, // D_88C01A50
-    { 0x88C01A54, 0xC, 3, 19, 38, 0, 0x1A54, D_88C01A54 }, // D_88C01A54
-    { 0x88C01A60, 0x480, 288, 229, 38, 0, 0x1A60, D_88C01A60 }, // D_88C01A60
+    { 0x88C01A48, 0x4, 1, 15, 38, 0, 0x1A48, D_88C01A48 }, // D_88C01A48
+    { 0x88C01A4C, 0x4, 1, 15, 38, 0, 0x1A4C, D_88C01A4C }, // D_88C01A4C
+    { 0x88C01A50, 0x4, 1, 15, 38, 0, 0x1A50, D_88C01A50 }, // D_88C01A50
+    { 0x88C01A54, 0xC, 3, 15, 38, 0, 0x1A54, D_88C01A54 }, // D_88C01A54
+    { 0x88C01A60, 0x480, 288, 227, 38, 0, 0x1A60, D_88C01A60 }, // D_88C01A60
     { 0x88D00740, 0x200, 512, 0, 39, 0, 0x740, D_88D00740 }, // D_88D00740
-    { 0x88D00940, 0xC, 3, 10, 39, 0, 0x940, D_88D00940 }, // D_88D00940
-    { 0x88D0094C, 0x38, 14, 10, 39, 0, 0x94C, D_88D0094C }, // D_88D0094C
-    { 0x88D00984, 0xC, 3, 10, 39, 0, 0x984, D_88D00984 }, // D_88D00984
-    { 0x88D00990, 0x2C, 11, 10, 39, 0, 0x990, D_88D00990 }, // D_88D00990
-    { 0x88D009BC, 0x30, 12, 10, 39, 0, 0x9BC, D_88D009BC }, // D_88D009BC
-    { 0x88D009EC, 0x34, 13, 10, 39, 0, 0x9EC, D_88D009EC }, // D_88D009EC
-    { 0x88D00A20, 0x24, 9, 10, 39, 0, 0xA20, D_88D00A20 }, // D_88D00A20
-    { 0x88D00A44, 0xC, 3, 10, 39, 0, 0xA44, D_88D00A44 }, // D_88D00A44
-    { 0x88D00A50, 0xC, 3, 10, 39, 0, 0xA50, D_88D00A50 }, // D_88D00A50
-    { 0x88D00A5C, 0xC, 3, 10, 39, 0, 0xA5C, D_88D00A5C }, // D_88D00A5C
-    { 0x88D00A68, 0xC, 3, 10, 39, 0, 0xA68, D_88D00A68 }, // D_88D00A68
-    { 0x88D00A74, 0x4, 1, 19, 39, 0, 0xA74, D_88D00A74 }, // D_88D00A74
-    { 0x88D00A78, 0x208, 130, 19, 39, 0, 0xA78, D_88D00A78 }, // D_88D00A78
+    { 0x88D00940, 0xC, 3, 6, 39, 0, 0x940, D_88D00940 }, // D_88D00940
+    { 0x88D0094C, 0x38, 14, 6, 39, 0, 0x94C, D_88D0094C }, // D_88D0094C
+    { 0x88D00984, 0xC, 3, 6, 39, 0, 0x984, D_88D00984 }, // D_88D00984
+    { 0x88D00990, 0x2C, 11, 6, 39, 0, 0x990, D_88D00990 }, // D_88D00990
+    { 0x88D009BC, 0x30, 12, 6, 39, 0, 0x9BC, D_88D009BC }, // D_88D009BC
+    { 0x88D009EC, 0x34, 13, 6, 39, 0, 0x9EC, D_88D009EC }, // D_88D009EC
+    { 0x88D00A20, 0x24, 9, 6, 39, 0, 0xA20, D_88D00A20 }, // D_88D00A20
+    { 0x88D00A44, 0xC, 3, 6, 39, 0, 0xA44, D_88D00A44 }, // D_88D00A44
+    { 0x88D00A50, 0xC, 3, 6, 39, 0, 0xA50, D_88D00A50 }, // D_88D00A50
+    { 0x88D00A5C, 0xC, 3, 6, 39, 0, 0xA5C, D_88D00A5C }, // D_88D00A5C
+    { 0x88D00A68, 0xC, 3, 6, 39, 0, 0xA68, D_88D00A68 }, // D_88D00A68
+    { 0x88D00A74, 0x4, 1, 15, 39, 0, 0xA74, D_88D00A74 }, // D_88D00A74
+    { 0x88D00A78, 0x208, 130, 15, 39, 0, 0xA78, D_88D00A78 }, // D_88D00A78
     { 0x8AB00000, 0x20, 32, 0, 42, 0, 0x0, D_8AB00000 }, // D_8AB00000
-    { 0x8AB11060, 0x34, 1, 258, 42, 0, 0x11060, D_8AB11060 }, // D_8AB11060
-    { 0x8AB11094, 0x34, 1, 258, 42, 0, 0x11094, D_8AB11094 }, // D_8AB11094
-    { 0x8AB110C8, 0x34, 1, 258, 42, 0, 0x110C8, D_8AB110C8 }, // D_8AB110C8
-    { 0x8AB110FC, 0x34, 1, 258, 42, 0, 0x110FC, D_8AB110FC }, // D_8AB110FC
-    { 0x8AB11130, 0x34, 1, 258, 42, 0, 0x11130, D_8AB11130 }, // D_8AB11130
-    { 0x8AB11168, 0x48, 9, 14, 42, 0, 0x11168, D_8AB11168 }, // D_8AB11168
-    { 0x8AB111B0, 0x58, 11, 14, 42, 0, 0x111B0, D_8AB111B0 }, // D_8AB111B0
-    { 0x8AB11208, 0x8, 4, 18, 42, 0, 0x11208, D_8AB11208 }, // D_8AB11208
+    { 0x8AB11060, 0x34, 1, 256, 42, 0, 0x11060, D_8AB11060 }, // D_8AB11060
+    { 0x8AB11094, 0x34, 1, 256, 42, 0, 0x11094, D_8AB11094 }, // D_8AB11094
+    { 0x8AB110C8, 0x34, 1, 256, 42, 0, 0x110C8, D_8AB110C8 }, // D_8AB110C8
+    { 0x8AB110FC, 0x34, 1, 256, 42, 0, 0x110FC, D_8AB110FC }, // D_8AB110FC
+    { 0x8AB11130, 0x34, 1, 256, 42, 0, 0x11130, D_8AB11130 }, // D_8AB11130
+    { 0x8AB11168, 0x48, 9, 10, 42, 0, 0x11168, D_8AB11168 }, // D_8AB11168
+    { 0x8AB111B0, 0x58, 11, 10, 42, 0, 0x111B0, D_8AB111B0 }, // D_8AB111B0
+    { 0x8AB11208, 0x8, 4, 14, 42, 0, 0x11208, D_8AB11208 }, // D_8AB11208
     { 0x8AB11210, 0x54, 84, 0, 42, 0, 0x11210, D_8AB11210 }, // D_8AB11210
-    { 0x8AB11264, 0x4, 1, 52, 42, 0, 0x11264, D_8AB11264 }, // D_8AB11264
+    { 0x8AB11264, 0x4, 1, 48, 42, 0, 0x11264, D_8AB11264 }, // D_8AB11264
     { 0x8AB11268, 0x18, 24, 0, 42, 0, 0x11268, D_8AB11268 }, // D_8AB11268
-    { 0x8AB11280, 0x4, 1, 10, 42, 0, 0x11280, D_8AB11280 }, // D_8AB11280
+    { 0x8AB11280, 0x4, 1, 6, 42, 0, 0x11280, D_8AB11280 }, // D_8AB11280
     { 0x8AB11284, 0x18, 24, 0, 42, 0, 0x11284, D_8AB11284 }, // D_8AB11284
-    { 0x8AB1129C, 0x4, 1, 52, 42, 0, 0x1129C, D_8AB1129C }, // D_8AB1129C
-    { 0x8AB112A0, 0x4, 1, 10, 42, 0, 0x112A0, D_8AB112A0 }, // D_8AB112A0
+    { 0x8AB1129C, 0x4, 1, 48, 42, 0, 0x1129C, D_8AB1129C }, // D_8AB1129C
+    { 0x8AB112A0, 0x4, 1, 6, 42, 0, 0x112A0, D_8AB112A0 }, // D_8AB112A0
     { 0x8AB112A4, 0x18, 24, 0, 42, 0, 0x112A4, D_8AB112A4 }, // D_8AB112A4
-    { 0x8AB112BC, 0x4, 1, 52, 42, 0, 0x112BC, D_8AB112BC }, // D_8AB112BC
-    { 0x8AB112C0, 0x4, 1, 10, 42, 0, 0x112C0, D_8AB112C0 }, // D_8AB112C0
-    { 0x8AB112C4, 0x4, 1, 52, 42, 0, 0x112C4, D_8AB112C4 }, // D_8AB112C4
+    { 0x8AB112BC, 0x4, 1, 48, 42, 0, 0x112BC, D_8AB112BC }, // D_8AB112BC
+    { 0x8AB112C0, 0x4, 1, 6, 42, 0, 0x112C0, D_8AB112C0 }, // D_8AB112C0
+    { 0x8AB112C4, 0x4, 1, 48, 42, 0, 0x112C4, D_8AB112C4 }, // D_8AB112C4
     { 0x8AB112C8, 0x30, 48, 0, 42, 0, 0x112C8, D_8AB112C8 }, // D_8AB112C8
-    { 0x8AB112F8, 0x108, 66, 52, 42, 0, 0x112F8, D_8AB112F8 }, // D_8AB112F8
+    { 0x8AB112F8, 0x108, 66, 48, 42, 0, 0x112F8, D_8AB112F8 }, // D_8AB112F8
     { 0x8AB11400, 0x254, 596, 0, 42, 0, 0x11400, D_8AB11400 }, // D_8AB11400
-    { 0x8AB11654, 0x4, 1, 19, 42, 0, 0x11654, D_8AB11654 }, // D_8AB11654
-    { 0x8AB11658, 0x4, 1, 19, 42, 0, 0x11658, D_8AB11658 }, // D_8AB11658
-    { 0x8AB1165C, 0x1B4, 109, 19, 42, 0, 0x1165C, D_8AB1165C }, // D_8AB1165C
-    { 0x8AB11D00, 0x4, 1, 15, 42, 0, 0x11D00, D_8AB11D00 }, // D_8AB11D00
+    { 0x8AB11654, 0x4, 1, 15, 42, 0, 0x11654, D_8AB11654 }, // D_8AB11654
+    { 0x8AB11658, 0x4, 1, 15, 42, 0, 0x11658, D_8AB11658 }, // D_8AB11658
+    { 0x8AB1165C, 0x1B4, 109, 15, 42, 0, 0x1165C, D_8AB1165C }, // D_8AB1165C
+    { 0x8AB11D00, 0x4, 1, 11, 42, 0, 0x11D00, D_8AB11D00 }, // D_8AB11D00
     { 0x8AB11D04, 0x4, 1, 2, 42, 0, 0x11D04, D_8AB11D04 }, // D_8AB11D04
-    { 0x8AB11D08, 0x4, 1, 15, 42, 0, 0x11D08, D_8AB11D08 }, // D_8AB11D08
-    { 0x8AB11D0C, 0x4, 1, 17, 42, 0, 0x11D0C, D_8AB11D0C }, // D_8AB11D0C
+    { 0x8AB11D08, 0x4, 1, 11, 42, 0, 0x11D08, D_8AB11D08 }, // D_8AB11D08
+    { 0x8AB11D0C, 0x4, 1, 13, 42, 0, 0x11D0C, D_8AB11D0C }, // D_8AB11D0C
     { 0x8AB11D10, 0x958, 2392, 0, 42, 0, 0x11D10, D_8AB11D10 }, // D_8AB11D10
-    { 0x8AB12668, 0x4, 1, 17, 42, 0, 0x12668, D_8AB12668 }, // D_8AB12668
-    { 0x8AB1266C, 0x4, 1, 15, 42, 0, 0x1266C, D_8AB1266C }, // D_8AB1266C
-    { 0x8AB12670, 0x4, 1, 15, 42, 0, 0x12670, D_8AB12670 }, // D_8AB12670
-    { 0x8AB12674, 0x4, 1, 15, 42, 0, 0x12674, D_8AB12674 }, // D_8AB12674
-    { 0x8AB12678, 0x4, 1, 17, 42, 0, 0x12678, D_8AB12678 }, // D_8AB12678
-    { 0x8AB1267C, 0x4, 1, 15, 42, 0, 0x1267C, D_8AB1267C }, // D_8AB1267C
-    { 0x8AB12680, 0x4, 1, 15, 42, 0, 0x12680, D_8AB12680 }, // D_8AB12680
-    { 0x8AB12684, 0x4, 1, 15, 42, 0, 0x12684, D_8AB12684 }, // D_8AB12684
-    { 0x8AB12688, 0x4, 1, 15, 42, 0, 0x12688, D_8AB12688 }, // D_8AB12688
+    { 0x8AB12668, 0x4, 1, 13, 42, 0, 0x12668, D_8AB12668 }, // D_8AB12668
+    { 0x8AB1266C, 0x4, 1, 11, 42, 0, 0x1266C, D_8AB1266C }, // D_8AB1266C
+    { 0x8AB12670, 0x4, 1, 11, 42, 0, 0x12670, D_8AB12670 }, // D_8AB12670
+    { 0x8AB12674, 0x4, 1, 11, 42, 0, 0x12674, D_8AB12674 }, // D_8AB12674
+    { 0x8AB12678, 0x4, 1, 13, 42, 0, 0x12678, D_8AB12678 }, // D_8AB12678
+    { 0x8AB1267C, 0x4, 1, 11, 42, 0, 0x1267C, D_8AB1267C }, // D_8AB1267C
+    { 0x8AB12680, 0x4, 1, 11, 42, 0, 0x12680, D_8AB12680 }, // D_8AB12680
+    { 0x8AB12684, 0x4, 1, 11, 42, 0, 0x12684, D_8AB12684 }, // D_8AB12684
+    { 0x8AB12688, 0x4, 1, 11, 42, 0, 0x12688, D_8AB12688 }, // D_8AB12688
     { 0x8AB1268C, 0x4, 1, 2, 42, 0, 0x1268C, D_8AB1268C }, // D_8AB1268C
-    { 0x8AB12690, 0x2, 1, 7, 42, 0, 0x12690, D_8AB12690 }, // D_8AB12690
-    { 0x8AB12692, 0x2, 1, 7, 42, 0, 0x12692, D_8AB12692 }, // D_8AB12692
-    { 0x8AB12694, 0x2, 1, 7, 42, 0, 0x12694, D_8AB12694 }, // D_8AB12694
-    { 0x8AB12696, 0x2, 1, 7, 42, 0, 0x12696, D_8AB12696 }, // D_8AB12696
-    { 0x8AB12698, 0x2, 1, 7, 42, 0, 0x12698, D_8AB12698 }, // D_8AB12698
-    { 0x8AB1269A, 0x2, 1, 7, 42, 0, 0x1269A, D_8AB1269A }, // D_8AB1269A
-    { 0x8AB1269C, 0x2, 1, 7, 42, 0, 0x1269C, D_8AB1269C }, // D_8AB1269C
-    { 0x8AB1269E, 0x2, 1, 18, 42, 0, 0x1269E, D_8AB1269E }, // D_8AB1269E
-    { 0x8AB126A0, 0x8, 4, 7, 42, 0, 0x126A0, D_8AB126A0 }, // D_8AB126A0
+    { 0x8AB12690, 0x2, 1, 3, 42, 0, 0x12690, D_8AB12690 }, // D_8AB12690
+    { 0x8AB12692, 0x2, 1, 3, 42, 0, 0x12692, D_8AB12692 }, // D_8AB12692
+    { 0x8AB12694, 0x2, 1, 3, 42, 0, 0x12694, D_8AB12694 }, // D_8AB12694
+    { 0x8AB12696, 0x2, 1, 3, 42, 0, 0x12696, D_8AB12696 }, // D_8AB12696
+    { 0x8AB12698, 0x2, 1, 3, 42, 0, 0x12698, D_8AB12698 }, // D_8AB12698
+    { 0x8AB1269A, 0x2, 1, 3, 42, 0, 0x1269A, D_8AB1269A }, // D_8AB1269A
+    { 0x8AB1269C, 0x2, 1, 3, 42, 0, 0x1269C, D_8AB1269C }, // D_8AB1269C
+    { 0x8AB1269E, 0x2, 1, 14, 42, 0, 0x1269E, D_8AB1269E }, // D_8AB1269E
+    { 0x8AB126A0, 0x8, 4, 3, 42, 0, 0x126A0, D_8AB126A0 }, // D_8AB126A0
     { 0x8AB126A8, 0x600, 1536, 0, 42, 0, 0x126A8, D_8AB126A8 }, // D_8AB126A8
-    { 0x8AB12CA8, 0x8, 2, 10, 42, 0, 0x12CA8, D_8AB12CA8 }, // D_8AB12CA8
+    { 0x8AB12CA8, 0x8, 2, 6, 42, 0, 0x12CA8, D_8AB12CA8 }, // D_8AB12CA8
     { 0x8AB12CB0, 0x4, 4, 0, 42, 0, 0x12CB0, D_8AB12CB0 }, // D_8AB12CB0
-    { 0x8AB12CB4, 0x4, 2, 7, 42, 0, 0x12CB4, D_8AB12CB4 }, // D_8AB12CB4
-    { 0x8AB12CB8, 0x4, 1, 10, 42, 0, 0x12CB8, D_8AB12CB8 }, // D_8AB12CB8
+    { 0x8AB12CB4, 0x4, 2, 3, 42, 0, 0x12CB4, D_8AB12CB4 }, // D_8AB12CB4
+    { 0x8AB12CB8, 0x4, 1, 6, 42, 0, 0x12CB8, D_8AB12CB8 }, // D_8AB12CB8
     { 0x8AB12CBC, 0x4, 4, 0, 42, 0, 0x12CBC, D_8AB12CBC }, // D_8AB12CBC
-    { 0x8AB12CC0, 0x4, 2, 7, 42, 0, 0x12CC0, D_8AB12CC0 }, // D_8AB12CC0
-    { 0x8AB12CC4, 0x4, 1, 17, 42, 0, 0x12CC4, D_8AB12CC4 }, // D_8AB12CC4
+    { 0x8AB12CC0, 0x4, 2, 3, 42, 0, 0x12CC0, D_8AB12CC0 }, // D_8AB12CC0
+    { 0x8AB12CC4, 0x4, 1, 13, 42, 0, 0x12CC4, D_8AB12CC4 }, // D_8AB12CC4
     { 0x8AB12CC8, 0x80, 128, 0, 42, 0, 0x12CC8, D_8AB12CC8 }, // D_8AB12CC8
-    { 0x8AB12D48, 0x4, 2, 7, 42, 0, 0x12D48, D_8AB12D48 }, // D_8AB12D48
-    { 0x8AB12D4C, 0x4, 1, 10, 42, 0, 0x12D4C, D_8AB12D4C }, // D_8AB12D4C
-    { 0x8AB12D50, 0x4, 1, 10, 42, 0, 0x12D50, D_8AB12D50 }, // D_8AB12D50
-    { 0x8AB12D54, 0x4, 2, 7, 42, 0, 0x12D54, D_8AB12D54 }, // D_8AB12D54
-    { 0x8AB12D58, 0x4, 1, 17, 42, 0, 0x12D58, D_8AB12D58 }, // D_8AB12D58
+    { 0x8AB12D48, 0x4, 2, 3, 42, 0, 0x12D48, D_8AB12D48 }, // D_8AB12D48
+    { 0x8AB12D4C, 0x4, 1, 6, 42, 0, 0x12D4C, D_8AB12D4C }, // D_8AB12D4C
+    { 0x8AB12D50, 0x4, 1, 6, 42, 0, 0x12D50, D_8AB12D50 }, // D_8AB12D50
+    { 0x8AB12D54, 0x4, 2, 3, 42, 0, 0x12D54, D_8AB12D54 }, // D_8AB12D54
+    { 0x8AB12D58, 0x4, 1, 13, 42, 0, 0x12D58, D_8AB12D58 }, // D_8AB12D58
     { 0x8AB12D5C, 0x80, 128, 0, 42, 0, 0x12D5C, D_8AB12D5C }, // D_8AB12D5C
-    { 0x8AB12DDC, 0x4, 2, 7, 42, 0, 0x12DDC, D_8AB12DDC }, // D_8AB12DDC
-    { 0x8AB12DE0, 0x4, 1, 10, 42, 0, 0x12DE0, D_8AB12DE0 }, // D_8AB12DE0
-    { 0x8AB12DE4, 0x4, 1, 10, 42, 0, 0x12DE4, D_8AB12DE4 }, // D_8AB12DE4
-    { 0x8AB12DE8, 0x4, 2, 7, 42, 0, 0x12DE8, D_8AB12DE8 }, // D_8AB12DE8
-    { 0x8AB12DEC, 0x4, 1, 17, 42, 0, 0x12DEC, D_8AB12DEC }, // D_8AB12DEC
+    { 0x8AB12DDC, 0x4, 2, 3, 42, 0, 0x12DDC, D_8AB12DDC }, // D_8AB12DDC
+    { 0x8AB12DE0, 0x4, 1, 6, 42, 0, 0x12DE0, D_8AB12DE0 }, // D_8AB12DE0
+    { 0x8AB12DE4, 0x4, 1, 6, 42, 0, 0x12DE4, D_8AB12DE4 }, // D_8AB12DE4
+    { 0x8AB12DE8, 0x4, 2, 3, 42, 0, 0x12DE8, D_8AB12DE8 }, // D_8AB12DE8
+    { 0x8AB12DEC, 0x4, 1, 13, 42, 0, 0x12DEC, D_8AB12DEC }, // D_8AB12DEC
     { 0x8AB12DF0, 0x80, 128, 0, 42, 0, 0x12DF0, D_8AB12DF0 }, // D_8AB12DF0
-    { 0x8AB12E70, 0x4, 2, 7, 42, 0, 0x12E70, D_8AB12E70 }, // D_8AB12E70
-    { 0x8AB12E74, 0x4, 1, 10, 42, 0, 0x12E74, D_8AB12E74 }, // D_8AB12E74
-    { 0x8AB12E78, 0x4, 1, 10, 42, 0, 0x12E78, D_8AB12E78 }, // D_8AB12E78
-    { 0x8AB12E7C, 0x4, 2, 7, 42, 0, 0x12E7C, D_8AB12E7C }, // D_8AB12E7C
-    { 0x8AB12E80, 0x4, 1, 17, 42, 0, 0x12E80, D_8AB12E80 }, // D_8AB12E80
+    { 0x8AB12E70, 0x4, 2, 3, 42, 0, 0x12E70, D_8AB12E70 }, // D_8AB12E70
+    { 0x8AB12E74, 0x4, 1, 6, 42, 0, 0x12E74, D_8AB12E74 }, // D_8AB12E74
+    { 0x8AB12E78, 0x4, 1, 6, 42, 0, 0x12E78, D_8AB12E78 }, // D_8AB12E78
+    { 0x8AB12E7C, 0x4, 2, 3, 42, 0, 0x12E7C, D_8AB12E7C }, // D_8AB12E7C
+    { 0x8AB12E80, 0x4, 1, 13, 42, 0, 0x12E80, D_8AB12E80 }, // D_8AB12E80
     { 0x8AB12E84, 0x10A4, 4260, 0, 42, 0, 0x12E84, D_8AB12E84 }, // D_8AB12E84
-    { 0x8AB13F28, 0x4, 1, 17, 42, 0, 0x13F28, D_8AB13F28 }, // D_8AB13F28
-    { 0x8AB13F2C, 0x2, 1, 7, 42, 0, 0x13F2C, D_8AB13F2C }, // D_8AB13F2C
-    { 0x8AB13F2E, 0x2, 1, 18, 42, 0, 0x13F2E, D_8AB13F2E }, // D_8AB13F2E
-    { 0x8AB13F30, 0x258, 300, 7, 42, 0, 0x13F30, D_8AB13F30 }, // D_8AB13F30
-    { 0x8AB14188, 0x4, 1, 10, 42, 0, 0x14188, D_8AB14188 }, // D_8AB14188
-    { 0x8AB1418C, 0x2, 1, 7, 42, 0, 0x1418C, D_8AB1418C }, // D_8AB1418C
-    { 0x8AB1418E, 0x2, 1, 7, 42, 0, 0x1418E, D_8AB1418E }, // D_8AB1418E
-    { 0x8AB14190, 0x8, 2, 17, 42, 0, 0x14190, D_8AB14190 }, // D_8AB14190
-    { 0x8AB14198, 0x4, 1, 10, 42, 0, 0x14198, D_8AB14198 }, // D_8AB14198
-    { 0x8AB1419C, 0x4, 1, 17, 42, 0, 0x1419C, D_8AB1419C }, // D_8AB1419C
-    { 0x8AB141A0, 0xC, 3, 17, 42, 0, 0x141A0, D_8AB141A0 }, // D_8AB141A0
-    { 0x8AB141AC, 0x4, 1, 15, 42, 0, 0x141AC, D_8AB141AC }, // D_8AB141AC
-    { 0x8AB141B0, 0x4, 1, 15, 42, 0, 0x141B0, D_8AB141B0 }, // D_8AB141B0
-    { 0x8AB141B4, 0x4, 1, 15, 42, 0, 0x141B4, D_8AB141B4 }, // D_8AB141B4
-    { 0x8AB141B8, 0x4, 1, 15, 42, 0, 0x141B8, D_8AB141B8 }, // D_8AB141B8
-    { 0x8AB141BC, 0x4, 1, 15, 42, 0, 0x141BC, D_8AB141BC }, // D_8AB141BC
-    { 0x8AB141C0, 0x8, 2, 15, 42, 0, 0x141C0, D_8AB141C0 }, // D_8AB141C0
+    { 0x8AB13F28, 0x4, 1, 13, 42, 0, 0x13F28, D_8AB13F28 }, // D_8AB13F28
+    { 0x8AB13F2C, 0x2, 1, 3, 42, 0, 0x13F2C, D_8AB13F2C }, // D_8AB13F2C
+    { 0x8AB13F2E, 0x2, 1, 14, 42, 0, 0x13F2E, D_8AB13F2E }, // D_8AB13F2E
+    { 0x8AB13F30, 0x258, 300, 3, 42, 0, 0x13F30, D_8AB13F30 }, // D_8AB13F30
+    { 0x8AB14188, 0x4, 1, 6, 42, 0, 0x14188, D_8AB14188 }, // D_8AB14188
+    { 0x8AB1418C, 0x2, 1, 3, 42, 0, 0x1418C, D_8AB1418C }, // D_8AB1418C
+    { 0x8AB1418E, 0x2, 1, 3, 42, 0, 0x1418E, D_8AB1418E }, // D_8AB1418E
+    { 0x8AB14190, 0x8, 2, 13, 42, 0, 0x14190, D_8AB14190 }, // D_8AB14190
+    { 0x8AB14198, 0x4, 1, 6, 42, 0, 0x14198, D_8AB14198 }, // D_8AB14198
+    { 0x8AB1419C, 0x4, 1, 13, 42, 0, 0x1419C, D_8AB1419C }, // D_8AB1419C
+    { 0x8AB141A0, 0xC, 3, 13, 42, 0, 0x141A0, D_8AB141A0 }, // D_8AB141A0
+    { 0x8AB141AC, 0x4, 1, 11, 42, 0, 0x141AC, D_8AB141AC }, // D_8AB141AC
+    { 0x8AB141B0, 0x4, 1, 11, 42, 0, 0x141B0, D_8AB141B0 }, // D_8AB141B0
+    { 0x8AB141B4, 0x4, 1, 11, 42, 0, 0x141B4, D_8AB141B4 }, // D_8AB141B4
+    { 0x8AB141B8, 0x4, 1, 11, 42, 0, 0x141B8, D_8AB141B8 }, // D_8AB141B8
+    { 0x8AB141BC, 0x4, 1, 11, 42, 0, 0x141BC, D_8AB141BC }, // D_8AB141BC
+    { 0x8AB141C0, 0x8, 2, 11, 42, 0, 0x141C0, D_8AB141C0 }, // D_8AB141C0
     { 0x8AB141C8, 0x4, 4, 0, 42, 0, 0x141C8, D_8AB141C8 }, // D_8AB141C8
-    { 0x8AB141CC, 0x4, 1, 15, 42, 0, 0x141CC, D_8AB141CC }, // D_8AB141CC
-    { 0x8AB141D0, 0x4, 1, 15, 42, 0, 0x141D0, D_8AB141D0 }, // D_8AB141D0
-    { 0x8AB141D4, 0x4, 1, 15, 42, 0, 0x141D4, D_8AB141D4 }, // D_8AB141D4
+    { 0x8AB141CC, 0x4, 1, 11, 42, 0, 0x141CC, D_8AB141CC }, // D_8AB141CC
+    { 0x8AB141D0, 0x4, 1, 11, 42, 0, 0x141D0, D_8AB141D0 }, // D_8AB141D0
+    { 0x8AB141D4, 0x4, 1, 11, 42, 0, 0x141D4, D_8AB141D4 }, // D_8AB141D4
     { 0x8AB141D8, 0x94, 148, 0, 42, 0, 0x141D8, D_8AB141D8 }, // D_8AB141D8
     { 0x8AB14278, 0x1E4, 484, 0, 42, 0, 0x14278, D_8AB14278 }, // D_8AB14278
     { 0x8AB14468, 0x44, 68, 0, 42, 0, 0x14468, D_8AB14468 }, // D_8AB14468
     { 0x8AB144E0, 0x168, 360, 0, 42, 0, 0x144E0, D_8AB144E0 }, // D_8AB144E0
-    { 0x8AB14648, 0x2, 1, 7, 42, 0, 0x14648, D_8AB14648 }, // D_8AB14648
-    { 0x8AB1464A, 0x2, 1, 18, 42, 0, 0x1464A, D_8AB1464A }, // D_8AB1464A
-    { 0x8AB1464C, 0x2, 1, 18, 42, 0, 0x1464C, D_8AB1464C }, // D_8AB1464C
-    { 0x8AB1464E, 0x2, 1, 18, 42, 0, 0x1464E, D_8AB1464E }, // D_8AB1464E
-    { 0x8AB14650, 0x2, 1, 18, 42, 0, 0x14650, D_8AB14650 }, // D_8AB14650
-    { 0x8AB14652, 0x2, 1, 18, 42, 0, 0x14652, D_8AB14652 }, // D_8AB14652
-    { 0x8AB14654, 0x2, 1, 18, 42, 0, 0x14654, D_8AB14654 }, // D_8AB14654
-    { 0x8AB14656, 0x2, 1, 18, 42, 0, 0x14656, D_8AB14656 }, // D_8AB14656
-    { 0x8AB14658, 0x8, 4, 18, 42, 0, 0x14658, D_8AB14658 }, // D_8AB14658
-    { 0x8AB14660, 0x8, 4, 18, 42, 0, 0x14660, D_8AB14660 }, // D_8AB14660
-    { 0x8AB14668, 0x2, 1, 7, 42, 0, 0x14668, D_8AB14668 }, // D_8AB14668
-    { 0x8AB1466A, 0x2, 1, 7, 42, 0, 0x1466A, D_8AB1466A }, // D_8AB1466A
-    { 0x8AB1466C, 0x2, 1, 7, 42, 0, 0x1466C, D_8AB1466C }, // D_8AB1466C
-    { 0x8AB1466E, 0x2, 1, 7, 42, 0, 0x1466E, D_8AB1466E }, // D_8AB1466E
-    { 0x8AB14678, 0x8, 4, 7, 42, 0, 0x14678, D_8AB14678 }, // D_8AB14678
+    { 0x8AB14648, 0x2, 1, 3, 42, 0, 0x14648, D_8AB14648 }, // D_8AB14648
+    { 0x8AB1464A, 0x2, 1, 14, 42, 0, 0x1464A, D_8AB1464A }, // D_8AB1464A
+    { 0x8AB1464C, 0x2, 1, 14, 42, 0, 0x1464C, D_8AB1464C }, // D_8AB1464C
+    { 0x8AB1464E, 0x2, 1, 14, 42, 0, 0x1464E, D_8AB1464E }, // D_8AB1464E
+    { 0x8AB14650, 0x2, 1, 14, 42, 0, 0x14650, D_8AB14650 }, // D_8AB14650
+    { 0x8AB14652, 0x2, 1, 14, 42, 0, 0x14652, D_8AB14652 }, // D_8AB14652
+    { 0x8AB14654, 0x2, 1, 14, 42, 0, 0x14654, D_8AB14654 }, // D_8AB14654
+    { 0x8AB14656, 0x2, 1, 14, 42, 0, 0x14656, D_8AB14656 }, // D_8AB14656
+    { 0x8AB14658, 0x8, 4, 14, 42, 0, 0x14658, D_8AB14658 }, // D_8AB14658
+    { 0x8AB14660, 0x8, 4, 14, 42, 0, 0x14660, D_8AB14660 }, // D_8AB14660
+    { 0x8AB14668, 0x2, 1, 3, 42, 0, 0x14668, D_8AB14668 }, // D_8AB14668
+    { 0x8AB1466A, 0x2, 1, 3, 42, 0, 0x1466A, D_8AB1466A }, // D_8AB1466A
+    { 0x8AB1466C, 0x2, 1, 3, 42, 0, 0x1466C, D_8AB1466C }, // D_8AB1466C
+    { 0x8AB1466E, 0x2, 1, 3, 42, 0, 0x1466E, D_8AB1466E }, // D_8AB1466E
+    { 0x8AB14678, 0x8, 4, 3, 42, 0, 0x14678, D_8AB14678 }, // D_8AB14678
     { 0x8AB14680, 0x1E88, 7816, 0, 42, 0, 0x14680, D_8AB14680 }, // D_8AB14680
-    { 0x8AB16508, 0x34, 1, 258, 42, 0, 0x16508, D_8AB16508 }, // D_8AB16508
-    { 0x8AB1653C, 0x2, 1, 7, 42, 0, 0x1653C, D_8AB1653C }, // D_8AB1653C
+    { 0x8AB16508, 0x34, 1, 256, 42, 0, 0x16508, D_8AB16508 }, // D_8AB16508
+    { 0x8AB1653C, 0x2, 1, 3, 42, 0, 0x1653C, D_8AB1653C }, // D_8AB1653C
     { 0x8AB1653E, 0x24A, 586, 0, 42, 0, 0x1653E, D_8AB1653E }, // D_8AB1653E
-    { 0x8AB16788, 0x2, 1, 7, 42, 0, 0x16788, D_8AB16788 }, // D_8AB16788
+    { 0x8AB16788, 0x2, 1, 3, 42, 0, 0x16788, D_8AB16788 }, // D_8AB16788
     { 0x8AB1678A, 0x2, 2, 0, 42, 0, 0x1678A, D_8AB1678A }, // D_8AB1678A
-    { 0x8AB1678C, 0x4, 1, 15, 42, 0, 0x1678C, D_8AB1678C }, // D_8AB1678C
-    { 0x8AB16790, 0x4, 1, 15, 42, 0, 0x16790, D_8AB16790 }, // D_8AB16790
+    { 0x8AB1678C, 0x4, 1, 11, 42, 0, 0x1678C, D_8AB1678C }, // D_8AB1678C
+    { 0x8AB16790, 0x4, 1, 11, 42, 0, 0x16790, D_8AB16790 }, // D_8AB16790
     { 0x8AB16794, 0xC, 12, 0, 42, 0, 0x16794, D_8AB16794 }, // D_8AB16794
-    { 0x8AB167A0, 0x4, 1, 15, 42, 0, 0x167A0, D_8AB167A0 }, // D_8AB167A0
-    { 0x8AB167A4, 0x4, 1, 15, 42, 0, 0x167A4, D_8AB167A4 }, // D_8AB167A4
-    { 0x8AB167A8, 0x4, 1, 15, 42, 0, 0x167A8, D_8AB167A8 }, // D_8AB167A8
-    { 0x8AB167AC, 0x4, 1, 15, 42, 0, 0x167AC, D_8AB167AC }, // D_8AB167AC
+    { 0x8AB167A0, 0x4, 1, 11, 42, 0, 0x167A0, D_8AB167A0 }, // D_8AB167A0
+    { 0x8AB167A4, 0x4, 1, 11, 42, 0, 0x167A4, D_8AB167A4 }, // D_8AB167A4
+    { 0x8AB167A8, 0x4, 1, 11, 42, 0, 0x167A8, D_8AB167A8 }, // D_8AB167A8
+    { 0x8AB167AC, 0x4, 1, 11, 42, 0, 0x167AC, D_8AB167AC }, // D_8AB167AC
     { 0x8AB167B0, 0x100, 256, 0, 42, 0, 0x167B0, D_8AB167B0 }, // D_8AB167B0
-    { 0x8AB168B0, 0x4, 1, 15, 42, 0, 0x168B0, D_8AB168B0 }, // D_8AB168B0
-    { 0x8AB168B4, 0x4, 1, 15, 42, 0, 0x168B4, D_8AB168B4 }, // D_8AB168B4
-    { 0x8AB168B8, 0x4, 1, 15, 42, 0, 0x168B8, D_8AB168B8 }, // D_8AB168B8
-    { 0x8AB168BC, 0x4, 1, 15, 42, 0, 0x168BC, D_8AB168BC }, // D_8AB168BC
-    { 0x8AB168C0, 0x4, 1, 15, 42, 0, 0x168C0, D_8AB168C0 }, // D_8AB168C0
-    { 0x8AB168C4, 0x4, 1, 15, 42, 0, 0x168C4, D_8AB168C4 }, // D_8AB168C4
-    { 0x8AB168C8, 0x4, 1, 15, 42, 0, 0x168C8, D_8AB168C8 }, // D_8AB168C8
-    { 0x8AB168CC, 0x4, 1, 15, 42, 0, 0x168CC, D_8AB168CC }, // D_8AB168CC
-    { 0x8AB168D0, 0x8, 2, 15, 42, 0, 0x168D0, D_8AB168D0 }, // D_8AB168D0
+    { 0x8AB168B0, 0x4, 1, 11, 42, 0, 0x168B0, D_8AB168B0 }, // D_8AB168B0
+    { 0x8AB168B4, 0x4, 1, 11, 42, 0, 0x168B4, D_8AB168B4 }, // D_8AB168B4
+    { 0x8AB168B8, 0x4, 1, 11, 42, 0, 0x168B8, D_8AB168B8 }, // D_8AB168B8
+    { 0x8AB168BC, 0x4, 1, 11, 42, 0, 0x168BC, D_8AB168BC }, // D_8AB168BC
+    { 0x8AB168C0, 0x4, 1, 11, 42, 0, 0x168C0, D_8AB168C0 }, // D_8AB168C0
+    { 0x8AB168C4, 0x4, 1, 11, 42, 0, 0x168C4, D_8AB168C4 }, // D_8AB168C4
+    { 0x8AB168C8, 0x4, 1, 11, 42, 0, 0x168C8, D_8AB168C8 }, // D_8AB168C8
+    { 0x8AB168CC, 0x4, 1, 11, 42, 0, 0x168CC, D_8AB168CC }, // D_8AB168CC
+    { 0x8AB168D0, 0x8, 2, 11, 42, 0, 0x168D0, D_8AB168D0 }, // D_8AB168D0
     { 0x8AB168D8, 0x78, 120, 0, 42, 0, 0x168D8, D_8AB168D8 }, // D_8AB168D8
-    { 0x8AB16950, 0x4, 2, 7, 42, 0, 0x16950, D_8AB16950 }, // D_8AB16950
-    { 0x8AB16954, 0x4, 1, 15, 42, 0, 0x16954, D_8AB16954 }, // D_8AB16954
-    { 0x8AB16958, 0x4, 1, 10, 42, 0, 0x16958, D_8AB16958 }, // D_8AB16958
-    { 0x8AB1695C, 0x4, 1, 15, 42, 0, 0x1695C, D_8AB1695C }, // D_8AB1695C
-    { 0x8AB16960, 0x4, 1, 15, 42, 0, 0x16960, D_8AB16960 }, // D_8AB16960
-    { 0x8AB16964, 0x4, 1, 15, 42, 0, 0x16964, D_8AB16964 }, // D_8AB16964
-    { 0x8AB16968, 0x4, 1, 15, 42, 0, 0x16968, D_8AB16968 }, // D_8AB16968
-    { 0x8AB1696C, 0x4, 1, 15, 42, 0, 0x1696C, D_8AB1696C }, // D_8AB1696C
-    { 0x8AB16970, 0x4, 1, 15, 42, 0, 0x16970, D_8AB16970 }, // D_8AB16970
-    { 0x8AB16974, 0x4, 1, 15, 42, 0, 0x16974, D_8AB16974 }, // D_8AB16974
-    { 0x8AB16978, 0x8, 2, 15, 42, 0, 0x16978, D_8AB16978 }, // D_8AB16978
+    { 0x8AB16950, 0x4, 2, 3, 42, 0, 0x16950, D_8AB16950 }, // D_8AB16950
+    { 0x8AB16954, 0x4, 1, 11, 42, 0, 0x16954, D_8AB16954 }, // D_8AB16954
+    { 0x8AB16958, 0x4, 1, 6, 42, 0, 0x16958, D_8AB16958 }, // D_8AB16958
+    { 0x8AB1695C, 0x4, 1, 11, 42, 0, 0x1695C, D_8AB1695C }, // D_8AB1695C
+    { 0x8AB16960, 0x4, 1, 11, 42, 0, 0x16960, D_8AB16960 }, // D_8AB16960
+    { 0x8AB16964, 0x4, 1, 11, 42, 0, 0x16964, D_8AB16964 }, // D_8AB16964
+    { 0x8AB16968, 0x4, 1, 11, 42, 0, 0x16968, D_8AB16968 }, // D_8AB16968
+    { 0x8AB1696C, 0x4, 1, 11, 42, 0, 0x1696C, D_8AB1696C }, // D_8AB1696C
+    { 0x8AB16970, 0x4, 1, 11, 42, 0, 0x16970, D_8AB16970 }, // D_8AB16970
+    { 0x8AB16974, 0x4, 1, 11, 42, 0, 0x16974, D_8AB16974 }, // D_8AB16974
+    { 0x8AB16978, 0x8, 2, 11, 42, 0, 0x16978, D_8AB16978 }, // D_8AB16978
     { 0x8AB16980, 0x6C, 108, 0, 42, 0, 0x16980, D_8AB16980 }, // D_8AB16980
-    { 0x8AB169EC, 0xC, 3, 10, 42, 0, 0x169EC, D_8AB169EC }, // D_8AB169EC
-    { 0x8AB169F8, 0x4, 1, 15, 42, 0, 0x169F8, D_8AB169F8 }, // D_8AB169F8
-    { 0x8AB169FC, 0x4, 1, 15, 42, 0, 0x169FC, D_8AB169FC }, // D_8AB169FC
-    { 0x8AB16A00, 0x4, 1, 15, 42, 0, 0x16A00, D_8AB16A00 }, // D_8AB16A00
-    { 0x8AB16A04, 0x4, 1, 15, 42, 0, 0x16A04, D_8AB16A04 }, // D_8AB16A04
-    { 0x8AB16A08, 0x4, 1, 15, 42, 0, 0x16A08, D_8AB16A08 }, // D_8AB16A08
-    { 0x8AB16A0C, 0x4, 1, 15, 42, 0, 0x16A0C, D_8AB16A0C }, // D_8AB16A0C
-    { 0x8AB16A10, 0x4, 1, 15, 42, 0, 0x16A10, D_8AB16A10 }, // D_8AB16A10
+    { 0x8AB169EC, 0xC, 3, 6, 42, 0, 0x169EC, D_8AB169EC }, // D_8AB169EC
+    { 0x8AB169F8, 0x4, 1, 11, 42, 0, 0x169F8, D_8AB169F8 }, // D_8AB169F8
+    { 0x8AB169FC, 0x4, 1, 11, 42, 0, 0x169FC, D_8AB169FC }, // D_8AB169FC
+    { 0x8AB16A00, 0x4, 1, 11, 42, 0, 0x16A00, D_8AB16A00 }, // D_8AB16A00
+    { 0x8AB16A04, 0x4, 1, 11, 42, 0, 0x16A04, D_8AB16A04 }, // D_8AB16A04
+    { 0x8AB16A08, 0x4, 1, 11, 42, 0, 0x16A08, D_8AB16A08 }, // D_8AB16A08
+    { 0x8AB16A0C, 0x4, 1, 11, 42, 0, 0x16A0C, D_8AB16A0C }, // D_8AB16A0C
+    { 0x8AB16A10, 0x4, 1, 11, 42, 0, 0x16A10, D_8AB16A10 }, // D_8AB16A10
     { 0x8AB16A14, 0x8, 8, 0, 42, 0, 0x16A14, D_8AB16A14 }, // D_8AB16A14
-    { 0x8AB16A1C, 0x2, 1, 7, 42, 0, 0x16A1C, D_8AB16A1C }, // D_8AB16A1C
-    { 0x8AB16A1E, 0x2, 1, 7, 42, 0, 0x16A1E, D_8AB16A1E }, // D_8AB16A1E
-    { 0x8AB16A20, 0x4, 2, 7, 42, 0, 0x16A20, D_8AB16A20 }, // D_8AB16A20
-    { 0x8AB16A24, 0x4, 1, 10, 42, 0, 0x16A24, D_8AB16A24 }, // D_8AB16A24
-    { 0x8AB16A28, 0x2, 1, 7, 42, 0, 0x16A28, D_8AB16A28 }, // D_8AB16A28
-    { 0x8AB16A2A, 0x2, 1, 7, 42, 0, 0x16A2A, D_8AB16A2A }, // D_8AB16A2A
-    { 0x8AB16A2C, 0x4, 2, 7, 42, 0, 0x16A2C, D_8AB16A2C }, // D_8AB16A2C
-    { 0x8AB16A3A, 0x6, 3, 7, 42, 0, 0x16A3A, D_8AB16A3A }, // D_8AB16A3A
-    { 0x8AB16A40, 0x8, 2, 15, 42, 0, 0x16A40, D_8AB16A40 }, // D_8AB16A40
-    { 0x8AB16A48, 0x10, 4, 242, 42, 0, 0x16A48, D_8AB16A48 }, // D_8AB16A48
-    { 0x8AB16A58, 0x8, 2, 15, 42, 0, 0x16A58, D_8AB16A58 }, // D_8AB16A58
+    { 0x8AB16A1C, 0x2, 1, 3, 42, 0, 0x16A1C, D_8AB16A1C }, // D_8AB16A1C
+    { 0x8AB16A1E, 0x2, 1, 3, 42, 0, 0x16A1E, D_8AB16A1E }, // D_8AB16A1E
+    { 0x8AB16A20, 0x4, 2, 3, 42, 0, 0x16A20, D_8AB16A20 }, // D_8AB16A20
+    { 0x8AB16A24, 0x4, 1, 6, 42, 0, 0x16A24, D_8AB16A24 }, // D_8AB16A24
+    { 0x8AB16A28, 0x2, 1, 3, 42, 0, 0x16A28, D_8AB16A28 }, // D_8AB16A28
+    { 0x8AB16A2A, 0x2, 1, 3, 42, 0, 0x16A2A, D_8AB16A2A }, // D_8AB16A2A
+    { 0x8AB16A2C, 0x4, 2, 3, 42, 0, 0x16A2C, D_8AB16A2C }, // D_8AB16A2C
+    { 0x8AB16A3A, 0x6, 3, 3, 42, 0, 0x16A3A, D_8AB16A3A }, // D_8AB16A3A
+    { 0x8AB16A40, 0x8, 2, 11, 42, 0, 0x16A40, D_8AB16A40 }, // D_8AB16A40
+    { 0x8AB16A48, 0x10, 4, 240, 42, 0, 0x16A48, D_8AB16A48 }, // D_8AB16A48
+    { 0x8AB16A58, 0x8, 2, 11, 42, 0, 0x16A58, D_8AB16A58 }, // D_8AB16A58
     { 0x8AB16A60, 0x100, 256, 0, 42, 0, 0x16A60, D_8AB16A60 }, // D_8AB16A60
-    { 0x8AB16B60, 0x4, 1, 17, 42, 0, 0x16B60, D_8AB16B60 }, // D_8AB16B60
-    { 0x8AB16B64, 0x4, 1, 17, 42, 0, 0x16B64, D_8AB16B64 }, // D_8AB16B64
-    { 0x8AB16B68, 0x4, 1, 17, 42, 0, 0x16B68, D_8AB16B68 }, // D_8AB16B68
-    { 0x8AB16B6C, 0x4, 1, 17, 42, 0, 0x16B6C, D_8AB16B6C }, // D_8AB16B6C
-    { 0x8AB16B70, 0x10, 4, 17, 42, 0, 0x16B70, D_8AB16B70 }, // D_8AB16B70
-    { 0x8AB16B80, 0x4, 1, 17, 42, 0, 0x16B80, D_8AB16B80 }, // D_8AB16B80
-    { 0x8AB16B84, 0x4, 1, 17, 42, 0, 0x16B84, D_8AB16B84 }, // D_8AB16B84
-    { 0x8AB16B88, 0x4, 1, 17, 42, 0, 0x16B88, D_8AB16B88 }, // D_8AB16B88
-    { 0x8AB16B8C, 0x4, 1, 15, 42, 0, 0x16B8C, D_8AB16B8C }, // D_8AB16B8C
-    { 0x8AB16B90, 0x4, 1, 17, 42, 0, 0x16B90, D_8AB16B90 }, // D_8AB16B90
-    { 0x8AB16B94, 0x4, 1, 17, 42, 0, 0x16B94, D_8AB16B94 }, // D_8AB16B94
-    { 0x8AB16B98, 0x4, 1, 17, 42, 0, 0x16B98, D_8AB16B98 }, // D_8AB16B98
-    { 0x8AB16B9C, 0x4, 1, 15, 42, 0, 0x16B9C, D_8AB16B9C }, // D_8AB16B9C
+    { 0x8AB16B60, 0x4, 1, 13, 42, 0, 0x16B60, D_8AB16B60 }, // D_8AB16B60
+    { 0x8AB16B64, 0x4, 1, 13, 42, 0, 0x16B64, D_8AB16B64 }, // D_8AB16B64
+    { 0x8AB16B68, 0x4, 1, 13, 42, 0, 0x16B68, D_8AB16B68 }, // D_8AB16B68
+    { 0x8AB16B6C, 0x4, 1, 13, 42, 0, 0x16B6C, D_8AB16B6C }, // D_8AB16B6C
+    { 0x8AB16B70, 0x10, 4, 13, 42, 0, 0x16B70, D_8AB16B70 }, // D_8AB16B70
+    { 0x8AB16B80, 0x4, 1, 13, 42, 0, 0x16B80, D_8AB16B80 }, // D_8AB16B80
+    { 0x8AB16B84, 0x4, 1, 13, 42, 0, 0x16B84, D_8AB16B84 }, // D_8AB16B84
+    { 0x8AB16B88, 0x4, 1, 13, 42, 0, 0x16B88, D_8AB16B88 }, // D_8AB16B88
+    { 0x8AB16B8C, 0x4, 1, 11, 42, 0, 0x16B8C, D_8AB16B8C }, // D_8AB16B8C
+    { 0x8AB16B90, 0x4, 1, 13, 42, 0, 0x16B90, D_8AB16B90 }, // D_8AB16B90
+    { 0x8AB16B94, 0x4, 1, 13, 42, 0, 0x16B94, D_8AB16B94 }, // D_8AB16B94
+    { 0x8AB16B98, 0x4, 1, 13, 42, 0, 0x16B98, D_8AB16B98 }, // D_8AB16B98
+    { 0x8AB16B9C, 0x4, 1, 11, 42, 0, 0x16B9C, D_8AB16B9C }, // D_8AB16B9C
     { 0x8AB16BA0, 0x78, 120, 0, 42, 0, 0x16BA0, D_8AB16BA0 }, // D_8AB16BA0
-    { 0x8AB16C18, 0x8, 4, 7, 42, 0, 0x16C18, D_8AB16C18 }, // D_8AB16C18
-    { 0x8AB16C20, 0x4, 1, 242, 42, 0, 0x16C20, D_8AB16C20 }, // D_8AB16C20
-    { 0x8AB16C24, 0x4, 1, 15, 42, 0, 0x16C24, D_8AB16C24 }, // D_8AB16C24
-    { 0x8AB16C28, 0x4, 1, 15, 42, 0, 0x16C28, D_8AB16C28 }, // D_8AB16C28
-    { 0x8AB16C2C, 0x4, 1, 15, 42, 0, 0x16C2C, D_8AB16C2C }, // D_8AB16C2C
-    { 0x8AB16C30, 0x8, 2, 242, 42, 0, 0x16C30, D_8AB16C30 }, // D_8AB16C30
+    { 0x8AB16C18, 0x8, 4, 3, 42, 0, 0x16C18, D_8AB16C18 }, // D_8AB16C18
+    { 0x8AB16C20, 0x4, 1, 240, 42, 0, 0x16C20, D_8AB16C20 }, // D_8AB16C20
+    { 0x8AB16C24, 0x4, 1, 11, 42, 0, 0x16C24, D_8AB16C24 }, // D_8AB16C24
+    { 0x8AB16C28, 0x4, 1, 11, 42, 0, 0x16C28, D_8AB16C28 }, // D_8AB16C28
+    { 0x8AB16C2C, 0x4, 1, 11, 42, 0, 0x16C2C, D_8AB16C2C }, // D_8AB16C2C
+    { 0x8AB16C30, 0x8, 2, 240, 42, 0, 0x16C30, D_8AB16C30 }, // D_8AB16C30
     { 0x8AB16C38, 0x60, 96, 0, 42, 0, 0x16C38, D_8AB16C38 }, // D_8AB16C38
-    { 0x8AB16C98, 0x4, 1, 17, 42, 0, 0x16C98, D_8AB16C98 }, // D_8AB16C98
-    { 0x8AB16C9C, 0x4, 1, 15, 42, 0, 0x16C9C, D_8AB16C9C }, // D_8AB16C9C
-    { 0x8AB16CA0, 0x4, 1, 15, 42, 0, 0x16CA0, D_8AB16CA0 }, // D_8AB16CA0
-    { 0x8AB16CA4, 0x4, 1, 15, 42, 0, 0x16CA4, D_8AB16CA4 }, // D_8AB16CA4
-    { 0x8AB16CA8, 0x4, 1, 15, 42, 0, 0x16CA8, D_8AB16CA8 }, // D_8AB16CA8
-    { 0x8AB16CAC, 0x4, 2, 7, 42, 0, 0x16CAC, D_8AB16CAC }, // D_8AB16CAC
-    { 0x8AB16CB0, 0x4, 1, 17, 42, 0, 0x16CB0, D_8AB16CB0 }, // D_8AB16CB0
-    { 0x8AB16CB4, 0x4, 1, 10, 42, 0, 0x16CB4, D_8AB16CB4 }, // D_8AB16CB4
-    { 0x8AB16CB8, 0x4, 1, 15, 42, 0, 0x16CB8, D_8AB16CB8 }, // D_8AB16CB8
-    { 0x8AB16CBC, 0x4, 1, 10, 42, 0, 0x16CBC, D_8AB16CBC }, // D_8AB16CBC
-    { 0x8AB16CC0, 0x4, 1, 10, 42, 0, 0x16CC0, D_8AB16CC0 }, // D_8AB16CC0
+    { 0x8AB16C98, 0x4, 1, 13, 42, 0, 0x16C98, D_8AB16C98 }, // D_8AB16C98
+    { 0x8AB16C9C, 0x4, 1, 11, 42, 0, 0x16C9C, D_8AB16C9C }, // D_8AB16C9C
+    { 0x8AB16CA0, 0x4, 1, 11, 42, 0, 0x16CA0, D_8AB16CA0 }, // D_8AB16CA0
+    { 0x8AB16CA4, 0x4, 1, 11, 42, 0, 0x16CA4, D_8AB16CA4 }, // D_8AB16CA4
+    { 0x8AB16CA8, 0x4, 1, 11, 42, 0, 0x16CA8, D_8AB16CA8 }, // D_8AB16CA8
+    { 0x8AB16CAC, 0x4, 2, 3, 42, 0, 0x16CAC, D_8AB16CAC }, // D_8AB16CAC
+    { 0x8AB16CB0, 0x4, 1, 13, 42, 0, 0x16CB0, D_8AB16CB0 }, // D_8AB16CB0
+    { 0x8AB16CB4, 0x4, 1, 6, 42, 0, 0x16CB4, D_8AB16CB4 }, // D_8AB16CB4
+    { 0x8AB16CB8, 0x4, 1, 11, 42, 0, 0x16CB8, D_8AB16CB8 }, // D_8AB16CB8
+    { 0x8AB16CBC, 0x4, 1, 6, 42, 0, 0x16CBC, D_8AB16CBC }, // D_8AB16CBC
+    { 0x8AB16CC0, 0x4, 1, 6, 42, 0, 0x16CC0, D_8AB16CC0 }, // D_8AB16CC0
     { 0x8AB16CC4, 0x4, 4, 0, 42, 0, 0x16CC4, D_8AB16CC4 }, // D_8AB16CC4
-    { 0x8AB16CC8, 0x2, 1, 7, 42, 0, 0x16CC8, D_8AB16CC8 }, // D_8AB16CC8
-    { 0x8AB16CCA, 0x2, 1, 7, 42, 0, 0x16CCA, D_8AB16CCA }, // D_8AB16CCA
-    { 0x8AB16CCC, 0x2, 1, 7, 42, 0, 0x16CCC, D_8AB16CCC }, // D_8AB16CCC
-    { 0x8AB16CCE, 0x2, 1, 7, 42, 0, 0x16CCE, D_8AB16CCE }, // D_8AB16CCE
-    { 0x8AB16CD0, 0x2, 1, 7, 42, 0, 0x16CD0, D_8AB16CD0 }, // D_8AB16CD0
-    { 0x8AB16CD2, 0x2, 1, 7, 42, 0, 0x16CD2, D_8AB16CD2 }, // D_8AB16CD2
-    { 0x8AB16CD4, 0x4, 1, 10, 42, 0, 0x16CD4, D_8AB16CD4 }, // D_8AB16CD4
-    { 0x8AB16CD8, 0x2, 1, 7, 42, 0, 0x16CD8, D_8AB16CD8 }, // D_8AB16CD8
-    { 0x8AB16CDA, 0x2, 1, 7, 42, 0, 0x16CDA, D_8AB16CDA }, // D_8AB16CDA
-    { 0x8AB16CDC, 0x2, 1, 7, 42, 0, 0x16CDC, D_8AB16CDC }, // D_8AB16CDC
-    { 0x8AB16CDE, 0x2, 1, 7, 42, 0, 0x16CDE, D_8AB16CDE }, // D_8AB16CDE
-    { 0x8AB16CE0, 0x4, 1, 10, 42, 0, 0x16CE0, D_8AB16CE0 }, // D_8AB16CE0
-    { 0x8AB16CE4, 0x2, 1, 7, 42, 0, 0x16CE4, D_8AB16CE4 }, // D_8AB16CE4
-    { 0x8AB16CE6, 0xA, 5, 7, 42, 0, 0x16CE6, D_8AB16CE6 }, // D_8AB16CE6
-    { 0x8AB16CF0, 0x8, 2, 15, 42, 0, 0x16CF0, D_8AB16CF0 }, // D_8AB16CF0
-    { 0x8AB16CF8, 0x10, 4, 15, 42, 0, 0x16CF8, D_8AB16CF8 }, // D_8AB16CF8
-    { 0x8AB16D08, 0x8, 2, 15, 42, 0, 0x16D08, D_8AB16D08 }, // D_8AB16D08
+    { 0x8AB16CC8, 0x2, 1, 3, 42, 0, 0x16CC8, D_8AB16CC8 }, // D_8AB16CC8
+    { 0x8AB16CCA, 0x2, 1, 3, 42, 0, 0x16CCA, D_8AB16CCA }, // D_8AB16CCA
+    { 0x8AB16CCC, 0x2, 1, 3, 42, 0, 0x16CCC, D_8AB16CCC }, // D_8AB16CCC
+    { 0x8AB16CCE, 0x2, 1, 3, 42, 0, 0x16CCE, D_8AB16CCE }, // D_8AB16CCE
+    { 0x8AB16CD0, 0x2, 1, 3, 42, 0, 0x16CD0, D_8AB16CD0 }, // D_8AB16CD0
+    { 0x8AB16CD2, 0x2, 1, 3, 42, 0, 0x16CD2, D_8AB16CD2 }, // D_8AB16CD2
+    { 0x8AB16CD4, 0x4, 1, 6, 42, 0, 0x16CD4, D_8AB16CD4 }, // D_8AB16CD4
+    { 0x8AB16CD8, 0x2, 1, 3, 42, 0, 0x16CD8, D_8AB16CD8 }, // D_8AB16CD8
+    { 0x8AB16CDA, 0x2, 1, 3, 42, 0, 0x16CDA, D_8AB16CDA }, // D_8AB16CDA
+    { 0x8AB16CDC, 0x2, 1, 3, 42, 0, 0x16CDC, D_8AB16CDC }, // D_8AB16CDC
+    { 0x8AB16CDE, 0x2, 1, 3, 42, 0, 0x16CDE, D_8AB16CDE }, // D_8AB16CDE
+    { 0x8AB16CE0, 0x4, 1, 6, 42, 0, 0x16CE0, D_8AB16CE0 }, // D_8AB16CE0
+    { 0x8AB16CE4, 0x2, 1, 3, 42, 0, 0x16CE4, D_8AB16CE4 }, // D_8AB16CE4
+    { 0x8AB16CE6, 0xA, 5, 3, 42, 0, 0x16CE6, D_8AB16CE6 }, // D_8AB16CE6
+    { 0x8AB16CF0, 0x8, 2, 11, 42, 0, 0x16CF0, D_8AB16CF0 }, // D_8AB16CF0
+    { 0x8AB16CF8, 0x10, 4, 11, 42, 0, 0x16CF8, D_8AB16CF8 }, // D_8AB16CF8
+    { 0x8AB16D08, 0x8, 2, 11, 42, 0, 0x16D08, D_8AB16D08 }, // D_8AB16D08
     { 0x8AB16D10, 0x100, 256, 0, 42, 0, 0x16D10, D_8AB16D10 }, // D_8AB16D10
-    { 0x8AB16E10, 0x4, 1, 15, 42, 0, 0x16E10, D_8AB16E10 }, // D_8AB16E10
-    { 0x8AB16E14, 0x4, 1, 15, 42, 0, 0x16E14, D_8AB16E14 }, // D_8AB16E14
-    { 0x8AB16E18, 0x4, 1, 15, 42, 0, 0x16E18, D_8AB16E18 }, // D_8AB16E18
-    { 0x8AB16E1C, 0x4, 1, 15, 42, 0, 0x16E1C, D_8AB16E1C }, // D_8AB16E1C
-    { 0x8AB16E20, 0x10, 4, 15, 42, 0, 0x16E20, D_8AB16E20 }, // D_8AB16E20
-    { 0x8AB16E30, 0x4, 1, 15, 42, 0, 0x16E30, D_8AB16E30 }, // D_8AB16E30
-    { 0x8AB16E34, 0x4, 1, 15, 42, 0, 0x16E34, D_8AB16E34 }, // D_8AB16E34
-    { 0x8AB16E38, 0x4, 1, 15, 42, 0, 0x16E38, D_8AB16E38 }, // D_8AB16E38
-    { 0x8AB16E3C, 0x4, 1, 15, 42, 0, 0x16E3C, D_8AB16E3C }, // D_8AB16E3C
-    { 0x8AB16E40, 0x4, 1, 17, 42, 0, 0x16E40, D_8AB16E40 }, // D_8AB16E40
-    { 0x8AB16E44, 0x4, 1, 17, 42, 0, 0x16E44, D_8AB16E44 }, // D_8AB16E44
-    { 0x8AB16E48, 0x4, 1, 17, 42, 0, 0x16E48, D_8AB16E48 }, // D_8AB16E48
-    { 0x8AB16E4C, 0x4, 1, 15, 42, 0, 0x16E4C, D_8AB16E4C }, // D_8AB16E4C
-    { 0x8AB16E50, 0x78, 30, 10, 42, 0, 0x16E50, D_8AB16E50 }, // D_8AB16E50
-    { 0x8AB16EC8, 0x8, 4, 7, 42, 0, 0x16EC8, D_8AB16EC8 }, // D_8AB16EC8
-    { 0x8AB16ED0, 0x10, 4, 15, 42, 0, 0x16ED0, D_8AB16ED0 }, // D_8AB16ED0
-    { 0x8AB16EE0, 0x4, 1, 15, 42, 0, 0x16EE0, D_8AB16EE0 }, // D_8AB16EE0
-    { 0x8AB16EE4, 0x4, 1, 15, 42, 0, 0x16EE4, D_8AB16EE4 }, // D_8AB16EE4
+    { 0x8AB16E10, 0x4, 1, 11, 42, 0, 0x16E10, D_8AB16E10 }, // D_8AB16E10
+    { 0x8AB16E14, 0x4, 1, 11, 42, 0, 0x16E14, D_8AB16E14 }, // D_8AB16E14
+    { 0x8AB16E18, 0x4, 1, 11, 42, 0, 0x16E18, D_8AB16E18 }, // D_8AB16E18
+    { 0x8AB16E1C, 0x4, 1, 11, 42, 0, 0x16E1C, D_8AB16E1C }, // D_8AB16E1C
+    { 0x8AB16E20, 0x10, 4, 11, 42, 0, 0x16E20, D_8AB16E20 }, // D_8AB16E20
+    { 0x8AB16E30, 0x4, 1, 11, 42, 0, 0x16E30, D_8AB16E30 }, // D_8AB16E30
+    { 0x8AB16E34, 0x4, 1, 11, 42, 0, 0x16E34, D_8AB16E34 }, // D_8AB16E34
+    { 0x8AB16E38, 0x4, 1, 11, 42, 0, 0x16E38, D_8AB16E38 }, // D_8AB16E38
+    { 0x8AB16E3C, 0x4, 1, 11, 42, 0, 0x16E3C, D_8AB16E3C }, // D_8AB16E3C
+    { 0x8AB16E40, 0x4, 1, 13, 42, 0, 0x16E40, D_8AB16E40 }, // D_8AB16E40
+    { 0x8AB16E44, 0x4, 1, 13, 42, 0, 0x16E44, D_8AB16E44 }, // D_8AB16E44
+    { 0x8AB16E48, 0x4, 1, 13, 42, 0, 0x16E48, D_8AB16E48 }, // D_8AB16E48
+    { 0x8AB16E4C, 0x4, 1, 11, 42, 0, 0x16E4C, D_8AB16E4C }, // D_8AB16E4C
+    { 0x8AB16E50, 0x78, 30, 6, 42, 0, 0x16E50, D_8AB16E50 }, // D_8AB16E50
+    { 0x8AB16EC8, 0x8, 4, 3, 42, 0, 0x16EC8, D_8AB16EC8 }, // D_8AB16EC8
+    { 0x8AB16ED0, 0x10, 4, 11, 42, 0, 0x16ED0, D_8AB16ED0 }, // D_8AB16ED0
+    { 0x8AB16EE0, 0x4, 1, 11, 42, 0, 0x16EE0, D_8AB16EE0 }, // D_8AB16EE0
+    { 0x8AB16EE4, 0x4, 1, 11, 42, 0, 0x16EE4, D_8AB16EE4 }, // D_8AB16EE4
     { 0x8AB16EE8, 0x60, 96, 0, 42, 0, 0x16EE8, D_8AB16EE8 }, // D_8AB16EE8
-    { 0x8AB16F48, 0x4, 1, 15, 42, 0, 0x16F48, D_8AB16F48 }, // D_8AB16F48
-    { 0x8AB16F4C, 0x4, 1, 15, 42, 0, 0x16F4C, D_8AB16F4C }, // D_8AB16F4C
-    { 0x8AB16F50, 0x4, 1, 15, 42, 0, 0x16F50, D_8AB16F50 }, // D_8AB16F50
-    { 0x8AB16F54, 0x4, 1, 15, 42, 0, 0x16F54, D_8AB16F54 }, // D_8AB16F54
-    { 0x8AB16F58, 0x4, 1, 15, 42, 0, 0x16F58, D_8AB16F58 }, // D_8AB16F58
-    { 0x8AB16F5C, 0x4, 1, 15, 42, 0, 0x16F5C, D_8AB16F5C }, // D_8AB16F5C
-    { 0x8AB16F60, 0x4, 2, 7, 42, 0, 0x16F60, D_8AB16F60 }, // D_8AB16F60
-    { 0x8AB16F64, 0x4, 1, 15, 42, 0, 0x16F64, D_8AB16F64 }, // D_8AB16F64
-    { 0x8AB16F68, 0x4, 1, 10, 42, 0, 0x16F68, D_8AB16F68 }, // D_8AB16F68
-    { 0x8AB16F6C, 0x4, 2, 7, 42, 0, 0x16F6C, D_8AB16F6C }, // D_8AB16F6C
-    { 0x8AB16F70, 0x4, 1, 10, 42, 0, 0x16F70, D_8AB16F70 }, // D_8AB16F70
-    { 0x8AB16F74, 0x4, 2, 7, 42, 0, 0x16F74, D_8AB16F74 }, // D_8AB16F74
+    { 0x8AB16F48, 0x4, 1, 11, 42, 0, 0x16F48, D_8AB16F48 }, // D_8AB16F48
+    { 0x8AB16F4C, 0x4, 1, 11, 42, 0, 0x16F4C, D_8AB16F4C }, // D_8AB16F4C
+    { 0x8AB16F50, 0x4, 1, 11, 42, 0, 0x16F50, D_8AB16F50 }, // D_8AB16F50
+    { 0x8AB16F54, 0x4, 1, 11, 42, 0, 0x16F54, D_8AB16F54 }, // D_8AB16F54
+    { 0x8AB16F58, 0x4, 1, 11, 42, 0, 0x16F58, D_8AB16F58 }, // D_8AB16F58
+    { 0x8AB16F5C, 0x4, 1, 11, 42, 0, 0x16F5C, D_8AB16F5C }, // D_8AB16F5C
+    { 0x8AB16F60, 0x4, 2, 3, 42, 0, 0x16F60, D_8AB16F60 }, // D_8AB16F60
+    { 0x8AB16F64, 0x4, 1, 11, 42, 0, 0x16F64, D_8AB16F64 }, // D_8AB16F64
+    { 0x8AB16F68, 0x4, 1, 6, 42, 0, 0x16F68, D_8AB16F68 }, // D_8AB16F68
+    { 0x8AB16F6C, 0x4, 2, 3, 42, 0, 0x16F6C, D_8AB16F6C }, // D_8AB16F6C
+    { 0x8AB16F70, 0x4, 1, 6, 42, 0, 0x16F70, D_8AB16F70 }, // D_8AB16F70
+    { 0x8AB16F74, 0x4, 2, 3, 42, 0, 0x16F74, D_8AB16F74 }, // D_8AB16F74
     { 0x8AB16F78, 0x4, 4, 0, 42, 0, 0x16F78, D_8AB16F78 }, // D_8AB16F78
-    { 0x8AB16F7C, 0x2, 1, 7, 42, 0, 0x16F7C, D_8AB16F7C }, // D_8AB16F7C
-    { 0x8AB16F7E, 0x2, 1, 7, 42, 0, 0x16F7E, D_8AB16F7E }, // D_8AB16F7E
-    { 0x8AB16F80, 0x2, 1, 7, 42, 0, 0x16F80, D_8AB16F80 }, // D_8AB16F80
-    { 0x8AB16F82, 0x2, 1, 7, 42, 0, 0x16F82, D_8AB16F82 }, // D_8AB16F82
-    { 0x8AB16F84, 0x2, 1, 7, 42, 0, 0x16F84, D_8AB16F84 }, // D_8AB16F84
-    { 0x8AB16F86, 0x2, 1, 7, 42, 0, 0x16F86, D_8AB16F86 }, // D_8AB16F86
-    { 0x8AB16F88, 0x4, 2, 7, 42, 0, 0x16F88, D_8AB16F88 }, // D_8AB16F88
-    { 0x8AB16F8C, 0x4, 1, 10, 42, 0, 0x16F8C, D_8AB16F8C }, // D_8AB16F8C
-    { 0x8AB16F90, 0x2, 1, 7, 42, 0, 0x16F90, D_8AB16F90 }, // D_8AB16F90
-    { 0x8AB16F92, 0x2, 1, 7, 42, 0, 0x16F92, D_8AB16F92 }, // D_8AB16F92
-    { 0x8AB16F94, 0x2, 1, 7, 42, 0, 0x16F94, D_8AB16F94 }, // D_8AB16F94
-    { 0x8AB16F96, 0x2, 1, 7, 42, 0, 0x16F96, D_8AB16F96 }, // D_8AB16F96
-    { 0x8AB16F98, 0x4, 1, 10, 42, 0, 0x16F98, D_8AB16F98 }, // D_8AB16F98
-    { 0x8AB16F9C, 0x2, 1, 7, 42, 0, 0x16F9C, D_8AB16F9C }, // D_8AB16F9C
-    { 0x8AB16F9E, 0x2, 1, 7, 42, 0, 0x16F9E, D_8AB16F9E }, // D_8AB16F9E
-    { 0x8AB16FA0, 0x8, 2, 17, 42, 0, 0x16FA0, D_8AB16FA0 }, // D_8AB16FA0
-    { 0x8AB16FA8, 0x10, 4, 15, 42, 0, 0x16FA8, D_8AB16FA8 }, // D_8AB16FA8
-    { 0x8AB16FB8, 0x10, 4, 15, 42, 0, 0x16FB8, D_8AB16FB8 }, // D_8AB16FB8
-    { 0x8AB16FC8, 0x8, 2, 15, 42, 0, 0x16FC8, D_8AB16FC8 }, // D_8AB16FC8
+    { 0x8AB16F7C, 0x2, 1, 3, 42, 0, 0x16F7C, D_8AB16F7C }, // D_8AB16F7C
+    { 0x8AB16F7E, 0x2, 1, 3, 42, 0, 0x16F7E, D_8AB16F7E }, // D_8AB16F7E
+    { 0x8AB16F80, 0x2, 1, 3, 42, 0, 0x16F80, D_8AB16F80 }, // D_8AB16F80
+    { 0x8AB16F82, 0x2, 1, 3, 42, 0, 0x16F82, D_8AB16F82 }, // D_8AB16F82
+    { 0x8AB16F84, 0x2, 1, 3, 42, 0, 0x16F84, D_8AB16F84 }, // D_8AB16F84
+    { 0x8AB16F86, 0x2, 1, 3, 42, 0, 0x16F86, D_8AB16F86 }, // D_8AB16F86
+    { 0x8AB16F88, 0x4, 2, 3, 42, 0, 0x16F88, D_8AB16F88 }, // D_8AB16F88
+    { 0x8AB16F8C, 0x4, 1, 6, 42, 0, 0x16F8C, D_8AB16F8C }, // D_8AB16F8C
+    { 0x8AB16F90, 0x2, 1, 3, 42, 0, 0x16F90, D_8AB16F90 }, // D_8AB16F90
+    { 0x8AB16F92, 0x2, 1, 3, 42, 0, 0x16F92, D_8AB16F92 }, // D_8AB16F92
+    { 0x8AB16F94, 0x2, 1, 3, 42, 0, 0x16F94, D_8AB16F94 }, // D_8AB16F94
+    { 0x8AB16F96, 0x2, 1, 3, 42, 0, 0x16F96, D_8AB16F96 }, // D_8AB16F96
+    { 0x8AB16F98, 0x4, 1, 6, 42, 0, 0x16F98, D_8AB16F98 }, // D_8AB16F98
+    { 0x8AB16F9C, 0x2, 1, 3, 42, 0, 0x16F9C, D_8AB16F9C }, // D_8AB16F9C
+    { 0x8AB16F9E, 0x2, 1, 3, 42, 0, 0x16F9E, D_8AB16F9E }, // D_8AB16F9E
+    { 0x8AB16FA0, 0x8, 2, 13, 42, 0, 0x16FA0, D_8AB16FA0 }, // D_8AB16FA0
+    { 0x8AB16FA8, 0x10, 4, 11, 42, 0, 0x16FA8, D_8AB16FA8 }, // D_8AB16FA8
+    { 0x8AB16FB8, 0x10, 4, 11, 42, 0, 0x16FB8, D_8AB16FB8 }, // D_8AB16FB8
+    { 0x8AB16FC8, 0x8, 2, 11, 42, 0, 0x16FC8, D_8AB16FC8 }, // D_8AB16FC8
     { 0x8AB16FD0, 0x100, 256, 0, 42, 0, 0x16FD0, D_8AB16FD0 }, // D_8AB16FD0
-    { 0x8AB170D0, 0x4, 1, 15, 42, 0, 0x170D0, D_8AB170D0 }, // D_8AB170D0
-    { 0x8AB170D4, 0x4, 1, 15, 42, 0, 0x170D4, D_8AB170D4 }, // D_8AB170D4
-    { 0x8AB170D8, 0x4, 1, 15, 42, 0, 0x170D8, D_8AB170D8 }, // D_8AB170D8
-    { 0x8AB170DC, 0x4, 1, 15, 42, 0, 0x170DC, D_8AB170DC }, // D_8AB170DC
-    { 0x8AB170E0, 0x10, 4, 15, 42, 0, 0x170E0, D_8AB170E0 }, // D_8AB170E0
-    { 0x8AB170F0, 0x4, 1, 15, 42, 0, 0x170F0, D_8AB170F0 }, // D_8AB170F0
-    { 0x8AB170F4, 0x4, 1, 15, 42, 0, 0x170F4, D_8AB170F4 }, // D_8AB170F4
-    { 0x8AB170F8, 0x4, 1, 15, 42, 0, 0x170F8, D_8AB170F8 }, // D_8AB170F8
-    { 0x8AB170FC, 0x4, 1, 15, 42, 0, 0x170FC, D_8AB170FC }, // D_8AB170FC
-    { 0x8AB17100, 0x4, 1, 17, 42, 0, 0x17100, D_8AB17100 }, // D_8AB17100
-    { 0x8AB17104, 0x4, 1, 17, 42, 0, 0x17104, D_8AB17104 }, // D_8AB17104
-    { 0x8AB17108, 0x4, 1, 17, 42, 0, 0x17108, D_8AB17108 }, // D_8AB17108
-    { 0x8AB1710C, 0x4, 1, 15, 42, 0, 0x1710C, D_8AB1710C }, // D_8AB1710C
+    { 0x8AB170D0, 0x4, 1, 11, 42, 0, 0x170D0, D_8AB170D0 }, // D_8AB170D0
+    { 0x8AB170D4, 0x4, 1, 11, 42, 0, 0x170D4, D_8AB170D4 }, // D_8AB170D4
+    { 0x8AB170D8, 0x4, 1, 11, 42, 0, 0x170D8, D_8AB170D8 }, // D_8AB170D8
+    { 0x8AB170DC, 0x4, 1, 11, 42, 0, 0x170DC, D_8AB170DC }, // D_8AB170DC
+    { 0x8AB170E0, 0x10, 4, 11, 42, 0, 0x170E0, D_8AB170E0 }, // D_8AB170E0
+    { 0x8AB170F0, 0x4, 1, 11, 42, 0, 0x170F0, D_8AB170F0 }, // D_8AB170F0
+    { 0x8AB170F4, 0x4, 1, 11, 42, 0, 0x170F4, D_8AB170F4 }, // D_8AB170F4
+    { 0x8AB170F8, 0x4, 1, 11, 42, 0, 0x170F8, D_8AB170F8 }, // D_8AB170F8
+    { 0x8AB170FC, 0x4, 1, 11, 42, 0, 0x170FC, D_8AB170FC }, // D_8AB170FC
+    { 0x8AB17100, 0x4, 1, 13, 42, 0, 0x17100, D_8AB17100 }, // D_8AB17100
+    { 0x8AB17104, 0x4, 1, 13, 42, 0, 0x17104, D_8AB17104 }, // D_8AB17104
+    { 0x8AB17108, 0x4, 1, 13, 42, 0, 0x17108, D_8AB17108 }, // D_8AB17108
+    { 0x8AB1710C, 0x4, 1, 11, 42, 0, 0x1710C, D_8AB1710C }, // D_8AB1710C
     { 0x8AB17110, 0x50, 80, 0, 42, 0, 0x17110, D_8AB17110 }, // D_8AB17110
-    { 0x8AB17188, 0x4, 2, 7, 42, 1, 0x0, D_8AB17188 }, // D_8AB17188
-    { 0x8AB17190, 0x4, 1, 17, 42, 1, 0x0, D_8AB17190 }, // D_8AB17190
-    { 0x8AB171A0, 0x4, 1, 15, 42, 1, 0x0, D_8AB171A0 }, // D_8AB171A0
+    { 0x8AB17188, 0x4, 2, 3, 42, 1, 0x0, D_8AB17188 }, // D_8AB17188
+    { 0x8AB17190, 0x4, 1, 13, 42, 1, 0x0, D_8AB17190 }, // D_8AB17190
+    { 0x8AB171A0, 0x4, 1, 11, 42, 1, 0x0, D_8AB171A0 }, // D_8AB171A0
     { 0x8AB171A8, 0x4, 4, 0, 42, 1, 0x0, D_8AB171A8 }, // D_8AB171A8
     { 0x8AB171D8, 0x4, 4, 0, 42, 1, 0x0, D_8AB171D8 }, // D_8AB171D8
-    { 0x8AB17208, 0x4, 1, 17, 42, 1, 0x0, D_8AB17208 }, // D_8AB17208
-    { 0x8AB17218, 0x4, 1, 15, 42, 1, 0x0, D_8AB17218 }, // D_8AB17218
-    { 0x8AB1721C, 0x4, 2, 7, 42, 1, 0x0, D_8AB1721C }, // D_8AB1721C
-    { 0x8AB17220, 0x4, 1, 15, 42, 1, 0x0, D_8AB17220 }, // D_8AB17220
-    { 0x8AB17224, 0x4, 1, 10, 42, 1, 0x0, D_8AB17224 }, // D_8AB17224
-    { 0x8AB17228, 0x4, 1, 15, 42, 1, 0x0, D_8AB17228 }, // D_8AB17228
-    { 0x8AB1722C, 0x2, 1, 7, 42, 1, 0x0, D_8AB1722C }, // D_8AB1722C
-    { 0x8AB1722E, 0x2, 1, 7, 42, 1, 0x0, D_8AB1722E }, // D_8AB1722E
-    { 0x8AB17230, 0x2, 1, 7, 42, 1, 0x0, D_8AB17230 }, // D_8AB17230
-    { 0x8AB17232, 0x2, 1, 7, 42, 1, 0x0, D_8AB17232 }, // D_8AB17232
+    { 0x8AB17208, 0x4, 1, 13, 42, 1, 0x0, D_8AB17208 }, // D_8AB17208
+    { 0x8AB17218, 0x4, 1, 11, 42, 1, 0x0, D_8AB17218 }, // D_8AB17218
+    { 0x8AB1721C, 0x4, 2, 3, 42, 1, 0x0, D_8AB1721C }, // D_8AB1721C
+    { 0x8AB17220, 0x4, 1, 11, 42, 1, 0x0, D_8AB17220 }, // D_8AB17220
+    { 0x8AB17224, 0x4, 1, 6, 42, 1, 0x0, D_8AB17224 }, // D_8AB17224
+    { 0x8AB17228, 0x4, 1, 11, 42, 1, 0x0, D_8AB17228 }, // D_8AB17228
+    { 0x8AB1722C, 0x2, 1, 3, 42, 1, 0x0, D_8AB1722C }, // D_8AB1722C
+    { 0x8AB1722E, 0x2, 1, 3, 42, 1, 0x0, D_8AB1722E }, // D_8AB1722E
+    { 0x8AB17230, 0x2, 1, 3, 42, 1, 0x0, D_8AB17230 }, // D_8AB17230
+    { 0x8AB17232, 0x2, 1, 3, 42, 1, 0x0, D_8AB17232 }, // D_8AB17232
     { 0x8AB17234, 0x4, 4, 0, 42, 1, 0x0, D_8AB17234 }, // D_8AB17234
-    { 0x8AB17238, 0x2, 1, 7, 42, 1, 0x0, D_8AB17238 }, // D_8AB17238
-    { 0x8AB1723A, 0x2, 1, 7, 42, 1, 0x0, D_8AB1723A }, // D_8AB1723A
-    { 0x8AB1723C, 0x2, 1, 7, 42, 1, 0x0, D_8AB1723C }, // D_8AB1723C
-    { 0x8AB1723E, 0x2, 1, 7, 42, 1, 0x0, D_8AB1723E }, // D_8AB1723E
-    { 0x8AB17240, 0x4, 1, 10, 42, 1, 0x0, D_8AB17240 }, // D_8AB17240
-    { 0x8AB17244, 0x2, 1, 7, 42, 1, 0x0, D_8AB17244 }, // D_8AB17244
-    { 0x8AB17246, 0x2, 1, 7, 42, 1, 0x0, D_8AB17246 }, // D_8AB17246
-    { 0x8AB17248, 0x2, 1, 7, 42, 1, 0x0, D_8AB17248 }, // D_8AB17248
-    { 0x8AB1724A, 0x4, 2, 7, 42, 1, 0x0, D_8AB1724A }, // D_8AB1724A
-    { 0x8AB17250, 0x4, 1, 17, 42, 1, 0x0, D_8AB17250 }, // D_8AB17250
-    { 0x8AB17254, 0x4, 1, 15, 42, 1, 0x0, D_8AB17254 }, // D_8AB17254
-    { 0x8AB17258, 0x4, 1, 15, 42, 1, 0x0, D_8AB17258 }, // D_8AB17258
-    { 0x8AB1725C, 0x4, 1, 15, 42, 1, 0x0, D_8AB1725C }, // D_8AB1725C
+    { 0x8AB17238, 0x2, 1, 3, 42, 1, 0x0, D_8AB17238 }, // D_8AB17238
+    { 0x8AB1723A, 0x2, 1, 3, 42, 1, 0x0, D_8AB1723A }, // D_8AB1723A
+    { 0x8AB1723C, 0x2, 1, 3, 42, 1, 0x0, D_8AB1723C }, // D_8AB1723C
+    { 0x8AB1723E, 0x2, 1, 3, 42, 1, 0x0, D_8AB1723E }, // D_8AB1723E
+    { 0x8AB17240, 0x4, 1, 6, 42, 1, 0x0, D_8AB17240 }, // D_8AB17240
+    { 0x8AB17244, 0x2, 1, 3, 42, 1, 0x0, D_8AB17244 }, // D_8AB17244
+    { 0x8AB17246, 0x2, 1, 3, 42, 1, 0x0, D_8AB17246 }, // D_8AB17246
+    { 0x8AB17248, 0x2, 1, 3, 42, 1, 0x0, D_8AB17248 }, // D_8AB17248
+    { 0x8AB1724A, 0x4, 2, 3, 42, 1, 0x0, D_8AB1724A }, // D_8AB1724A
+    { 0x8AB17250, 0x4, 1, 13, 42, 1, 0x0, D_8AB17250 }, // D_8AB17250
+    { 0x8AB17254, 0x4, 1, 11, 42, 1, 0x0, D_8AB17254 }, // D_8AB17254
+    { 0x8AB17258, 0x4, 1, 11, 42, 1, 0x0, D_8AB17258 }, // D_8AB17258
+    { 0x8AB1725C, 0x4, 1, 11, 42, 1, 0x0, D_8AB1725C }, // D_8AB1725C
     { 0x8AB17260, 0x4, 4, 0, 42, 1, 0x0, D_8AB17260 }, // D_8AB17260
-    { 0x8AB17360, 0x4, 1, 15, 42, 1, 0x0, D_8AB17360 }, // D_8AB17360
-    { 0x8AB17364, 0x4, 1, 15, 42, 1, 0x0, D_8AB17364 }, // D_8AB17364
-    { 0x8AB17368, 0x4, 1, 15, 42, 1, 0x0, D_8AB17368 }, // D_8AB17368
-    { 0x8AB1736C, 0x4, 1, 15, 42, 1, 0x0, D_8AB1736C }, // D_8AB1736C
-    { 0x8AB17370, 0x4, 1, 15, 42, 1, 0x0, D_8AB17370 }, // D_8AB17370
-    { 0x8AB17374, 0x4, 1, 15, 42, 1, 0x0, D_8AB17374 }, // D_8AB17374
-    { 0x8AB17378, 0x4, 1, 15, 42, 1, 0x0, D_8AB17378 }, // D_8AB17378
-    { 0x8AB1737C, 0x4, 1, 15, 42, 1, 0x0, D_8AB1737C }, // D_8AB1737C
-    { 0x8AB17380, 0x4, 1, 15, 42, 1, 0x0, D_8AB17380 }, // D_8AB17380
+    { 0x8AB17360, 0x4, 1, 11, 42, 1, 0x0, D_8AB17360 }, // D_8AB17360
+    { 0x8AB17364, 0x4, 1, 11, 42, 1, 0x0, D_8AB17364 }, // D_8AB17364
+    { 0x8AB17368, 0x4, 1, 11, 42, 1, 0x0, D_8AB17368 }, // D_8AB17368
+    { 0x8AB1736C, 0x4, 1, 11, 42, 1, 0x0, D_8AB1736C }, // D_8AB1736C
+    { 0x8AB17370, 0x4, 1, 11, 42, 1, 0x0, D_8AB17370 }, // D_8AB17370
+    { 0x8AB17374, 0x4, 1, 11, 42, 1, 0x0, D_8AB17374 }, // D_8AB17374
+    { 0x8AB17378, 0x4, 1, 11, 42, 1, 0x0, D_8AB17378 }, // D_8AB17378
+    { 0x8AB1737C, 0x4, 1, 11, 42, 1, 0x0, D_8AB1737C }, // D_8AB1737C
+    { 0x8AB17380, 0x4, 1, 11, 42, 1, 0x0, D_8AB17380 }, // D_8AB17380
     { 0x8AB17388, 0x4, 4, 0, 42, 1, 0x0, D_8AB17388 }, // D_8AB17388
-    { 0x8AB17400, 0x4, 2, 7, 42, 1, 0x0, D_8AB17400 }, // D_8AB17400
-    { 0x8AB17404, 0x4, 1, 15, 42, 1, 0x0, D_8AB17404 }, // D_8AB17404
-    { 0x8AB17408, 0x4, 1, 10, 42, 1, 0x0, D_8AB17408 }, // D_8AB17408
-    { 0x8AB1740C, 0x4, 1, 15, 42, 1, 0x0, D_8AB1740C }, // D_8AB1740C
-    { 0x8AB17410, 0x4, 1, 15, 42, 1, 0x0, D_8AB17410 }, // D_8AB17410
-    { 0x8AB17414, 0x4, 1, 15, 42, 1, 0x0, D_8AB17414 }, // D_8AB17414
-    { 0x8AB17418, 0x4, 1, 15, 42, 1, 0x0, D_8AB17418 }, // D_8AB17418
-    { 0x8AB1741C, 0x4, 1, 15, 42, 1, 0x0, D_8AB1741C }, // D_8AB1741C
-    { 0x8AB17420, 0x4, 1, 15, 42, 1, 0x0, D_8AB17420 }, // D_8AB17420
-    { 0x8AB17424, 0x4, 1, 15, 42, 1, 0x0, D_8AB17424 }, // D_8AB17424
-    { 0x8AB17428, 0x4, 1, 15, 42, 1, 0x0, D_8AB17428 }, // D_8AB17428
-    { 0x8AB1742C, 0x4, 1, 15, 42, 1, 0x0, D_8AB1742C }, // D_8AB1742C
-    { 0x8AB17430, 0x4, 1, 15, 42, 1, 0x0, D_8AB17430 }, // D_8AB17430
-    { 0x8AB17434, 0x4, 1, 15, 42, 1, 0x0, D_8AB17434 }, // D_8AB17434
-    { 0x8AB17438, 0x4, 1, 17, 42, 1, 0x0, D_8AB17438 }, // D_8AB17438
+    { 0x8AB17400, 0x4, 2, 3, 42, 1, 0x0, D_8AB17400 }, // D_8AB17400
+    { 0x8AB17404, 0x4, 1, 11, 42, 1, 0x0, D_8AB17404 }, // D_8AB17404
+    { 0x8AB17408, 0x4, 1, 6, 42, 1, 0x0, D_8AB17408 }, // D_8AB17408
+    { 0x8AB1740C, 0x4, 1, 11, 42, 1, 0x0, D_8AB1740C }, // D_8AB1740C
+    { 0x8AB17410, 0x4, 1, 11, 42, 1, 0x0, D_8AB17410 }, // D_8AB17410
+    { 0x8AB17414, 0x4, 1, 11, 42, 1, 0x0, D_8AB17414 }, // D_8AB17414
+    { 0x8AB17418, 0x4, 1, 11, 42, 1, 0x0, D_8AB17418 }, // D_8AB17418
+    { 0x8AB1741C, 0x4, 1, 11, 42, 1, 0x0, D_8AB1741C }, // D_8AB1741C
+    { 0x8AB17420, 0x4, 1, 11, 42, 1, 0x0, D_8AB17420 }, // D_8AB17420
+    { 0x8AB17424, 0x4, 1, 11, 42, 1, 0x0, D_8AB17424 }, // D_8AB17424
+    { 0x8AB17428, 0x4, 1, 11, 42, 1, 0x0, D_8AB17428 }, // D_8AB17428
+    { 0x8AB1742C, 0x4, 1, 11, 42, 1, 0x0, D_8AB1742C }, // D_8AB1742C
+    { 0x8AB17430, 0x4, 1, 11, 42, 1, 0x0, D_8AB17430 }, // D_8AB17430
+    { 0x8AB17434, 0x4, 1, 11, 42, 1, 0x0, D_8AB17434 }, // D_8AB17434
+    { 0x8AB17438, 0x4, 1, 13, 42, 1, 0x0, D_8AB17438 }, // D_8AB17438
     { 0x8AB1743C, 0x4, 4, 0, 42, 1, 0x0, D_8AB1743C }, // D_8AB1743C
-    { 0x8AB17440, 0x2, 1, 7, 42, 1, 0x0, D_8AB17440 }, // D_8AB17440
-    { 0x8AB17442, 0x2, 1, 7, 42, 1, 0x0, D_8AB17442 }, // D_8AB17442
-    { 0x8AB17444, 0x4, 2, 7, 42, 1, 0x0, D_8AB17444 }, // D_8AB17444
-    { 0x8AB17448, 0x4, 1, 10, 42, 1, 0x0, D_8AB17448 }, // D_8AB17448
-    { 0x8AB1744C, 0x2, 1, 7, 42, 1, 0x0, D_8AB1744C }, // D_8AB1744C
-    { 0x8AB1744E, 0x2, 1, 7, 42, 1, 0x0, D_8AB1744E }, // D_8AB1744E
-    { 0x8AB17450, 0x2, 1, 7, 42, 1, 0x0, D_8AB17450 }, // D_8AB17450
-    { 0x8AB17452, 0x4, 2, 7, 42, 1, 0x0, D_8AB17452 }, // D_8AB17452
+    { 0x8AB17440, 0x2, 1, 3, 42, 1, 0x0, D_8AB17440 }, // D_8AB17440
+    { 0x8AB17442, 0x2, 1, 3, 42, 1, 0x0, D_8AB17442 }, // D_8AB17442
+    { 0x8AB17444, 0x4, 2, 3, 42, 1, 0x0, D_8AB17444 }, // D_8AB17444
+    { 0x8AB17448, 0x4, 1, 6, 42, 1, 0x0, D_8AB17448 }, // D_8AB17448
+    { 0x8AB1744C, 0x2, 1, 3, 42, 1, 0x0, D_8AB1744C }, // D_8AB1744C
+    { 0x8AB1744E, 0x2, 1, 3, 42, 1, 0x0, D_8AB1744E }, // D_8AB1744E
+    { 0x8AB17450, 0x2, 1, 3, 42, 1, 0x0, D_8AB17450 }, // D_8AB17450
+    { 0x8AB17452, 0x4, 2, 3, 42, 1, 0x0, D_8AB17452 }, // D_8AB17452
     { 0x8AC00000, 0x20, 32, 0, 40, 0, 0x0, D_8AC00000 }, // D_8AC00000
     { 0x8AC07BA0, 0x4, 4, 0, 40, 0, 0x7BA0, D_8AC07BA0 }, // D_8AC07BA0
     { 0x8AC07C00, 0x8, 8, 0, 40, 0, 0x7C00, D_8AC07C00 }, // D_8AC07C00
-    { 0x8AC07C08, 0x8, 4, 7, 40, 0, 0x7C08, D_8AC07C08 }, // D_8AC07C08
-    { 0x8AC07C10, 0x40, 8, 14, 40, 0, 0x7C10, D_8AC07C10 }, // D_8AC07C10
-    { 0x8AC07C50, 0x88, 17, 14, 40, 0, 0x7C50, D_8AC07C50 }, // D_8AC07C50
-    { 0x8AC07CD8, 0x40, 8, 14, 40, 0, 0x7CD8, D_8AC07CD8 }, // D_8AC07CD8
+    { 0x8AC07C08, 0x8, 4, 3, 40, 0, 0x7C08, D_8AC07C08 }, // D_8AC07C08
+    { 0x8AC07C10, 0x40, 8, 10, 40, 0, 0x7C10, D_8AC07C10 }, // D_8AC07C10
+    { 0x8AC07C50, 0x88, 17, 10, 40, 0, 0x7C50, D_8AC07C50 }, // D_8AC07C50
+    { 0x8AC07CD8, 0x40, 8, 10, 40, 0, 0x7CD8, D_8AC07CD8 }, // D_8AC07CD8
     { 0x8AC07D18, 0x8, 8, 0, 40, 0, 0x7D18, D_8AC07D18 }, // D_8AC07D18
     { 0x8AC07D20, 0x8, 2, 2, 40, 0, 0x7D20, D_8AC07D20 }, // D_8AC07D20
-    { 0x8AC07D28, 0x68, 13, 14, 40, 0, 0x7D28, D_8AC07D28 }, // D_8AC07D28
+    { 0x8AC07D28, 0x68, 13, 10, 40, 0, 0x7D28, D_8AC07D28 }, // D_8AC07D28
     { 0x8AC07D90, 0x4C, 76, 0, 40, 0, 0x7D90, D_8AC07D90 }, // D_8AC07D90
-    { 0x8AC07DDC, 0x14, 5, 10, 40, 0, 0x7DDC, D_8AC07DDC }, // D_8AC07DDC
+    { 0x8AC07DDC, 0x14, 5, 6, 40, 0, 0x7DDC, D_8AC07DDC }, // D_8AC07DDC
     { 0x8AC07DF0, 0x38, 56, 0, 40, 0, 0x7DF0, D_8AC07DF0 }, // D_8AC07DF0
-    { 0x8AC07E28, 0x4, 1, 19, 40, 0, 0x7E28, D_8AC07E28 }, // D_8AC07E28
-    { 0x8AC07E2C, 0x4, 1, 19, 40, 0, 0x7E2C, D_8AC07E2C }, // D_8AC07E2C
-    { 0x8AC07E30, 0x4, 1, 19, 40, 0, 0x7E30, D_8AC07E30 }, // D_8AC07E30
-    { 0x8AC07E34, 0x1C, 14, 7, 40, 0, 0x7E34, D_8AC07E34 }, // D_8AC07E34
-    { 0x8AC081B0, 0x4, 1, 116, 40, 0, 0x81B0, D_8AC081B0 }, // D_8AC081B0
+    { 0x8AC07E28, 0x4, 1, 15, 40, 0, 0x7E28, D_8AC07E28 }, // D_8AC07E28
+    { 0x8AC07E2C, 0x4, 1, 15, 40, 0, 0x7E2C, D_8AC07E2C }, // D_8AC07E2C
+    { 0x8AC07E30, 0x4, 1, 15, 40, 0, 0x7E30, D_8AC07E30 }, // D_8AC07E30
+    { 0x8AC07E34, 0x1C, 14, 3, 40, 0, 0x7E34, D_8AC07E34 }, // D_8AC07E34
+    { 0x8AC081B0, 0x4, 1, 114, 40, 0, 0x81B0, D_8AC081B0 }, // D_8AC081B0
     { 0x8AC081F8, 0x310, 784, 0, 40, 0, 0x81F8, D_8AC081F8 }, // D_8AC081F8
-    { 0x8AC08508, 0xC, 6, 7, 40, 0, 0x8508, D_8AC08508 }, // D_8AC08508
-    { 0x8AC08514, 0x2, 1, 7, 40, 0, 0x8514, D_8AC08514 }, // D_8AC08514
-    { 0x8AC08516, 0x2, 1, 7, 40, 0, 0x8516, D_8AC08516 }, // D_8AC08516
-    { 0x8AC08518, 0x2, 1, 7, 40, 0, 0x8518, D_8AC08518 }, // D_8AC08518
-    { 0x8AC0851A, 0x2, 1, 7, 40, 0, 0x851A, D_8AC0851A }, // D_8AC0851A
-    { 0x8AC0851C, 0x2, 1, 7, 40, 0, 0x851C, D_8AC0851C }, // D_8AC0851C
-    { 0x8AC0851E, 0x2, 1, 7, 40, 0, 0x851E, D_8AC0851E }, // D_8AC0851E
-    { 0x8AC08520, 0x2, 1, 7, 40, 0, 0x8520, D_8AC08520 }, // D_8AC08520
-    { 0x8AC08522, 0x2, 1, 7, 40, 0, 0x8522, D_8AC08522 }, // D_8AC08522
-    { 0x8AC08524, 0x4, 1, 10, 40, 0, 0x8524, D_8AC08524 }, // D_8AC08524
-    { 0x8AC08528, 0x190, 100, 15, 40, 0, 0x8528, D_8AC08528 }, // D_8AC08528
-    { 0x8AC086B8, 0x8, 4, 7, 40, 0, 0x86B8, D_8AC086B8 }, // D_8AC086B8
-    { 0x8AC086C0, 0xC8, 50, 10, 40, 0, 0x86C0, D_8AC086C0 }, // D_8AC086C0
-    { 0x8AC08790, 0x8, 4, 7, 40, 0, 0x8790, D_8AC08790 }, // D_8AC08790
+    { 0x8AC08508, 0xC, 6, 3, 40, 0, 0x8508, D_8AC08508 }, // D_8AC08508
+    { 0x8AC08514, 0x2, 1, 3, 40, 0, 0x8514, D_8AC08514 }, // D_8AC08514
+    { 0x8AC08516, 0x2, 1, 3, 40, 0, 0x8516, D_8AC08516 }, // D_8AC08516
+    { 0x8AC08518, 0x2, 1, 3, 40, 0, 0x8518, D_8AC08518 }, // D_8AC08518
+    { 0x8AC0851A, 0x2, 1, 3, 40, 0, 0x851A, D_8AC0851A }, // D_8AC0851A
+    { 0x8AC0851C, 0x2, 1, 3, 40, 0, 0x851C, D_8AC0851C }, // D_8AC0851C
+    { 0x8AC0851E, 0x2, 1, 3, 40, 0, 0x851E, D_8AC0851E }, // D_8AC0851E
+    { 0x8AC08520, 0x2, 1, 3, 40, 0, 0x8520, D_8AC08520 }, // D_8AC08520
+    { 0x8AC08522, 0x2, 1, 3, 40, 0, 0x8522, D_8AC08522 }, // D_8AC08522
+    { 0x8AC08524, 0x4, 1, 6, 40, 0, 0x8524, D_8AC08524 }, // D_8AC08524
+    { 0x8AC08528, 0x190, 100, 11, 40, 0, 0x8528, D_8AC08528 }, // D_8AC08528
+    { 0x8AC086B8, 0x8, 4, 3, 40, 0, 0x86B8, D_8AC086B8 }, // D_8AC086B8
+    { 0x8AC086C0, 0xC8, 50, 6, 40, 0, 0x86C0, D_8AC086C0 }, // D_8AC086C0
+    { 0x8AC08790, 0x8, 4, 3, 40, 0, 0x8790, D_8AC08790 }, // D_8AC08790
     { 0x8AC08798, 0xE8, 232, 0, 40, 0, 0x8798, D_8AC08798 }, // D_8AC08798
-    { 0x8AC099B8, 0x2, 1, 7, 40, 1, 0x0, D_8AC099B8 }, // D_8AC099B8
-    { 0x8AC099BA, 0x2, 1, 7, 40, 1, 0x0, D_8AC099BA }, // D_8AC099BA
+    { 0x8AC099B8, 0x2, 1, 3, 40, 1, 0x0, D_8AC099B8 }, // D_8AC099B8
+    { 0x8AC099BA, 0x2, 1, 3, 40, 1, 0x0, D_8AC099BA }, // D_8AC099BA
     { 0x8AC099BC, 0x2, 2, 0, 40, 1, 0x0, D_8AC099BC }, // D_8AC099BC
-    { 0x8AC099BE, 0x2, 1, 7, 40, 1, 0x0, D_8AC099BE }, // D_8AC099BE
-    { 0x8AC099C0, 0x2, 1, 7, 40, 1, 0x0, D_8AC099C0 }, // D_8AC099C0
-    { 0x8AC099C2, 0x2, 1, 7, 40, 1, 0x0, D_8AC099C2 }, // D_8AC099C2
-    { 0x8AC099C4, 0x2, 1, 7, 40, 1, 0x0, D_8AC099C4 }, // D_8AC099C4
-    { 0x8AC099C6, 0xA, 5, 7, 40, 1, 0x0, D_8AC099C6 }, // D_8AC099C6
-    { 0x8AC099D0, 0x4C8, 3, 231, 40, 1, 0x0, D_8AC099D0 }, // D_8AC099D0
+    { 0x8AC099BE, 0x2, 1, 3, 40, 1, 0x0, D_8AC099BE }, // D_8AC099BE
+    { 0x8AC099C0, 0x2, 1, 3, 40, 1, 0x0, D_8AC099C0 }, // D_8AC099C0
+    { 0x8AC099C2, 0x2, 1, 3, 40, 1, 0x0, D_8AC099C2 }, // D_8AC099C2
+    { 0x8AC099C4, 0x2, 1, 3, 40, 1, 0x0, D_8AC099C4 }, // D_8AC099C4
+    { 0x8AC099C6, 0xA, 5, 3, 40, 1, 0x0, D_8AC099C6 }, // D_8AC099C6
+    { 0x8AC099D0, 0x4C8, 3, 229, 40, 1, 0x0, D_8AC099D0 }, // D_8AC099D0
     { 0x8AE00000, 0x20, 32, 0, 43, 0, 0x0, D_8AE00000 }, // D_8AE00000
     { 0x8AE071E8, 0xC8, 200, 0, 43, 0, 0x71E8, D_8AE071E8 }, // D_8AE071E8
-    { 0x8AE07330, 0x38, 7, 14, 43, 0, 0x7330, D_8AE07330 }, // D_8AE07330
-    { 0x8AE07368, 0x18, 3, 14, 43, 0, 0x7368, D_8AE07368 }, // D_8AE07368
-    { 0x8AE07380, 0x18, 3, 14, 43, 0, 0x7380, D_8AE07380 }, // D_8AE07380
-    { 0x8AE07398, 0x18, 3, 14, 43, 0, 0x7398, D_8AE07398 }, // D_8AE07398
-    { 0x8AE073F0, 0x70, 14, 14, 43, 0, 0x73F0, D_8AE073F0 }, // D_8AE073F0
-    { 0x8AE07460, 0x18, 3, 14, 43, 0, 0x7460, D_8AE07460 }, // D_8AE07460
-    { 0x8AE07478, 0x18, 3, 14, 43, 0, 0x7478, D_8AE07478 }, // D_8AE07478
-    { 0x8AE07490, 0x80, 8, 228, 43, 0, 0x7490, D_8AE07490 }, // D_8AE07490
-    { 0x8AE07510, 0x80, 8, 228, 43, 0, 0x7510, D_8AE07510 }, // D_8AE07510
-    { 0x8AE07590, 0x40, 8, 14, 43, 0, 0x7590, D_8AE07590 }, // D_8AE07590
-    { 0x8AE075D0, 0x10, 2, 14, 43, 0, 0x75D0, D_8AE075D0 }, // D_8AE075D0
-    { 0x8AE075E0, 0x18, 3, 14, 43, 0, 0x75E0, D_8AE075E0 }, // D_8AE075E0
-    { 0x8AE076A0, 0xB8, 92, 7, 43, 0, 0x76A0, D_8AE076A0 }, // D_8AE076A0
-    { 0x8AE07758, 0xC4, 98, 7, 43, 0, 0x7758, D_8AE07758 }, // D_8AE07758
-    { 0x8AE0781C, 0xC0, 96, 7, 43, 0, 0x781C, D_8AE0781C }, // D_8AE0781C
-    { 0x8AE078DC, 0xC, 1, 259, 43, 0, 0x78DC, D_8AE078DC }, // D_8AE078DC
-    { 0x8AE078E8, 0xC, 1, 259, 43, 0, 0x78E8, D_8AE078E8 }, // D_8AE078E8
-    { 0x8AE078F4, 0xC, 1, 259, 43, 0, 0x78F4, D_8AE078F4 }, // D_8AE078F4
-    { 0x8AE07900, 0xC, 1, 259, 43, 0, 0x7900, D_8AE07900 }, // D_8AE07900
-    { 0x8AE0790C, 0xC, 1, 259, 43, 0, 0x790C, D_8AE0790C }, // D_8AE0790C
-    { 0x8AE07918, 0xC, 1, 259, 43, 0, 0x7918, D_8AE07918 }, // D_8AE07918
-    { 0x8AE07924, 0x4, 1, 10, 43, 0, 0x7924, D_8AE07924 }, // D_8AE07924
+    { 0x8AE07330, 0x38, 7, 10, 43, 0, 0x7330, D_8AE07330 }, // D_8AE07330
+    { 0x8AE07368, 0x18, 3, 10, 43, 0, 0x7368, D_8AE07368 }, // D_8AE07368
+    { 0x8AE07380, 0x18, 3, 10, 43, 0, 0x7380, D_8AE07380 }, // D_8AE07380
+    { 0x8AE07398, 0x18, 3, 10, 43, 0, 0x7398, D_8AE07398 }, // D_8AE07398
+    { 0x8AE073F0, 0x70, 14, 10, 43, 0, 0x73F0, D_8AE073F0 }, // D_8AE073F0
+    { 0x8AE07460, 0x18, 3, 10, 43, 0, 0x7460, D_8AE07460 }, // D_8AE07460
+    { 0x8AE07478, 0x18, 3, 10, 43, 0, 0x7478, D_8AE07478 }, // D_8AE07478
+    { 0x8AE07490, 0x80, 8, 226, 43, 0, 0x7490, D_8AE07490 }, // D_8AE07490
+    { 0x8AE07510, 0x80, 8, 226, 43, 0, 0x7510, D_8AE07510 }, // D_8AE07510
+    { 0x8AE07590, 0x40, 8, 10, 43, 0, 0x7590, D_8AE07590 }, // D_8AE07590
+    { 0x8AE075D0, 0x10, 2, 10, 43, 0, 0x75D0, D_8AE075D0 }, // D_8AE075D0
+    { 0x8AE075E0, 0x18, 3, 10, 43, 0, 0x75E0, D_8AE075E0 }, // D_8AE075E0
+    { 0x8AE076A0, 0xB8, 92, 3, 43, 0, 0x76A0, D_8AE076A0 }, // D_8AE076A0
+    { 0x8AE07758, 0xC4, 98, 3, 43, 0, 0x7758, D_8AE07758 }, // D_8AE07758
+    { 0x8AE0781C, 0xC0, 96, 3, 43, 0, 0x781C, D_8AE0781C }, // D_8AE0781C
+    { 0x8AE078DC, 0xC, 1, 257, 43, 0, 0x78DC, D_8AE078DC }, // D_8AE078DC
+    { 0x8AE078E8, 0xC, 1, 257, 43, 0, 0x78E8, D_8AE078E8 }, // D_8AE078E8
+    { 0x8AE078F4, 0xC, 1, 257, 43, 0, 0x78F4, D_8AE078F4 }, // D_8AE078F4
+    { 0x8AE07900, 0xC, 1, 257, 43, 0, 0x7900, D_8AE07900 }, // D_8AE07900
+    { 0x8AE0790C, 0xC, 1, 257, 43, 0, 0x790C, D_8AE0790C }, // D_8AE0790C
+    { 0x8AE07918, 0xC, 1, 257, 43, 0, 0x7918, D_8AE07918 }, // D_8AE07918
+    { 0x8AE07924, 0x4, 1, 6, 43, 0, 0x7924, D_8AE07924 }, // D_8AE07924
     { 0x8AE07928, 0x1A4, 420, 0, 43, 0, 0x7928, D_8AE07928 }, // D_8AE07928
-    { 0x8AE07ACC, 0x10, 2, 260, 43, 0, 0x7ACC, D_8AE07ACC }, // D_8AE07ACC
+    { 0x8AE07ACC, 0x10, 2, 258, 43, 0, 0x7ACC, D_8AE07ACC }, // D_8AE07ACC
     { 0x8AE07AE0, 0x92C, 2348, 0, 43, 0, 0x7AE0, D_8AE07AE0 }, // D_8AE07AE0
-    { 0x8AE08490, 0x4, 1, 10, 43, 0, 0x8490, D_8AE08490 }, // D_8AE08490
-    { 0x8AE08494, 0x4, 1, 10, 43, 0, 0x8494, D_8AE08494 }, // D_8AE08494
-    { 0x8AE08498, 0x4, 1, 10, 43, 0, 0x8498, D_8AE08498 }, // D_8AE08498
-    { 0x8AE0849C, 0x4, 2, 7, 43, 0, 0x849C, D_8AE0849C }, // D_8AE0849C
-    { 0x8AE084A0, 0x4, 1, 10, 43, 0, 0x84A0, D_8AE084A0 }, // D_8AE084A0
-    { 0x8AE084A4, 0x4, 1, 15, 43, 0, 0x84A4, D_8AE084A4 }, // D_8AE084A4
-    { 0x8AE084A8, 0x4, 1, 15, 43, 0, 0x84A8, D_8AE084A8 }, // D_8AE084A8
-    { 0x8AE084AC, 0x4, 1, 15, 43, 0, 0x84AC, D_8AE084AC }, // D_8AE084AC
-    { 0x8AE084B0, 0x4, 1, 10, 43, 0, 0x84B0, D_8AE084B0 }, // D_8AE084B0
-    { 0x8AE084B4, 0x4, 1, 10, 43, 0, 0x84B4, D_8AE084B4 }, // D_8AE084B4
-    { 0x8AE084B8, 0x4, 1, 10, 43, 0, 0x84B8, D_8AE084B8 }, // D_8AE084B8
-    { 0x8AE084BC, 0x4, 1, 15, 43, 0, 0x84BC, D_8AE084BC }, // D_8AE084BC
-    { 0x8AE084C0, 0x4, 1, 15, 43, 0, 0x84C0, D_8AE084C0 }, // D_8AE084C0
-    { 0x8AE084C4, 0x4, 1, 15, 43, 0, 0x84C4, D_8AE084C4 }, // D_8AE084C4
-    { 0x8AE084C8, 0x8, 2, 15, 43, 0, 0x84C8, D_8AE084C8 }, // D_8AE084C8
-    { 0x8AE084D0, 0xC, 3, 19, 43, 0, 0x84D0, gFragment46CameraTarget }, // gFragment46CameraTarget
-    { 0x8AE084DC, 0x4, 1, 261, 43, 0, 0x84DC, D_8AE084DC }, // D_8AE084DC
-    { 0x8AE084E0, 0x2, 1, 7, 43, 0, 0x84E0, D_8AE084E0 }, // D_8AE084E0
-    { 0x8AE084E2, 0x2, 1, 7, 43, 0, 0x84E2, D_8AE084E2 }, // D_8AE084E2
-    { 0x8AE084E4, 0x4, 1, 15, 43, 0, 0x84E4, D_8AE084E4 }, // D_8AE084E4
-    { 0x8AE084E8, 0x4, 1, 10, 43, 0, 0x84E8, D_8AE084E8 }, // D_8AE084E8
-    { 0x8AE084EC, 0x2, 1, 7, 43, 0, 0x84EC, D_8AE084EC }, // D_8AE084EC
-    { 0x8AE084EE, 0x2, 1, 7, 43, 0, 0x84EE, D_8AE084EE }, // D_8AE084EE
-    { 0x8AE084F0, 0x4, 1, 19, 43, 0, 0x84F0, D_8AE084F0 }, // D_8AE084F0
-    { 0x8AE084F4, 0x2, 1, 7, 43, 0, 0x84F4, D_8AE084F4 }, // D_8AE084F4
-    { 0x8AE084F6, 0x2, 1, 7, 43, 0, 0x84F6, D_8AE084F6 }, // D_8AE084F6
-    { 0x8AE084F8, 0x2, 1, 7, 43, 0, 0x84F8, D_8AE084F8 }, // D_8AE084F8
-    { 0x8AE084FA, 0x2, 1, 7, 43, 0, 0x84FA, D_8AE084FA }, // D_8AE084FA
-    { 0x8AE084FC, 0x2, 1, 7, 43, 0, 0x84FC, D_8AE084FC }, // D_8AE084FC
-    { 0x8AE084FE, 0x2, 1, 7, 43, 0, 0x84FE, D_8AE084FE }, // D_8AE084FE
-    { 0x8AE08500, 0x2, 1, 7, 43, 0, 0x8500, D_8AE08500 }, // D_8AE08500
-    { 0x8AE08502, 0x2, 1, 7, 43, 0, 0x8502, D_8AE08502 }, // D_8AE08502
-    { 0x8AE08504, 0x2, 1, 7, 43, 0, 0x8504, D_8AE08504 }, // D_8AE08504
-    { 0x8AE08506, 0x2, 1, 18, 43, 0, 0x8506, D_8AE08506 }, // D_8AE08506
-    { 0x8AE08508, 0x380, 56, 262, 43, 0, 0x8508, D_8AE08508 }, // D_8AE08508
-    { 0x8AE08888, 0x14, 10, 7, 43, 0, 0x8888, D_8AE08888 }, // D_8AE08888
-    { 0x8AE0889C, 0x4, 2, 7, 43, 0, 0x889C, D_8AE0889C }, // D_8AE0889C
-    { 0x8AE088A0, 0xFA8, 2004, 7, 43, 0, 0x88A0, D_8AE088A0 }, // D_8AE088A0
-    { 0x8AE09848, 0x8, 4, 7, 43, 0, 0x9848, D_8AE09848 }, // D_8AE09848
+    { 0x8AE08490, 0x4, 1, 6, 43, 0, 0x8490, D_8AE08490 }, // D_8AE08490
+    { 0x8AE08494, 0x4, 1, 6, 43, 0, 0x8494, D_8AE08494 }, // D_8AE08494
+    { 0x8AE08498, 0x4, 1, 6, 43, 0, 0x8498, D_8AE08498 }, // D_8AE08498
+    { 0x8AE0849C, 0x4, 2, 3, 43, 0, 0x849C, D_8AE0849C }, // D_8AE0849C
+    { 0x8AE084A0, 0x4, 1, 6, 43, 0, 0x84A0, D_8AE084A0 }, // D_8AE084A0
+    { 0x8AE084A4, 0x4, 1, 11, 43, 0, 0x84A4, D_8AE084A4 }, // D_8AE084A4
+    { 0x8AE084A8, 0x4, 1, 11, 43, 0, 0x84A8, D_8AE084A8 }, // D_8AE084A8
+    { 0x8AE084AC, 0x4, 1, 11, 43, 0, 0x84AC, D_8AE084AC }, // D_8AE084AC
+    { 0x8AE084B0, 0x4, 1, 6, 43, 0, 0x84B0, D_8AE084B0 }, // D_8AE084B0
+    { 0x8AE084B4, 0x4, 1, 6, 43, 0, 0x84B4, D_8AE084B4 }, // D_8AE084B4
+    { 0x8AE084B8, 0x4, 1, 6, 43, 0, 0x84B8, D_8AE084B8 }, // D_8AE084B8
+    { 0x8AE084BC, 0x4, 1, 11, 43, 0, 0x84BC, D_8AE084BC }, // D_8AE084BC
+    { 0x8AE084C0, 0x4, 1, 11, 43, 0, 0x84C0, D_8AE084C0 }, // D_8AE084C0
+    { 0x8AE084C4, 0x4, 1, 11, 43, 0, 0x84C4, D_8AE084C4 }, // D_8AE084C4
+    { 0x8AE084C8, 0x8, 2, 11, 43, 0, 0x84C8, D_8AE084C8 }, // D_8AE084C8
+    { 0x8AE084D0, 0xC, 3, 15, 43, 0, 0x84D0, gFragment46CameraTarget }, // gFragment46CameraTarget
+    { 0x8AE084DC, 0x4, 1, 259, 43, 0, 0x84DC, D_8AE084DC }, // D_8AE084DC
+    { 0x8AE084E0, 0x2, 1, 3, 43, 0, 0x84E0, D_8AE084E0 }, // D_8AE084E0
+    { 0x8AE084E2, 0x2, 1, 3, 43, 0, 0x84E2, D_8AE084E2 }, // D_8AE084E2
+    { 0x8AE084E4, 0x4, 1, 11, 43, 0, 0x84E4, D_8AE084E4 }, // D_8AE084E4
+    { 0x8AE084E8, 0x4, 1, 6, 43, 0, 0x84E8, D_8AE084E8 }, // D_8AE084E8
+    { 0x8AE084EC, 0x2, 1, 3, 43, 0, 0x84EC, D_8AE084EC }, // D_8AE084EC
+    { 0x8AE084EE, 0x2, 1, 3, 43, 0, 0x84EE, D_8AE084EE }, // D_8AE084EE
+    { 0x8AE084F0, 0x4, 1, 15, 43, 0, 0x84F0, D_8AE084F0 }, // D_8AE084F0
+    { 0x8AE084F4, 0x2, 1, 3, 43, 0, 0x84F4, D_8AE084F4 }, // D_8AE084F4
+    { 0x8AE084F6, 0x2, 1, 3, 43, 0, 0x84F6, D_8AE084F6 }, // D_8AE084F6
+    { 0x8AE084F8, 0x2, 1, 3, 43, 0, 0x84F8, D_8AE084F8 }, // D_8AE084F8
+    { 0x8AE084FA, 0x2, 1, 3, 43, 0, 0x84FA, D_8AE084FA }, // D_8AE084FA
+    { 0x8AE084FC, 0x2, 1, 3, 43, 0, 0x84FC, D_8AE084FC }, // D_8AE084FC
+    { 0x8AE084FE, 0x2, 1, 3, 43, 0, 0x84FE, D_8AE084FE }, // D_8AE084FE
+    { 0x8AE08500, 0x2, 1, 3, 43, 0, 0x8500, D_8AE08500 }, // D_8AE08500
+    { 0x8AE08502, 0x2, 1, 3, 43, 0, 0x8502, D_8AE08502 }, // D_8AE08502
+    { 0x8AE08504, 0x2, 1, 3, 43, 0, 0x8504, D_8AE08504 }, // D_8AE08504
+    { 0x8AE08506, 0x2, 1, 14, 43, 0, 0x8506, D_8AE08506 }, // D_8AE08506
+    { 0x8AE08508, 0x380, 56, 260, 43, 0, 0x8508, D_8AE08508 }, // D_8AE08508
+    { 0x8AE08888, 0x14, 10, 3, 43, 0, 0x8888, D_8AE08888 }, // D_8AE08888
+    { 0x8AE0889C, 0x4, 2, 3, 43, 0, 0x889C, D_8AE0889C }, // D_8AE0889C
+    { 0x8AE088A0, 0xFA8, 2004, 3, 43, 0, 0x88A0, D_8AE088A0 }, // D_8AE088A0
+    { 0x8AE09848, 0x8, 4, 3, 43, 0, 0x9848, D_8AE09848 }, // D_8AE09848
     { 0x8AE09850, 0x50, 80, 0, 43, 0, 0x9850, D_8AE09850 }, // D_8AE09850
-    { 0x8AE098A0, 0x4, 2, 7, 43, 0, 0x98A0, D_8AE098A0 }, // D_8AE098A0
-    { 0x8AE098A4, 0x4, 1, 15, 43, 0, 0x98A4, D_8AE098A4 }, // D_8AE098A4
-    { 0x8AE098A8, 0x4, 1, 15, 43, 0, 0x98A8, D_8AE098A8 }, // D_8AE098A8
-    { 0x8AE098AC, 0x4, 1, 15, 43, 0, 0x98AC, D_8AE098AC }, // D_8AE098AC
-    { 0x8AE098B0, 0x8, 4, 7, 43, 0, 0x98B0, D_8AE098B0 }, // D_8AE098B0
-    { 0x8AE098B8, 0xC, 1, 259, 43, 0, 0x98B8, D_8AE098B8 }, // D_8AE098B8
-    { 0x8AE098C4, 0x4, 2, 7, 43, 0, 0x98C4, D_8AE098C4 }, // D_8AE098C4
-    { 0x8AE098C8, 0xC, 1, 259, 43, 0, 0x98C8, D_8AE098C8 }, // D_8AE098C8
-    { 0x8AE098D4, 0x4, 2, 7, 43, 0, 0x98D4, D_8AE098D4 }, // D_8AE098D4
-    { 0x8AE098D8, 0x4, 1, 10, 43, 0, 0x98D8, D_8AE098D8 }, // D_8AE098D8
-    { 0x8AE098DC, 0x4, 2, 7, 43, 0, 0x98DC, D_8AE098DC }, // D_8AE098DC
-    { 0x8AE098E0, 0x4, 1, 10, 43, 0, 0x98E0, D_8AE098E0 }, // D_8AE098E0
-    { 0x8AE098E4, 0x4, 2, 7, 43, 0, 0x98E4, D_8AE098E4 }, // D_8AE098E4
-    { 0x8AE098E8, 0x4, 1, 10, 43, 0, 0x98E8, D_8AE098E8 }, // D_8AE098E8
+    { 0x8AE098A0, 0x4, 2, 3, 43, 0, 0x98A0, D_8AE098A0 }, // D_8AE098A0
+    { 0x8AE098A4, 0x4, 1, 11, 43, 0, 0x98A4, D_8AE098A4 }, // D_8AE098A4
+    { 0x8AE098A8, 0x4, 1, 11, 43, 0, 0x98A8, D_8AE098A8 }, // D_8AE098A8
+    { 0x8AE098AC, 0x4, 1, 11, 43, 0, 0x98AC, D_8AE098AC }, // D_8AE098AC
+    { 0x8AE098B0, 0x8, 4, 3, 43, 0, 0x98B0, D_8AE098B0 }, // D_8AE098B0
+    { 0x8AE098B8, 0xC, 1, 257, 43, 0, 0x98B8, D_8AE098B8 }, // D_8AE098B8
+    { 0x8AE098C4, 0x4, 2, 3, 43, 0, 0x98C4, D_8AE098C4 }, // D_8AE098C4
+    { 0x8AE098C8, 0xC, 1, 257, 43, 0, 0x98C8, D_8AE098C8 }, // D_8AE098C8
+    { 0x8AE098D4, 0x4, 2, 3, 43, 0, 0x98D4, D_8AE098D4 }, // D_8AE098D4
+    { 0x8AE098D8, 0x4, 1, 6, 43, 0, 0x98D8, D_8AE098D8 }, // D_8AE098D8
+    { 0x8AE098DC, 0x4, 2, 3, 43, 0, 0x98DC, D_8AE098DC }, // D_8AE098DC
+    { 0x8AE098E0, 0x4, 1, 6, 43, 0, 0x98E0, D_8AE098E0 }, // D_8AE098E0
+    { 0x8AE098E4, 0x4, 2, 3, 43, 0, 0x98E4, D_8AE098E4 }, // D_8AE098E4
+    { 0x8AE098E8, 0x4, 1, 6, 43, 0, 0x98E8, D_8AE098E8 }, // D_8AE098E8
     { 0x8AE098EC, 0x8, 8, 0, 43, 0, 0x98EC, D_8AE098EC }, // D_8AE098EC
-    { 0x8AE098F4, 0x8, 4, 7, 43, 0, 0x98F4, D_8AE098F4 }, // D_8AE098F4
-    { 0x8AE098FC, 0x4, 2, 7, 43, 0, 0x98FC, D_8AE098FC }, // D_8AE098FC
+    { 0x8AE098F4, 0x8, 4, 3, 43, 0, 0x98F4, D_8AE098F4 }, // D_8AE098F4
+    { 0x8AE098FC, 0x4, 2, 3, 43, 0, 0x98FC, D_8AE098FC }, // D_8AE098FC
     { 0x8AE09900, 0x4, 4, 0, 43, 0, 0x9900, D_8AE09900 }, // D_8AE09900
-    { 0x8AE09904, 0x4, 2, 7, 43, 0, 0x9904, D_8AE09904 }, // D_8AE09904
+    { 0x8AE09904, 0x4, 2, 3, 43, 0, 0x9904, D_8AE09904 }, // D_8AE09904
     { 0x8AE09908, 0x4, 4, 0, 43, 0, 0x9908, D_8AE09908 }, // D_8AE09908
-    { 0x8AE0990C, 0x4, 2, 7, 43, 0, 0x990C, D_8AE0990C }, // D_8AE0990C
+    { 0x8AE0990C, 0x4, 2, 3, 43, 0, 0x990C, D_8AE0990C }, // D_8AE0990C
     { 0x8AE09910, 0xC, 12, 0, 43, 0, 0x9910, D_8AE09910 }, // D_8AE09910
-    { 0x8AE0991C, 0x4, 2, 7, 43, 0, 0x991C, D_8AE0991C }, // D_8AE0991C
-    { 0x8AE09920, 0x4, 1, 10, 43, 0, 0x9920, D_8AE09920 }, // D_8AE09920
-    { 0x8AE09924, 0x4, 2, 7, 43, 0, 0x9924, D_8AE09924 }, // D_8AE09924
-    { 0x8AE09928, 0x4, 1, 17, 43, 0, 0x9928, D_8AE09928 }, // D_8AE09928
-    { 0x8AE0992C, 0x4, 2, 7, 43, 0, 0x992C, D_8AE0992C }, // D_8AE0992C
-    { 0x8AE09930, 0x4, 1, 17, 43, 0, 0x9930, D_8AE09930 }, // D_8AE09930
-    { 0x8AE09934, 0x4, 2, 7, 43, 0, 0x9934, D_8AE09934 }, // D_8AE09934
-    { 0x8AE09938, 0x4, 1, 10, 43, 0, 0x9938, D_8AE09938 }, // D_8AE09938
-    { 0x8AE0993C, 0x4, 1, 17, 43, 0, 0x993C, D_8AE0993C }, // D_8AE0993C
-    { 0x8AE09940, 0x4, 1, 10, 43, 0, 0x9940, D_8AE09940 }, // D_8AE09940
-    { 0x8AE09944, 0x4, 1, 10, 43, 0, 0x9944, D_8AE09944 }, // D_8AE09944
+    { 0x8AE0991C, 0x4, 2, 3, 43, 0, 0x991C, D_8AE0991C }, // D_8AE0991C
+    { 0x8AE09920, 0x4, 1, 6, 43, 0, 0x9920, D_8AE09920 }, // D_8AE09920
+    { 0x8AE09924, 0x4, 2, 3, 43, 0, 0x9924, D_8AE09924 }, // D_8AE09924
+    { 0x8AE09928, 0x4, 1, 13, 43, 0, 0x9928, D_8AE09928 }, // D_8AE09928
+    { 0x8AE0992C, 0x4, 2, 3, 43, 0, 0x992C, D_8AE0992C }, // D_8AE0992C
+    { 0x8AE09930, 0x4, 1, 13, 43, 0, 0x9930, D_8AE09930 }, // D_8AE09930
+    { 0x8AE09934, 0x4, 2, 3, 43, 0, 0x9934, D_8AE09934 }, // D_8AE09934
+    { 0x8AE09938, 0x4, 1, 6, 43, 0, 0x9938, D_8AE09938 }, // D_8AE09938
+    { 0x8AE0993C, 0x4, 1, 13, 43, 0, 0x993C, D_8AE0993C }, // D_8AE0993C
+    { 0x8AE09940, 0x4, 1, 6, 43, 0, 0x9940, D_8AE09940 }, // D_8AE09940
+    { 0x8AE09944, 0x4, 1, 6, 43, 0, 0x9944, D_8AE09944 }, // D_8AE09944
     { 0x8AE09948, 0x4, 4, 0, 43, 0, 0x9948, D_8AE09948 }, // D_8AE09948
-    { 0x8AE0994C, 0x4, 2, 18, 43, 0, 0x994C, D_8AE0994C }, // D_8AE0994C
+    { 0x8AE0994C, 0x4, 2, 14, 43, 0, 0x994C, D_8AE0994C }, // D_8AE0994C
     { 0x8AE09950, 0x168, 360, 0, 43, 0, 0x9950, D_8AE09950 }, // D_8AE09950
-    { 0x8AE09AB8, 0x4, 1, 10, 43, 0, 0x9AB8, D_8AE09AB8 }, // D_8AE09AB8
-    { 0x8AE09ABC, 0x4, 1, 17, 43, 0, 0x9ABC, D_8AE09ABC }, // D_8AE09ABC
-    { 0x8AE09AC0, 0x4, 2, 18, 43, 0, 0x9AC0, D_8AE09AC0 }, // D_8AE09AC0
-    { 0x8AE09AC4, 0x4, 1, 17, 43, 0, 0x9AC4, D_8AE09AC4 }, // D_8AE09AC4
+    { 0x8AE09AB8, 0x4, 1, 6, 43, 0, 0x9AB8, D_8AE09AB8 }, // D_8AE09AB8
+    { 0x8AE09ABC, 0x4, 1, 13, 43, 0, 0x9ABC, D_8AE09ABC }, // D_8AE09ABC
+    { 0x8AE09AC0, 0x4, 2, 14, 43, 0, 0x9AC0, D_8AE09AC0 }, // D_8AE09AC0
+    { 0x8AE09AC4, 0x4, 1, 13, 43, 0, 0x9AC4, D_8AE09AC4 }, // D_8AE09AC4
     { 0x8AE09AC8, 0x4, 4, 0, 43, 0, 0x9AC8, D_8AE09AC8 }, // D_8AE09AC8
-    { 0x8AE09ACC, 0x4, 1, 17, 43, 0, 0x9ACC, D_8AE09ACC }, // D_8AE09ACC
+    { 0x8AE09ACC, 0x4, 1, 13, 43, 0, 0x9ACC, D_8AE09ACC }, // D_8AE09ACC
     { 0x8AE09AD0, 0x14, 20, 0, 43, 0, 0x9AD0, D_8AE09AD0 }, // D_8AE09AD0
-    { 0x8AE09AE4, 0x4, 1, 10, 43, 0, 0x9AE4, D_8AE09AE4 }, // D_8AE09AE4
+    { 0x8AE09AE4, 0x4, 1, 6, 43, 0, 0x9AE4, D_8AE09AE4 }, // D_8AE09AE4
     { 0x8AE09AE8, 0x8, 8, 0, 43, 0, 0x9AE8, D_8AE09AE8 }, // D_8AE09AE8
-    { 0x8AE09AF0, 0x4, 1, 17, 43, 0, 0x9AF0, D_8AE09AF0 }, // D_8AE09AF0
-    { 0x8AE09AF4, 0x4, 1, 17, 43, 0, 0x9AF4, D_8AE09AF4 }, // D_8AE09AF4
-    { 0x8AE09AF8, 0x4, 1, 17, 43, 0, 0x9AF8, D_8AE09AF8 }, // D_8AE09AF8
-    { 0x8AE09AFC, 0x4, 1, 10, 43, 0, 0x9AFC, D_8AE09AFC }, // D_8AE09AFC
-    { 0x8AE09B00, 0x4, 1, 10, 43, 0, 0x9B00, D_8AE09B00 }, // D_8AE09B00
-    { 0x8AE09B04, 0x4, 2, 7, 43, 0, 0x9B04, D_8AE09B04 }, // D_8AE09B04
+    { 0x8AE09AF0, 0x4, 1, 13, 43, 0, 0x9AF0, D_8AE09AF0 }, // D_8AE09AF0
+    { 0x8AE09AF4, 0x4, 1, 13, 43, 0, 0x9AF4, D_8AE09AF4 }, // D_8AE09AF4
+    { 0x8AE09AF8, 0x4, 1, 13, 43, 0, 0x9AF8, D_8AE09AF8 }, // D_8AE09AF8
+    { 0x8AE09AFC, 0x4, 1, 6, 43, 0, 0x9AFC, D_8AE09AFC }, // D_8AE09AFC
+    { 0x8AE09B00, 0x4, 1, 6, 43, 0, 0x9B00, D_8AE09B00 }, // D_8AE09B00
+    { 0x8AE09B04, 0x4, 2, 3, 43, 0, 0x9B04, D_8AE09B04 }, // D_8AE09B04
     { 0x8AE09B08, 0x4, 4, 0, 43, 0, 0x9B08, D_8AE09B08 }, // D_8AE09B08
-    { 0x8AE09B0C, 0x4, 2, 7, 43, 0, 0x9B0C, D_8AE09B0C }, // D_8AE09B0C
-    { 0x8AE09B10, 0x4, 1, 10, 43, 0, 0x9B10, D_8AE09B10 }, // D_8AE09B10
-    { 0x8AE09B14, 0x4, 1, 10, 43, 0, 0x9B14, D_8AE09B14 }, // D_8AE09B14
-    { 0x8AE09B18, 0x4, 1, 10, 43, 0, 0x9B18, D_8AE09B18 }, // D_8AE09B18
-    { 0x8AE09B1C, 0x4, 1, 10, 43, 0, 0x9B1C, D_8AE09B1C }, // D_8AE09B1C
-    { 0x8AE09B20, 0x4, 1, 10, 43, 0, 0x9B20, D_8AE09B20 }, // D_8AE09B20
-    { 0x8AE09B24, 0x4, 1, 10, 43, 0, 0x9B24, D_8AE09B24 }, // D_8AE09B24
-    { 0x8AE09B28, 0x4, 1, 10, 43, 0, 0x9B28, D_8AE09B28 }, // D_8AE09B28
-    { 0x8AE09B2C, 0x4, 1, 10, 43, 0, 0x9B2C, D_8AE09B2C }, // D_8AE09B2C
-    { 0x8AE09B30, 0x4, 1, 10, 43, 0, 0x9B30, D_8AE09B30 }, // D_8AE09B30
-    { 0x8AE09B34, 0x4, 1, 10, 43, 0, 0x9B34, D_8AE09B34 }, // D_8AE09B34
-    { 0x8AE09B38, 0x4, 2, 7, 43, 0, 0x9B38, D_8AE09B38 }, // D_8AE09B38
-    { 0x8AE09B3C, 0x4, 1, 263, 43, 0, 0x9B3C, D_8AE09B3C }, // D_8AE09B3C
-    { 0x8AE09B40, 0x4, 2, 7, 43, 0, 0x9B40, D_8AE09B40 }, // D_8AE09B40
+    { 0x8AE09B0C, 0x4, 2, 3, 43, 0, 0x9B0C, D_8AE09B0C }, // D_8AE09B0C
+    { 0x8AE09B10, 0x4, 1, 6, 43, 0, 0x9B10, D_8AE09B10 }, // D_8AE09B10
+    { 0x8AE09B14, 0x4, 1, 6, 43, 0, 0x9B14, D_8AE09B14 }, // D_8AE09B14
+    { 0x8AE09B18, 0x4, 1, 6, 43, 0, 0x9B18, D_8AE09B18 }, // D_8AE09B18
+    { 0x8AE09B1C, 0x4, 1, 6, 43, 0, 0x9B1C, D_8AE09B1C }, // D_8AE09B1C
+    { 0x8AE09B20, 0x4, 1, 6, 43, 0, 0x9B20, D_8AE09B20 }, // D_8AE09B20
+    { 0x8AE09B24, 0x4, 1, 6, 43, 0, 0x9B24, D_8AE09B24 }, // D_8AE09B24
+    { 0x8AE09B28, 0x4, 1, 6, 43, 0, 0x9B28, D_8AE09B28 }, // D_8AE09B28
+    { 0x8AE09B2C, 0x4, 1, 6, 43, 0, 0x9B2C, D_8AE09B2C }, // D_8AE09B2C
+    { 0x8AE09B30, 0x4, 1, 6, 43, 0, 0x9B30, D_8AE09B30 }, // D_8AE09B30
+    { 0x8AE09B34, 0x4, 1, 6, 43, 0, 0x9B34, D_8AE09B34 }, // D_8AE09B34
+    { 0x8AE09B38, 0x4, 2, 3, 43, 0, 0x9B38, D_8AE09B38 }, // D_8AE09B38
+    { 0x8AE09B3C, 0x4, 1, 261, 43, 0, 0x9B3C, D_8AE09B3C }, // D_8AE09B3C
+    { 0x8AE09B40, 0x4, 2, 3, 43, 0, 0x9B40, D_8AE09B40 }, // D_8AE09B40
     { 0x8AE09B44, 0x4, 4, 0, 43, 0, 0x9B44, D_8AE09B44 }, // D_8AE09B44
-    { 0x8AE09B48, 0x4, 2, 7, 43, 0, 0x9B48, D_8AE09B48 }, // D_8AE09B48
+    { 0x8AE09B48, 0x4, 2, 3, 43, 0, 0x9B48, D_8AE09B48 }, // D_8AE09B48
     { 0x8AE09B4C, 0x4, 4, 0, 43, 0, 0x9B4C, D_8AE09B4C }, // D_8AE09B4C
-    { 0x8AE09B50, 0x2, 1, 7, 43, 0, 0x9B50, D_8AE09B50 }, // D_8AE09B50
-    { 0x8AE09B52, 0x2, 1, 7, 43, 0, 0x9B52, D_8AE09B52 }, // D_8AE09B52
-    { 0x8AE09B54, 0x2, 1, 7, 43, 0, 0x9B54, D_8AE09B54 }, // D_8AE09B54
-    { 0x8AE09B56, 0x2, 1, 7, 43, 0, 0x9B56, D_8AE09B56 }, // D_8AE09B56
-    { 0x8AE09B58, 0x4, 2, 7, 43, 0, 0x9B58, D_8AE09B58 }, // D_8AE09B58
-    { 0x8AE09B5C, 0x4, 1, 10, 43, 0, 0x9B5C, D_8AE09B5C }, // D_8AE09B5C
+    { 0x8AE09B50, 0x2, 1, 3, 43, 0, 0x9B50, D_8AE09B50 }, // D_8AE09B50
+    { 0x8AE09B52, 0x2, 1, 3, 43, 0, 0x9B52, D_8AE09B52 }, // D_8AE09B52
+    { 0x8AE09B54, 0x2, 1, 3, 43, 0, 0x9B54, D_8AE09B54 }, // D_8AE09B54
+    { 0x8AE09B56, 0x2, 1, 3, 43, 0, 0x9B56, D_8AE09B56 }, // D_8AE09B56
+    { 0x8AE09B58, 0x4, 2, 3, 43, 0, 0x9B58, D_8AE09B58 }, // D_8AE09B58
+    { 0x8AE09B5C, 0x4, 1, 6, 43, 0, 0x9B5C, D_8AE09B5C }, // D_8AE09B5C
     { 0x8AE09B60, 0x300, 768, 0, 43, 0, 0x9B60, D_8AE09B60 }, // D_8AE09B60
-    { 0x8AE09E60, 0x4, 1, 10, 43, 0, 0x9E60, D_8AE09E60 }, // D_8AE09E60
-    { 0x8AE09E64, 0x4, 1, 10, 43, 0, 0x9E64, D_8AE09E64 }, // D_8AE09E64
-    { 0x8AE09E68, 0x2, 1, 7, 43, 0, 0x9E68, D_8AE09E68 }, // D_8AE09E68
-    { 0x8AE09E6A, 0x2, 1, 7, 43, 0, 0x9E6A, D_8AE09E6A }, // D_8AE09E6A
-    { 0x8AE09E6C, 0x2, 1, 7, 43, 0, 0x9E6C, D_8AE09E6C }, // D_8AE09E6C
-    { 0x8AE09E6E, 0x2, 1, 7, 43, 0, 0x9E6E, D_8AE09E6E }, // D_8AE09E6E
-    { 0x8AE09E70, 0x8, 4, 7, 43, 0, 0x9E70, D_8AE09E70 }, // D_8AE09E70
+    { 0x8AE09E60, 0x4, 1, 6, 43, 0, 0x9E60, D_8AE09E60 }, // D_8AE09E60
+    { 0x8AE09E64, 0x4, 1, 6, 43, 0, 0x9E64, D_8AE09E64 }, // D_8AE09E64
+    { 0x8AE09E68, 0x2, 1, 3, 43, 0, 0x9E68, D_8AE09E68 }, // D_8AE09E68
+    { 0x8AE09E6A, 0x2, 1, 3, 43, 0, 0x9E6A, D_8AE09E6A }, // D_8AE09E6A
+    { 0x8AE09E6C, 0x2, 1, 3, 43, 0, 0x9E6C, D_8AE09E6C }, // D_8AE09E6C
+    { 0x8AE09E6E, 0x2, 1, 3, 43, 0, 0x9E6E, D_8AE09E6E }, // D_8AE09E6E
+    { 0x8AE09E70, 0x8, 4, 3, 43, 0, 0x9E70, D_8AE09E70 }, // D_8AE09E70
     { 0x8AE09E78, 0x3E, 62, 0, 43, 0, 0x9E78, D_8AE09E78 }, // D_8AE09E78
-    { 0x8AE09EB6, 0x22, 17, 7, 43, 0, 0x9EB6, D_8AE09EB6 }, // D_8AE09EB6
+    { 0x8AE09EB6, 0x22, 17, 3, 43, 0, 0x9EB6, D_8AE09EB6 }, // D_8AE09EB6
     { 0x8AE09ED8, 0x3E, 62, 0, 43, 0, 0x9ED8, D_8AE09ED8 }, // D_8AE09ED8
-    { 0x8AE09F16, 0x22, 17, 7, 43, 0, 0x9F16, D_8AE09F16 }, // D_8AE09F16
+    { 0x8AE09F16, 0x22, 17, 3, 43, 0, 0x9F16, D_8AE09F16 }, // D_8AE09F16
     { 0x8AE09F38, 0x220, 544, 0, 43, 0, 0x9F38, D_8AE09F38 }, // D_8AE09F38
-    { 0x8AE0A158, 0x4, 1, 10, 43, 0, 0xA158, D_8AE0A158 }, // D_8AE0A158
-    { 0x8AE0A15C, 0x2, 1, 7, 43, 0, 0xA15C, D_8AE0A15C }, // D_8AE0A15C
-    { 0x8AE0A15E, 0x6, 3, 7, 43, 0, 0xA15E, D_8AE0A15E }, // D_8AE0A15E
+    { 0x8AE0A158, 0x4, 1, 6, 43, 0, 0xA158, D_8AE0A158 }, // D_8AE0A158
+    { 0x8AE0A15C, 0x2, 1, 3, 43, 0, 0xA15C, D_8AE0A15C }, // D_8AE0A15C
+    { 0x8AE0A15E, 0x6, 3, 3, 43, 0, 0xA15E, D_8AE0A15E }, // D_8AE0A15E
     { 0x8AE0A164, 0x1DC, 476, 0, 43, 0, 0xA164, D_8AE0A164 }, // D_8AE0A164
     { 0x8AF00000, 0x20, 32, 0, 41, 0, 0x0, D_8AF00000 }, // D_8AF00000
-    { 0x8AF263C0, 0x4, 1, 233, 41, 0, 0x263C0, D_8AF263C0 }, // D_8AF263C0
-    { 0x8AF263C4, 0x28, 20, 7, 41, 0, 0x263C4, D_8AF263C4 }, // D_8AF263C4
-    { 0x8AF263EC, 0x4, 1, 10, 41, 0, 0x263EC, D_8AF263EC }, // D_8AF263EC
-    { 0x8AF263F0, 0x4, 2, 7, 41, 0, 0x263F0, D_8AF263F0 }, // D_8AF263F0
+    { 0x8AF263C0, 0x4, 1, 231, 41, 0, 0x263C0, D_8AF263C0 }, // D_8AF263C0
+    { 0x8AF263C4, 0x28, 20, 3, 41, 0, 0x263C4, D_8AF263C4 }, // D_8AF263C4
+    { 0x8AF263EC, 0x4, 1, 6, 41, 0, 0x263EC, D_8AF263EC }, // D_8AF263EC
+    { 0x8AF263F0, 0x4, 2, 3, 41, 0, 0x263F0, D_8AF263F0 }, // D_8AF263F0
     { 0x8AF26418, 0x48, 72, 0, 41, 0, 0x26418, D_8AF26418 }, // D_8AF26418
-    { 0x8AF26460, 0x4, 1, 17, 41, 0, 0x26460, D_8AF26460 }, // D_8AF26460
-    { 0x8AF26464, 0x4, 2, 7, 41, 0, 0x26464, D_8AF26464 }, // D_8AF26464
-    { 0x8AF26468, 0x4, 2, 7, 41, 0, 0x26468, D_8AF26468 }, // D_8AF26468
-    { 0x8AF2646C, 0x4, 1, 10, 41, 0, 0x2646C, D_8AF2646C }, // D_8AF2646C
-    { 0x8AF26470, 0x4, 1, 10, 41, 0, 0x26470, D_8AF26470 }, // D_8AF26470
-    { 0x8AF26474, 0x4, 1, 10, 41, 0, 0x26474, D_8AF26474 }, // D_8AF26474
+    { 0x8AF26460, 0x4, 1, 13, 41, 0, 0x26460, D_8AF26460 }, // D_8AF26460
+    { 0x8AF26464, 0x4, 2, 3, 41, 0, 0x26464, D_8AF26464 }, // D_8AF26464
+    { 0x8AF26468, 0x4, 2, 3, 41, 0, 0x26468, D_8AF26468 }, // D_8AF26468
+    { 0x8AF2646C, 0x4, 1, 6, 41, 0, 0x2646C, D_8AF2646C }, // D_8AF2646C
+    { 0x8AF26470, 0x4, 1, 6, 41, 0, 0x26470, D_8AF26470 }, // D_8AF26470
+    { 0x8AF26474, 0x4, 1, 6, 41, 0, 0x26474, D_8AF26474 }, // D_8AF26474
     { 0x8AF26498, 0x84, 132, 0, 41, 0, 0x26498, D_8AF26498 }, // D_8AF26498
     { 0x8AF2653C, 0x8, 8, 0, 41, 0, 0x2653C, D_8AF2653C }, // D_8AF2653C
-    { 0x8AF26544, 0xC, 6, 7, 41, 0, 0x26544, D_8AF26544 }, // D_8AF26544
-    { 0x8AF26550, 0x10, 8, 7, 41, 0, 0x26550, D_8AF26550 }, // D_8AF26550
-    { 0x8AF26560, 0x4, 1, 15, 41, 0, 0x26560, D_8AF26560 }, // D_8AF26560
-    { 0x8AF26564, 0x4, 1, 10, 41, 0, 0x26564, D_8AF26564 }, // D_8AF26564
-    { 0x8AF26568, 0x4, 1, 10, 41, 0, 0x26568, D_8AF26568 }, // D_8AF26568
-    { 0x8AF2656C, 0x4, 1, 10, 41, 0, 0x2656C, D_8AF2656C }, // D_8AF2656C
-    { 0x8AF26570, 0x10, 4, 10, 41, 0, 0x26570, D_8AF26570 }, // D_8AF26570
-    { 0x8AF265A0, 0x4, 2, 7, 41, 0, 0x265A0, D_8AF265A0 }, // D_8AF265A0
-    { 0x8AF265A4, 0x4, 2, 7, 41, 0, 0x265A4, D_8AF265A4 }, // D_8AF265A4
+    { 0x8AF26544, 0xC, 6, 3, 41, 0, 0x26544, D_8AF26544 }, // D_8AF26544
+    { 0x8AF26550, 0x10, 8, 3, 41, 0, 0x26550, D_8AF26550 }, // D_8AF26550
+    { 0x8AF26560, 0x4, 1, 11, 41, 0, 0x26560, D_8AF26560 }, // D_8AF26560
+    { 0x8AF26564, 0x4, 1, 6, 41, 0, 0x26564, D_8AF26564 }, // D_8AF26564
+    { 0x8AF26568, 0x4, 1, 6, 41, 0, 0x26568, D_8AF26568 }, // D_8AF26568
+    { 0x8AF2656C, 0x4, 1, 6, 41, 0, 0x2656C, D_8AF2656C }, // D_8AF2656C
+    { 0x8AF26570, 0x10, 4, 6, 41, 0, 0x26570, D_8AF26570 }, // D_8AF26570
+    { 0x8AF265A0, 0x4, 2, 3, 41, 0, 0x265A0, D_8AF265A0 }, // D_8AF265A0
+    { 0x8AF265A4, 0x4, 2, 3, 41, 0, 0x265A4, D_8AF265A4 }, // D_8AF265A4
     { 0x8AF265A8, 0x360, 864, 0, 41, 0, 0x265A8, D_8AF265A8 }, // D_8AF265A8
-    { 0x8AF26908, 0x28, 20, 7, 41, 0, 0x26908, D_8AF26908 }, // D_8AF26908
-    { 0x8AF26930, 0x4, 1, 235, 41, 0, 0x26930, D_8AF26930 }, // D_8AF26930
-    { 0x8AF26934, 0x4, 2, 7, 41, 0, 0x26934, D_8AF26934 }, // D_8AF26934
-    { 0x8AF26938, 0x8, 2, 10, 41, 0, 0x26938, D_8AF26938 }, // D_8AF26938
-    { 0x8AF26940, 0x4, 1, 10, 41, 0, 0x26940, D_8AF26940 }, // D_8AF26940
-    { 0x8AF26944, 0x4, 1, 17, 41, 0, 0x26944, D_8AF26944 }, // D_8AF26944
-    { 0x8AF26948, 0x4, 2, 7, 41, 0, 0x26948, D_8AF26948 }, // D_8AF26948
+    { 0x8AF26908, 0x28, 20, 3, 41, 0, 0x26908, D_8AF26908 }, // D_8AF26908
+    { 0x8AF26930, 0x4, 1, 233, 41, 0, 0x26930, D_8AF26930 }, // D_8AF26930
+    { 0x8AF26934, 0x4, 2, 3, 41, 0, 0x26934, D_8AF26934 }, // D_8AF26934
+    { 0x8AF26938, 0x8, 2, 6, 41, 0, 0x26938, D_8AF26938 }, // D_8AF26938
+    { 0x8AF26940, 0x4, 1, 6, 41, 0, 0x26940, D_8AF26940 }, // D_8AF26940
+    { 0x8AF26944, 0x4, 1, 13, 41, 0, 0x26944, D_8AF26944 }, // D_8AF26944
+    { 0x8AF26948, 0x4, 2, 3, 41, 0, 0x26948, D_8AF26948 }, // D_8AF26948
     { 0x8AF2694C, 0x4, 4, 0, 41, 0, 0x2694C, D_8AF2694C }, // D_8AF2694C
-    { 0x8AF26950, 0x3C, 15, 10, 41, 0, 0x26950, D_8AF26950 }, // D_8AF26950
-    { 0x8AF2698C, 0x4C, 19, 10, 41, 0, 0x2698C, D_8AF2698C }, // D_8AF2698C
-    { 0x8AF269D8, 0x48, 9, 14, 41, 0, 0x269D8, D_8AF269D8 }, // D_8AF269D8
+    { 0x8AF26950, 0x3C, 15, 6, 41, 0, 0x26950, D_8AF26950 }, // D_8AF26950
+    { 0x8AF2698C, 0x4C, 19, 6, 41, 0, 0x2698C, D_8AF2698C }, // D_8AF2698C
+    { 0x8AF269D8, 0x48, 9, 10, 41, 0, 0x269D8, D_8AF269D8 }, // D_8AF269D8
     { 0x8AF26A20, 0x10, 16, 0, 41, 0, 0x26A20, D_8AF26A20 }, // D_8AF26A20
-    { 0x8AF26A30, 0x4, 1, 17, 41, 0, 0x26A30, D_8AF26A30 }, // D_8AF26A30
-    { 0x8AF26A34, 0x10, 8, 7, 41, 0, 0x26A34, D_8AF26A34 }, // D_8AF26A34
+    { 0x8AF26A30, 0x4, 1, 13, 41, 0, 0x26A30, D_8AF26A30 }, // D_8AF26A30
+    { 0x8AF26A34, 0x10, 8, 3, 41, 0, 0x26A34, D_8AF26A34 }, // D_8AF26A34
     { 0x8AF26A44, 0x4B4, 1204, 0, 41, 0, 0x26A44, D_8AF26A44 }, // D_8AF26A44
-    { 0x8AF26EF8, 0x24, 9, 127, 41, 0, 0x26EF8, D_8AF26EF8 }, // D_8AF26EF8
-    { 0x8AF26F1C, 0x4, 2, 7, 41, 0, 0x26F1C, D_8AF26F1C }, // D_8AF26F1C
-    { 0x8AF26F20, 0x4, 2, 7, 41, 0, 0x26F20, D_8AF26F20 }, // D_8AF26F20
-    { 0x8AF26F24, 0x4, 2, 7, 41, 0, 0x26F24, D_8AF26F24 }, // D_8AF26F24
-    { 0x8AF26F28, 0x8, 4, 7, 41, 0, 0x26F28, D_8AF26F28 }, // D_8AF26F28
-    { 0x8AF26F30, 0x4, 1, 10, 41, 0, 0x26F30, D_8AF26F30 }, // D_8AF26F30
+    { 0x8AF26EF8, 0x24, 9, 125, 41, 0, 0x26EF8, D_8AF26EF8 }, // D_8AF26EF8
+    { 0x8AF26F1C, 0x4, 2, 3, 41, 0, 0x26F1C, D_8AF26F1C }, // D_8AF26F1C
+    { 0x8AF26F20, 0x4, 2, 3, 41, 0, 0x26F20, D_8AF26F20 }, // D_8AF26F20
+    { 0x8AF26F24, 0x4, 2, 3, 41, 0, 0x26F24, D_8AF26F24 }, // D_8AF26F24
+    { 0x8AF26F28, 0x8, 4, 3, 41, 0, 0x26F28, D_8AF26F28 }, // D_8AF26F28
+    { 0x8AF26F30, 0x4, 1, 6, 41, 0, 0x26F30, D_8AF26F30 }, // D_8AF26F30
     { 0x8AF26F34, 0x18, 24, 0, 41, 0, 0x26F34, D_8AF26F34 }, // D_8AF26F34
-    { 0x8AF26F4C, 0x1D4, 9, 237, 41, 0, 0x26F4C, D_8AF26F4C }, // D_8AF26F4C
-    { 0x8AF27130, 0x10, 4, 17, 41, 0, 0x27130, D_8AF27130 }, // D_8AF27130
+    { 0x8AF26F4C, 0x1D4, 9, 235, 41, 0, 0x26F4C, D_8AF26F4C }, // D_8AF26F4C
+    { 0x8AF27130, 0x10, 4, 13, 41, 0, 0x27130, D_8AF27130 }, // D_8AF27130
     { 0x8AF27140, 0x10, 16, 0, 41, 0, 0x27140, D_8AF27140 }, // D_8AF27140
-    { 0x8AF27150, 0x10, 4, 15, 41, 0, 0x27150, D_8AF27150 }, // D_8AF27150
+    { 0x8AF27150, 0x10, 4, 11, 41, 0, 0x27150, D_8AF27150 }, // D_8AF27150
     { 0x8AF27170, 0x2C0, 704, 0, 41, 0, 0x27170, D_8AF27170 }, // D_8AF27170
-    { 0x8AF27430, 0x4, 2, 7, 41, 0, 0x27430, D_8AF27430 }, // D_8AF27430
-    { 0x8AF27434, 0xC, 6, 7, 41, 0, 0x27434, D_8AF27434 }, // D_8AF27434
-    { 0x8AF27440, 0x40, 16, 10, 41, 0, 0x27440, D_8AF27440 }, // D_8AF27440
+    { 0x8AF27430, 0x4, 2, 3, 41, 0, 0x27430, D_8AF27430 }, // D_8AF27430
+    { 0x8AF27434, 0xC, 6, 3, 41, 0, 0x27434, D_8AF27434 }, // D_8AF27434
+    { 0x8AF27440, 0x40, 16, 6, 41, 0, 0x27440, D_8AF27440 }, // D_8AF27440
     { 0x8AF27480, 0x10, 16, 0, 41, 0, 0x27480, D_8AF27480 }, // D_8AF27480
-    { 0x8AF27490, 0x4, 2, 7, 41, 0, 0x27490, D_8AF27490 }, // D_8AF27490
-    { 0x8AF27494, 0xC, 3, 10, 41, 0, 0x27494, D_8AF27494 }, // D_8AF27494
+    { 0x8AF27490, 0x4, 2, 3, 41, 0, 0x27490, D_8AF27490 }, // D_8AF27490
+    { 0x8AF27494, 0xC, 3, 6, 41, 0, 0x27494, D_8AF27494 }, // D_8AF27494
     { 0x8AF274A0, 0x480, 1152, 0, 41, 0, 0x274A0, D_8AF274A0 }, // D_8AF274A0
-    { 0x8AF27920, 0x4, 2, 7, 41, 0, 0x27920, D_8AF27920 }, // D_8AF27920
-    { 0x8AF27924, 0x4, 2, 7, 41, 0, 0x27924, D_8AF27924 }, // D_8AF27924
-    { 0x8AF27928, 0x8, 4, 7, 41, 0, 0x27928, D_8AF27928 }, // D_8AF27928
-    { 0x8AF27930, 0x4, 1, 235, 41, 0, 0x27930, D_8AF27930 }, // D_8AF27930
-    { 0x8AF27934, 0x4, 2, 7, 41, 0, 0x27934, D_8AF27934 }, // D_8AF27934
-    { 0x8AF27938, 0x8, 2, 10, 41, 0, 0x27938, D_8AF27938 }, // D_8AF27938
-    { 0x8AF27940, 0x4, 1, 235, 41, 0, 0x27940, D_8AF27940 }, // D_8AF27940
+    { 0x8AF27920, 0x4, 2, 3, 41, 0, 0x27920, D_8AF27920 }, // D_8AF27920
+    { 0x8AF27924, 0x4, 2, 3, 41, 0, 0x27924, D_8AF27924 }, // D_8AF27924
+    { 0x8AF27928, 0x8, 4, 3, 41, 0, 0x27928, D_8AF27928 }, // D_8AF27928
+    { 0x8AF27930, 0x4, 1, 233, 41, 0, 0x27930, D_8AF27930 }, // D_8AF27930
+    { 0x8AF27934, 0x4, 2, 3, 41, 0, 0x27934, D_8AF27934 }, // D_8AF27934
+    { 0x8AF27938, 0x8, 2, 6, 41, 0, 0x27938, D_8AF27938 }, // D_8AF27938
+    { 0x8AF27940, 0x4, 1, 233, 41, 0, 0x27940, D_8AF27940 }, // D_8AF27940
     { 0x8AF27944, 0x10, 16, 0, 41, 0, 0x27944, D_8AF27944 }, // D_8AF27944
-    { 0x8AF27954, 0xC, 6, 7, 41, 0, 0x27954, D_8AF27954 }, // D_8AF27954
-    { 0x8AF27960, 0x4, 1, 235, 41, 0, 0x27960, D_8AF27960 }, // D_8AF27960
-    { 0x8AF27964, 0x4, 2, 7, 41, 0, 0x27964, D_8AF27964 }, // D_8AF27964
-    { 0x8AF27968, 0x8, 2, 10, 41, 0, 0x27968, D_8AF27968 }, // D_8AF27968
-    { 0x8AF27970, 0x4, 1, 17, 41, 0, 0x27970, D_8AF27970 }, // D_8AF27970
-    { 0x8AF27974, 0x10, 8, 7, 41, 0, 0x27974, D_8AF27974 }, // D_8AF27974
-    { 0x8AF27984, 0x4, 2, 7, 41, 0, 0x27984, D_8AF27984 }, // D_8AF27984
+    { 0x8AF27954, 0xC, 6, 3, 41, 0, 0x27954, D_8AF27954 }, // D_8AF27954
+    { 0x8AF27960, 0x4, 1, 233, 41, 0, 0x27960, D_8AF27960 }, // D_8AF27960
+    { 0x8AF27964, 0x4, 2, 3, 41, 0, 0x27964, D_8AF27964 }, // D_8AF27964
+    { 0x8AF27968, 0x8, 2, 6, 41, 0, 0x27968, D_8AF27968 }, // D_8AF27968
+    { 0x8AF27970, 0x4, 1, 13, 41, 0, 0x27970, D_8AF27970 }, // D_8AF27970
+    { 0x8AF27974, 0x10, 8, 3, 41, 0, 0x27974, D_8AF27974 }, // D_8AF27974
+    { 0x8AF27984, 0x4, 2, 3, 41, 0, 0x27984, D_8AF27984 }, // D_8AF27984
     { 0x8AF27988, 0x18, 24, 0, 41, 0, 0x27988, D_8AF27988 }, // D_8AF27988
-    { 0x8AF279A0, 0x10, 4, 17, 41, 0, 0x279A0, D_8AF279A0 }, // D_8AF279A0
-    { 0x8AF279B0, 0x14, 5, 17, 41, 0, 0x279B0, D_8AF279B0 }, // D_8AF279B0
+    { 0x8AF279A0, 0x10, 4, 13, 41, 0, 0x279A0, D_8AF279A0 }, // D_8AF279A0
+    { 0x8AF279B0, 0x14, 5, 13, 41, 0, 0x279B0, D_8AF279B0 }, // D_8AF279B0
     { 0x8AF279C4, 0x1C, 28, 0, 41, 0, 0x279C4, D_8AF279C4 }, // D_8AF279C4
-    { 0x8AF279E0, 0x4, 2, 7, 41, 0, 0x279E0, D_8AF279E0 }, // D_8AF279E0
-    { 0x8AF279E4, 0xC, 3, 10, 41, 0, 0x279E4, D_8AF279E4 }, // D_8AF279E4
-    { 0x8AF279F0, 0x1DC, 7, 240, 41, 0, 0x279F0, D_8AF279F0 }, // D_8AF279F0
-    { 0x8AF27BCC, 0x154, 5, 240, 41, 0, 0x27BCC, D_8AF27BCC }, // D_8AF27BCC
-    { 0x8AF27D20, 0x110, 4, 240, 41, 0, 0x27D20, D_8AF27D20 }, // D_8AF27D20
-    { 0x8AF27E30, 0x444, 21, 241, 41, 0, 0x27E30, D_8AF27E30 }, // D_8AF27E30
-    { 0x8AF28274, 0x270, 12, 241, 41, 0, 0x28274, D_8AF28274 }, // D_8AF28274
-    { 0x8AF284E4, 0x270, 12, 241, 41, 0, 0x284E4, D_8AF284E4 }, // D_8AF284E4
+    { 0x8AF279E0, 0x4, 2, 3, 41, 0, 0x279E0, D_8AF279E0 }, // D_8AF279E0
+    { 0x8AF279E4, 0xC, 3, 6, 41, 0, 0x279E4, D_8AF279E4 }, // D_8AF279E4
+    { 0x8AF279F0, 0x1DC, 7, 238, 41, 0, 0x279F0, D_8AF279F0 }, // D_8AF279F0
+    { 0x8AF27BCC, 0x154, 5, 238, 41, 0, 0x27BCC, D_8AF27BCC }, // D_8AF27BCC
+    { 0x8AF27D20, 0x110, 4, 238, 41, 0, 0x27D20, D_8AF27D20 }, // D_8AF27D20
+    { 0x8AF27E30, 0x444, 21, 239, 41, 0, 0x27E30, D_8AF27E30 }, // D_8AF27E30
+    { 0x8AF28274, 0x270, 12, 239, 41, 0, 0x28274, D_8AF28274 }, // D_8AF28274
+    { 0x8AF284E4, 0x270, 12, 239, 41, 0, 0x284E4, D_8AF284E4 }, // D_8AF284E4
     { 0x8AF28940, 0x40C, 1036, 0, 41, 0, 0x28940, D_8AF28940 }, // D_8AF28940
-    { 0x8AF28D4C, 0x184, 97, 19, 41, 0, 0x28D4C, D_8AF28D4C }, // D_8AF28D4C
+    { 0x8AF28D4C, 0x184, 97, 15, 41, 0, 0x28D4C, D_8AF28D4C }, // D_8AF28D4C
     { 0x8AF28ED0, 0x260, 608, 0, 41, 0, 0x28ED0, D_8AF28ED0 }, // D_8AF28ED0
     { 0x8AF29230, 0x590, 1424, 0, 41, 0, 0x29230, D_8AF29230 }, // D_8AF29230
-    { 0x8AF297C0, 0x4, 1, 10, 41, 0, 0x297C0, D_8AF297C0 }, // D_8AF297C0
-    { 0x8AF297C4, 0xBC, 47, 10, 41, 0, 0x297C4, D_8AF297C4 }, // D_8AF297C4
+    { 0x8AF297C0, 0x4, 1, 6, 41, 0, 0x297C0, D_8AF297C0 }, // D_8AF297C0
+    { 0x8AF297C4, 0xBC, 47, 6, 41, 0, 0x297C4, D_8AF297C4 }, // D_8AF297C4
     { 0x8AF298E0, 0x60, 96, 0, 41, 0, 0x298E0, D_8AF298E0 }, // D_8AF298E0
     { 0x8AF29BB0, 0x240, 576, 0, 41, 0, 0x29BB0, D_8AF29BB0 }, // D_8AF29BB0
-    { 0x8AF29DF0, 0x68, 26, 19, 41, 0, 0x29DF0, D_8AF29DF0 }, // D_8AF29DF0
-    { 0x8AF29E58, 0x4, 1, 19, 41, 0, 0x29E58, D_8AF29E58 }, // D_8AF29E58
-    { 0x8AF29E5C, 0x64, 25, 19, 41, 0, 0x29E5C, D_8AF29E5C }, // D_8AF29E5C
-    { 0x8AF2A590, 0x28, 1, 234, 41, 0, 0x2A590, D_8AF2A590 }, // D_8AF2A590
+    { 0x8AF29DF0, 0x68, 26, 15, 41, 0, 0x29DF0, D_8AF29DF0 }, // D_8AF29DF0
+    { 0x8AF29E58, 0x4, 1, 15, 41, 0, 0x29E58, D_8AF29E58 }, // D_8AF29E58
+    { 0x8AF29E5C, 0x64, 25, 15, 41, 0, 0x29E5C, D_8AF29E5C }, // D_8AF29E5C
+    { 0x8AF2A590, 0x28, 1, 232, 41, 0, 0x2A590, D_8AF2A590 }, // D_8AF2A590
     { 0x8AF2A5B8, 0x14B0, 5296, 0, 41, 0, 0x2A5B8, D_8AF2A5B8 }, // D_8AF2A5B8
-    { 0x8AF2BA68, 0x4, 1, 10, 41, 0, 0x2BA68, D_8AF2BA68 }, // D_8AF2BA68
-    { 0x8AF2BA6C, 0x2, 1, 7, 41, 0, 0x2BA6C, D_8AF2BA6C }, // D_8AF2BA6C
-    { 0x8AF2BA6E, 0x6, 3, 7, 41, 0, 0x2BA6E, D_8AF2BA6E }, // D_8AF2BA6E
-    { 0x8AF2BA74, 0x10, 8, 7, 41, 0, 0x2BA74, D_8AF2BA74 }, // D_8AF2BA74
-    { 0x8AF2BA84, 0x4, 1, 242, 41, 0, 0x2BA84, D_8AF2BA84 }, // D_8AF2BA84
-    { 0x8AF2BA88, 0x4, 1, 15, 41, 0, 0x2BA88, D_8AF2BA88 }, // D_8AF2BA88
-    { 0x8AF2BA8C, 0x4, 1, 17, 41, 0, 0x2BA8C, D_8AF2BA8C }, // D_8AF2BA8C
-    { 0x8AF2BA90, 0x4, 1, 20, 41, 0, 0x2BA90, D_8AF2BA90 }, // D_8AF2BA90
-    { 0x8AF2BA94, 0x4, 1, 20, 41, 0, 0x2BA94, D_8AF2BA94 }, // D_8AF2BA94
-    { 0x8AF2BA98, 0x4, 1, 242, 41, 0, 0x2BA98, D_8AF2BA98 }, // D_8AF2BA98
-    { 0x8AF2BA9C, 0x8, 2, 242, 41, 0, 0x2BA9C, D_8AF2BA9C }, // D_8AF2BA9C
-    { 0x8AF2BAA4, 0x4, 1, 242, 41, 0, 0x2BAA4, D_8AF2BAA4 }, // D_8AF2BAA4
-    { 0x8AF2BAA8, 0x4, 1, 20, 41, 0, 0x2BAA8, D_8AF2BAA8 }, // D_8AF2BAA8
-    { 0x8AF2BAAC, 0x4, 1, 10, 41, 0, 0x2BAAC, D_8AF2BAAC }, // D_8AF2BAAC
-    { 0x8AF2BAB0, 0x4, 1, 242, 41, 0, 0x2BAB0, D_8AF2BAB0 }, // D_8AF2BAB0
-    { 0x8AF2BAB4, 0x4, 1, 20, 41, 0, 0x2BAB4, D_8AF2BAB4 }, // D_8AF2BAB4
-    { 0x8AF2BAB8, 0x4, 1, 17, 41, 0, 0x2BAB8, D_8AF2BAB8 }, // D_8AF2BAB8
-    { 0x8AF2BABC, 0x8, 2, 242, 41, 0, 0x2BABC, D_8AF2BABC }, // D_8AF2BABC
-    { 0x8AF2BAC4, 0x4, 1, 10, 41, 0, 0x2BAC4, D_8AF2BAC4 }, // D_8AF2BAC4
-    { 0x8AF2BAC8, 0x4, 2, 7, 41, 0, 0x2BAC8, D_8AF2BAC8 }, // D_8AF2BAC8
-    { 0x8AF2BACC, 0x4, 1, 10, 41, 0, 0x2BACC, D_8AF2BACC }, // D_8AF2BACC
-    { 0x8AF2BAD0, 0x2F4, 378, 7, 41, 0, 0x2BAD0, D_8AF2BAD0 }, // D_8AF2BAD0
+    { 0x8AF2BA68, 0x4, 1, 6, 41, 0, 0x2BA68, D_8AF2BA68 }, // D_8AF2BA68
+    { 0x8AF2BA6C, 0x2, 1, 3, 41, 0, 0x2BA6C, D_8AF2BA6C }, // D_8AF2BA6C
+    { 0x8AF2BA6E, 0x6, 3, 3, 41, 0, 0x2BA6E, D_8AF2BA6E }, // D_8AF2BA6E
+    { 0x8AF2BA74, 0x10, 8, 3, 41, 0, 0x2BA74, D_8AF2BA74 }, // D_8AF2BA74
+    { 0x8AF2BA84, 0x4, 1, 240, 41, 0, 0x2BA84, D_8AF2BA84 }, // D_8AF2BA84
+    { 0x8AF2BA88, 0x4, 1, 11, 41, 0, 0x2BA88, D_8AF2BA88 }, // D_8AF2BA88
+    { 0x8AF2BA8C, 0x4, 1, 13, 41, 0, 0x2BA8C, D_8AF2BA8C }, // D_8AF2BA8C
+    { 0x8AF2BA90, 0x4, 1, 16, 41, 0, 0x2BA90, D_8AF2BA90 }, // D_8AF2BA90
+    { 0x8AF2BA94, 0x4, 1, 16, 41, 0, 0x2BA94, D_8AF2BA94 }, // D_8AF2BA94
+    { 0x8AF2BA98, 0x4, 1, 240, 41, 0, 0x2BA98, D_8AF2BA98 }, // D_8AF2BA98
+    { 0x8AF2BA9C, 0x8, 2, 240, 41, 0, 0x2BA9C, D_8AF2BA9C }, // D_8AF2BA9C
+    { 0x8AF2BAA4, 0x4, 1, 240, 41, 0, 0x2BAA4, D_8AF2BAA4 }, // D_8AF2BAA4
+    { 0x8AF2BAA8, 0x4, 1, 16, 41, 0, 0x2BAA8, D_8AF2BAA8 }, // D_8AF2BAA8
+    { 0x8AF2BAAC, 0x4, 1, 6, 41, 0, 0x2BAAC, D_8AF2BAAC }, // D_8AF2BAAC
+    { 0x8AF2BAB0, 0x4, 1, 240, 41, 0, 0x2BAB0, D_8AF2BAB0 }, // D_8AF2BAB0
+    { 0x8AF2BAB4, 0x4, 1, 16, 41, 0, 0x2BAB4, D_8AF2BAB4 }, // D_8AF2BAB4
+    { 0x8AF2BAB8, 0x4, 1, 13, 41, 0, 0x2BAB8, D_8AF2BAB8 }, // D_8AF2BAB8
+    { 0x8AF2BABC, 0x8, 2, 240, 41, 0, 0x2BABC, D_8AF2BABC }, // D_8AF2BABC
+    { 0x8AF2BAC4, 0x4, 1, 6, 41, 0, 0x2BAC4, D_8AF2BAC4 }, // D_8AF2BAC4
+    { 0x8AF2BAC8, 0x4, 2, 3, 41, 0, 0x2BAC8, D_8AF2BAC8 }, // D_8AF2BAC8
+    { 0x8AF2BACC, 0x4, 4, 0, 41, 0, 0x2BACC, D_8AF2BACC }, // D_8AF2BACC
+    { 0x8AF2BAD0, 0x2F4, 378, 3, 41, 0, 0x2BAD0, D_8AF2BAD0 }, // D_8AF2BAD0
     { 0x8AF2BDC4, 0xC, 12, 0, 41, 0, 0x2BDC4, D_8AF2BDC4 }, // D_8AF2BDC4
-    { 0x8AF2BDD0, 0x4, 1, 10, 41, 0, 0x2BDD0, D_8AF2BDD0 }, // D_8AF2BDD0
-    { 0x8AF2BDD4, 0x4, 2, 7, 41, 0, 0x2BDD4, D_8AF2BDD4 }, // D_8AF2BDD4
-    { 0x8AF2BDD8, 0x4, 1, 17, 41, 0, 0x2BDD8, D_8AF2BDD8 }, // D_8AF2BDD8
-    { 0x8AF2BDDC, 0x4, 2, 7, 41, 0, 0x2BDDC, D_8AF2BDDC }, // D_8AF2BDDC
-    { 0x8AF2BDE0, 0x18, 1, 243, 41, 0, 0x2BDE0, D_8AF2BDE0 }, // D_8AF2BDE0
-    { 0x8AF2BDF8, 0x18, 1, 243, 41, 0, 0x2BDF8, D_8AF2BDF8 }, // D_8AF2BDF8
-    { 0x8AF2BE10, 0x14, 5, 10, 41, 0, 0x2BE10, D_8AF2BE10 }, // D_8AF2BE10
-    { 0x8AF2BE24, 0x4, 1, 10, 41, 0, 0x2BE24, D_8AF2BE24 }, // D_8AF2BE24
+    { 0x8AF2BDD0, 0x4, 1, 6, 41, 0, 0x2BDD0, D_8AF2BDD0 }, // D_8AF2BDD0
+    { 0x8AF2BDD4, 0x4, 2, 3, 41, 0, 0x2BDD4, D_8AF2BDD4 }, // D_8AF2BDD4
+    { 0x8AF2BDD8, 0x4, 1, 13, 41, 0, 0x2BDD8, D_8AF2BDD8 }, // D_8AF2BDD8
+    { 0x8AF2BDDC, 0x4, 2, 3, 41, 0, 0x2BDDC, D_8AF2BDDC }, // D_8AF2BDDC
+    { 0x8AF2BDE0, 0x18, 1, 241, 41, 0, 0x2BDE0, D_8AF2BDE0 }, // D_8AF2BDE0
+    { 0x8AF2BDF8, 0x18, 1, 241, 41, 0, 0x2BDF8, D_8AF2BDF8 }, // D_8AF2BDF8
+    { 0x8AF2BE10, 0x14, 5, 6, 41, 0, 0x2BE10, D_8AF2BE10 }, // D_8AF2BE10
+    { 0x8AF2BE24, 0x4, 1, 6, 41, 0, 0x2BE24, D_8AF2BE24 }, // D_8AF2BE24
     { 0x8AF2BE28, 0x14, 20, 0, 41, 0, 0x2BE28, D_8AF2BE28 }, // D_8AF2BE28
-    { 0x8AF2BE3C, 0x4, 1, 10, 41, 0, 0x2BE3C, D_8AF2BE3C }, // D_8AF2BE3C
-    { 0x8AF2BE40, 0x8, 4, 7, 41, 0, 0x2BE40, D_8AF2BE40 }, // D_8AF2BE40
-    { 0x8AF2BE48, 0x14, 10, 7, 41, 0, 0x2BE48, D_8AF2BE48 }, // D_8AF2BE48
-    { 0x8AF2BE5C, 0x4, 1, 10, 41, 0, 0x2BE5C, D_8AF2BE5C }, // D_8AF2BE5C
-    { 0x8AF2BE60, 0x14, 5, 10, 41, 0, 0x2BE60, D_8AF2BE60 }, // D_8AF2BE60
-    { 0x8AF2BE74, 0x4, 1, 10, 41, 0, 0x2BE74, D_8AF2BE74 }, // D_8AF2BE74
-    { 0x8AF2BE78, 0x4, 1, 10, 41, 0, 0x2BE78, D_8AF2BE78 }, // D_8AF2BE78
-    { 0x8AF2BE7C, 0x4, 2, 7, 41, 0, 0x2BE7C, D_8AF2BE7C }, // D_8AF2BE7C
-    { 0x8AF2BE80, 0x4, 1, 10, 41, 0, 0x2BE80, D_8AF2BE80 }, // D_8AF2BE80
-    { 0x8AF2BE84, 0x4, 1, 10, 41, 0, 0x2BE84, D_8AF2BE84 }, // D_8AF2BE84
+    { 0x8AF2BE3C, 0x4, 1, 6, 41, 0, 0x2BE3C, D_8AF2BE3C }, // D_8AF2BE3C
+    { 0x8AF2BE40, 0x8, 4, 3, 41, 0, 0x2BE40, D_8AF2BE40 }, // D_8AF2BE40
+    { 0x8AF2BE48, 0x14, 10, 3, 41, 0, 0x2BE48, D_8AF2BE48 }, // D_8AF2BE48
+    { 0x8AF2BE5C, 0x4, 1, 6, 41, 0, 0x2BE5C, D_8AF2BE5C }, // D_8AF2BE5C
+    { 0x8AF2BE60, 0x14, 5, 6, 41, 0, 0x2BE60, D_8AF2BE60 }, // D_8AF2BE60
+    { 0x8AF2BE74, 0x4, 1, 6, 41, 0, 0x2BE74, D_8AF2BE74 }, // D_8AF2BE74
+    { 0x8AF2BE78, 0x4, 1, 6, 41, 0, 0x2BE78, D_8AF2BE78 }, // D_8AF2BE78
+    { 0x8AF2BE7C, 0x4, 2, 3, 41, 0, 0x2BE7C, D_8AF2BE7C }, // D_8AF2BE7C
+    { 0x8AF2BE80, 0x4, 1, 6, 41, 0, 0x2BE80, D_8AF2BE80 }, // D_8AF2BE80
+    { 0x8AF2BE84, 0x4, 1, 6, 41, 0, 0x2BE84, D_8AF2BE84 }, // D_8AF2BE84
     { 0x8AF2BE88, 0x88, 136, 0, 41, 0, 0x2BE88, D_8AF2BE88 }, // D_8AF2BE88
-    { 0x8AF2BF10, 0x8, 2, 10, 41, 0, 0x2BF10, D_8AF2BF10 }, // D_8AF2BF10
+    { 0x8AF2BF10, 0x8, 2, 6, 41, 0, 0x2BF10, D_8AF2BF10 }, // D_8AF2BF10
     { 0x8AF2BF20, 0x10, 16, 0, 41, 0, 0x2BF20, D_8AF2BF20 }, // D_8AF2BF20
-    { 0x8AF2BF40, 0x4, 1, 10, 41, 0, 0x2BF40, D_8AF2BF40 }, // D_8AF2BF40
-    { 0x8AF2BF44, 0x4, 1, 15, 41, 0, 0x2BF44, D_8AF2BF44 }, // D_8AF2BF44
-    { 0x8AF2BF48, 0x4, 1, 17, 41, 0, 0x2BF48, D_8AF2BF48 }, // D_8AF2BF48
-    { 0x8AF2BF4C, 0x4, 1, 17, 41, 0, 0x2BF4C, D_8AF2BF4C }, // D_8AF2BF4C
-    { 0x8AF2BF50, 0x4, 1, 10, 41, 0, 0x2BF50, D_8AF2BF50 }, // D_8AF2BF50
-    { 0x8AF2BF54, 0x4, 1, 10, 41, 0, 0x2BF54, D_8AF2BF54 }, // D_8AF2BF54
-    { 0x8AF2BF58, 0x4, 1, 17, 41, 0, 0x2BF58, D_8AF2BF58 }, // D_8AF2BF58
-    { 0x8AF2BF5C, 0x4, 1, 17, 41, 0, 0x2BF5C, D_8AF2BF5C }, // D_8AF2BF5C
-    { 0x8AF2BF60, 0x4, 1, 17, 41, 0, 0x2BF60, D_8AF2BF60 }, // D_8AF2BF60
-    { 0x8AF2BF64, 0x4, 1, 17, 41, 0, 0x2BF64, D_8AF2BF64 }, // D_8AF2BF64
-    { 0x8AF2BF68, 0x4, 1, 17, 41, 0, 0x2BF68, D_8AF2BF68 }, // D_8AF2BF68
-    { 0x8AF2BF6C, 0x4, 1, 10, 41, 0, 0x2BF6C, D_8AF2BF6C }, // D_8AF2BF6C
-    { 0x8AF2BF70, 0x4, 1, 10, 41, 0, 0x2BF70, D_8AF2BF70 }, // D_8AF2BF70
-    { 0x8AF2BF74, 0x4, 1, 10, 41, 0, 0x2BF74, D_8AF2BF74 }, // D_8AF2BF74
-    { 0x8AF2BF78, 0x4, 1, 10, 41, 0, 0x2BF78, D_8AF2BF78 }, // D_8AF2BF78
-    { 0x8AF2BF7C, 0x4, 1, 10, 41, 0, 0x2BF7C, D_8AF2BF7C }, // D_8AF2BF7C
-    { 0x8AF2BF80, 0x4, 1, 10, 41, 0, 0x2BF80, D_8AF2BF80 }, // D_8AF2BF80
-    { 0x8AF2BF84, 0x2, 1, 7, 41, 0, 0x2BF84, D_8AF2BF84 }, // D_8AF2BF84
-    { 0x8AF2BF86, 0x2, 1, 7, 41, 0, 0x2BF86, D_8AF2BF86 }, // D_8AF2BF86
+    { 0x8AF2BF40, 0x4, 1, 6, 41, 0, 0x2BF40, D_8AF2BF40 }, // D_8AF2BF40
+    { 0x8AF2BF44, 0x4, 1, 11, 41, 0, 0x2BF44, D_8AF2BF44 }, // D_8AF2BF44
+    { 0x8AF2BF48, 0x4, 1, 13, 41, 0, 0x2BF48, D_8AF2BF48 }, // D_8AF2BF48
+    { 0x8AF2BF4C, 0x4, 1, 13, 41, 0, 0x2BF4C, D_8AF2BF4C }, // D_8AF2BF4C
+    { 0x8AF2BF50, 0x4, 1, 6, 41, 0, 0x2BF50, D_8AF2BF50 }, // D_8AF2BF50
+    { 0x8AF2BF54, 0x4, 1, 6, 41, 0, 0x2BF54, D_8AF2BF54 }, // D_8AF2BF54
+    { 0x8AF2BF58, 0x4, 1, 13, 41, 0, 0x2BF58, D_8AF2BF58 }, // D_8AF2BF58
+    { 0x8AF2BF5C, 0x4, 1, 13, 41, 0, 0x2BF5C, D_8AF2BF5C }, // D_8AF2BF5C
+    { 0x8AF2BF60, 0x4, 1, 13, 41, 0, 0x2BF60, D_8AF2BF60 }, // D_8AF2BF60
+    { 0x8AF2BF64, 0x4, 1, 13, 41, 0, 0x2BF64, D_8AF2BF64 }, // D_8AF2BF64
+    { 0x8AF2BF68, 0x4, 1, 13, 41, 0, 0x2BF68, D_8AF2BF68 }, // D_8AF2BF68
+    { 0x8AF2BF6C, 0x4, 1, 6, 41, 0, 0x2BF6C, D_8AF2BF6C }, // D_8AF2BF6C
+    { 0x8AF2BF70, 0x4, 1, 6, 41, 0, 0x2BF70, D_8AF2BF70 }, // D_8AF2BF70
+    { 0x8AF2BF74, 0x4, 1, 6, 41, 0, 0x2BF74, D_8AF2BF74 }, // D_8AF2BF74
+    { 0x8AF2BF78, 0x4, 1, 6, 41, 0, 0x2BF78, D_8AF2BF78 }, // D_8AF2BF78
+    { 0x8AF2BF7C, 0x4, 1, 6, 41, 0, 0x2BF7C, D_8AF2BF7C }, // D_8AF2BF7C
+    { 0x8AF2BF80, 0x4, 1, 6, 41, 0, 0x2BF80, D_8AF2BF80 }, // D_8AF2BF80
+    { 0x8AF2BF84, 0x2, 1, 3, 41, 0, 0x2BF84, D_8AF2BF84 }, // D_8AF2BF84
+    { 0x8AF2BF86, 0x2, 1, 3, 41, 0, 0x2BF86, D_8AF2BF86 }, // D_8AF2BF86
     { 0x8AF2BF88, 0x2C, 44, 0, 41, 0, 0x2BF88, D_8AF2BF88 }, // D_8AF2BF88
-    { 0x8AF2BFB4, 0x4, 1, 244, 41, 0, 0x2BFB4, D_8AF2BFB4 }, // D_8AF2BFB4
-    { 0x8AF2BFB8, 0x8, 2, 244, 41, 0, 0x2BFB8, D_8AF2BFB8 }, // D_8AF2BFB8
+    { 0x8AF2BFB4, 0x4, 1, 242, 41, 0, 0x2BFB4, D_8AF2BFB4 }, // D_8AF2BFB4
+    { 0x8AF2BFB8, 0x8, 2, 242, 41, 0, 0x2BFB8, D_8AF2BFB8 }, // D_8AF2BFB8
     { 0x8AF2BFC0, 0x60, 96, 0, 41, 0, 0x2BFC0, D_8AF2BFC0 }, // D_8AF2BFC0
-    { 0x8AF2C020, 0x8, 2, 10, 41, 0, 0x2C020, D_8AF2C020 }, // D_8AF2C020
+    { 0x8AF2C020, 0x8, 2, 6, 41, 0, 0x2C020, D_8AF2C020 }, // D_8AF2C020
     { 0x8AF2C028, 0x60, 96, 0, 41, 0, 0x2C028, D_8AF2C028 }, // D_8AF2C028
-    { 0x8AF2C088, 0x2, 1, 7, 41, 0, 0x2C088, D_8AF2C088 }, // D_8AF2C088
-    { 0x8AF2C08A, 0x2, 1, 7, 41, 0, 0x2C08A, D_8AF2C08A }, // D_8AF2C08A
-    { 0x8AF2C08C, 0x4, 2, 7, 41, 0, 0x2C08C, D_8AF2C08C }, // D_8AF2C08C
-    { 0x8AF2C090, 0x4, 1, 10, 41, 0, 0x2C090, D_8AF2C090 }, // D_8AF2C090
-    { 0x8AF2C094, 0x4, 2, 7, 41, 0, 0x2C094, D_8AF2C094 }, // D_8AF2C094
+    { 0x8AF2C088, 0x2, 1, 3, 41, 0, 0x2C088, D_8AF2C088 }, // D_8AF2C088
+    { 0x8AF2C08A, 0x2, 1, 3, 41, 0, 0x2C08A, D_8AF2C08A }, // D_8AF2C08A
+    { 0x8AF2C08C, 0x4, 2, 3, 41, 0, 0x2C08C, D_8AF2C08C }, // D_8AF2C08C
+    { 0x8AF2C090, 0x4, 1, 6, 41, 0, 0x2C090, D_8AF2C090 }, // D_8AF2C090
+    { 0x8AF2C094, 0x4, 2, 3, 41, 0, 0x2C094, D_8AF2C094 }, // D_8AF2C094
     { 0x8AF2C098, 0x258, 600, 0, 41, 0, 0x2C098, D_8AF2C098 }, // D_8AF2C098
-    { 0x8AF2C2F0, 0x4, 1, 10, 41, 0, 0x2C2F0, D_8AF2C2F0 }, // D_8AF2C2F0
-    { 0x8AF2C2F4, 0x8, 4, 7, 41, 0, 0x2C2F4, D_8AF2C2F4 }, // D_8AF2C2F4
-    { 0x8AF2C2FC, 0xC, 6, 7, 41, 0, 0x2C2FC, D_8AF2C2FC }, // D_8AF2C2FC
-    { 0x8AF2C308, 0x18, 12, 7, 41, 0, 0x2C308, D_8AF2C308 }, // D_8AF2C308
-    { 0x8AF2C320, 0x2, 1, 7, 41, 0, 0x2C320, D_8AF2C320 }, // D_8AF2C320
-    { 0x8AF2C322, 0x2, 1, 7, 41, 0, 0x2C322, D_8AF2C322 }, // D_8AF2C322
-    { 0x8AF2C324, 0x4, 1, 10, 41, 0, 0x2C324, D_8AF2C324 }, // D_8AF2C324
-    { 0x8AF2C328, 0x8, 4, 7, 41, 0, 0x2C328, D_8AF2C328 }, // D_8AF2C328
+    { 0x8AF2C2F0, 0x4, 1, 6, 41, 0, 0x2C2F0, D_8AF2C2F0 }, // D_8AF2C2F0
+    { 0x8AF2C2F4, 0x8, 4, 3, 41, 0, 0x2C2F4, D_8AF2C2F4 }, // D_8AF2C2F4
+    { 0x8AF2C2FC, 0xC, 6, 3, 41, 0, 0x2C2FC, D_8AF2C2FC }, // D_8AF2C2FC
+    { 0x8AF2C308, 0x18, 12, 3, 41, 0, 0x2C308, D_8AF2C308 }, // D_8AF2C308
+    { 0x8AF2C320, 0x2, 1, 3, 41, 0, 0x2C320, D_8AF2C320 }, // D_8AF2C320
+    { 0x8AF2C322, 0x2, 1, 3, 41, 0, 0x2C322, D_8AF2C322 }, // D_8AF2C322
+    { 0x8AF2C324, 0x4, 1, 6, 41, 0, 0x2C324, D_8AF2C324 }, // D_8AF2C324
+    { 0x8AF2C328, 0x8, 4, 3, 41, 0, 0x2C328, D_8AF2C328 }, // D_8AF2C328
     { 0x8AF2C330, 0x218, 536, 0, 41, 0, 0x2C330, D_8AF2C330 }, // D_8AF2C330
     { 0x8AF2C548, 0x8, 2, 2, 41, 0, 0x2C548, D_8AF2C548 }, // D_8AF2C548
     { 0x8AF2C550, 0x10, 16, 0, 41, 0, 0x2C550, D_8AF2C550 }, // D_8AF2C550
-    { 0x8AF2C560, 0x4, 2, 18, 41, 0, 0x2C560, D_8AF2C560 }, // D_8AF2C560
-    { 0x8AF2C564, 0x4, 1, 10, 41, 0, 0x2C564, D_8AF2C564 }, // D_8AF2C564
-    { 0x8AF2C568, 0x4, 1, 10, 41, 0, 0x2C568, D_8AF2C568 }, // D_8AF2C568
-    { 0x8AF2C56C, 0x4, 1, 10, 41, 0, 0x2C56C, D_8AF2C56C }, // D_8AF2C56C
-    { 0x8AF2C570, 0x4, 1, 10, 41, 0, 0x2C570, D_8AF2C570 }, // D_8AF2C570
-    { 0x8AF2C574, 0x4, 1, 10, 41, 0, 0x2C574, D_8AF2C574 }, // D_8AF2C574
-    { 0x8AF2C578, 0x4, 1, 10, 41, 0, 0x2C578, D_8AF2C578 }, // D_8AF2C578
-    { 0x8AF2C57C, 0x4, 1, 10, 41, 0, 0x2C57C, D_8AF2C57C }, // D_8AF2C57C
-    { 0x8AF2C580, 0x4, 1, 10, 41, 0, 0x2C580, D_8AF2C580 }, // D_8AF2C580
-    { 0x8AF2C584, 0x4, 1, 10, 41, 0, 0x2C584, D_8AF2C584 }, // D_8AF2C584
-    { 0x8AF2C588, 0x4, 1, 10, 41, 0, 0x2C588, D_8AF2C588 }, // D_8AF2C588
-    { 0x8AF2C58C, 0x4, 1, 10, 41, 0, 0x2C58C, D_8AF2C58C }, // D_8AF2C58C
+    { 0x8AF2C560, 0x4, 2, 14, 41, 0, 0x2C560, D_8AF2C560 }, // D_8AF2C560
+    { 0x8AF2C564, 0x4, 1, 6, 41, 0, 0x2C564, D_8AF2C564 }, // D_8AF2C564
+    { 0x8AF2C568, 0x4, 1, 6, 41, 0, 0x2C568, D_8AF2C568 }, // D_8AF2C568
+    { 0x8AF2C56C, 0x4, 1, 6, 41, 0, 0x2C56C, D_8AF2C56C }, // D_8AF2C56C
+    { 0x8AF2C570, 0x4, 1, 6, 41, 0, 0x2C570, D_8AF2C570 }, // D_8AF2C570
+    { 0x8AF2C574, 0x4, 1, 6, 41, 0, 0x2C574, D_8AF2C574 }, // D_8AF2C574
+    { 0x8AF2C578, 0x4, 1, 6, 41, 0, 0x2C578, D_8AF2C578 }, // D_8AF2C578
+    { 0x8AF2C57C, 0x4, 1, 6, 41, 0, 0x2C57C, D_8AF2C57C }, // D_8AF2C57C
+    { 0x8AF2C580, 0x4, 1, 6, 41, 0, 0x2C580, D_8AF2C580 }, // D_8AF2C580
+    { 0x8AF2C584, 0x4, 1, 6, 41, 0, 0x2C584, D_8AF2C584 }, // D_8AF2C584
+    { 0x8AF2C588, 0x4, 1, 6, 41, 0, 0x2C588, D_8AF2C588 }, // D_8AF2C588
+    { 0x8AF2C58C, 0x4, 1, 6, 41, 0, 0x2C58C, D_8AF2C58C }, // D_8AF2C58C
     { 0x8AF2C590, 0x8, 8, 0, 41, 0, 0x2C590, D_8AF2C590 }, // D_8AF2C590
-    { 0x8AF2C598, 0x2, 1, 7, 41, 0, 0x2C598, D_8AF2C598 }, // D_8AF2C598
-    { 0x8AF2C59A, 0x6, 3, 7, 41, 0, 0x2C59A, D_8AF2C59A }, // D_8AF2C59A
+    { 0x8AF2C598, 0x2, 1, 3, 41, 0, 0x2C598, D_8AF2C598 }, // D_8AF2C598
+    { 0x8AF2C59A, 0x6, 3, 3, 41, 0, 0x2C59A, D_8AF2C59A }, // D_8AF2C59A
     { 0x8AF2C5A0, 0x94, 148, 0, 41, 0, 0x2C5A0, D_8AF2C5A0 }, // D_8AF2C5A0
-    { 0x8AF2C634, 0x4, 1, 10, 41, 0, 0x2C634, D_8AF2C634 }, // D_8AF2C634
-    { 0x8AF2C638, 0x4, 1, 17, 41, 0, 0x2C638, D_8AF2C638 }, // D_8AF2C638
-    { 0x8AF2C63C, 0x4, 1, 17, 41, 0, 0x2C63C, D_8AF2C63C }, // D_8AF2C63C
-    { 0x8AF2C640, 0x4, 1, 17, 41, 0, 0x2C640, D_8AF2C640 }, // D_8AF2C640
-    { 0x8AF2C644, 0x4, 1, 17, 41, 0, 0x2C644, D_8AF2C644 }, // D_8AF2C644
-    { 0x8AF2C648, 0x4, 1, 17, 41, 0, 0x2C648, D_8AF2C648 }, // D_8AF2C648
-    { 0x8AF2C64C, 0x4, 1, 17, 41, 0, 0x2C64C, D_8AF2C64C }, // D_8AF2C64C
-    { 0x8AF2C650, 0x4, 1, 17, 41, 0, 0x2C650, D_8AF2C650 }, // D_8AF2C650
-    { 0x8AF2C654, 0x2, 1, 7, 41, 0, 0x2C654, D_8AF2C654 }, // D_8AF2C654
-    { 0x8AF2C656, 0x2, 1, 7, 41, 0, 0x2C656, D_8AF2C656 }, // D_8AF2C656
-    { 0x8AF2C658, 0x4, 2, 7, 41, 0, 0x2C658, D_8AF2C658 }, // D_8AF2C658
-    { 0x8AF2C65C, 0x4, 1, 10, 41, 0, 0x2C65C, D_8AF2C65C }, // D_8AF2C65C
-    { 0x8AF2C660, 0x4, 1, 10, 41, 0, 0x2C660, D_8AF2C660 }, // D_8AF2C660
-    { 0x8AF2C664, 0x2, 1, 7, 41, 0, 0x2C664, D_8AF2C664 }, // D_8AF2C664
-    { 0x8AF2C666, 0x4, 2, 7, 41, 0, 0x2C666, D_8AF2C666 }, // D_8AF2C666
-    { 0x8AF2C66A, 0x4, 2, 7, 41, 0, 0x2C66A, D_8AF2C66A }, // D_8AF2C66A
-    { 0x8AF2C66E, 0x2, 1, 7, 41, 0, 0x2C66E, D_8AF2C66E }, // D_8AF2C66E
+    { 0x8AF2C634, 0x4, 1, 6, 41, 0, 0x2C634, D_8AF2C634 }, // D_8AF2C634
+    { 0x8AF2C638, 0x4, 1, 13, 41, 0, 0x2C638, D_8AF2C638 }, // D_8AF2C638
+    { 0x8AF2C63C, 0x4, 1, 13, 41, 0, 0x2C63C, D_8AF2C63C }, // D_8AF2C63C
+    { 0x8AF2C640, 0x4, 1, 13, 41, 0, 0x2C640, D_8AF2C640 }, // D_8AF2C640
+    { 0x8AF2C644, 0x4, 1, 13, 41, 0, 0x2C644, D_8AF2C644 }, // D_8AF2C644
+    { 0x8AF2C648, 0x4, 1, 13, 41, 0, 0x2C648, D_8AF2C648 }, // D_8AF2C648
+    { 0x8AF2C64C, 0x4, 1, 13, 41, 0, 0x2C64C, D_8AF2C64C }, // D_8AF2C64C
+    { 0x8AF2C650, 0x4, 1, 13, 41, 0, 0x2C650, D_8AF2C650 }, // D_8AF2C650
+    { 0x8AF2C654, 0x2, 1, 3, 41, 0, 0x2C654, D_8AF2C654 }, // D_8AF2C654
+    { 0x8AF2C656, 0x2, 1, 3, 41, 0, 0x2C656, D_8AF2C656 }, // D_8AF2C656
+    { 0x8AF2C658, 0x4, 2, 3, 41, 0, 0x2C658, D_8AF2C658 }, // D_8AF2C658
+    { 0x8AF2C65C, 0x4, 1, 6, 41, 0, 0x2C65C, D_8AF2C65C }, // D_8AF2C65C
+    { 0x8AF2C660, 0x4, 1, 6, 41, 0, 0x2C660, D_8AF2C660 }, // D_8AF2C660
+    { 0x8AF2C664, 0x2, 1, 3, 41, 0, 0x2C664, D_8AF2C664 }, // D_8AF2C664
+    { 0x8AF2C666, 0x4, 2, 3, 41, 0, 0x2C666, D_8AF2C666 }, // D_8AF2C666
+    { 0x8AF2C66A, 0x4, 2, 3, 41, 0, 0x2C66A, D_8AF2C66A }, // D_8AF2C66A
+    { 0x8AF2C66E, 0x2, 1, 3, 41, 0, 0x2C66E, D_8AF2C66E }, // D_8AF2C66E
     { 0x8AF2C670, 0x10, 16, 0, 41, 0, 0x2C670, D_8AF2C670 }, // D_8AF2C670
-    { 0x8AF2C680, 0x10, 8, 18, 41, 0, 0x2C680, D_8AF2C680 }, // D_8AF2C680
-    { 0x8AF2C690, 0x78, 30, 10, 41, 0, 0x2C690, D_8AF2C690 }, // D_8AF2C690
-    { 0x8AF2C708, 0x78, 30, 10, 41, 0, 0x2C708, D_8AF2C708 }, // D_8AF2C708
-    { 0x8AF2C780, 0x78, 30, 10, 41, 0, 0x2C780, D_8AF2C780 }, // D_8AF2C780
-    { 0x8AF2C7F8, 0x78, 30, 10, 41, 0, 0x2C7F8, D_8AF2C7F8 }, // D_8AF2C7F8
-    { 0x8AF2C870, 0x78, 30, 10, 41, 0, 0x2C870, D_8AF2C870 }, // D_8AF2C870
-    { 0x8AF2C8E8, 0x78, 30, 10, 41, 0, 0x2C8E8, D_8AF2C8E8 }, // D_8AF2C8E8
-    { 0x8AF2C960, 0x4, 2, 7, 41, 0, 0x2C960, D_8AF2C960 }, // D_8AF2C960
-    { 0x8AF2C964, 0x4, 1, 17, 41, 0, 0x2C964, D_8AF2C964 }, // D_8AF2C964
-    { 0x8AF2C968, 0x4, 1, 17, 41, 0, 0x2C968, D_8AF2C968 }, // D_8AF2C968
-    { 0x8AF2C96C, 0x4, 1, 17, 41, 0, 0x2C96C, D_8AF2C96C }, // D_8AF2C96C
-    { 0x8AF2C970, 0x4, 1, 17, 41, 0, 0x2C970, D_8AF2C970 }, // D_8AF2C970
-    { 0x8AF2C974, 0x4, 1, 17, 41, 0, 0x2C974, D_8AF2C974 }, // D_8AF2C974
-    { 0x8AF2C978, 0x4, 1, 17, 41, 0, 0x2C978, D_8AF2C978 }, // D_8AF2C978
-    { 0x8AF2C97C, 0x4, 1, 17, 41, 0, 0x2C97C, D_8AF2C97C }, // D_8AF2C97C
-    { 0x8AF2C980, 0x4, 1, 17, 41, 0, 0x2C980, D_8AF2C980 }, // D_8AF2C980
-    { 0x8AF2C984, 0x4, 1, 17, 41, 0, 0x2C984, D_8AF2C984 }, // D_8AF2C984
-    { 0x8AF2C988, 0x4, 1, 17, 41, 0, 0x2C988, D_8AF2C988 }, // D_8AF2C988
-    { 0x8AF2C98C, 0x4, 1, 17, 41, 0, 0x2C98C, D_8AF2C98C }, // D_8AF2C98C
-    { 0x8AF2C990, 0x4, 1, 17, 41, 0, 0x2C990, D_8AF2C990 }, // D_8AF2C990
-    { 0x8AF2C994, 0x4, 1, 17, 41, 0, 0x2C994, D_8AF2C994 }, // D_8AF2C994
-    { 0x8AF2C998, 0x2C, 11, 10, 41, 0, 0x2C998, D_8AF2C998 }, // D_8AF2C998
-    { 0x8AF2C9C4, 0x4, 1, 17, 41, 0, 0x2C9C4, D_8AF2C9C4 }, // D_8AF2C9C4
-    { 0x8AF2C9C8, 0x4, 1, 17, 41, 0, 0x2C9C8, D_8AF2C9C8 }, // D_8AF2C9C8
-    { 0x8AF2C9CC, 0x4, 2, 7, 41, 0, 0x2C9CC, D_8AF2C9CC }, // D_8AF2C9CC
-    { 0x8AF2C9D0, 0x10, 4, 10, 41, 0, 0x2C9D0, D_8AF2C9D0 }, // D_8AF2C9D0
-    { 0x8AF2C9E0, 0x2, 1, 7, 41, 0, 0x2C9E0, D_8AF2C9E0 }, // D_8AF2C9E0
-    { 0x8AF2C9E2, 0x6, 3, 7, 41, 0, 0x2C9E2, D_8AF2C9E2 }, // D_8AF2C9E2
+    { 0x8AF2C680, 0x10, 8, 14, 41, 0, 0x2C680, D_8AF2C680 }, // D_8AF2C680
+    { 0x8AF2C690, 0x78, 30, 6, 41, 0, 0x2C690, D_8AF2C690 }, // D_8AF2C690
+    { 0x8AF2C708, 0x78, 30, 6, 41, 0, 0x2C708, D_8AF2C708 }, // D_8AF2C708
+    { 0x8AF2C780, 0x78, 30, 6, 41, 0, 0x2C780, D_8AF2C780 }, // D_8AF2C780
+    { 0x8AF2C7F8, 0x78, 30, 6, 41, 0, 0x2C7F8, D_8AF2C7F8 }, // D_8AF2C7F8
+    { 0x8AF2C870, 0x78, 30, 6, 41, 0, 0x2C870, D_8AF2C870 }, // D_8AF2C870
+    { 0x8AF2C8E8, 0x78, 30, 6, 41, 0, 0x2C8E8, D_8AF2C8E8 }, // D_8AF2C8E8
+    { 0x8AF2C960, 0x4, 2, 3, 41, 0, 0x2C960, D_8AF2C960 }, // D_8AF2C960
+    { 0x8AF2C964, 0x4, 1, 13, 41, 0, 0x2C964, D_8AF2C964 }, // D_8AF2C964
+    { 0x8AF2C968, 0x4, 1, 13, 41, 0, 0x2C968, D_8AF2C968 }, // D_8AF2C968
+    { 0x8AF2C96C, 0x4, 1, 13, 41, 0, 0x2C96C, D_8AF2C96C }, // D_8AF2C96C
+    { 0x8AF2C970, 0x4, 1, 13, 41, 0, 0x2C970, D_8AF2C970 }, // D_8AF2C970
+    { 0x8AF2C974, 0x4, 1, 13, 41, 0, 0x2C974, D_8AF2C974 }, // D_8AF2C974
+    { 0x8AF2C978, 0x4, 1, 13, 41, 0, 0x2C978, D_8AF2C978 }, // D_8AF2C978
+    { 0x8AF2C97C, 0x4, 1, 13, 41, 0, 0x2C97C, D_8AF2C97C }, // D_8AF2C97C
+    { 0x8AF2C980, 0x4, 1, 13, 41, 0, 0x2C980, D_8AF2C980 }, // D_8AF2C980
+    { 0x8AF2C984, 0x4, 1, 13, 41, 0, 0x2C984, D_8AF2C984 }, // D_8AF2C984
+    { 0x8AF2C988, 0x4, 1, 13, 41, 0, 0x2C988, D_8AF2C988 }, // D_8AF2C988
+    { 0x8AF2C98C, 0x4, 1, 13, 41, 0, 0x2C98C, D_8AF2C98C }, // D_8AF2C98C
+    { 0x8AF2C990, 0x4, 1, 13, 41, 0, 0x2C990, D_8AF2C990 }, // D_8AF2C990
+    { 0x8AF2C994, 0x4, 1, 13, 41, 0, 0x2C994, D_8AF2C994 }, // D_8AF2C994
+    { 0x8AF2C998, 0x2C, 11, 6, 41, 0, 0x2C998, D_8AF2C998 }, // D_8AF2C998
+    { 0x8AF2C9C4, 0x4, 1, 13, 41, 0, 0x2C9C4, D_8AF2C9C4 }, // D_8AF2C9C4
+    { 0x8AF2C9C8, 0x4, 1, 13, 41, 0, 0x2C9C8, D_8AF2C9C8 }, // D_8AF2C9C8
+    { 0x8AF2C9CC, 0x4, 2, 3, 41, 0, 0x2C9CC, D_8AF2C9CC }, // D_8AF2C9CC
+    { 0x8AF2C9D0, 0x10, 4, 6, 41, 0, 0x2C9D0, D_8AF2C9D0 }, // D_8AF2C9D0
+    { 0x8AF2C9E0, 0x2, 1, 3, 41, 0, 0x2C9E0, D_8AF2C9E0 }, // D_8AF2C9E0
+    { 0x8AF2C9E2, 0x6, 3, 3, 41, 0, 0x2C9E2, D_8AF2C9E2 }, // D_8AF2C9E2
     { 0x8AF2C9E8, 0xF0, 240, 0, 41, 0, 0x2C9E8, D_8AF2C9E8 }, // D_8AF2C9E8
-    { 0x8AF2CAD8, 0x4, 1, 15, 41, 0, 0x2CAD8, D_8AF2CAD8 }, // D_8AF2CAD8
-    { 0x8AF2CADC, 0x4, 1, 15, 41, 0, 0x2CADC, D_8AF2CADC }, // D_8AF2CADC
-    { 0x8AF2CAE0, 0x4, 1, 15, 41, 0, 0x2CAE0, D_8AF2CAE0 }, // D_8AF2CAE0
-    { 0x8AF2CAE4, 0x4, 1, 15, 41, 0, 0x2CAE4, D_8AF2CAE4 }, // D_8AF2CAE4
-    { 0x8AF2CAE8, 0x8, 2, 15, 41, 0, 0x2CAE8, D_8AF2CAE8 }, // D_8AF2CAE8
+    { 0x8AF2CAD8, 0x4, 1, 11, 41, 0, 0x2CAD8, D_8AF2CAD8 }, // D_8AF2CAD8
+    { 0x8AF2CADC, 0x4, 1, 11, 41, 0, 0x2CADC, D_8AF2CADC }, // D_8AF2CADC
+    { 0x8AF2CAE0, 0x4, 1, 11, 41, 0, 0x2CAE0, D_8AF2CAE0 }, // D_8AF2CAE0
+    { 0x8AF2CAE4, 0x4, 1, 11, 41, 0, 0x2CAE4, D_8AF2CAE4 }, // D_8AF2CAE4
+    { 0x8AF2CAE8, 0x8, 2, 11, 41, 0, 0x2CAE8, D_8AF2CAE8 }, // D_8AF2CAE8
     { 0x8AF2CAF0, 0x2C, 44, 0, 41, 0, 0x2CAF0, D_8AF2CAF0 }, // D_8AF2CAF0
-    { 0x8AF2CB1C, 0x4, 2, 7, 41, 0, 0x2CB1C, D_8AF2CB1C }, // D_8AF2CB1C
-    { 0x8AF2CB20, 0x4, 1, 17, 41, 0, 0x2CB20, D_8AF2CB20 }, // D_8AF2CB20
-    { 0x8AF2CB24, 0x4, 1, 17, 41, 0, 0x2CB24, D_8AF2CB24 }, // D_8AF2CB24
-    { 0x8AF2CB28, 0x4, 1, 15, 41, 0, 0x2CB28, D_8AF2CB28 }, // D_8AF2CB28
-    { 0x8AF2CB2C, 0x4, 1, 15, 41, 0, 0x2CB2C, D_8AF2CB2C }, // D_8AF2CB2C
-    { 0x8AF2CB30, 0x4, 1, 15, 41, 0, 0x2CB30, D_8AF2CB30 }, // D_8AF2CB30
-    { 0x8AF2CB34, 0x4, 1, 15, 41, 0, 0x2CB34, D_8AF2CB34 }, // D_8AF2CB34
-    { 0x8AF2CB38, 0x4, 1, 15, 41, 0, 0x2CB38, D_8AF2CB38 }, // D_8AF2CB38
-    { 0x8AF2CB3C, 0x4, 1, 15, 41, 0, 0x2CB3C, D_8AF2CB3C }, // D_8AF2CB3C
-    { 0x8AF2CB40, 0x4, 1, 15, 41, 0, 0x2CB40, D_8AF2CB40 }, // D_8AF2CB40
-    { 0x8AF2CB44, 0x4, 1, 15, 41, 0, 0x2CB44, D_8AF2CB44 }, // D_8AF2CB44
-    { 0x8AF2CB48, 0x4, 1, 15, 41, 0, 0x2CB48, D_8AF2CB48 }, // D_8AF2CB48
-    { 0x8AF2CB4C, 0x4, 1, 15, 41, 0, 0x2CB4C, D_8AF2CB4C }, // D_8AF2CB4C
-    { 0x8AF2CB50, 0x4, 1, 15, 41, 0, 0x2CB50, D_8AF2CB50 }, // D_8AF2CB50
-    { 0x8AF2CB54, 0x4, 1, 15, 41, 0, 0x2CB54, D_8AF2CB54 }, // D_8AF2CB54
-    { 0x8AF2CB58, 0x4, 1, 15, 41, 0, 0x2CB58, D_8AF2CB58 }, // D_8AF2CB58
-    { 0x8AF2CB5C, 0x2, 1, 7, 41, 0, 0x2CB5C, D_8AF2CB5C }, // D_8AF2CB5C
-    { 0x8AF2CB5E, 0x2, 1, 7, 41, 0, 0x2CB5E, D_8AF2CB5E }, // D_8AF2CB5E
-    { 0x8AF2CB60, 0x2, 1, 7, 41, 0, 0x2CB60, D_8AF2CB60 }, // D_8AF2CB60
-    { 0x8AF2CB62, 0x12, 9, 7, 41, 0, 0x2CB62, D_8AF2CB62 }, // D_8AF2CB62
-    { 0x8AF2CB74, 0xC, 6, 7, 41, 0, 0x2CB74, D_8AF2CB74 }, // D_8AF2CB74
-    { 0x8AF2CB80, 0x88, 68, 7, 41, 0, 0x2CB80, D_8AF2CB80 }, // D_8AF2CB80
-    { 0x8AF2CC08, 0x2C, 11, 10, 41, 0, 0x2CC08, D_8AF2CC08 }, // D_8AF2CC08
-    { 0x8AF2CC34, 0x2, 1, 7, 41, 0, 0x2CC34, D_8AF2CC34 }, // D_8AF2CC34
-    { 0x8AF2CC36, 0x2, 1, 7, 41, 0, 0x2CC36, D_8AF2CC36 }, // D_8AF2CC36
-    { 0x8AF2CC38, 0x52C, 1, 236, 41, 0, 0x2CC38, D_8AF2CC38 }, // D_8AF2CC38
+    { 0x8AF2CB1C, 0x4, 2, 3, 41, 0, 0x2CB1C, D_8AF2CB1C }, // D_8AF2CB1C
+    { 0x8AF2CB20, 0x4, 1, 13, 41, 0, 0x2CB20, D_8AF2CB20 }, // D_8AF2CB20
+    { 0x8AF2CB24, 0x4, 1, 13, 41, 0, 0x2CB24, D_8AF2CB24 }, // D_8AF2CB24
+    { 0x8AF2CB28, 0x4, 1, 11, 41, 0, 0x2CB28, D_8AF2CB28 }, // D_8AF2CB28
+    { 0x8AF2CB2C, 0x4, 1, 11, 41, 0, 0x2CB2C, D_8AF2CB2C }, // D_8AF2CB2C
+    { 0x8AF2CB30, 0x4, 1, 11, 41, 0, 0x2CB30, D_8AF2CB30 }, // D_8AF2CB30
+    { 0x8AF2CB34, 0x4, 1, 11, 41, 0, 0x2CB34, D_8AF2CB34 }, // D_8AF2CB34
+    { 0x8AF2CB38, 0x4, 1, 11, 41, 0, 0x2CB38, D_8AF2CB38 }, // D_8AF2CB38
+    { 0x8AF2CB3C, 0x4, 1, 11, 41, 0, 0x2CB3C, D_8AF2CB3C }, // D_8AF2CB3C
+    { 0x8AF2CB40, 0x4, 1, 11, 41, 0, 0x2CB40, D_8AF2CB40 }, // D_8AF2CB40
+    { 0x8AF2CB44, 0x4, 1, 11, 41, 0, 0x2CB44, D_8AF2CB44 }, // D_8AF2CB44
+    { 0x8AF2CB48, 0x4, 1, 11, 41, 0, 0x2CB48, D_8AF2CB48 }, // D_8AF2CB48
+    { 0x8AF2CB4C, 0x4, 1, 11, 41, 0, 0x2CB4C, D_8AF2CB4C }, // D_8AF2CB4C
+    { 0x8AF2CB50, 0x4, 1, 11, 41, 0, 0x2CB50, D_8AF2CB50 }, // D_8AF2CB50
+    { 0x8AF2CB54, 0x4, 1, 11, 41, 0, 0x2CB54, D_8AF2CB54 }, // D_8AF2CB54
+    { 0x8AF2CB58, 0x4, 1, 11, 41, 0, 0x2CB58, D_8AF2CB58 }, // D_8AF2CB58
+    { 0x8AF2CB5C, 0x2, 1, 3, 41, 0, 0x2CB5C, D_8AF2CB5C }, // D_8AF2CB5C
+    { 0x8AF2CB5E, 0x2, 1, 3, 41, 0, 0x2CB5E, D_8AF2CB5E }, // D_8AF2CB5E
+    { 0x8AF2CB60, 0x2, 1, 3, 41, 0, 0x2CB60, D_8AF2CB60 }, // D_8AF2CB60
+    { 0x8AF2CB62, 0x12, 9, 3, 41, 0, 0x2CB62, D_8AF2CB62 }, // D_8AF2CB62
+    { 0x8AF2CB74, 0xC, 6, 3, 41, 0, 0x2CB74, D_8AF2CB74 }, // D_8AF2CB74
+    { 0x8AF2CB80, 0x88, 68, 3, 41, 0, 0x2CB80, D_8AF2CB80 }, // D_8AF2CB80
+    { 0x8AF2CC08, 0x2C, 11, 6, 41, 0, 0x2CC08, D_8AF2CC08 }, // D_8AF2CC08
+    { 0x8AF2CC34, 0x2, 1, 3, 41, 0, 0x2CC34, D_8AF2CC34 }, // D_8AF2CC34
+    { 0x8AF2CC36, 0x2, 1, 3, 41, 0, 0x2CC36, D_8AF2CC36 }, // D_8AF2CC36
+    { 0x8AF2CC38, 0x52C, 1, 234, 41, 0, 0x2CC38, D_8AF2CC38 }, // D_8AF2CC38
     { 0x8AF2D168, 0xF0, 240, 0, 41, 0, 0x2D168, D_8AF2D168 }, // D_8AF2D168
-    { 0x8AF2D258, 0xE, 1, 245, 41, 0, 0x2D258, D_8AF2D258 }, // D_8AF2D258
-    { 0x8AF2D268, 0x8, 2, 15, 41, 0, 0x2D268, D_8AF2D268 }, // D_8AF2D268
-    { 0x8AF2D270, 0x78, 30, 10, 41, 0, 0x2D270, D_8AF2D270 }, // D_8AF2D270
-    { 0x8AF2D2E8, 0xE, 1, 245, 41, 0, 0x2D2E8, D_8AF2D2E8 }, // D_8AF2D2E8
-    { 0x8AF2D300, 0x2, 1, 7, 41, 0, 0x2D300, D_8AF2D300 }, // D_8AF2D300
+    { 0x8AF2D258, 0xE, 1, 243, 41, 0, 0x2D258, D_8AF2D258 }, // D_8AF2D258
+    { 0x8AF2D268, 0x8, 2, 11, 41, 0, 0x2D268, D_8AF2D268 }, // D_8AF2D268
+    { 0x8AF2D270, 0x78, 30, 6, 41, 0, 0x2D270, D_8AF2D270 }, // D_8AF2D270
+    { 0x8AF2D2E8, 0xE, 1, 243, 41, 0, 0x2D2E8, D_8AF2D2E8 }, // D_8AF2D2E8
+    { 0x8AF2D300, 0x2, 1, 3, 41, 0, 0x2D300, D_8AF2D300 }, // D_8AF2D300
     { 0x8AF2D302, 0x2, 2, 0, 41, 0, 0x2D302, D_8AF2D302 }, // D_8AF2D302
-    { 0x8AF2D304, 0x7C, 62, 7, 41, 0, 0x2D304, D_8AF2D304 }, // D_8AF2D304
-    { 0x8AF2D380, 0x4, 1, 17, 41, 0, 0x2D380, D_8AF2D380 }, // D_8AF2D380
-    { 0x8AF2D384, 0x4, 1, 242, 41, 0, 0x2D384, D_8AF2D384 }, // D_8AF2D384
-    { 0x8AF2D388, 0x4, 1, 242, 41, 0, 0x2D388, D_8AF2D388 }, // D_8AF2D388
-    { 0x8AF2D38C, 0x4, 1, 242, 41, 0, 0x2D38C, D_8AF2D38C }, // D_8AF2D38C
-    { 0x8AF2D390, 0x4, 1, 242, 41, 0, 0x2D390, D_8AF2D390 }, // D_8AF2D390
-    { 0x8AF2D394, 0xC, 3, 242, 41, 0, 0x2D394, D_8AF2D394 }, // D_8AF2D394
-    { 0x8AF2D3A0, 0x8, 2, 17, 41, 0, 0x2D3A0, D_8AF2D3A0 }, // D_8AF2D3A0
-    { 0x8AF2D3A8, 0x4, 1, 242, 41, 0, 0x2D3A8, D_8AF2D3A8 }, // D_8AF2D3A8
-    { 0x8AF2D3AC, 0x4, 1, 242, 41, 0, 0x2D3AC, D_8AF2D3AC }, // D_8AF2D3AC
-    { 0x8AF2D3B0, 0x4, 1, 242, 41, 0, 0x2D3B0, D_8AF2D3B0 }, // D_8AF2D3B0
-    { 0x8AF2D3B4, 0x4, 1, 242, 41, 0, 0x2D3B4, D_8AF2D3B4 }, // D_8AF2D3B4
-    { 0x8AF2D3B8, 0x4, 1, 242, 41, 0, 0x2D3B8, D_8AF2D3B8 }, // D_8AF2D3B8
-    { 0x8AF2D3BC, 0x4, 1, 242, 41, 0, 0x2D3BC, D_8AF2D3BC }, // D_8AF2D3BC
-    { 0x8AF2D3C0, 0x4, 1, 242, 41, 0, 0x2D3C0, D_8AF2D3C0 }, // D_8AF2D3C0
-    { 0x8AF2D3C4, 0x4, 1, 15, 41, 0, 0x2D3C4, D_8AF2D3C4 }, // D_8AF2D3C4
-    { 0x8AF2D3C8, 0x4, 1, 15, 41, 0, 0x2D3C8, D_8AF2D3C8 }, // D_8AF2D3C8
-    { 0x8AF2D3CC, 0x4, 1, 242, 41, 0, 0x2D3CC, D_8AF2D3CC }, // D_8AF2D3CC
-    { 0x8AF2D3D0, 0x8, 2, 242, 41, 0, 0x2D3D0, D_8AF2D3D0 }, // D_8AF2D3D0
-    { 0x8AF2D3D8, 0x48, 36, 7, 41, 0, 0x2D3D8, D_8AF2D3D8 }, // D_8AF2D3D8
-    { 0x8AF2D420, 0x8, 2, 10, 41, 0, 0x2D420, D_8AF2D420 }, // D_8AF2D420
-    { 0x8AF2D428, 0x4, 1, 10, 41, 0, 0x2D428, D_8AF2D428 }, // D_8AF2D428
-    { 0x8AF2D42C, 0x4, 1, 10, 41, 0, 0x2D42C, D_8AF2D42C }, // D_8AF2D42C
-    { 0x8AF2D430, 0x4, 1, 10, 41, 0, 0x2D430, D_8AF2D430 }, // D_8AF2D430
-    { 0x8AF2D434, 0x4, 1, 10, 41, 0, 0x2D434, D_8AF2D434 }, // D_8AF2D434
-    { 0x8AF2D438, 0x8, 2, 10, 41, 0, 0x2D438, D_8AF2D438 }, // D_8AF2D438
-    { 0x8AF2D440, 0x4, 1, 242, 41, 0, 0x2D440, D_8AF2D440 }, // D_8AF2D440
-    { 0x8AF2D47C, 0x4, 1, 242, 41, 0, 0x2D47C, D_8AF2D47C }, // D_8AF2D47C
-    { 0x8AF2D480, 0x4, 1, 242, 41, 0, 0x2D480, D_8AF2D480 }, // D_8AF2D480
-    { 0x8AF2D484, 0x4, 1, 242, 41, 0, 0x2D484, D_8AF2D484 }, // D_8AF2D484
-    { 0x8AF2D488, 0x8, 2, 10, 41, 0, 0x2D488, D_8AF2D488 }, // D_8AF2D488
-    { 0x8AF2D490, 0x78, 30, 10, 41, 0, 0x2D490, D_8AF2D490 }, // D_8AF2D490
-    { 0x8AF2D508, 0x8, 4, 7, 41, 0, 0x2D508, D_8AF2D508 }, // D_8AF2D508
-    { 0x8AF2D510, 0x48, 18, 17, 41, 0, 0x2D510, D_8AF2D510 }, // D_8AF2D510
-    { 0x8AF2D558, 0x10, 4, 17, 41, 0, 0x2D558, D_8AF2D558 }, // D_8AF2D558
-    { 0x8AF2D568, 0x10, 4, 17, 41, 0, 0x2D568, D_8AF2D568 }, // D_8AF2D568
-    { 0x8AF2D578, 0xC, 3, 17, 41, 0, 0x2D578, D_8AF2D578 }, // D_8AF2D578
-    { 0x8AF2D590, 0x4, 2, 7, 41, 0, 0x2D590, D_8AF2D590 }, // D_8AF2D590
-    { 0x8AF2D594, 0x4, 1, 17, 41, 0, 0x2D594, D_8AF2D594 }, // D_8AF2D594
-    { 0x8AF2D598, 0x30, 12, 10, 41, 0, 0x2D598, D_8AF2D598 }, // D_8AF2D598
+    { 0x8AF2D304, 0x7C, 62, 3, 41, 0, 0x2D304, D_8AF2D304 }, // D_8AF2D304
+    { 0x8AF2D380, 0x4, 1, 13, 41, 0, 0x2D380, D_8AF2D380 }, // D_8AF2D380
+    { 0x8AF2D384, 0x4, 1, 240, 41, 0, 0x2D384, D_8AF2D384 }, // D_8AF2D384
+    { 0x8AF2D388, 0x4, 1, 240, 41, 0, 0x2D388, D_8AF2D388 }, // D_8AF2D388
+    { 0x8AF2D38C, 0x4, 1, 240, 41, 0, 0x2D38C, D_8AF2D38C }, // D_8AF2D38C
+    { 0x8AF2D390, 0x4, 1, 240, 41, 0, 0x2D390, D_8AF2D390 }, // D_8AF2D390
+    { 0x8AF2D394, 0xC, 3, 240, 41, 0, 0x2D394, D_8AF2D394 }, // D_8AF2D394
+    { 0x8AF2D3A0, 0x8, 2, 13, 41, 0, 0x2D3A0, D_8AF2D3A0 }, // D_8AF2D3A0
+    { 0x8AF2D3A8, 0x4, 1, 240, 41, 0, 0x2D3A8, D_8AF2D3A8 }, // D_8AF2D3A8
+    { 0x8AF2D3AC, 0x4, 1, 240, 41, 0, 0x2D3AC, D_8AF2D3AC }, // D_8AF2D3AC
+    { 0x8AF2D3B0, 0x4, 1, 240, 41, 0, 0x2D3B0, D_8AF2D3B0 }, // D_8AF2D3B0
+    { 0x8AF2D3B4, 0x4, 1, 240, 41, 0, 0x2D3B4, D_8AF2D3B4 }, // D_8AF2D3B4
+    { 0x8AF2D3B8, 0x4, 1, 240, 41, 0, 0x2D3B8, D_8AF2D3B8 }, // D_8AF2D3B8
+    { 0x8AF2D3BC, 0x4, 1, 240, 41, 0, 0x2D3BC, D_8AF2D3BC }, // D_8AF2D3BC
+    { 0x8AF2D3C0, 0x4, 1, 240, 41, 0, 0x2D3C0, D_8AF2D3C0 }, // D_8AF2D3C0
+    { 0x8AF2D3C4, 0x4, 1, 11, 41, 0, 0x2D3C4, D_8AF2D3C4 }, // D_8AF2D3C4
+    { 0x8AF2D3C8, 0x4, 1, 11, 41, 0, 0x2D3C8, D_8AF2D3C8 }, // D_8AF2D3C8
+    { 0x8AF2D3CC, 0x4, 1, 240, 41, 0, 0x2D3CC, D_8AF2D3CC }, // D_8AF2D3CC
+    { 0x8AF2D3D0, 0x8, 2, 240, 41, 0, 0x2D3D0, D_8AF2D3D0 }, // D_8AF2D3D0
+    { 0x8AF2D3D8, 0x48, 36, 3, 41, 0, 0x2D3D8, D_8AF2D3D8 }, // D_8AF2D3D8
+    { 0x8AF2D420, 0x8, 2, 6, 41, 0, 0x2D420, D_8AF2D420 }, // D_8AF2D420
+    { 0x8AF2D428, 0x4, 1, 6, 41, 0, 0x2D428, D_8AF2D428 }, // D_8AF2D428
+    { 0x8AF2D42C, 0x4, 1, 6, 41, 0, 0x2D42C, D_8AF2D42C }, // D_8AF2D42C
+    { 0x8AF2D430, 0x4, 1, 6, 41, 0, 0x2D430, D_8AF2D430 }, // D_8AF2D430
+    { 0x8AF2D434, 0x4, 1, 6, 41, 0, 0x2D434, D_8AF2D434 }, // D_8AF2D434
+    { 0x8AF2D438, 0x8, 2, 6, 41, 0, 0x2D438, D_8AF2D438 }, // D_8AF2D438
+    { 0x8AF2D440, 0x4, 1, 240, 41, 0, 0x2D440, D_8AF2D440 }, // D_8AF2D440
+    { 0x8AF2D47C, 0x4, 1, 240, 41, 0, 0x2D47C, D_8AF2D47C }, // D_8AF2D47C
+    { 0x8AF2D480, 0x4, 1, 240, 41, 0, 0x2D480, D_8AF2D480 }, // D_8AF2D480
+    { 0x8AF2D484, 0x4, 1, 240, 41, 0, 0x2D484, D_8AF2D484 }, // D_8AF2D484
+    { 0x8AF2D488, 0x8, 2, 6, 41, 0, 0x2D488, D_8AF2D488 }, // D_8AF2D488
+    { 0x8AF2D490, 0x78, 30, 6, 41, 0, 0x2D490, D_8AF2D490 }, // D_8AF2D490
+    { 0x8AF2D508, 0x8, 4, 3, 41, 0, 0x2D508, D_8AF2D508 }, // D_8AF2D508
+    { 0x8AF2D510, 0x48, 18, 13, 41, 0, 0x2D510, D_8AF2D510 }, // D_8AF2D510
+    { 0x8AF2D558, 0x10, 4, 13, 41, 0, 0x2D558, D_8AF2D558 }, // D_8AF2D558
+    { 0x8AF2D568, 0x10, 4, 13, 41, 0, 0x2D568, D_8AF2D568 }, // D_8AF2D568
+    { 0x8AF2D578, 0xC, 3, 13, 41, 0, 0x2D578, D_8AF2D578 }, // D_8AF2D578
+    { 0x8AF2D590, 0x4, 2, 3, 41, 0, 0x2D590, D_8AF2D590 }, // D_8AF2D590
+    { 0x8AF2D594, 0x4, 1, 13, 41, 0, 0x2D594, D_8AF2D594 }, // D_8AF2D594
+    { 0x8AF2D598, 0x30, 12, 6, 41, 0, 0x2D598, D_8AF2D598 }, // D_8AF2D598
     { 0x8AF2D5C8, 0x12C0, 4800, 0, 41, 0, 0x2D5C8, D_8AF2D5C8 }, // D_8AF2D5C8
-    { 0x8AF2E888, 0x4, 1, 17, 41, 0, 0x2E888, D_8AF2E888 }, // D_8AF2E888
-    { 0x8AF2E88C, 0x4, 1, 15, 41, 0, 0x2E88C, D_8AF2E88C }, // D_8AF2E88C
-    { 0x8AF2E890, 0x4, 1, 15, 41, 0, 0x2E890, D_8AF2E890 }, // D_8AF2E890
-    { 0x8AF2E894, 0x2, 1, 7, 41, 0, 0x2E894, D_8AF2E894 }, // D_8AF2E894
-    { 0x8AF2E896, 0x2, 1, 7, 41, 0, 0x2E896, D_8AF2E896 }, // D_8AF2E896
-    { 0x8AF2E898, 0x2, 1, 7, 41, 0, 0x2E898, D_8AF2E898 }, // D_8AF2E898
-    { 0x8AF2E89A, 0x2, 1, 7, 41, 0, 0x2E89A, D_8AF2E89A }, // D_8AF2E89A
-    { 0x8AF2E89C, 0x2, 1, 7, 41, 0, 0x2E89C, D_8AF2E89C }, // D_8AF2E89C
-    { 0x8AF2E89E, 0x2, 1, 7, 41, 0, 0x2E89E, D_8AF2E89E }, // D_8AF2E89E
-    { 0x8AF2E8A0, 0x4, 2, 7, 41, 0, 0x2E8A0, D_8AF2E8A0 }, // D_8AF2E8A0
-    { 0x8AF2E8A4, 0x4, 1, 15, 41, 0, 0x2E8A4, D_8AF2E8A4 }, // D_8AF2E8A4
-    { 0x8AF2E8A8, 0x4, 1, 15, 41, 0, 0x2E8A8, D_8AF2E8A8 }, // D_8AF2E8A8
-    { 0x8AF2E8AC, 0x4, 1, 15, 41, 0, 0x2E8AC, D_8AF2E8AC }, // D_8AF2E8AC
-    { 0x8AF2E8B0, 0x4, 1, 10, 41, 0, 0x2E8B0, D_8AF2E8B0 }, // D_8AF2E8B0
-    { 0x8AF2E8B4, 0x4, 1, 10, 41, 0, 0x2E8B4, D_8AF2E8B4 }, // D_8AF2E8B4
-    { 0x8AF2E8B8, 0x4, 1, 10, 41, 0, 0x2E8B8, D_8AF2E8B8 }, // D_8AF2E8B8
-    { 0x8AF2E8BC, 0x4, 1, 10, 41, 0, 0x2E8BC, D_8AF2E8BC }, // D_8AF2E8BC
-    { 0x8AF2E8C0, 0x4, 1, 10, 41, 0, 0x2E8C0, D_8AF2E8C0 }, // D_8AF2E8C0
-    { 0x8AF2E8C4, 0x4, 1, 15, 41, 0, 0x2E8C4, D_8AF2E8C4 }, // D_8AF2E8C4
-    { 0x8AF2E8C8, 0x4, 1, 10, 41, 0, 0x2E8C8, D_8AF2E8C8 }, // D_8AF2E8C8
-    { 0x8AF2E8CC, 0x4, 1, 15, 41, 0, 0x2E8CC, D_8AF2E8CC }, // D_8AF2E8CC
-    { 0x8AF2E8D0, 0x4, 1, 17, 41, 0, 0x2E8D0, D_8AF2E8D0 }, // D_8AF2E8D0
-    { 0x8AF2E8D4, 0x4, 1, 17, 41, 0, 0x2E8D4, D_8AF2E8D4 }, // D_8AF2E8D4
-    { 0x8AF2E8D8, 0x4, 1, 17, 41, 0, 0x2E8D8, D_8AF2E8D8 }, // D_8AF2E8D8
-    { 0x8AF2E8DC, 0x4, 1, 17, 41, 0, 0x2E8DC, D_8AF2E8DC }, // D_8AF2E8DC
-    { 0x8AF2E8E0, 0x4, 1, 17, 41, 0, 0x2E8E0, D_8AF2E8E0 }, // D_8AF2E8E0
-    { 0x8AF2E8E4, 0x4, 1, 52, 41, 0, 0x2E8E4, D_8AF2E8E4 }, // D_8AF2E8E4
-    { 0x8AF2E8E8, 0x4, 1, 52, 41, 0, 0x2E8E8, D_8AF2E8E8 }, // D_8AF2E8E8
-    { 0x8AF2E8EC, 0x4, 1, 10, 41, 0, 0x2E8EC, D_8AF2E8EC }, // D_8AF2E8EC
-    { 0x8AF2E8F0, 0x4, 1, 52, 41, 0, 0x2E8F0, D_8AF2E8F0 }, // D_8AF2E8F0
-    { 0x8AF2E8F4, 0x4, 1, 52, 41, 0, 0x2E8F4, D_8AF2E8F4 }, // D_8AF2E8F4
+    { 0x8AF2E888, 0x4, 1, 13, 41, 0, 0x2E888, D_8AF2E888 }, // D_8AF2E888
+    { 0x8AF2E88C, 0x4, 1, 11, 41, 0, 0x2E88C, D_8AF2E88C }, // D_8AF2E88C
+    { 0x8AF2E890, 0x4, 1, 11, 41, 0, 0x2E890, D_8AF2E890 }, // D_8AF2E890
+    { 0x8AF2E894, 0x2, 1, 3, 41, 0, 0x2E894, D_8AF2E894 }, // D_8AF2E894
+    { 0x8AF2E896, 0x2, 1, 3, 41, 0, 0x2E896, D_8AF2E896 }, // D_8AF2E896
+    { 0x8AF2E898, 0x2, 1, 3, 41, 0, 0x2E898, D_8AF2E898 }, // D_8AF2E898
+    { 0x8AF2E89A, 0x2, 1, 3, 41, 0, 0x2E89A, D_8AF2E89A }, // D_8AF2E89A
+    { 0x8AF2E89C, 0x2, 1, 3, 41, 0, 0x2E89C, D_8AF2E89C }, // D_8AF2E89C
+    { 0x8AF2E89E, 0x2, 1, 3, 41, 0, 0x2E89E, D_8AF2E89E }, // D_8AF2E89E
+    { 0x8AF2E8A0, 0x4, 2, 3, 41, 0, 0x2E8A0, D_8AF2E8A0 }, // D_8AF2E8A0
+    { 0x8AF2E8A4, 0x4, 1, 11, 41, 0, 0x2E8A4, D_8AF2E8A4 }, // D_8AF2E8A4
+    { 0x8AF2E8A8, 0x4, 1, 11, 41, 0, 0x2E8A8, D_8AF2E8A8 }, // D_8AF2E8A8
+    { 0x8AF2E8AC, 0x4, 1, 11, 41, 0, 0x2E8AC, D_8AF2E8AC }, // D_8AF2E8AC
+    { 0x8AF2E8B0, 0x4, 1, 6, 41, 0, 0x2E8B0, D_8AF2E8B0 }, // D_8AF2E8B0
+    { 0x8AF2E8B4, 0x4, 1, 6, 41, 0, 0x2E8B4, D_8AF2E8B4 }, // D_8AF2E8B4
+    { 0x8AF2E8B8, 0x4, 1, 6, 41, 0, 0x2E8B8, D_8AF2E8B8 }, // D_8AF2E8B8
+    { 0x8AF2E8BC, 0x4, 1, 6, 41, 0, 0x2E8BC, D_8AF2E8BC }, // D_8AF2E8BC
+    { 0x8AF2E8C0, 0x4, 1, 6, 41, 0, 0x2E8C0, D_8AF2E8C0 }, // D_8AF2E8C0
+    { 0x8AF2E8C4, 0x4, 1, 11, 41, 0, 0x2E8C4, D_8AF2E8C4 }, // D_8AF2E8C4
+    { 0x8AF2E8C8, 0x4, 1, 6, 41, 0, 0x2E8C8, D_8AF2E8C8 }, // D_8AF2E8C8
+    { 0x8AF2E8CC, 0x4, 1, 11, 41, 0, 0x2E8CC, D_8AF2E8CC }, // D_8AF2E8CC
+    { 0x8AF2E8D0, 0x4, 1, 13, 41, 0, 0x2E8D0, D_8AF2E8D0 }, // D_8AF2E8D0
+    { 0x8AF2E8D4, 0x4, 1, 13, 41, 0, 0x2E8D4, D_8AF2E8D4 }, // D_8AF2E8D4
+    { 0x8AF2E8D8, 0x4, 1, 13, 41, 0, 0x2E8D8, D_8AF2E8D8 }, // D_8AF2E8D8
+    { 0x8AF2E8DC, 0x4, 1, 13, 41, 0, 0x2E8DC, D_8AF2E8DC }, // D_8AF2E8DC
+    { 0x8AF2E8E0, 0x4, 1, 13, 41, 0, 0x2E8E0, D_8AF2E8E0 }, // D_8AF2E8E0
+    { 0x8AF2E8E4, 0x4, 1, 48, 41, 0, 0x2E8E4, D_8AF2E8E4 }, // D_8AF2E8E4
+    { 0x8AF2E8E8, 0x4, 1, 48, 41, 0, 0x2E8E8, D_8AF2E8E8 }, // D_8AF2E8E8
+    { 0x8AF2E8EC, 0x4, 1, 6, 41, 0, 0x2E8EC, D_8AF2E8EC }, // D_8AF2E8EC
+    { 0x8AF2E8F0, 0x4, 1, 48, 41, 0, 0x2E8F0, D_8AF2E8F0 }, // D_8AF2E8F0
+    { 0x8AF2E8F4, 0x4, 1, 48, 41, 0, 0x2E8F4, D_8AF2E8F4 }, // D_8AF2E8F4
     { 0x8AF2E8F8, 0x400, 1024, 0, 41, 0, 0x2E8F8, D_8AF2E8F8 }, // D_8AF2E8F8
-    { 0x8AF2ECF8, 0x2, 1, 7, 41, 0, 0x2ECF8, D_8AF2ECF8 }, // D_8AF2ECF8
-    { 0x8AF2ECFA, 0x2, 1, 7, 41, 0, 0x2ECFA, D_8AF2ECFA }, // D_8AF2ECFA
-    { 0x8AF2ECFC, 0x2, 1, 7, 41, 0, 0x2ECFC, D_8AF2ECFC }, // D_8AF2ECFC
-    { 0x8AF2ECFE, 0x2, 1, 7, 41, 0, 0x2ECFE, D_8AF2ECFE }, // D_8AF2ECFE
-    { 0x8AF2ED00, 0x2, 1, 7, 41, 0, 0x2ED00, D_8AF2ED00 }, // D_8AF2ED00
-    { 0x8AF2ED02, 0x2, 1, 7, 41, 0, 0x2ED02, D_8AF2ED02 }, // D_8AF2ED02
-    { 0x8AF2ED04, 0x4, 2, 7, 41, 0, 0x2ED04, D_8AF2ED04 }, // D_8AF2ED04
+    { 0x8AF2ECF8, 0x2, 1, 3, 41, 0, 0x2ECF8, D_8AF2ECF8 }, // D_8AF2ECF8
+    { 0x8AF2ECFA, 0x2, 1, 3, 41, 0, 0x2ECFA, D_8AF2ECFA }, // D_8AF2ECFA
+    { 0x8AF2ECFC, 0x2, 1, 3, 41, 0, 0x2ECFC, D_8AF2ECFC }, // D_8AF2ECFC
+    { 0x8AF2ECFE, 0x2, 1, 3, 41, 0, 0x2ECFE, D_8AF2ECFE }, // D_8AF2ECFE
+    { 0x8AF2ED00, 0x2, 1, 3, 41, 0, 0x2ED00, D_8AF2ED00 }, // D_8AF2ED00
+    { 0x8AF2ED02, 0x2, 1, 3, 41, 0, 0x2ED02, D_8AF2ED02 }, // D_8AF2ED02
+    { 0x8AF2ED04, 0x4, 2, 3, 41, 0, 0x2ED04, D_8AF2ED04 }, // D_8AF2ED04
     { 0x8AF2ED08, 0xC84, 3204, 0, 41, 0, 0x2ED08, D_8AF2ED08 }, // D_8AF2ED08
-    { 0x8AF2F98C, 0x4, 1, 17, 41, 0, 0x2F98C, D_8AF2F98C }, // D_8AF2F98C
-    { 0x8AF2F990, 0x2, 1, 7, 41, 0, 0x2F990, D_8AF2F990 }, // D_8AF2F990
-    { 0x8AF2F992, 0x2, 1, 7, 41, 0, 0x2F992, D_8AF2F992 }, // D_8AF2F992
-    { 0x8AF2F994, 0xC, 6, 7, 41, 0, 0x2F994, D_8AF2F994 }, // D_8AF2F994
+    { 0x8AF2F98C, 0x4, 1, 13, 41, 0, 0x2F98C, D_8AF2F98C }, // D_8AF2F98C
+    { 0x8AF2F990, 0x2, 1, 3, 41, 0, 0x2F990, D_8AF2F990 }, // D_8AF2F990
+    { 0x8AF2F992, 0x2, 1, 3, 41, 0, 0x2F992, D_8AF2F992 }, // D_8AF2F992
+    { 0x8AF2F994, 0xC, 6, 3, 41, 0, 0x2F994, D_8AF2F994 }, // D_8AF2F994
     { 0x8AF2F9A0, 0x2C, 44, 0, 41, 0, 0x2F9A0, D_8AF2F9A0 }, // D_8AF2F9A0
-    { 0x8AF2F9CC, 0x2, 1, 7, 41, 0, 0x2F9CC, D_8AF2F9CC }, // D_8AF2F9CC
-    { 0x8AF2F9CE, 0x2, 1, 18, 41, 0, 0x2F9CE, D_8AF2F9CE }, // D_8AF2F9CE
-    { 0x8AF2F9D0, 0x10, 8, 7, 41, 0, 0x2F9D0, D_8AF2F9D0 }, // D_8AF2F9D0
-    { 0x8AF2F9E0, 0x24, 6, 246, 41, 0, 0x2F9E0, D_8AF2F9E0 }, // D_8AF2F9E0
-    { 0x8AF2FA08, 0x18, 6, 247, 41, 0, 0x2FA08, D_8AF2FA08 }, // D_8AF2FA08
-    { 0x8AF2FA20, 0x18, 6, 247, 41, 0, 0x2FA20, D_8AF2FA20 }, // D_8AF2FA20
-    { 0x8AF2FA38, 0x18, 6, 247, 41, 0, 0x2FA38, D_8AF2FA38 }, // D_8AF2FA38
-    { 0x8AF2FA50, 0x1C, 7, 247, 41, 0, 0x2FA50, D_8AF2FA50 }, // D_8AF2FA50
-    { 0x8AF2FA70, 0x3, 1, 125, 41, 0, 0x2FA70, D_8AF2FA70 }, // D_8AF2FA70
+    { 0x8AF2F9CC, 0x2, 1, 3, 41, 0, 0x2F9CC, D_8AF2F9CC }, // D_8AF2F9CC
+    { 0x8AF2F9CE, 0x2, 1, 14, 41, 0, 0x2F9CE, D_8AF2F9CE }, // D_8AF2F9CE
+    { 0x8AF2F9D0, 0x10, 8, 3, 41, 0, 0x2F9D0, D_8AF2F9D0 }, // D_8AF2F9D0
+    { 0x8AF2F9E0, 0x24, 6, 244, 41, 0, 0x2F9E0, D_8AF2F9E0 }, // D_8AF2F9E0
+    { 0x8AF2FA08, 0x18, 6, 245, 41, 0, 0x2FA08, D_8AF2FA08 }, // D_8AF2FA08
+    { 0x8AF2FA20, 0x18, 6, 245, 41, 0, 0x2FA20, D_8AF2FA20 }, // D_8AF2FA20
+    { 0x8AF2FA38, 0x18, 6, 245, 41, 0, 0x2FA38, D_8AF2FA38 }, // D_8AF2FA38
+    { 0x8AF2FA50, 0x1C, 7, 245, 41, 0, 0x2FA50, D_8AF2FA50 }, // D_8AF2FA50
+    { 0x8AF2FA70, 0x3, 1, 123, 41, 0, 0x2FA70, D_8AF2FA70 }, // D_8AF2FA70
     { 0x8AF2FA74, 0x14, 20, 0, 41, 0, 0x2FA74, D_8AF2FA74 }, // D_8AF2FA74
-    { 0x8AF2FA88, 0x4, 1, 247, 41, 0, 0x2FA88, D_8AF2FA88 }, // D_8AF2FA88
-    { 0x8AF2FA8C, 0x4, 1, 15, 41, 0, 0x2FA8C, D_8AF2FA8C }, // D_8AF2FA8C
-    { 0x8AF2FA90, 0x8, 2, 15, 41, 0, 0x2FA90, D_8AF2FA90 }, // D_8AF2FA90
+    { 0x8AF2FA88, 0x4, 1, 245, 41, 0, 0x2FA88, D_8AF2FA88 }, // D_8AF2FA88
+    { 0x8AF2FA8C, 0x4, 1, 11, 41, 0, 0x2FA8C, D_8AF2FA8C }, // D_8AF2FA8C
+    { 0x8AF2FA90, 0x8, 2, 11, 41, 0, 0x2FA90, D_8AF2FA90 }, // D_8AF2FA90
     { 0x8AF2FA98, 0x610, 1552, 0, 41, 0, 0x2FA98, D_8AF2FA98 }, // D_8AF2FA98
-    { 0x8AF300A8, 0x4, 1, 15, 41, 0, 0x300A8, D_8AF300A8 }, // D_8AF300A8
-    { 0x8AF300AC, 0x4, 1, 15, 41, 0, 0x300AC, D_8AF300AC }, // D_8AF300AC
-    { 0x8AF300B0, 0x4, 1, 15, 41, 0, 0x300B0, D_8AF300B0 }, // D_8AF300B0
-    { 0x8AF300B4, 0x4, 1, 15, 41, 0, 0x300B4, D_8AF300B4 }, // D_8AF300B4
-    { 0x8AF300B8, 0x4, 1, 15, 41, 0, 0x300B8, D_8AF300B8 }, // D_8AF300B8
-    { 0x8AF300BC, 0x4, 1, 15, 41, 0, 0x300BC, D_8AF300BC }, // D_8AF300BC
-    { 0x8AF300C0, 0x4, 1, 15, 41, 0, 0x300C0, D_8AF300C0 }, // D_8AF300C0
-    { 0x8AF300C4, 0x4, 2, 7, 41, 0, 0x300C4, D_8AF300C4 }, // D_8AF300C4
-    { 0x8AF300C8, 0x4, 1, 15, 41, 0, 0x300C8, D_8AF300C8 }, // D_8AF300C8
-    { 0x8AF300CC, 0x4, 1, 15, 41, 0, 0x300CC, D_8AF300CC }, // D_8AF300CC
-    { 0x8AF300D0, 0x4, 1, 15, 41, 0, 0x300D0, D_8AF300D0 }, // D_8AF300D0
-    { 0x8AF300D4, 0x4, 1, 15, 41, 0, 0x300D4, D_8AF300D4 }, // D_8AF300D4
-    { 0x8AF300D8, 0x4, 1, 15, 41, 0, 0x300D8, D_8AF300D8 }, // D_8AF300D8
-    { 0x8AF300DC, 0x4, 1, 15, 41, 0, 0x300DC, D_8AF300DC }, // D_8AF300DC
-    { 0x8AF300E0, 0x8, 2, 15, 41, 0, 0x300E0, D_8AF300E0 }, // D_8AF300E0
+    { 0x8AF300A8, 0x4, 1, 11, 41, 0, 0x300A8, D_8AF300A8 }, // D_8AF300A8
+    { 0x8AF300AC, 0x4, 1, 11, 41, 0, 0x300AC, D_8AF300AC }, // D_8AF300AC
+    { 0x8AF300B0, 0x4, 1, 11, 41, 0, 0x300B0, D_8AF300B0 }, // D_8AF300B0
+    { 0x8AF300B4, 0x4, 1, 11, 41, 0, 0x300B4, D_8AF300B4 }, // D_8AF300B4
+    { 0x8AF300B8, 0x4, 1, 11, 41, 0, 0x300B8, D_8AF300B8 }, // D_8AF300B8
+    { 0x8AF300BC, 0x4, 1, 11, 41, 0, 0x300BC, D_8AF300BC }, // D_8AF300BC
+    { 0x8AF300C0, 0x4, 1, 11, 41, 0, 0x300C0, D_8AF300C0 }, // D_8AF300C0
+    { 0x8AF300C4, 0x4, 2, 3, 41, 0, 0x300C4, D_8AF300C4 }, // D_8AF300C4
+    { 0x8AF300C8, 0x4, 1, 11, 41, 0, 0x300C8, D_8AF300C8 }, // D_8AF300C8
+    { 0x8AF300CC, 0x4, 1, 11, 41, 0, 0x300CC, D_8AF300CC }, // D_8AF300CC
+    { 0x8AF300D0, 0x4, 1, 11, 41, 0, 0x300D0, D_8AF300D0 }, // D_8AF300D0
+    { 0x8AF300D4, 0x4, 1, 11, 41, 0, 0x300D4, D_8AF300D4 }, // D_8AF300D4
+    { 0x8AF300D8, 0x4, 1, 11, 41, 0, 0x300D8, D_8AF300D8 }, // D_8AF300D8
+    { 0x8AF300DC, 0x4, 1, 11, 41, 0, 0x300DC, D_8AF300DC }, // D_8AF300DC
+    { 0x8AF300E0, 0x8, 2, 11, 41, 0, 0x300E0, D_8AF300E0 }, // D_8AF300E0
     { 0x8AF300E8, 0x2C, 44, 0, 41, 0, 0x300E8, D_8AF300E8 }, // D_8AF300E8
-    { 0x8AF30114, 0x4, 1, 15, 41, 0, 0x30114, D_8AF30114 }, // D_8AF30114
-    { 0x8AF30118, 0x2, 1, 7, 41, 0, 0x30118, D_8AF30118 }, // D_8AF30118
-    { 0x8AF3011A, 0x2, 1, 7, 41, 0, 0x3011A, D_8AF3011A }, // D_8AF3011A
-    { 0x8AF3011C, 0x4, 1, 15, 41, 0, 0x3011C, D_8AF3011C }, // D_8AF3011C
-    { 0x8AF30120, 0x4, 1, 15, 41, 0, 0x30120, D_8AF30120 }, // D_8AF30120
-    { 0x8AF30124, 0x4, 1, 15, 41, 0, 0x30124, D_8AF30124 }, // D_8AF30124
-    { 0x8AF30128, 0x4, 1, 15, 41, 0, 0x30128, D_8AF30128 }, // D_8AF30128
-    { 0x8AF3012C, 0x4, 1, 15, 41, 0, 0x3012C, D_8AF3012C }, // D_8AF3012C
-    { 0x8AF30130, 0x4, 1, 15, 41, 0, 0x30130, D_8AF30130 }, // D_8AF30130
-    { 0x8AF30134, 0x4, 1, 15, 41, 0, 0x30134, D_8AF30134 }, // D_8AF30134
-    { 0x8AF30138, 0x4, 1, 15, 41, 0, 0x30138, D_8AF30138 }, // D_8AF30138
-    { 0x8AF3013C, 0x4, 1, 15, 41, 0, 0x3013C, D_8AF3013C }, // D_8AF3013C
-    { 0x8AF30140, 0x4, 1, 15, 41, 0, 0x30140, D_8AF30140 }, // D_8AF30140
-    { 0x8AF30144, 0x4, 1, 15, 41, 0, 0x30144, D_8AF30144 }, // D_8AF30144
-    { 0x8AF30148, 0x4, 1, 15, 41, 0, 0x30148, D_8AF30148 }, // D_8AF30148
-    { 0x8AF3014C, 0x4, 1, 15, 41, 0, 0x3014C, D_8AF3014C }, // D_8AF3014C
-    { 0x8AF30150, 0x8, 2, 15, 41, 0, 0x30150, D_8AF30150 }, // D_8AF30150
+    { 0x8AF30114, 0x4, 1, 11, 41, 0, 0x30114, D_8AF30114 }, // D_8AF30114
+    { 0x8AF30118, 0x2, 1, 3, 41, 0, 0x30118, D_8AF30118 }, // D_8AF30118
+    { 0x8AF3011A, 0x2, 1, 3, 41, 0, 0x3011A, D_8AF3011A }, // D_8AF3011A
+    { 0x8AF3011C, 0x4, 1, 11, 41, 0, 0x3011C, D_8AF3011C }, // D_8AF3011C
+    { 0x8AF30120, 0x4, 1, 11, 41, 0, 0x30120, D_8AF30120 }, // D_8AF30120
+    { 0x8AF30124, 0x4, 1, 11, 41, 0, 0x30124, D_8AF30124 }, // D_8AF30124
+    { 0x8AF30128, 0x4, 1, 11, 41, 0, 0x30128, D_8AF30128 }, // D_8AF30128
+    { 0x8AF3012C, 0x4, 1, 11, 41, 0, 0x3012C, D_8AF3012C }, // D_8AF3012C
+    { 0x8AF30130, 0x4, 1, 11, 41, 0, 0x30130, D_8AF30130 }, // D_8AF30130
+    { 0x8AF30134, 0x4, 1, 11, 41, 0, 0x30134, D_8AF30134 }, // D_8AF30134
+    { 0x8AF30138, 0x4, 1, 11, 41, 0, 0x30138, D_8AF30138 }, // D_8AF30138
+    { 0x8AF3013C, 0x4, 1, 11, 41, 0, 0x3013C, D_8AF3013C }, // D_8AF3013C
+    { 0x8AF30140, 0x4, 1, 11, 41, 0, 0x30140, D_8AF30140 }, // D_8AF30140
+    { 0x8AF30144, 0x4, 1, 11, 41, 0, 0x30144, D_8AF30144 }, // D_8AF30144
+    { 0x8AF30148, 0x4, 1, 11, 41, 0, 0x30148, D_8AF30148 }, // D_8AF30148
+    { 0x8AF3014C, 0x4, 1, 11, 41, 0, 0x3014C, D_8AF3014C }, // D_8AF3014C
+    { 0x8AF30150, 0x8, 2, 11, 41, 0, 0x30150, D_8AF30150 }, // D_8AF30150
     { 0x8AF30158, 0xEA0, 3744, 0, 41, 0, 0x30158, D_8AF30158 }, // D_8AF30158
-    { 0x8AF30FF8, 0x2, 1, 7, 41, 0, 0x30FF8, D_8AF30FF8 }, // D_8AF30FF8
-    { 0x8AF30FFA, 0x2, 1, 7, 41, 0, 0x30FFA, D_8AF30FFA }, // D_8AF30FFA
-    { 0x8AF30FFC, 0x2, 1, 7, 41, 0, 0x30FFC, D_8AF30FFC }, // D_8AF30FFC
-    { 0x8AF30FFE, 0x2, 1, 7, 41, 0, 0x30FFE, D_8AF30FFE }, // D_8AF30FFE
-    { 0x8AF31000, 0x2, 1, 7, 41, 0, 0x31000, D_8AF31000 }, // D_8AF31000
-    { 0x8AF31002, 0x2, 1, 7, 41, 0, 0x31002, D_8AF31002 }, // D_8AF31002
-    { 0x8AF31004, 0x20, 16, 7, 41, 0, 0x31004, D_8AF31004 }, // D_8AF31004
-    { 0x8AF31024, 0x4, 2, 7, 41, 0, 0x31024, D_8AF31024 }, // D_8AF31024
+    { 0x8AF30FF8, 0x2, 1, 3, 41, 0, 0x30FF8, D_8AF30FF8 }, // D_8AF30FF8
+    { 0x8AF30FFA, 0x2, 1, 3, 41, 0, 0x30FFA, D_8AF30FFA }, // D_8AF30FFA
+    { 0x8AF30FFC, 0x2, 1, 3, 41, 0, 0x30FFC, D_8AF30FFC }, // D_8AF30FFC
+    { 0x8AF30FFE, 0x2, 1, 3, 41, 0, 0x30FFE, D_8AF30FFE }, // D_8AF30FFE
+    { 0x8AF31000, 0x2, 1, 3, 41, 0, 0x31000, D_8AF31000 }, // D_8AF31000
+    { 0x8AF31002, 0x2, 1, 3, 41, 0, 0x31002, D_8AF31002 }, // D_8AF31002
+    { 0x8AF31004, 0x20, 16, 3, 41, 0, 0x31004, D_8AF31004 }, // D_8AF31004
+    { 0x8AF31024, 0x4, 2, 3, 41, 0, 0x31024, D_8AF31024 }, // D_8AF31024
     { 0x8AF31028, 0x150, 336, 0, 41, 0, 0x31028, D_8AF31028 }, // D_8AF31028
-    { 0x8AF31178, 0x4, 1, 15, 41, 0, 0x31178, D_8AF31178 }, // D_8AF31178
-    { 0x8AF3117C, 0x4, 1, 15, 41, 0, 0x3117C, D_8AF3117C }, // D_8AF3117C
-    { 0x8AF31180, 0x4, 1, 15, 41, 0, 0x31180, D_8AF31180 }, // D_8AF31180
-    { 0x8AF31184, 0x4, 1, 15, 41, 0, 0x31184, D_8AF31184 }, // D_8AF31184
-    { 0x8AF31188, 0x4, 1, 15, 41, 0, 0x31188, D_8AF31188 }, // D_8AF31188
-    { 0x8AF3118C, 0x4, 1, 15, 41, 0, 0x3118C, D_8AF3118C }, // D_8AF3118C
-    { 0x8AF31190, 0x4, 1, 15, 41, 0, 0x31190, D_8AF31190 }, // D_8AF31190
-    { 0x8AF31194, 0x4, 1, 15, 41, 0, 0x31194, D_8AF31194 }, // D_8AF31194
-    { 0x8AF31198, 0x8, 4, 7, 41, 0, 0x31198, D_8AF31198 }, // D_8AF31198
+    { 0x8AF31178, 0x4, 1, 11, 41, 0, 0x31178, D_8AF31178 }, // D_8AF31178
+    { 0x8AF3117C, 0x4, 1, 11, 41, 0, 0x3117C, D_8AF3117C }, // D_8AF3117C
+    { 0x8AF31180, 0x4, 1, 11, 41, 0, 0x31180, D_8AF31180 }, // D_8AF31180
+    { 0x8AF31184, 0x4, 1, 11, 41, 0, 0x31184, D_8AF31184 }, // D_8AF31184
+    { 0x8AF31188, 0x4, 1, 11, 41, 0, 0x31188, D_8AF31188 }, // D_8AF31188
+    { 0x8AF3118C, 0x4, 1, 11, 41, 0, 0x3118C, D_8AF3118C }, // D_8AF3118C
+    { 0x8AF31190, 0x4, 1, 11, 41, 0, 0x31190, D_8AF31190 }, // D_8AF31190
+    { 0x8AF31194, 0x4, 1, 11, 41, 0, 0x31194, D_8AF31194 }, // D_8AF31194
+    { 0x8AF31198, 0x8, 4, 3, 41, 0, 0x31198, D_8AF31198 }, // D_8AF31198
     { 0x8AF311A0, 0x500, 1280, 0, 41, 0, 0x311A0, D_8AF311A0 }, // D_8AF311A0
-    { 0x8AF316A0, 0x2, 1, 7, 41, 0, 0x316A0, D_8AF316A0 }, // D_8AF316A0
-    { 0x8AF316A2, 0x2, 1, 7, 41, 0, 0x316A2, D_8AF316A2 }, // D_8AF316A2
-    { 0x8AF316A4, 0x2, 1, 7, 41, 0, 0x316A4, D_8AF316A4 }, // D_8AF316A4
-    { 0x8AF316A6, 0x2, 1, 7, 41, 0, 0x316A6, D_8AF316A6 }, // D_8AF316A6
-    { 0x8AF316A8, 0x4, 1, 10, 41, 0, 0x316A8, D_8AF316A8 }, // D_8AF316A8
-    { 0x8AF316AC, 0x4, 1, 10, 41, 0, 0x316AC, D_8AF316AC }, // D_8AF316AC
-    { 0x8AF316B0, 0x2, 1, 7, 41, 0, 0x316B0, D_8AF316B0 }, // D_8AF316B0
+    { 0x8AF316A0, 0x2, 1, 3, 41, 0, 0x316A0, D_8AF316A0 }, // D_8AF316A0
+    { 0x8AF316A2, 0x2, 1, 3, 41, 0, 0x316A2, D_8AF316A2 }, // D_8AF316A2
+    { 0x8AF316A4, 0x2, 1, 3, 41, 0, 0x316A4, D_8AF316A4 }, // D_8AF316A4
+    { 0x8AF316A6, 0x2, 1, 3, 41, 0, 0x316A6, D_8AF316A6 }, // D_8AF316A6
+    { 0x8AF316A8, 0x4, 1, 6, 41, 0, 0x316A8, D_8AF316A8 }, // D_8AF316A8
+    { 0x8AF316AC, 0x4, 1, 6, 41, 0, 0x316AC, D_8AF316AC }, // D_8AF316AC
+    { 0x8AF316B0, 0x2, 1, 3, 41, 0, 0x316B0, D_8AF316B0 }, // D_8AF316B0
     { 0x8AF316B2, 0x6, 6, 0, 41, 0, 0x316B2, D_8AF316B2 }, // D_8AF316B2
-    { 0x8AF316B8, 0xE, 1, 249, 41, 0, 0x316B8, D_8AF316B8 }, // D_8AF316B8
-    { 0x8AF316C8, 0x578, 350, 250, 41, 0, 0x316C8, D_8AF316C8 }, // D_8AF316C8
-    { 0x8AF31C40, 0x8, 4, 7, 41, 0, 0x31C40, D_8AF31C40 }, // D_8AF31C40
+    { 0x8AF316B8, 0xE, 1, 247, 41, 0, 0x316B8, D_8AF316B8 }, // D_8AF316B8
+    { 0x8AF316C8, 0x578, 350, 248, 41, 0, 0x316C8, D_8AF316C8 }, // D_8AF316C8
+    { 0x8AF31C40, 0x8, 4, 3, 41, 0, 0x31C40, D_8AF31C40 }, // D_8AF31C40
     { 0x8AF31C48, 0x130, 304, 0, 41, 0, 0x31C48, D_8AF31C48 }, // D_8AF31C48
-    { 0x8AF31D78, 0x4, 2, 7, 41, 0, 0x31D78, D_8AF31D78 }, // D_8AF31D78
-    { 0x8AF31D7C, 0x4, 1, 15, 41, 0, 0x31D7C, D_8AF31D7C }, // D_8AF31D7C
+    { 0x8AF31D78, 0x4, 2, 3, 41, 0, 0x31D78, D_8AF31D78 }, // D_8AF31D78
+    { 0x8AF31D7C, 0x4, 1, 11, 41, 0, 0x31D7C, D_8AF31D7C }, // D_8AF31D7C
     { 0x8AF31D80, 0x78, 120, 0, 41, 0, 0x31D80, D_8AF31D80 }, // D_8AF31D80
-    { 0x8AF31DF8, 0xE, 1, 249, 41, 0, 0x31DF8, D_8AF31DF8 }, // D_8AF31DF8
-    { 0x8AF31E06, 0x2, 1, 7, 41, 0, 0x31E06, D_8AF31E06 }, // D_8AF31E06
-    { 0x8AF31E08, 0x8, 4, 7, 41, 0, 0x31E08, D_8AF31E08 }, // D_8AF31E08
+    { 0x8AF31DF8, 0xE, 1, 247, 41, 0, 0x31DF8, D_8AF31DF8 }, // D_8AF31DF8
+    { 0x8AF31E06, 0x2, 1, 3, 41, 0, 0x31E06, D_8AF31E06 }, // D_8AF31E06
+    { 0x8AF31E08, 0x8, 4, 3, 41, 0, 0x31E08, D_8AF31E08 }, // D_8AF31E08
     { 0x8AF31E10, 0xE00, 3584, 0, 41, 0, 0x31E10, D_8AF31E10 }, // D_8AF31E10
-    { 0x8AF32C10, 0x2, 1, 7, 41, 0, 0x32C10, D_8AF32C10 }, // D_8AF32C10
-    { 0x8AF32C12, 0x1F6, 251, 7, 41, 0, 0x32C12, D_8AF32C12 }, // D_8AF32C12
-    { 0x8AF32E08, 0x4, 1, 10, 41, 0, 0x32E08, D_8AF32E08 }, // D_8AF32E08
-    { 0x8AF32E0C, 0x4, 1, 10, 41, 0, 0x32E0C, D_8AF32E0C }, // D_8AF32E0C
-    { 0x8AF32E10, 0x4, 1, 15, 41, 0, 0x32E10, D_8AF32E10 }, // D_8AF32E10
-    { 0x8AF32E14, 0x4, 1, 15, 41, 0, 0x32E14, D_8AF32E14 }, // D_8AF32E14
+    { 0x8AF32C10, 0x2, 1, 3, 41, 0, 0x32C10, D_8AF32C10 }, // D_8AF32C10
+    { 0x8AF32C12, 0x1F6, 251, 3, 41, 0, 0x32C12, D_8AF32C12 }, // D_8AF32C12
+    { 0x8AF32E08, 0x4, 1, 6, 41, 0, 0x32E08, D_8AF32E08 }, // D_8AF32E08
+    { 0x8AF32E0C, 0x4, 1, 6, 41, 0, 0x32E0C, D_8AF32E0C }, // D_8AF32E0C
+    { 0x8AF32E10, 0x4, 1, 11, 41, 0, 0x32E10, D_8AF32E10 }, // D_8AF32E10
+    { 0x8AF32E14, 0x4, 1, 11, 41, 0, 0x32E14, D_8AF32E14 }, // D_8AF32E14
     { 0x8AF32E18, 0x800, 2048, 0, 41, 0, 0x32E18, D_8AF32E18 }, // D_8AF32E18
-    { 0x8AF33618, 0x4, 1, 52, 41, 0, 0x33618, D_8AF33618 }, // D_8AF33618
-    { 0x8AF3361C, 0x4, 1, 52, 41, 0, 0x3361C, D_8AF3361C }, // D_8AF3361C
-    { 0x8AF33620, 0x4, 1, 10, 41, 0, 0x33620, D_8AF33620 }, // D_8AF33620
-    { 0x8AF33624, 0x4, 2, 7, 41, 0, 0x33624, D_8AF33624 }, // D_8AF33624
+    { 0x8AF33618, 0x4, 1, 48, 41, 0, 0x33618, D_8AF33618 }, // D_8AF33618
+    { 0x8AF3361C, 0x4, 1, 48, 41, 0, 0x3361C, D_8AF3361C }, // D_8AF3361C
+    { 0x8AF33620, 0x4, 1, 6, 41, 0, 0x33620, D_8AF33620 }, // D_8AF33620
+    { 0x8AF33624, 0x4, 2, 3, 41, 0, 0x33624, D_8AF33624 }, // D_8AF33624
     { 0x8AF33628, 0x12C, 300, 0, 41, 0, 0x33628, D_8AF33628 }, // D_8AF33628
-    { 0x8AF33754, 0x4, 1, 10, 41, 0, 0x33754, D_8AF33754 }, // D_8AF33754
-    { 0x8AF33758, 0x4, 1, 10, 41, 0, 0x33758, D_8AF33758 }, // D_8AF33758
-    { 0x8AF3375C, 0x4, 1, 10, 41, 0, 0x3375C, D_8AF3375C }, // D_8AF3375C
-    { 0x8AF33760, 0x2, 1, 7, 41, 0, 0x33760, D_8AF33760 }, // D_8AF33760
-    { 0x8AF33762, 0xE, 7, 7, 41, 0, 0x33762, D_8AF33762 }, // D_8AF33762
-    { 0x8AF33770, 0x70, 56, 53, 41, 0, 0x33770, D_8AF33770 }, // D_8AF33770
-    { 0x8AF337E0, 0x4, 1, 10, 41, 0, 0x337E0, D_8AF337E0 }, // D_8AF337E0
-    { 0x8AF337E4, 0x4, 1, 10, 41, 0, 0x337E4, D_8AF337E4 }, // D_8AF337E4
-    { 0x8AF337E8, 0x242, 17, 251, 41, 0, 0x337E8, D_8AF337E8 }, // D_8AF337E8
-    { 0x8AF33A30, 0x242, 17, 251, 41, 0, 0x33A30, D_8AF33A30 }, // D_8AF33A30
-    { 0x8AF33C72, 0x2, 1, 7, 41, 0, 0x33C72, D_8AF33C72 }, // D_8AF33C72
-    { 0x8AF33C74, 0x2, 1, 7, 41, 0, 0x33C74, D_8AF33C74 }, // D_8AF33C74
-    { 0x8AF33C76, 0x2, 1, 7, 41, 0, 0x33C76, D_8AF33C76 }, // D_8AF33C76
-    { 0x8AF33C78, 0x2, 1, 7, 41, 0, 0x33C78, D_8AF33C78 }, // D_8AF33C78
-    { 0x8AF33C7A, 0x2, 1, 7, 41, 0, 0x33C7A, D_8AF33C7A }, // D_8AF33C7A
-    { 0x8AF33C7C, 0x2, 1, 7, 41, 0, 0x33C7C, D_8AF33C7C }, // D_8AF33C7C
-    { 0x8AF33C7E, 0x2, 1, 7, 41, 0, 0x33C7E, D_8AF33C7E }, // D_8AF33C7E
-    { 0x8AF33C80, 0x8, 4, 7, 41, 0, 0x33C80, D_8AF33C80 }, // D_8AF33C80
+    { 0x8AF33754, 0x4, 1, 6, 41, 0, 0x33754, D_8AF33754 }, // D_8AF33754
+    { 0x8AF33758, 0x4, 1, 6, 41, 0, 0x33758, D_8AF33758 }, // D_8AF33758
+    { 0x8AF3375C, 0x4, 1, 6, 41, 0, 0x3375C, D_8AF3375C }, // D_8AF3375C
+    { 0x8AF33760, 0x2, 1, 3, 41, 0, 0x33760, D_8AF33760 }, // D_8AF33760
+    { 0x8AF33762, 0xE, 7, 3, 41, 0, 0x33762, D_8AF33762 }, // D_8AF33762
+    { 0x8AF33770, 0x70, 56, 49, 41, 0, 0x33770, D_8AF33770 }, // D_8AF33770
+    { 0x8AF337E0, 0x4, 1, 6, 41, 0, 0x337E0, D_8AF337E0 }, // D_8AF337E0
+    { 0x8AF337E4, 0x4, 1, 6, 41, 0, 0x337E4, D_8AF337E4 }, // D_8AF337E4
+    { 0x8AF337E8, 0x242, 17, 249, 41, 0, 0x337E8, D_8AF337E8 }, // D_8AF337E8
+    { 0x8AF33A30, 0x242, 17, 249, 41, 0, 0x33A30, D_8AF33A30 }, // D_8AF33A30
+    { 0x8AF33C72, 0x2, 1, 3, 41, 0, 0x33C72, D_8AF33C72 }, // D_8AF33C72
+    { 0x8AF33C74, 0x2, 1, 3, 41, 0, 0x33C74, D_8AF33C74 }, // D_8AF33C74
+    { 0x8AF33C76, 0x2, 1, 3, 41, 0, 0x33C76, D_8AF33C76 }, // D_8AF33C76
+    { 0x8AF33C78, 0x2, 1, 3, 41, 0, 0x33C78, D_8AF33C78 }, // D_8AF33C78
+    { 0x8AF33C7A, 0x2, 1, 3, 41, 0, 0x33C7A, D_8AF33C7A }, // D_8AF33C7A
+    { 0x8AF33C7C, 0x2, 1, 3, 41, 0, 0x33C7C, D_8AF33C7C }, // D_8AF33C7C
+    { 0x8AF33C7E, 0x2, 1, 3, 41, 0, 0x33C7E, D_8AF33C7E }, // D_8AF33C7E
+    { 0x8AF33C80, 0x8, 4, 3, 41, 0, 0x33C80, D_8AF33C80 }, // D_8AF33C80
     { 0x8AF33C88, 0x130, 304, 0, 41, 0, 0x33C88, D_8AF33C88 }, // D_8AF33C88
-    { 0x8AF33DB8, 0x8, 4, 7, 41, 0, 0x33DB8, D_8AF33DB8 }, // D_8AF33DB8
-    { 0x8AF33DC0, 0x2F4, 378, 7, 41, 0, 0x33DC0, D_8AF33DC0 }, // D_8AF33DC0
-    { 0x8AF340B4, 0x4, 1, 15, 41, 0, 0x340B4, D_8AF340B4 }, // D_8AF340B4
-    { 0x8AF340B8, 0x4, 1, 15, 41, 0, 0x340B8, D_8AF340B8 }, // D_8AF340B8
-    { 0x8AF340BC, 0x4, 2, 7, 41, 0, 0x340BC, D_8AF340BC }, // D_8AF340BC
-    { 0x8AF340C0, 0x78, 30, 10, 41, 0, 0x340C0, D_8AF340C0 }, // D_8AF340C0
-    { 0x8AF34138, 0x78, 30, 10, 41, 0, 0x34138, D_8AF34138 }, // D_8AF34138
-    { 0x8AF341B0, 0xC, 3, 10, 41, 0, 0x341B0, D_8AF341B0 }, // D_8AF341B0
+    { 0x8AF33DB8, 0x8, 4, 3, 41, 0, 0x33DB8, D_8AF33DB8 }, // D_8AF33DB8
+    { 0x8AF33DC0, 0x2F4, 378, 3, 41, 0, 0x33DC0, D_8AF33DC0 }, // D_8AF33DC0
+    { 0x8AF340B4, 0x4, 1, 11, 41, 0, 0x340B4, D_8AF340B4 }, // D_8AF340B4
+    { 0x8AF340B8, 0x4, 1, 11, 41, 0, 0x340B8, D_8AF340B8 }, // D_8AF340B8
+    { 0x8AF340BC, 0x4, 2, 3, 41, 0, 0x340BC, D_8AF340BC }, // D_8AF340BC
+    { 0x8AF340C0, 0x78, 30, 6, 41, 0, 0x340C0, D_8AF340C0 }, // D_8AF340C0
+    { 0x8AF34138, 0x78, 30, 6, 41, 0, 0x34138, D_8AF34138 }, // D_8AF34138
+    { 0x8AF341B0, 0xC, 3, 6, 41, 0, 0x341B0, D_8AF341B0 }, // D_8AF341B0
     { 0x8AF341BE, 0x2E, 46, 0, 41, 0, 0x341BE, D_8AF341BE }, // D_8AF341BE
-    { 0x8AF341EC, 0x4, 1, 15, 41, 0, 0x341EC, D_8AF341EC }, // D_8AF341EC
-    { 0x8AF341F0, 0x78, 30, 10, 41, 0, 0x341F0, D_8AF341F0 }, // D_8AF341F0
-    { 0x8AF34268, 0x78, 30, 10, 41, 0, 0x34268, D_8AF34268 }, // D_8AF34268
-    { 0x8AF342E0, 0x4, 1, 15, 41, 0, 0x342E0, D_8AF342E0 }, // D_8AF342E0
-    { 0x8AF342E4, 0x4, 1, 10, 41, 0, 0x342E4, D_8AF342E4 }, // D_8AF342E4
-    { 0x8AF342E8, 0x4, 1, 10, 41, 0, 0x342E8, D_8AF342E8 }, // D_8AF342E8
-    { 0x8AF342EC, 0x304, 193, 10, 41, 0, 0x342EC, D_8AF342EC }, // D_8AF342EC
+    { 0x8AF341EC, 0x4, 1, 11, 41, 0, 0x341EC, D_8AF341EC }, // D_8AF341EC
+    { 0x8AF341F0, 0x78, 30, 6, 41, 0, 0x341F0, D_8AF341F0 }, // D_8AF341F0
+    { 0x8AF34268, 0x78, 30, 6, 41, 0, 0x34268, D_8AF34268 }, // D_8AF34268
+    { 0x8AF342E0, 0x4, 1, 11, 41, 0, 0x342E0, D_8AF342E0 }, // D_8AF342E0
+    { 0x8AF342E4, 0x4, 1, 6, 41, 0, 0x342E4, D_8AF342E4 }, // D_8AF342E4
+    { 0x8AF342E8, 0x4, 1, 6, 41, 0, 0x342E8, D_8AF342E8 }, // D_8AF342E8
+    { 0x8AF342EC, 0x304, 193, 6, 41, 0, 0x342EC, D_8AF342EC }, // D_8AF342EC
     { 0x8AF345F0, 0x200, 512, 0, 41, 0, 0x345F0, D_8AF345F0 }, // D_8AF345F0
-    { 0x8AF347F0, 0x2, 1, 7, 41, 0, 0x347F0, D_8AF347F0 }, // D_8AF347F0
-    { 0x8AF347F2, 0x2, 1, 7, 41, 0, 0x347F2, D_8AF347F2 }, // D_8AF347F2
-    { 0x8AF347F4, 0x2, 1, 7, 41, 0, 0x347F4, D_8AF347F4 }, // D_8AF347F4
-    { 0x8AF347F6, 0x2, 1, 7, 41, 0, 0x347F6, D_8AF347F6 }, // D_8AF347F6
-    { 0x8AF347F8, 0x4, 1, 15, 41, 0, 0x347F8, D_8AF347F8 }, // D_8AF347F8
-    { 0x8AF347FC, 0x4, 1, 15, 41, 0, 0x347FC, D_8AF347FC }, // D_8AF347FC
-    { 0x8AF34800, 0x8, 4, 7, 41, 0, 0x34800, D_8AF34800 }, // D_8AF34800
+    { 0x8AF347F0, 0x2, 1, 3, 41, 0, 0x347F0, D_8AF347F0 }, // D_8AF347F0
+    { 0x8AF347F2, 0x2, 1, 3, 41, 0, 0x347F2, D_8AF347F2 }, // D_8AF347F2
+    { 0x8AF347F4, 0x2, 1, 3, 41, 0, 0x347F4, D_8AF347F4 }, // D_8AF347F4
+    { 0x8AF347F6, 0x2, 1, 3, 41, 0, 0x347F6, D_8AF347F6 }, // D_8AF347F6
+    { 0x8AF347F8, 0x4, 1, 11, 41, 0, 0x347F8, D_8AF347F8 }, // D_8AF347F8
+    { 0x8AF347FC, 0x4, 1, 11, 41, 0, 0x347FC, D_8AF347FC }, // D_8AF347FC
+    { 0x8AF34800, 0x8, 4, 3, 41, 0, 0x34800, D_8AF34800 }, // D_8AF34800
     { 0x8AF34808, 0x2, 2, 0, 41, 0, 0x34808, D_8AF34808 }, // D_8AF34808
-    { 0x8AF3480A, 0x2, 1, 7, 41, 0, 0x3480A, D_8AF3480A }, // D_8AF3480A
-    { 0x8AF3480C, 0x6, 3, 7, 41, 0, 0x3480C, D_8AF3480C }, // D_8AF3480C
-    { 0x8AF34812, 0x6, 3, 7, 41, 0, 0x34812, D_8AF34812 }, // D_8AF34812
+    { 0x8AF3480A, 0x2, 1, 3, 41, 0, 0x3480A, D_8AF3480A }, // D_8AF3480A
+    { 0x8AF3480C, 0x6, 3, 3, 41, 0, 0x3480C, D_8AF3480C }, // D_8AF3480C
+    { 0x8AF34812, 0x6, 3, 3, 41, 0, 0x34812, D_8AF34812 }, // D_8AF34812
     { 0x8AF34818, 0x520, 1312, 0, 41, 0, 0x34818, D_8AF34818 }, // D_8AF34818
-    { 0x8AF34D38, 0x2C, 11, 10, 41, 0, 0x34D38, D_8AF34D38 }, // D_8AF34D38
-    { 0x8AF34D64, 0x2, 1, 7, 41, 0, 0x34D64, D_8AF34D64 }, // D_8AF34D64
-    { 0x8AF34D66, 0xA, 5, 7, 41, 0, 0x34D66, D_8AF34D66 }, // D_8AF34D66
-    { 0x8AF34D70, 0x8, 4, 7, 41, 0, 0x34D70, D_8AF34D70 }, // D_8AF34D70
+    { 0x8AF34D38, 0x2C, 11, 6, 41, 0, 0x34D38, D_8AF34D38 }, // D_8AF34D38
+    { 0x8AF34D64, 0x2, 1, 3, 41, 0, 0x34D64, D_8AF34D64 }, // D_8AF34D64
+    { 0x8AF34D66, 0xA, 5, 3, 41, 0, 0x34D66, D_8AF34D66 }, // D_8AF34D66
+    { 0x8AF34D70, 0x8, 4, 3, 41, 0, 0x34D70, D_8AF34D70 }, // D_8AF34D70
     { 0x8AF34D78, 0x1E0, 480, 0, 41, 0, 0x34D78, D_8AF34D78 }, // D_8AF34D78
-    { 0x8AF34F58, 0x4, 1, 17, 41, 0, 0x34F58, D_8AF34F58 }, // D_8AF34F58
-    { 0x8AF34F5C, 0x4, 1, 17, 41, 0, 0x34F5C, D_8AF34F5C }, // D_8AF34F5C
-    { 0x8AF34F60, 0x4, 1, 17, 41, 0, 0x34F60, D_8AF34F60 }, // D_8AF34F60
-    { 0x8AF34F64, 0x4, 1, 17, 41, 0, 0x34F64, D_8AF34F64 }, // D_8AF34F64
-    { 0x8AF34F68, 0x4, 1, 17, 41, 0, 0x34F68, D_8AF34F68 }, // D_8AF34F68
-    { 0x8AF34F6C, 0x4, 1, 17, 41, 0, 0x34F6C, D_8AF34F6C }, // D_8AF34F6C
-    { 0x8AF34F70, 0x4, 1, 17, 41, 0, 0x34F70, D_8AF34F70 }, // D_8AF34F70
-    { 0x8AF34F74, 0x4, 1, 17, 41, 0, 0x34F74, D_8AF34F74 }, // D_8AF34F74
-    { 0x8AF34F78, 0x4, 1, 17, 41, 0, 0x34F78, D_8AF34F78 }, // D_8AF34F78
-    { 0x8AF34F7C, 0x4, 1, 17, 41, 0, 0x34F7C, D_8AF34F7C }, // D_8AF34F7C
-    { 0x8AF34F80, 0x2C, 11, 10, 41, 0, 0x34F80, D_8AF34F80 }, // D_8AF34F80
-    { 0x8AF34FAC, 0x2, 1, 7, 41, 0, 0x34FAC, D_8AF34FAC }, // D_8AF34FAC
-    { 0x8AF34FAE, 0x2, 1, 7, 41, 0, 0x34FAE, D_8AF34FAE }, // D_8AF34FAE
-    { 0x8AF34FB0, 0x4, 1, 17, 41, 0, 0x34FB0, D_8AF34FB0 }, // D_8AF34FB0
-    { 0x8AF34FB4, 0x4, 1, 17, 41, 0, 0x34FB4, D_8AF34FB4 }, // D_8AF34FB4
-    { 0x8AF34FB8, 0x4, 1, 10, 41, 0, 0x34FB8, D_8AF34FB8 }, // D_8AF34FB8
-    { 0x8AF34FBC, 0x4, 1, 10, 41, 0, 0x34FBC, D_8AF34FBC }, // D_8AF34FBC
-    { 0x8AF34FC0, 0x4, 1, 10, 41, 0, 0x34FC0, D_8AF34FC0 }, // D_8AF34FC0
-    { 0x8AF34FC4, 0x4, 1, 10, 41, 0, 0x34FC4, D_8AF34FC4 }, // D_8AF34FC4
-    { 0x8AF34FC8, 0x4, 1, 10, 41, 0, 0x34FC8, D_8AF34FC8 }, // D_8AF34FC8
-    { 0x8AF34FCC, 0x4, 1, 10, 41, 0, 0x34FCC, D_8AF34FCC }, // D_8AF34FCC
-    { 0x8AF34FD0, 0x4, 1, 10, 41, 0, 0x34FD0, D_8AF34FD0 }, // D_8AF34FD0
-    { 0x8AF34FD4, 0x4, 1, 10, 41, 0, 0x34FD4, D_8AF34FD4 }, // D_8AF34FD4
-    { 0x8AF34FD8, 0x4, 1, 10, 41, 0, 0x34FD8, D_8AF34FD8 }, // D_8AF34FD8
-    { 0x8AF34FDC, 0x4, 1, 10, 41, 0, 0x34FDC, D_8AF34FDC }, // D_8AF34FDC
-    { 0x8AF34FE0, 0x4, 1, 17, 41, 0, 0x34FE0, D_8AF34FE0 }, // D_8AF34FE0
-    { 0x8AF34FE4, 0x4, 1, 17, 41, 0, 0x34FE4, D_8AF34FE4 }, // D_8AF34FE4
-    { 0x8AF34FE8, 0x4, 1, 17, 41, 0, 0x34FE8, D_8AF34FE8 }, // D_8AF34FE8
-    { 0x8AF34FEC, 0x4, 1, 17, 41, 0, 0x34FEC, D_8AF34FEC }, // D_8AF34FEC
-    { 0x8AF34FF0, 0x4, 1, 10, 41, 0, 0x34FF0, D_8AF34FF0 }, // D_8AF34FF0
-    { 0x8AF34FF4, 0x2, 1, 7, 41, 0, 0x34FF4, D_8AF34FF4 }, // D_8AF34FF4
-    { 0x8AF34FF6, 0x2, 1, 7, 41, 0, 0x34FF6, D_8AF34FF6 }, // D_8AF34FF6
-    { 0x8AF34FF8, 0x2, 1, 7, 41, 0, 0x34FF8, D_8AF34FF8 }, // D_8AF34FF8
-    { 0x8AF34FFA, 0x2, 1, 7, 41, 0, 0x34FFA, D_8AF34FFA }, // D_8AF34FFA
-    { 0x8AF34FFC, 0x4, 2, 7, 41, 0, 0x34FFC, D_8AF34FFC }, // D_8AF34FFC
-    { 0x8AF35000, 0x4, 1, 17, 41, 0, 0x35000, D_8AF35000 }, // D_8AF35000
-    { 0x8AF35004, 0x4, 1, 17, 41, 0, 0x35004, D_8AF35004 }, // D_8AF35004
-    { 0x8AF35008, 0x2, 1, 7, 41, 0, 0x35008, D_8AF35008 }, // D_8AF35008
-    { 0x8AF3500A, 0x2, 1, 7, 41, 0, 0x3500A, D_8AF3500A }, // D_8AF3500A
-    { 0x8AF3500C, 0x14, 10, 7, 41, 0, 0x3500C, D_8AF3500C }, // D_8AF3500C
-    { 0x8AF35020, 0x4, 1, 10, 41, 0, 0x35020, D_8AF35020 }, // D_8AF35020
-    { 0x8AF35024, 0x4, 1, 10, 41, 0, 0x35024, D_8AF35024 }, // D_8AF35024
-    { 0x8AF35028, 0x4, 1, 10, 41, 0, 0x35028, D_8AF35028 }, // D_8AF35028
-    { 0x8AF3502C, 0x4, 1, 10, 41, 0, 0x3502C, D_8AF3502C }, // D_8AF3502C
+    { 0x8AF34F58, 0x4, 1, 13, 41, 0, 0x34F58, D_8AF34F58 }, // D_8AF34F58
+    { 0x8AF34F5C, 0x4, 1, 13, 41, 0, 0x34F5C, D_8AF34F5C }, // D_8AF34F5C
+    { 0x8AF34F60, 0x4, 1, 13, 41, 0, 0x34F60, D_8AF34F60 }, // D_8AF34F60
+    { 0x8AF34F64, 0x4, 1, 13, 41, 0, 0x34F64, D_8AF34F64 }, // D_8AF34F64
+    { 0x8AF34F68, 0x4, 1, 13, 41, 0, 0x34F68, D_8AF34F68 }, // D_8AF34F68
+    { 0x8AF34F6C, 0x4, 1, 13, 41, 0, 0x34F6C, D_8AF34F6C }, // D_8AF34F6C
+    { 0x8AF34F70, 0x4, 1, 13, 41, 0, 0x34F70, D_8AF34F70 }, // D_8AF34F70
+    { 0x8AF34F74, 0x4, 1, 13, 41, 0, 0x34F74, D_8AF34F74 }, // D_8AF34F74
+    { 0x8AF34F78, 0x4, 1, 13, 41, 0, 0x34F78, D_8AF34F78 }, // D_8AF34F78
+    { 0x8AF34F7C, 0x4, 1, 13, 41, 0, 0x34F7C, D_8AF34F7C }, // D_8AF34F7C
+    { 0x8AF34F80, 0x2C, 11, 6, 41, 0, 0x34F80, D_8AF34F80 }, // D_8AF34F80
+    { 0x8AF34FAC, 0x2, 1, 3, 41, 0, 0x34FAC, D_8AF34FAC }, // D_8AF34FAC
+    { 0x8AF34FAE, 0x2, 1, 3, 41, 0, 0x34FAE, D_8AF34FAE }, // D_8AF34FAE
+    { 0x8AF34FB0, 0x4, 1, 13, 41, 0, 0x34FB0, D_8AF34FB0 }, // D_8AF34FB0
+    { 0x8AF34FB4, 0x4, 1, 13, 41, 0, 0x34FB4, D_8AF34FB4 }, // D_8AF34FB4
+    { 0x8AF34FB8, 0x4, 1, 6, 41, 0, 0x34FB8, D_8AF34FB8 }, // D_8AF34FB8
+    { 0x8AF34FBC, 0x4, 1, 6, 41, 0, 0x34FBC, D_8AF34FBC }, // D_8AF34FBC
+    { 0x8AF34FC0, 0x4, 1, 6, 41, 0, 0x34FC0, D_8AF34FC0 }, // D_8AF34FC0
+    { 0x8AF34FC4, 0x4, 1, 6, 41, 0, 0x34FC4, D_8AF34FC4 }, // D_8AF34FC4
+    { 0x8AF34FC8, 0x4, 1, 6, 41, 0, 0x34FC8, D_8AF34FC8 }, // D_8AF34FC8
+    { 0x8AF34FCC, 0x4, 1, 6, 41, 0, 0x34FCC, D_8AF34FCC }, // D_8AF34FCC
+    { 0x8AF34FD0, 0x4, 1, 6, 41, 0, 0x34FD0, D_8AF34FD0 }, // D_8AF34FD0
+    { 0x8AF34FD4, 0x4, 1, 6, 41, 0, 0x34FD4, D_8AF34FD4 }, // D_8AF34FD4
+    { 0x8AF34FD8, 0x4, 1, 6, 41, 0, 0x34FD8, D_8AF34FD8 }, // D_8AF34FD8
+    { 0x8AF34FDC, 0x4, 1, 6, 41, 0, 0x34FDC, D_8AF34FDC }, // D_8AF34FDC
+    { 0x8AF34FE0, 0x4, 1, 13, 41, 0, 0x34FE0, D_8AF34FE0 }, // D_8AF34FE0
+    { 0x8AF34FE4, 0x4, 1, 13, 41, 0, 0x34FE4, D_8AF34FE4 }, // D_8AF34FE4
+    { 0x8AF34FE8, 0x4, 1, 13, 41, 0, 0x34FE8, D_8AF34FE8 }, // D_8AF34FE8
+    { 0x8AF34FEC, 0x4, 1, 13, 41, 0, 0x34FEC, D_8AF34FEC }, // D_8AF34FEC
+    { 0x8AF34FF0, 0x4, 1, 6, 41, 0, 0x34FF0, D_8AF34FF0 }, // D_8AF34FF0
+    { 0x8AF34FF4, 0x2, 1, 3, 41, 0, 0x34FF4, D_8AF34FF4 }, // D_8AF34FF4
+    { 0x8AF34FF6, 0x2, 1, 3, 41, 0, 0x34FF6, D_8AF34FF6 }, // D_8AF34FF6
+    { 0x8AF34FF8, 0x2, 1, 3, 41, 0, 0x34FF8, D_8AF34FF8 }, // D_8AF34FF8
+    { 0x8AF34FFA, 0x2, 1, 3, 41, 0, 0x34FFA, D_8AF34FFA }, // D_8AF34FFA
+    { 0x8AF34FFC, 0x4, 2, 3, 41, 0, 0x34FFC, D_8AF34FFC }, // D_8AF34FFC
+    { 0x8AF35000, 0x4, 1, 13, 41, 0, 0x35000, D_8AF35000 }, // D_8AF35000
+    { 0x8AF35004, 0x4, 1, 13, 41, 0, 0x35004, D_8AF35004 }, // D_8AF35004
+    { 0x8AF35008, 0x2, 1, 3, 41, 0, 0x35008, D_8AF35008 }, // D_8AF35008
+    { 0x8AF3500A, 0x2, 1, 3, 41, 0, 0x3500A, D_8AF3500A }, // D_8AF3500A
+    { 0x8AF3500C, 0x14, 10, 3, 41, 0, 0x3500C, D_8AF3500C }, // D_8AF3500C
+    { 0x8AF35020, 0x4, 1, 6, 41, 0, 0x35020, D_8AF35020 }, // D_8AF35020
+    { 0x8AF35024, 0x4, 1, 6, 41, 0, 0x35024, D_8AF35024 }, // D_8AF35024
+    { 0x8AF35028, 0x4, 1, 6, 41, 0, 0x35028, D_8AF35028 }, // D_8AF35028
+    { 0x8AF3502C, 0x4, 1, 6, 41, 0, 0x3502C, D_8AF3502C }, // D_8AF3502C
     { 0x8AF35030, 0x20, 32, 0, 41, 0, 0x35030, D_8AF35030 }, // D_8AF35030
-    { 0x8AF35050, 0x8, 4, 7, 41, 0, 0x35050, D_8AF35050 }, // D_8AF35050
+    { 0x8AF35050, 0x8, 4, 3, 41, 0, 0x35050, D_8AF35050 }, // D_8AF35050
     { 0x8AF35058, 0x11C, 284, 0, 41, 0, 0x35058, D_8AF35058 }, // D_8AF35058
-    { 0x8AF35174, 0x4, 1, 15, 41, 0, 0x35174, D_8AF35174 }, // D_8AF35174
-    { 0x8AF35178, 0x4, 1, 15, 41, 0, 0x35178, D_8AF35178 }, // D_8AF35178
-    { 0x8AF3517C, 0x4, 1, 15, 41, 0, 0x3517C, D_8AF3517C }, // D_8AF3517C
-    { 0x8AF35180, 0x4, 1, 17, 41, 0, 0x35180, D_8AF35180 }, // D_8AF35180
-    { 0x8AF35184, 0x4, 1, 15, 41, 0, 0x35184, D_8AF35184 }, // D_8AF35184
-    { 0x8AF35188, 0x4, 1, 15, 41, 0, 0x35188, D_8AF35188 }, // D_8AF35188
-    { 0x8AF3518C, 0x4, 1, 15, 41, 0, 0x3518C, D_8AF3518C }, // D_8AF3518C
-    { 0x8AF35190, 0x4, 1, 15, 41, 0, 0x35190, D_8AF35190 }, // D_8AF35190
-    { 0x8AF35194, 0x4, 1, 15, 41, 0, 0x35194, D_8AF35194 }, // D_8AF35194
-    { 0x8AF35198, 0x4, 1, 15, 41, 0, 0x35198, D_8AF35198 }, // D_8AF35198
-    { 0x8AF3519C, 0x4, 1, 15, 41, 0, 0x3519C, D_8AF3519C }, // D_8AF3519C
-    { 0x8AF351A0, 0x4, 1, 15, 41, 0, 0x351A0, D_8AF351A0 }, // D_8AF351A0
-    { 0x8AF351A4, 0x4, 1, 15, 41, 0, 0x351A4, D_8AF351A4 }, // D_8AF351A4
+    { 0x8AF35174, 0x4, 1, 11, 41, 0, 0x35174, D_8AF35174 }, // D_8AF35174
+    { 0x8AF35178, 0x4, 1, 11, 41, 0, 0x35178, D_8AF35178 }, // D_8AF35178
+    { 0x8AF3517C, 0x4, 1, 11, 41, 0, 0x3517C, D_8AF3517C }, // D_8AF3517C
+    { 0x8AF35180, 0x4, 1, 13, 41, 0, 0x35180, D_8AF35180 }, // D_8AF35180
+    { 0x8AF35184, 0x4, 1, 11, 41, 0, 0x35184, D_8AF35184 }, // D_8AF35184
+    { 0x8AF35188, 0x4, 1, 11, 41, 0, 0x35188, D_8AF35188 }, // D_8AF35188
+    { 0x8AF3518C, 0x4, 1, 11, 41, 0, 0x3518C, D_8AF3518C }, // D_8AF3518C
+    { 0x8AF35190, 0x4, 1, 11, 41, 0, 0x35190, D_8AF35190 }, // D_8AF35190
+    { 0x8AF35194, 0x4, 1, 11, 41, 0, 0x35194, D_8AF35194 }, // D_8AF35194
+    { 0x8AF35198, 0x4, 1, 11, 41, 0, 0x35198, D_8AF35198 }, // D_8AF35198
+    { 0x8AF3519C, 0x4, 1, 11, 41, 0, 0x3519C, D_8AF3519C }, // D_8AF3519C
+    { 0x8AF351A0, 0x4, 1, 11, 41, 0, 0x351A0, D_8AF351A0 }, // D_8AF351A0
+    { 0x8AF351A4, 0x4, 1, 11, 41, 0, 0x351A4, D_8AF351A4 }, // D_8AF351A4
     { 0x8AF351A8, 0x600, 1536, 0, 41, 0, 0x351A8, D_8AF351A8 }, // D_8AF351A8
-    { 0x8AF357A8, 0x2, 1, 7, 41, 0, 0x357A8, D_8AF357A8 }, // D_8AF357A8
-    { 0x8AF357AA, 0x2, 1, 7, 41, 0, 0x357AA, D_8AF357AA }, // D_8AF357AA
-    { 0x8AF357AC, 0x2, 1, 7, 41, 0, 0x357AC, D_8AF357AC }, // D_8AF357AC
-    { 0x8AF357AE, 0x2, 1, 7, 41, 0, 0x357AE, D_8AF357AE }, // D_8AF357AE
-    { 0x8AF357B0, 0x4, 1, 10, 41, 0, 0x357B0, D_8AF357B0 }, // D_8AF357B0
-    { 0x8AF357B4, 0x2, 1, 7, 41, 0, 0x357B4, D_8AF357B4 }, // D_8AF357B4
+    { 0x8AF357A8, 0x2, 1, 3, 41, 0, 0x357A8, D_8AF357A8 }, // D_8AF357A8
+    { 0x8AF357AA, 0x2, 1, 3, 41, 0, 0x357AA, D_8AF357AA }, // D_8AF357AA
+    { 0x8AF357AC, 0x2, 1, 3, 41, 0, 0x357AC, D_8AF357AC }, // D_8AF357AC
+    { 0x8AF357AE, 0x2, 1, 3, 41, 0, 0x357AE, D_8AF357AE }, // D_8AF357AE
+    { 0x8AF357B0, 0x4, 1, 6, 41, 0, 0x357B0, D_8AF357B0 }, // D_8AF357B0
+    { 0x8AF357B4, 0x2, 1, 3, 41, 0, 0x357B4, D_8AF357B4 }, // D_8AF357B4
     { 0x8AF357B6, 0xC, 12, 0, 41, 0, 0x357B6, D_8AF357B6 }, // D_8AF357B6
-    { 0x8AF357C2, 0x2, 1, 7, 41, 0, 0x357C2, D_8AF357C2 }, // D_8AF357C2
-    { 0x8AF357C4, 0xC, 6, 7, 41, 0, 0x357C4, D_8AF357C4 }, // D_8AF357C4
+    { 0x8AF357C2, 0x2, 1, 3, 41, 0, 0x357C2, D_8AF357C2 }, // D_8AF357C2
+    { 0x8AF357C4, 0xC, 6, 3, 41, 0, 0x357C4, D_8AF357C4 }, // D_8AF357C4
     { 0x8AF357D0, 0x1740, 5952, 0, 41, 0, 0x357D0, D_8AF357D0 }, // D_8AF357D0
-    { 0x8AF36F28, 0x8, 4, 7, 41, 1, 0x0, D_8AF36F28 }, // D_8AF36F28
+    { 0x8AF36F28, 0x8, 4, 3, 41, 1, 0x0, D_8AF36F28 }, // D_8AF36F28
     { 0x8AF36F30, 0x2688, 9864, 0, 41, 1, 0x0, D_8AF36F30 }, // D_8AF36F30
-    { 0x8AF39640, 0x200, 128, 10, 41, 1, 0x0, D_8AF39640 }, // D_8AF39640
-    { 0x8AF39840, 0x78, 30, 10, 41, 1, 0x0, D_8AF39840 }, // D_8AF39840
-    { 0x8AF398B8, 0x78, 30, 10, 41, 1, 0x0, D_8AF398B8 }, // D_8AF398B8
-    { 0x8AF39930, 0x10, 4, 10, 41, 1, 0x0, D_8AF39930 }, // D_8AF39930
-    { 0x8AF39940, 0x8, 2, 15, 41, 1, 0x0, D_8AF39940 }, // D_8AF39940
-    { 0x8AF39948, 0xB8, 46, 10, 41, 1, 0x0, D_8AF39948 }, // D_8AF39948
+    { 0x8AF39640, 0x200, 128, 6, 41, 1, 0x0, D_8AF39640 }, // D_8AF39640
+    { 0x8AF39840, 0x78, 30, 6, 41, 1, 0x0, D_8AF39840 }, // D_8AF39840
+    { 0x8AF398B8, 0x78, 30, 6, 41, 1, 0x0, D_8AF398B8 }, // D_8AF398B8
+    { 0x8AF39930, 0x10, 4, 6, 41, 1, 0x0, D_8AF39930 }, // D_8AF39930
+    { 0x8AF39940, 0x8, 2, 11, 41, 1, 0x0, D_8AF39940 }, // D_8AF39940
+    { 0x8AF39948, 0xB8, 46, 6, 41, 1, 0x0, D_8AF39948 }, // D_8AF39948
     { 0x8AF39A00, 0xCF8, 3320, 0, 41, 1, 0x0, D_8AF39A00 }, // D_8AF39A00
-    { 0x8F0008F0, 0x20, 16, 7, 67, 0, 0x8F0, D_8F0008F0 }, // D_8F0008F0
-    { 0x8F000910, 0x4, 1, 10, 67, 0, 0x910, D_8F000910 }, // D_8F000910
-    { 0x8F000914, 0x4, 1, 10, 67, 0, 0x914, D_8F000914 }, // D_8F000914
-    { 0x8F000918, 0x4, 1, 10, 67, 0, 0x918, D_8F000918 }, // D_8F000918
-    { 0x8F00091C, 0x4, 1, 10, 67, 0, 0x91C, D_8F00091C }, // D_8F00091C
-    { 0x8F000920, 0x4, 1, 10, 67, 0, 0x920, D_8F000920 }, // D_8F000920
-    { 0x8F000924, 0x4, 1, 242, 67, 0, 0x924, D_8F000924 }, // D_8F000924
-    { 0x8F000928, 0x4, 1, 10, 67, 0, 0x928, D_8F000928 }, // D_8F000928
-    { 0x8F00092C, 0x1E4, 121, 10, 67, 0, 0x92C, D_8F00092C }, // D_8F00092C
+    { 0x8F0008F0, 0x20, 16, 3, 67, 0, 0x8F0, D_8F0008F0 }, // D_8F0008F0
+    { 0x8F000910, 0x4, 1, 6, 67, 0, 0x910, D_8F000910 }, // D_8F000910
+    { 0x8F000914, 0x4, 1, 6, 67, 0, 0x914, D_8F000914 }, // D_8F000914
+    { 0x8F000918, 0x4, 1, 6, 67, 0, 0x918, D_8F000918 }, // D_8F000918
+    { 0x8F00091C, 0x4, 1, 6, 67, 0, 0x91C, D_8F00091C }, // D_8F00091C
+    { 0x8F000920, 0x4, 1, 6, 67, 0, 0x920, D_8F000920 }, // D_8F000920
+    { 0x8F000924, 0x4, 1, 240, 67, 0, 0x924, D_8F000924 }, // D_8F000924
+    { 0x8F000928, 0x4, 1, 6, 67, 0, 0x928, D_8F000928 }, // D_8F000928
+    { 0x8F00092C, 0x1E4, 121, 6, 67, 0, 0x92C, D_8F00092C }, // D_8F00092C
     { 0x8F103AD0, 0x1A90, 6800, 0, 68, 0, 0x3AD0, D_8F103AD0 }, // D_8F103AD0
-    { 0x8F1DECA0, 0x4, 1, 380, 68, 1, 0x0, D_8F1DECA0 }, // D_8F1DECA0
+    { 0x8F1DECA0, 0x4, 1, 378, 68, 1, 0x0, D_8F1DECA0 }, // D_8F1DECA0
     { 0x8F1DECA4, 0x10, 16, 0, 68, 1, 0x0, D_8F1DECA4 }, // D_8F1DECA4
-    { 0x8F1DECB4, 0x10, 4, 15, 68, 1, 0x0, D_8F1DECB4 }, // D_8F1DECB4
+    { 0x8F1DECB4, 0x10, 4, 11, 68, 1, 0x0, D_8F1DECB4 }, // D_8F1DECB4
     { 0x8F1DECC4, 0x1A4, 420, 0, 68, 1, 0x0, D_8F1DECC4 }, // D_8F1DECC4
     { 0x8F1DF270, 0x8, 8, 0, 68, 1, 0x0, D_8F1DF270 }, // D_8F1DF270
     { 0x8F1DF282, 0x4, 4, 0, 68, 1, 0x0, D_8F1DF282 }, // D_8F1DF282
     { 0x8F1DF288, 0x4, 4, 0, 68, 1, 0x0, D_8F1DF288 }, // D_8F1DF288
-    { 0x8F200870, 0x4, 2, 7, 70, 0, 0x870, D_8F200870 }, // D_8F200870
-    { 0x8F200874, 0xC, 3, 10, 70, 0, 0x874, D_8F200874 }, // D_8F200874
+    { 0x8F200870, 0x4, 2, 3, 70, 0, 0x870, D_8F200870 }, // D_8F200870
+    { 0x8F200874, 0xC, 3, 6, 70, 0, 0x874, D_8F200874 }, // D_8F200874
     { 0x8F200880, 0x80, 128, 0, 70, 0, 0x880, D_8F200880 }, // D_8F200880
-    { 0x8F200900, 0x4, 1, 10, 70, 0, 0x900, D_8F200900 }, // D_8F200900
-    { 0x8F200904, 0x4, 1, 10, 70, 0, 0x904, D_8F200904 }, // D_8F200904
-    { 0x8F200908, 0x4, 1, 10, 70, 0, 0x908, D_8F200908 }, // D_8F200908
-    { 0x8F20090C, 0x4, 1, 10, 70, 0, 0x90C, D_8F20090C }, // D_8F20090C
-    { 0x8F200910, 0x260, 152, 10, 70, 0, 0x910, D_8F200910 }, // D_8F200910
+    { 0x8F200900, 0x4, 1, 6, 70, 0, 0x900, D_8F200900 }, // D_8F200900
+    { 0x8F200904, 0x4, 1, 6, 70, 0, 0x904, D_8F200904 }, // D_8F200904
+    { 0x8F200908, 0x4, 1, 6, 70, 0, 0x908, D_8F200908 }, // D_8F200908
+    { 0x8F20090C, 0x4, 1, 6, 70, 0, 0x90C, D_8F20090C }, // D_8F20090C
+    { 0x8F200910, 0x260, 152, 6, 70, 0, 0x910, D_8F200910 }, // D_8F200910
     { 0x8F300E10, 0x10, 16, 0, 71, 0, 0xE10, D_8F300E10 }, // D_8F300E10
     { 0x8F300E3C, 0x70, 112, 0, 71, 0, 0xE3C, D_8F300E3C }, // D_8F300E3C
-    { 0x8F300EAC, 0x74, 58, 7, 71, 0, 0xEAC, D_8F300EAC }, // D_8F300EAC
+    { 0x8F300EAC, 0x74, 58, 3, 71, 0, 0xEAC, D_8F300EAC }, // D_8F300EAC
     { 0x8F300F20, 0x4, 4, 0, 71, 0, 0xF20, D_8F300F20 }, // D_8F300F20
-    { 0x8F300F24, 0x4, 1, 10, 71, 0, 0xF24, D_8F300F24 }, // D_8F300F24
+    { 0x8F300F24, 0x4, 1, 6, 71, 0, 0xF24, D_8F300F24 }, // D_8F300F24
     { 0x8F300F28, 0x468, 1128, 0, 71, 0, 0xF28, D_8F300F28 }, // D_8F300F28
-    { 0x8F402030, 0xC, 6, 7, 72, 0, 0x2030, D_8F402030 }, // D_8F402030
-    { 0x8F40203C, 0x4, 1, 10, 72, 0, 0x203C, D_8F40203C }, // D_8F40203C
+    { 0x8F402030, 0xC, 6, 3, 72, 0, 0x2030, D_8F402030 }, // D_8F402030
+    { 0x8F40203C, 0x4, 1, 6, 72, 0, 0x203C, D_8F40203C }, // D_8F40203C
     { 0x8F402040, 0x8, 8, 0, 72, 0, 0x2040, D_8F402040 }, // D_8F402040
-    { 0x8F402048, 0x4, 1, 10, 72, 0, 0x2048, D_8F402048 }, // D_8F402048
-    { 0x8F40204C, 0x74, 29, 10, 72, 0, 0x204C, D_8F40204C }, // D_8F40204C
+    { 0x8F402048, 0x4, 1, 6, 72, 0, 0x2048, D_8F402048 }, // D_8F402048
+    { 0x8F40204C, 0x74, 29, 6, 72, 0, 0x204C, D_8F40204C }, // D_8F40204C
     { 0x8F4020C0, 0x2, 2, 0, 72, 0, 0x20C0, D_8F4020C0 }, // D_8F4020C0
-    { 0x8F4020C2, 0x2, 1, 7, 72, 0, 0x20C2, D_8F4020C2 }, // D_8F4020C2
-    { 0x8F4020C4, 0x4, 2, 7, 72, 0, 0x20C4, D_8F4020C4 }, // D_8F4020C4
-    { 0x8F4020C8, 0x4, 1, 10, 72, 0, 0x20C8, D_8F4020C8 }, // D_8F4020C8
-    { 0x8F4020CC, 0x4, 1, 15, 72, 0, 0x20CC, D_8F4020CC }, // D_8F4020CC
-    { 0x8F4020D0, 0x4, 1, 10, 72, 0, 0x20D0, D_8F4020D0 }, // D_8F4020D0
-    { 0x8F4020D4, 0x4, 1, 10, 72, 0, 0x20D4, D_8F4020D4 }, // D_8F4020D4
-    { 0x8F4020D8, 0x4, 1, 10, 72, 0, 0x20D8, D_8F4020D8 }, // D_8F4020D8
-    { 0x8F4020DC, 0x4, 1, 10, 72, 0, 0x20DC, D_8F4020DC }, // D_8F4020DC
-    { 0x8F4020E0, 0x4, 1, 10, 72, 0, 0x20E0, D_8F4020E0 }, // D_8F4020E0
+    { 0x8F4020C2, 0x2, 1, 3, 72, 0, 0x20C2, D_8F4020C2 }, // D_8F4020C2
+    { 0x8F4020C4, 0x4, 2, 3, 72, 0, 0x20C4, D_8F4020C4 }, // D_8F4020C4
+    { 0x8F4020C8, 0x4, 1, 6, 72, 0, 0x20C8, D_8F4020C8 }, // D_8F4020C8
+    { 0x8F4020CC, 0x4, 1, 11, 72, 0, 0x20CC, D_8F4020CC }, // D_8F4020CC
+    { 0x8F4020D0, 0x4, 1, 6, 72, 0, 0x20D0, D_8F4020D0 }, // D_8F4020D0
+    { 0x8F4020D4, 0x4, 1, 6, 72, 0, 0x20D4, D_8F4020D4 }, // D_8F4020D4
+    { 0x8F4020D8, 0x4, 1, 6, 72, 0, 0x20D8, D_8F4020D8 }, // D_8F4020D8
+    { 0x8F4020DC, 0x4, 1, 6, 72, 0, 0x20DC, D_8F4020DC }, // D_8F4020DC
+    { 0x8F4020E0, 0x4, 1, 6, 72, 0, 0x20E0, D_8F4020E0 }, // D_8F4020E0
     { 0x8F4020E4, 0x4, 4, 0, 72, 0, 0x20E4, D_8F4020E4 }, // D_8F4020E4
-    { 0x8F4020E8, 0x4, 2, 7, 72, 0, 0x20E8, D_8F4020E8 }, // D_8F4020E8
-    { 0x8F4020EC, 0x2, 1, 7, 72, 0, 0x20EC, D_8F4020EC }, // D_8F4020EC
-    { 0x8F4020EE, 0x2, 1, 7, 72, 0, 0x20EE, D_8F4020EE }, // D_8F4020EE
-    { 0x8F4020F0, 0x2, 1, 7, 72, 0, 0x20F0, D_8F4020F0 }, // D_8F4020F0
-    { 0x8F4020F2, 0x2, 1, 7, 72, 0, 0x20F2, D_8F4020F2 }, // D_8F4020F2
-    { 0x8F4020F4, 0x2, 1, 7, 72, 0, 0x20F4, D_8F4020F4 }, // D_8F4020F4
-    { 0x8F4020F6, 0x2, 1, 7, 72, 0, 0x20F6, D_8F4020F6 }, // D_8F4020F6
-    { 0x8F4020F8, 0x2, 1, 7, 72, 0, 0x20F8, D_8F4020F8 }, // D_8F4020F8
-    { 0x8F4020FA, 0x2, 1, 7, 72, 0, 0x20FA, D_8F4020FA }, // D_8F4020FA
-    { 0x8F4020FC, 0x2, 1, 7, 72, 0, 0x20FC, D_8F4020FC }, // D_8F4020FC
-    { 0x8F4020FE, 0x2, 1, 7, 72, 0, 0x20FE, D_8F4020FE }, // D_8F4020FE
-    { 0x8F402100, 0x2, 1, 7, 72, 0, 0x2100, D_8F402100 }, // D_8F402100
-    { 0x8F402102, 0x2, 1, 7, 72, 0, 0x2102, D_8F402102 }, // D_8F402102
-    { 0x8F402104, 0x2, 1, 7, 72, 0, 0x2104, D_8F402104 }, // D_8F402104
-    { 0x8F402106, 0xAFA, 1405, 7, 72, 0, 0x2106, D_8F402106 }, // D_8F402106
-    { 0x8F5009A0, 0x8, 2, 10, 73, 0, 0x9A0, D_8F5009A0 }, // D_8F5009A0
-    { 0x8F5009A8, 0x2, 1, 7, 73, 0, 0x9A8, D_8F5009A8 }, // D_8F5009A8
-    { 0x8F5009AA, 0x2, 1, 7, 73, 0, 0x9AA, D_8F5009AA }, // D_8F5009AA
-    { 0x8F5009AC, 0x4, 2, 7, 73, 0, 0x9AC, D_8F5009AC }, // D_8F5009AC
-    { 0x8F5009B0, 0x4, 2, 7, 73, 0, 0x9B0, D_8F5009B0 }, // D_8F5009B0
-    { 0x8F5009B4, 0x4, 1, 15, 73, 0, 0x9B4, D_8F5009B4 }, // D_8F5009B4
-    { 0x8F5009B8, 0x4, 1, 17, 73, 0, 0x9B8, D_8F5009B8 }, // D_8F5009B8
-    { 0x8F5009BC, 0x344, 209, 10, 73, 0, 0x9BC, D_8F5009BC }, // D_8F5009BC
-    { 0x8F600BC0, 0x8, 4, 7, 74, 0, 0xBC0, D_8F600BC0 }, // D_8F600BC0
-    { 0x8F600BC8, 0x8, 4, 7, 74, 0, 0xBC8, D_8F600BC8 }, // D_8F600BC8
+    { 0x8F4020E8, 0x4, 2, 3, 72, 0, 0x20E8, D_8F4020E8 }, // D_8F4020E8
+    { 0x8F4020EC, 0x2, 1, 3, 72, 0, 0x20EC, D_8F4020EC }, // D_8F4020EC
+    { 0x8F4020EE, 0x2, 1, 3, 72, 0, 0x20EE, D_8F4020EE }, // D_8F4020EE
+    { 0x8F4020F0, 0x2, 1, 3, 72, 0, 0x20F0, D_8F4020F0 }, // D_8F4020F0
+    { 0x8F4020F2, 0x2, 1, 3, 72, 0, 0x20F2, D_8F4020F2 }, // D_8F4020F2
+    { 0x8F4020F4, 0x2, 1, 3, 72, 0, 0x20F4, D_8F4020F4 }, // D_8F4020F4
+    { 0x8F4020F6, 0x2, 1, 3, 72, 0, 0x20F6, D_8F4020F6 }, // D_8F4020F6
+    { 0x8F4020F8, 0x2, 1, 3, 72, 0, 0x20F8, D_8F4020F8 }, // D_8F4020F8
+    { 0x8F4020FA, 0x2, 1, 3, 72, 0, 0x20FA, D_8F4020FA }, // D_8F4020FA
+    { 0x8F4020FC, 0x2, 1, 3, 72, 0, 0x20FC, D_8F4020FC }, // D_8F4020FC
+    { 0x8F4020FE, 0x2, 1, 3, 72, 0, 0x20FE, D_8F4020FE }, // D_8F4020FE
+    { 0x8F402100, 0x2, 1, 3, 72, 0, 0x2100, D_8F402100 }, // D_8F402100
+    { 0x8F402102, 0x2, 1, 3, 72, 0, 0x2102, D_8F402102 }, // D_8F402102
+    { 0x8F402104, 0x2, 1, 3, 72, 0, 0x2104, D_8F402104 }, // D_8F402104
+    { 0x8F402106, 0xAFA, 1405, 3, 72, 0, 0x2106, D_8F402106 }, // D_8F402106
+    { 0x8F5009A0, 0x8, 8, 0, 73, 0, 0x9A0, D_8F5009A0 }, // D_8F5009A0
+    { 0x8F5009A8, 0x2, 1, 3, 73, 0, 0x9A8, D_8F5009A8 }, // D_8F5009A8
+    { 0x8F5009AA, 0x2, 1, 3, 73, 0, 0x9AA, D_8F5009AA }, // D_8F5009AA
+    { 0x8F5009AC, 0x4, 2, 3, 73, 0, 0x9AC, D_8F5009AC }, // D_8F5009AC
+    { 0x8F5009B0, 0x4, 2, 3, 73, 0, 0x9B0, D_8F5009B0 }, // D_8F5009B0
+    { 0x8F5009B4, 0x4, 1, 11, 73, 0, 0x9B4, D_8F5009B4 }, // D_8F5009B4
+    { 0x8F5009B8, 0x4, 1, 13, 73, 0, 0x9B8, D_8F5009B8 }, // D_8F5009B8
+    { 0x8F5009BC, 0x344, 209, 6, 73, 0, 0x9BC, D_8F5009BC }, // D_8F5009BC
+    { 0x8F600BC0, 0x8, 4, 3, 74, 0, 0xBC0, D_8F600BC0 }, // D_8F600BC0
+    { 0x8F600BC8, 0x8, 4, 3, 74, 0, 0xBC8, D_8F600BC8 }, // D_8F600BC8
     { 0x8F600BD0, 0x20, 32, 0, 74, 0, 0xBD0, D_8F600BD0 }, // D_8F600BD0
-    { 0x8F600BF0, 0x4, 1, 10, 74, 0, 0xBF0, D_8F600BF0 }, // D_8F600BF0
-    { 0x8F600BF4, 0x2, 1, 7, 74, 0, 0xBF4, D_8F600BF4 }, // D_8F600BF4
-    { 0x8F600BF6, 0x2, 1, 7, 74, 0, 0xBF6, D_8F600BF6 }, // D_8F600BF6
-    { 0x8F600BF8, 0x2, 1, 7, 74, 0, 0xBF8, D_8F600BF8 }, // D_8F600BF8
-    { 0x8F600BFA, 0x2, 1, 7, 74, 0, 0xBFA, D_8F600BFA }, // D_8F600BFA
-    { 0x8F600BFC, 0x2, 1, 7, 74, 0, 0xBFC, D_8F600BFC }, // D_8F600BFC
-    { 0x8F600BFE, 0x2, 1, 7, 74, 0, 0xBFE, D_8F600BFE }, // D_8F600BFE
-    { 0x8F600C00, 0x2, 1, 7, 74, 0, 0xC00, D_8F600C00 }, // D_8F600C00
-    { 0x8F600C02, 0x2, 1, 7, 74, 0, 0xC02, D_8F600C02 }, // D_8F600C02
-    { 0x8F600C04, 0x2, 1, 7, 74, 0, 0xC04, D_8F600C04 }, // D_8F600C04
-    { 0x8F600C06, 0x2, 1, 7, 74, 0, 0xC06, D_8F600C06 }, // D_8F600C06
+    { 0x8F600BF0, 0x4, 1, 6, 74, 0, 0xBF0, D_8F600BF0 }, // D_8F600BF0
+    { 0x8F600BF4, 0x2, 1, 3, 74, 0, 0xBF4, D_8F600BF4 }, // D_8F600BF4
+    { 0x8F600BF6, 0x2, 1, 3, 74, 0, 0xBF6, D_8F600BF6 }, // D_8F600BF6
+    { 0x8F600BF8, 0x2, 1, 3, 74, 0, 0xBF8, D_8F600BF8 }, // D_8F600BF8
+    { 0x8F600BFA, 0x2, 1, 3, 74, 0, 0xBFA, D_8F600BFA }, // D_8F600BFA
+    { 0x8F600BFC, 0x2, 1, 3, 74, 0, 0xBFC, D_8F600BFC }, // D_8F600BFC
+    { 0x8F600BFE, 0x2, 1, 3, 74, 0, 0xBFE, D_8F600BFE }, // D_8F600BFE
+    { 0x8F600C00, 0x2, 1, 3, 74, 0, 0xC00, D_8F600C00 }, // D_8F600C00
+    { 0x8F600C02, 0x2, 1, 3, 74, 0, 0xC02, D_8F600C02 }, // D_8F600C02
+    { 0x8F600C04, 0x2, 1, 3, 74, 0, 0xC04, D_8F600C04 }, // D_8F600C04
+    { 0x8F600C06, 0x2, 1, 3, 74, 0, 0xC06, D_8F600C06 }, // D_8F600C06
     { 0x8F600C08, 0x368, 872, 0, 74, 0, 0xC08, D_8F600C08 }, // D_8F600C08
-    { 0x8F701350, 0x4, 1, 10, 76, 0, 0x1350, D_8F701350 }, // D_8F701350
-    { 0x8F701354, 0x4, 1, 10, 76, 0, 0x1354, D_8F701354 }, // D_8F701354
-    { 0x8F701358, 0xF30, 81, 390, 76, 0, 0x1358, D_8F701358 }, // D_8F701358
-    { 0x8F702288, 0x4, 2, 18, 76, 0, 0x2288, D_8F702288 }, // D_8F702288
-    { 0x8F70228C, 0x4, 2, 18, 76, 0, 0x228C, D_8F70228C }, // D_8F70228C
+    { 0x8F701350, 0x4, 1, 6, 76, 0, 0x1350, D_8F701350 }, // D_8F701350
+    { 0x8F701354, 0x4, 1, 6, 76, 0, 0x1354, D_8F701354 }, // D_8F701354
+    { 0x8F701358, 0xF30, 81, 388, 76, 0, 0x1358, D_8F701358 }, // D_8F701358
+    { 0x8F702288, 0x4, 2, 14, 76, 0, 0x2288, D_8F702288 }, // D_8F702288
+    { 0x8F70228C, 0x4, 2, 14, 76, 0, 0x228C, D_8F70228C }, // D_8F70228C
     { 0x8F702291, 0x4F, 79, 0, 76, 0, 0x2291, D_8F702291 }, // D_8F702291
     { 0x8F702360, 0xC, 12, 0, 76, 0, 0x2360, D_8F702360 }, // D_8F702360
     { 0x8F7023AC, 0x4, 4, 0, 76, 0, 0x23AC, D_8F7023AC }, // D_8F7023AC
-    { 0x8F7023B0, 0x4, 1, 10, 76, 0, 0x23B0, D_8F7023B0 }, // D_8F7023B0
-    { 0x8F7023B4, 0x4, 1, 10, 76, 0, 0x23B4, D_8F7023B4 }, // D_8F7023B4
-    { 0x8F7023B8, 0x4, 1, 10, 76, 0, 0x23B8, D_8F7023B8 }, // D_8F7023B8
-    { 0x8F7023BC, 0x514, 650, 7, 76, 0, 0x23BC, D_8F7023BC }, // D_8F7023BC
-    { 0x8F803470, 0x4, 1, 10, 77, 0, 0x3470, D_8F803470 }, // D_8F803470
-    { 0x8F803474, 0x4, 1, 10, 77, 0, 0x3474, D_8F803474 }, // D_8F803474
-    { 0x8F803478, 0x54, 7, 78, 77, 0, 0x3478, D_8F803478 }, // D_8F803478
-    { 0x8F8034CC, 0x22, 1, 391, 77, 0, 0x34CC, D_8F8034CC }, // D_8F8034CC
+    { 0x8F7023B0, 0x4, 1, 6, 76, 0, 0x23B0, D_8F7023B0 }, // D_8F7023B0
+    { 0x8F7023B4, 0x4, 1, 6, 76, 0, 0x23B4, D_8F7023B4 }, // D_8F7023B4
+    { 0x8F7023B8, 0x4, 1, 6, 76, 0, 0x23B8, D_8F7023B8 }, // D_8F7023B8
+    { 0x8F7023BC, 0x514, 650, 3, 76, 0, 0x23BC, D_8F7023BC }, // D_8F7023BC
+    { 0x8F803470, 0x4, 1, 6, 77, 0, 0x3470, D_8F803470 }, // D_8F803470
+    { 0x8F803474, 0x4, 1, 6, 77, 0, 0x3474, D_8F803474 }, // D_8F803474
+    { 0x8F803478, 0x54, 7, 76, 77, 0, 0x3478, D_8F803478 }, // D_8F803478
+    { 0x8F8034CC, 0x22, 1, 389, 77, 0, 0x34CC, D_8F8034CC }, // D_8F8034CC
     { 0x8F8037DC, 0xC0, 192, 0, 77, 0, 0x37DC, D_8F8037DC }, // D_8F8037DC
     { 0x8F8038A0, 0xF0, 240, 0, 77, 0, 0x38A0, D_8F8038A0 }, // D_8F8038A0
     { 0x8F803BF0, 0x10E0, 4320, 0, 77, 0, 0x3BF0, D_8F803BF0 }, // D_8F803BF0
-    { 0x8F809F98, 0x4, 1, 10, 77, 1, 0x0, D_8F809F98 }, // D_8F809F98
-    { 0x8F809F9C, 0x4, 1, 10, 77, 1, 0x0, D_8F809F9C }, // D_8F809F9C
-    { 0x8F809FA0, 0x4, 1, 10, 77, 1, 0x0, D_8F809FA0 }, // D_8F809FA0
-    { 0x8F809FA4, 0x4, 1, 10, 77, 1, 0x0, D_8F809FA4 }, // D_8F809FA4
-    { 0x8F809FA8, 0x8, 2, 17, 77, 1, 0x0, D_8F809FA8 }, // D_8F809FA8
-    { 0x8F809FB0, 0x4, 1, 17, 77, 1, 0x0, D_8F809FB0 }, // D_8F809FB0
-    { 0x8F809FB4, 0x4, 1, 10, 77, 1, 0x0, D_8F809FB4 }, // D_8F809FB4
-    { 0x8F809FB8, 0x8, 2, 10, 77, 1, 0x0, D_8F809FB8 }, // D_8F809FB8
-    { 0x8F809FC2, 0x2, 1, 18, 77, 1, 0x0, D_8F809FC2 }, // D_8F809FC2
-    { 0x8F809FC4, 0x4, 2, 18, 77, 1, 0x0, D_8F809FC4 }, // D_8F809FC4
-    { 0x8F809FC8, 0x2, 1, 7, 77, 1, 0x0, D_8F809FC8 }, // D_8F809FC8
-    { 0x8F809FCA, 0x2, 1, 7, 77, 1, 0x0, D_8F809FCA }, // D_8F809FCA
-    { 0x8F809FCC, 0x2, 1, 7, 77, 1, 0x0, D_8F809FCC }, // D_8F809FCC
-    { 0x8F809FCE, 0x6, 6, 22, 77, 1, 0x0, D_8F809FCE }, // D_8F809FCE
-    { 0x8F809FD4, 0x4, 1, 10, 77, 1, 0x0, D_8F809FD4 }, // D_8F809FD4
+    { 0x8F809F98, 0x4, 1, 6, 77, 1, 0x0, D_8F809F98 }, // D_8F809F98
+    { 0x8F809F9C, 0x4, 1, 6, 77, 1, 0x0, D_8F809F9C }, // D_8F809F9C
+    { 0x8F809FA0, 0x4, 1, 6, 77, 1, 0x0, D_8F809FA0 }, // D_8F809FA0
+    { 0x8F809FA4, 0x4, 1, 6, 77, 1, 0x0, D_8F809FA4 }, // D_8F809FA4
+    { 0x8F809FA8, 0x8, 2, 13, 77, 1, 0x0, D_8F809FA8 }, // D_8F809FA8
+    { 0x8F809FB0, 0x4, 1, 13, 77, 1, 0x0, D_8F809FB0 }, // D_8F809FB0
+    { 0x8F809FB4, 0x4, 1, 6, 77, 1, 0x0, D_8F809FB4 }, // D_8F809FB4
+    { 0x8F809FB8, 0x8, 2, 6, 77, 1, 0x0, D_8F809FB8 }, // D_8F809FB8
+    { 0x8F809FC2, 0x2, 1, 14, 77, 1, 0x0, D_8F809FC2 }, // D_8F809FC2
+    { 0x8F809FC4, 0x4, 2, 14, 77, 1, 0x0, D_8F809FC4 }, // D_8F809FC4
+    { 0x8F809FC8, 0x2, 1, 3, 77, 1, 0x0, D_8F809FC8 }, // D_8F809FC8
+    { 0x8F809FCA, 0x2, 1, 3, 77, 1, 0x0, D_8F809FCA }, // D_8F809FCA
+    { 0x8F809FCC, 0x2, 1, 3, 77, 1, 0x0, D_8F809FCC }, // D_8F809FCC
+    { 0x8F809FCE, 0x6, 6, 18, 77, 1, 0x0, D_8F809FCE }, // D_8F809FCE
+    { 0x8F809FD4, 0x4, 1, 6, 77, 1, 0x0, D_8F809FD4 }, // D_8F809FD4
     { 0x8F809FE4, 0x2, 2, 0, 77, 1, 0x0, D_8F809FE4 }, // D_8F809FE4
-    { 0x8F809FE6, 0x2, 1, 18, 77, 1, 0x0, D_8F809FE6 }, // D_8F809FE6
+    { 0x8F809FE6, 0x2, 1, 14, 77, 1, 0x0, D_8F809FE6 }, // D_8F809FE6
     { 0x8F809FE8, 0x8, 8, 0, 77, 1, 0x0, D_8F809FE8 }, // D_8F809FE8
-    { 0x8F809FF0, 0x4, 2, 18, 77, 1, 0x0, D_8F809FF0 }, // D_8F809FF0
-    { 0x8F901530, 0x4, 1, 10, 78, 0, 0x1530, D_8F901530 }, // D_8F901530
-    { 0x8F901534, 0x22, 1, 391, 78, 0, 0x1534, D_8F901534 }, // D_8F901534
-    { 0x8F90159C, 0x4, 2, 7, 78, 0, 0x159C, D_8F90159C }, // D_8F90159C
-    { 0x8F9015A0, 0x80, 64, 7, 78, 0, 0x15A0, D_8F9015A0 }, // D_8F9015A0
+    { 0x8F809FF0, 0x4, 2, 14, 77, 1, 0x0, D_8F809FF0 }, // D_8F809FF0
+    { 0x8F901530, 0x4, 1, 6, 78, 0, 0x1530, D_8F901530 }, // D_8F901530
+    { 0x8F901534, 0x22, 1, 389, 78, 0, 0x1534, D_8F901534 }, // D_8F901534
+    { 0x8F90159C, 0x4, 2, 3, 78, 0, 0x159C, D_8F90159C }, // D_8F90159C
+    { 0x8F9015A0, 0x80, 64, 3, 78, 0, 0x15A0, D_8F9015A0 }, // D_8F9015A0
     { 0x8F901630, 0x4D0, 1232, 0, 78, 0, 0x1630, D_8F901630 }, // D_8F901630
-    { 0x8F911630, 0x4, 1, 10, 78, 1, 0x0, D_8F911630 }, // D_8F911630
-    { 0x8F911634, 0x4, 1, 10, 78, 1, 0x0, D_8F911634 }, // D_8F911634
-    { 0x8F911638, 0x4, 1, 10, 78, 1, 0x0, D_8F911638 }, // D_8F911638
-    { 0x8F91163C, 0x4, 1, 10, 78, 1, 0x0, D_8F91163C }, // D_8F91163C
+    { 0x8F911630, 0x4, 1, 6, 78, 1, 0x0, D_8F911630 }, // D_8F911630
+    { 0x8F911634, 0x4, 1, 6, 78, 1, 0x0, D_8F911634 }, // D_8F911634
+    { 0x8F911638, 0x4, 1, 6, 78, 1, 0x0, D_8F911638 }, // D_8F911638
+    { 0x8F91163C, 0x4, 1, 6, 78, 1, 0x0, D_8F91163C }, // D_8F91163C
     { 0x8F911640, 0x4, 1, 2, 78, 1, 0x0, D_8F911640 }, // D_8F911640
-    { 0x8F911644, 0x4, 1, 10, 78, 1, 0x0, D_8F911644 }, // D_8F911644
-    { 0x8F911648, 0x4, 1, 10, 78, 1, 0x0, D_8F911648 }, // D_8F911648
-    { 0x8F911650, 0x24, 1, 392, 78, 1, 0x0, D_8F911650 }, // D_8F911650
-    { 0x8FA01950, 0x8, 2, 10, 75, 0, 0x1950, D_8FA01950 }, // D_8FA01950
-    { 0x8FA01958, 0x2C, 11, 10, 75, 0, 0x1958, D_8FA01958 }, // D_8FA01958
-    { 0x8FA01984, 0x4, 2, 7, 75, 0, 0x1984, D_8FA01984 }, // D_8FA01984
-    { 0x8FA01988, 0x4, 2, 7, 75, 0, 0x1988, D_8FA01988 }, // D_8FA01988
-    { 0x8FA0198C, 0x4, 2, 7, 75, 0, 0x198C, D_8FA0198C }, // D_8FA0198C
+    { 0x8F911644, 0x4, 1, 6, 78, 1, 0x0, D_8F911644 }, // D_8F911644
+    { 0x8F911648, 0x4, 1, 6, 78, 1, 0x0, D_8F911648 }, // D_8F911648
+    { 0x8F911650, 0x24, 1, 390, 78, 1, 0x0, D_8F911650 }, // D_8F911650
+    { 0x8FA01950, 0x8, 2, 6, 75, 0, 0x1950, D_8FA01950 }, // D_8FA01950
+    { 0x8FA01958, 0x2C, 11, 6, 75, 0, 0x1958, D_8FA01958 }, // D_8FA01958
+    { 0x8FA01984, 0x4, 2, 3, 75, 0, 0x1984, D_8FA01984 }, // D_8FA01984
+    { 0x8FA01988, 0x4, 2, 3, 75, 0, 0x1988, D_8FA01988 }, // D_8FA01988
+    { 0x8FA0198C, 0x4, 2, 3, 75, 0, 0x198C, D_8FA0198C }, // D_8FA0198C
     { 0x8FA01990, 0xA8, 168, 0, 75, 0, 0x1990, D_8FA01990 }, // D_8FA01990
-    { 0x8FA01A38, 0x190, 50, 14, 75, 0, 0x1A38, D_8FA01A38 }, // D_8FA01A38
-    { 0x8FA01D30, 0x8, 2, 10, 75, 0, 0x1D30, D_8FA01D30 }, // D_8FA01D30
+    { 0x8FA01A38, 0x190, 50, 10, 75, 0, 0x1A38, D_8FA01A38 }, // D_8FA01A38
+    { 0x8FA01D30, 0x8, 2, 6, 75, 0, 0x1D30, D_8FA01D30 }, // D_8FA01D30
     { 0x8FA01D38, 0x2DC, 732, 0, 75, 0, 0x1D38, D_8FA01D38 }, // D_8FA01D38
-    { 0x8FA02014, 0xC, 3, 10, 75, 0, 0x2014, D_8FA02014 }, // D_8FA02014
+    { 0x8FA02014, 0xC, 3, 6, 75, 0, 0x2014, D_8FA02014 }, // D_8FA02014
     { 0x8FA02020, 0x4, 4, 0, 75, 0, 0x2020, D_8FA02020 }, // D_8FA02020
-    { 0x8FA02024, 0x4, 1, 10, 75, 0, 0x2024, D_8FA02024 }, // D_8FA02024
-    { 0x8FA02028, 0x4, 1, 10, 75, 0, 0x2028, D_8FA02028 }, // D_8FA02028
-    { 0x8FA0202C, 0x4, 1, 10, 75, 0, 0x202C, D_8FA0202C }, // D_8FA0202C
-    { 0x8FA02030, 0x4, 1, 10, 75, 0, 0x2030, D_8FA02030 }, // D_8FA02030
-    { 0x8FA02034, 0x4, 1, 10, 75, 0, 0x2034, D_8FA02034 }, // D_8FA02034
-    { 0x8FA02038, 0x4, 1, 10, 75, 0, 0x2038, D_8FA02038 }, // D_8FA02038
-    { 0x8FA0203C, 0x4, 1, 10, 75, 0, 0x203C, D_8FA0203C }, // D_8FA0203C
-    { 0x8FA02040, 0x4, 1, 389, 75, 0, 0x2040, D_8FA02040 }, // D_8FA02040
-    { 0x8FA02044, 0x4, 1, 19, 75, 0, 0x2044, D_8FA02044 }, // D_8FA02044
-    { 0x8FA02048, 0x6, 1, 38, 75, 0, 0x2048, D_8FA02048 }, // D_8FA02048
-    { 0x8FA02050, 0x8, 4, 18, 75, 0, 0x2050, D_8FA02050 }, // D_8FA02050
+    { 0x8FA02024, 0x4, 1, 6, 75, 0, 0x2024, D_8FA02024 }, // D_8FA02024
+    { 0x8FA02028, 0x4, 1, 6, 75, 0, 0x2028, D_8FA02028 }, // D_8FA02028
+    { 0x8FA0202C, 0x4, 1, 6, 75, 0, 0x202C, D_8FA0202C }, // D_8FA0202C
+    { 0x8FA02030, 0x4, 1, 6, 75, 0, 0x2030, D_8FA02030 }, // D_8FA02030
+    { 0x8FA02034, 0x4, 1, 6, 75, 0, 0x2034, D_8FA02034 }, // D_8FA02034
+    { 0x8FA02038, 0x4, 1, 6, 75, 0, 0x2038, D_8FA02038 }, // D_8FA02038
+    { 0x8FA0203C, 0x4, 1, 6, 75, 0, 0x203C, D_8FA0203C }, // D_8FA0203C
+    { 0x8FA02040, 0x4, 1, 387, 75, 0, 0x2040, D_8FA02040 }, // D_8FA02040
+    { 0x8FA02044, 0x4, 1, 15, 75, 0, 0x2044, D_8FA02044 }, // D_8FA02044
+    { 0x8FA02048, 0x6, 1, 34, 75, 0, 0x2048, D_8FA02048 }, // D_8FA02048
+    { 0x8FA02050, 0x8, 4, 14, 75, 0, 0x2050, D_8FA02050 }, // D_8FA02050
     { 0x8FA02058, 0x34, 52, 0, 75, 0, 0x2058, D_8FA02058 }, // D_8FA02058
-    { 0x8FA020A0, 0x250, 148, 17, 75, 0, 0x20A0, D_8FA020A0 }, // D_8FA020A0
+    { 0x8FA020A0, 0x250, 148, 13, 75, 0, 0x20A0, D_8FA020A0 }, // D_8FA020A0
     { 0x8FB03490, 0x440, 1088, 0, 90, 0, 0x3490, D_8FB03490 }, // D_8FB03490
     { 0x8FB03DF0, 0x9C0, 2496, 0, 90, 0, 0x3DF0, D_8FB03DF0 }, // D_8FB03DF0
     { 0x8FC0242F, 0x1, 1, 0, 85, 0, 0x242F, D_8FC0242F }, // D_8FC0242F
     { 0x8FC02438, 0x10, 16, 0, 85, 0, 0x2438, D_8FC02438 }, // D_8FC02438
-    { 0x8FC02448, 0x4, 2, 18, 85, 0, 0x2448, D_8FC02448 }, // D_8FC02448
+    { 0x8FC02448, 0x4, 2, 14, 85, 0, 0x2448, D_8FC02448 }, // D_8FC02448
     { 0x8FC0244C, 0x174, 372, 0, 85, 0, 0x244C, D_8FC0244C }, // D_8FC0244C
-    { 0x8FC025C0, 0x1A4, 14, 441, 85, 0, 0x25C0, D_8FC025C0 }, // D_8FC025C0
-    { 0x8FC02764, 0x50, 40, 18, 85, 0, 0x2764, D_8FC02764 }, // D_8FC02764
-    { 0x8FC027B4, 0x4, 2, 18, 85, 0, 0x27B4, D_8FC027B4 }, // D_8FC027B4
+    { 0x8FC025C0, 0x1A4, 14, 439, 85, 0, 0x25C0, D_8FC025C0 }, // D_8FC025C0
+    { 0x8FC02764, 0x50, 40, 14, 85, 0, 0x2764, D_8FC02764 }, // D_8FC02764
+    { 0x8FC027B4, 0x4, 2, 14, 85, 0, 0x27B4, D_8FC027B4 }, // D_8FC027B4
     { 0x8FC02830, 0x3, 3, 0, 85, 0, 0x2830, D_8FC02830 }, // D_8FC02830
-    { 0x8FC02833, 0x24, 9, 10, 85, 0, 0x2833, D_8FC02833 }, // D_8FC02833
+    { 0x8FC02833, 0x24, 9, 6, 85, 0, 0x2833, D_8FC02833 }, // D_8FC02833
     { 0x8FC02858, 0x708, 1800, 0, 85, 0, 0x2858, D_8FC02858 }, // D_8FC02858
     { 0x8FC07598, 0xD, 13, 0, 85, 1, 0x0, D_8FC07598 }, // D_8FC07598
-    { 0x8FC075A5, 0x4D30, 4940, 10, 85, 1, 0x0, D_8FC075A5 }, // D_8FC075A5
+    { 0x8FC075A5, 0x4D30, 4940, 6, 85, 1, 0x0, D_8FC075A5 }, // D_8FC075A5
     { 0x8FC0C2D8, 0xD, 13, 0, 85, 1, 0x0, D_8FC0C2D8 }, // D_8FC0C2D8
-    { 0x8FC0C2E5, 0x180, 96, 10, 85, 1, 0x0, D_8FC0C2E5 }, // D_8FC0C2E5
-    { 0x8FC0C468, 0x58, 22, 10, 85, 1, 0x0, D_8FC0C468 }, // D_8FC0C468
-    { 0x8FC0C4C1, 0x180, 96, 10, 85, 1, 0x0, D_8FC0C4C1 }, // D_8FC0C4C1
-    { 0x8FC0C644, 0xB4, 45, 10, 85, 1, 0x0, D_8FC0C644 }, // D_8FC0C644
+    { 0x8FC0C2E5, 0x180, 96, 6, 85, 1, 0x0, D_8FC0C2E5 }, // D_8FC0C2E5
+    { 0x8FC0C468, 0x58, 22, 6, 85, 1, 0x0, D_8FC0C468 }, // D_8FC0C468
+    { 0x8FC0C4C1, 0x180, 96, 6, 85, 1, 0x0, D_8FC0C4C1 }, // D_8FC0C4C1
+    { 0x8FC0C644, 0xB4, 45, 6, 85, 1, 0x0, D_8FC0C644 }, // D_8FC0C644
     { 0x8FC0C6FB, 0x45, 69, 0, 85, 1, 0x0, D_8FC0C6FB }, // D_8FC0C6FB
-    { 0x8FC0C740, 0x24, 9, 10, 85, 1, 0x0, D_8FC0C740 }, // D_8FC0C740
+    { 0x8FC0C740, 0x24, 9, 6, 85, 1, 0x0, D_8FC0C740 }, // D_8FC0C740
     { 0x8FC0C766, 0x2, 2, 0, 85, 1, 0x0, D_8FC0C766 }, // D_8FC0C766
     { 0x8FC0C776, 0x22, 34, 0, 85, 1, 0x0, D_8FC0C776 }, // D_8FC0C776
-    { 0x8FC0C798, 0x4, 1, 10, 85, 1, 0x0, D_8FC0C798 }, // D_8FC0C798
-    { 0x8FC0C79C, 0x2, 1, 18, 85, 1, 0x0, D_8FC0C79C }, // D_8FC0C79C
-    { 0x8FC0C79E, 0x2, 1, 18, 85, 1, 0x0, D_8FC0C79E }, // D_8FC0C79E
-    { 0x8FC0C7A0, 0x4, 2, 18, 85, 1, 0x0, D_8FC0C7A0 }, // D_8FC0C7A0
+    { 0x8FC0C798, 0x4, 1, 6, 85, 1, 0x0, D_8FC0C798 }, // D_8FC0C798
+    { 0x8FC0C79C, 0x2, 1, 14, 85, 1, 0x0, D_8FC0C79C }, // D_8FC0C79C
+    { 0x8FC0C79E, 0x2, 1, 14, 85, 1, 0x0, D_8FC0C79E }, // D_8FC0C79E
+    { 0x8FC0C7A0, 0x4, 2, 14, 85, 1, 0x0, D_8FC0C7A0 }, // D_8FC0C7A0
     { 0x8FD01FB8, 0xF8, 248, 0, 86, 0, 0x1FB8, D_8FD01FB8 }, // D_8FD01FB8
-    { 0x8FD020B0, 0x4, 2, 7, 86, 0, 0x20B0, D_8FD020B0 }, // D_8FD020B0
-    { 0x8FD020B4, 0x4, 2, 7, 86, 0, 0x20B4, D_8FD020B4 }, // D_8FD020B4
-    { 0x8FD020B8, 0x4, 2, 18, 86, 0, 0x20B8, D_8FD020B8 }, // D_8FD020B8
-    { 0x8FD020BC, 0x4, 2, 18, 86, 0, 0x20BC, D_8FD020BC }, // D_8FD020BC
-    { 0x8FD020C0, 0x4, 2, 7, 86, 0, 0x20C0, D_8FD020C0 }, // D_8FD020C0
-    { 0x8FD020C4, 0x4, 2, 7, 86, 0, 0x20C4, D_8FD020C4 }, // D_8FD020C4
-    { 0x8FD020C8, 0xE, 7, 18, 86, 0, 0x20C8, D_8FD020C8 }, // D_8FD020C8
-    { 0x8FD020D6, 0x2, 1, 7, 86, 0, 0x20D6, D_8FD020D6 }, // D_8FD020D6
-    { 0x8FD020D8, 0x4, 2, 7, 86, 0, 0x20D8, D_8FD020D8 }, // D_8FD020D8
-    { 0x8FD020DC, 0x4, 2, 18, 86, 0, 0x20DC, D_8FD020DC }, // D_8FD020DC
-    { 0x8FD020E0, 0x4, 2, 18, 86, 0, 0x20E0, D_8FD020E0 }, // D_8FD020E0
+    { 0x8FD020B0, 0x4, 2, 3, 86, 0, 0x20B0, D_8FD020B0 }, // D_8FD020B0
+    { 0x8FD020B4, 0x4, 2, 3, 86, 0, 0x20B4, D_8FD020B4 }, // D_8FD020B4
+    { 0x8FD020B8, 0x4, 2, 14, 86, 0, 0x20B8, D_8FD020B8 }, // D_8FD020B8
+    { 0x8FD020BC, 0x4, 2, 14, 86, 0, 0x20BC, D_8FD020BC }, // D_8FD020BC
+    { 0x8FD020C0, 0x4, 2, 3, 86, 0, 0x20C0, D_8FD020C0 }, // D_8FD020C0
+    { 0x8FD020C4, 0x4, 2, 3, 86, 0, 0x20C4, D_8FD020C4 }, // D_8FD020C4
+    { 0x8FD020C8, 0xE, 7, 14, 86, 0, 0x20C8, D_8FD020C8 }, // D_8FD020C8
+    { 0x8FD020D6, 0x2, 1, 3, 86, 0, 0x20D6, D_8FD020D6 }, // D_8FD020D6
+    { 0x8FD020D8, 0x4, 2, 3, 86, 0, 0x20D8, D_8FD020D8 }, // D_8FD020D8
+    { 0x8FD020DC, 0x4, 2, 14, 86, 0, 0x20DC, D_8FD020DC }, // D_8FD020DC
+    { 0x8FD020E0, 0x4, 2, 14, 86, 0, 0x20E0, D_8FD020E0 }, // D_8FD020E0
     { 0x8FD020E4, 0x4, 4, 0, 86, 0, 0x20E4, D_8FD020E4 }, // D_8FD020E4
-    { 0x8FD020E8, 0x98, 38, 10, 86, 0, 0x20E8, D_8FD020E8 }, // D_8FD020E8
-    { 0x8FD02180, 0x2, 1, 18, 86, 0, 0x2180, D_8FD02180 }, // D_8FD02180
-    { 0x8FD02182, 0x2, 1, 18, 86, 0, 0x2182, D_8FD02182 }, // D_8FD02182
-    { 0x8FD02184, 0x4, 2, 18, 86, 0, 0x2184, D_8FD02184 }, // D_8FD02184
+    { 0x8FD020E8, 0x98, 38, 6, 86, 0, 0x20E8, D_8FD020E8 }, // D_8FD020E8
+    { 0x8FD02180, 0x2, 1, 14, 86, 0, 0x2180, D_8FD02180 }, // D_8FD02180
+    { 0x8FD02182, 0x2, 1, 14, 86, 0, 0x2182, D_8FD02182 }, // D_8FD02182
+    { 0x8FD02184, 0x4, 2, 14, 86, 0, 0x2184, D_8FD02184 }, // D_8FD02184
     { 0x8FD02188, 0xC, 12, 0, 86, 0, 0x2188, D_8FD02188 }, // D_8FD02188
-    { 0x8FD02194, 0x4, 2, 7, 86, 0, 0x2194, D_8FD02194 }, // D_8FD02194
+    { 0x8FD02194, 0x4, 2, 3, 86, 0, 0x2194, D_8FD02194 }, // D_8FD02194
     { 0x8FD02198, 0x110, 272, 0, 86, 0, 0x2198, D_8FD02198 }, // D_8FD02198
-    { 0x8FD022A8, 0x3B8, 476, 18, 86, 0, 0x22A8, D_8FD022A8 }, // D_8FD022A8
+    { 0x8FD022A8, 0x3B8, 476, 14, 86, 0, 0x22A8, D_8FD022A8 }, // D_8FD022A8
 };
-const uint32_t gLiftSymCount = 5170;
+const uint32_t gLiftSymCount = 5139;
 
 const LiftImage gLiftImages[] = {
     { "resident", 0x80000400, 0x0 },
@@ -37635,6 +37572,1187 @@ const LiftFunc gLiftFuncs[] = {
     { 0x8FD01EBC, (void*)fragment85_main },
 };
 const uint32_t gLiftFuncCount = 10763;
+
+extern unsigned char D_80087200[];
+extern unsigned char D_80087E30[];
+extern unsigned char D_80087E34[];
+extern unsigned char D_8008FA70[];
+extern unsigned char D_8008FA74[];
+extern unsigned char D_8008FA78[];
+extern unsigned char D_8008FA80[];
+extern unsigned char D_8008FA84[];
+extern unsigned char D_80097150[];
+extern unsigned char D_800971F0[];
+extern unsigned char D_800971F4[];
+extern unsigned char D_800971F8[];
+extern unsigned char D_800971FC[];
+extern unsigned char D_80097200[];
+extern unsigned char D_800A1DC4[];
+extern unsigned char D_800A1DD0[];
+extern unsigned char D_800A3990[];
+extern unsigned char D_800A5090[];
+extern unsigned char D_800A5150[];
+extern unsigned char D_800A5154[];
+extern unsigned char D_800A5160[];
+extern unsigned char D_800A5900[];
+extern unsigned char D_800A593C[];
+extern unsigned char D_800A5944[];
+extern unsigned char D_800A5948[];
+extern unsigned char D_800A594C[];
+extern unsigned char D_800A5958[];
+extern unsigned char D_800A595C[];
+extern unsigned char entry_bss[];
+extern unsigned char gIdleThread[];
+extern unsigned char main_unk_bss1[];
+extern unsigned char pThreads[];
+extern unsigned char main_unk_bss2[];
+extern unsigned char leoDiskID[];
+extern unsigned char D_800CE060[];
+extern unsigned char D_800D0554[];
+extern unsigned char gAudioCommandQueue[];
+extern unsigned char gAudioQueuedState[];
+extern unsigned char gAudioRecentSoundHistory[];
+extern unsigned char gAudioHistorySelection[];
+extern unsigned char D_800D1B40[];
+extern unsigned char D_800D1B64[];
+extern unsigned char D_800D1B66[];
+extern unsigned char D_800D1B68[];
+extern unsigned char D_800D2610[];
+extern unsigned char D_800D2618[];
+extern unsigned char D_800D2620[];
+extern unsigned char D_800D262E[];
+extern unsigned char D_80124D00[];
+extern unsigned char D_80124D68[];
+extern unsigned char D_80124F68[];
+extern unsigned char D_80128090[];
+extern unsigned char D_80128094[];
+extern unsigned char D_80128098[];
+extern unsigned char D_8012809C[];
+extern unsigned char D_801280A0[];
+extern unsigned char D_80128120[];
+extern unsigned char D_80128128[];
+extern unsigned char __osFlashID[];
+extern unsigned char __osFlashMsg[];
+extern unsigned char __osFlashMessageQ[];
+extern unsigned char __osFlashHandler[];
+extern unsigned char __osFlashMsgBuf[];
+extern unsigned char __osFlashVersion[];
+extern unsigned char D_81311F84[];
+extern unsigned char D_81311F8C[];
+extern unsigned char D_813120B4[];
+extern unsigned char D_813120B8[];
+extern unsigned char D_813120C4[];
+extern unsigned char D_813120C8[];
+extern unsigned char D_813120CC[];
+extern unsigned char D_813120D0[];
+extern unsigned char D_813120D4[];
+extern unsigned char D_813120E0[];
+extern unsigned char D_81312104[];
+extern unsigned char D_81312128[];
+extern unsigned char D_813122A0[];
+extern unsigned char D_813122B0[];
+extern unsigned char D_813122C0[];
+extern unsigned char D_813122C8[];
+extern unsigned char D_813122D0[];
+extern unsigned char D_813122D8[];
+extern unsigned char D_813122E0[];
+extern unsigned char D_813122E8[];
+extern unsigned char D_813122F0[];
+extern unsigned char D_81312318[];
+extern unsigned char D_81312338[];
+extern unsigned char D_81312358[];
+extern unsigned char D_81312378[];
+extern unsigned char D_81312390[];
+extern unsigned char D_81312470[];
+extern unsigned char D_813124D0[];
+extern unsigned char D_81312540[];
+extern unsigned char D_8131254C[];
+extern unsigned char D_813125F0[];
+extern unsigned char D_81312608[];
+extern unsigned char D_81312610[];
+extern unsigned char D_81312620[];
+extern unsigned char D_81312638[];
+extern unsigned char D_81312640[];
+extern unsigned char D_81312750[];
+extern unsigned char D_81312758[];
+extern unsigned char D_81312760[];
+extern unsigned char D_813127C0[];
+extern unsigned char D_813127D0[];
+extern unsigned char D_813127DC[];
+extern unsigned char D_81312880[];
+extern unsigned char D_81312888[];
+extern unsigned char D_81312890[];
+extern unsigned char D_81312898[];
+extern unsigned char D_81312924[];
+extern unsigned char D_81312944[];
+extern unsigned char D_81312948[];
+extern unsigned char D_81407870[];
+extern unsigned char D_81407874[];
+extern unsigned char D_81407894[];
+extern unsigned char D_814078D0[];
+extern unsigned char D_814078D4[];
+extern unsigned char D_814078E8[];
+extern unsigned char D_814078F0[];
+extern unsigned char D_81407950[];
+extern unsigned char D_81407968[];
+extern unsigned char D_81407A08[];
+extern unsigned char D_81407A1C[];
+extern unsigned char D_81407A2C[];
+extern unsigned char D_81407A3C[];
+extern unsigned char D_81407A5C[];
+extern unsigned char D_81407A6C[];
+extern unsigned char D_81407A70[];
+extern unsigned char D_81407A74[];
+extern unsigned char D_81407A78[];
+extern unsigned char D_81407A7C[];
+extern unsigned char D_81407A80[];
+extern unsigned char D_81407A84[];
+extern unsigned char D_81407A88[];
+extern unsigned char D_8160C0C0[];
+extern unsigned char D_8160C0F0[];
+extern unsigned char D_8160C128[];
+extern unsigned char D_8160C180[];
+extern unsigned char D_81805920[];
+extern unsigned char D_82103DB0[];
+extern unsigned char D_82103DB4[];
+extern unsigned char D_82103DC8[];
+extern unsigned char D_82103DD4[];
+extern unsigned char D_82104110[];
+extern unsigned char D_8220D6F0[];
+extern unsigned char D_8220D700[];
+extern unsigned char D_8220D708[];
+extern unsigned char D_8220D720[];
+extern unsigned char D_8220D728[];
+extern unsigned char D_8220D738[];
+extern unsigned char D_8220D740[];
+extern unsigned char D_8220D750[];
+extern unsigned char D_8220D758[];
+extern unsigned char D_82615330[];
+extern unsigned char D_8261533C[];
+extern unsigned char D_827032B8[];
+extern unsigned char D_829177C0[];
+extern unsigned char D_829177C4[];
+extern unsigned char D_829177C8[];
+extern unsigned char D_829188F8[];
+extern unsigned char D_82918900[];
+extern unsigned char D_82918980[];
+extern unsigned char D_82B08650[];
+extern unsigned char D_82B0865C[];
+extern unsigned char D_831038E0[];
+extern unsigned char D_83103908[];
+extern unsigned char D_83103924[];
+extern unsigned char D_833091F0[];
+extern unsigned char D_833091F8[];
+extern unsigned char D_833091FC[];
+extern unsigned char D_83309200[];
+extern unsigned char D_8330921C[];
+extern unsigned char D_83309220[];
+extern unsigned char D_833094D4[];
+extern unsigned char D_833094D8[];
+extern unsigned char D_83403F18[];
+extern unsigned char D_83403F1C[];
+extern unsigned char D_83403F20[];
+extern unsigned char D_83403F24[];
+extern unsigned char D_83403F2C[];
+extern unsigned char D_83F00400[];
+extern unsigned char D_8416A210[];
+extern unsigned char D_8416A214[];
+extern unsigned char D_8416A218[];
+extern unsigned char D_8418AD80[];
+extern unsigned char D_8418B780[];
+extern unsigned char D_8418B794[];
+extern unsigned char D_8418B7BC[];
+extern unsigned char D_8418B7F4[];
+extern unsigned char D_84203790[];
+extern unsigned char D_8420379C[];
+extern unsigned char D_842037A4[];
+extern unsigned char D_842037B4[];
+extern unsigned char D_842037C4[];
+extern unsigned char D_842037D4[];
+extern unsigned char D_842037E0[];
+extern unsigned char D_84203890[];
+extern unsigned char D_842038A0[];
+extern unsigned char D_842038B4[];
+extern unsigned char D_842038C0[];
+extern unsigned char D_842038EC[];
+extern unsigned char D_84203904[];
+extern unsigned char D_8420390C[];
+extern unsigned char D_84203914[];
+extern unsigned char D_84203924[];
+extern unsigned char D_84203934[];
+extern unsigned char D_84203940[];
+extern unsigned char D_8420394C[];
+extern unsigned char D_8420395C[];
+extern unsigned char D_84203964[];
+extern unsigned char D_84203974[];
+extern unsigned char D_84203988[];
+extern unsigned char D_84203994[];
+extern unsigned char D_84203998[];
+extern unsigned char D_84302A80[];
+extern unsigned char D_84302A90[];
+extern unsigned char D_84302AA4[];
+extern unsigned char D_84302AB0[];
+extern unsigned char D_84302ABC[];
+extern unsigned char D_84302AC8[];
+extern unsigned char D_84302AD4[];
+extern unsigned char D_84302AE0[];
+extern unsigned char D_84302AEC[];
+extern unsigned char D_84302AFC[];
+extern unsigned char D_84302B0C[];
+extern unsigned char D_84302B14[];
+extern unsigned char D_84302B24[];
+extern unsigned char D_84302B34[];
+extern unsigned char D_84400C40[];
+extern unsigned char D_8600D158[];
+extern unsigned char D_8600D170[];
+extern unsigned char D_8600D188[];
+extern unsigned char D_8600D198[];
+extern unsigned char D_8600D3F0[];
+extern unsigned char D_8600D400[];
+extern unsigned char D_8600D40C[];
+extern unsigned char D_8600D41C[];
+extern unsigned char D_8600D43C[];
+extern unsigned char D_8600D440[];
+extern unsigned char D_8600D4D0[];
+extern unsigned char D_8600D540[];
+extern unsigned char D_8600D5DC[];
+extern unsigned char D_8600D5F0[];
+extern unsigned char D_8600D5F4[];
+extern unsigned char D_8600D604[];
+extern unsigned char D_8600D60C[];
+extern unsigned char D_8600D61C[];
+extern unsigned char D_8600D624[];
+extern unsigned char D_8600D990[];
+extern unsigned char D_8600D9A0[];
+extern unsigned char D_8600D9B0[];
+extern unsigned char D_8600D9C0[];
+extern unsigned char D_8600D9D0[];
+extern unsigned char D_8650D130[];
+extern unsigned char D_8650D13C[];
+extern unsigned char D_8650D1B0[];
+extern unsigned char D_8650D1E0[];
+extern unsigned char D_8650D1E4[];
+extern unsigned char D_8650D1E8[];
+extern unsigned char D_8650D2E8[];
+extern unsigned char D_8650D2EC[];
+extern unsigned char D_8650D2FC[];
+extern unsigned char D_8650D30C[];
+extern unsigned char D_8650D320[];
+extern unsigned char D_8650D348[];
+extern unsigned char D_8650D3E4[];
+extern unsigned char D_8650D3F8[];
+extern unsigned char D_8650D3FC[];
+extern unsigned char D_8650D400[];
+extern unsigned char D_8650D404[];
+extern unsigned char D_8650D408[];
+extern unsigned char D_8650D420[];
+extern unsigned char D_8650D424[];
+extern unsigned char D_8650D428[];
+extern unsigned char D_8650D42C[];
+extern unsigned char D_866066F0[];
+extern unsigned char D_866066F4[];
+extern unsigned char D_8660670C[];
+extern unsigned char D_86606710[];
+extern unsigned char D_86606714[];
+extern unsigned char D_86606718[];
+extern unsigned char D_8660671C[];
+extern unsigned char D_86606720[];
+extern unsigned char D_86606724[];
+extern unsigned char D_86606728[];
+extern unsigned char D_8660672C[];
+extern unsigned char D_86606730[];
+extern unsigned char D_86606734[];
+extern unsigned char D_86606738[];
+extern unsigned char D_8660673C[];
+extern unsigned char D_86606740[];
+extern unsigned char D_86606744[];
+extern unsigned char D_86606748[];
+extern unsigned char D_8660674C[];
+extern unsigned char D_86606750[];
+extern unsigned char D_86606754[];
+extern unsigned char D_86606788[];
+extern unsigned char D_8660678C[];
+extern unsigned char D_86606790[];
+extern unsigned char D_86606798[];
+extern unsigned char D_8660679C[];
+extern unsigned char D_866067A0[];
+extern unsigned char D_866067A4[];
+extern unsigned char D_866067A8[];
+extern unsigned char D_866067E4[];
+extern unsigned char D_866067FC[];
+extern unsigned char D_86606808[];
+extern unsigned char D_8660680C[];
+extern unsigned char D_86606814[];
+extern unsigned char D_8660681C[];
+extern unsigned char D_86606824[];
+extern unsigned char D_8660682C[];
+extern unsigned char D_86606830[];
+extern unsigned char D_86606884[];
+extern unsigned char D_866068CC[];
+extern unsigned char D_8660694C[];
+extern unsigned char D_86606ACC[];
+extern unsigned char D_86606ADC[];
+extern unsigned char D_86606AFC[];
+extern unsigned char D_86606B1C[];
+extern unsigned char D_86606B20[];
+extern unsigned char D_86606B40[];
+extern unsigned char D_86606B60[];
+extern unsigned char D_86606B64[];
+extern unsigned char D_86606B80[];
+extern unsigned char D_86606BC0[];
+extern unsigned char D_86606C08[];
+extern unsigned char D_86606D24[];
+extern unsigned char D_86606DD4[];
+extern unsigned char D_86606DF4[];
+extern unsigned char D_86606E14[];
+extern unsigned char D_86606E20[];
+extern unsigned char D_86606E2C[];
+extern unsigned char D_86606E3C[];
+extern unsigned char D_86606E4C[];
+extern unsigned char D_86606E6C[];
+extern unsigned char D_86606E94[];
+extern unsigned char D_86606EB4[];
+extern unsigned char D_86606EB8[];
+extern unsigned char D_8670BDC0[];
+extern unsigned char D_8670BDC4[];
+extern unsigned char D_8670BDC8[];
+extern unsigned char D_8670BDCC[];
+extern unsigned char D_8670BDD8[];
+extern unsigned char D_8670BE6C[];
+extern unsigned char D_8670BE70[];
+extern unsigned char D_8670BE74[];
+extern unsigned char D_8670BE78[];
+extern unsigned char D_8670BE7C[];
+extern unsigned char D_8670BE80[];
+extern unsigned char D_8670BE84[];
+extern unsigned char D_8670BE88[];
+extern unsigned char D_8670BE8C[];
+extern unsigned char D_8670C04C[];
+extern unsigned char D_8670C05C[];
+extern unsigned char D_8670C060[];
+extern unsigned char D_8670C068[];
+extern unsigned char D_8670C06C[];
+extern unsigned char D_8670C070[];
+extern unsigned char D_8670C084[];
+extern unsigned char D_8670C098[];
+extern unsigned char D_8670C09C[];
+extern unsigned char D_8670C0C8[];
+extern unsigned char D_8670C0CC[];
+extern unsigned char D_8670C0D0[];
+extern unsigned char D_8670C0D4[];
+extern unsigned char D_8670C0D8[];
+extern unsigned char D_8670C0E8[];
+extern unsigned char D_8670C0F8[];
+extern unsigned char D_8670C0FC[];
+extern unsigned char D_8670C100[];
+extern unsigned char D_8670C104[];
+extern unsigned char D_8690E0B0[];
+extern unsigned char D_8690E0EC[];
+extern unsigned char D_8690E11C[];
+extern unsigned char D_8690E120[];
+extern unsigned char D_8690E124[];
+extern unsigned char D_8690E158[];
+extern unsigned char D_8690E19C[];
+extern unsigned char D_8691A300[];
+extern unsigned char D_8691A320[];
+extern unsigned char D_8691A428[];
+extern unsigned char D_87F0F600[];
+extern unsigned char D_87F0F604[];
+extern unsigned char D_87F0F608[];
+extern unsigned char D_87F0F60C[];
+extern unsigned char D_87F0F610[];
+extern unsigned char D_87F11490[];
+extern unsigned char D_87F11494[];
+extern unsigned char D_87F11498[];
+extern unsigned char D_87F1149C[];
+extern unsigned char D_87F114A0[];
+extern unsigned char D_88234390[];
+extern unsigned char D_882343B4[];
+extern unsigned char D_882343B8[];
+extern unsigned char D_882343BC[];
+extern unsigned char D_882343C8[];
+extern unsigned char D_882343CC[];
+extern unsigned char D_8850D530[];
+extern unsigned char D_88903FE0[];
+extern unsigned char D_8AB11810[];
+extern unsigned char D_8AB11838[];
+extern unsigned char D_8AB11850[];
+extern unsigned char D_8AB11868[];
+extern unsigned char D_8AB1186C[];
+extern unsigned char D_8AB118A4[];
+extern unsigned char D_8AB118BC[];
+extern unsigned char D_8AB118D4[];
+extern unsigned char D_8AB118F8[];
+extern unsigned char D_8AB11910[];
+extern unsigned char D_8AB11930[];
+extern unsigned char D_8AB11950[];
+extern unsigned char D_8AB11A00[];
+extern unsigned char D_8AB11A80[];
+extern unsigned char D_8AB11BC0[];
+extern unsigned char D_8AB11BC4[];
+extern unsigned char D_8AB11BF4[];
+extern unsigned char D_8AB11C14[];
+extern unsigned char D_8AB11C90[];
+extern unsigned char D_8AC07E50[];
+extern unsigned char D_8AC07E58[];
+extern unsigned char D_8AC07E78[];
+extern unsigned char D_8AC07E7C[];
+extern unsigned char D_8AC07E84[];
+extern unsigned char D_8AC07E9C[];
+extern unsigned char D_8AC07EBC[];
+extern unsigned char D_8AC07EC0[];
+extern unsigned char D_8AC07EC8[];
+extern unsigned char D_8AC07EFC[];
+extern unsigned char D_8AC07F00[];
+extern unsigned char D_8AC07F28[];
+extern unsigned char D_8AC07F2C[];
+extern unsigned char D_8AC07F60[];
+extern unsigned char D_8AC07F88[];
+extern unsigned char D_8AC07FBC[];
+extern unsigned char D_8AC07FF0[];
+extern unsigned char D_8AC08044[];
+extern unsigned char D_8AC08048[];
+extern unsigned char D_8AC08050[];
+extern unsigned char D_8AC08058[];
+extern unsigned char D_8AC08074[];
+extern unsigned char D_8AC08090[];
+extern unsigned char D_8AC08098[];
+extern unsigned char D_8AC080A0[];
+extern unsigned char D_8AC080A4[];
+extern unsigned char D_8AC080A8[];
+extern unsigned char D_8AC080C8[];
+extern unsigned char D_8AC080FC[];
+extern unsigned char D_8AE0840C[];
+extern unsigned char D_8AF28760[];
+extern unsigned char D_8AF28768[];
+extern unsigned char D_8AF29940[];
+extern unsigned char D_8AF2995C[];
+extern unsigned char D_8AF29978[];
+extern unsigned char D_8AF29990[];
+extern unsigned char D_8AF299AC[];
+extern unsigned char D_8AF299C8[];
+extern unsigned char D_8AF299E0[];
+extern unsigned char D_8AF29A00[];
+extern unsigned char D_8AF29A20[];
+extern unsigned char D_8AF29A40[];
+extern unsigned char D_8AF29A60[];
+extern unsigned char D_8AF29A80[];
+extern unsigned char D_8AF29AA0[];
+extern unsigned char D_8AF29AC0[];
+extern unsigned char D_8AF29AE0[];
+extern unsigned char D_8AF2A0F0[];
+extern unsigned char D_8AF2A118[];
+extern unsigned char D_8AF2A134[];
+extern unsigned char D_8AF2A144[];
+extern unsigned char D_8AF2A164[];
+extern unsigned char D_8AF2A168[];
+extern unsigned char D_8AF2A16C[];
+extern unsigned char D_8AF2A170[];
+extern unsigned char D_8AF2A198[];
+extern unsigned char D_8AF2A1C0[];
+extern unsigned char D_8AF2A1EC[];
+extern unsigned char D_8AF2A20C[];
+extern unsigned char D_8AF2A210[];
+extern unsigned char D_8AF2A22C[];
+extern unsigned char D_8AF2A24C[];
+extern unsigned char D_8AF2A268[];
+extern unsigned char D_8AF2A288[];
+extern unsigned char D_8AF2A2AC[];
+extern unsigned char D_8AF2A2C0[];
+extern unsigned char D_8AF2A2D8[];
+extern unsigned char D_8AF2A2EC[];
+extern unsigned char D_8AF2A300[];
+extern unsigned char D_8AF2A338[];
+extern unsigned char D_8AF2A378[];
+extern unsigned char D_8AF2A39C[];
+extern unsigned char D_8AF2A3B0[];
+extern unsigned char D_8AF2A3C4[];
+extern unsigned char D_8AF2A3D8[];
+extern unsigned char D_8AF2A480[];
+extern unsigned char D_8AF2A4BC[];
+extern unsigned char D_8AF2A4E4[];
+extern unsigned char D_8AF2A4F8[];
+extern unsigned char D_8AF2A514[];
+extern unsigned char D_8AF2A538[];
+extern unsigned char D_8F103900[];
+extern unsigned char D_8F103984[];
+extern unsigned char D_8F103988[];
+extern unsigned char D_8F10398C[];
+extern unsigned char D_8F103998[];
+extern unsigned char D_8F1039A4[];
+extern unsigned char D_8F1039A8[];
+extern unsigned char D_8F1039AC[];
+extern unsigned char D_8F1039B0[];
+extern unsigned char D_8F1039B4[];
+extern unsigned char D_8F1039B8[];
+extern unsigned char D_8F1039BC[];
+extern unsigned char D_8F1039C0[];
+extern unsigned char D_8F1039C4[];
+extern unsigned char D_8F1039C8[];
+extern unsigned char D_8F1039E8[];
+extern unsigned char D_8F103A04[];
+extern unsigned char D_8F103A20[];
+extern unsigned char D_8F103A28[];
+extern unsigned char D_8F103A30[];
+extern unsigned char D_8F103A48[];
+extern unsigned char D_8F103A5C[];
+extern unsigned char D_8F103A64[];
+extern unsigned char D_8F103A6C[];
+extern unsigned char D_8F103A9C[];
+extern unsigned char D_8F500980[];
+extern unsigned char D_8F50098C[];
+extern unsigned char D_8F500990[];
+extern unsigned char D_8F7022E0[];
+extern unsigned char D_8F803990[];
+extern unsigned char D_8FA01BCC[];
+extern unsigned char D_8FA01BF8[];
+extern unsigned char D_8FA01C0C[];
+extern unsigned char D_8FA01C30[];
+extern unsigned char D_8FA01C54[];
+extern unsigned char D_8FA01C78[];
+extern unsigned char D_8FA01C9C[];
+extern unsigned char D_8FA01CC0[];
+extern unsigned char D_8FA01CDC[];
+extern unsigned char D_8FB038D0[];
+extern unsigned char D_8FB038D8[];
+extern unsigned char D_8FB039E8[];
+extern unsigned char D_8FB03A38[];
+extern unsigned char D_8FB03A3C[];
+extern unsigned char D_8FB03A4C[];
+extern unsigned char D_8FB03A54[];
+extern unsigned char D_8FB03A5C[];
+extern unsigned char D_8FB03A64[];
+extern unsigned char D_8FB03A6C[];
+extern unsigned char D_8FB03A70[];
+extern unsigned char D_8FB03A74[];
+extern unsigned char D_8FB03A7C[];
+extern unsigned char D_8FB03A80[];
+extern unsigned char D_8FB03A84[];
+extern unsigned char D_8FB03A88[];
+extern unsigned char D_8FB03A8C[];
+extern unsigned char D_8FB03A90[];
+extern unsigned char D_8FB03A94[];
+extern unsigned char D_8FB03A9C[];
+extern unsigned char D_8FB03AA0[];
+extern unsigned char D_8FB03AA8[];
+extern unsigned char D_8FB03AAC[];
+extern unsigned char D_8FB03AB0[];
+extern unsigned char D_8FB03AB4[];
+extern unsigned char D_8FB03ABC[];
+extern unsigned char D_8FB03AC0[];
+extern unsigned char D_8FB03AC4[];
+extern unsigned char D_8FB03AC8[];
+extern unsigned char D_8FB03ACC[];
+extern unsigned char D_8FB03AD0[];
+extern unsigned char D_8FB03AD8[];
+extern unsigned char D_8FB03ADC[];
+extern unsigned char D_8FB03AE4[];
+extern unsigned char D_8FB03AE8[];
+extern unsigned char D_8FB03AEC[];
+extern unsigned char D_8FB03AF0[];
+extern unsigned char D_8FB03AF8[];
+extern unsigned char D_8FB03AFC[];
+extern unsigned char D_8FB03B04[];
+extern unsigned char D_8FB03B08[];
+extern unsigned char D_8FB03B10[];
+extern unsigned char D_8FB03B14[];
+extern unsigned char D_8FB03B18[];
+extern unsigned char D_8FB03B1C[];
+extern unsigned char D_8FB03B24[];
+extern unsigned char D_8FB03B28[];
+extern unsigned char D_8FB03B2C[];
+
+const LiftFunc gLiftHostData[] = {
+    { 0x80087200, (void*)D_80087200 },
+    { 0x80087E30, (void*)D_80087E30 },
+    { 0x80087E34, (void*)D_80087E34 },
+    { 0x8008FA70, (void*)D_8008FA70 },
+    { 0x8008FA74, (void*)D_8008FA74 },
+    { 0x8008FA78, (void*)D_8008FA78 },
+    { 0x8008FA80, (void*)D_8008FA80 },
+    { 0x8008FA84, (void*)D_8008FA84 },
+    { 0x80097150, (void*)D_80097150 },
+    { 0x800971F0, (void*)D_800971F0 },
+    { 0x800971F4, (void*)D_800971F4 },
+    { 0x800971F8, (void*)D_800971F8 },
+    { 0x800971FC, (void*)D_800971FC },
+    { 0x80097200, (void*)D_80097200 },
+    { 0x800A1DC4, (void*)D_800A1DC4 },
+    { 0x800A1DD0, (void*)D_800A1DD0 },
+    { 0x800A3990, (void*)D_800A3990 },
+    { 0x800A5090, (void*)D_800A5090 },
+    { 0x800A5150, (void*)D_800A5150 },
+    { 0x800A5154, (void*)D_800A5154 },
+    { 0x800A5160, (void*)D_800A5160 },
+    { 0x800A5900, (void*)D_800A5900 },
+    { 0x800A593C, (void*)D_800A593C },
+    { 0x800A5944, (void*)D_800A5944 },
+    { 0x800A5948, (void*)D_800A5948 },
+    { 0x800A594C, (void*)D_800A594C },
+    { 0x800A5958, (void*)D_800A5958 },
+    { 0x800A595C, (void*)D_800A595C },
+    { 0x800A7E80, (void*)entry_bss },
+    { 0x800A8280, (void*)gIdleThread },
+    { 0x800A8430, (void*)main_unk_bss1 },
+    { 0x800A8830, (void*)pThreads },
+    { 0x800A89E0, (void*)main_unk_bss2 },
+    { 0x800AA9E0, (void*)leoDiskID },
+    { 0x800CE060, (void*)D_800CE060 },
+    { 0x800D0554, (void*)D_800D0554 },
+    { 0x800D1A90, (void*)gAudioCommandQueue },
+    { 0x800D1AB8, (void*)gAudioQueuedState },
+    { 0x800D1AD8, (void*)gAudioRecentSoundHistory },
+    { 0x800D1B38, (void*)gAudioHistorySelection },
+    { 0x800D1B40, (void*)D_800D1B40 },
+    { 0x800D1B64, (void*)D_800D1B64 },
+    { 0x800D1B66, (void*)D_800D1B66 },
+    { 0x800D1B68, (void*)D_800D1B68 },
+    { 0x800D2610, (void*)D_800D2610 },
+    { 0x800D2618, (void*)D_800D2618 },
+    { 0x800D2620, (void*)D_800D2620 },
+    { 0x800D262E, (void*)D_800D262E },
+    { 0x80124D00, (void*)D_80124D00 },
+    { 0x80124D68, (void*)D_80124D68 },
+    { 0x80124F68, (void*)D_80124F68 },
+    { 0x80128090, (void*)D_80128090 },
+    { 0x80128094, (void*)D_80128094 },
+    { 0x80128098, (void*)D_80128098 },
+    { 0x8012809C, (void*)D_8012809C },
+    { 0x801280A0, (void*)D_801280A0 },
+    { 0x80128120, (void*)D_80128120 },
+    { 0x80128128, (void*)D_80128128 },
+    { 0x8012C4C0, (void*)__osFlashID },
+    { 0x8012C4D0, (void*)__osFlashMsg },
+    { 0x8012C4E8, (void*)__osFlashMessageQ },
+    { 0x8012C500, (void*)__osFlashHandler },
+    { 0x8012C574, (void*)__osFlashMsgBuf },
+    { 0x8012C578, (void*)__osFlashVersion },
+    { 0x81311F84, (void*)D_81311F84 },
+    { 0x81311F8C, (void*)D_81311F8C },
+    { 0x813120B4, (void*)D_813120B4 },
+    { 0x813120B8, (void*)D_813120B8 },
+    { 0x813120C4, (void*)D_813120C4 },
+    { 0x813120C8, (void*)D_813120C8 },
+    { 0x813120CC, (void*)D_813120CC },
+    { 0x813120D0, (void*)D_813120D0 },
+    { 0x813120D4, (void*)D_813120D4 },
+    { 0x813120E0, (void*)D_813120E0 },
+    { 0x81312104, (void*)D_81312104 },
+    { 0x81312128, (void*)D_81312128 },
+    { 0x813122A0, (void*)D_813122A0 },
+    { 0x813122B0, (void*)D_813122B0 },
+    { 0x813122C0, (void*)D_813122C0 },
+    { 0x813122C8, (void*)D_813122C8 },
+    { 0x813122D0, (void*)D_813122D0 },
+    { 0x813122D8, (void*)D_813122D8 },
+    { 0x813122E0, (void*)D_813122E0 },
+    { 0x813122E8, (void*)D_813122E8 },
+    { 0x813122F0, (void*)D_813122F0 },
+    { 0x81312318, (void*)D_81312318 },
+    { 0x81312338, (void*)D_81312338 },
+    { 0x81312358, (void*)D_81312358 },
+    { 0x81312378, (void*)D_81312378 },
+    { 0x81312390, (void*)D_81312390 },
+    { 0x81312470, (void*)D_81312470 },
+    { 0x813124D0, (void*)D_813124D0 },
+    { 0x81312540, (void*)D_81312540 },
+    { 0x8131254C, (void*)D_8131254C },
+    { 0x813125F0, (void*)D_813125F0 },
+    { 0x81312608, (void*)D_81312608 },
+    { 0x81312610, (void*)D_81312610 },
+    { 0x81312620, (void*)D_81312620 },
+    { 0x81312638, (void*)D_81312638 },
+    { 0x81312640, (void*)D_81312640 },
+    { 0x81312750, (void*)D_81312750 },
+    { 0x81312758, (void*)D_81312758 },
+    { 0x81312760, (void*)D_81312760 },
+    { 0x813127C0, (void*)D_813127C0 },
+    { 0x813127D0, (void*)D_813127D0 },
+    { 0x813127DC, (void*)D_813127DC },
+    { 0x81312880, (void*)D_81312880 },
+    { 0x81312888, (void*)D_81312888 },
+    { 0x81312890, (void*)D_81312890 },
+    { 0x81312898, (void*)D_81312898 },
+    { 0x81312924, (void*)D_81312924 },
+    { 0x81312944, (void*)D_81312944 },
+    { 0x81312948, (void*)D_81312948 },
+    { 0x81407870, (void*)D_81407870 },
+    { 0x81407874, (void*)D_81407874 },
+    { 0x81407894, (void*)D_81407894 },
+    { 0x814078D0, (void*)D_814078D0 },
+    { 0x814078D4, (void*)D_814078D4 },
+    { 0x814078E8, (void*)D_814078E8 },
+    { 0x814078F0, (void*)D_814078F0 },
+    { 0x81407950, (void*)D_81407950 },
+    { 0x81407968, (void*)D_81407968 },
+    { 0x81407A08, (void*)D_81407A08 },
+    { 0x81407A1C, (void*)D_81407A1C },
+    { 0x81407A2C, (void*)D_81407A2C },
+    { 0x81407A3C, (void*)D_81407A3C },
+    { 0x81407A5C, (void*)D_81407A5C },
+    { 0x81407A6C, (void*)D_81407A6C },
+    { 0x81407A70, (void*)D_81407A70 },
+    { 0x81407A74, (void*)D_81407A74 },
+    { 0x81407A78, (void*)D_81407A78 },
+    { 0x81407A7C, (void*)D_81407A7C },
+    { 0x81407A80, (void*)D_81407A80 },
+    { 0x81407A84, (void*)D_81407A84 },
+    { 0x81407A88, (void*)D_81407A88 },
+    { 0x8160C0C0, (void*)D_8160C0C0 },
+    { 0x8160C0F0, (void*)D_8160C0F0 },
+    { 0x8160C128, (void*)D_8160C128 },
+    { 0x8160C180, (void*)D_8160C180 },
+    { 0x81805920, (void*)D_81805920 },
+    { 0x82103DB0, (void*)D_82103DB0 },
+    { 0x82103DB4, (void*)D_82103DB4 },
+    { 0x82103DC8, (void*)D_82103DC8 },
+    { 0x82103DD4, (void*)D_82103DD4 },
+    { 0x82104110, (void*)D_82104110 },
+    { 0x8220D6F0, (void*)D_8220D6F0 },
+    { 0x8220D700, (void*)D_8220D700 },
+    { 0x8220D708, (void*)D_8220D708 },
+    { 0x8220D720, (void*)D_8220D720 },
+    { 0x8220D728, (void*)D_8220D728 },
+    { 0x8220D738, (void*)D_8220D738 },
+    { 0x8220D740, (void*)D_8220D740 },
+    { 0x8220D750, (void*)D_8220D750 },
+    { 0x8220D758, (void*)D_8220D758 },
+    { 0x82615330, (void*)D_82615330 },
+    { 0x8261533C, (void*)D_8261533C },
+    { 0x827032B8, (void*)D_827032B8 },
+    { 0x829177C0, (void*)D_829177C0 },
+    { 0x829177C4, (void*)D_829177C4 },
+    { 0x829177C8, (void*)D_829177C8 },
+    { 0x829188F8, (void*)D_829188F8 },
+    { 0x82918900, (void*)D_82918900 },
+    { 0x82918980, (void*)D_82918980 },
+    { 0x82B08650, (void*)D_82B08650 },
+    { 0x82B0865C, (void*)D_82B0865C },
+    { 0x831038E0, (void*)D_831038E0 },
+    { 0x83103908, (void*)D_83103908 },
+    { 0x83103924, (void*)D_83103924 },
+    { 0x833091F0, (void*)D_833091F0 },
+    { 0x833091F8, (void*)D_833091F8 },
+    { 0x833091FC, (void*)D_833091FC },
+    { 0x83309200, (void*)D_83309200 },
+    { 0x8330921C, (void*)D_8330921C },
+    { 0x83309220, (void*)D_83309220 },
+    { 0x833094D4, (void*)D_833094D4 },
+    { 0x833094D8, (void*)D_833094D8 },
+    { 0x83403F18, (void*)D_83403F18 },
+    { 0x83403F1C, (void*)D_83403F1C },
+    { 0x83403F20, (void*)D_83403F20 },
+    { 0x83403F24, (void*)D_83403F24 },
+    { 0x83403F2C, (void*)D_83403F2C },
+    { 0x83F00400, (void*)D_83F00400 },
+    { 0x8416A210, (void*)D_8416A210 },
+    { 0x8416A214, (void*)D_8416A214 },
+    { 0x8416A218, (void*)D_8416A218 },
+    { 0x8418AD80, (void*)D_8418AD80 },
+    { 0x8418B780, (void*)D_8418B780 },
+    { 0x8418B794, (void*)D_8418B794 },
+    { 0x8418B7BC, (void*)D_8418B7BC },
+    { 0x8418B7F4, (void*)D_8418B7F4 },
+    { 0x84203790, (void*)D_84203790 },
+    { 0x8420379C, (void*)D_8420379C },
+    { 0x842037A4, (void*)D_842037A4 },
+    { 0x842037B4, (void*)D_842037B4 },
+    { 0x842037C4, (void*)D_842037C4 },
+    { 0x842037D4, (void*)D_842037D4 },
+    { 0x842037E0, (void*)D_842037E0 },
+    { 0x84203890, (void*)D_84203890 },
+    { 0x842038A0, (void*)D_842038A0 },
+    { 0x842038B4, (void*)D_842038B4 },
+    { 0x842038C0, (void*)D_842038C0 },
+    { 0x842038EC, (void*)D_842038EC },
+    { 0x84203904, (void*)D_84203904 },
+    { 0x8420390C, (void*)D_8420390C },
+    { 0x84203914, (void*)D_84203914 },
+    { 0x84203924, (void*)D_84203924 },
+    { 0x84203934, (void*)D_84203934 },
+    { 0x84203940, (void*)D_84203940 },
+    { 0x8420394C, (void*)D_8420394C },
+    { 0x8420395C, (void*)D_8420395C },
+    { 0x84203964, (void*)D_84203964 },
+    { 0x84203974, (void*)D_84203974 },
+    { 0x84203988, (void*)D_84203988 },
+    { 0x84203994, (void*)D_84203994 },
+    { 0x84203998, (void*)D_84203998 },
+    { 0x84302A80, (void*)D_84302A80 },
+    { 0x84302A90, (void*)D_84302A90 },
+    { 0x84302AA4, (void*)D_84302AA4 },
+    { 0x84302AB0, (void*)D_84302AB0 },
+    { 0x84302ABC, (void*)D_84302ABC },
+    { 0x84302AC8, (void*)D_84302AC8 },
+    { 0x84302AD4, (void*)D_84302AD4 },
+    { 0x84302AE0, (void*)D_84302AE0 },
+    { 0x84302AEC, (void*)D_84302AEC },
+    { 0x84302AFC, (void*)D_84302AFC },
+    { 0x84302B0C, (void*)D_84302B0C },
+    { 0x84302B14, (void*)D_84302B14 },
+    { 0x84302B24, (void*)D_84302B24 },
+    { 0x84302B34, (void*)D_84302B34 },
+    { 0x84400C40, (void*)D_84400C40 },
+    { 0x8600D158, (void*)D_8600D158 },
+    { 0x8600D170, (void*)D_8600D170 },
+    { 0x8600D188, (void*)D_8600D188 },
+    { 0x8600D198, (void*)D_8600D198 },
+    { 0x8600D3F0, (void*)D_8600D3F0 },
+    { 0x8600D400, (void*)D_8600D400 },
+    { 0x8600D40C, (void*)D_8600D40C },
+    { 0x8600D41C, (void*)D_8600D41C },
+    { 0x8600D43C, (void*)D_8600D43C },
+    { 0x8600D440, (void*)D_8600D440 },
+    { 0x8600D4D0, (void*)D_8600D4D0 },
+    { 0x8600D540, (void*)D_8600D540 },
+    { 0x8600D5DC, (void*)D_8600D5DC },
+    { 0x8600D5F0, (void*)D_8600D5F0 },
+    { 0x8600D5F4, (void*)D_8600D5F4 },
+    { 0x8600D604, (void*)D_8600D604 },
+    { 0x8600D60C, (void*)D_8600D60C },
+    { 0x8600D61C, (void*)D_8600D61C },
+    { 0x8600D624, (void*)D_8600D624 },
+    { 0x8600D990, (void*)D_8600D990 },
+    { 0x8600D9A0, (void*)D_8600D9A0 },
+    { 0x8600D9B0, (void*)D_8600D9B0 },
+    { 0x8600D9C0, (void*)D_8600D9C0 },
+    { 0x8600D9D0, (void*)D_8600D9D0 },
+    { 0x8650D130, (void*)D_8650D130 },
+    { 0x8650D13C, (void*)D_8650D13C },
+    { 0x8650D1B0, (void*)D_8650D1B0 },
+    { 0x8650D1E0, (void*)D_8650D1E0 },
+    { 0x8650D1E4, (void*)D_8650D1E4 },
+    { 0x8650D1E8, (void*)D_8650D1E8 },
+    { 0x8650D2E8, (void*)D_8650D2E8 },
+    { 0x8650D2EC, (void*)D_8650D2EC },
+    { 0x8650D2FC, (void*)D_8650D2FC },
+    { 0x8650D30C, (void*)D_8650D30C },
+    { 0x8650D320, (void*)D_8650D320 },
+    { 0x8650D348, (void*)D_8650D348 },
+    { 0x8650D3E4, (void*)D_8650D3E4 },
+    { 0x8650D3F8, (void*)D_8650D3F8 },
+    { 0x8650D3FC, (void*)D_8650D3FC },
+    { 0x8650D400, (void*)D_8650D400 },
+    { 0x8650D404, (void*)D_8650D404 },
+    { 0x8650D408, (void*)D_8650D408 },
+    { 0x8650D420, (void*)D_8650D420 },
+    { 0x8650D424, (void*)D_8650D424 },
+    { 0x8650D428, (void*)D_8650D428 },
+    { 0x8650D42C, (void*)D_8650D42C },
+    { 0x866066F0, (void*)D_866066F0 },
+    { 0x866066F4, (void*)D_866066F4 },
+    { 0x8660670C, (void*)D_8660670C },
+    { 0x86606710, (void*)D_86606710 },
+    { 0x86606714, (void*)D_86606714 },
+    { 0x86606718, (void*)D_86606718 },
+    { 0x8660671C, (void*)D_8660671C },
+    { 0x86606720, (void*)D_86606720 },
+    { 0x86606724, (void*)D_86606724 },
+    { 0x86606728, (void*)D_86606728 },
+    { 0x8660672C, (void*)D_8660672C },
+    { 0x86606730, (void*)D_86606730 },
+    { 0x86606734, (void*)D_86606734 },
+    { 0x86606738, (void*)D_86606738 },
+    { 0x8660673C, (void*)D_8660673C },
+    { 0x86606740, (void*)D_86606740 },
+    { 0x86606744, (void*)D_86606744 },
+    { 0x86606748, (void*)D_86606748 },
+    { 0x8660674C, (void*)D_8660674C },
+    { 0x86606750, (void*)D_86606750 },
+    { 0x86606754, (void*)D_86606754 },
+    { 0x86606788, (void*)D_86606788 },
+    { 0x8660678C, (void*)D_8660678C },
+    { 0x86606790, (void*)D_86606790 },
+    { 0x86606798, (void*)D_86606798 },
+    { 0x8660679C, (void*)D_8660679C },
+    { 0x866067A0, (void*)D_866067A0 },
+    { 0x866067A4, (void*)D_866067A4 },
+    { 0x866067A8, (void*)D_866067A8 },
+    { 0x866067E4, (void*)D_866067E4 },
+    { 0x866067FC, (void*)D_866067FC },
+    { 0x86606808, (void*)D_86606808 },
+    { 0x8660680C, (void*)D_8660680C },
+    { 0x86606814, (void*)D_86606814 },
+    { 0x8660681C, (void*)D_8660681C },
+    { 0x86606824, (void*)D_86606824 },
+    { 0x8660682C, (void*)D_8660682C },
+    { 0x86606830, (void*)D_86606830 },
+    { 0x86606884, (void*)D_86606884 },
+    { 0x866068CC, (void*)D_866068CC },
+    { 0x8660694C, (void*)D_8660694C },
+    { 0x86606ACC, (void*)D_86606ACC },
+    { 0x86606ADC, (void*)D_86606ADC },
+    { 0x86606AFC, (void*)D_86606AFC },
+    { 0x86606B1C, (void*)D_86606B1C },
+    { 0x86606B20, (void*)D_86606B20 },
+    { 0x86606B40, (void*)D_86606B40 },
+    { 0x86606B60, (void*)D_86606B60 },
+    { 0x86606B64, (void*)D_86606B64 },
+    { 0x86606B80, (void*)D_86606B80 },
+    { 0x86606BC0, (void*)D_86606BC0 },
+    { 0x86606C08, (void*)D_86606C08 },
+    { 0x86606D24, (void*)D_86606D24 },
+    { 0x86606DD4, (void*)D_86606DD4 },
+    { 0x86606DF4, (void*)D_86606DF4 },
+    { 0x86606E14, (void*)D_86606E14 },
+    { 0x86606E20, (void*)D_86606E20 },
+    { 0x86606E2C, (void*)D_86606E2C },
+    { 0x86606E3C, (void*)D_86606E3C },
+    { 0x86606E4C, (void*)D_86606E4C },
+    { 0x86606E6C, (void*)D_86606E6C },
+    { 0x86606E94, (void*)D_86606E94 },
+    { 0x86606EB4, (void*)D_86606EB4 },
+    { 0x86606EB8, (void*)D_86606EB8 },
+    { 0x8670BDC0, (void*)D_8670BDC0 },
+    { 0x8670BDC4, (void*)D_8670BDC4 },
+    { 0x8670BDC8, (void*)D_8670BDC8 },
+    { 0x8670BDCC, (void*)D_8670BDCC },
+    { 0x8670BDD8, (void*)D_8670BDD8 },
+    { 0x8670BE6C, (void*)D_8670BE6C },
+    { 0x8670BE70, (void*)D_8670BE70 },
+    { 0x8670BE74, (void*)D_8670BE74 },
+    { 0x8670BE78, (void*)D_8670BE78 },
+    { 0x8670BE7C, (void*)D_8670BE7C },
+    { 0x8670BE80, (void*)D_8670BE80 },
+    { 0x8670BE84, (void*)D_8670BE84 },
+    { 0x8670BE88, (void*)D_8670BE88 },
+    { 0x8670BE8C, (void*)D_8670BE8C },
+    { 0x8670C04C, (void*)D_8670C04C },
+    { 0x8670C05C, (void*)D_8670C05C },
+    { 0x8670C060, (void*)D_8670C060 },
+    { 0x8670C068, (void*)D_8670C068 },
+    { 0x8670C06C, (void*)D_8670C06C },
+    { 0x8670C070, (void*)D_8670C070 },
+    { 0x8670C084, (void*)D_8670C084 },
+    { 0x8670C098, (void*)D_8670C098 },
+    { 0x8670C09C, (void*)D_8670C09C },
+    { 0x8670C0C8, (void*)D_8670C0C8 },
+    { 0x8670C0CC, (void*)D_8670C0CC },
+    { 0x8670C0D0, (void*)D_8670C0D0 },
+    { 0x8670C0D4, (void*)D_8670C0D4 },
+    { 0x8670C0D8, (void*)D_8670C0D8 },
+    { 0x8670C0E8, (void*)D_8670C0E8 },
+    { 0x8670C0F8, (void*)D_8670C0F8 },
+    { 0x8670C0FC, (void*)D_8670C0FC },
+    { 0x8670C100, (void*)D_8670C100 },
+    { 0x8670C104, (void*)D_8670C104 },
+    { 0x8690E0B0, (void*)D_8690E0B0 },
+    { 0x8690E0EC, (void*)D_8690E0EC },
+    { 0x8690E11C, (void*)D_8690E11C },
+    { 0x8690E120, (void*)D_8690E120 },
+    { 0x8690E124, (void*)D_8690E124 },
+    { 0x8690E158, (void*)D_8690E158 },
+    { 0x8690E19C, (void*)D_8690E19C },
+    { 0x8691A300, (void*)D_8691A300 },
+    { 0x8691A320, (void*)D_8691A320 },
+    { 0x8691A428, (void*)D_8691A428 },
+    { 0x87F0F600, (void*)D_87F0F600 },
+    { 0x87F0F604, (void*)D_87F0F604 },
+    { 0x87F0F608, (void*)D_87F0F608 },
+    { 0x87F0F60C, (void*)D_87F0F60C },
+    { 0x87F0F610, (void*)D_87F0F610 },
+    { 0x87F11490, (void*)D_87F11490 },
+    { 0x87F11494, (void*)D_87F11494 },
+    { 0x87F11498, (void*)D_87F11498 },
+    { 0x87F1149C, (void*)D_87F1149C },
+    { 0x87F114A0, (void*)D_87F114A0 },
+    { 0x88234390, (void*)D_88234390 },
+    { 0x882343B4, (void*)D_882343B4 },
+    { 0x882343B8, (void*)D_882343B8 },
+    { 0x882343BC, (void*)D_882343BC },
+    { 0x882343C8, (void*)D_882343C8 },
+    { 0x882343CC, (void*)D_882343CC },
+    { 0x8850D530, (void*)D_8850D530 },
+    { 0x88903FE0, (void*)D_88903FE0 },
+    { 0x8AB11810, (void*)D_8AB11810 },
+    { 0x8AB11838, (void*)D_8AB11838 },
+    { 0x8AB11850, (void*)D_8AB11850 },
+    { 0x8AB11868, (void*)D_8AB11868 },
+    { 0x8AB1186C, (void*)D_8AB1186C },
+    { 0x8AB118A4, (void*)D_8AB118A4 },
+    { 0x8AB118BC, (void*)D_8AB118BC },
+    { 0x8AB118D4, (void*)D_8AB118D4 },
+    { 0x8AB118F8, (void*)D_8AB118F8 },
+    { 0x8AB11910, (void*)D_8AB11910 },
+    { 0x8AB11930, (void*)D_8AB11930 },
+    { 0x8AB11950, (void*)D_8AB11950 },
+    { 0x8AB11A00, (void*)D_8AB11A00 },
+    { 0x8AB11A80, (void*)D_8AB11A80 },
+    { 0x8AB11BC0, (void*)D_8AB11BC0 },
+    { 0x8AB11BC4, (void*)D_8AB11BC4 },
+    { 0x8AB11BF4, (void*)D_8AB11BF4 },
+    { 0x8AB11C14, (void*)D_8AB11C14 },
+    { 0x8AB11C90, (void*)D_8AB11C90 },
+    { 0x8AC07E50, (void*)D_8AC07E50 },
+    { 0x8AC07E58, (void*)D_8AC07E58 },
+    { 0x8AC07E78, (void*)D_8AC07E78 },
+    { 0x8AC07E7C, (void*)D_8AC07E7C },
+    { 0x8AC07E84, (void*)D_8AC07E84 },
+    { 0x8AC07E9C, (void*)D_8AC07E9C },
+    { 0x8AC07EBC, (void*)D_8AC07EBC },
+    { 0x8AC07EC0, (void*)D_8AC07EC0 },
+    { 0x8AC07EC8, (void*)D_8AC07EC8 },
+    { 0x8AC07EFC, (void*)D_8AC07EFC },
+    { 0x8AC07F00, (void*)D_8AC07F00 },
+    { 0x8AC07F28, (void*)D_8AC07F28 },
+    { 0x8AC07F2C, (void*)D_8AC07F2C },
+    { 0x8AC07F60, (void*)D_8AC07F60 },
+    { 0x8AC07F88, (void*)D_8AC07F88 },
+    { 0x8AC07FBC, (void*)D_8AC07FBC },
+    { 0x8AC07FF0, (void*)D_8AC07FF0 },
+    { 0x8AC08044, (void*)D_8AC08044 },
+    { 0x8AC08048, (void*)D_8AC08048 },
+    { 0x8AC08050, (void*)D_8AC08050 },
+    { 0x8AC08058, (void*)D_8AC08058 },
+    { 0x8AC08074, (void*)D_8AC08074 },
+    { 0x8AC08090, (void*)D_8AC08090 },
+    { 0x8AC08098, (void*)D_8AC08098 },
+    { 0x8AC080A0, (void*)D_8AC080A0 },
+    { 0x8AC080A4, (void*)D_8AC080A4 },
+    { 0x8AC080A8, (void*)D_8AC080A8 },
+    { 0x8AC080C8, (void*)D_8AC080C8 },
+    { 0x8AC080FC, (void*)D_8AC080FC },
+    { 0x8AE0840C, (void*)D_8AE0840C },
+    { 0x8AF28760, (void*)D_8AF28760 },
+    { 0x8AF28768, (void*)D_8AF28768 },
+    { 0x8AF29940, (void*)D_8AF29940 },
+    { 0x8AF2995C, (void*)D_8AF2995C },
+    { 0x8AF29978, (void*)D_8AF29978 },
+    { 0x8AF29990, (void*)D_8AF29990 },
+    { 0x8AF299AC, (void*)D_8AF299AC },
+    { 0x8AF299C8, (void*)D_8AF299C8 },
+    { 0x8AF299E0, (void*)D_8AF299E0 },
+    { 0x8AF29A00, (void*)D_8AF29A00 },
+    { 0x8AF29A20, (void*)D_8AF29A20 },
+    { 0x8AF29A40, (void*)D_8AF29A40 },
+    { 0x8AF29A60, (void*)D_8AF29A60 },
+    { 0x8AF29A80, (void*)D_8AF29A80 },
+    { 0x8AF29AA0, (void*)D_8AF29AA0 },
+    { 0x8AF29AC0, (void*)D_8AF29AC0 },
+    { 0x8AF29AE0, (void*)D_8AF29AE0 },
+    { 0x8AF2A0F0, (void*)D_8AF2A0F0 },
+    { 0x8AF2A118, (void*)D_8AF2A118 },
+    { 0x8AF2A134, (void*)D_8AF2A134 },
+    { 0x8AF2A144, (void*)D_8AF2A144 },
+    { 0x8AF2A164, (void*)D_8AF2A164 },
+    { 0x8AF2A168, (void*)D_8AF2A168 },
+    { 0x8AF2A16C, (void*)D_8AF2A16C },
+    { 0x8AF2A170, (void*)D_8AF2A170 },
+    { 0x8AF2A198, (void*)D_8AF2A198 },
+    { 0x8AF2A1C0, (void*)D_8AF2A1C0 },
+    { 0x8AF2A1EC, (void*)D_8AF2A1EC },
+    { 0x8AF2A20C, (void*)D_8AF2A20C },
+    { 0x8AF2A210, (void*)D_8AF2A210 },
+    { 0x8AF2A22C, (void*)D_8AF2A22C },
+    { 0x8AF2A24C, (void*)D_8AF2A24C },
+    { 0x8AF2A268, (void*)D_8AF2A268 },
+    { 0x8AF2A288, (void*)D_8AF2A288 },
+    { 0x8AF2A2AC, (void*)D_8AF2A2AC },
+    { 0x8AF2A2C0, (void*)D_8AF2A2C0 },
+    { 0x8AF2A2D8, (void*)D_8AF2A2D8 },
+    { 0x8AF2A2EC, (void*)D_8AF2A2EC },
+    { 0x8AF2A300, (void*)D_8AF2A300 },
+    { 0x8AF2A338, (void*)D_8AF2A338 },
+    { 0x8AF2A378, (void*)D_8AF2A378 },
+    { 0x8AF2A39C, (void*)D_8AF2A39C },
+    { 0x8AF2A3B0, (void*)D_8AF2A3B0 },
+    { 0x8AF2A3C4, (void*)D_8AF2A3C4 },
+    { 0x8AF2A3D8, (void*)D_8AF2A3D8 },
+    { 0x8AF2A480, (void*)D_8AF2A480 },
+    { 0x8AF2A4BC, (void*)D_8AF2A4BC },
+    { 0x8AF2A4E4, (void*)D_8AF2A4E4 },
+    { 0x8AF2A4F8, (void*)D_8AF2A4F8 },
+    { 0x8AF2A514, (void*)D_8AF2A514 },
+    { 0x8AF2A538, (void*)D_8AF2A538 },
+    { 0x8F103900, (void*)D_8F103900 },
+    { 0x8F103984, (void*)D_8F103984 },
+    { 0x8F103988, (void*)D_8F103988 },
+    { 0x8F10398C, (void*)D_8F10398C },
+    { 0x8F103998, (void*)D_8F103998 },
+    { 0x8F1039A4, (void*)D_8F1039A4 },
+    { 0x8F1039A8, (void*)D_8F1039A8 },
+    { 0x8F1039AC, (void*)D_8F1039AC },
+    { 0x8F1039B0, (void*)D_8F1039B0 },
+    { 0x8F1039B4, (void*)D_8F1039B4 },
+    { 0x8F1039B8, (void*)D_8F1039B8 },
+    { 0x8F1039BC, (void*)D_8F1039BC },
+    { 0x8F1039C0, (void*)D_8F1039C0 },
+    { 0x8F1039C4, (void*)D_8F1039C4 },
+    { 0x8F1039C8, (void*)D_8F1039C8 },
+    { 0x8F1039E8, (void*)D_8F1039E8 },
+    { 0x8F103A04, (void*)D_8F103A04 },
+    { 0x8F103A20, (void*)D_8F103A20 },
+    { 0x8F103A28, (void*)D_8F103A28 },
+    { 0x8F103A30, (void*)D_8F103A30 },
+    { 0x8F103A48, (void*)D_8F103A48 },
+    { 0x8F103A5C, (void*)D_8F103A5C },
+    { 0x8F103A64, (void*)D_8F103A64 },
+    { 0x8F103A6C, (void*)D_8F103A6C },
+    { 0x8F103A9C, (void*)D_8F103A9C },
+    { 0x8F500980, (void*)D_8F500980 },
+    { 0x8F50098C, (void*)D_8F50098C },
+    { 0x8F500990, (void*)D_8F500990 },
+    { 0x8F7022E0, (void*)D_8F7022E0 },
+    { 0x8F803990, (void*)D_8F803990 },
+    { 0x8FA01BCC, (void*)D_8FA01BCC },
+    { 0x8FA01BF8, (void*)D_8FA01BF8 },
+    { 0x8FA01C0C, (void*)D_8FA01C0C },
+    { 0x8FA01C30, (void*)D_8FA01C30 },
+    { 0x8FA01C54, (void*)D_8FA01C54 },
+    { 0x8FA01C78, (void*)D_8FA01C78 },
+    { 0x8FA01C9C, (void*)D_8FA01C9C },
+    { 0x8FA01CC0, (void*)D_8FA01CC0 },
+    { 0x8FA01CDC, (void*)D_8FA01CDC },
+    { 0x8FB038D0, (void*)D_8FB038D0 },
+    { 0x8FB038D8, (void*)D_8FB038D8 },
+    { 0x8FB039E8, (void*)D_8FB039E8 },
+    { 0x8FB03A38, (void*)D_8FB03A38 },
+    { 0x8FB03A3C, (void*)D_8FB03A3C },
+    { 0x8FB03A4C, (void*)D_8FB03A4C },
+    { 0x8FB03A54, (void*)D_8FB03A54 },
+    { 0x8FB03A5C, (void*)D_8FB03A5C },
+    { 0x8FB03A64, (void*)D_8FB03A64 },
+    { 0x8FB03A6C, (void*)D_8FB03A6C },
+    { 0x8FB03A70, (void*)D_8FB03A70 },
+    { 0x8FB03A74, (void*)D_8FB03A74 },
+    { 0x8FB03A7C, (void*)D_8FB03A7C },
+    { 0x8FB03A80, (void*)D_8FB03A80 },
+    { 0x8FB03A84, (void*)D_8FB03A84 },
+    { 0x8FB03A88, (void*)D_8FB03A88 },
+    { 0x8FB03A8C, (void*)D_8FB03A8C },
+    { 0x8FB03A90, (void*)D_8FB03A90 },
+    { 0x8FB03A94, (void*)D_8FB03A94 },
+    { 0x8FB03A9C, (void*)D_8FB03A9C },
+    { 0x8FB03AA0, (void*)D_8FB03AA0 },
+    { 0x8FB03AA8, (void*)D_8FB03AA8 },
+    { 0x8FB03AAC, (void*)D_8FB03AAC },
+    { 0x8FB03AB0, (void*)D_8FB03AB0 },
+    { 0x8FB03AB4, (void*)D_8FB03AB4 },
+    { 0x8FB03ABC, (void*)D_8FB03ABC },
+    { 0x8FB03AC0, (void*)D_8FB03AC0 },
+    { 0x8FB03AC4, (void*)D_8FB03AC4 },
+    { 0x8FB03AC8, (void*)D_8FB03AC8 },
+    { 0x8FB03ACC, (void*)D_8FB03ACC },
+    { 0x8FB03AD0, (void*)D_8FB03AD0 },
+    { 0x8FB03AD8, (void*)D_8FB03AD8 },
+    { 0x8FB03ADC, (void*)D_8FB03ADC },
+    { 0x8FB03AE4, (void*)D_8FB03AE4 },
+    { 0x8FB03AE8, (void*)D_8FB03AE8 },
+    { 0x8FB03AEC, (void*)D_8FB03AEC },
+    { 0x8FB03AF0, (void*)D_8FB03AF0 },
+    { 0x8FB03AF8, (void*)D_8FB03AF8 },
+    { 0x8FB03AFC, (void*)D_8FB03AFC },
+    { 0x8FB03B04, (void*)D_8FB03B04 },
+    { 0x8FB03B08, (void*)D_8FB03B08 },
+    { 0x8FB03B10, (void*)D_8FB03B10 },
+    { 0x8FB03B14, (void*)D_8FB03B14 },
+    { 0x8FB03B18, (void*)D_8FB03B18 },
+    { 0x8FB03B1C, (void*)D_8FB03B1C },
+    { 0x8FB03B24, (void*)D_8FB03B24 },
+    { 0x8FB03B28, (void*)D_8FB03B28 },
+    { 0x8FB03B2C, (void*)D_8FB03B2C },
+};
+const uint32_t gLiftHostDataCount = 588;
 
 const LiftPart gLiftParts[] = {
     { 0x80000400, 0xA7A80, 0x1000, 0 },
