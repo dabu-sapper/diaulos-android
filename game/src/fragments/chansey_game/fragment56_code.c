@@ -97,7 +97,7 @@ s32 func_868003E4(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
+extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
 extern s32 D_80094908;
 s32 func_86800434(s32 arg0, void *arg1) {
     s16 pad;
@@ -746,7 +746,7 @@ extern void *GeoNode_CreateContainer(void *, void *);
 extern s32 func_8004DDF4(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern s32 process_geo_layout(void *, void *);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
 extern s32 func_8004DFEC(void *, s32, ColorAdjustment);
@@ -765,7 +765,7 @@ extern void func_81900020(void *);
 extern void func_87F06430(f32 *, s32);
 // PORT: func_8003F018 is declared in port_types.h
 extern void ModelAnim_SetFrame(u8 *, s16);
-extern void func_80037E3C(void *, void *, s32);
+extern void func_80037E3C(void *, void *, void *); // PORT: void * where the definition takes a pointer
 extern u8 D_87F15B70[];
 extern Fragment56MovingModel D_8681E388[4];
 
@@ -1172,7 +1172,7 @@ extern void BgStage_DrawFrame(void);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern void func_800468A0(s32);
 extern void GeoRender_AdvanceFrameCounter(void);
-extern void Geo_RenderRootNode(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void func_87F07FE8(void *);
 extern void func_87F0A5BC(u8 *);
 extern void func_87F022F0(void);
@@ -2579,7 +2579,7 @@ extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
 extern void func_8004C8C0(s32);
-extern s32 func_87F08E3C(s32,s32);
+extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 // PORT: func_8004D690 is declared in port_types.h
 extern void func_87F06EAC(s32,s32 *,void *);
 extern void func_80047588(s32,s32);

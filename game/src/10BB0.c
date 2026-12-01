@@ -123,7 +123,7 @@ void func_800102BC(s32 arg0) {
     }
 }
 
-extern void AudioSequence_Disable(s32);
+extern void AudioSequence_Disable(u8 *player);// PORT: as defined in game/src/1CDC0.c
 void func_80010334(s32 arg0)
 {
   s32 index;
@@ -142,7 +142,7 @@ void func_80010334(s32 arg0)
   }
 }
 
-extern void func_80019580(s32);
+extern void func_80019580(void *); // PORT: void * where the definition takes a pointer; the call count differs from the definition
 #ifdef CC_CHECK
 s32 func_800103C8(s32 arg0, s32 arg1) { func_80019580(arg0); arg0 += 0x20000000; return arg0; }
 #else

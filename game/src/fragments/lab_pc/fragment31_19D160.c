@@ -129,8 +129,8 @@ extern void func_8004989C(s32);
 extern void func_800498C4(void);
 extern void func_8004B314(s32, s32, s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_88002820(s32, s32, s32, s32, s32, s32, s32);
-extern void func_8821D930(s32);
+extern void func_88002820(s32, s32, s32, void *, s32, s32, void *); // PORT: void * where the definition takes a pointer
+extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
 extern s32 D_8800687C;
 // EntryCache186690 *: byte 0xC is the count of entries Deck_ReadEntries filled.
 //@{src/fragments/31/fragment31_189760.c}
@@ -187,7 +187,7 @@ extern u8 D_8800ED50[];
 extern u8 D_88234758[];
 extern u8 *D_882347C4;
 // PORT: Util_Malloc is declared in port_types.h
-extern s32 func_80049290(s32 font, s32 flags, s32 text);
+extern s32 func_80049290(s32 font, s32 flags, const char *text);// PORT: as defined in game/src/47580.c
 extern s32 func_88002958();
 extern s32 func_88002AA8();
 extern s32 func_88004804();

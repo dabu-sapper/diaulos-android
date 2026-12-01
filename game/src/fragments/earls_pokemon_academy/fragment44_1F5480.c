@@ -67,7 +67,7 @@ void func_8AF07300(void) {
     }
 }
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004E308(s32, s32 *, s32 *);
+extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
 extern s32 func_8AC00270(s32, u8 *);
 extern void func_8AC02770(s32, s32, void *, s16);
 extern void func_8AC027D0(s32, s32, void *, s32);

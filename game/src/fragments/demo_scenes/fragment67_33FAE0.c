@@ -386,8 +386,8 @@ void func_82903F54(void *arg0) {
 }
 
 extern void func_8004C594(s32, s32);
-extern s32 func_8004C8A0(void *, s32, s32, s32);
-extern s32 func_80049148(s32, s32, s32);
+extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
+extern s32 func_80049148(s32 font, s32 flags, const char *format, ...);// PORT: as defined in game/src/47580.c
 extern void func_82903808(s32, s32, s32, s32, u8);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);

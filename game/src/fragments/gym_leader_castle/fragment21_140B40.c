@@ -215,7 +215,7 @@ extern void func_8004DCFC(u8 *, s32 *);
 extern s32 func_8004EB58(s32, s32);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *func_8005049C(void *, s32);
-extern void func_8004E308(void *, void *, s32);
+extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
 void func_825012B4(void) {
     u8 *cfg;
     u8 *base; // FAKE
@@ -663,7 +663,7 @@ void func_8250202C(void) {
 
 extern void CellularTransition_Draw(void);
 extern s32 func_8250865C(void);
-extern void func_800503A4(s32);
+extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 void func_825020A8(void) { u32 index; if (D_82508F8C != 0) { CellularTransition_Draw(); if (func_8250865C() != 0) { index = D_82508F88 & 0xFF; func_800503A4(D_82508F9C[index]); } } }
 
 
@@ -803,7 +803,7 @@ extern s32 func_8006AB68(s32, s32, s32);
 extern void func_8004C4B0();
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_80049C70(s32 *, s32 *, void *);
-extern s32 func_8004E0F0(s32, s32, s32);
+extern u8* func_8004E0F0(u8* destination, s32 id, s32 index);// PORT: as defined in game/src/4CC20.c
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 
@@ -1342,7 +1342,7 @@ void func_82503750(void) {
 
 extern void func_80008648();
 extern void BgStage_DrawFrame();
-extern void func_800503A4(s32);
+extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 extern void func_81700908();
 extern void func_825020A8();
 extern void func_82503750();

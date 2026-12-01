@@ -772,8 +772,8 @@ u8 *GbTower_LoadPartyIcons(void) {
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_alloc is declared in main_pool.h
 extern void Fragment_Load(s32, void *, void *);
-extern s32 func_80047524(void);
-extern s32 func_80047558(s32, s32);
+extern void *func_80047524(void);// PORT: as defined in game/src/47580.c
+extern u8 *func_80047558(void *arg0, s32 arg1);// PORT: as defined in game/src/47580.c
 extern u8 GbTower_SetPollMask(u8);
 
 // Same code as Pokemon Stadium's GbTower_Start (src/gb_tower_audio.c): allocates the

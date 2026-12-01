@@ -1323,8 +1323,8 @@ void func_82302D2C(s32 x, s32 y, s32 width, s32 height) {
 
 extern void func_80008648();
 extern void BgStage_DrawFrame();
-extern void Geo_RenderRootNode(s32);
-extern void func_800503A4(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
+extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 extern void func_81700908();
 s32 func_823008CC(s32);
 extern void func_8230125C();
@@ -1738,7 +1738,7 @@ s32 func_82303B5C(void) {
 /* mkdraft:func_82303B94 begin */
 extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, s32, s32);
-extern s32 func_80047588(s32, s32);
+extern u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47580.c
 extern void func_80047610(void);
 extern void func_8004C398(void);
 extern void func_80055948(s32);

@@ -21,7 +21,7 @@ extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern void func_80026938(u16);
 extern void Audio_RequestIfChanged(s32);
 extern s32 func_800718B8(s32);
-extern u32 func_8006C714(void);
+extern void *func_8006C714(void);// PORT: as defined in game/src/6AA80.c
 extern s32 Game_SetState(s32);
 
 

@@ -3,7 +3,7 @@
 
 
 extern void func_8004C8C0(s32);
-extern void func_87F0277C(s32);
+extern void func_87F0277C(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
 
 
 extern u8 *D_87F119DC;
@@ -82,7 +82,7 @@ void func_87E130F0(s32 arg0, s32 arg1) {
 }
 extern void *func_87F025B8(void *, void (*)(void));
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(void *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 void func_87E131D8(void *arg0) {
     void *temp_v0;
     void *temp_a0;
@@ -102,14 +102,14 @@ void func_87E13248(void) {
 }
 
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_87F08E3C(s32, s32);
+extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 extern void func_87F0252C(void *, void *, void *, s32);
 
 void func_87E13268(Func87E13268_State *arg0) {
     s32 sp24;
     s32 temp_v0;
     extern u8 D_87E1EBC0;
-    extern s32 process_geo_layout(s32, s32 *);
+    extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
     // PORT: MainPool_AllocState is declared in a header (memmap.h, main_pool.h)
 // PORT: main_pool_get_available is declared in main_pool.h
     // PORT: MainPool_FinalizeAllocation is declared in a header (memmap.h, main_pool.h)
@@ -126,9 +126,9 @@ void func_87E13268(Func87E13268_State *arg0) {
     func_87E131D8(arg0);
 }
 
-s32 process_geo_layout(s32, s32 *);
+void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern u8 D_87E1EBC0;
-extern void GeoNode_CreateContainer(s32, void *);
+extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
@@ -173,7 +173,7 @@ void func_87E133F0(void) {
     }
 }
 
-extern void Geo_RenderRootNode(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 void func_87E13458(void) {
     Geo_RenderRootNode(*(s32*)(D_87E1EBD8 + 0x28));
 }

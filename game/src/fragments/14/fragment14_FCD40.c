@@ -158,7 +158,7 @@ s32 Fragment14_UpdatePanelInput(u8 *arg0) {
     return 1;
 }
 
-extern s32 func_81311C70(s32, s32 *, u8, s32);
+extern s32 func_81311C70(void *arg0, void *arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
 s32 func_8130500C(u8 *arg0) {
     s32 result;
 

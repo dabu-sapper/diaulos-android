@@ -11,14 +11,14 @@ static u8 sFragment2StatePad[0x1C];
 
 extern s32 D_81900DE0;
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 process_geo_layout(void *, void *);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void GeoNode_CreateContainer(void *, void *);
 // PORT: func_8003F03C is declared in port_types.h
 extern void func_8004C8C0(s32);
-extern s32 func_87F08E3C(s32, s32);
+extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 void func_81900020(s32 arg0) {
     Fragment2State *st = &D_81900820;
     void *pool;
@@ -50,7 +50,7 @@ void func_81900154(void) {
     D_81900718 = 1;
 }
 
-extern void func_8003F114(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 void func_81900164(s32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4) {
     Fragment2Model *model;
 

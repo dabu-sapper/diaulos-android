@@ -3,7 +3,7 @@
 #include "fragment38.h"
 
 
-extern void func_80049064(s16, s16, s32, s32);
+extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
 extern void func_800496A4(s32, s32);
 extern void func_8004989C(s32);
 extern void func_800498C4(void);

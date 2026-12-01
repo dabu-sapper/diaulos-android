@@ -33,12 +33,12 @@ extern void func_8410B420(u8 *, void *, s16);
 extern void func_8410EA58(u8 *, void *, s16);
 extern void func_8411EF20(u8 *);
 extern void func_8411EF08(u8 *arg0);
-extern void func_8411EFE4(s32);
+extern void func_8411EFE4(void *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern void func_8410B104(void);
 extern void func_8410B578(f32 arg0);
 extern void func_8410E878(u8 *arg0, s32 arg1);
 
-extern void func_8410D088(u8 *, s32);
+extern void func_8410D088(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_37A6E0.c
 extern void func_8410E878(u8 *, s32);
 void BattleAnim_ModelDispatch_016(u8 *arg0, s32 arg1) {
     *(f32 *)(arg0 + 0x2C) = 45.0f;
@@ -546,7 +546,7 @@ void func_8411281C(u8 *arg0) {
 /* mkdraft:func_8411283C begin */
 // PORT: func_8003F018 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *, s32, s16, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void SceneObject_SetModelVariant(u8 *, s16, u16);
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 extern u8 *D_84193DD0;
@@ -572,7 +572,7 @@ void func_8411283C(u8 *arg0) {
 
 // PORT: func_8003F018 is declared in port_types.h
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
-extern void func_8003F114(u8 *, s32, s16, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 extern void SceneObject_SetModelVariant(u8 *, s16, u16);
@@ -589,7 +589,7 @@ void func_8411293C(u8 *arg0, u8 *arg1, s16 arg2) {
 }
 
 void func_841129E8(u8 *arg0, s16 arg1, s32 arg2) {
-    extern void func_8003F114(u8 *, s32, s16, s32);
+    extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
     extern void SceneObject_SetModelVariant(u8 *, s16, u16);
     s32 index;
 
@@ -601,7 +601,7 @@ void func_841129E8(u8 *arg0, s16 arg1, s32 arg2) {
 
 /* mkdraft:func_84112A40 begin */
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *, s32, s16, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void SceneObject_SetModelVariant(u8 *, s16, u16);
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 extern u8 *D_84193DD0;
@@ -662,7 +662,7 @@ void BattleAnim_LoadSpecialModel(u8 *arg0) {
 extern void func_84108F88(u8 *, s32);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_84112158(s32 arg0, s32 arg1);
-extern void func_8411EFE4(s32);
+extern void func_8411EFE4(void *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern u8 * D_84193DD0;
 void BattleAnim_RefreshSpeciesModel(u8 *arg0) {
     if (*(s16 *)(arg0 + 1628) == *(s16 *)(arg0 + 1624)) return;
@@ -722,7 +722,7 @@ void func_84112EAC(void *arg0) {
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8411F558(u8 *, s32);
 extern void func_84112158(s32 arg0, s32 arg1);
-extern void func_8411EFE4(s32);
+extern void func_8411EFE4(void *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern s32 D_84191208;
 void func_84112EDC(u8 *arg0) {
     *(s16 *)(arg0 + 0x658) = *(s16 *)(arg0 + 0x65C);
@@ -3955,7 +3955,7 @@ void BattleAnim_Dispatch_079(u8 *arg0) {
 
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_84112564(s32);
-extern void func_8411EFE4(s32);
+extern void func_8411EFE4(void *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern void func_8411FEE8(s32);
 extern u8 * D_841911E0;
 void BattleAnim_Dispatch_080(u8 *arg0) {
@@ -4203,7 +4203,7 @@ extern u32 func_8003570C(void);
 extern s32 func_8006456C(s32);
 extern void func_84111248(void);
 extern void func_8411FEE8(s32);
-extern s32 func_8410C544(s32, s32, s16);
+extern void func_8410C544(u8 *arg0, void *arg1, s32 arg2);// PORT: as defined in game/src/fragments/battle_engine/fragment79_37A6E0.c
 extern u8 * D_841911E0;
 extern u8 * D_84193DD0;
 void BattleAnim_InitializePackedModelState(u8 *arg0) {
@@ -4426,7 +4426,7 @@ void BattleAnim_Dispatch_169(s32 arg0) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK func_8410C544(s32, s32, s16);               /* extern */
+void func_8410C544(u8 *arg0, void *arg1, s32 arg2);               /* extern */ // PORT: as defined in game/src/fragments/battle_engine/fragment79_37A6E0.c
 
 void func_8411C310(s32 arg0) {
     func_84112158(D_84191208, 0xFC);
@@ -4455,7 +4455,7 @@ extern void func_80024480(s16, s32);
 extern s32 func_8006456C(s32);
 extern void func_8410890C(s32, s32);
 extern void func_84108A10(u8 *);
-extern s32 func_8410C544(s32, s32, s16);
+extern void func_8410C544(u8 *arg0, void *arg1, s32 arg2);// PORT: as defined in game/src/fragments/battle_engine/fragment79_37A6E0.c
 extern void func_84111248(void);
 extern void func_841112C8(void);
 extern void func_84111348(s32 arg0, s32 arg1);
@@ -4984,7 +4984,7 @@ void func_8411D65C(void) {
 extern void func_8003F818(s32 *, s32);
 extern s32 func_8006456C(s32);
 extern void func_841125A4(s32 arg0);
-extern void func_8411EFE4(s32);
+extern void func_8411EFE4(void *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern s32 D_84191208;
 extern u8 * D_84193DD0;
 void BattleAnim_InitializeActorFromSide(u8 *arg0) {

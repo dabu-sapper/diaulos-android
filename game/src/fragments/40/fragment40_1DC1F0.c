@@ -247,7 +247,7 @@ extern s16 D_88B05F6C;
 extern s8 D_8800EF40;
 extern s8 D_8800EF41;
 extern s32 GbTower_PollPortState(s8);
-extern s32 func_88B04420(void);
+extern void *func_88B04420(void); // PORT: void * where the definition takes a pointer; the call count differs from the definition
 
 extern u8 func_8005E03C(s32);
 extern s32 func_88B04A08(u16);
@@ -730,7 +730,7 @@ extern void func_8004B35C(s32, s32, s32, s32, u8 *);
 extern void func_88B01824(s32, s32, s32, s32);
 // PORT: func_8004D19C is declared in port_types.h
 extern void func_88000808(u8, s16, s16, s32, s32);
-extern s32 func_80048E30(s32, s32, s32, s32, s32);
+extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);// PORT: as defined in game/src/47580.c
 extern void func_800495F8(s32, s32, s32, void *, s32);
 extern void func_800496A4(s32, s32);
 extern void func_8004989C(s32);
@@ -1063,7 +1063,7 @@ extern void func_8004C4B0(s32);
 extern void func_8004C8C0(s32);
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D690 is declared in port_types.h
-extern s32 func_800635E0(s32);
+extern s32 *func_800635E0(u8 arg0);// PORT: as defined in game/src/641E0.c
 extern s32 func_800562B8(s32);
 extern void func_81C007A4(u8, u16);
 extern s32 func_88B04ADC(u16);
@@ -1188,7 +1188,7 @@ void func_88B03B78(s32 arg0)
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
-extern s32 func_80047588(s32, s32);
+extern u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47580.c
 extern void func_88B03B78(s32);
 // PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);

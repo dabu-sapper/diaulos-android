@@ -311,19 +311,19 @@ void func_8AF0AB84(u8 arg0) {
 extern void func_8004C4B0(s32);
 extern void func_8AF00504(s32);
 extern s32 func_8AF003A8(s32);
-extern void func_8AC06E98(s32);
+extern void func_8AC06E98(void *arg0);// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 extern s32 func_8AC06D8C(s32, s32);
 extern u8 Pokemon_GetBaseStat(u8, s32);
 extern void func_8AC05E40(s32, s32, void *);
-extern void func_8AC06400(void *, s32);
-extern s32 PokeIcon_AllocLoadContext(s32);
+extern void func_8AC06400(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 extern s32 D_8AF2BA88;
 extern u16 *D_8AF2BA84;
-extern void *ModelPreview_Create(s32, s32, s32);
+extern void *ModelPreview_Create(void *, s32, s32); // PORT: void * where the definition takes a pointer
 extern void func_80042D74(void *, void *);
 extern s32 func_80042FBC(void *, s32);
 extern void func_8AF013D8();
-extern void func_8004E308(s32, void *, s32);
+extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
 void func_8AF0ACDC(void) {
     s32 pad[2]; // FAKE
     u8 *data = D_8AF26944;
@@ -637,7 +637,7 @@ void func_8AF0B850(void) {
     }
 }
 
-extern void func_80043E70(s32, s32);
+extern s32 func_80043E70(u8 *arg0, s32 arg1);// PORT: as defined in game/src/44300.c
 
 void func_8AF0BB04(void) {
     if (D_8AF2694C != 0) {

@@ -244,7 +244,7 @@ void func_82D03BEC(s16 arg0, s16 arg1, u16 arg2) {
 
 extern Gfx D_80094DE0[];
 extern void Ui_DrawAnimatedTextureMarker(s32, s32);
-extern void func_80049064(s32, s32, s32, s32);
+extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
 extern void func_800496A4(s32, s32);
 extern void func_800498C4(void);
 // PORT: func_8004C874 is declared in port_types.h
@@ -252,7 +252,7 @@ extern void func_800499EC(void);
 extern void func_8004972C(s32, s32, s32, s32);
 extern u16 D_82D23D90, D_82D23D92, D_82D23D94;
 extern u8 D_82D07310[], D_82D07318[], D_82D07320[], D_82D07324[];
-extern void func_800495BC(s32, s32, s32, s32);
+extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);// PORT: as defined in game/src/47580.c
 extern void func_8004B314(s32, s32, s32, s32);
 extern void func_8004B2CC(s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_88701240(void);
@@ -466,7 +466,7 @@ skip:
 extern u16 D_82D23D98[2], D_82D23D9A;
 extern void func_8004989C(s32);
 extern void Ui_DrawAnimatedTextureMarker(s32, s32);
-extern void func_80049064(s32, s32, s32, s32);
+extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
 extern void func_800496A4(s32, s32);
 extern void func_800498C4(void);
 // PORT: func_8004C874 is declared in port_types.h
@@ -565,7 +565,7 @@ void func_82D04C44(void *arg0) {
 extern Color_RGBA8 D_82D06FA4, D_82D06FA8, D_82D06FAC, D_82D06FB0;
 extern Gfx D_80094DE0[];
 extern Gfx D_80094E38[];
-extern void func_8004D878(void *, u16, s32);
+extern u8* func_8004D878(u8* destination, s32 id, u8* mon);// PORT: as defined in game/src/4CC20.c
 extern void func_8004D998(s32, s32, void *, s32, s32);
 extern s32 func_800647C8(s32);
 extern void func_8004B314(s32, s32, s32, s32);

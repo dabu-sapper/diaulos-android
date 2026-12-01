@@ -160,7 +160,7 @@ void func_8AF1C804(void) {
 // func_8AF1C830 (src/fragments/44/fragment44_20A610.c) - matched C body.
 // US target: asm/us/nonmatchings/fragments/44/fragment44_20A610/func_8AF1C830.s
 
-extern void func_8004E308(s32, s32 *, s32 *);
+extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
 extern s16 func_8AC01354(u8 *, s32);
 extern void func_8AC02C80(s32, s32, s32, void *);
 extern void func_8AC05E40(s32, s32, s32);

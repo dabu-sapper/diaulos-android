@@ -57,7 +57,7 @@ void func_826005FC(void) {
 extern void func_80008648();
 extern void BgStage_DrawFrame();
 extern void func_826005FC();
-extern void func_82602710(s32);
+extern void func_82602710(u8 *arg0);// PORT: as defined in game/src/fragments/battle_prep/fragment20_128B10.c
 // PORT: TrailEffect_DrawAll is declared in fragment20.h
 s32 D_8261533C = 1;
 void func_826007E4(void) {

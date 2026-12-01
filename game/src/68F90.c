@@ -76,7 +76,7 @@ extern SceneConfig68F90 D_8009DF20;
 extern SceneContext68F90 *BattleScene_ResetParticipantModelFlags(s32);
 extern SceneSub68F90 *func_8006A278(void);
 extern void func_8006B790(s32);
-extern void func_8006B428(s32, s32);
+extern s32 func_8006B428(u8 *arg0, s32 arg1);// PORT: as defined in game/src/6AA80.c
 extern void func_80068390(s32);
 extern s32 func_8006A3E0(void);
 extern s32 func_8006A424(void);
@@ -97,9 +97,9 @@ extern s32 func_8006AC70(void);
 extern s32 func_8006AD10(s32, s32, s32);
 extern s32 func_8006AE90(s32);
 extern void *func_8006C9F4(void);
-extern s32 func_8006C58C(void);
+extern void *func_8006C58C(void);// PORT: as defined in game/src/6AA80.c
 extern void *func_8006BAC4(void);
-extern s32 func_8006C644(void);
+extern void *func_8006C644(void);// PORT: as defined in game/src/6AA80.c
 extern void *func_8006C664(void);
 extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern void Audio_RequestIfChanged(s32);

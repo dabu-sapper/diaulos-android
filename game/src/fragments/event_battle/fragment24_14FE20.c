@@ -129,7 +129,7 @@ extern void *func_82B01850(s32, u32);
 
 extern void func_81700C70(s32);
 
-extern void func_82B05654(s32, u32, s32, void *, s32, s32);
+extern s32 func_82B05654(void *arg0, u32 arg1, s16 arg2, u8 *arg3, s32 arg4, s32 arg5);// PORT: as defined in game/src/fragments/event_battle/fragment24_150C10.c
 
 extern void func_82B05E98();
 

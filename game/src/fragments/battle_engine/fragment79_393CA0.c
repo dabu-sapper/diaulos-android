@@ -270,7 +270,7 @@ void func_84124DEC(u8 arg0) {
     }
 }
 
-extern s32 func_8004B7A4(s32);
+extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 // PORT: func_8004C54C is declared in port_types.h
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
@@ -4480,7 +4480,7 @@ void BattleAnim_Table_84186004_050(void) {
     }
 }
 
-extern s32 func_8004B7A4(s32);
+extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 // PORT: func_8004C54C is declared in port_types.h
 extern u8 D_841951BC;
 extern u8 D_841951BD;
@@ -5125,7 +5125,7 @@ extern ColorAdjustment func_8003F5AC(u8 *);
 extern u16 Pokemon_GetDisplaySpecies(u8 *);
 extern void func_841567B8(u8, u8);
 extern void BattleMoveState_CopySelectedMoves(u8);
-extern s32 func_8004B7A4(s32);
+extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 // PORT: func_8004C54C is declared in port_types.h
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 extern void * D_841951F8[];

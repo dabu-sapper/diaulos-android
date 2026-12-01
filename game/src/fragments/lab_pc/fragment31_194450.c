@@ -133,7 +133,7 @@ extern void *func_8004B7A4(s32 arg0);
 extern s32 func_80063754(s32 arg0);
 extern u8 func_8006397C(u8 arg0);
 extern u8 func_800639C0(u8 arg0);
-extern s32 func_88002AA8(void *, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s16, void *);
+extern u8 *func_88002AA8(u8 *node, s32 align, u8 **strings, u16 count, s32 font, s16 spacingX, s16 spacingY, s16 left, s16 right, s16 top, s16 bottom, s32 constrain, s16 selection, void *mask);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern s32 func_8821B7E4(u8 arg0);
 extern F31TextMask D_88006020;

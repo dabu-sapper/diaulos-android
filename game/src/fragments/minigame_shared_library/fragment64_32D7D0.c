@@ -157,7 +157,7 @@ u8 *func_87F0AEC0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK GfxImage_SetRenderTarget(M2C_UNK *, s32);              /* extern */
+void GfxImage_SetRenderTarget(Gfx **displayList, GfxImage *image);              /* extern */ // PORT: as defined in game/src/7A50.c
 M2C_UNK BgStage_DrawFrame();                            /* extern */
 extern M2C_UNK D_800D0510;
 

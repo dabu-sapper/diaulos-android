@@ -521,7 +521,7 @@ s32 BattleAnim_StartEffect11Trail50Alt_Update(void) {
     return TrailEffectPool_IsComplete();
 }
 
-extern s32 func_84166A64(s32, s32);
+extern Gfx *func_84166A64(Gfx *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_3D59C0.c
 void func_84157C58(void) {
     s32 temp = D_800D0510;
     D_800D0510 += 8;
@@ -691,7 +691,7 @@ s32 func_841580C8(void) {
 }
 
 // PORT: FourStreamTrail_Draw is declared in fragment79.h
-extern s32 func_841650A8(s32);
+extern Gfx *func_841650A8(Gfx *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_3D4060.c
 void BattleAnim_StartEffect45FourStreamTrail_Draw(void) {
     if (*(s16 *)&D_841A4D00 >= 2) {
         s32 temp = D_800D0510;

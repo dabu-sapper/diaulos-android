@@ -91,7 +91,7 @@ void func_8FA00380(void) {
 }
 /* mkdraft:func_8FA00380 end */
 
-extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
+extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
 extern s32 D_80094908;
 s32 func_8FA004CC(s32 arg0, void *arg1) {
     s16 pad;
@@ -121,7 +121,7 @@ s32 func_8FA00534(s32 arg0, void *arg1) {
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void Camera_ComputeEyeFromAngles(f32 *, s32 *, f32, s16, s32);
-extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
+extern void func_80038E14(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7);// PORT: as defined in game/src/38A00.c
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 void func_8FA005A0(f32 arg0, void *arg1) {
     f32 position[3];
@@ -155,16 +155,16 @@ void func_8FA0071C(void) {
 extern s32 func_80054410(s32);
 extern void func_8FA010B0(s16, s16, u8);
 extern void func_8FA01110(s16);
-extern s32 process_geo_layout(s32, void *);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern void func_8FA005A0(f32, void *);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void PokeIcon_InitResourceArchives(void);
 // PORT: func_8003F018 is declared in port_types.h
-extern s32 PokeIcon_AllocLoadContext(s32);
+extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 // PORT: func_80041FA0 is declared in port_types.h
 // PORT: func_800428F8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(s32, s32, s16, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void func_800476A0(void *, s32);
@@ -307,7 +307,7 @@ extern void GfxImage_FillCurrent(Gfx **, s32);
 extern void BgStage_DrawFrame(void);
 extern void func_8006D2C0(void);
 extern s32 func_80008648(void);
-extern void Geo_RenderRootNode(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 extern void GeoRender_AdvanceFrameCounter(void);
 extern s32 ModelAnim_IsFinished(void *);

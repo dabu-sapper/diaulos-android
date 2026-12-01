@@ -61,13 +61,13 @@ void func_88228AB4(void) {
     }
 }
 
-extern void func_8821D930(s32);
+extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
 void func_88228BA4(void) {
     func_8821D930((D_88234890 + 4));
 }
 
 // PORT: func_8004C874 is declared in port_types.h
-s32 func_88002AA8(void *, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32 *);
+u8 *func_88002AA8(u8 *node, s32 align, u8 **strings, u16 count, s32 font, s16 spacingX, s16 spacingY, s16 left, s16 right, s16 top, s16 bottom, s32 constrain, s16 selection, void *mask);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
 s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern s32 D_88006020;
 extern unsigned char D_8800ED50;

@@ -41,7 +41,7 @@ void func_88900494(void) {
     main_pool_pop_state(0x45564F56);
 }
 
-extern s32 func_880007B0(s32);
+extern s32 func_880007B0(u8 *arg0);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_166060.c
 s32 func_889004C4(void) {
     s32 result;
     s32 zero;
@@ -567,7 +567,7 @@ extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_80048E30(u8 *, s32, s32, void *, s32);
 extern void func_800499EC(void);
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s32, s32);
-extern void func_880015F4(s16, s16, s32, s32, s32, s32, s32, s32);
+extern void func_880015F4(s16 arg0, s16 arg1, u16 arg2, u16 arg3, s16 *arg4, s32 arg5, s32 arg6, s32 arg7);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_166060.c
 
 #define GW(a, b) { Gfx *g_ = D_800D0510++; ((u32 *)g_)[0] = (a); ((u32 *)g_)[1] = (b); }
 #define PX(d) ((s16)(*(s8 *)(D_88904190 + 0x12D) + (d)))

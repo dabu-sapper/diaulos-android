@@ -38,7 +38,7 @@ void func_8822ADB0(void) {
     }
 }
 
-extern void func_889033A0(s32);
+extern void func_889033A0(void *arg0);// PORT: as defined in game/src/fragments/lab_widget_tree/fragment38_1D8990.c
 void func_8822AE04(void) {
     func_889033A0((D_882348F0 + 4));
 }
@@ -65,7 +65,7 @@ extern void *func_8004B7A4(s32 arg0);
 extern s32 func_8004C594(s32 index, s32 value);
 extern s32 func_88002AA8();
 // PORT: func_8004C54C is declared in port_types.h
-s32 func_8004C8A0(void *, s32, s32, s32);
+void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
 s32 func_88004804(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern char *func_8822AE2C(char *, u8, u8);
 
@@ -171,7 +171,7 @@ extern void func_80049668(s32);
 extern void func_800495F8(s32, s32, s32, const char *, ...);
 extern void func_8004989C(s32);
 extern void func_80047634(s32);
-extern void func_80049064(s32, s32, s32, s32);
+extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
 extern void func_80047650(s32);
 
 // Storage entry at D_88234900+4: byte 0x66 is the entry's name, halfword 0x72 its
@@ -202,10 +202,10 @@ void func_8822B2D8(void) {
 /* mkdraft:func_8822B2D8 end */
 
 // PORT: func_8004C54C is declared in port_types.h
-s32 func_8004C8A0(void *, s32, s32, s32);
-s32 func_800635E0(u8);
+void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
+s32 *func_800635E0(u8 arg0);// PORT: as defined in game/src/641E0.c
 s32 func_88004804(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
-s32 func_8820137C(s32);
+void *func_8820137C(void *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_174460.c
 extern volatile unsigned char D_8800ED50;
 extern s32 D_882345F4;
 

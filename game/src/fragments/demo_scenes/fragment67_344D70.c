@@ -250,7 +250,7 @@ extern void func_8290894C();
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
 extern u8 D_446E30;
-extern s32 func_80047588(s32 arg0, s32 arg1);
+extern u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47580.c
 // PORT: func_8004C09C is declared in port_types.h
 s32 func_8004DDF4(s32 arg0);
 u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);

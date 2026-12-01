@@ -657,7 +657,7 @@ extern s32 func_80001FF0(void);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern s32 process_geo_layout(void*, void*);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: func_800071A4 is declared in port_types.h
 extern void ModelRenderer_InitDisplayRoots(void);
 // PORT: func_8003F018 is declared in port_types.h
@@ -699,7 +699,7 @@ extern void func_82E02CA4(s32);
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void GeoRender_AdvanceFrameCounter(void);
-extern void Geo_RenderRootNode(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void func_800503A4(void *);
 extern void func_80008648(void);
 extern void func_82E02EB0(s32, s32, s32);
@@ -900,7 +900,7 @@ void func_82E02F00(s32 x, s32 y, u8 opacity) {
 }
 
 #define PH82E05950 ((F66Phase *)&D_82E05950)
-extern void func_8003F114(u8*, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
 extern f32 D_80088E50[];
 extern f32 D_82E05684, D_82E05688, D_82E057EC, D_82E057F0;

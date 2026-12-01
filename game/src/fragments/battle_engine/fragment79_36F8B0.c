@@ -189,7 +189,7 @@ void func_84100350(u8 *arg0) {
 
 /* mkdraft:func_841003AC begin */
 extern void Audio_SetChannelGroupCounts(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
-extern void func_84104818(s32 arg0);
+extern void func_84104818(u8 *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_373F70.c
 extern s32 func_8411E188(s8 arg0);
 extern u8 D_84190218[];
 extern s32 D_84193DD0;
@@ -669,7 +669,7 @@ void func_8410119C(u8 *arg0, u8 *arg1) {
 extern Vec3f *ParticleMath_RotateVec3fY(Vec3f *, Vec3f, Vec3s);
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
-extern u32 func_8411E358(s32 arg0, s32 arg1);
+extern u8 func_8411E358(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern u32 func_8411EE54(u8 *arg0);
 
 void func_841013F4(u8 *arg0, s16 arg1) {
@@ -831,7 +831,7 @@ void func_84101A08(f32 *arg0, u8 *arg1, u8 arg2) {
     }
 }
 
-extern u32 func_8411E358(s32 arg0, s32 arg1);
+extern u8 func_8411E358(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern u32 func_8411EE54(u8 *arg0);
 extern s32 ParticleMath_LacksBits(void *arg0, s32 arg1);
 void func_84101AF4(u8 *arg0, u8 *arg1) {
@@ -1055,7 +1055,7 @@ void func_84101D54(u8 *arg0) {
     }
 }
 extern u8 D_8418C958;
-extern s32 GeoRender_FindAnchorPosition(s32, s16, s32);
+extern void *GeoRender_FindAnchorPosition(void *, s16, void *); // PORT: void * where the definition takes a pointer
 void func_84102750(s32 arg0, void *arg1) {
     void *temp_v0;
     void *temp_v1;

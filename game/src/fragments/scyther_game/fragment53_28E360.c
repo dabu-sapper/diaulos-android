@@ -195,7 +195,7 @@ void func_8650515C(s32 arg0, void *arg1) {
 }
 
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
-extern void func_80038E14(s32, s32, f32, s32, f32, f32, f32, s32);
+extern void func_80038E14(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7);// PORT: as defined in game/src/38A00.c
 extern f32 D_8650D1E0;
 s32 func_86505858(s32 arg0, s32 arg1) {
     extern Ctrl5E0 D_8650C5E0;
@@ -208,7 +208,7 @@ s32 func_86505858(s32 arg0, s32 arg1) {
     return 0;
 }
 
-extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
+extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
 extern s32 D_80094908;
 s32 func_865058CC(s32 arg0, void *arg1) {
     s16 pad;
@@ -223,7 +223,7 @@ s32 func_865058CC(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
+extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
 extern s32 D_80094908;
 s32 func_86505934(s32 arg0, void *arg1) {
     s16 pad;
@@ -245,7 +245,7 @@ extern s32 func_8004DDF4(s32);
 extern void func_81900020(void *);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern s32 process_geo_layout(void *, void *);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern F53Tint func_87F0AD50(void *, s32, s32);
@@ -358,20 +358,20 @@ extern struct Fragment53Model D_8650E6C0[];
 extern u8 D_8650F200[];
 extern F53Obj D_8650FD40;
 extern u8 D_87F15B70[];
-extern void GeoNode_CreateContainer(s32, void *);
-extern void func_87F0D48C(void *, void *, s32);
+extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
+extern void func_87F0D48C(u8 *arg0, void *arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32FE10.c
 extern void func_87F02CE0(void *, void *, s32);
 extern void func_87F03BB0(void *, s32);
 // PORT: func_8003F018 is declared in port_types.h
 // PORT: func_8003F03C is declared in port_types.h
 extern void func_87F06430(void *, s32);
-extern void func_8003F114(void *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void ModelAnim_SetAnimation(void *, s32);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
-extern void func_80037E3C(void *, void *, s32);
+extern void func_80037E3C(void *, void *, void *); // PORT: void * where the definition takes a pointer
 extern void Fragment53_InitActorStateAndOrder(void);
 extern void func_86503B98(s32, void *);
 extern void Fragment53_UpdateActorModelHeights(s32, void *);
@@ -1004,7 +1004,7 @@ void Fragment53_DrawSceneFrame(void) {
 }
 
 extern struct Fragment53Model D_8650E6C0[];
-extern void func_8003F114(void *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void ModelAnim_SetEventFrame(u8 *, s16);
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void func_87F06430(void *, s32);
@@ -1490,7 +1490,7 @@ extern f32 D_8650E420, D_8650E424, D_8650E428;
 extern f32 D_8650E588, D_8650E58C, D_8650E590;
 extern void Audio_PlayDefaultSound(s32);
 extern void func_80021ED8(s32);
-extern void func_8003F114(void *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
 extern u32 func_8003570C(void);
 extern void Fragment53_InitRoundState(void);

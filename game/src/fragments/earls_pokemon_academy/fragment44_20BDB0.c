@@ -66,7 +66,7 @@ extern s16 D_8AF2BA90[];
 // PORT: func_8004C874 is declared in port_types.h
 // PORT: func_8004C54C is declared in port_types.h
 extern s32 func_8004C594(s32, s32);
-extern s32 func_8AF01718(void *, s32);
+extern s16 *func_8AF01718(s16 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/earls_pokemon_academy/fragment44_1EE290.c
 extern s32 func_8AF02DA4(void *, s32);
 void func_8AF1DCD4(void) {
     s32 pad0[3]; // FAKE

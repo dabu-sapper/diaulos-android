@@ -421,13 +421,13 @@ void func_82A00BF4(void)
   while (var_s0 != 4);
 }
 extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(s32, s32 *);
+extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/src/4CC20.c
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern u8 *func_8004EB58(void *, s32);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *func_8005049C(void *, s32);
-extern void func_8004E308(void *, void *, s32);
+extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
 extern void func_8005053C(void *, u8 *);
 
 // Loads the three scene models and binds their node callbacks. The setup state is a
@@ -652,7 +652,7 @@ extern void func_82A00C84(s32, s32);
 // PORT: main_pool_push_state is declared in main_pool.h
 extern u8 D_446E30;
 // PORT: func_8004C09C is declared in port_types.h
-extern s32 func_80047588(s32 arg0, s32 arg1);
+extern u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47580.c
 u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
 extern u8 D_1000000[];
 extern u8 D_447D00[];

@@ -83,7 +83,7 @@ extern void func_8006AC28(s32);
 extern void func_8006ABD8(void *);
 extern s32 func_8006A35C(s32);
 extern void func_8006CDA0(void *, void *);
-extern s32 func_8006C58C(void);
+extern void *func_8006C58C(void);// PORT: as defined in game/src/6AA80.c
 extern void func_8006ACCC(s32);
 extern s32 func_8006AC70(void);
 extern s32 func_8006AD10(u16, s32, s32);

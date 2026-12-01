@@ -132,7 +132,7 @@ s32 func_864001E0(f32 *arg0, f32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg
 /* mkdraft:func_864001E0 end */
 
 extern s32 func_80001FF0(void);
-extern s32 func_87F026E8(s32, void *);
+extern s32 func_87F026E8(void *, void *); // PORT: void * where the definition takes a pointer
 extern s32 D_87F119D8;
 extern void *D_87F119DC;
 
@@ -230,7 +230,7 @@ void func_864004B4(s32 arg0, s32 arg1) {
     GeoRender_ApplyMaterialState();
 }
 
-extern void func_87F05FB0(s32, s32, s32, s32, s32);
+extern void func_87F05FB0(f32 out[4][4], f32 basis[4][4], f32 *pos, u16 *angles, void *arg4);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_328C20.c
 extern s32 D_80094908;
 void func_864007B8(s32 arg0, s32 arg1) {
     if (arg0 == 2) {
@@ -241,7 +241,7 @@ void func_864007B8(s32 arg0, s32 arg1) {
 extern s32 func_80001FF0(void);
 extern u32 func_8003570C(void);
 extern void func_80037E3C(void *, void *, void *);
-extern void func_8003F114(u8 *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
 extern u8 *func_87F025B8(void *, void *);
 extern u8 *D_86416C00;
@@ -281,7 +281,7 @@ void func_86400804(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
 
 /* mkdraft:func_864009D4 begin */
 extern s32 func_80001FF0(void);
-extern s32 func_87F026E8(s32, void *);
+extern s32 func_87F026E8(void *, void *); // PORT: void * where the definition takes a pointer
 extern s32 D_87F119D8;
 extern void *D_87F119DC;
 extern u8 *D_86416C00;
@@ -447,7 +447,7 @@ void func_86400DDC(s32 arg0, s32 arg1)
 extern u8 *D_86416C00;
 extern u8 *func_87F025B8(void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 void func_864012A0(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
     u8 *object;
     u8 *child;
@@ -2046,7 +2046,7 @@ void func_86405778(void) {
 extern u32 func_8003570C(void);
 extern u8 *func_87F025B8(void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void func_86407D58(u8 *, u8 *);
 extern void func_8640912C(u8 *, u8 *);
 extern u8 *D_86416C00;
@@ -2149,7 +2149,7 @@ void func_864057E0(void) {
 // PORT: func_8003F03C is declared in port_types.h
 // PORT: func_8003F018 is declared in port_types.h
 extern u8 D_86409C70[];
-extern void func_8003F114(u8 *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
 extern u8 * D_86416C00;
 // The three 0.37f stores are separate literals: the ROM holds three 0.37f words at
@@ -2158,7 +2158,7 @@ void func_86405BEC(void) { u8 *obj; f32 value; obj = D_86416C00 + 0xC8BC; func_8
 
 extern u8 *D_86416C00;
 extern void func_80035700(u32);
-extern s32 func_87F026E8(s32, void *);
+extern s32 func_87F026E8(void *, void *); // PORT: void * where the definition takes a pointer
 extern void func_86409240(s32);
 extern void func_86407330(f32, f32, f32, f32, f32, f32);
 extern void func_87F0CB58(void);
@@ -2235,7 +2235,7 @@ void func_86405E08(void) {
 }
 
 extern u8 *D_86416C00;
-extern void func_87C037C0(u8 *, s32);
+extern void func_87C037C0(u8 *, void *); // PORT: void * where the definition takes a pointer
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_87F00688(void);
@@ -2264,11 +2264,11 @@ extern void func_87F0C694(void *, s32);
 extern s32 func_8004DDF4(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern s32 process_geo_layout(s32, void *);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern u8 *func_8004DF38(s32, s32, s32);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
-extern s32 func_8004E018(s32, s32, s32, ColorAdjustment);
+extern void *func_8004E018(s32, s32, s32, ColorAdjustment); // PORT: void * where the definition takes a pointer
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_87F08E3C(void *, s32);
 extern void ModelRenderer_InitDisplayRoots(void);
@@ -2283,7 +2283,7 @@ extern void func_87F024F4(void *, void *, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
 extern void func_86409280(void *, void *);
 extern void func_87F029B8(s32, u8);
-extern void func_87F0D48C(void *, void *, s32);
+extern void func_87F0D48C(u8 *arg0, void *arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32FE10.c
 extern void func_87F02CB0(s32, s32);
 extern void func_86400028(void);
 extern void func_87F00688(void);
@@ -2495,7 +2495,7 @@ extern s32 func_87F00930(void);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern Gfx *D_800D0510;
 extern u8 *D_86416C00;
-extern void Geo_RenderRootNode(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void func_87F0A5BC(u8 *);
 extern void func_87F07FE8(u8 *);
 extern void func_87F022F0(void);

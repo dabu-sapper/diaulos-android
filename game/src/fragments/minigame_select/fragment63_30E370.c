@@ -57,7 +57,7 @@ void func_87E0AB9C(void) {
 
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern s32 process_geo_layout(s32, void *);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 void func_87E0ABBC(u8 *arg0) {
     s32 temp = MainPool_AllocState(main_pool_get_available(), 0);
@@ -80,7 +80,7 @@ void func_87E0AC0C(u8 *arg0) {
     }
 }
 
-extern void func_87F02684(s32);
+extern void func_87F02684(void *); // PORT: void * where the definition takes a pointer
 void func_87E0AC6C(s32 arg0) {
     func_87F02684((arg0 + 28));
 }
@@ -231,7 +231,7 @@ extern s32 func_87F0E610(u8 *, u8 *);
 extern s32 func_87F0E630(u8 *, u8 *);
 extern s32 Audio_PlayDefaultSound(s32);
 extern void func_800226C0(s32);
-extern void func_87F0277C(s32);
+extern void func_87F0277C(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
 
 
 s32 func_87E0B0EC(u8 *arg0) {
@@ -378,7 +378,7 @@ void func_87E0B2CC(void *arg0) {
 }
 /* mkdraft:func_87E0B2CC end */
 
-extern void func_87F0AF4C(s32);
+extern void func_87F0AF4C(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32D7D0.c
 void func_87E0B6D4(s32 arg0) {
     func_87F0AF4C((arg0 + 28));
 }

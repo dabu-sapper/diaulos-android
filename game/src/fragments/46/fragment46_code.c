@@ -116,7 +116,7 @@ void func_8AE00380(void) {
 }
 
 // PORT: main_pool_alloc is declared in main_pool.h
-extern void func_8004D878(void *, s16, s32);
+extern u8* func_8004D878(u8* destination, s32 id, u8* mon);// PORT: as defined in game/src/4CC20.c
 void func_8AE003F8(void) {
     D_8AE0A164 = main_pool_alloc(0xC80, 0);
     func_8004D878((void *)D_8AE0A164, D_8AE0A15E, 0);
@@ -259,7 +259,7 @@ void func_8AE00CBC(f32 arg0) {
 }
 
 /* mkdraft:func_8AE00CC8 begin */
-extern void *process_geo_layout(s32, void *);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 
 s32 func_8AE00CC8(s32 arg0) {
     func_8AE00C94(0xFF, 0xFF, 0xFF);
@@ -1110,11 +1110,11 @@ extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_800476A0(u8 *, s32);
 extern s32 func_800476FC(s32, s32);
 extern s32 func_80047738(s32, s32, s32, s32);
-extern s32 func_8004B7A4(s32);
+extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 // PORT: func_8004C54C is declared in port_types.h
 extern void func_8004C8A0(void *, s32, s32, s32);
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004E308(s32, s32 (*)(s32, void *), s32);
+extern void func_8004E308(void *, s32 (*)(s32, void *), void *); // PORT: void * where the definition takes a pointer
 extern void func_8005053C(void *, u8 *);
 extern void func_80050578(void *, s32);
 extern void func_8AC027D0(s32, s32, void *, s32);

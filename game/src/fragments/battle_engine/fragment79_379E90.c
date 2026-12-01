@@ -22,7 +22,7 @@ extern u32 D_84190418;
 extern void func_8411DBF4(s32);
 extern void func_84111868(s32, u8 *, u8 *);
 extern void func_8411F694(s32, u8 *, u8 *);
-extern void func_8411F340(u32, u32);
+extern void func_8411F340(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38EBD0.c
 void func_8410A608(void) {
     extern s32 func_8410580C(s32, u8 *, s32);
     D_84190410 = 0;
@@ -123,22 +123,22 @@ void func_8410A9D4_tail_void(void) {
 
 // PORT: BinArchive_Open is declared in port_types.h
 void GeoCamera_SetPerspective(u8 *, f32, f32, f32);
-void GfxImage_AttachDepthBuffer(u32, s32);
-void GfxImage_Initialize(s32, s32, s32, s32, s32, s32);
+void GfxImage_AttachDepthBuffer(u8 *arg0, u8 *arg1);// PORT: as defined in game/src/7A50.c
+void GfxImage_Initialize(GfxImage *arg0, s32 fmt, s32 size, s32 width, s32 height, uintptr_t img_p);// PORT: as defined in game/src/7A50.c
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 void ModelRenderer_InitDisplayRoots(void);
 // PORT: func_80004B4C is declared in port_types.h
 // PORT: func_800071A4 is declared in port_types.h
 s32 func_800356CC(s32);
-void GeoNode_CreateCamera(s32, u8 *, s32, s32, s32, s32);
-u32 process_geo_layout(s32, void *);
-s32 PokeIcon_AllocLoadContext(s32);
-s32 PokeIcon_AllocSpecialModelContext(s32);
+void GeoNode_CreateCamera(void *, u8 *, s32, s32, s32, s32); // PORT: void * where the definition takes a pointer
+void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
+void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
+void *PokeIcon_AllocSpecialModelContext(s32); // PORT: void * where the definition takes a pointer
 void PokeIcon_InitResourceArchives(void);
 // PORT: func_80041FA0 is declared in port_types.h
 // PORT: func_800428F8 is declared in port_types.h
-void func_8410A524(s32, s32, s32);
+void func_8410A524(s32 arg0, s32 arg1, s32 (*arg2)(s32, s32));// PORT: as defined in game/src/fragments/battle_engine/fragment79_379450.c
 void func_8410A5BC(s32, s32, s32);
 s32 func_8410580C(s32, u8 *, s32);
 void func_84111868(s32, u8 *, u8 *);

@@ -8,7 +8,7 @@ s32 ModelAnim_SetSpeed(u8*, s32);
 
 
 
-extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
+extern void func_80038E14(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7);// PORT: as defined in game/src/38A00.c
 s32 func_87E136F0(s32 arg0, s32 arg1) {
     func_80038E14(arg1, (*(s32 *)((u8 *)(&D_87E1EC10) + (0))), (*(s32 *)((u8 *)(&D_87E1EC10) + (4))), (*(s32 *)((u8 *)(&D_87E1EC10) + (8))), (*(f32 *)((u8 *)(&D_87E1EC10) + (0xC))), (*(f32 *)((u8 *)(&D_87E1EC10) + (0x10))), (*(f32 *)((u8 *)(&D_87E1EC10) + (0x14))), 0);
     return 1;
@@ -101,7 +101,7 @@ void func_87E13924(void *arg0, s32 arg1) {
 
 extern void *func_87F025B8(void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(void *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 void *func_87E13C94(u8 *arg0) {
     u8 *obj;
     s32 *node;
@@ -164,7 +164,7 @@ void func_87E13E04(void) {
 /* mkdraft:func_87E13F84 begin */
 extern void *func_87F025B8(void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(void *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern u32 func_8003570C(void);
 
 
@@ -268,7 +268,7 @@ extern s32 func_8006456C(s32);
 // PORT: func_800428F8 is declared in port_types.h
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
-extern void func_8003F114(void *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 void func_87E14480(u8 *resource, Fragment63MonSlot *slot, u8 *model, s32 arg3, s32 arg4) {
     u8 *mon = slot->mon + 4;
     u16 species;
@@ -601,7 +601,7 @@ void func_87E14E08(u8 *arg0) {
 
 extern void func_87E120F8(s32);
 extern void func_87E1425C(s32);
-extern void func_87F0277C(s32);
+extern void func_87F0277C(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
 extern void func_87F0C3EC(s32 *);
 void func_87E14F98(s32 arg0) {
     func_87E14E08((u8 *)arg0);
@@ -616,18 +616,18 @@ void func_87E14F98(s32 arg0) {
 extern void func_87F0C094(void *, f32, f32, f32, f32, s32, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern s32 process_geo_layout(s32, void *);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void *GeoNode_CreateContainer(s32, void *);
+extern void *GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
 extern void PokeIcon_InitResourceArchives(void);
 extern void func_8004DDF4(s32);
 extern void func_87E11E48(void *, u8 *, s32);
 extern void func_8004C8C0(s32);
 // PORT: MainPool_AllocAligned is declared in main_pool.h
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
-extern s32 func_87F08E3C(s32, s32);
+extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 extern void func_87F0252C(void *, u8 *, u8 *, s32);
-extern s32 PokeIcon_AllocLoadContext(s32);
+extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 void func_87E14FF4(u8 *arg0, s32 arg1) {
     Unk87E14FF4D *dd;
     Unk87E14FF4E *e;
@@ -782,7 +782,7 @@ void func_87E155E8(F155E8I7Owner *arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4, 
     arg0->records[arg2].flags.next = arg5;
 }
 
-extern void Geo_RenderRootNode(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 void WidgetTree_OpenMessagePanel_fragment63(u8 *arg0) {
     Geo_RenderRootNode(*(s32 *)(arg0 + 0x170));
 }

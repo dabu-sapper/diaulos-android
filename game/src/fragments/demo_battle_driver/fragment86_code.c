@@ -3,7 +3,7 @@
 
 extern u32 func_8003570C(void);
 extern s32 func_80061B88(s32, u16);
-extern s32 func_8004B7A4(s32);
+extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 extern void func_800619E8(u8 *);
 extern void func_80061F44(u8 *);

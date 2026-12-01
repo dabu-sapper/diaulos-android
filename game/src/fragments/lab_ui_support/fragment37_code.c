@@ -430,7 +430,7 @@ void func_88800EC8(s8 arg0) {
 
 extern void func_800496A4(s32, s32);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
-extern s32 func_8004B7A4(s32);
+extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 extern u8 *D_8800687C;
 void func_888010B0(void) {
     func_800496A4(4, 1);
@@ -558,7 +558,7 @@ extern u8 D_80094DE0[];
 extern u8 D_80094E00[];
 extern u8 *D_8800ECC4, *D_8800ECC8, *D_8800ECC0;
 extern s32 D_8800ECF8, D_8800ECDC, D_8800ECF0, D_8800ECD8, D_8800ECF4;
-extern s32 func_80043678(s32);
+extern s32 func_80043678(u8 *arg0);// PORT: as defined in game/src/43700.c
 extern void BgStage_DrawFrame(void);
 extern void func_88002C2C(u8, u8, u8);
 extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
@@ -584,7 +584,7 @@ extern s32 func_8006456C(u16);
 extern s32 func_80063754(u8);
 extern s32 func_8006483C(u8 *);
 extern void func_88005F08(void);
-extern void func_880015F4(s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_880015F4(s16 arg0, s16 arg1, u16 arg2, u16 arg3, s16 *arg4, s32 arg5, s32 arg6, s32 arg7);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_166060.c
 extern void func_8004B2CC(s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_8004B314(s32, s32, s32, s32);
 extern s32 func_8800335C(void);

@@ -7,7 +7,7 @@ s8* HAL_Strcpy(s8*, s8*);
 void func_81600A34(u8*, void*, s32, s32, s32, s32, s32);
 void func_81801420(void);
 
-extern s32 func_800472E0(s32);
+extern s32 func_800472E0(u8 *arg0);// PORT: as defined in game/src/47580.c
 extern void func_81607408(void);
 extern f32 D_8280283C, D_82802840;
 extern f32 func_816092FC(void);
@@ -96,8 +96,8 @@ s32 func_82800BB4(u8 *arg0) {
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_80049148(s32, s32, s32);
-extern s32 func_8004CA10(s32);
+extern s32 func_80049148(s32 font, s32 flags, const char *format, ...);// PORT: as defined in game/src/47580.c
+extern s32 func_8004CA10(u16 *arg0);// PORT: as defined in game/src/4CC20.c
 // PORT: func_8004D19C is declared in port_types.h
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
@@ -658,7 +658,7 @@ void func_82801BE8(u8 *arg0, void *arg1) {
     }
 }
 
-extern s32 func_800472E0(s32);
+extern s32 func_800472E0(u8 *arg0);// PORT: as defined in game/src/47580.c
 extern void func_81607408(void);
 void func_82801D7C(u8 *arg0, s32 arg1, s32 arg2) {
     // Last panel color, a function-scope static at 0x82802A60; storing it inside
@@ -699,7 +699,7 @@ void func_82801D7C(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 /* mkdraft:func_82801F88 begin */
-extern s32 func_800472E0(s32);
+extern s32 func_800472E0(u8 *arg0);// PORT: as defined in game/src/47580.c
 extern void func_81607408(void);
 
 // Draws the box behind the annotation text of entry arg1: 122 pixels wide,

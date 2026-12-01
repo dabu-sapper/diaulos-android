@@ -146,11 +146,11 @@ void *func_87C03370(s32 arg0, s32 arg1) {
     extern u8 D_87C03D00[];
     extern struct Block32 D_87C040C8[];
     extern u8 D_87C04168[];
-    extern void GeoNode_CreateContainer(s32, void *);
+    extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
     // PORT: MainPool_AllocAligned is declared in a header (memmap.h, main_pool.h)
     extern s32 func_8004DE3C(s32, s32);
     extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
-    extern void *process_geo_layout(s32, void *);
+    extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
     extern void func_87C02080(u8 *, f64, u8 *);
     s32 i;
     u8 *obj;
@@ -177,7 +177,7 @@ void *func_87C03370(s32 arg0, s32 arg1) {
     return obj;
 }
 
-extern void Geo_RenderRootNode(s32); void WidgetTree_OpenMessagePanel_fragment48(u8 *arg0) { Geo_RenderRootNode(*(s32 *)(arg0 + 0)); }
+extern void Geo_RenderRootNode(u8 *node); void WidgetTree_OpenMessagePanel_fragment48(u8 *arg0) { Geo_RenderRootNode(*(s32 *)(arg0 + 0)); } // PORT: as defined in game/src/39C70.c
 
 extern u8 D_87C04168[];
 extern s32 func_80001FF0(void);

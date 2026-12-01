@@ -44,7 +44,7 @@ void func_841035DC(s16 arg0) {
 
 extern void func_841035DC(s16);
 extern void func_8003F84C(s32, s16 *, u8 *);
-extern void PokeIcon_RequestBackgroundForObject(s32);
+extern void PokeIcon_RequestBackgroundForObject(void *); // PORT: void * where the definition takes a pointer
 void func_84103640(s32 arg0, s16 arg1) {
     func_841035DC(arg1);
     func_8003F84C(arg0, D_8418D240, D_8418D260);

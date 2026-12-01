@@ -46,7 +46,7 @@ void func_80071D98(u8 *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_80071DD8 begin */
-extern s32 func_8004B7A4(s32);
+extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 
 void func_80071DD8(s32 arg0) {
     s32 i;

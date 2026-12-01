@@ -368,11 +368,11 @@ extern void func_8004C8C0(s32);
 extern s8 func_8006397C(u8);
 extern s8 func_800639C0(u8);
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_80049290(s32, s32, s32);
+extern s32 func_80049290(s32 font, s32 flags, const char *text);// PORT: as defined in game/src/47580.c
 extern s32 func_80001FF0(void);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern u8 *process_geo_layout(s32, void *);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void GeoCamera_SetViewport(void *, s16, s16, s16, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
@@ -453,7 +453,7 @@ void func_88401364(s32 arg0) {
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
-extern s32 func_80047588(s32, s32);
+extern u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47580.c
 extern s32 D_8800687C;
 extern void Font_EnableLineBreak(void);
 extern void func_88401364(s32);

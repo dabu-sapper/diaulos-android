@@ -85,7 +85,7 @@ extern void func_816073A0(void *);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_800495BC(s32, s32, s32);
+extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);// PORT: as defined in game/src/47580.c
 extern void func_800499EC(void);
 extern void func_81607408(void);
 void func_81305A10(void *arg0, void *arg1, f32 arg2) {
@@ -150,7 +150,7 @@ extern void func_816048E0(s32, s32, s32, s32, f32);
 extern void func_816073A0(void *);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
-extern s32 func_800635E0(u8);
+extern s32 *func_800635E0(u8 arg0);// PORT: as defined in game/src/641E0.c
 extern void func_800499EC(void);
 extern void func_81607408(void);
 extern void func_8160732C(void *, void *);
@@ -261,7 +261,7 @@ void func_81305C54(void *arg0, void *arg1, f32 arg2) {
 
 extern Gfx *D_800D0510;
 extern void func_8004989C(s32);
-extern s32 func_816020BC(u8);
+extern s32 *func_816020BC(u8 arg0);// PORT: as defined in game/src/fragments/menu_widget_library/fragment11_D9520.c
 void func_81305FB4(void *arg0, void *arg1, f32 arg2) {
     s32 result;
 

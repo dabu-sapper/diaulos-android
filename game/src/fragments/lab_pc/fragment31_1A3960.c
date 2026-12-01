@@ -67,7 +67,7 @@ void func_88230770(void) {
 }
 
 
-extern void func_8821D930(s32);
+extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
 void func_88230878(void) {
     func_8821D930(D_882349A0 + 4);
 }
@@ -137,7 +137,7 @@ void func_88230A38(void) {
 }
 
 extern void func_800226C0(s32);
-extern s32 func_882026A4(s32, s32);
+extern void func_882026A4(u8 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/lab_pc/fragment31_175260.c
 extern void func_88002720(void *, u16, void *);
 extern s32 D_882345F4;
 void func_88230A88(void) {
@@ -157,7 +157,7 @@ void func_88230A88(void) {
     }
 }
 
-extern void func_889033A0(s32);
+extern void func_889033A0(void *arg0);// PORT: as defined in game/src/fragments/lab_widget_tree/fragment38_1D8990.c
 void func_88230B2C(void) { func_889033A0((D_882349B0 + 236)); func_8821D930((D_882349B0 + 8)); }
 
 extern void *func_800635E0(u8);

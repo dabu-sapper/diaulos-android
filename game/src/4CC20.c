@@ -1022,7 +1022,7 @@ s32 WidgetTree_RunMessagePanelSilent(s32 arg0, s32 arg1) {
     return (s32)func_8004DF38(arg0, arg1, 0);
 }
 
-extern u8* process_geo_layout(s32, void*);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 u8* func_8004DF38(s32 pool, s32 id, s32 index) {
     u8* result = NULL;
     HandlerResult_DE84D* descriptor;
@@ -1052,7 +1052,7 @@ void *func_8004DFEC(s32 arg0, s32 arg1, Func8004DFECArg arg2) {
     return func_8004E018(arg0, arg1, 0, arg2);
 }
 
-extern u8* process_geo_layout(s32, void*);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern void Model_AdjustTextureColors(u8*, Func8004DFECArg);
 void* func_8004E018(s32 pool, s32 id, s32 index, Func8004DFECArg tint) {
     s32 entry;

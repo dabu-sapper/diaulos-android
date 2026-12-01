@@ -146,7 +146,7 @@ void func_885011EC(u8* arg0) {
 #endif
 
 /* PORT: func_8004C874 is declared in port_types.h */                         /* extern */
-M2C_UNK LabPC_OpenMessageDialog(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, u8 *, M2C_UNK *, void (*)()); /* extern */
+void LabPC_OpenMessageDialog(s8 *title,s16 x,s16 y,s32 style,u8 red,u8 green,u8 blue,u8 delay,u8 kind,s32 *done,s32 *cancel,s32 *extra,void (*callback)(void)); /* extern */ // PORT: as defined in game/src/fragments/lab_widget_tree/fragment38_1D8990.c
 extern M2C_UNK D_88000E4C;
 
 void func_88501274(s16 arg0) {
@@ -386,15 +386,15 @@ extern s32 D_8800687C;
 extern s32 Envelope_Advance(u8 *);
 extern s32 GbSave_GetRecordCapacity(s32);
 extern void func_88002C2C(u8, u8, u8);
-extern s32 func_8004D1FC(s32);
-extern s32 func_8004CA10(s32);
+extern s32 func_8004D1FC(u8 *arg0);// PORT: as defined in game/src/4CC20.c
+extern s32 func_8004CA10(u16 *arg0);// PORT: as defined in game/src/4CC20.c
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 extern void func_88000808(u8, s16, s16, s32, s32);
 extern s32 Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 extern void func_88001144(s16, s16, s16, s16, s32);
 extern s32 func_880007B0(u8 *);
 extern void func_88002BA0(u8, u8, u8);
-extern s32 func_8004D27C(s32, s32, s32);
+extern s32 func_8004D27C(u8 *arg0, s32 arg1, s32 arg2);// PORT: as defined in game/src/4CC20.c
 extern void func_88002EC0(s16, s16, u16, u16, u8);
 // PORT: func_8004D19C is declared in port_types.h
 extern s32 func_8004D334(s32, s32);
@@ -406,7 +406,7 @@ extern void func_800498C4(void);
 extern u8 *func_88000308(Color_RGBA8 *, s16);
 extern void func_800496A4(s32, s32);
 extern void func_88000488(u8 *, s32);
-extern s32 func_80048E30(s32, s32, s32, u8 *, s32);
+extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);// PORT: as defined in game/src/47580.c
 extern s32 func_80064474(s32, s32);
 extern Gfx *D_800D0510;
 extern void func_800495F8(s32, s32, s32, char *, ...);
@@ -819,7 +819,7 @@ extern u8 *func_8006218C(s32, s32, s32, s32);
 extern u8 Deck_ReadEntries(u8 *, s32, u8 *);
 extern void func_8005EE88(s32, s32, u8 *);
 extern void func_80062304(u8 *);
-extern void HAL_Strcpy(u8 *, s32);
+extern s8 *HAL_Strcpy(s8 *arg0, s8 *arg1);// PORT: as defined in game/src/C180.c
 extern s32 func_80001FF0(void);
 extern void func_880024FC(u8 *, u8 *, u8, s32, s32, s32, s32, s32, s32);
 extern u8 *func_88000578(u8 *, u8);

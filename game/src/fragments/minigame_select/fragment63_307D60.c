@@ -119,7 +119,7 @@ void func_87E0469C(s32 arg0, s32 arg1) {
 /* mkdraft:func_87E0469C end */
 
 extern u8 *func_87F025B8(u8 *, void (*)(void));
-extern void func_87F02684(s32);
+extern void func_87F02684(void *); // PORT: void * where the definition takes a pointer
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_87F0AFD0(u8 *, f32 *, f32 *, s16 *);
@@ -231,7 +231,7 @@ void func_87E04A14(u8 *arg0) {
     func_87E13480(NULL);
 }
 
-extern void func_87F02684(s32);
+extern void func_87F02684(void *); // PORT: void * where the definition takes a pointer
 void func_87E04AA4(s32 arg0) {
     func_87F02684(arg0 + 8);
 }
@@ -491,7 +491,7 @@ void func_87E0520C(void *arg0, s32 arg1) {
     func_87E049A4(arg0);
 }
 
-extern void GfxImage_SetRenderTarget(Gfx **, s32);
+extern void GfxImage_SetRenderTarget(Gfx **displayList, GfxImage *image);// PORT: as defined in game/src/7A50.c
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h

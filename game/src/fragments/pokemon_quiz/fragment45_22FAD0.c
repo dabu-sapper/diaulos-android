@@ -19,12 +19,12 @@ extern u8 D_8AB16508;
 
 extern s32 func_8004C8C0(s32);
 extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(s32, s32);
+extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/src/4CC20.c
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *func_8004EB58(s32, s32);
-extern s32 process_geo_layout(s32, void *);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern void func_8AC06E98(void *);
 extern void *func_8AC06D8C();
 extern void func_8AB01378(s32, void *, s16);
@@ -506,7 +506,7 @@ extern void func_800225C4(s32);
 extern void func_8AB00BA4();
 extern void func_80021ED8(s32);
 extern s32 func_8AB0BACC(s32);
-extern void Geo_RenderRootNode(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 s32 func_8AB0B96C(s32 arg0) {
     s32 result = 0x32;
     s16 temp_v0;

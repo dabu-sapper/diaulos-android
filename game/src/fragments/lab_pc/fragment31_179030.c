@@ -146,7 +146,7 @@ void func_88205EB0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
 
 void func_88206430(void) { func_88200134(2, 2); func_88200134(3, 2); }
 
-extern void func_88003A00(s32);
+extern void func_88003A00(u8 *arg0);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
 extern s32 D_88234564;
 void func_88206460(void) {
     func_88003A00(D_88234564 + 0x88);

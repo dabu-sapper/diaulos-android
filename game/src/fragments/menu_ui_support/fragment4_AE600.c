@@ -122,7 +122,7 @@ void Gfx_SetupOrthoProjection(void) {
 }
 /* mkdraft:Gfx_SetupOrthoProjection end */
 
-extern void func_8004D1FC(s32);
+extern s32 func_8004D1FC(u8 *arg0);// PORT: as defined in game/src/4CC20.c
 extern void func_81800020(f32, f32, f32, f32, s16, s16, f32, f32);
 
 // Draws arg2 digits of arg3, right to left, 9 pixels apart starting at (arg0, arg1).

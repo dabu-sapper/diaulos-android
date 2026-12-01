@@ -71,8 +71,8 @@ void func_86007D98(Fragment47MotionPrefix *arg0, f64 x, f64 z, f64 scale) {
 }
 
 extern void func_87C00198();
-extern void *func_87C00160(u8 *, s32, u8 *);
-extern s32 func_87C00238(u8 *, u8 *, s32);
+extern void *func_87C00160(void *arg0, void *arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_actor_framework/fragment48_256020.c
+extern void *func_87C00238(void *arg0, void *arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_actor_framework/fragment48_256020.c
 void func_86007E4C(u8 *arg0, s32 arg1, s32 arg2) {
     u8 temp0[0x18];
     u8 temp1[0x18];
@@ -370,7 +370,7 @@ f64 func_86008BB4(Fragment47MotionPrefix *object, s32 flag, u8 *point, void *nor
 extern f64 func_87C007DC(const f64 *, const f64 *);
 extern void func_87C00814(void *, void *, f64 *);
 extern void *func_87C002A8(void *, void *, f64);
-extern void *func_87C00160(u8 *, s32, u8 *);
+extern void *func_87C00160(void *arg0, void *arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_actor_framework/fragment48_256020.c
 extern f64 func_86008BB4(Fragment47MotionPrefix *, s32, u8 *, void *, f64, f64, f64);
 
 // Fragment47MotionPrefix and Fragment47SteeringVector are declared at the top of

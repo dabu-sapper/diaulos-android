@@ -154,7 +154,7 @@ void BattleAnim_ModelDispatch_176(u8 *arg0, s32 arg1) {
     func_84108940(arg0 + 0xB4, 0);
 }
 
-extern void func_8411EFE4(s32);
+extern void func_8411EFE4(void *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 void BattleAnim_ModelDispatch_022(u8 *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120BB4(arg0, arg1);

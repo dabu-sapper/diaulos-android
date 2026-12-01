@@ -333,7 +333,7 @@ u8 *func_8AF00504(s16 arg0) {
 }
 /* mkdraft:func_8AF00504 end */
 
-extern void func_800503A4(s32);
+extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 extern void func_8AC00738();
 void func_8AF00620(void) {
     s32 var_s1;
@@ -1074,7 +1074,7 @@ s32 func_8AF01D7C(s32 arg0)
 
 M2C_UNK StageFade_StartFromOpaque(M2C_UNK);         /* extern */
 M2C_UNK func_800086A4(M2C_UNK);                     /* extern */
-s32 func_80043678(s32);                             /* extern */
+s32 func_80043678(u8 *arg0);                             /* extern */ // PORT: as defined in game/src/43700.c
 M2C_UNK func_8AC0080C(M2C_UNK);                     /* extern */
 void func_8AF0007C(s32);                         /* extern */
 s32 func_8AF01D7C(s32);                             /* extern */

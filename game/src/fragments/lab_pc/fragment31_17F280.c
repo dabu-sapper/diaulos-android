@@ -318,7 +318,7 @@ void func_8820CCA8(void) {
 
 extern u8 D_88234934;
 extern void func_88A016F0(s32, u8*, s16);
-extern void func_88202AA0(s32, s16);
+extern void func_88202AA0(u8 *arg0, s16 arg1);// PORT: as defined in game/src/fragments/lab_pc/fragment31_175260.c
 extern void func_88001900(void);
 void func_8820CE2C(void) {
     u32 index;
@@ -361,7 +361,7 @@ extern void LabPC_CreateSortDialog();
 extern void func_882064B4(s32, s32 *, void *, void *);
 extern void func_880020CC(void *);
 extern void func_88002720(s16 *, u16, s32 *);
-extern s32 func_8822CED0(u8, s16, u8, void (*)(void));
+extern u8 *func_8822CED0(u8 arg0, s16 arg1, u8 arg2, void (*arg3)(void));// PORT: as defined in game/src/fragments/lab_pc/fragment31_19F570.c
 extern u8 func_88A01074(u8, u8, s32);
 
 #define ST ((u8 *)D_88234710)
@@ -1307,10 +1307,10 @@ extern void func_800496A4(s32, s32);
 extern void func_8004989C(s32);
 extern void func_800499EC(void);
 extern void func_88206714(u8 *, u8);
-extern void func_88207D14(s32);
+extern void func_88207D14(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_179030.c
 extern void func_8820ED44(u8, u8);
 extern void func_88005C7C(void);
-extern void func_88206CC0(u8 *, s32, s32, s32, s32, s32, void *);
+extern void func_88206CC0(s32 **arg0, u8 arg1, s32 arg2, s16 arg3, void *arg4, void *arg5, void (*arg6)(void));// PORT: as defined in game/src/fragments/lab_pc/fragment31_179030.c
 extern void func_88000808(u8, s32, s32, s32, s32);
 extern void func_880006BC(u8 *);
 extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);

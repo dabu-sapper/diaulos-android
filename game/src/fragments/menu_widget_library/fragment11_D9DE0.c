@@ -771,7 +771,7 @@ void func_8160615C(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
 
 extern u8 func_80062D5C(u8);
 extern u8 func_80062D98(u8);
-extern s32 func_80062CE0(u8);
+extern s32 *func_80062CE0(u8 arg0);// PORT: as defined in game/src/638E0.c
 extern s32 func_80063270(u8);
 extern u8 func_80062DD4(u8);
 // PORT: func_8004C874 is declared in port_types.h
@@ -1421,7 +1421,7 @@ s32 func_816087C8(u8 *arg0) {
 }
 
 extern s32 func_80064474(u8, u16);
-extern void func_800495BC(s32, s32, s32);
+extern void func_800495BC(s32, s32, void *); // PORT: void * where the definition takes a pointer
 // PORT: func_8004C874 is declared in port_types.h
 void func_81608890(s32 arg0, s32 arg1, u8 *arg2) {
     s32 status;
@@ -1526,9 +1526,9 @@ void func_81608A38(s32 arg0, s32 arg1, u8 arg2, f32 arg3) {
 }
 
 /* mkdraft:func_81609170 begin */
-extern s32 func_800472E0(s32);
-extern s32 func_80049148(s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, s32);
+extern s32 func_800472E0(u8 *arg0);// PORT: as defined in game/src/47580.c
+extern s32 func_80049148(s32, s32, void *); // PORT: void * where the definition takes a pointer
+extern void func_800495F8(s32, s32, s32, void *); // PORT: void * where the definition takes a pointer
 extern void func_800496A4(s32, s32);
 extern void func_8004989C(s32);
 extern void func_800498C4(void);
@@ -1590,7 +1590,7 @@ extern f32 func_816092FC(void);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(u8, u8, u8, s32);
-extern void func_800495F8(s32, s32, s32, s32);
+extern void func_800495F8(s32, s32, s32, void *); // PORT: void * where the definition takes a pointer
 extern void func_800499EC(void);
 
 

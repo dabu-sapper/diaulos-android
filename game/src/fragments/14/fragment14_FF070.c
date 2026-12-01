@@ -123,7 +123,7 @@ s32 func_81307228(unk_func_81306F74 *arg0) {
 }
 
 /* mkdraft:func_8130728C begin */
-extern void func_81600F0C(s32, s32, s32, s32, s32);
+extern void func_81600F0C(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);// PORT: as defined in game/src/fragments/menu_widget_library/fragment11_D7BC0.c
 extern s32 func_81600DA8(void *, void *);
 extern void func_816078C4(s32, s32, s32, s32, s32, s32);
 extern void func_81606B5C(s32, s32, s32, s32);
@@ -792,7 +792,7 @@ void func_81308E3C(void *arg0)
 }
 
 /* mkdraft:func_81308F54 begin */
-extern void func_8130EB04(void *, s32, void *, s32, s32, s16 *, s16 *, s32);
+extern void func_8130EB04(u8 *arg0, s16 arg1, u8 *arg2, s16 arg3, unk_D_8130EB04 *arg4, unk_func_8130D45C *arg5, unk_func_8130D45C *arg6, s32 arg7);// PORT: as defined in game/src/fragments/14/fragment14_104FC0.c
 extern s32 func_8130456C(void *, void *);
 extern void func_800226C0(s32);
 extern void func_81304788(u8 *, s32 *, s32);
@@ -833,7 +833,7 @@ void func_81308F54(void *arg0) {
 }
 /* mkdraft:func_81308F54 end */
 
-extern s32 func_8130437C(s32 arg0);
+extern s32 func_8130437C(u8 *arg0);// PORT: as defined in game/src/fragments/14/fragment14_FAD40.c
 extern void func_800226C0(s32);
 void func_8130911C(void *arg0) {
     struct S { u8 pad0[0x137AC]; s32 value; u8 gap0[0x20]; f32 fvalue; u8 gap1[0x10]; s32 flag; u8 gap2[0x8]; s32 flag2; u8 gap3[1]; u8 state; };
@@ -859,7 +859,7 @@ end:
     ;
 }
 
-extern s32 func_813042E4(s32, void *);
+extern s32 func_813042E4(void *, void *); // PORT: void * where the definition takes a pointer; the call count differs from the definition
 extern void func_800226C0(s32);
 void func_813091E0(void *arg0) {
     struct S { u8 pad0[0x137AC]; s32 value; u8 gap[0x34]; s32 flag; u8 gap1[0xD]; u8 state; };

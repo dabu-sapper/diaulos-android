@@ -1267,7 +1267,7 @@ void func_8F803130(void) {
 extern u16 D_8F809FE6, D_8F809FF0;
 extern void Input_SetRepeatController(s32);
 extern s32 func_8005A134(s32);
-extern void GbSave_ReadRtcTimeWithSavedOffset(s32, s32, s32, s32, s32);
+extern s32 GbSave_ReadRtcTimeWithSavedOffset(u8 port, u16 *days, u8 *hours, u8 *minutes, u8 *seconds);// PORT: as defined in game/src/585D0.c
 extern void *func_8005EE88(s32, s32, void*);
 extern s32 func_8005DA1C(s32);
 void func_8F8031F8(s32 id) {
@@ -1297,7 +1297,7 @@ void func_8F8031F8(s32 id) {
 extern s32 func_8005D8C0(void);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
-extern s32 func_80047588(s32, s32);
+extern u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47580.c
 // PORT: func_8004C09C is declared in port_types.h
 extern void func_8004C4B0(s32);
 extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);

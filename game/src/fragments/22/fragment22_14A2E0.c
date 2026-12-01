@@ -40,7 +40,7 @@ void func_82700020(void *arg0) {
 extern Fragment22ModelPreview *D_827031C4;
 
 s32 ModelAnim_IsFinished(u8 *);
-s32 Vec3f_SetComponentsDuplicate(s32 *, f32, f32, s32);
+void *Vec3f_SetComponentsDuplicate(s32 *, f32, f32, s32); // PORT: void * where the definition takes a pointer
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 extern void *D_80087200;
 
@@ -424,15 +424,15 @@ extern s32 D_1000000, D_446E30, D_447D00, D_82D00000, D_88700000;
 extern s32 fragment36_ROM_START, fragment37_ROM_START, fragment82_ROM_START, fragment83_ROM_START;
 extern s32 D_827031B0, D_827031B4, D_827031BC;
 extern u8 D_82703340[], D_82703350[];
-extern s32 Asset_LoadToSegment(u32, s32 *, s32 *, s32);
-extern s32 Fragment_Load(s32, s32 *, s32 *);
+extern u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);// PORT: as defined in game/src/4420.c
+extern void *Fragment_Load(s32, s32 *, s32 *); // PORT: void * where the definition takes a pointer
 extern s32 Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
 extern s32 Gfx_FreeDisplayListBuffers();
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_80008514 is declared in port_types.h
 extern s32 func_80008574();
-extern s32 func_80047588(s32, s32);
+extern u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47580.c
 extern s32 func_80047610();
 extern s32 func_8004C398();
 extern s32 func_8005487C(u8 *);

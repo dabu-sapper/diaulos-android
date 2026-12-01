@@ -54,7 +54,7 @@ void func_828000CC(u8 *arg0) {
 }
 
 extern void func_81600954(void *);
-extern void func_81600A34(void *, s32, s32, s32, s32, s32, s32);
+extern void func_81600A34(u8 *arg0, void *id, s32 arg2, s32 x, s32 y, s32 width, s32 height);// PORT: as defined in game/src/fragments/menu_widget_library/fragment11_D7BC0.c
 extern void func_82801BE8(void *, void *);
 extern void func_81600B30(void *);
 void func_8280018C(u8 *arg0, s32 arg1) {

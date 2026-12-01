@@ -163,7 +163,7 @@ u8 *func_80060DDC(u8 *arg0, s8 *arg1) {
     }
 }
 
-extern s32 func_8004B7A4(s32);
+extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 extern void Pokemon_ValidateSpeciesForGbPort(void *, u8);
 extern void Pokemon_ValidateMovesForGbPort(void *, u8);
 extern void func_80062978(void *, s32);

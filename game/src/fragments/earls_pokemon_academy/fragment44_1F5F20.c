@@ -80,10 +80,10 @@ void func_8AF07FF0(void) {
 extern s32 func_8AC00270;
 extern s32 func_8AF013D8(s32, void *);
 
-s32 func_8AF00504(s32 arg0);
+u8 *func_8AF00504(s16 arg0);// PORT: as defined in game/src/fragments/earls_pokemon_academy/fragment44_1EE290.c
 s32 func_8AF003A8(s32 arg0);
 u8 *func_8AC06D8C(s32 arg0, s32 arg1);
-s32 func_8004E308(s32 arg0, s32 *arg1, s32 arg2);
+s32 func_8004E308(void *arg0, s32 *arg1, void *arg2); // PORT: void * where the definition takes a pointer
 s32 func_8AC04744(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_8AC05E40(s32 arg0, s32 arg1, s32 *arg2);
 s32 func_8AC02C80(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);

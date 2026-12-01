@@ -88,7 +88,7 @@ extern void Gfx_FreeDisplayListBuffers(void);
 extern void func_8004C4B0(s32);
 extern void func_8004C8C0(s32);
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_87F08E3C(s32, s32);
+extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 extern void func_80047588(s32, s32);
 extern void Asset_LoadToSegment(u32, u8 *, u8 *, s32);
 extern void func_87F0DBE0(u8 *, s32);

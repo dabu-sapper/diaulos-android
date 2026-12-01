@@ -607,7 +607,7 @@ void func_88509E74(void) {
 extern u8 D_8850D6D8;
 void func_8850A0A0(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
 extern s32 D_880068B8;
-extern void func_8004D878(s32, s32, s32);
+extern u8* func_8004D878(u8* destination, s32 id, u8* mon);// PORT: as defined in game/src/4CC20.c
 void func_8850A0A0(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
 void func_88509EC8(void) {
     func_8850A0A0(0, 0, 0x280, 0x1E0);
@@ -1192,7 +1192,7 @@ void func_8850BACC(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5) {
                          0, (s32)mirror_step, (s16)step, 0);
 }
 
-extern void GfxImage_SetRenderTarget(Gfx **, s32);
+extern void GfxImage_SetRenderTarget(Gfx **displayList, GfxImage *image);// PORT: as defined in game/src/7A50.c
 extern void BgStage_DrawFrame(void);
 extern void func_80045DB4(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 

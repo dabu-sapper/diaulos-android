@@ -6,7 +6,7 @@ void* GeoNode_CreateContainer(void*, void*);
 
 
 
-extern void GeoNode_CreateModelPart(s32, u8 *, s32, u8 *, u8 *, u8 *);
+extern void GeoNode_CreateModelPart(void *, u8 *, s32, u8 *, u8 *, u8 *); // PORT: void * where the definition takes a pointer
 extern void func_80038F8C(u8 *, u8 *);
 extern u8 D_800948DC[];
 extern u8 D_800948E4[];
@@ -85,12 +85,12 @@ void BattleAnim_SetModelAnimFrame(u8 *arg0, s16 arg1) {
 }
 
 extern s32 D_8418CA20[];
-extern void func_8003F114(u8 *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 void func_841048E0(u8 *arg0, s16 arg1) {
     func_8003F114(arg0, 0, -1, D_8418CA20[arg1]);
 }
 
-extern void ModelAnim_BindTransformCurve(u8 *, s32, s32, s32);
+extern void ModelAnim_BindTransformCurve(u8 *, s32, void *, s32); // PORT: void * where the definition takes a pointer
 void BattleAnim_BindModelAnim(u8 *arg0, s16 arg1) {
     ModelAnim_BindTransformCurve(arg0, 0, D_8418CA20[arg1], 0x10000);
 }

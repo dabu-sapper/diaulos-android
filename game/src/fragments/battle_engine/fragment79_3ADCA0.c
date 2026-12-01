@@ -512,7 +512,7 @@ void func_8413FBC4(s16 arg0, s16 arg1, u8 arg2) {
     Gfx_DrawTextureRgba16(arg0, arg1, 0x20, 0x20, *(u8 **)((u8 *)v0 + 8), *(u16 *)((u8 *)v0 + 4), 0);
 }
 
-extern s32 func_80049148(s32, s32, s32);
+extern s32 func_80049148(s32 font, s32 flags, const char *format, ...);// PORT: as defined in game/src/47580.c
 // PORT: func_8004C874 is declared in port_types.h
 void func_8413FC34(void)
 {
@@ -1931,7 +1931,7 @@ void func_841440B4(void *arg0) {
 
 extern u8 *D_84195208[];
 extern u8 *D_841951F8;
-extern s32 func_80062CE0(u8);
+extern s32 *func_80062CE0(u8 arg0);// PORT: as defined in game/src/638E0.c
 extern u8 *func_8413D29C(u8);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800495F8(s32, s32, s32, void *, ...);
@@ -1964,10 +1964,10 @@ void func_84144118(u8 *arg0) {
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
 }
 
-extern s32 func_80062CE0(u8);
+extern s32 *func_80062CE0(u8 arg0);// PORT: as defined in game/src/638E0.c
 extern s32 func_8413E490(u8);
 extern void func_800496A4(s32, s32);
-extern void func_80048E30(void *, s32, s32, s32, s32);
+extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);// PORT: as defined in game/src/47580.c
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_8004989C(s32);
 extern u8 * D_84195208[];
@@ -2052,8 +2052,8 @@ void func_84144514(void *arg0) {
 extern u8 *D_841951F8;
 extern u8 *D_84195208[];
 extern void func_800495F8(s32, s32, s32, void *, ...);
-extern void func_80048E30(void *, s32, s32, s32, s32);
-extern s32 func_80062CE0(u8);
+extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);// PORT: as defined in game/src/47580.c
+extern s32 *func_80062CE0(u8 arg0);// PORT: as defined in game/src/638E0.c
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern s32 *func_800635E0(u8);
@@ -2110,7 +2110,7 @@ void func_84144634(u8 *state) {
 }
 /* mkdraft:func_84144634 end */
 
-extern void func_80048E30(void *, s32, s32, s32, s32);
+extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);// PORT: as defined in game/src/47580.c
 extern void func_800495F8(s32, s32, s32, void *, ...);
 // PORT: func_8004C874 is declared in port_types.h
 void func_8414491C(struct R { u8 pad[10]; s16 x; s16 y; } *arg0) {
@@ -2125,7 +2125,7 @@ void func_8414491C(struct R { u8 pad[10]; s16 x; s16 y; } *arg0) {
 
 extern u8 *D_84195200[];
 // PORT: func_8004C54C is declared in port_types.h
-extern s32 func_8004C8A0(void *, s32, s32, s32);
+extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
 extern void func_800495F8(s32, s32, s32, void *, ...);
 void func_84144A00(void *arg0) {
     u8 index;

@@ -159,7 +159,7 @@ extern SceneContext69650 *BattleScene_ResetParticipantModelFlags(s32);
 extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern void func_8006A180(void);
 extern void *func_8006B928(void);
-extern s32 func_8006C58C(void);
+extern void *func_8006C58C(void);// PORT: as defined in game/src/6AA80.c
 extern void func_8006AC4C(s32);
 extern void func_8006ACCC(s32);
 extern void func_8006B0B8(void);

@@ -175,7 +175,7 @@ s32 func_87E07ED8(s32 arg0) {
 }
 
 s32 func_87E07E38(s32);
-extern void func_87F0F1C0(s32, s32);
+extern void func_87F0F1C0(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_3312D0.c
 
 void func_87E07F18(s32 arg0) {
     s32 temp_v0;
@@ -605,12 +605,12 @@ void func_87E088E0(F63_088E0_Owner *p) {
     func_87E0168C(3, 0xC8, 0x28);
 }
 
-extern void func_87E0C628(s32, s32);
-extern void func_87E0DAE0(s32, s32);
+extern void func_87E0C628(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30F070.c
+extern void func_87E0DAE0(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_310270.c
 extern void func_87E12674(s32, s32);
-extern void func_87E14FF4(s32, s32);
-extern void func_87E179F4(s32, s32);
-extern void func_87F0D48C(s32, s32, s32);
+extern void func_87E14FF4(u8 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_317060.c
+extern void func_87E179F4(u8 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_319010.c
+extern void func_87F0D48C(u8 *arg0, void *arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32FE10.c
 void func_87E08B14(s32 arg0) {
     main_pool_push_state(0x434D4C42);
     func_87E0C628(arg0 + 0x60, *(s32 *)((u8 *)arg0 + 0x20));
@@ -624,7 +624,7 @@ void func_87E08B14(s32 arg0) {
 extern void func_87E0BE28(s32);
 extern void func_87E0CD84(s32);
 extern void func_87E12D28(s32);
-extern void func_87E1532C(s32);
+extern void func_87E1532C(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_317060.c
 void func_87E08B90(s32 arg0) {
     func_87E0BE28(arg0 + 0x60);
     func_87E0CD84(arg0 + 0x8C);
@@ -669,7 +669,7 @@ void func_87E08BEC(s32 arg0, void *arg1) {
     }
 }
 
-extern s32 func_87E0B0EC(s32);
+extern s32 func_87E0B0EC(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30E370.c
 extern void func_87E08810(s32);
 extern void func_87E08B14(s32);
 extern void func_87E08844(s32, s32);
@@ -755,7 +755,7 @@ extern void func_87E17EB8(u8 *);
 extern void func_87E0C590(u8 *, s32);
 extern void func_87E0D43C(u8 *);
 extern s32 func_87E0F144(u8 *, s32);
-extern void func_87E12AA0(u8 *, s32, s32);
+extern void func_87E12AA0(void *arg0, s32 arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_select/fragment63_315A90.c
 extern void WidgetTree_RunMessagePanelSilent_fragment63(s32, s32);
 extern void func_87E0C608(u8 *, s32);
 extern void func_87E12CB8(s32);
@@ -1153,7 +1153,7 @@ extern s32 func_80001FF0(void);
 extern void func_80027774(u16, u8);
 extern void Audio_PlayDefaultSound(s32);
 extern s32 ListSlots_UpdateState(u8 *);
-extern void func_87E15478(s32);
+extern void func_87E15478(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_317060.c
 extern void func_87E154E4(s32);
 extern void func_87E14F98(s32);
 extern void func_87E10F50(s32);
@@ -1287,13 +1287,13 @@ void func_87E09F20(u8 *arg0) {
 }
 extern s32 func_87E07ED8(s32);
 extern void func_87E14F98(s32);
-extern void func_87F0F3E4(s32);
+extern void func_87F0F3E4(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_3312D0.c
 extern void func_87E10EA8(s32);
 extern void func_87E10F2C(s32);
-extern s32 func_87E15698(s32);
-extern s32 func_87F0F2B8(s32, s32);
+extern s32 func_87E15698(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_317060.c
+extern s32 func_87F0F2B8(void *, s32); // PORT: void * where the definition takes a pointer
 extern void func_87E10F50(s32);
-extern void func_87F0F390(s32);
+extern void func_87F0F390(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_3312D0.c
 
 void func_87E0A1B8(s32 arg0) {
     s32 sp2C;
@@ -1421,7 +1421,7 @@ s32 func_87E0A620(void *arg0) {
 
 extern void func_87E0C8DC(s32);
 extern void func_87E0F124(s32);
-extern void func_87E17D40(s32);
+extern void func_87E17D40(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_319010.c
 
 void func_87E0A724(s32 arg0) {
     func_87E0C8DC(arg0 + 0x60);
@@ -1455,7 +1455,7 @@ void func_87E0A7C8(s32 arg0) {
     func_87E00590();
 }
 
-extern void WidgetTree_OpenMessagePanel_fragment63(s32);
+extern void WidgetTree_OpenMessagePanel_fragment63(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_317060.c
 
 void func_87E0A800(s32 arg0) {
     func_87E0F124(arg0 + 0x8C);

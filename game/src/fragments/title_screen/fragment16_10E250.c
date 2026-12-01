@@ -30,10 +30,10 @@ extern s32 D_82001EB4;
 extern s32 func_80001FF0(void);
 extern s32 func_800356CC(s32);
 extern s32 func_8004DC6C(s32, s16 *);
-extern s32 func_8004DCFC(s32, s32);
-extern s32 func_8004E308(s32, s32 (*)(s32, u8 *), s32);
+extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/src/4CC20.c
+extern s32 func_8004E308(void *, s32 (*)(s32, u8 *), void *); // PORT: void * where the definition takes a pointer
 extern void *func_8004EB58(s32, s32);
-extern s32 func_8005049C(void *, s32);
+extern void *func_8005049C(void *, s32); // PORT: void * where the definition takes a pointer
 // PORT: main_pool_get_available is declared in main_pool.h
 
 // Fragment 16 (title screen) setup. Resets the menu state words, sets the

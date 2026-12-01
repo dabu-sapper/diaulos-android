@@ -121,13 +121,13 @@ void func_83F00298(void) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK Asset_LoadToSegment(u32, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3); /* extern */ // PORT: as defined in game/src/4420.c
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 /* PORT: StageContext_Allocate is declared in port_types.h */ /* extern */
 /* PORT: func_80008514 is declared in port_types.h */                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
-M2C_UNK func_80047588(M2C_UNK, M2C_UNK);            /* extern */
+u8 *func_80047588(s32 flags, s32 side);            /* extern */ // PORT: as defined in game/src/47580.c
 M2C_UNK func_80047610();                            /* extern */
 /* PORT: func_8004C09C is declared in port_types.h */                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */

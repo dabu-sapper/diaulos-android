@@ -4,7 +4,7 @@
 
 extern void func_87F0455C(void);
 extern void func_87F024CC(void);
-extern void func_86004FDC(void *, s32);
+extern void func_86004FDC(void *state, void *resource);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_24AE60.c
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_8600520C(void *);
 void func_8600CDD0(s32 arg0) {

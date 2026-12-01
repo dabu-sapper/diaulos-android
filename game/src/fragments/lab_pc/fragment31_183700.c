@@ -51,10 +51,10 @@ void Input_SetRepeatController(s32);
 s32 func_80001FF0();
 s32 func_8004C4B0(s32);
 void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
-s32 func_88001C6C(s32, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_88001C6C(void *arg0, u16 arg1, u8 arg2, s16 arg3, u8 arg4, s16 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9, s32 arg10);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_167940.c
 s32 func_88005B60(s32, s32 *, s32 *, s32 *);
-s32 func_882011E0(s32);
-s32 func_88204080(s32);
+void func_882011E0(void *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_174460.c
+void func_88204080(void *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_1768F0.c
 s32 func_88205EB0(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void (*)());
 s32 func_8822E950();
 s32 func_88800020();
@@ -369,7 +369,7 @@ s32 func_88211018(void) {
 extern u8 *func_800534FC(s32);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 extern s32 func_8004C594(s32, s32);
-extern s32 func_8004C8A0(void *, s32, s32, s32);
+extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
 void *func_88211084(void *arg0, void *arg1) {
     if ((*(u8 **)((u8 *)arg0 + 0))[8] == 2) {
         HAL_Strcpy((s8 *)arg1, (s8 *)func_800534FC(*(u8 *)((u8 *)arg0 + 4)));
@@ -505,7 +505,7 @@ extern s32 D_880068B4;
 extern s16 D_8800EF58;
 extern u8 D_88006020[];
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_88206508(s32, void *);
+extern void func_88206508(void *arg0, u8 *arg1);// PORT: as defined in game/src/fragments/lab_pc/fragment31_179030.c
 extern void func_800226C0(s32);
 extern void func_88001900(void);
 extern void func_880020CC(void *);
@@ -889,7 +889,7 @@ void func_882125C0(u8 arg0, u8 arg1)
 
 extern void func_80047634(s32);
 extern void func_80047650(s32);
-extern void func_80048E30(s32, s16, s16, s32, s32);
+extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);// PORT: as defined in game/src/47580.c
 extern void func_800496A4(s32, s32);
 extern s32 D_8800687C;
 void func_882129DC(s16 arg0, s16 arg1, s32 arg2) {
@@ -910,7 +910,7 @@ extern s32 D_882346F0;
 extern s32 D_88A01C30;
 extern s8 **D_8823466C[];
 extern s32 func_88005CC0(s32, void *);
-extern void func_88000488(s32, s32);
+extern void func_88000488(s32 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_166060.c
 extern void func_882129DC(s16, s16, s32);
 extern void func_88212A3C(s16, s16, u8);
 extern s32 func_8800005C(void);
@@ -977,8 +977,8 @@ void func_88212A94(u8 column, u8 limit) {
 
 extern s16 D_8800EF58;
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_80049064(s32, s32, s32, s32);
-extern void func_80048E30(s32, s16, s16, s32, s32);
+extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
+extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);// PORT: as defined in game/src/47580.c
 extern void func_800496A4(s32, s32);
 void func_88212E00(void) {
     if (D_8800EF58 == 0 && D_882346F0 == 0) {

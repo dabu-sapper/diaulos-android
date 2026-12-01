@@ -41,7 +41,7 @@ void func_82400108(s32 arg0) {
     } while (var_s0 != 0xB40);
 }
 
-extern void func_8003F114(u8 *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 void func_82400154(u8 *arg0, s32 arg1, void *arg2, f32 arg3, s32 arg4, s16 arg5) {
     struct Transform { u8 pad[0x24]; f32 v[6]; };
     Vec3f *src = (Vec3f *)arg2;

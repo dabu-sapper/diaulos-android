@@ -174,7 +174,7 @@ void LabPC_UpdateSortDialogInput(void) {
     }
 }
 
-extern void func_8821D930(s32);
+extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
 void func_8822D874(void) {
     func_8821D930(D_88234940 + 4);
 }

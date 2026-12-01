@@ -380,7 +380,7 @@ void func_80051830(void *arg0, void *arg1) {
     (*(u16 *)((u8 *)(arg0) + (0x26))) = (u16) (*(u16 *)((u8 *)(arg0) + (0x28)));
 }
 
-extern void func_800615D0(s32,s32); void func_80051864(s32 a0,s32 a1){func_800615D0(a1,a0);}
+extern void func_800615D0(void *arg0, void *arg1); void func_80051864(s32 a0,s32 a1){func_800615D0(a1,a0);} // PORT: as defined in game/src/615D0.c
 
 void func_80051890(u8 *arg0, u8 *arg1) {
     u8 *temp_a3 = arg0;

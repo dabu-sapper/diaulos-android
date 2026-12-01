@@ -7,7 +7,7 @@ extern s32 func_800356CC(s32 arg0);
 // PORT: BinArchive_Open is declared in port_types.h
 // PORT: func_80004B4C is declared in port_types.h
 extern s32 func_8006AFB4(s32 arg0);
-extern void func_80054CC4(u8 *arg0, s32 arg1);
+extern s32 func_80054CC4(u8 *arg0, u8 *arg1);// PORT: as defined in game/src/517E0.c
 
 
 void func_82600020(u8 *arg0) {

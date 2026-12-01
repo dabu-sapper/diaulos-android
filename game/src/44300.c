@@ -6,7 +6,7 @@ extern s32 D_80094CF0; s32 func_80043700(s32 arg0, s32 arg1) { if (!arg0) { D_80
 
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern s32 process_geo_layout(s32, void *);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void GeoCamera_SetViewport(void *, s16, s16, s16, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
@@ -213,10 +213,10 @@ extern s32 Pokemon_GetDisplaySpecies();
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void GfxImage_SetRenderTarget(Gfx **, s32);
+extern void GfxImage_SetRenderTarget(Gfx **displayList, GfxImage *image);// PORT: as defined in game/src/7A50.c
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void func_8003C964(s32);
-extern void Geo_RenderRootNode(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void GfxImage_FillCurrent(Gfx **, u16);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);

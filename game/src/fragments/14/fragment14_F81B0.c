@@ -11,9 +11,9 @@ u8 func_800606F4(s32);
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/14/fragment14_F81B0/D_81312180.s")
 
 
-extern void func_81310894(void *, s32);
+extern void func_81310894(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_1077C0.c
 extern s32 func_8131109C(void *);
-extern void func_8130F7B8(s32, s32);
+extern f32 func_8130F7B8(u8 *arg0, s16 *arg1);// PORT: as defined in game/src/fragments/14/fragment14_1077C0.c
 
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
@@ -277,9 +277,9 @@ void Fragment14_AdvanceSelectionSlot(void *arg0, s32 arg1) {
 
 extern u8 D_8009F860[];
 extern void PokeIcon_InitResourceArchives(void);
-extern s32 PokeIcon_AllocLoadContext(s32);
-extern s32 ModelPreview_Create(s32, s32, s32);
-extern s32 func_8004D878(u8 *, s32, u8 *);
+extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
+extern void *ModelPreview_Create(void *, s32, s32); // PORT: void * where the definition takes a pointer
+extern u8* func_8004D878(u8* destination, s32 id, u8* mon);// PORT: as defined in game/src/4CC20.c
 extern void func_800060F4(s16, s16);
 extern s32 func_80055948(s32);
 extern s32 func_80055A74(s32);
@@ -395,9 +395,9 @@ s32 Fragment14_GetSelectionExitStatus(void *arg0) {
     return 0;
 }
 
-extern void func_8130A570(s32, s32);
-extern void func_81304208(s32);
-extern void func_81311C18(s32);
+extern s32 func_8130A570(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/14/fragment14_1025F0.c
+extern s32 func_81304208(u8 *arg0);// PORT: as defined in game/src/fragments/14/fragment14_FAD40.c
+extern void func_81311C18(u8 *arg0);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
 void func_81300BA0(s32 arg0) { func_8130A570(arg0 + 0xDA8, 0); func_81304208(arg0 + 0x15370); func_81311C18(arg0 + 0x74); }
 
 void func_81300BE8(void *arg0, void *arg1, s32 arg2) {
@@ -630,8 +630,8 @@ void func_8130150C(void *arg0) {
 
 extern void func_813000BC(void *arg0, s32 arg1);
 extern void Fragment14_AdvanceSelectionSlot(void *arg0, s32 arg1);
-extern void func_8130F7B8(s32, s32);
-extern void func_81310894(void *, s32);
+extern f32 func_8130F7B8(u8 *arg0, s16 *arg1);// PORT: as defined in game/src/fragments/14/fragment14_1077C0.c
+extern void func_81310894(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_1077C0.c
 extern s32 func_8131109C(void *);
 void Fragment14_UpdateSlotDialog(void *arg0, s32 arg1) {
     s32 result;
@@ -668,13 +668,13 @@ void Fragment14_UpdateSlotDialog(void *arg0, s32 arg1) {
 
 extern void Fragment14_AdvanceSelectionSlot(void *, s32);
 extern void func_81300BE8(void *, void *, s32);
-extern void func_8130F2C4(void *, s32);
+extern void func_8130F2C4(u8 *arg0, u8 *arg1);// PORT: as defined in game/src/fragments/14/fragment14_104FC0.c
 extern s32 func_81304AD0(void *);
 extern void func_81306F74(void *, void *);
 // PORT: Fragment14_UpdateGridState is declared in fragment14.h
-extern void func_81303EF4(void *, s32);
-extern void func_8130A044(void *, s32);
-extern void func_81311AAC(void *, s32);
+extern void func_81303EF4(unk_func_81303648 *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_FAD40.c
+extern void func_8130A044(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_FF070.c
+extern void func_81311AAC(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
 void func_81301648(Fragment14SetupState *arg0, s32 arg1) {
     s32 result;
 
@@ -700,7 +700,7 @@ void func_81301648(Fragment14SetupState *arg0, s32 arg1) {
 }
 
 extern void func_813000BC(void *arg0, s32 arg1);
-extern void func_81311AAC(void *, s32);
+extern void func_81311AAC(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
 void Fragment14_UpdateSelectionPreview(void *arg0, s32 arg1) {
     s32 result;
 
@@ -812,8 +812,8 @@ void Fragment14_UpdateSelectionCommit(void *arg0, s32 arg1) {
 }
 
 void func_8130C334(void *);
-void func_81311AAC(void *, s32);
-void func_8130F2C4(void *, s32);
+void func_81311AAC(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
+void func_8130F2C4(u8 *arg0, u8 *arg1);// PORT: as defined in game/src/fragments/14/fragment14_104FC0.c
 void func_8130B3B8(void *, void *);
 void func_813000BC(void *, s32);
 void func_81301BDC(s32 arg0, s32 arg1) {
@@ -843,18 +843,18 @@ void func_81301CCC(u8 *arg0, s32 arg1) {}
 void func_81301CD8(u8 *arg0, s32 arg1) {}
 
 extern void func_81311030(s32);
-extern void func_8130F7B8(s32, s32);
+extern f32 func_8130F7B8(u8 *arg0, s16 *arg1);// PORT: as defined in game/src/fragments/14/fragment14_1077C0.c
 void func_81301CE4(s32 arg0) {
     s32 temp_a0 = arg0 + 0xF64C;
     func_81311030(temp_a0);
     func_8130F7B8(temp_a0, arg0 + 0x1A154);
 }
 
-extern void func_8130881C(s32);
-extern void func_8130302C(s32, s32);
-extern void func_8130DEB8(s32, s32);
-extern void func_813060C8(s32, s32);
-extern void func_81311650(s32, s32);
+extern void func_8130881C(void *); // PORT: void * where the definition takes a pointer; the call count differs from the definition
+extern void func_8130302C(unk_func_81303648 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/14/fragment14_FAD40.c
+extern void func_8130DEB8(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_104FC0.c
+extern void func_813060C8(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_FD770.c
+extern void func_81311650(Frag14State *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
 void func_81301D28(s32 arg0, s32 arg1)
 {
   func_8130881C(arg0 + 0xDA8);
@@ -892,7 +892,7 @@ void func_81301E14(s32 arg0, s32 arg1)
  dummy_label_321312: ;
 }
 
-extern void func_8130CB5C(s32);
+extern void func_8130CB5C(void *); // PORT: void * where the definition takes a pointer; the call count differs from the definition
 void func_81301E80(s32 arg0, s32 arg1) {
     func_8130CB5C(arg0 + 0xD18);
     func_81311650(arg0 + 0x74, arg1);

@@ -27,7 +27,7 @@ static F17TransitionRecord sTransitionRecord;
 extern s16 D_822106CC, D_822106CE;
 extern void func_800226C0(s32);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_800503A4(s32);
+extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 
 
 extern Gfx *D_800D0510;
@@ -45,8 +45,8 @@ extern s32 StageFade_StartFromTransparent(s32);
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D690 is declared in port_types.h
 extern s32 func_8004EB58(u8 *, s32);
-extern s32 func_8005049C(s32, s32);
-extern s32 func_80054E10(s32);
+extern void *func_8005049C(void *, s32); // PORT: void * where the definition takes a pointer
+extern s32 func_80054E10(u16 *arg0);// PORT: as defined in game/src/517E0.c
 extern s32 func_800562B8(s32);
 extern s32 func_82205A14(s32, void *);
 extern s32 func_82205A48(s32, void *);
@@ -72,7 +72,7 @@ extern void *process_geo_layout(struct S1_MemoryBlock *, void *);
 extern void BgStage_DrawFrame();
 extern void Font_DisableTwoCycleTexturing(void);
 extern void Font_EnableTwoCycleTexturing(void);
-extern void Geo_RenderRootNode(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void ModelRenderer_InitDisplayRoots(void);
@@ -96,8 +96,8 @@ extern void func_800497E4(s32, s32, s32, s32);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void func_8004C8C0(s32);
-extern void func_8004E308(s32, s32 (*)(s32, void *), s32);
-extern void func_8005053C(s32, u8 *);
+extern void func_8004E308(void *, s32 (*)(s32, void *), void *); // PORT: void * where the definition takes a pointer
+extern void func_8005053C(void *arg0, u8 *arg1);// PORT: as defined in game/src/4F800.c
 extern void func_80050578(s32, void *);
 extern void func_8005487C(u8 *);
 extern void func_81600F0C(void *, s32, s32, s32, s32);

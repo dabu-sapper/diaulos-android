@@ -1339,8 +1339,8 @@ extern void func_82200D28(void *, s32);
 extern void func_822014D8(void);
 extern void Fragment17_ResetAnimationEntries(s32);
 extern void *func_8004EB58(s32, s32);
-extern s32 func_8005049C(void *, s32);
-extern s32 func_8004E308(s32, s32 (*)(s32, u8 *), s32);
+extern void *func_8005049C(void *, s32); // PORT: void * where the definition takes a pointer
+extern s32 func_8004E308(void *, s32 (*)(s32, u8 *), void *); // PORT: void * where the definition takes a pointer
 extern void func_8005053C(void *, u8 *);
 extern void func_80050578(void *, s32);
 extern void func_800476A0(u8 *, s32);
@@ -1466,7 +1466,7 @@ void func_822037E4(void) {
 
 // PORT: StageContext_GetCurrentImage is declared in port_types.h
 extern void BgStage_DrawFrame(void);
-extern void func_81600F0C(s32, s16, s16, s16, s32);
+extern void func_81600F0C(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);// PORT: as defined in game/src/fragments/menu_widget_library/fragment11_D7BC0.c
 extern void Gfx_SetScissorRect(Gfx **, s32, s32, s16, s32);
 extern void func_800503A4(u8 *);
 extern s32 func_80008648(void);

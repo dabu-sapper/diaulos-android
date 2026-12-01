@@ -8,7 +8,7 @@ extern s32 TextLabel_DrawCallback(s32, u8 *);
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern u8 *D_8AB12668[];
 extern u8 *D_8AB12678[];
-extern s32 func_8004DCFC(s32, s32);
+extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/src/4CC20.c
 extern void func_8004E308(void *, s32 (*)(s32, u8 *), u8 *);
 extern void func_8AB00B98(u8 *, u32);
 extern int func_8AB023EC();
@@ -23,7 +23,7 @@ extern s32 func_8004DC6C(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern void *func_8004EB58(s32, s32);
-extern s32 process_geo_layout(s32, void *);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void func_8AC06E98(void *);
 extern void func_8AB01378(void *, u16 *, s16);
@@ -420,7 +420,7 @@ s32 func_8AB08DBC(s32 arg0) {
 extern s32 func_8AB090B8(s32);
 extern void func_80021ED8(s32);
 extern void func_800225C4(s32);
-extern void Geo_RenderRootNode(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_87F005F0(f32, f32);
 extern u32 func_87F006AC(void);

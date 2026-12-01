@@ -1628,7 +1628,7 @@ void BattleAnim_ModelDispatch_170(u8 *arg0, s32 arg1) {
     func_8410E73C(arg0, arg1);
 }
 
-extern void func_84120960(u8 *, s32);
+extern void func_84120960(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38FB60.c
 extern s32 D_84184148;
 extern u8 * D_841911E8;
 extern s32 D_841911EC;
@@ -1653,7 +1653,7 @@ extern u8 *D_841911E8;
 extern u8 *D_84193DD0;
 extern s32 D_841911EC;
 extern s32 D_84184148;
-extern void func_84120960(u8 *, s32);
+extern void func_84120960(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38FB60.c
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 void BattleAnim_ModelDispatch_029(u8 *arg0, s32 arg1) {
@@ -1800,7 +1800,7 @@ void BattleAnim_ModelDispatch_001(u8 *arg0, s32 arg1) {
 }
 
 extern void func_8410CAE4(u8 *, s32, s16);
-extern void func_84120C20(u8 *, s32);
+extern void func_84120C20(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38FB60.c
 void BattleAnim_ModelDispatch_078(u8 *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120C20(arg0, arg1);
@@ -1817,7 +1817,7 @@ void BattleAnim_ModelDispatch_099(u8 *arg0, s32 arg1) {
     (*(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8))) = (s32) D_84184148;
 }
 
-extern void func_84120960(u8 *, s32);
+extern void func_84120960(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38FB60.c
 void BattleAnim_ModelDispatch_085(u8 *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120960(arg0, arg1);
@@ -1825,7 +1825,7 @@ void BattleAnim_ModelDispatch_085(u8 *arg0, s32 arg1) {
     (*(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8))) = (s32) D_84184148;
 }
 
-extern void func_84120A50(u8 *, s32);
+extern void func_84120A50(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38FB60.c
 void BattleAnim_ModelDispatch_106(u8 *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120A50(arg0, arg1);
@@ -1833,7 +1833,7 @@ void BattleAnim_ModelDispatch_106(u8 *arg0, s32 arg1) {
     (*(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8))) = (s32) D_84184148;
 }
 
-extern void func_84120CA4(u8 *, s32);
+extern void func_84120CA4(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38FB60.c
 void BattleAnim_ModelDispatch_036(u8 *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120CA4(arg0, arg1);
@@ -1841,7 +1841,7 @@ void BattleAnim_ModelDispatch_036(u8 *arg0, s32 arg1) {
     (*(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8))) = (s32) D_84184148;
 }
 
-extern void func_84120D34(u8 *, s32);
+extern void func_84120D34(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38FB60.c
 void BattleAnim_ModelDispatch_043(u8 *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120D34(arg0, arg1);

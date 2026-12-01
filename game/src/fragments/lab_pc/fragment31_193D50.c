@@ -172,7 +172,7 @@ void func_88220FB8(void) {
     }
 }
 
-extern void func_889033A0(s32);
+extern void func_889033A0(void *arg0);// PORT: as defined in game/src/fragments/lab_widget_tree/fragment38_1D8990.c
 void func_8822100C(void) {
     func_889033A0((D_88234810 + 4));
 }

@@ -689,7 +689,7 @@ extern u8 *D_8800ECC4;
 extern u8 D_8800ED50[];
 
 extern void Ui_DrawGradientQuad(s32, s32, s32, s32, u8 *, u8 *);
-extern void func_8004B35C(s16, s16, u16, u16, s32);
+extern void func_8004B35C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4);// PORT: as defined in game/src/4AC10.c
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004D1FC(u8 *);

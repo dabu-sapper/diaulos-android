@@ -19,7 +19,7 @@ extern s32 func_8821BA34(u16, void *);
 extern s32 D_8800687C;
 extern u8 * D_88234730;
 extern s32 D_882346F0;
-extern void func_80049064(s32, s32, s32, s32);
+extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
 extern void func_80047634(s32);
 void func_882164E0(void) {
     Util_Free(D_88234564);
@@ -528,7 +528,7 @@ void StorageList_DrawCategoryLabel(s16 x, s16 y, u8 category, u8 ordinal, u8 alp
 extern Color88217F70 *func_88000510(Color88217F70 *, s8);
 extern void func_880006E0(Color88217F70 *);
 extern u8 func_80062D98(u8);
-extern s32 func_80062CE0(u8);
+extern s32 *func_80062CE0(u8 arg0);// PORT: as defined in game/src/638E0.c
 extern void func_8004972C(s32, s32, s32, s32);
 void func_88217F70(s16 x, s16 y, u8 move, u8 alpha) {
     Color88217F70 color;

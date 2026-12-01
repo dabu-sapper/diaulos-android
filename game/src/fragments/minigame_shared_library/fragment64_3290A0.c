@@ -359,27 +359,27 @@ extern s32 func_8004DC6C(s32);
 
 // PORT: MainPool_AllocState is declared in main_pool.h
 
-extern s32 process_geo_layout(s32, void *);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 
-extern void GeoNode_CreateContainer(s32, void *);
+extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
 
 extern s32 func_8004EB58(s32, s32);
 
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 
-extern void func_8004DCFC(s32, u32 *);
+extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/src/4CC20.c
 
 extern s32 func_8004C8C0(s32);
 
-extern void func_87F0A6C8(s32, u32, u32 *, u32 *);
+extern void func_87F0A6C8(TreeNode_80050428 *arg0, s32 arg1, u32 *arg2, u32 *arg3);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32D260.c
 
-extern void func_87F0A988(s32, s32, u32, u32, u32 *, u32 *);
+extern void func_87F0A988(TreeNode_80050428 *arg0, s32 arg1, s32 arg2, s32 arg3, u32 *arg4, u32 *arg5);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32D260.c
 
 extern void func_87F0AA80(s32, u32, void *);
 
-extern void *func_87F0AB08(s32, u32, void (*)(s32, u8 *), s32);
+extern void *func_87F0AB08(TreeNode_80050428 *arg0, s32 arg1, void (*arg2)(s32, u8 *), void *arg3);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32D260.c
 
-extern void func_87F0A688(s32, u32, s32);
+extern void func_87F0A688(TreeNode_80050428 *arg0, s32 arg1, s32 arg2);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32D260.c
 
 void func_87F06EAC(register s32 arg0, u8 *arg1, u8 *arg2) {
 u16 sp48[4];
@@ -542,7 +542,7 @@ extern Gfx *D_800D0510;
 extern f32 D_80087E50[];
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D1FC(void *);
-extern void func_800495F8(s32, s32, s32, s32);
+extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);// PORT: as defined in game/src/47580.c
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800498C4(void);
@@ -649,8 +649,8 @@ void func_87F0785C(u8 *arg0) {
 extern Gfx *D_800D0510;
 extern u8 D_80094DE0[];
 extern void GfxImage_ClearDepthRectangle(void **, s32, s32, s32, s32);
-extern void func_800503A4(s32);
-extern void Geo_RenderRootNode(s32);
+extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 
 
 

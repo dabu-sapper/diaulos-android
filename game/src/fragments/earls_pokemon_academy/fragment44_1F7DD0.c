@@ -52,11 +52,11 @@ void func_8AC05ED4(s32, s32, s32 *);
 void func_8AC06400(s32 *, void *);
 void func_8AC0651C(u8 *, s16, s16, s16, s16);
 void *func_8AC06D8C(s32, s32);
-void func_8AC06E98(s32);
+void func_8AC06E98(void *arg0);// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 s32 func_8AF003A8(s32);
 void func_8AF00504(s32);
 void func_8AF02DA4(s32, s32);
-s32 func_8AF01718(s32 *, s16);
+s16 *func_8AF01718(s16 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/earls_pokemon_academy/fragment44_1EE290.c
 extern s32 *D_8AF2BA90;
 extern s32 D_8AF2BAD0;
 extern Hdr14_8AF09CF4 D_8AF2D2E8;

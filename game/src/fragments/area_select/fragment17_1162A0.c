@@ -23,7 +23,7 @@ typedef struct F17TransitionRecord {
 extern s16 D_822106CC, D_822106CE;
 extern void func_800226C0(s32);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_800503A4(s32);
+extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 /* mkdraft:Fragment17_InitFadeState begin */
 // PORT: func_8004D690 is declared in port_types.h
 extern s32 StageContext_GetFadeMode(void);
@@ -443,9 +443,9 @@ extern s32 func_800562B8(s32);
 extern void Fragment17_InitFadeState(void);
 // PORT: func_800071A4 is declared in port_types.h
 extern s32 func_8004EB58(u8 *, s32);
-extern s32 func_8005049C(s32, s32);
-extern void func_8004E308(s32, s32 (*)(s32, void *), s32);
-extern void func_8005053C(s32, u8 *);
+extern void *func_8005049C(void *, s32); // PORT: void * where the definition takes a pointer
+extern void func_8004E308(void *, s32 (*)(s32, void *), void *); // PORT: void * where the definition takes a pointer
+extern void func_8005053C(void *arg0, u8 *arg1);// PORT: as defined in game/src/4F800.c
 extern void func_80050578(s32, void *);
 extern void func_8004C8C0(s32);
 extern void ModelRenderer_InitDisplayRoots(void);
@@ -740,7 +740,7 @@ void func_822083C4(void) {
 
 extern void func_80008648();
 extern void BgStage_DrawFrame();
-extern void Geo_RenderRootNode(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void func_822069A4();
 extern void func_82206A2C();
 extern void func_822083C4();
@@ -903,7 +903,7 @@ s32 func_822089C0(void) { s32 result = 0; s32 limit; if (func_8220D67C()) limit 
 
 extern void func_800226C0(s32);
 extern void func_82204430(s32);
-extern s32 func_80054E10(s32);
+extern s32 func_80054E10(u16 *arg0);// PORT: as defined in game/src/517E0.c
 extern void func_80035424(s32);
 extern void func_800225C4(s32);
 extern void StageContext_SetClearColor(u16);

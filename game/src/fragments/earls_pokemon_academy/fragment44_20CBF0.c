@@ -50,13 +50,13 @@ extern void func_8AF00504(s32);
 
 extern s32 func_8AF003A8(s32);
 
-extern void func_8AC06E98(s32);
+extern void func_8AC06E98(void *arg0);// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 
 extern s32 func_8AC06D8C(s32, s32);
 
 extern void func_8AC03C28(void);
 
-extern void func_8004E308(s32, void *, void *);
+extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
 
 
 extern void *D_8AF2BA90;

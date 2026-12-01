@@ -36,7 +36,7 @@ extern s32 GbTower_PollPortState(s8);
 extern void func_800226C0(s32);
 extern void func_88004990(u8, s32);
 extern void func_88002720(void *, u16, void *);
-extern s32 func_8004C8A0(void *, s32, s32, s32);
+extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
 // PORT: func_8004C874 is declared in port_types.h
 extern s32 func_800472B8(s32);
 extern s32 Envelope_Advance(void *);
@@ -146,7 +146,7 @@ void func_882291A4(void) {
 }
 /* mkdraft:func_882291A4 end */
 
-extern void func_8821D930(s32);
+extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
 void func_882295BC(void) {
     func_8821D930((D_882348B0 + 4));
 }
@@ -159,7 +159,7 @@ extern s32 func_80001FF0(void);
 // PORT: func_8004C54C is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
-extern s32 func_88002AA8(void *, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *);
+extern u8 *func_88002AA8(u8 *node, s32 align, u8 **strings, u16 count, s32 font, s16 spacingX, s16 spacingY, s16 left, s16 right, s16 top, s16 bottom, s32 constrain, s16 selection, void *mask);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 
 extern s32 D_880068B4;

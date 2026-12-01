@@ -48,7 +48,7 @@ extern s32 func_80011B78(void);
 extern void func_800195C0(void *, s32);
 extern void func_8001895C(u32);
 extern s32 func_800187AC(void);
-extern s32 func_8000CDB8(s32, s32 *, s16 *, s32);
+extern Acmd *func_8000CDB8(Acmd *abi_cmd_start, s32 *num_abi_cmds, s16 *ai_buf_start, s32 num_samples_per_frame);// PORT: as defined in game/src/CE80.c
 s32 func_80017B00(void) {
     u32 samplesRemainingInAi;
     s32 abiCmdCnt;
@@ -215,7 +215,7 @@ extern void func_800185E8(s32, s32);
 extern s32 func_800193B8(s32);
 extern void func_8001F7A0(u8 *);
 extern void func_8001CA14(u8 *);
-extern s32 ResourceCatalog_SetEntry(s32, s32, s32, s32);
+extern s32 ResourceCatalog_SetEntry(s32 kind, s32 catalog_id, s32 index, void *value);// PORT: as defined in game/src/1A360.c
 void func_80018078(AudioCmd *cmd) {
     s32 i;
     u8 *note;

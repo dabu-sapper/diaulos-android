@@ -80,7 +80,7 @@ s32 func_8F100020(s32 arg0, u8 *arg1) {
 }
 
 
-extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
+extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
 extern s32 D_80094908;
 s32 func_8F10008C(s32 arg0, void *arg1) {
     s16 pad;
@@ -443,7 +443,7 @@ void func_8F100B54(void) {
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void Camera_ComputeEyeFromAngles(f32 *, s32 *, f32, s16, s32);
-extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
+extern void func_80038E14(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7);// PORT: as defined in game/src/38A00.c
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 void func_8F100C64(f32 arg0, void *arg1) {
     f32 position[3];
@@ -496,9 +496,9 @@ extern void ModelRenderer_InitDisplayRoots(void);
 // PORT: func_8003F018 is declared in port_types.h
 extern void func_80037E3C(void *, void *, void *);
 // PORT: func_80041FD0 is declared in port_types.h
-extern s32 process_geo_layout(void *, void *);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern f32 func_8004B888(s32);
-extern s32 PokeIcon_AllocLoadContext(s32);
+extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 extern void PokeIcon_InitResourceArchives(void);
 // PORT: func_800428F8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
@@ -825,7 +825,7 @@ void func_8F101318(void) {
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(void *, u16);
 extern void GeoRender_AdvanceFrameCounter(void);
-extern void Geo_RenderRootNode(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void func_80008648(void);
 extern s32 D_8F103988;
 extern s32 D_8F103984;
@@ -1120,7 +1120,7 @@ void func_8F102708(void) {
     }
 }
 
-extern void Dma_CopyChunks(s32 *, s32, s32);
+extern void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2);// PORT: as defined in game/src/4420.c
 s32 func_800356CC(s32);
 
 void func_8F1027F8(void) {

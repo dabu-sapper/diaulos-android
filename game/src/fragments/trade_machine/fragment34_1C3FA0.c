@@ -466,8 +466,8 @@ extern void func_800495F8(s32, s32, s32, const char *, ...);
 extern void func_800496A4(s32, s32);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
-extern s32 func_8004B7A4(s32);
-extern s32 func_80048E30(s32, s32, s32, s32, s32);
+extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
+extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);// PORT: as defined in game/src/47580.c
 extern void func_8004AF18(s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 #define GFXW(a, b) do { Gfx *_g = D_800D0510++; _g->words.w0 = (a); _g->words.w1 = (b); } while (0)

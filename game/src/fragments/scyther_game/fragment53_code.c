@@ -1049,7 +1049,7 @@ void Fragment53_UpdatePrimaryAnimationState(s32 arg0) {
 extern struct Fragment53ControllerRecord D_800CE060[];
 extern u8 D_86510010[];
 extern u32 func_8003570C(void);
-extern void func_8003F114(void *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void ModelAnim_SetAnimation(void *, s32);
 // PORT: func_8003F1DC is declared in port_types.h
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
@@ -1163,7 +1163,7 @@ extern s32 D_8650C5E0;
 extern s32 D_8650C49C[4];
 extern s32 D_8650C4A0, D_8650C4A4, D_8650C4A8;
 extern s32 D_8650D13C[];
-extern void func_8003F114(void *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
 extern u32 func_8003570C(void);
 void func_865040E4(s32 arg0) {

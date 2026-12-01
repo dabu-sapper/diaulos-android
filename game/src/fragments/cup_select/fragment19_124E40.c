@@ -471,7 +471,7 @@ s32 func_823052FC(s32 arg0, s32 arg1) {
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(void *, void *);
 // PORT: func_8003F018 is declared in port_types.h
-extern void func_80037E3C(void *, void *, s32);
+extern void func_80037E3C(void *, void *, void *); // PORT: void * where the definition takes a pointer
 extern void func_8003F114(void *, s32, s32, void *);
 extern s32 func_82304520();
 

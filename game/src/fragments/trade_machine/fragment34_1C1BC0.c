@@ -101,7 +101,7 @@ s16 func_885047B4(u8 *arg0) {
 }
 
 // PORT: func_8003F018 is declared in port_types.h
-extern void func_8003F114(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 
 // Fills the four slot records in D_885229B0 (one per player-info entry at D_8850D678) with the
 // entry index and its func_885047B4 readiness code. The entry selected by D_8852300C[0] takes
@@ -197,7 +197,7 @@ void func_88504828(void) {
 
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern s32 process_geo_layout(s32 arg0, void *arg1);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 func_80064C88(void);
 void func_88504A54(void) {
@@ -646,7 +646,7 @@ void func_885057F4(void) {
 extern void func_800498C4(void);
 extern void func_800496A4(s32 arg0, s32 arg1);
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_80048E30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);// PORT: as defined in game/src/47580.c
 extern void func_800499EC(void);
 extern s32 D_8800687C;
 void func_885059B8(void) {
@@ -896,7 +896,7 @@ extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
 extern void func_8004972C(s32, s32, s32, s32);
 extern s32 Envelope_Advance(void *);
 extern void GeoRender_AdvanceFrameCounter(void);
-extern void Geo_RenderRootNode(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void func_88504AF0(s16 x, s16 y);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // Draws the three-slot menu panel: the prompt strings, each slot's name and "%s %05d" score

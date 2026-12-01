@@ -12,7 +12,7 @@ extern void func_8AF00504(s32);
 extern s32 func_8AF003A8(s16);
 extern u8 *func_8AC06D8C(s32, s32);
 extern void func_8AC02C80(s32, s32, s32, u8 *);
-extern void func_8004E308(u8 *, void *, s32);
+extern void func_8004E308(u8 *, void *, void *); // PORT: void * where the definition takes a pointer
 extern u8 func_8AF01654(u8);
 // PORT: func_8004C54C is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h
@@ -182,12 +182,12 @@ void func_8AF2123C(void) {
     extern s32 func_8AF003A8(s16);
     extern void func_8AC06E98(u8 *);
     extern u8 *func_8AC06D8C(s32, s32);
-    extern void func_8004E308(u8 *, void *, s32);
+    extern void func_8004E308(u8 *, void *, void *); // PORT: void * where the definition takes a pointer
     extern void func_8AC05ED4(s32, s32, u8 *);
     extern void func_8AC02C80(s32, s32, s32, u8 *);
     extern u8 func_8AF01654(u8);
     extern void func_8AF1E32C(void *, u8);
-    extern s32 func_8004B7A4(s32);
+    extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
     // PORT: func_8004C54C is declared in port_types.h
     // PORT: func_8004C874 is declared in port_types.h
     u8 *archive;
@@ -1003,8 +1003,8 @@ extern u8 *func_8AC06D8C(s32, s32);
 extern void func_8AC05E40(s32, s32, u8 *);
 extern void func_8AC06400(u8 *, u8 *);
 extern void func_8AC02C80(s32, s32, s32, u8 *);
-extern void func_8004E308(u8 *, void *, s32);
-extern s32 func_8004E0F0(s32, s16, s32);
+extern void func_8004E308(u8 *, void *, void *); // PORT: void * where the definition takes a pointer
+extern u8* func_8004E0F0(u8* destination, s32 id, s32 index);// PORT: as defined in game/src/4CC20.c
 extern void func_8AF22608(s16);
 extern void func_8AC0080C(s32);
 extern void func_8AC006F4(void);

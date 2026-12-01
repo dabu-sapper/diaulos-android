@@ -245,7 +245,7 @@ void func_8004BE18(s32 a, s32 b) {
         *(s32 *)(D_801270B4 + (i << 4)) = b;
 }
 
-extern void Dma_CopyChunks(s32 *, s32, s32);
+extern void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2);// PORT: as defined in game/src/4420.c
 s32 func_800356CC(s32);
 
 void func_8004BE50(void) {

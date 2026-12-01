@@ -502,7 +502,7 @@ end:
 /* mkdraft:func_87F01A40 end */
 
 extern void func_87F08FA0(u8);
-extern void func_800503A4(s32);
+extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 void func_87F01D44(void) {
     if ((u32)D_87F0F610[0x3D] >> 7) {
         func_87F08FA0(D_87F0F610[0x3C]);

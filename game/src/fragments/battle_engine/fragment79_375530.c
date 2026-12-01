@@ -582,12 +582,12 @@ void func_84107170(u8 *arg0, u8 *arg1) {
 /* mkdraft:func_841072BC begin */
 extern s32 ParticleMath_LacksBits(void *arg0, s32 arg1);
 extern void func_84100020(u8 *arg0, s32 arg1);
-extern s32 func_84104D28(u8 *arg0, u8 *arg1, s32 arg2);
+extern u8 *func_84104D28(u8 *arg0, u8 *arg1, s32 arg2);// PORT: as defined in game/src/fragments/battle_engine/fragment79_373F70.c
 void func_8410679C(u8 *arg0, u8 *arg1, u32 arg2, f32 arg3);
-extern u32 func_8411E358(s32 arg0, s32 arg1);
-extern s32 func_8411E46C(s32 arg0, s32 arg1);
-extern s32 func_8411E580(s32 arg0, s32 arg1);
-extern s32 func_8411ED40(s32 arg0, s32 arg1);
+extern u8 func_8411E358(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
+extern u8 func_8411E46C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
+extern u8 func_8411E580(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
+extern u8 func_8411ED40(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern u32 func_8411EE54(u8 *arg0);
 extern s32 func_8411EE5C(u8 *arg0);
 extern s32 func_8411EE64(u8 *arg0);

@@ -385,7 +385,7 @@ void func_87E02438(void) {
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern s32 process_geo_layout(s32, void *);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
 // PORT: func_800071A4 is declared in port_types.h
 

@@ -164,7 +164,7 @@ void func_8FD005B4(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 /* mkdraft:func_8FD005B4 end */
 
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D1FC(s32);
+extern s32 func_8004D1FC(u8 *arg0);// PORT: as defined in game/src/4CC20.c
 
 void func_8FD00654(void) {
     func_8004D1FC(func_8004C990(0x21, 3));

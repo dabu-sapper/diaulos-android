@@ -368,7 +368,7 @@ extern void func_8004D40C(s32 arg0);
 extern s32 func_8800005C(void);
 extern void func_880009A8(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6);
 extern void func_88000FC4(s32, s32, s32, s32, s16, s16);
-extern void func_88002820(s32, s32, s32, s32, s32, s32, void *);
+extern void func_88002820(s32, s32, s32, void *, s32, s32, void *); // PORT: void * where the definition takes a pointer
 extern void func_88002BA0(u8 arg0, u8 arg1, u8 arg2);
 extern void *func_8004B7A4(s32);
 // PORT: func_8004C54C is declared in port_types.h
@@ -471,7 +471,7 @@ void func_88104214(void)
 
 // PORT: Util_Malloc is declared in port_types.h
 extern s32 func_8005CB38(s32, s32);
-extern s32 func_8005EE88(s32, s32, void *);
+extern void *func_8005EE88(s32 arg0, s32 arg1, void *arg2);// PORT: as defined in game/src/585D0.c
 extern s32 func_800532C4(s32);
 extern s32 func_80053524(s32, void *);
 extern s32 func_8800005C(void);

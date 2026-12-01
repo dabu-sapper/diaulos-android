@@ -647,7 +647,7 @@ extern void func_83305C1C(s32);
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern s32 Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 PokeIcon_AllocLoadContext(s32);
+extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 extern f32 func_8004B888(s32);
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
@@ -718,7 +718,7 @@ void func_833019CC(void) {
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void *GeoNode_CreateContainer(void *, void *);
 extern void func_8004DDF4(s32);
-extern s32 process_geo_layout(void *, void *);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern s32 WidgetTree_RunMessagePanelSilent(void *, s32);
 extern void PokeIcon_InitResourceArchives(void);
 extern void func_87F024CC(void);
@@ -1235,7 +1235,7 @@ extern void *D_800D0510;
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(void *, u16);
 extern void GeoRender_AdvanceFrameCounter(void);
-extern void Geo_RenderRootNode(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void func_81A0022C(void *);
 extern void func_80008648(void);
 void func_83303564(void) {
@@ -3980,7 +3980,7 @@ s32 func_833084B0(void) {
 }
 /* mkdraft:func_833084B0 end */
 
-s32 Asset_LoadToSegment(u32, s32 *, s32 *, s32); /* extern */
+u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3); /* extern */ // PORT: as defined in game/src/4420.c
 s32 Gfx_FreeDisplayListBuffers();               /* extern */
 s32 Gfx_InitDisplayListBuffers(s32, s32); /* extern */
 s32 fragment3_main(s32 *);                  /* extern */
@@ -3989,7 +3989,7 @@ s32 func_80001FF0();                                /* extern */
 /* PORT: func_80008514 is declared in port_types.h */                         /* extern */
 s32 func_80008574();                            /* extern */
 s32 func_800086A4(s32);                     /* extern */
-s32 func_80047588(s32, s32);            /* extern */
+u8 *func_80047588(s32 flags, s32 side);            /* extern */ // PORT: as defined in game/src/47580.c
 s32 func_80047610();                            /* extern */
 /* PORT: func_8004C09C is declared in port_types.h */                     /* extern */
 s32 func_8004C398();                            /* extern */

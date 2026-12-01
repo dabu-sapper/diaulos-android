@@ -107,11 +107,11 @@ extern void func_800476A0(void *, s32);
 extern void func_800476FC(void *, s32);
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_80047738(s32, s32, s32, s32);
-extern s32 func_8004B7A4(s32);
+extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 extern s32 func_8AC00FAC(u8);
-extern s32 PokeIcon_AllocLoadContext(s32);
-extern s32 func_800437B4(void *, s32, s32, s32);
-extern void func_80043A0C(s32, s32, s32);
+extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
+extern void *func_800437B4(void *, s32, s32, s32); // PORT: void * where the definition takes a pointer
+extern void func_80043A0C(void* arg0, void* arg1, s32 arg2);// PORT: as defined in game/src/44300.c
 extern s32 func_80043BD4(s32, s32, s32 (*)(void *));
 extern void func_8AC02770(s32, s32, void *, s16);
 extern void func_8AF0F1A0(s32, void *);
@@ -405,7 +405,7 @@ void func_8AF0F2EC(void) {
 
 
 extern void func_8AC007FC(void);
-extern s32 func_80044144(s32);
+extern s32 func_80044144(void *); // PORT: void * where the definition takes a pointer
 extern void func_8AF00130(s32);
 extern void func_8AC06D70(void *, u32, u32, s32);
 extern void *D_8AF263C0;
@@ -535,7 +535,7 @@ void func_8AF1043C(void) {
     }
 }
 
-extern void func_80043E70(s32, s32);
+extern s32 func_80043E70(u8 *arg0, s32 arg1);// PORT: as defined in game/src/44300.c
 
 void func_8AF10540(void) {
     if (D_8AF26A44 != 0) {

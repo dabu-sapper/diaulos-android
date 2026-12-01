@@ -191,7 +191,7 @@ void func_86004F2C(void *arg0, void *arg1, Fragment47Vec3d *arg2)
 }
 
 extern s32 MathUtil_Random16(void);
-extern s32 process_geo_layout(s32, void *);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern s32 func_8004C8C0(u16 arg0);
 extern s32 func_80071940(s32 arg0, s32 arg1);
 extern void func_80071A40(s32 arg0, s16 *arg1);
@@ -203,7 +203,7 @@ extern void func_87F06EAC(s32, void *, void *);
 extern void func_87F09EBC(u8 *arg0, s32 arg1);
 extern void func_87F0C650(void *arg0);
 extern void func_87F0C694(void *arg0, s32 arg1);
-extern void func_87F0D48C(void *, void *, s32);
+extern void func_87F0D48C(u8 *arg0, void *arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32FE10.c
 
 
 void func_86004FDC(void *state, void *resource) {
@@ -257,11 +257,11 @@ void func_86004FDC(void *state, void *resource) {
 /* mkdraft:func_8600520C begin */
 extern void func_87F029B8(s32, u8);
 extern void func_87F02CB0(s32, s32);
-extern void func_86002470(s32, s32, s32);
-extern void func_86001A60(s32, s32);
+extern void func_86002470(u8 *object, s32 resource_file, s32 *models);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_2471D0.c
+extern void func_86001A60(u8 *arg0, s32 *arg1);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_2471D0.c
 // PORT: func_8003F018 is declared in port_types.h
 extern s32 func_80071ADC(s32, s32);
-extern void func_8003F114(s32, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void func_86007648(s32, s32);
 
 // Model grid at +0x81D0: 2 sides x 4 x 4 entries of 0x168 bytes. This function
@@ -992,7 +992,7 @@ void func_86006774(s32 arg0) {
     }
 }
 
-extern void Fragment64_StartPlayerPanel(void *, s32, s32, s32, s32, s32, s32);
+extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32); // PORT: void * where the definition takes a pointer
 void func_8600688C(u8 *arg0) {
     s32 flags[4];
     s32 all;
@@ -1169,7 +1169,7 @@ extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
-extern void Geo_RenderRootNode(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void func_8600AB6C(s32, s32, void *);
 extern f32 func_87C039D4(void *, void *, f32 *);
 extern void func_86000C6C(u8 *, s32, void *, f32, f32);
@@ -1177,7 +1177,7 @@ extern void func_86000CCC(u8 *);
 extern Vec3f D_8600D2C0;
 extern f64 D_8600DF20;
 extern s32 D_8600E03C;
-extern void func_8600B474(s32, s32);
+extern void func_8600B474(void *arg0, u32 hold_animation);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_2507E0.c
 extern void func_87F07FE8(void *);
 extern void func_87F01D44(void);
 extern void func_87F0A5BC(void *);
@@ -1283,7 +1283,7 @@ void func_86006F20(u8 *arg0) {
     func_87F0C88C(arg0 + 0xAF50);
 }
 
-extern void func_86001B1C(s32);
+extern void func_86001B1C(u8 *arg0);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_2471D0.c
 void func_86007300(s32 arg0) {
     s32 var_s0;
     s32 var_s1;
@@ -1320,7 +1320,7 @@ void func_8600734C(s32 arg0) {
 extern void func_87F00688();
 void func_86004BD4(u8 *arg0);
 extern void func_86004968();
-extern void func_860021C4(s32, s32, f32, void *, s32);
+extern void func_860021C4(u8 *arg0, s32 arg1, f32 arg2, void *arg3, void *arg4);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_2471D0.c
 
 // Four stage slots of stride 0x1998; D_8600DE30+0x214 is the first slot that
 // func_86003EFC(ptr, 7) still has to run on, and 0x6660 is 4 slots.

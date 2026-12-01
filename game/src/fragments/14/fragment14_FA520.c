@@ -38,7 +38,7 @@ void func_81302438(void *arg0) {
 extern void func_8000612C(void);
 extern s32 func_800356CC(s32);
 // PORT: BinArchive_Open is declared in port_types.h
-extern s32 func_80071914(s32);
+extern s16 func_80071914(void *arg0);// PORT: as defined in game/src/71E10.c
 extern s32 func_80071B20(s32, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
@@ -225,7 +225,7 @@ void Fragment14_PreloadSelectionResource(u8 *arg0) {
 }
 
 /* mkdraft:func_813029F0 begin */
-s32 Asset_LoadToSegment(u32, s32 *, s32 *, s32);
+u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);// PORT: as defined in game/src/4420.c
 s32 Gfx_FreeDisplayListBuffers();
 s32 Gfx_InitDisplayListBuffers(s32, s32);
 s32 StageLoader_WaitForRetrace();
@@ -234,7 +234,7 @@ s32 StageLoader_WaitForRetrace();
 // PORT: func_80008514 is declared in port_types.h
 s32 func_80008574();
 s32 func_80008624();
-s32 func_80047588(s32, s32);
+u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47580.c
 // PORT: func_8004C09C is declared in port_types.h
 s32 func_8004C398();
 extern void Fragment14_PreloadSelectionResource(u8 *arg0);

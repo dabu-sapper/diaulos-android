@@ -574,7 +574,7 @@ s32 func_80014D64(s32 arg0) {
 
 // Same code as Majora's Mask AudioLoad_SyncLoad (src/audio/lib/load.c).
 extern s32 func_800124A4(s32, s32, s32);
-extern s32 func_80010ABC(s32, s32, s32, s32);
+extern void *func_80010ABC(s32 tableType, s32 size, s32 cache, s32 id);// PORT: as defined in game/src/10BB0.c
 extern SoundFont *D_8011EA68;
 extern s32 func_80015148(s32, s32);
 extern s32 func_8001519C(s32);

@@ -368,7 +368,7 @@ void WidgetState_Update(Fragment4StateView *state) {
 }
 
 extern void Gfx_SetupOrthoProjection(void);
-extern void func_81600B30(s32);
+extern void func_81600B30(void *); // PORT: void * where the definition takes a pointer
 extern s32 func_81600DA8(void *, void *);
 void WidgetDefinitions_Draw(Fragment4StateView *state) {
     Fragment4DrawResourceView *resource;

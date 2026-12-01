@@ -73,7 +73,7 @@ void func_87F0242C(void *arg0) {
 }
 
 extern u32 D_87F119C0;
-extern void GeoNode_CreateContainer(s32, void *);
+extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
 void func_87F024CC(void) {
     GeoNode_CreateContainer(0, &D_87F119C0);
 }
@@ -219,7 +219,7 @@ s32 func_87F02800(s32 arg0, u8 *arg1) {
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004CA60(s32);
+extern u8 *func_8004CA60(u8 *arg0);// PORT: as defined in game/src/4CC20.c
 extern void GeoRender_ApplyMaterialState(void);
 
 

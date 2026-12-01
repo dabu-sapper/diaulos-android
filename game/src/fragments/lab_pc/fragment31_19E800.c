@@ -28,7 +28,7 @@ extern s32 D_880068B8;
 
 M2C_UNK func_800226C0(M2C_UNK);                     /* extern */
 void func_88004990(u8, u8);                 /* extern */
-M2C_UNK func_882026A4(s32, s32);                    /* extern */
+void func_882026A4(u8 *arg0, s32 arg1);                    /* extern */ // PORT: as defined in game/src/fragments/lab_pc/fragment31_175260.c
 
 void func_8822B580(s32 arg0) {
     func_800226C0(0x47);
@@ -97,7 +97,7 @@ void func_8822B6A4(void) {
     }
 }
 
-extern void func_8821D930(s32);
+extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
 void func_8822B7E4(void) {
     func_8821D930((D_88234910 + 88));
 }
@@ -232,7 +232,7 @@ extern s32 func_8800005C(void);
 extern s32 func_80049290(s32, s32, const char *);
 extern s32 func_80063754(u8);
 extern void func_8004D5B8(s32, s32, s32, const char *, ...);
-extern void func_8821D930(s32);
+extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
 
 // Storage list header, laid out like fragment31_1A5E10's LabPCStorageList. The
 // two D_88234630 counters this function prints are at list 1 and list 3.
@@ -287,7 +287,7 @@ extern u8 D_8800686D[], D_8800ED50[];
 
 extern void D_88000E4C(void);
 
-extern s32 func_88002AA8(void *, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s16, void *);
+extern u8 *func_88002AA8(u8 *node, s32 align, u8 **strings, u16 count, s32 font, s16 spacingX, s16 spacingY, s16 left, s16 right, s16 top, s16 bottom, s32 constrain, s16 selection, void *mask);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
 
 void func_8822BE00(u8 arg0) {
     F31RowSet rows;

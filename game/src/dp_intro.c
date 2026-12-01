@@ -115,7 +115,7 @@ void func_8000177C(u8 *arg0) {
 
 extern s32 D_800871D0;
 extern void func_80004BEC(void *);
-extern s32 func_80004F34(void *);
+extern OSMesg func_80004F34(u8 *arg0);// PORT: as defined in game/src/57C0.c
 extern s32 Sched_TryReceiveClientQueue(void *);
 extern void func_80009EB4(void *, u16, s32);
 extern void profiler_log_worker_time(s32);
@@ -213,7 +213,7 @@ s32 func_800017F8(void) {
 #undef ctx
 
 
-extern s32 func_80004F34(void *);
+extern OSMesg func_80004F34(u8 *arg0);// PORT: as defined in game/src/57C0.c
 extern s32 Sched_TryReceiveClientQueue(void *);
 
 void DisplayWorker_DrainEvents(void) {

@@ -797,7 +797,7 @@ extern void func_82D06B34(u8, u8, s32);
 extern s8 D_82D238F0[];
 extern u8 D_82D23D84;
 s32 func_8004C594(s32, s32);
-s32 func_8004C8A0(void *, s32, s32, s32);
+void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
 
 
 void func_82D01AAC(void) {

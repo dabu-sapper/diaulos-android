@@ -1734,7 +1734,7 @@ extern void func_8AB03CE8(void);
 extern void *D_8AB1266C;
 extern void *D_8AB12670;
 extern void *D_8AB12674;
-extern void func_8004E308(void *, void *, s32);
+extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
 void func_8AB04210(void) {
     void *s2;
     s32 i;

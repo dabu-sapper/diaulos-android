@@ -84,7 +84,7 @@ s32 func_80057ACC(s32 port, u8 *data, s32 addr, u32 size) {
     return 1;
 }
 
-s32 GbPak_WriteCommand(s32, s32, s32, s32);
+s32 GbPak_WriteCommand(s32 arg0, u8 *arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/56F90.c
 s32 func_80057ACC(s32, u8 *, s32, u32);
 s32 func_80057BCC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_s0;

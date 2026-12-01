@@ -1909,7 +1909,7 @@ void func_83006798(s32 definition, u8 *state, s32 origin) {
     }
 }
 
-extern void func_818042E4(s32 *, s32, s32, f32, s32);
+extern void func_818042E4(void *arg0, u8 *arg1, void *arg2, f32 arg3, s32 arg4);// PORT: as defined in game/src/fragments/menu_ui_support/fragment4_AFAA0.c
 extern void func_83006798(s32, u8 *, s32);
 void func_83006AF0(s32 arg0, s32 arg1, s32 arg2) {
     f32 sp24;

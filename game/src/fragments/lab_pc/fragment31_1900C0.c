@@ -17,7 +17,7 @@ extern s32 func_800476A0(s32 *, s32);
 extern s32 func_800476FC(s32 *, s32);
 extern s32 func_80047738(s32, s32, s32, s32);
 extern void func_8005487C(Quad8821CE40 *);
-extern s32 PokeIcon_AllocLoadContext(s32);
+extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 extern void func_88004014(void);
 extern void func_88200020(s32);
 // PORT: main_pool_push_state is declared in main_pool.h
@@ -26,7 +26,7 @@ extern s32 func_8005ED78(s8);
 extern void *ModelPreview_Create(void *, s32, s32);
 extern s32 func_80042D54(u8 *, s32);
 extern s32 func_80042FBC(void *, s32);
-extern void Camera_ComputeEyeFromAngles(s32, s32, s32, s32, s32);
+extern void Camera_ComputeEyeFromAngles(void *, void *, s32, s32, s32); // PORT: void * where the definition takes a pointer
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 
 extern s32 D_88234568;
@@ -304,7 +304,7 @@ M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 /* PORT: StageContext_Allocate is declared in port_types.h */ /* extern */
 /* PORT: func_80008514 is declared in port_types.h */                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
-s32 func_80047588(M2C_UNK, M2C_UNK);                /* extern */
+u8 *func_80047588(s32 flags, s32 side);                /* extern */ // PORT: as defined in game/src/47580.c
 M2C_UNK func_80047610();                            /* extern */
 /* PORT: func_8004C09C is declared in port_types.h */                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */

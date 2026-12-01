@@ -253,7 +253,7 @@ s32 func_82100B2C(s32 a, void *p) {
 }
 
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_80049148(u16, s32, s32, void *);
+extern s32 func_80049148(s32 font, s32 flags, const char *format, ...);// PORT: as defined in game/src/47580.c
 s32 func_82100B6C(s32 arg0, void *arg1) {
     if (arg0 == 1) {
         if (*(u8 *)arg1 == 4) {
@@ -398,7 +398,7 @@ s32 func_82100D9C(void *arg0) {
 
 /* mkdraft:func_82100F68 begin */
 extern s32 func_800468A0(s32);
-extern s32 func_800503A4(s32);
+extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 extern void BgStage_DrawFrame(void);
 extern void func_81801420(void);
 extern s32 func_82100764(f32);
@@ -601,7 +601,7 @@ extern u8 *func_80047588(s32 flags, s32 side);
 extern s32 func_80055948(s32 arg0);
 extern void func_80057944(u8 arg0);
 // PORT: main_pool_push_state is declared in main_pool.h
-extern s32 func_82101E70(u8 *, s32, s32, s32, f32, f32, f32, f32, f32, f32);
+extern f32 *func_82101E70(void *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);// PORT: as defined in game/src/fragments/stadium_select/fragment25_15BBC0.c
 
 // Clears the stage state and, when a stage fragment is pending (unk_3C is 1 or 2), loads and
 // runs fragment 67's code. Then creates the stage object, loads the shared archives, sets up the

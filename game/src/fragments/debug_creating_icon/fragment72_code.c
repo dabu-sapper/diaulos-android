@@ -88,7 +88,7 @@ void func_8F400020(void) {
     D_8F4020E8 = 0;
 }
 
-extern void Dma_CopyChunks(s32, s32, s32);
+extern void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2);// PORT: as defined in game/src/4420.c
 s32 func_800356CC(s32);
 
 void func_8F400198(void) {
@@ -515,7 +515,7 @@ void func_8F400C58(void) {
 }
 /* mkdraft:func_8F400C58 end */
 
-extern s32 PokeIcon_AllocLoadContext(s32);
+extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 extern u8 *func_8004BA70(s32);
 extern void PokeIcon_InitResourceArchives(void);
 
@@ -666,7 +666,7 @@ void func_8F4015FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     }
 }
 
-extern void Dma_CopyChunks(s32, s32, s32);
+extern void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2);// PORT: as defined in game/src/4420.c
 extern s32 func_800356CC(s32);
 extern void func_800226C0(s32);
 extern void func_8F4001CC(void);
@@ -728,7 +728,7 @@ void func_8F401828(void) {
 extern void GfxImage_FillCurrent(void *, u16);
 extern s32 func_80008648(void);
 extern void BgStage_DrawFrame(void);
-extern void func_80043E70(s32, s32);
+extern s32 func_80043E70(u8 *arg0, s32 arg1);// PORT: as defined in game/src/44300.c
 extern void func_8F400EE0(s32, s32);
 
 // Per-frame draw callback; arg0 1/2/3 selects the mode-specific setup.
@@ -829,7 +829,7 @@ s32 func_8F401B74(s32 arg0) {
     return sp1C;
 }
 
-extern void Dma_CopyChunks(s32, s32, s32);
+extern void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2);// PORT: as defined in game/src/4420.c
 extern s32 func_800356CC(s32);
 extern void func_800226C0(s32);
 extern void func_8F4001CC(void);
@@ -916,7 +916,7 @@ extern void ModelAnim_SetFrame(u8 *arg0, s16 value);
 extern s32 StageFade_StartFromOpaque(s32 duration);
 extern void func_800086A4(s32 frames);
 extern s32 func_80043064();
-extern s32 func_80043678(s32 arg0);
+extern s32 func_80043678(u8 *arg0);// PORT: as defined in game/src/43700.c
 extern s32 func_8004B7E0(s32, void *);
 extern f32 func_8004B888(s32);
 extern s32 func_8004BA34(s32);
@@ -964,7 +964,7 @@ void func_8F401D88(void) {
 }
 /* mkdraft:func_8F401D88 end */
 
-extern void Dma_CopyChunks(s32, s32, s32);
+extern void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2);// PORT: as defined in game/src/4420.c
 extern s32 func_800356CC(s32);
 extern void func_800226C0(s32);
 extern void func_8F4001CC(void);

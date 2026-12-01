@@ -427,7 +427,7 @@ extern void func_8AF1A1B8(s16, s16);
 
 extern void func_8AF1A0DC(s16);
 
-extern void func_8AC06400(void *, s32);
+extern void func_8AC06400(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 
 s16 func_8AF18888(void) {
     s16 result = 19;

@@ -128,7 +128,7 @@ extern s32 func_8AF003A8(s16);
 extern void func_8AC06E98(void *);
 extern void func_8AC05E40(s32, s32, s32);
 extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(s32, s32 *, s32 *);
+extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
 extern void func_8AC02C80(s32, s32, s32, void *);
 extern s16 func_8AC01354(void *, s32);
 

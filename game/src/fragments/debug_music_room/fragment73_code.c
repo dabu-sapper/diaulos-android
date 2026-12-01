@@ -2,10 +2,10 @@
 #include "fragment73.h"
 
 
-extern s32 PokeIcon_AllocLoadContext(s32);
+extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 extern void PokeIcon_InitResourceArchives(void);
 extern s16 func_8002263C(void);
-extern u8 *ModelPreview_Create(s32, s32, s32);
+extern u8 *ModelPreview_Create(void *, s32, s32); // PORT: void * where the definition takes a pointer
 extern void func_80042D54(u8 *, s32);
 extern void func_80042FBC(u8 *, s32);
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s32, s32);

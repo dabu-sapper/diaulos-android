@@ -10,7 +10,7 @@ extern s32 D_84191208;
 extern s32 D_8419120C;
 extern u8 *D_84193DD0;
 extern void func_8411FEE8(u16);
-extern void func_841125F4(s32, s32);
+extern void func_841125F4(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
 extern s32 func_8003570C(void);
 extern u8 *D_841911E0;
 extern void func_84111348(s32, s32);
@@ -139,7 +139,7 @@ void *arg0;
 { s32 i; s32 mask; u8 *ptr; i = 0; mask = -2; ptr = (u8 *)arg0; do { ptr[0x2D9] &= mask; i++; ptr += 0x170; } while (i != 2); }
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_8411EFE4(s32);
+extern void func_8411EFE4(void *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern u8 *D_841911E0;
 void func_8412063C(void *arg0) {
     func_8411EFE4((s32) arg0);
@@ -159,7 +159,7 @@ void func_841206D0(void *arg0)
 }
 
 extern s32 func_8411E1F8(s32);
-extern void func_8411EFE4(s32);
+extern void func_8411EFE4(void *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern void func_8411EE74(u8 *);
 extern void func_84108F88(u8 *, s32);
 extern void func_84108E00(u8 *, s32);
@@ -260,7 +260,7 @@ void func_84120BB4(u8 *arg0, s32 arg1) {
 }
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_8411EFE4(s32);
+extern void func_8411EFE4(void *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern void func_8411EF2C(s32);
 extern void func_8410B578(f32 arg0);
 void func_84120C20(void *arg0, void *arg1) {
@@ -278,7 +278,7 @@ extern s32 D_84191208;
 extern s32 D_8419120C;
 extern void func_8411EF08(u8 *arg0);
 extern s32 func_8411E164(s32 arg0);
-extern void func_841125F4(s32, s32);
+extern void func_841125F4(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
 extern void func_8410B578(f32 arg0);
 extern void BattleAnim_InitSwayOffset(void *, f32, s16);
 void func_84120CA4(void *arg0, void *arg1) {
@@ -294,10 +294,10 @@ void func_84120CA4(void *arg0, void *arg1) {
 
 extern s32 D_84191208;
 extern s32 D_8419120C;
-extern void func_8411EFE4(s32);
+extern void func_8411EFE4(void *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern void func_8411EF08(u8 *);
 extern s32 func_8411E164(s32);
-extern void func_841125F4(s32, s32);
+extern void func_841125F4(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_8410B578(f32);
 void func_84120D34(void *arg0, void *arg1)
@@ -325,7 +325,7 @@ void func_84120D34(void *arg0, void *arg1)
   func_8410B578(0.0f);
 }
 
-extern void func_8411EFE4(s32);
+extern void func_8411EFE4(void *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 s32 func_8411E164(s32 arg0);
 void func_8411EE74(u8 *arg0);
 void func_8411EF08(u8 *arg0);
@@ -612,7 +612,7 @@ void func_841218EC(u8 *arg0) {
 extern Vec3f D_84183CAC;
 extern Vec3f D_84183D3C;
 extern f32 D_80087E50[];
-extern void func_8411EFE4(s32);
+extern void func_8411EFE4(void *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern void func_84120F5C(u8 *, s16);
 extern void BattleAnim_Vec3fSetPolarXZ(void *arg0, f32 arg1, s16 arg2);
 extern void func_841203B4(f32 *arg0, f32 arg1, f32 arg2);
@@ -1219,13 +1219,13 @@ void func_841239E8(void *arg0)
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void BattleAnim_InitSwayOffset(void *, f32, s16);
-extern void func_8411EFE4(s32);
+extern void func_8411EFE4(void *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern void func_8411EF2C(s32);
 extern void func_8410B578(f32 arg0);
 extern s32 D_84191208;
 extern s32 D_8419120C;
 extern void func_8411FEE8(u16);
-extern void func_841125F4(s32, s32);
+extern void func_841125F4(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
 extern s32 func_8003570C(void);
 extern u8 *D_841911E0;
 extern void func_84111348(s32, s32);

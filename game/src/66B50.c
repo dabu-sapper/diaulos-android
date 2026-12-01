@@ -27,7 +27,7 @@ extern void Display_ClearFramebufferLine(s32);
 extern void Display_WaitForFrames(s32);
 extern void Audio_SetProcessingEnabled(s32);
 extern void func_80050994(void *);
-extern s32 GbTower_RecvExitMesg(void);
+extern void *GbTower_RecvExitMesg(void);// PORT: as defined in game/src/4F800.c
 extern void func_80050B40(void *);
 extern s32 func_80064C88(void);
 extern void Game_ShutdownAndLoadFragment(s32, s32);

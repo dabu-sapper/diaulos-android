@@ -72,7 +72,7 @@ void func_8160A384(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 /* mkdraft:func_8160A438 begin */
-extern void func_8004D878(s32, s32, s32);
+extern u8* func_8004D878(u8* destination, s32 id, u8* mon);// PORT: as defined in game/src/4CC20.c
 
 
 s32 func_8160A438(u8 *arg0, s32 arg1, s32 arg2) {
@@ -146,7 +146,7 @@ void func_8160A6AC(void *arg0) {
     }
 }
 
-extern void func_8004D878(s32, s32, s32);
+extern u8* func_8004D878(u8* destination, s32 id, u8* mon);// PORT: as defined in game/src/4CC20.c
 void func_8160A6D0(s32 arg0, s32 arg1) {
     s32 offset = arg1 * 0xCE8;
     u8 *temp_v0 = (u8 *)((u32)arg0 + offset);
@@ -155,7 +155,7 @@ void func_8160A6D0(s32 arg0, s32 arg1) {
     }
 }
 
-extern void func_8004D878(s32, s32, s32);
+extern u8* func_8004D878(u8* destination, s32 id, u8* mon);// PORT: as defined in game/src/4CC20.c
 void func_8160A72C(s32 arg0) {
     s32 var_s0;
     s32 var_s1;
@@ -301,12 +301,12 @@ s32 func_8160A9F0(u8 *arg0) {
 
 extern void func_81607360(s32);
 extern void func_81607408();
-extern void func_81600F0C(s32, s16, s16, s32, s32);
+extern void func_81600F0C(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);// PORT: as defined in game/src/fragments/menu_widget_library/fragment11_D7BC0.c
 extern void func_81608044(s32, s32, s32, s32, f32, s32 *);
 extern void func_81604944(s32, s32, s32, s32, s32 *, s32 *);
 extern s32 func_8160A2E8(s32);
 extern s32 func_8160A31C(s32);
-extern void func_8004D998(s32, s32, s32, s32, s32);
+extern void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);// PORT: as defined in game/src/4CC20.c
 extern void func_81608550(s32, s32, s32, s32, f32);
 extern void func_816099E0(s32, s32, f32, f32);
 extern void func_800498C4(void);

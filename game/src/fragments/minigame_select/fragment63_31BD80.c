@@ -185,12 +185,12 @@ void func_87E189E8(s32 arg0) {
 
 /* PORT: MainPool_AllocState is declared in main_pool.h */              /* extern */
 /* PORT: MainPool_FinalizeAllocation is declared in main_pool.h */           /* extern */
-s32 process_geo_layout(s32, M2C_UNK *);                  /* extern */
+void *process_geo_layout(S1_MemoryBlock *pool, void *script);                  /* extern */ // PORT: as defined in game/src/40600.c
 M2C_UNK func_8004C8C0(M2C_UNK, s32);                /* extern */
 M2C_UNK func_87E10E64(M2C_UNK);                     /* extern */
 M2C_UNK func_87E10EA8(M2C_UNK);                     /* extern */
 M2C_UNK func_87E10F2C(M2C_UNK);                     /* extern */
-M2C_UNK func_87E13480(M2C_UNK);                     /* extern */
+void func_87E13480(u8 *arg0);                     /* extern */ // PORT: as defined in game/src/fragments/minigame_select/fragment63_3166F0.c
 M2C_UNK func_87E13490();                            /* extern */
 M2C_UNK func_87E134C0();                            /* extern */
 /* PORT: main_pool_get_available is declared in main_pool.h */                      /* extern */
@@ -339,7 +339,7 @@ extern s8 func_87F0E650(u8 *);
 extern void Minigame_SetPlayerMask(s8);
 extern void func_87E0168C(s32, s32, s32);
 extern void func_800226C0(s32);
-extern void func_87F0277C(s32);
+extern void func_87F0277C(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
 
 
 s32 func_87E18F08(u8 *arg0) {
@@ -430,7 +430,7 @@ s32 func_87E18F08(u8 *arg0) {
     return result;
 }
 
-extern void func_87F0AF4C(s32);
+extern void func_87F0AF4C(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32D7D0.c
 void func_87E1918C(s32 arg0) {
     func_87F0AF4C(arg0 + 12);
 }

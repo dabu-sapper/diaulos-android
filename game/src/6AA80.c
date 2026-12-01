@@ -27,7 +27,7 @@ void func_80069E80(void) {
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_alloc is declared in main_pool.h
 extern void func_8005487C(void *);
-extern void func_80054CC4(s32, s32);
+extern s32 func_80054CC4(u8 *arg0, u8 *arg1);// PORT: as defined in game/src/517E0.c
 extern s32 func_80054E48(s32);
 extern void func_80055948(s32);
 extern void Save_ResetAndCommitTypedRecord(s32, s32);
@@ -1117,7 +1117,7 @@ void func_8006C5AC(s32 arg0, void *arg1, s32 arg2, s32 arg3)
 extern void *func_8006BF78(s32); void *func_8006C644(void) { return func_8006BF78(1); }
 
 extern s32 func_800718B8(s32);
-extern void func_80073208(void *, s32);
+extern void func_80073208(u8 *arg0, u8 *arg1);// PORT: as defined in game/src/73C80.c
 void *func_8006C664(void) {
     u8 *result = NULL; volatile s32 *globalp = &D_8009DF70;
     s32 linked; s32 state;  s16 kind;

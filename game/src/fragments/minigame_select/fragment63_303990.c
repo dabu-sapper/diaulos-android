@@ -74,7 +74,7 @@ void func_87E00148(void) {
 }
 
 extern void func_87E03CEC(u8 *);
-extern void func_87F0F3E4(s32);
+extern void func_87F0F3E4(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_3312D0.c
 void func_87E00184(void) {
     func_87F0F3E4((*(s32 *)((u8 *)(D_87E1BA20) + (0))));
     func_87E03CEC(D_87E1BA20 + 0x2B0);
@@ -82,7 +82,7 @@ void func_87E00184(void) {
 }
 
 extern void func_87E03D28(s32);
-extern void func_87F0F390(s32);
+extern void func_87F0F390(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_3312D0.c
 void func_87E001CC(void) {
     func_87E03D28((s32)(D_87E1BA20 + 0x2B0));
     func_87F0F390(*(s32 *)D_87E1BA20);
@@ -149,7 +149,7 @@ void func_87E00360(void) {
 
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern s32 process_geo_layout(void *, void *);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void func_87F0E390(u8 *, s32);
 // PORT: func_8004D690 is declared in port_types.h
@@ -214,7 +214,7 @@ void func_87E00394(void) {
     }
 }
 
-extern void Geo_RenderRootNode(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void GeoRender_AdvanceFrameCounter();
 
 void func_87E00590(void) {
@@ -731,7 +731,7 @@ void func_87E015C0(s32 arg0)
   }
 }
 
-extern void func_87C03B60(u8 *, s32, s32);
+extern void func_87C03B60(u8 *arg0, Vec3f *arg1, s8 *arg2);// PORT: as defined in game/src/fragments/minigame_actor_framework/fragment48_2597B0.c
 
 void func_87E015F4(s32 arg0, s32 arg1) {
     func_87C03B60(D_87E1BA20 + 0x3074, arg0, arg1);

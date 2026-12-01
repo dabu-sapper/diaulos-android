@@ -163,15 +163,15 @@ extern s32 D_8800687C;
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_80049064(s32, s32, s32, s32);
+extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
 extern void func_800499EC(void);
-extern s32 func_800472E0(s32);
+extern s32 func_800472E0(u8 *arg0);// PORT: as defined in game/src/47580.c
 extern void func_8004989C(s32);
 extern s32 *func_800635E0(u8);
 // PORT: func_8004C54C is declared in port_types.h
 extern void *func_8004C8A0(void *, s32, s32, s32);
-extern s32 func_80048E30(s32, s32, s32, void *, s32);
-extern void func_88002820(s32, s32, s32, s32, s32, s32, void *);
+extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);// PORT: as defined in game/src/47580.c
+extern void func_88002820(s32, s32, s32, void *, s32, s32, void *); // PORT: void * where the definition takes a pointer
 extern void Ui_DrawAnimatedTextureMarker(s32, s16);
 
 void func_881033FC(void) {

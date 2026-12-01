@@ -545,7 +545,7 @@ extern void *func_8AF00504(s16);
 extern s32 func_8AF003A8(s16);
 extern void func_8AC06E98(void *);
 extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(s32, s32 *, s32 *);
+extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
 extern void func_8AC02C80(s32, s32, s32, void *);
 extern void *D_8AF35184, *D_8AF37030, *D_8AF35188, *D_8AF3517C, *D_8AF35174, *D_8AF35178;
 extern void *D_8AF3518C, *D_8AF35190, *D_8AF35194, *D_8AF35198, *D_8AF3519C, *D_8AF351A0, *D_8AF351A4;
@@ -880,7 +880,7 @@ extern s32 func_8AF003A8(s16);
 extern void func_8AC06E98(void *);
 extern void func_8AC05E40(s32, s32, s32);
 extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(s32, s32 *, s32 *);
+extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
 extern void func_8AC02C80(s32, s32, s32, void *);
 extern s32 func_8AF013D8(s32, void *);
 

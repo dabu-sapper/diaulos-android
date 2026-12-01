@@ -310,7 +310,7 @@ extern s32 func_88207F18(s32, u8);
 extern void func_800226C0(s32);
 extern void func_88001900(void);
 extern void func_88201608(s32);
-extern void func_882017F8(s32, u8 *, s8);
+extern void func_882017F8(u8 *arg0, u8 *arg1, s8 arg2);// PORT: as defined in game/src/fragments/lab_pc/fragment31_174460.c
 extern void func_88220AD0(s32, s32);
 extern s32 D_88234660;
 extern s32 D_882346F0;
@@ -877,7 +877,7 @@ extern void func_80049628(s32 arg0, s32 arg1, s32 arg2);
 extern void func_88000488(s32 *arg0, s32 arg1);
 extern s32 func_880007B0(u8 *arg0);
 extern void func_88000EC0(s8 *arg0, s16 arg1, s32 arg2);
-extern void func_80049064(s32, s32, s32, s32);
+extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
 extern void func_800496A4(s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
 
@@ -1010,7 +1010,7 @@ void func_8820AF54(void) {
     }
 }
 
-extern void func_80049064(s32, s32, s32, s32);
+extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
 extern void func_800496A4(s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
 extern unk_D_88234700 *D_88234700;

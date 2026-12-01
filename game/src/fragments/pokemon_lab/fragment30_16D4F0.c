@@ -517,7 +517,7 @@ extern void BgStage_DrawFrame(void), func_80008648(void), func_88004180(void);
 
 extern void Gfx_SetScissorRect(Gfx **, s16,s16,s16,s32);
 
-extern void func_8004B35C(s32,s32,s32,s32,s32); // PORT: func_8004D19C is declared in port_types.h
+extern void func_8004B35C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4); // PORT: func_8004D19C is declared in port_types.h // PORT: as defined in game/src/4AC10.c
 
 extern s16 Envelope_Advance(void *);
 
@@ -529,7 +529,8 @@ extern void func_800498C4(void),func_800496A4(s32,s32),func_8004989C(s32),func_8
 
 extern void *func_8004C874(s32,s32),*func_8004C8A0(void *,s32,s32,s32);
 
-extern void func_80048E30(s32,s32,s32,void *,s32),func_800495F8(s32,s32,s32,void *,...);
+extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw); // PORT: as defined in game/src/47580.c
+extern void func_800495F8(s32,s32,s32,void *,...);
 
 extern void func_8004C594(s32,s32);
 
@@ -743,7 +744,7 @@ extern void func_80055948(s32);
 extern void func_8005487C(void *);
 extern s32 func_800549DC(s32);
 extern void func_88A00D0C(u32);
-extern s32 func_88A00248(u32, u8 *, u8 *, u8 *, s32, s32);
+extern s32 func_88A00248(void *, u8 *, u8 *, u8 *, s32, s32); // PORT: void * where the definition takes a pointer
 extern void func_8810009C(s32, s32);
 #define F31_ROUND(n) ((s32)((f32)(n) * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)(n) / 60.0f > 0.0f) ? 0.5f : -0.5f)))
 
@@ -894,7 +895,7 @@ M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 /* PORT: StageContext_Allocate is declared in port_types.h */ /* extern */
 /* PORT: func_80008514 is declared in port_types.h */                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
-s32 func_80047588(M2C_UNK, M2C_UNK);                /* extern */
+u8 *func_80047588(s32 flags, s32 side);                /* extern */ // PORT: as defined in game/src/47580.c
 M2C_UNK func_80047610();                            /* extern */
 /* PORT: func_8004C09C is declared in port_types.h */                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */

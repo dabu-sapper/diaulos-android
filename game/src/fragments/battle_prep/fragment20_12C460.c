@@ -3684,7 +3684,7 @@ void func_8260E2C4(void *arg0, s32 arg1) {
 }
 
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_800495F8(s32, s32, s32, s32);
+extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);// PORT: as defined in game/src/47580.c
 extern void func_800496A4(s32 a0, s32 a1);
 extern void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_800498C4(void);
@@ -3704,7 +3704,7 @@ void func_8260E398(void *arg0, s32 arg1) {
 }
 
 extern void func_8004C594(s32, s32);
-extern s32 func_8004C8A0(void *, s32, s32, s32);
+extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
 void func_8260E4A8(void *arg0, s32 arg1) {
     s16 x;
     s16 y;
@@ -4114,7 +4114,7 @@ void func_8260F108(unk_func_8260F108 *state) {
         }
     }
 }
-extern s32 func_8004E0F0(s32, s32, s32);
+extern u8* func_8004E0F0(u8* destination, s32 id, s32 index);// PORT: as defined in game/src/4CC20.c
 s32 func_8260F49C(s32 arg0, s32 arg1) {
     s32 value;
     s32 result;
@@ -5083,8 +5083,8 @@ extern s32 D_82615774;
 extern s32 D_82615778;
 extern void *D_80087200;
 extern void func_826078B4(void *arg0);
-extern void func_826026E8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void func_82602708(s32 arg0);
+extern void func_826026E8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);// PORT: as defined in game/src/fragments/battle_prep/fragment20_128B10.c
+extern void func_82602708(u8 *arg0);// PORT: as defined in game/src/fragments/battle_prep/fragment20_128B10.c
 extern void func_800226C0(s32 arg0);
 extern void *func_82604C40(s32 arg0, s32 arg1, void *arg2, s32 arg3);
 extern void func_8260675C(u8 *arg0);
@@ -5369,7 +5369,7 @@ void func_826119DC(void *arg0_) {
 static u8 sFragment20DataGap[0x74] = { 0 };
 
 extern void *D_80087200;
-extern void func_82602708(s32);
+extern void func_82602708(u8 *arg0);// PORT: as defined in game/src/fragments/battle_prep/fragment20_128B10.c
 extern void func_826078B4(void *);
 
 void func_82611D44(u8 *a) {
@@ -5559,7 +5559,7 @@ void func_826122A4(u8 *arg0) {
 extern s32 D_82615794;
 extern s32 D_82615798;
 extern s32 D_8261579C;
-extern void func_82602708(s32 arg0);
+extern void func_82602708(u8 *arg0);// PORT: as defined in game/src/fragments/battle_prep/fragment20_128B10.c
 
 void func_826123B0(void *arg0) {
     u8 *records;

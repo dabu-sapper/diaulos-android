@@ -377,7 +377,7 @@ void func_8AC00DE8(void) {
     D_8AC08524 = 0;
 }
 
-extern s32 func_8005049C(s32, s32);
+extern void *func_8005049C(void *, s32); // PORT: void * where the definition takes a pointer
 
 // Looks up the nodes tagged "WP00" to "WP99" under arg0 (D_8AC07E50 is the format "%02d"),
 // appends each one found to the D_8AC08528 list and sets bit 1 of its halfword at +2.
@@ -967,7 +967,7 @@ s32 func_8AC02564(s32 arg0, void *arg1) {
 }
 
 extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(s32, s32 *, s32 *);
+extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
 void func_8AC02770(s32 arg0, s32 arg1, void *arg2, s16 arg3) {
     s32 v0;
 
@@ -979,7 +979,7 @@ void func_8AC02770(s32 arg0, s32 arg1, void *arg2, s16 arg3) {
 }
 
 extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(s32, s32 *, s32 *);
+extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
 void func_8AC027D0(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
     s32 v0;
 
@@ -1010,7 +1010,7 @@ extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800497E4(s32, s32, s32, s32);
 extern s32 func_80049668(s32);
 extern void func_8004989C(s32);
-extern void func_800495F8(s16, s16, u8, s32);
+extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);// PORT: as defined in game/src/47580.c
 extern void func_800499EC(void);
 s32 func_8AC02898(s32 arg0, struct Fragment43RenderState *arg1) {
     s16 sp3E; s16 sp3C; s16 sp3A; s16 sp38; s32 sp34; u8 padding[8]; struct Fragment43PackedWord sp28; struct Fragment43PackedWord sp24;
@@ -1107,7 +1107,7 @@ s32 Fragment43_SecondaryTextureCallback(s32 arg0, void *arg1) {
 }
 
 extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(s32, s32 *, s32 *);
+extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
 extern s32 Fragment43_SecondaryTextureCallback(s32, void *);
 extern s32 Fragment43_DualTextureCallback(s32, void *);
 extern s32 Fragment43_ClippedTextureCallback(s32, void *);
@@ -1630,7 +1630,7 @@ extern f32 D_80087E50[];
 // PORT: func_8004C54C is declared in port_types.h
 s32 func_8AC04604(s32 arg0, void *arg1) { s32 red; s16 index; s16 *entry; char *buffer; f32 value; f32 inverse; index=*(s16 *)((u8 *)arg1+0x22); switch(arg0) { case 0: D_8AC08508[index]=0; break; case 1: entry=&D_8AC08508[index]; value=D_80087E50[(u16)*entry>>4]*0.5f+0.5f; inverse=1.0f-value; buffer=D_8AC08208+(index<<7); red=(s32)(240.0f*value+255.0f*inverse); sprintf(buffer,D_8AC07FBC,red,(s32)(155.0f*value+150.0f*inverse),(s32)(100.0f*value+255.0f*inverse),red,(s32)(155.0f*value+150.0f*inverse),(s32)(100.0f*value+255.0f*inverse)); func_8004C54C(0x47,(s32)buffer); *entry+=0x790; } return 0; }
 
-extern void func_8004E308(s32, s32 *, s32 *);
+extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
 s32 func_8AC06D8C(s32, s32);
 extern s32 Fragment43_GrowthRectCallback(s32, void *);
 
@@ -1840,7 +1840,7 @@ s32 func_8AC049A8(s32 arg0, void *arg1) {
 
 
 extern s32 func_8AC049A8(s32, void *);
-extern void func_8004E308(s32, s32 *, s32 *);
+extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
 extern s32 func_8AC06D8C(s32, s32);
 void func_8AC05E40(s32 arg0, s32 arg1, s32 arg2) { typedef struct { s32 w[14]; } CopyBlock; CopyBlock *src; CopyBlock *dst; s32 *result; _bzero((void *)arg2, 0x78); result = func_8AC06D8C(arg0, arg1); src = (void *)result; dst = (void *)arg2; *dst = *src; *(s16 *)((u8 *)arg2 + 0x70) = 0; func_8004E308((s32)result, (s32 *)&func_8AC049A8, (s32 *)arg2); }
 

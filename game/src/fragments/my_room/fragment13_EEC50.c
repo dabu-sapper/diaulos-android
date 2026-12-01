@@ -178,7 +178,7 @@ void Fragment13_DrawColoredPanelFill(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 
 
 extern void func_800496A4(s32, s32);
 // PORT: func_8004C54C is declared in port_types.h
-extern s32 func_8004C8A0(void *, s32, s32, s32);
+extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
 extern void func_800495F8(s32, s32, s32, const char *, ...);
 void func_82401DD4(s32 arg0) {
     s32 temp[32];
@@ -214,7 +214,7 @@ void func_82401FE0(s32 arg0, s32 arg1) {
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_800495BC(s32, s32, s32);
+extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);// PORT: as defined in game/src/47580.c
 void Fragment13_DrawSelectionFooter(s32 arg0, s32 arg1) {
     Gfx *packet;
 
@@ -243,7 +243,7 @@ extern void func_82401F08(s32, s32);
 extern void func_800499EC(void);
 extern void func_800496A4(s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_800495BC(s32, s32, s32);
+extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);// PORT: as defined in game/src/47580.c
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
@@ -271,7 +271,7 @@ extern void func_82401F08(s32, s32);
 extern void func_800499EC(void);
 extern void func_800496A4(s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_800495BC(s32, s32, s32);
+extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);// PORT: as defined in game/src/47580.c
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
@@ -722,8 +722,8 @@ s32 func_82404230(void *arg0) {
 }
 
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_800472E0(s32);
-extern s16 func_80049148(s32, s32, s32);
+extern s32 func_800472E0(u8 *arg0);// PORT: as defined in game/src/47580.c
+extern s32 func_80049148(s32 font, s32 flags, const char *format, ...);// PORT: as defined in game/src/47580.c
 // PORT: func_8004C990 is declared in port_types.h
 void func_8240429C(u8 *arg0) {
     *(s32 *)(arg0 + 8) = func_8004C874(0x3C, 0x3E);
@@ -1798,7 +1798,7 @@ extern void func_82403624(s32, void *, s32, f32, s32, s32, f32);
 void func_82406CDC(void *arg0, s32 arg1) { f32 scale; s32 state; scale = D_8160BD08(*(f32 *)((u8 *)arg0 + 0x204) / 10.0f); state = *(s32 *)((u8 *)arg0 + 0x1EC); switch (state) { case 0: return; case 1: Fragment13_DrawScrollingLabelPanel(arg1, (u8 *)arg0 + 0x54, func_82407088(arg0), -1, scale, 0xB8, 1, *(s32 *)((u8 *)arg0 + 0x1E0) < *(s32 *)((u8 *)arg0 + 0x1DC)); return; case 2: func_82403624(arg1, arg0, *(s32 *)((u8 *)arg0 + 0x1DC), scale, *(s32 *)((u8 *)arg0 + 0x1D4), *(s32 *)((u8 *)arg0 + 0x1D8), *(f32 *)((u8 *)arg0 + 0x208) / 6.0f); Fragment13_DrawScrollingLabelPanel(arg1, (u8 *)arg0 + 0x54, Fragment13_GetInterpolatedListPosition(arg0), (s16)*(s32 *)((u8 *)arg0 + 0x1DC), scale, 0x9A, 0, *(s32 *)((u8 *)arg0 + 0x1E0) < *(s32 *)((u8 *)arg0 + 0x1DC)); return; } }
 
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
-extern void Geo_RenderRootNode(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void func_81A0022C(void *);
 void Fragment13_DrawGroupScene(u8 *arg0, void *arg1) {
     s32 full;

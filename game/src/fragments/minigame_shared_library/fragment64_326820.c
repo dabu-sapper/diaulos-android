@@ -79,7 +79,7 @@ void func_87F03EDC(u8 *arg0, u8 *arg1) {
 extern void *func_87F025B8(void *, void *);
 extern void func_80037E3C(void *, void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void *func_8003F114(void *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern s32 func_87F03D9C(s32, u8 *);
 
 u8 *func_87F03F38(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {

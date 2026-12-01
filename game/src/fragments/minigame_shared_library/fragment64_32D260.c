@@ -138,7 +138,7 @@ void func_87F0A988(TreeNode_80050428 *arg0, s32 arg1, s32 arg2, s32 arg3, u32 *a
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK func_8005053C(u8 *, s32);                 /* extern */
+void func_8005053C(void *arg0, u8 *arg1);                 /* extern */ // PORT: as defined in game/src/4F800.c
 M2C_UNK func_80050578(u8 *, s32);                 /* extern */
 
 void func_87F0AA80(TreeNode_80050428 *arg0, s32 arg1, s32 arg2) {

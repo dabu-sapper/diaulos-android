@@ -22,7 +22,7 @@ s32 func_87E05400(u32 arg0) {
 }
 
 /* mkdraft:func_87E05458 begin */
-extern void func_87F0B1A4(s32, void *, f32, f32, f32, s32, s32);
+extern void func_87F0B1A4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32DC40.c
 
 // Positions the camera's view node once per new camera object. When the
 // state has no current camera (its word at 0x8 is null), the node at
@@ -222,7 +222,7 @@ void func_87E05BF0(s32 arg0, s32 arg1) {
 extern Func80041FA0State D_87E1A174;
 // PORT: func_80041FA0 is declared in port_types.h
 // PORT: func_800428F8 is declared in port_types.h
-extern void func_8003F114(void *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
 void func_87E05CE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -289,7 +289,7 @@ void func_87E05D74(void) {
     }
 }
 
-extern void func_87F0252C(u8 *, s32, s32, s32);
+extern void func_87F0252C(u8 *, void *, void *, s32); // PORT: void * where the definition takes a pointer
 extern u8 D_80126420;
 void func_87F024CC(void);
 // PORT: main_pool_alloc is declared in main_pool.h
@@ -303,7 +303,7 @@ void func_87E06068(s32 arg0) {
 }
 
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(void *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void *func_87F025B8(void *, void *);
 extern void func_87F0AFD0(void *, void *, void *, void *);
 // PORT: func_8004C990 is declared in port_types.h
@@ -363,8 +363,8 @@ void func_87E06100(void *arg0) {
     }
 }
 
-extern void func_87F0B24C(s32, u8 *, f32, f32, f32, s32, s32);
-extern void func_87F02684(s32);
+extern void func_87F0B24C(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32DC40.c
+extern void func_87F02684(void *); // PORT: void * where the definition takes a pointer
 extern void func_87E05944();
 extern void func_87E05AB0();
 extern void func_87E05D74();
@@ -537,7 +537,7 @@ void func_87E06908(s32 arg0) {
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern s32 process_geo_layout(s32, void *);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_87F0BD30(u8 *, u16, u16, s32);
@@ -585,7 +585,7 @@ void func_87E06B18(void *arg0) {
     (*(s32 *)((u8 *)(arg0) + (0x5C))) = func_800071A4(0, 2, 0x102, 0x17, 0);
 }
 
-extern s32 PokeIcon_AllocLoadContext(s32);
+extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 void func_87E06B54(s32 arg0) {
     s32 i;
     void *entry;
@@ -603,7 +603,7 @@ void func_87E06B54(s32 arg0) {
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern s32 process_geo_layout(s32, void *);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
 
 void func_87E06BCC(u8 *arg0) {
@@ -632,9 +632,9 @@ void func_87E06BCC(u8 *arg0) {
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern s32 process_geo_layout(s32, void *);
-extern s32 func_87F08E3C(s32, s32);
-extern s32 func_87F08DF8(s32, s32, s32, s32);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
+extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
+extern s32 func_87F08DF8(void *arg0, f32 arg1, f32 arg2, s32 arg3);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 // PORT: func_8004C990 is declared in port_types.h
 void func_87E06CB4(void *arg0) {
     s32 state;
@@ -705,7 +705,7 @@ s32 func_87E06E48(void *arg0) {
     return result;
 }
 
-extern void func_87F0B1A4(s32, void *, f32, f32, f32, s32, s32);
+extern void func_87F0B1A4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32DC40.c
 
 // Sends the flagged entries of the two object lists at arg0+0x24 and arg0+0x38
 // to func_87F0B1A4 with node+0x48 as the position pointer. A flagged entry of
@@ -757,8 +757,8 @@ void *arg0;
     }
 }
 
-extern void func_87F0B1A4(s32, void *, f32, f32, f32, s32, s32);
-extern void func_87F0B2F4(s32, void *, f32, f32, f32, s32, s32);
+extern void func_87F0B1A4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32DC40.c
+extern void func_87F0B2F4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32DC40.c
 extern u32 func_8003570C(void);
 void func_87E07040(s32 arg0, void *arg1, s32 arg2) {
     u8 *temp_s0;
@@ -774,7 +774,7 @@ void func_87E07040(s32 arg0, void *arg1, s32 arg2) {
 }
 
 extern void func_87E07040(s32, void *, s32);
-extern void func_87F0B24C(s32, u8 *, f32, f32, f32, s32, s32);
+extern void func_87F0B24C(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32DC40.c
 void func_87E07194(void *arg0) {
     u8 *var_s0;
     s32 temp_v0;
@@ -1107,7 +1107,7 @@ void func_87E07AC4(u8 *arg0, s32 arg1) {
     func_87E06290(arg0);
 }
 
-extern void func_87F02684(s32);
+extern void func_87F02684(void *); // PORT: void * where the definition takes a pointer
 extern void func_87E01628(void);
 // PORT: main_pool_pop_state is declared in main_pool.h
 void func_87E07B74(s32 arg0) {

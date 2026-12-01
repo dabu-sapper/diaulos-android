@@ -189,7 +189,7 @@ void func_86001A58(u8 *arg0, s32 arg1) {
 extern u8 D_87F15B70[];
 // PORT: func_8003F03C is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(void *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void func_87C01888(void *, void *, void *);
 extern void func_80037E3C(void *, void (*)(s32, u8 *), void *);
 extern void func_86001838(s32, u8 *);
@@ -204,7 +204,7 @@ void func_86001A60(u8 *arg0, s32 *arg1) {
     func_86001B1C(arg0);
 }
 
-extern void func_87C01A90(s32);
+extern void func_87C01A90(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_actor_framework/fragment48_257730.c
 void func_86001AFC(s32 arg0) {
     func_87C01A90(arg0 + 364);
 }

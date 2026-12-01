@@ -748,13 +748,13 @@ extern void func_8004C4B0(s32);
 extern void func_8004C8C0(s32);
 extern void func_8AF00504(s32);
 extern s32 func_8AF003A8(s32);
-extern void func_8AC06E98(s32);
+extern void func_8AC06E98(void *arg0);// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(s32, void *, s32);
+extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
 extern void Fragment43_FillRectangleCallback();
 extern s32 D_8AF2E8B0, D_8AF2E8B4, D_8AF2E8B8, D_8AF2E8BC;
 extern s32 D_8AF2E8C0, D_8AF2E8C8;
-extern s32 func_8004D878(void *, s32, s32);
+extern u8* func_8004D878(u8* destination, s32 id, u8* mon);// PORT: as defined in game/src/4CC20.c
 extern void func_8AC02C80(s32, s32, s32, void *);
 extern void func_8AC05ED4(s32, s32, void *);
 extern void func_8AC0651C(void *, s16, s32, s32, s32);
@@ -1127,7 +1127,7 @@ extern void func_8AC0077C(s32, s32, s32, s32);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495BC(s32, s32, s32);
+extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);// PORT: as defined in game/src/47580.c
 extern void func_800499EC(void);
 extern void func_8AC00738(void);
 extern s32 func_8AC0665C(void *, s16);

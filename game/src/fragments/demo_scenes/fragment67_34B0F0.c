@@ -307,7 +307,7 @@ void func_8290F36C(void) {
 
 M2C_UNK GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK func_800459AC(s32, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
-s32 func_8004CA60(u8 *);                          /* extern */
+u8 *func_8004CA60(u8 *arg0);                          /* extern */ // PORT: as defined in game/src/4CC20.c
 
 void func_8290F374(arg0, arg1, arg2, arg3, arg4)
     s16 arg0;
@@ -471,14 +471,14 @@ void func_8290FB1C(void) {
 }
 
 /* mkdraft:func_8290FB3C begin */
-extern s32 Asset_LoadToSegment(u32, s32 *, s32 *, s32);
+extern u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);// PORT: as defined in game/src/4420.c
 extern s32 Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
 extern s32 Gfx_FreeDisplayListBuffers(void);
 extern s32 Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_80008514 is declared in port_types.h
 extern s32 func_80008574(void);
-extern s32 func_80047588(s32, s32);
+extern u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47580.c
 extern s32 func_80047610(void);
 // PORT: func_8004C09C is declared in port_types.h
 extern s32 func_8004C398(void);

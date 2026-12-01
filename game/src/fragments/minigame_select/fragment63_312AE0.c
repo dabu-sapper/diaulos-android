@@ -625,7 +625,7 @@ void func_87E10628(void) { func_8004C8C0(0x164); func_8004C8C0(0x165); func_8004
 
 extern void *func_87F025B8(void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(void *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 
 void func_87E10670(void) {
     u8 *entry;
@@ -649,7 +649,7 @@ void func_87E10670(void) {
 
 }
 
-extern void func_87F02684(s32);
+extern void func_87F02684(void *); // PORT: void * where the definition takes a pointer
 void func_87E1078C(void) {
     func_87F02684(D_87E1EBB8 + 712);
 }
@@ -706,7 +706,7 @@ void func_87E1087C(s32 *arg0, s32 arg1) {
     }
 }
 
-extern void func_87F0A6C8(s32, s32, s32 *, s32 *);
+extern void func_87F0A6C8(TreeNode_80050428 *arg0, s32 arg1, u32 *arg2, u32 *arg3);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32D260.c
 extern void func_87F0AA80(s32, s32, s32 *);
 void func_87E1097C(s32 *arg0, s32 arg1) {
     if (arg1 == 0xE3) {
@@ -741,7 +741,7 @@ extern s32 func_8004DC6C(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 extern s32 func_8004EB58(s32, s32);
 extern s32 func_8004DCFC(u8 *, s32 *);
-extern void func_87F0A6C8(s32, s32, s32 *, s32 *);
+extern void func_87F0A6C8(TreeNode_80050428 *arg0, s32 arg1, u32 *arg2, u32 *arg3);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32D260.c
 extern void func_87E1087C(s32 *, s32);
 extern u32 D_87E1EBB8;
 
@@ -1137,7 +1137,7 @@ void func_87E11A5C(s32 arg0, s32 arg1) {
 
 }
 
-extern void Geo_RenderRootNode(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void func_87E11A5C(s32, s32);
 void func_87E11AB8(void) {
     func_87E11A5C(2, D_87E1EBB8 + 0x1C);
@@ -1280,7 +1280,7 @@ void func_87E11E48(s32 *arg0, s32 arg1, s32 arg2) {
 
 extern void *func_87F025B8(void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(void *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 void *func_87E12070(void *arg0, s32 arg1, s32 arg2) {
     void *temp_v0;
     void *temp_a0;

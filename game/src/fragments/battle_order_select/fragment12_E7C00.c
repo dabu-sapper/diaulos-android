@@ -556,7 +556,7 @@ void func_81403B7C(u8 *arg0, void *arg1)
 }
 
 extern s32 func_81600DA8(void *, void *);
-extern s32 func_81602D70(s32);
+extern s32 *func_81602D70(s32 arg0);// PORT: as defined in game/src/fragments/menu_widget_library/fragment11_D9DE0.c
 extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
 extern void func_81607360(void *);
 extern void func_81607408(void);

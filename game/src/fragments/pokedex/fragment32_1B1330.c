@@ -201,7 +201,7 @@ void func_8830058C(u8 value) {
 }
 
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D1FC(s32);
+extern s32 func_8004D1FC(u8 *arg0);// PORT: as defined in game/src/4CC20.c
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_883005B8(s32 arg0) {
     func_8004D1FC(func_8004C990(0x108, arg0 + 1));
@@ -692,7 +692,7 @@ extern void func_800468A0(s32);
 extern s32 func_8800005C(void);
 extern void func_88000C2C(u16, s16, s16, s16, s16, u16, s16, s16, s16, s16);
 extern void func_88307938();
-extern void func_8004D1FC();
+extern s32 func_8004D1FC(u8 *arg0);// PORT: as defined in game/src/4CC20.c
 extern s32 func_8004D27C(void *, s32, s32);
 extern void Gfx_SetScissorRect();
 extern void func_88002BA0(u8, u8, u8);
@@ -1423,7 +1423,7 @@ void func_88305020(void) {
 #endif
 
 M2C_UNK Audio_InitializeBufferMemory(M2C_UNK *);    /* extern */
-u8 *ModelPreview_Create(s32, M2C_UNK, M2C_UNK);     /* extern */
+u8 *ModelPreview_Create(void *, M2C_UNK, M2C_UNK);     /* extern */ // PORT: void * where the definition takes a pointer
 /* PORT: Util_Malloc is declared in port_types.h */                           /* extern */
 M2C_UNK func_80042D74(void *, M2C_UNK *);           /* extern */
 M2C_UNK func_80042FE4(u8 *, u16);                   /* extern */
@@ -1612,7 +1612,7 @@ M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 /* PORT: func_80008514 is declared in port_types.h */                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
 M2C_UNK func_8002602C();                            /* extern */
-s32 func_80047588(M2C_UNK, M2C_UNK);                /* extern */
+u8 *func_80047588(s32 flags, s32 side);                /* extern */ // PORT: as defined in game/src/47580.c
 M2C_UNK func_80047610();                            /* extern */
 /* PORT: func_8004C09C is declared in port_types.h */                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */

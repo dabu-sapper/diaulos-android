@@ -1269,7 +1269,7 @@ void func_82B038BC(void *arg0) {
 }
 
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004B35C(s32, s32, s32, s32, s32);
+extern void func_8004B35C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4);// PORT: as defined in game/src/4AC10.c
 void func_82B03934(s32 arg0, s32 arg1) { s32 temp = func_8004C990(0x156, 0); func_8004B35C(arg0, arg1, 0x78, 0x20, temp); }
 
 extern void func_800498C4(void);
@@ -1282,7 +1282,7 @@ extern void func_800499EC(void);
 extern void func_82B03934(s32, s32);
 // PORT: func_8004D150 is declared in port_types.h
 extern void func_8004C594(s32, s32);
-extern s32 func_8004C8A0(void *, s32, s32, s32);
+extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern f32 D_80087E50[];
@@ -1548,7 +1548,7 @@ void func_82B04430(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_8004C594(s32, s32);
-extern s32 func_8004C8A0(void *, s32, s32, s32);
+extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
 extern void func_800495F8(s32, s32, s32, const char *, ...);
 void func_82B044B8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u8 buffer[0x24];
@@ -1573,7 +1573,7 @@ void func_82B044B8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_800495BC(s32, s32, s32);
+extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);// PORT: as defined in game/src/47580.c
 void func_82B04558(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 alpha;
     alpha = 0xFF;
@@ -1605,7 +1605,7 @@ extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void func_8004C594(s32, s32);
-extern s32 func_8004C8A0(void *, s32, s32, s32);
+extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
 extern Gfx * D_800D0510;
 void func_82B04624(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4)
 {
@@ -1627,7 +1627,7 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern f32 D_80087E50[];
 extern u8 D_80094E38[];
 // PORT: func_8004C54C is declared in port_types.h
-extern s32 func_8004C8A0(void *, s32, s32, s32);
+extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
@@ -1884,7 +1884,7 @@ void func_82B0560C(void) {
 
 extern u8 D_82B12450[0xFF8];
 extern s32 func_8004C8C0(s32);
-extern void HAL_Strcpy(void *, s32);
+extern s8 *HAL_Strcpy(s8 *arg0, s8 *arg1);// PORT: as defined in game/src/C180.c
 
 s32 func_82B05654(void *arg0, u32 arg1, s16 arg2, u8 *arg3, s32 arg4, s32 arg5) {
     F24State12450 *st = &sState12450;
@@ -2028,7 +2028,7 @@ void func_82B05EF0(s32 arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5) {
     }
 }
 
-extern s32 func_81700B8C(s32 arg0, s32 arg1);
+extern s32 func_81700B8C(s32 arg0, const char *arg1);// PORT: as defined in game/src/fragments/battle_setup_ui_support/fragment18_code.c
 extern void func_81700CDC(s32 arg0);
 
 
@@ -2058,7 +2058,7 @@ extern u8 D_82B12450[0xFF8];
 extern void func_82B05F60(void);
 extern void *func_82B02800(s32, s32);
 extern s32 func_82B0173C(s32, s32);
-extern s32 func_81700B8C(s32, s32);
+extern s32 func_81700B8C(s32 arg0, const char *arg1);// PORT: as defined in game/src/fragments/battle_setup_ui_support/fragment18_code.c
 extern void func_81700CDC(s32 arg0);
 extern void func_82B02924(void *, s32);
 
@@ -2165,7 +2165,7 @@ void func_82B062BC(void) {
 
 
 // PORT: func_8004C874 is declared in port_types.h
-extern void HAL_Strcpy(void *, s32);
+extern s8 *HAL_Strcpy(s8 *arg0, s8 *arg1);// PORT: as defined in game/src/C180.c
 s16 D_82B0865C[10] = { 0x1E, 0x2D, 0x3C, 0x4B, 0, 0, 0, 0, 0, 0 };
 void func_82B062F8(void *arg0, s32 arg1) {
     _bzero(arg0, 0x58);
@@ -2177,7 +2177,7 @@ void func_82B062F8(void *arg0, s32 arg1) {
 
 extern u8 D_82B12450[0xFF8];
 extern s32 func_82B0173C(s32, s32);
-extern s32 func_81700B8C(s32, s32);
+extern s32 func_81700B8C(s32 arg0, const char *arg1);// PORT: as defined in game/src/fragments/battle_setup_ui_support/fragment18_code.c
 extern void func_81700CDC(s32 arg0);
 extern void *func_82B02800(s32, s32);
 extern s32 func_82B011C0(s32, s32);
@@ -2277,7 +2277,7 @@ extern void func_82B01054(s32);
 extern void func_82B05F60(void);
 extern void func_82B06360(s32);
 extern s32 func_82B0173C(s32, s32);
-extern s32 func_81700B8C(s32, s32);
+extern s32 func_81700B8C(s32 arg0, const char *arg1);// PORT: as defined in game/src/fragments/battle_setup_ui_support/fragment18_code.c
 extern void func_81700CDC(s32 arg0);
 extern void *func_82B02800(s32, s32);
 extern void func_82B02924(void *, s32);

@@ -350,7 +350,7 @@ s32 func_8AF03F14(s32 arg0, s32 arg1) {
 }
 
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_800472E0(s32);
+extern s32 func_800472E0(u8 *arg0);// PORT: as defined in game/src/47580.c
 s32 func_8AF03F4C(s32 arg0, void *arg1) {
     union { s32 i; s32 pad[5]; } width;
     s32 value;
@@ -712,7 +712,7 @@ s32 func_8AF04A54(s32 arg0, u8 *arg1) {
 }
 /* mkdraft:func_8AF04A54 end */
 
-extern void func_8004E308(s32, void *, s32);
+extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
 extern s32 func_8AC06D8C(s32, s32);
 void func_8AF04C50(void *arg0, s32 arg1, u8 *arg2) {
     void *callback = func_8AF0455C;
@@ -732,7 +732,7 @@ void func_8AF04C50(void *arg0, s32 arg1, u8 *arg2) {
     }
 }
 
-extern void func_8004E308(s32, void *, s32);
+extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
 extern s32 func_8AC06D8C(s32, s32);
 void func_8AF04CC8(void *arg0, s32 arg1, u8 *arg2) {
     void *callback = func_8AF044C4;
@@ -814,7 +814,7 @@ s32 arg1;
 
 extern s32 func_8AC06D8C(s32, s32);
 extern void func_8AC03C28(void);
-extern void func_8004E308(s32, void *, s32);
+extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
 void func_8AF04E8C(s32 arg0) {
     s32 result;
     s32 i;
@@ -831,7 +831,7 @@ void func_8AF04E8C(s32 arg0) {
 
 /* mkdraft:func_8AF04F38 begin */
 extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(s32, void *, s32);
+extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
 extern void func_8AC04604(void);
 
 void func_8AF04F38(s32 arg0) {
@@ -865,7 +865,7 @@ extern s32 func_8004DCFC(u8 *, s32 *);
 extern void func_8AC03334(s32, s32, s32, void *);
 extern void func_8004C8C0(s32);
 extern void func_8AC05E40(s32, s32, void *);
-extern void func_8AC06400(void *, s32);
+extern void func_8AC06400(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 extern void func_8AC05ED4(s32, s32, void *);
 extern void func_8AC027D0(s32, s32, void *, s32);
 extern void func_8AC02C80(s32, s32, s32, void *);
@@ -1644,7 +1644,7 @@ s32 func_8AF065DC(void *arg0) {
     }
     return 0;
 }
-extern void func_800503A4(s32);
+extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 s32 *func_8AF04E2C();
 
 // Old-style empty parameter list: func_8AF06EA4 calls this with two arguments
@@ -1721,7 +1721,7 @@ void func_8AF06EA4(void *volatile arg0) {
 }
 
 // PORT: main_pool_alloc is declared in main_pool.h
-extern void Audio_InitializeBufferMemory(s32);
+extern void Audio_InitializeBufferMemory(void *buffer);// PORT: as defined in game/src/269B0.c
 extern void func_8AC00FFC(s32);
 
 void func_8AF070B4(void) {

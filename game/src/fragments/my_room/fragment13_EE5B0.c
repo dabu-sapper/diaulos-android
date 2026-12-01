@@ -91,8 +91,8 @@ void func_824006C8(s32 arg0, s32 arg1) {
 }
 
 extern s32 func_8005A134(s32);
-extern s32 process_geo_layout(s32, void *);
-extern void *func_81600E28(s32, s32, s32);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
+extern void *func_81600E28(void *pool, s32 arg1, s32 count);// PORT: as defined in game/src/fragments/menu_widget_library/fragment11_D7BC0.c
 extern s32 func_82400020(void *);
 extern void func_82400108(void *);
 extern void Fragment13_InitGroupState(u8 *, s32, s32, s32);
@@ -224,7 +224,7 @@ extern void func_80057908(u8);
 extern void func_80057944(u8);
 extern void func_80006158(void);
 extern void fragment3_main(void *);
-extern s32 Asset_LoadToSegment(u32, void *, void *, s32);
+extern u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);// PORT: as defined in game/src/4420.c
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];

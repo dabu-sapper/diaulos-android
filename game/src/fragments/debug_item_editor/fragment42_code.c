@@ -187,7 +187,7 @@ void func_88D005CC(void) {
 extern void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
-extern s32 func_80047588(s32 arg0, s32 arg1);
+extern u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47580.c
 extern s32 D_8800687C;
 // PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);

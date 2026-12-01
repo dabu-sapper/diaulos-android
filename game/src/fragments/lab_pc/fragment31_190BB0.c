@@ -209,7 +209,7 @@ void func_8821E0BC(void) {
     }
 }
 
-extern void func_88216EFC(s32);
+extern void func_88216EFC(void *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_189760.c
 extern s32 D_880068B4;
 extern s8 D_889041B8;
 
@@ -505,7 +505,7 @@ void func_8821E964(void) {
 
 
 
-extern void LabPC_DrawMoveDetails(s32);
+extern void LabPC_DrawMoveDetails(void *); // PORT: void * where the definition takes a pointer
 void func_8821EAD8(void) {
     LabPC_DrawMoveDetails((D_882347F0 + 88));
 }

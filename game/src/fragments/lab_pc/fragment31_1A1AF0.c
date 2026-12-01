@@ -20,7 +20,7 @@ void func_8822E88C(void) {
     }
 }
 
-s32 func_88802DCC(s32, s32, void (*)(), void (*)(), void (*)(), s32 *, s32, s32);
+void func_88802DCC(s32 mode, u8 *pokemon, void (*open)(void), void (*draw)(void), void (*close)(void), void *swap, u8 arg6, u8 arg7);// PORT: as defined in game/src/fragments/lab_ui_support/fragment37_code.c
 extern u8 func_882313A4;
 void func_8822E8D8(s32 arg0, s32 arg1) {
     func_88802DCC(arg1, arg0, func_8822E870, func_8822E88C, func_8822E87C, &func_882313A4, 0, 0);

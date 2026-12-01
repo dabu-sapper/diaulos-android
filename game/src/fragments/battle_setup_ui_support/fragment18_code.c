@@ -110,7 +110,7 @@ extern s32 func_8004D1FC(u8 *);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, s32);
+extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);// PORT: as defined in game/src/47580.c
 extern void func_800499EC(void);
 extern s32 func_800472B8(s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);

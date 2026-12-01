@@ -664,7 +664,7 @@ extern f32 func_8130F7B8(u8 *arg0, s16 *arg1);
 extern void func_816048E0(s16, s16, s16, s16, f32);
 extern void func_816073A0(s16 *);
 extern void func_81603598(s16, s16, s32, s32, f32);
-extern void func_81608918(s32, s32, s32, s32);
+extern void func_81608918(s32, s32, void *, s32); // PORT: void * where the definition takes a pointer; the call count differs from the definition
 extern void func_800498C4(void);
 extern void func_8004989C(s32);
 extern void func_800496A4(s32, s32);
@@ -765,7 +765,7 @@ void func_81310BF8(s32 arg0) {
 /* mkdraft:func_81310BF8 end */
 
 extern s32 func_81600DA8(void *arg0, void *arg1);
-extern void func_81311650(s32 arg0, s32 arg1);
+extern void func_81311650(Frag14State *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
 void func_81311030(s32 arg0, s32 arg1) {
     if (func_81600DA8((void *)arg1, (void *)(arg0 + 1)) != 0) {
         func_81310A14((u8 *)arg0);

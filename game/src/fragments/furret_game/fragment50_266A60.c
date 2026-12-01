@@ -126,7 +126,7 @@ void func_86200344(s32 arg0, s32 arg1) {
 /* mkdraft:func_86200344 end */
 
 extern void func_87F0277C(void *);
-extern void func_8003F114(void *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
 extern void * func_87F025B8(void *, void *);
 extern void * D_8620E198;
@@ -193,14 +193,14 @@ void func_862006C8(void) {
     }
 }
 
-extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
+extern void func_80038E14(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7);// PORT: as defined in game/src/38A00.c
 extern void *D_8620E198;
 s32 func_86200738(s32 arg0, s32 arg1) {
     func_80038E14(arg1, (*(s32 *)((u8 *)(D_8620E198) + (0x70))), (*(s32 *)((u8 *)(D_8620E198) + (0x74))), (*(s32 *)((u8 *)(D_8620E198) + (0x78))), (*(f32 *)((u8 *)(D_8620E198) + (0x7C))), (*(f32 *)((u8 *)(D_8620E198) + (0x80))), (*(f32 *)((u8 *)(D_8620E198) + (0x84))), 0);
     return 1;
 }
 
-extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
+extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
 extern s32 D_80094908;
 s32 func_86200794(s32 a, void *p) {
     s16 pad;
@@ -223,7 +223,7 @@ s32 func_86200794(s32 a, void *p) {
 }
 
 extern s32 D_80094908;
-extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
+extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
 s32 func_862007FC(s32 arg0, void *arg1) {
     s16 pad;
     s32 sp28;
@@ -474,7 +474,7 @@ void func_862014B8(s32 arg0, s32 arg1) {
 
 extern void *func_87F025B8(void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(void *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void * D_8620E198;
 s32 func_8620157C(s32 arg0) {
     void *result; void *ptr; f32 scale;
@@ -709,7 +709,7 @@ void func_86201DE4(s32 arg0, s32 arg1) {
 /* mkdraft:func_86201E70 begin */
 extern void *func_87F025B8(void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(void *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void *D_8620E198;
 
 void func_86201E70(s32 arg0) {
@@ -1142,7 +1142,7 @@ extern void *func_8004DF38(void *,s32,s32);
 
 extern void ModelRenderer_InitDisplayRoots(void);
 
-extern void GeoNode_CreateContainer(s32,void *);
+extern void GeoNode_CreateContainer(void *,void *); // PORT: void * where the definition takes a pointer
 
 extern void func_87F024CC(void);
 
@@ -1152,7 +1152,7 @@ extern void func_87F0252C(void *,void *,void *,s32);
 
 extern void func_87F029B8(void *,s32);
 
-extern void func_87F0D48C(void *,void *,s32);
+extern void func_87F0D48C(u8 *arg0, void *arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32FE10.c
 
 extern s32 func_87F04314(s16,s8,s8,s32,s8,s8,s8,s8,s8,void *,void *,void *);
 
@@ -1518,7 +1518,7 @@ extern void GfxImage_FillCurrent(void *, u16);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern s32 func_87F00930(void);
 extern void GeoRender_AdvanceFrameCounter(void);
-extern void Geo_RenderRootNode(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void func_87F0A5BC(u8 *);
 extern void func_87F07FE8(u8 *);
 extern void func_87F022F0(void);

@@ -34,9 +34,9 @@ void func_81400098(s32 arg0) {
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void func_81406AAC(s32 *, s32);
+extern void func_81406AAC(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_order_select/fragment12_E7C00.c
 extern void func_81406EA8(s32 *);
-s32 func_81600E28(s32, s32, s32);
+void *func_81600E28(void *pool, s32 arg1, s32 count);// PORT: as defined in game/src/fragments/menu_widget_library/fragment11_D7BC0.c
 void func_81400124(void) {
     s32 sp1C;
     s32 temp_v0;
@@ -52,7 +52,7 @@ void func_81400124(void) {
 extern void func_80008648();
 extern void BgStage_DrawFrame();
 extern void func_81400098(s32);
-extern void func_81407118(u8 *, s32);
+extern void func_81407118(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_order_select/fragment12_E7C00.c
 void func_81400194(void) {
     s32 temp_v0;
 
@@ -111,9 +111,9 @@ s32 func_81400218(s32 arg0) {
 extern void func_81400020(s32);
 extern void func_81400194();
 s32 func_81400218(s32);
-extern void func_81406F44(u8 *, s32);
+extern void func_81406F44(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_order_select/fragment12_E7C00.c
 extern void func_81600954(void *);
-extern void func_81600B30(s32);
+extern void func_81600B30(void *); // PORT: void * where the definition takes a pointer
 extern void func_816018CC(s32);
 void func_814002E8(void) {
     s32 temp_v0;

@@ -83,7 +83,7 @@ extern u8 *D_84193DD0;
 extern s32 func_8411E1F8(s32);
 extern s32 func_8006456C(s32);
 // PORT: func_80003240 is declared in memmap.h
-extern s32 func_84105DD0(void);
+extern u8 *func_84105DD0(void);// PORT: as defined in game/src/fragments/battle_engine/fragment79_375530.c
 void func_84107E70(void) {
     u8 *ptr;
     u32 source;

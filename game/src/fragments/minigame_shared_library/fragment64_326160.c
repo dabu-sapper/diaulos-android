@@ -129,7 +129,7 @@ u8 *func_87F03884(u8 *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4,
 /* mkdraft:func_87F039F0 begin */
 extern void GeoRender_ApplyMaterialState(void);
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004CA60(s32);
+extern u8 *func_8004CA60(u8 *arg0);// PORT: as defined in game/src/4CC20.c
 extern u8 *D_8009491C;
 extern Gfx *D_800D0510;
 

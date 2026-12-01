@@ -54,9 +54,9 @@ s32 func_8004C8C0(s32);
 // PORT: func_8004C990 is declared in port_types.h
 s32 func_88001C6C(u8 *, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_88005B60(s32, s32 *, s32 *, s32 *);
-void func_882011E0(s32);
-void func_88203744(s32);
-s32 func_8821DC48(s32, u8 *, u8 *, u8 *);
+void func_882011E0(void *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_174460.c
+void func_88203744(void *pool);// PORT: as defined in game/src/fragments/lab_pc/fragment31_1768F0.c
+void func_8821DC48(void *pool, u8 *arg1, u8 *arg2, u8 *arg3);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
 void func_88A00D0C(s32);
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: mem_pool_alloc is declared in main_pool.h
@@ -235,7 +235,7 @@ extern void func_88221034(s16, s16, s32, s32);
 extern void func_88203BE4(u8 *, void *, s8);
 extern s32 func_88204050(void);
 extern u8 *func_8820137C(u8 *);
-extern s32 func_800635E0(u8);
+extern s32 *func_800635E0(u8 arg0);// PORT: as defined in game/src/641E0.c
 extern s32 func_80063754(u8);
 extern s8 *func_8004C8A0(void *, s32, s32, s32);
 extern void Input_SetRepeatController(void *);
@@ -799,7 +799,7 @@ s8 *Text_CopyCharacterPrefix(s8 *output, s8 *input, s32 limit) {
     return output;
 }
 
-extern void func_800496A4(s32, s32); extern void func_80049064(s32, s32, s32, s32); extern s32 func_8003514C(void); extern void func_80047634(s32); extern s32 D_8800687C; extern s32 func_80048E30(u8 *, s32, s32, const char *, s32); extern void func_80047650(s32);
+extern void func_800496A4(s32, s32); extern void func_80049064(s32 x, s32 y, s32 mode, const char *text); extern s32 func_8003514C(void); extern void func_80047634(s32); extern s32 D_8800687C; extern s32 func_80048E30(u8 *, s32, s32, const char *, s32); extern void func_80047650(s32); // PORT: as defined in game/src/47580.c
 void func_882158E4(s16 arg0, s16 arg1, s8 *arg2) { s8 temp[0x44]; s32 count; if (arg2[0x66] != 0) { func_800496A4(4, 1); func_80049064(arg0 + 0xD3, arg1 + 4, 2, arg2 + 0x66); if (func_8003514C() == 0) count = 6; else count = 0xC; Text_CopyCharacterPrefix(temp + 4, arg2, count); func_800496A4(8, 2); func_80047634(1); func_80048E30((u8 *)D_8800687C, arg0, arg1, (const char *)(temp + 4), 1); func_80047650(1); } }
 
 extern Color_RGBA8 *Color_SetRGB(Color_RGBA8 *, u8, u8, u8);
@@ -864,7 +864,7 @@ void func_88215BCC(void) {
                       ((LabPCStorageList *)D_88234630)[i * 2 + 1].capacity);
     }
 }
-extern void func_800496A4(s32, s32); extern void *func_8004C874(s32, s32); extern void func_80049064(s32, s32, s32, s32); extern s16 D_8800EF58; extern s32 D_882346F0; extern u8 *D_88234730;
+extern void func_800496A4(s32, s32); extern void *func_8004C874(s32, s32); extern void func_80049064(s32 x, s32 y, s32 mode, const char *text); extern s16 D_8800EF58; extern s32 D_882346F0; extern u8 *D_88234730; // PORT: as defined in game/src/47580.c
 void func_88215C4C(void) { if (D_8800EF58 == 0) { if (D_882346F0 == 0) { func_800496A4(4, 2); func_80049064(0x140, 0x198, 1, func_8004C874(0x23, 7)); } } func_800496A4(0x10, 2); func_80049064(0x140, 0x15F, 1, func_8004C874(0x23, *(s16 *)(D_88234730 + 8))); }
 
 s32 func_88215CE0(void) {
@@ -886,7 +886,7 @@ s32 func_88215CE0(void) {
 extern u8 *StorageList_GetEntry(s32, u8); extern void func_8004989C(s32); extern void func_80049668(s32); extern void func_800495F8(s32, s32, s32, const char *, ...); extern void func_80047634(s32);
 extern void func_80047650(s32);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
-extern void func_80049064(s32, s32, s32, s32);
+extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
 // PORT: func_8004C874 is declared in port_types.h
 void func_88215D4C(void) { u8 *p; p = StorageList_GetEntry(1, *D_88234730); if (((s8 *)p)[0x66] != 0) { func_8004989C(0x20); func_800496A4(0x10, 2); func_80047634(1); func_80049064(0x13F, 0x154, 1, (s32)p); func_80047650(1); func_800496A4(8, 1); func_80048E30((u8 *)D_8800687C, 0xD5, 0x196, (const char *)(p + 0x66), 1); func_800496A4(4, 1); func_80048E30((u8 *)D_8800687C, 0x13E, 0x19A, (const char *)func_8004C874(0xD, 9), 1); func_80049668(0); func_800495F8(0x161, 0x19A, 0, "%05d", *(u16 *)(p + 0x72)); } }
 
@@ -1014,7 +1014,7 @@ extern void StorageList_DrawRows(u8, u8);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void func_800496A4(s32, s32);
-extern void func_80049064(s32, s32, s32, s32);
+extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_88000808(u8, s32, s32, s32, s32);
 // PORT: func_8004D19C is declared in port_types.h

@@ -548,7 +548,7 @@ f32 func_84109590(void) {
     return var_ft1 * D_84188E28;
 }
 
-extern u32 func_8411E358(s32 arg0, s32 arg1);
+extern u8 func_8411E358(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 f32 func_841095DC(void) {
     f32 var_ft1;
     u32 temp_v0;
@@ -577,7 +577,7 @@ void func_84109630(u8 *arg0, Vec3f *pos) {
 
 extern Vec3f *GeoRender_FindAnchorPosition(u8 *, s16, Vec3f *); // PORT: as in 229E0.h
 s32 func_8411E21C(u8 *arg0);
-extern void func_8411DCCC(s32, s32);
+extern void func_8411DCCC(u8 *arg0, f32 *arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 void func_8410971C(s32 arg0) {
     if (GeoRender_FindAnchorPosition(D_84190194, func_8411E21C((u8 *) D_84190194), arg0) == 0) {
         func_8411DCCC(D_84190194, arg0);

@@ -310,11 +310,11 @@ void func_8006ABD8(void *);
 s32 func_8006A35C(s32);
 void func_8006CDA0(void *, void *);
 void func_8006A3B8(s32);
-s32 func_8006CAE0(s32, s32, s32, s32, s32, u16);
+void *func_8006CAE0(s32, s32, s32, s32, s32, u16); // PORT: void * where the definition takes a pointer
 void func_8006CB80(void *); // PORT: a block address
 void func_8006A180(void);
 void *func_8006B928(void);
-s32 func_8006C58C(void);
+void *func_8006C58C(void);// PORT: as defined in game/src/6AA80.c
 void func_8006AC4C(s32);
 void func_8006ACCC(s32);
 s32 func_8006AC70(void);
@@ -325,7 +325,7 @@ s32 func_8006AEB4(void);
 void func_80026938(u16);
 void Audio_RequestIfChanged(s32);
 void *func_8006C664(void);
-s32 func_8006C644(void);
+void *func_8006C644(void);// PORT: as defined in game/src/6AA80.c
 s32 func_8006AC90(void);
 void func_8006A328(s32);
 void func_8006A2EC(void);

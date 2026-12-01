@@ -82,7 +82,7 @@ void func_8822EADC(void) {
     (*(s32 *)((u8 *)(*D_88234970) + (0x2C))) = 1;
 }
 
-s32 func_88802DCC(s32, s32, void (*)(), void (*)(), void (*)(), s32 *, s32, s32);
+void func_88802DCC(s32 mode, u8 *pokemon, void (*open)(void), void (*draw)(void), void (*close)(void), void *swap, u8 arg6, u8 arg7);// PORT: as defined in game/src/fragments/lab_ui_support/fragment37_code.c
 extern u8 func_882313A4;
 
 void func_8822EB10(s32 arg0) {
@@ -383,7 +383,7 @@ void func_8822FF80(void) {
     D_880068B8 = 0;
 }
 
-extern void func_88211168(s32, s32);
+extern void func_88211168(s32 arg0, s8 *arg1);// PORT: as defined in game/src/fragments/lab_pc/fragment31_183700.c
 void func_8822FFA8(void) {
     if ((*(s32 *)((u8 *)(D_88234980) + (0x5C))) != 0) {
         func_88001900();
@@ -420,7 +420,7 @@ void func_88230048(void) {
     func_88002720(temp_v0 + 0x28, *(u16 *)(temp_v0 + 0xC), temp_v0 + 0x2C);
 }
 
-extern void func_8821D930(s32);
+extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
 void func_882300E4(void) {
     func_8821D930(D_88234980 + 4);
 }

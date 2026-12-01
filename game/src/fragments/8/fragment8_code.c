@@ -5,7 +5,7 @@
 // PORT: func_8004C990 is declared in port_types.h
 
 
-extern s32 func_80062CE0(u8);
+extern s32 *func_80062CE0(u8 arg0);// PORT: as defined in game/src/638E0.c
 
 s32 func_82F00020(u32 arg0) {
     switch (arg0) {
@@ -428,7 +428,7 @@ extern void func_818006FC(s32, s32, s32, f32);
 // PORT: func_8004D19C is declared in port_types.h
 // FAKE: func_8004D998 is void in src/4CC20.c; an int-returning declaration keeps $v0 busy after
 // the call so the display-list pointers below land in $v1 as in the ROM.
-extern s32 func_8004D998(s32, s32, s32, s32, s32);
+extern void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);// PORT: as defined in game/src/4CC20.c
 extern void func_800495F8();
 extern u8 func_8006397C(u8);
 extern u8 func_800639C0(u8);
@@ -738,7 +738,7 @@ extern u8 D_447D00[];
 s32 func_8004C4B0(s32 value);
 void WidgetTree_OpenMessagePanel_fragment4(u8 *arg0);
 void func_81801F60(u8 *arg0);
-extern s32 func_80047588(s32 arg0, s32 arg1);
+extern u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47580.c
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 void func_81801794(void);
@@ -841,7 +841,7 @@ void func_82F01EC8(s32 arg0, s32 arg1) {
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern void *func_81600E28(s32, s32, s32);
+extern void *func_81600E28(void *pool, s32 arg1, s32 count);// PORT: as defined in game/src/fragments/menu_widget_library/fragment11_D7BC0.c
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 func_82F01BAC(void *, s32, void *);
 extern void func_82F01DC4(s32, s32);

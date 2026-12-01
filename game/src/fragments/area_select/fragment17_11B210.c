@@ -574,7 +574,7 @@ extern void func_8006D068(s8 *, s32, u16, s32, s32, s32);
 extern s32 func_8004C594(s32, s32);
 extern void func_8004C8A0(s8 *, s32, s32, s32);
 extern void Ui_DrawAnimatedTextureMarker(s16, s16);
-extern void func_800495F8(s32, s32, s32, s32);
+extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);// PORT: as defined in game/src/47580.c
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_8004989C(s32);
@@ -636,7 +636,7 @@ s32 func_8220CF9C(Fragment17Panel *panel, s32 arg1) {
 
 /* mkdraft:func_8220D3C4 begin */
 extern void Ui_DrawAnimatedTextureMarker(s16, s16);
-extern void func_800495F8(s32, s32, s32, s32);
+extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);// PORT: as defined in game/src/47580.c
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_8004989C(s32);

@@ -74,7 +74,7 @@ extern void func_88000288(void *, s16, s16, s16, u8, u8, u8, u8);
 extern s32 func_80001FF0(void);
 extern void func_88200134();
 extern void func_88002720(void *, u16, void *);
-extern void func_88003A00(s32);
+extern void func_88003A00(u8 *arg0);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
 extern void func_882000AC(u8, s16, s16, u16, u16, s32, s32, u8);
 extern void D_88000E4C(void);
 extern void func_882105B0(void);
@@ -263,7 +263,7 @@ extern void func_8004989C(s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800495F8(s32, s32, s32, const char *, ...);
 extern s16 Envelope_Advance(void *);
-extern void func_80049064(s32, s32, s32, s32);
+extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
 extern void func_800499EC(void);
 extern void func_8004B314(s32, s32, s32, s32);
 void func_882052F8(void) {

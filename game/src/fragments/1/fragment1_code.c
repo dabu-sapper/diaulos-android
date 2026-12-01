@@ -42,7 +42,7 @@ s32 func_83500124(s32 arg0, s32 arg1) {
     func_80038E14(arg1, 0, 0.0f, D_80088E50[D_83503C20 >> 4] * 1700.0f, 0.0f, 0.0f, 0.0f, 0);
     return 0;
 }
-extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
+extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
 extern s32 D_80094908;
 s32 func_83500198(s32 arg0, void *arg1) {
     s32 pad;
@@ -57,7 +57,7 @@ s32 func_83500198(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
+extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
 extern s32 D_80094908;
 s32 func_83500200(s32 arg0, void *arg1) {
     s32 pad;
@@ -72,7 +72,7 @@ s32 func_83500200(s32 arg0, void *arg1) {
     return 0;
 }
 
-s32 process_geo_layout(s32, s32 *);
+void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern void PokeIcon_InitResourceArchives();
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -415,7 +415,7 @@ extern Gfx *D_800D0510;
 extern u8 *func_8004CA60(u8 *);
 // PORT: func_8004D19C is declared in port_types.h
 extern void func_800226C0(s32);
-extern void func_8003F114(void *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void func_87F0DC3C(u8 *);
 extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 extern u8 D_80094E38[];

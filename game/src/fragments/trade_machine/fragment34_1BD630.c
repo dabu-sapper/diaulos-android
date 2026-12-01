@@ -122,7 +122,7 @@ void func_88500460(s32 arg0) {
 
 M2C_UNK func_80008648();                            /* extern */
 M2C_UNK BgStage_DrawFrame();                            /* extern */
-M2C_UNK func_80049064(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+void func_80049064(s32 x, s32 y, s32 mode, const char *text); /* extern */ // PORT: as defined in game/src/47580.c
 M2C_UNK func_800496A4(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_800498C4();                            /* extern */
 M2C_UNK func_800499EC();                            /* extern */
@@ -310,7 +310,7 @@ extern s32 D_8800ED08;
 extern s32 D_8850D674;
 extern s32 D_88523018;
 
-s32 PokeIcon_AllocLoadContext(s32);          /* extern */
+void *PokeIcon_AllocLoadContext(s32);          /* extern */ // PORT: void * where the definition takes a pointer
 s32 func_800476A0(s32 *, s32);   /* extern */
 s32 func_800476FC(s32 *, s32);   /* extern */
 s32 func_8004C4B0(s32);          /* extern */
@@ -402,7 +402,7 @@ M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 /* PORT: func_80008514 is declared in port_types.h */                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
 M2C_UNK func_800086A4(M2C_UNK);                     /* extern */
-s32 func_80047588(M2C_UNK, M2C_UNK);                /* extern */
+u8 *func_80047588(s32 flags, s32 side);                /* extern */ // PORT: as defined in game/src/47580.c
 M2C_UNK func_80047610();                            /* extern */
 /* PORT: func_8004C09C is declared in port_types.h */                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */

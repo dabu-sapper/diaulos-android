@@ -187,7 +187,7 @@ extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: func_8004C09C is declared in port_types.h
 extern void func_8004C4B0(s32);
 extern void func_8004C8C0(s32);
-extern s32 func_80047588(s32, s32);
+extern u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47580.c
 // PORT: func_8004C54C is declared in port_types.h
 // PORT: func_80008514 is declared in port_types.h
 extern void func_800086A4(s32);

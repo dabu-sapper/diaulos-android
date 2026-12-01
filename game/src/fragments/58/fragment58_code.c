@@ -249,8 +249,8 @@ extern void _bzero(void *, s32);
 // PORT: func_80004B4C is declared in port_types.h
 // PORT: func_8003F03C is declared in port_types.h
 // PORT: func_80041FA0 is declared in port_types.h
-extern s32 PokeIcon_AllocLoadContext(s32);
-extern s32 process_geo_layout(void *, void *);
+extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern s32 WidgetTree_RunMessagePanelSilent(void *, s32);
 extern void func_8004DDF4(s32);
 extern void PokeIcon_InitResourceArchives(void);
@@ -561,7 +561,7 @@ extern void func_800499EC(void);
 extern void func_8004989C(s32);
 // PORT: func_8004C54C is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_8004C8A0(void *, s32, s32, s32);
+extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
 
 // Fragment 58's text overlay driver. Fields of D_83404888 and D_834048FC are
 // reached through a FAKE zero index z so uopt reloads each one from its own
@@ -1022,7 +1022,7 @@ extern Fragment58State188 D_83404188;
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(void *, u16);
 extern void GeoRender_AdvanceFrameCounter(void);
-extern void Geo_RenderRootNode(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void func_87F0DFB4(void *);
 extern void func_80008648(void);
 void func_8340295C(void) {
@@ -1118,7 +1118,7 @@ void func_83402B10(void) {
 }
 /* mkdraft:func_83402B10 end */
 
-s32 GeoRender_FindAnchorPosition(s32 *, s32, f32 *);
+void *GeoRender_FindAnchorPosition(s32 *, s32, f32 *); // PORT: void * where the definition takes a pointer
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 void func_83402C80(void) {
     Vec3f_SetComponentsDuplicate(&D_834041D4, (*(f32 *)((u8 *)(&D_83404250) + (0x24))), (*(f32 *)((u8 *)(&D_83404250) + (0x28))), (*(f32 *)((u8 *)(&D_83404250) + (0x2C))));
@@ -1435,7 +1435,7 @@ s32 func_80001FF0(void);                        /* extern */
 /* PORT: StageContext_Allocate is declared in port_types.h */ /* extern */
 /* PORT: func_80008514 is declared in port_types.h */                        /* extern */
 void func_80008574(void);                       /* extern */
-s32 func_80047588(s32, s32);                    /* extern */
+u8 *func_80047588(s32 flags, s32 side);                    /* extern */ // PORT: as defined in game/src/47580.c
 s32 func_80047610(void);                        /* extern */
 /* PORT: func_8004C09C is declared in port_types.h */                         /* extern */
 s32 func_8004C398(void);                        /* extern */

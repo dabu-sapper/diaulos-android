@@ -22,7 +22,7 @@ void func_8FC00078(u16 arg0, u16 arg1, u16 arg2, u16 arg3) {
 }
 
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D1FC(s32);
+extern s32 func_8004D1FC(u8 *arg0);// PORT: as defined in game/src/4CC20.c
 void func_8FC000F4(s32 arg0, s32 arg1) {
     s32 temp_a2;
     s32 temp_a3;
@@ -122,7 +122,7 @@ void func_8FC00774(void) {
     }
 }
 
-extern void func_80049064(s32, s32, s32, s32);
+extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
 // PORT: func_8004C874 is declared in port_types.h
 extern u8 D_8FC02831;
 void func_8FC007E0(void) {
@@ -133,7 +133,7 @@ void func_8FC007E0(void) {
 
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800495BC(s32, s32, const char *, ...);
-extern void func_80049064(s32, s32, s32, s32);
+extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
 // PORT: func_8004C874 is declared in port_types.h
 void func_8FC0082C(u8 *item) {
     s8 *str;
@@ -173,7 +173,7 @@ void func_8FC0082C(u8 *item) {
 
 /* mkdraft:func_8FC009C4 begin */
 extern u8 D_8FC0C6FB;
-extern void func_80049064(s32, s32, s32, s32);
+extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
 extern void func_800495BC(s32, s32, const char *, ...);
 
 
@@ -348,12 +348,12 @@ void func_800226C0(s32);
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK Deck_WriteEntries(u32 *, M2C_UNK, s32);     /* extern */
-M2C_UNK Dma_CopyChunks(u32 *, M2C_UNK, M2C_UNK);    /* extern */
+s32 Deck_WriteEntries(u8 *buffer, s32 remaining, u8 *handle);     /* extern */ // PORT: as defined in game/src/615D0.c
+void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2);    /* extern */ // PORT: as defined in game/src/4420.c
 M2C_UNK func_80054E48(M2C_UNK);                     /* extern */
 M2C_UNK func_80055948(M2C_UNK);                     /* extern */
-s32 func_8006218C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_80062304(s32);                         /* extern */
+u8 *func_8006218C(s32 arg0, s32 arg1, s32 arg2, s32 arg3); /* extern */ // PORT: as defined in game/src/615D0.c
+s32 func_80062304(u8 *arg0);                         /* extern */ // PORT: as defined in game/src/615D0.c
 extern M2C_UNK D_8FC0C2E5;
 extern M2C_UNK D_8FC0C468;
 extern M2C_UNK D_8FC0C4C1;

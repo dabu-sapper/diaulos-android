@@ -2,7 +2,7 @@
 #include "fragment52.h"
 
 
-extern void func_87F05FB0(s32, s32, s32, s32, s32);
+extern void func_87F05FB0(f32 out[4][4], f32 basis[4][4], f32 *pos, u16 *angles, void *arg4);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_328C20.c
 extern s32 D_80094908;
 void func_86408D00(s32 arg0, s32 arg1) {
     if (arg0 == 2) {
@@ -108,7 +108,7 @@ void func_86408F84(s32 arg0, s32 arg1) {
 /* mkdraft:func_86408F84 end */
 
 extern s32 func_80037E3C(void *, void *, void *);
-extern void func_8003F114(u8 *, s32, s32, s32);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
 extern u8 *func_87F025B8(void *, void *);
 extern void func_86408D4C(void);
@@ -152,7 +152,7 @@ void func_86409260(void) {
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern s32 process_geo_layout(s32, void *);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern s32 func_87F08E3C(void *, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
 extern void func_8004C8C0(s32);
