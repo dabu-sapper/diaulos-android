@@ -183,8 +183,10 @@ u16 Jpeg_ReadBits(u8 len) {
         D_800D1218 -= 8;
     }
 
-    ret |= D_800D121C << D_800D1218;
-    ret = (u32)ret >> -len;
+    // PORT: the original relies on MIPS variable shifts taking the count modulo 32 (also for the negative count -len),
+    // as in Stadion's jpeg_decoder.c
+    ret |= D_800D121C << (D_800D1218 & 31);
+    ret = (u32)ret >> ((32 - len) & 31);
     D_800D1218 += len;
     return ret;
 }
