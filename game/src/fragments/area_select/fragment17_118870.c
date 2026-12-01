@@ -83,7 +83,7 @@ extern void func_800225C4(s32);
 extern void func_80035424(s32);
 extern void func_80037E3C(void *, Fragment17NodeCallback, void *);
 extern void GeoRender_ApplyMaterialState(void);
-extern void func_8003F018(s32);
+// PORT: func_8003F018 is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80046634();

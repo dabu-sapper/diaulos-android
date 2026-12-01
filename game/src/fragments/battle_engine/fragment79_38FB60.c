@@ -377,7 +377,7 @@ extern Vec3s D_84183CA4;
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_80037120(u8 *, u8 *, f32 *, s16 *, s16 *);
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
-extern void ModelAnim_SetResourceAnimation(u8 *, u8 *, s16);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 
 // Places each of the two attached objects on the line from arg0->unk_024 to its own
 // unk_024, at a fraction of that distance, and steps its unk_020 rotation toward

@@ -1730,7 +1730,7 @@ void func_86104BEC(void *arg0) {
 
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void ModelAnim_SetAnimation(void *, s32);
 extern void func_80035A10(f32 *);
 extern void func_86109EAC(void *, s32, s32);
@@ -1887,7 +1887,7 @@ void func_861054B0(void) {
 
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void ModelAnim_SetAnimation(void *, s32);
 extern void func_87F06430(void *, s32);
 
@@ -2036,7 +2036,7 @@ void func_86105AD8(s32 arg0, s32 arg1) {
 
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 void func_86105C30(f32 arg0) {
     struct NodeC30 {
         u8 pad0[0x20];
@@ -2176,7 +2176,7 @@ void func_86105F68(s32 arg0, s32 arg1) {
 }
 
 extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void * func_87F025B8(void *, void *);
 void func_86106044(f32 arg0) {
     u8 *obj;
@@ -2564,7 +2564,7 @@ void func_86106E7C(s32 arg0, s32 arg1) {
 
 extern void func_86106630(void *, s32, f32, f32, f32, f32, f32, f32);
 extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void * func_87F025B8(void *, void *);
 void func_86107098(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7) {
     u8 *obj;
@@ -2617,7 +2617,7 @@ void func_86107208(void) {
 }
 
 extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void ModelAnim_SetAnimation(void *, s32);
 extern void * func_87F025B8(void *, void *);
 void func_861072AC(f32 arg0) {
@@ -2728,11 +2728,11 @@ extern Func80041FA0State func_87F0AD50(s32, s32, s32);
 extern void *func_8004DFEC(s32, s32, Func80041FA0State);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern Func80041FA0State D_8610A1E4;
-extern void func_80041FA0(s32, s32, Func80041FA0State);
+// PORT: func_80041FA0 is declared in port_types.h
 extern void GeoNode_CreateContainer(s32, void *);
 extern void PokeIcon_InitResourceArchives(void);
 extern s32 PokeIcon_AllocLoadContext(s32);
-extern void func_800428F8(s32);
+// PORT: func_800428F8 is declared in port_types.h
 extern void func_87F024CC(void);
 extern void func_87F0252C(void *, void *, void *, s32);
 extern void func_87F024F4(void *, void *, s32);
@@ -3504,7 +3504,7 @@ void func_86109D64(s32 arg0, s32 arg1) {
 
 extern void *func_87F025B8(void *, void *);
 extern void func_80037E3C(void *, void *, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(void *, s32, s32, s32);
 void func_86109EAC(void *arg0, s32 arg1, s32 arg2) {
     u8 *result;

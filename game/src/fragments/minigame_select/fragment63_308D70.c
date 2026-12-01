@@ -220,11 +220,11 @@ void func_87E05BF0(s32 arg0, s32 arg1) {
 /* mkdraft:func_87E05BF0 end */
 
 extern Func80041FA0State D_87E1A174;
-extern void func_80041FA0(s32, u16, Func80041FA0State);
-extern void func_800428F8(s32);
+// PORT: func_80041FA0 is declared in port_types.h
+// PORT: func_800428F8 is declared in port_types.h
 extern void func_8003F114(void *, s32, s32, s32);
-extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
-extern void ModelAnim_SetEventTrack(s32, s32);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 void func_87E05CE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Func80041FA0State temp_a2 = D_87E1A174;
     func_80041FA0(arg0, (u16)arg1, temp_a2);
@@ -234,9 +234,9 @@ void func_87E05CE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     ModelAnim_SetEventTrack(arg2, arg4);
 }
 
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern u32 func_8003570C(void);
-extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 void func_87E05D74(void) {
     u8 *obj;
     u8 *entry;
@@ -302,7 +302,7 @@ void func_87E06068(s32 arg0) {
     func_87F0252C(&D_87E1B9D8, arg0 + 0x40, main_pool_alloc(0x318, 0), 2);
 }
 
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(void *, s32, s32, s32);
 extern void *func_87F025B8(void *, void *);
 extern void func_87F0AFD0(void *, void *, void *, void *);

@@ -493,18 +493,18 @@ extern Vec3s D_800948DC;
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void ModelRenderer_InitDisplayRoots(void);
-extern void func_8003F018(void *);
+// PORT: func_8003F018 is declared in port_types.h
 extern void func_80037E3C(void *, void *, void *);
-extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
+// PORT: func_80041FD0 is declared in port_types.h
 extern s32 process_geo_layout(void *, void *);
 extern f32 func_8004B888(s32);
 extern s32 PokeIcon_AllocLoadContext(s32);
 extern void PokeIcon_InitResourceArchives(void);
-extern s32 func_800428F8(s32);
-extern void func_8003F1DC(void *);
+// PORT: func_800428F8 is declared in port_types.h
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern s32 ModelAnim_SetResourceAnimation(s32, u8 *, s32);
-extern s32 ModelAnim_SetEventTrack(u8 *, s32);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void func_800476A0(void *, s32);
 extern void func_800476FC(void *, s32);
 // PORT: func_8004C990 is declared in port_types.h
@@ -853,8 +853,8 @@ void func_8F101CDC(void) {
 /* mkdraft:func_8F101DA0 begin */
 extern Vec3s D_8F1DEE50;
 extern Unk8F101318_AnimRec *D_8F1DECA0;
-extern s32 ModelAnim_SetResourceAnimation(s32, u8 *, s32);
-extern s32 ModelAnim_SetEventTrack(u8 *, s32);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 
 
 void func_8F101DA0(void) {
@@ -905,7 +905,7 @@ void func_8F101DA0(void) {
 /* mkdraft:func_8F101DA0 end */
 
 extern Unk8F101318_AnimRec *D_8F1DECA0;
-extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
+// PORT: func_80041FD0 is declared in port_types.h
 void func_8F101FF4(void) {
     s32 old = D_8F1DEE24;
 
@@ -929,7 +929,7 @@ void func_8F101FF4(void) {
 }
 
 extern Unk8F101318_AnimRec *D_8F1DECA0;
-extern s32 ModelAnim_SetResourceAnimation(s32, u8 *, s32);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 extern s32 ModelAnim_IsFinished(u8 *);
 extern void func_80024974();
 // Debug animation selector for D_8F1DECA8. D-pad left/right steps D_8F1DEE2C through the
@@ -1003,7 +1003,7 @@ void func_8F1020A4(void) {
     }
 }
 
-extern s32 ModelAnim_SetEventTrack(u8 *, s32);
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 void func_8F102394(void) {
     void *object;
     void *temp_v0;
@@ -1032,7 +1032,7 @@ void func_8F102394(void) {
 // func_8F101FF4 in src/fragments/69/fragment69_code.c.
 
 extern Unk8F101318_AnimRec *D_8F1DECA0;
-extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
+// PORT: func_80041FD0 is declared in port_types.h
 extern void func_8004BDB0(s32 arg0, s32 arg1, s16 arg2);
 // The packed state reaches func_8004BE18 as a 4-byte value; the union parameter
 // makes IDO copy it to the outgoing argument slot as the ROM does.
@@ -1075,7 +1075,7 @@ void func_8F102488(void) {
 /* mkdraft:func_8F102488 end */
 
 extern Unk8F101318_AnimRec *D_8F1DECA0;
-extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
+// PORT: func_80041FD0 is declared in port_types.h
 void func_8F102618(void) {
     if (D_80087200->buttonsRepeat & 0x200) {
         D_8F1DEE48[3]--;
@@ -1215,7 +1215,7 @@ void func_8F102A20(void) {
     }
 }
 
-extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
+// PORT: func_80041FD0 is declared in port_types.h
 void func_8F102A98(void) {
     s32 previous;
     s32 var_a3;
@@ -1371,11 +1371,11 @@ s32 func_8F102F94(void) {
 
 extern void *D_80094BB0;
 
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern f32 func_8004B888(s32);
-extern s32 func_800428F8(s32);
-extern s32 func_800427B8(s32);
+// PORT: func_800428F8 is declared in port_types.h
+// PORT: func_800427B8 is declared in port_types.h
 extern void func_8F100D58(s32, void *);
 
 
@@ -1431,7 +1431,7 @@ void func_8F102FB4(s32 arg0, s32 arg1) {
     }
 }
 
-extern s32 ModelAnim_SetResourceAnimation(s32, u8 *, s32);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 extern void func_8F102FB4(s32, s32);
 
 
@@ -1544,7 +1544,7 @@ extern s32 func_8F10018C(s32);
 extern void func_8F100274(s32);
 extern s32 func_8F1001D0(s32);
 extern s32 func_8F103194(void);
-extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
+// PORT: func_80041FD0 is declared in port_types.h
 extern Unk8F101318_AnimRec *D_8F1DECA0;
 extern s32 D_8F1039A4;
 extern u32 D_8F1039A8;

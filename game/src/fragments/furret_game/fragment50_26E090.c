@@ -13,7 +13,7 @@ extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 extern u8 *func_87F025B8(void *, void (*)(void));
 extern void func_80037E3C(struct S1_GraphNode *, AuxGraphCallback, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h

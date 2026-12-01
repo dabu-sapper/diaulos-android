@@ -87,10 +87,10 @@ extern Vec3s D_800948DC;
 extern s32 Pokemon_GetDisplaySpecies(u8 *);
 extern f32 func_8004B888(s32);
 extern s32 func_8004B7E0(s32, Vec3f *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 SceneObject_SetModelVariant(u8 *, s32, u16);
-extern s32 ModelAnim_SetResourceAnimation(SceneAnimationResource *, u8 *, s32);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 // Resolve the pending record/species selection into the preview display object.
 void ModelPreview_RefreshSelection(void *state) {
     PreviewSelectionRecord *selection = (PreviewSelectionRecord *)((ModelPreviewState *)state)->selection;
@@ -119,9 +119,9 @@ void ModelPreview_RefreshSelection(void *state) {
     func_80042BB0((u16 *)selection);
 }
 
-extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
+// PORT: func_80041FD0 is declared in port_types.h
 extern s32 func_8006456C(s32);
-extern void func_800428F8(s32);
+// PORT: func_800428F8 is declared in port_types.h
 s32 ModelPreview_SetSelection(u8 *root, s32 from_record, s32 value, s32 load) {
     s32 result = 0;
     s32 species;
@@ -176,10 +176,10 @@ s32 ModelPreview_TryCopySelection(PreviewSelectionView *dest, PreviewSelectionVi
     return result;
 }
 
-extern s32 func_800427B8();
+// PORT: func_800427B8 is declared in port_types.h
 s32 func_80043064(u8 *arg0) {
     s32 result = 0;
-    if (func_800427B8(*(s32 *)(arg0 + 0x14), arg0) != 0) {
+    if (func_800427B8(*(s32 *)(arg0 + 0x14)) != 0) { // PORT: it takes one argument
         result = *(u16 *)(u32)*(u32 *)((u8 *)(u32)*(u32 *)(arg0 + 0x14) + 0x38);
         ModelPreview_RefreshSelection(arg0);
     }

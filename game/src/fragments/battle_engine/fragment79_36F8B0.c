@@ -2,7 +2,7 @@
 #include "fragment79.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void func_8003F454(s32, s32, s32, s32, u8);
+// PORT: func_8003F454 is declared in port_types.h
 void func_8003F4DC(u8*, u8);
 
 

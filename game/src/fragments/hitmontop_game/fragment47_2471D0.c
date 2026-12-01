@@ -187,8 +187,8 @@ void func_86001A58(u8 *arg0, s32 arg1) {
 }
 
 extern u8 D_87F15B70[];
-extern void func_8003F03C(void *, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F03C is declared in port_types.h
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_87C01888(void *, void *, void *);
 extern void func_80037E3C(void *, void (*)(s32, u8 *), void *);
@@ -456,7 +456,7 @@ void func_86002444(u8 *arg0, s32 arg1) {
     }
 }
 
-extern void func_8003F018(s32);
+// PORT: func_8003F018 is declared in port_types.h
 extern s32 func_80071ADC(s32, s32);
 extern s32 func_86002780(s32, u8 *);
 extern s32 func_8600297C(s32, u8 *);

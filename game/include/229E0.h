@@ -2319,7 +2319,7 @@ void func_8003EE20(s32 *arg0, s32 arg1, s32 arg2) ;
 
 void ModelAnim_ClearEventTrack(u8 *arg0) ;
 
-s16 ModelAnim_BindEventTrack(S1_unk_D_86002F58_004_000* arg0, s16 arg1, s32 arg2) ;
+/* PORT: ModelAnim_BindEventTrack is declared in port_types.h */ // PORT: host types, as in 3EA20.c
 
 void ModelAnim_SetEventFrame(u8 *arg0, s16 value) ;
 
@@ -2338,22 +2338,22 @@ extern u8 D_80126420[];
 extern u8 D_80126438[];
 void ModelRenderer_InitDisplayRoots(void) ;
 
-extern void func_8003F03C(s32, void *);
-void func_8003F018(s32 arg0) ;
+/* PORT: func_8003F03C is declared in port_types.h */ // PORT: host types, as in 3FBE0.c
+/* PORT: func_8003F018 is declared in port_types.h */ // PORT: host types, as in 3FBE0.c
 
 extern S1_unk_D_86002F58_004_000 *GeoNode_CreateModelPart(S1_MainPoolState *, void *, s16, S1_Vec3f *, S1_Vec3s *, S1_Vec3f *);
 extern S1_Vec3s D_800948DC;
-void func_8003F03C(s32 arg0, void *arg1) ;
+/* PORT: func_8003F03C is declared in port_types.h */ // PORT: host types, as in 3FBE0.c
 
 void ModelRenderer_AttachSecondaryDisplayObject(void *arg0) ;
 
 extern void func_8007074C(void *);
-extern void func_8006D430(s32);
+/* PORT: func_8006D430 is declared in port_types.h */ // PORT: a model object pointer (was s32)
 void func_8003F114(u8 *node, s16 animation, s16 model, void *data) ;
 
 extern void func_8006D438();
 
-void func_8003F1DC(void *arg0) ;
+// PORT: func_8003F1DC is declared in port_types.h
 
 typedef struct {
     u32 unknown00;
@@ -2372,21 +2372,22 @@ typedef struct {
 s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation) ;
 
 extern s32 func_80042ADC(u8 *);
-extern s32 func_800422B4(u8 *, s32, u16, u16);
-extern void func_80042968(s32);
+struct SceneLoadContext; // PORT: forward declaration for the host-typed prototypes below
+/* PORT: func_800422B4 is declared in port_types.h */ // PORT: host types, as in 41B60.c
+/* PORT: func_80042968 is declared in port_types.h */ // PORT: host types, as in 41B60.c
 typedef struct {
     u16 first;
     u16 second;
 } SceneAnimationTransfer;
 
 typedef struct { u8 unknown00[0x40]; void *loadedCurve; } SceneAnimationResource;
-s32 ModelAnim_SetResourceAnimation(SceneAnimationResource *resource, u8 *object, s32 animation) ;
+/* PORT: ModelAnim_SetResourceAnimation is declared in port_types.h */ // PORT: host types, as in 3FBE0.c (the decomp typed resource as the SceneAnimationResource view)
 
-s32 ModelAnim_SetEventTrack(void *arg0, s32 arg1) ;
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 
-void func_8003F454(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) ;
+// PORT: func_8003F454 is declared in port_types.h
 
-void func_8003F498(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) ;
+// PORT: func_8003F498 is declared in port_types.h
 
 void func_8003F4DC(u8 *arg0, u8 value) ;
 
@@ -2404,8 +2405,8 @@ void func_8003F84C(u8 *arg0, u32 value1, u32 value2) ;
 
 void func_8003F864(u8 *arg0) ;
 
-extern s32 func_800421E0(u8 *, s32, s32);
-extern void PokeIcon_WaitBackgroundLoad(s32);
+/* PORT: func_800421E0 is declared in port_types.h */ // PORT: host types, as in 41B60.c
+/* PORT: PokeIcon_WaitBackgroundLoad is declared in port_types.h */ // PORT: host types, as in 41B60.c
 typedef struct {
     u8 *context;
     u8 flags;
@@ -2415,7 +2416,7 @@ typedef struct {
 } SceneBackgroundRequest;
 void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) ;
 
-extern s32 func_80042808(s32);
+/* PORT: func_80042808 is declared in port_types.h */ // PORT: host types, as in 41B60.c
 void func_8003F904(u8 *arg0) ;
 
 s32 func_8003F954(u16 value) ;
@@ -2730,18 +2731,18 @@ extern s16 D_8009F428[];
 s32 func_80041F60(s16 *arg0) ;
 
 typedef Func80041FA0State Func80041FA0Packed;
-extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
-void func_80041FA0(s32 arg0, u16 arg1, Func80041FA0State arg2) ;
+/* PORT: func_80041FD0 is declared in port_types.h */ // PORT: host types, as in 41B60.c
+// PORT: func_80041FA0 is declared in port_types.h
 
 // PORT: Util_Malloc is declared in port_types.h
 extern OSMesgQueue D_80126F00;
-s32 func_800421E0(u8 *arg0, s32 arg1, s32 arg2) ;
+// PORT: func_800421E0 is declared in port_types.h
 
 extern OSMesgQueue D_80126F00;
-s32 func_800422B4(u8 *arg0, s32 arg1, u16 arg2, u16 arg3) ;
+// PORT: func_800422B4 is declared in port_types.h
 
 extern OSMesgQueue D_80126F00;
-s32 func_8004239C(u8 *arg0, s32 arg1) ;
+// PORT: func_8004239C is declared in port_types.h
 
 u32 Model_FindLowestTextureAddress(SceneTextureModel *model) ;
 
@@ -2763,25 +2764,25 @@ s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *context, SceneLoadResult 
 
 extern s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *, SceneLoadResult *);
 
-s32 func_800427B8(s32 arg0) ;
+// PORT: func_800427B8 is declared in port_types.h
 
-s32 func_80042808(s32 arg0) ;
+// PORT: func_80042808 is declared in port_types.h
 
-s32 func_80042858(s32 arg0) ;
+// PORT: func_80042858 is declared in port_types.h
 
-s32 func_800428A8(s32 arg0) ;
+// PORT: func_800428A8 is declared in port_types.h
 
 extern s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *, SceneLoadResult *);
 
-void func_800428F8(s32 arg0) ;
+// PORT: func_800428F8 is declared in port_types.h
 
-void PokeIcon_WaitBackgroundLoad(s32 arg0) ;
+// PORT: PokeIcon_WaitBackgroundLoad is declared in port_types.h
 
-void func_80042968(s32 arg0) ;
+// PORT: func_80042968 is declared in port_types.h
 
-void func_800429A0(s32 arg0) ;
+// PORT: func_800429A0 is declared in port_types.h
 
-s32 func_80042A64(s32 arg0) ;
+// PORT: func_80042A64 is declared in port_types.h
 
 // PORT: func_80004B4C is declared in port_types.h
 // PORT: MainPool_AllocState is declared in main_pool.h

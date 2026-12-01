@@ -488,7 +488,7 @@ extern s32 func_8004C8C0(s32);
 extern s32 func_800718B8(s32);
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
-extern s32 D_1000000;
+// PORT: D_1000000 is declared in 229E0.h
 extern s32 D_446E30;
 extern s32 D_447D00;
 extern s32 D_82C00000;

@@ -36,7 +36,7 @@ void func_8006D2C0(void) {
 
 s32 func_8006D424(void) { return D_80128C00; }
 
-void func_8006D430(s32 arg0) {}
+void func_8006D430(void *arg0) {}
 
 void func_8006D438(s32 arg0) {}
 

@@ -26,116 +26,52 @@ s32 func_82900BD0(s32 arg0, void *arg1) {
 }
 
 extern void PokeIcon_InitResourceArchives(void);
-extern void func_8003F018(s32);
-extern s32 PokeIcon_AllocLoadContext(s32);
-void func_82900C04(s32 arg0) {
+// PORT: func_8003F018 is declared in 229E0.h
+// PORT: PokeIcon_AllocLoadContext is declared in 229E0.h
+void func_82900C04(unk_D_8291A7C0_000 *record) { // PORT: a host record pointer (was s32)
     PokeIcon_InitResourceArchives();
-    func_8003F018((s32)((u8 *)(u32)arg0 + 4));
-    *(s32 *)(u32)arg0 = PokeIcon_AllocLoadContext(5);
+    func_8003F018(&record->model);
+    record->loadContext = PokeIcon_AllocLoadContext(5);
 }
 
 
 extern void *Vec3s_SetComponents(void *arg0, s16 arg1, s16 arg2, s16 arg3);
-extern void func_8003F114();
-extern void func_8003F1DC();
-extern void func_80041FA0(s32, u16, Func80041FA0State);
-extern void func_800428F8(s32 arg0);
-extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
+// PORT: func_8003F114 is declared in 229E0.h
+// PORT: func_8003F1DC is declared in 229E0.h
+// PORT: func_80041FA0 is declared in 229E0.h
+// PORT: func_800428F8 is declared in 229E0.h
+// PORT: Vec3f_SetComponentsDuplicate is declared in 229E0.h
+// PORT: ModelAnim_SetResourceAnimation is declared in 229E0.h
 
 
-void func_82900C40(s32 arg0) {
+void func_82900C40(unk_D_8291A7C0_000 *record) { // PORT: typed record accesses (were raw offsets from an s32)
     Func82900C40Frame frame;
+    S1_unk_D_86002F58_004_000 *model = &record->model;
 
     frame.state.word = D_82911E34;
-    frame.temp = (s32)((void *)arg0) + 4;
-    func_8003F1DC(frame.temp);
-    func_80041FA0(*(s32 *)((void *)arg0),
-                 Port_ReadBE16((u8 *)D_82911C60 + (D_82918858 * 0x14)), frame.state); // PORT: a big-endian ROM table
-    func_800428F8(*(s32 *)((void *)arg0));
-    func_8003F114(frame.temp, 0,
+    func_8003F1DC(model);
+    func_80041FA0(record->loadContext,
+                  Port_ReadBE16((u8 *)D_82911C60 + (D_82918858 * 0x14)), frame.state); // PORT: a big-endian ROM table
+    func_800428F8(record->loadContext);
+    // PORT: the loaded model's word at +8 has no field in SceneAnimationBank yet (unknown06); kept as the
+    // decomp's chain of reads into the loaded file.
+    func_8003F114((u8 *)model, 0,
                   (s16)Port_ReadBE16((u8 *)D_82911C60 + (D_82918858 * 0x14)), // PORT: a big-endian ROM table
-                  *(s32 *)((u8 *)*(s32 **)((u8 *)*(s32 **)((u8 *)*(void **)(void *)arg0 + 0x38) + 8)));
-    *(u8 *)((u8 *)((void *)arg0) + 6) &= 0xFFBF;
-    ModelAnim_SetResourceAnimation(*(s32 *)((void *)arg0), frame.temp, 0);
-    Vec3f_SetComponentsDuplicate(
-        (f32 *)((u8 *)((void *)arg0) + 0x28),
+                  *(void **)*(void **)((u8 *)record->loadContext->loadedModel + 8));
+    model->unk_000.unk_02 &= ~0x40;
+    ModelAnim_SetResourceAnimation((SceneAnimationResource *)record->loadContext, (u8 *)model, 0);
+    Vec3f_SetComponentsDuplicate((f32 *)&model->unk_024,
         0.0f, *(f32 *)((u8 *)&D_82911B94 + (D_82918858 * 0x1C)), 0.0f);
-    Vec3s_SetComponents(
-        (s16 *)((u8 *)((void *)arg0) + 0x22),
+    Vec3s_SetComponents(&model->unk_01E,
         0, *(s16 *)((u8 *)&D_82911B98 + (D_82918858 * 0x1C)), 0);
-    *(u8 *)((u8 *)((void *)arg0) + 0x1A2) = 0;
+    record->active = 0;
     D_829188C8 = 0;
-}
-
-extern Fragment67CameraPreset D_82911B80[];
-extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s32);
-void func_82900D78(void) {
-    Vec3f_SetComponentsDuplicate((f32 *)((u8 *)D_829188A0 + 0xB4), D_82911B80[D_82918858].x, D_82911B80[D_82918858].y,
-                                 D_82911B80[D_82918858].z);
-    D_829188A8 = D_82911B80[D_82918858].pitch;
-    D_829188AA = D_82911B80[D_82918858].yaw;
-    D_829188AC = D_82911B80[D_82918858].dist;
-    Camera_ComputeEyeFromAngles((u8 *)D_829188A0 + 0xB4, (u8 *)D_829188A0 + 0xA8, D_829188AC, D_829188A8, D_829188AA);
-}
-
-void func_82900E54(void) {
-    *(s16 *)(D_829188C0 + 0) = (s16)Port_ReadBE16(D_82911D70 + D_82918858 * 8 + 0); // PORT: a big-endian ROM table
-    *(s16 *)(D_829188C0 + 2) = (s16)Port_ReadBE16(D_82911D70 + D_82918858 * 8 + 2); // PORT: a big-endian ROM table
-    *(s16 *)(D_829188C0 + 4) = (s16)Port_ReadBE16(D_82911D70 + D_82918858 * 8 + 4); // PORT: a big-endian ROM table
-    *(s16 *)(D_829188C0 + 6) = (s16)Port_ReadBE16(D_82911D70 + D_82918858 * 8 + 6); // PORT: a big-endian ROM table
-}
-
-void func_82900E98(void) {
-    D_829188B0[0] = (s16)Port_ReadBE16((u8 *)D_82911D00 + D_82918858 * 14 + 0 * 2); // PORT: a big-endian ROM table
-    D_829188B0[1] = (s16)Port_ReadBE16((u8 *)D_82911D00 + D_82918858 * 14 + 1 * 2); // PORT: a big-endian ROM table
-    D_829188B0[2] = (s16)Port_ReadBE16((u8 *)D_82911D00 + D_82918858 * 14 + 2 * 2); // PORT: a big-endian ROM table
-    D_829188B0[3] = (s16)Port_ReadBE16((u8 *)D_82911D00 + D_82918858 * 14 + 3 * 2); // PORT: a big-endian ROM table
-    D_829188B0[4] = (s16)Port_ReadBE16((u8 *)D_82911D00 + D_82918858 * 14 + 4 * 2); // PORT: a big-endian ROM table
-    D_829188B0[5] = (s16)Port_ReadBE16((u8 *)D_82911D00 + D_82918858 * 14 + 5 * 2); // PORT: a big-endian ROM table
-    D_829188B0[6] = (s16)Port_ReadBE16((u8 *)D_82911D00 + D_82918858 * 14 + 6 * 2); // PORT: a big-endian ROM table
-}
-
-extern void GeoCamera_SetViewport(void *, s16, s16, s16, s16);
-extern void GeoCamera_SetPerspective(void *, s32, f32, f32);
-extern void func_80038E14(void *, s32, s32, s32, f32, f32, f32, s32);
-void func_82900EFC(void) {
-    GeoCamera_SetViewport(
-        D_829188A0,
-        *(s16 *)((u8 *)D_829188A0 + 0x1C),
-        *(s16 *)((u8 *)D_829188A0 + 0x1E),
-        *(s16 *)((u8 *)D_829188A0 + 0x20),
-        *(s16 *)((u8 *)D_829188A0 + 0x22));
-    GeoCamera_SetPerspective(
-        D_829188A0,
-        *(s32 *)((u8 *)D_829188A0 + 0x2C),
-        20.0f,
-        6400.0f);
-    func_80038E14(
-        D_829188A0,
-        *(s32 *)((u8 *)D_829188A0 + 0xA8),
-        *(s32 *)((u8 *)D_829188A0 + 0xAC),
-        *(s32 *)((u8 *)D_829188A0 + 0xB0),
-        *(f32 *)((u8 *)D_829188A0 + 0xB4),
-        *(f32 *)((u8 *)D_829188A0 + 0xB8),
-        *(f32 *)((u8 *)D_829188A0 + 0xBC),
-        0);
-}
-
-extern void func_82900EFC();
-void func_82900F80(void) {
-    (*(s16 *)((u8 *)(D_829188A0) + (0x1C))) = (s16) (*(s16 *)((u8 *)(D_829188C0) + (0)));
-    (*(s16 *)((u8 *)(D_829188A0) + (0x1E))) = (s16) (*(s16 *)((u8 *)(D_829188C0) + (2)));
-    (*(s16 *)((u8 *)(D_829188A0) + (0x20))) = (s16) (*(s16 *)((u8 *)(D_829188C0) + (4)));
-    (*(s16 *)((u8 *)(D_829188A0) + (0x22))) = (s16) (*(s16 *)((u8 *)(D_829188C0) + (6)));
-    func_82900EFC();
 }
 
 extern void func_82900D78();
 extern void func_82900E98();
 extern void func_8290299C(u8);
-extern void func_82900C40(s32);
+// PORT: func_82900C40 takes a record pointer (defined above)
 void func_82900FDC(void) {
     func_82900C40(D_8291889C);
     func_82900D78();
@@ -145,53 +81,53 @@ void func_82900FDC(void) {
     func_8290299C(D_82918859);
 }
 
-extern void ModelAnim_SetFrame(s32, s32);
-extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
-extern void ModelAnim_SetEventTrack(s32, s32);
+// PORT: ModelAnim_SetFrame is declared in 229E0.h
+// PORT: ModelAnim_SetResourceAnimation is declared in 229E0.h
+// PORT: ModelAnim_SetEventTrack is declared in 229E0.h
 
 
 void func_8290102C(void) {
     s32 frame;
 
-    if (D_8291889C[0x1A2] != 0) {
+    if (D_8291889C->active != 0) {
         return;
     }
     if (D_829188C8 == 0) {
-        frame = *(u16 *)(*(u8 **)(D_8291889C + 0x48) + 0xA);
-        ModelAnim_SetFrame((s32)(D_8291889C + 4),
+        frame = D_8291889C->model.unk_040.unk_04->unk_0A; // PORT: was *(u16 *)(*(u8 **)(record + 0x48) + 0xA)
+        ModelAnim_SetFrame((u8 *)&D_8291889C->model,
                            (s16)((D_82911C6A[D_82918858 * 0x14] / frame + 1) * frame - D_82911C6A[D_82918858 * 0x14]));
     }
     if (D_829188C8 == D_82911C60[D_82918858 * 0x14 + 0xA]) {
-        ModelAnim_SetResourceAnimation(*(s32 *)D_8291889C, (s32)(D_8291889C + 4), D_82911C60[D_82918858 * 0x14 + 9]);
-        ModelAnim_SetFrame((s32)(D_8291889C + 4), D_82911C6B[D_82918858 * 0x14]);
-        ModelAnim_SetEventTrack((s32)(D_8291889C + 4), D_82911C68[D_82918858 * 0x14]);
+        ModelAnim_SetResourceAnimation(D_8291889C->loadContext, (u8 *)&D_8291889C->model, D_82911C60[D_82918858 * 0x14 + 9]);
+        ModelAnim_SetFrame((u8 *)&D_8291889C->model, D_82911C6B[D_82918858 * 0x14]);
+        ModelAnim_SetEventTrack((u8 *)&D_8291889C->model, D_82911C68[D_82918858 * 0x14]);
         D_829188C8 = D_82911C6B[D_82918858 * 0x14];
-        D_8291889C[0x1A2] = 1;
+        D_8291889C->active = 1;
     } else {
         D_829188C8 = D_829188C8 + 1;
     }
 }
 
-extern s32 ModelAnim_IsAnimationDone(s32);
-extern s32 ModelAnim_IsEventTrackDone(s32);
-extern void ModelAnim_SetEventFrame(s32, s32);
-extern void ModelAnim_SetFrame(s32, s32);
-extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
-extern void ModelAnim_SetEventTrack(s32, s32);
+// PORT: ModelAnim_IsAnimationDone is declared in 229E0.h
+// PORT: ModelAnim_IsEventTrackDone is declared in 229E0.h
+// PORT: ModelAnim_SetEventFrame is declared in 229E0.h
+// PORT: ModelAnim_SetFrame is declared in 229E0.h
+// PORT: ModelAnim_SetResourceAnimation is declared in 229E0.h
+// PORT: ModelAnim_SetEventTrack is declared in 229E0.h
 
 // D_8291889C points at a model record: word 0 is passed with the record's
 // +4 animation state to ModelAnim_SetResourceAnimation, and byte 0x1A2 gates the update.
 // Switch on D_82918858 (its table jtbl_829173E0 is in this object's .rodata).
 void func_829011D0(void) {
-    if (*(u8 *)((u8 *)D_8291889C + 0x1A2) != 0) {
-        if (ModelAnim_IsAnimationDone(D_8291889C + 4) != 0) {
-            ModelAnim_SetResourceAnimation(*(s32 *)D_8291889C, D_8291889C + 4, 0);
-            ModelAnim_SetFrame(D_8291889C + 4, 0);
+    if (D_8291889C->active != 0) {
+        if (ModelAnim_IsAnimationDone((u8 *)&D_8291889C->model) != 0) {
+            ModelAnim_SetResourceAnimation(D_8291889C->loadContext, (u8 *)&D_8291889C->model, 0);
+            ModelAnim_SetFrame((u8 *)&D_8291889C->model, 0);
         }
         switch (D_82918858) {
             case 1:
-                if (ModelAnim_IsEventTrackDone(D_8291889C + 4) != 0) {
-                    ModelAnim_SetEventTrack(D_8291889C + 4, 0xFF);
+                if (ModelAnim_IsEventTrackDone((u8 *)&D_8291889C->model) != 0) {
+                    ModelAnim_SetEventTrack((u8 *)&D_8291889C->model, 0xFF);
                 }
                 break;
             case 2:
@@ -199,8 +135,8 @@ void func_829011D0(void) {
             case 5:
             case 7:
                 if ((D_829188C8 % 50) == 0) {
-                    ModelAnim_SetEventTrack(D_8291889C + 4, 0);
-                    ModelAnim_SetEventFrame(D_8291889C + 4, 0);
+                    ModelAnim_SetEventTrack((u8 *)&D_8291889C->model, 0);
+                    ModelAnim_SetEventFrame((u8 *)&D_8291889C->model, 0);
                 }
                 break;
         }
@@ -237,20 +173,19 @@ s32 func_829012E4(void) {
 }
 /* mkdraft:func_829012E4 end */
 
-extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s32);
+// PORT: Vec3f_SetComponentsDuplicate is declared in 229E0.h
+// PORT: Camera_ComputeEyeFromAngles is declared in 229E0.h
 extern void func_82900E98(void);
 void func_829013F8(void) {
-    extern s32 D_829188A4;
-    D_829188A0 = *(void **)((u8 *)(u32)D_829188A4 + 0xC);
+    D_829188A0 = D_829188A4->unk_0C; // PORT: the root node's camera (was read at +0xC of an s32 address)
     D_829188A8 = 0;
     D_829188AA = 0;
     D_829188AC = 0x96;
-    Vec3f_SetComponentsDuplicate((f32 *)((u8 *)D_829188A0 + 0xB4), 0.0f, 50.0f, 0.0f);
-    Camera_ComputeEyeFromAngles((u8 *)D_829188A0 + 0xB4, (u8 *)D_829188A0 + 0xA8, (f32)D_829188AC, D_829188A8, (s32)D_829188AA);
-    *(f32 *)((u8 *)D_829188A0 + 0x34) = 40.0f;
-    *(f32 *)((u8 *)D_829188A0 + 0x38) = 6400.0f;
-    *(f32 *)((u8 *)D_829188A0 + 0x2C) = 45.0f;
+    Vec3f_SetComponentsDuplicate(&D_829188A0->unk_60.at, 0.0f, 50.0f, 0.0f);
+    Camera_ComputeEyeFromAngles(&D_829188A0->unk_60.at, &D_829188A0->unk_60.eye, (f32)D_829188AC, D_829188A8, (s32)D_829188AA);
+    D_829188A0->unk_24.near = 40.0f;
+    D_829188A0->unk_24.far = 6400.0f;
+    D_829188A0->unk_24.fovy = 45.0f;
     func_82900D78();
     func_82900E98();
     func_82900E54();
@@ -263,7 +198,7 @@ void func_829014F4(void) {
     D_82918868[0x31] = 3;
 }
 
-extern void func_82900C04(s32);
+// PORT: func_82900C04 takes a record pointer (defined above)
 void func_82901510(u8 *arg0) {
     D_829188EC = 1;
     func_829014F4();
@@ -341,13 +276,12 @@ void func_829016B0(void) {
 }
 /* mkdraft:func_829016B0 end */
 
-extern void Geo_RenderRootNode(s32);
+// PORT: Geo_RenderRootNode is declared in 229E0.h
 extern void func_82902EC0(u8, s16, s16, s16, s32);
-extern s32 D_829188A4;
 void func_82901A6C(void) {
     if (D_82918868[0x31] != 3 && D_82918868[0x32] != 0 && D_82918868[0x32] != 6) {
         func_82902EC0(D_82918859, D_829188B0[3], D_829188B0[4], D_829188B0[1], D_829188B0[2]);
-        Geo_RenderRootNode(D_829188A4);
+        Geo_RenderRootNode((u8 *)D_829188A4);
     }
 }
 
@@ -390,7 +324,7 @@ void func_82901AE0(void) {
 
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(void *, u16);
-extern void GfxImage_FillRectangle(void *, s32, s32, s32, s32, s32);
+// PORT: GfxImage_FillRectangle is declared in 229E0.h
 extern s32 func_800061EC(void);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void func_80008648(void);
@@ -579,30 +513,30 @@ extern void func_80025ACC(s32);
 void func_829022E8(s32 arg0) {
     typedef struct { u8 bytes[0x14]; } Record;
 
-    switch (*(u16 *)(D_829177F0 + 0x106A)) {
+    switch (D_829177F0.unk_106A) {
     case 0:
         D_82918868[0x31] = ((u8 *)&((Record *)D_82911C60)[(u8)arg0])[0xD];
         D_82918868[0x32] = ((u8 *)&((Record *)D_82911C60)[(u8)arg0])[0xE];
-        *(u16 *)(D_829177F0 + 0x106A) = 1;
+        D_829177F0.unk_106A = 1;
         func_8290102C();
         Audio_ApplyCommandPreset((s32)Port_ReadBE32((u8 *)&((Record *)D_82911C60)[(u8)arg0] + 4)); // PORT: a big-endian ROM table
         break;
     case 1:
         func_8290102C();
         if (D_82918868[0x32] == ((Record *)D_82911C60)[(u8)arg0].bytes[0xF]) {
-            *(u16 *)(D_829177F0 + 0x106A) = 2;
+            D_829177F0.unk_106A = 2;
         }
         break;
     case 2:
         func_8290102C();
         func_829011D0();
-        if (((Record *)D_82911C60)[*(s16 *)(D_829177F0 + 0x1068)].bytes[0xC] ==
+        if (((Record *)D_82911C60)[D_829177F0.unk_1068].bytes[0xC] ==
             D_829188C8) {
-            if (*(s16 *)(D_829177F0 + 0x1068) == 7) {
+            if (D_829177F0.unk_1068 == 7) {
                 D_829188EC = 0;
-                *(u16 *)(D_829177F0 + 0x106A) = 5;
+                D_829177F0.unk_106A = 5;
             } else {
-                *(u16 *)(D_829177F0 + 0x106A) = 3;
+                D_829177F0.unk_106A = 3;
                 D_82918868[0x32] = ((Record *)D_82911C60)[(u8)arg0].bytes[0x10];
             }
         }
@@ -612,27 +546,27 @@ void func_829022E8(s32 arg0) {
         if (D_82918868[0x32] == ((u8 *)&((Record *)D_82911C60)[(u8)arg0])[0x11]) {
             func_80025ACC((s32)Port_ReadBE32((u8 *)&((Record *)D_82911C60)[(u8)arg0] + 4)); // PORT: a big-endian ROM table
             if (D_829188EC == 0) {
-                *(u16 *)(D_829177F0 + 0x106A) = 5;
+                D_829177F0.unk_106A = 5;
             } else {
-                *(u16 *)(D_829177F0 + 0x106A) = 4;
-                *(s16 *)(D_829177F0 + 0x1068) += 1;
-                if (*(s16 *)(D_829177F0 + 0x1068) == 8) {
+                D_829177F0.unk_106A = 4;
+                D_829177F0.unk_1068 += 1;
+                if (D_829177F0.unk_1068 == 8) {
                     D_829188EC = 0;
-                    *(u16 *)(D_829177F0 + 0x106A) = 5;
+                    D_829177F0.unk_106A = 5;
                 }
-                *(u16 *)(D_829177F0 + 0x106A) = 4;
-                *(u8 *)(D_829177F0 + 0x1072) = 0;
+                D_829177F0.unk_106A = 4;
+                D_829177F0.unk_1072 = 0;
             }
         }
         break;
     }
     case 4:
-        if (*(u8 *)(D_829177F0 + 0x1072) == 2) {
+        if (D_829177F0.unk_1072 == 2) {
             func_82900FDC();
         }
-        if ((*(u8 *)(D_829177F0 + 0x1072))++ == 8) {
-            *(u16 *)(D_829177F0 + 0x106A) = 0;
-            *(u8 *)(D_829177F0 + 0x1072) = 0;
+        if (D_829177F0.unk_1072++ == 8) {
+            D_829177F0.unk_106A = 0;
+            D_829177F0.unk_1072 = 0;
         }
         break;
     }
@@ -730,7 +664,7 @@ void func_82902714(void) {
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void ModelRenderer_InitDisplayRoots(void);
-extern s32 process_geo_layout(u8 *, void *);
+// PORT: process_geo_layout is declared in 229E0.h
 
 s32 func_8290277C(void) {
     u8 *state;
@@ -739,11 +673,11 @@ s32 func_8290277C(void) {
     D_829188A4 = process_geo_layout(state, D_82911DB0);
     MainPool_FinalizeAllocation(state);
     ModelRenderer_InitDisplayRoots();
-    (*(s16 *)(D_829177F0 + 0x1068)) = 0;
-    (*(s16 *)(D_829177F0 + 0x106A)) = 0;
-    D_8291889C = (s32)D_829177F0;
+    D_829177F0.unk_1068 = 0;
+    D_829177F0.unk_106A = 0;
+    D_8291889C = &D_829177F0.records[0];
     func_829013F8();
-    func_82901510(D_82918868 - 0x1078);
+    func_82901510((u8 *)&D_829177F0); // PORT: was D_82918868 - 0x1078, the same N64 address
     func_8290299C(D_82918859);
 }
 /* mkdraft:func_8290277C end */
@@ -779,7 +713,7 @@ M2C_UNK func_8290277C();                            /* extern */
 M2C_UNK func_82902920();                            /* extern */
 /* PORT: main_pool_pop_state is declared in main_pool.h */               /* extern */
 /* PORT: main_pool_push_state is declared in main_pool.h */              /* extern */
-extern M2C_UNK D_1000000;
+// PORT: D_1000000 is declared in 229E0.h
 extern M2C_UNK D_446E30;
 extern M2C_UNK D_447D00;
 

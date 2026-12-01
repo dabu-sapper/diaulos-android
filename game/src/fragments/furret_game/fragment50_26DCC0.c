@@ -4,7 +4,7 @@
 
 extern u8 *D_87F119DC;
 extern u32 func_8003570C(void);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 ModelAnim_SetAnimation(void *, s32);
 extern void ModelAnim_SetFrame(u8 *, s16);

@@ -14,6 +14,6 @@ typedef struct unk_func_8004186C {
 } unk_func_8004186C;
 
 /* Function prototypes */
-u8 * func_800429D8(s32 arg0, s32 arg1);
+/* PORT: func_800429D8 is declared in port_types.h */ // PORT: host types, as in 41B60.c
 
 #endif // _41B60_H_

@@ -109,7 +109,7 @@ void func_86408F84(s32 arg0, s32 arg1) {
 
 extern s32 func_80037E3C(void *, void *, void *);
 extern void func_8003F114(u8 *, s32, s32, s32);
-extern void func_8003F1DC(u8 *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern u8 *func_87F025B8(void *, void *);
 extern void func_86408D4C(void);
 void func_8640912C(void *arg0, s32 arg1) {

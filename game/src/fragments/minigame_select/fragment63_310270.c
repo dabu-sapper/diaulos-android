@@ -3,7 +3,7 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_8003F114(u8*, s16, s16, void*);
-void func_8003F1DC(void*);
+// PORT: func_8003F1DC is declared in port_types.h
 void func_87E11E18(s32, s32);
 void func_87F0ADE0(u8*, u32);
 u8* func_87F0AEC0(void*, void*, s32, s32, s32, s32, s32);

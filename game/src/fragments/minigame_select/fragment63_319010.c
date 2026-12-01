@@ -14,7 +14,7 @@ void* GeoNode_CreateContainer(void*, void*);
 
 
 extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(void *, s32, s32, s32);
 extern void *func_87F025B8(void *, void *);
 extern void func_87F0455C(void);

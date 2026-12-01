@@ -84,7 +84,7 @@ void func_87F024F4(F2684State *arg0, u8 *arg1, s32 arg2) {
     func_87F0252C(D_80126420, arg0, arg1, arg2);
 }
 
-extern void func_8003F03C(s32, void *);
+// PORT: func_8003F03C is declared in port_types.h
 void func_87F0252C(void *arg0, F2684State *arg1, u8 *arg2, s32 arg3) {
     s32 i;
 
@@ -153,7 +153,7 @@ void func_87F02684(F2684State *arg0) {
     }
 }
 
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 // Releases an active 0x18C-byte item: clears its active flag (+0xC) and unlinks
 // it from the state's active list (head +0xC, tail +0x10, count +4), the inverse
 // of the append in func_87F025B8. Items link through prev (+0) and next (+4).

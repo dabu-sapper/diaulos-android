@@ -717,7 +717,7 @@ extern s32 D_86606B60;
 extern s32 D_8660AB00[];
 extern void ModelAnim_SetSpeed(void *, s32);
 extern void ModelAnim_SetEventFrame(void *, s16);
-extern void ModelAnim_SetEventTrack(void *, s32);
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern s32 D_8660678C;
 #ifdef CC_CHECK
 /* No path returns a value. Preserve IDO's original return category below,
@@ -752,7 +752,7 @@ extern s32 ModelAnim_IsFinished();
 extern s32 ModelAnim_SetAnimation(void *, s32);
 extern void ModelAnim_SetFrame(void *, s16);
 extern void ModelAnim_SetEventFrame(void *, s16);
-extern void ModelAnim_SetEventTrack(void *, s32);
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void func_80027A28(u16, u8);
 
 
@@ -963,7 +963,7 @@ extern s32 D_86606BC0[][4];
 extern f32 D_86606718;
 extern s32 ModelAnim_SetAnimation(void *, s32);
 extern void ModelAnim_SetEventFrame(void *, s16);
-extern void ModelAnim_SetEventTrack(void *, s32);
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void func_80027A28(u16, u8);
 void func_86601F70(void *arg0, s32 arg1) {
     u8 *record;
@@ -1098,7 +1098,7 @@ extern u8 D_86606788;
 extern s32 D_8660678C;
 extern u8 D_866098A0[];
 extern s32 ModelAnim_SetAnimation(void *, s32);
-extern void ModelAnim_SetEventTrack(void *, s32);
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void ModelAnim_SetEventFrame(void *, s16);
 extern void ModelAnim_SetFrame(void *, s16);
 extern void ModelAnim_SetSpeed(void *, s32);
@@ -1271,8 +1271,8 @@ extern void func_87F034F0(void *, void *, s32);
 extern void func_87F09EBC(void *, void *);
 extern void PokeIcon_InitResourceArchives(void);
 extern void GeoNode_CreateContainer(s32, void *);
-extern void func_8003F018(void *);
-extern void func_8003F03C(void *, void *);
+// PORT: func_8003F018 is declared in port_types.h
+// PORT: func_8003F03C is declared in port_types.h
 extern void func_80037E3C(void *, void *, s32);
 extern void func_87F06430(void *, s32);
 #define F54(p, o) (*(f32 *)((u8 *)(p) + (o)))
@@ -1828,7 +1828,7 @@ void func_866040B8(void) {
 }
 
 extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003EF70(void *);
 extern void ModelAnim_SetFrame(void *, s16);
 extern void ModelAnim_SetEventFrame(void *, s16);
@@ -1836,7 +1836,7 @@ extern void ModelAnim_SetSpeed(void *, s32);
 extern void StageContext_SetClearColor(s32);
 extern s32 StageFade_StartFromTransparent(s32);
 extern s32 ModelAnim_SetAnimation(void *, s32);
-extern void ModelAnim_SetEventTrack(void *, s32);
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern u8 D_86606788;
 extern u8 D_866098A0[];
 void func_86604370(void) {
@@ -1881,8 +1881,8 @@ extern u8 D_86606788;
 extern s32 D_866067A0;
 extern u8 D_86606884[];
 extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F1DC(void *);
-extern void ModelAnim_SetEventTrack(void *, s32);
+// PORT: func_8003F1DC is declared in port_types.h
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void ModelAnim_SetEventFrame(void *, s16);
 extern void ModelAnim_SetFrame(void *, s16);
 extern void ModelAnim_SetSpeed(void *, s32);

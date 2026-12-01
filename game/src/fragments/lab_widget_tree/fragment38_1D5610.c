@@ -326,7 +326,7 @@ extern s32 func_88902CF0(void *, u8 *, s8);
 
 extern void func_800619E8(void *);
 
-extern s32 ModelAnim_SetResourceAnimation(void *, void *, s32);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 
 extern s32 ModelAnim_IsFinished(void *);
 

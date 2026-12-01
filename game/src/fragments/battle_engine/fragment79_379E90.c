@@ -136,8 +136,8 @@ u32 process_geo_layout(s32, void *);
 s32 PokeIcon_AllocLoadContext(s32);
 s32 PokeIcon_AllocSpecialModelContext(s32);
 void PokeIcon_InitResourceArchives(void);
-void func_80041FA0(s32, u16, Func80041FA0State);
-void func_800428F8(s32);
+// PORT: func_80041FA0 is declared in port_types.h
+// PORT: func_800428F8 is declared in port_types.h
 void func_8410A524(s32, s32, s32);
 void func_8410A5BC(s32, s32, s32);
 s32 func_8410580C(s32, u8 *, s32);

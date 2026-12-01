@@ -660,7 +660,7 @@ extern s32 func_80001FF0(void);
 extern s32 process_geo_layout(void*, void*);
 // PORT: func_800071A4 is declared in port_types.h
 extern void ModelRenderer_InitDisplayRoots(void);
-extern void func_8003F018(void*);
+// PORT: func_8003F018 is declared in port_types.h
 // PORT: main_pool_push_state is declared in main_pool.h
 extern void func_82E04040(s32);
 extern void func_80021ED8(s32);
@@ -901,7 +901,7 @@ void func_82E02F00(s32 x, s32 y, u8 opacity) {
 
 #define PH82E05950 ((F66Phase *)&D_82E05950)
 extern void func_8003F114(u8*, s32, s32, s32);
-extern void func_8003F1DC(void*);
+// PORT: func_8003F1DC is declared in port_types.h
 extern f32 D_80088E50[];
 extern f32 D_82E05684, D_82E05688, D_82E057EC, D_82E057F0;
 
@@ -1163,7 +1163,7 @@ void func_82E0393C(void) {
     }
 }
 
-extern void func_8003F1DC(void*);
+// PORT: func_8003F1DC is declared in port_types.h
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(u8*, s32*);
 extern s32 func_8004EB58(s32, s32);

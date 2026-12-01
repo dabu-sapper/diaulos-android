@@ -6,9 +6,9 @@ extern f32 D_80088E50[];
 extern Gfx *D_800D0510;
 
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
-extern void MtxF_SetRotationTranslationF(MtxF_t *, Vec3f *, Vec3s *);
-extern void MtxF_ScaleRows(MtxF_t *, MtxF_t *, Vec3f *);
-extern void MtxF_ToFixed(s32, MtxF_t *);
+// PORT: MtxF_SetRotationTranslationF is declared in 229E0.h
+// PORT: MtxF_ScaleRows is declared in 229E0.h
+// PORT: MtxF_ToFixed is declared in 229E0.h
 
 void func_829062B0(s32 arg0) {
     Vec3f spBC;

@@ -108,4 +108,34 @@ void func_8004D1C4(s32 x, s32 y, s32 w, s32 h, void *texture, s32 align, s32 arg
 /* game/src/4420.c: EEPROM block transfers (arg0 is the buffer) */
 s32 func_80003E84(u8 *buffer, s32 block, s32 count, s32 write);
 
+/* game/src/3FBE0.c, 3EA20.c, 41B60.c and 6DEC0.c: the model object and its scene load context are host pointers.
+ * The decomp passes both as s32 in most callers; the types are 229E0.h's S1_unk_D_86002F58_004_000 and
+ * SceneLoadContext. */
+struct S1_unk_D_86002F58_004_000;
+struct SceneLoadContext;
+void func_8003F018(struct S1_unk_D_86002F58_004_000 *arg0);
+void func_8003F03C(struct S1_unk_D_86002F58_004_000 *arg0, void *arg1);
+void func_8003F1DC(void *arg0);
+void func_8003F454(void *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
+void func_8003F498(void *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
+s32 ModelAnim_SetResourceAnimation(struct SceneLoadContext *resource, u8 *object, s32 animation);
+s32 ModelAnim_SetEventTrack(void *arg0, s32 arg1);
+s16 ModelAnim_BindEventTrack(struct S1_unk_D_86002F58_004_000 *arg0, s16 arg1, uintptr_t arg2);
+void func_8006D430(void *arg0);
+void func_80041FA0(struct SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2);
+s32 func_80041FD0(struct SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3);
+s32 func_800421E0(struct SceneLoadContext *arg0, s32 arg1, void *arg2);
+s32 func_800422B4(struct SceneLoadContext *arg0, s32 arg1, u16 arg2, u16 arg3);
+s32 func_8004239C(struct SceneLoadContext *arg0, s32 arg1);
+s32 func_800427B8(struct SceneLoadContext *arg0);
+s32 func_80042808(struct SceneLoadContext *arg0);
+s32 func_80042858(struct SceneLoadContext *arg0);
+s32 func_800428A8(struct SceneLoadContext *arg0);
+s32 func_800428F8(struct SceneLoadContext *arg0);
+void PokeIcon_WaitBackgroundLoad(struct SceneLoadContext *arg0);
+void func_80042968(struct SceneLoadContext *arg0);
+void func_800429A0(struct SceneLoadContext *arg0);
+s32 func_80042A64(struct SceneLoadContext *arg0);
+u8 *func_800429D8(struct SceneLoadContext *arg0, s32 arg1);
+
 #endif // PORT_TYPES_H

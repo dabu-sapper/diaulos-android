@@ -1596,13 +1596,13 @@ extern f64 D_82917438;
 extern f64 D_829174D0;
 extern f32 D_829174D8;
 extern f32 D_829174DC;
-extern u8 D_829177F0[];
+// PORT: D_829177F0 is declared in fragments/demo_scenes/fragment67.h with its struct type
 extern s16 D_82918858;
 extern u8 D_82918859;
 extern u8 D_82918868[];
 extern u8 D_82918899;
-extern u8* D_8291889C;
-extern void* D_829188A0;
+// PORT: D_8291889C is declared in fragments/demo_scenes/fragment67.h with its struct type
+// PORT: D_829188A0 is declared in fragments/demo_scenes/fragment67.h with its struct type
 extern s16 D_829188A8;
 extern s16 D_829188AA;
 extern s16 D_829188AC;

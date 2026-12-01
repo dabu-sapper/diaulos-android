@@ -396,7 +396,7 @@ extern f32 __cosf(f32);
 extern f32 __sinf(f32);
 extern void func_80027A28(u16, u8);
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 
 // Advances parabolic model paths and recycles models below the group height threshold.
 void Fragment56_UpdateBallisticModels(s32 group_index) {
@@ -761,9 +761,9 @@ extern void func_87F09EBC(u8 *, void *);
 extern void PokeIcon_InitResourceArchives(void);
 extern void func_87F024CC(void);
 extern void func_81900020(void *);
-extern void func_8003F03C(void *, void *);
+// PORT: func_8003F03C is declared in port_types.h
 extern void func_87F06430(f32 *, s32);
-extern void func_8003F018(void *);
+// PORT: func_8003F018 is declared in port_types.h
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_80037E3C(void *, void *, s32);
 extern u8 D_87F15B70[];
@@ -1314,7 +1314,7 @@ extern s32 D_8682F2D4;
 extern s32 D_86807C78;
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
-extern void ModelAnim_SetEventTrack(u8 *, s32);
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 // Per-slot views: entry record, falling model, group state and the group's player model.
 #define DROP_MODELS ((Fragment56PointModelView (*)[40])D_86809208)
 #define ENTRY (D_8682CD18 + i * 1600 + j * 40)
@@ -1479,7 +1479,7 @@ void func_868048C8(void) {
 extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
 extern void ModelAnim_SetFrame(u8 *, s16);
-extern void ModelAnim_SetEventTrack(u8 *, s32);
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void func_81900164(s32, f32, f32, f32, s32);
 extern void func_87F0C930(void *);
 
@@ -1921,7 +1921,7 @@ extern void func_87F06430(f32 *, s32);
 extern void func_819006A0(void *);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 void Fragment56_InitModelGroups(void) {
     s32 group_index;
     s32 model_index;
@@ -2153,7 +2153,7 @@ void func_868063CC(void) {
 
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 
 void func_8680649C(void) {
     s32 i;
@@ -2389,12 +2389,12 @@ s32 arg0;
 
 extern s32 ModelAnim_IsFinished(Func3EC34 *);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
-extern void ModelAnim_SetEventTrack(u8 *, s32);
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void func_80027A28(u16, u8);
 extern void func_8680422C(s32);
 extern void Fragment56_UpdateBallisticModels(s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 void Fragment56_UpdateModelAnimations(void) {
     struct AnimState {
         u8 before_state[0x10];
@@ -2548,7 +2548,7 @@ s32 func_86806E94(s32 arg0) {
 extern s32 func_86806E94(s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 void Fragment56_RunSceneLoop(void) {
     s32 i;
     if (*((u8 *)D_86808590 + 0x2180) == 4) {

@@ -391,7 +391,7 @@ struct S1_MemoryBlock;
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(struct S1_MemoryBlock *, void *);
-extern void func_8003F018(s32);
+// PORT: func_8003F018 is declared in port_types.h
 extern void func_80037E3C(void *, Fragment17NodeCallback, void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 

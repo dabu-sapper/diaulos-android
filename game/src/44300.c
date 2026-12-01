@@ -211,7 +211,7 @@ extern s8 D_80094CF4;
 extern Gfx *D_800D0510;
 extern s32 Pokemon_GetDisplaySpecies();
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void GfxImage_SetRenderTarget(Gfx **, s32);
 extern void GeoRender_AdvanceFrameCounter(void);
@@ -220,7 +220,7 @@ extern void Geo_RenderRootNode(s32);
 extern void GfxImage_FillCurrent(Gfx **, u16);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
-extern void ModelAnim_SetResourceAnimation(void *, void *, s32);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 extern s32 SceneObject_SetModelVariant(u8 *, s32, u16);
 extern void ModelAnim_SetFrame(u8 *, s16);
 
@@ -293,9 +293,9 @@ void func_80043C14(PokeIconList44300 *arg0, s32 arg1) {
 extern u16 Color_AdjustRGB5551(u16, ColorAdjustment); // PORT: as in 229E0.h; the packed adjustment word is passed as a ColorAdjustment
 extern s32 Pokemon_GetDisplaySpecies();
 extern s32 func_8006456C(s32);
-extern s32 func_800427B8(s32);
-extern s32 func_800428F8(s32);
-extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
+// PORT: func_800427B8 is declared in port_types.h
+// PORT: func_800428F8 is declared in port_types.h
+// PORT: func_80041FD0 is declared in port_types.h
 extern Func80041FA0State func_8003F5AC(u8 *);
 
 

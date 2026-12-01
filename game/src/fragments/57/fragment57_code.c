@@ -42,7 +42,7 @@ struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
 #define F338 (*(f32 *)D_8330A338)
 extern s32 GeoRender_FindAnchorPosition();
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 
 #define A2B0(type, off) (*(type *)((u8 *)&D_8330A2B0 + (off)))
@@ -609,14 +609,14 @@ s32 func_833018B8(s32 arg0, void *arg1) {
 }
 
 extern ColorAdjustment D_8330A2A4;
-extern s32 func_80041FD0(s32, u16, ColorAdjustment, s32);
+// PORT: func_80041FD0 is declared in port_types.h
 extern ColorAdjustment func_8003F5AC(u8 *);
 extern s32 func_8006456C(s32);
 void func_833018E8(void) {
     unk_func_833018E8 *var_s0 = (unk_func_833018E8 *)(D_83308E34 + 4);
     s32 var_v0;
 
-    func_80041FD0(D_8330A4CC, D_8330ABDA, D_8330A2A4, D_8330A2A8);
+    func_80041FD0(D_8330A4CC, D_8330ABDA, (Func80041FA0State){ .word = D_8330A2A4.raw }, D_8330A2A8); // PORT: the same word
     D_8330A2A4 = func_8003F5AC((u8 *)var_s0);
     D_8330A2A8 = func_8006456C(var_s0->unk_16);
     if (*(s16 *)(D_83308E34 + 2) != -1) {
@@ -635,12 +635,12 @@ void func_833018E8(void) {
 }
 
 extern ColorAdjustment D_833091DC;
-extern void func_80041FA0(s32, u16, ColorAdjustment);
+// PORT: func_80041FA0 is declared in port_types.h
 extern u32 func_8003570C(void);
 // Declared non-void here: retail never reuses $v0 after this call.
-extern s32 func_800428F8(s32);
+// PORT: func_800428F8 is declared in port_types.h
 // PORT: func_80004B4C is declared in port_types.h
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_83303AB0(s32);
 extern void func_83305C1C(s32);
@@ -649,8 +649,8 @@ extern void func_83305C1C(s32);
 extern s32 Gfx_InitDisplayListBuffers(s32, s32);
 extern s32 PokeIcon_AllocLoadContext(s32);
 extern f32 func_8004B888(s32);
-extern s32 ModelAnim_SetResourceAnimation(s32, s32 *, s32);
-extern s32 ModelAnim_SetEventTrack(s32 *, s32);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 #define A2B0_F(off) (*(f32 *)((u8 *)&D_8330A2B0 + (off)))
 #define A2B0_S(off) (*(s32 *)((u8 *)&D_8330A2B0 + (off)))
 #define A4D0_F(off) (*(f32 *)((u8 *)&D_8330A4D0 + (off)))
@@ -682,7 +682,7 @@ void func_833019CC(void) {
     if (D_833090AC == 1) {
         D_8330ABDC = func_8003570C() % 101 + 1;
         D_8330ABE0 = func_8003570C() % 101 + 1;
-        func_80041FA0(D_8330A4CC, D_8330ABDA, D_833091DC);
+        func_80041FA0(D_8330A4CC, D_8330ABDA, (Func80041FA0State){ .word = D_833091DC.raw }); // PORT: the same word
     } else {
         func_833018E8();
     }
@@ -723,8 +723,8 @@ extern s32 WidgetTree_RunMessagePanelSilent(void *, s32);
 extern void PokeIcon_InitResourceArchives(void);
 extern void func_87F024CC(void);
 extern void func_87F02CE0(void *, void *, s32);
-extern void func_8003F018(void *);
-extern void func_8003F03C(s32, void *);
+// PORT: func_8003F018 is declared in port_types.h
+// PORT: func_8003F03C is declared in port_types.h
 extern s32 func_800356CC(s32);
 // PORT: BinArchive_Open is declared in port_types.h
 extern ColorAdjustment D_833091E0;
@@ -771,9 +771,9 @@ s32 func_83301C60(void) {
         if (D_833090AC == 1) {
             D_8330ABDC = func_8003570C() % 101 + 1;
             D_8330ABE0 = func_8003570C() % 101 + 1;
-            func_80041FA0(D_8330A4CC, *(u16 *)((u8 *)&D_8330ABD8 + 2), D_833091E0);
+            func_80041FA0(D_8330A4CC, *(u16 *)((u8 *)&D_8330ABD8 + 2), (Func80041FA0State){ .word = D_833091E0.raw }); // PORT: the same word
         } else {
-            func_80041FD0(D_8330A4CC, *(u16 *)((u8 *)&D_8330ABD8 + 2), D_8330A2A4, D_8330A2A8);
+            func_80041FD0(D_8330A4CC, *(u16 *)((u8 *)&D_8330ABD8 + 2), (Func80041FA0State){ .word = D_8330A2A4.raw }, D_8330A2A8); // PORT: the same word
             D_8330A2A4 = func_8003F5AC(D_83308E34 + 4);
             D_8330A2A8 = func_8006456C(*(u16 *)(D_83308E34 + 0x1A));
             func_833018E8();
@@ -3060,8 +3060,8 @@ void func_83305C1C(s32 arg0) {
 
 s32 ModelAnim_IsFinished(M2C_UNK *);                /* extern */
 M2C_UNK func_80024480(s32, M2C_UNK);                /* extern */
-M2C_UNK ModelAnim_SetResourceAnimation(s32, M2C_UNK *, s32);         /* extern */
-M2C_UNK ModelAnim_SetEventTrack(M2C_UNK *, s32);              /* extern */
+/* PORT: ModelAnim_SetResourceAnimation is declared in port_types.h */         /* extern */
+/* PORT: ModelAnim_SetEventTrack is declared in port_types.h */              /* extern */
 void func_83300020(s32);                     /* extern */
 void func_833003B0(s32 arg0);                     /* extern */
 

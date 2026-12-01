@@ -292,7 +292,7 @@ s32 func_84111CF8(u8 *arg0) {
 }
 
 void func_84111D64(u8 *arg0, s32 arg1) {
-    extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
+    // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
     extern s32 D_84190518;
     if (*(s16 *)(arg0 + 0x658) == 0xFC) {
         ModelAnim_SetResourceAnimation(D_84190518, (s32)arg0, arg1);
@@ -311,12 +311,11 @@ void func_84111DB4(u8 *arg0, s32 arg1) {
     ModelAnim_SetFrame(arg0, (s16) arg1);
 }
 
-extern void ModelAnim_SetEventTrack();
-void func_84111E50(arg0)
-u8 *arg0;
-{
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
+// PORT: the matching K&R form hides arg1, which the callers pass in a1 and ModelAnim_SetEventTrack reads from it
+void func_84111E50(u8 *arg0, s32 arg1) {
     if ((*(u16 *)(arg0 + 0x56) & 1) == 0) {
-        ModelAnim_SetEventTrack();
+        ModelAnim_SetEventTrack(arg0, arg1);
     }
 }
 
@@ -332,7 +331,7 @@ void func_84111E80(void *arg0, s32 arg1) {
 extern u8 *D_84193DD0;
 extern s32 func_84111C8C(u8 *);
 extern s32 func_84111CF8(u8 *);
-extern void ModelAnim_SetEventTrack();
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern s32 ModelAnim_IsEventTrackDone();
 void BattleAnim_ClearFinishedEventTrack(u8 *arg0) {
     u16 flags;
@@ -545,11 +544,11 @@ void func_8411281C(u8 *arg0) {
 }
 
 /* mkdraft:func_8411283C begin */
-extern void func_8003F018(void *);
-extern void func_8003F1DC(u8 *);
+// PORT: func_8003F018 is declared in port_types.h
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s32, s16, s32);
 extern void SceneObject_SetModelVariant(u8 *, s16, u16);
-extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 extern u8 *D_84193DD0;
 
 void func_8411283C(u8 *arg0) {
@@ -571,11 +570,11 @@ void func_8411283C(u8 *arg0) {
 }
 /* mkdraft:func_8411283C end */
 
-extern void func_8003F018(void *);
-extern void ModelAnim_SetEventTrack();
+// PORT: func_8003F018 is declared in port_types.h
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void func_8003F114(u8 *, s32, s16, s32);
-extern void func_8003F1DC(u8 *);
-extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
+// PORT: func_8003F1DC is declared in port_types.h
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 extern void SceneObject_SetModelVariant(u8 *, s16, u16);
 extern u8 * D_84193DD0;
 void func_8411293C(u8 *arg0, u8 *arg1, s16 arg2) {
@@ -601,10 +600,10 @@ void func_841129E8(u8 *arg0, s16 arg1, s32 arg2) {
 }
 
 /* mkdraft:func_84112A40 begin */
-extern void func_8003F1DC(u8 *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s32, s16, s32);
 extern void SceneObject_SetModelVariant(u8 *, s16, u16);
-extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 extern u8 *D_84193DD0;
 
 void func_84112A40(u8 *arg0) {
@@ -630,7 +629,7 @@ void func_84112B44(u8 *arg0) {
     BattleAnim_LoadModelResource(arg0);
 }
 
-extern void func_8003F1DC(u8 *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_84108E00(u8 *, s32);
 extern void func_84112158(s32 arg0, s32 arg1);
 extern s32 D_84190518;
@@ -661,7 +660,7 @@ void BattleAnim_LoadSpecialModel(u8 *arg0) {
 }
 
 extern void func_84108F88(u8 *, s32);
-extern void func_8003F1DC(u8 *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_84112158(s32 arg0, s32 arg1);
 extern void func_8411EFE4(s32);
 extern u8 * D_84193DD0;
@@ -720,7 +719,7 @@ void func_84112EAC(void *arg0) {
     }
 }
 
-extern void func_8003F1DC(u8 *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8411F558(u8 *, s32);
 extern void func_84112158(s32 arg0, s32 arg1);
 extern void func_8411EFE4(s32);
@@ -748,7 +747,7 @@ void func_84112EDC(u8 *arg0) {
     *(s16 *)(arg0 + 0x7F4) = 0;
 }
 
-extern s32 func_80041FD0(u8 *, u16, Func80041FA0State, s32);
+// PORT: func_80041FD0 is declared in port_types.h
 void func_84112FD0(u8 *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
     func_80041FD0(arg0, arg1, arg2, arg3);
 }
@@ -1909,7 +1908,7 @@ void func_84116460(u8 *arg0) {
 }
 
 extern void BattleAnim_SelectCameraPreset(u8 *, u16);
-extern s32 func_800427B8(s32);
+// PORT: func_800427B8 is declared in port_types.h
 extern void func_84111348(s32 arg0, s32 arg1);
 void BattleAnim_Dispatch_156(u8 *arg0) {
     func_841139D0(func_8411E164((s32)arg0));
@@ -3663,7 +3662,7 @@ void BattleAnim_ResetPackedModelState(u8 *arg0) {
 
 extern void func_84111348(s32 arg0, s32 arg1);
 void BattleAnim_Dispatch_023(u8 *arg0) {
-    extern s32 func_800427B8(s32);
+    // PORT: func_800427B8 is declared in port_types.h
     extern void func_84112EDC(u8 *);
 
     if (func_800427B8(*(s32 *)(arg0 + 0x5C0)) != 0) {
@@ -3708,10 +3707,10 @@ void func_8411A964(u8 *arg0) {
     *(s32 *)((u8 *)arg0 + (D_841911F4 * 4) + 0x5C8) = D_84183D50;
 }
 
-extern s32 func_800427B8(s32);
+// PORT: func_800427B8 is declared in port_types.h
 extern void func_8410890C(s32, s32);
 void BattleAnim_Dispatch_163(u8 *arg0) {
-    extern s32 func_800427B8(s32);
+    // PORT: func_800427B8 is declared in port_types.h
     extern void func_84112EDC(u8 *);
     extern void func_8410890C(s32, s32);
     s32 index;
@@ -3807,7 +3806,7 @@ extern u8 * D_84193DD0;
 void BattleAnim_Dispatch_099(u8 *arg0) { s32 first; s32 second; u8 saved; s32 result; first = func_8411E1F8((s32)arg0); *(u16 *)(arg0 + 0x65C) = *(u16 *)((u8 *)D_84193DD0 + (first << 4) + 0xC); saved = (u8)func_8411E1F8((s32)arg0); second = func_8411E1F8((s32)arg0); result = func_8006456C(*(u16 *)((u8 *)D_84193DD0 + (second << 4) + 0x14)); func_84112FD0(*(u8 **)(arg0 + 0x5C0), *(u16 *)(arg0 + 0x65C), *(Func80041FA0State *)((u8 *)D_84193DD0 + (saved << 4) + 0x18), result); *(u8 *)(arg0 + 0x7F6) = 3; }
 
 extern void func_800231A0(int, s16, s32, ...);
-extern s32 func_800427B8(s32);
+// PORT: func_800427B8 is declared in port_types.h
 extern void func_84108728(u8, void *, s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern s32 func_8411E164();
@@ -4082,7 +4081,7 @@ void func_8411B75C(u8 *arg0) {
     *(s32 *)(arg0 + D_841911F4 * 4 + 0x5C8) = D_84183D50;
 }
 
-s32 func_800427B8(s32);
+// PORT: func_800427B8 is declared in port_types.h
 void BattleAnim_Dispatch_177(u8 *arg0) {
     if (func_800427B8((*(s32 *)((u8 *)(arg0) + (0x5C0)))) != 0) {
         func_841126C8((s32) arg0);
@@ -4234,7 +4233,7 @@ void BattleAnim_InitializePackedModelState(u8 *arg0) {
     *(s32 *)(arg0 + D_841911F4 * 4 + 1480) = D_84183D50;
 }
 
-s32 func_800427B8(s32);
+// PORT: func_800427B8 is declared in port_types.h
 extern void func_84113560(s32);
 void func_8411EE74(u8 *arg0);
 void BattleAnim_Dispatch_086(u8 *arg0) {
@@ -4981,7 +4980,7 @@ void func_8411D65C(void) {
     }
 }
 
-extern void func_800428F8(s32);
+// PORT: func_800428F8 is declared in port_types.h
 extern void func_8003F818(s32 *, s32);
 extern s32 func_8006456C(s32);
 extern void func_841125A4(s32 arg0);

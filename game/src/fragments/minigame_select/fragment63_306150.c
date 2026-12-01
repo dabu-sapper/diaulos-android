@@ -448,7 +448,7 @@ extern void func_87F02684(s32);
 extern s32 func_87F0AFD0(u8 *arg0, f32 *arg1, f32 *arg2, s16 *rotation);
 extern void func_87F0B1A4(u8 *, u8 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(void *, s32, s32, s32);
 
 
@@ -541,7 +541,7 @@ void func_87E03A08(void *arg0) {
   }
  }
 }
-extern void func_8003F1DC(void *arg0);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void *func_87F025B8(void *arg0, void *arg1);
 extern void func_87F02684(s32);
 

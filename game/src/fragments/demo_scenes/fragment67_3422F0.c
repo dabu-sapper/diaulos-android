@@ -15,7 +15,7 @@ s32 func_829057F0(s32 arg0, u8 *arg1) {
 
 
 extern void *D_80094908;
-extern void func_80037120(void *, void *, s16 *, s16 *, s16 *);
+// PORT: func_80037120 is declared in 229E0.h
 
 // D_829120C0 holds 12-byte rows of three 4-byte colors, indexed by D_82919D24, and
 // D_82919DD0 holds three 4-byte tints (func_82906170 resets them to white). This writes the
@@ -54,7 +54,7 @@ s32 func_82905830(s32 arg0, u8 *arg1) {
 /* mkdraft:func_82905A88 begin */
 
 extern void *D_80094908;
-extern void func_80037120(void *, void *, s16 *, s16 *, s16 *);
+// PORT: func_80037120 is declared in 229E0.h
 
 // Second color of D_829120C0's 12-byte row for D_82919D24, scaled by the second tint in
 // D_82919DD0 unless that tint is white, then writes the second anchored screen point.
@@ -150,8 +150,8 @@ s32 func_82905F40(s32 arg0) {
 }
 
 /* mkdraft:func_829060BC begin */
-extern u8 D_800D0510[];
-extern void GfxImage_ClearDepthRectangle(u8 *, s32, s32, s32, s32);
+// PORT: D_800D0510 is declared in 229E0.h
+// PORT: GfxImage_ClearDepthRectangle is declared in 229E0.h
 extern void GfxImage_FillCurrent(u8 *, s32);
 extern s32 func_82905F40(s32);
 
@@ -199,7 +199,7 @@ void func_82906170(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 }
 
 extern void func_82906170(u8, u8, u8, u8);
-extern void *process_geo_layout(void *, void *);
+// PORT: process_geo_layout is declared in 229E0.h
 
 void func_829061CC(s32 arg0, void *arg1, s32 (*arg2)(s32, s32)) {
     D_82919D24 = arg0;

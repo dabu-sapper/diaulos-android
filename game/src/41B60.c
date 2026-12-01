@@ -429,7 +429,7 @@ s32 func_80041F60(s16 *arg0) {
     return result;
 }
 
-void func_80041FA0(s32 arg0, u16 arg1, Func80041FA0State arg2) {
+void func_80041FA0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2) {
     func_80041FD0(arg0, arg1, arg2, 0);
 }
 
@@ -438,19 +438,19 @@ extern s32 func_8004B98C(s32);
 extern Result_8004B9E0 func_8004B9E0(s32);
 
 
-s32 func_80041FD0(s32 arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
+s32 func_80041FD0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
     s32 result = 0;
     SceneLoadResult *msg;
     s32 slot;
 
-    if (((u8 *)arg0)[3] != 0 && arg1 != 0xFC && ((s32)arg1) != 0x118) {
+    if (arg0->bufferCount != 0 && arg1 != 0xFC && ((s32)arg1) != 0x118) {
         return 0;
     }
-    if ((((u8 *)arg0)[0] & 1) && !(((u8 *)arg0)[1] & 1)) {
-        msg = Util_Malloc(0x20);
+    if ((arg0->flags & 1) && !(arg0->pending & 1)) {
+        msg = Util_Malloc(sizeof(SceneLoadResult)); // PORT: was 0x20, the N64 size
         if (msg != NULL) {
-            slot = ((u8 *)arg0)[2];
-            if (((u8 *)arg0)[0] & 4) {
+            slot = arg0->variant;
+            if (arg0->flags & 4) {
                 slot ^= 1;
             }
             msg->kind = 1;
@@ -461,11 +461,11 @@ s32 func_80041FD0(s32 arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
             } else {
                 msg->variant = 0;
             }
-            msg->reply = (OSMesgQueue *)(arg0 + 0x50);
+            msg->reply = &arg0->queues[0].queue;
             msg->data = NULL;
             msg->source = 0;
-            msg->destination = (void *)(*(s32 *)(((u8 (*)[4])arg0)[slot] + 4));
-            msg->size = *(s32 *)((u8 *)arg0 + 0x20);
+            msg->destination = arg0->modelBuffers[slot];
+            msg->size = arg0->modelBufferSize;
             switch (msg->variant) {
             case 1:
                 msg->adjustment.raw = 0;
@@ -477,18 +477,19 @@ s32 func_80041FD0(s32 arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
                 *(Func80041FA0State *)&msg->adjustment = arg2;
                 break;
             }
-            if (*(u8 **)((u8 *)arg0 + 0x38) != NULL &&
-                *(u16 *)*(u8 **)((u8 *)arg0 + 0x38) == ((s32)arg1) &&
-                msg->adjustment.raw == *(s32 *)((u8 *)arg0 + 0x48) &&
-                msg->variant == *(s16 *)((u8 *)arg0 + 0x4C) &&
+            if (arg0->loadedModel != NULL &&
+                *(u16 *)arg0->loadedModel == ((s32)arg1) &&
+                msg->adjustment.raw == arg0->colorAdjust.raw &&
+                msg->variant == (s16)arg0->species && // PORT: the decomp reads species as s16 here
+
                 func_80041F60((s16 *)(u32)((s32)arg1)) == 0) {
                 osSendMesg(msg->reply, (OSMesg)msg, 1);
             } else {
-                *(s32 *)(((u8 (*)[4])arg0)[slot] + 0x10) = 0;
-                *(s32 *)(((u8 (*)[4])arg0)[slot] + 0x24) = 0;
+                arg0->animationBuffers[slot] = NULL;
+                arg0->animationBufferSizes[slot] = 0;
                 osSendMesg(&D_80126F00, (OSMesg)msg, 1);
             }
-            ((u8 *)arg0)[1] |= 1;
+            arg0->pending |= 1;
             result = 1;
         }
     }
@@ -496,24 +497,25 @@ s32 func_80041FD0(s32 arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
 }
 /* mkdraft:func_80041FD0 end */
 
-s32 func_800421E0(u8 *arg0, s32 arg1, s32 arg2) {
+// PORT: typed SceneLoadContext/SceneLoadResult accesses (were raw offsets); arg2 is the request's data pointer
+s32 func_800421E0(SceneLoadContext *arg0, s32 arg1, void *arg2) {
     s32 result = 0;
-    u8 *msg;
-    if ((arg0[0] & 2) != 0) {
-        if ((arg0[1] & 2) == 0) {
-            msg = Util_Malloc(0x20);
+    SceneLoadResult *msg;
+    if ((arg0->flags & 2) != 0) {
+        if ((arg0->pending & 2) == 0) {
+            msg = Util_Malloc(sizeof(SceneLoadResult)); // PORT: was 0x20, the N64 size
             if (msg != NULL) {
-                *(s16 *)(msg + 0) = 2;
-                *(s16 *)(msg + 2) = 0;
-                *(s16 *)(msg + 4) = 0;
-                msg[6] = 0;
-                *(void **)(msg + 8) = arg0 + 0x70;
-                *(s32 *)(msg + 0xC) = arg2;
-                *(s32 *)(msg + 0x10) = arg1;
-                *(s32 *)(msg + 0x14) = *(s32 *)(arg0 + 0xC);
-                *(s32 *)(msg + 0x18) = 0x18000;
+                msg->kind = 2;
+                msg->id = 0;
+                msg->buffer = 0;
+                msg->variant = 0;
+                msg->reply = &arg0->queues[1].queue;
+                msg->data = arg2;
+                msg->source = arg1;
+                msg->destination = arg0->backgroundBuffer;
+                msg->size = 0x18000;
                 osSendMesg(&D_80126F00, (OSMesg)msg, 1);
-                arg0[1] |= 2;
+                arg0->pending |= 2;
                 result = 1;
             }
         }
@@ -521,51 +523,49 @@ s32 func_800421E0(u8 *arg0, s32 arg1, s32 arg2) {
     return result;
 }
 
-s32 func_800422B4(u8 *arg0, s32 arg1, u16 arg2, u16 arg3) {
+s32 func_800422B4(SceneLoadContext *arg0, s32 arg1, u16 arg2, u16 arg3) {
     s32 result = 0;
-    u8 *msg;
-    if ((arg0[0] & 1) && !(arg0[1] & 4) && arg1 < 2 && *(s32 *)(((u8 (*)[4])arg0)[arg1] + 0x10)) {
-        msg = Util_Malloc(0x20);
+    SceneLoadResult *msg; // PORT: typed accesses (were raw offsets)
+    if ((arg0->flags & 1) && !(arg0->pending & 4) && arg1 < 2 && arg0->animationBuffers[arg1] != NULL) {
+        msg = Util_Malloc(sizeof(SceneLoadResult)); // PORT: was 0x20, the N64 size
         if (msg != NULL) {
-            *(u16 *)(msg + 0) = 4;
-            *(u16 *)(msg + 2) = arg2;
-            *(u16 *)(msg + 4) = arg3;
-            msg[6] = 0;
-            *(void **)(msg + 8) = arg0 + 0x90;
-            *(s32 *)(msg + 0xC) = 0;
-            *(s32 *)(msg + 0x10) = 0;
-            *(s32 *)(msg + 0x14) = *(s32 *)(((u8 (*)[4])arg0)[arg1] + 0x10);
-            *(s32 *)(msg + 0x18) = *(s32 *)(((u8 (*)[4])arg0)[arg1] + 0x24);
+            msg->kind = 4;
+            msg->id = arg2;
+            msg->buffer = arg3;
+            msg->variant = 0;
+            msg->reply = &arg0->queues[2].queue;
+            msg->data = NULL;
+            msg->source = 0;
+            msg->destination = arg0->animationBuffers[arg1];
+            msg->size = arg0->animationBufferSizes[arg1];
             osSendMesg(&D_80126F00, msg, 1);
-            arg0[1] |= 4;
+            arg0->pending |= 4;
             result = 1;
         }
     }
     return result;
 }
 
-s32 func_8004239C(u8 *arg0, s32 arg1) {
+s32 func_8004239C(SceneLoadContext *arg0, s32 arg1) {
     s32 result = 0;
-    u8 *msg;
+    SceneLoadResult *msg; // PORT: typed accesses (were raw offsets)
     s32 index;
-    u32 base;
-    if ((arg0[0] & 0x10) && !(arg0[1] & 8)) {
-        msg = Util_Malloc(0x20);
+    if ((arg0->flags & 0x10) && !(arg0->pending & 8)) {
+        msg = Util_Malloc(sizeof(SceneLoadResult)); // PORT: was 0x20, the N64 size
         if (msg != NULL) {
-            index = arg0[2];
-            if (arg0[0] & 4) { index ^= 1; }
-            *(u16 *)(msg + 0) = 8;
-            *(u16 *)(msg + 2) = arg1;
-            *(u16 *)(msg + 4) = index;
-            msg[6] = 0;
-            base = (u32)arg0 + 0xB0;
-            *(void **)(msg + 8) = (void *)base;
-            *(s32 *)(msg + 0xC) = 0;
-            *(s32 *)(msg + 0x10) = 0;
-            *(s32 *)(msg + 0x14) = *(s32 *)((u8 *)arg0 + (index << 2) + 0x18);
-            *(s32 *)(msg + 0x18) = 0x25C00;
+            index = arg0->variant;
+            if (arg0->flags & 4) { index ^= 1; }
+            msg->kind = 8;
+            msg->id = arg1;
+            msg->buffer = index;
+            msg->variant = 0;
+            msg->reply = &arg0->queues[3].queue;
+            msg->data = NULL;
+            msg->source = 0;
+            msg->destination = arg0->imageBuffers[index];
+            msg->size = 0x25C00;
             osSendMesg(&D_80126F00, msg, 1);
-            arg0[1] |= 8;
+            arg0->pending |= 8;
             result = 1;
         }
     }
@@ -660,83 +660,84 @@ s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *context, SceneLoadResult 
     return result;
 }
 
-s32 func_800427B8(s32 arg0) {
+s32 func_800427B8(SceneLoadContext *arg0) {
     void *sp1C;
     s32 sp18 = 0;
 
-    if (osRecvMesg((OSMesgQueue *)(u32)(arg0 + 0x50), &sp1C, 0) != -1) {
+    if (osRecvMesg(&arg0->queues[0].queue /* PORT: was arg0 + 0x50 */, &sp1C, 0) != -1) {
         sp18 = PokeIcon_ApplyResourceLoadResult(arg0, sp1C);
     }
     return sp18;
 }
 
-s32 func_80042808(s32 arg0) {
+s32 func_80042808(SceneLoadContext *arg0) {
     void *sp1C;
     s32 sp18 = 0;
 
-    if (osRecvMesg((OSMesgQueue *)(u32)(arg0 + 0x70), &sp1C, 0) != -1) {
+    if (osRecvMesg(&arg0->queues[1].queue /* PORT: was arg0 + 0x70 */, &sp1C, 0) != -1) {
         sp18 = PokeIcon_ApplyResourceLoadResult(arg0, sp1C);
     }
     return sp18;
 }
 
-s32 func_80042858(s32 arg0) {
+s32 func_80042858(SceneLoadContext *arg0) {
     void *sp1C;
     s32 sp18 = 0;
 
-    if (osRecvMesg((OSMesgQueue *)(u32)(arg0 + 0x90), &sp1C, 0) != -1) {
+    if (osRecvMesg(&arg0->queues[2].queue /* PORT: was arg0 + 0x90 */, &sp1C, 0) != -1) {
         sp18 = PokeIcon_ApplyResourceLoadResult(arg0, sp1C);
     }
     return sp18;
 }
 
-s32 func_800428A8(s32 arg0) {
+s32 func_800428A8(SceneLoadContext *arg0) {
     void *sp1C;
     s32 sp18 = 0;
 
-    if (osRecvMesg((OSMesgQueue *)(u32)(arg0 + 0xB0), &sp1C, 0) != -1) {
+    if (osRecvMesg(&arg0->queues[3].queue /* PORT: was arg0 + 0xB0 */, &sp1C, 0) != -1) {
         sp18 = PokeIcon_ApplyResourceLoadResult(arg0, sp1C);
     }
     return sp18;
 }
 
-void func_800428F8(s32 arg0) {
+// PORT: returns the load result: callers (44300.c, fragment 69) use the value the N64 left in v0
+s32 func_800428F8(SceneLoadContext *arg0) {
     void *sp1C;
 
-    osRecvMesg((OSMesgQueue *)(u32)(arg0 + 0x50), &sp1C, 1);
+    osRecvMesg(&arg0->queues[0].queue /* PORT: was arg0 + 0x50 */, &sp1C, 1);
+    return PokeIcon_ApplyResourceLoadResult(arg0, sp1C);
+}
+
+void PokeIcon_WaitBackgroundLoad(SceneLoadContext *arg0) {
+    void *sp1C;
+
+    osRecvMesg(&arg0->queues[1].queue /* PORT: was arg0 + 0x70 */, &sp1C, 1);
     PokeIcon_ApplyResourceLoadResult(arg0, sp1C);
 }
 
-void PokeIcon_WaitBackgroundLoad(s32 arg0) {
+void func_80042968(SceneLoadContext *arg0) {
     void *sp1C;
 
-    osRecvMesg((OSMesgQueue *)(u32)(arg0 + 0x70), &sp1C, 1);
+    osRecvMesg(&arg0->queues[2].queue /* PORT: was arg0 + 0x90 */, &sp1C, 1);
     PokeIcon_ApplyResourceLoadResult(arg0, sp1C);
 }
 
-void func_80042968(s32 arg0) {
+void func_800429A0(SceneLoadContext *arg0) {
     void *sp1C;
 
-    osRecvMesg((OSMesgQueue *)(u32)(arg0 + 0x90), &sp1C, 1);
+    osRecvMesg(&arg0->queues[3].queue /* PORT: was arg0 + 0xB0 */, &sp1C, 1);
     PokeIcon_ApplyResourceLoadResult(arg0, sp1C);
 }
 
-void func_800429A0(s32 arg0) {
-    void *sp1C;
-
-    osRecvMesg((OSMesgQueue *)(u32)(arg0 + 0xB0), &sp1C, 1);
-    PokeIcon_ApplyResourceLoadResult(arg0, sp1C);
-}
-
-extern void func_80041FA0(s32 arg0, u16 arg1, Func80041FA0State arg2);
-extern s32 func_800422B4(u8 *arg0, s32 arg1, u16 arg2, u16 arg3);
-extern void func_800428F8(s32 arg0);
-extern void func_80042968(s32 arg0);
+// PORT: func_80041FA0 is declared in port_types.h
+// PORT: func_800422B4 is declared in port_types.h
+// PORT: func_800428F8 is declared in port_types.h
+// PORT: func_80042968 is declared in port_types.h
 extern s32 func_80042ADC(u8 *arg0);
-u8 *func_800429D8(s32 arg0, s32 arg1) {
+u8 *func_800429D8(SceneLoadContext *arg0, s32 arg1) { // PORT: a host context pointer (was s32)
     u8 *bank;
     Func80041FA0State state;
-    s32 resource;
+    SceneLoadContext *resource;
     s32 format;
     u16 id;
 
@@ -746,18 +747,18 @@ u8 *func_800429D8(s32 arg0, s32 arg1) {
     if (!arg0) {} // FAKE
     func_80041FA0(resource, id, state);
     func_800428F8(resource);
-    bank = *(u8 **)(resource + 0x38);
+    bank = (u8 *)resource->loadedModel;
     if (bank != NULL && bank[4] > 0) {
         format = func_80042ADC(bank);
         if (format >= 0) {
-            func_800422B4((u8 *)resource, format, id, 0);
+            func_800422B4(resource, format, id, 0);
             func_80042968(resource);
         }
     }
     return bank;
 }
 
-s32 func_80042A64(s32 arg0) { return 0; }
+s32 func_80042A64(SceneLoadContext *arg0) { return 0; }
 
 S1_arg1_func_80019420 *BattleAnim_LoadResourceTable(s32 arg0) {
     void *sp24; // PORT: a pointer (was 32-bit)

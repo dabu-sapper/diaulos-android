@@ -699,7 +699,7 @@ void func_8100375C(u8 *arg0, s32 arg1) {}
 
 extern u8 D_80128C5C[4];
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
-extern void func_8003F498(s32, s32, s32, s32, u8);
+// PORT: func_8003F498 is declared in port_types.h
 s32 func_81003768(s32 event, u8 *node) {
     if (event == 2) {
         Vec3f_SetComponentsDuplicate(node + 0x30, D_80128C58, D_80128C58, D_80128C58);

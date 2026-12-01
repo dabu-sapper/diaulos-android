@@ -16,7 +16,7 @@ extern s32 process_geo_layout(void *, void *);
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void GeoNode_CreateContainer(void *, void *);
-extern void func_8003F03C(s32, void *);
+// PORT: func_8003F03C is declared in port_types.h
 extern void func_8004C8C0(s32);
 extern s32 func_87F08E3C(s32, s32);
 void func_81900020(s32 arg0) {
@@ -180,7 +180,7 @@ void func_81900500(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_81900500 end */
 
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern s32 D_81900DE0;
 void func_819006A0(void *arg0)
 {

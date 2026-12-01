@@ -27,7 +27,7 @@ extern void *ModelPreview_Create(void *, s32, s32);
 extern s32 func_80042D54(u8 *, s32);
 extern s32 func_80042FBC(void *, s32);
 extern void Camera_ComputeEyeFromAngles(s32, s32, s32, s32, s32);
-extern s32 ModelAnim_SetResourceAnimation(void *, s32, s32);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 
 extern s32 D_88234568;
 extern s32 D_8823457C;

@@ -69,32 +69,9 @@ typedef struct unk_D_82919A88 {
     /* 0x1B */ u8 unk_1B;
 } unk_D_82919A88;
 
-typedef union S1_Color_RGBA8_u32 {
-        u8 r, g, b, a;
-    u32 rgba;
-} S1_Color_RGBA8_u32;
-
-typedef struct S1_unk_D_86002F58_004_000_040 {
-    /* 0x04 */ S1_unk_D_86002F58_004_000_040_004* unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x10 */ char unk10[0x2];
-    /* 0x12 */ u16 unk_12;
-} S1_unk_D_86002F58_004_000_040;
-
-typedef struct S1_unk_D_86002F58_004_000_054_004 {
-    /* 0x02 */ char unk_02[0x2];
-    /* 0x0C */ void* unk_0C;
-    /* 0x10 */ void* unk_10;
-} S1_unk_D_86002F58_004_000_054_004;
-
-typedef struct S1_unk_D_86002F58_004_000_054 {
-    /* 0x04 */ S1_unk_D_86002F58_004_000_054_004* unk_04;
-    /* 0x08 */ s16 unk_08;
-} S1_unk_D_86002F58_004_000_054;
-
-typedef struct S1_unk_D_86002F58_004_000_0A8 {
-    /* 0x04 */ Vec3f unk_04;
-} S1_unk_D_86002F58_004_000_0A8;
+// PORT: the scene graph, camera node and model object structs (S1_*) come from 229E0.h, which defines them in full;
+// the partial copies that were here left out fields and so had other layouts.
+#include "229E0.h"
 
 typedef struct {
     f32 unk_00[4];
@@ -117,26 +94,20 @@ typedef struct {
     /* 0x6C */ f32 f6C; // alpha of the top text
 } F67TextBlock;
 
-typedef struct unk_D_8291A7C0_000_004 {
-    /* 0x000 */ u8 unk_000;
-    /* 0x001 */ u8 unk_001; // bit 0 set by func_8003F114, cleared by func_8003F03C and func_8003F1DC
-    /* 0x002 */ u8 unk_002; // flag bits written by func_8003F114
-    /* 0x003 */ char unk_003[0x17];
-    /* 0x01A */ s16 modelId; // func_8003F114's model argument
-    /* 0x01C */ u8 unk_01C;
-    /* 0x01D */ u8 alpha; // func_8003F4DC stores it; func_8003F114 resets it to 0xFF
-    /* 0x01E */ char unk_01E[0x12];
-    /* 0x030 */ f32 scale[3]; // func_8290A6F4 sets all three to the func_8004B888 factor for the model
-    /* 0x03C */ char unk_03C[4];
-    /* 0x040 */ s16 animation; // index ModelAnim_SetResourceAnimation compares and rebinds
-    /* 0x042 */ char unk_042[0x1E];
-    /* 0x060 */ f32 mtx[4][4]; // func_8003F114 sets identity; Scene67_UpdateRecordTransform stores the record's transform
-    /* 0x0A0 */ char unk_0A0[0xC8];
-} unk_D_8291A7C0_000_004; // size = 0x168
+// PORT: this fragment's model objects are the shared S1_unk_D_86002F58_004_000 (229E0.h). The decomp's partial
+// view had pointer fields as padding, which is the wrong size on a 64-bit host. Its notes, by N64 offset:
+// /* 0x001 */ u8 unk_001; // bit 0 set by func_8003F114, cleared by func_8003F03C and func_8003F1DC
+// /* 0x002 */ u8 unk_002; // flag bits written by func_8003F114
+// /* 0x01A */ s16 modelId; // func_8003F114's model argument
+// /* 0x01D */ u8 alpha; // func_8003F4DC stores it; func_8003F114 resets it to 0xFF
+// /* 0x030 */ f32 scale[3]; // func_8290A6F4 sets all three to the func_8004B888 factor for the model
+// /* 0x040 */ s16 animation; // index ModelAnim_SetResourceAnimation compares and rebinds
+// /* 0x060 */ f32 mtx[4][4]; // func_8003F114 sets identity; Scene67_UpdateRecordTransform stores the record's transform
+typedef S1_unk_D_86002F58_004_000 unk_D_8291A7C0_000_004;
 
 typedef struct unk_D_8291A7C0_000 {
-    /* 0x000 */ s32 loadContext; // PokeIcon_AllocLoadContext(5) result; ModelAnim_SetResourceAnimation's resource
-    /* 0x004 */ unk_D_8291A7C0_000_004 model;
+    /* 0x000 */ SceneLoadContext *loadContext; // PokeIcon_AllocLoadContext(5) result; ModelAnim_SetResourceAnimation's resource; PORT: a host pointer (was s32)
+    /* 0x004 */ unk_D_8291A7C0_000_004 model; // PORT: the shared model object (see above)
     /* 0x16C */ f32 position[3]; // translation Scene67_UpdateRecordTransform builds into model.mtx
     /* 0x178 */ char unk_178[0x18];
     /* 0x190 */ s16 rotation[3]; // angles Scene67_UpdateRecordTransform passes to func_8290A0D0 for the rotation matrix
@@ -154,7 +125,13 @@ typedef struct unk_D_8291A7C0 {
     /* 0x106A */ s16 unk_106A;
     /* 0x106C */ char unk_106C[5];
     /* 0x1071 */ u8 unk_1071; // count of records activated by func_8290A5B0 and func_8290ABB0
+    /* 0x1072 */ u8 unk_1072; // 0..8 frame counter (fragment67_33D6A0.c); PORT: was a raw +0x1072 byte access
 } unk_D_8291A7C0; // size = 0x1074
+
+extern unk_D_8291A7C0 D_829177F0;
+extern unk_D_8291A7C0_000 *D_8291889C; // the record being updated
+extern struct S1_unk_D_86002F34_00C *D_829188A0; // the scene camera node
+extern S1_GraphNode *D_829188A4; // the scene's geo root (process_geo_layout)
 
 typedef struct {
     u8 unk0;

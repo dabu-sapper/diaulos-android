@@ -4,7 +4,7 @@
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void ModelAnim_SetFrame(u8*, s16);
 s32 func_8411E1F8(s32);
-s32 ModelAnim_SetResourceAnimation(void*, u8*, s32);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 s32 SceneObject_SetModelVariant(u8*, s32, u16);
 
 
@@ -39,7 +39,7 @@ extern s32 D_84191208;
 extern u8 *D_84193DD0;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 void func_8411F400(s32 arg0, u8 *arg1) {
     u8 *node;
     s32 animation;
@@ -89,7 +89,7 @@ void func_8411F598(void) {
 
 extern s32 D_84191208;
 extern s32 D_8419120C;
-extern void func_8003F018(u8 *);
+// PORT: func_8003F018 is declared in port_types.h
 void func_8411F5F4(s32 arg0, s32 arg1) {
     *(s32 *)(D_84193F88 + 0x168) = arg0;
     func_8003F018(D_84193F88);

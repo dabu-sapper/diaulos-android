@@ -240,15 +240,15 @@ extern Func80041FA0State D_83403EFC;
 // PORT: main_pool_get_available is declared in main_pool.h
 extern void *GeoNode_CreateContainer(void *, void *);
 extern void ModelRenderer_InitDisplayRoots(void);
-extern void func_8003F018(void *);
-extern void func_800428F8(s32);
+// PORT: func_8003F018 is declared in port_types.h
+// PORT: func_800428F8 is declared in port_types.h
 extern s32 func_800356CC(s32);
 // PORT: main_pool_alloc is declared in main_pool.h
 extern void _bzero(void *, s32);
 // PORT: BinArchive_Open is declared in port_types.h
 // PORT: func_80004B4C is declared in port_types.h
-extern void func_8003F03C(void *, s32);
-extern void func_80041FA0(s32, u16, Func80041FA0State);
+// PORT: func_8003F03C is declared in port_types.h
+// PORT: func_80041FA0 is declared in port_types.h
 extern s32 PokeIcon_AllocLoadContext(s32);
 extern s32 process_geo_layout(void *, void *);
 extern s32 WidgetTree_RunMessagePanelSilent(void *, s32);
@@ -1073,10 +1073,10 @@ void func_83402B08(void) {
 }
 
 extern f32 func_8004B888(s32);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
-extern void ModelAnim_SetEventTrack(void *, s32);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 
 void func_83402B10(void) {
     f32 model_scale;
@@ -1146,7 +1146,7 @@ void func_83402D00(void) {
 
 /* mkdraft:func_83402DA8 begin */
 extern void func_83400EA4(s32);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 
 
 void func_83402DA8(void) {
@@ -1209,8 +1209,8 @@ void func_83402DA8(void) {
 
 extern s32 ModelAnim_IsFinished(u8 *);
 extern void func_80024480(s32, s32);
-extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
-extern void ModelAnim_SetEventTrack(void *, s32);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void func_83400038(s32);
 void func_83402F08(void) {
     if (ModelAnim_IsFinished(&D_83404250) == 1) {

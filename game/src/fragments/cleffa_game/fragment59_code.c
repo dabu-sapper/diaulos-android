@@ -327,22 +327,22 @@ extern void func_87F00030(void);
 extern void GeoNode_CreateContainer(s32, void *);
 extern void func_87F0252C(void *, void *, void *, s32);
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(u8 *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s32, s32, s32);
 extern s32 func_8004C8C0(s32);
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_87F08E3C(s32, s32);
 extern s32 func_87F08DF8(s32, f32, f32, s32);
-extern void func_8003F018(u8 *);
+// PORT: func_8003F018 is declared in port_types.h
 extern void func_80037E3C(u8 *, void *, s32);
-extern void ModelAnim_SetEventTrack(u8 *, s32);
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void ModelAnim_SetEventFrame(u8 *, s16);
 extern void func_8003EF60(u8 *);
 extern void func_8690CF8C(s32);
 extern void func_87F024F4(void *, void *, s32);
 extern void func_81900154(void);
 extern void func_81900020(s32);
-extern void func_8003F03C(u8 *, void *);
+// PORT: func_8003F03C is declared in port_types.h
 extern void func_87F06430(u8 *, s32);
 extern void ModelAnim_SetAnimation(void *, s32);
 extern int guRandom(void);
@@ -2238,7 +2238,7 @@ s32 func_869053B4(s32 arg0) {
 void func_869054CC(void) {
 }
 
-extern void func_8003F1DC(u8 *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s32, s32, s32);
 void func_869054D4(void) {
     s32 i;
@@ -4833,7 +4833,7 @@ void func_8690CCB8(void) {
 }
 
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(u8 *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s32, s32, s32);
 void func_8690CF8C(s32 arg0) {
     u8 *v1 = func_87F025B8(&D_8690FFE8, func_8690CCB8);
@@ -5078,7 +5078,7 @@ void func_8690DC88(void) {
 /* mkdraft:func_8690DC88 end */
 
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(u8 *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s32, s32, s32);
 void func_8690DF18(void) {
     u8 *v1 = func_87F025B8(&D_86911298, func_8690DC88);

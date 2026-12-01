@@ -122,7 +122,7 @@ s32 D_8F50098C = 0;
 f32 D_8F500990[4] = { 0.6f, 0.0f, 0.0f, 0.0f };
 
 extern s32 ModelAnim_IsFinished(void*);
-extern void ModelAnim_SetResourceAnimation(void*, void*, s32);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 extern s32 func_80043678(void*);
 extern void BgStage_DrawFrame(void);
 extern void func_800468A0(s32);

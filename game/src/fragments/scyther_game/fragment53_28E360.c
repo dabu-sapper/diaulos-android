@@ -362,15 +362,15 @@ extern void GeoNode_CreateContainer(s32, void *);
 extern void func_87F0D48C(void *, void *, s32);
 extern void func_87F02CE0(void *, void *, s32);
 extern void func_87F03BB0(void *, s32);
-extern void func_8003F018(void *);
-extern void func_8003F03C(void *, void *);
+// PORT: func_8003F018 is declared in port_types.h
+// PORT: func_8003F03C is declared in port_types.h
 extern void func_87F06430(void *, s32);
 extern void func_8003F114(void *, s32, s32, s32);
 extern void ModelAnim_SetAnimation(void *, s32);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
-extern void ModelAnim_SetEventTrack(void *, s32);
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void func_80037E3C(void *, void *, s32);
 extern void Fragment53_InitActorStateAndOrder(void);
 extern void func_86503B98(s32, void *);
@@ -1006,9 +1006,9 @@ void Fragment53_DrawSceneFrame(void) {
 extern struct Fragment53Model D_8650E6C0[];
 extern void func_8003F114(void *, s32, s32, s32);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
-extern void ModelAnim_SetEventTrack(void *, s32);
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void func_87F06430(void *, s32);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern void func_819006A0(void *);
 void Fragment53_InitActorModels(void) {
@@ -1491,7 +1491,7 @@ extern f32 D_8650E588, D_8650E58C, D_8650E590;
 extern void Audio_PlayDefaultSound(s32);
 extern void func_80021ED8(s32);
 extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern u32 func_8003570C(void);
 extern void Fragment53_InitRoundState(void);
 extern void func_86502B88(void);

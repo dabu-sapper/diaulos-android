@@ -15,7 +15,7 @@ extern s32 func_8003EC54(u8 *);
 extern void func_87F02684(s32);
 extern s32 func_8620581C(s32, u8 *, u8 *);
 extern void func_87C03B60(u8 *, f32 *, f32 *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 ModelAnim_HasCrossedFrame(u8 *, s16);
 extern void func_800277F0(u16, void *);

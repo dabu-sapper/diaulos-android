@@ -201,7 +201,7 @@ extern void *D_863075D8;
 extern f32 __cosf(f32);
 extern f32 __sinf(f32);
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void *func_87F025B8(void *, void (*)(void));
 //!bug: declared to return a value but never returns one; the caller ignores it.
 
@@ -231,7 +231,7 @@ s32 func_863005B8(void) {
 /* mkdraft:func_863005B8 end */
 
 extern void *func_87F025B8(void *, void (*)(void));
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void * D_863075D8;
 //!bug: declared to return a value but never returns one; the caller ignores it.
@@ -441,7 +441,7 @@ void func_86300FB4(void) {
 }
 
 extern void *func_87F025B8(void *, void (*)(void));
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 ModelAnim_SetAnimation(void *, s32);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
@@ -465,7 +465,7 @@ void *Fragment51_CloneScaledActor(void *arg0) {
 extern s32 ModelAnim_IsFinished(void *);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern s32 ModelAnim_SetAnimation(void *, s32);
 extern void * D_863075D8;
 extern void * D_87F119DC;
@@ -497,7 +497,7 @@ void Fragment51_UpdatePlayerAnimations(void *arg0) {
 
 extern s32 ModelAnim_IsFinished();
 extern s32 ModelAnim_SetAnimation(void *, s32);
-extern void ModelAnim_SetEventTrack();
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void * D_863075D8;
 extern void * D_87F119DC;
 void Fragment51_UpdateResultAnimations(void *arg0) {
@@ -745,7 +745,7 @@ extern void func_80037E3C(void *, s32 (*)(s32, void *), void *);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern u32 func_8003570C();
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern s32 ModelAnim_SetAnimation(void *, s32);
 extern void * func_87F025B8(void *, void (*)(void));
 extern void * D_863075D8;

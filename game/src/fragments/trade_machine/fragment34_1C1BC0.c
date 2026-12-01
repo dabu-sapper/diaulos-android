@@ -100,7 +100,7 @@ s16 func_885047B4(u8 *arg0) {
     return ret;
 }
 
-extern void func_8003F018(void *arg0);
+// PORT: func_8003F018 is declared in port_types.h
 extern void func_8003F114(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 // Fills the four slot records in D_885229B0 (one per player-info entry at D_8850D678) with the

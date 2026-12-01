@@ -12,7 +12,7 @@ void func_80006158(void);
 void func_80008574(void);
 void func_80021ED8(s32);
 void func_80027EE0(u16);
-void func_8003F03C(s32, void*);
+// PORT: func_8003F03C is declared in port_types.h
 u8* func_80047588(s32, s32);
 void func_80047610(void);
 // PORT: func_8004C09C is declared in port_types.h
@@ -195,7 +195,7 @@ extern u8 *D_86A464E0[10]; extern s32 D_86A46510[4]; extern u8 *D_86A46520[10];
 extern u8 *D_86A464D8; extern s32 D_86A464DC; extern u8 *D_86A46508;
 extern void func_87F00688();
 extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void *func_87F025B8(void *, void *);
 extern void StageFade_StartFromOpaque(s32);
 extern Color_RGBA8_u32 D_86A464C0[6];
@@ -222,7 +222,7 @@ extern s32 func_87F08E3C(s32, s32);
 extern void func_87F0AD50(ColorAdjustment *, u8 *, s32, s32);
 extern s32 func_8004E018(void *, s32, s32, ColorAdjustment);
 extern void func_87F06430(u8 *, s32);
-extern void func_8003F018(u8 *);
+// PORT: func_8003F018 is declared in port_types.h
 extern void func_80037E3C(u8 *, void *, s32);
 extern s32 func_87F08DF8(s32, f32, f32, s32);
 extern void func_87F029B8(void *, s32);
@@ -1227,9 +1227,9 @@ void func_86A02A9C(void) {
 }
 
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(void *, s32, s32, s32);
-extern void ModelAnim_SetEventTrack(void *, s32);
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void Audio_PlayDefaultSound(u16);
 extern s32 D_86A0FD10;
 extern s32 D_86A0FD14;
@@ -1565,7 +1565,7 @@ void func_86A03D0C(void) {
 
 extern u8 D_86A2DD40;
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(void *, s32, s32, s32);
 extern s32 D_86A0FD0C;
 extern f32 D_80087E50[];
@@ -1788,7 +1788,7 @@ extern unk_D_86A443F0 D_86A443F0;
 extern u8 D_86A40FA0;
 extern void func_86A0B6F8(f32, f32, f32);
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(void *, s32, s32, s32);
 extern s32 func_86A04C04(s32);
 
@@ -3451,7 +3451,7 @@ void func_86A0B66C(void) {
 }
 
 extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void * func_87F025B8(void *, void *);
 void func_86A0B6F8(f32 arg0, f32 arg1, f32 arg2) {
     u8 *temp_v0;
@@ -3483,7 +3483,7 @@ void func_86A0B7A0(void)
 }
 
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_86A0B7A0(void);
 void func_86A0B7F0(s32 arg0) {
@@ -3556,7 +3556,7 @@ void func_86A0B98C(void) {
 }
 
 extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void * func_87F025B8(void *, void *);
 void func_86A0BA80(s32 arg0) {
     u8 *obj;

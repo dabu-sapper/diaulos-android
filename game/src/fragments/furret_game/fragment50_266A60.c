@@ -127,7 +127,7 @@ void func_86200344(s32 arg0, s32 arg1) {
 
 extern void func_87F0277C(void *);
 extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void * func_87F025B8(void *, void *);
 extern void * D_8620E198;
 void SceneMotion_CreateThreeModels(void) {
@@ -473,7 +473,7 @@ void func_862014B8(s32 arg0, s32 arg1) {
 }
 
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(void *, s32, s32, s32);
 extern void * D_8620E198;
 s32 func_8620157C(s32 arg0) {
@@ -708,7 +708,7 @@ void func_86201DE4(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_86201E70 begin */
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(void *, s32, s32, s32);
 extern void *D_8620E198;
 

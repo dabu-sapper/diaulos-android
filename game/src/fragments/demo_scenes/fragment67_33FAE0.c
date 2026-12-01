@@ -16,9 +16,9 @@ void func_82902FE0(f32 *arg0, f32 *arg1, s16 arg2) {
 // layout as the Rec28_82912DB8 typedef already in the file.
 extern Rec28_82912DB8 D_82912DB8[];
 
-extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
+// PORT: Vec3f_SetComponentsDuplicate is declared in 229E0.h
 extern void func_82902FE0(f32 *, f32 *, s16);
-extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s32);
+// PORT: Camera_ComputeEyeFromAngles is declared in 229E0.h
 
 // Publish the camera/floor state of the current stage into D_82919C38: the four
 // scale/offset floats from D_82919CE0, the position from func_82902FE0 offset by
@@ -68,8 +68,8 @@ void func_829031F4(void *arg0) {
 }
 
 extern void PokeIcon_InitResourceArchives(void);
-extern void func_8003F018(s32);
-extern s32 PokeIcon_AllocLoadContext(s32);
+// PORT: func_8003F018 is declared in 229E0.h
+// PORT: PokeIcon_AllocLoadContext is declared in 229E0.h
 void func_8290325C(void *arg0) {
     PokeIcon_InitResourceArchives();
     func_8003F018((s32)((u8 *)arg0 + 4));
@@ -78,19 +78,19 @@ void func_8290325C(void *arg0) {
 
 /* mkdraft:func_82903298 begin */
 extern u16 Pokemon_GetDisplaySpecies(u8 *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern s32 func_8006456C(u16);
-extern void func_800428F8(s32);
-extern void func_8003F114(void *, s32, s32, s32);
-extern void SceneObject_SetModelVariant(void *, s16, u16);
-extern void ModelAnim_SetResourceAnimation(s32, void *, s32);
-extern void Vec3s_SetComponents(void *, s16, s16, s16);
-extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
+// PORT: func_800428F8 is declared in 229E0.h
+// PORT: func_8003F114 is declared in 229E0.h
+// PORT: SceneObject_SetModelVariant is declared in 229E0.h
+// PORT: ModelAnim_SetResourceAnimation is declared in 229E0.h
+// PORT: Vec3s_SetComponents is declared in 229E0.h
+// PORT: Vec3f_SetComponentsDuplicate is declared in 229E0.h
 // Four-byte color adjustment word func_8003F5AC writes through its first argument and
 // func_80041FD0 reads by value.
 //@include/229E0.h
 extern void func_8003F5AC(Func80041FA0State *, u8 *);
-extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
+// PORT: func_80041FD0 is declared in 229E0.h
 // Row of the table D_82919C14 points at, selected by the mode byte at arg0+0x1070; 0x58 bytes
 // per row. D_82919C18 receives the address of the Pokemon record at row offset 8.
 
@@ -160,8 +160,8 @@ void func_829034D8(void) {
     func_82903058(D_82918990, 0);
 }
 
-extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
-extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s32);
+// PORT: Vec3f_SetComponentsDuplicate is declared in 229E0.h
+// PORT: Camera_ComputeEyeFromAngles is declared in 229E0.h
 void func_8290351C(void) {
     Vec3f_SetComponentsDuplicate((u8 *)D_82919C38 + 0xB4, D_82912098, D_8291209C, D_829120A0);
     *(f32 *)((u8 *)D_82919C38 + 0x2C) = 30.0f;
@@ -171,8 +171,8 @@ void func_8290351C(void) {
     Camera_ComputeEyeFromAngles((u8 *)D_82919C38 + 0xB4, (u8 *)D_82919C38 + 0xA8, D_82919D34, D_82919D2E, D_82919D30);
 }
 
-extern void func_8003F114(void *, s32, s32, s32);
-extern void Vec3s_SetComponents(void *, s16, s16, s16);
+// PORT: func_8003F114 is declared in 229E0.h
+// PORT: Vec3s_SetComponents is declared in 229E0.h
 void func_829035C4(u8 *arg0) {
     D_82919A08 = arg0 + 0x34C;
     func_8003F018((s32)D_82919A08);
@@ -425,7 +425,7 @@ void func_82904160(void) {
 
 extern void BgStage_DrawFrame(void);
 extern void GeoRender_AdvanceFrameCounter(void);
-extern void Geo_RenderRootNode(s32);
+// PORT: Geo_RenderRootNode is declared in 229E0.h
 extern void func_82907274(s32);
 extern void func_80008648(void);
 void func_82904208(void) {
@@ -475,7 +475,7 @@ void func_8290430C(u8 *arg0) {
 /* mkdraft:func_8290430C end */
 
 /* mkdraft:func_829043B4 begin */
-extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
+// PORT: func_80037120 is declared in 229E0.h
 extern f32 Math_StepToF(f32, f32, f32, f32);
 
 // Per-frame update of the D_82919C38 record. Captures 0xAC with a 6.0 floor into
@@ -523,32 +523,7 @@ void func_829043B4(u8 *arg0) {
 void func_82904554(void) {
 }
 
-typedef struct S1_unk_D_86002F58_004_000 {
-    /* 0x000 */ S1_unk_D_86002F58_004_000_000 unk_000;
-    /* 0x018 */ s16 animType; // Model_InitDisplayObject's arg1
-    /* 0x01A */ s16 modelId; // Model_InitDisplayObject's arg2; a species id in most battle-scene consumers
-    /* 0x01C */ u8 textureMode; // Model_SetMaterialTextureMode
-    /* 0x01D */ u8 materialAlpha; // Model_SetMaterialAlpha
-    /* 0x01E */ Vec3s unk_01E;			//	total Rotation
-    /* 0x024 */ Vec3f unk_024;			//	global Position
-    /* 0x030 */ Vec3f unk_030;			//	scale
-    /* 0x03C */ S1_Color_RGBA8_u32 unk_03C;
-    /* 0x040 */ S1_unk_D_86002F58_004_000_040 unk_040;
-    /* 0x054 */ S1_unk_D_86002F58_004_000_054 unk_054;
-    /* 0x060 */ MtxF unk_060;
-    /* 0x0A0 */ S1_Color_RGBA8_u32 unk_0A0;    //  vertex color ?
-    /* 0x0A4 */ char unk0A4[2];
-    /* 0x0A6 */ u8 poolIndex; // stable index into the shared displayObjectPool; GeoRender_RecordAnchorPosition/etc.
-    /* 0x0A7 */ u8 anchorCount; // GeoRender_RecordAnchorPosition/FindAnchorPosition; caps at 0xC (12)
-    /* 0x0A8 */ S1_unk_D_86002F58_004_000_0A8 anchors[1]; // declared size undersells - indexed up to anchorCount (max 12)
-    /* 0x0B8 */ char unk0B8[0x24];
-    /* 0x0DC */ Vec3f unk_0DC;
-    /* 0x0E0 */ char unk0E0[0x4];
-    /* 0x0EC */ Vec3f unk_0EC;
-    /* 0x0F8 */ char unk0F8[0x4];
-    /* 0x0FC */ Vec3f unk_0FC;
-    /* 0x108 */ char unk108[0x60];
-} S1_unk_D_86002F58_004_000;
+// PORT: S1_unk_D_86002F58_004_000 is defined in 229E0.h
 s32 Intro_StepRotationOvershoot(S1_unk_D_86002F58_004_000* arg0, s16 arg1, s16 arg2) {
     if (arg1 > 0) {
         arg0->unk_01E.y -= arg1;

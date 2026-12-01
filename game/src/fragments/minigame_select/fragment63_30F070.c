@@ -53,7 +53,7 @@ void func_87E0B834(void *arg0) {
 
 /* mkdraft:func_87E0B884 begin */
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_87E0C6CC();
 extern void func_87F0ADE0(void *, u32);
 extern u8 *func_87F0AEC0(void *, void *, s32, s32, s32, void *, u8 *);

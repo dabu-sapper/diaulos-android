@@ -259,7 +259,7 @@ extern void func_87F029B8(s32, u8);
 extern void func_87F02CB0(s32, s32);
 extern void func_86002470(s32, s32, s32);
 extern void func_86001A60(s32, s32);
-extern void func_8003F018(s32);
+// PORT: func_8003F018 is declared in port_types.h
 extern s32 func_80071ADC(s32, s32);
 extern void func_8003F114(s32, s32, s32, s32);
 extern void func_86007648(s32, s32);

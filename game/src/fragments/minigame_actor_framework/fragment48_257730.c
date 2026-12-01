@@ -188,7 +188,7 @@ void func_87C01A90(u8 *arg0) {
 
 /* mkdraft:func_87C01CBC begin */
 extern void ModelAnim_SetAnimation(void *, s32); /* alias of ModelAnim_SetAnimation */
-extern void ModelAnim_SetEventTrack(void *, s32); /* alias of ModelAnim_SetEventTrack */
+/* PORT: ModelAnim_SetEventTrack is declared in port_types.h */ /* alias of ModelAnim_SetEventTrack */
 
 
 void func_87C01CBC(u8 *player) {

@@ -48,7 +48,7 @@ s32 func_82400584(s32 arg0, u8 *arg1) {
 
 extern unk_D_82407458 *D_82407458;
 extern void func_8003F114(void *arg0, s16 arg1, s16 arg2, void *arg3);
-extern void func_8003F1DC(void *arg0);
+// PORT: func_8003F1DC is declared in port_types.h
 extern s32 func_80071ADC(u8 *arg0, s32 arg1);
 
 

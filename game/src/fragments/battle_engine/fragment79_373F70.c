@@ -56,7 +56,7 @@ u8 *func_841047AC(void) {
     return entry;
 }
 
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 
 void func_84104818(u8 *arg0) {
     s32 i;

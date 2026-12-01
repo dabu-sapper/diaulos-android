@@ -385,8 +385,8 @@ void func_8003EE20(s32 *arg0, s32 arg1, s32 arg2) {
 
 void ModelAnim_ClearEventTrack(u8 *arg0) { *(s16 *)(arg0 + 0x54) = -1; *(s32 *)(arg0 + 0x58) = 0; }
 
-s16 ModelAnim_BindEventTrack(S1_unk_D_86002F58_004_000* arg0, s16 arg1, s32 arg2) {
-    S1_unk_D_86002F58_004_000_054_004* temp_v0 = func_80003240(arg2);
+s16 ModelAnim_BindEventTrack(S1_unk_D_86002F58_004_000* arg0, s16 arg1, uintptr_t arg2) { // PORT: arg2 is an address (was s32)
+    S1_unk_D_86002F58_004_000_054_004* temp_v0 = (S1_unk_D_86002F58_004_000_054_004 *)func_80003240(arg2);
     S1_unk_D_86002F58_004_000_054* ptr = &arg0->unk_054;
 
     if ((temp_v0 != ptr->unk_04) || (arg1 != ptr->unk_00)) {

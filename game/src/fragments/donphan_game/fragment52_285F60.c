@@ -81,7 +81,7 @@ void func_86407CE0(s32 kind, F52Node* node) {
 
 extern F52Item* func_87F025B8(F52Group*, void*);
 extern void func_80037E3C(void*, void (*)(s32, F52Node*), void*);
-extern void func_8003F1DC(void*);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(void*, s16, s16, void*);
 
 void func_86407D58(void* argument) {

@@ -159,14 +159,14 @@ extern s32 process_geo_layout(s32, void *);
 extern void func_8FA005A0(f32, void *);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void PokeIcon_InitResourceArchives(void);
-extern void func_8003F018(void *);
+// PORT: func_8003F018 is declared in port_types.h
 extern s32 PokeIcon_AllocLoadContext(s32);
-extern void func_80041FA0(s32, u16, F75Arg4);
-extern void func_800428F8(s32);
-extern void func_8003F1DC(s32);
+// PORT: func_80041FA0 is declared in port_types.h
+// PORT: func_800428F8 is declared in port_types.h
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(s32, s32, s16, s32);
-extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
-extern void ModelAnim_SetEventTrack(s32, s32);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void func_800476A0(void *, s32);
 extern void func_800476FC(void *, s32);
 extern F75Arg4 D_8FA02040;
@@ -224,7 +224,7 @@ void func_8FA00724(void) {
         *(f32 *)(D_8FA02010 + 0x28) = 0.0f;
         *(f32 *)(D_8FA02010 + 0x2C) = 0.0f;
         D_8FA02014 = D_8FA01D30[i] = PokeIcon_AllocLoadContext(1);
-        func_80041FA0(D_8FA02014, D_8FA02034, D_8FA02040);
+        func_80041FA0(D_8FA02014, D_8FA02034, (Func80041FA0State){ .word = D_8FA02040.w }); // PORT: the same word
         func_800428F8(D_8FA02014);
         D_8FA02038 = 0;
         // Reading D_8FA02038 back raises its uopt priority so its address gets s3.
@@ -308,7 +308,7 @@ extern void BgStage_DrawFrame(void);
 extern void func_8006D2C0(void);
 extern s32 func_80008648(void);
 extern void Geo_RenderRootNode(s32);
-extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 extern void GeoRender_AdvanceFrameCounter(void);
 extern s32 ModelAnim_IsFinished(void *);
 extern void func_8FA00020(s16, s16, s16, s16);

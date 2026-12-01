@@ -242,7 +242,7 @@ extern s32 func_80001FF0(void);
 extern u32 func_8003570C(void);
 extern void func_80037E3C(void *, void *, void *);
 extern void func_8003F114(u8 *, s32, s32, s32);
-extern void func_8003F1DC(u8 *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern u8 *func_87F025B8(void *, void *);
 extern u8 *D_86416C00;
 void func_86400804(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, s32 arg7) {
@@ -446,7 +446,7 @@ void func_86400DDC(s32 arg0, s32 arg1)
 
 extern u8 *D_86416C00;
 extern u8 *func_87F025B8(void *, void *);
-extern void func_8003F1DC(u8 *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s32, s32, s32);
 void func_864012A0(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
     u8 *object;
@@ -2045,7 +2045,7 @@ void func_86405778(void) {
 /* mkdraft:func_864057E0 begin */
 extern u32 func_8003570C(void);
 extern u8 *func_87F025B8(void *, void *);
-extern void func_8003F1DC(u8 *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s32, s32, s32);
 extern void func_86407D58(u8 *, u8 *);
 extern void func_8640912C(u8 *, u8 *);
@@ -2146,11 +2146,11 @@ void func_864057E0(void) {
 }
 /* mkdraft:func_864057E0 end */
 
-extern void func_8003F03C(void *, void *);
-extern void func_8003F018(void *);
+// PORT: func_8003F03C is declared in port_types.h
+// PORT: func_8003F018 is declared in port_types.h
 extern u8 D_86409C70[];
 extern void func_8003F114(u8 *, s32, s32, s32);
-extern void func_8003F1DC(u8 *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern u8 * D_86416C00;
 // The three 0.37f stores are separate literals: the ROM holds three 0.37f words at
 // 0x86409B78-0x86409B80 even though the compiled code loads only one of them.

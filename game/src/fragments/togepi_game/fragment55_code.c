@@ -1220,7 +1220,7 @@ void func_867035A8(void) {
 
 extern Stage55Slot D_8670C980[4][60];
 extern Row86706A30 D_86711760[4][60];
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 
 
 void func_867036B4(s32 arg0) {
@@ -1504,7 +1504,7 @@ void Stage55_UpdateModelSounds(s32 arg0) {
 typedef struct Stage55FadeModel Stage55FadeModel;
 extern Stage55FadeModel D_86710668[];
 extern State86703DF4 D_86728408[];
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 void Stage55_UpdateModelFade(s32 arg0) {
 
     if (((Stage55FadeState *)D_86728408)[arg0].mode == 1) {
@@ -1546,7 +1546,7 @@ extern f32 D_8670BE70;
 extern s32 D_8670BE78;
 extern f32 D_8670B350;
 extern f32 D_8670B354;
-extern void ModelAnim_SetEventTrack(void *, s32);
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void func_80027774(u16, s32);
 extern void func_87F0CA58(void);
 extern void func_87F0C930(void *);
@@ -2495,8 +2495,8 @@ extern void func_87F03700(void *, s32);
 extern s32 func_87F08E3C(s32, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
 extern void func_87F0D48C(void *, void *, void *);
-extern void func_8003F03C(void *, void *);
-extern void ModelAnim_SetEventTrack(void *, s32);
+// PORT: func_8003F03C is declared in port_types.h
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void func_8003EF60(void *);
 extern void func_80037E3C(void *, void *, s32);
 extern void func_86702B28(void);
@@ -3036,7 +3036,7 @@ extern void ModelAnim_SetFrame(u8 *, s16);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern s32 ModelAnim_SetAnimation(void *, s32);
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_87F03B8C(u8 *);
 extern void func_87F06430(void *, s32);
 
@@ -3074,7 +3074,7 @@ extern Row86706A30 D_86710C20[];
 extern State86703DF4 D_86728408[];
 extern s32 StageContext_GetFadeMode(void);
 extern s32 StageFade_StartFromOpaque(s32);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
 extern void ModelAnim_SetFrame(u8 *, s16);
@@ -3557,7 +3557,7 @@ extern State86703DF4 D_86728408[];
 extern Row86706A30 D_86710C20[];
 extern Row86706A30 D_86711760[4][60];
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern s32 ModelAnim_SetAnimation(void *, s32);
 extern s32 ModelAnim_IsFinished(void *);
 
@@ -3708,7 +3708,7 @@ extern f32 D_8670BE7C;
 extern s16 D_8670BE80;
 extern s16 D_8670BE84;
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 
 #define ST(type, off) (*(type *)((u8 *)&D_8670BB48 + (off)))
 
@@ -3798,7 +3798,7 @@ void func_8670A07C(void) {
 extern f32 D_8670BE7C;
 extern s16 D_8670BE80;
 extern s16 D_8670BE84;
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 
 void func_8670A404(void) {
     f32 *var_v0 = (f32 *)&D_8670BB48;
@@ -3939,7 +3939,7 @@ extern void func_800086A4(s32);
 extern void func_80064D28(void);
 extern s32 func_8670A4D4(s32);
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern f32 D_8670BE7C;
 extern s16 D_8670BE80;
 extern s16 D_8670BE84;

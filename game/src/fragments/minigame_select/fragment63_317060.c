@@ -100,7 +100,7 @@ void func_87E13924(void *arg0, s32 arg1) {
 }
 
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(void *, s32, s32, s32);
 void *func_87E13C94(u8 *arg0) {
     u8 *obj;
@@ -163,7 +163,7 @@ void func_87E13E04(void) {
 
 /* mkdraft:func_87E13F84 begin */
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
+// PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(void *, s32, s32, s32);
 extern u32 func_8003570C(void);
 
@@ -263,11 +263,11 @@ void func_87E14458(void) {
 extern u16 Pokemon_GetDisplaySpecies(u8 *);
 extern ColorAdjustment func_8003F5AC(u8 *);
 extern s32 func_8006456C(s32);
-extern void func_80041FA0(u8 *, u16, ColorAdjustment);
-extern s32 func_80041FD0(u8 *, u16, ColorAdjustment, s32);
-extern void func_800428F8(u8 *);
-extern void ModelAnim_SetResourceAnimation(u8 *, u8 *, s32);
-extern void ModelAnim_SetEventTrack(void *, s32);
+// PORT: func_80041FA0 is declared in port_types.h
+// PORT: func_80041FD0 is declared in port_types.h
+// PORT: func_800428F8 is declared in port_types.h
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void func_8003F114(void *, s32, s32, s32);
 void func_87E14480(u8 *resource, Fragment63MonSlot *slot, u8 *model, s32 arg3, s32 arg4) {
     u8 *mon = slot->mon + 4;
@@ -277,10 +277,10 @@ void func_87E14480(u8 *resource, Fragment63MonSlot *slot, u8 *model, s32 arg3, s
         return;
     }
     if (*(s8 *)slot->mon == 0) {
-        func_80041FA0(resource, Pokemon_GetDisplaySpecies(mon), slot->adjustment);
+        func_80041FA0(resource, Pokemon_GetDisplaySpecies(mon), (Func80041FA0State){ .word = slot->adjustment.raw }); // PORT: the same word
     } else {
         species = Pokemon_GetDisplaySpecies(mon);
-        func_80041FD0(resource, species, func_8003F5AC(mon), func_8006456C(*(u16 *)(mon + 0x16)));
+        func_80041FD0(resource, species, (Func80041FA0State){ .word = func_8003F5AC(mon).raw }, func_8006456C(*(u16 *)(mon + 0x16))); // PORT: the same word
     }
     func_800428F8(resource);
     func_8003F114(model, 0, 0, **(s32 **)(*(u8 **)(resource + 0x38) + 8));
@@ -377,8 +377,8 @@ s32 func_87E146DC(void *arg0, s32 arg1, s32 arg2) {
 
 extern s32 ModelAnim_IsFinished(void *);
 extern void ModelAnim_SetFrame(void *, s32);
-extern void ModelAnim_SetResourceAnimation(u8 *, u8 *, s32);
-extern void ModelAnim_SetEventTrack(void *, s32);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void * D_87F119DC;
 void func_87E14898(void *arg0) {
     s32 anim;
@@ -403,7 +403,7 @@ void func_87E14898(void *arg0) {
 
 extern s32 ModelAnim_IsEventTrackDone(u8 *);
 extern u32 func_8003570C(void);
-extern void ModelAnim_SetEventTrack(void *, s32);
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
 void func_87E14984(void *arg0) {
     s32 sp1C;
     s32 sp18;
