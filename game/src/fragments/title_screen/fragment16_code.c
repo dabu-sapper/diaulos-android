@@ -163,22 +163,25 @@ void func_820006B8(void) {
     }
 }
 
-static Fragment16FadeState sFadeState;
+// PORT: the PRESS START blink state (D_82001EA0 on the N64). The decomp's static and the D_82001EA0..D_82001EAA
+// accesses are one object at one address there; here the C object owns it and every access goes through it (the
+// lifted D_82001EA0 was a second, never-written copy, so PRESS START never drew).
+Fragment16FadeState sFadeState;
 extern s32 func_800061EC(void);
 
 
 s32 func_8200070C(void) {
     Fragment16FadeState *fade = &sFadeState;
 
-    _bzero(&D_82001EA0, 0xC);
+    _bzero(&sFadeState, sizeof(sFadeState)); // PORT: was D_82001EA0, 0xC
     fade->mode = 0;
     fade->counter = 0;
     fade->alpha = 0;
-    D_82001EA8 = 0x140;
+    fade->x = 0x140; // PORT: was D_82001EA8
     if (func_8003514C() == 0) {
-        D_82001EAA = 0x178;
+        fade->y = 0x178; // PORT: was D_82001EAA
     } else {
-        D_82001EAA = 0x141;
+        fade->y = 0x141;
     }
     if (func_800061EC()) {
         fade->flags |= 1;
@@ -267,18 +270,17 @@ void func_82000794(void) {
     }
 }
 
-extern Fragment16Fade D_82001EA4;
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 extern u8 D_80094E38[];
 extern Gfx *D_800D0510;
 void Fragment16_DrawFadingOverlay(void) {
     void *texture; // PORT: a pointer (was 32-bit)
-    if (D_82001EA0 != 0 && D_82001EA4.alpha > 0) {
+    if (sFadeState.mode != 0 && sFadeState.alpha > 0) { // PORT: was D_82001EA0, D_82001EA4.alpha
         gSPDisplayList(D_800D0510++, D_80094E38);
-        gDPSetEnvColor(D_800D0510++, 255, 255, 255, D_82001EA6);
+        gDPSetEnvColor(D_800D0510++, 255, 255, 255, sFadeState.alpha);
         texture = func_8004C990(0x13D, 0);
-        func_8004D19C(D_82001EA8, D_82001EAA, texture, 1, 0);
+        func_8004D19C(sFadeState.x, sFadeState.y, texture, 1, 0);
     }
 }
 

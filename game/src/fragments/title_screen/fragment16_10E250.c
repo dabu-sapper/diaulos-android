@@ -283,7 +283,7 @@ s32 Fragment16_HandleListInput(void) {
     s32 result = 0;
     s32 previousSelection;
 
-    if ((D_82001EA2 & 2) || D_82001EC4 != 0) {
+    if ((sFadeState.flags & 2) || D_82001EC4 != 0) { // PORT: was D_82001EA2
         if (D_82001EC4 != 0) {
             previousSelection = D_82001EAC;
             if ((D_80087200->buttonsRepeat) & 0x800) {
@@ -394,7 +394,7 @@ s32 func_8200182C(s32 arg0) {
             }
             break;
         case 3:
-            if (D_82001EA0 == 5) {
+            if (sFadeState.mode == 5) { // PORT: was D_82001EA0
                 var_s0 = 5;
                 StageContext_SetClearColor(1);
                 StageFade_StartFromTransparent(5);

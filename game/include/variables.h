@@ -895,11 +895,7 @@ extern s16 D_82001D58;
 extern s16 D_82001D5C;
 extern s16 D_82001D6C;
 extern u8 D_82001E70[];
-extern s16 D_82001EA0;
-extern u16 D_82001EA2;
-extern s16 D_82001EA6;
-extern s16 D_82001EA8;
-extern s16 D_82001EAA;
+// PORT: D_82001EA0..D_82001EAA are sFadeState (fragment16.h)
 extern s32 D_82001EAC;
 extern u8 D_82001EB8;
 extern s16 D_82001EBC;
