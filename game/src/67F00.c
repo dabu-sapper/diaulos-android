@@ -1,17 +1,12 @@
 #include "global.h"
+#include "67F00.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 func_8006A400(s32);
 
 
 
-#ifdef VERSION_US
-extern u8 D_83500000[];
 extern u8 D_87F00000[];
-extern u8 fragment1_ROM_START[];
-extern u8 fragment2_ROM_START[];
-extern u8 fragment64_ROM_START[];
-extern u8 fragment65_ROM_START[];
 void Audio_ResetModeSelector(void);
 void Audio_SetModeBlocking(s32, s32, s32); // the declaration this file uses below
 void Fragment_Load(s32, void *, void *);
@@ -22,11 +17,6 @@ s32 func_8006A424(void);
 s32 func_8006CBB8(s32 arg0);
 // PORT: main_pool_alloc is declared in main_pool.h
 
-typedef struct unk_func_80067300 {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-} unk_func_80067300;
 
 s32 func_80067300(u8 *arg0) {
     s32 pad1; // FAKE: unreferenced stack slot 0x34; diff score 64 without it (42 without both pads).
@@ -71,7 +61,6 @@ s32 func_80067300(u8 *arg0) {
 }
 
 struct Func800675A0Source;
-typedef struct { s32 words[24]; } Func80067454Copy;
 void func_80067454(struct Func800675A0Source *arg0, void *arg1) {
     Func80067454Copy *dst;
     Func80067454Copy *src;
@@ -84,23 +73,6 @@ void func_80067454(struct Func800675A0Source *arg0, void *arg1) {
     ((u8 *)arg0)[0x240] = 0;
 }
 
-typedef struct Func800675A0Record {
-    s32 words[24];
-} Func800675A0Record;
-
-typedef struct Func800675A0Source {
-    Func800675A0Record records[6];
-    u8 pad240[4];
-    s8 index;
-    s8 value245;
-    u8 value246;
-} Func800675A0Source;
-
-typedef struct Func800675A0Dest {
-    u16 value0;
-    s16 value2;
-    Func800675A0Record record;
-} Func800675A0Dest;
 
 void func_800675A0(Func800675A0Dest *arg0, Func800675A0Source *arg1) {
     arg0->value0 = arg1->value246;
@@ -110,18 +82,10 @@ void func_800675A0(Func800675A0Dest *arg0, Func800675A0Source *arg1) {
 
 extern u8 D_81600000[];
 extern u8 D_81800000[];
-extern u8 D_81A00000[];
-extern u8 D_82F00000[];
-extern u8 D_83300000[];
 extern u8 fragment11_ROM_START[];
 extern u8 fragment12_ROM_START[];
-extern u8 fragment3_ROM_START[];
 extern u8 fragment4_ROM_START[];
 extern u8 fragment5_ROM_START[];
-extern u8 fragment8_ROM_START[];
-extern u8 fragment9_ROM_START[];
-extern u8 fragment57_ROM_START[];
-extern u8 fragment58_ROM_START[];
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void Audio_SetModeBlocking(s32, s32, s32);
@@ -333,47 +297,11 @@ s32 func_80067B48(s32 arg0) {
     return result;
 }
 
-typedef struct SceneConfig67B8C {
-    s32 words[4];
-} SceneConfig67B8C;
-
-typedef struct SceneContext67B8C {
-    u8 unk_00[0x24];
-    u8 *unk_24;
-    u8 unk_28[4];
-    void *unk_2C;
-} SceneContext67B8C;
-
-typedef struct UnkCAE0 {
-    u8 unk_00[8];
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-} UnkCAE0;
 
 extern SceneConfig67B8C D_8009DF10;
-extern u8 D_81100000[];
-extern u8 D_81300000[];
-extern u8 D_81400000[];
-extern u8 D_81700000[];
-extern u8 D_82500000[];
-extern u8 D_82600000[];
-extern u8 D_84100000[];
-extern u8 D_84200000[];
-extern u8 fragment13_ROM_START[];
-extern u8 fragment14_ROM_START[];
 extern u8 fragment15_ROM_START[];
-extern u8 fragment18_ROM_START[];
-extern u8 fragment19_ROM_START[];
-extern u8 fragment20_ROM_START[];
-extern u8 fragment21_ROM_START[];
 extern u8 fragment22_ROM_START[];
 extern u8 fragment27_ROM_START[];
-extern u8 fragment28_ROM_START[];
-extern u8 fragment79_ROM_START[];
-extern u8 fragment80_ROM_START[];
-extern u8 fragment81_ROM_START[];
 
 SceneContext67B8C *func_8006A160(s32, void *, void *);
 void func_8006A444(s32);
@@ -620,4 +548,3 @@ void func_80067B8C(void) {
     }
 }
 
-#endif

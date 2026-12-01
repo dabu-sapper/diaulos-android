@@ -1,3 +1,4 @@
+#include "33A40.h"
 // include/229E0.h declares these four audio register wrappers with s32 formals
 // (a spelling that exists so the `s32 *p = &arg0;` masks in src/340C0.c compile).
 // The retail wrappers take u8: func_800333CC's switch passes a u8 local and the
@@ -14,7 +15,6 @@
 #undef func_80033864
 #undef func_8003386C
 
-#ifdef VERSION_US
 
 void func_80032E40(u8 arg0) {
     u8 *p = &D_800D2B78 + (arg0 * 3 * 4 * 5);
@@ -103,12 +103,10 @@ void func_80033188(void) {
  void func_800331C8(void) { D_800D2B41 = 0; }
 
 /* mkdraft:func_800331D4 begin */
-void func_800333CC(u8 arg0);
 
 // D_800D2B78 holds eight 0x3C-byte GbAudioStreamRecord entries; the record
 // checks below address them through this base.
 #define REC(i) (((GbAudioStreamRecord *)&D_800D2B78)[i])
-
 
 
 void func_800331D4(void) {
@@ -171,7 +169,6 @@ extern void func_8003386C(u8 arg0);
 // what the top of this file does. No other function in this file calls them.
 
 
-
 void func_800333CC(u8 arg0) {
     u8 v;
     v = arg0 & 7;
@@ -194,4 +191,3 @@ void GbAudio_UpdateChannelIfEnabled(u8 channel) {
     }
 }
 
-#endif

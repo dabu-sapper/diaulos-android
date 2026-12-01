@@ -1,6 +1,6 @@
 #include "229E0.h"
+#include "3D630.h"
 
-#ifdef VERSION_US
 
 void func_8003CA30(Gfx* arg0, S1_arg1_func_81407874_014_000_010* arg1) {
     gDPSetCombine(arg0++,
@@ -263,7 +263,7 @@ void GeoRender_SetMaterialParams(S1_Color_RGBA8_u32 color, u8 level, u32 flags) 
     D_801261B0.unknown02 = flags;
 }
 
-void GeoRender_SetMaterialTexture(s32 arg0, CandidateColor arg1, void *arg2, void *arg3, s32 arg4) {
+void GeoRender_SetMaterialTexture(s32 arg0, Color_RGBA8_u32 arg1, void *arg2, void *arg3, s32 arg4) {
     D_801261B0.mode = arg0;
     D_801261B0.primitiveColor.rgba = arg1.rgba;
     D_801261B0.texture = arg2;
@@ -337,4 +337,3 @@ void GeoRender_FlushMaterialSlots(void) {
     D_800949A0 = 0;
 }
 
-#endif

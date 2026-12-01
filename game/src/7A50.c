@@ -1,21 +1,7 @@
 #include "global.h"
+#include "7A50.h"
 
 
-#ifdef VERSION_US
-typedef struct S1_unk_D_800A7440 {
-	/* 0x00 */ s16 x1;
-	/* 0x02 */ s16 y1;
-	/* 0x04 */ s16 x2;
-	/* 0x06 */ s16 y2;
-} S1_unk_D_800A7440;
-typedef struct S1_unk_D_80068BB0 {
-	/* 0x00 */ u16 fmt;
-	/* 0x02 */ u16 size;
-	/* 0x04 */ u16 width;
-	/* 0x06 */ u16 height;
-	/* 0x08 */ u8* img_p;
-	/* 0x0C */ struct S1_unk_D_80068BB0* depth_p;
-} S1_unk_D_80068BB0;
 S1_unk_D_800A7440* GfxRect_SetBounds(S1_unk_D_800A7440* arg0, s16 x1, s16 y1, s16 x2, s16 y2) {
     if (x2 >= x1) {
         arg0->x1 = x1;
@@ -63,7 +49,6 @@ void Gfx_SetScissorRect(Gfx **displayList, s16 x, s16 y, s16 width, s16 height) 
 
 void Gfx_ApplyScissorRect(void **arg0) { Gfx *cmd; if (D_80087220 != 0) { cmd = *(Gfx **)arg0; gDPPipeSync(cmd++); gDPSetScissor(cmd++, G_SC_NON_INTERLACE, D_800D0530.x1, D_800D0530.y2, D_800D0530.y1 + 1, D_800D0530.x2 + 1); *arg0 = cmd; } }
 
-typedef struct { u16 fmt; u16 size; u16 width; u16 height; u8 *img_p; void *depth_p; } GfxImage;
 void GfxImage_Initialize(GfxImage *arg0, s32 fmt, s32 size, s32 width, s32 height, uintptr_t img_p) { // PORT: img_p is a host address (was u32)
     arg0->fmt = fmt; arg0->size = size; arg0->width = width; arg0->height = height; arg0->img_p = (u8 *)((img_p + 0x3F) & ~0x3F); arg0->depth_p = NULL; }
 
@@ -135,4 +120,3 @@ void GfxImage_ClearDepthRectangle(Gfx **displayList, s32 x, s32 y, s32 width, s3
 void GfxImage_FillCurrent(void *arg0, u16 arg1) {
     GfxImage_FillRectangle(arg0, 0, 0, (s32) (*(u16 *)((u8 *)(D_80087220) + (4))), (s32) (*(u16 *)((u8 *)(D_80087220) + (6))), (arg1 << 0x10) | arg1);
 }
-#endif

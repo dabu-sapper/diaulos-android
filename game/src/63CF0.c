@@ -1,7 +1,7 @@
 #include "global.h"
+#include "63CF0.h"
 
 
-#ifdef VERSION_US
 const u32 D_800A5090[1] = { 0 };
 
 s32 Type_IdToChartIndex(u8 arg0) {
@@ -87,7 +87,6 @@ s32 Type_ChartIndexToId(s32 arg0) {
     return 0;
 }
 // PORT: func_8004C874 is declared in port_types.h
-extern u8 D_80097FD8[];
 s32 func_80063270(u8 arg0) {
     void *result; // PORT: a pointer (was 32-bit)
     if (arg0 < 0x1C) {
@@ -99,7 +98,6 @@ s32 func_80063270(u8 arg0) {
     return (s32)D_800A5090;
 }
 
-extern u8 D_80097E90[];
 
 u8 func_800632CC(s32 *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     u16 result = 10;
@@ -140,7 +138,6 @@ u8 func_800632CC(s32 *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     return result;
 }
 
-extern u8 D_80097E90[];
 u8 func_80063454(u8 arg0, u8 arg1, u8 arg2, s32 arg3) {
     u16 result = 10;
     u8 *entry = D_80097E90;
@@ -160,7 +157,6 @@ u8 func_80063454(u8 arg0, u8 arg1, u8 arg2, s32 arg3) {
     return result;
 }
 
-extern u8 D_80097E90[];
 u8 func_80063550(u8 arg0, u8 arg1) {
     u8 *entry;
     entry = D_80097E90;
@@ -175,4 +171,3 @@ u8 func_80063550(u8 arg0, u8 arg1) {
     }
     return 0xA;
 }
-#endif

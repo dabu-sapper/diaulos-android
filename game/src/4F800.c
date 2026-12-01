@@ -1,10 +1,8 @@
 #include "global.h"
+#include "4F800.h"
 
 
-#ifdef VERSION_US
 extern s32 D_80128120;
-extern u8 D_80128128[];
-typedef struct Pair4EC00G { u8 bytes[4]; } Pair4EC00G;
 void func_8004EC00(s32 arg0, s32 arg1) {
     s32 index;
     Pair4EC00G *entry;
@@ -20,13 +18,9 @@ void func_8004EC00(s32 arg0, s32 arg1) {
     *(s16 *)entry2 = arg0;
     *(s16 *)((u8 *)entry2 + 2) = arg1;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_80128120; void func_8004EC5C(void) { if (D_80128120 > 0) { D_80128120--; } }
-#endif
 
-#ifdef VERSION_US
 // Returns 1 if (x, y) lies within x = -640..640 and y = -479..480, else 0.
 // Callers (UiPanelNode_Draw, UiImageNode_DrawUnscaled, UiTextNode_Draw) branch past their following code when it returns 0.
 s32 func_8004EC7C(s16 x, s16 y) {
@@ -39,26 +33,16 @@ s32 func_8004EC7C(s16 x, s16 y) {
     }
     return in_bounds;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_80128120;
-extern u8 D_80128128[];
 extern void func_8004EC00();
 extern void func_8004EC5C(void);
-typedef void (*CallbackNode_8004ECD4)();
-typedef void (*RenderNode_8004ECD4)();
 extern RenderNode_8004ECD4 D_80097200[];
-typedef struct Node_8004ECD4 {
-    u8 type; u8 pad1; u16 flags; u8 pad4[4]; s16 x; s16 y; u8 padC[8];
-    struct Node_8004ECD4 *next; u8 pad18[4]; CallbackNode_8004ECD4 callback;
-} Node_8004ECD4;
-typedef struct Copy4_8004ECD4 { u8 bytes[4]; } Copy4_8004ECD4;
 void func_8004ECD4(void *arg0, s32 arg1, s32 arg2) {
     Node_8004ECD4 *head;
     Node_8004ECD4 *node;
     CallbackNode_8004ECD4 callback;
-    Copy4_8004ECD4 pair;
+    Pair4EC00G pair;
     s16 *coords;
     head = *(Node_8004ECD4 **)((u8 *)arg0 + 0x18);
     node = head;
@@ -71,7 +55,7 @@ void func_8004ECD4(void *arg0, s32 arg1, s32 arg2) {
                 if (callback != NULL) {
                     callback(1, node);
                 }
-                pair = *(Copy4_8004ECD4 *)(D_80128128 + D_80128120 * 4);
+                pair = *(Pair4EC00G *)(D_80128128 + D_80128120 * 4);
                 coords[0] += node->x;
                 coords[1] += node->y;
                 D_80097200[node->type](node, coords[0], coords[1]);
@@ -81,26 +65,20 @@ void func_8004ECD4(void *arg0, s32 arg1, s32 arg2) {
         } while (node != head);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8004ECD4(void *, s32, s32);
 void func_8004EE04(u8 *arg0, s32 arg1, s32 arg2) {
     arg1 += *(s16 *)(arg0 + 8);
     arg2 += *(s16 *)(arg0 + 10);
     func_8004ECD4(arg0, arg1, arg2);
 }
-#endif
 
-#ifdef VERSION_US
 void func_8004EE30(u8 *arg0, const u8 *arg1) {
     arg0[0] = arg1[0];
     arg0[1] = arg1[1];
     arg0[2] = arg1[2];
 }
-#endif
 
-#ifdef VERSION_US
 void func_8004EE4C(u16 *arg0, u8 *arg1)
 {
   u8 r = arg1[0];
@@ -111,21 +89,12 @@ void func_8004EE4C(u16 *arg0, u8 *arg1)
   r = r >> 3;
   *arg0 = (((r << 11) | (g << 6)) | (b << 1)) | 1;
 }
-#endif
 
 void func_8004EE94(void) {
 }
 
-#ifdef VERSION_US
 // Same layout as TextureRenderHeader in 4CC20.c: texture data begins after this eight-byte header.
 //@src/4CC20.c
-typedef struct TextureRenderHeader {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} TextureRenderHeader;
 
 extern u8 *func_8004CA60(TextureRenderHeader *texture);
 extern void func_800459AC(s32 image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette, s32 cms,
@@ -181,9 +150,7 @@ void func_8004EE9C(s32 x, s32 y, s32 width, s32 height, TextureRenderHeader *top
     }
 }
 
-#endif
 
-#ifdef VERSION_US
 // Draws eight border pieces from one corner texture, mirrored across the box.
 // The top row reverses T; the right column reverses S; edge interiors repeat one texel.
 //@src/44E70.c
@@ -239,24 +206,12 @@ void Ui_DrawMirroredTextureBorder(s32 x, s32 y, s32 width, s32 height, TextureRe
                              texture_s, 0, -1024, 1024, 0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 // PORT: func_80008494 is declared in port_types.h
 extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
 extern void Ui_DrawGradientQuad(s32, s32, s32, s32, u8 *, u8 *);
 extern Gfx *D_800D0510;
 extern Gfx D_80094DB8[], D_80094DE0[], D_80097218[];
-extern u8 *D_800971F4;
-typedef union UiPanelImageKey {
-    struct { u16 archive, entry; } id;
-    u32 packed;
-} UiPanelImageKey;
-typedef union UiPanelTint {
-    u32 packed;
-    u8 rgba[4];
-    struct { u8 r, g, b, a; } channels;
-} UiPanelTint;
 // PORT: func_8004C990 is declared in port_types.h
 // Fills the panel interior, draws its texture border, then traverses child nodes.
 void UiPanelNode_Draw(u8 *node, s32 x, s32 y) {
@@ -358,21 +313,15 @@ void UiPanelNode_Draw(u8 *node, s32 x, s32 y) {
     func_8004ECD4(node, x, y);
     D_800971F4 = NULL;
 }
-#endif
 
-#ifdef VERSION_US
-extern Gfx D_80097250[];
-typedef struct UiImageStateColor {
-    u8 r, g, b, a;
-} UiImageStateColor;
 // Selects the image combiner and render mode, then loads primary and environment colors.
 void UiImageNode_SetRenderState(u8 *node) {
     s32 enabled;
-    UiImageStateColor *primary;
-    UiImageStateColor *environment;
+    Color_RGBA8 *primary;
+    Color_RGBA8 *environment;
 
-    primary = (UiImageStateColor *)(node + 44);
-    environment = (UiImageStateColor *)(node + 48);
+    primary = (Color_RGBA8 *)(node + 44);
+    environment = (Color_RGBA8 *)(node + 48);
     enabled = 1;
     switch (node[40] & 0xF) {
     case 1:
@@ -404,10 +353,7 @@ void UiImageNode_SetRenderState(u8 *node) {
         gDPSetEnvColor(D_800D0510++, environment->r, environment->g, environment->b, environment->a);
     }
 }
-#endif
 
-#ifdef VERSION_US
-extern s32 UiAnimationCursor_Step(u8 *);
 // PORT: func_8004D150 is declared in port_types.h
 extern Gfx D_80094F50[];
 // Resolves the animated image entry, clips it, and draws at its native dimensions.
@@ -461,11 +407,8 @@ void UiImageNode_DrawUnscaled(u8 *node, s32 x, s32 y) {
         gSPDisplayList(footer_packet, D_80094F50);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004DDAC(s32);
-extern Gfx D_80097278[];
 // Scales a row-major grid of 16-by-16 RGBA16 tiles to the node dimensions.
 // Each tile occupies 512 bytes in the image returned by the current resource pack.
 //@src/4CC20.c
@@ -519,10 +462,7 @@ void UiImageNode_DrawTiled(u8 *node, s32 x, s32 y) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
-extern s32 D_800971F8;
 extern void UiImageNode_DrawUnscaled(u8 *, s32, s32);
 extern void func_8004ECD4(void *, s32, s32);
 void func_800501A0(u8 *arg0, s32 arg1, s32 arg2) {
@@ -537,9 +477,7 @@ void func_800501A0(u8 *arg0, s32 arg1, s32 arg2) {
     func_8004ECD4(arg0, arg1, arg2);
     D_800971F8 = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern u8 func_80050518(u8);
@@ -552,7 +490,6 @@ extern void func_800495BC(s32, s32, const char *, ...);
 extern void Font_EnableTwoCycleTexturing(void);
 extern void Font_DisableTwoCycleTexturing(void);
 extern void func_800499EC(void);
-extern u8 *D_800971FC;
 // Loads and aligns resource text, applies font spacing and optional two-color rendering,
 // then traverses child nodes through func_8004ECD4.
 //@src/47580.c
@@ -611,12 +548,8 @@ void UiTextNode_Draw(u8 *node, s32 x, s32 y) {
     func_8004ECD4(node, x, y);
     D_800971FC = NULL;
 }
-#endif
 
-#ifdef VERSION_US
-extern s32 D_800971F0;
 extern void func_8004EE04(u8 *, s32, s32);
-typedef void (*Callback_800503A4)();
 void func_800503A4(u8 *arg0) {
     if (arg0 != NULL && (*(u16 *)(arg0 + 2) & 1)) {
         D_80128120 = 0;
@@ -630,16 +563,7 @@ void func_800503A4(u8 *arg0) {
         D_800971F0 = 0;
     }
 }
-#endif
 
-#ifdef VERSION_US
-typedef struct TreeNode_80050428 {
-    u8 pad0[4];
-    s32 id;
-    u8 pad8[12];
-    struct TreeNode_80050428 *next;
-    struct TreeNode_80050428 *children;
-} TreeNode_80050428;
 void *func_80050428(arg0, arg1)
 TreeNode_80050428 *arg0;
 s32 arg1;
@@ -663,15 +587,11 @@ s32 arg1;
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 void *func_8005049C(TreeNode_80050428 *arg0, s32 arg1) {
     return func_80050428(arg0, arg1);
 }
-#endif
 
-#ifdef VERSION_US
 void func_800504BC(s16 *arg0) {
     if (D_800971F0 != 0) {
         arg0[0] = *(s16 *)(D_80128128 + D_80128120 * 4);
@@ -681,36 +601,26 @@ void func_800504BC(s16 *arg0) {
     arg0[0] = 0;
     arg0[1] = 0;
 }
-#endif
 
-#ifdef VERSION_US
 u8 func_80050518(u8 arg0) {
     return arg0 & 0xF;
 }
-#endif
 
-#ifdef VERSION_US
 void func_80050528(u8 *arg0) {
     *(s16 *)(arg0 + 0) = 0;
     *(s16 *)(arg0 + 4) = 1;
     *(s32 *)(arg0 + 8) = 0;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8005053C(void *arg0, u8 *arg1) {
     if (arg0 != NULL) {
         func_80050528(arg1);
         (*(u8 **)((u8 *)(arg0) + (0x34))) = arg1;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_80050578(u8 *arg0, s32 arg1) { if (arg0 != NULL) { u8 *value = *(u8 **)(arg0 + 0x34); if (value != NULL) { *(s16 *)(value + 0) = -1; *(s16 *)(value + 2) = 0; *(s32 *)(value + 8) = arg1; } } }
-#endif
 
-#ifdef VERSION_US
 // Advances the entry index at duration boundaries and returns the next frame counter.
 // The header stores flags, an entry count, and a 32-bit address of four-byte entries.
 // UiAnimationCursor_Step stores the returned counter and reads the selected entry value.
@@ -740,9 +650,7 @@ s32 UiAnimationCursor_NextFrame(u8 *cursor) {
     }
     return next_frame;
 }
-#endif
 
-#ifdef VERSION_US
 // Updates an enabled cursor and returns its entry value, or -2 when no animation is active.
 s32 UiAnimationCursor_Step(u8 *cursor) {
     s32 result = -2;
@@ -756,9 +664,7 @@ s32 UiAnimationCursor_Step(u8 *cursor) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_800506A4(u8 *arg0) {
     s32 result = 0;
     u8 *value;
@@ -774,17 +680,12 @@ s32 func_800506A4(u8 *arg0) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
-extern s32 D_801281B4;
-extern u8 D_815097B0[];
 extern u8 D_800CD020[];
 // PORT: func_80003240 is declared in memmap.h
 extern void Sched_InitClientQueue();
 extern void func_80005568();
 extern void func_80004F34();
-typedef void (*CallbackThread_80050700)();
 void GbTower_AudioThread(s32 arg0) {
     CallbackThread_80050700 callback = (CallbackThread_80050700)func_80003240(D_815097B0);
     __osSetFpcCsr(0x01000C01);
@@ -798,13 +699,7 @@ loop:
     callback(D_801281B4);
     goto loop;
 }
-#endif
 
-#ifdef VERSION_US
-extern s32 D_801281B0;
-extern u8 D_81509440[];
-extern u8 D_81509674[];
-typedef void (*CallbackThread_800507B8)();
 void GbTower_EmuThread(s32 arg0) {
     CallbackThread_800507B8 callback1 = (CallbackThread_800507B8)func_80003240(D_81509440);
     CallbackThread_800507B8 callback2 = (CallbackThread_800507B8)func_80003240(D_81509674);
@@ -821,9 +716,7 @@ loop:
     callback2(D_801281B0);
     goto loop;
 }
-#endif
 
-#ifdef VERSION_US
 // PORT: main_pool_alloc is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
@@ -875,21 +768,13 @@ u8 *GbTower_LoadPartyIcons(void) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
-extern u8 D_801281B8;
-extern u8 D_81500000[];
-extern u8 D_15877A0[];
-extern u8 D_15B9B60[];
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_alloc is declared in main_pool.h
 extern void Fragment_Load(s32, void *, void *);
 extern s32 func_80047524(void);
 extern s32 func_80047558(s32, s32);
-extern u8 *GbTower_LoadPartyIcons(void);
 extern u8 GbTower_SetPollMask(u8);
-typedef struct Copy8_80050994 { u8 bytes[8]; } Copy8_80050994;
 
 // Same code as Pokemon Stadium's GbTower_Start (src/gb_tower_audio.c): allocates the
 // emulator state (D_801281B0) and audio thread (D_801281B4), loads the fragment at
@@ -914,9 +799,7 @@ void func_80050994(void *arg0) {
     D_801281B8 = GbTower_SetPollMask(0);
     osStartThread((OSThread *)D_801281B0);
 }
-#endif
 
-#ifdef VERSION_US
 
 void *GbTower_RecvExitMesg(void) {
     void *sp1C;
@@ -924,17 +807,13 @@ void *GbTower_RecvExitMesg(void) {
     osRecvMesg(D_801281B0 + 0x21E4, &sp1C, 1);
     return sp1C;
 }
-#endif
 
-#ifdef VERSION_US
-extern u8 D_801281B8;
 extern u8 GbTower_SetPollMask(u8);
 extern void Display_ApplyPendingVideoMode(void);
 extern void func_800055B0();
 // PORT: main_pool_pop_state is declared in main_pool.h
-typedef struct Copy8_80050B40 { u8 bytes[8]; } Copy8_80050B40;
 void func_80050B40(void *arg0) {
-    *(Copy8_80050B40 *)arg0 = *(Copy8_80050B40 *)((u8 *)D_801281B0 + 0x2208);
+    *(Copy8_80050994 *)arg0 = *(Copy8_80050994 *)((u8 *)D_801281B0 + 0x2208);
     GbTower_SetPollMask(D_801281B8);
     osViBlack(1);
     Display_ApplyPendingVideoMode();
@@ -944,4 +823,3 @@ void func_80050B40(void *arg0) {
     osDestroyThread((OSThread *)D_801281B4);
     main_pool_pop_state(0x4742454D);
 }
-#endif

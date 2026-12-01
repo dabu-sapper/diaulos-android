@@ -1,4 +1,5 @@
 #include "global.h"
+#include "62E0.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void Display_ClearFramebufferLine(u16);
@@ -6,8 +7,6 @@ s32 Display_GetFramebufferClearColor(void);
 
 
 
-#ifdef VERSION_US
-extern u32 D_800CE040;
 void SoftReset_ClearLines320(u16* buf) {
     int i, j;
 
@@ -46,8 +45,6 @@ void SoftReset_ClearLines640(u16* buf) {
     }
 }
 
-extern s32 D_800CE048;
-extern s32 D_800CE04C;
 extern s32 D_800CE050;
 void func_800057DC(void) {
     if (D_800CE040 <= 15) {
@@ -67,14 +64,8 @@ void func_800057DC(void) {
     }
 }
 
-typedef struct {
-    u8 pad0[4];
-    u16 width;
-    u16 *buf;
-} struct_80001FE4;
 
 extern u8 D_800CD020[];
-extern u8 D_800CDA60[];
 extern void func_80005568(void *);
 extern void func_80004F34(void *);
 extern struct_80001FE4 *func_80001FE4(void);
@@ -120,4 +111,3 @@ void SoftReset_CreateThread(void) {
     osCreateThread((OSThread *)D_800CDA60, 0x15, func_800058B4, NULL, &D_800CE040, 0x1E);
     osStartThread((OSThread *)D_800CDA60);
 }
-#endif

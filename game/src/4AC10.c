@@ -1,7 +1,7 @@
 #include "global.h"
+#include "4AC10.h"
 
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern void GfxRect_DrawTextured(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
 void Ui_DrawTexturedRect8x8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
@@ -19,14 +19,6 @@ void Ui_DrawTexturedRect8x8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) 
     GfxRect_DrawTextured((s16)arg0, (s16)arg1, (s16)arg2, (s16)arg3, 0, 0, local0, local1, 0);
 }
 
-extern u8 D_1000FD0[];
-extern u8 D_1001050[];
-extern u8 D_10010D0[];
-extern u8 D_1001150[];
-extern u8 D_1000DD0[];
-extern u8 D_1000E50[];
-extern u8 D_1000ED0[];
-extern u8 D_1000F50[];
 void Ui_DrawBorderStyleA(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     Ui_DrawTexturedRect8x8(arg0, arg1, 8, 8, D_1000FD0);
     Ui_DrawTexturedRect8x8(arg0, arg1 + arg3 - 8, 8, 8, D_1001050);
@@ -42,30 +34,6 @@ void Ui_DrawBorderStyleA(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-extern u8 D_1000DD0[];
-extern u8 D_1000E50[];
-extern u8 D_1000ED0[];
-extern u8 D_1000F50[];
-extern u8 D_1000FD0[];
-extern u8 D_1001050[];
-extern u8 D_10010D0[];
-extern u8 D_1001150[];
-extern u8 D_10011D0[];
-extern u8 D_1001250[];
-extern u8 D_10012D0[];
-extern u8 D_1001350[];
-extern u8 D_10013D0[];
-extern u8 D_1001450[];
-extern u8 D_10014D0[];
-extern u8 D_1001550[];
-extern u8 D_10015D0[];
-extern u8 D_1001650[];
-extern u8 D_10016D0[];
-extern u8 D_1001750[];
-extern u8 D_10017D0[];
-extern u8 D_1001850[];
-extern u8 D_10018D0[];
-extern u8 D_1001950[];
 void Ui_DrawBorderStyleB(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     Ui_DrawTexturedRect8x8(arg0, arg1, 8, 8, D_10013D0);
     Ui_DrawTexturedRect8x8(arg0, arg1 + arg3 - 8, 8, 8, D_1001450);
@@ -162,9 +130,6 @@ void Ui_DrawGradientQuad(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *a
 
 extern Gfx *D_800D0510;
 extern s32 StageContext_IsHighResolution(void);
-extern void Ui_DrawBorderStyleA(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void Ui_DrawBorderStyleC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void Ui_FillInsetRectangleA(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 void Ui_DrawBorderedPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
@@ -182,9 +147,6 @@ void Ui_DrawBorderedPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
 
 extern Gfx *D_800D0510;
 extern s32 StageContext_IsHighResolution(void);
-extern void Ui_DrawGradientQuad(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *arg5);
-extern void Ui_DrawBorderStyleA(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void Ui_DrawBorderStyleC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 void Ui_DrawGradientPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -206,9 +168,6 @@ void Ui_DrawGradientPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 
 extern Gfx *D_800D0510;
 extern s32 StageContext_IsHighResolution(void);
-extern void Ui_DrawBorderStyleB(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void Ui_DrawBorderStyleC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void Ui_FillInsetRectangleB(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 void func_8004AE3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
@@ -248,7 +207,6 @@ void func_8004AF18(s32 arg0, s32 arg1) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-extern s16 D_800950D0;
 extern void func_8004AF18(s32, s32);
 void Ui_DrawAnimatedTextureMarker(s16 arg0, s16 arg1)
 {
@@ -273,7 +231,6 @@ void Ui_DrawAnimatedTextureMarker(s16 arg0, s16 arg1)
 extern void GfxRect_DrawTextured(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
 extern s32 func_8004D1FC(u8 *arg0);
 extern f32 D_80087E50[];
-extern Gfx D_800950D8[];
 
 // Draws the four 0x10x0xF textured corners of the arg0/arg1/arg2/arg3 rectangle.
 // arg4 points at a u16 angle; the corner inset follows that angle's sine
@@ -312,13 +269,11 @@ s32 func_8004B09C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 *arg4, u8 arg5, u8
 }
 /* mkdraft:func_8004B09C end */
 
-extern u8 D_80095110[];
 extern s32 func_8004B09C(s32, s32, s32, s32, u16 *, u8, u8, u8, s32);
 void func_8004B2CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6, s32 arg7) {
     func_8004B09C(arg0, arg1, arg2, arg3, D_80095110, arg4, arg5, arg6, arg7);
 }
 
-extern u8 D_80095114[];
 void func_8004B314(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_8004B09C(arg0, arg1, arg2, arg3, D_80095114, 0xF0, 0xD4, 0x68, 1);
 }
@@ -377,4 +332,3 @@ void func_8004B35C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4) {
     GfxRect_DrawTextured(arg0 + arg2 - *(u16 *)(arg4 + 0), arg1 + arg3 - *(u16 *)(arg4 + 2), *(u16 *)(arg4 + 0),
                          *(u16 *)(arg4 + 2), tex_s, 0, -0x400, 0x400, 0);
 }
-#endif

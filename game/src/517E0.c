@@ -1,7 +1,7 @@
 #include "global.h"
+#include "517E0.h"
 
 
-#ifdef VERSION_US
 extern u8 D_801281F0[];
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
@@ -354,11 +354,8 @@ void Save_InvalidateRecord(u8 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-typedef struct Func80051780Entry {
-    s32 unk0;
     u8 *unk4; // PORT: was s32
     u8 *unk8; // PORT: was s32
-} Func80051780Entry;
 void Save_RestoreRecord(void *arg0, s32 arg1, s32 arg2) { // PORT: arg0 is the record (was s32)
     Func80051780Entry *temp_v0 = (Func80051780Entry *)((u8 *)&sSaveBanks[arg2]);
     s32 v1 = (u8 *)arg0 - temp_v0->unk4;
@@ -635,26 +632,11 @@ void func_8005253C(s32 arg0, s32 arg1) {
 /* mkdraft:func_80052928 begin */
 extern s32 D_800972C0;
 extern u8 D_801281F0[];
-extern void func_80054AF4(s32 arg0);
 extern void func_80060D70(u8 *arg0, u8 *arg1);
 // PORT: func_80050E88 is defined above with host types
-extern void *func_80051028(s32 arg0, s32 arg1);
-extern void *func_800510CC(s32 arg0);
 extern void *func_80051138(s32 arg0);
 // PORT: func_800511A4 is defined above with host types
-extern void *func_80051208(s32 arg0);
-extern void *func_80051274(s32 arg0);
-extern void *func_800512E0(s32 arg0);
-extern void *func_8005134C(s32 arg0);
-extern void *func_800513B8(s32 arg0);
-extern void *func_80051424(s32 arg0);
-extern void *func_80051490(s32 arg0);
-extern void *func_800514FC(s32 arg0);
-extern void *func_80051568(s32 arg0);
-extern s32 func_80050DE4(s32 arg0);
 extern s32 func_80050D20(s32 arg0, s32 arg1);
-extern void Save_ClearRecord(u8 *arg0, s32 arg1, s32 arg2);
-
 
 
 void func_80052928(s32 arg0, s32 arg1) {
@@ -868,8 +850,6 @@ extern void func_80052928(s32,s32); extern void func_80051D64(s32,s32); void Sav
 
 extern void func_800555B4(s32);
 extern void func_8005565C(s32);
-extern void func_8005577C(s32 arg0);
-extern void func_800557E4(s32 arg0);
 void func_8005314C(void) {
     u8 *record = (u8 *)&sSaveBanks[0]; // PORT: walks the banks
     s32 i = 0;
@@ -932,9 +912,7 @@ s32 func_800532F0(s32 arg0) {
 
 s32 Deck_IsSaveEntryPresent(void *arg0, void *arg1) { return func_80051A8C(arg0, arg1, 1); }
 
-extern s32 Deck_IsSaveEntryPresent(void *arg0, void *arg1);
 // PORT: func_80050E88 is defined above with host types
-extern void * func_80051028(s32 arg0, s32 arg1);
 extern s32 D_800972C0;
 s32 func_800533A4(s32 arg0, s32 arg1) {
     s32 result = -1;
@@ -957,9 +935,7 @@ s32 func_800533A4(s32 arg0, s32 arg1) {
 }
 
 extern s8 *func_80060C08(s8 *, u8 *);
-extern s32 Deck_IsSaveEntryPresent(void *arg0, void *arg1);
 // PORT: func_80050E88 is defined above with host types
-extern void * func_80051028(s32 arg0, s32 arg1);
 extern s32 D_800972C0;
 s32 func_80053440(s32 arg0, s32 arg1, u8 *arg2) {
     u32 result = 0;
@@ -1007,7 +983,6 @@ void func_80053584(void *arg0, s32 arg1) {
 }
 
 // PORT: func_80050E88 is defined above with host types
-extern void * func_80051028(s32 arg0, s32 arg1);
 extern s32 func_80051BF0(u32, void *, s16);
 extern void func_80060D70(u8 *, u8 *);
 extern s32 D_800972C0;
@@ -1147,7 +1122,6 @@ void func_80053808(s32 arg0, s32 arg1, s32 arg2) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-u8 func_8005370C(s32 arg0, s32 arg1);
 
 void func_80053908(s32 arg0, s32 arg1) {
     s32 temp_s0;
@@ -1211,34 +1185,12 @@ void func_80053AC8(u16 *a0,u16 *a1){a0[0]=a1[0];a0[1]=a1[1];a0[2]=a1[2];func_800
 void func_80053B04(u16 *a0,u16 *a1){a0[0]=a1[0];a0[1]=a1[1];func_80060C08((s8 *)(a0+2),(u8 *)(a1+2));}
 
 // PORT: func_80050E88 is defined above with host types
-void *func_80051028(s32 arg0, s32 arg1);
-void *func_800510CC(s32 arg0);
-void *func_80051208(s32 arg0);
-void *func_80051274(s32 arg0);
-void *func_800512E0(s32 arg0);
-void *func_8005134C(s32 arg0);
-void *func_800513B8(s32 arg0);
-void *func_80051424(s32 arg0);
-void *func_80051490(s32 arg0);
-void *func_800514FC(s32 arg0);
-void *func_80051568(s32 arg0);
-void func_80051830(void *arg0, void *arg1);
-void func_80051890(u8 *arg0, u8 *arg1);
 extern s32 D_800972C0;
-u8 func_8005370C(s32 arg0, s32 arg1);
-void func_80053A50(u8 *arg0, u8 *arg1);
-void func_80053AC8(u16 *a0, u16 *a1);
-void func_80053B04(u16 *a0, u16 *a1);
 
 // One slot of the 0x20C-byte save record (func_80050DE4(0x12)) that func_80051028
 // returns: the slot array starts at record+0x10 and case 18 copies slot arg2 (stride 2)
 // into arg3. func_80053F04 writes a slot back with two separate `sb`, so the slot is a
 // byte pair rather than a u16.
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-} unk_func_80051028_Entry;
-
 
 
 s32 func_80053B38(s32 arg0, s32 arg1, s32 arg2, u8 *arg3)
@@ -1355,7 +1307,6 @@ void func_80053ECC(u8 *arg0, u8 *arg1) {
 }
 
 /* mkdraft:func_80053F04 begin */
-struct pair { u8 a; u8 b; };
 
 // Copy arg3 into entry arg2 of the table selected by arg0 for owner arg1, when arg2 is
 // below that table's count, or equal to it and below its capacity. Only tables 0x10-0x13
@@ -1426,20 +1377,15 @@ s32 func_80053F04(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
 
 extern void *func_80051138(s32);
 
-typedef struct { s32 a, b; } Pair80054210;
 void func_80054210(Pair80054210 *arg0) {
     Pair80054210 *v0 = (Pair80054210 *)((u8 *)func_80051138(0) + 0x14);
     *arg0 = *v0;
 }
 
-typedef struct Func80054248Pair {
-    s32 a;
-    s32 b;
-} Func80054248Pair;
-void func_80054248(Func80054248Pair *arg0) {
-    Func80054248Pair *temp_v0;
-    if (_bcmp(arg0, (u8 *)func_80051138(0) + 0x14, sizeof(Func80054248Pair)) != 0) {
-        temp_v0 = (Func80054248Pair *)((u8 *)func_80051138(0) + 0x14);
+void func_80054248(Pair80054210 *arg0) {
+    Pair80054210 *temp_v0;
+    if (_bcmp(arg0, (u8 *)func_80051138(0) + 0x14, sizeof(Pair80054210)) != 0) {
+        temp_v0 = (Pair80054210 *)((u8 *)func_80051138(0) + 0x14);
         *temp_v0 = *arg0;
         func_80051BF0(0x14, 0, 2);
     }
@@ -1472,7 +1418,6 @@ u8 func_8005431C(void) {
     return result;
 }
 
-extern void * func_800510CC(s32 arg0);
 extern s32 func_80051BF0(u32, void *, s16);
 
 s32 func_8005437C(u8 arg0) {
@@ -1495,7 +1440,6 @@ u8 func_80054410(s32 arg0) {
     return result;
 }
 
-extern void * func_800510CC(s32 arg0);
 extern s32 func_80051BF0(u32, void *, s16);
 
 s32 func_80054488(s32 arg0, u8 arg1) {
@@ -1519,7 +1463,6 @@ u8 func_8005453C(s32 arg0) {
     return result;
 }
 
-extern void * func_800510CC(s32 arg0);
 extern s32 func_80051BF0(u32, void *, s16);
 
 s32 func_800545B4(s32 arg0, u8 arg1) {
@@ -1543,7 +1486,6 @@ u8 func_80054668(s32 arg0) {
     return result;
 }
 
-extern void * func_800510CC(s32 arg0);
 extern s32 func_80051BF0(u32, void *, s16);
 
 s32 func_800546E0(s32 arg0, u8 arg1) {
@@ -1567,7 +1509,6 @@ u8 func_80054794(void) {
     return result;
 }
 
-extern void * func_800510CC(s32 arg0);
 extern s32 func_80051BF0(u32, void *, s16);
 
 u8 func_800547F4(u8 arg0) {
@@ -1580,21 +1521,14 @@ u8 func_800547F4(u8 arg0) {
 }
 
 
-typedef struct { s32 a, b, c, d; } Quad8005487C;
-void func_8005487C(Quad8005487C *arg0) {
-    Quad8005487C *v0 = (Quad8005487C *)((u8 *)func_80051138(0) + 0x4);
+void func_8005487C(Quad800548C4 *arg0) {
+    Quad800548C4 *v0 = (Quad800548C4 *)((u8 *)func_80051138(0) + 0x4);
     *arg0 = *v0;
 }
 
 extern void * func_80051138(s32 arg0);
 extern s32 func_80051BF0(u32, void *, s16);
 
-typedef struct {
-    s32 a;
-    s32 b;
-    s32 c;
-    s32 d;
-} Quad800548C4;
 
 void func_800548C4(Quad800548C4 *arg0) {
     Quad800548C4 *dst;
@@ -1606,20 +1540,15 @@ void func_800548C4(Quad800548C4 *arg0) {
 }
 
 
-typedef struct { s32 a, b; } Pair8005493C;
-void func_8005493C(Pair8005493C *arg0) {
-    Pair8005493C *v0 = (Pair8005493C *)((u8 *)func_80051138(0) + 0x4C);
+void func_8005493C(Pair80054210 *arg0) {
+    Pair80054210 *v0 = (Pair80054210 *)((u8 *)func_80051138(0) + 0x4C);
     *arg0 = *v0;
 }
 
-typedef struct Func80054974Pair {
-    s32 a;
-    s32 b;
-} Func80054974Pair;
-void func_80054974(Func80054974Pair *arg0) {
-    Func80054974Pair *temp_v0;
-    if (_bcmp(arg0, (u8 *)func_80051138(0) + 0x4C, sizeof(Func80054974Pair)) != 0) {
-        temp_v0 = (Func80054974Pair *)((u8 *)func_80051138(0) + 0x4C);
+void func_80054974(Pair80054210 *arg0) {
+    Pair80054210 *temp_v0;
+    if (_bcmp(arg0, (u8 *)func_80051138(0) + 0x4C, sizeof(Pair80054210)) != 0) {
+        temp_v0 = (Pair80054210 *)((u8 *)func_80051138(0) + 0x4C);
         *temp_v0 = *arg0;
         func_80051BF0(0x14, 0, 2);
     }
@@ -1680,7 +1609,6 @@ void func_80054AF4(s32 arg0) {
     }
 }
 
-typedef struct { u8 bytes[0x20]; } Header54B7C;
 extern s32 func_80050D20(s32 arg0, s32 arg1);
 // PORT: func_800511A4 is defined above with host types
 extern void func_80051864(s32 a0,s32 a1);
@@ -1703,7 +1631,6 @@ void func_80054B7C(u8 *arg0, u8 *arg1, s32 arg2) {
 /* mkdraft:func_80054CC4 begin */
 extern s32 func_80050D20(s32 arg0, s32 arg1);
 // PORT: func_800511A4 is defined above with host types
-extern void func_80051830(void *arg0, void *arg1);
 
 
 s32 func_80054CC4(u8 *arg0, u8 *arg1) {
@@ -1739,7 +1666,7 @@ extern s32 D_800972B0[];
 
 
 s32 func_80054E48(s32 arg0) {
-    struct Func80050CACEntry *entry;
+    Func80051780Entry *entry;
     s32 result;
     s32 temp;
     s32 count;
@@ -2077,8 +2004,6 @@ void func_800557E4(s32 arg0) {
 
 extern void func_800555B4(s32);
 extern void func_8005565C(s32);
-extern void func_8005577C(s32 arg0);
-extern void func_800557E4(s32 arg0);
 s32 func_80055948(s32 arg0) {
     s32 var_v1 = 0;
     s32 *temp_v0;
@@ -2157,7 +2082,6 @@ s32 Deck_FindFirstFreeTeamSlot(void) {
 
 extern s32 func_80055A9C(void *, s32);
 extern s32 func_80055B14(void *, s32);
-extern s32 Deck_IsSaveEntryPresent(void *arg0, void *arg1);
 extern void Save_ResetAndCommitTypedRecord(s32 a0,s32 a1);
 extern void func_80051D64(s32,s32);
 void func_80055BF8(void) {
@@ -2208,11 +2132,6 @@ u8 func_80055D44(s32 arg0)
 s32 func_80053B38(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
 extern s32 func_80053F04(s32, s32, s32, u8 *);
 
-typedef struct {
-    u8 leading[3];
-    u8 value;
-    u8 padding[8];
-} Temp80055DC4;
 
 void func_80055DC4(s32 arg0, u8 arg1) {
     Temp80055DC4 temp;
@@ -2308,7 +2227,6 @@ s32 func_80056184(void *arg0) {
 
 extern s32 func_80050D20(s32 arg0, s32 arg1);
 extern void func_80055EF0(void *arg0, s32 arg1);
-extern s32 func_80056184(void *arg0);
 s32 func_800561E4(void) {
     s32 result = 0;
     s32 index;
@@ -2355,4 +2273,3 @@ s32 func_800562B8(s32 arg0)
 
 extern s32 func_800562B8(s32);
 s32 func_8005633C(void) { s32 var_v1 = 0; if (func_800562B8(0) != 0) { var_v1 = 1; } if (func_800562B8(1) != 0) { var_v1 = 2; } return var_v1; }
-#endif

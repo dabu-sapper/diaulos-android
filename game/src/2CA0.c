@@ -1,6 +1,6 @@
 #include "global.h"
+#include "2CA0.h"
 
-#ifdef VERSION_US
 // PORT: the segment and fragment maps hold host pointers. On the N64 they are s32 pairs at D_800CC5B0 (16 segments)
 // and D_800CC630 (240 fragments); the port keeps its own typed tables (game/include/memmap.h), and the code below is
 // the decomp's with uintptr_t addresses, following Stadium 1's src/memmap.c, which this file matches.
@@ -178,4 +178,3 @@ uintptr_t Memmap_GetLoadedFragmentVaddr(uintptr_t addr) {
     }
     return 0;
 }
-#endif

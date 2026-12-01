@@ -1,0 +1,43 @@
+#ifndef _8470_H_
+#define _8470_H_
+
+#include "global.h"
+
+
+// PORT: StageContextRecord is defined in port_types.h (the images are host pointers)
+
+typedef struct {
+    u8 pad16[0x16];
+    s8 index16;
+} Func80008944State;
+
+
+/* Function prototypes */
+void StageFade_Update(void);
+s32 StageFade_Start(s32 duration);
+s32 StageFade_StartFromOpaque(s32 duration);
+s32 StageFade_StartFromTransparent(s32 duration);
+void StageFade_SetMode(s32 arg0);
+void Profiler_SetDisplayModes(s32 arg0, s32 arg1);
+void Gfx_SetDefaultRenderState(void);
+void Gfx_SetDefaultGeometryState(void);
+void func_80007E18(void);
+void StageLoader_SetupFrame(void);
+void StageLoader_SwapDisplayListAndReset(void);
+void StageLoader_BeginFrame(void);
+void func_80008188(void);
+// PORT: StageContext_Allocate is declared in port_types.h
+u8 StageContext_GetFadeMode(void);
+void StageContext_SaveAndSwitch(void *arg0);
+// PORT: func_80008514 is declared in port_types.h
+void func_80008574(void);
+void StageLoader_WaitForRetrace(void);
+s32 func_80008648(void);
+void func_800086A4(s32 frames);
+void StageContext_SetClearColor(u16 arg0);
+void BgStage_DrawFrame(void);
+// PORT: StageContext_GetCurrentImage is declared in port_types.h
+s32 func_80008970(void);
+s32 StageContext_IsHighResolution(void);
+
+#endif // _8470_H_

@@ -1,11 +1,9 @@
 #include "229E0.h"
+#include "290C0.h"
 
-#ifdef VERSION_US
-extern s32 D_80090B94;
 extern void func_8002AAFC(s32);
 extern u32 func_800194A0(void);
 extern void func_800314D4(s32);
-extern s32 D_80090B98;
 
 // Queued event state at 0x800D1AB8, first in this file's .bss. func_8002A25C and
 // func_8002C2E0 each share one `lui $at` between constant-index accesses to it, which IDO
@@ -15,49 +13,24 @@ AudioQueuedState gAudioQueuedState;
 // func_800289B0 shifts these 24 IDs toward the oldest entry.
 u32 gAudioRecentSoundHistory[24];
 
-typedef struct AudioHistorySelection {
-    u8 active_slot[2];
-    u8 unk_02;
-    u8 unk_03;
-} AudioHistorySelection;
 
 // Spell out the initializer to retain the correct ELF object size in IDO.
 // NOLOAD places this zero-initialized queue at its loader-cleared address.
 s32 gAudioCommandQueue[10] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 AudioHistorySelection gAudioHistorySelection;
 
-typedef struct {
-    u32 words[21];
-} BattleMetadata84;
 extern BattleMetadata84 D_800D1B98[];
 
-typedef struct {
-    u32 words[312];
-} AudioBattleState;
-
-typedef struct {
-    unk_D_800D1B88 member;
-    u8 unk_2A[46];
-} AudioRosterMember;
-
-typedef struct {
-    u8 unk_00[24];
-    AudioRosterMember members[12];
-    BattleMetadata84 metadata;
-} AudioRoster;
 
 extern AudioBattleState *D_800D1B70;
 extern AudioBattleState D_800D1C48[], D_800D2128[];
 extern u8 D_80091A48, D_80091A4C;
-extern void func_80028ECC(void);
-s32 Party_CountLivingGroupMembers(u8 *party);
 extern u8 D_80091A38, D_80091AEC, D_80091AD0, D_80091A44, D_80091A84, D_80091A88, D_80091AF4;
 extern u8 D_800D2680[2][12], D_800D1B38[], D_800D2648[], D_800D1B3A;
 extern u8 D_800D2698[], D_800D269A[], D_800D269C[];
 extern u8 D_800D1B5E[], D_800D1B60[], D_800D1B62[], D_800D1B66[], D_800D1B68[], D_800D1B6A[];
 extern u8 D_800D1B6C[], D_800D1B6E[], D_800D1ACC[], D_800D1ACE[], D_800D1AD0[];
 extern u8 D_800D26A0[], D_800D26A2[], D_800D26A4[], D_800D26A6[], D_800D26A8[], D_800D26AA[];
-extern u32 D_800D2638;
 extern u8 *D_800D2608[];
 extern u8 D_80091F08[], D_80091F18[], D_80091F20[], D_80091F28[], D_80091F30[], D_80091F38[], D_80091F40[];
 extern u8 D_80091F48[], D_80091F50[], D_80091F58[], D_80091F6C[];
@@ -95,76 +68,75 @@ u8 Audio_LookupScaledRatio(u16 numerator, u16 denominator) {
     return D_8009210C[index * 2 + 1];
 }
 
-// PORT: C draft for the decomp's assembly (not a byte match; functionally checked against the retail
-// instructions by the decomp team, Nov 27 2026, best_unmatched_drafts.c): the battle damage estimate.
-typedef struct { u8 unk00[0x1D]; u8 unk1D; u8 unk1E[8]; u16 unk26; u16 unk28; } BattleCtx_8540;
-typedef struct { u8 unk00; u8 unk01; u8 unk02; u8 pad03[0x2F]; u16 unk32; u16 unk34; u8 pad36[2]; u16 unk38; u16 unk3A; } BattleMon_8540;
-extern u8 func_80062D20(u8);
-extern u8 func_80062D5C(u8);
-extern u8 func_80062D98(u8);
-u8 func_80063454(u8 arg0, u8 arg1, u8 arg2, s32 arg3);
+u32 func_80028540(u8 arg0, u32 arg1) {
+    extern u8 func_80062D20(u8);
+    extern u8 func_80062D5C(u8);
+    extern u8 func_80062D98(u8);
+    extern u8 func_80063454(u8, u8, u8, s32);
 
-/* Damage calculation. side = attacking side (0/1), move = move id (1..0xFB).
- * Returns the damage (capped at 998) or a negative code for special moves. */
-u32 func_80028540(u8 side, u32 move) {
-    BattleMon_8540 *atk;
-    BattleMon_8540 *def;
-    BattleCtx_8540 *ctx28;
-    BattleCtx_8540 *ctx24;
-    s32 isSpecial;
-    u32 a;
-    u32 d;
-    u32 r;
-    f32 scale;
-    f32 f;
-    u8 moveId;
     u8 effect;
-    u8 power;
+    u8 base_power;
     u8 type;
+    f32 damage;
+    u32 defense;
+    f32 effectiveness;
+    f32 multiplier = 1.0f;
+    u32 attack;
+    s32 special = 0;
+    u8 *attacker;
+    u8 *defender;
+    unk_D_800D1B88 *own;
+    unk_D_800D1B88 *other;
 
-    scale = 1.0f;
-    isSpecial = 0;
-    if (side >= 2) {
+    if (arg0 >= 2) {
         return 0;
     }
-    if (move == 0 || move >= 0xFC) {
+    if (arg1 == 0 || arg1 >= 252) {
         return 0;
     }
-    atk = (BattleMon_8540 *)D_800D1B80[side];
-    def = (BattleMon_8540 *)D_800D1B80[side ^ 1];
-    ctx28 = (BattleCtx_8540 *)D_800D1B88[side];
-    ctx24 = (BattleCtx_8540 *)D_800D1B88[side ^ 1];
-    moveId = move;
-    effect = func_80062D20(moveId);
-    power = func_80062D5C(moveId);
-    type = func_80062D98(moveId);
-    if (type >= 0x14) {
-        isSpecial = 1;
+    attacker = D_800D1B80[arg0];
+    defender = D_800D1B80[arg0 ^ 1];
+    own = D_800D1B88[arg0];
+    other = D_800D1B88[arg0 ^ 1];
+    arg1 = (u8)arg1;
+    effect = func_80062D20(arg1);
+    base_power = func_80062D5C(arg1);
+    type = func_80062D98(arg1);
+    if (type >= 20) {
+        special = 1;
     }
+
     switch (effect) {
     case 29:
-        scale = 3.0f; break;
+        multiplier = 3.0f;
+        break;
     case 104:
-        scale = 3.0f; break;
+        multiplier = 3.0f;
+        break;
     case 44:
     case 77:
-        scale = 2.0f; break;
+        multiplier = 2.0f;
+        break;
     case 99:
-        power = Audio_LookupScaledRatio(ctx28->unk26, ctx28->unk28); break;
+        base_power = Audio_LookupScaledRatio(own->unk26, own->unk28);
+        break;
     case 40:
-        return ctx24->unk26 / 2;
+        return (s32)other->unk26 / 2;
     case 41:
-        return power;
+        return base_power;
     case 87:
-        return ctx28->unk1D;
+        return own->unk00[29];
     case 88:
-        return ctx28->unk1D;
+        return own->unk00[29];
     case 126:
-        power = 0x40; break;
+        base_power = 64;
+        break;
     case 121:
-        power = 0x33; break;
+        base_power = 51;
+        break;
     case 123:
-        power = 0x33; break;
+        base_power = 51;
+        break;
     case 89:
     case 144:
         return -2;
@@ -263,16 +235,6 @@ u32 func_80028540(u8 side, u32 move) {
     case 118:
     case 120:
         return -4;
-    case 25:
-    case 37:
-    case 43:
-    case 78:
-    case 96:
-    case 110:
-    case 130:
-    case 131:
-    case 141:
-        return 0;
     case 0:
     case 2:
     case 3:
@@ -326,24 +288,32 @@ u32 func_80028540(u8 side, u32 move) {
     default:
         return 0;
     }
-    if (isSpecial == 0) {
-        d = def->unk34;
-        a = atk->unk32;
+
+    if (special == 0) {
+        attack = *(u16 *)(attacker + 50);
+        defense = *(u16 *)(defender + 52);
     } else {
-        d = def->unk3A;
-        a = atk->unk38;
+        attack = *(u16 *)(attacker + 56);
+        defense = *(u16 *)(defender + 58);
     }
-    f = (u32)(((ctx28->unk1D * 2) / 5 + 2) * power * a / d) / 50;
-    f = f * ((f32)func_80063454(type, def->unk01, def->unk02, 0 /* PORT: a3 = 0 in the retail code */) / 10.0f);
-    if (type == atk->unk01 || type == atk->unk02) {
-        f = f * 1.5;
+    damage = (f32)(u32)(((own->unk00[29] * 2 / 5 + 2) * base_power * attack) / defense / 50);
+    effectiveness = (f32)(u32)func_80063454(type, defender[1], defender[2], 0) / 10.0f;
+    damage *= effectiveness;
+    if (type == attacker[1] || type == attacker[2]) {
+        damage *= 1.5;
     }
-    f = f * scale;
-    r = f;
-    if (r >= 999) {
-        r = 998;
+    damage *= multiplier;
+    defense = (u32)damage;
+    if (defense >= 999) {
+        defense = 998;
     }
-    return r;
+
+    // FAKE: IDO retains the unreferenced 0.18f word after the jump table.
+    if (damage < 0.18f) {
+        if (damage < 0.18f) {
+        }
+    }
+    return defense;
 }
 
 void Audio_SwapSoundCandidates(u8 *arg0, u8 *arg1) { if (*arg0 != *arg1) { u8 temp = *arg0; *arg0 = *arg1; *arg1 = temp; } }
@@ -432,7 +402,6 @@ extern s32 func_80028CE8(void *arg0, s32 arg1);
 extern void func_80028CA8(const void *sound_candidates);
 
 
-
 void func_80028D9C(void *arg0) {
     struct Node { u32 a; u32 b; struct Node *next; };
     struct Root { u32 a; struct Node *next; };
@@ -492,12 +461,8 @@ extern u8 D_80091BBC[], D_80091BCC[], D_80091CF8[], D_80091D08[], D_80091D00[], 
 extern u8 D_80091C34[], D_80091C3C[], D_80091CD0[], D_80091C60[], D_80091C68[], D_80091C98[], D_80091C70[], D_80091C78[];
 extern u8 D_80091CC0[], D_80091CC8[], D_80091BDC[], D_80091C00[], D_80091BEC[];
 extern u8 D_800D1B3A;
-extern s32 D_80091AC4;
 extern u8 D_80091AD0;
 extern u8 D_800D2698[], D_800D269A[];
-extern u8 D_800D2652;
-extern u8 D_800D2651;
-extern u32 D_800D2638;
 extern u8 D_80091AA0, D_80091AA4;
 extern u8 D_80091AF8;
 extern u8 D_800D26AA[];
@@ -953,15 +918,12 @@ void Audio_ResetQueueAndBitmap(void) {
 }
 
 extern void Audio_ResetQueueAndBitmap(void);
-extern s8 D_80091AB4;
 extern u8 D_80091AF4, D_800D1B68[], D_800D26AA[], D_800D262E[], D_800D1B66[], D_800D1ACC[], D_800D1B6A[], D_800D1B6C[], D_800D1B6E[];
 extern u8 D_800D2680[2][12], D_800D26AC[], D_800D26AE[], D_800D1B38[], D_800D2698[], D_800D269A[], D_800D269C[], D_800D2648[], D_800D269E[];
 extern u8 D_800D1B5E[], D_800D1B60[], D_800D1B62[], D_800D1B64[], D_800D1ACE[], D_800D1AD0[], D_800D26A0[], D_800D26A2[], D_800D26A4[], D_800D26A6[], D_800D26A8[];
 extern u8 D_800D2620[2][7];
 extern u32 D_80091A2C;
-extern u8 D_80091A14;
 extern u8 D_80091A34;
-extern u32 D_800D2638;
 extern u8 D_80091AFC;
 extern u8 D_80091B00;
 extern u8 D_80091B04;
@@ -1181,7 +1143,6 @@ void func_8002AAD0(u8 arg0) {
     D_80091A18 = 0;
 }
 
-extern u8 *D_800D1B7C;
 extern BattleMetadata84 D_800D1BEC[];
 extern const u8 D_80091BA0[], D_80091BB0[];
 extern void func_800226C0(u32 arg0);
@@ -1295,12 +1256,9 @@ void func_8002AAFC(s32 arg0) {
 void func_8002B1A0(void) { func_8002A25C(); func_80024180(0, 0); }
 
 /* mkdraft:func_8002B1CC begin */
-extern u16 D_80091900[];
-extern u8 D_80091A14;
 extern s32 func_800265B0();
 extern void func_800314D4(s32);
 extern void func_80031530(u16);
-
 
 
 void func_8002B1CC(void) {
@@ -1425,7 +1383,6 @@ void Audio_RequestSlot(u8 slot) {
     }
     D_80091AC8 = 1;
 }
-
 
 
 u32 func_800194A0(void);
@@ -1588,9 +1545,7 @@ void func_8002B5B0(u8 arg0, u32 arg1) {
 extern u8 D_80091AD0, D_80091AD4, D_80091AD8, D_80091ADC, D_80091AE0, D_80091AE8;
 extern u8 D_800D1ACC[], D_800D1B6A[], D_800D1B6C[], D_800D269A[];
 extern s32 D_800D2618[];
-extern u32 D_800D2638;
 extern u8 D_80091EA8[], D_80091EB8[], D_80091EC4[], D_80091ECC[], D_80091ED4[], D_80091EDC[], D_80091EE4[];
-s32 Party_CountLivingGroupMembers(u8 *);
 void func_8002BE44(u8 arg0) {
     D_800D1B3B = 1;
     D_800D1B6C[arg0] = 0;
@@ -2933,7 +2888,6 @@ tail:
 }
 
 
-
 /* mkdraft:func_80030420 begin */
 extern u8 D_80091A3C, D_80091AAC, D_80091AB0, D_80091AE4, D_80091AEC, D_80091AE0;
 extern u8 D_80091B00, D_80091AF0, D_80091A40, D_80091AFC, D_80091A4C;
@@ -2942,9 +2896,7 @@ extern s32 D_800D1AD4;
 extern u8 D_800D1AD2;
 extern u8 D_80091DB4[], D_80091EA0[], D_80091E90[], D_80091DFC[];
 extern u8 D_80091E98[], D_80091DD0[], D_80091E04[], D_80092010[], D_80091F90[];
-extern void func_80030AD4(u8 arg0, u32 arg1, u32 arg2);
 u8 func_80062D20(u8 arg0);
-
 
 
 void func_80030420(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
@@ -3099,7 +3051,6 @@ extern s32 D_80091AA8, D_800D1AD4;
 extern u8 D_800D269E[], D_800D26AC[], D_800D26AE[];
 void func_800231A0(s32, u32, s32, u8);
 u32 func_80028540(u8, u32);
-extern s8 D_80091AB4;
 
 void func_80030AD4(u8 arg0, u32 arg1, u32 arg2) {
     u32 amount;
@@ -3445,7 +3396,6 @@ s32 func_800318C8(void) {
     return 0;
 }
 
-typedef struct { u8 unk00[38]; u16 hp; u8 unk28[48]; } PartyCountMember;
 s32 Party_CountLivingGroupMembers(u8 *party) {
     u32 i;
     u8 first_count;
@@ -3485,4 +3435,3 @@ s32 Party_CountLivingGroupMembers(u8 *party) {
     return count;
 }
 
-#endif

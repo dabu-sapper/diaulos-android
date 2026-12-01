@@ -1,10 +1,9 @@
 #include "global.h"
+#include "44300.h"
 
 
-#ifdef VERSION_US
 extern s32 D_80094CF0; s32 func_80043700(s32 arg0, s32 arg1) { if (!arg0) { D_80094CF0 = arg1; } return 0; }
 
-extern u8 D_80094CF8;
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern s32 process_geo_layout(s32, void *);
@@ -24,29 +23,9 @@ void func_80043714(void *arg0, s32 arg1, s32 arg2) {
 }
 
 // Render slot of a func_800437B4 list, 0x24 bytes; func_80043BD4 sets unk_20.
-typedef struct PokeIconSlot44300 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u8 unk_02[2];
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ u8 unk_06[0x12];
-    /* 0x18 */ u8 *image; // color image from func_800071A4
-    /* 0x1C */ s32 unk_1C;
-    /* 0x20 */ s32 unk_20;
-} PokeIconSlot44300; // size = 0x24
 
 // Render list made by func_800437B4; func_80043714 sets the geo layout at 0x14 and
 // D_80094CF0 at 0x18.
-typedef struct PokeIconList44300 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 count;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ void *unk_08;
-    /* 0x0C */ PokeIconSlot44300 *slots;
-    /* 0x10 */ u8 *depth; // shared depth image, made when arg0 is not NULL
-    /* 0x14 */ s32 unk_14;
-    /* 0x18 */ s32 unk_18;
-} PokeIconList44300; // size = 0x1C
 
 // PORT: main_pool_alloc is declared in main_pool.h
 // PORT: func_800071A4 is declared in port_types.h
@@ -171,18 +150,6 @@ s32 func_80043AA0(void *arg0, s32 arg1, s16 arg2) {
     return var_v1;
 }
 
-typedef struct { u32 words[3]; } CopyValue_80043AEC;
-typedef struct {
-    u8 unused[8];
-    CopyValue_80043AEC value;
-    u8 tail[0x10];
-} CopyRow_80043AEC;
-typedef struct {
-    u8 unused[2];
-    s16 count;
-    u8 pad[8];
-    CopyRow_80043AEC *rows;
-} CopyState_80043AEC;
 
 s32 func_80043AEC(CopyState_80043AEC *arg0, s32 arg1, void *arg2) {
     s32 result = 0;
@@ -227,7 +194,6 @@ s32 func_80043B8C(void *arg0, s32 arg1, u16 arg2) {
     return var_v1;
 }
 
-typedef struct { u8 pad0[2]; s16 count; u8 pad4[8]; u8 *base; } Func80043BD4State;
 s32 func_80043BD4(Func80043BD4State *arg0, s32 arg1, s32 arg2) {
     s32 var_v1 = 0;
     if ((arg0 != NULL) && (arg1 < arg0->count)) {
@@ -259,7 +225,6 @@ extern s32 SceneObject_SetModelVariant(u8 *, s32, u16);
 extern void ModelAnim_SetFrame(u8 *, s16);
 
 // Three-component vector copied into the model's 0x24 field.
-typedef struct { s32 x, y, z; } IconVector44300;
 
 // Textures the icon slots into a shared color/depth pair, choosing one of two
 // render paths per slot.
@@ -324,17 +289,14 @@ void func_80043C14(PokeIconList44300 *arg0, s32 arg1) {
 }
 /* mkdraft:func_80043C14 end */
 
-typedef union { s32 word; s8 bytes[4]; } Adj44300;
 
-extern u16 Color_AdjustRGB5551(u16, Adj44300);
+extern u16 Color_AdjustRGB5551(u16, ColorAdjustment); // PORT: as in 229E0.h; the packed adjustment word is passed as a ColorAdjustment
 extern s32 Pokemon_GetDisplaySpecies();
 extern s32 func_8006456C(s32);
 extern s32 func_800427B8(s32);
 extern s32 func_800428F8(s32);
-extern s32 func_80041FD0(s32, u16, Adj44300, s32);
-extern Adj44300 func_8003F5AC(u8 *);
-extern s16 D_80094D80;
-
+extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
+extern Func80041FA0State func_8003F5AC(u8 *);
 
 
 s32 func_80043E70(u8 *arg0, s32 arg1) {
@@ -344,7 +306,7 @@ s32 func_80043E70(u8 *arg0, s32 arg1) {
         *(s16 *)(arg0 + 6) = *(s16 *)(arg0 + 6) - 1;
         if (*(s16 *)(arg0 + 6) == 0) {
             u8 *slot = *(s16 *)(arg0 + 4) * 0x24 + *(u8 **)(arg0 + 0xC);
-            Adj44300 adjustment;
+            Func80041FA0State adjustment;
 
             result = *(s16 *)(arg0 + 4);
             *(u16 *)slot &= ~1;
@@ -365,7 +327,7 @@ s32 func_80043E70(u8 *arg0, s32 arg1) {
                     u16 *pixels = *(u16 **)(image + 8);
 
                     for (i = 0; i < total; i++, pixels++) {
-                        *pixels = Color_AdjustRGB5551(*pixels, adjustment);
+                        *pixels = Color_AdjustRGB5551(*pixels, (ColorAdjustment){ .raw = adjustment.word });
                     }
                 }
             }
@@ -385,7 +347,7 @@ s32 func_80043E70(u8 *arg0, s32 arg1) {
             slot = *(u8 **)(arg0 + 0xC) + i * 0x24;
             if (*(u16 *)slot & 1) {
                 s32 species;
-                Adj44300 adjustment2;
+                Func80041FA0State adjustment2;
                 s32 variant = 0;
                 u16 monId;
 
@@ -422,17 +384,6 @@ s32 func_80043E70(u8 *arg0, s32 arg1) {
 typedef struct B4410Value B4410Value; typedef struct B4410Entry B4410Entry; typedef struct B4410State B4410State; struct B4410Value { u8 pad[8]; s32 value; }; struct B4410Entry { u8 pad[0x18]; B4410Value *value; u8 tail[8]; }; struct B4410State { u8 pad0[2]; s16 count; u8 pad4[8]; B4410Entry *entries; };
 s32 func_8004410C(B4410State *arg0, s32 arg1) { s32 result = 0; if (arg1 < arg0->count) { result = arg0->entries[arg1].value->value; } return result; }
 
-typedef struct unk_func_80044144 {
-    u16 unk_00;
-    u8 unk_02[34];
-} unk_func_80044144;
-
-typedef struct unk_func_80044144_arg0 {
-    u8 unk_00[2];
-    s16 unk_02;
-    u8 unk_04[8];
-    unk_func_80044144* unk_0C;
-} unk_func_80044144_arg0;
 
 s32 func_80044144(unk_func_80044144_arg0* arg0) {
     s32 var_v1 = 1;
@@ -468,4 +419,3 @@ s32 func_8004418C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 extern s8 D_80094CF4; void func_80044250(s8 value) { D_80094CF4 = value; }
-#endif

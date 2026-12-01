@@ -1,7 +1,7 @@
 #include "global.h"
+#include "fragment28.h"
 
 
-#ifdef VERSION_US
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1);
@@ -30,4 +30,3 @@ s32 fragment28_main(UNUSED s32 arg0, UNUSED s32 arg1) {
     main_pool_pop_state(0x4241544C);
     return 0;
 }
-#endif

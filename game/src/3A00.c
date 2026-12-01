@@ -1,10 +1,10 @@
 #include "global.h"
+#include "3A00.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 
 
 
-#ifdef VERSION_US
 // PORT: the memory pools carved from the main pool, with host pointers (declarations in game/include/main_pool.h,
 // after Plethron's game/src/memory.c and main_pool.c, which are the same code in Stadium 1). On the N64 their headers
 // are views with 32-bit pointers (a pool's first free block overlaps its free list's size word at 0x28; a bump state's
@@ -190,4 +190,3 @@ void MainPool_ResetState(void *arg0) {
     state->base = ptr;
     state->bump = ptr;
 }
-#endif

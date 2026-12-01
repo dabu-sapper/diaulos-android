@@ -1,16 +1,14 @@
 #include "global.h"
 #include "controller.h"
+#include "6670.h"
 
 
-#ifdef VERSION_US
 // Defined in this file so IDO's assembler can give each port's status and pad
 // stores in func_80005A70 one shared lui; with an extern declaration it
 // emits a lui per store.
 ControllerState D_800CE060[4];
 
 extern u8 D_800CE118;
-extern OSContStatus D_800CE120[4];
-extern OSContPad D_800CE130[4];
 
 // Clears the four controller records and, for each port bit set in D_800CE118
 // by func_8000644C, stores the 1-based port number and that port's
@@ -65,7 +63,6 @@ extern void Cont_BlockEepromQueue(void); extern OSMesgQueue D_800CE100;
 void Cont_StartReadInputs(void) { Cont_BlockEepromQueue(); osContStartReadData(&D_800CE100); }
 
 /* mkdraft:func_80005F0C begin */
-extern void Cont_NoBlockEepromQueue(void);
 extern s32 GbPak_PollConnection();
 extern OSMesgQueue D_800CE100;
 
@@ -193,7 +190,6 @@ s32 func_800061EC(void) {
 
 extern u8 D_800CE119; s32 func_80006230(void) { return D_800CE119 != 0; }
 
-extern void Cont_NoBlockEepromQueue(void);
 s32 func_80006240(u8 *buffer, u32 size, s32 inaddr) {
     s32 result = 1;
     if (D_800CE119) {
@@ -234,10 +230,7 @@ void Cont_InitEepromQueue(void) { extern OSMesgQueue D_800CE150; extern OSMesg D
 
 extern s32 osEepromProbe(OSMesgQueue *);
 extern OSMesgQueue D_800CE100;
-void Cont_InitEepromQueue(void);
-void Cont_InitEepromQueue(void);
 extern OSMesgQueue D_800CE100;
-extern void *D_800CE148;
 
 u8 func_8000644C(void)
 {
@@ -269,4 +262,3 @@ u8 func_8000644C(void)
   func_80005A70();
   return D_800CE118;
 }
-#endif

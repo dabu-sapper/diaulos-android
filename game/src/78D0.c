@@ -1,7 +1,7 @@
 #include "global.h"
+#include "78D0.h"
 
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 
 // PORT: the two display list buffers. On the N64 they are words at D_800D0518 (buffer 0, buffer 1, the end of the
@@ -15,7 +15,6 @@ typedef struct DisplayListState {
 static DisplayListState sDisplayLists;
 
 // PORT: main_pool_alloc_with_func is declared in main_pool.h
-extern void Gfx_SwapDisplayListBuffer(void);
 void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1) {
     sDisplayLists.index = 0;
     sDisplayLists.size = arg0;
@@ -63,4 +62,3 @@ Gfx *Gfx_AllocDisplayList(s32 arg0) {
 s32 Gfx_GetDisplayListRemaining(void) {
     return (s32)(sDisplayLists.end - (u8 *)D_800D0510);
 }
-#endif

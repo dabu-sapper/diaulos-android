@@ -1,8 +1,8 @@
 #include "229E0.h"
+#include "40600.h"
 #include "port_endian.h"
 #include <stdio.h>
 
-#ifdef VERSION_US
 
 /*
  * PORT: the geo layout processor, rewritten for the host after Stadium 1's (Stadion's game/src/geo_layout.c), whose
@@ -20,7 +20,7 @@
 int Lift_IsRaw(const void *host);
 int Lift_ScalarSize(const void *host);
 int Lift_IsLifted(const void *host);
-int Port_VIsRaw(const void *p);
+// PORT: Port_VIsRaw is declared in memmap.h
 
 static S1_MainPoolState *sGeoPool;          // D_80126450
 static S1_GraphNode *sGeoRootNode;          // D_80126454
@@ -448,4 +448,3 @@ void *process_geo_layout(S1_MemoryBlock *pool, void *script) {
     return sGeoRootNode;
 }
 
-#endif

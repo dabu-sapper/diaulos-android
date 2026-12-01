@@ -1,20 +1,18 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment5.h"
 
 
 void func_83200020(void) {
 }
 
-#ifdef VERSION_US
 extern void func_81600F0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern void WidgetResources_DrawRecords(void *arg0, void *arg1, void *arg2);
 void func_83200028(void *arg0, void *arg1, void *arg2) {
     func_81600F0C(*(void **)((u8 *)arg1 + 0x38), 0, 0, 0x280, 0x1E0);
     WidgetResources_DrawRecords(arg0, arg1, arg2);
 }
-#endif
 
-#ifdef VERSION_US
 
 /* mkdraft:func_83200078 begin */
 extern Gfx *D_800D0510;
@@ -25,7 +23,6 @@ extern s32 func_8004D1FC(void *arg0);
 extern void func_81801810(u8 *arg0, s32 arg1, s32 arg2);
 extern void func_8180189C(u8 *arg0, void *arg1, f32 arg2);
 extern void Gfx_SetVertexAttributes(Vtx *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9);
-
 
 
 void func_83200078(void *arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4) {
@@ -73,9 +70,7 @@ void func_83200078(void *arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4) {
     gSP2Triangles(D_800D0510++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
 /* mkdraft:func_83200078 end */
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_83200484 begin */
 extern void WidgetResources_DrawRecords(void *arg0, void *arg1, void *arg2);
 extern u8 *WidgetTexture_GetDescriptor(void *arg0);
@@ -87,22 +82,8 @@ extern void func_800499EC(void);
 extern void func_818055E0(void *arg0, void *arg1);
 extern Gfx *D_800D0510;
 
-extern void func_83200078(void *arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4);
-extern f32 D_83200DA4;
-extern f32 D_83200DA8;
-extern f32 D_83200DAC;
-
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-} WidgetTextureRef;
-
-typedef struct {
-    WidgetTextureRef refs[3];
-} WidgetTextureRefList;
 
 extern WidgetTextureRefList D_83200CF8;
-
 
 
 void func_83200484(void *arg0, u8 *arg1, void *arg2) {
@@ -123,24 +104,10 @@ void func_83200484(void *arg0, u8 *arg1, void *arg2) {
     func_800499EC();
 }
 /* mkdraft:func_83200484 end */
-#endif
 
-#ifdef VERSION_US
-extern u8 D_83200D38[];
 extern void WidgetState_Initialize(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4);
 extern void WidgetTree_OpenMessagePanel_fragment4(void *arg0);
 // PORT: func_8004D690 is declared in port_types.h
-typedef struct {
-    u8 pad00[0x1E];
-    u8 active;
-    u8 pad1F[0x19];
-    void *resource0;
-    void *resource1;
-    u16 value;
-    u8 width;
-    u8 height;
-    u8 flags;
-} Frag5Resource;
 void func_83200744(Frag5Resource *arg0, s32 arg1) {
     _bzero(arg0, 0x48);
     WidgetState_Initialize(arg0, 0, 2, D_83200D38, arg1);
@@ -153,9 +120,7 @@ void func_83200744(Frag5Resource *arg0, s32 arg1) {
     arg0->height = 0x1E;
     arg0->flags = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80064D28(void);
 extern void StageFade_StartFromOpaque(s32);
 extern s32 StageContext_GetFadeMode();
@@ -163,7 +128,6 @@ extern void WidgetState_Update(u8 *);
 extern s32 func_81804A20(u8 *);
 extern void func_800225C4(s32);
 extern void StageFade_StartFromTransparent(s32);
-extern u8 D_83200DB0[];
 s32 func_832007D4(s32 arg0) {
     func_80064D28();
     switch (arg0) {
@@ -197,10 +161,7 @@ s32 func_832007D4(s32 arg0) {
     }
     return arg0;
 }
-#endif
 
-#ifdef VERSION_US
-extern u8 D_83200DB0[];
 extern void BgStage_DrawFrame(void);
 extern void func_818017A8(void);
 extern void WidgetDefinitions_Draw(void *);
@@ -211,11 +172,7 @@ void func_832008F0(s32 arg0) {
     WidgetDefinitions_Draw(D_83200DB0);
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
-extern s32 func_832007D4(s32 arg0);
-extern void func_832008F0(s32 arg0);
 void func_8320092C(s32 arg0, s32 arg1) {
     s32 state = 0;
     while (state != 4) {
@@ -223,9 +180,7 @@ void func_8320092C(s32 arg0, s32 arg1) {
         func_832008F0(state);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
@@ -241,9 +196,6 @@ extern void func_81801794(void);
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern u8 D_83200D88[];
-extern u8 D_83200D90[];
-extern s32 D_83200DF8;
 void func_8320097C(s32 arg0, s32 arg1) {
     void *sp24; // PORT: a pointer (was 32-bit)
 
@@ -264,9 +216,7 @@ void func_8320097C(s32 arg0, s32 arg1) {
     StageFade_StartFromOpaque(1);
     func_81801794();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
@@ -277,14 +227,11 @@ void func_83200A84(s32 arg0, s32 arg1) {
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
 }
-#endif
 
-#ifdef VERSION_US
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_8320097C();
 extern void func_8320092C();
-extern void func_83200A84(s32 arg0, s32 arg1);
 s32 fragment5_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x57445052);
     func_8320097C(arg0, arg1);
@@ -293,4 +240,3 @@ s32 fragment5_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x57445052);
     return 0;
 }
-#endif

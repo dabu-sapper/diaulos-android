@@ -1,9 +1,7 @@
 #include "global.h"
 #include "controller.h"
+#include "43700.h"
 
-
-#ifdef VERSION_US
-extern s32 D_80126F40;
 
 s32 func_80042B00(s32 arg0, s32 arg1) {
     if (!arg0) {
@@ -37,7 +35,6 @@ void func_80042BB0(u16 *arg0) {
     *arg0 &= (u16)~2;
 }
 
-extern u8 D_80094C64;
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern s32 process_geo_layout();
@@ -54,19 +51,6 @@ void func_80042BC0(u8 *arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4) {
     GeoCamera_SetPerspective((void *)(u32)*(u32 *)((u8 *)(u32)*(u32 *)(arg0 + 0x18) + 0xC), 30.0f, 100.0f, 12800.0f);
 }
 
-typedef struct ModelPreviewState {
-    u16 flags, clearColor;
-    s16 width, height;
-    void *callback;
-    s16 countdown, rotationStep;
-    f32 scale;
-    void *resource;
-    void *layout;
-    u8 *model;
-    u8 *image;
-    u8 *depth;
-    u8 selection[8];
-} ModelPreviewState;
 // PORT: main_pool_alloc is declared in main_pool.h
 // PORT: func_800071A4 is declared in port_types.h
 extern void GfxImage_AttachDepthBuffer(u8 *, u8 *);
@@ -99,16 +83,10 @@ s32 func_80042D54(u8 *arg0, u16 arg1) { s32 result = 0; if (arg0 != NULL) { *(u1
 
 s32 func_80042D74(u8 *arg0, s32 arg1) { s32 result = 0; if (arg0 != NULL) { *(s32 *)(arg0 + 8) = arg1; result = 1; } return result; }
 
-typedef struct { f32 x, y, z; } FleetVec3f4C2E0;
-typedef struct { s16 x, y, z; } PreviewRotation;
-typedef struct PreviewSelectionRecord { u16 flags, unknown02; u32 value; } PreviewSelectionRecord;
-typedef struct { u8 unknown00[8]; void **models; } PreviewResourceModel;
-typedef struct { u8 unknown00[56]; PreviewResourceModel *model; } PreviewResourceView;
-typedef struct { u8 unknown00[64]; void *loadedCurve; } SceneAnimationResource;
-extern PreviewRotation D_800948DC;
+extern Vec3s D_800948DC;
 extern s32 Pokemon_GetDisplaySpecies(u8 *);
 extern f32 func_8004B888(s32);
-extern s32 func_8004B7E0(s32, FleetVec3f4C2E0 *);
+extern s32 func_8004B7E0(s32, Vec3f *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 SceneObject_SetModelVariant(u8 *, s32, u16);
@@ -130,8 +108,8 @@ void ModelPreview_RefreshSelection(void *state) {
     ((ModelPreviewState *)state)->rotationStep = 256;
     ((ModelPreviewState *)state)->countdown = 0;
     ((ModelPreviewState *)state)->scale = func_8004B888(species);
-    func_8004B7E0(species, (FleetVec3f4C2E0 *)(((ModelPreviewState *)state)->model + 0x24));
-    *(PreviewRotation *)(((ModelPreviewState *)state)->model + 0x1E) = D_800948DC;
+    func_8004B7E0(species, (Vec3f *)(((ModelPreviewState *)state)->model + 0x24));
+    *(Vec3s *)(((ModelPreviewState *)state)->model + 0x1E) = D_800948DC;
     func_8003F1DC(((ModelPreviewState *)state)->model);
     func_8003F114(((ModelPreviewState *)state)->model, 0, (s16)species, ((PreviewResourceView *)((ModelPreviewState *)state)->resource)->model->models[0]);
     SceneObject_SetModelVariant(((ModelPreviewState *)state)->model, species, variant);
@@ -141,11 +119,9 @@ void ModelPreview_RefreshSelection(void *state) {
     func_80042BB0((u16 *)selection);
 }
 
-typedef union { s32 word; s8 bytes[4]; } Func80041FA0State;
 extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
 extern s32 func_8006456C(s32);
 extern void func_800428F8(s32);
-extern void func_80042B20(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4);
 s32 ModelPreview_SetSelection(u8 *root, s32 from_record, s32 value, s32 load) {
     s32 result = 0;
     s32 species;
@@ -188,15 +164,6 @@ void func_80042FE4(void* arg0, void* arg1) {
     ModelPreview_SetSelection(arg0, 0, arg1, 0);
 }
 
-typedef struct PreviewSelectionPair {
-    u32 first, second;
-} PreviewSelectionPair;
-typedef struct PreviewSelectionView {
-    u8 unknown00[20];
-    void *resource;
-    u8 unknown18[16];
-    PreviewSelectionPair selection;
-} PreviewSelectionView;
 // Reuse a selection only when both preview states share the same resource.
 s32 ModelPreview_TryCopySelection(PreviewSelectionView *dest, PreviewSelectionView *source) {
     s32 result = 0;
@@ -219,7 +186,6 @@ s32 func_80043064(u8 *arg0) {
     return result;
 }
 
-extern s32 D_80094C60;
 // Modes 1-3 edit position, 4 edits rotationY, 5 scale, and 6 animation frame.
 void ModelPreview_ApplyEditControls(ModelPreviewState *state) {
     state->flags &= ~4;
@@ -345,7 +311,6 @@ void ModelPreview_UpdateAutoRotation(u8 *state) {
     rotation[0] = Math_StepToS(rotation[0], 0, increment);
 }
 
-extern s32 D_80094C60;
 extern s32 func_8004335C();
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 void func_80043500(u8 *arg0) {
@@ -416,4 +381,3 @@ void func_800436CC(s32 value) { if (value >= 0 && value < 7) D_80094C60 = value;
 s32 func_800436E8(void) {
     return D_80094C60;
 }
-#endif

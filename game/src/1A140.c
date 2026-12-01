@@ -1,7 +1,7 @@
 #include "global.h"
+#include "1A140.h"
 
 
-#ifdef VERSION_US
 void func_80019540(void *arg0, s32 arg1) {
     u32 sp1C;
 
@@ -18,9 +18,6 @@ void func_80019580(void *arg0, s32 arg1) {
     osSetIntMask(sp1C);
 }
 
-
-extern u8 D_8008FAA0;
-extern u8 Audio_AiHdwrBugFlag;
 
 s32 func_800195C0(void *bufPtr, s32 size) {
     char *bptr = bufPtr;
@@ -47,17 +44,11 @@ s32 func_800195C0(void *bufPtr, s32 size) {
 }
 
 
-extern u8 D_8008FAB8;
-extern u8 D_8008FB28;
-extern void *D_8008FC18;
-extern void *D_8008FC1C;
-
 void func_80019634(s32 arg0) {
     D_8008FC18 = (arg0 * 0x22) + &D_8008FB28;
     D_8008FC1C = (arg0 * 0x10) + &D_8008FAB8;
 }
 
-extern s16 D_8008FAA4[];
 
 s32 func_80019670(s32 arg0) {
     s32 var_v1 = 0;
@@ -97,4 +88,3 @@ loop_1:
     *arg1 = var_s1;
     return 0;
 }
-#endif

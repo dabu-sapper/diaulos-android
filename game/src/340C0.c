@@ -1,6 +1,6 @@
 #include "229E0.h"
+#include "340C0.h"
 
-#ifdef VERSION_US
 
 void GbAudio_UpdateSquare1Registers(u8 channel) {
     if ((&D_800D2B78 + channel * 0x3C)[0x14] & 8) {
@@ -111,9 +111,6 @@ void GbAudio_UpdateNoiseRegisters(u8 channel) {
 }
 
 extern u8 D_800D2C6B;
-extern u8 D_800D2CA7;
-extern u8 D_800D2CE3;
-extern u8 D_800D2D1F;
 s32 func_80033950(void) {
     if (D_800D2C6B & 1) {
         return 1;
@@ -167,7 +164,6 @@ void func_80033ACC(u8 arg0) {
 /* mkdraft:func_80033B04 begin */
 extern u8 D_800D2B78;
 extern u16 D_800D2B44;
-
 
 
 void func_80033B04(u8 arg0) {
@@ -555,8 +551,6 @@ u8 func_800347E8(u8 arg0) {
 }
 
 /* mkdraft:func_80034838 begin */
-extern u16 D_800925EC[];
-
 
 
 s32 func_80034838(u8 arg0, u8 arg1, u8 arg2)
@@ -781,4 +775,3 @@ u8 GbAudio_GetActiveChannelMask(void) {
     return mask;
 }
 
-#endif

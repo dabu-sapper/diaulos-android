@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment83.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_80064D28(void);
@@ -7,44 +8,25 @@ void func_80064D28(void);
 
 // Shuffle-order state at 0x82C05E80 (file-scope bss, pinned by
 // linker_scripts/us/datamig_bss.ld). order[] holds slot ids 1..251.
-typedef struct Fragment83OrderState {
-    /* 0x000 */ u8 unk_000;
-    /* 0x001 */ u8 unk_001;
-    /* 0x002 */ u8 unk_002;
-    /* 0x003 */ u8 unk_003;
-    /* 0x004 */ s16 unk_004;
-    /* 0x006 */ s16 unk_006;
-    /* 0x008 */ s16 unk_008;
-    /* 0x00A */ u8 unk_00A[0x42];
-    /* 0x04C */ u8 order[0xFC];
-    /* 0x148 */ u8 unk_148[4];
-} Fragment83OrderState; // size = 0x14C
 
 static Fragment83OrderState D_82C05E80;
 
 
-#ifdef VERSION_US
 extern Gfx* D_800D0510;
 void ParticleGfx_SetPrimColor_fragment83(u8 r, u8 g, u8 b, u8 a) {
     gDPSetPrimColor(D_800D0510++, 0, 0, r, g, b, a);
 }
-#endif
 
-#ifdef VERSION_US
 void func_82C00078(u8 *arg0, u8 arg1) {
     ParticleGfx_SetPrimColor_fragment83(arg0[0], arg0[1], arg0[2], arg1);
 }
-#endif
 
-#ifdef VERSION_US
 void func_82C000B0(u16 arg0, u16 arg1, u16 arg2, u16 arg3) {
     gDPPipeSync(D_800D0510++);
     gDPSetFillColor(D_800D0510++, (((((arg0 << 8) & 0xF800) | ((arg1 << 3) & 0x7C0) | ((arg2 >> 2) & 0x3E) | (arg3 & 1)) << 16) |
         (((arg0 << 8) & 0xF800) | ((arg1 << 3) & 0x7C0) | ((arg2 >> 2) & 0x3E) | (arg3 & 1))));
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_82C000B0(u16, u16, u16, u16);
 void func_82C0012C(s32 arg0) {
     if (arg0 != 0) {
@@ -52,9 +34,7 @@ void func_82C0012C(s32 arg0) {
         func_82C000B0(value[0], value[1], value[2], 1);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx* D_800D0510;
 void func_82C00164(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s16 right;
@@ -70,47 +50,36 @@ void func_82C00164(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     if (arg1 >= 480) arg1 = 479;
     gDPSetScissor(D_800D0510++, G_SC_NON_INTERLACE, arg0, arg1, right, bottom);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_82C00164(s16, s16, u16, u16);
 void func_82C002B8(u8 *arg0) {
     func_82C00164(*(s16 *)(arg0 + 0), *(s16 *)(arg0 + 2), *(u16 *)(arg0 + 4), *(u16 *)(arg0 + 6));
 }
-#endif
 
-#ifdef VERSION_US
 void func_82C002EC(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s32 right = (arg0 + arg2) - 1;
     s32 bottom = (arg1 + arg3) - 1;
 
     gDPScisFillRectangle(D_800D0510++, arg0, arg1, right, bottom);
 }
-#endif
 
 void func_82C003B4(void) {
 }
 
-#ifdef VERSION_US
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_8004D1FC(void *);
 void func_82C003BC(u16 arg0, u16 arg1) {
     void *value = func_8004C990(arg0, arg1);
     func_8004D1FC(value);
 }
-#endif
 
-#ifdef VERSION_US
 // PORT: func_8004D19C is declared in port_types.h
 void func_82C003F8(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     void *value = func_8004C990(arg2, arg3);
     func_8004D19C(arg0, arg1, value, 0, 0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
-extern void func_82C003BC(u16 arg0, u16 arg1);
 void func_82C00444(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     if ((arg2 < 0x20) || (arg3 < 0x20)) return;
     func_82C003BC(0x101, 4);
@@ -121,22 +90,16 @@ void func_82C00444(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     GfxRect_DrawTextured(arg0, arg1 + arg3 - 16, arg2 - 16, 16, 0, 1024, 1024, 1024, 0);
     GfxRect_DrawTextured(arg0 + arg2 - 16, arg1 + arg3 - 16, 16, 16, 0, 1536, 1024, 1024, 0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
-extern void func_82C003BC(u16 arg0, u16 arg1);
 void func_82C00624(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     if (arg2 < 6 || arg3 < 6) return;
     func_82C003BC(0x101,5);
     GfxRect_DrawTextured(arg0,arg1,3,arg3-3,0,0,0x400,0x400,0); GfxRect_DrawTextured(arg0+3,arg1,arg2-6,3,0x40,0,0,0x400,0); GfxRect_DrawTextured(arg0+arg2-3,arg1,3,arg3-3,0x60,0,0x400,0x400,0);
     GfxRect_DrawTextured(arg0,arg1+arg3-3,3,3,0xC0,0,0x400,0x400,0); GfxRect_DrawTextured(arg0+3,arg1+arg3-3,arg2-6,3,0x100,0,0,0x400,0); GfxRect_DrawTextured(arg0+arg2-3,arg1+arg3-3,3,3,0x60,0,0x400,0x400,0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
-extern void func_82C003BC(u16 arg0, u16 arg1);
 void func_82C00804(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     u16 scale;
 
@@ -146,9 +109,7 @@ void func_82C00804(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
         GfxRect_DrawTextured(arg0, arg1, arg2, arg3, 0, 0, scale, 0, 0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82C008BC begin */
 extern Gfx *D_800D0510;
 
@@ -160,30 +121,20 @@ void func_82C008BC(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     }
 }
 /* mkdraft:func_82C008BC end */
-#endif
 
-#ifdef VERSION_US
 extern void func_82C00624(s16, s16, u16, u16);
 extern void func_82C00804(s16, s16, u16, u16);
 void func_82C009F8(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     func_82C00804((s16) (arg0 + 3), (s16) (arg1 + 3), (arg2 - 6) & 0xFFFF, (arg3 - 6) & 0xFFFF);
     func_82C00624(arg0, arg1, arg2, arg3);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_82C008BC(s16, s16, u16, u16);
 void func_82C00A70(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     func_82C008BC((s16) (arg0 + 3), (s16) (arg1 + 3), (arg2 - 5) & 0xFFFF, (arg3 - 6) & 0xFFFF);
     func_82C00624(arg0, arg1, arg2, arg3);
 }
-#endif
 
-#ifdef VERSION_US
-extern Gfx D_82C049D8[];
-extern void ParticleGfx_SetPrimColor_fragment83(u8 r, u8 g, u8 b, u8 a);
-extern void func_82C003F8(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
-extern void func_82C00A70(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
 extern Gfx* D_800D0510;
 void func_82C00AE8(s16 arg0, s16 arg1, u16 arg2, f32 arg3) {
     s16 temp0;
@@ -196,40 +147,13 @@ void func_82C00AE8(s16 arg0, s16 arg1, u16 arg2, f32 arg3) {
         func_82C003F8(arg0 + 3, arg1 + (u16)((f32)(u16)(arg2 - 20) * arg3) + 10, 257, 2);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx D_80094DE0[];
-extern u8 D_82C04918[];
-extern u8 D_82C04C38;
-extern s16 D_82C04C44;
-extern s16 D_82C04C46;
-extern s16 D_82C04C48;
-extern s16 D_82C04C4A;
 
 // Screen rectangle read by func_82C002B8 (scissor) as four s16 values.
-typedef struct unk_D_82C04C38_rect {
-    /* 0x0 */ s16 x;
-    /* 0x2 */ s16 y;
-    /* 0x4 */ s16 width;
-    /* 0x6 */ s16 height;
-} unk_D_82C04C38_rect; // size = 0x8
 
-typedef struct unk_D_82C04C38_entry {
-    /* 0x000 */ unk_D_82C04C38_rect rect;
-    /* 0x008 */ u8 unk_008[452];
-} unk_D_82C04C38_entry; // size = 0x1CC
 
 // Menu state at D_82C04C38. D_82C04C44..D_82C04C4A are the four fields of panelRect.
-typedef struct unk_D_82C04C38 {
-    /* 0x000 */ u8 unk_000;
-    /* 0x001 */ u8 mode;
-    /* 0x002 */ s8 row;
-    /* 0x003 */ u8 unk_003[9];
-    /* 0x00C */ unk_D_82C04C38_rect panelRect;
-    /* 0x014 */ u8 unk_014[0x200];
-    /* 0x214 */ unk_D_82C04C38_entry entries[1];
-} unk_D_82C04C38;
 
 // Draws the panel background for the current menu mode: scissor to a rectangle, run display list
 // D_80094DE0, then fill an inset rectangle in the RGB color at D_82C04918 (func_82C0012C).
@@ -272,16 +196,8 @@ void func_82C00C78(void) {
             break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_80094E38[];
-extern Gfx D_82C049A0[];
-extern u8 D_82C0491C[];
-extern u8 D_82C04920[];
-extern u8 D_82C0492C[];
-extern u8 D_82C04C39;
-extern s16 D_82C04C3E;
 extern void func_8004D878(void *, s32, s32);
 extern void func_8004D998(s32, s32, void *, s32, s32);
 extern void func_800498C4(void);
@@ -292,16 +208,6 @@ extern void func_80049064(s32 arg0, s32 arg1, s32 arg2, s8 *text);
 
 // One page of the 6x6 grid drawn by func_82C00F20. Pages follow D_82C05E80 in .bss
 // (0x148 + page * 0x4B28); func_82C00F20 draws six consecutive pages, wrapping after 6.
-typedef struct Fragment83GridPage {
-    /* 0x0000 */ u32 used;      // zero: the page's cell images and labels are skipped
-    /* 0x0004 */ u8 mask;       // bit n set: column n uses fill color D_82C04918 (if slot[n] != 0)
-    /* 0x0005 */ u8 slot[6];    // passed to func_800647C8 for each column's label
-    /* 0x000B */ u8 unk_00B;
-    /* 0x000C */ u16 ids[6];    // per-column image id, loaded into tex[n] by func_8004D878
-    /* 0x0018 */ u16 loaded[6]; // id currently held in tex[n]
-    /* 0x0024 */ u8 unk_024[4];
-    /* 0x0028 */ u8 tex[6][0xC80];
-} Fragment83GridPage; // size = 0x4B28
 
 #define FRAGMENT83_GRID_PAGE(page) ((Fragment83GridPage *)((u8 *)&D_82C05E80 + 0x148 + (page) * 0x4B28))
 
@@ -417,13 +323,8 @@ void func_82C00F20(void) {
     }
     func_82C00164(*panel_x + 7, *panel_y + 7, 0x205, 0x22);
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82C019B4 begin */
-extern Gfx D_82C049A0[];
-extern u8 D_82C04900[];
-extern u8 D_82C0492C[];
 
 
 // Draws the mode-specific panel contents: a display list append followed by a color set and one
@@ -467,12 +368,8 @@ void func_82C019B4(void) {
     }
 }
 /* mkdraft:func_82C019B4 end */
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82C01C38 begin */
-extern u8 D_82C04900[];
-extern Gfx D_82C04968[];
 
 // Draws the current menu mode's panel: every mode except 6 (and modes past the jump table)
 // runs display list D_82C04968, sets the prim color to opaque white and draws the panel
@@ -516,30 +413,16 @@ void func_82C01C38(void) {
     }
 }
 /* mkdraft:func_82C01C38 end */
-#endif
 
-#ifdef VERSION_US
 extern void Ui_DrawAnimatedTextureMarker(s16, s16);
-extern u8 D_82C04C38;
-extern s16 D_82C04C44;
-extern s16 D_82C04C46;
 void func_82C01E24(void) {
     if (((struct { u8 first; u8 active; s8 row; } *)&D_82C04C38)->active == 1) {
         Ui_DrawAnimatedTextureMarker((s16)(D_82C04C44 + 0x11), (s16)(D_82C04C46 + ((struct { u8 first; u8 active; s8 row; } *)&D_82C04C38)->row * 26 + 0x33));
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
-extern u8 D_82C04924[];
-extern u8 D_82C04928[];
-extern Gfx D_82C04968[];
-extern void func_82C00078(u8 *arg0, u8 arg1);
-extern void func_82C003BC(u16 arg0, u16 arg1);
 extern Gfx* D_800D0510;
-extern u8 D_82C04C38;
-extern s16 D_82C04C44;
 void func_82C01E98(void) {
     s32 i;
     s32 y;
@@ -564,27 +447,16 @@ void func_82C01E98(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
-extern u8 D_82C04C39;
-extern s16 D_82C04C44;
-extern s16 D_82C04C46;
 extern u8 D_80094E38[];
-extern void func_82C003F8(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
 void func_82C01FE4(void) {
     if ((D_82C04C39 == 1) || (D_82C04C39 == 2) || (D_82C04C39 == 4)) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         func_82C003F8((s16)(D_82C04C44 + 0x14), (s16)(D_82C04C46 + 0x13D), 0x33, 0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82C02078 begin */
-extern s32 D_82C04C54;
-extern s8 D_82C04C8C;
-extern u8 D_82C05E90;
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_80049064(s32 arg0, s32 arg1, s32 arg2, s8 *text);
 extern void func_800496A4(s32 arg0, s32 arg1);
@@ -669,9 +541,7 @@ void func_82C02078(void) {
     }
 }
 /* mkdraft:func_82C02078 end */
-#endif
 
-#ifdef VERSION_US
 extern void func_80008648(void);
 extern void BgStage_DrawFrame();
 extern void func_82C00C78();
@@ -694,11 +564,7 @@ void func_82C02328(void) {
     func_82C01C38();
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
-extern u8 D_82C04A14;
-extern s8 D_82C04C42;
 void func_82C02390(void *arg0, void *arg1, s8 arg2) {
     u8 factor;
 
@@ -711,14 +577,6 @@ void func_82C02390(void *arg0, void *arg1, s8 arg2) {
     *(s16 *)((u8 *)arg0 + 2) = (s16)(((*(s16 *)((u8 *)arg1 + 6) - *(s16 *)((u8 *)arg0 + 6)) / 2) +
         *(s16 *)((u8 *)arg1 + 2));
 }
-#endif
-
-#ifdef VERSION_US
-extern u8 D_82C04A18;
-extern u8 D_82C04900[];
-extern u8 D_82C04910[];
-typedef struct { s32 a; s32 b; } Blob8;
-
 
 
 void func_82C02440(void) {
@@ -792,9 +650,7 @@ void func_82C02440(void) {
             break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82C02664(u8 *arg0, u8 arg1) {
     s32 zero;
     s32 index;
@@ -811,9 +667,7 @@ s32 func_82C02664(u8 *arg0, u8 arg1) {
     value += index / 8;
     return (*value & (1 << (7 - bit))) != 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_82C02664(u8 *, u8);
 s32 func_82C026D4(s32 arg0) {
     s32 i;
@@ -827,11 +681,8 @@ s32 func_82C026D4(s32 arg0) {
     }
     return count & 0xFFFF;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82C0273C begin */
-extern u8 D_82C05FC8[];
 
 // Reads D_82C05E80 (file-scope `static Fragment83OrderState`, declared above this
 // function in src/fragments/83/fragment83_code.c; order[] is the u8[0xFC] at +0x4C).
@@ -862,9 +713,7 @@ void func_82C0273C(void) {
     }
 }
 /* mkdraft:func_82C0273C end */
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80063804(u8);
 extern u8 func_80073480(u8);
 
@@ -907,11 +756,8 @@ void func_82C02834(mode)
     (&D_82C05E80)[k].unk_006 = 0;
     (&D_82C05E80)[k].unk_000 = 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_82C02834();
-extern u8 D_82C04C38;
 
 void func_82C02950(void) {
     (*(s8 *)((u8 *)(&D_82C04C38) + (0x124A))) = 0;
@@ -920,14 +766,8 @@ void func_82C02950(void) {
     (*(s8 *)((u8 *)(&D_82C04C38) + (0x1249))) = 1;
     func_82C02834(1);
 }
-#endif
 
-#ifdef VERSION_US
-extern u8 D_82C04A18;
 extern void func_800226C0(s32);
-extern void func_82C02950(void);
-extern u8 D_82C04A14;
-extern u8 D_82C04C38;
 void func_82C0298C(void) {
     struct Record { u8 pad[0x50]; s32 value; u8 tail[0x178]; };
     s32 value;
@@ -948,13 +788,7 @@ void func_82C0298C(void) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
-extern u16 D_82C04C34;
-extern u16 D_82C04C32;
-extern u8 D_82C04C38;
-extern void func_82C0298C(void);
 extern void func_800226C0(s32);
 void func_82C02A44(void) {
     if (D_82C04C34 & 0x800) {
@@ -979,12 +813,8 @@ void func_82C02A44(void) {
         func_800226C0(3);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800226C0(s32);
-extern u8 D_82C04A14;
-extern u16 D_82C04C32;
 void func_82C02B30(void) {
     if (!(D_82C04C32 & 0x8000) && (D_82C04C32 & 0x4000)) {
         (*(s8 *)((u8 *)(&D_82C04C38) + (1))) = 4;
@@ -992,9 +822,7 @@ void func_82C02B30(void) {
         func_800226C0(3);
     }
 }
-#endif
 
-#ifdef VERSION_US
 // Scrolls the 6x6 grid pages of the shuffle-order state by whole rows: unk_004 holds the
 // pixel offset, each 0x3D pixels moves one row (unk_003) and one page (unk_002, mod 6),
 // and the row that comes into view is filled from order[]. Then every page's six slots get
@@ -1094,11 +922,7 @@ void func_82C02B84(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
-extern u8 D_82C04A1C;
-extern u16 D_82C04C30;
 u16 func_82C03134(void) {
     u16 result = 0;
     s8 *state = (s8 *)&D_82C04A1C;
@@ -1145,25 +969,11 @@ u16 func_82C03134(void) {
     return result;
 }
 
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82C0329C begin */
 #include "global.h"
-extern u16 D_82C04C32;
-extern u8 D_82C04C38;
-extern u8 D_82C04A18;
-extern u8 D_82C05E82;
-extern u8 D_82C05E83;
-extern u8 D_82C05E84;
-extern u8 D_82C05E86;
-extern u8 D_82C05E88;
-extern u8 D_82C05E90;
 extern void func_800226C0(s32);
 extern void func_82C02834();
-extern void func_82C02B84(void);
-extern u16 func_82C03134(void);
-
 
 
 void func_82C0329C(void) {
@@ -1213,12 +1023,9 @@ void func_82C0329C(void) {
     func_82C02B84();
 }
 /* mkdraft:func_82C0329C end */
-#endif
 
-#ifdef VERSION_US
 extern void func_82C02A44();
 extern void func_82C0329C();
-extern u8 D_82C04C39;
 void func_82C033E4(void) {
     switch (D_82C04C39) {                           /* irregular */
     case 1:
@@ -1232,12 +1039,7 @@ void func_82C033E4(void) {
         return;
     }
 }
-#endif
 
-#ifdef VERSION_US
-extern u8 D_82C04A10;
-extern u16 D_82C04C30;
-extern u16 D_82C04C34;
 void func_82C03450(void) {
     func_80064D28();
     if (D_82C04A10 != 0) {
@@ -1250,9 +1052,7 @@ void func_82C03450(void) {
     D_82C04C32 = 0;
     D_82C04C34 = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_82C02440();
 extern void func_82C033E4();
 extern void func_82C03450();
@@ -1264,19 +1064,13 @@ void func_82C034C8(void) {
         func_82C02328();
     } while ((*(u8 *)((u8 *)(&D_82C04C38) + (1))) != 9);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8004C8C0(s32);
 void func_82C03524(void) { func_8004C8C0(0x101); func_8004C8C0(0x102); func_8004C8C0(0x33); func_8004C8C0(0x79); func_8004C8C0(0x1B); func_8004C8C0(0x1C); func_8004C8C0(0x123); }
-#endif
 
-#ifdef VERSION_US
 extern void func_8004C4B0();
 void func_82C03574(void) { func_8004C4B0(21); func_8004C4B0(19); }
-#endif
 
-#ifdef VERSION_US
 extern s8 * HAL_Strcpy(s8 *, s8 *);
 extern s32 func_8004C594(s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
@@ -1300,9 +1094,7 @@ s32 func_82C0359C(s32 *arg0, s32 arg1, u8 *arg2) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 // PORT: func_8004C874 is declared in port_types.h
 s32 func_82C03674(s32 arg0, s32 arg1, void *arg2) {
@@ -1316,9 +1108,7 @@ s32 func_82C03674(s32 arg0, s32 arg1, void *arg2) {
     }
     return var_v1;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82C036E4(s32 arg0, s32 arg1, void *arg2) {
     switch (*(s16 *)((u8 *)arg2 + 0x34)) {
         case 11:
@@ -1347,9 +1137,7 @@ s32 func_82C036E4(s32 arg0, s32 arg1, void *arg2) {
     }
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82C0383C(s32 arg0, s32 arg1, void *arg2) {
     s32 result = 0;
 
@@ -1378,9 +1166,7 @@ s32 func_82C0383C(s32 arg0, s32 arg1, void *arg2) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82C03904(s32 arg0, s32 arg1, void *arg2) {
     s32 var_v1;
 
@@ -1392,9 +1178,7 @@ s32 func_82C03904(s32 arg0, s32 arg1, void *arg2) {
     }
     return var_v1;
 }
-#endif
 
-#ifdef VERSION_US
 // Fills the two text fields of arg0 (+4 and +0x54) from message bank 21,
 // choosing messages by the s16 type at arg2+0x34 and, for types 14 and the
 // default, by whether the bytes at arg2+0x36/0x37 are equal (100 at +0x37
@@ -1521,9 +1305,7 @@ s32 func_82C03974(s32 arg0, s32 arg1, void *arg2)
 
   return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004C594(s32, s32);
 extern void *func_8004C8A0(void *, s32, s32, s32);
 s32 func_82C03CA8(s32 arg0, s32 arg1, void *arg2) {
@@ -1551,9 +1333,7 @@ s32 func_82C03CA8(s32 arg0, s32 arg1, void *arg2) {
     }
     return var_v1;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82C03D50(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_v1;
 
@@ -1565,9 +1345,7 @@ s32 func_82C03D50(s32 arg0, s32 arg1, s32 arg2) {
     }
     return var_v1;
 }
-#endif
 
-#ifdef VERSION_US
 extern s8 * HAL_Strcpy(s8 *, s8 *);
 // PORT: func_8004C874 is declared in port_types.h
 s32 func_82C03DC0(s32 arg0, s32 arg1, void *arg2) {
@@ -1600,18 +1378,13 @@ s32 func_82C03DC0(s32 arg0, s32 arg1, void *arg2) {
     }
     return var_v1;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82C03EE0(s8 *arg0, s32 arg1, s32 arg2) {
     HAL_Strcpy(arg0 + 4, func_8004C874(0x15, 7));
     HAL_Strcpy(arg0 + 0x54, func_8004C874(0x15, 0x20));
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
-typedef struct { u8 pad[0x40]; s32 unk40; } Unk82C03F40;
 extern s8 * HAL_Strcpy(s8 *, s8 *);
 // PORT: func_8004C874 is declared in port_types.h
 s32 func_82C03F40(s32 arg0, s32 arg1, void *arg2) {
@@ -1625,9 +1398,7 @@ s32 func_82C03F40(s32 arg0, s32 arg1, void *arg2) {
     }
     return var_v1;
 }
-#endif
 
-#ifdef VERSION_US
 // PORT: func_8004C874 is declared in port_types.h
 s32 func_82C03FB4(s32 arg0, s32 arg1, void *arg2) {
     HAL_Strcpy(arg0 + 4, func_8004C874(0x15, 0x10));
@@ -1638,9 +1409,7 @@ s32 func_82C03FB4(s32 arg0, s32 arg1, void *arg2) {
     }
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82C0405C(s32 arg0, s32 arg1, void *arg2) {
     s32 result = 0;
 
@@ -1671,9 +1440,7 @@ s32 func_82C0405C(s32 arg0, s32 arg1, void *arg2) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 // PORT: func_8004C874 is declared in port_types.h
 s32 func_82C0412C(s32 arg0, s32 arg1, void *arg2) {
@@ -1701,9 +1468,7 @@ s32 func_82C0412C(s32 arg0, s32 arg1, void *arg2) {
     }
     return var_v1;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82C041CC(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_v1;
 
@@ -1715,13 +1480,8 @@ s32 func_82C041CC(s32 arg0, s32 arg1, s32 arg2) {
     }
     return var_v1;
 }
-#endif
 
-#ifdef VERSION_US
-extern u8 D_82C04C3B;
-extern u8 D_82C04C88[];
 extern s32 func_800472E0(void *);
-extern u8 D_82C04C38;
 void func_82C0423C(void) {
     typedef struct { u8 b[8]; } Blob;
     typedef struct { u8 pad0[0x50]; s32 active; u8 pad1[0x168]; Blob src; Blob dst; u8 pad2[0x40]; s16 x; s16 y; s16 w; s16 h; } Rec;
@@ -1738,9 +1498,7 @@ void func_82C0423C(void) {
         } while (s4 < (s32)D_82C04C3B);
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82C04350 begin */
 extern s32 func_82C0359C(s32 *, s32, u8 *);
 extern s32 func_82C03674(s32, s32, void *);
@@ -1757,8 +1515,6 @@ extern s32 func_82C03FB4(s32, s32, void *);
 extern s32 func_82C0405C(s32, s32, void *);
 extern s32 func_82C0412C(s32, s32, void *);
 extern s32 func_82C041CC(s32, s32, s32);
-extern u8 D_82C04C38;
-extern u8 D_82C04C88[];
 
 // Rebuilds the text records of the menu at D_82C04C38. The 0x11F8-byte record
 // area starts at D_82C04C88 (offset 0x50 of the menu state) and holds records of
@@ -1801,11 +1557,7 @@ void func_82C04350(void) {
     ((u8 *)&D_82C04C38)[3] = count;
 }
 /* mkdraft:func_82C04350 end */
-#endif
 
-#ifdef VERSION_US
-extern s32 D_82C04C50;
-extern s32 D_82C04C54;
 // PORT: func_8004C54C is declared in port_types.h
 
 // Mode-indexed window setup for the menu whose context pointer sits in
@@ -1861,31 +1613,16 @@ void func_82C0458C(void) {
         return;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004C594(s32, s32);
 extern void *func_8004C8A0(void *, s32, s32, s32);
 s32 func_82C026D4(s32);
-extern s32 D_82C04C50;
-extern u8 D_82C05E90;
 void func_82C04778(void) {
     func_8004C594(3, func_82C026D4(D_82C04C50 + 0x14));
     func_8004C8A0(&D_82C05E90, 0x3C, 0x15, 4);
 }
-#endif
 
-#ifdef VERSION_US
 // PORT: func_8004C09C is declared in port_types.h
-extern void func_82C04350(void);
-extern void func_82C0458C(void);
-extern void func_82C03524(void);
-extern void func_82C03574(void);
-extern void func_82C0423C(void);
-extern void func_82C04778(void);
-extern u8 D_82C04A14;
-extern u8 D_82C04C38;
-extern s16 D_82C04C44;
 s32 func_82C047C4(s32 arg0, s32 arg1) {
     typedef struct { u8 bytes[8]; } Blob;
     typedef struct { u8 a, b, c, d, e, pad; s16 f, g; u8 h; u8 pad2[9]; s32 i, j; } State;
@@ -1910,16 +1647,13 @@ s32 func_82C047C4(s32 arg0, s32 arg1) {
     func_82C0458C();
     func_82C04778();
 }
-#endif
 
-#ifdef VERSION_US
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern s32 func_82C047C4(s32, s32);
 extern void func_80008624(void);
 extern void StageLoader_WaitForRetrace(void);
 extern void func_800226C0(s32);
-extern void func_82C034C8(void);
 s32 fragment83_main(void *arg0, s32 arg1) {
     if (arg1 == 0) {
         return 0;
@@ -1933,4 +1667,3 @@ s32 fragment83_main(void *arg0, s32 arg1) {
     main_pool_pop_state(0x524C5649);
     return 0;
 }
-#endif

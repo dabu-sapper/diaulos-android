@@ -1,14 +1,13 @@
 #include "global.h"
+#include "8470.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void Gfx_SwapDisplayListBuffer(void);
 
 
 
-#ifdef VERSION_US
 StageContextRecord *D_800D0554; // PORT: a host pointer, defined here (the lifter placed it in an N64-sized block)
 extern Gfx *D_800D0510;
-extern Gfx D_800872D8[];
 void StageFade_Update(void) {
     u8 alpha, red, green, blue;
     if (((u8 *)D_800D0554)[0x11] != 0) {
@@ -110,8 +109,6 @@ extern void GfxImage_ResetCurrent(void);
 extern s32 func_8000339C(void);
 // PORT: Memmap_SetSegmentMap is declared in memmap.h
 // PORT: Memmap_SetSegments is declared in memmap.h
-extern void Gfx_SetDefaultRenderState(void);
-extern void Gfx_SetDefaultGeometryState(void);
 void func_80007E18(void) {
     GfxImage_ResetCurrent();
     Memmap_SetSegmentMap(0, 0x80000000, func_8000339C());
@@ -120,21 +117,14 @@ void func_80007E18(void) {
     Gfx_SetDefaultGeometryState();
 }
 
-extern Mtx D_800D0558;
-extern Mtx D_80087238;
-extern Vp D_80087278;
-extern Vp D_80087288;
-extern s32 D_80087230;
 extern s32 D_80087234;
 extern void GfxImage_SetRenderTarget(Gfx **, void *);
 extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
-extern void StageFade_Update(void);
 extern void func_8000B0F0(void);
 extern void TextRenderer_FlushQueuedStrings(Gfx **, s32);
 extern void draw_profiler(s32);
 extern void func_800034E4(Gfx **);
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
-extern s32 StageContext_IsHighResolution(void);
 void StageLoader_SetupFrame(void) {
     GfxImage_SetRenderTarget(&D_800D0510, D_800D0554->images[D_800D0554->currentImage]);
     guOrtho(&D_800D0558, 0.0f, 320.0f, 0.0f, 240.0f, -2.0f, 2.0f, 1.0f);
@@ -164,7 +154,6 @@ void StageLoader_SwapDisplayListAndReset(void) { Gfx_SwapDisplayListBuffer(); fu
 // PORT: the frame request (D_800D0540, with D_800D0544/D_800D0548 inside it) is a host record
 static DisplayFrameRequest sStageFrameRequest;
 #define D_800D0540 sStageFrameRequest
-extern void StageLoader_SetupFrame(void);
 // PORT: Gfx_GetDisplayListRange is declared in port_types.h
 void StageLoader_BeginFrame(void) {
     u8 *context;
@@ -184,7 +173,6 @@ void StageLoader_BeginFrame(void) {
     }
 }
 
-extern void BgStage_DrawFrame(void);
 void func_80008188(void) {
     typedef struct { s16 width, height; s16 left, right, top, bottom; } ClearFrameRect;
     BgStage_DrawFrame();
@@ -287,8 +275,6 @@ void func_80008514(void *arg0) { // PORT: the stage context (was s32)
     StageLoader_SwapDisplayListAndReset();
 }
 
-extern void func_80008188(void);
-extern void StageLoader_BeginFrame(void);
 extern void Display_WaitForFrames(s32);
 void func_80008574(void) {
     if (D_800D0554 != 0) {
@@ -325,7 +311,6 @@ s32 func_80008648(void) {
     return *(s8 *)((u8 *)D_800D0554 + 0x17);
 }
 
-extern void StageLoader_SwapDisplayListAndReset(void);
 void func_800086A4(s32 frames) {
     void *request;
     while (frames-- > 0) {
@@ -392,10 +377,6 @@ void BgStage_DrawFrame(void) {
     }
 }
 
-typedef struct {
-    u8 pad16[0x16];
-    s8 index16;
-} Func80008944State;
 void *StageContext_GetCurrentImage(void) { // PORT: the image is a pointer (was s32)
     void *result = NULL;
     if (D_800D0554 != 0) {
@@ -407,4 +388,3 @@ void *StageContext_GetCurrentImage(void) { // PORT: the image is a pointer (was 
 s32 func_80008970(void) { s32 value = 0; if (D_800D0554 != 0) { value = *(s8 *)((u8 *)D_800D0554 + 0x17); } return value; }
 
 s32 StageContext_IsHighResolution(void) { s32 value = 0; if (D_800D0554 != 0) { value = ((s8 *)((u8 *)D_800D0554))[0xC] == 1; } return value; }
-#endif

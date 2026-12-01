@@ -1,7 +1,7 @@
 #include "global.h"
+#include "226C0.h"
 
 
-#ifdef VERSION_US
 extern void func_80015AB8(void);
 extern void func_80018704(s32, f32);
 void func_80021AC0(s32 arg0, s32 arg1) {
@@ -32,7 +32,6 @@ void func_80021B50(void) {
     func_80018728(0x82010000, 0);
 }
 
-extern s32 D_80090090;
 extern s32 func_80017AC0(void);
 extern void func_80034FE0(void);
 s32 Audio_BuildSchedulerTask(void) {
@@ -51,10 +50,6 @@ extern void func_800239C8(void);
 extern void func_80027490(void);
 extern void Audio_UpdateDeferredSounds(void);
 extern void Audio_UpdateCommandQueue(void);
-extern u8 D_80090094;
-extern s32 D_80090098;
-extern u8 D_8009009C;
-extern u8 D_800900A0;
 extern u8 D_80090220;
 extern u8 D_80090A54;
 extern s8 D_80090B80;
@@ -131,4 +126,3 @@ value_selected:
     func_800239C8();
     func_800187AC();
 }
-#endif

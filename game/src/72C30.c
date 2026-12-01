@@ -1,7 +1,7 @@
 #include "global.h"
+#include "72C30.h"
 
 
-#ifdef VERSION_US
 extern s32 func_87F0EFA0;
 // PORT: func_80003240 is declared in memmap.h
 void Minigame_ProcessPlayerEvents(u8 *arg0, u8 arg1, s32 arg2) {
@@ -13,34 +13,6 @@ void Minigame_UpdateControllerState(u8 *arg0, u8 arg1) {
     ((void (*)(u8 *, u8))(void *)func_80003240((uintptr_t)&func_87F0EDDC))(arg0, arg1);
 }
 
-typedef union unk_func_800720A8_1 {
-    u8 unk_00;
-    struct {
-        u8 unk_00 : 1;
-        u8 unk_01 : 1;
-        u8 unk_02 : 1;
-        u8 unk_03 : 5;
-    } unk_01;
-} unk_func_800720A8_1;
-
-typedef struct unk_func_800720A8_2 {
-    s32 unk_00;
-    u8 unk_04[18];
-    unk_func_800720A8_1 unk_16;
-    u8 unk_17;
-} unk_func_800720A8_2;
-
-typedef struct unk_func_800720A8 {
-    s32 unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    unk_func_800720A8_2 unk_08[4];
-    s32 unk_68;
-    u8 unk_6C[2];
-    u8 unk_6E;
-} unk_func_800720A8;
 
 void func_800720A8(unk_func_800720A8 *arg0) {
     s32 var_v0;
@@ -59,7 +31,6 @@ void func_800720A8(unk_func_800720A8 *arg0) {
     }
 }
 
-extern u8 D_8012B3F6;
 void Minigame_SetPlayerMask(s8 arg0) {
     D_8012B3F6 = 1 << arg0;
 }
@@ -95,7 +66,6 @@ void Minigame_MapControllerButtons(u8 *arg0, u8 *arg1) {
     if (arg0[0x2182] & 4) arg1[0xE] |= 4;
     if (arg0[0x2182] & 8) arg1[0xE] |= 8;
 }
-
 
 
 void func_80072264(u8 *arg0, u8 *arg1, s32 arg2) {
@@ -147,8 +117,6 @@ void func_80072264(u8 *arg0, u8 *arg1, s32 arg2) {
 }
 
 extern u8 Fragment64_IncrementMatchingCounters;
-extern u8 D_801291E0;
-extern s8 D_8012B363;
 void Minigame_UpdatePlayerCounters(void) {
     ((void (*)(void *, s8))(void *)func_80003240((uintptr_t)&Fragment64_IncrementMatchingCounters))(&D_801291E0, D_8012B363);
 }
@@ -157,22 +125,10 @@ struct unk_D_8012B3E8;
 // The unk_D_8012B3E8 typedef later in this file completes this tag; the code
 // before it uses only D_8012B3E8's address.
 extern struct unk_D_8012B3E8 D_8012B3E8;
-extern s32 D_8012B364;
 extern unk_func_800720A8 D_8012B368;
-extern u8 D_8012B386;
-extern u8 D_8012B39E;
-extern u8 D_8012B3B6;
-extern u8 D_8012B3CE;
-extern u8 D_8AB00000[];
-extern u8 D_8AC00000[];
-extern u8 fragment43_ROM_START[];
-extern u8 fragment44_ROM_START[];
-extern u8 fragment45_ROM_START[];
-extern u8 fragment46_ROM_START[];
 extern void func_80072264(u8 *, u8 *, s32);
 extern void Fragment_Load(s32, u8 *, u8 *);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
-
 
 
 void func_800723FC(s32 arg0, s32 *arg1)
@@ -282,16 +238,8 @@ void func_800723FC(s32 arg0, s32 *arg1)
 }
 
 /* mkdraft:func_80072650 begin */
-typedef struct unk_D_8012B3E8 {
-    s16 unk_00;
-    s8 unk_02;
-    u8 pad_03[11];
-    u8 unk_0E;
-} unk_D_8012B3E8;
 
 extern unk_D_8012B3E8 D_8012B3E8;
-void Minigame_MapControllerButtons(u8 *arg0, u8 *arg1);
-
 
 
 void func_80072650(u8 *arg0) {
@@ -365,78 +313,12 @@ void Minigame_ResetRoundPlayers(u8 *arg0) {
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_80035424(s32);
-extern void func_80072184(u8 *);
-extern void Minigame_SetModeDefaults(u8 *);
-extern void Minigame_ProcessInput(u8 *);
-extern void Minigame_ResetControllerPoll(u8 *);
-extern void Minigame_ResetRoundPlayers(u8 *);
-extern u8 D_8009F870;
 static const s16 D_800A5B00[] = { 1, 0, 3, 4, 6, 2, 5, 8, 10, 7, 9, 11 };
-extern s32 D_8012B3F8;
-extern u8 D_87C00000[];
-extern u8 D_87D00000[];
-extern u8 D_87E00000[];
-extern u8 D_86100000[];
-extern u8 D_86000000[];
-extern u8 D_86500000[];
-extern u8 D_86200000[];
-extern u8 D_86300000[];
-extern u8 D_86600000[];
-extern u8 D_86400000[];
-extern u8 D_86900000[];
-extern u8 D_86700000[];
-extern u8 D_86A00000[];
-extern u8 D_86800000[];
-extern u8 D_86B00000[];
-extern u8 D_81A00000[];
 extern u8 D_87F00000[];
 extern u8 D_81000000[];
-extern u8 D_81900000[];
-extern u8 fragment2_ROM_START[];
-extern u8 fragment3_ROM_START[];
 extern u8 fragment4_ROM_START[];
 extern u8 fragment26_ROM_START[];
 extern u8 fragment27_ROM_START[];
-extern u8 fragment47_ROM_START[];
-extern u8 fragment48_ROM_START[];
-extern u8 fragment49_ROM_START[];
-extern u8 fragment50_ROM_START[];
-extern u8 fragment51_ROM_START[];
-extern u8 fragment52_ROM_START[];
-extern u8 fragment53_ROM_START[];
-extern u8 fragment54_ROM_START[];
-extern u8 fragment55_ROM_START[];
-extern u8 fragment56_ROM_START[];
-extern u8 fragment57_ROM_START[];
-extern u8 fragment59_ROM_START[];
-extern u8 fragment60_ROM_START[];
-extern u8 fragment61_ROM_START[];
-extern u8 fragment62_ROM_START[];
-extern u8 fragment63_ROM_START[];
-extern u8 fragment64_ROM_START[];
-extern u8 fragment65_ROM_START[];
-extern u8 fragment66_ROM_START[];
-extern u8 fragment26_ROM_END[];
-extern u8 fragment2_ROM_END[];
-extern u8 fragment3_ROM_END[];
-extern u8 fragment43_ROM_END[];
-extern u8 fragment45_ROM_END[];
-extern u8 fragment47_ROM_END[];
-extern u8 fragment48_ROM_END[];
-extern u8 fragment49_ROM_END[];
-extern u8 fragment50_ROM_END[];
-extern u8 fragment51_ROM_END[];
-extern u8 fragment52_ROM_END[];
-extern u8 fragment53_ROM_END[];
-extern u8 fragment54_ROM_END[];
-extern u8 fragment55_ROM_END[];
-extern u8 fragment56_ROM_END[];
-extern u8 fragment59_ROM_END[];
-extern u8 fragment60_ROM_END[];
-extern u8 fragment61_ROM_END[];
-extern u8 fragment63_ROM_END[];
-extern u8 fragment64_ROM_END[];
-extern u8 fragment65_ROM_END[];
 #define G ((u8 *)&D_801291E0)
 void func_800727D4(s32 arg0) {
     s32 state;
@@ -546,4 +428,3 @@ loop:
     main_pool_pop_state(0x6D696E69);
 }
 
-#endif

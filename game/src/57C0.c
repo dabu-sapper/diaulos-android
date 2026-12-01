@@ -1,20 +1,13 @@
 #include "global.h"
+#include "57C0.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void profiler_log_vblank_time(void);
 
 
 
-#ifdef VERSION_US
 // PORT: the decomp reaches the task through N64 offsets (state at 0x1C, notifyFlag at 0x1E, the OSTask at 0x20, the
 // reply queue at 4); with host types those fields move, so the code below uses the struct.
-typedef struct S1_UnkStruct80001380 {
-    OSMesg mesg;
-    OSMesgQueue queue;
-    u16 state;
-    u16 notifyFlag;
-    OSTask task;
-} S1_UnkStruct80001380;
 
 extern void osWritebackDCacheAll(void);
 
@@ -23,15 +16,11 @@ void Sched_ResetTaskState(u8 *arg0) {
     ((S1_UnkStruct80001380 *)arg0)->state = 0; // PORT: was the u16 at 0x1C
     ((S1_UnkStruct80001380 *)arg0)->notifyFlag = 0; // PORT: was the u16 at 0x1E
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_80004BEC(u8 *arg0) {
     OSMesg msg;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 profiler_log_gfx_time(s32);
 s32 func_80004C14(S1_UnkStruct80001380 *arg0) {
     s32 var_v1 = 0;
@@ -66,9 +55,7 @@ s32 func_80004C14(S1_UnkStruct80001380 *arg0) {
     }
     return var_v1;
 }
-#endif
 
-#ifdef VERSION_US
 s32 Sched_RequestTaskYield(void *arg) { // PORT: the task (was u32)
     S1_UnkStruct80001380 *arg0 = arg;
     u32 temp_v0;
@@ -85,9 +72,7 @@ s32 Sched_RequestTaskYield(void *arg) { // PORT: the task (was u32)
     }
     return var_v1;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 profiler_log_gfx_time(s32);
 s32 Sched_HandleRspCompletion(u8 *arg) {
     S1_UnkStruct80001380 *arg0 = (S1_UnkStruct80001380 *)arg; // PORT: typed (were N64 offsets)
@@ -137,9 +122,7 @@ s32 Sched_HandleRspCompletion(u8 *arg) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 profiler_log_gfx_time(s32);
 
 void Sched_HandleRdpCompletion(u8 *arg) {
@@ -150,9 +133,7 @@ void Sched_HandleRdpCompletion(u8 *arg) {
     }
     arg0->notifyFlag = 2;
 }
-#endif
 
-#ifdef VERSION_US
 typedef struct S1_UnkStruct80083CA0_2 S1_UnkStruct80083CA0_2;
 typedef struct S1_unk_D_800AA660 S1_unk_D_800AA660;
 typedef struct S1_UnkArray4 S1_UnkArray4;
@@ -226,17 +207,13 @@ void Sched_InitClientQueue(S1_UnkStruct80083CA0_2* arg0, s32 arg1, s32 arg2) {
     arg0->nextClient = 0;
     osCreateMesgQueue(&arg0->unk_1C0, arg0->unk_1B0, arg2);
 }
-#endif
 
-#ifdef VERSION_US
 OSMesg func_80004F34(u8 *arg0) {
     OSMesg msg;
     osRecvMesg(&((S1_UnkStruct80083CA0_2 *)arg0)->unk_1C0, &msg, 1); // PORT: was the queue at 0x1C0
     return msg;
 }
-#endif
 
-#ifdef VERSION_US
 s32 Sched_TryReceiveClientQueue(S1_UnkStruct80083CA0_2* arg0) {
     u32 sp1C = 'NULL';
 
@@ -246,9 +223,7 @@ s32 Sched_TryReceiveClientQueue(S1_UnkStruct80083CA0_2* arg0) {
 
     return sp1C;
 }
-#endif
 
-#ifdef VERSION_US
 
 // PORT: the scheduler's task and client state, which the decomp reaches as offsets 0xA08..0xA38 from its thread
 // D_800CD020 (names D_800CDA28 to D_800CDA58): pointers, so a host struct (port_types.h).
@@ -264,12 +239,10 @@ void Sched_PromotePendingTasks(void) {
         gSched.nextGfxTask = 0;
     }
 }
-#endif
 
 void func_80004FF4(void) {
 }
 
-#ifdef VERSION_US
 typedef struct SchedState57C0 {
     u8 padA10[0xA10];
     S1_unk_D_800AA660 *clientList;
@@ -291,26 +264,20 @@ void Sched_NotifyClients(u32 arg0) {
         } while (var_s0 != NULL);
     }
 }
-#endif
 
-#ifdef VERSION_US
 void *Sched_TryStartTask(void *arg0) {
     if (arg0 && !func_80004C14(arg0)) {
         arg0 = 0;
     }
     return arg0;
 }
-#endif
 
-#ifdef VERSION_US
 void Sched_StartPendingTask(void) {
     if (gSched.running == NULL) {
         gSched.running = Sched_TryStartTask(gSched.gfxTask); // PORT: D_800CDA34 is the running task
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 s32 Sched_TryYieldActiveTask(void) {
     s32 var_v1;
@@ -321,9 +288,7 @@ s32 Sched_TryYieldActiveTask(void) {
     }
     return var_v1;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80064DF4(void);
 extern void Audio_StopProcessing(void);
 void Sched_HandlePreNMI(void) {
@@ -341,9 +306,7 @@ void Sched_HandlePreNMI(void) {
     func_80064DF4();
     Audio_StopProcessing();
 }
-#endif
 
-#ifdef VERSION_US
 // Retrace handler. Same body as Pokemon Stadium 1 Sched_HandleRetrace (src/scheduler.c there),
 // whose gRspTaskManager fields give the D_800CD020 offsets: 0xA08 OSTime of the last retrace,
 // 0xA34 frame count, 0xA38 pre-NMI counter (from 26 the SP is halted until osAfterPreNMI
@@ -352,8 +315,6 @@ void Sched_HandlePreNMI(void) {
 // The SP_STATUS_REG store assembles to the same lui/ori pair as the target, whose relocation
 // names the linker symbol SP_STATUS_REG (linker_scripts/us/hardware_regs.ld) instead.
 extern s32 osAfterPreNMI(void);
-extern void *Sched_TryStartTask(void *);
-extern s32 Sched_TryYieldActiveTask(void);
 void func_800051B0(void) {
     gSched.lastRetrace = osGetTime();
     gSched.retraceCount++;
@@ -382,9 +343,7 @@ void func_800051B0(void) {
 
     Sched_NotifyClients('VTRE');
 }
-#endif
 
-#ifdef VERSION_US
 void Sched_HandleRspEvent(void) {
     S1_UnkStruct80001380* sp24 = (S1_UnkStruct80001380 *)gSched.running;
     s32 tmp = Sched_HandleRspCompletion((u8 *)gSched.running);
@@ -417,9 +376,7 @@ void Sched_HandleRspEvent(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void Sched_HandleRdpEvent(void) {
     Sched_HandleRdpCompletion((u8 *)gSched.gfxTask);
     if (*(u16 *)((u8 *)gSched.gfxTask + 0x1C) == 3) {
@@ -427,14 +384,8 @@ void Sched_HandleRdpEvent(void) {
         gSched.unkA2C = 0;
     }
 }
-#endif
 
-#ifdef VERSION_US
-extern OSMesgQueue D_800CDA10;
 extern u8 D_800CD020[]; // the scheduler thread (an OSThread)
-extern u8 D_800CD9D0[];
-extern void func_800051B0(void);
-extern void Sched_HandleRspEvent(void);
 void func_800053D4(void *arg0) {
     s32 sp24;
 
@@ -473,12 +424,8 @@ void func_800053D4(void *arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_800CD020[]; // the scheduler thread (an OSThread)
-extern u8 D_800CD9D0[];
-extern void func_800053D4(void *);
 void Thread3_CreateThread(void) {
     gSched.clients = 0;
     gSched.running = 0;
@@ -491,9 +438,7 @@ void Thread3_CreateThread(void) {
     osCreateThread((OSThread *)D_800CD020, 3, func_800053D4, NULL, &D_800CD9D0, 0x64);
     osStartThread((OSThread *)D_800CD020);
 }
-#endif
 
-#ifdef VERSION_US
 void func_80005568(S1_unk_D_800AA660 *arg0) {
     S1_unk_D_800AA660 *var_v1;
     S1_unk_D_800AA660 *var_a1;
@@ -510,9 +455,7 @@ void func_80005568(S1_unk_D_800AA660 *arg0) {
     }
     arg0->nextClient = NULL;
 }
-#endif
 
-#ifdef VERSION_US
 void func_800055B0(S1_unk_D_800AA660 *arg0) {
     S1_unk_D_800AA660 **var_v0 = &gSched.clients;
     S1_unk_D_800AA660 *var_v1 = gSched.clients;
@@ -526,10 +469,7 @@ void func_800055B0(S1_unk_D_800AA660 *arg0) {
         var_v1 = var_v1->nextClient;
     }
 }
-#endif
 
-#ifdef VERSION_US
-extern OSMesgQueue D_800CDA10;
 void Sched_SubmitTask(void *arg0, s32 arg1) {
     s32 taskType;
 
@@ -559,4 +499,3 @@ void Sched_SubmitTask(void *arg0, s32 arg1) {
         }
     }
 }
-#endif

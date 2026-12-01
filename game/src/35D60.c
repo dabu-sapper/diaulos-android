@@ -1,6 +1,6 @@
 #include "229E0.h"
+#include "35D60.h"
 
-#ifdef VERSION_US
 
 s32 func_80035160(s32 index) { return D_80094870[index]; }
 
@@ -133,4 +133,3 @@ s32 Audio_RequestIfChanged(s32 requestId) {
     return 0;
 }
 
-#endif

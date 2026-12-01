@@ -1,9 +1,7 @@
 #include "229E0.h"
+#include "25080.h"
 
-#ifdef VERSION_US
 
-extern u8 D_8009065E[][4];
-extern u8 D_8009065F[][4];
 extern u16 D_80091B10;
 extern void Audio_QueueDeferredSound(s32 sound, s32 delay, u8 parameter);
 extern void func_80023A3C(s32, s32, s32);
@@ -186,4 +184,3 @@ s32 func_80024864(void) {
     return 0;
 }
 
-#endif

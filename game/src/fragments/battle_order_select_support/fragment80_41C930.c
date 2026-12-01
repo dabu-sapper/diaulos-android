@@ -1,0 +1,7 @@
+#include "global.h"
+#include "fragment80.h"
+
+
+u8 *func_842034B0(u8 *arg0, u8 *arg1) {
+    return arg0;
+}

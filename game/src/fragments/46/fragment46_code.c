@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment46.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8* Asset_LoadToSegment(s32, u8*, u8*, s32);
@@ -23,9 +24,7 @@ void func_8AC069C4(void*, s32, s16, s16, s16, s16, s16, s16, s32, s32, s32);
 
 #ifndef FRAGMENT46_LOOKUP_ENTRY_DEFINED
 #define FRAGMENT46_LOOKUP_ENTRY_DEFINED
-typedef struct { s16 key; u8 pad2[2]; s32 value; u8 pad8[8]; } Fragment46LookupEntry;
 #endif
-extern u16 D_8AE08506;
 extern f32 D_80087E50[], D_80088E50[];
 extern Gfx D_8AE07330[], D_8AE07368[], D_8AE07380[], D_8AE07398[], D_8AE073F0[], D_8AE07460[], D_8AE07478[], D_8AE07590[], D_8AE075D0[], D_8AE075E0[];
 extern Vtx D_8AE07490[], D_8AE07510[];
@@ -36,29 +35,14 @@ extern u8 D_8AE071E8[], D_8AE07228[];
 extern s32 D_8AE09918, D_8AE09900, D_8AE09908, D_8AE09910, D_8AE09914;
 extern s32 func_8004D1FC(u8 *);
 
-
-#ifdef VERSION_US
 extern void func_800226C0(s32 sound);
 
 void Fragment46_PlaySound(s32 sound) {
     func_800226C0(sound);
 }
-#endif
 
-#ifdef VERSION_US
-typedef struct {
-    u32 x;
-    u32 y;
-    u32 z;
-} Triple32;
 extern Triple32 D_8AE078F4;
 extern Triple32 D_8AE07900;
-extern void *D_8AE084BC;
-extern void *D_8AE084C4;
-extern s16 D_8AE084E0;
-extern void *D_8AE084E4;
-extern void *D_8AE098A8;
-extern s16 D_8AE098B0;
 extern Triple32 D_8AE098B8;
 extern Triple32 D_8AE098C8;
 void func_8AE00040(void) {
@@ -69,20 +53,13 @@ void func_8AE00040(void) {
     D_8AE098C8 = D_8AE07900;
     D_8AE084E0 = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern Triple32 D_8AE078DC;
 extern Triple32 D_8AE078E8;
-extern void *D_8AE084C0;
-extern void *D_8AE098A4;
-extern s16 D_8AE098B0;
 extern Triple32 D_8AE098B8;
 extern Triple32 D_8AE098C8;
 extern Triple32 D_8AE0790C;
 extern Triple32 D_8AE07918;
-extern void *D_8AE084C8;
-extern void *D_8AE098AC;
 void func_8AE000C8(void) {
     D_8AE098B0 = 0;
     D_8AE084E4 = D_8AE098A4;
@@ -91,9 +68,7 @@ void func_8AE000C8(void) {
     D_8AE098C8 = D_8AE078E8;
     D_8AE084E0 = 0;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AE0014C(void) {
     D_8AE098B0 = 2;
     D_8AE084E4 = D_8AE098AC;
@@ -102,12 +77,7 @@ void func_8AE0014C(void) {
     D_8AE098C8 = D_8AE07918;
     D_8AE084E0 = 0;
 }
-#endif
 
-#ifdef VERSION_US
-extern s32 D_8AE09B44;
-extern s16 D_8AE09B48;
-extern s16 D_8AE09B54;
 // PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern void Fragment46_PlaySound(s32 sound);
@@ -117,32 +87,19 @@ void func_8AE001D4(void) {
     D_8AE09B48 = func_80049148(1, 0, D_8AE09B44);
     Fragment46_PlaySound(0x47);
 }
-#endif
 
-#ifdef VERSION_US
-extern s16 D_8AE084EC;
 extern s32 func_80049148(s32, s32, const char *, ...);
 // PORT: func_8004C874 is declared in port_types.h
 extern void Fragment46_PlaySound(s32 sound);
-extern s32 D_8AE09B44;
-extern s16 D_8AE09B48;
-extern s16 D_8AE09B54;
 void func_8AE00230(s32 arg0) { if (arg0 != 0) { if ((D_8AE084EC != 1) && (D_8AE09B54 == 1)) { Fragment46_PlaySound(0x48); } } D_8AE09B54 = 0; D_8AE09B44 = func_8004C874(0x2B, 5); D_8AE09B48 = func_80049148(1, 0, D_8AE09B44); }
-#endif
 
-#ifdef VERSION_US
 extern void func_80037120(void *, void *, s32 *, s16 *, s16 *);
 extern void * D_80094908;
 s32 func_8AE002AC(s32 arg0, void *arg1) { u8 out[12]; if (arg0 == 2) { func_80037120((u8 *)D_80094908 + 0xB4, (u8 *)D_80094908 + 0xA8, (s32 *)(out + 4), (s16 *)(out + 2), (s16 *)out); *(s16 *)((u8 *)arg1 + 0x1C) = *(s16 *)(out + 2) + 0x2000; *(s16 *)((u8 *)arg1 + 0x1E) = *(s16 *)out - 0x2000; } return 0; }
-#endif
 
-#ifdef VERSION_US
 extern void * D_80094908;
 s32 func_8AE00314(s32 arg0, void *arg1) { u8 out[3][4]; if (arg0 == 2) { func_80037120((u8 *)D_80094908 + 0xB4, (u8 *)D_80094908 + 0xA8, (s32 *)&out[1][0], (s16 *)&out[0][2], (s16 *)&out[0][0]); *(s16 *)((u8 *)arg1 + 0x1C) = -0x2000 - *(s16 *)&out[0][2]; *(s16 *)((u8 *)arg1 + 0x1E) = *(s16 *)&out[0][0] + 0x6000; } return 0; }
-#endif
 
-#ifdef VERSION_US
-extern void *D_8AE084BC;
 extern void *D_80094908;
 extern void func_80038E14(void *, s32, s32, s32, f32, f32, f32, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
@@ -157,23 +114,16 @@ void func_8AE00380(void) {
     GeoCamera_SetPerspective(D_8AE084BC, 30.0f, 100.0f, 12800.0f);
     D_80094908 = D_8AE084BC;
 }
-#endif
 
-#ifdef VERSION_US
 // PORT: main_pool_alloc is declared in main_pool.h
-extern s16 D_8AE0A15E;
-extern s32 D_8AE0A164;
 extern void func_8004D878(void *, s16, s32);
 void func_8AE003F8(void) {
     D_8AE0A164 = main_pool_alloc(0xC80, 0);
     func_8004D878((void *)D_8AE0A164, D_8AE0A15E, 0);
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern u8 D_80094E00[];
-extern u8 D_80094EF8[];
 extern u8 D_80094F50[];
 void func_8AE0043C(void) {
     gSPDisplayList(D_800D0510++, D_80094E00);
@@ -181,9 +131,7 @@ void func_8AE0043C(void) {
     gSPDisplayList(D_800D0510++, D_80094EF8);
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AE004C0(Fragment46LookupEntry *arg0, Mtx *arg1, Mtx *arg2, u8 arg3) {
  s32 i;
  u8 *texture_start;
@@ -246,23 +194,16 @@ void func_8AE004C0(Fragment46LookupEntry *arg0, Mtx *arg1, Mtx *arg2, u8 arg3) {
  gSPPopMatrix(D_800D0510++,G_MTX_MODELVIEW);
  gSPDisplayList(D_800D0510++,D_8AE07398);
 }
-#endif
 
-#ifdef VERSION_US
 #ifndef FRAGMENT46_LOOKUP_ENTRY_DEFINED
 #define FRAGMENT46_LOOKUP_ENTRY_DEFINED
-typedef struct { s16 key; u8 pad2[2]; s32 value; u8 pad8[8]; } Fragment46LookupEntry;
 #endif
 extern Fragment46LookupEntry D_8AE08508[];
-extern s32 D_8AE0A158;
-extern Mtx *D_8AE084DC;
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void MtxF_SetLookAt(f32 (*)[4], void *, void *, s16);
 extern void func_80070DEC(f32 (*)[4], f32 (*)[4]);
 extern void func_8AE004C0(Fragment46LookupEntry *, Mtx *, Mtx *, u8);
 extern s16 func_8AE0566C(s16);
-extern void * D_8AE084BC;
-extern s16 D_8AE084E0;
 void Fragment46_BuildLookupMatrices(void) {
     u8 *camera;
     f32 (*matrix)[4];
@@ -286,9 +227,7 @@ void Fragment46_BuildLookupMatrices(void) {
         if (entry->value != 0) func_8AE004C0(entry, output, &fixed, alpha);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 extern s32 func_8004EB58(s32, s32);
@@ -310,36 +249,17 @@ s32 func_8AE00C1C(s32 arg0) {
     *(u16 *)(entry + 2) |= 2;
     return entry;
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 D_80128C54[];
 void func_8AE00C94(u8 arg0, u8 arg1, u8 arg2) { volatile u8 *state; state = (volatile u8 *)D_80128C54; state += 8; state[0] = arg0; state[1] = arg1; state[2] = arg2; state[3] = 0; }
-#endif
 
-#ifdef VERSION_US
 extern f32 D_80128C54[];
 void func_8AE00CBC(f32 arg0) {
     D_80128C54[1] = arg0;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8AE00CC8 begin */
 extern void *process_geo_layout(s32, void *);
-extern void func_8AE01F74(void);
-extern s32 D_8AE084B0;
-extern s32 D_8AE084B4;
-extern s32 D_8AE084B8;
-extern s32 D_8AE08490;
-extern s32 D_8AE08494;
-extern s32 D_8AE08498;
-extern void *D_8AE084A4;
-extern void *D_8AE084A8;
-extern void *D_8AE084AC;
-extern u8 D_8AE07928[];
-extern u8 D_8AE079A4[];
-extern u8 D_8AE07A20[];
 
 s32 func_8AE00CC8(s32 arg0) {
     func_8AE00C94(0xFF, 0xFF, 0xFF);
@@ -360,9 +280,7 @@ s32 func_8AE00CC8(s32 arg0) {
     *(f32 *)((u8 *)D_8AE084BC + 0x38) = 12800.0f;
 }
 /* mkdraft:func_8AE00CC8 end */
-#endif
 
-#ifdef VERSION_US
 extern Fragment46LookupEntry D_8AE08508[];
 Fragment46LookupEntry *func_8AE00E54(s16 arg0) {
     Fragment46LookupEntry *entry;
@@ -376,12 +294,7 @@ Fragment46LookupEntry *func_8AE00E54(s16 arg0) {
     }
     return NULL;
 }
-#endif
 
-#ifdef VERSION_US
-extern s16 D_8AE084E0;
-extern s16 D_8AE084E2;
-extern void * D_8AE084E4;
 s32 func_8AE00F24(void) {
     s16 *entry;
     entry = (s16 *)D_8AE084E4;
@@ -396,9 +309,7 @@ next:
 done:
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 u8 *func_8AE00F84(u8 *arg0, u8 arg1) {
     do {
         if (arg0[1] == 0xFF) {
@@ -410,13 +321,8 @@ u8 *func_8AE00F84(u8 *arg0, u8 arg1) {
         arg0 += 5;
     } while (1);
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8AE00FC4 begin */
-extern s16 D_8AE0A15C;
-
-
 
 s32 func_8AE00FC4(u8 *arg0, s32 arg1) {
     typedef struct { u8 b[5]; } Copy5;
@@ -468,15 +374,9 @@ s32 func_8AE00FC4(u8 *arg0, s32 arg1) {
     } while (1);
 }
 /* mkdraft:func_8AE00FC4 end */
-#endif
 
-#ifdef VERSION_US
-extern s16 D_8AE0A15C;
 s32 func_8AE01164(void *arg0, u8 *arg1, s32 arg2) { typedef struct { u8 b[6]; } Copy6; if (arg1 == 0) return 0; for (;;) { if (arg1[4] == 0xFF) return 0; if (arg1[0] == arg2 && D_8AE0A15C == arg1[4]) { *(Copy6 *)arg0 = *(Copy6 *)arg1; return 1; } arg1 += 6; } }
-#endif
 
-#ifdef VERSION_US
-extern s16 D_8AE0A15C;
 s32 func_8AE011E0(void *arg0, u8 *arg1) {
     struct Bytes3 { u8 b[3]; };
     if (arg1 == NULL) return 0;
@@ -489,10 +389,7 @@ s32 func_8AE011E0(void *arg0, u8 *arg1) {
         arg1 += 3;
     }
 }
-#endif
 
-#ifdef VERSION_US
-extern s16 D_8AE0A15C;
 s32 func_8AE01248(void *arg0, u8 *arg1) {
     struct Bytes3 { u8 b[3]; };
     if (arg1 == NULL) return 0;
@@ -505,10 +402,7 @@ s32 func_8AE01248(void *arg0, u8 *arg1) {
         arg1 += 3;
     }
 }
-#endif
 
-#ifdef VERSION_US
-extern s16 D_8AE0A15C;
 s32 func_8AE012B0(s32 arg0, u8 *arg1) {
     struct Copy4 { u8 b[4]; };
     s32 count;
@@ -527,35 +421,16 @@ s32 func_8AE012B0(s32 arg0, u8 *arg1) {
         arg1 += 4;
     }
 }
-#endif
 
-#ifdef VERSION_US
-extern s16 D_8AE0A15C;
 s32 func_8AE01334(void *arg0, u8 *arg1) { volatile s16 *key; struct Copy4 { u8 b[4]; }; key = &D_8AE0A15C; if (arg1 == 0) return 0; loop: if (*arg1 == 0xFF) return 0; if (*key == *arg1) { *(struct Copy4 *)((u8 *)arg0 + 0x4C) = *(struct Copy4 *)arg1; return 1; } arg1 += 4; goto loop; }
-#endif
-
-#ifdef VERSION_US
-extern s32 D_8AE09B5C;
-extern s32 D_8AE09E60;
-extern s32 D_8AE09E64;
 
 void func_8AE01394(void) {
     D_8AE09B5C = 0x1E;
     D_8AE09E60 = 0x1E;
     D_8AE09E64 = 0;
 }
-#endif
 
-#ifdef VERSION_US
-typedef struct { s16 unk0; s16 variant; s32 unk4; s32 unk8; s32 unkC; s32 unk10; s32 unk14; s32 unk18; s32 unk1C; s32 unk20; u8 tail[4]; } Fragment46Record;
 extern s32 func_8AE00FC4(u8 *, s32);
-extern s16 D_8AE09E68;
-extern s32 func_8AE01164(void *arg0, u8 *arg1, s32 arg2);
-extern s32 func_8AE011E0(void *arg0, u8 *arg1);
-extern s32 func_8AE01248(void *arg0, u8 *arg1);
-extern s32 func_8AE012B0(s32 arg0, u8 *arg1);
-extern s32 func_8AE01334(void *arg0, u8 *arg1);
-extern void * D_8AE084E4;
 s32 Fragment46_CollectRecordData(u8 *arg0, s16 arg1, s16 arg2) {
     Fragment46Record *record;
     s32 count;
@@ -584,10 +459,7 @@ s32 Fragment46_CollectRecordData(u8 *arg0, s16 arg1, s16 arg2) {
     }
     return count;
 }
-#endif
 
-#ifdef VERSION_US
-extern void * D_8AE084E4;
 void *func_8AE01564(s16 arg0, s16 arg1) {
     typedef struct { s16 x; s16 y; u8 pad4[0x24]; } Entry;
     Entry *entry;
@@ -601,14 +473,10 @@ void *func_8AE01564(s16 arg0, s16 arg1) {
         entry++;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 Fragment46_CollectRecordData(u8 *, s16, s16); extern void _bzero(void *, s32);
 s32 func_8AE015C4(s16 arg0, s16 arg1) { s32 pad; u8 sp1C[0x50]; _bzero(sp1C, 0x50); return Fragment46_CollectRecordData(sp1C, arg0, arg1); }
-#endif
 
-#ifdef VERSION_US
 extern s16 D_8AE09B56, D_8AE09B58;
 extern s16 D_8AE08888[], D_8AE0889C;
 extern s32 func_8AE015C4(s16, s16);
@@ -642,15 +510,8 @@ void Fragment46_FindNeighborVariants(s16 arg0, s16 arg1) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
-extern u8 D_8AE09850;
 extern void Fragment46_FindNeighborVariants(s16, s16);
-extern void func_8AE01394(void);
-extern s32 Fragment46_CollectRecordData(u8 *arg0, s16 arg1, s16 arg2);
-extern s16 D_8AE084E0;
-extern s16 D_8AE084E2;
 s32 Fragment46_RefreshSavedSelection(void) {
     u8 *info;
     struct { s16 variant; s16 selection; s32 count; } saved;
@@ -663,9 +524,7 @@ s32 Fragment46_RefreshSavedSelection(void) {
     Fragment46_FindNeighborVariants(saved.selection, saved.variant);
     return saved.count;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8AE017A4 begin */
 extern s16 D_8AE08888[], D_8AE0889C;
 extern s32 func_8AE015C4(s16, s16);
@@ -676,7 +535,6 @@ extern void * func_8AE01564(s16 arg0, s16 arg1);
 // whose record appears earliest in the record list, or -1 when none does.
 // func_8AE01564 returns NULL past the end of the record list; that variant and
 // every later one stay -1.
-
 
 s16 func_8AE017A4(s16 arg0) {
     s16 best_index;
@@ -705,12 +563,7 @@ s16 func_8AE017A4(s16 arg0) {
     return best_index;
 }
 /* mkdraft:func_8AE017A4 end */
-#endif
 
-#ifdef VERSION_US
-extern s16 D_8AE08504;
-extern u8 * func_8AE00F84(u8 *arg0, u8 arg1);
-extern s16 D_8AE0A15C;
 void func_8AE018C4(s16 arg0, s32 arg1) {
     s16 changed;
     Fragment46LookupEntry *entry;
@@ -728,9 +581,7 @@ void func_8AE018C4(s16 arg0, s32 arg1) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AE019A0(s16 arg0, s32 arg1) {
     s16 changed;
     Fragment46LookupEntry *entry;
@@ -756,11 +607,7 @@ void func_8AE019A0(s16 arg0, s32 arg1) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
-extern s16 D_8AE08504;
-extern s16 D_8AE0A15C;
 void func_8AE01A90(s16 arg0, s32 arg1) {
     s16 changed;
     u32 *entry;
@@ -786,12 +633,7 @@ void func_8AE01A90(s16 arg0, s32 arg1) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
-extern s16 D_8AE08504;
-extern s16 D_8AE09E68;
-extern s16 D_8AE0A15C;
 void func_8AE01B88(s16 arg0, s32 arg1) {
     s16 changed;
     Fragment46LookupEntry *entry;
@@ -821,11 +663,7 @@ void func_8AE01B88(s16 arg0, s32 arg1) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
-extern s16 D_8AE08504;
-extern s16 D_8AE0A15C;
 void func_8AE01CCC(s16 arg0, s32 arg1)
 {
     s16 changed;
@@ -858,11 +696,7 @@ void func_8AE01CCC(s16 arg0, s32 arg1)
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
-extern s16 D_8AE08504;
-extern s16 D_8AE0A15C;
 void func_8AE01DC0(s16 arg0, s32 arg1) {
     s16 changed;
     Fragment46LookupEntry *entry;
@@ -887,24 +721,7 @@ void func_8AE01DC0(s16 arg0, s32 arg1) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
-typedef struct {
-    s16 unk0;
-    u8 pad_2[2];
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    u8 pad_24[4];
-} Record28;
-extern s16 D_8AE09E68;
-extern void *D_8AE084E4;
 extern void func_8AE018C4(s16, s32);
 extern void func_8AE019A0(s16, s32);
 extern void func_8AE01A90(s16, s32);
@@ -932,20 +749,8 @@ void func_8AE01EA4(void) {
         record++;
     }
 }
-#endif
 
-#ifdef VERSION_US
-extern void func_8AE000C8(void);
-extern void func_8AE00040(void);
-extern void func_8AE0014C(void);
-extern void func_8AE01EA4(void);
 extern u8 D_8AE07AE0[], D_8AE07DC0[], D_8AE080D0[];
-extern s16 D_8AE08504;
-extern s16 D_8AE09E68;
-extern s16 D_8AE09E6A;
-extern s16 D_8AE09E6C;
-extern s16 D_8AE09E6E;
-extern s16 D_8AE09E70;
 void func_8AE01F74(void) {
     D_8AE08504 = 0;
     func_8AE000C8();
@@ -991,21 +796,9 @@ void func_8AE01F74(void) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_8AE07AE0[], D_8AE07DC0[], D_8AE080D0[];
-extern Fragment46LookupEntry *func_8AE05B24(void);
-extern void func_8AE0575C(void *);
-extern void Fragment46_UpdateSelectionVisibility(void);
-extern s16 D_8AE084EC;
-extern f32 D_8AE084F0;
 extern s32 D_8AE09B14, D_8AE09B18, D_8AE09B20, D_8AE09B24;
-extern void func_8AE00230(s32 arg0);
-extern void func_8AE01EA4(void);
-extern void * D_8AE084BC;
-extern s16 D_8AE08504;
-extern s16 D_8AE098B0;
 void Fragment46_InitializeSelection(void) {
     Fragment46LookupEntry *entry;
     s16 position[3];
@@ -1061,16 +854,10 @@ void Fragment46_InitializeSelection(void) {
     }
     Fragment46_UpdateSelectionVisibility();
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8AE02398 begin */
 extern void func_800504BC(s16 *);
-extern s16 D_8AE088A0;
 extern s16 D_8AE0889C;
-extern s16 D_8AE09848;
-extern s16 D_8AE098A0;
-extern s16 D_8AE09B38;
 
 s32 func_8AE02398(s32 arg0, void *arg1) {
     s16 *p = &D_8AE088A0;
@@ -1110,17 +897,9 @@ s32 func_8AE02398(s32 arg0, void *arg1) {
     return 0;
 }
 /* mkdraft:func_8AE02398 end */
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8AE02470 begin */
-extern s16 D_8AE09B52;
 extern void func_800504BC(s16 *);
-extern s16 D_8AE098C4;
-extern s16 D_8AE098D4;
-extern s16 D_8AE098DC;
-extern s16 D_8AE098E4;
-extern s16 D_8AE09B38;
 
 s32 func_8AE02470(s32 arg0, void *arg1) {
     s16 *q = &D_8AE098E4;
@@ -1159,19 +938,10 @@ s32 func_8AE02470(s32 arg0, void *arg1) {
     return 0;
 }
 /* mkdraft:func_8AE02470 end */
-#endif
 
-#ifdef VERSION_US
 extern s32 D_8AE098E8;
 extern s32 D_8AE098EC;
 extern s32 D_8AE098F0;
-extern s16 D_8AE09B04;
-extern s16 D_8AE098F4;
-extern s16 D_8AE098FC;
-extern s16 D_8AE09904;
-extern s16 D_8AE0990C;
-
-
 
 s32 func_8AE02568(s32 arg0, void *arg1) {
     s16 cur;
@@ -1219,18 +989,9 @@ s32 func_8AE02568(s32 arg0, void *arg1) {
     *(s16 *)((u8 *)arg1 + 8) = cur;
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8AE026C8 begin */
 extern void func_800504BC(s16 *);
-extern short D_8AE0991C;
-extern short D_8AE09924;
-extern short D_8AE0992C;
-extern short D_8AE09934;
-extern s16 D_8AE09B38;
-
-
 
 s32 func_8AE026C8(s32 arg0, void *arg1) {
     short *p = &D_8AE0991C;
@@ -1271,9 +1032,7 @@ s32 func_8AE026C8(s32 arg0, void *arg1) {
     return 0;
 }
 /* mkdraft:func_8AE026C8 end */
-#endif
 
-#ifdef VERSION_US
 extern f32 D_80088E50[];
 void func_8AE027B0(s32 arg0, void *arg1, u16 *arg2, void *arg3, s32 arg4) {
     switch (arg0) {
@@ -1289,40 +1048,24 @@ void func_8AE027B0(s32 arg0, void *arg1, u16 *arg2, void *arg3, s32 arg4) {
         return;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8AE027B0(s32, void *, u16 *, void *, s32);
-extern u16 D_8AE0994C;
-extern u8 D_8AE099B4[];
 s32 func_8AE02868(s32 arg0, void *arg1) {
     u16 *p = &D_8AE0994C;
     func_8AE027B0(arg0, arg1, p, D_8AE099B4, 1);
     *p = *p + 0x800;
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8AE027B0(s32, void *, u16 *, void *, s32);
-extern u16 D_8AE09AC0;
-extern u8 D_8AE09AC8[];
 s32 func_8AE028B0(s32 arg0, void *arg1) {
     u16 *p = &D_8AE09AC0;
     func_8AE027B0(arg0, arg1, p, D_8AE09AC8, -1);
     *p = *p + 0x800;
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
-typedef struct { u8 pad0[0x20]; void *unk20; u8 pad24[4]; u8 unk28; u8 pad29[3]; u32 unk2C; } Fragment46Owner028F8;
-typedef struct { u16 unk0; u8 pad2[2]; void *unk4; } State028F8;
-extern u8 D_8AE07A9C[];
-extern u8 D_8AE07AB4[];
 extern State028F8 D_8AE07ACC;
-extern s16 D_8AE084F4;
-extern s16 D_8AE084F6;
 s32 func_8AE028F8(s32 arg0, Fragment46Owner028F8 *arg1) {
     Fragment46Owner028F8 *temp_v0;
     temp_v0 = arg1->unk20;
@@ -1357,9 +1100,7 @@ s32 func_8AE028F8(s32 arg0, Fragment46Owner028F8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8AE029D0 begin */
 // PORT: BinArchive_Open is declared in port_types.h
 // PORT: MainPool_AllocState is declared in main_pool.h
@@ -1381,69 +1122,18 @@ extern s32 func_8AC06D8C(s32, s32);
 extern s32 func_8AE00C1C(s32);
 extern s32 func_8AE00CC8(s32);
 extern void Fragment46_InitializeSelection();
-extern void Fragment46_UpdateSelectionVisibility(void);
 extern s32 func_8AE02398(s32, void *);
 extern s32 func_8AE02470(s32, void *);
 extern s32 func_8AE02568(s32, void *);
 extern s32 func_8AE026C8(s32, void *);
 // PORT: main_pool_get_available is declared in main_pool.h
-extern u8 D_4494C0[];
-extern u8 D_47B920[];
-extern s32 D_8AE084B0;
-extern s32 D_8AE084B4;
-extern s32 D_8AE084B8;
-extern s16 D_8AE084E0;
-extern s16 D_8AE084E2;
-extern s32 D_8AE084E8;
-extern f32 D_8AE084F0;
-extern s16 D_8AE084FC;
-extern s16 D_8AE084FE;
-extern s16 D_8AE08500;
-extern s16 D_8AE08502;
-extern s32 D_8AE09948;
-extern char D_8AE09950[];
-extern char D_8AE099B8[];
-extern s32 D_8AE09AB8;
-extern char *D_8AE09ABC;
-extern char *D_8AE09AC4;
-extern char *D_8AE09ACC;
-extern s32 D_8AE09AD0;
-extern u8 D_8AE09AD8;
-extern s32 D_8AE09AE4;
-extern s32 D_8AE09AE8;
-extern s32 D_8AE09AEC;
-extern char *D_8AE09AF0;
-extern char *D_8AE09AF4;
-extern char *D_8AE09AF8;
-extern s32 D_8AE09AFC;
-extern s32 D_8AE09B00;
-extern s32 D_8AE09B08;
-extern s32 D_8AE09B10;
 extern s32 D_8AE09B14;
 extern s32 D_8AE09B18;
-extern s32 D_8AE09B1C;
 extern s32 D_8AE09B20;
 extern s32 D_8AE09B24;
 extern s32 D_8AE09B28;
 extern s32 D_8AE09B2C;
 extern s32 D_8AE09B30;
-extern s32 D_8AE09B34;
-extern s16 D_8AE09B0C;
-extern s16 D_8AE09B40;
-extern u8 D_8AE09E78;
-extern u8 D_8AE09EA8;
-extern u8 D_8AE09ED8;
-extern u8 D_8AE09F08;
-extern u8 D_8AE09F38;
-extern u8 D_8AE09F68;
-extern u8 D_8AE09F98;
-extern u8 D_8AE09FC8;
-extern u8 D_8AE09FF8;
-extern u8 D_8AE0A028;
-extern u8 D_8AE0A058;
-extern u8 D_8AE0A088;
-extern u8 D_8AE0A0B8;
-extern s32 D_8AE0A158;
 
 void func_8AE029D0(void) {
     s32 sp1C;
@@ -1548,9 +1238,7 @@ void func_8AE029D0(void) {
     func_80047738(8, func_8004C990(0x2D, 4), 0, 0);
 }
 /* mkdraft:func_8AE029D0 end */
-#endif
 
-#ifdef VERSION_US
 // PORT: func_8004C874 is declared in port_types.h
 s32 func_8AE03214(s16 arg0) {
     s32 value;
@@ -1573,10 +1261,7 @@ s32 func_8AE03214(s16 arg0) {
     }
     return func_8004C874(0x2B, value);
 }
-#endif
 
-#ifdef VERSION_US
-extern char D_8AE09B60[];
 s32 func_8AE032C8(arg0, arg1)
 volatile int arg0;
 s32 arg1;
@@ -1587,24 +1272,12 @@ s32 arg1;
     sprintf(result, "%d", arg0);
     return (s32) result;
 }
-#endif
 
-#ifdef VERSION_US
-extern s16 D_8AE09E68;
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern void func_800495BC(s32, s32, const char *, ...);
 // PORT: func_8004C54C is declared in port_types.h
 extern void func_8004C8A0(void *, s32, s32, s32);
-extern s32 func_8AE03214(s16 arg0);
 extern s32 func_8AE032C8();
-extern s16 D_8AE098B0;
-extern char * D_8AE09ABC;
-extern char * D_8AE09AC4;
-extern char * D_8AE09ACC;
-extern s32 D_8AE09AD0;
-extern s32 D_8AE09B5C;
-extern s32 D_8AE09E60;
-extern s32 D_8AE09E64;
 void Fragment46_DrawVariantDetails(s32 arg0, s32 arg1, u8 *arg2, s32 arg3) {
     s32 text_width;
     s32 width;
@@ -1649,25 +1322,12 @@ void Fragment46_DrawVariantDetails(s32 arg0, s32 arg1, u8 *arg2, s32 arg3) {
     if (D_8AE09E60 < width) D_8AE09E60 = width;
     if (D_8AE09E64 >= 4) func_800495BC(arg0 + D_8AE09B5C + D_8AE09E60, arg1, (const char *)func_8AE03214(arg2[4]));
 }
-#endif
 
-#ifdef VERSION_US
-extern char *D_8AE09AF0;
-extern char *D_8AE09AF4;
-extern char *D_8AE09AF8;
-extern char *D_8AE09ABC;
-extern char *D_8AE09AC4;
-extern char *D_8AE09ACC;
 extern void func_800495BC(s32, s32, const char *, ...);
 extern s32 func_8AE032C8();
 // PORT: func_8004C54C is declared in port_types.h
 extern void func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_80049148(s32, s32, const char *, ...);
-extern s32 func_8AE03214(s16 arg0);
-extern s16 D_8AE098B0;
-extern s32 D_8AE09B5C;
-extern s32 D_8AE09E60;
-extern s32 D_8AE09E64;
 void func_8AE035BC(s32 arg0, s32 arg1, u8 *arg2) {
     char sp120[0x100];
     char sp20[0x100];
@@ -1736,15 +1396,11 @@ void func_8AE035BC(s32 arg0, s32 arg1, u8 *arg2) {
         func_800495BC(arg0 + D_8AE09B5C + D_8AE09E60, arg1, func_8AE03214(arg2[5]));
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8AE032C8();
 // PORT: func_8004C54C is declared in port_types.h
 extern void func_8004C8A0(void *, s32, s32, s32);
 extern void func_800495BC(s32, s32, const char *, ...);
-extern s32 D_8AE09E64;
-extern s32 D_8AE09AE4;
 void func_8AE038DC(s32 arg0, s32 arg1, void *arg2) {
     u8 sp28[0x100];
     _bzero(sp28, 0x100);
@@ -1754,23 +1410,12 @@ void func_8AE038DC(s32 arg0, s32 arg1, void *arg2) {
         func_800495BC(arg0, arg1, "%s %s", D_8AE09AE4, sp28);
     }
 }
-#endif
 
-#ifdef VERSION_US
-extern s16 D_8AE09E68;
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern void func_800495BC(s32, s32, const char *, ...);
 // PORT: func_8004C54C is declared in port_types.h
 extern void func_8004C8A0(void *, s32, s32, s32);
-extern s32 func_8AE03214(s16 arg0);
 extern s32 func_8AE032C8();
-extern char * D_8AE09ABC;
-extern char * D_8AE09AC4;
-extern char * D_8AE09ACC;
-extern s32 D_8AE09AE8;
-extern s32 D_8AE09B5C;
-extern s32 D_8AE09E60;
-extern s32 D_8AE09E64;
 void Fragment46_DrawCategoryDetails(s32 arg0, s32 arg1, u8 *arg2) {
     s32 text_width;
     s32 width;
@@ -1802,19 +1447,12 @@ void Fragment46_DrawCategoryDetails(s32 arg0, s32 arg1, u8 *arg2) {
     if (D_8AE09E60 < width) D_8AE09E60 = width;
     if (D_8AE09E64 >= 4) func_800495BC(arg0 + D_8AE09B5C + D_8AE09E60, arg1, (const char *)func_8AE03214(arg2[3]));
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800495BC(s32, s32, const char *, ...);
 extern s32 func_80049148(s32, s32, const char *, ...);
 // PORT: func_8004C54C is declared in port_types.h
 extern void func_8004C8A0(void *, s32, s32, s32);
-extern s32 func_8AE03214(s16 arg0);
 extern s32 func_8AE032C8();
-extern s32 D_8AE09AEC;
-extern s32 D_8AE09B5C;
-extern s32 D_8AE09E60;
-extern s32 D_8AE09E64;
 void Fragment46_DrawRecordRange(s32 arg0, s32 arg1, u8 *arg2) {
     s32 text_width;
     s32 width;
@@ -1840,13 +1478,9 @@ void Fragment46_DrawRecordRange(s32 arg0, s32 arg1, u8 *arg2) {
     if (D_8AE09E60 < width) D_8AE09E60 = width;
     if (D_8AE09E64 >= 4) func_800495BC(arg0 + D_8AE09B5C + D_8AE09E60, arg1, (const char *)func_8AE03214(arg2[3]));
 }
-#endif
 
-#ifdef VERSION_US
 extern s16 D_8AE084F8;
 extern s16 D_8AE084FA;
-extern s16 D_8AE084FC;
-extern s16 D_8AE084FE;
 // "ERR!" at 0x8AE0840C, selected by the switch default. The string was part of
 // func_8AE03D94.s's .rodata, so replacing the GLOBAL_ASM block requires defining
 // it here to keep the fragment rodata layout (0x8AE0840C..0x8AE08413).
@@ -1862,48 +1496,7 @@ extern void func_8AE035BC(s32, s32, u8 *);
 extern void Fragment46_DrawVariantDetails(s32, s32, u8 *, s32);
 extern void Fragment46_DrawCategoryDetails(s32, s32, u8 *);
 extern void Fragment46_DrawRecordRange(s32, s32, u8 *);
-extern u8 D_8AE09852;
-extern u8 D_8AE09857;
-extern u8 D_8AE0985C;
-extern u8 D_8AE09861;
-extern u8 D_8AE09866;
-extern u8 D_8AE0986A;
-extern u8 D_8AE0986C;
-extern u8 D_8AE09870;
-extern u8 D_8AE09872;
-extern u8 D_8AE09876;
-extern u8 D_8AE09878;
-extern u8 D_8AE0987C;
-extern u8 D_8AE0987E;
-extern u8 D_8AE09882;
-extern u8 D_8AE09884;
-extern u8 D_8AE09888;
-extern u8 D_8AE0988A;
-extern u8 D_8AE0988B;
-extern u8 D_8AE0988D;
-extern u8 D_8AE0988E;
-extern u8 D_8AE0989C;
-extern s32 D_8AE09B4C;
-extern s16 D_8AE09B50;
-extern s16 D_8AE09EB6;
-extern s16 D_8AE09F16;
-extern s16 D_8AE09B04;
-extern s16 D_8AE098B0;
-extern s16 D_8AE084E0;
-extern s16 D_8AE08504;
-extern s16 D_8AE08502;
-extern s16 D_8AE09E68;
-extern s16 D_8AE09E6A;
-extern s32 D_8AE084E8;
-extern s32 D_8AE09E64;
-extern s32 D_8AE09AFC;
-extern s32 D_8AE09B00;
-extern s32 D_8AE09B08;
-extern s32 D_8AE09B44;
-extern u8 D_8AE09850;
 extern void Fragment46_PlaySound(s32);
-
-
 
 void func_8AE03D94(void) {
     s32 q[5]; // FAKE: never read. IDO reserves a home slot per declared local; q puts sp40 at 0x40 (score 204 without it).
@@ -2093,32 +1686,14 @@ block_77: ;
 // unreferenced empty function compiles to the retail jr ra/nop pair
 // there and keeps the fragment layout.
 void func_8AE04470_padding(void) {}
-#endif
 
-#ifdef VERSION_US
-extern s32 D_8AE09920;
-extern s32 D_8AE09938;
-extern s16 D_8AE09B04;
-extern s16 D_8AE09B40;
-extern s16 D_8AE09B48;
-extern s16 D_8AE09B52;
-extern u8 D_8AE09E78;
-extern u8 D_8AE09EA8;
-extern u8 D_8AE09ED8;
-extern u8 D_8AE09F08;
-extern u8 D_8AE09F38;
-extern u8 D_8AE09F68;
-extern u8 D_8AE09F98;
-extern u8 D_8AE09FC8;
 void func_8AE04478(void) {
     func_8AC0695C(&D_8AE09EA8, (s32) &D_8AE09E78, (s16) (D_8AE09B40 + 0x1E), 0, 0x10, 0, 0, 0x14, -0x37370538, 0xC8, D_8AE09938);
     func_8AC069C4(&D_8AE09FC8, (s32) &D_8AE09F98, (s16) (D_8AE09B48 + 0x1E), 0, 8, 0, 0, 0x14, -0x37370538, 0xC8, D_8AE09938);
     func_8AC069C4(&D_8AE09F68, (s32) &D_8AE09F38, D_8AE09B52, 0, 0x16, 1, 0, 0x18, -0x37370538, 0xC8, D_8AE09920);
     func_8AC069C4(&D_8AE09F08, (s32) &D_8AE09ED8, (s16) (D_8AE09B04 + 0x14), 0, 8, 0, 0, 0x14, -0x37370538, 0xC8, D_8AE09938);
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AE04618(s16 arg0, s16 arg1, s16 w, s16 h) {
     s32 x = arg0;
     s16 y = arg1;
@@ -2157,17 +1732,10 @@ void func_8AE04618(s16 arg0, s16 arg1, s16 w, s16 h) {
         gSPTextureRectangle(D_800D0510++, (right + 4) << 2, (y + 8) << 2, (right + 8) << 2, bottom << 2, 0, 0x80, 0x60, 0x400, 0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern u8 D_8AE07228[];
-extern u8 *D_8AE09928;
-extern u8 *D_8AE09930;
-extern s32 D_8AE09E64;
 extern s32 func_8004D1FC(u8 *);
-
-
 
 void func_8AE04BFC(s32 arg0, s32 arg1, u16 arg2)
 {
@@ -2205,12 +1773,8 @@ void func_8AE04BFC(s32 arg0, s32 arg1, u16 arg2)
     }
 
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern u8 D_8AE07268[];
-extern u8 *D_8AE0993C;
 extern s32 func_8004D1FC(u8 *);
 void func_8AE04EB8(s32 arg0, s32 arg1) {
     gSPDisplayList(D_800D0510++, D_8AE07268);
@@ -2219,12 +1783,7 @@ void func_8AE04EB8(s32 arg0, s32 arg1) {
     func_8004D1FC(D_8AE0993C);
     gSPTextureRectangle(D_800D0510++, arg0, arg1, arg0 + 0x30, arg1 + 0x30, 0, -0x10, -0x10, 0x800, 0x800);
 }
-#endif
 
-#ifdef VERSION_US
-extern s32 D_8AE09940;
-extern s32 D_8AE0A158;
-typedef struct Fragment46CandidatePosition { s16 x; s16 y; } Fragment46CandidatePosition;
 // PORT: func_8004D19C is declared in port_types.h
 void func_8AE04FA8(s16 *arg0, s16 arg1, s16 arg2) {
     Fragment46LookupEntry *entry;
@@ -2250,12 +1809,8 @@ void func_8AE04FA8(s16 *arg0, s16 arg1, s16 arg2) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
-extern s32 D_8AE09944;
 // PORT: func_8004D19C is declared in port_types.h
-extern s16 D_8AE084E0;
 void func_8AE050AC(s32 arg0, s16 arg1, s16 arg2) {
     s16 *record;
     s16 x;
@@ -2266,14 +1821,10 @@ void func_8AE050AC(s32 arg0, s16 arg1, s16 arg2) {
     y = record[1];
     func_8004D19C(x + arg1 - 4, y + arg2 - 4, D_8AE09944, 0, 0);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_80094E38[];
 extern s16 D_8AE076A0[], D_8AE07758[], D_8AE0781C[];
-extern s32 D_8AE07924;
 extern s16 D_8AE084F8, D_8AE084FA;
-extern u16 D_8AE08506;
 extern s32 D_8AE098D8, D_8AE098E0, D_8AE098E8;
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(void *, u16);
@@ -2283,34 +1834,9 @@ extern void Geo_RenderRootNode(u8 *);
 extern void func_800503A4(u8 *);
 extern void func_8AE04618(s16, s16, s16, s16);
 extern void func_8AE04BFC(s32, s32, u16);
-extern void func_8AE03D94(void);
 extern s32 func_80008648(void);
-extern s16 D_8AE09E6A;
 // PORT: func_8004D19C is declared in port_types.h
-extern void func_8AE0043C(void);
-extern void Fragment46_BuildLookupMatrices(void);
-extern void func_8AE04478(void);
-extern void func_8AE04EB8(s32 arg0, s32 arg1);
-extern void func_8AE04FA8(s16 *arg0, s16 arg1, s16 arg2);
-extern void func_8AE050AC(s32 arg0, s16 arg1, s16 arg2);
 extern Gfx * D_800D0510;
-extern void * D_8AE084A4;
-extern void * D_8AE084A8;
-extern void * D_8AE084AC;
-extern s32 D_8AE084E8;
-extern s16 D_8AE084EC;
-extern s16 D_8AE084EE;
-extern s16 D_8AE084FC;
-extern s16 D_8AE084FE;
-extern s16 D_8AE08500;
-extern s16 D_8AE08502;
-extern s16 D_8AE08504;
-extern s16 D_8AE098B0;
-extern s32 D_8AE09948;
-extern s16 D_8AE09B0C;
-extern s16 D_8AE09B54;
-extern s32 D_8AE09E64;
-extern u8 D_8AE09ED8;
 void Fragment46_DrawSelectionFrame(void) {
 
     BgStage_DrawFrame();
@@ -2389,9 +1915,7 @@ void Fragment46_DrawSelectionFrame(void) {
     }
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
 Fragment46LookupEntry *func_8AE0559C(s16 arg0) {
     Fragment46LookupEntry *entry; s32 index;
     entry = D_8AE08508; index = 0;
@@ -2407,9 +1931,7 @@ Fragment46LookupEntry *func_8AE0559C(s16 arg0) {
         index += 4; if (index == 0x38) return NULL;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Fragment46LookupEntry D_8AE08508[];
 s16 func_8AE0566C(s16 arg0) {
     Fragment46LookupEntry *entry;
@@ -2459,24 +1981,16 @@ loop_1:
     }
     goto loop_1;
 }
-#endif
 
-#ifdef VERSION_US
-extern f32 gFragment46CameraTarget[3];
 void func_8AE0575C(void *arg0) {
     (*(f32 *)((u8 *)(gFragment46CameraTarget) + (0))) = (f32) (*(s16 *)((u8 *)(arg0) + (0)));
     (*(f32 *)((u8 *)(gFragment46CameraTarget) + (4))) = (f32) (*(s16 *)((u8 *)(arg0) + (4)));
     (*(f32 *)((u8 *)(gFragment46CameraTarget) + (8))) = (f32) -(*(s16 *)((u8 *)(arg0) + (2)));
 }
-#endif
 
-#ifdef VERSION_US
 extern Fragment46LookupEntry *D_8AE09B3C;
 extern Fragment46LookupEntry *func_8AE0559C(s16);
 extern s32 D_8AE09B28, D_8AE09B2C, D_8AE09B30;
-extern s16 D_8AE08504;
-extern s16 D_8AE084E0;
-extern s16 D_8AE098B0;
 void Fragment46_UpdateSelectionVisibility(void) {
     if (D_8AE08504 != 0 && D_8AE084E0 != 0) {
         if (D_8AE098B0 == 2) {
@@ -2503,14 +2017,7 @@ void Fragment46_UpdateSelectionVisibility(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
-extern void Fragment46_UpdateSelectionVisibility(void);
-extern s16 D_8AE084EE;
-extern s16 D_8AE084F4;
-extern s16 D_8AE084F6;
-extern f32 D_8AE084F0;
 void func_8AE05910(s16 arg0) {
     D_8AE084F4 = arg0;
     D_8AE084F6 = 0xA;
@@ -2518,53 +2025,39 @@ void func_8AE05910(s16 arg0) {
     D_8AE084F0 = 12.0f;
     Fragment46_UpdateSelectionVisibility();
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AE05964(void) {
     D_8AE084F0 -= 0.25f;
     if (D_8AE084F0 < 1.0f) {
         D_8AE084F0 = 1.0f;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 Math_AbsF32(f32);
-extern s16 D_8AE084EE;
-extern f32 D_8AE084F0;
 void func_8AE059A8(void *arg0, void *arg1) {
-    typedef struct { f32 x; f32 y; f32 z; } Vec3F;
     f32 dx;
     f32 dy;
     f32 dz;
     f32 ax;
     f32 ay;
     f32 az;
-    dx = ((Vec3F *)arg1)->x - ((Vec3F *)arg0)->x;
-    dy = ((Vec3F *)arg1)->y - ((Vec3F *)arg0)->y;
-    dz = ((Vec3F *)arg1)->z - ((Vec3F *)arg0)->z;
+    dx = ((Vec3f *)arg1)->x - ((Vec3f *)arg0)->x;
+    dy = ((Vec3f *)arg1)->y - ((Vec3f *)arg0)->y;
+    dz = ((Vec3f *)arg1)->z - ((Vec3f *)arg0)->z;
     ax = Math_AbsF32(dx);
     ay = Math_AbsF32(dy);
     az = Math_AbsF32(dz);
     func_8AE05964();
-    if (ax < 1.0f) ((Vec3F *)arg0)->x = ((Vec3F *)arg1)->x; else ((Vec3F *)arg0)->x += dx / D_8AE084F0;
-    if (ay < 1.0f) ((Vec3F *)arg0)->y = ((Vec3F *)arg1)->y; else ((Vec3F *)arg0)->y += dy / D_8AE084F0;
-    if (az < 1.0f) ((Vec3F *)arg0)->z = ((Vec3F *)arg1)->z; else ((Vec3F *)arg0)->z += dz / D_8AE084F0;
+    if (ax < 1.0f) ((Vec3f *)arg0)->x = ((Vec3f *)arg1)->x; else ((Vec3f *)arg0)->x += dx / D_8AE084F0;
+    if (ay < 1.0f) ((Vec3f *)arg0)->y = ((Vec3f *)arg1)->y; else ((Vec3f *)arg0)->y += dy / D_8AE084F0;
+    if (az < 1.0f) ((Vec3f *)arg0)->z = ((Vec3f *)arg1)->z; else ((Vec3f *)arg0)->z += dz / D_8AE084F0;
     if (ax < 50.0f && ay < 50.0f && az < 50.0f) D_8AE084EE = 0;
 }
-#endif
 
 void func_8AE05B1C(void) {
 }
 
-#ifdef VERSION_US
-extern s32 D_8AE084E8;
 extern s16 func_8AE017A4(s16);
-extern s32 Fragment46_RefreshSavedSelection(void);
-extern s32 func_8AE00F24(void);
-extern s16 D_8AE084E0;
-extern s16 D_8AE084E2;
 Fragment46LookupEntry *func_8AE05B24(void) {
     volatile struct {
         u8 pad0[2];
@@ -2592,27 +2085,9 @@ Fragment46LookupEntry *func_8AE05B24(void) {
     }
     return entry;
 }
-#endif
 
-#ifdef VERSION_US
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-} Fragment46Entry;
-typedef struct {
-    u8 pad0[2];
-    s16 saved;
-    u8 pad4[4];
-    Fragment46Entry *result;
-    u8 tail[4];
-} Fragment46SearchLocals16;
-extern s16 D_8AE084E0;
-extern s16 D_8AE084E2;
-extern s32 D_8AE084E8;
 extern Fragment46LookupEntry *func_8AE0559C(s16);
 extern s16 func_8AE017A4(s16);
-extern s32 Fragment46_RefreshSavedSelection(void);
-extern s32 func_8AE00F24(void);
 Fragment46Entry *func_8AE05BF0(void) {
     volatile Fragment46SearchLocals16 locals;
     s32 var_s0;
@@ -2641,32 +2116,10 @@ Fragment46Entry *func_8AE05BF0(void) {
     }
     return temp_v0;
 }
-#endif
 
-#ifdef VERSION_US
-extern s32 D_8AE084A0;
 extern void func_80064D28(void);
 extern void Fragment46_PlaySound(s32 sound);
-extern void func_8AE00040(void);
-extern void func_8AE000C8(void);
-extern void func_8AE001D4(void);
-extern void func_8AE00230(s32 arg0);
-extern s32 func_8AE00F24(void);
-extern s32 Fragment46_RefreshSavedSelection(void);
 extern void Fragment46_InitializeSelection(void);
-extern void func_8AE0575C(void *arg0);
-extern void func_8AE05910(s16 arg0);
-extern void func_8AE059A8(void *arg0, void *arg1);
-extern void * D_8AE084BC;
-extern f32 gFragment46CameraTarget[3];
-extern s16 D_8AE084E0;
-extern s16 D_8AE084E2;
-extern s32 D_8AE084E8;
-extern s16 D_8AE084EC;
-extern s16 D_8AE08504;
-extern s16 D_8AE098B0;
-extern s16 D_8AE09B54;
-extern s16 D_8AE09E68;
 void Fragment46_HandleSelectionInput(void) {
     Fragment46LookupEntry *temp_v0_3;
     s16 sp4A;
@@ -2765,14 +2218,10 @@ void Fragment46_HandleSelectionInput(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromTransparent(s32);
-extern s32 D_8AE084A0;
 extern void Fragment46_PlaySound(s32 sound);
-extern s16 D_8AE084EC;
 s32 func_8AE0605C(s32 arg0) {
     s32 sp1C;
     sp1C = arg0;
@@ -2799,9 +2248,7 @@ s32 func_8AE0605C(s32 arg0) {
     D_8AE084A0 = sp1C;
     return sp1C;
 }
-#endif
 
-#ifdef VERSION_US
 extern void StageFade_StartFromOpaque(s32);
 extern void func_800086A4(s32);
 extern void func_80064D28();
@@ -2828,16 +2275,11 @@ void func_8AE06118(void) {
         var_s0 = temp_v0;
     } while (temp_v0 != 3);
 }
-#endif
 
-#ifdef VERSION_US
 // PORT: func_80004B4C is declared in port_types.h
 void *func_8AE06198(s32 arg0, s32 arg1, u16 arg2) { void *base; void *result; u8 *entry; s32 offset; s32 sentinel; base = func_80004B4C(arg0, arg1); offset = *(s32 *)((u8 *)base + arg2 * 4); result = (void *)(offset + (s32)base); entry = (u8 *)result; sentinel = -1; for (;;) { if (*(s16 *)entry == sentinel) break; if (*(s32 *)(entry + 4)) *(s32 *)(entry + 4) += (s32)base; if (*(s32 *)(entry + 8)) *(s32 *)(entry + 8) += (s32)base; if (*(s32 *)(entry + 0xC)) *(s32 *)(entry + 0xC) += (s32)base; if (*(s32 *)(entry + 0x10)) *(s32 *)(entry + 0x10) += (s32)base; if (*(s32 *)(entry + 0x14)) *(s32 *)(entry + 0x14) += (s32)base; if (*(s32 *)(entry + 0x18)) *(s32 *)(entry + 0x18) += (s32)base; if (*(s32 *)(entry + 0x1C)) *(s32 *)(entry + 0x1C) += (s32)base; if (*(s32 *)(entry + 0x20)) *(s32 *)(entry + 0x20) += (s32)base; entry += 0x28; } return result; }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8AE0626C begin */
-extern s16 D_8AE0849C;
 extern s32 D_8AE098D8;
 extern s32 D_8AE098E0;
 extern s32 D_8AE098E8;
@@ -2848,12 +2290,6 @@ extern s32 D_8AE09908;
 extern s32 D_8AE09910;
 extern s32 D_8AE09914;
 extern s32 D_8AE09918;
-extern u8 *D_8AE09928;
-extern u8 *D_8AE09930;
-extern s32 D_8AE09938;
-extern s32 D_8AE09940;
-extern s32 D_8AE09944;
-extern u8 D_48B920[];
 extern u8 D_49B780[];
 extern u8 D_1000000[];
 extern u8 D_446E30[];
@@ -2861,8 +2297,6 @@ extern u8 D_447D00[];
 extern u8 D_81000000[];
 extern u8 fragment26_ROM_START[];
 extern u8 fragment27_ROM_START[];
-
-
 
 s32 func_8AE0626C(s32 arg0, s32 arg1) {
     void *sp24; // PORT: a pointer (was 32-bit)
@@ -2996,4 +2430,3 @@ s32 func_8AE0626C(s32 arg0, s32 arg1) {
     return 0;
 }
 /* mkdraft:func_8AE0626C end */
-#endif

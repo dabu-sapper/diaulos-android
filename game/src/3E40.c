@@ -1,15 +1,15 @@
 #include "global.h"
+#include "3E40.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 StageContext_IsHighResolution(void);
 
 
 
-#ifdef VERSION_US
 // PORT: Memmap_GetFragmentVaddr is declared in memmap.h
 // PORT: Memmap_GetSegmentVaddr is declared in memmap.h
 u32 func_8000339C(void);
-void *Port_VResolve(uintptr_t addr); // PORT: game/src/port_memmap.c
+/* PORT: Port_VResolve is declared in memmap.h */ // PORT: game/src/port_memmap.c
 int Port_SlotIsDataBlob(u32 slot); // PORT: game/src/port_fragments.c
 void *Lift_Resolve(u32 addr); // PORT: src/port/data_lift.c
 // PORT: resolves an N64 address (physical, segmented, fragment or KSEG0) to a host pointer; uintptr_t (was u32). A
@@ -58,8 +58,6 @@ extern void Dma_InitializeCompletionQueue(void);
 // PORT: mem_pool_try_init is declared in main_pool.h
 extern u32 D_800871F0;
 extern u32 D_800871F4;
-extern u8 D_80134470[];
-extern void *D_800CCDF0;
 extern unsigned char gPortHeap[96 * 1024 * 1024]; // PORT: src/port/stubs.c
 void Util_InitMainPools(void) {
     s32 size = osGetMemSize();
@@ -77,7 +75,6 @@ extern u32 D_800871F4; u32 func_8000339C(void) { return D_800871F4; }
 extern u32 D_800871F0; u32 func_800033A8(void) { return D_800871F0; }
 
 
-extern void * D_800CCDF0;
 struct MemPool3A00;
 // PORT: mem_pool_alloc is declared in main_pool.h
 void *Util_Malloc(s32 arg0) {
@@ -113,10 +110,6 @@ void Util_DrawRect(Gfx** dlist, s32 ulx, s32 lrx, u16 color) {
 // PORT: func_80002DF0 is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
 extern s32 HAL_Printf(s16, s16, const char *, ...);
-extern char D_800A1800[];
-extern char D_800A1818[];
-extern char D_800A1830[];
-extern char D_800A1848[];
 
 void func_800034E4(Gfx **dlist) {
     Pool3280 *pool;
@@ -185,4 +178,3 @@ s32 Util_CheckStubMemArea(u64 *ptr) {
     }
     return ret * sizeof(*ptr);
 }
-#endif

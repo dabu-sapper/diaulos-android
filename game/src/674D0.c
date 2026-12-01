@@ -1,6 +1,6 @@
 #include "global.h"
+#include "674D0.h"
 
-#ifdef VERSION_US
 s32 func_800668D0(s32 a) {
     s32 r = (u32)0xFFFF;
 
@@ -22,10 +22,8 @@ s32 func_800668D0(s32 a) {
     return r;
 }
 
-extern s32 D_8009DEDC[];
 s32 func_80066924(s32 arg0) { s32 result = 0; if (arg0 > 0 && arg0 < 5) { result = D_8009DEDC[arg0]; } return result; }
 
-extern u16 D_8009DEF0[];
 
 s32 func_8006694C(u16 arg0, UNUSED s32 arg1) {
     s32 i;
@@ -41,46 +39,17 @@ s32 func_8006694C(u16 arg0, UNUSED s32 arg1) {
     return result;
 }
 
-typedef struct SceneConfig674D0 {
-    s32 words[4];
-} SceneConfig674D0;
-
-typedef struct SceneContext674D0 {
-    u8 unk_00[0x2C];
-    void *unk_2C;
-} SceneContext674D0;
 
 extern SceneConfig674D0 D_8009DEF8;
-extern u8 D_81100000[];
-extern u8 D_81300000[];
-extern u8 D_81400000[];
 extern u8 D_81600000[];
-extern u8 D_81700000[];
-extern u8 D_82300000[];
-extern u8 D_82600000[];
 extern u8 D_82900000[];
-extern u8 D_84100000[];
-extern u8 D_84200000[];
-extern u8 D_84300000[];
 
 extern u8 fragment11_ROM_START[];
-extern u8 fragment11_ROM_END[];
 extern u8 fragment12_ROM_START[];
-extern u8 fragment13_ROM_START[];
-extern u8 fragment14_ROM_START[];
 extern u8 fragment15_ROM_START[];
-extern u8 fragment18_ROM_START[];
-extern u8 fragment18_ROM_END[];
-extern u8 fragment19_ROM_START[];
-extern u8 fragment20_ROM_START[];
-extern u8 fragment21_ROM_START[];
 extern u8 fragment27_ROM_START[];
-extern u8 fragment28_ROM_START[];
 extern u8 fragment67_ROM_START[];
 extern u8 fragment68_ROM_START[];
-extern u8 fragment79_ROM_START[];
-extern u8 fragment80_ROM_START[];
-extern u8 fragment81_ROM_START[];
 extern u8 fragment82_ROM_START[];
 
 extern void Gfx_InitDisplayListBuffers(s32, s32);
@@ -345,4 +314,3 @@ void func_80066D24(void) {
         func_80065D90(1);
     }
 }
-#endif

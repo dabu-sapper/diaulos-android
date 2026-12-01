@@ -1,10 +1,10 @@
 #include "229E0.h"
+#include "41B60.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: Memmap_RelocateFragment is declared in memmap.h
 
 
-#ifdef VERSION_US
 
 void Model_AdjustTextureColors(SceneTextureModel *model, S1_arg1_func_80010CA8 adjustment) {
     s32 i;
@@ -209,7 +209,7 @@ void func_800416C8(SceneWorkerMessageLoad *message) {
     MainPool_FinalizeAllocation(pool);
 }
 
-void PokeIcon_LoadResourceList(SceneWorkerMessage *message) {
+void PokeIcon_LoadResourceList(SceneWorkerMessageLoad *message) {
     s32 fragment;
     S1_MemoryBlock *pool;
     s32 count = 0;
@@ -233,21 +233,10 @@ void PokeIcon_LoadResourceList(SceneWorkerMessage *message) {
 }
 
 /* mkdraft:func_8004186C begin */
-extern s32 D_80126F1C;
 
 // Fragment structure reached through the offset in fragment[0]; its words at
 // +0xC..+0x18 are fragment-relative offsets that are converted to addresses
 // after func_80041430 returns the fragment.
-typedef struct unk_func_8004186C {
-    u32 unk_00;
-    u32 unk_04;
-    u32 unk_08;
-    u32 unk_0C;
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-} unk_func_8004186C;
-
 
 
 void func_8004186C(void *arg0)
@@ -265,8 +254,8 @@ void func_8004186C(void *arg0)
     s32 size;
     s32 used;
     // func_80041A78 receives an OSMesg and passes it through this void*
-    // parameter; name the SceneWorkerMessage layout for the field accesses.
-    SceneWorkerMessage *message = (SceneWorkerMessage *)arg0;
+    // parameter; name the SceneWorkerMessageLoad layout for the field accesses.
+    SceneWorkerMessageLoad *message = (SceneWorkerMessageLoad *)arg0;
 
     base = (u8 *)D_80126F1C;
     table = ((u8 (*)[0x10])base)[message->id] + 0x10;
@@ -446,11 +435,7 @@ void func_80041FA0(s32 arg0, u16 arg1, Func80041FA0State arg2) {
 
 /* mkdraft:func_80041FD0 begin */
 extern s32 func_8004B98C(s32);
-typedef struct Result_8004B9E0 {
-    s32 value;
-} Result_8004B9E0;
 extern Result_8004B9E0 func_8004B9E0(s32);
-
 
 
 s32 func_80041FD0(s32 arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
@@ -791,4 +776,3 @@ S1_arg1_func_80019420 *BattleAnim_LoadResourceTable(s32 arg0) {
 
 s32 func_80042ADC(u8 *arg0) { s32 result = -1; if (arg0 != NULL) result = arg0[2] & 0xF; return result; }
 
-#endif

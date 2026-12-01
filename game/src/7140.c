@@ -1,10 +1,10 @@
 #include "global.h"
+#include "7140.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 
 
 
-#ifdef VERSION_US
 
 OSPiHandle *func_80006540(void) {
     static OSPiHandle sramHandle;
@@ -155,13 +155,6 @@ void func_800068C4(void *arg0) {
         Util_Free(req);
     }
 }
-void func_800068C4(void *);
-extern OSThread D_800CE170;
-extern u8 D_800D0320;
-extern void *D_800D033C;
-extern void *D_800D03FC;
-extern void *D_800D043C;
-extern OSMesgQueue D_800D0444;
 extern OSMesgQueue D_800D045C;
 extern OSMesgQueue D_800D0474;
 void rsp_init(void) {
@@ -245,4 +238,3 @@ s32 Storage_QueueFlashTransfer(s32 arg0, void *arg1, s16 arg2, OSMesgQueue *arg3
     }
     return p == NULL;
 }
-#endif

@@ -1,8 +1,7 @@
 #include "global.h"
+#include "fragment62.h"
 
 
-#ifdef VERSION_US
-extern u8 D_86C00350[];
 extern void fragment3_main(void *);
 extern void func_81A005F0(void *);
 extern void func_8005A0B4(s32);
@@ -29,7 +28,6 @@ void func_86C00070(void) {
 
 extern u8 StageContext_GetFadeMode(void);
 extern s32 StageFade_StartFromTransparent(s32 arg0);
-s32 func_86C002C4(void);
 
 s32 func_86C000B4(s32 arg0) {
     s32 var_s0 = arg0;
@@ -102,13 +100,11 @@ M2C_UNK func_80047610();                            /* extern */
 /* PORT: func_8004C09C is declared in port_types.h */                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
 M2C_UNK func_8004C4B0(M2C_UNK);                     /* extern */
-void func_86C00148(void);
-M2C_UNK main_pool_pop_state(M2C_UNK);               /* extern */
-M2C_UNK main_pool_push_state(M2C_UNK);              /* extern */
+/* PORT: main_pool_pop_state is declared in main_pool.h */               /* extern */
+/* PORT: main_pool_push_state is declared in main_pool.h */              /* extern */
 extern M2C_UNK D_1000000;
 extern M2C_UNK D_446E30;
 extern M2C_UNK D_447D00;
-extern s32 D_86C0036C;
 
 s32 func_86C001CC(s32 arg0, M2C_UNK arg1) {
     void *sp24; // PORT: a pointer (was 32-bit)
@@ -131,9 +127,6 @@ s32 func_86C001CC(s32 arg0, M2C_UNK arg1) {
     return 0;
 }
 s32 func_81A00074(u8 *, s32);
-extern s8 D_86C00320;
-extern s8 D_86C00330;
-extern s8 D_86C00340;
 s32 func_86C002C4(void) {
     s32 sp18;
     s32 temp_v0;
@@ -145,4 +138,3 @@ s32 func_86C002C4(void) {
     osSyncPrintf(&D_86C00340);
     return temp_v0;
 }
-#endif

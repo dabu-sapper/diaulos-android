@@ -1,19 +1,14 @@
 #include "global.h"
 #include <stdarg.h>
+#include "47580.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: main_pool_try_free is declared in main_pool.h
 
 
 
-#ifdef VERSION_US
 static u8 sFontHeader[4]; // PORT: see func_80046980
-struct FontHeightRecord {
-    s16 unk00;
-    s16 height;
-    u8 *data;
     u8 *unk08; // PORT: data + the bitmap offset (was s32)
-};
 // PORT: the six font records (12 bytes each on the N64, at offset 0 of the 0x80-byte font state D_80126F50) and the
 // font archive pointer (at 0x48) hold host pointers, so they are kept here; the state block keeps its N64 byte layout
 // for the fields from 0x48 on (the cached texture at 0x4C, the font stack at 0x74, flags at 0x7A..0x7E). There is
@@ -26,11 +21,7 @@ static void *sFontArchive;
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern u8 *func_800042C0(u8 *, u8 *, s32, s32);
 extern u32 D_437670;
-extern u32 D_437750;
 extern u8 *D_80126F50;
-extern u8 D_80126F68[0x60];
-extern u8 D_80126FC8[0x80];
-extern u8 D_80127048[0x53];
 
 // PORT: the font header the decomp keeps at D_80126F58: mode, extra count and bitmap offset bytes, then three u32
 // table pointers (D_80126F5C, D_80126F60, D_80126F64). The pointers are host pointers here, so they live apart.
@@ -117,9 +108,6 @@ s32 func_80046B2C(u8 *state, s32 mode, s32 font) {
     return result;
 }
 
-#pragma pack(1)
-struct PackedWord { s32 value; };
-#pragma pack(0)
 s32 func_80046BB4(u8 *arg0, s32 arg1, u8 *arg2) {
     s32 result;
     u8 value;
@@ -265,7 +253,6 @@ done:
 }
 
 extern s32 func_80047058(u16);
-extern s32 func_80046F34(u16 arg0);
 s32 func_800470B8(u16 arg0) {
     s32 result;
     if (D_80126F58[0] == 0) {
@@ -345,12 +332,6 @@ s32 func_800471D8(u8 *font, s32 unused, u16 glyph) {
     return width;
 }
 
-struct FontHeightState {
-    struct FontHeightRecord fonts[6];
-    u8 unk48[0x2C];
-    u8 fontStack[4];
-    u8 attributes[8];
-};
 extern s32 func_80047104(s32);
 s32 func_80047244(u8 *state, s32 font) {
     s32 index;
@@ -494,7 +475,6 @@ u8 *func_80047558(void *arg0, s32 arg1) { // PORT: arg0 is the archive
     return func_80004B4C(arg0, func_80047104(arg1));
 }
 
-void func_80047670(void);
 // PORT: main_pool_alloc_with_func is declared in main_pool.h
 u8 *func_80047588(s32 flags, s32 side) {
     D_80126F50 = (u8 *)main_pool_alloc_with_func(0x80, side, 0x50524E54, (void *)func_80047348);
@@ -720,11 +700,7 @@ s32 func_80047BD4(u8 *arg0) {
 }
 
 extern s32 func_80047158(s32);
-extern void func_80046B14(u8 *arg0);
 extern s32 func_80046B2C(u8 *, s32, s32);
-extern u8 * func_800477C4(u8 *, u8 *);
-extern s32 func_80047B4C(const s8 *arg0);
-extern s32 func_80047BD4(u8 *arg0);
 void func_80047D24(u8 *arg0, u8 *arg1) {
     u8 buffer[32];
     s32 mode;
@@ -749,9 +725,7 @@ void func_80047D24(u8 *arg0, u8 *arg1) {
     }
 }
 
-extern u8 *func_800477C4(u8 *, u8 *);
 extern s32 func_80046CA8(u8 *, s32, s32, s32, s32, s32);
-extern void func_80046C18(u8 *);
 
 void func_80047DC4(u8 *arg0, u8 *arg1) {
     u8 buffer[0x20];
@@ -785,12 +759,7 @@ void func_80047DC4(u8 *arg0, u8 *arg1) {
     }
 }
 
-extern void Font_DisableTwoCycleTexturing(void);
-extern void Font_EnableTwoCycleTexturing(void);
 extern s32 func_80046E64(u8 *, s32, s32, s32, s32, s32);
-extern u8 * func_800477C4(u8 *, u8 *);
-extern s32 func_80047B4C(const s8 *arg0);
-extern s32 func_80047BD4(u8 *arg0);
 void func_80047EC4(u8 *arg0, u8 *arg1) {
     u8 buffer[0x20];
     s32 type;
@@ -835,17 +804,6 @@ void func_80047EC4(u8 *arg0, u8 *arg1) {
     }
 }
 
-struct FontQueuedItem {
-    s16 x;
-    s16 y;
-    u16 flags;
-    struct FontQueuedItem *next;
-};
-struct FontItemGroup {
-    struct FontQueuedItem *head;
-    u16 *asset;
-    u8 unk08[8];
-};
 // PORT: Util_Malloc is declared in port_types.h
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
@@ -881,7 +839,6 @@ void func_8004803C(u8 *state, u8 *input, s32 *x, s32 y, s32 append) {
     }
 }
 
-extern s32 func_80047BD4(u8 *);
 extern void func_80046F2C(u8 *, s32);
 void func_80048188(u8 *arg0, u8 *arg1) { u8 temp[0x20]; func_800477C4(temp, arg1); func_80046F2C(arg0, func_80047BD4(temp)); }
 
@@ -891,8 +848,6 @@ s32 func_800481C0(u8 *arg0, s32 value) { if (func_8003514C() != 0) value = 0; ar
 extern s32 func_800481C0(u8 *, s32);
 s32 func_800481FC(u8 *arg0, u8 *arg1) { u8 temp[0x20]; func_800477C4(temp, arg1); return func_800481C0(arg0, func_80047BD4(temp)); }
 
-extern s16 D_80094FA0;
-extern s16 D_80094FA4;
 void func_80048234(u8 *text) {
     u8 buffer[0x20];
 
@@ -910,8 +865,6 @@ void func_80048234(u8 *text) {
     }
 }
 
-extern s16 D_80094FAC;
-extern s16 D_80094FB0;
 void func_800482C0(u8 *text) {
     u8 buffer[0x40];
 
@@ -929,9 +882,6 @@ void func_800482C0(u8 *text) {
     }
 }
 
-extern s16 D_80094FAC;
-extern u8 * func_800477C4(u8 *, u8 *);
-extern s32 func_80047BD4(u8 *arg0);
 void func_80048344(u8 *arg0) {
     u8 buffer[0x40];
 
@@ -943,7 +893,6 @@ void func_80048344(u8 *arg0) {
     }
 }
 
-extern s16 D_80094FA8;
 u8 *func_80048390(u8 *state, u8 *input, s32 *x, s32 y, s32 draw) {
     u8 token[32];
     u8 buffer[128];
@@ -1471,7 +1420,6 @@ void func_8004989C(s32 arg0) {
     func_80046F2C(D_80126F50, arg0);
 }
 
-extern Gfx D_80094FB8[];
 void func_800498C4(void) {
     s32 color;
     s32 i;
@@ -1502,7 +1450,6 @@ void func_800498C4(void) {
 }
 
 extern u8 D_80094E38[];
-extern u8 D_80095000[];
 // PORT: Util_Free is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 extern Gfx * D_800D0510;
@@ -1549,7 +1496,6 @@ void Font_EnableTwoCycleTexturing(void) {
 extern u8 D_80095040[]; extern Gfx *D_800D0510;
 void Font_DisableTwoCycleTexturing(void) { D_80126F50[0x7A] &= 0xFFFC; gSPDisplayList(D_800D0510++, D_80095040); }
 
-extern u8 D_80095068[];
 void func_80049BDC(void) {
     s32 color;
 
@@ -1560,7 +1506,6 @@ void func_80049BDC(void) {
 }
 
 extern Gfx *D_800D0510;
-extern u8 D_80095098[];
 void Font_EndTexturedTextRendering(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (u32)D_80095098; }
 
 extern u8 *func_80048390(u8 *, u8 *, s32 *, s32, s32);
@@ -1600,7 +1545,6 @@ void func_80049C70(s32 *first, s32 *second, u8 *text) {
     }
 }
 
-extern s16 D_80094FA8;
 void func_80049D9C(u8 *first, u8 *second, u8 *third, u8 *text) {
     u8 *cursor;
     s32 character;
@@ -1631,4 +1575,3 @@ void func_80049D9C(u8 *first, u8 *second, u8 *third, u8 *text) {
         } while ((character = *cursor++) != 0);
     }
 }
-#endif

@@ -1,7 +1,7 @@
 #include "global.h"
+#include "3280.h"
 
 
-#ifdef VERSION_US
 // PORT: the main pool with host pointers (declarations in game/include/main_pool.h). On the N64 the pool lives in
 // D_800CCDB0 (available at D_800CCDCC, mainState at D_800CCDE0) and a block header is 16 bytes; here the header holds
 // host pointers, so every 0x10 offset is sizeof(PoolBlock3280), and the pool is a host struct (after Plethron's
@@ -288,4 +288,3 @@ size_t Port_PoolBlockSize(void *data) {
     }
     return 0; // newest block: size unknown
 }
-#endif

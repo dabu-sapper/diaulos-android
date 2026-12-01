@@ -1,19 +1,13 @@
 #include "global.h"
+#include "fragment23.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_800504BC(s16*);
 
 
 
-#ifdef VERSION_US
 /* mkdraft:func_82A00020 begin */
-extern u8 D_82A019C8[];
-extern u8 D_82A01990[];
 extern f32 D_80087E50[];
-extern s16 D_82A018A8;
-extern s16 D_82A018AC;
-extern u32 D_82A018B0;
-
 
 
 void func_82A00020(void)
@@ -75,7 +69,6 @@ void func_82A00020(void)
 
 extern s32 func_800506A4(u8 *);
 extern void func_80050578(u8 *, s32);
-extern s32 D_82A01898[];
 s32 func_82A00178(s32 arg0, u8 *arg1) {
     if ((arg0 != 0) && (arg0 == 1) && (func_800506A4(arg1) != 0)) {
         func_80050578(arg1, D_82A01898[guRandom() & 3]);
@@ -144,20 +137,7 @@ void func_82A001DC(x0, y0, x1, y1)
 }
 
 
-extern s16 D_82A01998;
-extern s16 D_82A0199A;
-extern u8 D_82A01A0A[];
-
 // One 0x10-byte record per D_82A01990 slot in D_82A019C8.
-typedef struct {
-    /* 0x00 */ s16 angle;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s16 x;
-    /* 0x06 */ s16 y;
-    /* 0x08 */ s16 dx;
-    /* 0x0A */ s16 dy;
-    /* 0x0C */ u8 unk_0C[4];
-} Node_82A005D8; // size = 0x10
 
 // Widget callback for slot arg1+0x20. Mode 0 saves the widget position into the slot's
 // D_82A019C8 record (angle = slot << 14). Mode 1 moves the widget to the record position plus
@@ -203,8 +183,6 @@ s32 func_82A005D8(s32 arg0, u8 *arg1) {
 
 s32 func_82A00784(s32 arg0, u8 *arg1) { if (arg0 == 0) { (*(u16 *)((u8 *)arg1 + 2)) &= 0xFFFD; } return 0; }
 
-extern u8 D_82A01990[];
-extern u8 D_82A01A0A[];
 s32 func_82A007A0(s32 arg0, u8 *arg1) {
     void *entry;
     u8 unused[4]; // FAKE: never used; without it the function does not match (diff score 34)
@@ -227,8 +205,6 @@ s32 func_82A007A0(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern u8 D_82A019C8[];
-extern u8 D_82A01A0A[];
 s32 func_82A0083C(s32 arg0, void *arg1) {
     s32 index;
     u8 *entry;
@@ -249,16 +225,9 @@ s32 func_82A0083C(s32 arg0, void *arg1) {
  * assembler gives the two stores one lui only for a symbol defined in the file.
  * FAKE: the one-element array, indexed by a variable, keeps IDO from loading the
  * address into a base register. */
-typedef struct F23TextOrigin {
-    /* 0x00 */ s16 x;
-    /* 0x02 */ s16 y;
-} F23TextOrigin; // size = 0x4
 
-static F23TextOrigin sTextOrigin[1] = { 0 };
+static Vec2s sTextOrigin[1] = { 0 };
 
-extern s32 D_82A018B4;
-extern u8 D_82A01990[];
-extern s32 D_82A01994;
 extern s32 func_800472B8(s32);
 extern s32 func_800472E0(u8 *);
 extern void *func_8004C8A0(void *, s32, s32, s32);
@@ -269,7 +238,7 @@ extern void *func_8004C8A0(void *, s32, s32, s32);
 // restores x and offsets y by half of (+0x26 * text width - D_82A018B4).
 // Otherwise it clears flag 2.
 s32 func_82A0089C(s32 arg0, u8 *arg1) {
-    s32 i = 0; // FAKE: constant index written as a variable (see F23TextOrigin)
+    s32 i = 0; // FAKE: constant index written as a variable (see Vec2s)
     u32 width;
     s32 diff;
     u8 buffer[0x200];
@@ -378,11 +347,7 @@ s32 func_82A00A90(void *arg0) {
 }
 
 /* mkdraft:func_82A00ABC begin */
-extern u8 D_82A01A09;
-extern s8 D_82A01A08;
 extern s32 func_82A00A04(s32, s32);
-extern s32 func_82A00A90(void *);
-
 
 
 s32 func_82A00ABC(s32 arg0, u8 *arg1) {
@@ -429,7 +394,6 @@ s32 func_82A00ABC(s32 arg0, u8 *arg1) {
 s32 func_800060E8();
 s8 func_8005D8CC(s32);
 s8 func_8005D92C(s32);
-extern s8 D_82A01A08;
 
 void func_82A00BF4(void)
 {
@@ -456,7 +420,6 @@ void func_82A00BF4(void)
   }
   while (var_s0 != 4);
 }
-extern u8 D_82A01A18[];
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(s32, s32 *);
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -466,19 +429,6 @@ extern u8 *func_8004EB58(void *, s32);
 extern void *func_8005049C(void *, s32);
 extern void func_8004E308(void *, void *, s32);
 extern void func_8005053C(void *, u8 *);
-typedef struct Unk82A01990 {
-    /* 0x00 */ s32 sel;
-    /* 0x04 */ s32 count;
-    /* 0x08 */ s16 cursorX;
-    /* 0x0A */ s16 cursorY;
-    /* 0x0C */ s16 points[4][2];
-    /* 0x1C */ s32 modelA;
-    /* 0x20 */ s32 modelB;
-    /* 0x24 */ s32 modelC;
-    /* 0x28 */ u8 *sceneA;
-    /* 0x2C */ u8 *sceneB;
-    /* 0x30 */ u8 *sceneC;
-} Unk82A01990; // size = 0x34
 
 // Loads the three scene models and binds their node callbacks. The setup state is a
 // static of this function at 0x82A01990 (pinned in datamig_bss.ld); the other
@@ -536,7 +486,6 @@ void func_82A00C84(s32 arg0, s32 arg1) {
 }
 
 extern Gfx *D_800D0510;
-extern u8 D_82A018B8[];
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -572,9 +521,6 @@ void func_82A01098(void) {
         row_y += 32;
     } while (row != 4);
 }
-extern u32 D_82A01900;
-extern u8 D_82A01904[];
-extern u8 D_82A0190C[];
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
@@ -635,17 +581,11 @@ void func_82A011E4(s32 arg0, s16 arg1, s32 arg2) {
 }
 
 extern void BgStage_DrawFrame(void);
-extern void func_82A01098(void);
 extern void func_800503A4(u8 *);
 extern s32 func_80008648(void);
 extern void func_82A011E4(s16, s16, s32, Gfx **);
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern s16 D_82A01998;
-extern s16 D_82A0199A;
-extern u8 *D_82A019B8;
-extern u8 *D_82A019BC;
-extern u8 *D_82A019C0;
 void func_82A015C0(void) {
     BgStage_DrawFrame();
     func_82A01098();
@@ -741,4 +681,3 @@ s32 fragment23_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x4641544C);
     return 0;
 }
-#endif

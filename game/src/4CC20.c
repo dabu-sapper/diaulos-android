@@ -1,13 +1,13 @@
 #include "global.h"
 #include "color_adjustment.h"
 #include <stdarg.h>
+#include "4CC20.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u16 Color_AdjustRGB5551(); // parameters of a type this file does not declare
 
 
 
-#ifdef VERSION_US
 // PORT: BinArchive_Open is declared in port_types.h
 // PORT: func_800049B8 is declared in port_types.h
 // PORT: func_80004B4C is declared in port_types.h
@@ -62,11 +62,6 @@ void func_8004C088(u8 *block, intptr_t arg) {
 // PORT: main_pool_set_func is declared in main_pool.h
 extern void Fragment_Load(s32, void *, void *);
 extern u8 D_81000000[];
-typedef struct TextureSelectionState {
-    /* 0x00 */ s16 index;
-    /* 0x02 */ s16 spacing;
-    /* 0x04 */ u8* texture;
-} TextureSelectionState;
 extern TextureSelectionState D_80128080;
 extern u8 fragment26_ROM_START[];
 extern u8 fragment27_ROM_START[];
@@ -238,7 +233,6 @@ s32 func_8004C594(s32 index, s32 value) {
     return result;
 }
 
-extern char D_800A4520[];
 void func_8004C5E0(s8* output, s32 capacity, s8* input) {
     s8* number;
     s8* start;
@@ -432,13 +426,6 @@ extern Gfx *D_800D0510;
 extern void func_800459AC(u8*, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // Texture data begins after this eight-byte header; CI palettes follow the pixels.
-typedef struct TextureRenderHeader {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} TextureRenderHeader;
 
 s32 func_8004CB7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, TextureRenderHeader *arg4, s32 arg5, s32 arg6, s32 arg7) {
     s32 result;
@@ -745,9 +732,6 @@ void PokeIcon_AdjustImageColors(u16* arg0, s32 a1, S1_arg1_func_80010CA8 arg2) {
     // clang-format on
 }
 
-typedef struct Result_8004B9E0 {
-    s32 value;
-} Result_8004B9E0;
 typedef union ResourceIconTint {
     S1_arg1_func_80010CA8 tint;
     Result_8004B9E0 result;
@@ -1138,4 +1122,3 @@ u8* func_8004E0F0(u8* destination, s32 id, s32 index) {
     }
     return destination;
 }
-#endif

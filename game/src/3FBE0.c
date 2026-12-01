@@ -1,6 +1,6 @@
 #include "229E0.h"
+#include "3FBE0.h"
 
-#ifdef VERSION_US
 
 void ModelRenderer_InitDisplayRoots(void) {
     GeoNode_CreateContainer(0, D_80126420);
@@ -100,11 +100,11 @@ s32 ModelAnim_SetResourceAnimation(SceneAnimationResource *resource, u8 *object,
 s32 ModelAnim_SetEventTrack(void *arg0, s32 arg1) { struct CallbackData { char pad[0x2C]; void *(*callback)(s32, s32); } *data; void *result; data = *(struct CallbackData **)((u8 *)arg0 + 0x0C); result = data->callback(0, 0); if (arg1 == -1) { ModelAnim_ClearEventTrack(arg0); } else if (arg1 < *(u8 *)((u8 *)result + 5)) { ModelAnim_BindEventTrack(arg0, (s16)arg1, ((s32 *)*(void **)((u8 *)result + 0x10))[arg1]); return 1; } return 0; }
 
 void func_8003F454(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
-    Color_SetRGBA((Color3575C *)(u32)(arg0 + 0xA0), arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, (u8) (s32) arg4);
+    Color_SetRGBA((Color_RGBA8 *)(u32)(arg0 + 0xA0), arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, (u8) (s32) arg4);
 }
 
 void func_8003F498(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
-    Color_SetRGBA((Color3575C *)(u32)(arg0 + 0xA0), arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, (u8) (s32) arg4);
+    Color_SetRGBA((Color_RGBA8 *)(u32)(arg0 + 0xA0), arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, (u8) (s32) arg4);
 }
 
 void func_8003F4DC(u8 *arg0, u8 value) { arg0[0x1D] = value; }
@@ -143,30 +143,11 @@ extern s16 func_8004B920(s32 arg0, s32 arg1);
 extern char *func_80060F68(char *arg0, char *arg1);
 extern s32 func_800625E0(s32 arg0, s32 arg1);
 
-typedef union unk_func_8003F5AC {
-    struct {
-        /* 0x00 */ s16 unk_00;
-        /* 0x02 */ s8 unk_02;
-        /* 0x03 */ s8 unk_03;
-    };
-    u32 raw;
-} unk_func_8003F5AC;
 
-typedef struct unk_func_8003F5AC_arg1 {
-    /* 0x00 */ u8 species;
-    /* 0x01 */ u8 unk_01[5];
-    /* 0x06 */ u16 unk_06;
-    /* 0x08 */ u8 unk_08[0x2C];
-    /* 0x34 */ s8 unk_34[0xC];
-    /* 0x40 */ s8 unk_40[0x10];
-} unk_func_8003F5AC_arg1;
-
-
-
-unk_func_8003F5AC *func_8003F5AC(unk_func_8003F5AC *arg0, unk_func_8003F5AC_arg1 *arg1) {
+ColorAdjustment *func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *arg1) {
     char sp50[0x10];
     char sp40[0x10];
-    unk_func_8003F5AC sp3C;
+    ColorAdjustment sp3C;
     s16 sp3A;
     s16 sp38;
     u8 var_a0;
@@ -205,9 +186,6 @@ extern s16 func_8004B920(s32 arg0, s32 arg1);
 extern char *func_80060F68(char *arg0, char *arg1);
 extern s32 func_800625E0(s32 arg0, s32 arg1);
 extern s32 HAL_Strcmp(const s8 *a, const s8 *b);
-
-typedef union { struct { s16 value; s16 pad; }; u32 raw; } SizeResult;
-
 
 
 SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
@@ -287,4 +265,3 @@ s32 SceneObject_SetModelVariant(u8 *object, s32 kind, u16 value) {
     return result;
 }
 
-#endif

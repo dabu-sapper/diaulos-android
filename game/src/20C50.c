@@ -1,9 +1,7 @@
 #include "global.h"
+#include "20C50.h"
 
 
-#ifdef VERSION_US
-typedef struct { s16 unk0,unk2,unk4,unk6,unk8,unkA,unkC,unkE; } AnimBlock;
-typedef struct { char pad[0x168]; AnimBlock blocks[2]; s16 index; } AnimState;
 // PORT: the two sample buffers are pointers (they were s32, which truncates them on a 64-bit host)
 void func_80021834(void *, s16 *, s16 *);
 void Anim_UpdateDoubleBufferedTransform(AnimState *arg0, AnimBlock *arg1, void *arg2, void *arg3) { // PORT: pointers, were s32
@@ -20,42 +18,10 @@ void Anim_UpdateDoubleBufferedTransform(AnimState *arg0, AnimBlock *arg1, void *
     arg0->index ^= 1;
 }
 
-typedef struct S1_AnimBlock19 {
-    s16 xRotA;
-    s16 xRotB;
-    s16 flag0;
-    s16 yRotA;
-    s16 yRotB;
-    s16 flag1;
-    s16 zRotA;
-    s16 zRotB;
-    s16 flag2;
-    s16 unkA;
-    s16 unkB;
-    s16 unkC;
-    s16 unkD;
-} S1_AnimBlock19;
-typedef struct S1_unk_arg1_func_80045A80 {
-    s16 unk0, unk2, unk4, unk6, unk8, unkA, unkC, unkE;
-} S1_unk_arg1_func_80045A80;
-typedef struct S1_unk_arg0_func_80045A80 {
-    char pad0[0x168];
-    S1_unk_arg1_func_80045A80 unk168[2];
-    s16 unk188;       // 0x188
-} S1_unk_arg0_func_80045A80;
-typedef struct S1_unk_arg1_func_80045D60 {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
-    u8 unk6;
-} S1_unk_arg1_func_80045D60;
 // hand-written assembly (src/unk_220C0.s); host versions in src/port/game_asm.c
 void func_800214C0(s16 arg0, s16 arg1, void* arg2, s16* out);
 void func_800215B4(void* arg0, s16 arg1, s16 arg2, s16* curves);
-void Anim_BuildTransformCurves(S1_unk_arg0_func_80045A80* arg0, S1_unk_arg1_func_80045A80* arg1, s16* arg2, s16* arg3, s16* arg4, s16* arg5, S1_AnimBlock19* arg6, void* arg7) { // PORT: arg7 is a pointer, was s32
+void Anim_BuildTransformCurves(S1_unk_arg0_func_80045A80* arg0, AnimBlock* arg1, s16* arg2, s16* arg3, s16* arg4, s16* arg5, S1_AnimBlock19* arg6, void* arg7) { // PORT: arg7 is a pointer, was s32
     s32 i;
     s16 sp44[40];
 
@@ -78,7 +44,7 @@ void Anim_BuildTransformCurves(S1_unk_arg0_func_80045A80* arg0, S1_unk_arg1_func
 }
 
 s32 func_80020330(S1_unk_arg0_func_80045A80 *arg0, S1_unk_arg1_func_80045D60 *arg1, void *arg2) { // PORT: arg2 is a pointer, was s32
-    S1_unk_arg1_func_80045A80 header;
+    AnimBlock header;
     s16 spC8[4];
     s16 spC0[4];
     s16 spB8[4];
@@ -117,9 +83,6 @@ s32 func_80020330(S1_unk_arg0_func_80045A80 *arg0, S1_unk_arg1_func_80045D60 *ar
     return 0;
 }
 
-typedef struct { char pad[0x18A]; s16 unk_18A; s16 unk_18C; s16 unk_18E; } GS_DecodeInner;
-typedef struct { GS_DecodeInner unk_0000; char pad_190[0x1408]; u32 unk_1598[0x400]; char pad_2598[0x24]; u32 unk_25BC; } GS_DecodeState;
-typedef struct { s16 xRotA; s16 xRotB; s16 flag0; s16 yRotA; s16 yRotB; s16 flag1; s16 zRotA; s16 zRotB; s16 flag2; s16 unkA; s16 unkB; s16 unkC; s16 unkD; } GS_XMc;
 #define GSM_STREAM_WORD(state, pos) (((u32 *)(state)->unk_1598)[((pos) >> 5) & 0x3FF])
 #define READ_BITS(dst, n) if (bitsLeft > (n)) { (dst) = window & ((1 << (n)) - 1); window >>= (n); bitsLeft -= (n); } else { (dst) = window & ((1 << bitsLeft) - 1); pos += 32; window = GSM_STREAM_WORD(state, pos); if (bitsLeft != (n)) { (dst) |= (window & ((1 << ((n) - bitsLeft)) - 1)) << bitsLeft; } window >>= (n) - bitsLeft; bitsLeft += 32 - (n); }
 s32 func_800205C0(GS_DecodeState* state, void* arg1) {
@@ -128,7 +91,7 @@ s32 func_800205C0(GS_DecodeState* state, void* arg1) {
     s16 Mc[4];
     s16 bc[4];
     s16 xmaxc[4];
-    GS_XMc xM[4];
+    S1_AnimBlock19 xM[4];
     s32 unused; // required for the stack layout to match
     s32 bitsLeft;
     s32 i;
@@ -192,4 +155,3 @@ s32 func_800205C0(GS_DecodeState* state, void* arg1) {
     state->unk_25BC = (pos & ~0x1F) - bitsLeft + 32;
     return 0;
 }
-#endif

@@ -1,6 +1,6 @@
 #include "229E0.h"
+#include "38A00.h"
 
-#ifdef VERSION_US
 
 void GeoNode_Init(S1_GraphNode* arg0, u8 arg1) {
     if (arg0 != NULL) {
@@ -395,7 +395,7 @@ void *func_8003899C(S1_MainPoolState *arg0, S1_unk_D_86002F34_alt8 *arg1, s32 ar
 // PORT: typed pointers (were s32)
 void *GeoNode_CreateDisplayListMatrixFromTransform(S1_MainPoolState *arg0, void *arg1, s32 arg2, Gfx *arg3, S1_Vec3f *arg4, S1_Vec3s *arg5) {
     f32 temp[4][4];
-    MtxF_SetRotationTranslationF(temp, (Vec3f35784 *)arg4, (Vec3s35AA0 *)arg5);
+    MtxF_SetRotationTranslationF(temp, (Vec3f *)arg4, (Vec3s *)arg5);
     return func_8003899C(arg0, arg1, arg2, arg3, temp); // PORT: return the node (fell off the end)
 }
 
@@ -588,4 +588,3 @@ unk_func_80039018 *func_80039018(unk_func_80039018 *arg0, s32 arg1) {
     return (unk_func_80039018 *)var_v1;
 }
 
-#endif

@@ -1,6 +1,7 @@
 #include "global.h"
 #include "controller.h"
 #include "color_adjustment.h"
+#include "fragment57.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void ModelAnim_SetEventFrame(u8*, s16);
@@ -13,11 +14,6 @@ s32 func_8004C8C0(s32);
 
 // Dialog geometry, transition state, counters and applied fraction.
 // Copied as a 48-byte record by func_83306D0C.
-typedef struct Fragment57DialogContext {
-    s32 x, y, draw_x, draw_y, width, height;
-    s32 state, phase, frame, limit, counting;
-    f32 fraction;
-} Fragment57DialogContext;
 // Loader-cleared runtime words just before sDialog: the message panel result
 // (0x8330ABF8) and the two battle-model work pointers (0x8330AC00, 0x8330AC04).
 // func_83303640's function-scope static D_8330ABFC lands between ABF8 and AC00.
@@ -41,21 +37,10 @@ static f32 D_8330ACD8;
 static f32 D_8330ACDC;
 
 
-#ifdef VERSION_US
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
-extern u8 D_8330A4D0;
-extern u8 D_8330A338[];
 #define F338 (*(f32 *)D_8330A338)
-extern f32 D_8330A33C;
-extern f32 D_8330A340;
-extern s32 D_8330ABD8;
-extern s32 D_8330AA70[];
-extern s32 D_8330ABF4;
-extern f32 D_8330AA94;
-extern f32 D_8330AA98;
-extern f32 D_8330AA9C;
 extern s32 GeoRender_FindAnchorPosition();
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
@@ -142,17 +127,6 @@ s32 func_83300398(s32 arg0, s32 arg1) {
 
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
-extern s32 D_8330AC08;
-extern s32 D_8330907C[];
-extern s32 D_83308E2C;
-extern s32 D_83308E38[];
-extern s32 D_833090B0[];
-extern u8 *D_83308E34;
-
-typedef struct Func833003B0Blob {
-    s32 words[12];
-} Func833003B0Blob;
-
 
 
 void func_833003B0(s32 arg0) {
@@ -216,56 +190,41 @@ void func_833003B0(s32 arg0) {
     }
 }
 
-typedef struct unk_8330084C {
-    /* 0x00 */ u8 unk_00[8];
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s32 unk_14;
-    /* 0x18 */ u8 unk_18[0x2C - 0x18];
-    /* 0x2C */ f32 unk_2C;
-} unk_8330084C;
-
 extern void *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 *func_8004CA60(u8 *);
-extern void func_833005F0(struct unk_8330084C *);
-
-#define gDL (*(Gfx **)&D_800D0510)
-
 // PORT: func_8004D19C is declared in port_types.h
-// PORT: C draft for the decomp's assembly (not a byte match; functionally checked against the retail
-// instructions by the decomp team, Nov 27 2026, best_unmatched_drafts.c). `// FAKE` lines are dead code.
+#define gDL (*(Gfx **)&D_800D0510)
 #define A2B0_I(o) (*(s32 *)((u8 *)&D_8330A2B0 + (o)))
 
-void func_833005F0(unk_8330084C *arg0) {
-    s32 x = arg0->unk_08;
-    s32 y = arg0->unk_0C;
-    s32 w = (s32)((f32)arg0->unk_10 * arg0->unk_2C);
-    s32 h = (s32)((f32)arg0->unk_14 * arg0->unk_2C);
+void func_833005F0(Arg833005F0 *arg0) {
+    s32 x;
+    s32 y;
+    s32 w;
+    s32 h;
     s32 scale;
     s32 alpha;
     u8 *tex;
-    static s32 D_833090CC = 0;
-    static s32 D_833090D0 = 0;
-    s32 *pd;
 
-    if (D_833090CC == 0) {} // FAKE
-    if (++D_833090D0 >= 30) {
+    w = arg0->unk_10 * arg0->unk_2C;
+    h = arg0->unk_14 * arg0->unk_2C;
+    y = arg0->unk_0C;
+    x = arg0->unk_08;
+    if ((((s32 *)&D_833090D8)[-2] = ((s32 *)&D_833090D4)[-1] + 1) >= 30) {
         D_833090D0 = 0;
     }
     gSPDisplayList(gDL++, D_80094E38);
-    if (D_833090CC == 0) {} // FAKE
     gDPPipeSync(gDL++);
     scale = 1;
     if (A2B0_I(0x54) < 0) {
         scale = 10;
     }
-    alpha = D_833090CC + A2B0_I(0x54) * 10 * scale;
+    alpha = D_833090CC;
+    alpha += A2B0_I(0x54) * 10 * scale;
+    if (arg0) {} // FAKE
+    if (arg0) {} // FAKE
+    if (arg0) {} // FAKE
     if (alpha >= 255) {
         alpha = 255;
         A2B0_I(0x54) = 2;
@@ -279,15 +238,29 @@ void func_833005F0(unk_8330084C *arg0) {
     gDPSetCombine(gDL++, 0xFFB3FF, 0xFF64FE7F);
     D_833090CC = alpha;
     if (D_83308E38[A2B0_I(0x08)] >= 16) {
-        pd = &D_833090D0; alpha = *pd / 10; tex = func_8004C990(0x164, alpha);
-        if (*(s32 *)((u8 *)arg0 + 0x1C) == 1 && A2B0_I(0x54) != 0) {
+        tex = func_8004C990(0x164, D_833090D0 / 10);
+        if (arg0->unk_1C == 1 && A2B0_I(0x54) != 0) {
+    if (y) {} // FAKE
+    if (x) {} // FAKE
+    if (x) {} // FAKE
             func_8004D19C(x + w - 0x1B, y + h - 0x1E, tex, 1, 0);
         }
     }
     gSPDisplayList(gDL++, D_80094F50);
 }
 
-#undef A2B0_I
+
+extern void *D_800D0510;
+extern u8 D_80094E38[];
+extern u8 D_80094F50[];
+extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+// PORT: func_8004C990 is declared in port_types.h
+extern u8 *func_8004CA60(u8 *);
+
+#define gDL (*(Gfx **)&D_800D0510)
+
+// PORT: func_8004D19C is declared in port_types.h
 
 
 // The result of func_8004CA60() is parked in an untyped temp `p` first, so the
@@ -364,40 +337,6 @@ void func_8330084C(unk_8330084C *arg0) {
     gSPDisplayList(gDL++, D_80094F50);
 }
 
-typedef struct unk_D_8330A2B0 {
-    /* 0x00 */ u8 unk_00[0xC];
-    /* 0x0C */ s32 frame;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ u8 unk_14[0x30 - 0x14];
-    /* 0x30 */ s32 unk_30;
-    /* 0x34 */ u8 unk_34[0x40 - 0x34];
-    /* 0x40 */ s32 unk_40;
-    /* 0x44 */ s32 unk_44;
-    /* 0x48 */ s32 unk_48;
-    /* 0x4C */ u8 unk_4C[0x5C - 0x4C];
-    /* 0x5C */ f32 unk_5C;
-    /* 0x60 */ f32 unk_60;
-    /* 0x64 */ f32 unk_64;
-    /* 0x68 */ f32 unk_68;
-    /* 0x6C */ f32 unk_6C;
-    /* 0x70 */ f32 unk_70;
-    /* 0x74 */ f32 unk_74;
-    /* 0x78 */ f32 unk_78;
-    /* 0x7C */ u8 unk_7C[0x80 - 0x7C];
-    /* 0x80 */ f32 unk_80;
-    /* 0x84 */ u8 unk_84[0x98 - 0x84];
-    /* 0x98 */ f32 unk_98;
-    /* 0x9C */ u8 unk_9C[0xB8 - 0x9C];
-    /* 0xB8 */ f32 unk_B8;
-    /* 0xBC */ f32 unk_BC;
-    /* 0xC0 */ f32 unk_C0;
-    /* 0xC4 */ f32 cameraPos[3];
-    /* 0xD0 */ f32 cameraAt[3];
-    /* 0xDC */ f32 unk_DC;
-    /* 0xE0 */ f32 unk_E0;
-    /* 0xE4 */ u8 unk_E4[2][0x14];
-    /* 0x10C */ u8 unk_10C[4];
-} unk_D_8330A2B0;
 extern void func_83300020(s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
@@ -406,20 +345,7 @@ extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 extern void Camera_ComputeEyeFromAngles(void *, f32 *, f32, s16, s16);
-extern u8 D_8330A380[];
-extern u8 D_8330A338[];
-extern u8 D_8330A32C[];
-extern u8 D_8330A374[];
-extern u8 D_8330A35C[];
 extern f32 D_8330ACDC;
-extern s16 D_833090D4;
-extern s16 D_833090D8;
-extern s16 D_833090DC;
-extern s32 D_8330ABD8;
-extern s16 D_83308760[];
-extern s16 D_83308770[];
-extern s16 D_83308A9C[];
-typedef struct { s32 w[17]; } Func83300CB0Entry;
 extern Func83300CB0Entry D_83308E9C[];
 extern f32 D_8330AC5C;
 extern f32 D_8330AC60;
@@ -575,7 +501,6 @@ struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
 
 
-
 s32 func_833015C8(s32 arg0, u8 *arg1) {
     typedef struct {
         u8 unk_00[0xE4];
@@ -624,7 +549,6 @@ extern void *D_80094908;
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
-
 
 
 s32 func_8330173C(s32 arg0, u8 *arg1) {
@@ -684,23 +608,10 @@ s32 func_833018B8(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern u8 *D_83308E34;
 extern ColorAdjustment D_8330A2A4;
-extern s32 D_8330A2A8;
-extern s32 D_8330A4CC;
-extern u16 D_8330ABDA;
-extern s32 D_8330ABDC;
-extern s32 D_8330A300;
-extern s32 D_8330ABE0;
 extern s32 func_80041FD0(s32, u16, ColorAdjustment, s32);
 extern ColorAdjustment func_8003F5AC(u8 *);
 extern s32 func_8006456C(s32);
-typedef struct unk_func_833018E8 {
-    u8 unk_00[2];
-    u8 unk_02[4];
-    u8 unk_06[16];
-    u16 unk_16;
-} unk_func_833018E8;
 void func_833018E8(void) {
     unk_func_833018E8 *var_s0 = (unk_func_833018E8 *)(D_83308E34 + 4);
     s32 var_v0;
@@ -723,8 +634,6 @@ void func_833018E8(void) {
     D_8330ABE0 = *(s16 *)D_83308E34;
 }
 
-extern s32 D_833090AC;
-extern s32 D_8330ABD8;
 extern ColorAdjustment D_833091DC;
 extern void func_80041FA0(s32, u16, ColorAdjustment);
 extern u32 func_8003570C(void);
@@ -733,15 +642,12 @@ extern s32 func_800428F8(s32);
 // PORT: func_80004B4C is declared in port_types.h
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern u8 D_8330A4D0;
-extern s32 D_8330ABE0;
 extern void func_83303AB0(s32);
 extern void func_83305C1C(s32);
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern s32 Gfx_InitDisplayListBuffers(s32, s32);
 extern s32 PokeIcon_AllocLoadContext(s32);
-extern void func_833018E8(void);
 extern f32 func_8004B888(s32);
 extern s32 ModelAnim_SetResourceAnimation(s32, s32 *, s32);
 extern s32 ModelAnim_SetEventTrack(s32 *, s32);
@@ -821,16 +727,7 @@ extern void func_8003F018(void *);
 extern void func_8003F03C(s32, void *);
 extern s32 func_800356CC(s32);
 // PORT: BinArchive_Open is declared in port_types.h
-extern s32 D_833090E0;
-extern s32 D_8330A4C8;
-extern s32 D_8330ABE8[];
-extern s32 D_8330ABF4;
-extern s32 D_8330A258;
-extern s32 D_8330A270;
-extern s32 D_8330A240;
 extern ColorAdjustment D_833091E0;
-extern s32 D_8330AA70[];
-extern u8 D_8330A638[];
 
 s32 func_83301C60(void) {
     void *block;
@@ -912,7 +809,6 @@ s32 func_83301C60(void) {
 }
 
 /* mkdraft:func_83302088 begin */
-extern f32 D_833091E4;
 
 // Zoom-in step on the record passed in arg0; its only caller, func_83302D8C,
 // enters with $a0 = &D_8330AC08 and does not reload it before the call.
@@ -970,8 +866,6 @@ void func_83302088(void *arg0) {
 /* mkdraft:func_83302088 end */
 
 /* mkdraft:func_83302180 begin */
-extern f32 D_833091EC;
-
 
 
 void func_83302180(void *arg0) {
@@ -1011,7 +905,6 @@ extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void Font_EnableTwoCycleTexturing(void);
 extern void Font_DisableTwoCycleTexturing(void);
-extern s32 D_8330A2CC;
 
 // IDO pads this object's .data section to 16 bytes. Its first word, 0x833091F0, is not
 // referenced by any code; it is carried here so func_83302290's blink counter lands at
@@ -1167,19 +1060,11 @@ void func_83302AC8(void) {
 }
 
 /* mkdraft:func_83302D8C begin */
-extern s32 D_833090AC;
-extern s32 D_8330ABD8;
 
 void func_8004989C(s32);
 // PORT: func_8004C54C is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h
 void *func_8004C8A0(void *, s32, s32, s32);
-void func_8330084C(unk_8330084C *arg0);
-void func_83302088(void *);
-void func_83302180(void *);
-extern s32 D_83308E38[];
-extern s32 D_8330A2B8;
-extern s32 D_8330AC08;
 extern const char D_833094D4[];
 extern const char D_833094D8[];
 
@@ -1249,7 +1134,6 @@ extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
 extern s32 Deck_WriteEntries(u8 *, s32, u8 *);
 extern s32 func_80062304(u8 *);
 extern u8 func_80062E10(u8);
-
 
 
 void func_8330309C(s32 arg0) {
@@ -1348,19 +1232,10 @@ void func_83303220(void) {
 /* mkdraft:func_83303220 end */
 
 extern void *D_800D0510;
-extern s32 D_833090AC;
-extern u8 D_8330A288[];
-extern s32 D_8330A2C4;
-extern s32 D_8330A2EC;
-extern s32 D_8330A4C8;
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(void *, u16);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void Geo_RenderRootNode(s32);
-extern void func_83302290(void);
-extern void func_83302AC8(void);
-extern void func_83302D8C(void);
-extern void func_83303220(void);
 extern void func_81A0022C(void *);
 extern void func_80008648(void);
 void func_83303564(void) {
@@ -1392,10 +1267,10 @@ extern void *func_87F0328C(void *, s32, f32, f32, f32, f32, s32);
 // Spawns four randomly offset effect objects (func_87F0328C) while D_8330A2B0's state is 9.
 // K&R definition: the callers pass an argument the retail code never reads.
 // The statics must be function-scope: retail reloads each one's %hi on every access.
-// D_8330ABFC is declared first so IDO places it at 0x8330ABFC in the TU's .bss.
+// D_8330ABFC is declared second so IDO places it at 0x8330ABFC in the TU's .bss.
 void func_83303640() {
-    static f32 D_8330ABFC;
     static f32 D_83309204 = 200.0f;
+    static f32 D_8330ABFC;
     static f32 D_83309208 = 0.0f;
     static f32 D_8330920C = 0.0f;
     static f32 D_83309210 = 0.0f;
@@ -1479,8 +1354,6 @@ s32 D_8330921C = 0;
 s32 D_83309220[4] = { 0 };
 
 
-extern f32 D_8330A344[3];
-extern f32 D_8330A368[3];
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 
 // Zeroes the vectors D_8330A344 and D_8330A368, resets seven floats of D_8330A2B0, then applies the
@@ -2685,7 +2558,6 @@ void func_83303AB0(s32 arg0) {
 }
 
 
-
 /* mkdraft:func_83305C1C begin */
 
 
@@ -3192,11 +3064,6 @@ M2C_UNK ModelAnim_SetResourceAnimation(s32, M2C_UNK *, s32);         /* extern *
 M2C_UNK ModelAnim_SetEventTrack(M2C_UNK *, s32);              /* extern */
 void func_83300020(s32);                     /* extern */
 void func_833003B0(s32 arg0);                     /* extern */
-void func_83303640();
-extern u8 *D_83308E34;
-extern s32 D_8330A4CC;
-extern u8 D_8330A4D0;
-extern s32 D_8330ABD8;
 
 void func_83306BF0(void) {
     func_83300020(1);
@@ -3227,15 +3094,8 @@ void func_83306BF0(void) {
 // symbol map lists without a name. It is reproduced as the empty
 // func_83306D0C_padding below, the same way src/6E850.c carries
 // func_8006EB14_padding after Model_CopyPositionBuffer.
-typedef struct unk_D_8330907C {
-    s32 words[12];
-} unk_D_8330907C;
 
-extern s32 D_83308E2C;
-extern s32 D_83308E38[];
-extern s32 D_8330907C[];
 extern s32 D_8330921C;
-extern s32 D_8330AA70[];
 extern void StageContext_SetClearColor(u16 arg0);
 extern s32 StageFade_StartFromTransparent(s32 duration);
 extern s32 func_800225C4(s32);
@@ -3279,7 +3139,7 @@ void func_83306D0C(void) {
         M2C_FIELD(&D_8330AA70, f32 *, 0x38) = (f32) M2C_FIELD(&D_8330AA70, f32 *, 0x34);
         M2C_FIELD(&D_8330A2B0, s32 *, 0) = 7;
         M2C_FIELD(&D_8330AA70, f32 *, 0x30) = (f32) M2C_FIELD(&D_8330AA70, f32 *, 0x38);
-        *(unk_D_8330907C *) &D_8330AC08 = *(unk_D_8330907C *) D_8330907C;
+        *(Func833003B0Blob *) &D_8330AC08 = *(Func833003B0Blob *) D_8330907C;
         func_800225C4(10);
         StageContext_SetClearColor(1);
         StageFade_StartFromTransparent(20);
@@ -3342,7 +3202,6 @@ void func_83306D0C_padding(void) {}
 extern ControllerState *D_80087200;
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
-extern u8 D_8330A4D0;
 
 
 void func_83307088(void)
@@ -3727,10 +3586,6 @@ void func_83307088(void)
 /* mkdraft:func_83307088 end */
 
 extern void Audio_SetPreset(s32);
-extern s32 D_8330A2C0;
-extern s32 D_8330A680;
-extern s32 D_8330A7E8;
-extern s32 D_8330A950;
 
 // Chooses an audio preset from the high halfword of one of the selection
 // words: D_8330A2C0 picks D_8330A680 (1), D_8330A7E8 (2) or D_8330A950 (3);
@@ -3809,13 +3664,6 @@ void func_833078C4(void) {
 // on the first outer pass) by |start - end| / arg0 per counter tick. Each
 // D_83308E54 row holds three start values then three end values; D_83308E84 is
 // the third such row.
-typedef struct {
-    u8 unk_00[0x24];
-    s32 counter;
-    u8 unk_28[0xBC];
-    u8 rows[3][0x14];
-} Fragment57Fade;
-extern s32 D_83308E54[2][6];
 extern s32 D_83308E84[6];
 void func_83307AAC(s32 arg0) {
     s32 i;
@@ -3844,7 +3692,6 @@ void func_83307AAC(s32 arg0) {
     }
 }
 
-extern s32 D_83308E2C;
 extern void func_80021ED8(s32);
 s32 func_83307C2C(s32 arg0) {
     if (arg0 > 0) {
@@ -3858,19 +3705,8 @@ s32 func_83307C2C(s32 arg0) {
 }
 
 
-
-extern u8 D_8330A638[];
-extern u8 D_8330A7A0[];
-extern u8 D_8330A908[];
 extern s32 D_8330AC58;
-extern s32 D_8330AC20;
-extern s32 D_8330ABE8[];
-extern s32 D_8330ABEC;
-extern s32 D_8330ABF0;
-extern u8 D_83308F68[];
 extern s32 D_83308E84[];
-extern s16 D_833090D4;
-extern s16 D_833090D8;
 extern s32 StageContext_GetFadeMode(void);
 extern void ModelAnim_SetAnimation(void *, s32);
 extern void StageContext_SetClearColor(u16);
@@ -3879,15 +3715,9 @@ extern s32 StageFade_StartFromTransparent(s32);
 extern void func_83307AAC(s32);
 extern void func_833003B0(s32);
 extern void func_8330309C(s32);
-extern void func_83306BF0(void);
-extern void func_83306D0C(void);
 extern s32 func_83307C2C(s32);
-extern void func_833078C4(void);
 extern s32 func_81A00074(void *, s32);
 extern void func_83307088(void);
-extern void func_833019CC(void);
-typedef struct { s32 w[12]; } Func83307C7CBlob48;
-typedef struct { s32 w[68]; } Func83307C7CBlob110;
 #define S32(off) (*(s32 *)((u8 *)&D_8330A2B0 + (off)))
 #define F32(off) (*(f32 *)((u8 *)&D_8330A2B0 + (off)))
 
@@ -4130,7 +3960,6 @@ extern void func_80064D28(void);
 extern s32 func_83307C7C();
 
 
-
 s32 func_833084B0(void) {
     s32 value;
     s32 var_s0;
@@ -4174,8 +4003,6 @@ s32 func_833084B0();                            /* extern */
 extern s32 D_1000000;
 extern s32 D_446E30;
 extern s32 D_447D00;
-extern f32 D_83308E30;
-extern s32 D_8330A4C4;
 
 s32 func_8330853C(s32 arg0, u8 *arg1) {
     void *sp24; // PORT: a pointer (was 32-bit)
@@ -4229,4 +4056,3 @@ s32 func_8330853C(s32 arg0, u8 *arg1) {
     main_pool_pop_state(0x4D525357);
     return 0;
 }
-#endif

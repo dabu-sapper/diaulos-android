@@ -13,7 +13,7 @@ alt = '|'.join(map(re.escape, names))
 decl = re.compile(r'(?:extern\s+)?[A-Za-z_][\w\s\*]*?\b(%s)\s*\([^;{()]*(?:\([^()]*\)[^;{()]*)*\)\s*;' % alt)
 root = pathlib.Path(__file__).resolve().parent.parent / 'game'
 total = 0
-for f in sorted(list((root / 'src').rglob('*.c')) + list((root / 'include').rglob('*.h'))):
+for f in sorted(list((root / 'src').rglob('*.c')) + list((root / 'src').rglob('*.h')) + list((root / 'include').rglob('*.h'))):
     if f.name == header:
         continue
     lines = f.read_text(errors='surrogateescape').split('\n')

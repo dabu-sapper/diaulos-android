@@ -1,7 +1,7 @@
 #include "global.h"
+#include "fragment88.h"
 
 
-#ifdef VERSION_US
 u16 fragment88_main(u8 arg0) {
     u16 result;
     if (arg0 < 0x29) {
@@ -98,8 +98,6 @@ extern void func_80060A84(u8 *, s32);
 extern u8 func_8005E03C(s32);
 extern void func_8005E0BC(s32, u8, u16);
 extern void func_8005E07C(s32, u8);
-extern u8 D_81C00972[];
-extern u8 D_81C00976[];
 // Record this save's ID while under the five-entry limit, then roll both selections.
 s32 MysteryGift_TryPrepareSelections_fragment88(u8 slot, u8 allow_special) {
     u8 count;
@@ -129,9 +127,6 @@ extern s32 func_8005F790(s32, u8);
 extern void func_8005F7B8(s32, u8);
 extern void func_8005F9CC(s32, u16);
 extern void func_8005DFD4(s32, u8);
-extern u8 D_81C0089C[];
-extern u8 D_81C008C4[];
-extern u16 D_81C008EA[];
 // Updates the saved gift and decoration flags for D_81C00972's selection.
 //@src/585D0.c
 u16 MysteryGift_ReceiveReward_fragment88(u8 slot) {
@@ -190,18 +185,6 @@ u16 MysteryGift_SelectReward_fragment88(s32 decoration_flags_addr) {
 extern u8 *func_80060EC8(void *, void *);
 extern u8 func_8005D92C(s32);
 extern void func_8005E1F0(u8, void *);
-typedef struct Fragment88GiftPokemon {
-    u8 level;
-    u8 species;
-    u8 moves[4];
-} Fragment88GiftPokemon;
-typedef struct Fragment88GiftTeam {
-    u8 name[11];
-    u8 version;
-    Fragment88GiftPokemon pokemon[6];
-    u8 marker;
-    u8 unk_31;
-} Fragment88GiftTeam;
 extern Fragment88GiftPokemon D_81C00830[3][6];
 extern Fragment88GiftTeam D_81C00940;
 // Fill and save a six-Pokemon Mystery Gift team from one of three ROM templates.
@@ -265,4 +248,3 @@ void func_81C007A4(u8 arg0, u16 arg1) {
     }
 }
 /* mkdraft:func_81C007A4 end */
-#endif

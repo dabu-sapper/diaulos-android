@@ -1,4 +1,5 @@
 #include "global.h"
+#include "CE80.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void AudioStream_OpenChannel(void*, s32, void*);
@@ -55,58 +56,12 @@ void func_80020038(u8*);
 // ReverbBufferEntry (include/audio/reverb.h). Each reverb holds two frames of
 // five records at +0x40 and a second set at +0x158; func_8000C280 fills them
 // and the reverb load/save command builders read them.
-typedef struct {
-    /* 0x00 */ s16 numSamplesAfterDownsampling;
-    /* 0x02 */ s16 numSamples;
-    /* 0x04 */ s16 *unk_04;
-    /* 0x08 */ s16 *unk_08;
-    /* 0x0C */ s32 startPos;
-    /* 0x10 */ s16 size;
-    /* 0x12 */ s16 wrappedSize;
-    /* 0x14 */ u16 loadResamplePitch;
-    /* 0x16 */ u16 saveResamplePitch;
-    /* 0x18 */ u16 saveResampleNumSamples;
-} ReverbBufferEntry; // size = 0x1C
 
 // Reverb state, laid out like Majora's Mask SynthesisReverb
 // (include/audio/reverb.h). D_8011BE90 + 0x18 holds an array of these with a
 // 0x2D0 stride (func_8000C280 indexes it by reverb index).
-typedef struct {
-    /* 0x000 */ u8 resampleFlags;
-    /* 0x001 */ u8 useReverb;
-    /* 0x002 */ u8 framesToIgnore;
-    /* 0x003 */ u8 curFrame;
-    /* 0x004 */ u8 downsampleRate;
-    /* 0x005 */ s8 unk_005;
-    /* 0x006 */ u16 delayNumSamples;
-    /* 0x008 */ s16 unk_008;
-    /* 0x00A */ u16 unk_00A;
-    /* 0x00C */ u16 unk_00C;
-    /* 0x00E */ u16 downsamplePitch;
-    /* 0x010 */ s16 leakRtl;
-    /* 0x012 */ s16 leakLtr;
-    /* 0x014 */ u16 subDelay;
-    /* 0x016 */ s16 unk_016;
-    /* 0x018 */ u8 resampleEffectOn;
-    /* 0x019 */ s8 resampleEffectExtraSamples;
-    /* 0x01A */ u16 resampleEffectLoadUnk;
-    /* 0x01C */ u16 resampleEffectSaveUnk;
-    /* 0x01E */ u8 unk_01E[0x20 - 0x1E];
-    /* 0x020 */ s32 nextReverbBufPos;
-    /* 0x024 */ s32 unk_024;
-    /* 0x028 */ s16 *leftReverbBuf;
-    /* 0x02C */ s16 *rightReverbBuf;
-    /* 0x030 */ s16 *leftLoadResampleBuf;
-    /* 0x034 */ s16 *rightLoadResampleBuf;
-    /* 0x038 */ s16 *leftSaveResampleBuf;
-    /* 0x03C */ s16 *rightSaveResampleBuf;
-    /* 0x040 */ ReverbBufferEntry bufEntry[2][5];
-    /* 0x158 */ ReverbBufferEntry subBufEntry[2][5];
-    /* 0x270 */ u8 unk_270[0x2D0 - 0x270];
-} SynthesisReverb; // size = 0x2D0
 
 
-#ifdef VERSION_US
 extern u8 D_8011BE90[];
 // Same code as Majora's Mask AudioSynth_AddReverbBufferEntry (src/audio/lib/synthesis.c).
 // D_8011BE90 + 0x18 is the SynthesisReverb array.
@@ -232,21 +187,10 @@ void func_8000C280(s32 num_samples, s32 update_index, s32 reverb_index)
         entry->numSamples = num_samples;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Acmd *func_8000DDC8(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisReverb *reverb);
 extern Acmd *func_8000DE34(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisReverb *reverb);
 // GB APU channel slots, initialized by func_8000C614 and serviced by func_8000C6D8.
-typedef struct {
-    /* 0x00 */ u8 *apu;
-    /* 0x04 */ s32 active;
-    /* 0x08 */ s32 mode;
-    /* 0x0C */ u8 *unk_0C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ u8 *unk_14;
-} GbApuChannelSlot; // size = 0x18
-extern s32 D_8008FA40;
 extern GbApuChannelSlot D_800D1220[7];
 extern u8 D_8011EBF0[];
 void func_8000C614(s32 arg0)
@@ -273,11 +217,8 @@ void func_8000C614(s32 arg0)
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8001FD50(u8 *);
-extern s32 D_8008FA40;
 
 void func_8000C6D8(void) {
     GbApuChannelSlot *slot;
@@ -303,9 +244,7 @@ void func_8000C6D8(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8000C800(s32 arg0, s32 arg1, s32 arg2, OSMesgQueue *arg3)
 {
     if (arg0 & 0x80000000) {
@@ -316,12 +255,8 @@ void func_8000C800(s32 arg0, s32 arg1, s32 arg2, OSMesgQueue *arg3)
         osSendMesg(arg3, (OSMesg)1, 0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8000C85C begin */
-extern s32 D_8008FA44;
-
 
 
 s32 func_8000C85C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -417,9 +352,7 @@ s32 func_8000C85C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 /* mkdraft:func_8000C85C end */
-#endif
 
-#ifdef VERSION_US
 extern u8 D_8011BE90[];
 void func_8000CCF0(s32 arg0)
 {
@@ -453,9 +386,7 @@ void func_8001FC60(void* dst, const void* src);
         target_offset += 0x20;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Acmd *func_8000E1E4(s16 *ai_buf, s32 num_samples_per_update, Acmd *cmd, s32 update_index);
 // Same code as Majora's Mask AudioSynth_Update (src/audio/lib/synthesis.c).
 Acmd *func_8000CDB8(Acmd *abi_cmd_start, s32 *num_abi_cmds, s16 *ai_buf_start, s32 num_samples_per_frame)
@@ -514,9 +445,7 @@ Acmd *func_8000CDB8(Acmd *abi_cmd_start, s32 *num_abi_cmds, s16 *ai_buf_start, s
     *num_abi_cmds = cur_cmd - abi_cmd_start;
     return cur_cmd;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8000CFB4(s32 arg0, s32 arg1)
 {
     struct LocalEntry {
@@ -537,9 +466,7 @@ void func_8000CFB4(s32 arg0, s32 arg1)
         i++;
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8000D024(s32 arg0, u8 *arg1, s16 arg2)
 {
     u8 *entry;
@@ -551,9 +478,7 @@ s32 func_8000D024(s32 arg0, u8 *arg1, s16 arg2)
     }
     return arg0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8000D0CC(s32 arg0, u8 *arg1, s16 arg2)
 {
     u8 *entry;
@@ -565,9 +490,7 @@ s32 func_8000D0CC(s32 arg0, u8 *arg1, s16 arg2)
     }
     return arg0;
 }
-#endif
 
-#ifdef VERSION_US
 // Same code as Majora's Mask AudioSynth_LeakReverb (src/audio/lib/synthesis.c).
 Acmd *func_8000D174(Acmd *cmd, SynthesisReverb *reverb)
 {
@@ -576,9 +499,7 @@ Acmd *func_8000D174(Acmd *cmd, SynthesisReverb *reverb)
     aMix_GS(cmd++, 416 >> 4, reverb->leakLtr, 0x710, 0xE10);
     return cmd;
 }
-#endif
 
-#ifdef VERSION_US
 // Same code as Majora's Mask AudioSynth_LoadDownsampledReverbSamples (src/audio/lib/synthesis.c).
 Acmd *func_8000D1D8(Acmd *cmd, s32 num_samples_per_update, SynthesisReverb *reverb, s16 update_index)
 {
@@ -599,9 +520,7 @@ Acmd *func_8000D1D8(Acmd *cmd, s32 num_samples_per_update, SynthesisReverb *reve
 
     return cmd;
 }
-#endif
 
-#ifdef VERSION_US
 extern Acmd *func_8000DC7C(Acmd *cmd, u16 dmem, u16 size, u32 start_addr);
 // Same code as Majora's Mask AudioSynth_SaveResampledReverbSamples (src/audio/lib/synthesis.c).
 Acmd *func_8000D374(Acmd *cmd, SynthesisReverb *reverb, s16 update_index)
@@ -634,9 +553,7 @@ Acmd *func_8000D374(Acmd *cmd, SynthesisReverb *reverb, s16 update_index)
 
     return cmd;
 }
-#endif
 
-#ifdef VERSION_US
 // Same code as Majora's Mask AudioSynth_LoadResampledReverbSamples (src/audio/lib/synthesis.c).
 Acmd *func_8000D56C(Acmd *cmd, s32 num_samples_per_update, SynthesisReverb *reverb, s16 update_index)
 {
@@ -657,9 +574,7 @@ Acmd *func_8000D56C(Acmd *cmd, s32 num_samples_per_update, SynthesisReverb *reve
 
     return cmd;
 }
-#endif
 
-#ifdef VERSION_US
 // Appends the two custom-ucode commands for each of arg2's two slots
 // (slot data pointers at 0x270/0x274, second pointers at 0x280/0x284, and a
 // byte at 0 shared by both slots that lands in word 0 bits 16-23 of the
@@ -700,9 +615,7 @@ Gfx *func_8000D710(Gfx *arg0, s32 arg1, u8 *arg2)
     }
     return arg0;
 }
-#endif
 
-#ifdef VERSION_US
 // Same code as Majora's Mask AudioSynth_MixOtherReverbIndex (src/audio/lib/synthesis.c).
 // D_8011BE90 + 1 is the reverb count and D_8011BE90 + 0x18 the SynthesisReverb array;
 // unk_005 is the index of the reverb to mix in and unk_008 its mix gain.
@@ -724,13 +637,9 @@ Acmd *func_8000D7B8(Acmd *cmd, SynthesisReverb *reverb, s32 update_index)
     return cmd;
 }
 void func_8000D7B8_padding(void) {}
-#endif
 
-#ifdef VERSION_US
 void func_8000D880(u8 *arg0, s32 arg1, s32 arg2) { *(u32 *)(arg0 + 0) = ((u32)arg1 & 0x00FFFFFF) | 0x02000000; *(u32 *)(arg0 + 4) = arg2; }
-#endif
 
-#ifdef VERSION_US
 void func_8000D8A0(void) {}
 void func_8000D8A0_padding(void) {}
 void func_8000D8A0_padding2(void) {}
@@ -738,67 +647,51 @@ void func_8000D8A0_padding3(void) {}
 void func_8000D8A0_padding4(void) {}
 void func_8000D8A0_padding5(void) {}
 void func_8000D8A0_padding6(void) {}
-#endif
 
-#ifdef VERSION_US
 void func_8000D8D8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
   *((s32 *) (((u8 *) arg0) + 0)) = (s32) ((((arg1 & 0xFF) << 0x10) | 0x08000000) | (arg2 & 0xFFFF));
   *((s32 *) (((u8 *) arg0) + 4)) = (s32) ((arg3 << 0x10) | (arg4 & 0xFFFF));
   *((s32 *) (((u8 *) arg0) + 4)) = (s32) (((arg3 << 3) << 13) | (arg4 & 0xFFFF));
 }
-#endif
 
-#ifdef VERSION_US
 void func_8000D90C(void) {}
 void func_8000D90C_padding(void) {}
-#endif
 
-#ifdef VERSION_US
 void func_8000D91C(void *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   *((s32 *) (((u8 *) arg0) + 0)) = (s32) ((arg1 & 0xFFFFFF) | 0x0A000000);
   *((s32 *) (((u8 *) arg0) + 4)) = (s32) (((arg2 << 4) << 12) | (arg3 & 0xFFFF));
 }
-#endif
 
-#ifdef VERSION_US
 void func_8000D948(void) {}
 void func_8000D948_padding(void) {}
 void func_8000D948_padding2(void) {}
 void func_8000D948_padding3(void) {}
-#endif
 
-#ifdef VERSION_US
 void func_8000D968(void *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   *((s32 *) (((u8 *) arg0) + 0)) = (arg3 & 0xFFFF) | 0x11000000;
   *((s32 *) (((u8 *) arg0) + 4)) = (s32) (((arg1 << 8) << 8) | (arg2 & 0xFFFF));
 }
-#endif
 
-#ifdef VERSION_US
 void func_8000D98C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
   *((s32 *) (((u8 *) arg0) + 0)) = (s32) ((((arg1 & 0xFF) << 0x10) | 0x12000000) | (arg2 & 0xFFFF));
   *((s32 *) (((u8 *) arg0) + 4)) = (s32) (((arg3 << 4) << 12) | (arg4 & 0xFFFF));
 }
-#endif
 
 void func_8000D9C0(void) {
 }
 
-#ifdef VERSION_US
 void func_8000D9C8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     (*(s32 *)((u8 *)(arg0) + (0))) = (s32) ((((arg2 >> 4) & 0xFF) << 0x10) | 0x14000000 | (arg1 & 0xFFFF));
     (*(s32 *)((u8 *)(arg0) + (4))) = arg3;
 }
-#endif
 
 void func_8000D9F0(void) {
 }
 
-#ifdef VERSION_US
 void func_8000D9F8(void *arg0, s32 arg1, s32 arg2)
 {
   u8 *new_var;
@@ -806,35 +699,25 @@ void func_8000D9F8(void *arg0, s32 arg1, s32 arg2)
   *((s32 *) (new_var + 0)) = 0x16000000;
  do { *((s32 *) (((u8 *) arg0) + 4)) = (s32) (((arg1 << 7) << 9) | (arg2 & 0xFFFF)); } while (0);
 }
-#endif
 
-#ifdef VERSION_US
 void func_8000DA14(void) {}
 void func_8000DA14_padding(void) {}
 void func_8000DA14_padding2(void) {}
-#endif
 
-#ifdef VERSION_US
 void func_8000DA2C(u8 *arg0, s32 arg1, s32 arg2) { *(u32 *)(arg0 + 0) = 0x17000000 | (((u32)arg1 & 0xFF) << 16); *(u32 *)(arg0 + 4) = arg2; }
-#endif
 
-#ifdef VERSION_US
 void func_8000DA48(u32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0[0] = ((arg1 & 0xFF) << 16) | 0x0E000000 | (arg4 & 0xFFFF);
     arg0[1] = ((arg2 & 0xFFFF) << 16) | (arg3 & 0xFFFF);
 }
-#endif
 
-#ifdef VERSION_US
 void func_8000DA7C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
   u8 *p = arg0;
   *((u32 *) (p + 0x00)) = ((arg4 & 0xFF) << 16) | (arg3 & 0xFFFF);
   *((u32 *) (p + 0x04)) = ((arg1 << 14) << 2) | (arg2 & 0xFFFF);
 }
-#endif
 
-#ifdef VERSION_US
 void ParticleGfx_NoopStub2(void) {}
 void func_8000DAA8_padding(void) {}
 void func_8000DAA8_padding2(void) {}
@@ -843,17 +726,11 @@ void func_8000DAA8_padding4(void) {}
 void func_8000DAA8_padding5(void) {}
 void func_8000DAA8_padding6(void) {}
 void func_8000DAA8_padding7(void) {}
-#endif
 
-#ifdef VERSION_US
 void func_8000DAE8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) { *(u32 *)(arg0 + 0) = 0x07000000 | (((u32)arg1 & 0xFF) << 16) | ((u32)arg2 & 0xFFFF); *(u32 *)(arg0 + 4) = arg3; }
-#endif
 
-#ifdef VERSION_US
 void func_8000DB0C(u8 *arg0, s32 arg1, s32 arg2) { *(u32 *)(arg0 + 0) = 0x07020000 | ((u32)arg1 & 0xFFFF); *(u32 *)(arg0 + 4) = arg2; }
-#endif
 
-#ifdef VERSION_US
 s32 func_8000DB24(s32 arg0, s32 arg1, u8 *arg2, s16 arg3)
 {
     u8 *entry;
@@ -865,9 +742,7 @@ s32 func_8000DB24(s32 arg0, s32 arg1, u8 *arg2, s16 arg3)
     }
     return arg0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8000DBD0(s32 arg0, s32 arg1, u8 *arg2, s16 arg3)
 {
     u8 *entry;
@@ -879,9 +754,7 @@ s32 func_8000DBD0(s32 arg0, s32 arg1, u8 *arg2, s16 arg3)
     }
     return arg0;
 }
-#endif
 
-#ifdef VERSION_US
 // Same code as Majora's Mask AudioSynth_SaveResampledReverbSamplesImpl (src/audio/lib/synthesis.c).
 Acmd *func_8000DC7C(Acmd *cmd, u16 dmem, u16 size, u32 start_addr)
 {
@@ -914,9 +787,7 @@ Acmd *func_8000DC7C(Acmd *cmd, u16 dmem, u16 size, u32 start_addr)
 
     return cmd;
 }
-#endif
 
-#ifdef VERSION_US
 // Same code as Majora's Mask AudioSynth_LoadReverbSamplesImpl (src/audio/lib/synthesis.c).
 Acmd *func_8000DDC8(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisReverb *reverb)
 {
@@ -924,9 +795,7 @@ Acmd *func_8000DDC8(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisRever
     aLoadBuffer_GS(cmd++, &reverb->rightReverbBuf[start_pos], dmem + 416, size);
     return cmd;
 }
-#endif
 
-#ifdef VERSION_US
 // Same code as Majora's Mask AudioSynth_SaveReverbSamplesImpl (src/audio/lib/synthesis.c).
 Acmd *func_8000DE34(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisReverb *reverb)
 {
@@ -934,12 +803,10 @@ Acmd *func_8000DE34(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisRever
     aSaveBuffer_GS(cmd++, dmem + 416, &reverb->rightReverbBuf[start_pos], size);
     return cmd;
 }
-#endif
 
 void func_8000DEA0(void) {
 }
 
-#ifdef VERSION_US
 s32 func_8000DEA8(s32 arg0, s32 arg1, u8 *arg2, s16 arg3)
 {
     if (arg2[4] == 1) {
@@ -947,9 +814,7 @@ s32 func_8000DEA8(s32 arg0, s32 arg1, u8 *arg2, s16 arg3)
     }
     return arg0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8000DEE8(s32 arg0, s32 arg1, u8 *arg2, s16 arg3)
 {
     if (arg2[4] == 1) {
@@ -963,9 +828,7 @@ s32 func_8000DEE8(s32 arg0, s32 arg1, u8 *arg2, s16 arg3)
     }
     return arg0;
 }
-#endif
 
-#ifdef VERSION_US
 // Same code as Majora's Mask AudioSynth_SaveReverbSamples (src/audio/lib/synthesis.c).
 Acmd *func_8000DF5C(Acmd *cmd, SynthesisReverb *reverb, s16 update_index)
 {
@@ -1013,9 +876,7 @@ Acmd *func_8000DF5C(Acmd *cmd, SynthesisReverb *reverb, s16 update_index)
 
     return cmd;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8000E13C(s32 arg0, u8 *arg1, s16 arg2)
 {
     u8 *entry;
@@ -1027,111 +888,7 @@ s32 func_8000E13C(s32 arg0, u8 *arg1, s16 arg2)
     }
     return arg0;
 }
-#endif
 
-#ifdef VERSION_US
-typedef struct {
-    /* 0x00 */ u32 start;
-    /* 0x04 */ u32 loopEnd;
-    /* 0x08 */ u32 count;
-    /* 0x0C */ u32 sampleEnd;
-    /* 0x10 */ s16 predictorState[16];
-} AdpcmLoopGS;
-
-typedef struct {
-    /* 0x00 */ s32 order;
-    /* 0x04 */ s32 numPredictors;
-    /* 0x08 */ s16 codeBook[1];
-} AdpcmBookGS;
-
-typedef struct {
-    /* 0x00 */ u32 unk_0 : 1;
-    /* 0x00 */ u32 codec : 3;
-    /* 0x00 */ u32 medium : 2;
-    /* 0x00 */ u32 unk_bit26 : 1;
-    /* 0x00 */ u32 isRelocated : 1;
-    /* 0x01 */ u32 size : 24;
-    /* 0x04 */ u8 *sampleAddr;
-    /* 0x08 */ AdpcmLoopGS *loop;
-    /* 0x0C */ AdpcmBookGS *book;
-} SampleGS;
-
-typedef struct {
-    /* 0x00 */ SampleGS *sample;
-    /* 0x04 */ f32 tuning;
-} TunedSampleGS;
-
-typedef struct {
-    /* 0x00 */ struct {
-        u8 enabled : 1;
-        u8 needsInit : 1;
-        u8 finished : 1;
-        u8 unused : 1;
-        u8 strongRight : 1;
-        u8 strongLeft : 1;
-        u8 strongReverbRight : 1;
-        u8 strongReverbLeft : 1;
-    } bitField0;
-    /* 0x01 */ struct {
-        u8 reverbIndex : 3;
-        u8 bookOffset : 2;
-        u8 isSyntheticWave : 1;
-        u8 hasTwoParts : 1;
-        u8 useHaasEffect : 1;
-    } bitField1;
-    /* 0x02 */ u8 gain;
-    /* 0x03 */ u8 haasEffectLeftDelaySize;
-    /* 0x04 */ u8 haasEffectRightDelaySize;
-    /* 0x05 */ u8 targetReverbVol;
-    /* 0x06 */ u8 unk_06[2];
-    /* 0x08 */ u16 targetVolLeft;
-    /* 0x0A */ u16 targetVolRight;
-    /* 0x0C */ u16 frequencyFixedPoint;
-    /* 0x0E */ u8 unk_0E[2];
-    /* 0x10 */ TunedSampleGS *tunedSample;
-    /* 0x14 */ s16 *filter;
-    /* 0x18 */ u8 unk_18;
-    /* 0x19 */ u8 surroundEffectIndex;
-    /* 0x1A */ u8 unk_1A[6];
-} NoteSampleStateGS; // size = 0x20
-
-typedef struct {
-    /* 0x000 */ s16 adpcmState[16];
-    /* 0x020 */ s16 finalResampleState[16];
-    /* 0x040 */ s16 filterState[32];
-} NoteSynthesisBuffersGS;
-
-typedef struct {
-    /* 0x00 */ u8 atLoopPoint : 1;
-    /* 0x00 */ u8 stopLoop : 1;
-    /* 0x01 */ u8 sampleDmaIndex;
-    /* 0x02 */ u8 prevHaasEffectLeftDelaySize;
-    /* 0x03 */ u8 prevHaasEffectRightDelaySize;
-    /* 0x04 */ u8 curReverbVol;
-    /* 0x05 */ u8 numParts;
-    /* 0x06 */ u8 combFilterNeedsInit;
-    /* 0x07 */ u8 unk_07;
-    /* 0x08 */ u16 samplePosFrac;
-    /* 0x0C */ s32 samplePosInt;
-    /* 0x10 */ NoteSynthesisBuffersGS *synthesisBuffers;
-    /* 0x14 */ s16 curVolLeft;
-    /* 0x16 */ s16 curVolRight;
-} NoteSynthesisStateGS;
-
-typedef struct {
-    /* 0x00 */ u8 unk_00[0x34];
-    /* 0x34 */ u8 status;
-    /* 0x35 */ u8 unk_35[0x60 - 0x35];
-    /* 0x60 */ struct {
-        u32 unk_0 : 1;
-    } unk_60;
-    /* 0x64 */ u8 unk_64[0xAC - 0x64];
-    /* 0xAC */ u8 unk_AC;
-    /* 0xB0 */ s32 startSamplePos;
-    /* 0xB4 */ u8 unk_B4[0xD0 - 0xB4];
-    /* 0xD0 */ NoteSampleStateGS sampleState;
-    /* 0xF0 */ u8 unk_F0[0x10];
-} NoteGS; // size = 0x100
 
 extern Acmd *func_8000E750(u32, NoteSampleStateGS *, NoteSynthesisStateGS *, s16 *, s32, Acmd *, s32);
 extern Acmd *(*D_80122A2C)(Acmd *cmd, s32 size, s32 update_index);
@@ -1147,8 +904,6 @@ extern Acmd *(*D_80122A2C)(Acmd *cmd, s32 size, s32 update_index);
 // emit the target's `lbu v0,0(s0)` / `or a0,v0,zero` / `sll t5,v0,8` sequence in the
 // voice loop; `sample_state_offset` as u32 is what makes that conversion a plain
 // copy instead of `andi a0,v0,255`.
-
-
 
 
 Acmd *func_8000E1E4(s16 *ai_buf, s32 num_samples_per_update, Acmd *cmd, s32 update_index)
@@ -1312,69 +1067,19 @@ typedef struct {
 
     return cmd;
 }
-#endif
 
-#ifdef VERSION_US
 // Views of the shared per-voice state structs (NoteSampleState and
 // NoteSynthesisState, defined further down this file) covering only the bytes
 // this function touches: the target envelope volumes, the surround effect
 // index, and the reverb and surround volumes.
-typedef struct {
-    /* 0x00 */ u8 unk_00[8];
-    /* 0x08 */ u16 targetVolLeft;
-    /* 0x0A */ u16 targetVolRight;
-    /* 0x0C */ u8 unk_0C[0xD];
-    /* 0x19 */ u8 surroundEffectIndex;
-} NoteSampleStateSurround;
 
-typedef struct {
-    /* 0x00 */ u8 unk_00[4];
-    /* 0x04 */ u8 curReverbVol;
-    /* 0x05 */ u8 unk_05[5];
-    /* 0x0A */ u16 surroundVolume;
-    /* 0x0C */ u8 unk_0C[4];
-    /* 0x10 */ void *unk_10;
-} NoteSynthesisStateSurround;
 
 // Per-voice mixer input, laid out like Majora's Mask NoteSampleState
 // (include/audio/playback.h); only the fields func_8000F834 reads are named.
-typedef struct {
-    /* 0x00 */ struct {
-        u8 unk_0 : 4;
-        u8 strongRight : 1;
-        u8 strongLeft : 1;
-        u8 strongReverbRight : 1;
-        u8 strongReverbLeft : 1;
-    } bitField0;
-    /* 0x01 */ struct {
-        u8 unk_0 : 7;
-        u8 useHaasEffect : 1;
-    } bitField1;
-    /* 0x02 */ u8 unk_02[3];
-    /* 0x05 */ u8 targetReverbVol;
-    /* 0x06 */ u8 unk_06[2];
-    /* 0x08 */ u16 targetVolLeft;
-    /* 0x0A */ u16 targetVolRight;
-    /* 0x0C */ u8 unk_0C[4];
-    /* 0x10 */ void *unk_10;
-    /* 0x14 */ void *unk_14;
-    /* 0x18 */ u8 unk_18;
-    /* 0x19 */ u8 surroundEffectIndex;
-    /* 0x1A */ u8 unk_1A[6];
-} NoteSampleState; // size = 0x20
 
 // Per-voice mixer state, laid out like the start of Majora's Mask
 // NoteSynthesisState (include/audio/synthesis.h).
-typedef struct {
-    /* 0x00 */ u8 unk_00[4];
-    /* 0x04 */ u8 curReverbVol;
-    /* 0x05 */ u8 unk_05[0x10 - 0x05];
-    /* 0x10 */ void *unk_10;
-    /* 0x14 */ s16 curVolLeft;
-    /* 0x16 */ s16 curVolRight;
-} NoteSynthesisState;
 
-extern s8 D_8011EABE;
 Acmd *func_8000F4E0(Acmd *cmd, NoteSampleStateSurround *sample_state, NoteSynthesisStateSurround *synth_state,
                     s32 size, s32 dmem_src, s32 flags);
 Acmd *func_8000F794(Acmd *cmd, u8 *synth_state, s32 size, u16 pitch, u16 inp_dmem, s32 resample_flags);
@@ -1387,9 +1092,6 @@ Acmd *func_8000FCF0(Acmd *cmd, NoteSampleState *sample_state, NoteSynthesisState
     AUDIO_CMD(pkt, _SHIFTL(0x08, 24, 8) | _SHIFTL(f, 16, 8) | _SHIFTL(i, 0, 16), \
               _SHIFTL(o, 16, 16) | _SHIFTL(c, 0, 16))
 extern NoteGS *D_8011F2F8;
-extern s16 *D_8011BEA0;
-extern s16 D_8008F28A[];
-extern s8 D_8011EBB8;
 extern void *(*D_80122A28)(SampleGS *, s32, s8, s32);
 extern void *func_80013C40(u32 devAddr, u32 size, s32 arg2, u8 *dmaIndexRef, s32 medium);
 
@@ -1862,16 +1564,12 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
     }
     return cmd;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8000F4E0 begin */
-extern f32 D_8008F904[];
 
 
 // Same code as Majora's Mask AudioSynth_ApplySurroundEffect
 // (src/audio/lib/synthesis.c).
-
 
 
 Acmd *func_8000F4E0(Acmd *cmd, NoteSampleStateSurround *sample_state, NoteSynthesisStateSurround *synth_state,
@@ -1918,9 +1616,7 @@ Acmd *func_8000F4E0(Acmd *cmd, NoteSampleStateSurround *sample_state, NoteSynthe
     return cmd;
 }
 /* mkdraft:func_8000F4E0 end */
-#endif
 
-#ifdef VERSION_US
 // Same code as Majora's Mask AudioSynth_FinalResample (src/audio/lib/synthesis.c).
 Acmd *func_8000F794(Acmd *cmd, u8 *synth_state, s32 size, u16 pitch, u16 inp_dmem, s32 resample_flags)
 {
@@ -1932,16 +1628,8 @@ Acmd *func_8000F794(Acmd *cmd, u8 *synth_state, s32 size, u16 pitch, u16 inp_dme
     }
     return cmd;
 }
-#endif
 
-#ifdef VERSION_US
 
-extern s8 D_8011EABE;
-extern f32 D_8008F708[];
-extern u32 D_8008FA4C;
-extern u32 D_8008FA50;
-extern u32 D_8008FA54;
-extern u32 D_8008FA58;
 // Same code as Majora's Mask AudioSynth_ProcessEnvelope (src/audio/lib/synthesis.c).
 // D_8011EABE is the sound mode (4 selects the per-voice pan table D_8008F708);
 // D_8008FA50/D_8008FA54/D_8008FA58 are the left-delay, right-delay, and default
@@ -2037,9 +1725,7 @@ Acmd *func_8000F834(Acmd *cmd, NoteSampleState *sample_state, NoteSynthesisState
 
     return cmd;
 }
-#endif
 
-#ifdef VERSION_US
 // A_CLEARBUFF 0x02, A_ADDMIXER 0x04 and A_RESAMPLE_ZOH 0x06 encoders, following
 // Majora's Mask include/PR/abi.h aClearBuffer, aAddMixer and aResampleZoh.
 #define aClearBuffer_GS(pkt, d, c) AUDIO_CMD(pkt, _SHIFTL(0x02, 24, 8) | _SHIFTL(d, 0, 24), (unsigned int)(c))
@@ -2121,4 +1807,3 @@ Acmd *func_8000FCF0(Acmd *cmd, NoteSampleState *sample_state, NoteSynthesisState
 
     return cmd;
 }
-#endif

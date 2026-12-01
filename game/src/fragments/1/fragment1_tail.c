@@ -1,13 +1,9 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment1.h"
 
-#ifdef VERSION_US
-extern s32 D_83503BB4;
 extern void func_83503048(void);
-extern void func_83503188(void);
-extern void func_83503324(void);
 extern void func_835034A8(void);
-extern void func_83503548(void);
 void func_835035F0(void) {
     switch (D_83503BB4) {
         case 0:
@@ -28,7 +24,6 @@ void func_835035F0(void) {
     }
 }
 
-extern s32 D_83503BA8;
 extern void func_800226C0(s32, s32);
 s32 func_83503678(s32 arg0) {
     s32 result = arg0;
@@ -79,17 +74,7 @@ void func_835038BC(void) {
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern u8 D_83503F58[];
-extern s16 D_83503E84;
-extern s32 D_83503F50;
-extern s32 D_835040D8;
 
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} unk_D_83503E80;
 
 extern unk_D_83503E80 D_83503E80;
 
@@ -106,15 +91,12 @@ extern void func_8004C8C0(s32);
 extern s32 func_87F08E3C(s32, s32);
 extern void func_80047588(s32, s32);
 extern void Asset_LoadToSegment(u32, u8 *, u8 *, s32);
-extern void func_8350026C(void);
 extern void func_87F0DBE0(u8 *, s32);
 // PORT: func_80008514 is declared in port_types.h
-extern void func_835038BC(void);
 extern void func_800086A4(s32);
 extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
-
 
 
 s32 func_83503918(s32 arg0, void *arg1) {
@@ -157,8 +139,7 @@ s32 func_83503918(s32 arg0, void *arg1) {
 // from its instructions: the state machine of this fragment's loop (func_835038BC). The jump table jtbl_83503E64 holds
 // cases 0..4 at 0x83503758, 0x835037D4, 0x8350383C, 0x8350384C and 0x83503880.
 extern s32 D_83503DAC;
-extern s32 D_83503AC0;
-extern u8 D_83503F30[];
+// PORT: D_83503AC0 (s32[]) and D_83503F30 are declared in variables.h
 extern u8 StageContext_GetFadeMode(void);
 extern void func_80021ED8(s32);
 extern void func_800225C4(s32);
@@ -182,9 +163,9 @@ s32 func_83503720(s32 arg0) {
             } else {
                 func_80021ED8(0x5F);
             }
-            if (D_83503AC0 == 0) {
+            if (D_83503AC0[0] == 0) {
                 func_800226C0(0xA5, 0);
-                D_83503AC0 = 1;
+                D_83503AC0[0] = 1;
             }
             break;
         case 1:
@@ -205,7 +186,7 @@ s32 func_83503720(s32 arg0) {
         case 3:
             if (StageContext_GetFadeMode() == 1) {
                 state[2] = 2;
-                func_87F034CC(D_83503F30);
+                func_87F034CC(&D_83503F30);
                 state[0] = 4;
                 state[4] = 0;
             }
@@ -220,4 +201,3 @@ s32 func_83503720(s32 arg0) {
     func_87F0DC4C(D_83503F58);
     return state[0];
 }
-#endif

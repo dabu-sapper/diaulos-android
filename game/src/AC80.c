@@ -1,4 +1,5 @@
 #include "global.h"
+#include "AC80.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 HAL_Printf(s16, s16, const char*, ...);
@@ -6,7 +7,6 @@ s32 StageContext_IsHighResolution(void);
 
 
 
-#ifdef VERSION_US
 /* mkdraft:profiler_log_worker_time begin */
 void profiler_log_worker_time(s32 arg0) {
     typedef struct {
@@ -33,12 +33,6 @@ void profiler_log_worker_time(s32 arg0) {
 /* mkdraft:profiler_log_worker_time end */
 
 extern u8 D_800D0F90;
-typedef struct {
-    s16 count;
-    u8 pad[0x46];
-    OSTime times[8];
-    u8 tail[0x40];
-} ProfilerRecordA170;
 void profiler_log_thread4_time(void) {
     ProfilerRecordA170 *record = (ProfilerRecordA170 *)&D_800D0F90;
     record += *(s16 *)((u8 *)&D_800D0F90 + 0x25A);
@@ -49,13 +43,6 @@ void profiler_log_thread4_time(void) {
 }
 
 extern u8 D_800D0F90;
-typedef struct {
-    s16 pad0;
-    s16 count;
-    u8 pad[0x2C];
-    OSTime times[8];
-    u8 tail[0x58];
-} ProfilerRecordA1E8;
 OSTime profiler_log_gfx_time(s32 arg0) {
     OSTime time;
     if (arg0 == 0) {
@@ -72,12 +59,6 @@ OSTime profiler_log_gfx_time(s32 arg0) {
 }
 
 extern u8 D_800D0F90;
-typedef struct {
-    s16 pad0;
-    s16 count;
-    u8 pad[0x84];
-    OSTime times[8];
-} ProfilerRecord;
 void profiler_log_vblank_time(void) {
     ProfilerRecord *record = (ProfilerRecord *)&D_800D0F90;
     record += *(s16 *)((u8 *)&D_800D0F90 + 0x25C);
@@ -146,14 +127,6 @@ void draw_reference_profiler_bars(void) {
     draw_profiler_rect(0xB1, 0xE2, 0xDC, 0xF94B);
 }
 
-typedef struct ProfilerFrameDataAC80 {
-    s16 numSoundTimes;
-    s16 numVblankTimes;
-    OSTime gameTimes[5];
-    OSTime gfxTimes[3];
-    OSTime soundTimes[8];
-    OSTime vblankTimes[8];
-} ProfilerFrameDataAC80;
 extern u8 D_800D0F90;
 extern s16 D_80087E30;
 
@@ -281,27 +254,8 @@ void draw_profiler(s32 profiler_mode) {
 
 // Profiler frame record, 0xC8 bytes, as in Pokemon Stadium's ProfilerFrameData
 // (src/profiler.h); three of them start at D_800D0F90.
-typedef struct ProfilerFrameDataB0F0 {
-    /* 0x00 */ u8 unk_00[8];
-    /* 0x08 */ OSTime gameTimes[3];
-    /* 0x20 */ u8 unk_20[0x10];
-    /* 0x30 */ OSTime gfxTimes[3];
-    /* 0x48 */ u8 unk_48[0x80];
-} ProfilerFrameDataB0F0; // size = 0xC8
-typedef struct ProfilerB0F0 {
-    /* 0x000 */ ProfilerFrameDataB0F0 data[3];
-    /* 0x258 */ s16 unk_258;
-    /* 0x25A */ s16 frameIdx1;
-    /* 0x25C */ s16 frameIdx2;
-} ProfilerB0F0;
 extern s16 D_80087E30;
-extern char D_800A1CD0[]; // "MAXA:%5.3f"
-extern char D_800A1CDC[]; // "CPU:%5.3f"
-extern char D_800A1CE8[]; // "RCP:%5.3f"
 // 1 / 770296.0f each, the scale Pokemon Stadium's print_profiler_metrics applies.
-extern f32 D_800A1CF4;
-extern f32 D_800A1CF8;
-extern f32 D_800A1CFC;
 
 // Same code as Pokemon Stadium's print_profiler_metrics (src/profiler.c); GS first
 // prints the OSTime at D_80087E30 as "MAXA" on the line above.
@@ -353,4 +307,3 @@ u32 func_8000B2A4(s32 arg0) {
     }
     return ret;
 }
-#endif

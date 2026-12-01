@@ -1,16 +1,12 @@
 #include "global.h"
+#include "615D0.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 func_800535D4(s32, s32, void*, u8*, u16);
 
 
 
-#ifdef VERSION_US
 extern s32 func_8003514C(void);
-extern u8 D_80097380[];
-extern u8 D_80097480[];
-extern u8 D_80097580[];
-extern u8 *D_80097680;
 void func_800609D0(void) {
     s32 mode;
     mode = func_8003514C();
@@ -100,7 +96,6 @@ s32 GbText_EncodeCharForMode(u8 value, s32 mode) {
     return 0;
 }
 
-extern u8 * D_80097680;
 s8 *func_80060C08(s8 *arg0, u8 *arg1) {
     s8 *result;
     result = arg0;
@@ -155,7 +150,6 @@ u8 *func_80060D70(u8 *arg0, s8 *arg1) {
 }
 
 extern s32 HAL_Strcmp(const s8 *, const s8 *);
-extern u8 *func_80060EC8(void *, void *);
 u8 *func_80060DDC(u8 *arg0, s8 *arg1) {
     u8 *result;
 
@@ -169,9 +163,6 @@ u8 *func_80060DDC(u8 *arg0, s8 *arg1) {
     }
 }
 
-extern s8 *func_80060C08(s8 *, u8 *);
-extern s8 *func_80060D1C(s8 *, u8 *);
-extern u8 *func_80060EC8(void *, void *);
 extern s32 func_8004B7A4(s32);
 extern void Pokemon_ValidateSpeciesForGbPort(void *, u8);
 extern void Pokemon_ValidateMovesForGbPort(void *, u8);
@@ -215,7 +206,6 @@ s32 func_80060F88(void) { return 0x46; }
 
 s32 func_80060F90(void) { return 0; }
 
-extern u8 D_80097684[];
 u8 func_80060F98(u8 arg0) {
     u8 *entry;
     entry = D_80097684;
@@ -587,10 +577,8 @@ extern s32 _bcmp(const void *, const void *, s32); s32 GbSave_PlayerIdentityMatc
 
 extern u8 D_800976A0[]; u8 func_80061FD0(s32 index) { return D_800976A0[index]; }
 
-extern u8 D_800976D7[];
 s32 Species_ToInternalIndex(s32 index) { if (index <= 0 || index >= 0x98) return 0; return D_800976D7[index]; }
 
-extern u8 D_8009776F[];
 s32 func_80062008(s32 index) { if (index <= 0 || index >= 0xBF) return 0xFC; return D_8009776F[index]; }
 
 s32 func_80062030(s32 value) { if (value > 0 && value < 0xFC) return value; return 0xFC; }
@@ -640,8 +628,6 @@ void func_800620E8(u8 *arg0) {
 }
 
 // PORT: Util_Malloc is declared in port_types.h
-extern void func_80062054(u8 *);
-extern void func_800620E8(u8 *);
 u8 *func_8006218C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v1;
     u8 *temp_v0;
@@ -670,17 +656,6 @@ u8 *func_8006218C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return var_s0;
 }
 
-typedef struct S1_DeckHandle {
-    /* 0x00 */ u8 mode; // func_8006218C's arg3; ==1 selected by Deck_Initialize*Backend to reset the entry count
-    /* 0x01 */ u8 deckType; // func_8006218C's arg0; high nibble dispatches Deck_InitializeSaveBackend(0x10)/InitializeBoxBackend(0x20)
-    /* 0x02 */ u8 port; // func_8006218C's arg1
-    /* 0x03 */ u8 slot; // func_8006218C's arg2 (box/save-record index)
-    /* 0x04 */ u8 dirty; // bit 0 set when the deck was modified; checked by Deck_CloseAndFlush/CloseAndFlushBox to decide whether to commit
-    /* 0x05 */ u8 recordSize; // Deck_GetSaveRecordSize/Deck_GetEntrySize
-    /* 0x06 */ s16 capacity; // Deck_GetSaveRecordCapacity/Deck_GetCapacity
-    /* 0x08 */ s16 count; // Deck_GetSaveEntryCount/Deck_GetCount
-    /* 0x0A */ s16 cursor; // Deck_SetCursor
-} S1_DeckHandle;
 S1_DeckHandle* Deck_OpenAndSetName(s32 arg0, s32 arg1, s32 arg2, s32 arg3, char* arg4, u16 arg5) {
     S1_DeckHandle* sp24;
     S1_DeckHandle* temp_v0;
@@ -769,9 +744,6 @@ extern s32 func_80062C24(s32);
 extern s32 func_80063754(s32);
 extern s8 * HAL_Strcpy(s8 *, s8 *);
 // PORT: func_8004C874 is declared in port_types.h
-extern u16 func_80060A4C(const u8* arg0);
-extern s8 * func_80060C98(s8 *arg0, u8 *arg1, s32 arg2);
-extern void func_80060E48(void *arg0, void *arg1);
 void GbMail_ImportRecord(u8 *dest, u8 *src) {
     s32 language = 1;
     _bcopy(src, dest + 0x44, 33);
@@ -963,4 +935,3 @@ void func_80062C30(u8 *arg0) {
         break;
     }
 }
-#endif
