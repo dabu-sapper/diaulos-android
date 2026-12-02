@@ -1,8 +1,13 @@
 #include "global.h"
 #include "fragment79.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "641E0.h"
+#include "44E70.h"
+#include "615D0.h"
+#include "C180.h"
 
 
-extern s32 func_8004C874(s32, s32);
 
 // The 48 name slots at D_8419C0C0 (the table ends at D_8419D7A0); func_8413E490 searches them by tag.
 
@@ -60,7 +65,6 @@ s32 func_8413E490(u8 arg0)
 
 extern void func_8413E410(u8);
 extern u8 * D_841951F8;
-extern u8 * D_84195200[];
 void func_8413E514(void)
 {
   typedef struct
@@ -74,7 +78,6 @@ void func_8413E514(void)
   do { u8 **p; u8 value; p = &D_841951F8; do { for (i = 0; i < (*p)[8]; i++) { for (j = 0; j < 4; j++) { value = ((Record *) (*p))[i].values[j]; if (value == 0) { break; } func_8413E410(value); } } p++; } while (p != D_84195200); } while (0);
 }
 
-extern Gfx* D_800D0510;
 void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a) {
     gDPSetPrimColor(D_800D0510++, 0, 0, r, g, b, a);
 }
@@ -90,7 +93,6 @@ void func_8413E6B8(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
     gDPSetEnvColor(D_800D0510++, arg0, arg1, arg2, arg3);
 }
 
-extern void func_8004C8C0(s32);
 void func_8413E728(u8 arg0) {
     func_8004C8C0(0x157);
     if (arg0 != 0) {
@@ -111,7 +113,6 @@ extern s32 func_8004C4B0(s32);
 extern s32 func_8004C504(s32);
 extern void func_8413E514(void);
 extern u8 *D_841951F8;
-extern u8 *D_841951FC;
 void func_8413E7A8(u8 arg0) {
     func_8004C4B0(7);
     func_8413E514();
@@ -122,7 +123,7 @@ void func_8413E7A8(u8 arg0) {
     func_8004C4B0(8);
     func_8004C4B0(0xC);
     func_8004C4B0(D_841951F8[0x49B] + 0x4C);
-    func_8004C4B0(D_841951FC[0x49B] + 0x4C);
+    func_8004C4B0(((u8 *)D_841951FC[0])[0x49B] + 0x4C);
     if (arg0 != 0) {
         func_8004C4B0(0x16);
     }
@@ -146,7 +147,6 @@ void func_8413E8DC(void) {
 }
 
 extern s32 func_8413E890(f32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // FAKE: the 4th parameter is u16 in retail. Declaring it here as unsigned int keeps this
 // function's call site byte-identical (the u16 argument zero-extends into the register the
 // same way) without introducing a u16 prototype, which would change the later
@@ -228,9 +228,6 @@ void func_8413E8E4(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u
 
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
-extern u8 *func_8004CA60(u8 *);
-extern s32 func_8004CA38(u8 *);
-extern s32 func_8004CA4C(u8 *);
 void func_8413E8E4(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7, s32 arg8, s32 arg9);
 void func_8413EC88(s16 arg0, s16 arg1, u16 arg2, u16 arg3, void *arg4) {
     s32 sp44;
@@ -268,14 +265,11 @@ void func_8413ED28(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 }
 /* mkdraft:func_8413ED28 end */
 
-extern void *func_8004C990(s32, s32);
-extern void func_8004D1FC(void *);
 void func_8413EDCC(void) {
     void *value = func_8004C990(0x21, 3);
     func_8004D1FC(value);
 }
 
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void BattleUi_DrawTexturedBorder(s16 x, s16 y, u16 width, u16 height) {
     s16 left_height;
     s16 right_edge;
@@ -382,7 +376,6 @@ void func_8413F498(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
 }
 
 /* mkdraft:func_8413F5A8 begin */
-extern void func_8004D19C(s32, s32, s32, s32, s32);
 
 void func_8413F5A8(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s32 value = (s32)func_8004C990((s32)arg2, (s32)arg3);
@@ -450,7 +443,6 @@ void func_8413F858(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
 }
 
-extern s32 func_80064590(u16, u16);
 void func_8413F988(u16 arg0, u16 arg1) {
     s32 temp_v0;
 
@@ -486,7 +478,6 @@ void func_8413FAE4(s16 arg0, s16 arg1) {
     func_80044270(arg0, arg1, 0x18, 0xE, 0, 0, 0x400, 0x400, 0);
 }
 
-extern void func_8004D19C(s32,s32,s32,s32,s32);
 void func_8413FB3C(s16 arg0, s16 arg1) {
     void *value = func_8004C990(0x22, 0);
     func_8004D19C(arg0, arg1, (s32)value, 0, 0);
@@ -496,9 +487,6 @@ void func_8413FB80(s16 arg0, s16 arg1) {
     void *value = func_8004C990(0x22, 1);
     func_8004D19C(arg0, arg1, (s32)value, 0, 0);
 }
-extern void *D_84190414;
-extern void *D_84190418;
-extern void Gfx_DrawTextureRgba16(s16, s16, s16, s16, u8 *, s16, s32);
 
 void func_8413FBC4(s16 arg0, s16 arg1, u8 arg2) {
     void *v0;
@@ -507,8 +495,6 @@ void func_8413FBC4(s16 arg0, s16 arg1, u8 arg2) {
     Gfx_DrawTextureRgba16(arg0, arg1, 0x20, 0x20, *(u8 **)((u8 *)v0 + 8), *(u16 *)((u8 *)v0 + 4), 0);
 }
 
-extern s32 func_80049148(s32, s32, s32);
-extern s32 func_8004C874(s32, s32);
 void func_8413FC34(void)
 {
     s32 pad;
@@ -558,8 +544,6 @@ u8 func_8413FD04(u8 arg0, u8 arg1, u8 arg2) {
     return result;
 }
 
-extern Gfx D_80094DE0[];
-extern Gfx* D_800D0510;
 void func_8413FDB0(void *arg0) {
     struct { s16 pad[5]; s16 x; s16 y; s16 dx; s16 dy; } *s = arg0;
     gSPDisplayList(D_800D0510++, D_80094DE0);
@@ -1197,7 +1181,6 @@ void func_84141768(void *arg0) {
     }
 }
 
-extern u8 *D_84195208[];
 extern s32 func_80062D98(u8);
 extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
 extern s32 Type_IdToChartIndex(s32);
@@ -1235,10 +1218,7 @@ void func_84141BE0(u8 *arg0)
 
 /* mkdraft:func_84141D1C begin */
 extern u8 *D_841951F8;
-extern u8 *D_84195208[];
 extern s16 D_84186D84;
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
 extern void func_8413F640(s16, s16, s32);
 extern s32 func_80062D98(u8);
 
@@ -1293,7 +1273,6 @@ void func_84141D1C(u8 *state)
 
 /* mkdraft:func_84141F20 begin */
 extern void func_84141D1C(u8 *);
-extern u8 *D_84195208[];
 extern s32 func_80062D98(u8);
 
 
@@ -1357,7 +1336,6 @@ void func_841420A4(void *arg0) {
 }
 
 extern void func_8413F858(s16, s16, u16, u16);
-extern u8 D_84195218[];
 extern u8 func_8413FD04(u8, u8, u8);
 void func_8414216C(u8 *arg0) {
     u8 side;
@@ -1443,7 +1421,6 @@ void func_8414216C(u8 *arg0) {
 // The two-entry party pointer table. The fragment-wide declaration above types
 // the symbol as one pointer, so the table entries are read through a cast.
 extern u8 *D_841951F8;
-extern u8 D_84195218[];
 extern s16 D_84186CFC;
 extern s16 D_84186D64;
 extern s32 func_80064650(u16, u8);
@@ -1609,7 +1586,6 @@ extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
 extern void func_8413F32C(s16 arg0, s16 arg1, u8 arg2);
 extern void func_8413F390(s16, s16, s16, u16);
 extern void func_8413F498(s16 arg0, s16 arg1, s16 arg2, u16 arg3);
-extern u8 * D_84195208[];
 void func_841430D0(u8 *arg0) {
     u8 **table;
     u8 index;
@@ -1640,7 +1616,6 @@ void func_841430D0(u8 *arg0) {
 }
 
 /* mkdraft:func_8414327C begin */
-extern u8 *D_84195208[];
 extern u8 func_80062D5C(u8);
 extern u8 func_80062DD4(u8);
 extern u8 func_80062EB0(u8, u8);
@@ -1743,7 +1718,6 @@ void BattlePanel_DrawPartyLevelHpGrid(u8 *state)
 }
 
 extern u8 *D_841951F8;
-extern u8 *D_84195208[];
 extern s16 D_84186D54,D_84186D64,D_84186D68,D_84186D6C,D_84186D70,D_84186D74,D_84186D84,D_84186D88,D_84186D8C,D_84186D90;
 extern void func_8413F32C(s16,s16,u8);
 extern void func_8413F390(s16, s16, s16, u16);
@@ -1857,9 +1831,7 @@ void func_84143D8C(u8 *arg0) {
 }
 
 extern s32 func_80064474(u8, u16);
-extern void func_80049628(s32, s32, s32);
 extern void _bcopy(const void *, void *, s32);
-extern void func_800495F8(s32, s32, s32, void *, ...);
 void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, s32 arg4) {
     u8 color;
     char buf[12];
@@ -1874,9 +1846,6 @@ void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, s32 arg4) {
     }
 }
 
-extern s32 func_800625E0(s32, s32);
-extern s32 HAL_Strcmp(const s8 *, const s8 *);
-extern void func_800495F8(s32, s32, s32, void *, ...);
 extern s32 func_80064474(u8, u16);
 void BattleUi_DrawNameLabel(u16 x, u16 y, u8 kind, u16 id, char *name) {
     u8 color;
@@ -1894,8 +1863,6 @@ void BattleUi_DrawNameLabel(u16 x, u16 y, u8 kind, u16 id, char *name) {
 }
 
 extern u8 *func_8413D29C(u8);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, void *, ...);
 void func_84143FF4(void *arg0) {
     u8 sp1F[4];
     u8 temp_a0;
@@ -1925,12 +1892,9 @@ void func_841440B4(void *arg0) {
     func_84143E64(((*(s16 *)((u8 *)(arg0) + (0xA))) + D_84186BBC) & 0xFFFF, ((*(s16 *)((u8 *)(arg0) + (0xC))) + D_84186BC0) & 0xFFFF, (*(u8 *)((u8 *)(temp_v0) + (0xF))), (*(u16 *)((u8 *)(temp_v0) + (0xC))), (*(s32 *)((u8 *)(temp_v0) + (0))));
 }
 
-extern u8 *D_84195208[];
 extern u8 *D_841951F8;
 extern s32 func_80062CE0(u8);
 extern u8 *func_8413D29C(u8);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, void *, ...);
 
 
 void func_84144118(u8 *arg0) {
@@ -1962,11 +1926,7 @@ void func_84144118(u8 *arg0) {
 
 extern s32 func_80062CE0(u8);
 extern s32 func_8413E490(u8);
-extern void func_800496A4(s32, s32);
 extern void func_80048E30(void *, s32, s32, s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_8004989C(s32);
-extern u8 * D_84195208[];
 void func_841442BC(void *arg0)
 {
     u8 id;
@@ -2046,14 +2006,8 @@ void func_84144514(void *arg0) {
 
 /* mkdraft:func_84144634 begin */
 extern u8 *D_841951F8;
-extern u8 *D_84195208[];
-extern void func_800495F8(s32, s32, s32, void *, ...);
 extern void func_80048E30(void *, s32, s32, s32, s32);
 extern s32 func_80062CE0(u8);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern s32 *func_800635E0(u8);
-extern s32 func_800647C8(u8);
 
 // Draws the selected party Pokemon panel: the text blob at pokemon+0x34, one
 // row per move slot, then the name label and image at +1,+1 in dark gray and
@@ -2107,8 +2061,6 @@ void func_84144634(u8 *state) {
 /* mkdraft:func_84144634 end */
 
 extern void func_80048E30(void *, s32, s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, void *, ...);
-extern s32 func_8004C874(s32, s32);
 void func_8414491C(struct R { u8 pad[10]; s16 x; s16 y; } *arg0) {
     s32 image;
     image = func_8004C874(0x10, 7);
@@ -2119,10 +2071,6 @@ void func_8414491C(struct R { u8 pad[10]; s16 x; s16 y; } *arg0) {
     func_80048E30(D_8419A0B0, (s32)D_8419D7A6 + arg0->x, arg0->y + D_84186DF8, image, 1);
 }
 
-extern u8 *D_84195200[];
-extern void func_8004C54C(s32, s32);
-extern s32 func_8004C8A0(void *, s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, void *, ...);
 void func_84144A00(void *arg0) {
     u8 index;
     u8 sp20[0x28];
@@ -2143,8 +2091,6 @@ void func_84144A00(void *arg0) {
 
 /* mkdraft:func_84144A90 begin */
 extern s16 D_84186E10, D_84186E14;
-extern s32 func_800472E0(u8 *);
-extern void func_800495BC(s32, s32, s32 *);
 
 
 void func_84144A90(void *arg0) {
@@ -2172,8 +2118,6 @@ void func_84144A90(void *arg0) {
 /* mkdraft:func_84144A90 end */
 
 extern s16 D_84186E10, D_84186E14;
-extern void func_8004989C(s32);
-extern void func_800495BC(s32, s32, s32 *);
 void func_84144B98(void *arg0) {
     struct S { s32 *resource; s32 pad; } local;
 
@@ -2184,8 +2128,6 @@ void func_84144B98(void *arg0) {
                   local.resource);
 }
 
-extern s32 func_8004C874(s32, s32);
-extern void func_800495BC(s32, s32, s32 *);
 void func_84144BF4(void *arg0) { s32 resource = func_8004C874(0x16, 0); *(s16 *)((u8 *)arg0 + 0xA) = *(s16 *)((u8 *)arg0 + 0xA) - 1; if (*(s16 *)((u8 *)arg0 + 0xA) < -(s32)D_8419D7A0) { *(s16 *)((u8 *)arg0 + 0xA) = 0; } func_800495BC(*(s16 *)((u8 *)arg0 + 0xA), *(s16 *)((u8 *)arg0 + 0xC), (s32 *)resource); func_800495BC(*(s16 *)((u8 *)arg0 + 0xA) + D_8419D7A0, *(s16 *)((u8 *)arg0 + 0xC), (s32 *)resource); }
 
 /* mkdraft:func_84144C88 begin */
@@ -2267,7 +2209,6 @@ void func_84144C88(void *arg0) {
 /* mkdraft:func_84144C88 end */
 
 extern s16 D_84186D20, D_84186D24, D_84186D28;
-extern Gfx *D_800D0510;
 void BattlePanel_DrawVerticalBorders(u8 *state) {
     u16 x;
     u16 y;
@@ -2368,9 +2309,6 @@ void func_841457C4(void *arg0) {
     }
 }
 
-extern Gfx *D_800D0510;
-
-
 void func_84145830(arg0) void *arg0; {
     Gfx *temp_v1;
     Gfx *temp_v2;
@@ -2391,10 +2329,8 @@ void func_84145830(arg0) void *arg0; {
     temp_v1->words.w1 = (((state->x + state->w) & 0x3FF) << 14) | (((state->y - 1) & 0x3FF) << 2);
 }
 
-extern Gfx* D_800D0510;
 void func_841459E8(arg0) void *arg0; { struct { s16 pad[5]; s16 x; s16 y; } *state=arg0; gDPFillRectangle(D_800D0510++,state->x-1,state->y-1,state->x+0x40,state->y); gDPFillRectangle(D_800D0510++,state->x-1,state->y+0xE,state->x+0x40,state->y+0x10); }
 
-extern Gfx* D_800D0510;
 void func_84145AB4(arg0) void *arg0; { Gfx *temp_v1; struct { s16 pad0[5]; s16 x; s16 y; } *state; state = arg0; temp_v1 = D_800D0510++; temp_v1->words.w0 = ((((state->x + 0xDC) & 0x3FF) << 14) | 0xF6000000) | (((state->y + 0x3C) & 0x3FF) << 2); temp_v1->words.w1 = (((state->x - 0x14) & 0x3FF) << 14) | (((state->y - 0xA) & 0x3FF) << 2); }
 
 void func_84145B24(void) {
@@ -2444,9 +2380,6 @@ extern u8 D_84186174[];
 
 extern void func_84141F20(u8 *arg0);
 extern void func_84142B78(void *);
-extern void func_800496A4(s32, s32);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
 
 
 void func_84145BA0(u8 arg0) {
@@ -3629,7 +3562,6 @@ void func_8414831C(u8 arg0) {
     }
 }
 
-extern void func_8004C948(s32);
 void func_84148410(void) {
     func_8004C948(0x7A);
     func_8004C948(0x22);

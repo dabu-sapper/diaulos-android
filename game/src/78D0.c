@@ -1,18 +1,16 @@
 #include "global.h"
 #include "78D0.h"
+#include "3280.h"
 
 
-extern s32 D_800D0510;
-extern s32 main_pool_alloc_with_func(s32, s32, s32, s32);
 void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1) {
-    *(s16 *)((u8 *)&D_800D0518 + 0x10) = 0;
-    *(s32 *)((u8 *)&D_800D0518 + 0xC) = arg0;
+    ((DisplayListState *)&D_800D0518)->index = 0;
+    ((DisplayListState *)&D_800D0518)->size = arg0;
     D_800D0518 = (void *)main_pool_alloc_with_func(arg0, arg1, 0x44594E30, 0);
     D_800D051C = (void *)main_pool_alloc_with_func(arg0, arg1, 0x44594E31, 0);
     Gfx_SwapDisplayListBuffer();
 }
 
-extern void main_pool_try_free();
 void Gfx_FreeDisplayListBuffers(void) { main_pool_try_free(D_800D051C); main_pool_try_free(D_800D0518); }
 
 void Gfx_SwapDisplayListBuffer(void) {
@@ -26,7 +24,7 @@ void Gfx_SwapDisplayListBuffer(void) {
     state->index = state->index ^ 1;
     entry = state->entries + state->index;
     state->entries[2] = *entry + state->size;
-    D_800D0510 = *entry;
+    D_800D0510 = (Gfx *)*entry;
 }
 
 void Gfx_GetDisplayListRange(void **arg0, s32 *arg1) {
@@ -36,7 +34,7 @@ void Gfx_GetDisplayListRange(void **arg0, s32 *arg1) {
         s16 index;
     };
     struct DisplayListState *state = (struct DisplayListState *)&D_800D0518;
-    *arg1 = D_800D0510 - state->entries[state->index];
+    *arg1 = (s32)D_800D0510 - state->entries[state->index];
     *arg0 = (void *)state->entries[state->index];
 }
 
@@ -53,5 +51,4 @@ u32 Gfx_AllocDisplayList(s32 arg0) {
     return result;
 }
 
-extern s32 D_800D0510;
-s32 Gfx_GetDisplayListRemaining(void) { return D_800D0520 - D_800D0510; }
+s32 Gfx_GetDisplayListRemaining(void) { return D_800D0520 - (s32)D_800D0510; }

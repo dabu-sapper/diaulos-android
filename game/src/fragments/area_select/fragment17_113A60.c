@@ -1,5 +1,9 @@
 #include "global.h"
 #include "fragment17.h"
+#include "44E70.h"
+#include "4F800.h"
+#include "audio_cue_dispatch.h"
+#include "4CC20.h"
 
 
 // The fragment loader clears these two-halfword transition-control records.
@@ -13,7 +17,6 @@ static s16 sFade105F0[14];
 
 extern s16 D_822106B4;
 extern s16 D_822106CC, D_822106CE;
-extern void func_800226C0(s32);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 void func_822040A0(s16 *arg0) {
     s16 *v0 = &D_822105F0;
@@ -94,7 +97,6 @@ void func_82204430(s32 arg0) {
     ((s16 *)&D_822105F0)[1] = 0;
 }
 
-extern void func_800503A4(s32);
 void func_82204444(void) {
     func_800503A4(D_8220DA18);
     if (D_822105F0 == 2) {
@@ -193,13 +195,8 @@ s32 func_822047BC(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
-extern Gfx *D_800D0510;
-
-extern s32 func_8004C990(s32, s32);
-extern u8 *func_8004CA60(u8 *);
 extern void func_80007328(Gfx **, s32, s32, u8 *);
 extern void func_80045DB4(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 // The retail words pack the colour bytes as g, b, r with alpha in the low byte;
 // PR/gbi.h's gDPSetPrimColor and gDPSetEnvColor write r, g, b, a, which makes IDO
@@ -229,7 +226,7 @@ void func_82204804(s32 arg0) {
     tex1 = (void *)func_8004C990(2, *(u16 *)(base + 0xE));
     prim = base + 0x2A;
     env = base + 0x2D;
-    if (*(s16 *)(*(u8 **)((u8 *)D_8220DA08 + 0x20)) != 0) {
+    if (*(s16 *)(((u8 *)D_8220DA08->unk_20)) != 0) {
         switch (arg0) {
         case 0:
             prim = D_8220DBB0;
@@ -295,7 +292,6 @@ void func_82204804(s32 arg0) {
     }
 }
 
-extern u8 D_80094EC0[];
 extern void func_800088DC(void);
 void func_8220510C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *base;
@@ -426,7 +422,7 @@ s32 func_82205A8C(s32 arg0, void *arg1) {
     if (arg0 != 0 && arg0 == 1) {
         if (D_8220DA10 != 0) {
             *(u16 *)((u8 *)arg1 + 2) |= 2;
-            if (*(s16 *)*(u8 **)((u8 *)D_8220DA08 + 0x20) == 0) {
+            if (*(s16 *)((u8 *)D_8220DA08->unk_20) == 0) {
                 *(u16 *)((u8 *)arg1 + 0x32) = 0x44;
             } else {
                 *(u16 *)((u8 *)arg1 + 0x32) = 0x45;

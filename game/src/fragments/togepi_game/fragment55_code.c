@@ -1,8 +1,22 @@
 #include "global.h"
 #include "fragment55.h"
+#include "3EA20.h"
+#include "3D630.h"
+#include "36300.h"
+#include "27590.h"
+#include "3A00.h"
+#include "BF50.h"
+#include "38A00.h"
+#include "3280.h"
+#include "7A50.h"
+#include "39C70.h"
+#include "audio_cue_dispatch.h"
+#include "65820.h"
+#include "fragment64_shared.h"
+#include "geo.h"
+#include "controller.h"
 
 extern Stage55MainState gStage55MainState;
-
 
 struct Stage55FadeModel {
     u8 unk00[0x1D];
@@ -12,11 +26,8 @@ struct Stage55FadeModel {
     u8 unk3C[0x12C];
 };
 
-
-extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState(void);
 extern void func_8003F114(u8 *, s16, s16, void *);
 void func_86700020(s32 arg0, s32 arg1) {
     if (arg0 == 5) {
@@ -27,10 +38,8 @@ void func_86700020(s32 arg0, s32 arg1) {
     }
 }
 
-extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState(void);
 void func_867000C8(s32 arg0, s32 arg1) {
     if (arg0 == 5) {
         gDPPipeSync(D_800D0510++);
@@ -41,31 +50,31 @@ void func_867000C8(s32 arg0, s32 arg1) {
     }
 }
 
-extern void *D_8009491C;
+extern s32 D_8670B394;
+extern s32 D_8670C958;
 extern u32 func_8003570C(void);
 extern void GeoRender_ApplyMaterialState(void);
 extern s32 func_8004C990(s32, s32);
 extern u8 * func_8004CA60(u8 *);
-extern Gfx * D_800D0510;
 void Stage55_DrawAnimatedResource(s32 arg0, s32 arg1) {
     u32 advance;
     s32 frame;
     s32 resource;
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     if (arg0 == 0) {
         func_8004C990(205, 0);
     }
     if (arg0 == 5) {
         context = D_8009491C;
-        if (*(u32 *)(context + 0x14) >= 72) {
-            *(u32 *)(context + 0x14) = 0;
+        if ((*(u32 *)((u8 *)context + 0x14)) >= 72) {
+            *(u32 *)((u8 *)context + 0x14) = 0;
         }
-        frame = (*(u32 *)(context + 0x14)) / 3;
+        frame = (*(u32 *)((u8 *)context + 0x14)) / 3;
         if (frame >= 12) {
             frame = 0;
             if (D_8670B394 == 0) {
                 advance = func_8003570C() & 1;
-                (*(u32 *)(context + 0x14)) += advance;
+                (*(u32 *)((u8 *)context + 0x14)) += advance;
             }
         } else if (frame >= 6) {
             frame = 11 - frame;
@@ -77,15 +86,13 @@ void Stage55_DrawAnimatedResource(s32 arg0, s32 arg1) {
         gSPDisplayList(D_800D0510++, D_8670C958);
         GeoRender_ApplyMaterialState();
         if (D_8670B394 == 0) {
-            (*(u32 *)(context + 0x14))++;
+            (*(u32 *)((u8 *)context + 0x14))++;
         }
     }
 }
 
-extern void GeoRender_ApplyMaterialState(void);
 extern s32 func_8004C990(s32, s32);
 extern u8 * func_8004CA60(u8 *);
-extern Gfx * D_800D0510;
 void func_86700318(s32 arg0, s32 arg1) {
     s32 temp_v0;
     if (arg0 == 0) { D_8670C970 = func_8004C990(0xE3, 0); }
@@ -97,18 +104,20 @@ void func_86700318(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_86700418 begin */
-extern Gfx *D_800D0510;
-extern void *D_8009491C;
+extern s32 D_8670BBA4;
+extern s32 D_8670BD38[];
+extern s32 D_8670AB90[];
 extern State86703DF4 D_86728408[];
+extern s32 D_8670C968;
+extern void *D_8670C964;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void func_8003CD84(void);
 
 /* function: func_86700418 */
 
-
 void func_86700418(s32 arg0, s32 arg1) {
-    void *context;
+    S1_unk_D_86002F58_004_000 *context;
     s32 index;
     s32 spare; // FAKE: declared-only local; its home slot makes the frame 0x38 bytes and
                // moves the context spill to 0x34(sp). Without it the frame is 0x30 bytes
@@ -116,7 +125,7 @@ void func_86700418(s32 arg0, s32 arg1) {
 
     if (arg0 == 5) {
         context = D_8009491C;
-        index = *(s32 *)((u8 *)context + 0x14);
+        index = ((s32)context->unk_000.unk_14);
         // FAKE: the 3-way read of context makes IDO place the context spill after the
         // li a0,0x1B2. Without the statement the spill moves earlier and the reloc-aware
         // diff score is 240.
@@ -135,13 +144,14 @@ void func_86700418(s32 arg0, s32 arg1) {
             gSPDisplayList(D_800D0510++, D_8670C964);
             func_8003CD84();
         } else {
-            *(f32 *)((u8 *)context + 0x2C) = -5000.0f;
+            context->unk_024.z = -5000.0f;
         }
     }
 }
 /* mkdraft:func_86700418 end */
 
-extern void *D_8009491C;
+extern s32 D_8670BBA4;
+extern s32 D_8670BD64[];
 // 0xAC-byte records; func_86700588 reads the word at 0x0 as an index into D_8670BD64.
 extern struct { s32 unk_00; u8 unk_04[0xA8]; } D_8672843C[];
 
@@ -149,12 +159,12 @@ extern struct { s32 unk_00; u8 unk_04[0xA8]; } D_8672843C[];
 // D_8670BD64[D_8672843C[index].unk_00], and display list D_8670C95C; GS draws only
 // while D_8670BBA4 is 1 and otherwise stores -5000.0f at 0x2C of the context.
 void func_86700588(s32 arg0, s32 arg1) {
-    void *context;
+    S1_unk_D_86002F58_004_000 *context;
     s32 index;
 
     if (arg0 == 5) {
         context = D_8009491C;
-        index = *(s32 *)((u8 *)context + 0x14);
+        index = ((s32)context->unk_000.unk_14);
         if (D_8670BBA4 == 1) {
             D_8670C960 = func_8004C990(387, D_8670BD64[D_8672843C[index].unk_00]);
             gDPPipeSync(D_800D0510++);
@@ -164,24 +174,21 @@ void func_86700588(s32 arg0, s32 arg1) {
             gSPDisplayList(D_800D0510++, D_8670C95C);
             GeoRender_ApplyMaterialState();
         } else {
-            *(f32 *)((u8 *)context + 0x2C) = -5000.0f;
+            context->unk_024.z = -5000.0f;
         }
     }
 }
 
-extern Gfx *D_800D0510;
-extern void *D_8009491C;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState(void);
 /* function: func_867006C4 */
 void func_867006C4(s32 arg0, s32 arg1) {
-    void *context;
+    S1_unk_D_86002F58_004_000 *context;
     s32 index;
 
     if (arg0 == 5) {
         context = D_8009491C;
-        index = *(s32 *)((u8 *)context + 0x14);
+        index = ((s32)context->unk_000.unk_14);
         D_8670C97C = func_8004C990(0x1B2, D_8670AB90[index]);
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
@@ -194,12 +201,10 @@ void func_867006C4(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_867007B4 begin */
 
-extern State86703DF4 D_86728408[];
 extern Gfx *Gfx_AllocDisplayList(s32);
 
-
-void func_867007B4(s32 arg0, u8 *arg1) {
-    s32 index = *(s32 *)(arg1 + 0x14);
+void func_867007B4(s32 arg0, S1_GraphNode *arg1) {
+    s32 index = ((s32)arg1->unk_14);
     s32 i;
 
     if (arg0 == 5) {
@@ -258,10 +263,6 @@ void func_867007B4(s32 arg0, u8 *arg1) {
 }
 /* mkdraft:func_867007B4 end */
 
-extern Stage55Slot D_8670C980[4][60];
-extern Row86706A30 D_86710C20[];
-extern Row86706A30 D_86711760[4][60];
-
 // Scans the 60 slots of row arg0 in groups of four and keeps the highest index whose z
 // is not above the running limit, not below the row z, and whose unk04[0] flag word is
 // not negative. arg1 != 0 uses a 1000.0f limit and returns the plain index; arg1 == 0
@@ -317,12 +318,7 @@ s32 func_86700FD4(s32 arg0, s32 arg1) {
 // there and keeps the fragment layout.
 void func_86701224_padding(void) {}
 
-extern u32 func_8003570C(void);
-extern State86703DF4 D_86728408[];
-extern Row86706A30 D_86710C20[];
-extern Row86706A30 D_86711760[4][60];
 extern s32 D_86728328;
-
 
 s32 func_8670122C(s32 arg0) {
     State86703DF4 *state;
@@ -494,7 +490,6 @@ void func_867014C0(s32 idx, Ctx86701C6C *ctx) {
     }
 }
 
-extern f32 D_8670BAE8[];
 #define row (&D_86710C20[idx])
 #define e (&ENT_86701C6C(idx))
 // Pushes player idx back from the stage wall in its slot (dir from unk18) and sets
@@ -575,9 +570,7 @@ void func_86701874(s32 idx, Ctx86701C6C *ctx) {
 #undef row
 #undef e
 
-
 extern Ctx86701C6C D_8670C838;
-extern f32 D_8670BAE8[];
 extern s32 func_8670122C(s32);
 extern void func_867014C0(s32, Ctx86701C6C *);
 extern void func_86701874(s32, Ctx86701C6C *);
@@ -696,7 +689,6 @@ void func_8670211C(void) {
     }
 }
 
-
 /* mkdraft:func_86702434 begin */
 #ifndef M2C_FIELD /* mkdraft: m2c --valid-syntax helpers */
 #define M2C_UNK s32
@@ -716,7 +708,6 @@ void func_8670211C(void) {
 
 extern M2C_UNK D_8670BDC8;
 extern M2C_UNK D_86728328;
-
 
 void func_86702434(void)
 {
@@ -829,15 +820,9 @@ void func_86702434(void)
 }
 /* mkdraft:func_86702434 end */
 
-extern Stage55Slot D_8670C980[4][60];
-extern Row86706A30 D_867100C8[];
-extern Row86706A30 D_86710C20[];
-extern Row86706A30 D_86711760[4][60];
-extern State86703DF4 D_86728408[];
 extern void func_86702434(void);
 extern void func_87F0CB58(void);
 extern int guRandom(void);
-
 
 void func_86702B28(void)
 {
@@ -960,7 +945,6 @@ f32 D_8670BDD8[12][3] = {
     { 0.4f, 0.4f, 0.4f }, { 0.4f, 0.4f, 0.4f }, { 0.4f, 0.4f, 0.4f },
     { 4.0f, 4.0f, 4.0f }, { 0.12f, 0.12f, 0.12f }, { 3.5f, 3.5f, 3.5f },
 };
-extern s32 D_8670FF08[];
 #define st (&D_86728408[idx])
 #define row (&D_86711760[idx][slotIdx])
 #define slot (&D_8670C980[idx][slotIdx])
@@ -1134,8 +1118,10 @@ loop:
 #undef BB48
 
 /* Rest of this object's .data, after func_86702E50's counter (0x8670BE68). */
+s32 func_8670675C(s32 arg0, s32 arg1);
+s32 GeoCallback_OrientToCamera(s32 arg0, SceneDirectionalLight *arg1);
 extern s32 D_1000000;
-extern u8 D_80126420[];
+
 f32 D_8670BE6C = 3.0f;
 f32 D_8670BE70 = 0.55f;
 s16 D_8670BE74[2] = { 0x2C0, 0 };
@@ -1192,9 +1178,7 @@ f32 D_8670C0E8[4] = { -400.0f, -120.0f, 120.0f, 400.0f };
 s32 D_8670C0F8 = 40;
 s16 D_8670C0FC[2] = { 0x0D6D, 0 };
 
-extern u8 D_800CE060[];
-extern Row86706A30 D_86710C20[];
-extern State86703DF4 D_86728408[];
+
 void func_867035A8(void) {
     f32 scale;
     s32 i;
@@ -1203,7 +1187,7 @@ void func_867035A8(void) {
     D_8670C8A0 = D_8670B3C8 * 40.0f;
     D_8670C89C = D_86710C20[0].z + 8.0f * D_8670B3C8;
     for (i = 0; i < 4; i++) {
-        *(f32 *)(D_800CE060 + i * 0x28 + 0x1C) = 0.0f;
+        *(f32 *)((u8 *)D_800CE060 + i * 0x28 + 0x1C) = 0.0f;
         *(f32 *)((u8 *)&D_86710C20[i] + 0x38) = scale;
         *(f32 *)((u8 *)&D_86710C20[i] + 0x34) = scale;
         *(f32 *)((u8 *)&D_86710C20[i] + 0x30) = scale;
@@ -1218,10 +1202,7 @@ void func_867035A8(void) {
     }
 }
 
-extern Stage55Slot D_8670C980[4][60];
-extern Row86706A30 D_86711760[4][60];
 extern void func_8003F1DC(void *);
-
 
 void func_867036B4(s32 arg0) {
     s32 i;
@@ -1241,8 +1222,6 @@ void func_867036B4(s32 arg0) {
 s32 func_867037B8(s32 arg0, f32 arg1, f32 arg2) {
     extern struct Stage55FadeModel D_86710668[];
     extern f32 D_8670BAE8[], D_8670B350, D_8670B354;
-    extern s32 D_8670B3D8;
-    extern void func_80027A28(u16, u8);
     enum { TWO = 2 };
 
     s32 one = 1;
@@ -1407,7 +1386,6 @@ s32 func_867037B8(s32 arg0, f32 arg1, f32 arg2) {
     return 1;
 }
 
-extern s16 MathUtil_Atan2s(f32, f32);
 s16 func_86703D98(s8 arg0, s8 arg1) {
     if (arg1 > 0) {
         arg1 = 0;
@@ -1415,7 +1393,6 @@ s16 func_86703D98(s8 arg0, s8 arg1) {
     return MathUtil_Atan2s(arg0, arg1) - 0xC000;
 }
 
-extern State86703DF4 D_86728408[];
 void func_86703DF4(s32 arg0) {
     s32 count;
     s32 limit;
@@ -1439,9 +1416,7 @@ void func_86703DF4(s32 arg0) {
 void func_86703DF4_padding(void) {
 }
 
-extern Row86706A30 D_86710C20[];
 extern void func_87F03884(void *, s32, void *, f32, f32, f32, s32, f32, s32);
-extern u32 func_8003570C(void);
 void func_86703E9C(s32 arg0) {
     u32 rand2;
     s32 pad; // FAKE
@@ -1456,7 +1431,6 @@ void func_86703E9C(s32 arg0) {
 }
 
 /* mkdraft:func_86703F9C begin */
-extern u32 func_8003570C(void);
 
 void func_86703F9C(void) {
     s32 value;
@@ -1468,7 +1442,6 @@ void func_86703F9C(void) {
 }
 /* mkdraft:func_86703F9C end */
 
-extern void func_80027A28(u16, u8);
 void Stage55_UpdateModelSounds(s32 arg0) {
     Stage55SoundModel *model;
     model = (Stage55SoundModel *)&D_86710C20[arg0];
@@ -1503,7 +1476,6 @@ void Stage55_UpdateModelSounds(s32 arg0) {
 
 typedef struct Stage55FadeModel Stage55FadeModel;
 extern Stage55FadeModel D_86710668[];
-extern State86703DF4 D_86728408[];
 extern void func_8003F1DC(void *);
 void Stage55_UpdateModelFade(s32 arg0) {
 
@@ -1535,19 +1507,14 @@ void Stage55_UpdateModelFade(s32 arg0) {
 
 // D_8670B3D4f and D_86728408x are linker aliases (aliases.ld) of D_8670B3D4 / D_86728408.
 extern State86703DF4 D_86728408x[];
-extern f32 D_80088E50[];
-extern f32 D_80087E50[];
-extern void ModelAnim_SetFrame(u8 *, s16);
-extern s32 ModelAnim_SetSpeed(u8 *, s32);
+
 extern s32 func_8003F210(void *, s32);
-extern s32 ModelAnim_IsFinished(void *);
 extern void func_800279C4(u16);
 extern f32 D_8670BE70;
 extern s32 D_8670BE78;
 extern f32 D_8670B350;
 extern f32 D_8670B354;
 extern void func_8003F3BC(void *, s32);
-extern void func_80027774(u16, s32);
 extern void func_87F0CA58(void);
 extern void func_87F0C930(void *);
 extern void func_87F0CB24(void);
@@ -1676,7 +1643,6 @@ void func_867043AC(s32 arg0, u8 *arg1) {
             cc = PF(pad_, 0x1C);
         }
     }
-
 
     fv1 = ((f32)idx * 120.0f + -180.0f) * D_8670B3C4;
     sp38 = PF(row, 0x24);
@@ -2279,16 +2245,9 @@ void func_867043AC(s32 arg0, u8 *arg1) {
     }
 }
 
-
-extern f32 D_8670BE7C;
-extern s16 D_8670BE80;
-extern s16 D_8670BE84;
 extern s16 D_8670BE88;
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
-extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
-extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, s32);
 
+extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 
 s32 func_8670675C(s32 arg0, s32 arg1) {
     s16 shift;
@@ -2318,18 +2277,17 @@ s32 func_8670675C(s32 arg0, s32 arg1) {
     return 0;
 }
 
-extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
-extern s32 D_80094908;
-s32 GeoCallback_OrientToCamera(s32 arg0, void *arg1) {
+extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+s32 GeoCallback_OrientToCamera(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 x;
     s16 y;
     s16 z;
 
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &x, &y, &z);
-        *(s16 *)((u8 *)arg1 + 0x1C) = y + 0x2000;
-        *(s16 *)((u8 *)arg1 + 0x1E) = z - 0x2000;
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
+        arg1->pitch = y + 0x2000;
+        arg1->yaw = z - 0x2000;
     }
     return 0;
 }
@@ -2375,9 +2333,7 @@ void Stage55_SpawnVariantEffect(s32 arg0) {
     }
 }
 
-extern State86706A30 *D_87F119DC;
-extern Row86706A30 D_86710C20[];
-void func_86706A30(void) { f32 temp_fv0; temp_fv0 = D_87F119DC->in54; D_87F119DC->out58 = temp_fv0; D_8670C974 = temp_fv0; D_87F119DC->out48 = D_86710C20[D_87F119DC->index].x; D_87F119DC->out4C = D_86710C20[D_87F119DC->index].y + 120.0f; D_87F119DC->out50 = D_86710C20[D_87F119DC->index].z - 50.0f; }
+void func_86706A30(void) { f32 temp_fv0; temp_fv0 = D_87F119DC->unk_54.x; D_87F119DC->unk_54.y = temp_fv0; D_8670C974 = temp_fv0; D_87F119DC->unk_48.x = D_86710C20[(s32)D_87F119DC->unk_38].x; D_87F119DC->unk_48.y = D_86710C20[(s32)D_87F119DC->unk_38].y + 120.0f; D_87F119DC->unk_48.z = D_86710C20[(s32)D_87F119DC->unk_38].z - 50.0f; }
 
 void func_86706AC8(s32 arg0) {
     u8 *entry;
@@ -2397,12 +2353,8 @@ void func_86706AC8(s32 arg0) {
 }
 
 /* mkdraft:func_86706B88 begin */
-extern State86706A30 *D_87F119DC;
-extern State86703DF4 D_86728408[];
-extern Row86706A30 D_86710C20[];
 extern f32 D_8670C068;
 extern s32 D_8670C06C;
-
 
 void func_86706B88(void) {
     f32 *camera_depth = &D_8670C068;
@@ -2419,7 +2371,7 @@ void func_86706B88(void) {
     // retail) and one slot later without it (v1, diff 60). It emits no instructions.
     if (D_87F119DC == NULL) {
     }
-    index = D_87F119DC->index;
+    index = (s32)D_87F119DC->unk_38;
     if ((u32) index < 3U) {
         tier = 0;
     } else if ((u32) index < 6U) {
@@ -2430,17 +2382,17 @@ void func_86706B88(void) {
         tier = 3;
     }
     target_variant = D_8670BD38[index];
-    D_87F119DC->pad3C[5] = 0x8C;
+    D_87F119DC->unk_41 = 0x8C;
     from_variant = &D_86728408[target_variant];
-    D_87F119DC->out48 = *(f32 *)((u8 *)from_variant + 0x78) + ((-180.0f + (120 * (f32)tier)) * D_8670B3C4);
-    D_87F119DC->out4C = 120.0f;
-    *(s16 *)((u8 *)D_87F119DC + 0x42) = (s16)(D_8670C06C << 8);
+    D_87F119DC->unk_48.x = *(f32 *)((u8 *)from_variant + 0x78) + ((-180.0f + (120 * (f32)tier)) * D_8670B3C4);
+    D_87F119DC->unk_48.y = 120.0f;
+    D_87F119DC->unk_42.x = (s16)(D_8670C06C << 8);
     variant_z = D_86710C20[tier].z;
     to_variant = &D_86728408[tier];
-    D_87F119DC->out50 = (variant_z + (D_86710C20[target_variant].z - variant_z)) - ((((f32)(*(s32 *)((u8 *)to_variant + 0x24) << 5) + *(f32 *)((u8 *)to_variant + 0x28)) - (*(f32 *)((u8 *)from_variant + 0x28) + (f32)(*(s32 *)((u8 *)from_variant + 0x24) << 5))) / *camera_depth);
-    spawn_z = D_87F119DC->out50;
+    D_87F119DC->unk_48.z = (variant_z + (D_86710C20[target_variant].z - variant_z)) - ((((f32)(*(s32 *)((u8 *)to_variant + 0x24) << 5) + *(f32 *)((u8 *)to_variant + 0x28)) - (*(f32 *)((u8 *)from_variant + 0x28) + (f32)(*(s32 *)((u8 *)from_variant + 0x24) << 5))) / *camera_depth);
+    spawn_z = D_87F119DC->unk_48.z;
     if ((spawn_z > 600.0f) || (spawn_z < -600.0f)) {
-        D_87F119DC->out50 = -5000.0f;
+        D_87F119DC->unk_48.z = -5000.0f;
     }
 }
 /* mkdraft:func_86706B88 end */
@@ -2474,13 +2426,11 @@ void func_86706D3C(s32 arg0) {
     }
 }
 
+extern u8 D_8670FEB8[];
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
 extern s32 func_8004DDF4(s32);
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32, s32);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
 extern s32 func_80040E80(s32, void *);
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
 extern s32 func_8004DFEC(s32, s32, ColorAdjustment);
@@ -2497,7 +2447,6 @@ extern void func_87F0252C(void *, void *, void *, s32);
 extern void func_87F0D48C(void *, void *, void *);
 extern void func_8003F03C(void *, void *);
 extern void func_8003F3BC(void *, s32);
-extern void func_8003EF60(void *);
 extern void func_80037E3C(void *, void *, s32);
 extern void func_86702B28(void);
 extern void func_867043AC(s32, u8 *);
@@ -2507,18 +2456,8 @@ extern void Stage55_SpawnVariantEffect(s32);
 extern void func_87F06430(void *, s32);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 func_8003F210(void *, s32);
-extern void ModelAnim_SetEventFrame(u8 *, s16);
-extern void ModelAnim_SetFrame(u8 *, s16);
-extern u32 func_8003570C(void);
 extern int guRandom(void);
 
-extern s32 D_8670FF08[12];
-extern State86703DF4 D_86728408[];
-extern Row86706A30 D_86711760[4][60];
-extern Row86706A30 D_86710C20[];
-extern Row86706A30 D_867111C0[];
-extern Row86706A30 D_867111E4[];
-extern Row86706A30 D_867100C8[];
 extern Row86706A30 D_867276F0[];
 extern Stage55FadeModel D_86710668[];
 extern Model86726A48 D_86726A48;
@@ -2531,7 +2470,7 @@ extern Model86726A48 D_86727420;
 extern Model86726A48 D_86727588;
 extern Model86726A48 D_867272B8;
 extern Model86726A48 D_867268E0;
-extern u8 D_87F15B70[];
+
 extern s32 D_8670C070[];
 extern s32 D_8670C084[];
 
@@ -2545,7 +2484,7 @@ M2C_UNK func_86706E34() {
     s32 j;
     ColorAdjustment tint;
 
-    if (*(u8 *)((u8 *)D_8670FEB0 + 0x2180) == 4) {
+    if (D_8670FEB0->unk_2180 == 4) {
         func_87F0C650(D_8670FEB8);
         func_87F0C694(D_8670FEB8, 0x14);
     }
@@ -2614,18 +2553,18 @@ M2C_UNK func_86706E34() {
             D_8670FF38[i] = func_80040E80(pool, D_8670BA0C);
             break;
         }
-        if (*(u8 *)((u8 *)D_8670FEB0 + 0x2182) & (1 << i)) {
+        if (D_8670FEB0->unk_2182 & (1 << i)) {
             (&D_8670B374)[i] = 0; *(s32 *)((u8 *)&D_86728408[i] + 0x50) = i + 5;
             *(s32 *)(D_86728358 + i * 0x38) = -1;
         } else {
-            (&D_8670B374)[i] = 4 - *(s8 *)((u8 *)D_8670FEB0 + 0x2181);
+            (&D_8670B374)[i] = 4 - D_8670FEB0->unk_2181;
             *(s32 *)((u8 *)&D_86728408[i] + 0x50) = i + 1;
         }
-        if (*(u8 *)((u8 *)D_8670FEB0 + 0x2180) == 4) {
-            (&D_8670B374)[i] = 4 - *(s8 *)((u8 *)D_8670FEB0 + 0x2181);
+        if (D_8670FEB0->unk_2180 == 4) {
+            (&D_8670B374)[i] = 4 - D_8670FEB0->unk_2181;
         }
     }
-    D_8670BB74 = 0x10 - *(u8 *)((u8 *)D_8670FEB0 + 0x2182);
+    D_8670BB74 = 0x10 - D_8670FEB0->unk_2182;
     MainPool_FinalizeAllocation(pool);
     for (i = 0; i < 4; i++) {
         *(s32 *)((u8 *)&D_86728408[i] + 0x98) = *(u8 *)(*(u8 **)((u8 *)D_8670FEB0 + i * 0x6C0 + 0x20) + 4);
@@ -2793,7 +2732,6 @@ extern void func_87F09040(void);
 extern s32 D_8670C098;
 extern s32 D_8670BDC0;
 extern s32 D_8670BDC4;
-extern s32 D_8670B3D8;
 
 void func_86707E2C(void) {
     func_87F09040();
@@ -2948,11 +2886,9 @@ void func_867086EC(void) {
 }
 
 extern void func_800088DC(void);
-extern void GfxImage_FillCurrent(Gfx **, u16);
 extern s32 D_8670C0C8;
 extern s32 D_8670C0CC;
 extern s32 D_8670C0D0;
-extern void GeoRender_AdvanceFrameCounter(void);
 extern void func_8003C6B8(void *);
 extern void func_87F0CB68(void);
 extern void func_87F07FE8(void *);
@@ -2961,8 +2897,6 @@ extern void func_87F022F0(void);
 extern void func_87F0A5BC(void *);
 extern void func_87F0C88C(void *);
 extern void func_80008648(void);
-extern s16 D_8670BE80;
-extern Gfx * D_800D0510;
 void func_86708720(void) {
     func_800088DC();
     GfxImage_FillCurrent(&D_800D0510, (D_8670C0C8 << 11) | (D_8670C0CC << 6) | (D_8670C0D0 << 1) | 1);
@@ -2970,7 +2904,7 @@ void func_86708720(void) {
         GeoRender_AdvanceFrameCounter();
     }
     func_8003C6B8(D_8670FEC4);
-    if (*(u8 *)((u8 *)D_8670FEB0 + 0x2180) != 4) {
+    if (D_8670FEB0->unk_2180 != 4) {
         func_87F0CB68();
     }
     switch (gStage55MainState.mode) {
@@ -2996,7 +2930,7 @@ void func_86708720(void) {
     case 0:
     case 4:
     case 10:
-        if (*(u8 *)((u8 *)D_8670FEB0 + 0x2180) != 4) {
+        if (D_8670FEB0->unk_2180 != 4) {
             func_87F07FE8(&D_8670D880);
         }
         break;
@@ -3020,26 +2954,17 @@ void func_86708720(void) {
         func_87F022F0();
         break;
     }
-    if (*(u8 *)((u8 *)D_8670FEB0 + 0x2180) == 4) {
+    if (D_8670FEB0->unk_2180 == 4) {
         func_87F0C88C(D_8670FEB8);
     }
     func_80008648();
 }
 
-extern Row86706A30 D_86710C20[];
-extern Row86706A30 D_867111C0[];
-extern Row86706A30 D_867100C8[];
-extern Row86706A30 D_86711760[4][60];
-extern Row86706A30 D_867111E4[];
-extern void ModelAnim_SetEventFrame(u8 *, s16);
-extern void ModelAnim_SetFrame(u8 *, s16);
-extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern s32 func_8003F210(void *, s32);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_8003F1DC(void *);
 extern void func_87F03B8C(u8 *);
 extern void func_87F06430(void *, s32);
-
 
 void func_86708944(void) {
     s32 i;
@@ -3068,21 +2993,12 @@ void func_86708944(void) {
     }
 }
 
-extern Row86706A30 D_867111C0[];
-extern Row86706A30 D_867100C8[];
-extern Row86706A30 D_86710C20[];
-extern State86703DF4 D_86728408[];
 extern s32 StageContext_GetFadeMode(void);
 extern s32 StageFade_StartFromOpaque(s32);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void ModelAnim_SetEventFrame(u8 *, s16);
-extern void ModelAnim_SetFrame(u8 *, s16);
 extern s32 func_8003F210(void *, s32);
-extern s32 ModelAnim_IsFinished(void *);
-extern void func_80027A28(u16, u8);
 extern void func_87F00688(void);
-
 
 void func_86708B18(void)
 {
@@ -3162,14 +3078,11 @@ void func_86708B18(void)
 
 }
 
-extern Row86706A30 D_867111C0[];
 extern s32 D_8670D880;
 extern s32 func_87F08208(void *);
-extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern s32 func_8003F210(void *, s32);
 extern void StageContext_SetClearColor(u16);
 extern void func_800225C4(s32);
-extern void func_800226C0(s32);
 extern void func_800279C4(u16);
 extern s32 StageFade_StartFromTransparent(s32);
 void Stage55_UpdateTransition(void) {
@@ -3209,7 +3122,7 @@ void Stage55_UpdateTransition(void) {
 }
 
 void func_86709040(void) {
-    if ((*(u8 *)((u8 *)(D_8670FEB0) + (0x2180))) == 4) {
+    if ((D_8670FEB0->unk_2180) == 4) {
         StageFade_StartFromOpaque(0x14);
         func_87F00688();
         D_8670BB48 = 0xD;
@@ -3243,22 +3156,20 @@ void func_86709128(void) {
 }
 
 /* mkdraft:func_86709130 begin */
-extern u8 *D_80087200;
-extern s32 D_8670B3D8;
 
 
 void func_86709130(void) {
-    if (*(u16 *)(D_80087200 + 8) & 0x400) {
+    if (*(u16 *)((u8 *)D_80087200 + 8) & 0x400) {
         *(s32 *)((u8 *)&D_8670BB48 + 4) = *(s32 *)((u8 *)&D_8670BB48 + 4) + 1;
         if (*(s32 *)((u8 *)&D_8670BB48 + 4) > 16) {
             *(s32 *)((u8 *)&D_8670BB48 + 4) = 16;
         }
-    } else if (*(u16 *)(D_80087200 + 8) & 0x800) {
+    } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x800) {
         *(s32 *)((u8 *)&D_8670BB48 + 4) = *(s32 *)((u8 *)&D_8670BB48 + 4) - 1;
         if (*(s32 *)((u8 *)&D_8670BB48 + 4) <= 0) {
             *(s32 *)((u8 *)&D_8670BB48 + 4) = 1;
         }
-    } else if ((*(u16 *)(D_80087200 + 8) & 0x100) || (*(u16 *)(D_80087200 + 6) & 1)) {
+    } else if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x100) || (*(u16 *)((u8 *)D_80087200 + 6) & 1)) {
         switch (*(s32 *)((u8 *)&D_8670BB48 + 4)) {
         case 1:
             *(f32 *)((u8 *)&D_8670BB48 + 0x60) += 0.01;
@@ -3321,7 +3232,7 @@ void func_86709130(void) {
             }
             break;
         }
-    } else if ((*(u16 *)(D_80087200 + 8) & 0x200) || (*(u16 *)(D_80087200 + 6) & 2)) {
+    } else if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x200) || (*(u16 *)((u8 *)D_80087200 + 6) & 2)) {
         switch (*(s32 *)((u8 *)&D_8670BB48 + 4)) {
         case 1:
             *(f32 *)((u8 *)&D_8670BB48 + 0x60) -= 0.01;
@@ -3396,19 +3307,19 @@ void func_86709130(void) {
         }
     }
     if (*(s32 *)((u8 *)&D_8670BB48 + 4) == 6) {
-        if ( *(u16 *)(D_80087200 + 6) & 8) {
+        if ( *(u16 *)((u8 *)D_80087200 + 6) & 8) {
             *(f32 *)((u8 *)&D_8670BB48 + 0x24) -= 20.0f;
-        } else if (*(u16 *)(D_80087200 + 6) & 4) {
+        } else if (*(u16 *)((u8 *)D_80087200 + 6) & 4) {
             *(f32 *)((u8 *)&D_8670BB48 + 0x24) += 20.0f;
-        } else if (*(u16 *)(D_80087200 + 6) & 1) {
+        } else if (*(u16 *)((u8 *)D_80087200 + 6) & 1) {
             *(f32 *)((u8 *)&D_8670BB48 + 0x20) += 10.0f;
-        } else if (*(u16 *)(D_80087200 + 6) & 2) {
+        } else if (*(u16 *)((u8 *)D_80087200 + 6) & 2) {
             *(f32 *)((u8 *)&D_8670BB48 + 0x20) -= 10.0f;
-        } else if (*(u16 *)(D_80087200 + 6) & 0x8000) {
+        } else if (*(u16 *)((u8 *)D_80087200 + 6) & 0x8000) {
             *(f32 *)((u8 *)&D_8670BB48 + 0x1C) -= 40.0f;
-        } else if (*(u16 *)(D_80087200 + 6) & 0x4000) {
+        } else if (*(u16 *)((u8 *)D_80087200 + 6) & 0x4000) {
             *(f32 *)((u8 *)&D_8670BB48 + 0x1C) += 40.0f;
-        } else if (*(u16 *)(D_80087200 + 6) & 0x2000) {
+        } else if (*(u16 *)((u8 *)D_80087200 + 6) & 0x2000) {
             osSyncPrintf("cameray =%f cameraz=%f objectx =%f objecty=%f \n",
                          *(f32 *)((u8 *)&D_8670BB48 + 0x18),
                          *(f32 *)((u8 *)&D_8670BB48 + 0x1C),
@@ -3448,9 +3359,7 @@ void func_8670972C(void) {
     }
 }
 
-
 extern Flags8670C0D8 D_8670C0D8;
-extern State86703DF4 D_86728408[];
 // D_8672843C is declared earlier in fragment55_code.c (anon struct with unk_00);
 // do NOT redeclare it here - a second anonymous struct definition is a different
 // type and the build fails with "conflicting types for D_8672843C".
@@ -3459,7 +3368,6 @@ extern State86703DF4 D_86728408[];
 // highest unk10 among unranked records, gives the tied records the same rank
 // (written as rank + 1 at offset 0x34), then repeats until all four are ranked.
 // Afterwards four optional words are copied into the targets they feed.
-
 
 void func_867097D8(void) {
     f32 max;
@@ -3516,9 +3424,6 @@ loop:
     }
 }
 
-extern Stage55Slot D_8670C980[4][60];
-extern Row86706A30 D_86711760[4][60];
-extern s32 D_8670FF08[];
 extern void func_87F0277C(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 
@@ -3551,15 +3456,9 @@ void Stage55_UpdateResourcePools(void) {
 
 extern f32 D_8670C100;
 extern f32 D_8670C104;
-extern s16 D_8670BE80;
-extern s16 D_8670BE84;
-extern State86703DF4 D_86728408[];
-extern Row86706A30 D_86710C20[];
-extern Row86706A30 D_86711760[4][60];
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_8003F1DC(void *);
 extern s32 func_8003F210(void *, s32);
-extern s32 ModelAnim_IsFinished(void *);
 
 void func_86709AD0(void) {
     s32 i;
@@ -3704,9 +3603,6 @@ void func_86709AD0(void) {
 f32 D_8670C100 = 200.0f;
 f32 D_8670C104 = 3380.0f;
 
-extern f32 D_8670BE7C;
-extern s16 D_8670BE80;
-extern s16 D_8670BE84;
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_8003F1DC(void *);
 
@@ -3795,9 +3691,6 @@ void func_8670A07C(void) {
 }
 #undef ST
 
-extern f32 D_8670BE7C;
-extern s16 D_8670BE80;
-extern s16 D_8670BE84;
 extern void func_8003F1DC(void *);
 
 void func_8670A404(void) {
@@ -3833,9 +3726,8 @@ extern void func_87F0C9D0(s32);
 extern void StageContext_SetClearColor(u16);
 extern s32 StageFade_StartFromTransparent(s32);
 extern s32 func_87F00930();
-extern s16 D_8670BE80;
 s32 func_8670A4D4(s32 arg0) {
-    if (*(u8 *)((u8 *)D_8670FEB0 + 0x2180) == 4 && func_87F0C6F4(D_8670FEB8) != 0) {
+    if (D_8670FEB0->unk_2180 == 4 && func_87F0C6F4(D_8670FEB8) != 0) {
         gStage55MainState.mode = 3;
         gStage55MainState.exit_result = 3;
     }
@@ -3863,7 +3755,7 @@ s32 func_8670A4D4(s32 arg0) {
     case 8:
         func_86709128();
         if (Fragment64_UpdateBounceAndConfirm(D_8670D8B8) != 0) {
-            if (*(u8 *)((u8 *)D_8670FEB0 + 0x2180) == 1) {
+            if (D_8670FEB0->unk_2180 == 1) {
                 gStage55MainState.exit_result = 2;
                 gStage55MainState.mode = 2;
                 gStage55MainState.transition_mode = 0;
@@ -3930,19 +3822,11 @@ s32 func_8670A4D4(s32 arg0) {
     return gStage55MainState.mode;
 }
 
-extern Row86706A30 D_867111C0[];
-extern Row86706A30 D_867100C8[];
-extern void ModelAnim_SetFrame(u8 *, s16);
-extern void ModelAnim_SetEventFrame(u8 *, s16);
 extern s32 func_8003F210(void *, s32);
 extern void func_800086A4(s32);
-extern void func_80064D28(void);
 extern s32 func_8670A4D4(s32);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_8003F1DC(void *);
-extern f32 D_8670BE7C;
-extern s16 D_8670BE80;
-extern s16 D_8670BE84;
 void Stage55_RunStage(void) {
     s32 index;
     func_800086A4(2);

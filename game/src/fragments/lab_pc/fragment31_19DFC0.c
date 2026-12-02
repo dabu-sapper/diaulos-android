@@ -1,19 +1,21 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment31.h"
+#include "47580.h"
+#include "4C2E0.h"
+#include "fragments/lab_widget_tree/fragment38.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
+#include "fragment30_globals.h"
 
 
-extern s32 D_880068B8;
 void func_8822AD40(void) {
     D_880068B8 = 0;
 }
 
 extern void func_88220AD0(s32, s32);
-extern s32 D_88234660;
 void Input_SetRepeatController(s32 value);
-extern void func_88001900();
-extern s32 D_880068B4;
-extern void Util_Free(s32);
+
 void func_8822AD4C(void) {
     if (D_88234660 != 0) {
         func_88220AD0(0x17C, 0x11F);
@@ -25,7 +27,6 @@ void func_8822AD4C(void) {
     Util_Free((s32) D_882348F0);
 }
 
-extern void func_88004990(u8, u8);
 void func_8822ADB0(void) {
     if (D_80087200->buttonsPressed & 0xC000) {
         func_88004990(**(u8 **)D_882348F0, 0);
@@ -33,13 +34,11 @@ void func_8822ADB0(void) {
     }
 }
 
-extern void func_889033A0(s32);
 void func_8822AE04(void) {
     func_889033A0((D_882348F0 + 4));
 }
 
 // RGB text colors; the format strings push them as <COL1,PUSH,r,g,b,255>.
-extern Color_RGB8 D_88233700[];
 char *func_8822AE2C(char *arg0, u8 arg1, u8 arg2) {
     Color_RGB8 *color = &D_88233700[arg1];
 
@@ -51,18 +50,16 @@ char *func_8822AE2C(char *arg0, u8 arg1, u8 arg2) {
     return arg0;
 }
 
-extern u8 D_88006020[];
-extern s32 D_8800EF54;
-extern s32 D_882345F4;
-extern s32 D_880068B4;
-extern volatile unsigned char D_8800ED50;
-extern void *func_8004B7A4(s32 arg0);
+
+
+
+
+
 extern s32 func_8004C594(s32 index, s32 value);
 extern s32 func_88002AA8();
 s32 func_8004C54C(s32, s32);
 s32 func_8004C8A0(void *, s32, s32, s32);
 s32 func_88004804(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
-extern char *func_8822AE2C(char *, u8, u8);
 
 
 void func_8822AF00(s32 arg0) {
@@ -124,7 +121,7 @@ void func_8822AF00(s32 arg0) {
         }
         *(s32 *)(D_882348F0 + 0x38) = func_8004C8A0((void *)(D_882348F0 + 0x3C), 0x200, 0x25, result);
         func_88002AA8((void *)(D_882348F0 + 4), 0, (void *)(D_882348F0 + 0x38), 1, 8, 1, 6, 0xF, 0x12, 0xD, 0x10, 0, 0, &D_88006020);
-        *((void **)((u8 *)D_882348F0)) = (void *)((func_88004804((s32)(D_882348F0 + 4), 0, 0x17C, 0x11F, 4, 1, 0xFF, 0xAA, 0x8C, &func_8822ADB0, &func_8822AE04, &func_8822AD40, &func_8822AD4C, 0, 0) * 0x4C) + (&D_8800ED50));
+        *((void **)((u8 *)D_882348F0)) = (void *)((func_88004804((s32)(D_882348F0 + 4), 0, 0x17C, 0x11F, 4, 1, 0xFF, 0xAA, 0x8C, &func_8822ADB0, &func_8822AE04, &func_8822AD40, &func_8822AD4C, 0, 0) * 0x4C) + ((u8 *)&D_8800ED50));
         D_880068B4 = 0;
         D_882347BC = 0;
     }
@@ -149,12 +146,7 @@ void func_8822B284(void) {
 }
 
 /* mkdraft:func_8822B2D8 begin */
-extern Gfx *D_800D0510;
-extern Gfx D_80094DE0[];
-extern u8 *D_8800687C;
-extern void func_880008B0(s16, s16, s16);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
+
 // FAKE: int return, not the callee's real void *. func_8822AE2C calls
 // func_8004C874 before any declaration, creating an implicit int() prototype in
 // this file; a pointer-returning declaration here conflicts with it. Only the
@@ -163,10 +155,6 @@ extern void func_800496A4(s32, s32);
 extern int func_8004C874(s32, s32);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 extern void func_80049668(s32);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
-extern void func_8004989C(s32);
-extern void func_80047634(s32);
-extern void func_80049064(s32, s32, s32, s32);
 extern void func_80047650(s32);
 
 // Storage entry at D_88234900+4: byte 0x66 is the entry's name, halfword 0x72 its
@@ -179,18 +167,18 @@ void func_8822B2D8(void) {
     func_880008B0(210, 257, 332);
     func_800498C4();
     func_800496A4(4, 1);
-    func_80048E30(D_8800687C, 210, 235, (const char *)(D_88234900 + 8), 1);
-    if (*(s8 *)(*(u8 **)(D_88234900 + 4) + 0x66) != 0) {
+    func_80048E30(D_8800687C, 210, 235, (const char *)(((u8 *)D_88234900) + 8), 1);
+    if (*(s8 *)(((u8 *)D_88234900->unk_04) + 0x66) != 0) {
         func_80048E30(D_8800687C, 280, 321,
-                      (const char *)(*(u8 **)(D_88234900 + 4) + 0x66), 1);
+                      (const char *)(((u8 *)D_88234900->unk_04) + 0x66), 1);
         func_80048E30(D_8800687C, 365, 321, (const char *)func_8004C874(13, 9), 1);
         func_80049668(0);
         func_800495F8(400, 321, 0, D_882344F0,
-                      *(u16 *)(*(u8 **)(D_88234900 + 4) + 0x72));
+                      *(u16 *)(((u8 *)D_88234900->unk_04) + 0x72));
         func_800496A4(8, 1);
         func_8004989C(26);
         func_80047634(1);
-        func_80049064(376, 267, 1, (s32)*(u8 **)(D_88234900 + 4));
+        func_80049064(376, 267, 1, (s32)((u8 *)D_88234900->unk_04));
         func_80047650(1);
     }
 }
@@ -201,17 +189,17 @@ s32 func_8004C8A0(void *, s32, s32, s32);
 s32 func_800635E0(u8);
 s32 func_88004804(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 s32 func_8820137C(s32);
-extern volatile unsigned char D_8800ED50;
-extern s32 D_882345F4;
+
+
 
 void func_8822B43C(u8 arg0)
 {
   D_88234900 = Util_Malloc(0x48);
   *((s32 *) (((u8 *) D_88234900) + 4)) = func_8820137C(D_882345F4);
   func_8004C54C(0x18, func_800635E0(arg0));
-  func_8004C8A0(D_88234900 + 8, 0x40, 0x25, 0x75);
-  *((void **) (((u8 *) D_88234900) + 0)) = (void *) ((func_88004804(0, 3, 0xC7, 0xE0, 0, 1, 0xDC, 0xDC, 0xB4, &func_8822B284, &func_8822B2D8, &func_8822B240, &func_8822B24C, 2, 0) * 0x4C) + (&D_8800ED50));
-  *((s16 *) (((u8 *) (*((void **) (((u8 *) D_88234900) + 0)))) + 0x10)) = 0x165;
-  *((s16 *) (((u8 *) (*((void **) (((u8 *) D_88234900) + 0)))) + 0x12)) = 0x81;
+  func_8004C8A0(((u8 *)D_88234900) + 8, 0x40, 0x25, 0x75);
+  D_88234900->unk_00 = (void *) ((func_88004804(0, 3, 0xC7, 0xE0, 0, 1, 0xDC, 0xDC, 0xB4, &func_8822B284, &func_8822B2D8, &func_8822B240, &func_8822B24C, 2, 0) * 0x4C) + ((u8 *)&D_8800ED50));
+  *((s16 *) (((u8 *) (D_88234900->unk_00)) + 0x10)) = 0x165;
+  *((s16 *) (((u8 *) (D_88234900->unk_00)) + 0x12)) = 0x81;
   D_880068B4 = 0;
 }

@@ -1,14 +1,17 @@
 #include "global.h"
 #include <stdarg.h>
 #include "47580.h"
+#include "3280.h"
+#include "44E70.h"
+#include "C180.h"
+#include "35D40.h"
+#include "3E40.h"
+#include "4420.h"
+#include "4CC20.h"
 
 
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
-extern u8 *func_800042C0(u8 *, u8 *, s32, s32);
 extern void _bcopy(const void *, void *, s32);
 extern u32 D_437670;
-extern u8 *D_80126F50;
 
 /* Byte-array view of the variable-sized ROM image, including its header. */
 u8 *func_80046980(void) {
@@ -72,7 +75,6 @@ void func_80046B14(u8 *arg0) {
     }
 }
 
-extern s32 func_80047104(s32);
 s32 func_80046B2C(u8 *state, s32 mode, s32 font) {
     s32 result;
     s32 index;
@@ -104,17 +106,16 @@ s32 func_80046BB4(u8 *arg0, s32 arg1, u8 *arg2) {
         }
     }
     if (result) {
-        *(struct PackedWord *)((u8 *)arg0 + (arg0[0x7C] << 2) + 0x54) = *(struct PackedWord *)arg2;
+        *(struct PackedWord *)&((struct FontHeightState *)arg0)->unk_54[arg0[0x7C]] = *(struct PackedWord *)arg2;
     }
     return result;
 }
 
-extern Gfx * D_800D0510;
 void func_80046C18(u8 *arg0) {
     struct { u8 r, g, b, a; } color;
     if (arg0[0x7C] > 0) {
         arg0[0x7C]--;
-        *(u32 *)&color = ((u32 *)(arg0 + 0x54))[arg0[0x7C]];
+        *(u32 *)&color = ((struct FontHeightState *)arg0)->unk_54[arg0[0x7C]];
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++, color.r, color.g, color.b, color.a);
     }
@@ -129,7 +130,7 @@ s32 func_80046CA8(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a) {
         color.g = g;
         color.b = b;
         color.a = a;
-        if (*(u32 *)&color != ((u32 *)(state + 0x54))[state[0x7C]]) {
+        if (*(u32 *)&color != ((struct FontHeightState *)state)->unk_54[state[0x7C]]) {
             result = func_80046BB4(state, mode, (u8 *)&color);
             if (result != 0) {
                 gDPPipeSync(D_800D0510++);
@@ -157,17 +158,16 @@ s32 func_80046D70(u8 *arg0, s32 arg1, u8 *arg2) {
         }
     }
     if (result) {
-        *(struct PackedWord *)((u8 *)arg0 + (arg0[0x7D] << 2) + 0x64) = *(struct PackedWord *)arg2;
+        *(struct PackedWord *)&((struct FontHeightState *)arg0)->unk_64[arg0[0x7D]] = *(struct PackedWord *)arg2;
     }
     return result;
 }
 
-extern Gfx * D_800D0510;
 void func_80046DD4(u8 *arg0) {
     struct { u8 r, g, b, a; } color;
     if (arg0[0x7D] > 0) {
         arg0[0x7D]--;
-        *(u32 *)&color = ((u32 *)(arg0 + 0x64))[arg0[0x7D]];
+        *(u32 *)&color = ((struct FontHeightState *)arg0)->unk_64[arg0[0x7D]];
         gDPPipeSync(D_800D0510++);
         gDPSetPrimColor(D_800D0510++, 0, 0, color.r, color.g, color.b, color.a);
     }
@@ -182,7 +182,7 @@ s32 func_80046E64(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a) {
         color.g = g;
         color.b = b;
         color.a = a;
-        if (*(u32 *)&color != ((u32 *)(state + 0x64))[state[0x7D]]) {
+        if (*(u32 *)&color != ((struct FontHeightState *)state)->unk_64[state[0x7D]]) {
             result = func_80046D70(state, mode, (u8 *)&color);
             if (result != 0) {
                 gDPPipeSync(D_800D0510++);
@@ -231,7 +231,6 @@ done:
     return result;
 }
 
-extern s32 func_80047058(u16);
 s32 func_800470B8(u16 arg0) {
     s32 result;
     if (D_80126F58[0] == 0) {
@@ -296,22 +295,19 @@ s32 func_80047158(s32 arg0) {
 
 extern void *memcpy(void *, const void *, s32); void *func_800471B4(void *dest, const void *src, s32 size) { return (u8 *)memcpy(dest, src, size) + size; }
 
-extern u16 D_80094FB4;
-extern s32 func_8003514C(void);
 s32 func_800471D8(u8 *font, s32 unused, u16 glyph) {
     s32 index;
     s32 width;
 
     index = func_800470B8(glyph);
     /* The font record stores its byte-width table pointer at +4. */
-    width = *(u8 *)(index + *(s32 *)(font + 4));
+    width = ((struct FontHeightRecord *)font)->data[index];
     if (func_8003514C() == 0 && (D_80094FB4 & 1)) {
-        width = *(s16 *)(font + 2);
+        width = ((struct FontHeightRecord *)font)->height;
     }
     return width;
 }
 
-extern s32 func_80047104(s32);
 s32 func_80047244(u8 *state, s32 font) {
     s32 index;
     struct FontHeightRecord *record;
@@ -329,8 +325,6 @@ s32 func_80047244(u8 *state, s32 font) {
     return result;
 }
 
-extern u8 *D_80126F50;
-extern s32 func_80047244(u8 *, s32);
 s32 func_800472B8(s32 arg0) {
     return func_80047244(D_80126F50, arg0);
 }
@@ -385,19 +379,13 @@ void func_80047348(s32 arg0, s32 arg1) {
     D_80126F50 = 0;
 }
 
-void Font_FreeSetAsset(s32 arg0, s32 arg1)
-{
-  s32 temp_v1;
-  ;
-  if (D_80126F50 != 0)
-  {
-    *((s32 *) (((u8 *) (D_80126F50 + ((arg1 * 6) * 2))) + 4)) = 0;
-    *((s32 *) (((u8 *) (D_80126F50 + ((arg1 * 6) * 2))) + 8)) = 0;
-  }
+void Font_FreeSetAsset(s32 arg0, s32 arg1) {
+    if (D_80126F50 != 0) {
+        ((struct FontHeightState *)D_80126F50)->fonts[arg1].data = NULL;
+        ((struct FontHeightState *)D_80126F50)->fonts[arg1].unk08 = 0;
+    }
 }
 
-extern u8 *func_80047558(s32, s32);
-extern u8 *main_pool_set_func(u8 *, s32, s32);
 void func_80047398(s32 font, s32 width, s32 height) {
     s32 index;
     struct FontHeightRecord *record;
@@ -406,7 +394,7 @@ void func_80047398(s32 font, s32 width, s32 height) {
     index = func_80047104(font);
     record = &((struct FontHeightState *)D_80126F50)->fonts[index];
     if (record->data == NULL) {
-        data = func_80047558(*(s32 *)(D_80126F50 + 0x48), font);
+        data = func_80047558((s32)((struct FontHeightState *)D_80126F50)->unk_48, font);
         record->unk00 = width;
         record->height = height;
         record->data = data;
@@ -416,8 +404,6 @@ void func_80047398(s32 font, s32 width, s32 height) {
     }
 }
 
-extern void func_80047398(s32, s32, s32);
-extern u8 * D_80126F50;
 void func_80047444(s32 arg0) {
     if (D_80126F50 != NULL) {
         if (arg0 & 0x20) {
@@ -447,7 +433,6 @@ void *func_80047524(void) {
     return BinArchive_Open(&D_437750, &D_446E30, 1, 1);
 }
 
-extern void *func_80004B4C(s32, s32);
 s32 func_80047104(s32);
 
 u8 *func_80047558(s32 arg0, s32 arg1) {
@@ -455,13 +440,12 @@ u8 *func_80047558(s32 arg0, s32 arg1) {
 }
 
 extern void _bzero(void *, s32);
-extern s32 main_pool_alloc_with_func(s32, s32, s32, s32);
 u8 *func_80047588(s32 flags, s32 side) {
     D_80126F50 = (u8 *)main_pool_alloc_with_func(0x80, side, 0x50524E54, (s32)func_80047348);
     if (D_80126F50 != NULL) {
         _bzero(D_80126F50, 0x80);
         func_80047670();
-        *(void **)(D_80126F50 + 0x48) = func_80047524();
+        ((struct FontHeightState *)D_80126F50)->unk_48 = func_80047524();
         func_80047444(flags);
         D_80094FB4 = 0;
     }
@@ -470,7 +454,6 @@ u8 *func_80047588(s32 flags, s32 side) {
 
 extern u8 *D_80126F50; void func_80047610(void) { main_pool_try_free(D_80126F50); }
 
-extern u16 D_80094FB4;
 void func_80047634(u16 arg0) { D_80094FB4 |= arg0; }
 
 extern u16 D_80094FB4; void func_80047650(u16 arg0) { D_80094FB4 &= ~arg0; }
@@ -491,30 +474,33 @@ void func_800476A0(u8 *arg0, s32 arg1) {
     }
 }
 
-s32 func_800476FC(s32 arg0, s32 arg1) { s32 result = 0; if (arg1 > 0 && arg1 < 0x100 && D_80126F50 != NULL) { *(s32 *)(D_80126F50 + 0x50) = arg0; D_80126F50[0x7F] = arg1; result = 1; } return result; }
-
-s32 func_80047738(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
-{
-  s32 temp_a0;
-  s32 var_v1;
-  void *temp_v0;
-  var_v1 = 0;
-  if (D_80126F50 != 0)
-  {
-    temp_a0 = *((s32 *) (((u8 *) D_80126F50) + 0x50));
-    if (temp_a0 != 0)
-    {
-      temp_v0 = temp_a0 + (arg0 * 0x10);
-      if (arg0 < ((s32) (*((u8 *) (((u8 *) D_80126F50) + 0x7F)))))
-      {
-        *((s32 *) (((u8 *) (temp_a0 + (arg0 * 0x10))) + 4)) = arg1;
-        *((s32 *) (((u8 *) temp_v0) + 8)) = arg2;
-        *((s32 *) (((u8 *) (temp_a0 + (arg0 * 0x10))) + 0xC)) = arg3;
-        var_v1 = 1;
-      }
+s32 func_800476FC(s32 arg0, s32 arg1) {
+    s32 result = 0;
+    if (arg1 > 0 && arg1 < 0x100 && D_80126F50 != NULL) {
+        ((struct FontHeightState *)D_80126F50)->unk_50 = (struct FontItemGroup *)arg0;
+        D_80126F50[0x7F] = arg1;
+        result = 1;
     }
-  }
-  return var_v1;
+    return result;
+}
+
+s32 func_80047738(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    struct FontItemGroup *groups;
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (D_80126F50 != NULL) {
+        groups = ((struct FontHeightState *)D_80126F50)->unk_50;
+        if (groups != NULL) {
+            if (arg0 < (s32)((struct FontHeightState *)D_80126F50)->attributes[7]) {
+                groups[arg0].asset = (u16 *)arg1;
+                groups[arg0].unk_08 = (void (*)(void *, void *))arg2;
+                groups[arg0].unk_0C = arg3;
+                var_v1 = 1;
+            }
+        }
+    }
+    return var_v1;
 }
 
 s32 func_80047790(s32 arg0) {
@@ -556,7 +542,6 @@ u8 *func_800477C4(u8 *dest, u8 *input) {
     return cursor;
 }
 
-extern s32 HAL_Strcmp(const s8 *, const s8 *);
 s32 func_80047864(const s8 * arg0) {
     s32 result = 25;
     if (HAL_Strcmp(arg0, "FONT") == 0) {
@@ -638,7 +623,6 @@ s32 func_80047864(const s8 * arg0) {
 }
 
 
-extern s32 HAL_Strcmp(const s8 *, const s8 *);
 
 s32 func_80047B4C(const s8 *arg0) {
     s32 result = -1;
@@ -679,8 +663,6 @@ s32 func_80047BD4(u8 *arg0) {
     return total;
 }
 
-extern s32 func_80047158(s32);
-extern s32 func_80046B2C(u8 *, s32, s32);
 void func_80047D24(u8 *arg0, u8 *arg1) {
     u8 buffer[32];
     s32 mode;
@@ -705,7 +687,6 @@ void func_80047D24(u8 *arg0, u8 *arg1) {
     }
 }
 
-extern s32 func_80046CA8(u8 *, s32, s32, s32, s32, s32);
 
 void func_80047DC4(u8 *arg0, u8 *arg1) {
     u8 buffer[0x20];
@@ -739,7 +720,6 @@ void func_80047DC4(u8 *arg0, u8 *arg1) {
     }
 }
 
-extern s32 func_80046E64(u8 *, s32, s32, s32, s32, s32);
 void func_80047EC4(u8 *arg0, u8 *arg1) {
     u8 buffer[0x20];
     s32 type;
@@ -764,7 +744,7 @@ void func_80047EC4(u8 *arg0, u8 *arg1) {
             arg1 = func_800477C4(buffer, arg1);
             alpha = func_80047BD4(buffer);
             if (func_80046E64(arg0, type, red, green, blue, alpha)) {
-                current = ((u32 *)(arg0 + 0x54))[arg0[0x7C]];
+                current = ((struct FontHeightState *)arg0)->unk_54[arg0[0x7C]];
                 color[0] = red;
                 color[1] = green;
                 color[2] = blue;
@@ -784,7 +764,6 @@ void func_80047EC4(u8 *arg0, u8 *arg1) {
     }
 }
 
-extern void *Util_Malloc(s32);
 extern void _bzero(void *, s32);
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
@@ -797,8 +776,8 @@ void func_8004803C(u8 *state, u8 *input, s32 *x, s32 y, s32 append) {
     struct FontQueuedItem **link;
     func_800477C4(buffer, input);
     index = func_80047BD4(buffer);
-    if (state != NULL && x != NULL && *(struct FontItemGroup **)(state + 0x50) != NULL && index < state[0x7F]) {
-        group = &(*(struct FontItemGroup **)(state + 0x50))[index];
+    if (state != NULL && x != NULL && ((struct FontHeightState *)state)->unk_50 != NULL && index < state[0x7F]) {
+        group = &((struct FontHeightState *)state)->unk_50[index];
         asset = group->asset;
         if (asset != NULL) {
             if (append != 0) {
@@ -820,13 +799,10 @@ void func_8004803C(u8 *state, u8 *input, s32 *x, s32 y, s32 append) {
     }
 }
 
-extern void func_80046F2C(u8 *, s32);
 void func_80048188(u8 *arg0, u8 *arg1) { u8 temp[0x20]; func_800477C4(temp, arg1); func_80046F2C(arg0, func_80047BD4(temp)); }
 
-extern s32 func_8003514C(void);
 s32 func_800481C0(u8 *arg0, s32 value) { if (func_8003514C() != 0) value = 0; arg0[0x78] = value; return 1; }
 
-extern s32 func_800481C0(u8 *, s32);
 s32 func_800481FC(u8 *arg0, u8 *arg1) { u8 temp[0x20]; func_800477C4(temp, arg1); return func_800481C0(arg0, func_80047BD4(temp)); }
 
 void func_80048234(u8 *text) {
@@ -1031,7 +1007,6 @@ u8 *func_80048390(u8 *state, u8 *input, s32 *x, s32 y, s32 draw) {
     return input;
 }
 
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 s32 func_80048830(u8 *state, s32 x, s32 y, s32 character, s32 draw) {
     s32 index;
     struct FontHeightRecord *record;
@@ -1071,8 +1046,8 @@ s32 func_80048830(u8 *state, s32 x, s32 y, s32 character, s32 draw) {
                 );
             }
         }
-        if (*(s32 *)(state + 0x4C) != (0, record->unk08 + offset)) {
-            *(s32 *)(state + 0x4C) = record->unk08 + offset;
+        if (((struct FontHeightState *)state)->unk_4C != (0, record->unk08 + offset)) {
+            ((struct FontHeightState *)state)->unk_4C = record->unk08 + offset;
             gDPLoadTextureBlock(
                 D_800D0510++,
                 record->unk08 + offset,
@@ -1111,8 +1086,6 @@ s32 func_80048830(u8 *state, s32 x, s32 y, s32 character, s32 draw) {
     return x;
 }
 
-extern u8 *func_80048390(u8 *, u8 *, s32 *, s32, s32);
-extern s32 func_80048830(u8 *, s32, s32, s32, s32);
 s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw) {
     s32 maximum;
     s32 character;
@@ -1188,8 +1161,6 @@ void func_80049064(s32 x, s32 y, s32 mode, const char *text) {
     func_80048E30(state, x, y, text, 1);
 }
 
-extern void *Util_Malloc(s32);
-extern void Util_Free(void *);
 extern s32 _Printf(void *(*)(void *, const void *, s32), void *, const char *, va_list);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 s32 func_80049148(s32 font, s32 flags, const char *format, ...) {
@@ -1236,8 +1207,6 @@ s32 func_80049148(s32 font, s32 flags, const char *format, ...) {
     return work.width;
 }
 
-extern void *Util_Malloc(s32);
-extern void Util_Free(void *);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 s32 func_80049290(s32 font, s32 flags, const char *text) {
     u8 *state;
@@ -1357,7 +1326,6 @@ void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...) {
     }
 }
 
-extern s32 func_80048830(u8 *, s32, s32, s32, s32);
 
 void func_80049628(s32 arg0, s32 arg1, s32 arg2) {
     func_80048830(D_80126F50, arg0, arg1, arg2, 1);
@@ -1365,11 +1333,9 @@ void func_80049628(s32 arg0, s32 arg1, s32 arg2) {
 
 s32 func_80049668(s32 value) { s32 result=0; if (D_80126F50 != NULL) result=func_800481C0(D_80126F50,value); return result; }
 
-extern void func_800496D8(s32, s32);
 extern s32 func_80049668(s32);
 void func_800496A4(s32 a0, s32 a1) { func_800496D8(0, a0); func_80049668(a1); }
 
-extern s32 func_80046B2C(u8 *, s32, s32);
 
 void func_800496D8(s32 arg0, s32 arg1) {
     func_80046B2C(D_80126F50, arg0, arg1);
@@ -1390,7 +1356,6 @@ void func_800497E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_80049828(0, arg0, arg1, arg2, arg3);
 }
 
-extern s32 func_80046E64(u8 *, s32, s32, s32, s32, s32);
 void func_80049828(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     func_80046E64(D_80126F50, arg0, arg1, arg2, arg3, arg4);
 }
@@ -1404,7 +1369,6 @@ void func_8004989C(s32 arg0) {
 void func_800498C4(void) {
     s32 color;
     s32 i;
-    s32 offset;
     u8 flags;
 
     flags = D_80126F50[0x7A];
@@ -1413,7 +1377,7 @@ void func_800498C4(void) {
         func_80047670();
     }
     D_80126F50[0x79] = 0x28;
-    *(s32 *)(D_80126F50 + 0x4C) = 0;
+    ((struct FontHeightState *)D_80126F50)->unk_4C = 0;
     D_80126F50[0x7B] = 0;
     func_80046AC0(D_80126F50, 0, D_80126F50[0x7E]);
     D_80126F50[0x7C] = 0;
@@ -1422,44 +1386,38 @@ void func_800498C4(void) {
     D_80126F50[0x7D] = 0;
     color = -1;
     func_80046D70(D_80126F50, 0, (u8 *)&color);
-    if (*(u8 **)(D_80126F50 + 0x50) != NULL) {
-        for (i = 0, offset = 0; i < D_80126F50[0x7F]; i++, offset += 0x10) {
-            *(s32 *)(*(u8 **)(D_80126F50 + 0x50) + offset) = 0;
+    if (((struct FontHeightState *)D_80126F50)->unk_50 != NULL) {
+        for (i = 0; i < D_80126F50[0x7F]; i++) {
+            ((struct FontHeightState *)D_80126F50)->unk_50[i].head = NULL;
         }
     }
     gSPDisplayList(D_800D0510++, D_80094FB8);
 }
 
-extern u8 D_80094E38[];
-extern void Util_Free(void *);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
-extern Gfx * D_800D0510;
-extern u8 * D_80126F50;
 void func_800499EC(void) {
     s32 i;
-    s32 offset;
-    u8 *group;
-    u8 **link;
-    u8 *node;
-    void (*callback)(u8 *, u8 *);
+    struct FontItemGroup *group;
+    struct FontQueuedItem **link;
+    struct FontQueuedItem *node;
+    void (*callback)(void *, void *);
 
-    if (*(u8 **)(D_80126F50 + 0x50) != NULL) {
+    if (((struct FontHeightState *)D_80126F50)->unk_50 != NULL) {
         gSPDisplayList(D_800D0510++, D_80094E38);
-        for (i = 0, offset = 0; i < D_80126F50[0x7F]; i++, offset += 0x10) {
-            group = *(u8 **)(D_80126F50 + 0x50) + offset;
-            link = (u8 **)group;
+        for (i = 0; i < D_80126F50[0x7F]; i++) {
+            group = &((struct FontHeightState *)D_80126F50)->unk_50[i];
+            link = &group->head;
             while (*link != NULL) {
                 node = *link;
-                if (*(u16 *)(node + 4) & 1) {
-                    callback = *(void (**)(u8 *, u8 *))(group + 8);
+                if (node->flags & 1) {
+                    callback = group->unk_08;
                     if (callback != NULL) {
                         callback(group, node);
                     }
-                    if (*(u16 *)(node + 4) & 2) {
-                        func_8004D19C(*(s16 *)node, *(s16 *)(node + 2), *(s32 *)(group + 4), 0, 0);
+                    if (node->flags & 2) {
+                        func_8004D19C(node->x, node->y, (s32)group->asset, 0, 0);
                     }
                 }
-                link = (u8 **)(*link + 8);
+                link = &(*link)->next;
                 Util_Free(node);
             }
         }
@@ -1467,15 +1425,14 @@ void func_800499EC(void) {
     gSPDisplayList(D_800D0510++, D_80095000);
 }
 
-extern u8 *D_80126F50; extern Gfx *D_800D0510; extern u8 D_80095018[];
+extern u8 *D_80126F50; extern u8 D_80095018[];
 void Font_EnableTwoCycleTexturing(void) {
     D_80126F50[0x7A] |= 1;
     D_80126F50[0x7A] &= 0xFFFD;
     gSPDisplayList(D_800D0510++, D_80095018);
 }
 
-extern u8 D_80095040[]; extern Gfx *D_800D0510;
-void Font_DisableTwoCycleTexturing(void) { D_80126F50[0x7A] &= 0xFFFC; gSPDisplayList(D_800D0510++, D_80095040); }
+extern u8 D_80095040[]; void Font_DisableTwoCycleTexturing(void) { D_80126F50[0x7A] &= 0xFFFC; gSPDisplayList(D_800D0510++, D_80095040); }
 
 void func_80049BDC(void) {
     s32 color;
@@ -1486,10 +1443,8 @@ void func_80049BDC(void) {
     gSPDisplayList(D_800D0510++, D_80095068);
 }
 
-extern Gfx *D_800D0510;
 void Font_EndTexturedTextRendering(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (u32)D_80095098; }
 
-extern u8 *func_80048390(u8 *, u8 *, s32 *, s32, s32);
 void func_80049C70(s32 *first, s32 *second, u8 *text) {
     u8 *cursor;
     s32 character;

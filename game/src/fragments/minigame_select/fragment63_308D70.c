@@ -1,11 +1,23 @@
 #include "global.h"
 #include "fragment63.h"
+#include "4CC20.h"
+#include "3280.h"
+#include "3A00.h"
+#include "3FBE0.h"
+#include "36300.h"
+#include "7A50.h"
+#include "40600.h"
+#include "audio_cue_dispatch.h"
+#include "8470.h"
+#include "fragment64_shared.h"
+#include "geo.h"
+#include "controller.h"
 
 s32 func_87E05400(u32 arg0) {
     s32 var_v1;
     void *temp_v0;
 
-    temp_v0 = (*(void **)((u8 *)(D_87E1EB90) + (0x158)));
+    temp_v0 = (D_87E1EB90->unk_158);
     var_v1 = (*(s32 *)((u8 *)(temp_v0) + (0x98))) == 0;
     if ((arg0 >= 2U) && (var_v1 == 0) && ((u32) (*(u32 *)((u8 *)(temp_v0) + (0x80))) >= (u32) ((u32) (*(u32 *)((u8 *)(temp_v0) + (0x84))) / arg0))) {
         var_v1 = 1;
@@ -28,7 +40,7 @@ extern void func_87F0B1A4(s32, void *, f32, f32, f32, s32, s32);
 void func_87E05458(void *arg0) {
     u8 *root;
 
-    root = *(u8 **)((u8 *)D_87E1EB90 + 0x158);
+    root = ((u8 *)D_87E1EB90->unk_158);
     if (*(u8 **)(root + 8) == NULL) {
         *(Vec3f *)(*(u8 **)(root + 4) + 0x48) = *(Vec3f *)((u8 *)arg0 + 0x48);
         *(f32 *)(*(u8 **)(root + 4) + 0x48) += -10.0f;
@@ -43,19 +55,17 @@ void func_87E05458(void *arg0) {
                       *(f32 *)((u8 *)arg0 + 0x50),
                       7, 0);
     }
-    if (*(s32 *)((u8 *)D_87E1EB90 + 0x174) == 1) {
-        *(u8 *)(*(u8 **)(*(u8 **)((u8 *)D_87E1EB90 + 0x158) + 4) + 0x25) |= 1;
-        *(u8 *)(*(u8 **)(*(u8 **)((u8 *)D_87E1EB90 + 0x158) + 0xA0) + 0x25) |= 1;
+    if (D_87E1EB90->unk_174 == 1) {
+        *(u8 *)(*(u8 **)(((u8 *)D_87E1EB90->unk_158) + 4) + 0x25) |= 1;
+        *(u8 *)(*(u8 **)(((u8 *)D_87E1EB90->unk_158) + 0xA0) + 0x25) |= 1;
     } else {
-        *(u8 *)(*(u8 **)(*(u8 **)((u8 *)D_87E1EB90 + 0x158) + 4) + 0x25) &= ~1;
-        *(u8 *)(*(u8 **)(*(u8 **)((u8 *)D_87E1EB90 + 0x158) + 0xA0) + 0x25) &= ~1;
+        *(u8 *)(*(u8 **)(((u8 *)D_87E1EB90->unk_158) + 4) + 0x25) &= ~1;
+        *(u8 *)(*(u8 **)(((u8 *)D_87E1EB90->unk_158) + 0xA0) + 0x25) &= ~1;
     }
 }
 /* mkdraft:func_87E05458 end */
 
-extern f32 D_80087E50[];
 #define SINS_87E055B0(x) D_80087E50[(u16)(x) >> 4]
-extern void *D_87F119DC;
 extern s32 func_87F0B4AC(void *, f32 *, f32 *, s16 *);
 #define ROUND_87E055B0(x) ((x) >= 0.0f ? (s32)((x) + 0.5f) : (s32)((x) - 0.5f))
 #define DEG_87E055B0(d) ROUND_87E055B0((d) * 182.04167f)
@@ -84,17 +94,15 @@ void func_87E055B0(void) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern void *D_8009491C;
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState();
 void func_87E05874(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
 
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
         gSPSegment(D_800D0510++, 0xF,
@@ -104,17 +112,15 @@ void func_87E05874(s32 arg0, s32 arg1) {
     }
 }
 
-extern void *D_87F119DC;
-
 void func_87E05944(void) {
     s32 temp_t0;
     s32 var_a0;
     u8 *var_v1;
 
-    temp_t0 = *(s32 *)((u8 *)D_87F119DC + 0x20);
+    temp_t0 = ((s32)D_87F119DC->unk_20);
     var_v1 = (u8 *)temp_t0 + 0x90;
     for (var_a0 = 0; var_a0 != 0xC; var_a0 += 1, var_v1 += 8) {
-        if (var_a0 == *(s32 *)((u8 *)D_87E1EB90 + 8)) {
+        if (var_a0 == D_87E1EB90->unk_08) {
             if (*(u8 *)(var_v1 + 4) >= 0xE7) {
                 *(u8 *)(var_v1 + 4) = 0xFF;
             } else {
@@ -128,19 +134,16 @@ void func_87E05944(void) {
             }
         }
     }
-    func_87F0B4AC((u8 *)temp_t0 + 8, (f32 *)((u8 *)D_87F119DC + 0x48),
-                  (f32 *)((u8 *)D_87F119DC + 0x54), (s16 *)((u8 *)D_87F119DC + 0x42));
+    func_87F0B4AC((u8 *)temp_t0 + 8, (f32 *)&D_87F119DC->unk_48, (f32 *)&D_87F119DC->unk_54, (s16 *)&D_87F119DC->unk_42);
 }
-extern Gfx *D_800D0510;
-extern void *D_8009491C;
 extern void GeoRender_ApplyMaterialState();
 void func_87E059F4(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
     void *temp_a0;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         temp_a0 = *(void **)((u8 *)temp_v0 + 0x20);
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
@@ -163,7 +166,7 @@ void func_87E05AB0(void) {
 
     object = *(u8 **)((u8 *)D_87F119DC + 0x20);
     func_87F0B4AC(object, (f32 *)((u8 *)D_87F119DC + 0x48), (f32 *)((u8 *)D_87F119DC + 0x54), (s16 *)((u8 *)D_87F119DC + 0x42));
-    if (*(s32 *)((u8 *)D_87E1EB90 + 8) == *(s8 *)(object + 0x98)) {
+    if (D_87E1EB90->unk_08 == *(s8 *)(object + 0x98)) {
         if (*(u8 *)((u8 *)D_87F119DC + 0x60) < 230) {
             *(u8 *)((u8 *)D_87F119DC + 0x60) += 25;
         } else {
@@ -188,17 +191,15 @@ void func_87E05AB0(void) {
 /* mkdraft:func_87E05AB0 end */
 
 /* mkdraft:func_87E05BF0 begin */
-extern Gfx *D_800D0510;
-extern void *D_8009491C;
 extern void func_8003CD84(void);
 
 void func_87E05BF0(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     Func87E0375CColor *temp_a0;
     void *temp_a1;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_a0 = *(Func87E0375CColor **)(context + 0x14);
+        context = D_8009491C;
+        temp_a0 = context->unk_000.unk_14;
         temp_a1 = *(void **)((u8 *)temp_a0 + 0x20);
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0x50FFFF, -0xDC8);
@@ -214,7 +215,6 @@ void func_87E05BF0(s32 arg0, s32 arg1) {
 extern Func80041FA0State D_87E1A174;
 extern void func_80041FA0(s32, u16, Func80041FA0State);
 extern void func_800428F8(s32);
-extern void func_8003F114(void *, s32, s32, s32);
 extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
 extern void func_8003F3BC(s32, s32);
 void func_87E05CE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -226,19 +226,17 @@ void func_87E05CE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     func_8003F3BC(arg2, arg4);
 }
 
-extern void func_8003F1DC(void *);
-extern u32 func_8003570C(void);
 extern s32 func_8003F2C4(s32, void *, s32);
 void func_87E05D74(void) {
     u8 *obj;
     u8 *entry;
     s32 r;
 
-    obj = *(u8 **)((u8 *)D_87F119DC + 0x20);
-    func_87F0B4AC(obj + 8, (f32 *)((u8 *)D_87F119DC + 0x48), (f32 *)((u8 *)D_87F119DC + 0x54), (s16 *)((u8 *)D_87F119DC + 0x42));
+    obj = ((u8 *)D_87F119DC->unk_20);
+    func_87F0B4AC(obj + 8, (f32 *)&D_87F119DC->unk_48, (f32 *)&D_87F119DC->unk_54, (s16 *)&D_87F119DC->unk_42);
     if (*(s32 *)obj == *(s32 *)((u8 *)D_87E1EB90 + 8)) {
         entry = D_87E19F64[*(s32 *)obj][*(s32 *)(obj + 4)];
-        if (*(u8 *)((u8 *)D_87F119DC + 0x25) & 1) {
+        if (D_87F119DC->unk_25 & 1) {
             if (*(s32 *)((u8 *)D_87E1EB90 + 4) == 2) {
                 ModelAnim_SetSpeed((u8 *)D_87F119DC + 0x24, 0x20000);
             }
@@ -254,7 +252,7 @@ void func_87E05D74(void) {
                 }
             }
             // The redundant second 0x7C test is in the retail branch sequence.
-            if ((*(s32 *)((u8 *)D_87F119DC + 0x7C) == 0) || ((*(s32 *)((u8 *)D_87F119DC + 0x7C) != 0) && ModelAnim_IsEventTrackDone((u8 *)D_87F119DC + 0x24))) {
+            if ((D_87F119DC->unk_7C == 0) || ((D_87F119DC->unk_7C != 0) && ModelAnim_IsEventTrackDone((u8 *)D_87F119DC + 0x24))) {
                 if ((f32)func_8003570C() / 4294967296.0f < (f64)0.05f) {
                     func_8003F3BC((s32)((u8 *)D_87F119DC + 0x24), -1);
                     func_8003F3BC((s32)((u8 *)D_87F119DC + 0x24), *(s32 *)(entry + 0x28));
@@ -282,11 +280,9 @@ void func_87E05D74(void) {
 }
 
 extern void func_87F0252C(u8 *, s32, s32, s32);
-extern u8 D_80126420;
+
 void func_87F024CC(void);
-s32 main_pool_alloc(s32 arg0, s32 arg1);
 void func_87F024CC(void);
-s32 main_pool_alloc(s32 arg0, s32 arg1);
 void func_87E06068(s32 arg0) {
     func_87F024CC();
     func_87F0252C(&D_87E1B9C0, arg0 + 0x18, main_pool_alloc(0x141C, 0), 0xD);
@@ -294,11 +290,8 @@ void func_87E06068(s32 arg0) {
     func_87F0252C(&D_87E1B9D8, arg0 + 0x40, main_pool_alloc(0x318, 0), 2);
 }
 
-extern void func_8003F1DC(void *);
-extern void func_8003F114(void *, s32, s32, s32);
 extern void *func_87F025B8(void *, void *);
 extern void func_87F0AFD0(void *, void *, void *, void *);
-extern s32 func_8004C990(s32, s32);
 
 void func_87E06100(void *arg0) {
     f32 temp_fs0;
@@ -449,13 +442,9 @@ void func_87E06290(u8 *arg0) {
     func_87E06100(arg0);
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 extern void func_80007328(Gfx **, void *);
 extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
 extern void func_87F0BD48(u8 *);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
 
 // FAKE: K&R implicit-int parameter; the natural ANSI form fails to build because the already-matched caller func_87E079FC calls it with no arguments.
 
@@ -485,12 +474,6 @@ u32 func_87E067F0(s32 arg0, s32 arg1) {
     return D_87E19B4C[arg0];
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern void GfxImage_SetRenderTarget(Gfx **, s32);
-extern void GfxImage_FillCurrent(Gfx **, u16);
-extern s32 func_8004C990(s32, s32);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
 void func_87E06808(s32 arg0) {
     u8 *var_s1;
     s32 var_s2;
@@ -505,7 +488,6 @@ void func_87E06808(s32 arg0) {
     }
 }
 
-extern void func_8004C8C0(s32);
 void func_87E06908(s32 arg0) {
     func_8004C8C0(0x18B);
     func_8004C8C0(0x177);
@@ -526,12 +508,8 @@ void func_87E06908(s32 arg0) {
 }
 
 /* mkdraft:func_87E069A4 begin */
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
 extern s32 func_80040E80(s32, void *);
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
-extern s32 func_8004C990(s32, s32);
 extern void func_87F0BD30(u8 *, u16, u16, s32);
 
 void func_87E069A4(u8 *arg0) {
@@ -571,8 +549,6 @@ void func_87E069A4(u8 *arg0) {
 }
 /* mkdraft:func_87E069A4 end */
 
-s32 func_800071A4(s32, s32, s32, s32, s32);
-
 void func_87E06B18(void *arg0) {
     (*(s32 *)((u8 *)(arg0) + (0x5C))) = func_800071A4(0, 2, 0x102, 0x17, 0);
 }
@@ -592,9 +568,6 @@ void func_87E06B54(s32 arg0) {
 }
 
 /* mkdraft:func_87E06BCC begin */
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
 extern s32 func_80040E80(s32, void *);
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
 
@@ -621,13 +594,8 @@ void func_87E06BCC(u8 *arg0) {
 }
 /* mkdraft:func_87E06BCC end */
 
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
-extern s32 process_geo_layout(s32, void *);
 extern s32 func_87F08E3C(s32, s32);
 extern s32 func_87F08DF8(s32, s32, s32, s32);
-extern s32 func_8004C990(s32, s32);
 void func_87E06CB4(void *arg0) {
     s32 state;
 
@@ -648,7 +616,6 @@ void func_87E06CB4(void *arg0) {
 
 void func_87E06D84(u8 *arg0) {}
 
-extern s32 main_pool_push_state(s32);
 extern void func_87F0BD10(void);
 extern void PokeIcon_InitResourceArchives(void);
 extern void func_87E10E64(s32);
@@ -751,7 +718,6 @@ void *arg0;
 
 extern void func_87F0B1A4(s32, void *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(s32, void *, f32, f32, f32, s32, s32);
-extern u32 func_8003570C(void);
 void func_87E07040(s32 arg0, void *arg1, s32 arg2) {
     u8 *temp_s0;
     u32 temp_v0;
@@ -933,8 +899,7 @@ u16 func_87E074BC(u8 *arg0) {
 
 extern s32 func_87E05400(u32);
 extern void func_87E072FC(void *, u16);
-extern void func_800226C0(s32);
-extern u8 D_800CE060[];
+
 
 void func_87E076E0(void *arg0) {
     u8 *table;
@@ -943,7 +908,7 @@ void func_87E076E0(void *arg0) {
 
     table = D_87E19B7C + *(s32 *)((u8 *)arg0 + 8) * 4;
     if ((1 << *(s32 *)((u8 *)arg0 + 0x178)) & *(u8 *)(*(u8 **)((u8 *)arg0 + 0x170) + 0x2182)) {
-        buttons = *(u16 *)(D_800CE060 + *(s32 *)((u8 *)arg0 + 0x178) * 0x28 + 8);
+        buttons = *(u16 *)((u8 *)D_800CE060 + *(s32 *)((u8 *)arg0 + 0x178) * 0x28 + 8);
     } else {
         buttons = func_87E074BC(arg0);
     }
@@ -1034,7 +999,6 @@ s32 func_87E078DC(s32 arg0) {
     return sp20;
 }
 
-extern void BgStage_DrawFrame();
 extern void func_87E0664C();
 extern void func_87E06808(s32);
 
@@ -1075,7 +1039,6 @@ s32 func_87E07A2C(u8 *state) {
     return selection;
 }
 /* mkdraft:func_87E07A2C end */
-extern u32 func_8003570C(void);
 void func_87E07AC4(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0) = 0;
     *(s32 *)(arg0 + 8) = (s32)*(s8 *)((u8 *)*(void **)(arg0 + 0x170) + 0x2183);
@@ -1098,7 +1061,6 @@ void func_87E07AC4(u8 *arg0, s32 arg1) {
 
 extern void func_87F02684(s32);
 extern void func_87E01628(void);
-extern void main_pool_pop_state(s32);
 void func_87E07B74(s32 arg0) {
     func_87F02684(arg0 + 0x18);
     func_87F02684(arg0 + 0x2C);

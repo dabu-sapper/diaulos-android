@@ -1,15 +1,25 @@
 #include "global.h"
 #include "fragment31.h"
+#include "3A00.h"
+#include "44E70.h"
+#include "47580.h"
+#include "517E0.h"
+#include "585D0.h"
+#include "638E0.h"
+#include "63CF0.h"
+#include "641E0.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "fragments/lab_ui_support/fragment37.h"
+#include "3E40.h"
+#include "3280.h"
+#include "36300.h"
+#include "controller.h"
+#include "fragment30_globals.h"
 
 
-extern void Util_Free(s32);
-extern void func_888002DC(void);
-extern void main_pool_pop_state(s32);
-extern void func_8821CE40(s32);
-extern s32 D_88234564;
 
 
-extern unk_D_88234700 *D_88234700;
 
 void func_88207ED0(void) {
     Util_Free(D_88234564);
@@ -55,7 +65,6 @@ s32 func_88207F18(s32 kind, u8 slot) {
 }
 
 extern u8 *func_88201ED0(u8, u8);
-extern s32 func_80001FF0(void);
 extern void func_88001C6C(void *, u16, u8, s16, u8, s16, s16, s16, s16, s16, s32);
 void func_88208010(u8 arg0, u8 arg1, u8 arg2) {
     s16 color;
@@ -72,28 +81,17 @@ void func_88208010(u8 arg0, u8 arg1, u8 arg2) {
                   32, 32, color, 70);
 }
 
-extern unk_D_88234700 *D_88234700;
-extern s32 main_pool_push_state(s32);
-extern void func_88800020(void);
-extern s32 mem_pool_try_init(s32, s32);
-extern void *mem_pool_alloc(void *, s32);
 extern s32 func_8004C4B0(s32);
 extern void func_882011E0(void *);
 extern void func_88A00D0C(void *);
 extern void func_88203744(void *);
-extern void func_88208010(u8, u8, u8);
 extern void Input_SetRepeatController(s32);
-extern s32 D_80087200;
-extern s32 D_882346F0;
-extern s32 D_880068B8;
-extern s32 D_880068B4;
+
+
 extern s32 func_8004C874(s32, s32);
-extern s32 func_80049148(s32, s32, const char *, ...);
 extern s32 func_80049290(s32, s32, const char *);
-extern s32 func_80001FF0(void);
 extern void func_88000288(void *, s16, s16, s16, u8, u8, u8, u8);
 extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
-extern void D_88000E4C(void);
 extern void func_88205EB0(s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, u8, u8, void (*)(void));
 
 #define RAND_OFFSET(k) ((f32)(k) * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)(k) / 60.0f > 0.0f) ? 0.5f : -0.5f))
@@ -182,14 +180,10 @@ void func_882089E4(u8 arg0, s32 arg1) {
 }
 
 
-extern s32 func_80063754();
 extern s32 func_8800005C();
 extern s32 func_880007B0();
-extern s32 func_88201F7C();
 extern s32 func_88203FB4();
 extern s32 func_88207F18(s32, u8);
-extern s32 D_882346F0;
-extern unk_D_88234700 *D_88234700;
 
 
 s32 func_88208B38(u8 *arg0) {
@@ -274,10 +268,8 @@ s32 func_88208B38(u8 *arg0) {
 
 // 8-byte record allocated by func_88208FF0 and published through D_8800EF54.
 
-extern void *Util_Malloc(s32);
-extern void func_800226C0(s32);
 extern s32 func_88207F18(s32, u8);
-extern void *D_8800EF54;
+
 void func_88208FF0(void) {
     unk_func_88208FF0 *record;
 
@@ -293,13 +285,9 @@ void func_88208FF0(void) {
 /* mkdraft:func_8820908C begin */
 extern u8 *func_88201ED0(u8, u8);
 extern s32 func_88207F18(s32, u8);
-extern void func_800226C0(s32);
 extern void func_88001900(void);
-extern void func_88201608(s32);
 extern void func_882017F8(s32, u8 *, s8);
 extern void func_88220AD0(s32, s32);
-extern s32 D_88234660;
-extern s32 D_882346F0;
 
 // Per-round update of the two-slot state in D_88234700; the s16 at +8 selects the
 // branch. Case 2 runs the state-2-only setup (actor from func_88207F18 for the
@@ -352,28 +340,18 @@ void func_8820908C(void) {
 }
 /* mkdraft:func_8820908C end */
 
-extern void func_88206460();
 extern void func_88206508();
 extern void func_882064B4();
 extern void func_8822E290();
-extern void func_8822E8D8();
 extern void func_88002720();
 extern void func_880020CC();
-extern s32 func_88201F0C();
 extern s32 func_88200D04();
 extern void func_88228F30();
 extern void func_882295E4();
 extern void func_88228BCC();
-extern void func_88206430();
-extern void func_88231D30();
-extern void func_88231F24();
-extern void func_882320F0();
-extern s32 func_800532C4();
-extern s32 func_8005CB38();
-extern s8 D_88006868;
-extern u8 D_88006020[];
-extern s32 D_882345F4;
-extern s16 D_8800EF58;
+
+
+
 
 #define DP ((u8 *)D_88234700)
 #define D8(o) (*(u8 *)(DP + (o)))
@@ -717,8 +695,6 @@ end:
 #undef REC
 
 /* mkdraft:func_8820A56C begin */
-extern s32 D_882346F0;
-extern unk_D_88234700 *D_88234700;
 
 // Mode-dependent test of whether arg1 matches the progress recorded for slot
 // arg0. Modes 1 and 3 use records[arg0].unk_10 minus unk_12 and apply to slots
@@ -762,11 +738,6 @@ s32 func_8820A56C(u8 arg0, u8 arg1) {
 /* mkdraft:func_8820A56C end */
 
 extern u8 *func_88201ED0(u8, u8);
-extern Gfx *D_800D0510;
-extern s32 D_882346F0;
-extern unk_D_88234700 *D_88234700;
-
-
 void func_8820A638(u8 arg0, u8 arg1)
 {
   s16 x;
@@ -857,19 +828,15 @@ void func_8820A638(u8 arg0, u8 arg1)
   }
 }
 
-extern s32 D_8800687C;
+
 extern s32 func_80048E30();
-extern void func_80049628(s32 arg0, s32 arg1, s32 arg2);
 extern void func_88000488(s32 *arg0, s32 arg1);
 extern s32 func_880007B0(u8 *arg0);
 extern void func_88000EC0(s8 *arg0, s16 arg1, s32 arg2);
-extern void func_80049064(s32, s32, s32, s32);
-extern void func_800496A4(s32, s32);
 s32 func_8004C874(s32, s32);
 
 // Byte view of D_88234700 for this function; the repo file already declares the
 // symbol with its field layout.
-extern unk_D_88234700 *D_88234700;
 
 
 void func_8820AAD0(s16 arg0, s16 arg1, u8 *arg2) {
@@ -924,15 +891,12 @@ void func_8820AAD0(s16 arg0, s16 arg1, u8 *arg2) {
 }
 
 
-extern unk_D_88234700 *D_88234700;
 extern u8 *func_88201ED0(u8, u8);
 extern s32 func_88005CC0(s32, void *);
-extern s32 D_882346F0;
 
 extern void func_880006E0(void *);
-extern void *Color_SetRGB(void *, s32, s32, s32);
 extern void func_8820AAD0(s16, s16, u8 *);
-extern u8 D_88005FA0[];
+
 
 
 void func_8820ACD0(u8 slot, u8 limit) {
@@ -963,7 +927,7 @@ void func_8820ACD0(u8 slot, u8 limit) {
                     if (func_88208B38(*entry) != 0 && slot == D_88234700->index) {
                         func_880006E0(Color_SetRGB(&gray, 150, 150, 150));
                     } else {
-                        func_880006E0(D_88005FA0);
+                        func_880006E0(&D_88005FA0);
                     }
                 } else {
                     func_880006E0(Color_SetRGB(&gray, 150, 150, 150));
@@ -996,10 +960,7 @@ void func_8820AF54(void) {
     }
 }
 
-extern void func_80049064(s32, s32, s32, s32);
-extern void func_800496A4(s32, s32);
 s32 func_8004C874(s32, s32);
-extern unk_D_88234700 *D_88234700;
 
 void func_8820B020(void) {
     func_800496A4(4, 2);
@@ -1008,7 +969,6 @@ void func_8820B020(void) {
     func_80049064(0x140, 0x15F, 1, func_8004C874(0x20, (*(s16 *)((u8 *)(D_88234700) + (8))) + 1));
 }
 
-extern s16 D_8800EF58;
 extern u8 *func_88201ED0(u8, u8);
 s32 func_8820B09C(void) {
     s32 result = 0;
@@ -1024,18 +984,10 @@ s32 func_8820B09C(void) {
     return result;
 }
 
-extern s32 D_8800687C;
-extern u8 D_88005FA0[];
+
+
 extern s32 func_80049290(s32, s32, const char *);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
-extern void func_80049628(s32, s32, s32);
 extern s32 func_80049668(s32);
-extern s32 *func_80062CE0(u8);
-extern u8 func_80062D98(u8);
-extern s32 func_80063270(u8);
-extern s32 *func_800635E0(u8);
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
 extern void func_88000488(s32 *, s32);
 extern void *func_88000510(void *, s8);
 extern void func_880006E0(void *);
@@ -1082,7 +1034,7 @@ void func_8820B124(void) {
         }
         i = 0;
         func_88000488((s32 *)((u8 *)D_88234700 + 0x84), 0);
-        func_880006E0(D_88005FA0);
+        func_880006E0(&D_88005FA0);
         if (record[0] == 0xFC) {
             func_80049064(0xE6, 0x14F, 2, func_8004C874(0x20, 0x18));
         } else {
@@ -1104,7 +1056,7 @@ void func_8820B124(void) {
                     goto nxt;
                 }
                 tmp = func_8004C874(0x20, i + 0x14);
-                func_880006E0(D_88005FA0);
+                func_880006E0(&D_88005FA0);
                 func_80048E30((u8 *)D_8800687C, 0x8E, y, (const char *)tmp, 1);
                 func_880006E0(func_88000510(color, (s8)genders[i]));
                 func_80048E30((u8 *)D_8800687C,
@@ -1116,7 +1068,7 @@ void func_8820B124(void) {
             y = 0x14F;
         nxt: ;
         }
-        func_880006E0(D_88005FA0);
+        func_880006E0(&D_88005FA0);
         tmp = func_8004C874(0x20, 0x16);
         func_80048E30((u8 *)D_8800687C, 0x4E, 0x19E, (const char *)tmp, 1);
         func_80048E30((u8 *)D_8800687C,
@@ -1165,19 +1117,13 @@ void func_8820B124(void) {
 void func_8820B6C8(void) {
     extern void func_88000808(u8, s16, s16, s32, s32);
     extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-    extern void func_800498C4(void);
-    extern void func_800499EC(void);
     extern void func_88207D14(u8 *);
     extern s32 func_880032C4(void);
-    extern Gfx D_80094E00[], D_80094F50[], D_80094DE0[];
-    extern u8 D_882337C0[], D_8800686C;
-    extern s8 D_88006868;
-    extern s32 D_882345C8;
-    extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+    extern u8 D_882337C0[];
+
     extern s16 Envelope_Advance(void *);
     extern void func_88000308(void *, s16);
     extern void func_880002F4(void *, s16);
-    extern s32 func_80001FF0(void);
     s32 modes[4];
     s32 i;
     s32 x;
@@ -1234,7 +1180,7 @@ void func_8820B6C8(void) {
             }
             func_88005C7C();
             func_800498C4();
-            func_880006BC(D_88005FA0);
+            func_880006BC(&D_88005FA0);
             *(s32 *)((u8 *)D_88234700+132)=0;
             if(func_880032C4()!=0 || D_8800EF58!=0) {
                 func_880002F4((u8 *)D_88234700+118,(s32)(5.0f*func_80001FF0()/60.0f+(5.0f*func_80001FF0()/60.0f>0.0f?0.5f:-0.5f))+(s32)(8.0f*func_80001FF0()/60.0f+(8.0f*func_80001FF0()/60.0f>0.0f?0.5f:-0.5f))+(s32)(30.0f*func_80001FF0()/60.0f+(30.0f*func_80001FF0()/60.0f>0.0f?0.5f:-0.5f)));
@@ -1255,7 +1201,7 @@ void func_8820B6C8(void) {
             func_80006F70(&D_800D0510,368,125,197,161);
             func_8820ACD0(1,(u8)modes[1]);
             func_80006F70(&D_800D0510,44,72,553,383);
-            func_880006E0(D_88005FA0);
+            func_880006E0(&D_88005FA0);
             func_88000488((s32 *)((u8 *)D_88234700+132),0);
             if(*(s32 *)((u8 *)D_88234700+4)) func_8820B020();
             else if(active) func_8820B124();

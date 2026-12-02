@@ -1,5 +1,14 @@
 #include "global.h"
 #include "fragment63.h"
+#include "517E0.h"
+#include "8470.h"
+#include "audio_cue_dispatch.h"
+#include "3280.h"
+#include "36300.h"
+#include "3FBE0.h"
+#include "4CC20.h"
+#include "fragment64_shared.h"
+#include "geo.h"
 
 
 s32 func_87E043F0(u8 *arg0) {
@@ -33,7 +42,6 @@ void func_87E04400(void *arg0) {
     func_87E10EA8(var_v0->unk_04);
     func_87E10F2C(var_v0->unk_08);
 }
-extern u8 *D_87F119DC;
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
 extern void func_87F0B4AC(void *, void *, void *, void *);
 extern void func_87F0B0FC(void *, f32, f32, f32, s32);
@@ -47,16 +55,16 @@ void func_87E044B8(void) {
     u8 level;
     u8 level2;
 
-    node = *(u8 **)((u8 *)D_87F119DC + 0x20);
+    node = ((u8 *)D_87F119DC->unk_20);
     if ((*(s32 *)D_87E1EB80 == 2) &&
-        (*(s32 *)((u8 *)D_87E1EB80 + 4) == *(s32 *)node) &&
+        (D_87E1EB80->unk_04 == *(s32 *)node) &&
         (*(s32 *)(node + 0x90) == 0)) {
         func_87F0B2F4(node + 0xC, (u8 *)D_87F119DC + 0x42, 100.0f, 0.0f, 0.0f, 10,
                       0x10000);
     }
     func_87F0B4AC(node + 0xC, (u8 *)D_87F119DC + 0x48, (u8 *)D_87F119DC + 0x54,
                   (u8 *)D_87F119DC + 0x42);
-    if (*(s32 *)((u8 *)D_87E1EB80 + 4) == *(s32 *)node) {
+    if (D_87E1EB80->unk_04 == *(s32 *)node) {
         if (*(u8 *)((u8 *)D_87F119DC + 0x60) < 0xE6) {
             *(u8 *)((u8 *)D_87F119DC + 0x60) = *(u8 *)((u8 *)D_87F119DC + 0x60) + 0x19;
         } else {
@@ -86,17 +94,15 @@ void func_87E044B8(void) {
 }
 
 /* mkdraft:func_87E0469C begin */
-extern Gfx *D_800D0510;
-extern void *D_8009491C;
 extern void func_8003CD84(void);
 
 void func_87E0469C(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     Func87E0375CColor *temp_a0;
     void *temp_a1;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_a0 = *(Func87E0375CColor **)(context + 0x14);
+        context = D_8009491C;
+        temp_a0 = context->unk_000.unk_14;
         temp_a1 = *(void **)((u8 *)temp_a0 + 0x20);
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0x50FFFF, -0xDC8);
@@ -111,8 +117,6 @@ void func_87E0469C(s32 arg0, s32 arg1) {
 
 extern u8 *func_87F025B8(u8 *, void (*)(void));
 extern void func_87F02684(s32);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_87F0AFD0(u8 *, f32 *, f32 *, s16 *);
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
@@ -190,7 +194,6 @@ void func_87E04790(u8 *arg0) {
     func_87E0168C(3, 0x8C, 0x13);
 }
 
-extern s32 main_pool_alloc(s32, s32);
 extern void func_87F024CC(void);
 extern void func_87F024F4(void *, u8 *, s32);
 void func_87E049A4(void * arg0) {
@@ -248,7 +251,6 @@ s32 func_87E04AC4(u32 arg0) {
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void func_87F0B24C(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
-extern u32 func_8003570C(void);
 
 // Walks the list at arg0 + 0x14. Each node carries an object at offset 0x20;
 // the object's drawable at object + 0xC and the node's position floats at
@@ -308,7 +310,6 @@ void func_87E04AFC(void *arg0) {
 /* mkdraft:func_87E04D2C begin */
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
-extern u32 func_8003570C(void);
 
 // Walks the node list at arg0 + 0x14. Each node's state pointer (the word at
 // node + 0x20, plus 0xC) goes to func_87F0B1A4 with the node's position floats
@@ -354,7 +355,6 @@ void func_87E04D2C(void *arg0) {
 /* mkdraft:func_87E04D2C end */
 
 /* mkdraft:func_87E04ED4 begin */
-extern void func_800226C0(s32);
 extern s32 func_800279C4(s32);
 extern void func_87E0168C(s32 arg0, u8 arg1, s32 arg2);
 extern void func_87F0277C(void *arg0);
@@ -446,7 +446,6 @@ s32 func_87E04ED4(u8 *arg0) {
 }
 /* mkdraft:func_87E04ED4 end */
 
-extern void func_8004C8C0(s32);
 void func_87E05128(void) {
     func_8004C8C0(426);
 }
@@ -472,7 +471,6 @@ void func_87E05148(void *arg0) {
     }
 }
 
-extern void func_8005493C(void *);
 void func_87E0520C(void *arg0, s32 arg1) {
     *(s32 *)((u8 *)arg0 + 0x270) = arg1;
     *(s32 *)arg0 = 0;
@@ -484,11 +482,6 @@ void func_87E0520C(void *arg0, s32 arg1) {
 
 extern void func_80007328(Gfx **, s32);
 extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 
 // Draws one framed 100x26 panel per entry of the list at arg0 + 0x14, walking the
 // entries through their 0x04 link and taking the panel's resource from the entry
@@ -516,7 +509,6 @@ void func_87E05258(u8 *arg0) {
 }
 
 
-extern void BgStage_DrawFrame(void);
 // arg0 already sits in $a0 when it reaches func_87E05258, so forwarding it adds
 // no instruction.
 void func_87E053D0(u8 *arg0) {

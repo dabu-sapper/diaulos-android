@@ -1,9 +1,6 @@
 #include "global.h"
 #include "fragment43.h"
-
-
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
+#include "4CC20.h"
 
 void func_8AC06F60(unk_func_8220B248 *arg0) {
     s32 i;
@@ -20,7 +17,6 @@ void func_8AC06F60(unk_func_8220B248 *arg0) {
         entry++;
     }
 }
-
 
 void func_8AC07378(unk_func_8220B248 *arg0) {
     unk_func_8220B248_018 *var_v0 = arg0->unk_18;
@@ -54,12 +50,9 @@ void func_8AC07378(unk_func_8220B248 *arg0) {
 // func_8AC075A8 packs each triple into an RDP color command.
 
 extern Entry_8AC07A8C D_8AC099D0[3];
-extern s32 func_8004C990(s32, s32);
 
 // x/y pair view of a particle's scale; func_8AC075A8 reads the scale through it for the size test.
 
-extern Gfx *D_800D0510;
-extern s32 func_8004D1FC(u16 *);
 #define ROUND_HALF_43(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 
 // Draws each active entry's 16 particles as textured rectangles sized by the texture's width and

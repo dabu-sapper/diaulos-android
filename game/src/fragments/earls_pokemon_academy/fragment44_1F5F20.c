@@ -1,12 +1,11 @@
 #include "global.h"
 #include "fragment44.h"
-
+#include "47580.h"
 
 void func_8AF07CB0(u8 *arg0, s32 arg1, s32 arg2) {
     *(s32 *)(arg0 + 0x28) = arg1;
     *(s32 *)(arg0 + 0x2C) = arg2;
 }
-
 
 void func_8AF07CBC(void) {
     func_8AF07CB0(D_8AF2C980, 0xC3A05AFF, 0xE1C38CFF);
@@ -88,7 +87,6 @@ s32 func_8AC04744(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_8AC05E40(s32 arg0, s32 arg1, s32 *arg2);
 s32 func_8AC02C80(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 
-
 void func_8AF08000(void) {
     s32 page;
 
@@ -139,7 +137,6 @@ void func_8AF08000(void) {
 }
 /* mkdraft:func_8AF08000 end */
 
-extern f32 D_80087E50[];
 void func_8AF08390(void) {
     static s32 *sObjs[7] = { &D_8AF2C690, &D_8AF2C708, &D_8AF2C780, &D_8AF2C7F8, &D_8AF2C870, &D_8AF2C8E8, NULL };
     static u16 sPhase = 0;
@@ -162,10 +159,9 @@ void func_8AF08390(void) {
     sPhase += 0x1000;
 }
 
-
 s32 func_8AF00130(s32);
 s32 func_8AF180F4();
-extern void *D_8AF263C0;
+
 
 s16 func_8AF084BC(s16 arg0)
 {
@@ -212,7 +208,7 @@ s16 func_8AF084BC(s16 arg0)
 
 s32 func_8AF00130(s32);                     /* extern */
 M2C_UNK func_8AF08C90();                            /* extern */
-extern void *D_8AF263C0;
+
 
 s16 func_8AF08538(s16 arg0) {
     u16 temp_v0;
@@ -273,7 +269,7 @@ s16 func_8AF085C8(s16 arg0)
 #endif
 
 s32 func_8AF00130(s32);
-extern void *D_8AF263C0;
+
 
 s32 func_8AF08644(s16 arg0) {
     if (M2C_FIELD(D_8AF263C0, u16 *, 8) & 0x800) {
@@ -305,7 +301,7 @@ s32 func_8AF08644(s16 arg0) {
 
 s32 func_8AF00130(s32);                     /* extern */
 M2C_UNK func_8AF1B5D4();                            /* extern */
-extern void *D_8AF263C0;
+
 
 s16 func_8AF086C4(s16 arg0) {
     u16 temp_v0;
@@ -350,7 +346,6 @@ s16 func_8AF08758(s16 arg0)
 }
 /* mkdraft:func_8AF087D4 begin */
 void func_8AC007FC(void);
-
 
 s16 func_8AF087D4(void) {
     s16 ret;
@@ -397,8 +392,6 @@ s16 func_8AF087D4(void) {
 }
 /* mkdraft:func_8AF087D4 end */
 
-extern void func_800498C4(void);
-extern void func_800499EC(void);
 void func_8AF0894C(void) {
     func_800498C4();
     func_800499EC();

@@ -1,12 +1,12 @@
 #include "global.h"
 #include "fragment79.h"
+#include "6E850.h"
 
 typedef struct S1_unk_D_843C2C00_064 S1_unk_D_843C2C00_064;
 typedef struct S1_unk_D_843C3508 S1_unk_D_843C3508;
 typedef struct S1_unk_D_843C2C00_024 S1_unk_D_843C2C00_024;
 typedef struct S1_unk_D_84389CE0 S1_unk_D_84389CE0;
 typedef struct S1_unk_D_843C3508_0A4 S1_unk_D_843C3508_0A4;
-typedef Vec3f S1_Vec3f;
 struct S1_unk_D_843C2C00_064 {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02;
@@ -162,8 +162,6 @@ void BattleAnim_SixSlotTrail_Spawn(s16 arg0, f32 arg1, f32 arg2, f32 arg3, f32 a
     }
 }
 
-extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32*, f32*, f32*);
-extern void func_80070C14(f32*, f32*, f32*);
 
 void BattleAnim_SixSlotTrail_ComputeCameraRelativeOffset(s32 arg0, f32* arg1, f32* arg2, f32* arg3, f32 arg4, UNUSED f32 arg5, UNUSED f32 arg6,
                    UNUSED f32 arg7) {
@@ -320,7 +318,6 @@ Gfx *BattleAnim_SixSlotTrail_DrawSegments(Gfx *arg0, Func84169214State *arg1) {
     return arg0;
 }
 
-extern u8* D_8418CA20[256];
 Gfx* BattleAnim_SixSlotTrail_LoadTextures(Gfx* arg0, S1_unk_D_843C3508* arg1) {
     S1_unk_D_843C2C00_064* ptr;
     UNUSED s32 pad[2];
@@ -339,7 +336,6 @@ Gfx* BattleAnim_SixSlotTrail_LoadTextures(Gfx* arg0, S1_unk_D_843C3508* arg1) {
 }
 
 extern void *Gfx_AllocDisplayList(s32);
-extern void Gfx_SetCombineMode(Gfx *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 // Builds and draws each active six-slot trail: 40 vertices from the 20 points (offsets from
 // BattleAnim_SixSlotTrail_ComputeRotatedOffset in mode 0, the camera-relative variant in mode
 // 1), then the D_84187DD0 render state, combiner, prim/env colors, textures and segments.

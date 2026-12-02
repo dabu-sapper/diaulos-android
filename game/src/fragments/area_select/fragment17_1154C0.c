@@ -1,5 +1,9 @@
 #include "global.h"
 #include "fragment17.h"
+#include "4F800.h"
+#include "517E0.h"
+#include "4CC20.h"
+extern void _bzero(void *, s32);
 
 /* mkdraft:Fragment17_OptionColorCallback begin */
 
@@ -147,7 +151,6 @@ s32 func_82205E04(s32 mode, void *state) {
 
 /* mkdraft:func_82205F2C begin */
 
-extern void func_800504BC(s16 *);
 extern void func_8220510C(void *, s32, s16, s16);
 extern void func_822056C0(void *, s32, s16, s16, s32);
 
@@ -194,7 +197,7 @@ s32 func_82205F2C(s32 arg0, u8 *arg1) {
         if (*counter <= 0) {
             break;
         }
-        flag = *(s16 *)((u8 *)*(void **)((u8 *)D_8220DA08 + 0x20)) != 0;
+        flag = *(s16 *)((u8 *)D_8220DA08->unk_20) != 0;
         if (func_8220D6AC() != 0 && idx == 1) {
             break;
         }
@@ -231,7 +234,7 @@ s32 func_822061A8(s32 arg0, void *arg1) {
             bit = ((flags & 0xFF & (1 << index)) != 0);
             if (bit != 0) {
                 // The selected entry (index at +2 of D_8220DA08->[0x20]) is yellow.
-                if (index == *(s16 *)((u8 *)*(void **)((u8 *)D_8220DA08 + 0x20) + 2)) {
+                if (index == *(s16 *)((u8 *)D_8220DA08->unk_20 + 2)) {
                     ((unk_func_822061A8_color *)((u8 *)arg1 + 0x28))->rgba.r = 0xFF;
                     ((unk_func_822061A8_color *)((u8 *)arg1 + 0x28))->rgba.g = 0xFF;
                     ((unk_func_822061A8_color *)((u8 *)arg1 + 0x28))->rgba.b = 0;
@@ -277,7 +280,7 @@ s32 func_82206304(s32 arg0, u8 *arg1) {
     case 1:
         if (D_8220EC38 == 2) {
             var_v1 = 1;
-            if (var_v0 == *(s16 *)((u8 *)*(void **)((u8 *)D_8220DA08 + 32) + 4)) {
+            if (var_v0 == *(s16 *)((u8 *)D_8220DA08->unk_20 + 4)) {
                 ((unk_func_822061A8_color *)(arg1 + 40))->rgba.r = 0xFF;
                 ((unk_func_822061A8_color *)(arg1 + 40))->rgba.g = 0xFF;
                 ((unk_func_822061A8_color *)(arg1 + 40))->rgba.b = 0;
@@ -309,7 +312,7 @@ s32 func_82206400(s32 arg0, void *arg1) {
     mask = func_800060E8();
     if ((arg0 != 0) && (arg0 == 1)) {
         if ((D_8220EC38 == 1) &&
-            (index == *(s16 *)((u8 *)*(u8 **)((u8 *)D_8220DA08 + 0x20) + 2))) {
+            (index == *(s16 *)((u8 *)((u8 *)D_8220DA08->unk_20) + 2))) {
             show = 1;
             {
                 s32 bit = ((mask & 0xFF & (1 << index)) != 0);
@@ -332,11 +335,7 @@ s32 func_82206400(s32 arg0, void *arg1) {
 }
 /* mkdraft:func_82206400 end */
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern s32 func_8004C990(s32, s32);
 extern s32 func_80050640(u8 *);
-extern s32 func_8004D1FC(u8 *);
 
 
 s32 func_822064DC(s32 arg0, void *arg1) {
@@ -360,7 +359,7 @@ s32 func_822064DC(s32 arg0, void *arg1) {
         break;
     case 1:
         if ((D_8220EC38 == 2) &&
-            (index == *(s16 *)((u8 *)*(u8 **)((u8 *)D_8220DA08 + 0x20) + 4))) {
+            (index == *(s16 *)((u8 *)((u8 *)D_8220DA08->unk_20) + 4))) {
             show = 1;
         }
         if (show != 0) {
@@ -424,8 +423,6 @@ static F17SceneHeader sSceneHeader[1] = { 0 };
 static s32 sSceneValue[1] = { 0 };
 static F17ScenePair sScenePair[1] = { 0 };
 
-extern void _bzero(void *, s32);
-extern s32 func_80054CC4(u8 *, u8 *);
 
 // Clears the scene record, then stores arg0 and arg1/arg2. +0x10 stays zero when
 // both arg1 and arg2 are set.
@@ -441,7 +438,7 @@ void func_82206854(s32 arg0, s32 arg1, s32 arg2) {
     if ((arg1 != 0) && (arg2 != 0)) {
         sScenePair[i].unk_00 = 0;
     }
-    func_80054CC4((u8 *)*(void **)((u8 *)D_8220DA08 + 0x20) + 8, NULL);
+    func_80054CC4((u8 *)D_8220DA08->unk_20 + 8, NULL);
 }
 
 

@@ -1,10 +1,13 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment64.h"
+#include "4EE50.h"
+#include "dp_intro.h"
+#include "3280.h"
+#include "3A00.h"
 
 
 /* mkdraft:func_87F01DA0 begin */
-extern u8 *D_87F11980;
 
 
 void func_87F00944(void *arg0, Color_RGBA8_u32 c1, Color_RGBA8_u32 c2, s32 arg3);
@@ -28,17 +31,17 @@ s32 func_87F01DA0(s32 arg0, void *arg1) {
     case 1:
         switch (*(u32 *)((u8 *)arg1 + 0x20)) {
         case 0:
-            if (*(s32 *)(D_87F11980 + 0xC) == 1) {
+            if (*(s32 *)((u8 *)D_87F11980 + 0xC) == 1) {
                 flag = 1;
             }
             break;
         case 1:
-            if (*(s32 *)(D_87F11980 + 0xC) == 2) {
+            if (*(s32 *)((u8 *)D_87F11980 + 0xC) == 2) {
                 flag = 1;
             }
             break;
         case 2:
-            if (*(s32 *)(D_87F11980 + 0xC) == 3) {
+            if (*(s32 *)((u8 *)D_87F11980 + 0xC) == 3) {
                 flag = 1;
             }
             break;
@@ -52,7 +55,6 @@ s32 func_87F01DA0(s32 arg0, void *arg1) {
 }
 /* mkdraft:func_87F01DA0 end */
 
-extern u8 *D_87F11980;
 void func_87F01E8C(s32 arg0, u8 *arg1) {
     s32 flag;
     u32 mode;
@@ -74,7 +76,7 @@ void func_87F01E8C(s32 arg0, u8 *arg1) {
                     flag = 3;
                     break;
             }
-            if (flag == *(u32 *)(D_87F11980 + 0xC)) {
+            if (flag == *(u32 *)((u8 *)D_87F11980 + 0xC)) {
                 *(u16 *)(arg1 + 2) |= 2;
             } else {
                 *(u16 *)(arg1 + 2) &= 0xFFFD;
@@ -84,15 +86,8 @@ void func_87F01E8C(s32 arg0, u8 *arg1) {
 }
 
 /* mkdraft:func_87F01F34 begin */
-extern u8 *D_87F11980;
-extern s32 func_87F01DA0(s32, void *);
-extern void func_87F01E8C(s32, u8 *);
 extern void func_87F0E390(u8 *, s32);
 extern s32 func_8004DC6C(s32);
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32, s32);
-extern s32 func_8004EB58(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 extern void func_87F0AB08(s32, s32, void (*)(s32, u8 *), s32);
 extern void func_87F0AA80(s32, s32, void *);
@@ -105,36 +100,34 @@ void func_87F01F34(s32 arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    D_87F11980 = &D_87F11988;
-    *(s32 *)(D_87F11980 + 0xC) = 1;
-    *(s32 *)(D_87F11980 + 0x10) |= 0x10000000;
-    D_87F11980[0x28] = 0;
-    func_87F0E390(D_87F11980 + 0x14, arg0);
+    D_87F11980 = (unk_D_87F11980 *)&D_87F11988;
+    *(s32 *)((u8 *)D_87F11980 + 0xC) = 1;
+    *(s32 *)((u8 *)D_87F11980 + 0x10) |= 0x10000000;
+    ((u8 *)D_87F11980)[0x28] = 0;
+    func_87F0E390((u8 *)D_87F11980 + 0x14, arg0);
     temp_v0 = func_8004DC6C(0x75);
     *(s32 *)D_87F11980 = temp_v0;
     if (temp_v0 != 0) {
         temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
         state = temp_v0_2;
-        *(s32 *)(D_87F11980 + 4) = func_8004EB58(temp_v0_2, *(s32 *)D_87F11980);
+        *(s32 *)((u8 *)D_87F11980 + 4) = func_8004EB58(temp_v0_2, *(s32 *)D_87F11980);
         MainPool_FinalizeAllocation(state);
-        func_8004DCFC(*(u8 **)D_87F11980, (s32 *)(D_87F11980 + 8));
-        func_87F0AB08(*(s32 *)(D_87F11980 + 4), 0x504E4331, func_87F01DA0, 0);
-        func_87F0AB08(*(s32 *)(D_87F11980 + 4), 0x504E4332, func_87F01DA0, 1);
-        func_87F0AB08(*(s32 *)(D_87F11980 + 4), 0x504E4333, func_87F01DA0, 2);
-        func_87F0AB08(*(s32 *)(D_87F11980 + 4), 0x504B4D33, func_87F01E8C, 0);
-        func_87F0AB08(*(s32 *)(D_87F11980 + 4), 0x504B4D34, func_87F01E8C, 1);
-        func_87F0AB08(*(s32 *)(D_87F11980 + 4), 0x504B4D32, func_87F01E8C, 2);
-        func_87F0AA80(*(s32 *)(D_87F11980 + 4), 0x504B4D33, &D_87F1121C);
-        func_87F0AA80(*(s32 *)(D_87F11980 + 4), 0x504B4D34, &D_87F11298);
-        func_87F0AA80(*(s32 *)(D_87F11980 + 4), 0x504B4D32, &D_87F11234);
+        func_8004DCFC(*(u8 **)D_87F11980, (s32 *)((u8 *)D_87F11980 + 8));
+        func_87F0AB08(*(s32 *)((u8 *)D_87F11980 + 4), 0x504E4331, func_87F01DA0, 0);
+        func_87F0AB08(*(s32 *)((u8 *)D_87F11980 + 4), 0x504E4332, func_87F01DA0, 1);
+        func_87F0AB08(*(s32 *)((u8 *)D_87F11980 + 4), 0x504E4333, func_87F01DA0, 2);
+        func_87F0AB08(*(s32 *)((u8 *)D_87F11980 + 4), 0x504B4D33, func_87F01E8C, 0);
+        func_87F0AB08(*(s32 *)((u8 *)D_87F11980 + 4), 0x504B4D34, func_87F01E8C, 1);
+        func_87F0AB08(*(s32 *)((u8 *)D_87F11980 + 4), 0x504B4D32, func_87F01E8C, 2);
+        func_87F0AA80(*(s32 *)((u8 *)D_87F11980 + 4), 0x504B4D33, &D_87F1121C);
+        func_87F0AA80(*(s32 *)((u8 *)D_87F11980 + 4), 0x504B4D34, &D_87F11298);
+        func_87F0AA80(*(s32 *)((u8 *)D_87F11980 + 4), 0x504B4D32, &D_87F11234);
     }
 }
 /* mkdraft:func_87F01F34 end */
 
 /* mkdraft:func_87F02104 begin */
-extern s32 func_80001FF0(void);
 extern void func_800279C4(u16);
-extern u8 *D_87F11980;
 
 s32 func_87F02104(void) {
     s32 result;
@@ -144,60 +137,60 @@ s32 func_87F02104(void) {
     s32 i;
 
     result = 0;
-    input_flags = func_87F0E610(D_87F11980 + 0x14, (u8 *)(func_80001FF0() * 2));
+    input_flags = func_87F0E610(((u8 *)D_87F11980) + 0x14, (u8 *)(func_80001FF0() * 2));
     buttons = input_flags;
 
-    if (*(u32 *)(D_87F11980 + 0x10) & 0x10000000) {
-        *(u32 *)(D_87F11980 + 0x10) &= 0xEFFFFFFF;
+    if (*(u32 *)(((u8 *)D_87F11980) + 0x10) & 0x10000000) {
+        *(u32 *)(((u8 *)D_87F11980) + 0x10) &= 0xEFFFFFFF;
         p = (u8 *)D_800CE060;
         for (i = 0; i != 8; i += 2) {
-            *(u16 *)(D_87F11980 + i + 0x20) = ((ControllerState *)p)->flags;
+            *(u16 *)(((u8 *)D_87F11980) + i + 0x20) = ((ControllerState *)p)->flags;
             func_80006148((ControllerState *)p);
             p += sizeof(ControllerState);
         }
-        if (*(u8 *)(*(u8 **)(D_87F11980 + 0x18) + 0x2182) != 0) {
-            *(s32 *)(D_87F11980 + 0xC) = 1;
+        if (*(u8 *)(*(u8 **)(((u8 *)D_87F11980) + 0x18) + 0x2182) != 0) {
+            *(s32 *)(((u8 *)D_87F11980) + 0xC) = 1;
         } else {
-            *(s32 *)(D_87F11980 + 0xC) = 2;
+            *(s32 *)(((u8 *)D_87F11980) + 0xC) = 2;
         }
-        D_87F11980[0x28] = 0;
+        ((u8 *)D_87F11980)[0x28] = 0;
     }
 
     if (buttons & 0x8000) {
-        s32 mode = *(s32 *)(D_87F11980 + 0xC);
+        s32 mode = *(s32 *)(((u8 *)D_87F11980) + 0xC);
         result = mode;
         if (mode == 1) {
-            *(u32 *)(D_87F11980 + 0x10) |= 0x10000000;
+            *(u32 *)(((u8 *)D_87F11980) + 0x10) |= 0x10000000;
         }
         p = (u8 *)D_800CE060;
         for (i = 0; i < 4; i++) {
-            ((ControllerState *)p)->flags = *(u16 *)(D_87F11980 + 0x20 + i * 2);
+            ((ControllerState *)p)->flags = *(u16 *)(((u8 *)D_87F11980) + 0x20 + i * 2);
             p += sizeof(ControllerState);
         }
         func_800279C4(0xCF02);
     } else {
-        *(s32 *)(D_87F11980 + 0xC) = *(s32 *)(D_87F11980 + 0xC)
+        *(s32 *)(((u8 *)D_87F11980) + 0xC) = *(s32 *)(((u8 *)D_87F11980) + 0xC)
             + ((buttons & 0x400) > 0) - ((buttons & 0x800) > 0);
-        if (*(s32 *)(D_87F11980 + 0xC) <= 0) {
-            *(s32 *)(D_87F11980 + 0xC) = 3;
+        if (*(s32 *)(((u8 *)D_87F11980) + 0xC) <= 0) {
+            *(s32 *)(((u8 *)D_87F11980) + 0xC) = 3;
         }
-        if (*(s32 *)(D_87F11980 + 0xC) >= 4) {
-            *(s32 *)(D_87F11980 + 0xC) = 1;
+        if (*(s32 *)(((u8 *)D_87F11980) + 0xC) >= 4) {
+            *(s32 *)(((u8 *)D_87F11980) + 0xC) = 1;
         }
         if (buttons & 0xC00) {
             func_800279C4(0xCF01);
         }
     }
 
-    if (*(u8 *)(D_87F11980 + 0x28) < 0xA0) {
-        *(u8 *)(D_87F11980 + 0x28) = *(u8 *)(D_87F11980 + 0x28) + 0x14;
+    if (*(u8 *)(((u8 *)D_87F11980) + 0x28) < 0xA0) {
+        *(u8 *)(((u8 *)D_87F11980) + 0x28) = *(u8 *)(((u8 *)D_87F11980) + 0x28) + 0x14;
     } else {
-        *(u8 *)(D_87F11980 + 0x28) = 0xB4;
+        *(u8 *)(((u8 *)D_87F11980) + 0x28) = 0xB4;
     }
     return result;
 }
 /* mkdraft:func_87F02104 end */
 
-extern u8 *D_87F11980; extern void func_87F08FA0(u8); extern void func_800503A4(void *); void func_87F022F0(void) { func_87F08FA0(D_87F11980[0x28]); func_800503A4(*(void **)(D_87F11980 + 4)); }
+extern void func_87F08FA0(u8); extern void func_800503A4(void *); void func_87F022F0(void) { func_87F08FA0(((u8 *)D_87F11980)[0x28]); func_800503A4(*(void **)((u8 *)D_87F11980 + 4)); }
 
-extern u8 *D_87F11980; void func_87F02328(void) { D_87F11980[0x28] = 0; }
+void func_87F02328(void) { ((u8 *)D_87F11980)[0x28] = 0; }

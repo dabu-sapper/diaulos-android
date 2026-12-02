@@ -1,15 +1,13 @@
 #include "global.h"
 #include "fragment31.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "47580.h"
+#include "fragment30_globals.h"
 
 
-extern void *D_8800EF54;
-extern u8 D_8800EF50[];
-extern Gfx *D_800D0510;
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_8820F74C(s16, s16, u8 *, u8);
-extern s32 D_882346F0;
-extern void func_800226C0(s32);
-extern void func_88001900(void);
+
+
 void func_88231430(void) { func_800226C0(94); func_88001900(); D_882346F0 = 0; }
 
 void LabPC_DrawInColumnSwapHighlights(void) {
@@ -29,7 +27,7 @@ void LabPC_DrawInColumnSwapHighlights(void) {
 }
 
 void LabPC_DrawInColumnSwapEntries(void) {
-    LabPCPairMotion *motion = *(LabPCPairMotion **)(D_8800EF50 + 4);
+    LabPCPairMotion *motion = (D_8800EF50.data);
     s32 i;
     s16 half;
     s16 alpha;
@@ -38,9 +36,9 @@ void LabPC_DrawInColumnSwapEntries(void) {
     LabPCBytePair saved;
 
     func_88230D80(&half, &alpha);
-    if (half >= *(s16 *)(D_8800EF50 + 8)) {
+    if (half >= D_8800EF50.count) {
         alpha *= -1;
-        if (half == *(s16 *)(D_8800EF50 + 8)) {
+        if (half == D_8800EF50.count) {
             saved = *motion->entries[0];
             *motion->entries[0] = *motion->entries[1];
             *motion->entries[1] = saved;
@@ -56,7 +54,6 @@ void LabPC_DrawInColumnSwapEntries(void) {
     }
 }
 
-extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
 void func_88231698(void) {
     func_88005B60(3, LabPC_DrawInColumnSwapHighlights, LabPC_DrawInColumnSwapEntries, func_88231430);
 }
@@ -76,7 +73,7 @@ void LabPC_DrawCrossColumnSwapHighlights(void) {
 }
 
 void LabPC_DrawCrossColumnSwapEntries(void) {
-    LabPCPairMotion *motion = *(LabPCPairMotion **)(D_8800EF50 + 4);
+    LabPCPairMotion *motion = (D_8800EF50.data);
     s32 i;
     s16 half;
     s16 alpha;
@@ -85,9 +82,9 @@ void LabPC_DrawCrossColumnSwapEntries(void) {
     LabPCBytePair saved;
 
     func_88230D80(&half, &alpha);
-    if (half >= *(s16 *)(D_8800EF50 + 8)) {
+    if (half >= D_8800EF50.count) {
         alpha = -alpha;
-        if (half == *(s16 *)(D_8800EF50 + 8)) {
+        if (half == D_8800EF50.count) {
             saved = *motion->entries[0];
             *motion->entries[0] = *motion->entries[1];
             *motion->entries[1] = saved;

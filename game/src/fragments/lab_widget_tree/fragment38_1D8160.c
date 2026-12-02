@@ -1,5 +1,10 @@
 #include "global.h"
 #include "fragment38.h"
+#include "4CC20.h"
+#include "638E0.h"
+#include "641E0.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "fragment30_globals.h"
 
 
 s32 func_88902B70(u8 *arg0) {
@@ -29,14 +34,10 @@ loop:
     return 0;
 }
 
-extern s32 func_88902B70(u8 *); extern u8 D_889041A0; extern u8 func_80062E10(u8); void func_88902BE0(u8 *arg0, u8 arg1) { s32 i = func_88902B70(arg0); if (i < 4) i &= 0xff; else i = D_889041A0; *(u8 *)(arg0 + i + 2) = arg1; *(u8 *)(arg0 + i + 0x18) = func_80062E10(arg1); }
+extern s32 func_88902B70(u8 *); extern u8 func_80062E10(u8); void func_88902BE0(u8 *arg0, u8 arg1) { s32 i = func_88902B70(arg0); if (i < 4) i &= 0xff; else i = (u8)D_889041A0; *(u8 *)(arg0 + i + 2) = arg1; *(u8 *)(arg0 + i + 0x18) = func_80062E10(arg1); }
 
 // The type-color helper writes three RGB bytes and returns their destination.
 //@src/fragments/29/fragment29_166060.c
-extern LabPCMoveNameColor *func_88000510(LabPCMoveNameColor *, s8);
-extern u8 func_80062D98(u8);
-extern s32 *func_80062CE0(u8);
-extern void *func_8004C874(s32, s32);
 const char D_88903FE0[] = "<COL1,PUSH,%d,%d,%d,255>%s<COL1,POP>";
 char *LabPC_FormatColoredMoveName(char *output, u8 move) {
     LabPCMoveNameColor color;
@@ -47,7 +48,6 @@ char *LabPC_FormatColoredMoveName(char *output, u8 move) {
     return output;
 }
 
-extern s32 func_88902BA0(void *, u8);
 extern u8 func_8005D92C(s32 index);
 s32 func_88902CF0(void *arg0, u8 *arg1, s8 arg2) {
     s32 dispatch;
@@ -102,16 +102,13 @@ s32 func_88902CF0(void *arg0, u8 *arg1, s8 arg2) {
     return 0;
 }
 
-extern s32 func_80064800(u8);
 s32 func_88902E4C(u32 *cursor, u8 *pokemon, s8 slot) {
     *cursor = func_80064800(pokemon[0]);
     return func_88902CF0(cursor, pokemon, slot);
 }
 
-extern s32 func_80063BB8(u8);
-extern s32 func_8800005C(void);
 extern void func_8005F37C(s32, s32, s32, s32, s32);
-extern u8 D_88006868;
+
 s32 LabPC_FindLevelUpEvolution(u8 *pokemon, s32 use_clock) {
     u8 *rule;
     u16 days;
@@ -137,7 +134,7 @@ s32 LabPC_FindLevelUpEvolution(u8 *pokemon, s32 use_clock) {
                         return rule[2];
                     }
                     if (use_clock != 0) {
-                        func_8005F37C(D_88006868, (s32)&days, (s32)&hour, (s32)&minute, (s32)&second);
+                        func_8005F37C((u8)D_88006868, (s32)&days, (s32)&hour, (s32)&minute, (s32)&second);
                         if (hour >= 4 && hour < 18) {
                             return 196;
                         }
@@ -248,7 +245,6 @@ u8 LabPC_FindLeafStoneEvolution(u8 species) {
 u8 func_889031EC(u8 arg0) { u8 result = 0; switch (arg0) { case 0x2c: result=0xb6; break; case 0xbf: result=0xc0; break; default: break; } return result; }
 
 extern u8 func_8005D92C(s32 index);
-extern s32 fragment29_main(u8);
 s32 func_88903220(u8 *arg0, s8 arg1) {
     u8 result = 0;
 

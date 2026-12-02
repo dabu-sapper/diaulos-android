@@ -1,10 +1,18 @@
 #include "global.h"
 #include "fragment31.h"
+#include "3E40.h"
+#include "3280.h"
+#include "3A00.h"
+#include "audio_cue_dispatch.h"
+#include "641E0.h"
+#include "dp_intro.h"
+#include "35D40.h"
+#include "36300.h"
+#include "44E70.h"
+#include "controller.h"
+#include "fragment30_globals.h"
 
 
-extern u8 *D_88234564;
-extern void Util_Free(void *);
-extern void main_pool_pop_state(s32);
 extern void func_8821CE40(s32);
 void func_88213410(void) {
     Util_Free(D_88234564);
@@ -15,7 +23,6 @@ void func_88213410(void) {
 
 extern s32 func_8821BA34(u16, void *);
 extern StorageListEntryPointerRecord D_88234640[];
-extern u8 * D_88234730;
 // Modes 0/1 select start/position, 2 selects the first entry, and 3 uses the shared index.
 u8 *StorageList_GetEntry(s32 mode, u8 column) {
     s16 index;
@@ -38,17 +45,9 @@ u8 *StorageList_GetEntry(s32 mode, u8 column) {
 }
 
 
-extern u8 *D_88234730;
-extern unk_D_8823463C D_88234630[];
-extern u8 D_88234660[];
-extern s32 D_882346F0;
-extern s32 D_882346F4;
-extern s32 D_880068B4;
-extern s32 D_880068B8;
-extern void D_88000E4C(void);
-extern void *D_80087200;
+
+
 extern void Input_SetRepeatController(void *);
-s32 func_80001FF0();
 s32 func_8004C4B0(s32);
 s32 func_8004C8C0(s32);
 s32 func_8004C990(s32, u8);
@@ -58,9 +57,6 @@ void func_882011E0(s32);
 void func_88203744(s32);
 s32 func_8821DC48(s32, u8 *, u8 *, u8 *);
 void func_88A00D0C(s32);
-s32 main_pool_push_state(s32);
-u8 *mem_pool_alloc(s32, s32);
-s32 mem_pool_try_init(s32, s32);
 
 s32 func_88205EB0(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void (*)());
 
@@ -147,10 +143,7 @@ void StorageList_UpdateScrollCount(u8 column, s32 enabled) {
     }
 }
 
-extern u8 *D_88234730;
-extern void *D_8800EF54;
-extern void *Util_Malloc(s32);
-extern void func_800226C0(s32);
+
 extern void func_88232E30(s32);
 extern u8 * StorageList_GetEntry(s32, u8);
 void func_88213BE4(s32 mode, s32 sound) {
@@ -219,24 +212,17 @@ void func_88213BE4(s32 mode, s32 sound) {
     func_88232E30(mode);
 }
 
-extern u8 *D_882345F4;
-extern unk_D_8823463C D_88234630[];
+
 extern u8 D_88234648;
-extern s32 D_882346F0;
-extern s32 D_882346F4;
-extern s32 D_880068B4;
-extern s32 D_880068B8;
+
 extern u8 func_88903B00[];
-extern void D_88000E4C(void);
-extern void *D_80087200;
+
 extern void func_88001900(void);
 extern void func_882064B4(s32, s32 *, void *, void *);
 extern void func_88221034(s16, s16, s32, s32);
 extern void func_88203BE4(u8 *, void *, s8);
 extern s32 func_88204050(void);
 extern u8 *func_8820137C(u8 *);
-extern s32 func_800635E0(u8);
-extern s32 func_80063754(u8);
 extern s8 *func_8004C8A0(void *, s32, s32, s32);
 extern void Input_SetRepeatController(void *);
 extern void LabPC_OpenMessageDialog(s8 *, s16, s16, s32, u8, u8, u8, u8, u8, s32 *, s32 *, s32 *, void (*)(void));
@@ -279,7 +265,7 @@ void func_88213E9C(void) {
         } else {
             D_88234730[0x64] = 2;
             LabPC_OpenMessageDialog(func_8004C8A0(text, 0x80, 0x23, 0x18), 0x140, 0xF0, 4, 0xDB, 0xDC, 0xB4,
-                                    2, 0, &D_880068B4, &D_880068B8, (s32 *)func_88903B00, D_88000E4C);
+                                    2, 0, &D_880068B4,&D_880068B8, (s32 *)func_88903B00, D_88000E4C);
             func_88203A58(StorageList_GetEntry(1, *D_88234730));
         }
         func_88001C24(&((LabPCScrollBlock186690 *)(D_88234730))->rec[*D_88234730],
@@ -308,7 +294,6 @@ void func_88213E9C(void) {
 
 extern void func_882064B4(s32, s32 *, void *, void *);
 extern void StorageList_UpdateScrollCount(u8, s32);
-extern s32 D_882346F0;
 void func_882142DC(void) {
     D_882346F0 = 4;
     func_882064B4(0, (s32 *)(D_88234730 + 4), D_88234730 + 0xC, D_88234730 + 0x38);
@@ -317,7 +302,7 @@ void func_882142DC(void) {
 
 extern void func_88213BE4(s32, s32);
 extern void func_88220E08(s32);
-extern s32 D_880068B4;
+
 void func_88214330(void) {
     s16 temp_v0;
 
@@ -333,7 +318,6 @@ void func_88214330(void) {
     }
 }
 
-extern void func_800226C0(s32);
 void func_88214394(void) {
     s16 temp_v0;
 
@@ -349,7 +333,6 @@ void func_88214394(void) {
 }
 
 
-extern s16 D_8800EF58;
 extern void *func_8004C874(s32, s32);
 extern void func_88206508(void *, u8 *);
 extern void func_882206A0(s32);
@@ -359,10 +342,9 @@ extern void func_88228BCC(s32, s32, void (*)(void));
 extern void func_88206430(void);
 extern void func_880020CC(u8 *);
 extern void func_88002720(u8 *, s32, void *);
-extern u8 D_88006020[];
+
 extern void func_88206460(void);
 extern void func_882308A0(s32);
-extern u8 *D_88234620;
 extern u8 D_88234648;
 
 #define LIST0_IDLE(v) v = (head0 == 0 && *(s32 *)(s + 0x10) == 0 && *(s16 *)(s + 0x2E) == 0) ? 1 : 0
@@ -371,7 +353,7 @@ extern u8 D_88234648;
 #define SHOW_MESSAGE(n) func_88206508(func_8004C874(0x23, (n)), D_88234730 + 0x64)
 // D_88234730 with the two storage list scroll records at 0xC.
 #define LIST_SCROLL(i) ((u8 *)&((Storage882143EC *)s)->rec[i])
-#define LIST_COUNT(i) (D_88234630[(i) * 2 + 1].unk_00)
+#define LIST_COUNT(i) (((unk_D_8823463C *)D_88234630)[(i) * 2 + 1].unk_00)
 
 void func_882143EC(void) {
     u8 *s;
@@ -655,7 +637,6 @@ done:
 #undef LIST_COUNT
 
 /* mkdraft:func_882152F4 begin */
-extern s32 D_882346F4;
 
 s32 func_882152F4(u8 arg0, u8 arg1) {
     u32 index = arg0;
@@ -705,9 +686,6 @@ done:
 /* mkdraft:func_882152F4 end */
 
 /* mkdraft:func_88215420 begin */
-extern unk_D_8823463C D_88234630[];
-extern Gfx *D_800D0510;
-
 // Storage list header; same layout as LabPCStorageList, which is declared
 // further down this file, after this function.
 
@@ -774,7 +752,6 @@ void func_88215420(u8 column, u8 count) {
 }
 /* mkdraft:func_88215420 end */
 
-extern s32 func_8003514C(void);
 // Copy at most limit characters, treating high bytes as two-byte characters in mode zero.
 //@src/340C0.c
 s8 *Text_CopyCharacterPrefix(s8 *output, s8 *input, s32 limit) {
@@ -799,12 +776,11 @@ s8 *Text_CopyCharacterPrefix(s8 *output, s8 *input, s32 limit) {
     return output;
 }
 
-extern void func_800496A4(s32, s32); extern void func_80049064(s32, s32, s32, s32); extern s32 func_8003514C(void); extern void func_80047634(s32); extern s32 D_8800687C; extern s32 func_80048E30(u8 *, s32, s32, const char *, s32); extern void func_80047650(s32);
+extern void func_800496A4(s32, s32); extern void func_80049064(s32, s32, s32, s32); extern s32 func_8003514C(void); extern void func_80047634(s32); extern s32 func_80048E30(u8 *, s32, s32, const char *, s32); extern void func_80047650(s32);
 void func_882158E4(s16 arg0, s16 arg1, s8 *arg2) { s8 temp[0x44]; s32 count; if (arg2[0x66] != 0) { func_800496A4(4, 1); func_80049064(arg0 + 0xD3, arg1 + 4, 2, arg2 + 0x66); if (func_8003514C() == 0) count = 6; else count = 0xC; Text_CopyCharacterPrefix(temp + 4, arg2, count); func_800496A4(8, 2); func_80047634(1); func_80048E30((u8 *)D_8800687C, arg0, arg1, (const char *)(temp + 4), 1); func_80047650(1); } }
 
-extern Color_RGBA8 *Color_SetRGB(Color_RGBA8 *, u8, u8, u8);
 extern void func_880006E0(Color88217F70 *);
-extern Color88217F70 D_88005FA0;
+
 extern s32 func_88005CC0(s32, void *);
 void StorageList_DrawRows(u8 column, u8 limit) {
     s16 x;
@@ -850,7 +826,6 @@ void StorageList_DrawRows(u8 column, u8 limit) {
 
 // Storage list header, laid out like fragment31_1A5E10's LabPCStorageList.
 //@src/fragments/31/fragment31_1A5E10.c
-extern unk_D_8823463C D_88234630[];
 extern void func_8004D5B8(s32, s32, s32, const char *, ...);
 
 // Prints "count/capacity" of the second storage list of each of the two
@@ -891,12 +866,9 @@ extern void *func_8004C874(s32, s32);
 void func_88215D4C(void) { u8 *p; p = StorageList_GetEntry(1, *D_88234730); if (((s8 *)p)[0x66] != 0) { func_8004989C(0x20); func_800496A4(0x10, 2); func_80047634(1); func_80049064(0x13F, 0x154, 1, (s32)p); func_80047650(1); func_800496A4(8, 1); func_80048E30((u8 *)D_8800687C, 0xD5, 0x196, (const char *)(p + 0x66), 1); func_800496A4(4, 1); func_80048E30((u8 *)D_8800687C, 0x13E, 0x19A, (const char *)func_8004C874(0xD, 9), 1); func_80049668(0); func_800495F8(0x161, 0x19A, 0, "%05d", *(u16 *)(p + 0x72)); } }
 
 /* mkdraft:func_88215E54 begin */
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s32 s, s32 t, s32 dsdx, s32 dtdy, s32 cycle);
 extern s32 func_8004D1FC(u8 *arg0);
-extern Gfx *D_800D0510;
 extern u8 *StorageList_GetEntry(s32 mode, u8 column);
 
-extern u8 *D_88234730;
 
 
 void func_88215E54(void)
@@ -993,17 +965,6 @@ void func_88215E54(void)
 /* mkdraft:func_88215E54 end */
 
 /* mkdraft:func_882160F8 begin */
-extern u8 D_80094DE0[];
-extern u8 D_80094E00[];
-extern u8 D_80094F50[];
-extern Gfx *D_800D0510;
-extern s32 D_880068B8;
-extern u8 D_8800686C;
-extern u8 *D_88234564;
-extern u8 *D_88234730;
-extern s32 D_882345C8;
-extern s32 D_882346F0;
-extern s16 D_8800EF58;
 extern void func_88206714(u8 *, u8);
 extern void func_88207D14(u8 *);
 extern void func_88207D80(u8, s32, s16, u8 *, u8 *, s32);

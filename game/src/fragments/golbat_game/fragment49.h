@@ -2,6 +2,7 @@
 #define _FRAGMENT49_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef union { f32 f; s32 i; } Coord86100F1C;
 
@@ -90,8 +91,8 @@ void func_86100874(void);
 void func_861008E8(void);
 void func_86100A58(void);
 void func_86100A58_padding(void);
-s32 func_86100ACC(s32 a, void *p);
-s32 func_86100B34(s32 arg0, void *arg1);
+s32 func_86100ACC(s32 a, SceneDirectionalLight *p);
+s32 func_86100B34(s32 arg0, SceneDirectionalLight *arg1);
 s32 func_86100BA0(s32 arg0, void *arg1);
 void func_86100BE0(void *arg0);
 void func_86100CFC(void *arg0);
@@ -163,8 +164,37 @@ void func_86109404(void);
 void func_86109510(void);
 void func_86109864(void);
 s32 fragment49_main(s32 arg0, s32 arg1);
-void func_86109AE0(s32 arg0, u8 *arg1);
+void func_86109AE0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 void func_86109D64(s32 arg0, s32 arg1);
 void func_86109F78(void *arg0, void *arg1);
+
+
+void func_861000B8(void *arg0, u16 arg1);
+void func_861001A0(void);
+void func_86100E20(void *arg0, s32 arg1);
+f32 func_861015AC(f32 arg0, f32 arg1);
+f32 func_86101758(f32 arg0, f32 arg1);
+s32 func_861018D8(f32 arg0, f32 arg1);
+s32 func_86101964(f32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
+f32 func_86101AEC(s32 arg0, f32 *arg1, f32 *arg2);
+s32 func_86101F60(f32 *x_delta, f32 *y_delta, s32 clamp_y);
+s32 * func_86102630(s32 arg0);
+void func_86102720(void *arg0, void *arg1, f32 arg2);
+s32 func_86102C08(void *arg0, s32 arg1);
+s32 func_861044EC(void *arg0);
+void func_86105508(void);
+void func_86105C30(f32 arg0);
+void func_86106044(f32 arg0);
+void func_861061B0(s32 arg0);
+s32 func_86106504(void *arg0);
+void func_86106630(void *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7);
+void func_86106688(void);
+void func_86107098(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7);
+void func_861072AC(f32 arg0);
+void func_861086AC(void);
+void func_86108BE0(s32 arg0, u32 arg1);
+void func_861094BC(s32 arg0);
+void func_861095EC(void);
+void func_86109EAC(void *arg0, s32 arg1, s32 arg2);
 
 #endif // _FRAGMENT49_H_

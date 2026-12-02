@@ -24,6 +24,45 @@ typedef struct PresJpegHeader {
 
 typedef void (*S1_ret_func_80004454)(void);
 
+typedef struct S1_JpegHuffmanTable {
+    u8 codeOffs[16];
+    u16 codesA[16];
+    u16 codesB[16];
+    u8 *symbols;
+} S1_JpegHuffmanTable;
+
+typedef struct S1_unk_func_80003680_sp27 {
+    u32 unk_00;
+    u8 chromaSubsamplingMode;
+    u8 subsamplingVariant;
+    S1_JpegHuffmanTable *dcLumaTable;
+    S1_JpegHuffmanTable *acLumaTable;
+    S1_JpegHuffmanTable *dcChromaTable;
+    S1_JpegHuffmanTable *acChromaTable;
+    s8 unk_18;
+} S1_unk_func_80003680_sp27;
+
+typedef struct S1_PERSSZP {
+    /* 0x00 */ char magic[0x8];
+    /* 0x08 */ u32 header_size;
+    /* 0x0C */ u32 decompressed_size1;
+    /* 0x10 */ u32 decompressed_size2;
+    /* 0x14 */ u32 relocationCount;
+} S1_PERSSZP;
+
+typedef struct S1_Fragment {
+    u32 inst[2];
+    union {
+        char magic[8];
+        u32 magicWords[2];
+    };
+    u32 headerSize;
+    u32 relocOffset;
+    u32 sizeInRom;
+    u32 sizeInRam;
+    char data[1];
+} S1_Fragment;
+
 typedef struct S1_BinArchiveFile4420 {
     u32 offset;
     u32 size;
@@ -57,5 +96,11 @@ void func_80004718(s32 arg0, u8 *arg1);
 void func_800049B8(void);
 void func_80004B78(void);
 s32 BinArchive_GetCachedFile(BinArchive *archive, s32 file_number);
+
+
+void func_80003F74(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3);
+u8 * func_800042C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3);
+void func_800045E0(void *base_addr, u32 addr);
+void * func_80004B4C(s32 arg0, s32 arg1);
 
 #endif // _4420_H_

@@ -47,8 +47,46 @@ typedef struct {
     /* 0x03C */ s16 *rightSaveResampleBuf;
     /* 0x040 */ ReverbBufferEntry bufEntry[2][5];
     /* 0x158 */ ReverbBufferEntry subBufEntry[2][5];
-    /* 0x270 */ u8 unk_270[0x2D0 - 0x270];
+    /* 0x270 */ s32 unk_270;
+    /* 0x274 */ s32 unk_274;
+    /* 0x278 */ u8 pad_278[0x08];
+    /* 0x280 */ s32 unk_280;
+    /* 0x284 */ s32 unk_284;
+    /* 0x288 */ u8 pad_288[0x2D0 - 0x288];
 } SynthesisReverb; // size = 0x2D0
+
+typedef struct unk_func_8000C6D8 {
+    /* 0x0000 */ u8 pad_0000[0x25C8];
+    /* 0x25C8 */ s32 unk_25C8;
+    /* 0x25CC */ s32 unk_25CC;
+    /* 0x25D0 */ u8 pad_25D0[1];
+    /* 0x25D1 */ s8 unk_25D1;
+} unk_func_8000C6D8;
+
+typedef struct unk_func_8000C85C {
+    /* 0x00 */ u8 pad_00[4];
+    /* 0x04 */ s32 unk_04;
+} unk_func_8000C85C;
+
+typedef struct unk_D_8011BE90 {
+    /* 0x0000 */ u8 pad_0000[1];
+    /* 0x0001 */ s8 unk_01;
+    /* 0x0002 */ u8 pad_0002[0x0E];
+    /* 0x0010 */ s32 unk_10;
+    /* 0x0014 */ u8 *unk_14;
+    /* 0x0018 */ SynthesisReverb unk_18[3];
+    /* 0x0888 */ u8 pad_0888[0x2BE8 - 0x888];
+    /* 0x2BE8 */ s16 unk_2BE8;
+    /* 0x2BEA */ s16 unk_2BEA;
+    /* 0x2BEC */ s16 unk_2BEC;
+    /* 0x2BEE */ s16 unk_2BEE;
+    /* 0x2BF0 */ u8 pad_2BF0[0x2C28 - 0x2BF0];
+    /* 0x2C28 */ s32 unk_2C28;
+    /* 0x2C2C */ u8 pad_2C2C[2];
+    /* 0x2C2E */ s8 unk_2C2E;
+    /* 0x2C2F */ u8 pad_2C2F[0x3468 - 0x2C2F];
+    /* 0x3468 */ u8 *unk_3468;
+} unk_D_8011BE90;
 
 
 typedef struct {
@@ -252,5 +290,12 @@ void func_8000DAA8_padding7(void);
 void func_8000DAE8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_8000DB0C(u8 *arg0, s32 arg1, s32 arg2);
 void func_8000DEA0(void);
+
+
+Acmd * func_8000DC7C(Acmd *cmd, u16 dmem, u16 size, u32 start_addr);
+Acmd * func_8000DDC8(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisReverb *reverb);
+Acmd * func_8000DE34(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisReverb *reverb);
+Acmd * func_8000E1E4(s16 *ai_buf, s32 num_samples_per_update, Acmd *cmd, s32 update_index);
+Acmd * func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesisStateGS *synthState, s16 *aiBuf, s32 numSamplesPerUpdate, Acmd *cmd, s32 updateIndex);
 
 #endif // _CE80_H_

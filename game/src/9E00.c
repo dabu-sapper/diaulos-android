@@ -1,6 +1,8 @@
 #include "global.h"
 #include "controller.h"
 #include "9E00.h"
+#include "6670.h"
+#include "dp_intro.h"
 
 
 void crash_screen_sleep(s32 ms) {
@@ -10,8 +12,6 @@ void crash_screen_sleep(s32 ms) {
     while (osGetTime() < cycles) {}
 }
 
-extern void Cont_StartReadInputs(void);
-extern void func_80005F0C(void);
 void crash_screen_wait_for_button_combo(void) {
     s32 result = 0;
     s32 index = 0;
@@ -39,7 +39,6 @@ void crash_screen_wait_for_button_combo(void) {
 }
 
 #define CRASH_SCREEN (*(CrashScreenView *)D_800D05B0)
-extern f32 func_80002090(void);
 void crash_screen_draw_rect(s32 x, s32 y, s32 width, s32 height) {
     u16* ptr;
     s32 i;
@@ -111,7 +110,6 @@ extern void *memcpy(void *, const void *, s32); void *crash_screen_copy_to_buf(v
 
 #include <stdarg.h>
 extern s32 _Printf();
-extern void crash_screen_draw_glyph(s32, s32, s32);
 void crash_screen_printf(s32 x, s32 y, const char *fmt, ...) {
     signed char *ptr;
     s32 glyph;
@@ -273,18 +271,18 @@ forever:
 void func_80009EB4(s32 arg0, s32 arg1, s32 arg2) {
     s32 *arg1p = &arg1;
     s32 *arg2p = &arg2;
-    *(s32 *)(D_800D05B0 + 0x9CC) = arg0 | 0xA0000000;
-    *(s16 *)(D_800D05B0 + 0x9D0) = *arg1p;
-    *(s16 *)(D_800D05B0 + 0x9D2) = *arg2p;
+    ((CrashScreenView *)D_800D05B0)->frameBuf = (u16 *)(arg0 | 0xA0000000);
+    ((CrashScreenView *)D_800D05B0)->width = *arg1p;
+    ((CrashScreenView *)D_800D05B0)->height = *arg2p;
 }
 
 extern s32 func_8000339C(void);
 void crash_screen_init(void) {
     s32 result;
     result = (func_8000339C() | 0xA0000000) + 0xFFFDA800;
-    *(s32 *)(D_800D05B0 + 0x9CC) = result;
-    *(s16 *)(D_800D05B0 + 0x9D0) = 0x140;
-    *(s16 *)(D_800D05B0 + 0x9D2) = 0x10;
+    ((CrashScreenView *)D_800D05B0)->frameBuf = (u16 *)result;
+    ((CrashScreenView *)D_800D05B0)->width = 0x140;
+    ((CrashScreenView *)D_800D05B0)->height = 0x10;
     osCreateMesgQueue(&D_800D0F60, &D_800D0F78, 1);
     osCreateThread((OSThread *)D_800D05B0, 2, crash_screen_thread_entry, NULL, &D_800D0F60, 0x80);
     osStartThread((OSThread *)D_800D05B0);

@@ -10,6 +10,78 @@ typedef struct TextureSelectionState {
     /* 0x04 */ u8* texture;
 } TextureSelectionState;
 
+typedef struct unk_func_8004C3B0_entry {
+    /* 0x00 */ u32 unk_00;
+    /* 0x04 */ u32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+} unk_func_8004C3B0_entry;
+
+typedef struct unk_func_8004C3B0 {
+    /* 0x00 */ u8 pad_00[4];
+    /* 0x04 */ u32 unk_04;
+    /* 0x08 */ u8 pad_08[4];
+    /* 0x0C */ u32 unk_0C;
+    /* 0x10 */ unk_func_8004C3B0_entry unk_10[1];
+} unk_func_8004C3B0;
+
+typedef struct unk_D_80097120 {
+    /* 0x00 */ u16 unk_00;
+    /* 0x02 */ u8 pad_02[2];
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ s32 unk_20;
+    /* 0x24 */ s32 unk_24;
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ s32 unk_2C[128];
+} unk_D_80097120;
+
+typedef struct unk_func_8004C7A0 {
+    /* 0x00 */ u32 unk_00;
+    /* 0x04 */ u32 unk_04[1];
+} unk_func_8004C7A0;
+
+typedef struct unk_func_8004D878 {
+    /* 0x00 */ u8 pad_00[0x16];
+    /* 0x16 */ u16 unk_16;
+} unk_func_8004D878;
+
+typedef struct unk_func_8004DA18 {
+    /* 0x00 */ u8 pad_00[0x18];
+    /* 0x18 */ u16 unk_18;
+    /* 0x1A */ u8 pad_1A[2];
+    /* 0x1C */ u16 unk_1C;
+    /* 0x1E */ u8 pad_1E[2];
+    /* 0x20 */ u16 unk_20;
+    /* 0x22 */ u8 pad_22[2];
+    /* 0x24 */ u16 unk_24;
+} unk_func_8004DA18;
+
+typedef struct unk_func_8004DA8C {
+    /* 0x00 */ u8 pad_00[0x10];
+    /* 0x10 */ u16 unk_10;
+    /* 0x12 */ u16 unk_12;
+    /* 0x14 */ u8 pad_14[1];
+    /* 0x15 */ u8 unk_15;
+} unk_func_8004DA8C;
+
+typedef struct unk_func_8004DAF0 {
+    /* 0x00 */ u8 pad_00[0x10];
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ u8 pad_14[0xC];
+    /* 0x20 */ u16 unk_20;
+} unk_func_8004DAF0;
+
+typedef struct unk_func_8004DF38 {
+    /* 0x00 */ u8 pad_00[0x2C];
+    /* 0x2C */ s32 unk_2C;
+} unk_func_8004DF38;
+
 
 /* Function prototypes */
 void func_8004C020(void);
@@ -20,5 +92,36 @@ void func_8004C5E0(s8* output, s32 capacity, s8* input);
 void * func_8004C874(s32 arg0, s32 arg1);
 void * func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_8004C8C0(u16 arg0);
+
+
+s32 func_8004C3B0(s32 arg0, s32 arg1);
+s32 func_8004C3EC(s32 arg0, s32 arg1, s32 arg2);
+s32 func_8004C468(s32 arg0, s32 arg1);
+void* func_8004C7A0(void* destination, s32 capacity, s32 archiveId, s32 entryId);
+s32 func_8004C948(s32 arg0);
+s32 func_8004CA38(u8 *arg0);
+s32 func_8004CA4C(u8 *arg0);
+s32 func_8004CA74(u8 *arg0);
+s32 func_8004CB7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, TextureRenderHeader *arg4, s32 arg5, s32 arg6, s32 arg7);
+s32 func_8004D150(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void func_8004D1C4(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+s32 func_8004D27C(u8 *arg0, s32 arg1, s32 arg2);
+s32 func_8004D334(s32 archive, s32 entry);
+void func_8004D40C(s32 arg0);
+void func_8004D488(s32 x, s32 y, u8* text);
+void func_8004D5B8(s32 x, s32 y, s32 alignment, const char* format, ...);
+s32 func_8004D690(s32 value);
+s32 func_8004DDAC(s32 arg0);
+s32 func_8004DDF4(s32 arg0);
+s32 func_8004DE3C(s32 arg0, s32 arg1);
+void func_8004DEF8(s32 arg0);
+s32 WidgetTree_RunMessagePanelSilent(s32 arg0, s32 arg1);
+u8* func_8004DF38(s32 pool, s32 id, s32 index);
+
+s32 func_8004C54C(s32 index, s32 value);
+s32 func_8004C990(s32 arg0, s32 arg1);
+u8 *func_8004CA60(u8 *arg0);
+s32 func_8004D19C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
+s32 func_8004D1FC(u8 *arg0);
 
 #endif // _4CC20_H_

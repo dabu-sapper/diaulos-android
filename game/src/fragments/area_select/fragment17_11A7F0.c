@@ -1,11 +1,7 @@
 #include "global.h"
 #include "fragment17.h"
-
-
-extern f32 D_80087E50[];
-
-extern f32 D_80088E50[];
-
+#include "44E70.h"
+#include "4CC20.h"
 
 void func_8220AE30(s16 *arg0) {
     s16 *origin = arg0 + 2;
@@ -23,7 +19,6 @@ void func_8220AE30(s16 *arg0) {
     }
 }
 /* mkdraft:func_8220B248 begin */
-
 
 void func_8220B248(s16 *arg0)
 {
@@ -74,14 +69,7 @@ void func_8220B248(s16 *arg0)
 /* mkdraft:func_8220B248 end */
 
 /* mkdraft:func_8220B478 begin */
-extern Gfx *D_800D0510;
-extern s32 func_8004D1FC(u8 *);
-extern void func_8220B248(s16 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-
-
 extern Fragment17SpriteSlot D_822109D8[16];
-
 
 void func_8220B478(void) {
     s16 *state;
@@ -144,9 +132,7 @@ void func_8220B770(void) {
  * file. FAKE: the one-element array, indexed by a variable, keeps IDO from loading
  * the address into a base register. */
 
-
 static F17OverlayHeader sOverlayHeader[1] = { 0 };
-
 
 // Starts the overlay when it is idle: stores the position and the two colors
 // (D_822109CC, with alpha D_822109C8 = 255, and D_822109CF) that func_8220B478

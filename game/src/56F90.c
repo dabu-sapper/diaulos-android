@@ -1,8 +1,11 @@
 #include "global.h"
 #include "56F90.h"
+#include "585D0.h"
+#include "65820.h"
+#include "C180.h"
+#include "C290.h"
 
 
-extern void Game_ShutdownAndLoadFragment(s32, s32);
 s32 GbPak_EnableRamAccess(u8 port) {
     s32 result;
     s32 i;
@@ -40,7 +43,6 @@ s32 GbPak_EnableRamAccess(u8 port) {
     return result;
 }
 
-extern OSMesgQueue D_800CE100;
 s32 GbPak_SelectRamBank(u8 port, u8 bank) {
     s32 result;
     OSPfs *pfs;
@@ -107,8 +109,6 @@ s32 GbPak_ReadWriteRam(u8 port, u16 flags, s32 address, u8 *buffer, s32 size) {
     return result;
 }
 
-extern s32 GbPak_ReadCommand();
-extern s32 GbPak_WriteCommand();
 extern s32 _bcmp(const void *, const void *, s32);
 s32 GbPak_VerifyPattern(s32 arg0, u8 *arg1) {
     struct {
@@ -150,8 +150,6 @@ s32 GbPak_DetectRam(s32 arg0, u8* arg1) {
     return var_s0;
 }
 
-extern OSMesgQueue D_800CE100;
-extern void Game_ShutdownAndLoadFragment(s32, s32);
 s32 GbPak_ReadIdAndDetectRam(s32 port, u8 *previous_state, u8 *ram_buffer) {
     u8 status;
     OSGbpakId id;
@@ -176,10 +174,7 @@ s32 GbPak_ReadIdAndDetectRam(s32 port, u8 *previous_state, u8 *ram_buffer) {
     return result;
 }
 
-extern s32 GbPak_InitializeCartridge(s32);
 extern s32 func_8005D92C(s32);
-extern s32 GbSave_IdentifyFormat(s32);
-extern s32 GbTower_VerifyPakStillInserted(s32, u8 *);
 s32 GbPak_ValidateAndRefresh(s32 arg0, u8 *arg1, u8 *arg2) {
     u8 *state;
     struct {
@@ -206,7 +201,6 @@ s32 GbPak_ValidateAndRefresh(s32 arg0, u8 *arg1, u8 *arg2) {
     return local.result;
 }
 
-extern s32 HAL_Strcmp(const s8 *, const s8 *);
 s32 GbTower_CheckPakRemoved(s32 arg0, u8 arg1) {
     u8 status;
     s32 sp20;
@@ -261,8 +255,6 @@ s32 func_80056BA4(u8 *arg0) {
     return 0;
 }
 
-extern OSMesgQueue D_800CE100;
-extern s32 func_8000B690(void);
 s32 GbPak_InitializePorts(void) {
     s32 port;
     s32 result;
@@ -334,7 +326,6 @@ s32 GbPak_IsCartOn(s32 arg0) {
     return (sp1F & 0x80) != 0;
 }
 
-extern OSMesgQueue D_800CE100;
 s32 GbPak_InitializeCartridge(s32 port) {
     u8 *state = &D_80128550[port];
     u8 status;
@@ -551,10 +542,6 @@ u8 GbTower_SetPollMask(u8 arg0) {
     return old;
 }
 
-extern void func_8005F04C(u8);
-extern void func_8005F0B8(u8);
-extern void GbSave_ResetPortState(u8);
-extern void Game_ShutdownAndLoadFragment(s32, s32);
 void GbPak_PollConnection(void) {
     static s32 s_poll_port = 0;
     u8 status = 0;

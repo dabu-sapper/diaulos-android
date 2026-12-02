@@ -1,41 +1,38 @@
 #include "global.h"
 #include "fragment63.h"
+#include "3FBE0.h"
+#include "3280.h"
+#include "3A00.h"
+#include "40600.h"
+#include "4CC20.h"
+#include "geo.h"
 
 
-extern void *D_87F119DC;
+#include "fragment64_shared.h"
 extern void func_87F0B4AC(void *, f32 *, f32 *, s16 *);
 extern void func_87F0D1A8(void *, void *, s32, s32, s32);
 void func_87E12120(void) {
     s32 temp_v1;
     s32 temp_v0;
 
-    temp_v1 = *(s32 *)((u8 *)D_87F119DC + 0x38);
-    func_87F0B4AC((void *)(temp_v1 + 0xC),
-        (f32 *)((u8 *)D_87F119DC + 0x48),
-        (f32 *)((u8 *)D_87F119DC + 0x54),
-        (s16 *)((u8 *)D_87F119DC + 0x42));
+    temp_v1 = ((s32)D_87F119DC->unk_38);
+    func_87F0B4AC((void *)(temp_v1 + 0xC), (f32 *)&D_87F119DC->unk_48, (f32 *)&D_87F119DC->unk_54, (s16 *)&D_87F119DC->unk_42);
     temp_v0 = *(s32 *)(temp_v1 + 0x0);
     if ((temp_v0 == 4) || (temp_v0 == 5) ||
         (temp_v0 == 6) || (temp_v0 == 7)) {
         func_87F0D1A8((u8 *)D_87F119DC + 0x60, &D_87E1AC24,
-            6, *(s32 *)((u8 *)D_87F119DC + 0x1C), 10);
+            6, D_87F119DC->unk_1C, 10);
     }
 }
-
-extern Gfx *D_800D0510;
-
-extern void *D_8009491C;
-
-extern void *func_8004CA60(void *);
 
 extern void func_8003CD84(void);
 
 void func_87E121AC(s32 arg0, s32 arg1) {
-    u8 *var_v0;
+    S1_unk_D_86002F58_004_000 *var_v0;
     u8 *var_a3;
     if (arg0 == 5) {
         var_v0 = D_8009491C;
-        var_a3 = *(u8 **)(var_v0 + 20);
+        var_a3 = var_v0->unk_000.unk_14;
         {
             volatile Gfx *pipe = D_800D0510++;
             pipe->words.w1 = 0;
@@ -58,11 +55,7 @@ void func_87E121AC(s32 arg0, s32 arg1) {
             break;
         case 4: case 5: case 6: case 7:
             gDPSetCombine(D_800D0510++, 0x50FFFF, 0xFFFFF238);
-            {
-                Gfx *env = D_800D0510++;
-                env->words.w0 = 0xFB000000;
-                env->words.w1 = (_SHIFTL(var_v0[63], 0, 8) | (_SHIFTL(var_v0[62], 8, 8) | (_SHIFTL(var_v0[61], 16, 8) | _SHIFTL(var_v0[60], 24, 8))));
-            }
+            gDPSetEnvColor(D_800D0510++, var_v0->unk_03C.r, var_v0->unk_03C.g, var_v0->unk_03C.b, var_v0->unk_03C.a);
             break;
         }
         gSPSegment(D_800D0510++, 15, func_8004CA60(*(void **)(var_a3 + 4)));
@@ -70,12 +63,9 @@ void func_87E121AC(s32 arg0, s32 arg1) {
         func_8003CD84();
     }
 }
-extern s32 func_8004C990(s32, s32);
 extern void *func_87F025B8(void *, void (*)(void));
 extern s32 func_87F08E3C(s32, s32);
 extern void func_87F0AFD0(void *, void *, void *, void *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(void *, s32, s32, s32);
 
 
 void func_87E123B8(s32 arg0) {
@@ -126,7 +116,6 @@ void func_87E123B8(s32 arg0) {
     }
 }
 
-extern s32 process_geo_layout(s32, s32 *);
 extern void func_87F0252C(void *, void *, void *, s32);
 void func_87E12568(s32 arg0) {
     u8 *sp24;
@@ -140,13 +129,7 @@ void func_87E12568(s32 arg0) {
     u8 *var_t0;
     u8 *var_v0;
     u8 *var_v1;
-    extern void *main_pool_alloc(s32, s32);
     extern void func_87F0252C(void *, void *, void *, s32);
-    extern s32 main_pool_get_available(void);
-    extern s32 MainPool_AllocState(s32, s32);
-    extern s32 process_geo_layout(s32, s32 *);
-    extern void MainPool_FinalizeAllocation(s32);
-    extern void func_87E123B8(s32);
 
     sp24 = (u8 *)main_pool_alloc(0xC60, 0);
     sp20 = (u8 *)main_pool_alloc(0x4A0, 0);
@@ -186,8 +169,6 @@ void func_87E12568(s32 arg0) {
     func_87E123B8(arg0);
 }
 
-extern void func_8004C8C0(s32);
-extern void func_87E12568(s32);
 void func_87E12674(s32 arg0, s32 arg1) {
     *(s32 *)arg0 = arg1;
     func_8004C8C0(0x167);
@@ -202,7 +183,6 @@ void func_87E126B4(s32 arg0) {
 }
 
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
-extern s32 func_8004C990(s32, s32);
 void func_87E126D4(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     u8 *var_s0;
     u8 *var_s2 = *(u8 **)(arg0 + 12);
@@ -243,7 +223,6 @@ void func_87E127B8(void *arg0, s32 arg1, void **arg2, void **arg3) {
     }
 }
 
-extern void func_87E126D4(s32, void *, s32, s32, s32);
 void func_87E127FC(s32 arg0) {
     func_87E126D4(arg0, &D_87E1ABC4, 0, 30, 4096);
 }
