@@ -14,4 +14,9 @@ void func_800034E4(Gfx **dlist);
 void Util_Memclear(u64 *dest, u32 size);
 s32 Util_CheckStubMemArea(u64 *ptr);
 
+
+// PORT: func_80003240 is declared in memmap.h
+void * Util_Malloc(s32 arg0);
+// PORT: Util_Free is declared in port_types.h
+
 #endif // _3E40_H_

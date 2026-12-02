@@ -1,6 +1,17 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment85.h"
+#include "44E70.h"
+#include "47580.h"
+#include "638E0.h"
+#include "63CF0.h"
+#include "641E0.h"
+#include "78D0.h"
+#include "7A50.h"
+#include "4CC20.h"
+#include "8470.h"
+#include "3280.h"
+extern void _bzero(u8 *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void Gfx_FreeDisplayListBuffers(void);
@@ -23,13 +34,11 @@ s32 func_8FD00020(f32 arg0) {
 void func_8FD0006C(void) {
 }
 
-extern Gfx *D_800D0510;
 void func_8FD00074(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
     gDPPipeSync(D_800D0510++);
     gDPSetPrimColor(D_800D0510++, 0, 0, arg0, arg1, arg2, arg3);
 }
 
-extern void func_8FD00074(u8, u8, u8, u8);
 void func_8FD000E4(u8 *arg0, u8 arg1) {
     func_8FD00074(arg0[0], arg0[1], arg0[2], arg1);
 }
@@ -119,9 +128,6 @@ void func_8FD00170(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u
 
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
-extern u8 *func_8004CA60(u8 *);
-extern s32 func_8004CA38(u8 *);
-extern s32 func_8004CA4C(u8 *);
 void func_8FD00514(s16 arg0, s16 arg1, u16 arg2, u16 arg3, u16 *arg4) {
     s32 sp44;
     s32 sp40;
@@ -171,7 +177,6 @@ void func_8FD00654(void) {
 }
 
 /* mkdraft:func_8FD00680 begin */
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 
 void func_8FD00680(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
@@ -211,8 +216,6 @@ void func_8FD008E8(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern void func_8FD00680(s16, s16, u16, u16);
 void func_8FD009B4(void) {
     gSPDisplayList(D_800D0510++, D_8FD01FB8);
     func_8FD000E4(&D_8FD020A0, 0xFF);
@@ -258,8 +261,6 @@ void func_8FD00A5C(void) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern void func_8FD005B4(s16, s16, u16, u16);
 void func_8FD00B28(void) {
     gSPDisplayList(D_800D0510++, D_8FD02060);
     if ((D_8FD02188 == 2) || (D_8FD02188 == 4)) {
@@ -307,7 +308,6 @@ void func_8FD00BA4(void) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);
-extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);
 extern void func_800496A4(s32 a0, s32 a1);
 extern void func_8004972C(s32 a0,s32 a1,s32 a2,s32 a3);
 extern void func_8004989C(s32 arg0);
@@ -378,15 +378,6 @@ void func_8FD00CD0(void) {
 }
 /* mkdraft:func_8FD00CD0 end */
 
-extern void GfxImage_FillCurrent(s32 *, s32);
-extern void func_80008648();
-extern void BgStage_DrawFrame();
-extern void func_8FD009B4();
-extern void func_8FD00A5C();
-extern void func_8FD00B28();
-extern void func_8FD00BA4();
-extern void func_8FD00CD0();
-extern Gfx *D_800D0510;
 void func_8FD01120(void) {
     BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 1);
@@ -399,10 +390,8 @@ void func_8FD01120(void) {
 }
 
 /* mkdraft:func_8FD01180 begin */
-extern void func_80049C70(u8 *, u8 *, u8 *);
 extern void func_8004C4B0(s32);
 extern s32 func_8004C504(s32);
-extern void func_8004C8A0(u8 *, s32, s32, s16);
 
 
 void func_8FD01180(void) {
@@ -444,10 +433,8 @@ void func_8FD01180(void) {
 /* mkdraft:func_8FD01180 end */
 
 /* mkdraft:func_8FD01310 begin */
-extern void func_80049C70(u8 *, u8 *, u8 *);
 extern void func_8004C4B0(s32);
 extern s32 func_8004C504(s32 value);
-extern void func_8004C8A0(u8 *, s32, s32, s16);
 
 
 void func_8FD01310(void) {
@@ -519,8 +506,6 @@ void func_8FD01510(void) {
 }
 
 extern void func_8004C4B0(s32);
-extern void func_8004C8A0(u8 *, s32, s32, s16);
-extern void func_80049C70(u8 *, u8 *, u8 *);
 void func_8FD01554(void) {
     switch (D_8FD02188) {
         case 0:
@@ -563,10 +548,6 @@ void func_8FD01554(void) {
     }
 }
 
-extern void func_8FD01180();
-extern void func_8FD01310();
-extern void func_8FD01510();
-extern void func_8FD01554();
 void func_8FD016E4(void) {
     if (D_8FD02184 & 0x800) {
         func_8FD01180();
@@ -587,7 +568,6 @@ void func_8FD016E4(void) {
 }
 
 /* mkdraft:func_8FD01794 begin */
-extern s32 func_80049148(s32, s32, const char *, ...);
 extern s32 func_8004C504(s32);
 // Per-frame update for the two phases selected by D_8FD02188, each running only while the
 // byte at +1 equals 1. Case 3 advances the counter at +6 while it stays below 0xC0 and
@@ -653,9 +633,6 @@ void func_8FD01964(void) {
     D_8FD02184 = 0;
 }
 
-extern void func_8FD016E4();
-extern void func_8FD01794();
-extern void func_8FD01964();
 void func_8FD019DC(void) {
     do {
         func_8FD01964();
@@ -665,7 +642,6 @@ void func_8FD019DC(void) {
     } while (D_8FD02188 != 5);
 }
 
-extern void func_8004C8C0(s32);
 
 void func_8FD01A38(void) {
     func_8004C8C0(0x20);

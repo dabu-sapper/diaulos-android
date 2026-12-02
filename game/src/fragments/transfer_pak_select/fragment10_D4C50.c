@@ -1,12 +1,20 @@
 #include "global.h"
 #include "fragment10.h"
+#include "3280.h"
+#include "4420.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "65820.h"
+#include "78D0.h"
+#include "fragments/menu_widget_library/fragment11.h"
+#include "26850.h"
+#include "3A00.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 func_80008648(void);
 // PORT: func_8004C990 is declared in port_types.h
 void func_81600F0C(u8*, s16, s16, s16, s16);
 void func_81607408(void);
-void func_816098B0(void*, void*);
 void func_82802224(u8*, void*);
 void BgStage_DrawFrame(void);
 
@@ -64,14 +72,10 @@ void func_8280018C(u8 *arg0, s32 arg1) {
     func_81600B30(*(void **)(arg0 + 8));
 }
 
-extern void func_80064D28(void);
-extern void func_816018CC(s32);
 extern void func_800086A4(s32);
 extern s32 StageContext_GetFadeMode(void);
-extern void StageFade_StartFromOpaque(s32);
 extern void StageFade_StartFromTransparent(s32);
 extern void StageContext_SetClearColor(u16);
-extern void func_80025CBC(s32);
 extern void func_800225C4(s32);
 s32 func_828001FC(u8 *arg0)
 {
@@ -198,8 +202,6 @@ extern void StageLoader_WaitForRetrace(void);
 extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern void func_816031AC(void);
-extern s32 func_828001FC(u8 *);
 
 s32 fragment10_main(s32 arg0, s16 *arg1) {
     void *configuration; // PORT: a pointer (was 32-bit)

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "3280.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 ParticleMath_HasBits(s32*, s32);
@@ -87,7 +88,6 @@ void func_84105E20(u8 *arg0)
   *((s8 *) (((u8 *) arg0) + 6)) = ((s8) (*((s8 *) (((u8 *) arg0) + 7)))) & 0xFF;
 }
 
-extern void func_84105E20(u8 *);
 void func_84105E3C(void) {
     u8 *ptr = D_84190150;
     s32 i = 0;
@@ -130,10 +130,7 @@ void func_84105F10(Vec3f *pos, Vec3f velocity, f32 scale) {
     pos->z += rotated.z * scale;
 }
 
-
 extern s32 ParticleMath_RandomRange(s32 arg0);
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
 
 // Writes a three-component velocity to arg0. Modes 0 and 1 store
 // func_84105E9C offsets drawn from range.x, range.y and range.z. Modes 2, 3 and
@@ -141,7 +138,6 @@ extern f32 D_80088E50[];
 // ParticleMath_RandomRange(range.x) + range.y; modes 2 and 3 rotate about all
 // three axes (D_80087E50 holds sine, D_80088E50 cosine of angle >> 4), while
 // mode 5 uses the x angle only.
-
 
 void func_84105FC8(f32 *arg0, s16 arg1, ParticleEulerRange range, u8 *arg4) {
     f32 temp;
@@ -185,7 +181,6 @@ void func_84105FC8(f32 *arg0, s16 arg1, ParticleEulerRange range, u8 *arg4) {
         arg0[2] = 0.0f;
     }
 }
-
 
 // Adds func_84105E9C offsets to rect's first three halfwords: mode 0 draws them
 // with sign 0 (ParticleMath_RandomRange), mode 1 with sign 1
@@ -292,7 +287,6 @@ void func_8410668C(u8 *arg0) {
 
 s32 ParticleMath_LacksBits();
 extern void fragment27_main(u32 *, u32);
-
 
 void func_8410679C(u8 *arg0, u8 *arg1, u32 arg2, f32 arg3)
 {
@@ -475,7 +469,6 @@ void func_84106AC4(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3) {
 
 extern void fragment27_main(u32 *, u32);
 
-
 void func_84106F34(u8 *arg0, u8 *arg1) {
     if (*(u8 **)(arg1 + 0x14) != NULL) {
         if (*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) != NULL) {
@@ -589,10 +582,6 @@ extern u8 func_8411E46C(void *arg0, s32 arg1);// PORT: as defined in game/src/fr
 extern u8 func_8411E580(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern u8 func_8411ED40(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern u32 func_8411EE54(u8 *arg0);
-extern s32 func_8411EE5C(u8 *arg0);
-extern s32 func_8411EE64(u8 *arg0);
-extern s32 func_8411EE6C(u8 *arg0);
-
 
 void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
     u8 *child;
@@ -614,7 +603,7 @@ void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
             if (updateFlag) {
                 func_84100020(node, 2);
             }
-            *(s16 *)(node + 0x6C) = *(s16 *)((u8 *)D_84190194 + 0x20);
+            *(s16 *)(node + 0x6C) = D_84190194->unk_20;
             if (*(u32 *)(child + 4) & 0x80) {
                 scale = 1.0f;
             } else if (*(u32 *)(child + 4) & 8) {
@@ -762,9 +751,6 @@ s32 func_84107948(u8 *arg0) {
     return 0;
 }
 
-extern void func_841072BC();
-extern s32 func_8411E21C(u8 *arg0);
-extern s32 func_8411E224(u8 *arg0);
 extern s32 func_8411E244(u8 *arg0, s32 arg1);
 
 // Queries an id for arg0 and dispatches it through func_841072BC. The record
@@ -773,7 +759,6 @@ extern s32 func_8411E244(u8 *arg0, s32 arg1);
 // between the two single-lookup paths. When bit 0 is clear, the ids live in the
 // 0x10-byte elements at D_84190194+0xA8, counted by the byte at
 // D_84190194+0xA7; ids 0xFF and 0x64 are skipped.
-
 
 // Retail returns without a value on this path; clang requires one for an s32 function.
 #ifdef CC_CHECK
@@ -817,7 +802,7 @@ s32 func_84107998(u8 *arg0) {
             }
         }
     } else {
-        count = *((u8 *) (((u8 *) D_84190194) + 0xA7));
+        count = D_84190194->unk_A7;
         if (count == 0) {
             RETURN_NO_VALUE;
         }

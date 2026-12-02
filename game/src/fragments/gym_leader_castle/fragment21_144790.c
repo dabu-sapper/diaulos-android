@@ -1,6 +1,14 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment21.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4F800.h"
+#include "audio_cue_dispatch.h"
+#include "4CC20.h"
+#include "8470.h"
+extern void _bzero(s16 *, s32);
+extern void _bzero(s16 *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8 StageContext_GetFadeMode(void);
@@ -33,7 +41,6 @@ extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_800495BC(s32, s32, const char *, ...);
 extern void func_800499EC(void);
 void func_8250483C(void) {
     s32 *temp_s4;
@@ -56,10 +63,7 @@ void func_8250483C(void) {
     func_800499EC();
 }
 
-extern void func_80008648();
-extern void BgStage_DrawFrame();
 extern void func_800468A0(u8 *);
-extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 extern void func_8250483C();
 void func_8250498C(void) {
     s32 *sp1C;
@@ -124,7 +128,6 @@ s32 Fragment21_UpdateSelectionInput(void) {
     return finished;
 }
 
-extern void StageFade_StartFromTransparent(s32);
 s32 func_82504B04(s32 arg0) {
     s32 var_s0;
 
@@ -196,7 +199,6 @@ void func_82504C50(void *arg0, s32 arg1) {
     }
 }
 
-extern void func_800226C0(s32);
 void func_82504CC8(void *arg0, s32 arg1) {
     if ((arg0 != NULL) && (*(s16 *)((u8 *)arg0 + 8) == 2)) {
         *(s16 *)((u8 *)arg0 + 8) = 3;
@@ -277,7 +279,6 @@ void func_82504E38(void *arg0, void *arg1) {
 
 /* mkdraft:func_82504FB4 begin */
 extern f32 (*D_8160BD18)(f32);
-extern void func_800226C0(s32);
 
 
 void func_82504FB4(void *arg0, void *arg1) {
@@ -449,8 +450,6 @@ void Fragment21_DrawTexturedBorder(s32 x, s32 y, s32 width, s32 height) {
 
 
 /* mkdraft:func_82505A64 begin */
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 #ifndef ROUND_MAX
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 #endif
@@ -514,7 +513,6 @@ extern Fragment21Context D_82508FF0;
 extern F21TextOffsets D_8250900C;
 
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 // PORT: func_8004D19C is declared in port_types.h
 // PORT: func_8004C54C is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h
@@ -522,7 +520,6 @@ extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void *func_8004C8A0(void *, s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, void *);
 extern void func_800499EC(void);
 // Reading the offsets through a pointer local keeps D_8250900C an uncoloured
 // symbol+offset access, so each field is loaded once per use site like retail.
@@ -653,7 +650,6 @@ void func_825064A4(Fragment21PoolNode *arg0) {
     func_800499EC();
 }
 
-extern void func_8004C8C0(s32);
 void func_8250684C(void) {
     func_8004C8C0(0x4B);
     func_8004C8C0(0x85);
@@ -907,7 +903,6 @@ void func_82506FB8(s32 arg0)
   }
 }
 
-extern void func_82504C50(void *, s32);
 void *Fragment21_FindRecord(s32, s32);
 
 void func_82507000(s16 *arg0) {
@@ -927,7 +922,6 @@ void func_82507000(s16 *arg0) {
     }
 }
 
-extern s32 Fragment21_SetRecordColorTransition(s32, void *, s16, s16, s16, s16, s32);
 void Fragment21_UpdateLayoutTransition(void *context) {
     s16 target_value;
     s16 step;
@@ -988,11 +982,6 @@ void Fragment21_UpdateLayoutTransition(void *context) {
     }
 }
 
-extern s32 Fragment21_SetRecordColorTransition(s32, void *, s16, s16, s16, s16, s32);
-extern void func_82504CC8(void *, s32);
-extern void func_800226C0(s32);
-extern void * Fragment21_FindRecord(s32, s32);
-extern void func_82506FB8(s32 arg0);
 void func_82507250(void *arg0) {
     s16 temp_a2;
     s32 temp_a1;
@@ -1105,7 +1094,6 @@ void Fragment21_UpdateCloseTransition(void *context) {
     }
 }
 
-extern void func_82505420(void *);
 void Fragment21_UpdateContextAndRecords(void) {
     s16 *state;
     Fragment21Context *context;
@@ -1238,8 +1226,6 @@ void func_82507AF4(void)
   }
 }
 
-extern void func_82504C50(void *arg0, s32 arg1);
-extern void * Fragment21_FindRecord(s32, s32);
 void func_82507B18(void) {
     u16 *flag;
     void *temp_v0;

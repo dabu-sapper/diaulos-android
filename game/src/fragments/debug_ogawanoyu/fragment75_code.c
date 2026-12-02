@@ -1,13 +1,28 @@
 #include "global.h"
+#include "geo.h"
 #include "fragment75.h"
+#include "47580.h"
+#include "8470.h"
+#include "4CC20.h"
+#include "3280.h"
+#include "3FBE0.h"
+#include "3A00.h"
+#include "78D0.h"
+#include "95C0.h"
+#include "7A50.h"
+#include "6DEC0.h"
+#include "39C70.h"
+#include "3EA20.h"
+#include "65820.h"
+#include "4420.h"
+#include "geo.h"
+#include "controller.h"
+
+extern S1_unk_D_86002F58_004_000 D_8FA01D40[];
 
 
-extern Gfx *D_800D0510;
-extern u8 *func_8004CA60(u8 *);
 extern s32 func_8004CA10(u8 *);
 extern s32 func_8004CA24(u8 *);
-extern s32 func_8004CA38(u8 *);
-extern s32 func_8004CA4C(u8 *);
 extern void func_80045DB4(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_8FA00020(s16 x, s16 y, s16 w, s16 h) {
@@ -92,29 +107,28 @@ void func_8FA00380(void) {
 /* mkdraft:func_8FA00380 end */
 
 extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
-extern s32 D_80094908;
-s32 func_8FA004CC(s32 arg0, void *arg1) {
+s32 func_8FA004CC(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &sp28, &sp26, &sp24);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(sp26 + 0x2000);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(sp24 - 0x2000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        arg1->pitch = (s16)(sp26 + 0x2000);
+        arg1->yaw = (s16)(sp24 - 0x2000);
     }
     return 0;
 }
 
-s32 func_8FA00534(s32 arg0, void *arg1) {
+s32 func_8FA00534(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &sp28, &sp26, &sp24);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(-0x2000 - sp26);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(sp24 + 0x6000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        arg1->pitch = (s16)(-0x2000 - sp26);
+        arg1->yaw = (s16)(sp24 + 0x6000);
     }
     return 0;
 }
@@ -164,13 +178,10 @@ extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definitio
 // PORT: func_80041FA0 is declared in port_types.h
 // PORT: func_800428F8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
-extern void func_800476A0(void *, s32);
-extern void func_800476FC(void *, s32);
 extern F75Arg4 D_8FA02040;
-extern Vec3s D_800948DC;
+extern f32 D_8FA02044[1];
 extern Vec3s D_8FA02048;
 extern s32 D_8FA01950[];
 void func_8FA00724(void) {
@@ -217,7 +228,7 @@ void func_8FA00724(void) {
     ModelRenderer_InitDisplayRoots();
     PokeIcon_InitResourceArchives();
     for (i = 0; i < 2; i++) {
-        D_8FA02010 = (s32)(D_8FA01D40 + i * 0x168);
+        D_8FA02010 = (s32)&D_8FA01D40[i];
         D_8FA02034 = D_8FA01950[i];
         func_8003F018((void *)D_8FA02010);
         *(f32 *)(D_8FA02010 + 0x24) = (i - 1) * 50.0f;
@@ -244,12 +255,6 @@ void func_8FA00724(void) {
 void func_8FA00AC0(void) {
 }
 
-extern void func_800498C4(void);
-extern void func_800499EC(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495BC(s16, s16, const char *, ...);
-extern void HAL_Printf(s16, s16, const char *, ...);
 extern s32 func_80054410(s32);
 extern u8 func_8005453C(s32);
 extern u8 func_8005431C(void);
@@ -303,8 +308,6 @@ const char D_8FA01CDC[] = "--- Ogawa No Yu   GameProc() start ---\n";
 
 
 extern Gfx *D_800D0510;
-extern void GfxImage_FillCurrent(Gfx **, s32);
-extern void BgStage_DrawFrame(void);
 extern void func_8006D2C0(void);
 extern s32 func_80008648(void);
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
@@ -312,6 +315,15 @@ extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void GeoRender_AdvanceFrameCounter(void);
 extern s32 ModelAnim_IsFinished(void *);
 extern void func_8FA00020(s16, s16, s16, s16);
+extern void func_8FA00AC8(void);
+
+extern s32 D_8FA01D30[];
+extern s32 D_8FA01D38;
+extern s32 D_8FA02010;
+extern s32 D_8FA02014;
+extern s32 D_8FA02024;
+extern s32 D_8FA02038;
+
 
 
 void func_8FA00E2C(void) {
@@ -346,8 +358,7 @@ void func_8FA00E2C(void) {
 }
 
 /* mkdraft:func_8FA00F4C begin */
-extern u8 *D_80087200;
-extern Vec3s D_8FA02048;
+
 extern void func_8FA005A0(f32, void *);
 
 
@@ -466,7 +477,7 @@ extern s32 func_80054488(s32 arg0, u8 arg1);
 extern u8 func_8005453C(s32 arg0);
 extern s32 func_800545B4(s32 arg0, u8 arg1);
 extern void func_8FA01110(s16 arg0);
-extern u8 *D_80087200;
+
 
 
 s32 func_8FA0125C(void) {
@@ -601,8 +612,6 @@ s32 func_8FA0125C(void) {
 }
 /* mkdraft:func_8FA0125C end */
 
-extern s32 StageContext_GetFadeMode(void);
-extern void StageFade_StartFromTransparent(s32);
 
 // Same code as fragment63's func_87E0132C; in state 1 GS advances to state 2 and
 // starts StageFade_StartFromTransparent(5) when func_8FA0125C returns 1.
@@ -641,7 +650,6 @@ void func_8FA017B0(void) {
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
 extern void func_8FA00F4C(void);
 extern s32 func_8FA01718(s32);

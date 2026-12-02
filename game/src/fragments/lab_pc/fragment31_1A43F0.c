@@ -1,31 +1,26 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment31.h"
+#include "47580.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/lab_ui_support/fragment37.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
+#include "fragment30_globals.h"
 
 
-extern void func_800226C0(s32);
 extern void Input_SetRepeatController(s32);
-extern void func_88800B24();
-extern void **D_882345F4;
+
 void func_88231170(void) {
     func_800226C0(0x5E);
     Input_SetRepeatController(D_80087200);
     func_88800B24();
-    (*(s32 *)((u8 *)(*D_882345F4) + (0xC))) = 1;
+    (*(s32 *)((u8 *)(*(u8 **)D_882345F4) + (0xC))) = 1;
 }
 
-extern Gfx *D_800D0510;
-extern unk_func_882313A4 *D_882349D0;
-extern s16 D_8800EF58;
-extern void func_88800EC8(s32);
-extern void func_88800D34(s32);
-extern void func_88800DC0(s32, u8);
 extern s32 func_8004D334(s32, s32);
 extern void func_8004D40C(s32);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_880006BC(u8 *);
-extern u8 D_88005FA0[];
+
 void func_882311B8(void) {
     u32 i;
     s16 half;
@@ -53,7 +48,7 @@ void func_882311B8(void) {
     }
     func_800498C4();
     func_800496A4(8, 1);
-    func_880006BC(D_88005FA0);
+    func_880006BC(&D_88005FA0);
     for (i = 0; i != 2; i++) {
         func_88800DC0(((s8 *)D_882349D0)[i], alpha);
     }

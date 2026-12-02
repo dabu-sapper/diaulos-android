@@ -255,6 +255,22 @@ typedef struct {
 
 typedef struct { u8 unknown00[56]; AudioPreallocatedChannel *channels[16]; } AudioPreallocatePlayer;
 
+typedef struct {
+    /* 0x00 */ u8 pad_00[0x44];
+    /* 0x44 */ void *unk_44;
+} unk_func_8001CE70;
+
+typedef struct {
+    /* 0x00 */ u8 pad_00[0x03];
+    /* 0x03 */ u8 unk_03;
+    /* 0x04 */ u8 *unk_04;
+} unk_func_8001DEB0;
+
+typedef struct {
+    /* 0x0000 */ u8 pad_0000[0x3B4C];
+    /* 0x3B4C */ SequenceLayer unk_3B4C[64];
+} unk_D_8011BE90;
+
 /* Function prototypes */
 s32 func_8001C1C0(u8 **arg0, u8 arg1);
 s32 func_8001C228(u8 *player, AudioScriptState *state, s32 cmd, s32 cmd_arg);
@@ -280,5 +296,17 @@ void func_8001F7F0(void *arg0);
 void AudioSequence_AllocateChannels(s32 player_index);
 void func_8001F9B0(void *arg0);
 void func_8001FA80(void);
+
+
+void func_8001C404(s32 arg0);
+void AudioLayer_Disable(AudioLayerDisablePrefix *layer);
+void func_8001C744(void *arg0, s32 arg1);
+void func_8001C794(s32 arg0);
+void func_8001C8FC(void *arg0, s32 arg1);
+void func_8001CB1C(void *arg0, void *arg1);
+s32 func_8001CE70(SequenceLayer *layer, s32 sameSound);
+s32 func_8001D340(L340Layer *layer, s32 cmd);
+s32 func_8001DA54(SequenceLayer *layer, s32 cmd);
+void func_8001ED64(SequencePlayer *seq_player);
 
 #endif // _1CDC0_H_

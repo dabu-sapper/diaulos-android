@@ -1,6 +1,6 @@
 #include "global.h"
 #include "fragment47.h"
-
+#include "3A00.h"
 
 extern void *func_87C00120(void *, f64, f64, f64);
 void func_86007A80(void *arg0, f64 arg1) {
@@ -11,8 +11,6 @@ void func_86007A80(void *arg0, f64 arg1) {
     func_87C00120((u8 *)arg0 + 0x60, result, result, result);
 }
 
-extern void func_86007B4C(void *, f64);
-extern void func_86007BE4(void *, s32);
 void func_86007AF8(void *arg0, f64 arg1) {
     *(f64 *)((u8 *)arg0 + 0xE0) = *(f64 *)(D_8600DE30 + 0x10);
     *(f64 *)((u8 *)arg0 + 0xE8) = *(f64 *)(D_8600DE30 + 0x70);
@@ -22,8 +20,6 @@ void func_86007AF8(void *arg0, f64 arg1) {
 
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
-extern f64 func_86009C98(void *, f64, f64);
-extern f64 D_8600DEE0;
 
 void func_86007B4C(void *arg0, f64 radius) {
     f64 value;
@@ -60,7 +56,6 @@ void func_86007CB0(void *arg0, void *config, f64 angle, f64 scale) {
 }
 
 extern f64 D_8600DE58;
-extern void func_86007E4C(u8 *, s32, s32);
 void func_86007D98(Fragment47MotionPrefix *arg0, f64 x, f64 z, f64 scale) {
     f64 displacement[3];
     f64 position[3];
@@ -199,7 +194,6 @@ f64 func_86008224(Fragment47MotionPrefix *first, Fragment47MotionPrefix *second,
 extern f64 func_87C00664(void *);
 extern void *func_87C00308(void *, void *, void *, f64);
 
-
 f64 func_8600853C(u8 *arg0, u8 *arg1, f64 arg2, f64 arg3, s32 arg4) {
     f64 result;
     f64 total;
@@ -227,7 +221,6 @@ f64 func_8600853C(u8 *arg0, u8 *arg1, f64 arg2, f64 arg3, s32 arg4) {
 
 extern f64 func_87C00664(void *);
 extern void *func_87C00308(void *, void *, void *, f64);
-
 
 f64 func_860086A4(u8 *arg0, u8 *arg1, f64 arg2, f64 arg3, s32 arg4, s32 arg5, s32 arg6) {
     f64 result;
@@ -379,7 +372,6 @@ extern f64 func_86008BB4(Fragment47MotionPrefix *, s32, u8 *, void *, f64, f64, 
 // while it was still a GLOBAL_ASM stub; that prototype is retyped to this
 // definition. The retype leaves func_86009260's object code unchanged.
 
-
 f64 func_86008D2C(Fragment47MotionPrefix *object, s32 flag, f64 *point, Fragment47SteeringVector *normal, f64 divisor, void *contact) {
     f64 unused0[3]; // FAKE: unreferenced locals pin retail's frame layout; diff score 1060 without all four
     f64 scratch[3];
@@ -473,7 +465,6 @@ f64 func_860091F4(Fragment47MotionPrefix *arg0, f64 arg1, Fragment47CurvePrefix 
     return 0.0;
 }
 
-extern f64 func_86008D2C(Fragment47MotionPrefix *, s32, f64 *, Fragment47SteeringVector *, f64, void *);
 void func_86009260(void *arg0, f64 arg1, void *arg2, s32 arg3, void *arg4) {
     s32 i;
 
@@ -484,7 +475,6 @@ void func_86009260(void *arg0, f64 arg1, void *arg2, s32 arg3, void *arg4) {
     }
 }
 
-extern s32 func_86008E64(Fragment47MotionPrefix *, s32, f64 *, Fragment47SteeringVector *);
 void func_86009318(void *arg0, void *arg1, s32 arg2) {
     s32 i;
 
@@ -578,7 +568,6 @@ void func_86009674(Fragment47MotionPrefix *object, void *vector, f64 step) {
 }
 
 extern void *func_87C001D0(void *, void *, void *);
-extern f64 D_8600DEB0;
 f64 func_860098A8(u8 *arg0) {
     f64 sp48[3];
     f64 sp30[3];
@@ -611,7 +600,6 @@ void func_86009934(Fragment47MotionPrefix *object, f64 parameter) {
     func_87C00718((u8 *)object + 0x30, (u8 *)object + 0x30, scale_30);
 }
 
-extern f32 D_80088E50[];
 void func_86009A90(Fragment47CurvePrefix *config, f64 first_angle, f64 second_angle, f64 *destination) {
     f64 projection;
 
@@ -648,7 +636,6 @@ extern float sqrtf(float value);
 // radius^2 - min(point_y^2, horizontal_distance^2). point_y is the f64 at arg0+0x8 and the
 // horizontal distance runs from the center (arg0+0x10, arg0+0x20) to the query point. The
 // sign is the flag at arg0+0x48: nonzero gives +1, zero gives -1.
-
 
 f64 func_86009C98(void *arg0, f64 arg1, f64 arg2) {
     // FAKE: the copy pins the incoming arg1 into $f12; subtracting arg1 directly makes cfe
@@ -689,7 +676,6 @@ f64 func_86009C98(void *arg0, f64 arg1, f64 arg2) {
     return *(f64 *)((u8 *)arg0 + 0x18) + sqrtf((f32)value) * (f32)sign;
 }
 /* mkdraft:func_86009C98 end */
-
 
 void func_86009D7C(void *arg0, f64 arg1, f64 arg2, f64 arg3, s32 arg4) {
     f32 cosine;

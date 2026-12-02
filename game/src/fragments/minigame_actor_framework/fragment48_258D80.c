@@ -1,8 +1,14 @@
 #include "global.h"
 #include "fragment48.h"
+#include "8470.h"
+#include "BF50.h"
+#include "dp_intro.h"
+#include "38A00.h"
+#include "3A00.h"
+#include "3FBE0.h"
+#include "4CC20.h"
 
 
-extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 s32 func_87C02D80(s32 arg0, void *camera) {
     if (arg0 != 2) {
@@ -21,7 +27,6 @@ void func_87C02DF0(u8 *arg0, s32 arg1, void *arg2, f32 arg3) {
 /* mkdraft:func_87C02E24 begin */
 // PORT: func_8003F03C is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *arg0, s16 arg1, s16 arg2, void *arg3);
 
 
 void func_87C02E24(u8 *arg0, void *arg1, void *arg2, void *arg3) {
@@ -73,7 +78,6 @@ void func_87C02F74_padding(void) {
 
 /* mkdraft:func_87C02FEC begin */
 extern void *func_87C00120(void *arg0, f64 arg1, f64 arg2, f64 arg3);
-extern void *func_87C002A8(void *arg0, void *arg1, f64 arg2);
 extern void func_87C021FC(void *arg0, void *arg1, void *arg2, f64 arg4, f64 arg6, f64 arg8);
 
 
@@ -113,7 +117,6 @@ void func_87C02FEC(void *arg0, void *arg1, f64 arg2) {
 }
 /* mkdraft:func_87C02FEC end */
 
-extern Gfx *D_800D0510;
 //!bug Declared s32 but never returns a value; the register allocation (display-list pointer
 // in v0) only matches with a non-void return type, diff score 20 as void.
 s32 func_87C03178(s32 arg0, u8 *arg1) {
@@ -123,7 +126,6 @@ s32 func_87C03178(s32 arg0, u8 *arg1) {
     }
 }
 
-extern s32 MathUtil_Random16(void);
 
 void func_87C031B8(u8 *arg0) {
     f64 vec[4];
@@ -179,9 +181,6 @@ void *func_87C03370(s32 arg0, s32 arg1) {
 
 extern void Geo_RenderRootNode(u8 *node); void WidgetTree_OpenMessagePanel_fragment48(u8 *arg0) { Geo_RenderRootNode(*(s32 *)(arg0 + 0)); } // PORT: as defined in game/src/39C70.c
 
-extern u8 D_87C04168[];
-extern s32 func_80001FF0(void);
-extern s32 func_80008970(void);
 extern void func_87C037C0(void *, void *);
 // These seven empty tests have no effect on the computation. IDO 7.1 emits the
 // loop schedule below only with them present: each one pins an induction

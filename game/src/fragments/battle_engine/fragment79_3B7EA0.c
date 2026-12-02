@@ -1,5 +1,9 @@
 #include "global.h"
 #include "fragment79.h"
+#include "63CF0.h"
+#include "641E0.h"
+#include "36300.h"
+extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8 Audio_LookupScaledRatio_fragment79(u16, u16);
@@ -13,7 +17,6 @@ const char D_8418B780[] = "maxHitWaza = %11s\n";
 const char D_8418B794[] = "now %11s atk %d dmg %d aph %d dph %d\n";
 const char D_8418B7BC[] = "candidate %11s atk %d dmg %d maph %d mdph %d val %d\n";
 const char D_8418B7F4[] = "change to %11s %3d\n";
-extern void func_8414C18C(void);
 void func_84148610(void) {
     func_84149400();
     func_8414C18C();
@@ -22,7 +25,6 @@ void func_84148610(void) {
     func_8414C4AC();
 }
 
-extern void func_84154948(u8);
 void func_84148650(u8 arg0) {
     func_84155A1C();
     func_84154948(arg0);
@@ -35,7 +37,6 @@ void func_84148680(void) {
     func_8414BEE8();
 }
 
-extern u8 *func_84154B30(u8);
 extern s32 func_84156618(u8, u8, u8);
 extern s32 func_800630C0(u8);
 
@@ -64,10 +65,7 @@ s32 func_841486B0(u8 arg0, u8 arg1) {
     }
     return v1;
 }
-extern u8 *func_84154B64(u8);
 extern void func_8414A180(void *, u8, u8);
-extern void func_84149D54(void *, u8, u8);
-extern s32 BattleRecord_HasMove(u8 *, u8);
 void func_841487A8(u8 *arg0) {
     u8 side;
     u8 other;
@@ -153,8 +151,6 @@ void func_841487A8(u8 *arg0) {
     }
 }
 
-extern u8 *func_84154B64(u8);
-extern s32 func_800643CC(s32, s32, s32);
 void func_84148A4C(u8 *arg0) {
     s32 i;
     u8 *value;
@@ -170,7 +166,6 @@ void func_84148A4C(u8 *arg0) {
     } while (i != 0xFC);
 }
 
-extern u8 *D_84195208[];
 void func_84148AC8(u8 *arg0) {
     s32 i;
 
@@ -260,12 +255,6 @@ s32 func_84148C74(u8 arg0) {
 extern u8 *D_841951F8[];
 extern u8 func_80062CE0(u8);
 extern s32 func_84156800(u8 *, s32);
-extern void func_84149D54(void *, u8, u8);
-extern void func_841485A4(u8 *, u16, u16);
-extern void func_84154820(u8, u8);
-extern u32 func_8003570C(void);
-extern void func_841557B0(void);
-extern u8 *D_84195200[];
 void func_84148D54(u8 arg0) {
     u8 m;
     u8 r3;
@@ -380,8 +369,6 @@ void func_84148D54(u8 arg0) {
 
 /* mkdraft:func_84149294 begin */
 extern u8 *D_841951F8[];
-extern u8 *D_84195208[];
-extern void func_84148D54(u8);
 // The definition takes a u8 battler index (//@src/fragments/79/fragment79_3B9B80.c),
 // but this prototype is s32 so that IDO passes the index through instead of
 // masking it with andi at each call site.
@@ -427,7 +414,6 @@ u8 func_841493E8(void) {
 
 u8 func_841493F4(void) { return D_8419D7B1; }
 
-extern u32 func_8003570C(void);
 void func_84149400(void) {
     D_8419D7B2 = func_8003570C();
 }
@@ -470,8 +456,6 @@ void func_84149430(Fragment79DamageContext *arg0) {
 }
 
 /* mkdraft:MoveDamage_ComputeBase_fragment79 begin */
-extern s32 func_800636C0(u8, u8);
-extern u8 func_80063690(u8);
 
 void MoveDamage_ComputeBase_fragment79(void *arg0) {
     Fragment79DamageContext *ctx = arg0;
@@ -495,8 +479,6 @@ void MoveDamage_ComputeBase_fragment79(void *arg0) {
 }
 /* mkdraft:MoveDamage_ComputeBase_fragment79 end */
 
-extern void func_84124360(s32 *, u8, u8);
-extern s32 func_800632CC(s32 *, u8, u8, u8, s32);
 void func_841496C0(u8 *arg0) {
     Fragment79DamageContext *ctx = (Fragment79DamageContext *)arg0;
 
@@ -513,7 +495,6 @@ void func_841496C0(u8 *arg0) {
     func_800632CC(&ctx->damage, ctx->type, ctx->defender[2], ctx->defender[3], (ctx->defender[0x15] & 8) != 0);
 }
 
-extern u8 func_80063454(u8, u8, u8, s32);
 void func_8414978C(u8 *arg0) {
     u8 *ptr;
     if (arg0[1] == 0xA5) {
@@ -563,7 +544,6 @@ void func_841497E8(void *arg0) {
 }
 
 
-extern u8 *D_841951F0;
 
 // Same code as fragment80's MoveDamage_ApplyEffect_fragment80; GS reads the level at
 // 0xC and HP at 0x28 of the Pokemon records, and effect 41 deals the move's power only
@@ -584,7 +564,7 @@ void func_84149928(void *arg0) {
         }
         return;
     case 41:
-        if ((*(unk_D_841951F0_9D4 **)(D_841951F0 + 0x9D4))->unk_40_27) {
+        if ((((unk_D_841951F0_9D4 *)D_841951F0->unk_9D4))->unk_40_27) {
             ctx->damage = ctx->power;
         } else {
             ctx->damage = 0;
@@ -793,7 +773,6 @@ void func_84149F74(u8 *arg0) {
 }
 
 /* mkdraft:func_84149FB8 begin */
-extern u8 func_80063660(u8);
 
 
 void func_84149FB8(u8 *arg0) {

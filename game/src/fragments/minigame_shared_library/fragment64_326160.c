@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment64.h"
+#include "3A00.h"
+#include "3280.h"
+#include "geo.h"
 
 
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -30,22 +33,20 @@ void func_87F034F0(void *arg0, u8 *arg1, s32 arg2) {
 }
 
 extern void func_87F034F0(void *, u8 *, s32);
-extern u8 D_80126420;
+
 
 void func_87F03700(s32 arg0, s32 arg1) {
     func_87F034F0(&D_80126420, (u8 *)arg0, arg1);
 }
 
-extern u16 D_80094904;
-extern void *D_80094908;
 extern void func_87F026E8(void *, u8 *);
 extern void func_87F05FB0(f32 [4][4], f32 [4][4], f32 *, u16 *, void *);
-s32 func_87F03730(s32 arg0, u8 *arg1) {
+s32 func_87F03730(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     u8 *object;
     f32 *scale;
     u8 *record;
 
-    object = *(u8 **)(arg1 + 20);
+    object = arg1->unk_000.unk_14;
     record = *(u8 **)(object + 32);
     if (D_80094904 != *(u16 *)(record + 24) && arg0 == 2) {
         *(s32 *)(object + 28) += 1;
@@ -70,7 +71,7 @@ s32 func_87F03730(s32 arg0, u8 *arg1) {
                 *(f32 *)(object + 80) += *(f32 *)(*(u8 **)(record + 16) + 44);
             }
             func_87F05FB0((f32 (*)[4])(object + 132),
-                          (f32 (*)[4])((u8 *)D_80094908 + 100), (f32 *)(object + 72),
+                          (f32 (*)[4])(D_80094908->unk_60.mtxf.mf), (f32 *)(object + 72),
                           (u16 *)(object + 66), scale);
         }
     }
@@ -82,7 +83,6 @@ s32 func_87F03730(s32 arg0, u8 *arg1) {
 extern void *func_87F025B8(void *, void *);
 extern void func_80037E3C(void *, s32 (*)(s32, u8 *), void *);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *, s16, s16, void *);
 u8 *func_87F03884(u8 *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4,
                      f32 arg5, s16 arg6, f32 arg7, s32 arg8) {
     u8 *object;
@@ -130,7 +130,6 @@ u8 *func_87F03884(u8 *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4,
 extern void GeoRender_ApplyMaterialState(void);
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *arg0);// PORT: as defined in game/src/4CC20.c
-extern u8 *D_8009491C;
 extern Gfx *D_800D0510;
 
 // On animation event 5, selects the palette row from the object's entry byte and
@@ -152,8 +151,8 @@ void func_87F039F0(s32 arg0, s32 arg1) {
         // ring to start at $t9. Diff score 210 without the first line, 230
         // without the second, 230 without both.
         if (D_8009491C == 0) {}
-        if (*(u8 **)(D_8009491C + 0x14) == 0) {}
-        entry = *(u8 **)(*(u8 **)(D_8009491C + 0x14) + 0x20);
+        if (D_8009491C->unk_000.unk_14 == 0) {}
+        entry = *(u8 **)((u8 *)D_8009491C->unk_000.unk_14 + 0x20);
         // FAKE: the entry byte is loaded into the first parameter, whose variable
         // is already colored $a0 (it is compared with 5 and never spilled), so the
         // reassigned web keeps $a0, where the target's lbu lands. Loading into a

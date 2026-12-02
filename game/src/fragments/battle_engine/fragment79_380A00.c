@@ -1,5 +1,12 @@
 #include "global.h"
 #include "fragment79.h"
+#include "24610.h"
+#include "641E0.h"
+#include "36300.h"
+#include "25080.h"
+#include "4420.h"
+#include "638E0.h"
+#include "3280.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 ModelAnim_IsFinished(void*);
@@ -13,20 +20,14 @@ s32 func_8411E1F8(s32);
 extern u8 *D_841911E0;
 extern u8 *D_841911E4;
 extern void func_841112C8(void);
-extern s32 D_84191208;
-extern s32 D_8419120C;
 extern void func_84111248();
-extern u8 *D_841911E8;
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
 extern void func_84120BB4(u8 *, s32);
 extern void func_8410B884(u8 *, void *, u8 *, s16);
-extern u8 *D_84193DD0;
 extern void func_8411FEE8(s32);
-extern s32 D_841911EC;
-extern s32 D_84184148;
 extern void func_8410C934(u8 *arg0, s32 arg1, s16 arg2);
 extern void func_8410E73C();
 extern void func_8410B420(u8 *, void *, s16);
@@ -54,9 +55,6 @@ void BattleAnim_ModelDispatch_044(u8 *arg0, void *arg1) {
 
 extern void func_8410B420(u8 *, void *, s16);
 extern void func_8410EA58(u8 *, void *, s16);
-extern u8 *D_841911E8;
-extern s32 D_841911EC;
-extern s32 D_84184148;
 void BattleAnim_ModelDispatch_071(u8 *arg0, void *arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_8410EA58(arg0, arg1, *(s16 *)(D_841911E8 + 0x98));
@@ -65,7 +63,6 @@ void BattleAnim_ModelDispatch_071(u8 *arg0, void *arg1) {
 
 void func_8411123C(u8 *arg0, s32 arg1) {}
 
-extern u8 *D_841911E0;
 void func_84111248(void) {
     s32 i;
 
@@ -74,7 +71,6 @@ void func_84111248(void) {
     }
 }
 
-extern u8 *D_841911E4;
 void func_841112C8(void) {
     s32 i;
 
@@ -125,11 +121,7 @@ void func_841113F8(s32 arg0, s32 arg1) {
 
 extern Vec3f D_841839C0;
 extern Vec3f D_841839CC;
-extern void func_8002421C(s32, f32, s32);
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
-extern s32 D_84191208;
-extern s32 D_8419120C;
-extern u8 * D_84193DD0;
 void BattleAnim_UpdateAudioProjections(u8 *arg0, u8 *arg1) {
     Vec3f origin = D_841839C0;
     Vec3f reference = D_841839CC;
@@ -166,9 +158,6 @@ void BattleAnim_UpdateAudioProjections(u8 *arg0, u8 *arg1) {
     }
 }
 
-extern u8 * D_841911E0;
-extern u8 * D_841911E4;
-extern s32 D_841911EC;
 void BattleAnim_RunCameraStageCallbacks(u8 *arg0, u8 *arg1) {
     for (D_841911EC = 0; D_841911EC < 7; D_841911EC++) {
         ((BattleCameraStage *)(D_841911E0 + 4))[D_841911EC].update(arg0, ((BattleCameraStage *)(D_841911E0 + 4))[D_841911EC].context);
@@ -198,30 +187,24 @@ s32 func_84111868(s32 arg0, u8 *arg1, u8 *arg2) {
     return 0;
 }
 
-extern s32 D_84191208;
-extern s32 D_8419120C;
-extern s32 D_84195208[];
 extern s32 D_841951F8[];
-extern s32 D_84195200[];
 // PORT: main_pool_alloc is declared in main_pool.h
 void BattleAnim_AllocateSideObjects(void) {
     D_84191200[0] = main_pool_alloc(2040, 0);
     D_84191200[1] = main_pool_alloc(2040, 0);
     _bzero(D_84191200[0], 2040);
     _bzero(D_84191200[1], 2040);
-    D_84191208 = (s32)D_84191200[0];
-    D_8419120C = (s32)D_84191200[1];
-    *(s32 *)((u8 *)D_84191208 + 1644) = D_84195208[0];
-    *(s32 *)((u8 *)D_8419120C + 1644) = D_84195208[1];
-    *(s32 *)((u8 *)D_84191208 + 1648) = D_841951F8[0];
-    *(s32 *)((u8 *)D_84191208 + 1652) = D_84195200[0];
-    *(s32 *)((u8 *)D_8419120C + 1648) = D_841951F8[1];
-    *(s32 *)((u8 *)D_8419120C + 1652) = D_84195200[1];
+    D_84191208 = (u8 *)D_84191200[0];
+    D_8419120C = (u8 *)D_84191200[1];
+    D_84191208->unk_66C = (s32)D_84195208[0];
+    D_8419120C->unk_66C = (s32)D_84195208[1];
+    D_84191208->unk_670 = D_841951F8[0];
+    D_84191208->unk_674 = (s32)D_84195200[0];
+    D_8419120C->unk_670 = D_841951F8[1];
+    D_8419120C->unk_674 = (s32)D_84195200[1];
     D_84193FA0 = main_pool_alloc(148, 0);
 }
 
-extern u16 D_84183BDC[6];
-extern u32 func_8003570C(void);
 void BattleAnim_SelectCameraPreset(u8 *arg0, u16 arg1) {
     s32 selector = arg1;
     switch (selector) {
@@ -328,7 +311,6 @@ void func_84111E80(void *arg0, s32 arg1) {
     }
 }
 
-extern u8 *D_84193DD0;
 extern s32 func_84111C8C(u8 *);
 extern s32 func_84111CF8(u8 *);
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
@@ -527,7 +509,6 @@ void func_84112704(void *arg0) {
 }
 
 extern u8 *D_841910DC;
-extern void func_80003F74(u8 *, u8 *, u8 *, s32);
 void BattleAnim_LoadModelResource(u8 *arg0) {
     u8 *start;
     u8 *end;
@@ -546,7 +527,6 @@ void func_8411281C(u8 *arg0) {
 /* mkdraft:func_8411283C begin */
 // PORT: func_8003F018 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void SceneObject_SetModelVariant(u8 *, s16, u16);
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 extern u8 *D_84193DD0;
@@ -572,11 +552,9 @@ void func_8411283C(u8 *arg0) {
 
 // PORT: func_8003F018 is declared in port_types.h
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
-extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 extern void SceneObject_SetModelVariant(u8 *, s16, u16);
-extern u8 * D_84193DD0;
 void func_8411293C(u8 *arg0, u8 *arg1, s16 arg2) {
     s32 index;
     func_8003F018(arg1);
@@ -589,7 +567,6 @@ void func_8411293C(u8 *arg0, u8 *arg1, s16 arg2) {
 }
 
 void func_841129E8(u8 *arg0, s16 arg1, s32 arg2) {
-    extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
     extern void SceneObject_SetModelVariant(u8 *, s16, u16);
     s32 index;
 
@@ -601,7 +578,6 @@ void func_841129E8(u8 *arg0, s16 arg1, s32 arg2) {
 
 /* mkdraft:func_84112A40 begin */
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void SceneObject_SetModelVariant(u8 *, s16, u16);
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 extern u8 *D_84193DD0;
@@ -632,8 +608,6 @@ void func_84112B44(u8 *arg0) {
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_84108E00(u8 *, s32);
 extern void func_84112158(s32 arg0, s32 arg1);
-extern s32 D_84190518;
-extern u8 * D_84193DD0;
 void BattleAnim_LoadSpecialModel(u8 *arg0) {
     if ((((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][1] & 4) != 0) {
         if (*(s16 *)(arg0 + 1624) == 50 || *(s16 *)(arg0 + 1624) == 51) {
@@ -682,8 +656,6 @@ void BattleAnim_RefreshSpeciesModel(u8 *arg0) {
     *(s16 *)(arg0 + 2036) = 0;
 }
 
-extern s32 D_84191208;
-extern s32 D_8419120C;
 extern void BattleAnim_RefreshSpeciesModel();
 void func_84112DB8(void) {
     if ((*(u16 *)((u8 *)(D_84193DD0) + (0x12))) & 1) {
@@ -723,7 +695,6 @@ void func_84112EAC(void *arg0) {
 extern void func_8411F558(u8 *, s32);
 extern void func_84112158(s32 arg0, s32 arg1);
 extern void func_8411EFE4(void *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
-extern s32 D_84191208;
 void func_84112EDC(u8 *arg0) {
     *(s16 *)(arg0 + 0x658) = *(s16 *)(arg0 + 0x65C);
     func_84112B44(arg0);
@@ -737,7 +708,7 @@ void func_84112EDC(u8 *arg0) {
     func_84112704(arg0);
     func_841242C0();
     func_8411EFE4((s32)arg0);
-    if (D_84191208 == (s32)arg0) {
+    if ((s32)D_84191208 == (s32)arg0) {
         func_8411F558(*(u8 **)(D_84193F88 + 0x168), (s32)arg0);
     } else {
         func_8411F558(*(u8 **)(D_84193F8C + 0x168), (s32)arg0);
@@ -768,8 +739,6 @@ void func_8411300C(u8 *arg0, s32 arg1) {
 // it assembles to `lui $t8, 0; addiu $t8, $t8, 0`.
 extern u8 _gp;
 extern u8 D_49B780[];
-extern s32 D_84191208;
-extern void func_80003F74(u8 *, u8 *, u8 *, s32);
 extern void func_84112FFC(u8 *, s32);
 extern void func_84113004(u8 *, s32);
 extern void func_8411300C(u8 *, s32);
@@ -798,7 +767,7 @@ void func_84113014(u8 *arg0) {
     p2 = (u8 *)((s32)&D_49B780 - (0 - (((s32)((*(s16 *)(arg0 + 0x658) * 0x20 - 0x20) + &D_5730)) & 0xFFFFFF)));
     p3 = (u8 *)((s32)&D_49B780 - (0 - (((s32)((*(s16 *)(arg0 + 0x658) * 0x20 - 0x20) + &_gp)) & 0xFFFFFF)));
     p4 = (u8 *)((s32)&D_49B780 - (0 - (((s32)((*(s16 *)(arg0 + 0x658) * 0x50 - 0x50) + &D_8970)) & 0xFFFFFF)));
-    if ((s32)arg0 == D_84191208) {
+    if ((s32)arg0 == (s32)D_84191208) {
         func_80003F74(D_84193ED8 + func_8411E1F8((s32)arg0) * 0x50, p4, p4 + 0x50, 0);
         func_80003F74(D_84193DF8 + func_8411E1F8((s32)arg0) * 0x20, p3, p3 + 0x20, 0);
         func_80003F74(D_84193E38 + func_8411E1F8((s32)arg0) * 0x30, p1, p1 + 0x30, 0);
@@ -828,11 +797,9 @@ void func_84113014(u8 *arg0) {
 }
 
 s32 func_841133EC(s32 arg0) {
-    extern u8 D_84193DDC;
     return D_84193DDC & 0xD0;
 }
 
-extern u8 D_84193DDC;
 extern s32 func_8003F904(u8 *);
 s32 func_84113400(s32 arg0) {
     func_8003F904(D_84193DD8);
@@ -861,7 +828,6 @@ void func_841134A0(u8 *arg0) {
     func_84103694((s32)D_84193DD8, arg0[0x618]);
 }
 
-extern s32 func_80062D20(u8);
 void func_841134D8(u8 *arg0) {
     func_8411FEE8(0xFFFF);
     if (arg0[0x618] != 0xF8) {
@@ -880,7 +846,6 @@ void func_84113560(s32 arg0) {
 
 extern u8 D_84190520[];
 extern u8 D_49B780[];
-extern void func_80003F74(u8 *, u8 *, u8 *, s32);
 void BattleAnim_LoadCameraTrackResource(u8 arg0) {
     u8 *rom;
     if (D_841910D8 == 20 && arg0 == 0) arg0 = 1;
@@ -892,7 +857,6 @@ void BattleAnim_LoadCameraTrackResource(u8 arg0) {
 
 extern u8 D_49B780[];
 extern u8 D_8418455C[];
-extern void func_80003F74(u8 *, u8 *, u8 *, s32);
 void BattleAnim_LoadSpeciesCameraPreset(u8 *arg0) {
     u8 *rom;
     unk_func_84113658 *destination;
@@ -908,7 +872,6 @@ void BattleAnim_LoadSpeciesCameraPreset(u8 *arg0) {
     destination->unk_0C = record.unk_0C;
 }
 
-extern u8 * D_84193DD0;
 void func_841136E8(u8 *arg0) {
     s32 index;
     if ((*(u16 *)(arg0 + 0x7F4) & 0x10) != 0) {
@@ -954,7 +917,6 @@ void func_84113920(u8 *arg0) {
 
 extern void func_84112218(u8 *, s32, s32);
 extern void func_8411EE74();
-extern u8 * D_84193DD0;
 s32 func_841139D0(u8 *arg0) {
     s32 result;
     s32 index;
@@ -1014,8 +976,6 @@ void func_84113D38(u8 *arg0) {
 }
 
 extern void func_84113560(s32);
-extern u8 D_841911FA;
-extern u8 * D_84193DD0;
 void BattleAnim_Dispatch_218(u8 *arg0) {
     s32 index;
     if (D_841911FA == 0) { func_84111C1C(); }
@@ -1030,17 +990,11 @@ void BattleAnim_Dispatch_218(u8 *arg0) {
 extern void BattleAnim_LoadSpeciesCameraPreset(u8 *);
 extern s32 func_8411F750(s32);
 extern void func_8002B43C(void);
-extern u32 func_8003570C(void);
 extern void func_8410890C(s32, s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_841125F4(void *arg0, s32 arg1);
 extern s32 func_8411E164();
 extern void func_8411FEE8(s32);
-extern u8 * D_841911E0;
-extern u8 D_841911FA;
-extern s32 D_84191208;
-extern s32 D_8419120C;
-extern u8 * D_84193DD0;
 void BattleAnim_ConfigureGuardedCategoryCamera(u8 *arg0) {
     u8 blocked = 0;
     if (func_84113430((s32)arg0) == 0) return;
@@ -1213,7 +1167,6 @@ void BattleAnim_ApplyAnimationRecord(u8 *arg0, s32 index) {
 extern void BattleAnim_SelectCameraPreset(u8 *, u16);
 extern void BattleAnim_ApplyAnimationRecord(u8 *, s32);
 extern s32 func_8411DC80(u16, s32 *, s32);
-extern u8 * D_841911E0;
 void func_84114804(u8 *arg0) {
     u8 id;
     if ((*(u16 *)(arg0 + 0x7EC) & 1) == 0) {
@@ -1252,13 +1205,9 @@ void BattleAnim_Dispatch_015(u8 *arg0) {
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_84112E40(s32 arg0);
 extern void func_8411FEE8(s32);
-extern u8 * D_841911E0;
-extern u8 * D_84193DD0;
 void func_84114A04(u8 *a){s32 i;if(!func_84113430((s32)a))return;if(a[0x618]==164)func_84112E40((s32)a);else func_84112EAC(a);func_84114804(a);func_841126C8((s32)a);if(*(s16*)(D_841911E0+152)!=33){if(a[0x618]==19){*(s16*)(D_841911E0+152)=14;func_84111348((s32)a,5);}else if(a[0x618]==57)func_84111348((s32)a,13);else if(a[0x618]==127)func_84111348((s32)a,3);else if(a[0x618]==229)func_84111348((s32)a,17);else func_84111348((s32)a,0);}if(a[0x618]==19)*(u16*)(a+2036)|=8;*(s16*)(a+2024)=0;if(*(s8*)(a+1561)<0){*(s16*)(a+2024)=*(s8*)(a+1561);func_841120AC(a,251,-*(s16*)(a+2024));}a[2038]=0;a[1562]=a[1562]-a[1563];a[1561]=*(s8*)(a+1561)-a[1563];func_8411FEE8(600);if(a[0x618]==156)func_841120AC(a,251,a[1561]);else if(a[0x618]==173){i=func_8411E1F8((s32)a);if((*(u16 *)((u8 *)D_84193DD0+(i<<4)+16)&7)!=0)func_84112324(a);}*(s32*)(a+D_841911F4*4+1480)=D_84183D50;}
 
-extern void func_80023A3C(s32, s32, s32);
 extern void func_80030420(s32, u8, s16, s32);
-extern void func_8003F4E8();
 extern void func_8410890C(s32, s32);
 extern void func_84108A10(u8 *);
 extern void func_84108E00(u8 *, s32);
@@ -1381,12 +1330,10 @@ void BattleAnim_UpdateMoveTimeline(u8 *arg0) {
 }
 
 extern void func_84108728(u8, void *, s32);
-extern void func_80023A3C(s32, s32, s32);
 extern void func_8410890C(s32, s32);
 extern void func_84112564(s32 arg0);
 extern void func_84112580(s32 arg0);
 extern s32 func_8411E164();
-extern u8 * D_841911E0;
 void BattleAnim_UpdateTimedFinishPhase(s32 object) {
     u8 *arg0 = (u8 *)object;
     if (arg0[1561] == *(s16 *)(arg0 + 2024)) {
@@ -1447,7 +1394,6 @@ extern void func_80030420(s32, u8, s16, s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_84111D64(u8 *, s32);
 extern void func_8411FEE8(s32);
-extern u8 * D_841911E0;
 void BattleAnim_Dispatch_044(u8 *arg0) {
     if (func_84113430((s32)arg0) == 0) return;
     func_84112EAC((void *)arg0);
@@ -1476,7 +1422,6 @@ extern void func_84112158(s32 arg0, s32 arg1);
 extern void func_84112564(s32 arg0);
 extern s32 func_8411E164();
 extern void func_841206D0(u8 *);
-extern u8 * D_84193DD0;
 void BattleAnim_UpdateAscentPhase(s32 arg0) {
     u8 *a = (u8 *)arg0;
     s32 trigger;
@@ -1594,7 +1539,6 @@ void func_84115A24(void *arg0)
 extern void func_80030420(s32, u8, s16, s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_8411FEE8(s32);
-extern u8 * D_841911E0;
 void BattleAnim_Dispatch_051(u8 *arg0) {
     if (func_84113430((s32)arg0) == 0) return;
     func_84112EAC((void *)arg0);
@@ -1671,7 +1615,6 @@ void BattleAnim_Dispatch_106(u8 *arg0) {
     (*(s32 *)((u8 *)((arg0 + (D_841911F4 * 4))) + (0x5C8))) = (s32) D_84183D50;
 }
 
-extern u8 * D_841911E0;
 void func_84115D4C(u8 *arg0) { if ((*(u16 *)(arg0 + 0x7EC) & 1) == 0) { s32 index = (s32)arg0[0x618] - 1; *(s16 *)(D_841911E0 + 0x98) = 14; *(u8 *)(arg0 + 0x61F) = 255; BattleAnim_ApplyAnimationRecord(arg0, index); } }
 
 extern void func_84108A10(u8 *);
@@ -1696,7 +1639,6 @@ extern void func_80030420(s32, u8, s16, s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_84111D64(u8 *, s32);
 extern void func_8411FEE8(s32);
-extern u8 * D_841911E0;
 void BattleAnim_Dispatch_107(u8 *arg0) {
     if (func_84113430((s32)arg0) == 0) {
         return;
@@ -1735,7 +1677,6 @@ void BattleAnim_Dispatch_108(u8 *arg0) {
     func_84115D98(arg0);
 }
 
-extern u8 * D_84193DD0;
 void BattleAnim_Dispatch_057(u8 *arg0) {
     *((u8 *) (((u8 *) arg0) + 0x618)) = (u8) (*((u8 *) (((u8 *) D_84193DD0) + 8)));
     *((s16 *) (((u8 *) arg0) + 0x7E8)) = 0;
@@ -1787,7 +1728,6 @@ extern void func_80030420(s32, u8, s16, s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_84111D64(u8 *, s32);
 extern void func_8411FEE8(s32);
-extern u8 * D_841911E0;
 void BattleAnim_Dispatch_058(u8 *arg0) {
     if (func_84113430((s32)arg0) == 0) return;
     func_84112EAC((void *)arg0);
@@ -1811,7 +1751,6 @@ void BattleAnim_Dispatch_058(u8 *arg0) {
 }
 
 extern void func_841088CC();
-extern void func_8003F4E8();
 extern void func_800231A0(int, s16, s32, ...);
 extern void func_8410B578(f32 arg0);
 extern void func_84112158(s32 arg0, s32 arg1);
@@ -1819,8 +1758,6 @@ extern void func_84112564(s32 arg0);
 extern s32 func_8411E164();
 extern void func_8411FEE8(s32);
 extern void func_841206D0(u8 *);
-extern u8 * D_841911E0;
-extern u8 * D_84193DD0;
 void func_84116248(s32 arg0) {
     u8 *a = (u8 *)arg0;
     if (a[0x619] == *(s16 *)(a + 0x7E8)) {
@@ -1885,10 +1822,8 @@ void func_84116410(u8 *arg0) {
     }
 }
 
-extern s32 func_8006456C(s32);
 extern void func_84108A10(u8 *);
 extern void func_8411FEE8(s32);
-extern u8 * D_84193DD0;
 void func_84116460(u8 *arg0) {
     f64 reservation;
     u8 index;
@@ -1957,8 +1892,6 @@ extern void func_84112158(s32 arg0, s32 arg1);
 extern s32 func_8411E164();
 extern void func_8411FEE8(s32);
 extern void func_841206D0(u8 *);
-extern u8 * D_841911E0;
-extern u8 * D_84193DD0;
 void func_841166C4(u8 *arg0) {
     if (*(u8 *)(arg0 + 0x619) == *(s16 *)(arg0 + 0x7E8)) {
         u8 *state = D_841911E0;
@@ -1987,7 +1920,6 @@ void func_841166C4(u8 *arg0) {
 }
 
 extern void BattleAnim_SetAnimationAndFrame(u8 *, s32, s32, s32);
-extern u8 * D_84193DD0;
 void func_84116808(u8 *arg0) {
     switch (*(s8 *)(arg0 + 0x7F6)) {
         case 1:
@@ -2007,10 +1939,7 @@ void func_84116808(u8 *arg0) {
     }
 }
 
-extern u32 func_8003570C(void);
 void func_841168A0(u8 *arg0) {
-    extern u16 D_84183BDC[6];
-    extern u32 func_8003570C(void);
     s32 sp1C;
 
     if ((*(u16 *)(arg0 + 0x7EC) & 1) == 0) {
@@ -2102,8 +2031,6 @@ extern s32 func_8411E164();
 extern s32 func_8411E164(s32 arg0);
 
 extern void func_8411FEE8(s32);
-extern u8 D_841911F8;
-extern u8 * D_84193DD0;
 void func_84116B40(u8 *arg0, s16 arg1) {
     arg0[0x61A] = arg1;
     if (D_84193DD0[9] & 0x10) {
@@ -2151,7 +2078,6 @@ void BattleAnim_ConfigureAnimationCamera(u8 *arg0) {
 
 extern void func_84116B40(u8 *, s16);
 extern void func_84112158(s32 arg0, s32 arg1);
-extern u8 * D_84193DD0;
 void func_84116EB4(u8 *arg0) { s16 height; s32 timer; if (*(s8 *)(arg0 + 0x619) <= 0) timer = *(s8 *)(arg0 + 0x619) - 1; func_84112158(arg0, 0xFE); height = *(s16 *)(*(u8 **)(arg0 + 0x44) + 0xA); if (timer < 0) func_841120AC(arg0, 0xFB, -timer); else func_841120AC(arg0, 0xFB, *(s16 *)(arg0 + 0x7E8)); if (height < 0x50) height = 0x50; if ((D_84193DD0[9] & 7) == 2 || (D_84193DD0[9] & 7) == 5) height = (s16)0x3C; func_84116B40(arg0, height); }
 
 void BattleAnim_BeginMoveAnimation(u8 *arg0) {
@@ -2181,15 +2107,12 @@ void BattleAnim_BeginMoveAnimation(u8 *arg0) {
 extern void BattleAnim_ConfigureAnimationCamera(u8 *);
 extern void func_800231A0(int, s16, s32, ...);
 extern void func_80030420(s32, u8, s16, s32);
-extern s32 func_80062D20(u8);
 extern void func_841087B8(s32 arg0, s32 arg1, s32 arg2);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_84112158(s32 arg0, s32 arg1);
 extern void func_84112E40(s32 arg0);
 extern void func_84116B40(u8 *arg0, s16 arg1);
 extern s32 func_8411E164();
-extern u8 * D_841911E0;
-extern u8 * D_84193DD0;
 void BattleAnim_InitializeCategoryAction(u8 *arg0) {
     s16 duration;
     if (func_84113430((s32)arg0) == 0) return;
@@ -2276,7 +2199,6 @@ void BattleAnim_InitializeCategoryAction(u8 *arg0) {
 
 void func_841175D4(s32 arg0) {
     extern f32 func_8413D358(s32);
-    extern u8 D_841911F8;
     s32 temp_v0;
 
     if ((func_8413D358(func_8411E1F8(arg0) & 0xFF) == 0.0f) &&
@@ -2308,7 +2230,6 @@ void func_84117648(u8 *arg0) {
     }
 }
 
-extern void func_80023A3C(s32, s32, s32);
 extern void func_8410890C(s32, s32);
 void func_841176E0(void *arg0) {
     if (((*(s16 *)((u8 *)(arg0) + (0x7E8))) == (*(u8 *)((u8 *)(arg0) + (0x619)))) && ((*(u8 *)((u8 *)(D_84193DD0) + (9))) & 0x10)) {
@@ -2318,7 +2239,6 @@ void func_841176E0(void *arg0) {
 }
 
 extern void func_84111348(s32 arg0, s32 arg1);
-extern u8 * D_841911E0;
 void BattleAnim_UpdateMoveFramesAndCamera(u8 *arg0) {
     if (arg0[1560] == 199) arg0[1562] = 120;
     if (arg0[1560] == 205) arg0[1562] = 90;
@@ -2338,7 +2258,6 @@ void BattleAnim_UpdateMoveFramesAndCamera(u8 *arg0) {
 }
 
 extern void func_8410B578(f32 arg0);
-extern u8 * D_84193DD0;
 void func_84117880(u8 *arg0) {
     if ((s8)arg0[0x619] + 1 != *(s16 *)(arg0 + 0x7E8)) return;
     if ((D_84193DD0[9] & 7) == 2) func_8410B578(10.0f);
@@ -2375,7 +2294,6 @@ void func_841179C4(u8 *arg0) {
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_84120BB4(u8 *, s32);
 void func_84117A24(u8 *arg0) {
-    extern u8 *D_841911E0;
 
     if (((*(s8 *)(arg0 + 0x619) + 2) == *(s16 *)(arg0 + 0x7E8)) &&
         (*(u8 *)(arg0 + 0x618) == 0xC7)) {
@@ -2386,10 +2304,7 @@ void func_84117A24(u8 *arg0) {
     }
 }
 
-extern void func_80023A3C(s32, s32, s32);
-extern void func_80024480(s16, s32);
 extern void func_800231A0(int, s16, s32, ...);
-extern u8 * D_84193DD0;
 void BattleAnim_DispatchActionFeedback(u8 *arg0) {
     s32 selection;
     selection = arg0[1560];
@@ -2508,7 +2423,6 @@ void func_84117DC4(u8 *arg0) {
     }
 }
 
-extern void func_80023A3C(s32, s32, s32);
 extern void func_841087B8(s32 arg0, s32 arg1, s32 arg2);
 extern s32 func_84111C8C(u8 *);
 extern void func_84111D64(u8 *arg0, s32 arg1);
@@ -2575,7 +2489,6 @@ extern void func_84108E00(u8 *, s32);
 extern void func_84112158(s32 arg0, s32 arg1);
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern s32 func_8411E164(s32 arg0);
-extern u8 * D_84193DD0;
 void func_84118138(u8 *arg0) {
     BattleAnim_UpdateMoveFramesAndCamera(arg0);
     if (*(s16 *)(arg0 + 0x7E8) == 0) {
@@ -2610,7 +2523,6 @@ extern void func_8410890C(s32, s32);
 extern void func_84108E00(u8 *, s32);
 extern void func_84112158(s32 arg0, s32 arg1);
 extern s32 func_8411DC80(u16, s32 *, s32);
-extern u8 * D_84193DD0;
 void func_841182E0(u8 *a){s32 i;if(*(s16*)(a+0x7E8)==0)func_84112158((s32)a,0xFE);if(func_84117CAC(a)){BattleAnim_DispatchActionFeedback(a);func_80023A3C(9,0,0);*(u16*)(a+0x7F4)|=0x20;}func_84117C18(a);if(*(s8*)(a+0x619)+10==*(s16*)(a+0x7E8))func_84112580((s32)a);if(func_8411DC80(*(u16*)(a+0x1A),D_84183A50,10)){if((*(s32*)(a+0x48)>>16)==0)func_84112464(a);}else if((*(s32*)(a+0x48)>>16)==6)func_84112464(a);if(*(s16*)(a+0x7E8)==8)func_8410890C(0xFE,(s32)a);if(*(s16*)(a+0x7E8)==9){i=func_8411E1F8((s32)a);if((*(u16*)((u8*)D_84193DD0+(i<<4)+0x12)&2)||(i=func_8411E1F8((s32)a),(*(u16*)((u8*)D_84193DD0+(i<<4)+0x12)&4)))func_84108E00(a,1);}func_841139D0(a);func_84117648(a);}
 
 extern void BattleAnim_UpdateMovementByType(u8 *, s32);
@@ -2722,7 +2634,6 @@ void func_84118794(u8 *arg0) {
 }
 
 extern s32 func_841133EC(s32 arg0);
-extern u8 * D_84193DD0;
 void BattleAnim_DispatchAnimationStart(u8 *arg0) {
     if (func_841133EC((s32)arg0) == 0 && *(s8 *)(arg0 + 2038) == 0) {
         switch (*(u16 *)(D_84193DD0 + 4)) {
@@ -2764,7 +2675,6 @@ void BattleAnim_Dispatch_064(s32 arg0) {
 extern void func_84103694(s32, s16);
 extern void func_84113560(s32 arg0);
 extern void func_8411FEE8(s32);
-extern u8 * D_84193DD0;
 void BattleAnim_DispatchCategoryRecord(u8 *arg0) {
     func_8411FEE8(80);
     if (*(s16 *)(arg0 + 2024) < 2) return;
@@ -2801,8 +2711,6 @@ extern void BattleAnim_SelectCameraPreset(u8 *arg0, u16 arg1);
 extern void func_80030420(s32, u8, s16, s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_8411FEE8(s32);
-extern u8 * D_841911E0;
-extern u8 * D_84193DD0;
 void BattleAnim_RefreshCategoryCamera(u8 *arg0) {
     s16 previous;
     u8 *camera;
@@ -2879,7 +2787,6 @@ extern s32 func_841133EC(s32 arg0);
 extern s32 func_8411E164();
 extern void func_8411FEE8(s32);
 extern void func_841206D0(u8 *);
-extern u8 * D_84193DD0;
 void BattleAnim_UpdateCategoryActionTimeline(u8 *arg0) {
     if (*(s8 *)(arg0 + 2038) == 1) return;
     if (func_841133EC((s32)arg0) != 0) return;
@@ -3030,10 +2937,6 @@ extern void func_84103694(s32, s16);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_84113560(s32 arg0);
 extern void func_8411FEE8(s32);
-extern u8 * D_841911E0;
-extern s32 D_84191208;
-extern s32 D_8419120C;
-extern u8 * D_84193DD0;
 void BattleAnim_DispatchDelayedCategory(u8 *arg0) {
     if (*(s16 *)(arg0 + 2024) < 2) return;
     arg0[2038] = 2;
@@ -3084,9 +2987,6 @@ void BattleAnim_Dispatch_199(u8 *arg0) {
 }
 
 /* mkdraft:func_84119630 begin */
-extern u8 *D_84193DD0;
-extern s32 D_84191208;
-extern s32 D_8419120C;
 extern s32 func_841133EC(s32);
 extern void func_84112564(s32);
 extern void func_84112580(s32);
@@ -3095,7 +2995,6 @@ extern void func_80023A3C(s32, s32, s32);
 extern void BattleAnim_UpdateMovementByType(u8 *, s32);
 extern void func_841206D0(u8 *);
 extern void func_8411FEE8(s32);
-extern void func_80024180(u32, s32);
 
 void func_84119630(u8 *arg0) {
     if (*(s8 *)(arg0 + 0x7F6) == 1) {
@@ -3311,8 +3210,6 @@ extern void func_84112564(s32 arg0);
 extern void func_84112580(s32 arg0);
 extern void func_84112E40(s32 arg0);
 extern void func_8411FEE8(s32);
-extern u8 * D_841911E0;
-extern u8 * D_84193DD0;
 void BattleAnim_InitializeCategorySequence(u8 *arg0) {
     if (func_84113430((s32)arg0) == 0) return;
     func_841126C8((s32)arg0);
@@ -3507,7 +3404,6 @@ void func_8411A310(u8 *arg0) {
 
 void func_8411A3D4(void *arg0) {
     extern u8 D_84183C74;
-    extern u32 func_8003570C(void);
     void *temp_v1;
 
     if ((*(u16 *)((u8 *)arg0 + 0x7EC) & 1) == 0) {
@@ -3551,13 +3447,11 @@ void BattleAnim_Dispatch_037(u8 *arg0) {
     }
 }
 
-extern void func_80024480(s16, s32);
 extern void func_84108A10(u8 *);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_84112158(s32 arg0, s32 arg1);
 extern void func_84112564(s32 arg0);
 extern void func_8411FEE8(s32);
-extern u8 * D_841911E0;
 void func_8411A544(u8 *arg0) {
     if (*(s8 *)(arg0 + 0x7F6) == 3) return;
     if (func_84113430((s32)arg0) == 0) return;
@@ -3641,8 +3535,6 @@ void BattleAnim_Dispatch_226(u8 *arg0) {
 }
 
 extern void func_8411FEE8(s32);
-extern s32 func_8006456C(s32);
-extern u8 *D_84193DD0;
 void BattleAnim_ResetPackedModelState(u8 *arg0) {
     s32 variant;
     struct {
@@ -3683,10 +3575,8 @@ void BattleAnim_Dispatch_024(u8 *arg0) {
     }
 }
 
-extern s32 func_8006456C(s32);
 extern void func_84108A10(u8 *);
 extern void func_8411FEE8(s32);
-extern u8 * D_84193DD0;
 void func_8411A964(u8 *arg0) {
     s32 first;
     s32 second;
@@ -3748,15 +3638,12 @@ void BattleAnim_Dispatch_127(s32 arg0) {
     *(s32 *)((u8 *)(arg0 + (D_841911F4 * 4)) + 0x5C8) = D_84183D50;
 }
 
-extern u32 func_8003570C(void);
 extern void func_8410890C(s32, s32);
 extern void func_84108A10(u8 *);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_84111D64(u8 *, s32);
 extern void func_84112564(s32);
 extern void func_8411FEE8(s32);
-extern u8 * D_841911E0;
-extern u8 * D_84193DD0;
 void func_8411ABAC(u8 *arg0) {
     if (func_84113430((s32)arg0) == 0) return;
     func_841126C8((s32)arg0); *(s16 *)(arg0 + 0x7E8) = 0; func_8411FEE8(0x258);
@@ -3801,8 +3688,6 @@ void BattleAnim_Dispatch_101(u8 *arg0) {
     }
 }
 
-extern s32 func_8006456C(s32);
-extern u8 * D_84193DD0;
 void BattleAnim_Dispatch_099(u8 *arg0) { s32 first; s32 second; u8 saved; s32 result; first = func_8411E1F8((s32)arg0); *(u16 *)(arg0 + 0x65C) = *(u16 *)((u8 *)D_84193DD0 + (first << 4) + 0xC); saved = (u8)func_8411E1F8((s32)arg0); second = func_8411E1F8((s32)arg0); result = func_8006456C(*(u16 *)((u8 *)D_84193DD0 + (second << 4) + 0x14)); func_84112FD0(*(u8 **)(arg0 + 0x5C0), *(u16 *)(arg0 + 0x65C), *(Func80041FA0State *)((u8 *)D_84193DD0 + (saved << 4) + 0x18), result); *(u8 *)(arg0 + 0x7F6) = 3; }
 
 extern void func_800231A0(int, s16, s32, ...);
@@ -3810,7 +3695,6 @@ extern void func_800231A0(int, s16, s32, ...);
 extern void func_84108728(u8, void *, s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern s32 func_8411E164();
-extern u8 * D_841911E0;
 void func_8411AEA8(u8 *arg0) {
     u8 *entry;
     if (func_800427B8(*(s32 *)(arg0 + 0x5C0))) {
@@ -3830,7 +3714,6 @@ void func_8411AEA8(u8 *arg0) {
     }
 }
 
-extern u8 *D_841911E0;
 void func_8411AF6C(u8 *arg0) {
     u8 *entry;
     s32 index;
@@ -3866,7 +3749,6 @@ extern void func_84111348(s32 arg0, s32 arg1);
 extern void BattleAnim_SelectCameraPreset(u8 *, u16);
 extern void func_84111D64(u8 *arg0, s32 arg1);
 extern void func_8411FEE8(s32);
-extern u8 * D_841911E0;
 void func_8411B070(u8 *arg0) {
     if (func_84113430((s32)arg0)) {
         *(s16 *)(arg0 + 0x7E8) = 0;
@@ -3891,7 +3773,6 @@ void func_8411B070(u8 *arg0) {
 
 extern void func_84111D64(u8 *, s32);
 extern void func_84112564(s32);
-extern u8 * D_841911E0;
 void func_8411B160(u8 *arg0) { if (*(s8 *)(arg0 + 0x619) == *(s16 *)(arg0 + 0x7E8)) { arg0[0x7F6] = 2; if (*(s16 *)(D_841911E0 + 0x98) == 4) *(f32 *)(D_841911E0 + 0x88) = 60.0f; func_84112564(arg0); } if (ModelAnim_IsFinished(arg0) != 0) { func_84111E50(arg0, (*(u8 **)(arg0 + 0x2D4))[0x139D]); func_84111D64(arg0, (*(u8 **)(arg0 + 0x2D4))[0x139C]); } }
 
 extern void BattleAnim_Dispatch_099(u8 *);
@@ -3957,7 +3838,6 @@ extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_84112564(s32);
 extern void func_8411EFE4(void *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern void func_8411FEE8(s32);
-extern u8 * D_841911E0;
 void BattleAnim_Dispatch_080(u8 *arg0) {
     switch (*(s8 *)(arg0 + 0x7F6)) {
     case 1:
@@ -4012,7 +3892,6 @@ void BattleAnim_Dispatch_149(u8 *arg0) {
     }
 }
 
-extern void func_80023A3C(s32, s32, s32);
 extern void func_84108728(u8, void *, s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_84112564(s32 arg0);
@@ -4020,8 +3899,6 @@ extern void func_84112580(s32 arg0);
 extern void BattleAnim_RefreshSpeciesModel();
 extern s32 func_8411E164();
 extern void func_8411FEE8(s32);
-extern u8 * D_841911E0;
-extern u8 * D_84193DD0;
 void func_8411B5A8(u8 *arg0) {
     switch (*(s8 *)(arg0 + 0x7F6)) {
     case 1:
@@ -4064,9 +3941,7 @@ void func_8411B710(u8 *arg0) {
     }
 }
 
-extern s32 func_8006456C(s32);
 extern void func_8411FEE8(s32);
-extern u8 * D_84193DD0;
 void func_8411B75C(u8 *arg0) {
     s32 reservation;
     u8 padding;
@@ -4199,8 +4074,6 @@ void func_8411BAB8(u8 *arg0) {
 }
 
 extern void func_8411EE74(u8 *);
-extern u32 func_8003570C(void);
-extern s32 func_8006456C(s32);
 extern void func_84111248(void);
 extern void func_8411FEE8(s32);
 extern void func_8410C544(u8 *arg0, void *arg1, s32 arg2);// PORT: as defined in game/src/fragments/battle_engine/fragment79_37A6E0.c
@@ -4255,9 +4128,6 @@ void BattleAnim_Dispatch_086(u8 *arg0) {
 }
 
 extern void func_8410C720(u8 *, u8 *, f32, f32, f32, s32);
-extern void func_80023A3C(s32, s32, s32);
-extern void func_80024480(s16, s32);
-extern s32 func_8006456C(s32);
 extern void func_8410890C(s32, s32);
 extern void func_8410B884(u8 *, void *, u8 *, s16);
 extern void func_84111348(s32 arg0, s32 arg1);
@@ -4267,8 +4137,6 @@ extern void func_8411EE74();
 extern void func_8411EF08(u8 *arg0);
 extern void func_8411FEE8(s32);
 extern void func_841206D0(u8 *);
-extern u8 * D_841911E0;
-extern u8 * D_84193DD0;
 void BattleAnim_UpdateCategoryCameraSequence(u8 *arg0) {
     s16 saved_camera;
     switch (*(s8 *)(arg0 + 2038)) {
@@ -4386,13 +4254,13 @@ extern void func_8410C720(u8 *, u8 *, f32, f32, f32, s32);
 
 void func_8411C1D4(u8 *arg0, u8 *arg1, s32 arg2) {
     *(s16 *)(arg1 + 0x98) = 0;
-    if (*(s16 *)((u8 *)D_84191208 + 0x7E8) == 1) {
+    if (D_84191208->unk_7E8 == 1) {
         func_8410B884(*(u8 **)arg1, arg0, arg1, *(s16 *)(arg0 + 0x20));
     }
-    if (*(s16 *)((u8 *)D_84191208 + 0x7E8) == arg2 - 0x23) {
+    if (D_84191208->unk_7E8 == arg2 - 0x23) {
         *(f32 *)(arg1 + 0x44) = 0.0f;
     }
-    if (*(s16 *)((u8 *)D_84191208 + 0x7E8) < arg2 - 0x23) {
+    if (D_84191208->unk_7E8 < arg2 - 0x23) {
         func_8410C720(*(u8 **)arg1, arg0, 50.0f, 70.0f, 0.0f, 0);
     } else {
         func_8410C720(*(u8 **)arg1, arg0, 75.0f, 30.0f, 0.5f, 0x1C71);
@@ -4449,10 +4317,6 @@ void func_8411C310(s32 arg0) {
 
 extern void func_8410AE50(u8 *, s16, s16, s16, s16);
 extern void func_8411C1D4(u8 *, u8 *, s32);
-extern s32 Math_StepToS32(s32, s32, s32, s32);
-extern void func_80023A3C(s32, s32, s32);
-extern void func_80024480(s16, s32);
-extern s32 func_8006456C(s32);
 extern void func_8410890C(s32, s32);
 extern void func_84108A10(u8 *);
 extern void func_8410C544(u8 *arg0, void *arg1, s32 arg2);// PORT: as defined in game/src/fragments/battle_engine/fragment79_37A6E0.c
@@ -4464,11 +4328,6 @@ extern void func_84112564(s32 arg0);
 extern void func_8411EE74();
 extern void func_8411EF08(u8 *arg0);
 extern void func_8411FEE8(s32);
-extern u8 * D_841911E0;
-extern u8 * D_841911E4;
-extern s32 D_84191208;
-extern s32 D_8419120C;
-extern u8 * D_84193DD0;
 void BattleAnim_UpdateSideTrackViewportTransition(u8 *arg0) {
     switch (*(s8 *)(arg0 + 2038)) {
     case 1:
@@ -4501,7 +4360,7 @@ void BattleAnim_UpdateSideTrackViewportTransition(u8 *arg0) {
             func_8410B1CC();
             func_8411EE74(D_84191208);
             func_8411EF08(D_8419120C);
-            *(u8 *)((u8 *)D_8419120C + 29) = 0;
+            D_8419120C->unk_1D = 0;
             *(s16 *)(arg0 + 2024) = 0;
             *(s8 *)(arg0 + 2038) = 3;
             func_8411FEE8(0);
@@ -4522,7 +4381,7 @@ void BattleAnim_UpdateSideTrackViewportTransition(u8 *arg0) {
             *(s16 *)(D_841911E0 + 152) = 0;
             func_84111348(D_8419120C, 26);
             func_84112158(D_8419120C, 252);
-            func_80024480(*(s16 *)((u8 *)D_8419120C + 1624), 4);
+            func_80024480(D_8419120C->unk_658, 4);
             func_84112564(D_8419120C);
             func_8411FEE8(800);
             *(s8 *)(arg0 + 2038) = 5;
@@ -4543,17 +4402,16 @@ void BattleAnim_UpdateSideTrackViewportTransition(u8 *arg0) {
 
 extern void func_8410C400(u8 *, void *, f32, f32, f32, s32);
 extern void func_8410B884(u8 *arg0, void *arg1, u8 *arg2, s16 arg3);
-extern s32 D_84191208;
 void func_8411C7B8(void *arg0, void *arg1, s32 arg2) {
     *(s16 *)((u8 *)arg1 + 0x98) = 0;
-    if (*(s16 *)((u8 *)D_84191208 + 0x7E8) == 1) {
+    if (D_84191208->unk_7E8 == 1) {
         func_8410B884(*(u8 **)arg1, arg0, arg1, *(s16 *)((u8 *)arg0 + 0x20));
         *(s16 *)((u8 *)arg1 + 0x3C) = 0;
     }
-    if (arg2 == *(s16 *)((u8 *)D_84191208 + 0x7E8)) {
+    if (arg2 == D_84191208->unk_7E8) {
         *(f32 *)((u8 *)arg1 + 0x44) = 0.0f;
     }
-    if (*(s16 *)((u8 *)D_84191208 + 0x7E8) < arg2) {
+    if (D_84191208->unk_7E8 < arg2) {
         func_8410C400(*(u8 **)arg1, arg0, 50.0f, 30.0f, 0.0f, 0);
     } else {
         func_8410C400(*(u8 **)arg1, arg0, 80.0f, 30.0f, 0.5f, 0x1C71);
@@ -4573,8 +4431,8 @@ void func_8411C8A0(s32 arg0) {
     func_8410C304(*(u8 **)D_841911E0, D_84191208, *(s16 *)(D_841911E0 + 0x98));
     func_841112C8();
     func_8410C304(*(u8 **)D_841911E4, D_8419120C, *(s16 *)(D_841911E4 + 0x98));
-    *(u8 *)((u8 *)(u32)D_84191208 + 1) &= 0xFFFE;
-    *(u8 *)((u8 *)(u32)1 + D_8419120C) &= 0xFFFE;
+    *(u8 *)((u8 *)D_84191208 + 1) &= 0xFFFE;
+    *(u8 *)((u8 *)(u32)1 + (s32)D_8419120C) &= 0xFFFE;
     *(s32 *)((u8 *)arg0 + (D_841911F4 * 4) + 0x5C8) = D_84183D50;
 }
 
@@ -4588,16 +4446,8 @@ void BattleAnim_Dispatch_184(s32 arg0) {
 }
 
 extern void func_8411C7B8(void *, void *, s32);
-extern s32 Math_StepToS32(s32, s32, s32, s32);
-extern void func_80023A3C(s32, s32, s32);
-extern s32 func_8006456C(s32);
 extern void func_8410B104(void);
 extern void func_8411FEE8(s32);
-extern u8 * D_841911E0;
-extern u8 * D_841911E4;
-extern s32 D_84191208;
-extern s32 D_8419120C;
-extern u8 * D_84193DD0;
 void func_8411C9DC(u8 *arg0) {
     switch (*(s8 *)(arg0 + 0x7F6)) {
     case 1:
@@ -4670,10 +4520,6 @@ void func_8411CC2C(s32 arg0) {
 }
 
 extern void func_8410AE50(u8 *, s16, s16, s16, s16);
-extern s32 Math_StepToS32(s32, s32, s32, s32);
-extern void func_80023A3C(s32, s32, s32);
-extern void func_80024480(s16, s32);
-extern s32 func_8006456C(s32);
 extern void func_8410890C(s32, s32);
 extern void func_84108A10(u8 *);
 extern void func_84111248(void);
@@ -4684,11 +4530,6 @@ extern void func_8411C7B8(void *arg0, void *arg1, s32 arg2);
 extern void func_8411EE74();
 extern void func_8411EF08(u8 *arg0);
 extern void func_8411FEE8(s32);
-extern u8 * D_841911E0;
-extern u8 * D_841911E4;
-extern s32 D_84191208;
-extern s32 D_8419120C;
-extern u8 * D_84193DD0;
 void BattleAnim_UpdateSideViewportTransition(u8 *arg0) {
     switch (*(s8 *)(arg0 + 2038)) {
     case 1:
@@ -4738,10 +4579,10 @@ void BattleAnim_UpdateSideViewportTransition(u8 *arg0) {
         func_8411C7B8((u8 *)D_8419120C, D_841911E4, 120);
         if (*(s16 *)(arg0 + 2024) == 160) {
             func_8411EF08(D_8419120C);
-            *(u8 *)((u8 *)D_8419120C + 29) = 0;
+            D_8419120C->unk_1D = 0;
             func_841113F8(D_8419120C, 26);
             func_84112158(D_8419120C, 252);
-            func_80024480(*(s16 *)((u8 *)D_8419120C + 1624), 4);
+            func_80024480(D_8419120C->unk_658, 4);
             func_84112564(D_8419120C);
             func_8411FEE8(800);
             *(s8 *)(arg0 + 2038) = 5;
@@ -4773,8 +4614,8 @@ void BattleAnim_Dispatch_232(s32 arg0) {
     func_84113560(0x12A);
     func_84111248();
     func_8410C304(*(u8 **)D_841911E0, D_84191208, *(s16 *)(D_841911E0 + 0x98));
-    *(u8 *)((u8 *)(u32)D_84191208 + 1) &= 0xFFFE;
-    *(u8 *)((u8 *)(u32)1 + D_8419120C) &= 0xFFFE;
+    *(u8 *)((u8 *)D_84191208 + 1) &= 0xFFFE;
+    *(u8 *)((u8 *)(u32)1 + (s32)D_8419120C) &= 0xFFFE;
     *(s32 *)((u8 *)arg0 + (D_841911F4 * 4) + 0x5C8) = D_84183D50;
 }
 
@@ -4786,14 +4627,9 @@ void BattleAnim_Dispatch_233(s32 arg0) {
     }
 }
 
-extern void func_80023A3C(s32, s32, s32);
-extern s32 func_8006456C(s32);
 extern void func_8410890C(s32, s32);
 extern void func_8411C7B8(void *arg0, void *arg1, s32 arg2);
 extern void func_8411FEE8(s32);
-extern u8 * D_841911E0;
-extern s32 D_84191208;
-extern u8 * D_84193DD0;
 void BattleAnim_UpdateTimedEffectSequence(u8 *arg0) {
     switch (*(s8 *)(arg0 + 2038)) {
     case 1:
@@ -4851,7 +4687,6 @@ extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_8411FEE8(s32);
-extern u8 * D_841911E0;
 void func_8411D388(u8 *arg0) {
     f32 position[3];
     f32 distance;
@@ -4877,7 +4712,6 @@ void func_8411D388(u8 *arg0) {
     }
 }
 
-extern void func_80024480(s16, s32);
 void BattleAnim_Dispatch_008(u8 *arg0) {
     (*(s16 *)((u8 *)(arg0) + (0x7E8))) = 0;
     if (func_841139D0(arg0) == 0) {
@@ -4982,10 +4816,8 @@ void func_8411D65C(void) {
 
 // PORT: func_800428F8 is declared in port_types.h
 extern void func_8003F818(s32 *, s32);
-extern s32 func_8006456C(s32);
 extern void func_841125A4(s32 arg0);
 extern void func_8411EFE4(void *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
-extern s32 D_84191208;
 extern u8 * D_84193DD0;
 void BattleAnim_InitializeActorFromSide(u8 *arg0) {
     u16 *requested_species;
@@ -5001,12 +4833,12 @@ void BattleAnim_InitializeActorFromSide(u8 *arg0) {
     func_8411281C(arg0);
     func_84113014(arg0);
     func_8411293C(arg0, arg0, 0);
-    if ((s32)arg0 == D_84191208) *(s16 *)(D_84193FA0 + 116) = *(s16 *)(arg0 + 1624);
+    if ((s32)arg0 == (s32)D_84191208) *(s16 *)(D_84193FA0 + 116) = *(s16 *)(arg0 + 1624);
     *(s16 *)(D_84193FA0 + 118) = *(s16 *)(arg0 + 1624);
     func_84112704(arg0);
     func_841242C0();
     if (*(s16 *)(arg0 + 1624) == 50 || *(s16 *)(arg0 + 1624) == 51) arg0[2] &= ~0x40;
-    if ((s32)arg0 == D_84191208) func_841125A4(arg0);
+    if ((s32)arg0 == (s32)D_84191208) func_841125A4(arg0);
     func_8003F818((s32 *)D_84193DD8, D_8419051C);
     func_8411EFE4((s32)arg0);
     func_841125A4(arg0);
@@ -5014,16 +4846,11 @@ void BattleAnim_InitializeActorFromSide(u8 *arg0) {
     *(s16 *)(arg0 + 2026) = 0;
     arg0[1567] = 255;
     *(u16 *)(arg0 + 2028) &= ~1;
-    if ((s32)arg0 == D_84191208) D_84193FA0[52] = 1;
+    if ((s32)arg0 == (s32)D_84191208) D_84193FA0[52] = 1;
     else D_84193FA0[65] = 1;
 }
 
 void func_8411D9B4(void) {
-    extern s32 D_84191208;
-    extern s32 D_8419120C;
-    extern u8 D_84190410;
-    extern u8 D_84190411;
-    extern u8 D_841911FA;
     extern void BattleAnim_InitializeActorFromSide(u8 *);
     extern void func_8411D65C(void);
 
@@ -5047,8 +4874,8 @@ void func_8411DA2C(u8 *arg0) {
 extern void func_8411DA2C();
 
 void func_8411DA4C(void) {
-    *(u16 *)((u8 *)D_84191208 + 0x7EC) &= ~1;
-    *(u16 *)((u8 *)D_8419120C + 0x7EC) &= ~1;
+    D_84191208->unk_7EC &= ~1;
+    D_8419120C->unk_7EC &= ~1;
     func_8411FF1C();
     func_8411DA2C((u8 *)D_84191208);
     func_8411DA2C((u8 *)D_8419120C);
@@ -5060,14 +4887,10 @@ void func_8411DA4C(void) {
 }
 /* mkdraft:func_8411DA4C end */
 
-extern u8 D_84190410;
-extern u8 D_84190411;
 extern void func_8411DA2C(u8 *arg0);
-extern s32 D_84191208;
-extern s32 D_8419120C;
 void BattleAnim_UpdateBothSideCallbacks(void) {
-    *(u16 *)((u8 *)D_84191208 + 2028) |= 1;
-    *(u16 *)((u8 *)D_8419120C + 2028) |= 1;
+    D_84191208->unk_7EC |= 1;
+    D_8419120C->unk_7EC |= 1;
     if (D_84190410 == 0) {
         func_841242D8();
         func_8411FF1C();

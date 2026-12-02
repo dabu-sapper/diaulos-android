@@ -1,6 +1,18 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment41.h"
+#include "44E70.h"
+#include "4AAD0.h"
+#include "56F90.h"
+#include "65820.h"
+#include "78D0.h"
+#include "7A50.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "3E40.h"
+#include "8470.h"
+#include "4CC20.h"
+#include "3280.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void Gfx_FreeDisplayListBuffers(void);
@@ -30,11 +42,8 @@ void func_88C00020(Frag41_Input *arg0) {
     Input_SetRepeatController(D_80087200);
 }
 
-extern void func_800226C0(s32);
 extern s32 GbSave_SetRelativeRtcTime(u8 port, u16 days, u8 hours, u8 minutes, u8 seconds);
 extern void func_8005F620(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
-extern s32 Input_GetRepeatedDPad(void);
-extern u32 D_800CDA34;
 
 // View of the play clock at the top of Frag41_State: days/hours/minutes/seconds at
 // 0x0-0x4, the last tick at 0x8, the sub-second frame counter at 0xC, and the edit
@@ -169,8 +178,6 @@ s32 func_88C00084(void) {
     return result;
 }
 
-extern Gfx* D_800D0510;
-
 void func_88C006B8(void) {
     GfxImage_FillRectangle(&D_800D0510, 50, 90, 293, 155, 0x7C67);
     func_800498C4();
@@ -224,9 +231,6 @@ void func_88C006B8(void) {
 }
 
 /* mkdraft:func_88C00AB0 begin */
-extern u32 D_800CDA34;
-extern s32 func_80001FF0(void);
-extern void func_800226C0(s32);
 
 // View of D_88C01A60 as a wall clock: func_88C00AB0 advances unk0C by the frame
 // count elapsed since the unk08 timestamp, then cascades unk04/unk03/unk02/unk00
@@ -362,11 +366,8 @@ void func_88C00CE4(f32 arg0, s32 arg1) {
     gSP2Triangles(D_800D0510++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
 /* mkdraft:func_88C00CE4 end */
-
-extern u8 D_80094E38[];
 extern void GfxImage_FillCurrent(void *arg0, u16 arg1);
 extern s32 func_80008648(void);
-extern void BgStage_DrawFrame(void);
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 
@@ -400,10 +401,6 @@ void func_88C0107C(s32 arg0) {
     func_80008648();
 }
 
-extern s32 func_80001FF0(void);
-extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
-extern void func_88C0107C(s32);
 void func_88C01398(void) {
     u16 count;
     s32 i;
@@ -431,7 +428,6 @@ void func_88C01494(void) {
 }
 
 extern void func_800225C4(s32);
-extern void StageFade_StartFromTransparent(s32);
 void func_88C014D8(void) {
     u16 count;
     s32 i;
@@ -449,8 +445,6 @@ void func_88C014D8(void) {
 }
 
 /* mkdraft:func_88C015DC begin */
-extern void func_8004C8C0(s32);
-extern void func_80057908(s32);
 extern void func_8005A014(s32);
 extern void func_8005A034(s32);
 extern s32 func_8005D92C(s32);

@@ -1,5 +1,8 @@
 #include "global.h"
+#include "4EE50.h"
 #include "fragment44.h"
+#include "47580.h"
+#include "4CC20.h"
 
 
 // Not referenced by code or data (debug format strings); they open this file's .rodata.
@@ -298,11 +301,8 @@ extern struct Cursor44 *D_8AF3A6E0;
 
 extern void *D_8AF3A5D8, *D_8AF3A5DC, *D_8AF3A5E0, *D_8AF3A5E4, *D_8AF3A5E8, *D_8AF3A5EC, *D_8AF3A5F0, *D_8AF3A664;
 
-extern s32 func_8004C8C0(s32); // PORT: func_8004C990 is declared in port_types.h
 
-extern void func_800476A0(void *,s32), func_800476FC(void *,s32);
 
-extern s32 func_80047738(s32,s32,s32,s32);
 
 extern void func_8AF00504(s16);
 
@@ -310,14 +310,11 @@ extern s32 func_8AF003A8(s16), func_8AC06D8C(s32,u32);
 
 extern void func_8AC04744(void *,s32,u32,u32), func_8AC05E40(s32,u32,void *), func_8AC06400(void *,void *), func_8AC02C80(s32,u32,u32,void *);
 
-extern void func_8004E308(void *,void (*)(void),void *);
-
 extern void func_8AF013D8(void), func_8AC03AFC(void), func_8AC03C28(void), func_8AC00270(void);
 
 extern s32 Fragment43_TryGrantCompletionReward(s16);
 
 
-extern void *D_8AF3A664;
 
 void func_8AF25028(void) {
  s32 i;
@@ -410,7 +407,6 @@ func_8AF24628();func_8AF24AE0();
 D_8AF3A3D0=0;D_8AF3A662=0;
 if(D_8AF279E4) {D_8AF3A662=1;func_8AF24A7C();D_8AF279E4=0;D_8AF3A6E4=0;}
 }
-extern void func_8AF24508(s16);
 void func_8AF25870(s16 arg0) {
     D_8AF279E0 = 1;
     D_8AF3A3CE = arg0;
@@ -425,7 +421,6 @@ void func_8AF258B4(s16 arg0, s16 arg1) {
     func_8AF24508(arg1);
 }
 
-extern u8 *D_8AF2BDD8;
 
 void func_8AF25908(void) {
     u8 *entry = D_8AF2BDD8;
@@ -483,8 +478,7 @@ s16 func_8AF25974(void) {
     return var_v0;
 }
 
-extern void *D_8AF263C0;
-extern u8 *D_8AF2BDD8;
+
 extern void func_8AF00130(s32);
 extern s32 func_8AC004E0(s16);
 
@@ -598,8 +592,7 @@ s16 func_8AF25A84(s16 arg0) {
     return arg0;
 }
 
-extern void *D_8AF3A664;
-extern void *D_8AF263C0;
+
 extern void func_8AF00130(s32);
 
 void func_8AF25DF0(void) {
@@ -621,7 +614,6 @@ void func_8AF25DF0(void) {
 }
 
 /* mkdraft:func_8AF25EA0 begin */
-extern s32 func_8AF25F40(s16);
 
 void func_8AF25EA0(void) {
     (*(s16 *)((u8 *)(D_8AF3A3C0) + (0x30))) = 0x36;
@@ -706,7 +698,6 @@ s32 func_8AF25F40(s16 mode) {
 }
 
 s32 func_8AF25F40(s16);
-extern void *D_8AF3A664;
 
 void func_8AF2610C(void) {
     (*(u16 *)((u8 *)(D_8AF3A664) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AF3A664) + (2))) & 0xFFFE);
@@ -730,7 +721,7 @@ void func_8AF26154(void) {
 }
 
 extern void func_8AF00130(s32);
-extern void *D_8AF263C0;
+
 void func_8AF261C0(void) {
     (*(s16 *)((u8 *)(D_8AF3A3C0) + (0x30))) = 0x36;
     (*(s16 *)((u8 *)(D_8AF3A3C0) + (0x32))) = 0x4C;

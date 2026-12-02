@@ -1,8 +1,14 @@
 #include "global.h"
+#include "4F800.h"
 #include "fragment64.h"
+#include "44E70.h"
+#include "4CC20.h"
+#include "4EE50.h"
+#include "dp_intro.h"
+#include "3A00.h"
+#include "3280.h"
+extern void _bzero(void *, s32);
 
-
-extern u8 D_87F113D0[18];
 void Fragment64_IncrementMatchingCounters(u8 *root, s32 slot) {
     s32 row;
     s32 kind;
@@ -41,8 +47,6 @@ void func_87F0989C(void *arg0) {
     Audio_PlayDefaultSound(0xCF11);
 }
 
-
-extern f32 D_80088E50[0x1000];
 void Fragment64_AdvancePanelAnimation(Fragment64MotionState *state) {
     s32 mode;
     s32 frame;
@@ -93,7 +97,6 @@ void Fragment64_AdvancePanelAnimation(Fragment64MotionState *state) {
 }
 
 extern Gfx *D_800D0510;
-extern Gfx D_80094E38[], D_80094F50[];
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 // PORT: func_8004D19C is declared in port_types.h
@@ -129,10 +132,8 @@ extern void func_87F0E390(u8 *, s32);
 extern void *func_8004DC6C(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void func_8004DCFC(u8 *, s32 *);
-extern s32 func_8004C8C0(u16);
 
 void func_87F09EBC(u8 *arg0, s32 arg1) {
     u8 *sp2C;
@@ -262,7 +263,6 @@ void Fragment64_StartPlayerPanel(Fragment64PanelState *state, u8 *root, s32 arg2
     }
 }
 
-extern s32 func_80001FF0(void);
 s32 Fragment64_UpdateBounceAndConfirm(Fragment64PanelState *state) {
     Fragment64MotionState *panel;
     s32 done;
@@ -308,8 +308,6 @@ s32 Fragment64_UpdateBounceAndConfirm(Fragment64PanelState *state) {
     }
     return done;
 }
-
-extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 void func_87F0A5BC(void *arg0) {
     func_800503A4(*(s32 *)((u8 *)arg0 + 0x24));
     Fragment64_DrawExpandingPanel((Fragment64MotionState *)((u8 *)arg0 + 0x3C));

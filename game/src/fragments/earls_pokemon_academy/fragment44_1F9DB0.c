@@ -1,8 +1,14 @@
 #include "global.h"
+#include "4EE50.h"
 #include "fragment44.h"
+#include "47580.h"
+#include "638E0.h"
+#include "641E0.h"
+#include "4CC20.h"
+extern void _bzero(s32 *, s32);
+extern void _bzero(s32 *, s32);
 
 
-extern u8 func_80062D98(u8);
 s32 func_8AF0BB40(s16 move) {
     s32 result = 1;
     u8 type = func_80062D98(move);
@@ -55,7 +61,6 @@ void func_8AF0BBF0(void *arg0) {
 
 /* mkdraft:func_8AF0BD2C begin */
 extern s32 func_8004C594(s32 index, s32 value);
-extern void *func_8004C8A0(void *dst, s32 size, s32 arg2, s32 arg3);
 
 
 void func_8AF0BD2C(void *arg0) {
@@ -175,10 +180,10 @@ void func_8AF0C1D8(void *arg0) {
 
     id = *(u8 *)arg0;
     texture_index = id - 1;
-    *(s16 *)((u8 *)D_8AF2E88C + 0x30) = 6;
-    *(s16 *)((u8 *)D_8AF2E88C + 0x32) = texture_index;
-    *(s16 *)((u8 *)D_8AF2E890 + 0x30) = 7;
-    *(s16 *)((u8 *)D_8AF2E890 + 0x32) = texture_index;
+    D_8AF2E88C->unk_30 = 6;
+    D_8AF2E88C->unk_32 = texture_index;
+    D_8AF2E890->unk_30 = 7;
+    D_8AF2E890->unk_32 = texture_index;
     // Move record fields at D_8009782A: power, PP, hit rate on a 0-255 scale
     // and type, read through func_80062D5C, func_80062E10, func_80062DD4 and
     // func_80062D98 respectively.
@@ -228,11 +233,11 @@ void func_8AF0C1D8(void *arg0) {
         }
     }
     func_8004C594(3, D_8AF2ED04);
-    *(s16 *)((u8 *)D_8AF2E8C4 + 0x30) = 0x3B;
+    D_8AF2E8C4->unk_30 = 0x3B;
     if (*(u8 *)((u8 *)arg0 + 0xA) == 1) {
-        *(s16 *)((u8 *)D_8AF2E8C4 + 0x32) = 0x3C;
+        D_8AF2E8C4->unk_32 = 0x3C;
     } else {
-        *(s16 *)((u8 *)D_8AF2E8C4 + 0x32) = 0x3B;
+        D_8AF2E8C4->unk_32 = 0x3B;
     }
     // Power 0 and 1 print the shared blank string instead of a number.
     if (D_8AF2F989 >= 2) {
@@ -405,9 +410,6 @@ u8 func_8AF0C96C(u8 *arg0) {
     return minimum;
 }
 
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
-extern u8 *func_80064800(u8);
 void func_8AF0CA00(s16 arg0) {
     s32 i;
     s32 j;
@@ -515,9 +517,6 @@ void func_8AF0CA00(s16 arg0) {
     }
 }
 
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
-extern u8 *func_80064800(u8);
 extern u8 D_8AF2D302[];
 
 void func_8AF0CE6C(s16 arg0, s16 arg1) {
@@ -617,7 +616,6 @@ void func_8AF0CE6C(s16 arg0, s16 arg1) {
     }
 }
 
-extern u8 D_8AF2D8E8[];
 s32 func_8AF0D29C(s16 id) {
     s32 i;
 
@@ -717,7 +715,6 @@ void func_8AF0D398(s16 arg0) {
 }
 /* mkdraft:func_8AF0D398 end */
 
-extern s16 D_8AF2ECF8;
 void func_8AF0D704(void) {
     switch (D_8AF2ECF8) {
         case 0:
@@ -741,16 +738,11 @@ void func_8AF0D704(void) {
 extern s16 D_8AF2F990, D_8AF2E898, D_8AF2E89A, D_8AF2ECFA, D_8AF2ECFC, D_8AF2ECFE, D_8AF2E894, D_8AF2E896;
 extern u8 D_8AF2E9F8[], D_8AF2EA08[], D_8AF2EA18[];
 extern u8 D_8AF2EA28[], D_8AF2EAA0[], D_8AF2EB18[], D_8AF2EB90[], D_8AF2EC08[], D_8AF2EC80[];
-extern void *D_8AF2E8A4;
-extern void *D_8AF2E8A8;
-extern void *D_8AF2E8AC;
 extern void func_8004C4B0(s32);
-extern void func_8004C8C0(s32);
 extern void func_8AF00504(s32);
 extern s32 func_8AF003A8(s32);
 extern void func_8AC06E98(void *arg0);// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
 extern void Fragment43_FillRectangleCallback();
 extern s32 D_8AF2E8B0, D_8AF2E8B4, D_8AF2E8B8, D_8AF2E8BC;
 extern s32 D_8AF2E8C0, D_8AF2E8C8;
@@ -759,9 +751,6 @@ extern void func_8AC02C80(s32, s32, s32, void *);
 extern void func_8AC05ED4(s32, s32, void *);
 extern void func_8AC0651C(void *, s16, s32, s32, s32);
 extern s16 func_8AC00FAC(u8);
-extern void func_8AF0D398(s16);
-extern void func_8AF0CA00(s16);
-extern void func_8AF0CE6C(s16, s16);
 // Sets up the screen that page 0x45 holds. It looks up the eleven 'ers1'..'er11'
 // elements and gives each one Fragment43_FillRectangleCallback. It caches the
 // other named elements, then counts the filled entries of the three 0x14-byte
@@ -872,8 +861,8 @@ void func_8AF0D7C8(void) {
     D_8AF2E8A4 = (void *)func_8AC06D8C(page, 0x6C765F77);
     D_8AF2E8A8 = (void *)func_8AC06D8C(page, 0x6B6F5F77);
     D_8AF2E8AC = (void *)func_8AC06D8C(page, 0x6D615F77);
-    D_8AF2E894 = *(s16 *)((u8 *)D_8AF2E8A4 + 8);
-    D_8AF2E896 = *(s16 *)((u8 *)D_8AF2E8A4 + 0xA);
+    D_8AF2E894 = D_8AF2E8A4->unk_08;
+    D_8AF2E896 = D_8AF2E8A4->unk_0A;
     D_8AF2F98C = (u8 *)func_8AC06D8C(page, 0x4F594147);
     if (func_8AF00020() != 0) {
         *(s16 *)(D_8AF2F98C + 0x30) = 0x3B;
@@ -913,36 +902,27 @@ void func_8AF0D7C8(void) {
 extern void func_8AF00130(s32);
 extern s16 D_8AF2E894;
 extern s16 D_8AF2E896;
-extern s16 D_8AF2E89A;
-extern void *D_8AF2E8A4;
-extern s16 D_8AF2ECF8;
-extern s16 D_8AF2ECFA;
 void func_8AF0E084(void) {
     func_8AF00130(1);
     D_8AF2ECF8 = 0;
-    D_8AF2E894 = (*(s16 *)((u8 *)(D_8AF2E8A4) + (8)));
-    D_8AF2E896 = (*(s16 *)((u8 *)(D_8AF2E8A4) + (0xA)));
+    D_8AF2E894 = (D_8AF2E8A4->unk_08);
+    D_8AF2E896 = (D_8AF2E8A4->unk_0A);
     D_8AF2E89A = D_8AF2ECFA;
 }
 
-extern void *D_8AF2E8A8;
-extern s16 D_8AF2ECFC;
 void func_8AF0E0D8(void) {
     func_8AF00130(1);
     D_8AF2ECF8 = 1;
-    D_8AF2E894 = (*(s16 *)((u8 *)(D_8AF2E8A8) + (8)));
-    D_8AF2E896 = (*(s16 *)((u8 *)(D_8AF2E8A8) + (0xA)));
+    D_8AF2E894 = (D_8AF2E8A8->unk_08);
+    D_8AF2E896 = (D_8AF2E8A8->unk_0A);
     D_8AF2E89A = D_8AF2ECFC;
 }
 
-extern s16 D_8AF2E898;
-extern void *D_8AF2E8AC;
-extern s16 D_8AF2ECFE;
 void func_8AF0E130(void) {
     func_8AF00130(1);
     D_8AF2ECF8 = 2;
-    D_8AF2E894 = (*(s16 *)((u8 *)(D_8AF2E8AC) + (8)));
-    D_8AF2E896 = (*(s16 *)((u8 *)(D_8AF2E8AC) + (0xA)));
+    D_8AF2E894 = (D_8AF2E8AC->unk_08);
+    D_8AF2E896 = (D_8AF2E8AC->unk_0A);
     D_8AF2E898 = 0;
     D_8AF2E89A = D_8AF2ECFE;
 }
@@ -953,20 +933,10 @@ extern void func_8AC0686C(void *, s16);
 extern void func_8AC0602C(void *, u16, s32);
 extern void func_8AC060E4(void *, u16, s32);
 extern void func_8AF00130(s32);
-extern void *D_8AF263C0;
-extern s16 D_8AF2E898;
-extern s16 D_8AF2E89A;
-extern s16 D_8AF2ECF8;
-extern s16 D_8AF2ECFA;
-extern s16 D_8AF2ECFC;
-extern s16 D_8AF2ECFE;
-extern s16 D_8AF2F990;
+
 extern u8 D_8AF2E9F8[];
 extern u8 D_8AF2EA08[];
 extern u8 D_8AF2EA18[];
-extern u8 D_8AF2D5C8[];
-extern u8 D_8AF2D758[];
-extern u8 D_8AF2D8E8[];
 extern u8 D_8AF2EA28[];
 extern u8 D_8AF2EAA0[];
 extern u8 D_8AF2EB18[];
@@ -1000,9 +970,9 @@ s16 func_8AF0E190(void) {
     buttons = *(u16 *)((u8 *)D_8AF263C0 + 0xC);
     func_8AC007FC();
     if (D_8AF2F990 < 4) {
-        *(u16 *)((u8 *)D_8AF2E8CC + 2) |= 2;
+        D_8AF2E8CC->unk_02 |= 2;
     } else {
-        *(u16 *)((u8 *)D_8AF2E8CC + 2) &= 0xFFFD;
+        D_8AF2E8CC->unk_02 &= 0xFFFD;
     }
     result = 0xB;
     switch (D_8AF2ECF8) {
@@ -1127,7 +1097,6 @@ extern void func_8AC0077C(s32, s32, s32, s32);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);// PORT: as defined in game/src/47580.c
 extern void func_800499EC(void);
 extern void func_8AC00738(void);
 extern s32 func_8AC0665C(void *, s16);
@@ -1137,12 +1106,6 @@ extern void func_8004B314(s16, s16, s32, s32);
 extern void func_8004D998(s32, s32, u8 *, s32, s32);
 // Declared with an int return (as an implicit declaration would give); the call's v0 def affects register allocation.
 extern s32 Ui_DrawGradientQuad(s32, s32, s32, s32, void *, void *);
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern u8 D_8AC081B0[][4];
-extern s16 D_8AF2F990;
-extern u32 D_8AF2BDC4;
-extern void *D_8AF2E8A4, *D_8AF2E8A8, *D_8AF2E8AC;
 extern s16 D_8AF2E894, D_8AF2E896, D_8AF2E898, D_8AF2E89A;
 extern s16 D_8AF2ECF8, D_8AF2ECFA, D_8AF2ECFC, D_8AF2ECFE;
 extern u8 D_8AF2E9F8[], D_8AF2EA08[], D_8AF2EA18[];
@@ -1201,11 +1164,11 @@ void func_8AF0E838(void) {
             i = 0;
             break;
         }
-        px = *(s16 *)((u8 *)D_8AF2E8A4 + 8) + 7;
-        py = *(s16 *)((u8 *)D_8AF2E8A4 + 0xA) + i * 20 - *(s16 *)D_8AF2E9F8 + 2;
+        px = D_8AF2E8A4->unk_08 + 7;
+        py = D_8AF2E8A4->unk_0A + i * 20 - *(s16 *)D_8AF2E9F8 + 2;
         if (y - 0x14 < py && py < y2 + 0x14) {
             a = (D_8AF2E888[0xA] == 1) ? alpha : 0xFF;
-            col = D_8AC081B0[D_8AF2E888[5]];
+            col = &D_8AC081B0[D_8AF2E888[5]];
             func_8004972C(col[0], col[1], col[2], a);
             func_800495BC(px, py, *(s32 *)(D_8AF2E888 + 0xC));
         }
@@ -1227,11 +1190,11 @@ void func_8AF0E838(void) {
         if (D_8AF2E888[0] == 0) {
             break;
         }
-        px = *(s16 *)((u8 *)D_8AF2E8A8 + 8) + 7;
-        py = *(s16 *)((u8 *)D_8AF2E8A8 + 0xA) + i * 20 - *(s16 *)D_8AF2EA08 + 2;
+        px = D_8AF2E8A8->unk_08 + 7;
+        py = D_8AF2E8A8->unk_0A + i * 20 - *(s16 *)D_8AF2EA08 + 2;
         if (y - 0x14 < py && py < y2 + 0x14) {
             a = (D_8AF2E888[0xA] == 1) ? alpha : 0xFF;
-            col = D_8AC081B0[D_8AF2E888[5]];
+            col = &D_8AC081B0[D_8AF2E888[5]];
             func_8004972C(col[0], col[1], col[2], a);
             func_800495BC(px, py, *(s32 *)(D_8AF2E888 + 0xC));
         }
@@ -1258,11 +1221,11 @@ void func_8AF0E838(void) {
                 done = 1;
                 break;
             }
-            px = *(s16 *)((u8 *)D_8AF2E8AC + 8) + c * 120 + 7;
-            py = *(s16 *)((u8 *)D_8AF2E8AC + 0xA) + i * 20 - *(s16 *)D_8AF2EA18 + 2;
+            px = D_8AF2E8AC->unk_08 + c * 120 + 7;
+            py = D_8AF2E8AC->unk_0A + i * 20 - *(s16 *)D_8AF2EA18 + 2;
             if (y - 0x14 < py && py < y2 + 0x14) {
                 a = (D_8AF2E888[0xA] == 1) ? alpha : 0xFF;
-                col = D_8AC081B0[D_8AF2E888[5]];
+                col = &D_8AC081B0[D_8AF2E888[5]];
                 func_8004972C(col[0], col[1], col[2], a);
                 func_800495BC(px, py, *(s32 *)(D_8AF2E888 + 0xC));
             }

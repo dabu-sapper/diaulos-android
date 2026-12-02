@@ -1,12 +1,28 @@
 #include "global.h"
 #include "fragment50.h"
+#include "27590.h"
+#include "7A50.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "fragments/minigame_actor_framework/fragment48.h"
+#include "fragments/minigame_physics_support/fragment65.h"
+#include "3FBE0.h"
+#include "8470.h"
+#include "4CC20.h"
+#include "36300.h"
+#include "3A00.h"
+#include "3D630.h"
+#include "39C70.h"
+#include "3280.h"
+#include "geo.h"
 
+#include "fragment64_shared.h"
+#include "controller.h"
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8* Asset_LoadToSegment(s32, u8*, u8*, s32);
 void Gfx_FreeDisplayListBuffers(void);
 void Gfx_InitDisplayListBuffers(s32, s32);
 u8 StageContext_GetFadeMode(void);
-void func_80006148(void*);
 void func_80006158(void);
 // PORT: func_80008514 is declared in port_types.h
 void func_80008574(void);
@@ -16,7 +32,6 @@ u8* func_80047588(s32, s32);
 void func_80047610(void);
 // PORT: func_8004C09C is declared in port_types.h
 void func_8004C398(void);
-s32 func_8004C8C0(s32);
 void func_80064D28(void);
 void func_87F061D0(void);
 void func_87F06EAC(s32, u8*, u8*);
@@ -29,15 +44,11 @@ void SceneMotion_ResolvePlayerContacts(void);
 
 
 
-extern void *D_8620E198;
-extern void *D_87F119DC;
-extern void StageContext_SetClearColor(s32);
-extern void StageFade_StartFromTransparent(s32);
 extern void func_862005B4(s32, s32, s32);
 void func_86200020(s32 arg0) {
-    *(s32 *)((u8 *)D_8620E198 + 0x73CC0) = arg0;
-    *(s32 *)((u8 *)D_8620E198 + 0xE8) = 7;
-    *(s32 *)((u8 *)D_8620E198 + 0xEC) = 8;
+    D_8620E198->unk_73CC0 = arg0;
+    D_8620E198->unk_E8 = 7;
+    D_8620E198->unk_EC = 8;
     StageContext_SetClearColor(0xFFFF);
     StageFade_StartFromTransparent(0xA);
 }
@@ -74,7 +85,6 @@ void func_86200080(s32 arg0, u8 *arg1) {
 /* mkdraft:func_86200080 end */
 
 extern void func_86200080(s32, u8 *);
-extern void * D_8620E198;
 void func_862002A4(void) {
     s32 i;
     u8 *p;
@@ -92,7 +102,6 @@ void func_862002A4(void) {
 
 /* mkdraft:func_86200344 begin */
 extern Gfx *D_800D0510;
-extern void *D_8620E198;
 extern void GeoRender_ApplyMaterialState(void);
 
 void func_86200344(s32 arg0, s32 arg1) {
@@ -126,10 +135,8 @@ void func_86200344(s32 arg0, s32 arg1) {
 /* mkdraft:func_86200344 end */
 
 extern void func_87F0277C(void *);
-extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
 extern void * func_87F025B8(void *, void *);
-extern void * D_8620E198;
 void SceneMotion_CreateThreeModels(void) {
     s32 i;
     void *result;
@@ -144,7 +151,6 @@ void SceneMotion_CreateThreeModels(void) {
     }
 }
 
-extern void Vec3f_CrossProductFromPoints(f32 *, f32 *, f32 *, f32 *);
 extern void func_80035A10(f32 *);
 
 void func_862005B4(s32 arg0, s32 arg1, s32 arg2) {
@@ -194,15 +200,13 @@ void func_862006C8(void) {
 }
 
 extern void func_80038E14(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7);// PORT: as defined in game/src/38A00.c
-extern void *D_8620E198;
 s32 func_86200738(s32 arg0, s32 arg1) {
-    func_80038E14(arg1, (*(s32 *)((u8 *)(D_8620E198) + (0x70))), (*(s32 *)((u8 *)(D_8620E198) + (0x74))), (*(s32 *)((u8 *)(D_8620E198) + (0x78))), (*(f32 *)((u8 *)(D_8620E198) + (0x7C))), (*(f32 *)((u8 *)(D_8620E198) + (0x80))), (*(f32 *)((u8 *)(D_8620E198) + (0x84))), 0);
+    func_80038E14(arg1, (*(s32 *)((u8 *)D_8620E198 + 0x70)), (*(s32 *)((u8 *)D_8620E198 + 0x74)), (*(s32 *)((u8 *)D_8620E198 + 0x78)), (D_8620E198->unk_7C), (*(f32 *)((u8 *)D_8620E198 + 0x80)), (D_8620E198->unk_84), 0);
     return 1;
 }
 
 extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
-extern s32 D_80094908;
-s32 func_86200794(s32 a, void *p) {
+s32 func_86200794(s32 a, SceneDirectionalLight *p) {
     s16 pad;
     s32 x;
     s16 y;
@@ -210,29 +214,27 @@ s32 func_86200794(s32 a, void *p) {
 
     if (a == 2) {
         func_80037120(
-            D_80094908 + 0xB4,
-            D_80094908 + 0xA8,
+            &D_80094908->unk_60.at,
+            &D_80094908->unk_60.eye,
             &x,
             &y,
             &z
         );
-        *(s16 *)((u8 *)p + 0x1C) = y + 0x2000;
-        *(s16 *)((u8 *)p + 0x1E) = z - 0x2000;
+        p->pitch = y + 0x2000;
+        p->yaw = z - 0x2000;
     }
     return 0;
 }
-
-extern s32 D_80094908;
 extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
-s32 func_862007FC(s32 arg0, void *arg1) {
+s32 func_862007FC(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &sp28, &sp26, &sp24);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(-0x2000 - sp26);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(sp24 + 0x6000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        arg1->pitch = (s16)(-0x2000 - sp26);
+        arg1->yaw = (s16)(sp24 + 0x6000);
     }
     return 0;
 }
@@ -308,7 +310,6 @@ s32 SceneCollision_TestBoundedPlaneHit(u8 *node, f32 *plane, f32 limit, f32 *fir
 }
 
 extern void func_800277F0(u32, void *);
-extern void * D_8620E198;
 void func_86200AD4(Candidate86200AD4Obj *arg0, Candidate86200AD4Obj1 *arg1, Vec3f *arg2, Vec3f *arg3, f32 arg4) {
     f32 temp_fv0;
     f32 temp_fv1;
@@ -317,11 +318,11 @@ void func_86200AD4(Candidate86200AD4Obj *arg0, Candidate86200AD4Obj1 *arg1, Vec3
     arg0->p.y = arg0->p.y + arg3->y * arg4;
     arg0->p.z = arg0->p.z + arg3->z * arg4;
     temp_fv0 = arg3->x;
-    temp_fv1 = *(f32 *)((u8 *)D_8620E198 + 0xC) * -2.0f * (temp_fv0 * arg0->v.x + arg3->y * arg0->v.y + arg3->z * arg0->v.z);
+    temp_fv1 = D_8620E198->unk_0C * -2.0f * (temp_fv0 * arg0->v.x + arg3->y * arg0->v.y + arg3->z * arg0->v.z);
     arg2->x = arg2->x + temp_fv0 * temp_fv1;
     arg2->y = arg2->y + arg3->y * temp_fv1;
     arg2->z = arg2->z + arg3->z * temp_fv1;
-    if (*(f32 *)((u8 *)D_8620E198 + 0x64) * 0.75f * 100.0f * arg1->q34 * 0.04f < arg4 && arg1->q48 > 55.0f) {
+    if (D_8620E198->unk_64 * 0.75f * 100.0f * arg1->q34 * 0.04f < arg4 && arg1->q48 > 55.0f) {
         func_800277F0(0xBF03U, (u8 *)arg1 + 0x38);
     }
 }
@@ -450,8 +451,6 @@ void func_86201418(s32 arg0, s32 arg1, void *arg2) {
     *(f32 *)((u8 *)arg1 + 0x50) = ((Vec3f *)arg2)->z;
 }
 
-extern void *D_87F119D8;
-extern void *D_87F119DC;
 extern void func_87F026E8(void *, void *);
 void func_8620148C(void) {
     func_87F026E8(D_87F119D8, D_87F119DC);
@@ -474,8 +473,6 @@ void func_862014B8(s32 arg0, s32 arg1) {
 
 extern void *func_87F025B8(void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-extern void * D_8620E198;
 s32 func_8620157C(s32 arg0) {
     void *result; void *ptr; f32 scale;
     result = func_87F025B8((u8 *)D_8620E198 + 0xED88, (void *)func_8620148C);
@@ -491,7 +488,6 @@ s32 func_8620157C(s32 arg0) {
     return (s32)result;
 }
 
-extern void *D_8620E198;
 extern s32 func_8620157C(s32);
 extern void func_86201418(s32, s32, void *);
 void func_86201620(void) {
@@ -499,7 +495,7 @@ void func_86201620(void) {
     s32 temp_v0;
     s32 temp_v0_2;
     void *var_s0;
-    var_s0 = *(void **)((u8 *)D_8620E198 + 0x180);
+    var_s0 = D_8620E198->unk_180;
     if (var_s0 != NULL) {
         do {
             temp_s1 = *(s32 *)((u8 *)var_s0 + 0x20);
@@ -514,8 +510,6 @@ void func_86201620(void) {
         } while (var_s0 != NULL);
     }
 }
-
-extern u32 func_8003570C(void);
 
 // Shuffles order[0..3] (initially 0, 1, 2, 3) with up to ten random swaps, then clears unk73BB8.
 void func_8620169C(void) {
@@ -540,27 +534,23 @@ void func_8620169C(void) {
     ((unk_func_8620169C *)D_8620E198)->unk73BB8 = 0;
 }
 
-extern void * D_87F119DC;
 s32 SceneMotion_IsCrossXZNonnegative(f32 start_x, f32 start_z, f32 end_x, f32 end_z) {
     OrientedSideDelta start;
     OrientedSideDelta end;
-    u8 *origin;
+    unk_func_87F0277C *origin;
     s32 result;
     origin = D_87F119DC;
     result = 0;
-    start.x = start_x - *(f32 *)(origin + 72);
-    start.z = start_z - *(f32 *)(origin + 80);
-    end.x = end_x - *(f32 *)(origin + 72);
-    end.z = end_z - *(f32 *)(origin + 80);
+    start.x = start_x - origin->unk_48.x;
+    start.z = start_z - origin->unk_48.z;
+    end.x = end_x - origin->unk_48.x;
+    end.z = end_z - origin->unk_48.z;
     if (start.x * end.z >= end.x * start.z) result = 1;
     return result;
 }
 
 /* mkdraft:func_862017F8 begin */
-extern void *D_8620E198;
-extern void *D_87F119DC;
 extern s32 SceneMotion_IsCrossXZNonnegative(f32, f32, f32, f32);
-extern void func_80027A28(u16, u8);
 
 void func_862017F8(void *arg0) {
     s32 index;
@@ -569,25 +559,25 @@ void func_862017F8(void *arg0) {
 
     index = -1;
     entry = NULL;
-    if (*(s32 *)((u8 *)D_8620E198 + 0x73BAC) > 0) {
-        if ((*(s32 *)((u8 *)D_87F119DC + 0xC) << 3) < 0) return;
-        if (*(f32 *)((u8 *)D_87F119DC + 0x48) <= 0.0f &&
-            *(f32 *)((u8 *)D_87F119DC + 0x50) < 0.0f &&
+    if (D_8620E198->unk_73BAC > 0) {
+        if ((D_87F119DC->unk_0C << 3) < 0) return;
+        if (D_87F119DC->unk_48.x <= 0.0f &&
+            D_87F119DC->unk_48.z < 0.0f &&
             SceneMotion_IsCrossXZNonnegative(0.0f, -1200.0f, -1200.0f, 0.0f)) {
             index = 0;
         }
-        if (0.0f < *(f32 *)((u8 *)D_87F119DC + 0x48) &&
-            *(f32 *)((u8 *)D_87F119DC + 0x50) <= 0.0f &&
+        if (0.0f < D_87F119DC->unk_48.x &&
+            D_87F119DC->unk_48.z <= 0.0f &&
             SceneMotion_IsCrossXZNonnegative(1200.0f, 0.0f, 0.0f, -1200.0f)) {
             index = 1;
         }
-        if (*(f32 *)((u8 *)D_87F119DC + 0x48) < 0.0f &&
-            0.0f <= *(f32 *)((u8 *)D_87F119DC + 0x50) &&
+        if (D_87F119DC->unk_48.x < 0.0f &&
+            0.0f <= D_87F119DC->unk_48.z &&
             SceneMotion_IsCrossXZNonnegative(-1200.0f, 0.0f, 0.0f, 1200.0f)) {
             index = 2;
         }
-        if (0.0f <= *(f32 *)((u8 *)D_87F119DC + 0x48) &&
-            0.0f < *(f32 *)((u8 *)D_87F119DC + 0x50) &&
+        if (0.0f <= D_87F119DC->unk_48.x &&
+            0.0f < D_87F119DC->unk_48.z &&
             SceneMotion_IsCrossXZNonnegative(0.0f, 1200.0f, 1200.0f, 0.0f)) {
             index = 3;
         }
@@ -598,15 +588,13 @@ void func_862017F8(void *arg0) {
                     func_80027A28(0xBF02, (u8)i);
                 }
             }
-            *(s32 *)((u8 *)D_87F119DC + 0xC) |= 0x10000000;
+            D_87F119DC->unk_0C |= 0x10000000;
             *(s32 *)entry += *(s32 *)((u8 *)arg0 + 0x30);
         }
     }
 }
 /* mkdraft:func_862017F8 end */
 
-extern void *D_87F119D8;
-extern void func_87C03B60(void *, void *, void *);
 extern void func_87F026E8(void *, void *);
 #define G ((u8 *)D_8620E198)
 #define O ((u8 *)D_87F119DC)
@@ -695,8 +683,6 @@ void func_86201A58(void) {
 #undef O
 #undef F
 
-extern Gfx *D_800D0510;
-extern void GeoRender_ApplyMaterialState(void);
 void func_86201DE4(s32 arg0, s32 arg1) {
     if (arg0 == 5) {
         gDPPipeSync(D_800D0510++);
@@ -709,8 +695,6 @@ void func_86201DE4(s32 arg0, s32 arg1) {
 /* mkdraft:func_86201E70 begin */
 extern void *func_87F025B8(void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-extern void *D_8620E198;
 
 void func_86201E70(s32 arg0) {
     void *data;
@@ -813,10 +797,10 @@ void func_8620218C(void *a0, void *a1) {
     dx = *(f32 *)(arg1 + 0x48) - *(f32 *)(arg0 + 0x48);
     dy = *(f32 *)(arg1 + 0x4C) - *(f32 *)(arg0 + 0x4C);
     dz = *(f32 *)(arg1 + 0x50) - *(f32 *)(arg0 + 0x50);
-    s = *(f32 *)((u8 *)D_8620E198 + 0x64) * 0.75f * 100.0f;
+    s = D_8620E198->unk_64 * 0.75f * 100.0f;
     a = *(Body8620218C **)(arg0 + 0x20);
     b = *(Body8620218C **)(arg1 + 0x20);
-    r = *(f32 *)((u8 *)D_8620E198 + 0x64) * 0.75f * 100.0f * a->radius + s * b->radius;
+    r = D_8620E198->unk_64 * 0.75f * 100.0f * a->radius + s * b->radius;
     if ((dx > 0.0f ? dx : -dx) < r) {
         if ((dy > 0.0f ? dy : -dy) < r) {
             if ((dz > 0.0f ? dz : -dz) < r) {
@@ -858,11 +842,10 @@ void func_8620218C(void *a0, void *a1) {
     }
 }
 
-extern void * D_8620E198;
 void func_86202574(void) {
     void *outer;
     void *inner;
-    outer = *(void **)((u8 *)D_8620E198 + 0x180);
+    outer = D_8620E198->unk_180;
     while (outer != NULL) {
         inner = *(void **)((u8 *)outer + 4);
         while (inner != NULL) {
@@ -879,7 +862,7 @@ void func_86202574(void) {
 // entries from the signs of the node's floats at +0x48 and +0x50 rotated by 45 degrees
 // (a quadrant test on what are likely the x and z coordinates).
 void func_862025E0(void) {
-    u8 *node = *(u8 **)((u8 *)D_8620E198 + 0x180);
+    u8 *node = ((u8 *)D_8620E198->unk_180);
     u32 index;
     f32 a;
     f32 b;
@@ -901,7 +884,6 @@ void func_862025E0(void) {
     }
 }
 
-extern void *D_8620E198;
 
 // Fills word +0xC of records that func_862028F0 marks with 0x20000000. That function
 // stores 0x10000000 in the first word of a record when the record's bit is set in the byte
@@ -934,7 +916,7 @@ void func_862026C8(void) {
         p += 24;
     } while (i < 4);
 
-    switch (*(s8 *)(*(u8 **)((u8 *)D_8620E198 + 0xF4) + 0x2181)) {
+    switch (*(s8 *)(((u8 *)D_8620E198->unk_F4) + 0x2181)) {
     case 0:
         src = D_862090A8;
         break;
@@ -974,7 +956,6 @@ void func_862026C8(void) {
 }
 
 /* mkdraft:func_862028F0 begin */
-extern u8 D_86208F28[];
 
 // Initializes the four 24-byte slots at D_8620E198 + 0x73BBC. The word at slot +0x0 is
 // 0x10000000 when the slot's bit is set in the byte at +0x2182 of the object whose pointer
@@ -1025,9 +1006,8 @@ extern void func_80035700(u32);
 extern s32 func_80001FF0(void);
 extern void func_87F026E8(void *, void *);
 extern void func_87F0C094(void *, f32, f32, f32, f32, s16, s16);
-extern void *D_8620E198;
 // The 0x73BAC field is accessed through this padded struct rather than a raw
-// (u8 *)D_8620E198 + 0x73BAC sum: that keeps the 0x70000 part of the offset in
+// D_8620E198 + 0x73BAC sum: that keeps the 0x70000 part of the offset in
 // $at for each store instead of $s0 kept live across the calls (diff 215 without it).
 
 // Feeds the stage geometry lists into the renderer (0x80 models from +0x188,
@@ -1062,8 +1042,6 @@ void func_86202AC4(void) {
     func_87F0C094((u8 *)D_8620E198 + 0x70, 56.0f, 47.0f, 56.0f, 2708.0f, -0x23E1, 0x2000);
 }
 
-extern s32 func_80001FF0(void);
-extern void *D_8620E198;
 // Initializes the scene parameters at the start of D_8620E198: clears bit 0x80 of the byte at
 // 0xE4, then stores constants. Values divided by func_80001FF0 (refresh rate, 50 PAL / 60
 // NTSC; //@src/dp_intro.c) are per-second amounts converted to per-frame. The float at 0x30
@@ -1126,7 +1104,6 @@ extern void func_87F00030(void);
 
 extern void func_87F0455C(void);
 
-extern void func_8004DDF4(s32);
 
 // PORT: main_pool_get_available is declared in main_pool.h
 
@@ -1134,7 +1111,6 @@ extern void func_8004DDF4(s32);
 
 extern void *process_geo_layout(void *,void *);
 
-extern void *func_8004DF38(void *,s32,s32);
 
 // PORT: MainPool_AllocAligned is declared in main_pool.h
 
@@ -1155,8 +1131,6 @@ extern void func_87F029B8(void *,s32);
 extern void func_87F0D48C(u8 *arg0, void *arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32FE10.c
 
 extern s32 func_87F04314(s16,s8,s8,s32,s8,s8,s8,s8,s8,void *,void *,void *);
-
-extern void StageFade_StartFromOpaque(s32);
 
 extern void func_87F00688(void);
 
@@ -1240,7 +1214,6 @@ func_87F00688();
 }
 }
 
-extern void *D_8620E198;
 
 extern void func_800225C4(s32);
 extern void func_87F0C358(void *, s32, f32, f32, f32, f32, f32, f32);
@@ -1292,7 +1265,6 @@ s32 func_8620392C(void) {
     return 1;
 }
 
-extern void func_87D00354(void *, f32 *);
 typedef struct F86203B08Node F86203B08Node;
 struct F86203B08Node {
     u8 pad00[4];
@@ -1309,7 +1281,6 @@ struct F86203B08Node {
     f32 savedY;
     f32 savedZ;
 };
-extern void * D_8620E198;
 void func_86203B08(void) {
     F86203B08Node *p;
     f32 delta[3];
@@ -1331,7 +1302,6 @@ void func_86203B08(void) {
     }
 }
 
-extern void * D_8620E198;
 void SceneMotion_CopyNodePositionsToModels(void) {
     u8 *node;
     u8 *model;
@@ -1363,7 +1333,6 @@ void func_86203BEC(void) {
     }
 }
 
-extern void * D_8620E198;
 void SceneMotion_RunSubsteps(void) {
     s32 i;
     SceneMotion_CopyNodePositionsToModels();
@@ -1380,13 +1349,9 @@ void SceneMotion_RunSubsteps(void) {
     func_86203BEC();
 }
 
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
 extern void func_87F0C000(f32 *);
-extern void * D_8620E198;
 void func_86203D50(void) { if (*(s32 *)((u8 *)D_8620E198 + 0x90) == 0) { *(s16 *)((u8 *)D_8620E198 + 0x8E) += 0x2E; *(f32 *)((u8 *)D_8620E198 + 0x7C) = D_80087E50[(*(u16 *)((u8 *)D_8620E198 + 0x8E)) >> 4] * -400.0f; *(f32 *)((u8 *)D_8620E198 + 0x84) = D_80088E50[(*(u16 *)((u8 *)D_8620E198 + 0x8E)) >> 4] * -400.0f; func_87F0C000((f32 *)((u8 *)D_8620E198 + 0x70)); } }
 
-extern void * D_8620E198;
 void SceneFlags_MarkWhenCountsMatch(void) {
     s32 offset;
     s32 first_count, second_count;
@@ -1405,7 +1370,6 @@ void SceneFlags_MarkWhenCountsMatch(void) {
     }
 }
 
-extern void *D_8620E198;
 extern void *Fragment64_UpdateBounceAndConfirm(void *);
 void func_86203ED8(void) {
     if (Fragment64_UpdateBounceAndConfirm((u8 *)D_8620E198 + 0x73C54) != NULL) {
@@ -1420,7 +1384,6 @@ void func_86203ED8(void) {
 }
 
 extern void func_87F06240(s32, s32, f32, f32, s32);
-extern Gfx * D_800D0510;
 void func_86203F50(s32 n, s32 x, s32 y, u8 r1, u8 g1, u8 b1, u8 r2, u8 g2, u8 b2) {
     gDPSetPrimColor(D_800D0510++, 0, 0, r1, g1, b1, 0xFF);
     gDPSetEnvColor(D_800D0510++, r2, g2, b2, 0xFF);
@@ -1432,17 +1395,12 @@ void func_86203F50(s32 n, s32 x, s32 y, u8 r1, u8 g1, u8 b1, u8 r2, u8 g2, u8 b2
     func_87F06240(x + 0x29, y + 2, 0.57f, 0.57f, n % 10);
 }
 
-extern void func_8004D1FC(void *);
 extern void GfxRect_DrawTextured(s32, s32, s16, s16, s32, s32, s32, s32, s32);
 extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 extern void func_87F061F0(void);
 extern s32 func_80001FF0(void);
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_87F06240(s32, s32, f32, f32, s32);
-extern Gfx * D_800D0510;
-extern void * D_8620E198;
 void func_862040AC(void) {
     s32 amount;
     u16 *p;
@@ -1513,8 +1471,6 @@ void func_862040AC(void) {
     }
 }
 
-extern void BgStage_DrawFrame(void);
-extern void GfxImage_FillCurrent(void *, u16);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern s32 func_87F00930(void);
 extern void GeoRender_AdvanceFrameCounter(void);
@@ -1524,7 +1480,6 @@ extern void func_87F07FE8(u8 *);
 extern void func_87F022F0(void);
 extern void func_87F01D44(void);
 extern void func_87F0C88C(u8 *);
-extern void func_80008648(void);
 // Per-frame draw, the same sequence as Fragment51_DrawSceneFrame: clear the color and
 // depth buffers, render the scene root, then the overlays selected by the state at 0xE8
 // and the flag word at 0x73CBC.
@@ -1559,8 +1514,6 @@ void func_862048B0(void) {
 extern s32 func_87F08208(void *);
 extern void func_800225C4(s32);
 extern void Audio_PlayDefaultSound(s32);
-extern void func_800226C0(s32);
-extern void StageContext_SetClearColor(s32);
 void func_86204A00(void) {
     s32 temp_v0;
     func_8620739C();
@@ -1581,10 +1534,7 @@ void func_86204A00(void) {
 }
 
 /* mkdraft:func_86204A9C begin */
-extern void *D_8620E198;
-extern u32 func_8003570C(void);
 extern void func_86201E70(s32);
-extern s32 func_80001FF0(void);
 extern void func_862070B0(void);
 extern void func_87F0C930(void *);
 extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
@@ -1802,8 +1752,7 @@ void func_862052A0(void) {
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern u8 D_800CE060[];
-extern u8 D_800CE100[];
+
 s32 func_86205308(s32 arg0, s32 arg1) {
     u8 *var_v0;
     u8 *ptr;
@@ -1826,7 +1775,7 @@ s32 func_86205308(s32 arg0, s32 arg1) {
     func_80047588(*(s32 *)((u8 *)D_8620E198 + 0x73C24) | 0x28, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     // FAKE: both assignments must share one source line; split over two lines diff score 30
-    ptr = D_800CE060, end = D_800CE100;
+    ptr = D_800CE060, end = (u8 *)&D_800CE100;
     do {
         func_80006148(ptr);
         ptr += 40;

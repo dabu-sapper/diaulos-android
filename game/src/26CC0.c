@@ -1,13 +1,12 @@
 #include "229E0.h"
 #include "26CC0.h"
+#include "186C0.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_80018810(void);
 
 
 
-extern s32 func_80018B78(s32 arg0);
-extern void func_8002AAFC(s32);
 void func_800260C0(s32 kind, s32 category, s32 request) {
     s32 group;
     s32 index;

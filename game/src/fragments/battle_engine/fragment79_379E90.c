@@ -1,5 +1,8 @@
 #include "global.h"
+#include "controller.h"
 #include "fragment79.h"
+#include "geo.h"
+// ControllerState (//@include/controller.h) read as halfwords: [3] buttonsHeld, [4] buttonsPressed.
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void GeoRender_AdvanceFrameCounter(void);
@@ -13,18 +16,11 @@ void Geo_RenderRootNode(u8*);
 void func_8410A600(void) {
 }
 
-extern u8 D_84190410;
-extern u8 D_84190411;
-extern u8 D_84190428[];
-extern u8 D_841910E0[];
-extern u32 D_84190414;
-extern u32 D_84190418;
 extern void func_8411DBF4(s32);
 extern void func_84111868(s32, u8 *, u8 *);
 extern void func_8411F694(s32, u8 *, u8 *);
 extern void func_8411F340(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38EBD0.c
 void func_8410A608(void) {
-    extern s32 func_8410580C(s32, u8 *, s32);
     D_84190410 = 0;
     D_84190411 = 0;
     func_8411DBF4(2);
@@ -35,18 +31,17 @@ void func_8410A608(void) {
     func_8410580C(2, D_84190428, 0);
 }
 
-// ControllerState (include/controller.h) read as halfwords: [3] buttonsHeld, [4] buttonsPressed.
-extern u16 *D_80087200;
+// ControllerState (//@include/controller.h) read as halfwords: [3] buttonsHeld, [4] buttonsPressed.
+
 void func_8410A6A4(void) {
-    extern s32 func_8410580C(s32, u8 *, s32);
 
     func_841242B0(D_80087200, D_84193FA0 + 0x86, D_84193FA0 + 0x88);
     D_84193FA4 = 0; // PORT: the N64 stored the v0 the empty function above left
-    if (D_80087200[4] & 0x1000) {
+    if (((u16 *)D_80087200)[4] & 0x1000) {
         D_84190410 = ~D_84190410 + 2;
     }
     if (D_84190410 != 0) {
-        if ((D_80087200[3] & 0x4000) && D_84193FA4 != 0) {
+        if ((((u16 *)D_80087200)[3] & 0x4000) && D_84193FA4 != 0) {
             D_84190411 = 1;
         } else {
             D_84190411 = 0;
@@ -79,8 +74,6 @@ void func_8410A6A4(void) {
     }
 }
 
-extern s32 func_8410580C(s32, u8 *, s32);
-extern s32 D_841911E4;
 void func_8410A884(void) {
     func_8410A444();
     if (D_84190410 == 0) {
@@ -110,9 +103,9 @@ void func_8410A9B4(void) {
 }
 
 extern s32 func_8410580C(s32, u8 *, s32);
-s32 func_8410A9D4(s32 arg0, u8 *arg1) {
+s32 func_8410A9D4(s32 arg0, S1_GraphNode *arg1) {
     if (arg0 == 2) {
-        func_8410580C(5, D_84190428, *(s32 *)(arg1 + 0x14));
+        func_8410580C(5, D_84190428, ((s32)arg1->unk_14));
     }
     return 0;
 }
@@ -148,9 +141,6 @@ void func_8411F694(s32, u8 *, u8 *);
 // PORT: main_pool_get_available is declared in main_pool.h
 extern s32 D_84190518;
 extern s32 D_841910DC;
-extern s32 D_84191208;
-extern s32 D_8419120C;
-extern s32 D_84193DD0;
 
 
 void func_8410AA18(void *arg0, s32 arg1, s32 arg2) {
@@ -201,7 +191,7 @@ void func_8410AA18(void *arg0, s32 arg1, s32 arg2) {
     func_80041FA0(D_84190518, 0xFC, *(Func80041FA0State *)(D_84191208 + 0x5BC));
     func_800428F8(D_84190518);
     D_841910DC = BinArchive_Open(func_800356CC(0), 0, 1, 1);
-    D_84193DD0 = arg2;
+    D_84193DD0 = (u8 *)arg2;
     func_8411DBF4(3);
     func_84111868(3, D_84190428, D_841910E0);
     func_8411F694(3, D_84190230, D_84190320);

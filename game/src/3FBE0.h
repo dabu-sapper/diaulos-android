@@ -2,6 +2,7 @@
 #define _3FBE0_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef struct unk_func_8003F5AC_arg1 {
     /* 0x00 */ u8 species;
@@ -16,5 +17,23 @@ typedef union { struct { s16 value; s16 pad; }; u32 raw; } SizeResult;
 
 /* Function prototypes */
 ColorAdjustment * func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *arg1);
+
+
+void ModelRenderer_InitDisplayRoots(void);
+// PORT: func_8003F018 is declared in port_types.h
+// PORT: func_8003F03C is declared in port_types.h
+void func_8003F114(void *node, s16 animation, s16 model, void *data); // PORT: host types
+// PORT: func_8003F1DC is declared in port_types.h
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
+// PORT: func_8003F498 is declared in port_types.h
+void func_8003F4E8(void *arg0, u8 value); // PORT: host types
+void *func_8003F54C(void *arg0);
+void func_8003F818(SceneBackgroundRequest *arg0, SceneLoadContext *arg1);
+void func_8003F84C(SceneBackgroundRequest *arg0, u32 value1, u32 value2);
+void func_8003F864(SceneBackgroundRequest *arg0);
+void func_8003F904(SceneBackgroundRequest *arg0);
+s32 func_8003F954(u16 value);
+s32 func_8003F970(s32 arg0, u16 arg1);
+s32 SceneObject_SetModelVariant(S1_unk_D_86002F58_004_000 *object, s32 kind, u16 value);
 
 #endif // _3FBE0_H_

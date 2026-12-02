@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "6E850.h"
 
 // Translation unit for the double-texture trails (Stadium 1 counterpart:
 // src/fragments/battle_engine/battle_engine_356730.c). Its .text starts at 0x84166F60 and its
@@ -10,7 +11,6 @@ typedef struct S1_DoubleTextureTrail S1_DoubleTextureTrail;
 typedef struct S1_unk_D_843C2C00_024 S1_unk_D_843C2C00_024;
 typedef struct S1_unk_D_84389CE0 S1_unk_D_84389CE0;
 typedef struct S1_unk_D_843C2C00_0B0 S1_unk_D_843C2C00_0B0;
-typedef Vec3f S1_Vec3f;
 struct S1_unk_D_843C2C00_064 {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02;
@@ -193,7 +193,6 @@ void DoubleTextureTrail_RotateVertexOffset(f32 arg0, f32 *arg1, f32 arg2) {
     guMtxXFMF(sp30, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }
 
-extern void func_841098FC(Vec3f *);
 // Blend the ten samples between owner anchors, then shrink them in phase 2.
 //@src/fragments/79/fragment79_377F80.c
 void DoubleTextureTrail_Update(S1_DoubleTextureTrail *arg0) {
@@ -343,7 +342,6 @@ Gfx* DoubleTextureTrail_DrawStrips(Gfx* arg0, S1_DoubleTextureTrail* arg1, s16 a
     return arg0;
 }
 
-extern u8* D_8418CA20[256];
 Gfx* DoubleTextureTrail_LoadTextures(Gfx* arg0, S1_DoubleTextureTrail* arg1) {
     S1_unk_D_843C2C00_064* ptr;
 

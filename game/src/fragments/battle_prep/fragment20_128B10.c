@@ -19,7 +19,6 @@ extern u32 func_8003570C(void);
 extern void func_82600A40(s32 *, s32, s32);
 
 
-extern Func82615340StateX *D_82615340;
 
 void func_82600A40(s32 *output, s32 draw_count, s32 pool_count) {
  s32 i; s32 j; s32 permutation[32]; s32 index; s32 count;
@@ -594,7 +593,6 @@ void RecordText_SelectAndMeasure(void *context, u8 records[][152]) {
 
 extern void PokeIcon_InitResourceArchives(void);
 
-extern Func82615340StateX *D_82615340;
 extern PokeIconList44300Extern *func_800437B4(void *, s32, s32, s32);
 extern u8 *func_8004BA70(s32);
 extern s32 func_8004C4B0(s32);
@@ -841,7 +839,6 @@ void func_82602708(u8 *arg0) {
     *(u16 *)(arg0 + 0xA0) = 0;
 }
 
-extern Gfx *D_800D0510;
 extern void GfxImage_FillCurrent(Gfx **, u16);
 void func_82602710(u8 *arg0) {
     struct CutoutRect {
@@ -888,9 +885,7 @@ void func_82602710(u8 *arg0) {
         GfxImage_FillRectangle(&D_800D0510, 0, rect->y + rect->h, w4, h4, 1);
     }
 }
-extern Func82615340StateX *D_82615340;
 extern void func_82602710(u8 *);
-extern void BgStage_DrawFrame(void);
 // PORT: TrailEffect_DrawAll is declared in fragment20.h
 extern void func_82614BD0(void);
 extern void func_80008648(void);
@@ -954,7 +949,6 @@ s32 func_82602930(s32 arg0) {
 }
 
 extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
 extern void func_82604170(void);
 extern void func_82613814(void);

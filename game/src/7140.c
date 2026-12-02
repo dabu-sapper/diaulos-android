@@ -6,6 +6,8 @@
 
 
 
+
+
 OSPiHandle *func_80006540(void) {
     static OSPiHandle sramHandle;
 
@@ -98,8 +100,6 @@ s32 func_80006778(void *arg0) {
 }
 
 s32 Storage_ReadFlashArray(u8 *arg0) {
-    extern OSMesgQueue D_800D0474;
-    extern OSMesg D_800D0440;
     OSIoMesg msg;
     osInvalDCache(((StorageRequest *)arg0)->dramAddr, 0x80);
     osFlashReadArray(&msg, 0, ((StorageRequest *)arg0)->devAddr, ((StorageRequest *)arg0)->dramAddr, 1, &D_800D0474);
@@ -155,8 +155,6 @@ void func_800068C4(void *arg0) {
         Util_Free(req);
     }
 }
-extern OSMesgQueue D_800D045C;
-extern OSMesgQueue D_800D0474;
 void rsp_init(void) {
     osCreateMesgQueue(&D_800D0474, &D_800D043C, 1);
     osCreateMesgQueue(&D_800D045C, &D_800D03FC, 0x10);
@@ -166,7 +164,6 @@ void rsp_init(void) {
 }
 
 void Dma_QueueRequestMessage(void *arg0, s32 arg1) {
-    extern OSMesgQueue D_800D045C;
     if (arg1 == 1) {
         osJamMesg(&D_800D045C, arg0, OS_MESG_BLOCK);
         return;

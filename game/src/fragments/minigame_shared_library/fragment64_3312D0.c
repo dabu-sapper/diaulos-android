@@ -1,5 +1,9 @@
 #include "global.h"
 #include "fragment64.h"
+#include "3280.h"
+#include "fragments/minigame_shared_math/fragment3.h"
+#include "36300.h"
+#include "controller.h"
 
 
 void func_87F0E660(unk_func_87F0E660 *arg0) {
@@ -124,7 +128,6 @@ s32 func_87F0E84C(void *arg0, void *arg1, u8 arg2) {
 }
 /* mkdraft:func_87F0E84C end */
 
-extern u8 D_87F113D0[];
 extern s32 func_800625E0(s32, s32);
 void func_87F0E978(u8 *arg0, s32 arg1) {
     arg0[0] = 0;
@@ -149,8 +152,7 @@ void func_87F0E9D8(void *arg0, void *arg1, s32 arg2) {
 #define NULL ((void *)0)
 
 
-extern u32 func_8003570C(void);
-extern u8 D_800CE060[];
+
 
 
 void func_87F0EA40(Elem *arg0, u8 arg1)
@@ -300,8 +302,6 @@ void func_87F0EE0C(unk_func_87F0EE0C *arg0) {
     }
 }
 
-extern void fragment3_main(void *);
-extern void func_81A005F0(void *);
 void func_87F0EECC(void) { fragment3_main(&D_87F15BB0); func_81A005F0(&D_87F15BB0); }
 
 void func_87F0EEFC(void *arg0, s32 arg1) {
@@ -419,7 +419,6 @@ void func_87F0F234(s32 arg0, s8 *arg1) {
     }
 }
 
-extern s32 func_81A00074(u8 *, s32);
 
 
 s32 func_87F0F2B8(unk_func_87F0F2B8 *ports, s32 port) {
@@ -467,7 +466,6 @@ void func_87F0F3E4(void *arg0) {
     } while (i != 4);
 }
 
-extern void func_81A0022C(void *);
 void StageLoader_UpdateSegments(void) {
     func_81A0022C(&D_87F15BB0);
 }

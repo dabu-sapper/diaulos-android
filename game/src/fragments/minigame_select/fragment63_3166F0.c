@@ -1,23 +1,25 @@
+#include "fragment64_shared.h"
 #include "global.h"
+#include "geo.h"
 #include "fragment63.h"
+#include "39C70.h"
+#include "3D630.h"
+#include "3FBE0.h"
+#include "3A00.h"
+#include "4CC20.h"
+#include "40600.h"
+#include "3280.h"
 
 
-extern void func_8004C8C0(s32);
 extern void func_87F0277C(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
-
-
-extern u8 *D_87F119DC;
-
-extern f32 D_80087E50[];
 
 extern void func_87F0B4AC(void *, void *, void *, void *);
 
-
 void func_87E12D80(void) {
-    u8 *state = *(u8 **)(D_87F119DC + 56);
+    u8 *state = ((u8 *)D_87F119DC->unk_38);
     f32 angle;
     if (*(u32 *)state & 1) {
-        func_87F0B4AC(state + 460, D_87F119DC + 72, D_87F119DC + 84, D_87F119DC + 66);
+        func_87F0B4AC(state + 460, ((u8 *)D_87F119DC) + 72, ((u8 *)D_87F119DC) + 84, ((u8 *)D_87F119DC) + 66);
         if (*(s32 *)(state + 592) != 0) {
             *(u32 *)(state + 616) = 0;
         } else {
@@ -40,38 +42,33 @@ void func_87E12D80(void) {
                 break;
             }
             if (*(u8 **)(state + 12) != 0) {
-                *(unk_func_87E13558 *)(D_87F119DC + 72) = *(unk_func_87E13558 *)(*(u8 **)(state + 12) + 72);
-                *(unk_func_87E12D80_rotation *)(D_87F119DC + 66) = *(unk_func_87E12D80_rotation *)(*(u8 **)(state + 12) + 66);
-                D_87F119DC[37] |= 1;
+                *(unk_func_87E13558 *)&D_87F119DC->unk_48 = *(unk_func_87E13558 *)(*(u8 **)(state + 12) + 72);
+                *(unk_func_87E12D80_rotation *)&D_87F119DC->unk_42 = *(unk_func_87E12D80_rotation *)(*(u8 **)(state + 12) + 66);
+                D_87F119DC->unk_25 |= 1;
             } else {
-                D_87F119DC[37] &= 0xFFFE;
-                *(f32 *)(D_87F119DC + 72) = 0.0f;
-                *(f32 *)(D_87F119DC + 76) = 0.0f;
-                *(f32 *)(D_87F119DC + 80) = 0.0f;
+                D_87F119DC->unk_25 &= 0xFFFE;
+                D_87F119DC->unk_48.x = 0.0f;
+                D_87F119DC->unk_48.y = 0.0f;
+                D_87F119DC->unk_48.z = 0.0f;
             }
-            *(f32 *)(D_87F119DC + 72) += *(f32 *)(state + 16) + *(f32 *)(state + 28);
-            *(f32 *)(D_87F119DC + 76) += *(f32 *)(state + 20) + *(f32 *)(state + 32);
-            *(f32 *)(D_87F119DC + 80) += *(f32 *)(state + 24) + *(f32 *)(state + 36);
+            D_87F119DC->unk_48.x += *(f32 *)(state + 16) + *(f32 *)(state + 28);
+            D_87F119DC->unk_48.y += *(f32 *)(state + 20) + *(f32 *)(state + 32);
+            D_87F119DC->unk_48.z += *(f32 *)(state + 24) + *(f32 *)(state + 36);
         }
     } else {
-        D_87F119DC[37] &= 0xFFFE;
+        D_87F119DC->unk_25 &= 0xFFFE;
     }
 }
-extern void *D_8009491C;
-extern Gfx *D_800D0510;
-extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState();
-
 // Same code as fragment63's func_87E05874, but GS selects the texture (0x258) and the
 // display list (0x260) by the index at 0x4 of the model data.
 //@src/fragments/63/fragment63_308D70.c
 void func_87E130F0(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
 
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
         gSPSegment(D_800D0510++, 0xF,
@@ -82,7 +79,6 @@ void func_87E130F0(s32 arg0, s32 arg1) {
 }
 extern void *func_87F025B8(void *, void (*)(void));
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 void func_87E131D8(void *arg0) {
     void *temp_v0;
     void *temp_a0;
@@ -143,7 +139,6 @@ void func_87E1331C(void *arg0) {
     MainPool_FinalizeAllocation(sp1C);
 }
 
-extern u8 *D_87E1EBD8;
 void func_87E13380(void *arg0) {
     D_87E1EBD8 = arg0;
     *(s32 *)((u8 *)arg0 + 0x00) = 4;
@@ -162,7 +157,6 @@ void func_87E13380(void *arg0) {
     func_87E13268(arg0);
 }
 
-extern u8 *D_87E1EBD8;
 void func_87E133F0(void) {
     func_87F0277C((s32) (D_87E1EBD8 + 0x2C));
     if ((*(s32 *)((u8 *)(D_87E1EBD8) + (0))) & 4) {
@@ -196,7 +190,6 @@ void func_87E134E8(void) {
     (*(s32 *)((u8 *)(D_87E1EBD8) + (0))) = (s32) ((*(s32 *)((u8 *)(D_87E1EBD8) + (0))) | 2);
 }
 
-
 void func_87E13558(u8 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4) {
     if ((*(u32 *)D_87E1EBD8 & 1) && !(*(u32 *)D_87E1EBD8 & 2)) {
         if (*(u8 **)(D_87E1EBD8 + 12) == NULL) {
@@ -217,12 +210,10 @@ void func_87E13558(u8 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4) {
 }
 
 void func_87E13654(void) {
-    extern u8 *D_87E1EBD8;
     *(u32 *)D_87E1EBD8 |= 4;
 }
 
 void func_87E1366C(void) {
-    extern u8 *D_87E1EBD8;
     *(u32 *)D_87E1EBD8 &= 0xFFFFFFFB;
 }
 

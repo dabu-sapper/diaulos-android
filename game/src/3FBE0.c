@@ -1,5 +1,8 @@
 #include "229E0.h"
 #include "3FBE0.h"
+#include "4C2E0.h"
+#include "615D0.h"
+#include "C180.h"
 
 
 void ModelRenderer_InitDisplayRoots(void) {
@@ -19,12 +22,14 @@ void func_8003F03C(S1_unk_D_86002F58_004_000 *arg0, void *arg1) {
 }
 
 void ModelRenderer_AttachSecondaryDisplayObject(void *arg0) {
+    S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)arg0;
+
     GeoNode_CreateModelPart(NULL, arg0, 0, &D_800948D0, &D_800948DC, (S1_Vec3f *) D_800948E4);
     func_80038F8C(&D_80126438, arg0);
     ((S1_unk_D_86002F58_004_000 *)arg0)->unk_000.unk_01 &= ~1; // PORT: typed (was a raw +1 byte)
 }
 
-void func_8003F114(u8 *node, s16 animation, s16 model, void *data) {
+void func_8003F114(void *node, s16 animation, s16 model, void *data) {
     func_80038F8C(node, data);
     MtxF_Identity((f32 *)&((S1_unk_D_86002F58_004_000 *)node)->unk_060.mf);
     ((S1_unk_D_86002F58_004_000 *)node)->animType = animation;
@@ -148,11 +153,11 @@ void func_8003F498(void *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) { // PORT:
 
 void func_8003F4DC(u8 *arg0, u8 value) { ((S1_unk_D_86002F58_004_000 *)arg0)->materialAlpha = value; } // PORT: typed (was arg0[0x1D])
 
-void func_8003F4E8(u8 *arg0, u8 value) { ((S1_unk_D_86002F58_004_000 *)arg0)->textureMode = value; } // PORT: typed (was arg0[0x1C])
+void func_8003F4E8(void *arg0, u8 value) { ((S1_unk_D_86002F58_004_000 *)arg0)->textureMode = value; } // PORT: typed (was arg0[0x1C])
 
-s32 func_8003F4F4(void *arg0, s32 arg1) {
+s32 func_8003F4F4(S1_unk_D_86002F58_004_000 *arg0, s32 arg1) {
     s32 result = 0;
-    void *entry;
+    SceneAnimationAsset *entry;
     if (arg0 == NULL) arg0 = D_8009491C;
     if (arg0 != NULL) {
         entry = ((S1_unk_D_86002F58_004_000 *)arg0)->unk_000.unk_0C; // PORT: typed (were raw +0xC and +0x2C reads)
@@ -163,8 +168,8 @@ s32 func_8003F4F4(void *arg0, s32 arg1) {
 
 void *func_8003F54C(void *arg0) {
     void *result = NULL;
-    void *entry;
-    void *value;
+    SceneAnimationAsset *entry;
+    SceneAnimationBank *value;
 
     entry = ((S1_unk_D_86002F58_004_000 *)arg0)->unk_000.unk_0C; // PORT: typed (were raw +0xC and +0x2C reads)
     if (entry != NULL) {
@@ -185,10 +190,7 @@ void *func_8003F54C(void *arg0) {
 }
 
 /* mkdraft:func_8003F5AC begin */
-extern s32 HAL_Strcmp(const s8 *, const s8 *);
-extern s16 func_8004B920(s32 arg0, s32 arg1);
 extern char *func_80060F68(char *arg0, char *arg1);
-extern s32 func_800625E0(s32 arg0, s32 arg1);
 
 
 ColorAdjustment *func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *arg1) {
@@ -229,10 +231,7 @@ ColorAdjustment *func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *ar
 /* mkdraft:func_8003F5AC end */
 
 /* mkdraft:func_8003F6E0 begin */
-extern s16 func_8004B920(s32 arg0, s32 arg1);
 extern char *func_80060F68(char *arg0, char *arg1);
-extern s32 func_800625E0(s32 arg0, s32 arg1);
-extern s32 HAL_Strcmp(const s8 *a, const s8 *b);
 
 
 SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
@@ -248,15 +247,15 @@ SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
     low = func_8004B920(arg2, 0);
     high = func_8004B920(arg2, 1);
     result.raw = 0;
-    func_800625E0((s32)speciesName, arg1[0]);
-    storedName = (s8 *)(arg1 + 0x34);
-    func_80060F68(nickname, storedName);
-    if (arg1[0] != 0xEB && HAL_Strcmp(nickname, speciesName) != 0) {
-        sum = ((u8)*((u16 *)(arg1 + 6))) + ((u8)((*((u16 *)(arg1 + 6))) >> 8));
-        for (p = (s8 *)(arg1 + 0x34); *p; p++) {
+    func_800625E0((s32)speciesName, ((unk_func_8003F5AC_arg1 *)arg1)->species);
+    storedName = ((unk_func_8003F5AC_arg1 *)arg1)->unk_34;
+    func_80060F68(nickname, (char *)storedName);
+    if (((unk_func_8003F5AC_arg1 *)arg1)->species != 0xEB && HAL_Strcmp((const s8 *)nickname, (const s8 *)speciesName) != 0) {
+        sum = ((u8)(((unk_func_8003F5AC_arg1 *)arg1)->unk_06 >> 8)) + ((u8)((unk_func_8003F5AC_arg1 *)arg1)->unk_06);
+        for (p = ((unk_func_8003F5AC_arg1 *)arg1)->unk_34; *p; p++) {
             sum += *p & 0xff;
         }
-        for (p = (s8 *)(arg1 + 0x40); *p; p++) {
+        for (p = ((unk_func_8003F5AC_arg1 *)arg1)->unk_40; *p; p++) {
             sum += *p & 0xff;
         }
         result.value = (s16)(((high - low) << 6) * sum / 255 + (low << 6));
@@ -265,14 +264,14 @@ SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
 }
 /* mkdraft:func_8003F6E0 end */
 
-void func_8003F818(s32 *arg0, s32 arg1) {
+void func_8003F818(SceneBackgroundRequest *arg0, SceneLoadContext *arg1) {
     _bzero(arg0, 0x10);
-    *arg0 = arg1;
+    arg0->context = arg1;
 }
 
-void func_8003F84C(u8 *arg0, u32 value1, u32 value2) { arg0[4] |= 0x80; *(u32 *)(arg0 + 8) = value1; *(u32 *)(arg0 + 0xC) = value2; }
+void func_8003F84C(SceneBackgroundRequest *arg0, u32 value1, u32 value2) { arg0->flags |= 0x80; arg0->source = value1; arg0->background = value2; }
 
-void func_8003F864(u8 *arg0) { arg0[4] = (u8)(arg0[4] & ~0x10); }
+void func_8003F864(SceneBackgroundRequest *arg0) { arg0->flags = (u8)(arg0->flags & ~0x10); }
 
 void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) {
     if (!(request->flags & 0x40) && (request->flags & 0x80)) {
@@ -280,16 +279,16 @@ void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) {
         request->flags |= 0x40;
         request->flags &= ~0x10;
         if (request->flags & 0x20) {
-            PokeIcon_WaitBackgroundLoad((s32)request->context);
-            request->background = *(s32 *)(request->context + 0x3C);
+            PokeIcon_WaitBackgroundLoad(request->context);
+            request->background = (s32)request->context->loadedBackground;
             request->flags &= ~0xE0;
         }
     }
 }
 
-void func_8003F904(u8 *arg0) {
-    if (func_80042808(*(s32 *)arg0)) {
-        *(s32 *)(arg0 + 0xC) = *(s32 *)(*(s32 *)arg0 + 0x3C), arg0[4] = (arg0[4] & ~0xE0), arg0[4] |= 0x10;
+void func_8003F904(SceneBackgroundRequest *arg0) {
+    if (func_80042808(arg0->context)) {
+        arg0->background = (s32)arg0->context->loadedBackground, arg0->flags = (arg0->flags & ~0xE0), arg0->flags |= 0x10;
     }
 }
 
@@ -303,10 +302,10 @@ s32 func_8003F970(s32 arg0, u16 arg1) {
     return result;
 }
 
-s32 SceneObject_SetModelVariant(u8 *object, s32 kind, u16 value) {
+s32 SceneObject_SetModelVariant(S1_unk_D_86002F58_004_000 *object, s32 kind, u16 value) {
     s32 result = 0;
     if (object != NULL) {
-        object[0xA6] = func_8003F970(kind, value);
+        object->poolIndex = func_8003F970(kind, value);
         result = 1;
     }
     return result;

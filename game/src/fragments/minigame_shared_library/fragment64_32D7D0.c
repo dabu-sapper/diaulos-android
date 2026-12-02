@@ -1,6 +1,10 @@
 #include "global.h"
 #include "color_adjustment.h"
 #include "fragment64.h"
+#include "641E0.h"
+#include "7A50.h"
+#include "3280.h"
+#include "3A00.h"
 
 
 s32 func_87F0AB60(s32 arg0, s32 arg1, s32 arg2) {
@@ -15,7 +19,6 @@ s32 func_87F0AB60(s32 arg0, s32 arg1, s32 arg2) {
 
 extern s16 func_8004B920(s32 arg0, s32 arg1);
 extern ColorAdjustment func_8003F5AC(u8 *arg0);
-extern s32 func_8006456C(s32 arg0);
 extern s32 func_8004B98C(s32 arg0);
 extern ColorAdjustment func_8004B9E0(s32 arg0);
 
@@ -78,7 +81,6 @@ ColorAdjustment func_87F0AD50(s32 arg0, s32 arg1, s32 arg2) {
     return func_87F0ABA4(func_87F0AB60(arg0, arg1, arg2), arg2);
 }
 
-extern s32 func_8006456C(s32);
 s32 func_87F0AD98(func_87F0AD98Row *arg0, s32 arg1, s32 arg2) {
     u8 *entry = arg0[arg2].entries[arg1];
     entry += 4;
@@ -158,8 +160,6 @@ u8 *func_87F0AEC0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
 #endif
 
 void GfxImage_SetRenderTarget(Gfx **displayList, GfxImage *image);              /* extern */ // PORT: as defined in game/src/7A50.c
-M2C_UNK BgStage_DrawFrame();                            /* extern */
-extern M2C_UNK D_800D0510;
 
 void func_87F0AF4C(u8 *arg0) {
     M2C_UNK (*temp_v0)(u8 *);

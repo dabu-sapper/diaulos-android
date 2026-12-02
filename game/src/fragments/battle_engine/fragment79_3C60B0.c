@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment79.h"
+#include "6E850.h"
+#include "BF50.h"
+#include "geo.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
@@ -9,7 +12,6 @@ s32 TexturedRibbonSheet_IsComplete(void);
 
 
 
-extern u8 D_8419F070[];
 void func_84156820(void) {
     func_84169B80();
     _bzero(D_8419F070, 0x5C90);
@@ -33,7 +35,6 @@ void func_84156880(void) {
 }
 
 void BattleAnim_EffectSecondaryOwnerAnchorPosition(f32 *position) {
-    extern void func_84109780(void *);
     func_84109780(position);
 }
 
@@ -42,22 +43,18 @@ void BattleAnim_EffectTertiaryOwnerBonePosition() {
 }
 
 void BattleAnim_EffectSecondaryOwnerBonePosition(s32 arg0) {
-    extern void func_84109884(s32);
     func_84109884(arg0);
   }
 
 f32 BattleAnim_EffectTertiaryOwnerModelScale(void) {
-    extern f32 func_84109590(void);
     return func_84109590();
   }
 
 f32 BattleAnim_EffectSecondaryOwnerModelScale(void) {
-    extern f32 func_84109544(void);
     return func_84109544();
 }
 
 f32 func_84156940(void) {
-    extern f32 func_841094F8(void);
     return func_841094F8();
   }
 
@@ -66,21 +63,17 @@ f32 func_84156940(void) {
   }
 
 void func_84156980(s32 arg0) {
-    extern void func_84109848(s32);
     func_84109848(arg0);
   }
 
 f32 func_841569A0(void) {
-    extern f32 func_841095DC(void);
     return func_841095DC();
   }
 
 void func_841569C0(s32 arg0) {
-    extern void func_84109B1C(s32);
     func_84109B1C(arg0);
   }
 
-extern void func_80070C14(f32 *, f32 *, f32 *);
 void BattleAnim_CalcVectorAtToDm(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* arg4, f32* arg5) {
     Vec3f anchor_pos;
     Vec3f bone_pos;
@@ -115,7 +108,6 @@ void BattleAnim_CalcVectorAtToDm(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32
     *arg5 = diff_z;
 }
 
-extern void func_80070C14(f32 *, f32 *, f32 *);
 void BattleAnim_CalcVectorAtToDm2(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* arg4, f32* arg5) {
     Vec3f anchor_pos;
     Vec3f bone_pos;
@@ -161,7 +153,6 @@ void BattleAnim_ResetSharedEffectMatrix(void) {
     func_8007D454(D_841A4D08, 0.0f, 0.0f, 0.0f);
 }
 
-extern void BattleAnim_InitializeTerrainGrid(s32, s16, s32);
 void BattleAnim_StartEffect34TerrainGrid_Init(void) {
     u8 pad[8];
     f32 sp1C;
@@ -179,10 +170,9 @@ void func_84156C40(void) {
     BattleAnim_UpdateTerrainGrid();
 }
 
-extern s32 D_800D0510;
 void func_84156C60(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_8415ADE0(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_8415ADE0(D_800D0510);
 }
 
 void func_84156CB4(void) {
@@ -523,8 +513,8 @@ s32 BattleAnim_StartEffect11Trail50Alt_Update(void) {
 
 extern Gfx *func_84166A64(Gfx *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_3D59C0.c
 void func_84157C58(void) {
-    s32 temp = D_800D0510;
-    D_800D0510 += 8;
+    s32 temp = (s32)D_800D0510;
+    D_800D0510++;
     gSPMatrix((Gfx *)(u32)temp, &D_841A4D08, G_MTX_MODELVIEW | G_MTX_LOAD);
     D_800D0510 = func_84166A64(D_800D0510, 0x22);
 }
@@ -566,8 +556,8 @@ s32 BattleAnim_StartEffect57Trail50_Update(void) {
 }
 
 void func_84157E58(void) {
-    s32 temp = D_800D0510;
-    D_800D0510 += 8;
+    s32 temp = (s32)D_800D0510;
+    D_800D0510++;
     gSPMatrix((Gfx *)(u32)temp, &D_841A4D08, G_MTX_MODELVIEW | G_MTX_LOAD);
     D_800D0510 = func_84166A64(D_800D0510, 0x23);
 }
@@ -576,7 +566,6 @@ void func_84157E58(void) {
 // PORT: PhaseGrid16_Initialize is declared in fragment79.h
 void BattleAnim_StartEffect42Trail40_Init(void) {
     s32 temp[3];
-    extern void BattleAnim_EffectSecondaryOwnerAnchorPosition();
     BattleAnim_ResetSharedEffectMatrix();
     BattleAnim_EffectSecondaryOwnerAnchorPosition(temp);
     RippleGrid16_Initialize(0x708);
@@ -595,7 +584,6 @@ void BattleAnim_StartEffect42Trail40_Draw(void) {
 
 void BattleAnim_StartEffect43Trail40Variant_Init(void) {
     s32 temp[3];
-    extern void BattleAnim_EffectSecondaryOwnerAnchorPosition();
     BattleAnim_ResetSharedEffectMatrix();
     BattleAnim_EffectSecondaryOwnerAnchorPosition(temp);
     PhaseGrid16_Initialize(0x708);
@@ -642,8 +630,6 @@ void BattleAnim_StartEffect45FourStreamTrail_Init(void) {
 // owner bone position; returns -1 at frame 50, else FourStreamTrail_IsComplete() from frame 2.
 // Same body as Pokemon Stadium 1 BattleAnim_StartEffect45FourStreamTrail_Update
 // (src/fragments/battle_engine/battle_engine_343BA0.c there).
-extern void func_80070C14(f32 *, f32 *, f32 *);
-extern void FourStreamTrail_Start(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, f32, f32, f32, s16);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 s32 func_841580C8(void) {
@@ -694,8 +680,8 @@ s32 func_841580C8(void) {
 extern Gfx *func_841650A8(Gfx *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_3D4060.c
 void BattleAnim_StartEffect45FourStreamTrail_Draw(void) {
     if (*(s16 *)&D_841A4D00 >= 2) {
-        s32 temp = D_800D0510;
-        D_800D0510 += 8;
+        s32 temp = (s32)D_800D0510;
+        D_800D0510++;
         gSPMatrix((Gfx *)(u32)temp, &D_841A4D08, G_MTX_MODELVIEW | G_MTX_LOAD);
         D_800D0510 = FourStreamTrail_Draw(D_800D0510);
     }
@@ -707,9 +693,6 @@ void BattleAnim_StartEffect62OwnerLinkedFourStream_Init(void) {
     OwnerLinkedFourStream_Init();
 }
 
-extern void OwnerLinkedFourStream_Start(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, f32, f32, f32, s16);
-extern void OwnerAnchoredFourStream_Start(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, f32, f32, f32, s16);
-extern u8 *func_84109B88(Vec3f, u8);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 s32 BattleAnim_StartEffect62OwnerLinkedFourStream_Update(void) {
@@ -740,8 +723,8 @@ s32 BattleAnim_StartEffect62OwnerLinkedFourStream_Update(void) {
 
 void BattleAnim_StartEffect62OwnerLinkedFourStream_Draw(void) {
     if (*(s16 *)&D_841A4D02 >= 2) {
-        s32 temp = D_800D0510;
-        D_800D0510 += 8;
+        s32 temp = (s32)D_800D0510;
+        D_800D0510++;
         gSPMatrix((Gfx *)(u32)temp, &D_841A4D08, G_MTX_MODELVIEW | G_MTX_LOAD);
         D_800D0510 = func_841650A8(D_800D0510);
     }
@@ -780,7 +763,7 @@ s32 BattleAnim_StartEffect67OwnerAnchoredFourStream_Update(void) {
 extern s32 func_84165CC0();
 void BattleAnim_StartEffect67OwnerAnchoredFourStream_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_84165CC0(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_84165CC0(D_800D0510);
 }
 
 // PORT: Radial20_StartStraight is declared in fragment79.h
@@ -926,7 +909,7 @@ s32 BattleAnim_StartEffect47SixSlotTrail_Update(void) {
 extern s32 func_84169618();
 void BattleAnim_StartEffect47SixSlotTrail_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_84169618(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_84169618(D_800D0510);
 }
 
 void BattleAnim_StartEffect4DoubleTextureTrail_Emit(void) {
@@ -1135,7 +1118,8 @@ void BattleAnim_StartEffect39CombinedTrail_Draw(void) {
     D_800D0510 = func_84169618(D_800D0510);
 }
 
-extern u8 *D_80094908;
+extern f32 D_8418C5F0;
+extern f32 D_8418C5F4;
 extern void func_80070C14(f32 *, f32 *, f32 *);
 extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *);
 extern f32 Math_AbsF32(f32);
@@ -1143,7 +1127,7 @@ extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 
 void BattleAnim_BuildTerrainCameraBounds(void *output) {
-    u8 *camera = D_80094908;
+    S1_unk_D_86002F34_00C *camera = D_80094908;
     f32 eyeXOrHalfHeight;
     f32 eyeY;
     f32 eyeZ;
@@ -1174,19 +1158,19 @@ void BattleAnim_BuildTerrainCameraBounds(void *output) {
     f32 aspect;
     f32 angle;
 
-    eyeXOrHalfHeight = *(f32 *)(camera + 0xA8);
-    eyeY = *(f32 *)(camera + 0xAC);
-    eyeZ = *(f32 *)(camera + 0xB0);
-    atX = *(f32 *)(camera + 0xB4);
-    atY = *(f32 *)(camera + 0xB8);
-    atZ = *(f32 *)(camera + 0xBC);
-    upX = *(f32 *)(camera + 0xC0);
-    upY = *(f32 *)(camera + 0xC4);
-    upZ = *(f32 *)(camera + 0xC8);
-    fovy = *(f32 *)(camera + 0x2C);
+    eyeXOrHalfHeight = camera->unk_60.eye.x;
+    eyeY = camera->unk_60.eye.y;
+    eyeZ = camera->unk_60.eye.z;
+    atX = camera->unk_60.at.x;
+    atY = camera->unk_60.at.y;
+    atZ = camera->unk_60.at.z;
+    upX = camera->unk_60.up.x;
+    upY = camera->unk_60.up.y;
+    upZ = camera->unk_60.up.z;
+    fovy = camera->unk_24.fovy;
     ratio = fovy / 30.0f;
-    nearPlane = *(f32 *)(camera + 0x34);
-    aspect = *(f32 *)(camera + 0x30);
+    nearPlane = camera->unk_24.near;
+    aspect = camera->unk_24.aspect;
     dx = atX - eyeXOrHalfHeight;
     dy = atY - eyeY;
     dz = atZ - eyeZ;
@@ -1220,7 +1204,6 @@ void BattleAnim_BuildTerrainCameraBounds(void *output) {
     ((f32 *)output)[8] = planeUpZ * eyeXOrHalfHeight;
 }
 
-extern s16 MathUtil_Atan2s(f32, f32);
 
 f32 BattleAnim_SampleTerrainHeightAndSlope(f32 x, f32 z, f32 *slope) {
     f32 cellX;
@@ -1278,19 +1261,19 @@ f32 BattleAnim_SampleTerrainHeightAndSlope(f32 x, f32 z, f32 *slope) {
     if (j >= 15) {
         j = 14;
     }
-    point = &((Fragment79TerrainPointView (*)[16])(D_84187330 + 0x1010))[i][j];
+    point = &((Fragment79TerrainPointView (*)[16])(((u8 *)D_84187330) + 0x1010))[i][j];
     ax = point->field_00;
     ay = point->field_04;
     az = point->field_08;
-    point = &((Fragment79TerrainPointView (*)[16])(D_84187330 + 0x1010))[i + 1][j];
+    point = &((Fragment79TerrainPointView (*)[16])(((u8 *)D_84187330) + 0x1010))[i + 1][j];
     bx = point->field_00;
     by = point->field_04;
     bz = point->field_08;
-    point = &((Fragment79TerrainPointView (*)[16])(D_84187330 + 0x1010))[i][j + 1];
+    point = &((Fragment79TerrainPointView (*)[16])(((u8 *)D_84187330) + 0x1010))[i][j + 1];
     cx = point->field_00;
     cy = point->field_04;
     cz = point->field_08;
-    point = &((Fragment79TerrainPointView (*)[16])(D_84187330 + 0x1010))[i + 1][j + 1];
+    point = &((Fragment79TerrainPointView (*)[16])(((u8 *)D_84187330) + 0x1010))[i + 1][j + 1];
     dx = point->field_00;
     dy = point->field_04;
     dz = point->field_08;
@@ -1444,11 +1427,11 @@ void BattleAnim_InitializeTerrainGrid(s32 orientation, s16 warmup, s32 duration)
     Fragment79TerrainPointView *point;
 
     D_841A4D60 = 0;
-    *(s16 *)(D_84187330 + 4) = 0;
+    D_84187330->unk_04 = 0;
     *(f32 *)D_84187330 = 0.0f;
-    *(s16 *)(D_84187330 + 6) = warmup;
-    *(s16 *)(D_84187330 + 8) = 30000;
-    point = (Fragment79TerrainPointView *)(D_84187330 + 0x1010);
+    D_84187330->unk_06 = warmup;
+    D_84187330->unk_08 = 30000;
+    point = (Fragment79TerrainPointView *)(((u8 *)D_84187330) + 0x1010);
     for (i = 0; i < 16; i++) {
         for (j = 0; j < 16; j++) {
             point->field_00 = (f32)orientation * (((f32)i * 150.0f - 1200.0f) - 440.0f);
@@ -1477,7 +1460,7 @@ void BattleAnim_SetTerrainGridPointValue(u8 value) {
 
     for (i = 1; i < 15; i++) {
         for (j = 1; j < 15; j++) {
-            point = &((Fragment79TerrainPointView (*)[16])(D_84187330 + 0x1010))[i][j];
+            point = &((Fragment79TerrainPointView (*)[16])(((u8 *)D_84187330) + 0x1010))[i][j];
             point->value = value;
         }
     }
@@ -1489,7 +1472,7 @@ void BattleAnim_UpdateTerrainGrid(void) {
 
     status = (s32)func_841094EC();
     if (status == 1 && D_841A4D60 == 0) {
-        *(s16 *)(D_84187330 + 8) = *(s16 *)(D_84187330 + 4) + 0x463C;
+        D_84187330->unk_08 = D_84187330->unk_04 + 0x463C;
         D_841A4D60 = 1;
     }
     func_8415A364();
@@ -1497,7 +1480,6 @@ void BattleAnim_UpdateTerrainGrid(void) {
     D_841A4D64 = (D_841A4D64 - 1) & 0x3FFF;
 }
 
-extern u8 *D_8418CA20[];
 
 Gfx *func_8415ADE0(Gfx *gfx) {
     s32 i;
@@ -1533,9 +1515,9 @@ Gfx *func_8415ADE0(Gfx *gfx) {
     f32 z3;
     s32 pad;
 
-    *(Vtx **)(D_84187330 + 0xC) = Gfx_AllocDisplayList(0x1000);
-    vtx = *(Vtx **)(D_84187330 + 0xC);
-    point = (Fragment79TerrainPointView *)(D_84187330 + 0x1010);
+    D_84187330->unk_0C = Gfx_AllocDisplayList(0x1000);
+    vtx = ((Vtx *)D_84187330->unk_0C);
+    point = (Fragment79TerrainPointView *)(((u8 *)D_84187330) + 0x1010);
     for (i = 0; i < 16; i++) {
         for (j = 0; j < 16; j++) {
             vtx->v.ob[0] = point->field_00;
@@ -1550,10 +1532,10 @@ Gfx *func_8415ADE0(Gfx *gfx) {
     }
     gSPDisplayList(gfx++, D_84187338);
     gDPPipeSync(gfx++);
-    if (*(s16 *)(D_84187330 + 4) < 20) {
-        alpha = *(s16 *)(D_84187330 + 4) * 255 / 20;
-    } else if (*(s16 *)(D_84187330 + 8) - 20 < *(s16 *)(D_84187330 + 4)) {
-        alpha = (*(s16 *)(D_84187330 + 8) - *(s16 *)(D_84187330 + 4)) * 255 / 20;
+    if (D_84187330->unk_04 < 20) {
+        alpha = D_84187330->unk_04 * 255 / 20;
+    } else if (D_84187330->unk_08 - 20 < D_84187330->unk_04) {
+        alpha = (D_84187330->unk_08 - D_84187330->unk_04) * 255 / 20;
     } else {
         alpha = 255;
     }
@@ -1565,7 +1547,7 @@ Gfx *func_8415ADE0(Gfx *gfx) {
     gDPSetTileSize(gfx++, G_TX_RENDERTILE, D_841A4D62, 0, D_841A4D62 + 31, 31);
     gDPLoadMultiTile_4b(gfx++, D_8418CA20[0x20], 0x100, 1, G_IM_FMT_I, 32, 32, 0, 0, 31, 31, 0, G_TX_WRAP, G_TX_WRAP, 5, 5, 0, 0);
     gDPSetTileSize(gfx++, 1, D_841A4D64, 0, D_841A4D64 + 31, 31);
-    vtx = *(Vtx **)(D_84187330 + 0xC);
+    vtx = ((Vtx *)D_84187330->unk_0C);
     for (i = 0; i < 15; i++) {
         for (j = 0; j < 15; j++) {
             c = i * 16 + j;

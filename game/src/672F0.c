@@ -1,16 +1,10 @@
 #include "global.h"
 #include "672F0.h"
+#include "3280.h"
+#include "65820.h"
 
-extern u8 D_81600000[];
-extern u8 D_81800000[];
-extern u8 D_82800000[];
 extern u8 D_81000000[];
 
-extern u8 fragment11_ROM_START[];
-extern u8 fragment12_ROM_START[];
-extern u8 fragment4_ROM_START[];
-extern u8 fragment5_ROM_START[];
-extern u8 fragment10_ROM_START[];
 extern u8 fragment88_ROM_START[];
 extern u8 fragment26_ROM_START[];
 extern u8 fragment27_ROM_START[];
@@ -19,7 +13,6 @@ extern u8 fragment27_ROM_START[];
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void Fragment_Load(s32, void *, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
-extern void Game_SetState(s32);
 
 void func_800666F0(void) {
     s32 ret;

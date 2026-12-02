@@ -1,20 +1,27 @@
 #include "global.h"
+
+typedef struct { f32 x, y, z; } AuxPosition3;
 #include "fragment50.h"
+#include "fragments/minigame_shared_library/fragment64.h"
+#include "38A00.h"
+#include "3A00.h"
+#include "3D630.h"
+#include "40600.h"
+#include "3280.h"
+#include "4CC20.h"
+#include "geo.h"
 
 
 struct S1_GraphNode;
 struct S1_MemoryBlock;
 
-extern u8 *D_8620E198;
 extern Gfx *D_800D0510;
-extern u8 *D_8009491C;
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 extern u8 *func_87F025B8(void *, void (*)(void));
 extern void func_80037E3C(struct S1_GraphNode *, AuxGraphCallback, void *);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *, s16, s16, void *);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
@@ -22,37 +29,37 @@ extern void *process_geo_layout(struct S1_MemoryBlock *, void *);
 extern s32 func_87F08DF8(void *, f32, f32, s32);
 extern void func_87F024F4(void *, u8 *, s32);
 
-void SceneAux_UpdatePosition(s32 event, u8 *node) {
+void SceneAux_UpdatePosition(s32 event, S1_unk_D_86002F58_004_000 *node) {
     u32 index;
     if (event == 2) {
-        index = *(u32 *)(node + 20);
+        index = ((u32)node->unk_000.unk_14);
         switch (index) {
             case 0:
-                *(Vec3f *)(node + 36) = *(Vec3f *)(D_8620E198 + 466576);
+                *(AuxPosition3 *)&node->unk_024 = *(AuxPosition3 *)(((u8 *)D_8620E198) + 466576);
                 break;
             case 1:
-                *(Vec3f *)(node + 36) = *(Vec3f *)(D_8620E198 + 466560);
+                *(AuxPosition3 *)&node->unk_024 = *(AuxPosition3 *)(((u8 *)D_8620E198) + 466560);
                 break;
             case 2:
-                *(Vec3f *)(node + 36) = *(Vec3f *)(D_8620E198 + 466608);
+                *(AuxPosition3 *)&node->unk_024 = *(AuxPosition3 *)(((u8 *)D_8620E198) + 466608);
                 break;
             case 3:
-                *(Vec3f *)(node + 36) = *(Vec3f *)(D_8620E198 + 466592);
+                *(AuxPosition3 *)&node->unk_024 = *(AuxPosition3 *)(((u8 *)D_8620E198) + 466592);
                 break;
         }
-        *(f32 *)(node + 40) += 1.0f;
+        node->unk_024.y += 1.0f;
     }
 }
 
 void SceneAux_RenderModel(s32 event, void *node) {
-    u8 *current;
+    S1_unk_D_86002F58_004_000 *current;
     if (event == 5) {
         current = D_8009491C;
         gDPPipeSync(D_800D0510++);
         gDPSetCombineLERP(D_800D0510++, 0, 0, 0, TEXEL0, ENVIRONMENT, 0, TEXEL0, 0, 0, 0, 0, COMBINED, 0, 0, 0, COMBINED);
         gDPSetEnvColor(D_800D0510++, 0, 0, 0, 150);
-        gSPSegment(D_800D0510++, 15, func_8004CA60((u8 *)func_8004C990(434, (*(AuxTextureIds *)(D_8620E198 + 474296))[*(u32 *)(current + 20)])));
-        gSPDisplayList(D_800D0510++, *(Gfx **)(D_8620E198 + 473984));
+        gSPSegment(D_800D0510++, 15, func_8004CA60((u8 *)func_8004C990(434, (*(AuxTextureIds *)(((u8 *)D_8620E198) + 474296))[((u32)current->unk_000.unk_14)])));
+        gSPDisplayList(D_800D0510++, ((Gfx *)D_8620E198->unk_73B80));
         GeoRender_ApplyMaterialState();
     }
 }
@@ -61,11 +68,11 @@ void SceneAux_CreateModels(void) {
     s32 index;
     u8 *item;
     for (index = 0; index < 4; index++) {
-        item = func_87F025B8(D_8620E198 + 472380, 0);
+        item = func_87F025B8(((u8 *)D_8620E198) + 472380, 0);
         if (item != 0) {
             func_80037E3C((struct S1_GraphNode *)(item + 36), (AuxGraphCallback)SceneAux_UpdatePosition, item);
             func_8003F1DC(item + 36);
-            func_8003F114(item + 36, 0, -1, *(void **)(D_8620E198 + 368));
+            func_8003F114(item + 36, 0, -1, D_8620E198->unk_170);
             *(s32 *)(item + 56) = index;
             *(f32 *)(item + 92) = 9.0f;
             *(f32 *)(item + 88) = 9.0f;
@@ -84,9 +91,9 @@ void SceneAux_CreateModels(void) {
 void SceneAux_LoadResources(void) {
     u8 *state;
     state = MainPool_AllocState(main_pool_get_available(), 0);
-    *(void **)(D_8620E198 + 368) = process_geo_layout((struct S1_MemoryBlock *)state, D_862091F0);
+    D_8620E198->unk_170 = process_geo_layout((struct S1_MemoryBlock *)state, D_862091F0);
     MainPool_FinalizeAllocation((struct S1_MemoryBlock *)state);
-    *(s32 *)(D_8620E198 + 473984) = func_87F08DF8((void *)func_8004C990(434, 6), 0.0f, -12.0f, 0x0F000000);
-    func_87F024F4(D_8620E198 + 472380, D_8620E198 + 472400, 4);
+    *(s32 *)(((u8 *)D_8620E198) + 473984) = func_87F08DF8((void *)func_8004C990(434, 6), 0.0f, -12.0f, 0x0F000000);
+    func_87F024F4(((u8 *)D_8620E198) + 472380, ((u8 *)D_8620E198) + 472400, 4);
     SceneAux_CreateModels();
 }

@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment79.h"
+#include "6E850.h"
+#include "geo.h"
 
 extern f32 __sinf(f32);
 void func_84169B80(void) {
@@ -79,8 +81,6 @@ void AuxiliaryEffect_Update(s16 arg0) {
 }
 
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
-extern u8 *D_80094908;
-extern void func_80070DEC(f32 [4][4], void *);
 Gfx* AuxiliaryEffect_DrawOne(Gfx* gfx, AuxiliaryEffectNode* node, Mtx* billboard_matrix) {
     f32 x;
     f32 y;
@@ -123,7 +123,7 @@ Gfx* AuxiliaryEffect_Draw(s16 slot, Gfx* gfx) {
     }
 
     billboard_matrix = &fixed_matrix;
-    func_80070DEC(float_matrix, D_80094908 + 100);
+    func_80070DEC(float_matrix, D_80094908->unk_60.mtxf.mf);
     guMtxF2L(float_matrix, &fixed_matrix);
 
     node = &effect->unk_004[0];

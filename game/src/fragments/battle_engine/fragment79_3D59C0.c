@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "6E850.h"
 
 
 // Translation unit for the 26-record trail pool (Stadium 1 counterpart:
@@ -8,7 +9,6 @@
 // fragment79_3D4DA0.c's .rodata (after func_84165CC0's constants) pad up to that boundary.
 // GS adds a live scalar at 0x0C before the pool node's position.
 //@src/fragments/79/fragment79_3C60B0.c
-extern TrailPoolRecord D_8419F070[];
 extern s16 D_841A4DB4, D_841A4DB2;
 
 // Unlike Stadium 1's fifty-record pool, GS initializes twenty-six records.
@@ -115,8 +115,6 @@ void func_8416654C(f32 arg0, f32 *arg1, f32 arg2) {
     guMtxXFMF(sp30, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }
 
-extern void func_841098FC(Vec3f *);
-extern f32 Math_AbsF32(f32);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 

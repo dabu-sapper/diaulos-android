@@ -1,5 +1,9 @@
 #include "global.h"
 #include "fragment31.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
+#include "fragment30_globals.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_800496A4(s32, s32);
@@ -8,14 +12,11 @@ void StorageList_DrawCategoryLabel(s16, s16, u8, u8, u8);
 
 
 
-extern void func_800226C0(s32);
 extern s32 func_8821C0B0(void);
 extern void func_8822AF00(s8 *);
 extern void func_88220AD0(s16, s16);
-extern void func_88001900(void);
-extern s8 *D_882345F4;
-extern s32 D_88234660;
-extern s32 D_880068B4;
+
+
 void func_88230EE0(void) {
     func_800226C0(0x5E);
     if (func_8821C0B0() == 0) {
@@ -30,14 +31,12 @@ void func_88230EE0(void) {
 
 
 extern unk_D_882349C0 *D_882349C0;
-extern Gfx *D_800D0510;
 void func_88230F5C(void) {
     func_88230E38();
     gDPFillRectangle(D_800D0510++, D_882349C0->x, D_882349C0->y,
                      D_882349C0->x + D_882349C0->width, D_882349C0->y + 20);
 }
 
-extern s16 D_8800EF58;
 void func_88230FF4(void) {
     s16 half;
     s16 alpha;

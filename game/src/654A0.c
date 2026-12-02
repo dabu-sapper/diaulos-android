@@ -1,5 +1,6 @@
 #include "global.h"
 #include "654A0.h"
+extern void _bzero(s32 *, s32);
 
 
 extern u8 D_8009DE50[]; u8 func_800648A0(u8 index) { return D_8009DE50[index]; }

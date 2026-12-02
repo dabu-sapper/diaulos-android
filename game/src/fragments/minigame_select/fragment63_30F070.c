@@ -1,8 +1,15 @@
 #include "global.h"
 #include "fragment63.h"
+#include "3280.h"
+#include "3D630.h"
+#include "3FBE0.h"
+#include "3A00.h"
+#include "40600.h"
+#include "4CC20.h"
+#include "geo.h"
+#include "fragment64_shared.h"
 
 
-extern void *D_87F119DC;
 extern void func_87F0B4AC(void *, f32 *, f32 *, s16 *);
 void func_87E0B700(void) {
     void *state = D_87F119DC;
@@ -14,8 +21,6 @@ void func_87E0B700(void) {
         (s16 *)((u8 *)state + 0x42));
 }
 
-extern Gfx *D_800D0510;
-extern void *D_8009491C;
 extern void GeoRender_ApplyMaterialState();
 void func_87E0B73C(s32 arg0, s32 arg1) {
     void *context;
@@ -23,7 +28,7 @@ void func_87E0B73C(s32 arg0, s32 arg1) {
     if (arg0 == 5) {
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
-        context = *(void **)((u8 *)D_8009491C + 0x14);
+        context = D_8009491C->unk_000.unk_14;
         gSPSegment(D_800D0510++, 0xF,
                    *(void **)((u8 *)*(void **)((u8 *)context + 4) + 8));
         gSPDisplayList(D_800D0510++, *(void **)context);
@@ -31,7 +36,6 @@ void func_87E0B73C(s32 arg0, s32 arg1) {
     }
 }
 
-extern void func_8004C8C0(s32);
 
 void func_87E0B7F4(void) {
     func_8004C8C0(0x15E);
@@ -52,7 +56,6 @@ void func_87E0B834(void *arg0) {
 }
 
 /* mkdraft:func_87E0B884 begin */
-extern void func_8003F114(u8 *, s16, s16, void *);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_87E0C6CC();
 extern void func_87F0ADE0(void *, u32);
@@ -343,7 +346,6 @@ void func_87E0C390(void *arg0) {
 #endif
 }
 
-extern void func_87E0BEB4();
 void func_87E0C3F8(void *arg0) {
     f32 *var_v1;
     void *var_v0;
@@ -366,7 +368,6 @@ void func_87E0C3F8(void *arg0) {
 #endif
 }
 
-extern void func_87E0BFFC(s32, s32, s32);
 void func_87E0C454(void *arg0, s32 arg1) {
     void *var_v0;
 
@@ -421,12 +422,10 @@ void func_87E0C5E4(s32 arg0) {
     func_87E0BFFC(arg0, -1, 0);
 }
 
-extern void func_87E0C290(u8 *, s32);
 void func_87E0C608(u8 *arg0, s32 arg1) {
     func_87E0C290(arg0, arg1);
 }
 
-extern void func_87E0B7F4();
 
 void func_87E0C628(void *arg0, s32 arg1) {
     (*(s32 *)((u8 *)(arg0) + (4))) = arg1;
@@ -437,7 +436,6 @@ void func_87E0C628(void *arg0, s32 arg1) {
 }
 
 extern void func_87F0277C(void *, s32 *);
-extern s32 func_87E0BE78(void *arg0);
 s32 func_87E0C664(s32 *arg0) {
     s32 temp_v0;
     s32 sp18;
@@ -460,8 +458,6 @@ s32 func_87E0C664(s32 *arg0) {
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 // PORT: func_8004D19C is declared in port_types.h
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 
 
 void func_87E0C6CC(void *arg0) {

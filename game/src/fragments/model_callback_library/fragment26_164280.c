@@ -1,9 +1,10 @@
 #include "global.h"
+#include "3FBE0.h"
 #include "fragment26.h"
+#include "6E850.h"
+#include "geo.h"
 
 
-extern void func_8007087C(void);
-extern Gfx *func_80070974(Gfx *);
 #define Func810059D0_LoadTextureBlock(pkt, timg) { \
     gDPSetTextureImage((pkt), G_IM_FMT_IA, G_IM_SIZ_16b, 1, (timg)); \
     gDPSetTile((pkt), G_IM_FMT_IA, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD); \
@@ -21,8 +22,6 @@ Gfx *DisplayList_BuildAnimatedModelTexture(Gfx *gfx, DisplayListAddresses26 *add
     gSPEndDisplayList(gfx++);
     return gfx;
 }
-
-extern u8 *D_8009491C; extern u16 D_80094904; extern void *func_8003F54C(void *); // PORT: Gfx_AllocDisplayList is declared in port_types.h
 typedef struct { u8 pad[0x14]; DisplayListAddresses26 *addresses; Gfx *gfx; } AnimatedModelTextureState26;
 void func_81005AC0(s32 phase, AnimatedModelTextureState26 *state) {
     Gfx *gfx;

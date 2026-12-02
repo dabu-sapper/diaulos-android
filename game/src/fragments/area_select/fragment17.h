@@ -2,6 +2,7 @@
 #define _FRAGMENT17_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef struct Fragment17AnimKeys {
     /* 0x0 */ s16 unk_0;
@@ -297,10 +298,10 @@ void func_82206804(s32 arg0);
 void Fragment17_InitFadeState(void);
 s32 func_82206950(void);
 s32 func_82206B64(s32 arg0);
-s32 func_82206EB8(s32 mode, void *node);
-s32 func_822072D0(s32 mode, void *node);
-s32 func_82207414(s32 mode, void *node);
-s32 func_822075D0(s32 mode, void *node);
+s32 func_82206EB8(s32 mode, S1_unk_D_86002F58_004_000 *node);
+s32 func_822072D0(s32 mode, S1_GraphNode *node);
+s32 func_82207414(s32 mode, S1_unk_D_86002F58_004_000 *node);
+s32 func_822075D0(s32 mode, S1_GraphNode *node);
 void func_82208518(void);
 s32 func_822085EC(void);
 s32 func_82208678(void);
@@ -321,7 +322,7 @@ void func_82209E90(void);
 s32 func_82209EA8(void);
 s32 func_82209F50(void *arg0);
 s32 func_8220A098(void *arg0);
-s32 func_8220A154(s32 arg0, void *arg1);
+s32 func_8220A154(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 s32 func_8220A5BC(s32 arg0, s32 arg1);
 s32 func_8220AA08(s32 arg0, s32 arg1);
 s32 func_8220AC38(void);
@@ -354,5 +355,93 @@ s32 func_8220D630(void);
 s32 func_8220D670(void);
 s32 func_8220D67C(void);
 s32 func_8220D6AC(void);
+
+
+void func_82200184(s32 *arg0, s32 arg1);
+void func_82200918(void *arg0, u16 arg1);
+void func_82200D28(void *arg0, s32 arg1);
+s32 func_82200E04(struct Func82201460Record *arg0, s32 x, s32 y, u8 kind, s32 arg4);
+void func_822014D8(void);
+void Fragment17_ResetAnimationEntries(s32 inactive);
+void func_82201B70(void);
+s32 func_82201EB4(s32 arg0, u8 *arg1);
+void func_82201FBC(s32 x0, s32 y0, s32 x1, s32 y1);
+s32 func_822023D8(s32 arg0, u8 *arg1);
+s32 func_82202534(s32 arg0, u8 *arg1);
+s32 func_82202718(s32 arg0, u8 *arg1);
+s32 func_82202A84(s32 arg0, u8 *arg1);
+s32 func_82202B80(s32 arg0, u8 *arg1);
+s32 func_82202E0C(s32 arg0, u8 *arg1);
+s32 func_82202FC8(s32 arg0, u8 *arg1);
+s32 func_822030BC(s32 arg0, u8 *arg1);
+s32 func_822031D0(s32 arg0, u8 *arg1);
+s32 func_82203210(s32 arg0, u8 *arg1);
+s32 func_8220336C(s32 arg0, s32 arg1);
+void func_822039C8(void);
+void func_82204430(s32 arg0);
+s32 func_82205A14(s32 arg0, void *arg1);
+s32 func_82205A48(s32 arg0, void *arg1);
+s32 func_82205A8C(s32 arg0, void *arg1);
+s32 func_82205CE8(s32 arg0, void *arg1);
+s32 func_82205D78(s32 arg0, void *arg1);
+s32 func_82205E04(s32 mode, void *state);
+s32 func_822061A8(s32 arg0, void *arg1);
+s32 func_82206304(s32 arg0, u8 *arg1);
+s32 func_822064DC(s32 arg0, void *arg1);
+void func_82206854(s32 arg0, s32 arg1, s32 arg2);
+void func_822069A4(void);
+void func_82206A2C(void);
+void func_82206BA4(s32 x, s32 y, s32 width, s32 remaining_height, u8 *image, s32 format, s32 size, s32 rows_per_strip, s32 strip_count, s32 swapped);
+void func_82207714(s32 arg0);
+void func_822083C4(void);
+void func_82208954(s32 arg0);
+void func_8220A1C4(s32 texture);
+void func_8220A608(s32 texture);
+void func_8220AA54(s32 arg0, s32 arg1);
+void func_8220AD38(s32 arg0, void *arg1);
+void func_8220AD70(s32 arg0, void *arg1);
+void func_8220ADA8(s32 arg0, void *arg1);
+s32 func_8220ADE0(s32 arg0);
+void func_8220B248(s16 *arg0);
+void func_8220B478(void);
+void func_8220B984(void);
+void func_8220BF68(s32 arg0);
+s32 func_8220C6C4(Fragment17Panel *panel);
+s32 func_8220CF9C(Fragment17Panel *panel, s32 arg1);
+s32 func_8220D3C4(Fragment17Panel *panel, s32 arg1);
+void func_8220D560(void);
+
+
+extern s32 D_8220D784;
+extern s32 D_8220DA0C;
+extern Fragment17ChoiceEntry D_8220DEF4[];
+extern u8 D_8220EC28[];
+extern Fragment17TextureRecord D_8220F290[];
+extern Fragment17TextureRecord D_8220F9D8[];
+extern Fragment17TextureRecord D_8220FFA8[];
+extern s16 D_822106D4;
+
+/* Accessed through D_8220DA08 in fragment area_select; fields are the offsets those accesses use. */
+typedef struct unk_D_8220DA08 {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ char unk_04[0xC];
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ char unk_1C[0x4];
+    /* 0x20 */ void *unk_20;
+    /* 0x24 */ s16 unk_24;
+    /* 0x26 */ s16 unk_26;
+} unk_D_8220DA08;
+extern unk_D_8220DA08 *D_8220DA08;
+
+/* Accessed through D_8220E360 in fragment area_select; fields are the offsets those accesses use. */
+typedef struct unk_D_8220E360 {
+    /* 0x00 */ char unk_00[0xC];
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ char unk_10[0xC];
+    /* 0x1C */ void *unk_1C;
+} unk_D_8220E360;
+extern unk_D_8220E360 *D_8220E360;
 
 #endif // _FRAGMENT17_H_

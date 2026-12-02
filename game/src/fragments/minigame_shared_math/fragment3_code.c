@@ -1,8 +1,13 @@
 #include "global.h"
 #include "fragment3.h"
+#include "44E70.h"
+#include "47580.h"
+#include "56F90.h"
+#include "8470.h"
+#include "audio_cue_dispatch.h"
+#include "4CC20.h"
 
 
-extern void func_8004C8C0(s32);
 s32 func_8004C4B0(s32 value);
 void fragment3_main(void *arg0) {
     (*(s32 *)((u8 *)(arg0) + (0))) = 0;
@@ -19,9 +24,7 @@ void fragment3_main(void *arg0) {
 
 /* mkdraft:func_81A00074 begin */
 extern s32 GbTower_PollPortState(s32);
-extern void func_800226C0(s32);
 extern s32 func_8005B120(s32);
-extern s32 GbTower_CheckPakRemoved(s32, u8);
 
 // Per-frame update of the Transfer Pak save handshake behind the fragment's message box, the same
 // state machine as func_88103DC8: field 0 is the state, 4 its countdown, 8 the result index,
@@ -97,8 +100,6 @@ s32 func_81A00074(void *arg0, s32 arg1) {
 /* mkdraft:func_81A00074 end */
 
 extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 extern s32 StageContext_IsHighResolution(void);
 extern s32 func_8004C594(s32, s32);

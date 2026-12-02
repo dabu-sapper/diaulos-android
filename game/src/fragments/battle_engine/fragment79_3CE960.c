@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "6E850.h"
 
 extern Fragment79GridState *D_84187630;
 // PORT: Gfx_AllocDisplayList is declared in port_types.h

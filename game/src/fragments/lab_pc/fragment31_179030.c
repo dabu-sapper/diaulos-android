@@ -1,5 +1,12 @@
 #include "global.h"
 #include "fragment31.h"
+#include "35D40.h"
+#include "3E40.h"
+#include "44E70.h"
+#include "4AC10.h"
+#include "7A50.h"
+#include "audio_cue_dispatch.h"
+#include "fragment30_globals.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: Util_Malloc is declared in port_types.h
@@ -9,21 +16,19 @@
 // PORT: Util_Free is declared in port_types.h
 
 void func_88205DB0(void) {
-    (*(s32 (**)())((u8 *)(D_882346F8) + (0x9C)))();
+    (*(s32 (**)())((u8 *)D_882346F8 + 0x9C))();
     Util_Free(D_882346F8);
 }
 
 extern void func_88200134();
 void func_88205DE8(void) { func_88200134(0, 1); func_88200134(1, 1); }
 
-extern void D_88000E4C(void);
-extern void func_882000AC(u8, s16, s16, u16, u16, s32, s32, u8);
 void func_88205E18(void) {
-    func_882000AC(2, *(s16 *)((u8 *)D_882346F8 + 0xA), *(s16 *)((u8 *)D_882346F8 + 0xC),
-                  *(u16 *)((u8 *)D_882346F8 + 0xE), *(s16 *)((u8 *)D_882346F8 + 0x10), (s32)D_88000E4C,
+    func_882000AC(2, D_882346F8->unk_0A, D_882346F8->unk_0C,
+                  *(u16 *)((u8 *)D_882346F8 + 0xE), D_882346F8->unk_10, (s32)D_88000E4C,
                   (s32)func_88205DE8, 1);
-    func_882000AC(3, *(s16 *)((u8 *)D_882346F8 + 0x1A), *(s16 *)((u8 *)D_882346F8 + 0x1C),
-                  *(u16 *)((u8 *)D_882346F8 + 0x1E), *(s16 *)((u8 *)D_882346F8 + 0x20), (s32)D_88000E4C,
+    func_882000AC(3, D_882346F8->unk_1A, D_882346F8->unk_1C,
+                  *(u16 *)((u8 *)D_882346F8 + 0x1E), D_882346F8->unk_20, (s32)D_88000E4C,
                   (s32)D_88000E4C, 1);
 }
 
@@ -147,7 +152,6 @@ void func_88205EB0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
 void func_88206430(void) { func_88200134(2, 2); func_88200134(3, 2); }
 
 extern void func_88003A00(u8 *arg0);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
-extern s32 D_88234564;
 void func_88206460(void) {
     func_88003A00(D_88234564 + 0x88);
     func_88003A00(D_88234564 + 0xCC);
@@ -169,13 +173,8 @@ void func_882064B4(s32 arg0, s32 *arg1, void *arg2, void *arg3) {
     func_880022B4(arg3, 0xF00, mode);
 }
 
-extern void func_800226C0(s32);
-extern void LabPC_OpenMessageDialog(void *, s16, s16, s32, u8, u8, u8, u8, u8,
-                         s32 *, s32 *, void (*)(void), void (*)(void));
 extern void func_88903B00(void);
-extern void D_88000E4C(void);
-extern s32 D_880068B4;
-extern s32 D_880068B8;
+
 
 void func_88206508(void *arg0, u8 *arg1) {
     *arg1 = 2;
@@ -200,14 +199,9 @@ void func_8820659C(s16 arg0, s16 arg1, s32 arg2, s32 arg3) {
     }
     func_8004D150(arg0, arg1, arg2, 0, flag, 0);
 }
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
-extern u8 *D_8800ECC0;
-extern void func_882001E8(void);
+
 extern s32 func_8004D27C(u8 *, s32, s32);
 extern void func_88002BA0(u8, u8, u8);
-extern void func_88200180(u8);
 
 void func_88206668(void) {
     func_882001E8();
@@ -221,16 +215,13 @@ void func_88206668(void) {
 }
 
 /* mkdraft:func_88206714 begin */
-extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004D1FC(u8 *);
 extern s32 func_8004D334(s32, s32);
 extern void func_8004D40C(s32);
-extern s32 func_8003514C(void);
 extern void func_88002C2C(u8, u8, u8);
 extern void func_88002CB8(s16, s16, u16, u16);
-extern u8 *D_8800ECC4;
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+
 
 
 void func_88206714(s32 **arg0, u8 arg1) {
@@ -250,22 +241,22 @@ void func_88206714(s32 **arg0, u8 arg1) {
     func_88002C2C(220, 220, 180);
     // 16-bit field at D_8800ECC4 + 0, scaled by 1024 / width into a texture offset.
     offset = func_8004CA10((u16 *)D_8800ECC4);
-    GfxRect_DrawTextured((s16)(*(s16 *)((u8 *)D_882346F8 + 2) + 5),
-                         (s16)(*(s16 *)((u8 *)D_882346F8 + 4) + 5),
-                         (s16)(*(s16 *)((u8 *)D_882346F8 + 6) - 13),
-                         (s16)(*(s16 *)((u8 *)D_882346F8 + 8) - 13), 0, 0,
-                         (s32)(1024.0f * (f32)offset / (f32)(*(s16 *)((u8 *)D_882346F8 + 6) - 13) + ((((f32)func_8004CA10((u16 *)D_8800ECC4) * 1024.0f / (f32)(*(s16 *)((u8 *)D_882346F8 + 6) - 13)) > 0.0f) ? 0.5f : -0.5f)), 0, 0);
+    GfxRect_DrawTextured((s16)(D_882346F8->unk_02 + 5),
+                         (s16)(D_882346F8->unk_04 + 5),
+                         (s16)(D_882346F8->unk_06 - 13),
+                         (s16)(D_882346F8->unk_08 - 13), 0, 0,
+                         (s32)(1024.0f * (f32)offset / (f32)(D_882346F8->unk_06 - 13) + ((((f32)func_8004CA10((u16 *)D_8800ECC4) * 1024.0f / (f32)(D_882346F8->unk_06 - 13)) > 0.0f) ? 0.5f : -0.5f)), 0, 0);
     i = 0;
-    y = *(s16 *)((u8 *)D_882346F8 + 0x4C);
+    y = D_882346F8->unk_4C;
     if (*(u8 *)D_882346F8 != 0) {
         do {
             offset = func_8004CA10((u16 *)D_8800ECC4);
-            GfxRect_DrawTextured((s16)(*(s16 *)((u8 *)D_882346F8 + 0x4A) + 5), (s16)(y + 5),
-                                 (s16)(*(s16 *)((u8 *)D_882346F8 + 0x4E) - 13),
-                                 (s16)(*(s16 *)((u8 *)D_882346F8 + 0x50) - 13), 0, 0,
-                         (s32)(1024.0f * (f32)offset / (f32)(*(s16 *)((u8 *)D_882346F8 + 0x4E) - 13) + ((((f32)func_8004CA10((u16 *)D_8800ECC4) * 1024.0f / (f32)(*(s16 *)((u8 *)D_882346F8 + 0x4E) - 13)) > 0.0f) ? 0.5f : -0.5f)), 0, 0);
+            GfxRect_DrawTextured((s16)(D_882346F8->unk_4A + 5), (s16)(y + 5),
+                                 (s16)(D_882346F8->unk_4E - 13),
+                                 (s16)(D_882346F8->unk_50 - 13), 0, 0,
+                         (s32)(1024.0f * (f32)offset / (f32)(D_882346F8->unk_4E - 13) + ((((f32)func_8004CA10((u16 *)D_8800ECC4) * 1024.0f / (f32)(D_882346F8->unk_4E - 13)) > 0.0f) ? 0.5f : -0.5f)), 0, 0);
             i++;
-            y += *(u8 *)((u8 *)D_882346F8 + 1);
+            y += D_882346F8->unk_01;
         } while (i < *(u8 *)D_882346F8);
         i = 0;
     }
@@ -287,15 +278,15 @@ void func_88206714(s32 **arg0, u8 arg1) {
     func_88200180(3);
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 220, 220, 180, 255);
-    func_88002CB8(*(s16 *)((u8 *)D_882346F8 + 2), *(s16 *)((u8 *)D_882346F8 + 4),
+    func_88002CB8(D_882346F8->unk_02, D_882346F8->unk_04,
                   *(u16 *)((u8 *)D_882346F8 + 6), *(u16 *)((u8 *)D_882346F8 + 8));
-    y = *(s16 *)((u8 *)D_882346F8 + 0x4C);
+    y = D_882346F8->unk_4C;
     if (*(u8 *)D_882346F8 != 0) {
         do {
-            func_88002CB8(*(s16 *)((u8 *)D_882346F8 + 0x4A), y, *(u16 *)((u8 *)D_882346F8 + 0x4E),
+            func_88002CB8(D_882346F8->unk_4A, y, *(u16 *)((u8 *)D_882346F8 + 0x4E),
                           *(u16 *)((u8 *)D_882346F8 + 0x50));
             i++;
-            y += *(u8 *)((u8 *)D_882346F8 + 1);
+            y += D_882346F8->unk_01;
         } while (i < *(u8 *)D_882346F8);
         i = 0;
     }
@@ -310,7 +301,7 @@ void func_88206714(s32 **arg0, u8 arg1) {
         do {
             func_8820659C(295, x, **entry, arg1);
             i++;
-            x += *(u8 *)((u8 *)D_882346F8 + 1);
+            x += D_882346F8->unk_01;
             entry++;
         } while (i < *(u8 *)D_882346F8);
     }
@@ -322,7 +313,6 @@ extern s32 D_882346F0;
 extern u8 *D_8800ECC8;
 extern u8 *D_8800ECFC;
 extern u8 *D_8800ED04;
-extern u8 *D_8800ED00;
 // PORT: func_8004D19C is declared in port_types.h
 extern void func_88002EC0(s16, s16, u16, u16, u8);
 extern void func_88000A5C(s16, s16, u32);
@@ -485,11 +475,7 @@ void func_88206CC0(s32 **arg0, u8 arg1, s32 arg2, s16 arg3, void *arg4, void *ar
     }
     }
 }
-extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 s32 func_880032C4();
-extern void func_882001E8();
-extern Gfx *D_800D0510;
-
 void func_88207D14(u8 *arg0) {
     if (*arg0 != 0) {
         Gfx_SetScissorRect(&D_800D0510, 0x2C, 0x48, 0x229, 0x17F);
@@ -503,14 +489,7 @@ void func_88207D14(u8 *arg0) {
 /* mkdraft:func_88207D80 begin */
 // func_88207D80 -- matched, ROM-gated (build/pokestadiumgs-us.z64: OK,
 // md5 1561c75d11cedf356a8ddb1a4a5f9d5d) on gs-night-4, 2026-10-30.
-// D_882346F8 is already declared as `extern void *D_882346F8;` at the top of
-// src/fragments/31/fragment31_179030.c; it is repeated here so this file
-// stands alone.
-extern s16 D_8800EF58;
-extern s32 D_880068B4;
 extern void func_880009A8(s32, s16, s16, s16, s16, s16, s16);
-extern void func_8004B2CC(s32, s32, s32, s32, u8, u8, u8, s32);
-extern void func_8004B314(s32, s32, s32, s32);
 
 // Draws list row arg2: the background rectangle at +0x4A/+0x4C (x/y), +0x4E
 // (width) and row_height = byte +1 (height), then the slot highlight expanded
@@ -525,22 +504,22 @@ void func_88207D80(u8 arg0, s32 arg1, s16 arg2, void *arg3, void *arg4, u16 arg5
     s32 pos_y;
     s32 row_height;
 
-    row_height = *(u8 *)((u8 *)D_882346F8 + 1);
-    pos_x = *(s16 *)((u8 *)D_882346F8 + 0x4A);
-    pos_y = *(s16 *)((u8 *)D_882346F8 + 0x4C) + (arg2 * row_height);
+    row_height = D_882346F8->unk_01;
+    pos_x = D_882346F8->unk_4A;
+    pos_y = D_882346F8->unk_4C + (arg2 * row_height);
     if (arg1 != 0) {
-        func_880009A8(D_880068B4, pos_x, pos_y, *(s16 *)((u8 *)D_882346F8 + 0x4E), row_height, -2, -2);
+        func_880009A8(D_880068B4, pos_x, pos_y, D_882346F8->unk_4E, row_height, -2, -2);
         return;
     }
-    func_8004B2CC(pos_x + 2, pos_y + 2, *(s16 *)((u8 *)D_882346F8 + 0x4E) - 4, row_height - 4, 0x96, 0x96, 0x5A, 0);
+    func_8004B2CC(pos_x + 2, pos_y + 2, D_882346F8->unk_4E - 4, row_height - 4, 0x96, 0x96, 0x5A, 0);
     if ((D_8800EF58 == 0) && (arg5 != 0)) {
         if (arg0 == 0) {
-            func_8004B314(*(s16 *)((u8 *)D_882346F8 + 0x52) - 2, *(s16 *)((u8 *)arg3 + 0x10) - 2,
-                          *(s16 *)((u8 *)D_882346F8 + 0x56) + 4, *(s16 *)((u8 *)D_882346F8 + 0x58) + 4);
+            func_8004B314(D_882346F8->unk_52 - 2, *(s16 *)((u8 *)arg3 + 0x10) - 2,
+                          D_882346F8->unk_56 + 4, D_882346F8->unk_58 + 4);
             return;
         }
-        func_8004B314(*(s16 *)((u8 *)D_882346F8 + 0x5A) - 2, *(s16 *)((u8 *)arg4 + 0x10) - 2,
-                      *(s16 *)((u8 *)D_882346F8 + 0x5E) + 4, *(s16 *)((u8 *)D_882346F8 + 0x60) + 4);
+        func_8004B314(D_882346F8->unk_5A - 2, *(s16 *)((u8 *)arg4 + 0x10) - 2,
+                      D_882346F8->unk_5E + 4, D_882346F8->unk_60 + 4);
     }
 }
 /* mkdraft:func_88207D80 end */

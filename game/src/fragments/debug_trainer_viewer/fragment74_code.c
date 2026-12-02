@@ -1,6 +1,15 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment74.h"
+#include "4CC20.h"
+#include "65820.h"
+#include "78D0.h"
+#include "7A50.h"
+#include "3280.h"
+#include "4420.h"
+#include "47580.h"
+#include "8470.h"
+extern void _bzero(void *, s32);
 
 
 // The initializer and fragment loader clear this complete runtime block.
@@ -68,15 +77,12 @@ void func_8F6000EC(s32 x, s32 y, u8* image) {
         }
     }
 }
-
-extern Gfx D_80094E38[];
 // PORT: func_8004D19C is declared in port_types.h
-extern u8 D_800D0510[];
 void func_8F6001FC(void) {
     Gfx* packet;
     s16 coordinates[2];
 
-    packet = (*((Gfx**)&D_800D0510))++;
+    packet = D_800D0510++;
     gSPDisplayList(packet, D_80094E38);
     if (D_8F600BFE == 1) {
         func_8F6000EC(172, 240, D_8F600C08);
@@ -92,7 +98,6 @@ extern void Font_DisableTwoCycleTexturing(void);
 extern void func_8004972C(s32,s32,s32,s32);
 extern void func_800497E4(s32,s32,s32,s32);
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_800495F8(s32,s32,s32,const char*,...);
 extern void func_800499EC(void);
 void func_8F60028C(void) {
     s32 i;
@@ -137,9 +142,6 @@ void func_8F60028C(void) {
     func_800499EC();
 }
 
-extern void BgStage_DrawFrame(void);
-extern void GfxImage_FillCurrent(void *, s32);
-extern void func_80008648(void);
 void func_8F6004D4(void) {
     BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 0x5295);
@@ -277,8 +279,6 @@ s32 func_8F600610(void) {
     return result;
 }
 
-extern s32 StageContext_GetFadeMode(void);
-extern void StageFade_StartFromTransparent(s32);
 s32 func_8F600948(s32 arg0) {
     s32 sp1C;
     s32 temp_v0;
@@ -314,7 +314,6 @@ s32 func_8F600948(s32 arg0) {
 // PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
 extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
@@ -350,12 +349,8 @@ void func_8F6009F0(void) {
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: func_8004C09C is declared in port_types.h
 extern void func_8004C4B0(s32);
-extern void func_80047588(s32, s32);
-extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
-extern void func_8F600020(s32);
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern void Gfx_FreeDisplayListBuffers(void);
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];

@@ -1,5 +1,11 @@
 #include "global.h"
 #include "68F90.h"
+#include "3280.h"
+#include "65820.h"
+#include "26CC0.h"
+#include "35D60.h"
+#include "517E0.h"
+#include "615D0.h"
 
 
 extern s32 func_8006A3B8(u16);
@@ -47,20 +53,17 @@ extern s32 func_8006A3E0(void);
 extern s32 func_8006A424(void);
 extern void func_80055948(s32);
 extern u8 *func_8006218C(s32, s32, s32, s32);
-extern void Deck_WriteEntries(void *, s32, u8 *);
-extern void func_80062304(u8 *);
-extern void func_80055028(void);
 s32 func_80068464(u8 *arg0) {
-    u8 *temp_s0;
+    unk_func_80068464_20 *temp_s0;
     u8 *temp_v0;
     void *sp24;
     s32 result;
 
-    temp_s0 = *(u8 **)(arg0 + 0x20);
+    temp_s0 = ((SceneContext68F90 *)arg0)->unk_20;
     result = 0;
-    if (temp_s0[0x423] != 0) {
-        *(s16 *)(temp_s0 + 0x488) = func_8006A3E0();
-        *(s16 *)(temp_s0 + 0x48A) = func_8006A424();
+    if (temp_s0->unk_423 != 0) {
+        temp_s0->unk_488 = func_8006A3E0();
+        temp_s0->unk_48A = func_8006A424();
         func_80055948(3);
         temp_v0 = func_8006218C(0x1A, 0, 0, 1);
         sp24 = temp_v0;
@@ -72,7 +75,6 @@ s32 func_80068464(u8 *arg0) {
     return result;
 }
 
-extern SceneConfig68F90 D_8009DF20;
 extern SceneContext68F90 *BattleScene_ResetParticipantModelFlags(s32);
 extern SceneSub68F90 *func_8006A278(void);
 extern void func_8006B790(s32);
@@ -87,7 +89,6 @@ extern s32 func_8006A4AC(void *);
 extern s32 func_8006ABD8(void *);
 extern s32 func_8006AC28(s32);
 extern s32 func_8006A2EC(void);
-extern void func_80026938(u16);
 extern s32 func_8006A48C(void);
 extern s32 func_8006A51C(s32);
 extern s32 func_8006AEB4(void);
@@ -130,7 +131,7 @@ void func_800684F0(void) {
     SceneConfig68F90 config;
     s32 temp_v0_4;
 
-    config = D_8009DF20;
+    config = *(SceneConfig68F90 *)&D_8009DF20;
     mode = 0x10000;
     state = 7;
     main_pool_push_state(0x62747063);
@@ -179,8 +180,8 @@ void func_800684F0(void) {
                 Fragment_Load((((u32)D_84300000 & 0x0FF00000) >> 20) - 16, fragment81_ROM_START, fragment82_ROM_START);
                 Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 16,
                                      fragment20_ROM_START, fragment21_ROM_START, 1, (u32)context->unk_2C);
-                func_8006AC4C(*(s16 *)((u8 *)context->unk_2C + 0x88));
-                func_8006ACCC(*(s16 *)((u8 *)context->unk_2C + 0x8A));
+                func_8006AC4C(context->unk_2C->unk_88);
+                func_8006ACCC(context->unk_2C->unk_8A);
                 temp_s1 = func_8006A3E0() & 0xFFFF;
                 temp_s0 = func_8006A424();
                 func_8006AE90(func_8006AD10(temp_s1 & 0xFFFF, temp_s0, func_8006AC70()));
@@ -202,11 +203,11 @@ void func_800684F0(void) {
         }
         case 6:
             if (((SceneSub68F90 *)context->unk_34)->unk_04 != 0) {
-                *(s8 *)((u8 *)context->unk_1C + 0x9C0) = ((SceneSub68F90 *)context->unk_34)->unk_06;
-                *(s8 *)((u8 *)context->unk_1C + 0x9C1) = ((SceneSub68F90 *)context->unk_34)->unk_08;
+                context->unk_1C->unk_9C0 = ((SceneSub68F90 *)context->unk_34)->unk_06;
+                context->unk_1C->unk_9C1 = ((SceneSub68F90 *)context->unk_34)->unk_08;
             } else {
-                *(s8 *)((u8 *)context->unk_1C + 0x9C0) = 0;
-                *(s8 *)((u8 *)context->unk_1C + 0x9C1) = 0;
+                context->unk_1C->unk_9C0 = 0;
+                context->unk_1C->unk_9C1 = 0;
             }
             state = 8;
             func_80026938((u16) func_8006AEB4());

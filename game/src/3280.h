@@ -16,4 +16,12 @@
 // PORT: main_pool_search is declared in main_pool.h
 // PORT: MainPool_GetAllocationSize is declared in main_pool.h
 
+
+// PORT: main_pool_alloc_from_pool is declared in main_pool.h
+// PORT: func_800027F0 is declared in main_pool.h
+// PORT: main_pool_alloc is declared in main_pool.h
+// PORT: main_pool_set_func is declared in main_pool.h
+
+s32 main_pool_get_available(void);
+
 #endif // _3280_H_

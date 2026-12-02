@@ -1,5 +1,12 @@
 #include "global.h"
+#include "4F800.h"
 #include "fragment64.h"
+#include "3280.h"
+#include "3A00.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "4EE50.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 func_80001FF0(void);
@@ -9,14 +16,11 @@ s32 func_87F0E610(u8*, u8*);
 
 
 /* mkdraft:func_87F06430 begin */
-extern f32 D_80087E50[];
-extern f32 D_80088E50[0x1000];
 
 // Writes a three-component vector to arg0; callers copy the components in order into
 // consecutive f64 fields of a position. x varies with the row index arg1, y is constant
 // and z is zero. Both x and y are scaled by the sine/cosine ratio (a tangent) at table
 // element 113, byte offset 0x1C4.
-
 
 void func_87F06430(f32 *arg0, s32 arg1) {
     arg0[0] = D_80087E50[113] / D_80088E50[113] * 1000.0f * 1.3333334f * (2.0f * ((46.5f + (f32) arg1 * 39.0f) / 320.0f) - 1.0f);
@@ -173,10 +177,6 @@ void func_87F06734(s32 a0, u8 *out_base, u8 *src_base)
 // FAKE: this aggregate preserves the packed color's stack home in
 // func_87F06D24; a plain u32 keeps that caller's color in a register.
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
-extern void func_800504BC(s16 *);
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 
@@ -198,7 +198,6 @@ void func_87F06804(u8 *node, struct unk_func_87F06804 color) {
     func_8004D19C(x, y, texture, 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
-
 
 void func_87F0691C(s32 kind, u8 *node) {
     s32 value;
@@ -290,12 +289,9 @@ void func_87F06AA8(s32 kind, u8 *node) {
 
 /* mkdraft:func_87F06D24 begin */
 
-extern f32 D_80087E50[];
-
 // The literals 182.0416718f and 455.0f land at .rodata +0x94/+0x98, the slots the
 // replaced pragma filled with D_87F115D4 and D_87F115D8.
 //@asm/us/nonmatchings/fragments/64/fragment64_3290A0/func_87F06D24.s
-
 
 void func_87F06D24(s32 kind, u8 *node) {
     // FAKE: unused; it shifts the other locals so the frame stays 0x38
@@ -342,8 +338,6 @@ void func_87F06D24(s32 kind, u8 *node) {
 /* mkdraft:func_87F06D24 end */
 
 
-extern u32 D_87F15B70[];
-
 
 extern void func_80055948(s32);
 
@@ -363,13 +357,10 @@ extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as 
 
 extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
 
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
-
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 
 extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/src/4CC20.c
 
-extern s32 func_8004C8C0(s32);
 
 extern void func_87F0A6C8(TreeNode_80050428 *arg0, s32 arg1, u32 *arg2, u32 *arg3);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32D260.c
 
@@ -541,8 +532,6 @@ func_87F06734(arg0, arg1, arg2);
 extern Gfx *D_800D0510;
 extern f32 D_80087E50[];
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D1FC(void *);
-extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);// PORT: as defined in game/src/47580.c
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800498C4(void);
@@ -647,11 +636,8 @@ void func_87F0785C(u8 *arg0) {
 
 /* mkdraft:func_87F07FE8 begin */
 extern Gfx *D_800D0510;
-extern u8 D_80094DE0[];
 extern void GfxImage_ClearDepthRectangle(void **, s32, s32, s32, s32);
-extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
-
 
 
 void func_87F07FE8(u8 *arg0) {

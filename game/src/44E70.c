@@ -1,10 +1,8 @@
 #include "global.h"
 #include "44E70.h"
+#include "7A50.h"
+#include "8470.h"
 
-
-extern S1_unk_D_800A7440 *GfxRect_SetBounds(S1_unk_D_800A7440 *, s16, s16, s16, s16);
-extern s32 GfxRect_ClipToScissor(S1_unk_D_800A7440 *);
-extern Gfx *D_800D0510;
 
 void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle) {
     S1_unk_D_800A7440 rect;
@@ -295,7 +293,6 @@ s32 func_80046540(s32 arg0, s32 arg1) {
     return (arg1 / arg0) & ~1;
 }
 
-extern s32 StageContext_IsHighResolution(void);
 void func_8004657C(void) {
     s32 width;
     s32 height;

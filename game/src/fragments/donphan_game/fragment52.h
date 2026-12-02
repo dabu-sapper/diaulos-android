@@ -2,6 +2,7 @@
 #define _FRAGMENT52_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef struct {
     u8 pad[0x18];
@@ -128,7 +129,7 @@ s32 func_86400114(void *arg0, f32 arg1, void *arg2, void *arg3, void *arg4, f32 
 s32 func_864001E0(f32 *arg0, f32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5);
 void func_864002CC(void);
 void func_864004B4(s32 arg0, s32 arg1);
-void func_864007B8(s32 arg0, s32 arg1);
+void func_864007B8(s32 arg0, S1_unk_D_86002F58_004_000 *arg1); // PORT: host types, as in fragment52_27E4E0.c
 void func_86400804(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, s32 arg7);
 void func_864009D4(void);
 void func_864012A0_padding(void);
@@ -189,7 +190,26 @@ void func_8640826C(void);
 void func_864082A8(void);
 void func_86408BE0(void);
 void func_86408C1C(void);
-void func_86408D00(s32 arg0, s32 arg1);
+void func_86408D00(s32 arg0, S1_unk_D_86002F58_004_000 *arg1); // PORT: host types, as in fragment52_2871C0.c
 void func_86408F84(s32 arg0, s32 arg1);
 
+
+void func_86400028(void);
+s32 func_86403CDC(void *arg0, void *arg1, f32 arg2);
+void func_86404D8C(void);
+void func_8640533C(void);
+void func_864055CC(void);
+void func_86405F28(void);
+void func_86406660(s32 arg0);
+void func_86406C6C(void);
+void func_86406EF0(void);
+void func_86407290(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
+void func_86407330(f32 a, f32 b, f32 c, f32 d, f32 e, f32 g);
+void func_86408CA0(s32 arg0, s32 arg1);
+void func_86408D4C(void);
+
+
+extern u8 D_86409C70[];
+
+extern unk_D_86416C00 *D_86416C00;
 #endif // _FRAGMENT52_H_

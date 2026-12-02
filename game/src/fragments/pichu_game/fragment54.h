@@ -2,6 +2,7 @@
 #define _FRAGMENT54_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef u8 Fragment54Model[0x168];
 
@@ -49,11 +50,11 @@ void func_86600160(s32 arg0, s32 arg1);
 void func_86600678(void);
 void func_86600E00(void);
 void func_86600EEC(void);
-void func_86602260(s32 arg0, void *arg1);
-void func_866023F4(s32 mode, void *arg1);
+void func_86602260(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
+void func_866023F4(s32 mode, S1_unk_D_86002F58_004_000 *arg1);
 s32 func_8660265C(s32 arg0, s32 arg1);
-s32 func_866026B8(s32 arg0, void *arg1);
-s32 func_86602720(s32 arg0, void *arg1);
+s32 func_866026B8(s32 arg0, SceneDirectionalLight *arg1); // PORT: host types, as in fragment54_code.c
+s32 func_86602720(s32 arg0, SceneDirectionalLight *arg1); // PORT: host types, as in fragment54_code.c
 void func_8660278C(void);
 void func_86603100(void);
 void func_86603108(void);
@@ -74,5 +75,51 @@ void func_86605D5C(void);
 void func_86605DCC(void);
 s32 func_86605F04(s32 arg0);
 s32 fragment54_main(s32 arg0, void *arg1);
+
+
+void func_86600298(void);
+void func_86600C70(s32 arg0);
+void func_86600CC4(void);
+void func_86601188(s32 arg0, s32 arg1);
+void func_86601398(s32 arg0);
+void func_86601408(s32 arg0);
+void func_866016D0(s32 arg0);
+void func_866017E0(s32 arg0);
+void func_86601A04(void *arg0, s32 arg1);
+s32 func_86601C98(void *arg0v, s32 arg1);
+void func_86601F70(void *arg0, s32 arg1);
+void func_86602828(void);
+void func_866061E0(void);
+
+
+extern s32 D_866066F0;
+extern s32 D_866066F4[];
+extern s32 D_8660670C;
+extern s32 D_86606710;
+extern s32 D_86606714;
+extern s32 D_86606720;
+extern s32 D_86606724;
+extern s32 D_86606728;
+extern s32 D_8660672C;
+extern s32 D_86606738;
+extern f32 D_8660673C;
+extern s32 D_86606744;
+extern s32 D_86606748;
+extern s32 D_8660674C;
+extern f32 D_86606750;
+extern u8 D_86606788;
+extern s32 D_8660678C;
+extern s32 D_866067A0;
+extern s32 D_866067FC;
+extern u8 D_86606884[];
+
+/* Accessed through D_86607230 in fragment pichu_game; fields are the offsets those accesses use. */
+typedef struct unk_D_86607230 {
+    /* 0x00 */ char unk_00[0x2180];
+    /* 0x2180 */ u8 unk_2180;
+    /* 0x2181 */ s8 unk_2181;
+    /* 0x2182 */ u8 unk_2182;
+} unk_D_86607230;
+extern unk_D_86607230 *D_86607230;
 
 #endif // _FRAGMENT54_H_

@@ -1,5 +1,8 @@
 #include "global.h"
 #include "57C0.h"
+#include "65820.h"
+#include "35D60.h"
+#include "AC80.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void profiler_log_vblank_time(void);
@@ -12,6 +15,8 @@ void profiler_log_vblank_time(void);
 extern void osWritebackDCacheAll(void);
 
 void Sched_ResetTaskState(u8 *arg0) {
+    S1_UnkStruct80001380 *task = (S1_UnkStruct80001380 *)arg0;
+
     osWritebackDCacheAll();
     ((S1_UnkStruct80001380 *)arg0)->state = 0; // PORT: was the u16 at 0x1C
     ((S1_UnkStruct80001380 *)arg0)->notifyFlag = 0; // PORT: was the u16 at 0x1E
@@ -21,7 +26,6 @@ s32 func_80004BEC(u8 *arg0) {
     OSMesg msg;
 }
 
-extern s32 profiler_log_gfx_time(s32);
 s32 func_80004C14(S1_UnkStruct80001380 *arg0) {
     s32 var_v1 = 0;
 
@@ -73,7 +77,6 @@ s32 Sched_RequestTaskYield(void *arg) { // PORT: the task (was u32)
     return var_v1;
 }
 
-extern s32 profiler_log_gfx_time(s32);
 s32 Sched_HandleRspCompletion(u8 *arg) {
     S1_UnkStruct80001380 *arg0 = (S1_UnkStruct80001380 *)arg; // PORT: typed (were N64 offsets)
     s32 result;
@@ -123,7 +126,6 @@ s32 Sched_HandleRspCompletion(u8 *arg) {
     return result;
 }
 
-extern s32 profiler_log_gfx_time(s32);
 
 void Sched_HandleRdpCompletion(u8 *arg) {
     S1_UnkStruct80001380 *arg0 = (S1_UnkStruct80001380 *)arg; // PORT: typed (were N64 offsets)
@@ -244,10 +246,19 @@ void func_80004FF4(void) {
 }
 
 typedef struct SchedState57C0 {
-    u8 padA10[0xA10];
-    S1_unk_D_800AA660 *clientList;
-    u8 padA14[0x24];
-    s16 shutdownCounter;
+    /* 0x000 */ u8 pad_000[0xA08];
+    /* 0xA08 */ OSTime unk_A08;
+    /* 0xA10 */ S1_unk_D_800AA660 *clientList;
+    /* 0xA14 */ u32 unk_A14;
+    /* 0xA18 */ u32 unk_A18;
+    /* 0xA1C */ u32 unk_A1C;
+    /* 0xA20 */ u32 unk_A20;
+    /* 0xA24 */ u32 unk_A24;
+    /* 0xA28 */ u32 unk_A28;
+    /* 0xA2C */ u32 unk_A2C;
+    /* 0xA30 */ u32 unk_A30;
+    /* 0xA34 */ u32 unk_A34;
+    /* 0xA38 */ s16 shutdownCounter;
 } SchedState57C0;
 void Sched_NotifyClients(u32 arg0) {
     S1_unk_D_800AA660 *var_s0 = gSched.clients;
@@ -290,7 +301,6 @@ s32 Sched_TryYieldActiveTask(void) {
 }
 
 extern void func_80064DF4(void);
-extern void Audio_StopProcessing(void);
 void Sched_HandlePreNMI(void) {
     S1_unk_D_800AA660 *var_s0;
     var_s0 = gSched.clients;
@@ -385,7 +395,6 @@ void Sched_HandleRdpEvent(void) {
     }
 }
 
-extern u8 D_800CD020[]; // the scheduler thread (an OSThread)
 void func_800053D4(void *arg0) {
     s32 sp24;
 
@@ -425,7 +434,6 @@ void func_800053D4(void *arg0) {
     }
 }
 
-extern u8 D_800CD020[]; // the scheduler thread (an OSThread)
 void Thread3_CreateThread(void) {
     gSched.clients = 0;
     gSched.running = 0;
@@ -475,7 +483,7 @@ void Sched_SubmitTask(void *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         Sched_ResetTaskState((u8 *)arg0);
-        taskType = *(s32 *)((u8 *)arg0 + 0x20);
+        taskType = ((S1_UnkStruct80001380 *)arg0)->task.t.type;
         switch (taskType) {
         case 2:
             gSched.nextAudioTask = arg0;

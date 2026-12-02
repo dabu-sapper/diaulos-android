@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment47.h"
+#include "44E70.h"
+#include "4CC20.h"
+#include "8470.h"
 
 const s16 D_8600D990[4][2] = { {22, 19}, {270, 19}, {22, 202}, {270, 202} };
 const s16 D_8600D9A0[8] = {6, 7, 8, 9, 2, 3, 4, 5};
@@ -88,9 +91,6 @@ void func_8600A20C(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u
     }
 }
 
-extern u8 *func_8004CA60(u8 *);
-extern s32 func_8004CA38(u8 *);
-extern s32 func_8004CA4C(u8 *);
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 void func_8600A5B0(s16 arg0, s16 arg1, u16 arg2, u16 arg3, void *arg4) {
@@ -107,7 +107,6 @@ void func_8600A5B0(s16 arg0, s16 arg1, u16 arg2, u16 arg3, void *arg4) {
     func_8600A20C(arg0, arg1, arg2, arg3, sp44, sp40, sp34, sp3C, func_8004CA4C((u8 *)arg4), sp24);
 }
 
-extern Gfx *D_800D0510;
 void func_8600A650(f32 x, f32 y, f32 width, f32 height, s16 s, s16 t, f32 horizontal_scale, f32 vertical_scale) {
     f32 right;
     f32 bottom;
@@ -162,7 +161,6 @@ u8 *func_8600AAA4(s32 arg0) {
     return result;
 }
 
-extern s32 func_8004C8C0(s32);
 extern void func_87F061D0(void);
 // PORT: func_8004C990 is declared in port_types.h
 void func_8600AAD4(void) {
@@ -178,9 +176,6 @@ void func_8600AAD4(void) {
 }
 
 extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
-extern s32 func_8004D1FC(u8 *);
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 void func_8600AB6C(s32 slot, s32 variant, void *context) {
     u8* texture;
 
@@ -238,7 +233,6 @@ void func_8600AE6C(u8 *arg0) {
     }
 }
 
-extern s32 func_80008970(void);
 void func_8600B100(u32 hold_animation) {
     static s32 animation_phase = 0;
     void *image;

@@ -1,13 +1,17 @@
 #include "global.h"
 #include "65E20.h"
+#include "3280.h"
+#include "65820.h"
+#include "71E10.h"
+#include "72C30.h"
+#include "26CC0.h"
+#include "35D60.h"
+extern void _bzero(void *, s32);
 
 
 /* mkdraft:func_80065220 begin */
-extern u8 D_82900000;
 extern u8 D_82E00000[];
 extern u8 D_83400000[];
-extern u8 D_87F00000[];
-extern u8 fragment4_ROM_START[];
 extern u8 fragment27_ROM_START[];
 extern u8 fragment67_ROM_START;
 extern u8 fragment68_ROM_START;
@@ -49,8 +53,8 @@ void func_80065220(u32 arg0, s32 arg1) {
         _bzero((void *) sp38, 0x9DC);
         sp34 = main_pool_alloc(0x490, 0);
         _bzero((void *) sp34, 0x490);
-        *(s32 *) (sp38 + 0x9D8) = sp34 + 0x3B8;
-        *(s32 *) (sp38 + 0x9D4) = func_800718B8(0xC);
+        ((unk_func_80065220 *)sp38)->unk_9D8 = (void *)(sp34 + 0x3B8);
+        ((unk_func_80065220 *)sp38)->unk_9D4 = func_800718B8(0xC);
         Fragment_Load(((u32) ((s32) D_81100000_ptr & 0x0FF00000) >> 20) - 0x10,
             fragment27_ROM_START, fragment28_ROM_START);
         Fragment_LoadAndCall(((u32) ((s32) D_84100000 & 0x0FF00000) >> 20) - 0x10,
@@ -172,9 +176,9 @@ void func_80065814(u32 arg0) {
     _bzero(buffer, 1168);
     record = (u8 *)(u32)main_pool_alloc(2524, 0);
     _bzero(record, 2524);
-    record[2499] = 1;
-    *(u8 **)(record + 2520) = buffer + 952;
-    *(s32 *)(record + 2516) = func_800718B8(12);
+    ((unk_func_80065220 *)record)->unk_9C3 = 1;
+    ((unk_func_80065220 *)record)->unk_9D8 = buffer + 952;
+    ((unk_func_80065220 *)record)->unk_9D4 = func_800718B8(12);
     selection = choices.values[arg0 % 6U];
     func_80026938(selection);
     Audio_SetModeBlocking(8, 19, 0);
@@ -187,8 +191,6 @@ void func_80065814(u32 arg0) {
         fragment79_ROM_START, fragment80_ROM_START, selection, (u32)record);
 }
 
-extern void Audio_ResetRequestId(void);
-extern void func_800727D4(s32);
 void func_80065974(u32 arg0) {
     s32 temp_v0;
     temp_v0 = arg0 & 1;
@@ -209,7 +211,6 @@ void func_80065974(u32 arg0) {
     }
 }
 
-extern s32 Game_GetState(void);
 
 void func_80065A18(void) {
     u16 iteration = 0;
@@ -242,7 +243,6 @@ void func_80065A18(void) {
     }
 }
 
-extern u8 D_82900000;
 extern u8 fragment15_ROM_START;
 extern u8 fragment67_ROM_START;
 extern u8 fragment68_ROM_START;

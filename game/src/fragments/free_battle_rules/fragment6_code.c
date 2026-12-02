@@ -1,5 +1,22 @@
 #include "global.h"
 #include "fragment6.h"
+#include "3280.h"
+#include "3A00.h"
+#include "4420.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "517E0.h"
+#include "615D0.h"
+#include "65820.h"
+#include "71E10.h"
+#include "78D0.h"
+#include "8470.h"
+#include "BF50.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/battle_setup_ui_support/fragment18.h"
+#include "fragments/menu_widget_library/fragment11.h"
+#include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void* func_81600E28(void*, s32, s32);
@@ -38,7 +55,6 @@ const u8 D_83103924[0x74] = {
 0x20, 0x3D, 0x20, 0x25, 0x64, 0x0A, 0x00, 0x00,
 };
 
-extern s32 MathUtil_Random16(void);
 s32 func_83100020(void) {
     u16 second;
     u16 first;
@@ -48,7 +64,6 @@ s32 func_83100020(void) {
     return (((MathUtil_Random16() % 0xC) * (second % 0xC) * (first % 0xC)) + 8) & 0xFFFF;
 }
 
-extern s32 func_80054AA0(s32);
 void func_831000FC(void *arg0) {
     s32 i;
     s32 count;
@@ -68,10 +83,10 @@ void func_831000FC(void *arg0) {
 }
 
 /* mkdraft:func_831001A8 begin */
-extern void *D_80087200;
-extern void *D_80087204;
-extern void *D_80087208;
-extern void *D_8008720C;
+
+
+
+
 
 #ifndef M2C_FIELD /* mkdraft: m2c --valid-syntax helpers */
 #define M2C_UNK s32
@@ -197,9 +212,6 @@ void func_831001A8(u8 *arg0) {
 /* mkdraft:func_831001A8 end */
 
 extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s8 Deck_ReadEntries(void *, s32, u8 *);
-extern void func_80062304(u8 *);
-extern void func_800226C0(s32);
 void func_83100584(void *arg0) {
     u8 *sp18;
     u8 *temp_v0;
@@ -214,7 +226,6 @@ void func_83100584(void *arg0) {
     ((u8 *)arg0)[0x2EC] = 0;
 }
 
-extern void func_800226C0(s32);
 void func_831005F0(void *arg0, void *arg1) {
     *(Copy831005F0 *)((u8 *)arg0 + 0x68) = *(Copy831005F0 *)arg1;
     ((u8 *)arg0)[0x64] = 1;
@@ -224,7 +235,6 @@ void func_831005F0(void *arg0, void *arg1) {
 /* The two "(0, x)" comma expressions are operand-order controls: without
  * them two addu operands come out swapped. */
 
-extern s32 func_800718B8(s32);
 
 
 void func_8310065C(void *arg0, s32 arg1) {
@@ -305,8 +315,6 @@ void func_83100A98(void *arg0, u8 *arg1, void *arg2) {
     WidgetResources_DrawRecords(arg0, arg1, arg2);
 }
 
-extern void func_81700D44(s32);
-extern void func_8170024C(void);
 s32 func_83100AE8(void *arg0, u8 *arg1) {
     if (arg1[0x1D] == 0) {
         func_81700D44(0);
@@ -316,8 +324,6 @@ s32 func_83100AE8(void *arg0, u8 *arg1) {
     return 1;
 }
 
-extern s32 func_81600DA8(void *, void *);
-extern void func_81700908(void);
 void func_83100B2C(void *arg0, u8 *arg1, void *arg2) {
     if (func_81600DA8(*(void **)(arg1 + 4), D_83102290) == 0) {
         func_81600F0C(*(void **)(arg1 + 0x5C), 0, 0, 0x280, 0x46);
@@ -452,10 +458,6 @@ void func_83100E98(u8 *arg0, s32 arg1)
 
 extern u8 *func_818054D0(void *, u8);
 extern s32 func_81804A20(void *);
-extern s32 MathUtil_Random16(void);
-extern void func_83100E98(u8 *, s32);
-extern void func_8310065C(void *, s32);
-extern void func_800226C0(s32);
 s32 func_83100ED4(void *arg0, u8 *arg1) {
     s16 temp_v0;
 
@@ -477,7 +479,6 @@ s32 func_83100ED4(void *arg0, u8 *arg1) {
 extern u8 *func_818054D0(void *, u8);
 extern s32 func_81804A20(void *);
 extern s32 func_81805524(void *, u8 *);
-extern s32 func_800718B8(s32);
 s32 func_83100FA4(void *arg0, u8 *arg1) {
     u8 temp_v0;
     s32 result[2];
@@ -493,8 +494,6 @@ s32 func_83100FA4(void *arg0, u8 *arg1) {
     return result[0];
 }
 
-extern void func_8310065C(void *, s32);
-extern void func_800226C0(s32);
 void func_8310103C(void *arg0, s32 arg1) {
     if (arg1 == -1) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 0;
@@ -525,7 +524,6 @@ void func_83101090(void *arg0, s32 arg1) {
     }
 }
 
-extern void func_800226C0(s32);
 void func_83101104(void *arg0, s32 arg1) {
     if (arg1 == -1) {
         ((u8 *)arg0)[0x1E] = 2;
@@ -548,8 +546,6 @@ void func_83101104(void *arg0, s32 arg1) {
     }
 }
 
-extern void func_800226C0(s32);
-extern void func_8310065C(void *, s32);
 void func_831011A0(void *arg0, s32 arg1) {
     s32 temp_v0;
 
@@ -620,14 +616,11 @@ void Fragment6_DrawSelectionControls(void *definition, u8 *state, u8 *origin) {
     WidgetResources_DrawSelection((s32)definition, (s32)state, (s32)origin);
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094DB8[];
 extern u8 D_83103208[], D_83103228[];
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495BC(s32, s32, const char *, ...);
 extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
 // PORT: func_8004C874 is declared in port_types.h
 void Fragment6_DrawAvailableEntryList(void *definition, u8 *state, s16 *origin) {
@@ -687,7 +680,6 @@ void Fragment6_DrawAvailableEntryList(void *definition, u8 *state, s16 *origin) 
     WidgetResources_DrawSelection((s32)definition, (s32)state, (s32)origin);
 }
 
-extern void func_800226C0(s32);
 void func_83101714(void *arg0, s32 arg1) {
     if (arg1 == -1) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 2;
@@ -703,7 +695,6 @@ void func_83101714(void *arg0, s32 arg1) {
 extern u8 *func_818054D0(void *, u8);
 extern s32 func_81804A20(void *);
 extern s32 func_81805524(void *, u8 *);
-extern void func_800226C0(s32);
 s32 func_83101764(void *arg0, u8 *arg1) {
     u8 temp_v0;
 
@@ -783,7 +774,6 @@ void func_83101B60(void *arg0, s32 arg1) {
     }
 }
 
-extern void func_800226C0(s32);
 void func_83101BD4(void *arg0, s32 arg1) {
     if (arg1 == -1) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 4;
@@ -833,13 +823,8 @@ void Fragment6_InitializeSelectionState(void *arg0, void *memory, s32 setup_addr
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: func_8004C09C is declared in port_types.h
 // PORT: func_8004D690 is declared in port_types.h
-extern void func_8004C8C0(s32);
 extern void WidgetTree_OpenMessagePanel_fragment4(void *);
 extern void func_8004C594(s32, s32);
-extern void func_817000A4(void);
-extern void func_81700974(s32, s32, s32, s32, s32, void *, void *, s32);
-extern void func_81700C70(s32);
-extern void func_81700C0C(s32);
 void func_83101D74(void *arg0) {
     void *temp_v0;
     void *temp_v1; // PORT: a pointer (was 32-bit)
@@ -867,10 +852,8 @@ void func_83101D74(void *arg0) {
     }
 }
 
-extern void BgStage_DrawFrame(void);
 extern void func_818017A8(void);
 extern void WidgetDefinitions_Draw(void *);
-extern void func_80008648(void);
 extern void StageLoader_WaitForRetrace(void);
 extern void func_8004C398();
 // PORT: main_pool_pop_state is declared in main_pool.h
@@ -878,7 +861,6 @@ extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
 extern void func_80008624(void);
 extern u8 fragment83_ROM_START[];
 extern u8 fragment84_ROM_START[];
-extern u8 D_82C00000[];
 void func_83101EB0(void) {
     BgStage_DrawFrame();
     func_818017A8();
@@ -920,11 +902,9 @@ s32 func_83101F5C(s32 arg0) {
     return var_v1;
 }
 
-extern void BgStage_DrawFrame(void);
 extern void func_818017A8(void);
 extern void func_8004C594(s32, s32);
 extern void WidgetDefinitions_Draw(void *);
-extern void func_80008648(void);
 void func_83101FFC(s32 arg0) {
     BgStage_DrawFrame();
     func_818017A8();
@@ -938,7 +918,6 @@ void func_83101FFC(s32 arg0) {
 }
 
 s32 func_83101F5C(s32);
-extern void func_83101FFC(s32);
 void func_83102080(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_s0;
@@ -951,18 +930,15 @@ void func_83102080(s32 arg0, s32 arg1) {
     } while (var_s0 != 1);
 }
 
-extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void func_80055948(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
-extern void func_80047588(s32, s32);
 extern void Fragment6_InitializeSelectionState(void *, void *, s32);
 // PORT: func_80008514 is declared in port_types.h
 extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
 extern void func_81801794(void);
 extern void Audio_RequestIfChanged(s32);
 extern u8 D_1000000;
@@ -989,8 +965,6 @@ void func_831020D0(s32 arg0, s32 arg1) {
     Audio_RequestIfChanged(0x40);
 }
 
-extern void Gfx_FreeDisplayListBuffers();
-extern void func_80008574();
 extern void func_80047610();
 extern void func_8004C398();
 

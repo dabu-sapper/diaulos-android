@@ -1,6 +1,14 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment38.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "638E0.h"
+#include "63CF0.h"
+#include "C180.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
+#include "fragment30_globals.h"
 
 
 extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
@@ -22,7 +30,6 @@ typedef struct LabPCChoiceDialog {
     u8 *strings[2];
     s32 result;
 } LabPCChoiceDialog;
-extern s32 func_800472B8(s32);
 extern void func_88002820(s16,s16,s8,u8 **,u16,s16,LabPCTextMask *);
 extern void func_880009A8(s32,s16,s16,s16,s16,s16,s16);
 // PORT: func_8004C874 is declared in port_types.h
@@ -32,10 +39,8 @@ extern s8 *HAL_Strcpy(s8 *,s8 *);
 // PORT: Util_Malloc is declared in port_types.h
 // PORT: Util_Free is declared in port_types.h
 extern void Input_SetRepeatController(s32);
-extern void func_88001900(void);
-extern u8 D_88006020[];
-extern u8 D_8800ED50[];
-extern u8 D_889041B8;
+
+
 void LabPC_DrawSelectableTextList(void *parent, LabPCTextList *list) {
     u8 height = func_800472B8(list->font);
 
@@ -67,28 +72,12 @@ void func_889035A0(void *arg0, u8 *arg1, s16 arg2, s16 arg3) {
     (*(s32 *)((u8 *)(arg0) + (0x10))) = 0;
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094DE0[];
-extern u8 D_88005FA0[];
-extern u8 *D_8800687C;
-extern void func_880008B0(s16,s16,s16);
-extern void func_880006BC(u8 *);
-extern void func_880006E0(void *);
-extern LabPCMoveNameColor *func_88000510(LabPCMoveNameColor *,s8);
-extern u8 func_80062D98(u8);
-extern u8 func_80062D5C(u8);
-extern u8 func_80062DD4(u8);
-extern s32 *func_80062CE0(u8);
-extern s32 func_80063270(u8);
-extern u8 func_80062EB0(u8,u8);
+
+
 extern s32 func_80048E30(u8 *,s32,s32,const char *,s32);
-extern void func_800495F8(s32,s32,s32,const char *,...);
 extern s32 func_80049290(s32,s32,const char *);
-extern void func_88002BA0(u8,u8,u8);
-extern s32 func_8004D334(s32,s32);
-extern void func_8004D40C(s32);
-extern void func_8004D5B8(s32,s32,s32,const char *,...);
-void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane) {
+void LabPC_DrawMoveDetails(void *pane_arg) {
+    LabPCControllerMovePane *pane = (LabPCControllerMovePane *)pane_arg;
     u32 i;
     const char *header;
     const char *names[4];
@@ -103,7 +92,7 @@ void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
     func_880008B0(pane->x + 354, pane->y + 269, 157);
     func_800498C4();
-    func_880006BC(D_88005FA0);
+    func_880006BC(&D_88005FA0);
     func_800496A4(8, 1);
     y = pane->y + 165;
     for (i = 0; i < pane->count; i++, y += 26) {
@@ -112,7 +101,7 @@ void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane) {
         names[i] = move == 252 ? func_8004C874(69, 19) : (const char *)func_80062CE0(move);
         func_80048E30(D_8800687C, pane->x + 354, y, names[i], 1);
     }
-    func_880006E0(D_88005FA0);
+    func_880006E0(&D_88005FA0);
     func_800496A4(4, 0);
     x = pane->x + 354;
     y = pane->y + 277;
@@ -149,7 +138,6 @@ void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane) {
         pane->y + pane->selected * 26 + 165, 157, 20, 6, 6);
 }
 
-extern s32 D_880068B8;
 void func_88903B00(void) {
     s32 *temp_v0;
 
@@ -184,7 +172,6 @@ void LabPC_CloseMessageDialog(void) {
     callback();
 }
 
-extern void func_88004990(u8, s32);
 void func_88903BB4(void) {
     s32 *temp_v0;
 
@@ -203,7 +190,7 @@ void func_88903C28(void) {
     func_889033A0(D_889041B0 + 4);
 }
 
-void LabPC_OpenMessageDialog(s8 *title,s16 x,s16 y,s32 style,u8 red,u8 green,u8 blue,u8 delay,u8 kind,s32 *done,s32 *cancel,s32 *extra,void (*callback)(void)) {
+void LabPC_OpenMessageDialog(void *title,s16 x,s16 y,s32 style,u8 red,u8 green,u8 blue,u8 delay,u8 kind,s32 *done,s32 *cancel,void *extra,void *callback) {
 
     D_889041B0 = Util_Malloc(sizeof(LabPCMessageDialog));
     ((LabPCMessageDialog *)D_889041B0)->done = done;
@@ -211,7 +198,7 @@ void LabPC_OpenMessageDialog(s8 *title,s16 x,s16 y,s32 style,u8 red,u8 green,u8 
     HAL_Strcpy(((LabPCMessageDialog *)D_889041B0)->title,title);
     ((LabPCMessageDialog *)D_889041B0)->text = (u8 *)((LabPCMessageDialog *)D_889041B0)->title;
     func_88002AA8((u8 *)&((LabPCMessageDialog *)D_889041B0)->layout,0,&((LabPCMessageDialog *)D_889041B0)->text,1,8,1,6,15,18,13,16,0,0,D_88006020);
-    ((LabPCMessageDialog *)D_889041B0)->window = D_8800ED50 + func_88004804((s32)&((LabPCMessageDialog *)D_889041B0)->layout,0,x,y,style,1,red,green,blue,(s32 *)func_88903BB4,(s32 *)func_88903C28,extra,(s32 *)LabPC_CloseMessageDialog,delay,kind) * 76;
+    ((LabPCMessageDialog *)D_889041B0)->window = (u8 *)D_8800ED50 + func_88004804((s32)&((LabPCMessageDialog *)D_889041B0)->layout,0,x,y,style,1,red,green,blue,(s32 *)func_88903BB4,(s32 *)func_88903C28,extra,(s32 *)LabPC_CloseMessageDialog,delay,kind) * 76;
     ((LabPCMessageDialog *)D_889041B0)->callback = callback;
     if (done != NULL) {
         *done = 0;

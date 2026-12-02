@@ -2,6 +2,8 @@
 #define _FRAGMENT64_H_
 
 #include "global.h"
+#include "geo.h"
+#include "fragment64_shared.h"
 
 typedef union { u8 rgba[4]; u32 word; } unk_func_87F01110_color;
 
@@ -21,17 +23,6 @@ typedef struct {
     u8 pad_04[4];
     u8 *items;
 } F2684State;
-
-typedef struct unk_func_87F0277C {
-    struct unk_func_87F0277C *unk_00;
-    struct unk_func_87F0277C *unk_04;
-    void (*unk_08)(void);
-    u32 unk_0C;
-    u8 unk_10[12];
-    s32 unk_1C;
-} unk_func_87F0277C;
-
-typedef struct S1_GraphNode S1_GraphNode;
 
 typedef struct {
     f32 mf[4][4];
@@ -293,19 +284,9 @@ typedef struct {
     s16 unk_04;
 } unk_func_87F0D96C_01E;
 
-typedef struct unk_func_87F0D96C {
-    u8 unk_00[20];
-    struct unk_func_87F0D96C_014 *unk_14;
-    u8 unk_18[6];
-    unk_func_87F0D96C_01E unk_1E;
-    unk_func_87F0D96C_024 unk_24;
-    unk_func_87F0D96C_024 unk_30;
-    unk_func_87F01110_color unk_3C;
-} unk_func_87F0D96C;
-
 typedef struct unk_func_87F0D96C_014 {
     s32 unk_00;
-    unk_func_87F0D96C *unk_04;
+    S1_unk_D_86002F58_004_000 *unk_04;
     u8 *unk_08;
 } unk_func_87F0D96C_014;
 
@@ -406,7 +387,7 @@ void func_87F023B0(void *arg0, F2684State *arg1);
 void func_87F0242C(void *arg0);
 void func_87F024CC(void);
 void func_87F0277C(void *arg0);
-s32 func_87F02800(s32 arg0, u8 *arg1);
+s32 func_87F02800(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 s32 func_87F02878(s32 arg0, s32 arg1);
 void func_87F029B8(s32 arg0, u8 arg1);
 void func_87F02CB0(s32 arg0, s32 arg1);
@@ -414,7 +395,7 @@ void * func_87F0328C(u8 *arg0, s32 arg1, f32 x, f32 y, f32 z, f32 scale, s32 arg
 void func_87F0339C(s32 arg0, void *arg1);
 void func_87F034CC(void);
 void func_87F03700(s32 arg0, s32 arg1);
-s32 func_87F03730(s32 arg0, u8 *arg1);
+s32 func_87F03730(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 void func_87F039F0(s32 arg0, s32 arg1);
 void func_87F03B8C(void);
 void func_87F03BB0(u8 *arg0, s32 arg1);
@@ -507,9 +488,9 @@ void func_87F0D44C(u8 *arg0);
 void func_87F0D48C(u8 *arg0, void *arg1, void *arg2);
 void func_87F0D5B8(u8 *arg0);
 void func_87F0D600(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5);
-s32 func_87F0D96C(s32 arg0, unk_func_87F0D96C *arg1);
+s32 func_87F0D96C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 void func_87F0DA08(s32 arg0, s32 arg1);
-void func_87F0DB3C(u8 *arg0, s32 arg1, unk_func_87F0D96C *source);
+void func_87F0DB3C(u8 *arg0, s32 arg1, S1_unk_D_86002F58_004_000 *source);
 void func_87F0DBE0(u8 *arg0, s32 arg1);
 void func_87F0DBFC(u8 *arg0, s32 arg1, u8 arg2, s32 arg3);
 void func_87F0DC3C(u8 *arg0);
@@ -534,5 +515,44 @@ void func_87F0F3E4(void *arg0);
 void StageLoader_UpdateSegments(void);
 u32 func_87F0F468(void);
 s32 func_87F0F480(State_87F0F480 *arg0);
+
+
+void func_87F005F0(f32 arg0, f32 arg1);
+s32 func_87F01110(s32 arg0, u8 *arg1);
+s32 func_87F01DA0(s32 arg0, void *arg1);
+void func_87F01E8C(s32 arg0, u8 *arg1);
+void func_87F029EC(void *arg0, u8 *arg1, u8 arg2);
+void func_87F02CE0(void *arg0, u8 *arg1, s32 arg2);
+s32 func_87F02F00(s32 arg0, S1_GraphNode *arg1);
+void func_87F034F0(void *arg0, u8 *arg1, s32 arg2);
+u8 * func_87F03884(u8 *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4, f32 arg5, s16 arg6, f32 arg7, s32 arg8);
+s32 func_87F03D9C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
+s32 func_87F056E0(void *arg0, s32 arg1);
+void func_87F057EC(void *arg0, s32 arg1, s32 arg2);
+void func_87F05954(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_87F05B88(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_87F05FB0(f32 out[4][4], f32 basis[4][4], f32 *pos, u16 *angles, void *arg4);
+void func_87F06EAC(register s32 arg0, u8 *arg1, u8 *arg2);
+void func_87F08C68(s8 *arg0, void *arg1);
+s32 func_87F08D6C(void *arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5);
+s32 func_87F08E7C(u16 arg0, u16 arg1, u8 arg2, u8 arg3, s32 arg4);
+void func_87F08FA0(u8 arg0);
+void func_87F09504(Gfx **displayList, u8 *image, s32 format, s32 size, u32 width, u32 height, u32 uls, u32 ult, u32 lrs, u32 lrt, s32 palette, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
+ColorAdjustment func_87F0AD50(s32 arg0, s32 arg1, s32 arg2);
+void func_87F0C358(unk_func_87F0C358 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7);
+void func_87F0DC4C(State *state);
+s32 func_87F0E420(u8 *arg0, u8 *arg1, s32 arg2);
+s32 func_87F0E6B8(u8 *arg0, s8 arg1, u8 *arg2, s32 arg3, u8 arg4);
+s32 func_87F0E790(void *arg0, void *arg1, u8 arg2);
+s32 func_87F0E84C(void *arg0, void *arg1, u8 arg2);
+void func_87F0E978(u8 *arg0, s32 arg1);
+void func_87F0E9D8(void *arg0, void *arg1, s32 arg2);
+void func_87F0EDDC(void *arg0, u8 arg1);
+void func_87F0EEFC(void *arg0, s32 arg1);
+void func_87F0F158(void *arg0, s32 arg1);
+
+
+extern u8 *D_87F0F610;
+extern u8 D_87F113D0[18];
 
 #endif // _FRAGMENT64_H_

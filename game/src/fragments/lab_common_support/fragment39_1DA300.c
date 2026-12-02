@@ -3,6 +3,11 @@
 
 
 #include "global.h"
+#include "4C2E0.h"
+#include "517E0.h"
+#include "585D0.h"
+#include "615D0.h"
+#include "fragment30_globals.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 GbSave_GetRecordCapacity(s32);
@@ -161,12 +166,7 @@ void func_88A00248(void *pool, Unk88A00248Rec **arg1, Unk88A00248Slot **arg2, Un
 }
 
 /* mkdraft:func_88A0057C begin */
-extern s32 D_88A01C30;
-extern s8 D_88006868;
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s32 Deck_WriteEntries(u8 *, s32, u8 *);
-extern s32 func_8006229C(u8 *);
-extern void GbSave_SetSeenOwnedBits(s32, s32, u16, s32);
+
 
 
 void func_88A0057C(void) {

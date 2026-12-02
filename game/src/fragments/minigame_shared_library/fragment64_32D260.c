@@ -1,5 +1,11 @@
 #include "global.h"
+#include "4F800.h"
+#include "4EE50.h"
 #include "fragment64.h"
+#include "44E70.h"
+#include "3280.h"
+#include "4CC20.h"
+#include "3A00.h"
 
 
 void func_87F0A5F0(s32 arg0) { s32 sp18[2]; _bcopy(&arg0, &sp18[0], 4); }
@@ -15,8 +21,6 @@ void func_87F0A66C(u8 *arg0, u32 *arg1, u32 *arg2) {
     *(u32 *)(arg0 + 0x2C) = *arg1;
     *(u32 *)(arg0 + 0x30) = *arg2;
 }
-
-extern void *func_8005049C(TreeNode_80050428 *, s32);
 void func_87F0A688(TreeNode_80050428 *arg0, s32 arg1, s32 arg2) {
     u8 *entry = func_8005049C(arg0, arg1);
     if (entry == NULL) {
@@ -36,11 +40,9 @@ void func_87F0A6C8(TreeNode_80050428 *arg0, s32 arg1, u32 *arg2, u32 *arg3) {
 }
 
 extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern void func_800504BC(s16 *);
 void func_87F0A714(s32 arg0, Fragment64BarNode *arg1) {
     struct { s16 position[2]; u32 unused; } scratch;
     Fragment64BarLayout *layout;
@@ -77,7 +79,6 @@ void func_87F0A714(s32 arg0, Fragment64BarNode *arg1) {
     }
 }
 
-extern void func_800504BC(s16 *);
 
 void func_87F0A91C(s32 arg0, u8 *arg1) {
     struct { s16 position[2]; u32 unused; } scratch;
@@ -96,7 +97,6 @@ void func_87F0A91C(s32 arg0, u8 *arg1) {
 }
 
 struct TargetGraphNode;
-extern void func_8004E308(struct TargetGraphNode *, s32 (*)(s32, struct TargetGraphNode *), void *);
 void func_87F0A714(s32, Fragment64BarNode *);
 void func_87F0A988(TreeNode_80050428 *arg0, s32 arg1, s32 arg2, s32 arg3, u32 *arg4, u32 *arg5) {
     u8 *first;
@@ -138,8 +138,6 @@ void func_87F0A988(TreeNode_80050428 *arg0, s32 arg1, s32 arg2, s32 arg3, u32 *a
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-void func_8005053C(void *arg0, u8 *arg1);                 /* extern */ // PORT: as defined in game/src/4F800.c
-M2C_UNK func_80050578(u8 *, s32);                 /* extern */
 
 void func_87F0AA80(TreeNode_80050428 *arg0, s32 arg1, s32 arg2) {
     u8 *sp24;
@@ -160,7 +158,6 @@ void func_87F0AA80(TreeNode_80050428 *arg0, s32 arg1, s32 arg2) {
     func_80050578(sp24, arg2);
 }
 /* Warning: struct TreeNode_80050428 is not defined (only forward-declared) */
-extern void func_8004E308(TargetGraphNode *, TargetGraphCallback, void *);
 void *func_87F0AB08(TreeNode_80050428 *arg0, s32 arg1, void (*arg2)(s32, u8 *), void *arg3) {
     void *entry = func_8005049C(arg0, arg1);
 

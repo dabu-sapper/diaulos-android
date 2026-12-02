@@ -33,4 +33,7 @@ typedef struct MemmapRelocTable {
 // PORT: Memmap_GetFragmentVaddrMask is declared in memmap.h
 // PORT: Memmap_GetLoadedFragmentVaddr is declared in memmap.h
 
+
+// PORT: Memmap_GetFragmentVaddr is declared in memmap.h
+
 #endif // _2CA0_H_
