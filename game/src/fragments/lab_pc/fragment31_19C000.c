@@ -1,0 +1,97 @@
+#include "global.h"
+#include "fragment31.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
+#include "controller.h"
+#include "fragment30_globals.h"
+
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+// PORT: Util_Malloc is declared in port_types.h
+void func_800226C0(u32);
+void func_88002720(s16*, u16, s32*);
+void func_88004990(u8, u8);
+
+
+
+extern void Input_SetRepeatController(s32);
+
+
+void func_88228D80(void) {
+    Input_SetRepeatController(D_80087200);
+    D_880068B8 = 0;
+}
+
+extern s32 D_880068B4;
+extern void func_88001900(void);
+// PORT: Util_Free is declared in port_types.h
+void func_88228DA8(void) {
+    Cleanup_88228DA8 *state = (Cleanup_88228DA8 *)D_882348A0;
+
+    if (state->selected != 0) {
+        state->callback();
+    } else {
+        Input_SetRepeatController(D_80087200);
+        func_88001900();
+        D_880068B4 = 1;
+    }
+    Util_Free((s32)D_882348A0);
+}
+
+void func_88228E14(void) {
+    void *state;
+
+    state = (u8 *)D_882348A0 + 0x20;
+    if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
+        func_800226C0(72);
+        func_88004990(**(u8 **)D_882348A0, 0);
+        D_880068B8 = 1;
+        *((u8 *)D_882348A0 + 0x60) = 0;
+    } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
+        func_88004990(**(u8 **)D_882348A0, 0);
+        D_880068B8 = 1;
+        *((u8 *)D_882348A0 + 0x60) = 2 - *(s16 *)((u8 *)state + 0x28);
+        if (*(s16 *)((u8 *)state + 0x28) == 1) {
+            func_800226C0(302);
+        } else {
+            func_800226C0(72);
+        }
+    } else {
+        func_88002720((u8 *)state + 0x28, *(u16 *)((u8 *)state + 0xC), (u8 *)state + 0x2C);
+    }
+}
+
+extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
+void func_88228F08(void) {
+    func_8821D930((((u8 *)D_882348A0) + 4));
+}
+
+// PORT: func_8004C874 is declared in port_types.h
+u8 *func_88002AA8(u8 *node, s32 align, u8 **strings, u16 count, s32 font, s16 spacingX, s16 spacingY, s16 left, s16 right, s16 top, s16 bottom, s32 constrain, s16 selection, void *mask);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
+s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
+
+
+// Same code as fragment31_19BCA0's func_88228BCC on a 0x68-byte state at D_882348A0;
+// GS loads three menu strings (39, 4-6) instead of two, passes func_88002AA8 a
+// {1, &D_88233900} pair instead of D_88006020, and keeps arg2 at 0x64.
+//@src/fragments/31/fragment31_19BCA0.c
+void func_88228F30(s16 arg0, s16 arg1, s32 arg2)
+{
+  u8 i;
+  struct { s32 count; s32 *data; } options;
+
+  D_882348A0 = Util_Malloc(0x68);
+  for (i = 0; i < 3; i++) {
+    ((s32 *) (((u8 *) D_882348A0) + 0x54))[i] = func_8004C874(0x27, i + 4);
+  }
+  options.count = 1;
+  options.data = &D_88233900;
+  func_88002AA8(((u8 *)D_882348A0) + 0x20, 0, ((u8 *)D_882348A0) + 0x54, 3, 8, 1, 6, 0, 0, 0, 0, 0, 1, &options);
+  D_882348A0->unk_0C = func_8004C874(0x27, 2);
+  D_882348A0->unk_08 = 0;
+  D_882348A0->unk_10 = 4;
+  D_882348A0->unk_14 = 1;
+  D_882348A0->unk_16 = 4;
+  D_882348A0->unk_00 = (void *) ((func_88004804(((u8 *)D_882348A0) + 4, 2, arg0, arg1, 4, 1, 0xDC, 0xDC, 0xB4, &func_88228E14, &func_88228F08, &func_88228D80, &func_88228DA8, 0, 0) * 0x4C) + ((u8 *)&D_8800ED50));
+  D_880068B4 = 0;
+  D_882348A0->unk_64 = arg2;
+}

@@ -1,0 +1,225 @@
+#include "global.h"
+#include "fragment67.h"
+#include "47580.h"
+#include "4C2E0.h"
+#include "36300.h"
+
+
+void func_82906A10(f32 *arg0, f32 *arg1) { arg0[0] = arg1[0]; arg0[1] = arg1[1]; arg0[2] = arg1[2]; }
+
+void func_82906A2C(f32 *arg0, const f32 *arg1) {
+    arg0[0] = arg1[0];
+    arg0[1] = arg1[1];
+    arg0[2] = arg1[2];
+    arg0[3] = arg1[3];
+}
+
+/* mkdraft:func_82906A50 begin */
+
+void func_82906A50(f32 *arg0, f32 *arg1, f32 *arg2, s16 arg3) {
+    f32 stepX;
+    f32 stepY;
+    f32 stepZ;
+
+    stepX = (arg1[0] - arg2[0]) / (f32)arg3;
+    stepY = (arg1[1] - arg2[1]) / (f32)arg3;
+    stepZ = (arg1[2] - arg2[2]) / (f32)arg3;
+    if (stepX < 0.0f) stepX *= -1.0f;
+    if (stepY < 0.0f) stepY *= -1.0f;
+    if (stepZ < 0.0f) stepZ *= -1.0f;
+    arg0[0] = Math_StepToF(arg0[0], arg1[0], stepX, stepX);
+    arg0[1] = Math_StepToF(arg0[1], arg1[1], stepY, stepY);
+    arg0[2] = Math_StepToF(arg0[2], arg1[2], stepZ, stepZ);
+}
+/* mkdraft:func_82906A50 end */
+
+/* mkdraft:func_82906B6C begin */
+
+void func_82906B6C(f32 *arg0, f32 *arg1, f32 *arg2, s16 arg3) {
+    f32 stepX;
+    f32 stepY;
+    f32 stepZ;
+    f32 stepW;
+
+    stepX = (arg1[0] - arg2[0]) / (f32)arg3;
+    stepY = (arg1[1] - arg2[1]) / (f32)arg3;
+    stepZ = (arg1[2] - arg2[2]) / (f32)arg3;
+    stepW = (arg1[3] - arg2[3]) / (f32)arg3;
+    if (stepX < 0.0f) stepX *= -1.0f;
+    if (stepY < 0.0f) stepY *= -1.0f;
+    if (stepZ < 0.0f) stepZ *= -1.0f;
+    if (stepW < 0.0f) stepW *= -1.0f;
+    arg0[0] = Math_StepToF(arg0[0], arg1[0], stepX, stepX);
+    arg0[1] = Math_StepToF(arg0[1], arg1[1], stepY, stepY);
+    arg0[2] = Math_StepToF(arg0[2], arg1[2], stepZ, stepZ);
+    arg0[3] = Math_StepToF(arg0[3], arg1[3], stepW, stepW);
+}
+/* mkdraft:func_82906B6C end */
+
+void func_82906CC8(s32 arg0) {
+    if (arg0 == 0) {
+        func_82906A10(&D_82919D64, &D_82912370);
+    }
+    if ((arg0 >= 4) && (arg0 < 0xC)) {
+        func_82906A50(&D_82919D64, &D_8291237C, &D_82912370, 7);
+    }
+    if ((arg0 >= 0xC) && (arg0 < 0x28)) {
+        func_82906A50(&D_82919D64, &D_82912388, &D_8291237C, 0x1B);
+    }
+}
+
+void func_82906D64(s32 arg0) {
+    if (arg0 == 0) {
+        func_82906A2C(&D_82919D54, &D_82912394);
+    }
+    if ((arg0 > 0) && (arg0 < 4)) {
+        func_82906B6C(&D_82919D54, &D_829123A4, &D_82912394, 2);
+    }
+    if ((arg0 >= 0x27) && (arg0 < 0x2D)) {
+        func_82906B6C(&D_82919D54, &D_82912394, &D_829123A4, 5);
+    }
+}
+
+void func_82906DFC(s32 arg0) {
+    D_82919D4C = Math_StepToF(D_82919D4C, 18.0f, 0.5f, 0.5f);
+    if (arg0 == 0) {
+        func_82906A10(&D_82919D80, &D_829123B4);
+    }
+    if ((arg0 >= 4) && (arg0 < 0xC)) {
+        func_82906A50(&D_82919D80, &D_829123C0, &D_829123B4, 7);
+    }
+    if ((arg0 >= 0xC) && (arg0 < 0x23)) {
+        func_82906A50(&D_82919D80, &D_829123CC, &D_829123C0, 0x16);
+    }
+}
+
+void func_82906EC4(s32 arg0) {
+    if (arg0 == 0) {
+        func_82906A2C(&D_82919D70, &D_829123D8);
+    }
+    if ((arg0 > 0) && (arg0 < 4)) {
+        func_82906B6C(&D_82919D70, &D_829123E8, &D_829123D8, 2);
+    }
+    if ((arg0 >= 4) && (arg0 < 0xC)) {
+        func_82906B6C(&D_82919D70, &D_829123F8, &D_829123E8, 7);
+    }
+    if ((arg0 >= 0xC) && (arg0 < 0x23)) {
+        func_82906B6C(&D_82919D70, &D_82912408, &D_829123F8, 0x16);
+    }
+}
+
+void func_82906F8C(s32 arg0) {
+    D_82919D50 = Math_StepToF(D_82919D50, 36.0f, 1.0f, 1.0f);
+    if (arg0 == 0) {
+        func_82906A10(&D_82919D9C, &D_82912418);
+    }
+    if ((arg0 >= 4) && (arg0 < 0xC)) {
+        func_82906A50(&D_82919D9C, &D_82912424, &D_82912418, 7);
+    }
+    if ((arg0 >= 0xC) && (arg0 < 0x1E)) {
+        func_82906A50(&D_82919D9C, &D_82912430, &D_82912424, 0x11);
+    }
+}
+
+void func_82907054(s32 arg0) {
+    if (arg0 == 0) {
+        func_82906A2C(&D_82919D8C, &D_8291243C);
+    }
+    if ((arg0 > 0) && (arg0 < 4)) {
+        func_82906B6C(&D_82919D8C, &D_8291244C, &D_8291243C, 2);
+    }
+    if ((arg0 >= 4) && (arg0 < 0xC)) {
+        func_82906B6C(&D_82919D8C, &D_8291245C, &D_8291244C, 7);
+    }
+    if ((arg0 >= 0xC) && (arg0 < 0x1E)) {
+        func_82906B6C(&D_82919D8C, &D_8291246C, &D_8291245C, 0x11);
+    }
+}
+
+void func_8290711C(s32 arg0) {
+    if (arg0 == 0) {
+        func_82906A2C(&D_82919DA8, &D_8291247C);
+    }
+    if ((arg0 >= 0xC) && (arg0 < 0x27)) {
+        func_82906B6C(&D_82919DA8, &D_8291248C, &D_8291247C, 0x1A);
+    }
+}
+
+
+extern F67TextBlock D_82919D48;
+void func_82907188(void) {
+    switch (D_82919D48.state) {
+    case 0:
+        D_82919D48.state = 1;
+        D_82919D48.frame = 0;
+        func_82906D64(D_82919D48.frame);
+        func_82906CC8(D_82919D48.frame);
+        func_82906EC4(D_82919D48.frame);
+        func_82906DFC(D_82919D48.frame);
+        func_82907054(D_82919D48.frame);
+        func_82906F8C(D_82919D48.frame);
+        func_8290711C(D_82919D48.frame);
+        break;
+    case 1:
+        D_82919D48.frame++;
+        func_82906D64(D_82919D48.frame);
+        func_82906CC8(D_82919D48.frame);
+        func_82906EC4(D_82919D48.frame);
+        func_82906DFC(D_82919D48.frame);
+        func_82907054(D_82919D48.frame);
+        func_82906F8C(D_82919D48.frame);
+        func_8290711C(D_82919D48.frame);
+        if (D_82919D48.frame == 61) {
+            D_82919D48.state = 2;
+        }
+        break;
+    }
+}
+
+
+extern char D_829174E0[], D_829174E4[], D_829174E8[], D_829174EC[], D_829174F0[], D_829174F4[];
+
+void func_82907274(s16 arg0) {
+    char *str;
+    s32 halfW;
+
+    if (D_82919D48.state == 0) {
+        return;
+    }
+    str = func_8004B7A4(arg0);
+    halfW = func_80049148(0x10, 0, str) / 2;
+    func_800498C4();
+    func_800496A4(0x10, 0);
+    gSPDisplayList(D_800D0510++, D_829124D0);
+    gDPPipeSync(D_800D0510++);
+    gDPSetEnvColor(D_800D0510++, (u8)D_82919D48.f54, (u8)D_82919D48.f58, (u8)D_82919D48.f5C, 255);
+    gDPSetPrimColor(D_800D0510++, 0, 0, (u8)D_82919D48.f44, (u8)D_82919D48.f48, (u8)D_82919D48.f4C, (u8)D_82919D48.f50);
+    func_800495BC((0xA0 - halfW) - (s16)(s32)D_82919D48.f08, 0xB4, D_829174E0, str);
+    func_800495BC((0xA0 - halfW) + (s16)(s32)D_82919D48.f08, 0xB4, D_829174E4, str);
+    func_800499EC();
+    func_800498C4();
+    func_800496A4(0x10, 0);
+    gSPDisplayList(D_800D0510++, D_829124D0);
+    gDPPipeSync(D_800D0510++);
+    gDPSetEnvColor(D_800D0510++, (u8)D_82919D48.f38, (u8)D_82919D48.f3C, (u8)D_82919D48.f40, 255);
+    gDPSetPrimColor(D_800D0510++, 0, 0, (u8)D_82919D48.f28, (u8)D_82919D48.f2C, (u8)D_82919D48.f30, (u8)D_82919D48.f34);
+    func_800495BC((0xA0 - halfW) - (s16)(s32)D_82919D48.f04, 0xB4, D_829174E8, str);
+    func_800495BC((0xA0 - halfW) + (s16)(s32)D_82919D48.f04, 0xB4, D_829174EC, str);
+    func_800499EC();
+    func_800498C4();
+    func_800496A4(0x10, 0);
+    gSPDisplayList(D_800D0510++, D_829124A0);
+    gDPPipeSync(D_800D0510++);
+    gDPSetEnvColor(D_800D0510++, (u8)D_82919D48.f1C, (u8)D_82919D48.f20, (u8)D_82919D48.f24, 255);
+    gDPSetPrimColor(D_800D0510++, 0, 0, (u8)D_82919D48.f0C, (u8)D_82919D48.f10, (u8)D_82919D48.f14, (u8)D_82919D48.f18);
+    func_800495BC((0xA0 - halfW), 0xB4, D_829174F0, str);
+    func_800499EC();
+    func_800498C4();
+    func_800496A4(0x10, 0);
+    Font_EnableTwoCycleTexturing();
+    func_8004972C(0, 0x80, 0xFF, (u8)D_82919D48.f6C);
+    func_800497E4(0xFF, 0xFF, 0xFF, (u8)D_82919D48.f6C);
+    func_800495BC((0xA0 - halfW), 0xB4, D_829174F4, str);
+    Font_DisableTwoCycleTexturing();
+    func_800499EC();
+}

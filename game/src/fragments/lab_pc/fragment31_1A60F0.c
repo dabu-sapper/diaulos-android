@@ -1,0 +1,80 @@
+#include "global.h"
+#include "fragment31.h"
+#include "47580.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/lab_widget_tree/fragment38.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
+#include "fragment30_globals.h"
+
+
+extern s32 func_8821C0B0(void);
+extern void func_8822AF00(void *);
+
+
+void func_88232E70(void) {
+    func_800226C0(0x60);
+    if (func_8821C0B0() == 0) {
+        func_8822AF00(D_882345F4 + 0x3C);
+    } else {
+        func_88001900();
+        D_880068B4 = 1;
+    }
+}
+
+
+extern void func_882033B0(void *, void *);
+extern void func_88217F70(s16, s16, u8, u8);
+extern s32 func_88902B70(u8 *);
+extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
+// PORT: Util_Malloc is declared in port_types.h
+
+
+// Coordinate prefix; func_8800225C updates y from the active row and row height.
+//@src/fragments/29/fragment29_167940.c
+void LabPC_DrawMoveFieldHighlight(void) {
+    LabPCMoveFieldMotion *motion = D_8800EF54;
+    s8 field;
+    s16 x;
+
+    field = motion->field + 2;
+    x = func_88216D98(2, field);
+    func_88230E38();
+    gDPFillRectangle(D_800D0510++, x, ((LabPCWindowCoordinates *)D_88006880)->y,
+        x + func_88216E28(2, field), ((LabPCWindowCoordinates *)D_88006880)->y + 20);
+}
+
+void LabPC_DrawMoveFieldValue(void) {
+    LabPCMoveFieldMotion *motion = D_8800EF54;
+    s8 field;
+    s16 half;
+    s16 alpha;
+    s16 x;
+
+    field = motion->field + 2;
+    func_88230D80(&half, &alpha);
+    func_800496A4(4, 0);
+    if (half >= D_8800EF58) {
+        alpha = -alpha;
+        if (half == D_8800EF58) {
+            func_882033B0(D_882345F4, D_88234620);
+        }
+    }
+    x = func_88216D98(2, field);
+    func_88217F70(x, D_88006890,
+        motion->entry[motion->field + 10], alpha);
+}
+
+void LabPC_StartMoveFieldAnimation(void) {
+    LabPCMoveFieldMotion *motion;
+    u8 selected;
+
+    selected = func_88902B70(D_882345F4 + 8);
+    func_800226C0(99);
+    func_88005B60(20, LabPC_DrawMoveFieldHighlight, LabPC_DrawMoveFieldValue, func_88232E70);
+    motion = Util_Malloc(sizeof(*motion));
+    motion->entry = D_882345F4;
+    motion->field = selected < 4 ? selected : D_889041A0;
+    D_8800EF54 = motion;
+    D_88234746 = 2;
+}

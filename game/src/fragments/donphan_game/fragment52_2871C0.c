@@ -1,0 +1,208 @@
+#include "global.h"
+#include "fragment52.h"
+#include "3FBE0.h"
+#include "3280.h"
+#include "3A00.h"
+#include "4CC20.h"
+#include "fragment64_shared.h"
+#include "geo.h"
+
+
+extern void func_87F05FB0(f32 out[4][4], f32 basis[4][4], f32 *pos, u16 *angles, void *arg4);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_328C20.c
+void func_86408D00(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
+    if (arg0 == 2) {
+        func_87F05FB0(&arg1->unk_060, D_80094908->unk_60.mtxf.mf, &arg1->unk_024, &arg1->unk_01E, &arg1->unk_030);
+    }
+}
+
+/* mkdraft:func_86408D4C begin */
+
+
+void func_86408D4C(void)
+{
+  u8 *record;
+  s32 flags;
+  s32 masked;
+  f32 alpha;
+  f32 beta;
+  record = *((u8 **) (((u8 *)D_87F119DC) + 0x38));
+  if ((*((s32 *) (record + 4))) & 0x10000000)
+  {
+    *((Vec3f *) (((u8 *)D_87F119DC) + 0x48)) = *((Vec3f *) ((*((u8 **) (record + 0x0C))) + 0x48));
+    *((f32 *) (((u8 *)D_87F119DC) + 0x48)) += (-30.0f) + (30.0f * ((f32) (*((s32 *) record))));
+    *((f32 *) (((u8 *)D_87F119DC) + 0x4C)) += 110.0f;
+    *((s16 *) (((u8 *)D_87F119DC) + 0x46)) += 0xFFF;
+    flags = *((s32 *) (record + 4));
+    if (flags & 0x20000000)
+    {
+      alpha = ((f32) (*((s32 *) (((u8 *)D_87F119DC) + 0x1C)))) / 10.0f;
+      if ((*((s32 *) (((u8 *)D_87F119DC) + 0x1C))) >= 11)
+      {
+        masked = flags & 0xDFFFFFFF;
+        *((s32 *) (record + 4)) = masked;
+        flags = masked;
+      }
+      else
+      {
+        *((f32 *) (((u8 *)D_87F119DC) + 0x54)) = ((1.0f - alpha) * 1.5f) + 1.5f;
+        beta = *((f32 *) (((u8 *)D_87F119DC) + 0x54));
+        *((f32 *) (((u8 *)D_87F119DC) + 0x5C)) = beta;
+        *((f32 *) (((u8 *)D_87F119DC) + 0x58)) = beta;
+      }
+    }
+    flags = *((s32 *) (record + 4));
+    if (flags & 0x40000000)
+    {
+      alpha = ((f32) (*((s32 *) (((u8 *)D_87F119DC) + 0x1C)))) / 10.0f;
+      if ((*((s32 *) (((u8 *)D_87F119DC) + 0x1C))) >= 11)
+      {
+        *((s32 *) (record + 4)) = flags & 0xAFFFFFFF;
+        return;
+      }
+      *((s16 *) (((u8 *)D_87F119DC) + 0x46)) += 0xFFF;
+      *((s32 *) (((u8 *)D_87F119DC) + 0xC4)) = -1;
+      *((u8 *) (((u8 *)D_87F119DC) + 0xC7)) = (u8) ((1.0f - alpha) * 255.0f);
+      *((u8 *) (((u8 *)D_87F119DC) + 0x41)) = *((u8 *) (((u8 *)D_87F119DC) + 0xC7));
+    }
+  }
+}
+/* mkdraft:func_86408D4C end */
+
+/* mkdraft:func_86408F84 begin */
+extern Gfx *D_800D0510;
+// PORT: func_8004C990 is declared in port_types.h
+extern void GeoRender_ApplyMaterialState(void);
+extern u8 D_864095D0[];
+
+
+void func_86408F84(s32 arg0, s32 arg1) {
+    S1_unk_D_86002F58_004_000 *context;
+    u8 *state;
+    u8 *node;
+    u8 *prim;
+    u8 *env;
+
+    if (arg0 == 5) {
+        context = D_8009491C;
+        state = context->unk_000.unk_14;
+        if (*(s32 *)(state + 4) & 0x10000000) {
+            node = *(u8 **)(*(u8 **)(state + 0xC) + 0x20);
+            prim = D_864095D0 + (*(s32 *)node << 3);
+            env = D_864095D0 + (*(s32 *)node << 3) + 4;
+            gDPPipeSync(D_800D0510++);
+            gDPSetEnvColor(D_800D0510++, 0, 0, 0, 0x80);
+            gDPSetCombine(D_800D0510++, 0x30D3FF, 0x5FFEFE38);
+            // Both palette colors take their opacity from the context.
+            gDPSetColor(D_800D0510++, G_SETPRIMCOLOR,
+                (_SHIFTL(context->materialAlpha, 0, 8) |
+                 ((_SHIFTL(prim[1], 16, 8) | _SHIFTL(prim[2], 8, 8)) |
+                  _SHIFTL(prim[0], 24, 8))));
+            gDPSetColor(D_800D0510++, G_SETENVCOLOR,
+                (_SHIFTL(context->materialAlpha, 0, 8) |
+                 ((_SHIFTL(env[1], 16, 8) | _SHIFTL(env[2], 8, 8)) |
+                  _SHIFTL(env[0], 24, 8))));
+            gSPSegment(D_800D0510++, 15, func_8004CA60(func_8004C990(384, 0)));
+            gSPDisplayList(D_800D0510++, *(void **)(state + 8));
+            GeoRender_ApplyMaterialState();
+        }
+    }
+}
+/* mkdraft:func_86408F84 end */
+
+extern s32 func_80037E3C(void *, void *, void *);
+// PORT: func_8003F1DC is declared in port_types.h
+extern u8 *func_87F025B8(void *, void *);
+void func_8640912C(void *arg0, s32 arg1) {
+    u8 *object;
+    u8 *base;
+    u8 *child;
+    s32 i;
+
+    for (i = 0; i != 3; i++) {
+        object = func_87F025B8(arg0, (void *)func_86408D4C);
+        if (object != NULL) {
+            base = object + 0x24;
+            func_80037E3C(base, (void *)func_86408D00, *(void **)(object + 0x38));
+            func_8003F1DC(base);
+            func_8003F114(base, 0, -1, *(s32 *)((u8 *)arg0 + 0x1364));
+            child = *(u8 **)(object + 0x38);
+            *(s32 *)(object + 0xC4) = -0x100;
+            *(u8 *)(object + 0x26) |= 0x10;
+            *(u8 *)(object + 0x41) = 0xFF;
+            *(f32 *)(object + 0x5C) = 1.5f;
+            *(f32 *)(object + 0x58) = 1.5f;
+            *(f32 *)(object + 0x54) = 1.5f;
+            *(s32 *)(child + 0x00) = i;
+            *(s32 *)(child + 0x0C) = arg1;
+            *(s32 *)(child + 0x04) = 0;
+        }
+    }
+}
+extern void func_87F02684(void);
+void func_86409240(void) {
+    func_87F02684();
+}
+
+extern void func_87F0277C(void);
+void func_86409260(void) {
+    func_87F0277C();
+}
+
+// PORT: func_8004C990 is declared in port_types.h
+// PORT: main_pool_get_available is declared in main_pool.h
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
+extern s32 func_87F08E3C(void *, s32);
+extern void func_87F0252C(void *, void *, void *, s32);
+void func_86409280(unk_func_86409280 *arg0, void *arg1) {
+    s32 pool;
+    s32 dl;
+    s32 i;
+
+    func_8004C8C0(384);
+    pool = MainPool_AllocState(main_pool_get_available(), 0);
+    arg0->unk_1364 = process_geo_layout(pool, D_86409840);
+    MainPool_FinalizeAllocation(pool);
+    dl = func_87F08E3C(func_8004C990(384, 0), 0x0F000000);
+    func_87F0252C(arg1, arg0, arg0->unk_0014, 12);
+    for (i = 0; i < 12; i++) {
+        arg0->unk_0014[i].unk_038 = &arg0->unk_12A4[i];
+        arg0->unk_12A4[i].unk_08 = dl;
+    }
+}
+
+void func_86409378(u8 *arg0, s32 arg1, s32 arg2) {
+    u8 *ptr;
+    u32 *value;
+    s32 i;
+    ptr = arg0 + 0x14;
+    for (i = 0; i < 12; i++, ptr += 396) {
+        value = *(u32 **)(ptr + 0x38);
+        if (*(s32 *)(value + 3) != arg1) continue;
+        if (*(s32 *)value >= arg2) continue;
+        value[1] |= 0x30000000;
+        value[1] &= ~0x40000000;
+        *(s32 *)(ptr + 0x1C) = 0;
+        *(s32 *)(ptr + 0xC4) = -0x100;
+        ptr[0x41] = 0xFF;
+    }
+}
+
+// Same 12-entry scan as func_86409378, but matches word 0 exactly and sets 0x50000000 /
+// clears 0x20000000 in word 1 of each matching entry's object.
+void func_864094BC(u8 *arg0, s32 arg1, s32 arg2) {
+    u8 *entry;
+    u32 *object;
+    s32 i;
+
+    entry = arg0 + 0x14;
+    for (i = 0; i < 12; i++, entry += 396) {
+        object = *(u32 **)(entry + 0x38);
+        if (object[3] != arg1) continue;
+        if (object[0] != arg2) continue;
+        object[1] |= 0x50000000;
+        object[1] &= ~0x20000000;
+        *(s32 *)(entry + 0x1C) = 0;
+    }
+}

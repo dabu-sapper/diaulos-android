@@ -1,0 +1,80 @@
+#include "global.h"
+#include "73C80.h"
+#include "517E0.h"
+#include "615D0.h"
+
+
+void func_80073080(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
+    WholeCopyDestination476 *temp_v0;
+
+    temp_v0 = &((WholeCopyDestination476 *)arg0)[arg1];
+    temp_v0->unk_1D4[0] = arg2;
+    temp_v0->unk_1D4[1] = arg3;
+    temp_v0->unk_1D4[2] = arg4;
+}
+
+extern void func_80051864(s32, s32);
+typedef char WholeCopySourceSizeCheck[sizeof(WholeCopySource2200)==2200? 1 : PORT_N64_LAYOUT_CHECK];
+typedef char WholeCopyDestinationSizeCheck[sizeof(WholeCopyDestination1128)==1128? 1 : PORT_N64_LAYOUT_CHECK];
+void func_800730BC(WholeCopyDestination1128 *arg0, WholeCopySource2200 *arg1) {
+    s32 side;
+    s32 slot;
+    for (side = 0; side != 2; side++) {
+        func_80060EC8(&arg0->sides[side], arg1->names[side]);
+        for (slot = 0; slot != 6; slot++) {
+            func_80051864((s32)&arg1->entries[side][slot], (s32)&arg0->sides[side].entries[slot]);
+        }
+        arg0->sides[side].unk_0B = arg1->signed_fields[side][0];
+        arg0->sides[side].unk_0C = arg1->signed_fields[side][1];
+        arg0->sides[side].unk_24 = arg1->side_fields[side];
+    }
+    arg0->config = *arg1->config;
+}
+
+void func_80073208(u8 *arg0, u8 *arg1) {
+    s32 side;
+    s32 filled;
+    u32 selected;
+    // Selected pass: destination address. Fill pass: source slot index.
+    s32 address_or_index;
+    u8 mask;
+    for (side = 0; side != 2; side++) {
+        mask = 0;
+        ((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_002 = 1;
+        ((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_003 = 3;
+        ((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_007 = 6;
+        ((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_008 = 3;
+        ((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_00A = 0;
+        ((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_004 = side;
+        ((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_005 = side;
+        filled = 0;
+        for (; filled != 3; filled++) {
+            address_or_index = (s32)&((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_018[filled];
+            selected = ((WholeCopyDestination476 *)(arg1 + side * sizeof(WholeCopyDestination476)))->unk_1D4[filled];
+            func_80051830((void *)address_or_index, &((WholeCopyDestination476 *)(arg1 + side * sizeof(WholeCopyDestination476)))->entries[selected]);
+            mask |= 1 << selected;
+        }
+        while (filled < 6) {
+            for (address_or_index = 0; address_or_index != 6; address_or_index++) {
+                if (!(mask & (1U << address_or_index))) {
+                    func_80051830(&((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_018[filled], &((WholeCopyDestination476 *)(arg1 + side * sizeof(WholeCopyDestination476)))->entries[address_or_index]);
+                    mask |= (1U << address_or_index);
+                    break;
+                }
+            }
+            filled++;
+        }
+        func_80060E48(((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_48C, (WholeCopyDestination476 *)(arg1 + side * sizeof(WholeCopyDestination476)));
+    }
+}
+
+
+void func_80073394(u8 *arg0, u8 *arg1, u8 arg2, u8 arg3) {
+    WholeCopyDestination476 *src;
+    unk_func_80073208 *dst;
+
+    src = &((WholeCopyDestination476 *)arg1)[arg3];
+    dst = &((unk_func_80073208 *)arg0)[arg2];
+    dst->unk_49C = src->unk_190;
+    dst->unk_49A = 0xFF;
+}

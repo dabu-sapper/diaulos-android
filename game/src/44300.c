@@ -1,0 +1,417 @@
+#include "global.h"
+#include "44300.h"
+#include "641E0.h"
+#include "7A50.h"
+#include "39C70.h"
+#include "3EA20.h"
+#include "3280.h"
+#include "3A00.h"
+#include "40600.h"
+#include "geo.h"
+
+
+extern s32 D_80094CF0; s32 func_80043700(s32 arg0, s32 arg1) { if (!arg0) { D_80094CF0 = arg1; } return 0; }
+
+// PORT: main_pool_get_available is declared in main_pool.h
+// PORT: MainPool_AllocState is declared in main_pool.h
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
+extern void GeoCamera_SetViewport(void *, s16, s16, s16, s32);
+extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
+void func_80043714(void *arg0, s32 arg1, s32 arg2) {
+    void *camera;
+    s32 state;
+    PokeIconList44300 *list = (PokeIconList44300 *)arg0;
+
+    state = MainPool_AllocState(main_pool_get_available(), 0);
+    list->unk_14 = (unk_func_80043714 *)process_geo_layout(state, &D_80094CF8);
+    list->unk_18 = (unk_func_80043C14 *)D_80094CF0;
+    MainPool_FinalizeAllocation(state);
+    camera = list->unk_14->unk_0C;
+    GeoCamera_SetViewport(camera, 0, 0, arg1, arg2);
+    GeoCamera_SetPerspective(camera, 30.0f, 100.0f, 12800.0f);
+}
+
+// Render slot of a func_800437B4 list, 0x24 bytes; func_80043BD4 sets unk_20.
+
+// Render list made by func_800437B4; func_80043714 sets the geo layout at 0x14 and
+// D_80094CF0 at 0x18.
+
+// PORT: main_pool_alloc is declared in main_pool.h
+// PORT: func_800071A4 is declared in port_types.h
+extern void GfxImage_AttachDepthBuffer(u8 *, u8 *);
+
+// Same code as Pokemon Stadium's PokeIcon_CreateRenderList (src/poke_icon.c): allocates
+// arg1 slots, each with an arg2 x arg3 16-bit color image cleared to 0 and sharing the
+// depth image, then sets up the scene with func_80043714. GS clears the fields that
+// Pokemon Stadium fills with -1 and gSpeciesDisplayTable, and also clears slot words
+// 0x1C and 0x20.
+PokeIconList44300 *func_800437B4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 i;
+    PokeIconList44300 *list = main_pool_alloc(sizeof(PokeIconList44300), 0);
+
+    if (list != NULL) {
+        list->unk_00 = 0;
+        list->count = arg1;
+        list->unk_04 = 0;
+        list->unk_06 = 0;
+        list->unk_08 = arg0;
+        list->slots = main_pool_alloc(arg1 * sizeof(PokeIconSlot44300), 0);
+        list->depth = NULL;
+        list->unk_14 = 0;
+        list->unk_18 = 0;
+
+        if (arg0 != NULL) {
+            list->depth = func_800071A4(0, 2, arg2, arg3, 1);
+        }
+
+        for (i = 0; i < arg1; i++) {
+            list->slots[i].unk_00 = 0;
+            list->slots[i].unk_04 = 0;
+            list->slots[i].unk_1C = 0;
+            list->slots[i].image = (GfxImage *)func_800071A4(0, 2, arg2, arg3, 0);
+            list->slots[i].unk_20 = 0;
+            _bzero(list->slots[i].image->img_p, arg2 * arg3 * 2);
+            if (list->depth != NULL) {
+                GfxImage_AttachDepthBuffer((u8 *)list->slots[i].image, list->depth);
+            }
+        }
+
+        func_80043714(list, arg2, arg3);
+    }
+    return list;
+}
+extern s32 func_8004BA34(s32);
+extern void func_8004B7E0(s32, void *);
+extern f32 func_8004B888(s32);
+s32 func_80043950(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 pad_frame[2];
+    s32 sp24;
+    PokeIconSlot44300 *slots;
+    s32 var_a0;
+    PokeIconSlot44300 *temp_s0;
+    s32 offset;
+    s32 var_v1 = 0;
+
+    if ((arg0 != NULL) && (arg1 < ((PokeIconList44300 *)arg0)->count)) {
+        slots = ((PokeIconList44300 *)arg0)->slots;
+        if (slots != NULL) {
+            offset = arg1 * sizeof(PokeIconSlot44300);
+            temp_s0 = (PokeIconSlot44300 *)((u32)slots + offset);
+            temp_s0->unk_00 = 0;
+            if (arg2 != 0) {
+                var_a0 = Pokemon_GetDisplaySpecies(arg3);
+                *((u16 *)temp_s0) |= 2;
+            } else {
+                var_a0 = arg3;
+            }
+            temp_s0->unk_02 = 0;
+            temp_s0->unk_00 |= 1;
+            sp24 = var_a0;
+            temp_s0->unk_06 = func_8004BA34(var_a0);
+            func_8004B7E0(sp24, &temp_s0->unk_08);
+            temp_s0->unk_14 = func_8004B888(sp24);
+            var_v1 = 1;
+            temp_s0->unk_1C = arg3;
+        }
+    }
+    return var_v1;
+}
+
+void func_80043A0C(void* arg0, void* arg1, s32 arg2) {
+    func_80043950(arg0, arg1, 0, arg2);
+}
+
+void func_80043A30(void* arg0, void* arg1, s32 arg2) {
+    func_80043950(arg0, arg1, 1, arg2);
+}
+
+s32 func_80043A54(void *arg0, s32 arg1, s16 arg2) {
+    PokeIconSlot44300 *slot;
+    s32 var_v1 = 0;
+
+    if ((arg0 != NULL) && (arg1 < ((PokeIconList44300 *)arg0)->count)) {
+        if (((PokeIconList44300 *)arg0)->slots != NULL) {
+            slot = &((PokeIconList44300 *)arg0)->slots[arg1];
+            slot->unk_02 = arg2;
+            var_v1 = 1;
+        }
+    }
+    return var_v1;
+}
+
+s32 func_80043AA0(void *arg0, s32 arg1, s16 arg2) {
+    PokeIconSlot44300 *slot;
+    s32 var_v1 = 0;
+
+    if ((arg0 != NULL) && (arg1 < ((PokeIconList44300 *)arg0)->count)) {
+        if (((PokeIconList44300 *)arg0)->slots != NULL) {
+            slot = &((PokeIconList44300 *)arg0)->slots[arg1];
+            slot->unk_06 = arg2;
+            var_v1 = 1;
+        }
+    }
+    return var_v1;
+}
+
+
+s32 func_80043AEC(CopyState_80043AEC *arg0, s32 arg1, void *arg2) {
+    s32 result = 0;
+
+    if (arg0 != NULL && arg1 < arg0->count) {
+        if (arg0->rows != NULL && arg2 != NULL) {
+            arg0 = (CopyState_80043AEC *)&arg0->rows[arg1];
+            ((CopyRow_80043AEC *)arg0)->value = *(CopyValue_80043AEC *)arg2;
+            result = 1;
+        }
+    }
+    return result;
+}
+
+s32 func_80043B48(void *arg0, s32 arg1, f32 arg2) {
+    PokeIconSlot44300 *slot;
+    s32 var_v1 = 0;
+
+    if ((arg0 != NULL) && (arg1 < ((PokeIconList44300 *)arg0)->count)) {
+        if (((PokeIconList44300 *)arg0)->slots != NULL) {
+            slot = &((PokeIconList44300 *)arg0)->slots[arg1];
+            slot->unk_14 = arg2;
+            var_v1 = 1;
+        }
+    }
+    return var_v1;
+}
+
+s32 func_80043B8C(void *arg0, s32 arg1, u16 arg2) {
+    PokeIconSlot44300 *slot;
+    s32 var_v1 = 0;
+
+    if ((arg0 != NULL) && (arg1 < ((PokeIconList44300 *)arg0)->count)) {
+        if (((PokeIconList44300 *)arg0)->slots != NULL) {
+            slot = &((PokeIconList44300 *)arg0)->slots[arg1];
+            slot->unk_04 = arg2;
+            var_v1 = 1;
+        }
+    }
+    return var_v1;
+}
+
+s32 func_80043BD4(Func80043BD4State *arg0, s32 arg1, s32 arg2) {
+    s32 var_v1 = 0;
+    if ((arg0 != NULL) && (arg1 < arg0->count)) {
+        if (arg0->base != NULL) {
+            arg0 = (Func80043BD4State *)&arg0->base[arg1];
+            ((PokeIconSlot44300 *)arg0)->unk_20 = arg2;
+            var_v1 = 1;
+        }
+    }
+    return var_v1;
+}
+
+/* mkdraft:func_80043C14 begin */
+extern s8 D_80094CF4;
+extern Gfx *D_800D0510;
+extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
+// PORT: func_8003F1DC is declared in port_types.h
+extern void GfxImage_SetRenderTarget(Gfx **displayList, GfxImage *image);// PORT: as defined in game/src/7A50.c
+extern void GeoRender_AdvanceFrameCounter(void);
+extern void func_8003C964(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
+extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
+extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
+extern s32 SceneObject_SetModelVariant(u8 *, s32, u16);
+
+// Three-component vector copied into the model's 0x24 field.
+
+// Textures the icon slots into a shared color/depth pair, choosing one of two
+// render paths per slot.
+
+
+void func_80043C14(PokeIconList44300 *arg0, s32 arg1) {
+    void *camera;
+    PokeIconSlot44300 *slot;
+    void *model0;
+    s32 species;
+    unk_func_80043E70 *record;
+    u16 variant;
+
+    camera = arg0->unk_14->unk_0C;
+    slot = &arg0->slots[arg1];
+    model0 = *((unk_func_80043C14_08 *)arg0->unk_08)->unk_38->unk_08;
+    if (slot->unk_00 & 2) {
+        record = (unk_func_80043E70 *)slot->unk_1C;
+        species = Pokemon_GetDisplaySpecies((u8 *)record);
+        variant = record->unk_16;
+    } else {
+        species = slot->unk_1C;
+        variant = 0;
+    }
+    arg0->unk_18->unk_24 = slot->unk_08;
+    Vec3f_SetComponentsDuplicate(arg0->unk_18->unk_30, slot->unk_14, slot->unk_14, slot->unk_14);
+    arg0->unk_18->unk_20 = slot->unk_02;
+    func_8003F1DC(arg0->unk_18);
+    // The high halfword of species is the second s16 the model setup reads; the
+    // byte-cast form keeps the load as the retail lh rather than a shift.
+    func_8003F114((u8 *)arg0->unk_18, 0, *(s16 *)((u8 *)&species + 2), model0);
+    SceneObject_SetModelVariant((u8 *)arg0->unk_18, species, variant);
+    if (D_80094CF4 != -1) {
+        arg0->unk_18->unk_A6 = D_80094CF4;
+        D_80094CF4 = -1;
+    }
+    ModelAnim_SetResourceAnimation(arg0->unk_08, arg0->unk_18, 1);
+    ModelAnim_SetFrame((u8 *)arg0->unk_18, slot->unk_06);
+    arg0->unk_18->unk_02 &= ~0x40;
+    arg0->unk_18->unk_02 |= 0x80;
+    Camera_ComputeEyeFromAngles((u8 *)camera + 0xB4, (u8 *)camera + 0xA8, 1250.0f, 0x71C, -0xE39);
+    GfxImage_SetRenderTarget(&D_800D0510, (s32)arg0->slots[arg1].image);
+    GeoRender_AdvanceFrameCounter();
+    func_8003C964(3);
+    Geo_RenderRootNode((s32)arg0->unk_14);
+    if (slot->unk_20 == 0) {
+        GfxImage_FillCurrent(&D_800D0510, slot->unk_04);
+    } else {
+        // The callback's value is discarded. Declaration-only change: `s32`
+        // instead of `void` keeps that return in $v0 across the two packet
+        // writes, which is the retail allocation. With `void` the differ scores
+        // 420 plain / 385 with FD_RELOC=1.
+        // FAKE: the return type does not describe the callee; it exists to hold
+        // $v0 live. Score without this cast: 420 plain, 385 relocated.
+        ((s32 (*)())slot->unk_20)(slot);
+        gDPPipeSync(D_800D0510++);
+        gDPSetTexturePersp(D_800D0510++, G_TP_PERSP);
+        GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, slot->image->width, slot->image->height);
+    }
+    func_8003C964(1);
+    Geo_RenderRootNode((s32)arg0->unk_14);
+}
+/* mkdraft:func_80043C14 end */
+
+
+extern u16 Color_AdjustRGB5551(u16, ColorAdjustment); // PORT: as in 229E0.h; the packed adjustment word is passed as a ColorAdjustment
+extern s32 func_8006456C(s32);
+// PORT: func_800427B8 is declared in port_types.h
+// PORT: func_800428F8 is declared in port_types.h
+// PORT: func_80041FD0 is declared in port_types.h
+extern Func80041FA0State func_8003F5AC(u8 *);
+
+
+s32 func_80043E70(u8 *arg0, s32 arg1) {
+    s32 result = -1;
+
+    if (((PokeIconList44300 *)arg0)->unk_06 > 0) {
+        ((PokeIconList44300 *)arg0)->unk_06 = ((PokeIconList44300 *)arg0)->unk_06 - 1;
+        if (((PokeIconList44300 *)arg0)->unk_06 == 0) {
+            PokeIconSlot44300 *slot = &((PokeIconList44300 *)arg0)->slots[((PokeIconList44300 *)arg0)->unk_04];
+            Func80041FA0State adjustment;
+
+            result = ((PokeIconList44300 *)arg0)->unk_04;
+            slot->unk_00 &= ~1;
+            ((PokeIconList44300 *)arg0)->unk_04++;
+            if (((PokeIconList44300 *)arg0)->unk_04 >= ((PokeIconList44300 *)arg0)->count) {
+                ((PokeIconList44300 *)arg0)->unk_04 = 0;
+            }
+            if (((PokeIconList44300 *)arg0)->unk_00 & 2) {
+                if (slot->unk_00 & 2) {
+                    adjustment = func_8003F5AC((u8 *)slot->unk_1C);
+                } else {
+                    adjustment.word = 0;
+                }
+                if (adjustment.word != 0) {
+                    GfxImage *image = slot->image;
+                    s32 total = image->width * image->height;
+                    s32 i = 0;
+                    u16 *pixels = (u16 *)image->img_p;
+
+                    for (i = 0; i < total; i++, pixels++) {
+                        *pixels = Color_AdjustRGB5551(*pixels, (ColorAdjustment){ .raw = adjustment.word });
+                    }
+                }
+            }
+        }
+    } else if (((PokeIconList44300 *)arg0)->unk_00 & 1) {
+        if ((arg1 != 0) ? func_800428F8((s32)((PokeIconList44300 *)arg0)->unk_08)
+                        : func_800427B8((s32)((PokeIconList44300 *)arg0)->unk_08)) {
+            ((PokeIconList44300 *)arg0)->unk_00 &= ~1;
+            func_80043C14((PokeIconList44300 *)arg0, ((PokeIconList44300 *)arg0)->unk_04);
+            ((PokeIconList44300 *)arg0)->unk_06 = D_80094D80;
+        }
+    } else {
+        s32 i;
+        PokeIconSlot44300 *slot;
+
+        for (i = 0; i < ((PokeIconList44300 *)arg0)->count; i++) {
+            slot = &((PokeIconList44300 *)arg0)->slots[i];
+            if (slot->unk_00 & 1) {
+                s32 species;
+                Func80041FA0State adjustment2;
+                s32 variant = 0;
+                u16 monId;
+
+                ((PokeIconList44300 *)arg0)->unk_00 |= 1;
+                if (slot->unk_00 & 2) {
+                    unk_func_80043E70 *mon = (unk_func_80043E70 *)slot->unk_1C;
+
+                    species = Pokemon_GetDisplaySpecies((u8 *)mon);
+                    if (((PokeIconList44300 *)arg0)->unk_00 & 2) {
+                        adjustment2.word = 0;
+                    } else if (((PokeIconList44300 *)arg0)->unk_00 & 4) {
+                        adjustment2.word = 0;
+                    } else {
+                        adjustment2 = func_8003F5AC((u8 *)mon);
+                    }
+                    monId = mon->unk_16;
+                    variant = func_8006456C(monId);
+                } else {
+                    species = slot->unk_1C;
+                    adjustment2.word = 0;
+                }
+                if (((PokeIconList44300 *)arg0)->unk_00 & 0x100) {
+                    variant = 1;
+                }
+                func_80041FD0((s32)((PokeIconList44300 *)arg0)->unk_08, (u16)species, adjustment2, variant);
+                ((PokeIconList44300 *)arg0)->unk_04 = i;
+                break;
+            }
+        }
+    }
+    return result;
+}
+
+typedef struct B4410Value B4410Value; typedef struct B4410Entry B4410Entry; typedef struct B4410State B4410State; struct B4410Value { u8 pad[8]; s32 value; }; struct B4410Entry { u8 pad[0x18]; B4410Value *value; u8 tail[8]; }; struct B4410State { u8 pad0[2]; s16 count; u8 pad4[8]; B4410Entry *entries; };
+s32 func_8004410C(B4410State *arg0, s32 arg1) { s32 result = 0; if (arg1 < arg0->count) { result = arg0->entries[arg1].value->value; } return result; }
+
+
+s32 func_80044144(unk_func_80044144_arg0* arg0) {
+    s32 var_v1 = 1;
+    s32 var_v0;
+
+    for (var_v0 = 0; var_v0 < arg0->unk_02; var_v0++) {
+        if (arg0->unk_0C[var_v0].unk_00 & 1) {
+            var_v1 = 0;
+            break;
+        }
+    }
+    return var_v1;
+}
+
+extern s32 func_8004BB58(s32, s32);
+extern s32 func_8004BC6C(s32, s32);
+extern f32 func_8004BAE8(s32, s32);
+extern void func_8004BBA8(s32, s32, void *);
+s32 func_8004418C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 var_v1;
+    u8 sp28[0xC];
+    var_v1 = 0;
+    if ((arg0 != 0) && (arg2 != 0)) {
+        func_80043A54(arg0, arg1, (s16)func_8004BB58(arg2, arg3));
+        func_80043AA0(arg0, arg1, (s16)func_8004BC6C(arg2, arg3));
+        func_80043B48(arg0, arg1, func_8004BAE8(arg2, arg3));
+        func_8004BBA8(arg2, arg3, sp28);
+        func_80043AEC(arg0, arg1, sp28);
+        var_v1 = 1;
+    }
+    return var_v1;
+}
+
+extern s8 D_80094CF4; void func_80044250(s8 value) { D_80094CF4 = value; }

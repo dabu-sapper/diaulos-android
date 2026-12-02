@@ -1,0 +1,978 @@
+#include "global.h"
+#include "controller.h"
+#include "fragment45.h"
+#include "4F800.h"
+#include "C180.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "27590.h"
+#include "3280.h"
+#include "3A00.h"
+#include "4CC20.h"
+#include "4EE50.h"
+#include "8470.h"
+extern void _bzero(void *, s32);
+extern void _bzero(void *, s32);
+
+
+const char D_8AB11BC0[] = "\n";
+const char D_8AB11BC4[] = "player[%d] otetuki_flg = %d  otetuki_cnt = %d\n";
+const char D_8AB11BF4[] = "[%2d] operator %d  result %d\n";
+const char D_8AB11C14[] = "all_miss_flg == true\n";
+
+extern u16 func_8AB023EC(u32);
+void TextMode8_InitCpuAnswerSettings(void) {
+    s16 lower_delay;
+    s32 upper_delay;
+    s32 lower_chance;
+    s32 upper_chance;
+    u16 delay_draw;
+    s32 difficulty;
+    s32 i;
+    TextMode8AnswerRow *row;
+
+    difficulty = D_8AB11D0C[2];
+    if (D_8AB12CA8 != 0) {
+        difficulty = 4;
+    }
+    switch (difficulty) {
+    case 1:
+        lower_delay = 7;
+        upper_delay = 10;
+        lower_chance = 15;
+        upper_chance = 65;
+        break;
+    case 2:
+        lower_delay = 6;
+        upper_delay = 9;
+        lower_chance = 25;
+        upper_chance = 75;
+        break;
+    case 3:
+        lower_delay = 5;
+        upper_delay = 8;
+        lower_chance = 35;
+        upper_chance = 85;
+        break;
+    case 4:
+        lower_delay = 4;
+        upper_delay = 7;
+        lower_chance = 45;
+        upper_chance = 95;
+        break;
+    default:
+        lower_delay = 5;
+        upper_delay = 5;
+        lower_chance = 50;
+        upper_chance = 50;
+        break;
+    }
+    row = (TextMode8AnswerRow *)D_8AB12CB0;
+    for (i = 0; i < 4; i++) {
+        delay_draw = func_8AB023EC(upper_delay - lower_delay + 1);
+        row->delay_frames = (func_80001FF0() / 2) * (lower_delay + delay_draw);
+        row->correct_chance = func_8AB023EC(upper_chance - lower_chance + 1) + lower_chance;
+        row++;
+    }
+    D_8AB17238 = 0;
+}
+
+extern s16 D_8AB17238; void func_8AB0D4A4(void) { D_8AB17238 += 1; }
+
+extern u16 func_8AB023EC(u32);
+s32 TextMode8_ChooseCpuAnswerMask(TextMode8AnswerRow *row) {
+    s16 choice;
+
+    if (D_8AB17238 < row->delay_frames) {
+        return 0;
+    }
+    if ((s16)func_8AB023EC(100) < row->correct_chance) {
+        switch (D_8AB1269A) {
+        case 0:
+            choice = 8;
+            break;
+        case 1:
+            choice = 1;
+            break;
+        case 2:
+            choice = 4;
+            break;
+        case 3:
+            choice = 2;
+            break;
+        default:
+            choice = 0;
+            break;
+        }
+    } else {
+        choice = (func_8AB023EC(3) + D_8AB1269A + 1) % 4;
+        switch (choice) {
+        case 0:
+            choice = 8;
+            break;
+        case 1:
+            choice = 1;
+            break;
+        case 2:
+            choice = 4;
+            break;
+        case 3:
+            choice = 2;
+            break;
+        default:
+            choice = 0;
+            break;
+        }
+    }
+    return choice;
+}
+
+extern void *func_8004C8A0(void *, s32, s32, s32);
+extern void func_8AB00B98(u8 *, u32);
+extern s16 D_8AB12690;
+extern u8 D_8AB126A8[];
+
+
+extern void *func_8004DC6C(s32);
+extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/src/4CC20.c
+// PORT: main_pool_get_available is declared in main_pool.h
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
+extern void *func_8AC06D8C();
+extern void func_8AB01378(s32, void *, s16);
+extern s32 func_8AB00548(void);
+extern void func_8AC02C80(void *, s32, s32, void *);
+extern void func_8AC05E40(void *, s32, s32);
+extern void func_8AC06400(void *, void *);
+extern void func_8AC033B8();
+extern s32 TextLabel_DrawCallback(s32, void *);
+extern s32 TextNumber_DrawCallback(s32, void *);
+extern s32 func_8AB01C04(s32, void *);
+
+extern s16 D_8AB1269C, D_8AB1721C;
+void *func_8AB0D5F4(void) {
+    u8 *slot;
+    s32 temp_s0;
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 var_s1;
+    u8 flag;
+    void *node;
+    void *node2;
+    s32 bits;
+
+    func_8004C8C0(0x99);
+    D_8AB12690 = 0;
+    D_8AB1269C = 0x14;
+    for (var_s1 = 0, slot = (u8 *)&D_8AB12690 + 0x620; var_s1 < 4; var_s1++) {
+        flag = D_8AB11D0C[14] >> var_s1;
+        _bzero(slot, 0x94);
+        *(s32 *)(slot + 8) = 1;
+        if (D_8AB11D0C[14]) {} // FAKE
+        if (flag & 1) {
+            *(s16 *)slot = 1;
+            D_8AB12690 += 1;
+        }
+        slot += 0x94;
+    }
+    slot = D_8AB12CB0;
+    for (var_s1 = 0; var_s1 < 4; var_s1++) {
+        bits = D_8AB11D0C[14] >> (var_s1 + 4);
+        if (bits & 1) {
+            *(s16 *)(slot + var_s1 * 0x94) = 2;
+            D_8AB12690 += 1;
+
+        }
+    }
+    temp_v0 = func_8004DC6C(0xE1);
+    func_8004DCFC(temp_v0, 0);
+    temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
+    D_8AB16FA0 = func_8004EB58(temp_v0_2, temp_v0);
+    D_8AB17234 = process_geo_layout(temp_v0_2, &D_8AB112C8);
+    MainPool_FinalizeAllocation(temp_v0_2);
+    D_8AB16FA0->unk_02 |= 1;
+    D_8AB16FA0->unk_02 |= 2;
+    D_8AB16FA8[0] = func_8AC06D8C(D_8AB16FA0, 0x706C6931);
+    D_8AB16FA8[1] = func_8AC06D8C(D_8AB16FA0, 0x706C6932);
+    D_8AB16FA8[2] = func_8AC06D8C(D_8AB16FA0, 0x706C6933);
+    D_8AB16FA8[3] = func_8AC06D8C(D_8AB16FA0, 0x706C6934);
+    D_8AB16FB8[0] = func_8AC06D8C(D_8AB16FA0, 0x706C6E31);
+    D_8AB16FB8[1] = func_8AC06D8C(D_8AB16FA0, 0x706C6E32);
+    D_8AB16FB8[2] = func_8AC06D8C(D_8AB16FA0, 0x706C6E33);
+    D_8AB16FB8[3] = func_8AC06D8C(D_8AB16FA0, 0x706C6E34);
+    for (var_s1 = 0, slot = (u8 *)&D_8AB12690 + 0x620; var_s1 < 4; slot += 0x94, var_s1++) {
+        *(u16 *)((u8 *)D_8AB16FA8[var_s1] + 2) &= 0xFFFE;
+        if (*(s16 *)slot != 0) {
+            *(u16 *)((u8 *)D_8AB16FA8[var_s1] + 2) |= 1;
+            if (*(s16 *)slot == 2) {
+                *(u16 *)(0x26 + (u8 *)D_8AB16FB8[var_s1]) = 4;
+            }
+        }
+        if (D_8AB16FA0) {} // FAKE
+        func_8AB01378((s32)D_8AB16FA0, D_8AB16FA8[var_s1], (s16)var_s1);
+    }
+    D_8AB17208[0] = func_8AC06D8C(D_8AB16FA0, 0x77686F31);
+    D_8AB17208[1] = func_8AC06D8C(D_8AB16FA0, 0x77686F32);
+    D_8AB17208[2] = func_8AC06D8C(D_8AB16FA0, 0x77686F33);
+    D_8AB17208[3] = func_8AC06D8C(D_8AB16FA0, 0x77686F34);
+    *(u16 *)((u8 *)D_8AB17208[0] + 2) &= ~2;
+    *(u16 *)((u8 *)D_8AB17208[1] + 2) &= ~2;
+    *(u16 *)((u8 *)D_8AB17208[2] + 2) &= ~2;
+    *(u16 *)((u8 *)D_8AB17208[3] + 2) &= ~2;
+    D_8AB17190[0] = func_8AC06D8C(D_8AB16FA0, 0x72656131);
+    D_8AB17190[1] = func_8AC06D8C(D_8AB16FA0, 0x72656132);
+    D_8AB17190[2] = func_8AC06D8C(D_8AB16FA0, 0x72656133);
+    D_8AB17190[3] = func_8AC06D8C(D_8AB16FA0, 0x72656134);
+    *(u16 *)((u8 *)D_8AB17190[0] + 2) &= ~2;
+    *(u16 *)((u8 *)D_8AB17190[1] + 2) &= ~2;
+    *(u16 *)((u8 *)D_8AB17190[2] + 2) &= ~2;
+    *(u16 *)((u8 *)D_8AB17190[3] + 2) &= ~2;
+    D_8AB171A0 = func_8AC06D8C(D_8AB16FA0, 0x71776669);
+    *(u16 *)((u8 *)D_8AB171A0 + 2) &= 0xFFFE;
+    D_8AB17228 = func_8AC06D8C(D_8AB16FA0, 0x65666374);
+    func_8AB004E0();
+    func_8004E308(D_8AB17228, func_8AC033B8, &D_8AB16508);
+    D_8AB16FC8 = func_8AC06D8C(D_8AB16FA0, 0x6D6F6E64);
+    func_8004E308(D_8AB16FC8, TextLabel_DrawCallback, D_8AB16FD0);
+    D_8AB11D00 = func_8AC06D8C(D_8AB16FA0, 0x6D657373);
+    *(u16 *)((u8 *)D_8AB11D00 + 2) &= 0xFFFE;
+    func_8004E308(D_8AB11D00, TextLabel_DrawCallback, D_8AB126A8);
+    D_8AB12688 = func_8AC06D8C(D_8AB16FA0, 0x72756C65);
+    func_8004E308(D_8AB12688, TextLabel_DrawCallback, &D_8AB12BA8);
+    func_8004C8A0(&D_8AB12BA8, 0x100, 0x39, 5);
+    D_8AB12688->unk_02 &= 0xFFFE;
+    func_8AB00B98(D_8AB12688, -1);
+    D_8AB17218 = func_8AC06D8C(D_8AB16FA0, 0x74696D77);
+    *(u16 *)((u8 *)D_8AB17218 + 2) &= 0xFFFE;
+    func_8AC02C80(D_8AB16FA0, 0x71777531, 0x71777532, &D_8AB171A8);
+    func_8AC02C80(D_8AB16FA0, 0x71777331, 0x71777332, &D_8AB171D8);
+    D_8AB170D0 = func_8AC06D8C(D_8AB16FA0, 0x70696331);
+    D_8AB170D4 = func_8AC06D8C(D_8AB16FA0, 0x70696332);
+    D_8AB170D8 = func_8AC06D8C(D_8AB16FA0, 0x70696333);
+    D_8AB170DC = func_8AC06D8C(D_8AB16FA0, 0x70696334);
+    D_8AB170F0 = func_8AC06D8C(D_8AB16FA0, 0x66696E31);
+    D_8AB170F4 = func_8AC06D8C(D_8AB16FA0, 0x66696E32);
+    D_8AB170F8 = func_8AC06D8C(D_8AB16FA0, 0x66696E33);
+    func_8004E308(D_8AB170F0, func_8AB01C04, NULL);
+    func_8004E308(D_8AB170F4, func_8AB01C04, NULL);
+    func_8004E308(D_8AB170F8, func_8AB01C04, NULL);
+    D_8AB170FC = func_8AC06D8C(D_8AB16FA0, 0x71697431);
+    D_8AB17100 = func_8AC06D8C(D_8AB16FA0, 0x71697432);
+    D_8AB17104 = func_8AC06D8C(D_8AB16FA0, 0x71697433);
+    D_8AB17108 = func_8AC06D8C(D_8AB16FA0, 0x71697434);
+    D_8AB170E0[0] = func_8AC06D8C(D_8AB16FA0, 0x6E6F6B31);
+    D_8AB170E4 = func_8AC06D8C(D_8AB16FA0, 0x6E6F6B32);
+    D_8AB170E8 = func_8AC06D8C(D_8AB16FA0, 0x6E6F6B33);
+    D_8AB170E0[3] = func_8AC06D8C(D_8AB16FA0, 0x6E6F6B34);
+    func_8004E308(D_8AB170E0[0], TextNumber_DrawCallback, &D_8AB12CB2);
+    func_8004E308(D_8AB170E4, TextNumber_DrawCallback, &D_8AB12D46);
+    func_8004E308(D_8AB170E8, TextNumber_DrawCallback, &D_8AB12DDA);
+    func_8004E308(D_8AB170EC, TextNumber_DrawCallback, &D_8AB12E6E);
+    D_8AB17220 = func_8AC06D8C(D_8AB16FA0, 0x676F6F6F);
+    D_8AB1710C = func_8AC06D8C(D_8AB16FA0, 0x61627531);
+    *(u16 *)((u8 *)D_8AB1710C + 2) &= 0xFFFE;
+    *(u16 *)((u8 *)D_8AB170D0 + 2) &= ~2;
+    *(u16 *)((u8 *)D_8AB170D4 + 2) &= ~2;
+    *(u16 *)((u8 *)D_8AB170D8 + 2) &= ~2;
+    *(u16 *)((u8 *)D_8AB170DC + 2) &= ~2;
+    *(u16 *)((u8 *)D_8AB170E0[0] + 2) &= ~2;
+    *(u16 *)((u8 *)D_8AB170E4 + 2) &= ~2;
+    *(u16 *)((u8 *)D_8AB170E8 + 2) &= ~2;
+    *(u16 *)((u8 *)D_8AB170EC + 2) &= ~2;
+    *(u16 *)((u8 *)D_8AB170F0 + 2) &= 0xFFFE;
+    *(u16 *)((u8 *)D_8AB170F4 + 2) &= 0xFFFE;
+    *(u16 *)((u8 *)D_8AB170F8 + 2) &= 0xFFFE;
+    *(u16 *)((u8 *)D_8AB170FC + 2) &= ~2;
+    *(u16 *)((u8 *)D_8AB17100 + 2) &= ~2;
+    *(u16 *)((u8 *)D_8AB17104 + 2) &= ~2;
+    *(u16 *)((u8 *)D_8AB17108 + 2) &= ~2;
+    D_8AB16FC8->unk_02 &= 0xFFFE;
+    D_8AB16FC8->unk_02 &= ~2;
+    *(u16 *)((u8 *)D_8AB11D00 + 2) &= 0xFFFE;
+    D_8AB17224 = 0;
+    *(s32 *)(D_8AB11D0C + 0x10) = 0;
+    D_8AB1721C = -1;
+    return D_8AB16FA0;
+}
+
+extern void func_8AB0148C(s16);
+s32 TextMode8_UpdateState(s32 state) {
+    s32 i;
+
+    switch (state) {
+    case 34:
+        state = func_8AB0E21C(1);
+        break;
+    case 35:
+        state = func_8AB0E2EC(1);
+        break;
+    case 36:
+        state = func_8AB0E280(1);
+        break;
+    case 37:
+        state = TextMode8_HandlePromptState(1);
+        break;
+    case 38:
+        state = func_8AB0E4BC(1);
+        break;
+    case 39:
+        state = TextMode8_HandlePrePromptState(1);
+        break;
+    case 40:
+        state = func_8AB0EF44(1);
+        break;
+    case 41:
+        state = func_8AB0F0A8(1);
+        break;
+    case 42:
+        state = TextMode8_HandleRowCleanupState(1);
+        break;
+    case 43:
+        state = func_8AB0F484(1);
+        break;
+    case 44:
+        state = func_8AB0F518(1);
+        break;
+    case 45:
+        state = func_8AB0F5F8(1);
+        break;
+    }
+    for (i = 0; i < 4; i++) {
+        func_8AB0148C(i);
+    }
+    return state;
+}
+
+void TextMode8_DrawState(s32 state) {
+    func_800503A4(D_8AB16FA0);
+    switch (state) {
+    case 34:
+        func_8AB0E21C(2);
+        break;
+    case 35:
+        func_8AB0E2EC(2);
+        break;
+    case 36:
+        func_8AB0E280(2);
+        break;
+    case 37:
+        TextMode8_HandlePromptState(2);
+        break;
+    case 38:
+        func_8AB0E4BC(2);
+        break;
+    case 39:
+        TextMode8_HandlePrePromptState(2);
+        break;
+    case 40:
+        func_8AB0EF44(2);
+        break;
+    case 41:
+        func_8AB0F0A8(2);
+        break;
+    case 42:
+        TextMode8_HandleRowCleanupState(2);
+        break;
+    case 43:
+        func_8AB0F484(2);
+        break;
+    case 44:
+        func_8AB0F518(2);
+        break;
+    case 45:
+        func_8AB0F5F8(2);
+        break;
+    }
+}
+
+s32 func_8AB0E1FC(void) {
+    return func_8AB0E21C(0);
+}
+
+s32 func_8AB0E21C(s32 arg0) {
+    s32 result = 34;
+
+    switch (arg0) {
+    case 0:
+        func_8AB04AE4();
+        break;
+    case 1:
+        if (StageContext_GetFadeMode() == 0) {
+            result = func_8AB0E4BC(0);
+        }
+        break;
+    }
+    return result;
+}
+
+s32 func_8AB0E280(s32 arg0) {
+    s16 *counter = &D_8AB1723A;
+
+    switch (arg0) {
+    case 0:
+        *counter = 0;
+        break;
+    case 1:
+        if (*counter >= 10) {
+            func_8AB0E2EC(0);
+        }
+        *counter += 1;
+        break;
+    }
+    return 36;
+}
+
+s32 func_8AB0E2EC(s32 arg0) {
+    s32 result = 0x23;
+    switch (arg0) {
+    case 0:
+        StageFade_StartFromTransparent(5);
+        break;
+    case 1:
+        if (StageContext_GetFadeMode() == 1) {
+            result = 0;
+        }
+        break;
+    }
+    return result;
+}
+
+extern u8 D_8AB17110[];
+extern s32 D_8AB12CBC, D_8AB12D50, D_8AB12DE4, D_8AB12E78;
+// PORT: func_8004C54C is declared in port_types.h
+// PORT: func_8004C874 is declared in port_types.h
+extern void *func_8004C8A0(void *, s32, s32, s32);
+extern void func_8AB00B98(u8 *, u32);
+extern void func_8AC063AC(void *, u16);
+s32 TextMode8_HandlePromptState(s32 phase) {
+    s16 *counter = &D_8AB1723C;
+    s32 result = 0x25;
+
+    switch (phase) {
+    case 0:
+        *counter = 0;
+        func_8004C54C(15, func_8004C874(0x39, (s8)D_8AB11D0C[0x14] + 0x269));
+        func_8004C8A0(D_8AB126A8, 0x100, 0x39, 0x172);
+        ((u16 *)D_8AB11D00)[1] |= 1;
+        func_8004C8A0(D_8AB127A8, 0x100, 0x39, 5);
+        ((u16 *)((void **)D_8AB12668)[0])[1] |= 1;
+        func_8AB00B98(((u8 **)D_8AB12668)[0], -1);
+        D_8AB12CBC = 0;
+        D_8AB12D50 = 0;
+        D_8AB12DE4 = 0;
+        D_8AB12E78 = 0;
+        func_8AB004E0();
+        break;
+    case 1:
+        func_8AC063AC(D_8AB17110, D_8AB1268E);
+        if (*counter >= 31) {
+            ((u16 *)((void **)D_8AB12668)[0])[1] &= ~1;
+            result = func_8AB0E4BC(0);
+            ((u16 *)D_8AB12688)[1] &= ~1;
+        }
+        *counter += 1;
+        break;
+    }
+    return result;
+}
+
+extern void func_80021ED8(s32);
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
+// PORT: func_8004C54C is declared in port_types.h
+// PORT: func_8004C874 is declared in port_types.h
+extern void func_800225C4(s32);
+extern void func_87F005F0(f32, f32);
+extern void func_87F006BC(void);
+extern u32 func_87F006AC(void);
+
+s32 func_8AB0E4BC(s32 arg0) {
+    s32 sp1C;
+
+    sp1C = 0x26;
+    switch (arg0) {
+    case 0:
+        func_87F005F0((f32) (D_8AB17220->unk_08 - 0x140), (f32) (0xF0 - D_8AB17220->unk_0A));
+        func_8004C8A0(D_8AB126A8, 0x100, 0x3A, 0x183);
+        D_8AB17188 = 3;
+        func_800225C4(0x5A);
+        func_8004C54C(0xF, func_8004C874(0x39, *(s8 *)(D_8AB11D0C + 0x14) + 0x269));
+        func_8004C8A0(D_8AB126A8, 0x100, 0x39, 0x172);
+        *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16)(*(u16 *)((u8 *)D_8AB11D00 + 2) | 1);
+        break;
+    case 1:
+        func_87F006BC();
+        switch ((s16) func_87F006AC()) {
+        case 1:
+            func_8AB00BA4(0x64, D_8AB17188, 0);
+            D_8AB17188 -= 1;
+            break;
+        case 2:
+            func_80021ED8(0x4C);
+            func_8AB00BA4(0x64, D_8AB17188, 0);
+            D_8AB17188 -= 1;
+            break;
+        case 3:
+            *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16)(*(u16 *)((u8 *)D_8AB11D00 + 2) & 0xFFFE);
+            sp1C = TextMode8_HandlePrePromptState(0);
+            break;
+        }
+        break;
+    case 2:
+        Geo_RenderRootNode(D_8AB17234);
+        break;
+    }
+    return sp1C;
+}
+extern s32 func_8004C594(s32, s32);
+s32 TextMode8_HandlePrePromptState(s32 phase) {
+    s32 i;
+    s32 result = 39;
+    s16 *counter = &D_8AB1723E;
+    s16 elapsed;
+
+    switch (phase) {
+    case 0:
+        func_8AB00BA4(0x10006, 0, 0);
+        *counter = 0;
+        if (D_8AB12694 + D_8AB12698 > 0) {
+            *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
+            func_8004C594(2, D_8AB12694 + 1);
+            if (D_8AB17224 != 0) {
+                func_8004C8A0(D_8AB126A8, 256, 58, 398);
+            } else if (D_8AB112C0 == 0) {
+                func_8004C8A0(D_8AB126A8, 256, 57, 753);
+            } else {
+                func_8004C8A0(D_8AB126A8, 256, 58, 397);
+            }
+        } else {
+            *(u16 *)((u8 *)D_8AB11D00 + 2) &= ~1;
+        }
+        func_8AB04AE4();
+        D_8AB16FC8->unk_02 &= ~1;
+
+        for (i = 0; i < 4; i++) {
+            *(u16 *)(D_8AB17208[i] + 2) &= ~2;
+            if (*(s32 *)(D_8AB12CB0 + i * 148 + 12) != 0) {
+                *(s16 *)(D_8AB17190[i] + 38) = 6;
+            } else {
+                *(s16 *)(D_8AB17190[i] + 38) = 5;
+                *(u16 *)(D_8AB17190[i] + 2) &= ~2;
+            }
+        }
+        func_8AB00478();
+        break;
+    case 1:
+        elapsed = *counter + 1;
+        if (D_8AB17224 != 0) {
+            *counter = elapsed;
+            if (elapsed >= 60) {
+                result = func_8AB0EF44(0);
+            }
+        } else {
+            *counter = elapsed;
+            if (elapsed >= 45) {
+                result = func_8AB0EF44(0);
+            }
+        }
+        break;
+    }
+    return result;
+}
+
+s32 TextMode8_RevealPromptText(void) {
+    unk_D_8AB11D00 *node;
+    u8 *cursor;
+    u8 *last;
+    s32 i;
+
+    node = D_8AB11D00;
+    func_8004C8A0(D_8AB16FD0, 256, node->unk_30, node->unk_32);
+    cursor = D_8AB16FD0;
+    for (i = 0; i < D_8AB1722C; i++) {
+        last = cursor;
+        if (*cursor == 0) {
+            D_8AB1722E = 1;
+            return 0;
+        }
+        if (*cursor == 10) {
+            cursor++;
+        } else if ((*cursor & 0x80) == 0) {
+            cursor++;
+        } else {
+            cursor += 2;
+        }
+    }
+    *cursor = 0;
+    if ((D_8AB1268C & 1) == 0) {
+        if (HAL_Strcmp((s8 *)last, D_8AB112C4) == 0) {
+            func_8AB00BA4(0x1000D, 0, 0);
+        } else {
+            func_8AB00BA4(0x1000C, 0, 0);
+        }
+        D_8AB1722C++;
+    }
+    return 1;
+}
+
+void func_8AB0E9D8(u8 *arg0) {
+    *(s32 *)(arg0 + 0xC) = 1;
+    *(s16 *)(arg0 + 0x10) = 1;
+}
+
+extern void func_8AB0D4A4(void);
+void TextMode8_HandleAnswerInput(void) {
+    u32 row_address;
+    s32 i;
+    u16 buttons;
+    s32 player;
+    s32 animation;
+    u8 **player_slot;
+
+    D_8AB17230 = 0;
+    D_8AB17232 = 0;
+    for (i = 0; i < 4; i++) {
+        player = (i + D_8AB1268C) & 3;
+        row_address = (u32)(D_8AB12CB0 + player * 148);
+        animation = player + 6;
+        if (*(s16 *)(row_address + 4) == 0 && *(s32 *)(row_address + 12) == 0 && *(s16 *)row_address != 0) {
+            D_8AB17232++;
+            player_slot = &D_8AB17190[player];
+
+            switch (player) {
+            case 0:
+                buttons = D_80087200->buttonsPressed;
+                break;
+            case 1:
+                buttons = D_80087204->buttonsPressed;
+                break;
+            case 2:
+                buttons = D_80087208->buttonsPressed;
+                break;
+            case 3:
+                buttons = D_8008720C->buttonsPressed;
+                break;
+            }
+            if (*(s16 *)row_address == 2) {
+                buttons = TextMode8_ChooseCpuAnswerMask((TextMode8AnswerRow *)row_address);
+                animation = player + 2;
+            }
+            if ((*(u16 *)(D_8AB17208[0] + 2) & 2) == 0 && (buttons & 8)) {
+                if (D_8AB1269A == 0) {
+                    TextRow_SetOrangeState(player);
+                    func_8AB01414(player);
+                    D_8AB17230 = 1;
+                } else {
+                    func_8AB03DFC(player, 0);
+                    func_8AB01454(player);
+                    func_8AB0E9D8((u8 *)row_address);
+                    *(u16 *)(*player_slot + 2) |= 2;
+                    *(s16 *)(*player_slot + 38) = 6;
+                }
+                *(s16 *)(row_address + 6) = 8;
+                *(u16 *)(D_8AB17208[0] + 2) |= 2;
+                *(s16 *)(D_8AB17208[0] + 38) = animation;
+            } else if ((*(u16 *)(D_8AB17208[1] + 2) & 2) == 0 && (buttons & 1)) {
+                if (D_8AB1269A == 1) {
+                    TextRow_SetOrangeState(player);
+                    func_8AB01414(player);
+                    D_8AB17230 = 1;
+                } else {
+                    func_8AB03DFC(player, 1);
+                    func_8AB01454(player);
+                    func_8AB0E9D8((u8 *)row_address);
+                    *(u16 *)(*player_slot + 2) |= 2;
+                    *(s16 *)(*player_slot + 38) = 6;
+                }
+                *(s16 *)(row_address + 6) = 1;
+                *(u16 *)(D_8AB17208[1] + 2) |= 2;
+                *(s16 *)(D_8AB17208[1] + 38) = animation;
+            } else if ((*(u16 *)(D_8AB17208[2] + 2) & 2) == 0 && (buttons & 4)) {
+                if (D_8AB1269A == 2) {
+                    TextRow_SetOrangeState(player);
+                    func_8AB01414(player);
+                    D_8AB17230 = 1;
+                } else {
+                    func_8AB03DFC(player, 2);
+                    func_8AB01454(player);
+                    func_8AB0E9D8((u8 *)row_address);
+                    *(u16 *)(*player_slot + 2) |= 2;
+                    *(s16 *)(*player_slot + 38) = 6;
+                }
+                *(s16 *)(row_address + 6) = 4;
+                *(u16 *)(D_8AB17208[2] + 2) |= 2;
+                *(s16 *)(D_8AB17208[2] + 38) = animation;
+            } else if ((*(u16 *)(D_8AB17208[3] + 2) & 2) == 0 && (buttons & 2)) {
+                if (D_8AB1269A == 3) {
+                    TextRow_SetOrangeState(player);
+                    func_8AB01414(player);
+                    D_8AB17230 = 1;
+                } else {
+                    func_8AB03DFC(player, 3);
+                    func_8AB01454(player);
+                    func_8AB0E9D8((u8 *)row_address);
+                    *(u16 *)(*player_slot + 2) |= 2;
+                    *(s16 *)(*player_slot + 38) = 6;
+                }
+                *(s16 *)(row_address + 6) = 2;
+                *(u16 *)(D_8AB17208[3] + 2) |= 2;
+                *(s16 *)(D_8AB17208[3] + 38) = animation;
+            }
+            if (D_8AB17230 == 1) {
+                D_8AB112C0 = 1;
+                *(s32 *)(row_address + 8) = 1;
+                *(u16 *)(*player_slot + 2) &= ~2;
+                *(s16 *)(*player_slot + 38) = 5;
+            }
+        }
+    }
+    TextHighlight_AnimateScales();
+    func_8AB04038();
+    func_8AB0D4A4();
+}
+
+extern s16 D_8AB1721C;
+s32 func_8AB0EED8(s32 arg0) {
+    s32 result = arg0;
+    s32 i = 0;
+    u8 *ptr = D_8AB12CB0;
+    for (i = 0; i < 4; i++, ptr += 0x94) {
+        if (*(s16 *)(ptr + 2) == 1) {
+            D_8AB1721C = i;
+            D_8AB11D0C[0xF] = i;
+            result = func_8AB0F518(0);
+            break;
+        }
+    }
+    return result;
+}
+
+extern s32 func_8004C594(s32, s32);
+s32 func_8AB0EF44(s32 arg0) {
+    s32 result = 40;
+
+    switch (arg0) {
+    case 0:
+        func_8AB03394();
+        TextChoice_ShuffleAndRefresh();
+        TextMode8_InitCpuAnswerSettings();
+        D_8AB1722C = 1;
+        D_8AB1722E = 0;
+        _bzero(D_8AB16FD0, 256);
+        D_8AB16FC8->unk_02 |= 1;
+        *(u16 *)((u8 *)D_8AB11D00 + 2) &= ~1;
+        TextPanels_UpdateVisibility();
+        func_8004C594(2, D_8AB12694 + 1);
+        D_8AB112C0 = 0;
+        D_8AB17224 = 0;
+        func_8AB004E0();
+        break;
+    case 1:
+        TextMode8_HandleAnswerInput();
+        TextMode8_RevealPromptText();
+        if (D_8AB1722E == 1) {
+            result = func_8AB0F0A8(0);
+        }
+        if (D_8AB17230 == 1) {
+            result = TextMode8_HandleRowCleanupState(0);
+            if (D_8AB1722E == 0) {
+                func_8004C8A0(D_8AB16FD0, 256,
+                              *(u16 *)((u8 *)D_8AB11D00 + 48),
+                              *(u16 *)((u8 *)D_8AB11D00 + 50));
+            }
+        }
+        result = func_8AB0EED8(result);
+        break;
+    case 2:
+        break;
+    }
+    return result;
+}
+
+/* mkdraft:func_8AB0F0A8 begin */
+
+s32 func_8AB0F0A8(s32 arg0) {
+    s16 n;
+    s32 result;
+    result = 0x29;
+    switch (arg0) {
+    case 0:
+        D_8AB1269C = 0x14;
+        D_8AB17240 = 0;
+        break;
+    case 1:
+        func_8AB01728();
+        TextMode8_HandleAnswerInput();
+        if (D_8AB17240 % (func_80001FF0() / 4) == 0) {
+            D_8AB1269C--;
+            if (D_8AB1269C < 0) {
+                D_8AB1269C = 0;
+                if (D_8AB17230 == 0) {
+                    func_8AB00BA4(0x65, 0, 0);
+                }
+                D_8AB17230 = 1;
+            }
+        }
+        if (D_8AB17240 % ((func_80001FF0() / 4) * 2) == 0) {
+            n = D_8AB1269C / 2 + 1;
+            if (D_8AB17230 == 0) {
+                func_8AB00BA4(0x65, n, 0);
+            }
+        }
+        if (D_8AB17232 == 0 || D_8AB17230 == 1) {
+            result = TextMode8_HandleRowCleanupState(0);
+        }
+        result = func_8AB0EED8(result);
+        D_8AB17240++;
+        break;
+    case 2:
+        break;
+    }
+    return result;
+}
+/* mkdraft:func_8AB0F0A8 end */
+
+void func_8AB0F29C(u8 *arg0, s32 arg1) {
+    if (*(s32 *)(arg0 + 0xC) == 1) {
+        *(s16 *)(arg0 + 0x10) -= 1;
+        if (*(s16 *)(arg0 + 0x10) > 0) {
+            return;
+        }
+        *(s16 *)(arg0 + 0x10) = 0;
+        *(s32 *)(arg0 + 0xC) = 0;
+        *(u16 *)(D_8AB17190[arg1] + 2) &= 0xFFFD;
+    }
+}
+
+s32 TextMode8_HandleRowCleanupState(s32 phase) {
+    s32 result = 42;
+    s16 *counter = &D_8AB17244;
+    s32 i;
+    s32 all_wrong;
+    u8 *row;
+
+    switch (phase) {
+    case 0:
+        *counter = 0;
+        all_wrong = 1;
+        for (i = 0; i < 4; i++) {
+            row = D_8AB12CB0 + i * 148;
+            if (*(s16 *)row != 0 && *(s16 *)(row + 4) != 2) {
+                all_wrong = 0;
+            }
+        }
+        if (all_wrong) {
+            for (i = 0; i < 4; i++) {
+                row = D_8AB12CB0 + i * 148;
+                func_8AB0F29C(row, i);
+            }
+            D_8AB17224 = 1;
+        } else {
+            for (i = 0; i < 4; i++) {
+                row = D_8AB12CB0 + i * 148;
+                if (*(s16 *)row != 0 && *(s16 *)(row + 4) == 0) {
+                    func_8AB0F29C(row, i);
+                }
+            }
+        }
+        break;
+    case 1:
+        *counter += 1;
+        TextHighlight_AnimateScales();
+        if (*counter == func_80001FF0() / 4) {
+            func_8AB00BA4(102, 0, 0);
+        }
+        if (*counter >= 31) {
+            result = func_8AB0F484(0);
+        }
+        break;
+    case 2:
+        break;
+    }
+    return result;
+}
+
+extern void TextHighlight_AnimateScales(void);
+extern s32 TextMode8_HandlePrePromptState(s32);
+s32 func_8AB0F484(s32 arg0) {
+    s32 result = 0x2B;
+    s16 *counter = &D_8AB17246;
+    switch (arg0) {
+    case 0:
+        *counter = 0;
+        func_8AB01FBC();
+        break;
+    case 1:
+        *counter += 1;
+        TextHighlight_AnimateScales();
+        if (*counter >= 0xB) {
+            func_8AB012A4();
+            result = TextMode8_HandlePrePromptState(0);
+        }
+        break;
+    }
+    return result;
+}
+
+extern void Audio_PlayDefaultSound(u16);
+s32 func_8AB0F518(s32 arg0) {
+    s16 *counter = &D_8AB17248;
+    s32 result = 44;
+
+    switch (arg0) {
+    case 0:
+        *counter = 0;
+        *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
+        func_8004C8A0(D_8AB126A8, 256, 57, 389);
+        D_8AB16FC8->unk_02 &= ~1;
+        func_8AB00BA4(102, 0, 0);
+        func_800225C4(40);
+        Audio_PlayDefaultSound(52998);
+        break;
+    case 1:
+        *counter += 1;
+        TextHighlight_AnimateScales();
+        if (*counter >= 61) {
+            result = func_8AB0F5F8(0);
+        }
+        break;
+    }
+    return result;
+}
+
+extern void func_8AB00618(void);
+extern void func_8AB007E0(void);
+
+s32 func_8AB0F5F8(s32 arg0) {
+    s32 sp1C;
+    s16 *counter = &D_8AB1724A;
+
+    sp1C = 0x2D;
+    switch (arg0) {
+    case 0:
+        *counter = 0;
+        D_8AB16FC8->unk_02 = (u16) (D_8AB16FC8->unk_02 & 0xFFFE);
+        func_8004C54C(0xF, func_8004C874(0x39, *(s8 *)(D_8AB11D0C + 0x14) + 0x269));
+        if (*(s16 *)(D_8AB12CB0 + D_8AB1721C * 0x94) == 2) {
+            func_8004C8A0(D_8AB126A8, 0x100, 0x39, D_8AB1721C + 0x228);
+        } else {
+            func_8004C8A0(D_8AB126A8, 0x100, 0x39, D_8AB1721C + 0x224);
+        }
+        *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16) (*(u16 *)((u8 *)D_8AB11D00 + 2) | 1);
+        func_80021ED8(0x37);
+        func_80027774(0xCA0F, 0x24);
+        func_8AB007E0();
+        D_8AB126A0 = 0;
+        break;
+    case 1:
+        *counter += 1;
+        TextHighlight_AnimateScales();
+        func_8AB00618();
+        if (*counter >= 0x79) {
+            func_800226C0(3);
+            sp1C = func_8AB0E2EC(0);
+        }
+        break;
+    }
+    return sp1C;
+}

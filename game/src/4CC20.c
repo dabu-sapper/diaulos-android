@@ -1,0 +1,1086 @@
+#include "global.h"
+#include "color_adjustment.h"
+#include <stdarg.h>
+#include "4CC20.h"
+#include "3280.h"
+#include "44E70.h"
+#include "4C2E0.h"
+#include "4EE50.h"
+#include "641E0.h"
+#include "40600.h"
+#include "36220.h"
+
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+u16 Color_AdjustRGB5551(); // parameters of a type this file does not declare
+
+
+
+// PORT: BinArchive_Open is declared in port_types.h
+// PORT: func_800049B8 is declared in port_types.h
+// PORT: func_80004B4C is declared in port_types.h
+s32 func_800356CC(s32);
+
+// PORT: the resource manager the decomp reaches through raw offsets into the 0x22C-byte block at D_80097120, as a
+// struct with host pointers. On the N64: flags at 0, the archive pointers at 4..0x28 and the values at 0x2C + i * 4
+// (1..9 numbers for #nn in text, 0xA..0x7F string pointers). The text loaded at boot (file 0x41 and file 0 of the
+// message archive, D_80097124 and D_80097128) is kept here too.
+typedef struct ResourceManager {
+    /* 0x00 */ u16 flags;
+    /* 0x04 */ void *archives[10]; // by flag: 1, 2, 4, 8 (three), 0x100, 0x10, 0x20, 0x40
+    /* 0x2C */ intptr_t values[128];
+} ResourceManager;
+enum {
+    RM_TEXTURES = 0, // +0x04, ROM archive 1
+    RM_TEXT = 1,     // +0x08, ROM archive 2
+    RM_IMAGES = 2,   // +0x0C, ROM archive 8
+    RM_ICONS = 3,    // +0x10, 0x14, 0x18: ROM archives 4, 0x11, 0x12 (normal, alternate, special icons)
+    RM_ICONS_ALT = 4,
+    RM_ICONS_SPECIAL = 5,
+};
+static ResourceManager *sResourceManager; // PORT: was D_80097120 (s32)
+static void *sBootText41;                 // PORT: was D_80097124 (s32)
+static void *sBootText0;                  // PORT: was D_80097128 (s32)
+#define D_80097120 sResourceManager
+
+// PORT: the archive's file table entry (see 4420.c); its cachedPtr word holds a handle (Port_PtrToHandle)
+typedef struct ResourceFile {
+    u32 offset;
+    u32 size;
+    u32 cached;
+    u32 pad;
+} ResourceFile;
+#define RM_FILE(archive, i) ((ResourceFile *)((u8 *)(archive) + 0x10) + (i))
+#define RM_NUM_FILES(archive) (((u32 *)(archive))[3])
+
+void func_8004C020(void) {
+    void *archive;
+
+    archive = BinArchive_Open((void *)(uintptr_t)func_800356CC(2), 0, 2, 1);
+    sBootText41 = func_80004B4C(archive, 0x41);
+    sBootText0 = func_80004B4C(archive, 0);
+    func_800049B8(archive);
+}
+
+void func_8004C088(u8 *block, intptr_t arg) {
+    D_80097120 = NULL;
+}
+
+// PORT: main_pool_alloc is declared in main_pool.h
+// PORT: main_pool_set_func is declared in main_pool.h
+extern void Fragment_Load(s32, void *, void *);
+extern u8 D_81000000[];
+extern TextureSelectionState D_80128080;
+extern u8 fragment26_ROM_START[];
+extern u8 fragment27_ROM_START[];
+
+static void *ResourceManager_Open(s32 romArchive, s32 noCache) {
+    return BinArchive_Open((void *)(uintptr_t)func_800356CC(romArchive), 0, 1, noCache);
+}
+
+void *func_8004C09C(u16 flags) { // PORT: returns the manager (was s32)
+    ResourceManager *state;
+    s32 i;
+
+    state = D_80097120;
+    if (state == NULL) {
+        if ((state = main_pool_alloc(sizeof(ResourceManager), 0)) != NULL) {
+            main_pool_set_func(state, 0, (void *)func_8004C088);
+            if ((state->flags = flags) & 1) {
+                state->archives[0] = ResourceManager_Open(1, 0);
+            } else {
+                state->archives[0] = NULL;
+            }
+            if (state->flags & 2) {
+                state->archives[1] = ResourceManager_Open(2, 0);
+                // the boot text goes in the text archive's cache: files 0x41 and 0
+                RM_FILE(state->archives[1], 0x41)->cached = Port_PtrToHandle(sBootText41);
+                RM_FILE(state->archives[1], 0)->cached = Port_PtrToHandle(sBootText0);
+            } else {
+                state->archives[1] = NULL;
+            }
+            for (i = 0; i < 128; i++) {
+                state->values[i] = 0;
+            }
+            if (state->flags & 4) {
+                state->archives[2] = ResourceManager_Open(8, 0);
+            } else {
+                state->archives[2] = NULL;
+            }
+            if (state->flags & 8) {
+                state->archives[3] = ResourceManager_Open(4, 0);
+                state->archives[4] = ResourceManager_Open(0x11, 0);
+                state->archives[5] = ResourceManager_Open(0x12, 0);
+            } else {
+                state->archives[3] = NULL;
+                state->archives[4] = NULL;
+                state->archives[5] = NULL;
+            }
+            if (state->flags & 0x100) {
+                state->archives[6] = ResourceManager_Open(3, 0);
+            } else {
+                state->archives[6] = NULL;
+            }
+            if (state->flags & 0x10) {
+                state->archives[7] = ResourceManager_Open(0xD, 0);
+            } else {
+                state->archives[7] = NULL;
+            }
+            if (state->flags & 0x20) {
+                state->archives[8] = ResourceManager_Open(0xC, 1);
+                Fragment_Load((((0x81000000u & 0x0FF00000) >> 20) - 0x10), &fragment26_ROM_START, // PORT: D_81000000's slot
+                              &fragment27_ROM_START);
+            } else {
+                state->archives[8] = NULL;
+            }
+            if (state->flags & 0x40) {
+                state->archives[9] = ResourceManager_Open(0xF, 0);
+            } else {
+                state->archives[9] = NULL;
+            }
+            D_80097120 = (s32)state;
+            D_80128080.index = -1;
+            D_80128080.spacing = 0;
+            D_80128080.texture = NULL;
+        }
+    }
+    return (s32)state;
+}
+
+void func_8004C398(void) {
+    D_80097120 = NULL;
+}
+
+// the pool function of a cached file: forgets it in the file table when the pool frees it
+void func_8004C3A4(u8 *unused, intptr_t arg1) {
+    *(u32 *)arg1 = 0;
+}
+
+void *func_8004C3B0(void *arg0, s32 arg1) { // PORT: host pointers (was s32)
+    void *result = NULL;
+
+    if (arg0 != NULL && arg1 >= 0) {
+        if ((u32)arg1 < RM_NUM_FILES(arg0)) {
+            result = Port_HandleToPtr(RM_FILE(arg0, arg1)->cached);
+        }
+    }
+    return result;
+}
+
+void *func_8004C3EC(void *arg0, s32 arg1, s32 arg2) {
+    void *result;
+
+    result = func_8004C3B0(arg0, arg1);
+    if (result == NULL || arg2 == 0) {
+        result = func_80004B4C(arg0, arg1);
+        if (result != NULL) {
+            main_pool_set_func(result, (intptr_t)&RM_FILE(arg0, arg1)->cached, (void *)func_8004C3A4);
+        }
+    }
+    return result;
+}
+
+// PORT: main_pool_try_free is declared in main_pool.h
+s32 func_8004C468(void *arg0, s32 arg1) {
+    s32 result = 0;
+    void *value;
+
+    value = func_8004C3B0(arg0, arg1);
+    if (value != NULL) {
+        main_pool_try_free(value);
+        result = 1;
+    }
+    return result;
+}
+
+void *func_8004C4A4(void) {
+    return D_80097120;
+}
+
+s32 func_8004C4B0(s32 value) {
+    s32 result = 0;
+    ResourceManager *ptr = D_80097120;
+
+    if (ptr != NULL && ptr->archives[RM_TEXT] != NULL && func_8004C3EC(ptr->archives[RM_TEXT], value, 1) != NULL) {
+        result = 1;
+    }
+    return result;
+}
+
+s32 func_8004C504(s32 value) {
+    s32 result = 0;
+    ResourceManager *ptr = D_80097120;
+
+    if (ptr != NULL && ptr->archives[RM_TEXT] != NULL) {
+        result = func_8004C468(ptr->archives[RM_TEXT], value);
+    }
+    return result;
+}
+
+// sets string #index (0xA..0x7F) for text substitution
+s32 func_8004C54C(s32 index, const void *value) { // PORT: value is a string pointer (was s32)
+    s32 result = 0;
+    ResourceManager *ptr = D_80097120;
+
+    if (ptr != NULL && ptr->archives[RM_TEXT] != NULL && index >= 0xA && index < 0x80) {
+        ptr->values[index] = (intptr_t)value;
+        result = 1;
+    }
+    return result;
+}
+
+// sets number #index (1..9) for text substitution
+s32 func_8004C594(s32 index, s32 value) {
+    s32 result = 0;
+    ResourceManager *ptr = D_80097120;
+
+    if (ptr != NULL && ptr->archives[RM_TEXT] != NULL && index > 0 && index < 10 && value >= 0) {
+        ptr->values[index] = value;
+        result = 1;
+    }
+    return result;
+}
+
+void func_8004C5E0(s8* output, s32 capacity, s8* input) {
+    s8* number;
+    s8* start;
+    s8* cursor;
+    s32 character;
+    s32 code;
+    s8 formatted[12];
+    character = *input;
+    start = output;
+    cursor = input + 1;
+    if (character != 0) {
+        do {
+            if (character == '#') {
+                code = cursor[0] - '0';
+                code = cursor[1] + code * 10 - '0';
+                cursor += 2;
+                if (code > 0 && (number = formatted, code < 10)) {
+                    sprintf((char*)formatted, D_800A4520, (s32)D_80097120->values[code]);
+                    if (*number != 0) {
+                        do {
+                            if (output - start < capacity - 1) {
+                                *output++ = *number;
+                            }
+                            number++;
+                        } while (*number != 0);
+                    }
+                } else if (code >= 10 && code < 128) {
+                    s8* replacement = (s8*)D_80097120->values[code];
+                    if (replacement != NULL) {
+                        s8* scan;
+                        s32 value = *replacement;
+                        do {
+                            scan = replacement;
+                            if (value == 0) {
+                                break;
+                            }
+                            do {
+                                if (output - start < capacity - 1) {
+                                    *output++ = value;
+                                }
+                                value = scan[1];
+                                scan++;
+                            } while (value != 0);
+                        } while (0);
+                    }
+                }
+            } else if (output - start < capacity - 1) {
+                *output++ = character;
+            }
+            character = *cursor++;
+        } while (character != 0);
+    }
+    *output = 0;
+}
+
+// A text file: a big-endian count, then that many big-endian offsets of the strings from the file start
+void* func_8004C7A0(void* destination, s32 capacity, s32 archiveId, s32 entryId) {
+    void* result = NULL;
+    u8 *table;
+    u8* text;
+    if (archiveId >= 0) {
+        table = NULL;
+        switch (archiveId) {
+        case 0x41:
+            table = sBootText41;
+            break;
+        case 0:
+            table = sBootText0;
+            break;
+        default:
+            if (D_80097120 != NULL) {
+                table = func_8004C3B0(D_80097120->archives[RM_TEXT], archiveId);
+            }
+            break;
+        }
+        if (table != NULL && entryId >= 0 && (u32)entryId < PORT_BE32(*(u32 *)table)) { // PORT: BE
+            text = table + PORT_BE32(*(u32 *)(table + entryId * 4 + 4));
+            if (destination == NULL) {
+                result = text;
+            } else {
+                result = destination;
+                func_8004C5E0(destination, capacity, (s8*)text);
+            }
+        }
+    }
+    return result;
+}
+
+void *func_8004C874(s32 arg0, s32 arg1) {
+    return func_8004C7A0(NULL, 0, arg0, arg1);
+}
+
+void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    return func_8004C7A0(arg0, arg1, arg2, arg3);
+}
+
+// Loads texture file arg0 and masks its entry offsets to 20 bits (the top bits hold flags)
+s32 func_8004C8C0(u16 arg0) { // PORT: the decomp's CC_CHECK form (retail's K&R definition reads all of a0)
+    s32 result = 0;
+    u32 i;
+    u32 *value;
+
+    if (D_80097120 != NULL) {
+        value = func_8004C3EC(D_80097120->archives[RM_TEXTURES], arg0, 1);
+        if (value != NULL) {
+            u32 count = PORT_BE32(value[0]); // PORT: the file is big-endian
+
+            for (i = 1; i <= count; i++) {
+                u8 *header;
+
+                value[i] = PORT_BE32(PORT_BE32(value[i]) & 0xFFFFF);
+                // PORT: the texture header's u16 width, height and +6 are big-endian; swapped here, once per load
+                // (func_8004C990 returns the file + offset - 8 for entry i - 1)
+                header = (u8 *)value + PORT_BE32(value[i]) - 8;
+                ((u16 *)header)[0] = PORT_BE16(((u16 *)header)[0]);
+                ((u16 *)header)[1] = PORT_BE16(((u16 *)header)[1]);
+                ((u16 *)header)[3] = PORT_BE16(((u16 *)header)[3]);
+            }
+            result = 1;
+        }
+    }
+    return result;
+}
+
+s32 func_8004C948(s32 arg0) {
+    s32 var_v1 = 0;
+
+    if (D_80097120 != NULL) {
+        void *temp_a0 = D_80097120->archives[RM_TEXTURES];
+
+        if (temp_a0 != NULL) {
+            var_v1 = func_8004C468(temp_a0, arg0);
+        }
+    }
+    return var_v1;
+}
+
+// Texture arg1 of texture file arg0: the entry offsets count from 8 bytes before their own word
+void *func_8004C990(s32 arg0, s32 arg1) { // PORT: returns the texture (was s32)
+    u8 *var_v1 = NULL;
+    u8 *temp_v0;
+
+    if (D_80097120 != NULL) {
+        temp_v0 = func_8004C3B0(D_80097120->archives[RM_TEXTURES], arg0);
+        if (temp_v0 != NULL && arg1 >= 0 && (u32)arg1 < PORT_BE32(*(u32 *)temp_v0)) {
+            var_v1 = temp_v0 + PORT_BE32(*(u32 *)(temp_v0 + arg1 * 4 + 4)) - 8;
+        }
+    }
+    return var_v1;
+}
+
+s32 func_8004CA10(u16 *arg0) { u16 value = 0; if (arg0 != NULL) { value = *arg0; } return value; }
+
+s32 func_8004CA24(u16 *arg0) { u16 value = 0; if (arg0 != NULL) { value = arg0[1]; } return value; }
+
+s32 func_8004CA38(u8 *arg0) { s32 value = -1; if (arg0 != NULL) { value = arg0[4]; } return value; }
+
+s32 func_8004CA4C(u8 *arg0) { s32 value = -1; if (arg0 != NULL) { value = arg0[5]; } return value; }
+
+u8 *func_8004CA60(u8 *arg0) { u8 *value = NULL; if (arg0 != NULL) { value = arg0 + 8; } return value; }
+
+s32 func_8004CA74(u8 *arg0) {
+    s32 result = 0;
+    if (arg0 != NULL) {
+        switch (((TextureRenderHeader *)arg0)->size) {
+        case 0: result = (((TextureRenderHeader *)arg0)->width * ((TextureRenderHeader *)arg0)->height) / 2; break;
+        case 1: result = ((TextureRenderHeader *)arg0)->width * ((TextureRenderHeader *)arg0)->height; break;
+        case 2: result = (((TextureRenderHeader *)arg0)->width * ((TextureRenderHeader *)arg0)->height) * 2; break;
+        case 3: result = (((TextureRenderHeader *)arg0)->width * ((TextureRenderHeader *)arg0)->height) * 4; break;
+        default: break;
+        }
+    }
+    return result;
+  }
+
+extern s32 func_8004CA74(u8 *);
+u8 *func_8004CB28(u8 *arg0) {
+    u8 *result;
+    u8 *base;
+    s32 offset;
+    result = NULL;
+    if (arg0 != NULL && arg0[4] == 2) {
+        base = func_8004CA60(arg0);
+        offset = func_8004CA74(arg0);
+        result = base + offset + 8;
+    }
+    return result;
+}
+
+extern Gfx *D_800D0510;
+extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+// Texture data begins after this eight-byte header; CI palettes follow the pixels.
+
+s32 func_8004CB7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, TextureRenderHeader *arg4, s32 arg5, s32 arg6, s32 arg7) {
+    s32 result;
+    u8 *data;
+    u8 *palette;
+    s32 texture_size;
+    s32 bytes_per_texel;
+    s32 max_texels;
+    s32 rows_per_chunk;
+    s32 current_y;
+    s32 x_origin;
+    s32 draw_y;
+    s32 s_start;
+    s32 dsdx;
+    s32 t_start;
+    s32 dtdy;
+    s32 remaining_width;
+    s32 remaining_height;
+    s32 chunk_height;
+    s32 remaining_rows;
+    u8 *chunk;
+    result = 0;
+    if (arg4 != NULL) {
+        data = func_8004CA60((u8 *)arg4);
+        palette = func_8004CB28((u8 *)arg4);
+        s_start = 0;
+        dsdx = dtdy = 1024;
+        remaining_width = arg4->width - arg2;
+        remaining_height = arg4->height - arg3;
+        texture_size = arg4->size;
+        switch (texture_size) {
+        case 0: bytes_per_texel = 0; break;
+        case 1: bytes_per_texel = 1; break;
+        case 2: bytes_per_texel = 2; break;
+        case 3: bytes_per_texel = 4; break;
+        }
+        if (bytes_per_texel != 0) {
+            max_texels = 4096 / bytes_per_texel;
+        } else {
+            max_texels = 8192;
+        }
+        if (palette != NULL) {
+            max_texels /= 2;
+            if (arg4->size == 0) {
+                gDPLoadTLUT_pal16(D_800D0510++, 0, palette);
+            } else {
+                gDPLoadTLUT_pal256(D_800D0510++, palette);
+            }
+        }
+        rows_per_chunk = max_texels / arg4->width;
+        rows_per_chunk &= ~1;
+        x_origin = arg0;
+        switch (arg5) {
+        case 1: x_origin = arg0 - arg4->width / 2; break;
+        case 2: x_origin = arg0 - arg4->width; break;
+        }
+        if (remaining_width < 0) {
+            remaining_width = arg4->width;
+        }
+        if (remaining_height < 0) {
+            remaining_height = arg4->height;
+        }
+        if ((u16)arg6 & 1) {
+            s_start = (arg4->width - 1) << 5;
+            dsdx = -1024;
+        }
+        if ((u16)arg6 & 2) {
+            dtdy = -1024;
+        }
+        for (current_y = 0; current_y < remaining_height; current_y += rows_per_chunk) {
+            remaining_rows = remaining_height - current_y;
+            chunk_height = remaining_rows < rows_per_chunk ? remaining_rows : rows_per_chunk;
+            if (bytes_per_texel != 0) {
+                chunk = data + arg4->width * current_y * bytes_per_texel;
+            } else {
+                chunk = data + arg4->width * current_y / 2;
+            }
+            if (!((u16)arg6 & 2)) {
+                t_start = 0;
+                draw_y = arg1 + current_y;
+            } else {
+                t_start = (chunk_height - 1) << 5;
+                draw_y = remaining_rows - chunk_height + arg1 - 1;
+            }
+            func_800459AC(chunk, arg4->format, arg4->size, arg4->width, chunk_height, 1, 0, 2, 2, 0, 0, 0, 0);
+            GfxRect_DrawTextured((s16)x_origin, (s16)draw_y, (s16)remaining_width, (s16)chunk_height,
+                         (s16)s_start, (s16)t_start, (s16)dsdx, (s16)dtdy, arg7);
+            if ((u16)arg6 & 0x100) {
+                //!bug Horizontal flips can make the mirrored s shift count negative.
+                s32 mirror_s = (arg4->width - 1) << (5 - s_start);
+                GfxRect_DrawTextured((s16)(arg4->width + x_origin), (s16)draw_y, (s16)arg4->width, (s16)chunk_height,
+                             mirror_s, (s16)t_start, -dsdx, (s16)dtdy, arg7);
+            }
+        }
+        result = 1;
+    }
+    return result;
+}
+
+extern s32 func_8004CB7C(s32, s32, s32, s32, TextureRenderHeader *, s32, s32, s32);
+s32 func_8004D150(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) { // PORT: arg2 is the texture
+    return func_8004CB7C(arg0, arg1, 0, 0, arg2, arg3, (s32) (u16) arg4, arg5);
+}
+
+s32 func_8004D19C(s32 a0, s32 a1, void *a2, s32 a3, s32 a4) { // PORT: a2 is the texture
+    return func_8004D150(a0, a1, a2, a3, 0, a4);
+}
+
+void func_8004D1C4(s32 a0, s32 a1, s32 a2, s32 a3, void *a4, s32 a5, s32 a6) { // PORT: a4 is the texture
+    func_8004CB7C(a0, a1, a2, a3, a4, a5, 0, a6);
+}
+
+s32 func_8004D1FC(u8 *arg0) {
+    s32 sp4C;
+
+    sp4C = 0;
+    if (arg0 != NULL) {
+        sp4C = 1;
+        func_800459AC(func_8004CA60(arg0), ((TextureRenderHeader *)arg0)->format, ((TextureRenderHeader *)arg0)->size, ((TextureRenderHeader *)arg0)->width, (s32)((TextureRenderHeader *)arg0)->height, 1, 0, 2, 2, 0, 0, 0, 0);
+    }
+    return sp4C;
+}
+
+extern void func_80045DB4(u8 *, s32, s32, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 func_8004D27C(u8 *arg0, s32 arg1, s32 arg2) {
+    s32 sp54;
+    sp54 = 0;
+    if (arg0 != NULL) {
+        sp54 = 1;
+        func_80045DB4(func_8004CA60(arg0), arg1, arg2,
+                      ((TextureRenderHeader *)arg0)->format, (s32)((TextureRenderHeader *)arg0)->size,
+                      (s32)((TextureRenderHeader *)arg0)->width, (s32)((TextureRenderHeader *)arg0)->height,
+                      1, 0, 2, 2, 0, 0, 0, 0);
+    }
+    return sp54;
+}
+
+s32 func_8004D314(s32 arg0, s32 arg1) { s32 result = -1; if (arg0 == 0xEF && arg1 == 0) result = 0; return result; }
+
+s32 func_8004D334(s32 archive, s32 entry) {
+    s32 result;
+    result = 0;
+    D_80128080.texture = (u8*)func_8004C990(archive, entry);
+    if (D_80128080.texture != NULL && D_80097120->archives[RM_TEXTURES] != NULL) {
+        D_80128080.index = func_8004D314(archive, entry);
+        if (D_80128080.index >= 0) {
+            result = 1;
+            func_800459AC(func_8004CA60(D_80128080.texture),
+                           ((TextureRenderHeader *)D_80128080.texture)->format, ((TextureRenderHeader *)D_80128080.texture)->size, ((TextureRenderHeader *)D_80128080.texture)->width,
+                           (s32)((TextureRenderHeader *)D_80128080.texture)->height, 1, 0, 2, 2, 0, 0, 0, 0);
+        }
+    }
+    return result;
+}
+
+extern s16 D_80128082;
+
+void func_8004D40C(s32 arg0) {
+    D_80128082 = (s16)arg0;
+}
+
+void *func_8004D418(void *dest, const void *src, s32 size) { return (u8 *)memcpy(dest, src, size) + size; }
+
+extern s8 *D_80097140[];
+s32 func_8004D43C(s32 arg0, s32 arg1)
+{
+  s8 *base = D_80097140[arg0];
+  s32 result = -1;
+  s8 *p = base;
+  if ((*p) != 0)
+  {
+    do
+    {
+      if (arg1 == (*p))
+      {
+        result = p - base;
+      }
+      p++;
+    }
+    while ((*p) != 0);
+  }
+  return result;
+}
+
+extern s16 D_8009712C[];
+void func_8004D488(s32 x, s32 y, u8* text) {
+    s32 width = D_8009712C[D_80128080.index];
+    u32 character = *text;
+    u8* cursor = text + 1;
+    s32 glyph;
+    u32 nextCharacter;
+    if (character != 0) {
+        do {
+            glyph = func_8004D43C(D_80128080.index, character);
+            if (glyph >= 0) {
+                GfxRect_DrawTextured((s16)x, (s16)y, (s16)width,
+                              *(s16*)(D_80128080.texture + 2),
+                              (width * glyph) << 5, 0, 0x400, 0x400, 0);
+            }
+            nextCharacter = *cursor;
+            x += width;
+            if (nextCharacter != 0) {
+                x += D_80128080.spacing;
+            }
+            character = nextCharacter;
+            cursor++;
+        } while (character != 0);
+    }
+}
+
+s32 func_8004D570(s32 arg0, s32 arg1, u8 *arg2) {
+    s32 result = 0;
+    s32 width = D_8009712C[arg0];
+    u8 value = *arg2;
+    u8 *cursor = arg2 + 1;
+    while (value != 0) {
+        value = *cursor++;
+        result += width + arg1;
+    }
+    if (result != 0) {
+        result -= arg1;
+    }
+    return result;
+}
+
+extern void func_8004D488(s32, s32, u8*);
+void func_8004D5B8(s32 x, s32 y, s32 alignment, const char* format, ...) {
+    char text[256];
+    va_list args;
+    s32 length;
+    if (D_80128080.index >= 0) {
+        va_start(args, format);
+        length = _Printf(func_8004D418, text, format, args);
+        va_end(args);
+        if (length > 0) {
+            text[length] = 0;
+            switch (alignment) {
+            case 1:
+                x -= func_8004D570(D_80128080.index, D_80128080.spacing, (u8*)text) / 2;
+                break;
+            case 2:
+                x -= func_8004D570(D_80128080.index, D_80128080.spacing, (u8*)text);
+                break;
+            }
+            func_8004D488(x, y, (u8*)text);
+        }
+    }
+}
+
+// PORT: func_8004C3EC is declared in port_types.h
+void *func_8004D690(s32 value) { void *result = NULL; ResourceManager *ptr = D_80097120; if (ptr != NULL && ptr->archives[RM_IMAGES] != NULL) result = func_8004C3EC(ptr->archives[RM_IMAGES], value, 1); return result; } // PORT: host pointers
+
+// PORT: func_8004C468 is declared in port_types.h
+s32 func_8004D6D8(s32 value) { s32 result = 0; ResourceManager *ptr = D_80097120; if (ptr != NULL && ptr->archives[RM_IMAGES] != NULL) result = func_8004C468(ptr->archives[RM_IMAGES], value); return result; } // PORT
+
+extern void func_80003F74(u8*, u8*, u8*, s32);
+u8* func_8004D720(u8* destination, s32 id, s32 alternate, s32 variant) {
+    u8* result = NULL;
+    u8* normalArchive = D_80097120->archives[RM_ICONS]; // PORT: typed (were raw offsets)
+    u8* alternateArchive = D_80097120->archives[RM_ICONS_ALT];
+    u8* specialArchive = D_80097120->archives[RM_ICONS_SPECIAL];
+    u8* entry;
+    u8* start;
+    u8* end;
+    if (normalArchive != NULL && alternateArchive != NULL && specialArchive != NULL) {
+        if (id > 0 && id < 0x118) {
+            if (id == 0xEB) {
+                entry = specialArchive + (u32)variant * 0x10;
+                start = (u8*)(uintptr_t)(*(u32*)(specialArchive + 4) + *(u32*)(entry + 0x10)); // PORT: ROM offsets
+                end = *(u32*)(entry + 0x14) + start;
+            } else if (alternate != 0) {
+                entry = alternateArchive + (u32)id * 0x10;
+                start = (u8*)(uintptr_t)(*(u32*)(alternateArchive + 4) + *(u32*)entry); // PORT: ROM offsets
+                end = *(u32*)(entry + 4) + start;
+            } else {
+                entry = normalArchive + (u32)id * 0x10;
+                start = (u8*)(uintptr_t)(*(u32*)(normalArchive + 4) + *(u32*)entry); // PORT: ROM offsets
+                end = *(u32*)(entry + 4) + start;
+            }
+            func_80003F74(destination, start, end, 0);
+            result = destination;
+        }
+    }
+    return result;
+}
+
+typedef ColorAdjustment S1_arg1_func_80010CA8;
+void PokeIcon_AdjustImageColors(u16* arg0, s32 a1, S1_arg1_func_80010CA8 arg2) {
+    s32 cond;
+    s32 arg1 = a1;
+
+    if (!arg0) {}
+
+    arg1 *= 2;
+    osInvalDCache(arg0, arg1);
+
+    cond = arg1 >= 2;
+    arg1 -= 2;
+    // clang-format off
+    while (cond != 0) {
+        *arg0 = Color_AdjustRGB5551(*arg0, arg2);        cond = arg1 >= 2;        arg1 -= 2;
+        arg0++;
+    }
+    // clang-format on
+}
+
+typedef union ResourceIconTint {
+    S1_arg1_func_80010CA8 tint;
+    Result_8004B9E0 result;
+} ResourceIconTint;
+extern S1_arg1_func_80010CA8 func_8003F5AC(u8*);
+extern s32 func_8003F954(u16);
+typedef struct ResourceIconWork {
+    s32 mode;
+    ResourceIconTint color;
+    s32 variant;
+} ResourceIconWork;
+u8* func_8004D878(u8* destination, s32 id, u8* mon) {
+    u8* result = NULL;
+    ResourceIconWork* selected;
+    ResourceIconWork work;
+    u8* record;
+    work.variant = 0;
+    if (D_80097120 != 0) {
+        if (mon == NULL) {
+            result = func_8004D720(destination, id, 0, 0);
+        } else {
+            work.color.tint = func_8003F5AC(mon);
+            work.mode = 0;
+            id = Pokemon_GetDisplaySpecies(mon);
+            if (id == 0xEB) {
+                work.variant = func_8003F954(((unk_func_8004D878 *)mon)->unk_16);
+            }
+            if (func_8006456C(((unk_func_8004D878 *)mon)->unk_16) != 0) {
+                work.mode = func_8004B98C(id);
+                switch (work.mode) {
+                case 1:
+                    work.color.tint.raw = 0;
+                    break;
+                case 2:
+                    work.color.result = func_8004B9E0(id);
+                    break;
+                }
+            }
+            selected = &work;
+            record = mon;
+            result = func_8004D720(destination, Pokemon_GetDisplaySpecies(record), selected->mode == 1, selected->variant);
+            if (result != NULL && selected->color.tint.raw != 0) {
+                PokeIcon_AdjustImageColors((u16*)destination, 0x640, selected->color.tint);
+            }
+        }
+    }
+    return result;
+}
+
+void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4) {
+    s32 var_v0;
+
+    var_v0 = arg0;
+    if (arg2 != NULL) {
+        switch (arg3) {
+        case 1:
+            var_v0 = arg0 - 0x14;
+            break;
+        case 2:
+            var_v0 = arg0 - 0x28;
+            break;
+        }
+        Gfx_DrawTextureRgba16((s16)var_v0, (s16)arg1, 0x28, 0x28, arg2, 0x28, arg4);
+    }
+}
+
+#include "4EE50.h"
+// PORT: the validators read the UI script command big-endian (UI_CMD_*)
+extern s32 func_8004C8C0(u16); extern void *func_8004DD1C(s32);
+// Checks that the four border images of a panel command (0x11) are loaded.
+s32 func_8004DA18(void *arg0) {
+    s32 var_s0;
+
+    var_s0 = 1;
+    if (func_8004C8C0(UI_CMD_U16(arg0, 0x18)) == 0) {
+        var_s0 = 0;
+    }
+    if (func_8004C8C0(UI_CMD_U16(arg0, 0x1C)) == 0) {
+        var_s0 = 0;
+    }
+    if (func_8004C8C0(UI_CMD_U16(arg0, 0x20)) == 0) {
+        var_s0 = 0;
+    }
+    if (func_8004C8C0(UI_CMD_U16(arg0, 0x24)) == 0) {
+        var_s0 = 0;
+    }
+    return var_s0;
+}
+
+// Checks the image of an image command (0x12).
+s32 func_8004DA8C(u8 *arg0) {
+    s32 result = 1;
+    if (arg0[0x15] == 0) {
+        if (func_8004C8C0(UI_CMD_U16(arg0, 0x10)) == 0) result = 0;
+    } else if (func_8004DD1C(UI_CMD_U16(arg0, 0x12)) == NULL) {
+        result = 0;
+    }
+    return result;
+}
+
+extern s32 func_8004EB1C(s32);
+
+s32 func_8004DAF0(void *arg0, s32 *arg1) {
+    struct {
+        s32 unused;
+        s32 value;
+    } result;
+    s32 flags;
+
+    result.value = 1;
+    flags = func_8004EB1C(UI_CMD_S32(arg0, 0x10));
+    if (func_8004C4B0(UI_CMD_U16(arg0, 0x20)) == 0) {
+        result.value = 0;
+    }
+    if (arg1 != NULL) {
+        *arg1 |= flags;
+    }
+    return result.value;
+}
+
+s32 func_8004DB5C(u8* cursor, s32* errors) {
+    s32 result = 1;
+    u8* scan = cursor;
+    u16 kind;
+    if (errors != NULL) {
+        *errors = 0;
+    }
+    kind = func_8004EB38((u16*)cursor);
+    if (kind != 0) {
+        do {
+            switch (kind) {
+            case 0x11:
+                if (func_8004DA18(scan) == 0 && result != 0) {
+                    result = 0;
+                }
+                break;
+            case 0x12:
+                if (func_8004DA8C(scan) == 0 && result != 0) {
+                    result = 0;
+                }
+                break;
+            case 0x13:
+                if (func_8004DAF0(scan, errors) == 0 && result != 0) {
+                    result = 0;
+                }
+                break;
+            }
+            scan += func_8004EB40((u16*)scan);
+            kind = func_8004EB38((u16*)scan);
+        } while (kind != 0);
+    }
+    return result;
+}
+
+// PORT: the resource manager's archives typed (were raw offsets 0x1C, 0x20 and 0x24, archives 6..8), and the files
+// returned as pointers (were s32)
+void *func_8004DC6C(s32 arg0) {
+    void *var_v1 = NULL;
+    if (D_80097120 != NULL && D_80097120->archives[6] != NULL) {
+        var_v1 = func_8004C3EC(D_80097120->archives[6], arg0, 1);
+    }
+    return var_v1;
+}
+
+s32 func_8004DCB4(s32 arg0) {
+    s32 var_v1 = 0;
+    if (D_80097120 != NULL && D_80097120->archives[6] != NULL) {
+        var_v1 = func_8004C468(D_80097120->archives[6], arg0);
+    }
+    return var_v1;
+}
+
+void func_8004DCFC(u8* cursor, s32* errors) {
+    func_8004DB5C(cursor, errors);
+}
+
+void *func_8004DD1C(s32 arg0) {
+    void *var_v1 = NULL;
+    if (D_80097120 != NULL && D_80097120->archives[7] != NULL) {
+        var_v1 = func_8004C3EC(D_80097120->archives[7], arg0, 1);
+    }
+    return var_v1;
+}
+
+s32 func_8004DD64(s32 arg0) {
+    s32 var_v1 = 0;
+    if (D_80097120 != NULL && D_80097120->archives[7] != NULL) {
+        var_v1 = func_8004C468(D_80097120->archives[7], arg0);
+    }
+    return var_v1;
+}
+
+void *func_8004DDAC(s32 arg0) {
+    void *var_v1 = NULL;
+    if (D_80097120 != NULL && D_80097120->archives[7] != NULL) {
+        var_v1 = func_8004C3B0(D_80097120->archives[7], arg0);
+    }
+    return var_v1;
+}
+
+void *func_8004DDF4(s32 arg0) {
+    void *var_v1 = NULL;
+    if (D_80097120 != NULL && D_80097120->archives[8] != NULL) {
+        var_v1 = func_8004C3EC(D_80097120->archives[8], arg0, 0);
+    }
+    return var_v1;
+}
+
+// PORT: func_80004B78 is declared in port_types.h
+void *func_8004DE3C(void *arg0, s32 arg1) { // PORT: arg0 is a pool state (was s32)
+    void *var_v1 = NULL;
+    if (D_80097120 != NULL && D_80097120->archives[8] != NULL) {
+        var_v1 = func_80004B78(arg0, D_80097120->archives[8], arg1);
+    }
+    return var_v1;
+}
+
+// PORT: func_8004C3B0 is declared in port_types.h
+typedef struct HandlerResult_DE84D { u8 pad[8]; s32 *table; } HandlerResult_DE84D;
+s32 func_8004DE84(s32 arg0, s32 arg1) {
+    s32 var_v1;
+    s32 temp_a0;
+    s32 temp_v0;
+    var_v1 = 0;
+    if (D_80097120 != 0) {
+        temp_a0 = ((unk_D_80097120 *)D_80097120)->unk_24;
+        if (temp_a0 != 0) {
+            temp_v0 = func_8004C3B0(temp_a0, arg0);
+            if (temp_v0 != 0) {
+                var_v1 = ((HandlerResult_DE84D *(*)(s32, s32))(u32)temp_v0)(0, 0)->table[arg1];
+            }
+        }
+    }
+    return var_v1;
+}
+
+void func_8004DEF8(s32 arg0) {
+    func_8004DE84(arg0, 0);
+}
+
+extern u8* func_8004DF38(s32, s32, s32);
+s32 WidgetTree_RunMessagePanelSilent(s32 arg0, s32 arg1) {
+    return (s32)func_8004DF38(arg0, arg1, 0);
+}
+
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
+u8* func_8004DF38(s32 pool, s32 id, s32 index) {
+    u8* result = NULL;
+    HandlerResult_DE84D* descriptor;
+    s32 archive;
+    s32 callback;
+    s32 entry;
+
+    entry = func_8004DE84(id, index);
+    if (entry != 0) {
+        archive = ((unk_D_80097120 *)D_80097120)->unk_24;
+        result = process_geo_layout(pool, (void*)(u32)entry);
+        if (result != NULL) {
+            callback = func_8004C3B0(archive, id);
+            descriptor = ((HandlerResult_DE84D* (*)(s32,s32))(u32)callback)(0, 0);
+            ((unk_func_8004DF38 *)result)->unk_2C = callback;
+            if (index < ((u8*)descriptor)[3]) {
+                descriptor->table[index] = (s32)result;
+            }
+        }
+    }
+    return result;
+}
+
+typedef ColorAdjustment Func8004DFECArg;
+extern void *func_8004E018(s32 arg0, s32 arg1, s32 arg2, Func8004DFECArg arg3);
+void *func_8004DFEC(s32 arg0, s32 arg1, Func8004DFECArg arg2) {
+    return func_8004E018(arg0, arg1, 0, arg2);
+}
+
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
+extern void Model_AdjustTextureColors(u8*, Func8004DFECArg);
+void* func_8004E018(s32 pool, s32 id, s32 index, Func8004DFECArg tint) {
+    s32 entry;
+    u8* result = NULL;
+    s32 archive;
+    s32 callback;
+    HandlerResult_DE84D* descriptor;
+    entry = func_8004DE84(id, index);
+    if (entry != 0) {
+        archive = ((unk_D_80097120 *)D_80097120)->unk_24;
+        result = process_geo_layout(pool, (void*)(u32)entry);
+        if (result != NULL) {
+            callback = func_8004C3B0(archive, id);
+            descriptor = ((HandlerResult_DE84D* (*)(s32,s32))(u32)callback)(0, 0);
+            ((unk_func_8004DF38 *)result)->unk_2C = callback;
+            if (tint.raw != 0) {
+                Model_AdjustTextureColors(result, tint);
+            }
+            if (index < ((u8*)descriptor)[3]) {
+                descriptor->table[index] = (s32)result;
+            }
+        }
+    }
+    return result;
+}
+
+u8* func_8004E0F0(u8* destination, s32 id, s32 index) {
+    s32 allocated = 0;
+    s32 loaded = 0;
+    u32 archiveAddress;
+    s32 lookup;
+    u8* chunk;
+    u8* end;
+    unk_func_8004C7A0* header;
+    if (D_80097120 != 0) {
+        lookup = ((unk_D_80097120 *)D_80097120)->unk_28;
+        if (lookup != 0) {
+            archiveAddress = (u32)lookup;
+            lookup = (u32)id;
+            if (destination == NULL) {
+                destination = (u8*)(u32)main_pool_alloc(0x2008, 0);
+                allocated = 1;
+            }
+            if (destination != NULL && id >= 0 && (u32)lookup < ((unk_func_8004C3B0 *)archiveAddress)->unk_0C) {
+                chunk = (u8*)(u32)((s32)((unk_func_8004C3B0 *)archiveAddress)->unk_10[(u32)id].unk_00 + *(s32*)((u8*)(u32)archiveAddress + 4));
+                header = (unk_func_8004C7A0*)(u32)main_pool_alloc(0x10, 1);
+                if (header != NULL) {
+                    end = chunk + 0x10;
+                    func_80003F74((u8*)header, chunk, end, 0);
+                    if (index >= 0 && index < (s32)header->unk_00) {
+                        u8* start = (s32)header->unk_04[index] + chunk - 8;
+                        end = start;
+                        end = end + 0x2008;
+                        func_80003F74(destination, start, end, 0);
+                        loaded = 1;
+                    }
+                    main_pool_try_free((s32)header);
+                }
+            }
+            if (loaded == 0) {
+                if (allocated != 0) {
+                    main_pool_try_free((s32)destination);
+                }
+                destination = NULL;
+            }
+        }
+    }
+    return destination;
+}

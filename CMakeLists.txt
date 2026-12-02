@@ -1,0 +1,256 @@
+cmake_minimum_required(VERSION 3.20 FATAL_ERROR)
+project(Diaulos VERSION 0.0.1 LANGUAGES C CXX ASM)
+# Diaulos: a PC port of Pokemon Stadium 2 (USA) on libultraship. The game code is the pokestadiumgs decomp, vendored
+# in game/ (game/UPSTREAM.md); the port layer is src/port/, derived from Plethron (Stadium Zero) and Stadion
+# (Stadium 1). The ROM is read at runtime; nothing taken from it is part of the build.
+set(PORT_VERSION "${PROJECT_VERSION}" CACHE STRING "Version of this build")
+if(NOT PORT_VERSION)
+  set(PORT_VERSION "${PROJECT_VERSION}")
+endif()
+# Redact builder paths in every build, including ordinary local and CI builds.
+include(cmake/BuildPaths.cmake)
+
+if(APPLE)
+  enable_language(OBJCXX)
+endif()
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_OSX_DEPLOYMENT_TARGET "13.0" CACHE STRING "")
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+# Windows: the static C runtime, as libultraship and the vcpkg x64-windows-static libraries use
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
+# Compiler driver: clang/AppleClang (macOS, Linux) or clang-cl (Windows). The flags below are spelled for the driver.
+if(CMAKE_C_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC")
+  set(PORT_FORCE_INCLUDE "/FI")
+  set(PORT_DEBUG_INFO /Z7)
+  set(PORT_NO_WARNINGS /w)
+  set(PORT_ALL_WARNINGS /W4)
+  set(PORT_UNSIGNED_CHAR /J)
+  set(PORT_NO_BUILTIN /clang:-fno-builtin)
+  set(PORT_GNU_BITFIELDS /clang:-mno-ms-bitfields)
+else()
+  set(PORT_FORCE_INCLUDE "-include")
+  set(PORT_DEBUG_INFO -g)
+  set(PORT_NO_WARNINGS -w)
+  set(PORT_ALL_WARNINGS -Wall -Wextra)
+  set(PORT_UNSIGNED_CHAR -funsigned-char)
+  set(PORT_NO_BUILTIN -fno-builtin)
+  set(PORT_GNU_BITFIELDS -mno-ms-bitfields)
+endif()
+# The game code uses the GCC bitfield layout on every host (Windows targets default to the Microsoft one).
+if(NOT WIN32)
+  set(PORT_GNU_BITFIELDS "")
+endif()
+
+set(GBI_UCODE F3DEX_GBI_2 CACHE STRING "" FORCE)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  # fmt 10.1 (distro spdlog) + clang 20: FMT_STRING's consteval check fails to compile; plain constexpr is enough
+  add_compile_definitions(FMT_CONSTEVAL=)
+endif()
+add_subdirectory(libultraship ${CMAKE_BINARY_DIR}/libultraship)
+# hippodrome-utils (submodule): the team's enhancement library shared by the ports
+add_subdirectory(hippodrome-utils ${CMAKE_BINARY_DIR}/hippodrome-utils)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+
+set(PORT_MAIN_SOURCES
+  src/port/main.cpp
+  src/port/Engine.cpp
+  src/port/pacing.cpp
+  src/port/interp.cpp
+  src/port/rom_check.cpp
+  src/port/shader_warmup.cpp
+  src/port/stubs.c
+  src/port/port_platform.c
+  src/port/app_file.cpp
+  src/port/save_file.cpp
+  # data the decomp keeps in assembly: host storage for it, filled from the ROM at runtime (tools/lift/gen_lift.py,
+  # src/port/data_lift.c). Compiled without the game headers: the storage is plain bytes.
+  src/port/data_lift.c
+  src/port/generated/lift_data.c
+  src/port/generated/abs_syms.S
+)
+add_executable(diaulos ${PORT_MAIN_SOURCES})
+target_include_directories(diaulos PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/port
+  ${CMAKE_CURRENT_SOURCE_DIR}/libultraship/include
+  ${CMAKE_CURRENT_SOURCE_DIR}/libultraship/include/libultraship)
+target_compile_definitions(diaulos PRIVATE F3DEX_GBI_2)
+target_link_libraries(diaulos PRIVATE libultraship hippodrome::utils)
+# the decomp's alias names (tools/lift/gen_lift.py, src/port/generated/lift_aliases.ld)
+if(NOT APPLE AND NOT WIN32 )
+  target_link_options(diaulos PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/lift_aliases.ld)
+  set_property(TARGET diaulos APPEND PROPERTY LINK_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/lift_aliases.ld)
+endif()
+if(WIN32 AND NOT MSVC)
+  # MinGW: ld.lld's COFF driver takes no linker script, so the same aliases are generated as weak externals and as
+  # .set lines next to the lifted storage (tools/gen_coff_aliases.py); the wrapper replaces lift_data.c
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  set(PORT_COFF_ALIASES_S ${CMAKE_BINARY_DIR}/generated/lift_aliases_coff.S)
+  set(PORT_COFF_LIFT_DATA ${CMAKE_BINARY_DIR}/generated/lift_data_coff.c)
+  execute_process(COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_coff_aliases.py
+      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/lift_aliases.ld
+      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/lift_data.c ${PORT_COFF_ALIASES_S} ${PORT_COFF_LIFT_DATA}
+      RESULT_VARIABLE PORT_COFF_ALIASES_RESULT)
+  if(NOT PORT_COFF_ALIASES_RESULT EQUAL 0)
+    message(FATAL_ERROR "Could not generate the MinGW alias sources")
+  endif()
+  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_coff_aliases.py
+      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/lift_aliases.ld
+      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/lift_data.c)
+  get_target_property(PORT_MAIN_TARGET_SOURCES diaulos SOURCES)
+  list(REMOVE_ITEM PORT_MAIN_TARGET_SOURCES src/port/generated/lift_data.c)
+  set_property(TARGET diaulos PROPERTY SOURCES ${PORT_MAIN_TARGET_SOURCES} ${PORT_COFF_LIFT_DATA} ${PORT_COFF_ALIASES_S})
+endif()
+if(APPLE)
+  # macOS: Apple's linker reads no GNU linker scripts either, so the plain aliases go to an -alias_list file and the
+  # aliases into lifted storage are .set lines next to it (tools/gen_macho_aliases.py); the wrapper replaces
+  # lift_data.c
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  set(PORT_MACHO_ALIAS_LIST ${CMAKE_BINARY_DIR}/generated/lift_aliases_macho.txt)
+  set(PORT_MACHO_LIFT_DATA ${CMAKE_BINARY_DIR}/generated/lift_data_macho.c)
+  execute_process(COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_macho_aliases.py
+      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/lift_aliases.ld
+      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/lift_data.c ${PORT_MACHO_ALIAS_LIST} ${PORT_MACHO_LIFT_DATA}
+      RESULT_VARIABLE PORT_MACHO_ALIASES_RESULT)
+  if(NOT PORT_MACHO_ALIASES_RESULT EQUAL 0)
+    message(FATAL_ERROR "Could not generate the macOS alias list")
+  endif()
+  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_macho_aliases.py
+      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/lift_aliases.ld
+      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/lift_data.c)
+  get_target_property(PORT_MAIN_TARGET_SOURCES diaulos SOURCES)
+  list(REMOVE_ITEM PORT_MAIN_TARGET_SOURCES src/port/generated/lift_data.c)
+  set_property(TARGET diaulos PROPERTY SOURCES ${PORT_MAIN_TARGET_SOURCES} ${PORT_MACHO_LIFT_DATA})
+  # Apple's clang makes the storage common symbols by default, and an assembler .set cannot point into a common
+  # symbol (the aliases would stay undefined): give the storage a real zero-fill section
+  set_source_files_properties(${PORT_MACHO_LIFT_DATA} PROPERTIES COMPILE_OPTIONS -fno-common)
+  target_link_options(diaulos PRIVATE "LINKER:-alias_list,${PORT_MACHO_ALIAS_LIST}"
+      # libultraship's optional hooks (weak references, null when undefined); Apple's linker wants them named
+      "LINKER:-U,_Port_DlBufferBase" "LINKER:-U,_Port_DlBufferWhere" "LINKER:-U,_Port_DlBufferActive")
+  set_property(TARGET diaulos APPEND PROPERTY LINK_DEPENDS ${PORT_MACHO_ALIAS_LIST})
+endif()
+if(APPLE)
+  target_sources(diaulos PRIVATE src/port/pacing_mac.mm)
+  target_link_libraries(diaulos PRIVATE "-framework CoreVideo" "-framework QuartzCore" "-framework Metal")
+endif()
+
+# ---------------------------------------------------------------------------------------------
+# Game code: the decompiled Pokemon Stadium 2 (USA) sources, compiled for the host.
+# Flags mirror tools/compile_flags.txt (used by tools/syntax_check.sh).
+# ---------------------------------------------------------------------------------------------
+file(GLOB_RECURSE PORT_GAME_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/game/src/*.c)
+# of the decomp's libultra sources, only the ones listed are compiled; libultraship and src/port provide the rest
+file(STRINGS cmake/ultralib_sources.txt PORT_ULTRALIB_SOURCES REGEX "^[^#]")
+list(TRANSFORM PORT_ULTRALIB_SOURCES PREPEND ${CMAKE_CURRENT_SOURCE_DIR}/game/lib/ultralib/src/)
+list(APPEND PORT_GAME_SOURCES ${PORT_ULTRALIB_SOURCES})
+# tables generated from the decomp's link map (tools/gen_func_table.py, tools/gen_fragment_entries.py) and the C
+# versions of the functions the decomp still has in assembly; compiled with the game code but kept in the port, so
+# game/ holds only decomp code
+list(APPEND PORT_GAME_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/port_func_table.c
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/port_fragment_entries.c
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/port/game_asm.c)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/cmake/ultralib_sources.txt)
+# Game-code diagnostics: -Wall -Wextra without -Werror, minus the warnings decompiled code produces by design.
+set(PORT_GAME_WARNINGS
+  ${PORT_ALL_WARNINGS} -Wno-error
+  -Wno-unused-parameter -Wno-unused-function -Wno-unused-variable -Wno-unused-but-set-variable
+  -Wno-missing-field-initializers -Wno-missing-braces -Wno-parentheses -Wno-sign-compare
+  -Wno-int-conversion -Wno-incompatible-function-pointer-types -Wno-incompatible-pointer-types
+  -Wno-unknown-warning-option -Wno-return-mismatch -Wno-return-type -Wno-implicit-int
+  -Werror=implicit-function-declaration)
+set_source_files_properties(${PORT_ULTRALIB_SOURCES} PROPERTIES COMPILE_OPTIONS ${PORT_NO_WARNINGS})
+add_library(diaulos_game STATIC ${PORT_GAME_SOURCES})
+if(WIN32)
+  target_compile_definitions(diaulos_game PRIVATE NOGDI)
+endif()
+# Type-safety ratchet: files in cmake/strict_sources.txt keep the 64-bit pointer/integer mismatch groups as errors.
+set(PORT_STRICT_WARNINGS int-conversion incompatible-pointer-types incompatible-function-pointer-types
+    pointer-to-int-cast int-to-pointer-cast return-type shorten-64-to-32)
+list(TRANSFORM PORT_STRICT_WARNINGS PREPEND -Werror=)
+file(STRINGS cmake/strict_sources.txt PORT_STRICT_SOURCES REGEX "^[^#]")
+if(PORT_STRICT_SOURCES)
+  list(TRANSFORM PORT_STRICT_SOURCES PREPEND ${CMAKE_CURRENT_SOURCE_DIR}/)
+  set_property(SOURCE ${PORT_STRICT_SOURCES} APPEND PROPERTY COMPILE_OPTIONS ${PORT_STRICT_WARNINGS})
+endif()
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/cmake/strict_sources.txt)
+set_target_properties(diaulos_game PROPERTIES C_STANDARD 11 C_EXTENSIONS ON)
+target_link_libraries(diaulos_game PRIVATE hippodrome::utils)
+target_include_directories(diaulos_game PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/port # DiaulosPort.h: the game/port boundary
+  ${CMAKE_CURRENT_SOURCE_DIR}/hippodrome-utils/include
+  ${CMAKE_CURRENT_SOURCE_DIR}/game
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/port/sdk
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/port/sdk/PR
+  ${CMAKE_CURRENT_SOURCE_DIR}/game/include
+  ${CMAKE_CURRENT_SOURCE_DIR}/game/src
+  ${CMAKE_CURRENT_SOURCE_DIR}/libultraship/include
+  ${CMAKE_CURRENT_SOURCE_DIR}/libultraship/include/libultraship
+  ${CMAKE_CURRENT_SOURCE_DIR}/game/lib/ultralib/include
+  ${CMAKE_CURRENT_SOURCE_DIR}/game/lib/ultralib)
+target_compile_definitions(diaulos_game PRIVATE
+  LANGUAGE_C _LANGUAGE_C F3DEX_GBI_2 NDEBUG _FINALROM N_MICRO NON_MATCHING AVOID_UB
+  BUILD_VERSION=VERSION_I_P VERSION_US=1
+  PORT_STATIC_FRAGMENTS)
+target_compile_options(diaulos_game PRIVATE
+  ${PORT_DEBUG_INFO} ${PORT_NO_BUILTIN} ${PORT_UNSIGNED_CHAR} ${PORT_GNU_BITFIELDS} ${PORT_GAME_WARNINGS}
+  # keep a symbol per static array: arm64 global merging folds them into _MergedGlobals
+  $<$<AND:$<C_COMPILER_ID:Clang,AppleClang>,$<STREQUAL:${CMAKE_SYSTEM_PROCESSOR},arm64>>:-mno-global-merge>
+  $<$<AND:$<C_COMPILER_ID:Clang,AppleClang>,$<STREQUAL:${CMAKE_SYSTEM_PROCESSOR},aarch64>>:-mno-global-merge>
+  ${PORT_FORCE_INCLUDE}${CMAKE_CURRENT_SOURCE_DIR}/src/port/sdk/port_compat.h)
+
+# libultra runtime for the game (threads, message queues, devices). This target sees the game's SDK shim
+# headers (src/port/sdk/ultra64.h etc.); the LUS-facing code in the executable must not, because libultraship
+# headers include <ultra64.h> themselves.
+add_library(port_os STATIC src/port/os_thread.cpp src/port/os_devices.cpp src/port/audio_out.cpp
+  src/port/sound_settings.cpp src/port/audio_hle.cpp src/port/jpeg_task.cpp src/port/gfx_translate.cpp)
+target_include_directories(port_os PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/port
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/port/sdk
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/port/sdk/PR
+  ${CMAKE_CURRENT_SOURCE_DIR}/game/include
+  ${CMAKE_CURRENT_SOURCE_DIR}/game
+  ${CMAKE_CURRENT_SOURCE_DIR}/game/lib/ultralib/include
+  ${CMAKE_CURRENT_SOURCE_DIR}/libultraship/include
+  ${CMAKE_CURRENT_SOURCE_DIR}/libultraship/include/libultraship)
+set(PORT_BUILD_DESCRIPTION "${PORT_VERSION} (${CMAKE_SYSTEM_NAME}/${CMAKE_SYSTEM_PROCESSOR}, ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION})")
+target_compile_definitions(diaulos PRIVATE PORT_BUILD_VERSION="${PORT_BUILD_DESCRIPTION}")
+target_compile_definitions(port_os PRIVATE LANGUAGE_C _LANGUAGE_C F3DEX_GBI_2 NDEBUG _FINALROM N_MICRO VERSION_US=1 BUILD_VERSION=VERSION_I_P)
+target_compile_options(port_os PRIVATE ${PORT_DEBUG_INFO} ${PORT_FORCE_INCLUDE}${CMAKE_CURRENT_SOURCE_DIR}/src/port/sdk/port_compat.h
+  ${PORT_ALL_WARNINGS} -Wno-error)
+find_path(PORT_SDL3_INCLUDE SDL3/SDL.h HINTS /opt/homebrew/include /usr/local/include)
+set_source_files_properties(src/port/audio_out.cpp PROPERTIES INCLUDE_DIRECTORIES "${PORT_SDL3_INCLUDE}")
+target_link_libraries(diaulos PRIVATE port_os diaulos_game port_os)
+if(WIN32)
+  target_link_libraries(diaulos PRIVATE winmm) # timeBeginPeriod (pacing.cpp)
+endif()
+if(WIN32 AND NOT MSVC) # mingw (gcc or clang)
+  target_link_libraries(diaulos PRIVATE d3dcompiler dwmapi ksuser dbghelp)
+  target_link_options(diaulos PRIVATE -static)
+endif()
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  # lld resolves symbols across the static libraries in any order
+  target_link_options(diaulos PRIVATE -fuse-ld=lld -Wl,--error-limit=0)
+endif()
+
+# Runtime resources (shaders, the shader warm-up lists) packed into diaulos.o2r and built into the executable as a
+# C array (tools/make_o2r.py --c).
+file(GLOB_RECURSE PORT_O2R_INPUTS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/libultraship/src/fast/shaders/*)
+add_custom_command(
+  OUTPUT ${CMAKE_BINARY_DIR}/generated/diaulos_o2r.c
+  COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_CURRENT_SOURCE_DIR}/tools/make_o2r.py
+          ${CMAKE_BINARY_DIR}/generated/diaulos.o2r --c ${CMAKE_BINARY_DIR}/generated/diaulos_o2r.c
+  DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/tools/make_o2r.py ${CMAKE_CURRENT_SOURCE_DIR}/src/port/shader_warmup.txt
+          ${CMAKE_CURRENT_SOURCE_DIR}/src/port/vulkan_pipeline_warmup.txt ${PORT_O2R_INPUTS}
+  COMMENT "Packing diaulos.o2r")
+target_sources(diaulos PRIVATE ${CMAKE_BINARY_DIR}/generated/diaulos_o2r.c)
+
+# Debug aid: cmake -DPORT_ASAN=ON builds the game code and the port layer with AddressSanitizer.
+option(PORT_ASAN "Build game code with AddressSanitizer" OFF)
+if(PORT_ASAN)
+  foreach(t diaulos_game port_os)
+    target_compile_options(${t} PRIVATE -fsanitize=address -fno-omit-frame-pointer)
+  endforeach()
+  target_link_options(diaulos PRIVATE -fsanitize=address)
+endif()

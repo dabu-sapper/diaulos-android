@@ -1,0 +1,155 @@
+/* PORT: host types for N64 records that several files share and that hold pointers. The decomp spells them as
+ * byte offsets and s32 words, which only works with 32-bit pointers. */
+#ifndef PORT_TYPES_H
+#define PORT_TYPES_H
+
+#include <stdint.h>
+
+/* A frame for the display worker (game/src/dp_intro.c: Display_QueueFramebufferRequest) */
+typedef struct DisplayFrameRequest {
+    /* 0x0 */ u8 b[4];     // buffer mode, video mode A, video mode B, buffer index
+    /* 0x4 */ void *dl;    // display list (data_ptr of the task)
+    /* 0x8 */ u32 dlSize;
+    /* 0xC */ uintptr_t c; // frame id, or the framebuffer (struct FramebufferInfo *) in the crash-screen request
+} DisplayFrameRequest;
+
+/* The stage context (game/src/8470.c, StageContext_Allocate): 0x24 bytes on the N64, the images are pointers */
+typedef struct StageContextRecord {
+    /* 0x00 */ s16 width, height, left, right, top, bottom;
+    /* 0x0C */ s8 resolution, mode, imageCount, depthFlag, type;
+    /* 0x11 */ u8 fadeMode, duration, progress;
+    /* 0x14 */ u16 clearColor;
+    /* 0x16 */ s8 currentImage, status;
+    /* 0x18 */ void *images[3];
+} StageContextRecord;
+
+/* A request for the storage thread (game/src/7140.c): ROM, SRAM and flash transfers. 0x2C bytes on the N64. */
+typedef struct StorageRequest {
+    /* 0x00 */ u8 command; // 0xF0 ROM read, 0xF2/0xF3 SRAM read/write, 0xF4 ROM write, 0xF5/0xF6 flash read/write
+    /* 0x01 */ u8 pad01[0x1B];
+    /* 0x1C */ u32 devAddr;
+    /* 0x20 */ void *dramAddr;
+    /* 0x24 */ s32 size;
+    /* 0x28 */ OSMesgQueue *replyQueue;
+} StorageRequest;
+s32 Dma_QueueRomRead(s32 arg0, void *dram, uintptr_t devAddr, s32 size, OSMesgQueue *reply, s32 jam);
+s32 Storage_QueueRomWrite(void *dram, uintptr_t devAddr, s32 size, OSMesgQueue *reply, s32 jam);
+s32 Storage_QueueSramTransfer(s32 write, void *dram, uintptr_t devAddr, s32 size, OSMesgQueue *reply, s32 jam);
+s32 Storage_QueueFlashTransfer(s32 write, void *dram, s16 page, OSMesgQueue *reply, s32 jam);
+void *Util_Malloc(s32 size);
+void Util_Free(void *addr);
+
+/* game/src/8470.c and game/src/dp_intro.c */
+StageContextRecord *StageContext_Allocate(s8 resolution, s8 mode, s8 imageCount, s8 depthFlag, s8 type, s32 allocate);
+void func_80008514(void *context);
+void *func_80008494(void);
+void *StageContext_GetCurrentImage(void);
+void Display_QueueFramebufferRequest(void *request);
+void *func_800071A4(s32 fmt, s32 size, s32 width, s32 height, s32 side);
+
+/* src/port/stubs.c: whether the sound engine runs (PORT_AUDIO=1; off until it is ported) */
+int Port_AudioEnabled(void);
+void Port_SpinWait(void); // PORT: lets other threads run during a busy wait (src/port/os_devices.cpp)
+
+
+/* game/src/4420.c: ROM archives (a 0x10-byte header and 0x10-byte file entries) and the loaders */
+void *BinArchive_Open(void *romStart, void *romEnd, s32 mode, s32 noCache);
+void func_800049B8(void *archive);
+void *func_80004B4C(void *archive, s32 file_number);
+void *func_80004B78(void *poolState, void *archive, s32 file_number);
+void *BinArchive_GetCachedFile(void *archive, s32 file_number);
+u32 Port_PtrToHandle(void *p);
+void *Port_HandleToPtr(u32 h);
+void Port_FixPersHeader(void *h);
+void Port_FixPresJpegHeader(void *h);
+
+
+/* game/src/4CC20.c: the resource manager (text, textures, images, icons and model archives) */
+void *func_8004C09C(u16 flags);
+void *func_8004C3B0(void *archive, s32 file_number);
+void *func_8004C3EC(void *archive, s32 file_number, s32 useCache);
+s32 func_8004C468(void *archive, s32 file_number);
+void *func_8004C4A4(void);
+s32 func_8004C54C(s32 index, const void *string);
+void *func_8004C874(s32 file, s32 entry);
+void *func_8004C990(s32 file, s32 entry);
+void *func_8004D690(s32 file);
+
+
+/* src/port/os_devices.cpp: a big-endian word of the loaded ROM (for the game's direct cartridge reads) */
+u32 port_rom_read_u32(u32 off);
+
+
+/* game/src/57C0.c: the scheduler's task and client state (N64: D_800CD020 + 0xA08..0xA38, D_800CDA28..D_800CDA58) */
+typedef struct SchedState {
+    /* 0xA08 */ OSTime lastRetrace;           // D_800CDA28
+    /* 0xA10 */ struct S1_unk_D_800AA660 *clients; // D_800CDA30, linked through nextClient
+    /* 0xA14 */ void *running;                // D_800CDA34: the task on the RSP
+    /* 0xA18 */ void *audioTask;
+    /* 0xA1C */ void *gfxTask;
+    /* 0xA20 */ void *nextAudioTask;
+    /* 0xA24 */ void *nextGfxTask;
+    /* 0xA28 */ s32 unkA28;
+    /* 0xA2C */ s32 unkA2C;
+    /* 0xA30 */ s32 unkA30;
+    /* 0xA34 */ u32 retraceCount;             // D_800CDA34 + 0x20 (read by fragments 40 and 41)
+    /* 0xA38 */ s16 shutdownCounter;          // D_800CDA58: counts up after a pre-NMI
+} SchedState;
+extern SchedState gSched;
+
+
+/* game/src/78D0.c: the frame's display list buffers */
+Gfx *Gfx_AllocDisplayList(s32 size);
+void Gfx_GetDisplayListRange(void **start, s32 *size);
+
+s32 func_8004D150(s32 x, s32 y, void *texture, s32 align, s32 flags, s32 arg5);
+s32 func_8004D19C(s32 x, s32 y, void *texture, s32 align, s32 arg4);
+void func_8004D1C4(s32 x, s32 y, s32 w, s32 h, void *texture, s32 align, s32 arg6);
+
+/* game/src/4420.c: EEPROM block transfers (arg0 is the buffer) */
+s32 func_80003E84(u8 *buffer, s32 block, s32 count, s32 write);
+
+/* game/src/3FBE0.c, 3EA20.c, 41B60.c and 6DEC0.c: the model object and its scene load context are host pointers.
+ * The decomp passes both as s32 in most callers; the types are 229E0.h's S1_unk_D_86002F58_004_000 and
+ * SceneLoadContext. */
+struct S1_unk_D_86002F58_004_000;
+struct SceneLoadContext;
+void func_8003F018(struct S1_unk_D_86002F58_004_000 *arg0);
+void func_8003F03C(struct S1_unk_D_86002F58_004_000 *arg0, void *arg1);
+void func_8003F114(void *node, s16 animation, s16 model, void *data);
+void func_8003F1DC(void *arg0);
+void func_8003F454(void *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
+void func_8003F498(void *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
+void func_8003F4E8(void *arg0, u8 value);
+void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);
+void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
+void LabPC_OpenMessageDialog(void *arg0, s16 arg1, s16 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, s32 *arg9, s32 *arg10, void *arg11, void *arg12);
+s32 StageFade_StartFromOpaque(s32 duration);
+void BgStage_DrawFrame(void);
+s32 ModelAnim_SetResourceAnimation(struct SceneLoadContext *resource, u8 *object, s32 animation);
+s32 ModelAnim_SetEventTrack(void *arg0, s32 arg1);
+s16 ModelAnim_BindEventTrack(struct S1_unk_D_86002F58_004_000 *arg0, s16 arg1, uintptr_t arg2);
+void func_8006D430(void *arg0);
+void func_80041FA0(struct SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2);
+s32 func_80041FD0(struct SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3);
+s32 func_800421E0(struct SceneLoadContext *arg0, s32 arg1, void *arg2);
+s32 func_800422B4(struct SceneLoadContext *arg0, s32 arg1, u16 arg2, u16 arg3);
+s32 func_8004239C(struct SceneLoadContext *arg0, s32 arg1);
+s32 func_800427B8(struct SceneLoadContext *arg0);
+s32 func_80042808(struct SceneLoadContext *arg0);
+s32 func_80042858(struct SceneLoadContext *arg0);
+s32 func_800428A8(struct SceneLoadContext *arg0);
+s32 func_800428F8(struct SceneLoadContext *arg0);
+void PokeIcon_WaitBackgroundLoad(struct SceneLoadContext *arg0);
+void func_80042968(struct SceneLoadContext *arg0);
+void func_800429A0(struct SceneLoadContext *arg0);
+s32 func_80042A64(struct SceneLoadContext *arg0);
+u8 *func_800429D8(struct SceneLoadContext *arg0, s32 arg1);
+struct S1_BinArchive;
+struct S1_BinArchiveFile4420;
+void *Fragment_LoadResourceFromRomRange(void *pool, void *destination, u32 start, u32 end, u8 *buffer, s32 capacity);
+void *func_800413E8(void *arg0, void *arg1, struct S1_BinArchive *arg2, struct S1_BinArchiveFile4420 *arg3, u8 *arg4, s32 arg5);
+void *func_80041430(void *arg0, void *arg1, void *arg2, s32 arg3, u8 *arg4, s32 arg5);
+s32 Port_FragmentSlotOf(void *image, s32 fallback);
+
+#endif // PORT_TYPES_H
