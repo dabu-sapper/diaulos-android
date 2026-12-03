@@ -225,8 +225,6 @@ void func_87E0AF44(void *arg0) {
     }
 }
 
-extern s32 func_87F0E610(u8 *, u8 *);
-extern s32 func_87F0E630(u8 *, u8 *);
 extern s32 Audio_PlayDefaultSound(s32);
 /* PORT: func_87F0277C is declared in port_types.h */// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
 

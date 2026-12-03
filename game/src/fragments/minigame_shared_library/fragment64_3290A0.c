@@ -11,7 +11,6 @@
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 func_80001FF0(void);
 // PORT: func_8004C874 is declared in port_types.h
-s32 func_87F0E610(u8*, u8*);
 
 
 
@@ -344,7 +343,6 @@ extern void func_80055948(s32);
 
 extern void func_8005493C(u16 *);
 
-extern void func_87F0E390(u8 *, u8 *);
 
 extern void func_8004C4B0(s32);
 
@@ -386,7 +384,7 @@ func_80055948(3);
 func_8005493C(sp48);
 D_87F15B88 = arg1;
 *(s32 *)(arg1 + 40) = 0;
-func_87F0E390(arg1 + 44, arg2);
+func_87F0E390((MinigameInput *)(arg1 + 44), (u8 *)arg2); // TODO(port): this block is read at N64 offsets
 func_8004C4B0(68);
 *(s32 *)arg1 = func_8004DC6C(arg0);
 if (*(s32 *)arg1 != 0) {
@@ -667,7 +665,7 @@ s32 func_87F08208(u8 *arg0) {
     s32 result = 0;
     u32 flags;
 
-    flags = func_87F0E610(arg0 + 0x2C, func_80001FF0() * 2);
+    flags = func_87F0E610((MinigameInput *)(arg0 + 0x2C), func_80001FF0() * 2);
     if (flags & 0x1000) {
         result = 1;
     } else if (((*(u8 **)(arg0 + 0x30))[0x2180] == 0) &&

@@ -521,7 +521,7 @@ void func_87E013AC(void);
 s32 func_87E01424(s32 arg0, u8 *arg1);
 void func_87E015F4(Vec3f *arg0, s8 *arg1);
 u8 * func_87E0167C(void);
-u8 * func_87E016C8(void);
+MinigameInput *func_87E016C8(void);
 void *func_87E01800(s32 arg0);
 void func_87E01868(void);
 void func_87E01A5C(s32 arg0, s32 arg1);
@@ -942,7 +942,7 @@ typedef struct unk_D_87E1BA20 {
     /* 0x2E04 */ s32 unk_2E04;
     /* 0x2E08 */ MinigameSelectTracker unk_2E08; // func_87E13380
     /* 0x30F4 */ u8 unk_30F4[0x14];  // func_87F0DBE0
-    /* 0x3108 */ u8 unk_3108[0xC];   // func_87F0E390
+    /* 0x3108 */ MinigameInput unk_3108;   // func_87F0E390
     /* 0x3114 */ s32 unk_3114;
     /* 0x3118 */ u8 unk_3118[0x10];
 } unk_D_87E1BA20;

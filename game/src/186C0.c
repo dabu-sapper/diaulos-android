@@ -580,6 +580,9 @@ s8 func_80018C60(s32 arg0, s32 arg1, s32 arg2)
   u8 *temp_v1;
   u8 *new_var2;
   int new_var;
+  if (!Port_AudioEnabled()) { // PORT: no sound engine runs; its sequence players are read at N64 offsets
+    return -1;
+  }
   new_var = arg1 * 4;
   temp_v1 = D_80121EDC[arg0];
   if (((u32) (*((u32 *) temp_v1))) >> 31)
@@ -590,7 +593,12 @@ s8 func_80018C60(s32 arg0, s32 arg1, s32 arg2)
   return -1;
 }
 
-extern u8 *D_80121EDC[]; s8 func_80018CA4(s32 arg0, s32 arg1) { return *(s8 *)(D_80121EDC[arg0] + arg1 + 0x158); }
+extern u8 *D_80121EDC[]; s8 func_80018CA4(s32 arg0, s32 arg1) {
+    if (!Port_AudioEnabled()) { // PORT: no sound engine runs; its sequence players are read at N64 offsets
+        return 0;
+    }
+    return *(s8 *)(D_80121EDC[arg0] + arg1 + 0x158);
+}
 
 extern s32 D_8011EBD0;
 extern void GbApu_InitAllocator(s32 *, s32, s32);

@@ -723,7 +723,6 @@ s32 func_87E08E8C(u8 *state, s32 port, u32 threshold) {
 
 /* mkdraft:func_87E08EF0 begin */
 extern void Audio_PlayDefaultSound(s32);
-extern s32 func_87F0E610(u8 *, u8 *);
 extern void func_87E17B34(u8 *);
 extern void func_87E17EB8(u8 *);
 extern void func_87E0C590(u8 *, s32);
@@ -738,7 +737,7 @@ void func_87E08EF0(void *arg0) {
     u16 pressed;
     s32 row;
 
-    pressed = func_87F0E610(func_87E016C8(), (u8 *)-1);
+    pressed = func_87F0E610(func_87E016C8(), -1);
     mode = func_87E0C664((s32 *)((u8 *)arg0 + 0x60));
     selected = ListSlots_UpdateState((u8 *)arg0 + 0x8C);
     func_87E17B34((u8 *)arg0 + 0x7BC);
@@ -1308,7 +1307,7 @@ void func_87E0A2D4(void *arg0) {
             }
             result = func_87E09BDC(arg0, threshold);
         } else {
-            result = func_87F0E610(func_87E016C8(), (u8 *)-1) & 0x8000;
+            result = func_87F0E610(func_87E016C8(), -1) & 0x8000;
         }
         if (result != 0) {
             *(s32 *)((u8 *)arg0 + 4) = 8;

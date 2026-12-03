@@ -124,7 +124,6 @@ void Fragment64_DrawExpandingPanel(Fragment64MotionState *state) {
     }
 }
 
-extern void func_87F0E390(u8 *, s32);
 extern void *func_8004DC6C(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
@@ -137,7 +136,7 @@ void func_87F09EBC(u8 *arg0, s32 arg1) {
     s32 sp28;
     void *var_v1;
 
-    func_87F0E390(arg0 + 0x58, arg1);
+    func_87F0E390((MinigameInput *)(arg0 + 0x58), (u8 *)arg1); // TODO(port): this block is read at N64 offsets
     *(s32 *)(arg0 + 0) = func_8004DC6C(0x5D);
     if (*(s32 *)(arg0 + 0) != 0) {
         sp2C = MainPool_AllocState(main_pool_get_available(), 0);
@@ -266,7 +265,7 @@ s32 Fragment64_UpdateBounceAndConfirm(Fragment64PanelState *state) {
     u16 buttons;
 
     done = 0;
-    buttons = func_87F0E610(state->input, (u8 *)func_80001FF0());
+    buttons = func_87F0E610((MinigameInput *)state->input, func_80001FF0());
     if (state->flags & 1) {
         state->velocity += 58.80000305f / (f32)func_80001FF0();
         state->y += state->velocity;

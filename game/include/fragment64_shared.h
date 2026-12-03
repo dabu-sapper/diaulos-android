@@ -101,4 +101,22 @@ typedef struct unk_D_87F11980 {
     /* 0x28 */ u8 unk_28;
 } unk_D_87F11980;
 extern u8 *D_87F11980; // PORT: byte view; the block is read at N64 offsets (unk_D_87F11980 has pointer fields)
+
+/* PORT: the mini-games' input reader (func_87F0E390 / func_87F0E524), as a host struct: 0xC bytes on the N64, whose
+ * offsets are given. With no player on any port (session byte 0x2182), it counts frames and, past the caller's
+ * limit, presses every button once (0xFFFF). */
+typedef struct MinigameInput {
+    /* 0x0 */ s32 idleFrames;
+    /* 0x4 */ u8 *session;  // byte 0x2182: the ports players hold
+    /* 0x8 */ s8 port;      // the port that pressed, -1 none (func_87F0E650)
+} MinigameInput;
+void func_87F0E390(MinigameInput *arg0, u8 *arg1);
+u16 func_87F0E39C(MinigameInput *arg0, s32 arg1, s32 arg2);
+s32 func_87F0E420(MinigameInput *arg0, s32 arg1, s32 arg2);
+void func_87F0E504(MinigameInput *arg0, s32 arg1);
+s32 func_87F0E524(MinigameInput *arg0, s32 arg1, s32 arg2);
+s32 WidgetTree_RunMessagePanelSilent_fragment64(MinigameInput *arg0, s32 arg1);
+s32 func_87F0E610(MinigameInput *arg0, s32 arg1);
+s32 func_87F0E630(MinigameInput *arg0, s32 arg1);
+s8 func_87F0E650(MinigameInput *arg0);
 #endif // FRAGMENT64_SHARED_H

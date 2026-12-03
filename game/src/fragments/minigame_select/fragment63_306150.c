@@ -654,7 +654,6 @@ void func_87E04048(MinigameSelectPlayerMenu *arg0) {
 extern s32 Audio_PlayDefaultSound(s32);
 extern void func_87E0168C(s32 arg0, u8 arg1, s32 arg2);
 // PORT: func_87F0277C is declared in port_types.h
-extern s32 func_87F0E610(u8 *arg0, u8 *arg1);
 
 
 
@@ -672,7 +671,7 @@ s32 func_87E04114(MinigameSelectPlayerMenu *arg0) {
     u8 *p;
     result = 2;
     D_87E1EB78 = arg0;
-    input_buttons = func_87F0E610(func_87E016C8(), (u8 *) (-1));
+    input_buttons = func_87F0E610(func_87E016C8(), -1);
     flags = input_buttons;
     switch (arg0->phase) {
     case 0:

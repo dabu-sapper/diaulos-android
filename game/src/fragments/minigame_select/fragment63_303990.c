@@ -148,7 +148,6 @@ void func_87E00360(void) {
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void func_87F0E390(u8 *, s32);
 // PORT: func_8004D690 is declared in port_types.h
 extern void *GeoNode_CreateContainer(void *, void *);
 extern void func_87E107B4(MinigameSelectView *);
@@ -159,7 +158,7 @@ void func_87E00394(void) {
     D_87E1BA20->geoRoot = process_geo_layout(pool, D_87E19670);
     MainPool_FinalizeAllocation(pool);
     D_87E1BA20->unk_3114 = 0;
-    func_87F0E390(D_87E1BA20->unk_3108, D_87E1BA20->session);
+    func_87F0E390(&D_87E1BA20->unk_3108, D_87E1BA20->session);
     func_8004C8C0(418);
     D_87E1BA20->images[0] = func_8004D690(18);
     D_87E1BA20->images[1] = D_87E1BA20->images[0];
@@ -734,8 +733,8 @@ void func_87E0168C(s32 arg0, u8 arg1, s32 arg2) {
     func_87F0DBFC(D_87E1BA20->unk_30F4, arg0, arg1, arg2);
 }
 
-u8 *func_87E016C8(void) {
-    return D_87E1BA20->unk_3108;
+MinigameInput *func_87E016C8(void) {
+    return &D_87E1BA20->unk_3108;
 }
 
 s32 func_87E016D8(void *arg0)

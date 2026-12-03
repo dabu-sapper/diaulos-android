@@ -331,7 +331,6 @@ void func_87E04D2C(MinigameSelectLevelMenu *arg0) { // PORT: typed (was void *, 
 extern s32 Audio_PlayDefaultSound(s32);
 extern void func_87E0168C(s32 arg0, u8 arg1, s32 arg2);
 // PORT: func_87F0277C is declared in port_types.h
-extern s32 func_87F0E610(u8 *arg0, u8 *arg1);
 
 
 s32 func_87E04ED4(MinigameSelectLevelMenu *arg0) { // PORT: typed (was u8 *, N64 offsets)
@@ -345,7 +344,7 @@ s32 func_87E04ED4(MinigameSelectLevelMenu *arg0) { // PORT: typed (was u8 *, N64
 
     sp3C = 5;
     D_87E1EB80 = arg0;
-    sp32 = func_87F0E610(func_87E016C8(), (u8 *)-1);
+    sp32 = func_87F0E610(func_87E016C8(), -1);
     switch (arg0->phase) {
     case 0:
         if (func_87E04AC4(arg0) != 0) {

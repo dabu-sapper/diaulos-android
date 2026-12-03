@@ -5902,184 +5902,184 @@ const LiftType gLiftTypes[] = {
     { 52, 52, 1844, 1 }, // as4u[13]
     { 12, 12, 1845, 1 }, // r:Func87E01868Vec@fragment63.h:264
     { 4, 8, 1846, 1 }, // p:r:struct unk_D_87E1BA20@fragment63.h:926
-    { 12584, 14120, 1847, 154 }, // r:struct unk_D_87E1BA20@fragment63.h:926
-    { 396, 464, 2001, 37 }, // r:struct MinigameModelSlot@fragment64_shared.h:50
-    { 152, 160, 2038, 4 }, // r:struct MinigameSelectCard@fragment63.h:74
-    { 20, 32, 2042, 4 }, // r:struct unk_func_87E03470@fragment63.h:195
-    { 12, 24, 2046, 3 }, // r:struct MinigameSelectPortIcon@fragment63.h:205
-    { 148, 160, 2049, 4 }, // r:struct MinigameSelectLevelCard@fragment63.h:96
-    { 8, 16, 2053, 2 }, // r:struct MinigameSelectGameIcon@fragment63.h:152
-    { 156, 168, 2055, 6 }, // r:struct MinigameSelectGameCard@fragment63.h:115
-    { 148, 152, 2061, 3 }, // r:struct MinigameSelectGamePokemon@fragment63.h:124
-    { 156, 176, 2064, 6 }, // r:struct MinigameSelectGameCursor@fragment63.h:143
-    { 8, 16, 2070, 2 }, // r:struct MinigameSelectTree@fragment63.h:14
-    { 36, 56, 2072, 9 }, // r:struct UiNode@4EE50.h:32
-    { 16, 32, 2081, 4 }, // r:struct FontItemGroup@47580.h:45
-    { 12, 16, 2085, 2 }, // r:struct FontQueuedItem@47580.h:38
-    { 8, 8, 2087, 1 }, // r:struct MinigameSelectStick@fragment63.h:34
-    { 4, 8, 2088, 1 }, // p:r:struct MinigameSelectCardMenu@fragment63.h:82
-    { 648, 704, 2089, 8 }, // r:struct MinigameSelectCardMenu@fragment63.h:82
-    { 4, 8, 2097, 1 }, // p:r:struct MinigameSelectPlayerMenu@fragment63.h:211
-    { 520, 688, 2098, 20 }, // r:struct MinigameSelectPlayerMenu@fragment63.h:211
-    { 4, 8, 2118, 1 }, // p:r:struct MinigameSelectLevelMenu@fragment63.h:103
-    { 636, 704, 2119, 8 }, // r:struct MinigameSelectLevelMenu@fragment63.h:103
-    { 4, 8, 2127, 1 }, // p:r:struct MinigameSelectGameMenu@fragment63.h:164
-    { 400, 584, 2128, 31 }, // r:struct MinigameSelectGameMenu@fragment63.h:164
-    { 4, 8, 2159, 1 }, // p:r:struct MinigameSelectView@fragment63.h:39
-    { 2364, 3272, 2160, 24 }, // r:struct MinigameSelectView@fragment63.h:39
-    { 4, 8, 2184, 1 }, // p:r:struct MinigameSelectTracker@fragment63.h:229
-    { 748, 864, 2185, 51 }, // r:struct MinigameSelectTracker@fragment63.h:229
-    { 4, 8, 2236, 1 }, // p:s4u
-    { 1208, 2408, 2237, 2 }, // r:struct F66TimerTable@fragment66.h:41
-    { 12, 24, 2239, 3 }, // r:struct F66Timer@fragment66.h:35
-    { 20, 20, 2242, 1 }, // r:struct F66RecView@fragment66.h:27
-    { 24, 24, 2243, 1 }, // r:struct F66ViewState@fragment66.h:13
-    { 28, 28, 2244, 4 }, // r:struct Fragment67CameraPreset@fragment67.h:12
-    { 36, 40, 2248, 6 }, // r:struct unk_D_82911E50@fragment67.h:32
-    { 8, 16, 2254, 2 }, // r:struct unk_D_82911E50_Pair@fragment67.h:27
-    { 16, 16, 2256, 1 }, // r:Vec4@fragment67.h:78
-    { 28, 28, 2257, 5 }, // r:struct Rec28_82912DB8@fragment67.h:43
-    { 4, 4, 2262, 1 }, // r:Scene67Direction@fragment67.h:172
-    { 16, 16, 2263, 2 }, // r:unk_D_82913820@fragment67.h:167
-    { 308, 308, 2265, 3 }, // r:unk_D_829139C0@fragment67.h:161
-    { 18, 18, 2268, 3 }, // r:Fragment67Entry@fragment67.h:138
-    { 68, 80, 2271, 6 }, // r:struct F67UiRow@fragment67.h:212
-    { 68, 68, 2277, 2 }, // r:struct F67TextRow@fragment67.h:235
-    { 68, 72, 2279, 2 }, // r:struct F67ColorRow@fragment67.h:230
-    { 4212, 4736, 2281, 3 }, // r:struct unk_D_8291A7C0@fragment67.h:124
-    { 420, 472, 2284, 41 }, // r:struct unk_D_8291A7C0_000@fragment67.h:110
-    { 4, 8, 2325, 1 }, // p:r:struct unk_D_8291A7C0_000@fragment67.h:110
-    { 4, 4, 2326, 1 }, // r:struct unk_D_82911E50_Bytes@fragment67.h:22
-    { 4, 8, 2327, 1 }, // p:r:struct unk_D_82919A08@fragment67.h:547
-    { 44, 44, 2328, 3 }, // r:struct unk_D_82919A08@fragment67.h:547
-    { 4, 8, 2331, 1 }, // p:r:struct unk_D_82919C14@fragment67.h:504
-    { 8, 8, 2332, 2 }, // r:struct unk_D_82919C14@fragment67.h:504
-    { 4, 8, 2334, 1 }, // p:r:struct unk_D_82919C38@fragment67.h:534
-    { 188, 188, 2335, 6 }, // r:struct unk_D_82919C38@fragment67.h:534
-    { 112, 112, 2341, 2 }, // r:F67TextBlock@fragment67.h:82
-    { 20, 20, 2343, 3 }, // r:struct unk_D_8291BC50@fragment67.h:174
-    { 518, 518, 2346, 4 }, // r:struct unk_D_8291BC68@fragment67.h:187
-    { 6, 6, 2350, 1 }, // r:struct F67Flow@fragment67.h:206
-    { 24, 24, 2351, 6 }, // r:struct F67DisplayRecord@fragment67.h:196
-    { 4, 8, 2357, 1 }, // p:r:struct Unk8F101318_AnimRec@fragment69.h:30
-    { 56, 56, 2358, 6 }, // r:struct Unk8F101318_AnimRec@fragment69.h:30
-    { 32, 48, 2364, 4 }, // r:Fragment7TextRecord@fragment7.h:61
-    { 8, 8, 2368, 1 }, // r:Fragment7ListRect@fragment7.h:71
-    { 8, 8, 2369, 1 }, // r:struct Rect02424@fragment7.h:85
-    { 8, 8, 2370, 1 }, // r:Pair@fragment7.h:205
-    { 40, 40, 2371, 1 }, // r:Table088A0@fragment7.h:366
-    { 8, 8, 2372, 1 }, // as1u[8]
-    { 57424, 57424, 2373, 4 }, // r:Fragment7StageArena@fragment7.h:461
-    { 4, 4, 2377, 1 }, // r:F75Arg4@fragment75.h:7
-    { 48, 56, 2378, 4 }, // r:struct F76MenuEntry@fragment76.h:7
-    { 34, 34, 2382, 1 }, // as2u[17]
-    { 4, 8, 2383, 1 }, // p:r:struct unk_D_8F809FB0@fragment77.h:69
-    { 52, 52, 2384, 9 }, // r:struct unk_D_8F809FB0@fragment77.h:69
-    { 36, 36, 2393, 1 }, // r:F78EditorState@fragment78.h:7
-    { 8, 16, 2394, 2 }, // r:struct BattleMoveEffect@fragment79.h:538
-    { 12, 12, 2396, 1 }, // r:struct unk_D_841833E0@fragment79.h:347
-    { 6, 6, 2397, 1 }, // r:struct ActorOscillationStep@fragment79.h:586
-    { 6, 6, 2398, 1 }, // r:struct AfterimageRotation@fragment79.h:592
-    { 28, 56, 2399, 1 }, // r:struct ActivePokemonCallbackSet@fragment79.h:30
-    { 28, 56, 2400, 1 }, // r:struct BattleCameraStepSet@fragment79.h:371
-    { 26, 26, 2401, 1 }, // as2s[13]
-    { 2, 2, 2402, 1 }, // r:struct AccuracyStageRatio@fragment79.h:598
-    { 40, 40, 2403, 6 }, // r:struct BattlePanel@fragment79.h:421
-    { 32, 32, 2409, 1 }, // r:struct S1_unk_D_843C2C00_024@fragment79_3C60B0.c:785
-    { 4, 8, 2410, 1 }, // p:r:struct Strip400State_79@fragment79.h:1042
-    { 6456, 6464, 2411, 7 }, // r:struct Strip400State_79@fragment79.h:1042
-    { 16, 16, 2418, 1 }, // r:struct Strip400Node_79@fragment79.h:1035
-    { 4, 8, 2419, 1 }, // p:r:Fragment79GridState@fragment79.h:1114
-    { 7188, 7200, 2420, 6 }, // r:Fragment79GridState@fragment79.h:1114
-    { 448, 448, 2426, 1 }, // ar:Fragment79GridNode@fragment79.h:1108[16]
-    { 28, 28, 2427, 2 }, // r:Fragment79GridNode@fragment79.h:1108
-    { 4, 8, 2429, 1 }, // p:r:Fragment79PhaseGridState@fragment79.h:1130
-    { 8212, 8224, 2430, 6 }, // r:Fragment79PhaseGridState@fragment79.h:1130
-    { 512, 512, 2436, 1 }, // ar:Fragment79PhaseGridNode@fragment79.h:1123[16]
-    { 32, 32, 2437, 3 }, // r:Fragment79PhaseGridNode@fragment79.h:1123
-    { 4, 8, 2440, 1 }, // p:r:Fragment79FlatGridState@fragment79.h:1139
-    { 7188, 7200, 2441, 6 }, // r:Fragment79FlatGridState@fragment79.h:1139
-    { 4, 8, 2447, 1 }, // p:r:struct S1_TexturedRibbonSheet@fragment79_3D0D70.c:19
-    { 856, 864, 2448, 6 }, // r:struct S1_TexturedRibbonSheet@fragment79_3D0D70.c:19
-    { 80, 80, 2454, 4 }, // r:struct S1_TexturedRibbonSheetNode@fragment79_3D0D70.c:10
-    { 5, 5, 2458, 1 }, // r:struct S1_unk_D_84389CE0@fragment79_3D7DD0.c:36
-    { 4, 8, 2459, 1 }, // p:r:struct BattleParticle@structs.h:274
-    { 156, 176, 2460, 10 }, // r:struct BattleParticle@structs.h:274
-    { 2040, 2304, 2470, 97 }, // r:struct ActivePokemon@fragment79.h:34
-    { 368, 416, 2567, 34 }, // r:struct PokemonAfterimage@fragment79.h:18
-    { 364, 416, 2601, 33 }, // r:struct BattleEffectShape@fragment79.h:511
-    { 4, 8, 2634, 1 }, // p:r:struct unk_D_84190074@fragment79.h:340
-    { 23360, 23360, 2635, 1 }, // r:struct unk_D_84190074@fragment79.h:340
-    { 4, 8, 2636, 1 }, // p:r:struct BattleEffectSpawn@fragment79.h:322
-    { 12, 16, 2637, 3 }, // r:struct BattleEffectSpawn@fragment79.h:322
-    { 4, 8, 2640, 1 }, // p:r:struct ActivePokemon@fragment79.h:34
-    { 11, 11, 2641, 2 }, // r:struct unk_D_84190218@fragment79.h:355
-    { 4, 8, 2643, 1 }, // p:r:GfxImage@structs.h:22
-    { 4, 8, 2644, 1 }, // p:r:struct SceneLoadContext@geo.h:438
-    { 4, 8, 2645, 1 }, // p:r:struct BattleCameraController@fragment79.h:377
-    { 164, 224, 2646, 5 }, // r:struct BattleCameraController@fragment79.h:377
-    { 8, 16, 2651, 2 }, // r:struct BattleCameraStage@fragment79.h:365
-    { 16, 32, 2653, 5 }, // r:struct SceneBackgroundRequest@port_types.h:151
-    { 4, 8, 2658, 1 }, // p:r:struct BattlePortraitModel@fragment79.h:502
-    { 412, 464, 2659, 34 }, // r:struct BattlePortraitModel@fragment79.h:502
-    { 24, 32, 2693, 3 }, // r:struct unk_D_84195248@fragment79.h:673
-    { 20, 20, 2696, 3 }, // r:struct unk_D_8419A008@fragment79.h:702
-    { 864, 872, 2699, 8 }, // r:TrailPoolRecord@fragment79.h:1215
-    { 80, 80, 2707, 2 }, // r:TrailPoolSample@fragment79.h:1202
-    { 68, 68, 2709, 4 }, // r:struct F80BattleParameters@fragment80.h:48
-    { 12, 12, 2713, 3 }, // r:F84202744Entry@fragment80.h:13
-    { 132, 132, 2716, 5 }, // r:struct F842029A8State@fragment80.h:29
-    { 16, 16, 2721, 3 }, // r:F84202744State@fragment80.h:21
-    { 4, 8, 2724, 1 }, // p:r:struct F842029A8Record@fragment80.h:39
-    { 1248, 1248, 2725, 4 }, // r:struct F842029A8Record@fragment80.h:39
-    { 88, 88, 2729, 1 }, // as1u[88]
-    { 148, 296, 2730, 3 }, // r:struct Fragment81TypeRow@fragment81.h:41
-    { 8, 16, 2733, 2 }, // r:struct Fragment81TypeEntry@fragment81.h:36
-    { 8, 16, 2735, 2 }, // r:struct Fragment81RulePrefix@fragment81.h:13
-    { 24, 32, 2737, 5 }, // r:struct Fragment81SelectionState@fragment81.h:18
-    { 4, 8, 2742, 1 }, // p:r:struct Fragment81RulePrefix@fragment81.h:13
-    { 782, 782, 2743, 10 }, // r:struct Fragment81MovePoolsPrefix@fragment81.h:48
-    { 40, 48, 2753, 7 }, // r:struct Fragment82MenuRow@fragment82.h:85
-    { 8, 8, 2760, 1 }, // r:struct Fragment82Rectangle@fragment82.h:78
-    { 8, 8, 2761, 1 }, // r:struct Fragment82GlobalState@fragment82.h:80
-    { 4, 4, 2762, 3 }, // r:struct Fragment82SettingsFlagWord@fragment82.h:49
-    { 8, 8, 2765, 1 }, // r:Blob@fragment83_code.c:1615
-    { 30, 30, 2766, 1 }, // as2u[15]
-    { 16, 16, 2767, 1 }, // r:struct Fragment87MapObjectTemplate@fragment87.h:7
-    { 40, 40, 2768, 1 }, // r:struct Fragment87ActorTemplate@fragment87.h:11
-    { 36, 36, 2769, 1 }, // ar:struct Fragment88GiftPokemon@fragment88.h:7[6]
-    { 6, 6, 2770, 2 }, // r:struct Fragment88GiftPokemon@fragment88.h:7
-    { 50, 50, 2772, 3 }, // r:struct Fragment88GiftTeam@fragment88.h:13
-    { 8, 16, 2775, 2 }, // r:struct BattleEffectColorCue@fragment79.h:291
-    { 8, 16, 2777, 2 }, // r:Anim84100B3C@fragment79.h:156
-    { 12, 24, 2779, 3 }, // r:Func84100688Table@fragment79.h:137
-    { 24, 40, 2782, 5 }, // r:struct BattleEffectEmitter@fragment79.h:279
-    { 20, 40, 2787, 5 }, // r:struct BattleEffectShapeSet@fragment79.h:168
-    { 8, 8, 2792, 1 }, // as2s[4]
-    { 20, 40, 2793, 5 }, // r:struct BattleEffectSpawnSet@fragment79.h:253
-    { 4, 4, 2798, 1 }, // r:struct BattleEffectCount@fragment79.h:176
-    { 12, 24, 2799, 3 }, // r:struct BattleEffectPlacement@fragment79.h:188
-    { 8, 8, 2802, 1 }, // r:struct BattleEffectJitter@fragment79.h:180
-    { 8, 8, 2803, 1 }, // r:struct BattleEffectEuler@fragment79.h:184
-    { 4, 8, 2804, 1 }, // p:r:struct BattleEffectTrack@fragment79.h:148
-    { 12, 24, 2805, 3 }, // r:struct BattleEffectTrack@fragment79.h:148
-    { 16, 32, 2808, 4 }, // r:struct BattleEffectMotion@fragment79.h:242
-    { 12, 24, 2812, 3 }, // r:struct BattleEffectDynamics@fragment79.h:218
-    { 12, 24, 2815, 3 }, // r:struct BattleEffectSpeed@fragment79.h:202
-    { 12, 12, 2818, 1 }, // r:struct BattleEffectRamp@fragment79.h:194
-    { 6, 6, 2819, 2 }, // r:struct BattleEffectRise@fragment79.h:207
-    { 4, 4, 2821, 1 }, // r:struct BattleEffectFall@fragment79.h:214
-    { 12, 24, 2822, 1 }, // ap:r:struct BattleEffectSpin@fragment79.h:224[3]
-    { 12, 12, 2823, 1 }, // r:struct BattleEffectSpin@fragment79.h:224
-    { 12, 24, 2824, 1 }, // ap:r:struct BattleEffectDrift@fragment79.h:233[3]
-    { 14, 14, 2825, 1 }, // r:struct BattleEffectDrift@fragment79.h:233
-    { 4, 4, 2826, 1 }, // r:struct BattleEffectAnchor@fragment79.h:248
-    { 16, 24, 2827, 3 }, // r:struct BattleEffectLook@fragment79.h:270
-    { 12, 24, 2830, 3 }, // r:struct BattleEffectColorTrack@fragment79.h:160
-    { 8, 16, 2833, 2 }, // r:struct BattleEffectFade@fragment79.h:265
-    { 4, 4, 2835, 2 }, // r:struct BattleEffectFadeIn@fragment79.h:260
-    { 16, 32, 2837, 2 }, // r:struct BattleEffectLayerCue@fragment79.h:302
-    { 8, 16, 2839, 2 }, // r:struct BattleEffectTint@fragment79.h:296
+    { 12584, 14136, 1847, 156 }, // r:struct unk_D_87E1BA20@fragment63.h:926
+    { 396, 464, 2003, 37 }, // r:struct MinigameModelSlot@fragment64_shared.h:50
+    { 152, 160, 2040, 4 }, // r:struct MinigameSelectCard@fragment63.h:74
+    { 20, 32, 2044, 4 }, // r:struct unk_func_87E03470@fragment63.h:195
+    { 12, 24, 2048, 3 }, // r:struct MinigameSelectPortIcon@fragment63.h:205
+    { 148, 160, 2051, 4 }, // r:struct MinigameSelectLevelCard@fragment63.h:96
+    { 8, 16, 2055, 2 }, // r:struct MinigameSelectGameIcon@fragment63.h:152
+    { 156, 168, 2057, 6 }, // r:struct MinigameSelectGameCard@fragment63.h:115
+    { 148, 152, 2063, 3 }, // r:struct MinigameSelectGamePokemon@fragment63.h:124
+    { 156, 176, 2066, 6 }, // r:struct MinigameSelectGameCursor@fragment63.h:143
+    { 8, 16, 2072, 2 }, // r:struct MinigameSelectTree@fragment63.h:14
+    { 36, 56, 2074, 9 }, // r:struct UiNode@4EE50.h:32
+    { 16, 32, 2083, 4 }, // r:struct FontItemGroup@47580.h:45
+    { 12, 16, 2087, 2 }, // r:struct FontQueuedItem@47580.h:38
+    { 8, 8, 2089, 1 }, // r:struct MinigameSelectStick@fragment63.h:34
+    { 4, 8, 2090, 1 }, // p:r:struct MinigameSelectCardMenu@fragment63.h:82
+    { 648, 704, 2091, 8 }, // r:struct MinigameSelectCardMenu@fragment63.h:82
+    { 4, 8, 2099, 1 }, // p:r:struct MinigameSelectPlayerMenu@fragment63.h:211
+    { 520, 688, 2100, 20 }, // r:struct MinigameSelectPlayerMenu@fragment63.h:211
+    { 4, 8, 2120, 1 }, // p:r:struct MinigameSelectLevelMenu@fragment63.h:103
+    { 636, 704, 2121, 8 }, // r:struct MinigameSelectLevelMenu@fragment63.h:103
+    { 4, 8, 2129, 1 }, // p:r:struct MinigameSelectGameMenu@fragment63.h:164
+    { 400, 584, 2130, 31 }, // r:struct MinigameSelectGameMenu@fragment63.h:164
+    { 4, 8, 2161, 1 }, // p:r:struct MinigameSelectView@fragment63.h:39
+    { 2364, 3272, 2162, 24 }, // r:struct MinigameSelectView@fragment63.h:39
+    { 4, 8, 2186, 1 }, // p:r:struct MinigameSelectTracker@fragment63.h:229
+    { 748, 864, 2187, 51 }, // r:struct MinigameSelectTracker@fragment63.h:229
+    { 4, 8, 2238, 1 }, // p:s4u
+    { 1208, 2408, 2239, 2 }, // r:struct F66TimerTable@fragment66.h:41
+    { 12, 24, 2241, 3 }, // r:struct F66Timer@fragment66.h:35
+    { 20, 20, 2244, 1 }, // r:struct F66RecView@fragment66.h:27
+    { 24, 24, 2245, 1 }, // r:struct F66ViewState@fragment66.h:13
+    { 28, 28, 2246, 4 }, // r:struct Fragment67CameraPreset@fragment67.h:12
+    { 36, 40, 2250, 6 }, // r:struct unk_D_82911E50@fragment67.h:32
+    { 8, 16, 2256, 2 }, // r:struct unk_D_82911E50_Pair@fragment67.h:27
+    { 16, 16, 2258, 1 }, // r:Vec4@fragment67.h:78
+    { 28, 28, 2259, 5 }, // r:struct Rec28_82912DB8@fragment67.h:43
+    { 4, 4, 2264, 1 }, // r:Scene67Direction@fragment67.h:172
+    { 16, 16, 2265, 2 }, // r:unk_D_82913820@fragment67.h:167
+    { 308, 308, 2267, 3 }, // r:unk_D_829139C0@fragment67.h:161
+    { 18, 18, 2270, 3 }, // r:Fragment67Entry@fragment67.h:138
+    { 68, 80, 2273, 6 }, // r:struct F67UiRow@fragment67.h:212
+    { 68, 68, 2279, 2 }, // r:struct F67TextRow@fragment67.h:235
+    { 68, 72, 2281, 2 }, // r:struct F67ColorRow@fragment67.h:230
+    { 4212, 4736, 2283, 3 }, // r:struct unk_D_8291A7C0@fragment67.h:124
+    { 420, 472, 2286, 41 }, // r:struct unk_D_8291A7C0_000@fragment67.h:110
+    { 4, 8, 2327, 1 }, // p:r:struct unk_D_8291A7C0_000@fragment67.h:110
+    { 4, 4, 2328, 1 }, // r:struct unk_D_82911E50_Bytes@fragment67.h:22
+    { 4, 8, 2329, 1 }, // p:r:struct unk_D_82919A08@fragment67.h:547
+    { 44, 44, 2330, 3 }, // r:struct unk_D_82919A08@fragment67.h:547
+    { 4, 8, 2333, 1 }, // p:r:struct unk_D_82919C14@fragment67.h:504
+    { 8, 8, 2334, 2 }, // r:struct unk_D_82919C14@fragment67.h:504
+    { 4, 8, 2336, 1 }, // p:r:struct unk_D_82919C38@fragment67.h:534
+    { 188, 188, 2337, 6 }, // r:struct unk_D_82919C38@fragment67.h:534
+    { 112, 112, 2343, 2 }, // r:F67TextBlock@fragment67.h:82
+    { 20, 20, 2345, 3 }, // r:struct unk_D_8291BC50@fragment67.h:174
+    { 518, 518, 2348, 4 }, // r:struct unk_D_8291BC68@fragment67.h:187
+    { 6, 6, 2352, 1 }, // r:struct F67Flow@fragment67.h:206
+    { 24, 24, 2353, 6 }, // r:struct F67DisplayRecord@fragment67.h:196
+    { 4, 8, 2359, 1 }, // p:r:struct Unk8F101318_AnimRec@fragment69.h:30
+    { 56, 56, 2360, 6 }, // r:struct Unk8F101318_AnimRec@fragment69.h:30
+    { 32, 48, 2366, 4 }, // r:Fragment7TextRecord@fragment7.h:61
+    { 8, 8, 2370, 1 }, // r:Fragment7ListRect@fragment7.h:71
+    { 8, 8, 2371, 1 }, // r:struct Rect02424@fragment7.h:85
+    { 8, 8, 2372, 1 }, // r:Pair@fragment7.h:205
+    { 40, 40, 2373, 1 }, // r:Table088A0@fragment7.h:366
+    { 8, 8, 2374, 1 }, // as1u[8]
+    { 57424, 57424, 2375, 4 }, // r:Fragment7StageArena@fragment7.h:461
+    { 4, 4, 2379, 1 }, // r:F75Arg4@fragment75.h:7
+    { 48, 56, 2380, 4 }, // r:struct F76MenuEntry@fragment76.h:7
+    { 34, 34, 2384, 1 }, // as2u[17]
+    { 4, 8, 2385, 1 }, // p:r:struct unk_D_8F809FB0@fragment77.h:69
+    { 52, 52, 2386, 9 }, // r:struct unk_D_8F809FB0@fragment77.h:69
+    { 36, 36, 2395, 1 }, // r:F78EditorState@fragment78.h:7
+    { 8, 16, 2396, 2 }, // r:struct BattleMoveEffect@fragment79.h:538
+    { 12, 12, 2398, 1 }, // r:struct unk_D_841833E0@fragment79.h:347
+    { 6, 6, 2399, 1 }, // r:struct ActorOscillationStep@fragment79.h:586
+    { 6, 6, 2400, 1 }, // r:struct AfterimageRotation@fragment79.h:592
+    { 28, 56, 2401, 1 }, // r:struct ActivePokemonCallbackSet@fragment79.h:30
+    { 28, 56, 2402, 1 }, // r:struct BattleCameraStepSet@fragment79.h:371
+    { 26, 26, 2403, 1 }, // as2s[13]
+    { 2, 2, 2404, 1 }, // r:struct AccuracyStageRatio@fragment79.h:598
+    { 40, 40, 2405, 6 }, // r:struct BattlePanel@fragment79.h:421
+    { 32, 32, 2411, 1 }, // r:struct S1_unk_D_843C2C00_024@fragment79_3C60B0.c:785
+    { 4, 8, 2412, 1 }, // p:r:struct Strip400State_79@fragment79.h:1042
+    { 6456, 6464, 2413, 7 }, // r:struct Strip400State_79@fragment79.h:1042
+    { 16, 16, 2420, 1 }, // r:struct Strip400Node_79@fragment79.h:1035
+    { 4, 8, 2421, 1 }, // p:r:Fragment79GridState@fragment79.h:1114
+    { 7188, 7200, 2422, 6 }, // r:Fragment79GridState@fragment79.h:1114
+    { 448, 448, 2428, 1 }, // ar:Fragment79GridNode@fragment79.h:1108[16]
+    { 28, 28, 2429, 2 }, // r:Fragment79GridNode@fragment79.h:1108
+    { 4, 8, 2431, 1 }, // p:r:Fragment79PhaseGridState@fragment79.h:1130
+    { 8212, 8224, 2432, 6 }, // r:Fragment79PhaseGridState@fragment79.h:1130
+    { 512, 512, 2438, 1 }, // ar:Fragment79PhaseGridNode@fragment79.h:1123[16]
+    { 32, 32, 2439, 3 }, // r:Fragment79PhaseGridNode@fragment79.h:1123
+    { 4, 8, 2442, 1 }, // p:r:Fragment79FlatGridState@fragment79.h:1139
+    { 7188, 7200, 2443, 6 }, // r:Fragment79FlatGridState@fragment79.h:1139
+    { 4, 8, 2449, 1 }, // p:r:struct S1_TexturedRibbonSheet@fragment79_3D0D70.c:19
+    { 856, 864, 2450, 6 }, // r:struct S1_TexturedRibbonSheet@fragment79_3D0D70.c:19
+    { 80, 80, 2456, 4 }, // r:struct S1_TexturedRibbonSheetNode@fragment79_3D0D70.c:10
+    { 5, 5, 2460, 1 }, // r:struct S1_unk_D_84389CE0@fragment79_3D7DD0.c:36
+    { 4, 8, 2461, 1 }, // p:r:struct BattleParticle@structs.h:274
+    { 156, 176, 2462, 10 }, // r:struct BattleParticle@structs.h:274
+    { 2040, 2304, 2472, 97 }, // r:struct ActivePokemon@fragment79.h:34
+    { 368, 416, 2569, 34 }, // r:struct PokemonAfterimage@fragment79.h:18
+    { 364, 416, 2603, 33 }, // r:struct BattleEffectShape@fragment79.h:511
+    { 4, 8, 2636, 1 }, // p:r:struct unk_D_84190074@fragment79.h:340
+    { 23360, 23360, 2637, 1 }, // r:struct unk_D_84190074@fragment79.h:340
+    { 4, 8, 2638, 1 }, // p:r:struct BattleEffectSpawn@fragment79.h:322
+    { 12, 16, 2639, 3 }, // r:struct BattleEffectSpawn@fragment79.h:322
+    { 4, 8, 2642, 1 }, // p:r:struct ActivePokemon@fragment79.h:34
+    { 11, 11, 2643, 2 }, // r:struct unk_D_84190218@fragment79.h:355
+    { 4, 8, 2645, 1 }, // p:r:GfxImage@structs.h:22
+    { 4, 8, 2646, 1 }, // p:r:struct SceneLoadContext@geo.h:438
+    { 4, 8, 2647, 1 }, // p:r:struct BattleCameraController@fragment79.h:377
+    { 164, 224, 2648, 5 }, // r:struct BattleCameraController@fragment79.h:377
+    { 8, 16, 2653, 2 }, // r:struct BattleCameraStage@fragment79.h:365
+    { 16, 32, 2655, 5 }, // r:struct SceneBackgroundRequest@port_types.h:151
+    { 4, 8, 2660, 1 }, // p:r:struct BattlePortraitModel@fragment79.h:502
+    { 412, 464, 2661, 34 }, // r:struct BattlePortraitModel@fragment79.h:502
+    { 24, 32, 2695, 3 }, // r:struct unk_D_84195248@fragment79.h:673
+    { 20, 20, 2698, 3 }, // r:struct unk_D_8419A008@fragment79.h:702
+    { 864, 872, 2701, 8 }, // r:TrailPoolRecord@fragment79.h:1215
+    { 80, 80, 2709, 2 }, // r:TrailPoolSample@fragment79.h:1202
+    { 68, 68, 2711, 4 }, // r:struct F80BattleParameters@fragment80.h:48
+    { 12, 12, 2715, 3 }, // r:F84202744Entry@fragment80.h:13
+    { 132, 132, 2718, 5 }, // r:struct F842029A8State@fragment80.h:29
+    { 16, 16, 2723, 3 }, // r:F84202744State@fragment80.h:21
+    { 4, 8, 2726, 1 }, // p:r:struct F842029A8Record@fragment80.h:39
+    { 1248, 1248, 2727, 4 }, // r:struct F842029A8Record@fragment80.h:39
+    { 88, 88, 2731, 1 }, // as1u[88]
+    { 148, 296, 2732, 3 }, // r:struct Fragment81TypeRow@fragment81.h:41
+    { 8, 16, 2735, 2 }, // r:struct Fragment81TypeEntry@fragment81.h:36
+    { 8, 16, 2737, 2 }, // r:struct Fragment81RulePrefix@fragment81.h:13
+    { 24, 32, 2739, 5 }, // r:struct Fragment81SelectionState@fragment81.h:18
+    { 4, 8, 2744, 1 }, // p:r:struct Fragment81RulePrefix@fragment81.h:13
+    { 782, 782, 2745, 10 }, // r:struct Fragment81MovePoolsPrefix@fragment81.h:48
+    { 40, 48, 2755, 7 }, // r:struct Fragment82MenuRow@fragment82.h:85
+    { 8, 8, 2762, 1 }, // r:struct Fragment82Rectangle@fragment82.h:78
+    { 8, 8, 2763, 1 }, // r:struct Fragment82GlobalState@fragment82.h:80
+    { 4, 4, 2764, 3 }, // r:struct Fragment82SettingsFlagWord@fragment82.h:49
+    { 8, 8, 2767, 1 }, // r:Blob@fragment83_code.c:1615
+    { 30, 30, 2768, 1 }, // as2u[15]
+    { 16, 16, 2769, 1 }, // r:struct Fragment87MapObjectTemplate@fragment87.h:7
+    { 40, 40, 2770, 1 }, // r:struct Fragment87ActorTemplate@fragment87.h:11
+    { 36, 36, 2771, 1 }, // ar:struct Fragment88GiftPokemon@fragment88.h:7[6]
+    { 6, 6, 2772, 2 }, // r:struct Fragment88GiftPokemon@fragment88.h:7
+    { 50, 50, 2774, 3 }, // r:struct Fragment88GiftTeam@fragment88.h:13
+    { 8, 16, 2777, 2 }, // r:struct BattleEffectColorCue@fragment79.h:291
+    { 8, 16, 2779, 2 }, // r:Anim84100B3C@fragment79.h:156
+    { 12, 24, 2781, 3 }, // r:Func84100688Table@fragment79.h:137
+    { 24, 40, 2784, 5 }, // r:struct BattleEffectEmitter@fragment79.h:279
+    { 20, 40, 2789, 5 }, // r:struct BattleEffectShapeSet@fragment79.h:168
+    { 8, 8, 2794, 1 }, // as2s[4]
+    { 20, 40, 2795, 5 }, // r:struct BattleEffectSpawnSet@fragment79.h:253
+    { 4, 4, 2800, 1 }, // r:struct BattleEffectCount@fragment79.h:176
+    { 12, 24, 2801, 3 }, // r:struct BattleEffectPlacement@fragment79.h:188
+    { 8, 8, 2804, 1 }, // r:struct BattleEffectJitter@fragment79.h:180
+    { 8, 8, 2805, 1 }, // r:struct BattleEffectEuler@fragment79.h:184
+    { 4, 8, 2806, 1 }, // p:r:struct BattleEffectTrack@fragment79.h:148
+    { 12, 24, 2807, 3 }, // r:struct BattleEffectTrack@fragment79.h:148
+    { 16, 32, 2810, 4 }, // r:struct BattleEffectMotion@fragment79.h:242
+    { 12, 24, 2814, 3 }, // r:struct BattleEffectDynamics@fragment79.h:218
+    { 12, 24, 2817, 3 }, // r:struct BattleEffectSpeed@fragment79.h:202
+    { 12, 12, 2820, 1 }, // r:struct BattleEffectRamp@fragment79.h:194
+    { 6, 6, 2821, 2 }, // r:struct BattleEffectRise@fragment79.h:207
+    { 4, 4, 2823, 1 }, // r:struct BattleEffectFall@fragment79.h:214
+    { 12, 24, 2824, 1 }, // ap:r:struct BattleEffectSpin@fragment79.h:224[3]
+    { 12, 12, 2825, 1 }, // r:struct BattleEffectSpin@fragment79.h:224
+    { 12, 24, 2826, 1 }, // ap:r:struct BattleEffectDrift@fragment79.h:233[3]
+    { 14, 14, 2827, 1 }, // r:struct BattleEffectDrift@fragment79.h:233
+    { 4, 4, 2828, 1 }, // r:struct BattleEffectAnchor@fragment79.h:248
+    { 16, 24, 2829, 3 }, // r:struct BattleEffectLook@fragment79.h:270
+    { 12, 24, 2832, 3 }, // r:struct BattleEffectColorTrack@fragment79.h:160
+    { 8, 16, 2835, 2 }, // r:struct BattleEffectFade@fragment79.h:265
+    { 4, 4, 2837, 2 }, // r:struct BattleEffectFadeIn@fragment79.h:260
+    { 16, 32, 2839, 2 }, // r:struct BattleEffectLayerCue@fragment79.h:302
+    { 8, 16, 2841, 2 }, // r:struct BattleEffectTint@fragment79.h:296
 };
 const uint32_t gLiftTypeCount = 864;
 const int32_t gLiftGfxType = 10; // display-list commands (data_lift.c liftElems)
@@ -8088,9 +8088,11 @@ const LiftOp gLiftOps[] = {
     { 0, 12400, 13928, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 12404, 13932, 1, 128, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 12532, 14064, 1, 20, 1, 1, -1, 0, 0, 0, 0 },
-    { 0, 12552, 14084, 1, 12, 1, 1, -1, 0, 0, 0, 0 },
-    { 0, 12564, 14096, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 0, 12568, 14100, 1, 16, 1, 1, -1, 0, 0, 0, 0 },
+    { 0, 12552, 14088, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
+    { 1, 12556, 14096, 4, 1, 4, 8, 0, 0, 0, 0, 0 },
+    { 0, 12560, 14104, 1, 1, 1, 1, -1, 0, 0, 0, 0 },
+    { 0, 12564, 14112, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
+    { 0, 12568, 14116, 1, 16, 1, 1, -1, 0, 0, 0, 0 },
     { 1, 0, 0, 4, 1, 4, 8, 687, 0, 0, 0, 0 },
     { 1, 4, 8, 4, 1, 4, 8, 687, 0, 0, 0, 0 },
     { 2, 8, 16, 4, 1, 4, 8, -1, 0, 0, 0, 0 },

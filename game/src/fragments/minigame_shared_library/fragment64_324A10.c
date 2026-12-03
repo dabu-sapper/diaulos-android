@@ -86,7 +86,6 @@ void func_87F01E8C(s32 arg0, u8 *arg1) {
 }
 
 /* mkdraft:func_87F01F34 begin */
-extern void func_87F0E390(u8 *, s32);
 extern void *func_8004DC6C(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
@@ -108,7 +107,7 @@ void func_87F01F34(s32 arg0) {
     *(s32 *)(D_87F11980 + 0xC) = 1;
     *(s32 *)(D_87F11980 + 0x10) |= 0x10000000;
     D_87F11980[0x28] = 0;
-    func_87F0E390(D_87F11980 + 0x14, arg0);
+    func_87F0E390((MinigameInput *)(D_87F11980 + 0x14), (u8 *)arg0); // TODO(port): D_87F11980 is read at N64 offsets; the host MinigameInput overruns its byte 0x28
     temp_v0 = func_8004DC6C(0x75);
     *(s32 *)D_87F11980 = temp_v0;
     if (temp_v0 != 0) {
@@ -141,7 +140,7 @@ s32 func_87F02104(void) {
     s32 i;
 
     result = 0;
-    input_flags = func_87F0E610(D_87F11980 + 0x14, (u8 *)(func_80001FF0() * 2));
+    input_flags = func_87F0E610((MinigameInput *)(D_87F11980 + 0x14), func_80001FF0() * 2);
     buttons = input_flags;
 
     if (*(u32 *)(D_87F11980 + 0x10) & 0x10000000) {

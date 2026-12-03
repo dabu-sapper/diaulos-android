@@ -285,7 +285,6 @@ void func_87E02150(s32 *arg0) {
 extern s32 Audio_PlayDefaultSound(s32);
 extern void func_87E0168C(s32, s32, s32);
 // PORT: func_87F0277C is declared in port_types.h
-extern s32 func_87F0E610(u8 *, u8 *);
 
 
 s32 func_87E021CC(MinigameSelectCardMenu *arg0) { // PORT: typed (was u8 *, N64 offsets)
@@ -296,7 +295,7 @@ s32 func_87E021CC(MinigameSelectCardMenu *arg0) { // PORT: typed (was u8 *, N64 
     sp34 = 5;
     sp30 = func_87E01F0C(arg0);
     D_87E1EB50 = arg0;
-    temp_a1 = func_87F0E610(func_87E016C8(), (u8 *)-1);
+    temp_a1 = func_87F0E610(func_87E016C8(), -1);
     switch (arg0->phase) {
     case 0:
         if (sp30 != 0) {
