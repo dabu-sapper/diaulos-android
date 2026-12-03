@@ -1,17 +1,20 @@
 #include "global.h"
 #include "fragment31.h"
-#include "47580.h"
-#include "fragment30_globals.h"
 
 
 // The midpoint transfers count between columns and updates the source item.
 
 // Lists are exchanged at the midpoint; row -1 suppresses a column highlight.
 
-
-
+extern void *D_8800EF54;
+extern u8 D_8800EF50[];
+extern u8 D_88234934;
+extern void func_8004972C(s32, s32, s32, s32);
+extern void func_8820F74C(s16, s16, u8 *, u8);
 extern void func_8820AAD0(s16, s16, void *);
 extern void func_88201CF4(void *, void *);
+extern Gfx *D_800D0510;
+
 void LabPC_DrawQuantityTransferHighlights(void) {
     s32 i;
     s16 x;
@@ -27,7 +30,7 @@ void LabPC_DrawQuantityTransferHighlights(void) {
 }
 
 void LabPC_DrawQuantityTransferEntries(void) {
-    LabPCQuantityMotion *motion = (D_8800EF50.data);
+    LabPCQuantityMotion *motion = *(LabPCQuantityMotion **)(D_8800EF50 + 4);
     s32 i;
     s16 half;
     s16 alpha;
@@ -35,9 +38,9 @@ void LabPC_DrawQuantityTransferEntries(void) {
     s16 y;
 
     func_88230D80(&half, &alpha);
-    if (half >= D_8800EF50.count) {
+    if (half >= *(s16 *)(D_8800EF50 + 8)) {
         alpha = -alpha;
-        if (half == D_8800EF50.count) {
+        if (half == *(s16 *)(D_8800EF50 + 8)) {
             motion->counts[motion->source_column] -= D_88234934;
             motion->counts[1 - motion->source_column] += D_88234934;
             motion->item->count = motion->counts[motion->source_column];
@@ -80,12 +83,12 @@ void LabPC_DrawListSwapEntries(void) {
     s16 alpha;
     s16 x;
     s16 y;
-    LabPCListSwapMotion *motion = (D_8800EF50.data);
+    LabPCListSwapMotion *motion = *(LabPCListSwapMotion **)(D_8800EF50 + 4);
 
     func_88230D80(&half, &alpha);
-    if (half >= D_8800EF50.count) {
+    if (half >= *(s16 *)(D_8800EF50 + 8)) {
         alpha *= -1;
-        if (half == D_8800EF50.count) {
+        if (half == *(s16 *)(D_8800EF50 + 8)) {
             func_88201CF4(motion->lists[0], motion->lists[1]);
             func_8820030C((u32 *)&motion->lists[0], (u32 *)&motion->lists[1]);
         }

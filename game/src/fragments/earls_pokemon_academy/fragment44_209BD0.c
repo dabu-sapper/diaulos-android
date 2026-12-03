@@ -1,15 +1,12 @@
 #include "global.h"
 #include "fragment44.h"
-#include "47580.h"
-#include "4AC10.h"
-#include "4CC20.h"
-#include "4F800.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_8AC0077C(s32, s32, s32, s32);
 
 
 
+extern void func_800504BC(s16 *);
 
 s32 func_8AF1B960(s32 arg0, u8 *arg1) {
     s16 position[2];
@@ -45,6 +42,7 @@ s32 func_8AF1B9C0(s32 arg0, u8 *arg1) {
     return 0;
 }
 
+extern s32 func_800472E0(void *);
 // PORT: func_8004C874 is declared in port_types.h
 
 s32 func_8AF1BA18(s32 arg0, u8 *arg1) {
@@ -80,6 +78,7 @@ s32 func_8AF1BA18(s32 arg0, u8 *arg1) {
 #define M2C_CARRY 0
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
+extern void Ui_DrawGradientQuad(s32, s32, s32, s32, u8 *, u8 *);
 
 s32 func_8AF1BAE8(s32 arg0, void *arg1) {
     s16 temp_a0;
@@ -109,7 +108,9 @@ void func_8AF1BB84(s16 arg0) {
 
 /* mkdraft:func_8AF1BB9C begin */
 extern void func_8AF00504(s32);
+extern u8* func_8AF00410(s16);
 extern void* func_8AF003A8(s16);
+extern void func_8004E308();
 extern s32 func_8AC06D8C(s32, s32);
 extern void func_8AC06E98(void*);
 extern void func_8AC02C80(s32, s32, s32, void*);
@@ -161,7 +162,7 @@ void func_8AF1BB9C(void) {
 
 
 s32 func_8AF1BED8(void) {
-    if ((D_8AF37244->unk_0A) < 0) {
+    if ((*(s16 *)((u8 *)(D_8AF37244) + (0xA))) < 0) {
         return 1;
     }
     return 0;
@@ -169,14 +170,14 @@ s32 func_8AF1BED8(void) {
 
 
 s32 func_8AF1BF00(void) {
-    if (-D_8AF27494 < (D_8AF37244->unk_0A)) {
+    if (-D_8AF27494 < (*(s16 *)((u8 *)(D_8AF37244) + (0xA)))) {
         return 1;
     }
     return 0;
 }
 
 /* mkdraft:func_8AF1BF38 begin */
-
+extern s32 D_8AF263C0;
 extern void func_8AC007FC(void);
 extern void func_8AC0619C(u8 *, u16);
 extern void func_8AC06220(u8 *, u16);
@@ -242,15 +243,19 @@ s16 func_8AF1BF38(void) {
     func_8AC0619C(D_8AF37278, D_8AF2BDC6);
     func_8AC06220(D_8AF372F0, D_8AF2BDC6);
     if ((func_8AF1BF00() == 0) && (D_8AF37564 == 0)) {
-        D_8AF37274->unk_02 |= 1;
+        *(u16 *)((u8 *)D_8AF37274 + 2) |= 1;
         func_8AC063AC(&D_8AF37368, D_8AF2BDC6);
     } else {
-        D_8AF37274->unk_02 &= 0xFFFE;
+        *(u16 *)((u8 *)D_8AF37274 + 2) &= 0xFFFE;
     }
     return result;
 }
 /* mkdraft:func_8AF1BF38 end */
 
+extern void func_800498C4(void);
+extern void func_800496A4(s32, s32);
+extern void func_8004972C(s32, s32, s32, s32);
+extern void func_800499EC(void);
 extern void func_8AC05F00(void *);
 
 void func_8AF1C31C(void) {

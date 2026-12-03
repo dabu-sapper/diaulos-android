@@ -2,7 +2,6 @@
 #define _FRAGMENT55_H_
 
 #include "global.h"
-#include "geo.h"
 
 typedef struct {
     s32 mode;
@@ -126,7 +125,7 @@ void func_86700318(s32 arg0, s32 arg1);
 void func_86700418(s32 arg0, s32 arg1);
 void func_86700588(s32 arg0, s32 arg1);
 void func_867006C4(s32 arg0, s32 arg1);
-void func_867007B4(s32 arg0, S1_GraphNode *arg1);
+void func_867007B4(s32 arg0, u8 *arg1);
 void func_86701224_padding(void);
 void func_8670211C(void);
 void func_867035A8(void);
@@ -134,7 +133,7 @@ void func_86703DF4_padding(void);
 void func_86703F9C(void);
 void Stage55_UpdateModelFade(s32 arg0);
 s32 func_8670675C(s32 arg0, s32 arg1);
-s32 GeoCallback_OrientToCamera(s32 arg0, SceneDirectionalLight *arg1);
+s32 GeoCallback_OrientToCamera(s32 arg0, void *arg1);
 void func_867068DC(void);
 void D_867068E4(void);
 void func_86706A30(void);
@@ -156,50 +155,5 @@ void func_8670A07C(void);
 void func_8670A404(void);
 void Stage55_RunStage(void);
 s32 func_8670A96C(s32 arg0, u8 *arg1);
-
-
-s32 func_86700FD4(s32 arg0, s32 arg1);
-s32 func_8670122C(s32 arg0);
-void func_86701C6C(s32 idx);
-void func_86702434(void);
-void func_86702B28(void);
-void func_86702E50(s32 idx);
-void func_867036B4(s32 arg0);
-s32 func_867037B8(s32 arg0, f32 arg1, f32 arg2);
-s16 func_86703D98(s8 arg0, s8 arg1);
-void func_86703DF4(s32 arg0);
-void func_86703E9C(s32 arg0);
-void Stage55_UpdateModelSounds(s32 arg0);
-void func_867043AC(s32 arg0, u8 *arg1);
-void Stage55_SpawnVariantEffect(s32 arg0);
-void func_86706AC8(s32 arg0);
-void func_86706B88(void);
-void func_86706D3C(s32 arg0);
-void func_86708B18(void);
-s32 func_8670A4D4(s32 arg0);
-
-
-extern s32 D_8670B3D8;
-extern f32 D_8670BAE8[];
-extern f32 D_8670BE7C;
-extern s16 D_8670BE80;
-extern s16 D_8670BE84;
-extern Stage55Slot D_8670C980[4][60];
-extern s32 D_8670FF08[12];
-extern Row86706A30 D_867100C8[];
-extern Row86706A30 D_86710C20[];
-extern Row86706A30 D_867111C0[];
-extern Row86706A30 D_867111E4[];
-extern Row86706A30 D_86711760[4][60];
-extern State86703DF4 D_86728408[];
-
-/* Accessed through D_8670FEB0 in fragment togepi_game; fields are the offsets those accesses use. */
-typedef struct unk_D_8670FEB0 {
-    /* 0x00 */ char unk_00[0x2180];
-    /* 0x2180 */ u8 unk_2180;
-    /* 0x2181 */ s8 unk_2181;
-    /* 0x2182 */ u8 unk_2182;
-} unk_D_8670FEB0;
-extern unk_D_8670FEB0 *D_8670FEB0;
 
 #endif // _FRAGMENT55_H_

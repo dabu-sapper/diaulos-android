@@ -1,12 +1,6 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment16.h"
-#include "44E70.h"
-#include "517E0.h"
-#include "6670.h"
-#include "audio_cue_dispatch.h"
-#include "dp_intro.h"
-#include "4CC20.h"
 #include "4EE50.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
@@ -38,6 +32,7 @@ void Fragment16_InitGridState(void) {
     state->resources[2] = func_8004D690(28);
 }
 
+extern void func_800226C0(s32);
 s32 func_82000098(void) {
     s32 ret = 0;
     F16State1D58 *state = &sState1D58;
@@ -53,6 +48,7 @@ s32 func_82000098(void) {
 
 /* mkdraft:Fragment16_UpdateGridFill begin */
 // Legacy view of controls[2], retaining its existing object symbol.
+extern void func_800548C4(Quad800548C4 *);
 
 // Fill the transition grid; once every cell reaches five, commit the
 // target selection to the saved settings and the current state.
@@ -105,6 +101,9 @@ void Fragment16_UpdateGridFill(void) {
 /* mkdraft:Fragment16_UpdateGridFill end */
 
 /* mkdraft:func_820001F0 begin */
+extern Gfx *D_800D0510;
+extern u8 D_80094E38[];
+extern void func_8004657C(void);
 
 
 void func_820001F0(F16State1D58 *arg0) { // PORT: typed (was s16 *)
@@ -189,6 +188,7 @@ s32 func_8200070C(void) {
     }
 }
 
+extern s32 func_80001FF0(void);
 
 // Steps the overlay fade: mode 1 waits, then covers the screen and starts the
 // mode-2 blink; mode 3 pulses until the overlay is opaque past the limit, then
@@ -272,6 +272,7 @@ void func_82000794(void) {
 
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
+extern u8 D_80094E38[];
 extern Gfx *D_800D0510;
 void Fragment16_DrawFadingOverlay(void) {
     void *texture; // PORT: a pointer (was 32-bit)

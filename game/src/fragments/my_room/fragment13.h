@@ -2,7 +2,6 @@
 #define _FRAGMENT13_H_
 
 #include "global.h"
-#include "geo.h"
 
 typedef struct { s32 a, b, c; } Unk12;
 
@@ -120,7 +119,7 @@ void func_82400438(u8 *arg0);
 void * func_82400520(void *arg0, void *arg1);
 s32 func_82400530(s32 arg0, s32 arg1);
 void func_82400578(u8 *arg0, s32 arg1);
-s32 func_82400584(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
+s32 func_82400584(s32 arg0, u8 *arg1);
 s32 func_824005D8(s32 arg0, void *arg1);
 void func_824006C8(s32 arg0, s32 arg1);
 void func_82400704(s32 arg0);
@@ -173,11 +172,11 @@ void func_82405718(void *dst, void *state);
 void Fragment13_UpdateSceneLightNode(s32 arg0, void *arg1);
 void Fragment13_UpdateSceneDirectionalLightNode(s32 arg0, void *arg1);
 void func_82405A58(s32 arg0, void *arg1);
-void Fragment13_UpdateClockHourHand(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
-void Fragment13_UpdateClockMinuteHand(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
-void func_82405BAC(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
+void Fragment13_UpdateClockHourHand(s32 arg0, void *arg1);
+void Fragment13_UpdateClockMinuteHand(s32 arg0, void *arg1);
+void func_82405BAC(s32 arg0, void *arg1);
 void Fragment13_ResetGroupCamera(struct Fragment13CameraState *arg0);
-s32 func_82405EE0(s32 arg0, S1_GraphNode *arg1); // PORT: host types, as in fragment13_EEC50.c
+s32 func_82405EE0(s32 arg0, void *arg1);
 s32 Fragment13_StepVectorToward(Vec3f *arg0, Vec3f *arg1, f32 step);
 void func_82406060(void *arg0);
 void func_8240641C(void *arg0);
@@ -188,21 +187,5 @@ void func_82406CDC(void *arg0, s32 arg1);
 f32 func_82407088(void *arg0);
 f32 Fragment13_GetInterpolatedListPosition(void *arg0);
 s32 Fragment13_FindNearestGroup(Vec3f *arg0);
-
-
-void func_82401DD4(s32 arg0);
-void func_82401E30(s32 arg0, s32 arg1);
-void func_82401F08(s32 arg0, s32 arg1);
-void func_82401FE0(s32 arg0, s32 arg1);
-void Fragment13_DrawScrollIndicatorPanel(void *arg0, void *list, f32 selection, s16 group, f32 amount, s32 base_y, s32 show, s32 direction);
-void Fragment13_DrawScrollingLabelPanel(s32 context, void *list, f32 selection, s16 group, f32 amount, s32 base_y, s32 show, s32 direction);
-void Fragment13_DrawPageIndicatorPanel(void *arg0, s32 group, f32 amount, s32 end, s32 start, f32 progress);
-void func_82403624(s32 arg0, void *arg1, s32 group, f32 amount, s32 end, s32 start, f32 progress);
-void func_82403C84(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-s32 func_824048A0(void *arg0, s32 arg1);
-s32 Fragment13_GetGroupedListItem(struct Fragment13GroupedList *arg0, s32 group, s32 index);
-void func_824050A8(void *arg0, f32 arg1);
-void func_82405494(void *arg0, void *arg1, void *arg2, f32 arg3);
-void func_82406560(void *arg0);
 
 #endif // _FRAGMENT13_H_

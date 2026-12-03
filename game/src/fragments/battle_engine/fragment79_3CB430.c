@@ -58,6 +58,7 @@ f32 func_8415BCD8(void) {
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 extern void func_8410971C(s32);
+extern void func_84109B1C(s32);
 s32 Strip400_Update(s32 alternate_anchor) {
     s32 section;
     f32 vertex_x;
@@ -233,6 +234,7 @@ void func_8415C530(void) {
     }
 }
 
+extern u8 *D_84187530;
 void Radial20_StartStraight(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s16 type, u8 r, u8 g, u8 b, u8 alpha, f32 field_18, f32 scale, f32 field_14, s16 duration) {
     Fragment79RadialState *state;
     Fragment79RadialNode *node;
@@ -280,6 +282,7 @@ void Radial20_StartStraight(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s16 typ
     }
 }
 
+extern u8 * D_84187530;
 void Radial20_StartYVelocityWave(
     f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz,
     s16 type, u8 r, u8 g, u8 b, u8 alpha, u8 er,

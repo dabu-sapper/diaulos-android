@@ -1,4 +1,5 @@
 #include "229E0.h"
+#include "38A00.h"
 
 
 void GeoNode_Init(S1_GraphNode* arg0, u8 arg1) {
@@ -185,11 +186,11 @@ void func_80038390(void *arg0, S1_Vec3s *arg1, u8 arg2, u8 arg3, u8 arg4) {
     }
 }
 
-void func_800383DC(SceneDirectionalLight *arg0, s16 arg1, s16 arg2) {
+void func_800383DC(void *arg0, s16 arg1, s16 arg2) {
     if (arg0 != NULL) {
-        arg0->pitch = arg1;
-        arg0->yaw = arg2;
-        arg0->overrideDirection = 0;
+        (*(s16 *)((u8 *)(arg0) + (0x1C))) = arg1;
+        (*(s16 *)((u8 *)(arg0) + (0x1E))) = arg2;
+        (*(s8 *)((u8 *)(arg0) + (0x2B))) = 0;
     }
 }
 
@@ -508,14 +509,14 @@ void GeoCamera_SetPerspective(S1_unk_D_86002F34_00C* arg0, f32 arg1, f32 arg2, f
     arg0->unk_24.scale = 1.0f;
 }
 
-void func_80038E14(S1_unk_D_86002F34_00C *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7) {
+void func_80038E14(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7) {
     f32 inv = (f32)(-1.0 / sqrtf((arg4 - arg1) * (arg4 - arg1) + (arg6 - arg3) * (arg6 - arg3)));
     f32 sx = (arg4 - arg1) * inv;
     f32 sz = (arg6 - arg3) * inv;
-    S1_unk_D_86002F34_00C_060 *ptr = &arg0->unk_60;
-    Vec3f_SetComponentsDuplicate(&arg0->unk_60.eye, arg1, arg2, arg3);
-    Vec3f_SetComponentsDuplicate(&ptr->at, arg4, arg5, arg6);
-    Vec3f_SetComponentsDuplicate(&ptr->up, D_80087E50[arg7 >> 4] * sz, D_80088E50[arg7 >> 4], -D_80087E50[arg7 >> 4] * sx);
+    u8 *ptr = (u8 *)arg0 + 0x60;
+    Vec3f_SetComponentsDuplicate((void *)((u8 *)arg0 + 0xA8), arg1, arg2, arg3);
+    Vec3f_SetComponentsDuplicate((void *)(ptr + 0x54), arg4, arg5, arg6);
+    Vec3f_SetComponentsDuplicate((void *)(ptr + 0x60), D_80087E50[arg7 >> 4] * sz, D_80088E50[arg7 >> 4], -D_80087E50[arg7 >> 4] * sx);
 }
 
 void GeoCamera_SetBackground(S1_unk_D_86002F34_00C* arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) {

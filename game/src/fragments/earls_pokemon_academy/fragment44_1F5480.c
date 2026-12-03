@@ -1,7 +1,5 @@
 #include "global.h"
-#include "4EE50.h"
 #include "fragment44.h"
-#include "4CC20.h"
 
 
 // Resets two flag halfwords (bit 0 of +0x02 in *D_8AF2C638/*D_8AF2C63C) and the two RGBA colors at
@@ -69,6 +67,7 @@ void func_8AF07300(void) {
     }
 }
 // PORT: func_8004C990 is declared in port_types.h
+extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
 extern s32 func_8AC00270(s32, u8 *);
 extern void func_8AC02770(s32, s32, void *, s16);
 extern void func_8AC027D0(s32, s32, void *, s32);
@@ -135,7 +134,7 @@ void func_8AF073B4(void) {
 }
 
 /* mkdraft:func_8AF0769C begin */
-
+extern u8 *D_8AF263C0;
 extern void func_8AC007FC(void);
 extern void func_8AC06A94(void *, void *, void *, void *);
 extern void func_8AF00130(s32);

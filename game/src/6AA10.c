@@ -1,8 +1,5 @@
 #include "global.h"
 #include "6AA10.h"
-#include "3280.h"
-#include "65820.h"
-extern void _bzero(void *, s32);
 
 
 void func_80069E10(void) {}
@@ -13,6 +10,7 @@ void func_80069E10_padding4(void) {}
 
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
+extern void Game_SetState(s32);
 void Game_State18_Run(void) {
     u8 sp1C[0x7C];
     _bzero(sp1C, 0x1F);

@@ -1,7 +1,8 @@
 #include "global.h"
 #include "fragment79.h"
-#include "6E850.h"
 
+extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *);
+extern void FlatGrid16_RecomputeNormal(s32, s32);
 extern f32 sqrtf(f32);
 extern f32 __sinf(f32);
 extern const f64 D_8418C780, D_8418C790;

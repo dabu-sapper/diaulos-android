@@ -1,21 +1,23 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment30.h"
-#include "47580.h"
-#include "4C2E0.h"
-#include "4CC20.h"
-#include "517E0.h"
-#include "615D0.h"
-#include "638E0.h"
-#include "C180.h"
-#include "audio_cue_dispatch.h"
-#include "fragments/lab_common_support/fragment39.h"
-#include "fragments/pokemon_lab_support/fragment29.h"
-#include "36300.h"
-#include "3E40.h"
-#include "fragment30_globals.h"
 
 
+typedef struct unk_func_88103D30 unk_func_88103D30;
+
+typedef struct {
+    unk_func_88103D30 *owner;
+    u8 index;
+    u8 unk_05[91];
+} unk_func_88103D30_entry;
+
+struct unk_func_88103D30 {
+    u8 unk_00[12];
+    s32 unk_0C;
+    unk_func_88103D30_entry **entries;
+    u8 unk_14;
+    u8 count;
+};
 
 // A cursor list: func_88002720 moves cursor with the D-pad within [0, count). func_88103BB8 frees
 // count pointers from the arrays at unk_D_88104EA0.unk_38 (lists[0]) and unk_3C (lists[1]).
@@ -48,6 +50,7 @@ extern void func_80035700(u32);
 extern u32 func_8003570C(void);
 extern void *func_8004B7A4(s32);
 // PORT: func_8004C874 is declared in port_types.h
+extern u8 *func_80060D70(u8 *, u8 *);
 extern void func_800619E8(u8 *);
 extern s32 func_80061B88(s32, u16);
 extern void func_80061F44(u8 *);
@@ -109,12 +112,14 @@ void func_881038A0(void) {
 // second list; otherwise it reads the pak status of port D_88006868, requires the pak to stay
 // inserted and calls GbTower_StartPortSession when the status is nonzero. Returns the status (1 when the
 // unk_44 == 2 path runs); a zero result clears unk_168 so the screen returns to the pak prompt.
-
+extern s8 D_88006868;
 extern s32 func_8005B120(s32);
 extern void GbSave_RequirePakPresent(s32);
 extern void GbTower_StartPortSession(s32);
+extern void func_80054A24(u8, s32);
 extern void func_80052ECC(s32);
 extern s32 func_80054E48(s32);
+extern void func_88A0057C(void);
 
 
 s32 func_88103A64(void) {
@@ -155,6 +160,7 @@ s32 func_88103A64(void) {
 /* mkdraft:func_88103A64 end */
 
 extern void Input_SetRepeatController(void *);
+extern s32 D_880068B8;
 void func_88103B90(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B8 = 0;
@@ -193,19 +199,21 @@ void func_88103BB8(void) {
     Util_Free(D_88104EA0);
 }
 
-
+extern s32 D_880068B4;
 void func_88103CAC(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B4 = 1;
     func_88103BB8();
 }
 
+extern void func_88004990(s32, s32);
 void func_88103CE0(void) {
     func_88004990(**(u8 **)((u8 *)D_88104EA0 + 0), 0);
     func_88004990(**(u8 **)((u8 *)D_88104EA0 + 4), 0);
     D_880068B8 = 1;
 }
 
+extern void func_800226C0(s32);
 void func_88103D30(unk_func_88103D30 *arg0) {
     unk_func_88103D30_entry **entry;
     unk_D_88104EA0 *state;
@@ -227,6 +235,7 @@ extern s8 D_8800EF40;
 extern s8 D_8800EF41;
 extern unk_D_88A01C30 *D_88A01C30;
 extern unk_func_88103D30 *D_88A01C34;
+extern void func_88002720(s16 *cursor, u16 count, void *arg2);
 extern s32 GbTower_PollPortState(s8);
 // Per-frame update. unk_16C counts up to 2 and then runs the GbTower_PollPortState checks on port
 // D_88006868 that set the result byte unk_16F; with unk_16C 0 it handles input: after
@@ -343,7 +352,11 @@ void func_88103DC8(void) {
 }
 
 /* mkdraft:func_88104214 begin */
+extern s32 func_800472E0(u8 *arg0);
 extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);
+extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);
+extern void func_800496A4(s32 a0, s32 a1);
+extern void func_8004989C(s32 arg0);
 extern s32 func_80049290(s32 font, s32 flags, const char *text);
 extern void func_8004D5B8(s32 x, s32 y, s32 alignment, const char* format, ...);
 extern void func_800498C4(void);
@@ -360,6 +373,8 @@ extern void func_88002BA0(u8 arg0, u8 arg1, u8 arg2);
 extern void *func_8004B7A4(s32);
 // PORT: func_8004C54C is declared in port_types.h
 extern Gfx *D_800D0510;
+extern Gfx D_80094E38[];
+extern Gfx D_80094F50[];
 extern u8 *D_8800687C;
 
 
@@ -458,12 +473,15 @@ void func_88104214(void)
 extern s32 func_8005CB38(s32, s32);
 extern void *func_8005EE88(s32 arg0, s32 arg1, void *arg2);// PORT: as defined in game/src/585D0.c
 extern s32 func_800532C4(s32);
+extern s32 func_80053524(s32, void *);
 extern s32 func_8800005C(void);
 // PORT: func_8004C874 is declared in port_types.h
 // PORT: func_8004C54C is declared in port_types.h
 extern s32 func_88004804(void *, s32, s32, s32, s32, s32, s32, s32, s32, void *, void *, void *, void *, s32, s32);
-
-
+extern void func_88104214(void);
+extern s32 D_880068B4;
+extern u8 D_88000E4C[];
+extern unk_D_8800ED50 D_8800ED50[];
 
 
 s32 func_88104730(u8 arg0) {

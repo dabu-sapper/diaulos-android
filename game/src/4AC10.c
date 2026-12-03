@@ -1,12 +1,9 @@
 #include "global.h"
 #include "4AC10.h"
-#include "44E70.h"
-#include "7A50.h"
-#include "8470.h"
-#include "4CC20.h"
 
 
 extern Gfx *D_800D0510;
+extern void GfxRect_DrawTextured(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
 void Ui_DrawTexturedRect8x8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     s32 local0;
     s32 local1;
@@ -67,6 +64,9 @@ void Ui_DrawBorderStyleC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+extern Gfx *D_800D0510;
+extern s32 StageContext_IsHighResolution(void);
+extern u8 D_80094DE0[];
 void Ui_FillInsetRectangleA(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
     gDPSetFillColor(D_800D0510++, (arg4 << 16) | arg4);
@@ -77,6 +77,9 @@ void Ui_FillInsetRectangleA(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
     }
 }
 
+extern Gfx *D_800D0510;
+extern s32 StageContext_IsHighResolution(void);
+extern u8 D_80094DE0[];
 void Ui_FillInsetRectangleB(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
     gDPSetFillColor(D_800D0510++, (arg4 << 16) | arg4);
@@ -125,6 +128,10 @@ void Ui_DrawGradientQuad(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *a
 }
 /* mkdraft:Ui_DrawGradientQuad end */
 
+extern Gfx *D_800D0510;
+extern s32 StageContext_IsHighResolution(void);
+extern u8 D_80094E38[];
+extern u8 D_80094F50[];
 void Ui_DrawBorderedPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     if (StageContext_IsHighResolution() != 0) {
@@ -138,6 +145,10 @@ void Ui_DrawBorderedPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
+extern Gfx *D_800D0510;
+extern s32 StageContext_IsHighResolution(void);
+extern u8 D_80094E38[];
+extern u8 D_80094F50[];
 void Ui_DrawGradientPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     if (arg2 >= 15 && arg3 >= 15) {
         if (StageContext_IsHighResolution() != 0) {
@@ -155,6 +166,10 @@ void Ui_DrawGradientPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
+extern Gfx *D_800D0510;
+extern s32 StageContext_IsHighResolution(void);
+extern u8 D_80094E38[];
+extern u8 D_80094F50[];
 void func_8004AE3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     if (StageContext_IsHighResolution() != 0) {
@@ -172,6 +187,8 @@ extern Gfx *D_800D0510;
 extern s32 StageContext_IsHighResolution(void);
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
+extern u8 D_80094E38[];
+extern u8 D_80094F50[];
 void func_8004AF18(s32 arg0, s32 arg1) {
     void *result; // PORT: a pointer (was 32-bit)
     if (StageContext_IsHighResolution() != 0) {
@@ -190,6 +207,7 @@ void func_8004AF18(s32 arg0, s32 arg1) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
+extern void func_8004AF18(s32, s32);
 void Ui_DrawAnimatedTextureMarker(s16 arg0, s16 arg1)
 {
   s16 phase = D_800950D0;
@@ -210,6 +228,7 @@ void Ui_DrawAnimatedTextureMarker(s16 arg0, s16 arg1)
 }
 
 /* mkdraft:func_8004B09C begin */
+extern void GfxRect_DrawTextured(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
 extern s32 func_8004D1FC(u8 *arg0);
 extern f32 D_80087E50[];
 
@@ -217,6 +236,7 @@ extern f32 D_80087E50[];
 // arg4 points at a u16 angle; the corner inset follows that angle's sine
 // (D_80087E50 is the 512-entry sine table indexed by angle >> 4) and advances
 // by 0x2000 per frame when arg8 is nonzero.
+
 
 s32 func_8004B09C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 *arg4, u8 arg5, u8 arg6, u8 arg7, s32 arg8) {
     s32 sp6C;
@@ -249,6 +269,7 @@ s32 func_8004B09C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 *arg4, u8 arg5, u8
 }
 /* mkdraft:func_8004B09C end */
 
+extern s32 func_8004B09C(s32, s32, s32, s32, u16 *, u8, u8, u8, s32);
 void func_8004B2CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6, s32 arg7) {
     func_8004B09C(arg0, arg1, arg2, arg3, D_80095110, arg4, arg5, arg6, arg7);
 }
@@ -257,55 +278,57 @@ void func_8004B314(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_8004B09C(arg0, arg1, arg2, arg3, D_80095114, 0xF0, 0xD4, 0x68, 1);
 }
 
+extern u8 *func_8004CA60(void *texture);
 extern void func_800459AC(u8 *image, u8 format, u8 size, u16 width, s32 height, s32 swapped, s32 palette, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
+extern void GfxRect_DrawTextured(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
 
 // Draws a nine-slice frame from the single texture in arg4. The four corners are drawn at the texture's own size and
 // the four edges are stretched between them; an edge passes 0 for the texture coordinate of the axis it stretches,
 // together with dsdx or dtdy 0, which repeats the corner's first column or row across the edge. The nine-slice
 // center is not drawn. tex_s and tex_t are the texture coordinates of the last texel.
 
+
 void func_8004B35C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4) {
-    TextureRenderHeader *hdr;
     s16 x;
     s16 y;
     s32 tex_s;
     s32 tex_t;
+    s32 pad; // FAKE: unused; the fourth local slot moves x and y from 0x5C/0x58 to 0x58/0x54. Diff score 48 without it.
 
     if (arg4 == NULL) {
         return;
     }
-    hdr = (TextureRenderHeader *)arg4;
-    func_800459AC(func_8004CA60(arg4), hdr->format, hdr->size, hdr->width, hdr->height, 1, 0, 2, 2, 0, 0,
+    func_800459AC(func_8004CA60(arg4), arg4[4], arg4[5], *(u16 *)(arg4 + 0), *(u16 *)(arg4 + 2), 1, 0, 2, 2, 0, 0,
                   0, 0);
     x = arg0;
     y = arg1;
-    tex_t = (hdr->height - 1) << 5;
-    GfxRect_DrawTextured(x, y, hdr->width, hdr->height, 0, tex_t, 0x400, -0x400, 0);
+    tex_t = (*(u16 *)(arg4 + 2) - 1) << 5;
+    GfxRect_DrawTextured(x, y, *(u16 *)(arg4 + 0), *(u16 *)(arg4 + 2), 0, tex_t, 0x400, -0x400, 0);
 
     // Top edge, then the top-right corner.
-    tex_s = (hdr->width - 1) << 5;
-    tex_t = (hdr->height - 1) << 5;
-    GfxRect_DrawTextured(arg0 + hdr->width, y, arg2 - hdr->width * 2, hdr->height, tex_s,
+    tex_s = (*(u16 *)(arg4 + 0) - 1) << 5;
+    tex_t = (*(u16 *)(arg4 + 2) - 1) << 5;
+    GfxRect_DrawTextured(arg0 + *(u16 *)(arg4 + 0), y, arg2 - *(u16 *)(arg4 + 0) * 2, *(u16 *)(arg4 + 2), tex_s,
                          tex_t, 0, -0x400, 0);
-    tex_s = (hdr->width - 1) << 5;
-    tex_t = (hdr->height - 1) << 5;
-    GfxRect_DrawTextured(arg0 + arg2 - hdr->width, y, hdr->width, hdr->height, tex_s, tex_t,
+    tex_s = (*(u16 *)(arg4 + 0) - 1) << 5;
+    tex_t = (*(u16 *)(arg4 + 2) - 1) << 5;
+    GfxRect_DrawTextured(arg0 + arg2 - *(u16 *)(arg4 + 0), y, *(u16 *)(arg4 + 0), *(u16 *)(arg4 + 2), tex_s, tex_t,
                          -0x400, -0x400, 0);
 
     // Left edge, then the bottom-left corner.
-    GfxRect_DrawTextured(x, arg1 + hdr->height, hdr->width, arg3 - hdr->height * 2, 0, 0, 0x400,
+    GfxRect_DrawTextured(x, arg1 + *(u16 *)(arg4 + 2), *(u16 *)(arg4 + 0), arg3 - *(u16 *)(arg4 + 2) * 2, 0, 0, 0x400,
                          0, 0);
-    GfxRect_DrawTextured(x, arg1 + arg3 - hdr->height, hdr->width, hdr->height, 0, 0, 0x400,
+    GfxRect_DrawTextured(x, arg1 + arg3 - *(u16 *)(arg4 + 2), *(u16 *)(arg4 + 0), *(u16 *)(arg4 + 2), 0, 0, 0x400,
                          0x400, 0);
 
     // Bottom edge, right edge, then the bottom-right corner.
-    tex_s = (hdr->width - 1) << 5;
-    GfxRect_DrawTextured(arg0 + hdr->width, arg1 + arg3 - hdr->height,
-                         arg2 - hdr->width * 2, hdr->height, tex_s, 0, 0, 0x400, 0);
-    tex_s = (hdr->width - 1) << 5;
-    GfxRect_DrawTextured(arg0 + arg2 - hdr->width, arg1 + hdr->height, hdr->width,
-                         arg3 - hdr->height * 2, tex_s, 0, -0x400, 0, 0);
-    tex_s = (hdr->width - 1) << 5;
-    GfxRect_DrawTextured(arg0 + arg2 - hdr->width, arg1 + arg3 - hdr->height, hdr->width,
-                         hdr->height, tex_s, 0, -0x400, 0x400, 0);
+    tex_s = (*(u16 *)(arg4 + 0) - 1) << 5;
+    GfxRect_DrawTextured(arg0 + *(u16 *)(arg4 + 0), arg1 + arg3 - *(u16 *)(arg4 + 2),
+                         arg2 - *(u16 *)(arg4 + 0) * 2, *(u16 *)(arg4 + 2), tex_s, 0, 0, 0x400, 0);
+    tex_s = (*(u16 *)(arg4 + 0) - 1) << 5;
+    GfxRect_DrawTextured(arg0 + arg2 - *(u16 *)(arg4 + 0), arg1 + *(u16 *)(arg4 + 2), *(u16 *)(arg4 + 0),
+                         arg3 - *(u16 *)(arg4 + 2) * 2, tex_s, 0, -0x400, 0, 0);
+    tex_s = (*(u16 *)(arg4 + 0) - 1) << 5;
+    GfxRect_DrawTextured(arg0 + arg2 - *(u16 *)(arg4 + 0), arg1 + arg3 - *(u16 *)(arg4 + 2), *(u16 *)(arg4 + 0),
+                         *(u16 *)(arg4 + 2), tex_s, 0, -0x400, 0x400, 0);
 }

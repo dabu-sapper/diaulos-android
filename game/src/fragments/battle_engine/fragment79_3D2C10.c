@@ -1,6 +1,5 @@
 #include "global.h"
 #include "fragment79.h"
-#include "6E850.h"
 
 
 #define SQ(x) ((x) * (x))

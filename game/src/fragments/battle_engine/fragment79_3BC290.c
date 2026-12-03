@@ -1,8 +1,8 @@
 #include "global.h"
 #include "fragment79.h"
-#include "638E0.h"
 
 
+extern void func_84149D54(void *, u8, u8);
 void func_8414CA00(s32 arg0, u8 arg1, u8 arg2) {
     u8 rec[0x20];
     u8 pad[8];
@@ -53,6 +53,7 @@ void func_8414CB10(void *arg0, u8 arg1, u8 arg2) {
     *(u16 *)(selected + 0x1E) = *(u16 *)(mon + 0x28);
 }
 
+extern void func_84149D54(void *, u8, u8);
 
 
 void func_8414CB74(u8 *arg0, u8 arg1, u8 arg2) {
@@ -112,6 +113,8 @@ void func_8414CD18(void *state, u8 side, u8 move) {
     }
 }
 
+extern u8 *func_84154B64(u8);
+extern u16 func_84148560(u16, u16, u8);
 void func_8414CDB8(u8 *arg0, u8 arg1, u8 arg2) {
     u8 *value;
     value = func_84154B64(arg1);
@@ -119,6 +122,7 @@ void func_8414CDB8(u8 *arg0, u8 arg1, u8 arg2) {
         func_84148560(*(u16 *)(value + 0x28), *(u16 *)(value + 0x2A), arg2);
 }
 
+extern u8 * func_84154B64(u8);
 void BattleEffects_PlanSharedHP(void *state, u8 side) {
     s32 own_hp;
     s32 other_hp;
@@ -190,6 +194,7 @@ void func_8414CF74(s32 arg0, u8 arg1, u8 arg2) {
     *(u16 *)(value + 0x1A) = *(s32 *)(rec + 0xC) >> 2;
 }
 
+extern void func_84149D54(void *, u8, u8);
 extern void func_84154FC4(void *, u8, u8);
 extern u8 *D_841951F8[];
 
@@ -233,6 +238,7 @@ void func_8414D008(void *state, u8 side, u8 move) {
 }
 
 /* mkdraft:func_8414D198 begin */
+extern u8 func_80062D20(u8 arg0);
 
 
 void func_8414D198(void *state, u8 side) {
@@ -394,6 +400,7 @@ void BattleEffects_PlanResidualDamage(void *state, u8 side) {
     }
 }
 
+extern u8 func_80062D20(u8 arg0);
 void func_8414D51C(s32 arg0, u8 arg1) {
     u8 *value;
     u8 move;
@@ -453,6 +460,7 @@ u8 func_80062D20(u8 arg0);
 // indexed by side.
 
 
+extern u8 func_84154B24(void);
 s32 func_8414D680(u8 arg0, u8 arg1) {
     s32 sp1C;
     u8 temp_v0;
@@ -502,10 +510,12 @@ void func_8414D720(Frag79Entry *arg0, u8 arg1) {
         }
     }
 }
+extern u8 func_84154B24(void);
 extern void func_8414FC30(void *, u8);
 // PORT: BattlePlan_UpdateMoveAccuracy is declared in fragment79.h
 extern void func_8414D198(void *, u8);
 extern void func_84153E28(void *, u8);
+extern u8 func_80062D20(u8);
 void BattleEffects_CopyOpposingMove(void *state) {
     u8 side;
     u8 other;
@@ -571,6 +581,7 @@ void func_8414DA70(void *state) {
 }
 
 extern s32 func_800630C0(u8);
+extern s32 func_84155544(u8 *, u8);
 void BattleEffects_AddMoveTypeResponse(Fragment79EffectView *view, u8 side) {
     u8 other;
     const u8 *selected;
@@ -595,8 +606,12 @@ void BattleEffects_AddMoveTypeResponse(Fragment79EffectView *view, u8 side) {
     }
 }
 
+extern u8 *func_84154B64(u8);
+extern u8 func_84154B24(void);
+extern u8 func_80062D20(u8);
 
 
+extern void BattleEffects_AddMoveTypeResponse(Fragment79EffectView *, u8);
 
 
 void func_8414DC58(s32 arg0, u8 arg1) {
@@ -635,6 +650,9 @@ void func_8414DC58(s32 arg0, u8 arg1) {
     }
 }
 
+extern u8 func_84154B24(void);
+extern u8 *func_84154B64(u8);
+extern u8 func_80062D20(u8);
 
 
 void func_8414DD94(void *state) {
@@ -726,6 +744,8 @@ void BattleEffects_SetOpposingAmountFromHP(void *state) {
     }
 }
 
+extern u8 *func_84154B64(u8);
+extern u8 *func_84154B30(u8);
 extern s32 func_84156618(u8, u8, u8);
 extern s32 func_800630C0(u8);
 
@@ -829,6 +849,8 @@ void BattleEffects_DoubleConditionalScale(void *state) {
     }
 }
 
+extern u8 func_84154B24();
+extern s32 func_841556C4(u8 *, u8);
 void func_8414E658(s32 arg0)
 {
   struct LocalState
@@ -898,6 +920,10 @@ void BattleEffects_DoubleScaleForIncomingAmount(void *state) {
 }
 
 /* mkdraft:func_8414E880 begin */
+extern u8 func_84154B24(void);
+extern u8 *func_84154B64(u8);
+extern u8 func_80062D20(u8);
+extern void func_8414DC58(s32, u8);
 
 
 void func_8414E880(s32 arg0) {
@@ -962,6 +988,9 @@ void func_8414E880(s32 arg0) {
 /* mkdraft:func_8414E880 end */
 
 /* mkdraft:func_8414EA4C begin */
+extern u8 func_84154B24(void);
+extern u8 *func_84154B64(u8);
+extern u8 func_80062D20(u8);
 
 // Clears amount_0A of the active side when the guard bit selected by its move is set in the
 // opposing side record, and clears amount_0A of the inactive side unless the guard bit is set.
@@ -1032,6 +1061,9 @@ void BattleEffects_ApplyOpposingByteWeight(s32 state) {
         (divisor - *((u8 *)(u32)state + other + 0xC)) / divisor;
 }
 
+extern void func_8414DC58(s32, u8);
+extern void func_8414EA4C(s32);
+extern void BattleEffects_ApplyOpposingByteWeight(s32);
 void func_8414EC18(s32 arg0) {
     u8 current;
     u8 other;
@@ -1074,6 +1106,9 @@ void BattleEffects_HalveAmountsForStatus(void *state) {
     }
 }
 
+extern void func_8414D720(Frag79Entry *, u8);
+extern void func_8414E880(s32);
+extern void func_8414EC18(s32);
 u8 func_84154B24();
 void func_8414ED5C(s32 arg0) {
     u8 sp1F;

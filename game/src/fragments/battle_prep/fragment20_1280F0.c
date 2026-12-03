@@ -1,14 +1,5 @@
 #include "global.h"
 #include "fragment20.h"
-#include "3280.h"
-#include "4420.h"
-#include "47580.h"
-#include "4CC20.h"
-#include "6AA80.h"
-#include "6DDA0.h"
-#include "78D0.h"
-#include "8470.h"
-#include "36220.h"
 
 
 extern Func826002BCState *D_82615324;
@@ -92,6 +83,7 @@ void func_82600020(u8 *arg0) {
     TrailEffect_Initialize();
 }
 
+extern Func826002BCState *D_82615324;
 void func_826002BC(Func826002BCContext *arg0) {
     s16 *fallback;
     s32 i;
@@ -138,6 +130,8 @@ extern void Gfx_FreeDisplayListBuffers(void);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
 extern s32 func_8004C4B0(s32);
+extern u8 *func_80047588(s32, s32);
+extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 // PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
@@ -146,6 +140,7 @@ extern void func_8004C398(void);
 extern void func_80051D64(s32, s32);
 extern s32 func_80054E48(s32);
 extern s32 func_80055948(s32);
+extern s32 func_8006D268(u16);
 extern void func_826005F0(void *);
 extern void func_826020C0(void *);
 

@@ -1,21 +1,12 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment42.h"
-#include "3A00.h"
-#include "56F90.h"
-#include "65820.h"
-#include "78D0.h"
-#include "audio_cue_dispatch.h"
-#include "dp_intro.h"
-#include "517E0.h"
-#include "8470.h"
-#include "585D0.h"
-#include "3280.h"
-#include "4CC20.h"
-#include "fragment30_globals.h"
 
 
+extern u8 *D_88A01C64;
+extern void func_800226C0(s32);
 extern void func_88A01990(void);
+extern void func_80052ECC(s32);
 extern void func_80054E48(s32);
 s32 func_88D00020(void) {
     s32 ret = 0;
@@ -67,10 +58,14 @@ s32 func_88D00020(void) {
 M2C_UNK GfxImage_FillCurrent(M2C_UNK *, M2C_UNK);   /* extern */
 M2C_UNK GfxImage_FillRectangle(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_80008648();                            /* extern */
+M2C_UNK BgStage_DrawFrame();                            /* extern */
+M2C_UNK func_800495F8(); /* extern */
 M2C_UNK func_800496A4(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8004972C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_800498C4();                            /* extern */
 M2C_UNK func_800499EC();                            /* extern */
+extern M2C_UNK D_800D0510;
+extern u8 *D_88A01C64;
 extern M2C_UNK D_88D00940;
 extern M2C_UNK D_88D0094C;
 extern M2C_UNK D_88D00984;
@@ -110,6 +105,9 @@ void func_88D00178(void) {
     func_80008648();
 }
 /* mkdraft:func_88D0038C begin */
+extern s32 func_80001FF0(void);
+extern void StageFade_StartFromOpaque(s32);
+extern void func_80064D28(void);
 
 void func_88D0038C(void) {
     u16 count;
@@ -127,6 +125,7 @@ void func_88D0038C(void) {
 }
 /* mkdraft:func_88D0038C end */
 
+extern void func_80064D28(void);
 void func_88D00488(void) {
     s32 result;
     do {
@@ -137,7 +136,10 @@ void func_88D00488(void) {
 }
 
 /* mkdraft:func_88D004C8 begin */
+extern s32 func_80001FF0(void);
 extern void func_800225C4(s32);
+extern void StageFade_StartFromTransparent(s32);
+extern void func_80064D28(void);
 
 void func_88D004C8(void) {
     u16 count;
@@ -157,19 +159,23 @@ void func_88D004C8(void) {
 /* mkdraft:func_88D004C8 end */
 
 // PORT: mem_pool_try_init is declared in main_pool.h
+extern void func_80057908(s32);
 extern s32 func_8005DA1C(s32);
 extern u8 func_8005D92C(s32);
+extern void func_8005DC48(s32, u8 *);
+extern void func_8005A014(s32);
+extern void func_8005A034(s32);
 extern s32 func_80055948(s32);
 extern void func_88A00D0C(s32);
-
-
+extern s8 D_88006868[];
+extern u8 D_8800686D[];
 void func_88D005CC(void) {
     s32 pool = mem_pool_try_init(0x14000, 0);
     func_80057908(0);
-    D_88006868 = 0;
-    *(s16 *)(&D_88006868 + 2) = func_8005DA1C(D_88006868);
-    *(&D_88006868 + 4) = func_8005D92C(D_88006868);
-    func_8005DC48(D_88006868, D_8800686D);
+    D_88006868[0] = 0;
+    *(s16 *)(D_88006868 + 2) = func_8005DA1C(D_88006868[0]);
+    D_88006868[4] = func_8005D92C(D_88006868[0]);
+    func_8005DC48(D_88006868[0], D_8800686D);
     func_8005A014(0);
     func_8005A034(0);
     func_80055948(3);
@@ -182,10 +188,13 @@ extern void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
 extern u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47580.c
+extern s32 D_8800687C;
 // PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
+extern void Gfx_FreeDisplayListBuffers(void);
+extern void func_80057944(s32 arg0);
 s32 fragment42_main(s32 arg0, s32 arg1) {
     void *stage; // PORT: a pointer (was 32-bit)
     main_pool_push_state(0x4946554C);

@@ -1,6 +1,5 @@
 #include "global.h"
 #include "AC80.h"
-extern void _bzero(s32 *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 HAL_Printf(s16, s16, const char*, ...);
@@ -20,15 +19,15 @@ void profiler_log_worker_time(s32 arg0) {
     if (arg0 == 0) {
         ((ProfilerRecordWorker *)&D_800D0F90)[*(s16 *)((u8 *)&D_800D0F90 + 0x25A)].times[arg0] = gSched.lastRetrace; // PORT: was D_800CDA28
     } else {
-        ((ProfilerRecordWorker *)&D_800D0F90)[((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1].times[arg0] = osGetTime();
+        ((ProfilerRecordWorker *)&D_800D0F90)[*(s16 *)((u8 *)&D_800D0F90 + 0x25A)].times[arg0] = osGetTime();
     }
     if (arg0 == 3) {
-        if (((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 == 2) {
-            ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 = 0;
+        if (*(s16 *)((u8 *)&D_800D0F90 + 0x25A) == 2) {
+            *(s16 *)((u8 *)&D_800D0F90 + 0x25A) = 0;
         } else {
-            ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 += 1;
+            *(s16 *)((u8 *)&D_800D0F90 + 0x25A) += 1;
         }
-        ((ProfilerRecordWorker *)&D_800D0F90)[((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1].count = 0;
+        ((ProfilerRecordWorker *)&D_800D0F90)[*(s16 *)((u8 *)&D_800D0F90 + 0x25A)].count = 0;
     }
 }
 /* mkdraft:profiler_log_worker_time end */
@@ -36,7 +35,7 @@ void profiler_log_worker_time(s32 arg0) {
 extern u8 D_800D0F90;
 void profiler_log_thread4_time(void) {
     ProfilerRecordA170 *record = (ProfilerRecordA170 *)&D_800D0F90;
-    record += ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1;
+    record += *(s16 *)((u8 *)&D_800D0F90 + 0x25A);
     if (record->count < 8) {
         record->times[record->count] = osGetTime();
         record->count++;
@@ -47,28 +46,29 @@ extern u8 D_800D0F90;
 OSTime profiler_log_gfx_time(s32 arg0) {
     OSTime time;
     if (arg0 == 0) {
-        if (((ProfilerStateAC80 *)&D_800D0F90)->frameIdx2 == 2) {
-            ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx2 = 0;
+        if (*(s16 *)((u8 *)&D_800D0F90 + 0x25C) == 2) {
+            *(s16 *)((u8 *)&D_800D0F90 + 0x25C) = 0;
         } else {
-            ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx2 += 1;
+            *(s16 *)((u8 *)&D_800D0F90 + 0x25C) += 1;
         }
-        ((ProfilerRecordA1E8 *)&D_800D0F90 + ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx2)->count = 0;
+        ((ProfilerRecordA1E8 *)&D_800D0F90 + *(s16 *)((u8 *)&D_800D0F90 + 0x25C))->count = 0;
     }
     time = osGetTime();
-    ((ProfilerRecordA1E8 *)&D_800D0F90 + ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx2)->times[arg0] = time;
+    ((ProfilerRecordA1E8 *)&D_800D0F90 + *(s16 *)((u8 *)&D_800D0F90 + 0x25C))->times[arg0] = time;
     return time;
 }
 
 extern u8 D_800D0F90;
 void profiler_log_vblank_time(void) {
     ProfilerRecord *record = (ProfilerRecord *)&D_800D0F90;
-    record += ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx2;
+    record += *(s16 *)((u8 *)&D_800D0F90 + 0x25C);
     if (record->count < 8) {
         record->times[record->count] = osGetTime();
         record->count++;
     }
 }
 
+extern Gfx *D_800D0510;
 void draw_profiler_rect(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 y;
     s32 y2;
@@ -119,6 +119,7 @@ void draw_profiler_bar_cpu_keep_max(OSTime start, OSTime end, s16 posY, s16 *las
     if (ulx < lrx) draw_profiler_rect(ulx, lrx, posY, 0xA67F);
 }
 
+extern void draw_profiler_rect(s32, s32, s32, s32);
 void draw_reference_profiler_bars(void) {
     draw_profiler_rect(0x1E, 0x4F, 0xDC, 0x2ABF);
     draw_profiler_rect(0x4F, 0x80, 0xDC, 0xFFCB);
@@ -126,13 +127,15 @@ void draw_reference_profiler_bars(void) {
     draw_profiler_rect(0xB1, 0xE2, 0xDC, 0xF94B);
 }
 
+extern u8 D_800D0F90;
+extern s16 D_80087E30;
 
 void func_8000A730(void) {
     s32 i;
     ProfilerFrameDataAC80 *profiler =
-        &((ProfilerStateAC80 *)&D_800D0F90)->data[(((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 == 0) ? 2 : ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 - 1];
+        &(*(ProfilerFrameDataAC80 (*)[3])&D_800D0F90)[(*(s16 *)((u8 *)&D_800D0F90 + 0x25A) == 0) ? 2 : *(s16 *)((u8 *)&D_800D0F90 + 0x25A) - 1];
     ProfilerFrameDataAC80 *profiler_2 =
-        &((ProfilerStateAC80 *)&D_800D0F90)->data[(((ProfilerStateAC80 *)&D_800D0F90)->frameIdx2 == 0) ? 2 : ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx2 - 1];
+        &(*(ProfilerFrameDataAC80 (*)[3])&D_800D0F90)[(*(s16 *)((u8 *)&D_800D0F90 + 0x25C) == 0) ? 2 : *(s16 *)((u8 *)&D_800D0F90 + 0x25C) - 1];
     OSTime clockStart = profiler->gameTimes[0] - 0xBC0F8;
 
     draw_profiler_bar_cpu(clockStart, profiler->gameTimes[0], profiler->gameTimes[1], 212, 0xFFCB);
@@ -161,13 +164,13 @@ void func_8000A730(void) {
 void func_8000AA2C(void) {
     s32 i;
     ProfilerFrameDataAC80 *profiler =
-        &((ProfilerStateAC80 *)&D_800D0F90)->data[(((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 == 0) ? 2 : ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 - 1];
+        &(*(ProfilerFrameDataAC80 (*)[3])&D_800D0F90)[(*(s16 *)((u8 *)&D_800D0F90 + 0x25A) == 0) ? 2 : *(s16 *)((u8 *)&D_800D0F90 + 0x25A) - 1];
     OSTime clockStart = profiler->gameTimes[0] <= profiler->soundTimes[0] ? profiler->gameTimes[0] : profiler->soundTimes[0];
     OSTime gameDuration = profiler->gameTimes[1] - clockStart;
     OSTime renderDuration = profiler->gameTimes[2] - profiler->gameTimes[1];
     OSTime taskStart = 0;
     ProfilerFrameDataAC80 *profiler_2 =
-        &((ProfilerStateAC80 *)&D_800D0F90)->data[(((ProfilerStateAC80 *)&D_800D0F90)->frameIdx2 == 0) ? 2 : ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx2 - 1];
+        &(*(ProfilerFrameDataAC80 (*)[3])&D_800D0F90)[(*(s16 *)((u8 *)&D_800D0F90 + 0x25C) == 0) ? 2 : *(s16 *)((u8 *)&D_800D0F90 + 0x25C) - 1];
     OSTime rspDuration = profiler_2->gfxTimes[1] - profiler_2->gfxTimes[0];
     OSTime rdpDuration = profiler_2->gfxTimes[2] - profiler_2->gfxTimes[0];
     OSTime vblank = 0;
@@ -215,6 +218,7 @@ void func_8000AA2C(void) {
 
     draw_reference_profiler_bars();
 }
+extern Gfx* D_800D0510;
 void draw_profiler(s32 profiler_mode) {
     s32 ulx;
     s32 uly;
@@ -250,6 +254,7 @@ void draw_profiler(s32 profiler_mode) {
 
 // Profiler frame record, 0xC8 bytes, as in Pokemon Stadium's ProfilerFrameData
 // (src/profiler.h); three of them start at D_800D0F90.
+extern s16 D_80087E30;
 // 1 / 770296.0f each, the scale Pokemon Stadium's print_profiler_metrics applies.
 
 // Same code as Pokemon Stadium's print_profiler_metrics (src/profiler.c); GS first
@@ -278,6 +283,7 @@ void clear_profiler_data(void) {
 }
 
 /* mkdraft:func_8000B28C begin */
+extern s16 D_80087E30;
 
 void func_8000B28C(void) {
     *(OSTime *)&D_80087E30 = 0;

@@ -1,8 +1,6 @@
 #include "global.h"
 #include "controller.h"
 #include "6670.h"
-#include "56F90.h"
-#include "BF50.h"
 
 
 // Defined in this file so IDO's assembler can give each port's status and pad
@@ -38,6 +36,7 @@ void func_80005A70(void) {
     }
 }
 
+extern s16 MathUtil_Atan2s(f32, f32);
 void func_80005B88(ControllerState *state) { s16 x; s16 y; f32 x_norm; f32 y_norm; f32 magnitude; f32 old_magnitude; f32 scale; x = state->stickX; state->stickXNorm = 0.0f; state->stickYNorm = 0.0f; if (x < -7) { state->stickXNorm = (f32)(x + 6); } if (x >= 8) { state->stickXNorm = (f32)(x - 6); } y = state->stickY; if (y < -7) { state->stickYNorm = (f32)(y + 6); } if (y >= 8) { state->stickYNorm = (f32)(y - 6); } x_norm = state->stickXNorm; y_norm = state->stickYNorm; magnitude = sqrtf((x_norm * x_norm) + (y_norm * y_norm)); state->stickMagnitude = magnitude; if (magnitude > 64.0f) { scale = 64.0f / state->stickMagnitude; state->stickMagnitude = 64.0f; state->stickXNorm = x_norm * scale; state->stickYNorm = y_norm * scale; } if (state->stickMagnitude > 0.0f) { state->stickAngle = MathUtil_Atan2s(-state->stickYNorm, state->stickXNorm); } }
 
 extern s16 D_80087210;
@@ -67,10 +66,11 @@ void func_80005CA4(ControllerState *arg0) {
     arg0->buttonsRepeat = arg0->buttonsPressed | result;
 }
 
-extern void Cont_BlockEepromQueue(void);
+extern void Cont_BlockEepromQueue(void); extern OSMesgQueue D_800CE100;
 void Cont_StartReadInputs(void) { Cont_BlockEepromQueue(); osContStartReadData(&D_800CE100); }
 
 /* mkdraft:func_80005F0C begin */
+extern s32 GbPak_PollConnection();
 extern OSMesgQueue D_800CE100;
 
 // Reads the four controller slots once per call: latches the raw pad buttons,
@@ -236,6 +236,8 @@ void Cont_NoBlockEepromQueue(void) { extern OSMesgQueue D_800CE150; osSendMesg(&
 void Cont_InitEepromQueue(void) { extern OSMesgQueue D_800CE150; extern OSMesg D_800CE14C; osCreateMesgQueue(&D_800CE150, &D_800CE14C, 1); osSendMesg(&D_800CE150, NULL, OS_MESG_NOBLOCK); }
 
 extern s32 osEepromProbe(OSMesgQueue *);
+extern OSMesgQueue D_800CE100;
+extern OSMesgQueue D_800CE100;
 
 u8 func_8000644C(void)
 {

@@ -1,8 +1,5 @@
 #include "global.h"
-#include "4EE50.h"
 #include "fragment44.h"
-#include "4AC10.h"
-#include "4CC20.h"
 
 
 extern Snapshot_8AF09B60 *D_8AF27960;
@@ -39,8 +36,9 @@ void func_8AF1EA34(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
 extern Blob14_8AF1DCD4 D_8AF39190; extern s32 D_8AF27968; void func_8AF1EAC8(void) { _bzero(&D_8AF39190, 0xE); D_8AF27968 = 0; }
 
 extern Blob14_8AF1DCD4 D_8AF391A0;
-
+extern void *D_8AF263C0;
 extern s16 D_8AF2D302;
+extern u8 D_8AF2BDC4[];
 extern s32 func_8AF0326C(void *);
 extern void func_8AF00130(s32);
 extern void func_8AC0686C(void *, s16);
@@ -58,7 +56,10 @@ extern s32 func_8AC06D8C(s32, s32);
 
 extern void func_8AC03C28(void);
 
+extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
 
+
+extern void *D_8AF2BA90;
 
 extern void func_8AC05E40(s32, s32, void *);
 
@@ -137,7 +138,7 @@ void func_8AF1EAF4(void) {
     if (D_8AF27964 == 1) func_8AF1E980();
     func_8004C54C(61, func_8004C874(59, D_8AF3779A + 18));
     *(s16 *)((u8 *)title + 0x32) = 196;
-    sel = func_8AF01718(D_8AF2BA90[0], D_8AF3779A);
+    sel = func_8AF01718(D_8AF2BA90, D_8AF3779A);
     flags = D_8AF2BAB0;
     dest = D_8AF38F10;
     while (1) {
@@ -195,12 +196,13 @@ s16 func_8AF1EEA8(void) {
         }
     }
     func_8AC0686C(&D_8AF39190, *(s16 *)(sub + 0x10));
-    func_8AC0619C((void *)D_8AF38DF0, *(u16 *)((u8 *)&D_8AF2BDC4 + 2));
-    func_8AC06220((void *)D_8AF38E68, *(u16 *)((u8 *)&D_8AF2BDC4 + 2));
-    func_8AC063AC((void *)D_8AF39118, *(u16 *)((u8 *)&D_8AF2BDC4 + 2));
+    func_8AC0619C((void *)D_8AF38DF0, *(u16 *)(D_8AF2BDC4 + 2));
+    func_8AC06220((void *)D_8AF38E68, *(u16 *)(D_8AF2BDC4 + 2));
+    func_8AC063AC((void *)D_8AF39118, *(u16 *)(D_8AF2BDC4 + 2));
     return result;
 }
 extern void func_8AC007B8(s32, s32, s32, s32);
+extern void func_8004B314(s32, s32, s32, s32);
 extern void func_8AC00738(void);
 extern void func_8AC05F00(void *);
 extern s32 func_8AC0665C(s16 *, s16);

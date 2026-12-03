@@ -1,6 +1,5 @@
 #include "global.h"
 #include "638E0.h"
-#include "4CC20.h"
 
 
 // PORT: func_8004C874 is declared in port_types.h

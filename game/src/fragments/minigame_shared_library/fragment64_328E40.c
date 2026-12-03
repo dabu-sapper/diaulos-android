@@ -1,13 +1,14 @@
 #include "global.h"
 #include "fragment64.h"
-#include "44E70.h"
-#include "4CC20.h"
 
 
+extern void func_8004C8C0(s32);
 void func_87F061D0(void) {
     func_8004C8C0(429);
 }
 
+extern Gfx *D_800D0510;
+extern Gfx D_80094E78[];
 void func_87F061F0(void) {
     gSPDisplayList(D_800D0510++, D_80094E78);
     gDPSetCombineLERP(D_800D0510++, PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, PRIMITIVE, 0, TEXEL0, 0,

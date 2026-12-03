@@ -1,17 +1,5 @@
 #include "global.h"
 #include "fragment78.h"
-#include "4AAD0.h"
-#include "585D0.h"
-#include "615D0.h"
-#include "65820.h"
-#include "78D0.h"
-#include "7A50.h"
-#include "56F90.h"
-#include "47580.h"
-#include "8470.h"
-#include "3280.h"
-#include "4420.h"
-#include "controller.h"
 
 
 // Hex number editor state, laid out like the numeric view of fragment77's
@@ -20,6 +8,8 @@
 extern F78EditorState D_8F911650;
 
 /* mkdraft:func_8F900020 begin */
+extern Gfx *D_800D0510;
+extern u8 D_80094DE0[];
 
 void func_8F900020(s32 arg0, s32 arg1, s32 arg2) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
@@ -57,6 +47,8 @@ void func_8F9000D0(void) {
                   state->numeric.geometry[1] + 18, 16);
 }
 
+extern void func_8004972C(s32, s32, s32, s32);
+void func_800495BC();
 void func_8F900200(u8 *arg0, s32 arg1) {
     s32 temp_v0;
 
@@ -72,6 +64,8 @@ void func_8F900200(u8 *arg0, s32 arg1) {
 }
 
 extern void GfxImage_FillCurrent(void *arg0, u16 arg1);
+extern void BgStage_DrawFrame(void);
+extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
 extern u8 func_80060AAC(u8 arg0);
 
 /* The five format strings are function-local static arrays. Block-scope statics emit
@@ -146,7 +140,8 @@ void func_8F9005B4(void) {
     }
 }
 
-
+extern s32 Input_GetRepeatedDPad(void);
+extern s32 D_80087200;
 
 // Same code as fragment77's func_8F802B40 on the editor state at D_8F911650; GS plays
 // no sound on D-pad input and switches on the input value without an s16 conversion.
@@ -225,7 +220,10 @@ s32 func_8F90083C(void) {
     return 1;
 }
 
+extern void func_8005B140(s32);
 extern u8 func_8005D92C(s32);
+extern s32 GbPak_ReadCommand(s32, u8 *, s32, s32);
+extern void GbSave_RequirePakPresent(s32);
 
 // Same code as func_8F900968 with GbPak_ReadCommand instead of GbPak_WriteCommand;
 // GS also sets D_8F911640 to 0xFF80 (0x10000-byte read) or 0x7F80 (0x8000-byte read).
@@ -244,6 +242,7 @@ s32 func_8F9008D0(s32 arg0) {
     return result;
 }
 
+extern s32 GbPak_WriteCommand(s32, u8 *, s32, s32);
 s32 func_8F900968(s32 arg0) {
     s32 result;
 
@@ -445,7 +444,8 @@ u16 func_8F900A6C(s32 arg0) {
 }
 /* mkdraft:func_8F900A6C end */
 
-
+extern u16 func_8F900A6C(s32);
+extern s32 D_80087200;
 s32 func_8F900F14(void) {
     s32 result = 1;
 
@@ -479,7 +479,8 @@ s32 func_8F900F14(void) {
     return result;
 }
 
-
+extern u16 func_8F900A6C(s32);
+extern s32 D_80087200;
 s32 func_8F901078(void) {
     switch (func_8F900A6C((s32)D_80087200)) {
     case 0x8000:
@@ -557,6 +558,9 @@ s32 func_8F901078(void) {
     return 1;
 }
 
+extern void func_80064D28(void);
+extern void func_8F900284(void);
+extern void func_80008648(void);
 void func_8F90132C(void) {
     s32 var_s0;
     s32 var_v0;
@@ -585,7 +589,8 @@ void func_8F90132C(void) {
 }
 
 extern void Input_SetRepeatController(s32);
-
+extern s32 func_8F9008D0(s32);
+extern s32 D_80087200;
 void func_8F9013E4(s32 arg0) {
     D_8F911668 = arg0;
     D_8F911648 = 0;
@@ -601,11 +606,15 @@ void func_8F9013E4(s32 arg0) {
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
+extern void func_80047588(s32, s32);
+extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void func_8F9013E4(s32);
 // PORT: func_80008514 is declared in port_types.h
 extern void func_800086A4(s32);
+extern void StageFade_StartFromOpaque(s32);
 extern void func_80008574(void);
 extern void func_80047610(void);
+extern void Gfx_FreeDisplayListBuffers(void);
 extern s32 D_1000000;
 extern u8 D_446E30[];
 extern u8 D_447D00[];

@@ -1,21 +1,5 @@
 #include "global.h"
-#include "controller.h"
 #include "fragment44.h"
-#include "3280.h"
-#include "4420.h"
-#include "47580.h"
-#include "4AC10.h"
-#include "4CC20.h"
-#include "4EE50.h"
-#include "4F800.h"
-#include "641E0.h"
-#include "65820.h"
-#include "78D0.h"
-#include "audio_cue_dispatch.h"
-#include "3A00.h"
-#include "44E70.h"
-#include "6670.h"
-#include "35D40.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8 StageContext_GetFadeMode(void);
@@ -125,11 +109,15 @@ s32 func_8AF00020(void) {
     return 0;
 }
 
+
+extern void func_80064D28(void);
+extern unk_func_8AF0007C *D_80087200;
 extern unk_func_8AF0007C D_8AF2A590;
+extern unk_func_8AF0007C *D_8AF263C0;
 
 void func_8AF0007C(s32 arg0) {
     func_80064D28();
-    D_8AF2A590 = *(unk_func_8AF0007C *)D_80087200;
+    D_8AF2A590 = *D_80087200;
     if ((D_8AF2BDDC < 4) || (D_8AF2BDD0 != 0) || (arg0 != 1)) {
         D_8AF263C0->pressed = 0;
         D_8AF263C0->held = 0;
@@ -137,6 +125,7 @@ void func_8AF0007C(s32 arg0) {
     }
 }
 
+extern void func_800226C0(s32);
 void func_8AF00130(s32 code) {
     func_800226C0(code);
 }
@@ -250,11 +239,14 @@ s32 func_8AF003A8(s16 arg0) {
 }
 
 /* mkdraft:func_8AF00410 begin */
+extern s32 D_8AF2BF10;
+extern s32 func_8AF00360(s32);
 extern void func_8AC00FFC(s32);
 extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
+extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 
 u8 *func_8AF00410(s16 arg0) {
@@ -290,13 +282,18 @@ u8 *func_8AF00410(s16 arg0) {
 /* mkdraft:func_8AF00410 end */
 
 /* mkdraft:func_8AF00504 begin */
+extern u8 *func_8AF0017C(s16);
+extern s32 D_8AF2BF10;
+extern s32 func_8AF00360(s32);
 extern void func_8AC00FFC(s32);
 extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
+extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 func_8AC00DF4();
+
 
 u8 *func_8AF00504(s16 arg0) {
     static F44LoadState sLoadState;
@@ -335,6 +332,8 @@ u8 *func_8AF00504(s16 arg0) {
     return load.entry;
 }
 /* mkdraft:func_8AF00504 end */
+
+extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 extern void func_8AC00738();
 void func_8AF00620(void) {
     s32 var_s1;
@@ -354,6 +353,9 @@ void func_8AF00620(void) {
 
 /* mkdraft:func_8AF00690 begin */
 extern void func_8AC01064(s32);
+extern s32 func_8AF00360(s32);
+extern s32 D_8AF2BF10;
+
 
 void func_8AF00690(void) {
     u8 *entry;
@@ -688,6 +690,12 @@ void func_8AF00E24(void) {
 }
 
 /* mkdraft:func_8AF01020 begin */
+extern u8 D_80094E38[];
+extern u8 D_80094F50[];
+extern s32 func_8004D1FC(u8 *arg0);
+extern Gfx *D_800D0510;
+extern f32 D_80087E50[];
+extern s32 D_8AF2BDC4;
 
 
 void func_8AF01020(s16 arg0, s16 arg1) {
@@ -696,7 +704,7 @@ void func_8AF01020(s16 arg0, s16 arg1) {
     // FAKE: ((D_8AF2BDC4 << 6) << 6) folds to << 0xC; the unfolded pair claims one extra
     // temp-walk slot, which puts the index chain's integer temps in retail order
     // (t6, t7, t8, t9, t2, t3). Diff score 350 with a single << 0xC.
-    arg0 += 10.0f * D_80087E50[((((s32)D_8AF2BDC4 << 6) << 6) & 0xFFFF) >> 4];
+    arg0 += 10.0f * D_80087E50[(((D_8AF2BDC4 << 6) << 6) & 0xFFFF) >> 4];
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_8004D1FC((u8 *) D_8AF2BF20);
     gSPTextureRectangle(D_800D0510++, arg0 << 2, arg1 << 2, (arg0 + 0x28) << 2, (arg1 + 0x19) << 2, G_TX_RENDERTILE, 0, 0,
@@ -706,12 +714,18 @@ void func_8AF01020(s16 arg0, s16 arg1) {
 /* mkdraft:func_8AF01020 end */
 
 /* mkdraft:func_8AF0118C begin */
+extern u8 D_80094E38[];
+extern u8 D_80094F50[];
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
-
+extern s32 func_8004D1FC(u8 *);
+extern Gfx *D_800D0510;
+extern f32 D_80087E50[];
+extern s32 D_8AF2BDC4;
 
 #define FIELD(expr, type, offset) (*(type)((u8 *)(expr) + (offset)))
+
 
 void func_8AF0118C(s16 arg0, s16 arg1, void *arg2) {
     s16 temp_s1;
@@ -726,7 +740,7 @@ void func_8AF0118C(s16 arg0, s16 arg1, void *arg2) {
     // FAKE: ((D_8AF2BDC4 << 6) << 6) folds to << 0xC; the unfolded pair claims one extra
     // temp-walk slot, which puts the index chain's integer temps in retail order
     // (t6, t7, t8, t9, t2, t3). Diff score 670 with a single << 0xC.
-    temp_s1 += 40.0f * D_80087E50[((((s32)D_8AF2BDC4 << 6) << 6) & 0xFFFF) >> 4];
+    temp_s1 += 40.0f * D_80087E50[(((D_8AF2BDC4 << 6) << 6) & 0xFFFF) >> 4];
     sp20 = (FIELD(arg2, u8 *, 1) & 1) != 0;
     gSPDisplayList(D_800D0510++, D_80094E38);
     sp24 = func_8004C990((s32) FIELD(arg2, u16 *, 0x24), (s32) FIELD(arg2, u16 *, 0x26));
@@ -746,6 +760,8 @@ void func_8AF0118C(s16 arg0, s16 arg1, void *arg2) {
 }
 /* mkdraft:func_8AF0118C end */
 
+extern void func_800504BC(s16 *);
+extern void func_8AF0118C(s16, s16, void *);
 s32 func_8AF013D8(s32 mode, void *record) {
     s16 values[2];
     s16 first;
@@ -768,6 +784,9 @@ s32 func_8AF013D8(s32 mode, void *record) {
 }
 
 extern s16 D_8AF2BAD0[];
+extern u8 func_80063804(u8);
+extern u8 func_8006397C(u8);
+extern u8 func_800639C0(u8);
 void func_8AF0145C(void) {
     s16 *out;
     s32 t;
@@ -807,6 +826,7 @@ s32 func_8AF01618(u8 arg0, u8 arg1) {
     return 0;
 }
 
+extern u8 func_80063A48(u8);
 extern s32 func_80064474(u8, u16);
 u8 func_8AF01654(u8 arg0) {
     u8 result = func_80063A48(arg0);
@@ -819,6 +839,9 @@ u8 func_8AF01654(u8 arg0) {
     return result;
 }
 
+extern Gfx *D_800D0510;
+extern u8 D_80094E38[];
+extern void Ui_DrawGradientPanel(s32, s32, s32, s32, s32, s32);
 void func_8AF016BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     Ui_DrawGradientPanel(arg0, arg1, arg2, arg3, arg4, arg5);
@@ -843,6 +866,7 @@ void func_8AF01750(void) {
     func_8AF00D90();
 }
 
+extern Gfx *D_800D0510;
 void Font_EndTexturedTextRendering_fragment44(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (u32)D_8AF26418; }
 
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
@@ -865,6 +889,8 @@ M2C_UNK func_8AF0282C(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_8AF2BDE0;
 extern M2C_UNK D_8AF2BDF8;
 extern M2C_UNK D_8AF2BE10;
+extern M2C_UNK D_8AF2BE28;
+extern M2C_UNK D_8AF2BE48;
 extern M2C_UNK D_8AF2BE60;
 
 void func_8AF017A4(void) {
@@ -905,11 +931,13 @@ void func_8AF017A4(void) {
         func_8AF0282C(&D_8AF2BE10, 2);
     }
 }
+extern void BgStage_DrawFrame(void);
 extern s32 func_8AC00840(void);
 extern void func_80046634(u8 *);
 extern void func_8AC00F04(s32);
 extern void func_8AC005D8(void);
 extern void func_80008648(void);
+extern s32 D_8AF2BDC4;
 void func_8AF01910(void) {
     func_8AF10540();
     func_8AF0BB04();
@@ -945,6 +973,8 @@ void func_8AF01A0C(s16 x, s16 y, s16 width, s16 height, void *image, s16 stride)
     gSPTextureRectangle(D_800D0510++, x << 2, y << 2, (x + width) << 2, (y + height) << 2, G_TX_RENDERTILE, 0, 0, 0x400, 0x400);
 }
 
+extern u8 D_80094F50[];
+
 // Draws a 96-pixel-wide image as 28 strips of 4 rows: after the D_80094E38 display list and a
 // white primitive color, strip i shows rows 4i-4i+3 of arg2 (0x300 bytes per strip) at
 // (arg0, arg1 + 4i) through func_8AF01A0C; the D_80094F50 display list follows.
@@ -960,6 +990,7 @@ void func_8AF01C84(s32 arg0, s32 arg1, u8 *arg2) {
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
+
 
 s32 func_8AF01D7C(s32 arg0)
 {
@@ -1053,6 +1084,8 @@ extern s32 D_8AF2BA8C;
 extern M2C_UNK D_8AF2BDE0;
 extern M2C_UNK D_8AF2BDF8;
 extern M2C_UNK D_8AF2BE10;
+extern M2C_UNK D_8AF2BE28;
+extern M2C_UNK D_8AF2BE48;
 extern M2C_UNK D_8AF2BE60;
 
 void func_8AF01EAC(void) {
@@ -1085,6 +1118,7 @@ void func_8AF01EAC(void) {
         var_s1 = temp_v0;
     } while (temp_v0 != 4);
 }
+extern s32 D_8AF2BDD8;
 extern void Fragment43_CopyMenuColors(void);
 extern void PokeIcon_InitResourceArchives(void);
 extern void func_8AC0011C(u8 *bias);
@@ -1176,6 +1210,8 @@ void func_8AF01FFC(void) {
 }
 
 /* mkdraft:func_8AF02208 begin */
+extern s32 D_8AF2BDD8;
+extern s16 *D_8AF2BA90[];
 extern void func_8AC00FEC(void);
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
@@ -1191,6 +1227,7 @@ extern s32 func_8004C8C0(u16);
 // PORT: func_80004B4C is declared in port_types.h
 extern u8 *func_80047588(s32, s32);
 extern s32 func_8004C4B0(s32);
+extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 // PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
@@ -1198,6 +1235,7 @@ extern s32 func_80051D64(s32, s32);
 extern s32 func_80054E48(s32);
 extern void func_80047610(void);
 extern void func_8004C398(void);
+extern void func_80006158(void);
 
 s32 func_8AF02208(s32 arg0, s32 arg1) {
     UNUSED s32 pad;

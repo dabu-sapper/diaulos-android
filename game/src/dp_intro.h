@@ -4,6 +4,7 @@
 #include "global.h"
 
 
+typedef unsigned int S1_uintptr_t;
 
 typedef struct FramebufferInfo {
     u8 padding00[4];
@@ -19,21 +20,14 @@ typedef struct ProvisionalContext {
     u8 padding1CC[0x814];
     FramebufferInfo *unk9E0;
 
-    u8 padding9E4[0x48];
-    s32 unkA2C;
-
-    u8 paddingA30[0x58];
-    s16 unkA88;
-    u8 unkA8A;
-    u8 unkA8B;
+    u8 padding9E4[0xA8];
     f32 unkA8C;
 
-    u8 unkA90;
-    u8 unkA91;
-    u8 unkA92;
+    u8 paddingA90[3];
     u8 unkA93;
     s32 unkA94;
-    s32 unkA98;
+
+    u8 paddingA98[4];
     s32 unkA9C;
 
     u8 unkAA0;
@@ -53,21 +47,6 @@ typedef struct ProvisionalContext {
     u8 paddingAB4[8];
     s32 unkABC;
 } ProvisionalContext;
-
-typedef struct unk_func_80001FA8 {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 unk_03;
-    s32 unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-} unk_func_80001FA8;
-
-typedef struct unk_D_800CD020 {
-    u8 pad_00[0xA38];
-    s16 unk_A38;
-} unk_D_800CD020;
 
 typedef struct FourWords {
     u32 word0;
@@ -100,10 +79,5 @@ s32 func_8000204C(void);
 void Display_EnableBlackout(void);
 void func_80002084(void);
 f32 func_80002090(void);
-
-
-void func_80001B20(UNUSED void *arg0);
-s32 func_80001CDC(s32 arg0);
-void func_80001FA8(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, void *arg5, s32 arg6, uintptr_t arg7); // PORT: host types, as in dp_intro.c
 
 #endif // _DP_INTRO_H_

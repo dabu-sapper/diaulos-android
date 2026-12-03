@@ -1,12 +1,5 @@
 #include "global.h"
-extern void *func_80037E3C(void *, void *, void *);
-#include "geo.h"
 #include "fragment64.h"
-#include "44E70.h"
-#include "4CC20.h"
-#include "3280.h"
-#include "38A00.h"
-#include "3A00.h"
 
 
 u8 *func_87F0D1A0(u8 *arg0) {
@@ -107,6 +100,8 @@ void func_87F0D5B8(u8 *arg0) {
     func_87F0277C(arg0 + 0xC);
 }
 /* mkdraft:func_87F0D600 begin */
+extern u8 D_80094E38[];
+extern u8 D_80094F50[];
 extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *arg0);
@@ -179,16 +174,16 @@ void func_87F0D600(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
 //@src/229E0.c
 
 
-s32 func_87F0D96C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
+s32 func_87F0D96C(s32 arg0, unk_func_87F0D96C *arg1) {
     unk_func_87F0D96C_014 *var_v0;
 
     if (arg0 == 2) {
-        var_v0 = arg1->unk_000.unk_14;
+        var_v0 = arg1->unk_14;
         if (var_v0->unk_04 != NULL) {
-            arg1->unk_024 = var_v0->unk_04->unk_024;
-            arg1->unk_030 = var_v0->unk_04->unk_030;
-            arg1->unk_01E = var_v0->unk_04->unk_01E;
-            arg1->unk_03C = *(S1_Color_RGBA8_u32 *)func_87F0D1A0(var_v0->unk_08);
+            arg1->unk_24 = var_v0->unk_04->unk_24;
+            arg1->unk_30 = var_v0->unk_04->unk_30;
+            arg1->unk_1E = var_v0->unk_04->unk_1E;
+            arg1->unk_3C = *(unk_func_87F01110_color *)func_87F0D1A0(var_v0->unk_08);
         }
     }
     return 1;
@@ -196,6 +191,7 @@ s32 func_87F0D96C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
 
 /* mkdraft:func_87F0DA08 begin */
 extern Gfx *D_800D0510;
+extern unk_func_87F0D96C *D_8009491C;
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 
@@ -210,19 +206,19 @@ extern void GeoRender_ApplyMaterialState(void);
 
 
 void func_87F0DA08(s32 arg0, s32 arg1) {
-    S1_unk_D_86002F58_004_000 *state;
+    unk_func_87F0D96C *state;
     unk_func_87F0D96C_014 *node;
 
     state = D_8009491C;
     if (arg0 != 5) {
         return;
     }
-    node = state->unk_000.unk_14;
+    node = state->unk_14;
     // FAKE: the shift pair is how the bit 13 test keeps the block's temporaries in the
     // target's registers; diff score 260 with `<< 18 < 0`.
     if (((*(s32 *)(*(u8 **)node->unk_08 + node->unk_00 * 0x18 + 0x21A4) << 18) >> 31) != 0) {
         gDPSetCombine(D_800D0510++, 0xFCFF9BFF, 0xFFFEFE38);
-        gDPSetEnvColor(D_800D0510++, state->unk_03C.r, state->unk_03C.g, state->unk_03C.b, state->unk_03C.a);
+        gDPSetEnvColor(D_800D0510++, ((Color_RGBA8 *)&state->unk_3C)->r, ((Color_RGBA8 *)&state->unk_3C)->g, ((Color_RGBA8 *)&state->unk_3C)->b, ((Color_RGBA8 *)&state->unk_3C)->a);
         gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)func_8004C990(0x174, 0)));
         gSPDisplayList(D_800D0510++, *(void **)(node->unk_08 + 0x24));
         GeoRender_ApplyMaterialState();
@@ -232,6 +228,8 @@ void func_87F0DA08(s32 arg0, s32 arg1) {
 
 extern void *func_87F025B8(void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
+extern void func_8003F114(u8 *, s16, s16, void *);
+extern void func_80037E3C(void *, s32 (*)(s32, unk_func_87F0D96C *), void *);
 
 // When arg0 + 0x20 holds model data, takes a free 0x18C-byte object from the pool
 // at arg0 + 0xC with func_87F025B8, initializes the object's model node at +0x24 with
@@ -240,7 +238,7 @@ extern void *func_87F025B8(void *, void *);
 // unk_1E/unk_24/unk_30 fields func_87F0D96C copies into this node. Stage55_SpawnVariantEffect
 // passes another pool object's model node as `source`. Pool functions:
 //@src/fragments/64/fragment64_324FB0.c
-void func_87F0DB3C(u8 *arg0, s32 arg1, S1_unk_D_86002F58_004_000 *source) {
+void func_87F0DB3C(u8 *arg0, s32 arg1, unk_func_87F0D96C *source) {
     u8 *object;
     unk_func_87F0D96C_014 *data;
 

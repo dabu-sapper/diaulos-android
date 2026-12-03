@@ -13,6 +13,7 @@ struct S1_UnkStruct80000E80 {
     s32 unk28;
 };
 
+typedef unsigned int S1_uintptr_t;
 
 typedef struct { u8 unk0; u8 filler[0x18]; s32 unk1C; s32 unk20; s32 unk24; s32 unk28; } Req;
 
@@ -31,8 +32,5 @@ void rsp_init(void);
 // PORT: Storage_QueueRomWrite is declared in port_types.h
 // PORT: Storage_QueueSramTransfer is declared in port_types.h
 // PORT: Storage_QueueFlashTransfer is declared in port_types.h
-
-
-void Dma_QueueRequestMessage(void *arg0, s32 arg1);
 
 #endif // _7140_H_

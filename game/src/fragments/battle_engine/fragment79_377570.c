@@ -1,7 +1,5 @@
 #include "global.h"
 #include "fragment79.h"
-#include "641E0.h"
-#include "3E40.h"
 
 
 // One entry per script command: handler and command length in bytes.
@@ -31,6 +29,8 @@ void func_84107D4C(void) {
     D_84190170 += 0x10;
 }
 
+extern s32 D_8416A210;
+extern ScriptCommand D_8416A218[];
 // Script command handler: steps the script pointer D_84190170 past this command, then
 // skips whole commands (length from the command's D_8416A218 entry) until it reaches
 // command 3 or the command 10 whose zero-based occurrence number equals D_8416A210.
@@ -59,6 +59,7 @@ void func_84107E08(void) {
     D_84190170 += 4;
 }
 
+extern ScriptCommand D_8416A218[];
 
 void func_84107E20(void) {
     u8 cmd;
@@ -75,7 +76,10 @@ void func_84107E20(void) {
         D_84190170 += *(s32 *)((u8 *)D_8416A218 + cmd * 8 + 4);
     }
 }
+extern s32 D_8416A210;
 extern s16 D_8416A214;
+extern ScriptCommand D_8416A218[];
+extern u8 *D_84193DD0;
 extern s32 func_8411E1F8(s32);
 extern s32 func_8006456C(s32);
 // PORT: func_80003240 is declared in memmap.h
@@ -261,7 +265,7 @@ void func_841083B0(void) {
         case 231:
         case 232:
             D_8416A210 = 0;
-            switch (*(s16 *)((u8 *)D_84190194 + 0x1A)) {
+            switch (*(s16 *)((u8 *)(u32)D_84190194 + 0x1A)) {
                 case 0x23:
                 case 0x34:
                 case 0x42:

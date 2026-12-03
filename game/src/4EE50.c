@@ -1,6 +1,5 @@
 #include "global.h"
 #include "4EE50.h"
-#include "3A00.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: func_80003240 is declared in memmap.h

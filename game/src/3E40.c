@@ -1,8 +1,5 @@
 #include "global.h"
 #include "3E40.h"
-#include "3280.h"
-#include "4420.h"
-#include "95C0.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 StageContext_IsHighResolution(void);

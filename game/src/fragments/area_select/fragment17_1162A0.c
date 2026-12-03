@@ -1,31 +1,13 @@
 #include "global.h"
-#include "8470.h"
-extern void func_80064D28(void);
-extern void func_800548C4(void *);
-extern void func_80051D64(s32, s32);
-#include "4F800.h"
-#include "44E70.h"
-#include "47580.h"
-#include "4EE50.h"
-#include "audio_cue_dispatch.h"
-#include "35D60.h"
-#include "38A00.h"
-#include "39C70.h"
-#include "3A00.h"
-#include "3FBE0.h"
-#include "40600.h"
-#include "3280.h"
-#include "4CC20.h"
-#include "7A50.h"
-#include "geo.h"
 #include "fragment17.h"
-#include "controller.h"
+
 
 // Legacy D_8220EC40..D_8220EC4A views address this same loader-cleared state.
 static F17FadeRenderState sFadeState;
 // The constructor enumerates 100 rectangle names for each clipping buffer.
 
 // func_8220AA54 initializes enabled in six consecutive 28-byte records.
+extern Fragment17ChoiceEntry D_8220DEF4[];
 // Loader-cleared transition record at 0x822106B0. The scene's state machine
 // value is at +2 (also read as D_822106B2); func_82209360 sets the 0x14/0x18
 // scales and the 0x1E screen position when its zoom finishes.
@@ -39,9 +21,12 @@ typedef struct F17TransitionRecord {
     s16 unk_1E;
 } F17TransitionRecord;
 extern s16 D_822106CC, D_822106CE;
+extern void func_800226C0(s32);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
+extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 /* mkdraft:Fragment17_InitFadeState begin */
 // PORT: func_8004D690 is declared in port_types.h
+extern s32 StageContext_GetFadeMode(void);
 
 void Fragment17_InitFadeState(void) {
     s16 *alpha = &sFadeState.alpha;
@@ -75,12 +60,15 @@ s32 func_82206950(void) {
     return alpha;
 }
 
+extern Gfx *D_800D0510;
+extern void func_80046634();
 void func_822069A4(void) { s16 *count_ptr = &D_8220EC44; if (*count_ptr > 0) { gSPDisplayList(D_800D0510++, D_8220DBC8); gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, *count_ptr); func_80046634(((s32 *)D_8220DA08)[1]); } }
 
 /* mkdraft:func_82206A2C begin */
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 extern void func_800468A0(u8 *arg0);
 extern void func_81600F0C(void *, s32, s32, s32, s32);
+
 
 void func_82206A2C(void) {
     s16 *D_8220EC48_ptr = &D_8220EC48;
@@ -171,14 +159,16 @@ void func_82206BA4(s32 x, s32 y, s32 width, s32 remaining_height, u8 *image,
     }
 }
 
-s32 func_82206EB8(s32 mode, S1_unk_D_86002F58_004_000 *node) {
-    s32 index = ((s32)node->unk_000.unk_14);
+extern f32 D_80087E50[];
+
+s32 func_82206EB8(s32 mode, void *node) {
+    s32 index = *(s32 *)((u8 *)node + 20);
     f32 amplitude;
 
     switch (mode) {
     case 0: {
         s16 *entry = (s16 *)((u8 *)D_8220DA6C + (index << 2));
-        Vec3f_SetComponentsDuplicate( (f32 *)&node->unk_024,
+        Vec3f_SetComponentsDuplicate((f32 *)((u8 *)node + 36),
             (f32)entry[0] - 320.0f, 240.0f - (f32)entry[1], -579.0f);
         break;
     }
@@ -193,7 +183,7 @@ s32 func_82206EB8(s32 mode, S1_unk_D_86002F58_004_000 *node) {
             amplitude = 2048.0f;
             break;
         }
-        node->unk_01E.z = amplitude * D_80087E50[((u16)D_8220DA40) >> 4];
+        *(s16 *)((u8 *)node + 34) = amplitude * D_80087E50[((u16)D_8220DA40) >> 4];
         break;
     }
     return 0;
@@ -205,9 +195,9 @@ extern void func_82206BA4(s32, s32, s32, s32, u8 *, s32, s32, s32, s32, s32);
 extern void GeoRender_ApplyMaterialState(void);
 extern Fragment17TextureRecord D_8220F290[];
 
-s32 func_82206FBC(s32 mode, S1_GraphNode *node)
+s32 func_82206FBC(s32 mode, void *node)
 {
-  s32 index = ((s32)node->unk_14);
+  s32 index = *((s32 *) (((u8 *) node) + 20));
   Fragment17TextureRecord *record = &D_8220F290[index];
   s32 offset = index * 4;
   s16 asset = ((s16 *) (((s32) D_8220DA5A) + offset))[0];
@@ -268,31 +258,29 @@ s32 func_82206FBC(s32 mode, S1_GraphNode *node)
   return 0;
 }
 
-extern u8 D_8220DAB8[];
-extern s16 D_8220DA94;
-s32 func_822071E8(s32 arg0, S1_unk_D_86002F58_004_000 *arg1)
+s32 func_822071E8(s32 arg0, void *arg1)
 {
   s32 temp_v1;
   u16 angle;
   s32 index;
-  temp_v1 = ((s32)arg1->unk_000.unk_14);
+  temp_v1 = *((s32 *) (((u8 *) arg1) + 0x14));
   switch (arg0)
   {
     case 0:
     {
       s16 *entry;
       entry = (s16 *) (((u8 *) D_8220DAB8) + (temp_v1 << 2));
-      Vec3f_SetComponentsDuplicate( (f32 *)&arg1->unk_024, ((f32) entry[0]) - 320.0f, 240.0f - ((f32) entry[1]), -579.0f);
+      Vec3f_SetComponentsDuplicate((f32 *) (((u8 *) arg1) + 0x24), ((f32) entry[0]) - 320.0f, 240.0f - ((f32) entry[1]), -579.0f);
       break;
     }
 
     case 2:
       angle = D_8220DA94;
       ;
-      arg1->unk_01E.z = (s16) (D_80087E50[((u16) D_8220DA94) >> 4] * 6144.0f);
+      *((s16 *) (((u8 *) arg1) + 0x22)) = (s16) (D_80087E50[((u16) D_8220DA94) >> 4] * 6144.0f);
       if (temp_v1 >= 2)
     {
-      arg1->unk_01E.z = -(arg1->unk_01E.z);
+      *((s16 *) (((u8 *) arg1) + 0x22)) = -(*((s16 *) (((u8 *) arg1) + 0x22)));
     }
       break;
 
@@ -301,8 +289,11 @@ s32 func_822071E8(s32 arg0, S1_unk_D_86002F58_004_000 *arg1)
   return 0;
 }
 
-s32 func_822072D0(s32 mode, S1_GraphNode *node) {
-    s32 index = ((s32)node->unk_14);
+extern Fragment17TextureRecord D_8220F9D8[];
+extern Fragment17TextureRecord D_8220FFA8[];
+
+s32 func_822072D0(s32 mode, void *node) {
+    s32 index = *(s32 *)((u8 *)node + 20);
     s32 offset = index * 4;
     s32 asset = *(s16 *)((u8 *)D_8220DAAA + offset);
     Fragment17TextureRecord *record;
@@ -330,14 +321,15 @@ s32 func_822072D0(s32 mode, S1_GraphNode *node) {
     return 0;
 }
 
-s32 func_82207414(s32 mode, S1_unk_D_86002F58_004_000 *node) {
-    s32 index = ((s32)node->unk_000.unk_14);
+
+s32 func_82207414(s32 mode, void *node) {
+    s32 index = *(s32 *)((u8 *)node + 20);
     s16 offset;
 
     switch (mode) {
     case 0: {
         s16 *entry = (s16 *)((u8 *)D_8220DAFC + (index << 2));
-        Vec3f_SetComponentsDuplicate( (f32 *)&node->unk_024,
+        Vec3f_SetComponentsDuplicate((f32 *)((u8 *)node + 36),
             (f32)entry[0] - 320.0f, 240.0f - (f32)entry[1], -579.0f);
         break;
     }
@@ -349,14 +341,14 @@ s32 func_82207414(s32 mode, S1_unk_D_86002F58_004_000 *node) {
             if (index >= 2) {
                 offset = -offset;
             }
-            node->unk_024.x =
+            *(f32 *)((u8 *)node + 36) =
                 (*(s16 *)((u8 *)D_8220DAFC + index * 4) + offset) - 320.0f;
             break;
         case 1:
         case 3:
-            node->unk_01E.z = D_80087E50[((u16)D_8220DAD8) >> 4] * 6144.0f;
+            *(s16 *)((u8 *)node + 34) = D_80087E50[((u16)D_8220DAD8) >> 4] * 6144.0f;
             if (index >= 2) {
-                node->unk_01E.z = -node->unk_01E.z;
+                *(s16 *)((u8 *)node + 34) = -*(s16 *)((u8 *)node + 34);
             }
             break;
         }
@@ -365,8 +357,8 @@ s32 func_82207414(s32 mode, S1_unk_D_86002F58_004_000 *node) {
     return 0;
 }
 
-s32 func_822075D0(s32 mode, S1_GraphNode *node) {
-    s32 index = ((s32)node->unk_14);
+s32 func_822075D0(s32 mode, void *node) {
+    s32 index = *(s32 *)((u8 *)node + 20);
     s32 offset = index * 4;
     s32 asset = *(s16 *)((u8 *)D_8220DAEE + offset);
     Fragment17TextureRecord *record;
@@ -401,6 +393,7 @@ struct S1_MemoryBlock;
 extern void *process_geo_layout(struct S1_MemoryBlock *, void *);
 // PORT: func_8003F018 is declared in port_types.h
 extern void func_80037E3C(void *, Fragment17NodeCallback, void *);
+extern void func_8003F114(u8 *, s16, s16, void *);
 
 void func_82207714(s32 arg0) {
     struct S1_MemoryBlock *pool;
@@ -443,10 +436,18 @@ void func_82207714(s32 arg0) {
     }
 }
 
+
 extern void func_8005487C(u8 *);
+extern void func_82206854(s32, s32, s32);
 extern s32 func_800562B8(s32);
 extern void Fragment17_InitFadeState(void);
 // PORT: func_800071A4 is declared in port_types.h
+extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
+extern void *func_8005049C(void *, s32); // PORT: void * where the definition takes a pointer
+extern void func_8004E308(void *, s32 (*)(s32, void *), void *); // PORT: void * where the definition takes a pointer
+extern void func_8005053C(void *arg0, u8 *arg1);// PORT: as defined in game/src/4F800.c
+extern void func_80050578(s32, void *);
+extern void func_8004C8C0(s32);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_82207714(s32);
 extern void func_8220AA54(s32, s32);
@@ -459,6 +460,15 @@ extern s32 func_82205A48(s32, void *);
 extern s32 func_82205A8C(s32, void *);
 extern s32 Fragment17_OptionColorCallback(s32, void *);
 extern s32 func_82205C14(s32, void *);
+extern s32 func_82205CE8(s32, void *);
+extern s32 func_82205D78(s32, void *);
+extern s32 func_82205E04(s32, void *);
+extern s32 func_822061A8(s32, void *);
+extern s32 func_82206304(s32, u8 *);
+extern s32 func_822064DC(s32, void *);
+extern s32 D_8220DA0C;
+extern u8 D_8220EC28[];
+
 
 // Defined in src/fragments/17/fragment17_113A60.c.
 
@@ -509,9 +519,9 @@ void func_8220792C(void *arg0, s32 arg1) {
         var_s2_2 += 0x18;
     } while ((u32) var_s2_2 < (u32) var_s2);
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
-    D_8220DA14 = func_8004EB58(temp_v0, (D_8220DA08->unk_10));
-    D_8220DA18 = func_8004EB58(temp_v0, (D_8220DA08->unk_14));
-    D_8220DA1C = func_8004EB58(temp_v0, (D_8220DA08->unk_18));
+    D_8220DA14 = func_8004EB58(temp_v0, (*(s32 *)((u8 *)(D_8220DA08) + 0x10)));
+    D_8220DA18 = func_8004EB58(temp_v0, (*(s32 *)((u8 *)(D_8220DA08) + 0x14)));
+    D_8220DA1C = func_8004EB58(temp_v0, (*(s32 *)((u8 *)(D_8220DA08) + 0x18)));
     MainPool_FinalizeAllocation((struct S1_MemoryBlock *) temp_v0);
     for (var_s1 = 0; var_s1 < 3; var_s1++) {
         func_8004E308(func_8005049C(D_8220DA14, var_s1 + 0x47544530), func_82205F2C, var_s1);
@@ -665,7 +675,7 @@ void func_8220792C(void *arg0, s32 arg1) {
     func_822040A0(func_8005049C(D_8220DA18, 0x4D57494E));
     func_8220B770();
     func_8220B900();
-    func_8220BF68((((s32)D_8220DA08->unk_20)) + 8);
+    func_8220BF68((*(s32 *)((u8 *)(D_8220DA08) + 0x20)) + 8);
 }
 
 /* mkdraft:func_822083C4 begin */
@@ -675,6 +685,11 @@ extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800497E4(s32, s32, s32, s32);
 extern u8 func_80050518(u8);
+extern void func_800495BC(s32, s32, const char *);
+extern void func_800495F8(s32, s32, s32, const char *, ...);
+extern void Font_EnableTwoCycleTexturing(void);
+extern void Font_DisableTwoCycleTexturing(void);
+extern void func_800499EC(void);
 
 void func_822083C4(void) {
     u8 *obj = D_8220EB88;
@@ -723,6 +738,8 @@ void func_822083C4(void) {
 }
 /* mkdraft:func_822083C4 end */
 
+extern void func_80008648();
+extern void BgStage_DrawFrame();
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void func_822069A4();
 extern void func_82206A2C();
@@ -740,7 +757,7 @@ void func_82208518(void) {
     func_8220B984();
     func_8220B478();
     func_822083C4();
-    func_800503A4((*(s32 *)((u8 *)D_8220DA08 + 0x1C)));
+    func_800503A4((*(s32 *)((u8 *)(D_8220DA08) + (0x1C))));
     func_8220D560();
     if (D_8220EB82 & 1) {
         D_8220DA40 += 0x200;
@@ -749,6 +766,8 @@ void func_82208518(void) {
     }
     func_80008648();
 }
+
+extern s32 func_8220ADE0(s32);
 
 s32 func_822085EC(void) {
     s32 var_v0 = 0;
@@ -770,7 +789,7 @@ s32 func_822085EC(void) {
 
 /* mkdraft:func_82208678 begin */
 extern u32 func_800060E8(void);
-
+extern void *D_80087200;
 
 // Selection update for the two modes of this fragment's menu, dispatched on D_8220EC38.
 // Mode 1 clamps the s16 cursor at node + 0x2, mode 2 the one at node + 0x4, where "node" is
@@ -783,6 +802,7 @@ extern u32 func_800060E8(void);
 // confirmation was accepted (func_8220AC64 is then called for its switch side effects) and
 // -1 when bit 0x4000 was seen in mode 1.
 
+
 s32 func_82208678(void) {
     s32 old_cursor;
     s32 result = 0;
@@ -791,7 +811,7 @@ s32 func_82208678(void) {
     s32 flags[2];
     u8 mask;
 
-    node = ((u8 *)D_8220DA08->unk_20);
+    node = *(u8 **)((u8 *)D_8220DA08 + 0x20);
     mask = func_800060E8();
     for (i = 0; i < 2; i++) {
         flags[i] = (mask & (1 << i)) != 0;
@@ -863,7 +883,7 @@ s32 func_82208678(void) {
 }
 /* mkdraft:func_82208678 end */
 
-s32 func_822088FC(void) { s32 result = 0; s32 value = func_8220D670(); if (value != -1) { result = 1; if (value == 0) { D_8220DA08->unk_24 = 0; } else { D_8220DA08->unk_24 = 1; } } return result; }
+s32 func_822088FC(void) { s32 result = 0; s32 value = func_8220D670(); if (value != -1) { result = 1; if (value == 0) { *(s16 *)((u8 *)D_8220DA08 + 0x24) = 0; } else { *(s16 *)((u8 *)D_8220DA08 + 0x24) = 1; } } return result; }
 
 extern void func_8220B7A0(s16, s16, u8 *, u8 *);
 void func_82208954(s32 arg0) {
@@ -881,12 +901,14 @@ void func_82208954(s32 arg0) {
 
 s32 func_822089C0(void) { s32 result = 0; s32 limit; if (func_8220D67C()) limit = 15; else limit = 30; D_8220EB80[2] = D_8220EB80[2] + 1; if (D_8220EB80[2] >= limit) result = 1; return result; }
 
+extern void func_800226C0(s32);
 extern void func_82204430(s32);
 extern s32 func_80054E10(u16 *arg0);// PORT: as defined in game/src/517E0.c
 extern void func_80035424(s32);
 extern void func_800225C4(s32);
 extern void StageContext_SetClearColor(u16);
 extern s32 StageFade_StartFromTransparent(s32);
+extern void func_82208954(s32);
 s32 func_82208A1C(s32 arg0) {
     s32 state = arg0;
     s32 v;
@@ -908,7 +930,7 @@ s32 func_82208A1C(s32 arg0) {
     case 2:
         guRandom();
         if (func_8220AE10() != 0 && D_8220DA10 != 0 && (*(u16 *)((u8 *)D_80087200 + 8) & 1)) {
-            s16 *p = ((s16 *)D_8220DA08->unk_20);
+            s16 *p = *(s16 **)((u8 *)D_8220DA08 + 0x20);
             *p ^= 1;
             func_800226C0(0x12);
         }
@@ -923,10 +945,10 @@ s32 func_82208A1C(s32 arg0) {
             break;
         case 1:
             *(s32 *)D_8220DA08 = v;
-            if (func_80054E10(((s32)D_8220DA08->unk_20) + 8) != 0) {
+            if (func_80054E10(*(s32 *)((u8 *)D_8220DA08 + 0x20) + 8) != 0) {
                 state = 6;
                 func_8220D630();
-                D_8220DA08->unk_26 = 1;
+                *(s16 *)((u8 *)D_8220DA08 + 0x26) = 1;
             } else {
                 state = 7;
                 func_82208954(v);
@@ -996,7 +1018,7 @@ s32 func_82208A1C(s32 arg0) {
             StageContext_SetClearColor(0xFFFF);
             StageFade_StartFromTransparent(5);
             arg0 = (s32)(D_8220D8D0 + *(s32 *)D_8220DA08 * 52);
-            if (D_8220DA08->unk_24 != 0) {
+            if (*(s16 *)((u8 *)D_8220DA08 + 0x24) != 0) {
                 func_80035424(5);
             } else {
                 switch (*(s16 *)arg0) {
@@ -1019,6 +1041,8 @@ s32 func_82208A1C(s32 arg0) {
     return state;
 }
 
+
+extern s32 StageContext_GetFadeMode(void); extern void func_800086A4(s32); extern void StageFade_StartFromOpaque(s32); extern void func_80064D28(void); extern void func_8220B930(void); extern void func_8220C340(void); extern void func_82204148(void); extern s32 func_82208A1C(s32); extern void func_800548C4(void *); extern void func_80051D64(s32, s32); extern s32 D_8220DA0C; extern u8 D_8220EC28[];
 void func_82208DCC(void) {
     s32 temp_v0;
     s16 temp_v0_2;
@@ -1044,8 +1068,8 @@ void func_82208DCC(void) {
         var_s0 = temp_v0;
     } while (temp_v0 != var_s1);
     ;
-    if (D_8220DA0C != (*((s16 *) (((u8 *)D_8220DA08->unk_20))))) {
-        if ((*((s16 *) (((u8 *)D_8220DA08->unk_20)))) == 0) {
+    if (D_8220DA0C != (*((s16 *) (*((u8 **) (((u8 *) D_8220DA08) + 0x20)))))) {
+        if ((*((s16 *) (*((u8 **) (((u8 *) D_8220DA08) + 0x20))))) == 0) {
             *((u16 *) (D_8220EC28 + 2)) &= 0xFFFE;
         } else {
             *((u16 *) (D_8220EC28 + 2)) |= 1;

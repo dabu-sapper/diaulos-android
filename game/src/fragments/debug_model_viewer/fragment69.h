@@ -2,7 +2,6 @@
 #define _FRAGMENT69_H_
 
 #include "global.h"
-#include "geo.h"
 
 typedef struct {
     s16 id;
@@ -53,9 +52,9 @@ typedef struct {
 } Unk8F103194_Obj;
 
 /* Function prototypes */
-s32 func_8F100020(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
-s32 func_8F10008C(s32 arg0, SceneDirectionalLight *arg1);
-s32 func_8F1000F4(s32 arg0, SceneDirectionalLight *arg1);
+s32 func_8F100020(s32 arg0, u8 *arg1);
+s32 func_8F10008C(s32 arg0, void *arg1);
+s32 func_8F1000F4(s32 arg0, void *arg1);
 void func_8F100160(void);
 void func_8F100218(void);
 void func_8F100290(void *arg0);
@@ -90,20 +89,5 @@ s32 func_8F102F58(void);
 s32 func_8F102F94(void);
 void func_8F1036F4(void);
 s32 func_8F1037C4(s32 arg0, s32 arg1);
-
-
-s32 func_8F10018C(s32 arg0);
-s32 func_8F1001D0(s32 arg0);
-s32 func_8F100220(s32 arg0);
-void func_8F100274(s32 arg0);
-void func_8F1003EC(void);
-void func_8F100D58(s32 arg0, void *arg1);
-void func_8F102FB4(s32 arg0, s32 arg1);
-s32 func_8F103194(void);
-s32 func_8F103478(s32 arg0);
-
-
-extern Unk8F101318_AnimRec *D_8F1DECA0;
-extern Vec3s D_8F1DEE50;
 
 #endif // _FRAGMENT69_H_

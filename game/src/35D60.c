@@ -73,7 +73,7 @@ void func_80035424(s32 arg0) {
     void *entry = func_80008494();
     if (entry != 0) {
         value = arg0;
-        value *= ((unk_func_80035424 *)entry)->unk_10;
+        value *= *(s8 *)((u8 *)entry + 0x10);
     }
     func_80025CBC(value);
 }

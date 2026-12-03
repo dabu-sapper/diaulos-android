@@ -2,7 +2,6 @@
 #define _FRAGMENT61_H_
 
 #include "global.h"
-#include "geo.h"
 
 typedef struct {
     u8 unk_00[0x14];
@@ -50,8 +49,8 @@ typedef struct {
 
 /* Function prototypes */
 s32 func_86B00020(s32 arg0, void *camera);
-s32 func_86B000F0(s32 arg0, SceneDirectionalLight *arg1); // PORT: host types, as in fragment61_code.c
-s32 func_86B00158(s32 arg0, SceneDirectionalLight *arg1); // PORT: host types, as in fragment61_code.c
+s32 func_86B000F0(s32 arg0, void *arg1);
+s32 func_86B00158(s32 arg0, void *arg1);
 s32 func_86B001C4(s32 arg0, s32 arg1);
 void func_86B007D0(void);
 void func_86B00994(void);
@@ -98,54 +97,5 @@ void func_86B0B6CC(s32 arg0, s32 arg1);
 void func_86B0B9A0(void);
 void func_86B0BA28(s32 arg0, s32 arg1);
 void func_86B0BB24(s32 arg0);
-
-
-void func_86B01720(s32 arg0);
-s32 func_86B023FC(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
-s32 func_86B03228(s32 arg0, s32 arg1);
-s32 func_86B0355C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
-void func_86B04500(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_86B04970(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, f32 arg6);
-void func_86B052BC(s32 arg0);
-f32 func_86B05738(f32 arg0);
-void func_86B08214(void);
-void D_86B0B600(void);
-void func_86B0B608(s32 arg0);
-void func_86B0B7B4(void);
-s32 func_86B0BF2C(u8 *arg0);
-void func_86B0CB1C(s32 arg0);
-
-
-extern s32 D_86B0D160;
-extern s32 D_86B0E188;
-extern s32 D_86B0E194;
-extern s32 D_86B0E198;
-extern u8 D_86B0E1A8;
-extern u8 D_86B0E7F8;
-extern u8 D_86B0E9A0;
-extern u8 D_86B0EE60;
-extern u8 D_86B12AD0;
-extern u8 D_86B13A68;
-extern S1_unk_D_86002F58_004_000 D_86B16DA0[];
-extern S1_unk_D_86002F58_004_000 D_86B17340[];
-extern u8 D_86B17F30;
-
-/* Accessed through D_86B181C0 in fragment eevee_game; fields are the offsets those accesses use. */
-typedef struct unk_D_86B181C0 {
-    /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ void *unk_08;
-    /* 0x0C */ void *unk_0C;
-    /* 0x10 */ char unk_10[0x8];
-    /* 0x18 */ s32 unk_18;
-} unk_D_86B181C0;
-extern unk_D_86B181C0 *D_86B181C0;
-
-/* Accessed through D_86B1817C in fragment eevee_game; fields are the offsets those accesses use. */
-typedef struct unk_D_86B1817C {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ u16 unk_02;
-} unk_D_86B1817C;
-extern unk_D_86B1817C *D_86B1817C;
 
 #endif // _FRAGMENT61_H_

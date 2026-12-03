@@ -1,10 +1,5 @@
 #include "global.h"
 #include "fragment44.h"
-#include "44E70.h"
-#include "47580.h"
-#include "7A50.h"
-#include "3280.h"
-#include "4C2E0.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: main_pool_alloc is declared in main_pool.h
@@ -13,7 +8,10 @@
 
 extern struct Fragment44RowJob D_8AF2BDF8;
 
+extern Gfx *D_800D0510;
+extern u8 D_80094E38[];
 extern u8 *func_8004D878(u8 *, s32, u8 *);
+extern void GfxImage_SetRenderTarget(Gfx **, void *);
 extern s32 Ui_DrawGradientQuad(s32, s32, s32, s32, void *, void *);
 extern void func_8004D998(s32, s32, u8 *, s32, s32);
 extern void func_800498C4(void);
@@ -21,6 +19,7 @@ extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern s32 func_800472B8(s32);
 extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
+extern void func_800495F8(s32, s32, s32, const char *, ...);
 extern void func_800499EC(void);
 void Fragment44_RenderScrollRecord(u8 *buffer, void *record, s16 code, s16 index, s16 x, s16 y) {
     Gfx *cursor;
@@ -330,12 +329,14 @@ void Fragment44_InitializeScrollList(s32 arg0, s32 arg1, void *job, s32 tag) {
     }
 }
 
+extern void Fragment44_InitializeScrollList(s32, s32, void *, s32);
 extern s32 D_8AF2BE10;
 void func_8AF02DA4(s32 arg0, s32 arg1) {
     Fragment44_InitializeScrollList(arg0, arg1, &D_8AF2BE10, 0x4943414C);
 }
 
 /* mkdraft:func_8AF02DD0 begin */
+extern void Gfx_DrawTextureRgba16(s16, s16, s16, s16, u8 *, s16, s32);
 
 
 void func_8AF02DD0(void *arg0) {
@@ -363,6 +364,9 @@ void func_8AF02DD0(void *arg0) {
 }
 /* mkdraft:func_8AF02DD0 end */
 
+extern Gfx *D_800D0510;
+extern u8 D_80094E00[];
+extern u8 D_80094F50[];
 void func_8AF02F18(void *arg0) {
     s32 i;
     u8 *ptr;
@@ -471,7 +475,8 @@ void Fragment44_AlignAndStepScrollDown(void *arg0) {
 /* mkdraft:func_8AF0326C begin */
 extern void func_8AC007FC(void);
 extern void func_8AF00130(s32);
-
+extern void *D_8AF263C0;
+extern void Fragment44_ShiftActiveScrollRecords(void *, s16);
 
 
 s32 func_8AF0326C(s32 *arg0)
