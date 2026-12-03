@@ -15,7 +15,7 @@ extern s32 func_8002781C(s32, u8, u8 *);
 extern s32 ModelAnim_IsFinished(u8 *);
 extern s32 func_8003EC54(u8 *);
 /* PORT: func_87F02684 is declared in port_types.h */ // PORT: void * where the definition takes a pointer
-extern s32 func_8620581C(s32, u8 *, u8 *);
+extern s32 func_8620581C(s32, MinigameModelSlot *, MinigameModelSlot *);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 ModelAnim_HasCrossedFrame(u8 *, s16);
