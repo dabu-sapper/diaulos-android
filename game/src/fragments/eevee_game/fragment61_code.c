@@ -227,7 +227,7 @@ extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the d
 // PORT: func_87F0252C is declared in port_types.h
 extern void func_8004C8C0(s32);
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_87F08DF8(void *arg0, f32 arg1, f32 arg2, s32 arg3);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
+extern Gfx *func_87F08DF8(void *arg0, f32 arg1, f32 arg2, s32 arg3);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 extern void func_8004DDF4(s32);
 #include "color_adjustment.h"
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);

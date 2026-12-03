@@ -2684,7 +2684,7 @@ void func_86107A10_padding(void) {}
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
-extern s32 func_87F08E3C(void *, s32);
+extern Gfx *func_87F08E3C(void *, s32);
 extern Func80041FA0State func_87F0AD50(s32, s32, s32);
 extern void *func_8004DFEC(s32, s32, Func80041FA0State);
 extern Func80041FA0State D_8610A1E4;
@@ -3463,7 +3463,7 @@ void func_86109F58(struct F2684State *arg0) { // PORT: arg0 passes through in $a
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void *func_87F08DF8(void *, f32, f32, s32);
+extern Gfx *func_87F08DF8(void *, f32, f32, s32);
 // PORT: func_87F0252C is declared in port_types.h
 // PORT: func_8004C990 is declared in port_types.h
 void func_86109F78(void *arg0, void *arg1) {

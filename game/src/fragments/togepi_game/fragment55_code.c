@@ -2455,7 +2455,7 @@ extern void PokeIcon_InitResourceArchives(void);
 extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
 extern void func_87F03BB0(void *, s32);
 extern void func_87F03700(void *, s32);
-extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
+extern Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 // PORT: func_87F0252C is declared in port_types.h
 extern void func_87F0D48C(void *, void *, void *);
 // PORT: func_8003F03C is declared in port_types.h
@@ -3905,7 +3905,7 @@ M2C_UNK func_86706E34();                            /* extern */
 M2C_UNK func_87F00030();                            /* extern */
 M2C_UNK func_87F01F34(u8 *);                      /* extern */
 M2C_UNK func_87F06EAC(M2C_UNK, M2C_UNK *, u8 *);  /* extern */
-s32 func_87F08E3C(void *arg0, s32 arg1);                    /* extern */ // PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
+Gfx *func_87F08E3C(void *arg0, s32 arg1);                    /* extern */ // PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 M2C_UNK func_87F0C980();                            /* extern */
 M2C_UNK func_87F0F480(u8 *);                      /* extern */
 /* PORT: main_pool_pop_state is declared in main_pool.h */               /* extern */

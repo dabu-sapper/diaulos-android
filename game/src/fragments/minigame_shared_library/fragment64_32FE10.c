@@ -60,7 +60,7 @@ void func_87F0D44C(u8 *arg0) {
 
 
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_87F08E3C(void *, s32);
+extern Gfx *func_87F08E3C(void *, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern void *process_geo_layout(void *, void *);

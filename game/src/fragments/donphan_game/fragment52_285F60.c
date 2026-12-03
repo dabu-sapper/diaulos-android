@@ -14,7 +14,7 @@ extern u8 D_86409800[], D_86409C70[];
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 // PORT: func_8004C990 is declared in port_types.h
-extern Gfx* func_87F08E3C(void*, s32);
+extern Gfx *func_87F08E3C(void*, s32);
 // PORT: func_87F0252C is declared in port_types.h
 // PORT: func_87F026E8 is declared in port_types.h
 void func_86407AA0(void) {

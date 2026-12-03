@@ -32,7 +32,6 @@ void func_87E0AA00(void *arg0) {
 }
 
 extern void func_87F0B4AC(void *, void *, void *, void *);
-extern void func_87E13558(void *, f32, f32, f32, s32);
 void func_87E0AA8C(void) {
     u8 *state = D_87F119DC;
 
@@ -93,7 +92,6 @@ void func_87E0AC6C(s32 arg0) {
 /* mkdraft:func_87E0AC8C begin */
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_87E0168C(s32 arg0, u8 arg1, s32 arg2);
-extern void func_87E13480(u8 *arg0);
 extern void func_87E13490(void);
 extern void func_87E134C0(void);
 extern u8 *func_87F0AEC0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);

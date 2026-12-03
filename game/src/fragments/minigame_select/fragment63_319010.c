@@ -81,7 +81,7 @@ void func_87E15920_padding(void) {}
 
 void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: func_8004C990 is declared in port_types.h
-s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
+Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 void func_87E15A08(void *arg0) {
     s32 sp1C;
     s32 temp_v0;
@@ -658,7 +658,7 @@ extern void func_87F0C094(void *, f32, f32, f32, f32, s32, s32);
 // PORT: func_87F0252C is declared in port_types.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
+extern Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 void func_87E179F4(u8 *arg0, s32 arg1) {
     void *pool;
 

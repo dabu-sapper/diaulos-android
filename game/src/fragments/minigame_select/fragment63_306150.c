@@ -14,7 +14,7 @@
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 // PORT: func_800071A4 is declared in port_types.h
-s32 func_87F08E7C(u16, u16, u8, u8, s32);
+Gfx *func_87F08E7C(u16, u16, u8, u8, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 void* GeoNode_CreateContainer(void*, void*);
 void* process_geo_layout(void*, void*);
@@ -319,7 +319,7 @@ void func_87E03448(u8 *arg0) {
     BgStage_DrawFrame();
 }
 
-extern s32 func_87F08DF8(void *, f32, f32, s32);
+extern Gfx *func_87F08DF8(void *, f32, f32, s32);
 
 void func_87E03470(void *arg0) {
     s32 i;
@@ -337,7 +337,7 @@ void func_87E03470(void *arg0) {
     }
 }
 
-extern s32 func_87F08E3C(void *, s32);
+extern Gfx *func_87F08E3C(void *, s32);
 void func_87E03518(void *arg0) {
     u8 *entry;
     s32 resource;
@@ -363,7 +363,6 @@ void func_87E03594(void *arg0, s32 arg1) {
     func_87E028D8(arg0);
 }
 
-extern void func_87E13558(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4);
 extern void func_87F0B0FC(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4);
 extern void func_87F0B154(void *arg0);
 extern void func_87F0B4AC(void *arg0, void *arg1, void *arg2, void *arg3);
@@ -576,7 +575,6 @@ void func_87E03B70(void *arg0) {
 
 void func_87E03CBC(void *arg0) { func_87E03850(arg0); func_87E03A08(arg0); func_87E03B70(arg0); }
 
-extern void func_87E13480(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_3166F0.c
 extern void func_87E13490();
 extern void func_87E134C0();
 void func_87E03CEC(void *arg0) {

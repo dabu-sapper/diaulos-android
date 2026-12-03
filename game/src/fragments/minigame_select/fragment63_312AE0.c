@@ -637,7 +637,7 @@ extern void *MainPool_AllocState(s32 arg0, s32 arg1); // PORT: as defined in src
 extern void MainPool_FinalizeAllocation(void *arg0); // PORT: as defined in src/3A00.c
 extern void *process_geo_layout(S1_MemoryBlock *, void *);
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_87F08DF8(void *, f32, f32, s32);
+extern Gfx *func_87F08DF8(void *, f32, f32, s32);
 // PORT: func_87F0252C is declared in port_types.h
 void func_87E107B4(MinigameSelectView *arg0) { // PORT: typed (was void *, read at N64 offsets)
     F2684State *sp20;
@@ -1211,7 +1211,7 @@ void func_87E11E18(s32 arg0, s32 arg1) {
 // Allocator state layout and interface.
 //@src/3A00.c
 // PORT: MainPool_AllocAligned is declared in main_pool.h
-extern s32 func_87F08E3C(void *, s32);
+extern Gfx *func_87F08E3C(void *, s32);
 
 void func_87E11E48(s32 *arg0, u8 *arg1, s32 arg2) {
     unk_func_87E11E48_item *items;

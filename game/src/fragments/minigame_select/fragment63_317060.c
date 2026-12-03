@@ -600,7 +600,7 @@ extern void *GeoNode_CreateContainer(void *, void *); // PORT: void * where the 
 extern void PokeIcon_InitResourceArchives(void);
 extern void func_87E11E48(void *, u8 *, s32);
 // PORT: MainPool_AllocAligned is declared in main_pool.h
-extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
+extern Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 // PORT: func_87F0252C is declared in port_types.h
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 void func_87E14FF4(u8 *arg0, s32 arg1) {

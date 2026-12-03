@@ -438,7 +438,6 @@ s32 func_87E0D7D8(u8 *arg0) {
     return ret;
 }
 
-extern void func_87E13558(u8 *, f32, f32, f32, s32);
 void func_87E0D8EC(u8 *arg0) {
     s32 selected;
     s32 i;
@@ -484,7 +483,6 @@ void func_87E0D8EC(u8 *arg0) {
 
 extern void func_87E134C0(void);
 extern void func_87E13490(void);
-extern void func_87E13480(void *);
 void func_87E0DA4C(void *arg0) {
     s32 i;
     u8 *node;
@@ -504,7 +502,7 @@ void func_87E0DA4C(void *arg0) {
     } while (i != 4);
     func_87E134C0();
     func_87E13490();
-    func_87E13480(NULL);
+    func_87E13480(0);
     func_87E1366C();
 }
 
@@ -521,7 +519,6 @@ void func_87E0DAE0(void *arg0, s32 arg1) {
     func_87E0CC18(arg0);
 }
 
-extern void func_87E13558(u8 *, f32, f32, f32, s32);
 extern void Audio_PlayDefaultSound(u16);
 void ListSlots_UpdateEntryCycling(u8 *context) {
     typedef struct { u8 unk_00[232]; u32 upper:8; u32 selected:1; u32 lower:23; } SlotCycleEntryFlags;

@@ -16,7 +16,7 @@ void fragment64_main(s32 value) {
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_87F08E3C(void *, s32);
+extern Gfx *func_87F08E3C(void *, s32);
 extern void *GeoNode_CreateContainer(void *, void *);
 // PORT: func_87F0252C is declared in port_types.h
 

@@ -87,7 +87,7 @@ extern unk_D_83503E80 D_83503E80;
 // PORT: func_8004D690 is declared in port_types.h
 extern void func_8004C4B0(s32);
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
+extern Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 // PORT: func_80008514 is declared in port_types.h
 extern void func_80047610(void);
 extern void func_8004C398(void);

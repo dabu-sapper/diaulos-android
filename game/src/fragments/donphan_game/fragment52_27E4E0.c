@@ -2250,7 +2250,7 @@ extern u8 *func_8004DF38(s32, s32, s32);
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
 extern void *func_8004E018(s32, s32, s32, ColorAdjustment); // PORT: void * where the definition takes a pointer
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_87F08E3C(void *, s32);
+extern Gfx *func_87F08E3C(void *, s32);
 extern void func_87F024CC(void);
 extern s32 func_86407610(void);
 extern void *GeoNode_CreateContainer(void *, void *);

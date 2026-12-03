@@ -532,7 +532,7 @@ void func_87E06908(s32 arg0) {
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
+extern Gfx *func_87F08E7C(u16, u16, u8, u8, s32);
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_87F0BD30(u8 *, u16, u16, s32);
 
@@ -598,7 +598,7 @@ void func_87E06B54(u8 *arg0) {
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
+extern Gfx *func_87F08E7C(u16, u16, u8, u8, s32);
 
 void func_87E06BCC(u8 *arg0) {
     s32 state;
@@ -627,8 +627,8 @@ void func_87E06BCC(u8 *arg0) {
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
-extern s32 func_87F08DF8(void *arg0, f32 arg1, f32 arg2, s32 arg3);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
+extern Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
+extern Gfx *func_87F08DF8(void *arg0, f32 arg1, f32 arg2, s32 arg3);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 // PORT: func_8004C990 is declared in port_types.h
 void func_87E06CB4(void *arg0) {
     s32 state;

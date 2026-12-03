@@ -67,6 +67,29 @@ typedef struct MinigameSelectView {
 } MinigameSelectView;
 extern MinigameSelectView *D_87E1EBB8;
 
+
+/* PORT: the select screen's tracking model, which follows another model (func_87E13380; D_87E1BA20->unk_2E08, D_87E1EBD8), as a host struct:
+ * 0x2EC bytes on the N64, whose offsets are given. */
+typedef struct MinigameSelectTracker {
+    /* 0x000 */ u32 flags;           // bit 0 shown, bit 1 moving, bit 2 animating
+    /* 0x004 */ s32 variant;         // picks textures[] / displayLists[]
+    /* 0x008 */ s32 unk_08;
+    /* 0x00C */ MinigameModelSlot *target; // the model it follows (func_87E13558)
+    /* 0x010 */ Vec3f offset;
+    /* 0x01C */ Vec3f wobble;
+    /* 0x028 */ void *geoRoot;
+    /* 0x02C */ F2684State pool;
+    /* 0x040 */ MinigameModelSlot slot;
+    /* 0x1CC */ u8 motion[0x88];     // func_87F0B1A4's interpolation record (floats and words; its word at 0x84 is
+                                     // nonzero while moving)
+    /* 0x254 */ void *modelData;     // process_geo_layout
+    /* 0x258 */ void *textures[2];
+    /* 0x260 */ Gfx *displayLists[2];
+    /* 0x268 */ u32 frame;
+    /* 0x26C */ u8 projection[0x80]; // two float matrices (func_87C037C0)
+} MinigameSelectTracker;
+extern MinigameSelectTracker *D_87E1EBD8;
+
 /* PORT: idle-animation sequence tables, typed so their frame pointers lift (were s32[] in variables.h) */
 extern MinigameSelectSequence D_87E1A870[6];
 extern MinigameSelectSequence D_87E1A988[3];
@@ -537,10 +560,13 @@ void func_87E127B8(void *arg0, s32 arg1, void **arg2, void **arg3);
 s32 func_87E12D48(u8 *arg0);
 void func_87E12D80(void);
 void func_87E130F0(s32 arg0, s32 arg1);
-void func_87E131D8(void *arg0);
+void func_87E131D8(MinigameSelectTracker *arg0);
 void func_87E13248(void);
-void func_87E13268(Func87E13268_State *arg0);
-void func_87E1331C(void *arg0);
+void func_87E13268(MinigameSelectTracker *arg0);
+void func_87E1331C(MinigameSelectTracker *arg0);
+void func_87E13558(MinigameModelSlot *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4);
+void func_87E13480(s32 arg0);
+void func_87E13380(MinigameSelectTracker *arg0);
 void func_87E133F0(void);
 void func_87E13458(void);
 void func_87E134E8(void);
@@ -721,7 +747,6 @@ void func_87E1918C(s32 arg0);
 
 
 extern S1_GraphNode D_87E1EBC0; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
-extern u8 *D_87E1EBD8;
 
 /* Accessed through D_87E1EC88 in fragment minigame_select; fields are the offsets those accesses use. */
 typedef struct unk_D_87E1EC88 {
@@ -758,7 +783,7 @@ typedef struct unk_D_87E1BA20 {
     /* 0x2260 */ u8 unk_2260[0x268]; // func_87E17F74
     /* 0x24C8 */ MinigameSelectView unk_24C8; // func_87E1144C (D_87E1EBB8)
     /* 0x2E04 */ s32 unk_2E04;
-    /* 0x2E08 */ u8 unk_2E08[0x2EC]; // func_87E13380
+    /* 0x2E08 */ MinigameSelectTracker unk_2E08; // func_87E13380
     /* 0x30F4 */ u8 unk_30F4[0x14];  // func_87F0DBE0
     /* 0x3108 */ u8 unk_3108[0xC];   // func_87F0E390
     /* 0x3114 */ s32 unk_3114;

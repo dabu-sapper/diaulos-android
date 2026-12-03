@@ -154,7 +154,6 @@ extern void func_87F0E390(u8 *, s32);
 // PORT: func_8004D690 is declared in port_types.h
 extern void *GeoNode_CreateContainer(void *, void *);
 extern void func_87E107B4(MinigameSelectView *);
-extern void func_87E13380(u8 *);
 
 void func_87E00394(void) {
     void *pool = MainPool_AllocState(main_pool_get_available(), 0);
@@ -177,7 +176,7 @@ void func_87E00394(void) {
     GeoNode_CreateContainer(NULL, &D_87E1BA08);
     func_87E107B4(&D_87E1BA20->unk_24C8);
     D_87E1BA20->unk_2E04 = 1;
-    func_87E13380(D_87E1BA20->unk_2E08);
+    func_87E13380(&D_87E1BA20->unk_2E08);
     switch (*(s32 *)(D_87E1BA20->session + 0x2184)) {
         case 0:
             func_87E0006C();
@@ -586,7 +585,7 @@ extern void func_87C037C0(void *, void *);
 extern void func_87F0DC4C(u8 *);
 
 void func_87E0123C(s32 *arg0) {
-    func_87C037C0(D_87E1BA20->unk_2E08 + 0x26C, ((S1_unk_D_86002F58_004_000_000 *)D_87E1BA20->geoRoot)->unk_0C); // PORT: the root node's +0xC field (N64 offset), typed; N64 0x3074
+    func_87C037C0(D_87E1BA20->unk_2E08.projection, ((S1_unk_D_86002F58_004_000_000 *)D_87E1BA20->geoRoot)->unk_0C); // PORT: the root node's +0xC field (N64 offset), typed; N64 0x3074
     switch (D_87E1BA20->phase) {
         case 0:
             func_87E00C70(arg0);
@@ -719,7 +718,7 @@ void func_87E015C0(s32 arg0)
 extern void func_87C03B60(u8 *arg0, Vec3f *arg1, s8 *arg2);// PORT: as defined in game/src/fragments/minigame_actor_framework/fragment48_2597B0.c
 
 void func_87E015F4(s32 arg0, s32 arg1) {
-    func_87C03B60(D_87E1BA20->unk_2E08 + 0x26C, arg0, arg1); // N64 0x3074
+    func_87C03B60(D_87E1BA20->unk_2E08.projection, arg0, arg1); // N64 0x3074
 }
 
 extern void func_87F02340(s32 *);

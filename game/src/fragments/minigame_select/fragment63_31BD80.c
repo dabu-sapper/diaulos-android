@@ -34,7 +34,6 @@ void func_87E18410(u8 *arg0) {
 
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, s16 *, f32, f32, f32, s32, s32);
-extern void func_87E13558(void *, f32, f32, f32, s32);
 extern void func_87F0B0FC(void *, f32, f32, f32, s32);
 extern void func_87F0B154(void *);
 extern void func_87F0B4AC(void *, f32 *, f32 *, s16 *);
@@ -190,7 +189,6 @@ M2C_UNK func_8004C8C0(M2C_UNK, s32);                /* extern */
 M2C_UNK func_87E10E64(M2C_UNK);                     /* extern */
 M2C_UNK func_87E10EA8(M2C_UNK);                     /* extern */
 M2C_UNK func_87E10F2C(M2C_UNK);                     /* extern */
-void func_87E13480(u8 *arg0);                     /* extern */ // PORT: as defined in game/src/fragments/minigame_select/fragment63_3166F0.c
 M2C_UNK func_87E13490();                            /* extern */
 M2C_UNK func_87E134C0();                            /* extern */
 /* PORT: main_pool_get_available is declared in main_pool.h */                      /* extern */

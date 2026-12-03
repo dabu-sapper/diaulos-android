@@ -14,7 +14,7 @@
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 // PORT: func_800071A4 is declared in port_types.h
-s32 func_87F08E7C(u16, u16, u8, u8, s32);
+Gfx *func_87F08E7C(u16, u16, u8, u8, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 void* process_geo_layout(void*, void*);
 
@@ -55,7 +55,6 @@ extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
 extern void func_87F0B4AC(void *, void *, void *, void *);
 extern void func_87F0B0FC(void *, f32, f32, f32, s32);
 extern void func_87F0B154(void *);
-extern void func_87E13558(void *, f32, f32, f32, s32);
 
 
 void func_87E044B8(void) {
@@ -221,7 +220,6 @@ void func_87E049A4(void * arg0) {
 
 extern void func_87E134C0(void);
 extern void func_87E13490(void);
-extern void func_87E13480(u8 *);
 void func_87E04A14(u8 *arg0) {
     switch (*(s8 *)(*(u8 **)(arg0 + 0x270) + 0x2181)) {
         case 0: *(s32 *)(arg0 + 4) = 3; break;
@@ -233,7 +231,7 @@ void func_87E04A14(u8 *arg0) {
     func_87E04790(arg0);
     func_87E134C0();
     func_87E13490();
-    func_87E13480(NULL);
+    func_87E13480(0);
 }
 
 /* PORT: func_87F02684 is declared in port_types.h */ // PORT: void * where the definition takes a pointer

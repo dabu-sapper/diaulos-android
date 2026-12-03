@@ -39,7 +39,6 @@ s32 func_87E01834(s32 arg0) {
 /* mkdraft:func_87E01868 begin */
 extern void func_87F0B154(void *);
 extern void func_87F0B0FC(void *, f32, f32, f32, s32);
-extern void func_87E13558(void *, f32, f32, f32, s32);
 extern void func_87F0B4AC(void *, void *, void *, void *);
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
 
@@ -194,7 +193,6 @@ void func_87E01E24(F1E24StateB *arg0) {
 
 extern void func_87E134C0();
 extern void func_87E13490();
-extern void func_87E13480();
 extern void func_87E0168C();
 void func_87E01EB0(void *arg0) {
     *(s32 *)arg0 = 0;
@@ -385,7 +383,7 @@ void func_87E02438(void) {
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
+extern Gfx *func_87F08E7C(u16, u16, u8, u8, s32);
 // PORT: func_800071A4 is declared in port_types.h
 
 void func_87E02470(u8 *arg0) {
