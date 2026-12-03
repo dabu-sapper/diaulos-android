@@ -30,6 +30,7 @@ LabWindowNode D_8800ED50[6];
 // (D_88006880's struct, D_880068B4): the Lab's font state and a fragment 37 byte table. C-owned so their host
 // pointers no longer overlap the next symbol.
 u8 *D_8800687C;
+u8 *D_880068AC; // the Lab/Pokédex background texture (func_8004D690), a 4-byte slot in D_88006860's block
 u8 *D_880068B0;
 
 #include "47580.h"
@@ -37,3 +38,8 @@ u8 *D_880068B0;
 // a group is 0x10 bytes, so the lifter gave D_8800ED08 0x20 bytes; host groups are 0x20 bytes each, and clearing them
 // every frame (func_800498C4) zeroed the D-pad repeat counters at D_8800ED30, so a held D-pad repeated right away.
 u8 D_8800ED08[2 * sizeof(struct FontItemGroup)] __attribute__((aligned(8)));
+
+// PORT: the preview backdrop's blink envelope (func_88005048) and texture (func_88004FF0). The lifter gave the envelope
+// 4 of its 12 bytes, and the texture a 4-byte slot before the scalars at D_8800EF40.
+u8 D_8800EF30[sizeof(Fragment29Envelope)] __attribute__((aligned(8)));
+u8 *D_8800EF3C;

@@ -467,7 +467,7 @@ void func_881014E4(f32 arg0) {
 }
 
 /* mkdraft:func_881015A8 begin */
-void func_881015A8(u32 texture, s32 clipX, s32 clipY, s32 clipWidth, s32 clipHeight) {
+void func_881015A8(u8 *texture, s32 clipX, s32 clipY, s32 clipWidth, s32 clipHeight) {
     s32 tileX;
     s32 tileY;
 
@@ -531,7 +531,7 @@ extern void func_800495F8(s32,s32,s32,void *,...);
 extern void func_8004C594(s32,s32);
 
 
-extern s32 D_880068AC;
+extern u8 *D_880068AC;
 
 
 

@@ -4060,7 +4060,7 @@ extern s8 D_8800EF18;
 extern s8 D_8800EF20;
 extern u8 D_8800EF30[];
 extern s16 D_8800EF32;
-extern s32 D_8800EF3C;
+extern u8 *D_8800EF3C; // PORT: a texture record (func_8004C990); C-owned in fragment29_port_globals.c
 extern u8 D_88100000[];
 extern Gfx D_88104D88;
 extern u16 D_88104DF0[];
@@ -4185,14 +4185,14 @@ extern f32 D_88308924;
 extern s32 D_88308930;
 extern u16 D_88308934;
 extern u8* D_88308938;
-extern s32 D_8830893C;
-extern s32 D_88308940;
-extern s32 D_8830895C;
-extern s32 D_88308960;
-extern s32 D_88308964;
+extern u8 *D_8830893C;
+extern u8 *D_88308940;
+extern u8 *D_8830895C;
+extern u8 *D_88308960;
+extern u8 *D_88308964;
 extern u8* D_88308DE8;
-extern s32 D_88308DEC;
-extern s32 D_88308DF4;
+extern u8 *D_88308DEC; // PORT: a preview image (func_80043678); C-owned in fragment32_port_globals.c
+extern u8 *D_88308DF4; // PORT: a preview image (func_80043678); C-owned in fragment32_port_globals.c
 extern u16 D_88308DFA;
 extern s8 D_88308DFC;
 extern u8 D_88308DFD;
@@ -4213,7 +4213,6 @@ extern u8 D_88308E10;
 extern u8 D_88308E11;
 extern u8 D_88308E12;
 extern u8 D_88308E13;
-extern s8 D_88308E30;
 extern s32 D_88308E50;
 extern u8 D_88308E98[];
 extern s32 D_88308EA0;
@@ -4231,7 +4230,7 @@ extern u8 D_88400000[];
 extern u8 D_88401740;
 extern f32 D_884017D0;
 extern f32 D_884017D4;
-extern s32 D_884017E4;
+extern void *D_884017E4; // PORT: the zoom view's model node (func_88400020); C-owned in fragment33_port_globals.c
 extern u8 D_88500000[];
 extern u8 D_8850D228;
 extern u8 D_8850D25C;
@@ -4286,10 +4285,7 @@ extern Gfx D_886017B0[];
 extern s8 D_88601895;
 extern u8 D_88601896;
 extern u8* D_8860189C;
-extern s32 D_886018A8;
-extern s32 D_886018AC;
-extern s32 D_886018B0;
-extern s32 D_886018B4;
+// PORT: D_886018A8/AC, D_886018B0/B4 and D_88601930/34 are Fragment35TexturePair (fragment35.h), C-owned
 extern s8 D_886018B8;
 extern s8 D_886018B9;
 extern s32 D_886018BC;
@@ -4300,7 +4296,6 @@ extern s32 D_8860190C;
 extern u8 D_88601910;
 extern f32 D_88601924;
 extern f32 D_88601928;
-extern s32 D_88601934;
 extern u16 D_88701DD4[5];
 extern u8 D_88800000[];
 extern u8* D_88803EF0[];
@@ -5987,7 +5982,7 @@ extern u8 D_81600000[];
 extern u8 D_81800000[];
 extern u8 D_82800000[];
 extern u8 D_87F0FB30[];
-extern s32 D_880068AC;
+extern u8 *D_880068AC; // PORT: a texture (func_8004D690); C-owned in fragment29_port_globals.c
 
 extern s16 D_8800EF58;
 extern u8 D_88A01B80[];

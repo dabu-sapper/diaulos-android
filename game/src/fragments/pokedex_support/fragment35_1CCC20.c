@@ -2,20 +2,26 @@
 #include "fragment35.h"
 #include "fragments/pokedex/fragment32.h"
 #include "4CC20.h"
+#include "43700.h"
 
+
+// PORT: arg0 is a host ModelPreviewState and its model a display object (the N64 read them at 0x1C/0xC/0xE and the
+// model's 0x48/0x1E).
+#define PREVIEW(p) ((ModelPreviewState *)(p))
+#define PREVIEW_MODEL(p) ((S1_unk_D_86002F58_004_000 *)PREVIEW(p)->model)
 
 void func_88600020(u8 *arg0) {
-    *(s32 *)(D_88601890 + 8) = *(s32 *)(*(u8 **)(arg0 + 0x1C) + 0x48);
-    *(Value_88600020 *)(D_88601890 + 0xC) = *(Value_88600020 *)(*(u8 **)(arg0 + 0x1C) + 0x1E);
-    *(s16 *)(D_88601890 + 0x12) = *(s16 *)(arg0 + 0xE);
-    *(s16 *)(D_88601890 + 0x14) = *(s16 *)(arg0 + 0xC);
+    *(s32 *)(D_88601890 + 8) = PREVIEW_MODEL(arg0)->unk_040.unk_08;
+    *(Value_88600020 *)(D_88601890 + 0xC) = *(Value_88600020 *)&PREVIEW_MODEL(arg0)->unk_01E;
+    *(s16 *)(D_88601890 + 0x12) = PREVIEW(arg0)->rotationStep;
+    *(s16 *)(D_88601890 + 0x14) = PREVIEW(arg0)->countdown;
 }
 
 void func_88600074(u8 *arg0) {
-    *(s32 *)(*(u8 **)(arg0 + 0x1C) + 0x48) = *(s32 *)(D_88601890 + 8);
-    *(Value_88600020 *)(*(u8 **)(arg0 + 0x1C) + 0x1E) = *(Value_88600020 *)(D_88601890 + 0xC);
-    *(s16 *)(arg0 + 0xE) = *(s16 *)(D_88601890 + 0x12);
-    *(s16 *)(arg0 + 0xC) = *(s16 *)(D_88601890 + 0x14);
+    PREVIEW_MODEL(arg0)->unk_040.unk_08 = *(s32 *)(D_88601890 + 8);
+    *(Value_88600020 *)&PREVIEW_MODEL(arg0)->unk_01E = *(Value_88600020 *)(D_88601890 + 0xC);
+    PREVIEW(arg0)->rotationStep = *(s16 *)(D_88601890 + 0x12);
+    PREVIEW(arg0)->countdown = *(s16 *)(D_88601890 + 0x14);
 }
 
 u8 func_886000C8(u16 species) {

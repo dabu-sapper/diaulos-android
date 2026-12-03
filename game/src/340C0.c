@@ -762,9 +762,16 @@ void func_80034EF0(s32 arg0)
   }
 }
 
+extern int Port_AudioEnabled(void);
 u8 GbAudio_GetActiveChannelMask(void) {
     u8 mask = 0;
     s32 channel;
+    // PORT: with the sound engine off (Port_AudioEnabled) nothing steps the GB sequencer (func_80034FE0 runs from
+    // Audio_BuildSchedulerTask), so a cry started by func_80026068 would stay "playing" forever and the Pokedex, which
+    // waits for it before taking input, would never respond. No sound plays, so no channel is active.
+    if (!Port_AudioEnabled()) {
+        return 0;
+    }
     for (channel = 0; channel < 8; channel++) {
         if ((&D_800D2B78 + channel * 0x3C)[3] & 1) {
             mask |= 1 << channel;

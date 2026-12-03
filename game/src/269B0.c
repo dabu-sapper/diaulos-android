@@ -94,5 +94,5 @@ void func_80026068(u32 arg0) {
     }
 }
 
- void func_80026098(void) { GbAudio_GetActiveChannelMask(); }
+ u8 func_80026098(void) { return GbAudio_GetActiveChannelMask(); } // PORT: was void; callers read v0
 
