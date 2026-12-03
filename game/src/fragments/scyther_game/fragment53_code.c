@@ -551,7 +551,7 @@ void func_865020D8(void) {
         D_8650C4AC = 138;
         D_8650C4CC = 375;
         D_8650C4B8 = 0.6f;
-        ((F53Model *)(u32)D_8650F200)->unk34 = (*dist) / D_8650C478;
+        ((F53Model *)D_8650F200)->unk34 = (*dist) / D_8650C478;
         D_8650C4B4 = D_8650C498 - (*dist) - 10;
         break;
     case 3:

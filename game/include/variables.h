@@ -3084,7 +3084,7 @@ extern u8 D_8650DA38[];
 extern u8 D_8650DA60[];
 extern u8 D_8650DA70[];
 extern u32 D_8650DA90;
-extern s32 D_8650DAD8;
+extern struct MinigameInstructions D_8650DAD8; // PORT: Clear Cut's instructions screen block (was s32)
 extern u32 D_8650DAE0;
 extern s32 D_8650DB18;
 extern void* D_8650DB1C;

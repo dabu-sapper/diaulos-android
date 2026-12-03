@@ -3,6 +3,8 @@
 
 #include "global.h"
 #include "geo.h"
+#include "72C30.h" // PORT: MinigameSession
+#include "fragment64_shared.h" // PORT: MinigameInstructions
 
 typedef struct { s32 f00; s32 f04; s32 f08; s32 f0C; s32 f10; s32 f14; s32 f18; s32 f1C; s32 f20; s32 f24; s32 f28; s32 f2C; s32 f30; s32 f34; s32 f38; s32 f3C; s32 f40; s32 f44; s32 f48; s32 f4C; s32 f50; s32 f54; s32 f58; s32 f5C; } Ctrl5E0;
 
@@ -133,11 +135,9 @@ extern struct Fragment53Model D_8650E120[];
 extern struct Fragment53Model D_8650E6C0[];
 extern struct Fragment53ActorState D_86511698[];
 
-/* Accessed through D_8650DB10 in fragment scyther_game; fields are the offsets those accesses use. */
-typedef struct unk_D_8650DB10 {
-    /* 0x00 */ char unk_00[0x2180];
-    /* 0x2180 */ u8 unk_2180;
-} unk_D_8650DB10;
-extern unk_D_8650DB10 *D_8650DB10;
+s32 func_87F08208(MinigameInstructions *arg0); // PORT: as defined in fragment64_3290A0.c
+
+/* The mini-game session (the `context` Fragment53_RunScene is given): typed as MinigameSession, offsets 0x2180.. kept. */
+extern MinigameSession *D_8650DB10;
 
 #endif // _FRAGMENT53_H_

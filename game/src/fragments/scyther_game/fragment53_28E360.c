@@ -1110,7 +1110,6 @@ void func_86508890(void) {
 }
 
 extern s32 func_86501280();
-s32 func_87F08208(s32 *);
 extern Ctrl5E0 D_8650C5E0;
 extern void Audio_PlayDefaultSound(s32);
 void func_86508A14(void) {
