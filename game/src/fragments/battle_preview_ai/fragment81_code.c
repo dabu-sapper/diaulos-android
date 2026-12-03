@@ -879,7 +879,7 @@ void func_84302148(u8 *arg0, u8 arg1, s32 arg2) {
     D_84302C80 = arg0;
     if (D_84302C80 != NULL) {
         _bzero(&D_84302C88, 24);
-        func_80035700(osGetCount());
+        func_80035700(Port_XcheckOsGetCount(2, "func_84302148", osGetCount())); // PORT: battle cross-check (xcheck.c)
         D_84302C88.selector = func_8006A424() - 1;
         D_84302C88.unk_0C = 0;
         D_84302C88.stat_limit = 0;

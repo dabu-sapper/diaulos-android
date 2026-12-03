@@ -3,7 +3,9 @@
 //
 // PORT_XCHECK_RNG=<seed>: the battle's random numbers seeded alike on both sides. The battle's only entropy is the
 //   osGetCount() that Battle_InitState stores as the seed of its random byte buffer; with a seed that call gets a
-//   splitmix64 value instead. The presentation draws from guRandom (particles) and from the resident LCG
+//   splitmix64 value instead. The COM's pre-battle choices reseed the resident LCG from osGetCount() too (its team
+//   pick, fragment81 func_84302148; its order and lead, fragment80 func_842033EC with guRandom): those calls get
+//   splitmix64 values as well, and guRandom restarts first. The presentation draws from guRandom (particles) and from the resident LCG
 //   func_8003570C (D_80124D50: camera presets); both restart at each battle's start and at each move's presentation.
 // PORT_XCHECK=<file>: the seeds drawn ("R <function> <call> 0 <value>"), battle starts ("B") and move presentations
 //   ("A side=<n>"), as ares_ref's ARES_REF_XCHECK (frame numbers differ: the port's are route frames).
@@ -85,6 +87,7 @@ unsigned int Port_XcheckOsGetCount(int fn, const char* name, unsigned int count)
     uint32_t v;
     Init();
     if (!g.force || fn < 0 || fn >= 4) return count;
+    if (fn >= 1) RestartEffects(); // the COM's pre-battle reseeds also draw guRandom (func_842033EC): restart it alike
     v = StreamValue(g.seed, (uint32_t)fn << 16, g.calls[fn]);
     if (g.out) fprintf(g.out, "R %s %u 0 %u\n", name, g.calls[fn], v), fflush(g.out);
     g.calls[fn]++;

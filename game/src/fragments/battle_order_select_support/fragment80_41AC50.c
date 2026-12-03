@@ -580,7 +580,9 @@ void func_842033EC(F842029A8Record *arg0, void *arg1) {
 
     D_84203B54 = arg0;
     D_84203B58 = arg1;
-    state.count = osGetCount();
+    // PORT: battle cross-check (src/port/xcheck.c): with PORT_XCHECK_RNG the COM's order reseed gets a seeded count and
+    // guRandom restarts, as in ares_ref
+    state.count = Port_XcheckOsGetCount(1, "func_842033EC", osGetCount());
     value = guRandom() & state.count;
     func_80035700(((value & 0xFFFF0000) >> 16) | ((value & 0xFFFF) << 16));
 }

@@ -260,8 +260,14 @@ constexpr u32 kSetCallbacks = 0x841125F4;   // func_841125F4(actor, set): an act
 constexpr u32 kSide1Actor = 0x84191208;      // D_84191208: 1P's battle actor (D_8419120C: 2P's)
 constexpr u32 kChooseAction = 0x84134098;    // func_84134098(side): the engine asks for a side's action (side 0:
                                              // the turn's presentation is over, the command menu comes up)
-struct Caller { u32 from, to; const char* name; }; // [from, to) link addresses of osGetCount's callers to replace
-const Caller kCallers[] = { { kInitState, kInitStateEnd, "Battle_InitState" } };
+// [from, to) link addresses of osGetCount's callers to replace, in any fragment (fragment id = link address bits 20-27
+// minus 0x10, as the game's Fragment_Load calls). The index is the stream key, as the port's Port_XcheckOsGetCount fn.
+// The COM's pre-battle reseeds of the resident LCG: its team pick (fragment81 func_84302148) and its order and lead
+// (fragment80 func_842033EC, which also draws guRandom: restarted first, as the port does).
+struct Caller { u32 from, to; const char* name; };
+const Caller kCallers[] = { { kInitState, kInitStateEnd, "Battle_InitState" },
+                            { 0x842033EC, 0x84203440, "func_842033EC" },
+                            { 0x84302148, 0x84302280, "func_84302148" } };
 
 // ---- sync points (script "sync <frame> <event>", tools/screen_diff sync:<event>) ----
 // The script's frames are route frames: they follow VI frames, except that at each sync point's frame they wait until
@@ -314,6 +320,12 @@ void wr8(u32 vaddr, u8 v) {
 void wr16(u32 vaddr, u16 v) { wr8(vaddr, (u8)(v >> 8)); wr8(vaddr + 1, (u8)v); }
 void wr32(u32 vaddr, u32 v) { for (int i = 0; i < 4; i++) wr8(vaddr + i, (u8)(v >> (24 - 8 * i))); }
 u32 rt(u32 link) { return gBase + (link - kLinkBase); } // link address -> runtime address
+u32 rd32(u32 vaddr);
+// a link address in any fragment -> its runtime address (gFragments[id].vaddr; 0 when the fragment is not mapped)
+u32 rtAny(u32 link) {
+    u32 id = ((link & 0x0FF00000) >> 20) - 0x10, base = rd32(kFragmentTable + id * 8);
+    return base ? base + (link & 0xFFFFF) : 0;
+}
 
 // splitmix64 of (seed, function, call index): identical in src/port/xcheck.cpp (StreamValue)
 u32 streamValue(u32 seed, u32 key, u32 k) {
@@ -435,6 +447,19 @@ bool hook(u32 address) {
             fflush(gPeekLog);
         }
     }
+    if (gForce && address == kOsGetCount) {
+        u32 ra = (u32)cpu.ipu.r[31].u64;
+        for (u32 fn = 0; fn < sizeof kCallers / sizeof kCallers[0]; fn++) {
+            u32 from = rtAny(kCallers[fn].from);
+            if (!from || ra < from || ra >= from + (kCallers[fn].to - kCallers[fn].from)) continue;
+            if (fn >= 1) restartEffects();
+            u32 key = fn << 16, k = gCalls[key]++;
+            u32 v = streamValue(gSeed, key, k);
+            if (gOut) fprintf(gOut, "R %s %u 0 %u frame=%llu\n", kCallers[fn].name, k, v, (unsigned long long)gFrame), fflush(gOut);
+            return returnWith((u64)(s64)(s32)v);
+        }
+        return false;
+    }
     if (!gBase) return false;
     if (address == rt(kInitState)) { // a battle starts (as the port's Port_XcheckBattleStart)
         gCalls.clear();
@@ -464,16 +489,6 @@ bool hook(u32 address) {
         if (cpu.ipu.r[4].u32 == 0) syncEvent("cmd");
         return false;
     }
-    if (gForce && address == kOsGetCount) {
-        u32 ra = (u32)cpu.ipu.r[31].u64;
-        for (u32 fn = 0; fn < sizeof kCallers / sizeof kCallers[0]; fn++) {
-            if (ra < rt(kCallers[fn].from) || ra >= rt(kCallers[fn].to)) continue;
-            u32 key = fn << 16, k = gCalls[key]++;
-            u32 v = streamValue(gSeed, key, k);
-            if (gOut) fprintf(gOut, "R %s %u 0 %u frame=%llu\n", kCallers[fn].name, k, v, (unsigned long long)gFrame), fflush(gOut);
-            return returnWith((u64)(s64)(s32)v);
-        }
-    }
     return false;
 }
 
@@ -482,8 +497,8 @@ void setHooks() {
     cpu.hostHooks.addresses = { kSetFragmentMap };
     if (gBase) {
         for (u32 a : { rt(kInitState), rt(kCopyActiveRow), rt(kSetCallbacks), rt(kChooseAction) }) cpu.hostHooks.addresses.push_back(a);
-        if (gForce) cpu.hostHooks.addresses.push_back(kOsGetCount);
     }
+    if (gForce) cpu.hostHooks.addresses.push_back(kOsGetCount); // main code: also the COM's pre-battle reseeds
     for (auto& pk : gPeeks) if (gBase || !inBattle(pk.link)) cpu.hostHooks.addresses.push_back(peekAddress(pk.link));
     std::sort(cpu.hostHooks.addresses.begin(), cpu.hostHooks.addresses.end());
     cpu.hostHooks.addresses.erase(std::unique(cpu.hostHooks.addresses.begin(), cpu.hostHooks.addresses.end()),
