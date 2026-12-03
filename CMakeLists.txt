@@ -65,6 +65,13 @@ set(PORT_MAIN_SOURCES
   src/port/port_platform.c
   src/port/app_file.cpp
   src/port/save_file.cpp
+  # the launcher shown in the game window when no ROM is given (from Stadion; Game Boy cartridge art from the GB ROM)
+  src/port/launcher.cpp
+  src/port/launcher_files.cpp
+  src/port/launcher_reliability.cpp
+  src/port/gb_cart_art.cpp
+  src/port/graphics_advisor.cpp
+  src/port/pad_assign.cpp
   # data the decomp keeps in assembly: host storage for it, filled from the ROM at runtime (tools/lift/gen_lift.py,
   # src/port/data_lift.c). Compiled without the game headers: the storage is plain bytes.
   src/port/data_lift.c
@@ -234,9 +241,10 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   target_link_options(diaulos PRIVATE -fuse-ld=lld -Wl,--error-limit=0)
 endif()
 
-# Runtime resources (shaders, the shader warm-up lists) packed into diaulos.o2r and built into the executable as a
+# Runtime resources (shaders, the shader warm-up lists, the launcher pictures) packed into diaulos.o2r and built into the executable as a
 # C array (tools/make_o2r.py --c).
-file(GLOB_RECURSE PORT_O2R_INPUTS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/libultraship/src/fast/shaders/*)
+file(GLOB_RECURSE PORT_O2R_INPUTS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/libultraship/src/fast/shaders/*
+     ${CMAKE_CURRENT_SOURCE_DIR}/tools/launcher/assets/*.png)
 add_custom_command(
   OUTPUT ${CMAKE_BINARY_DIR}/generated/diaulos_o2r.c
   COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_CURRENT_SOURCE_DIR}/tools/make_o2r.py
