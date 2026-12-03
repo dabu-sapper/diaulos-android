@@ -162,8 +162,8 @@ void func_8AF08CB4(void) {
     D_8AF2CB54 = (void *)func_8AC06D8C(page, 0x745F745F);
     *(u16 *)((u8 *)D_8AF2CB50 + 2) &= 0xFFFE;
     *(u16 *)((u8 *)D_8AF2CB50 + 2) &= 0xFFFD;
-    func_8004E308((s32)D_8AF2CB4C, (s32 *)func_8AF08980, NULL);
-    func_8004E308((s32)D_8AF2CB54, (s32 *)func_8AF08A1C, NULL);
+    func_8004E308(D_8AF2CB4C, (s32 *)func_8AF08980, NULL);
+    func_8004E308(D_8AF2CB54, (s32 *)func_8AF08A1C, NULL);
     page = func_8AF003A8(0x35);
     func_8AC02C80(page, 0x74697431, 0x74697432, D_8AF2CAF0);
     D_8AF2CB58 = (void *)func_8AC06D8C(page, 0x7469746C);

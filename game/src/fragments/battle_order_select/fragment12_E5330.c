@@ -230,10 +230,9 @@ s32 fragment12_main(s32 arg0, s32 arg1) {
 #define M2C_CARRY 0
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
-
-M2C_UNK func_800476A0(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_800476FC(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_80047738(M2C_UNK, u8 *, M2C_UNK, M2C_UNK); /* extern */
+extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
 M2C_UNK func_8004C4B0(M2C_UNK);                     /* extern */
 /* PORT: func_8004C990 is declared in port_types.h */                /* extern */
 extern M2C_UNK D_81420B20;

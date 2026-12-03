@@ -505,17 +505,21 @@ void MtxF_TransformVec3s(MtxF* arg0, S1_Vec3s* arg1) {
     arg1->z = ((entry0 * arg0->mf[0][2]) + (entry1 * arg0->mf[1][2]) + (entry2 * arg0->mf[2][2])) + arg0->mf[3][2];
 }
 
+// PORT: built as the 32-bit words the RSP (and libultraship's G_MTX) read: element pairs packed high/low into each
+// word. The s16 stores of the original put the halves in big-endian order only, and picked the wrong half of
+// `converted` on a little-endian host (every fixed-point view matrix came out as garbage).
 void MtxF_ToFixed(void *destination, MtxF *source) {
-    s32 converted;
+    s32 converted[16];
     s32 i;
-    // N64 matrices store integer halves before fractional halves.
-    s16 *integer = destination;
-    s16 *fraction = (s16 *)destination + 16;
+    u32 *words = destination;
     f32 *input = (f32 *)source;
     for (i = 0; i < 16; i++) {
-        converted = *input++ * 65536.0f;
-        *integer++ = ((s16 *)&converted)[0];
-        *fraction++ = ((s16 *)&converted)[1];
+        converted[i] = *input++ * 65536.0f;
+    }
+    // N64 matrices store integer halves before fractional halves.
+    for (i = 0; i < 8; i++) {
+        words[i] = ((u32)converted[i * 2] & 0xFFFF0000) | (((u32)converted[i * 2 + 1] >> 16) & 0xFFFF);
+        words[i + 8] = ((u32)converted[i * 2] << 16) | ((u32)converted[i * 2 + 1] & 0xFFFF);
     }
 }
 
@@ -523,7 +527,7 @@ void MtxF_BuildTransform(MtxF *arg0, S1_Vec3f *arg1, S1_Vec3s *arg2, S1_Vec3f *a
     MtxF sp60;
     MtxF sp20;
 
-    func_80036714(&sp60, (s32)arg4, (s32)arg5, (s32)arg1, 1.0f);
+    func_80036714(&sp60, arg4, arg5, arg1, 1.0f); // PORT: pointers (were cast to s32)
     MtxF_SetRotationTranslationF(sp20.mf, (void *)&D_800948D0, (void *)arg2);
     MtxF_Multiply(&sp20, &sp20, &sp60);
     MtxF_ScaleRows(arg0, &sp20, arg3);

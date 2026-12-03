@@ -1,5 +1,208 @@
 #include "global.h"
 #include "fragment26.h"
+#include "port_endian.h"
+#include <string.h>
+
+// PORT: the data lifter (src/port/data_lift.h); Port_VIsRaw is declared in memmap.h
+int Lift_IsRaw(const void *host);
+int Lift_ScalarSize(const void *host);
+int Lift_IsLifted(const void *host);
+
+/*
+ * PORT: material records (see fragment26.h) read into host views. A record is read the way the geo layout processor
+ * reads its commands (40600.c): raw ROM bytes and lifted byte data are big-endian words, lifted data typed as 32-bit
+ * words is in host order. The decoded tree lives in an arena that each top-level decode starts over: the callers walk
+ * it right away and keep nothing. Data addresses go through func_80003240; texture addresses stay N64 addresses for
+ * the display list translator.
+ */
+static union {
+    u64 align;
+    u8 bytes[0x4000];
+} sPdlArena;
+static size_t sPdlArenaUsed;
+
+static void *Port_PdlAlloc(size_t size) {
+    void *p;
+
+    size = (size + 7) & ~(size_t)7;
+    if (sPdlArenaUsed + size > sizeof(sPdlArena.bytes)) {
+        return NULL;
+    }
+    p = &sPdlArena.bytes[sPdlArenaUsed];
+    sPdlArenaUsed += size;
+    memset(p, 0, size);
+    return p;
+}
+
+static u32 Port_PdlWord(const u8 *p, s32 offset) {
+    u32 w = *(const u32 *)(p + (offset & ~3));
+    s32 hostOrder = !(Port_VIsRaw(p) || Lift_IsRaw(p)) && (Lift_ScalarSize(p) == 4 || !Lift_IsLifted(p));
+
+    return hostOrder ? w : Port_ReadBE32(p + (offset & ~3));
+}
+
+#define PDL_U8(p, offset) ((u8)(Port_PdlWord((p), (offset)) >> (24 - 8 * ((offset) & 3))))
+#define PDL_S16(p, offset) ((s16)(Port_PdlWord((p), (offset)) >> (16 - 8 * ((offset) & 2))))
+#define PDL_U32(p, offset) Port_PdlWord((p), (offset))
+// (func_80003240 maps address 0 to 0x80000000, the start of the N64's RAM: a null record stays NULL)
+#define PDL_DATA(p, offset) Port_PdlData(PDL_U32((p), (offset)))
+
+static const u8 *Port_PdlData(u32 addr) {
+    return addr != 0 ? (const u8 *)func_80003240(addr) : NULL;
+}
+
+static u8 *Port_PdlBytes(const u8 *p, s32 count) {
+    u8 *out;
+    s32 i;
+
+    if (p == NULL || (out = Port_PdlAlloc(count)) == NULL) {
+        return NULL;
+    }
+    for (i = 0; i < count; i++) {
+        out[i] = PDL_U8(p, i);
+    }
+    return out;
+}
+
+static ParticleTextureTile26 *Port_PdlTile(const u8 *p) {
+    ParticleTextureTile26 *out;
+    s32 i;
+
+    if (p == NULL || (out = Port_PdlAlloc(sizeof(*out))) == NULL) {
+        return NULL;
+    }
+    for (i = 0; i < 8; i++) {
+        ((u8 *)out)[i] = PDL_U8(p, i); // format, size, cms, cmt, masks, maskt, shifts, shiftt
+    }
+    out->width = PDL_S16(p, 8);
+    out->height = PDL_S16(p, 0xA);
+    return out;
+}
+
+static ParticleTextureBase26 *Port_PdlBase(const u8 *p) {
+    ParticleTextureBase26 *out;
+
+    if (p == NULL || (out = Port_PdlAlloc(sizeof(*out))) == NULL) {
+        return NULL;
+    }
+    out->texture = (void *)(uintptr_t)PDL_U32(p, 0);
+    out->unused4 = PDL_U32(p, 4);
+    out->tile = Port_PdlTile(PDL_DATA(p, 8));
+    return out;
+}
+
+DispatchTrack26 *Port_PdlDecodeTrack(const void *data) {
+    const u8 *p = data;
+    DispatchTrack26 *out;
+    const u8 *times;
+    s32 n;
+    s32 i;
+
+    if (p == NULL || (out = Port_PdlAlloc(sizeof(*out))) == NULL) {
+        return NULL;
+    }
+    out->type = PDL_S16(p, 0);
+    out->count = PDL_S16(p, 2);
+    out->keys = PDL_S16(p, 4);
+    // entries: count for a plain table (type 0), keys for the interpolated ones (types 1 and 2)
+    n = out->count > out->keys ? out->count : out->keys;
+    n = n < 0 ? 0 : (n > 0x100 ? 0x100 : n);
+    if ((times = PDL_DATA(p, 8)) != NULL && (out->times = Port_PdlAlloc(n * sizeof(s16))) != NULL) {
+        for (i = 0; i < n; i++) {
+            out->times[i] = PDL_S16(times, i * 2);
+        }
+    }
+    out->prim = (DispatchPrim26 *)Port_PdlBytes(PDL_DATA(p, 0xC), n * 5);
+    out->env = (Color_RGBA8 *)Port_PdlBytes(PDL_DATA(p, 0x10), n * 4);
+    return out;
+}
+
+static ParticleTextureSequence26 *Port_PdlSequence(const u8 *p) {
+    ParticleTextureSequence26 *out;
+    const u8 *textures;
+    u32 i;
+
+    if (p == NULL || (out = Port_PdlAlloc(sizeof(*out))) == NULL) {
+        return NULL;
+    }
+    out->count = PDL_U32(p, 0) < 0x100 ? PDL_U32(p, 0) : 0x100;
+    if ((textures = PDL_DATA(p, 4)) != NULL && (out->textures = Port_PdlAlloc(out->count * sizeof(void *))) != NULL) {
+        for (i = 0; i < out->count; i++) {
+            out->textures[i] = (void *)(uintptr_t)PDL_U32(textures, i * 4);
+        }
+    }
+    return out;
+}
+
+static DispatchAnimation26 *Port_PdlAnimation(const u8 *p) {
+    DispatchAnimation26 *out;
+    const u8 *tile;
+    s32 i;
+
+    if (p == NULL || (out = Port_PdlAlloc(sizeof(*out))) == NULL) {
+        return NULL;
+    }
+    out->selector = PDL_S16(p, 0);
+    out->mode = PDL_S16(p, 2);
+    if ((tile = PDL_DATA(p, 4)) != NULL && (out->tile = Port_PdlAlloc(sizeof(ParticleTileSettings26))) != NULL) {
+        for (i = 0; i < 6; i++) {
+            ((ParticleTileSettings26 *)out->tile)->values[i] = PDL_S16(tile, i * 2);
+        }
+    }
+    out->track = Port_PdlDecodeTrack(PDL_DATA(p, 8));
+    out->sequence = Port_PdlSequence(PDL_DATA(p, 0xC));
+    return out;
+}
+
+static DispatchColor26 *Port_PdlColor(const u8 *p) {
+    DispatchColor26 *out;
+
+    if (p == NULL || (out = Port_PdlAlloc(sizeof(*out))) == NULL) {
+        return NULL;
+    }
+    out->combine = (ParticleCombineFields26 *)Port_PdlBytes(PDL_DATA(p, 0), sizeof(ParticleCombineFields26));
+    out->prim = (DispatchPrim26 *)Port_PdlBytes(PDL_DATA(p, 4), sizeof(DispatchPrim26));
+    out->env = (Color_RGBA8 *)Port_PdlBytes(PDL_DATA(p, 8), sizeof(Color_RGBA8));
+    return out;
+}
+
+static DispatchGeometry26 *Port_PdlGeometry(const u8 *p) {
+    DispatchGeometry26 *out;
+
+    if (p == NULL || (out = Port_PdlAlloc(sizeof(*out))) == NULL) {
+        return NULL;
+    }
+    out->geometry = PDL_U32(p, 0);
+    out->s = (u16)PDL_S16(p, 4);
+    out->t = (u16)PDL_S16(p, 6);
+    return out;
+}
+
+static DispatchLayer26 *Port_PdlLayer(const u8 *p) {
+    DispatchLayer26 *out;
+
+    if (p == NULL || (out = Port_PdlAlloc(sizeof(*out))) == NULL) {
+        return NULL;
+    }
+    out->base = Port_PdlBase(PDL_DATA(p, 0));
+    out->animation = Port_PdlAnimation(PDL_DATA(p, 4));
+    out->color = Port_PdlColor(PDL_DATA(p, 8));
+    out->geometry = Port_PdlGeometry(PDL_DATA(p, 0xC));
+    return out;
+}
+
+DispatchLayers26 *Port_PdlDecodeLayers(const void *data) {
+    const u8 *p = data;
+    DispatchLayers26 *out;
+
+    sPdlArenaUsed = 0;
+    if (p == NULL || (out = Port_PdlAlloc(sizeof(*out))) == NULL) {
+        return NULL;
+    }
+    out->primary = Port_PdlLayer(PDL_DATA(p, 0));
+    out->secondary = Port_PdlLayer(PDL_DATA(p, 4));
+    return out;
+}
 
 
 u32 ParticleGfx_GetFrameDivisor(s32 arg0) {
@@ -238,8 +441,10 @@ u8 *func_8100107C(u8 *dest, ParticleSplineColors26 *settings, u32 frame) {
 }
 
 
-Gfx *func_8100124C(Gfx *gfx, void *texture, u32 metadata, s32 tmem, s32 tile) {
-    ParticleTextureTile26 *settings = (ParticleTextureTile26 *)metadata;
+Gfx *func_8100124C(Gfx *gfx, void *texture, ParticleTextureTile26 *settings, s32 tmem, s32 tile) { // PORT: a pointer (was u32 metadata)
+    if (settings == NULL) {
+        return gfx; // PORT: no tile record (the N64 read address 0)
+    }
 
     switch (settings->format) {
         case G_IM_FMT_RGBA:
@@ -325,7 +530,7 @@ Gfx *func_81001F14(Gfx *gfx, ParticleTextureSettings26 *settings, s32 format, s3
         texture = settings->base->texture;
     }
     if (texture != 0) {
-        gfx = func_8100124C(gfx, texture, settings->base->format, format, tile);
+        gfx = func_8100124C(gfx, texture, settings->base->tile, format, tile);
         animation = settings->animation;
     }
     if ((animation != 0) && (animation->tile != 0)) {
@@ -345,17 +550,17 @@ Gfx *func_81001F14(Gfx *gfx, ParticleTextureSettings26 *settings, s32 format, s3
     return gfx;
 }
 
-extern Func810033DCGlobalG2 *D_8009491C;
+// PORT: D_8009491C is declared in 229E0.h
 
 void func_810020E0(Gfx *gfx, ParticleCombineFields26 *values, s32 mode, u8 selector) {
-    ParticleCombineContext26 *context;
+    S1_unk_D_86002F58_004_000 *context; // PORT: the model part (was a flat N64 view: kind 0x1A, opacity 0x1D)
 
     gfx->words.w0 = ((((values->colorA0 & 15) << 20) | ((values->colorC0 & 31) << 15) |
                       ((values->alphaA0 & 7) << 12) | ((values->alphaC0 & 7) << 9) |
                       ((values->colorA1 & 15) << 5) | (values->colorC1 & 31)) & 0xFFFFFF) | 0xFC000000;
     if (mode == 1) {
-        context = (ParticleCombineContext26 *)D_8009491C;
-        if (context->kind == 0xDB && selector == 4) {
+        context = D_8009491C;
+        if (context->modelId == 0xDB && selector == 4) {
             gfx->words.w1 = _SHIFTL(values->colorB0, 28, 4) | _SHIFTL(values->colorD0, 15, 3) |
                             _SHIFTL(values->alphaB0, 12, 3) | _SHIFTL(values->alphaD0, 9, 3) |
                             _SHIFTL(values->colorB1, 24, 4) | _SHIFTL(values->alphaA1, 21, 3) |
@@ -363,7 +568,7 @@ void func_810020E0(Gfx *gfx, ParticleCombineFields26 *values, s32 mode, u8 selec
                             _SHIFTL(values->alphaB1, 3, 3) | _SHIFTL(values->alphaD1, 0, 3);
             return;
         }
-        if (context->opacity == 0xFF) {
+        if (context->materialAlpha == 0xFF) {
             gfx->words.w1 = _SHIFTL(values->colorB0, 28, 4) | _SHIFTL(values->colorD0, 15, 3) |
                             _SHIFTL(values->alphaB0, 12, 3) | _SHIFTL(values->alphaD0, 9, 3) |
                             _SHIFTL(values->colorB1, 24, 4) | _SHIFTL(7, 21, 3) | _SHIFTL(7, 18, 3) |
@@ -384,9 +589,11 @@ void func_810020E0(Gfx *gfx, ParticleCombineFields26 *values, s32 mode, u8 selec
 }
 
 extern s32 func_84100054(u8 *, s32);
-s32 func_810023AC(Func810023ACRangeA *arg0, u8 *arg1, Func810023ACContextA *arg2) {
+// PORT: arg0 is the decoded layer (its animation was read at N64 offset 4); arg2 the model part, whose animation
+// (unk_040: unk_04 the curve, unk_08 the 16.16 frame) was a flat N64 view {pad[0x44]; flag; value}
+s32 func_810023AC(DispatchLayer26 *arg0, u8 *arg1, S1_unk_D_86002F58_004_000 *arg2) {
     s32 result = 0;
-    Func810023ACRangeA *range = *(Func810023ACRangeA **)((u8 *)arg0 + 4);
+    Func810023ACRangeA *range = (Func810023ACRangeA *)arg0->animation; // selector, mode
     if (range != NULL) {
         s16 denominator = range->second;
         s16 selector = range->first;
@@ -396,8 +603,8 @@ s32 func_810023AC(Func810023ACRangeA *arg0, u8 *arg1, Func810023ACContextA *arg2
             } else {
                 result = ParticleGfx_GetFrameDivisor(selector);
             }
-        } else if (arg2 != NULL && arg2->flag != NULL) {
-            result = (arg2->value >> 16) / selector;
+        } else if (arg2 != NULL && arg2->unk_040.unk_04 != NULL) {
+            result = (arg2->unk_040.unk_08 >> 16) / selector;
         } else if (arg1 != NULL) {
             result = ((Func810023ACInputA *)arg1)->value / selector;
         }
@@ -406,8 +613,8 @@ s32 func_810023AC(Func810023ACRangeA *arg0, u8 *arg1, Func810023ACContextA *arg2
 }
 
 
-s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8 selector) {
-    DispatchContext26 *context;
+Gfx *func_810024E0(Gfx *address, void *layerData, s32 mode, u8 *explicitObject, u8 selector) { // PORT: the display list head is a pointer (was s32)
+    S1_unk_D_86002F58_004_000 *context; // PORT: the model part (was a flat N64 view)
     Gfx *gfx;
     DispatchObject26 *object;
     DispatchLayer26 *secondary;
@@ -416,30 +623,33 @@ s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8
     u8 alpha;
 
     context = NULL;
+    layerData = Port_PdlDecodeLayers(layerData); // PORT: model data (big-endian, N64 addresses) into host views
+    if (layerData == NULL) {
+        return address;
+    }
     primary = ((DispatchLayers26 *)layerData)->primary;
     secondary = ((DispatchLayers26 *)layerData)->secondary;
-    gfx = (Gfx *)address;
+    gfx = address;
     object = NULL;
     frame = 0;
-    if (explicitObject == NULL) { context = (DispatchContext26 *)D_8009491C; }
+    if (explicitObject == NULL) { context = D_8009491C; }
     if (mode == 0) {
         if (explicitObject != NULL) { object = (DispatchObject26 *)explicitObject; }
-        else { object = (DispatchObject26 *)context->object; }
+        else { object = (DispatchObject26 *)((S1_GraphNode *)context)->unk_14; } // PORT: the part's callback data (was N64 0x14)
     }
     if (primary != NULL) {
         if (primary->color != NULL) {
-            address = (s32)primary->color->combine; /* Reuse the incoming carrier to preserve call scheduling. */
-            func_810020E0(gfx++, (ParticleCombineFields26 *)address, mode, selector);
+            func_810020E0(gfx++, (ParticleCombineFields26 *)primary->color->combine, mode, selector); // PORT: no reuse of the s32 carrier
             if (primary->animation == NULL || primary->animation->track == NULL) {
                 if (primary->color->prim != NULL) {
                     gDPPipeSync(gfx++);
                     if (mode == 2) {
                         gDPSetPrimColor(gfx++, 0, primary->color->prim->lod, primary->color->prim->r, primary->color->prim->g, primary->color->prim->b, primary->color->prim->a);
                     } else if (mode == 1) {
-                        gDPSetPrimColor(gfx++, 0, context->opacity, primary->color->prim->r, primary->color->prim->g, primary->color->prim->b, primary->color->prim->a);
+                        gDPSetPrimColor(gfx++, 0, context->materialAlpha, primary->color->prim->r, primary->color->prim->g, primary->color->prim->b, primary->color->prim->a);
                     } else if (object == NULL) {
-                        if (context->opacity < 255) {
-                            gDPSetPrimColor(gfx++, 0, primary->color->prim->lod, primary->color->prim->r, primary->color->prim->g, primary->color->prim->b, context->opacity);
+                        if (context->materialAlpha < 255) {
+                            gDPSetPrimColor(gfx++, 0, primary->color->prim->lod, primary->color->prim->r, primary->color->prim->g, primary->color->prim->b, context->materialAlpha);
                         } else {
                             gDPSetPrimColor(gfx++, 0, primary->color->prim->lod, primary->color->prim->r, primary->color->prim->g, primary->color->prim->b, primary->color->prim->a);
                         }
@@ -482,7 +692,7 @@ s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8
             u32 index;
             u8 primBuffer[5];
             DispatchPrim26 *prim;
-            frame = func_810023AC((Func810023ACRangeA *)primary, (u8 *)object, (Func810023ACContextA *)context);
+            frame = func_810023AC(primary, (u8 *)object, context);
             if (primary->animation->track != NULL) {
                 track = primary->animation->track;
                 type = track->type;
@@ -498,15 +708,15 @@ s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8
                     if (mode == 2) {
                         gDPSetPrimColor(gfx++, 0, prim->lod, prim->r, prim->g, prim->b, prim->a);
                     } else if (mode == 1) {
-                        if (context->kind == 0xDB) {
-                            alpha = (context->opacity * prim->a) / 255;
+                        if (context->modelId == 0xDB) {
+                            alpha = (context->materialAlpha * prim->a) / 255;
                             gDPSetPrimColor(gfx++, 0, alpha, prim->r, prim->g, prim->b, alpha);
                         } else {
-                            gDPSetPrimColor(gfx++, 0, context->opacity, prim->r, prim->g, prim->b, prim->a);
+                            gDPSetPrimColor(gfx++, 0, context->materialAlpha, prim->r, prim->g, prim->b, prim->a);
                         }
                     } else if (object == NULL) {
-                        if (context->opacity < 255) {
-                            gDPSetPrimColor(gfx++, 0, prim->lod, prim->r, prim->g, prim->b, context->opacity);
+                        if (context->materialAlpha < 255) {
+                            gDPSetPrimColor(gfx++, 0, prim->lod, prim->r, prim->g, prim->b, context->materialAlpha);
                         } else {
                             gDPSetPrimColor(gfx++, 0, prim->lod, prim->r, prim->g, prim->b, prim->a);
                         }
@@ -566,44 +776,47 @@ s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8
     if (secondary != NULL) {
         s32 tmem;
         tmem = 0;
-        frame = func_810023AC((Func810023ACRangeA *)secondary, (u8 *)object, (Func810023ACContextA *)context);
-        if (((DispatchLayer26 **)layerData)[0]->base->texture != ((DispatchLayer26 **)layerData)[1]->base->texture) { tmem = 0x100; }
+        frame = func_810023AC(secondary, (u8 *)object, context);
+        if (primary == NULL || primary->base == NULL || secondary->base == NULL) { // PORT: the N64 read address 0's bytes
+            tmem = 0x100;
+        } else if (primary->base->texture != secondary->base->texture) { tmem = 0x100; }
         gfx = func_81001F14(gfx, (ParticleTextureSettings26 *)((DispatchLayers26 *)layerData)->secondary, tmem, 1, frame);
     }
-    return (s32)gfx;
+    return gfx;
 }
 
-extern s32 D_800D0510;
-void func_8100338C(s32 arg0, Func8100338CStateK *state) {
+extern Gfx *D_800D0510; // PORT: was s32
+// PORT: the event-5 material callbacks take the host graph node (was a flat N64 view {pad[3]; unk_03; pad; unk_14}): the
+// material record is the callback data, the selector byte unk_03.
+void func_8100338C(s32 arg0, S1_GraphNode *state) {
     if (arg0 == 5) {
         D_800D0510 = func_810024E0(D_800D0510, state->unk_14, 0, 0, state->unk_03);
     }
 }
 
-extern Func810033DCGlobalG2 *D_8009491C;
-void func_810033DC(s32 arg0, Func8100338CStateK *state) {
+void func_810033DC(s32 arg0, S1_GraphNode *state) {
     if (arg0 == 5) {
-        Func810033DCGlobalG2 *global = D_8009491C;
-        Func8100338CStateK *temp = state;
+        S1_unk_D_86002F58_004_000 *global = D_8009491C; // PORT: typed (was byte 0x1C of a flat view)
+        S1_GraphNode *temp = state;
         void *value = temp->unk_14;
-        if (global->unk_1C == 0) {
+        if (global->textureMode == 0) {
             D_800D0510 = func_810024E0(D_800D0510, value, 1, 0, temp->unk_03);
         }
     }
 }
 
-void func_8100343C(s32 arg0, Func8100338CStateK *state) {
+void func_8100343C(s32 arg0, S1_GraphNode *state) {
     if (arg0 == 5) {
         D_800D0510 = func_810024E0(D_800D0510, state->unk_14, 2, 0, state->unk_03);
     }
 }
 
-void func_8100348C(s32 arg0, s32 arg1) {
+void func_8100348C(u8 *arg0, void *arg1) { // PORT: both are pointers (were s32)
     s32 value = 0;
     D_800D0510 = func_810024E0(D_800D0510, arg1, 0, arg0, value);
 }
 
-void func_810034C0(s32 arg0, Func8100338CStateK *state) {
+void func_810034C0(s32 arg0, S1_GraphNode *state) {
     if (arg0 == 5) {
         D_800D0510 = func_810024E0(D_800D0510, state->unk_14, 4, 0, state->unk_03);
     }
@@ -620,76 +833,79 @@ void func_81003510(s32 arg0) {
 }
 void func_81003524(s32 arg0, s32 arg1) { if (arg0 == 5) { arg1 = arg1; } }
 
-extern ParticleMeshCopy26 *D_80094920;
-// PORT: Gfx_AllocDisplayList is declared in port_types.h
+// PORT: Gfx_AllocDisplayList is declared in port_types.h; D_80094920 (the type 0xE node) in 229E0.h
+// Copies the vertices of the type 0xE node (D_80094920: its table2/count2, were N64 offsets 0x20/0x26) with their
+// alpha scaled by the opacity of the object in the current part's callback data, and points segment 15 at the copy.
+// PORT: the source vertices are model data (big-endian Vtx): the copy is written as host Vtx, which the display list
+// translator takes as they are.
 void func_8100352C(s32 event, void *node)
 {
   s32 i;
-  ParticleVertex26 *src;
-  ParticleVertex26 *dst;
   if (event == 5)
   {
     ParticleCopyShort26 locals;
-    ParticleVertex26 *allocated;
-    src = (ParticleVertex26 *)D_8009491C;
-    locals.object = ((ParticleMeshContextCopy26 *)src)->object;
-    locals.source = (ParticleVertex26 *)D_80094920->vertices;
-    locals.count = D_80094920->count;
-    allocated = (ParticleVertex26 *)Gfx_AllocDisplayList(locals.count * 16);
-    i = 0;
-    if (locals.count > 0)
+    Vtx *allocated;
+    const u8 *src;
+    s32 bigEndian;
+    GeoShadowContextNode *mesh = (GeoShadowContextNode *)D_80094920;
+    locals.object = (ParticleOpacityCopy26 *)((S1_GraphNode *)D_8009491C)->unk_14; // PORT: was N64 0x14
+    locals.source = (ParticleVertex26 *)mesh->table2;
+    locals.count = mesh->count2;
+    allocated = (Vtx *)Gfx_AllocDisplayList(locals.count * sizeof(Vtx));
+    src = (const u8 *)locals.source;
+    bigEndian = Port_VIsRaw(src) || Lift_IsRaw(src) || Lift_IsLifted(src);
+    for (i = 0; i < locals.count; i++, src += 16)
     {
-      src = locals.source;
-      dst = allocated;
-      copy_vertex:
-      dst->xyz[0] = src->xyz[0];
-      dst->xyz[1] = src->xyz[1];
-      dst->xyz[2] = src->xyz[2];
-      dst->flag = src->flag;
-      dst->uv[0] = src->uv[0];
-      dst->uv[1] = src->uv[1];
-      dst->tail.packed = src->tail.packed;
-      dst->tail.color.red = src->tail.color.red;
-      dst->tail.color.green = src->tail.color.green;
-      dst->tail.color.blue = src->tail.color.blue;
-      dst->tail.color.alpha = (src->tail.color.alpha * locals.object->opacity) / 255;
-      i++;
-      src++;
-      dst++;
-      if (i < locals.count)
-      {
-        goto copy_vertex;
+      Vtx_t *dst = &allocated[i].v;
+      if (bigEndian) {
+        dst->ob[0] = (s16)Port_ReadBE16(src + 0);
+        dst->ob[1] = (s16)Port_ReadBE16(src + 2);
+        dst->ob[2] = (s16)Port_ReadBE16(src + 4);
+        dst->flag = Port_ReadBE16(src + 6);
+        dst->tc[0] = (s16)Port_ReadBE16(src + 8);
+        dst->tc[1] = (s16)Port_ReadBE16(src + 10);
+      } else {
+        memcpy(dst, src, 12);
       }
+      dst->cn[0] = src[12];
+      dst->cn[1] = src[13];
+      dst->cn[2] = src[14];
+      dst->cn[3] = (src[15] * locals.object->opacity) / 255;
     }
-    /* Keep the allocation result live here for the original IDO register
-     * reservation. This side-effect-free check emits no instructions. */
-    if (allocated != NULL) { }
-    gSPSegment((*((Gfx **)(&D_800D0510)))++, 15, osVirtualToPhysical(allocated));
+    gSPSegment(D_800D0510++, 15, osVirtualToPhysical(allocated));
   }
 }
 
-void func_81003680(s32 event, ParticleNode26 *node) {
+// Geo callback for a directional light node: aims it from the current part's rotation (x - 0x1800, y -/+ 0x2000 by
+// the track's mode) and colors it from the color track in the callback data at the frame counter's phase.
+// PORT: the node is the light (SceneDirectionalLight: color 0x18, pitch 0x1C, yaw 0x1E; was a flat N64 view), the
+// track is decoded from the model data, and the part's rotation is unk_01E (was a view {pad[0x1E]; x; y}).
+void func_81003680(s32 event, SceneDirectionalLight *node) {
     u8 frame_padding[12]; /* Preserve the original 0x38-byte frame. */
-    ParticleCoords26 *global;
+    S1_unk_D_86002F58_004_000 *global;
     ParticleSettings26 *settings;
     u8 *color;
     u8 buffer[4];
 
     if (event == 2) {
-        global = (ParticleCoords26 *)D_8009491C;
-        settings = node->settings;
+        global = D_8009491C;
+        sPdlArenaUsed = 0;
+        settings = (ParticleSettings26 *)Port_PdlDecodeTrack(node->node.unk_14);
+        if (settings == NULL || settings->period == 0) {
+            return; // PORT: no track (the N64 would read address 0, or divide by 0)
+        }
         event = ParticleGfx_GetFrameDivisor(1) % settings->period;
         if (settings->mode == 0) {
-            node->x = global->x - 0x1800;
-            node->y = global->y - 0x2000;
+            node->pitch = global->unk_01E.x - 0x1800;
+            node->yaw = global->unk_01E.y - 0x2000;
         } else {
-            node->x = global->x - 0x1800;
-            node->y = global->y + 0x2000;
+            node->pitch = global->unk_01E.x - 0x1800;
+            node->yaw = global->unk_01E.y + 0x2000;
         }
         color = func_81000894(buffer, settings, (u32)event);
-        node->color[0] = color[0];
-        node->color[1] = color[1];
-        node->color[2] = color[2];
+        node->color.r = color[0];
+        node->color.g = color[1];
+        node->color.b = color[2];
     }
 }
 
@@ -698,12 +914,14 @@ void func_81003750(u8 *arg0, s32 arg1) {}
 void func_8100375C(u8 *arg0, s32 arg1) {}
 
 extern u8 D_80128C5C[4];
-extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
-// PORT: func_8003F498 is declared in port_types.h
+// PORT: func_8003F498 is declared in port_types.h, Vec3f_SetComponentsDuplicate in 229E0.h
+// Geo callback on a model part's own node: sets its scale to D_80128C58 and its color to D_80128C5C.
+// PORT: the node is the model part (S1_unk_D_86002F58_004_000: scale was N64 offset 0x30)
 s32 func_81003768(s32 event, u8 *node) {
     if (event == 2) {
-        Vec3f_SetComponentsDuplicate(node + 0x30, D_80128C58, D_80128C58, D_80128C58);
-        func_8003F498((s32)node, D_80128C5C[0], D_80128C5C[1], D_80128C5C[2], D_80128C5C[3]);
+        S1_unk_D_86002F58_004_000 *part = (S1_unk_D_86002F58_004_000 *)node;
+        Vec3f_SetComponentsDuplicate((Vec3f *)&part->unk_030, D_80128C58, D_80128C58, D_80128C58);
+        func_8003F498(node, D_80128C5C[0], D_80128C5C[1], D_80128C5C[2], D_80128C5C[3]);
     }
     return 0;
 }

@@ -13,13 +13,13 @@ void func_8003F018(S1_unk_D_86002F58_004_000 *arg0) {
 }
 
 void func_8003F03C(S1_unk_D_86002F58_004_000 *arg0, void *arg1) {
-    GeoNode_CreateModelPart(NULL, arg0, -1, &D_800948D0, &D_800948DC, (S1_Vec3f *) D_800948E4);
+    GeoNode_CreateModelPart(NULL, arg0, -1, &D_800948D0, &D_800948DC, &D_800948E4);
     func_80038F8C(arg1, arg0);
     arg0->unk_000.unk_01 &= ~1;
 }
 
 void ModelRenderer_AttachSecondaryDisplayObject(void *arg0) {
-    GeoNode_CreateModelPart(NULL, arg0, 0, &D_800948D0, &D_800948DC, (S1_Vec3f *) D_800948E4);
+    GeoNode_CreateModelPart(NULL, arg0, 0, &D_800948D0, &D_800948DC, &D_800948E4);
     func_80038F8C(&D_80126438, arg0);
     ((S1_unk_D_86002F58_004_000 *)arg0)->unk_000.unk_01 &= ~1; // PORT: typed (was a raw +1 byte)
 }
@@ -36,8 +36,8 @@ void func_8003F114(u8 *node, s16 animation, s16 model, void *data) {
     ((S1_unk_D_86002F58_004_000 *)node)->unk_000.unk_02 |= 0x20;
     ((S1_unk_D_86002F58_004_000 *)node)->unk_000.unk_02 |= 0x40;
     ((S1_unk_D_86002F58_004_000 *)node)->unk_000.unk_02 &= ~2;
-    ((S1_unk_D_86002F58_004_000 *)node)->unk_0A0.rgba = 0xFFFFFF00U;
-    ((S1_unk_D_86002F58_004_000 *)node)->unk_03C.rgba = 0xFFFFFF00U;
+    ((S1_unk_D_86002F58_004_000 *)node)->unk_0A0.rgba = PORT_BE32(0xFFFFFF00U); // PORT: .rgba holds r, g, b, a in memory order (white, alpha 0)
+    ((S1_unk_D_86002F58_004_000 *)node)->unk_03C.rgba = PORT_BE32(0xFFFFFF00U); // PORT: as above
     ((S1_unk_D_86002F58_004_000 *)node)->poolIndex = 0;
     ((S1_unk_D_86002F58_004_000 *)node)->unk_040.unk_00 = -1;
     ((S1_unk_D_86002F58_004_000 *)node)->unk_040.unk_04 = NULL;
@@ -76,6 +76,12 @@ static void *Port_SceneAnimationBank(void *assetArg, s32 arg) {
         return (void *)func_80003240(Port_CallBlobEntry(asset->entry, arg, 0));
     }
     return ((SceneAnimationBankGetter)asset->entry)(arg, 0);
+}
+
+// PORT: the node's getAnimationBank call for code outside this file (the model callback library calls it through
+// D_80094920, the type 0xE node: N64 +0x2C); arg 0 gives the host SceneProcessedModel
+void *Port_ModelAnimationBank(void *asset, s32 arg) {
+    return Port_SceneAnimationBank(asset, arg);
 }
 
 s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation) {
@@ -306,7 +312,7 @@ s32 func_8003F970(s32 arg0, u16 arg1) {
 s32 SceneObject_SetModelVariant(u8 *object, s32 kind, u16 value) {
     s32 result = 0;
     if (object != NULL) {
-        object[0xA6] = func_8003F970(kind, value);
+        ((S1_unk_D_86002F58_004_000 *)object)->poolIndex = func_8003F970(kind, value); // PORT: typed (was N64 offset 0xA6)
         result = 1;
     }
     return result;

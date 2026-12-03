@@ -81,6 +81,8 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 
 extern Fragment17SpriteSlot D_822109D8[16];
+// PORT: C-owned so it holds a host pointer (lifted, it was an s32)
+void *D_822109D4;
 
 
 void func_8220B478(void) {
@@ -99,7 +101,7 @@ void func_8220B478(void) {
         func_8220B248(state);
     }
     if (*state != 0) {
-        texture = (u16 *)D_822109D4;
+        texture = D_822109D4;
         slot = D_822109D8;
         if (texture != 0) {
             gSPDisplayList(D_800D0510++, &D_8220E010);

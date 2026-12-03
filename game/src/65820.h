@@ -4,7 +4,7 @@
 #include "global.h"
 
 
-typedef s32 (*S1_FragmentEntry)(s32, s32);
+typedef s32 (*S1_FragmentEntry)(uintptr_t, uintptr_t); // PORT: pointer-wide arguments (Fragment_LoadAndCall)
 
 
 /* Function prototypes */

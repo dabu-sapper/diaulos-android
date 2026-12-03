@@ -552,7 +552,7 @@ extern void* D_80122A20;
 extern void *D_80126F1C; // PORT: an archive (was s32)
 extern void *D_80126F18; // PORT: the model archive (the decomp reaches it as D_80126530 + 0x9E8)
 extern void *D_80126F20; // PORT: an archive (the decomp reaches it as D_80126530 + 0x9F0)
-extern s32 D_80126F40;
+extern void *D_80126F40; // PORT: C-owned in 43700.c
 extern u8 D_80126F58[];
 extern u16 D_80126F5A;
 extern u8* D_80126F5C;
@@ -949,7 +949,7 @@ extern u8 D_8220D7A8[];
 extern Gfx D_8220D7B0[];
 extern s32 D_8220D7E8;
 extern s32 D_8220D7EC;
-extern u8 D_8220D800;
+extern struct unk_func_800505AC D_8220D800; // PORT: an image animation key list (4F800.h), lifted with its pointer
 extern Gfx D_8220D808[];
 extern u32 D_8220D840;
 extern u32 D_8220D844;
@@ -965,9 +965,9 @@ extern u8 D_8220D8D0[];
 extern u8 D_8220D8D2[];
 extern void* D_8220DA08;
 extern s32 D_8220DA10;
-extern s32 D_8220DA14;
-extern s32 D_8220DA18;
-extern s32 D_8220DA1C;
+extern struct UiNode *D_8220DA14; // PORT: UI trees (func_8004EB58), defined in fragment17_1162A0.c
+extern struct UiNode *D_8220DA18; // PORT: see D_8220DA14
+extern struct UiNode *D_8220DA1C; // PORT: see D_8220DA14
 extern Gfx D_8220DA20[];
 extern s16 D_8220DA40;
 extern void* D_8220DA44[];
@@ -985,7 +985,7 @@ extern s16 D_8220DAEE[];
 extern u8 D_8220DAFC[];
 extern s16 D_8220DB0C[][2];
 extern u8 D_8220DB1C[];
-extern u8 D_8220DB8C;
+extern struct unk_func_800505AC D_8220DB8C; // PORT: an image animation key list (4F800.h), lifted with its pointer
 extern s16 D_8220DB9C;
 extern s16 D_8220DBA0;
 extern s16 D_8220DBA4;
@@ -1060,7 +1060,7 @@ extern s16 D_8220EC44;
 extern s16 D_8220EC46;
 extern s16 D_8220EC48;
 extern u8 D_8220F284[];
-extern s32 D_82210578;
+extern void *D_82210578; // PORT: a host pointer, C-owned in area_select
 extern u8 D_822105A0;
 extern u8 D_822105AC;
 extern u8 D_822105B8;
@@ -1104,7 +1104,7 @@ extern s16 D_822109C0;
 extern s16 D_822109C8;
 extern u8 D_822109CC[];
 extern u8 D_822109CF[];
-extern s32 D_822109D4;
+extern void *D_822109D4; // PORT: a host pointer, C-owned in area_select
 extern u8 D_82210B60;
 extern u8 D_82210C20;
 extern s16 D_82210C30;
@@ -1114,7 +1114,7 @@ extern s16 D_82210C36;
 extern s16 D_82210C38;
 extern s16 D_82210C3A;
 extern s16 D_82210C3C;
-extern s32 D_82210C40;
+extern void *D_82210C40; // PORT: a host pointer, C-owned in area_select
 extern u8 D_82210C44;
 extern u8 D_82300000[];
 extern s8* D_82305A70;
@@ -5917,7 +5917,7 @@ extern s32 D_8F000918;
 extern s32 D_8F00091C;
 extern s32 D_8F000920;
 extern u16* D_8F000924;
-extern s32 D_8F000928;
+extern u8 *D_8F000928; // PORT: the preview's pixels (func_80043678); C-owned in fragment68_code.c
 extern s32 D_8F00092C;
 extern char D_8F103B2C[];
 extern char D_8F103B38[];
@@ -6043,7 +6043,7 @@ extern s16 D_8F5009AC;
 extern s16 D_8F5009B0;
 extern void* D_8F5009B4;
 extern u8* D_8F5009B8;
-extern s32 D_8F5009BC;
+extern u8 *D_8F5009BC; // PORT: the preview's pixels (func_80043678); C-owned in fragment73_code.c
 extern s16 D_8F600BC0[];
 extern s16 D_8F600BC8[];
 extern char D_8F600BD0[];

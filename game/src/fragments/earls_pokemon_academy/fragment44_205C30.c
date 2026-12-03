@@ -252,9 +252,9 @@ void func_8AF18190(void) {
 }
 
 /* mkdraft:func_8AF181F4 begin */
-extern void func_800476A0(u8 *arg0, s32 arg1);
-extern s32 func_800476FC(s32 arg0, s32 arg1);
-extern s32 func_80047738(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
 extern s32 func_8004C4B0(s32 value);
 extern s32 func_8004C8C0(u16 arg0);
 // PORT: func_8004C990 is declared in port_types.h
@@ -294,7 +294,7 @@ void func_8AF181F4(void) {
     func_8004C8C0(0x37U);
     func_8004C8C0(0x143U);
     func_800476A0(&D_8AF35030, 2);
-    func_800476FC((s32) &D_8AF35030, 2);
+    func_800476FC(&D_8AF35030, 2);
     func_80047738(0, func_8004C990(0x37, 0), 0, 0);
     if (func_8AF00020() != 0) {
         func_80047738(1, func_8004C990(0x37, 1), 0, 0);
@@ -328,8 +328,8 @@ void func_8AF181F4(void) {
     D_8AF34F64 = &D_8AF34EE0;
     D_8AF34FB0 = func_8AC06D8C((s32) temp_v0, 0x74655F31);
     D_8AF34FB4 = func_8AC06D8C((s32) temp_v0, 0x74655F33);
-    func_8004E308((s32) D_8AF34FB0, func_8AF013D8, NULL);
-    func_8004E308((s32) D_8AF34FB4, func_8AF013D8, NULL);
+    func_8004E308(D_8AF34FB0, func_8AF013D8, NULL);
+    func_8004E308(D_8AF34FB4, func_8AF013D8, NULL);
     D_8AF34FB8 = func_8AC06D8C((s32) temp_v0, 0x626F6F6B);
     D_8AF34FBC = func_8AC06D8C((s32) temp_v0, 0x70616765);
     D_8AF34FD0 = func_8AC06D8C((s32) temp_v0, 0x6E5F7769);

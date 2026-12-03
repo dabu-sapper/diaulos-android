@@ -156,7 +156,10 @@ void geo_layout_cmd_attach_node(void) {
 void func_8003FDD0(void) {
     S1_GraphNode *node = sGeoNodeList[sGeoNodeIndex];
     if (node != NULL) {
-        func_80037E3C(node, (S1_func_D_86002F34_000_010)GL_ADDR(4), GL_DATA(8));
+        // PORT: callbacks often take a small index here, which the N64 turns into 0x8000000n and the callback's
+        // index arithmetic wraps back to n. Pass such words as they are: no data sits below N64 address 0x10000.
+        func_80037E3C(node, (S1_func_D_86002F34_000_010)GL_ADDR(4),
+                      GL_ADDR(8) < 0x10000 ? (void *)GL_ADDR(8) : GL_DATA(8));
     }
     sGeoCmd += 0xC;
 }
@@ -433,7 +436,7 @@ void *process_geo_layout(S1_MemoryBlock *pool, void *script) {
     sGeoReturnIndex = 2;
     GeoSetCmd((u8 *)func_80003240((uintptr_t)script));
     sGeoPool = (S1_MainPoolState *)pool;
-    D_80094BB0 = 0;
+    D_80094BB0 = NULL;
     sGeoNodeList[0] = NULL;
     sGeoStack[0] = 0;
     sGeoStack[1] = 0;

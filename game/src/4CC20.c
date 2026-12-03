@@ -336,9 +336,13 @@ s32 func_8004C8C0(u16 arg0) { // PORT: the decomp's CC_CHECK form (retail's K&R 
     u32 *value;
 
     if (D_80097120 != NULL) {
+        // PORT: swap only a fresh load. The retail loop is idempotent (it only masks), but the header swap below is
+        // not: a second call on a cached file would swap the headers back to big-endian.
+        void *cached = func_8004C3B0(D_80097120->archives[RM_TEXTURES], arg0);
+
         value = func_8004C3EC(D_80097120->archives[RM_TEXTURES], arg0, 1);
         if (value != NULL) {
-            u32 count = PORT_BE32(value[0]); // PORT: the file is big-endian
+            u32 count = (value == cached) ? 0 : PORT_BE32(value[0]); // PORT: the file is big-endian
 
             for (i = 1; i <= count; i++) {
                 u8 *header;

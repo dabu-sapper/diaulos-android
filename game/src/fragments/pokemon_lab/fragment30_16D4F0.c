@@ -3,9 +3,9 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void Input_SetRepeatController(s32);
-void func_800476A0(u8*, s32);
-s32 func_800476FC(s32, s32);
-s32 func_80047738(s32, s32, s32, s32);
+extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
 s32 func_8004C4B0(s32);
 // PORT: func_8004D690 is declared in port_types.h
 u8 func_8005D8CC(s32);

@@ -2159,9 +2159,9 @@ extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 // PORT: BinArchive_Open is declared in port_types.h
 // PORT: func_80004B4C is declared in port_types.h
 extern u8 *func_80047588(s32, s32);
-extern void func_800476A0(u8 *, s32);
-extern s32 func_800476FC(s32, s32);
-extern s32 func_80047738(s32, s32, s32, s32);
+extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
 extern void func_80047610(void);
 extern void Audio_InitializeBufferMemory(void *);
 extern void func_800251F8(s32);
@@ -2230,13 +2230,13 @@ s32 TextInterface_Run(s32 arg0, u8 *configuration) {
     case 2:
     case 3:
         func_800476A0(D_8AB16478, 1);
-        func_800476FC((s32)D_8AB16478, 1);
+        func_800476FC(D_8AB16478, 1);
         func_80047738(0, func_8004C990(187, 1), 0, 0);
         break;
     default:
         func_8AB003A4(435);
         func_800476A0(D_8AB16478, 9);
-        func_800476FC((s32)D_8AB16478, 9);
+        func_800476FC(D_8AB16478, 9);
         func_80047738(0, func_8004C990(51, 0), 0, 0);
         func_80047738(1, func_8004C990(435, 5), 0, 0);
         func_80047738(2, func_8004C990(435, 6), 0, 0);

@@ -167,8 +167,8 @@ extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definitio
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
-extern void func_800476A0(void *, s32);
-extern void func_800476FC(void *, s32);
+extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
 extern F75Arg4 D_8FA02040;
 extern Vec3s D_800948DC;
 extern Vec3s D_8FA02048;

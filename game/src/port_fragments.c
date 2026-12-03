@@ -18,6 +18,32 @@ struct PortFragmentEntry {
 extern const struct PortFragmentEntry gPortFragmentEntries[];
 static unsigned sPortSlotRom[240];
 
+struct PortFuncEntry {
+    unsigned rom;
+    unsigned addr;
+    void* fn;
+};
+extern const struct PortFuncEntry gPortFuncTable[];
+extern const unsigned gPortFuncTableCount;
+
+// Whether the fragment at romStart has statically linked functions. A code fragment without a header entry (the model
+// callback library, fragment26, starts with a jump table that model data calls into) has none in
+// gPortFragmentEntries, but is code all the same: its data is lifted and its addresses are not a data blob's.
+static int Port_RomHasCode(uintptr_t romStart) {
+    unsigned lo = 0;
+    unsigned hi = gPortFuncTableCount;
+
+    while (lo < hi) {
+        unsigned mid = (lo + hi) / 2;
+        if (gPortFuncTable[mid].rom < romStart) {
+            lo = mid + 1;
+        } else {
+            hi = mid;
+        }
+    }
+    return lo < gPortFuncTableCount && gPortFuncTable[lo].rom == romStart;
+}
+
 static const struct PortFragmentEntry* Port_FindFragment(uintptr_t romStart) {
     const struct PortFragmentEntry* e;
 
@@ -99,7 +125,7 @@ void Port_FragmentLoaded(u32 slot, uintptr_t romStart) {
         sPortSlotRom[slot] = (unsigned)romStart;
     }
     for (i = 0; i < gLiftImageCount; i++) {
-        if (gLiftImages[i].rom == romStart && e != NULL) {
+        if (gLiftImages[i].rom == romStart && (e != NULL || Port_RomHasCode(romStart))) {
             Lift_LoadImage((int)i);
             break;
         }
@@ -112,21 +138,13 @@ void Port_FragmentLoaded(u32 slot, uintptr_t romStart) {
 int Port_SlotIsDataBlob(u32 slot) {
     unsigned rom = Port_SlotRom(slot);
 
-    return rom != 0 && Port_FindFragment(rom) == NULL;
+    return rom != 0 && Port_FindFragment(rom) == NULL && !Port_RomHasCode(rom);
 }
 
 // PORT (from Stadion's Port_ResolveCode): the N64 address of a function to its host C function, through the table of
 // every decompiled function by fragment ROM and link address (src/port/generated/port_func_table.c,
 // tools/gen_func_table.py). Geo layouts in ROM data (model blobs) name their node callbacks this way. A trampoline
 // ("j target") is followed to its target. MIPS code with no C counterpart resolves to NULL, and the callback is dropped.
-struct PortFuncEntry {
-    unsigned rom;
-    unsigned addr;
-    void* fn;
-};
-extern const struct PortFuncEntry gPortFuncTable[];
-extern const unsigned gPortFuncTableCount;
-
 void* Port_ResolveCode(uintptr_t addr) {
     static int depth;
     unsigned rom = 0;

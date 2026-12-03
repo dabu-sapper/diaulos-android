@@ -12,6 +12,10 @@ namespace Port {
 // SHA-1 of the original "Pokemon Stadium 2 (USA).z64" (64 MiB, big-endian), as pokestadiumgs's matching build
 constexpr const char* kRomSha1 = "d8343e69a7dc63b869cf6361d87cde64444281d3";
 constexpr size_t kRomSize = 64 * 1024 * 1024;
+// The same dump with jrra's "Pokemon Stadium 2 Debug Menu Patch v1" (jrra-np3e0-v1.xdelta): the options menu becomes
+// the game's leftover debug menu. The patch changes only code the port runs from C (65820.c Game_State11_DebugMenu)
+// and the header checksum, so the port's tables still fit it.
+constexpr const char* kDebugMenuRomSha1 = "dc5ba4c48c4a72d986283afd9ac46e5beefc63bf";
 
 // lowercase hex SHA-1 of a buffer, or of a file ("" when the file cannot be read)
 std::string Sha1Hex(const uint8_t* data, size_t size);

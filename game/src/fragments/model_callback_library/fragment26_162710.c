@@ -21,7 +21,7 @@ void func_81003ECC(void *context) {
     s32 i;
     D_8100678C = func_8003F54C(context);
     if (D_8100678C != NULL) {
-        D_81006780 = (Func81003E60StateRetry *)D_8100678C->pool;
+        D_81006780 = (Func81003E60StateRetry *)F26_HEADER_POOL(D_8100678C); // PORT: an N64 address in the model data
         if (D_81006780 != NULL) {
             for (i = 0; i < 10; i++) {
                 func_81003E60(D_81006780);
@@ -38,7 +38,7 @@ void func_81003F44(void) {
     D_81006788 = 0;
 }
 
-extern ParticleEffectModel26 *D_8009491C;
+// PORT: D_8009491C is declared in 229E0.h (the current model part)
 extern ParticleTriggerFrames26 D_81006020[];
 extern Vec3f D_81006188;
 extern void *func_8003936C(s32);
@@ -55,7 +55,7 @@ void Particle31_SpawnSpeciesEffect(Func81003E60State *slot) {
     f32 sx;
     f32 sy;
     f32 sz;
-    ParticleEffectModel26 *model;
+    S1_unk_D_86002F58_004_000 *model; // PORT: the model part (was a flat N64 view, ParticleEffectModel26)
     void *matrix;
     f32 speed;
 
@@ -65,10 +65,10 @@ void Particle31_SpawnSpeciesEffect(Func81003E60State *slot) {
     matrix = func_8003936C(0);
     guMtxXFMF(matrix, 0, 0, 0, &position.x, &position.y, &position.z);
     model = D_8009491C;
-    sx = model->scale.x;
-    sy = model->scale.y;
-    sz = model->scale.z;
-    switch (model->model_id) {
+    sx = model->unk_030.x;
+    sy = model->unk_030.y;
+    sz = model->unk_030.z;
+    switch (model->modelId) {
     case 109:
     case 110:
         speed = 0.5f;
@@ -161,7 +161,7 @@ void Particle31_SpawnSpeciesEffect(Func81003E60State *slot) {
 
 // Uses species-specific animation frames or random intervals to trigger particle creation.
 void Particle31_UpdateSpeciesEffectTrigger(Func81003E60State *slot) {
-    ParticleEffectModel26 *model;
+    S1_unk_D_86002F58_004_000 *model; // PORT: the model part (was ParticleEffectModel26)
     s16 animation;
     s32 frame;
     s16 selection;
@@ -171,12 +171,12 @@ void Particle31_UpdateSpeciesEffectTrigger(Func81003E60State *slot) {
         return;
     }
     model = D_8009491C;
-    frame = model->frame_fixed >> 16;
-    switch (model->model_id) {
+    frame = model->unk_040.unk_08 >> 16;
+    switch (model->modelId) {
     case 109:
     case 110:
         if (D_81006788 < 18) {
-            animation = model->animation_id;
+            animation = model->unk_040.unk_00;
             selection = D_810060F8[D_81006788];
             switch (animation) {
             case 4:
@@ -244,9 +244,8 @@ void Particle31_UpdateSpeciesEffectTrigger(Func81003E60State *slot) {
 
 // Rendering consumes the first eight texture frames (particle age 0 through 15).
 // This view describes the accessed prefix of the callback's resource table.
-extern u8 *D_80094920;
+// PORT: D_80094920 (the type 0xE node) and D_80094908 (the camera node) are declared in 229E0.h
 extern Color_RGB8 D_81006194, D_81006198, D_8100619C, D_810061A0;
-extern u8 *D_80094908;
 extern void func_80070DEC(f32 [4][4], void *);
 extern void MtxF_Copy(u32 *, u32 *);
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
@@ -264,7 +263,7 @@ Gfx *Particle31_DrawAndUpdateSpeciesEffect(Gfx *gfx, Func81005480Slot *raw_slot,
     f32 z;
     f32 y;
     f32 x;
-    ParticleEffectModel26 *model;
+    S1_unk_D_86002F58_004_000 *model; // PORT: the model part (was ParticleEffectModel26)
     Color_RGB8 primary = D_81006194;
     Color_RGB8 environment = D_81006198;
     Color_RGB8 alternate_primary = D_8100619C;
@@ -276,14 +275,15 @@ Gfx *Particle31_DrawAndUpdateSpeciesEffect(Gfx *gfx, Func81005480Slot *raw_slot,
 
     slot = (Func81003E60State *)raw_slot;
     resources = raw_resources;
-    matrix_out = (Mtx *)Gfx_AllocDisplayList(64);
-    func_80070DEC(view_rotation.mf, D_80094908 + 0x64);
+    matrix_out = (Mtx *)Gfx_AllocDisplayList(sizeof(Mtx));
+    // PORT: the camera's view matrix (was D_80094908 + 0x64)
+    func_80070DEC(view_rotation.mf, (f32 *)&((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.mtxf);
     guMtxF2L(view_rotation.mf, &orientation);
     model = D_8009491C;
-    guScale(&scale_matrix, model->scale.x * slot->scale.x * 0.1f,
-            model->scale.y * slot->scale.y * 0.1f,
-            model->scale.z * slot->scale.z * 0.1f);
-    if (D_8009491C->model_id == 92) {
+    guScale(&scale_matrix, model->unk_030.x * slot->scale.x * 0.1f,
+            model->unk_030.y * slot->scale.y * 0.1f,
+            model->unk_030.z * slot->scale.z * 0.1f);
+    if (model->modelId == 92) {
         MtxF_Copy((u32 *)&model_matrix, (u32 *)func_8003936C(0));
         guMtxXFMF(model_matrix.mf, 0, 0, 0, &x, &y, &z);
         guTranslate(&model_translation, x, y, z);
@@ -295,7 +295,7 @@ Gfx *Particle31_DrawAndUpdateSpeciesEffect(Gfx *gfx, Func81005480Slot *raw_slot,
     guMtxCatL(&orientation, matrix_out, matrix_out);
     gSPMatrix(gfx++, matrix_out, G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
     gSPDisplayList(gfx++, resources->setup);
-    switch (D_8009491C->model_id) {
+    switch (model->modelId) {
     case 109:
     case 110:
         gDPLoadTextureBlock_4b(gfx++, resources->textures[slot->misc / 2], G_IM_FMT_I, 32, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP,
@@ -306,7 +306,8 @@ Gfx *Particle31_DrawAndUpdateSpeciesEffect(Gfx *gfx, Func81005480Slot *raw_slot,
         primary_color = &primary;
         environment_color = &environment;
         if (D_80094920 != NULL) {
-            if (((ParticleRenderFlags26 *)(((ParticleRenderController26 *)D_80094920)->query(0, 0)))->flags & 0x80) {
+            // PORT: the type 0xE node's getAnimationBank (was a call through N64 +0x2C)
+            if (((ParticleRenderFlags26 *)Port_ModelAnimationBank(D_80094920, 0))->flags & 0x80) {
                 primary_color = &alternate_primary;
                 environment_color = &alternate_environment;
             }
@@ -314,9 +315,9 @@ Gfx *Particle31_DrawAndUpdateSpeciesEffect(Gfx *gfx, Func81005480Slot *raw_slot,
         gDPLoadTextureBlock_4b(gfx++, resources->textures[slot->misc / 2], G_IM_FMT_I, 32, 32, 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
         gDPSetEnvColor(gfx++, environment_color->r, environment_color->g, environment_color->b, 0);
         if (slot->misc < 10) {
-            alpha = D_8009491C->opacity;
+            alpha = model->materialAlpha;
         } else {
-            alpha = ((655 - slot->misc * 40) * D_8009491C->opacity) / 255;
+            alpha = ((655 - slot->misc * 40) * model->materialAlpha) / 255;
         }
         gDPSetPrimColor(gfx++, 0, 0, primary_color->r, primary_color->g, primary_color->b, alpha);
         break;
@@ -348,10 +349,10 @@ Gfx *Particle31_DrawAndUpdateSpeciesEffect(Gfx *gfx, Func81005480Slot *raw_slot,
     gSPPopMatrix(gfx++, G_MTX_MODELVIEW);
     if (((ParticlePoolHeader26 *)D_8100678C)->enabled == 1) {
         model = D_8009491C;
-        switch (model->model_id) {
+        switch (model->modelId) {
         case 109:
         case 110:
-            slot->position.y += 0.5f * model->scale.y;
+            slot->position.y += 0.5f * model->unk_030.y;
             slot->misc++;
             slot->scale.x += 0.1f;
             slot->scale.y += 0.1f;
@@ -367,7 +368,7 @@ Gfx *Particle31_DrawAndUpdateSpeciesEffect(Gfx *gfx, Func81005480Slot *raw_slot,
             }
             break;
         case 146:
-            slot->position.y += 1.5f * model->scale.y;
+            slot->position.y += 1.5f * model->unk_030.y;
             slot->misc++;
             slot->scale.x += 0.005f;
             slot->scale.y += 0.005f;
@@ -377,7 +378,7 @@ Gfx *Particle31_DrawAndUpdateSpeciesEffect(Gfx *gfx, Func81005480Slot *raw_slot,
             }
             break;
         case 77:
-            slot->position.y += 0.75f * model->scale.y;
+            slot->position.y += 0.75f * model->unk_030.y;
             slot->misc++;
             slot->scale.x += 0.005f;
             slot->scale.y += 0.005f;
@@ -387,7 +388,7 @@ Gfx *Particle31_DrawAndUpdateSpeciesEffect(Gfx *gfx, Func81005480Slot *raw_slot,
             }
             break;
         case 78:
-            slot->position.y += model->scale.y;
+            slot->position.y += model->unk_030.y;
             slot->misc++;
             slot->scale.x += 0.005f;
             slot->scale.y += 0.005f;
@@ -397,7 +398,7 @@ Gfx *Particle31_DrawAndUpdateSpeciesEffect(Gfx *gfx, Func81005480Slot *raw_slot,
             }
             break;
         case 144:
-            slot->position.y -= 0.5f * model->scale.y;
+            slot->position.y -= 0.5f * model->unk_030.y;
             slot->misc++;
             curve_scale = D_8100611C[slot->misc % 12];
             slot->scale.x = curve_scale;
@@ -446,30 +447,31 @@ Gfx *Particle31_BuildDisplayList(Gfx *gfx, Func81005480Slot *slots, void *arg2, 
     return gfx;
 }
 
-void Particle31_DisplayListCallback(s32 phase, ParticleDisplayListState26 *state) {
-    ParticleEffectModel26 *context;
+void Particle31_DisplayListCallback(s32 phase, DisplayListState26 *state) {
+    S1_unk_D_86002F58_004_000 *context;
     Gfx *display_list;
-    void *addresses;
+    ParticleRenderResources26 addresses;
     Gfx *gfx;
-    u8 legacy_slot; //!bug Retail passes an uninitialized byte to the unused legacy argument.
-    addresses = state->addresses;
+    u8 legacy_slot = 0; //!bug Retail passes an uninitialized byte to the unused legacy argument.
+    // PORT: the setup and quad display lists and the texture frames: N64 addresses in the model data
+    Port_PdlWords(state->addresses, (uintptr_t *)&addresses, 10);
     if (phase == 2) {
         context = D_8009491C;
         D_8100678C = func_8003F54C(context);
         if (D_8100678C != NULL) {
-            D_81006780 = (Func81003E60StateRetry *)D_8100678C->pool;
+            D_81006780 = (Func81003E60StateRetry *)F26_HEADER_POOL(D_8100678C); // PORT: an N64 address in the model data
             if (D_81006780 != NULL) {
                 if (D_81006788 == 0) {
-                    display_list = (Gfx *)Gfx_AllocDisplayList(1280);
+                    display_list = (Gfx *)Gfx_AllocDisplayList(160 * sizeof(Gfx)); // PORT: was 1280 N64 bytes
                     state->gfx = display_list;
                 } else {
-                    display_list = (Gfx *)Gfx_AllocDisplayList(128);
+                    display_list = (Gfx *)Gfx_AllocDisplayList(16 * sizeof(Gfx)); // PORT: was 128 N64 bytes
                     state->gfx = display_list;
                 }
                 gfx = state->gfx;
                 Particle31_UpdateSpeciesEffectTrigger((Func81003E60State *)D_81006780);
                 if (D_81006788 == 0) {
-                    gfx = Particle31_BuildDisplayList(gfx, (Func81005480Slot *)D_81006780, addresses, legacy_slot);
+                    gfx = Particle31_BuildDisplayList(gfx, (Func81005480Slot *)D_81006780, &addresses, legacy_slot);
                 }
                 gSPEndDisplayList(gfx);
                 D_81006788++;
@@ -479,7 +481,6 @@ void Particle31_DisplayListCallback(s32 phase, ParticleDisplayListState26 *state
 }
 
 /* mkdraft:func_81005628 begin */
-extern ParticleEffectModel26 *D_8009491C;
 extern Func81003ECCHeaderRetry *D_8100678C;
 extern Func81003E60StateRetry *D_81006780;
 extern void *func_8003F54C(void *);
@@ -498,7 +499,7 @@ void func_81005628(u8 *arg0) {
 
     D_8100678C = func_8003F54C(D_8009491C);
     if (D_8100678C != NULL) {
-        D_81006780 = (Func81003E60StateRetry *)D_8100678C->pool;
+        D_81006780 = (Func81003E60StateRetry *)F26_HEADER_POOL(D_8100678C); // PORT: an N64 address in the model data
         if (D_81006780 != NULL) {
             for (i = 0; i < 10; i++) {
                 if (((Func81003E60State *)D_81006780)->active == 1) {
@@ -544,13 +545,12 @@ void func_81005628(u8 *arg0) {
 /* mkdraft:func_81005628 end */
 
 /* mkdraft:func_81005758 begin */
-extern ParticleEffectModel26 *D_8009491C;
 extern Func81003ECCHeaderRetry *D_8100678C;
 extern Func81003E60StateRetry *D_81006780;
 extern void *func_8003F54C(void *);
 
 
-void func_81005758(ParticleEffectModel26 *model, u8 *data) {
+void func_81005758(S1_unk_D_86002F58_004_000 *model, u8 *data) { // PORT: the model part (was ParticleEffectModel26)
     Func81003E60State *slot;
     f32 scale;
     u16 temp_x;
@@ -565,7 +565,7 @@ void func_81005758(ParticleEffectModel26 *model, u8 *data) {
 
     D_8100678C = func_8003F54C(D_8009491C);
     if (D_8100678C != NULL) {
-        D_81006780 = (Func81003E60StateRetry *) D_8100678C->pool;
+        D_81006780 = (Func81003E60StateRetry *)F26_HEADER_POOL(D_8100678C); // PORT: an N64 address in the model data
         if (D_81006780 != NULL) {
             for (i = 0; i < 10; i++) {
                 slot = (Func81003E60State *) D_81006780;
@@ -590,7 +590,7 @@ void func_81005758(ParticleEffectModel26 *model, u8 *data) {
                     z = temp_z;
                 }
                 slot->misc = misc;
-                switch (model->model_id) {
+                switch (model->modelId) {
                 case 146:
                     scale = (f32) slot->misc * 0.005f + 0.1f;
                     break;

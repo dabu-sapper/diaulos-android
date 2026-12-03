@@ -20,7 +20,8 @@ typedef struct Fragment17SlideState {
     /* 0x1C */ void *unk_1C;
     /* 0x20 */ void *unk_20;
     /* 0x24 */ s16 unk_24;
-} Fragment17SlideState;
+    /* 0x26 */ s16 unk_26; // PORT: D_8220E2F6 on the N64 (func_82200184 clears 0x28 bytes; func_822087xx sets it)
+} Fragment17SlideState; // PORT: D_8220E2D0 (fragment17_10F9E0.c sSlideState)
 
 typedef struct F822006CC_Particle {
     s16 unk0;
@@ -70,7 +71,15 @@ typedef struct { s16 x; s16 y; s16 w; s16 h; } F82201C70_Rect;
 
 typedef struct { s16 mode; s16 flags; F82201C70_Rect current; F82201C70_Rect saved; s16 k0; s16 k1; s16 k2; s16 k3; Vec2s currentPair; Vec2s savedPair; s16 z0; s16 z1; } F82201C70_State;
 
-typedef struct { u8 pad00[8]; F82201C70_Rect rect; u8 pad10[0x18]; Vec2s pair; } F82201C70_Input;
+// PORT: the window node is a UI panel node (4EE50.h): rect = node.x..height, pair = fillWidth/fillHeight. The decomp's
+// N64-offset overlay (pad00[8], rect, pad10[0x18], pair) does not fit the host UiNode, whose pointers are 8 bytes.
+#include "4EE50.h"
+#include "229E0.h" // PORT: S1_unk_D_86002F58_004_000
+
+// PORT: the render-target image of each of the three 24-byte D_8220EB98 records (the N64 keeps its address in the
+// record's word at +4); C-owned so it holds a host pointer. Defined in fragment17_1162A0.c.
+extern GfxImage *gFragment17PanelImages[3];
+typedef UiPanelNode F82201C70_Input;
 
 typedef struct { Vec2s origin; s16 w; s16 h; } F82201C70_NestedRect;
 
@@ -88,6 +97,23 @@ typedef struct F17TransitionState {
     s16 state;
     s16 unk_02;
 } F17TransitionState;
+
+typedef struct F17TransitionRecord {
+    s16 unk_00;
+    F17TransitionState transition;
+    u16 unk_06;
+    s16 unk_08;
+    u8 unk_0A[0xA];
+    f32 unk_14;
+    f32 unk_18;
+    s16 unk_1C;
+    s16 unk_1E;
+    s16 unk_20;
+    s16 unk_22;
+    s16 unk_24; // PORT: D_822106D4 (the static is 0x28 bytes: D_822106D8 follows)
+    s16 unk_26; // PORT: D_822106D6
+} F17TransitionRecord;
+extern F17TransitionRecord sTransitionRecord; // PORT: fragment17_118870.c; was the lifted D_822106B0..D_822106D7
 
 typedef struct { s16 a; s16 b; } Pair16_b2;
 
@@ -140,6 +166,11 @@ typedef struct Fragment17ChoiceEntry {
     s32 enabled;
     u8 unk_04[24];
 } Fragment17ChoiceEntry;
+// PORT: the six choice records run from D_8220DEF4 on over D_8220DF10 and D_8220DF64, which the data lifter keeps
+// apart (the decomp sizes D_8220DEF4 as one record). Read them from fragment17's loaded image, where they are
+// contiguous: unk_04 stays big-endian there (read with Port_ReadBE16/32), and func_8220AA54 sets every enabled word
+// natively before it is read.
+#define D_8220DEF4 ((Fragment17ChoiceEntry *)Memmap_GetFragmentVaddr(0x8220DEF4))
 
 typedef struct Fragment17TextureHeader {
     u16 width;
@@ -150,7 +181,7 @@ typedef struct Fragment17TextureHeader {
 } Fragment17TextureHeader;
 
 typedef struct Fragment17TextureRecord {
-    u8 model[360];
+    S1_unk_D_86002F58_004_000 model; // PORT: the model object itself (was u8[360], its N64 size)
     void *layout;
     Fragment17TextureHeader *texture;
     s16 tile_count;
@@ -162,9 +193,9 @@ typedef s32 (*Fragment17NodeCallback)(s32, void *);
 typedef struct unk_func_8220AC64_pair { s16 unk_00; s16 unk_02; } unk_func_8220AC64_pair;
 
 typedef struct Fragment17TransitionModelRecord {
-    u8 model[360];
+    S1_unk_D_86002F58_004_000 model; // PORT: the model object itself (was u8[360], its N64 size)
     void *layout;
-    u8 unk_16C[4];
+    void *unk_16C; // PORT: a texture (was u8[4]); the N64 names it D_82210844 and D_822109B4 for entries 0 and 1
 } Fragment17TransitionModelRecord;
 
 typedef struct {
@@ -203,7 +234,7 @@ typedef struct Fragment17Slot {
     s16 counter;
     s16 unk_04;
     s16 unk_06;
-    s32 resource;
+    void *resource; // PORT: a texture (was s32; func_8004C990)
     s16 unk_0C;
     s16 unk_0E;
     f32 unk_10;
@@ -213,7 +244,7 @@ typedef struct Fragment17Slot {
 typedef struct Fragment17SlotPool {
     u32 unk_00;
     Fragment17Slot slots[8];
-} Fragment17SlotPool;
+} Fragment17SlotPool; // PORT: D_82210B60 (fragment17_11B210.c sSlotPool)
 
 typedef struct Fragment17SlotFrame {
     s16 resource_id;
@@ -246,7 +277,7 @@ typedef struct Fragment17MenuPrefix {
 s32 func_82200020(s32 arg0, void *arg1);
 s32 func_822000F0(s32 arg0, void *arg1);
 s32 func_82200374(void);
-void func_822003EC(u32 arg0, s32 arg1);
+s32 func_822003EC(u32 arg0, intptr_t arg1); // PORT: returns the choice
 s32 func_82200600(u8 *arg0, u16 arg1);
 s32 func_82200694(void *arg0);
 void func_822006CC(F822006CC_Particle *arg0, s32 arg1, s32 arg2);
@@ -293,7 +324,7 @@ s32 func_82205F2C(s32 arg0, u8 *arg1);
 s32 func_82206124(s32 arg0, void *arg1);
 s32 func_82206400(s32 arg0, void *arg1);
 void func_822067C4(s32 arg0, void *arg1);
-void func_82206804(s32 arg0);
+void func_82206804(s32 arg0, void *arg1); // PORT: a UI callback (the node was left in a1)
 void Fragment17_InitFadeState(void);
 s32 func_82206950(void);
 s32 func_82206B64(s32 arg0);

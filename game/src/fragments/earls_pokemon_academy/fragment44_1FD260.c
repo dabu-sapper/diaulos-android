@@ -103,10 +103,10 @@ extern void func_8AF0F220(u8);
 
 extern void func_8004C4B0();
 extern s32 func_8004C8C0(s32);
-extern void func_800476A0(void *, s32);
-extern void func_800476FC(void *, s32);
+extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_80047738(s32, s32, s32, s32);
+extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
 extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 extern s32 func_8AC00FAC(u8);
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer

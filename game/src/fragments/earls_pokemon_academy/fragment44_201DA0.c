@@ -355,10 +355,9 @@ void func_8AF145B4(u8* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8
     *(s32*)(arg0 + 28) = arg12;
     *(unk_func_8AF145B4*)(arg0 + 40) = *arg13;
 }
-
-extern void func_800476A0(u8 *arg0, s32 arg1);
-extern s32 func_800476FC(s32 arg0, s32 arg1);
-extern s32 func_80047738(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
 extern s32 func_8004C4B0(s32 value);
 // PORT: func_8004C874 is declared in port_types.h
 extern s32 func_8004C8C0(u16 arg0);
@@ -396,7 +395,7 @@ void func_8AF14648(void) {
     func_8004C8C0(0x38U);
     func_8004C8C0(0x143U);
     func_800476A0(&D_8AF31E10, 3);
-    func_800476FC((s32) &D_8AF31E10, 3);
+    func_800476FC(&D_8AF31E10, 3);
     func_80047738(0, func_8004C990(0x37, 0), 0, 0);
     if (func_8AF00020() != 0) {
         func_80047738(1, func_8004C990(0x37, 1), 0, 0);

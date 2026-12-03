@@ -109,7 +109,7 @@ void func_8F5002F4(void) {
     s32 i;
     s32 off;
 
-    p = (u8 *)D_8F5009BC;
+    p = D_8F5009BC;
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, 0x0F0A7008, 0);
     for (i = 0; i < 8; i++) {
@@ -123,7 +123,8 @@ f32 D_8F500990[4] = { 0.6f, 0.0f, 0.0f, 0.0f };
 
 extern s32 ModelAnim_IsFinished(void*);
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
-extern s32 func_80043678(void*);
+extern u8 *func_80043678(void*); // PORT: returns the pixels
+u8 *D_8F5009BC; // PORT: C-owned so it holds the 8-byte pixel pointer
 extern void BgStage_DrawFrame(void);
 extern void func_800468A0(u8 *);
 extern Gfx* D_800D0510;

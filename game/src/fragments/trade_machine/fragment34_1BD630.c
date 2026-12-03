@@ -311,8 +311,8 @@ extern s32 D_8850D674;
 extern s32 D_88523018;
 
 void *PokeIcon_AllocLoadContext(s32);          /* extern */ // PORT: void * where the definition takes a pointer
-s32 func_800476A0(s32 *, s32);   /* extern */
-s32 func_800476FC(s32 *, s32);   /* extern */
+extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
 s32 func_8004C4B0(s32);          /* extern */
 s32 func_8004C8C0(s32);          /* extern */
 /* PORT: func_8004C990 is declared in port_types.h */     /* extern */

@@ -9,10 +9,10 @@ void* GeoNode_CreateContainer(void*, void*);
 extern void GeoNode_CreateModelPart(void *, u8 *, s32, u8 *, u8 *, u8 *); // PORT: void * where the definition takes a pointer
 extern void func_80038F8C(u8 *, u8 *);
 extern u8 D_800948DC[];
-extern u8 D_800948E4[];
+extern Vec3f D_800948E4; // PORT: the unit scale, typed as in 229E0.h (was u8[])
 extern u8 D_800948D0[];
 void func_841046E0(u8 *arg0) {
-    GeoNode_CreateModelPart(0, arg0, -1, D_800948D0, D_800948DC, D_800948E4);
+    GeoNode_CreateModelPart(0, arg0, -1, D_800948D0, D_800948DC, (u8 *)&D_800948E4);
     func_80038F8C(D_84190030, arg0);
     arg0[1] &= 0xFFFE;
 }

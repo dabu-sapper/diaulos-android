@@ -623,10 +623,12 @@ u8 func_80050518(u8 arg0) {
     return arg0 & 0xF;
 }
 
+// PORT: the cursor functions reach unk_func_80050528 / unk_func_800505AC through their fields (were N64 offsets and
+// a 32-bit animation address), as the decomp's current src/4F800.c does.
 void func_80050528(u8 *arg0) {
-    *(s16 *)(arg0 + 0) = 0;
-    *(s16 *)(arg0 + 4) = 1;
-    *(s32 *)(arg0 + 8) = 0;
+    ((unk_func_80050528 *)arg0)->unk_00 = 0;
+    ((unk_func_80050528 *)arg0)->unk_04 = 1;
+    ((unk_func_80050528 *)arg0)->unk_08 = NULL;
 }
 
 void func_8005053C(UiImageNode *arg0, u8 *arg1) {
@@ -636,32 +638,42 @@ void func_8005053C(UiImageNode *arg0, u8 *arg1) {
     }
 }
 
-void func_80050578(UiImageNode *arg0, s32 arg1) { if (arg0 != NULL) { u8 *value = arg0->animation; if (value != NULL) { *(s16 *)(value + 0) = -1; *(s16 *)(value + 2) = 0; *(s32 *)(value + 8) = arg1; } } }
+void func_80050578(UiImageNode *arg0, void *arg1) {
+    if (arg0 != NULL) {
+        unk_func_80050528 *value = (unk_func_80050528 *)arg0->animation;
+        if (value != NULL) {
+            value->unk_00 = -1;
+            value->unk_02 = 0;
+            value->unk_08 = (unk_func_800505AC *)arg1;
+        }
+    }
+}
 
 // Advances the entry index at duration boundaries and returns the next frame counter.
-// The header stores flags, an entry count, and a 32-bit address of four-byte entries.
+// The header stores flags, an entry count, and the address of four-byte entries.
 // UiAnimationCursor_Step stores the returned counter and reads the selected entry value.
 s32 UiAnimationCursor_NextFrame(u8 *cursor) {
-    u8 *animation_data;
-    u8 *entry;
+    unk_func_80050528 *c = (unk_func_80050528 *)cursor;
+    unk_func_800505AC *animation_data;
+    unk_func_800505AC_entry *entry;
     s16 next_frame;
 
-    next_frame = *(s16 *)cursor + 1;
-    animation_data = *(u8 **)(cursor + 8);
-    entry = (u8 *)(*(s16 *)(cursor + 2) * 4 + *(u32 *)(animation_data + 4));
-    if (next_frame >= *(s16 *)entry) {
-        if (*(u16 *)animation_data & 1) {
-            *(s16 *)(cursor + 2) = *(s16 *)(cursor + 2) + 1;
+    next_frame = c->unk_00 + 1;
+    animation_data = c->unk_08;
+    entry = &animation_data->unk_04[c->unk_02];
+    if (next_frame >= entry->unk_00) {
+        if (animation_data->unk_00 & 1) {
+            c->unk_02 = c->unk_02 + 1;
             next_frame = 0;
-            if (*(s16 *)(cursor + 2) >= *(u16 *)(*(u8 **)(cursor + 8) + 2)) {
-                (*(s16 *)(cursor + 2))--;
-                next_frame = *(s16 *)cursor;
+            if (c->unk_02 >= c->unk_08->unk_02) {
+                c->unk_02--;
+                next_frame = c->unk_00;
             }
         } else {
-            *(s16 *)(cursor + 2) = *(s16 *)(cursor + 2) + 1;
+            c->unk_02 = c->unk_02 + 1;
             next_frame = 0;
-            if (*(s16 *)(cursor + 2) >= *(u16 *)(animation_data + 2)) {
-                *(s16 *)(cursor + 2) = 0;
+            if (c->unk_02 >= animation_data->unk_02) {
+                c->unk_02 = 0;
             }
         }
     }
@@ -670,13 +682,13 @@ s32 UiAnimationCursor_NextFrame(u8 *cursor) {
 
 // Updates an enabled cursor and returns its entry value, or -2 when no animation is active.
 s32 UiAnimationCursor_Step(u8 *cursor) {
+    unk_func_80050528 *c = (unk_func_80050528 *)cursor;
     s32 result = -2;
 
-    if (*(u16 *)(cursor + 4) & 1) {
-        if (*(u8 **)(cursor + 8) != NULL) {
-            *(s16 *)cursor = UiAnimationCursor_NextFrame(cursor);
-            result = *(s16 *)(*(s16 *)(cursor + 2) * 4 +
-                             *(u32 *)(*(u8 **)(cursor + 8) + 4) + 2);
+    if (c->unk_04 & 1) {
+        if (c->unk_08 != NULL) {
+            c->unk_00 = UiAnimationCursor_NextFrame(cursor);
+            result = c->unk_08->unk_04[c->unk_02].unk_02;
         }
     }
     return result;
@@ -684,14 +696,14 @@ s32 UiAnimationCursor_Step(u8 *cursor) {
 
 s32 func_800506A4(UiImageNode *arg0) {
     s32 result = 0;
-    u8 *value;
-    u8 *sub;
-    value = arg0->animation;
+    unk_func_80050528 *value;
+    unk_func_800505AC *sub;
+    value = (unk_func_80050528 *)arg0->animation;
     if (value != NULL) {
-        sub = *(u8 **)(value + 8);
+        sub = value->unk_08;
         if (sub != NULL) {
-            if (*(u16 *)(sub + 2) == *(s16 *)(value + 2) + 1) {
-                if (*(s16 *)(*(u8 **)(sub + 4) + (*(s16 *)(value + 2) * 4)) == *(s16 *)value + 1) result = 1;
+            if (value->unk_02 + 1 == sub->unk_02) {
+                if (sub->unk_04[value->unk_02].unk_00 == value->unk_00 + 1) result = 1;
             }
         }
     }

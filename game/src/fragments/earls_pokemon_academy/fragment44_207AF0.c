@@ -531,10 +531,10 @@ void func_8AF1A72C(void) {
 
 extern void func_8004C4B0(s32);
 extern void func_8004C8C0(s32);
-extern void func_800476A0(void *, s32);
-extern void func_800476FC(void *, s32);
+extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_80047738(s32, s32, s32, s32);
+extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
 extern void func_8AF1A2B8(void *);
 extern void func_8AC0651C(void *, s16, s16, s16, s16);
 extern void func_8AC05ED4(s32, s32, void *);
@@ -612,8 +612,8 @@ void func_8AF1A764(void) {
     *(s16 *)((u8 *)D_8AF3517C + 0x32) = 0xD1;
     D_8AF35174 = (void *)func_8AC06D8C(page, 0x6974656D);
     D_8AF35178 = (void *)func_8AC06D8C(page, 0x62756E5F);
-    func_8004E308((s32)D_8AF35174, (s32 *)func_8AC02898, (s32 *)&D_8AF355A8);
-    func_8004E308((s32)D_8AF35178, (s32 *)func_8AC02898, (s32 *)&D_8AF356A8);
+    func_8004E308(D_8AF35174, (s32 *)func_8AC02898, (s32 *)&D_8AF355A8);
+    func_8004E308(D_8AF35178, (s32 *)func_8AC02898, (s32 *)&D_8AF356A8);
     D_8AF3518C = (void *)func_8AC06D8C(page, 0x6F6E6F66);
     D_8AF35190 = (void *)func_8AC06D8C(page, 0x74797065);
     D_8AF35194 = (void *)func_8AC06D8C(page, 0x775F685F);
@@ -630,8 +630,8 @@ void func_8AF1A764(void) {
     D_8AF3519C = (void *)func_8AC06D8C(page, 0x70696330);
     D_8AF351A0 = (void *)func_8AC06D8C(page, 0x70696331);
     D_8AF351A4 = (void *)func_8AC06D8C(page, 0x70696363);
-    func_8004E308((s32)D_8AF3519C, (s32 *)func_8AC03C28, (s32 *)D_8AF351A4);
-    func_8004E308((s32)D_8AF351A0, (s32 *)func_8AC03C28, (s32 *)D_8AF351A4);
+    func_8004E308(D_8AF3519C, (s32 *)func_8AC03C28, (s32 *)D_8AF351A4);
+    func_8004E308(D_8AF351A0, (s32 *)func_8AC03C28, (s32 *)D_8AF351A4);
     *(u16 *)((u8 *)D_8AF3519C + 2) &= 0xFFFE;
     *(u16 *)((u8 *)D_8AF351A0 + 2) &= 0xFFFE;
     D_8AF35180 = (u8 *)func_8AC06D8C(page, 0x69745F77);
@@ -893,8 +893,8 @@ void func_8AF1B5E0(void) {
     func_8AC06E98((void *)page);
     D_8AF371F4 = (u8 *)func_8AC06D8C(page, 0x79756231);
     D_8AF371F8 = (u8 *)func_8AC06D8C(page, 0x79756232);
-    func_8004E308((s32)D_8AF371F4, (s32 *)func_8AF013D8, NULL);
-    func_8004E308((s32)D_8AF371F8, (s32 *)func_8AF013D8, NULL);
+    func_8004E308(D_8AF371F4, (s32 *)func_8AF013D8, NULL);
+    func_8004E308(D_8AF371F8, (s32 *)func_8AF013D8, NULL);
     D_8AF37204 = (u8 *)func_8AC06D8C(page, 0x6D5F3230);
     D_8AF37208 = (u8 *)func_8AC06D8C(page, 0x635F3230);
     func_8AC05E40(page, 0x736F7531, (s32)D_8AF37100);

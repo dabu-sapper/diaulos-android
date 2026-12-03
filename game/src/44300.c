@@ -1,5 +1,6 @@
 #include "global.h"
 #include "44300.h"
+#include "229E0.h" // PORT: S1_unk_D_86002F58_004_000
 
 
 extern s32 D_80094CF0; s32 func_80043700(s32 arg0, s32 arg1) { if (!arg0) { D_80094CF0 = arg1; } return 0; }
@@ -8,8 +9,8 @@ extern s32 D_80094CF0; s32 func_80043700(s32 arg0, s32 arg1) { if (!arg0) { D_80
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void GeoCamera_SetViewport(void *, s16, s16, s16, s32);
-extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
+// PORT: GeoCamera_SetViewport is declared in 229E0.h
+// PORT: GeoCamera_SetPerspective is declared in 229E0.h
 void func_80043714(void *arg0, s32 arg1, s32 arg2) {
     s32 camera;
     s32 state;
@@ -210,7 +211,7 @@ s32 func_80043BD4(Func80043BD4State *arg0, s32 arg1, s32 arg2) {
 extern s8 D_80094CF4;
 extern Gfx *D_800D0510;
 extern s32 Pokemon_GetDisplaySpecies();
-extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
+// PORT: Vec3f_SetComponentsDuplicate is declared in 229E0.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void GfxImage_SetRenderTarget(Gfx **displayList, GfxImage *image);// PORT: as defined in game/src/7A50.c
@@ -218,8 +219,8 @@ extern void GeoRender_AdvanceFrameCounter(void);
 extern void func_8003C964(s32);
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void GfxImage_FillCurrent(Gfx **, u16);
-extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
-extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
+// PORT: GfxImage_ClearDepthRectangle is declared in 229E0.h
+// PORT: Camera_ComputeEyeFromAngles is declared in 229E0.h
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 extern s32 SceneObject_SetModelVariant(u8 *, s32, u16);
 extern void ModelAnim_SetFrame(u8 *, s16);
@@ -249,16 +250,18 @@ void func_80043C14(PokeIconList44300 *arg0, s32 arg1) {
         species = slot->unk_1C;
         variant = 0;
     }
-    *(IconVector44300 *)((u8 *)arg0->unk_18 + 0x24) = *(IconVector44300 *)((u8 *)slot + 0x8);
-    Vec3f_SetComponentsDuplicate((f32 *)((u8 *)arg0->unk_18 + 0x30), *(f32 *)((u8 *)slot + 0x14), *(f32 *)((u8 *)slot + 0x14), *(f32 *)((u8 *)slot + 0x14));
-    *(s16 *)((u8 *)arg0->unk_18 + 0x20) = *(s16 *)((u8 *)slot + 0x2);
+    // PORT: the model's fields typed through S1_unk_D_86002F58_004_000 (were N64 offsets 0x24, 0x30, 0x20 and 0xA6,
+    // which are past the larger host graph node)
+    *(IconVector44300 *)&((S1_unk_D_86002F58_004_000 *)arg0->unk_18)->unk_024 = *(IconVector44300 *)((u8 *)slot + 0x8);
+    Vec3f_SetComponentsDuplicate((f32 *)&((S1_unk_D_86002F58_004_000 *)arg0->unk_18)->unk_030, *(f32 *)((u8 *)slot + 0x14), *(f32 *)((u8 *)slot + 0x14), *(f32 *)((u8 *)slot + 0x14));
+    ((S1_unk_D_86002F58_004_000 *)arg0->unk_18)->unk_01E.y = *(s16 *)((u8 *)slot + 0x2);
     func_8003F1DC((void *)arg0->unk_18);
     // The high halfword of species is the second s16 the model setup reads; the
     // byte-cast form keeps the load as the retail lh rather than a shift.
-    func_8003F114((u8 *)arg0->unk_18, 0, *(s16 *)((u8 *)&species + 2), model0);
+    func_8003F114((u8 *)arg0->unk_18, 0, (s16)species, model0); // PORT: the low halfword (byte offset 2 on the big-endian N64)
     SceneObject_SetModelVariant((u8 *)arg0->unk_18, species, variant);
     if (D_80094CF4 != -1) {
-        *(s8 *)((u8 *)arg0->unk_18 + 0xA6) = D_80094CF4;
+        ((S1_unk_D_86002F58_004_000 *)arg0->unk_18)->poolIndex = D_80094CF4;
         D_80094CF4 = -1;
     }
     ModelAnim_SetResourceAnimation((void *)arg0->unk_08, (void *)arg0->unk_18, 1);

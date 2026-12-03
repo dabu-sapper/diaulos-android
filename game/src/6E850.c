@@ -1,5 +1,129 @@
 #include "global.h"
 #include "6E850.h"
+#include "229E0.h" // PORT: S1_unk_D_86002F58_004_000 (the model part)
+#include "port_endian.h"
+#include <stdlib.h>
+#include <string.h>
+
+/*
+ * PORT: the flame meshes (Charmander's tail, Magmar, Moltres, ...). Each model with flames has a header in its data
+ * (func_8003F54C) whose words at 0xC are the N64 addresses of up to three flame entries, also in the model data. An
+ * entry is runtime state: s16 0 and 2 (set up / initialized), at 8 a copy of the shared mesh template D_8009F3B0 (a
+ * ModelSegmentAnimDesc: type, counts and the N64 addresses of its tables), and from 0x40 one 0x50-byte record per
+ * vertex. On the N64 the word at 4 pointed at the copy; the host leaves it alone (a pointer does not fit) and finds the
+ * copy at 8 (Port_FlameSegment). The template's tables are unnamed resident data, lifted as bytes (big-endian):
+ * Port_FlameDecodeTables makes host-order copies of them once, and Port_FlameTable hands those out where the code
+ * resolved the table addresses with Memmap_GetSegmentVaddr.
+ */
+int Lift_IsRaw(const void *host);
+int Lift_ScalarSize(const void *host);
+
+static void *Port_FlameSegment(void *entry) {
+    return (u8 *)entry + 8;
+}
+
+#define PORT_FLAME_TABLES 16
+static struct {
+    u32 addr;
+    void *host;
+} sPortFlameTables[PORT_FLAME_TABLES];
+
+void *Port_FlameTable(u32 addr) { // (u32: the callers pass s32 words too)
+    s32 i;
+
+    for (i = 0; i < PORT_FLAME_TABLES; i++) {
+        if (sPortFlameTables[i].host != NULL && sPortFlameTables[i].addr == addr) {
+            return sPortFlameTables[i].host;
+        }
+    }
+    return (void *)func_80003240(addr);
+}
+
+// count s16 at addr, in host order (the data is lifted as bytes, or typed as s16)
+static s16 *Port_FlameS16Copy(u32 addr, s32 count) {
+    const u8 *src = (const u8 *)func_80003240(addr);
+    s16 *out;
+    s32 i;
+
+    if (addr == 0 || count <= 0 || (out = calloc(count, sizeof(s16))) == NULL) {
+        return NULL;
+    }
+    for (i = 0; i < count; i++) {
+        out[i] = Lift_ScalarSize(src) == 2 ? ((const s16 *)src)[i] : (s16)Port_ReadBE16(src + i * 2);
+    }
+    return out;
+}
+
+static void Port_FlameKeep(u32 addr, void *host) {
+    s32 i;
+
+    for (i = 0; i < PORT_FLAME_TABLES; i++) {
+        if (sPortFlameTables[i].host == NULL || sPortFlameTables[i].addr == addr) {
+            free(sPortFlameTables[i].host);
+            sPortFlameTables[i].addr = addr;
+            sPortFlameTables[i].host = host;
+            return;
+        }
+    }
+    free(host);
+}
+
+// Copies the mesh template (lifted as f32 words, host order: two u16 per word) into the entry's segment as a host
+// ModelSegmentAnimDesc, and decodes its tables once (they are constant ROM data).
+static void Port_FlameCopyTemplate(void *entry, const void *templ) {
+    u8 *seg = Port_FlameSegment(entry);
+    const u32 *w = templ;
+    s32 hostWords = Lift_ScalarSize(templ) == 4;
+    u32 words[8];
+    s32 vertexCount;
+    s32 triangleCount;
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        words[i] = hostWords ? w[i] : Port_ReadBE32((const u8 *)templ + i * 4);
+    }
+    *(u16 *)(seg + 0) = words[0] >> 16; // type
+    *(u16 *)(seg + 2) = words[0];       // nodeCount
+    *(u16 *)(seg + 4) = words[1] >> 16; // vertexCount
+    *(u16 *)(seg + 6) = words[1];       // triangleCount
+    for (i = 2; i < 8; i++) {
+        *(u32 *)(seg + i * 4) = words[i]; // index, child lists, classes, remap, vertices, display list
+    }
+    if (Port_FlameTable(words[4]) != (void *)func_80003240(words[4])) {
+        return; // decoded already
+    }
+    vertexCount = (u16)(words[1] >> 16);
+    triangleCount = (u16)words[1];
+    Port_FlameKeep(words[2], Port_FlameS16Copy(words[2], triangleCount * 3));
+    Port_FlameKeep(words[4], Port_FlameS16Copy(words[4], vertexCount));
+    Port_FlameKeep(words[5], Port_FlameS16Copy(words[5], vertexCount));
+    {
+        // the child lists: one -1-terminated list per vertex
+        const u8 *src = (const u8 *)func_80003240(words[3]);
+        s32 n = 0;
+        s32 lists = 0;
+        while (lists < vertexCount && n < 0x400) {
+            if ((s16)Port_ReadBE16(src + n * 2) == -1) {
+                lists++;
+            }
+            n++;
+        }
+        Port_FlameKeep(words[3], Port_FlameS16Copy(words[3], n));
+    }
+    {
+        // the vertices (Vtx: s16 x, y, z, flag, s, t; then the normal and alpha bytes)
+        const u8 *src = (const u8 *)func_80003240(words[6]);
+        u8 *out = calloc(vertexCount, 16);
+        for (i = 0; out != NULL && i < vertexCount; i++) {
+            s32 j;
+            for (j = 0; j < 6; j++) {
+                *(s16 *)(out + i * 16 + j * 2) = (s16)Port_ReadBE16(src + i * 16 + j * 2);
+            }
+            memcpy(out + i * 16 + 12, src + i * 16 + 12, 4);
+        }
+        Port_FlameKeep(words[6], out);
+    }
+}
 
 
 // Not referenced by code or data (debug format strings); they open this file's .rodata.
@@ -38,7 +162,8 @@ s16 Model_GetVertexClass(s16 *arg0, s32 arg1) {
     return index;
 }
 
-extern u8 D_8009E1C4[]; s32 Model_GetVertexThreshold(s16 *arg0,s32 arg1){s16 v=arg0[arg1]; s16 r=*(s16*)(D_8009E1C4+(v<<1)); if(r>0)return r; return 0;}
+// PORT: D_8009E1C4 is lifted as bytes (N64 byte order): its s16 entries are read big-endian
+extern u8 D_8009E1C4[]; s32 Model_GetVertexThreshold(s16 *arg0,s32 arg1){s16 v=arg0[arg1]; s16 r=(s16)Port_ReadBE16(D_8009E1C4+(v<<1)); if(r>0)return r; return 0;}
 
 s16 func_8006DDE8(s16 *arg0, s32 arg1) {
     s16 *table = D_8009DFC0;
@@ -107,10 +232,10 @@ void func_8006DEBC(u8 *arg0, u8 *arg1, f32 (*arg2)[4]) {
     f32 sp5C;
     u8 *temp_p;
 
-    temp_v0 = (u8 *)Memmap_GetSegmentVaddr(*(u32 *)(arg0 + 4));
+    temp_v0 = (u8 *)Port_FlameSegment(arg0); // PORT: the entry's own segment copy (was the address at +4)
     temp_s6 = arg0 + 0x40;
     var_s1 = temp_s6;
-    var_v1 = (u8 *)Memmap_GetSegmentVaddr(*(u32 *)(temp_v0 + 0x18));
+    var_v1 = (u8 *)Port_FlameTable(*(u32 *)(temp_v0 + 0x18));
     temp_s4 = *(u16 *)(temp_v0 + 4);
     var_s3 = 0;
     if ((s32) temp_s4 > 0) {
@@ -147,7 +272,7 @@ void func_8006DEBC(u8 *arg0, u8 *arg1, f32 (*arg2)[4]) {
     var_s3_2 = 0;
     var_s0 = 0;
     do {
-        temp_s2_2 = (s16 *)Memmap_GetSegmentVaddr(*(u32 *)(temp_v0 + 0x10));
+        temp_s2_2 = (s16 *)Port_FlameTable(*(u32 *)(temp_v0 + 0x10));
         if ((s32) temp_s4 > 0) {
             do {
                 if (var_s3_2 == (func_8006DDE8(temp_s2_2, var_s0) & 0xFFFF)) {
@@ -163,7 +288,7 @@ void func_8006DEBC(u8 *arg0, u8 *arg1, f32 (*arg2)[4]) {
     var_s1 = temp_s6;
     sp7A = 0;
     var_a1 = sp7A;
-    var_v1 = (u8 *)Memmap_GetSegmentVaddr(*(u32 *)(temp_v0 + 0xC));
+    var_v1 = (u8 *)Port_FlameTable(*(u32 *)(temp_v0 + 0xC));
     if ((s32) temp_s4 > 0) {
         do {
             *(s16 *)(var_s1 + 4) = var_a1;
@@ -195,18 +320,12 @@ void func_8006DEBC(u8 *arg0, u8 *arg1, f32 (*arg2)[4]);
 void func_8006E1C8(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     f32 scale;
 
-    arg0 = (void *)Memmap_GetSegmentVaddr((u32)arg0);
-    arg1 = (void *)Memmap_GetSegmentVaddr((u32)arg1);
-    arg2 = (void *)Memmap_GetSegmentVaddr((u32)arg2);
-    arg3 = (void *)Memmap_GetSegmentVaddr((u32)arg3);
-    if (arg4 != NULL) {
-        arg4 = (void *)Memmap_GetSegmentVaddr((u32)arg4);
-    }
+    // PORT: the arguments are host pointers (were resolved as 32-bit addresses with Memmap_GetSegmentVaddr)
     scale = 0.1f;
     D_80128C70 = arg1;
-    *(unk_func_8006E1C8 *)((u8 *)arg0 + 8) = *(unk_func_8006E1C8 *)arg3;
+    Port_FlameCopyTemplate(arg0, arg3); // PORT: was a raw 0x20-byte copy of the template
     *(s16 *)arg0 = 1;
-    *(void **)((u8 *)arg0 + 4) = (u8 *)arg0 + 8;
+    // PORT: the word at 4 pointed at the copy at 8: a host pointer does not fit, Port_FlameSegment finds it
     guScale(&D_80129038, scale, scale, scale);
     func_8006DEBC(arg0, arg2, arg4);
     func_8006F23C(arg0);
@@ -264,8 +383,8 @@ void func_8006E2F8(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices)
   s16 *remap;
   triangleCountCopy = (triangleCount = segment->triangleCount);
   vertexCount = segment->vertexCount;
-  indices = (s16 *) Memmap_GetSegmentVaddr(segment->indexSegment);
-  remap = (s16 *) Memmap_GetSegmentVaddr(segment->remapSegment);
+  indices = (s16 *) Port_FlameTable(segment->indexSegment);
+  remap = (s16 *) Port_FlameTable(segment->remapSegment);
   counter = D_80128C70;
   for (i = 0; i < vertexCount; i++)
   {
@@ -418,8 +537,8 @@ void func_8006EA18(u8 *model, u8 *transforms, u8 *out) {
     u8 *node;
     u8 *entry;
 
-    vertices = (u8 *)Memmap_GetSegmentVaddr(*(s32 *)(model + 0x10));
-    Memmap_GetSegmentVaddr(*(s32 *)(model + 0x14));
+    vertices = (u8 *)Port_FlameTable(*(s32 *)(model + 0x10));
+    Port_FlameTable(*(s32 *)(model + 0x14));
     count = *(u16 *)(model + 4);
     node = out;
     for (i = 0; i < count; i++, node += 0x50) {
@@ -457,8 +576,8 @@ void func_8006EB54(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAni
     ModelAnimVertex *vertex;
     VertexPosBlend *blend;
 
-    classes = (s16 *)Memmap_GetSegmentVaddr(segment->tableSegment);
-    remap = (s16 *)Memmap_GetSegmentVaddr(segment->remapSegment);
+    classes = (s16 *)Port_FlameTable(segment->tableSegment);
+    remap = (s16 *)Port_FlameTable(segment->remapSegment);
     count = (u16)segment->vertexCount;
     vertex = out;
     for (i = 0; i < count; i++, remap++, vertex++) {
@@ -499,8 +618,8 @@ void func_8006ED10(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAni
     ModelAnimVertex *vertex;
     VertexPosBlend *blend;
 
-    classes = (s16 *)Memmap_GetSegmentVaddr(segment->tableSegment);
-    remap = (s16 *)Memmap_GetSegmentVaddr(segment->remapSegment);
+    classes = (s16 *)Port_FlameTable(segment->tableSegment);
+    remap = (s16 *)Port_FlameTable(segment->remapSegment);
     count = (u16)segment->vertexCount;
     vertex = out;
     for (i = 0; i < count; i++, remap++, vertex++) {
@@ -642,10 +761,10 @@ void func_8006F23C(void *arg0) {
     f32 weight;
     ModelTransformCmd6E850 *cmd;
 
-    segment = (ModelSegmentAnimDesc *)Memmap_GetSegmentVaddr(*(u32 *)((u8 *)arg0 + 4));
-    temp_s3 = (s16 *)Memmap_GetSegmentVaddr(segment->tableSegment);
-    sp64 = (s16 *)Memmap_GetSegmentVaddr(segment->remapSegment);
-    sp60 = (s16 *)Memmap_GetSegmentVaddr(*(u32 *)segment->unk_0C);
+    segment = (ModelSegmentAnimDesc *)Port_FlameSegment(arg0); // PORT: was the address at +4
+    temp_s3 = (s16 *)Port_FlameTable(segment->tableSegment);
+    sp64 = (s16 *)Port_FlameTable(segment->remapSegment);
+    sp60 = (s16 *)Port_FlameTable(*(u32 *)segment->unk_0C);
     vertices = (ModelVertex6E850 *)((u8 *)arg0 + 0x40);
     sp44 = vertices;
     mvtx = vertices;
@@ -799,8 +918,8 @@ void func_8006F658(u8 *arg0, u8 *arg1, f32 arg2) {
     u16 count;
     u8 *record;
 
-    classes = (s16 *)Memmap_GetSegmentVaddr(*(u32 *)(arg0 + 0x10));
-    indices = (s16 *)Memmap_GetSegmentVaddr(*(u32 *)(arg0 + 0x14));
+    classes = (s16 *)Port_FlameTable(*(u32 *)(arg0 + 0x10));
+    indices = (s16 *)Port_FlameTable(*(u32 *)(arg0 + 0x14));
     count = *(u16 *)(arg0 + 4);
     record = arg1;
     i = 0;
@@ -827,9 +946,9 @@ void Model_OffsetVertexHeightsByClass(u8 *arg0, u8 *arg1, f32 arg2) {
     u8 *target;
     int new_var;
 
-    classes = (s16 *)Memmap_GetSegmentVaddr(*(u32 *)(arg0 + 0x10));
+    classes = (s16 *)Port_FlameTable(*(u32 *)(arg0 + 0x10));
     new_var = 0x14;
-    indices = (s16 *)Memmap_GetSegmentVaddr(*(u32 *)(arg0 + new_var));
+    indices = (s16 *)Port_FlameTable(*(u32 *)(arg0 + new_var));
     count = *(u16 *)(arg0 + 4);
     record = arg1;
     i = 0;
@@ -867,7 +986,7 @@ void func_8006F83C(u8 *arg0, u8 *arg1, f32 arg2, void *arg3)
   f32 new_var3;
   u8 *target;
   int new_var;
-  classes = (s16 *) Memmap_GetSegmentVaddr(*((u32 *) (arg0 + 0x10)));
+  classes = (s16 *) Port_FlameTable(*((u32 *) (arg0 + 0x10)));
   if (1)
   {
   }
@@ -888,7 +1007,7 @@ void func_8006F83C(u8 *arg0, u8 *arg1, f32 arg2, void *arg3)
   }
   new_var2 = 0.25f;
   new_var = 0x14;
-  indices = (s16 *) Memmap_GetSegmentVaddr(*((u32 *) (arg0 + new_var)));
+  indices = (s16 *) Port_FlameTable(*((u32 *) (arg0 + new_var)));
   count = *((u16 *) (arg0 + 4));
   record = arg1;
   i = 0;
@@ -942,8 +1061,8 @@ void func_8006F9B0(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices) {
     ModelAnimVertex *vertex;
 
     vertex = vertices;
-    classes = (s16 *)Memmap_GetSegmentVaddr(segment->tableSegment);
-    remap = (s16 *)Memmap_GetSegmentVaddr(segment->remapSegment);
+    classes = (s16 *)Port_FlameTable(segment->tableSegment);
+    remap = (s16 *)Port_FlameTable(segment->remapSegment);
     count = (u16)segment->vertexCount;
 
     i = 0;
@@ -997,7 +1116,7 @@ void func_8006FBC4(void *arg0, f32 (*arg1)[4]) {
     s16 *remap;
     s16 *cursor;
 
-    segment = (ModelSegmentAnimDesc *)Memmap_GetSegmentVaddr(*(u32 *)((u8 *)arg0 + 4));
+    segment = (ModelSegmentAnimDesc *)Port_FlameSegment(arg0); // PORT: was the address at +4
     count = *(u16 *)((u8 *)segment + 4);
     switch (*(u16 *)segment) {
     case 3:
@@ -1067,7 +1186,7 @@ void func_8006FBC4(void *arg0, f32 (*arg1)[4]) {
         return;
     }
 
-    remap = (s16 *)Memmap_GetSegmentVaddr(segment->remapSegment);
+    remap = (s16 *)Port_FlameTable(segment->remapSegment);
     if (count > 0) {
         ModelAnimVertex *v = (ModelAnimVertex *)((u8 *)arg0 + 0x40);
         ModelAnimVertex *src;
@@ -1104,7 +1223,7 @@ void func_8006FF80(Model_8006FF80 *model, Vtx *vtxBuf) {
     s32 i;
     s32 n;
 
-    segment = (ModelSegment_8006FF80 *)Memmap_GetSegmentVaddr(model->modelSegment);
+    segment = (ModelSegment_8006FF80 *)Port_FlameSegment(model); // PORT: was model->modelSegment
     if ((s32)segment->type >= 0xF) {
         return;
     }
@@ -1129,45 +1248,47 @@ void func_8006FF80(Model_8006FF80 *model, Vtx *vtxBuf) {
 
 // PORT: Memmap_GetSegmentVaddr is declared in memmap.h
 extern void func_8006FF80();
-Gfx *Model_Draw(Gfx *arg0, void *arg1, s32 arg2) {
+Gfx *Model_Draw(Gfx *arg0, void *arg1, void *arg2) { // PORT: arg2 is the vertex buffer (was s32)
     void *segment;
-    segment = (void *)(u32)Memmap_GetSegmentVaddr(*(u32 *)((u8 *)arg1 + 4));
+    segment = Port_FlameSegment(arg1); // PORT: was the address at +4, truncated to 32 bits
     if (*(u16 *)segment >= 0xF) {
         return arg0;
     }
     func_8006FF80(arg1, arg2);
     gMoveWd(arg0++, G_MW_SEGMENT, 0x38, arg2);
     gSPMatrix(arg0++, &D_80129038, G_MTX_PUSH);
-    gSPDisplayList(arg0++, *(void **)((u8 *)segment + 0x1C));
+    gSPDisplayList(arg0++, (uintptr_t)*(u32 *)((u8 *)segment + 0x1C)); // PORT: an N64 address (was read as a pointer)
     gSPPopMatrixN(arg0++, G_MTX_MODELVIEW, 1);
     return arg0;
 }
 
 // PORT: func_80003240 is declared in memmap.h
-extern s32 D_8009491C;
+extern void *D_8009491C; // PORT: the current model part (was s32)
 s16 ModelRenderer_GetObjectType(void) {
     s16 result;
-    result = *(s16 *)func_80003240((uintptr_t)D_8009491C + 0x1A); // PORT: an s16 pointer
+    result = ((S1_unk_D_86002F58_004_000 *)D_8009491C)->modelId; // PORT: typed (was N64 offset 0x1A)
     return result;
 }
 
-extern u16 *func_8003F54C(void *);
+// PORT: func_8003F54C is declared in 229E0.h (returns void *)
 extern s16 D_80129078;
 extern void func_81003ECC(void *);
+// PORT: arg0 is the model part (S1_unk_D_86002F58_004_000: modelId was read at N64 offset 0x1A). The state is the
+// particle header in the loaded model data (raw big-endian): its three words at 0xC are N64 addresses (were
+// dereferenced as truncated host pointers). The stores are zeros, the same in either byte order.
 void func_8007074C(void *arg0)
 {
-  u32 new_var;
   u16 *state = func_8003F54C(arg0);
   s16 *result;
   if (state != 0)
   {
     s32 i;
-    if ((*((s16 *) (((u8 *) arg0) + 0x1A))) != 0xDB)
+    if (((S1_unk_D_86002F58_004_000 *)arg0)->modelId != 0xDB)
     {
       for (i = 0; i < 3; i++)
       {
-        new_var = *((u32 *) ((((u8 *) state) + (i * 4)) + 0xC));
-        *((s16 *) (new_var + 2)) = 0;
+        u8 *entry = (u8 *)func_80003240(Port_ReadBE32((u8 *)state + 0xC + i * 4));
+        *((s16 *) (entry + 2)) = 0;
       }
 
       *((s16 *) (((u8 *) state) + 2)) = 0;
@@ -1181,21 +1302,21 @@ void func_8007074C(void *arg0)
   }
 }
 
-extern u16 *func_8003F54C(void *);
-extern u16 D_80094904[];
+// PORT: func_8003F54C is declared in 229E0.h
+// PORT: D_80094904 (u16) is declared in 229E0.h
 extern void func_81003F44(void);
 void func_800707D0(void *arg0) {
     u16 *state = func_8003F54C(arg0);
 
-    if ((state != NULL) && (*(s16 *)((u8 *)arg0 + 0x1A) != 0xDB)) {
+    if ((state != NULL) && (((S1_unk_D_86002F58_004_000 *)arg0)->modelId != 0xDB)) { // PORT: typed (was N64 offset 0x1A)
         state[0] = 0;
         state[1]++;
-        if (state[2] == D_80094904[0]) {
+        if (state[2] == D_80094904) {
             state[3] = 0;
         } else {
             state[3] = 1;
         }
-        state[2] = D_80094904[0];
+        state[2] = D_80094904;
         ((void (*)(void))func_80003240((uintptr_t)func_81003F44))();
     }
 }
@@ -1203,7 +1324,7 @@ void func_800707D0(void *arg0) {
 extern s16 D_80129078; void func_80070860(void *arg0) { D_80129078++; } // PORT: arg0 is the display object (was s32)
 
 extern void MtxF_Copy(u32 *, u32 *);
-extern u32 *func_8003936C(s32);
+// PORT: func_8003936C is declared in 229E0.h (returns void *)
 extern void func_8006E1C8();
 extern void func_8006FBC4();
 void func_80071068(f32 arg0[4][4]);
@@ -1214,7 +1335,8 @@ void func_8007087C(void) {
 
     state = func_8003F54C((void *)D_8009491C);
     if (state != NULL) {
-        entry = *(u8 **)(((u8 (*)[4])state)[(s16)*state] + 0xC);
+        // PORT: the entry's N64 address in the model data (was read as a host pointer, 8 bytes)
+        entry = (u8 *)func_80003240(Port_ReadBE32((u8 *)state + 0xC + (s16)*state * 4));
         MtxF_Copy(D_80129120[0], func_8003936C(0));
         func_80070FDC(D_80129120);
         func_80071068(D_80129120);
@@ -1229,7 +1351,22 @@ void func_8007087C(void) {
 }
 
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
-extern Gfx *Model_Draw(Gfx *, void *, s32);
+extern Gfx *Model_Draw(Gfx *, void *, void *);
+// PORT: D_8009F3D0 is the identity Mtx that follows the 0x20-byte mesh template D_8009F3B0 in ROM (integer halves
+// 0x00010000 on the diagonal, fractions 0). The decomp declares D_8009F3B0 as f32[4][4], so the lifter's copy stops
+// half way through the matrix and the alias reads past it; the host builds the same identity instead.
+static Mtx *Port_FlameIdentityMtx(void) {
+    static Mtx identity;
+    static s32 ready;
+    MtxF unit;
+    if (!ready) {
+        MtxF_Identity((f32 *)&unit);
+        MtxF_ToFixed(&identity, &unit);
+        ready = 1;
+    }
+    return &identity;
+}
+
 Gfx *func_80070974(Gfx *arg0) {
     s16 *state;
     void *entry;
@@ -1240,9 +1377,9 @@ Gfx *func_80070974(Gfx *arg0) {
     if (state == NULL) {
         return arg0;
     }
-    entry = ((void **)state)[(s16)*state + 3];
+    entry = (void *)func_80003240(Port_ReadBE32((u8 *)state + 0xC + (s16)*state * 4)); // PORT: was ((void **)state)[n + 3]
     matrix = Gfx_AllocDisplayList(0xA0);
-    gSPMatrix(arg0++, D_8009F3D0, G_MTX_LOAD | G_MTX_PUSH);
+    gSPMatrix(arg0++, Port_FlameIdentityMtx(), G_MTX_LOAD | G_MTX_PUSH); // PORT: was D_8009F3D0
     gfx = func_80070A4C(arg0);
     gfx = Model_Draw(gfx, entry, matrix);
     gSPPopMatrixN(gfx++, G_MTX_MODELVIEW, 1);
@@ -1254,12 +1391,12 @@ Gfx *func_80070974(Gfx *arg0) {
 Gfx *func_80070A4C(Gfx *gfx) {
     u8 material_alpha;
 
-    material_alpha = *(u8 *)((u8 *)D_8009491C + 29);
+    material_alpha = ((S1_unk_D_86002F58_004_000 *)D_8009491C)->materialAlpha; // PORT: typed (was N64 offset 29)
     gSPDisplayList(gfx++, D_8009F448);
-    switch (*(s16 *)((u8 *)D_8009491C + 26)) {
+    switch (((S1_unk_D_86002F58_004_000 *)D_8009491C)->modelId) { // PORT: typed (was N64 offset 26)
         default:
             gDPSetPrimColor(gfx++, 0, material_alpha, 255, 255, 255, 255);
-            gDPSetEnvColor(gfx++, 180 - (D_80094904[0] % 8) * 10, 32, 0, 0);
+            gDPSetEnvColor(gfx++, 180 - (D_80094904 % 8) * 10, 32, 0, 0);
             break;
         case 146:
             gDPSetPrimColor(gfx++, 0, material_alpha, 255, 255, 255, 200);
@@ -1370,10 +1507,10 @@ void func_80070FDC(f32 arg0[4][4]) {
     guMtxCatF(scaleMtx, translateMtx, arg0);
 }
 
-extern u8 *D_80094908;
+// PORT: D_80094908 is declared in 229E0.h (void *)
 void func_80071068(float arg0[4][4]) {
     float temp[18];
-    func_80070DEC((float (*)[4])(temp + 1), D_80094908 + 0x64);
+    func_80070DEC((float (*)[4])(temp + 1), (f32 *)&((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.mtxf); // PORT: typed (was N64 offset 0x64, the view matrix)
     guMtxCatF((float (*)[4])(temp + 1), arg0, arg0);
 }
 
