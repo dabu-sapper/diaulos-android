@@ -436,7 +436,7 @@ void *process_geo_layout(S1_MemoryBlock *pool, void *script) {
     sGeoReturnIndex = 2;
     GeoSetCmd((u8 *)func_80003240((uintptr_t)script));
     sGeoPool = (S1_MainPoolState *)pool;
-    D_80094BB0 = 0;
+    D_80094BB0 = NULL;
     sGeoNodeList[0] = NULL;
     sGeoStack[0] = 0;
     sGeoStack[1] = 0;
