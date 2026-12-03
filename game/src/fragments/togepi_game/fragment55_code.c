@@ -2442,11 +2442,11 @@ extern void func_87F0C694(void *, s32);
 extern void *func_8004DDF4(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern void *WidgetTree_RunMessagePanelSilent(void *, s32);
+extern void *WidgetTree_RunMessagePanelSilent(void *, s32); // PORT: pool and result are pointers
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern ColorAdjustment func_87F0AD50(void *, s32, s32);
-extern void *func_8004DFEC(void *, s32, ColorAdjustment); // PORT: void * where the definition takes a pointer
+extern void *func_8004DFEC(void *, s32, ColorAdjustment); // PORT: pool is a pointer
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_87F024CC(void);
 extern void func_87F01870(void *);

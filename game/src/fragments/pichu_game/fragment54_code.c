@@ -1250,7 +1250,7 @@ extern void func_87F0C694(void *, s32);
 extern void *process_geo_layout(void *, void *);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern F54Ret func_87F0AD50(void *, s32, s32);
-extern s32 func_8004DFEC(void *, s32, F54Ret);
+extern void *func_8004DFEC(void *, s32, F54Ret);
 extern void func_87F01870(void *);
 extern void func_87F03700(void *, s32);
 extern void func_87F034F0(void *, void *, s32);

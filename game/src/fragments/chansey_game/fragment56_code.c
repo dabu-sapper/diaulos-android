@@ -750,7 +750,7 @@ extern void *GeoNode_CreateContainer(void *, void *);
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
-extern s32 func_8004DFEC(void *, s32, ColorAdjustment);
+extern void *func_8004DFEC(void *, s32, ColorAdjustment);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_87F02CB0(void *, s32);

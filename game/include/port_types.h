@@ -80,7 +80,7 @@ void *func_8004C4A4(void);
 s32 func_8004C54C(s32 index, const void *string);
 // The model asset's animation bank (src/3FBE0.c): the decomp called the asset's getter at N64 +0x2C
 void *Port_ModelAnimationBank(void *asset, s32 arg); // a SceneAnimationBank *
-void Port_SetModelBlob(void *node, const void *blob); /* game/src/3FBE0.c: the model blob a model node came from (N64 +0x2C) */
+void Model_SetAnimationBlob(void *node, void *blob); // PORT: stores a model blob in a type 0xE node (func_8004DF38)
 void *func_8004C874(s32 file, s32 entry);
 void *func_8004C990(s32 file, s32 entry);
 void *func_8004D690(s32 file);
