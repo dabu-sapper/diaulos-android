@@ -38,8 +38,8 @@ struct UiNode {
     /* 0x0A */ s16 y;
     /* 0x0C */ s16 width;
     /* 0x0E */ s16 height;
-    /* 0x10 */ UiNode *next; // circular sibling list
-    /* 0x14 */ UiNode *prev;
+    /* 0x10 */ UiNode *prev; // circular sibling list. PORT: the N64 code walks siblings through 0x14 (the decomp's
+    /* 0x14 */ UiNode *next; // Node_8004ECD4.next); appending links a node before the first, so next is creation order
     /* 0x18 */ UiNode *children;
     /* 0x1C */ UiNodeCallback callback;
     /* 0x20 */ void *userData;

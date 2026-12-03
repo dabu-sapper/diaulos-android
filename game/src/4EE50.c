@@ -43,11 +43,11 @@ void func_8004E250(UiNode *parent, UiNode *child) {
             child->prev = child;
             return;
         }
-        last = first->next;
-        child->prev = first;
-        child->next = last;
-        first->next = child;
-        last->prev = child;
+        last = first->prev; // PORT: as the decomp (unk_10 = prev, unk_14 = next): the child goes last
+        child->next = first;
+        child->prev = last;
+        first->prev = child;
+        last->next = child;
     }
 }
 

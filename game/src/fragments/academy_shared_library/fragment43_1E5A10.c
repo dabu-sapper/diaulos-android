@@ -2149,8 +2149,8 @@ void func_8AC06DC8(UiNode *arg0, UiNode *arg1) { // PORT: typed nodes (were N64 
     if (arg0->children != NULL) {
         func_8AC06DC8(arg0->children, arg0->children);
     }
-    if (arg0->prev != arg1) {
-        func_8AC06DC8(arg0->prev, arg1);
+    if (arg0->next != arg1) {
+        func_8AC06DC8(arg0->next, arg1);
     }
     D_8AC08790--;
 }

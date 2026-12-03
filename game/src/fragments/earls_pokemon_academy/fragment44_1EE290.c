@@ -753,38 +753,38 @@ void Font_EndTexturedTextRendering_fragment44(void) { gSPDisplayList(D_800D0510+
 void func_8AF017A4(void) {
     s32 var_v0;
 
-    if (M2C_FIELD(&D_8AF2BDE0, s32 *, 0x14) != 0) {
+    if (D_8AF2BDE0.active != 0) {
         func_8AF0282C(&D_8AF2BDE0, 1);
         func_8AF0282C(&D_8AF2BDE0, 2);
     }
-    if (M2C_FIELD(&D_8AF2BDF8, s32 *, 0x14) != 0) {
+    if (D_8AF2BDF8.active != 0) {
         func_8AF0282C(&D_8AF2BDF8, 1);
         func_8AF0282C(&D_8AF2BDF8, 2);
     }
-    if (D_8AF2BE24 != 0) {
+    if (D_8AF2BE10.active != 0) {
         func_8AF0282C(&D_8AF2BE10, 1);
     }
-    if (D_8AF2BE3C != 0) {
+    if (D_8AF2BE28.active != 0) {
         func_8AF0282C(&D_8AF2BE28, 1);
     }
-    if (D_8AF2BE5C != 0) {
+    if (D_8AF2BE48.active != 0) {
         func_8AF0282C(&D_8AF2BE48, 1);
     }
-    var_v0 = M2C_FIELD(&D_8AF2BE60, s32 *, 0x14);
+    var_v0 = D_8AF2BE60.active;
     if (var_v0 != 0) {
         func_8AF0282C(&D_8AF2BE60, 1);
-        var_v0 = D_8AF2BE74;
+        var_v0 = D_8AF2BE60.active;
     }
     if (var_v0 != 0) {
         func_8AF0282C(&D_8AF2BE60, 2);
     }
-    if (D_8AF2BE5C != 0) {
+    if (D_8AF2BE48.active != 0) {
         func_8AF0282C(&D_8AF2BE48, 2);
     }
-    if (D_8AF2BE3C != 0) {
+    if (D_8AF2BE28.active != 0) {
         func_8AF0282C(&D_8AF2BE28, 2);
     }
-    if (D_8AF2BE24 != 0) {
+    if (D_8AF2BE10.active != 0) {
         func_8AF0282C(&D_8AF2BE10, 2);
     }
 }
