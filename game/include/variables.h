@@ -907,8 +907,8 @@ extern u8 D_82001ED0[];
 extern u8 D_82001ED6;
 extern u8 D_82100000[];
 extern u8 D_82103D70[];
-extern s32 D_82103D94;
-extern s32 D_82103D98;
+extern f32 D_82103D94; // PORT: 5.0f (was s32: passed as a float)
+extern f32 D_82103D98; // PORT: 0.1257f (was s32: passed as a float)
 extern f32 D_82103D9C;
 extern f32 D_82103DA0;
 extern f32 D_82103DA4;
