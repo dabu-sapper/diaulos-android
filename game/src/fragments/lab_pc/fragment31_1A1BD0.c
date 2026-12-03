@@ -369,7 +369,7 @@ void func_8822FA58(void *arg0) {
 }
 /* mkdraft:func_8822FA58 end */
 
-extern void Input_SetRepeatController(s32);
+extern void Input_SetRepeatController(void *); // PORT: a pointer
 
 void func_8822FF80(void) {
     Input_SetRepeatController(D_80087200);

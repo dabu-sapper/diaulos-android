@@ -776,7 +776,7 @@ void GbMail_ImportRecord(u8 *dest, u8 *src) {
     }
 }
 
-void func_8006276C(s32 arg0, s32 arg1) {
+void func_8006276C(u8 *arg0, u8 *arg1) { // PORT: pointers (were s32)
     s32 pad_frame[2];
     s32 sp24;
 

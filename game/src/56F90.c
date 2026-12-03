@@ -8,6 +8,11 @@
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 char* HAL_Memset(char*, s32, u32);
 
+// PORT: the Transfer Pak handles of controllers 1-4. On the N64 they are 4 x 0x68 bytes at D_801283B0, addressed both
+// as OSPfs[] and with a 0x68 stride; the host OSPfs is larger (its queue pointer is 8 bytes), so 4 of them would run
+// into the per-port state bytes after it (D_80128550). C-owned here instead, always indexed as an array.
+OSPfs gGbPakPfs[4];
+
 
 
 s32 GbPak_EnableRamAccess(u8 port) {
@@ -16,14 +21,14 @@ s32 GbPak_EnableRamAccess(u8 port) {
     u8 status;
     u8 data[32];
 
-    result = osGbpakGetStatus((OSPfs *)&D_801283B0 + port, &status);
+    result = osGbpakGetStatus(&gGbPakPfs[port], &status);
     if (result != 0) {
         return result;
     }
     for (result = 0; result < 32; result++) {
         data[result] = 1;
     }
-    result = osGbpakReadWrite((OSPfs *)&D_801283B0 + port, OS_WRITE, 0x6000, data, 32);
+    result = osGbpakReadWrite(&gGbPakPfs[port], OS_WRITE, 0x6000, data, 32);
     if (result != 0) {
         return result;
     }
@@ -33,12 +38,12 @@ s32 GbPak_EnableRamAccess(u8 port) {
         i++;
     } while (i < 32);
     data[31] = 10;
-    result = osGbpakReadWrite((OSPfs *)&D_801283B0 + port, OS_WRITE, 0, data, 32);
+    result = osGbpakReadWrite(&gGbPakPfs[port], OS_WRITE, 0, data, 32);
     if (result != 0) {
         return result;
     }
     D_8012855C[port] = 0xFF;
-    result = osGbpakGetStatus((OSPfs *)&D_801283B0 + port, &status);
+    result = osGbpakGetStatus(&gGbPakPfs[port], &status);
     if (result == 0) {
         if ((status & OS_GBPAK_POWER) == 0) {
             result = PFS_ERR_CONTRFAIL;
@@ -58,7 +63,7 @@ s32 GbPak_SelectRamBank(u8 port, u8 bank) {
         data[i] = bank;
         i++;
     } while (i < 32);
-    pfs = (OSPfs *)&D_801283B0 + port;
+    pfs = &gGbPakPfs[port];
     result = osGbpakReadWrite(pfs, OS_WRITE, 0x4000, data, 32);
     if (result == 0) {
         D_8012855C[port] = bank;
@@ -72,7 +77,7 @@ s32 GbPak_ReadWriteRam(u8 port, u16 flags, s32 address, u8 *buffer, s32 size) {
     u8 bank;
     u8 status;
 
-    if ((result = osGbpakGetStatus((OSPfs *)&D_801283B0 + port, &status)) != 0) {
+    if ((result = osGbpakGetStatus(&gGbPakPfs[port], &status)) != 0) {
         return result;
     }
     bank = (u32)address >> 13;
@@ -87,7 +92,7 @@ s32 GbPak_ReadWriteRam(u8 port, u16 flags, s32 address, u8 *buffer, s32 size) {
     while (1) {
         if (end > 0x2000) {
             end -= 0x2000;
-            result = osGbpakReadWrite((OSPfs *)&D_801283B0 + port, flags, address + 0xA000, buffer, 0x2000 - address);
+            result = osGbpakReadWrite(&gGbPakPfs[port], flags, address + 0xA000, buffer, 0x2000 - address);
             if (result != 0) {
                 break;
             }
@@ -100,12 +105,12 @@ s32 GbPak_ReadWriteRam(u8 port, u16 flags, s32 address, u8 *buffer, s32 size) {
             size = end;
             address = 0;
         } else {
-            result = osGbpakReadWrite((OSPfs *)&D_801283B0 + port, flags, address + 0xA000, buffer, size);
+            result = osGbpakReadWrite(&gGbPakPfs[port], flags, address + 0xA000, buffer, size);
             break;
         }
     }
     if (result == 0) {
-        result = osGbpakGetStatus((OSPfs *)&D_801283B0 + port, &status);
+        result = osGbpakGetStatus(&gGbPakPfs[port], &status);
     }
     if (result == 0 && (status & OS_GBPAK_POWER) == 0) {
         result = PFS_ERR_CONTRFAIL;
@@ -125,7 +130,7 @@ s32 GbPak_VerifyPattern(s32 arg0, u8 *arg1) {
     if ((GbPak_WriteCommand(arg0, arg1, 0, 0x20) == 0) &&
         (GbPak_ReadCommand(arg0, local.data, 0, 0x20) == 0) &&
         (_bcmp(local.data, arg1, 0x20) == 0) &&
-        (osGbpakGetStatus((arg0 * 0x68) + &D_801283B0, &local.status) == 0)) {
+        (osGbpakGetStatus(&gGbPakPfs[arg0], &local.status) == 0)) {
         local.result = ((local.status & 4) != 0) == 0;
     }
     return local.result;
@@ -165,11 +170,11 @@ s32 GbPak_ReadIdAndDetectRam(s32 port, u8 *previous_state, u8 *ram_buffer) {
     if (D_80128550[port] == 1) {
         return 1;
     }
-    if (osGbpakReadId((OSPfs *)&D_801283B0 + port, &id, &status) != 0) {
+    if (osGbpakReadId(&gGbPakPfs[port], &id, &status) != 0) {
         Game_ShutdownAndLoadFragment(port, 1);
     }
     if ((status & OS_GBPAK_RSTB_STATUS) != 0 &&
-        osGbpakCheckConnector((OSPfs *)&D_801283B0 + port, &status) == 0) {
+        osGbpakCheckConnector(&gGbPakPfs[port], &status) == 0) {
         GbPak_EnableRamAccess((u8)port);
         result = GbPak_DetectRam(port, ram_buffer);
     }
@@ -208,7 +213,7 @@ s32 GbTower_CheckPakRemoved(s32 arg0, u8 arg1) {
     u8 status;
     s32 sp20;
     OSPfs *pfs;
-    pfs = (arg0 * 0x68) + &D_801283B0;
+    pfs = &gGbPakPfs[arg0];
     if (osGbpakGetStatus(pfs, &status) != 0) {
         Game_ShutdownAndLoadFragment(arg0, 1);
     }
@@ -224,7 +229,7 @@ void GbTower_PowerOffAllPaks(void) {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (D_80128554 & (1 << i)) {
-            osGbpakPower((OSPfs *)((u8 *)&D_801283B0 + (i * 0x68)), 0);
+            osGbpakPower(&gGbPakPfs[i], 0);
             D_80128550[i] = 0;
         }
     }
@@ -274,17 +279,17 @@ s32 GbPak_InitializePorts(void) {
             (port == 3 && func_8000B690() != 0)) {
             continue;
         }
-        if (osGbpakInit(&D_800CE100, (OSPfs *)&D_801283B0 + port, port) != 0) {
+        if (osGbpakInit(&D_800CE100, &gGbPakPfs[port], port) != 0) {
             continue;
         }
         D_80128554 |= 1 << port;
-        result = osGbpakReadId((OSPfs *)&D_801283B0 + port, &id, &status);
+        result = osGbpakReadId(&gGbPakPfs[port], &id, &status);
         if (result == 0) {
             if ((status & OS_GBPAK_RSTB_STATUS) == 0) {
                 Game_ShutdownAndLoadFragment(port, 2);
             }
             if (func_80056BA4((u8 *)&id) != 0) {
-                if (osGbpakCheckConnector((OSPfs *)&D_801283B0 + port, &status) == 0) {
+                if (osGbpakCheckConnector(&gGbPakPfs[port], &status) == 0) {
                     u8 *state;
 
                     GbPak_EnableRamAccess((u8)port);
@@ -311,7 +316,7 @@ s32 GbPak_InitializePorts(void) {
 s32 GbPak_IsCartOff(s32 arg0) {
     u8 local[12];
     s32 result;
-    result = osGbpakGetStatus((arg0 * 0x68) + &D_801283B0, &local[11]);
+    result = osGbpakGetStatus(&gGbPakPfs[arg0], &local[11]);
     if ((result == 1) || (result == 0xB) || (result == 4)) {
         Game_ShutdownAndLoadFragment(arg0, 1);
     }
@@ -322,7 +327,7 @@ s32 GbPak_IsCartOn(s32 arg0) {
     u8 sp1F;
     s32 temp_v0;
 
-    temp_v0 = osGbpakGetStatus((arg0 * 0x68) + &D_801283B0, &sp1F);
+    temp_v0 = osGbpakGetStatus(&gGbPakPfs[arg0], &sp1F);
     if ((temp_v0 == 1) || (temp_v0 == 0xB) || (temp_v0 == 4)) {
         Game_ShutdownAndLoadFragment(arg0, 1);
     }
@@ -336,10 +341,10 @@ s32 GbPak_InitializeCartridge(s32 port) {
 
 
     *state = 0;
-    if (osGbpakInit(&D_800CE100, (OSPfs *)((u8 *)&D_801283B0 + port * sizeof(OSPfs)), port) == 0 &&
-        osGbpakReadId((OSPfs *)((u8 *)&D_801283B0 + port * sizeof(OSPfs)), &id, &status) == 0 &&
+    if (osGbpakInit(&D_800CE100, &gGbPakPfs[port], port) == 0 &&
+        osGbpakReadId(&gGbPakPfs[port], &id, &status) == 0 &&
         (status & OS_GBPAK_RSTB_STATUS) != 0 &&
-        osGbpakCheckConnector((OSPfs *)((u8 *)&D_801283B0 + port * sizeof(OSPfs)), &status) == 0) {
+        osGbpakCheckConnector(&gGbPakPfs[port], &status) == 0) {
         GbPak_EnableRamAccess((u8)port);
         *state = 1;
     }
@@ -353,7 +358,7 @@ s32 GbTower_VerifyPakStillInserted(s32 arg0, u8 *arg1) {
     result = 0;
     if ((GbPak_ReadCommand(arg0, data, 0, 0x20) == 0) &&
         (_bcmp(data, arg1, 0x20) == 0) &&
-        (osGbpakGetStatus((arg0 * 0x68) + &D_801283B0, &status) == 0) &&
+        (osGbpakGetStatus(&gGbPakPfs[arg0], &status) == 0) &&
         !(status & 4)) {
         result = 1;
     }
@@ -382,7 +387,7 @@ s32 func_8005718C(s32 arg0, u8 *arg1, u16 arg2, u16 arg3) {
     s32 result;
     result = 1;
     if (D_80128555 & (1 << arg0)) {
-        result = osGbpakReadWrite((arg0 * 0x68) + &D_801283B0, 0, arg2, arg1, arg3);
+        result = osGbpakReadWrite(&gGbPakPfs[arg0], 0, arg2, arg1, arg3);
     }
     return result;
 }
@@ -391,13 +396,13 @@ s32 func_80057210(s32 arg0, u8 *arg1, u16 arg2, u16 arg3) {
     s32 result;
     result = 1;
     if (D_80128555 & (1 << arg0)) {
-        result = osGbpakReadWrite((arg0 * 0x68) + &D_801283B0, 1, arg2, arg1, arg3);
+        result = osGbpakReadWrite(&gGbPakPfs[arg0], 1, arg2, arg1, arg3);
     }
     return result;
 }
 
 void func_80057294(u8 arg0, OSGbpakId *arg1, u8 *arg2) {
-    osGbpakReadId((arg0 * 0x68) + &D_801283B0, arg1, arg2);
+    osGbpakReadId(&gGbPakPfs[arg0], arg1, arg2);
 }
 
 s32 func_800572D8(u8 arg0) {
@@ -429,6 +434,8 @@ s32 func_80057318(u8 arg0) {
         return result;
     }
     //!bug: The successful path reaches the end without a C return.
+    // PORT: v0 still holds the last func_80057210 result (0 here)
+    return result;
 }
 
 s32 func_800573C4(u8 arg0, u8 *arg1, u8 arg2) {
@@ -550,7 +557,7 @@ void GbPak_PollConnection(void) {
     u8 status = 0;
 
     if (D_80128557 & (1 << s_poll_port)) {
-        if (osGbpakGetStatus((OSPfs *)&D_801283B0 + s_poll_port, &status) == 0) {
+        if (osGbpakGetStatus(&gGbPakPfs[s_poll_port], &status) == 0) {
             D_80128560[s_poll_port] = 0;
         } else if (++D_80128560[s_poll_port] == 3) {
             if (D_80128558 & (1 << s_poll_port)) {

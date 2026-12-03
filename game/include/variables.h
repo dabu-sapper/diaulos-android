@@ -628,7 +628,7 @@ extern u8 D_801281B8;
 extern u8 D_801281C0;
 extern u8 D_801281C4[];
 extern u8 D_801281C8[];
-extern u8 D_801283B0;
+extern u8 D_801283B0; // PORT: unused, the Transfer Pak handles are gGbPakPfs (56F90.c)
 extern u8 D_80128550[];
 extern u8 D_80128554;
 extern u8 D_80128555;

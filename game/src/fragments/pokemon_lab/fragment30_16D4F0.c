@@ -2,7 +2,7 @@
 #include "fragment30.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void Input_SetRepeatController(s32);
+void Input_SetRepeatController(void *); // PORT: a pointer
 extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
 extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
 extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
@@ -11,7 +11,7 @@ s32 func_8004C4B0(s32);
 u8 func_8005D8CC(s32);
 u8 func_8005D92C(s32);
 s32 func_8005DA1C(s32);
-s32 func_8005DC48(s32, s32);
+s32 func_8005DC48(s32 arg0, u8 *arg1);// PORT: as defined in game/src/585D0.c
 s32 func_8005DDD4(s32);
 s32 func_8005DE8C(s32);
 s32 func_8005DF70(s32);

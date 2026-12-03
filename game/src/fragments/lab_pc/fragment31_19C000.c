@@ -13,7 +13,7 @@ void func_88004990(u8, u8);
 
 
 
-extern void Input_SetRepeatController(s32);
+extern void Input_SetRepeatController(void *); // PORT: a pointer
 
 
 void func_88228D80(void) {

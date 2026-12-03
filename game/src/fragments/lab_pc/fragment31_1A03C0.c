@@ -137,7 +137,7 @@ void LabPC_ApplyBytePairSortOrder(u8 mode) {
     }
 }
 
-extern void Input_SetRepeatController(s32);
+extern void Input_SetRepeatController(void *); // PORT: a pointer
 
 void func_8822D750(void) {
     Input_SetRepeatController(D_80087200);

@@ -4,19 +4,28 @@
 #include "global.h"
 
 
+// PORT: the Game Boy save state of controllers 1-4 (0x70 bytes each at D_80128570 on the N64). On the host it holds
+// real pointers (the loaded save and its buffers), so it is C-owned (gGbSavePorts, 585D0.c) with the host layout and
+// always reached through its fields; the D_80128570/74/75 and D_801285D0/D4/D8 aliases are not used.
 typedef struct {
-    u32 flags;
-    u8 version;
-    u8 state;
-    u8 unk_06[66];
-    u8 unk_48;
-    u8 unk_49[7];
-    u16 trainer_id;
-    u8 trainer_name[12];
-    u8 reserved_5E[2];
-    u8 *save_data;
-    u8 unk_64[12];
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ u8 version;     // GbSave_IdentifyFormat: 1-4 Red/Green/Blue/Yellow, 5/6 Gold/Silver, 7 Crystal
+    /* 0x05 */ u8 state;
+    /* 0x06 */ u16 unk_06;     // the save's checksum when it was loaded
+    /* 0x08 */ u8 unk_08[0x20]; // a Pokédex bitmap (GbSave_CountBitmapBits)
+    /* 0x28 */ u8 ramPattern[0x20]; // the pattern GbPak_DetectRam wrote to the cartridge's RAM
+    /* 0x48 */ u8 unk_48;
+    /* 0x49 */ u8 unk_49[7];
+    /* 0x50 */ u16 trainer_id;
+    /* 0x52 */ u8 trainer_name[12];
+    /* 0x5E */ u8 reserved_5E[2];
+    /* 0x60 */ u8 *save_data;
+    /* 0x64 */ u8 *unk_64;     // the boxes
+    /* 0x68 */ u8 *unk_68;     // the mail / Mystery Gift buffer
+    /* 0x6C */ u8 *unk_6C;
 } GbSavePortView;
+
+extern GbSavePortView gGbSavePorts[4];
 
 typedef struct unk_D_801285D0 {
     /* 0x00 */ u8 *unk_00;
@@ -102,7 +111,7 @@ void func_800579FC_padding(void);
 void func_800579FC_padding2(void);
 void func_800579FC_padding3(void);
 s32 func_80057A1C(s32 arg0);
-s32 func_80057BCC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_80057BCC(s32 arg0, u8 *arg1, s32 arg2, s32 arg3);
 s32 func_80057C74(s8 *arg0);
 s32 func_80057F58(s32 arg0, Arg1_80057F58 arg1);
 void GbSave_ComputeChecksum(u8 *start, u8 *end);
@@ -159,44 +168,44 @@ s32 func_8005B0E8(s32 arg0);
 void func_8005B120(s32 arg0);
 void func_8005B140(s32 arg0);
 void GbSave_RequirePakPresent(s32 arg0);
-s32 func_8005B1C4(s32 arg0, s32 arg1);
+u8 *func_8005B1C4(s32 arg0, s32 arg1); // PORT: host types, as in 585D0.c
 void func_8005B6F0(u8 *arg0, s32 arg1, s32 arg2);
 void GbSave_WriteGen1PartyPokemon(u8 *mon, s32 port, s32 slot);
 void func_8005B848(u8 *arg0, s32 arg1, s32 arg2);
 void func_8005B924(u8 *arg0, s32 arg1, s32 arg2);
 void func_8005BA00(u8 *arg0, s32 arg1, s32 arg2);
-void func_8005BCF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_8005BECC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_8005BCF0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3); // PORT: host types, as in 585D0.c
+void func_8005BECC(u8 *arg0, s32 arg1, s32 arg2, s32 arg3); // PORT: host types, as in 585D0.c
 s32 GbSave_GetGen1BoxCount(s32 index, s32 box);
 u8 func_8005BF78(s32 index, s32 box);
 void func_8005BFF0(s32 arg0, s32 arg1, s32 arg2);
 void func_8005C028(s32 arg0, s32 arg1, s32 arg2);
 void func_8005C060(s32 arg0, s32 arg1, s32 arg2);
-void func_8005C22C(s32 arg0, s32 arg1, s32 arg2);
-void func_8005C394(s32 arg0, s32 arg1, s32 arg2);
+void func_8005C22C(u8 *arg0, s32 arg1, s32 arg2); // PORT: host types, as in 585D0.c
+void func_8005C394(u8 *arg0, s32 arg1, s32 arg2); // PORT: host types, as in 585D0.c
 void GbSave_ClampInventoryPacket(u8 *data);
-void func_8005C52C(s32 arg0, s32 arg1);
-void func_8005C584(s32 arg0, s32 arg1);
-void func_8005C5CC(s32 arg0, s32 arg1);
-void func_8005C614(s32 arg0, s32 arg1);
-void func_8005C694(s32 arg0, s32 arg1);
-void func_8005C6D8(s32 arg0, s32 arg1);
-void func_8005C714(s32 arg0, s32 arg1);
-void func_8005C750(s32 arg0, s32 arg1);
-void func_8005C880(s32 arg0, s32 arg1, s32 arg2);
-void func_8005C988(s32 arg0, s32 arg1, s32 arg2);
+void func_8005C52C(u8 *arg0, s32 arg1); // PORT: host types, as in 585D0.c
+void func_8005C584(u8 *arg0, s32 arg1); // PORT: host types, as in 585D0.c
+void func_8005C5CC(u8 *arg0, s32 arg1); // PORT: host types, as in 585D0.c
+void func_8005C614(u8 *arg0, s32 arg1); // PORT: host types, as in 585D0.c
+void func_8005C694(u8 *arg0, s32 arg1); // PORT: host types, as in 585D0.c
+void func_8005C6D8(u8 *arg0, s32 arg1); // PORT: host types, as in 585D0.c
+void func_8005C714(u8 *arg0, s32 arg1); // PORT: host types, as in 585D0.c
+void func_8005C750(u8 *arg0, s32 arg1); // PORT: host types, as in 585D0.c
+void func_8005C880(u8 *arg0, s32 arg1, s32 arg2); // PORT: host types, as in 585D0.c
+void func_8005C988(u8 *arg0, s32 arg1, s32 arg2); // PORT: host types, as in 585D0.c
 s32 func_8005CB38(s32 arg0, s32 arg1);
 s32 GbSave_GetRecordSize(s32 selector);
 void func_8005D2BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_8005D610(s32 arg0, s32 arg1, s32 arg2);
-s32 GbSave_ReadRecord(s32 selector, s32 port, s32 box, s32 slot, s32 output);
-s32 GbSave_WriteRecord(s32 selector, s32 port, s32 box, s32 slot, s32 input);
+s32 GbSave_ReadRecord(s32 selector, s32 port, s32 box, s32 slot, u8 *output); // PORT: host types, as in 585D0.c
+s32 GbSave_WriteRecord(s32 selector, s32 port, s32 box, s32 slot, u8 *input); // PORT: host types, as in 585D0.c
 s32 func_8005D8C0(void);
 s32 GbSave_GetPortAvailability(s32 arg0);
 void func_8005D9E0(s32 arg0, void *arg1);
 void func_8005DAC8(s32 arg0, u16 arg1);
 s32 func_8005DB84(s32 arg0);
-s32 func_8005DC48(s32 arg0, s32 arg1);
+s32 func_8005DC48(s32 arg0, u8 *arg1); // PORT: host types, as in 585D0.c
 s32 func_8005DD14(s32 arg0, void *arg1);
 u8 func_8005DF98(s32 i);
 u8 func_8005E03C(s32 arg0);
@@ -223,7 +232,7 @@ void func_8005F04C(u8 port);
 void func_8005F0B8(u8 port);
 void GbSave_ResetPortState(u8 port);
 s32 GbSave_ReadRtcTimeWithSavedOffset(u8 port, u16 *days, u8 *hours, u8 *minutes, u8 *seconds);
-void func_8005F3B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void func_8005F3B0(s32 arg0, u16 *arg1, u8 *arg2, u8 *arg3, u8 *arg4); // PORT: host types, as in 585D0.c
 s32 GbSave_SetRelativeRtcTime(u8 port, u16 days, u8 hours, u8 minutes, u8 seconds);
 void func_8005F620(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
 s32 func_8005F790(s32 arg0, u8 arg1);
@@ -284,12 +293,12 @@ void GbSave_ReadGen2BoxPokemon(u8 *mon, s32 port, s32 box, s32 slot);
 void GbSave_WriteGen1BoxPokemon(u8 *mon, s32 port, s32 box, s32 slot);
 void GbSave_WriteGen2BoxPokemon(u8 *mon, s32 port, s32 box, s32 slot);
 s32 GbSave_GetBoxCount(s32 index, s32 box);
-void func_8005C0B0(s32 arg0, s32 arg1, s32 arg2);
-void func_8005C12C(s32 arg0, s32 arg1, s32 arg2);
-void func_8005C1AC(s32 arg0, s32 arg1, s32 arg2);
-void GbSave_SetGen1ItemPair(s32 source, s32 port, s32 entry);
-void func_8005C2FC(s32 arg0, s32 arg1, s32 arg2);
-void func_8005C348(s32 arg0, s32 arg1, s32 arg2);
+void func_8005C0B0(u8 *arg0, s32 arg1, s32 arg2); // PORT: host types, as in 585D0.c
+void func_8005C12C(u8 *arg0, s32 arg1, s32 arg2); // PORT: host types, as in 585D0.c
+void func_8005C1AC(u8 *arg0, s32 arg1, s32 arg2); // PORT: host types, as in 585D0.c
+void GbSave_SetGen1ItemPair(u8 *source, s32 port, s32 entry); // PORT: host types, as in 585D0.c
+void func_8005C2FC(u8 *arg0, s32 arg1, s32 arg2); // PORT: host types, as in 585D0.c
+void func_8005C348(u8 *arg0, s32 arg1, s32 arg2); // PORT: host types, as in 585D0.c
 void func_8005C7D0(u8 *dest, s32 port, s32 entry);
 void func_8005C8D8(u8 *dest, s32 port, s32 entry);
 s32 GbSave_IsRecordTypeAvailable(u8 port, u8 selector);
@@ -307,8 +316,8 @@ void GbSave_IncrementCrystalRecordCount(s32 selector, s32 port, s32 box);
 s32 func_8005D964(s32 arg0);
 s32 func_8005DA1C(s32 arg0);
 void func_8005DFD4(s32 arg0, u8 arg1);
-void func_8005E350(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_8005E524(u8 arg0, s32 arg1);
+void func_8005E350(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3); // PORT: host types, as in 585D0.c
+void func_8005E524(u8 arg0, u8 *arg1); // PORT: host types, as in 585D0.c
 s32 GbSave_ReadRtcTime(u8 port, u16 *days, u8 *hours, u8 *minutes, u8 *seconds, u8 add_saved_time);
 s32 GbSave_WriteRtcTime(u8 port, u16 days, u8 hours, u8 minutes, u8 seconds, u8 subtract_saved_time);
 s32 func_8005F668(s32 arg0, u8 arg1, u8 arg2);

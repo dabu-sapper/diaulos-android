@@ -16,7 +16,7 @@ s32 func_882304B0(u8*, u8);
 
 
 
-extern void Input_SetRepeatController(s32);
+extern void Input_SetRepeatController(void *); // PORT: a pointer
 
 void func_882306E0(void) {
     Input_SetRepeatController(D_80087200);

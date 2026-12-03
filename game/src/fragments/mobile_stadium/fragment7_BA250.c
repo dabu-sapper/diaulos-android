@@ -2216,7 +2216,7 @@ void Fragment7_HandleTeamActions(Fragment7TeamActionState *state, s32 selection)
 }
 
 extern s32 func_8005DA1C(s32);
-extern s32 func_8005DC48(s32, s32);
+extern s32 func_8005DC48(s32 arg0, u8 *arg1);// PORT: as defined in game/src/585D0.c
 extern u8 *func_80060D70(u8 *, s8 *);
 extern void func_80051864(void *, void *);
 extern s8 *HAL_Strcpy(s8 *, s8 *);

@@ -11,7 +11,7 @@
 extern void _bzero(void *, s32);
 
 
-extern void Input_SetRepeatController(s32);
+extern void Input_SetRepeatController(void *); // PORT: a pointer
 
 void func_88229EE0(void) {
     Input_SetRepeatController(D_80087200);

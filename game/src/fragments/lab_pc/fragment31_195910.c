@@ -24,7 +24,7 @@ void func_88222690(void) {
 }
 
 // PORT: Util_Free is declared in port_types.h
-extern void Input_SetRepeatController(s32);
+extern void Input_SetRepeatController(void *); // PORT: a pointer
 
 
 void func_882226B4(void) {

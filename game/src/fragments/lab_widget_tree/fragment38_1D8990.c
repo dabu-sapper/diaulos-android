@@ -32,7 +32,7 @@ extern u8 *func_88002AA8(u8 *,s32,u8 **,u16,s32,s16,s16,s16,s16,s16,s16,s32,s16,
 extern u8 func_88004804(s32,s32,s16,s16,s32,s32,u8,u8,u8,s32 *,s32 *,s32 *,s32 *,u8,u8);
 // PORT: Util_Malloc is declared in port_types.h
 // PORT: Util_Free is declared in port_types.h
-extern void Input_SetRepeatController(s32);
+extern void Input_SetRepeatController(void *); // PORT: a pointer
 
 
 void LabPC_DrawSelectableTextList(void *parent, LabPCTextList *list) {
@@ -158,7 +158,7 @@ void LabPC_CloseMessageDialog(void) {
     void (*callback)(void);
     LabPCMessageDialog *dialog;
 
-    Input_SetRepeatController((s32)D_80087200);
+    Input_SetRepeatController(D_80087200);
     func_88001900();
     dialog = (LabPCMessageDialog *)D_889041B0;
     {

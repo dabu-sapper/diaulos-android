@@ -51,7 +51,7 @@ void *func_882104DC(s32 mode, u8 slot) {
     return table[index];
 }
 
-void Input_SetRepeatController(s32);
+void Input_SetRepeatController(void *); // PORT: a pointer
 // PORT: Util_Malloc is declared in port_types.h
 s32 func_8004C4B0(s32);
 void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);

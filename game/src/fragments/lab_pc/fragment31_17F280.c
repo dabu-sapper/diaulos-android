@@ -74,7 +74,7 @@ extern s32 func_8004C4B0(s32);
 // PORT: func_8004C990 is declared in port_types.h
 
 extern void func_88A00D0C(void*);
-extern void Input_SetRepeatController(s32);
+extern void Input_SetRepeatController(void *); // PORT: a pointer
 
 extern void func_88205EB0(
     s16, s16, s16, s16, s16, s16, s16, s16, s16, s16,

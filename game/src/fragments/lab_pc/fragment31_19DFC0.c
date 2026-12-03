@@ -26,7 +26,7 @@ void func_8822AD4C(void) {
     if (D_88234660 != 0) {
         func_88220AD0(0x17C, 0x11F);
     } else {
-        Input_SetRepeatController((s32)D_80087200);
+        Input_SetRepeatController(D_80087200);
         func_88001900();
         D_880068B4 = 1;
     }

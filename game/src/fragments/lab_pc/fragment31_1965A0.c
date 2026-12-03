@@ -12,7 +12,7 @@
 #include "fragment30_globals.h"
 
 
-extern void Input_SetRepeatController(s32);
+extern void Input_SetRepeatController(void *); // PORT: a pointer
 
 void func_88223320(void) {
     Input_SetRepeatController(D_80087200);

@@ -104,7 +104,7 @@ extern s32 func_8004C4B0(s32);
 extern void func_882011E0(void *);
 extern void func_88A00D0C(void *);
 extern void func_88203744(void *);
-extern void Input_SetRepeatController(s32);
+extern void Input_SetRepeatController(void *); // PORT: a pointer
 // PORT: func_8004C874 is declared in port_types.h
 
 

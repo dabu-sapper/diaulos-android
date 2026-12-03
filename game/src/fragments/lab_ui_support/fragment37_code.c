@@ -4,7 +4,7 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s8* HAL_Strcpy(s8*, s8*);
-void Input_SetRepeatController(s32);
+void Input_SetRepeatController(void *); // PORT: a pointer
 s32 func_80049148(s32, s32, const char*, ...);
 // PORT: func_8004C54C is declared in port_types.h
 s32 func_8004C594(s32, s32);

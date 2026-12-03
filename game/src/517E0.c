@@ -1269,7 +1269,7 @@ s32 func_80053B38(s32 arg0, s32 arg1, s32 arg2, u8 *arg3)
   return result;
 }
 
-extern void func_8006276C(s32,s32); void func_80053DDC(s32 a0,s32 a1){func_8006276C(a1,a0);}
+extern void func_8006276C(u8 *, u8 *); void func_80053DDC(u8 *a0, u8 *a1){func_8006276C(a1,a0);} // PORT: pointers
 
 void func_80053E08(u8 *arg0, u8 *arg1) {
     u8 *var_s2;

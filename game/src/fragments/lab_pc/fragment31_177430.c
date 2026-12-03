@@ -80,7 +80,7 @@ void func_882041F0(void) {
 extern void func_88000288(void *, s16, s16, s16, u8, u8, u8, u8);
 extern void func_88200134();
 extern void func_88003A00(u8 *arg0);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
-extern void Input_SetRepeatController(s32);
+extern void Input_SetRepeatController(void *); // PORT: a pointer
 // PORT: Util_Free is declared in port_types.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 
