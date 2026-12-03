@@ -1,9 +1,12 @@
 #include "global.h"
 #include "fragment17.h"
+#include "229E0.h" // PORT: S1_GraphNode
 
 
 // Legacy D_8220EC40..D_8220EC4A views address this same loader-cleared state.
 static F17FadeRenderState sFadeState;
+// PORT: C-owned so it holds a host pointer (lifted, it was an s32): the geo layout root
+void *D_82210578;
 // The constructor enumerates 100 rectangle names for each clipping buffer.
 
 // func_8220AA54 initializes enabled in six consecutive 28-byte records.
@@ -22,7 +25,7 @@ typedef struct F17TransitionRecord {
 } F17TransitionRecord;
 extern s16 D_822106CC, D_822106CE;
 extern void func_800226C0(s32);
-extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
+// PORT: Vec3f_SetComponentsDuplicate is declared in 229E0.h
 extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 /* mkdraft:Fragment17_InitFadeState begin */
 // PORT: func_8004D690 is declared in port_types.h
@@ -162,13 +165,13 @@ void func_82206BA4(s32 x, s32 y, s32 width, s32 remaining_height, u8 *image,
 extern f32 D_80087E50[];
 
 s32 func_82206EB8(s32 mode, void *node) {
-    s32 index = *(s32 *)((u8 *)node + 20);
+    s32 index = (s32)(intptr_t)((S1_GraphNode *)node)->unk_14 /* PORT: typed */;
     f32 amplitude;
 
     switch (mode) {
     case 0: {
         s16 *entry = (s16 *)((u8 *)D_8220DA6C + (index << 2));
-        Vec3f_SetComponentsDuplicate((f32 *)((u8 *)node + 36),
+        Vec3f_SetComponentsDuplicate((f32 *)&((S1_unk_D_86002F58_004_000 *)node)->unk_024.x,
             (f32)entry[0] - 320.0f, 240.0f - (f32)entry[1], -579.0f);
         break;
     }
@@ -183,7 +186,7 @@ s32 func_82206EB8(s32 mode, void *node) {
             amplitude = 2048.0f;
             break;
         }
-        *(s16 *)((u8 *)node + 34) = amplitude * D_80087E50[((u16)D_8220DA40) >> 4];
+        ((S1_unk_D_86002F58_004_000 *)node)->unk_01E.z = amplitude * D_80087E50[((u16)D_8220DA40) >> 4];
         break;
     }
     return 0;
@@ -197,10 +200,10 @@ extern Fragment17TextureRecord D_8220F290[];
 
 s32 func_82206FBC(s32 mode, void *node)
 {
-  s32 index = *((s32 *) (((u8 *) node) + 20));
+  s32 index = (s32)(intptr_t)((S1_GraphNode *)node)->unk_14; // PORT: typed (the geo command's parameter word)
   Fragment17TextureRecord *record = &D_8220F290[index];
   s32 offset = index * 4;
-  s16 asset = ((s16 *) (((s32) D_8220DA5A) + offset))[0];
+  s16 asset = ((s16 *) (((u8 *)D_8220DA5A) + offset))[0];
   Fragment17TextureHeader *texture;
   s16 y;
   switch (mode)
@@ -239,17 +242,17 @@ s32 func_82206FBC(s32 mode, void *node)
         {
           amount = 2;
         }
-        y = ((s16 *) (((s32) D_8220DA80) + offset))[1] + amount;
+        y = ((s16 *) (((u8 *)D_8220DA80) + offset))[1] + amount;
         break;
       }
 
       default:
-        y = ((s16 *) (((s32) D_8220DA80) + offset))[1];
+        y = ((s16 *) (((u8 *)D_8220DA80) + offset))[1];
         break;
 
     }
 
-      func_82206BA4(((s16 *) (((s32) D_8220DA80) + offset))[0], y, texture->width, texture->height, func_8004CA60((u8 *) texture), texture->format, texture->size, record->tile_height, record->tile_count, 1);
+      func_82206BA4(((s16 *) (((u8 *)D_8220DA80) + offset))[0], y, texture->width, texture->height, func_8004CA60((u8 *) texture), texture->format, texture->size, record->tile_height, record->tile_count, 1);
       GeoRender_ApplyMaterialState();
       break;
 
@@ -263,24 +266,24 @@ s32 func_822071E8(s32 arg0, void *arg1)
   s32 temp_v1;
   u16 angle;
   s32 index;
-  temp_v1 = *((s32 *) (((u8 *) arg1) + 0x14));
+  temp_v1 = (s32)(intptr_t)((S1_GraphNode *)arg1)->unk_14 /* PORT: typed */;
   switch (arg0)
   {
     case 0:
     {
       s16 *entry;
       entry = (s16 *) (((u8 *) D_8220DAB8) + (temp_v1 << 2));
-      Vec3f_SetComponentsDuplicate((f32 *) (((u8 *) arg1) + 0x24), ((f32) entry[0]) - 320.0f, 240.0f - ((f32) entry[1]), -579.0f);
+      Vec3f_SetComponentsDuplicate((f32 *)&((S1_unk_D_86002F58_004_000 *)arg1)->unk_024, /* PORT: typed */ ((f32) entry[0]) - 320.0f, 240.0f - ((f32) entry[1]), -579.0f);
       break;
     }
 
     case 2:
       angle = D_8220DA94;
       ;
-      *((s16 *) (((u8 *) arg1) + 0x22)) = (s16) (D_80087E50[((u16) D_8220DA94) >> 4] * 6144.0f);
+      ((S1_unk_D_86002F58_004_000 *)arg1)->unk_01E.z = (s16) (D_80087E50[((u16) D_8220DA94) >> 4] * 6144.0f);
       if (temp_v1 >= 2)
     {
-      *((s16 *) (((u8 *) arg1) + 0x22)) = -(*((s16 *) (((u8 *) arg1) + 0x22)));
+      ((S1_unk_D_86002F58_004_000 *)arg1)->unk_01E.z = -(((S1_unk_D_86002F58_004_000 *)arg1)->unk_01E.z);
     }
       break;
 
@@ -293,7 +296,7 @@ extern Fragment17TextureRecord D_8220F9D8[];
 extern Fragment17TextureRecord D_8220FFA8[];
 
 s32 func_822072D0(s32 mode, void *node) {
-    s32 index = *(s32 *)((u8 *)node + 20);
+    s32 index = (s32)(intptr_t)((S1_GraphNode *)node)->unk_14 /* PORT: typed */;
     s32 offset = index * 4;
     s32 asset = *(s16 *)((u8 *)D_8220DAAA + offset);
     Fragment17TextureRecord *record;
@@ -311,8 +314,8 @@ s32 func_822072D0(s32 mode, void *node) {
         record = &D_8220F9D8[index];
         texture = record->texture;
         pixels = func_8004CA60((u8 *)texture);
-        func_82206BA4(((s16 *)((s32)D_8220DAC8 + offset))[0],
-                     ((s16 *)((s32)D_8220DAC8 + offset))[1],
+        func_82206BA4(((s16 *)((u8 *)D_8220DAC8 + offset))[0],
+                     ((s16 *)((u8 *)D_8220DAC8 + offset))[1],
                      texture->width, texture->height, pixels, texture->format,
                      texture->size, record->tile_height, record->tile_count, 1);
         GeoRender_ApplyMaterialState();
@@ -323,13 +326,13 @@ s32 func_822072D0(s32 mode, void *node) {
 
 
 s32 func_82207414(s32 mode, void *node) {
-    s32 index = *(s32 *)((u8 *)node + 20);
+    s32 index = (s32)(intptr_t)((S1_GraphNode *)node)->unk_14 /* PORT: typed */;
     s16 offset;
 
     switch (mode) {
     case 0: {
         s16 *entry = (s16 *)((u8 *)D_8220DAFC + (index << 2));
-        Vec3f_SetComponentsDuplicate((f32 *)((u8 *)node + 36),
+        Vec3f_SetComponentsDuplicate((f32 *)&((S1_unk_D_86002F58_004_000 *)node)->unk_024.x,
             (f32)entry[0] - 320.0f, 240.0f - (f32)entry[1], -579.0f);
         break;
     }
@@ -341,14 +344,14 @@ s32 func_82207414(s32 mode, void *node) {
             if (index >= 2) {
                 offset = -offset;
             }
-            *(f32 *)((u8 *)node + 36) =
+            ((S1_unk_D_86002F58_004_000 *)node)->unk_024.x =
                 (*(s16 *)((u8 *)D_8220DAFC + index * 4) + offset) - 320.0f;
             break;
         case 1:
         case 3:
-            *(s16 *)((u8 *)node + 34) = D_80087E50[((u16)D_8220DAD8) >> 4] * 6144.0f;
+            ((S1_unk_D_86002F58_004_000 *)node)->unk_01E.z = D_80087E50[((u16)D_8220DAD8) >> 4] * 6144.0f;
             if (index >= 2) {
-                *(s16 *)((u8 *)node + 34) = -*(s16 *)((u8 *)node + 34);
+                ((S1_unk_D_86002F58_004_000 *)node)->unk_01E.z = -((S1_unk_D_86002F58_004_000 *)node)->unk_01E.z;
             }
             break;
         }
@@ -358,7 +361,7 @@ s32 func_82207414(s32 mode, void *node) {
 }
 
 s32 func_822075D0(s32 mode, void *node) {
-    s32 index = *(s32 *)((u8 *)node + 20);
+    s32 index = (s32)(intptr_t)((S1_GraphNode *)node)->unk_14 /* PORT: typed */;
     s32 offset = index * 4;
     s32 asset = *(s16 *)((u8 *)D_8220DAEE + offset);
     Fragment17TextureRecord *record;
@@ -376,8 +379,8 @@ s32 func_822075D0(s32 mode, void *node) {
         record = &D_8220FFA8[index];
         texture = record->texture;
         pixels = func_8004CA60((u8 *)texture);
-        func_82206BA4(((s16 *)((s32)D_8220DB0C + offset))[0],
-                     ((s16 *)((s32)D_8220DB0C + offset))[1],
+        func_82206BA4(((s16 *)((u8 *)D_8220DB0C + offset))[0],
+                     ((s16 *)((u8 *)D_8220DB0C + offset))[1],
                      texture->width, texture->height, pixels, texture->format,
                      texture->size, record->tile_height, record->tile_count, 1);
         GeoRender_ApplyMaterialState();
@@ -392,7 +395,7 @@ struct S1_MemoryBlock;
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(struct S1_MemoryBlock *, void *);
 // PORT: func_8003F018 is declared in port_types.h
-extern void func_80037E3C(void *, Fragment17NodeCallback, void *);
+// PORT: func_80037E3C is declared in 229E0.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 
 void func_82207714(s32 arg0) {
@@ -402,7 +405,7 @@ void func_82207714(s32 arg0) {
     s32 index;
 
     pool = (struct S1_MemoryBlock *)MainPool_AllocState(main_pool_get_available(), 0);
-    D_82210578 = (s32)process_geo_layout(pool, D_8220DB1C);
+    D_82210578 = process_geo_layout(pool, D_8220DB1C);
     for (index = 0; index < 5; index++) {
         entry = &D_8220F290[index];
         entry->layout = process_geo_layout(pool, D_8220DA44[index]);
@@ -418,21 +421,21 @@ void func_82207714(s32 arg0) {
     MainPool_FinalizeAllocation(pool);
     for (index = 0; index < 5; index++) {
         record = &D_8220F290[index];
-        func_8003F018((s32)record->model);
-        func_80037E3C(record->model, func_82206EB8, (void *)index);
-        func_8003F114(record->model, 0, -1, record->layout);
+        func_8003F018(&record->model);
+        func_80037E3C(&record->model, func_82206EB8, (void *)index);
+        func_8003F114(&record->model, 0, -1, record->layout);
     }
     for (index = 0; index < 4; index++) {
         record = &D_8220F9D8[index];
-        func_8003F018((s32)record->model);
-        func_80037E3C(record->model, func_822071E8, (void *)index);
-        func_8003F114(record->model, 0, -1, record->layout);
+        func_8003F018(&record->model);
+        func_80037E3C(&record->model, func_822071E8, (void *)index);
+        func_8003F114(&record->model, 0, -1, record->layout);
     }
     for (index = 0; index < 4; index++) {
         record = &D_8220FFA8[index];
-        func_8003F018((s32)record->model);
-        func_80037E3C(record->model, func_82207414, (void *)index);
-        func_8003F114(record->model, 0, -1, record->layout);
+        func_8003F018(&record->model);
+        func_80037E3C(&record->model, func_82207414, (void *)index);
+        func_8003F114(&record->model, 0, -1, record->layout);
     }
 }
 
@@ -442,11 +445,9 @@ extern void func_82206854(s32, s32, s32);
 extern s32 func_800562B8(s32);
 extern void Fragment17_InitFadeState(void);
 // PORT: func_800071A4 is declared in port_types.h
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 extern void *func_8005049C(void *, s32); // PORT: void * where the definition takes a pointer
-extern void func_8004E308(void *, s32 (*)(s32, void *), void *); // PORT: void * where the definition takes a pointer
 extern void func_8005053C(void *arg0, u8 *arg1);// PORT: as defined in game/src/4F800.c
-extern void func_80050578(s32, void *);
+extern void func_80050578(void *, void *); // PORT: the second argument is a pointer (unk_func_800505AC *)
 extern void func_8004C8C0(s32);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_82207714(s32);
@@ -454,7 +455,7 @@ extern void func_8220AA54(s32, s32);
 extern void func_8220AD38(s32, void *);
 extern void func_8220AD70(s32, void *);
 extern void func_8220ADA8(s32, void *);
-extern void func_8220BF68(s32);
+extern void func_8220BF68(void *); // PORT: a pointer (was s32)
 extern s32 func_82205A14(s32, void *);
 extern s32 func_82205A48(s32, void *);
 extern s32 func_82205A8C(s32, void *);
@@ -472,6 +473,11 @@ extern u8 D_8220EC28[];
 
 // Defined in src/fragments/17/fragment17_113A60.c.
 
+// PORT: the three UI trees built below; C-owned so each holds a host pointer (lifted, they were adjacent s32 words)
+struct UiNode *D_8220DA14;
+struct UiNode *D_8220DA18;
+struct UiNode *D_8220DA1C;
+
 void func_8220792C(void *arg0, s32 arg1) {
     s32 pad0;
     s32 pad1;
@@ -482,7 +488,7 @@ void func_8220792C(void *arg0, s32 arg1) {
     u8 *temp_s0_2;
     u8 *var_s2;
     u8 *var_s2_2;
-    s32 node;
+    UiNode *node; // PORT: a host pointer (was s32)
     u32 tag;
     s32 var_s1;
     u8 *temp_v0;
@@ -492,7 +498,7 @@ void func_8220792C(void *arg0, s32 arg1) {
     u8 *temp_v1_2;
     u16 digits;
 
-    temp_s0 = (*(void **)((u8 *)(arg0) + 0x20));
+    temp_s0 = ((Fragment17SlideState *)arg0)->unk_20; // PORT: typed (was a raw +0x20)
     D_8220DA08 = arg0;
     func_8005487C(D_8220EC28);
     func_82206854(arg1, 0, 0);
@@ -506,7 +512,7 @@ void func_8220792C(void *arg0, s32 arg1) {
     D_8220DA0C = (s32) (*(s16 *)((u8 *)(temp_s0) + 0));
     (*(s16 *)((u8 *)(temp_s0) + 2)) = 0;
     (*(s16 *)((u8 *)(temp_s0) + 4)) = 0;
-    (*(s32 *)((u8 *)(D_8220DA08) + 0)) = -1;
+    (((Fragment17SlideState *)D_8220DA08)->unk_00) = -1;
     Fragment17_InitFadeState();
     var_s2_2 = (u8 *)&D_8220EB98, var_s2 = D_8220EBE0;
     do {
@@ -517,11 +523,11 @@ void func_8220792C(void *arg0, s32 arg1) {
         (*(f32 *)((u8 *)(temp_s0_2) + 0x14)) = 0.0f;
         (*(f32 *)((u8 *)(temp_s0_2) + 0x10)) = 0.0f;
         var_s2_2 += 0x18;
-    } while ((u32) var_s2_2 < (u32) var_s2);
+    } while (var_s2_2 < var_s2); // PORT: pointer compare (was u32)
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
-    D_8220DA14 = func_8004EB58(temp_v0, (*(s32 *)((u8 *)(D_8220DA08) + 0x10)));
-    D_8220DA18 = func_8004EB58(temp_v0, (*(s32 *)((u8 *)(D_8220DA08) + 0x14)));
-    D_8220DA1C = func_8004EB58(temp_v0, (*(s32 *)((u8 *)(D_8220DA08) + 0x18)));
+    D_8220DA14 = func_8004EB58(temp_v0, (((Fragment17SlideState *)D_8220DA08)->unk_10));
+    D_8220DA18 = func_8004EB58(temp_v0, (((Fragment17SlideState *)D_8220DA08)->unk_14));
+    D_8220DA1C = func_8004EB58(temp_v0, (((Fragment17SlideState *)D_8220DA08)->unk_18));
     MainPool_FinalizeAllocation((struct S1_MemoryBlock *) temp_v0);
     for (var_s1 = 0; var_s1 < 3; var_s1++) {
         func_8004E308(func_8005049C(D_8220DA14, var_s1 + 0x47544530), func_82205F2C, var_s1);
@@ -591,11 +597,11 @@ void func_8220792C(void *arg0, s32 arg1) {
             do { temp_v1 = var_s2_2 + 0xC; } while (0);
             temp_v1_2 = temp_v1;
             temp_v1_2 += (*(s16 *)((u8 *)(temp_v1) + 0)) * 8;
-            (*(s16 *)((u8 *)(temp_v1_2) + 2)) = (s16) (*(s16 *)((u8 *)(node) + 8));
+            (*(s16 *)((u8 *)(temp_v1_2) + 2)) = (s16) (((UiNode *)node)->x);
             temp_v1_2 += 2;
-            (*(s16 *)((u8 *)(temp_v1_2) + 2)) = (s16) (*(s16 *)((u8 *)(node) + 0xA));
-            (*(s16 *)((u8 *)(temp_v1_2) + 4)) = (s16) (*(s16 *)((u8 *)(node) + 0xC));
-            (*(s16 *)((u8 *)(temp_v1_2) + 6)) = (s16) (*(s16 *)((u8 *)(node) + 0xE));
+            (*(s16 *)((u8 *)(temp_v1_2) + 2)) = (s16) (((UiNode *)node)->y);
+            (*(s16 *)((u8 *)(temp_v1_2) + 4)) = (s16) (((UiNode *)node)->width);
+            (*(s16 *)((u8 *)(temp_v1_2) + 6)) = (s16) (((UiNode *)node)->height);
             (*(s16 *)((u8 *)(temp_v1) + 0)) = (s16) ((*(s16 *)((u8 *)(temp_v1) + 0)) + 1);
         }
         if (var_s1 != 0x64) {
@@ -618,64 +624,64 @@ void func_8220792C(void *arg0, s32 arg1) {
     node = func_8005049C(D_8220DA14, 0x6B6E5F74);
     if (node != 0) {
         func_8220AD70(0, sp80);
-        sp80[0] = (*(s16 *)((u8 *)(node) + 8)) - sp80[0];
-        sp80[1] = (*(s16 *)((u8 *)(node) + 0xA)) - sp80[1];
+        sp80[0] = (((UiNode *)node)->x) - sp80[0];
+        sp80[1] = (((UiNode *)node)->y) - sp80[1];
         func_8220ADA8(0, sp80);
     }
     node = func_8005049C(D_8220DA14, 0x6B6E5F77);
     if (node != 0) {
         func_8220AD70(1, sp80);
-        sp80[0] = (*(s16 *)((u8 *)(node) + 8)) - sp80[0];
-        sp80[1] = (*(s16 *)((u8 *)(node) + 0xA)) - sp80[1];
+        sp80[0] = (((UiNode *)node)->x) - sp80[0];
+        sp80[1] = (((UiNode *)node)->y) - sp80[1];
         func_8220ADA8(1, sp80);
     }
     node = func_8005049C(D_8220DA14, 0x6B6E5F65);
     if (node != 0) {
         func_8220AD70(2, sp80);
-        sp80[0] = (*(s16 *)((u8 *)(node) + 8)) - sp80[0];
-        sp80[1] = (*(s16 *)((u8 *)(node) + 0xA)) - sp80[1];
+        sp80[0] = (((UiNode *)node)->x) - sp80[0];
+        sp80[1] = (((UiNode *)node)->y) - sp80[1];
         func_8220ADA8(2, sp80);
     }
     node = func_8005049C(D_8220DA14, 0x6D745F66);
     if (node != 0) {
-        sp80[0] = (*(s16 *)((u8 *)(node) + 8));
-        sp80[1] = (*(s16 *)((u8 *)(node) + 0xA));
+        sp80[0] = (((UiNode *)node)->x);
+        sp80[1] = (((UiNode *)node)->y);
         func_8220AD38(3, sp80);
         node = func_8005049C(D_8220DA14, 0x6B6E5F66);
         if (node != 0) {
-            sp80[0] = (*(s16 *)((u8 *)(node) + 8)) - sp80[0];
-            sp80[1] = (*(s16 *)((u8 *)(node) + 0xA)) - sp80[1];
+            sp80[0] = (((UiNode *)node)->x) - sp80[0];
+            sp80[1] = (((UiNode *)node)->y) - sp80[1];
             func_8220ADA8(3, sp80);
         }
     }
     node = func_8005049C(D_8220DA14, 0x6D745F6F);
     if (node != 0) {
-        sp80[0] = (*(s16 *)((u8 *)(node) + 8));
-        sp80[1] = (*(s16 *)((u8 *)(node) + 0xA));
+        sp80[0] = (((UiNode *)node)->x);
+        sp80[1] = (((UiNode *)node)->y);
         func_8220AD38(4, sp80);
         node = func_8005049C(D_8220DA14, 0x6B6E5F6F);
         if (node != 0) {
-            sp80[0] = (*(s16 *)((u8 *)(node) + 8)) - sp80[0];
-            sp80[1] = (*(s16 *)((u8 *)(node) + 0xA)) - sp80[1];
+            sp80[0] = (((UiNode *)node)->x) - sp80[0];
+            sp80[1] = (((UiNode *)node)->y) - sp80[1];
             func_8220ADA8(4, sp80);
         }
     }
     node = func_8005049C(D_8220DA14, 0x6D745F63);
     if (node != 0) {
-        sp80[0] = (*(s16 *)((u8 *)(node) + 8));
-        sp80[1] = (*(s16 *)((u8 *)(node) + 0xA));
+        sp80[0] = (((UiNode *)node)->x);
+        sp80[1] = (((UiNode *)node)->y);
         func_8220AD38(5, sp80);
         node = func_8005049C(D_8220DA14, 0x6B6E5F63);
         if (node != 0) {
-            sp80[0] = (*(s16 *)((u8 *)(node) + 8)) - sp80[0];
-            sp80[1] = (*(s16 *)((u8 *)(node) + 0xA)) - sp80[1];
+            sp80[0] = (((UiNode *)node)->x) - sp80[0];
+            sp80[1] = (((UiNode *)node)->y) - sp80[1];
             func_8220ADA8(5, sp80);
         }
     }
     func_822040A0(func_8005049C(D_8220DA18, 0x4D57494E));
     func_8220B770();
     func_8220B900();
-    func_8220BF68((*(s32 *)((u8 *)(D_8220DA08) + 0x20)) + 8);
+    func_8220BF68((((Fragment17SlideState *)D_8220DA08)->unk_20) + 8);
 }
 
 /* mkdraft:func_822083C4 begin */
@@ -757,7 +763,7 @@ void func_82208518(void) {
     func_8220B984();
     func_8220B478();
     func_822083C4();
-    func_800503A4((*(s32 *)((u8 *)(D_8220DA08) + (0x1C))));
+    func_800503A4((((Fragment17SlideState *)D_8220DA08)->unk_1C));
     func_8220D560();
     if (D_8220EB82 & 1) {
         D_8220DA40 += 0x200;
@@ -811,7 +817,7 @@ s32 func_82208678(void) {
     s32 flags[2];
     u8 mask;
 
-    node = *(u8 **)((u8 *)D_8220DA08 + 0x20);
+    node = ((Fragment17SlideState *)D_8220DA08)->unk_20;
     mask = func_800060E8();
     for (i = 0; i < 2; i++) {
         flags[i] = (mask & (1 << i)) != 0;
@@ -883,7 +889,7 @@ s32 func_82208678(void) {
 }
 /* mkdraft:func_82208678 end */
 
-s32 func_822088FC(void) { s32 result = 0; s32 value = func_8220D670(); if (value != -1) { result = 1; if (value == 0) { *(s16 *)((u8 *)D_8220DA08 + 0x24) = 0; } else { *(s16 *)((u8 *)D_8220DA08 + 0x24) = 1; } } return result; }
+s32 func_822088FC(void) { s32 result = 0; s32 value = func_8220D670(); if (value != -1) { result = 1; if (value == 0) { ((Fragment17SlideState *)D_8220DA08)->unk_24 = 0; } else { ((Fragment17SlideState *)D_8220DA08)->unk_24 = 1; } } return result; }
 
 extern void func_8220B7A0(s16, s16, u8 *, u8 *);
 void func_82208954(s32 arg0) {
@@ -911,6 +917,7 @@ extern s32 StageFade_StartFromTransparent(s32);
 extern void func_82208954(s32);
 s32 func_82208A1C(s32 arg0) {
     s32 state = arg0;
+    u8 *record; // PORT
     s32 v;
     s16 *countdown = &sFadeState.countdown;
     s16 *activeBuffer = &sFadeState.active_buffer;
@@ -930,7 +937,7 @@ s32 func_82208A1C(s32 arg0) {
     case 2:
         guRandom();
         if (func_8220AE10() != 0 && D_8220DA10 != 0 && (*(u16 *)((u8 *)D_80087200 + 8) & 1)) {
-            s16 *p = *(s16 **)((u8 *)D_8220DA08 + 0x20);
+            s16 *p = ((Fragment17SlideState *)D_8220DA08)->unk_20;
             *p ^= 1;
             func_800226C0(0x12);
         }
@@ -945,10 +952,10 @@ s32 func_82208A1C(s32 arg0) {
             break;
         case 1:
             *(s32 *)D_8220DA08 = v;
-            if (func_80054E10(*(s32 *)((u8 *)D_8220DA08 + 0x20) + 8) != 0) {
+            if (func_80054E10(((Fragment17SlideState *)D_8220DA08)->unk_20 + 8) != 0) {
                 state = 6;
                 func_8220D630();
-                *(s16 *)((u8 *)D_8220DA08 + 0x26) = 1;
+                ((Fragment17SlideState *)D_8220DA08)->unk_26 = 1;
             } else {
                 state = 7;
                 func_82208954(v);
@@ -1017,11 +1024,11 @@ s32 func_82208A1C(s32 arg0) {
             state = 8;
             StageContext_SetClearColor(0xFFFF);
             StageFade_StartFromTransparent(5);
-            arg0 = (s32)(D_8220D8D0 + *(s32 *)D_8220DA08 * 52);
-            if (*(s16 *)((u8 *)D_8220DA08 + 0x24) != 0) {
+            record = D_8220D8D0 + ((Fragment17SlideState *)D_8220DA08)->unk_00 * 52; // PORT: a pointer (was s32 arg0)
+            if (((Fragment17SlideState *)D_8220DA08)->unk_24 != 0) {
                 func_80035424(5);
             } else {
-                switch (*(s16 *)arg0) {
+                switch (*(s16 *)record) {
                 case 1:
                     func_80035424(5);
                     break;

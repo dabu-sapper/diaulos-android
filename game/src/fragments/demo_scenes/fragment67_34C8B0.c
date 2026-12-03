@@ -7,7 +7,7 @@ void *D_8291BE74;
 
 
 extern F67DisplayRecord D_8291BE80, D_8291BE98;
-void func_800476A0(void *, s32);
+extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
 
 extern F67Flow D_8291BE78;
 
@@ -313,8 +313,8 @@ extern F67TextRow D_829172F8[], D_829172FC[], D_82917300[];
 const char D_829177C0[] = "%s";
 const char D_829177C4[] = "%s";
 const char D_829177C8[] = "%s";
-extern s32 func_800476FC(s32, s32);
-extern s32 func_80047738(s32, s32, s32, s32);
+extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
@@ -323,7 +323,7 @@ extern void func_800495F8(s32, s32, s32, const char*, ...);
 extern void func_800499EC(void);
 
 void func_82911418(void) {
-    func_800476FC((s32)D_8291BEB0, 4);
+    func_800476FC(D_8291BEB0, 4);
     func_80047738(0, func_8004C990(0x38, 5), 0, 0);
     func_80047738(1, func_8004C990(0x38, 1), 0, 0);
     func_80047738(2, func_8004C990(0x38, 7), 0, 0);

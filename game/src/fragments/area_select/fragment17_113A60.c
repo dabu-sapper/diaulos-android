@@ -14,7 +14,7 @@ static s16 sFade105F0[14];
 extern s16 D_822106B4;
 extern s16 D_822106CC, D_822106CE;
 extern void func_800226C0(s32);
-extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
+// PORT: Vec3f_SetComponentsDuplicate is declared in 229E0.h
 void func_822040A0(s16 *arg0) {
     s16 *v0 = &D_822105F0;
     v0[0] = 1;
@@ -229,7 +229,7 @@ void func_82204804(s32 arg0) {
     tex1 = (void *)func_8004C990(2, *(u16 *)(base + 0xE));
     prim = base + 0x2A;
     env = base + 0x2D;
-    if (*(s16 *)(*(u8 **)((u8 *)D_8220DA08 + 0x20)) != 0) {
+    if (*(s16 *)(((Fragment17SlideState *)D_8220DA08)->unk_20) != 0) {
         switch (arg0) {
         case 0:
             prim = D_8220DBB0;
@@ -241,7 +241,7 @@ void func_82204804(s32 arg0) {
             break;
         }
     }
-    state = (u8 *)(arg0 * 24 + (s32)&D_8220EB98);
+    state = (u8 *)(arg0 * 24 + (u8 *)&D_8220EB98);
     GfxImage_SetRenderTarget(&D_800D0510, *(s32 *)(state + 4), arg0, prim);
     gSPDisplayList(D_800D0510++, D_8220D860);
     gDPSetPrimColor2(D_800D0510++, 0, *(s16 *)(base + 0x10), prim[0], prim[1], prim[2], 0xFF);
@@ -322,7 +322,7 @@ void func_8220510C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     BgStage_DrawFrame();
     gSPDisplayList(D_800D0510++, D_80094EC0);
     gDPSetEnvColor(D_800D0510++, 255, 255, 255, *(s16 *)(base + 0x12));
-    state = (u8 *)(arg1 * 24 + (s32)&D_8220EB98);
+    state = (u8 *)(arg1 * 24 + (u8 *)&D_8220EB98);
     for (i = 0; i < count; i++) {
         h = (remaining < step) ? remaining : step;
         gDPSetTextureImage(D_800D0510++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, *(u32 *)(*(u8 **)(state + 4) + 8));
@@ -386,9 +386,9 @@ void func_822056C0(u8 *arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4) {
         do {
             rows = (w > cut) ? cut : w;
             tw = tex2[0];
-            func_80045DB4((u8 *)(tw * rem / 2 + (s32)img2 + tw * w * i / 2), 0, 0, ((u8 *)tex2)[4], ((u8 *)tex2)[5],
+            func_80045DB4(((u8 *)img2 + tw * rem / 2 + tw * w * i / 2), 0, 0, ((u8 *)tex2)[4], ((u8 *)tex2)[5],
                           tw, w, 1, 0, 2, 2, 0, 0, 0, 0);
-            func_80045DB4((u8 *)((s32)img + tex[0] * w * i / 2), 0x100, 1, ((u8 *)tex)[4], ((u8 *)tex)[5], tex[0], w, 1, 0, 2, 2,
+            func_80045DB4(((u8 *)img + tex[0] * w * i / 2), 0x100, 1, ((u8 *)tex)[4], ((u8 *)tex)[5], tex[0], w, 1, 0, 2, 2,
                           0, 0, 0, 0);
             GfxRect_DrawTextured(x, y, *(s16 *)tex, rows, 0, 0, 0x400, 0x400, 0x100000);
             y += w;
@@ -401,7 +401,7 @@ s32 func_82205A14(s32 arg0, void *arg1) {
     switch (arg0) {
     case 0:
         D_8220EB88 = arg1;
-        *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD;
+        ((UiNode *)arg1)->status &= 0xFFFD;
         break;
     case 1:
         break;
@@ -414,9 +414,9 @@ s32 func_82205A14(s32 arg0, void *arg1) {
 s32 func_82205A48(s32 arg0, void *arg1) {
     if (arg0 != 0 && arg0 == 1) {
         if (D_8220DA10 != 0) {
-            *(u16 *)((u8 *)arg1 + 2) |= 2;
+            ((UiNode *)arg1)->status |= 2;
         } else {
-            *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD;
+            ((UiNode *)arg1)->status &= 0xFFFD;
         }
     }
     return 0;
@@ -425,14 +425,14 @@ s32 func_82205A48(s32 arg0, void *arg1) {
 s32 func_82205A8C(s32 arg0, void *arg1) {
     if (arg0 != 0 && arg0 == 1) {
         if (D_8220DA10 != 0) {
-            *(u16 *)((u8 *)arg1 + 2) |= 2;
-            if (*(s16 *)*(u8 **)((u8 *)D_8220DA08 + 0x20) == 0) {
-                *(u16 *)((u8 *)arg1 + 0x32) = 0x44;
+            ((UiTextNode *)arg1)->node.status |= 2;
+            if (*(s16 *)((Fragment17SlideState *)D_8220DA08)->unk_20 == 0) {
+                ((UiTextNode *)arg1)->entry = 0x44;
             } else {
-                *(u16 *)((u8 *)arg1 + 0x32) = 0x45;
+                ((UiTextNode *)arg1)->entry = 0x45;
             }
         } else {
-            *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD;
+            ((UiTextNode *)arg1)->node.status &= 0xFFFD;
         }
     }
     return 0;

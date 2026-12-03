@@ -447,10 +447,10 @@ extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(void *, s32 *);
 extern s32 func_8004C8C0(s32);
 extern s32 func_8004C4B0(s32);
-extern void func_800476A0(void *, s32);
-extern s32 func_800476FC(s32, s32);
+extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_80047738(s32, s32, s32, s32);
+extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
@@ -505,7 +505,7 @@ void func_82101094(void *arg0, s32 arg1, s32 arg2) {
     func_8004C8C0(0x130);
     func_8004C4B0(0x1C);
     func_800476A0(D_82104210, 1);
-    func_800476FC((s32)D_82104210, 1);
+    func_800476FC(D_82104210, 1);
     func_80047738(0, func_8004C990(0x11C, 0), 0, 0);
     state = MainPool_AllocState(main_pool_get_available(), 0);
     entry = (s32 *)*(s32 *)(D_82103D70 +

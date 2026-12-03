@@ -15,6 +15,9 @@ static u8 sFontHeader[4]; // PORT: see func_80046980
 // one font state at a time.
 static struct FontHeightRecord sFontRecords[6];
 static void *sFontArchive;
+// PORT: the item groups (a host struct FontItemGroup array) the N64 kept at 0x50 of the font state: a host pointer
+// would overlap the colour stack at 0x54
+static struct FontItemGroup *sFontItemGroups;
 #define FONT_BITMAP_OFFSET ((u16)((sFontHeader[2] << 8) | sFontHeader[3])) // PORT: was D_80126F5A (big-endian u16)
 
 // PORT: main_pool_push_state is declared in main_pool.h
@@ -480,6 +483,7 @@ u8 *func_80047588(s32 flags, s32 side) {
     D_80126F50 = (u8 *)main_pool_alloc_with_func(0x80, side, 0x50524E54, (void *)func_80047348);
     if (D_80126F50 != NULL) {
         _bzero(D_80126F50, 0x80);
+        sFontItemGroups = NULL; // PORT: was in the zeroed block
         func_80047670();
         memset(sFontRecords, 0, sizeof(sFontRecords)); // PORT: the records were in the zeroed block
         sFontArchive = func_80047524(); // PORT: was stored at 0x48
@@ -503,38 +507,34 @@ void func_80047670(void) {
 
 void Font_EnableLineBreak(void) { D_80126F50[0x7A] = (u8)(D_80126F50[0x7A] & ~4); }
 
-void func_800476A0(u8 *arg0, s32 arg1) {
+void func_800476A0(void *arg0, s32 arg1) { // PORT: arg0 is a struct FontItemGroup array (0x10-byte records on the N64)
     s32 index;
 
     for (index = 0; index < arg1; index++) {
-        _bzero(arg0 + index * 0x10, 0x10);
+        _bzero(&((struct FontItemGroup *)arg0)[index], sizeof(struct FontItemGroup));
     }
 }
 
-s32 func_800476FC(s32 arg0, s32 arg1) { s32 result = 0; if (arg1 > 0 && arg1 < 0x100 && D_80126F50 != NULL) { *(s32 *)(D_80126F50 + 0x50) = arg0; D_80126F50[0x7F] = arg1; result = 1; } return result; }
+s32 func_800476FC(void *arg0, s32 arg1) { s32 result = 0; if (arg1 > 0 && arg1 < 0x100 && D_80126F50 != NULL) { sFontItemGroups = (struct FontItemGroup *)arg0; /* PORT: was 0x50 of the state */ D_80126F50[0x7F] = arg1; result = 1; } return result; }
 
-s32 func_80047738(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
-{
-  s32 temp_a0;
-  s32 var_v1;
-  void *temp_v0;
-  var_v1 = 0;
-  if (D_80126F50 != 0)
-  {
-    temp_a0 = *((s32 *) (((u8 *) D_80126F50) + 0x50));
-    if (temp_a0 != 0)
-    {
-      temp_v0 = temp_a0 + (arg0 * 0x10);
-      if (arg0 < ((s32) (*((u8 *) (((u8 *) D_80126F50) + 0x7F)))))
-      {
-        *((s32 *) (((u8 *) (temp_a0 + (arg0 * 0x10))) + 4)) = arg1;
-        *((s32 *) (((u8 *) temp_v0) + 8)) = arg2;
-        *((s32 *) (((u8 *) (temp_a0 + (arg0 * 0x10))) + 0xC)) = arg3;
-        var_v1 = 1;
-      }
+// PORT: the decomp's current form (pokestadiumgs src/47580.c): typed groups, pointer arguments
+s32 func_80047738(s32 arg0, void *arg1, void *arg2, s32 arg3) {
+    struct FontItemGroup *groups;
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (D_80126F50 != NULL) {
+        groups = sFontItemGroups;
+        if (groups != NULL) {
+            if (arg0 < (s32)D_80126F50[0x7F]) {
+                groups[arg0].asset = (u16 *)arg1;
+                groups[arg0].unk_08 = (void (*)(void *, void *))arg2;
+                groups[arg0].unk_0C = arg3;
+                var_v1 = 1;
+            }
+        }
     }
-  }
-  return var_v1;
+    return var_v1;
 }
 
 s32 func_80047790(s32 arg0) {
@@ -816,8 +816,8 @@ void func_8004803C(u8 *state, u8 *input, s32 *x, s32 y, s32 append) {
     struct FontQueuedItem **link;
     func_800477C4(buffer, input);
     index = func_80047BD4(buffer);
-    if (state != NULL && x != NULL && *(struct FontItemGroup **)(state + 0x50) != NULL && index < state[0x7F]) {
-        group = &(*(struct FontItemGroup **)(state + 0x50))[index];
+    if (state != NULL && x != NULL && sFontItemGroups != NULL /* PORT: was 0x50 of the state */ && index < state[0x7F]) {
+        group = &sFontItemGroups[index];
         asset = group->asset;
         if (asset != NULL) {
             if (append != 0) {
@@ -1436,9 +1436,9 @@ void func_800498C4(void) {
     D_80126F50[0x7D] = 0;
     color = -1;
     func_80046D70(D_80126F50, 0, (u8 *)&color);
-    if (*(u8 **)(D_80126F50 + 0x50) != NULL) {
-        for (i = 0, offset = 0; i < D_80126F50[0x7F]; i++, offset += 0x10) {
-            *(s32 *)(*(u8 **)(D_80126F50 + 0x50) + offset) = 0;
+    if (sFontItemGroups != NULL) { // PORT: typed groups (were 0x10-byte records at 0x50 of the state)
+        for (i = 0; i < D_80126F50[0x7F]; i++) {
+            sFontItemGroups[i].head = NULL;
         }
     }
     gSPDisplayList(D_800D0510++, D_80094FB8);
@@ -1449,31 +1449,28 @@ extern u8 D_80094E38[];
 // PORT: func_8004D19C is declared in port_types.h
 extern Gfx * D_800D0510;
 extern u8 * D_80126F50;
-void func_800499EC(void) {
+void func_800499EC(void) { // PORT: typed groups and queued items (were N64 offsets)
     s32 i;
-    s32 offset;
-    u8 *group;
-    u8 **link;
-    u8 *node;
-    void (*callback)(u8 *, u8 *);
+    struct FontItemGroup *group;
+    struct FontQueuedItem **link;
+    struct FontQueuedItem *node;
 
-    if (*(u8 **)(D_80126F50 + 0x50) != NULL) {
+    if (sFontItemGroups != NULL) {
         gSPDisplayList(D_800D0510++, D_80094E38);
-        for (i = 0, offset = 0; i < D_80126F50[0x7F]; i++, offset += 0x10) {
-            group = *(u8 **)(D_80126F50 + 0x50) + offset;
-            link = (u8 **)group;
+        for (i = 0; i < D_80126F50[0x7F]; i++) {
+            group = &sFontItemGroups[i];
+            link = &group->head;
             while (*link != NULL) {
                 node = *link;
-                if (*(u16 *)(node + 4) & 1) {
-                    callback = *(void (**)(u8 *, u8 *))(group + 8);
-                    if (callback != NULL) {
-                        callback(group, node);
+                if (node->flags & 1) {
+                    if (group->unk_08 != NULL) {
+                        group->unk_08(group, node);
                     }
-                    if (*(u16 *)(node + 4) & 2) {
-                        func_8004D19C(*(s16 *)node, *(s16 *)(node + 2), *(s32 *)(group + 4), 0, 0);
+                    if (node->flags & 2) {
+                        func_8004D19C(node->x, node->y, group->asset, 0, 0);
                     }
                 }
-                link = (u8 **)(*link + 8);
+                link = &(*link)->next;
                 Util_Free(node);
             }
         }

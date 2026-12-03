@@ -429,6 +429,11 @@ void func_8001877C(s32 arg0, s16 arg1) {
 s32 func_800187AC(void) {
     s32 ret;
 
+    if (!Port_AudioEnabled()) { // PORT: no sound engine runs, so func_80018620 never made the queue; drop the commands
+        gAudioContext.cmdRdPos = gAudioContext.cmdWrPos;
+        return 0;
+    }
+
     ret = osSendMesg(gAudioContext.cmdProcQueueP,
                      (OSMesg)((gAudioContext.cmdRdPos & 0xFF) << 8 |
                               (gAudioContext.cmdWrPos & 0xFF)),

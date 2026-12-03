@@ -330,6 +330,14 @@ u32 port_rom_read_u32(u32 off) {
     return ((u32)gRom[off] << 24) | ((u32)gRom[off + 1] << 16) | ((u32)gRom[off + 2] << 8) | gRom[off + 3];
 }
 
+// The debug menu replaces the options menu (65820.c Game_State11_DebugMenu) when the ROM carries jrra's debug menu
+// patch (its jump at ROM 0x65A44, the start of Game_State11_Options) or the "Debug menu" enhancement
+// (gEnhancements.DebugMenu) is on.
+extern "C" int32_t CVarGetInteger(const char* name, int32_t defaultValue);
+extern "C" s32 Port_DebugMenuEnabled(void) {
+    return port_rom_read_u32(0x65A44) == 0x0801EAB6 || CVarGetInteger("gEnhancements.DebugMenu", 0) != 0;
+}
+
 // osVirtualToPhysical: libultraship's (libultra/os_vm.cpp, the same identity mapping); a second copy here is a
 // duplicate symbol for COFF lld, which links both archive members
 

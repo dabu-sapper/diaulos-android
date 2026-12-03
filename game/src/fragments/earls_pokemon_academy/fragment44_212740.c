@@ -299,10 +299,9 @@ extern struct Cursor44 *D_8AF3A6E0;
 extern void *D_8AF3A5D8, *D_8AF3A5DC, *D_8AF3A5E0, *D_8AF3A5E4, *D_8AF3A5E8, *D_8AF3A5EC, *D_8AF3A5F0, *D_8AF3A664;
 
 extern s32 func_8004C8C0(s32); // PORT: func_8004C990 is declared in port_types.h
-
-extern void func_800476A0(void *,s32), func_800476FC(void *,s32);
-
-extern s32 func_80047738(s32,s32,s32,s32);
+extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
 
 extern void func_8AF00504(s16);
 

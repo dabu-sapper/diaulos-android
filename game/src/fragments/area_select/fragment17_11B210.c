@@ -15,6 +15,9 @@ static F17State10C32 sState10C32;
 extern Fragment17SlotFrame D_8220E1D0[];
 // PORT: func_8004C990 is declared in port_types.h
 
+// PORT: C-owned (was the lifted D_82210B60..D_82210C20): the slots hold texture pointers
+static Fragment17SlotPool sSlotPool;
+
 void func_8220B850(Fragment17Slot *slot) {
     Fragment17SlotFrame *entry;
 
@@ -34,19 +37,19 @@ extern void func_8004C8C0(s32);
 
 void func_8220B900(void) {
     func_8004C8C0(0x9F);
-    _bzero(&D_82210B60, 0xC4);
+    _bzero(&sSlotPool, sizeof(sSlotPool)); // PORT: was 0xC4 bytes at D_82210B60
 }
 
 
 void func_8220B930(void) {
-    u8 *cursor = &D_82210B60, *end = &D_82210C20;
+    Fragment17Slot *slot = sSlotPool.slots; // PORT: typed (was a byte cursor over D_82210B60 + 4)
 
     do {
-        if (*(s16 *)(cursor + 4) != 0) {
-            func_8220B850((Fragment17Slot *)(cursor + 4));
+        if (slot->state != 0) {
+            func_8220B850(slot);
         }
-        cursor += 24;
-    } while (cursor != end);
+        slot++;
+    } while (slot != &sSlotPool.slots[8]);
 }
 
 extern Gfx *D_800D0510;
@@ -63,13 +66,11 @@ void func_8220B984(void) {
     s32 draw_width;
     u16 *texture;
     Fragment17Slot *slot;
-    u8 *cursor;
 
     gSPDisplayList(D_800D0510++, D_80094E38);
-    for (cursor = &D_82210B60; ; ) {
-        slot = (Fragment17Slot *)(cursor + 4);
-        if (*(s16 *)(cursor + 4) != 0) {
-            texture = (u16 *)slot->resource;
+    for (slot = sSlotPool.slots; ; ) { // PORT: typed (was a byte cursor over D_82210B60 + 4)
+        if (slot->state != 0) {
+            texture = slot->resource;
             if (texture != 0 && slot->unk_04 > 0 &&
                 slot->unk_10 > 0.0f && slot->unk_14 > 0.0f) {
                 scale_x = slot->unk_10 * 2.0f;
@@ -88,15 +89,15 @@ void func_8220B984(void) {
                               (s32)(1024.0f / scale_x), (s32)(1024.0f / scale_y), 0);
             }
         }
-        cursor += 24;
-        if (cursor == &D_82210C20) {
+        slot++;
+        if (slot == &sSlotPool.slots[8]) {
             break;
         }
     }
 }
 
 s32 func_8220BC40(void) {
-    Fragment17SlotPool *pool = (Fragment17SlotPool *)&D_82210B60;
+    Fragment17SlotPool *pool = &sSlotPool; // PORT: C-owned
     s32 result = -1;
     s32 index;
 
@@ -112,20 +113,20 @@ s32 func_8220BC40(void) {
 s32 func_8220BC7C(s32 arg0, s32 arg1) {
     s32 result;
     s32 temp_v0;
-    u8 *temp_v1;
     result = 0;
     temp_v0 = func_8220BC40();
     if (temp_v0 != -1) {
-        temp_v1 = (u8 *)(&D_82210B60) + (temp_v0 * 0x18);
-        *(s16 *)(temp_v1 + 4) = 1;
-        *(s16 *)(temp_v1 + 6) = 0;
-        *(s16 *)(temp_v1 + 8) = 0;
-        *(s32 *)(temp_v1 + 0xC) = 0;
+        Fragment17Slot *slot = &sSlotPool.slots[temp_v0]; // PORT: typed (was D_82210B60 + index * 0x18 + 4)
+
+        slot->state = 1;
+        slot->counter = 0;
+        slot->unk_04 = 0;
+        slot->resource = NULL;
         result = 1;
-        *(s16 *)(temp_v1 + 0x10) = arg0;
-        *(f32 *)(temp_v1 + 0x14) = 0.0f;
-        *(f32 *)(temp_v1 + 0x18) = 0.0f;
-        *(s16 *)(temp_v1 + 0x12) = arg1;
+        slot->unk_0C = arg0;
+        slot->unk_10 = 0.0f;
+        slot->unk_14 = 0.0f;
+        slot->unk_0E = arg1;
     }
     return result;
 }
@@ -209,11 +210,14 @@ void func_8220BE94(void *arg0) {
 }
 /* mkdraft:func_8220BE94 end */
 
+// PORT: C-owned so it holds a host pointer (lifted, it was an s32)
+void *D_82210C40;
+
 /* mkdraft:func_8220BF68 begin */
 s32 func_80054E10(void);
 
 
-void func_8220BF68(s32 arg0) {
+void func_8220BF68(void *arg0) { // PORT: a pointer (was s32)
     u8 *panel;
     F17State10C32 *state = &sState10C32;
     s32 index;
@@ -463,7 +467,7 @@ s32 func_8220C6C4(Fragment17Panel *panel) {
     u8 environment[4];
     u8 primitive[4];
 
-    texture = (u16 *)(u32)func_8004C990(0x51, 1);
+    texture = (u16 *)func_8004C990(0x51, 1);
     stripWidth = (s32)texture[0] / 4;
     textureHeight = texture[1];
     if (stripWidth == 0) {} // FAKE: empty test; without it the raw/truncated
@@ -586,7 +590,7 @@ s32 func_8220CF9C(Fragment17Panel *panel, s32 arg1) {
     s8 *text;
     Vec2s position;
     s32 i;
-    u8 *data = (u8 *)D_82210C40;
+    u8 *data = D_82210C40;
     s32 unused; // FAKE: keeps retail's frame slot
     s8 buf[0x80];
 
@@ -624,12 +628,12 @@ s32 func_8220CF9C(Fragment17Panel *panel, s32 arg1) {
     func_800495F8(position.x + 0x5C, position.y + 0x40, 0, func_8004C874(0x12, func_8006CF70(*(s16 *)(data + 2))));
     text = buf;
     func_8006D068(text, 0x80, *(u16 *)data, *(s16 *)(data + 2), data[5], data[7]);
-    func_800495F8(position.x + 0x5C, position.y + 0x56, 0, (s32)text);
+    func_800495F8(position.x + 0x5C, position.y + 0x56, 0, (const char *)text);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     if ((*(u16 *)data & 0xFF00) == 0) {
         func_8004C594(1, data[6]);
         func_8004C8A0(text, 0x80, 0x17, 0x28);
-        func_800495F8(position.x + 0x139, position.y + 0x6C, 2, (s32)text);
+        func_800495F8(position.x + 0x139, position.y + 0x6C, 2, (const char *)text);
     }
     return func_800499EC();
 }

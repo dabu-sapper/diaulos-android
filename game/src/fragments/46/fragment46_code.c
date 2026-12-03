@@ -1107,16 +1107,16 @@ s32 func_8AE028F8(s32 arg0, Fragment46Owner028F8 *arg1) {
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void ModelRenderer_InitDisplayRoots(void);
 // PORT: func_80004B4C is declared in port_types.h
-extern void func_800476A0(u8 *, s32);
-extern s32 func_800476FC(s32, s32);
-extern s32 func_80047738(s32, s32, s32, s32);
+extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
 extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 // PORT: func_8004C54C is declared in port_types.h
 extern void func_8004C8A0(void *, s32, s32, s32);
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_8004E308(void *, s32 (*)(s32, void *), void *); // PORT: void * where the definition takes a pointer
 extern void func_8005053C(void *, u8 *);
-extern void func_80050578(void *, s32);
+extern void func_80050578(void *, void *); // PORT: the second argument is a pointer (unk_func_800505AC *)
 extern void func_8AC027D0(s32, s32, void *, s32);
 extern s32 func_8AC06D8C(s32, s32);
 extern s32 func_8AE00C1C(s32);
@@ -1183,7 +1183,7 @@ void func_8AE029D0(void) {
     func_8AC027D0(D_8AE09948, 0x6D617275, &D_8AE0A088, 0xFFFF00FF);
     func_8004E308(D_8AE09B34, (s32 (*)(s32, void *))func_8AE028F8, D_8AE09B34);
     func_8005053C((void *)D_8AE09B34, &D_8AE09AD8);
-    func_80050578((void *)D_8AE09B34, (s32)&D_8AE07ACC);
+    func_80050578((void *)D_8AE09B34, &D_8AE07ACC);
     func_8AE00380();
     D_8AE0A158 = 0x38;
     D_8AE084EC = 0;
@@ -1220,7 +1220,7 @@ void func_8AE029D0(void) {
     D_8AE09AF4 = (char *)func_8004C874(0x2B, 0xC);
     D_8AE09AF8 = (char *)func_8004C874(0x2B, 0xD);
     func_800476A0(&D_8AE0A0B8, 9);
-    func_800476FC((s32)&D_8AE0A0B8, 9);
+    func_800476FC(&D_8AE0A0B8, 9);
     if ((D_8AE09E68 == 1) || (D_8AE09E68 == 0) || (D_8AE09E68 == 6)) {
         func_80047738(0, func_8004C990(0x135, 0), 0, 0);
         func_80047738(1, func_8004C990(0x134, 0), 0, 0);

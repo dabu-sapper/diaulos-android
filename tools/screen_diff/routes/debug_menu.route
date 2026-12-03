@@ -1,0 +1,9 @@
+# Title -> Game Pak Check -> main menu -> Options, which is the debug menu with jrra's patch (ROM = the patched copy,
+# tools/debug_menu/make_rom.sh). Checkpoints: title, Game Pak Check, main menu, cursor on Options, debug menu.
+2050 shot:title
+50 START
+350 shot:gpcheck
+50 A
+300 shot:mainmenu
+LEFT 60 UP 60 shot:options_cursor
+A 500 shot:debug_menu

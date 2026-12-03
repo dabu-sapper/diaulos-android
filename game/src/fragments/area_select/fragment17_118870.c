@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment17.h"
+#include "229E0.h" // PORT: S1_GraphNode
 
 
 // The constructor enumerates 100 rectangle names for each clipping buffer.
@@ -26,7 +27,7 @@ typedef struct F17TransitionRecord {
 static F17TransitionRecord sTransitionRecord;
 extern s16 D_822106CC, D_822106CE;
 extern void func_800226C0(s32);
-extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
+// PORT: Vec3f_SetComponentsDuplicate is declared in 229E0.h
 extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 
 
@@ -44,7 +45,6 @@ extern s32 StageFade_StartFromTransparent(s32);
 // PORT: func_800071A4 is declared in port_types.h
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D690 is declared in port_types.h
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 extern void *func_8005049C(void *, s32); // PORT: void * where the definition takes a pointer
 extern s32 func_80054E10(u16 *arg0);// PORT: as defined in game/src/517E0.c
 extern s32 func_800562B8(s32);
@@ -81,7 +81,7 @@ extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 extern void func_80008648();
 extern void func_800225C4(s32);
 extern void func_80035424(s32);
-extern void func_80037E3C(void *, Fragment17NodeCallback, void *);
+// PORT: func_80037E3C is declared in 229E0.h
 extern void GeoRender_ApplyMaterialState(void);
 // PORT: func_8003F018 is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
@@ -96,9 +96,8 @@ extern void func_800497E4(s32, s32, s32, s32);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void func_8004C8C0(s32);
-extern void func_8004E308(void *, s32 (*)(s32, void *), void *); // PORT: void * where the definition takes a pointer
 extern void func_8005053C(void *arg0, u8 *arg1);// PORT: as defined in game/src/4F800.c
-extern void func_80050578(s32, void *);
+extern void func_80050578(void *, void *); // PORT: the second argument is a pointer (unk_func_800505AC *)
 extern void func_8005487C(u8 *);
 extern void func_81600F0C(void *, s32, s32, s32, s32);
 extern void func_82204430(s32);
@@ -117,11 +116,11 @@ extern void func_8220ADA8(s32, void *);
 extern void func_8220B478();
 extern void func_8220B7A0(s16, s16, u8 *, u8 *);
 extern void func_8220B984();
-extern void func_8220BF68(s32);
+extern void func_8220BF68(void *); // PORT: a pointer (was s32)
 extern void func_8220D560();
 s32 func_82208EB0(void *arg0) {
     F17TransitionRecord *rec = &sTransitionRecord;
-    s32 idx = *(s32 *)((u8 *)arg0 + 0x14);
+    s32 idx = ((S1_unk_D_86002F58_004_000 *)arg0)->unk_000.unk_14;
     Fragment17ChoiceEntry *e;
 
     if (idx == 0) {
@@ -154,7 +153,8 @@ s32 func_82208EB0(void *arg0) {
         rec->unk_20 = 0;
         rec->unk_22 = 0;
     }
-    *(s32 *)((u8 *)arg0 + 0x16C) = func_8004C990(D_8220DEE0[idx][0], D_8220DEE0[idx][1]);
+    ((Fragment17TransitionModelRecord *)arg0)->unk_16C = func_8004C990( // PORT: arg0 is the record's model (offset 0)
+        D_8220DEE0[idx][0], D_8220DEE0[idx][1]);
 }
 
 extern s16 D_822106D4;
@@ -555,8 +555,8 @@ s32 func_82209F50(void *arg0) {
     if (D_822106B6 & 1) {
         x = 0.0f - x;
     }
-    Vec3f_SetComponentsDuplicate((f32 *)((u8 *)arg0 + 0x24), (f32)D_822106CC - 320.0f, 240.0f - (f32)(D_822106D2 + 0x15E), -579.0f);
-    Vec3f_SetComponentsDuplicate((f32 *)((u8 *)arg0 + 0x30), x, y, 1.0f);
+    Vec3f_SetComponentsDuplicate((f32 *)&((S1_unk_D_86002F58_004_000 *)arg0)->unk_024.x, (f32)D_822106CC - 320.0f, 240.0f - (f32)(D_822106D2 + 0x15E), -579.0f);
+    Vec3f_SetComponentsDuplicate((f32 *)&((S1_unk_D_86002F58_004_000 *)arg0)->unk_030.x, x, y, 1.0f);
 }
 
 // Sets the vectors at arg0 + 0x24 to the screen point (D_822106CC, D_822106CE) relative to the
@@ -570,13 +570,13 @@ s32 func_8220A098(void *arg0) {
     if (*(u16 *)((u8 *)D_822106B0 + 6) & 1) {
         x = 0.0f - x;
     }
-    Vec3f_SetComponentsDuplicate((f32 *)((u8 *)arg0 + 0x24), D_822106CC - 320.0f, 240.0f - D_822106CE, -579.0f);
-    Vec3f_SetComponentsDuplicate((f32 *)((u8 *)arg0 + 0x30), x, D_822106C8, 1.0f);
+    Vec3f_SetComponentsDuplicate((f32 *)&((S1_unk_D_86002F58_004_000 *)arg0)->unk_024.x, D_822106CC - 320.0f, 240.0f - D_822106CE, -579.0f);
+    Vec3f_SetComponentsDuplicate((f32 *)&((S1_unk_D_86002F58_004_000 *)arg0)->unk_030.x, x, D_822106C8, 1.0f);
 }
 
-s32 func_8220A154(s32 arg0, void *arg1) { s32 flag = *(s32 *)((u8 *)arg1 + 0x14); switch (arg0) { case 0: func_82208EB0(arg1); break; case 2: if (flag == 0) { func_82209EA8(); func_82209F50(arg1); } else { func_8220A098(arg1); } break; } return 0; }
+s32 func_8220A154(s32 arg0, void *arg1) { s32 flag = (s32)(intptr_t)((S1_GraphNode *)arg1)->unk_14; /* PORT: typed (the geo command's parameter word) */ switch (arg0) { case 0: func_82208EB0(arg1); break; case 2: if (flag == 0) { func_82209EA8(); func_82209F50(arg1); } else { func_8220A098(arg1); } break; } return 0; }
 
-void func_8220A1C4(s32 texture) {
+void func_8220A1C4(void *texture) { // PORT: a pointer (was s32)
     s32 alpha;
     s32 strip_count;
     Vtx *vertices;
@@ -645,16 +645,17 @@ void func_8220A1C4(s32 texture) {
 }
 
 extern void GeoRender_ApplyMaterialState();
-extern void func_8220A1C4(s32);
+extern void func_8220A1C4(void *);
+extern Fragment17TransitionModelRecord D_822106D8[2];
 s32 func_8220A5BC(s32 arg0, s32 arg1) {
-    if ((arg0 != 0) && (arg0 == 5) && (D_82210844 != 0)) {
-        func_8220A1C4(D_82210844);
+    if ((arg0 != 0) && (arg0 == 5) && (D_822106D8[0].unk_16C != NULL)) { // PORT: D_82210844
+        func_8220A1C4(D_822106D8[0].unk_16C);
         GeoRender_ApplyMaterialState();
     }
     return 0;
 }
 
-void func_8220A608(s32 texture) {
+void func_8220A608(void *texture) { // PORT: a pointer (was s32)
     s32 intensity;
     Vtx *vertices;
     s32 width;
@@ -718,16 +719,17 @@ void func_8220A608(s32 texture) {
     }
 }
 
-extern void func_8220A608(s32);
+extern void func_8220A608(void *);
 s32 func_8220AA08(s32 arg0, s32 arg1) {
-    if ((arg0 != 0) && (arg0 == 5) && (D_822109B4 != 0)) {
-        func_8220A608(D_822109B4);
+    if ((arg0 != 0) && (arg0 == 5) && (D_822106D8[1].unk_16C != NULL)) { // PORT: D_822109B4
+        func_8220A608(D_822106D8[1].unk_16C);
         GeoRender_ApplyMaterialState();
     }
     return 0;
 }
 
-extern Fragment17TransitionModelRecord D_822106D8[];
+// PORT: C-owned: two records (the lifted symbol is one record long; the second was D_82210848..D_822109B8)
+Fragment17TransitionModelRecord D_822106D8[2];
 void func_8220AA54(s32 arg0, s32 arg1) {
     s32 index;
     struct S1_MemoryBlock *pool;
@@ -763,9 +765,9 @@ void func_8220AA54(s32 arg0, s32 arg1) {
     MainPool_FinalizeAllocation(pool);
     for (index = 0; index < 2; index++) {
         record = &D_822106D8[index];
-        func_8003F018((s32)record->model);
-        func_80037E3C(record->model, func_8220A154, (void *)index);
-        func_8003F114(record->model, 0, -1, record->layout);
+        func_8003F018(&record->model);
+        func_80037E3C(&record->model, func_8220A154, (void *)index);
+        func_8003F114(&record->model, 0, -1, record->layout);
     }
 }
 

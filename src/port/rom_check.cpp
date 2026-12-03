@@ -133,7 +133,8 @@ std::string CheckRomDump(const uint8_t* data, size_t size) {
     if (AnyRomAllowed()) {
         return "";
     }
-    if (size != kRomSize || Sha1Hex(data, size) != kRomSha1) {
+    const std::string sha1 = size == kRomSize ? Sha1Hex(data, size) : "";
+    if (sha1 != kRomSha1 && sha1 != kDebugMenuRomSha1) {
         return "Not the original dump";
     }
     return "";
@@ -150,7 +151,8 @@ std::string CheckRomDumpFile(const std::string& path) {
     fseek(f, 0, SEEK_END);
     const long size = ftell(f);
     fclose(f);
-    if (size != (long)kRomSize || Sha1HexFile(path) != kRomSha1) {
+    const std::string sha1 = size == (long)kRomSize ? Sha1HexFile(path) : "";
+    if (sha1 != kRomSha1 && sha1 != kDebugMenuRomSha1) {
         return "Not the original dump";
     }
     return "";

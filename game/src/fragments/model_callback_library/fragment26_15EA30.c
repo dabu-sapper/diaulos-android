@@ -406,7 +406,7 @@ s32 func_810023AC(Func810023ACRangeA *arg0, u8 *arg1, Func810023ACContextA *arg2
 }
 
 
-s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8 selector) {
+Gfx *func_810024E0(Gfx *address, void *layerData, s32 mode, u8 *explicitObject, u8 selector) { // PORT: the display list head is a pointer (was s32)
     DispatchContext26 *context;
     Gfx *gfx;
     DispatchObject26 *object;
@@ -418,7 +418,7 @@ s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8
     context = NULL;
     primary = ((DispatchLayers26 *)layerData)->primary;
     secondary = ((DispatchLayers26 *)layerData)->secondary;
-    gfx = (Gfx *)address;
+    gfx = address;
     object = NULL;
     frame = 0;
     if (explicitObject == NULL) { context = (DispatchContext26 *)D_8009491C; }
@@ -428,8 +428,7 @@ s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8
     }
     if (primary != NULL) {
         if (primary->color != NULL) {
-            address = (s32)primary->color->combine; /* Reuse the incoming carrier to preserve call scheduling. */
-            func_810020E0(gfx++, (ParticleCombineFields26 *)address, mode, selector);
+            func_810020E0(gfx++, (ParticleCombineFields26 *)primary->color->combine, mode, selector); // PORT: no reuse of the s32 carrier
             if (primary->animation == NULL || primary->animation->track == NULL) {
                 if (primary->color->prim != NULL) {
                     gDPPipeSync(gfx++);
@@ -570,10 +569,10 @@ s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8
         if (((DispatchLayer26 **)layerData)[0]->base->texture != ((DispatchLayer26 **)layerData)[1]->base->texture) { tmem = 0x100; }
         gfx = func_81001F14(gfx, (ParticleTextureSettings26 *)((DispatchLayers26 *)layerData)->secondary, tmem, 1, frame);
     }
-    return (s32)gfx;
+    return gfx;
 }
 
-extern s32 D_800D0510;
+extern Gfx *D_800D0510; // PORT: was s32
 void func_8100338C(s32 arg0, Func8100338CStateK *state) {
     if (arg0 == 5) {
         D_800D0510 = func_810024E0(D_800D0510, state->unk_14, 0, 0, state->unk_03);
@@ -598,7 +597,7 @@ void func_8100343C(s32 arg0, Func8100338CStateK *state) {
     }
 }
 
-void func_8100348C(s32 arg0, s32 arg1) {
+void func_8100348C(u8 *arg0, void *arg1) { // PORT: both are pointers (were s32)
     s32 value = 0;
     D_800D0510 = func_810024E0(D_800D0510, arg1, 0, arg0, value);
 }
