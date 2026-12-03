@@ -441,8 +441,8 @@ s32 func_84155544(u8 *arg0, u8 arg1) {
     return result;
 }
 
-void func_84155574(u8 *arg0, u8 arg1) {
-    func_80063454(arg1, arg0[2], arg0[3], (arg0[0x15] & 8) != 0);
+s32 func_84155574(u8 *arg0, u8 arg1) { // PORT: was void; callers read v0, the type matchup
+    return func_80063454(arg1, arg0[2], arg0[3], (arg0[0x15] & 8) != 0);
 }
 
 s32 BattleRecord_HasPoweredMoveOfType(u8 *record, u8 type) {

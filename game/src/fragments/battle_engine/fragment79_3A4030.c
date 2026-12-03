@@ -1311,6 +1311,7 @@ s32 func_8413860C(u8 arg0) {
         result = selected & 0xFF;
         return result;
     }
+    return result; // PORT: v0 still holds D_8419527C
 }
 
 

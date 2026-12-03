@@ -1793,7 +1793,7 @@ s32 func_84125C68(u8 arg0, u8 arg1);
 void BattleStats_ApplyGuardedStageChange(u8 side, u8 stat, u8 amount, u8 lower);
 void func_84125EC0(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
 s32 func_841260D4(u8 arg0, u8 arg1, u8 arg2);
-void func_84126200(u8 arg0);
+s32 func_84126200(u8 arg0); // PORT: returns v0 (func_841260D4)
 s32 func_84126374(void);
 s32 func_841263D8(u8 arg0, u8 arg1);
 s32 BattleMove_IsSleepTalkEffectExcluded(u8 move);

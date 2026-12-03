@@ -727,24 +727,24 @@ s32 func_841260D4(u8 arg0, u8 arg1, u8 arg2) {
     return count;
 }
 
-extern void func_84126200(u8); extern s32 func_84126260(u8); extern s32 func_84126064(u8); extern s32 func_841260D4(u8, u8, u8); extern s32 func_84129C8C(u8);
-void func_84126200(u8 arg0) {
+extern s32 func_84126200(u8); extern s32 func_84126260(u8); extern s32 func_84126064(u8); extern s32 func_841260D4(u8, u8, u8); extern s32 func_84129C8C(u8);
+s32 func_84126200(u8 arg0) { // PORT: was void; callers read v0, func_841260D4's result
     u8 *ptr = D_841951F8[arg0];
 
     if (ptr[0xA] < ptr[3]) {
-        func_841260D4(arg0, 0, ptr[3]);
+        return func_841260D4(arg0, 0, ptr[3]);
     } else {
-        func_841260D4(arg0, ptr[3], ptr[8]);
+        return func_841260D4(arg0, ptr[3], ptr[8]);
     }
 }
 
-s32 func_84126260(u8 arg0) {
+s32 func_84126260(u8 arg0) { // PORT: returns func_841260D4's result (v0); the decomp has no return
     u8 *ptr = D_841951F8[arg0];
 
     if (ptr[0xA] < ptr[3]) {
-        func_841260D4(arg0, ptr[3], ptr[8]);
+        return func_841260D4(arg0, ptr[3], ptr[8]);
     } else {
-        func_841260D4(arg0, 0, ptr[3]);
+        return func_841260D4(arg0, 0, ptr[3]);
     }
 }
 
@@ -762,7 +762,7 @@ extern void func_84134E30(s32); extern u8 D_84199D81; extern u8 D_8418548C[];
 extern s32 func_84126064(u8);
 s32 func_84126320(u8 arg0) {
     if (((u8 *) D_841951F8[arg0])[0x12] != 0) {
-        func_84126200(arg0);
+        return func_84126200(arg0); // PORT: v0
     } else {
         return func_84126064(arg0);
     }
@@ -5157,7 +5157,9 @@ s32 Battle_SelectTurnOrder(void) {
     }
     action = ((u8 *)D_841951F8[1])[0];
     if (!(action < 4 || invalidAction == action)) return 4;
-    switch (func_8413202C()) {
+    // PORT: the N64 returns func_8413202C's result (still in v0) when it is not 0, 1 or 2; C falls off the end
+    action = func_8413202C();
+    switch (action) {
     case 0:
         quick[0] = func_80063660(D_84195200[0][1]) == 74;
         quick[1] = func_80063660(((u8 *)D_84195204)[1]) == 74;
@@ -5185,6 +5187,7 @@ s32 Battle_SelectTurnOrder(void) {
     case 1: return 1;
     case 2: return 2;
     }
+    return action; // PORT: v0
 }
 
 extern void Battle_ResolveOpponentFaint(u8);

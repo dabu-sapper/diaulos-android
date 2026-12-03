@@ -450,7 +450,8 @@ S1_unk_D_86002F34_00C *func_841094A4(void) { // PORT: a pointer (was u32)
 
 extern s32 func_8411EF5C(ActivePokemon *arg0);
 s32 BattleAnim_GetSecondaryOwnerSpecies(void) {
-// PORT: func_8411EF5C is declared by the port (merge)
+    // PORT: the decomp sync's merge lost this body (func_8411EF5C is declared by the port)
+    return func_8411EF5C(D_84190198);
 }
 
 void func_841094D4(u32 arg0) {
