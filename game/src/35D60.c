@@ -16,8 +16,7 @@ void Audio_ThreadMain(void *unused) {
     osCreateMesgQueue(&D_80122AB4, &D_80122AB0, 1);
     osSendMesg(&D_80122A4C, (OSMesg)0x444F4E45, OS_MESG_NOBLOCK);
     osSendMesg(&D_80122AB4, (OSMesg)0x444F4E45, OS_MESG_NOBLOCK);
-    // PORT: the sound engine (the Ocarina of Time / Majora's Mask audio library) reaches its context by N64 offsets,
-    // which do not fit the host's pointers yet: until it is ported, the audio thread only follows the retraces
+    // PORT: PORT_AUDIO=0 (src/port/stubs.c) leaves the sound engine off: the audio thread only follows the retraces
     if (!Port_AudioEnabled()) {
         D_80122A40 = 0;
     } else {

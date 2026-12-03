@@ -1,5 +1,6 @@
 #include "global.h"
 #include "20C50.h"
+#include "audio_stream.h"
 extern void _bzero(void *, s32);
 
 
@@ -84,9 +85,12 @@ s32 func_80020330(S1_unk_arg0_func_80045A80 *arg0, S1_unk_arg1_func_80045D60 *ar
     return 0;
 }
 
-#define GSM_STREAM_WORD(state, pos) (((u32 *)(state)->unk_1598)[((pos) >> 5) & 0x3FF])
+// PORT: the compressed ring holds ROM bytes as DMA'd, so its 32-bit words are read big-endian
+#define GSM_STREAM_WORD(state, pos) Port_ReadBE32(&((u32 *)(state)->unk_1598)[((pos) >> 5) & 0x3FF])
 #define READ_BITS(dst, n) if (bitsLeft > (n)) { (dst) = window & ((1 << (n)) - 1); window >>= (n); bitsLeft -= (n); } else { (dst) = window & ((1 << bitsLeft) - 1); pos += 32; window = GSM_STREAM_WORD(state, pos); if (bitsLeft != (n)) { (dst) |= (window & ((1 << ((n) - bitsLeft)) - 1)) << bitsLeft; } window >>= (n) - bitsLeft; bitsLeft += 32 - (n); }
-s32 func_800205C0(GS_DecodeState* state, void* arg1) {
+// Decodes one GSM 06.10 frame (160 samples) from the stream's compressed ring into arg1. PORT: takes the host
+// AudioStream (the decomp viewed it through N64 offsets).
+s32 func_800205C0(AudioStream* state, void* arg1) {
     s16 LARc[8];
     s16 Nc[4];
     s16 Mc[4];
@@ -100,7 +104,7 @@ s32 func_800205C0(GS_DecodeState* state, void* arg1) {
     u32 window;
     s32 bitOffset;
 
-    pos = state->unk_25BC;
+    pos = state->lastChunkOffset;
     bitOffset = pos & 0x1F;
     window = GSM_STREAM_WORD(state, pos) >> bitOffset;
     bitsLeft = 32 - bitOffset;
@@ -150,9 +154,9 @@ s32 func_800205C0(GS_DecodeState* state, void* arg1) {
         }
 
         state->unk_0000.unk_18A--;
-        Anim_BuildTransformCurves(state, LARc, Nc, bc, Mc, xmaxc, xM, (void *)arg1);
+        Anim_BuildTransformCurves((S1_unk_arg0_func_80045A80 *)&state->unk_0000, LARc, Nc, bc, Mc, xmaxc, xM, (void *)arg1);
     }
 
-    state->unk_25BC = (pos & ~0x1F) - bitsLeft + 32;
+    state->lastChunkOffset = (pos & ~0x1F) - bitsLeft + 32;
     return 0;
 }

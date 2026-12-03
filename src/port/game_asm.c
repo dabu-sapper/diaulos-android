@@ -282,11 +282,6 @@ f32 func_8000B770(f32 x) {
         }                                                                               \
     } while (0)
 
-// TODO(port): the music cue player (hand_asm/23D10/func_80024974_manual.s)
-void func_80024974(s32 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4) {
-    PORT_TODO_ASM("func_80024974");
-}
-
 // TODO(port): hand_asm/fragments/golbat_game/func_86106784_rodata_manual.s
 s32 func_86106784(void) {
     PORT_TODO_ASM("func_86106784");

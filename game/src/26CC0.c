@@ -1,6 +1,6 @@
 #include "229E0.h"
 #include "26CC0.h"
-#include "186C0.h"
+#include "audio_functions.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_80018810(void);
