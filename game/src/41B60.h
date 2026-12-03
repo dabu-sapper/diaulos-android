@@ -2,6 +2,7 @@
 #define _41B60_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef struct unk_func_800411F0 {
     u8 pad_00[0x10];
@@ -55,6 +56,10 @@ typedef struct unk_func_8004186C {
 
 
 void PokeIcon_InitResourceArchives(void);
+// PORT: func_80041FA0 is declared in port_types.h
+// PORT: func_80041FD0 is declared in port_types.h
+// PORT: func_800427B8 is declared in port_types.h
+// PORT: func_800428F8 is declared in port_types.h
 // PORT: func_80041FA0 is declared in port_types.h
 // PORT: func_80041FD0 is declared in port_types.h
 // PORT: func_800427B8 is declared in port_types.h

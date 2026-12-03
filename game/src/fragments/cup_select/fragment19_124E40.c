@@ -8,6 +8,7 @@
 #include "3FBE0.h"
 #include "3280.h"
 #include "4CC20.h"
+#include "geo.h"
 
 
 void func_82303D60(Vec2s *arg0, Vec2s *arg1, Vec2s *arg2) { arg0->x = arg1->x + arg2->x; arg0->y = arg1->y + arg2->y; }
@@ -95,10 +96,10 @@ void func_82303E14(u8 *arg0) {
 
 
 /* mkdraft:func_82304260 begin */
-extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
+extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 
 
-s32 func_82304260(s32 arg0, u8 *arg1) {
+s32 func_82304260(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     u8 padding[0xC]; /* FAKE: only claims stack so the frame is 0x50; without it the frame is 0x48 and the score is 27 */
     s32 index;
     u8 *record;
@@ -106,7 +107,7 @@ s32 func_82304260(s32 arg0, u8 *arg1) {
     f32 scale;
     Vec2s *result_dst = &D_82306AF4;
 
-    index = *(s32 *)(arg1 + 0x14);
+    index = ((s32)arg1->unk_000.unk_14);
     switch (arg0) {
     case 0:
         /* Per-instance flag array: one s16 flag per 0x2F0-byte slot. */
@@ -117,20 +118,20 @@ s32 func_82304260(s32 arg0, u8 *arg1) {
         record = D_82306AF8 + index * 0x2F0 + 8;
         func_82303E14(record);
         if (*(s16 *)(record + 0x2D4) != 0) {
-            /* Index-dependent id written to the renderable at arg1+0x1D. */
+            /* Index-dependent alpha written to arg1->materialAlpha (+0x1D). */
             if (index < *(s16 *)D_82306AF8) {
-                *(u8 *)(arg1 + 0x1D) = 0xFF;
+                arg1->materialAlpha = 0xFF;
             } else {
-                *(u8 *)(arg1 + 0x1D) = 0x80;
+                arg1->materialAlpha = 0x80;
             }
             /* func_82303D60 sums two Vec2s near the end of the record. */
             func_82303D60(&result, (Vec2s *)(record + 0x2DE), (Vec2s *)(record + 0x2E2));
             /* Screen position: 320/240 is the screen centre, -579 the fixed depth. */
-            Vec3f_SetComponentsDuplicate((void *)(arg1 + 0x24),
+            Vec3f_SetComponentsDuplicate( (void *)&arg1->unk_024,
                                          (f32)result.x - 320.0f,
                                          240.0f - (f32)result.y,
                                          -579.0f);
-            *(s16 *)(arg1 + 0x22) = *(s16 *)(record + 0x2DA);
+            arg1->unk_01E.z = *(s16 *)(record + 0x2DA);
             if (func_82301428() != index) {
                 scale = 1.0f;
             } else {
@@ -138,7 +139,7 @@ s32 func_82304260(s32 arg0, u8 *arg1) {
                 scale = 1.05f;
                 *result_dst = result;
             }
-            Vec3f_SetComponentsDuplicate((void *)(arg1 + 0x30), scale, scale, scale);
+            Vec3f_SetComponentsDuplicate( (void *)&arg1->unk_030, scale, scale, scale);
         }
         break;
     }
@@ -147,7 +148,7 @@ s32 func_82304260(s32 arg0, u8 *arg1) {
 /* mkdraft:func_82304260 end */
 
 /* mkdraft:func_823043D8 begin */
-extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
+extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 // The return type must also be applied to the file-scope declaration at
 // fragment19_124E40.c:30; Vec3f_SetComponentsDuplicate returns its first argument.
 
@@ -191,9 +192,12 @@ s32 func_823043D8(s32 arg0, void *arg1) {
 }
 /* mkdraft:func_823043D8 end */
 
-extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
+extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 extern Vec2s D_82306AF0;
-s32 func_82304520(s32 arg0, s32 arg1) {
+extern Vec2s D_82306AF4;
+extern u8 D_82306DD4[];
+extern void func_82303D60(Vec2s *arg0, Vec2s *arg1, Vec2s *arg2);
+s32 func_82304520(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     u8 padding[0x14];
     Vec2s sp20;
     s32 temp_v0;
@@ -201,11 +205,11 @@ s32 func_82304520(s32 arg0, s32 arg1) {
     temp_v0 = func_82301428();
     if ((arg0 != 0) && (arg0 == 2) && (*(s16 *)(D_82306DD4 + (temp_v0 * 0x2F0)) != 0)) {
         func_82303D60(&sp20, &D_82306AF0, &D_82306AF4);
-        Vec3f_SetComponentsDuplicate((void *)(arg1 + 0x24),
+        Vec3f_SetComponentsDuplicate( (void *)&arg1->unk_024,
                                       (f32)sp20.x - 320.0f,
                                       240.0f - (f32)sp20.y,
                                       -579.0f);
-        Vec3f_SetComponentsDuplicate((void *)(arg1 + 0x30), 1.1f, 1.1f, 1.1f);
+        Vec3f_SetComponentsDuplicate( (void *)&arg1->unk_030, 1.1f, 1.1f, 1.1f);
     }
     return 0;
 }
@@ -268,7 +272,17 @@ void func_82304608(s32 x, s32 y, void *texture, u8 *colorTop, u8 *colorBottom, s
 }
 
 /* mkdraft:func_823049A8 begin */
-extern void *D_8009491C;
+extern u8 D_82305BC0[];
+extern u8 D_82305BD0[];
+extern u8 D_82305BE8[];
+extern u8 D_82305C08[];
+extern u16 D_82306AEC;
+extern s16 D_82306AFC;
+
+extern s32 func_82301428(void);
+extern s32 func_82303D84(u32);
+extern void func_82304608(s32, s32, void *, u8 *, u8 *, s32);
+extern void func_8003CD84(void);
 
 // PORT: func_8004C990 is declared in port_types.h
 extern void GeoRender_ApplyMaterialState(void);
@@ -317,7 +331,16 @@ s32 func_823049A8(s32 arg0, s32 arg1) {
 /* mkdraft:func_823049A8 end */
 
 /* mkdraft:func_82304C88 begin */
-extern void *D_8009491C;
+extern u8 D_82305BCC[];
+extern u8 D_82305BF4[];
+extern u8 D_82305BD0[];
+extern u8 D_82305C08[];
+extern u8 D_82306DD0[];
+extern u16 D_82306AEC;
+extern s16 D_82306AFC;
+extern s32 func_82301428(void);
+extern s32 func_82303D84(u32);
+extern void func_82304608(s32, s32, void *, u8 *, u8 *, s32);
 
 s32 func_82304C88(s32 arg0, s32 arg1) {
     s32 sp4C;
@@ -459,7 +482,19 @@ s32 func_823052FC(s32 arg0, s32 arg1) {
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(void *, void *);
 // PORT: func_8003F018 is declared in port_types.h
-extern void func_80037E3C(void *, void *, void *); // PORT: void * where the definition takes a pointer
+extern void func_80037E3C(S1_GraphNode* arg0, S1_func_D_86002F34_000_010 arg1, void* arg2); // PORT: as defined in src/38A00.c
+extern void *func_80040E80(void *, void *);
+extern void func_80037E3C(S1_GraphNode* arg0, S1_func_D_86002F34_000_010 arg1, void* arg2); // PORT: as defined in src/38A00.c
+extern u8 D_82305C70[];
+extern u8 D_82305CA4[];
+extern u8 D_82305CD8[];
+extern s16 D_82305BB0[][2];
+extern s16 D_82305BD8[][2];
+extern u8 D_82306980[];
+extern u16 D_82306AEC;
+extern u8 *D_82306AE8;
+extern s32 func_823043D8(s32 arg0, void *arg1); // PORT: as defined in src/fragments/cup_select/fragment19_124E40.c
+extern s32 func_82304520();
 
 extern Rec_823053A8 D_82306B00[4];
 void func_823053A8(void) {

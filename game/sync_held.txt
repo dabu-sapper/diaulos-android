@@ -551,3 +551,97 @@ src/dp_intro.h: struct ProvisionalContext
 
 ## fa626fb3 (decomp PR #2774)
 (none: fragment folder renames only)
+
+## 0f66da4a (decomp PR #2776, geo.h)
+Held functions:
+src/38A00.c: func_8003811C
+src/38A00.c: func_800380B8
+src/39C70.c: Geo_NodeShadow
+src/39C70.c: func_8003C2D8
+src/39C70.c: func_8003BF9C
+src/39C70.c: Geo_NodeAnimatedPart
+src/39C70.c: func_8003B600
+src/39C70.c: func_8003B5AC
+src/39C70.c: func_8003B350
+src/39C70.c: Geo_NodeModelRoot
+src/3D630.c: GeoRender_ApplyMaterialState
+src/3D630.c: GeoRender_SetRenderMode
+src/3FBE0.c: func_8003F54C
+src/3FBE0.c: ModelAnim_SetResourceAnimation
+src/41B60.c: PokeIcon_ApplyResourceLoadResult
+src/43700.c: ModelPreview_RefreshSelection
+src/fragments/area_select/fragment17_1162A0.c: func_822075D0
+src/fragments/area_select/fragment17_1162A0.c: func_822072D0
+src/fragments/area_select/fragment17_1162A0.c: func_82206FBC
+src/fragments/cleffa_game/fragment59_code.c: func_8690B2A8
+src/fragments/cup_select/fragment19_124E40.c: func_823043D8
+src/fragments/eevee_game/fragment61_code.c: func_86B08978
+src/fragments/minigame_shared_library/fragment64_326820.c: func_87F04018
+src/fragments/minigame_shared_library/fragment64_32FE10.c: func_87F0DB3C
+src/fragments/minigame_shared_library/fragment64_32FE10.c: func_87F0DA08
+src/fragments/minigame_shared_library/fragment64_32FE10.c: func_87F0D96C
+src/fragments/model_callback_library/fragment26_15EA30.c: func_8100352C
+src/fragments/model_callback_library/fragment26_15EA30.c: func_810033DC
+src/fragments/model_callback_library/fragment26_15EA30.c: func_810024E0
+src/fragments/model_callback_library/fragment26_15EA30.c: func_810023AC
+src/fragments/model_callback_library/fragment26_15EA30.c: func_81000E54
+src/fragments/model_callback_library/fragment26_162370.c: DisplayList_InitSelectedTextureSegment
+src/fragments/model_callback_library/fragment26_1624E0.c: func_81003DAC
+src/fragments/model_callback_library/fragment26_1624E0.c: DisplayList_SetFlagOutOfRange
+src/fragments/model_callback_library/fragment26_1624E0.c: DisplayList_SetFlagInRange
+src/fragments/model_callback_library/fragment26_162710.c: Particle31_DisplayListCallback
+src/fragments/model_callback_library/fragment26_162710.c: Particle31_DrawAndUpdateSpeciesEffect
+src/fragments/model_callback_library/fragment26_162710.c: Particle31_UpdateSpeciesEffectTrigger
+src/fragments/my_room/fragment13_EEC50.c: Fragment13_DrawClippedTextureRect
+Conflicted functions kept in the port form (build/sync_port_side.txt):
+game/src/3D630.c: 1 (whole from the port: GeoRender_SetMaterialTexture)
+game/src/39C70.c: 13 (whole from the port: GeoRender_FindAnchorPosition, Geo_NodeAnchor, Geo_NodeShadowTexture, func_8003BEF0, func_8003BC48, Geo_NodeClearDepth, Geo_NodeBackground, Geo_NodeReference)
+game/src/3EA20.c: 10 (whole from the port: ModelAnim_IsEventTrackDone, ModelAnim_IsEventTrackNearEnd, ModelAnim_IsEventFrame, ModelAnim_SetEventFrame, ModelAnim_ClearEventTrack, func_8003EC54, ModelAnim_IsFinished, ModelAnim_IsAnimationDone, ModelAnim_SetSpeed, ModelAnim_ClearTransformChannel)
+game/src/3FBE0.c: 14 (whole from the port: SceneObject_SetModelVariant, func_8003F904, PokeIcon_RequestBackgroundForObject, func_8003F864, func_8003F818, func_8003F4F4, func_8003F4E8, func_8003F4DC, ModelAnim_SetEventTrack, func_8003F1DC, func_8003F114, func_8003F03C)
+game/src/38A00.c: 7 (whole from the port: func_80039018, GraphNode_RemoveChild, func_80038F8C, func_800383DC, func_80038390)
+game/src/6E850.c: 4 (whole from the port: func_80070A4C, func_800707D0, ModelRenderer_GetObjectType)
+game/src/fragments/togepi_game/fragment55_code.c: 2 (whole from the port: Stage55_DrawAnimatedResource)
+game/src/fragments/furret_game/fragment50_266A60.c: 2
+game/src/fragments/donphan_game/fragment52_27E4E0.c: 1
+game/src/fragments/donphan_game/fragment52_2871C0.c: 1
+game/src/fragments/demo_scenes/fragment67_344D70.c: 1
+game/src/fragments/debug_model_viewer/fragment69_code.c: 1
+game/src/fragments/delibird_game/fragment60_code.c: 19 (whole from the port: func_86A01EF0, func_86A0167C)
+game/src/fragments/cup_select/fragment19_124E40.c: 2 (whole from the port: func_82304C88, func_823049A8)
+game/src/fragments/scyther_game/fragment53_code.c: 1 (whole from the port: func_86503B98)
+game/src/fragments/scyther_game/fragment53_28E360.c: 3 (whole from the port: Fragment53_InitActorModels)
+game/src/fragments/golbat_game/fragment49_code.c: 1
+game/src/fragments/trade_machine/fragment34_1C1BC0.c: 1 (whole from the port: func_885045B0)
+game/src/fragments/model_callback_library/fragment26_164280.c: 1
+game/src/fragments/model_callback_library/fragment26_15EA30.c: 1 (whole from the port: func_81003768)
+game/src/fragments/model_callback_library/fragment26_162710.c: 1
+game/src/fragments/model_callback_library/fragment26_162370.c: 1
+game/src/fragments/cleffa_game/fragment59_code.c: 15 (whole from the port: func_86909FAC, func_8690941C, func_869054D4, func_86901AA8, func_8690073C)
+game/src/fragments/my_room/fragment13_EEC50.c: 1
+game/src/fragments/debug_ogawanoyu/fragment75_code.c: 1
+game/src/fragments/gym_leader_castle_clear/fragment1_code.c: 2 (whole from the port: func_83500124)
+game/src/fragments/eevee_game/fragment61_code.c: 25 (whole from the port: ModelAnim_SetSpeed, func_86B01A94, func_86B00A3C)
+game/src/fragments/chansey_game/fragment56_code.c: 23 (whole from the port: Fragment56_RunSceneLoop, func_8680649C, Fragment56_InitModelGroups, func_86804C5C, func_86802740, func_86801E8C)
+game/src/fragments/pichu_game/fragment54_code.c: 8 (whole from the port: func_866049D4, func_86602828, func_86601A04)
+game/src/43700.c: 1
+game/src/41B60.c: 20 (whole from the port: func_800429D8, func_800429A0, func_80042968, PokeIcon_WaitBackgroundLoad, func_800428F8, func_800428A8, func_80042858, func_80042808, func_800427B8, func_8004239C, func_800422B4, func_800421E0, func_80041FD0)
+Whole files kept in the port form (their code reads N64-sized lifted display-object storage such as D_86510010, or mixes the two forms); only their camera callbacks take the decomp form:
+game/src/fragments/chansey_game/fragment56_code.c
+game/src/fragments/cleffa_game/fragment59_code.c
+game/src/fragments/debug_model_viewer/fragment69_code.c
+game/src/fragments/debug_ogawanoyu/fragment75_code.c
+game/src/fragments/delibird_game/fragment60_code.c
+game/src/fragments/demo_scenes/fragment67_344D70.c
+game/src/fragments/donphan_game/fragment52_27E4E0.c
+game/src/fragments/donphan_game/fragment52_2871C0.c
+game/src/fragments/eevee_game/fragment61_code.c
+game/src/fragments/furret_game/fragment50_266A60.c
+game/src/fragments/golbat_game/fragment49_code.c
+game/src/fragments/gym_leader_castle_clear/fragment1_code.c
+game/src/fragments/my_room/fragment13_EEC50.c
+game/src/fragments/pichu_game/fragment54_code.c
+game/src/fragments/scyther_game/fragment53_28E360.c
+game/src/fragments/togepi_game/fragment55_code.c
+game/src/fragments/trade_machine/fragment34_1C1BC0.c
+game/src/fragments/scyther_game/fragment53_code.c
+game/src/fragments/move_relearner_scene/fragment57_code.c

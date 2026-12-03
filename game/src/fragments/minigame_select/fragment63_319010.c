@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h"
 #include "color_adjustment.h"
 #include "fragment63.h"
 #include "dp_intro.h"
@@ -56,19 +57,21 @@ void func_87E15874(f32 *arg0, f32 *arg1, f32 *arg2) {
 }
 
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
 // PORT: func_8004C990 is declared in port_types.h
+// PORT: func_8004C990 is declared in port_types.h
+extern u8 *func_8004CA60(u8 *);
+extern void GeoRender_ApplyMaterialState(void);
 void func_87E15920(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCFC38);
         gSPSegment(D_800D0510++, 0xF,
                    func_8004CA60((u8 *)func_8004C990(
-                       0x1B2, *(s32 *)(context + 0x3C) + 2)));
+                       0x1B2, ((s32)context->unk_03C.rgba) + 2)));
         gSPDisplayList(D_800D0510++, *(void **)((u8 *)temp_v0 + 0x108));
         GeoRender_ApplyMaterialState();
     }
@@ -97,7 +100,7 @@ void func_87E15A78(void *arg0) {
 
 extern void func_80035A10(f32 *);
 extern void Vec3f_CrossProduct(f32 *, f32 *, f32 *);
-extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
+extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 extern f32 D_87E1B344[][3];
 void func_87E15AD0(f32 *arg0) {
     s32 stride; // FAKE: a variable stride keeps the three element addresses as i * 6 products
@@ -350,7 +353,7 @@ void func_87E16894(void *arg0) {
     }
 }
 
-extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
+extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 extern void func_80035A10(f32 *);
 extern void Vec3f_CrossProduct(f32 *, f32 *, f32 *);
 void func_87E16AA4(void *arg0) {
@@ -369,7 +372,7 @@ void func_87E16AA4(void *arg0) {
     func_87E1643C(arg0, v0, v1, v2);
 }
 
-extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
+extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 // The file declares D_800CE060 as u8[] further down (line ~544), so a typed
 // `extern ControllerState D_800CE060[4]` is a hard conflicting-types error at
 // that later declaration. The array-pointer cast below keeps the declaration
@@ -542,7 +545,7 @@ s32 func_87E1733C(u8 *arg0) {
 }
 
 /* mkdraft:func_87E17484 begin */
-extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
+extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 f32 sqrtf(f32);
 
 
@@ -578,14 +581,16 @@ s32 func_87E176A0(s32 arg0, s32 arg1) {
 }
 
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
 // PORT: func_8004C990 is declared in port_types.h
+// PORT: func_8004C990 is declared in port_types.h
+extern u8 *func_8004CA60(u8 *);
+extern void GeoRender_ApplyMaterialState(void);
 void func_87E176FC(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCFC38);
         gSPSegment(D_800D0510++, 0xF,

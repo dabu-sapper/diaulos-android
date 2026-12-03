@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h" // PORT: the render globals
 #include "fragment61.h"
 #include "44E70.h"
 #include "dp_intro.h"
@@ -47,32 +48,30 @@ s32 func_86B00020(s32 arg0, void *camera) {
 }
 
 extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
-extern s32 D_80094908;
-s32 func_86B000F0(s32 arg0, void *arg1) {
+s32 func_86B000F0(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
 
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &sp28, &sp26, &sp24);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(sp26 + 0x2000);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(sp24 - 0x2000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        arg1->pitch = (s16)(sp26 + 0x2000);
+        arg1->yaw = (s16)(sp24 - 0x2000);
     }
     return 0;
 }
 
 extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
-extern s32 D_80094908;
-s32 func_86B00158(s32 arg0, void *arg1) {
+s32 func_86B00158(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &sp28, &sp26, &sp24);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(-0x2000 - sp26);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(sp24 + 0x6000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        arg1->pitch = (s16)(-0x2000 - sp26);
+        arg1->yaw = (s16)(sp24 + 0x6000);
     }
     return 0;
 }
@@ -3631,7 +3630,7 @@ void D_86B0B600(void) {
 }
 
 extern void func_80037E3C(u8 *, void *, void *); // PORT: void * where the definition takes a pointer
-extern s32 func_86B0355C(s32, u8 *);
+extern s32 func_86B0355C(s32 arg0, u8 *arg1); // PORT: as defined in src/fragments/eevee_game/fragment61_code.c
 extern void D_86B0B600();
 extern s32 D_86B0E7F0;
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
@@ -3746,7 +3745,6 @@ void func_86B0B9A0(void) {
     }
 }
 
-extern u8 *D_8009491C;
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 * func_8004CA60(u8 *);
 extern Gfx * D_800D0510;

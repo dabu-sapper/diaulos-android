@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h" // PORT: the render globals
 #include "fragment34.h"
 #include "44E70.h"
 #include "47580.h"
@@ -41,7 +42,6 @@ struct TextureRenderHeader;
 // only the pipe sync and env color before GeoRender_ApplyMaterialState.
 s32 func_885045B0(s32 mode, void *arg1) {
     extern Gfx *D_800D0510;
-    extern void *D_8009491C;
     s32 index;
 
     if (mode == 5) {

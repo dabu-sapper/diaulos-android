@@ -19,6 +19,7 @@
 #include "35D60.h"
 #include "47580.h"
 #include "4420.h"
+#include "geo.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 StageFade_StartFromOpaque(s32);
@@ -45,7 +46,7 @@ void func_82400578(u8 *arg0, s32 arg1) {}
 
 //!bug: declared to return s32 but has no return statement; the caller gets
 // whatever $v0 holds.
-s32 func_82400584(s32 arg0, u8 *arg1) {
+s32 func_82400584(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     f32 value;
 
     if (arg0 == 2) {
@@ -54,10 +55,10 @@ s32 func_82400584(s32 arg0, u8 *arg1) {
         } else {
             value = 0.0f;
         }
-        *(f32 *)(arg1 + 0x30) = value;
-        *(f32 *)(arg1 + 0x34) = value;
-        *(f32 *)(arg1 + 0x38) = value;
-        arg1[0x1D] = D_824090A0[0x53];
+        arg1->unk_030.x = value;
+        arg1->unk_030.y = value;
+        arg1->unk_030.z = value;
+        arg1->materialAlpha = D_824090A0[0x53];
     }
 }
 

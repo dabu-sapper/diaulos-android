@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h" // PORT: the render globals
 #include "controller.h"
 #include "color_adjustment.h"
 #include "fragment57.h"
@@ -498,7 +499,6 @@ s32 func_83300CB0(s32 arg0, u8 *arg1) {
 
 
 /* mkdraft:func_833015C8 begin */
-extern void *D_80094908;
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
@@ -539,7 +539,7 @@ s32 func_833015C8(s32 arg0, u8 *arg1) {
         if (*(s32 *)((u8 *)&D_8330A2B0 + 0x10) > 0 && *(s32 *)((u8 *)&D_8330A2B0 + 0x10) < 4) {
             mode_flag = 0;
         }
-        func_80037120((u8 *)D_80094908 + 0xB4, (u8 *)D_80094908 + 0xA8, &distance, &angleX, &angleY);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &distance, &angleX, &angleY);
         *(s16 *)(dst + 0x1C) = (*(s16 *)((u8 *)&D_8330A2B0 + 0xF4) + angleX) + 0x2000;
         *(s16 *)(dst + 0x1E) = angleY - ((*(s16 *)((u8 *)&D_8330A2B0 + 0xF6) + 0x2000) * mode_flag);
     }
@@ -548,7 +548,6 @@ s32 func_833015C8(s32 arg0, u8 *arg1) {
 /* mkdraft:func_833015C8 end */
 
 /* mkdraft:func_8330173C begin */
-extern void *D_80094908;
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
@@ -589,7 +588,7 @@ s32 func_8330173C(s32 arg0, u8 *arg1) {
         if (*(s32 *)((u8 *)&D_8330A2B0 + 0x10) > 0 && *(s32 *)((u8 *)&D_8330A2B0 + 0x10) < 4) {
             mode_flag = 0;
         }
-        func_80037120((u8 *)D_80094908 + 0xB4, (u8 *)D_80094908 + 0xA8, &distance, &angleX, &angleY);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &distance, &angleX, &angleY);
         *(s16 *)(dst + 0x1C) = -0x2000 - (u32)(*(s16 *)((u8 *)&D_8330A2B0 + 0x108) + angleX);
         *(s16 *)(dst + 0x1E) = (*(s16 *)((u8 *)&D_8330A2B0 + 0x10A) + 0x6000) * mode_flag + angleY;
     }

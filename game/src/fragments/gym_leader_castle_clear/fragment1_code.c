@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h" // PORT: the render globals
 #include "fragment1.h"
 #include "44E70.h"
 #include "7A50.h"
@@ -50,31 +51,29 @@ s32 func_83500124(s32 arg0, s32 arg1) {
     return 0;
 }
 extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
-extern s32 D_80094908;
-s32 func_83500198(s32 arg0, void *arg1) {
+s32 func_83500198(s32 arg0, SceneDirectionalLight *arg1) {
     s32 pad;
     s32 v28;
     s16 v26;
     s16 v24;
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &v28, &v26, &v24);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(v26 + 0x2000);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(v24 - 0x2000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &v28, &v26, &v24);
+        arg1->pitch = (s16)(v26 + 0x2000);
+        arg1->yaw = (s16)(v24 - 0x2000);
     }
     return 0;
 }
 
 extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
-extern s32 D_80094908;
-s32 func_83500200(s32 arg0, void *arg1) {
+s32 func_83500200(s32 arg0, SceneDirectionalLight *arg1) {
     s32 pad;
     s32 v28;
     s16 v26;
     s16 v24;
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &v28, &v26, &v24);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(-0x2000 - v26);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(v24 + 0x6000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &v28, &v26, &v24);
+        arg1->pitch = (s16)(-0x2000 - v26);
+        arg1->yaw = (s16)(v24 + 0x6000);
     }
     return 0;
 }

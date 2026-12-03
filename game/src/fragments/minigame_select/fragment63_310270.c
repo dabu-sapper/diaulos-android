@@ -8,6 +8,7 @@
 #include "3A00.h"
 #include "40600.h"
 #include "4CC20.h"
+#include "geo.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_8003F114(u8*, s16, s16, void*);
@@ -48,14 +49,14 @@ void func_87E0C93C(void) {
 }
 
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
+extern void GeoRender_ApplyMaterialState();
 void func_87E0C974(s32 arg0, s32 arg1) {
     void *context;
 
     if (arg0 == 5) {
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
-        context = *(void **)((u8 *)D_8009491C + 0x14);
+        context = D_8009491C->unk_000.unk_14;
         gSPSegment(D_800D0510++, 0xF,
                    *(void **)((u8 *)*(void **)((u8 *)context + 4) + 8));
         gSPDisplayList(D_800D0510++, *(void **)context);

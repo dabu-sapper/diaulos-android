@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h"
 #include "controller.h"
 #include "fragment67.h"
 #include "44E70.h"

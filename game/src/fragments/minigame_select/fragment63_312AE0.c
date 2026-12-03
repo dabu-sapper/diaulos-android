@@ -11,6 +11,7 @@
 #include "40600.h"
 #include "3280.h"
 #include "4CC20.h"
+#include "geo.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void* GeoNode_CreateContainer(void*, void*);
@@ -188,16 +189,15 @@ void func_87E0F33C(void) {
 }
 /* mkdraft:func_87E0F33C end */
 
-extern void *D_8009491C;
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
 void func_87E0F664(s32 arg0, s32 arg1) {
     void *temp_v0;
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
 
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFCFFFFFF, 0xFFFCF238);
         gSPSegment(D_800D0510++, 0xF,
@@ -646,6 +646,13 @@ void func_87E1078C(void) {
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
+// PORT: func_8004C990 is declared in port_types.h
+extern s32 D_87E1AA4C;
+extern u8 D_87E1EBA0;
+extern s32 main_pool_get_available(void);
+extern void *MainPool_AllocState(s32 arg0, s32 arg1); // PORT: as defined in src/3A00.c
+extern void MainPool_FinalizeAllocation(void *arg0); // PORT: as defined in src/3A00.c
+extern void *process_geo_layout(S1_MemoryBlock *, void *);
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_87F08DF8(void *, f32, f32, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
@@ -1194,7 +1201,7 @@ void func_87E11CC0(void) {
 
 
 void func_87E11D00(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
     u8 *model;
     s32 index;
@@ -1204,13 +1211,13 @@ void func_87E11D00(s32 arg0, s32 arg1) {
     }
 
 
-    context = (u8 *)D_8009491C;
-    temp_v0 = *(void **)(context + 0x14);
+    context = D_8009491C;
+    temp_v0 = context->unk_000.unk_14;
     model = *(u8 **)((u8 *)temp_v0 + 0x90);
 
     gDPPipeSync(D_800D0510++);
     gDPSetCombine(D_800D0510++, 0xFCFFD3FF, 0xFFFCFE38);
-    gDPSetEnvColor(D_800D0510++, 0, 0, 0, context[0x1D]);
+    gDPSetEnvColor(D_800D0510++, 0, 0, 0, context->materialAlpha);
     index = *(u32 *)((u8 *)temp_v0 + 0x8C) % 7;
     gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)func_8004C990(352, D_87E1AB14[index])));
     gSPDisplayList(D_800D0510++, *(void **)(model + 0x14));

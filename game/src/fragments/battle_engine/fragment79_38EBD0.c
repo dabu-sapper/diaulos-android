@@ -5,10 +5,10 @@
 #include "3280.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void ModelAnim_SetFrame(u8*, s16);
+void ModelAnim_SetFrame(u8 *arg0, s16 value); // PORT: as defined in src/3EA20.c
 s32 func_8411E1F8(s32);
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
-s32 SceneObject_SetModelVariant(u8*, s32, u16);
+s32 SceneObject_SetModelVariant(u8 *object, s32 kind, u16 value); // PORT: as defined in src/3FBE0.c
 
 
 
@@ -39,7 +39,7 @@ void func_8411F340(u8 *arg0, void *arg1) {
 
 extern s32 D_84191208;
 extern u8 *D_84193DD0;
-extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
+extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 // PORT: func_8003F1DC is declared in port_types.h
 void func_8411F400(s32 arg0, u8 *arg1) {
     u8 *node;
@@ -65,7 +65,7 @@ void func_8411F400(s32 arg0, u8 *arg1) {
     Vec3f_SetComponentsDuplicate((f32 *)(node + 0x24), 0.0f, 0.0f, 0.0f);
 }
 
-extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
+extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 extern void Camera_ComputeEyeFromAngles(void *, void *, s32, s32, s32);
 void func_8411F4F4(u8 *arg0, u8 *arg1) {
     Vec3f_SetComponentsDuplicate((f32 *)(arg0 + 0xB4), *(f32 *)(*(u8 **)(arg1 + 0x668) + 8), *(f32 *)(*(u8 **)(arg1 + 0x668) + 0xC), 0.0f);

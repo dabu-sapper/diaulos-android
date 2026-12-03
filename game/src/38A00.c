@@ -1,5 +1,4 @@
 #include "229E0.h"
-#include "38A00.h"
 
 
 void GeoNode_Init(S1_GraphNode* arg0, u8 arg1) {
@@ -174,23 +173,21 @@ void *GeoNode_CreateLight(S1_MainPoolState *pool, void *storage, s16 pitch, s16 
     return light;
 }
 
-// PORT: typed through SceneDirectionalLight (were its N64 offsets 0x20 and 0x28..0x2B)
-void func_80038390(void *arg0, S1_Vec3s *arg1, u8 arg2, u8 arg3, u8 arg4) {
-    SceneDirectionalLight *light = arg0;
-    if (light != NULL) {
-        light->direction = *arg1;
-        light->red = arg2;
-        light->green = arg3;
-        light->blue = arg4;
-        light->overrideDirection = 1;
+void func_80038390(SceneDirectionalLight *arg0, S1_Vec3s *arg1, u8 arg2, u8 arg3, u8 arg4) {
+    if (arg0 != NULL) {
+        arg0->direction = *arg1;
+        arg0->red = arg2;
+        arg0->green = arg3;
+        arg0->blue = arg4;
+        arg0->overrideDirection = 1;
     }
 }
 
-void func_800383DC(void *arg0, s16 arg1, s16 arg2) {
+void func_800383DC(SceneDirectionalLight *arg0, s16 arg1, s16 arg2) {
     if (arg0 != NULL) {
-        (*(s16 *)((u8 *)(arg0) + (0x1C))) = arg1;
-        (*(s16 *)((u8 *)(arg0) + (0x1E))) = arg2;
-        (*(s8 *)((u8 *)(arg0) + (0x2B))) = 0;
+        arg0->pitch = arg1;
+        arg0->yaw = arg2;
+        arg0->overrideDirection = 0;
     }
 }
 
@@ -509,14 +506,14 @@ void GeoCamera_SetPerspective(S1_unk_D_86002F34_00C* arg0, f32 arg1, f32 arg2, f
     arg0->unk_24.scale = 1.0f;
 }
 
-void func_80038E14(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7) {
+void func_80038E14(S1_unk_D_86002F34_00C *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7) {
     f32 inv = (f32)(-1.0 / sqrtf((arg4 - arg1) * (arg4 - arg1) + (arg6 - arg3) * (arg6 - arg3)));
     f32 sx = (arg4 - arg1) * inv;
     f32 sz = (arg6 - arg3) * inv;
-    u8 *ptr = (u8 *)arg0 + 0x60;
-    Vec3f_SetComponentsDuplicate((void *)((u8 *)arg0 + 0xA8), arg1, arg2, arg3);
-    Vec3f_SetComponentsDuplicate((void *)(ptr + 0x54), arg4, arg5, arg6);
-    Vec3f_SetComponentsDuplicate((void *)(ptr + 0x60), D_80087E50[arg7 >> 4] * sz, D_80088E50[arg7 >> 4], -D_80087E50[arg7 >> 4] * sx);
+    S1_unk_D_86002F34_00C_060 *ptr = &arg0->unk_60;
+    Vec3f_SetComponentsDuplicate(&arg0->unk_60.eye, arg1, arg2, arg3);
+    Vec3f_SetComponentsDuplicate(&ptr->at, arg4, arg5, arg6);
+    Vec3f_SetComponentsDuplicate(&ptr->up, D_80087E50[arg7 >> 4] * sz, D_80088E50[arg7 >> 4], -D_80087E50[arg7 >> 4] * sx);
 }
 
 void GeoCamera_SetBackground(S1_unk_D_86002F34_00C* arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) {
@@ -538,48 +535,40 @@ void GeoCamera_SetBackground(S1_unk_D_86002F34_00C* arg0, s16 arg1, s16 arg2, u8
     }
 }
 
-// PORT: the graph node fields (were void * at their N64 offsets 4, 8 and 0xC)
-void func_80038F8C(void *arg0, void *arg1) {
-    S1_GraphNode *parent = arg0;
-    S1_GraphNode *child = arg1;
-    S1_GraphNode *first;
-    S1_GraphNode *last;
+void func_80038F8C(S1_GraphNode *arg0, S1_GraphNode *arg1) {
+    S1_GraphNode *temp_v0;
+    S1_GraphNode *temp_v1;
 
-    if ((parent != NULL) && (child != NULL)) {
-        first = (S1_GraphNode *)parent->unk_0C;
-        if (first == NULL) {
-            parent->unk_0C = (void *)child;
-            child->unk_04 = child;
-            child->unk_08 = child;
+    if ((arg0 != NULL) && (arg1 != NULL)) {
+        temp_v0 = arg0->unk_0C;
+        if (temp_v0 == NULL) {
+            arg0->unk_0C = arg1;
+            arg1->unk_04 = arg1;
+            arg1->unk_08 = arg1;
             return;
         }
-        last = first->unk_04;
-        child->unk_08 = first;
-        child->unk_04 = last;
-        first->unk_04 = child;
-        last->unk_08 = child;
+        temp_v1 = temp_v0->unk_04;
+        arg1->unk_08 = temp_v0;
+        arg1->unk_04 = temp_v1;
+        temp_v0->unk_04 = arg1;
+        temp_v1->unk_08 = arg1;
     }
 }
 
-// PORT: S1_GraphNode (the decomp's views GraphNodeLink and GraphNode38FD4 put the fields at their N64 offsets)
-void GraphNode_RemoveChild(GraphNode38FD4 *rootArg, GraphNodeLink *nodeArg) {
-    S1_GraphNode *root = (S1_GraphNode *)rootArg;
-    S1_GraphNode *node = (S1_GraphNode *)nodeArg;
-
+void GraphNode_RemoveChild(S1_GraphNode *root, S1_GraphNode *node) {
     node->unk_04->unk_08 = node->unk_08;
     node->unk_08->unk_04 = node->unk_04;
-    if (node == (S1_GraphNode *)root->unk_0C) {
+    if (node == root->unk_0C) {
         if (node == node->unk_08) {
             root->unk_0C = NULL;
         } else {
-            root->unk_0C = (void *)node->unk_08;
+            root->unk_0C = node->unk_08;
         }
     }
 }
 
-// PORT: S1_GraphNode (the view unk_func_80039018 puts the fields at their N64 offsets)
-unk_func_80039018 *func_80039018(unk_func_80039018 *arg0, s32 arg1) {
-    S1_GraphNode *var_v1 = (S1_GraphNode *)((S1_GraphNode *)arg0)->unk_0C;
+S1_GraphNode *func_80039018(S1_GraphNode *arg0, s32 arg1) {
+    S1_GraphNode *var_v1 = arg0->unk_0C;
     s32 var_v0;
 
     if (var_v1 != NULL) {
@@ -587,6 +576,6 @@ unk_func_80039018 *func_80039018(unk_func_80039018 *arg0, s32 arg1) {
             var_v1 = var_v1->unk_08;
         }
     }
-    return (unk_func_80039018 *)var_v1;
+    return var_v1;
 }
 

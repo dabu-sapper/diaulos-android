@@ -99,7 +99,7 @@ extern SchedState gSched;
 
 
 /* game/src/78D0.c: the frame's display list buffers */
-Gfx *Gfx_AllocDisplayList(s32 size);
+Gfx *Gfx_AllocDisplayList(s32 arg0); // PORT: as defined in src/78D0.c
 void Gfx_GetDisplayListRange(void **start, s32 *size);
 
 s32 func_8004D150(s32 x, s32 y, void *texture, s32 align, s32 flags, s32 arg5);

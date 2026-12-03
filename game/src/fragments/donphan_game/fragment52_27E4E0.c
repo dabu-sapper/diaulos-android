@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h" // PORT: the render globals
 #include "fragment52.h"
 #include "8470.h"
 #include "3FBE0.h"
@@ -189,7 +190,6 @@ void func_864002CC(void) {
 extern void *func_8004CA60(void *);
 extern void GeoRender_ApplyMaterialState(void);
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
 /* Draws one HUD-style quad: picks a palette entry from D_86409718 and a colour from the
  * object's flags at 0xC, fades it out by the rounded 10Hz frame count, then queues
  * pipe-sync / env-colour / segment / display-list into D_800D0510 and flushes. */
@@ -239,10 +239,9 @@ void func_864004B4(s32 arg0, s32 arg1) {
 }
 
 extern void func_87F05FB0(f32 out[4][4], f32 basis[4][4], f32 *pos, u16 *angles, void *arg4);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_328C20.c
-extern s32 D_80094908;
-void func_864007B8(s32 arg0, s32 arg1) {
+void func_864007B8(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     if (arg0 == 2) {
-        func_87F05FB0(arg1 + 0x60, D_80094908 + 0x64, arg1 + 0x24, arg1 + 0x1E, arg1 + 0x30);
+        func_87F05FB0(&arg1->unk_060, D_80094908->unk_60.mtxf.mf, &arg1->unk_024, &arg1->unk_01E, &arg1->unk_030);
     }
 }
 

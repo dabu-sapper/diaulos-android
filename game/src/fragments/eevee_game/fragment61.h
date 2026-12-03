@@ -2,6 +2,7 @@
 #define _FRAGMENT61_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef struct {
     u8 unk_00[0x14];
@@ -49,8 +50,8 @@ typedef struct {
 
 /* Function prototypes */
 s32 func_86B00020(s32 arg0, void *camera);
-s32 func_86B000F0(s32 arg0, void *arg1);
-s32 func_86B00158(s32 arg0, void *arg1);
+s32 func_86B000F0(s32 arg0, SceneDirectionalLight *arg1);
+s32 func_86B00158(s32 arg0, SceneDirectionalLight *arg1);
 s32 func_86B001C4(s32 arg0, s32 arg1);
 void func_86B007D0(void);
 void func_86B00994(void);
@@ -100,9 +101,9 @@ void func_86B0BB24(s32 arg0);
 
 
 void func_86B01720(s32 arg0);
-s32 func_86B023FC(s32 arg0, u8 *arg1);
+s32 func_86B023FC(s32 arg0, u8 *arg1); // PORT: as defined in src/fragments/eevee_game/fragment61_code.c
 s32 func_86B03228(s32 arg0, s32 arg1);
-s32 func_86B0355C(s32 arg0, u8 *arg1);
+s32 func_86B0355C(s32 arg0, u8 *arg1); // PORT: as defined in src/fragments/eevee_game/fragment61_code.c
 void func_86B04500(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_86B04970(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, f32 arg6);
 void func_86B052BC(s32 arg0);
@@ -125,8 +126,8 @@ extern u8 D_86B0E9A0;
 extern u8 D_86B0EE60;
 extern u8 D_86B12AD0;
 extern u8 D_86B13A68;
-extern u8 D_86B16DA0[];
-extern u8 D_86B17340[];
+extern u8 D_86B16DA0[]; // PORT: N64-sized lifted storage, read as bytes by the port's fragment61_code.c (decomp: S1_unk_D_86002F58_004_000[])
+extern u8 D_86B17340[]; // PORT: as D_86B16DA0
 extern u8 D_86B17F30;
 extern u8 *D_86B181C0;
 

@@ -109,7 +109,7 @@ void func_841049B4(u8* arg0) {
 s32 BattleAnim_IsModelAnimComplete(u8 *arg0) { s32 result = 0; if (*(s32 *)(arg0 + 0x48) == 0) { result = 1; } return result; }
 
 extern u8 D_8418C958[];
-extern s32 GeoRender_FindAnchorPosition();
+extern S1_Vec3f *GeoRender_FindAnchorPosition(u8 *object, s16 id, S1_Vec3f *out); // PORT: as defined in src/39C70.c
 extern void func_8411DCCC(u8 *arg0, f32 *arg1);
 extern s32 func_8411E1D4(s32 arg0);
 extern s32 func_8411E1F8(u8 *arg0);

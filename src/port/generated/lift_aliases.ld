@@ -2,6 +2,8 @@
    inside a lifted symbol at the given host offset). Passed to the linker as an implicit script. */
 func_80006F70 = Gfx_SetScissorRect;
 func_800355E4 = Audio_RequestIfChanged;
+func_8003CD84 = GeoRender_ApplyMaterialState;
+func_80040E80 = process_geo_layout;
 sinf = __sinf;
 bzero = _bzero;
 func_80077DC0 = guPerspective;

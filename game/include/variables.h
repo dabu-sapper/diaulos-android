@@ -4252,7 +4252,6 @@ extern u8 D_882346BC;
 extern s16 D_882346C8;
 extern u16 D_882346CA;
 extern u8* D_882346D0[];
-extern void* D_882346F8;
 extern void* D_88234710;
 extern s32 D_88234714;
 extern s32 D_88234718;

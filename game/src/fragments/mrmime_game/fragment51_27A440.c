@@ -8,7 +8,7 @@
 extern u8 *D_87F119DC;
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-extern s32 ModelAnim_SetAnimation(void *, s32);
+extern s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation); // PORT: as defined in src/3FBE0.c
 extern u8 * D_863075D8;
 void func_86304620(void) {
     if (*(s32 *)D_863075D8 == 2) {
@@ -31,7 +31,7 @@ extern u8 *D_863075D8;
 extern void *func_87F025B8(u8 *, void (*)());
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-extern s32 ModelAnim_SetAnimation(void *, s32);
+extern s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation); // PORT: as defined in src/3FBE0.c
 extern s32 func_87F06430(void *, s32);
 
 

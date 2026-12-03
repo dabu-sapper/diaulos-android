@@ -1,5 +1,4 @@
 #include "global.h"
-#include "fragment17.h"
 #include "44E70.h"
 #include "47580.h"
 #include "4EE50.h"
@@ -13,8 +12,8 @@
 #include "3280.h"
 #include "4CC20.h"
 #include "7A50.h"
-extern void _bzero(u8 *, size_t);
-
+#include "geo.h"
+#include "fragment17.h"
 
 // Legacy D_8220EC40..D_8220EC4A views address this same loader-cleared state.
 static F17FadeRenderState sFadeState;
@@ -34,7 +33,7 @@ typedef struct F17TransitionRecord {
     s16 unk_1E;
 } F17TransitionRecord;
 extern s16 D_822106CC, D_822106CE;
-extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
+extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 /* mkdraft:Fragment17_InitFadeState begin */
 // PORT: func_8004D690 is declared in port_types.h
@@ -171,14 +170,14 @@ void func_82206BA4(s32 x, s32 y, s32 width, s32 remaining_height, u8 *image,
 
 extern f32 D_80087E50[];
 
-s32 func_82206EB8(s32 mode, void *node) {
-    s32 index = *(s32 *)((u8 *)node + 20);
+s32 func_82206EB8(s32 mode, S1_unk_D_86002F58_004_000 *node) {
+    s32 index = ((s32)node->unk_000.unk_14);
     f32 amplitude;
 
     switch (mode) {
     case 0: {
         s16 *entry = (s16 *)((u8 *)D_8220DA6C + (index << 2));
-        Vec3f_SetComponentsDuplicate((f32 *)((u8 *)node + 36),
+        Vec3f_SetComponentsDuplicate( (f32 *)&node->unk_024,
             (f32)entry[0] - 320.0f, 240.0f - (f32)entry[1], -579.0f);
         break;
     }
@@ -193,7 +192,7 @@ s32 func_82206EB8(s32 mode, void *node) {
             amplitude = 2048.0f;
             break;
         }
-        *(s16 *)((u8 *)node + 34) = amplitude * D_80087E50[((u16)D_8220DA40) >> 4];
+        node->unk_01E.z = amplitude * D_80087E50[((u16)D_8220DA40) >> 4];
         break;
     }
     return 0;
@@ -265,29 +264,31 @@ s32 func_82206FBC(s32 mode, void *node)
   return 0;
 }
 
-s32 func_822071E8(s32 arg0, void *arg1)
+extern u8 D_8220DAB8[];
+extern s16 D_8220DA94;
+s32 func_822071E8(s32 arg0, S1_unk_D_86002F58_004_000 *arg1)
 {
   s32 temp_v1;
   u16 angle;
   s32 index;
-  temp_v1 = *((s32 *) (((u8 *) arg1) + 0x14));
+  temp_v1 = ((s32)arg1->unk_000.unk_14);
   switch (arg0)
   {
     case 0:
     {
       s16 *entry;
       entry = (s16 *) (((u8 *) D_8220DAB8) + (temp_v1 << 2));
-      Vec3f_SetComponentsDuplicate((f32 *) (((u8 *) arg1) + 0x24), ((f32) entry[0]) - 320.0f, 240.0f - ((f32) entry[1]), -579.0f);
+      Vec3f_SetComponentsDuplicate( (f32 *)&arg1->unk_024, ((f32) entry[0]) - 320.0f, 240.0f - ((f32) entry[1]), -579.0f);
       break;
     }
 
     case 2:
       angle = D_8220DA94;
       ;
-      *((s16 *) (((u8 *) arg1) + 0x22)) = (s16) (D_80087E50[((u16) D_8220DA94) >> 4] * 6144.0f);
+      arg1->unk_01E.z = (s16) (D_80087E50[((u16) D_8220DA94) >> 4] * 6144.0f);
       if (temp_v1 >= 2)
     {
-      *((s16 *) (((u8 *) arg1) + 0x22)) = -(*((s16 *) (((u8 *) arg1) + 0x22)));
+      arg1->unk_01E.z = -(arg1->unk_01E.z);
     }
       break;
 
@@ -327,14 +328,14 @@ s32 func_822072D0(s32 mode, void *node) {
 }
 
 
-s32 func_82207414(s32 mode, void *node) {
-    s32 index = *(s32 *)((u8 *)node + 20);
+s32 func_82207414(s32 mode, S1_unk_D_86002F58_004_000 *node) {
+    s32 index = ((s32)node->unk_000.unk_14);
     s16 offset;
 
     switch (mode) {
     case 0: {
         s16 *entry = (s16 *)((u8 *)D_8220DAFC + (index << 2));
-        Vec3f_SetComponentsDuplicate((f32 *)((u8 *)node + 36),
+        Vec3f_SetComponentsDuplicate( (f32 *)&node->unk_024,
             (f32)entry[0] - 320.0f, 240.0f - (f32)entry[1], -579.0f);
         break;
     }
@@ -346,14 +347,14 @@ s32 func_82207414(s32 mode, void *node) {
             if (index >= 2) {
                 offset = -offset;
             }
-            *(f32 *)((u8 *)node + 36) =
+            node->unk_024.x =
                 (*(s16 *)((u8 *)D_8220DAFC + index * 4) + offset) - 320.0f;
             break;
         case 1:
         case 3:
-            *(s16 *)((u8 *)node + 34) = D_80087E50[((u16)D_8220DAD8) >> 4] * 6144.0f;
+            node->unk_01E.z = D_80087E50[((u16)D_8220DAD8) >> 4] * 6144.0f;
             if (index >= 2) {
-                *(s16 *)((u8 *)node + 34) = -*(s16 *)((u8 *)node + 34);
+                node->unk_01E.z = -node->unk_01E.z;
             }
             break;
         }
@@ -397,7 +398,7 @@ struct S1_MemoryBlock;
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 // PORT: func_8003F018 is declared in port_types.h
 
-extern void func_80037E3C(void *, Fragment17NodeCallback, void *); // PORT: called undeclared by the decomp (IDO declares it implicitly)
+extern void func_80037E3C(S1_GraphNode* arg0, S1_func_D_86002F34_000_010 arg1, void* arg2); // PORT: as defined in src/38A00.c
 void func_82207714(s32 arg0) {
     struct S1_MemoryBlock *pool;
     Fragment17TextureRecord *record;

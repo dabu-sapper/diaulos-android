@@ -4,6 +4,7 @@
 #include "38A00.h"
 #include "3A00.h"
 #include "3280.h"
+#include "geo.h"
 
 
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -30,15 +31,14 @@ void func_87F03BB0(u8 *arg0, s32 arg1) {
     }
 }
 
-extern u16 D_80094904;
-extern void *D_80094908;
 extern void func_87F026E8(void *, u8 *);
-s32 func_87F03D9C(s32 arg0, u8 *arg1) {
+extern void func_87F05FB0(f32 [4][4], f32 [4][4], f32 *, u16 *, void *);
+s32 func_87F03D9C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     u8 *object;
     f32 *scale;
     u8 *record;
 
-    object = *(u8 **)(arg1 + 20);
+    object = arg1->unk_000.unk_14;
     record = *(u8 **)(object + 32);
     if (D_80094904 != *(u16 *)(record + 14) && arg0 == 2) {
         *(s32 *)(object + 28) += 1;
@@ -55,7 +55,7 @@ s32 func_87F03D9C(s32 arg0, u8 *arg1) {
             scale[1] *= *(f32 *)(record + 24);
             scale[2] *= *(f32 *)(record + 24);
             func_87F05FB0((f32 (*)[4])(object + 132),
-                          (f32 (*)[4])((u8 *)D_80094908 + 100),
+                          (f32 (*)[4])(D_80094908->unk_60.mtxf.mf),
                           (f32 *)(object + 72), (u16 *)(object + 66), scale);
         }
     }
@@ -81,8 +81,11 @@ void func_87F03EDC(u8 *arg0, u8 *arg1) {
 extern void *func_87F025B8(void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
+// PORT: func_8003F1DC is declared in port_types.h
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data); // PORT: as defined in src/3FBE0.c
+extern s32 func_87F03D9C(s32, S1_unk_D_86002F58_004_000 *);
 
-extern void func_80037E3C(void *, void *, void *); // PORT: called undeclared by the decomp (IDO declares it implicitly)
+extern void func_80037E3C(S1_GraphNode* arg0, S1_func_D_86002F34_000_010 arg1, void* arg2); // PORT: as defined in src/38A00.c
 u8 *func_87F03F38(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
     u8 *obj;
     u8 *sub;
@@ -113,7 +116,6 @@ u8 *func_87F03F38(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
 /* mkdraft:func_87F04018 begin */
 
 
-extern void *D_8009491C;
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
 extern void GeoRender_ApplyMaterialState(void);

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h" // PORT: the render globals
 #include "fragment67.h"
 #include "65820.h"
 #include "78D0.h"
@@ -41,9 +42,7 @@ s32 func_8290E438(s32, s32);
 
 extern Fragment67Entry D_82916B80[];
 extern unk_D_8291A7C0 D_8291A7C0;
-extern void *D_80094908;
-// PORT: func_80037120 is declared in 229E0.h
-s32 func_82908270(s32 arg0, u8 *arg1) {
+s32 func_82908270(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad0;
     s16 pad1;
     s16 pad2;
@@ -52,17 +51,17 @@ s32 func_82908270(s32 arg0, u8 *arg1) {
     s16 sp2C;
 
     if (arg0 == 2) {
-        *(u8 *)(arg1 + 0x18) = D_82916B80[D_8291A7C0.unk_1068].unk0;
-        *(u8 *)(arg1 + 0x19) = D_82916B80[D_8291A7C0.unk_1068].unk1;
-        *(u8 *)(arg1 + 0x1A) = D_82916B80[D_8291A7C0.unk_1068].unk2;
-        func_80037120((u8 *)D_80094908 + 0xB4, (u8 *)D_80094908 + 0xA8, &sp30, &sp2E, &sp2C);
-        *(s16 *)(arg1 + 0x1C) = D_82916B80[D_8291A7C0.unk_1068].unkA + sp2E;
-        *(s16 *)(arg1 + 0x1E) = D_82916B80[D_8291A7C0.unk_1068].unkC + sp2C;
+        arg1->color.r = D_82916B80[D_8291A7C0.unk_1068].unk0;
+        arg1->color.g = D_82916B80[D_8291A7C0.unk_1068].unk1;
+        arg1->color.b = D_82916B80[D_8291A7C0.unk_1068].unk2;
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
+        arg1->pitch = D_82916B80[D_8291A7C0.unk_1068].unkA + sp2E;
+        arg1->yaw = D_82916B80[D_8291A7C0.unk_1068].unkC + sp2C;
     }
     return 0;
 }
 
-s32 func_82908370(s32 arg0, u8 *arg1) {
+s32 func_82908370(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad0;
     s16 pad1;
     s16 pad2;
@@ -71,12 +70,12 @@ s32 func_82908370(s32 arg0, u8 *arg1) {
     s16 sp2C;
 
     if (arg0 == 2) {
-        *(u8 *)(arg1 + 0x18) = D_82916B80[D_8291A7C0.unk_1068].unk3;
-        *(u8 *)(arg1 + 0x19) = D_82916B80[D_8291A7C0.unk_1068].unk4;
-        *(u8 *)(arg1 + 0x1A) = D_82916B80[D_8291A7C0.unk_1068].unk5;
-        func_80037120((u8 *)D_80094908 + 0xB4, (u8 *)D_80094908 + 0xA8, &sp30, &sp2E, &sp2C);
-        *(s16 *)(arg1 + 0x1C) = D_82916B80[D_8291A7C0.unk_1068].unkE + sp2E;
-        *(s16 *)(arg1 + 0x1E) = D_82916B80[D_8291A7C0.unk_1068].unk10 + sp2C;
+        arg1->color.r = D_82916B80[D_8291A7C0.unk_1068].unk3;
+        arg1->color.g = D_82916B80[D_8291A7C0.unk_1068].unk4;
+        arg1->color.b = D_82916B80[D_8291A7C0.unk_1068].unk5;
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
+        arg1->pitch = D_82916B80[D_8291A7C0.unk_1068].unkE + sp2E;
+        arg1->yaw = D_82916B80[D_8291A7C0.unk_1068].unk10 + sp2C;
     }
     return 0;
 }

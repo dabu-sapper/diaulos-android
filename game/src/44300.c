@@ -7,7 +7,7 @@
 #include "3280.h"
 #include "3A00.h"
 #include "40600.h"
-extern void _bzero(void *, s32);
+#include "geo.h"
 
 
 extern s32 D_80094CF0; s32 func_80043700(s32 arg0, s32 arg1) { if (!arg0) { D_80094CF0 = arg1; } return 0; }
@@ -219,13 +219,18 @@ extern Gfx *D_800D0510;
 // PORT: Pokemon_GetDisplaySpecies is declared in 641E0.h
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *, s16, s16, void *);
 extern void GfxImage_SetRenderTarget(Gfx **displayList, GfxImage *image);// PORT: as defined in game/src/7A50.c
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
+// PORT: func_8003F1DC is declared in port_types.h
+extern void func_8003F114(S1_unk_D_86002F58_004_000 *, s16, s16, void *);
+extern void GeoRender_AdvanceFrameCounter(void);
+extern void func_8003C964(s32);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
-extern s32 SceneObject_SetModelVariant(u8 *, s32, u16);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
+extern s32 SceneObject_SetModelVariant(S1_unk_D_86002F58_004_000 *, s32, u16);
+extern void ModelAnim_SetFrame(u8 *arg0, s16 value); // PORT: as defined in src/3EA20.c
 
 // Three-component vector copied into the model's 0x24 field.
 

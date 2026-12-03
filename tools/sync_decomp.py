@@ -66,7 +66,7 @@ def functions(text):
                 head = re.sub(r"//[^\n]*|/\*.*?\*/", " ", text[start:open_pos], flags=re.S)
                 head = re.sub(r"(?m)^\s*#.*$", " ", head)  # preprocessor lines (#include, #define) before the item
                 m = re.search(r"\b([A-Za-z_]\w*)\s*\([^;{}]*\)(?:[^;{}()]+;)*\s*$", head)  # K&R parameter lists too
-                s = re.match(r"\s*(?:typedef\s+)?(?:struct|union)\s*(\w*)\s*$", head)
+                s = re.search(r"(?:^|[;}\s])(?:typedef\s+)?(?:struct|union)\s*(\w*)\s*$", head)
                 if s:
                     # a type definition: named by its tag, or by the typedef name after the closing brace
                     t = re.match(r"\s*(\w+)\s*;", text[i + 1:i + 200])

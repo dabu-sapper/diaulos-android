@@ -18,7 +18,7 @@
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void GeoRender_ApplyMaterialState(void);
 // PORT: func_8003F018 is declared in port_types.h
-void func_8003F114(u8*, s16, s16, void*);
+void func_8003F114(u8 *node, s16 animation, s16 model, void *data); // PORT: as defined in src/3FBE0.c
 
 
 
@@ -51,7 +51,7 @@ void func_82700020(void *arg0) {
 
 /* mkdraft:func_827000B8 begin */
 
-void *Vec3f_SetComponentsDuplicate(s32 *, f32, f32, s32); // PORT: void * where the definition takes a pointer
+Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 extern void *D_80087200;
 

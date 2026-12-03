@@ -2,6 +2,7 @@
 #define _FRAGMENT67_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef struct {
     /* 0x00 */ s32 temp;
@@ -308,9 +309,9 @@ void func_829053F8(void);
 void func_82905488(void);
 void func_829054F8(void);
 s32 func_829056A4(void *arg0, void *arg1);
-s32 func_829057F0(s32 arg0, u8 *arg1);
-s32 func_82905830(s32 arg0, u8 *arg1);
-s32 func_82905A88(s32 arg0, u8 *arg1);
+s32 func_829057F0(s32 arg0, SceneDirectionalLight *arg1);
+s32 func_82905830(s32 arg0, SceneDirectionalLight *arg1);
+s32 func_82905A88(s32 arg0, SceneDirectionalLight *arg1);
 s32 func_82905CE4(s32 arg0, u8 *arg1);
 s32 func_82905EE4(s32 arg0, u8 *arg1);
 s32 func_82905F00(s32 arg0, u8 *arg1);
@@ -331,8 +332,8 @@ void func_82906F8C(s32 arg0);
 void func_82907054(s32 arg0);
 void func_8290711C(s32 arg0);
 void func_82907188(void);
-s32 func_82908270(s32 arg0, u8 *arg1);
-s32 func_82908370(s32 arg0, u8 *arg1);
+s32 func_82908270(s32 arg0, SceneDirectionalLight *arg1);
+s32 func_82908370(s32 arg0, SceneDirectionalLight *arg1);
 s32 func_82908470(s32 arg0, u8 *arg1);
 void func_829084DC(void);
 void func_82908594(void);

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h" // PORT: the render globals
 #include "fragment55.h"
 #include "3EA20.h"
 #include "3D630.h"
@@ -51,7 +52,6 @@ void func_867000C8(s32 arg0, s32 arg1) {
     }
 }
 
-extern void *D_8009491C;
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 * func_8004CA60(u8 *);
 extern Gfx * D_800D0510;
@@ -105,7 +105,6 @@ void func_86700318(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_86700418 begin */
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
@@ -147,7 +146,6 @@ void func_86700418(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_86700418 end */
 
-extern void *D_8009491C;
 // 0xAC-byte records; func_86700588 reads the word at 0x0 as an index into D_8670BD64.
 extern struct { s32 unk_00; u8 unk_04[0xA8]; } D_8672843C[];
 
@@ -176,7 +174,6 @@ void func_86700588(s32 arg0, s32 arg1) {
 }
 
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 /* function: func_867006C4 */
@@ -2287,17 +2284,16 @@ s32 func_8670675C(s32 arg0, s32 arg1) {
 }
 
 extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
-extern s32 D_80094908;
-s32 GeoCallback_OrientToCamera(s32 arg0, void *arg1) {
+s32 GeoCallback_OrientToCamera(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 x;
     s16 y;
     s16 z;
 
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &x, &y, &z);
-        *(s16 *)((u8 *)arg1 + 0x1C) = y + 0x2000;
-        *(s16 *)((u8 *)arg1 + 0x1E) = z - 0x2000;
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
+        arg1->pitch = y + 0x2000;
+        arg1->yaw = z - 0x2000;
     }
     return 0;
 }

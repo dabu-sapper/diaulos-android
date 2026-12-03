@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h" // PORT: the render globals
 #include "fragment59.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
@@ -95,31 +96,29 @@ s32 GeoCallback_InitCamera(s32 arg0, void *arg1) {
 /* mkdraft:GeoCallback_InitCamera end */
 
 extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
-extern s32 D_80094908;
-s32 func_869000D0(s32 arg0, void *arg1) {
+s32 func_869000D0(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 x;
     s16 y;
     s16 z;
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &x, &y, &z);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(y + 0x2000);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(z - 0x2000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
+        arg1->pitch = (s16)(y + 0x2000);
+        arg1->yaw = (s16)(z - 0x2000);
     }
     return 0;
 }
 
 extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
-extern s32 D_80094908;
-s32 func_86900138(s32 arg0, void *arg1) {
+s32 func_86900138(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 x;
     s16 y;
     s16 z;
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &x, &y, &z);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(-0x2000 - y);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(z + 0x6000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
+        arg1->pitch = (s16)(-0x2000 - y);
+        arg1->yaw = (s16)(z + 0x6000);
     }
     return 0;
 }
@@ -348,7 +347,7 @@ extern void fragment64_main(s32);
 extern void func_87F00688(void);
 extern void func_800225C4(s32);
 extern s32 func_869004AC(s32, u8 *);
-extern s32 func_86900698(s32, u8 *);
+extern s32 func_86900698(s32 arg0, u8 *arg1); // PORT: as defined in src/fragments/cleffa_game/fragment59_code.c
 extern void *D_8690E124[];
 extern void *D_8690E19C[];
 extern s32 D_8691A438[];
@@ -4145,7 +4144,6 @@ void func_8690AD3C(s32 arg0)
 
 /* mkdraft:func_8690B2A8 begin */
 extern Gfx *D_800D0510;
-extern u8 *D_8009491C;
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *arg0);// PORT: as defined in game/src/4CC20.c
 extern void GeoRender_ApplyMaterialState(void);

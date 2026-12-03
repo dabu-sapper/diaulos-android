@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h"
 #include "fragment64.h"
 #include "44E70.h"
 #include "4CC20.h"
@@ -193,7 +194,6 @@ s32 func_87F0D96C(s32 arg0, unk_func_87F0D96C *arg1) {
 
 /* mkdraft:func_87F0DA08 begin */
 extern Gfx *D_800D0510;
-extern unk_func_87F0D96C *D_8009491C;
 extern void GeoRender_ApplyMaterialState(void);
 
 // Color byte view of unk_3C, whose four bytes gDPSetEnvColor takes as separate
@@ -229,7 +229,7 @@ void func_87F0DA08(s32 arg0, s32 arg1) {
 
 extern void *func_87F025B8(void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *, s16, s16, void *);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data); // PORT: as defined in src/3FBE0.c
 
 // When arg0 + 0x20 holds model data, takes a free 0x18C-byte object from the pool
 // at arg0 + 0xC with func_87F025B8, initializes the object's model node at +0x24 with
@@ -238,7 +238,7 @@ extern void func_8003F114(u8 *, s16, s16, void *);
 // unk_1E/unk_24/unk_30 fields func_87F0D96C copies into this node. Stage55_SpawnVariantEffect
 // passes another pool object's model node as `source`. Pool functions:
 //@src/fragments/64/fragment64_324FB0.c
-extern void func_80037E3C(void *, s32 (*)(s32, unk_func_87F0D96C *), void *); // PORT: called undeclared by the decomp (IDO declares it implicitly)
+extern void func_80037E3C(S1_GraphNode* arg0, S1_func_D_86002F34_000_010 arg1, void* arg2); // PORT: as defined in src/38A00.c
 void func_87F0DB3C(u8 *arg0, s32 arg1, unk_func_87F0D96C *source) {
     u8 *object;
     unk_func_87F0D96C_014 *data;

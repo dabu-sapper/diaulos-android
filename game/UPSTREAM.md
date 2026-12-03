@@ -4,7 +4,7 @@ This directory is the `src/`, `include/` and `lib/ultralib/` of the Pokémon Sta
 [team-hippodrome/pokestadiumgs](https://github.com/team-hippodrome/pokestadiumgs), with the port's changes edited in
 place (marked `PORT` where they are port-only).
 
-Last synced with: `fa626fb3` (`master`, decomp PR #2774)
+Last synced with: `0f66da4a` (`master`, decomp PR #2776)
 
 `README.md` is the decomp's own README.
 
@@ -30,3 +30,13 @@ then update the commit above. Go one decomp PR (first-parent merge on `master`) 
    and `tools/gen_fragment_entries.py` with `PORT_DECOMP_DIR` pointing at it.
 6. Boot to game frame 1540 (`PORT_SHOT_AT=300,600,900,1200,1540 PORT_STOP_AT=1540`) and byte-compare the pictures
    with the same run of the tree before the sync; the boot is deterministic at those frames.
+
+Host-layout exceptions to the hold list: the port allocates these at their host size (GeoNode_Create* use
+`sizeof`, the load context and results are host objects), so the decomp's typed code on them is right and they are left
+out of `<names>`: the scene-graph nodes in `include/geo.h` (S1_GraphNode, S1_unk_D_86002F34_*, S1_unk_D_8690A610,
+S1_unk_func_80011B94, the display object S1_unk_D_86002F58_004_000 and its parts), SceneDirectionalLight,
+SceneBackgroundRequest, SceneLoadQueue, SceneLoadContext, SceneLoadResult, and Gfx. Still held: the graph commands
+(S1_unk_D_800ABE00_cmd*), the animation context S1_unk_D_800ABCC0*, S1_unk_func_80016B30_arg0,
+S1_unk_D_86002F34_000_014 and SceneAnimationBank, which are read from N64-layout data. Display objects that live in
+storage the lifter sizes for the N64 (`unsigned char[N64 size]` in lift_data.c, e.g. fragment 53's D_86510010) are
+not host objects: code that indexes them stays in the port's form until the lift gives them host-sized storage.

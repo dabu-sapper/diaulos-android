@@ -194,7 +194,7 @@ extern u8 D_87F15B70[];
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void func_87C01888(void *, void *, void *);
-extern void func_80037E3C(void *, void (*)(s32, u8 *), void *);
+extern void func_80037E3C(S1_GraphNode* arg0, S1_func_D_86002F34_000_010 arg1, void* arg2); // PORT: as defined in src/38A00.c
 extern void func_86001B1C(u8 *);
 void func_86001A60(u8 *arg0, s32 *arg1) {
     u8 *temp_s0 = arg0 + 4;

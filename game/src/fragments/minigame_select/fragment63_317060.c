@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h"
 #include "color_adjustment.h"
 #include "fragment63.h"
 #include "641E0.h"
@@ -12,7 +13,7 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 ModelAnim_HasCrossedFrame(void*, s16);
-s32 ModelAnim_SetSpeed(u8*, s32);
+s32 ModelAnim_SetSpeed(u8 *arg0, s32 arg1); // PORT: as defined in src/3EA20.c
 
 
 
@@ -53,14 +54,16 @@ void func_87E1374C(void) {
 }
 
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
 // PORT: func_8004C990 is declared in port_types.h
+// PORT: func_8004C990 is declared in port_types.h
+extern u8 *func_8004CA60(u8 *);
+extern void GeoRender_ApplyMaterialState(void);
 void func_87E13848(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
         gSPSegment(D_800D0510++, 0xF,
@@ -126,7 +129,7 @@ void *func_87E13C94(u8 *arg0) {
 }
 
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
+extern void GeoRender_ApplyMaterialState(void);
 void func_87E13D18(s32 arg0, s32 arg1) {
     Func87E13D18Context *context;
     void *temp_v0;
@@ -468,7 +471,7 @@ void func_87E14A60(void) {
 
 extern void * D_87F119DC;
 void func_87E14BA8(void) {
-    extern void ModelAnim_SetAnimation(void *, s32);
+extern s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation); // PORT: as defined in src/3FBE0.c
     s32 state;
     u8 *ctx;
     void *ptr;
@@ -689,7 +692,7 @@ void func_87E15324(u8 *arg0) {}
 
 void func_87E1532C(u8 *arg0) {}
 
-extern void ModelAnim_SetAnimation(void *, s32);
+extern s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation); // PORT: as defined in src/3FBE0.c
 extern void * func_87F025B8(void *, void *);
 void func_87E15334(u8 *arg0)
 {

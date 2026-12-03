@@ -542,7 +542,7 @@ void PokeIcon_InitLoadContext(SceneLoadContext *context, s32 flags, s32 modelBuf
     context->animationBufferSizes[0] = 0;
     context->animationBufferSizes[1] = 0;
     context->colorAdjust.raw = 0;
-    context->species = 0;
+    context->unk_4C = 0;
     osCreateMesgQueue(&context->queues[0].queue, context->queues[0].messages, 2);
     osCreateMesgQueue(&context->queues[1].queue, context->queues[1].messages, 2);
     osCreateMesgQueue(&context->queues[2].queue, context->queues[2].messages, 2);
@@ -676,7 +676,7 @@ s32 func_80041FD0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 
             if (arg0->loadedModel != NULL &&
                 *(u16 *)arg0->loadedModel == ((s32)arg1) &&
                 msg->adjustment.raw == arg0->colorAdjust.raw &&
-                msg->variant == (s16)arg0->species && // PORT: the decomp reads species as s16 here
+                msg->variant == arg0->unk_4C &&
 
                 func_80041F60((s16 *)(u32)((s32)arg1)) == 0) {
                 osSendMesg(msg->reply, (OSMesg)msg, 1);
@@ -823,7 +823,7 @@ s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *context, SceneLoadResult 
             context->loadedModel = message->data;
             context->modelSize = message->size;
             context->colorAdjust = message->adjustment;
-            context->species = message->variant;
+            context->unk_4C = message->variant;
             if (message->variant == 1) {
                 void *address; // PORT: a host pointer (was u32)
                 address = Model_FindLowestTextureAddress(((SceneProcessedModel *)context->loadedModel)->geometry[0]);

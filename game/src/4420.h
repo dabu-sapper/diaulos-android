@@ -52,7 +52,6 @@ typedef struct S1_PERSSZP {
 } S1_PERSSZP;
 
 struct S1_MainPoolBlock;
-typedef void (*S1_AllocateFunc)(struct S1_MainPoolBlock *, u32);
 typedef struct S1_MainPoolBlock S1_MainPoolBlock; // PORT: the struct is defined in 229E0.h
 
 typedef struct S1_MainPoolState S1_MainPoolState; // PORT: the struct is defined in 229E0.h

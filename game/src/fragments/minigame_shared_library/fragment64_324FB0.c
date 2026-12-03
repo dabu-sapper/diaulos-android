@@ -3,6 +3,7 @@
 #include "3280.h"
 #include "3A00.h"
 #include "4CC20.h"
+#include "geo.h"
 
 
 extern void GraphNode_RemoveChild(F2340State *, F2340Node *);
@@ -199,20 +200,20 @@ void func_87F0277C(void *arg0) {
     }
 }
 
-s32 func_87F02800(s32 arg0, u8 *arg1) {
+s32 func_87F02800(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     u8 *resource;
     u8 *position;
 
     if (arg0 == 2) {
-        resource = *(u8 **)(arg1 + 0x14);
+        resource = arg1->unk_000.unk_14;
         position = *(u8 **)(resource + 0x20);
-        *(f32 *)(arg1 + 0x24) = *(f32 *)(position + 4);
-        *(f32 *)(arg1 + 0x28) = *(f32 *)(position + 8);
-        *(f32 *)(arg1 + 0x2C) = *(f32 *)(position + 0xC);
+        arg1->unk_024.x = *(f32 *)(position + 4);
+        arg1->unk_024.y = *(f32 *)(position + 8);
+        arg1->unk_024.z = *(f32 *)(position + 0xC);
         if (*(u8 **)position != NULL) {
-            *(f32 *)(arg1 + 0x24) += *(f32 *)(*(u8 **)position + 0x24);
-            *(f32 *)(arg1 + 0x28) += *(f32 *)(*(u8 **)position + 0x28);
-            *(f32 *)(arg1 + 0x2C) += *(f32 *)(*(u8 **)position + 0x2C);
+            arg1->unk_024.x += *(f32 *)(*(u8 **)position + 0x24);
+            arg1->unk_024.y += *(f32 *)(*(u8 **)position + 0x28);
+            arg1->unk_024.z += *(f32 *)(*(u8 **)position + 0x2C);
         }
     }
     return 1;
@@ -220,14 +221,18 @@ s32 func_87F02800(s32 arg0, u8 *arg1) {
 
 /* mkdraft:func_87F02878 begin */
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *arg0);// PORT: as defined in game/src/4CC20.c
 extern void GeoRender_ApplyMaterialState(void);
+extern s32 D_87F0F640[];
+extern s32 D_87F0F650[];
+extern Gfx D_87F0F6C0[];
+// PORT: func_8004C990 is declared in port_types.h
+extern void func_8003CD84(void);
 
 
 s32 func_87F02878(s32 arg0, s32 arg1) {
-    void *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *record;
     u8 *tex;
     u8 index;
@@ -237,7 +242,7 @@ s32 func_87F02878(s32 arg0, s32 arg1) {
 
     context = D_8009491C;
     if (arg0 == 5) {
-        record = *(void **)((u8 *)context + 0x14);
+        record = context->unk_000.unk_14;
         if (!(*(s32 *)((u8 *)record + 0xC) & 0x10000000)) {
             tex = *(u8 **)((u8 *)record + 0x20);
             index = tex[0x10];

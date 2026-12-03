@@ -73,7 +73,7 @@ void func_86004968(void *arg0) {
         }
     }
 }
-extern void ModelAnim_SetAnimation(void *, s32);
+extern s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation); // PORT: as defined in src/3FBE0.c
 void func_860049B8(Func860049B8Context *arg0, f64 arg1) {
     s32 i;
     s32 j;
@@ -621,7 +621,7 @@ void func_86005A00(void *arg0, f32 *arg1, f32 *arg2) {
 /* mkdraft:func_86005A00 end */
 
 /* mkdraft:func_86005B3C begin */
-extern void ModelAnim_SetAnimation(void *, s32);
+extern s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation); // PORT: as defined in src/3FBE0.c
 
 extern s32 D_8600E0DC;
 extern f64 D_8600E100;

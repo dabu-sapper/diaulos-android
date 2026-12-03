@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h" // PORT: the render globals
 #include "fragment52.h"
 #include "3FBE0.h"
 #include "3280.h"
@@ -7,10 +8,9 @@
 
 
 extern void func_87F05FB0(f32 out[4][4], f32 basis[4][4], f32 *pos, u16 *angles, void *arg4);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_328C20.c
-extern s32 D_80094908;
-void func_86408D00(s32 arg0, s32 arg1) {
+void func_86408D00(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     if (arg0 == 2) {
-        func_87F05FB0(arg1 + 0x60, D_80094908 + 0x64, arg1 + 0x24, arg1 + 0x1E, arg1 + 0x30);
+        func_87F05FB0(&arg1->unk_060, D_80094908->unk_60.mtxf.mf, &arg1->unk_024, &arg1->unk_01E, &arg1->unk_030);
     }
 }
 
@@ -69,7 +69,6 @@ void func_86408D4C(void)
 /* mkdraft:func_86408D4C end */
 
 /* mkdraft:func_86408F84 begin */
-extern void *D_8009491C;
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
 extern void GeoRender_ApplyMaterialState(void);

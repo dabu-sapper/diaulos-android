@@ -412,7 +412,7 @@ void Geo_NodeModelPartRoot(void *root) {
     void *node;
     node = root;
     if (D_80094914 == NULL && ((S1_GraphNode *)node)->unk_0C != NULL) {
-        D_80094914 = (S1_unk_D_86002F34_00C *)node;
+        D_80094914 = (S1_GraphNode *)node;
         GeoRender_InitMaterialState(((S1_GraphNode *)node)->unk_02 & 7, D_80094900);
         Geo_ProcessNodeChildren(root);
         GeoRender_FlushMaterialSlots();
@@ -454,8 +454,8 @@ void func_8003AC84(s32 arg0) {}
 
 void Geo_NodeFog(S1_GraphNode *root) {
     S1_unk_D_86002F34_alt3 *node = (S1_unk_D_86002F34_alt3 *)root;
-    D_80094910->unknown1D = 1;
-    D_80094910->unknown20 = node->unk_1C;
+    D_80094910->unk_1D = 1;
+    D_80094910->unk_20 = node->unk_1C;
     gSPFogPosition(D_800D0510++, node->unk_18, node->unk_1A);
     gSPSetGeometryMode(D_800D0510++, G_FOG);
     gDPSetColor(D_800D0510++, G_SETFOGCOLOR, node->unk_1C);
