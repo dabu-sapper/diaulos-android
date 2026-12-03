@@ -71,8 +71,8 @@ void *mem_pool_try_init(u32 size, s32 side);
 void *mem_pool_init(void *pool, s32 size);
 void *mem_pool_alloc(void *pool, s32 size);
 void mem_pool_free(void *pool, void *addr);
-void *MainPool_AllocState(s32 size, s32 side);
-void MainPool_FinalizeAllocation(void *state);
+void *MainPool_AllocState(s32 arg0, s32 arg1); // PORT: as defined in src/3A00.c
+void MainPool_FinalizeAllocation(void *arg0); // PORT: as defined in src/3A00.c
 void *MainPool_InitState(void *block, s32 size);
 void *MainPool_AllocAligned(void *state, s32 size, s32 align);
 void MainPool_ResetStateToOffset(void *state, s32 size);

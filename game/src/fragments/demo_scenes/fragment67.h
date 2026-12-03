@@ -2,6 +2,7 @@
 #define _FRAGMENT67_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef struct {
     /* 0x00 */ s32 temp;
@@ -308,9 +309,9 @@ void func_829053F8(void);
 void func_82905488(void);
 void func_829054F8(void);
 s32 func_829056A4(void *arg0, void *arg1);
-s32 func_829057F0(s32 arg0, u8 *arg1);
-s32 func_82905830(s32 arg0, u8 *arg1);
-s32 func_82905A88(s32 arg0, u8 *arg1);
+s32 func_829057F0(s32 arg0, SceneDirectionalLight *arg1);
+s32 func_82905830(s32 arg0, SceneDirectionalLight *arg1);
+s32 func_82905A88(s32 arg0, SceneDirectionalLight *arg1);
 s32 func_82905CE4(s32 arg0, u8 *arg1);
 s32 func_82905EE4(s32 arg0, u8 *arg1);
 s32 func_82905F00(s32 arg0, u8 *arg1);
@@ -331,8 +332,8 @@ void func_82906F8C(s32 arg0);
 void func_82907054(s32 arg0);
 void func_8290711C(s32 arg0);
 void func_82907188(void);
-s32 func_82908270(s32 arg0, u8 *arg1);
-s32 func_82908370(s32 arg0, u8 *arg1);
+s32 func_82908270(s32 arg0, SceneDirectionalLight *arg1);
+s32 func_82908370(s32 arg0, SceneDirectionalLight *arg1);
 s32 func_82908470(s32 arg0, u8 *arg1);
 void func_829084DC(void);
 void func_82908594(void);
@@ -446,5 +447,109 @@ void func_82911880(void);
 void func_829118D4(void);
 void func_8291192C(void);
 void func_82911974(s16 arg0);
+
+
+void func_829000F8(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
+void func_829001E4(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
+void func_82900254(s16 arg0, s16 arg1, u16 arg2, u16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7);
+void func_829007A0(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7, s32 arg8, s32 arg9);
+void func_82900C04(unk_D_8291A7C0_000 *record); // PORT: a host record pointer (was s32)
+void func_82900C40(unk_D_8291A7C0_000 *record); // PORT: a host record pointer (was s32)
+void func_82900D78(void);
+void func_82900E98(void);
+void func_82900EFC(void);
+void func_82901554(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
+void func_82901628(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
+void func_82901BA8(void);
+void func_8290299C(u8 arg0);
+void func_82902AC0(u8 arg0);
+void func_82902FE0(f32 *arg0, f32 *arg1, s16 arg2);
+void func_829034D8(void);
+void func_829035C4(u8 *arg0);
+void func_8290367C(void);
+void func_82903808(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
+void func_82904AC8(u8 *arg0, u16 *arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u16 arg6, u16 arg7, s16 step);
+s32 func_82905F40(s32 arg0);
+void func_82906170(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
+void func_829061CC(s32 arg0, void *arg1, s32 (*arg2)(s32, s32));
+void func_829062B0(s32 arg0);
+void func_829064D0(s32 arg0, void *arg1);
+void func_82906A50(f32 *arg0, f32 *arg1, f32 *arg2, s16 arg3);
+void func_82906B6C(f32 *arg0, f32 *arg1, f32 *arg2, s16 arg3);
+void func_829084E4(s32 arg0);
+void func_82908520(void);
+void func_82908640(s32 arg0);
+void func_8290894C(void);
+void func_82908F60(s32 arg0, s32 arg1);
+void func_829090A0(s32 arg0, s32 arg1);
+void Scene67_UpdateRecordTransform(s32 index);
+void func_8290A5B0(s32 arg0);
+void func_8290A81C(s32 arg0);
+void func_8290A920(s32 arg0, s32 arg1);
+void func_8290AB10(s32 arg0);
+void func_8290E2A8(void);
+void func_8290FE04(s16 arg0);
+void func_82910258(void);
+
+
+extern Rec28_82912DB8 D_82912DB8[];
+// PORT: D_829188A4 is declared above as the scene's geo root
+extern s32 D_8291A380;
+extern unk_D_8291A7C0_000_004 D_8291A388[3];
+extern s16 D_8291B85C;
+extern s16 D_8291B85E;
+extern s16 D_8291B860;
+
+/* Accessed through D_82919C14 in fragment demo_scenes; fields are the offsets those accesses use. */
+typedef struct unk_D_82919C14 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+} unk_D_82919C14;
+extern unk_D_82919C14 *D_82919C14;
+
+/* Accessed through D_829188A0 in fragment demo_scenes; fields are the offsets those accesses use. */
+typedef struct unk_D_829188A0 {
+    /* 0x00 */ char unk_00[0x1C];
+    /* 0x1C */ s16 unk_1C;
+    /* 0x1E */ s16 unk_1E;
+    /* 0x20 */ s16 unk_20;
+    /* 0x22 */ s16 unk_22;
+    /* 0x24 */ char unk_24[0x8];
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ char unk_30[0x4];
+    /* 0x34 */ f32 unk_34;
+    /* 0x38 */ f32 unk_38;
+    /* 0x3C */ char unk_3C[0x6C];
+    /* 0xA8 */ s32 unk_A8;
+    /* 0xAC */ s32 unk_AC;
+    /* 0xB0 */ s32 unk_B0;
+    /* 0xB4 */ f32 unk_B4;
+    /* 0xB8 */ f32 unk_B8;
+    /* 0xBC */ f32 unk_BC;
+} unk_D_829188A0;
+
+/* Accessed through D_82919C38 in fragment demo_scenes; fields are the offsets those accesses use. */
+typedef struct unk_D_82919C38 {
+    /* 0x00 */ char unk_00[0x2C];
+    /* 0x2C */ f32 unk_2C;
+    /* 0x30 */ char unk_30[0x78];
+    /* 0xA8 */ f32 unk_A8;
+    /* 0xAC */ f32 unk_AC;
+    /* 0xB0 */ f32 unk_B0;
+    /* 0xB4 */ char unk_B4[0x4];
+    /* 0xB8 */ f32 unk_B8;
+} unk_D_82919C38;
+extern unk_D_82919C38 *D_82919C38;
+
+/* Accessed through D_82919A08 in fragment demo_scenes; fields are the offsets those accesses use. */
+typedef struct unk_D_82919A08 {
+    /* 0x00 */ char unk_00[0x1];
+    /* 0x01 */ u8 unk_01;
+    /* 0x02 */ char unk_02[0x26];
+    /* 0x28 */ f32 unk_28;
+} unk_D_82919A08;
+extern unk_D_82919A08 *D_82919A08;
 
 #endif // _FRAGMENT67_H_

@@ -1,9 +1,13 @@
 #include "global.h"
 #include "fragment11.h"
+#include "47580.h"
+#include "4AC10.h"
+#include "4CC20.h"
+#include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 Deck_FindFirstFreeTeamSlot(void);
-void func_800226C0(u32);
+void func_800226C0(u32 arg0); // PORT: as defined in src/audio_cue_dispatch.c
 void func_80051830(void*, void*);
 void func_80051864(void *, void *);
 void func_80051D64(s32, s32);
@@ -101,7 +105,6 @@ s32 func_8160A438(PartyPanel *arg0, s32 arg1, s32 arg2) { // PORT: typed
 /* mkdraft:func_8160A438 end */
 
 /* mkdraft:func_8160A50C begin */
-extern f32 func_816092FC();
 
 // Advances each nonzero byte of the six-byte group at 0x0B-0x10 of arg0 by
 // (s32)(func_816092FC() * 8.0f); a byte whose sum reaches 0x100 stores 0 instead.
@@ -274,27 +277,12 @@ s32 func_8160A9F0(PartyPanel *arg0) { // PORT: typed
 }
 /* mkdraft:func_8160A9F0 end */
 
-extern void func_81607360(s16 *);
+extern void func_81607360(s16 *arg0); // PORT: as defined in src/fragments/menu_widget_library/fragment11_D9DE0.c
 extern void func_81607408();
 extern void func_81600F0C(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);// PORT: as defined in game/src/fragments/menu_widget_library/fragment11_D7BC0.c
-extern void func_81608044(s32, s32, s32, s32, f32, s32 *);
-extern void func_81604944(s32, s32, s32, s32, s32 *, s32 *);
-extern s32 func_8160A2E8(s32);
-extern s32 func_8160A31C(s32);
 extern void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);// PORT: as defined in game/src/4CC20.c
-extern void func_81608550(s32, s32, s32, s32, f32);
 extern void func_816099E0(s32, s32, f32, f32);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_800495BC(s32, s32, const char *, ...);
-extern void func_800499EC(void);
-extern s32 func_80049148();
-extern void func_81608A38(s32, s32, u8, f32);
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 
 // PORT: arg4 (the frame color), arg5 (the title bar's widget id), arg7 (the clip rect) and arg8 (the icon drawn
 // for empty entries) are pointers (were s32s).
@@ -384,7 +372,7 @@ void func_8160ABF0(s32 arg0, s32 arg1, PartyPanelEntry *arg2, u8 *arg3, u8 *arg4
 }
 
 /* mkdraft:func_8160B128 begin */
-extern void func_81607360(s16 *);
+extern void func_81607360(s16 *arg0); // PORT: as defined in src/fragments/menu_widget_library/fragment11_D9DE0.c
 extern void func_81607408();
 extern void func_81605D24(s32, s32, s32, s32, u8 *);
 extern void func_8160615C(s32, s32, s32, f32);
@@ -395,11 +383,6 @@ extern void func_8004972C(s32, s32, s32, s32);
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_800495BC(s32, s32, const char *, ...);
-extern void func_800499EC(void);
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 
 
 void func_8160B128(s32 x, s32 y, s32 arg2, s32 arg3, s32 arg4, s8 *arg5, u16 arg6, s32 arg7, f32 scale, s16 *rect) { // PORT: rect is a pointer
@@ -418,10 +401,10 @@ void func_8160B128(s32 x, s32 y, s32 arg2, s32 arg3, s32 arg4, s8 *arg5, u16 arg
         func_81605F94(x - 1, y - 0x12, arg3, D_8160BF20, 1.0f);
     }
     if (cond) {
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
-        gDPSetEnvColor((*(Gfx **)&D_800D0510)++, 0xFF, 0x6E, 0x3C, 0xFF);
+        gSPDisplayList(D_800D0510++, D_80094E38);
+        gDPSetEnvColor(D_800D0510++, 0xFF, 0x6E, 0x3C, 0xFF);
         func_8004D19C(x + 0x12E, y - 0x11, func_8004C990(0x30, 0), 0, 0);
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
+        gSPDisplayList(D_800D0510++, D_80094F50);
     }
     func_800498C4();
     func_8004972C(0xFF, 0xFF, 0xFF, (s32)(255.0f * scale));
@@ -442,8 +425,8 @@ void func_8160B128(s32 x, s32 y, s32 arg2, s32 arg3, s32 arg4, s8 *arg5, u16 arg
 }
 /* mkdraft:func_8160B128 end */
 
-extern void func_8004B2CC(s32, s32, s16, s16, s32, s32, s32, s32);
-extern void func_8004B314(s32, s32, s16, s16);
+extern void func_8004B2CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6, s32 arg7); // PORT: as defined in src/4AC10.c
+extern void func_8004B314(s32 arg0, s32 arg1, s32 arg2, s32 arg3); // PORT: as defined in src/4AC10.c
 // PORT: arg7 (the title bar's widget id), arg8 (the clip rect) and arg13 (the icon for empty entries) are pointers.
 void func_8160B3E0(PartyPanel *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 arg6, void *arg7,
                    s16 *arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, u8 *arg13) {
@@ -469,7 +452,7 @@ void func_8160B3E0(PartyPanel *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
 }
 
 extern void func_81604944(s32, s32, s32, s32, s32 *, s32 *);
-extern void func_81607360(s16 *);
+extern void func_81607360(s16 *arg0); // PORT: as defined in src/fragments/menu_widget_library/fragment11_D9DE0.c
 extern void func_81607408();
 extern void func_81608A38(s32, s32, u8, f32);
 void func_8160B54C(s32 arg0, s32 arg1, s16 *arg2) { // PORT: arg2 (the clip rect) is a pointer
@@ -497,7 +480,7 @@ void func_8160B5BC(PartyPanel *arg0, s16 *arg1) { // PORT: typed
     arg1[1] = (s16)((func_8160A31C(arg0->cursor) * ratio) + (func_8160A31C(arg0->previousCursor) * inv_ratio));
 }
 
-extern u8 D_800CE060[];
+// PORT: D_800CE060 is declared in a header
 // Moves the cursor around the 3x2 grid with the D-pad; returns whether it is moving.
 s32 func_8160B6E4(PartyPanel *arg0) { // PORT: typed
     s8 a3;
@@ -508,7 +491,7 @@ s32 func_8160B6E4(PartyPanel *arg0) { // PORT: typed
     a3 = arg0->previousCursor;
     v1 = arg0->cursor;
     if (v1 == a3) {
-        entry = D_800CE060 + arg0->controller * 40;
+        entry = ((u8 *)D_800CE060) + arg0->controller * 40;
         a2 = *(u16 *)(entry + 0xC);
         if ((a2 & 0x800) && (v1 >= 3)) {
             func_800226C0(1);

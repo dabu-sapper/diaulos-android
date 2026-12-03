@@ -1,5 +1,6 @@
 #include "global.h"
 #include "10BB0.h"
+#include "1CDC0.h"
 
 
 // Reverb buffer sample header, laid out like Majora's Mask Sample
@@ -78,10 +79,8 @@ void func_80010110(void) {
     }
 }
 
-extern u8 D_80121F04;
 extern void func_80019D80(u8 *note);
 extern void func_8001ADB4(u8 *listItem);
-extern void func_8001CB1C(u8 *list, u8 *listItem);
 // Same code as Majora's Mask AudioHeap_DiscardFont (src/audio/lib/heap.c).
 void func_800101D8(s32 arg0) {
     s32 i;
@@ -149,7 +148,6 @@ s32 func_800103C8(s32 arg0, s32 arg1) { func_80019580(arg0); arg0 += 0x20000000;
 s32 func_800103C8(s32 arg0) { func_80019580(arg0); arg0 += 0x20000000; return arg0; }
 #endif
 
-extern s32 D_8011EBD0;
 s32 func_80010510();
 s32 func_800103F0(void *arg0, s32 arg1) {
     s32 var_v1;
@@ -163,7 +161,6 @@ s32 func_800103F0(void *arg0, s32 arg1) {
     }
     return var_v1;
 }
-extern s32 D_8011EBD0;
 s32 GbApu_Alloc();
 s32 func_80010448(void *arg0, s32 arg1) {
     s32 var_v1;
@@ -207,11 +204,11 @@ s32 func_80010510(u8 *arg0, s32 arg1) {
     temp_v0 = GbApu_Alloc(arg0, arg1);
     if (temp_v0 != 0) {
         var_v1 = (u8 *)temp_v0;
-        if ((u32)temp_v0 < *(u32 *)(arg0 + 4)) {
+        if ((u32)temp_v0 < ((unk_func_80010510 *)arg0)->unk_04) {
             do {
                 *var_v1 = 0;
                 var_v1 += 1;
-            } while ((u32)var_v1 < *(u32 *)(arg0 + 4));
+            } while ((u32)var_v1 < ((unk_func_80010510 *)arg0)->unk_04);
         }
     }
     return temp_v0;
@@ -278,7 +275,6 @@ void func_8001064C(void *arg0)
 
 void func_8001067C(u8 *arg0) { *(s32 *)(arg0 + 0xC) = 0; *(s32 *)(arg0 + 4) = *(s32 *)arg0; }
 
-extern void func_800101D8(s32);
 extern void func_80012EAC(s32 arg0);
 void func_8001068C(s32 arg0)
 {
@@ -326,7 +322,6 @@ void func_8001068C(s32 arg0)
 }
 
 extern u8 D_8011EBE0;
-extern s32 D_8011EBD0;
 
 void func_800107CC(s32 arg0) {
     GbApu_InitAllocator(&D_8011EBE0, D_8011F2F0, arg0);
@@ -334,7 +329,6 @@ void func_800107CC(s32 arg0) {
     D_8011EBD0 = 0;
 }
 
-extern u8 D_8011EBF0;
 extern S1_unk_func_81206FA0 D_8011EC20;
 u8 *func_80012630();
 u8 *func_80012BC4(u32);
@@ -381,7 +375,6 @@ void func_800109F8(void *arg0) {
 
 extern u8 *D_8011F2F8;
 extern void func_800142F8(s32 fontId, s32 status);
-extern void func_80010334(s32 seqId);
 
 // Same code as Majora's Mask AudioHeap_AllocCached (src/audio/lib/heap.c).
 // tableType: 0 = sequence, 1 = font, 2 = sample bank. cache: 0 = temporary,
@@ -729,7 +722,7 @@ void func_800113B4(f32 p, f32 q, u16 *out) {
     }
 }
 
-void func_80011788(void *arg0) { s32 var_v0 = 0; u8 *var_v1 = (u8 *)arg0; do { var_v0 += 4; *(s16 *)(var_v1 + 2) = 0; *(s16 *)(var_v1 + 4) = 0; *(s16 *)(var_v1 + 6) = 0; var_v1 += 8; *(s16 *)(var_v1 - 8) = 0; } while (var_v0 != 8); }
+void func_80011788(void *arg0) { s32 var_v0 = 0; unk_func_80011788 *var_v1 = (unk_func_80011788 *)arg0; do { var_v0 += 4; var_v1->unk_02 = 0; var_v1->unk_04 = 0; var_v1->unk_06 = 0; var_v1++; (var_v1 - 1)->unk_00 = 0; } while (var_v0 != 8); }
 
 void func_800117B8(s16 *arg0, s32 arg1) { s32 i; for (i = 0; i < 8; i += 4) { arg0[i] = ((s16 *)D_8008D660)[arg1 * 8 + i]; arg0[i + 1] = ((s16 *)D_8008D660)[arg1 * 8 + i + 1]; arg0[i + 2] = ((s16 *)D_8008D660)[arg1 * 8 + i + 2]; arg0[i + 3] = ((s16 *)D_8008D660)[arg1 * 8 + i + 3]; } }
 
@@ -822,7 +815,6 @@ void func_80011B0C(void)
 // ADSR action byte of a note (note + 0x60), laid out like Majora's Mask
 // AdsrState action.s (include/audio/effects.h); status 0 is disabled.
 
-extern void func_8001CA14(u8 *seqPlayer);
 // Close to Majora's Mask AudioHeap_ResetStep (src/audio/lib/heap.c); GS keeps
 // sequence player pointers at D_8011BE90 + 0x604C instead of an inline array.
 // Offsets from D_8011BE90: 0x2BDC specUnk4, 0x2BE4 numSamplesPerFrameMax,

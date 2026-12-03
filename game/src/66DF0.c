@@ -1,5 +1,11 @@
 #include "global.h"
 #include "66DF0.h"
+#include "3280.h"
+#include "65820.h"
+#include "6AA80.h"
+#include "26CC0.h"
+#include "35D60.h"
+extern void _bzero(void *, s32);
 
 
 extern SceneConfig661F0 D_8009DED0;
@@ -12,11 +18,6 @@ extern void *Fragment_Load(s32, void *, void *);
 extern void *func_8006C58C(void);
 extern void func_80026938(u16);
 extern void *func_8006C644(void);
-extern s32 Game_SetState(s32);
-extern u8 D_81600000[];
-extern u8 D_87F00000[];
-extern u8 fragment11_ROM_START[];
-extern u8 fragment12_ROM_START[];
 extern u8 fragment27_ROM_START[];
 void func_800661F0(void) {
     u32 state;
@@ -88,7 +89,7 @@ void func_800661F0(void) {
                 fragment_c = (((u32)D_81400000 & 0x0FF00000) >> 20) - 16;
                 Fragment_Load(fragment_a, fragment80_ROM_START, fragment80_ROM_END);
                 Fragment_Load(fragment_b, fragment11_ROM_START, fragment11_ROM_END);
-                if (Fragment_LoadAndCall(fragment_c, fragment12_ROM_START, fragment12_ROM_END, 0, (uintptr_t)selected) != 1) {
+                if (Fragment_LoadAndCall(fragment_c, ((u8 *)fragment12_ROM_START), fragment12_ROM_END, 0, (uintptr_t)selected) != 1) {
                     state = 1;
                     context->unk_30->unk_02 = 1;
                 } else {

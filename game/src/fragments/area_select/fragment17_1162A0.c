@@ -2,6 +2,7 @@
 #include "fragment17.h"
 #include "port_endian.h" // PORT
 #include "229E0.h" // PORT: S1_GraphNode
+extern void* D_8220DA08; // PORT: declaration kept from the port branch (merge)
 
 
 // Legacy D_8220EC40..D_8220EC4A views address this same loader-cleared state.

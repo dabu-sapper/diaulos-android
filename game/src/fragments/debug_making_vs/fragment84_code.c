@@ -1,5 +1,17 @@
 #include "global.h"
 #include "fragment84.h"
+#include "47580.h"
+#include "8470.h"
+#include "audio_cue_dispatch.h"
+#include "585D0.h"
+#include "3280.h"
+#include "78D0.h"
+#include "44E70.h"
+#include "4AC10.h"
+#include "7A50.h"
+#include "641E0.h"
+#include "517E0.h"
+#include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_800496A4(s32, s32);
@@ -10,7 +22,6 @@ void func_80064D28(void);
 
 
 
-extern Gfx* D_800D0510;
 void ParticleGfx_SetPrimColor_fragment84(u8 r, u8 g, u8 b, u8 a) {
     gDPSetPrimColor(D_800D0510++, 0, 0, r, g, b, a);
 }
@@ -35,7 +46,6 @@ void func_8FC000F4(s32 arg0, s32 arg1) {
 }
 void func_8FC000F4_padding(void) {}
 
-extern u8 D_80094DE0[];
 void func_8FC00138(s32 arg0, s32 arg1, s32 arg2) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
     gDPPipeSync(D_800D0510++);
@@ -51,7 +61,6 @@ void func_8FC001E8_padding4(void) {}
 void func_8FC001E8_padding5(void) {}
 
 /* mkdraft:Gfx_DrawTexturedFrame16 begin */
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 void Gfx_DrawTexturedFrame16(s16 x, s16 y, u16 width, u16 height) {
     if (width >= 32 && height >= 32) {
@@ -90,9 +99,7 @@ void func_8FC00558(void) {
     func_8FC003F8(0x186, 0xFF, 0x6E, 0x3C, 0, 0xE1, 0x50);
 }
 
-extern u8 D_80094E38[];
 extern void func_8004D998(s32, s32, void *, s32, s32);
-extern Gfx* D_800D0510;
 void func_8FC0069C(void) {
     s32 p;
     s32 j;
@@ -105,7 +112,6 @@ void func_8FC0069C(void) {
     }
 }
 
-extern void Ui_DrawAnimatedTextureMarker(s16, s16);
 void func_8FC00774(void) {
     u8 *record = (u8 *)((D_8FC02832 * 0x10) + &D_8FC0244C);
 
@@ -131,8 +137,6 @@ void func_8FC007E0(void) {
     }
 }
 
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495BC(s32, s32, const char *, ...);
 extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
 // PORT: func_8004C874 is declared in port_types.h
 void func_8FC0082C(u8 *item) {
@@ -172,9 +176,7 @@ void func_8FC0082C(u8 *item) {
 }
 
 /* mkdraft:func_8FC009C4 begin */
-extern u8 D_8FC0C6FB;
 extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
-extern void func_800495BC(s32, s32, const char *, ...);
 
 
 void func_8FC009C4(void) {
@@ -206,7 +208,6 @@ void func_8FC00AC4(void) {
 }
 
 
-extern void func_80049628(s32, s32, s32);
 
 Fragment84TextEntryState D_8FC0C768;
 
@@ -269,10 +270,6 @@ void func_8FC00B68(void) {
     func_800499EC();
 }
 
-extern Gfx *D_800D0510;
-extern void BgStage_DrawFrame(void);
-extern void func_80008648(void);
-extern void GfxImage_FillCurrent(Gfx **, s32);
 extern void func_8FC003F8(s16, s16, u16, u16, u8, u8, u8);
 void func_8FC00E90(void) {
     BgStage_DrawFrame();
@@ -314,12 +311,10 @@ void func_8FC00F88(void) {
     func_8FC00F34(&D_8FC0C766, func_8FC00F48(&D_8FC0C2D8, 0x48C) & 0xFFFF);
 }
 
-extern void func_80060358(s32, void *);
 void func_8FC00FD0(void) {
     func_80060358(0, &D_8FC0C2D8);
 }
 
-extern u8 D_15833A0[];
 extern void func_80003F74(u8 *, u8 *, u8 *, s32);
 void func_8FC00FF8(void *dst, volatile u8 index) {
     u8 scratch[0x44 + 16];
@@ -331,7 +326,6 @@ void func_8FC00FF8(void *dst, volatile u8 index) {
     }
 }
 
-void func_800226C0(s32);
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -385,9 +379,7 @@ void func_8FC01068(void) {
 }
 
 /* mkdraft:func_8FC0117C begin */
-extern u16 Pokemon_GetDisplaySpecies(u8 *);
 extern u8 *func_8004D878(u8 *, s32, u8 *);
-extern void func_80051830(void *, void *);
 extern void func_80060E48(void *, void *);
 
 
@@ -450,7 +442,6 @@ loop_2:
 /* mkdraft:func_8FC0117C end */
 
 extern s32 func_8005D92C(s32);
-extern u8 D_8FC0C6FB;
 void func_8FC01288(void) {
     if ((func_8005D92C(0) != 0xD) &&
         (*(u8 *)((u8 *)&D_8FC0243C + 0) != 0)) {
@@ -492,10 +483,8 @@ void func_8FC0135C(void) {
     } else D_8FC02831 = 2;
 }
 
-extern void func_800226C0(s32);
 extern void func_8FC0117C();
 extern void func_8FC01288();
-extern u8 D_8FC0C6FB;
 void func_8FC01408(void) {
     func_80003F74((u8 *) &D_8FC0C2D8, (u8 *)0x03FEF000, (u8 *)0x03FEF490, 0);
     D_8FC0243C = 0;
@@ -508,7 +497,6 @@ void func_8FC01408(void) {
     func_800226C0(2);
 }
 
-extern Fragment84TextEntryState D_8FC0C768;
 void func_8FC01480(void) {
     u8 *record = (u8 *)((D_8FC02832 * 0x10) + &D_8FC0244C);
     switch (record[0]) {
@@ -544,7 +532,6 @@ void func_8FC01530(void) {
 }
 
 extern void func_8FC01480();
-extern Fragment84TextEntryState D_8FC0C768;
 void func_8FC015AC(void) {
     (*(s16 *)((u8 *)(&D_8FC0C768) + (0))) = 0xB4;
     (*(s16 *)((u8 *)(&D_8FC0C768) + (2))) = 0x6E;
@@ -750,7 +737,6 @@ s32 func_8FC019B8(void) {
 }
 
 extern void func_8FC01288(void);
-extern void func_800226C0(s32);
 s32 func_8FC01E28(void) {
     s32 sp1C;
 
@@ -798,9 +784,7 @@ void func_8FC01E9C(void) {
 void func_8FC01FBC(void) {
 }
 
-extern void func_80060250(s32);
 extern void func_8FC01288(void);
-extern void func_800226C0(s32);
 void func_8FC01FC4(u8 *arg0) {
     switch (arg0[0]) {
     case 1:
@@ -886,7 +870,7 @@ void func_8FC02168(void) {
     }
 }
 
-extern void *D_80087200;
+
 void func_8FC021D0(void) {
     func_80064D28();
     if (D_8FC02438 != 0) {
@@ -939,15 +923,9 @@ void func_8FC0231C(s32 arg0) {
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: StageContext_Allocate is declared in port_types.h
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern void func_80047588(s32, s32);
 // PORT: func_8004C09C is declared in port_types.h
 // PORT: func_80008514 is declared in port_types.h
-extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
-extern void func_80008574(void);
 extern void func_80047610(void);
-extern void Gfx_FreeDisplayListBuffers(void);
 s32 fragment84_main(s32 arg0, s32 arg1) {
     void *sp24; // PORT: a pointer (was 32-bit)
 

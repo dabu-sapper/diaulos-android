@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment20.h"
+#include "controller.h"
 extern s32 D_826153D4, D_826153D8, D_826153DC;
 
 extern s16 D_8261575C, D_82615760, D_82615764;
@@ -204,7 +205,7 @@ void func_82604628(s16 *arg0, s32 arg1, s32 arg2) {
 }
 
 extern void func_826043F8(s16 *, s16 *, s32, s32);
-extern s32 func_8004C8C0(s32);
+extern s32 func_8004C8C0(u16 arg0); // PORT: as defined in src/4CC20.c
 s32 func_826046D0(s32 arg0, s32 arg1) {
     s16 value;
     s32 result;
@@ -240,7 +241,7 @@ s32 func_82604720(void **arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 extern void func_82604628(s16 *, s32, s32);
-extern s32 func_8004C8C0(s32);
+extern s32 func_8004C8C0(u16 arg0); // PORT: as defined in src/4CC20.c
 s32 func_826047C4(s32 arg0, s32 arg1) {
     s16 value;
     s32 result;
@@ -672,7 +673,6 @@ void func_82605218(BattlePrepUi *arg0, BattlePrepPanel *arg1) {
 }
 
 /* mkdraft:func_826053A4 begin */
-extern s16 D_82615504[];
 // PORT: func_8004C874 is declared in port_types.h
 
 void func_826053A4(BattlePrepUi *arg0, BattlePrepPanel *arg1) {
@@ -774,7 +774,7 @@ void func_826053A4(BattlePrepUi *arg0, BattlePrepPanel *arg1) {
 
 /* mkdraft:func_826057A8 begin */
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_80049148(s32, s32, const char *, ...);
+extern s32 func_80049148(s32 font, s32 flags, const char *format, ...); // PORT: as defined in src/47580.c
 extern s32 func_800472E0(u8 *);
 
 void func_826057A8(BattlePrepUi *arg0, BattlePrepPanel *arg1) {
@@ -832,7 +832,6 @@ s32 func_826058CC(s32 arg0) {
 }
 
 /* mkdraft:func_82605908 begin */
-extern s16 D_82615504[];
 // PORT: func_8004C874 is declared in port_types.h
 extern s32 func_826058CC(s32);
 
@@ -1205,11 +1204,10 @@ void func_82605FE4(BattlePrepUi *arg0, BattlePrepPanel *arg1)
 /* mkdraft:func_82605FE4 end */
 
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_80049148(s32, s32, const char *, ...);
+extern s32 func_80049148(s32 font, s32 flags, const char *format, ...); // PORT: as defined in src/47580.c
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_82614F40(u16 *, u16 *, u16, s32);
 extern void func_826150A4(s8 *, s32, u16, s32, s32, int);
-extern s16 D_82615504[];
 
 void func_826063AC(BattlePrepUi *arg0, BattlePrepPanel *arg1) {
     u8 *state;
@@ -1321,7 +1319,7 @@ void func_8260675C(u8 *arg0) {
     }
 }
 
-extern void func_800226C0(s32);
+extern void func_800226C0(u32 arg0); // PORT: as defined in src/audio_cue_dispatch.c
 void func_82606784(u8*a0,s32 a1,s32 a2,s32 a3){if(*(s16*)(a0+6)==0){*(s16*)(a0+6)=1;*(s16*)(a0+8)=0;*(s16*)(a0+0x1C)=a1;*(s16*)(a0+0x1E)=a3;*(s16*)(a0+0x20)=a2;*(s16*)(a0+0x22)=a3;func_800226C0(0x6D);}}
 
 void func_826067D4(arg0)
@@ -1961,11 +1959,9 @@ void func_826082C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
 }
 
 /* mkdraft:func_8260850C begin */
-extern Gfx *D_800D0510;
-extern u8 D_80094E78[];
 extern s32 func_8004D1FC(u8 *);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
 // PORT: func_8004C990 is declared in port_types.h
 
 void func_8260850C(u8 *arg0, s32 arg1) {
@@ -2013,11 +2009,9 @@ void func_8260850C(u8 *arg0, s32 arg1) {
 }
 /* mkdraft:func_8260850C end */
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E78[];
 extern s32 func_8004D1FC(u8 *);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
 // PORT: func_8004C990 is declared in port_types.h
 void func_8260899C(u8 *arg0, s32 arg1) {
     u8 *tex;
@@ -2063,7 +2057,7 @@ void func_8260899C(u8 *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_82608C1C begin */
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
 
 void func_82608C1C(u8 *arg0, s32 arg1) {
     s32 pad[2]; // FAKE: unused. Keeps the frame at 0xC8 so a0 has a home slot at
@@ -2154,7 +2148,7 @@ void func_82608EC4(u8 *arg0, s32 arg1) {
         }
     }
 }
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
 void func_826090F4(u8 *arg0, s32 arg1) {
     u8 *tex;
     s32 i;
@@ -2187,7 +2181,7 @@ void func_826090F4(u8 *arg0, s32 arg1) {
 
 /* mkdraft:func_8260933C begin */
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 
@@ -2244,7 +2238,7 @@ void func_8260933C(u8 *arg0, s32 arg1) {
 extern Color_RGB8 D_826156B8;
 extern Color_RGB8 D_826156BC;
 extern void func_800459AC();
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
 extern u8 *func_8004CA60(u8 *);
 // Draws a trainer card image (a texture file entry, header swapped at load) as two 64-row strips.
 void func_82609584(s32 arg0, s32 arg1, TextureRenderHeader *arg2, s32 arg3) {
@@ -2273,7 +2267,7 @@ void func_82609584(s32 arg0, s32 arg1, TextureRenderHeader *arg2, s32 arg3) {
 }
 
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 
 void func_82609730(BattlePrepPanel *arg0, s32 arg1) {
     s16 x;
@@ -2311,7 +2305,7 @@ void func_82609868(BattlePrepPanel *arg0, s32 arg1, u8 *arg2) {
     }
 }
 
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
 extern void func_80046204(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_82609938(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 temp_v0;
@@ -2332,7 +2326,7 @@ void func_82609938(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4, s32 arg5) {
 }
 
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 
 // Draws a type 4 panel's Pokémon icons (party of 3 or 6, or 2x2 for a wide layout).
 void func_82609A88(BattlePrepPanel *arg0, s32 arg1)
@@ -2453,9 +2447,7 @@ void func_82609D84(BattlePrepPanel *arg0, s32 arg1) {
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern Gfx *D_800D0510;
-extern u8 D_80094E78[];
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
 
 void func_8260A0B8(BattlePrepPanel *arg0, s32 arg1) {
     BattlePrepPanelData4 *rows;
@@ -2732,7 +2724,7 @@ void func_8260B424(void *arg0, s32 arg1) {
 
 /* mkdraft:func_8260B8CC begin */
 // PORT: func_8004C990 is declared in port_types.h
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
 
 void func_8260B8CC(s32 x, s32 y, s32 width, s32 height) {
     void *resource; // PORT: a pointer (was 32-bit)
@@ -2766,9 +2758,7 @@ void func_8260B8CC(s32 x, s32 y, s32 width, s32 height) {
 extern s32 func_8004D1FC(u8 *);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern void func_8260B8CC(s32, s32, s32, s32);
-extern u8 D_80094E78[];
 // PORT: func_8004C990 is declared in port_types.h
-extern Gfx * D_800D0510;
 void func_8260BBA8(void *arg0, s32 arg1) {
     void *temp_v0; // PORT: a pointer (was 32-bit)
     s16 sp4A;
@@ -2796,8 +2786,7 @@ void func_8260BBA8(void *arg0, s32 arg1) {
     }
 }
 
-extern u8 D_80094D90[];
-extern void Gfx_FillRectRgb(s16, s16, s16, s16, u8, u8, u8);
+extern void Gfx_FillRectRgb(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6); // PORT: as defined in src/44E70.c
 void func_8260BD50(u8 *arg0, s32 arg1) {
     s16 x = *(s16 *)(arg0 + 0x14) + *(s16 *)(arg0 + 0x10);
     s16 y = *(s16 *)(arg0 + 0x16) + *(s16 *)(arg0 + 0x12);
@@ -2812,9 +2801,7 @@ void func_8260BD50(u8 *arg0, s32 arg1) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094D90[];
-extern void Gfx_FillRectRgb(s16, s16, s16, s16, u8, u8, u8);
+extern void Gfx_FillRectRgb(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6); // PORT: as defined in src/44E70.c
 
 void func_8260BE24(u8 *arg0, s32 arg1) {
     s16 pad;
@@ -2901,9 +2888,7 @@ void func_8260BEF4(BattlePrepPanel *arg0, s32 arg1) {
 
 extern s32 func_8004D1FC(u8 *);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern Gfx *D_800D0510;
-extern u8 D_80094E78[];
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
 #define FRAME9(X, Y, W, H) \
     GfxRect_DrawTextured((s16) (X), (s16) (Y), (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth * 0), 0, 0x400, 0x400, 0); \
     GfxRect_DrawTextured((s16) ((X) + stripWidth), (s16) (Y), (s16) ((W) - (stripWidth * 2)), (s16) textureHeight, (s16) (stripWidth << 5), 0, 0, 0x400, 0); \
@@ -2913,7 +2898,6 @@ extern u8 D_80094E78[];
     GfxRect_DrawTextured((s16) ((X) + stripWidth), (s16) (((Y) + (H)) - textureHeight), (s16) ((W) - (stripWidth * 2)), (s16) textureHeight, (s16) ((stripWidth * 3) << 5), 0, 0, 0x400, 0); \
     GfxRect_DrawTextured((s16) (((X) + (W)) - stripWidth), (s16) (((Y) + (H)) - textureHeight), (s16) stripWidth, (s16) textureHeight, (s16) ((stripWidth * 3) << 5), 0, 0x400, 0x400, 0); \
     GfxRect_DrawTextured((s16) (((X) + (W)) - stripWidth), (s16) ((Y) + textureHeight), (s16) stripWidth, (s16) ((H) - (textureHeight * 2)), (s16) ((stripWidth * 3) << 5), 0, 0x400, 0, 0)
-extern u8 D_80094E38[];
 /* Filler for D_82615600..D_826156FB (fragment20 data blob), so
  * func_8260C2B0's statics land at D_826156FC (.data pinned in datamig_bss.ld). */
 static u8 sFragment20DataGap0[0xFC] = { 0 };
@@ -2948,7 +2932,7 @@ void func_8260C2B0(u8 *arg0, s32 arg1) {
     if (arg1 != 0) {
         phase = D_826156FC % (u32) (D_82615700 + D_82615704);
         gfx = D_800D0510++;
-        gfx->words.w0 = 0xDE000000; gfx->words.w1 = (uintptr_t)D_80094E38;
+        gfx->words.w0 = 0xDE000000; gfx->words.w1 = (uintptr_t)((u8 *)D_80094E38);
         func_8004D1FC((u8 *) texture);
         if (phase < D_82615700) {
             alpha = (phase * 0xFF) / D_82615700;
@@ -2973,7 +2957,7 @@ void func_8260C2B0(u8 *arg0, s32 arg1) {
 
 // PORT: func_8004D150 is declared in port_types.h
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 D_80094E78[];
+// PORT: D_80094E78 is declared in a header
 extern Gfx * D_800D0510;
 void func_8260C7D4(BattlePrepPanel *arg0, s32 arg1) {
     s16 y; s16 x; void *result; BattlePrepPanelData1 *d = &arg0->u.d1; s32 index; s32 stride;
@@ -2990,8 +2974,6 @@ void func_8260C7D4(BattlePrepPanel *arg0, s32 arg1) {
 /* mkdraft:func_8260C988 begin */
 // PORT: func_8004D150 is declared in port_types.h
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 D_80094E78[];
-extern Gfx * D_800D0510;
 
 void func_8260C988(BattlePrepPanel *arg0, s32 arg1) {
     s32 px; s32 yoff; s16 y; s16 x; void *result;
@@ -3023,11 +3005,9 @@ void func_8260C988(BattlePrepPanel *arg0, s32 arg1) {
 
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC();
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
-extern u8 D_80094E78[];
-extern Gfx * D_800D0510;
 void func_8260CC24(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *base;
     u8 *tex;
@@ -3204,7 +3184,7 @@ extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s32);
 // PORT: func_8004D1C4 is declared in port_types.h
 // PORT: func_80008494 is declared in port_types.h
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
-extern u8 D_80094E78[];
+// PORT: D_80094E78 is declared in a header
 extern Gfx * D_800D0510;
 
 // Draws a type 6 panel's Poké Ball covers.
@@ -3280,8 +3260,6 @@ void func_8260D440(void *arg0, s32 arg1) {
 /* mkdraft:func_8260D820 begin */
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
-extern u8 D_80094E78[];
-extern Gfx *D_800D0510;
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s32);
 // PORT: func_8004D19C is declared in port_types.h
 // PORT: func_80008494 is declared in port_types.h
@@ -3349,8 +3327,6 @@ void func_8260D820(u8 *arg0, s32 arg1) {
 /* mkdraft:func_8260D820 end */
 
 /* mkdraft:func_8260DB98 begin */
-extern u8 D_80094E78[];
-extern Gfx * D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 
@@ -3408,8 +3384,6 @@ void func_8260DB98(u8 *arg0, s32 arg1) {
 
 // PORT: func_8004D19C is declared in port_types.h
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 D_80094E78[];
-extern Gfx * D_800D0510;
 void func_8260DD84(u8 *arg0, s32 arg1) {
     u8 *tex;
     s32 i;
@@ -3504,7 +3478,7 @@ extern void func_800499EC(void);
 void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
 void func_800496A4(s32 a0, s32 a1);
 void func_8004989C(s32 arg0);
-extern void func_800495BC(s32, s32, s32 *);
+extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...); // PORT: as defined in src/47580.c
 void func_8260E1B4(void *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s16 sp26;
     s16 sp24;
@@ -3529,7 +3503,7 @@ void func_8260E1B4(void *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     func_800499EC();
 }
 
-extern void func_800495BC(s32, s32, s32 *);
+extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...); // PORT: as defined in src/47580.c
 extern void func_800496A4(s32 a0, s32 a1);
 extern void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_8004989C(s32 arg0);
@@ -4086,7 +4060,7 @@ s32 func_8260F7C4(s32 arg0, s32 arg1) {
 }
 
 
-extern s32 func_8260F6C8(void *, u8 **, s32);
+extern s32 func_8260F6C8(void *arg0, u8 **arg1, s32 arg2); // PORT: as defined in src/fragments/battle_prep/fragment20_12C460.c
 extern s32 func_8260F7C4(s32, s32);
 extern void func_8260F084(void *, s32);
 
@@ -4234,7 +4208,6 @@ s32 func_8260F7FC(BattlePrepContext *arg0) {
             st->layoutCount++;
         }
         {
-            extern s16 D_82615504[];
             s32 total = D_82615504[1] * 2 + D_82615504[2] + D_82615504[3];
             pos = 0;
             for (i = 0; i < st->layoutCount; i++) {
@@ -4790,7 +4763,7 @@ void func_82611184(BattlePrepUi *arg0)
 
 extern s32 D_826153C4;
 extern void func_826078B4(void *);
-extern void func_800226C0(s32);
+extern void func_800226C0(u32 arg0); // PORT: as defined in src/audio_cue_dispatch.c
 extern void func_82606784(u8*a0,s32 a1,s32 a2,s32 a3);
 // Points the speech line's arrow at the picked card, then waits for A or a timeout.
 void func_826112CC(BattlePrepUi *arg0) {
@@ -4844,7 +4817,7 @@ extern s32 D_82615770;
 extern s32 D_82615774;
 extern s32 D_82615778;
 extern void func_826078B4(void *arg0);
-extern void func_800226C0(s32 arg0);
+extern void func_800226C0(u32 arg0); // PORT: as defined in src/audio_cue_dispatch.c
 extern void func_8260675C(u8 *arg0);
 
 // Drives the fade/spawn timer of one arena entry. arg0+0xA is the current alpha,
@@ -5359,7 +5332,7 @@ void func_826123B0(void *arg0) {
 /* mkdraft:func_826123B0 end */
 
 extern s32 D_826153C4;
-extern void func_800226C0(s32);
+extern void func_800226C0(u32 arg0); // PORT: as defined in src/audio_cue_dispatch.c
 extern void func_82606784(u8*a0,s32 a1,s32 a2,s32 a3);
 extern void func_826078B4(void *arg0);
 void func_826127A4(void *arg0) {
@@ -5533,8 +5506,10 @@ void func_82612BD0(void *arg0) {
 }
 
 #include "global.h"
+#include "C180.h"
 
-extern void func_800226C0(s32);
+
+extern void func_800226C0(u32 arg0); // PORT: as defined in src/audio_cue_dispatch.c
 extern s32 func_82604390(s32);
 extern s32 func_82610D14(void);
 extern s32 func_80054E10(void *);
@@ -6286,7 +6261,7 @@ void func_82614570(BattlePrepUi *arg0) {
     }
 }
 extern Gfx *D_800D0510;
-extern u8 D_80094E78[];
+// PORT: D_80094E78 is declared in a header
 extern s16 D_826157B8[];
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_826082C0(u8 *, u8 *, s32, s32);
@@ -6318,7 +6293,6 @@ void func_82614630(void *arg0) {
 
 // PORT: func_8004D19C is declared in port_types.h
 extern void func_82607E40(u8 *, u8 *, u8 *, u8 *, s32);
-extern u8 D_80094E78[];
 extern u8 D_8261551C[];
 extern u8 D_82615520[];
 void func_8261479C(void *arg0) {
@@ -6551,7 +6525,6 @@ void func_82614F40(u16 *arg0, u16 *arg1, u16 arg2, s32 arg3) {
 }
 
 /* mkdraft:func_826150A4 begin */
-extern s8 *HAL_Strcpy(s8 *, s8 *);
 // PORT: func_8004C54C is declared in port_types.h
 
 // FAKE: arg5 is int rather than the s32 (long) used elsewhere in this file; the comparison

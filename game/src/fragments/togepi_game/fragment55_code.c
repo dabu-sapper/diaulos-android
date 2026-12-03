@@ -1,5 +1,18 @@
 #include "global.h"
+#include "geo.h" // PORT: the render globals
 #include "fragment55.h"
+#include "3EA20.h"
+#include "3D630.h"
+#include "36300.h"
+#include "27590.h"
+#include "3A00.h"
+#include "BF50.h"
+#include "38A00.h"
+#include "3280.h"
+#include "7A50.h"
+#include "39C70.h"
+#include "audio_cue_dispatch.h"
+#include "65820.h"
 
 extern Stage55MainState gStage55MainState;
 
@@ -16,7 +29,6 @@ struct Stage55FadeModel {
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState(void);
 extern void func_8003F114(u8 *, s16, s16, void *);
 void func_86700020(s32 arg0, s32 arg1) {
     if (arg0 == 5) {
@@ -30,7 +42,6 @@ void func_86700020(s32 arg0, s32 arg1) {
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState(void);
 void func_867000C8(s32 arg0, s32 arg1) {
     if (arg0 == 5) {
         gDPPipeSync(D_800D0510++);
@@ -41,9 +52,6 @@ void func_867000C8(s32 arg0, s32 arg1) {
     }
 }
 
-extern void *D_8009491C;
-extern u32 func_8003570C(void);
-extern void GeoRender_ApplyMaterialState(void);
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 * func_8004CA60(u8 *);
 extern Gfx * D_800D0510;
@@ -82,7 +90,6 @@ void Stage55_DrawAnimatedResource(s32 arg0, s32 arg1) {
     }
 }
 
-extern void GeoRender_ApplyMaterialState(void);
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 * func_8004CA60(u8 *);
 extern Gfx * D_800D0510;
@@ -98,8 +105,6 @@ void func_86700318(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_86700418 begin */
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
-extern State86703DF4 D_86728408[];
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
@@ -141,7 +146,6 @@ void func_86700418(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_86700418 end */
 
-extern void *D_8009491C;
 // 0xAC-byte records; func_86700588 reads the word at 0x0 as an index into D_8670BD64.
 extern struct { s32 unk_00; u8 unk_04[0xA8]; } D_8672843C[];
 
@@ -170,10 +174,8 @@ void func_86700588(s32 arg0, s32 arg1) {
 }
 
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState(void);
 /* function: func_867006C4 */
 void func_867006C4(s32 arg0, s32 arg1) {
     void *context;
@@ -194,7 +196,6 @@ void func_867006C4(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_867007B4 begin */
 
-extern State86703DF4 D_86728408[];
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 
 
@@ -258,9 +259,6 @@ void func_867007B4(s32 arg0, u8 *arg1) {
 }
 /* mkdraft:func_867007B4 end */
 
-extern Stage55Slot D_8670C980[4][60];
-extern Row86706A30 D_86710C20[];
-extern Row86706A30 D_86711760[4][60];
 
 // Scans the 60 slots of row arg0 in groups of four and keeps the highest index whose z
 // is not above the running limit, not below the row z, and whose unk04[0] flag word is
@@ -317,10 +315,6 @@ s32 func_86700FD4(s32 arg0, s32 arg1) {
 // there and keeps the fragment layout.
 void func_86701224_padding(void) {}
 
-extern u32 func_8003570C(void);
-extern State86703DF4 D_86728408[];
-extern Row86706A30 D_86710C20[];
-extern Row86706A30 D_86711760[4][60];
 extern s32 D_86728328;
 
 
@@ -494,7 +488,6 @@ void func_867014C0(s32 idx, Ctx86701C6C *ctx) {
     }
 }
 
-extern f32 D_8670BAE8[];
 #define row (&D_86710C20[idx])
 #define e (&ENT_86701C6C(idx))
 // Pushes player idx back from the stage wall in its slot (dir from unk18) and sets
@@ -577,7 +570,6 @@ void func_86701874(s32 idx, Ctx86701C6C *ctx) {
 
 
 extern Ctx86701C6C D_8670C838;
-extern f32 D_8670BAE8[];
 extern s32 func_8670122C(s32);
 extern void func_867014C0(s32, Ctx86701C6C *);
 extern void func_86701874(s32, Ctx86701C6C *);
@@ -829,11 +821,6 @@ void func_86702434(void)
 }
 /* mkdraft:func_86702434 end */
 
-extern Stage55Slot D_8670C980[4][60];
-extern Row86706A30 D_867100C8[];
-extern Row86706A30 D_86710C20[];
-extern Row86706A30 D_86711760[4][60];
-extern State86703DF4 D_86728408[];
 extern void func_86702434(void);
 extern void func_87F0CB58(void);
 extern int guRandom(void);
@@ -960,7 +947,6 @@ f32 D_8670BDD8[12][3] = {
     { 0.4f, 0.4f, 0.4f }, { 0.4f, 0.4f, 0.4f }, { 0.4f, 0.4f, 0.4f },
     { 4.0f, 4.0f, 4.0f }, { 0.12f, 0.12f, 0.12f }, { 3.5f, 3.5f, 3.5f },
 };
-extern s32 D_8670FF08[];
 #define st (&D_86728408[idx])
 #define row (&D_86711760[idx][slotIdx])
 #define slot (&D_8670C980[idx][slotIdx])
@@ -1135,7 +1121,7 @@ loop:
 
 /* Rest of this object's .data, after func_86702E50's counter (0x8670BE68). */
 extern s32 D_1000000;
-extern u8 D_80126420[];
+// PORT: D_80126420 is declared in geo.h
 f32 D_8670BE6C = 3.0f;
 f32 D_8670BE70 = 0.55f;
 s16 D_8670BE74[2] = { 0x2C0, 0 };
@@ -1193,8 +1179,6 @@ s32 D_8670C0F8 = 40;
 s16 D_8670C0FC[2] = { 0x0D6D, 0 };
 
 extern u8 D_800CE060[];
-extern Row86706A30 D_86710C20[];
-extern State86703DF4 D_86728408[];
 void func_867035A8(void) {
     f32 scale;
     s32 i;
@@ -1218,8 +1202,6 @@ void func_867035A8(void) {
     }
 }
 
-extern Stage55Slot D_8670C980[4][60];
-extern Row86706A30 D_86711760[4][60];
 // PORT: func_8003F1DC is declared in port_types.h
 
 
@@ -1241,8 +1223,6 @@ void func_867036B4(s32 arg0) {
 s32 func_867037B8(s32 arg0, f32 arg1, f32 arg2) {
     extern struct Stage55FadeModel D_86710668[];
     extern f32 D_8670BAE8[], D_8670B350, D_8670B354;
-    extern s32 D_8670B3D8;
-    extern void func_80027A28(u16, u8);
     enum { TWO = 2 };
 
     s32 one = 1;
@@ -1407,7 +1387,6 @@ s32 func_867037B8(s32 arg0, f32 arg1, f32 arg2) {
     return 1;
 }
 
-extern s16 MathUtil_Atan2s(f32, f32);
 s16 func_86703D98(s8 arg0, s8 arg1) {
     if (arg1 > 0) {
         arg1 = 0;
@@ -1415,7 +1394,6 @@ s16 func_86703D98(s8 arg0, s8 arg1) {
     return MathUtil_Atan2s(arg0, arg1) - 0xC000;
 }
 
-extern State86703DF4 D_86728408[];
 void func_86703DF4(s32 arg0) {
     s32 count;
     s32 limit;
@@ -1439,9 +1417,7 @@ void func_86703DF4(s32 arg0) {
 void func_86703DF4_padding(void) {
 }
 
-extern Row86706A30 D_86710C20[];
 extern void func_87F03884(void *, s32, void *, f32, f32, f32, s32, f32, s32);
-extern u32 func_8003570C(void);
 void func_86703E9C(s32 arg0) {
     u32 rand2;
     s32 pad; // FAKE
@@ -1456,7 +1432,6 @@ void func_86703E9C(s32 arg0) {
 }
 
 /* mkdraft:func_86703F9C begin */
-extern u32 func_8003570C(void);
 
 void func_86703F9C(void) {
     s32 value;
@@ -1468,7 +1443,6 @@ void func_86703F9C(void) {
 }
 /* mkdraft:func_86703F9C end */
 
-extern void func_80027A28(u16, u8);
 void Stage55_UpdateModelSounds(s32 arg0) {
     Stage55SoundModel *model;
     model = (Stage55SoundModel *)&D_86710C20[arg0];
@@ -1503,7 +1477,6 @@ void Stage55_UpdateModelSounds(s32 arg0) {
 
 typedef struct Stage55FadeModel Stage55FadeModel;
 extern Stage55FadeModel D_86710668[];
-extern State86703DF4 D_86728408[];
 // PORT: func_8003F1DC is declared in port_types.h
 void Stage55_UpdateModelFade(s32 arg0) {
 
@@ -1537,17 +1510,13 @@ void Stage55_UpdateModelFade(s32 arg0) {
 extern State86703DF4 D_86728408x[];
 extern f32 D_80088E50[];
 extern f32 D_80087E50[];
-extern void ModelAnim_SetFrame(u8 *, s16);
-extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern s32 ModelAnim_SetAnimation(void *, s32);
-extern s32 ModelAnim_IsFinished(void *);
 extern void Audio_PlayDefaultSound(u16);
 extern f32 D_8670BE70;
 extern s32 D_8670BE78;
 extern f32 D_8670B350;
 extern f32 D_8670B354;
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
-extern void func_80027774(u16, s32);
 extern void func_87F0CA58(void);
 extern void func_87F0C930(void *);
 extern void func_87F0CB24(void);
@@ -2280,14 +2249,10 @@ void func_867043AC(s32 arg0, u8 *arg1) {
 }
 
 
-extern f32 D_8670BE7C;
-extern s16 D_8670BE80;
-extern s16 D_8670BE84;
 extern s16 D_8670BE88;
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
-extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, s32);
 
 
 s32 func_8670675C(s32 arg0, s32 arg1) {
@@ -2319,17 +2284,16 @@ s32 func_8670675C(s32 arg0, s32 arg1) {
 }
 
 extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
-extern s32 D_80094908;
-s32 GeoCallback_OrientToCamera(s32 arg0, void *arg1) {
+s32 GeoCallback_OrientToCamera(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 x;
     s16 y;
     s16 z;
 
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &x, &y, &z);
-        *(s16 *)((u8 *)arg1 + 0x1C) = y + 0x2000;
-        *(s16 *)((u8 *)arg1 + 0x1E) = z - 0x2000;
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
+        arg1->pitch = y + 0x2000;
+        arg1->yaw = z - 0x2000;
     }
     return 0;
 }
@@ -2376,7 +2340,6 @@ void Stage55_SpawnVariantEffect(s32 arg0) {
 }
 
 extern State86706A30 *D_87F119DC;
-extern Row86706A30 D_86710C20[];
 void func_86706A30(void) { f32 temp_fv0; temp_fv0 = D_87F119DC->in54; D_87F119DC->out58 = temp_fv0; D_8670C974 = temp_fv0; D_87F119DC->out48 = D_86710C20[D_87F119DC->index].x; D_87F119DC->out4C = D_86710C20[D_87F119DC->index].y + 120.0f; D_87F119DC->out50 = D_86710C20[D_87F119DC->index].z - 50.0f; }
 
 void func_86706AC8(s32 arg0) {
@@ -2398,8 +2361,6 @@ void func_86706AC8(s32 arg0) {
 
 /* mkdraft:func_86706B88 begin */
 extern State86706A30 *D_87F119DC;
-extern State86703DF4 D_86728408[];
-extern Row86706A30 D_86710C20[];
 extern f32 D_8670C068;
 extern s32 D_8670C06C;
 
@@ -2497,7 +2458,6 @@ extern void func_87F0252C(void *, void *, void *, s32);
 extern void func_87F0D48C(void *, void *, void *);
 // PORT: func_8003F03C is declared in port_types.h
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
-extern void func_8003EF60(void *);
 extern void func_80037E3C(void *, void *, void *); // PORT: void * where the definition takes a pointer
 extern void func_86702B28(void);
 extern void func_867043AC(s32, u8 *);
@@ -2507,18 +2467,8 @@ extern void Stage55_SpawnVariantEffect(s32);
 extern void func_87F06430(void *, s32);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 ModelAnim_SetAnimation(void *, s32);
-extern void ModelAnim_SetEventFrame(u8 *, s16);
-extern void ModelAnim_SetFrame(u8 *, s16);
-extern u32 func_8003570C(void);
 extern int guRandom(void);
 
-extern s32 D_8670FF08[12];
-extern State86703DF4 D_86728408[];
-extern Row86706A30 D_86711760[4][60];
-extern Row86706A30 D_86710C20[];
-extern Row86706A30 D_867111C0[];
-extern Row86706A30 D_867111E4[];
-extern Row86706A30 D_867100C8[];
 extern Row86706A30 D_867276F0[];
 extern Stage55FadeModel D_86710668[];
 extern Model86726A48 D_86726A48;
@@ -2793,7 +2743,6 @@ extern void func_87F09040(void);
 extern s32 D_8670C098;
 extern s32 D_8670BDC0;
 extern s32 D_8670BDC4;
-extern s32 D_8670B3D8;
 
 void func_86707E2C(void) {
     func_87F09040();
@@ -2948,12 +2897,10 @@ void func_867086EC(void) {
 }
 
 extern void BgStage_DrawFrame(void);
-extern void GfxImage_FillCurrent(Gfx **, u16);
 extern s32 D_8670C0C8;
 extern s32 D_8670C0CC;
 extern s32 D_8670C0D0;
-extern void GeoRender_AdvanceFrameCounter(void);
-extern void Geo_RenderRootNode(void *);
+// PORT: Geo_RenderRootNode is declared in 39C70.h
 extern void func_87F0CB68(void);
 extern void func_87F07FE8(void *);
 extern s32 D_8670D880;
@@ -2961,7 +2908,6 @@ extern void func_87F022F0(void);
 extern void func_87F0A5BC(void *);
 extern void func_87F0C88C(void *);
 extern void func_80008648(void);
-extern s16 D_8670BE80;
 extern Gfx * D_800D0510;
 void func_86708720(void) {
     BgStage_DrawFrame();
@@ -3026,14 +2972,6 @@ void func_86708720(void) {
     func_80008648();
 }
 
-extern Row86706A30 D_86710C20[];
-extern Row86706A30 D_867111C0[];
-extern Row86706A30 D_867100C8[];
-extern Row86706A30 D_86711760[4][60];
-extern Row86706A30 D_867111E4[];
-extern void ModelAnim_SetEventFrame(u8 *, s16);
-extern void ModelAnim_SetFrame(u8 *, s16);
-extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern s32 ModelAnim_SetAnimation(void *, s32);
 extern void func_8003F114(u8 *, s16, s16, void *);
 // PORT: func_8003F1DC is declared in port_types.h
@@ -3068,19 +3006,11 @@ void func_86708944(void) {
     }
 }
 
-extern Row86706A30 D_867111C0[];
-extern Row86706A30 D_867100C8[];
-extern Row86706A30 D_86710C20[];
-extern State86703DF4 D_86728408[];
 extern s32 StageContext_GetFadeMode(void);
 extern s32 StageFade_StartFromOpaque(s32);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void ModelAnim_SetEventFrame(u8 *, s16);
-extern void ModelAnim_SetFrame(u8 *, s16);
 extern s32 ModelAnim_SetAnimation(void *, s32);
-extern s32 ModelAnim_IsFinished(void *);
-extern void func_80027A28(u16, u8);
 extern void func_87F00688(void);
 
 
@@ -3162,14 +3092,11 @@ void func_86708B18(void)
 
 }
 
-extern Row86706A30 D_867111C0[];
 extern s32 D_8670D880;
 extern s32 func_87F08208(void *);
-extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern s32 ModelAnim_SetAnimation(void *, s32);
 extern void StageContext_SetClearColor(u16);
 extern void func_800225C4(s32);
-extern void func_800226C0(s32);
 extern void Audio_PlayDefaultSound(u16);
 extern s32 StageFade_StartFromTransparent(s32);
 void Stage55_UpdateTransition(void) {
@@ -3244,7 +3171,6 @@ void func_86709128(void) {
 
 /* mkdraft:func_86709130 begin */
 extern u8 *D_80087200;
-extern s32 D_8670B3D8;
 
 
 void func_86709130(void) {
@@ -3450,7 +3376,6 @@ void func_8670972C(void) {
 
 
 extern Flags8670C0D8 D_8670C0D8;
-extern State86703DF4 D_86728408[];
 // D_8672843C is declared earlier in fragment55_code.c (anon struct with unk_00);
 // do NOT redeclare it here - a second anonymous struct definition is a different
 // type and the build fails with "conflicting types for D_8672843C".
@@ -3516,9 +3441,6 @@ loop:
     }
 }
 
-extern Stage55Slot D_8670C980[4][60];
-extern Row86706A30 D_86711760[4][60];
-extern s32 D_8670FF08[];
 extern void func_87F0277C(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 
@@ -3551,15 +3473,9 @@ void Stage55_UpdateResourcePools(void) {
 
 extern f32 D_8670C100;
 extern f32 D_8670C104;
-extern s16 D_8670BE80;
-extern s16 D_8670BE84;
-extern State86703DF4 D_86728408[];
-extern Row86706A30 D_86710C20[];
-extern Row86706A30 D_86711760[4][60];
 extern void func_8003F114(u8 *, s16, s16, void *);
 // PORT: func_8003F1DC is declared in port_types.h
 extern s32 ModelAnim_SetAnimation(void *, s32);
-extern s32 ModelAnim_IsFinished(void *);
 
 void func_86709AD0(void) {
     s32 i;
@@ -3704,9 +3620,6 @@ void func_86709AD0(void) {
 f32 D_8670C100 = 200.0f;
 f32 D_8670C104 = 3380.0f;
 
-extern f32 D_8670BE7C;
-extern s16 D_8670BE80;
-extern s16 D_8670BE84;
 extern void func_8003F114(u8 *, s16, s16, void *);
 // PORT: func_8003F1DC is declared in port_types.h
 
@@ -3795,9 +3708,6 @@ void func_8670A07C(void) {
 }
 #undef ST
 
-extern f32 D_8670BE7C;
-extern s16 D_8670BE80;
-extern s16 D_8670BE84;
 // PORT: func_8003F1DC is declared in port_types.h
 
 void func_8670A404(void) {
@@ -3833,7 +3743,6 @@ extern void func_87F0C9D0(s32);
 extern void StageContext_SetClearColor(u16);
 extern s32 StageFade_StartFromTransparent(s32);
 extern s32 func_87F00930();
-extern s16 D_8670BE80;
 s32 func_8670A4D4(s32 arg0) {
     if (*(u8 *)((u8 *)D_8670FEB0 + 0x2180) == 4 && func_87F0C6F4(D_8670FEB8) != 0) {
         gStage55MainState.mode = 3;
@@ -3930,19 +3839,11 @@ s32 func_8670A4D4(s32 arg0) {
     return gStage55MainState.mode;
 }
 
-extern Row86706A30 D_867111C0[];
-extern Row86706A30 D_867100C8[];
-extern void ModelAnim_SetFrame(u8 *, s16);
-extern void ModelAnim_SetEventFrame(u8 *, s16);
 extern s32 ModelAnim_SetAnimation(void *, s32);
 extern void func_800086A4(s32);
-extern void func_80064D28(void);
 extern s32 func_8670A4D4(s32);
 extern void func_8003F114(u8 *, s16, s16, void *);
 // PORT: func_8003F1DC is declared in port_types.h
-extern f32 D_8670BE7C;
-extern s16 D_8670BE80;
-extern s16 D_8670BE84;
 void Stage55_RunStage(void) {
     s32 index;
     func_800086A4(2);

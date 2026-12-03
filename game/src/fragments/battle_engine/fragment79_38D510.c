@@ -613,7 +613,7 @@ void func_8411EF20(ActivePokemon *arg0) {
     arg0->displayObject.animType = 3;
 }
 
-extern void func_8411EF08(ActivePokemon *);
+// PORT: func_8411EF08 is declared by the port (merge)
 extern ActivePokemon *func_8411E164(ActivePokemon *);
 extern void func_8411EE74(ActivePokemon *);
 void func_8411EF2C(ActivePokemon *arg0) {
@@ -635,7 +635,7 @@ extern void func_8411E084(void *, void *);
 #else
 extern void func_8411E084(ActivePokemon *, f32 *);
 #endif
-extern f32 func_8411E1CC(ActivePokemon *arg0);
+// PORT: func_8411E1CC is declared by the port (merge)
 f32 func_8411EF90(u8 *arg0) {
     f32 position[3]; // PORT: retail passed values - 1, so values[0] was the position's y
     f32 values[2];

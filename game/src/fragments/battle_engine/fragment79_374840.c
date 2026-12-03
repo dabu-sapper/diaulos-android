@@ -1,13 +1,14 @@
 #include "global.h"
 #include "fragment79.h"
+#include "geo.h"
 
 
 intptr_t func_84104FB0(u8 *arg0) { // PORT: unk_000.unk_14 is pointer-sized (the shape's particle)
     return ((S1_unk_D_86002F58_004_000 *)arg0)->unk_000.unk_14;
 }
 
-extern u8 *D_8009491C;
-extern GfxImage *func_8411EF64(ActivePokemon *);
+// PORT: D_8009491C is declared in a header
+extern GfxImage *func_8411EF64(ActivePokemon *arg0); // PORT: as defined in src/fragments/battle_engine/fragment79_38D510.c
 Gfx *func_84104FB8(Gfx *gfx, s32 frame) {
     u8 *tex = (u8 *)func_8411EF64(((BattleParticle *)func_84104FB0(D_8009491C))->owner) /* PORT: typed */;
     u32 width = *(u16 *)(tex + 4);
@@ -19,9 +20,8 @@ Gfx *func_84104FB8(Gfx *gfx, s32 frame) {
     return gfx;
 }
 
-extern Gfx *D_800D0510;
 extern Gfx *func_84104FB8(Gfx *, s32);
-void func_841050E4(s32 arg0, u8 *arg1) {
+void func_841050E4(s32 arg0, S1_GraphNode *arg1) {
     if (arg0 == 5) {
         D_800D0510 = func_84104FB8(D_800D0510, ((S1_unk_D_86002F58_004_000 *)arg1)->unk_000.unk_14); // PORT: typed
     }

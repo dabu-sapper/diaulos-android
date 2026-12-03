@@ -1,5 +1,13 @@
 #include "global.h"
 #include "8470.h"
+#include "3E40.h"
+#include "78D0.h"
+#include "95C0.h"
+#include "AC80.h"
+#include "dp_intro.h"
+#include "3280.h"
+#include "35D60.h"
+#include "7A50.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void Gfx_SwapDisplayListBuffer(void);
@@ -7,7 +15,6 @@ void Gfx_SwapDisplayListBuffer(void);
 
 
 StageContextRecord *D_800D0554; // PORT: a host pointer, defined here (the lifter placed it in an N64-sized block)
-extern Gfx *D_800D0510;
 void StageFade_Update(void) {
     u8 alpha, red, green, blue;
     if (((u8 *)D_800D0554)[0x11] != 0) {
@@ -105,7 +112,6 @@ void Gfx_SetDefaultGeometryState(void) {
     gSPTexture(D_800D0510++, 0, 0, 0, G_TX_RENDERTILE, G_OFF);
 }
 
-extern void GfxImage_ResetCurrent(void);
 extern s32 func_8000339C(void);
 // PORT: Memmap_SetSegmentMap is declared in memmap.h
 // PORT: Memmap_SetSegments is declared in memmap.h
@@ -118,12 +124,7 @@ void func_80007E18(void) {
 }
 
 extern s32 D_80087234;
-extern void GfxImage_SetRenderTarget(Gfx **, void *);
-extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
-extern void func_8000B0F0(void);
-extern void TextRenderer_FlushQueuedStrings(Gfx **, s32);
-extern void draw_profiler(s32);
-extern void func_800034E4(Gfx **);
+// PORT: GfxImage_SetRenderTarget is declared in 7A50.h
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 void StageLoader_SetupFrame(void) {
     GfxImage_SetRenderTarget(&D_800D0510, D_800D0554->images[D_800D0554->currentImage]);
@@ -188,9 +189,7 @@ void func_80008188(void) {
 
 // PORT: StageContextRecord is in port_types.h
 // PORT: main_pool_alloc is declared in main_pool.h
-extern s32 Display_GetFramebufferClearColor(void);
 // PORT: func_800071A4 is declared in port_types.h
-extern void GfxImage_AttachDepthBuffer(u8 *, u8 *);
 StageContextRecord *StageContext_Allocate(s8 resolution, s8 mode, s8 imageCount, s8 depthFlag, s8 type, s32 allocate) {
     StageContextRecord *context;
     s32 index;
@@ -260,10 +259,7 @@ void StageContext_SaveAndSwitch(void *arg0) {
     D_800D0554 = arg0;
 }
 
-extern void func_8003539C(void);
 // PORT: Display_QueueFramebufferRequest is declared in port_types.h
-extern void Display_WaitForCompletion(void);
-extern u8 func_80002014(void);
 extern void Display_ClearFramebufferLine(u16);
 void func_80008514(void *arg0) { // PORT: the stage context (was s32)
     D_800D0554 = arg0;
@@ -275,7 +271,6 @@ void func_80008514(void *arg0) { // PORT: the stage context (was s32)
     StageLoader_SwapDisplayListAndReset();
 }
 
-extern void Display_WaitForFrames(s32);
 void func_80008574(void) {
     if (D_800D0554 != 0) {
         func_80008188();
@@ -299,7 +294,7 @@ void StageLoader_WaitForRetrace(void) {
     }
 }
 
-extern Gfx *D_800D0510; void func_80008624(void) { Memmap_SetSegments(&D_800D0510); }
+void func_80008624(void) { Memmap_SetSegments(&D_800D0510); } // PORT: Memmap_SetSegments (was func_80002178)
 
 s32 func_80008648(void) {
     StageLoader_BeginFrame();

@@ -1,5 +1,6 @@
 #include "229E0.h"
 #include "3D630.h"
+extern u8 D_801261B1; // PORT: declaration kept from the port branch (merge)
 
 
 void func_8003CA30(Gfx* arg0, S1_arg1_func_81407874_014_000_010* arg1) {

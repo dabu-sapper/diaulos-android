@@ -4,7 +4,7 @@
 
 
 /* mkdraft:func_80065220 begin */
-extern u8 D_82900000;
+// PORT: D_82900000 is declared in a header
 extern u8 D_82E00000[];
 extern u8 D_83400000[];
 extern u8 D_87F00000[];
@@ -241,7 +241,7 @@ void func_80065A18(void) {
     }
 }
 
-extern u8 D_82900000;
+// PORT: D_82900000 is declared in a header
 extern u8 fragment15_ROM_START;
 extern u8 fragment67_ROM_START;
 extern u8 fragment68_ROM_START;

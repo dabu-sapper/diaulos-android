@@ -1,8 +1,14 @@
 #include "global.h"
 #include "fragment63.h"
+#include "3FBE0.h"
+#include "3280.h"
+#include "3A00.h"
+#include "40600.h"
+#include "4CC20.h"
+#include "geo.h"
 
 
-extern void *D_87F119DC;
+#include "fragment64_shared.h"
 extern void func_87F0B4AC(void *, f32 *, f32 *, s16 *);
 extern void func_87F0D1A8(void *, void *, s32, s32, s32);
 void func_87E12120(void) {
@@ -22,20 +28,17 @@ void func_87E12120(void) {
     }
 }
 
-extern Gfx *D_800D0510;
 
-extern void *D_8009491C;
 
-extern void *func_8004CA60(void *);
 
 extern void GeoRender_ApplyMaterialState(void);
 
 void func_87E121AC(s32 arg0, s32 arg1) {
-    u8 *var_v0;
+    S1_unk_D_86002F58_004_000 *var_v0;
     u8 *var_a3;
     if (arg0 == 5) {
         var_v0 = D_8009491C;
-        var_a3 = *(u8 **)(var_v0 + 20);
+        var_a3 = var_v0->unk_000.unk_14;
         {
             volatile Gfx *pipe = D_800D0510++;
             pipe->words.w1 = 0;
@@ -58,11 +61,7 @@ void func_87E121AC(s32 arg0, s32 arg1) {
             break;
         case 4: case 5: case 6: case 7:
             gDPSetCombine(D_800D0510++, 0x50FFFF, 0xFFFFF238);
-            {
-                Gfx *env = D_800D0510++;
-                env->words.w0 = 0xFB000000;
-                env->words.w1 = (_SHIFTL(var_v0[63], 0, 8) | (_SHIFTL(var_v0[62], 8, 8) | (_SHIFTL(var_v0[61], 16, 8) | _SHIFTL(var_v0[60], 24, 8))));
-            }
+            gDPSetEnvColor(D_800D0510++, var_v0->unk_03C.r, var_v0->unk_03C.g, var_v0->unk_03C.b, var_v0->unk_03C.a);
             break;
         }
         gSPSegment(D_800D0510++, 15, func_8004CA60(*(void **)(var_a3 + 4)));
@@ -146,7 +145,6 @@ void func_87E12568(s32 arg0) {
     // PORT: MainPool_AllocState is declared in a header (memmap.h, main_pool.h)
     extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
     // PORT: MainPool_FinalizeAllocation is declared in a header (memmap.h, main_pool.h)
-    extern void func_87E123B8(s32);
 
     sp24 = (u8 *)main_pool_alloc(0xC60, 0);
     sp20 = (u8 *)main_pool_alloc(0x4A0, 0);
@@ -186,8 +184,6 @@ void func_87E12568(s32 arg0) {
     func_87E123B8(arg0);
 }
 
-extern void func_8004C8C0(s32);
-extern void func_87E12568(s32);
 void func_87E12674(s32 arg0, s32 arg1) {
     *(s32 *)arg0 = arg1;
     func_8004C8C0(0x167);
@@ -243,7 +239,6 @@ void func_87E127B8(void *arg0, s32 arg1, void **arg2, void **arg3) {
     }
 }
 
-extern void func_87E126D4(s32, void *, s32, s32, s32);
 void func_87E127FC(s32 arg0) {
     func_87E126D4(arg0, &D_87E1ABC4, 0, 30, 4096);
 }

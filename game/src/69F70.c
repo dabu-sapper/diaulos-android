@@ -1,12 +1,16 @@
 #include "global.h"
 #include "69F70.h"
+#include "3280.h"
+#include "65820.h"
+#include "6AA80.h"
+#include "26CC0.h"
+#include "35D60.h"
 
 
 extern SceneConfig69900 D_8009DF40;
 extern s16 func_80064CC4(void);
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern void *func_8006C58C(void);
 extern void (*Fragment_Load(s32, u8 *, u8 *))(void);
 // PORT: Fragment_LoadAndCall is declared in port_types.h
@@ -16,11 +20,7 @@ extern void *func_8006C644(void);
 extern s32 func_8006A328(u16);
 extern s32 func_8006A2F8(u16);
 extern s32 func_8006A2EC(void);
-extern s32 Game_SetState(s32);
 
-extern u8 D_81600000[];
-extern u8 fragment11_ROM_START[];
-extern u8 fragment12_ROM_START[];
 extern u8 fragment27_ROM_START[];
 
 void func_80069370(void) {
@@ -64,7 +64,7 @@ void func_80069370(void) {
                 Fragment_Load((((u32)D_84200000 & 0x0FF00000) >> 20) - 16, fragment80_ROM_START, fragment81_ROM_START);
                 Fragment_Load((((u32)D_81600000 & 0x0FF00000) >> 20) - 16, fragment11_ROM_START, fragment12_ROM_START);
                 if (Fragment_LoadAndCall((((u32)D_81400000 & 0x0FF00000) >> 20) - 16,
-                                         fragment12_ROM_START, fragment13_ROM_START, 0, (uintptr_t)temp) != 1) {
+                                         ((u8 *)fragment12_ROM_START), fragment13_ROM_START, 0, (uintptr_t)temp) != 1) {
                     state = 0;
                 } else {
                     state = 6;
@@ -124,7 +124,7 @@ s32 func_80069750(s32 arg0) {
 /* mkdraft:func_800697B8 begin */
 extern s32 Audio_SetModeBlocking(s32, s32, s32);
 // PORT: Fragment_LoadAndCall is declared in port_types.h
-extern u8 D_82900000;
+// PORT: D_82900000 is declared in a header
 extern u8 D_82E00000;
 extern u8 fragment67_ROM_START[];
 extern u8 fragment68_ROM_START[];
@@ -153,7 +153,7 @@ s32 func_800697B8(void) {
 extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern void (*Fragment_Load(s32, u8 *, u8 *))(void);
 // PORT: Fragment_LoadAndCall is declared in port_types.h
-extern u8 D_87F00000;
+// PORT: D_87F00000 is declared in a header
 extern u8 D_83400000;
 
 void func_80069868(void) {
@@ -178,12 +178,8 @@ extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern void Audio_RequestIfChanged(s32);
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern s32 Game_SetState(s32);
-extern u8 D_81600000[];
 extern u8 fragment67_ROM_START[];
 extern u8 fragment68_ROM_START[];
-extern u8 fragment11_ROM_START[];
-extern u8 fragment12_ROM_START[];
 extern u8 fragment15_ROM_START[];
 extern u8 fragment27_ROM_START[];
 
@@ -249,7 +245,7 @@ void func_80069900(void) {
                 Fragment_Load((((u32)D_84200000 & 0x0FF00000) >> 20) - 16, fragment80_ROM_START, fragment81_ROM_START);
                 Fragment_Load((((u32)D_81600000 & 0x0FF00000) >> 20) - 16, fragment11_ROM_START, fragment11_ROM_END);
                 if (Fragment_LoadAndCall((((u32)D_81400000 & 0x0FF00000) >> 20) - 16,
-                                         fragment12_ROM_START, fragment13_ROM_START, 0, (uintptr_t)selected) != 1) {
+                                         ((u8 *)fragment12_ROM_START), fragment13_ROM_START, 0, (uintptr_t)selected) != 1) {
                     state = 3;
                 } else {
                     state = 6;

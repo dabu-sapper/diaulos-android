@@ -1,5 +1,6 @@
 #include "global.h"
 #include "7A50.h"
+#include "3280.h"
 
 
 S1_unk_D_800A7440* GfxRect_SetBounds(S1_unk_D_800A7440* arg0, s16 x1, s16 y1, s16 x2, s16 y2) {

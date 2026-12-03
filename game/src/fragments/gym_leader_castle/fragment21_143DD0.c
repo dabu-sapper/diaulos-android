@@ -1,15 +1,25 @@
 #include "global.h"
 #include "fragment21.h"
-
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_800225C4(s32);
 void func_80035424(s32);
 s32 func_82503988(void);
 void func_82507BFC(void);
-
 extern void Audio_RequestIfChanged(s32);
-extern void func_800226C0(s32);
-extern void *D_80087200;
+#include "4420.h"
+#include "65820.h"
+#include "6DDA0.h"
+#include "78D0.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "3280.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "8470.h"
+#include "fragments/battle_setup_ui_support/fragment18.h"
+#include "controller.h"
+extern void func_800355E4(s32);
+
 extern void func_8004C4B0();
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
@@ -21,7 +31,6 @@ s32 func_82503DDC(void);
 
 s32 func_82503E50(void) { s32 result; result = 0; if (func_82502104() != 0) { if (func_82502114() == 0x201) { result = 2; } else { result = 1; } } return result; }
 
-extern s32 func_82507CF4();
 s32 func_82503E98(void) {
     s32 result = 0;
     if (func_82507CF4() != 0) {
@@ -47,12 +56,7 @@ s32 func_82503EF8(void) {
 }
 
 extern void func_82507B6C(s32, s16);
-extern s32 StageContext_GetFadeMode(void);
 extern s32 func_82507AF4(void);
-extern void func_81700C0C(s32);
-extern void StageContext_SetClearColor(s32);
-extern void StageFade_StartFromTransparent(s32);
-extern s32 func_80001FF0(void);
 s32 func_82503F28(s32 arg0, s32 arg1) {
     static struct {
         s16 unk0;
@@ -70,7 +74,7 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
     switch (arg0) {
         case 0:
             if (StageContext_GetFadeMode() == 0) {
-                if (func_82502E60(*(s16 *)D_82508F68, D_82508F6A, *(s16 *)((u8 *)D_82508680 + 2), D_82508D10,
+                if (func_82502E60(*(s16 *)D_82508F68, D_82508F6A, D_82508680->unk_02, D_82508D10,
                                   *(u16 *)D_82508FD0) == 0) {
                     state = 2;
                     func_82507AF4();
@@ -222,15 +226,7 @@ end:
 extern void func_8004C4B0();
 extern void func_8004C398();
 extern void func_80008624();
-extern void func_800086A4();
-extern s32 StageContext_GetFadeMode(void);
-extern void StageFade_StartFromOpaque();
-extern void StageLoader_WaitForRetrace(void);
-extern void func_80064D28();
-extern void func_8170024C();
 extern void Fragment21_UpdateContextAndRecords();
-extern void func_82502EBC();
-extern s32 func_82503F28();
 s32 func_825043AC(s32 arg0, s32 arg1) {
     s32 state = 0;
     s32 result;
@@ -272,7 +268,7 @@ s32 func_825043AC(s32 arg0, s32 arg1) {
 
 // PORT: Fragment_LoadAndCall is declared in port_types.h
 // PORT: func_800718B8 is declared in port_types.h
-extern u8 D_82C00000;
+// PORT: D_82C00000 is declared in a header
 extern u8 fragment83_ROM_START;
 extern u8 fragment84_ROM_START;
 
@@ -287,22 +283,22 @@ void func_82504524(void) {
     state = D_82508F68;
     node = *(u8 **)(state + 0x1C);
     entry = *(s16 *)(state + 2) * 0x30 + *(u8 **)(node + 0x1C);
-    *(s16 *)((u8 *)D_82508680 + 8) = *(s16 *)state;
-    switch (*(s16 *)((u8 *)D_82508680 + 8)) {
+    D_82508680->unk_08 = *(s16 *)state;
+    switch (D_82508680->unk_08) {
         case 1:
-            *(s16 *)((u8 *)D_82508680 + 0xA) = D_82508F6A;
+            D_82508680->unk_0A = D_82508F6A;
             if (*(s16 *)(entry + 0x20) != -1) {
-                *(s16 *)((u8 *)D_82508680 + 0xA) -= 1;
-                if (*(s16 *)((u8 *)D_82508680 + 0xA) < 0) {
-                    *(s16 *)((u8 *)D_82508680 + 0xA) = 0;
+                D_82508680->unk_0A -= 1;
+                if (D_82508680->unk_0A < 0) {
+                    D_82508680->unk_0A = 0;
                 }
             }
             break;
         case 3:
-            *(s16 *)((u8 *)D_82508680 + 0xC) = D_82508F6A;
+            D_82508680->unk_0C = D_82508F6A;
             break;
         case 2:
-            *(s16 *)((u8 *)D_82508680 + 0xE) = D_82508F6A;
+            D_82508680->unk_0E = D_82508F6A;
             break;
     }
 }
@@ -325,23 +321,14 @@ extern u8 D_446E30[];
 extern u8 D_447D00[];
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
-extern void func_80047588(s32, s32);
-extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void func_80055948(s32);
-extern void func_82502854(s32);
 // PORT: func_80008514 is declared in port_types.h
-extern s32 func_8006D268(s32);
-extern s32 func_82504BA0(s32 *, s32);
-extern void func_80008574(void);
 extern void func_80047610(void);
-extern void Gfx_FreeDisplayListBuffers(void);
 
-extern void StageLoader_WaitForRetrace(void);
 extern void Audio_RequestIfChanged(s32);
-extern void func_80064D28();
-extern void * D_80087200;
+extern void func_800355E4(s32);
+
 void func_82504628(s32 arg0, u8 *arg1) {
     s32 state;
     s32 prev;

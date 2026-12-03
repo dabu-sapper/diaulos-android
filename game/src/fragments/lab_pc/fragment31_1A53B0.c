@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment31.h"
+#include "C180.h"
+#include "47580.h"
+#include "fragment30_globals.h"
 
 
 typedef struct LabPCListExchangeMotion {
@@ -10,10 +13,7 @@ typedef struct LabPCListExchangeMotion {
     s8 names[2][32];
 } LabPCListExchangeMotion;
 
-extern void *D_8800EF54;
-extern Gfx *D_800D0510;
-extern s16 D_8800EF58;
-extern void func_8004972C(s32, s32, s32, s32);
+
 extern void func_8820AAD0(s16, s16, void *);
 
 void LabPC_DrawListFadeHighlights(void) {
@@ -84,14 +84,10 @@ void LabPC_SetListExchangeAlphaCompare(u8 alpha) {
 
 // The list's entry pointer and four metadata bytes are exchanged together.
 
-extern u8 D_8800EF50[];
-extern s8 **D_88234670[];
-extern s8 *HAL_Strcpy(s8 *, s8 *);
-extern void func_882129DC(s16, s16, s32);
-extern void func_88212A3C(s16, s16, u8);
+
 
 void LabPC_DrawListExchangeEntries(void) {
-    LabPCListExchangeMotion *motion = *(LabPCListExchangeMotion **)(D_8800EF50 + 4);
+    LabPCListExchangeMotion *motion = (D_8800EF50.data);
     s32 i;
     s16 half;
     s16 alpha;
@@ -101,14 +97,14 @@ void LabPC_DrawListExchangeEntries(void) {
     u8 *saved_list;
 
     func_88230D80(&half, &alpha);
-    if (half >= *(s16 *)(D_8800EF50 + 8)) {
+    if (half >= D_8800EF50.count) {
         alpha = -alpha;
-        if (half == *(s16 *)(D_8800EF50 + 8)) {
-            switch (*(s32 *)D_8800EF50) {
+        if (half == D_8800EF50.count) {
+            switch (D_8800EF50.mode) {
             case 10:
             case 11:
             case 12:
-                if (*(s32 *)D_8800EF50 == 10) {
+                if (D_8800EF50.mode == 10) {
                     saved = *(LabPCExchangeEntries *)(motion->lists[0] + 16);
                     *(LabPCExchangeEntries *)(motion->lists[0] + 16) = *(LabPCExchangeEntries *)(motion->lists[1] + 16);
                     *(LabPCExchangeEntries *)(motion->lists[1] + 16) = saved;
@@ -125,7 +121,7 @@ void LabPC_DrawListExchangeEntries(void) {
                         HAL_Strcpy(D_88234670[(*(u8 **)motion->lists[i])[8] - 1][motion->lists[i][4]], motion->names[i]);
                     }
                 }
-                switch (*(s32 *)D_8800EF50) {
+                switch (D_8800EF50.mode) {
                 case 10:
                 case 12:
                     for (i = 0; i != 2; i++) {
@@ -150,7 +146,7 @@ void LabPC_DrawListExchangeEntries(void) {
                 LabPC_SetListExchangeAlphaCompare(255);
             }
             func_882129DC(x, y, (s32)D_88234670[(*(u8 **)motion->lists[i])[8] - 1][motion->lists[i][4]]);
-            if (*(s32 *)D_8800EF50 == 13) {
+            if (D_8800EF50.mode == 13) {
                 LabPC_SetListExchangeAlphaCompare(255);
             } else {
                 LabPC_SetListExchangeAlphaCompare(alpha);

@@ -1,5 +1,11 @@
 #include "global.h"
 #include "fragment44.h"
+extern void *D_8AF37030, *D_8AF35188, *D_8AF35174, *D_8AF35178; // PORT: declaration kept from the port branch (merge)
+extern void *D_8AF351A4; // PORT: declaration kept from the port branch (merge)
+// PORT: D_8AF3517C is declared in a header
+// PORT: D_8AF3518C is declared in a header
+// PORT: D_8AF3517C is declared in a header
+// PORT: D_8AF3518C is declared in a header
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8 func_8005431C(void);
@@ -396,14 +402,14 @@ extern u8 func_80062D98(u8 arg0);
 extern u8 func_80062DD4(u8 arg0);
 extern u8 func_80062E10(u8 arg0);
 extern s16 func_8AF01530(s16 arg0);
-extern void *D_8AF3517C;
-extern void *D_8AF35184;
-extern void *D_8AF3518C;
-extern void *D_8AF35190;
-extern void *D_8AF35194;
-extern void *D_8AF35198;
-extern void *D_8AF3519C;
-extern void *D_8AF351A0;
+// PORT: D_8AF3517C is declared in a header
+// PORT: D_8AF35184 is declared in a header
+// PORT: D_8AF3518C is declared in a header
+// PORT: D_8AF35190 is declared in a header
+// PORT: D_8AF35194 is declared in a header
+// PORT: D_8AF35198 is declared in a header
+// PORT: D_8AF3519C is declared in a header
+// PORT: D_8AF351A0 is declared in a header
 
 
 void func_8AF1A2B8(void *arg0)
@@ -547,8 +553,8 @@ extern void func_8AC06E98(void *);
 extern s32 func_8AC06D8C(s32, s32);
 extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
 extern void func_8AC02C80(s32, s32, s32, void *);
-extern void *D_8AF35184, *D_8AF37030, *D_8AF35188, *D_8AF3517C, *D_8AF35174, *D_8AF35178;
-extern void *D_8AF3518C, *D_8AF35190, *D_8AF35194, *D_8AF35198, *D_8AF3519C, *D_8AF351A0, *D_8AF351A4;
+// PORT: D_8AF3517C is declared in a header
+// PORT: D_8AF3518C is declared in a header
 extern void *D_8AF37074, *D_8AF37078;
 
 void func_8AF1A764(void) {
@@ -668,7 +674,7 @@ extern s32 func_8AC0660C(s16);
 extern s32 func_8AC06630(s16, void *);
 extern void func_8AC0619C(void *, u16);
 extern void func_8AC06220(void *, u16);
-extern void *D_8AF263C0;
+// PORT: D_8AF263C0 is declared in a header
 extern void func_8AF00130(s32);
 
 // The list scroll state at 0x8AF357C0 (the D_8AF357C0/C2/C4 externs used by
@@ -910,7 +916,7 @@ void func_8AF1B5E0(void) {
 /* mkdraft:func_8AF1B5E0 end */
 
 /* mkdraft:func_8AF1B770 begin */
-extern void *D_8AF263C0;
+// PORT: D_8AF263C0 is declared in a header
 extern s32 func_8AC06400(u8 *, u8 *);
 extern void func_8AF00130(s32);
 extern void func_8AF1BB84(s32);

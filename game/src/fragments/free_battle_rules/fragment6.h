@@ -110,4 +110,12 @@ void func_831020D0(s32 arg0, uintptr_t arg1);
 void func_831021E8(s32 arg0, s32 arg1);
 s32 fragment6_main(uintptr_t arg0, uintptr_t arg1);
 
+
+void func_8310065C(void *arg0, s32 arg1);
+void func_83100E98(Fragment6State *arg0, s32 arg1); // PORT: the port's declaration (merge)
+void Fragment6_InitializeSelectionState(void *arg0, void *memory, FreeBattleSetup *setup); // PORT: the port's declaration (merge)
+void func_83101FFC(s32 arg0);
+void func_83102080(s32 arg0, s32 arg1);
+void func_831020D0(s32 arg0, uintptr_t arg1); // PORT: the port's declaration (merge)
+
 #endif // _FRAGMENT6_H_

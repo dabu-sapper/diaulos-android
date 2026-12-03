@@ -284,7 +284,7 @@ void WidgetState_Update(Fragment4StateView *state);
 void WidgetDefinitions_Draw(Fragment4StateView *state);
 void WidgetSelection_ResetFlaggedVariant(void *arg0, void *arg1);
 void func_81805474(void *arg0, void *arg1, void *arg2);
-Fragment4ResourceView *func_818054D0(void *definition, u8 variant);
+Fragment4ResourceView *func_818054D0(void *arg0, u8 arg1); // PORT: as defined in src/fragments/menu_ui_support/fragment4_B2D00.c
 s32 func_81805524(void *arg0, void *arg1);
 s32 func_81805594(void *arg0, void *arg1);
 s32 func_818055A4(void *arg0, void *arg1);
@@ -292,5 +292,20 @@ f32 func_818055E0(void *arg0, void *arg1);
 void func_81805644(void *arg0, void *arg1, void *arg2);
 void WidgetResources_DrawSelection(void *arg0, void *arg1, void *arg2);
 void WidgetResources_DrawRecords(void *arg0, void *arg1, void *arg2);
+
+
+void func_81800E38(s16 x, s16 y, u16 w, u16 h, u16 imgw, u16 imgh, u8 *img, s32 fmt, s32 size, s32 swapped);
+void func_81801810(u8 *arg0, s32 arg1, s32 arg2);
+void func_8180194C(u8 *arg0, u8 *arg1, u8 *arg2, f32 arg3);
+// PORT: func_81802208 is declared by the port (merge)
+// PORT: func_81802308 is declared by the port (merge)
+// PORT: func_81802438 is declared by the port (merge)
+void func_81802754(void *arg0, void *arg1, f32 arg2);
+s32 func_81802BF0(s32 arg0);
+s32 func_81803D80(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_81804858(Fragment4DefinitionView **arg0); // PORT: the port's declaration (merge)
+Fragment4ResourceView *func_818054D0(void *arg0, u8 arg1); // PORT: as defined in src/fragments/menu_ui_support/fragment4_B2D00.c
+void WidgetResources_DrawSelection(void *arg0, void *arg1, void *arg2); // PORT: the port's declaration (merge)
+void WidgetResources_DrawRecords(void *arg0, void *arg1, void *arg2); // PORT: the port's declaration (merge)
 
 #endif // _FRAGMENT4_H_

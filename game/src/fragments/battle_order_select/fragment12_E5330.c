@@ -1,5 +1,13 @@
 #include "global.h"
 #include "fragment12.h"
+#include "fragments/menu_widget_library/fragment11.h"
+#include "8470.h"
+#include "3280.h"
+#include "3A00.h"
+#include "78D0.h"
+#include "26850.h"
+#include "4420.h"
+#include "44E70.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 StageFade_StartFromOpaque(s32);
@@ -42,7 +50,7 @@ void func_81400124(void) {
     func_81406EA8(&D_81407BB8);
 }
 
-extern void func_80008648();
+extern s32 func_80008648(void); // PORT: as defined in src/8470.c
 extern void BgStage_DrawFrame();
 void func_81400194(void) {
     GfxImage *temp_v0; // PORT: a pointer (was s32)
@@ -60,8 +68,8 @@ void func_81400194(void) {
     func_80008648();
 }
 
-extern s32 StageContext_GetFadeMode(void);
-extern void StageFade_StartFromTransparent(s32);
+extern u8 StageContext_GetFadeMode(void); // PORT: as defined in src/8470.c
+extern s32 StageFade_StartFromTransparent(s32 duration); // PORT: as defined in src/8470.c
 extern void func_80025CBC(s32);
 s32 func_81400218(s32 arg0) {
     s32 result = arg0;
@@ -154,16 +162,13 @@ void *func_81400398(unk_D_8009DF70_28 *arg0) {
 
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
 extern void func_80047588(s32, s32);
-extern void func_8004C8C0(s32);
-extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
+extern s32 func_8004C8C0(u16 arg0); // PORT: as defined in src/4CC20.c
+extern u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3); // PORT: as defined in src/4420.c
 // PORT: func_80008514 is declared in port_types.h
-extern void func_80008574(void);
 extern void func_8004C398(void);
-extern void Gfx_FreeDisplayListBuffers(void);
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
@@ -213,7 +218,7 @@ s32 fragment12_main(s32 arg0, void *arg1) {
 #endif
 extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
 extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
-extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
+extern s32 func_80047738(s32 arg0, void *arg1, void *arg2, s32 arg3); // PORT: as defined in src/47580.c
 M2C_UNK func_8004C4B0(M2C_UNK);                     /* extern */
 /* PORT: func_8004C990 is declared in port_types.h */                /* extern */
 extern M2C_UNK D_81420B20;
@@ -262,15 +267,14 @@ void func_814005B0(void) {
     func_800476FC(&D_81420B20, 1);
     func_80047738(0, func_8004C990(0x31, 0), 0, 0);
 }
-extern Gfx *D_800D0510;
 void Fragment11_DrawThickPanelFrame(s32, s32, s32, s32);
 void func_81607B1C(s32, s32, s32, s32, f32, u8 *, u8 *);
 void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 void func_800498C4(void);
 void func_800499EC(void);
 void func_800496A4(s32, s32);
-void func_800495BC(s32, s32, const char *, ...);
-void func_800495F8(s32, s32, s32, const char *, ...);
+void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...); // PORT: as defined in src/47580.c
+void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...); // PORT: as defined in src/47580.c
 // PORT: func_8004C874 is declared in port_types.h
 
 // Draw two choice rows and their heading with the large font.
@@ -478,8 +482,6 @@ void func_814011B4(s32 arg0, s32 arg1, f32 arg2, f32 arg3) {
 }
 /* mkdraft:func_814011B4 end */
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 void func_81401394(void) {
     func_8004D1FC(D_814077C0);
     gSPDisplayList(D_800D0510++, D_80094E38);
@@ -502,9 +504,8 @@ void func_81401404(s32 arg0, s32 arg1, f32 arg2) {
 }
 
 /* mkdraft:func_814014C8 begin */
-extern Gfx *D_800D0510;
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
-extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
+extern void Gfx_SetVertexAttributes(Vtx* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9); // PORT: as defined in src/44E70.c
 
 
 void func_814014C8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u8 *arg6, u8 *arg7) {
@@ -538,7 +539,7 @@ void func_814014C8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
 u8 D_81407870[4] = { 100, 100, 100, 100 };
 u8 D_81407874[6] = { 0, 0, 0, 100, 100, 100 };
 f32 __sinf(f32);
-extern u8 D_80094F50[];
+// PORT: D_80094F50 is declared in a header
 
 // Draw the upper panel from the screen top, its type image, and sine-faded ornaments.
 //@src/fragments/12/fragment12_E7C00.c
@@ -694,7 +695,7 @@ void func_814024B4(s32 x, s32 y, s32 index) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-s32 func_80049148(s32, s32, const char *, ...);
+s32 func_80049148(s32 font, s32 flags, const char *format, ...); // PORT: as defined in src/47580.c
 // PORT: func_8004D19C is declared in port_types.h
 void func_816059CC(s32, s32, s32, s32, u8 *);
 // Original footer format payloads, including the unused measurement debug string.

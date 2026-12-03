@@ -1,5 +1,11 @@
 #include "global.h"
 #include "fragment63.h"
+#include "72C30.h"
+#include "audio_cue_dispatch.h"
+#include "36300.h"
+#include "3280.h"
+#include "fragment64_shared.h"
+#include "geo.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_8003F114(u8*, s16, s16, void*);
@@ -11,9 +17,6 @@ void func_8003F114(u8*, s16, s16, void*);
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16);
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 
 void func_87E18410(u8 *arg0) {
     void *handle; // PORT: a pointer (was 32-bit)
@@ -29,7 +32,6 @@ void func_87E18410(u8 *arg0) {
 /* mkdraft:func_87E18410 end */
 
 
-extern void *D_87F119DC;
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, s16 *, f32, f32, f32, s32, s32);
 extern void func_87E13558(void *, f32, f32, f32, s32);
@@ -81,14 +83,13 @@ void func_87E18504(void) {
     func_87F0B4AC(child, (f32 *)((u8 *)D_87F119DC + 0x48), (f32 *)((u8 *)D_87F119DC + 0x54), (s16 *)((u8 *)D_87F119DC + 0x42));
 }
 
-extern u8 *D_8009491C;
 extern void GeoRender_ApplyMaterialState(void);
 
-// In mode 5, draws the model at *(D_8009491C + 0x14): sets a gray environment color from byte
+// In mode 5, draws the model at D_8009491C->unk_000.unk_14: sets a gray environment color from byte
 // 0x3C of D_8009491C, binds segment 15 to the model's word at *(model + 4) + 8, runs the model's
 // display list and then calls GeoRender_ApplyMaterialState.
 void func_87E18738(s32 arg0, s32 arg1) {
-    u8 *obj;
+    S1_unk_D_86002F58_004_000 *obj;
     u8 *model;
     Gfx *gfx;
 
@@ -100,8 +101,8 @@ void func_87E18738(s32 arg0, s32 arg1) {
         // red; diff score 15 with the macro's red, green, blue order.
         gfx = D_800D0510++;
         gfx->words.w0 = 0xFB000000;
-        gfx->words.w1 = (obj[0x3C] << 16) | (obj[0x3C] << 8) | (obj[0x3C] << 24) | 0xFF;
-        model = *(u8 **)(D_8009491C + 0x14);
+        gfx->words.w1 = (obj->unk_03C.r << 24) | (obj->unk_03C.r << 16) | (obj->unk_03C.r << 8) | 0xFF;
+        model = D_8009491C->unk_000.unk_14;
         gSPSegment(D_800D0510++, 15, *(u32 *)(*(u8 **)(model + 4) + 8));
         gSPDisplayList(D_800D0510++, *(Gfx **)model);
         GeoRender_ApplyMaterialState();
@@ -159,7 +160,6 @@ void func_87E18828(u8 *arg0) {
     func_87E0168C(3, 0x8C, 9);
 }
 
-extern void func_87E01628();
 // PORT: main_pool_pop_state is declared in main_pool.h
 
 void func_87E189E8(s32 arg0) {
@@ -232,7 +232,6 @@ void func_87E18A14(u8 *arg0, s32 arg1, s32 arg2) {
     func_87E10EA8(-1);
     func_87E10F2C(-1);
 }
-extern u32 func_8003570C(void);
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, s16 *, f32, f32, f32, s32, s32);
 /* mkdraft:func_87E18B0C begin */
@@ -332,13 +331,9 @@ s32 func_87E18ECC(void *arg0)
 }
 
 extern s32 func_87F0E610(u8 *, u8 *);
-extern s32 func_87E18ECC(void *);
 extern void Audio_PlayDefaultSound(s32);
-extern void func_87E11BA4(s32);
 extern s8 func_87F0E650(u8 *);
-extern void Minigame_SetPlayerMask(s8);
 extern void func_87E0168C(s32, s32, s32);
-extern void func_800226C0(s32);
 extern void func_87F0277C(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
 
 

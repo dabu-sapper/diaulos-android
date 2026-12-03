@@ -1,9 +1,12 @@
 #include "global.h"
 #include "fragment64.h"
+#include "4CC20.h"
+#include "38A00.h"
+#include "3A00.h"
+#include "3280.h"
+#include "geo.h"
 
 
-extern void func_87F02CE0(void *, u8 *, s32);
-extern u8 D_80126420;
 
 void func_87F02CB0(s32 arg0, s32 arg1) {
     func_87F02CE0(&D_80126420, (u8 *)arg0, arg1);
@@ -14,7 +17,6 @@ void func_87F02CB0(s32 arg0, s32 arg1) {
 // PORT: MainPool_AllocAligned is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(void *, void *);
-extern s32 func_8004C8C0(u16);
 extern void func_87F0252C(void *, void *, u8 *, s32);
 
 void func_87F02CE0(void *arg0, u8 *arg1, s32 arg2) {
@@ -36,21 +38,15 @@ void func_87F02CE0(void *arg0, u8 *arg1, s32 arg2) {
 
 /* mkdraft:func_87F02F00 begin */
 
-
-extern u16 D_80094904;
-extern void *D_80094908;
 extern void func_87F026E8(void *, u8 *);
-extern void func_87F05FB0(f32 [4][4], f32 [4][4], f32 *, u16 *, void *);
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
+
 extern f32 __sinf(f32);
 
 // Per-frame graph-node update. object+0x1C is the record's animation frame counter and
 // object+0x46 its angle; record+0x4 bounds the counter and record+0xC selects the position
 // mode: 2 rotates the sine/cosine offset (object+0x30, D_80088E50/D_80087E50) by the view
-// matrix at D_80094908+0x64, 3 applies it as a billboard offset, and every other value
+// matrix at D_80094908->unk_60.mtxf.mf, 3 applies it as a billboard offset, and every other value
 // integrates the record's velocity (record+0x20) into the node position (object+0x48).
-
 
 s32 func_87F02F00(s32 arg0, S1_GraphNode *arg1)
 {
@@ -82,7 +78,7 @@ s32 func_87F02F00(s32 arg0, S1_GraphNode *arg1)
         {
         if ((*((u8 **) (record + 0x2C))) != 0)
         {
-          view = *((unk_87F02F00_matrix *) (((u8 *) D_80094908) + 0x64));
+          view = *((unk_87F02F00_matrix *) (D_80094908->unk_60.mtxf.mf));
           offset_x = (*((f32 *) (record + 0x30))) * D_80088E50[((u16) (*((u16 *) (object + 0x46)))) >> 4];
           offset_z = (*((f32 *) (record + 0x30))) * D_80087E50[((u16) (*((u16 *) (object + 0x46)))) >> 4];
           *((f32 *) (object + 0x48)) = *((f32 *) ((*((u8 **) (record + 0x2C))) + 0x24));
@@ -120,7 +116,7 @@ s32 func_87F02F00(s32 arg0, S1_GraphNode *arg1)
         *((f32 *) (object + 0x18)) *= *((f32 *) (record + 0x18));
         }
       }
-      func_87F05FB0((f32 (*)[4]) (object + 0x84), (f32 (*)[4]) (((u8 *) D_80094908) + 0x64), (f32 *) (object + 0x48), (u16 *) (object + 0x42), (f32 *) (object + 0x54));
+      func_87F05FB0((f32 (*)[4]) (object + 0x84), (f32 (*)[4]) (D_80094908->unk_60.mtxf.mf), (f32 *) (object + 0x48), (u16 *) (object + 0x42), (f32 *) (object + 0x54));
     }
   }
   *((u16 *) (record + 0xE)) = D_80094904;
@@ -156,10 +152,9 @@ void func_87F03204(void *arg0, void *arg1)
 }
 
 extern void *func_87F025B8(void *, void *);
-extern s32 func_87F02F00(s32, S1_GraphNode *);
-extern void func_80037E3C(S1_GraphNode *, s32 (*)(s32, S1_GraphNode *), void *);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
+extern void func_80037E3C(S1_GraphNode *, s32 (*)(s32, S1_GraphNode *), void *); // PORT: called undeclared by the decomp (IDO declares it implicitly)
 void *func_87F0328C(u8 *arg0, s32 arg1, f32 x, f32 y, f32 z, f32 scale, s32 arg6) {
     u8 *object;
     u8 *model;
@@ -196,20 +191,17 @@ void *func_87F0328C(u8 *arg0, s32 arg1, f32 x, f32 y, f32 z, f32 scale, s32 arg6
 }
 
 
-extern void *D_8009491C;
-extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 void func_87F0339C(s32 arg0, void *arg1) {
-    void *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *node;
     unk_func_87F0339C *state;
     u8 *pixels;
 
     if (arg0 == 5) {
         context = D_8009491C;
-        node = *(void **)((u8 *)context + 20);
+        node = context->unk_000.unk_14;
         state = *(unk_func_87F0339C **)((u8 *)node + 32);
         pixels = func_8004CA60((u8 *)func_8004C990(147, 0));
         gDPPipeSync(D_800D0510++);

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment26.h"
+#include "geo.h"
 
 
 Gfx* DisplayList_BuildIndexedTextureSegment(Gfx* gfx, DisplayListAddresses26* addresses, s32 index) {
@@ -17,8 +18,8 @@ Gfx* DisplayList_BuildIndexedTextureSegment(Gfx* gfx, DisplayListAddresses26* ad
 }
 
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
+/* PORT: Gfx_AllocDisplayList is declared in port_types.h */ // PORT: as defined in src/78D0.c
 extern Gfx* DisplayList_BuildIndexedTextureSegment();
-extern u16 D_80094904;
 
 void DisplayList_InitIndexedTextureSegment(s32 arg0, Func810038BCState* state) {
     Gfx* gfx;
@@ -37,7 +38,6 @@ void DisplayList_BuildTwoSegmentChain(Gfx* gfx, u32* addresses) {
     gSPEndDisplayList(gfx++);
 }
 
-extern void DisplayList_BuildTwoSegmentChain();
 
 void DisplayList_InitTwoSegmentChain(s32 arg0, Func810038BCState* state) {
     Gfx* gfx;
@@ -50,16 +50,14 @@ void DisplayList_InitTwoSegmentChain(s32 arg0, Func810038BCState* state) {
     }
 }
 
-extern u8* D_8009491C;
 
 void DisplayList_BuildConditionalSegment(Gfx* gfx, u32* addresses) {
-    if (((u8*)D_8009491C)[0x1C] == 0) {
+    if (D_8009491C->textureMode == 0) {
         gSPDisplayList(gfx++, addresses[0]);
     }
     gSPEndDisplayList(gfx++);
 }
 
-extern void DisplayList_BuildConditionalSegment();
 
 void func_810039CC(s32 arg0, Func810038BCState* state) {
     Gfx* gfx;

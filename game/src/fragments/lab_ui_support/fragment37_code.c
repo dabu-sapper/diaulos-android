@@ -552,10 +552,10 @@ void func_88801138(void) {
     }
 }
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-extern u8 D_80094DE0[];
-extern u8 D_80094E00[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
+// PORT: D_80094DE0 is declared in a header
+// PORT: D_80094E00 is declared in a header
 extern u8 *D_8800ECC4, *D_8800ECC8, *D_8800ECC0;
 extern s32 D_8800ECF8, D_8800ECDC, D_8800ECF0, D_8800ECD8, D_8800ECF4;
 extern s32 func_80043678(u8 *arg0);// PORT: as defined in game/src/43700.c

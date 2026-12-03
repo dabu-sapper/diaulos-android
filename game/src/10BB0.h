@@ -97,6 +97,41 @@ typedef struct {
     /* 0x08 */ u32 sampleBankCacheSize;
 } AudioCommonPoolSplit; // size = 0xC
 
+typedef struct {
+    u8 numInstruments;
+    u8 numDrums;
+    u8 sampleBankId1;
+    u8 sampleBankId2;
+    u16 numSfx;
+    u8 unk_6[0x14 - 6];
+} AudioFontInfo;
+
+typedef struct {
+    u8 *addr;
+    u32 size;
+    s16 tableType;
+    s16 id;
+} AudioCacheEntryT;
+
+typedef struct {
+    u32 romAddr;
+    u32 size;
+    s8 medium;
+    u8 unk_9[7];
+} AudioTableEntryT;
+
+typedef struct {
+    s16 numEntries;
+    u8 unk_2[0xE];
+    AudioTableEntryT entries[1];
+} AudioTableT;
+
+typedef struct {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ u8 unk_04;
+    /* 0x05 */ u8 pad_05[0x15B];
+} unk_func_80010334; // size = 0x160
+
 typedef union {
     u8 raw[1];
     struct {
@@ -172,15 +207,6 @@ typedef struct {
 } AudioNoteArrayField;
 
 typedef struct {
-    u8 numInstruments;
-    u8 numDrums;
-    u8 sampleBankId1;
-    u8 sampleBankId2;
-    u16 numSfx;
-    u8 unk_6[0x14 - 6];
-} AudioFontInfo;
-
-typedef struct {
     u8 enabled : 1;
     u8 finished : 1;
 } SeqLayerFlags;
@@ -198,13 +224,6 @@ typedef struct {
     s32 size;
     s32 numEntries;
 } AudioAllocPoolT;
-
-typedef struct {
-    u8 *addr;
-    u32 size;
-    s16 tableType;
-    s16 id;
-} AudioCacheEntryT;
 
 typedef struct {
     u32 numEntries;
@@ -301,17 +320,57 @@ typedef struct {
 } AudioStorageChange;
 
 typedef struct {
-    u32 romAddr;
-    u32 size;
-    s8 medium;
-    u8 unk_9[7];
-} AudioTableEntryT;
+    /* 0x00 */ u8 pad_00[0x44];
+    /* 0x44 */ SeqLayerFlags *unk_44;
+    /* 0x48 */ u8 pad_48[0x18];
+    /* 0x60 */ AdsrActionStatus unk_60;
+    /* 0x61 */ u8 pad_61[0x0B];
+    /* 0x6C */ f32 unk_6C;
+    /* 0x70 */ u8 pad_70[0x60];
+    /* 0xD0 */ AudioEnabledBit unk_D0;
+    /* 0xD4 */ u8 pad_D4[0x2C];
+} unk_func_800101D8; // size = 0x100
 
 typedef struct {
-    s16 numEntries;
-    u8 unk_2[0xE];
-    AudioTableEntryT entries[1];
-} AudioTableT;
+    /* 0x00 */ u8 pad_00[0x3C];
+    /* 0x3C */ f32 unk_3C;
+} unk_func_800102BC;
+
+typedef struct {
+    /* 0x00 */ u8 pad_00[0x04];
+    /* 0x04 */ u32 unk_04;
+} unk_func_80010510;
+
+typedef struct {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+} unk_func_80011788; // size = 0x08
+
+typedef struct {
+    /* 0x00 */ u8 pad_00[0x08];
+    /* 0x08 */ void *unk_08;
+    /* 0x0C */ u8 pad_0C[0x04];
+    /* 0x10 */ void *unk_10;
+    /* 0x14 */ u8 pad_14[0x04];
+    /* 0x18 */ void *unk_18;
+} unk_func_8001291C_inst;
+
+typedef struct {
+    /* 0x00 */ u8 pad_00[0x04];
+    /* 0x04 */ void *unk_04;
+} unk_func_8001291C_drum;
+
+typedef struct {
+    /* 0x00 */ void *unk_00;
+} unk_func_8001291C_sfx;
+
+typedef struct {
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ u8 pad_01[3];
+    /* 0x04 */ u8 *unk_04;
+} unk_func_80012B80;
 
 
 /* Function prototypes */
@@ -354,5 +413,12 @@ void func_80012F08(s32 apply, s32 sampleBankId);
 void func_80013174(void);
 void func_80013210(s32 reverb_index, u32 data_type, s32 data, s32 is_first_init);
 void func_800137AC(s32 reverb_index, ReverbSettings *settings, s32 is_first_init);
+
+
+void func_800101D8(s32 arg0);
+void func_80010334(s32 arg0);
+void func_8001068C(s32 arg0);
+s32 func_8001244C(s32 arg0, s32 arg1);
+s32 func_800124A4(s32 arg0, s32 arg1, s32 arg2);
 
 #endif // _10BB0_H_

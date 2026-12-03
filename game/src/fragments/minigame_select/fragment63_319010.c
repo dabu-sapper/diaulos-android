@@ -1,13 +1,26 @@
 #include "global.h"
+#include "fragment64_shared.h"
+#include "geo.h"
 #include "color_adjustment.h"
 #include "fragment63.h"
+#include "dp_intro.h"
+#include "fragments/minigame_actor_framework/fragment48.h"
+#include "fragments/minigame_physics_support/fragment65.h"
+#include "4CC20.h"
+#include "3280.h"
+#include "3FBE0.h"
+#include "3D630.h"
+#include "40600.h"
+#include "36300.h"
+#include "39C70.h"
+#include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 s32 WidgetTree_RunMessagePanelSilent(s32, s32);
-s32 func_8004C8C0(s32);
-void *func_8004DDF4(s32);
+// PORT: func_8004C8C0 is declared in 4CC20.h
+// PORT: func_8004DDF4 is declared in 4CC20.h
 // PORT: main_pool_get_available is declared in main_pool.h
 void* GeoNode_CreateContainer(void*, void*);
 
@@ -45,22 +58,21 @@ void func_87E15874(f32 *arg0, f32 *arg1, f32 *arg2) {
     arg0[2] = arg1[0] * arg2[2] + arg1[1] * arg2[6] + arg1[2] * arg2[10] + arg2[14];
 }
 
-extern Gfx *D_800D0510;
-extern void *D_8009491C;
+// PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 void func_87E15920(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCFC38);
         gSPSegment(D_800D0510++, 0xF,
                    func_8004CA60((u8 *)func_8004C990(
-                       0x1B2, *(s32 *)(context + 0x3C) + 2)));
+                       0x1B2, ((s32)context->unk_03C.rgba) + 2)));
         gSPDisplayList(D_800D0510++, *(void **)((u8 *)temp_v0 + 0x108));
         GeoRender_ApplyMaterialState();
     }
@@ -89,8 +101,7 @@ void func_87E15A78(void *arg0) {
 
 extern void func_80035A10(f32 *);
 extern void Vec3f_CrossProduct(f32 *, f32 *, f32 *);
-extern u32 func_8003570C(void);
-extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
+extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 extern f32 D_87E1B344[][3];
 void func_87E15AD0(f32 *arg0) {
     s32 stride; // FAKE: a variable stride keeps the three element addresses as i * 6 products
@@ -296,7 +307,6 @@ void func_87E16738(void *arg0) {
 }
 
 extern void func_87C037C0(void *, void *);
-extern void func_87C03B60(void *, void *, void *);
 extern void func_8002781C(u16, u8, void *);
 
 // Bounces the 8 records at arg0+0x40 (6 floats each: position, then velocity) off y = 0, playing
@@ -344,7 +354,7 @@ void func_87E16894(void *arg0) {
     }
 }
 
-extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
+extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 extern void func_80035A10(f32 *);
 extern void Vec3f_CrossProduct(f32 *, f32 *, f32 *);
 void func_87E16AA4(void *arg0) {
@@ -363,14 +373,12 @@ void func_87E16AA4(void *arg0) {
     func_87E1643C(arg0, v0, v1, v2);
 }
 
-extern void func_87D00354(void *arg0, f32 *arg1);
-extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
+extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 // The file declares D_800CE060 as u8[] further down (line ~544), so a typed
 // `extern ControllerState D_800CE060[4]` is a hard conflicting-types error at
 // that later declaration. The array-pointer cast below keeps the declaration
 // compatible while giving ugen the *array* subscript lowering (base web created
 // before the index-scale multiply) that the retail object shows.
-extern u8 D_800CE060[];
 
 
 void func_87E16B50(void *arg0) {
@@ -465,7 +473,6 @@ void func_87E16DC0(void *a0) {
     }
 }
 
-extern s32 func_80001FF0(void);
 void func_87E16FC4(void *arg0) {
     s32 i;
 
@@ -538,7 +545,7 @@ s32 func_87E1733C(u8 *arg0) {
 }
 
 /* mkdraft:func_87E17484 begin */
-extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
+extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 f32 sqrtf(f32);
 
 
@@ -569,21 +576,20 @@ s32 func_87E17484(void *arg0) {
 /* mkdraft:func_87E17484 end */
 
 s32 func_87E176A0(s32 arg0, s32 arg1) {
-    func_80038E14(arg1, (*(s32 *)((u8 *)(D_87E1EC88) + (0x1158))), (*(s32 *)((u8 *)(D_87E1EC88) + (0x115C))), (*(s32 *)((u8 *)(D_87E1EC88) + (0x1160))), (*(f32 *)((u8 *)(D_87E1EC88) + (0x1164))), (*(f32 *)((u8 *)(D_87E1EC88) + (0x1168))), (*(f32 *)((u8 *)(D_87E1EC88) + (0x116C))), 0);
+    func_80038E14(arg1, (*(s32 *)((u8 *)D_87E1EC88 + 0x1158)), (*(s32 *)((u8 *)D_87E1EC88 + 0x115C)), (*(s32 *)((u8 *)D_87E1EC88 + 0x1160)), (*(f32 *)((u8 *)D_87E1EC88 + 0x1164)), (*(f32 *)((u8 *)D_87E1EC88 + 0x1168)), (*(f32 *)((u8 *)D_87E1EC88 + 0x116C)), 0);
     return 1;
 }
 
-extern Gfx *D_800D0510;
-extern void *D_8009491C;
+// PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 void func_87E176FC(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCFC38);
         gSPSegment(D_800D0510++, 0xF,
@@ -594,11 +600,8 @@ void func_87E176FC(s32 arg0, s32 arg1) {
 }
 void func_87E176FC_padding(void) {}
 
-extern u8 *D_87F119DC;
 extern void func_87C037C0(void *, void *);
-extern void func_87C03B60(void *, void *, void *);
 extern void func_8002781C(u16, u8, void *);
-extern void MtxF_Copy(void *, void *);
 void func_87E177E0(void) {
     s8 screen[8];
 
@@ -680,8 +683,9 @@ void func_87E179F4(u8 *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_87E17B34 begin */
-extern u8 D_800CE060[];
 extern void Audio_PlayDefaultSound(s32);
+
+extern void func_800279C4(s32);
 extern void func_87F0277C(void *);
 
 
@@ -699,7 +703,7 @@ s32 func_87E17B34(void *arg0) {
     switch (((s8 *)D_87E1EC88)[1]) {
     case 1:
         if ((1 << ((s8 *)arg0)[2]) & *(u8 *)(*(u8 **)((u8 *)arg0 + 8) + 0x2182)) {
-            if (*(u16 *)(D_800CE060 + ((s8 *)arg0)[2] * 40 + 8) & 0x8000) {
+            if (*(u16 *)(((u8 *)D_800CE060) + ((s8 *)arg0)[2] * 40 + 8) & 0x8000) {
                 ((s8 *)D_87E1EC88)[1] = 2;
             }
         } else if (*(u32 *)((u8 *)D_87E1EC88 + 4) > ((func_8003570C() % 31u) + 15u)) {
@@ -740,7 +744,6 @@ s32 func_87E17B34(void *arg0) {
 
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
-extern Gfx * D_800D0510;
 void func_87E17D40(u8 *arg0) {
     D_87E1EC88 = arg0;
     GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 320, 240);

@@ -1,12 +1,16 @@
 #include "global.h"
 #include "fragment18.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4CC20.h"
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
 
 // PORT: the four banners, defined in C (D_81700DBC, D_81700DC0 and D_81700E40 were labels inside them)
 s32 D_81700DA0;
 unk_D_81700DB0 D_81700DB0[4];
 
 
-extern s32 func_8004C8C0(s32);
+extern s32 func_8004C8C0(u16 arg0); // PORT: as defined in src/4CC20.c
 void fragment18_main(unk_D_81700DB0 *arg0) { // PORT: typed
     _bzero(arg0, sizeof(unk_D_81700DB0));
     arg0->unk_00 = -1;
@@ -106,18 +110,9 @@ s32 func_8170024C(void)
 }
 /* mkdraft:func_8170024C end */
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004D1FC(u8 *);
 // PORT: func_8004D19C is declared in port_types.h
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);// PORT: as defined in game/src/47580.c
-extern void func_800499EC(void);
-extern s32 func_800472B8(s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 // IDO 7.1 puts the more complex operand subtree in src1 of addu. Writing the
 // coordinate as a plain local in this arm makes the *mid load win src1 and the
@@ -217,7 +212,7 @@ s32 func_8170031C(unk_D_81700DB0 *arg0) {
     }
 }
 
-extern s32 func_8004C8C0(s32);
+extern s32 func_8004C8C0(u16 arg0); // PORT: as defined in src/4CC20.c
 s32 func_81700908(void)
 {
   s32 temp_v1;
@@ -227,7 +222,6 @@ s32 func_81700908(void)
 
 /* mkdraft:func_81700974 begin */
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_80049148(s32, s32, const char *, ...);
 
 // Fills in the 0x24-byte move record D_81700DB0[arg0] and returns 1, or returns 0
 // when arg0 >= 4 or the record's s16 at +4 is already non-zero. Stores, in order:
@@ -312,7 +306,6 @@ s32 func_81700B2C(s32 arg0) { s32 result = 0; if (arg0 < 4) result = D_81700DB0[
 s32 func_81700B58(s32 arg0) { s32 result = 0; if (arg0 < 4) result = (D_81700DB0[arg0].flags & 2) != 0; return result; }
 
 /* mkdraft:func_81700B8C begin */
-extern s32 func_80049148(s32, s32, const char *, ...);
 
 s32 func_81700B8C(s32 arg0, const char *arg1) {
     unk_D_81700DB0 *entry;

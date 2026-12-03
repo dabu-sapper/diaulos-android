@@ -228,23 +228,27 @@ class Gen:
         return out
 
     # ---- offset translation (generation time, for aliases into the middle of a symbol) ---------------------------
-    def translate(s, ti, off):
+    def translate(s, ti, off, w=None):
+        # w: N64 width of the alias's scalar, when it is one. A narrower scalar inside a byte-swapped wider one starts
+        # at the host address of its last N64 byte (D_8AF2BDC6, the low u16 of the u32 counter D_8AF2BDC4: +0, not +1)
         key, n64s, hs, _, ops = s.tab[ti]
         if n64s and off >= n64s:
-            return (off // n64s) * hs + s.translate(ti, off % n64s)
+            return (off // n64s) * hs + s.translate(ti, off % n64s, w)
         for o in ops:
             kind, n, h, size, count, ns, hst, sub = o[:8]
             if kind == K_REC:
                 ext = ns * count
                 if n <= off < n + ext:
                     i = (off - n) // ns
-                    return h + i * hst + s.translate(sub, (off - n) % ns)
+                    return h + i * hst + s.translate(sub, (off - n) % ns, w)
             else:
                 ext = ns * (count - 1) + size
                 if n <= off < n + ext:
                     i = (off - n) // ns; r = (off - n) % ns
                     if r >= size: return None
-                    if kind == K_SCALAR: return h + i * hst + (size - 1 - r if r else 0)
+                    if kind == K_SCALAR:
+                        if w and w > 1 and r and r + w <= size: return h + i * hst + (size - r - w)
+                        return h + i * hst + (size - 1 - r if r else 0)
                     if kind in (K_PTR, K_FNPTR, K_MAYBEPTR): return h + i * hst + (r if r == 0 else 0)
                     return h + i * hst + r
         return None
@@ -481,7 +485,9 @@ def main():
                 report['extent clipped at a declared symbol'] += 1
                 kept.append(sy)
                 continue
-            ho = g.translate(p['tid'], sy['addr'] - p['addr'])
+            sops = g.tab[sy['tid']][4] if sy['tid'] >= 0 else []
+            aw = sy['en'] if (len(sops) == 1 and sops[0][0] == K_SCALAR and sops[0][3] == sy['en']) else None
+            ho = g.translate(p['tid'], sy['addr'] - p['addr'], aw)
             if ho is None:
                 ho = 0; report['inner alias at padding'] += 1
             aliases.append((sy['name'], p['name'], ho)); report['inner alias'] += 1

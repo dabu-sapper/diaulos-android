@@ -1,8 +1,8 @@
 #include "global.h"
 #include "1A360.h"
+#include "1C2D0.h"
 
 
-extern void AudioNote_SetResamplingRate(u8 *, f32);
 void AudioNote_UpdateSynthesisParameters(u8 *note, void *arg1) {
     typedef struct {
         u8 high:2;
@@ -174,7 +174,6 @@ void AudioNote_SetResamplingRate(u8 *note, f32 rate) {
     *(s16 *)(note + 0xDC) = (s32)(result * 32768.0f);
 }
 extern Copy32_1A360 D_8008F1E4;
-extern void func_8001BE1C(void *, s32, s32);
 void func_80019CC0(void *arg0) {
     void *obj = *(void **)((u8 *)arg0 + 0x44);
     if (*(u8 *)((u8 *)obj + 0x28) == 0) {
@@ -230,10 +229,6 @@ void func_80019D80(u8 *arg0) {
 extern u8 D_8011BE90[];
 extern void func_8001C794(u8 *);
 extern void func_8001CB1C(void *, void *);
-extern void AudioVibrato_Init(void *);
-extern void func_8001BDF0(u8 *);
-extern f32 AudioAdsr_Update(void *);
-extern void func_8001BCA4(u8 *);
 void func_80019DE4(void) {
     s32 pad;
     s32 playbackStatus;
@@ -474,7 +469,6 @@ s32 *func_8001A4C0(s32 arg0, s32 arg1) {
     return result;
 }
 
-extern u8 *D_8011EA68;
 extern s32 func_80014190(s32);
 s32 ResourceCatalog_SetEntry(s32 kind, s32 catalog_id, s32 index, void *value) {
     typedef struct {
@@ -613,7 +607,6 @@ void func_8001A9E4(void *arg0) {
     *(u32 *)((u8 *)arg0 + 0x3C) = (u32)arg0;
 }
 
-extern u8 D_80121F04[];
 extern void func_8001CB1C(void *, void *);
 void ResourcePool_InitLists(void) {
     typedef struct PoolRecord { struct PoolRecord *next; struct PoolRecord *prev; u32 self; u8 unknown_0C[0xF4]; } PoolRecord;
@@ -946,7 +939,6 @@ void *AudioVoice_AcquireForRequest(u8 *request) {
     return NULL;
 }
 
-extern u8 D_8011EBF0[];
 extern Copy32_1A360 D_8008F1C4;
 extern s32 func_800104A0(void *, s32);
 // Initializes each 0x100-byte voice record and allocates its 480-byte buffer.

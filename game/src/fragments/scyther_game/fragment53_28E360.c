@@ -1,6 +1,22 @@
 #include "global.h"
+#include "geo.h" // PORT: the render globals
 #include "controller.h"
 #include "fragment53.h"
+#include "27590.h"
+#include "4420.h"
+#include "44E70.h"
+#include "65820.h"
+#include "78D0.h"
+#include "dp_intro.h"
+#include "fragments/minigame_shared_graphics/fragment2.h"
+#include "47580.h"
+#include "3EA20.h"
+#include "8470.h"
+#include "3280.h"
+#include "3A00.h"
+#include "39C70.h"
+#include "36300.h"
+#include "audio_cue_dispatch.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void ModelAnim_SetAnimation(void *, s32); // the declaration this file uses below
@@ -209,31 +225,29 @@ s32 func_86505858(s32 arg0, s32 arg1) {
 }
 
 extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
-extern s32 D_80094908;
-s32 func_865058CC(s32 arg0, void *arg1) {
+s32 func_865058CC(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &sp28, &sp26, &sp24);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(sp26 + 0x2000);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(sp24 - 0x2000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        arg1->pitch = (s16)(sp26 + 0x2000);
+        arg1->yaw = (s16)(sp24 - 0x2000);
     }
     return 0;
 }
 
 extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
-extern s32 D_80094908;
-s32 func_86505934(s32 arg0, void *arg1) {
+s32 func_86505934(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &sp28, &sp26, &sp24);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(-0x2000 - sp26);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(sp24 + 0x6000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        arg1->pitch = (s16)(-0x2000 - sp26);
+        arg1->yaw = (s16)(sp24 + 0x6000);
     }
     return 0;
 }
@@ -242,7 +256,6 @@ extern u32 D_8650D1E8[];
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
 extern void *func_8004DDF4(s32);
-extern void func_81900020(void *);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
@@ -367,14 +380,11 @@ extern void func_87F03BB0(void *, s32);
 extern void func_87F06430(void *, s32);
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void ModelAnim_SetAnimation(void *, s32);
-extern s32 ModelAnim_SetSpeed(u8 *, s32);
-extern void ModelAnim_SetFrame(u8 *, s16);
-extern void ModelAnim_SetEventFrame(u8 *, s16);
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void func_80037E3C(void *, void *, void *); // PORT: void * where the definition takes a pointer
 extern void Fragment53_InitActorStateAndOrder(void);
 extern void func_86503B98(s32, void *);
-extern void Fragment53_UpdateActorModelHeights(s32, void *);
+extern void Fragment53_UpdateActorModelHeights(s32 arg0, void *arg1); // PORT: as defined in src/fragments/scyther_game/fragment53_code.c
 extern void func_86504740(s32, void *);
 
 void func_86505EA8(void) {
@@ -482,14 +492,6 @@ void func_86505EA8(void) {
 }
 
 /* mkdraft:func_865064B0 begin */
-extern void Font_DisableTwoCycleTexturing(void);
-extern void Font_EnableTwoCycleTexturing(void);
-extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
-extern void func_800496A4(s32 a0, s32 a1);
-extern void func_8004972C(s32 a0,s32 a1,s32 a2,s32 a3);
-extern void func_800497E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
 extern void func_87F09040(void);
 extern s32 D_8650D2E8;
 
@@ -600,7 +602,6 @@ void func_86506B2C(s32 arg0) {
     extern s32 D_8650D2EC[];
     extern Gfx *D_800D0510;
     extern s32 func_8004D1FC(u8 *);
-    extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
     u16 *texture;
     f32 scale;
     s32 saved_frame[1];
@@ -639,7 +640,6 @@ extern Gfx *D_800D0510;
 extern s32 D_8650D2EC[];
 extern s32 D_8650D2FC[];
 extern s32 func_8004D1FC(u8 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 extern Fragment53FlashColor D_8650C680[];
 
@@ -752,7 +752,7 @@ void func_86506E78(s32 arg0, s32 arg1) {
 // The fragment's .data tables from D_8650D1E0 up to func_86507AFC's statics live in
 // this file so that the function-scope statics D_8650D3DC/D_8650D3E0 keep their
 // retail addresses (IDO addresses statics section-relative, unlike externs).
-extern u8 D_80126420[];
+// PORT: D_80126420 is declared in geo.h
 extern u8 D_81900DE0[];
 f32 D_8650D1E0 = 45.0f;
 s32 D_8650D1E4 = 0;
@@ -808,7 +808,6 @@ extern void func_87F061F0(void);
 extern void func_86502D80(s32);
 extern void func_86506B2C(s32);
 extern void func_86506E78(s32, s32);
-extern void func_80027A28(u16, u8);
 
 #define F53_CTRL(off) (*(s32 *)((u8 *)&D_8650C5E0 + (off)))
 #define F53_ACTOR(i, off) (*(s32 *)((u8 *)&D_86511698[i] + (off)))
@@ -942,13 +941,10 @@ extern Ctrl5E0 D_8650C5E0;
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern void func_800468A0(u8 *);
-extern void GeoRender_AdvanceFrameCounter(void);
-extern void Geo_RenderRootNode(void *);
 extern void func_87F07FE8(void *);
 extern void func_87F022F0(void);
 extern void func_87F0A5BC(void *);
 extern void func_87F0C88C(void *);
-extern void func_80008648(void);
 void Fragment53_DrawSceneFrame(void) {
     BgStage_DrawFrame();
     GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 320, 240);
@@ -1005,11 +1001,9 @@ void Fragment53_DrawSceneFrame(void) {
 
 extern struct Fragment53Model D_8650E6C0[];
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-extern void ModelAnim_SetEventFrame(u8 *, s16);
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void func_87F06430(void *, s32);
 // PORT: func_8003F1DC is declared in port_types.h
-extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern void func_819006A0(void *);
 void Fragment53_InitActorModels(void) {
     s32 index;
@@ -1039,8 +1033,6 @@ void Fragment53_InitActorModels(void) {
     Fragment53_InitActorStateAndOrder();
 }
 
-extern s32 ModelAnim_IsFinished(void *);
-extern void func_80027A28(u16, u8);
 void Fragment53_UpdateTimedSecondaryAnimation(s32 arg0) {
     s32 index;
     u8 *model;
@@ -1118,8 +1110,6 @@ void func_86508890(void) {
     }
 }
 
-extern s32 StageFade_StartFromTransparent(s32);
-extern s32 func_800226C0(s32);
 extern s32 func_86501280();
 s32 func_87F08208(s32 *);
 extern Ctrl5E0 D_8650C5E0;
@@ -1492,7 +1482,6 @@ extern void Audio_PlayDefaultSound(s32);
 extern void func_80021ED8(s32);
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
-extern u32 func_8003570C(void);
 extern void Fragment53_InitRoundState(void);
 extern void func_86502B88(void);
 #define D9D8 (*(s32 *)&D_8650D9D8)
@@ -1727,7 +1716,6 @@ void func_86509D8C(void) {
 extern s32 func_87F0C6F4(u8 *);
 extern s32 func_87F00930(void);
 extern void func_87F006BC(void);
-extern void func_81900214(s32);
 extern s32 Fragment64_UpdateBounceAndConfirm(u8 *);
 extern void func_87F02328(void);
 extern void func_87F0D5B8(u8 *);
@@ -1810,7 +1798,6 @@ s32 func_86509E54(s32 arg0) {
 extern Ctrl5E0 D_8650C5E0;
 extern s32 D_8650D428;
 extern s32 D_8650D42C;
-extern u32 func_8003570C(void);
 
 
 void func_8650A074(void) {
@@ -1882,8 +1869,6 @@ void func_8650A074(void) {
     }
 }
 
-extern void func_800086A4(s32);
-extern void func_80064D28(void);
 extern s32 func_86509E54(s32);
 void Fragment53_RunSceneTransition(void) {
     u8 *model;
@@ -1922,10 +1907,8 @@ void Fragment53_RunSceneTransition(void) {
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern s32 func_80001FF0(void);
 extern void func_80027EE0(s32);
 // PORT: main_pool_push_state is declared in main_pool.h
-extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
 extern void func_87F06EAC(s32, void *, void *);
@@ -1933,15 +1916,11 @@ extern void *func_8004DDF4(s32);
 extern void func_8004C8C0(s32);
 extern s32 func_8004DEF8(s32);
 // PORT: func_8004D690 is declared in port_types.h
-extern void func_80047588(u32, s32);
-extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void func_87F00030(void);
 extern void func_87F01F34(void *);
 // PORT: func_80008514 is declared in port_types.h
-extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern void Gfx_FreeDisplayListBuffers(void);
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_87F0F480(void *);
 s32 Fragment53_RunScene(s32 arg0, void *context) {

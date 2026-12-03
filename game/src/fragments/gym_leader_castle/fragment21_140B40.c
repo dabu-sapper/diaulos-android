@@ -18,7 +18,7 @@ extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 extern void func_82502120(void *, void *, s32, s32, s32);
-extern u8 D_80094E78[];
+// PORT: D_80094E78 is declared in a header
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 s32 func_825001F8(s32 arg0, void *arg1);
@@ -78,7 +78,7 @@ s32 func_82500CF0(s32 arg0, void *arg1) { s32 index = *(s32 *)((u8 *)arg1 + 0x20
 s32 func_82500D24(s32 arg0, void *arg1) { s32 index = *(s32 *)((u8 *)arg1 + 0x20); switch (arg0) { case 0: D_82508FAC[index] = arg1; break; case 1: *(u8 *)((u8 *)arg1 + 0x2F) = D_82508F94; break; } return 0; }
 
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
@@ -124,8 +124,8 @@ s32 func_82500D68(s32 arg0, u8 *arg1) {
 }
 
 extern Gfx *D_800D0510;
-extern u8 D_80094E78[];
-extern u8 D_80094F50[];
+// PORT: D_80094E78 is declared in a header
+// PORT: D_80094F50 is declared in a header
 // PORT: func_8004D19C is declared in port_types.h
 
 void func_82500EF4(s32 x, s32 y, s32 tex, u8 *env, u8 *prim) {

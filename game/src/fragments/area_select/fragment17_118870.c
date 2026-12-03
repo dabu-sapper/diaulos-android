@@ -1,7 +1,23 @@
 #include "global.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4EE50.h"
+#include "audio_cue_dispatch.h"
+#include "35D60.h"
+#include "38A00.h"
+#include "39C70.h"
+#include "3A00.h"
+#include "3D630.h"
+#include "3FBE0.h"
+#include "40600.h"
+#include "3280.h"
+#include "4F800.h"
+#include "4CC20.h"
+#include "7A50.h"
 #include "fragment17.h"
 #include "port_endian.h" // PORT
 #include "229E0.h" // PORT: S1_GraphNode
+extern void *D_80087200; // PORT: declaration kept from the port branch (merge)
 
 
 // The constructor enumerates 100 rectangle names for each clipping buffer.
@@ -15,97 +31,59 @@
 // PORT: F17TransitionRecord is in fragment17.h; the record is the single owner of D_822106B0..D_822106D7
 F17TransitionRecord sTransitionRecord;
 // PORT: extern s16 D_822106CC, D_822106CE; (now fields of sTransitionRecord, fragment17.h)
-extern void func_800226C0(s32);
+extern void func_800226C0(u32 arg0); // PORT: as defined in src/audio_cue_dispatch.c
 // PORT: Vec3f_SetComponentsDuplicate is declared in 229E0.h
-extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
+extern void func_800503A4(UiNode *arg0); // PORT: as defined in src/4F800.c
 
-
-extern Gfx *D_800D0510;
 // Declarations shared with fragment17_1162A0.c (one object before the split).
-extern Fragment17TextureRecord D_8220F290[];
-extern Fragment17TextureRecord D_8220F9D8[];
-extern Fragment17TextureRecord D_8220FFA8[];
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
-extern f32 D_80087E50[];
-extern s32 D_8220DA0C;
-extern s32 StageContext_GetFadeMode(void);
-extern s32 StageContext_GetFadeMode(void); extern void func_800086A4(s32); extern void StageFade_StartFromOpaque(s32); extern void func_80064D28(void); extern void func_8220B930(void); extern void func_8220C340(void); extern void func_82204148(void); extern s32 func_82208A1C(s32); extern void func_800548C4(void *); extern void func_80051D64(s32, s32); extern s32 D_8220DA0C; extern u8 D_8220EC28[];
-extern s32 StageFade_StartFromTransparent(s32);
+extern Gfx *Gfx_AllocDisplayList(s32);
+
+extern u8 StageContext_GetFadeMode(void); // PORT: as defined in src/8470.c
+extern u8 StageContext_GetFadeMode(void); // PORT: as defined in src/8470.c
+extern s32 StageFade_StartFromTransparent(s32 duration); // PORT: as defined in src/8470.c
 // PORT: func_800071A4 is declared in port_types.h
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D690 is declared in port_types.h
-extern void *func_8005049C(void *, s32); // PORT: void * where the definition takes a pointer
+extern UiNode *func_8005049C(UiNode *arg0, s32 arg1); // PORT: as defined in src/4F800.c
 extern s32 func_80054E10(u16 *arg0);// PORT: as defined in game/src/517E0.c
 extern s32 func_800562B8(s32);
-extern s32 func_82205A14(s32, void *);
-extern s32 func_82205A48(s32, void *);
-extern s32 func_82205A8C(s32, void *);
 extern s32 Fragment17_OptionColorCallback(s32, void *);
 extern s32 func_82205C14(s32, void *);
-extern s32 func_82205CE8(s32, void *);
-extern s32 func_82205D78(s32, void *);
-extern s32 func_82205E04(s32, void *);
-extern s32 func_822061A8(s32, void *);
-extern s32 func_82206304(s32, u8 *);
-extern s32 func_822064DC(s32, void *);
-extern s32 func_8220ADE0(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 extern u32 func_800060E8(void);
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern u8 *func_8004CA60(u8 *);
-extern u8 D_8220EC28[];
-extern u8 func_80050518(u8);
-extern void *D_80087200;
 // PORT: func_8004C874 is declared in port_types.h
-extern void *process_geo_layout(struct S1_MemoryBlock *, void *);
+
 extern void BgStage_DrawFrame();
-extern void Font_DisableTwoCycleTexturing(void);
-extern void Font_EnableTwoCycleTexturing(void);
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
-extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void ModelRenderer_InitDisplayRoots(void);
 extern void StageContext_SetClearColor(u16);
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
-extern void func_80008648();
+extern s32 func_80008648(void); // PORT: as defined in src/8470.c
 extern void func_800225C4(s32);
 extern void func_80035424(s32);
 // PORT: func_80037E3C is declared in 229E0.h
 extern void GeoRender_ApplyMaterialState(void);
 // PORT: func_8003F018 is declared in port_types.h
-extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80046634();
 extern void func_800468A0(u8 *arg0);
-extern void func_800495BC(s32, s32, const char *);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
+extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...); // PORT: as defined in src/47580.c
+extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...); // PORT: as defined in src/47580.c
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800497E4(s32, s32, s32, s32);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
-extern void func_8004C8C0(s32);
-extern void func_8005053C(void *arg0, u8 *arg1);// PORT: as defined in game/src/4F800.c
-extern void func_80050578(void *, void *); // PORT: the second argument is a pointer (unk_func_800505AC *)
+extern s32 func_8004C8C0(u16 arg0); // PORT: as defined in src/4CC20.c
+extern void func_8005053C(UiImageNode *arg0, u8 *arg1); // PORT: as defined in src/4F800.c
+extern void func_80050578(UiImageNode *arg0, void *arg1); // PORT: as defined in src/4F800.c
 extern void func_8005487C(u8 *);
-extern void func_81600F0C(void *, s32, s32, s32, s32);
-extern void func_82204430(s32);
-extern void func_82206854(s32, s32, s32);
+extern void func_81600F0C(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4); // PORT: as defined in src/fragments/menu_widget_library/fragment11_D7BC0.c
 extern void Fragment17_InitFadeState(void);
-extern void func_822069A4();
-extern void func_82206A2C();
-extern void func_82206BA4(s32, s32, s32, s32, u8 *, s32, s32, s32, s32, s32);
-extern void func_82207714(s32);
-extern void func_822083C4();
-extern void func_82208954(s32);
-extern void func_8220AA54(s32, s32);
-extern void func_8220AD38(s32, void *);
-extern void func_8220AD70(s32, void *);
-extern void func_8220ADA8(s32, void *);
-extern void func_8220B478();
 extern void func_8220B7A0(s16, s16, u8 *, u8 *);
 extern void func_8220B984();
-extern void func_8220BF68(void *); // PORT: a pointer (was s32)
+extern void func_8220BF68(void *arg0); // PORT: as defined in src/fragments/area_select/fragment17_11B210.c
 extern void func_8220D560();
 s32 func_82208EB0(void *arg0) {
     F17TransitionRecord *rec = &sTransitionRecord;
@@ -498,7 +476,6 @@ void func_82209E90(void) {
     ((f32 *)&sTransitionRecord)[6] = 0.0f;
 }
 
-
 s32 func_82209EA8(void) {
     switch (sTransitionRecord.transition.state) {
         case 0:
@@ -792,7 +769,6 @@ s32 func_8220AC64(void) {
     return result;
 }
 
-
 void func_8220ACF4(void) {
     (*(s16 *)&sTransitionRecord.unk_0A[0]) = -1;
 }
@@ -805,12 +781,10 @@ s32 func_8220AD10(void) {
     return sTransitionRecord.unk_08;
 }
 
-
 void func_8220AD1C(s16 *arg0) {
     arg0[0] = sTransitionRecord.unk_1C;
     arg0[1] = sTransitionRecord.unk_1E;
 }
-
 
 void func_8220AD38(s32 arg0, void *arg1) {
     void *temp_v0;
@@ -822,7 +796,6 @@ void func_8220AD38(s32 arg0, void *arg1) {
     }
 }
 
-
 void func_8220AD70(s32 arg0, void *arg1) {
     void *temp_v0;
 
@@ -832,7 +805,6 @@ void func_8220AD70(s32 arg0, void *arg1) {
         (*(s16 *)((u8 *)(arg1) + (2))) = (s16) (*(s16 *)((u8 *)(temp_v0) + (0xE)));
     }
 }
-
 
 void func_8220ADA8(s32 arg0, void *arg1) {
     void *temp_v0;
@@ -851,7 +823,6 @@ s32 func_8220ADE0(s32 arg0) {
     }
     return result;
 }
-
 
 s32 func_8220AE10(void) {
     return sTransitionRecord.transition.state == 3;

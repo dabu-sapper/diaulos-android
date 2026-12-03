@@ -191,7 +191,7 @@ void func_84100350(BattleParticle *arg0) {
 /* mkdraft:func_841003AC begin */
 extern void Audio_SetChannelGroupCounts(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
 extern ActivePokemon *func_8411E188(s8 arg0);
-extern u8 D_84190218[];
+// PORT: D_84190218 is declared in a header
 extern u8 *D_84193DD0;
 
 // Per-frame particle-system update: picks the audio channel group when the sound state byte at
@@ -222,15 +222,15 @@ void func_841003AC(s32 arg0) {
             break;
     }
 
-    D_84190218[0] = 0xFF;
-    D_84190218[1] = 0xFF;
-    D_84190218[2] = 0xFF;
-    D_84190218[4] = 0xFF;
-    D_84190218[5] = 0xFF;
-    D_84190218[6] = 0xFF;
-    D_84190218[8] = 0xFF;
-    D_84190218[9] = 0xFF;
-    D_84190218[10] = 0xFF;
+    ((u8 *) &D_84190218)[0] = 0xFF;
+    ((u8 *) &D_84190218)[1] = 0xFF;
+    ((u8 *) &D_84190218)[2] = 0xFF;
+    ((u8 *) &D_84190218)[4] = 0xFF;
+    ((u8 *) &D_84190218)[5] = 0xFF;
+    ((u8 *) &D_84190218)[6] = 0xFF;
+    ((u8 *) &D_84190218)[8] = 0xFF;
+    ((u8 *) &D_84190218)[9] = 0xFF;
+    ((u8 *) &D_84190218)[10] = 0xFF;
 
     if (arg0 == 1) {
         handle1 = func_8411E188(0);
@@ -468,7 +468,7 @@ void func_84100C68(BattleParticle *arg0) {
 }
 
 /* mkdraft:func_84100DE4 begin */
-extern u8 D_84190218[];
+// PORT: D_84190218 is declared in a header
 
 // Copies the first three bytes of each active layer's colour entry into
 // D_84190218: layer 0 into bytes 0-2, layer 1 into bytes 4-6, layer 2 into
@@ -520,9 +520,9 @@ void func_84100DE4(BattleParticle *arg0) {
             } else if (layer0->table->pad_00[0] == 1) {
                 color0 = func_84100710(buf0, (BattleEffectColorTrack *)layer0, index);
             }
-            D_84190218[0] = color0[0];
-            D_84190218[1] = color0[1];
-            D_84190218[2] = color0[2];
+            ((u8 *) &D_84190218)[0] = color0[0];
+            ((u8 *) &D_84190218)[1] = color0[1];
+            ((u8 *) &D_84190218)[2] = color0[2];
         }
     }
     if (layer1 != NULL) {
@@ -539,9 +539,9 @@ void func_84100DE4(BattleParticle *arg0) {
             } else if (layer1->table->pad_00[0] == 1) {
                 color1 = func_84100710(buf1, (BattleEffectColorTrack *)layer1, index);
             }
-            D_84190218[4] = color1[0];
-            D_84190218[5] = color1[1];
-            D_84190218[6] = color1[2];
+            ((u8 *) &D_84190218)[4] = color1[0];
+            ((u8 *) &D_84190218)[5] = color1[1];
+            ((u8 *) &D_84190218)[6] = color1[2];
         }
     }
     if (layer2 != NULL) {
@@ -558,9 +558,9 @@ void func_84100DE4(BattleParticle *arg0) {
             } else if (layer2->table->pad_00[0] == 1) {
                 color2 = func_84100710(buf2, (BattleEffectColorTrack *)layer2, index);
             }
-            D_84190218[8] = color2[0];
-            D_84190218[9] = color2[1];
-            D_84190218[10] = color2[2];
+            ((u8 *) &D_84190218)[8] = color2[0];
+            ((u8 *) &D_84190218)[9] = color2[1];
+            ((u8 *) &D_84190218)[10] = color2[2];
         }
     }
     if (ended != 0) {
@@ -838,7 +838,6 @@ void func_84101AF4(BattleParticle *arg0, BattleEffectEmitter *arg1) {
 }
 
 /* mkdraft:func_84101C00 begin */
-extern s16 func_841005E0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 
 // Samples the animation table pair at *arg1 and writes the record's size at 0x1C, which
 // func_84100174 initializes to 1.0f and func_84101AF4 multiplies into the scale at 0x18.
@@ -1040,7 +1039,7 @@ void func_84101D54(BattleParticle *arg0) {
         }
     }
 }
-extern u8 D_8418C958;
+// PORT: D_8418C958 is declared in a header
 // PORT: GeoRender_FindAnchorPosition is declared in 229E0.h
 void func_84102750(S1_unk_D_86002F58_004_000 *arg0, BattleEffectEmitter *arg1) {
     BattleEffectSpawnSet *temp_v1;
@@ -1125,8 +1124,6 @@ void func_8410291C(BattleParticle *arg0) {
     } else if (ModelAnim_IsFinished(arg0->model) != 0) func_84100094(arg0);
 }
 
-extern void BattleAnim_GetPointAlongCameraRay(u8 *, f32);
-
 // Updates each active record (nonzero byte 0x98) of the 300 156-byte records at
 // D_8418C950 according to its mode byte at offset 0x7C.
 void func_841029DC(void) {
@@ -1180,11 +1177,11 @@ void func_841029DC(void) {
 
 extern void func_841039AC(s16, s16, s16, f32);
 extern void func_841039F4(s16, s16, s16, f32);
-extern void func_841043AC(Vec3f, Vec3s, f32);
-extern void func_84104428(Vec3f, Vec3s, f32);
-extern void func_84104528(void *, Vec3f, f32);
-extern void func_84104590(void *, Vec3f, f32, s16);
-extern void func_84104668(void *, Vec3f, f32, s16);
+extern void func_841043AC(S1_Vec3f, S1_Vec3s, f32);
+extern void func_84104428(S1_Vec3f, S1_Vec3s, f32);
+extern void func_84104528(void *, S1_Vec3f, f32);
+extern void func_84104590(void *, S1_Vec3f, f32, s16);
+extern void func_84104668(void *, S1_Vec3f, f32, s16);
 
 // Passes the record's position (0x20), rotation (0x6A) and scale (0x18) to the
 // handler for type, all defined in fragment79_372DE0.
@@ -1216,7 +1213,7 @@ void func_84102B3C(BattleParticle *record, void *matrix, s32 type) {
 }
 
 extern ActivePokemon *func_8411E164(ActivePokemon *);
-extern GfxImage *func_8411EF64(ActivePokemon *);
+extern GfxImage *func_8411EF64(ActivePokemon *arg0); // PORT: as defined in src/fragments/battle_engine/fragment79_38D510.c
 extern Gfx *D_800D0510;
 
 // Load the other player's color buffer as an RGBA16 texture.
@@ -1302,8 +1299,6 @@ void func_84102E84(u16 arg0, BattleParticle *arg1) {
 }
 /* mkdraft:func_84102E84 end */
 
-extern Gfx *D_800D0510;
-extern u8 *D_8418CA20[];
 // PORT: func_80003240 is declared in memmap.h
 extern void func_8100348C(u8 *arg0, void *arg1);
 #include "port_endian.h"

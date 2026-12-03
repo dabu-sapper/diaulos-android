@@ -13,7 +13,7 @@ extern void func_84120BB4(S1_unk_D_86002F34_00C *, ActivePokemon *);
 extern void func_8410DFC4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 extern u8 *D_84193DD0;
 extern s32 D_841911EC;
-extern void func_8410C934(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1, s16 arg2);
+// PORT: func_8410C934 is declared by the port (merge)
 extern void BattleAnim_UpdateCameraWave(u8 *, ActivePokemon *);
 
 extern void func_8410DFC4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
@@ -34,8 +34,8 @@ void BattleAnim_ModelDispatch_093(u8 *arg0, ActivePokemon *arg1) {
 }
 
 extern void func_8411EF20(ActivePokemon *);
-extern void func_8410C934(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1, s16 arg2);
-extern void func_8411EF08(ActivePokemon *arg0);
+// PORT: func_8410C934 is declared by the port (merge)
+// PORT: func_8411EF08 is declared by the port (merge)
 extern s32 D_841911EC;
 void BattleAnim_ModelDispatch_113(u8 *arg0, u8 *arg1) {
  D_841911E8=func_8410B330(arg0);
@@ -44,8 +44,8 @@ void BattleAnim_ModelDispatch_113(u8 *arg0, u8 *arg1) {
  D_841911E8->stages[D_841911EC].update = D_84184148;
 }
 
-extern void func_8410C934(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1, s16 arg2);
-extern void func_8411EF08(ActivePokemon *arg0);
+// PORT: func_8410C934 is declared by the port (merge)
+// PORT: func_8411EF08 is declared by the port (merge)
 extern void func_8411EF20(ActivePokemon *arg0);
 extern s32 D_841911EC;
 void BattleAnim_ModelDispatch_141(u8 *arg0, ActivePokemon *arg1) {

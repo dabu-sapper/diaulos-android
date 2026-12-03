@@ -428,8 +428,8 @@ s32 func_8AC044DC(s32 arg0, void *arg1);
 s32 func_8AC0456C(s32 arg0, void *arg1);
 s32 func_8AC04604(s32 arg0, void *arg1);
 void func_8AC04744(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_8AC05E40(void *page, s32 id, F43_49A8State *state);
-void func_8AC05ED4(void *page, s32 id, F43_49A8State *state);
+// PORT: func_8AC05E40/ED4 take (page, id, state) pointers in fragment43; fragments 44 and 45 still declare them
+// locally with N64-width arguments, so their prototypes are not shared here yet
 void func_8AC05F00(F43_49A8State *state);
 void func_8AC05F38(Fragment43Motion602C *arg0);
 void func_8AC0602C(Fragment43Motion602C *arg0, u16 arg1, s32 arg2);
@@ -463,5 +463,32 @@ void func_8AC07378(unk_func_8220B248 *arg0);
 void func_8AC075A8(void);
 void func_8AC07A8C(void);
 s32 func_8AC07AF4(s32 arg0, s32 arg1, u8 *arg2, u8 *arg3);
+
+
+void func_8AC002D8(s16 arg0, s16 arg1, u8 arg2);
+void func_8AC005D8(void);
+void func_8AC0077C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_8AC00908(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
+s32 Fragment43_DrawTextEntries(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s16 arg4);
+s32 func_8AC02564(s32 arg0, void *arg1);
+s32 func_8AC02998(s32 arg0, void *arg1);
+s32 Fragment43_SecondaryTextureCallback(s32 arg0, void *arg1);
+s32 func_8AC02D04(s32 arg0, void *arg1);
+s32 Fragment43_DualTextureCallback(s32 arg0, void *arg1);
+s32 func_8AC03050(s32 arg0, void *arg1);
+s32 Fragment43_ClippedTextureCallback(s32 arg0, void *arg1);
+void func_8AC03F64(s32 arg0, s32 arg1, s32 arg2, Color_RGBA8 color);
+void func_8AC04154(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Color_RGBA8 color);
+void func_8AC043A8(s32 arg0, s32 arg1, s32 arg2);
+s32 Fragment43_GrowthRectCallback(s32 arg0, void *arg1);
+s32 func_8AC049A8(s32 arg0, UiNode *arg1); // PORT: arg1 is the node (was void *)
+s32 func_8AC0672C(void *arg0, s16 arg1);
+void func_8AC06A94(F43A94State *a, F43A94Owner *b, F43A94Node *c, void *arg3);
+
+
+extern s16 D_8AC08514;
+extern s16 D_8AC08516;
+extern s16 D_8AC08518;
+extern s16 D_8AC0851A;
 
 #endif // _FRAGMENT43_H_

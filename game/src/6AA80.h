@@ -166,10 +166,10 @@ typedef struct InitCAE0 {
 typedef struct PacketCC18B {
     u16 value0;
     s16 value2;
-    s8 flag4;
-    s8 value5;
-    s8 value6;
-    s8 value7;
+    u8 flag4;
+    u8 value5;
+    u8 value6;
+    u8 value7;
     u16 value8;
     u8 copyA[12];
     u8 tail16;
@@ -236,5 +236,10 @@ s32 func_8006CDA0(u8 *arg0,u8 *arg1);
 s32 func_8006CEE8(u16 arg0);
 s32 func_8006CF70(s16 arg0);
 void func_8006D068(s8 *arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5);
+
+
+s32 func_8006A5AC(s32 arg0);
+s32 func_8006A73C(u16 arg0, s32 arg1, s32 arg2);
+s32 func_8006CBA0(s32 a,s32 b);
 
 #endif // _6AA80_H_

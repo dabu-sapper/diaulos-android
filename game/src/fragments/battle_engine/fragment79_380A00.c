@@ -24,7 +24,7 @@ extern void func_8410E73C(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 extern void func_8410B420(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1, s16 arg2);
 extern void func_8410EA58(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1, s16 arg2);
 extern void func_8411EF20(ActivePokemon *);
-extern void func_8411EF08(ActivePokemon *arg0);
+// PORT: func_8411EF08 is declared by the port (merge)
 extern void func_8411EFE4(ActivePokemon *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern void func_8410B104(void);
 extern void func_8410B578(f32 arg0);
@@ -699,7 +699,7 @@ void func_84112DB8(void) {
 
 extern void BattleAnim_RefreshSpeciesModel();
 void func_84112E40(ActivePokemon *arg0) {
-    extern ActivePokemon *func_8411F750(s32);
+// PORT: func_8411F750 is declared by the port (merge)
     s32 index;
 
     index = func_8411E1F8(func_8411F750(*(u8 *)D_84193DD0)); // PORT: the actor went through the s32 local
@@ -1037,7 +1037,7 @@ arg0->callbacks[D_841911F4] = D_84183D50;
 }
 
 extern void BattleAnim_LoadSpeciesCameraPreset(ActivePokemon *);
-extern ActivePokemon *func_8411F750(s32);
+// PORT: func_8411F750 is declared by the port (merge)
 extern void func_8002B43C(void);
 extern u32 func_8003570C(void);
 extern void func_8410890C(s32, ActivePokemon *);
@@ -1618,7 +1618,7 @@ extern void func_84111348(ActivePokemon *arg0, s32 arg1);
 extern void func_84111D64(ActivePokemon *arg0, s32 arg1);
 extern void func_84112564(ActivePokemon *arg0);
 extern s32 func_841133EC(ActivePokemon *arg0);
-extern void func_84115A24(ActivePokemon *arg0);
+// PORT: func_84115A24 is declared by the port (merge)
 extern ActivePokemon *func_8411E164();
 extern void BattleAnim_InitMovementByType(ActivePokemon *, s32);
 extern void BattleAnim_UpdateMovementByType(ActivePokemon *, s32);
@@ -2439,7 +2439,7 @@ s32 func_84117CAC(ActivePokemon *arg0) {
 
 extern void func_841087B8(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2);
 extern void func_84112580(ActivePokemon *arg0);
-extern void func_84117C18(ActivePokemon *arg0);
+// PORT: func_84117C18 is declared by the port (merge)
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern ActivePokemon *func_8411E164();
 extern void func_8411FEE8(s32);
@@ -2471,7 +2471,7 @@ void func_84117CEC(ActivePokemon *arg0) {
 extern void func_841087B8(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2);
 extern void func_84112158(ActivePokemon *arg0, s32 arg1);
 extern void func_84112580(ActivePokemon *arg0);
-extern void func_84117C18(ActivePokemon *arg0);
+// PORT: func_84117C18 is declared by the port (merge)
 extern ActivePokemon *func_8411E164();
 extern void func_8411FEE8(s32);
 extern void func_841206D0(ActivePokemon *);
@@ -2504,7 +2504,7 @@ extern s32 func_84111C8C(ActivePokemon *);
 extern void func_84111D64(ActivePokemon *arg0, s32 arg1);
 extern void func_84112218(ActivePokemon *, s32, s32);
 extern void func_84112580(ActivePokemon *arg0);
-extern void func_84117C18(ActivePokemon *arg0);
+// PORT: func_84117C18 is declared by the port (merge)
 extern ActivePokemon *func_8411E164();
 extern void BattleAnim_UpdateMovementByType(ActivePokemon *, s32);
 extern u8 * D_84193DD0;
@@ -2606,7 +2606,7 @@ void func_841182E0(ActivePokemon *a){s32 i;if(a->unk_7E8==0)func_84112158(a,0xFE
 extern void BattleAnim_UpdateMovementByType(ActivePokemon *, s32);
 extern void func_841087B8(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2);
 extern void func_84112580(ActivePokemon *arg0);
-extern void func_84117C18(ActivePokemon *arg0);
+// PORT: func_84117C18 is declared by the port (merge)
 extern ActivePokemon *func_8411E164();
 void func_8411845C(ActivePokemon *arg0) {
     BattleAnim_UpdateMoveFramesAndCamera(arg0);
@@ -4238,7 +4238,7 @@ extern void func_84111348(ActivePokemon *arg0, s32 arg1);
 extern void func_84112158(ActivePokemon *arg0, s32 arg1);
 extern void func_84112564(ActivePokemon *arg0);
 extern void func_8411EE74();
-extern void func_8411EF08(ActivePokemon *arg0);
+// PORT: func_8411EF08 is declared by the port (merge)
 extern void func_8411FEE8(s32);
 extern void func_841206D0(ActivePokemon *);
 extern u8 * D_84193DD0;
@@ -4435,7 +4435,7 @@ extern void func_84111348(ActivePokemon *arg0, s32 arg1);
 extern void func_84112158(ActivePokemon *arg0, s32 arg1);
 extern void func_84112564(ActivePokemon *arg0);
 extern void func_8411EE74();
-extern void func_8411EF08(ActivePokemon *arg0);
+// PORT: func_8411EF08 is declared by the port (merge)
 extern void func_8411FEE8(s32);
 extern u8 * D_84193DD0;
 void BattleAnim_UpdateSideTrackViewportTransition(ActivePokemon *arg0) {
@@ -4555,7 +4555,7 @@ arg0->callbacks[D_841911F4] = D_84183D50;
     }
 }
 
-extern void func_8411C7B8(ActivePokemon *, BattleCameraController *, s32);
+extern void func_8411C7B8(ActivePokemon *arg0, BattleCameraController *arg1, s32 arg2);
 extern s32 Math_StepToS32(s32, s32, s32, s32);
 extern void func_80023A3C(s32, s32, s32);
 extern s32 func_8006456C(s32);
@@ -4646,7 +4646,7 @@ extern void func_84112158(ActivePokemon *arg0, s32 arg1);
 extern void func_84112564(ActivePokemon *arg0);
 extern void func_8411C7B8(ActivePokemon *arg0, BattleCameraController *arg1, s32 arg2);
 extern void func_8411EE74();
-extern void func_8411EF08(ActivePokemon *arg0);
+// PORT: func_8411EF08 is declared by the port (merge)
 extern void func_8411FEE8(s32);
 extern u8 * D_84193DD0;
 void BattleAnim_UpdateSideViewportTransition(ActivePokemon *arg0) {

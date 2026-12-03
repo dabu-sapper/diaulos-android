@@ -1514,7 +1514,7 @@ void BattleAnim_ModelDispatch_162(S1_unk_D_86002F34_00C *arg0, s32 arg1) {}
 
 void BattleAnim_ModelDispatch_163(S1_unk_D_86002F34_00C *arg0, s32 arg1) {}
 
-extern void func_8410C934(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1, s16 arg2);
+// PORT: func_8410C934 is declared by the port (merge)
 extern s32 D_841911EC;
 void func_8410F9FC(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     D_841911E8 = func_8410B330(arg0);

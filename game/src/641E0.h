@@ -10,6 +10,14 @@ typedef struct LearnEntry {
     /* 0x2 */ u8 mask;
 } LearnEntry; // size = 0x3
 
+typedef struct unk_Pokemon_GetDisplaySpecies {
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ u8 pad_01[0x15];
+    /* 0x16 */ u16 unk_16;
+    /* 0x18 */ u8 pad_18[6];
+    /* 0x1E */ u8 unk_1E;
+} unk_Pokemon_GetDisplaySpecies;
+
 
 /* Function prototypes */
 s32 * func_800635E0(u8 arg0);
@@ -50,5 +58,10 @@ u16 Pokemon_GetDisplaySpecies(u8 *mon);
 char *func_800647C8(u8 arg0);
 u8 *func_80064800(u8 arg0);
 s32 func_8006483C(u8 *arg0);
+
+
+u8 func_80063660(u8 arg0);
+s32 Pokemon_CanLearnGen1Machine(u8 species, u8 machine);
+s32 func_80063F4C(u8 species, u8 move, u8 level, u8 mask, u8 flag);
 
 #endif // _641E0_H_

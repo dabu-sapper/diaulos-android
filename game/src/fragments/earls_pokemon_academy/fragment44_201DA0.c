@@ -1,5 +1,11 @@
 #include "global.h"
 #include "fragment44.h"
+#include "47580.h"
+#include "4C2E0.h"
+#include "4CC20.h"
+#include "638E0.h"
+#include "641E0.h"
+extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_8004B314(s32, s32, s32, s32);
@@ -15,11 +21,9 @@ void func_8AF02F18(void*);
 /* mkdraft:func_8AF13B30 begin */
 /* m2c field-access helper (see matching_notes/TECHNIQUES.md). */
 #define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
-extern void *func_8004B7A4(s32 arg0);
 // PORT: func_8004C54C is declared in port_types.h
 extern s32 func_8004C594(s32 index,s32 value);
 // PORT: func_8004C874 is declared in port_types.h
-extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 
 void func_8AF13B30(void *arg0) {
@@ -213,7 +217,7 @@ s32 func_8AF141E8(s16 arg0, s16 arg1) {
     table = D_8AF31E48 + arg0 * 14;
     _bzero(table, 14);
     entry = (u8 *)func_80064800((u8)arg1);
-    *(u16 *)((u8 *)D_8AF32E10 + 2) &= 0xFFFD;
+    D_8AF32E10->unk_02 &= 0xFFFD;
 
     // The entry list is tested at the top of the loop; with the test folded into
     // the loop condition (`while (entry[1] != 0)`) the function scores 4155.
@@ -360,10 +364,7 @@ extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct F
 extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
 extern s32 func_8004C4B0(s32 value);
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_8004C8C0(u16 arg0);
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 func_80063804(u8 arg0);
-extern s32 func_800643CC(s32 arg0, s32 arg1, s32 arg2);
 extern void func_8AC02C80(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 extern void func_8AC05ED4(s32 arg0, s32 arg1, s32 arg2);
 extern void func_8AC0651C(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
@@ -408,15 +409,15 @@ void func_8AF14648(void) {
     func_8AC06E98(((void *)temp_v0));
     D_8AF32E08 = func_8AC06D8C((s32) ((void *)temp_v0), 0x706F5F77);
     D_8AF32E0C = func_8AC06D8C((s32) ((void *)temp_v0), 0x736C6966);
-    *(u16 *)((u8 *)D_8AF32E0C + 0x30) = 0x3B;
-    *(s16 *)((u8 *)D_8AF32E0C + 0x32) = 0xA6;
+    D_8AF32E0C->unk_30 = 0x3B;
+    D_8AF32E0C->unk_32 = 0xA6;
     D_8AF32E10 = func_8AC06D8C((s32) ((void *)temp_v0), 0x6B696473);
-    *(u16 *)((u8 *)D_8AF32E10 + 0x30) = 0x3B;
-    *(s16 *)((u8 *)D_8AF32E10 + 0x32) = 0xA7;
+    D_8AF32E10->unk_30 = 0x3B;
+    D_8AF32E10->unk_32 = 0xA7;
     D_8AF32E14 = func_8AC06D8C((s32) ((void *)temp_v0), 0x6F796167);
-    *(u16 *)((u8 *)D_8AF32E14 + 0x30) = 0x3B;
-    *(s16 *)((u8 *)D_8AF32E14 + 0x32) = 0x110;
-    *(u16 *)((u8 *)D_8AF32E14 + 2) &= ~1;
+    D_8AF32E14->unk_30 = 0x3B;
+    D_8AF32E14->unk_32 = 0x110;
+    D_8AF32E14->unk_02 &= ~1;
     D_8AF33618 = func_8004C874(0x3B, 0x3D);
     D_8AF3361C = func_8004C874(0x3B, 0x46);
     D_8AF33620 = func_8004C874(0x3B, 0x10C);
@@ -427,15 +428,15 @@ void func_8AF14648(void) {
     D_8AF33758 = func_8AC06D8C((s32) ((void *)temp_v0), 0x73696C76);
     D_8AF3375C = func_8AC06D8C((s32) ((void *)temp_v0), 0x63727973);
     if (D_8AF26940 == 0) {
-        *(s16 *)((u8 *)D_8AF33754 + 0x24) = 0xBE;
-        *(s16 *)((u8 *)D_8AF33754 + 0x26) = 0;
-        *(s16 *)((u8 *)D_8AF33758 + 0x24) = 0xBE;
-        *(s16 *)((u8 *)D_8AF33758 + 0x26) = 0;
-        *(s16 *)((u8 *)D_8AF3375C + 0x24) = 0xBE;
-        *(s16 *)((u8 *)D_8AF3375C + 0x26) = 0;
+        D_8AF33754->unk_24 = 0xBE;
+        D_8AF33754->unk_26 = 0;
+        D_8AF33758->unk_24 = 0xBE;
+        D_8AF33758->unk_26 = 0;
+        D_8AF3375C->unk_24 = 0xBE;
+        D_8AF3375C->unk_26 = 0;
     }
     if (func_8AF00020() == 0) {
-        *(u16 *)((u8 *)D_8AF3375C + 2) &= ~1;
+        D_8AF3375C->unk_02 &= ~1;
     }
     _bzero(D_8AF31E48, 0xDC8);
     _bzero(&D_8AF32C10, 0x1F8);
@@ -457,8 +458,8 @@ void func_8AF14648(void) {
         }
     }
     *var_s2 = -1;
-    temp_s0 = *(s16 *)((u8 *)D_8AF32E08 + 8);
-    temp_s1_2 = *(s16 *)((u8 *)D_8AF32E08 + 0xA);
+    temp_s0 = D_8AF32E08->unk_08;
+    temp_s1_2 = D_8AF32E08->unk_0A;
     _bzero(sp68, 0x504);
     *(s16 *)(sp68 + 0x00) = 0x226;
     *(s16 *)(sp68 + 0x02) = 0xF0;
@@ -484,10 +485,10 @@ void func_8AF14648(void) {
     func_8AF13B30(&D_8AF31E48);
     D_8AF33760 = 0;
     D_8AF33762 = 0;
-    *(u16 *)((u8 *)D_8AF32E14 + 2) = (u16) (*(u16 *)((u8 *)D_8AF32E14 + 2) | 1);
+    D_8AF32E14->unk_02 = (u16) (D_8AF32E14->unk_02 | 1);
 }
 
-extern void *D_8AF263C0;
+
 void func_8AC0619C(u8 *, u16);
 void func_8AC06220(u8 *, u16);
 void func_8AC0686C(u8 *, s16);

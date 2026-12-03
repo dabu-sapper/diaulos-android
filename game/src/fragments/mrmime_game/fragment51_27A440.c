@@ -1,14 +1,15 @@
 #include "global.h"
 #include "fragment51.h"
+#include "36300.h"
+#include "3EA20.h"
+#include "3FBE0.h"
 
 
-extern u8 *D_87F119DC;
-extern s32 ModelAnim_SetSpeed(u8 *, s32);
-extern u32 func_8003570C(void);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-extern s32 ModelAnim_SetAnimation(void *, s32);
-extern u8 * D_863075D8;
+extern s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation); // PORT: as defined in src/3FBE0.c
+#include "fragment64_shared.h"
+extern s32 func_8003F210(void *, s32);
 void func_86304620(void) {
     if (*(s32 *)D_863075D8 == 2) {
         ModelAnim_SetSpeed(D_87F119DC + 0x24, 0x20000);
@@ -26,14 +27,10 @@ void func_86304620(void) {
 }
 
 /* mkdraft:func_8630470C begin */
-extern u8 *D_863075D8;
 extern void *func_87F025B8(u8 *, void (*)());
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-extern s32 ModelAnim_SetAnimation(void *, s32);
-extern u32 func_8003570C(void);
-extern void ModelAnim_SetFrame(u8 *, s16);
-extern s32 ModelAnim_SetSpeed(u8 *, s32);
+extern s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation); // PORT: as defined in src/3FBE0.c
 extern s32 func_87F06430(void *, s32);
 
 
@@ -64,19 +61,18 @@ void func_8630470C(void) {
 }
 /* mkdraft:func_8630470C end */
 
-extern u8 *D_863075D8;
 extern void func_87F02684(void *);
 extern void func_87F0277C(void *);
 void func_8630487C(void) {
-    func_87F02684(D_863075D8 + 0x88DC);
+    func_87F02684(((u8 *)D_863075D8) + 0x88DC);
 }
 
 void func_863048A8(void) {
-    func_87F0277C(D_863075D8 + 0x88DC);
+    func_87F0277C(((u8 *)D_863075D8) + 0x88DC);
 }
 
-extern u8 D_87F15B70[];
+
 extern void func_87F0252C(void *, void *, void *, s32);
 void func_863048D4(void) {
-    func_87F0252C(D_87F15B70, D_863075D8 + 0x88DC, D_863075D8 + 0x88F0, 4);
+    func_87F0252C(D_87F15B70, ((u8 *)D_863075D8) + 0x88DC, ((u8 *)D_863075D8) + 0x88F0, 4);
 }

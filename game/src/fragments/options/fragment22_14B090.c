@@ -1,0 +1,1225 @@
+#include "global.h"
+#include "controller.h"
+#include "fragment22.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "517E0.h"
+#include "audio_cue_dispatch.h"
+#include "35D60.h"
+#include "26850.h"
+#include "4AC10.h"
+
+// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void func_8005314C(void);
+void func_8005487C(void*);
+s32 func_80055028(void);
+
+
+
+
+
+
+
+extern void func_80051D64(s32, s32);
+extern void func_82701300(void *, u8 *, s32);
+
+typedef char Fragment22RowEntrySizeCheck[sizeof(Fragment22RowEntry) == 40 ? 1 : PORT_N64_LAYOUT_CHECK];
+typedef char Fragment22RowOptionCountsSizeCheck[sizeof(Fragment22RowOptionCounts) == 10 ? 1 : PORT_N64_LAYOUT_CHECK];
+extern Fragment22RowOptionCounts D_82703280;
+extern void func_8002A7E8(s32);
+
+s32 func_82700DD0(s32 value) {
+    OSIntMask old_mask;
+
+    old_mask = osSetIntMask(OS_IM_NONE);
+    if (!(IO_READ(PI_STATUS_REG) & 3) && (IO_READ(PI_DOM1_ADDR2 + 0xD10) & 0xFFFF) != 1024) {
+        value = -64;
+    }
+    osSetIntMask(old_mask);
+    return value;
+}
+
+void *func_82700E38(void *arg0, s32 arg1) {
+    s32 i;
+    u8 *ptr;
+    void *result;
+    void *base;
+
+    result = NULL;
+    i = 0;
+    base = arg0;
+    if (arg1 > 0) {
+        ptr = base;
+        do {
+            i += 1;
+            if (*(s16 *)ptr == 0) {
+                result = ptr;
+                break;
+            }
+            ptr += 0x28;
+        } while (i != arg1);
+    }
+    return result;
+}
+
+void *func_82700E70(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
+    s32 i;
+    u8 *ptr;
+    void *result;
+
+    result = NULL;
+    i = 0;
+    if (arg3 > 0) {
+        ptr = arg2;
+        do {
+            i += 1;
+            if ((arg0 == *(s16 *)ptr) && (arg1 == *(s16 *)(ptr + 2))) {
+                result = ptr;
+                break;
+            }
+            ptr += 0x28;
+        } while (i != arg3);
+    }
+    return result;
+}
+
+void func_82700EC8(void *arg0) {
+    struct State {
+        u8 pad[0xA];
+        s16 width;
+        s16 unused;
+        Vec2s current;
+        Vec2s previous;
+    };
+    struct State *state = arg0;
+    state->width = 0xC0;
+    state->current.x = 0x280 - state->width;
+    state->current.y = 0x52;
+    state->previous = state->current;
+}
+
+void func_82700EFC(Fragment22RowEntry *entry, s32 unused) {
+    Fragment22RowOptionCounts option_counts = D_82703280;
+
+    entry->width = 369;
+    entry->layout_position.x = 640 - entry->width;
+    entry->layout_position.y = entry->row_index * 44 + 126;
+    entry->position = entry->layout_position;
+    entry->selection = 0;
+    entry->option_count = option_counts.values[entry->row_index];
+    entry->payload = D_8270329C[entry->row_index];
+}
+
+void func_82700FA4(Fragment22RowEntry *entry) {
+    entry->width = 208;
+    entry->layout_position.x = 640 - entry->width;
+    entry->layout_position.y = entry->row_index * 44 + 354;
+    entry->position = entry->layout_position;
+}
+
+void func_82700FF0(Fragment22RowEntry *entry) {
+    entry->width = 369;
+    entry->layout_position.x = 640 - entry->width;
+    entry->layout_position.y = entry->row_index * 44 + 310;
+    entry->position = entry->layout_position;
+}
+
+void func_8270103C(Fragment22RowEntry *entry, s32 kind_value, s32 row_index) {
+    _bzero(entry, sizeof(*entry));
+    entry->kind = kind_value;
+    entry->row_index = row_index;
+    entry->state = 0;
+    entry->alpha = 255;
+    switch (entry->kind) {
+    case 1:
+        func_82700EC8(entry);
+        break;
+    case 2:
+        func_82700EFC(entry, 1);
+        break;
+    case 3:
+        func_82700FA4(entry);
+        break;
+    case 4:
+        func_82700FF0(entry);
+        break;
+    }
+}
+
+void func_827010F0(void* arg0) {
+    static s32 D_827032B0 = 480;
+    static s32 D_827032B4 = 10;
+    Fragment22RowEntry* entry;
+
+    entry = arg0;
+    entry->counter++;
+    if (entry->counter < D_827032B4) {
+        entry->position.x = (-D_827032B0 * entry->counter) / D_827032B4 + entry->layout_position.x + D_827032B0;
+    } else {
+        entry->state = 2;
+        entry->position.x = entry->layout_position.x;
+    }
+}
+
+s32 D_827032B8 = 8;
+
+/* mkdraft:func_82701188 begin */
+extern s32 D_827032B8;
+
+void func_82701188(void* arg0) {
+    Fragment22RowEntry* entry;
+    s32 total;
+    s32 elapsed;
+
+    entry = arg0;
+    // FAKE: dead store; seeds v0 as elapsed's home so the total load takes v1.
+    // Without it (with the block below kept) the diff scores 70 on v0/v1 swaps only.
+    elapsed = 0;
+    // FAKE: empty-weight block; together with the dead store above it fixes the
+    // schedule (lui/lw of D_827032B8 ahead of the counter reload and li t8,2).
+    // Without it (with the dead store kept) the diff also scores 70 on v0/v1 swaps.
+    if (1) {
+        total = D_827032B8;
+        entry->counter++;
+    }
+    elapsed = entry->counter;
+    if (elapsed < total) {
+        entry->position.x = ((entry->animation_target.x - entry->animation_start.x) * elapsed) / total + entry->animation_start.x;
+        entry->position.y = ((entry->animation_target.y - entry->animation_start.y) * elapsed) / total + entry->animation_start.y;
+    } else {
+        entry->state = 2;
+        entry->counter = 0;
+        entry->position = entry->animation_target;
+    }
+}
+/* mkdraft:func_82701188 end */
+
+void func_82701278(void* arg0) {
+    static s32 D_827032BC = 5;
+    Fragment22RowEntry* entry;
+    s32 counter;
+
+    entry = arg0;
+    entry->counter++;
+    counter = entry->counter;
+    if (counter < D_827032BC) {
+        entry->alpha = 255 - (counter * 255) / D_827032BC;
+    } else {
+        entry->state = 0;
+        entry->alpha = 255;
+    }
+}
+
+/* mkdraft:func_82701300 begin */
+
+void func_82701300(void *arg0, u8 *arg1, s32 arg2) {
+    s32 index;
+    void *entry;
+    u8 *table;
+    u32 one = 1;
+
+    index = 0;
+    table = (u8 *)arg0 + 0x34;
+    do {
+        entry = func_82700E70(2, index, table, 0x10);
+        switch (index) {
+            case 0:
+                *(s16 *)((u8 *)entry + 0x20) = arg1[0];
+                if (arg2 != 0) {
+                    func_80025C50((u32)func_80035160(arg1[0]));
+                }
+                break;
+            case 1:
+                if (arg1[1] & 1) {
+                    *(s16 *)((u8 *)entry + 0x20) = 0;
+                    if (arg2 != 0) {
+                        func_8002A7E8(one);
+                    }
+                } else {
+                    *(s16 *)((u8 *)entry + 0x20) = 1;
+                    if (arg2 != 0) {
+                        func_8002A7E8(0);
+                    }
+                }
+                break;
+        }
+        index++;
+    } while (index != 5);
+}
+/* mkdraft:func_82701300 end */
+
+// The menu record lives in fragment 22's loaded data. It is defined here, with its
+// .bss pinned onto that address in datamig_bss.ld, so as1 folds the shared
+// `lui $at` of back-to-back field stores as retail does. The FAKE zero index z
+// keeps uopt from holding the record's address in a register.
+static Fragment22Menu D_827034E0;
+extern Quad800548C4 *D_82703500;
+
+s32 func_827013F0(Quad800548C4 *arg0, void *arg1) {
+    s32 i;
+    void *entry;
+    s32 z = 0; // FAKE: zero index, see the comment above
+
+    _bzero(&D_827034E0, 0x2B4);
+    if (func_8004C8C0(0xF7) != 0) {
+        (&D_827034E0)[z].state = 0;
+        (&D_827034E0)[z].unk_0a = -2;
+        (&D_827034E0)[z].flags |= 1;
+        (&D_827034E0)[z].unk_16 = 2;
+        (&D_827034E0)[z].unk_18 = &(&D_827034E0)[z].unk_04;
+        (&D_827034E0)[z].unk_1c = (&arg1)[z]; // FAKE: keeps arg1 in its stack home
+        (&D_827034E0)[z].settings = arg0;
+        (&D_827034E0)[z].settings_backup = *arg0;
+        entry = func_82700E38(D_82703514, 0x10);
+        if (entry != 0) {
+            func_8270103C(entry, 1, 0);
+        }
+        for (i = 0; i < 5; i++) {
+            entry = func_82700E38(D_82703514, 0x10);
+            if (!arg0) { // FAKE: keeps arg0 live into the loop so it doesn't share i's register
+            }
+            if (entry != 0) {
+                func_8270103C(entry, 2, i);
+            }
+        }
+        for (i = 0; i < 2; i++) {
+            entry = func_82700E38(D_82703514, 0x10);
+            if (entry != 0) {
+                func_8270103C(entry, 3, i);
+            }
+        }
+        for (i = 0; i < 3; i++) {
+            entry = func_82700E38(D_82703514, 0x10);
+            if (entry != 0) {
+                func_8270103C(entry, 4, i);
+            }
+        }
+        func_82701300(&D_827034E0, (u8 *)D_82703500, 0);
+    }
+    return (D_827034EC & 1) != 0;
+}
+
+s32 func_827015A4(s32 arg0, s32 arg1) {
+    s32 result;
+    void *entry;
+
+    result = 0;
+    if (D_827034EC & 1) {
+        entry = func_82700E70(arg0, arg1, D_82703514, 0x10);
+        if ((entry != NULL) && (*(s16 *)((u8 *)entry + 6) == 0)) {
+            *(s16 *)((u8 *)entry + 6) = 1;
+            *(s16 *)((u8 *)entry + 8) = 0;
+            result = 1;
+        }
+    }
+    return result;
+}
+
+/* mkdraft:func_8270160C begin */
+
+void func_8270160C(void *arg0) {
+    s32 pad[2];
+    s32 sp34;
+    s32 temp_a1;
+    s32 var_s0;
+    s32 count;
+    void *temp_v0;
+    void *temp_v0_2;
+
+    count = 6;
+    sp34 = 1;
+    if (*(s16 *)((u8 *)arg0 + 0xE) >= 0) {
+        if ((*(s16 *)((u8 *)arg0 + 0xE) & 3) == 0) {
+            temp_a1 = *(s16 *)((u8 *)arg0 + 0xE) / 4;
+            if (temp_a1 < count) {
+                if (temp_a1 != 0) {
+                    temp_a1 -= 1;
+                    func_827015A4(2, temp_a1);
+                } else {
+                    func_827015A4(1, 0);
+                }
+            } else {
+                *(s16 *)((u8 *)arg0 + 0xE) = -1;
+            }
+        }
+        if (*(s16 *)((u8 *)arg0 + 0xE) >= 0) {
+            *(s16 *)((u8 *)arg0 + 0xE) = *(s16 *)((u8 *)arg0 + 0xE) + 1;
+        }
+    }
+    var_s0 = 0;
+    while (var_s0 != count) {
+        if (var_s0 != 0) {
+            temp_v0_2 = func_82700E70(2, var_s0 - 1, (u8 *)arg0 + 0x34, 0x10);
+        } else {
+            temp_v0_2 = func_82700E70(1, 0, (u8 *)arg0 + 0x34, 0x10);
+        }
+        var_s0 += 1;
+        if ((temp_v0_2 != NULL) && (*(s16 *)((u8 *)temp_v0_2 + 6) != 2)) {
+            sp34 = 0;
+            break;
+        }
+    }
+    if (sp34 != 0) {
+        *(s16 *)((u8 *)arg0 + 2) = 2;
+        *(u16 *)((u8 *)arg0 + 0xC) |= 2;
+    }
+}
+/* mkdraft:func_8270160C end */
+
+extern void * func_82700E70(s32 arg0, s32 arg1, void *arg2, s32 arg3);
+void func_8270174C(void *arg0) {
+    s32 i; u8 *table; s32 one; s32 mask; void *entry;
+    i=0; table=(u8 *)arg0+0x34; one=1; mask=-2;
+    do { entry=func_82700E70(2,i,table,0x10); switch(i) { case 0: (*(u8 **)((u8 *)arg0+0x20))[0]=*(s16 *)((u8 *)entry+0x20); break; case 1: if(*(s16 *)((u8 *)entry+0x20)==0) (*(u8 **)((u8 *)arg0+0x20))[1]|=1; else (*(u8 **)((u8 *)arg0+0x20))[1]&=mask; break; } i++; } while(i!=5);
+}
+
+s32 func_82701820(s32 arg0, s32 arg1) {
+    s32 result;
+    void *entry;
+
+    result = 0;
+    if (D_827034EC & 1) {
+        entry = func_82700E70(arg0, arg1, D_82703514, 0x10);
+        if ((entry != NULL) && (*(s16 *)((u8 *)entry + 6) == 2)) {
+            *(s16 *)((u8 *)entry + 6) = 4;
+            *(s16 *)((u8 *)entry + 8) = 0;
+            result = 1;
+        }
+    }
+    return result;
+}
+
+s32 func_8270188C(s32 kind, s32 row_index, s16 x, s16 y) {
+    s32 result;
+    Fragment22RowEntry *entry;
+
+    result = 0;
+    if (D_827034EC & 1) {
+        entry = func_82700E70(kind, row_index, D_82703514, 16);
+        if (entry != NULL && entry->state == 2) {
+            entry->state = 3;
+            entry->counter = 0;
+            entry->animation_start = entry->position;
+            entry->animation_target.x = x;
+            entry->animation_target.y = y;
+            result = 1;
+        }
+    }
+    return result;
+}
+
+s32 func_82701920(void *arg0) {
+    u8 *state;
+    s32 result;
+    u8 *record;
+    s16 flag;
+
+    state = *(u8 **)((u8 *)arg0 + 0x20);
+    result = 0;
+    record = *(u8 **)((u8 *)arg0 + 0x1C);
+    flag = (s16)((state[1] & 1) != 0);
+    if (*(s16 *)record != 0) result = 1;
+    if (*(u16 *)(record + 2) != state[0]) result = 1;
+    if (flag != *(s16 *)(record + 4)) result = 1;
+    return result;
+}
+
+void func_82701978(Fragment22Menu *menu) {
+    s32 save_requested;
+    s32 close_requested;
+    s32 previous;
+    Fragment22RowEntry *table;
+    Fragment22RowEntry *entry;
+    Fragment22RowSelection *choice;
+    s32 i;
+    s32 enabled;
+
+    save_requested = 0;
+    close_requested = 0;
+    previous = menu->unk_04;
+    table = menu->rows;
+    func_82700E70(1, 0, table, 16);
+    if (D_80087200->buttonsRepeat & 0x800) {
+        menu->unk_04--;
+        if (menu->unk_04 < 0) {
+            menu->unk_04 = 0;
+        }
+    }
+    if (D_80087200->buttonsRepeat & 0x400) {
+        menu->unk_04++;
+        if (menu->unk_04 >= 5) {
+            menu->unk_04 = 4;
+        }
+    }
+    if (previous != menu->unk_04) {
+        func_800226C0(1);
+    }
+    if (D_80087200->buttonsPressed & 0x8000) {
+        entry = func_82700E70(2, menu->unk_04, table, 16);
+        choice = (Fragment22RowSelection *)&entry->selection;
+        choice->selection++;
+        if (choice->selection >= choice->count) {
+            choice->selection = 0;
+        }
+        switch ((u16)(menu->unk_04 = func_82700DD0(menu->unk_04))) {
+        case 0:
+            func_80025C50(func_80035160(choice->selection));
+            func_800226C0(21);
+            break;
+        case 1:
+            if (choice->selection == 0) {
+                enabled = 1;
+            } else {
+                enabled = 0;
+            }
+            func_8002A7E8(enabled);
+            func_800226C0(18);
+            break;
+        case 3:
+            menu->state = 3;
+            menu->row_counter = 0;
+            menu->unk_16 = 3;
+            menu->unk_18 = &menu->selection;
+            menu->unk_10 = 0;
+            menu->flags &= ~2;
+            func_82701820(2, 4);
+            func_800226C0(16);
+            break;
+        case 2:
+            save_requested = 1;
+            menu->state = 8;
+            menu->row_counter = 0;
+            menu->flags &= ~2;
+            func_82701820(1, 0);
+            i = 0;
+            do {
+                entry = func_82700E70(2, i, table, 16);
+                if (i != 2) {
+                    func_82701820(2, i);
+                } else {
+                    func_8270188C(2, i, entry->position.x, 51);
+                }
+                i++;
+            } while (i != 5);
+            func_800226C0(16);
+            break;
+        case 4:
+            close_requested = 1;
+            break;
+        }
+    } else if (D_80087200->buttonsPressed & 0x4000) {
+        menu->unk_04 = 4;
+        close_requested = 1;
+    }
+    if (close_requested || save_requested) {
+        func_8270174C(menu);
+    }
+    if (close_requested) {
+        if (func_82701920(menu)) {
+            menu->state = 9;
+            menu->row_counter = 0;
+            menu->unk_16 = 4;
+            menu->unk_18 = &menu->unk_08;
+            menu->flags &= ~2;
+            func_82701820(2, 3);
+            func_82701820(2, 4);
+            func_800226C0(16);
+        } else {
+            menu->unk_0a = 4;
+            func_800226C0(3);
+        }
+    }
+}
+
+extern void *func_82700E70(s32, s32, void *, s32);
+extern s32 func_827015A4(s32, s32);
+void func_82701CB8(void *arg0) {
+    s32 pad_frame[3];
+    s32 sp28;
+    s32 temp_a1;
+    s32 var_s0;
+    void *temp_s2;
+    void *temp_v0;
+    void *temp_v0_2;
+
+    temp_s2 = (u8 *)arg0 + 0x34;
+    temp_v0 = func_82700E70(2, 4, temp_s2, 0x10);
+    sp28 = 1;
+    if (*(s16 *)((u8 *)temp_v0 + 6) != 0) {
+        *(s16 *)((u8 *)arg0 + 0x12) = (s16)(0xFF - *(s16 *)((u8 *)temp_v0 + 0xC));
+    } else {
+        *(s16 *)((u8 *)arg0 + 0x12) = 0xFF;
+    }
+    if (*(s16 *)((u8 *)arg0 + 0xE) >= 0) {
+        if ((*(s16 *)((u8 *)arg0 + 0xE) & 3) == 0) {
+            temp_a1 = *(s16 *)((u8 *)arg0 + 0xE) / 4;
+            if (temp_a1 < 2) {
+                func_827015A4(3, temp_a1);
+            } else {
+                *(s16 *)((u8 *)arg0 + 0xE) = -1;
+            }
+        }
+        if (*(s16 *)((u8 *)arg0 + 0xE) >= 0) {
+            *(s16 *)((u8 *)arg0 + 0xE) = *(s16 *)((u8 *)arg0 + 0xE) + 1;
+        }
+    }
+    var_s0 = 0;
+    do {
+        temp_v0_2 = func_82700E70(3, var_s0, temp_s2, 0x10);
+        var_s0 += 1;
+        if ((temp_v0_2 != NULL) && (*(s16 *)((u8 *)temp_v0_2 + 6) != 2)) {
+            sp28 = 0;
+            break;
+        }
+    } while (var_s0 != 2);
+    if (sp28 != 0) {
+        *(s16 *)((u8 *)arg0 + 2) = 4;
+        *(s16 *)((u8 *)arg0 + 6) = 1;
+        *(u16 *)((u8 *)arg0 + 0xC) |= 2;
+    }
+}
+
+void func_82701DF4(Fragment22Menu *menu) {
+    s32 previous;
+    s32 confirmed;
+    s32 i;
+
+    previous = menu->selection;
+    confirmed = 0;
+    if (D_80087200->buttonsRepeat & 0x800) {
+        menu->selection--;
+        if (menu->selection < 0) {
+            menu->selection = 0;
+        }
+    }
+    if (D_80087200->buttonsRepeat & 0x400) {
+        menu->selection++;
+        if (menu->selection >= 2) {
+            menu->selection = 1;
+        }
+    }
+    if (previous != menu->selection) {
+        func_800226C0(1);
+    }
+    if (D_80087200->buttonsPressed & 0x8000) {
+        confirmed = 1;
+        if (menu->selection == 0) {
+            func_800226C0(16);
+        } else {
+            func_800226C0(3);
+        }
+    } else if (D_80087200->buttonsPressed & 0x4000) {
+        menu->selection = 1;
+        confirmed = 1;
+        func_800226C0(3);
+    }
+    if (confirmed) {
+        if (menu->selection == 0) {
+            menu->state = 5;
+            menu->row_counter = 0;
+            menu->selection = 1;
+            menu->unk_10 = 1;
+        } else {
+            menu->state = 7;
+            menu->row_counter = 0;
+            menu->flags &= ~2;
+            i = 0;
+            do {
+                func_82701820(3, i);
+                i++;
+            } while (i != 2);
+            func_827015A4(2, 4);
+        }
+    }
+}
+
+void func_82701F7C(Fragment22Menu *menu) {
+    s32 previous;
+    s32 confirmed;
+    s32 i;
+
+    previous = menu->selection;
+    confirmed = 0;
+    if (D_80087200->buttonsRepeat & 0x800) {
+        menu->selection--;
+        if (menu->selection < 0) {
+            menu->selection = 0;
+        }
+    }
+    if (D_80087200->buttonsRepeat & 0x400) {
+        menu->selection++;
+        if (menu->selection >= 2) {
+            menu->selection = 1;
+        }
+    }
+    if (previous != menu->selection) {
+        func_800226C0(1);
+    }
+    if (D_80087200->buttonsPressed & 0x8000) {
+        confirmed = 1;
+        if (menu->selection == 0) {
+            func_800226C0(67);
+        } else {
+            func_800226C0(3);
+        }
+    } else if (D_80087200->buttonsPressed & 0x4000) {
+        menu->selection = 1;
+        confirmed = 1;
+        func_800226C0(3);
+    }
+    if (confirmed) {
+        if (menu->selection == 0) {
+            menu->state = 6;
+            menu->row_counter = 0;
+        } else {
+            menu->state = 7;
+            menu->row_counter = 0;
+            menu->flags &= ~2;
+            i = 0;
+            do {
+                func_82701820(3, i);
+                i++;
+            } while (i != 2);
+            func_827015A4(2, 4);
+        }
+    }
+}
+
+void func_827020F4(void *arg0)
+{
+  s16 temp_v0;
+  temp_v0 = *((s16 *) (((u8 *) arg0) + 0xE));
+  if (temp_v0 < 0xA)
+  {
+    *((s16 *) (((u8 *) arg0) + 0xE)) = (s16) (temp_v0 + 1);
+  }
+  temp_v0 = *((s16 *) (((u8 *) arg0) + 0xE));
+  if (temp_v0 == 2)
+  {
+    func_8005314C();
+    func_80055028();
+    func_8005487C(*((s32 *) (((u8 *) arg0) + 0x20)));
+    func_82701300(arg0, *((s32 *) (((u8 *) arg0) + 0x20)), 1);
+    *((s16 *) (((u8 *) arg0) + 0xA)) = 3;
+  }
+}
+
+void func_8270216C(void *arg0) {
+    void *sp34;
+    void *sp20;
+    volatile s32 reserve[2];
+    void *temp_v0;
+
+    sp20 = (u8 *)arg0 + 0x34;
+    sp34 = func_82700E70(3, 0, sp20, 0x10);
+    temp_v0 = func_82700E70(2, 4, sp20, 0x10);
+    if (*(s16 *)((u8 *)sp34 + 6) != 0) {
+        *(s16 *)((u8 *)arg0 + 0x12) = *(s16 *)((u8 *)sp34 + 0xC);
+    } else {
+        *(s16 *)((u8 *)arg0 + 0x12) = 0;
+    }
+    if ((temp_v0 != NULL) && (*(s16 *)((u8 *)temp_v0 + 6) == 2) &&
+        (*(s16 *)((u8 *)arg0 + 0x12) == 0)) {
+        *(s16 *)((u8 *)arg0 + 2) = 2;
+        *(s16 *)((u8 *)arg0 + 0x16) = 2;
+        *(void **)((u8 *)arg0 + 0x18) = (u8 *)arg0 + 4;
+        *(u16 *)((u8 *)arg0 + 0xC) |= 2;
+    }
+}
+
+/* mkdraft:func_82702220 begin */
+extern void *func_82700E70(s32 arg0, s32 arg1, void *arg2, s32 arg3);
+extern s32 func_827015A4(s32 arg0, s32 arg1);
+
+void func_82702220(Fragment22Menu *menu) {
+    s32 activationIndex;
+    s32 rowIndex;
+    s32 optionCount;
+    s32 allComplete;
+    Fragment22RowEntry *rows;
+    Fragment22RowEntry *fadeRow;
+    Fragment22RowEntry *row;
+
+    rows = menu->rows;
+    fadeRow = func_82700E70(2, 4, rows, 0x10);
+    optionCount = 3;
+    allComplete = 1;
+    if (fadeRow->state != 0) {
+        menu->alpha = (s16)(0xFF - fadeRow->alpha);
+    } else {
+        menu->alpha = 0xFF;
+    }
+    if (menu->row_counter >= 0) {
+        if ((menu->row_counter & 3) == 0) {
+            activationIndex = menu->row_counter / 4;
+            if (activationIndex < 3) {
+                func_827015A4(4, activationIndex);
+            } else {
+                menu->row_counter = -1;
+            }
+        }
+        if (menu->row_counter >= 0) {
+            menu->row_counter = menu->row_counter + 1;
+        }
+    }
+    for (rowIndex = 0; rowIndex != optionCount; rowIndex++) {
+        row = func_82700E70(4, rowIndex, rows, 0x10);
+        if ((row != NULL) && (row->state != 2)) {
+            allComplete = 0;
+            break;
+        }
+    }
+    if (allComplete != 0) {
+        menu->state = 0xA;
+        menu->unk_08 = 0;
+        menu->flags |= 2;
+    }
+}
+/* mkdraft:func_82702220 end */
+
+void func_82702364(Fragment22Menu *menu) {
+    s32 previous;
+    s32 confirmed;
+    s32 i;
+
+    previous = menu->unk_08;
+    confirmed = 0;
+    if (D_80087200->buttonsRepeat & 0x800) {
+        menu->unk_08--;
+        if (menu->unk_08 < 0) {
+            menu->unk_08 = 0;
+        }
+    }
+    if (D_80087200->buttonsRepeat & 0x400) {
+        menu->unk_08++;
+        if (menu->unk_08 >= 3) {
+            menu->unk_08 = 2;
+        }
+    }
+    if (previous != menu->unk_08) {
+        func_800226C0(1);
+    }
+    if (D_80087200->buttonsPressed & 0x8000) {
+        confirmed = 1;
+    } else if (D_80087200->buttonsPressed & 0x4000) {
+        confirmed = 1;
+        menu->unk_08 = 2;
+    }
+    if (confirmed) {
+        switch (menu->unk_08) {
+        case 0:
+            menu->state = 12;
+            menu->row_counter = 0;
+            menu->unk_0a = 100;
+            func_800548C4(menu->settings);
+            func_80051D64(20, 0);
+            func_800226C0(17);
+            break;
+        case 1:
+            menu->state = 12;
+            menu->row_counter = 0;
+            menu->unk_0a = 4;
+            func_800226C0(20);
+            func_82701300(menu, (u8 *)&menu->settings_backup, 1);
+            break;
+        default:
+            menu->state = 11;
+            menu->row_counter = 0;
+            menu->flags &= ~2;
+            for (i = 0; i != 3; i++) {
+                func_82701820(4, i);
+            }
+            func_827015A4(2, 3);
+            func_827015A4(2, 4);
+            func_800226C0(3);
+            break;
+        }
+    }
+}
+
+void func_82702528(void *arg0) {
+    void *sp3C;
+    void *sp24;
+    void *temp_a2;
+    void *temp_v0;
+    volatile s32 reserve[2];
+
+    temp_a2 = (u8 *)arg0 + 0x34;
+    sp24 = temp_a2;
+    sp3C = func_82700E70(4, 0, temp_a2, 0x10);
+    func_82700E70(2, 3, temp_a2, 0x10);
+    temp_v0 = func_82700E70(2, 4, temp_a2, 0x10);
+    if (*(s16 *)((u8 *)sp3C + 6) != 0) {
+        *(s16 *)((u8 *)arg0 + 0x14) = *(s16 *)((u8 *)sp3C + 0xC);
+    } else {
+        *(s16 *)((u8 *)arg0 + 0x14) = 0;
+    }
+    if ((temp_v0 != NULL) && (*(s16 *)((u8 *)temp_v0 + 6) == 2) &&
+        (*(s16 *)((u8 *)arg0 + 0x14) == 0)) {
+        *(s16 *)((u8 *)arg0 + 2) = 2;
+        *(s16 *)((u8 *)arg0 + 0x16) = 2;
+        *(void **)((u8 *)arg0 + 0x18) = (u8 *)arg0 + 4;
+        *(u16 *)((u8 *)arg0 + 0xC) |= 2;
+    }
+}
+
+void func_827025F0(void *arg0) {
+    void *entry;
+
+    entry = func_82700E70(2, 2, (u8 *)arg0 + 0x34, 0x10);
+    if (*(s16 *)((u8 *)entry + 6) == 2) {
+        *(s16 *)((u8 *)arg0 + 0xE) = *(s16 *)((u8 *)arg0 + 0xE) + 1;
+        if (*(s16 *)((u8 *)arg0 + 0xE) >= 2) {
+            *(s16 *)((u8 *)arg0 + 0xA) = 2;
+        }
+    }
+}
+
+extern Fragment22Menu D_827034E0;
+
+s32 func_82702658(void) {
+    Fragment22Menu *menu = &D_827034E0;
+    s32 i;
+    Fragment22RowEntry *entry;
+    s32 row_state;
+
+    if (menu->flags & 1) {
+        switch (D_827034E2) {
+        case 1:
+            func_8270160C(menu);
+            break;
+        case 2:
+            func_82701978(menu);
+            break;
+        case 3:
+            func_82701CB8(menu);
+            break;
+        case 4:
+            func_82701DF4(menu);
+            break;
+        case 5:
+            func_82701F7C(menu);
+            break;
+        case 6:
+            func_827020F4(menu);
+            break;
+        case 7:
+            func_8270216C(menu);
+            break;
+        case 8:
+            func_827025F0(menu);
+            break;
+        case 9:
+            func_82702220(menu);
+            break;
+        case 10:
+            func_82702364(menu);
+            break;
+        case 11:
+            func_82702528(menu);
+            break;
+        }
+        for (i = 0; i < 16; i++) {
+            entry = &D_827034E0.rows[i];
+            if (entry->kind != 0) {
+                row_state = entry->state;
+                switch (row_state) {
+                case 1:
+                    func_827010F0(entry);
+                    break;
+                case 3:
+                    func_82701188(entry);
+                    break;
+                case 4:
+                    func_82701278(entry);
+                    break;
+                }
+            }
+        }
+    }
+    return (D_827034EC & 1U) != 0;
+}
+
+// PORT: func_8004C990 is declared in port_types.h
+// PORT: func_8004D19C is declared in port_types.h
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+// PORT: func_8004C874 is declared in port_types.h
+extern void func_8004972C(s32, s32, s32, s32);
+
+void func_82702810(Fragment22RowEntry *entry) {
+    TextureRenderHeader *texture;
+    struct RowColor {
+        u8 red;
+        u8 green;
+        u8 blue;
+    } *color;
+    s32 alpha;
+
+    texture = (TextureRenderHeader *)func_8004C990(247, 0);
+    alpha = entry->alpha * 160 / 255;
+    color = (struct RowColor *)&D_827032C0[entry->kind * 3];
+    if (texture != NULL) {
+        gSPDisplayList(D_800D0510++, D_80094E38);
+        gDPSetEnvColor(D_800D0510++, color->red, color->green, color->blue, alpha);
+        func_8004D19C(entry->position.x, entry->position.y, texture, 0, 0);
+        GfxRect_DrawTextured(entry->position.x + texture->width, entry->position.y,
+                     entry->width - texture->width, (s16)texture->height,
+                     (texture->width - 1) << 5, 0, 0, 1024, 0);
+    }
+}
+
+void func_82702954(void *record, s32 selected) {
+    const char *text;
+    s32 alpha;
+
+    text = func_8004C874(26, 4);
+    alpha = (*(s16 *)((u8 *)record + 12) * 255) / 255;
+    func_800498C4();
+    func_8004972C(255, 255, 255, alpha);
+    if (text != NULL) {
+        func_800496A4(8, 0);
+        func_800495F8(*(s16 *)((u8 *)record + 18) + 30,
+                     *(s16 *)((u8 *)record + 20) + 6, 0, text);
+    }
+    func_800499EC();
+}
+
+/* mkdraft:func_82702A2C begin */
+
+void func_82702A2C(void *arg0, s32 arg1) {
+    struct Panel {
+        s16 index;
+        s16 unk_02;
+        void *data;
+    } *panel;
+    volatile s32 reserve[4];
+    extern struct IDs5 { s16 a, b, c, d, e; } D_827032D8;
+    struct IDs5 sp38;
+    u8 *sp34;
+    s32 sp30;
+
+    sp38 = D_827032D8;
+    sp30 = (*(s16 *)((u8 *)arg0 + 0xC) * 0xFF) / 255;
+    if (arg1 == 0) {
+        sp34 = D_827032D0;
+    } else {
+        sp34 = D_827032D4;
+    }
+    panel = (struct Panel *)((u8 *)arg0 + 0x20);
+    func_800498C4();
+    func_8004972C(sp34[0], sp34[1], sp34[2], sp30);
+    if (((s16 *)&sp38)[*(s16 *)((u8 *)arg0 + 2)] >= 0) {
+        func_800496A4(0x10, 0);
+        func_800495F8(
+            *(s16 *)((u8 *)arg0 + 0x12) + 0x40,
+            *(s16 *)((u8 *)arg0 + 0x14) + 4,
+            0,
+            func_8004C874(0x1A, ((s16 *)&sp38)[*(s16 *)((u8 *)arg0 + 2)]));
+    }
+    if (panel->data != 0 && ((s16 *)panel->data)[panel->index] >= 0) {
+        func_800496A4(0x10, 0);
+        func_800495F8(
+            *(s16 *)((u8 *)arg0 + 0x12) + 0x126,
+            *(s16 *)((u8 *)arg0 + 0x14) + 4,
+            2,
+            func_8004C874(0x1A, ((s16 *)panel->data)[panel->index]));
+    }
+    func_800499EC();
+}
+/* mkdraft:func_82702A2C end */
+
+void func_82702BC8(arg0, arg1)
+void *arg0;
+s32 arg1;
+{
+    volatile s32 reserve[2];
+    s32 sp2C;
+    s32 sp28;
+    u8 *sp24;
+
+    sp2C = D_827032E4;
+    sp28 = (*(s16 *)((u8 *)arg0 + 0xC) * 0xFF) / 255;
+    if (arg1 == 0) {
+        sp24 = D_827032D0;
+    } else {
+        sp24 = D_827032D4;
+    }
+    func_800498C4();
+    func_8004972C(sp24[0], sp24[1], sp24[2], sp28);
+    if (((s16 *)&sp2C)[*(s16 *)((u8 *)arg0 + 2)] >= 0) {
+        func_800496A4(0x10, 0);
+        func_800495F8(
+            *(s16 *)((u8 *)arg0 + 0x12) + 0x40,
+            *(s16 *)((u8 *)arg0 + 0x14) + 4,
+            0,
+            func_8004C874(0x1A, ((s16 *)&sp2C)[*(s16 *)((u8 *)arg0 + 2)]));
+    }
+    func_800499EC();
+}
+
+extern struct IDs { s16 a, b, c; } D_827032E8;
+void func_82702CD8(arg0, arg1) void *arg0; s32 arg1; {
+    volatile s32 reserve[2];
+    struct IDs sp30;
+    s32 sp2C;
+    u8 *sp28;
+
+    sp30 = D_827032E8;
+    sp2C = (*(s16 *)((u8 *)arg0 + 0xC) * 0xFF) / 255;
+    if (arg1 == 0) {
+        sp28 = D_827032D0;
+    } else {
+        sp28 = D_827032D4;
+    }
+    func_800498C4();
+    func_8004972C(sp28[0], sp28[1], sp28[2], sp2C);
+    if (((s16 *)&sp30)[*(s16 *)((u8 *)arg0 + 2)] >= 0) {
+        func_800496A4(0x10, 0);
+        func_800495F8(
+            *(s16 *)((u8 *)arg0 + 0x12) + 0x40,
+            *(s16 *)((u8 *)arg0 + 0x14) + 4,
+            0,
+            func_8004C874(0x1A, ((s16 *)&sp30)[*(s16 *)((u8 *)arg0 + 2)]));
+    }
+    func_800499EC();
+}
+
+extern void func_82702954(void *, s32);
+extern void func_82702A2C(void *, s32);
+extern void func_82702BC8(void *, s32);
+extern void func_82702CD8(void *, s32);
+
+void func_82702DF8(void *record, s32 selected) {
+    s16 kind;
+
+    kind = *(s16 *)record;
+    switch (kind) {
+    case 1:
+        func_82702954(record, selected);
+        return;
+    case 2:
+        func_82702A2C(record, selected);
+        return;
+    case 3:
+        func_82702BC8(record, selected);
+        return;
+    case 4:
+        func_82702CD8(record, selected);
+        return;
+    }
+}
+
+
+void func_82702E78(void *record) {
+    Fragment22Menu *menu = record;
+    s32 alpha;
+
+    func_800498C4();
+    func_800496A4(8, 0);
+    alpha = menu->unk_12;
+    if (alpha > 0) {
+        func_8004972C(255, 255, 0, alpha);
+        func_8004989C(26);
+        if (menu->unk_10 == 1) {
+            func_800495F8(581, 300, 2, func_8004C874(26, 18));
+        } else {
+            func_800495F8(581, 300, 2, func_8004C874(26, 9));
+        }
+    }
+    alpha = menu->alpha;
+    if (alpha > 0) {
+        func_8004972C(255, 255, 0, alpha);
+        func_800495F8(581, 282, 2, func_8004C874(26, 19));
+    }
+    func_800499EC();
+}
+
+/* mkdraft:func_82702F70 begin */
+
+s32 func_82702F70(void) {
+    s32 i;
+    s32 selected;
+    Fragment22RowEntry *entry;
+    u16 *p_ec;
+    u16 *p_ec2;
+    s16 *p_f6;
+    s16 **p_f8;
+    Gfx *p_dl;
+
+    p_ec = &D_827034EC;
+    p_ec2 = &D_827034EC;
+    p_f6 = &D_827034F6;
+    p_f8 = &D_827034F8;
+    p_dl = D_80094E38;
+
+    if ((*p_ec) & 1) {
+        for (i = 0; i < 16; i++) {
+            entry = &D_827034E0.rows[i];
+            if (entry->kind != 0 && entry->state != 0) {
+                selected = 0;
+                // A row is selectable when its kind (the s16 at offset 0, the field
+                // func_82702DF8 switches on) equals D_827034F6.
+                if (((*p_ec2) & 2) && *p_f6 == *(s16 *)entry && entry->row_index == *(*p_f8)) {
+                    selected = 1;
+                }
+                func_82702810(entry);
+                func_82702DF8(entry, selected);
+                if (selected != 0) {
+                    gSPDisplayList(D_800D0510++, p_dl);
+                    Ui_DrawAnimatedTextureMarker(entry->position.x + 0x1B, entry->position.y + 4);
+                }
+            }
+        }
+        func_82702E78(&D_827034E0);
+    }
+    return ((*p_ec) & 1) != 0;
+}
+/* mkdraft:func_82702F70 end */
+
+/* mkdraft:func_827030D0 begin */
+
+s32 func_827030D0(s32 arg0) {
+    s32 var_v1;
+    s32 value;
+    s16 *p_state;
+    s16 *p_kind;
+    s16 *p_count;
+    u8 *temp_v0;
+    s16 temp_a2;
+
+    var_v1 = 0;
+    p_state = &D_827034E2;
+    p_kind = &D_827034E4;
+    p_count = &D_827034EE;
+    // FAKE: `* 0` is an arithmetic nop. With `*p_state == 0` the sign extension of arg0 is
+    // materialized at the D_827034E0 store; the multiply operand makes IDO emit sll/sra for
+    // the s16 conversion in the entry block, which is the scheduling the retail code uses.
+    // Without the fake the best nonmatching candidate scores 105.
+    if ((D_827034EC & 1) && (*p_state == ((s16)arg0 * 0))) {
+        *p_state = 1;
+        *p_count = 0;
+        value = (s16)arg0;
+        D_827034E0.unk_00 = value;
+
+        if (value == 1) {
+            temp_v0 = func_82700E70(2, 2, D_82703514, 0x10);
+            *p_kind = 2;
+            temp_a2 = *(s16 *)((u8 *)temp_v0 + 0xE);
+            *(s16 *)((u8 *)temp_v0 + 6) = 2;
+            *(s16 *)((u8 *)temp_v0 + 0x14) = 0x34;
+            *(s16 *)((u8 *)temp_v0 + 0x12) = temp_a2;
+            func_8270188C(2, 2, temp_a2, *(s16 *)((u8 *)temp_v0 + 0x10));
+        }
+        var_v1 = 1;
+    }
+    return var_v1;
+}
+/* mkdraft:func_827030D0 end */
+
+s32 func_82703188(void) {
+    s32 result = -2;
+    if (D_827034EC & 1) {
+        result = D_827034EA;
+    }
+    return result;
+}

@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment11.h"
+#include "585D0.h"
+#include "615D0.h"
+#include "4CC20.h"
 
 
 s32 func_81601980(s32 *arg0, s32 arg1) {
@@ -26,11 +29,6 @@ void func_81601A78(s32 *arg0, s32 arg1) { func_816019C0(arg0, 0xAD, arg1); func_
 
 
 /* mkdraft:func_81601B00 begin */
-extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
-extern s32 GbSave_GetPortAvailability(s32);
-extern s32 func_8005CB38(s32, s32);
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s32 func_80062304(u8 *);
 
 
 void func_81601B00(s32 *arg0, s32 arg1, s32 arg2) {
@@ -107,7 +105,6 @@ void func_81601D24(s32 *arg0, s32 arg1) {
 
 s32 func_81601DE8(u8 arg0, u8 arg1) { if ((arg1 == 0x19) && (arg0 == 0xA3)) return 1; if ((arg1 == 0x71) && (arg0 == 0x1E)) return 1; if ((arg1 == 0x68) && (arg0 == 0x76)) return 1; if ((arg1 == 0x69) && (arg0 == 0x76)) return 1; if ((arg1 == 0x53) && (arg0 == 0x69)) return 1; if ((arg1 == 0x84) && (arg0 == 0x23)) return 1; return 0; }
 
-extern s32 func_81601FA0(u8);
 s32 func_81601EAC(u8 arg0, u8 arg1)
 {
     s32 value;

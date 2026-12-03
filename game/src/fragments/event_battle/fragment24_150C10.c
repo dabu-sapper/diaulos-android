@@ -1071,7 +1071,7 @@ void func_82B02EDC(void *arg0) {
     }
 }
 
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 extern s32 func_8004D1FC(u8 *arg0);
 // PORT: func_8004C990 is declared in port_types.h
@@ -1120,7 +1120,7 @@ void func_82B02F78(u8 *arg0) {
 
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 extern Gfx * D_800D0510;
 void func_82B0341C(u8 *arg0, s32 arg1) {
     s16 *table;
@@ -1284,7 +1284,7 @@ extern void func_82B03934(s32, s32);
 extern void func_8004C594(s32, s32);
 extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 extern f32 D_80087E50[];
 extern s16 D_82B08650[];
 extern u8 D_82B12450[];
@@ -1625,7 +1625,7 @@ void func_82B04624(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4)
 // PORT: func_8004C990 is declared in port_types.h
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern f32 D_80087E50[];
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 // PORT: func_8004C54C is declared in port_types.h
 extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
 extern void func_800498C4(void);
@@ -2977,7 +2977,7 @@ void func_82B07BEC(void) {
     }
 }
 
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);

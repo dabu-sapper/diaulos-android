@@ -1,5 +1,9 @@
 #include "global.h"
+#include "controller.h"
 #include "fragment79.h"
+#include "geo.h"
+// ControllerState (//@include/controller.h) read as halfwords: [3] buttonsHeld, [4] buttonsPressed.
+
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void GeoRender_AdvanceFrameCounter(void);
@@ -20,7 +24,7 @@ extern void func_84111868(s32, S1_unk_D_86002F34_00C *, S1_unk_D_86002F34_00C *)
 extern void func_8411F694(s32, S1_unk_D_86002F34_00C *, S1_unk_D_86002F34_00C *);
 extern void func_8411F340(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38EBD0.c
 void func_8410A608(void) {
-    extern s32 func_8410580C(s32, S1_unk_D_86002F34_00C *, s32);
+extern s32 func_8410580C(s32 arg0, S1_unk_D_86002F34_00C *arg1, s32 arg2); // PORT: as defined in src/fragments/battle_engine/fragment79_3749B0.c
     D_84190410 = 0;
     D_84190411 = 0;
     func_8411DBF4(2);
@@ -30,19 +34,16 @@ void func_8410A608(void) {
     func_8411F340(D_84190420, D_84190418);
     func_8410580C(2, &D_84190428, 0);
 }
-
-// ControllerState (include/controller.h) read as halfwords: [3] buttonsHeld, [4] buttonsPressed.
-extern u16 *D_80087200;
 void func_8410A6A4(void) {
-    extern s32 func_8410580C(s32, S1_unk_D_86002F34_00C *, s32);
+extern s32 func_8410580C(s32 arg0, S1_unk_D_86002F34_00C *arg1, s32 arg2); // PORT: as defined in src/fragments/battle_engine/fragment79_3749B0.c
 
     func_841242B0(D_80087200, D_84193FA0 + 0x86, D_84193FA0 + 0x88);
     D_84193FA4 = 0; // PORT: the N64 stored the v0 the empty function above left
-    if (D_80087200[4] & 0x1000) {
+    if (((u16 *)D_80087200)[4] & 0x1000) {
         D_84190410 = ~D_84190410 + 2;
     }
     if (D_84190410 != 0) {
-        if ((D_80087200[3] & 0x4000) && D_84193FA4 != 0) {
+        if ((((u16 *)D_80087200)[3] & 0x4000) && D_84193FA4 != 0) {
             D_84190411 = 1;
         } else {
             D_84190411 = 0;
@@ -75,7 +76,7 @@ void func_8410A6A4(void) {
     }
 }
 
-extern s32 func_8410580C(s32, S1_unk_D_86002F34_00C *, s32);
+extern s32 func_8410580C(s32 arg0, S1_unk_D_86002F34_00C *arg1, s32 arg2); // PORT: as defined in src/fragments/battle_engine/fragment79_3749B0.c
 void func_8410A884(void) {
     func_8410A444();
     if (D_84190410 == 0) {
@@ -104,7 +105,7 @@ void func_8410A9B4(void) {
     func_8411DBF4(5);
 }
 
-extern s32 func_8410580C(s32, S1_unk_D_86002F34_00C *, s32);
+extern s32 func_8410580C(s32 arg0, S1_unk_D_86002F34_00C *arg1, s32 arg2); // PORT: as defined in src/fragments/battle_engine/fragment79_3749B0.c
 s32 func_8410A9D4(s32 arg0, u8 *arg1) {
     if (arg0 == 2) {
         func_8410580C(5, &D_84190428, *(s32 *)(arg1 + 0x14));
@@ -117,7 +118,7 @@ void func_8410A9D4_tail_void(void) {
 /* mkdraft:func_8410AA18 begin */
 
 // PORT: BinArchive_Open is declared in port_types.h
-void GeoCamera_SetPerspective(u8 *, f32, f32, f32);
+void GeoCamera_SetPerspective(S1_unk_D_86002F34_00C* arg0, f32 arg1, f32 arg2, f32 arg3); // PORT: as defined in src/38A00.c
 void GfxImage_AttachDepthBuffer(u8 *arg0, u8 *arg1);// PORT: as defined in game/src/7A50.c
 void GfxImage_Initialize(GfxImage *arg0, s32 fmt, s32 size, s32 width, s32 height, uintptr_t img_p);// PORT: as defined in game/src/7A50.c
 // PORT: MainPool_AllocState is declared in main_pool.h
@@ -128,14 +129,14 @@ void ModelRenderer_InitDisplayRoots(void);
 s32 func_800356CC(s32);
 void GeoNode_CreateCamera(void *, u8 *, s32, s32, s32, s32); // PORT: void * where the definition takes a pointer
 void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
+SceneLoadContext *PokeIcon_AllocLoadContext(u32 flags); // PORT: as defined in src/41B60.c
 void *PokeIcon_AllocSpecialModelContext(s32); // PORT: void * where the definition takes a pointer
 void PokeIcon_InitResourceArchives(void);
 // PORT: func_80041FA0 is declared in port_types.h
 // PORT: func_800428F8 is declared in port_types.h
 void func_8410A524(s32 arg0, S1_MemoryBlock *arg1, void *arg2);// PORT: as defined in game/src/fragments/battle_engine/fragment79_379450.c
 void func_8410A5BC(s32, S1_MemoryBlock *, void *);
-s32 func_8410580C(s32, S1_unk_D_86002F34_00C *, s32);
+s32 func_8410580C(s32 arg0, S1_unk_D_86002F34_00C *arg1, s32 arg2); // PORT: as defined in src/fragments/battle_engine/fragment79_3749B0.c
 void func_84111868(s32, S1_unk_D_86002F34_00C *, S1_unk_D_86002F34_00C *);
 void func_8411DBF4(s32);
 void func_8411F694(s32, S1_unk_D_86002F34_00C *, S1_unk_D_86002F34_00C *);

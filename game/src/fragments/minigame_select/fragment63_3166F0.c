@@ -1,14 +1,17 @@
+#include "fragment64_shared.h"
 #include "global.h"
+#include "geo.h"
 #include "fragment63.h"
+#include "39C70.h"
+#include "3D630.h"
+#include "3FBE0.h"
+#include "3A00.h"
+#include "4CC20.h"
+#include "40600.h"
+#include "3280.h"
 
 
-extern void func_8004C8C0(s32);
 extern void func_87F0277C(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
-
-
-extern u8 *D_87F119DC;
-
-extern f32 D_80087E50[];
 
 extern void func_87F0B4AC(void *, void *, void *, void *);
 
@@ -42,9 +45,9 @@ void func_87E12D80(void) {
             if (*(u8 **)(state + 12) != 0) {
                 *(unk_func_87E13558 *)(D_87F119DC + 72) = *(unk_func_87E13558 *)(*(u8 **)(state + 12) + 72);
                 *(unk_func_87E12D80_rotation *)(D_87F119DC + 66) = *(unk_func_87E12D80_rotation *)(*(u8 **)(state + 12) + 66);
-                D_87F119DC[37] |= 1;
+                ((u8 *)D_87F119DC)[37] |= 1;
             } else {
-                D_87F119DC[37] &= 0xFFFE;
+                ((u8 *)D_87F119DC)[37] &= 0xFFFE;
                 *(f32 *)(D_87F119DC + 72) = 0.0f;
                 *(f32 *)(D_87F119DC + 76) = 0.0f;
                 *(f32 *)(D_87F119DC + 80) = 0.0f;
@@ -54,24 +57,19 @@ void func_87E12D80(void) {
             *(f32 *)(D_87F119DC + 80) += *(f32 *)(state + 24) + *(f32 *)(state + 36);
         }
     } else {
-        D_87F119DC[37] &= 0xFFFE;
+        ((u8 *)D_87F119DC)[37] &= 0xFFFE;
     }
 }
-extern void *D_8009491C;
-extern Gfx *D_800D0510;
-extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState();
-
 // Same code as fragment63's func_87E05874, but GS selects the texture (0x258) and the
 // display list (0x260) by the index at 0x4 of the model data.
 //@src/fragments/63/fragment63_308D70.c
 void func_87E130F0(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
 
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
         gSPSegment(D_800D0510++, 0xF,
@@ -108,7 +106,6 @@ extern void func_87F0252C(void *, void *, void *, s32);
 void func_87E13268(Func87E13268_State *arg0) {
     s32 sp24;
     s32 temp_v0;
-    extern u8 D_87E1EBC0;
     extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
     // PORT: MainPool_AllocState is declared in a header (memmap.h, main_pool.h)
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -127,7 +124,6 @@ void func_87E13268(Func87E13268_State *arg0) {
 }
 
 void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern u8 D_87E1EBC0;
 extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -143,7 +139,6 @@ void func_87E1331C(void *arg0) {
     MainPool_FinalizeAllocation(sp1C);
 }
 
-extern u8 *D_87E1EBD8;
 void func_87E13380(void *arg0) {
     D_87E1EBD8 = arg0;
     *(s32 *)((u8 *)arg0 + 0x00) = 4;
@@ -162,7 +157,6 @@ void func_87E13380(void *arg0) {
     func_87E13268(arg0);
 }
 
-extern u8 *D_87E1EBD8;
 void func_87E133F0(void) {
     func_87F0277C((s32) (D_87E1EBD8 + 0x2C));
     if ((*(s32 *)((u8 *)(D_87E1EBD8) + (0))) & 4) {
@@ -196,7 +190,6 @@ void func_87E134E8(void) {
     (*(s32 *)((u8 *)(D_87E1EBD8) + (0))) = (s32) ((*(s32 *)((u8 *)(D_87E1EBD8) + (0))) | 2);
 }
 
-
 void func_87E13558(u8 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4) {
     if ((*(u32 *)D_87E1EBD8 & 1) && !(*(u32 *)D_87E1EBD8 & 2)) {
         if (*(u8 **)(D_87E1EBD8 + 12) == NULL) {
@@ -217,12 +210,10 @@ void func_87E13558(u8 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4) {
 }
 
 void func_87E13654(void) {
-    extern u8 *D_87E1EBD8;
     *(u32 *)D_87E1EBD8 |= 4;
 }
 
 void func_87E1366C(void) {
-    extern u8 *D_87E1EBD8;
     *(u32 *)D_87E1EBD8 &= 0xFFFFFFFB;
 }
 

@@ -1,15 +1,25 @@
 #include "global.h"
 #include "fragment45.h"
+#include "fragments/academy_shared_library/fragment43.h"
+#include "4CC20.h"
+#include "8470.h"
+#include "fragments/minigame_shared_library/fragment64.h"
+#include "3A00.h"
+#include "27590.h"
+#include "3280.h"
+#include "4EE50.h"
+#include "39C70.h"
+#include "C180.h"
+#include "dp_intro.h"
+#include "audio_cue_dispatch.h"
+#include "controller.h"
 
-extern void *D_80087200;
+
 extern void func_8AB00B78(s32);
 
 extern s32 TextLabel_DrawCallback(s32, u8 *);
-extern void *func_8004C8A0(void *, s32, s32, s32);
-extern u8 *D_8AB12668[];
-extern u8 *D_8AB12678[];
 extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/src/4CC20.c
-extern void func_8004E308(void *, s32 (*)(s32, u8 *), u8 *);
+// PORT: func_8004E308 is declared in 4EE50.h
 extern void func_8AB00B98(u8 *, u32);
 extern int func_8AB023EC();
 extern void func_8AC05E40(void *, u32, u8 *);
@@ -18,29 +28,16 @@ extern void *func_8AC06D8C(void *, u32, ...);
 // Pointed to by D_8AB1129C in .data; it opens this file's .rodata.
 const char D_8AB11A00[] = "\n";
 
-extern s32 func_8004C8C0(s32);
 extern void *func_8004DC6C(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
+// PORT: func_8004EB58 is declared in 4EE50.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void func_8AC06E98(void *);
 extern void func_8AB01378(void *, u16 *, s16);
 extern s32 func_8AB00548(void);
-extern void func_8AC02C80(void *, s32, s32, void *);
-extern void func_8AC06400(void *, void *);
-extern void func_8AC00DF4(void *);
 extern void func_8AB01C04(void);
 extern s32 TextNumber_DrawCallback(void *);
-extern void func_8AC033B8(void);
-
-extern void *D_8AB11D00;
-extern void *D_8AB12688;
-extern s16 D_8AB12690;
-extern u8 D_8AB16508[];
-extern s32 D_8AB12BA8;
-extern u8 D_8AB126A8[];
 
 
 void *func_8AB080A0(void) {
@@ -73,8 +70,8 @@ void *func_8AB080A0(void) {
     D_8AB16CC4 = process_geo_layout(pool, D_8AB11284);
     MainPool_FinalizeAllocation(pool);
     func_8AC06E98(D_8AB16A40);
-    *(u16 *)((u8 *)D_8AB16A40 + 2) |= 1;
-    *(u16 *)((u8 *)D_8AB16A40 + 2) |= 2;
+    D_8AB16A40->unk_02 |= 1;
+    D_8AB16A40->unk_02 |= 2;
     D_8AB16A48[0] = func_8AC06D8C(D_8AB16A40, 0x706C6931);
     D_8AB16A48[1] = func_8AC06D8C(D_8AB16A40, 0x706C6932);
     D_8AB16A48[2] = func_8AC06D8C(D_8AB16A40, 0x706C6933);
@@ -106,7 +103,7 @@ void *func_8AB080A0(void) {
     *(u16 *)((u8 *)D_8AB16C30 + 2) &= m1;
     D_8AB16CB8 = func_8AC06D8C(D_8AB16A40, 0x65666374);
     func_8AB00548();
-    func_8004E308(D_8AB16CB8, &func_8AC033B8, D_8AB16508);
+    func_8004E308(D_8AB16CB8, &func_8AC033B8, (u8 *)&D_8AB16508);
     temp = func_8AC06D8C(D_8AB16A40, 0x6D6F6E64);
     D_8AB16A58 = temp;
     func_8004E308(D_8AB16A58, &TextLabel_DrawCallback, D_8AB16A60);
@@ -116,7 +113,7 @@ void *func_8AB080A0(void) {
     func_8004E308(D_8AB11D00, &TextLabel_DrawCallback, D_8AB126A8);
     temp = func_8AC06D8C(D_8AB16A40, 0x72756C65);
     D_8AB12688 = temp;
-    *(u16 *)((u8 *)D_8AB12688 + 2) &= m1;
+    D_8AB12688->unk_02 &= m1;
     func_8004E308(D_8AB12688, &TextLabel_DrawCallback, &D_8AB12BA8);
     temp = func_8AC06D8C(D_8AB16A40, 0x74696D77);
     D_8AB16CA8 = temp;
@@ -165,15 +162,14 @@ void *func_8AB080A0(void) {
     *(u16 *)(D_8AB16B90 + 2) &= m2;
     *(u16 *)(D_8AB16B94 + 2) &= m2;
     *(u16 *)(D_8AB16B98 + 2) &= m2;
-    *(u16 *)((u8 *)D_8AB16A58 + 2) &= m1;
-    *(u16 *)((u8 *)D_8AB16A58 + 2) &= m2;
+    D_8AB16A58->unk_02 &= m1;
+    D_8AB16A58->unk_02 &= m2;
     *(u16 *)((u8 *)D_8AB11D00 + 2) &= m1;
     D_8AB16CB4 = 0;
     *(s32 *)(D_8AB11D0C + 0x10) = 0;
     D_8AB16CAC = -1;
     return D_8AB16A40;
 }
-
 
 s32 func_8AB0896C(s32 arg0) {
     extern s32 func_8AB08C6C(s32);
@@ -192,8 +188,9 @@ s32 func_8AB0896C(s32 arg0) {
     extern s32 func_8AB0A720(s32);
     extern s32 func_8AB0A8D4(s32);
     extern s32 func_8AB0148C(s16);
-    extern void *D_80087200;
     extern s32 Audio_PlayDefaultSound(s32);
+    
+    extern s32 func_800279C4(s32);
 
     s32 i;
 
@@ -251,7 +248,6 @@ extern s32 func_8AB09FC4(s32);
 extern s32 func_8AB0A074(s32);
 extern s32 func_8AB0A2D8(s32);
 extern s32 func_8AB0A720(s32);
-
 
 void func_8AB08B14(s32 arg0) {
     extern s32 func_8AB08C6C(s32);
@@ -331,17 +327,13 @@ s32 func_8AB08C4C(void) {
     return func_8AB08C6C(0);
 }
 
-extern s32 StageContext_GetFadeMode(void);
 extern s32 func_8AB08DBC(s32);
 s32 func_8AB08C6C(s32 arg0) { s32 result = 0x13; switch (arg0) { case 0: func_8AB04AE4(); break; case 1: if (StageContext_GetFadeMode() == 0) result = func_8AB08DBC(0); break; } return result; }
 
 extern s32 func_8AB08D3C(s32);
 s32 func_8AB08CD0(s32 arg0) { s32 result = 0x15; s16 *p; p = &D_8AB16CC8; switch (arg0) { case 0: *p = 0; break; case 1: if (*p >= 0xA) func_8AB08D3C(0); *p += 1; break; } return result; }
 
-extern void StageFade_StartFromTransparent(s32);
-s32 StageContext_GetFadeMode();
 extern void func_800225C4(s32);
-s32 func_8002806C();
 
 s32 func_8AB08D3C(s32 arg0) {
     s32 sp1C;
@@ -363,21 +355,12 @@ s32 func_8AB08D3C(s32 arg0) {
     return sp1C;
 }
 
-extern void *D_80087200;
 extern s32 Audio_PlayDefaultSound(s32);
+
+extern s32 func_800279C4(s32);
 extern s32 func_8AB00548(void);
 extern void func_8AB00B78(s32);
 extern s32 func_8AB08F58(s32);
-extern void func_8AC063AC(void *, u16);
-extern void func_8AC06400(void *, void *);
-extern void *D_8AB11D00;
-extern void *D_8AB12688;
-extern s16 D_8AB1269C;
-extern s32 D_8AB12BA8;
-extern s32 D_8AB12CBC;
-extern s32 D_8AB12D50;
-extern s32 D_8AB12DE4;
-extern s32 D_8AB12E78;
 
 s32 func_8AB08DBC(s32 arg0) {
     u16 temp_v0; /* unused; its 0x1C home slot places result at 0x18 as in the original frame */
@@ -421,12 +404,7 @@ extern s32 func_8AB090B8(s32);
 extern void func_80021ED8(s32);
 extern void func_800225C4(s32);
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
-extern void *func_8004C8A0(void *, s32, s32, s32);
-extern void func_87F005F0(f32, f32);
-extern u32 func_87F006AC(void);
-extern void func_87F006BC(void);
 extern void func_8AB00BA4();
-extern u8 D_8AB126A8[];
 s32 func_8AB08F58(s32 arg0) {
     s32 result = 0x17;
     s16 temp_v0;
@@ -463,12 +441,8 @@ s32 func_8AB08F58(s32 arg0) {
 }
 
 extern void func_8004C594(s32, s32);
-extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_8AB00BA4();
-extern u8 D_8AB126A8[];
-extern void *D_8AB11D00;
 extern s32 func_8AB09A28(s32);
-
 
 s32 func_8AB090B8(s32 mode) {
     s16 *timer = &D_8AB16CCA;
@@ -497,7 +471,7 @@ s32 func_8AB090B8(s32 mode) {
             *(u16 *)((u8 *)D_8AB11D00 + 2) &= ~1;
         }
         func_8AB04AE4();
-        *(u16 *)((u8 *)D_8AB16A58 + 2) &= ~1;
+        D_8AB16A58->unk_02 &= ~1;
         // D_8AB16C98 is the first of four consecutive pointer globals
         // (0x8AB16C98..0x8AB16CA4). Indexing one array lets ugen unroll the loop
         // into the four clears; func_8AB0A074 above uses the same array-loop form
@@ -525,17 +499,15 @@ s32 func_8AB090B8(s32 mode) {
     return delay;
 }
 
-extern u32 D_8AB1268C;
-extern s32 HAL_Strcmp(const s8 *, const s8 *);
 extern void func_8AB00BA4(s32, s32, s32);
 s32 func_8AB092F4(void) {
-    u8 *node;
+    unk_D_8AB11D00 *node;
     u8 *cursor;
     u8 *last;
     s32 i;
 
     node = D_8AB11D00;
-    func_8004C8A0(D_8AB16A60, 256, *(u16 *)(node + 48), *(u16 *)(node + 50));
+    func_8004C8A0(D_8AB16A60, 256, node->unk_30, node->unk_32);
     cursor = D_8AB16A60;
     for (i = 0; i < D_8AB16CCC; i++) {
         last = cursor;
@@ -568,18 +540,14 @@ void func_8AB09418(u8 *arg0) {
     *(s16 *)(arg0 + 0x10) = 1;
 }
 
-extern void *D_80087204;
-extern void *D_80087208;
-extern void *D_8008720C;
-extern u8 *D_8AB1266C;
-extern u8 *D_8AB12670;
-extern u8 *D_8AB12674;
+
+
+
 extern void TextRow_SetOrangeState(s16);
 extern void func_8AB01414(s16);
 extern void func_8AB01454(s16);
 extern void func_8AB03DFC(s16, s16);
 extern void func_8AB00B98(u8 *, u32);
-
 
 void func_8AB09428(void) {
     u32 row_address;
@@ -741,7 +709,7 @@ s32 func_8AB09A28(s32 arg0) {
             D_8AB16CCC = new_var;
             D_8AB16CCE = 0;
             _bzero(&D_8AB16A60, 0x100);
-            *(u16 *)((u8 *)D_8AB16A58 + 2) = (u16)(*(u16 *)((u8 *)D_8AB16A58 + 2) | 1);
+            D_8AB16A58->unk_02 = (u16)(D_8AB16A58->unk_02 | 1);
             *(u16 *)((u8 *)D_8AB11D00 + 2) &= 0xFFFE;
             TextPanels_UpdateVisibility();
             // &D_8AB12668[4] is D_8AB12678 spelled through a different symbol: uopt CSE-merges
@@ -784,8 +752,6 @@ s32 func_8AB09A28(s32 arg0) {
 }
 /* mkdraft:func_8AB09A28 end */
 
-extern s16 D_8AB1269C;
-extern s32 func_80001FF0(void);
 extern s32 func_8AB09E28(s32);
 extern void func_8AB00BA4();
 extern s32 func_8AB099BC(s32 arg0);
@@ -829,8 +795,6 @@ s32 func_8AB09BD8(s32 arg0) {
     return result;
 }
 
-extern u8 D_80088E50[];
-extern s32 StageContext_GetFadeMode(void);
 extern s32 func_8AB06718(s32);
 extern s32 func_8AB08DBC(s32);
 void func_8AB09DCC(void *arg0, s32 arg1) {
@@ -949,7 +913,7 @@ s32 func_8AB0A074(s32 arg0) {
             D_8AB16C20[i][1] &= ~2;
         }
         func_8004C8A0(D_8AB126A8, 256, 57, 389);
-        *(u16 *)((u8 *)D_8AB16A58 + 2) &= ~1;
+        D_8AB16A58->unk_02 &= ~1;
         func_8AB00BA4(102, 0, 0);
         Audio_PlayDefaultSound(52998);
         func_800225C4(40);
@@ -990,9 +954,6 @@ void func_8AB0A1A4(void) {
 }
 
 /* mkdraft:func_8AB0A2D8 begin */
-extern s32 D_8AB13F28;
-extern void func_800226C0(s32);
-
 
 #ifndef M2C_FIELD /* mkdraft: m2c --valid-syntax helpers */
 #define M2C_UNK s32
@@ -1009,7 +970,6 @@ extern void func_800226C0(s32);
 #define M2C_CARRY 0
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
-
 
 s32 func_8AB0A2D8(s32 arg0) {
     s32 temp_v0;
@@ -1030,7 +990,7 @@ s32 func_8AB0A2D8(s32 arg0) {
     switch (arg0) {                                 /* switch 1; irregular */
     case 0:                                         /* switch 1 */
         D_8AB16CDE = 0;
-        *(u16 *)((u8 *)D_8AB16A58 + 2) &= ~1;
+        D_8AB16A58->unk_02 &= ~1;
         if (D_8AB16CC0 == 0) {
             *(u16 *)((u8 *)D_8AB11D00 + 2) &= ~1;
             func_8AB005B0();
@@ -1124,13 +1084,10 @@ s32 func_8AB0A2D8(s32 arg0) {
 /* mkdraft:func_8AB0A2D8 end */
 
 /* mkdraft:func_8AB0A720 begin */
-extern void *D_8AB11D00;
-extern u8 D_8AB126A8[];
 // PORT: func_8004C54C is declared in port_types.h
 extern void func_80021ED8(s32);
 extern s32 func_8AB00618(void);
 extern void func_8AB007E0(void);
-extern void func_80027774(s32, s32);
 extern s32 func_8AB0A8D4(s32);
 
 s32 func_8AB0A720(s32 arg0) {
@@ -1145,7 +1102,7 @@ s32 func_8AB0A720(s32 arg0) {
     switch (arg0) {
     case 0:
         *counter = 0;
-        *(u16 *)((u8 *)D_8AB16A58 + 2) = (u16)(*(u16 *)((u8 *)D_8AB16A58 + 2) & 0xFFFE);
+        D_8AB16A58->unk_02 = (u16)(D_8AB16A58->unk_02 & 0xFFFE);
         func_8AB04AE4();
         *((u16 *)((u8 *)(*p_c98) + 2)) = (u16)(*((u16 *)((u8 *)(*p_c98) + 2)) & 0xFFFD);
         *((u16 *)((u8 *)(*p_c9c) + 2)) = (u16)(*((u16 *)((u8 *)(*p_c9c) + 2)) & 0xFFFD);

@@ -1,6 +1,7 @@
 #include "229E0.h"
 #include "41B60.h"
 #include "4420.h" // PORT: S1_BinArchive
+#include "4C2E0.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: Memmap_RelocateFragment is declared in memmap.h
@@ -116,7 +117,7 @@ u8 *func_800411F0(void *arg0, u8 *arg1, s32 arg2, u8 *arg3) {
     u8 *sp1C;
 
     if (arg1 == NULL) {
-        var_a1 = MainPool_AllocAligned(arg0, *(u32 *)((u8 *)arg3 + 0x10), 0x10);
+        var_a1 = MainPool_AllocAligned(arg0, ((unk_func_800411F0 *)arg3)->unk_10, 0x10);
     } else {
         var_a1 = arg1;
     }
@@ -543,7 +544,7 @@ void PokeIcon_InitLoadContext(SceneLoadContext *context, s32 flags, s32 modelBuf
     context->animationBufferSizes[0] = 0;
     context->animationBufferSizes[1] = 0;
     context->colorAdjust.raw = 0;
-    context->species = 0;
+    context->unk_4C = 0;
     osCreateMesgQueue(&context->queues[0].queue, context->queues[0].messages, 2);
     osCreateMesgQueue(&context->queues[1].queue, context->queues[1].messages, 2);
     osCreateMesgQueue(&context->queues[2].queue, context->queues[2].messages, 2);
@@ -638,8 +639,6 @@ void func_80041FA0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2) {
 }
 
 /* mkdraft:func_80041FD0 begin */
-extern s32 func_8004B98C(s32);
-extern Result_8004B9E0 func_8004B9E0(s32);
 
 
 s32 func_80041FD0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
@@ -684,7 +683,7 @@ s32 func_80041FD0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 
             if (arg0->loadedModel != NULL &&
                 *(u16 *)arg0->loadedModel == ((s32)arg1) &&
                 msg->adjustment.raw == arg0->colorAdjust.raw &&
-                msg->variant == (s16)arg0->species && // PORT: the decomp reads species as s16 here
+                msg->variant == arg0->unk_4C &&
 
                 func_80041F60((s16 *)(u32)((s32)arg1)) == 0) {
                 osSendMesg(msg->reply, (OSMesg)msg, 1);
@@ -831,7 +830,7 @@ s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *context, SceneLoadResult 
             context->loadedModel = message->data;
             context->modelSize = message->size;
             context->colorAdjust = message->adjustment;
-            context->species = message->variant;
+            context->unk_4C = message->variant;
             if (message->variant == 1) {
                 void *address; // PORT: a host pointer (was u32)
                 address = Model_FindLowestTextureAddress(((SceneProcessedModel *)context->loadedModel)->geometry[0]);
@@ -954,7 +953,6 @@ void func_800429A0(SceneLoadContext *arg0) {
 // PORT: func_800422B4 is declared in port_types.h
 // PORT: func_800428F8 is declared in port_types.h
 // PORT: func_80042968 is declared in port_types.h
-extern s32 func_80042ADC(u8 *arg0);
 u8 *func_800429D8(SceneLoadContext *arg0, s32 arg1) { // PORT: a host context pointer (was s32)
     u8 *bank;
     Func80041FA0State state;

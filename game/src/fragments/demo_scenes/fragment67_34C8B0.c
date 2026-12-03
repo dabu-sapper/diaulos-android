@@ -1,6 +1,19 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment67.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "8470.h"
+#include "3280.h"
+#include "78D0.h"
+#include "36300.h"
+#include "audio_cue_dispatch.h"
+#include "4AC10.h"
+#include "44E70.h"
+#include "65820.h"
+#include "4420.h"
+extern u8 D_1000000[], D_446E30[], D_447D00[]; // PORT: declaration kept from the port branch (merge)
+extern u8 D_1000000[], D_446E30[], D_447D00[]; // PORT: declaration kept from the port branch (merge)
 
 // PORT: .bss in the decomp's assembly; a pointer here, so the port defines it (the lifter sizes .bss as N64 words)
 void *D_8291BE74;
@@ -66,7 +79,6 @@ void func_8290FE04(s16 arg0) {
 
 extern F67ColorRow D_82917318[], D_82917314[];
 extern u8 D_829172D0[3], D_829172D4[3];
-extern s32 Math_StepToS32(s32, s32, s32, s32);
 
 void func_8290FF14(F67DisplayRecord* state) {
     switch (state->flags) {
@@ -105,7 +117,6 @@ void func_8290FF14(F67DisplayRecord* state) {
     }
 }
 
-extern void func_800226C0(s32);
 extern void func_80021ED8(s32);
 void func_82910258(void) {
     /* Dispatch reads unsigned phase bits; transitions use signed halfwords. */
@@ -171,10 +182,7 @@ void func_82910258(void) {
     }
 }
 
-extern Gfx D_80094E78[];
-extern Gfx* D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004D1FC(u8*);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_82910510(F67DisplayRecord* state, s16 x, s16 y, s32 width, s32 height) {
     struct {
@@ -241,8 +249,6 @@ void func_82910740(F67DisplayRecord* state, s32 x, s32 y, s32 width, s32 height)
     }
 }
 
-extern void Ui_DrawBorderedPanel(s32, s32, s32, s32, u16);
-extern Gfx D_80094E38[];
 // PORT: func_8004D19C is declared in port_types.h
 void func_82910B30(void) {
     s16 originX, originY;
@@ -319,8 +325,6 @@ extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_800495F8(s32, s32, s32, const char*, ...);
-extern void func_800499EC(void);
 
 void func_82911418(void) {
     func_800476FC(D_8291BEB0, 4);
@@ -358,15 +362,12 @@ void func_829115E0(void) {
     func_82911418();
 }
 
-extern void BgStage_DrawFrame(void);
-extern void func_80008648(void);
 void func_82911850(void) {
     BgStage_DrawFrame();
     func_829115E0();
     func_80008648();
 }
 
-extern void StageFade_StartFromOpaque(s32);
 void func_82911880(void) {
     s32 var_s0;
 
@@ -379,7 +380,6 @@ void func_82911880(void) {
     D_8291BE70 = 1;
 }
 
-extern void func_80064D28();
 extern void func_82910258();
 void func_829118D4(void) {
     if (D_8291BE70 != 0) {
@@ -391,7 +391,6 @@ void func_829118D4(void) {
     }
 }
 
-extern void StageFade_StartFromTransparent(s32);
 void func_8291192C(void) {
     s32 var_s0;
 
@@ -411,20 +410,14 @@ void func_82911974(s16 arg0) {
 
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern void Gfx_FreeDisplayListBuffers(void);
 // PORT: StageContext_Allocate is declared in port_types.h
-extern u8* func_80047588(s32, s32);
 // PORT: func_8004C09C is declared in port_types.h
 // PORT: func_8004D690 is declared in port_types.h
-extern s32 func_8004C8C0(u16);
 extern s32 func_8004C4B0(s32);
-extern u8* Asset_LoadToSegment(s32, u8*, u8*, s32);
 // PORT: func_80008514 is declared in port_types.h
-extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern u8 D_1000000[], D_446E30[], D_447D00[];
+// PORT: D_1000000 is declared in a header
 
 s32 func_8291199C(s32 arg0, s32 selection) {
     void *configuration; // PORT: a pointer (was 32-bit)

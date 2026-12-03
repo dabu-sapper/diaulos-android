@@ -1,10 +1,22 @@
 #include "global.h"
 #include "fragment63.h"
+#include "4CC20.h"
+#include "3280.h"
+#include "3A00.h"
+#include "3FBE0.h"
+#include "36300.h"
+#include "7A50.h"
+#include "40600.h"
+#include "audio_cue_dispatch.h"
+#include "8470.h"
+#include "fragment64_shared.h"
+#include "geo.h"
+#include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-s32 ModelAnim_IsEventTrackDone(u8*);
+s32 ModelAnim_IsEventTrackDone(u8 *arg0); // PORT: as defined in src/3EA20.c
 s32 ModelAnim_IsFinished(void*);
-s32 ModelAnim_SetSpeed(u8*, s32);
+s32 ModelAnim_SetSpeed(u8 *arg0, s32 arg1); // PORT: as defined in src/3EA20.c
 void func_8002781C(u16, u8, void*);
 
 
@@ -61,9 +73,7 @@ void func_87E05458(void *arg0) {
 }
 /* mkdraft:func_87E05458 end */
 
-extern f32 D_80087E50[];
 #define SINS_87E055B0(x) D_80087E50[(u16)(x) >> 4]
-extern void *D_87F119DC;
 extern s32 func_87F0B4AC(void *, f32 *, f32 *, s16 *);
 #define ROUND_87E055B0(x) ((x) >= 0.0f ? (s32)((x) + 0.5f) : (s32)((x) - 0.5f))
 #define DEG_87E055B0(d) ROUND_87E055B0((d) * 182.04167f)
@@ -92,17 +102,15 @@ void func_87E055B0(void) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern void *D_8009491C;
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState();
 void func_87E05874(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
 
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
         gSPSegment(D_800D0510++, 0xF,
@@ -111,8 +119,6 @@ void func_87E05874(s32 arg0, s32 arg1) {
         GeoRender_ApplyMaterialState();
     }
 }
-
-extern void *D_87F119DC;
 
 void func_87E05944(void) {
     s32 temp_t0;
@@ -139,16 +145,14 @@ void func_87E05944(void) {
     func_87F0B4AC((u8 *)temp_t0 + 8, (f32 *)((u8 *)D_87F119DC + 0x48),
                   (f32 *)((u8 *)D_87F119DC + 0x54), (s16 *)((u8 *)D_87F119DC + 0x42));
 }
-extern Gfx *D_800D0510;
-extern void *D_8009491C;
 extern void GeoRender_ApplyMaterialState();
 void func_87E059F4(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
     void *temp_a0;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         temp_a0 = *(void **)((u8 *)temp_v0 + 0x20);
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
@@ -196,17 +200,15 @@ void func_87E05AB0(void) {
 /* mkdraft:func_87E05AB0 end */
 
 /* mkdraft:func_87E05BF0 begin */
-extern Gfx *D_800D0510;
-extern void *D_8009491C;
 extern void GeoRender_ApplyMaterialState(void);
 
 void func_87E05BF0(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     Func87E0375CColor *temp_a0;
     void *temp_a1;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_a0 = *(Func87E0375CColor **)(context + 0x14);
+        context = D_8009491C;
+        temp_a0 = context->unk_000.unk_14;
         temp_a1 = *(void **)((u8 *)temp_a0 + 0x20);
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0x50FFFF, -0xDC8);
@@ -235,7 +237,6 @@ void func_87E05CE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 // PORT: func_8003F1DC is declared in port_types.h
-extern u32 func_8003570C(void);
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 void func_87E05D74(void) {
     u8 *obj;
@@ -290,7 +291,7 @@ void func_87E05D74(void) {
 }
 
 extern void func_87F0252C(u8 *, void *, void *, s32); // PORT: void * where the definition takes a pointer
-extern u8 D_80126420;
+
 void func_87F024CC(void);
 // PORT: main_pool_alloc is declared in main_pool.h
 void func_87F024CC(void);
@@ -457,10 +458,7 @@ void func_87E06290(u8 *arg0) {
     func_87E06100(arg0);
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-extern void GfxImage_SetRenderTarget(Gfx **, void *);
+// PORT: GfxImage_SetRenderTarget is declared in 7A50.h
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 extern void func_87F0BD48(u8 *);
 // PORT: func_8004D19C is declared in port_types.h
@@ -493,10 +491,7 @@ u32 func_87E067F0(s32 arg0, s32 arg1) {
     return D_87E19B4C[arg0];
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern void GfxImage_SetRenderTarget(Gfx **, void *);
-extern void GfxImage_FillCurrent(Gfx **, u16);
+// PORT: GfxImage_SetRenderTarget is declared in 7A50.h
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 void func_87E06808(s32 arg0) {
@@ -513,7 +508,6 @@ void func_87E06808(s32 arg0) {
     }
 }
 
-extern void func_8004C8C0(s32);
 void func_87E06908(s32 arg0) {
     func_8004C8C0(0x18B);
     func_8004C8C0(0x177);
@@ -759,7 +753,6 @@ void *arg0;
 
 extern void func_87F0B1A4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32DC40.c
 extern void func_87F0B2F4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32DC40.c
-extern u32 func_8003570C(void);
 void func_87E07040(s32 arg0, void *arg1, s32 arg2) {
     u8 *temp_s0;
     u32 temp_v0;
@@ -944,8 +937,7 @@ u16 func_87E074BC(u8 *arg0) {
 
 extern s32 func_87E05400(u32);
 extern void func_87E072FC(void *, u16);
-extern void func_800226C0(s32);
-extern u8 D_800CE060[];
+
 
 void func_87E076E0(void *arg0) {
     u8 *table;
@@ -954,7 +946,7 @@ void func_87E076E0(void *arg0) {
 
     table = D_87E19B7C + *(s32 *)((u8 *)arg0 + 8) * 4;
     if ((1 << *(s32 *)((u8 *)arg0 + 0x178)) & *(u8 *)(*(u8 **)((u8 *)arg0 + 0x170) + 0x2182)) {
-        buttons = *(u16 *)(D_800CE060 + *(s32 *)((u8 *)arg0 + 0x178) * 0x28 + 8);
+        buttons = *(u16 *)((u8 *)D_800CE060 + *(s32 *)((u8 *)arg0 + 0x178) * 0x28 + 8);
     } else {
         buttons = func_87E074BC(arg0);
     }
@@ -1045,7 +1037,6 @@ s32 func_87E078DC(s32 arg0) {
     return sp20;
 }
 
-extern void BgStage_DrawFrame();
 extern void func_87E0664C();
 extern void func_87E06808(s32);
 
@@ -1086,7 +1077,6 @@ s32 func_87E07A2C(u8 *state) {
     return selection;
 }
 /* mkdraft:func_87E07A2C end */
-extern u32 func_8003570C(void);
 void func_87E07AC4(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0) = 0;
     *(s32 *)(arg0 + 8) = (s32)*(s8 *)((u8 *)*(void **)(arg0 + 0x170) + 0x2183);

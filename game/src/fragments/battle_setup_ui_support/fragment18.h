@@ -21,7 +21,7 @@ void func_81700120(unk_D_81700DB0 *arg0);
 void func_817001E0(unk_D_81700DB0 *arg0);
 s32 func_8170024C(void);
 s32 func_81700908(void);
-s32 func_81700974(s32 arg0, s32 arg1, s32 arg2, s32 arg3, const char *arg4, u8 *arg5, u8 *arg6, s32 arg7);
+// PORT: func_81700974 is declared by the port (merge)
 s32 func_817000A4(void);
 void func_81700190(unk_D_81700DB0 *arg0);
 s32 func_8170031C(unk_D_81700DB0 *arg0);
@@ -33,5 +33,10 @@ s32 func_81700C0C(s32 arg0);
 s32 func_81700C70(s32 arg0);
 s32 func_81700CDC(s32 arg0);
 s32 func_81700D44(s32 arg0);
+
+
+s32 func_8170024C(void);
+s32 func_81700908(void);
+// PORT: func_81700974 is declared by the port (merge)
 
 #endif // _FRAGMENT18_H_

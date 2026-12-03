@@ -1,6 +1,14 @@
 #include "global.h"
 #include "fragment63.h"
-
+#include "585D0.h"
+#include "8470.h"
+#include "audio_cue_dispatch.h"
+#include "36300.h"
+#include "3D630.h"
+#include "3FBE0.h"
+#include "4CC20.h"
+#include "fragment64_shared.h"
+#include "geo.h"
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: MainPool_AllocAligned is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
@@ -10,8 +18,7 @@ s32 func_87F08E7C(u16, u16, u8, u8, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 void* GeoNode_CreateContainer(void*, void*);
 void* process_geo_layout(void*, void*);
-
-
+#include "controller.h"
 
 s32 func_87E10E64(s32);
 s32 func_87E10EA8(s32);
@@ -64,7 +71,6 @@ extern void func_87F024CC(void);
 extern void func_87F024F4();
 extern void func_87F0252C();
 
-
 void func_87E028D8(void *arg0) {
     void *pool;
     u8 *sp28;
@@ -97,7 +103,6 @@ void func_87E028D8(void *arg0) {
 }
 /* mkdraft:func_87E028D8 end */
 
-extern void func_8004C8C0(s32);
 void func_87E02A28(void) { func_8004C8C0(0x1A8); func_8004C8C0(0x1B2); func_8004C8C0(0x1A3); func_8004C8C0(0x1A5); func_8004C8C0(0x1A6); func_8004C8C0(0x1A7); }
 
 void func_87E02A70(void *arg0) {
@@ -123,12 +128,7 @@ void func_87E02A70(void *arg0) {
         temp = func_800071A4(0, 2, 156, 51, 0);
     }
 }
-
-extern void *D_87F119DC;
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 *func_8004CA60(u8 *);
 void func_87E02B60(void) {
     u8 *obj;
     s32 sel[1];
@@ -184,16 +184,14 @@ void func_87E02B60(void) {
     *(u8 **)(obj + 8) = func_8004CA60((u8 *)func_8004C990(0x1B2, sel[0]));
 }
 
-extern Gfx *D_800D0510;
-extern void *D_8009491C;
 extern void GeoRender_ApplyMaterialState(void);
 void func_87E02F40(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
     void *temp_a0;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         temp_a0 = *(void **)((u8 *)temp_v0 + 0x20);
         gDPPipeSync(D_800D0510++);
         gDPSetTextureFilter(D_800D0510++, G_TF_BILERP);
@@ -206,10 +204,8 @@ void func_87E02F40(s32 arg0, s32 arg1) {
 
 void D_87E03018(void) {}
 
-extern s32 GbSave_GetPortAvailability(s32);
 extern u8 func_8005D92C(s32 index);
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 *func_8004CA60(u8 *);
 void func_87E03020(void *arg0) {
     s32 result = -1;
     if (GbSave_GetPortAvailability(*(u8 *)((u8 *)arg0 + 8)) != 1) {
@@ -229,16 +225,15 @@ void func_87E03020(void *arg0) {
         *(s32 *)((u8 *)arg0 + 4) = 0;
     }
 }
-extern Gfx *D_800D0510;
-extern void *D_8009491C;
+extern void func_87E03020(void *);
 extern void GeoRender_ApplyMaterialState(void);
 void func_87E030F0(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
     void *temp_s0;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         temp_s0 = *(void **)((u8 *)temp_v0 + 0x20);
         func_87E03020(temp_s0);
         if (*(s32 *)((u8 *)temp_s0 + 4) != 0) {
@@ -252,9 +247,6 @@ void func_87E030F0(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_87E031C0 begin */
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 extern void GfxImage_SetRenderTarget(Gfx **displayList, GfxImage *image);// PORT: as defined in game/src/7A50.c
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 // PORT: func_8004C990 is declared in port_types.h
@@ -262,9 +254,6 @@ extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 // The frame helpers forward the texture address returned by func_8004C990.
 //@src/fragments/63/fragment63_305090.c
-extern s32 func_87E01798(s32);
-extern s32 func_87E017CC(s32);
-extern s32 func_87E01834(s32);
 // The record pointer arrives in $a0 (retail `lw $s3, 0x14($a0)` at 0x306B5C and
 // `or $s4, $a0, $zero` at 0x306B64), so func_87E031C0 and its func_87E03448 caller below
 // take one argument. func_87E03448 forwards $a0 without writing it, so its bytes are
@@ -325,7 +314,6 @@ void func_87E031C0(void *arg0) {
 }
 /* mkdraft:func_87E031C0 end */
 
-extern void BgStage_DrawFrame(void);
 void func_87E03448(u8 *arg0) {
     func_87E031C0(arg0);
     BgStage_DrawFrame();
@@ -375,17 +363,14 @@ void func_87E03594(void *arg0, s32 arg1) {
     func_87E028D8(arg0);
 }
 
-extern void *D_87F119DC;
 extern void func_87E13558(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4);
 extern void func_87F0B0FC(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4);
 extern void func_87F0B154(void *arg0);
 extern void func_87F0B4AC(void *arg0, void *arg1, void *arg2, void *arg3);
 
-
 /* D_87F119DC is the scene/camera context: +0x20 holds the object node, +0x42
    a matrix/anim field, +0x48..0x50 the position, +0x54 another vector, and
    +0x60/+0x61/+0x62 the primary/secondary color components. */
-
 
 void func_87E035E4(void) {
     u8 *obj;
@@ -420,16 +405,14 @@ void func_87E035E4(void) {
     *(u8 *)((u8 *)D_87F119DC + 0x61) = alpha;
 }
 
-extern Gfx *D_800D0510;
-extern void *D_8009491C;
 extern void GeoRender_ApplyMaterialState(void);
 void func_87E0375C(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     Func87E0375CColor *temp_a0;
     void *temp_a1;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_a0 = *(Func87E0375CColor **)(context + 0x14);
+        context = D_8009491C;
+        temp_a0 = context->unk_000.unk_14;
         temp_a1 = *(void **)((u8 *)temp_a0 + 0x20);
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0x50FFFF, -0xDC8);
@@ -450,7 +433,6 @@ extern void func_87F0B1A4(u8 *, u8 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-
 
 void func_87E03850(void *arg0) {
     s32 i;
@@ -544,7 +526,6 @@ void func_87E03A08(void *arg0) {
 // PORT: func_8003F1DC is declared in port_types.h
 extern void *func_87F025B8(void *arg0, void *arg1);
 extern void func_87F02684(void *); // PORT: void * where the definition takes a pointer
-
 
 void func_87E03B70(void *arg0) {
     s32 var_s2;
@@ -657,7 +638,6 @@ void func_87E03D80(u8 *arg0) {
 /* mkdraft:func_87E03E48 begin */
 extern void func_87F0B1A4(u8 *, u8 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
-extern u32 func_8003570C(void);
 
 // Walks the list at arg0 + 0x14. Each entry's object pointer at offset 0x20
 // names a state block at object + 0x10, which func_87F0B1A4 receives with the
@@ -667,7 +647,6 @@ extern u32 func_8003570C(void);
 // over 4294967296.0f to -45..45 degrees for the first two and -180..180
 // degrees for the third. func_87E03D80 above is the same walk with the fixed
 // angle table instead of the draws.
-
 
 void func_87E03E48(void *arg0) {
     u32 rand_x;
@@ -696,7 +675,6 @@ void func_87E03E48(void *arg0) {
 }
 /* mkdraft:func_87E03E48 end */
 
-extern s32 func_87E016D8(void *);
 s32 func_87E03FF0(void *arg0) {
     s32 result;
     void *p;
@@ -737,14 +715,12 @@ void func_87E04048(void *arg0) {
 }
 
 /* mkdraft:func_87E04114 begin */
-extern void func_800226C0(s32);
 extern s32 Audio_PlayDefaultSound(s32);
 extern void func_87E0168C(s32 arg0, u8 arg1, s32 arg2);
-extern void func_87E027E0(void *arg0);
 extern void func_87F0277C(void *arg0);
 extern s32 func_87F0E610(u8 *arg0, u8 *arg1);
 
-extern u8 D_800CE060[];
+
 
 s32 func_87E04114(u8 *arg0) {
 

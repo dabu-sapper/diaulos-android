@@ -1,10 +1,13 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment64.h"
+#include "4EE50.h"
+#include "dp_intro.h"
+#include "3280.h"
+#include "3A00.h"
 
 
 /* mkdraft:func_87F01DA0 begin */
-extern u8 *D_87F11980;
 
 
 void func_87F00944(void *arg0, Color_RGBA8_u32 c1, Color_RGBA8_u32 c2, s32 arg3);
@@ -28,17 +31,17 @@ s32 func_87F01DA0(s32 arg0, void *arg1) {
     case 1:
         switch (*(u32 *)((u8 *)arg1 + 0x20)) {
         case 0:
-            if (*(s32 *)(D_87F11980 + 0xC) == 1) {
+            if (*(s32 *)((u8 *)D_87F11980 + 0xC) == 1) {
                 flag = 1;
             }
             break;
         case 1:
-            if (*(s32 *)(D_87F11980 + 0xC) == 2) {
+            if (*(s32 *)((u8 *)D_87F11980 + 0xC) == 2) {
                 flag = 1;
             }
             break;
         case 2:
-            if (*(s32 *)(D_87F11980 + 0xC) == 3) {
+            if (*(s32 *)((u8 *)D_87F11980 + 0xC) == 3) {
                 flag = 1;
             }
             break;
@@ -52,7 +55,6 @@ s32 func_87F01DA0(s32 arg0, void *arg1) {
 }
 /* mkdraft:func_87F01DA0 end */
 
-extern u8 *D_87F11980;
 void func_87F01E8C(s32 arg0, u8 *arg1) {
     s32 flag;
     u32 mode;
@@ -74,7 +76,7 @@ void func_87F01E8C(s32 arg0, u8 *arg1) {
                     flag = 3;
                     break;
             }
-            if (flag == *(u32 *)(D_87F11980 + 0xC)) {
+            if (flag == *(u32 *)((u8 *)D_87F11980 + 0xC)) {
                 *(u16 *)(arg1 + 2) |= 2;
             } else {
                 *(u16 *)(arg1 + 2) &= 0xFFFD;
@@ -84,14 +86,11 @@ void func_87F01E8C(s32 arg0, u8 *arg1) {
 }
 
 /* mkdraft:func_87F01F34 begin */
-extern u8 *D_87F11980;
-extern s32 func_87F01DA0(s32, void *);
-extern void func_87F01E8C(s32, u8 *);
 extern void func_87F0E390(u8 *, s32);
 extern void *func_8004DC6C(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
+// PORT: func_8004EB58 is declared in 4EE50.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void func_8004DCFC(u8 *, s32 *);
 extern void *func_87F0AB08(TreeNode_80050428 *arg0, s32 arg1, void (*arg2)(s32, u8 *), void *arg3);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32D260.c
@@ -132,9 +131,7 @@ void func_87F01F34(s32 arg0) {
 /* mkdraft:func_87F01F34 end */
 
 /* mkdraft:func_87F02104 begin */
-extern s32 func_80001FF0(void);
 extern void Audio_PlayDefaultSound(u16);
-extern u8 *D_87F11980;
 
 s32 func_87F02104(void) {
     s32 result;
@@ -198,6 +195,6 @@ s32 func_87F02104(void) {
 }
 /* mkdraft:func_87F02104 end */
 
-extern u8 *D_87F11980; extern void func_87F08FA0(u8); extern void func_800503A4(void *); void func_87F022F0(void) { func_87F08FA0(D_87F11980[0x28]); func_800503A4(*(void **)(D_87F11980 + 4)); }
+extern void func_87F08FA0(u8); extern void func_800503A4(void *); void func_87F022F0(void) { func_87F08FA0(((u8 *)D_87F11980)[0x28]); func_800503A4(*(void **)((u8 *)D_87F11980 + 4)); }
 
-extern u8 *D_87F11980; void func_87F02328(void) { D_87F11980[0x28] = 0; }
+void func_87F02328(void) { ((u8 *)D_87F11980)[0x28] = 0; }

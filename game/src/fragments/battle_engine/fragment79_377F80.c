@@ -42,8 +42,6 @@ void func_8410878C(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2) {
     D_841901B8 = 1;
 }
 
-extern void func_8410874C();
-extern u8 *D_84193DD0;
 void func_841089D8(s32 arg0);
 void func_841087B8(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2) {
     if (((*(u8 *)((u8 *)(D_84193DD0) + (9))) & 7) == 1) {
@@ -102,7 +100,6 @@ void func_8410890C(s32 arg0, ActivePokemon *arg1) {
     }
 }
 
-extern u8 D_8418C958;
 void func_84108940(void *arg0, s32 arg1) {
     u8 *p = (u8 *)&D_8418C958 + arg1 * 0xC;
     *(f32 *)((u8 *)arg0 + 0x0) = *(f32 *)(p + 0x0);
@@ -436,8 +433,6 @@ void func_841093E8(void) {
     func_84156820();
 }
 
-extern void func_84109394();
-extern void func_841093E8();
 void func_84109460(s32 arg0) {
     if (arg0 == 0) {
         if (D_841901AC == 0) {
@@ -455,7 +450,7 @@ S1_unk_D_86002F34_00C *func_841094A4(void) { // PORT: a pointer (was u32)
 
 extern s32 func_8411EF5C(ActivePokemon *arg0);
 s32 BattleAnim_GetSecondaryOwnerSpecies(void) {
-    return func_8411EF5C(D_84190198);
+// PORT: func_8411EF5C is declared by the port (merge)
 }
 
 void func_841094D4(u32 arg0) {
@@ -567,7 +562,7 @@ void func_841098C0(Vec3f *arg0) /* PORT: a pointer (was s32) */ {
 
 /* mkdraft:func_841098FC begin */
 
-extern f32 func_8411E1BC(ActivePokemon *);
+extern f32 func_8411E1BC(ActivePokemon *arg0); // PORT: as defined in src/fragments/battle_engine/fragment79_38D510.c
 extern s32 func_8411E1F8(ActivePokemon *);
 
 

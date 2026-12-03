@@ -1,5 +1,6 @@
 #include "global.h"
 #include "63CF0.h"
+#include "4CC20.h"
 
 
 const u32 D_800A5090[1] = { 0 };

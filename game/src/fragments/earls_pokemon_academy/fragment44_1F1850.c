@@ -1,6 +1,11 @@
 #include "global.h"
 #include "fragment44.h"
-
+#include "47580.h"
+#include "3A00.h"
+#include "3280.h"
+#include "3E40.h"
+#include "269B0.h"
+#include "4EE50.h"
 
 void func_8AF035E0(void *arg0) {
     u32 count = D_8AF2C548;
@@ -67,7 +72,6 @@ s32 func_8AF03730(s32 arg0, u8 *arg1)
 }
 /* mkdraft:func_8AF03730 end */
 
-extern f32 D_80088E50[];
 void func_8AF03798(void) {
     s32 angle = D_8AF2C560;
     s32 increment;
@@ -97,10 +101,8 @@ void func_8AF037EC(void) {
 
 extern void func_800231A0(s32, u32, s32, s32);
 extern void func_800238C4(void);
-extern void func_80026068(u32);
 extern s32 func_80026098();
 extern s32 func_800504BC(s16 *);
-
 
 s32 func_8AF03878(s32 arg0, void *arg1) {
     s16 pad0;
@@ -177,7 +179,6 @@ entry = (struct UnkEntry8 *)((u8 *)entry + off + 2);
     }
     return 0;
 }
-
 
 s32 func_8AF03B38(void) {
     s32 i;
@@ -271,24 +272,22 @@ s32 func_8AF03D34(s32 arg0, void *arg1) {
     return 0;
 }
 
-
 s32 func_8AF03DA8(s32 arg0, void *arg1) {
     if (arg0 != 0 && arg0 == 1) {
         if (D_8AF2BF44 != 0) {
             *(u16 *)((u8 *)arg1 + 0x30) = 0x37;
-            *(u16 *)((u8 *)arg1 + 0x32) = *(s32 *)((u8 *)D_8AF2BF44 + 0x28);
+            *(u16 *)((u8 *)arg1 + 0x32) = D_8AF2BF44->unk_28;
             *(u16 *)((u8 *)arg1 + 2) |= 2;
         }
     }
     return 0;
 }
 
-
 s32 func_8AF03DF0(s32 arg0, void *arg1) {
     if (arg0 != 0 && arg0 == 1) {
         if (D_8AF2BF44 != 0) {
             *(u16 *)((u8 *)arg1 + 0x30) = 0x37;
-            *(u16 *)((u8 *)arg1 + 0x32) = *(s32 *)((u8 *)D_8AF2BF44 + 0x2C);
+            *(u16 *)((u8 *)arg1 + 0x32) = D_8AF2BF44->unk_2C;
             *(u16 *)((u8 *)arg1 + 2) |= 2;
         }
     }
@@ -371,11 +370,10 @@ s32 func_8AF03F4C(s32 arg0, void *arg1) {
 }
 
 /* mkdraft:func_8AF03FF8 begin */
-extern void *D_8AF263C0;
+
 extern s32 func_80026098(); /* FAKE: void in src/229E0.c; s32 here so the caller's `bnez v0` test exists (score without the s32 typing: 1085) */
 extern s32 func_8004C594(s32, s32);
 extern void func_8AF00130(s32);
-
 
 s32 func_8AF03FF8(s32 arg0, void *arg1) {
     void *node;
@@ -543,13 +541,9 @@ void func_8AF0454C(u8 *arg0) {
 }
 
 
-extern u8 *D_8AF2BDD8;
-
-
 extern u8 func_8AC00334(s16, s16);
 
 extern void func_8AF01020(s16, s16);
-
 
 s32 func_8AF0455C(s32 arg0, u8 *arg1) {
     u8 *inner;
@@ -620,11 +614,6 @@ s32 func_8AF0455C(s32 arg0, u8 *arg1) {
     return 0;
 }
 extern s32 func_800504BC(s16 *);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, void *, s32);
-extern void func_800499EC(void);
 // PORT: func_8004C874 is declared in port_types.h
 void func_8AF04894(s32 arg0, u8 *arg1) {
     s16 pos[5];
@@ -674,7 +663,6 @@ s32 func_8AF04A14(s32 arg0, u8 *arg1) {
 
 /* mkdraft:func_8AF04A54 begin */
 
-
 // Case 0 blends the working color D_8AF2C590 with D_8AF2C594, weighting the D_8AF2C594 bytes
 // 217/292 and the D_8AF2C590 bytes 75/292, and stores the result in the two RGBA fields
 // arg1+0x2C and arg1+0x30 (func_8AF04530 writes 0xDC0000FF, opaque red, to arg1+0x2C).
@@ -682,7 +670,6 @@ s32 func_8AF04A14(s32 arg0, u8 *arg1) {
 // The byte loads reach both words through these two pointers rather than through the symbols
 // themselves so they cannot be hoisted above the word stores that initialize the words: the
 // retail code loads each byte after the store that wrote it.
-
 
 s32 func_8AF04A54(s32 arg0, u8 *arg1) {
     s32 pad; // FAKE: never read or written; as the first auto it moves c from sp+0xC
@@ -712,7 +699,7 @@ s32 func_8AF04A54(s32 arg0, u8 *arg1) {
 }
 /* mkdraft:func_8AF04A54 end */
 
-extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
+// PORT: func_8004E308 is declared in 4EE50.h
 extern s32 func_8AC06D8C(s32, s32);
 void func_8AF04C50(void *arg0, s32 arg1, u8 *arg2) {
     void *callback = func_8AF0455C;
@@ -732,7 +719,7 @@ void func_8AF04C50(void *arg0, s32 arg1, u8 *arg2) {
     }
 }
 
-extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
+// PORT: func_8004E308 is declared in 4EE50.h
 extern s32 func_8AC06D8C(s32, s32);
 void func_8AF04CC8(void *arg0, s32 arg1, u8 *arg2) {
     void *callback = func_8AF044C4;
@@ -814,7 +801,7 @@ s32 arg1;
 
 extern s32 func_8AC06D8C(s32, s32);
 extern void func_8AC03C28(void);
-extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
+// PORT: func_8004E308 is declared in 4EE50.h
 void func_8AF04E8C(s32 arg0) {
     s32 result;
     s32 i;
@@ -831,7 +818,7 @@ void func_8AF04E8C(s32 arg0) {
 
 /* mkdraft:func_8AF04F38 begin */
 extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
+// PORT: func_8004E308 is declared in 4EE50.h
 extern void func_8AC04604(void);
 
 void func_8AF04F38(s32 arg0) {
@@ -856,7 +843,7 @@ void func_8AF04F38(s32 arg0) {
 /* mkdraft:func_8AF04F38 end */
 
 extern void *func_8004DC6C(s32);
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
+// PORT: func_8004EB58 is declared in 4EE50.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
@@ -988,7 +975,7 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     D_8AF2BF50 = func_8AC06D8C(ent[0], 0x6162746E);
                     func_8AC05E40(ent[0], 0x6162746E, D_8AF2C278);
                     func_8AC06400(D_8AF2C278, D_8AF2BF50);
-                    *(u16 *)((u8 *)D_8AF2BF50 + 2) &= ~1;
+                    D_8AF2BF50->unk_02 &= ~1;
                     mark = (u8 *)func_8AC06D8C(ent[0], 0x6D61726B);
                     *(s16 *)(mark + 0x24) = sfx;
                     *(s16 *)(mark + 0x26) = 0;
@@ -1005,7 +992,7 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     func_8AC05ED4(ent[0], 0x79616A32, &D_8AF2C110);
                     oya = func_8AC06D8C(ent[0], 0x6F796131);
                     D_8AF2BF54 = oya;
-                    *(u16 *)((u8 *)D_8AF2BF54 + 2) &= ~1;
+                    D_8AF2BF54->unk_02 &= ~1;
                     winc = (u8 *)func_8AC06D8C(ent[0], 0x77696E63);
                     D_8AF2BF5C = (u8 *)func_8AC06D8C(ent[0], 0x6D696769);
                     D_8AF2BF58 = (u8 *)func_8AC06D8C(ent[0], 0x68696461);
@@ -1081,14 +1068,12 @@ extern s32 func_8004C4B0(s32);
 extern void func_8AC006F4(void);
 extern u8 *func_8AF04D68(void);
 
-
 // Resets the per-mode id buffer at arg0 + 0x28, then replays the id list
 // returned by func_8AF04D68 through func_8AF0501C.
 //
 // func_8AF0501C reads the entry counter at arg0 + 0x4D8 (sub->unk_4B0) and
 // returns without recording the id once the counter reaches 100, so the
 // counter is incremented here after every call.
-
 
 void func_8AF05C10(void *arg0) {
     s32 var_a2;
@@ -1262,7 +1247,6 @@ extern void func_8AC00FFC(s32);
 extern s32 func_8004DCFC(u8 *, s32 *);
 extern void func_80021ED8(s32);
 
-
 void func_8AF05EE0(void *arg0) {
     u8 *sub;
     s32 *entry;
@@ -1354,8 +1338,8 @@ void func_8AF05EE0(void *arg0) {
     *(s32 *)(sub + 0x4E4) = 0;
     *(s32 *)(sub + 0x4E8) = 0;
     *(s32 *)(sub + 0x4EC) = 0;
-    *(u16 *)((u8 *)D_8AF2BF50 + 2) &= ~1;
-    *(u16 *)((u8 *)D_8AF2BF54 + 2) &= ~1;
+    D_8AF2BF50->unk_02 &= ~1;
+    D_8AF2BF54->unk_02 &= ~1;
     D_8AF2C08A = 1;
     func_8004C594(2, D_8AF2C08A);
     D_8AF2C08C = 99;
@@ -1455,7 +1439,6 @@ void func_8AF06450(void *arg0, s32 arg1) {
     func_80021ED8(7);
 }
 
-
 extern s32 func_8AC008E4(void);
 
 extern void func_8AC00824(void);
@@ -1511,16 +1494,16 @@ s32 func_8AF065DC(void *arg0) {
     case 0:
         if (D_8AF2C2F0 && !*(s32 *)(sub + 0x4F8) && D_8AF2BF80 == 1) {
             if (*(u16 *)((u8 *)D_8AF263C0 + 12) & 0x800) {
-                if (D_8AF2BF44 && *(s32 *)((u8 *)D_8AF2BF44 + 12)) {
+                if (D_8AF2BF44 && D_8AF2BF44->unk_0C) {
                     func_8AF00130(1);
-                    *(s32 *)(sub + 0x4B8) = *(s32 *)((u8 *)D_8AF2BF44 + 12);
-                    *(s32 *)(sub + 0x4C0) = *(s32 *)((u8 *)D_8AF2BF44 + 24);
+                    *(s32 *)(sub + 0x4B8) = D_8AF2BF44->unk_0C;
+                    *(s32 *)(sub + 0x4C0) = D_8AF2BF44->unk_18;
                 }
             } else if (*(u16 *)((u8 *)D_8AF263C0 + 12) & 0x400) {
-                if (D_8AF2BF44 && *(s32 *)((u8 *)D_8AF2BF44 + 16)) {
+                if (D_8AF2BF44 && D_8AF2BF44->unk_10) {
                     func_8AF00130(1);
-                    *(s32 *)(sub + 0x4B8) = *(s32 *)((u8 *)D_8AF2BF44 + 16);
-                    *(s32 *)(sub + 0x4C0) = *(s32 *)((u8 *)D_8AF2BF44 + 28);
+                    *(s32 *)(sub + 0x4B8) = D_8AF2BF44->unk_10;
+                    *(s32 *)(sub + 0x4C0) = D_8AF2BF44->unk_1C;
                 }
             } else if (*(u16 *)((u8 *)D_8AF263C0 + 8) & 0x8000) {
                 result = func_8AF05E94(sub);
@@ -1537,9 +1520,9 @@ s32 func_8AF065DC(void *arg0) {
         break;
     case 1:
         if (D_8AF2C08A == D_8AF2C08C && !D_8AF2BF74) {
-            *(u16 *)((u8 *)D_8AF2BF50 + 2) |= 1;
+            D_8AF2BF50->unk_02 |= 1;
             func_8AF03798();
-        } else *(u16 *)((u8 *)D_8AF2BF50 + 2) &= ~1;
+        } else D_8AF2BF50->unk_02 &= ~1;
         if (D_8AF2C2F0 && !D_8AF2646C &&
             !(*(u16 *)((u8 *)D_8AF263C0 + 12) & 0x800) &&
             !(*(u16 *)((u8 *)D_8AF263C0 + 12) & 0x400) &&
@@ -1552,11 +1535,11 @@ s32 func_8AF065DC(void *arg0) {
                     if (!D_8AF26564) {
                         D_8AF2C094 = 2;
                         D_8AF2C320 = 0;
-                        *(u16 *)((u8 *)D_8AF2BF54 + 2) |= 1;
+                        D_8AF2BF54->unk_02 |= 1;
                         D_8AF2C328 = 0;
                         *(u16 *)(D_8AF2BF5C + 2) &= ~1;
                         *(u16 *)(D_8AF2BF58 + 2) &= ~1;
-                        *(u16 *)((u8 *)D_8AF2BF50 + 2) &= ~1;
+                        D_8AF2BF50->unk_02 &= ~1;
                         func_8AF00130(194);
                     } else {
                         func_8AF00130(3);
@@ -1580,7 +1563,7 @@ s32 func_8AF065DC(void *arg0) {
     case 2:
         count = D_8AF2C328;
         if (count >= 3) {
-            *(u16 *)((u8 *)D_8AF2BF68 + 2) &= ~2;
+            D_8AF2BF68->unk_02 &= ~2;
             D_8AF2C328 = 3;
         } else D_8AF2C328 = count + 1;
         if (*(u16 *)((u8 *)D_8AF263C0 + 8) & 0x8000) {
@@ -1604,11 +1587,11 @@ s32 func_8AF065DC(void *arg0) {
             result = func_8AF06404(sub);
             func_8AF06450(arg0, result);
             func_8AC00824();
-            *(u16 *)((u8 *)D_8AF2BF54 + 2) &= ~1;
-            *(u16 *)((u8 *)D_8AF2BF68 + 2) |= 2;
+            D_8AF2BF54->unk_02 &= ~1;
+            D_8AF2BF68->unk_02 |= 2;
         } else if (*(u16 *)((u8 *)D_8AF263C0 + 8) & 0x4000) {
-            *(u16 *)((u8 *)D_8AF2BF54 + 2) &= ~1;
-            *(u16 *)((u8 *)D_8AF2BF68 + 2) |= 2;
+            D_8AF2BF54->unk_02 &= ~1;
+            D_8AF2BF68->unk_02 |= 2;
             func_8AF00130(3);
             result = func_8AF06404(sub);
             func_8AF06450(arg0, result);
@@ -1677,7 +1660,6 @@ extern u8 *func_8AF04D68();
 // for each func_8AF06E74 call; retail keeps that reload and spends the
 // callee-saved registers on the loop-invariant panel addresses instead.
 // Score without it: 1153.
-
 
 void func_8AF06EA4(void *volatile arg0) {
     u8 *state = func_8AF04D68();

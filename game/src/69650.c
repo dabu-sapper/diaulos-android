@@ -66,7 +66,7 @@ void func_80068AB0(u32 arg0) {
 }
 
 
-extern SceneConfig69650 D_8009DF30;
+// PORT: D_8009DF30 is declared in a header
 extern void func_80064CB8(s32);
 extern void func_80064CD0(u32);
 
@@ -75,7 +75,7 @@ void func_80068B78(Unk68B78 *arg0) {
     s32 var_a1;
     u16 temp_s0;
 
-    sp38 = D_8009DF30;
+    sp38 = *(SceneConfig69650 *)&D_8009DF30;
     func_80068AB0(arg0->rules.unk_34);
     if (arg0->rules.unk_34 != 0xE) {
         func_8006A444(arg0->rules.unk_34);

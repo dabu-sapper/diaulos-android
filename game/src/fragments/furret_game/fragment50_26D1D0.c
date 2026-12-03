@@ -1,12 +1,10 @@
 #include "global.h"
 #include "fragment50.h"
+#include "fragments/minigame_physics_support/fragment65.h"
+#include "36300.h"
+#include "controller.h"
 
 
-extern u8 *D_8620E198;
-extern SceneDirectionChoice D_86208F28[5];
-extern f32 func_87D005E8(f32 *, f32 *, f32 *);
-extern u32 func_8003570C(void);
-extern f32 func_87D0059C(f32 *, f32 *);
 
 
 void func_86206790(f32 *arg0, f32 *arg1, s32 *arg2, s32 *arg3) {
@@ -31,15 +29,15 @@ s32 SceneMotion_ComputeNearbyDirection(f32 *origin, f32 *direction, u8 *object, 
     s32 result;
     metadata = *(u8 **)(object + 32);
     speed_scale = 5.0f;
-    speed_scale *= *(f32 *)(D_8620E198 + 216);
-    time_scale = *(f32 *)(D_8620E198 + 204);
+    speed_scale *= *(f32 *)(((u8 *)D_8620E198) + 216);
+    time_scale = *(f32 *)(((u8 *)D_8620E198) + 204);
     x = (origin[0] - direction[0] * 18.0f * speed_scale * time_scale) + D_862090C0[0];
     y = D_862090C0[1] + 30.0f;
     z = (origin[2] - direction[2] * 18.0f * speed_scale * time_scale) + D_862090C0[2];
     output[0] = *(f32 *)(object + 72) - x;
     output[1] = *(f32 *)(object + 76) - y;
     output[2] = *(f32 *)(object + 80) - z;
-    if (func_87D005E8(&output[0], &output[1], &output[2]) < *(f32 *)(metadata + 52) * (*(f32 *)(D_8620E198 + 100) * 0.75f * 100.0f) + 108.5f) {
+    if (func_87D005E8(&output[0], &output[1], &output[2]) < *(f32 *)(metadata + 52) * (*(f32 *)(((u8 *)D_8620E198) + 100) * 0.75f * 100.0f) + 108.5f) {
         func_8620573C(output, direction);
         result = 1;
     } else {
@@ -131,7 +129,7 @@ s16 SceneInput_SelectScoredDirection(s32 index, s32 rank, f32 threshold) {
 s16 SceneInput_AdvanceSelectionPhase(s32 index, s32 entry_delay, s32 rank, f32 threshold, s32 release_delay) {
     u8 *state;
     s16 buttons;
-    state = D_8620E198 + 474044 + index * 24;
+    state = ((u8 *)D_8620E198) + 474044 + index * 24;
     buttons = *(s16 *)(state + 16);
     switch (*(u8 *)(state + 19)) {
     case 0:
@@ -167,7 +165,7 @@ s16 SceneInput_UpdateCpuSelection(s32 index) {
     f32 threshold;
     s32 release_delay;
     u8 *state;
-    state = D_8620E198 + 474044 + index * 24;
+    state = ((u8 *)D_8620E198) + 474044 + index * 24;
     /* Every difficulty consumes three random draws, including fixed-rank cases. */
     switch (*(s32 *)(state + 12)) {
     case 0:
@@ -202,8 +200,6 @@ s16 SceneInput_UpdateCpuSelection(s32 index) {
     *(s16 *)(state + 16) = buttons & 0xBFFF;
     return buttons;
 }
-
-extern u8 *D_8620E198;
 
 
 s16 func_86206EF8(void *arg0, void *arg1) {
@@ -278,10 +274,6 @@ out:
     return selected;
 }
 
-
-extern u8 *D_8620E198;
-extern SceneDirectionChoice D_86208F28[5];
-extern u8 D_800CE060[];
 
 
 void func_862070B0(void)

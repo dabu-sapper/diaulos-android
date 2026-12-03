@@ -5,6 +5,15 @@
 
 // PORT: MemPoolBlock3A00 and MemPool3A00 are defined in main_pool.h
 
+typedef struct MemPoolInit3A00 {
+    /* 0x00 */ OSMesg msgs[1];
+    /* 0x04 */ OSMesgQueue queue;
+    /* 0x1C */ u32 available;
+    /* 0x20 */ MemPoolBlock3A00 *firstBlock;
+    /* 0x24 */ MemPoolBlock3A00 *freeList;
+    /* 0x28 */ MemPoolBlock3A00 initialBlock;
+} MemPoolInit3A00;
+
 typedef unsigned int	S1_size_t;
 
 typedef struct S1_MemoryPool {
@@ -20,5 +29,10 @@ typedef struct S1_MemoryPool {
 // PORT: mem_pool_alloc is declared in main_pool.h
 // PORT: mem_pool_free is declared in main_pool.h
 // PORT: MainPool_ResetState is declared in main_pool.h
+
+
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
+// PORT: MainPool_AllocAligned is declared in main_pool.h
 
 #endif // _3A00_H_

@@ -1,14 +1,13 @@
 #include "global.h"
 #include "fragment64.h"
+#include "44E70.h"
+#include "4CC20.h"
 
 
-extern void func_8004C8C0(s32);
 void func_87F061D0(void) {
     func_8004C8C0(429);
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E78[];
 void func_87F061F0(void) {
     gSPDisplayList(D_800D0510++, D_80094E78);
     gDPSetCombineLERP(D_800D0510++, PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, PRIMITIVE, 0, TEXEL0, 0,
@@ -17,9 +16,7 @@ void func_87F061F0(void) {
 
 
 /* mkdraft:func_87F06240 begin */
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_8004D1FC(u8 *arg0);
 
 
 void func_87F06240(s16 x, s16 y, f32 scaleX, f32 scaleY, s32 digit) {

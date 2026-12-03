@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment25.h"
+#include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_80051D64(s32, s32);
@@ -12,7 +13,6 @@ s32 func_800561E4(void);
 
 
 /* mkdraft:func_82100020 begin */
-extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
@@ -98,9 +98,6 @@ void func_82100214(s32 x, s32 y, s32 width, s32 height) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094E78[];
 extern void func_82100020(s32, s32, s32, s32, u8 *, u8 *);
 
 // The node's rectangle is passed as the x, y, width and height parameters of func_82100214; func_82100020 receives
@@ -157,7 +154,6 @@ void func_821006AC(UiNode *arg0, s32 arg1) { // PORT: arg0 is the root (unused; 
 }
 
 /* mkdraft:func_82100764 begin */
-extern u8 D_80094F50[];
 // PORT: func_8004D19C is declared in port_types.h
 
 // Emits the E38 display list, an env colour and a prim colour that share the
@@ -560,7 +556,6 @@ void func_82101420(WhiteCityState *arg0) {
 /* mkdraft:func_8210144C begin */
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern u8 D_82900000[];
 extern u8 fragment67_ROM_START[];
 extern u8 fragment68_ROM_START[];
 extern u8 D_1000000[];

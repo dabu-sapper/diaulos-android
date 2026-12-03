@@ -1,6 +1,14 @@
 #include "global.h"
 #include "fragment12.h"
 #include "73C80.h"
+extern void Gfx_FillRectRgb(s16, s16, s16, s16, u32, u32, u32); // PORT: declaration kept from the port branch (merge)
+extern void func_800499EC(void); // PORT: declaration kept from the port branch (merge)
+extern u8 D_800CE060; // PORT: declaration kept from the port branch (merge)
+extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...); // PORT: declaration kept from the port branch (merge)
+extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...); // PORT: declaration kept from the port branch (merge)
+extern void func_800496A4(s32 a0, s32 a1); // PORT: declaration kept from the port branch (merge)
+extern void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3); // PORT: declaration kept from the port branch (merge)
+extern void func_800498C4(void); // PORT: declaration kept from the port branch (merge)
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s8* HAL_Strcpy(s8*, s8*);
@@ -268,8 +276,8 @@ void Fragment12_AssignActiveRowsToSlots(Fragment12Rows *state) {
 
 /* mkdraft:func_81403400 begin */
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared by the port (merge)
+// PORT: D_80094F50 is declared by the port (merge)
 
 
 void func_81403400(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -593,14 +601,14 @@ void func_81403E7C(Fragment12ChoicePanel *arg0, s16 *arg1) {
     arg1[3] = q->height * scale;
 }
 
-extern u8 D_800CE060;
+
 
 void *func_81403FAC(Fragment12ChoicePanel *arg0) {
     s8 temp_v1;
 
     temp_v1 = arg0->controller;
     if (temp_v1 >= 0) {
-        return (temp_v1 * 0x28) + &D_800CE060;
+        return (temp_v1 * 0x28) + (u8 *)&D_800CE060;
     }
     return NULL;
 }
@@ -1352,14 +1360,6 @@ void func_81405514(Fragment12Selection *arg0, void *arg1) {
 /* mkdraft:func_81405514 end */
 
 /* mkdraft:func_814057CC begin */
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);
-extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
-extern void func_800496A4(s32 a0, s32 a1);
-extern void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);
 extern void *func_80062CE0(u8 arg0);
@@ -1441,8 +1441,6 @@ void func_814057CC(s32 arg0, s32 arg1, u8 *arg2, u8 *arg3) {
 /* mkdraft:func_814057CC end */
 
 extern s32 func_80064474(u8, u16);
-extern void Gfx_FillRectRgb(s16, s16, s16, s16, u32, u32, u32);
-extern u8 D_80094D90[];
 
 void func_81405CC4(Fragment12Selection *arg0, s32 arg1, s32 arg2) {
     s32 i;
@@ -1533,9 +1531,9 @@ void Fragment12_DrawImageAndLabelPanels(Fragment12Selection *state, void *manage
 
             func_81607B1C(image_before_label[0] + 8, image_before_label[1] + 8, image_before_label[2] - 19, image_before_label[3] - 19, 1.0f - (state->transition / 16), D_814078B0, D_814078B0);
             func_816073A0(image_before_label);
-            gSPDisplayList(D_800D0510++, D_80094E38);
+            gSPDisplayList(D_800D0510++, ((u8 *)D_80094E38));
             func_8004D19C(image_before_label[0] + 8, image_before_label[1] + 8, state->trainerImage, 0, 0);
-            gSPDisplayList(D_800D0510++, D_80094F50);
+            gSPDisplayList(D_800D0510++, ((u8 *)D_80094F50));
             func_81607408();
         }
         if (func_81600DA8(manager, (u8 *)state + 2) != 0) {
@@ -1559,9 +1557,9 @@ void Fragment12_DrawImageAndLabelPanels(Fragment12Selection *state, void *manage
 
             func_81607B1C(image_after_label[0] + 8, image_after_label[1] + 8, image_after_label[2] - 19, image_after_label[3] - 19, 1.0f - (state->transition / 16), D_814078B0, D_814078B0);
             func_816073A0(image_after_label);
-            gSPDisplayList(D_800D0510++, D_80094E38);
+            gSPDisplayList(D_800D0510++, ((u8 *)D_80094E38));
             func_8004D19C(image_after_label[0] + 8, image_after_label[1] + 8, state->trainerImage, 0, 0);
-            gSPDisplayList(D_800D0510++, D_80094F50);
+            gSPDisplayList(D_800D0510++, ((u8 *)D_80094F50));
             func_81607408();
         }
     }

@@ -1,5 +1,14 @@
 #include "global.h"
 #include "fragment31.h"
+#include "3280.h"
+#include "43700.h"
+#include "4C2E0.h"
+#include "585D0.h"
+#include "65820.h"
+#include "dp_intro.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3EA20.h"
+#include "fragment30_globals.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_880015F4(s16, s16, u16, u16, s16*, s32, s32, s32);
@@ -9,44 +18,31 @@ void func_882052F8(void);
 
 
 extern s32 func_80055948(s32);
-extern s32 func_8004C8C0(s32);
+extern s32 func_8004C8C0(u16 arg0); // PORT: as defined in src/4CC20.c
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004C4B0(s32);
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
 extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
-extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
+extern s32 func_80047738(s32 arg0, void *arg1, void *arg2, s32 arg3); // PORT: as defined in src/47580.c
 extern void func_8005487C(Quad8821CE40 *);
-extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
-extern void func_88004014(void);
+extern SceneLoadContext *PokeIcon_AllocLoadContext(u32 flags); // PORT: as defined in src/41B60.c
 extern void func_88200020(s32);
 // PORT: main_pool_push_state is declared in main_pool.h
-extern s32 func_8800005C(void);
-extern s32 func_8005ED78(s8);
-extern void *ModelPreview_Create(void *, s32, s32);
-extern s32 func_80042D54(u8 *, s32);
-extern s32 func_80042FBC(void *, s32);
-extern void Camera_ComputeEyeFromAngles(void *, void *, s32, s32, s32); // PORT: void * where the definition takes a pointer
+extern void Camera_ComputeEyeFromAngles(S1_Vec3f *from, S1_Vec3f *to, f32 dist, s16 pitch, s16 yaw); // PORT: as defined in src/36300.c
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 
 extern s32 D_88234568;
 extern s32 D_8823457C;
 extern Quad800548C4 D_88234588;
-extern s32 D_882345C8;
-extern void *D_80128C64;
-extern s32 D_8800ECC0;
-extern s32 D_8800ECC4;
-extern s32 D_8800ECC8;
-extern s32 D_8800ECD8;
+
+
+
 extern s32 D_8800ECDC;
 extern s32 D_8800ECF0;
-extern s32 D_8800ECF4;
-extern s32 D_8800ECF8;
-extern s32 D_8800ECFC;
-extern s32 D_8800ED00;
-extern s32 D_8800ED04;
-extern s32 D_8800ED08;
-extern s8 D_88006868;
+
+
+
 
 
 void func_8821CE40(s32 arg0) {
@@ -83,7 +79,7 @@ void func_8821CE40(s32 arg0) {
         D_8800ECF0 = func_8004C990(0x33, 7);
         func_8004C8C0(0xBF);
         D_8800ECF4 = func_8004C990(0xBF, 5);
-        D_8800ECF8 = func_8004C990(0xBF, 4);
+        D_8800ECF8 = (u8 *)func_8004C990(0xBF, 4);
         func_8004C8C0(0x125);
         D_8800ECFC = func_8004C990(0x125, 0);
         D_8800ED00 = func_8004C990(0x125, 2);
@@ -94,8 +90,8 @@ void func_8821CE40(s32 arg0) {
         D_8823457C = func_8004C990(0x151, 1);
         D_88234580 = func_8004C990(0x151, 0);
         func_8004C8C0(0x37);
-        func_800476A0(&D_8800ED08, 2);
-        func_800476FC(&D_8800ED08, 2);
+        func_800476A0((s32 *)&D_8800ED08, 2);
+        func_800476FC((s32 *)&D_8800ED08, 2);
         func_8005487C(&sp3C);
         if (!(sp3C.flags & 0x100)) {
             func_8004C8C0(0x143);
@@ -143,8 +139,6 @@ void func_8821CE40(s32 arg0) {
     D_882345D4 = 0;
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E00[];
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 void func_8821D308(void) {
     if (func_88205D7C()) {
@@ -161,15 +155,8 @@ void func_8821D308(void) {
     }
 }
 
-extern u8 *D_88234564;
-extern s32 ModelAnim_IsFinished(void *);
-extern void ModelAnim_SetFrame(u8 *, s16);
-extern f32 func_8004B888(s32);
-extern s32 func_80043678(void *);
 extern void BgStage_DrawFrame(void);
-extern void func_88212EA0(void);
-extern void func_88004180(void);
-extern void func_80008648(void);
+extern s32 func_80008648(void); // PORT: as defined in src/8470.c
 void func_8821D3FC(void) {
     u8 *anim;
 
@@ -208,9 +195,7 @@ void func_8821D3FC(void) {
 }
 
 /* mkdraft:func_8821D550 begin */
-extern s32 func_80001FF0(void);
 extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
 
 void func_8821D550(void) {
     u32 count;
@@ -228,9 +213,6 @@ void func_8821D550(void) {
 }
 /* mkdraft:func_8821D550 end */
 
-extern s8 D_8800EF40;
-extern void func_80064D28(void);
-extern void func_880040D4(void);
 void func_8821D64C(void) {
     while (D_88234560 != 6) {
         if (D_8800EF40 == -1) {
@@ -262,9 +244,7 @@ void func_8821D64C(void) {
 }
 
 /* mkdraft:func_8821D74C begin */
-extern s32 func_80001FF0(void);
-extern void StageFade_StartFromTransparent(s32);
-extern void func_80064D28(void);
+extern s32 StageFade_StartFromTransparent(s32 duration); // PORT: as defined in src/8470.c
 
 void func_8821D74C(void) {
     u32 count;
@@ -299,8 +279,8 @@ void func_8821D74C(void) {
 #endif
 
 M2C_UNK Font_EnableLineBreak();                     /* extern */
-M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
-M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
+void Gfx_FreeDisplayListBuffers(void); // PORT: as defined in src/78D0.c
+void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1); // PORT: as defined in src/78D0.c
 /* PORT: StageContext_Allocate is declared in port_types.h */ /* extern */
 /* PORT: func_80008514 is declared in port_types.h */                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
@@ -311,7 +291,7 @@ M2C_UNK func_8004C398();                            /* extern */
 void func_8821CE40(s32 arg0);                     /* extern */
 /* PORT: main_pool_pop_state is declared in main_pool.h */               /* extern */
 /* PORT: main_pool_push_state is declared in main_pool.h */              /* extern */
-extern s32 D_8800687C;
+// PORT: D_8800687C is declared in a header
 
 s32 func_8821D848(s32 arg0, M2C_UNK arg1) {
     void *sp24; // PORT: a pointer (was 32-bit)

@@ -1,15 +1,18 @@
 #include "229E0.h"
 #include "3FBE0.h"
+#include "4C2E0.h"
+#include "615D0.h"
+#include "C180.h"
 
 
 void ModelRenderer_InitDisplayRoots(void) {
-    GeoNode_CreateContainer(0, &D_80126420);
+    GeoNode_CreateContainer(0, D_80126420);
     GeoNode_CreateContainer(0, &D_80126438);
 }
 
 // PORT: the model object is a host pointer (was s32); field accesses typed
 void func_8003F018(S1_unk_D_86002F58_004_000 *arg0) {
-    func_8003F03C(arg0, &D_80126420);
+    func_8003F03C(arg0, D_80126420);
 }
 
 void func_8003F03C(S1_unk_D_86002F58_004_000 *arg0, void *arg1) {
@@ -200,8 +203,6 @@ void *func_8003F54C(void *arg0) {
 }
 
 /* mkdraft:func_8003F5AC begin */
-extern s32 HAL_Strcmp(const s8 *, const s8 *);
-extern s16 func_8004B920(s32 arg0, s32 arg1);
 extern char *func_80060F68(char *arg0, char *arg1);
 extern char *func_800625E0(char *arg0, s32 arg1);
 
@@ -245,7 +246,6 @@ ColorAdjustment func_8003F5AC(unk_func_8003F5AC_arg1 *arg1) {
 /* mkdraft:func_8003F5AC end */
 
 /* mkdraft:func_8003F6E0 begin */
-extern s16 func_8004B920(s32 arg0, s32 arg1);
 extern char *func_80060F68(char *arg0, char *arg1);
 extern char *func_800625E0(char *arg0, s32 arg1);
 extern s32 HAL_Strcmp(const s8 *a, const s8 *b);
@@ -272,7 +272,7 @@ SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
         for (p = (s8 *)(arg1 + 0x34); *p; p++) {
             sum += *p & 0xff;
         }
-        for (p = (s8 *)(arg1 + 0x40); *p; p++) {
+        for (p = ((unk_func_8003F5AC_arg1 *)arg1)->unk_40; *p; p++) {
             sum += *p & 0xff;
         }
         result.value = (s16)(((high - low) << 6) * sum / 255 + (low << 6));

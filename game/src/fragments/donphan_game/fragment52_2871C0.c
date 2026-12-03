@@ -1,12 +1,16 @@
 #include "global.h"
+#include "geo.h" // PORT: the render globals
 #include "fragment52.h"
+#include "3FBE0.h"
+#include "3280.h"
+#include "3A00.h"
+#include "4CC20.h"
 
 
 extern void func_87F05FB0(f32 out[4][4], f32 basis[4][4], f32 *pos, u16 *angles, void *arg4);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_328C20.c
-extern s32 D_80094908;
-void func_86408D00(s32 arg0, s32 arg1) {
+void func_86408D00(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     if (arg0 == 2) {
-        func_87F05FB0(arg1 + 0x60, D_80094908 + 0x64, arg1 + 0x24, arg1 + 0x1E, arg1 + 0x30);
+        func_87F05FB0(&arg1->unk_060, D_80094908->unk_60.mtxf.mf, &arg1->unk_024, &arg1->unk_01E, &arg1->unk_030);
     }
 }
 
@@ -65,10 +69,8 @@ void func_86408D4C(void)
 /* mkdraft:func_86408D4C end */
 
 /* mkdraft:func_86408F84 begin */
-extern void *D_8009491C;
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
-extern void *func_8004CA60(void *);
 extern void GeoRender_ApplyMaterialState(void);
 extern u8 D_864095D0[];
 
@@ -111,7 +113,6 @@ extern s32 func_80037E3C(void *, void *, void *);
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
 extern u8 *func_87F025B8(void *, void *);
-extern void func_86408D4C(void);
 void func_8640912C(void *arg0, s32 arg1) {
     u8 *object;
     u8 *base;
@@ -155,7 +156,6 @@ void func_86409260(void) {
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern s32 func_87F08E3C(void *, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
-extern void func_8004C8C0(s32);
 void func_86409280(unk_func_86409280 *arg0, void *arg1) {
     s32 pool;
     s32 dl;

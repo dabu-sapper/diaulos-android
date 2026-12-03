@@ -1,8 +1,12 @@
 #include "global.h"
+#include "geo.h"
 #include "controller.h"
 #include "43700.h"
 #include "3FBE0.h"
 #include "641E0.h"
+extern void GfxImage_AttachDepthBuffer(u8 *, u8 *); // PORT: declaration kept from the port branch (merge)
+extern void GfxImage_FillCurrent(); // PORT: declaration kept from the port branch (merge)
+extern void GfxImage_SetRenderTarget(); // PORT: declaration kept from the port branch (merge)
 
 
 
@@ -60,7 +64,6 @@ void func_80042BC0(u8 *arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4) {
 
 // PORT: main_pool_alloc is declared in main_pool.h
 // PORT: func_800071A4 is declared in port_types.h
-extern void GfxImage_AttachDepthBuffer(u8 *, u8 *);
 ModelPreviewState *ModelPreview_Create(void *resource, s32 width, s32 height) {
     ModelPreviewState *state;
 
@@ -94,8 +97,6 @@ extern Vec3s D_800948DC;
 extern f32 func_8004B888(s32);
 extern s32 func_8004B7E0(s32, Vec3f *);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *, s16, s16, void *);
-extern s32 SceneObject_SetModelVariant(u8 *, s32, u16);
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 // Resolve the pending record/species selection into the preview display object.
 void ModelPreview_RefreshSelection(void *state) {
@@ -126,7 +127,6 @@ void ModelPreview_RefreshSelection(void *state) {
 }
 
 // PORT: func_80041FD0 is declared in port_types.h
-extern s32 func_8006456C(s32);
 // PORT: func_800428F8 is declared in port_types.h
 s32 ModelPreview_SetSelection(u8 *root, s32 from_record, intptr_t value, s32 load) { // PORT: value is intptr_t
     s32 result = 0;
@@ -276,26 +276,25 @@ s32 func_8004335C(s32 arg0, u8 *arg1) {
     }
     if ((D_80087200->buttonsHeld & var_v0) != 0) {
         result = 1;
-        *(s16 *)(arg1 + 0) = *(s16 *)(arg1 + 0) + 0x400;
+        ((Vec3s *)arg1)->x = ((Vec3s *)arg1)->x + 0x400;
     }
     if ((D_80087200->buttonsHeld & var_a0) != 0) {
         result = 1;
-        *(s16 *)(arg1 + 0) = *(s16 *)(arg1 + 0) - 0x400;
+        ((Vec3s *)arg1)->x = ((Vec3s *)arg1)->x - 0x400;
     }
     if ((D_80087200->buttonsHeld & var_a1) != 0) {
         result = 1;
-        *(s16 *)(arg1 + 2) = *(s16 *)(arg1 + 2) + 0x400;
+        ((Vec3s *)arg1)->y = ((Vec3s *)arg1)->y + 0x400;
     }
     if ((D_80087200->buttonsHeld & var_a2) != 0) {
         result = 1;
-        *(s16 *)(arg1 + 2) = *(s16 *)(arg1 + 2) - 0x400;
+        ((Vec3s *)arg1)->y = ((Vec3s *)arg1)->y - 0x400;
     }
     return result;
 }
 
 s32 func_80043444(u8 *arg0) { return 0; }
 
-extern s16 Math_StepToS(s16, s16, s16);
 // Advance rotationY while damping rotationX back to zero.
 void ModelPreview_UpdateAutoRotation(u8 *state) {
     s16 step;
@@ -351,8 +350,6 @@ void func_80043500(u8 *arg0) { // PORT: arg0 is a ModelPreviewState (fields type
     Vec3f_SetComponentsDuplicate((f32 *)&((S1_unk_D_86002F58_004_000 *)((ModelPreviewState *)arg0)->model)->unk_030, scale, scale, scale);
 }
 
-extern Gfx *D_800D0510;
-extern void GfxImage_FillCurrent();
 extern void GfxImage_ClearDepthRectangle();
 void func_800435D4(u8 *arg0) {
     void (*callback)();
@@ -368,7 +365,6 @@ void func_800435D4(u8 *arg0) {
 }
 
 extern void func_80043500();
-extern void GfxImage_SetRenderTarget();
 extern void func_800435D4();
 extern void GeoRender_AdvanceFrameCounter();
 extern void Geo_RenderRootNode();

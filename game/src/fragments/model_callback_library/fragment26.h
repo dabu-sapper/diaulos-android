@@ -328,7 +328,7 @@ void func_81003524(s32 arg0, s32 arg1);
 void func_81003680(s32 event, ParticleNode26 *node);
 void func_81003750(u8 *arg0, s32 arg1);
 void func_8100375C(u8 *arg0, s32 arg1);
-s32 func_81003768(s32 event, u8 *node);
+s32 func_81003768(s32 event, u8 *node); // PORT: as defined in src/fragments/model_callback_library/fragment26_15EA30.c
 void DisplayList_InitIndexedTextureSegment(s32 arg0, Func810038BCState* state);
 void DisplayList_InitTwoSegmentChain(s32 arg0, Func810038BCState* state);
 void func_810039CC(s32 arg0, Func810038BCState* state);
@@ -347,7 +347,7 @@ void Particle31_UpdateSpeciesEffectTrigger(Func81003E60State *slot);
 Gfx * Particle31_BuildDisplayList(Gfx *gfx, Func81005480Slot *slots, void *arg2, s16 arg3);
 void Particle31_DisplayListCallback(s32 phase, ParticleDisplayListState26 *state);
 void func_81005628(u8 *arg0);
-void func_81005758(ParticleEffectModel26 *model, u8 *data);
+void func_81005758(ParticleEffectModel26 *model, u8 *data); // PORT: as defined in src/fragments/model_callback_library/fragment26_162710.c
 void DisplayList_BuildScrollingDualTexture(Gfx *gfx, u32 *textures);
 void DisplayList_InitScrollingDualTexture(s32 phase, Func81003A74State *state);
 void func_81005E00(Gfx *gfx, u32 *arg1);
@@ -359,5 +359,16 @@ void func_81005FC8(u8 *arg0, s32 arg1);
 void func_81005FE0(u8 *arg0, s32 arg1);
 void func_81005FF8(u8 *arg0, s32 arg1);
 void func_8100600C(u8 *arg0, s32 arg1);
+
+
+Gfx* DisplayList_BuildIndexedTextureSegment(Gfx* gfx, DisplayListAddresses26* addresses, s32 index);
+void DisplayList_BuildTwoSegmentChain(Gfx* gfx, u32* addresses);
+void DisplayList_BuildConditionalSegment(Gfx* gfx, u32* addresses);
+void func_81003E60(Func81003E60State *arg0);
+Gfx * Particle31_DrawAndUpdateSpeciesEffect(Gfx *gfx, Func81005480Slot *raw_slot, void *raw_resources, s16 legacy_slot);
+
+
+extern Func81003E60StateRetry *D_81006780;
+extern Func81003ECCHeaderRetry *D_8100678C;
 
 #endif // _FRAGMENT26_H_

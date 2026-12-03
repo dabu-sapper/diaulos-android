@@ -1,5 +1,6 @@
 #include "global.h"
 #include "71E10.h"
+#include "728D0.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: func_8004D690 is declared in port_types.h
@@ -35,7 +36,7 @@ s32 func_800712DC(BattleRules *arg0, void *arg1) { // PORT: arg0 is the rules re
     u8 value = *(u8 *)arg1;
     s32 result = 0;
     if (value <= 0) goto empty;
-    result = func_8007126C(arg0, value - 1, *(u8 *)((u8 *)arg1 + 0x1D));
+    result = func_8007126C(arg0, value - 1, ((R *)arg1)->value);
     goto finish;
 empty:
     result = 0;

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment44.h"
+#include "4AC10.h"
 
 
 extern Snapshot_8AF09B60 D_8AF2CC38;
@@ -57,7 +58,6 @@ s32 func_8AF003A8(s32);
 void func_8AF00504(s32);
 void func_8AF02DA4(s32, s32);
 s16 *func_8AF01718(s16 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/earls_pokemon_academy/fragment44_1EE290.c
-extern s32 *D_8AF2BA90;
 extern s32 D_8AF2BAD0;
 extern Hdr14_8AF09CF4 D_8AF2D2E8;
 
@@ -118,7 +118,7 @@ void func_8AF09CF4(void) {
     case 0:
         func_8004C54C(0x3D, func_8004C874(0x3B, D_8AF2C9E0 + 0x12));
         *(s16 *)((u8 *)title + 0x32) = 0xC4;
-        sel = func_8AF01718(D_8AF2BA90, D_8AF2C9E0);
+        sel = func_8AF01718(D_8AF2BA90[0], D_8AF2C9E0);
         break;
     case 1:
         func_8004C54C(0x3D, func_8004C874(0xC, D_8AF263C4[D_8AF2C9E2]));
@@ -127,7 +127,7 @@ void func_8AF09CF4(void) {
         break;
     default:
         *(s16 *)((u8 *)title + 0x32) = 0xC4;
-        sel = func_8AF01718(D_8AF2BA90, D_8AF2C9E0);
+        sel = func_8AF01718(D_8AF2BA90[0], D_8AF2C9E0);
         break;
     }
     func_8AF02DA4((s32)D_8AF26930, sel);
@@ -141,8 +141,7 @@ void func_8AF09CF4(void) {
     *(u16 *)((u8 *)btn + 2) |= 2;
 }
 
-extern void *D_8AF263C0;
-extern u8 D_8AF2BDC4[];
+
 extern s16 D_8AF2D302;
 extern void func_8AC0619C(void *, u16);
 extern void func_8AC06220(void *, u16);
@@ -189,14 +188,13 @@ s16 func_8AF0A0B4(void) {
         }
     }
     func_8AC0686C(&D_8AF2D258, *(s16 *)(sub + 0x10));
-    func_8AC0619C((void *)D_8AF2D168, *(u16 *)(D_8AF2BDC4 + 2));
-    func_8AC06220((void *)D_8AF2D1E0, *(u16 *)(D_8AF2BDC4 + 2));
-    func_8AC063AC((void *)&D_8AF2D270, *(u16 *)(D_8AF2BDC4 + 2));
+    func_8AC0619C((void *)D_8AF2D168, *(u16 *)((u8 *)&D_8AF2BDC4 + 2));
+    func_8AC06220((void *)D_8AF2D1E0, *(u16 *)((u8 *)&D_8AF2BDC4 + 2));
+    func_8AC063AC((void *)&D_8AF2D270, *(u16 *)((u8 *)&D_8AF2BDC4 + 2));
     return result;
 }
 
 extern void func_8AC007B8(s32, s32, s32, s32);
-extern void func_8004B314(s32, s32, s32, s32);
 extern void func_8AC00738(void);
 extern void func_8AC05F00(void *);
 extern s32 func_8AC0665C(s16 *, s16);

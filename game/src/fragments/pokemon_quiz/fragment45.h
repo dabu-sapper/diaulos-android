@@ -109,4 +109,442 @@ s32 func_8AB0F760(s32 arg0, u8 *arg1);
 void * func_8AB0F87C(void);
 void func_8AB0FE08(void);
 
+
+s16 func_8AB001D8(s16 arg0);
+s32 func_8AB002F8(s16 arg0, s16 arg1);
+void func_8AB00858(s32 arg0, s32 arg1);
+void func_8AB009E0(s32 arg0, s32 arg1);
+void func_8AB00B98(u8 *arg0, u32 arg1);
+void func_8AB00BA4(s32 event, s32 parameter, s32 variant);
+void func_8AB00BC4(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5);
+void func_8AB00FF8(s16 arg0, s16 arg1);
+void func_8AB01140(s16 arg0, s16 arg1);
+void func_8AB0130C(s16 arg0);
+void func_8AB01414(s16 arg0);
+void func_8AB01454(s16 arg0);
+void func_8AB016E4(u8 arg0);
+void func_8AB019B8(s16 arg0, s16 arg1, void *arg2);
+s32 func_8AB01C88(s32 arg0, u8 *arg1);
+void func_8AB0234C(void);
+void TextReference_BuildShuffledPairs(u16 count, u16 start);
+u8 * TextReference_GetText(u8 *references, u16 entry_index);
+void TextRow_SetOrangeState(s16 row_index);
+void func_8AB03DFC(s16 arg0, s16 arg1);
+void func_8AB04EE8(s32 arg0);
+s32 func_8AB05A6C(s32 arg0, u8 *arg1);
+s32 func_8AB062C4(s32 arg0);
+void func_8AB064C4(s32 arg0);
+s32 func_8AB06650(s32 arg0);
+s32 func_8AB066B4(s32 arg0);
+s32 func_8AB06718(s32 arg0);
+s32 func_8AB0683C(s32 arg0);
+s32 func_8AB0699C(s32 arg0);
+int func_8AB06AE8(s32 arg0);
+s32 func_8AB06D78(s32 arg0);
+s32 func_8AB07128(s32 arg0);
+s32 func_8AB072EC(s32 arg0);
+s32 func_8AB073F4(s32 arg0);
+s32 func_8AB07538(s32 arg0);
+s32 func_8AB07A34(s32 arg0);
+s32 func_8AB07C34(s32 arg0);
+s32 func_8AB07DC4(s32 arg0);
+s32 func_8AB07E6C(s32 arg0);
+s32 func_8AB07F80(s32 arg0);
+s32 func_8AB0896C(s32 arg0);
+void func_8AB08B14(s32 arg0);
+s32 func_8AB08C6C(s32 arg0);
+s32 func_8AB08CD0(s32 arg0);
+s32 func_8AB08D3C(s32 arg0);
+s32 func_8AB08DBC(s32 arg0);
+s32 func_8AB08F58(s32 arg0);
+s32 func_8AB090B8(s32 mode);
+s32 func_8AB099BC(s32 arg0);
+s32 func_8AB09A28(s32 arg0);
+s32 func_8AB09BD8(s32 arg0);
+s32 func_8AB09E28(s32 phase);
+s32 func_8AB09FC4(s32 arg0);
+s32 func_8AB0A074(s32 arg0);
+s32 func_8AB0A2D8(s32 arg0);
+s32 func_8AB0A720(s32 arg0);
+s32 func_8AB0A8D4(s32 arg0);
+s32 func_8AB0B24C(s32 arg0);
+void func_8AB0B3F4(s32 arg0);
+s32 func_8AB0B54C(s32 arg0);
+s32 func_8AB0B5E0(s32 arg0);
+s32 func_8AB0B67C(s32 arg0);
+s32 func_8AB0B6E0(s32 arg0);
+s32 func_8AB0B74C(s32 arg0);
+s32 func_8AB0B7CC(s32 arg0);
+s32 func_8AB0B96C(s32 arg0);
+s32 func_8AB0BACC(s32 arg0);
+s32 func_8AB0C414(s32 arg0);
+s32 func_8AB0C5CC(s32 arg0);
+s32 func_8AB0C7FC(s32 arg0);
+s32 func_8AB0C9B8(s32 arg0);
+s32 func_8AB0CA58(s32 arg0);
+s32 func_8AB0CD00(s32 arg0);
+s32 func_8AB0D08C(s32 arg0);
+s32 func_8AB0D20C(s32 arg0);
+s32 TextMode8_UpdateState(s32 state);
+void TextMode8_DrawState(s32 state);
+s32 func_8AB0E21C(s32 arg0);
+s32 func_8AB0E280(s32 arg0);
+s32 func_8AB0E2EC(s32 arg0);
+s32 TextMode8_HandlePromptState(s32 phase);
+s32 func_8AB0E4BC(s32 arg0);
+s32 TextMode8_HandlePrePromptState(s32 phase);
+s32 func_8AB0EF44(s32 arg0);
+s32 func_8AB0F0A8(s32 arg0);
+void func_8AB0F29C(u8 *arg0, s32 arg1);
+s32 TextMode8_HandleRowCleanupState(s32 phase);
+s32 func_8AB0F484(s32 arg0);
+s32 func_8AB0F518(s32 arg0);
+s32 func_8AB0F5F8(s32 arg0);
+s32 func_8AB0FE10(s32 arg0);
+void func_8AB0FF40(s32 state);
+s32 func_8AB1007C(s32 arg0);
+s32 func_8AB100E0(s32 arg0);
+s32 func_8AB10144(s32 arg0);
+s32 func_8AB10248(s32 arg0);
+s32 func_8AB103B0(s32 arg0);
+s32 func_8AB104FC(s32 mode);
+s32 func_8AB1075C(s32 arg0);
+s32 func_8AB10AD0(s32 arg0);
+s32 func_8AB10D30(s32 arg0);
+s32 func_8AB10DE4(s32 arg0);
+s32 func_8AB10F14(s32 arg0);
+
+
+extern s16 D_8AB12690;
+extern s16 D_8AB12692;
+extern s16 D_8AB1269C;
+extern u8 D_8AB126A8[];
+extern u8 D_8AB127A8[];
+extern s32 D_8AB12D50;
+extern s32 D_8AB12DE4;
+extern s32 D_8AB12E78;
+extern u8 D_8AB12F00[];
+extern u8 D_8AB14268[];
+extern u8 D_8AB14278[];
+extern u8 D_8AB14458[];
+extern s16 D_8AB14668;
+extern s16 D_8AB1466A;
+extern s16 D_8AB17238;
+
+/* Accessed through D_8AB12688 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB12688 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB12688;
+extern unk_D_8AB12688 *D_8AB12688;
+
+/* Accessed through D_8AB16D08 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16D08 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16D08;
+extern unk_D_8AB16D08 *D_8AB16D08;
+
+/* Accessed through D_8AB16A58 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16A58 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16A58;
+extern unk_D_8AB16A58 *D_8AB16A58;
+
+/* Accessed through D_8AB16FC8 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16FC8 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16FC8;
+extern unk_D_8AB16FC8 *D_8AB16FC8;
+
+/* Accessed through D_8AB16974 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16974 {
+    /* 0x00 */ char unk_00[0x26];
+    /* 0x26 */ s16 unk_26;
+    /* 0x28 */ char unk_28[0x4];
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ s32 unk_30;
+} unk_D_8AB16974;
+extern unk_D_8AB16974 *D_8AB16974;
+
+/* Accessed through D_8AB16E3C in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16E3C {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16E3C;
+extern unk_D_8AB16E3C *D_8AB16E3C;
+
+/* Accessed through D_8AB16E40 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16E40 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16E40;
+extern unk_D_8AB16E40 *D_8AB16E40;
+
+/* Accessed through D_8AB16E44 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16E44 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16E44;
+extern unk_D_8AB16E44 *D_8AB16E44;
+
+/* Accessed through D_8AB16E48 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16E48 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16E48;
+extern unk_D_8AB16E48 *D_8AB16E48;
+
+/* Accessed through D_8AB17380 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB17380 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB17380;
+extern unk_D_8AB17380 *D_8AB17380;
+
+/* Accessed through D_8AB1725C in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB1725C {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB1725C;
+extern unk_D_8AB1725C *D_8AB1725C;
+
+/* Accessed through D_8AB16960 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16960 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16960;
+extern unk_D_8AB16960 *D_8AB16960;
+
+/* Accessed through D_8AB168D0 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB168D0 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB168D0;
+extern unk_D_8AB168D0 *D_8AB168D0;
+
+/* Accessed through D_8AB167AC in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB167AC {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB167AC;
+extern unk_D_8AB167AC *D_8AB167AC;
+
+/* Accessed through D_8AB13F28 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB13F28 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ u16 unk_06;
+    /* 0x08 */ u16 unk_08;
+} unk_D_8AB13F28;
+extern unk_D_8AB13F28 *D_8AB13F28;
+
+/* Accessed through D_8AB16E4C in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16E4C {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16E4C;
+extern unk_D_8AB16E4C *D_8AB16E4C;
+
+/* Accessed through D_8AB11D04 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB11D04 {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+} unk_D_8AB11D04;
+extern unk_D_8AB11D04 *D_8AB11D04;
+
+/* Accessed through D_8AB16B9C in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16B9C {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16B9C;
+extern unk_D_8AB16B9C *D_8AB16B9C;
+
+/* Accessed through D_8AB1740C in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB1740C {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB1740C;
+extern unk_D_8AB1740C *D_8AB1740C;
+
+/* Accessed through D_8AB1695C in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB1695C {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB1695C;
+extern unk_D_8AB1695C *D_8AB1695C;
+
+/* Accessed through D_8AB16968 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16968 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16968;
+extern unk_D_8AB16968 *D_8AB16968;
+
+/* Accessed through D_8AB17250 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB17250 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB17250;
+extern unk_D_8AB17250 *D_8AB17250;
+
+/* Accessed through D_8AB17410 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB17410 {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+} unk_D_8AB17410;
+extern unk_D_8AB17410 *D_8AB17410;
+
+/* Accessed through D_8AB167A0 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB167A0 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB167A0;
+extern unk_D_8AB167A0 *D_8AB167A0;
+
+/* Accessed through D_8AB16970 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16970 {
+    /* 0x00 */ char unk_00[0x2C];
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ s32 unk_30;
+} unk_D_8AB16970;
+extern unk_D_8AB16970 *D_8AB16970;
+
+/* Accessed through D_8AB1696C in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB1696C {
+    /* 0x00 */ char unk_00[0x2C];
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ s32 unk_30;
+} unk_D_8AB1696C;
+extern unk_D_8AB1696C *D_8AB1696C;
+
+/* Accessed through D_8AB16978 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16978 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16978;
+extern unk_D_8AB16978 *D_8AB16978;
+
+/* Accessed through D_8AB16964 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16964 {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+} unk_D_8AB16964;
+extern unk_D_8AB16964 *D_8AB16964;
+
+/* Accessed through D_8AB16A0C in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16A0C {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16A0C;
+extern unk_D_8AB16A0C *D_8AB16A0C;
+
+/* Accessed through D_8AB16CF0 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16CF0 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16CF0;
+extern unk_D_8AB16CF0 *D_8AB16CF0;
+
+/* Accessed through D_8AB16F64 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16F64 {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+} unk_D_8AB16F64;
+extern unk_D_8AB16F64 *D_8AB16F64;
+
+/* Accessed through D_8AB16FA0 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16FA0 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16FA0;
+extern unk_D_8AB16FA0 *D_8AB16FA0;
+
+/* Accessed through D_8AB17220 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB17220 {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+} unk_D_8AB17220;
+extern unk_D_8AB17220 *D_8AB17220;
+
+/* Accessed through D_8AB141AC in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB141AC {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB141AC;
+extern unk_D_8AB141AC *D_8AB141AC;
+
+/* Accessed through D_8AB141B0 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB141B0 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB141B0;
+extern unk_D_8AB141B0 *D_8AB141B0;
+
+/* Accessed through D_8AB141B4 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB141B4 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB141B4;
+extern unk_D_8AB141B4 *D_8AB141B4;
+
+/* Accessed through D_8AB141B8 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB141B8 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB141B8;
+extern unk_D_8AB141B8 *D_8AB141B8;
+
+/* Accessed through D_8AB141BC in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB141BC {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB141BC;
+extern unk_D_8AB141BC *D_8AB141BC;
+
+/* Accessed through D_8AB141C0 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB141C0 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB141C0;
+extern unk_D_8AB141C0 *D_8AB141C0;
+
+/* Accessed through D_8AB16A40 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16A40 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16A40;
+extern unk_D_8AB16A40 *D_8AB16A40;
+
+extern u32 D_8AB1268C;
+extern u8 *D_8AB12678[];
+extern u8 *D_8AB12668[];
+extern u8 *D_8AB1266C;
+extern u8 *D_8AB12670;
+extern u8 *D_8AB12674;
+extern u8 D_8AB12BA8[];
+extern Copy34 D_8AB16508;
+/* Accessed through D_8AB11D00 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB11D00 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+    /* 0x04 */ char unk_04[0x2C];
+    /* 0x30 */ u16 unk_30;
+    /* 0x32 */ u16 unk_32;
+} unk_D_8AB11D00;
+extern unk_D_8AB11D00 *D_8AB11D00;
+/* RGBA16 preview image handle: set from func_8004D690, passed to func_8AC00F04 (s32). */
+extern void *D_8AB11D08; // PORT: void * (was u32): holds func_8004D690's image
+/* Flag cleared to 0 in three fragment45 files; fragment45_2251A0.c also reads the word at
+   + arg0 * 0x94 through a (u8 *) cast. */
+extern s32 D_8AB12CBC;
+
 #endif // _FRAGMENT45_H_

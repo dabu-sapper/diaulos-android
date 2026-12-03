@@ -537,4 +537,201 @@ void func_87E191B0(u8 *arg0, s32 arg1);
 void func_87E191C4(void *arg0);
 void func_87E1921C(F87E1921C_State *state);
 
+
+void func_87E00648(s32 arg0);
+void func_87E00A84(void);
+void func_87E015C0(s32 arg0);
+void func_87E01628(void);
+s32 func_87E016D8(void *arg0);
+s32 func_87E01720(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
+s32 func_87E01798(s32 arg0);
+s32 func_87E017CC(s32 arg0);
+s32 func_87E01834(s32 arg0);
+void func_87E01B50(void *arg0);
+void func_87E01DB4(void * arg0);
+void func_87E01E24(F1E24StateB *arg0);
+s32 func_87E01F0C(u32 arg0);
+void func_87E02438(void);
+void func_87E02470(u8 *arg0);
+void func_87E02794(void *arg0, s32 arg1);
+void func_87E027E0(void *arg0);
+void func_87E03448(u8 *arg0);
+void func_87E03594(void *arg0, s32 arg1);
+void func_87E03D28(s32 arg0);
+void func_87E0520C(void *arg0, s32 arg1);
+s32 func_87E05400(u32 arg0);
+void func_87E05458(void *arg0);
+void func_87E05944(void);
+void func_87E05AB0(void);
+void func_87E05D74(void);
+void func_87E0664C(); // PORT: was "(arg0)", a K&R parameter list only IDO accepts in a declaration
+void func_87E06808(s32 arg0);
+void func_87E06D8C(u8 *arg0, s32 arg1);
+void func_87E07040(s32 arg0, void *arg1, s32 arg2);
+void func_87E072FC(void *a, u16 b);
+void func_87E07AC4(u8 *arg0, s32 arg1);
+void func_87E07C20(s32 arg0);
+void func_87E07C90(void);
+void func_87E07CB0(void);
+s32 func_87E07DD0(s32 arg0);
+s32 func_87E07ED8(s32 arg0);
+void func_87E080F8(s32 arg0);
+void func_87E082E4(void *arg0, s32 arg1);
+void func_87E085CC(u8 *arg0, s32 arg1);
+void func_87E08810(s32 arg0);
+void func_87E08844(s32 arg0, s32 arg1);
+void func_87E08B14(s32 arg0);
+s32 func_87E08E8C(u8 *state, s32 port, u32 threshold);
+void func_87E0A7A0(s32 arg0);
+void func_87E0A7C8(s32 arg0);
+void func_87E0A800(s32 arg0);
+void func_87E0A838(s32 arg0);
+void func_87E0A870(s32 arg0);
+void func_87E0A8A8(s32 arg0);
+void func_87E0AC6C(s32 arg0);
+void func_87E0ADA8(u8 *arg0, s32 arg1, s32 *arg2, s32 arg3, s32 arg4);
+void func_87E0B6D4(s32 arg0);
+void func_87E0B7F4(void);
+void func_87E0BE28(s32 arg0);
+s32 func_87E0BE78(void *arg0);
+void func_87E0BEB4(); // PORT: was "(arg0)", a K&R parameter list only IDO accepts in a declaration
+void func_87E0BFFC(s32 arg0, s32 sel, s32 mode);
+void func_87E0C290(u8 *arg0, s32 selected);
+void WidgetTree_RunMessagePanelSilent_fragment63(s32 arg0, s32 arg1);
+void func_87E0C608(u8 *arg0, s32 arg1);
+void func_87E0C6CC(void *arg0);
+void func_87E0C8DC(s32 arg0);
+void func_87E0CD84(s32 arg0);
+void ListSlots_ResetEntryState(void *arg0, s32 arg1);
+void func_87E0D41C(u8 *arg0);
+void func_87E0DE34(void *arg0);
+s32 func_87E0E850(void *arg0);
+void func_87E0F124(s32 arg0);
+void func_87E0F188(s32 arg0);
+s32 func_87E0F1C4(void);
+void func_87E0F288(void *arg0, s32 arg1);
+void func_87E0F740(u8 *arg0, s32 arg1);
+void func_87E0F74C(s32 arg0, void *arg1);
+s32 func_87E10598(s32 arg0, void *arg1);
+void func_87E1087C(s32 *arg0, s32 arg1);
+void func_87E10F50(s32 arg0);
+s32 func_87E11534(s32 count, s32 selected, u8 *entry, u8 inc, u8 dec);
+void func_87E11850(s32 arg0);
+void func_87E11924(s32 arg0);
+void func_87E11A5C(s32 arg0, s32 arg1);
+void func_87E11B30(s32 arg0);
+void func_87E11BA4(s32 arg0);
+void func_87E11C38(s32 arg0);
+void * func_87E12070(void *arg0, s32 arg1, s32 arg2);
+void func_87E123B8(s32 arg0);
+void func_87E12568(s32 arg0);
+void func_87E12674(s32 arg0, s32 arg1);
+void func_87E126D4(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
+void func_87E12B34(s32 arg0);
+void func_87E12C1C(s32 arg0);
+void func_87E12C50(s32 arg0);
+void func_87E12C84(s32 arg0);
+void func_87E12CB8(s32 arg0);
+void func_87E12D28(s32 arg0);
+void func_87E13924(void *arg0, s32 arg1);
+void func_87E13F84(s32 arg0, s32 arg1);
+void func_87E1425C(s32 arg0);
+s32 func_87E14578(u8 *arg0, s32 *arg1, s32 *arg2);
+s32 func_87E146DC(void *arg0, s32 arg1, s32 arg2);
+void func_87E14F98(s32 arg0);
+void func_87E154E4(s32 arg0);
+void func_87E15E18(f32 *arg0, f32 *arg1, s32 *arg2, s32 arg3);
+void func_87E1614C(f32 *arg0, f32 *arg1, s32 *arg2, s32 arg3, s32 *arg4, s32 arg5);
+void func_87E177E0(void);
+void func_87E17DAC(u8 *arg0, s32 arg1);
+void func_87E17F14(s32 arg0);
+s32 func_87E181D0(u8 *arg0);
+s32 func_87E18ECC(void *arg0);
+void func_87E1918C(s32 arg0);
+
+
+extern u8 D_87E1EBC0;
+extern u8 *D_87E1EBD8;
+
+/* Accessed through D_87E1EC88 in fragment minigame_select; fields are the offsets those accesses use. */
+typedef struct unk_D_87E1EC88 {
+    /* 0x00 */ s8 unk_00;
+    /* 0x01 */ u8 unk_01;
+    /* 0x02 */ s8 unk_02;
+    /* 0x03 */ u8 unk_03;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ void *unk_08;
+    /* 0x0C */ void *unk_0C;
+    /* 0x10 */ char unk_10[0x1AD];
+    /* 0x1BD */ u8 unk_1BD;
+} unk_D_87E1EC88;
+extern u8 *D_87E1EC88; // PORT: untyped (was unk_D_87E1EC88 *): the block is allocated and read at N64 offsets
+
+/* Accessed through D_87E1BA20 in fragment minigame_select; fields are the offsets those accesses use. */
+typedef struct unk_D_87E1BA20 {
+    /* 0x00 */ void *unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ void *unk_20;
+    /* 0x24 */ s32 unk_24;
+    /* 0x28 */ char unk_28[0x275C];
+    /* 0x2784 */ s32 unk_2784;
+    /* 0x2788 */ char unk_2788[0x67C];
+    /* 0x2E04 */ s32 unk_2E04;
+    /* 0x2E08 */ char unk_2E08[0x30C];
+    /* 0x3114 */ s32 unk_3114;
+} unk_D_87E1BA20;
+extern u8 *D_87E1BA20; // PORT: untyped (was unk_D_87E1BA20 *): the block is allocated and read at N64 offsets
+
+/* Accessed through D_87E1EB78 in fragment minigame_select; fields are the offsets those accesses use. */
+typedef struct unk_D_87E1EB78 {
+    /* 0x00 */ char unk_00[0x4];
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ char unk_08[0x1FC];
+    /* 0x204 */ void *unk_204;
+} unk_D_87E1EB78;
+extern u8 *D_87E1EB78; // PORT: untyped (was unk_D_87E1EB78 *): the block is allocated and read at N64 offsets
+
+/* Accessed through D_87E1EB80 in fragment minigame_select; fields are the offsets those accesses use. */
+typedef struct unk_D_87E1EB80 {
+    /* 0x00 */ char unk_00[0x4];
+    /* 0x04 */ s32 unk_04;
+} unk_D_87E1EB80;
+extern unk_D_87E1EB80 *D_87E1EB80;
+
+/* Accessed through D_87E1EB50 in fragment minigame_select; fields are the offsets those accesses use. */
+typedef struct unk_D_87E1EB50 {
+    /* 0x00 */ char unk_00[0x4];
+    /* 0x04 */ s32 unk_04;
+} unk_D_87E1EB50;
+extern unk_D_87E1EB50 *D_87E1EB50;
+
+/* Accessed through D_87E1EBB8 in fragment minigame_select; fields are the offsets those accesses use. */
+typedef struct unk_D_87E1EBB8 {
+    /* 0x00 */ char unk_00[0x2C4];
+    /* 0x2C4 */ void *unk_2C4;
+    /* 0x2C8 */ char unk_2C8[0x644];
+    /* 0x90C */ s32 unk_90C;
+    /* 0x910 */ char unk_910[0x28];
+    /* 0x938 */ s8 unk_938;
+} unk_D_87E1EBB8;
+extern u8 *D_87E1EBB8; // PORT: untyped (was unk_D_87E1EBB8 *): the block is allocated and read at N64 offsets
+
+/* Accessed through D_87E1EB90 in fragment minigame_select; fields are the offsets those accesses use. */
+typedef struct unk_D_87E1EB90 {
+    /* 0x00 */ char unk_00[0x4];
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ char unk_0C[0x14C];
+    /* 0x158 */ void *unk_158;
+    /* 0x15C */ char unk_15C[0x18];
+    /* 0x174 */ s32 unk_174;
+} unk_D_87E1EB90;
+extern u8 *D_87E1EB90; // PORT: untyped (was unk_D_87E1EB90 *): the block is allocated and read at N64 offsets
+
 #endif // _FRAGMENT63_H_

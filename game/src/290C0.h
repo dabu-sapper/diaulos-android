@@ -20,8 +20,19 @@ typedef struct {
 
 typedef struct {
     unk_D_800D1B88 member;
-    u8 unk_2A[46];
+    /* 0x2A */ u8 unk_2A[8];
+    /* 0x32 */ u16 unk_32;
+    /* 0x34 */ u16 unk_34;
+    /* 0x36 */ u16 unk_36;
+    /* 0x38 */ u16 unk_38;
+    /* 0x3A */ u16 unk_3A;
+    /* 0x3C */ u8 unk_3C[28];
 } AudioRosterMember;
+
+typedef struct {
+    /* 0x00 */ u8 unk_00[8];
+    /* 0x08 */ u32 unk_08;
+} unk_D_800D2650;
 
 typedef struct {
     u8 unk_00[24];
@@ -46,5 +57,14 @@ void func_80030420(u8 arg0, s32 arg1, u32 arg2, u32 arg3);
 void func_80030AD4(u8 arg0, u32 arg1, u32 arg2);
 void func_8003121C(u8 arg0, u32 arg1, u32 arg2);
 s32 Party_CountLivingGroupMembers(u8 *party);
+
+
+void func_8002A7E8(s32 arg0);
+void func_8002AAFC(s32 arg0);
+void func_8002B43C(void);
+void func_8002B47C(s32 arg0, s32 arg1);
+void func_8002C2A0(unsigned short arg0);
+void Audio_UpdateCommandQueue(void);
+void func_80031844(s32 arg0, s32 arg1);
 
 #endif // _290C0_H_

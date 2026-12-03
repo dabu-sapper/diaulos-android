@@ -73,6 +73,7 @@ s32 func_84134A10(u16 arg0, s16 *arg1, u16 *arg2) {
 }
 
 #include "color_adjustment.h"
+#include "controller.h"
 
 
 /* The prefix used here; the full snapshot occupies 640 bytes. */
@@ -124,17 +125,14 @@ void BattleSnapshot_InitializeHeader(u8 *data, u8 arg1, u8 command) {
 
 extern void BattleSnapshot_InitializeHeader(u8 *, u8, u8);
 extern void BattleSnapshot_SetPartyMember(u8 *, u8, u8);
-extern u8 D_84195280[];
 void func_84134CBC(u8 arg0, u8 arg1) {
     BattleSnapshot_InitializeHeader(&D_84195280[D_84195280[0x4D81] * 0x280], arg0, arg1);
 }
 
-extern u8 D_84195280[];
 s32 func_84134D04(void) {
     return *(u16 *)(&D_84195280[D_84195280[0x4D81] * 0x280 + 4]);
 }
 
-extern u8 D_84195280[];
 void func_84134D28(u8 arg0, u8 arg1) {
     s32 idx = D_84195280[0x4D81] - 1;
     if (idx < 0) {
@@ -162,7 +160,6 @@ void func_84134E00(u8 arg0) {
     D_84195280[D_84195280[0x4D81] * 0x280 + 9] |= arg0;
 }
 
-extern u8 D_84195280[];
 void func_84134E30(s32 arg0) {
     s32 *home;
     home = &arg0;
@@ -225,7 +222,6 @@ void func_84135034(u8 arg0, u8 arg1) {
     ptr[3] = arg1;
 }
 
-extern u8 D_84195280[];
 void func_84135068(u8 arg0, u8 arg1) {
     s32 idx = D_84195280[0x4D81] - 1;
     if (idx < 0) {
@@ -280,7 +276,6 @@ void func_8413523C(u8 arg0, u8 arg1) {
 }
 
 extern void BattleSnapshot_SetPartyMember(u8 *, u8, u8);
-extern u8 D_84195280[];
 void func_84135284(u8 arg0, u8 arg1) {
     s32 idx = D_84195280[0x4D81] - 1;
     if (idx < 0) {
@@ -289,7 +284,6 @@ void func_84135284(u8 arg0, u8 arg1) {
     BattleSnapshot_SetPartyMember(D_84195280 + idx * 0x280, arg0, arg1);
 }
 
-extern u8 D_84195280[];
 extern void func_841351EC(void *, u8);
 void func_841352DC(u8 arg0) {
     s32 idx = D_84195280[0x4D81] - 1;
@@ -336,7 +330,6 @@ s32 func_8413573C(void) {
     return 1;
 }
 
-extern u8 D_84195280[];
 s32 func_84135778(void) {
     if ((u8)D_8419A005 != 0) {
         return 1;
@@ -356,7 +349,6 @@ s32 func_84135778(void) {
     return 1;
 }
 
-extern u8 D_8419A006;
 void func_84135808(u8 *arg0) { if (arg0[2] != 0) { switch (*(u16 *)(arg0 + 4)) { case 0x21: case 0x23: case 0x24: case 0x29: case 0x2A: case 0x2B: case 0x2D: case 0x2E: case 0x2F: D_8419A006 = 0; break; } } }
 
 extern void StageFade_StartFromTransparent(u8);
@@ -474,7 +466,6 @@ void func_84135BDC(void *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) {
     *(u16 *)&s0[0x86] = arg3;
 }
 
-extern u8 D_84195280[];
 extern void func_84135BDC(void *, u8, s16, u16, u16);
 void func_84135C78(u8 arg0, s16 arg1, u16 arg2, u16 arg3) {
     func_84135BDC(&D_84195280[D_84195280[0x4D81] * 0x280], arg0, arg1, arg2, arg3);
@@ -589,7 +580,6 @@ s32 func_84136014(void *arg0, u8 arg1, s16 arg2, u16 arg3, s32 arg4, s32 arg5) {
     return result;
 }
 
-extern u8 D_84195280[];
 extern s32 func_84136014(void *, u8, s16, u16, s32, s32);
 s32 func_841360C0(u8 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4) {
     return func_84136014(&D_84195280[D_84195280[0x4D81] * 0x280], arg0, arg1, arg2, arg3, arg4);
@@ -709,7 +699,6 @@ void func_841365F4(u8 *arg0, u8 arg1, s16 arg2) {
 
 
 extern void func_841365F4(u8 *, u8, s16);
-extern u8 D_84195280[];
 void func_84136678(u8 arg0, s16 arg1) {
     func_841365F4(&D_84195280[D_84195280[0x4D81] * 0x280], arg0, arg1);
 }
@@ -784,7 +773,6 @@ void BattleSnapshot_SetSideChange(void *arg0, u8 arg1, s16 arg2, s16 arg3, u8 ar
     }
 }
 
-extern u8 D_84195280[];
 extern void BattleSnapshot_SetSideChange(void *, u8, s16, s16, u8);
 void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3) {
     BattleSnapshot_SetSideChange(&D_84195280[D_84195280[0x4D81] * 0x280], arg0, arg1, arg2, arg3);
@@ -808,13 +796,11 @@ void func_84136B60(void *arg0, u8 arg1, s16 arg2, u16 arg3) {
     *(u16 *)(ptr + 0x5E) = 1;
 }
 
-extern u8 D_84195280[];
 extern void func_84136B60(void *, u8, s16, u16);
 void func_84136B9C(u8 arg0, s16 arg1, u16 arg2) {
     func_84136B60(&D_84195280[D_84195280[0x4D81] * 0x280], arg0, arg1, arg2);
 }
 
-extern u8 D_84195280[];
 extern void func_84136B60(void *, u8, s16, u16);
 void func_84136BEC(u8 arg0, u16 arg1, u16 arg2) {
     s32 idx = D_84195280[0x4D81] - 1;
@@ -838,7 +824,6 @@ void func_84136C48(u8 arg0, u8 arg1, s32 arg2, u16 arg3) {
     }
 }
 
-extern u8 D_84195280[];
 void BattleRecord_AdvanceWriteSlot(void) {
     D_84195280[19841] += 1;
     if (D_84195280[19841] >= 30) {
@@ -873,8 +858,6 @@ void func_84136D84(void) {
     } while (index < 4);
 }
 
-extern u8 D_84199D81;
-extern u8 D_84195218[];
 
 
 extern struct unk_D_84195248 D_84195248[2];
@@ -1044,7 +1027,6 @@ s32 func_8413771C(void) {
     return result;
 }
 
-extern u8 D_84199D81;
 void BattleSnapshot_UpdateDisplay(void) {
     if (D_84199D81 & 1) {
         if (D_84199F72 == -1)
@@ -1088,7 +1070,6 @@ void BattleSnapshot_UpdateDisplay(void) {
     func_84137648();
 }
 
-extern u8 D_84195218[];
 void BattleSnapshot_ApplySideChanges(u8 *arg0) {
     struct Change { u16 unk00, value, maximum, status, dvs, active; f32 delta; void *name; u8 unk14, unk15, kind, unk17; };
     struct State { void *name; f32 value; u16 maximum, status, dvs; u8 unk0E, species; u8 unk10[8]; };
@@ -1136,7 +1117,6 @@ void BattleSnapshot_ApplySideChanges(u8 *arg0) {
     *(u16 *)(arg0 + 6) = 0;
 }
 
-extern u8 D_84195280[];
 void func_84137BD4(void) {
     u8 *destination = D_84199D80;
     while (D_84195280[0x4D81] != D_84195280[0x4D80]) {
@@ -1280,7 +1260,6 @@ void func_84138364(u8 arg0) {
     func_84147228(1, arg0, 0, 4, 4);
 }
 
-extern struct unk_D_8419A008 D_8419A008[];
 extern s32 D_84186170;
 extern void func_8002B47C(u16, u16);
 extern void func_8002AAFC(s32);
@@ -1306,7 +1285,6 @@ void func_841383B4(u8 arg0, u8 arg1, u8 arg2) {
     func_84134968();
 }
 
-extern u8 D_84195218[];
 void func_84138530(u8 arg0, u8 *arg1) { struct Record { void *ptr; f32 value; u16 field8; u16 fieldA; u16 fieldC; u8 fieldE; u8 fieldF; u8 pad[8]; }; struct Record *record = (struct Record *)D_84195218 + arg0; record->ptr = arg1 + 0x34; record->value = *(u16 *)(arg1 + 0x26); record->field8 = *(u16 *)(arg1 + 0x28); record->fieldA = arg1[0x24]; record->fieldC = *(u16 *)(arg1 + 0x16); record->fieldF = arg1[0]; record->fieldE = arg1[0x1D]; }
 
 void func_841385A8(u8 arg0, u8 arg1) {
@@ -2447,7 +2425,6 @@ void func_8413C6AC(u8 arg0, u16 arg1) {
 }
 
 extern void GfxImage_FillCurrent(s32 *, s32);
-extern u8 D_800D0510;
 void func_8413C7C0(void) {
     GfxImage_FillCurrent(&D_800D0510, 1);
     if ((*(u8 *)((u8 *)(D_84195280) + (0x4B02))) != 0) {
@@ -2461,7 +2438,6 @@ void func_8413C7C0(void) {
 }
 
 extern s32 D_84186150, D_84186154, D_84186158;
-extern struct unk_D_8419A008 D_8419A008[];
 extern void func_84148650(u8);
 extern s32 func_80001FF0(void);
 extern struct unk_D_84195248 D_84195248[2];
@@ -2637,7 +2613,6 @@ u8 func_8413D26C(u8 arg0, u8 arg1) {
     return (&D_84195248[arg0].input0)[arg1] /* PORT: N64 alias of D_84195248 */;
 }
 
-extern u8 D_84195218[];
 u8 *func_8413D29C(u8 arg0) {
     return D_84195218 + arg0 * 24;
 }
@@ -2648,7 +2623,7 @@ void func_8413D2C0(u8 arg0, s32 arg1) {
 
 extern void func_8413C6AC(u8, u16);
 void func_8413D2E4(u8 arg0) {
-    (*(u8 *)((u8 *) D_841951F0 + 0x9C6)) = arg0;
+    (*(u8 *)((u8 *)D_841951F0 + 0x9C6)) = arg0;
     if ((*(u16 *)((u8 *) D_84195200[0] + 0x26)) != 0 ||
         (*(u16 *)((u8 *) D_84195200[1] + 0x26)) != 0) {
         func_8413C6AC(arg0, 0x67);
@@ -2689,7 +2664,7 @@ M2C_UNK func_8413CE84();                            /* extern */
 M2C_UNK func_84145BA0(u8);                          /* extern */
 M2C_UNK func_8414605C();                            /* extern */
 M2C_UNK func_841482BC();                            /* extern */
-extern u8 *D_80087200;
+
 extern s32 D_84186150;
 extern s32 D_84186174;
 
@@ -2851,7 +2826,7 @@ void Battle_LoadPlayerDeck(u8 arg0) {
     func_80062304(handle);
 }
 
-extern u8 D_800CE060[];
+
 void Battle_InitializeSideDisplayStates(void) {
     s32 i;
     u8 side;
@@ -2892,6 +2867,8 @@ void Battle_InitializeSideDisplayStates(void) {
 }
 
 #include "color_adjustment.h"
+#include "3280.h"
+#include "fragments/demo_battle_driver/fragment86.h"
 void BattleSnapshot_InitializeBuffer(void) {
     s32 i;
 
@@ -2910,8 +2887,6 @@ void BattleSnapshot_InitializeBuffer(void) {
 }
 
 extern struct unk_D_84195248 D_84195248[2];
-extern struct unk_D_8419A008 D_8419A008[];
-extern void Teams_GenerateLevel100_fragment86(u8 *, u32);
 extern s32 func_8005D8C0(void);
 extern void Battle_LoadPlayerDeck(u8);
 extern void BattleParty_InitializeFallbackTeam(u8);

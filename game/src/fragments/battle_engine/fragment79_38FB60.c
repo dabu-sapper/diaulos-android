@@ -181,7 +181,7 @@ void BattleAnim_InitActorFromActionFlags(ActivePokemon *arg0) {
 }
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_8411EF08(ActivePokemon *arg0);
+// PORT: func_8411EF08 is declared by the port (merge)
 extern void func_8410B578(f32 arg0);
 extern u8 *D_84193DD0;
 void func_84120960(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) { // PORT: typed camera / context (were void *)
@@ -203,7 +203,7 @@ void func_84120960(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) { // PORT: 
 }
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_8411EF08(ActivePokemon *arg0);
+// PORT: func_8411EF08 is declared by the port (merge)
 extern ActivePokemon *func_8411E164(ActivePokemon *arg0);
 extern void func_8410B578(f32 arg0);
 void func_84120A50(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) { // PORT: typed camera / context (were void *)
@@ -216,7 +216,7 @@ void func_84120A50(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) { // PORT: 
 }
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_8411EF08(ActivePokemon *arg0);
+// PORT: func_8411EF08 is declared by the port (merge)
 extern void func_8410B578(f32 arg0);
 extern u8 *D_84193DD0;
 void func_84120AC4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) { // PORT: typed camera / context (were void *)
@@ -251,7 +251,7 @@ void func_84120BB4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_8411EFE4(ActivePokemon *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
-extern void func_8411EF2C(ActivePokemon *);
+extern void func_8411EF2C(ActivePokemon *arg0); // PORT: as defined in src/fragments/battle_engine/fragment79_38D510.c
 extern void func_8410B578(f32 arg0);
 void func_84120C20(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) { // PORT: typed camera / context (were void *)
     (arg1->unk_7EA) = 0;
@@ -264,7 +264,7 @@ void func_84120C20(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) { // PORT: 
 }
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_8411EF08(ActivePokemon *arg0);
+// PORT: func_8411EF08 is declared by the port (merge)
 extern ActivePokemon *func_8411E164(ActivePokemon *arg0);
 extern void func_841125F4(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
 extern void func_8410B578(f32 arg0);
@@ -281,7 +281,7 @@ void func_84120CA4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) { // PORT: 
 }
 
 extern void func_8411EFE4(ActivePokemon *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
-extern void func_8411EF08(ActivePokemon *);
+// PORT: func_8411EF08 is declared by the port (merge)
 extern ActivePokemon *func_8411E164(ActivePokemon *);
 extern void func_841125F4(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
@@ -314,12 +314,12 @@ void func_84120D34(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1)
 extern void func_8411EFE4(ActivePokemon *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 ActivePokemon *func_8411E164(ActivePokemon *arg0);
 void func_8411EE74(ActivePokemon *arg0);
-void func_8411EF08(ActivePokemon *arg0);
+// PORT: func_8411EF08 is declared by the port (merge)
 void func_8410B578(f32 arg0);
 void func_8411EF2C(ActivePokemon *arg0);
 ActivePokemon *func_8411E164(ActivePokemon *arg0);
 void func_8411EE74(ActivePokemon *arg0);
-void func_8411EF08(ActivePokemon *arg0);
+// PORT: func_8411EF08 is declared by the port (merge)
 void func_8410B578(f32 arg0);
 void func_84120E14(ActivePokemon *arg0) {
     (arg0->unk_7EA) = 0;
@@ -421,7 +421,7 @@ void func_84121260(ActivePokemon *arg0) {
 }
 
 extern s32 func_8411E1D4(ActivePokemon *);
-extern s32 func_841211CC(ActivePokemon *, s16, s16);
+extern s32 func_841211CC(ActivePokemon *arg0, s16 arg1, s16 arg2); // PORT: as defined in src/fragments/battle_engine/fragment79_38FB60.c
 void BattleAnim_UpdateStagedTurn(ActivePokemon *arg0) {
     f32 remaining;
     f32 fraction;
@@ -479,7 +479,7 @@ void func_8412142C(ActivePokemon *arg0) {
 }
 /* mkdraft:func_841214C0 begin */
 extern s32 func_8411E1D4(ActivePokemon *);
-extern s32 func_841211CC(ActivePokemon *, s16, s16);
+extern s32 func_841211CC(ActivePokemon *arg0, s16 arg1, s16 arg2); // PORT: as defined in src/fragments/battle_engine/fragment79_38FB60.c
 extern void func_841204BC(ActivePokemon *, s32, s32, s32, f32);
 extern void func_841203B4(f32 *, f32, f32);
 
@@ -535,7 +535,7 @@ void func_84121708(ActivePokemon *arg0) {
     arg0->unk_604 = arg0->displayObject.unk_01E.y;
 }
 
-s32 func_841211CC(ActivePokemon *, s16, s16);
+s32 func_841211CC(ActivePokemon *arg0, s16 arg1, s16 arg2); // PORT: as defined in src/fragments/battle_engine/fragment79_38FB60.c
 void func_84121724(ActivePokemon *arg0) {
     extern s32 func_8411E1D4(ActivePokemon *);
     if ((arg0->unk_623) == 0) {
@@ -558,7 +558,7 @@ void func_841217C8(ActivePokemon *arg0) {
     arg0->unk_604 = arg0->displayObject.unk_01E.y;
 }
 
-extern s32 func_841211CC(ActivePokemon *, s16, s16);
+extern s32 func_841211CC(ActivePokemon *arg0, s16 arg1, s16 arg2); // PORT: as defined in src/fragments/battle_engine/fragment79_38FB60.c
 void func_841217E4(ActivePokemon *arg0) {
     extern s32 func_8411E1D4(ActivePokemon *);
     extern f32 func_8411E1B4(ActivePokemon *);
@@ -588,7 +588,7 @@ extern Vec3f D_84183CAC;
 extern Vec3f D_84183D3C;
 extern f32 D_80087E50[];
 extern void func_8411EFE4(ActivePokemon *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
-extern void func_84120F5C(ActivePokemon *, s16);
+extern void func_84120F5C(ActivePokemon *arg0, s16 step); // PORT: as defined in src/fragments/battle_engine/fragment79_38FB60.c
 extern void BattleAnim_Vec3fSetPolarXZ(void *arg0, f32 arg1, s16 arg2);
 extern void func_841203B4(f32 *arg0, f32 arg1, f32 arg2);
 void BattleAnim_UpdateWideOscillation(ActivePokemon *arg0) {
@@ -1192,7 +1192,7 @@ void func_841239E8(ActivePokemon *arg0)
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void BattleAnim_InitSwayOffset(ActivePokemon *, f32, s16);
 extern void func_8411EFE4(ActivePokemon *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
-extern void func_8411EF2C(ActivePokemon *);
+extern void func_8411EF2C(ActivePokemon *arg0); // PORT: as defined in src/fragments/battle_engine/fragment79_38D510.c
 extern void func_8410B578(f32 arg0);
 extern void func_8411FEE8(u16);
 extern void func_841125F4(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c

@@ -1,4 +1,6 @@
 #include "global.h"
+#include "controller.h" // PORT: D_800CE060 (was a local u8[])
+#include "geo.h" // PORT: the render globals
 #include "fragment59.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
@@ -95,40 +97,35 @@ s32 GeoCallback_InitCamera(s32 arg0, void *arg1) {
 /* mkdraft:GeoCallback_InitCamera end */
 
 extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
-extern s32 D_80094908;
-s32 func_869000D0(s32 arg0, void *arg1) {
+s32 func_869000D0(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 x;
     s16 y;
     s16 z;
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &x, &y, &z);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(y + 0x2000);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(z - 0x2000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
+        arg1->pitch = (s16)(y + 0x2000);
+        arg1->yaw = (s16)(z - 0x2000);
     }
     return 0;
 }
 
 extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
-extern s32 D_80094908;
-s32 func_86900138(s32 arg0, void *arg1) {
+s32 func_86900138(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 x;
     s16 y;
     s16 z;
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &x, &y, &z);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(-0x2000 - y);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(z + 0x6000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
+        arg1->pitch = (s16)(-0x2000 - y);
+        arg1->yaw = (s16)(z + 0x6000);
     }
     return 0;
 }
 void func_86900138_padding(void) {}
 
 /* mkdraft:func_869001AC begin */
-extern u8 D_8691A2A0[];
-extern s32 D_8691AB68[4];
-extern u8 *D_8691AD58;
 extern void func_819006A0(void *);
 extern void func_87F02684(void *);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
@@ -187,9 +184,6 @@ void func_869001AC(void) {
 }
 /* mkdraft:func_869001AC end */
 
-extern s32 D_8690E120;
-extern u8 *D_8691AD58;
-extern s32 D_8690E11C;
 extern s32 func_87F08208(void *);
 extern void ModelAnim_SetAnimation(void *, s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
@@ -232,8 +226,6 @@ void func_869004A4(void) {
 }
 
 extern void func_81900164(s32, f32, f32, f32, s32);
-extern u8 D_8691A2A0[];
-extern s32 D_8691AB68[];
 extern u16 D_80094904;
 
 
@@ -302,6 +294,8 @@ s32 func_86900698(s32 arg0, u8 *arg1) {
 }
 
 #include "color_adjustment.h"
+#include "3FBE0.h"
+#include "44E70.h"
 extern s32 func_80001FF0(void);
 extern void func_87F0C650(u8 *);
 extern void func_87F0C694(u8 *, s32);
@@ -319,7 +313,6 @@ extern s32 PokeIcon_InitResourceArchives();
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 extern void *func_800437B4(void *, s32, s32, s32); // PORT: void * where the definition takes a pointer
 extern u8 *func_8004BA70(s32 arg0);// PORT: as defined in game/src/4C2E0.c
-extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_87F024CC(void);
 extern void func_87F01870(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_3235A0.c
 extern void func_87F01F34(s32);
@@ -355,13 +348,12 @@ extern void fragment64_main(s32);
 extern void func_87F00688(void);
 extern void func_800225C4(s32);
 extern s32 func_869004AC(s32, u8 *);
-extern s32 func_86900698(s32, u8 *);
+extern s32 func_86900698(s32 arg0, u8 *arg1); // PORT: as defined in src/fragments/cleffa_game/fragment59_code.c
 extern void *D_8690E124[];
 extern void *D_8690E19C[];
 extern s32 D_8691A438[];
 extern UnkE438 D_8690E438[];
 // FAKE: D_8690E438[17]'s fields as scalars, so retail's separate luis come out.
-extern s32 D_8691A424;
 extern u8 D_87F15B70[];
 extern SkelF9 D_8690F9A0;
 extern SkelF9 D_8690F9C0;
@@ -648,13 +640,9 @@ extern void func_87F07FE8(u8 *);
 extern void func_87F022F0(void);
 extern void func_87F0A5BC(u8 *);
 extern void func_81900214(s32);
-extern s32 D_8691A424;
 extern void func_87F01D44(void);
 extern void func_87F0C88C(u8 *);
 extern void func_80008648(void);
-extern s32 D_8690E11C;
-extern s32 D_8690E120;
-extern u8 * D_8691AD58;
 void func_86901414(void) {
     func_80043E70(D_8690F9E0, 1);
     BgStage_DrawFrame();
@@ -711,7 +699,6 @@ void func_86901414(void) {
     func_80008648();
 }
 
-extern u8 *D_8691AD58;
 extern void StageContext_SetClearColor(s32);
 extern s32 StageFade_StartFromTransparent(s32);
 void func_869015F0(s32 arg0) {
@@ -725,7 +712,6 @@ void func_869015F0(s32 arg0) {
 extern void func_80027A28(s32, u8);
 extern void Audio_PlayDefaultSound(s32);
 extern void func_87F0277C(u8 *);
-extern u8 D_800CE060[];
 extern s16 MathUtil_Atan2s(f32 y, f32 x);
 
 #define A2A0(off) (*(s32 *)(D_8691A2A0 + (off)))
@@ -759,7 +745,7 @@ void func_86901640(void) {
         ((s32 *)D_8691A2A0)[i]++;
     }
     for (i = 0; i < 4; i++) {
-        if ((*(u16 *)(D_800CE060 + i * 40 + 8) & 0x8000) && ((s32 *)(D_8691A2A0 + 0x10))[i] < 99) {
+        if ((*(u16 *)(((u8 *)D_800CE060) + i * 40 + 8) & 0x8000) && ((s32 *)(D_8691A2A0 + 0x10))[i] < 99) {
             ModelAnim_SetEventFrame(D_86919D00 + i * 0x168, *(s16 *)(D_8690EBA0 + i * 8 + 6));
             func_8003EF60(D_86919D00 + i * 0x168);
             ((s32 *)D_8691A2A0)[i] = 0;
@@ -1051,10 +1037,8 @@ void func_869020CC(void) {
 }
 
 /* mkdraft:func_86902134 begin */
-extern u8 *D_8691AD58;
 extern u8 D_8691AD60[];
-extern u8 D_800CE060[];
-extern u8 D_800CE100[];
+// PORT: D_800CE100 is declared in a header
 extern s32 D_1000000;
 extern u8 D_446E30[];
 extern u8 D_447D00[];
@@ -1072,7 +1056,6 @@ extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/src/4CC20.c
 extern void func_80047588(s32, s32);
 extern void Asset_LoadToSegment(s32, void *, void *, s32);
-extern void func_80006148(void *);
 // PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
 extern void func_80006158(void);
@@ -1152,11 +1135,11 @@ s32 func_86902134(s32 arg0, s32 arg1) {
     }
     func_80047588(D_8690F9F0 | 0x29 | D_8690FA40 | flags, 0);
     Asset_LoadToSegment((u32)((s32)&D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
-    var_s0 = D_800CE060;
+    var_s0 = (u8 *)D_800CE060; // PORT: host ControllerState stride, stop at the array end (D_800CE100 is not adjacent on the host)
     do {
-        func_80006148(var_s0);
-        var_s0 += 0x28;
-    } while (var_s0 != D_800CE100);
+        func_80006148((ControllerState *)var_s0);
+        var_s0 += sizeof(ControllerState);
+    } while (var_s0 != (u8 *)&D_800CE060[4]);
     func_8690073C();
     func_80008514(stage);
     func_869020CC();
@@ -1172,7 +1155,6 @@ s32 func_86902134(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_86902134 end */
 
-extern u8 D_8691A2A0[];
 
 // Sets D_8691A768 to a random amount chosen by the word at D_8691A2A0 + 0x48,
 // scaled by a factor chosen by the word at D_8691A2A0 + 0x78.
@@ -2268,8 +2250,6 @@ void func_869054D4(void) {
 
 /* mkdraft:func_86905630 begin */
 extern f32 D_80088E50[];
-extern u8 *D_8691AD58;
-extern u8 D_8691A2A0[];
 extern void func_80021ED8(s32);
 
 
@@ -2902,14 +2882,14 @@ extern void func_8690C7F0(s32);
 
 // PORT: func_8004D19C is declared in port_types.h
 
-extern u8 D_80094E78[], D_80094F50[];
+// PORT: D_80094E78 is declared in a header
 
 extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 
 
 extern void func_87F0A6C8(void *, s32, s32 *, s32 *); // PORT: void * where the definition takes a pointer
 
-extern u8 D_80094F50[];
+// PORT: D_80094F50 is declared in a header
 
 extern s32 func_87F0A688(void *, s32, s32); // PORT: void * where the definition takes a pointer
 
@@ -3680,7 +3660,6 @@ void func_8690941C(void) {
     }
 }
 
-extern u8 D_8691A2A0[];
 extern void func_87F0A6C8(void *, s32, s32 *, s32 *); // PORT: void * where the definition takes a pointer
 extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 void func_86909EAC(void) {
@@ -3973,7 +3952,6 @@ void func_8690AA64(void) {
 
 extern void *D_87F119DC;
 extern s32 D_87F119D8;
-extern u8 D_8691A2A0[];
 extern void func_87F026E8(void *, void *, u8 *, s32); // PORT: void * where the definition takes a pointer
 
 
@@ -4164,7 +4142,6 @@ void func_8690AD3C(s32 arg0)
 
 /* mkdraft:func_8690B2A8 begin */
 extern Gfx *D_800D0510;
-extern u8 *D_8009491C;
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *arg0);// PORT: as defined in game/src/4CC20.c
 extern void GeoRender_ApplyMaterialState(void);
@@ -4273,7 +4250,6 @@ void func_8690B848(void) {
     }
 }
 
-extern s32 D_8691AB68[4];
 extern void func_87F0C930(void *);
 extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
 void func_8690B89C(void) {
@@ -4312,7 +4288,7 @@ case 1: if ((*(u8 **)(D_8691AD58 + 12))[0x2180] != 4 && ((*(u8 **)(D_8691AD58 + 
 case 2: if ((*(u8 **)(D_8691AD58 + 12))[0x2180] != 4 && ((*(u8 **)(D_8691AD58 + 12))[0x2182] & 4)) continue; break;
 case 3: if ((*(u8 **)(D_8691AD58 + 12))[0x2180] != 4 && ((*(u8 **)(D_8691AD58 + 12))[0x2182] & 8)) continue; break;
 }
-controller = D_800CE060 + i * 40;
+controller = ((u8 *)D_800CE060) + i * 40;
 *(u16 *)(controller + 8) &= ~0x8000;
 if (D_8690F998) { a = 21; b = 18; c = 15; d = 12; }
 else { a = 25; b = 21; c = 18; d = 14; }
@@ -4427,7 +4403,6 @@ if ((D_8691A448.unk_334[i] - current) != 0) {
 } } }
 
 /* mkdraft:func_8690C20C begin */
-extern u8 *D_8691AD58;
 extern s32 D_8691A2C8[];
 
 
@@ -4649,10 +4624,9 @@ void func_8690C6C4(s32 arg0) {
 }
 
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 extern s32 func_8004410C(void *, s32); // PORT: void * where the definition takes a pointer
-extern void Gfx_DrawTextureRgba16(s16, s16, s16, s16, u8 *, s16, s32);
 
 void func_8690C7F0(s32 arg0) {
     switch (arg0) {
@@ -5017,7 +4991,7 @@ end:
 }
 
 /* mkdraft:func_8690DC88 begin */
-extern s32 D_80087E50;
+// PORT: D_80087E50 is declared in a header
 extern void *D_87F119DC;
 
 

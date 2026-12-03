@@ -187,7 +187,7 @@ void func_82300368(void) {
 }
 
 
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 
 extern Gfx *D_800D0510;
 
@@ -541,7 +541,7 @@ void func_82301140(s32 arg0, s32 arg1, s16 arg2) {
 
 extern s16 D_82305E68[];
 extern Gfx *D_800D0510;
-extern u8 D_80094E78[];
+// PORT: D_80094E78 is declared in a header
 extern f32 D_80088E50[];
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
@@ -656,7 +656,7 @@ s32 func_82301494(s32 value) {
 }
 
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 s32 func_823014EC(s32 arg0, u8 *arg1) {
     s32 slot;
     s32 index;
@@ -919,7 +919,7 @@ s32 func_82301B2C(s32 arg0, u8 *arg1) {
 
 /* mkdraft:func_82301C80 begin */
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 
 s32 func_82301C80(s32 arg0, u8 *arg1) {
     s32 height;
@@ -984,8 +984,8 @@ void func_82301DA0(s32 x, s32 y, s32 width, s32 height) {
 
 /* mkdraft:func_82301EF0 begin */
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094E78[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094E78 is declared in a header
 
 
 s32 func_82301EF0(s32 arg0, s16 *arg1) {
@@ -1104,7 +1104,7 @@ extern s32 func_82301EF0(s32, s16 *);
 extern s32 func_82301638(s32, u8 *);
 extern s32 func_823016B4(s32, u8 *);
 extern s32 func_82301814(s32, u8 *);
-extern void *D_82305EA8; // PORT: the chosen cup's rules record
+// PORT: D_82305EA8 is declared in a header
 extern s32 D_82305EAC;
 extern Color_RGB8 D_82305BA0;
 extern Color_RGB8 D_82305BA4;
@@ -1352,7 +1352,7 @@ extern void func_800226C0(s32 arg0);
 extern s32 func_8006A600(s32 arg0, s32 arg1, s32 arg2);
 /* PORT: func_800718B8 is declared in port_types.h */ // PORT: returns the rules record
 extern void *D_80087200;
-extern void *D_82305EA8; // PORT: a rules pointer
+// PORT: D_82305EA8 is declared in a header
 
 // Movement-table walk for one entry of D_82305A74 (0x24 bytes per entry). The four
 // direction bits of the button word at D_80087200+8 select one neighbour index each
@@ -1749,11 +1749,11 @@ extern void StageLoader_WaitForRetrace(void);
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern s32 func_82303A04(s32, s32);
-extern void *D_82305EA8; // PORT: a rules pointer
+// PORT: D_82305EA8 is declared in a header
 extern u8 D_1000000;
 extern u8 D_446E30;
 extern u8 D_447D00;
-extern u8 D_82C00000;
+// PORT: D_82C00000 is declared in a header
 extern u8 fragment83_ROM_START;
 extern u8 fragment84_ROM_START;
 

@@ -1,12 +1,14 @@
 #include "global.h"
 #include "fragment79.h"
+#include "23DA0.h"
+#include "36300.h"
 
 
 ActivePokemon *func_8411F750(s32 arg0) {
     if (arg0 == 0) {
         return D_84191208;
     }
-    return D_8419120C;
+    return D_8419120C; // PORT: a pointer (the decomp's (s32) cast truncates it on the host)
 }
 
 s32 func_8411F770(ActivePokemon *arg0) { if (arg0 == D_84191208) return 0; return 1; }
@@ -38,7 +40,7 @@ s32 func_8411F8C4(s32 arg0) { if ((*(u16 *)((u8 *)D_84193DD0 + (arg0 << 4) + 0xE
 
 extern void func_8410B104(void);
 extern void func_800238C4(void);
-extern ActivePokemon *func_8411F750(s32);
+// PORT: func_8411F750 is declared by the port (merge)
 extern void func_841125F4(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
 void func_8411F90C(s32 arg0, s32 arg1) {
     func_8410B104();
@@ -46,10 +48,10 @@ void func_8411F90C(s32 arg0, s32 arg1) {
     func_841125F4(func_8411F750(arg0), 0x1F);
 }
 
-extern s32 func_8003570C(void);
-extern void func_84111348(ActivePokemon *, s32);
+// PORT: func_8003570C is declared by the port (merge)
+extern void func_84111348(ActivePokemon *arg0, s32 arg1); // PORT: as defined in src/fragments/battle_engine/fragment79_380A00.c
 extern void func_841125F4(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
-extern ActivePokemon *func_8411F750(s32 arg0);
+// PORT: func_8411F750 is declared by the port (merge)
 extern void func_8411FEE8(u16 arg0);
 void func_8411F94C(s32 arg0, s32 arg1) { // PORT: side and value (were void *)
     u32 v0;
@@ -62,8 +64,8 @@ void func_8411F94C(s32 arg0, s32 arg1) { // PORT: side and value (were void *)
     func_84111348(func_8411F750(arg0), 0xA);
 }
 
-extern void func_84112564(ActivePokemon *);
-extern void func_84111348(ActivePokemon *, s32);
+extern void func_84112564(ActivePokemon *arg0); // PORT: as defined in src/fragments/battle_engine/fragment79_380A00.c
+extern void func_84111348(ActivePokemon *arg0, s32 arg1); // PORT: as defined in src/fragments/battle_engine/fragment79_380A00.c
 void func_8411F9D8(s32 arg0, s32 arg1) {
     func_8411FEE8(0x12C);
     func_841125F4(D_84191208, 0x1B);
@@ -175,7 +177,6 @@ void func_8411FEAC(u8 arg0, u16 arg1, u8 arg2) {
     D_84193DD0[8] = arg2;
 }
 
-extern u8 *D_84193DD0;
 void func_8411FEE8(u16 arg0) {
     *(u16 *)(D_84193DD0 + 6) = arg0;
 }

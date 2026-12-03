@@ -1,5 +1,10 @@
 #include "global.h"
 #include "fragment4.h"
+#include "47580.h"
+#include "4AC10.h"
+#include "7A50.h"
+#include "44E70.h"
+#include "audio_cue_dispatch.h"
 
 
 f64 func_818014C0(f64 arg0, f64 arg1) {
@@ -55,8 +60,6 @@ void func_81801794(void) {
 }
 
 extern Rect818017A8 D_81805FE0;
-extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
-extern Gfx * D_800D0510;
 void func_818017A8(void) {
     Gfx_SetScissorRect(&D_800D0510, D_81805930->x, D_81805930->y, D_81805930->w, D_81805930->h);
     D_81805FE0 = *D_81805930;
@@ -184,7 +187,6 @@ void func_81801CB8(u8 *arg0, u8 *arg1, u8 *arg2, f32 arg3) {
     func_8180194C(arg0 + 4, arg1 + 4, arg2 + 4, arg3);
 }
 
-extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
 void func_81801D04(u8 *arg0) {
     s32 x, y, w, h;
     s32 max_x, max_y;
@@ -229,7 +231,7 @@ void func_81801F1C(u8 *arg0, u8 *arg1, u8 *arg2) {
     *(s16 *)(arg0 + 6) = *(s16 *)(arg2 + 6) + *(s16 *)(arg1 + 6);
 }
 
-extern void func_8004C8C0(s32);
+extern s32 func_8004C8C0(u16 arg0); // PORT: as defined in src/4CC20.c
 void func_81801F60(u8 *arg0) {
     func_8004C8C0(*(s16 *)arg0);
 }
@@ -252,8 +254,6 @@ u8 *WidgetTexture_GetDescriptor(void *arg0) {
     return value;
 }
 
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 // PORT: func_8004D19C is declared in port_types.h
@@ -345,7 +345,6 @@ void WidgetTexture_SetWeightedColors(void *arg0, f32 weight) {
     gDPSetEnvColor(D_800D0510++, style[0], style[1], style[2], (f32)style[3] * weight);
 }
 
-extern void func_80049770(s32, s32, s32, s32, s32);
 extern void func_80049828(s32, s32, s32, s32, s32);
 void func_81802690(u8 *arg0, f32 arg1) {
     func_81802208(arg0, arg1);
@@ -425,8 +424,8 @@ s32 func_81802C14(u8 *arg0) {
 }
 
 extern s32 func_8004D1FC(u8 *);
-extern u8 D_80094D90[];
-extern u8 D_80094DB8[];
+// PORT: D_80094D90 is declared in a header
+// PORT: D_80094DB8 is declared in a header
 u8 *func_81802CA8(void *arg0, s32 arg1) { // PORT: arg0 is a WidgetTextureRef
     WidgetTextureRef *ref = arg0;
     u8 *value;
@@ -458,7 +457,7 @@ void func_81802DC8(u8 *arg0) {
     func_8004C8C0(*(s16 *)arg0);
 }
 
-extern void func_8004C8C0(s32);
+extern s32 func_8004C8C0(u16 arg0); // PORT: as defined in src/4CC20.c
 void func_81802DE8(u8 *arg0) { // PORT: walks WidgetTextureRecord (0x20 on the N64)
     WidgetTextureRecord *record = (WidgetTextureRecord *)arg0;
     while (record->archive >= 0) {
@@ -481,8 +480,6 @@ void func_81802E54(u8 *arg0) { // PORT: walks Fragment4TextRecordView (0x20 on t
 }
 
 extern void func_81800020(f32, f32, f32, f32, s32, s32, f32, f32);
-extern void Gfx_FillRectRgb(s16, s16, s16, s16, u8, u8, u8);
-extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
 void WidgetFrame_DrawNineSlice(WidgetFrameNineSlicePrefix *record, s32 x, s32 y, s32 width, s32 height) {
     WidgetFrameInsets *border;
     f32 scale_x;
@@ -542,8 +539,6 @@ void WidgetFrame_DrawNineSlice(WidgetFrameNineSlicePrefix *record, s32 x, s32 y,
     }
 }
 
-void func_8004989C(s32 arg0);
-void func_800496A4(s32 a0, s32 a1);
 void func_8180351C(void *arg0) {
     WidgetTextSettings *settings = arg0; // PORT: typed
     func_8004989C((s32)settings->unk_06);
@@ -551,7 +546,6 @@ void func_8180351C(void *arg0) {
 }
 
 extern void func_81802754(void *, void *, f32);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
 void WidgetText_DrawRecord(void *arg0, void *arg1, f32 weight, s32 variant) {
     Fragment4TextRecordView *record = arg0;
     u8 *text;
@@ -575,8 +569,6 @@ void WidgetText_DrawRecordList(u8 *record, void *origin, f32 weight, s32 variant
     }
 }
 
-extern void func_800498C4(void);
-extern void func_800499EC(void);
 void WidgetText_DrawRecordWithSetup(void *record, void *origin, f32 weight, s32 variant) {
     func_800498C4();
     WidgetText_DrawRecord(record, origin, weight, variant);
@@ -842,7 +834,6 @@ s32 func_81803D80(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 // When bit 29 of the flag word at offset 16 is set, entries whose bit in the
 // arg3 mask is set are skipped and a masked landing entry keeps arg2.
 extern s32 func_81803D80(void *, s32, s32, s32);
-extern void func_800226C0(s32);
 
 
 s32 func_81804088(void *arg0, void *arg1) {
@@ -921,8 +912,6 @@ s32 func_81804088(void *arg0, void *arg1) {
 /* mkdraft:func_81804088 end */
 
 /* mkdraft:func_818042E4 begin */
-extern s32 func_8004972C(s32, s32, s32, s32);
-extern void func_800498C4(void);
 
 
 // Draws a selection script's entries: the textures of every entry, then the texts, with the selected entry (when
@@ -974,8 +963,8 @@ void func_818042E4(void *arg0, u8 *arg1, void *arg2, f32 arg3, s32 arg4) {
 
 extern void Ui_DrawAnimatedTextureMarker(s16, s16);
 extern void func_8004AF18(s32, s32);
-extern void func_8004B314(s32, s32, s32, s32);
-extern void func_8004B2CC(s32, s32, s32, s32, u8, u8, u8, s32);
+extern void func_8004B314(s32 arg0, s32 arg1, s32 arg2, s32 arg3); // PORT: as defined in src/4AC10.c
+extern void func_8004B2CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6, s32 arg7); // PORT: as defined in src/4AC10.c
 void WidgetSelection_DrawMarker(void *arg0, void *origin, s32 selected, f32 weight, s32 active) {
     WidgetSelectionScript *script = arg0; // PORT: typed
     Rect818017A8 rect;

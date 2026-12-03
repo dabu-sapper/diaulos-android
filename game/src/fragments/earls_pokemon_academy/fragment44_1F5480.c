@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment44.h"
+#include "4CC20.h"
 
 
 // Resets two flag halfwords (bit 0 of +0x02 in *D_8AF2C638/*D_8AF2C63C) and the two RGBA colors at
@@ -134,7 +135,7 @@ void func_8AF073B4(void) {
 }
 
 /* mkdraft:func_8AF0769C begin */
-extern u8 *D_8AF263C0;
+
 extern void func_8AC007FC(void);
 extern void func_8AC06A94(void *, void *, void *, void *);
 extern void func_8AF00130(s32);

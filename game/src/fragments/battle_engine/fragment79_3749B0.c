@@ -5,7 +5,7 @@
 /* mkdraft:func_84105120 begin */
 extern s32 D_84190188;
 extern s32 D_841901A8;
-extern s32 D_84190218;
+// PORT: D_84190218 is declared in a header
 
 // as1 orders the independent instructions of one block by the .loc line of the
 // statement each came from, and statements on equal lines keep ugen order. ugen
@@ -213,14 +213,13 @@ void func_841055D8(S1_unk_D_86002F34_00C *arg0) { // PORT: a camera node (was u8
     func_84107B68();
     func_841029DC();
     func_841092B8(arg0);
-    func_84105CE8();
+// PORT: D_80094908 is declared in a header
 }
 
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void func_84103394(void *);
 extern void func_84103478(void *);
 extern void func_8410933C(void *);
-extern u8 *D_80094908;
 extern Gfx *D_800D0510;
 extern unk_D_84190074 *D_84190074; // PORT: a pointer (was s32)
 

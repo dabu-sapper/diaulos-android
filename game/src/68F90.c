@@ -1,5 +1,11 @@
 #include "global.h"
 #include "68F90.h"
+#include "3280.h"
+#include "65820.h"
+#include "26CC0.h"
+#include "35D60.h"
+#include "517E0.h"
+#include "615D0.h"
 
 
 void func_80068390(s32 arg0) {
@@ -42,10 +48,7 @@ void func_80068390(s32 arg0) {
     func_8006A400(var_a2);
 }
 extern void func_80055948(s32);
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern void Deck_WriteEntries(void *, s32, u8 *);
-extern void func_80062304(u8 *);
-extern void func_80055028(void);
+// PORT: Deck_WriteEntries is declared in 615D0.h
 s32 func_80068464(u8 *arg0) {
     u8 *temp_s0;
     u8 *temp_v0;
@@ -68,7 +71,7 @@ s32 func_80068464(u8 *arg0) {
     return result;
 }
 
-extern SceneConfig68F90 D_8009DF20;
+// PORT: D_8009DF20 is declared in a header
 extern void func_80068390(s32);
 extern s32 func_8006A2EC(void);
 extern void func_80026938(u16);
@@ -80,7 +83,6 @@ extern void *Fragment_Load(s32, void *, void *);
 // PORT: Fragment_LoadAndCall is declared in port_types.h
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern s32 Game_SetState(s32);
 extern u8 D_81600000[];
 extern u8 fragment11_ROM_START[];
 extern u8 fragment12_ROM_START[];
@@ -103,7 +105,7 @@ void func_800684F0(void) {
     SceneConfig68F90 config;
     s32 temp_v0_4;
 
-    config = D_8009DF20;
+    config = *(SceneConfig68F90 *)&D_8009DF20;
     mode = 0x10000;
     state = 7;
     main_pool_push_state(0x62747063);

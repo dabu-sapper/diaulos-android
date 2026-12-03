@@ -1,5 +1,10 @@
+#include "fragment64_shared.h"
 #include "global.h"
 #include "fragment51.h"
+#include "fragments/minigame_actor_framework/fragment48.h"
+#include "36300.h"
+#include "3FBE0.h"
+#include "fragments/minigame_physics_support/fragment65.h"
 
 void func_86305BC0(u8 *arg0, u8 *arg1, u8 *arg2, f32 scale) {
     f32 dot = ((Vec2f *)arg1)->x * ((Vec2f *)arg2)->x + ((Vec2f *)arg1)->y * ((Vec2f *)arg2)->y;
@@ -20,7 +25,6 @@ void func_86305C48(void *arg0, void *arg1, f32 arg2) {
 }
 
 /* mkdraft:func_86305C78 begin */
-extern u32 func_8003570C(void);
 
 // Bounces the 2D vector at +0x10/+0x14 off a surface facing along arg1:
 // v -= 2 * (v . dir) * dir. Each arg1 component is jittered before use by a
@@ -67,7 +71,6 @@ void func_86305D88(u8 *arg0) {
 }
 
 extern u8 *D_863075D8;
-extern void func_87C03B60(void *, void *, void *);
 extern void func_800277F0(u16, void *);
 void func_86305E20(u8 *arg0) {
     s8 position[2];
@@ -77,8 +80,6 @@ void func_86305E20(u8 *arg0) {
         func_800277F0(0x6F04, position);
     }
 }
-
-extern void *D_87F119DC;
 
 typedef struct {
     f32 x;
@@ -186,7 +187,6 @@ void func_86305FD8(s32 arg0) {
 /* mkdraft:func_86305FD8 end */
 
 s32 func_86305E70();
-extern void func_86305FD8(s32);
 
 void func_863060CC(s32 arg0) {
 #ifdef CC_CHECK
@@ -200,15 +200,12 @@ void func_863060CC(s32 arg0) {
 
 /* mkdraft:func_863060FC begin */
 extern u8 *D_863075D8;
-extern void *D_87F119DC;
 extern f32 D_86307590;
 extern f32 D_86307594;
 extern f32 D_86307598;
 extern f32 D_8630759C;
 extern f32 D_863075A0;
-extern f32 D_80087E50[];
-extern f32 D_80088E50[0x1000];
-extern void func_87C03B60(void *, void *, void *);
+
 extern void func_800277F0(u16, void *);
 
 // Per-frame update of the overlay state at D_87F119DC, gated on the mode word
@@ -294,8 +291,6 @@ void func_863060FC(void **arg0) {
 }
 /* mkdraft:func_863060FC end */
 
-extern void *D_87F119DC;
-
 // Advances the screen tint state at D_87F119DC by one frame. The mode word at
 // +0xC holds two fade bits: while 0x1000000 is set the tint is white and its
 // alpha at +0xC7 fades from 255 to 0 as the frame counter at +0x1C goes from 0
@@ -361,7 +356,6 @@ void func_8630665C(void *arg0) {
     (*(f32 *)((u8 *)(arg0) + (0xC))) = (f32) ((*(f32 *)((u8 *)(D_87F119DC) + (0x4C))) - (*(f32 *)((u8 *)(arg0) + (4))));
 }
 
-extern s32 func_86304920(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void func_86306690(u8 *arg0, s8 *arg1) {
     if (arg1[33] != -1) {
         if (func_86304920(*(f32 *)(arg0 + 72), *(f32 *)(arg0 + 76),
@@ -379,10 +373,7 @@ void func_86306690(u8 *arg0, s8 *arg1) {
 // leaving +-250 updates the scores and sets the flag.
 extern f32 D_863075A4;
 extern f32 D_863075A8;
-extern void *D_87F119D8;
-extern void func_87D0059C(void *, void *);
 extern void func_87F026E8(void *, void *);
-extern void Fragment51_UpdateScores(void);
 
 typedef struct {
     u8 unk_0000[0x8F28];
@@ -435,7 +426,7 @@ void func_86306710(void **arg0) {
         if (*(f32 *)((u8 *)D_87F119DC + 0x48) < -350.0f || *(f32 *)((u8 *)D_87F119DC + 0x48) > 350.0f ||
             *(f32 *)((u8 *)D_87F119DC + 0x4C) < -350.0f || *(f32 *)((u8 *)D_87F119DC + 0x4C) > 350.0f ||
             *(u8 *)((u8 *)D_87F119DC + 0x41) == 0) {
-            func_87F026E8(D_87F119D8, D_87F119DC);
+            func_87F026E8(D_87F119D8, ((u8 *)D_87F119DC));
             ((Unk86306710Ctx *)D_863075D8)->unk_8F28 = 1;
             ((Unk86306710Ctx *)D_863075D8)->unk_8F2C = 0;
         }
@@ -453,7 +444,7 @@ void func_86306710(void **arg0) {
     if (*(s32 *)D_863075D8 == 5) {
         *(s32 *)((u8 *)D_87F119DC + 0xC) |= 0x20000000;
     }
-    func_86306690(D_87F119DC, arg0);
+    func_86306690(((u8 *)D_87F119DC), arg0);
     func_8630665C(arg0);
 }
 
@@ -461,7 +452,6 @@ extern u8 *D_863075D8;
 extern f32 D_863075AC;
 extern f32 D_863075B0;
 extern f32 D_863075B4;
-extern void func_87D0059C(void *, void *);
 
 void func_86306AC0(void **arg0) {
     f32 k;
@@ -511,9 +501,6 @@ void func_86306AC0(void **arg0) {
     func_8630665C(object);
 }
 
-extern void func_863060FC(void **);
-extern void func_86306710(void **);
-extern void func_86306AC0(void **);
 void func_86306CC4(void) {
     s32 temp_v1;
     void *temp_v0;
@@ -535,7 +522,6 @@ void func_86306CC4(void) {
 extern void *func_87F025B8(void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-extern u32 func_8003570C(void);
 extern void func_86304544(void *);
 
 void func_86306D3C(void) {

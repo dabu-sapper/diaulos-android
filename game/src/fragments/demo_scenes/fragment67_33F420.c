@@ -1,8 +1,9 @@
 #include "global.h"
 #include "fragment67.h"
+#include "44E70.h"
+#include "4CC20.h"
 
 
-extern void func_8004C8C0(s32);
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: .bss in the decomp's assembly (D_829188F8..D_82918904, and the copy D_82918980/D_82918984); pairs of image
 // pointers here, so the port defines them. The records of D_82911E50 point at the first two (the data lifter resolves
@@ -53,8 +54,6 @@ void func_8290299C(u8 arg0) {
     D_82918978 = record->unk_1C;
 }
 
-extern Gfx *D_800D0510;
-extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80045DB4(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
@@ -111,8 +110,6 @@ void func_82902AC0(u8 arg0) {
 }
 
 /* mkdraft:func_82902EC0 begin */
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
-extern void func_82902AC0(u8);
 
 
 void func_82902EC0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {

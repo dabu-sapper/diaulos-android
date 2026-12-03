@@ -1,17 +1,19 @@
 #include "global.h"
 #include "fragment79.h"
+#include "40600.h"
+#include "geo.h"
 
 
 extern unk_D_841833E0 D_841833E0[];
 extern unk_D_84190218 D_84190218;
-extern void *D_80094908;
+// PORT: D_80094908 is declared in a header
 
 // Same code as func_82905830 in fragment67_3422F0.c, on this file's tables: copies the
 // first color (bytes 0-2) of the 12-byte D_841833E0 row D_84190208 into node bytes
 // 0x18-0x1A, scaled by the first tint in D_84190218 unless that tint is white, and
 // offsets the angles from func_80037120 into node halfwords 0x1C/0x1E.
 //@src/fragments/67/fragment67_3422F0.c
-s32 func_84109BC0(s32 arg0, u8 *arg1) {
+s32 func_84109BC0(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad0, pad1, pad2; // FAKE: unused locals that set the frame size; diff score 27 without them.
     f32 sp30; // PORT: the distance func_80037120 stores (was s16, which the f32 store overran)
     s16 sp2E;
@@ -33,7 +35,7 @@ s32 func_84109BC0(s32 arg0, u8 *arg1) {
             ((SceneDirectionalLight *)arg1)->color.g = (D_84190218.tints[0].g * D_841833E0[D_84190208].unk_00[1]) / 255;
             ((SceneDirectionalLight *)arg1)->color.b = (D_84190218.tints[0].b * D_841833E0[D_84190208].unk_00[2]) / 255;
         }
-        func_80037120(&((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.at, &((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.eye, /* PORT: typed (N64 +0xB4 / +0xA8) */ &sp30, &sp2E, &sp2C);
+        func_80037120(&((S1_unk_D_86002F34_00C *)((void *)D_80094908))->unk_60.at, &((S1_unk_D_86002F34_00C *)((void *)D_80094908))->unk_60.eye, /* PORT: typed (N64 +0xB4 / +0xA8) */ &sp30, &sp2E, &sp2C);
         ((SceneDirectionalLight *)arg1)->pitch = sp2E + 0x2000;
         ((SceneDirectionalLight *)arg1)->yaw = sp2C - 0x2000;
     }
@@ -42,7 +44,7 @@ s32 func_84109BC0(s32 arg0, u8 *arg1) {
 
 // Same code as func_84109BC0 for the second color (row bytes 4-6) and the second tint;
 // the halfword at 0x1C is -0x2000 minus the angle and the one at 0x1E adds 24576.
-s32 func_84109E18(s32 arg0, u8 *arg1) {
+s32 func_84109E18(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad0, pad1, pad2; // FAKE: unused locals that set the frame size; diff score 27 without them.
     f32 sp30; // PORT: the distance func_80037120 stores (was s16, which the f32 store overran)
     s16 sp2E;
@@ -64,7 +66,7 @@ s32 func_84109E18(s32 arg0, u8 *arg1) {
             ((SceneDirectionalLight *)arg1)->color.g = (D_84190218.tints[1].g * D_841833E0[D_84190208].unk_00[5]) / 255;
             ((SceneDirectionalLight *)arg1)->color.b = (D_84190218.tints[1].b * D_841833E0[D_84190208].unk_00[6]) / 255;
         }
-        func_80037120(&((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.at, &((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.eye, /* PORT: typed (N64 +0xB4 / +0xA8) */ &sp30, &sp2E, &sp2C);
+        func_80037120(&((S1_unk_D_86002F34_00C *)((void *)D_80094908))->unk_60.at, &((S1_unk_D_86002F34_00C *)((void *)D_80094908))->unk_60.eye, /* PORT: typed (N64 +0xB4 / +0xA8) */ &sp30, &sp2E, &sp2C);
         ((SceneDirectionalLight *)arg1)->pitch = -0x2000 - sp2E;
         ((SceneDirectionalLight *)arg1)->yaw = sp2C + 24576;
     }
@@ -115,7 +117,6 @@ s32 func_8410A2A8(s32 arg0, s32 arg1) {
 }
 
 
-extern Color_RGBA8 D_80128C5C;
 
 
 s32 func_8410A2C8(s32 arg0) {
@@ -137,30 +138,27 @@ s32 func_8410A2C8(s32 arg0) {
     return ((((r << 11) | (g << 6)) | (b << 1)) | 1) & 0xFFFF;
 }
 
-extern u8 D_800D0510[];
 extern void GfxImage_ClearDepthRectangle(u8 *, s32, s32, s32, s32);
 extern void GfxImage_FillCurrent(u8 *, s32);
 extern s32 func_8410A2C8(s32);
 void func_8410A444(void) {
     s32 value = D_84190204;
     if (value == 0) {
-        GfxImage_ClearDepthRectangle(D_800D0510, 0, 0, 0x140, 0xF0);
+        GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 0x140, 0xF0);
     } else if (value == -1) {
-        GfxImage_FillCurrent(D_800D0510, 1);
+        GfxImage_FillCurrent(&D_800D0510, 1);
     } else if ((u32)value < 0x10000) {
         s32 converted = func_8410A2C8(value & 0xFFFF);
-        GfxImage_FillCurrent(D_800D0510, converted & 0xFFFF);
+        GfxImage_FillCurrent(&D_800D0510, converted & 0xFFFF);
     } else {
-        GfxImage_FillCurrent(D_800D0510, 1);
+        GfxImage_FillCurrent(&D_800D0510, 1);
     }
 }
 
-extern f32 D_80128C54[];
 void func_8410A4EC(f32 arg0) {
     D_80128C54[1] = arg0;
 }
 
-extern f32 D_80128C54[];
 void Audio_SetChannelGroupCounts(u8 arg0, u8 arg1, u8 arg2, u8 arg3) { volatile u8 *state; state = (volatile u8 *)D_80128C54; state += 8; state[0] = arg0; state[1] = arg1; state[2] = arg2; state[3] = arg3; }
 extern void Audio_SetChannelGroupCounts(u8, u8, u8, u8);
 extern void func_8410A4EC(f32);

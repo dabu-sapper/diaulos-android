@@ -1,9 +1,10 @@
 #include "global.h"
 #include "fragment44.h"
+#include "47580.h"
+#include "4F800.h"
 
 
 /* mkdraft:func_8AF08980 begin */
-extern void func_800504BC(s16 *);
 extern void func_8AC015B0(s16, s16, s32, s32, s16);
 
 s32 func_8AF08980(s32 mode, void *record) {
@@ -128,7 +129,7 @@ extern s32 func_8AF003A8(s16);
 extern void func_8AC06E98(void *);
 extern void func_8AC05E40(s32, s32, s32);
 extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
+// PORT: func_8004E308 is declared in 4EE50.h
 extern void func_8AC02C80(s32, s32, s32, void *);
 extern s16 func_8AC01354(void *, s32);
 
@@ -156,8 +157,8 @@ void func_8AF08CB4(void) {
     D_8AF2CB44 = (void *)func_8AC06D8C(page, 0x745F3230);
     D_8AF2CB48 = (void *)func_8AC06D8C(page, 0x6E6E6E6E);
     D_8AF2CB4C = (void *)func_8AC06D8C(page, 0x6E5F6E5F);
-    *(u16 *)((u8 *)D_8AF2CB48 + 2) &= 0xFFFE;
-    *(u16 *)((u8 *)D_8AF2CB48 + 2) &= 0xFFFD;
+    D_8AF2CB48->unk_02 &= 0xFFFE;
+    D_8AF2CB48->unk_02 &= 0xFFFD;
     D_8AF2CB50 = (void *)func_8AC06D8C(page, 0x74747474);
     D_8AF2CB54 = (void *)func_8AC06D8C(page, 0x745F745F);
     *(u16 *)((u8 *)D_8AF2CB50 + 2) &= 0xFFFE;
@@ -167,8 +168,8 @@ void func_8AF08CB4(void) {
     page = func_8AF003A8(0x35);
     func_8AC02C80(page, 0x74697431, 0x74697432, D_8AF2CAF0);
     D_8AF2CB58 = (void *)func_8AC06D8C(page, 0x7469746C);
-    *(s16 *)((u8 *)D_8AF2CB58 + 0x30) = 0x36;
-    *(s16 *)((u8 *)D_8AF2CB58 + 0x32) = 0x10;
+    D_8AF2CB58->unk_30 = 0x36;
+    D_8AF2CB58->unk_32 = 0x10;
     D_8AF265A0 = func_8AC01354(D_8AF265A8, 10);
     D_8AF265A4 = func_8AC01354(D_8AF266E8, 0x12);
     func_8AF08B74();
@@ -193,12 +194,12 @@ scale:
         f32 scale = 0.6f;
         f32 shrink = 0.01f;
 
-        *(f32 *)((u8 *)D_8AF2CAE4 + 0x40) = scale;
-        *(f32 *)((u8 *)D_8AF2CAE4 + 0x44) = scale;
-        *(f32 *)((u8 *)D_8AF2CAE8 + 0x40) = shrink;
-        *(f32 *)((u8 *)D_8AF2CAE8 + 0x44) = shrink;
-        *(f32 *)((u8 *)D_8AF2CAE4 + 0x48) = 120.0f;
-        *(f32 *)((u8 *)D_8AF2CAE4 + 0x4C) = 180.0f;
+        D_8AF2CAE4->unk_40 = scale;
+        D_8AF2CAE4->unk_44 = scale;
+        D_8AF2CAE8->unk_40 = shrink;
+        D_8AF2CAE8->unk_44 = shrink;
+        D_8AF2CAE4->unk_48 = 120.0f;
+        D_8AF2CAE4->unk_4C = 180.0f;
     }
 }
 /* mkdraft:func_8AF08CB4 end */
@@ -222,7 +223,7 @@ void func_8AF090F0(f32 *arg0, f32 arg1, f32 arg2) {
 }
 
 
-extern u8 *D_8AF263C0;
+
 extern void func_8AF00130(s32);
 extern void func_8AF09CC8(void);
 extern void func_8AC06400(void *, void *);
@@ -237,7 +238,7 @@ s16 func_8AF09130(void) {
     u16 h;
     switch (D_8AF2CB74) {
     case 0:
-        b = *(u16 *)(D_8AF263C0 + 8);
+        b = *(u16 *)(((u8 *)D_8AF263C0) + 8);
         if (b & 0x4000) {
             func_8AF00130(3);
             ret = 7;
@@ -252,8 +253,8 @@ s16 func_8AF09130(void) {
                 func_8AF00130(0xC0);
                 D_8AF2CB74 = 3;
                 D_8AF2C9E0 = 0;
-                D_8AF2CB5C = *(f32 *)((u8 *)D_8AF2CAD8 + 0x48);
-                D_8AF2CB5E = *(f32 *)((u8 *)D_8AF2CAD8 + 0x4C);
+                D_8AF2CB5C = D_8AF2CAD8->unk_48;
+                D_8AF2CB5E = D_8AF2CAD8->unk_4C;
                 func_8AF08AC0();
             }
             break;
@@ -264,8 +265,8 @@ s16 func_8AF09130(void) {
                 func_8AF00130(0xC0);
                 D_8AF2CB74 = 4;
                 D_8AF2C9E2 = 0;
-                D_8AF2CB5C = *(f32 *)((u8 *)D_8AF2CADC + 0x48);
-                D_8AF2CB5E = *(f32 *)((u8 *)D_8AF2CADC + 0x4C);
+                D_8AF2CB5C = D_8AF2CADC->unk_48;
+                D_8AF2CB5E = D_8AF2CADC->unk_4C;
                 D_8AF2CB60 = 0;
                 D_8AF2CB62 = 0;
                 func_8AF08AC0();
@@ -277,7 +278,7 @@ s16 func_8AF09130(void) {
         }
         break;
     case 1:
-        b = *(u16 *)(D_8AF263C0 + 8);
+        b = *(u16 *)(((u8 *)D_8AF263C0) + 8);
         if (b & 0x8000) {
             func_8AF00130(0xC1);
             D_8AF2CB80 = 0;
@@ -287,7 +288,7 @@ s16 func_8AF09130(void) {
             func_8AF00130(3);
             D_8AF2CB74 = 5;
         } else {
-            h = *(u16 *)(D_8AF263C0 + 0xC);
+            h = *(u16 *)(((u8 *)D_8AF263C0) + 0xC);
             if ((h & 0x800) && D_8AF2C9E0 > 0) {
                 func_8AF00130(1);
                 D_8AF2C9E0--;
@@ -298,7 +299,7 @@ s16 func_8AF09130(void) {
         }
         break;
     case 2:
-        h = *(u16 *)(D_8AF263C0 + 0xC);
+        h = *(u16 *)(((u8 *)D_8AF263C0) + 0xC);
         if ((h & 0x800) && D_8AF2CB62 > 0) {
             D_8AF2CB62--;
             func_8AF00130(1);
@@ -312,7 +313,7 @@ s16 func_8AF09130(void) {
             D_8AF2CB60++;
             func_8AF00130(1);
         } else {
-            b = *(u16 *)(D_8AF263C0 + 8);
+            b = *(u16 *)(((u8 *)D_8AF263C0) + 8);
             if (b & 0x8000) {
                 if (D_8AF2C9E2 < 0x11) {
                     func_8AF00130(0xC1);
@@ -344,8 +345,8 @@ s16 func_8AF09130(void) {
             break;
         }
         f = 1.1f;
-        *(f32 *)((u8 *)D_8AF2CAE0 + 0x40) = f;
-        *(f32 *)((u8 *)D_8AF2CAE0 + 0x44) = f;
+        D_8AF2CAE0->unk_40 = f;
+        D_8AF2CAE0->unk_44 = f;
         break;
     case 1:
     case 3:
@@ -416,24 +417,22 @@ s16 func_8AF09130(void) {
     func_8AF08B74();
     switch (D_8AF2CB74) {
     case 1:
-        *(u16 *)((u8 *)D_8AF2CB48 + 2) |= 1;
-        *(u16 *)((u8 *)D_8AF2CB50 + 2) &= 0xFFFE;
+        D_8AF2CB48->unk_02 |= 1;
+        D_8AF2CB50->unk_02 &= 0xFFFE;
         break;
     case 2:
-        *(u16 *)((u8 *)D_8AF2CB50 + 2) |= 1;
-        *(u16 *)((u8 *)D_8AF2CB48 + 2) &= 0xFFFE;
+        D_8AF2CB50->unk_02 |= 1;
+        D_8AF2CB48->unk_02 &= 0xFFFE;
         break;
     case 0:
     default:
-        *(u16 *)((u8 *)D_8AF2CB48 + 2) &= 0xFFFE;
-        *(u16 *)((u8 *)D_8AF2CB50 + 2) &= 0xFFFE;
+        D_8AF2CB48->unk_02 &= 0xFFFE;
+        D_8AF2CB50->unk_02 &= 0xFFFE;
         break;
     }
     return ret;
 }
 
-extern void func_800498C4(void);
-extern void func_800499EC(void);
 void func_8AF09B2C(void) {
     func_800498C4();
     func_800499EC();

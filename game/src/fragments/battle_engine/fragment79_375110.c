@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment79.h"
+#include "fragments/battle_engine_support/fragment27.h"
+#include "36300.h"
+#include "BF50.h"
 
 
 extern Vec3f *func_80035A10(Vec3f *);
@@ -24,7 +27,7 @@ void BattleAnim_GetPointAlongCameraRay(u8 *arg0, f32 arg1) {
 }
 
 extern S1_unk_D_86002F34_00C *D_84190090; // PORT: the particle camera (was u8 *)
-extern s32 MathUtil_Atan2s(f32, f32);
+// PORT: MathUtil_Atan2s is declared by the port (merge)
 void func_84105988(u8 *arg0, u8 *arg1) {
     f32 x = D_84190090->unk_60.eye.x - D_84190090->unk_60.at.x;
     f32 y = D_84190090->unk_60.eye.y - D_84190090->unk_60.at.y;
@@ -71,8 +74,6 @@ void func_84105B7C(u8 *arg0) {
     *(s16 *)arg0 = *(s16 *)(D_84190114 + 0x72);
 }
 
-extern void MtxF_Copy(u32 *, u32 *);
-extern void ParticleMath_CopyVec3f(f32 *, f32 *);
 
 void func_84105B90(S1_unk_D_86002F34_00C *arg0) { // PORT: a camera node (was u8 *)
     u8 *var_s0;

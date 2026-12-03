@@ -1,8 +1,13 @@
 #include "global.h"
 #include "fragment44.h"
+#include "63CF0.h"
+#include "641E0.h"
+#include "4CC20.h"
+#include "controller.h"
+extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-s32 func_8004C8C0(s32);
+// PORT: func_8004C8C0 is declared in 4CC20.h
 // PORT: func_8004C990 is declared in port_types.h
 void func_8004E308(void*, void*, void*);
 void func_8AC02C80(s32, s32, s32, void*);
@@ -16,9 +21,6 @@ void func_8AF0A340(void);
 
 
 /* mkdraft:func_8AF14E40 begin */
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 
 
 // arg4 is a packed RGBA color word (red in the high byte); func_8AF15AD8 passes
@@ -34,8 +36,6 @@ void func_8AF14E40(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u32 arg4) {
 }
 /* mkdraft:func_8AF14E40 end */
 
-extern s16 Trade_GetSelectedBox(s16);
-extern u8 func_80063550(u8, u8);
 // Fills D_8AF337E8[attacker][defender] for the 17 type slots. Trade_GetSelectedBox
 // maps a slot to a type id, and func_80063550 looks up the attacker/defender
 // pair in the type matchup triples at D_80097E90.
@@ -80,9 +80,6 @@ void func_8AF15120(u8 arg0) {
     }
 }
 
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
-extern s16 func_8AF01530(s16);
 void func_8AF152A8(void) {
     s32 i;
     s16 a;
@@ -97,7 +94,6 @@ void func_8AF152A8(void) {
     }
 }
 
-extern s32 func_8004D1FC(u8 *);
 void func_8AF15384(u8 arg0) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, 0xF0A7008, 0);
@@ -122,8 +118,6 @@ void func_8AF15384(u8 arg0) {
     }
 }
 
-extern Gfx *D_800D0510;
-
 void func_8AF154EC(s32 arg0, s32 arg1) {
     gSPTextureRectangle(D_800D0510++, arg0 << 2, arg1 << 2,
                         (arg0 + 24) << 2, (arg1 + 24) << 2,
@@ -144,13 +138,10 @@ void func_8AF15584(s16 arg0, s16 arg1, s16 arg2) {
     }
 }
 
-extern s32 D_8AF2BDC4;
 extern void func_8AC00738(void);
 extern void func_8AC0077C(s32, s32, s32, s32);
 extern void func_8AC043A8(s32, s32, s32);
 extern void func_8AC043E0(s32, s32, s32);
-extern void func_8AF0A3A8(s32, s32, s16);
-extern void func_8AF15584(s16, s16, s16);
 
 
 void func_8AF15670(s32 arg0)
@@ -245,10 +236,6 @@ extern void func_8AC00738(void);
 extern void func_8AC0077C(s32, s32, s32, s32);
 extern void func_8AC043A8(s32, s32, s32);
 extern void func_8AC043E0(s32, s32, s32);
-extern void func_8AF0A3A8(s32, s32, s16);
-extern void func_8AF14E40(s16, s16, s16, s16, u32);
-extern void func_8AF15954(s16, s16, s16);
-extern s32 D_8AF2BDC4;
 
 
 void func_8AF15AD8(s32 arg0) {
@@ -307,8 +294,6 @@ void func_8AF15AD8(s32 arg0) {
     D_8AF33DB8 = ((s16 *) ((u8 *) &D_8AF33DB0 + 8))[0] + 1;
 }
 
-extern void func_8AF15670(s32);
-extern void func_8AF15AD8(s32);
 s32 func_8AF15E80(s32 arg0, s32 arg1) {
     if ((arg0 != 0) && (arg0 == 1)) {
         switch (D_8AF33C78) {                       /* irregular */
@@ -365,25 +350,6 @@ extern void func_8AC007FC(void);
 extern void func_8AC062A4(void *, u16);
 extern void func_8AC06328(void *, u16);
 extern void func_8AF00130(s32);
-extern void func_8AF15120(u8);
-extern void func_8AF16774(u8);
-extern void func_8AF16878(u8, u8);
-extern void func_8AF16EF0(s16);
-
-// D_8AF263C0 holds &D_8AF2A590, the per-frame copy of ControllerState D_80087200 that
-// func_8AF0007C takes (asm/us/data/fragments/44/fragment44_data.data.s holds the
-// initialiser, and no code stores to the pointer), so the words below are the
-// controller record's button fields at the same offsets.
-//@include/controller.h
-//@src/fragments/44/fragment44_1EE290.c
-typedef struct MenuInputState {
-    u8 header[6];
-    /* 0x06 */ u16 held;
-    /* 0x08 */ u16 pressed;
-    /* 0x0A */ u16 released;
-    /* 0x0C */ u16 repeat;
-} MenuInputState;
-extern MenuInputState *D_8AF263C0;
 
 // Frame handler for the type matchup grid that func_8AF15F28 sets up and func_8AF15670
 // draws (20 is its row spacing). D_8AF33770 holds the type pairs the C buttons pick,
@@ -462,7 +428,7 @@ s16 func_8AF16064(void) {
         // Bit 0 of the u16 at D_8AF337E4 + 2 is raised while the grid is in mode 0 and
         // cleared in mode 3; D_8AF337E4 is the object func_8AF15F28 looks up under the
         // ASCII tag "onof".
-        *(u16 *)((u8 *)D_8AF337E4 + 2) |= 1;
+        D_8AF337E4->unk_02 |= 1;
         if (D_8AF263C0->pressed & B_BUTTON) {
             func_8AF00130(3);
             result = 7;
@@ -553,7 +519,7 @@ s16 func_8AF16064(void) {
         break;
     }
     case 3:
-        *(u16 *)((u8 *)D_8AF337E4 + 2) &= ~1;
+        D_8AF337E4->unk_02 &= ~1;
         // Either button closes the row view and restores the cursor it was opened on.
         if ((D_8AF263C0->pressed & B_BUTTON) || (D_8AF263C0->pressed & A_BUTTON)) {
             func_8AF00130(3);

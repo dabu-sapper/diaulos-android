@@ -312,11 +312,11 @@ void func_816031F4(void) {
     func_81602DD8();
 }
 
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 extern void func_8004D1FC(void *);
 
 void func_8160324C(f32 alpha) {
-    gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
+    gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094E38));
     gDPPipeSync((*(Gfx **)&D_800D0510)++);
     gDPSetEnvColor((*(Gfx **)&D_800D0510)++, 100, 255, 255, 255.0f * alpha);
     func_8004D1FC(D_8160BDB8);
@@ -417,8 +417,8 @@ extern s32 func_8004CA10(void *);
 extern s32 func_8004CA24(void *);
 // PORT: func_8004D19C is declared in port_types.h
 extern void func_8004D1FC(void *);
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 
 // Draws the image in entry imageIndex of the table at D_8160BDCC (resource 0x39
 // images loaded by func_81602DD8) twice: a black copy offset by (6, 6), then a
@@ -433,7 +433,7 @@ void func_81603598(s32 x, s32 y, s32 imageIndex, s32 iconIndex, f32 alpha) {
 
     if (imageIndex >= 0) {
         texture = D_8160BDCC[imageIndex];
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
+        gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094E38));
         if (alpha < 0.99f) {
             gDPSetEnvColor((*(Gfx **)&D_800D0510)++, 0, 0, 0, 255.0f * alpha);
         } else {
@@ -463,7 +463,7 @@ void func_81603598(s32 x, s32 y, s32 imageIndex, s32 iconIndex, f32 alpha) {
             // 1.2515644f is the float nearest 1 / 0.799.
             func_81602240(x + 10, y + 26, width, height, 0, 0, 1.2515644f, 1.2515644f);
         }
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
+        gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094F50));
     }
 }
 
@@ -473,14 +473,14 @@ void func_81603984(s32 arg0, s32 arg1) {
 }
 
 extern void func_8004D1FC(void *);
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 
 void Fragment11_DrawThickPanelFrame(arg0, arg1, arg2, arg3)
 s32 arg0; s32 arg1; s32 arg2; s32 arg3;
 {
     if (arg2 >= 0x10 && arg3 >= 0x10) {
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
+        gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094E38));
         func_8004D1FC((void *)D_8160BD54);
         gDPSetRenderMode((*(Gfx **)&D_800D0510)++, 0, 0x0F0A7008);
         func_81602240(arg0, arg1, 16.0f, 16.0f, 0, 0, 1.0f, 1.0f);
@@ -491,7 +491,7 @@ s32 arg0; s32 arg1; s32 arg2; s32 arg3;
         func_81602240(arg0 + 0xF, arg1, arg2 - 0x1E, 15.0f, 0, 0x10, 0.0f, 1.0f);
         func_81602240((arg0 + arg2) - 0xF, arg1 + 0xF, 15.0f, arg3 - 0x1E, 1, 0x1E, 1.0f, 0.0f);
         func_81602240(arg0 + 0xF, (arg1 + arg3) - 0xF, arg2 - 0x1E, 15.0f, 0, 0x31, 0.0f, 1.0f);
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
+        gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094F50));
     }
 }
 extern void func_8004D1FC(void *);
@@ -504,15 +504,15 @@ void func_81603C84(s32 arg0, s32 arg1, s32 arg2) {
 
 /* mkdraft:Fragment11_DrawTexturedPanelBorder begin */
 extern void func_8004D1FC(void *);
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 
 void Fragment11_DrawTexturedPanelBorder(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5) {
     if (arg2 >= 0x10 && arg3 >= 0x10) {
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
+        gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094E38));
         func_8004D1FC((void *)D_8160BD58);
         gDPSetColor((*(Gfx **)&D_800D0510)++, G_SETPRIMCOLOR, (_SHIFTL(((u8 *)arg5)[1], 16, 8) | _SHIFTL(((u8 *)arg5)[2], 8, 8) | _SHIFTL(((u8 *)arg5)[0], 24, 8)));
-        gDPSetColor((*(Gfx **)&D_800D0510)++, G_SETENVCOLOR, (_SHIFTL(arg4[1], 16, 8) | _SHIFTL(arg4[2], 8, 8) | _SHIFTL(arg4[0], 24, 8) | _SHIFTL(0xFF, 0, 8)));
+        gDPSetColor((*(Gfx **)&D_800D0510)++, G_SETENVCOLOR, (_SHIFTL(((u8 *)arg4)[1], 16, 8) | _SHIFTL(((u8 *)arg4)[2], 8, 8) | _SHIFTL(((u8 *)arg4)[0], 24, 8) | _SHIFTL(0xFF, 0, 8))); // arg4 is an RGB byte triple
         gDPSetCombine((*(Gfx **)&D_800D0510)++, 0x50D2A1, 0x33A5B6DB);
         gDPSetRenderMode((*(Gfx **)&D_800D0510)++, 0, 0x0F0A7008);
         func_81602240(arg0, arg1, 8.0f, 8.0f, 0, 0, 1.0f, 1.0f);
@@ -523,28 +523,31 @@ void Fragment11_DrawTexturedPanelBorder(s32 arg0, s32 arg1, s32 arg2, s32 arg3, 
         func_81602240(arg0 + 8, arg1, arg2 - 0x10, 8.0f, 8, 0, 0.0f, 1.0f);
         func_81602240((arg0 + arg2) - 8, arg1 + 8, 8.0f, arg3 - 0x10, 8, 7, 1.0f, 0.0f);
         func_81602240(arg0 + 8, (arg1 + arg3) - 8, arg2 - 0x10, 8.0f, 0x18, 0, 0.0f, 1.0f);
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
+        gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094F50));
     }
 }
 /* mkdraft:Fragment11_DrawTexturedPanelBorder end */
 
-void func_81604024(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s32 *arg6)
+// Fills (arg1, arg2, arg3, arg4) with the gradient texture D_8160BD5C shaded from the RGB bytes arg5 (env) to
+// arg6 (prim). arg0 != 0 runs the gradient down the rectangle with a flipped texture rectangle (the scroll bar track);
+// otherwise across it.
+void Fragment11_DrawGradientFill(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s32 *arg6)
 {
   Gfx *gfx;
   int new_var;
- do { if ((arg3 > 0) && (arg4 > 0)) { new_var = ((s16) (arg2 * 4)) * ((s16) ((u32) (65536.0f / ((f32) arg4)))); gSPDisplayList((*((Gfx **) (&D_800D0510)))++, D_80094E38); func_8004D1FC(D_8160BD5C); gDPSetColor((*((Gfx **) (&D_800D0510)))++, 0xfa, (((unsigned int) ((((unsigned int) ((u8 *) arg6)[1]) & ((0x01 << 8) - 1)) << 16)) | ((unsigned int) ((((unsigned int) ((u8 *) arg6)[2]) & ((0x01 << 8) - 1)) << 8))) | ((unsigned int) ((((unsigned int) ((u8 *) arg6)[0]) & ((0x01 << 8) - 1)) << 24))); gDPSetColor((*((Gfx **) (&D_800D0510)))++, 0xfb, ((((unsigned int) (((((unsigned int) ((u8 *) arg5)[1]) ^ 0) & ((0x01 << 8) - 1)) << 16)) | ((unsigned int) ((((unsigned int) ((u8 *) arg5)[2]) & ((0x01 << 8) - 1)) << 8))) | ((unsigned int) ((((unsigned int) ((u8 *) arg5)[0]) & ((0x01 << 8) - 1)) << 24))) | ((unsigned int) ((((unsigned int) 0xFF) & ((0x01 << 8) - 1)) << 0))); gDPSetRenderMode((*((Gfx **) (&D_800D0510)))++, 0, 0x0F0A4000); gDPSetCombine((*((Gfx **) (&D_800D0510)))++, 0x50D2A1, 0x33A5B6DB); if (arg0 != 0) { gfx = (*((Gfx **) (&D_800D0510)))++; gfx->words.w0 = (((unsigned int) ((((unsigned int) 0xe5) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) ((((s16) ((arg1 + arg3) * 4)) > 0) ? ((s16) ((arg1 + arg3) * 4)) : (0))) & ((0x01 << 12) - 1)) << 12))) | ((unsigned int) ((((unsigned int) ((((s16) ((arg2 + arg4) * 4)) > 0) ? ((s16) ((arg2 + arg4) * 4)) : (0))) & ((0x01 << 12) - 1)) << 0)); gfx->words.w1 = (((unsigned int) ((((unsigned int) G_TX_RENDERTILE) & ((0x01 << 3) - 1)) << 24)) | ((unsigned int) ((((unsigned int) ((((s16) (arg1 * 4)) > 0) ? ((s16) (arg1 * 4)) : (0))) & ((0x01 << 12) - 1)) << 12))) | ((unsigned int) ((((unsigned int) ((((s16) (arg2 * 4)) > 0) ? ((s16) (arg2 * 4)) : (0))) & ((0x01 << 12) - 1)) << 0)); { Gfx *_g = (Gfx *) ((*((Gfx **) (&D_800D0510)))++); _g->words.w0 = (unsigned int) ((((unsigned int) 0xe1) & ((0x01 << 8) - 1)) << 24); _g->words.w1 = (unsigned int) (((unsigned int) ((((unsigned int) (0 - ((((s16) (arg2 * 4)) < 0) ? ((((s16) ((u32) (65536.0f / ((f32) arg4)))) < 0) ? ((((((s16) (arg2 * 4)) * ((s16) ((u32) (65536.0f / ((f32) arg4))))) >> 7) > 0) ? ((((s16) (arg2 * 4)) * ((s16) ((u32) (65536.0f / ((f32) arg4))))) >> 7) : (0)) : (((new_var >> 7) < 0) ? (new_var >> 7) : (0))) : (0)))) & ((0x01 << 16) - 1)) << 16)) | ((unsigned int) ((((unsigned int) (0 - (((arg1 * 4) < 0) ? ((((s16) 0) < 0) ? ((((((s16) (arg1 * 4)) * ((s16) 0)) >> 7) > 0) ? ((((s16) (arg1 * 4)) * ((s16) 0)) >> 7) : (0)) : ((((((s16) (arg1 * 4)) * ((s16) 0)) >> 7) < 0) ? ((((s16) (arg1 * 4)) * ((s16) 0)) >> 7) : (0))) : (0)))) & (((0x01 << 11) << 5) - 1)) << 0))); } ; { Gfx *_g = (Gfx *) ((*((Gfx **) (&D_800D0510)))++); _g->words.w0 = (unsigned int) ((((unsigned int) 0xf1) & ((0x01 << 8) - 1)) << 24); _g->words.w1 = (unsigned int) (((unsigned int) ((((unsigned int) ((u32) (65536.0f / ((f32) arg4)))) & ((0x01 << 16) - 1)) << 16)) | ((unsigned int) ((((unsigned int) 0) & ((0x01 << 16) - 1)) << 0))); } ; } else { func_81602240(arg1, arg2, arg3, arg4, 0, 0, 64.0f / ((f32) arg3), 0.0f); } gSPDisplayList((*((Gfx **) (&D_800D0510)))++, D_80094F50); } } while (0);
+ do { if ((arg3 > 0) && (arg4 > 0)) { new_var = ((s16) (arg2 * 4)) * ((s16) ((u32) (65536.0f / ((f32) arg4)))); gSPDisplayList((*((Gfx **) (&D_800D0510)))++, ((u8 *)D_80094E38)); func_8004D1FC(D_8160BD5C); gDPSetColor((*((Gfx **) (&D_800D0510)))++, 0xfa, (((unsigned int) ((((unsigned int) ((u8 *) arg6)[1]) & ((0x01 << 8) - 1)) << 16)) | ((unsigned int) ((((unsigned int) ((u8 *) arg6)[2]) & ((0x01 << 8) - 1)) << 8))) | ((unsigned int) ((((unsigned int) ((u8 *) arg6)[0]) & ((0x01 << 8) - 1)) << 24))); gDPSetColor((*((Gfx **) (&D_800D0510)))++, 0xfb, ((((unsigned int) (((((unsigned int) ((u8 *) arg5)[1]) ^ 0) & ((0x01 << 8) - 1)) << 16)) | ((unsigned int) ((((unsigned int) ((u8 *) arg5)[2]) & ((0x01 << 8) - 1)) << 8))) | ((unsigned int) ((((unsigned int) ((u8 *) arg5)[0]) & ((0x01 << 8) - 1)) << 24))) | ((unsigned int) ((((unsigned int) 0xFF) & ((0x01 << 8) - 1)) << 0))); gDPSetRenderMode((*((Gfx **) (&D_800D0510)))++, 0, 0x0F0A4000); gDPSetCombine((*((Gfx **) (&D_800D0510)))++, 0x50D2A1, 0x33A5B6DB); if (arg0 != 0) { gfx = (*((Gfx **) (&D_800D0510)))++; gfx->words.w0 = (((unsigned int) ((((unsigned int) 0xe5) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) ((((s16) ((arg1 + arg3) * 4)) > 0) ? ((s16) ((arg1 + arg3) * 4)) : (0))) & ((0x01 << 12) - 1)) << 12))) | ((unsigned int) ((((unsigned int) ((((s16) ((arg2 + arg4) * 4)) > 0) ? ((s16) ((arg2 + arg4) * 4)) : (0))) & ((0x01 << 12) - 1)) << 0)); gfx->words.w1 = (((unsigned int) ((((unsigned int) G_TX_RENDERTILE) & ((0x01 << 3) - 1)) << 24)) | ((unsigned int) ((((unsigned int) ((((s16) (arg1 * 4)) > 0) ? ((s16) (arg1 * 4)) : (0))) & ((0x01 << 12) - 1)) << 12))) | ((unsigned int) ((((unsigned int) ((((s16) (arg2 * 4)) > 0) ? ((s16) (arg2 * 4)) : (0))) & ((0x01 << 12) - 1)) << 0)); { Gfx *_g = (Gfx *) ((*((Gfx **) (&D_800D0510)))++); _g->words.w0 = (unsigned int) ((((unsigned int) 0xe1) & ((0x01 << 8) - 1)) << 24); _g->words.w1 = (unsigned int) (((unsigned int) ((((unsigned int) (0 - ((((s16) (arg2 * 4)) < 0) ? ((((s16) ((u32) (65536.0f / ((f32) arg4)))) < 0) ? ((((((s16) (arg2 * 4)) * ((s16) ((u32) (65536.0f / ((f32) arg4))))) >> 7) > 0) ? ((((s16) (arg2 * 4)) * ((s16) ((u32) (65536.0f / ((f32) arg4))))) >> 7) : (0)) : (((new_var >> 7) < 0) ? (new_var >> 7) : (0))) : (0)))) & ((0x01 << 16) - 1)) << 16)) | ((unsigned int) ((((unsigned int) (0 - (((arg1 * 4) < 0) ? ((((s16) 0) < 0) ? ((((((s16) (arg1 * 4)) * ((s16) 0)) >> 7) > 0) ? ((((s16) (arg1 * 4)) * ((s16) 0)) >> 7) : (0)) : ((((((s16) (arg1 * 4)) * ((s16) 0)) >> 7) < 0) ? ((((s16) (arg1 * 4)) * ((s16) 0)) >> 7) : (0))) : (0)))) & (((0x01 << 11) << 5) - 1)) << 0))); } ; { Gfx *_g = (Gfx *) ((*((Gfx **) (&D_800D0510)))++); _g->words.w0 = (unsigned int) ((((unsigned int) 0xf1) & ((0x01 << 8) - 1)) << 24); _g->words.w1 = (unsigned int) (((unsigned int) ((((unsigned int) ((u32) (65536.0f / ((f32) arg4)))) & ((0x01 << 16) - 1)) << 16)) | ((unsigned int) ((((unsigned int) 0) & ((0x01 << 16) - 1)) << 0))); } ; } else { func_81602240(arg1, arg2, arg3, arg4, 0, 0, 64.0f / ((f32) arg3), 0.0f); } gSPDisplayList((*((Gfx **) (&D_800D0510)))++, ((u8 *)D_80094F50)); } } while (0);
 }
 
 /* mkdraft:Fragment11_DrawBorderedPanelFill begin */
 extern void func_81609344(s32, s32, s32, s32, s32);
 extern void func_81607408(void);
 extern void func_8004D1FC(void *);
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 
 void Fragment11_DrawBorderedPanelFill(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5) {
     if (arg2 >= 0x10 && arg3 >= 0x10) {
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
+        gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094E38));
         gDPPipeSync((*(Gfx **)&D_800D0510)++);
         gDPSetRenderMode((*(Gfx **)&D_800D0510)++, 0x504240, 0);
         gDPSetColor((*(Gfx **)&D_800D0510)++, G_SETENVCOLOR, (_SHIFTL(arg5[1], 16, 8) | _SHIFTL(arg5[2], 8, 8) | _SHIFTL(arg5[0], 24, 8) | _SHIFTL(0xFF, 0, 8)));
@@ -566,7 +569,7 @@ void Fragment11_DrawBorderedPanelFill(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s3
         if (arg4 == 0) {
             func_81607408();
         }
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
+        gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094F50));
     }
 }
 /* mkdraft:Fragment11_DrawBorderedPanelFill end */
@@ -574,28 +577,23 @@ void Fragment11_DrawBorderedPanelFill(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s3
 extern void Fragment11_DrawThickPanelFrame();
 extern void func_81608044(s32, s32, s32, s32, f32, s32 *);
 void func_816048E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
-#ifdef CC_CHECK
-    /* Retail calls this with the caller's registers untouched; the K&R definition above reads as a
-       prototype to clang, so the host check needs the argument-less call spelled through a cast. */
-    ((void (*)(void))Fragment11_DrawThickPanelFrame)();
-#else
-    Fragment11_DrawThickPanelFrame(PORT_MISSING_ARG, PORT_MISSING_ARG, PORT_MISSING_ARG, PORT_MISSING_ARG);
-#endif
+    // Retail calls this with no arguments spelled out: a0-a3 still hold this function's own x, y, width and height.
+    Fragment11_DrawThickPanelFrame(arg0, arg1, arg2, arg3); // PORT: those registers passed explicitly
     func_81608044(arg0 + 8, arg1 + 8, arg2 - 0x13, arg3 - 0x13, 0.0f, &D_8160BE50);
 }
 
 extern void Fragment11_DrawTexturedPanelBorder(s32, s32, s32, s32, s32 *, s32 *);
-extern void func_81604024(s32, s32, s32, s32, s32, s32 *, s32 *);
+extern void Fragment11_DrawGradientFill(s32, s32, s32, s32, s32, s32 *, s32 *);
 void func_81604944(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5) {
     Fragment11_DrawTexturedPanelBorder(arg0, arg1, arg2, arg3, arg4, arg5);
-    func_81604024(0, arg0 + 5, arg1 + 5, arg2 - 0xD, arg3 - 0xD, arg4, arg5);
+    Fragment11_DrawGradientFill(0, arg0 + 5, arg1 + 5, arg2 - 0xD, arg3 - 0xD, arg4, arg5);
 }
 
 extern void Fragment11_DrawTexturedPanelBorder(s32, s32, s32, s32, s32 *, s32 *);
-extern void func_81604024(s32, s32, s32, s32, s32, s32 *, s32 *);
+extern void Fragment11_DrawGradientFill(s32, s32, s32, s32, s32, s32 *, s32 *);
 void func_816049BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     Fragment11_DrawTexturedPanelBorder(arg0, arg1, arg2, arg3, (s32 *)&D_8160BDC4, (s32 *)&D_8160BDC8);
-    func_81604024(0, arg0 + 5, arg1 + 5, arg2 - 0xD, arg3 - 0xD, (s32 *)&D_8160BDC4, (s32 *)&D_8160BDC8);
+    Fragment11_DrawGradientFill(0, arg0 + 5, arg1 + 5, arg2 - 0xD, arg3 - 0xD, (s32 *)&D_8160BDC4, (s32 *)&D_8160BDC8);
 }
 
 /* mkdraft:func_81604A44 begin */
@@ -603,7 +601,7 @@ void func_81604A44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (arg3 < 4) {
         return;
     }
-    gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
+    gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094E38));
     func_8004D1FC((void *)D_8160BD60);
     gDPSetRenderMode((*(Gfx **)&D_800D0510)++, 0, 0x0F0A7008);
     gSPScisTextureRectangle((*(Gfx **)&D_800D0510)++, arg0 << 2, arg1 << 2, (arg0 + 3) << 2, (arg1 + 2) << 2, G_TX_RENDERTILE, 0, 0, 0x400, 0x400);
@@ -614,13 +612,14 @@ void func_81604A44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     gSPScisTextureRectangle((*(Gfx **)&D_800D0510)++, (arg0 + 3) << 2, arg1 << 2, (arg0 + arg2 - 3) << 2, (arg1 + 3) << 2, G_TX_RENDERTILE, 0x60, 0, 0, 0x400);
     gSPScisTextureRectangle((*(Gfx **)&D_800D0510)++, (arg0 + arg2 - 3) << 2, (arg1 + 3) << 2, (arg0 + arg2) << 2, (arg1 + arg3 - 3) << 2, G_TX_RENDERTILE, 0x120, 0, 0x400, 0);
     gSPScisTextureRectangle((*(Gfx **)&D_800D0510)++, (arg0 + 3) << 2, (arg1 + arg3 - 3) << 2, (arg0 + arg2 - 3) << 2, (arg1 + arg3) << 2, G_TX_RENDERTILE, 0x120, 0, 0, 0x400);
-    gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
-    func_81604024(arg4, arg0 + 3, arg1 + 3, arg2 - 6, arg3 - 6, (s32 *)&D_8160BDC4, (s32 *)&D_8160BDC8);
+    gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094F50));
+    Fragment11_DrawGradientFill(arg4, arg0 + 3, arg1 + 3, arg2 - 6, arg3 - 6, (s32 *)&D_8160BDC4, (s32 *)&D_8160BDC8);
 }
 /* mkdraft:func_81604A44 end */
 
 extern void func_81604A44(s32, s32, s32, s32, s32);
-void func_816054D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+// The scroll bar track: a thin frame and a vertical gradient fill.
+void Fragment11_DrawScrollBarTrack(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_81604A44(arg0, arg1, arg2, arg3, 1);
 }
 
@@ -645,18 +644,18 @@ void func_8160551C(void) {
 /* mkdraft:func_8160551C end */
 
 /* mkdraft:func_81605598 begin */
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 
 
 void func_81605598(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4) {
-    gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
+    gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094E38));
     gDPSetCombine((*(Gfx **)&D_800D0510)++, 0x119623, 0xFF2FFFFF);
     gDPSetColor((*(Gfx **)&D_800D0510)++, G_SETPRIMCOLOR, (_SHIFTL(arg4[1], 16, 8) | _SHIFTL(arg4[2], 8, 8) | _SHIFTL(arg4[3], 0, 8) | _SHIFTL(arg4[0], 24, 8)));
     gSPScisTextureRectangle((*(Gfx **)&D_800D0510)++, arg0 * 4, arg1 * 4, (arg0 + arg2) * 4, (arg1 + arg3) * 4,
         G_TX_RENDERTILE, 0, 0x400, (s32)(32768.0f / ((f32)arg2 * 0.5f)),
         -(s32)(32768.0f / ((f32)arg3 * 0.5f)));
-    gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
+    gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094F50));
 }
 /* mkdraft:func_81605598 end */
 
@@ -673,8 +672,8 @@ void func_81605950(void) {
     );
 }
 /* mkdraft:func_816059CC begin */
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 
 // Draws the panel border as nine func_81602240 quads: four 16x16 corners, two 16-wide
 // vertical edges of height arg3 - 0x20, two 16-high horizontal edges of width
@@ -686,7 +685,7 @@ extern u8 D_80094F50[];
 
 
 void func_816059CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *color) {
-    gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
+    gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094E38));
     gDPSetCombine((*(Gfx **)&D_800D0510)++, 0x119623, 0xFF2FFFFF);
     gDPSetColor((*(Gfx **)&D_800D0510)++, G_SETPRIMCOLOR,
                 _SHIFTL(color[1], 16, 8) | _SHIFTL(color[2], 8, 8) |
@@ -700,19 +699,19 @@ void func_816059CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *color) {
     func_81602240((arg0 + arg2) - 0x10, arg1 + 0x10, 16.0f, arg3 - 0x20, 0x10, 0, -1.0f, 0.0f);
     func_81602240(arg0 + 0x10, (arg1 + arg3) - 0x10, arg2 - 0x20, 16.0f, 0x10, 0, 0.0f, 1.0f);
     func_81602240(arg0 + 0x10, arg1 + 0x10, arg2 - 0x20, arg3 - 0x20, 0x10, 0, 0.0f, 0.0f);
-    gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
+    gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094F50));
 }
 /* mkdraft:func_816059CC end */
 
 extern void func_816059CC(s32, s32, s32, s32, u8 *);
 void func_81605CDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4) { func_81605950(); func_816059CC(arg0, arg1, arg2, arg3, arg4); }
 
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 extern void func_8004D1FC(void *);
 void func_81605D24(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4) {
     Gfx *gfx;
-    gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
+    gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094E38));
     func_8004D1FC(D_8160BD6C);
     gDPSetCombine((*(Gfx **)&D_800D0510)++, 0x119623, 0xFF2FFFFF);
     gDPSetRenderMode((*(Gfx **)&D_800D0510)++, 0x0F0A7008, 0);
@@ -724,22 +723,22 @@ void func_81605D24(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4) {
     func_81602240((f32)(arg0 + arg2 - 16), (f32)arg1, 16.0f, 16.0f, 0, 16, 1.0f, 1.0f);
     func_81602240((f32)arg0, (f32)(arg1 + 16), 16.0f, (f32)(arg3 - 32), 0, 32, 1.0f, 0.0f);
     func_81602240((f32)(arg0 + 16), (f32)arg1, (f32)(arg2 - 32), 16.0f, 0, 16, 0.0f, 1.0f);
-    gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
+    gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094F50));
 }
 
 extern void func_8004D1FC(void *);
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 void func_81605F94(s32 arg0, s32 arg1, s32 arg2, u8 *arg3, f32 arg4) {
     Gfx *gfx;
-    gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
+    gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094E38));
     func_8004D1FC(D_8160BD78[arg2]);
     gDPSetCombine((*(Gfx **)&D_800D0510)++, 0x119623, 0xFF2FFFFF);
     gfx = (*(Gfx **)&D_800D0510)++;
     gfx->words.w0 = 0xFA00FFFF;
     gfx->words.w1 = _SHIFTL(arg3[1], 16, 8) | _SHIFTL(arg3[2], 8, 8) | _SHIFTL(arg3[0], 24, 8) | _SHIFTL((u32)(255.0f * arg4), 0, 8);
     func_81602240((f32)arg0, (f32)arg1, 48.0f, 24.0f, 0, 0, 1.0f, 1.0f);
-    gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
+    gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094F50));
 }
 
 const char D_8160C0C0[] = "%d";
@@ -755,10 +754,10 @@ extern const char D_8160C0C0[];
 
 
 void func_8160615C(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
-    gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
+    gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094E38));
     gDPSetEnvColor((*(Gfx **)&D_800D0510)++, 255, 255, 255, 255.0f * arg3);
     func_8004D19C(arg0 + 0x11, arg1 - 0x13, func_8004C990(0x11B, 0), 0, 0);
-    gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
+    gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094F50));
     func_800498C4();
     func_800496A4(8, -4);
     func_8004972C(0xFF, 0xFF, 0xFF, (s32)(255.0f * arg3));
@@ -860,15 +859,15 @@ extern void func_8004D1FC(void *);
 extern void func_81606694(s32, s32, s32);
 extern void func_81606800(s32, s32);
 extern void func_816077B8(u16, u16, u16);
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 
 
 void func_816068C0(s32 arg0, s32 arg1, u16 arg2, u16 arg3) {
     s32 i;
     s32 x;
 
-    gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
+    gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094E38));
     gDPSetRenderMode((*(Gfx **)&D_800D0510)++, 0, 0x0F0A7008);
     gDPSetCombine((*(Gfx **)&D_800D0510)++, 0x30B261, 0x5566FF7F);
     gDPSetEnvColor((*(Gfx **)&D_800D0510)++, 0, 0, 0, 255);
@@ -902,12 +901,12 @@ void func_816068C0(s32 arg0, s32 arg1, u16 arg2, u16 arg3) {
         x += 0x1C;
     }
 
-    gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
+    gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094F50));
 }
 
 /* mkdraft:func_81606B5C begin */
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 extern void func_816077B8(u16 arg0, u16 arg1, u16 arg2);
 extern void func_81606694(s32, s32, s32);
 extern void func_81606800(s32, s32);
@@ -931,7 +930,7 @@ void func_81606B5C(s32 arg0, s32 arg1, u16 arg2, u16 arg3)
   s32 y_offset;
   s32 p;
   s32 row;
-  gSPDisplayList((*((Gfx **) (&D_800D0510)))++, D_80094E38);
+  gSPDisplayList((*((Gfx **) (&D_800D0510)))++, ((u8 *)D_80094E38));
   gDPSetRenderMode((*((Gfx **) (&D_800D0510)))++, 0x0F0A7008, 0);
   gDPSetCombine((*((Gfx **) (&D_800D0510)))++, 0x30B261, 0x5566FF7F);
   gDPSetEnvColor((*((Gfx **) (&D_800D0510)))++, 0, 0, 0, 255);
@@ -974,7 +973,7 @@ void func_81606B5C(s32 arg0, s32 arg1, u16 arg2, u16 arg3)
     row++;
   }
 
-  gSPDisplayList((*((Gfx **) (&D_800D0510)))++, D_80094F50);
+  gSPDisplayList((*((Gfx **) (&D_800D0510)))++, ((u8 *)D_80094F50));
 }
 /* mkdraft:func_81606B5C end */
 
@@ -1022,16 +1021,16 @@ void func_81606FE0(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
     } rect;
 
     func_81606E84(&rect.x, arg0, arg1, arg2, arg3);
-    gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
+    gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094E38));
     func_8004D1FC((void *)D_8160BDB0);
     gDPSetRenderMode((*(Gfx **)&D_800D0510)++, 0x0F0A7008, 0);
     func_81602240(rect.x + rect.width / 2 - 4, arg1 + 29, 8.0f, 6.0f, 0, 0, 1.0f, 1.0f);
-    gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
+    gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094F50));
 }
 
 #define GFX_DL (*(Gfx **)&D_800D0510)
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 // PORT: func_8004D19C is declared in port_types.h
 void func_8160710C(s32 arg0, s32 arg1) {
     gSPDisplayList(GFX_DL++, D_80094E38);
@@ -1079,19 +1078,20 @@ void func_81607408(void) {
     Fragment11_SetClippedScissor(&D_800D0510, 0, 0, 640, 480);
 }
 
-/* mkdraft:func_81607440 begin */
+/* mkdraft:Fragment11_DrawScrollBar begin */
 extern void Fragment11_SetClippedScissor(void *, s16, s16, s16, s16);
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 extern void func_8004D1FC(void *);
 extern void func_81607408(void);
 
 
-void func_81607440(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
+// A list scroll bar at (arg0, arg1, arg2, arg3): the track, then the two-piece thumb at fraction arg4 (0 top, 1 bottom).
+void Fragment11_DrawScrollBar(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     Gfx *gfx;
     Gfx *gfx2;
 
-    func_816054D8(arg0, arg1, arg2, arg3);
+    Fragment11_DrawScrollBarTrack(arg0, arg1, arg2, arg3);
     Fragment11_SetClippedScissor(&D_800D0510, (s16)arg0, (s16)arg1, (s16)arg2, arg3);
     arg1 = (s32)((f32)(arg1 + 13) + ((f32)(arg3 - 26) * arg4));
     gSPDisplayList(GFX_DL++, D_80094E38);
@@ -1111,7 +1111,7 @@ void func_81607440(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     gSPDisplayList(GFX_DL++, D_80094F50);
     func_81607408();
 }
-/* mkdraft:func_81607440 end */
+/* mkdraft:Fragment11_DrawScrollBar end */
 
 f32 func_8160762C(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     f32 result;
@@ -1134,22 +1134,22 @@ f32 func_8160762C(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
 
 void *func_81607680(u16 arg0, u16 arg1, u16 arg2) {
     if (arg0 <= 0) {
-        return (arg1 & 1) ? &D_8160BE6C : &D_8160BE64;
+        return (arg1 & 1) ? D_8160BE6C : D_8160BE64;
     }
     if (arg0 >= arg2) {
-        return (arg1 & 0x400) ? &D_8160BE68 : &D_8160BE64;
+        return (arg1 & 0x400) ? D_8160BE68 : D_8160BE64;
     }
-    return (arg1 & (1 << arg0)) ? &D_8160BE60 : &D_8160BE64;
+    return (arg1 & (1 << arg0)) ? D_8160BE60 : D_8160BE64;
 }
 
 void *func_8160771C(u16 arg0, u16 arg1, u16 arg2) {
     if (arg0 <= 0) {
-        return (arg1 & 1) ? &D_8160BE7C : &D_8160BE74;
+        return (arg1 & 1) ? D_8160BE7C : D_8160BE74;
     }
     if (arg0 >= arg2) {
-        return (arg1 & 0x400) ? &D_8160BE78 : &D_8160BE74;
+        return (arg1 & 0x400) ? D_8160BE78 : D_8160BE74;
     }
-    return (arg1 & (1 << arg0)) ? &D_8160BE70 : &D_8160BE74;
+    return (arg1 & (1 << arg0)) ? D_8160BE70 : D_8160BE74;
 }
 
 void func_816077B8(u16 arg0, u16 arg1, u16 arg2) {
@@ -1178,8 +1178,8 @@ extern void func_800499EC(void);
 extern void *func_8004C8A0();
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 
 // Draws one string row of a HUD element: formats the text with font 15, measures
 // it (func_80049148 with the "%s%s" format at D_8160C110), and when arg2 is set
@@ -1226,10 +1226,10 @@ void func_816078C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     width = func_80049148(4, 1, D_8160C110, format, buf);
     offset = -(((arg2 != 0) ? 0x10 : 0) + width) / 2;
     if (arg2 != 0) {
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
+        gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094E38));
         gDPSetEnvColor((*(Gfx **)&D_800D0510)++, 255, 255, 0, 255);
         func_8004D19C(arg0 + offset + width, arg1, func_8004C990(0x2F, 1), 0, 0);
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
+        gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094F50));
     }
     func_800498C4();
     func_800496A4(4, 1);
@@ -1354,19 +1354,19 @@ void func_8160852C(void) {
     func_8004D1FC(D_8160BDB4);
 }
 
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 void func_81608550(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     Gfx *gfx;
     if (arg2 != 0) {
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
+        gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094E38));
         if (arg3 != 0) {
             gDPSetEnvColor((*(Gfx **)&D_800D0510)++, 0xFF, 0xAA, 0, (u32)(255.0f * arg4));
         } else {
             gDPSetEnvColor((*(Gfx **)&D_800D0510)++, 0x82, 0x82, 0x82, (u32)(255.0f * arg4));
         }
         func_81602240((f32)arg0, (f32)arg1, 16.0f, 16.0f, 0, 0, 1.0f, 1.0f);
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
+        gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094F50));
     }
 }
 
@@ -1456,8 +1456,8 @@ s32 func_816089E0(void) {
     return *cached_image;
 }
 
-extern u8 D_80094D90[];
-extern u8 D_80094DB8[];
+// PORT: D_80094D90 is declared in a header
+// PORT: D_80094DB8 is declared in a header
 extern void Gfx_FillRectRgb(s16, s16, s16, s16, u32, u32, u32);
 extern void Gfx_FillRectRgba(s16, s16, s16, s16, u32, u32, u32, u32);
 void func_81608A38(s32 arg0, s32 arg1, u8 arg2, f32 arg3) {
@@ -1552,7 +1552,9 @@ void func_81609344(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){s32 width=arg4?
 
 void func_8160945C(s16 *arg0, s16 *arg1, s16 *arg2, f32 arg3) { arg0[0] = arg1[0] + (arg2[0] - arg1[0]) * arg3; arg0[1] = arg1[1] + (arg2[1] - arg1[1]) * arg3; arg0[2] = arg1[2] + (arg2[2] - arg1[2]) * arg3; arg0[3] = arg1[3] + (arg2[3] - arg1[3]) * arg3; }
 
-const u8 D_8160C128[0x58] = { 0x00, 0x3A, 0x00, 0xA5, 0x02, 0x0F, 0x01, 0x1B, 0x00, 0x35, 0x00, 0x46, 0x02, 0x19, 0x01, 0x80, 0x00, 0x55, 0x00, 0x67, 0x01, 0xD8, 0x01, 0x3E, 0x00, 0x2F, 0x01, 0x27, 0x02, 0x24, 0x00, 0x9F, 0x00, 0x2F, 0x01, 0xF4, 0x02, 0x24, 0x00, 0x9F, 0xFD, 0xF1, 0x00, 0xA5, 0x02, 0x0F, 0x01, 0x1B, 0x00, 0x35, 0x00, 0x46, 0x02, 0x19, 0x00, 0xBF, 0x02, 0x80, 0x00, 0xA5, 0x02, 0x0F, 0x01, 0x1B, 0x02, 0x80, 0x01, 0x27, 0x02, 0x24, 0x00, 0x9F, 0xFD, 0xDC, 0x01, 0x27, 0x02, 0x24, 0x00, 0x9F, 0x00, 0x35, 0x01, 0xE0, 0x02, 0x19, 0x00, 0x14 };
+// Panel rectangles (x, y, width, height) that func_81609530 hands out by index.
+// PORT: s16 values (retail's big-endian .rodata bytes, read as s16 by func_8160945C).
+const s16 D_8160C128[11][4] = { { 58, 165, 527, 283 }, { 53, 70, 537, 384 }, { 85, 103, 472, 318 }, { 47, 295, 548, 159 }, { 47, 500, 548, 159 }, { -527, 165, 527, 283 }, { 53, 70, 537, 191 }, { 640, 165, 527, 283 }, { 640, 295, 548, 159 }, { -548, 295, 548, 159 }, { 53, 480, 537, 20 } };
 // .rodata color read by func_8160955C (still assembly).
 const u8 D_8160C180[8] = { 0x96, 0x96, 0x96, 0xFF, 0xFF, 0x00, 0x00, 0x00 };
 
@@ -1560,7 +1562,7 @@ void *func_81609530(s32 arg0) {
     if ((arg0 < 0) || (arg0 >= 0xB)) {
         return NULL;
     }
-    return (arg0 * 8) + D_8160C128;
+    return (void *)D_8160C128[arg0];
 }
 
 /* mkdraft:func_8160955C begin */
@@ -1608,8 +1610,8 @@ void func_8160955C(s32 arg0, s32 arg1, s32 arg2) {
 extern s32 func_8004CA10(void *);
 extern s32 func_8004CA24(void *);
 // PORT: func_8004D19C is declared in port_types.h
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 void func_816098B0(void *arg0, Color_RGB8 *arg1) {
     s32 x;
     s32 y;

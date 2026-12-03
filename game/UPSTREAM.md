@@ -4,9 +4,64 @@ This directory is the `src/`, `include/` and `lib/ultralib/` of the Pokémon Sta
 [team-hippodrome/pokestadiumgs](https://github.com/team-hippodrome/pokestadiumgs), with the port's changes edited in
 place (marked `PORT` where they are port-only).
 
-Last synced with: `903a3c7` (`master`, 2026-11-30)
+Last synced with: `78fd1791` (`master`, decomp PR #2779)
 
 `README.md` is the decomp's own README.
 
 To sync with a newer decomp commit, three-way merge the decomp's changes since the commit above into this directory,
-then update the commit above.
+then update the commit above. Go one decomp PR (first-parent merge on `master`) at a time:
+
+1. `tools/sync_decomp.py --hold-layout <names> <pokestadiumgs> <from> <to>`: merges each changed file (renames followed)
+   with the port's copy as "ours"; conflicts keep diff3 markers. It never takes the decomp side of a hunk the port
+   changed. `<names>` lists the structs whose host layout differs from the N64's (`tools/layout_diff.py`, first column):
+   a function the decomp changed that uses one of them keeps its old text, and so does a changed definition of one of
+   them whose field types changed, because the decomp's form may read N64-layout memory (lifted data, blocks allocated
+   with N64 sizes) through the struct. Those are listed in `build/sync_held.txt`; append them to `sync_held.txt` here,
+   under the step, as follow-ups to port by hand (host-typed, the way the rest of the port is).
+2. `tools/sync_resolve_decls.py $(grep -rl '^<<<<<<< port' game)`: resolves the hunks where the decomp only deleted
+   lines or only changed declarations, keeping every line the port added. Resolve what is left by hand.
+3. Build with `ninja -k 0`. Clashes between the decomp's per-file headers and the port's host-typed prototypes:
+   `tools/strip_local_decls.py <port header> <names>` for names the port centralizes (port_types.h, main_pool.h,
+   memmap.h); otherwise the decomp header takes the port definition's signature, with a `PORT` note. Calls the decomp
+   leaves undeclared (IDO's implicit declarations) get the port's old declaration back.
+4. `tools/check_proto_width.py` (libclang) and `tools/audit_width.py <build dir>` on the old and new trees: no new
+   declaration/definition width mismatches, and every new pointer/integer warning explained.
+5. Build the decomp at `<to>` (`make extract && make rom`), then `tools/lift/regen_lift.sh`, `tools/gen_func_table.py`
+   and `tools/gen_fragment_entries.py` with `PORT_DECOMP_DIR` pointing at it.
+6. Boot to game frame 1540 (`PORT_SHOT_AT=300,600,900,1200,1540 PORT_STOP_AT=1540`) and byte-compare the pictures
+   with the same run of the tree before the sync; the boot is deterministic at those frames.
+
+Host-layout exceptions to the hold list: the port allocates these at their host size (GeoNode_Create* use
+`sizeof`, the load context and results are host objects), so the decomp's typed code on them is right and they are left
+out of `<names>`: the scene-graph nodes in `include/geo.h` (S1_GraphNode, S1_unk_D_86002F34_*, S1_unk_D_8690A610,
+S1_unk_func_80011B94, the display object S1_unk_D_86002F58_004_000 and its parts), SceneDirectionalLight,
+SceneBackgroundRequest, SceneLoadQueue, SceneLoadContext, SceneLoadResult, and Gfx. Still held: the graph commands
+(S1_unk_D_800ABE00_cmd*), the animation context S1_unk_D_800ABCC0*, S1_unk_func_80016B30_arg0,
+S1_unk_D_86002F34_000_014 and SceneAnimationBank, which are read from N64-layout data. Display objects that live in
+storage the lifter sizes for the N64 (`unsigned char[N64 size]` in lift_data.c, e.g. fragment 53's D_86510010) are
+not host objects: code that indexes them stays in the port's form until the lift gives them host-sized storage.
+
+Shared globals (decomp PR #2777): the decomp moved most local `extern` declarations into central headers
+(variables.h, fragment30_globals.h, fragment64_shared.h). Where a central type would change how the port's code or the
+data lifter treats a global, the port keeps its own view, with a PORT note:
+- `D_80126420` is declared in geo.h as `S1_GraphNode[1]` (the decomp's `u8[]` would let the lifter place the
+  0x30-byte host node in 0x18 N64 bytes).
+- `D_88006020` is `F29TextMask[1]` (moved to fragment30_globals.h) so it is lifted in host layout.
+- `D_87F11980` is `u8 *` and `D_87F119DC` is `void *`: both objects are read at N64 byte offsets and their decomp
+  types have pointer fields.
+When a global's central type becomes a pointer, check the port's own lines for integer arithmetic on it
+(`X += 8` on a `Gfx *` skips 8 commands).
+
+State structs (decomp PR #2778): the decomp typed fragment state blocks (lab PC, minigame select, Mr. Mime, area
+select, ...) with structs that hold pointers, but the blocks are still allocated with their N64 sizes
+(`Util_Malloc(0x144)`). Those structs are on the hold list, their globals are `u8 *` in the port, and functions that
+reach them through `G->` keep the port text (listed in sync_held.txt). Porting one means allocating it with `sizeof`
+and typing every access in the same change.
+
+Extern unify (decomp PR #2779): the decomp removed the remaining local `extern` declarations, so each global now has
+one type, and the data lifter sizes and byte-swaps its storage from that type alone. After a sync step like this one,
+diff `lift_data.c` against the previous step (storage sizes, element types, aliases) and give the central declaration
+the port's type where the lift got worse, with a PORT note: `D_8418CA20[256]` (unsized, the table was clipped to 31
+entries) and `D_8AB11D08` as `void *` (it holds a pointer; as `u32` it had 4 bytes of storage). Also check the port's
+own lines that used a removed local declaration with a different element size; `wrapold.py` in the sync notes casts
+those uses back to the old view.

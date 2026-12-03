@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment25.h"
+#include "3A00.h"
+#include "4CC20.h"
 
 
 /* C-owned .rodata slice [0x82104110, 0x82104130), the yaml subsegment
@@ -218,9 +220,6 @@ f32 D_82103DB0 = 0.0f;
 f32 D_82103DB4 = 2.094395161f;
 
 extern u8 *D_82103DC8[3];
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 // Draws a sparkle's trail, oldest point first, the newest one white.

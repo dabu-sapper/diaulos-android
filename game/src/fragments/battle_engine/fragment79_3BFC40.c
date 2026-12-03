@@ -1,23 +1,15 @@
 #include "global.h"
 #include "fragment79.h"
+#include "638E0.h"
+#include "63CF0.h"
+#include "641E0.h"
 
 
-extern u8 *func_84154B64(u8);
-extern u8 *func_84154B30(u8);
 extern void *func_84156590(u8);
 extern s32 func_84156618(u8, u8, s32);
-extern u8 func_80062D20(u8);
 extern void func_8414A180(u8 *, u8, u8);
-extern u8 * func_84154B64(u8);
 extern void func_8414D198(void *, u8);
-extern u16 func_84148520(u16, u16, u8);
-extern u8 * func_84154B30(u8);
-extern s32 func_84155544(u8 *, u8);
-extern s32 BattleRecord_HasMove(u8 *, u8);
-extern u8 func_80063660(u8);
 extern void * func_8414A3A0(u8);
-extern u8 * func_84154B30(u8);
-extern s32 func_84154B9C(u8, u16);
 void BattlePlan_ScoreSleep(void *plan, u8 side, u8 chance) {
     u8 *other;
     u8 *own;
@@ -46,9 +38,6 @@ void BattlePlan_ScoreSleep(void *plan, u8 side, u8 chance) {
 }
 
 extern s32 func_84155574(u8 *, u8);
-extern u8 func_80062D98(u8);
-extern s32 func_84155544(u8 *, u8);
-extern s32 func_841556C4(u8 *, u8);
 void BattlePlan_ScorePoison(u8 *plan, u8 side, u8 move, u8 chance) {
     u8 *own;
     u8 *other;
@@ -207,7 +196,6 @@ void BattlePlan_ScoreStatIncrease(u8 *plan, u8 side, u8 move, u8 chance, u8 stag
     *(u8 *)base |= 2;
 }
 
-extern u8 func_80062D5C(u8);
 void BattlePlan_ScoreStatReduction(u8 *plan, u8 side, u8 move, u8 chance, u8 stage, u8 drop) {
     u8 factor;
     u8 *own;
@@ -255,8 +243,6 @@ void BattlePlan_ScoreStatReduction(u8 *plan, u8 side, u8 move, u8 chance, u8 sta
     header->flags |= 2;
 }
 
-extern void BattlePlan_ScoreStatIncrease(u8 *, u8, u8, u8, u8, u8);
-extern void BattlePlan_ScoreStatReduction(u8 *, u8, u8, u8, u8, u8);
 void BattlePlan_ScoreHaze(u8 *plan, u8 side) {
     s32 first_stage;
     s32 second_stage;
@@ -284,9 +270,7 @@ void BattlePlan_ScoreHaze(u8 *plan, u8 side) {
     *(u8 *)base |= 2;
 }
 
-extern u8 func_80063660(u8);
 extern void * func_8414A3A0(u8);
-extern u8 * func_84154B30(u8);
 void BattlePlan_AddRampageBonus(u8 *plan, u8 side) {
     u8 *state;
     u8 *sub;
@@ -310,7 +294,6 @@ void BattlePlan_AddRampageBonus(u8 *plan, u8 side) {
 }
 
 extern void * func_8414A3A0(u8);
-extern u8 * func_84154B30(u8);
 void func_8415132C(void *arg0, u8 arg1) {
     uintptr_t base; /* PORT: holds a pointer (was s32) */
     u8 *sub;
@@ -338,8 +321,6 @@ void func_8415132C(void *arg0, u8 arg1) {
     }
 }
 
-extern u8 func_80062D98(u8);
-extern s32 func_84155544(u8 *, u8);
 s32 func_84151420(u8 *arg0, u8 arg1) {
     u8 value;
     u8 result;
@@ -351,7 +332,6 @@ s32 func_84151420(u8 *arg0, u8 arg1) {
     return 1;
 }
 
-extern s32 func_84151420(u8 *, u8);
 
 s32 func_84151498(u8 *arg0) {
     s32 i;
@@ -364,7 +344,6 @@ s32 func_84151498(u8 *arg0) {
     return 0;
 }
 
-extern u8 func_80063454(u8, u8, u8, s32);
 u8 BattlePlan_CountResistingMoveSlots(u8 side, u8 target_type) {
     u8 count;
     u8 *record;
@@ -429,7 +408,6 @@ void BattlePlan_AddFlinchBonus(u8 *plan, u8 side, u8 chance) {
 
 extern s32 func_8414A2DC(void);
 extern void * func_8414A3A0(u8);
-extern u8 *func_84154B64(u8);
 void func_8415178C(void *arg0, u8 arg1, u8 arg2) {
     void *state;
     uintptr_t base; /* PORT: holds a pointer (was s32) */
@@ -463,7 +441,6 @@ void func_841518D0(void *arg0, u8 arg1, u8 arg2) {
 
 extern s32 func_841493F4(void);
 extern void * func_8414A3A0(u8);
-extern u8 *func_84154B64(u8);
 void func_84151940(void *arg0, u8 arg1) {
     u8 *state;
     uintptr_t base; /* PORT: holds a pointer (was s32) */
@@ -483,7 +460,6 @@ void func_84151940(void *arg0, u8 arg1) {
 }
 
 extern void * func_8414A3A0(u8);
-extern u8 *func_84154B64(u8);
 void func_84151A5C(void *arg0, u8 arg1) {
     uintptr_t base; /* PORT: holds a pointer (was s32) */
     void *state;
@@ -501,7 +477,6 @@ void func_84151A5C(void *arg0, u8 arg1) {
 }
 
 extern void * func_8414A3A0(u8);
-extern u8 *func_84154B64(u8);
 void func_84151AF4(void *arg0, u8 arg1) {
     uintptr_t base; /* PORT: holds a pointer (was s32) */
     void *state;
@@ -620,7 +595,6 @@ void BattlePlan_AddLeechSeedBonus(u8 *plan, u8 side) {
 }
 
 extern void * func_8414A3A0(u8);
-extern u8 *func_84154B64(u8);
 void func_84152088(void *arg0, u8 arg1) {
     uintptr_t base; /* PORT: holds a pointer (was s32) */
     u8 *state;
@@ -644,9 +618,8 @@ void func_84152088(void *arg0, u8 arg1) {
 }
 
 extern void * func_8414A3A0(u8);
-extern u8 *func_84154B64(u8);
 void func_84152140(void *arg0, u8 arg1) {
-    s32 sp18;
+    uintptr_t sp18; /* PORT: holds a pointer (was s32) */
     uintptr_t base; /* PORT: holds a pointer (was s32) */
     u8 value;
     void *table;
@@ -667,11 +640,7 @@ void func_84152140(void *arg0, u8 arg1) {
     }
 }
 
-extern u8 func_80063454(u8, u8, u8, s32);
-extern u8 func_80062D98(u8);
 extern void * func_8414A3A0(u8);
-extern u8 *func_84154B64(u8);
-extern s32 func_84155544(u8 *, u8);
 void func_8415220C(void *arg0, u8 arg1) {
     void *ptr1;
     s32 index;
@@ -701,7 +670,6 @@ void func_8415220C(void *arg0, u8 arg1) {
 }
 
 extern void * func_8414A3A0(u8);
-extern u8 *func_84154B64(u8);
 void func_84152308(void *arg0, u8 arg1) {
     void *state;
     uintptr_t base; /* PORT: holds a pointer (was s32) */
@@ -727,12 +695,11 @@ void func_841523BC(void *arg0, u8 arg1) {
     base = (uintptr_t)arg0 + 4;
     if (((u8 *)D_841951F8[arg1])[9] >= 2) {
         *(u8 *)((u8 *)base + arg1 + 8) = 0xFF;
-        *(u8 *)((u8 *)base) |= 2;
+        *(u8 *)base |= 2;
     }
 }
 
 extern void * func_8414A3A0(u8);
-extern u8 *func_84154B64(u8);
 void func_84152408(void *arg0, u8 arg1) {
     u8 scratch[8];
     void *table;
@@ -778,7 +745,6 @@ u8 func_841524B4(arg0, side)
     return count;
 }
 
-extern s32 func_84154B9C(u8, u16);
 void BattlePlan_AddHealBellBonus(u8 *plan, u8 side) {
     u8 *own;
     uintptr_t base; /* PORT: holds a pointer (was s32) */
@@ -796,7 +762,6 @@ void BattlePlan_AddHealBellBonus(u8 *plan, u8 side) {
     }
 }
 
-extern s32 func_80063754(s32);
 void BattlePlan_AddStealableItemBonus(u8 *plan, u8 side) {
     u8 *own;
     u8 *other;
@@ -816,7 +781,6 @@ void BattlePlan_AddStealableItemBonus(u8 *plan, u8 side) {
 }
 
 extern void * func_8414A3A0(u8);
-extern u8 *func_84154B64(u8);
 void func_841526CC(void *arg0, u8 arg1) {
     uintptr_t base; /* PORT: holds a pointer (was s32) */
     void *state;
@@ -835,8 +799,6 @@ void func_841526CC(void *arg0, u8 arg1) {
 
 extern s32 func_841493F4(void);
 extern void * func_8414A3A0(u8);
-extern u8 *func_84154B64(u8);
-extern s32 func_841556C4(u8 *, u8);
 void func_84152764(void *arg0, u8 arg1)
 {
     u8 *state;
@@ -864,7 +826,6 @@ void func_84152764(void *arg0, u8 arg1)
 }
 
 extern void * func_8414A3A0(u8);
-extern u8 *func_84154B64(u8);
 void func_841528C4(void *arg0, u8 arg1) {
     uintptr_t base; /* PORT: holds a pointer (was s32) */
     u8 *state;
@@ -884,8 +845,6 @@ void func_841528C4(void *arg0, u8 arg1) {
     }
 }
 
-extern void BattlePlan_ScoreStatIncrease(u8 *, u8, u8, u8, u8, u8);
-extern void BattlePlan_ScoreStatReduction(u8 *, u8, u8, u8, u8, u8);
 void BattlePlan_ScoreCurse(u8 *plan, u8 side) {
     u8 *own;
     u8 *other;
@@ -911,7 +870,6 @@ void BattlePlan_ScoreCurse(u8 *plan, u8 side) {
 }
 
 extern void * func_8414A3A0(u8);
-extern u8 *func_84154B64(u8);
 
 
 void func_84152AC0(void *arg0, u8 arg1) {
@@ -946,8 +904,6 @@ extern void * func_8414A3A0(u8);
 extern u8 * func_84154B30(u8);
 void func_84152C34(void *arg0, u8 arg1) { uintptr_t base; /* PORT: holds a pointer (was s32) */ void *table; u32 *entry; u8 amount; base = (uintptr_t)arg0 + 4; if ((func_84154B30((0x1 - (u32)arg1) & 0xFF)[3] & 1) == 0) { *(u8 *)((u8 *)base + (u32)arg1 + 8) = 0xFF; amount = func_8414A2AC(); table = func_8414A3A0(arg1); entry = (u32 *)((u8 *)base + ((u32)arg1 << 2) + 0x34); *entry += *(u8 *)((u8 *)table + 0x38) * amount; *(u8 *)base |= 2; } }
 
-extern u8 func_80062D5C(u8);
-extern u8 func_80062D98(u8);
 s32 BattlePlan_HasOnlyNormalOrFightingMoves(u8 *state) {
     s32 i;
     u16 type;
@@ -1076,7 +1032,7 @@ void BattlePlan_ScoreEndure(u8 *plan, u8 side) {
     *(u8 *)base |= 2;
 }
 
-extern void func_84151B8C(void *, u8, u8);
+extern void func_84151B8C(void *arg0, u8 arg1, u8 arg2);
 extern u8 *func_84154B64(u8);
 void func_84153304(void *arg0, u8 arg1, u8 arg2) { // PORT: arg0 is the plan (was s32)
     if ((s32) (*(u8 *)((u8 *)(func_84154B64((1 - arg1) & 0xFF)) + (0xD))) < 0xD) {
@@ -1086,7 +1042,6 @@ void func_84153304(void *arg0, u8 arg1, u8 arg2) { // PORT: arg0 is the plan (wa
 
 extern s32 func_80064474(u8, u16);
 extern void * func_8414A3A0(u8);
-extern u8 *func_84154B64(u8);
 void func_8415335C(void *arg0, u8 arg1) {
     u8 val1;
     void *ptr1, *ptr2;
@@ -1112,9 +1067,7 @@ void func_8415335C(void *arg0, u8 arg1) {
     }
 }
 
-extern s32 func_841556C4(u8 *, u8);
 extern void * func_8414A3A0(u8);
-extern u8 * func_84154B30(u8);
 void func_84153454(void *arg0, u8 arg1) {
     u8 *state;
     u8 *sub;
@@ -1182,9 +1135,6 @@ void BattlePlan_AddConditionCountBonus(u8 *state, u8 side) {
 }
 
 extern u8 func_84148C74(u8);
-extern u8 func_80062D98(u8);
-extern s32 BattleRecord_HasPoweredMoveOfType(u8 *, u8);
-extern s32 BattleRecord_HasMove(u8 *, u8);
 void BattlePlan_AddRainDanceBonus(u8 *plan, u8 side) {
     u8 *own;
     BattlePlanScoreHeader *base;
@@ -1235,8 +1185,6 @@ void BattlePlan_AddSunnyDayBonus(u8 *plan, u8 side) {
     }
 }
 
-extern void BattlePlan_ScoreStatIncrease(u8 *, u8, u8, u8, u8, u8);
-extern u8 *func_84154B64(u8);
 void func_84153A64(void *arg0, u8 arg1)
 {
   u8 *state;
@@ -1289,7 +1237,6 @@ void BattlePlan_AddPsychUpBonus(u8 *plan, u8 side) {
 }
 
 extern void * func_8414A3A0(u8);
-extern u8 *func_84154B64(u8);
 void func_84153D94(void *arg0, u8 arg1)
 {
   uintptr_t base; /* PORT: holds a pointer (was s32) */
@@ -1308,10 +1255,6 @@ void func_84153D94(void *arg0, u8 arg1)
   }
 }
 
-extern u8 func_80062D20(u8 arg0);
-extern u8 func_80062F2C(u8 arg0);
-extern u8 func_84154B24(void);
-extern void func_84152AC0(void *, u8);
 
 
 void func_84153E28(void *arg0, u8 arg1) {

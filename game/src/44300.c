@@ -3,6 +3,8 @@
 #include "3FBE0.h"
 #include "4C2E0.h"
 #include "229E0.h" // S1_GraphNode, the camera and model nodes, SceneLoadContext
+extern void GfxImage_AttachDepthBuffer(u8 *, u8 *); // PORT: declaration kept from the port branch (merge)
+extern s32 func_8006456C(s32); // PORT: declaration kept from the port branch (merge)
 
 
 // Geo callback in the icon scene's layout (D_80094CF8): remembers the model node.
@@ -33,7 +35,6 @@ void func_80043714(PokeIconList44300 *arg0, s32 arg1, s32 arg2) {
 
 // PORT: main_pool_alloc is declared in main_pool.h
 // PORT: func_800071A4 is declared in port_types.h
-extern void GfxImage_AttachDepthBuffer(u8 *, u8 *);
 
 // Same code as Pokemon Stadium's PokeIcon_CreateRenderList (src/poke_icon.c): allocates
 // arg1 slots, each with an arg2 x arg3 16-bit color image cleared to 0 and sharing the
@@ -177,15 +178,18 @@ extern s8 D_80094CF4;
 extern Gfx *D_800D0510;
 extern s32 Pokemon_GetDisplaySpecies();
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *, s16, s16, void *);
 extern void GfxImage_SetRenderTarget(Gfx **displayList, GfxImage *image);// PORT: as defined in game/src/7A50.c
+extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
+// PORT: func_8003F1DC is declared in port_types.h
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data); // PORT: as defined in src/3FBE0.c
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void func_8003C964(s32);
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void GfxImage_FillCurrent(Gfx **, u16);
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
-extern s32 SceneObject_SetModelVariant(u8 *, s32, u16);
-extern void ModelAnim_SetFrame(u8 *, s16);
+// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
+extern s32 SceneObject_SetModelVariant(u8 *object, s32 kind, u16 value); // PORT: as defined in src/3FBE0.c
+extern void ModelAnim_SetFrame(u8 *arg0, s16 value); // PORT: as defined in src/3EA20.c
 
 // Three-component vector copied into the model's 0x24 field.
 
@@ -256,8 +260,7 @@ void func_80043C14(PokeIconList44300 *arg0, s32 arg1) {
 
 
 extern u16 Color_AdjustRGB5551(u16, ColorAdjustment); // PORT: as in 229E0.h; the packed adjustment word is passed as a ColorAdjustment
-extern s32 Pokemon_GetDisplaySpecies();
-extern s32 func_8006456C(s32);
+// PORT: Pokemon_GetDisplaySpecies is declared in 641E0.h
 // PORT: func_800427B8 is declared in port_types.h
 // PORT: func_800428F8 is declared in port_types.h
 // PORT: func_80041FD0 is declared in port_types.h

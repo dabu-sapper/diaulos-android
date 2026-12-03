@@ -1,6 +1,13 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment47.h"
+#include "72540.h"
+#include "3EA20.h"
+#include "3FBE0.h"
+#include "38A00.h"
+#include "BF50.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void GeoRender_AdvanceFrameCounter(void);
@@ -14,7 +21,6 @@ void func_800225C4(s32);
 /* mkdraft:func_86004840 begin */
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
-extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 extern void func_87C037C0(void *, void *);
 
@@ -67,9 +73,7 @@ void func_86004968(void *arg0) {
         }
     }
 }
-extern void ModelAnim_SetAnimation(void *, s32);
-extern void ModelAnim_SetSpeed(void *, s32);
-extern void ModelAnim_SetFrame(void *, s16);
+extern s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation); // PORT: as defined in src/3FBE0.c
 void func_860049B8(Func860049B8Context *arg0, f64 arg1) {
     s32 i;
     s32 j;
@@ -190,11 +194,8 @@ void func_86004F2C(void *arg0, void *arg1, Fragment47Vec3d *arg2)
     }
 }
 
-extern s32 MathUtil_Random16(void);
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern s32 func_8004C8C0(u16 arg0);
-extern s32 func_80071940(s32 arg0, s32 arg1);
-extern void func_80071A40(s32 arg0, s16 *arg1);
 extern s32 func_8600062C();
 extern void func_87F00030(void);
 extern void func_87F01870(void *arg0);
@@ -260,7 +261,6 @@ extern void func_87F02CB0(s32, s32);
 extern void func_86002470(u8 *object, s32 resource_file, s32 *models);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_2471D0.c
 extern void func_86001A60(u8 *arg0, s32 *arg1);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_2471D0.c
 // PORT: func_8003F018 is declared in port_types.h
-extern s32 func_80071ADC(s32, s32);
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void func_86007648(s32, s32);
 
@@ -356,7 +356,6 @@ extern void func_87C00120(void *arg0, f64 arg1, f64 arg2, f64 arg3);
 extern f64 func_86004EA8(void *arg0, void *arg1);
 extern f32 __sinf(f32 arg0);
 extern f32 __cosf(f32 arg0);
-extern s32 D_8600E038;
 
 
 s32 func_86005434(s32 arg0) {
@@ -481,7 +480,6 @@ s32 func_86005434(s32 arg0) {
     return 1;
 }
 
-extern f64 D_8600DEB0;
 extern void func_86007D98(void *arg0, f64 arg1, f64 arg2, f64 arg3);
 extern f64 func_8600853C(void *arg0, void *arg1, f64 arg2, f64 arg3, void *arg4);
 extern void func_86009674(void *arg0, void *arg1, f64 arg2);
@@ -621,7 +619,7 @@ void func_86005A00(void *arg0, f32 *arg1, f32 *arg2) {
 /* mkdraft:func_86005A00 end */
 
 /* mkdraft:func_86005B3C begin */
-extern void ModelAnim_SetAnimation(void *, s32);
+extern s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation); // PORT: as defined in src/3FBE0.c
 
 extern s32 D_8600E0DC;
 extern f64 D_8600E100;
@@ -747,7 +745,7 @@ void func_86005CB4(s32 state, f64 step, s32 enabled)
         // IDO schedules this controller tail together with the integration loop.
         if (buttons)
         {
-            func_860022F8(player); } controller++; player += 6552; } while (((u8 *) controller) != ((u8 *) (&D_800CE100))); for (left = players; (*left) != 0; left++) { func_860095B8(*left, step); }
+            func_860022F8(player); } controller++; player += 6552; } while (((u8 *) controller) != ((u8 *) (&D_800CE060[4])) /* PORT: array end, D_800CE100 is not adjacent on the host */); for (left = players; (*left) != 0; left++) { func_860095B8(*left, step); }
     for (left = players; (*left) != 0; left++)
     {
         mode = 0;
@@ -868,7 +866,6 @@ void func_86006364(s32 arg0) {
 }
 
 extern s32 func_87F08208(void *);
-extern void func_800226C0(s32);
 extern s32 StageContext_GetFadeMode(void);
 extern void func_860057D0(s32, f64);
 extern void func_86006364(s32);
@@ -1109,7 +1106,6 @@ void func_86006D24(s32 arg0) {
 
 
 extern s32 func_80008970(void);
-extern s32 func_80001FF0(void);
 extern void func_87F0D5B8(void *);
 extern void func_860033E8(void *);
 extern s32 func_87F0C6F4(void *);
@@ -1164,9 +1160,6 @@ void func_86006D64(s32 state) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
@@ -1175,7 +1168,6 @@ extern f32 func_87C039D4(void *, void *, f32 *);
 extern void func_86000C6C(u8 *, s32, void *, f32, f32);
 extern void func_86000CCC(u8 *);
 extern Vec3f D_8600D2C0;
-extern f64 D_8600DF20;
 extern s32 D_8600E03C;
 extern void func_8600B474(void *arg0, u32 hold_animation);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_2507E0.c
 extern void func_87F07FE8(void *);

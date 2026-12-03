@@ -1,5 +1,6 @@
 #include "global.h"
 #include "CE80.h"
+#include "14640.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void AudioStream_OpenChannel(void*, s32, void*);
@@ -188,11 +189,8 @@ void func_8000C280(s32 num_samples, s32 update_index, s32 reverb_index)
     }
 }
 
-extern Acmd *func_8000DDC8(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisReverb *reverb);
-extern Acmd *func_8000DE34(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisReverb *reverb);
 // GB APU channel slots, initialized by func_8000C614 and serviced by func_8000C6D8.
 extern GbApuChannelSlot D_800D1220[7];
-extern u8 D_8011EBF0[];
 void func_8000C614(s32 arg0)
 {
     s32 i;
@@ -387,7 +385,6 @@ void func_8001FC60(void* dst, const void* src);
     }
 }
 
-extern Acmd *func_8000E1E4(s16 *ai_buf, s32 num_samples_per_update, Acmd *cmd, s32 update_index);
 // Same code as Majora's Mask AudioSynth_Update (src/audio/lib/synthesis.c).
 Acmd *func_8000CDB8(Acmd *abi_cmd_start, s32 *num_abi_cmds, s16 *ai_buf_start, s32 num_samples_per_frame)
 {
@@ -521,7 +518,6 @@ Acmd *func_8000D1D8(Acmd *cmd, s32 num_samples_per_update, SynthesisReverb *reve
     return cmd;
 }
 
-extern Acmd *func_8000DC7C(Acmd *cmd, u16 dmem, u16 size, u32 start_addr);
 // Same code as Majora's Mask AudioSynth_SaveResampledReverbSamples (src/audio/lib/synthesis.c).
 Acmd *func_8000D374(Acmd *cmd, SynthesisReverb *reverb, s16 update_index)
 {
@@ -638,7 +634,7 @@ Acmd *func_8000D7B8(Acmd *cmd, SynthesisReverb *reverb, s32 update_index)
 }
 void func_8000D7B8_padding(void) {}
 
-void func_8000D880(u8 *arg0, s32 arg1, s32 arg2) { *(u32 *)(arg0 + 0) = ((u32)arg1 & 0x00FFFFFF) | 0x02000000; *(u32 *)(arg0 + 4) = arg2; }
+void func_8000D880(u8 *arg0, s32 arg1, s32 arg2) { ((Acmd *)arg0)->words.w0 = ((u32)arg1 & 0x00FFFFFF) | 0x02000000; ((Acmd *)arg0)->words.w1 = arg2; }
 
 void func_8000D8A0(void) {}
 void func_8000D8A0_padding(void) {}
@@ -650,9 +646,9 @@ void func_8000D8A0_padding6(void) {}
 
 void func_8000D8D8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
-  *((s32 *) (((u8 *) arg0) + 0)) = (s32) ((((arg1 & 0xFF) << 0x10) | 0x08000000) | (arg2 & 0xFFFF));
-  *((s32 *) (((u8 *) arg0) + 4)) = (s32) ((arg3 << 0x10) | (arg4 & 0xFFFF));
-  *((s32 *) (((u8 *) arg0) + 4)) = (s32) (((arg3 << 3) << 13) | (arg4 & 0xFFFF));
+  ((Acmd *)arg0)->words.w0 = (s32) ((((arg1 & 0xFF) << 0x10) | 0x08000000) | (arg2 & 0xFFFF));
+  ((Acmd *)arg0)->words.w1 = (s32) ((arg3 << 0x10) | (arg4 & 0xFFFF));
+  ((Acmd *)arg0)->words.w1 = (s32) (((arg3 << 3) << 13) | (arg4 & 0xFFFF));
 }
 
 void func_8000D90C(void) {}
@@ -660,8 +656,8 @@ void func_8000D90C_padding(void) {}
 
 void func_8000D91C(void *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-  *((s32 *) (((u8 *) arg0) + 0)) = (s32) ((arg1 & 0xFFFFFF) | 0x0A000000);
-  *((s32 *) (((u8 *) arg0) + 4)) = (s32) (((arg2 << 4) << 12) | (arg3 & 0xFFFF));
+  ((Acmd *)arg0)->words.w0 = (s32) ((arg1 & 0xFFFFFF) | 0x0A000000);
+  ((Acmd *)arg0)->words.w1 = (s32) (((arg2 << 4) << 12) | (arg3 & 0xFFFF));
 }
 
 void func_8000D948(void) {}
@@ -671,22 +667,22 @@ void func_8000D948_padding3(void) {}
 
 void func_8000D968(void *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-  *((s32 *) (((u8 *) arg0) + 0)) = (arg3 & 0xFFFF) | 0x11000000;
-  *((s32 *) (((u8 *) arg0) + 4)) = (s32) (((arg1 << 8) << 8) | (arg2 & 0xFFFF));
+  ((Acmd *)arg0)->words.w0 = (arg3 & 0xFFFF) | 0x11000000;
+  ((Acmd *)arg0)->words.w1 = (s32) (((arg1 << 8) << 8) | (arg2 & 0xFFFF));
 }
 
 void func_8000D98C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
-  *((s32 *) (((u8 *) arg0) + 0)) = (s32) ((((arg1 & 0xFF) << 0x10) | 0x12000000) | (arg2 & 0xFFFF));
-  *((s32 *) (((u8 *) arg0) + 4)) = (s32) (((arg3 << 4) << 12) | (arg4 & 0xFFFF));
+  ((Acmd *)arg0)->words.w0 = (s32) ((((arg1 & 0xFF) << 0x10) | 0x12000000) | (arg2 & 0xFFFF));
+  ((Acmd *)arg0)->words.w1 = (s32) (((arg3 << 4) << 12) | (arg4 & 0xFFFF));
 }
 
 void func_8000D9C0(void) {
 }
 
 void func_8000D9C8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    (*(s32 *)((u8 *)(arg0) + (0))) = (s32) ((((arg2 >> 4) & 0xFF) << 0x10) | 0x14000000 | (arg1 & 0xFFFF));
-    (*(s32 *)((u8 *)(arg0) + (4))) = arg3;
+    ((Acmd *)arg0)->words.w0 = (s32) ((((arg2 >> 4) & 0xFF) << 0x10) | 0x14000000 | (arg1 & 0xFFFF));
+    ((Acmd *)arg0)->words.w1 = arg3;
 }
 
 void func_8000D9F0(void) {
@@ -694,17 +690,17 @@ void func_8000D9F0(void) {
 
 void func_8000D9F8(void *arg0, s32 arg1, s32 arg2)
 {
-  u8 *new_var;
-  new_var = (u8 *) arg0;
-  *((s32 *) (new_var + 0)) = 0x16000000;
- do { *((s32 *) (((u8 *) arg0) + 4)) = (s32) (((arg1 << 7) << 9) | (arg2 & 0xFFFF)); } while (0);
+  Acmd *new_var;
+  new_var = (Acmd *) arg0;
+  new_var->words.w0 = 0x16000000;
+ do { ((Acmd *)arg0)->words.w1 = (s32) (((arg1 << 7) << 9) | (arg2 & 0xFFFF)); } while (0);
 }
 
 void func_8000DA14(void) {}
 void func_8000DA14_padding(void) {}
 void func_8000DA14_padding2(void) {}
 
-void func_8000DA2C(u8 *arg0, s32 arg1, s32 arg2) { *(u32 *)(arg0 + 0) = 0x17000000 | (((u32)arg1 & 0xFF) << 16); *(u32 *)(arg0 + 4) = arg2; }
+void func_8000DA2C(u8 *arg0, s32 arg1, s32 arg2) { ((Acmd *)arg0)->words.w0 = 0x17000000 | (((u32)arg1 & 0xFF) << 16); ((Acmd *)arg0)->words.w1 = arg2; }
 
 void func_8000DA48(u32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0[0] = ((arg1 & 0xFF) << 16) | 0x0E000000 | (arg4 & 0xFFFF);
@@ -713,9 +709,9 @@ void func_8000DA48(u32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 void func_8000DA7C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
-  u8 *p = arg0;
-  *((u32 *) (p + 0x00)) = ((arg4 & 0xFF) << 16) | (arg3 & 0xFFFF);
-  *((u32 *) (p + 0x04)) = ((arg1 << 14) << 2) | (arg2 & 0xFFFF);
+  Acmd *p = arg0;
+  p->words.w0 = ((arg4 & 0xFF) << 16) | (arg3 & 0xFFFF);
+  p->words.w1 = ((arg1 << 14) << 2) | (arg2 & 0xFFFF);
 }
 
 void ParticleGfx_NoopStub2(void) {}
@@ -727,9 +723,9 @@ void func_8000DAA8_padding5(void) {}
 void func_8000DAA8_padding6(void) {}
 void func_8000DAA8_padding7(void) {}
 
-void func_8000DAE8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) { *(u32 *)(arg0 + 0) = 0x07000000 | (((u32)arg1 & 0xFF) << 16) | ((u32)arg2 & 0xFFFF); *(u32 *)(arg0 + 4) = arg3; }
+void func_8000DAE8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) { ((Acmd *)arg0)->words.w0 = 0x07000000 | (((u32)arg1 & 0xFF) << 16) | ((u32)arg2 & 0xFFFF); ((Acmd *)arg0)->words.w1 = arg3; }
 
-void func_8000DB0C(u8 *arg0, s32 arg1, s32 arg2) { *(u32 *)(arg0 + 0) = 0x07020000 | ((u32)arg1 & 0xFFFF); *(u32 *)(arg0 + 4) = arg2; }
+void func_8000DB0C(u8 *arg0, s32 arg1, s32 arg2) { ((Acmd *)arg0)->words.w0 = 0x07020000 | ((u32)arg1 & 0xFFFF); ((Acmd *)arg0)->words.w1 = arg2; }
 
 s32 func_8000DB24(s32 arg0, s32 arg1, u8 *arg2, s16 arg3)
 {
@@ -890,7 +886,6 @@ s32 func_8000E13C(s32 arg0, u8 *arg1, s16 arg2)
 }
 
 
-extern Acmd *func_8000E750(u32, NoteSampleStateGS *, NoteSynthesisStateGS *, s16 *, s32, Acmd *, s32);
 extern Acmd *(*D_80122A2C)(Acmd *cmd, s32 size, s32 update_index);
 
 // Same code as Majora's Mask AudioSynth_ProcessSamples (src/audio/lib/synthesis.c).
@@ -1093,7 +1088,6 @@ Acmd *func_8000FCF0(Acmd *cmd, NoteSampleState *sample_state, NoteSynthesisState
               _SHIFTL(o, 16, 16) | _SHIFTL(c, 0, 16))
 extern NoteGS *D_8011F2F8;
 extern void *(*D_80122A28)(SampleGS *, s32, s8, s32);
-extern void *func_80013C40(u32 devAddr, u32 size, s32 arg2, u8 *dmaIndexRef, s32 medium);
 
 // Same code as Majora's Mask AudioSynth_ProcessSample (src/audio/lib/synthesis.c),
 // from an earlier revision without the wave and comb-filter paths.

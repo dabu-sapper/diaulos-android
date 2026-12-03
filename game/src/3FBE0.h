@@ -2,6 +2,7 @@
 #define _3FBE0_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef struct unk_func_8003F5AC_arg1 {
     /* 0x00 */ u8 species;
@@ -16,5 +17,28 @@ typedef union { struct { s16 value; s16 pad; }; u32 raw; } SizeResult;
 
 /* Function prototypes */
 ColorAdjustment func_8003F5AC(unk_func_8003F5AC_arg1 *arg1);
+
+
+void ModelRenderer_InitDisplayRoots(void);
+// PORT: func_8003F018 is declared in port_types.h
+// PORT: func_8003F03C is declared in port_types.h
+// PORT: func_8003F1DC is declared in port_types.h
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
+// PORT: func_8003F498 is declared in port_types.h
+// PORT: func_8003F018 is declared in port_types.h
+// PORT: func_8003F03C is declared in port_types.h
+void func_8003F114(u8 *node, s16 animation, s16 model, void *data); // PORT: as defined in src/3FBE0.c
+// PORT: func_8003F1DC is declared in port_types.h
+// PORT: ModelAnim_SetEventTrack is declared in port_types.h
+// PORT: func_8003F498 is declared in port_types.h
+void func_8003F4E8(u8 *arg0, u8 value); // PORT: as defined in src/3FBE0.c
+void *func_8003F54C(void *arg0); // PORT: as defined in src/3FBE0.c
+void func_8003F818(SceneBackgroundRequest *arg0, void *arg1) ; // PORT: the port's declaration (merge)
+void func_8003F84C(SceneBackgroundRequest *arg0, void *value1, void *value2) ; // PORT: the port's declaration (merge)
+void func_8003F864(SceneBackgroundRequest *arg0) ; // PORT: the port's declaration (merge)
+void func_8003F904(SceneBackgroundRequest *arg0) ; // PORT: the port's declaration (merge)
+s32 func_8003F954(u16 value);
+s32 func_8003F970(s32 arg0, u16 arg1);
+s32 SceneObject_SetModelVariant(u8 *object, s32 kind, u16 value); // PORT: as defined in src/3FBE0.c
 
 #endif // _3FBE0_H_

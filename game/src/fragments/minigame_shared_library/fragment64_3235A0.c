@@ -1,6 +1,11 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment64.h"
+#include "4EE50.h"
+#include "8470.h"
+#include "3A00.h"
+#include "3280.h"
+#include "4CC20.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_87F0E390(u8*, s32);
@@ -23,10 +28,6 @@ u32 func_87F00930(void) {
 // and rebuilds each as (r << 24) | (g << 16) | (b << 8) | a, so the word
 // stores big-endian RGBA.
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-extern f32 D_80088E50[];
 // Declared with a return value so $v0 counts as live after the call, which
 // gives retail's temp registers.
 extern s32 func_800504BC(s16 *);
@@ -93,7 +94,6 @@ void func_87F00944(u8 *arg0, unk_func_87F01110_color arg1, unk_func_87F01110_col
 #undef PULSE_CHANNEL_R
 
 /* mkdraft:func_87F01110 begin */
-extern u8 *D_87F0F610;
 
 extern void func_87F00944(u8 *arg0, unk_func_87F01110_color arg1, unk_func_87F01110_color arg2, s32 arg3);
 
@@ -103,7 +103,6 @@ extern void func_87F00944(u8 *arg0, unk_func_87F01110_color arg1, unk_func_87F01
 // D_87F0F610 + 0x30 must equal the pair's value (row 0: columns 0/1/2 require
 // 2/3/4; rows 1 and 2: columns 0/1 require 2 and 4). func_87F01870 writes the
 // row word. //@{src/fragments/64/fragment64_3235A0.c}
-
 
 s32 func_87F01110(s32 arg0, u8 *arg1) {
     u32 mode;
@@ -271,10 +270,9 @@ void func_87F012BC(s32 arg0, void *arg1) {
 // bank id. func_87F01870 calls it with (0, 118) for the one-player mode and
 // (1, 194), (2, 121) for the two-player mode.
 extern void *func_8004DC6C(s32 id);
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
+// PORT: func_8004EB58 is declared in 4EE50.h
 extern void func_87F0AA80(void *node, s32 id, void *data);
 extern void *func_87F0AB08(void *node, s32 id, void (*callback)(s32, void *), void *arg);
-extern s32 func_87F01110(s32, u8 *);
 // FAKE: the callee returns void (//@src/4CC20.c) but is declared with an s32
 // result, because the discarded result keeps v0 reserved in uopt's temp
 // coloring. A void declaration scores 20 (the slot pointer lands in $v1).
@@ -284,7 +282,6 @@ extern s32 func_8004DCFC(u8 *cursor, s32 *errors);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
-
 
 void func_87F014C4(s32 arg0, s32 arg1) {
     u8 *pool_block;
@@ -392,8 +389,6 @@ void func_87F019F0(void) {
 }
 
 /* mkdraft:func_87F01A40 begin */
-extern u8 *D_87F0F610;
-extern u8 StageContext_GetFadeMode(void);
 extern void Audio_PlayDefaultSound(s32);
 extern void func_80028014(void);
 
@@ -405,7 +400,6 @@ extern void func_80028014(void);
 // by `|=`; its temp folds into the `ori` and claims the colour that the
 // `lbu`'s temp would otherwise take. Without the shift form the function
 // scores 390, without the mask 365.
-
 
 s32 func_87F01A40(void) {
     s32 result;
@@ -501,7 +495,6 @@ end:
 }
 /* mkdraft:func_87F01A40 end */
 
-extern void func_87F08FA0(u8);
 extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 void func_87F01D44(void) {
     if ((u32)D_87F0F610[0x3D] >> 7) {

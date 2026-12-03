@@ -24,21 +24,21 @@ void func_8AB00020(void) {
     } while (i != 10);
 }
 
-extern u8 D_8AB12668[];
-extern u8 D_8AB12678[];
+// PORT: D_8AB12668 is declared in a header
+// PORT: D_8AB12678 is declared in a header
 extern u8 D_8AB126A8[];
 extern u8 D_8AB127A8[];
 extern u8 D_8AB12BA8[];
-extern u32 D_8AB11D00;
-extern u32 D_8AB11D08;
+// PORT: D_8AB11D00 is declared in a header
+// PORT: D_8AB11D08 is declared in a header
 // RGBA16 preview image address returned by func_80043678.
 //@src/43700.c
-extern u32 D_8AB12688;
+// PORT: D_8AB12688 is declared in a header
 extern u32 D_8AB1268C;
 extern s16 D_8AB12690;
 extern s16 D_8AB12692;
 extern s16 D_8AB1269C;
-extern u8 *D_8AB13F28;
+// PORT: D_8AB13F28 is declared in a header
 void func_8AB00084(void) {
     _bzero(D_8AB11D10, 0x958);
     _bzero(D_8AB12668, 0x10);
@@ -280,7 +280,7 @@ void func_8AB007E0(void) {
 }
 
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -490,7 +490,7 @@ void func_8AB01454(s16 arg0) {
 }
 
 /* mkdraft:func_8AB0148C begin */
-extern u8 D_8AB12CBC[];
+// PORT: D_8AB12CBC is declared in a header
 extern f32 D_80088E50[];
 
 
@@ -511,7 +511,7 @@ void func_8AB0148C(s16 arg0) {
         } else {
             shift = (D_8AB1268C << 12) & 0xFFFF;
         }
-        if (*(s32 *)(D_8AB12CBC + arg0 * 0x94) != 0) {
+        if (*(s32 *)(((u8 *)&D_8AB12CBC) + arg0 * 0x94) != 0) {
             *(f32 *)(state + 4) = 1.0f;
         } else {
             *(f32 *)(state + 4) = (D_80088E50[shift >> 4] * D_8AB11654) + D_8AB11658;
@@ -1370,10 +1370,10 @@ void func_8AB03394(void) {
         }
         switch ((u16)(v & 0x7FFF)) {
         case 0:
-            *(u16 *)(D_8AB11D00 + 0x30) = s0[0];
+            *(u16 *)((u8 *)D_8AB11D00 + 0x30) = s0[0];
             s0 += 2;
-            *(u16 *)(D_8AB11D00 + 0x32) = s0[-1];
-            func_8004C8A0(D_8AB126A8, 0x100, *(u16 *)(D_8AB11D00 + 0x30), *(u16 *)(D_8AB11D00 + 0x32));
+            *(u16 *)((u8 *)D_8AB11D00 + 0x32) = s0[-1];
+            func_8004C8A0(D_8AB126A8, 0x100, *(u16 *)((u8 *)D_8AB11D00 + 0x30), *(u16 *)((u8 *)D_8AB11D00 + 0x32));
             break;
         case 1:
             D_8AB14648 = s0[0];
@@ -1731,9 +1731,9 @@ extern void *func_8AB0B52C(void);
 extern void *func_8AB0E1FC(void);
 extern s16 D_8AB1418C, D_8AB1418E, D_8AB12690, D_8AB14668;
 extern void func_8AB03CE8(void);
-extern void *D_8AB1266C;
-extern void *D_8AB12670;
-extern void *D_8AB12674;
+// PORT: D_8AB1266C is declared in a header
+// PORT: D_8AB12670 is declared in a header
+// PORT: D_8AB12674 is declared in a header
 extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
 void func_8AB04210(void) {
     void *s2;
@@ -1880,8 +1880,8 @@ void func_8AB04210(void) {
 
 extern u8 D_8AB14458[];
 extern u8 D_8AB14268[];
-extern u8 D_8AB12668[];
-extern u8 D_8AB12678[];
+// PORT: D_8AB12668 is declared in a header
+// PORT: D_8AB12678 is declared in a header
 extern u8 D_8AB12F00[];
 void func_8AB04AE4(void) {
     s32 i = 0;
@@ -1953,7 +1953,7 @@ extern void func_8AB0FF40(s32);
 extern void TextMode8_DrawState(s32);
 extern s16 D_8AB1418C;
 extern s16 D_8AB1418E;
-extern u32 D_8AB11D08;
+// PORT: D_8AB11D08 is declared in a header
 extern u32 D_8AB1268C;
 
 
@@ -2077,16 +2077,16 @@ void func_8AB05254(void) {
     u16 mask;
     u16 var_v0;
 
-    var_v0 = *(u16 *)(D_8AB13F28 + 6);
+    var_v0 = *(u16 *)(((u8 *)D_8AB13F28) + 6);
     if ((D_8AB1269E == 4) || (D_8AB1269E == 6)) {
-        temp_a0 = *(s16 *)(D_8AB13F28 + 2);
+        temp_a0 = *(s16 *)(((u8 *)D_8AB13F28) + 2);
         if (temp_a0 >= 6) {
             var_v0 |= 0x200;
         }
         if (temp_a0 < -5) {
             var_v0 |= 0x100;
         }
-        temp_a0_2 = *(s16 *)(D_8AB13F28 + 4);
+        temp_a0_2 = *(s16 *)(((u8 *)D_8AB13F28) + 4);
         if (temp_a0_2 >= 6) {
             var_v0 |= 0x800;
         }
@@ -2095,7 +2095,7 @@ void func_8AB05254(void) {
         }
         mask = (*(u16 *)(D_8AB11210 - 8) ^ var_v0) & var_v0;
         D_8AB11208 = var_v0;
-        *(u16 *)(D_8AB13F28 + 8) = *(u16 *)(D_8AB13F28 + 8) | mask;
+        *(u16 *)(((u8 *)D_8AB13F28) + 8) = *(u16 *)(((u8 *)D_8AB13F28) + 8) | mask;
     }
 }
 /* mkdraft:func_8AB05254 end */

@@ -1,16 +1,27 @@
 #include "global.h"
 #include "fragment63.h"
+#include "44E70.h"
+#include "585D0.h"
+#include "fragments/minigame_actor_framework/fragment48.h"
+#include "36300.h"
+#include "39C70.h"
+#include "3FBE0.h"
+#include "3280.h"
+#include "3A00.h"
+#include "4CC20.h"
+#include "8470.h"
+#include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8* Asset_LoadToSegment(s32, u8*, u8*, s32);
 void Gfx_FreeDisplayListBuffers(void);
 void Gfx_InitDisplayListBuffers(s32, s32);
-void func_80006148(void*);
+void func_80006148(ControllerState *arg0); // PORT: as defined in src/6670.c
 void func_80006158(void);
 // PORT: func_80008514 is declared in port_types.h
 void func_80008574(void);
 void func_80027EE0(u16);
-u8* func_80047588(s32, s32);
+u8 *func_80047588(s32 flags, s32 side); // PORT: as defined in src/47580.c
 void func_80047610(void);
 // PORT: func_8004C09C is declared in port_types.h
 void func_8004C398(void);
@@ -34,23 +45,18 @@ void func_87E00030(void) {
     *(s32 *)(D_87E1BA20 + 0x2E04) = 1;
 }
 
-extern void func_8004C8C0();
 void func_87E00044(void) { func_8004C8C0(260); func_8004C8C0(424); }
 
 // PORT: main_pool_push_state is declared in main_pool.h
-extern void func_87E02794(void *, s32);
-extern void func_87E03594(void *, s32);
-extern void func_87E0520C(void *, s32);
 
 void func_87E0006C(void) {
     main_pool_push_state(0x4D464D53);
     func_87E00044();
-    func_87E02794(D_87E1BA20 + 0x28, *(s32 *)D_87E1BA20);
-    func_87E03594(D_87E1BA20 + 0x2B0, *(s32 *)D_87E1BA20);
-    func_87E0520C(D_87E1BA20 + 0x4B8, *(s32 *)D_87E1BA20);
+    func_87E02794(((u8 *)D_87E1BA20) + 0x28, *(s32 *)D_87E1BA20);
+    func_87E03594(((u8 *)D_87E1BA20) + 0x2B0, *(s32 *)D_87E1BA20);
+    func_87E0520C(((u8 *)D_87E1BA20) + 0x4B8, *(s32 *)D_87E1BA20);
 }
 
-extern void func_87E01628();
 // PORT: main_pool_pop_state is declared in main_pool.h
 
 void func_87E000D4(void) {
@@ -64,7 +70,6 @@ void func_87E00100(s32 arg0) {
     func_87E17F74(D_87E1BA20 + 0x2260, *(void **)D_87E1BA20);
 }
 
-extern void func_87E015C0(s32);
 extern void func_87E01EB0(u8 *);
 
 void func_87E00148(void) {
@@ -81,10 +86,9 @@ void func_87E00184(void) {
     (*(s32 *)((u8 *)(D_87E1BA20) + (0x24))) = 1;
 }
 
-extern void func_87E03D28(s32);
 extern void func_87F0F390(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_3312D0.c
 void func_87E001CC(void) {
-    func_87E03D28((s32)(D_87E1BA20 + 0x2B0));
+    func_87E03D28((s32)(((u8 *)D_87E1BA20) + 0x2B0));
     func_87F0F390(*(s32 *)D_87E1BA20);
 }
 
@@ -111,8 +115,6 @@ s32 func_87E0023C(s32 arg0) {
 }
 
 s32 func_87E0023C(s32);
-extern void func_87E06D8C(u8 *, s32);
-extern void func_87E07AC4(u8 *, s32);
 void func_87E015C0(s32 arg0);
 void func_87E0027C(void) {
     (*(s32 *)((u8 *)(D_87E1BA20) + (0x24))) = 4;
@@ -128,7 +130,6 @@ void func_87E002E4(void) {
     func_87E08BEC(D_87E1BA20 + 0x8C4, (*(s32 *)((u8 *)(D_87E1BA20) + (0))));
 }
 
-extern void StageFade_StartFromTransparent(s32);
 extern void func_800225C4(s32);
 
 void func_87E00320(s32 *arg0) {
@@ -153,7 +154,6 @@ extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as 
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void func_87F0E390(u8 *, s32);
 // PORT: func_8004D690 is declared in port_types.h
-extern void ModelRenderer_InitDisplayRoots(void);
 extern void *GeoNode_CreateContainer(void *, void *);
 extern void func_87E107B4(u8 *);
 extern void func_87E13380(u8 *);
@@ -215,7 +215,6 @@ void func_87E00394(void) {
 }
 
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
-extern void GeoRender_AdvanceFrameCounter();
 
 void func_87E00590(void) {
     GeoRender_AdvanceFrameCounter();
@@ -225,8 +224,6 @@ void func_87E00590(void) {
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 // PORT: func_8004D150 is declared in port_types.h
-extern Gfx* D_800D0510;
-extern Gfx D_80094F50[];
 
 void func_87E005C0(void) {
     void *var_sp24; // PORT: a pointer (was 32-bit)
@@ -237,8 +234,6 @@ void func_87E005C0(void) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-extern Gfx D_80094E38[];
-extern Gfx D_80094DE0[];
 extern void func_800468A0(u8 *);
 void func_87E00648(s32 arg0) {
     switch (arg0) {
@@ -257,9 +252,7 @@ void func_87E00648(s32 arg0) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern void func_87E00648(s32);
-extern void func_80046634(u8 *image);
+// PORT: func_80046634 is declared in 44E70.h
 
 
 void func_87E0072C(void) {
@@ -312,12 +305,10 @@ void func_87E0072C(void) {
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern void func_87E079FC(u8 *);
-extern void func_87E03448(u8 *);
 extern void func_87E0A918(u8 *);
 extern void func_87E183A0(u8 *);
 extern void func_87F0DFB4(u8 *);
 extern void StageLoader_UpdateSegments(void);
-extern void func_80008648(void);
 
 void func_87E00A84(void) {
     BgStage_DrawFrame();
@@ -362,7 +353,6 @@ void func_87E00A84(void) {
     func_80008648();
 }
 
-extern void StageFade_StartFromTransparent(s32);
 void func_87E00BDC(s32 *arg0) {
     s32 result;
     s32 state;
@@ -387,10 +377,10 @@ void func_87E00BDC(s32 *arg0) {
 extern s32 func_87E021CC(u8 *);
 
 void func_87E00C70(s32 *arg0) {
-    s32 state = func_87E021CC(D_87E1BA20 + 0x28);
+    s32 state = func_87E021CC(((u8 *)D_87E1BA20) + 0x28);
 
     if (state != 5) {
-        func_87E01F04(D_87E1BA20 + 0x28);
+        func_87E01F04(((u8 *)D_87E1BA20) + 0x28);
         switch (state) {
             case 1:
                 *(s32 *)(*(u8 **)D_87E1BA20 + 0x2184) = 2;
@@ -416,7 +406,6 @@ void func_87E00C70(s32 *arg0) {
 }
 
 /* mkdraft:func_87E00D54 begin */
-extern s32 func_8005D8C0(void);
 extern void func_87E10EA8(s32);
 extern void func_87E10F2C(s32);
 
@@ -478,7 +467,7 @@ void func_87E00E04(s32 arg0) {
 
 void func_87E00ED4(s32 arg0) {
     s32 temp_v0;
-    temp_v0 = func_87E04114(D_87E1BA20 + 0x2B0);
+    temp_v0 = func_87E04114(((u8 *)D_87E1BA20) + 0x2B0);
     if (temp_v0 != 2) {
         func_87E001CC();
         switch (temp_v0) {
@@ -495,10 +484,10 @@ void func_87E00ED4(s32 arg0) {
 extern void func_87E04AA4(u8 *);
 
 void func_87E00F4C(s32 arg0) {
-    s32 state = func_87E04ED4(D_87E1BA20 + 0x4B8);
+    s32 state = func_87E04ED4(((u8 *)D_87E1BA20) + 0x4B8);
 
     if (state != 5) {
-        func_87E04AA4(D_87E1BA20 + 0x4B8);
+        func_87E04AA4(((u8 *)D_87E1BA20) + 0x4B8);
         switch (state) {
             case 0:
             case 1:
@@ -651,10 +640,7 @@ s32 func_87E0132C(s32 arg0) {
     return sp1C;
 }
 
-extern void func_87E00A84();
 s32 func_87E0132C(s32);
-extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
 u32 func_87F0F468(void);
 void func_80064D28(void);
 void func_87E013AC(void) {
@@ -675,9 +661,7 @@ void func_87E013AC(void) {
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern u8 D_800CE060[];
-extern u8 D_800CE100[];
-extern void func_80035700(u32);
+
 s32 func_87E01424(s32 arg0, s32 arg1) {
     void *display; // PORT: a pointer (was 32-bit)
     u8 *ptr;
@@ -688,10 +672,10 @@ s32 func_87E01424(s32 arg0, s32 arg1) {
     func_80027EE0(0xFFF);
     func_80035700(osGetTime());
     // FAKE: both pointer assignments share one source line; diff score 30 without it.
-    ptr = D_800CE060, end = D_800CE100;
+    ptr = (u8 *)D_800CE060, end = (u8 *)&D_800CE060[4]; // PORT: host ControllerState stride, stop at the array end (D_800CE100 is not adjacent on the host)
     do {
-        func_80006148(ptr);
-        ptr += 40;
+        func_80006148((ControllerState *)ptr);
+        ptr += sizeof(ControllerState);
     } while (ptr != end);
     Gfx_InitDisplayListBuffers(0x20000, 0);
     display = StageContext_Allocate(0, 0, 2, 1, 2, 1);
@@ -734,11 +718,11 @@ void func_87E015C0(s32 arg0)
 extern void func_87C03B60(u8 *arg0, Vec3f *arg1, s8 *arg2);// PORT: as defined in game/src/fragments/minigame_actor_framework/fragment48_2597B0.c
 
 void func_87E015F4(s32 arg0, s32 arg1) {
-    func_87C03B60(D_87E1BA20 + 0x3074, arg0, arg1);
+    func_87C03B60(((u8 *)D_87E1BA20) + 0x3074, arg0, arg1);
 }
 
 extern void func_87F02340(s32 *);
-extern u8 D_80126420;
+
 void func_87E01628(void) {
     func_87F02340(&D_80126420);
     func_87F02340(&D_87E1B9C0);
@@ -748,17 +732,17 @@ void func_87E01628(void) {
 }
 
 u8 *func_87E0167C(void) {
-    return D_87E1BA20 + 0x2234;
+    return ((u8 *)D_87E1BA20) + 0x2234;
 }
 
 extern void func_87F0DBFC(u8 *, s32, u8, s32);
 
 void func_87E0168C(s32 arg0, u8 arg1, s32 arg2) {
-    func_87F0DBFC(D_87E1BA20 + 0x30F4, arg0, arg1, arg2);
+    func_87F0DBFC(((u8 *)D_87E1BA20) + 0x30F4, arg0, arg1, arg2);
 }
 
 u8 *func_87E016C8(void) {
-    return D_87E1BA20 + 0x3108;
+    return ((u8 *)D_87E1BA20) + 0x3108;
 }
 
 s32 func_87E016D8(void *arg0)
