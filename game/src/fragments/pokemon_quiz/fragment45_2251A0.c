@@ -564,6 +564,7 @@ void func_8AB016E4(u8 arg0) {
     D_8AB16788 = 0;
 }
 
+extern u8 func_80026098(void);
 extern void func_8AB016E4(u8);
 extern s16 D_8AB14678;
 

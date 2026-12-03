@@ -731,7 +731,7 @@ void func_8AF01750(void) {
     func_8AF00D90();
 }
 
-void Font_EndTexturedTextRendering_fragment44(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (uintptr_t)D_8AF26418; }
+void Font_EndTexturedTextRendering_fragment44(void) { gSPDisplayList(D_800D0510++, D_8AF26418); } // PORT: the macro, so the list goes through Port_GfxPrepareDL
 
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32

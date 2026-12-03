@@ -113,14 +113,12 @@ extern void func_80050578(UiImageNode *arg0, void *arg1); // PORT: as defined in
 s32 func_8AC00270(s32 arg0, UiNode *arg1) // PORT: the node (was u8 *)
 {
   unsigned int new_var2;
-  u8 *new_var;
   new_var2 = 0x400;
   switch (arg0)
   {
     case 0:
-      func_8005053C((UiImageNode *)arg1, &D_8AC081F8);
-      new_var = &D_8AC07C00;
-      func_80050578((UiImageNode *)arg1, new_var);
+      func_8005053C(UI_IMAGE(arg1), (u8 *)&D_8AC081F8);
+      func_80050578(UI_IMAGE(arg1), &D_8AC07C00);
       break;
     case 1:
       break;

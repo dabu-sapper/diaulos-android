@@ -49,20 +49,20 @@ void func_8AF03678(F44Book *arg0, UiNode *arg1)
 }
 
 /* mkdraft:func_8AF03730 begin */
-extern void func_8005053C(void *, void *);
-extern void func_80050578(void *, void *); // PORT: the second argument is a pointer (unk_func_800505AC *)
+
+extern void func_8005053C(UiImageNode *arg0, u8 *arg1);
+extern void func_80050578(UiImageNode *arg0, void *arg1);
 
 s32 func_8AF03730(s32 arg0, UiNode *arg1)
 {
   unsigned int new_var2;
-  u8 *new_var;
+
   new_var2 = 0x400;
   switch (arg0)
   {
     case 0:
-      func_8005053C(arg1, &D_8AF2C550);
-      new_var = &D_8AF2653C;
-      func_80050578(arg1, new_var);
+      func_8005053C(UI_IMAGE(arg1), (u8 *)&D_8AF2C550);
+      func_80050578(UI_IMAGE(arg1), &D_8AF2653C);
       break;
     case 1:
       break;
@@ -738,8 +738,8 @@ void func_8AF04CC8(F44ListObject *arg0, UiNode *arg1, struct unk_D_8AF27E30 *arg
     }
 }
 
-u8 *func_8AF04D68(void) {
-    u8 *result;
+s16 *func_8AF04D68(void) { // PORT: the lists are s16 (was u8 *)
+    s16 *result;
 
     switch (D_8AF2BA6C) {
     case 3:
@@ -973,8 +973,8 @@ void func_8AF0501C(F44ListObject *arg0, s32 arg1, s32 arg2) {
                     func_8004E308(ent->page, func_8AF03F14, base);
                     slid = func_8AC06D8C(ent->page, 0x736C6964);
                     func_8004E308(slid, func_8AF04404, base);
-                    func_8005053C((void *)slid, D_8AF2C4E8);
-                    func_80050578((void *)slid, D_8AF26498);
+                    func_8005053C(UI_IMAGE(slid), (u8 *)&D_8AF2C4E8);
+                    func_80050578(UI_IMAGE(slid), &D_8AF26498);
                     cate = func_8AC06D8C(ent->page, 0x63617465);
                     func_8004E308(cate, func_8AF03DA8, cate);
                     func_8004E308(func_8AC06D8C(ent->page, 0x6B6F756D), func_8AF03DF0, base);
@@ -1014,8 +1014,8 @@ void func_8AF0501C(F44ListObject *arg0, s32 arg1, s32 arg2) {
                     func_8004E308(func_8AC06D8C(ent->page, 0x7469746C), func_8AF04894, base);
                     slid = func_8AC06D8C(ent->page, 0x736C6964);
                     func_8004E308(slid, func_8AF04340, base);
-                    func_8005053C((void *)slid, D_8AF2C4E8);
-                    func_80050578((void *)slid, D_8AF26498);
+                    func_8005053C(UI_IMAGE(slid), (u8 *)&D_8AF2C4E8);
+                    func_80050578(UI_IMAGE(slid), &D_8AF26498);
                     su = func_8AC06D8C(ent->page, 0x735F755F);
                     D_8AF2C088 = func_8AC06D8C(ent->page, 0x735F645F)->y - su->y;
                     func_8004E308(func_8AC06D8C(ent->page, 0x66756B69), func_8AF04A54, 0);
@@ -1648,11 +1648,11 @@ void func_8AF06E74(F44ListObject *arg0, s32 arg1) {
 // Score without it: 1153.
 
 void func_8AF06EA4(F44ListObject *volatile arg0) {
-    u8 *state = func_8AF04D68();
+    s16 *state = func_8AF04D68();
     s16 value;
 
     while (1) {
-        value = *(s16 *)state;
+        value = *state;
         if (value == -1) {
             break;
         }
@@ -1661,7 +1661,7 @@ void func_8AF06EA4(F44ListObject *volatile arg0) {
             func_8AC06A2C((void *)D_8AF2C058, (void *)D_8AF2C028, 0, 0, 8, 0, 0, 15, *(u32 *)&D_8AF2BFB4, *(u32 *)&D_8AF2BFB4, D_8AF2BDCC);
         }
         func_8AF06E74(arg0, value);
-        state += 2;
+        state++;
     }
 
     if (D_8AF2C2F0 != 0) {
