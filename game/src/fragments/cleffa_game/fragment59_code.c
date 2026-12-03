@@ -310,7 +310,7 @@ extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 extern s32 func_87F0AD98(void *, s32, s32); // PORT: void * where the definition takes a pointer
 extern void func_8004DDF4(s32);
 extern ColorAdjustment func_87F0AD50(void *, s32, s32);
-extern void *func_8004DFEC(s32, s32, ColorAdjustment);
+extern void *func_8004DFEC(void *, s32, ColorAdjustment);
 extern s32 PokeIcon_InitResourceArchives();
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 extern void *func_800437B4(void *, s32, s32, s32); // PORT: void * where the definition takes a pointer

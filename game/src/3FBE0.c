@@ -87,6 +87,11 @@ void *Port_ModelAnimationBank(void *asset, s32 arg) {
     return Port_SceneAnimationBank(asset, arg);
 }
 
+// PORT: the model blob a model node was built from (the decomp stored the blob's entry function at N64 +0x2C)
+void Port_SetModelBlob(void *node, const void *blob) {
+    ((GeoShadowContextNode *)node)->entry = (void *)blob;
+}
+
 s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation) {
     s32 result = 0;
     SceneAnimationBank *bank;

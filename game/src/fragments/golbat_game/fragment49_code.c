@@ -2687,7 +2687,7 @@ extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
 extern Gfx *func_87F08E3C(void *, s32);
 extern Func80041FA0State func_87F0AD50(void *, s32, s32);
-extern void *func_8004DFEC(s32, s32, Func80041FA0State);
+extern void *func_8004DFEC(void *, s32, Func80041FA0State);
 extern Func80041FA0State D_8610A1E4;
 // PORT: func_80041FA0 is declared in port_types.h
 extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer

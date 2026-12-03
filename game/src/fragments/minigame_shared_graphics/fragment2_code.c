@@ -43,7 +43,7 @@ void func_81900020(s32 arg0) {
     D_81900838 = func_87F08E3C(func_8004C990(0x1B1, 0), 0x0F000000);
     GeoNode_CreateContainer(NULL, (void *)&D_81900DE0);
     for (i = 0; i < 4; i++) {
-        func_8003F03C((s32)&st->models[i], &D_81900DE0);
+        func_8003F03C(&st->models[i], &D_81900DE0);
         st->active[i] = 0;
     }
 }

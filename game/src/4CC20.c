@@ -4,6 +4,8 @@
 #include "4CC20.h"
 #include "4420.h" // BinArchive
 #include "3FBE0.h"
+#include "memmap.h"
+#include "port_endian.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u16 Color_AdjustRGB5551(); // parameters of a type this file does not declare
@@ -961,85 +963,76 @@ void *func_8004DE3C(void *arg0, s32 arg1) { // PORT: arg0 is a pool state (was s
     return var_v1;
 }
 
-// PORT: func_8004C3B0 is declared in port_types.h
-typedef struct HandlerResult_DE84D { u8 pad[8]; s32 *table; } HandlerResult_DE84D;
-s32 func_8004DE84(s32 arg0, s32 arg1) {
-    s32 var_v1;
-    s32 temp_a0;
-    s32 temp_v0;
-    var_v1 = 0;
-    if (D_80097120 != 0) {
-        temp_a0 = *(s32 *)((u8 *)(u32)D_80097120 + 0x24);
-        if (temp_a0 != 0) {
-            temp_v0 = func_8004C3B0(temp_a0, arg0);
-            if (temp_v0 != 0) {
-                var_v1 = ((HandlerResult_DE84D *(*)(s32, s32))(u32)temp_v0)(0, 0)->table[arg1];
-            }
-        }
+// PORT: model files of the model archive (archives[8]) are data blobs (STRPFRAGMENT): their MIPS entry returns the blob's
+// descriptor (N64 link address of: u8 count at +3, the table of geo layouts at +8). The entry cannot run on the host, so
+// Port_CallBlobEntry interprets it and the descriptor and its table are read as the big-endian bytes they are.
+// The decomp's later store of the loaded model into table[index] (a pointer in a 32-bit slot) is dropped: the model
+// keeps its blob in GeoShadowContextNode.entry instead.
+static const u8 *Model_BlobDescriptor(const void *blob) {
+    return (const u8 *)func_80003240(Port_CallBlobEntry((void *)blob, 0, 0));
+}
+
+static const void *Model_ArchiveBlob(s32 id) {
+    if (D_80097120 == NULL) {
+        return NULL;
     }
-    return var_v1;
+    return func_8004C3B0(D_80097120->archives[8], id);
+}
+
+// the geo layout (N64 address) of model `index` of model file `id`, or 0
+s32 func_8004DE84(s32 arg0, s32 arg1) {
+    const void *blob = Model_ArchiveBlob(arg0);
+    const u8 *descriptor;
+    const u8 *table;
+
+    if (blob == NULL) {
+        return 0;
+    }
+    descriptor = Model_BlobDescriptor(blob);
+    table = descriptor != NULL ? (const u8 *)func_80003240(Port_ReadBE32(descriptor + 8)) : NULL;
+    return table != NULL ? (s32)Port_ReadBE32(table + arg1 * 4) : 0;
 }
 
 s32 func_8004DEF8(s32 arg0) { // PORT: was void; callers read v0
     return func_8004DE84(arg0, 0);
 }
 
-extern u8* func_8004DF38(s32, s32, s32);
 s32 WidgetTree_RunMessagePanelSilent(s32 arg0, s32 arg1) {
     return (s32)func_8004DF38(arg0, arg1, 0);
 }
 
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-u8* func_8004DF38(s32 pool, s32 id, s32 index) {
+u8* func_8004DF38(void *pool, s32 id, s32 index) {
     u8* result = NULL;
-    HandlerResult_DE84D* descriptor;
-    s32 archive;
-    s32 callback;
-    s32 entry;
+    s32 entry = func_8004DE84(id, index);
 
-    entry = func_8004DE84(id, index);
     if (entry != 0) {
-        archive = *(s32*)((u8*)(u32)D_80097120 + 0x24);
-        result = process_geo_layout(pool, (void*)(u32)entry);
+        result = process_geo_layout(pool, (void*)(uintptr_t)entry);
         if (result != NULL) {
-            callback = func_8004C3B0(archive, id);
-            descriptor = ((HandlerResult_DE84D* (*)(s32,s32))(u32)callback)(0, 0);
-            *(s32*)(result + 0x2C) = callback;
-            if (index < ((u8*)descriptor)[3]) {
-                descriptor->table[index] = (s32)result;
-            }
+            Port_SetModelBlob(result, Model_ArchiveBlob(id));
         }
     }
     return result;
 }
 
 typedef ColorAdjustment Func8004DFECArg;
-extern void *func_8004E018(s32 arg0, s32 arg1, s32 arg2, Func8004DFECArg arg3);
-void *func_8004DFEC(s32 arg0, s32 arg1, Func8004DFECArg arg2) {
+extern void *func_8004E018(void *arg0, s32 arg1, s32 arg2, Func8004DFECArg arg3);
+void *func_8004DFEC(void *arg0, s32 arg1, Func8004DFECArg arg2) {
     return func_8004E018(arg0, arg1, 0, arg2);
 }
 
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern void Model_AdjustTextureColors(u8*, Func8004DFECArg);
-void* func_8004E018(s32 pool, s32 id, s32 index, Func8004DFECArg tint) {
-    s32 entry;
+void* func_8004E018(void *pool, s32 id, s32 index, Func8004DFECArg tint) {
+    s32 entry = func_8004DE84(id, index);
     u8* result = NULL;
-    s32 archive;
-    s32 callback;
-    HandlerResult_DE84D* descriptor;
-    entry = func_8004DE84(id, index);
+
     if (entry != 0) {
-        archive = *(s32*)((u8*)(u32)D_80097120 + 0x24);
-        result = process_geo_layout(pool, (void*)(u32)entry);
+        result = process_geo_layout(pool, (void*)(uintptr_t)entry);
         if (result != NULL) {
-            callback = func_8004C3B0(archive, id);
-            descriptor = ((HandlerResult_DE84D* (*)(s32,s32))(u32)callback)(0, 0);
-            *(s32*)(result + 0x2C) = callback;
+            Port_SetModelBlob(result, Model_ArchiveBlob(id));
             if (tint.raw != 0) {
                 Model_AdjustTextureColors(result, tint);
-            }
-            if (index < ((u8*)descriptor)[3]) {
-                descriptor->table[index] = (s32)result;
             }
         }
     }
