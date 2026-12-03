@@ -506,7 +506,20 @@ void func_87F0EEFC(void *arg0, s32 arg1);
 void func_87F0F158(void *arg0, s32 arg1);
 
 
-extern u8 *D_87F0F610;
+/* PORT: the in-game "controls" start-up state (D_87F11940 on the N64, read at the N64 offsets given), as a host struct. */
+typedef struct MinigameCore {
+    /* 0x00 */ MinigameInput input;         // input.session is the same pointer as session
+    /* 0x0C */ u8 *session;                 // the mini-game's session (byte 0x2180: player count mode)
+    /* 0x10 */ s32 mode;                    // 0 one player, 1 two-player, 2 sub-menu
+    /* 0x14 */ void *resource[3];           // UI script archive per slot (func_8004DC6C)
+    /* 0x20 */ struct UiNode *node[3];      // its node tree (func_8004EB58)
+    /* 0x2C */ s32 errors;                  // func_8004DCFC status
+    /* 0x30 */ s32 selected;                // 2..4
+    /* 0x34 */ u16 controllerFlags[4];      // ControllerState.flags saved while the menu is open
+    /* 0x3C */ u8 alpha;
+    /* 0x3D */ u8 flags;                    // bit 7: menu open
+} MinigameCore;
+extern MinigameCore *D_87F0F610;
 extern u8 D_87F113D0[18];
 
 extern PakSaveHandshake D_87F15BB0; // PORT: typed (was a u32; fragment3_main fills 0x1C bytes of it, and D_87F15BB8 is its result)

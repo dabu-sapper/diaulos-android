@@ -30,19 +30,59 @@ typedef struct {
     s32 unk04[3];
 } Stage55Slot;
 
-typedef struct {
-    u8 pad00[0x14];
-    s32 unk14;
-    u8 pad18[6];
-    s16 unk1E;
-    s16 unk20;
-    u8 pad22[2];
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 scale[3];
-    u8 tail[0x12C];
-} Row86706A30;
+// PORT: a display object (model instance) of the minigame, as the host struct. Its N64 layout (0x168 bytes) put the
+// position at 0x24 and the scale at 0x30; the host's is 0x198 bytes (pointers are 8 bytes) with them at 0x3C and 0x48,
+// so this fragment's raw offsets were rewritten to fields.
+typedef S1_unk_D_86002F58_004_000 Row86706A30;
+
+// PORT: this fragment reaches the object's fields by their N64 offsets (PF/PI/PH below); these map each offset it uses to
+// the host field. An offset with no entry stops the game, naming it.
+void Stage55_BadObjectOffset(s32 offset, const char *kind);
+static inline f32 *Stage55Obj_F32(Row86706A30 *o, s32 off) {
+    switch (off) {
+    case 0x24: return &o->unk_024.x;
+    case 0x28: return &o->unk_024.y;
+    case 0x2C: return &o->unk_024.z;
+    case 0x30: return &o->unk_030.x;
+    case 0x34: return &o->unk_030.y;
+    case 0x38: return &o->unk_030.z;
+    case 0xAC: return &o->anchors[0].unk_04.x;
+    case 0xB0: return &o->anchors[0].unk_04.y;
+    case 0xB4: return &o->anchors[0].unk_04.z;
+    }
+    Stage55_BadObjectOffset(off, "f32");
+    return &o->unk_024.x;
+}
+static inline s32 *Stage55Obj_S32(Row86706A30 *o, s32 off) {
+    switch (off) {
+    case 0x14: return (s32 *)&o->unk_000.unk_14;
+    case 0x48: return (s32 *)&o->unk_040.unk_08;
+    case 0x4C: return (s32 *)&o->unk_040.unk_0C;
+    }
+    Stage55_BadObjectOffset(off, "s32");
+    return (s32 *)&o->unk_000.unk_14;
+}
+static inline s16 *Stage55Obj_S16(Row86706A30 *o, s32 off) {
+    switch (off) {
+    case 0x18: return &o->animType;
+    case 0x1A: return &o->modelId;
+    case 0x1E: return &o->unk_01E.x;
+    case 0x20: return &o->unk_01E.y;
+    case 0x22: return &o->unk_01E.z;
+    }
+    Stage55_BadObjectOffset(off, "s16");
+    return &o->unk_01E.x;
+}
+// raw accessors for everything that is not a display object (the per-player state, the main state)
+static inline f32 *Stage55Raw_F32(void *p, s32 off) { return (f32 *)((u8 *)p + off); }
+static inline s32 *Stage55Raw_S32(void *p, s32 off) { return (s32 *)((u8 *)p + off); }
+static inline s16 *Stage55Raw_S16(void *p, s32 off) { return (s16 *)((u8 *)p + off); }
+static inline u16 *Stage55Raw_U16(void *p, s32 off) { return (u16 *)((u8 *)p + off); }
+#define PF(p, o) STAGE55_FIELD(p, o, Stage55Obj_F32, Stage55Raw_F32)
+#define PI(p, o) STAGE55_FIELD(p, o, Stage55Obj_S32, Stage55Raw_S32)
+#define PH(p, o) STAGE55_FIELD(p, o, Stage55Obj_S16, Stage55Raw_S16)
+#define PUH(p, o) STAGE55_FIELD(p, o, Stage55Obj_S16, Stage55Raw_U16)
+#define STAGE55_FIELD(p, o, objfn, rawfn) (*_Generic((p), Row86706A30 *: objfn, default: rawfn)((p), (o)))
 
 typedef struct State86703DF4 {
     u8 pad00[8];
@@ -108,7 +148,6 @@ typedef struct { s32 v[4]; } Flags8670C0D8;
 
 typedef struct { u8 unk00[0x10]; f32 score; u8 unk14[0x10]; s32 whole; f32 fraction; s32 mode; u8 unk30[0x58]; s32 sound14; s32 sound32; u8 unk90[0x1C]; } Stage55SoundState;
 
-typedef struct { u8 unk00[0x48]; s32 frame; u8 unk4C[0x11C]; } Stage55SoundModel;
 
 typedef struct { u8 unk00[0x94]; s32 mode; u8 unk98[0x14]; } Stage55FadeState;
 
@@ -116,7 +155,6 @@ typedef struct { s32 index; u8 unk04[0xA8]; } Stage55VariantIndex;
 
 typedef struct { u8 pad38[0x38]; s32 index; u8 pad3C[0x0C]; f32 out48; f32 out4C; f32 out50; f32 in54; f32 out58; } State86706A30;
 
-typedef struct { u8 pad00[0x30]; f32 sx; f32 sy; f32 sz; u8 tail[0x12C]; } Model86726A48;
 
 /* Function prototypes */
 void func_86700020(s32 arg0, s32 arg1);
@@ -126,14 +164,14 @@ void func_86700318(s32 arg0, s32 arg1);
 void func_86700418(s32 arg0, s32 arg1);
 void func_86700588(s32 arg0, s32 arg1);
 void func_867006C4(s32 arg0, s32 arg1);
-void func_867007B4(s32 arg0, u8 *arg1); // PORT: as defined in fragment55_code.c
+void func_867007B4(s32 arg0, S1_GraphNode *arg1); // PORT: node whose unk_14 is the player index
 void func_86701224_padding(void);
 void func_8670211C(void);
 void func_867035A8(void);
 void func_86703DF4_padding(void);
 void func_86703F9C(void);
 void Stage55_UpdateModelFade(s32 arg0);
-s32 func_8670675C(s32 arg0, s32 arg1);
+s32 func_8670675C(s32 arg0, S1_unk_D_86002F34_00C *arg1); // PORT: camera node
 s32 GeoCallback_OrientToCamera(s32 arg0, SceneDirectionalLight *arg1);
 void func_867068DC(void);
 void D_867068E4(void);
@@ -170,7 +208,7 @@ s16 func_86703D98(s8 arg0, s8 arg1);
 void func_86703DF4(s32 arg0);
 void func_86703E9C(s32 arg0);
 void Stage55_UpdateModelSounds(s32 arg0);
-void func_867043AC(s32 arg0, u8 *arg1);
+void func_867043AC(s32 arg0, S1_GraphNode *arg1); // PORT: object node
 void Stage55_SpawnVariantEffect(s32 arg0);
 void func_86706AC8(s32 arg0);
 void func_86706B88(void);
@@ -180,16 +218,16 @@ s32 func_8670A4D4(s32 arg0);
 
 
 extern s32 D_8670B3D8;
-extern f32 D_8670BAE8[];
+extern f32 D_8670BAE8[24]; // PORT: sized to D_8670BB48 (sub-label D_8670BAEC)
 extern f32 D_8670BE7C;
 extern s16 D_8670BE80;
 extern s16 D_8670BE84;
 extern Stage55Slot D_8670C980[4][60];
 extern void *D_8670FF08[12]; // PORT: pointers (were s32)
-extern Row86706A30 D_867100C8[];
-extern Row86706A30 D_86710C20[];
-extern Row86706A30 D_867111C0[];
-extern Row86706A30 D_867111E4[];
+extern Row86706A30 D_867100C8[4];
+extern Row86706A30 D_86710C20[4];
+extern Row86706A30 D_867111C0[4];
+extern Row86706A30 D_86710668[4];
 extern Row86706A30 D_86711760[4][60];
 extern State86703DF4 D_86728408[];
 
