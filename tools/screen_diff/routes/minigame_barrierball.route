@@ -1,0 +1,20 @@
+# Title -> main menu -> Mini-Game Park -> 1P -> Ready -> COM level (default) -> game grid -> pick the game with the
+# moves on the grid line (Pichu's Power Plant is the start cursor, bottom row 3rd from the left) -> instructions -> START.
+2050
+50 START
+350
+50 A
+300
+A 400
+RIGHT 60 UP 60 LEFT 60
+A 600 shot:enter
+A 400 shot:a1
+DOWN 60 A 400 shot:p1
+A 400 LEFT 60
+shot:grid
+A 400 shot:i1
+A 400 shot:i2
+A 600 shot:g1
+600 shot:g2
+600 shot:g3
+1200 shot:g4
