@@ -35,8 +35,9 @@ ares to reach the battle plus about 2 minutes per move, and less for the port. `
   Rental Only), then per move: A (Battle), the move's C button, a sync point at "<user> used <move>!", a picture every
   15 frames for 540 frames, then a sync point at the next command menu.
 - Hooks (same rules in `src/port/xcheck.c` and `tools/ares_ref/ares_ref.cpp`): every 1P Pokémon gets the batch's four
-  moves and every COM Pokémon only Splash; the battle's random seed is fixed, and guRandom and the camera LCG restart
-  at each move, so particles and camera choices match.
+  moves and every COM Pokémon only Splash; every move hits (`@hit`: the hit check's accuracy roll counts as 0, so a
+  move still fails only for its own reasons, such as Dream Eater on an awake target); the battle's random seed is
+  fixed, and guRandom and the camera LCG restart at each move, so particles and camera choices match.
 - Moves that would derail the next turns (charging, recharge, switching, self-KO, multi-turn locks) go last in their
   batch; charging moves get a second capture (`_hit`) for the attack turn.
 

@@ -40,6 +40,8 @@ and header lines:
   @moves1 <m1>,<m2>,<m3>,<m4>  every Pokémon of 1P gets these moves (Gold/Silver move ids, tools/move_anim/moves.tsv;
                        0 = none) when the battle starts (PORT_XCHECK_MOVES1 / ARES_REF_MOVES1)
   @moves2 <m1>,...     the same for side 2 (the COM): e.g. 150 (Splash) so that only 1P's moves animate
+  @hit                 every move hits: the hit check's accuracy roll counts as 0 on both sides (PORT_XCHECK_HIT /
+                       ARES_REF_HIT; the roll is still drawn, so the random numbers after it stay the same)
 # starts a comment.
 
 The port runs hidden at 640x480 (PORT_RESOLUTION=2x, 4:3; SCREEN_DIFF_PORT_RESOLUTION overrides it), lockstep at full
@@ -59,7 +61,7 @@ BUTTONS = {"A": 0x8000, "B": 0x4000, "Z": 0x2000, "START": 0x1000, "UP": 0x0800,
 
 def parse_route(path):
     """-> dict(presses=[(frame, spec, hold)], shots=[(frame, label)], end, sram, gb, window)"""
-    r = dict(presses=[], shots=[], sram=None, gb=None, gbsav=None, window=(12, 120), boot_offset=-165, rng=None, syncs=[], moves=[None, None], sticks=[])
+    r = dict(presses=[], shots=[], sram=None, gb=None, gbsav=None, window=(12, 120), boot_offset=-165, rng=None, syncs=[], moves=[None, None], hit=False, sticks=[])
     frame = 0
     for raw in open(path, encoding="utf-8"):
         line = raw.split("#", 1)[0].strip()
@@ -82,6 +84,8 @@ def parse_route(path):
                 r["boot_offset"] = int(val)
             elif key == "rng":
                 r["rng"] = str(int(val, 0))
+            elif key == "hit":
+                r["hit"] = True
             elif key in ("moves1", "moves2"):
                 r["moves"][int(key[-1]) - 1] = ",".join(str(int(v, 0)) for v in val.replace(" ", "").split(","))
             else:
@@ -202,6 +206,8 @@ def run_port(r, out, extra_env):
         env["PORT_XCHECK_RNG"] = r["rng"]
     if r["rng"] or any(r["moves"]):
         env["PORT_XCHECK"] = os.path.join(out, "port_rng.txt")
+    if r["hit"]:
+        env["PORT_XCHECK_HIT"] = "1"
     for side, moves in enumerate(r["moves"]):
         if moves:
             env["PORT_XCHECK_MOVES%d" % (side + 1)] = moves
@@ -263,6 +269,8 @@ def run_ares(r, out):
         env["ARES_REF_XCHECK_RNG"] = r["rng"]
     if r["rng"] or any(r["moves"]):
         env["ARES_REF_XCHECK"] = os.path.join(out, "ares_rng.txt")
+    if r["hit"]:
+        env["ARES_REF_HIT"] = "1"
     for side, moves in enumerate(r["moves"]):
         if moves:
             env["ARES_REF_MOVES%d" % (side + 1)] = moves

@@ -11,6 +11,9 @@
 //   ("A side=<n>"), as ares_ref's ARES_REF_XCHECK (frame numbers differ: the port's are route frames).
 // PORT_XCHECK_MOVES1 / PORT_XCHECK_MOVES2=<m1>,<m2>,<m3>,<m4>: every Pokémon of side 1 (1P) / 2 gets these moves (move
 //   ids, 0 = none; PP 5 each) when the battle starts (tools/move_anim: the move under test on 1P, Splash on the COM).
+// PORT_XCHECK_HIT=1: every move hits: the accuracy roll of the hit check (func_84125080 in func_841284A4) counts as 0,
+//   the lowest roll (it is still drawn, so the random numbers after it stay the same). Moves that fail for another
+//   reason (Dream Eater on an awake target, a one-hit KO against a higher level) still fail.
 // Sync events (PORT_SYNC, os_devices.cpp): "cmd" when the engine asks for 1P's action (the command menu comes up),
 // "move" when a move's presentation starts ("<user> used <move>!", func_841125F4 set 2; the animation follows),
 // "anim1" when its user is 1P's.
@@ -23,7 +26,7 @@
 extern unsigned int D_80124D50; // func_8003570C's state (game/src/36300.c)
 
 static struct {
-    int init, force;
+    int init, force, hit;
     uint32_t seed;
     FILE* out;
     uint32_t calls[4];
@@ -52,6 +55,7 @@ static void Init(void) {
         g.seed = (uint32_t)strtoul(v, NULL, 0);
     }
     if ((v = getenv("PORT_XCHECK")) != NULL) g.out = fopen(v, "w");
+    g.hit = (v = getenv("PORT_XCHECK_HIT")) != NULL && *v && *v != '0';
     ParseMoves(getenv("PORT_XCHECK_MOVES1"), g.moves[0], &g.haveMoves[0]);
     ParseMoves(getenv("PORT_XCHECK_MOVES2"), g.moves[1], &g.haveMoves[1]);
 }
@@ -74,6 +78,13 @@ static void RestartEffects(void) {
 int Port_XcheckForcingRandom(void) {
     Init();
     return g.force;
+}
+
+// the hit check's accuracy roll (func_841284A4): 0 when every move must hit (PORT_XCHECK_HIT)
+unsigned int Port_XcheckAccuracyRoll(unsigned int roll) {
+    Init();
+    if (g.hit && g.out) fprintf(g.out, "H %u\n", roll), fflush(g.out);
+    return g.hit ? 0 : roll;
 }
 
 void Port_XcheckBattleStart(void) {

@@ -24,7 +24,7 @@
 // as the port's saves/stadium.sra), ARES_REF_GBROM / ARES_REF_GBSAV / ARES_REF_GBSAV_OUT / ARES_REF_GBBOARD
 // (Transfer Pak cartridge; needs ares built with the Game Boy core), ARES_REF_WAV=<file> (the N64 audio output (AI),
 // resampled to 48 kHz, as raw signed 16-bit stereo little-endian PCM), ARES_REF_XCHECK_RNG=<seed> and
-// ARES_REF_XCHECK=<file>, ARES_REF_MOVES1/2, ARES_REF_PEEK (the xcheck section below).
+// ARES_REF_XCHECK=<file>, ARES_REF_MOVES1/2, ARES_REF_HIT, ARES_REF_PEEK (the xcheck section below).
 // Pictures are what ares's VI shows (normally 640x480 for Zero's 320x240 frame buffers at "Quality SD").
 #include <ares/ares.hpp>
 #include <n64/n64.hpp>
@@ -239,6 +239,8 @@ uint32_t parseButtons(const std::string& s) {
 // ARES_REF_MOVES1 / ARES_REF_MOVES2=<m1>,<m2>,<m3>,<m4>: every Pokémon of side 1 (1P) / side 2 gets these moves
 //   (decimal move ids, 0 = none; PP 5 each) when the battle starts, before Battle_InitState copies the active rows
 //   into the battle state: the move-animation tests (tools/move_anim) put the move under test on 1P and Splash on the COM.
+// ARES_REF_HIT=1: every move hits: the accuracy roll of the hit check (func_84125080's result in func_841284A4) counts
+//   as 0, the lowest roll (it is still drawn), as the port's PORT_XCHECK_HIT.
 // Sync events (script "sync <frame> <event>"): "cmd": the engine asks for 1P's action (func_84134098(0), about 100
 //   frames before the command menu takes input); "move": a move's presentation starts ("<user> used <move>!",
 //   func_841125F4(actor, 2); its animation follows); "anim1": the same, when the user is 1P's Pokémon.
@@ -260,6 +262,8 @@ constexpr u32 kSetCallbacks = 0x841125F4;   // func_841125F4(actor, set): an act
 constexpr u32 kSide1Actor = 0x84191208;      // D_84191208: 1P's battle actor (D_8419120C: 2P's)
 constexpr u32 kChooseAction = 0x84134098;    // func_84134098(side): the engine asks for a side's action (side 0:
                                              // the turn's presentation is over, the command menu comes up)
+constexpr u32 kAccuracyRolled = 0x84128634;  // in func_841284A4 (the hit check), just after jal func_84125080 (the
+                                             // accuracy roll, in v0) and before it is compared with the accuracy
 // [from, to) link addresses of osGetCount's callers to replace, in any fragment (fragment id = link address bits 20-27
 // minus 0x10, as the game's Fragment_Load calls). The index is the stream key, as the port's Port_XcheckOsGetCount fn.
 // The COM's pre-battle reseeds of the resident LCG: its team pick (fragment81 func_84302148) and its order and lead
@@ -282,6 +286,7 @@ bool gSyncSeen = false;
 FILE* gSyncLog = nullptr;
 
 bool gForce = false;
+bool gHit = false; // ARES_REF_HIT
 u32 gSeed = 0, gBase = 0, gBaseSize = 0;
 FILE* gOut = nullptr;
 u64 gFrame = 0;
@@ -487,6 +492,11 @@ bool hook(u32 address) {
         if (gOut) fprintf(gOut, "A side=%d frame=%llu\n", side1 ? 1 : 2, (unsigned long long)gFrame), fflush(gOut);
         return false;
     }
+    if (address == rt(kAccuracyRolled)) {
+        if (gOut) fprintf(gOut, "H %u frame=%llu\n", cpu.ipu.r[2].u32, (unsigned long long)gFrame), fflush(gOut);
+        cpu.ipu.r[2].u64 = 0;
+        return false;
+    }
     if (address == rt(kChooseAction)) {
         if (cpu.ipu.r[4].u32 == 0) syncEvent("cmd");
         return false;
@@ -499,6 +509,7 @@ void setHooks() {
     cpu.hostHooks.addresses = { kSetFragmentMap };
     if (gBase) {
         for (u32 a : { rt(kInitState), rt(kCopyActiveRow), rt(kSetCallbacks), rt(kChooseAction) }) cpu.hostHooks.addresses.push_back(a);
+        if (gHit) cpu.hostHooks.addresses.push_back(rt(kAccuracyRolled));
     }
     if (gForce) cpu.hostHooks.addresses.push_back(kOsGetCount); // main code: also the COM's pre-battle reseeds
     for (auto& pk : gPeeks) if (gBase || !inBattle(pk.link)) cpu.hostHooks.addresses.push_back(peekAddress(pk.link));
@@ -567,7 +578,8 @@ void init() {
             gPeeks.push_back(pk);
         }
     }
-    if (!rng && gSync.empty() && !gPeekLog && gMoves[0].empty() && gMoves[1].empty()) return;
+    if (const char* h = getenv("ARES_REF_HIT")) gHit = *h && *h != '0';
+    if (!rng && gSync.empty() && !gPeekLog && gMoves[0].empty() && gMoves[1].empty() && !gHit) return;
     gForce = rng != nullptr;
     if (rng) gSeed = (u32)strtoul(rng, nullptr, 0);
     if (const char* out = getenv("ARES_REF_XCHECK")) gOut = fopen(out, "w");

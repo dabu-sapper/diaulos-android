@@ -41,8 +41,9 @@ def main():
         log = os.path.join(out, run, "run.log")
         if os.path.exists(log):
             for l in open(log):
-                if "sync points reached" in l:
-                    lines.append("- %s: %s" % (run, l.strip()))
+                line = "- %s: %s" % (run, l.strip())
+                if "sync points reached" in l and line not in lines:
+                    lines.append(line)
     lines.append("")
 
     for name in sorted(moves):

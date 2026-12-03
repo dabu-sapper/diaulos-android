@@ -13,7 +13,8 @@ Stadium 2 uses); a TYPE (FIRE, NORMAL, ...) stands for all moves of that type.
 How it works: tools/screen_diff/routes/free_battle.route's input (title -> White City -> Free Battle, Rental Only, six
 rentals each, Arbok leading for 1P against Alakazam) is followed by one turn per move. The battle hooks
 (PORT_XCHECK_MOVES1/2 in src/port/xcheck.c, ARES_REF_MOVES1/2 in tools/ares_ref) give every 1P Pokémon the batch's
-four moves and every COM Pokémon only Splash (which has no animation), and both games draw the same random numbers
+four moves and every COM Pokémon only Splash (which has no animation), every move hits (@hit: the hit check's accuracy
+roll counts as 0 on both sides, PORT_XCHECK_HIT / ARES_REF_HIT), and both games draw the same random numbers
 (@rng: the battle's seed, and guRandom / the camera LCG restart at each move). Each turn presses A (Battle) and the
 move's C button (C-Up, C-Right, C-Down, C-Left = slots 1-4), waits for the move's presentation to start (sync:anim1:
 the "<user> used <move>!" message, which the animation follows), then takes a picture every STEP frames for LENGTH frames, and waits for the next
@@ -113,6 +114,7 @@ def make_route(batch, seed):
            "@rng %d\n" % seed,
            "@moves1 %s\n" % ",".join(str(i) for i in ids),
            "@moves2 %d,0,0,0\n" % SPLASH,
+           "@hit\n",
            "@window %d %d\n" % WINDOW]
     out += [l + "\n" for l in prefix_lines()]
     first = True
