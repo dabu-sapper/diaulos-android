@@ -827,11 +827,11 @@ void func_8130C570(s16 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, BattleRule
     }
     func_816048E0(arg0[0], arg0[1], arg0[2], arg0[3], 0.0f);
     if (arg1 > 0.99f) {
-        // PORT: retail also passes 1, 1 (scroll arrows); func_81607440 never reads them.
-        func_81607440(arg0[0] + 7, (s32)((f32)(arg0[1] + 7) + var_fs0), (s32)(19.0f * arg1),
+        // PORT: retail also passes 1, 1 (scroll arrows); Fragment11_DrawScrollBar never reads them.
+        Fragment11_DrawScrollBar(arg0[0] + 7, (s32)((f32)(arg0[1] + 7) + var_fs0), (s32)(19.0f * arg1),
                       (s32)(((f32)arg0[3] - var_fs0) - 17.0f), arg3);
     } else {
-        func_816054D8(arg0[0] + 7, (s32)((f32)(arg0[1] + 7) + var_fs0), (s32)(19.0f * arg1),
+        Fragment11_DrawScrollBarTrack(arg0[0] + 7, (s32)((f32)(arg0[1] + 7) + var_fs0), (s32)(19.0f * arg1),
                       (s32)(((f32)arg0[3] - var_fs0) - 17.0f));
     }
     func_816073A0(arg0);

@@ -787,14 +787,14 @@ extern u8 D_8160BE40;
 extern u8 D_8160BE4C;
 extern u8 D_8160BE50;
 extern s32 D_8160BE5C;
-extern u32 D_8160BE60;
-extern u32 D_8160BE64;
-extern u32 D_8160BE68;
-extern u32 D_8160BE6C;
-extern u32 D_8160BE70;
-extern u32 D_8160BE74;
-extern u32 D_8160BE78;
-extern u32 D_8160BE7C;
+extern u8 D_8160BE60[4]; // an RGB colour (func_81607680/func_8160771C; was u32)
+extern u8 D_8160BE64[4]; // an RGB colour (func_81607680/func_8160771C; was u32)
+extern u8 D_8160BE68[4]; // an RGB colour (func_81607680/func_8160771C; was u32)
+extern u8 D_8160BE6C[4]; // an RGB colour (func_81607680/func_8160771C; was u32)
+extern u8 D_8160BE70[4]; // an RGB colour (func_81607680/func_8160771C; was u32)
+extern u8 D_8160BE74[4]; // an RGB colour (func_81607680/func_8160771C; was u32)
+extern u8 D_8160BE78[4]; // an RGB colour (func_81607680/func_8160771C; was u32)
+extern u8 D_8160BE7C[4]; // an RGB colour (func_81607680/func_8160771C; was u32)
 extern s32 D_8160BE80;
 extern u8 D_8160BE84;
 extern u8 D_8160BE87;

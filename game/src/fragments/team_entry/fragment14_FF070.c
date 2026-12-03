@@ -80,8 +80,8 @@ void func_81307128(Fragment14RentalList *arg0, s32 arg1, s32 arg2) {
     s32 n = (arg0->rows[arg0->deck].count + 3) / 4 - 2;
 
     arg0->unk_137B8 = (func_8160762C(arg0->scroll, n, &sp38, &sp34) - arg0->unk_137B8) * 0.35f + arg0->unk_137B8;
-    // PORT: retail also passes sp38/sp34 (whether there is a page above/below); func_81607440 never reads them.
-    func_81607440(arg1 + 7, arg2 + 7, 0x13, 0x8E, arg0->unk_137B8);
+    // PORT: retail also passes sp38/sp34 (whether there is a page above/below); Fragment11_DrawScrollBar never reads them.
+    Fragment11_DrawScrollBar(arg1 + 7, arg2 + 7, 0x13, 0x8E, arg0->unk_137B8);
 }
 
 void func_813071FC(void) {

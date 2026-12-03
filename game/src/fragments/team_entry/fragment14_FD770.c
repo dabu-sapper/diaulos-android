@@ -198,7 +198,7 @@ void func_81305C54(void *arg0, void *arg1, f32 arg2) {
     rect1.height = 0x7E;
     func_8160724C((s16 *)&rect1, (s16 *)&workrect);
     func_816073A0(arg1);
-    func_81607440(rect1.x, rect1.y, rect1.width, rect1.height,
+    Fragment11_DrawScrollBar(rect1.x, rect1.y, rect1.width, rect1.height,
                  *(f32 *)((u8 *)arg0 + 0x74)); // PORT: the draft passed two more arguments the definition ignores
 
     rect2.x = *(s16 *)((u8 *)arg1 + 0) + 0x26;
