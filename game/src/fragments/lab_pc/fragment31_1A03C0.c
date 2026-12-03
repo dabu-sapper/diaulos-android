@@ -42,8 +42,8 @@ s32 LabPC_CompareRankedBytePairs(LabPCBytePair *left, LabPCBytePair *right) {
     s32 result;
     u8 first_rank;
 
-    first_rank = (*(u8 (**)(u8))(D_88234940 + 0xE4))(left->first);
-    result = first_rank - (*(u8 (**)(u8))(D_88234940 + 0xE4))(right->first);
+    first_rank = (*(u8 (**)(u8))(((u8 *)D_88234940) + 0xE4))(left->first);
+    result = first_rank - (*(u8 (**)(u8))(((u8 *)D_88234940) + 0xE4))(right->first);
     if (result != 0) {
         return result;
     }
@@ -176,7 +176,7 @@ void LabPC_UpdateSortDialogInput(void) {
 
 extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
 void func_8822D874(void) {
-    func_8821D930(D_88234940 + 4);
+    func_8821D930(((u8 *)D_88234940) + 4);
 }
 
 // PORT: Util_Malloc is declared in port_types.h
@@ -193,7 +193,7 @@ void LabPC_CreateSortDialog(s32 collection, void *selection, void *label_overrid
     void *label;
     u32 i;
 
-    D_88234940 = (u32)Util_Malloc(232);
+    D_88234940 = Util_Malloc(232);
     *(s32 *)(D_88234940 + 0xDC) = collection;
     *(void **)(D_88234940 + 0xE0) = selection;
     for (i = 0; i < 2; i++) {

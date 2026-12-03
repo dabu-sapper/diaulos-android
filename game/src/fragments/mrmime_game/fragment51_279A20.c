@@ -5,7 +5,6 @@
 #include "controller.h"
 
 
-extern u8 *D_863075D8;
 extern void func_87F04314(s32, s32, s32, void *, s32, s32, s32, s32, s32, void *, void *, void *);
 void func_86303C00(Fragment51Vec3 *arg0) {
     ((Fragment51SettingsState *)D_863075D8)->ballSpeed = 4.0f;
@@ -21,7 +20,6 @@ void func_86303C00(Fragment51Vec3 *arg0) {
     func_87F04314(0, 0, 3, D_86307534, 12, 3, 10, 1, 4, &((Fragment51SettingsState *)D_863075D8)->smashDecay, D_86306F44, D_86306F40);
 }
 
-extern u8 *D_863075D8;
 
 
 void func_86303E54(void) {
@@ -37,8 +35,6 @@ void func_86303E54(void) {
         func_87F04894();
     }
 }
-
-extern u8 *D_863075D8;
 void func_86303F00(void) {
     if ((u32)D_863075D8[0x8F51] >> 7) {
         func_87F05204(&D_800D0510);

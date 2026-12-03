@@ -4,7 +4,7 @@ This directory is the `src/`, `include/` and `lib/ultralib/` of the Pokémon Sta
 [team-hippodrome/pokestadiumgs](https://github.com/team-hippodrome/pokestadiumgs), with the port's changes edited in
 place (marked `PORT` where they are port-only).
 
-Last synced with: `a8834dc1` (`master`, decomp PR #2777)
+Last synced with: `69f9335b` (`master`, decomp PR #2778)
 
 `README.md` is the decomp's own README.
 
@@ -51,3 +51,9 @@ data lifter treats a global, the port keeps its own view, with a PORT note:
   types have pointer fields.
 When a global's central type becomes a pointer, check the port's own lines for integer arithmetic on it
 (`X += 8` on a `Gfx *` skips 8 commands).
+
+State structs (decomp PR #2778): the decomp typed fragment state blocks (lab PC, minigame select, Mr. Mime, area
+select, ...) with structs that hold pointers, but the blocks are still allocated with their N64 sizes
+(`Util_Malloc(0x144)`). Those structs are on the hold list, their globals are `u8 *` in the port, and functions that
+reach them through `G->` keep the port text (listed in sync_held.txt). Porting one means allocating it with `sizeof`
+and typing every access in the same change.

@@ -52,9 +52,9 @@ void func_87E00044(void) { func_8004C8C0(260); func_8004C8C0(424); }
 void func_87E0006C(void) {
     main_pool_push_state(0x4D464D53);
     func_87E00044();
-    func_87E02794(D_87E1BA20 + 0x28, *(s32 *)D_87E1BA20);
-    func_87E03594(D_87E1BA20 + 0x2B0, *(s32 *)D_87E1BA20);
-    func_87E0520C(D_87E1BA20 + 0x4B8, *(s32 *)D_87E1BA20);
+    func_87E02794(((u8 *)D_87E1BA20) + 0x28, *(s32 *)D_87E1BA20);
+    func_87E03594(((u8 *)D_87E1BA20) + 0x2B0, *(s32 *)D_87E1BA20);
+    func_87E0520C(((u8 *)D_87E1BA20) + 0x4B8, *(s32 *)D_87E1BA20);
 }
 
 // PORT: main_pool_pop_state is declared in main_pool.h
@@ -88,7 +88,7 @@ void func_87E00184(void) {
 
 extern void func_87F0F390(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_3312D0.c
 void func_87E001CC(void) {
-    func_87E03D28((s32)(D_87E1BA20 + 0x2B0));
+    func_87E03D28((s32)(((u8 *)D_87E1BA20) + 0x2B0));
     func_87F0F390(*(s32 *)D_87E1BA20);
 }
 
@@ -377,10 +377,10 @@ void func_87E00BDC(s32 *arg0) {
 extern s32 func_87E021CC(u8 *);
 
 void func_87E00C70(s32 *arg0) {
-    s32 state = func_87E021CC(D_87E1BA20 + 0x28);
+    s32 state = func_87E021CC(((u8 *)D_87E1BA20) + 0x28);
 
     if (state != 5) {
-        func_87E01F04(D_87E1BA20 + 0x28);
+        func_87E01F04(((u8 *)D_87E1BA20) + 0x28);
         switch (state) {
             case 1:
                 *(s32 *)(*(u8 **)D_87E1BA20 + 0x2184) = 2;
@@ -467,7 +467,7 @@ void func_87E00E04(s32 arg0) {
 
 void func_87E00ED4(s32 arg0) {
     s32 temp_v0;
-    temp_v0 = func_87E04114(D_87E1BA20 + 0x2B0);
+    temp_v0 = func_87E04114(((u8 *)D_87E1BA20) + 0x2B0);
     if (temp_v0 != 2) {
         func_87E001CC();
         switch (temp_v0) {
@@ -484,10 +484,10 @@ void func_87E00ED4(s32 arg0) {
 extern void func_87E04AA4(u8 *);
 
 void func_87E00F4C(s32 arg0) {
-    s32 state = func_87E04ED4(D_87E1BA20 + 0x4B8);
+    s32 state = func_87E04ED4(((u8 *)D_87E1BA20) + 0x4B8);
 
     if (state != 5) {
-        func_87E04AA4(D_87E1BA20 + 0x4B8);
+        func_87E04AA4(((u8 *)D_87E1BA20) + 0x4B8);
         switch (state) {
             case 0:
             case 1:
@@ -719,7 +719,7 @@ void func_87E015C0(s32 arg0)
 extern void func_87C03B60(u8 *arg0, Vec3f *arg1, s8 *arg2);// PORT: as defined in game/src/fragments/minigame_actor_framework/fragment48_2597B0.c
 
 void func_87E015F4(s32 arg0, s32 arg1) {
-    func_87C03B60(D_87E1BA20 + 0x3074, arg0, arg1);
+    func_87C03B60(((u8 *)D_87E1BA20) + 0x3074, arg0, arg1);
 }
 
 extern void func_87F02340(s32 *);
@@ -733,17 +733,17 @@ void func_87E01628(void) {
 }
 
 u8 *func_87E0167C(void) {
-    return D_87E1BA20 + 0x2234;
+    return ((u8 *)D_87E1BA20) + 0x2234;
 }
 
 extern void func_87F0DBFC(u8 *, s32, u8, s32);
 
 void func_87E0168C(s32 arg0, u8 arg1, s32 arg2) {
-    func_87F0DBFC(D_87E1BA20 + 0x30F4, arg0, arg1, arg2);
+    func_87F0DBFC(((u8 *)D_87E1BA20) + 0x30F4, arg0, arg1, arg2);
 }
 
 u8 *func_87E016C8(void) {
-    return D_87E1BA20 + 0x3108;
+    return ((u8 *)D_87E1BA20) + 0x3108;
 }
 
 s32 func_87E016D8(void *arg0)

@@ -20,7 +20,7 @@
 #include "fragment30_globals.h"
 
 u8 *fragment38_main(void) {
-    return D_88904190 + 0x6C;
+    return ((u8 *)D_88904190) + 0x6C;
 }
 
 // PORT: main_pool_push_state is declared in main_pool.h

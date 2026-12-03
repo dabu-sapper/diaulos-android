@@ -137,7 +137,7 @@ s32 func_88224688(void) {
         D_88234758[index + 9] = 0;
     }
     for (index = 0; index < 4; index = (index + 1) & 0xFF) {
-        value = ((u8 *)(u32)D_88234860)[index + 0x36];
+        value = ((u8 *)D_88234860)[index + 0x36];
         if (value != 0) {
             result = 1;
             *output++ = value;

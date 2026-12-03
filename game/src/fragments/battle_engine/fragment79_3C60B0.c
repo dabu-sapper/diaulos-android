@@ -1260,19 +1260,19 @@ f32 BattleAnim_SampleTerrainHeightAndSlope(f32 x, f32 z, f32 *slope) {
     if (j >= 15) {
         j = 14;
     }
-    point = &((Fragment79TerrainPointView (*)[16])(D_84187330 + 0x1010))[i][j];
+    point = &((Fragment79TerrainPointView (*)[16])(((u8 *)D_84187330) + 0x1010))[i][j];
     ax = point->field_00;
     ay = point->field_04;
     az = point->field_08;
-    point = &((Fragment79TerrainPointView (*)[16])(D_84187330 + 0x1010))[i + 1][j];
+    point = &((Fragment79TerrainPointView (*)[16])(((u8 *)D_84187330) + 0x1010))[i + 1][j];
     bx = point->field_00;
     by = point->field_04;
     bz = point->field_08;
-    point = &((Fragment79TerrainPointView (*)[16])(D_84187330 + 0x1010))[i][j + 1];
+    point = &((Fragment79TerrainPointView (*)[16])(((u8 *)D_84187330) + 0x1010))[i][j + 1];
     cx = point->field_00;
     cy = point->field_04;
     cz = point->field_08;
-    point = &((Fragment79TerrainPointView (*)[16])(D_84187330 + 0x1010))[i + 1][j + 1];
+    point = &((Fragment79TerrainPointView (*)[16])(((u8 *)D_84187330) + 0x1010))[i + 1][j + 1];
     dx = point->field_00;
     dy = point->field_04;
     dz = point->field_08;
@@ -1459,7 +1459,7 @@ void BattleAnim_SetTerrainGridPointValue(u8 value) {
 
     for (i = 1; i < 15; i++) {
         for (j = 1; j < 15; j++) {
-            point = &((Fragment79TerrainPointView (*)[16])(D_84187330 + 0x1010))[i][j];
+            point = &((Fragment79TerrainPointView (*)[16])(((u8 *)D_84187330) + 0x1010))[i][j];
             point->value = value;
         }
     }

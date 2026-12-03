@@ -29,7 +29,7 @@ void func_88229B44(void) {
     u32 buttons;
 
     buttons = D_80087200->buttonsPressed;
-    menu = (u8 *)(D_882348C0 + 32);
+    menu = (u8 *)(((u8 *)D_882348C0) + 32);
     if (buttons & 0x4000) {
         func_800226C0(72);
         func_88004990(**(u8 **)D_882348C0, 0);
@@ -60,7 +60,7 @@ void func_88229B44(void) {
 
 extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
 void func_88229C88(void) {
-    func_8821D930((D_882348C0 + 4));
+    func_8821D930((((u8 *)D_882348C0) + 4));
 }
 
 // PORT: Util_Malloc is declared in port_types.h

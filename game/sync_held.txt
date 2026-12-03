@@ -733,3 +733,73 @@ game/include/229E0.h: 1
 51 hunks kept on the port's side
 Whole files kept in the port form again (the step-4 list above; PR #2777 only moved their externs).
 Functions put back in the port form because the decomp now reaches the held unk_func_87F0277C through D_87F119DC->: see step5_post.py in the PR notes (fragments 50, 51, 63, 64).
+
+## 69f9335b (decomp PR #2778, state structs)
+src/fragments/eevee_game/fragment61_code.c: func_86B007D0
+src/fragments/lab_pc/fragment31_17F280.c: func_8820F7EC
+src/fragments/lab_pc/fragment31_17F280.c: func_8820ED44
+src/fragments/lab_pc/fragment31_17F280.c: func_8820CCA8
+src/fragments/lab_pc/fragment31_17F280.c: func_8820C798
+src/fragments/lab_pc/fragment31_1A03C0.c: LabPC_DrawListChoiceDialog
+src/fragments/lab_pc/fragment31_1A03C0.c: LabPC_ApplyBytePairSortOrder
+src/fragments/lab_widget_tree/fragment38_1D5610.c: LabPC_HandleMovePaneInput
+src/fragments/lab_widget_tree/fragment38_1D5610.c: LabPC_OpenChoiceWindow
+src/fragments/lab_widget_tree/fragment38_1D5610.c: LabPC_HandleChoiceInput
+src/fragments/lab_widget_tree/fragment38_1D5610.c: func_88900754
+src/fragments/lab_widget_tree/fragment38_1D5610.c: LabPC_InitEvolutionView
+src/fragments/minigame_select/fragment63_306150.c: func_87E02B60
+src/fragments/minigame_select/fragment63_312AE0.c: func_87E113C8
+src/fragments/minigame_select/fragment63_312AE0.c: func_87E0F1C4
+src/fragments/minigame_select/fragment63_319010.c: func_87E17DAC
+src/fragments/mystery_gift/fragment40_1DC1F0.c: fragment40_main
+Port-side conflict resolutions (whole functions):
+game/src/fragments/area_select/fragment17_1162A0.c: 1 (whole from the port: func_8220792C)
+game/src/fragments/demo_scenes/fragment67_33D6A0.c: 3 (whole from the port: func_829013F8, func_82900F80, func_82900EFC)
+game/src/fragments/lab_widget_tree/fragment38_1D5610.c: 6 (whole from the port: func_88901A24, func_88900F54, func_88900D8C, func_88900ADC)
+game/src/fragments/earls_pokemon_academy/fragment44_1FD260.c: 1 (whole from the port: func_8AF12EB8)
+game/src/fragments/lab_pc/fragment31_19E800.c: 4 (whole from the port: func_8822BE00)
+game/src/fragments/lab_pc/fragment31_1A3960.c: 1
+game/src/fragments/lab_pc/fragment31_189760.c: 2 (whole from the port: func_88216544)
+game/src/fragments/pokemon_quiz/fragment45_22FAD0.c: 3 (whole from the port: func_8AB0CD00, func_8AB0B7CC, func_8AB0B24C)
+game/src/fragments/pokemon_quiz/fragment45_22D220.c: 1 (whole from the port: func_8AB08DBC)
+game/src/fragments/debug_pokemon_editor/fragment77_code.c: 6 (whole from the port: func_8F801988)
+game/src/fragments/mrmime_game/fragment51_275E40.c: 6 (whole from the port: Fragment51_DrawSceneFrame, Fragment51_UpdateResults, func_863013C8, Fragment51_UpdatePlayerAnimations)
+game/src/fragments/mrmime_game/fragment51_279D70.c: 2 (whole from the port: func_863040C4, func_86303F50)
+game/src/fragments/mrmime_game/fragment51_27A440.c: 2 (whole from the port: func_8630470C, func_86304620)
+game/src/fragments/minigame_select/fragment63_319010.c: 1 (whole from the port: func_87E177E0)
+game/src/fragments/minigame_select/fragment63_312AE0.c: 1 (whole from the port: func_87E110E4)
+game/src/fragments/minigame_select/fragment63_305090.c: 1 (whole from the port: func_87E01868)
+game/src/fragments/minigame_select/fragment63_303990.c: 3 (whole from the port: func_87E00A84, func_87E00394)
+game/src/fragments/pokemon_lab/fragment30_170430.c: 2 (whole from the port: func_881030F4)
+46 hunks kept on the port's side
+Layout-divergent structs added to the hold list this step, and the globals now declared as their pointers. The globals stay `u8 *` in the port (blocks allocated with N64 sizes, read at N64 offsets) and every function the decomp retyped through `G->` keeps the port text:
+  D_8220DA08 unk_D_8220DA08*
+  D_8220E360 unk_D_8220E360*
+  D_84187330 unk_D_84187330*
+  D_8F4020CC unk_D_8F4020CC*
+  D_8F4020D4 unk_D_8F4020D4*
+  D_86B181C0 unk_D_86B181C0*
+  D_88234880 unk_D_88234880*
+  D_88234950 unk_D_88234950*
+  D_88234710 unk_D_88234710*
+  D_88234860 unk_D_88234860*
+  D_882348D0 unk_D_882348D0*
+  D_88234890 unk_D_88234890*
+  D_882348A0 unk_D_882348A0*
+  D_88234910 unk_D_88234910*
+  D_88234940 unk_D_88234940*
+  D_88234900 unk_D_88234900*
+  D_882349B0 unk_D_882349B0*
+  D_88904190 unk_D_88904190*
+  D_87E1EC88 unk_D_87E1EC88*
+  D_87E1BA20 unk_D_87E1BA20*
+  D_87E1EB78 unk_D_87E1EB78*
+  D_87E1EBB8 unk_D_87E1EBB8*
+  D_863075D8 unk_D_863075D8*
+  D_88B05F60 unk_D_88B05F60*
+  D_88308DF0 unk_D_88308DF0*
+  D_88104E90 unk_D_88104E90*
+  D_83404164 unk_D_83404164*
+  D_8210418C unk_D_8210418C*
+  D_885229A0 unk_D_885229A0*
+game/src/fragments/mrmime_game/fragment51_27B9E0.c: whole file from the port (the function splitter stops at an #ifdef there)

@@ -100,7 +100,7 @@ void func_8822B6A4(void) {
 
 extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
 void func_8822B7E4(void) {
-    func_8821D930((D_88234910 + 88));
+    func_8821D930((((u8 *)D_88234910) + 88));
 }
 
 
@@ -181,11 +181,11 @@ extern s32 func_8800005C(void);
 
 void func_8822BAF8(void) {
     u8 *base;
-    base = (u8 *)(u32)D_88234910 + 0x24;
+    base = (u8 *)D_88234910 + 0x24;
     if (((u8 *)&D_889041B8)[0] == 0) {
         if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
             func_800226C0(0x48);
-            func_88004990(*(*(u8 **)((u8 *)(u32)D_88234910 + 0)), 0);
+            func_88004990(*(*(u8 **)((u8 *)D_88234910 + 0)), 0);
             D_880068B8 = 1;
         } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
             // func_8800005C is s32 func_8800005C(void) (@src/fragments/29/fragment29_166060.c).
@@ -199,7 +199,7 @@ void func_8822BAF8(void) {
                     func_8822B80C();
                     break;
                 }
-            } else if (func_80063754(*(u8 *)((u8 *)(u32)D_88234910 + 0x189)) != 0) {
+            } else if (func_80063754(*(u8 *)((u8 *)D_88234910 + 0x189)) != 0) {
                 switch (*(s16 *)(base + 0x28)) {
                 case 0:
                 case 1:
@@ -297,7 +297,7 @@ void func_8822BE00(u8 arg0) {
 
     mask = *(unk_func_88002720 *)D_88006020;
     sel = 0;
-    D_88234910 = (u32)Util_Malloc(0x198);
+    D_88234910 = Util_Malloc(0x198);
     *(u8 *)(D_88234910 + 0x189) = arg0;
     *(s32 *)(D_88234910 + 0x18C) = 0;
     *(s32 *)(D_88234910 + 0x190) = 0;

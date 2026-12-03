@@ -276,7 +276,7 @@ void func_88B007A0(void) {
     sp3E = 2;
     if (ST(u8, 0) != 0) {
         ST(u8, 0) -= 1;
-        p = (s32)D_88B05F60 + 0xC;
+        p = (s32)((u8 *)D_88B05F60) + 0xC;
         if (ST(u8, 0) == 0) {
             ST(s16, 0xC) = 0x2B;
             ST(s16, 0xE) = 0x23;

@@ -25,7 +25,6 @@ void func_800503A4(u8*);
 // Pointed to by D_8AB112BC in .data; it opens this file's .rodata.
 const char D_8AB11A80[] = "\n";
 extern void *D_8AB11D00;
-extern void *D_8AB12688;
 extern s32 D_8AB12BA8;
 extern u8 D_8AB16508;
 
@@ -110,8 +109,8 @@ void *func_8AB0A950(void) {
     D_8AB16F78 = process_geo_layout(temp_v0_2, &D_8AB112A4);
     MainPool_FinalizeAllocation(temp_v0_2);
     func_8AC06E98(D_8AB16CF0);
-    *(u16 *)((u8 *)D_8AB16CF0 + 2) |= 1;
-    *(u16 *)((u8 *)D_8AB16CF0 + 2) |= 2;
+    D_8AB16CF0->unk_02 |= 1;
+    D_8AB16CF0->unk_02 |= 2;
     D_8AB16CF8[0] = func_8AC06D8C(D_8AB16CF0, 0x706C6931);
     D_8AB16CF8[1] = func_8AC06D8C(D_8AB16CF0, 0x706C6932);
     D_8AB16CF8[2] = func_8AC06D8C(D_8AB16CF0, 0x706C6933);
@@ -154,7 +153,7 @@ void *func_8AB0A950(void) {
     *(u16 *)((u8 *)D_8AB11D00 + 2) &= 0xFFFE;
     func_8004E308(D_8AB11D00, TextLabel_DrawCallback, D_8AB126A8);
     D_8AB12688 = func_8AC06D8C(D_8AB16CF0, 0x72756C65);
-    *(u16 *)((u8 *)D_8AB12688 + 2) &= 0xFFFE;
+    D_8AB12688->unk_02 &= 0xFFFE;
     func_8004E308(D_8AB12688, TextLabel_DrawCallback, &D_8AB12BA8);
     D_8AB16F58 = func_8AC06D8C(D_8AB16CF0, 0x74696D77);
     *(u16 *)((u8 *)D_8AB16F58 + 2) |= 1;
@@ -199,14 +198,14 @@ void *func_8AB0A950(void) {
     *(u16 *)((u8 *)D_8AB16E30 + 2) &= 0xFFFE;
     *(u16 *)((u8 *)D_8AB16E34 + 2) &= 0xFFFE;
     *(u16 *)((u8 *)D_8AB16E38 + 2) &= 0xFFFE;
-    *(u16 *)((u8 *)D_8AB16E3C + 2) &= ~2;
-    *(u16 *)((u8 *)D_8AB16E40 + 2) &= ~2;
+    D_8AB16E3C->unk_02 &= ~2;
+    D_8AB16E40->unk_02 &= ~2;
     node = D_8AB16E44;
-    *(u16 *)((u8 *)D_8AB16E44 + 2) &= ~2;
+    D_8AB16E44->unk_02 &= ~2;
     node = D_8AB16E48;
-    *(u16 *)((u8 *)D_8AB16E48 + 2) &= ~2;
-    *(u16 *)((u8 *)D_8AB16D08 + 2) &= 0xFFFE;
-    *(u16 *)((u8 *)D_8AB16D08 + 2) &= ~2;
+    D_8AB16E48->unk_02 &= ~2;
+    D_8AB16D08->unk_02 &= 0xFFFE;
+    D_8AB16D08->unk_02 &= ~2;
     *(u16 *)((u8 *)D_8AB11D00 + 2) &= 0xFFFE;
     D_8AB16F70 = 0;
     D_8AB16F74 = 0;
@@ -216,7 +215,6 @@ void *func_8AB0A950(void) {
     return D_8AB16CF0;
 }
 
-extern void *D_8AB13F28;
 extern void func_8AB0148C(s16);
 // FAKE: the file also defines `s32 func_8AB0C9B0(void)`, so a `(s32)` prototype
 // conflicts; retail still passes 1 in a0, which a `(void)` prototype cannot express
@@ -413,10 +411,8 @@ extern s32 Audio_PlayDefaultSound(s32);
 extern s32 func_8AB00548(void);
 extern s32 func_8AB00B78(s32);
 extern void *D_8AB11D00;
-extern void *D_8AB12688;
 extern s32 D_8AB12BA8;
 extern s32 D_8AB12CBC;
-extern void *D_8AB13F28;
 
 s32 func_8AB0B7CC(s32 arg0) {
     u16 temp_v0; /* unused; its 0x1C home slot places result at 0x18 as in the original frame */
@@ -468,8 +464,8 @@ s32 func_8AB0B96C(s32 arg0) {
 
     switch (arg0) {
     case 0:
-        func_87F005F0((f32)(*(s16 *)((u8 *)D_8AB16F64 + 8) - 0x140),
-                      (f32)(0xF0 - *(s16 *)((u8 *)D_8AB16F64 + 0xA)));
+        func_87F005F0((f32)(D_8AB16F64->unk_08 - 0x140),
+                      (f32)(0xF0 - D_8AB16F64->unk_0A));
         func_8004C8A0(D_8AB126A8, 0x100, 0x3A, 0x183);
         D_8AB16EC8 = 3;
         func_800225C4(0x5A);
@@ -559,7 +555,7 @@ s32 func_8AB0BACC(s32 arg0) {
             *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16)(*(u16 *)((u8 *)D_8AB11D00 + 2) & 0xFFFE);
         }
         func_8AB04AE4();
-        *(u16 *)((u8 *)D_8AB16D08 + 2) = (u16)(*(u16 *)((u8 *)D_8AB16D08 + 2) & 0xFFFE);
+        D_8AB16D08->unk_02 = (u16)(D_8AB16D08->unk_02 & 0xFFFE);
         *(u16 *)((u8 *)(*D_8AB16F48_ptr) + 2) = (u16)(*(u16 *)((u8 *)(*D_8AB16F48_ptr) + 2) & 0xFFFD);
         *(u16 *)((u8 *)(*D_8AB16F4C_ptr) + 2) = (u16)(*(u16 *)((u8 *)(*D_8AB16F4C_ptr) + 2) & 0xFFFD);
         *(u16 *)((u8 *)(*D_8AB16F50_ptr) + 2) = (u16)(*(u16 *)((u8 *)(*D_8AB16F50_ptr) + 2) & 0xFFFD);
@@ -779,7 +775,7 @@ s32 func_8AB0C414(s32 arg0) {
             D_8AB16F82 = new_var;
             D_8AB16F84 = 0;
             _bzero(&D_8AB16D10, 0x100);
-            *(u16 *)((u8 *)D_8AB16D08 + 2) = (u16)(*(u16 *)((u8 *)D_8AB16D08 + 2) | 1);
+            D_8AB16D08->unk_02 = (u16)(D_8AB16D08->unk_02 | 1);
             *(u16 *)((u8 *)D_8AB11D00 + 2) &= 0xFFFE;
             TextPanels_UpdateVisibility();
             // FAKE: &D_8AB12668[4] is the address of D_8AB12678; spelling it through D_8AB12668
@@ -1004,7 +1000,7 @@ s32 func_8AB0CA58(s32 arg0) {
         } while (node_ptr < end);
         func_8004C8A0(D_8AB126A8, 0x100, 0x39, 0x185);
         func_8AB04AE4();
-        *(u16 *)((u8 *)D_8AB16D08 + 2) = (u16)(*(u16 *)((u8 *)D_8AB16D08 + 2) & ~1);
+        D_8AB16D08->unk_02 = (u16)(D_8AB16D08->unk_02 & ~1);
         *(u16 *)((u8 *)*D_8AB12678_ptr + 2) = (u16)(*(u16 *)((u8 *)*D_8AB12678_ptr + 2) & ~1);
         *(u16 *)((u8 *)(*D_8AB1267C_ptr) + 2) = (u16)(*(u16 *)((u8 *)(*D_8AB1267C_ptr) + 2) & ~1);
         *(u16 *)((u8 *)(*D_8AB12680_ptr) + 2) = (u16)(*(u16 *)((u8 *)(*D_8AB12680_ptr) + 2) & ~1);
@@ -1185,7 +1181,7 @@ s32 func_8AB0D08C(s32 arg0) {
     switch (arg0) {
     case 0:
         *timer = 0;
-        *(u16 *)((u8 *)D_8AB16D08 + 2) &= ~1;
+        D_8AB16D08->unk_02 &= ~1;
         func_8AB04AE4();
         func_8004C594(3,
                      *(s16 *)((u8 *)&D_8AB12CB2 +

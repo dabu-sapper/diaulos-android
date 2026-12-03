@@ -61,7 +61,6 @@ void func_8630500C(void *a) {
     );
 }
 
-extern u8 *D_863075D8;
 extern void func_800277F0(u16, void *);
 void func_86305038(u8 *arg0, u8 *arg1) {
     f32 x;
@@ -83,7 +82,7 @@ void func_86305038(u8 *arg0, u8 *arg1) {
     } else if (0.012f < length) {
         sound = 28424;
     }
-    func_87C03B60(D_863075D8 + 36700, *(u8 **)(arg0 + 12) + 72, position);
+    func_87C03B60(((u8 *)D_863075D8) + 36700, *(u8 **)(arg0 + 12) + 72, position);
     func_800277F0(sound, position);
     if (sound == 28426 || sound == 28423) {
         func_800277F0(28428, position);
@@ -337,7 +336,6 @@ void func_86305840(u8 *arg0) {
 
 /* mkdraft:func_86305A04 begin */
 struct unk_func_86305B44;
-extern u8 *D_863075D8;
 extern s32 func_86305448();
 extern void func_86305840();
 
@@ -374,13 +372,12 @@ void func_86305A04(struct unk_func_86305B44 *arg0) {
 /* mkdraft:func_86305A04 end */
 
 
-extern u8 *D_863075D8;
 extern void func_86305A04(unk_func_86305B44 *);
 
 void func_86305B44(void) {
     unk_func_86305B44 state;
 
-    state.entry = D_863075D8 + 320;
+    state.entry = ((u8 *)D_863075D8) + 320;
     state.index = 0;
     do {
         state.node = *(u8 **)(state.entry + 32);

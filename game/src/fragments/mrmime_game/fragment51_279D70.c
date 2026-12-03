@@ -6,7 +6,6 @@
 
 
 /* mkdraft:func_86303F50 begin */
-extern u8 *D_863075D8;
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *arg0);// PORT: as defined in game/src/4CC20.c
 extern void GeoRender_ApplyMaterialState(void);
@@ -33,7 +32,6 @@ void func_86303F50(s32 arg0, s32 arg1) {
 /* mkdraft:func_86303F50 end */
 
 /* mkdraft:func_863040C4 begin */
-extern u8 *D_863075D8;
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *arg0);// PORT: as defined in game/src/4CC20.c
 extern void GeoRender_ApplyMaterialState(void);
@@ -72,7 +70,6 @@ void func_8630421C(void)
   temp_v0 = (s8) ((u32) (200.0f * new_var));
   *((s8 *) (((u8 *) D_87F119DC) + 0x41)) = temp_v0;
 }
-extern u8 *D_863075D8;
 extern void *func_87F025B8(void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
@@ -98,7 +95,6 @@ void func_86304318(f32 x, f32 y, f32 z, f32 scale, u8 kind) {
 }
 
 /* mkdraft:func_863043E4 begin */
-extern u8 *D_863075D8;
 extern s32 func_87F026E8(void *, void *); // PORT: void * where the definition takes a pointer
 
 

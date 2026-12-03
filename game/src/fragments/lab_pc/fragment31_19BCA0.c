@@ -64,7 +64,7 @@ void func_88228AB4(void) {
 
 extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
 void func_88228BA4(void) {
-    func_8821D930((D_88234890 + 4));
+    func_8821D930((((u8 *)D_88234890) + 4));
 }
 
 // PORT: func_8004C874 is declared in port_types.h

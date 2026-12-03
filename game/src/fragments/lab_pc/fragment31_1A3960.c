@@ -28,7 +28,7 @@ void func_88001900(void);
 
 void Util_Free(void *arg0); // PORT: as defined in src/3E40.c
 void func_88230708(void) {
-    if ((*(s32 *)((u8 *)(D_882349A0) + (0xE4))) != 0) {
+    if ((D_882349A0->unk_E4) != 0) {
         func_88001900();
     } else {
         func_88213BE4(0x12, 0);
@@ -49,7 +49,7 @@ void func_88230770(void) {
     list = (u8 *)D_882349A0 + 0x20;
     if (pressed & B_BUTTON) {
         func_800226C0(72);
-        *(s32 *)((u8 *)D_882349A0 + 0xE4) = 1;
+        D_882349A0->unk_E4 = 1;
         func_88004990(**(u8 **)D_882349A0, 0);
         D_880068B8 = 1;
         return;
@@ -70,7 +70,7 @@ void func_88230770(void) {
 
 extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
 void func_88230878(void) {
-    func_8821D930(D_882349A0 + 4);
+    func_8821D930(((u8 *)D_882349A0) + 4);
 }
 
 
@@ -79,12 +79,12 @@ void func_882308A0(u8 arg0) {
     s32 idx;
 
     D_882349A0 = (s32)Util_Malloc(232);
-    if (func_882304B0(D_882349A0 + 4, arg0) == 0) {
+    if (func_882304B0(((u8 *)D_882349A0) + 4, arg0) == 0) {
         Util_Free(D_882349A0);
         return;
     }
     idx = func_88004804(
-        D_882349A0 + 4,
+        ((u8 *)D_882349A0) + 4,
         2,
         320,
         240,
@@ -165,7 +165,7 @@ extern u8 *D_88234620;
 void func_88230B64(void) {
     s16 x;
 
-    D_882349B0 = (u32)Util_Malloc(0x224);
+    D_882349B0 = Util_Malloc(0x224);
     if (func_882304B0(D_882349B0 + 8, ((u8 *)D_882345F4)[9]) == 0) {
         Util_Free(D_882349B0);
         return;

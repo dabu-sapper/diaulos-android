@@ -22,7 +22,6 @@ void func_86305B44(void);
 
 extern void StageFade_StartFromTransparent(s32);
 extern void StageContext_SetClearColor(s32);
-extern void *D_863075D8;
 void func_86300020(s32 arg0) {
     (*(s32 *)((u8 *)(D_863075D8) + (0x8F58))) = arg0;
     (*(s32 *)((u8 *)(D_863075D8) + (0))) = 7;
@@ -146,9 +145,6 @@ void Fragment51_UpdateScores(void) {
     }
 }
 
-/* mkdraft:func_863003DC begin */
-extern void *D_863075D8;
-
 
 void func_863003DC(void *arg0)
 {
@@ -178,7 +174,6 @@ void func_863003DC(void *arg0)
 }
 /* mkdraft:func_863003DC end */
 
-extern void *D_863075D8;
 extern void func_863003DC(void *);
 void func_86300494(void) {
     s32 i;
@@ -208,7 +203,6 @@ void func_863004F0(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_863005B8 begin */
-extern void *D_863075D8;
 extern f32 __cosf(f32);
 extern f32 __sinf(f32);
 extern void func_8003F114(u8 *, s16, s16, void *);
@@ -244,7 +238,6 @@ s32 func_863005B8(void) {
 extern void *func_87F025B8(void *, void (*)(void));
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void * D_863075D8;
 //!bug: declared to return a value but never returns one; the caller ignores it.
 s32 func_863006F8(void) {
     s32 i;
@@ -267,7 +260,6 @@ void func_863007B8(void *arg0) {
     (*(f32 *)((u8 *)(arg0) + (0x38))) = (f32) ((((f32) func_8003570C() / 4294967296.0f) - 0.5f) * 0.5f);
 }
 
-extern void *D_863075D8;
 extern void func_87D00720(f32 *, f32 *, f32 *, f32 *, f32 *);
 extern s32 func_87D00670(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 
@@ -475,7 +467,6 @@ extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern void func_8003F114(u8 *, s16, s16, void *);
 // PORT: func_8003F1DC is declared in port_types.h
 extern s32 ModelAnim_SetAnimation(void *, s32);
-extern void * D_863075D8;
 void Fragment51_UpdatePlayerAnimations(void *arg0) {
     switch (*(s16 *)((u8 *)D_87F119DC + 0x64)) {
     case 0:
@@ -505,7 +496,6 @@ void Fragment51_UpdatePlayerAnimations(void *arg0) {
 extern s32 ModelAnim_IsFinished();
 extern s32 ModelAnim_SetAnimation(void *, s32);
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
-extern void * D_863075D8;
 void Fragment51_UpdateResultAnimations(void *arg0) {
     u8 *selection;
     s32 animation;
@@ -536,7 +526,6 @@ void Fragment51_UpdateResultAnimations(void *arg0) {
     }
 }
 
-extern void *D_863075D8;
 extern s32 ModelAnim_SetAnimation(void *, s32);
 
 extern s32 func_8003F210(void *, s32);
@@ -754,7 +743,6 @@ extern void func_8003F114(u8 *, s16, s16, void *);
 // PORT: func_8003F1DC is declared in port_types.h
 extern s32 ModelAnim_SetAnimation(void *, s32);
 extern void * func_87F025B8(void *, void (*)(void));
-extern void * D_863075D8;
 void Fragment51_InitPlayerActor(s32 player_index) {
     Fragment51PlayerActor *actor;
     Fragment51PlayerRecord *player;
@@ -809,7 +797,6 @@ void func_86301E14(void) {
 }
 
 extern void func_87F02684(void *);
-extern void * D_863075D8;
 void func_86301E54(void) {
     typedef struct {
         u8 pad[0x8F24];
@@ -863,7 +850,6 @@ extern void func_87F0D48C(u8 *arg0, void *arg1, void *arg2);// PORT: as defined 
 extern void func_86303C00(void *);
 extern void func_87F00688(void);
 // PORT: func_8004C990 is declared in port_types.h
-extern void * D_863075D8;
 void Fragment51_InitScene(void) {
     u8 *pool;
     s32 i;
@@ -944,7 +930,6 @@ void Fragment51_InitScene(void) {
 }
 
 extern void func_87F0277C();
-extern void * D_863075D8;
 void func_86302404(void) {
     s32 i;
 
@@ -1187,7 +1172,6 @@ void Fragment51_DrawSceneFrame(void) {
     func_80008648();
 }
 
-extern void *D_863075D8;
 extern s32 func_87F08208(void *);
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
@@ -1215,7 +1199,6 @@ void func_86303110(void) {
 }
 
 extern void func_86306D3C(void);
-extern void * D_863075D8;
 void Fragment51_UpdateSpawnCount(void) {
     if (((Fragment51SpawnContext *)D_863075D8)->remaining_frames > 0) {
         ((Fragment51SpawnContext *)D_863075D8)->elapsed_frames += 1;
@@ -1234,7 +1217,6 @@ void Fragment51_UpdateSpawnCount(void) {
 
 extern void Audio_PlayDefaultSound(s32);
 extern Fragment51PlayerRecord D_863072F8[4];
-extern void * D_863075D8;
 void Fragment51_UpdateRoundProgress(void) {
     Fragment51PlayerRecord *score_record;
     s32 i;
@@ -1291,7 +1273,6 @@ loop_3:
     }
 }
 
-extern void *D_863075D8;
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_87F00688(void);
@@ -1422,7 +1403,6 @@ void Fragment51_UpdateState(void) {
     }
 }
 
-extern void *D_863075D8;
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 void func_86303974(void) {
@@ -1451,7 +1431,6 @@ extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 extern s32 func_87F0F480(void *);
-extern void * D_863075D8;
 s32 Fragment51_Run(s32 arg0, void *arg1) {
     void *display; // PORT: a pointer (was 32-bit)
     ControllerState *controller;

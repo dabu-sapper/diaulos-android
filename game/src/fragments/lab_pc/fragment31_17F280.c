@@ -73,7 +73,6 @@ void func_8820C114(u8 slot, s32 list) {
 // PORT: mem_pool_alloc is declared in main_pool.h
 extern s32 func_8004C4B0(s32);
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 D_882345D0;
 
 extern void func_88A00D0C(void*);
 extern void Input_SetRepeatController(s32);
