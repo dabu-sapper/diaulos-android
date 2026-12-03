@@ -61,6 +61,7 @@
 #endif
 #include <fstream>
 #include <mutex>
+#include <random>
 #include <string>
 #include <vector>
 
@@ -397,12 +398,22 @@ CartInfo InspectCart(const std::string& rom, const std::string& save) {
     return info;
 }
 
+// Easter egg: a Gen 2 cartridge's Pokémon (Ho-Oh, Lugia, Suicune) shows its shiny colours one time in 8192, the
+// game's own odds. Rolled once per cartridge file when the launcher first draws it (so at start for the cartridges
+// already chosen), and kept for the rest of the run. PORT_LAUNCHER_SHINY=1 makes every roll shiny (tests).
+bool RollShiny() {
+    static std::mt19937 rng(std::random_device{}());
+    static const bool forced = getenv("PORT_LAUNCHER_SHINY") && std::string(getenv("PORT_LAUNCHER_SHINY")) != "0"; // test hook
+    return forced || std::uniform_int_distribution<int>(0, 8191)(rng) == 0;
+}
+
 // the cartridge's label Pokémon, decoded from the ROM (gb_cart_art.h); read again only when the file changes
 const Port::GbCartArt& CartArt(const std::string& rom) {
     struct Entry {
         uintmax_t size = 0;
         fs::file_time_type time;
         Port::GbCartArt art;
+        bool shiny = RollShiny();
     };
     static std::vector<std::pair<std::string, Entry>> sCache; // one per player slot in practice
     std::error_code ec;
@@ -412,15 +423,19 @@ const Port::GbCartArt& CartArt(const std::string& rom) {
     for (auto& [path, e] : sCache) {
         if (path == rom) {
             if (e.size != size || e.time != time) {
-                e = Entry{ size, time, {} };
-                if (size > 0 && size <= 8u << 20) Port::DecodeGbCartArt(ReadFile(rom), e.art);
+                e.size = size;
+                e.time = time;
+                e.art = {};
+                if (size > 0 && size <= 8u << 20) Port::DecodeGbCartArt(ReadFile(rom), e.art, e.shiny);
             }
             return e.art;
         }
     }
     if (sCache.size() >= 8) sCache.erase(sCache.begin());
-    Entry e{ size, time, {} };
-    if (size > 0 && size <= 8u << 20) Port::DecodeGbCartArt(ReadFile(rom), e.art);
+    Entry e;
+    e.size = size;
+    e.time = time;
+    if (size > 0 && size <= 8u << 20) Port::DecodeGbCartArt(ReadFile(rom), e.art, e.shiny);
     sCache.emplace_back(rom, std::move(e));
     return sCache.back().second.art;
 }
@@ -1402,8 +1417,15 @@ class LauncherWindow : public Ship::GuiWindow {
             const float px = n / mPixelDensity; // one GB pixel in ImGui screen units
             const ImVec2 o = P(lx + (lw - art->width * n / dens) / 2, ly + (lh - art->height * n / dens) / 2);
             auto snap = [&](float v) { return std::round(v * mPixelDensity) / mPixelDensity; };
+            // Crystal's Suicune moves: its front pic animation from the ROM (anim.asm), on a loop with the still
+            // picture held for two seconds between plays, at the Game Boy's 60 frames a second
+            constexpr uint64_t kHold = 120;
+            const uint64_t tick = (uint64_t)(ImGui::GetTime() * 60.0);
+            const uint64_t cycle = kHold + (uint64_t)art->timelineTicks;
+            const std::vector<uint8_t>& shade =
+                art->timelineTicks > 0 && tick % cycle >= kHold ? art->FrameAt(tick % cycle - kHold) : art->shade;
             for (int yy = 0; yy < art->height; yy++) {
-                const uint8_t* row = &art->shade[(size_t)yy * art->width];
+                const uint8_t* row = &shade[(size_t)yy * art->width];
                 for (int xx = 0; xx < art->width;) {
                     const uint8_t c = row[xx];
                     int run = 1;

@@ -302,7 +302,7 @@ std::vector<BankFix> Gen2BankFixes(const std::vector<uint8_t>& rom) {
 
 // the first frame of a front pic: tiles x tiles (column-major), as 2-bit shades
 bool Gen2FrontPic(const std::vector<uint8_t>& rom, size_t table, const BankFix& fix, int dex, int tiles,
-                  std::vector<uint8_t>& out) {
+                  std::vector<uint8_t>& out, std::vector<uint8_t>* whole = nullptr) {
     const size_t e = table + (size_t)(dex - 1) * 6;
     const uint16_t addr = (uint16_t)(rom[e + 1] | (rom[e + 2] << 8));
     const size_t at = (size_t)fix.Bank(rom[e]) * 0x4000 + (addr - 0x4000);
@@ -310,7 +310,125 @@ bool Gen2FrontPic(const std::vector<uint8_t>& rom, size_t table, const BankFix& 
     const size_t need = (size_t)tiles * tiles * 16;
     if (!Gen2Decompress(rom, at, raw) || raw.size() < need || raw.size() % 16 != 0) return false;
     out.assign(raw.begin(), raw.begin() + need);
+    if (whole != nullptr) *whole = std::move(raw);
     return true;
+}
+
+
+// ---- Crystal's front pic animations (pret/pokecrystal engine/gfx/pic_animation.asm) ----
+
+// a byte pattern with wildcards (-1)
+size_t FindPattern(const std::vector<uint8_t>& rom, std::initializer_list<int> pat, size_t from = 0) {
+    const std::vector<int> p(pat);
+    for (size_t i = from; i + p.size() <= rom.size(); i++) {
+        size_t k = 0;
+        while (k < p.size() && (p[k] < 0 || rom[i + k] == p[k])) k++;
+        if (k == p.size()) return i;
+    }
+    return SIZE_MAX;
+}
+
+size_t Far(uint8_t bank, uint16_t addr) {
+    return (size_t)bank * 0x4000 + (addr - 0x4000);
+}
+
+uint16_t Word(const std::vector<uint8_t>& rom, size_t at) {
+    return at + 1 < rom.size() ? (uint16_t)(rom[at] | (rom[at + 1] << 8)) : 0;
+}
+
+// Expands dex's animation script (anim.asm) into art.frames and art.timeline; `raw`: the whole decompressed pic
+// (the first frame's tiles, then the tiles the frames use), tiles x tiles, column-major.
+void DecodeCrystalAnimation(const std::vector<uint8_t>& rom, const std::vector<uint8_t>& raw, int tiles, int dex,
+                            GbCartArt& art) {
+    // GetMonAnimPointer: ld c, BANK(UnownAnimationPointers) / ld hl, .. / ld de, .. / call PokeAnim_IsUnown /
+    // jr z / ld c, BANK(AnimationPointers) / ld hl, AnimationPointers / ld de, AnimationIdlePointers
+    const size_t a = FindPattern(rom, { 0x0E, -1, 0x21, -1, -1, 0x11, -1, -1, 0xCD, -1, -1, 0x28, -1, 0x0E, -1, 0x21,
+                                        -1, -1, 0x11, -1, -1 });
+    // GetMonFramesPointer: cp JOHTO_POKEMON / ld b, BANK(FramesPointers) / ld c, BANK(KantoFrames) /
+    // ld hl, FramesPointers / jr c / ld c, BANK(JohtoFrames)
+    const size_t f = FindPattern(rom, { 0xFE, 0x98, 0x06, -1, 0x0E, -1, 0x21, -1, -1, 0x38, -1, 0x0E, -1 });
+    // GetMonBitmaskPointer: ld a, BANK(UnownBitmasksPointers) / ld hl, .. / jr z / ld a, BANK(BitmasksPointers) /
+    // ld hl, BitmasksPointers / ld [wPokeAnimBitmaskBank], a
+    const size_t b = FindPattern(rom, { 0x3E, -1, 0x21, -1, -1, 0x28, -1, 0x3E, -1, 0x21, -1, -1, 0xEA });
+    if (a == SIZE_MAX || f == SIZE_MAX || b == SIZE_MAX) return;
+    const uint8_t animBank = rom[a + 14];
+    const size_t script = Far(animBank, Word(rom, Far(animBank, Word(rom, a + 16)) + (size_t)(dex - 1) * 2));
+    const uint8_t framesBank = dex >= 152 ? rom[f + 12] : rom[f + 5];
+    const size_t framesTable = Far(framesBank, Word(rom, Far(rom[f + 3], Word(rom, f + 7)) + (size_t)(dex - 1) * 2));
+    const uint8_t maskBank = rom[b + 8];
+    const size_t masks = Far(maskBank, Word(rom, Far(maskBank, Word(rom, b + 10)) + (size_t)(dex - 1) * 2));
+    const int cells = tiles * tiles, maskBytes = (cells + 7) / 8, rawTiles = (int)(raw.size() / 16);
+
+    // the picture of frame command `cmd` (0: the still picture), or -1 when the data does not hold together
+    std::vector<int> frameOf(256, -2);
+    auto picture = [&](int cmd) -> int {
+        if (frameOf[cmd] != -2) return frameOf[cmd];
+        frameOf[cmd] = -1;
+        std::vector<int> map(cells);
+        for (int i = 0; i < cells; i++) map[i] = i; // cell i (column-major) shows tile i
+        if (cmd > 0) {
+            size_t at = Far(framesBank, Word(rom, framesTable + (size_t)(cmd - 1) * 2));
+            if (at >= rom.size()) return -1;
+            const size_t mask = masks + (size_t)rom[at++] * maskBytes;
+            if (mask + maskBytes > rom.size()) return -1;
+            // the bits go down each column, then to the next column (PokeAnim_ConvertAndApplyBitmask .NextBit)
+            for (int bit = 0; bit < cells; bit++) {
+                if (!((rom[mask + bit / 8] >> (bit & 7)) & 1)) continue;
+                if (at >= rom.size() || rom[at] >= rawTiles) return -1;
+                map[bit] = rom[at++];
+            }
+        }
+        std::vector<uint8_t> img((size_t)cells * 64);
+        const int w = tiles * 8;
+        for (int i = 0; i < cells; i++) {
+            const int tx = i / tiles, ty = i % tiles;
+            const uint8_t* t = &raw[(size_t)map[i] * 16];
+            for (int r = 0; r < 8; r++) {
+                for (int x = 0; x < 8; x++) {
+                    const int bit = 7 - x;
+                    img[(size_t)(ty * 8 + r) * w + tx * 8 + x] =
+                        (uint8_t)(((t[r * 2] >> bit) & 1) | (((t[r * 2 + 1] >> bit) & 1) << 1));
+                }
+            }
+        }
+        art.frames.push_back(std::move(img));
+        return frameOf[cmd] = (int)art.frames.size() - 1;
+    };
+    art.frames.clear();
+    if (picture(0) != 0) return;
+
+    // the script: (frame, duration) pairs; $FE n: setrepeat, $FD i: dorepeat (back to command i), $FF: end
+    std::vector<std::pair<int, int>> timeline;
+    int index = 0, repeat = 0, ticks = 0;
+    for (int steps = 0; steps < 512; steps++) {
+        const size_t at = script + (size_t)index * 2;
+        if (at + 1 >= rom.size()) return;
+        const uint8_t cmd = rom[at], param = rom[at + 1];
+        index++;
+        if (cmd == 0xFF) {
+            if (timeline.empty()) return;
+            art.timeline = std::move(timeline);
+            art.timelineTicks = ticks;
+            return;
+        }
+        if (cmd == 0xFE) {
+            repeat = param;
+            continue;
+        }
+        if (cmd == 0xFD) {
+            if (repeat == 0 || --repeat == 0) continue;
+            index = param;
+            continue;
+        }
+        const int pic = picture(cmd);
+        if (pic < 0 || param == 0) {
+            art.frames.resize(1);
+            return;
+        }
+        timeline.push_back({ pic, param });
+        ticks += param;
+    }
+    art.frames.resize(1);
 }
 
 bool DecodeGen2(const std::vector<uint8_t>& rom, GbCartArt& art) {
@@ -327,7 +445,7 @@ bool DecodeGen2(const std::vector<uint8_t>& rom, GbCartArt& art) {
     const int tiles = picTiles(art.dex);
     if (tiles == 0) return false;
     // the table and the bank fix: Bulbasaur, the three starters' last forms and the label Pokémon must all decode
-    std::vector<uint8_t> pic;
+    std::vector<uint8_t> pic, raw;
     bool found = false;
     const std::vector<BankFix> fixes = Gen2BankFixes(rom);
     for (size_t table : FindGen2PicTables(rom)) {
@@ -336,7 +454,7 @@ bool DecodeGen2(const std::vector<uint8_t>& rom, GbCartArt& art) {
             for (int dex : { 1, 3, 6, 9, 157, 160, art.dex }) {
                 std::vector<uint8_t> check;
                 const int t = picTiles(dex);
-                if (t == 0 || !Gen2FrontPic(rom, table, fix, dex, t, check)) {
+                if (t == 0 || !Gen2FrontPic(rom, table, fix, dex, t, check, dex == art.dex ? &raw : nullptr)) {
                     ok = false;
                     break;
                 }
@@ -363,11 +481,15 @@ bool DecodeGen2(const std::vector<uint8_t>& rom, GbCartArt& art) {
             }
         }
     }
-    // PokemonPalettes: entry 000 (RGB 30,22,17 / 16,14,19, normal and shiny), then 8 bytes per Pokémon
+    if (art.version == "crystal") {
+        DecodeCrystalAnimation(rom, raw, tiles, art.dex, art);
+    }
+    // PokemonPalettes: entry 000 (RGB 30,22,17 / 16,14,19, normal and shiny), then 8 bytes per Pokémon: the normal
+    // pair, then the shiny pair
     static const uint8_t kPal000[] = { 0xDE, 0x46, 0xD0, 0x4D, 0xDE, 0x46, 0xD0, 0x4D };
     const size_t pals = Find(rom, kPal000, sizeof kPal000);
     if (pals != SIZE_MAX && pals + (size_t)(art.dex + 1) * 8 <= rom.size()) {
-        const size_t pal = pals + (size_t)art.dex * 8;
+        const size_t pal = pals + (size_t)art.dex * 8 + (art.shiny ? 4 : 0);
         art.rgb[0] = Rgb555(0x7FFF);
         art.rgb[1] = Rgb555((uint16_t)(rom[pal] | (rom[pal + 1] << 8)));
         art.rgb[2] = Rgb555((uint16_t)(rom[pal + 2] | (rom[pal + 3] << 8)));
@@ -399,13 +521,24 @@ int GbCartLabelDex(const std::string& v) {
            : v == "silver" ? 249 : v == "crystal" ? 245 : 0;
 }
 
-bool DecodeGbCartArt(const std::vector<uint8_t>& rom, GbCartArt& art) {
+const std::vector<uint8_t>& GbCartArt::FrameAt(uint64_t tick) const {
+    if (timeline.empty() || timelineTicks <= 0) return shade;
+    uint64_t t = tick % (uint64_t)timelineTicks;
+    for (const auto& [frame, ticks] : timeline) {
+        if (t < (uint64_t)ticks) return frames[frame];
+        t -= (uint64_t)ticks;
+    }
+    return shade;
+}
+
+bool DecodeGbCartArt(const std::vector<uint8_t>& rom, GbCartArt& art, bool shiny) {
     art = GbCartArt();
     art.version = GbCartVersion(rom);
     if (art.version.empty()) return false;
     art.dex = GbCartLabelDex(art.version);
     art.generation = art.version == "gold" || art.version == "silver" || art.version == "crystal" ? 2 : 1;
     if (art.generation == 2) {
+        art.shiny = shiny;
         if (DecodeGen2(rom, art)) return true;
         art.width = art.height = 0;
         art.shade.clear();
