@@ -3,8 +3,6 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 ParticleMath_HasBits(s32*, s32);
-s32 func_84100054(u8*, s32);
-s32 func_84100074(u8*, s32);
 
 
 
@@ -34,24 +32,24 @@ void func_84105CF8(u8 *arg0) {}
 
 // PORT: main_pool_alloc is declared in main_pool.h
 void func_84105D00(void) {
-    D_84190150 = main_pool_alloc(0x300, 0);
-    _bzero(D_84190150, 0x300);
+    D_84190150 = main_pool_alloc(64 * sizeof(BattleEffectSpawn), 0); // PORT: typed entries (was 0x300 bytes)
+    _bzero(D_84190150, 64 * sizeof(BattleEffectSpawn));
     D_84190154 = 0;
 }
 
-u8 *func_84105D40(void) {
+BattleEffectSpawn *func_84105D40(void) {
     s32 i;
     s32 index;
-    u8 *ptr;
+    BattleEffectSpawn *ptr;
     index = D_84190154;
-    ptr = D_84190150 + index * 0xC;
+    ptr = &D_84190150[index]; // PORT: typed (was index * 0xC)
     for (i = 0; i < 0x40; i++) {
-        if ((ptr[8] & 1) == 0) break;
+        if ((ptr->flags & 1) == 0) break;
         index++;
         if (index >= 0x40) {
             index = 0;
             ptr = D_84190150;
-        } else ptr += 0xC;
+        } else ptr++;
     }
     if (i >= 0x40) ptr = NULL;
     else {
@@ -61,42 +59,41 @@ u8 *func_84105D40(void) {
     return ptr;
 }
 
-u8 *func_84105DD0(void) {
-    u8 *entry;
+BattleEffectSpawn *func_84105DD0(void) {
+    BattleEffectSpawn *entry;
 
     entry = func_84105D40();
     if (entry != NULL) {
-        entry[8] = 0;
-        entry[4] = 0;
-        entry[5] = 0;
-        entry[6] = 0;
-        entry[7] = 1;
-        entry[8] = 0; // FAKE: repeated clear before the flag is set
-        *(s32 *)entry = 0;
-        entry[8] |= 1;
+        entry->flags = 0;
+        entry->delay = 0;
+        entry->period = 0;
+        entry->done = 0;
+        entry->repeat = 1;
+        entry->flags = 0; // FAKE: repeated clear before the flag is set
+        entry->source = NULL;
+        entry->flags |= 1;
     }
     return entry;
 }
 
-void func_84105E20(u8 *arg0)
+void func_84105E20(BattleEffectSpawn *arg0)
 {
-  (*(s8 *)((u8 *)arg0 + 7)) = 0;
-  (*(s8 *)((u8 *)arg0 + 8)) = 0;
-  (*(s8 *)((u8 *)arg0 + 5)) = 0;
-  (*(s8 *)((u8 *)arg0 + 4)) = 0;
-  (*(s8 *)((u8 *)arg0 + 6)) = ((s8) ((*(s8 *)((u8 *)arg0 + 7)))) & 0xFF;
+  arg0->repeat = 0;
+  arg0->flags = 0;
+  arg0->period = 0;
+  arg0->delay = 0;
+  arg0->done = ((s8) arg0->repeat) & 0xFF;
 }
 
-extern void func_84105E20(u8 *);
 void func_84105E3C(void) {
-    u8 *ptr = D_84190150;
+    BattleEffectSpawn *ptr = D_84190150;
     s32 i = 0;
     while (i != 0x40) {
-        if (ptr[8] & 1) {
+        if (ptr->flags & 1) {
             func_84105E20(ptr);
         }
         i++;
-        ptr += 0xC;
+        ptr++;
     }
 }
 
@@ -143,7 +140,7 @@ extern f32 D_80088E50[];
 // mode 5 uses the x angle only.
 
 
-void func_84105FC8(f32 *arg0, s16 arg1, ParticleEulerRange range, u8 *arg4) {
+void func_84105FC8(f32 *arg0, s16 arg1, ParticleEulerRange range, BattleParticle *arg4) {
     f32 temp;
 
     if (arg1 == 0) {
@@ -160,28 +157,28 @@ void func_84105FC8(f32 *arg0, s16 arg1, ParticleEulerRange range, u8 *arg4) {
     }
     if (arg1 == 2) {
         temp = (f32)(u32)(ParticleMath_RandomRange(range.x) + range.y);
-        arg0[0] = (D_80087E50[*(u16 *)(arg4 + 0x6A) >> 4] * D_80088E50[*(u16 *)(arg4 + 0x6C) >> 4] *
-                       D_80087E50[*(u16 *)(arg4 + 0x6E) >> 4] +
-                   D_80088E50[*(u16 *)(arg4 + 0x6A) >> 4] * D_80087E50[*(u16 *)(arg4 + 0x6C) >> 4]) * temp;
-        arg0[1] = (-temp * D_80087E50[*(u16 *)(arg4 + 0x6A) >> 4]) * D_80088E50[*(u16 *)(arg4 + 0x6E) >> 4];
-        arg0[2] = (D_80088E50[*(u16 *)(arg4 + 0x6A) >> 4] * D_80088E50[*(u16 *)(arg4 + 0x6C) >> 4] -
-                   (D_80087E50[*(u16 *)(arg4 + 0x6A) >> 4] * D_80087E50[*(u16 *)(arg4 + 0x6C) >> 4]) * D_80087E50[*(u16 *)(arg4 + 0x6E) >> 4]) * temp;
+        arg0[0] = (D_80087E50[(u16)arg4->rotation.x >> 4] * D_80088E50[(u16)arg4->rotation.y >> 4] *
+                       D_80087E50[(u16)arg4->rotation.z >> 4] +
+                   D_80088E50[(u16)arg4->rotation.x >> 4] * D_80087E50[(u16)arg4->rotation.y >> 4]) * temp;
+        arg0[1] = (-temp * D_80087E50[(u16)arg4->rotation.x >> 4]) * D_80088E50[(u16)arg4->rotation.z >> 4];
+        arg0[2] = (D_80088E50[(u16)arg4->rotation.x >> 4] * D_80088E50[(u16)arg4->rotation.y >> 4] -
+                   (D_80087E50[(u16)arg4->rotation.x >> 4] * D_80087E50[(u16)arg4->rotation.y >> 4]) * D_80087E50[(u16)arg4->rotation.z >> 4]) * temp;
         return;
     }
     if (arg1 == 3) {
         temp = (f32)(u32)(ParticleMath_RandomRange(range.x) + range.y);
-        arg0[0] = (D_80087E50[*(u16 *)(arg4 + 0x6A) >> 4] * D_80088E50[*(u16 *)(arg4 + 0x6C) >> 4] *
-                       D_80087E50[*(u16 *)(arg4 + 0x6E) >> 4] +
-                   D_80088E50[*(u16 *)(arg4 + 0x6A) >> 4] * D_80087E50[*(u16 *)(arg4 + 0x6C) >> 4]) * temp;
-        arg0[1] = (-temp * D_80087E50[*(u16 *)(arg4 + 0x6A) >> 4]) * D_80088E50[*(u16 *)(arg4 + 0x6E) >> 4];
-        arg0[2] = (D_80088E50[*(u16 *)(arg4 + 0x6A) >> 4] * D_80088E50[*(u16 *)(arg4 + 0x6C) >> 4] -
-                   (D_80087E50[*(u16 *)(arg4 + 0x6A) >> 4] * D_80087E50[*(u16 *)(arg4 + 0x6C) >> 4]) * D_80087E50[*(u16 *)(arg4 + 0x6E) >> 4]) * temp;
+        arg0[0] = (D_80087E50[(u16)arg4->rotation.x >> 4] * D_80088E50[(u16)arg4->rotation.y >> 4] *
+                       D_80087E50[(u16)arg4->rotation.z >> 4] +
+                   D_80088E50[(u16)arg4->rotation.x >> 4] * D_80087E50[(u16)arg4->rotation.y >> 4]) * temp;
+        arg0[1] = (-temp * D_80087E50[(u16)arg4->rotation.x >> 4]) * D_80088E50[(u16)arg4->rotation.z >> 4];
+        arg0[2] = (D_80088E50[(u16)arg4->rotation.x >> 4] * D_80088E50[(u16)arg4->rotation.y >> 4] -
+                   (D_80087E50[(u16)arg4->rotation.x >> 4] * D_80087E50[(u16)arg4->rotation.y >> 4]) * D_80087E50[(u16)arg4->rotation.z >> 4]) * temp;
         return;
     }
     if (arg1 == 5) {
         temp = (f32)(u32)(ParticleMath_RandomRange(range.x) + range.y);
-        arg0[0] = D_80087E50[*(u16 *)(arg4 + 0x6A) >> 4] * temp;
-        arg0[1] = D_80088E50[*(u16 *)(arg4 + 0x6A) >> 4] * temp;
+        arg0[0] = D_80087E50[(u16)arg4->rotation.x >> 4] * temp;
+        arg0[1] = D_80088E50[(u16)arg4->rotation.x >> 4] * temp;
         arg0[2] = 0.0f;
     }
 }
@@ -212,7 +209,7 @@ void func_841063D8(s16 *rect, s16 mode, RectJitterRange range, s16 keep) {
     }
 }
 
-s16 func_84106540(void *arg0, void *arg1, u16 arg2, unsigned long arg3) {
+s16 func_84106540(BattleEffectSpawn *arg0, BattleEffectEmitter *arg1, u16 arg2, unsigned long arg3) {
     s16 result;
 
     switch (arg2) {
@@ -220,7 +217,7 @@ s16 func_84106540(void *arg0, void *arg1, u16 arg2, unsigned long arg3) {
             result = 0;
             break;
         case 2:
-            result = (*(u8 *)((u8 *)arg1 + 3) * *(s8 *)((u8 *)arg0 + 6)) + arg3;
+            result = (arg1->count * arg0->done) + arg3;
             break;
         case 3:
             result = arg3;
@@ -229,10 +226,10 @@ s16 func_84106540(void *arg0, void *arg1, u16 arg2, unsigned long arg3) {
             result = arg3;
             break;
         case 5:
-            result = (*(u8 *)((u8 *)arg1 + 3) * *(s8 *)((u8 *)arg0 + 6)) + arg3;
+            result = (arg1->count * arg0->done) + arg3;
             break;
         case 6:
-            result = *(s8 *)((u8 *)arg0 + 6);
+            result = arg0->done;
             break;
         default:
             result = 0;
@@ -241,25 +238,25 @@ s16 func_84106540(void *arg0, void *arg1, u16 arg2, unsigned long arg3) {
     return result;
 }
 
-void func_841065E0(void *arg0, void *arg1, void *arg2, s16 arg3, f32 arg4) {
-    u8 *p;
+void func_841065E0(f32 *arg0, BattleEffectDrift *arg1, s16 *arg2, s16 arg3, f32 arg4) {
+    BattleEffectDrift *p;
 
     p = arg1;
     if (p != NULL) {
-        if (*(s16 *)p == 1) {
+        if (p->unk_00 == 1) {
             if (arg3 == 0) {
-                *(s16 *)arg2 = func_84105E9C(1, *(u16 *)(p + 0xC));
+                *arg2 = func_84105E9C(1, p->unk_0C);
             }
         } else {
-            *(s16 *)arg2 = func_84105E9C(1, *(u16 *)(p + 0xC));
+            *arg2 = func_84105E9C(1, p->unk_0C);
         }
-        *(f32 *)arg0 += (f32)(*(s16 *)(p + 6) + *(s16 *)arg2) * arg4;
+        *arg0 += (f32)(p->unk_06 + *arg2) * arg4;
     }
 }
 
-void func_8410668C(u8 *arg0) {
-    u8 *record;
-    u8 *found;
+void func_8410668C(BattleParticle *arg0) {
+    BattleParticle *record;
+    BattleParticle *found;
     s32 i;
 
     record = D_8418C950;
@@ -267,8 +264,8 @@ void func_8410668C(u8 *arg0) {
     i = 0;
     do {
         // FAKE: comma expression around the second 0x10 load; diff score 15 without it.
-        if ((*(s8 *)(record + 0x98) != 0) && (*(u8 **)(record + 0x10) != NULL) &&
-            (ParticleMath_HasBits((0, *(u8 **)(record + 0x10)) + 4, 0x400000) != 0)) {
+        if ((record->active != 0) && (record->descriptor != NULL) &&
+            (ParticleMath_HasBits(&(0, (BattleEffectEmitter *)record->descriptor)->flags, 0x400000) != 0)) {
             if (func_84100054(record, 2) != 0) {
                 if (func_84100054(arg0, 2) != 0) {
                     found = record;
@@ -280,13 +277,13 @@ void func_8410668C(u8 *arg0) {
             }
         }
         i++;
-        record += 156;
+        record++;
     } while (i != 300);
 
     if (found != NULL) {
-        *(f32 *)(arg0 + 0x2C) += *(f32 *)(found + 0x20);
-        *(f32 *)(arg0 + 0x30) += *(f32 *)(found + 0x24);
-        *(f32 *)(arg0 + 0x34) += *(f32 *)(found + 0x28);
+        arg0->origin.x += found->position.x;
+        arg0->origin.y += found->position.y;
+        arg0->origin.z += found->position.z;
     }
 }
 
@@ -294,158 +291,160 @@ s32 ParticleMath_LacksBits();
 extern void fragment27_main(u32 *, u32);
 
 
-void func_8410679C(u8 *arg0, u8 *arg1, u32 arg2, f32 arg3)
+void func_8410679C(BattleParticle *arg0, BattleEffectSpawn *arg1, u32 arg2, f32 arg3)
 {
-  u8 *root;
+  BattleEffectEmitter *root;
+  BattleEffectShapeSet *shape;
   u16 index;
   u16 scale;
   Vec3f vel;
   Vec3f padA;
-  u8 *c0;
-  u8 *c1;
-  u8 *c2;
-  u8 *c3;
-  root = *((u8 **) arg1);
-  if (((*(u8 **)(root + 0xC))) == NULL)
+  s16 *c0;
+  Vec3s *c1;
+  Vec3s *c2;
+  s16 *c3;
+  root = arg1->source;
+  shape = root->shape;
+  if (shape == NULL)
   {
     return;
   }
 
-  c0 = *((u8 **) (((*(u8 **)(root + 0xC))) + 4));
-  if ((*((u8 **) (((*(u8 **)(root + 0xC))) + 4))) != NULL)
+  c0 = (s16 *)shape->scales;
+  if (shape->scales != NULL)
   {
-    index = (*((u16 *) ((*(u8 **)(root + 0xC))))) & 0xF;
+    index = shape->selectors & 0xF;
     scale = func_84106540(arg1, root, index, arg2);
-    (*(u8 *)(arg0 + 0x7D)) = scale;
+    arg0->shapeIndex = scale;
  do { } while (0);
-    c0 += ((u8) scale) * 8;
-    (*(s8 *)(arg0 + 0x80)) = (*(s16 *)(c0 + 6));
-    (*(f32 *)(arg0 + 0x1C)) = ((f32) (*((s16 *) c0))) * 0.001f;
+    c0 += ((u8) scale) * 4;
+    arg0->unk_80 = c0[3];
+    arg0->size = ((f32) c0[0]) * 0.001f;
   }
 
-  c1 = *((u8 **) (((*(u8 **)(root + 0xC))) + 8));
-  if ((*((u8 **) (((*(u8 **)(root + 0xC))) + 8))) != NULL)
+  c1 = shape->rotations;
+  if (shape->rotations != NULL)
   {
-    index = ((*((u16 *) ((*(u8 **)(root + 0xC))))) >> 4) & 0xF;
+    index = (shape->selectors >> 4) & 0xF;
     scale = func_84106540(arg1, root, index, arg2);
     if ((index == 4) || (index == 5))
     {
-      (*(s16 *)(arg0 + 0x6A)) += (*((s16 *) c1)) * scale;
-      (*(s16 *)(arg0 + 0x6C)) += ((*(s16 *)(c1 + 2))) * scale;
-      (*(s16 *)(arg0 + 0x6E)) += ((*(s16 *)(c1 + 4))) * scale;
+      arg0->rotation.x += c1->x * scale;
+      arg0->rotation.y += c1->y * scale;
+      arg0->rotation.z += c1->z * scale;
     }
     else
     {
-      c1 += scale * 6;
-      (*(s16 *)(arg0 + 0x6A)) += *((s16 *) c1);
-      (*(s16 *)(arg0 + 0x6C)) += (*(s16 *)(c1 + 2));
-      (*(s16 *)(arg0 + 0x6E)) += (*(s16 *)(c1 + 4));
+      c1 += scale;
+      arg0->rotation.x += c1->x;
+      arg0->rotation.y += c1->y;
+      arg0->rotation.z += c1->z;
     }
   }
-  c2 = *((u8 **) (((*(u8 **)(root + 0xC))) + 0xC));
-  if ((*((u8 **) (((*(u8 **)(root + 0xC))) + 0xC))) != NULL)
+  c2 = shape->offsets;
+  if (shape->offsets != NULL)
   {
-    if ((((*(u32 *)(root + 4))) & 1) == 0)
+    if ((root->flags & 1) == 0)
     {
-      index = ((*((u16 *) ((*(u8 **)(root + 0xC))))) >> 8) & 0xF;
-      c2 += func_84106540(arg1, root, index, arg2) * 6;
+      index = (shape->selectors >> 8) & 0xF;
+      c2 += func_84106540(arg1, root, index, arg2);
       if (func_84100074(arg0, 0x2000))
       {
-        vel.x = ((Vec3s *) c2)->x;
-        vel.y = ((Vec3s *) c2)->y;
-        vel.z = ((Vec3s *) c2)->z;
-        func_84105F10((Vec3f *) (arg0 + 0x2C), vel, arg3);
+        vel.x = c2->x;
+        vel.y = c2->y;
+        vel.z = c2->z;
+        func_84105F10(&arg0->origin, vel, arg3);
       }
       else
       {
-        (*(f32 *)(arg0 + 0x2C)) += (f32) ((Vec3s *) c2)->x;
-        (*(f32 *)(arg0 + 0x30)) += (f32) ((Vec3s *) c2)->y;
+        arg0->origin.x += (f32) c2->x;
+        arg0->origin.y += (f32) c2->y;
       }
     }
   }
-  c3 = *((u8 **) (((*(u8 **)(root + 0xC))) + 0x10));
-  if ((*((u8 **) (((*(u8 **)(root + 0xC))) + 0x10))) != NULL)
+  c3 = shape->alphas;
+  if (shape->alphas != NULL)
   {
-    index = ((*((u16 *) ((*(u8 **)(root + 0xC))))) >> 12) & 0xF;
-    c3 += func_84106540(arg1, root, index, arg2) * 2;
-    (*(u8 *)(arg0 + 0x87)) = *((s16 *) c3);
-    if (ParticleMath_LacksBits((u32 *) (root + 4), 0x200) || ParticleMath_HasBits((u32 *) (root + 4), 0x800))
+    index = (shape->selectors >> 12) & 0xF;
+    c3 += func_84106540(arg1, root, index, arg2);
+    arg0->primA = *c3;
+    if (ParticleMath_LacksBits(&root->flags, 0x200) || ParticleMath_HasBits(&root->flags, 0x800))
     {
-      fragment27_main((u32 *) (arg0 + 0x14), 0x10);
+      fragment27_main(&arg0->flags, 0x10);
     }
   }
 }
 
-void func_84106AC4(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3) {
-    extern void func_84100020(u8 *, s32);
+void func_84106AC4(BattleParticle *arg0, BattleEffectEmitter *arg1, s32 arg2, f32 arg3) {
     extern s16 D_84190160[2], D_84190164;
     Vec3f velocity;
-    u8 *range;
+    BattleEffectSpawnSet *spawn;
     s32 tmp;
 
-    if (*(u8 **)(arg1 + 16) == NULL) return;
-    if (**(u8 ***)(arg1 + 16) != NULL) {
+    spawn = arg1->spawn;
+    if (spawn == NULL) return;
+    if (spawn->count != NULL) {
+        BattleEffectCount *range = spawn->count;
         func_84100020(arg0, 0x800);
-        range = **(u8 ***)(arg1 + 16);
-        if (*(s16 *)range == 1) arg0[129] = *(s16 *)(range + 2) * arg2 + 1;
-        else if (*(s16 *)range == 2) arg0[129] = arg2 % *(s16 *)(range + 2) + 1;
-        else if (*(s16 *)range == 3) arg0[129] = ParticleMath_RandomRange(*(s16 *)(range + 2));
-        else arg0[129] = *(s16 *)(range + 2);
+        if (range->mode == 1) arg0->unk_81 = range->value * arg2 + 1;
+        else if (range->mode == 2) arg0->unk_81 = arg2 % range->value + 1;
+        else if (range->mode == 3) arg0->unk_81 = ParticleMath_RandomRange(range->value);
+        else arg0->unk_81 = range->value;
     }
     {
-        u8 *motion_cfg = *(u8 **)((*(u8 **)(arg1 + 16)) + 4);
+        BattleEffectPlacement *motion_cfg = spawn->placement;
         if (motion_cfg != NULL) {
-            u8 *jitter = *(u8 **)(motion_cfg + 4);
+            BattleEffectJitter *jitter = motion_cfg->jitter;
             if (jitter != NULL) {
-                func_841063D8((s16 *)(arg0 + 106), *(s16 *)jitter, *(RectJitterRange *)(jitter + 2), arg2);
+                func_841063D8(&arg0->rotation.x, jitter->mode, jitter->range, arg2);
             }
             {
-                u8 *euler = *(u8 **)(*(u8 **)((*(u8 **)(arg1 + 16)) + 4) + 8);
+                BattleEffectEuler *euler = spawn->placement->euler;
                 if (euler != NULL) {
-                    func_84105FC8(&velocity.x, *(s16 *)euler, *(ParticleEulerRange *)(euler + 2), arg0);
-                    func_84105F10((Vec3f *)(arg0 + 44), velocity, arg3);
+                    func_84105FC8(&velocity.x, euler->mode, euler->range, arg0);
+                    func_84105F10(&arg0->origin, velocity, arg3);
                 }
             }
         }
     }
-    if (*(u8 **)((*(u8 **)(arg1 + 16)) + 8) != NULL) {
-        u8 *lifetime = **(u8 ***)(*(u8 **)(arg1 + 16) + 8);
+    if (spawn->size != NULL) {
+        BattleEffectTrack *lifetime = *spawn->size;
         if (lifetime != NULL) {
-            if (*(s16 *)(lifetime + 8) != 0) {
-                tmp = *(s16 *)(lifetime + 8);
-                *(s16 *)(arg0 + 98) = *(s16 *)(lifetime + 10) + ParticleMath_RandomSigned(tmp);
+            if (lifetime->unk_08 != 0) {
+                tmp = lifetime->unk_08;
+                arg0->sizeScale = lifetime->unk_0A + ParticleMath_RandomSigned(tmp);
             } else {
-                *(s16 *)(arg0 + 98) = 1000;
+                arg0->sizeScale = 1000;
             }
         }
     }
-    if (*(u8 **)((*(u8 **)(arg1 + 16)) + 12) == NULL) return;
-    if (**(u8 ***)(*(u8 **)(arg1 + 16) + 12) != NULL) {
-        u8 *size_range;
-        u8 *scale = ***(u8 ****)(*(u8 **)(arg1 + 16) + 12);
+    if (spawn->motion == NULL) return;
+    if (spawn->motion->dynamics != NULL) {
+        BattleEffectTrack *size_range;
+        BattleEffectSpeed *scale = spawn->motion->dynamics->speed;
         if (scale != NULL) {
-            if (*(u8 **)(scale + 8) != NULL) {
-                size_range = *(u8 **)(scale + 8);
-                if (*(s16 *)(size_range + 8) != 0) {
-                    tmp = *(s16 *)(size_range + 8);
-                    *(s16 *)(arg0 + 100) = *(s16 *)(size_range + 10) + ParticleMath_RandomSigned(tmp);
+            if (scale->track != NULL) {
+                size_range = scale->track;
+                if (size_range->unk_08 != 0) {
+                    tmp = size_range->unk_08;
+                    arg0->speedScale = size_range->unk_0A + ParticleMath_RandomSigned(tmp);
                 } else {
-                    *(s16 *)(arg0 + 100) = 100;
+                    arg0->speedScale = 100;
                 }
             } else {
-                if (*(u8 **)(scale + 4) != NULL) {
-                    scale = *(u8 **)(scale + 4);
-                    tmp = *(s16 *)scale;
+                if (scale->ramp != NULL) {
+                    BattleEffectRamp *ramp = scale->ramp;
+                    tmp = ramp->unk_00;
                     if (tmp == 1) {
-                        *(f32 *)(arg0 + 92) = *(s16 *)(scale + 4) * 0.01f;
-                        if (*(s16 *)(scale + 10) != 0) {
-                            tmp = *(s16 *)(scale + 10);
-                            *(f32 *)(arg0 + 92) += 0.01f * (f32)(u32)ParticleMath_RandomRange(tmp);
+                        arg0->speed = ramp->unk_04 * 0.01f;
+                        if (ramp->unk_0A != 0) {
+                            tmp = ramp->unk_0A;
+                            arg0->speed += 0.01f * (f32)(u32)ParticleMath_RandomRange(tmp);
                         }
                     } else if (tmp == 2) {
-                        *(f32 *)(arg0 + 92) = *(s16 *)(scale + 4) * 0.01f;
-                        if (*(s16 *)(scale + 10) != 0) {
-                            *(f32 *)(arg0 + 92) += (0.01f * *(s16 *)(scale + 10)) * arg2;
+                        arg0->speed = ramp->unk_04 * 0.01f;
+                        if (ramp->unk_0A != 0) {
+                            arg0->speed += (0.01f * ramp->unk_0A) * arg2;
                         }
                     }
                 }
@@ -453,21 +452,21 @@ void func_84106AC4(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3) {
         }
     }
     {
-        u8 *axes;
-        if (*(u8 **)((*(u8 **)((*(u8 **)(arg1 + 16)) + 12)) + 8) != NULL) {
-            axes = *(u8 **)((*(u8 **)((*(u8 **)(arg1 + 16)) + 12)) + 8);
-            func_841065E0(arg0 + 68, *(void **)axes, &D_84190160[0], arg2, arg3);
-            func_841065E0(arg0 + 72, *(void **)(axes + 4), &D_84190160[1], arg2, arg3);
-            func_841065E0(arg0 + 76, *(void **)(axes + 8), &D_84190164, arg2, arg3);
+        BattleEffectDrift *(*axes)[3];
+        if (spawn->motion->drift != NULL) {
+            axes = spawn->motion->drift;
+            func_841065E0(&arg0->offset.x, (*axes)[0], &D_84190160[0], arg2, arg3);
+            func_841065E0(&arg0->offset.y, (*axes)[1], &D_84190160[1], arg2, arg3);
+            func_841065E0(&arg0->offset.z, (*axes)[2], &D_84190164, arg2, arg3);
         }
     }
-    if (**(u8 ***)(*(u8 **)(arg1 + 16) + 12) != NULL) {
-        if (*(u8 **)(**(u8 ***)(*(u8 **)(arg1 + 16) + 12) + 4) != NULL) {
-            tmp = (*(u8 **)(**(u8 ***)(*(u8 **)(arg1 + 16) + 12) + 4))[2];
+    if (spawn->motion->dynamics != NULL) {
+        if (spawn->motion->dynamics->rise != NULL) {
+            tmp = spawn->motion->dynamics->rise->unk_02;
             if (tmp != 0) {
-                arg0[151] = (*(u8 **)(**(u8 ***)(*(u8 **)(arg1 + 16) + 12) + 4))[3] + ParticleMath_RandomSigned(tmp);
+                arg0->heightPercent = spawn->motion->dynamics->rise->unk_03 + ParticleMath_RandomSigned(tmp);
             } else {
-                arg0[151] = 100;
+                arg0->heightPercent = 100;
             }
         }
     }
@@ -476,46 +475,49 @@ void func_84106AC4(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3) {
 extern void fragment27_main(u32 *, u32);
 
 
-void func_84106F34(u8 *arg0, u8 *arg1) {
-    if (*(u8 **)(arg1 + 0x14) != NULL) {
-        if (*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) != NULL) {
-            if (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 4) != NULL) {
-                (arg0 + 0x14)[0x70] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 4))[0];
-                (arg0 + 0x14)[0x71] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 4))[1];
-                (arg0 + 0x14)[0x72] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 4))[2];
-                (arg0 + 0x14)[0x73] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 4))[3];
-                fragment27_main((u32 *)(arg0 + 0x14), 4);
-                if (ParticleMath_LacksBits((u32 *)(arg1 + 4), 0x200) || ParticleMath_HasBits((s32 *)(arg1 + 4), 0x800)) {
-                    fragment27_main((u32 *)(arg0 + 0x14), 0x10);
+void func_84106F34(BattleParticle *arg0, BattleEffectEmitter *arg1) {
+    BattleEffectLook *look = arg1->look;
+
+    if (look != NULL) {
+        if (look->colors != NULL) {
+            if (look->colors->prim != NULL) {
+                arg0->primR = look->colors->prim[0];
+                arg0->primG = look->colors->prim[1];
+                arg0->primB = look->colors->prim[2];
+                arg0->primA = look->colors->prim[3];
+                fragment27_main(&arg0->flags, 4);
+                if (ParticleMath_LacksBits(&arg1->flags, 0x200) || ParticleMath_HasBits((s32 *)&arg1->flags, 0x800)) {
+                    fragment27_main(&arg0->flags, 0x10);
                 }
             }
-            if (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 8) != NULL) {
-                arg0[0x8B] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 8))[0];
-                arg0[0x8C] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 8))[1];
-                arg0[0x8D] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 8))[2];
-                arg0[0x8E] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) + 8))[3];
-                fragment27_main((u32 *)(arg0 + 0x14), 0x28);
+            if (look->colors->env != NULL) {
+                arg0->envR = look->colors->env[0];
+                arg0->envG = look->colors->env[1];
+                arg0->envB = look->colors->env[2];
+                arg0->envA = look->colors->env[3];
+                fragment27_main(&arg0->flags, 0x28);
             }
         }
-        if (*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC) == NULL) {
+        if (look->fade == NULL) {
             return;
         }
-        if (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)) == NULL) {
+        if (look->fade->fadeOut == NULL) {
             return;
         }
-        arg0[0x87] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[0];
-        arg0[0x88] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[1];
-        arg0[0x89] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[2];
-        arg0[0x8A] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[3];
-        if (ParticleMath_LacksBits((u32 *)(arg1 + 4), 0x200) || ParticleMath_HasBits((s32 *)(arg1 + 4), 0x800)) {
-            fragment27_main((u32 *)(arg0 + 0x14), 0x10);
+        // The N64 writes these four bytes from particle 0x87: alpha and the three bytes after it.
+        arg0->primA = look->fade->fadeOut[0];
+        arg0->unk_88 = look->fade->fadeOut[1];
+        arg0->unk_89 = look->fade->fadeOut[2];
+        arg0->unk_8A = look->fade->fadeOut[3];
+        if (ParticleMath_LacksBits(&arg1->flags, 0x200) || ParticleMath_HasBits((s32 *)&arg1->flags, 0x800)) {
+            fragment27_main(&arg0->flags, 0x10);
         }
-        if (ParticleMath_HasBits((s32 *)(arg1 + 4), 0x1000)) {
-            arg0[0x8E] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[0];
-            arg0[0x8F] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[1];
-            arg0[0x90] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[2];
-            arg0[0x91] = (*(u8 **)(*(u8 **)(*(u8 **)(arg1 + 0x14) + 0xC)))[3];
-            fragment27_main((u32 *)(arg0 + 0x14), 0x20);
+        if (ParticleMath_HasBits((s32 *)&arg1->flags, 0x1000)) {
+            arg0->envA = look->fade->fadeOut[0];
+            arg0->unk_8F = look->fade->fadeOut[1];
+            arg0->unk_90 = look->fade->fadeOut[2];
+            arg0->unk_91 = look->fade->fadeOut[3];
+            fragment27_main(&arg0->flags, 0x20);
         }
     }
 }
@@ -536,44 +538,43 @@ void func_84106F34(u8 *arg0, u8 *arg1) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-void func_84100020(u8 *, s32);             /* extern */
 
-void func_84107170(u8 *arg0, u8 *arg1) {
-    u8 *temp_s1;
+void func_84107170(BattleEffectSpawn *arg0, BattleParticle *arg1) {
+    BattleEffectEmitter *temp_s1;
 
-    temp_s1 = M2C_FIELD(arg0, u8 **, 0);
-    M2C_FIELD(arg1, u8 **, 0x10) = temp_s1;
-    M2C_FIELD(arg1, u8 *, 0x7C) = (u8) M2C_FIELD(arg0, u8 *, 9);
-    M2C_FIELD(arg1, u16 *, 0x68) = (u16) M2C_FIELD(arg0, u16 *, 0xA);
-    M2C_FIELD(arg1, s32 *, 8) = (s32)(uintptr_t)D_84190194; // PORT: TODO the particle record keeps its owner actor in 32 bits (+8); needs a host struct
-    if (M2C_FIELD(temp_s1, s32 *, 4) & 0x10) {
+    temp_s1 = arg0->source;
+    arg1->descriptor = temp_s1;
+    arg1->mode = arg0->kind;
+    arg1->moveId = arg0->moveId;
+    arg1->owner = D_84190194; // PORT: a host pointer (was stored as 32 bits)
+    if (temp_s1->flags & 0x10) {
         func_84100020(arg1, 1);
     }
-    if (M2C_FIELD(temp_s1, s32 *, 4) & 0x400) {
+    if (temp_s1->flags & 0x400) {
         func_84100020(arg1, 0x40);
     }
-    if (M2C_FIELD(temp_s1, s32 *, 4) & 8) {
+    if (temp_s1->flags & 8) {
         func_84100020(arg1, 0x200);
     }
-    if (M2C_FIELD(temp_s1, s32 *, 4) & 0x20000000) {
+    if (temp_s1->flags & 0x20000000) {
         func_84100020(arg1, 0x10000);
     }
-    if (M2C_FIELD(temp_s1, s32 *, 4) & 4) {
+    if (temp_s1->flags & 4) {
         func_84100020(arg1, 0x100);
     }
-    if (M2C_FIELD(temp_s1, s32 *, 4) & 0x100) {
+    if (temp_s1->flags & 0x100) {
         func_84100020(arg1, 0x400);
     }
-    if (M2C_FIELD(temp_s1, s32 *, 4) & 0x10000000) {
+    if (temp_s1->flags & 0x10000000) {
         func_84100020(arg1, 0x20000);
     }
-    if (M2C_FIELD(temp_s1, s32 *, 4) & 0x08000000) {
+    if (temp_s1->flags & 0x08000000) {
         func_84100020(arg1, 0x8000);
     }
-    if (M2C_FIELD(temp_s1, s32 *, 4) & 0x80000000) {
+    if (temp_s1->flags & 0x80000000) {
         func_84100020(arg1, 0x40000);
     }
-    if (M2C_FIELD(temp_s1, s32 *, 8) & 4) {
+    if (temp_s1->flags2 & 4) {
         func_84100020(arg1, 0x80000);
         D_841901A4 = 0;
     }
@@ -581,9 +582,6 @@ void func_84107170(u8 *arg0, u8 *arg1) {
 
 /* mkdraft:func_841072BC begin */
 extern s32 ParticleMath_LacksBits(void *arg0, s32 arg1);
-extern void func_84100020(u8 *arg0, s32 arg1);
-extern u8 *func_84104D28(u8 *arg0, u8 *arg1, s32 arg2);// PORT: as defined in game/src/fragments/battle_engine/fragment79_373F70.c
-void func_8410679C(u8 *arg0, u8 *arg1, u32 arg2, f32 arg3);
 extern u8 func_8411E358(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern u8 func_8411E46C(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern u8 func_8411E580(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
@@ -594,72 +592,72 @@ extern s32 func_8411EE64(ActivePokemon *arg0);
 extern s32 func_8411EE6C(ActivePokemon *arg0);
 
 
-void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
-    u8 *child;
-    u8 *node;
+void func_841072BC(BattleEffectSpawn *root, s32 mode, s32 updateFlag) {
+    BattleEffectEmitter *child;
+    BattleParticle *node;
     Vec3f offset;
     Vec3f rotated;
     s32 index;
     f32 scale;
 
-    child = *(u8 **)root;
+    child = root->source;
     if (child != NULL) {
-        for (index = 0; index < child[3]; index++) {
+        for (index = 0; index < child->count; index++) {
             node = func_84100328();
             if (node == NULL) {
                 break;
             }
             func_84107170(root, node);
-            node[0x7E] = mode;
+            node->side = mode;
             if (updateFlag) {
                 func_84100020(node, 2);
             }
-            *(s16 *)(node + 0x6C) = D_84190194->displayObject.unk_01E.y;
-            if (*(u32 *)(child + 4) & 0x80) {
+            node->rotation.y = D_84190194->displayObject.unk_01E.y;
+            if (child->flags & 0x80) {
                 scale = 1.0f;
-            } else if (*(u32 *)(child + 4) & 8) {
-                scale = (f32)func_8411E358(D_84190194, *(u16 *)(root + 0xA)) * 0.01f;
+            } else if (child->flags & 8) {
+                scale = (f32)func_8411E358(D_84190194, (u16)root->moveId) * 0.01f;
             } else {
-                scale = (f32)func_8411EE54((u8 *)D_84190194) * 0.01f;
+                scale = (f32)func_8411EE54(D_84190194) * 0.01f;
             }
-            if (ParticleMath_LacksBits(child + 4, 0x800020)) {
-                if (ParticleMath_LacksBits(child + 4, 8)) {
-                    offset.x = (f32)(s8)func_8411EE5C((u8 *)D_84190194);
-                    offset.y = (f32)(s8)func_8411EE64((u8 *)D_84190194);
-                    offset.z = (f32)(s8)func_8411EE6C((u8 *)D_84190194);
+            if (ParticleMath_LacksBits(&child->flags, 0x800020)) {
+                if (ParticleMath_LacksBits(&child->flags, 8)) {
+                    offset.x = (f32)(s8)func_8411EE5C(D_84190194);
+                    offset.y = (f32)(s8)func_8411EE64(D_84190194);
+                    offset.z = (f32)(s8)func_8411EE6C(D_84190194);
                 } else {
-                    offset.x = (f32)(s8)func_8411E46C(D_84190194, *(u16 *)(root + 0xA));
-                    offset.y = (f32)(s8)func_8411E580(D_84190194, *(u16 *)(root + 0xA));
-                    offset.z = (f32)(s8)func_8411ED40(D_84190194, *(u16 *)(root + 0xA));
+                    offset.x = (f32)(s8)func_8411E46C(D_84190194, (u16)root->moveId);
+                    offset.y = (f32)(s8)func_8411E580(D_84190194, (u16)root->moveId);
+                    offset.z = (f32)(s8)func_8411ED40(D_84190194, (u16)root->moveId);
                 }
                 ParticleMath_RotateVec3fY(&rotated, offset,
                     *(Vec3s *)&D_84190194->displayObject.unk_01E.x);
-                *(f32 *)(node + 0x2C) += rotated.x;
-                *(f32 *)(node + 0x30) += rotated.y;
-                *(f32 *)(node + 0x34) += rotated.z;
+                node->origin.x += rotated.x;
+                node->origin.y += rotated.y;
+                node->origin.z += rotated.z;
             }
             func_8410679C(node, root, index, scale);
             func_84106AC4(node, child, index, scale);
-            *(f32 *)(node + 0x18) = *(f32 *)(node + 0x1C) * scale;
+            node->scale = node->size * scale;
             func_84106F34(node, child);
-            if (*(u32 *)(child + 0x14) != 0) {
-                if (*(u8 *)(root + 9) == 0) {
-                    if (*(s16 *)(*(u32 *)(child + 0x14)) != 0) {
-                        if (ParticleMath_HasBits(child + 4, 1)) {
+            if (child->look != NULL) {
+                if (root->kind == 0) {
+                    if (child->look->modelId != 0) {
+                        if (ParticleMath_HasBits(&child->flags, 1)) {
                             func_84104D28(root, node, 0xFF);
                         } else if (!func_84104D28(root, node, mode)) {
                             func_84100350(node);
                         }
                         if (func_84100054(node, 0x800)) {
-                            *(u8 *)(*(u8 **)(node + 0xC) + 1) &= ~1;
-                            if (*(s16 *)(*(u32 *)(child + 0x14) + 2) != 0) {
-                                *(u8 *)(*(u8 **)(node + 0xC) + 2) &= ~0x20;
+                            node->model->unk_000.unk_01 &= ~1;
+                            if (child->look->animId != 0) {
+                                node->model->unk_000.unk_02 &= ~0x20;
                             }
                         }
                     }
                 } else {
                     func_84100020(node, 0x1000);
-                    if (ParticleMath_LacksBits(child + 4, 0x800000)) {
+                    if (ParticleMath_LacksBits(&child->flags, 0x800000)) {
                         func_84104A00(node);
                     } else {
                         func_8410668C(node);
@@ -671,14 +669,14 @@ void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
 }
 /* mkdraft:func_841072BC end */
 
-void func_841076B8(u8 *root) {
-    u8 *child;
-    u8 *node;
+void func_841076B8(BattleEffectSpawn *root) {
+    BattleEffectEmitter *child;
+    BattleParticle *node;
     s32 index;
 
-    child = *(u8 **)root;
+    child = root->source;
     if (child != NULL) {
-        for (index = 0; index < child[3]; index++) {
+        for (index = 0; index < child->count; index++) {
             node = func_84100328();
             if (node == NULL) {
                 break;
@@ -687,82 +685,81 @@ void func_841076B8(u8 *root) {
             func_84100020(node, 0x3000);
             func_8410679C(node, root, index, 1.0f);
             func_84106AC4(node, child, index, 1.0f);
-            *(f32 *)(node + 0x44) = 160.0f;
-            *(f32 *)(node + 0x18) = *(f32 *)(node + 0x1C);
-            *(f32 *)(node + 0x48) = 120.0f;
-            *(f32 *)(node + 0x20) += *(f32 *)(node + 0x2C) + 160.0f;
-            *(f32 *)(node + 0x24) += *(f32 *)(node + 0x30) + 120.0f;
+            node->offset.x = 160.0f;
+            node->scale = node->size;
+            node->offset.y = 120.0f;
+            node->position.x += node->origin.x + 160.0f;
+            node->position.y += node->origin.y + 120.0f;
             func_84106F34(node, child);
         }
     }
 }
 
-s32 func_841077E8(u8 *arg0) {
-    u8 *obj;
+s32 func_841077E8(BattleEffectSpawn *arg0) {
+    BattleParticle *obj;
 
-    if (*(s32 *)arg0 != 0) {
+    if (arg0->source != NULL) {
         obj = func_84100328();
         if (obj == NULL) {
             return 0;
         }
-        obj[0x7C] = arg0[9];
-        *(s32 *)(obj + 0x10) = *(s32 *)arg0;
+        obj->mode = arg0->kind;
+        obj->descriptor = arg0->source;
     }
     return 0;
 }
 
 extern void fragment27_main(u32 *, u32);
-s32 func_84107838(u8 *arg0) {
-    u8 *obj;
+s32 func_84107838(BattleEffectSpawn *arg0) {
+    BattleParticle *obj;
 
-    if (*(s32 *)(arg0 + 0) != 0) {
+    if (arg0->source != NULL) {
         obj = func_84100328();
         if (obj == NULL) {
             return -1;
         }
-        fragment27_main((u32 *)(obj + 0x14), 8);
-        fragment27_main((u32 *)(obj + 0x14), 0x20);
-        *(s32 *)(obj + 0x10) = *(s32 *)(arg0 + 0);
-        obj[0x7C] = arg0[9];
+        fragment27_main(&obj->flags, 8);
+        fragment27_main(&obj->flags, 0x20);
+        obj->descriptor = arg0->source;
+        obj->mode = arg0->kind;
         func_84104F54(obj);
     }
     return 0;
 }
 
-s32 func_841078B8(u8 *arg0) {
-    u8 *obj;
+s32 func_841078B8(BattleEffectSpawn *arg0) {
+    BattleParticle *obj;
 
-    if (*(s32 *)arg0 != 0) {
+    if (arg0->source != NULL) {
         obj = func_84100328();
         if (obj == NULL) {
             return -1;
         }
-        fragment27_main((u32 *)(obj + 0x14), 0x7028);
-        *(s32 *)(obj + 0x10) = *(s32 *)arg0;
-        obj[0x7C] = arg0[9];
-        *(f32 *)(obj + 0x44) = 160.0f;
-        *(f32 *)(obj + 0x48) = 120.0f;
-        *(f32 *)(obj + 0x20) = 160.0f;
-        *(f32 *)(obj + 0x24) = 120.0f;
+        fragment27_main(&obj->flags, 0x7028);
+        obj->descriptor = arg0->source;
+        obj->mode = arg0->kind;
+        obj->offset.x = 160.0f;
+        obj->offset.y = 120.0f;
+        obj->position.x = 160.0f;
+        obj->position.y = 120.0f;
     }
     return 0;
 }
 
-s32 func_84107948(u8 *arg0) {
-    u8 *obj;
+s32 func_84107948(BattleEffectSpawn *arg0) {
+    BattleParticle *obj;
 
-    if (*(s32 *)arg0 != 0) {
+    if (arg0->source != NULL) {
         obj = func_84100328();
         if (obj == NULL) {
             return 0;
         }
-        obj[0x7C] = arg0[9];
-        *(s32 *)(obj + 0x10) = *(s32 *)arg0;
+        obj->mode = arg0->kind;
+        obj->descriptor = arg0->source;
     }
     return 0;
 }
 
-extern void func_841072BC();
 extern s32 func_8411E21C(ActivePokemon *arg0);
 extern s32 func_8411E224(ActivePokemon *arg0);
 extern s32 func_8411E244(ActivePokemon *arg0, s32 arg1);
@@ -781,50 +778,51 @@ extern s32 func_8411E244(ActivePokemon *arg0, s32 arg1);
 #else
 #define RETURN_NO_VALUE return
 #endif
-s32 func_84107998(u8 *arg0) {
-    u8 *record;
+s32 func_84107998(BattleEffectSpawn *arg0) {
+    BattleEffectEmitter *record;
     s32 id;
     s32 i;
     s16 count;
 
-    record = *((u8 **) arg0);
-    if (ParticleMath_LacksBits((u32 *) (record + 8), 1)) {
-        if (ParticleMath_LacksBits((u32 *) (record + 4), 8)) {
+    record = arg0->source;
+    if (ParticleMath_LacksBits(&record->flags2, 1)) {
+        if (ParticleMath_LacksBits(&record->flags, 8)) {
             if (D_84190178 == 0) {
-                id = func_8411E21C((u8 *) D_84190194);
+                id = func_8411E21C(D_84190194);
                 if ((id ^ 0) != 0xFF) {
                     func_841072BC(arg0, id, 0);
                 }
-                id = func_8411E224((u8 *) D_84190194);
+                id = func_8411E224(D_84190194);
                 if ((id ^ 0) != 0xFF) {
                     func_841072BC(arg0, id, 1);
                 }
-            } else if (ParticleMath_LacksBits((u32 *) (record + 4), 0x2000000)) {
-                id = func_8411E21C((u8 *) D_84190194);
+            } else if (ParticleMath_LacksBits(&record->flags, 0x2000000)) {
+                id = func_8411E21C(D_84190194);
                 if ((id ^ 0) != 0xFF) {
                     func_841072BC(arg0, id, 0);
                 }
             } else {
-                id = func_8411E224((u8 *) D_84190194);
+                id = func_8411E224(D_84190194);
                 if ((id ^ 0) != 0xFF) {
                     func_841072BC(arg0, id, 1);
                 }
             }
         } else {
-            id = func_8411E244((u8 *) D_84190194, (*(u16 *)(arg0 + 0xA)));
+            id = func_8411E244(D_84190194, (u16)arg0->moveId);
             if ((id ^ 0) != 0xFF) {
                 func_841072BC(arg0, id, 0);
             }
         }
     } else {
-        count = *((u8 *) (((u8 *) D_84190194) + 0xA7));
+        count = D_84190194->displayObject.anchorCount; // PORT: typed (was N64 offset 0xA7)
         if (count == 0) {
             RETURN_NO_VALUE;
         }
         i = 0;
         if (count > 0) {
             do {
-                id = *((u16 *) ((((u8 *) D_84190194) + 0xA8) + i * 0x10));
+                // PORT: typed (was 0xA8 + i * 0x10); anchors is declared [1], the entries after it lie in unk0B8 on both
+                id = D_84190194->displayObject.anchors[i].unk_00;
                 if ((id != 0xFF) && (id != 0x64)) {
                     func_841072BC(arg0, id, 0);
                 }
@@ -832,21 +830,22 @@ s32 func_84107998(u8 *arg0) {
             } while ((s32) i != (s32) count);
         }
     }
+    return 0;
 }
 
 void func_84107B68(void) {
     s32 i;
-    u8 *entry;
+    BattleEffectSpawn *entry;
 
     entry = D_84190150;
     i = 0;
 loop:
-    if ((*(u8 *)(entry + 8) & 1) != 0) {
-        if (*(u8 *)(entry + 4) != 0) {
-            (*(u8 *)(entry + 4))--;
+    if ((entry->flags & 1) != 0) {
+        if (entry->delay != 0) {
+            entry->delay--;
         }
-        if (*(u8 *)(entry + 4) == 0) {
-            switch (*(u8 *)(entry + 9)) {
+        if (entry->delay == 0) {
+            switch (entry->kind) {
             case 0: func_84107998(entry); break;
             case 1: func_84107998(entry); break;
             case 7: func_841076B8(entry); break;
@@ -856,22 +855,22 @@ loop:
             case 6: func_84107948(entry); break;
             case 8: func_841078B8(entry); break;
             }
-            if (*(s8 *)(entry + 7) > 0) {
+            if (entry->repeat > 0) {
                 //!bug: byte 7 is read as s8, so it never equals 255 and this branch never runs
-                if (*(s8 *)(entry + 7) == 255) {
-                    *(u8 *)(entry + 4) = *(u8 *)(entry + 5);
+                if (entry->repeat == 255) {
+                    entry->delay = entry->period;
                 } else {
-                    *(s8 *)(entry + 6) += 1;
-                    if (*(s8 *)(entry + 7) == *(s8 *)(entry + 6)) {
+                    entry->done += 1;
+                    if (entry->repeat == entry->done) {
                         func_84105E20(entry);
                     } else {
-                        *(u8 *)(entry + 4) = *(u8 *)(entry + 5);
+                        entry->delay = entry->period;
                     }
                 }
             }
         }
     }
     i++;
-    entry += 0xC;
+    entry++;
     if (i != 64) goto loop;
 }

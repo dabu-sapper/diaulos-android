@@ -493,6 +493,10 @@ void* Lift_Resolve(uint32_t addr) {
     return resolve(addr, -1);
 }
 
+void* Lift_ResolveAs(uint32_t addr, int type) {
+    return resolve(addr, type);
+}
+
 // A type kept in its N64 byte form: same size on both sides and nothing but single bytes or raw copies.
 static int typeIsBytes(int type) {
     const LiftType* t = &gLiftTypes[type];

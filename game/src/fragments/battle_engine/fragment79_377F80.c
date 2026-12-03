@@ -2,9 +2,6 @@
 #include "fragment79.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void func_84100030(u8*, u32);
-s32 func_84100054(u8*, s32);
-void func_84100348(u8*);
 u8 func_8411E244(ActivePokemon *, s32);
 
 
@@ -24,12 +21,9 @@ void func_841086F0(arg0, arg1, arg2)
 
 extern void func_841086F0();
 extern u32 D_84190188;
-void func_84108728(void) {
-#ifdef CC_CHECK
-    func_841086F0(0, NULL, NULL); // retail passes whatever is in a0-a2
-#else
-    func_841086F0(PORT_MISSING_ARG, PORT_MISSING_ARG, PORT_MISSING_ARG);
-#endif
+// PORT: retail falls through to func_841086F0 with its own a0-a2 untouched; callers pass (move, user, target)
+void func_84108728(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2) {
+    func_841086F0(arg0, arg1, arg2);
     D_84190188 = 0;
 }
 
@@ -90,12 +84,9 @@ void func_841087B8(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2) {
 extern u32 D_84190188;
 extern u32 D_841901A8;
 extern void func_841086F0();
-void func_841088CC(s32 arg0) {
-#ifdef CC_CHECK
-    func_841086F0(0, NULL, NULL); // retail passes whatever is in a0-a2
-#else
-    func_841086F0(PORT_MISSING_ARG, PORT_MISSING_ARG, PORT_MISSING_ARG);
-#endif
+// PORT: as func_84108728 (retail forwards its a0-a2 untouched)
+void func_841088CC(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2) {
+    func_841086F0(arg0, arg1, arg2);
     D_84190188 = 1;
     if (arg0 == 0x5B) {
         D_841901A8 = 1;
@@ -127,7 +118,7 @@ void func_84108974(s32 arg0) {
     }
 }
 
-extern void func_84105E3C(); extern void func_841003AC(); extern void func_84109460(); extern void func_84108974(); void func_841089D8(s32 arg0){ func_84105E3C(arg0); func_841003AC(arg0); func_84109460(arg0); func_84108974(arg0); }
+extern void func_841003AC(); extern void func_84109460(); extern void func_84108974(); void func_841089D8(s32 arg0){ func_84105E3C(); /* PORT: takes no argument */ func_841003AC(arg0); func_84109460(arg0); func_84108974(arg0); }
 
 /* mkdraft:func_84108A10 begin */
 extern float sqrtf(float value);
@@ -135,18 +126,18 @@ extern float sqrtf(float value);
 void func_84108A10(ActivePokemon *arg0)
 {
   s32 var_s1;
-  u8 *var_s0;
-  void *temp_v0;
+  BattleParticle *var_s0;
+  S1_unk_D_86002F58_004_000 *temp_v0;
   var_s0 = D_8418C950;
- var_s1 = 0; do { if ((((*((s8 *) (((u8 *) var_s0) + 0x98))) != 0) && (func_84100054(var_s0, 0x10000) != 0)) && ((s32)(uintptr_t)arg0 == (*((s32 *) (((u8 *) var_s0) + 8))))) { func_84100030(var_s0, 0x10080U); if (func_84100054(var_s0, 0x8000) != 0) { func_84100348(var_s0); if (1) { } if (1) { } if (1) { } if (1) { } if (1) { } if (1) { } temp_v0 = *((void **) (((u8 *) var_s0) + 0xC));
+ var_s1 = 0; do { if (((var_s0->active != 0) && (func_84100054(var_s0, 0x10000) != 0)) && (arg0 == var_s0->owner)) { func_84100030(var_s0, 0x10080U); if (func_84100054(var_s0, 0x8000) != 0) { func_84100348(var_s0); if (1) { } if (1) { } if (1) { } if (1) { } if (1) { } if (1) { } temp_v0 = var_s0->model;
         if (temp_v0 != NULL)
         {
-          *((u8 *) (((u8 *) temp_v0) + 1)) = (u8) ((*((u8 *) (((u8 *) temp_v0) + 1))) & (~1));
+          temp_v0->unk_000.unk_01 = (u8) (temp_v0->unk_000.unk_01 & (~1));
         }
       }
     }
     var_s1 += 1;
-    var_s0 += 0x9C;
+    var_s0++;
   }
   while (var_s1 != 0x12C);
 }
@@ -158,40 +149,37 @@ extern s32 func_8411E1F8(ActivePokemon *);
 
 void func_84108AF8(ActivePokemon *arg0) {
     s32 index;
-    u8 *entry;
-    u8 *child;
-    u8 *object;
+    BattleParticle *entry;
+    BattleEffectLook *child;
+    BattleEffectLook *object;
     u8 result;
 
     entry = D_8418C950;
-    for (index = 0; index < 300; index++, entry += 156) {
-        if ((*(s8 *)(entry + 152) != 0) && (func_84100054(entry, 0x10000) != 0) &&
-            (*(u8 **)(entry + 8) == arg0)) {
+    for (index = 0; index < 300; index++, entry++) {
+        if ((entry->active != 0) && (func_84100054(entry, 0x10000) != 0) &&
+            (entry->owner == arg0)) {
             result = 0;
-            // Both locals read entry+0x10. IDO folds the second read into a copy of
-            // the first, which keeps the pointer live in a second callee-saved
-            // register across the func_8411E1F8 calls: `object` serves the 0x20 and
-            // 4-mask checks, `child` serves the 7-mask check.
-            object = *(u8 **)(entry + 16);
-            child = *(u8 **)(entry + 16);
+            // Both locals read the descriptor's look (N64: entry+0x10, then +0x14).
+            object = Port_ParticleLook(entry);
+            child = Port_ParticleLook(entry);
             // D_84193DD0 + 16 is an array of 16-byte species records; element 0 is
             // the flag word tested here.
             if (((((u16 (*)[8])((D_84193DD0 + 16)))[func_8411E1F8(arg0)][0] & 7) != 0) &&
-                (child != NULL) && (*(u8 **)(child + 20) != NULL)) {
+                (child != NULL)) {
                 // Species 18 in the 7-mask case.
-                if (*(s16 *)(*(u8 **)(child + 20)) == 18) {
+                if (child->modelId == 18) {
                     result = 1;
                 }
             }
             if (((((u16 (*)[8])((D_84193DD0 + 16)))[func_8411E1F8(arg0)][0] == 0x20) &&
-                 (object != NULL) && (*(u8 **)(object + 20) != NULL)) &&
-                (*(s16 *)(*(u8 **)(object + 20)) == 317)) {
+                 (object != NULL)) &&
+                (object->modelId == 317)) {
                 result = 1;
             }
             if (((((u16 (*)[8])((D_84193DD0 + 18)))[func_8411E1F8(arg0)][0] & 4) != 0) &&
-                (object != NULL) && (*(u8 **)(object + 20) != NULL)) {
+                (object != NULL)) {
                 // Species 211 in the 4-mask case.
-                if (*(s16 *)(*(u8 **)(object + 20)) == 211) {
+                if (object->modelId == 211) {
                     result = 1;
                 }
             }
@@ -200,8 +188,8 @@ void func_84108AF8(ActivePokemon *arg0) {
                 if (func_84100054(entry, 0x8000) != 0) {
                     func_84100348(entry);
                     if (1) { } // karodo
-                    if (*(u8 **)(entry + 12) != NULL) {
-                        *(u8 *)(*(u8 **)(entry + 12) + 1) &= ~1;
+                    if (entry->model != NULL) {
+                        entry->model->unk_000.unk_01 &= ~1;
                     }
                 }
             }
@@ -214,22 +202,21 @@ void func_84108AF8(ActivePokemon *arg0) {
 
 
 void func_84108CE8(ActivePokemon *arg0) {
-    s16 *temp_v1;
+    BattleEffectLook *temp_v1;
     s32 var_s1;
-    u8 *var_s0;
-    void *temp_v0;
-    void *temp_v0_2;
+    BattleParticle *var_s0;
+    S1_unk_D_86002F58_004_000 *temp_v0_2;
 
     var_s0 = D_8418C950;
-    for (var_s1 = 0; var_s1 != 0x12C; var_s0 += 0x9C) {
-        if ((*((s8 *) (((u8 *) var_s0) + 0x98)) != 0) && (func_84100054(var_s0, 0x10000) != 0) && ((s32)(uintptr_t)arg0 == *((s32 *) (((u8 *) var_s0) + 8))) && ((temp_v0 = *((void **) (((u8 *) var_s0) + 0x10)), (temp_v0 == NULL)) || (temp_v1 = *((s16 **) (((u8 *) temp_v0) + 0x14)), (temp_v1 == NULL)) || (*temp_v1 != 0xD3))) {
+    for (var_s1 = 0; var_s1 != 0x12C; var_s0++) {
+        if ((var_s0->active != 0) && (func_84100054(var_s0, 0x10000) != 0) && (arg0 == var_s0->owner) && ((temp_v1 = Port_ParticleLook(var_s0), (temp_v1 == NULL)) || (temp_v1->modelId != 0xD3))) {
             func_84100030(var_s0, 0x10080);
             if (func_84100054(var_s0, 0x8000) != 0) {
                 func_84100348(var_s0);
                 if (0) { } // karodo: empty block after the call; without it IDO colors the 0xC pointer v1 instead of v0
-                temp_v0_2 = *((void **) (((u8 *) var_s0) + 0xC));
+                temp_v0_2 = var_s0->model;
                 if (temp_v0_2 != NULL) {
-                    *((u8 *) (((u8 *) temp_v0_2) + 1)) = (u8) ((*((u8 *) (((u8 *) temp_v0_2) + 1))) & (~1));
+                    temp_v0_2->unk_000.unk_01 = (u8) (temp_v0_2->unk_000.unk_01 & ~1);
                 }
             }
         }
@@ -254,68 +241,46 @@ void func_84108CE8(ActivePokemon *arg0) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK func_84100020(u8 *, M2C_UNK);             /* extern */
 
 void func_84108E00(ActivePokemon *arg0, s32 arg1) {
-    s16 *temp_v1;
-    s16 *temp_v1_2;
-    s16 *temp_v1_3;
+    BattleEffectLook *look;
     s32 var_s1;
-    u8 *temp_v0;
-    u8 *temp_v0_2;
-    u8 *temp_v0_3;
-    u8 *temp_v0_4;
-    u8 *temp_v0_5;
-    u8 *var_s0;
+    BattleParticle *var_s0;
 
     var_s0 = D_8418C950;
     var_s1 = 0;
     do {
-        if ((M2C_FIELD(var_s0, s8 *, 0x98) != 0) && ((s32)(uintptr_t)arg0 == M2C_FIELD(var_s0, s32 *, 8))) {
+        if ((var_s0->active != 0) && (arg0 == var_s0->owner)) {
+            look = Port_ParticleLook(var_s0);
             switch (arg1) {                         /* irregular */
             case 0:
-                temp_v0 = M2C_FIELD(var_s0, u8 **, 0x10);
-                if (temp_v0 != NULL) {
-                    temp_v1 = M2C_FIELD(temp_v0, s16 **, 0x14);
-                    if ((temp_v1 != NULL) && (*temp_v1 == 0xD3)) {
-                        temp_v0_2 = M2C_FIELD(var_s0, u8 **, 0xC);
-                        if (temp_v0_2 != NULL) {
-                            M2C_FIELD(temp_v0_2, u8 *, 1) = (u8) (M2C_FIELD(temp_v0_2, u8 *, 1) & ~1);
-                        }
+                if ((look != NULL) && (look->modelId == 0xD3)) {
+                    if (var_s0->model != NULL) {
+                        var_s0->model->unk_000.unk_01 &= ~1;
                     }
                 }
                 break;
             case 1:
-                temp_v0_3 = M2C_FIELD(var_s0, u8 **, 0x10);
-                if (temp_v0_3 != NULL) {
-                    temp_v1_2 = M2C_FIELD(temp_v0_3, s16 **, 0x14);
-                    if ((temp_v1_2 != NULL) && (*temp_v1_2 == 0x13D)) {
-                        temp_v0_4 = M2C_FIELD(var_s0, u8 **, 0xC);
-                        if (temp_v0_4 != NULL) {
-                            M2C_FIELD(temp_v0_4, u8 *, 1) = (u8) (M2C_FIELD(temp_v0_4, u8 *, 1) & ~1);
-                        }
+                if ((look != NULL) && (look->modelId == 0x13D)) {
+                    if (var_s0->model != NULL) {
+                        var_s0->model->unk_000.unk_01 &= ~1;
                     }
                 }
                 break;
             case 2:
-                temp_v0_5 = M2C_FIELD(var_s0, u8 **, 0x10);
-                if (temp_v0_5 != NULL) {
-                    temp_v1_3 = M2C_FIELD(temp_v0_5, s16 **, 0x14);
-                    if ((temp_v1_3 != NULL) && (*temp_v1_3 == 0x12)) {
-                        func_84100020(var_s0, 0x100000);
-                    }
+                if ((look != NULL) && (look->modelId == 0x12)) {
+                    func_84100020(var_s0, 0x100000);
                 }
                 break;
             }
         }
         var_s1 += 1;
-        var_s0 += 0x9C;
+        var_s0++;
     } while (var_s1 != 0x12C);
 }
 void func_84108F88(ActivePokemon *arg0, s32 arg1) {
-    u8 *record;
-    u8 *temp;
-    s16 *id;
+    BattleParticle *record;
+    BattleEffectLook *look;
     s32 found;
     s32 i;
 
@@ -323,42 +288,29 @@ void func_84108F88(ActivePokemon *arg0, s32 arg1) {
     found = 0;
     i = 0;
     do {
-        if ((*(s8 *)(record + 0x98) != 0) && (*(s32 *)(record + 8) == (s32)(uintptr_t)arg0)) {
+        if ((record->active != 0) && (record->owner == arg0)) {
+            look = Port_ParticleLook(record);
             switch (arg1) {
                 case 0:
-                    temp = *(u8 **)(record + 0x10);
-                    if (temp != NULL) {
-                        id = *(s16 **)(temp + 0x14);
-                        if ((id != NULL) && (*id == 211)) {
-                            temp = *(u8 **)(record + 0xC);
-                            if (temp != NULL) {
-                                temp[1] |= 1;
-                                found = 1;
-                            }
+                    if ((look != NULL) && (look->modelId == 211)) {
+                        if (record->model != NULL) {
+                            record->model->unk_000.unk_01 |= 1;
+                            found = 1;
                         }
                     }
                     break;
                 case 1:
-                    temp = *(u8 **)(record + 0x10);
-                    if (temp != NULL) {
-                        id = *(s16 **)(temp + 0x14);
-                        if ((id != NULL) && (*id == 317)) {
-                            temp = *(u8 **)(record + 0xC);
-                            if (temp != NULL) {
-                                temp[1] |= 1;
-                                found = 1;
-                            }
+                    if ((look != NULL) && (look->modelId == 317)) {
+                        if (record->model != NULL) {
+                            record->model->unk_000.unk_01 |= 1;
+                            found = 1;
                         }
                     }
                     break;
                 case 2:
-                    temp = *(u8 **)(record + 0x10);
-                    if (temp != NULL) {
-                        id = *(s16 **)(temp + 0x14);
-                        if ((id != NULL) && (*id == 18)) {
-                            func_84100030(record, 0x100000);
-                            found = 1;
-                        }
+                    if ((look != NULL) && (look->modelId == 18)) {
+                        func_84100030(record, 0x100000);
+                        found = 1;
                     }
                     break;
             }
@@ -367,12 +319,12 @@ void func_84108F88(ActivePokemon *arg0, s32 arg1) {
         if (found) {
             return;
         }
-        record += 156;
+        record++;
     } while (i != 300);
 }
 
 void func_84109118(s32 arg0) {
-    u8 *record;
+    BattleParticle *record;
     s32 i;
     s32 flag;
 
@@ -384,12 +336,12 @@ void func_84109118(s32 arg0) {
     }
     flag = 0x40080;
     for (i = 0; i != 300; i++) {
-        if (*(s8 *)(record + 0x98) != 0) {
+        if (record->active != 0) {
             if (func_84100054(record, 0x40000) != 0) {
                 func_84100030(record, flag);
             }
         }
-        record += 156;
+        record++;
     }
 }
 
@@ -573,42 +525,42 @@ void func_84109630(ActivePokemon *arg0, Vec3f *pos) {
     pos->z += rotated.z;
 }
 
-extern Vec3f *GeoRender_FindAnchorPosition(u8 *, s16, Vec3f *); // PORT: as in 229E0.h
+extern S1_Vec3f *GeoRender_FindAnchorPosition(u8 *, s16, S1_Vec3f *); // PORT: as in 229E0.h
 s32 func_8411E21C(ActivePokemon *arg0);
 extern void func_8411DCCC(ActivePokemon *arg0, f32 *arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
-void func_8410971C(s32 arg0) {
-    if (GeoRender_FindAnchorPosition(D_84190194, func_8411E21C((u8 *) D_84190194), arg0) == 0) {
+void func_8410971C(Vec3f *arg0) /* PORT: a pointer (was s32) */ {
+    if (GeoRender_FindAnchorPosition((u8 *)D_84190194, func_8411E21C(D_84190194), (S1_Vec3f *)arg0) == 0) {
         func_8411DCCC(D_84190194, arg0);
     }
     func_84109630(D_84190194, arg0);
 }
 
 void func_84109780(void *position) {
-    if (GeoRender_FindAnchorPosition(D_84190198, func_8411E21C(D_84190198), position) == 0) {
-        func_8411DCCC(D_84190198, (s32)position);
+    if (GeoRender_FindAnchorPosition((u8 *)D_84190198, func_8411E21C(D_84190198), (S1_Vec3f *)position) == 0) {
+        func_8411DCCC(D_84190198, position);
     }
-    func_84109630(D_84190198, (s32)position);
+    func_84109630(D_84190198, position);
 }
 
 extern s32 func_8411E22C(ActivePokemon *);
-s32 func_841097E4(s32 arg0) {
-    if (GeoRender_FindAnchorPosition(D_8419019C, func_8411E22C(D_8419019C), arg0) == 0) {
+s32 func_841097E4(Vec3f *arg0) /* PORT: a pointer (was s32) */ {
+    if (GeoRender_FindAnchorPosition((u8 *)D_8419019C, func_8411E22C(D_8419019C), (S1_Vec3f *)arg0) == 0) {
         func_8411DCCC(D_8419019C, arg0);
     }
     func_84109630(D_8419019C, arg0);
 }
 
-void func_84109848(s32 arg0) {
+void func_84109848(Vec3f *arg0) /* PORT: a pointer (was s32) */ {
     func_8411DCCC(D_84190194, arg0);
     func_84109630(D_84190194, arg0);
 }
 
-void func_84109884(s32 arg0) {
+void func_84109884(Vec3f *arg0) /* PORT: a pointer (was s32) */ {
     func_8411DCCC(D_84190198, arg0);
     func_84109630(D_84190198, arg0);
 }
 
-void func_841098C0(s32 arg0) {
+void func_841098C0(Vec3f *arg0) /* PORT: a pointer (was s32) */ {
     func_8411DCCC(D_8419019C, arg0);
     func_84109630(D_8419019C, arg0);
 }
@@ -620,7 +572,7 @@ extern s32 func_8411E1F8(ActivePokemon *);
 
 
 void func_841098FC(Vec3f *arg0) {
-    if (GeoRender_FindAnchorPosition(D_8419019C, func_8411E22C(D_8419019C), arg0) == 0) {
+    if (GeoRender_FindAnchorPosition((u8 *)D_8419019C, func_8411E22C(D_8419019C), (S1_Vec3f *)arg0) == 0) {
         arg0->x = D_8419019C->displayObject.unk_024.x;
         arg0->z = D_8419019C->displayObject.unk_024.z;
     }
@@ -656,8 +608,8 @@ void func_84109A18(ActivePokemon *arg0, Vec3f *pos) {
     pos->z += rotated.z;
 }
 
-void func_84109B1C(s32 arg0) {
-    if (GeoRender_FindAnchorPosition(D_84190194, func_8411E244(D_84190194, D_8419018C), arg0) == 0) {
+void func_84109B1C(Vec3f *arg0) /* PORT: a pointer (was s32) */ {
+    if (GeoRender_FindAnchorPosition((u8 *)D_84190194, func_8411E244(D_84190194, D_8419018C), (S1_Vec3f *)arg0) == 0) {
         func_8411DCCC(D_84190194, arg0);
     }
     func_84109A18(D_84190194, arg0);

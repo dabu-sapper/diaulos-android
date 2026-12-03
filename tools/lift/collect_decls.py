@@ -77,7 +77,8 @@ def one(path):
     for c, top in walk(tu.cursor, True):
         if not top and c.storage_class != ci.StorageClass.EXTERN: continue
         if c.storage_class == ci.StorageClass.EXTERN and not c.is_definition():
-            if c.spelling in want:
+            # gLiftTypeProbe_<T>: a type the port resolves data as by name (Lift_ResolveAs, PORT_LIFT_AS), no symbol
+            if c.spelling in want or c.spelling.startswith('gLiftTypeProbe_'):
                 ext.setdefault(c.spelling, []).append({'sp': c.type.spelling, 't': tref(c.type, cx)})
         elif c.is_definition() and c.storage_class != ci.StorageClass.STATIC:
             defs[c.spelling] = {'sp': c.type.spelling, 't': tref(c.type, cx)}

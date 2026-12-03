@@ -1,11 +1,19 @@
 #include "global.h"
 #include "fragment79.h"
 
+// PORT: the scripts stay in their raw N64 form (big-endian words; Lift_Resolve leaves unnamed data as bytes). A command
+// is a word whose top byte is its number, followed by argument words. These read the words of the command being run.
+void *Lift_Resolve(u32 addr);     // PORT: src/port/data_lift.c
+void *Lift_ResolveCode(u32 addr); // PORT: src/port/data_lift.c
+static u32 Port_ScriptWord(s32 offset) {
+    const u8 *p = D_84190170 + offset;
+    return ((u32)p[0] << 24) | ((u32)p[1] << 16) | ((u32)p[2] << 8) | p[3];
+}
 
 // One entry per script command: handler and command length in bytes.
 
 void func_84107CE0(void) {
-    D_84190170 = 0;
+    D_84190170 = NULL;
 }
 
 void func_84107CEC(void) {
@@ -18,14 +26,14 @@ void func_84107D0C(void) {
 }
 
 void func_84107D24(void) {
-    D_84190174 = 0;
+    D_84190174 = NULL;
     D_84190178 = 0;
     D_84190170 += 4;
 }
 
 void func_84107D4C(void) {
-    u8 *ptr = (u8 *)D_84190170;
-    (*(void (**)(s32, s32))(ptr + 4))(*(s32 *)(ptr + 8), *(s32 *)(ptr + 0xC));
+    // PORT: the function and its arguments are N64 words of the script (was a call through the script's word)
+    ((void (*)(s32, s32))Lift_ResolveCode(Port_ScriptWord(4)))(Port_ScriptWord(8), Port_ScriptWord(0xC));
     D_84190170 += 0x10;
 }
 
@@ -35,14 +43,13 @@ extern ScriptCommand D_8416A218[];
 // skips whole commands (length from the command's D_8416A218 entry) until it reaches
 // command 3 or the command 10 whose zero-based occurrence number equals D_8416A210.
 void func_84107D90(void) {
-    typedef struct { void (*callback)(void); s32 unk_04; } unk_D_8416A218;
     s32 index;
     u8 cmd;
 
     index = 0;
     D_84190170 += 4;
     while (TRUE) {
-        cmd = *(u8 *)D_84190170;
+        cmd = *D_84190170;
         if (cmd == 10) {
             if (index == D_8416A210) {
                 break;
@@ -51,7 +58,7 @@ void func_84107D90(void) {
         } else if (cmd == 3) {
             break;
         }
-        D_84190170 += ((unk_D_8416A218 *)(u8 *)D_8416A218)[cmd].unk_04;
+        D_84190170 += D_8416A218[cmd].size; // PORT: typed (was the word at cmd * 8 + 4)
     }
 }
 
@@ -66,14 +73,14 @@ void func_84107E20(void) {
 
     D_84190170 += 4;
     while (TRUE) {
-        cmd = *(u8 *)D_84190170;
+        cmd = *D_84190170;
         if (cmd == 3) {
             break;
         }
         if (cmd == 0) {
             break;
         }
-        D_84190170 += *(s32 *)((u8 *)D_8416A218 + cmd * 8 + 4);
+        D_84190170 += D_8416A218[cmd].size; // PORT: typed (was the word at cmd * 8 + 4)
     }
 }
 extern s32 D_8416A210;
@@ -83,157 +90,149 @@ extern u8 *D_84193DD0;
 extern s32 func_8411E1F8(ActivePokemon *);
 extern s32 func_8006456C(s32);
 // PORT: func_80003240 is declared in memmap.h
-extern u8 *func_84105DD0(void);// PORT: as defined in game/src/fragments/battle_engine/fragment79_375530.c
+extern BattleEffectSpawn *func_84105DD0(void); // PORT: game/src/fragments/battle_engine/fragment79_375530.c
 void func_84107E70(void) {
-    u8 *ptr;
-    u32 source;
+    BattleEffectEmitter *source;
 
-    ptr = (u8 *)D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    // PORT: the descriptor lifted as BattleEffectEmitter (was the N64 word resolved by func_80003240 and read raw)
+    source = PORT_LIFT_AS(Port_ScriptWord(4), BattleEffectEmitter);
     D_84190174 = func_84105DD0();
-    if (D_84190174 == 0) {
-        D_84190170 = 0;
+    if (D_84190174 == NULL) {
+        D_84190170 = NULL;
     } else {
-        *(s32 *)((u8 *)D_84190174 + 0) = source;
-        *(u8 *)((u8 *)D_84190174 + 4) = *(u8 *)((u8 *)source + 0);
-        *(u8 *)((u8 *)D_84190174 + 5) = *(u8 *)((u8 *)source + 1);
-        *(u8 *)((u8 *)D_84190174 + 7) = *(u8 *)((u8 *)source + 2);
-        *(u8 *)((u8 *)D_84190174 + 9) = 0;
-        *(s16 *)((u8 *)D_84190174 + 0xA) = D_8416A214;
+        D_84190174->source = source;
+        D_84190174->delay = source->delay;
+        D_84190174->period = source->period;
+        D_84190174->repeat = source->repeat;
+        D_84190174->kind = 0;
+        D_84190174->moveId = D_8416A214;
     }
     D_84190170 += 8;
 }
 
 void func_84107F18(void) {
-    u8 *ptr;
-    u32 source;
+    BattleEffectEmitter *source;
 
-    ptr = (u8 *)D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    // PORT: the descriptor lifted as BattleEffectEmitter (was the N64 word resolved by func_80003240 and read raw)
+    source = PORT_LIFT_AS(Port_ScriptWord(4), BattleEffectEmitter);
     D_84190174 = func_84105DD0();
-    if (D_84190174 == 0) {
-        D_84190170 = 0;
+    if (D_84190174 == NULL) {
+        D_84190170 = NULL;
     } else {
-        *(s32 *)((u8 *)D_84190174 + 0) = source;
-        *(u8 *)((u8 *)D_84190174 + 4) = *(u8 *)((u8 *)source + 0);
-        *(u8 *)((u8 *)D_84190174 + 5) = *(u8 *)((u8 *)source + 1);
-        *(u8 *)((u8 *)D_84190174 + 7) = *(u8 *)((u8 *)source + 2);
-        *(u8 *)((u8 *)D_84190174 + 9) = 1;
-        *(s16 *)((u8 *)D_84190174 + 0xA) = D_8416A214;
+        D_84190174->source = source;
+        D_84190174->delay = source->delay;
+        D_84190174->period = source->period;
+        D_84190174->repeat = source->repeat;
+        D_84190174->kind = 1;
+        D_84190174->moveId = D_8416A214;
     }
     D_84190170 += 8;
 }
 
 void func_84107FC4(void) {
-    u8 *ptr;
-    u32 source;
+    BattleEffectEmitter *source;
 
-    ptr = (u8 *)D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    // PORT: the descriptor lifted as BattleEffectEmitter (was the N64 word resolved by func_80003240 and read raw)
+    source = PORT_LIFT_AS(Port_ScriptWord(4), BattleEffectEmitter);
     D_84190174 = func_84105DD0();
-    if (D_84190174 == 0) {
-        D_84190170 = 0;
+    if (D_84190174 == NULL) {
+        D_84190170 = NULL;
     } else {
-        *(s32 *)((u8 *)D_84190174 + 0) = source;
-        *(u8 *)((u8 *)D_84190174 + 4) = *(u8 *)((u8 *)source + 0);
-        *(u8 *)((u8 *)D_84190174 + 5) = *(u8 *)((u8 *)source + 1);
-        *(u8 *)((u8 *)D_84190174 + 7) = *(u8 *)((u8 *)source + 2);
-        *(u8 *)((u8 *)D_84190174 + 9) = 7;
+        D_84190174->source = source;
+        D_84190174->delay = source->delay;
+        D_84190174->period = source->period;
+        D_84190174->repeat = source->repeat;
+        D_84190174->kind = 7;
     }
     D_84190170 += 8;
 }
 
 void func_84108060(void) {
-    u8 *ptr;
-    u32 source;
+    BattleEffectColorCue *source;
 
-    ptr = (u8 *)D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    // PORT: the descriptor lifted as BattleEffectColorCue (was the N64 word resolved by func_80003240 and read raw)
+    source = PORT_LIFT_AS(Port_ScriptWord(4), BattleEffectColorCue);
     D_84190174 = func_84105DD0();
-    if (D_84190174 == 0) {
-        D_84190170 = 0;
+    if (D_84190174 == NULL) {
+        D_84190170 = NULL;
     } else {
-        *(s32 *)((u8 *)D_84190174 + 0) = source;
-        *(u8 *)((u8 *)D_84190174 + 4) = *(u32 *)((u8 *)source + 0);
-        *(u8 *)((u8 *)D_84190174 + 5) = 0;
-        *(u8 *)((u8 *)D_84190174 + 7) = 1;
-        *(u8 *)((u8 *)D_84190174 + 9) = 2;
+        D_84190174->source = source;
+        D_84190174->delay = source->delay;
+        D_84190174->period = 0;
+        D_84190174->repeat = 1;
+        D_84190174->kind = 2;
     }
     D_84190170 += 8;
 }
 
 void func_841080F8(void) {
-    u8 *ptr;
-    u32 source;
+    BattleEffectColorCue *source;
 
-    ptr = (u8 *)D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    // PORT: the descriptor lifted as BattleEffectColorCue (was the N64 word resolved by func_80003240 and read raw)
+    source = PORT_LIFT_AS(Port_ScriptWord(4), BattleEffectColorCue);
     D_84190174 = func_84105DD0();
-    if (D_84190174 == 0) {
-        D_84190170 = 0;
+    if (D_84190174 == NULL) {
+        D_84190170 = NULL;
     } else {
-        *(s32 *)((u8 *)D_84190174 + 0) = source;
-        *(u8 *)((u8 *)D_84190174 + 4) = *(u32 *)((u8 *)source + 0);
-        *(u8 *)((u8 *)D_84190174 + 5) = 0;
-        *(u8 *)((u8 *)D_84190174 + 7) = 1;
-        *(u8 *)((u8 *)D_84190174 + 9) = 4;
+        D_84190174->source = source;
+        D_84190174->delay = source->delay;
+        D_84190174->period = 0;
+        D_84190174->repeat = 1;
+        D_84190174->kind = 4;
     }
     D_84190170 += 8;
 }
 
 void func_84108190(void) {
-    u8 *ptr;
-    u32 source;
+    BattleEffectColorCue *source;
 
-    ptr = (u8 *)D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    // PORT: the descriptor lifted as BattleEffectColorCue (was the N64 word resolved by func_80003240 and read raw)
+    source = PORT_LIFT_AS(Port_ScriptWord(4), BattleEffectColorCue);
     D_84190174 = func_84105DD0();
-    if (D_84190174 == 0) {
-        D_84190170 = 0;
+    if (D_84190174 == NULL) {
+        D_84190170 = NULL;
     } else {
-        *(s32 *)((u8 *)D_84190174 + 0) = source;
-        *(u8 *)((u8 *)D_84190174 + 4) = *(u32 *)((u8 *)source + 0);
-        *(u8 *)((u8 *)D_84190174 + 5) = 0;
-        *(u8 *)((u8 *)D_84190174 + 7) = 1;
-        *(u8 *)((u8 *)D_84190174 + 9) = 8;
+        D_84190174->source = source;
+        D_84190174->delay = source->delay;
+        D_84190174->period = 0;
+        D_84190174->repeat = 1;
+        D_84190174->kind = 8;
     }
     D_84190170 += 8;
 }
 
 void func_84108228(void) {
-    u8 *ptr;
-    u32 source;
+    BattleEffectTint *source;
 
-    ptr = (u8 *)D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    // PORT: the descriptor lifted as BattleEffectTint (was the N64 word resolved by func_80003240 and read raw)
+    source = PORT_LIFT_AS(Port_ScriptWord(4), BattleEffectTint);
     D_84190174 = func_84105DD0();
-    if (D_84190174 == 0) {
-        D_84190170 = 0;
+    if (D_84190174 == NULL) {
+        D_84190170 = NULL;
     } else {
-        *(s32 *)((u8 *)D_84190174 + 0) = source;
-        *(u8 *)((u8 *)D_84190174 + 4) = *(u16 *)((u8 *)source + 0);
-        *(u8 *)((u8 *)D_84190174 + 5) = 0;
-        *(u8 *)((u8 *)D_84190174 + 7) = 1;
-        *(u8 *)((u8 *)D_84190174 + 9) = 5;
+        D_84190174->source = source;
+        D_84190174->delay = source->delay;
+        D_84190174->period = 0;
+        D_84190174->repeat = 1;
+        D_84190174->kind = 5;
     }
     D_84190170 += 8;
 }
 
 void func_841082C0(void) {
-    u8 *ptr;
-    u32 source;
+    BattleEffectLayerCue *source;
 
-    ptr = (u8 *)D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    // PORT: the descriptor lifted as BattleEffectLayerCue (was the N64 word resolved by func_80003240 and read raw)
+    source = PORT_LIFT_AS(Port_ScriptWord(4), BattleEffectLayerCue);
     D_84190174 = func_84105DD0();
-    if (D_84190174 == 0) {
-        D_84190170 = 0;
+    if (D_84190174 == NULL) {
+        D_84190170 = NULL;
     } else {
-        *(s32 *)((u8 *)D_84190174 + 0) = source;
-        *(u8 *)((u8 *)D_84190174 + 4) = *(u16 *)((u8 *)source + 0);
-        *(u8 *)((u8 *)D_84190174 + 5) = 0;
-        *(u8 *)((u8 *)D_84190174 + 7) = 1;
-        *(u8 *)((u8 *)D_84190174 + 9) = 6;
+        D_84190174->source = source;
+        D_84190174->delay = source->delay;
+        D_84190174->period = 0;
+        D_84190174->repeat = 1;
+        D_84190174->kind = 6;
     }
     D_84190170 += 8;
 }
@@ -318,19 +317,17 @@ void func_84108630(void) {
 }
 
 void func_84108654(u16 arg0, u16 arg1) {
-    typedef struct { void (*callback)(void); s32 unk_04; } unk_D_8416A218;
-    s32 temp_s0;
-    u8 *var_p;
+    u8 *script;
 
-    D_84190170 = D_84182154[arg0];
+    // PORT: the script table holds N64 addresses; the script is read in its raw form (see Port_ScriptWord)
+    D_84190170 = D_84182154[arg0] != 0 ? (u8 *)Lift_Resolve(D_84182154[arg0]) : NULL;
     D_8416A214 = arg1;
-    temp_s0 = D_84190170;
-    var_p = (u8 *)D_8416A218;
-    if (temp_s0 != 0) {
+    script = D_84190170;
+    if (script != NULL) {
         do {
-            ((unk_D_8416A218 *)var_p)[*(u8 *)temp_s0].callback();
-            temp_s0 = D_84190170;
-        } while (temp_s0 != 0);
+            D_8416A218[*script].callback();
+            script = D_84190170;
+        } while (script != NULL);
     }
 }
 s32 D_8416A210 = 0;

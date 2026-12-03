@@ -75,7 +75,7 @@ void func_82D02D20(s32 arg0, s32 arg1)
 }
 
 void func_82D02D5C(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
-    s32 value = func_8004C990((s32)arg2, (s32)arg3);
+    void *value = func_8004C990((s32)arg2, (s32)arg3); // PORT: a texture pointer (was s32)
     func_8004D19C((s32)arg0, (s32)arg1, value, 0, 0);
 }
 

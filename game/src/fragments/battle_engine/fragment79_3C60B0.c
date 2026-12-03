@@ -3,8 +3,8 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
-void func_8410971C(s32);
-void func_841098C0(s32);
+void func_8410971C(Vec3f *); // PORT: the position is a pointer (was s32)
+void func_841098C0(Vec3f *); // PORT: the position is a pointer (was s32)
 s32 TexturedRibbonSheet_IsComplete(void);
 
 
@@ -28,8 +28,8 @@ s32 func_84156868(void) {
 void func_84156870(void) {}
 void func_84156870_padding(void) {}
 
-void func_84156880(void) {
-    func_841098C0(PORT_MISSING_ARG);
+void func_84156880(Vec3f *arg0) { // PORT: retail passes a0 through; the position (was no parameter)
+    func_841098C0(arg0);
 }
 
 void BattleAnim_EffectSecondaryOwnerAnchorPosition(f32 *position) {
@@ -37,12 +37,12 @@ void BattleAnim_EffectSecondaryOwnerAnchorPosition(f32 *position) {
     func_84109780(position);
 }
 
-void BattleAnim_EffectTertiaryOwnerBonePosition() {
-    func_841098C0(PORT_MISSING_ARG);
+void BattleAnim_EffectTertiaryOwnerBonePosition(Vec3f *arg0) { // PORT: retail passes a0 through (was no parameter)
+    func_841098C0(arg0);
 }
 
-void BattleAnim_EffectSecondaryOwnerBonePosition(s32 arg0) {
-    extern void func_84109884(s32);
+void BattleAnim_EffectSecondaryOwnerBonePosition(Vec3f *arg0) { // PORT: a pointer (was s32)
+    extern void func_84109884(Vec3f *);
     func_84109884(arg0);
   }
 
@@ -61,12 +61,12 @@ f32 func_84156940(void) {
     return func_841094F8();
   }
 
-  void func_84156960(void) {
-      func_8410971C(PORT_MISSING_ARG);
+  void func_84156960(Vec3f *arg0) { // PORT: retail passes a0 through (was no parameter)
+      func_8410971C(arg0);
   }
 
-void func_84156980(s32 arg0) {
-    extern void func_84109848(s32);
+void func_84156980(Vec3f *arg0) { // PORT: a pointer (was s32)
+    extern void func_84109848(Vec3f *);
     func_84109848(arg0);
   }
 
@@ -75,8 +75,8 @@ f32 func_841569A0(void) {
     return func_841095DC();
   }
 
-void func_841569C0(s32 arg0) {
-    extern void func_84109B1C(s32);
+void func_841569C0(Vec3f *arg0) { // PORT: a pointer (was s32)
+    extern void func_84109B1C(Vec3f *);
     func_84109B1C(arg0);
   }
 
@@ -179,10 +179,10 @@ void func_84156C40(void) {
     BattleAnim_UpdateTerrainGrid();
 }
 
-extern s32 D_800D0510;
+extern Gfx *D_800D0510; // PORT: the display list head (was s32)
 void func_84156C60(void) {
-    #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_8415ADE0(D_800D0510);
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW); // PORT: was written word by word through an s32
+    D_800D0510 = func_8415ADE0(D_800D0510);
 }
 
 void func_84156CB4(void) {
@@ -239,22 +239,20 @@ s32 func_84156E8C(void) {
 
 // PORT: Radial20_Draw is declared in fragment79.h
 void func_84156EFC(void) {
-    #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = Radial20_Draw(D_800D0510);
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW); // PORT: was written word by word through an s32
+    D_800D0510 = Radial20_Draw(D_800D0510);
 }
 
 // PORT: Strip400_Initialize is declared in fragment79.h
 void func_84156F50(void) {
-    s32 sp3C;
-    f32 sp38;
-    f32 sp34;
+    Vec3f sp34; // PORT: the position the call fills (were three stack words, sp34-sp3C)
     f32 sp30;
 
     BattleAnim_ResetSharedEffectMatrix();
-    func_84156980((s32)(u32)&sp34);
+    func_84156980(&sp34);
     sp30 = func_84156940();
     BattleAnim_ResetSharedEffectMatrix();
-    Strip400_Initialize(sp34, sp38, sp3C, *(s32 *)&sp30, 0x64, 0xC8, 0xFF, 0, 0x64, 0xC8);
+    Strip400_Initialize(sp34.x, sp34.y, *(s32 *)&sp34.z, *(s32 *)&sp30, 0x64, 0xC8, 0xFF, 0, 0x64, 0xC8);
 }
 
 // PORT: Strip400_Update is declared in fragment79.h
@@ -264,22 +262,20 @@ void func_84156FC8(void) {
 
 // PORT: Strip400_Draw is declared in fragment79.h
 void func_84156FE8(void) {
-    #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = Strip400_Draw(D_800D0510);
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW); // PORT: was written word by word through an s32
+    D_800D0510 = Strip400_Draw(D_800D0510);
 }
 
 // PORT: Strip400_Initialize is declared in fragment79.h
 void func_8415703C(void) {
-    s32 sp3C;
-    f32 sp38;
-    f32 sp34;
+    Vec3f sp34; // PORT: the position the call fills (were three stack words, sp34-sp3C)
     f32 sp30;
 
     BattleAnim_ResetSharedEffectMatrix();
-    func_841569C0((s32)(u32)&sp34);
+    func_841569C0(&sp34);
     sp30 = func_841569A0();
     BattleAnim_ResetSharedEffectMatrix();
-    Strip400_Initialize(sp34, sp38, sp3C, *(s32 *)&sp30, 0x64, 0xC8, 0xFF, 0, 0x64, 0xC8);
+    Strip400_Initialize(sp34.x, sp34.y, *(s32 *)&sp34.z, *(s32 *)&sp30, 0x64, 0xC8, 0xFF, 0, 0x64, 0xC8);
 }
 
 void func_841570B4(void) {
@@ -287,8 +283,8 @@ void func_841570B4(void) {
 }
 
 void func_841570D4(void) {
-    #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = Strip400_Draw(D_800D0510);
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW); // PORT: was written word by word through an s32
+    D_800D0510 = Strip400_Draw(D_800D0510);
 }
 
 extern void TexturedRibbonSheet_Start(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, f32, s16);
@@ -342,8 +338,8 @@ s32 BattleAnim_StartEffect7TexturedRibbonSheet_Update(void) {
 
 // PORT: TexturedRibbonSheet_Draw is declared in fragment79.h
 void BattleAnim_StartEffect7TexturedRibbonSheet_Draw(void) {
-    #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = TexturedRibbonSheet_Draw(D_800D0510);
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW); // PORT: was written word by word through an s32
+    D_800D0510 = TexturedRibbonSheet_Draw(D_800D0510);
 }
 
 extern void Radial20_StartYVelocityWave(f32, f32, f32, f32, f32, f32, s16, u8, u8, u8, u8, u8, u8, u8, f32, f32, f32, s16);
@@ -390,22 +386,20 @@ s32 BattleAnim_StartEffect33Radial20_Update(void) {
 }
 
 void BattleAnim_StartEffect33Radial20_Draw(void) {
-    #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = Radial20_Draw(D_800D0510);
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW); // PORT: was written word by word through an s32
+    D_800D0510 = Radial20_Draw(D_800D0510);
 }
 
 // PORT: Strip400_Initialize is declared in fragment79.h
 void BattleAnim_EndEffect32Radial20_Init(void) {
-    s32 sp3C;
-    f32 sp38;
-    f32 sp34;
+    Vec3f sp34; // PORT: the position the call fills (were three stack words, sp34-sp3C)
     f32 sp30;
 
     BattleAnim_ResetSharedEffectMatrix();
-    BattleAnim_EffectSecondaryOwnerBonePosition((s32)(u32)&sp34);
+    BattleAnim_EffectSecondaryOwnerBonePosition(&sp34);
     sp30 = BattleAnim_EffectTertiaryOwnerModelScale();
     BattleAnim_ResetSharedEffectMatrix();
-    Strip400_Initialize(sp34, sp38, sp3C, *(s32 *)&sp30, 0xFF, 0xFF, 0xFF, 0x64, 0x96, 0x96);
+    Strip400_Initialize(sp34.x, sp34.y, *(s32 *)&sp34.z, *(s32 *)&sp30, 0xFF, 0xFF, 0xFF, 0x64, 0x96, 0x96);
 }
 
 void func_841576CC(void) {
@@ -413,22 +407,20 @@ void func_841576CC(void) {
 }
 
 void BattleAnim_EndEffect32Radial20_Draw(void) {
-    #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = Strip400_Draw(D_800D0510);
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW); // PORT: was written word by word through an s32
+    D_800D0510 = Strip400_Draw(D_800D0510);
 }
 
 // PORT: Strip400_Initialize is declared in fragment79.h
 void BattleAnim_EndEffect33Radial20_Init(void) {
-    s32 sp3C;
-    f32 sp38;
-    f32 sp34;
+    Vec3f sp34; // PORT: the position the call fills (were three stack words, sp34-sp3C)
     f32 sp30;
 
     BattleAnim_ResetSharedEffectMatrix();
-    BattleAnim_EffectSecondaryOwnerBonePosition((s32)(u32)&sp34);
+    BattleAnim_EffectSecondaryOwnerBonePosition(&sp34);
     sp30 = BattleAnim_EffectTertiaryOwnerModelScale();
     BattleAnim_ResetSharedEffectMatrix();
-    Strip400_Initialize(sp34, sp38, sp3C, *(s32 *)&sp30, 0xFF, 0xFF, 0x64, 0x96, 0x96, 0);
+    Strip400_Initialize(sp34.x, sp34.y, *(s32 *)&sp34.z, *(s32 *)&sp30, 0xFF, 0xFF, 0x64, 0x96, 0x96, 0);
 }
 
 void func_841577B8(void) {
@@ -436,8 +428,8 @@ void func_841577B8(void) {
 }
 
 void BattleAnim_EndEffect33Radial20_Draw(void) {
-    #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = Strip400_Draw(D_800D0510);
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW); // PORT: was written word by word through an s32
+    D_800D0510 = Strip400_Draw(D_800D0510);
 }
 
 void BattleAnim_StartEffect98Radial20_EmitVariantD(void) {
@@ -480,8 +472,8 @@ s32 BattleAnim_StartEffect98Radial20_Update(void) {
 }
 
 void BattleAnim_StartEffect98Radial20_Draw(void) {
-    #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = Radial20_Draw(D_800D0510);
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW); // PORT: was written word by word through an s32
+    D_800D0510 = Radial20_Draw(D_800D0510);
 }
 
 extern void TrailEffectPool_Init(void);
@@ -523,9 +515,7 @@ s32 BattleAnim_StartEffect11Trail50Alt_Update(void) {
 
 extern Gfx *func_84166A64(Gfx *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_3D59C0.c
 void func_84157C58(void) {
-    s32 temp = D_800D0510;
-    D_800D0510 += 8;
-    gSPMatrix((Gfx *)(u32)temp, &D_841A4D08, G_MTX_MODELVIEW | G_MTX_LOAD);
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_MODELVIEW | G_MTX_LOAD); // PORT: no s32 copy of the display list head
     D_800D0510 = func_84166A64(D_800D0510, 0x22);
 }
 
@@ -566,9 +556,7 @@ s32 BattleAnim_StartEffect57Trail50_Update(void) {
 }
 
 void func_84157E58(void) {
-    s32 temp = D_800D0510;
-    D_800D0510 += 8;
-    gSPMatrix((Gfx *)(u32)temp, &D_841A4D08, G_MTX_MODELVIEW | G_MTX_LOAD);
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_MODELVIEW | G_MTX_LOAD); // PORT: no s32 copy of the display list head
     D_800D0510 = func_84166A64(D_800D0510, 0x23);
 }
 
@@ -589,8 +577,8 @@ void BattleAnim_StartEffect42Trail40_Update(void) {
 
 // PORT: RippleGrid16_Draw is declared in fragment79.h
 void BattleAnim_StartEffect42Trail40_Draw(void) {
-    #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = RippleGrid16_Draw(D_800D0510);
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW); // PORT: was written word by word through an s32
+    D_800D0510 = RippleGrid16_Draw(D_800D0510);
 }
 
 void BattleAnim_StartEffect43Trail40Variant_Init(void) {
@@ -608,8 +596,8 @@ void BattleAnim_StartEffect43Trail40Variant_Update(void) {
 
 // PORT: PhaseGrid16_Draw is declared in fragment79.h
 void BattleAnim_StartEffect43Trail40Variant_Draw(void) {
-    #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = PhaseGrid16_Draw(D_800D0510);
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW); // PORT: was written word by word through an s32
+    D_800D0510 = PhaseGrid16_Draw(D_800D0510);
 }
 
 void BattleAnim_StartEffect44Trail40GridAlt_Init(void) {
@@ -628,8 +616,8 @@ void BattleAnim_StartEffect44Trail40GridAlt_Update(void) {
 
 // PORT: FlatGrid16_Draw is declared in fragment79.h
 void BattleAnim_StartEffect44Trail40GridAlt_Draw(void) {
-    #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = FlatGrid16_Draw(D_800D0510);
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW); // PORT: was written word by word through an s32
+    D_800D0510 = FlatGrid16_Draw(D_800D0510);
 }
 
 void BattleAnim_StartEffect45FourStreamTrail_Init(void) {
@@ -663,7 +651,7 @@ s32 func_841580C8(void) {
     }
 
     if (*(s16 *)&D_841A4D00 < 4) {
-        BattleAnim_EffectSecondaryOwnerBonePosition((s32)(u32)sp68);
+        BattleAnim_EffectSecondaryOwnerBonePosition((Vec3f *)sp68); // PORT: no (s32) cast
         sp64 = sp68[0];
         sp60 = sp68[1];
         sp5C = sp68[2];
@@ -694,9 +682,7 @@ s32 func_841580C8(void) {
 extern Gfx *func_841650A8(Gfx *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_3D4060.c
 void BattleAnim_StartEffect45FourStreamTrail_Draw(void) {
     if (*(s16 *)&D_841A4D00 >= 2) {
-        s32 temp = D_800D0510;
-        D_800D0510 += 8;
-        gSPMatrix((Gfx *)(u32)temp, &D_841A4D08, G_MTX_MODELVIEW | G_MTX_LOAD);
+        gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_MODELVIEW | G_MTX_LOAD); // PORT: no s32 copy of the display list head
         D_800D0510 = FourStreamTrail_Draw(D_800D0510);
     }
 }
@@ -740,9 +726,7 @@ s32 BattleAnim_StartEffect62OwnerLinkedFourStream_Update(void) {
 
 void BattleAnim_StartEffect62OwnerLinkedFourStream_Draw(void) {
     if (*(s16 *)&D_841A4D02 >= 2) {
-        s32 temp = D_800D0510;
-        D_800D0510 += 8;
-        gSPMatrix((Gfx *)(u32)temp, &D_841A4D08, G_MTX_MODELVIEW | G_MTX_LOAD);
+        gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_MODELVIEW | G_MTX_LOAD); // PORT: no s32 copy of the display list head
         D_800D0510 = func_841650A8(D_800D0510);
     }
 }
@@ -777,10 +761,10 @@ s32 BattleAnim_StartEffect67OwnerAnchoredFourStream_Update(void) {
     return func_84165C2C();
 }
 
-extern s32 func_84165CC0();
+extern Gfx *func_84165CC0(Gfx *); // PORT: returns the display list head (was s32)
 void BattleAnim_StartEffect67OwnerAnchoredFourStream_Draw(void) {
-    #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_84165CC0(D_800D0510);
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW); // PORT: was written word by word through an s32
+    D_800D0510 = func_84165CC0(D_800D0510);
 }
 
 // PORT: Radial20_StartStraight is declared in fragment79.h
@@ -809,8 +793,8 @@ s32 BattleAnim_StartEffect78Radial20_Update(void) {
 }
 
 void BattleAnim_StartEffect78Radial20_Draw(void) {
-    #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = Radial20_Draw(D_800D0510);
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW); // PORT: was written word by word through an s32
+    D_800D0510 = Radial20_Draw(D_800D0510);
 }
 
 typedef struct S1_unk_D_843C2C00_024 {
@@ -879,8 +863,8 @@ void BattleAnim_StartEffect26DoubleTextureTrail_Update(void) {
 
 // PORT: DoubleTextureTrail_DrawAll is declared in fragment79.h
 void BattleAnim_StartEffect26DoubleTextureTrail_Draw(void) {
-    #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = DoubleTextureTrail_DrawAll(D_800D0510);
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW); // PORT: was written word by word through an s32
+    D_800D0510 = DoubleTextureTrail_DrawAll(D_800D0510);
 }
 
 extern f32 __cosf(f32);
@@ -923,10 +907,10 @@ s32 BattleAnim_StartEffect47SixSlotTrail_Update(void) {
     return BattleAnim_SixSlotTrail_UpdateAll();
 }
 
-extern s32 func_84169618();
+extern Gfx *func_84169618(Gfx *); // PORT: returns the display list head (was s32)
 void BattleAnim_StartEffect47SixSlotTrail_Draw(void) {
-    #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_84169618(D_800D0510);
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW); // PORT: was written word by word through an s32
+    D_800D0510 = func_84169618(D_800D0510);
 }
 
 void BattleAnim_StartEffect4DoubleTextureTrail_Emit(void) {
@@ -969,8 +953,8 @@ void BattleAnim_StartEffect4DoubleTextureTrail_Update(void) {
 }
 
 void BattleAnim_StartEffect4DoubleTextureTrail_Draw(void) {
-    #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = DoubleTextureTrail_DrawAll(D_800D0510);
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW); // PORT: was written word by word through an s32
+    D_800D0510 = DoubleTextureTrail_DrawAll(D_800D0510);
 }
 
 void BattleAnim_StartEffect77DoubleTextureTrail_Emit(void) {
@@ -1013,8 +997,8 @@ void BattleAnim_StartEffect77DoubleTextureTrail_Update(void) {
 }
 
 void BattleAnim_StartEffect77DoubleTextureTrail_Draw(void) {
-    #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = DoubleTextureTrail_DrawAll(D_800D0510);
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW); // PORT: was written word by word through an s32
+    D_800D0510 = DoubleTextureTrail_DrawAll(D_800D0510);
 }
 
 void BattleAnim_StartEffect70DoubleTextureTrail_Emit(void) {
@@ -1049,8 +1033,8 @@ void BattleAnim_StartEffect70DoubleTextureTrail_Update(void) {
 }
 
 void BattleAnim_StartEffect70DoubleTextureTrail_Draw(void) {
-    #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = DoubleTextureTrail_DrawAll(D_800D0510);
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW); // PORT: was written word by word through an s32
+    D_800D0510 = DoubleTextureTrail_DrawAll(D_800D0510);
 }
 
 extern S1_unk_D_843C2C00_024 D_84187270;
@@ -1129,8 +1113,8 @@ void BattleAnim_StartEffect39CombinedTrail_Update(void) {
 }
 
 void BattleAnim_StartEffect39CombinedTrail_Draw(void) {
-    #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp)
+    gSPMatrix(D_800D0510++, D_841A4D08, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW); // PORT: was written word by word through an s32
+   
     D_800D0510 = DoubleTextureTrail_DrawAll(D_800D0510);
     D_800D0510 = func_84169618(D_800D0510);
 }

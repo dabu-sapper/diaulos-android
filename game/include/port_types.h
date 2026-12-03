@@ -171,4 +171,12 @@ s32 Port_FragmentSlotOf(void *image, s32 fallback);
 struct BattleRules *func_800718B8(s32 arg0);
 s32 Fragment_LoadAndCall(s32 slot, void *romStart, void *romEnd, uintptr_t arg3, uintptr_t arg4);
 
+// PORT: data the code reaches only through raw 32-bit words (the battle effect scripts point at their descriptor
+// trees), lifted as a C type: PORT_LIFT_TYPE(T) once in a header, then PORT_LIFT_AS(addr, T) gives the host copy of the
+// N64 data at addr converted as T, pointers inside followed as their pointee types (tools/lift/gen_lift.py emits
+// gLiftTypeOf_T for each probe; src/port/data_lift.c Lift_ResolveAs). NULL for address 0.
+void *Lift_ResolveAs(u32 addr, int type);
+#define PORT_LIFT_TYPE(T) extern T gLiftTypeProbe_##T; extern const s32 gLiftTypeOf_##T
+#define PORT_LIFT_AS(addr, T) ((T *)Lift_ResolveAs((u32)(addr), gLiftTypeOf_##T))
+
 #endif // PORT_TYPES_H

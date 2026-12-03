@@ -24,7 +24,7 @@ void func_8414A2F0(u8 arg0, volatile u8 arg1) {
         // FAKE: the block changes uopt's regions, so idx is spilled to the
         // same stack slot as buf (0x1C), as in the target.
         if (1) {
-            buf = (u8 *)((u32)scratch & ~7U);
+            buf = (u8 *)((uintptr_t)scratch & ~(uintptr_t)7); // PORT: no truncation
             if (idx != 0xFF) {
                 _bzero(D_841951F8[arg0] + 0x49C, 0x44);
                 if (idx != 0) {
@@ -517,11 +517,11 @@ s32 func_8414BF94(u8 side, u8 slot) {
     u8 *move;
 
     status = func_8413888C(side);
-    if (D_84195256[side * 0x18] == 5) {
+    if (D_84195248[side].kind == 5) {
         return 0;
     }
     mon = D_84195208[side];
-    move = (u8 *)((u32)mon + slot);
+    move = mon + slot; // PORT: was (u32) math
     if (move[5] == 0) {
         return 0;
     }
@@ -555,7 +555,7 @@ s32 func_8414C048(u8 arg0, u8 arg1, u8 arg2) {
     // bound test, scores 2 (sltu for slt).
     u32 slot = arg1;
 
-    if (D_84195256[(u32)arg0 * 24] == 2) {
+    if (D_84195248[arg0].kind == 2) {
         return 0;
     }
     if ((s32)slot >= ((u8 *)D_841951F8[arg0])[8]) {
@@ -567,7 +567,7 @@ s32 func_8414C048(u8 arg0, u8 arg1, u8 arg2) {
     if (((u8 *)D_841951F8[arg0])[arg1 * 88 + 26 + arg2] == 0) {
         return 0;
     }
-    if (D_84195256[(u32)arg0 * 24] != 5) {
+    if (D_84195248[arg0].kind != 5) {
         /* D_8419520C names slot 1 of the two-pointer record table. */
         if (D_84195208[1 - arg0][17] & 0x80 /* PORT: the other side */) {
             return 0;
@@ -587,7 +587,7 @@ extern u8 func_84154B24(void);
 extern s32 func_8414BF94(u8, u8);
 extern s32 func_8414BF10(u8, u8);
 extern s32 func_8414C048(u8, u8, u8);
-extern u8 D_84195248[];
+extern struct unk_D_84195248 D_84195248[2]; // PORT: typed (N64 stride 0x18)
 
 
 void func_8414C18C(void)
@@ -626,10 +626,10 @@ void func_8414C18C(void)
     {
       flag = 0;
       *p |= 3;
-      if (D_84195248[(sp48 * 24) + 0xE] == 5)
+      if (D_84195248[sp48].kind == 5)
       {
         *p |= 4;
-        if (D_84195248[(sp44 * 24) + 0xE] == 5)
+        if (D_84195248[sp44].kind == 5)
         {
           *p |= 8;
         }
@@ -640,7 +640,7 @@ void func_8414C18C(void)
   // FAKE: dead load of D_84195248[0]. It is not in the target body, but it changes
   // the register pressure the uopt allocator sees for the second loop: without it
   // the constants 5 and 0x18 swap registers (s5 <-> s4).
-  if (*D_84195248 == 0) {}
+  if (D_84195248[0].inputs[0] == NULL) {} // PORT: was a byte load of the first input pointer
   if (flag != 0)
   {
     for (i = 0; i != 0x18; i++)
@@ -695,11 +695,11 @@ u8 func_8414C3BC(void) {
 /* mkdraft:func_8414C3BC end */
 
 /* mkdraft:func_8414C4AC begin */
-extern u8 D_84195248[];
+extern struct unk_D_84195248 D_84195248[2]; // PORT: typed (N64 stride 0x18)
 extern s32 *func_80062CE0(u8);
 extern void func_84156730(u8, u8);
 extern s32 func_84156774(u8, u8);
-extern s32 func_84156800(s32, s32);
+extern s32 func_84156800(void *, s32); // PORT: debug hook, takes a pointer
 
 // Chooses this side's command for the turn and stores it in D_84195248[side].
 // Two scans over the 24 D_8419D7C0 records keep the highest priority entry
@@ -723,7 +723,7 @@ void func_8414C4AC(void) {
     u8 *record;
     u8 *entry;
     u8 flag;
-    u8 *command;
+    struct unk_D_84195248 *command; // PORT: typed
     s32 roll;
     best_value = 0x80000000;
     best_value_flag10 = 0x80000000;
@@ -784,7 +784,7 @@ void func_8414C4AC(void) {
         best_index = best_index_flag10;
     }
     side_offset = side * 4;
-    record_ptr = (u8 **) (((u8 *) D_841951F8) + side_offset);
+    record_ptr = &D_841951F8[side]; // PORT: pointer array (side_offset is the N64 stride)
     record = *record_ptr;
     party_slot = best_index / 4;
     if (party_slot == (*((u8 *) (((u8 *) record) + 0xA)))) {
@@ -803,19 +803,19 @@ void func_8414C4AC(void) {
             best_index = func_8414C3BC();
         }
         move_slot = best_index % 4;
-        func_84156800((s32) func_80062CE0(*((u8 *) (((u8 *) ((*((u8 **) (((u8 *) D_84195208) + side_offset))) + move_slot)) + 5))), 0);
+        func_84156800(func_80062CE0(D_84195208[side][move_slot + 5]), 0); // PORT: pointer array
         roll = func_8003570C();
-        command = D_84195248 + (side * 0x18);
-        *((s8 *) (((u8 *) command) + 0x12)) = (s8) ((roll & 7) | 0x20);
-        *((s8 *) (((u8 *) command) + 0x13)) = (s8) ((func_8003570C() & 7) | (move_slot * 0x10));
+        command = &D_84195248[side]; // PORT: typed
+        command->cpuCommand = (s8) ((roll & 7) | 0x20);
+        command->cpuChoice = (s8) ((func_8003570C() & 7) | (move_slot * 0x10));
         return;
     }
-    func_84156800((s32) ((u8 *) (&((u8 (*)[0x58]) record)[party_slot][0x4C])), 0);
-    func_84156800((s32) func_80062CE0(((u8 *) (&((u8 (*)[0x58]) (*record_ptr))[party_slot][(best_index % 4) + 0x1A]))[0]), 0);
+    func_84156800(&((u8 (*)[0x58]) record)[party_slot][0x4C], 0);
+    func_84156800(func_80062CE0(((u8 *) (&((u8 (*)[0x58]) (*record_ptr))[party_slot][(best_index % 4) + 0x1A]))[0]), 0);
     roll = func_8003570C();
-    command = D_84195248 + (side * 0x18);
-    *((s8 *) (((u8 *) command) + 0x12)) = (s8) ((roll & 7) | 0x50);
-    *((s8 *) (((u8 *) command) + 0x13)) = (s8) ((func_8003570C() & 7) | (party_slot * 0x10));
+    command = &D_84195248[side]; // PORT: typed
+    command->cpuCommand = (s8) ((roll & 7) | 0x50);
+    command->cpuChoice = (s8) ((func_8003570C() & 7) | (party_slot * 0x10));
 }
 /* mkdraft:func_8414C4AC end */
 

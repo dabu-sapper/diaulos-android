@@ -527,7 +527,7 @@ void MtxF_BuildTransform(MtxF *arg0, S1_Vec3f *arg1, S1_Vec3s *arg2, S1_Vec3f *a
     MtxF sp60;
     MtxF sp20;
 
-    func_80036714(&sp60, (s32)arg4, (s32)arg5, (s32)arg1, 1.0f);
+    func_80036714(&sp60, arg4, arg5, arg1, 1.0f); // PORT: no (s32) pointer casts
     MtxF_SetRotationTranslationF(sp20.mf, (void *)&D_800948D0, (void *)arg2);
     MtxF_Multiply(&sp20, &sp20, &sp60);
     MtxF_ScaleRows(arg0, &sp20, arg3);

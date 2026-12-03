@@ -57,8 +57,8 @@ f32 func_8415BCD8(void) {
 
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
-extern void func_8410971C(s32);
-extern void func_84109B1C(s32);
+extern void func_8410971C(Vec3f *);
+extern void func_84109B1C(Vec3f *);
 s32 Strip400_Update(s32 alternate_anchor) {
     s32 section;
     f32 vertex_x;
@@ -95,9 +95,9 @@ s32 Strip400_Update(s32 alternate_anchor) {
     }
 
     if (alternate_anchor == 0) {
-        func_8410971C((s32)&anchor);
+        func_8410971C(&anchor); // PORT: no (s32) cast
     } else {
-        func_84109B1C((s32)&anchor);
+        func_84109B1C(&anchor); // PORT: no (s32) cast
     }
     anchor_x = anchor.x;
     anchor_y = anchor.y;

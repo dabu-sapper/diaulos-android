@@ -294,8 +294,8 @@ void func_841567B8(u8 arg0, u8 arg1) {
     D_8419EE00[arg0 * 0x132] &= ~arg1;
 }
 
-s32 func_84156800(s32 arg0, s32 arg1) {
-    return arg0;
+s32 func_84156800(void *arg0, s32 arg1) { // PORT: callers pass pointers
+    return (s32)(intptr_t)arg0;
 }
 
 void func_8415680C(void) {

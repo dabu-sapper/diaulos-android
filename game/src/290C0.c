@@ -1156,11 +1156,11 @@ void func_8002AAFC(s32 arg0) {
   D_80091A20 = 0;
   D_80091A34 = 0;
   D_800D1B38[0] = D_800D1B78[0][10];
-  D_800D1B38[1] = D_800D1B7C[10];
+  D_800D1B38[1] = D_800D1B78[1][10]; // PORT: D_800D1B78[1] (was D_800D1B7C, its N64 alias, which is separate storage on the host)
   D_800D1B88[0] = &((AudioRoster *)D_800D1B78[0])->members[D_800D1B78[0][10]].member;
-  D_800D1B88[1] = &((AudioRoster *)D_800D1B7C)->members[D_800D1B7C[10]].member;
+  D_800D1B88[1] = &((AudioRoster *)D_800D1B78[1])->members[D_800D1B78[1][10]].member;
   D_800D1B98[0] = ((AudioRoster *)D_800D1B78[0])->metadata;
-  D_800D1BEC[0] = ((AudioRoster *)D_800D1B7C)->metadata;
+  D_800D1BEC[0] = ((AudioRoster *)D_800D1B78[1])->metadata;
   D_800D1C48[0] = D_800D1B70[0];
   D_800D2128[0] = D_800D1B70[1];
   D_800D262E[0] = ((u8 *)D_800D1B88[0])[1];
@@ -1171,14 +1171,14 @@ void func_8002AAFC(s32 arg0) {
   if (*counter == 0) {
    D_800D2618[0] = D_800D1B88[0]->unk28;
    D_800D2618[1] = D_800D1B88[1]->unk28;
-   if (D_800D1B78[0][18] || D_800D1B7C[18]) func_8002AAD0(1);
+   if (D_800D1B78[0][18] || D_800D1B78[1][18]) func_8002AAD0(1);
    else func_8002AAD0(0);
   }
   D_800D26AC[0] = D_800D1B78[0][9];
-  D_800D26AC[1] = D_800D1B7C[9];
+  D_800D26AC[1] = D_800D1B78[1][9];
   if (*(u8 *)&D_80091A18) {
    D_800D26AE[0] = Party_CountLivingGroupMembers(D_800D1B78[0]);
-   D_800D26AE[1] = Party_CountLivingGroupMembers(D_800D1B7C);
+   D_800D26AE[1] = Party_CountLivingGroupMembers(D_800D1B78[1]);
   }
   if (((u8 *)D_800D1B70)[0x9C4] == 1) func_80023A3C(27,0,0);
   else if (((u8 *)D_800D1B70)[0x9C4] == 3) func_80023A3C(28,0,0);

@@ -108,7 +108,7 @@ struct S1_unk_D_86002F58_004_000_000 {
     /* 0x08 */ struct S1_unk_D_86002F58_004_000_000 *unk_08;
     /* 0x0C */ S1_unk_D_86002F58_004_000_00C *unk_0C;
     /* 0x10 */ S1_unk_D_86002F58_004_000_010 *unk_10;
-    /* 0x14 */ s32 unk_14;
+    /* 0x14 */ intptr_t unk_14; // PORT: pointer-sized: an index, or (battle effect shapes) the shape's particle
 };
 
 struct S1_unk_D_86002F58_004_000_004 {
@@ -250,5 +250,61 @@ struct S1_unk_D_86002F58_004_000_054_004 {
     /* 0x0C */ void* unk_0C;
     /* 0x10 */ void* unk_10;
 };
+
+// PORT: a battle effect particle (fragment79: 300 in D_8418C950, func_84100260; fragment26 draws them, as
+// DispatchObject26). Typed so its pointers are host-sized; the N64 offsets are given (see fragment79.h's effect types).
+typedef struct BattleParticle {
+    /* 0x00 */ struct BattleParticle *next;
+    /* 0x04 */ struct BattleParticle *prev;
+    /* 0x08 */ struct ActivePokemon *owner;
+    /* 0x0C */ S1_unk_D_86002F58_004_000 *model; // a D_8418D2A0 shape (func_84104D28); its unk_000.unk_14 links back
+    /* 0x10 */ void *descriptor; // the spawn entry's source
+    /* 0x14 */ u32 flags;
+    /* 0x18 */ f32 scale; // size x the owner's scale
+    /* 0x1C */ f32 size;
+    /* 0x20 */ Vec3f position; // the sum of the four vectors below
+    /* 0x2C */ Vec3f origin;
+    /* 0x38 */ Vec3f anchor;
+    /* 0x44 */ Vec3f offset;
+    /* 0x50 */ Vec3f travel;
+    /* 0x5C */ f32 speed;
+    /* 0x60 */ s16 rise;
+    /* 0x62 */ s16 sizeScale;  // percent
+    /* 0x64 */ s16 speedScale; // percent
+    /* 0x66 */ s16 velocity;
+    /* 0x68 */ u16 moveId;
+    /* 0x6A */ Vec3s rotation;
+    /* 0x70 */ Vec3s rotationStep;
+    /* 0x76 */ u8 unk76[6];
+    /* 0x7C */ u8 mode; // the spawn kind
+    /* 0x7D */ u8 shapeIndex;
+    /* 0x7E */ u8 side;
+    /* 0x7F */ u8 frame;
+    /* 0x80 */ s8 unk_80;
+    /* 0x81 */ u8 unk_81;
+    /* 0x82 */ u8 unk_82;
+    /* 0x83 */ u8 unk_83;
+    /* 0x84 */ u8 primR;
+    /* 0x85 */ u8 primG;
+    /* 0x86 */ u8 primB;
+    /* 0x87 */ u8 primA;
+    /* 0x88 */ u8 unk_88;
+    /* 0x89 */ u8 unk_89;
+    /* 0x8A */ u8 unk_8A;
+    /* 0x8B */ u8 envR;
+    /* 0x8C */ u8 envG;
+    /* 0x8D */ u8 envB;
+    /* 0x8E */ u8 envA;
+    /* 0x8F */ u8 unk_8F;
+    /* 0x90 */ u8 unk_90;
+    /* 0x91 */ u8 unk_91;
+    /* 0x92 */ u8 alive;
+    /* 0x93 */ u8 unk93[2];
+    /* 0x95 */ u8 unk_95;
+    /* 0x96 */ u8 unk_96;
+    /* 0x97 */ u8 heightPercent;
+    /* 0x98 */ s8 active;
+    /* 0x99 */ u8 unk99[3];
+} BattleParticle; // N64 size 0x9C
 
 #endif // _STRUCTS_H_

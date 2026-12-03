@@ -27,7 +27,7 @@ void func_84154820(u8 arg0, u8 arg1) {
     if (p[0] != arg1) {
         p[1] = arg1;
         func_84154FC4(p + 8, arg0, arg1);
-        ((struct unk_D_8419E780 *)((u32)D_8419E84C + (8 - arg0 * 0xCC)))->unk_15 &= ~0x80;
+        ((struct unk_D_8419E780 *)(D_8419E780 + (1 - arg0) * 0xCC + 8))->unk_15 &= ~0x80; // PORT: D_8419E84C is the N64 alias of record 1; no (u32) math
     }
 }
 /* mkdraft:func_84154820 end */
@@ -50,9 +50,12 @@ extern void func_841551D4(u8 *, u8, u8);
 /* Side flags at 0x8419E918 (read back by the getters below as D_8419E918..B).
  * A function-scope static so as1 shares the `lui $at` for its stores; the TU's
  * .bss is pinned there by datamig_bss.ld. */
+// PORT: file scope so the getters below read the same storage; on the host D_8419E918..B are
+// separate lifted symbols, not this static.
+static F79Flags sFlags;
+
 void func_84154948(u8 arg0) {
     u32 self;
-    static F79Flags sFlags;
     u8 o;
     u8 j;
     u8 *b;
@@ -94,11 +97,11 @@ u8 *func_84154B0C(void) {
 }
 
 u8 func_84154B18(void) {
-    return D_8419E918;
+    return sFlags.a; // PORT: was D_8419E918
 }
 
 u8 func_84154B24(void) {
-    return D_8419E91A;
+    return sFlags.c; // PORT: was D_8419E91A
 }
 
 u8 *func_84154B30(u8 arg0) {

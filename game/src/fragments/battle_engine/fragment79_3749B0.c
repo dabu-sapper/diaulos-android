@@ -162,47 +162,44 @@ void func_8410545C(void) {
 }
 /* mkdraft:func_8410545C end */
 
-extern void func_84100030(u8 *, s32);
 void func_841054D4(void) {
-    u8 *actor = D_8418C950;
+    BattleParticle *actor = D_8418C950;
     s32 i;
-    u8 *model;
-    u8 *anim;
-    s16 *track;
+    S1_unk_D_86002F58_004_000 *model;
+    BattleEffectLook *look;
     u32 flags;
     s32 timer;
 
-    for (i = 0; i < 300; i++, actor += 0x9C) {
-        if (*(s8 *)(actor + 0x98) == 0) {
+    for (i = 0; i < 300; i++, actor++) {
+        if (actor->active == 0) {
             continue;
         }
-        flags = *(u32 *)(actor + 0x14);
+        flags = actor->flags;
         if (flags & 0x800) {
-            timer = actor[0x81];
+            timer = actor->unk_81;
             if (timer != 0) {
-                timer = --actor[0x81];
+                timer = --actor->unk_81;
             }
             if (timer == 0) {
                 func_84100030(actor, 0x800);
-                model = *(u8 **)(actor + 0xC);
+                model = actor->model;
                 if (model == NULL) {
                     continue;
                 }
-                anim = *(u8 **)(actor + 0x10);
-                if (anim == NULL) {
+                if (actor->descriptor == NULL) {
                     continue;
                 }
-                track = *(s16 **)(anim + 0x14);
-                if (track == NULL || track[0] == 0) {
+                look = ((BattleEffectEmitter *)actor->descriptor)->look; // PORT: typed (was descriptor + 0x14)
+                if (look == NULL || look->modelId == 0) {
                     continue;
                 }
-                model[1] |= 1;
-                if ((*(s16 **)(anim + 0x14))[1] != 0) {
-                    (*(u8 **)(actor + 0xC))[2] |= 0x20;
+                model->unk_000.unk_01 |= 1;
+                if (look->animId != 0) {
+                    actor->model->unk_000.unk_02 |= 0x20;
                 }
             }
         } else if (!(flags & 0x80)) {
-            actor[0x7F]++;
+            actor->frame++;
         }
     }
 }

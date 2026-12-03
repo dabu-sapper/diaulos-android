@@ -51,7 +51,7 @@ extern void func_84111348(ActivePokemon *, s32);
 extern void func_841125F4(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
 extern ActivePokemon *func_8411F750(s32 arg0);
 extern void func_8411FEE8(u16 arg0);
-void func_8411F94C(void *arg0, void *arg1) {
+void func_8411F94C(s32 arg0, s32 arg1) { // PORT: side and value (were void *)
     u32 v0;
 
     func_8411FEE8(0x64);
@@ -59,7 +59,7 @@ void func_8411F94C(void *arg0, void *arg1) {
     func_841125F4(D_8419120C, 0);
     v0 = func_8003570C();
     (D_841911E0->unk_98) = D_84183C60[v0 % 5];
-    func_84111348(func_8411F750((s32) arg0), 0xA);
+    func_84111348(func_8411F750(arg0), 0xA);
 }
 
 extern void func_84112564(ActivePokemon *);
@@ -197,7 +197,7 @@ typedef struct unk_D_84193DD0 {
     /* 0x09 */ u8 unk_09[7];
     /* 0x10 */ unk_D_84193DD0_entry unk_10[1];
 } unk_D_84193DD0;
-extern void func_8410B578(f32);
+extern void func_8410B578(f32 arg0);
 extern void func_84109118(s32);
 extern u8 D_841911FA;
 void func_8411FF1C(void) {

@@ -11,7 +11,7 @@ extern void func_8411FEE8(u16);
 extern void func_841125F4(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
 extern s32 func_8003570C(void);
 extern void func_84111348(ActivePokemon *, s32);
-extern void func_8410B578(f32);
+extern void func_8410B578(f32 arg0);
 
 f32 *func_841202D0(f32 *arg0, f32 *arg1) {
     arg0[0] = arg1[0];
@@ -184,10 +184,10 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_8411EF08(ActivePokemon *arg0);
 extern void func_8410B578(f32 arg0);
 extern u8 *D_84193DD0;
-void func_84120960(void *arg0, void *arg1) {
+void func_84120960(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) { // PORT: typed camera / context (were void *)
     f32 f1;
-    (*(s16 *)((u8 *)(arg1) + (0x7EA))) = 0;
-    Vec3f_SetComponentsDuplicate((f32 *)((u8 *)(arg0) + (0xC0)), 0.0f, 1.0f, 0.0f);
+    arg1->unk_7EA = 0;
+    Vec3f_SetComponentsDuplicate(&arg0->unk_60.up.x, 0.0f, 1.0f, 0.0f); // PORT: typed (was N64 offset 0xC0)
     func_8411EF08((u8 *) D_84191208);
     func_8411EF08((u8 *) D_8419120C);
     BattleAnim_InitActorFromActionFlags(D_84191208);
@@ -206,9 +206,9 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_8411EF08(ActivePokemon *arg0);
 extern ActivePokemon *func_8411E164(ActivePokemon *arg0);
 extern void func_8410B578(f32 arg0);
-void func_84120A50(void *arg0, ActivePokemon *arg1) {
+void func_84120A50(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) { // PORT: typed camera / context (were void *)
     (arg1->unk_7EA) = 0;
-    Vec3f_SetComponentsDuplicate((f32 *)((u8 *)(arg0) + (0xC0)), 0.0f, 1.0f, 0.0f);
+    Vec3f_SetComponentsDuplicate(&arg0->unk_60.up.x, 0.0f, 1.0f, 0.0f); // PORT: typed (was N64 offset 0xC0)
     func_8411EF08((u8 *) D_84191208);
     func_8411EF08((u8 *) D_8419120C);
     BattleAnim_InitActorFromActionFlags(func_8411E164(arg1));
@@ -219,10 +219,10 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_8411EF08(ActivePokemon *arg0);
 extern void func_8410B578(f32 arg0);
 extern u8 *D_84193DD0;
-void func_84120AC4(void *arg0, void *arg1) {
+void func_84120AC4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) { // PORT: typed camera / context (were void *)
     f32 f1;
-    (*(s16 *)((u8 *)(arg1) + (0x7EA))) = 0;
-    Vec3f_SetComponentsDuplicate((f32 *)((u8 *)(arg0) + (0xC0)), 0.0f, 1.0f, 0.0f);
+    arg1->unk_7EA = 0;
+    Vec3f_SetComponentsDuplicate(&arg0->unk_60.up.x, 0.0f, 1.0f, 0.0f); // PORT: typed (was N64 offset 0xC0)
     func_8411EF08((u8 *) D_84191208);
     func_8411EF08((u8 *) D_8419120C);
     BattleAnim_InitActorFromActionFlags(D_84191208);
@@ -253,9 +253,9 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_8411EFE4(ActivePokemon *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern void func_8411EF2C(ActivePokemon *);
 extern void func_8410B578(f32 arg0);
-void func_84120C20(void *arg0, ActivePokemon *arg1) {
+void func_84120C20(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) { // PORT: typed camera / context (were void *)
     (arg1->unk_7EA) = 0;
-    Vec3f_SetComponentsDuplicate((f32 *)((u8 *)(arg0) + (0xC0)), 0.0f, 1.0f, 0.0f);
+    Vec3f_SetComponentsDuplicate(&arg0->unk_60.up.x, 0.0f, 1.0f, 0.0f); // PORT: typed (was N64 offset 0xC0)
     func_8411EFE4(arg1);
     Vec3f_SetComponentsDuplicate((f32 *)&arg1->displayObject.unk_030.x, 1.0f, 1.0f, 1.0f);
     func_8411EF2C(arg1);
@@ -269,9 +269,9 @@ extern ActivePokemon *func_8411E164(ActivePokemon *arg0);
 extern void func_841125F4(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
 extern void func_8410B578(f32 arg0);
 extern void BattleAnim_InitSwayOffset(ActivePokemon *, f32, s16);
-void func_84120CA4(void *arg0, ActivePokemon *arg1) {
+void func_84120CA4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) { // PORT: typed camera / context (were void *)
     (arg1->unk_7EA) = 0;
-    Vec3f_SetComponentsDuplicate((f32 *)((u8 *)(arg0) + (0xC0)), 0.0f, 1.0f, 0.0f);
+    Vec3f_SetComponentsDuplicate(&arg0->unk_60.up.x, 0.0f, 1.0f, 0.0f); // PORT: typed (was N64 offset 0xC0)
     func_8411EF08((u8 *) D_84191208);
     func_8411EF08((u8 *) D_8419120C);
     BattleAnim_InitActorFromActionFlags(D_84191208);
@@ -285,7 +285,7 @@ extern void func_8411EF08(ActivePokemon *);
 extern ActivePokemon *func_8411E164(ActivePokemon *);
 extern void func_841125F4(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_8410B578(f32);
+extern void func_8410B578(f32 arg0);
 void func_84120D34(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1)
 {
   s32 temp_v1;
@@ -466,13 +466,13 @@ void BattleAnim_UpdateStagedTurn(ActivePokemon *arg0) {
 void func_8412142C(ActivePokemon *arg0) {
     f32 *temp_a0;
 
-    M2C_FIELD(arg0, s16 *, 0x5FE) = 0;
-    M2C_FIELD(arg0, s16 *, 0x5FC) = 0;
-    M2C_FIELD(arg0, s8 *, 0x623) = 0;
-    M2C_FIELD(arg0, s8 *, 0x624) = 0;
-    M2C_FIELD(arg0, s16 *, 0x604) = (s16) M2C_FIELD(arg0, s16 *, 0x20);
+    arg0->unk_5FE = 0;
+    arg0->unk_5FC = 0;
+    arg0->unk_623 = 0;
+    arg0->unk_624 = 0;
+    arg0->unk_604 = (s16) arg0->displayObject.unk_01E.y;
     temp_a0 = (u8 *)&arg0->unk_5E4;
-    M2C_FIELD(temp_a0, f32 *, 0x28) = (f32) (M2C_FIELD(arg0, f32 *, 0x34) * D_84189C70);
+    arg0->unk_60C = (f32) (arg0->displayObject.unk_030.y * D_84189C70); // PORT: typed (was temp_a0 + 0x28)
     Vec3f_SetComponentsDuplicate(temp_a0, 0.0f, 0.0f, 0.0f);
     Vec3f_SetComponentsDuplicate((u8 *)&arg0->unk_5F0, 0.0f, 0.0f, 0.0f);
     BattleAnim_InitSwayOffset(arg0, 1.0f, 0x4000);

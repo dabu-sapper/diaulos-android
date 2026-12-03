@@ -46,85 +46,85 @@ extern void Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 
 
 void func_8411DD8C(arg0, arg1)
-void *arg0;
+ActivePokemon *arg0; // PORT: typed (was void *)
 void *arg1;
 {
     s32 sp24;
 
     sp24 = D_84183AB0;
-    if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0x5F) {
+    if (arg0->displayObject.modelId == 0x5F) {
         Vec3f_SetComponentsDuplicate(arg1, D_841911E0->unk_50, D_841911E0->unk_54, D_841911E0->unk_58);
         return;
     }
-    if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0x33) {
+    if (arg0->displayObject.modelId == 0x33) {
         GeoRender_FindAnchorPosition(arg0, 9, arg1);
         return;
     }
-    if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0x49) {
+    if (arg0->displayObject.modelId == 0x49) {
         GeoRender_FindAnchorPosition(arg0, 7, arg1);
         return;
     }
-    if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0x57) {
+    if (arg0->displayObject.modelId == 0x57) {
         GeoRender_FindAnchorPosition(arg0, 7, arg1);
         return;
     }
-    if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0x91) {
+    if (arg0->displayObject.modelId == 0x91) {
         GeoRender_FindAnchorPosition(arg0, 7, arg1);
         return;
     }
-    if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xB8) {
+    if (arg0->displayObject.modelId == 0xB8) {
         GeoRender_FindAnchorPosition(arg0, 9, arg1);
         return;
     }
-    if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xD9) {
+    if (arg0->displayObject.modelId == 0xD9) {
         GeoRender_FindAnchorPosition(arg0, 9, arg1);
         return;
     }
-    if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xDA) {
+    if (arg0->displayObject.modelId == 0xDA) {
         GeoRender_FindAnchorPosition(arg0, 2, arg1);
         return;
     }
-    if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xE8) {
+    if (arg0->displayObject.modelId == 0xE8) {
         GeoRender_FindAnchorPosition(arg0, 8, arg1);
         return;
     }
-    if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xE9) {
+    if (arg0->displayObject.modelId == 0xE9) {
         GeoRender_FindAnchorPosition(arg0, 4, arg1);
         return;
     }
-    if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xE2) {
+    if (arg0->displayObject.modelId == 0xE2) {
         GeoRender_FindAnchorPosition(arg0, 1, arg1);
         return;
     }
-    if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xF5) {
+    if (arg0->displayObject.modelId == 0xF5) {
         GeoRender_FindAnchorPosition(arg0, 9, arg1);
         return;
     }
-    if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xB2) {
+    if (arg0->displayObject.modelId == 0xB2) {
         GeoRender_FindAnchorPosition(arg0, 0xA, arg1);
         return;
     }
-    if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xE9) {
+    if (arg0->displayObject.modelId == 0xE9) {
         GeoRender_FindAnchorPosition(arg0, 4, arg1);
         return;
     }
-    if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xF7) {
+    if (arg0->displayObject.modelId == 0xF7) {
         GeoRender_FindAnchorPosition(arg0, 3, arg1);
         return;
     }
-    if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xF9) {
+    if (arg0->displayObject.modelId == 0xF9) {
         GeoRender_FindAnchorPosition(arg0, 9, arg1);
         return;
     }
-    if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xFA) {
+    if (arg0->displayObject.modelId == 0xFA) {
         GeoRender_FindAnchorPosition(arg0, 9, arg1);
         return;
     }
-    if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0xD0) {
+    if (arg0->displayObject.modelId == 0xD0) {
         GeoRender_FindAnchorPosition(arg0, 3, arg1);
         return;
     }
-    if (func_8411DC80((*(s16 *)((u8 *)arg0 + 0x1A)), &sp24, 4) != 0) {
+    if (func_8411DC80(arg0->displayObject.modelId, &sp24, 4) != 0) {
         GeoRender_FindAnchorPosition(arg0, 9, arg1);
         return;
     }
@@ -145,21 +145,22 @@ void func_8411E084(void *arg0, void *arg1) {
     func_8411DD8C(arg0, arg1);
 }
 #else
-void func_8411E084(void) {
-    func_8411DD8C(PORT_MISSING_ARG, PORT_MISSING_ARG);
+// PORT: retail falls through to func_8411DD8C with its own a0 / a1 untouched, so it takes and forwards them
+void func_8411E084(ActivePokemon *arg0, f32 *arg1) {
+    func_8411DD8C(arg0, arg1);
 }
 #endif
 
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
-void func_8411E0A4(void *arg0, void *arg1, BattleCameraController *arg2) {
+void func_8411E0A4(ActivePokemon *arg0, void *arg1, BattleCameraController *arg2) { // PORT: typed context (was void *)
 #ifndef CC_CHECK
     extern void func_8411DD8C();
 #endif
     func_8411DD8C(arg0, arg1);
     *(f32 *)((u8 *)arg1 + 4) += arg2->unk_7C;
-    *(f32 *)((u8 *)arg1 + 0) += arg2->unk_78 * D_80087E50[*(u16 *)((u8 *)arg0 + 0x20) >> 4];
-    *(f32 *)((u8 *)arg1 + 8) += arg2->unk_78 * D_80088E50[*(u16 *)((u8 *)arg0 + 0x20) >> 4];
+    *(f32 *)((u8 *)arg1 + 0) += arg2->unk_78 * D_80087E50[(u16)arg0->displayObject.unk_01E.y >> 4];
+    *(f32 *)((u8 *)arg1 + 8) += arg2->unk_78 * D_80088E50[(u16)arg0->displayObject.unk_01E.y >> 4];
 }
 
 s32 func_8411E140(ActivePokemon *arg0) {
@@ -632,17 +633,17 @@ GfxImage *func_8411EF64(ActivePokemon *arg0) {
 #ifdef CC_CHECK
 extern void func_8411E084(void *, void *);
 #else
-extern void func_8411E084(void);
+extern void func_8411E084(ActivePokemon *, f32 *);
 #endif
 extern f32 func_8411E1CC(ActivePokemon *arg0);
 f32 func_8411EF90(u8 *arg0) {
-#ifndef CC_CHECK
-    extern void func_8411E084();
-#endif
+    f32 position[3]; // PORT: retail passed values - 1, so values[0] was the position's y
     f32 values[2];
     f32 temp_fv1;
     f32 var_fa0;
-    func_8411E084(/* PORT: extra argument dropped: arg0, values - 1 */);
+    func_8411E084((ActivePokemon *)arg0, position);
+    values[0] = position[1];
+    values[1] = position[2];
     temp_fv1 = func_8411E1CC(arg0) * 0.5f;
     var_fa0 = values[0] - temp_fv1;
     if (values[0] < temp_fv1) {

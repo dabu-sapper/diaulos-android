@@ -99,23 +99,23 @@ extern u8 * func_84154B64(u8);
 void BattlePlan_UpdateMoveAccuracy(u8 *plan, u8 side) {
     u8 move;
     u8 *entry;
-    u8 context[12];
-    entry = (u8 *)((u32)plan + (u32)side);
+    Fragment79AccuracyContext context; // PORT: typed (was u8[12]; holds two pointers)
+    entry = (u8 *)((uintptr_t)plan + (u32)side);
     move = entry[6];
     func_84154B64(side);
     if (move != 0) {
-        func_8414A180(context, side, move);
-        func_8414A144(context);
-        entry[10] = context[2];
+        func_8414A180((u8 *)&context, side, move);
+        func_8414A144((u8 *)&context);
+        entry[10] = context.accuracy;
     }
 }
 
 extern void func_8414D198(void *, u8);
 void BattlePlan_ApplyPursuitMultiplier(u8 *state, u8 side) {
     u8 *entry;
-    if (*(u8 *)((u32)state + (u32)side + 6) == 228) {
+    if (*(u8 *)((uintptr_t)state + (u32)side + 6) == 228) {
         func_8414D198(state, side);
-        entry = (u8 *)((u32)state + ((u32)side << 1));
+        entry = (u8 *)((uintptr_t)state + ((u32)side << 1));
         entry += 4;
         *(u16 *)(entry + 10) *= 2;
     }
@@ -125,14 +125,14 @@ extern u16 func_84148520(u16, u16, u8);
 extern u8 * func_84154B30(u8);
 extern s32 func_84155544(u8 *, u8);
 void func_84150330(void *plan, u8 side) {
-    s32 base;
+    uintptr_t base; /* PORT: holds a pointer (was s32) */
     u8 *mon;
     s16 amount;
 
     mon = func_84154B30(side);
     if ((mon[3] & 1) == 0) return;
     if (func_84155544(mon + 8, 2) != 0) return;
-    base = (s32)(u32)plan + 4;
+    base = (uintptr_t)plan + 4;
     amount = func_84148520(*(u16 *)(mon + 0x30), *(u16 *)(mon + 0x32), 3);
-    ((u16 *)(u32)base)[(u32)side + 0x11] += amount;
+    ((u16 *)(uintptr_t)base)[(u32)side + 0x11] += amount;
 }

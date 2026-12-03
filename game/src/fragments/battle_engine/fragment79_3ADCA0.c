@@ -29,9 +29,9 @@ void func_8413E410(u8 arg0) {
 }
 
 
-s32 func_8413E490(u8 arg0)
+u8 *func_8413E490(u8 arg0) // PORT: returns the name pointer (was s32)
 {
-  s32 new_var2;
+  u8 *new_var2;
   u8 *end;
   s32 key;
   u8 *cursor;
@@ -39,28 +39,28 @@ s32 func_8413E490(u8 arg0)
   // FAKE: the unused `end`, the empty statement, new_var standing in for the
   // constant offset 0x7A, and the one-line loop head are permuter output.
   ;
- key = arg0; new_var = 0x7A; cursor = &D_8419C0C0; loop_1: if (key == cursor[0]) { new_var2 = (s32) (cursor + 1); return new_var2; }
+ key = arg0; new_var = 0x7A; cursor = &D_8419C0C0; loop_1: if (key == cursor[0]) { new_var2 = cursor + 1; return new_var2; }
   if (key == cursor[new_var])
   {
-    return (s32) (cursor + 0x7B);
+    return cursor + 0x7B;
   }
   if (key == cursor[0xF4])
   {
-    return (s32) (cursor + 0xF5);
+    return cursor + 0xF5;
   }
   if (key == cursor[0x16E])
   {
     // FAKE: arithmetic nop on key.
     key--;
     key++;
-    return (s32) (cursor + 0x16F);
+    return cursor + 0x16F;
   }
   cursor += 0x1E8;
   if (((u8 *) (&D_8419D7A0)) != cursor)
   {
     goto loop_1;
   }
-  return (s32) (&D_8418B1C0);
+  return (u8 *)&D_8418B1C0;
 }
 
 extern void func_8413E410(u8);
@@ -122,7 +122,7 @@ void func_8413E7A8(u8 arg0) {
     func_8004C4B0(6);
     func_8004C4B0(8);
     func_8004C4B0(0xC);
-    func_8004C4B0(D_841951F8[0x49B] + 0x4C);
+    func_8004C4B0(D_841951F8[0][0x49B] + 0x4C); // PORT: side 0's team byte (was D_841951F8[0x49B], the N64 pointer variable indexed as bytes)
     func_8004C4B0(D_841951FC[0x49B] + 0x4C);
     if (arg0 != 0) {
         func_8004C4B0(0x16);
@@ -152,7 +152,7 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // function's call site byte-identical (the u16 argument zero-extends into the register the
 // same way) without introducing a u16 prototype, which would change the later
 // func_800459AC callers in this TU from lw to lhu.
-extern s32 func_800459AC(s32, s32, s32, unsigned int, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_800459AC(u8 *, s32, s32, unsigned int, s32, s32, s32, s32, s32, s32, s32, s32, s32); // PORT: the image is a pointer (was s32)
 
 
 void func_8413E8E4(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7,
@@ -386,7 +386,7 @@ void func_8413F498(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
 // PORT: func_8004D19C is declared in port_types.h
 
 void func_8413F5A8(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
-    s32 value = func_8004C990((s32)arg2, (s32)arg3);
+    void *value = func_8004C990((s32)arg2, (s32)arg3); // PORT: a texture pointer (was s32)
     func_8004D19C((s32)arg0, (s32)arg1, value, 0, 0);
 }
 /* mkdraft:func_8413F5A8 end */
@@ -847,7 +847,7 @@ void func_84140D68(u8 *arg0) {
                  * displacements and drops the addiu. Pipeline score 285 (12 rows) without
                  * it. */
                 u8 *record = party + offset;
-                record = (u8 *)((u32)record + 0x18);
+                record = record + 0x18; // PORT: no (u32) pointer cast
                 if (*(u16 *)(record + 0x26) == 0) {
                     func_8413FB80((s16)x, *(s16 *)(arg0 + 0xC));
                 } else if (record[0x24] == 0) {
@@ -1845,13 +1845,13 @@ void func_84143D8C(u8 *arg0) {
 extern s32 func_80064474(u8, u16);
 extern void func_80049628(s32, s32, s32);
 extern void func_800495F8(s32, s32, s32, void *, ...);
-void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, s32 arg4) {
+void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, u8 *arg4) { // PORT: arg4 is the name (was s32)
     u8 color;
     char buf[12];
 
-    color = func_80064474(*((u8 *)&arg2 + 3), arg3); // FAKE
+    color = func_80064474((u8)arg2, arg3); // PORT: was *((u8 *)&arg2 + 3), the BE low byte
     if (arg4 != 0) {
-        _bcopy((void *)arg4, buf, 12);
+        _bcopy(arg4, buf, 12);
         func_800495F8(arg0, arg1, 1, buf);
         if (color != 0) {
             func_80049628(arg0 + 21, arg1 + 10, (color == 1) ? 169 : (color == 2) ? 190 : 0);
@@ -1902,12 +1902,12 @@ void func_84143FF4(void *arg0) {
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
 }
 
-extern void func_84143E64(u16, u16, s32, u16, s32);
+extern void func_84143E64(u16, u16, s32, u16, u8 *);
 void func_841440B4(void *arg0) {
     u8 *temp_v0;
 
     temp_v0 = func_8413D29C((*(u8 *)((u8 *)(arg0) + (1))));
-    func_84143E64(((*(s16 *)((u8 *)(arg0) + (0xA))) + D_84186BBC) & 0xFFFF, ((*(s16 *)((u8 *)(arg0) + (0xC))) + D_84186BC0) & 0xFFFF, (*(u8 *)((u8 *)(temp_v0) + (0xF))), (*(u16 *)((u8 *)(temp_v0) + (0xC))), (*(s32 *)((u8 *)(temp_v0) + (0))));
+    func_84143E64(((*(s16 *)((u8 *)(arg0) + (0xA))) + D_84186BBC) & 0xFFFF, ((*(s16 *)((u8 *)(arg0) + (0xC))) + D_84186BC0) & 0xFFFF, (*(u8 *)((u8 *)(temp_v0) + (0xF))), (*(u16 *)((u8 *)(temp_v0) + (0xC))), Port_HandleToPtr(*(u32 *)temp_v0)); // PORT: the name is a handle (BattleSnapshot_SetSideChange stores it)
 }
 
 extern s32 *func_80062CE0(u8 arg0);// PORT: as defined in game/src/638E0.c
@@ -1944,7 +1944,7 @@ void func_84144118(u8 *arg0) {
 }
 
 extern s32 *func_80062CE0(u8 arg0);// PORT: as defined in game/src/638E0.c
-extern s32 func_8413E490(u8);
+extern u8 *func_8413E490(u8);
 extern void func_800496A4(s32, s32);
 extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);// PORT: as defined in game/src/47580.c
 extern void func_8004972C(s32, s32, s32, s32);
@@ -1952,7 +1952,7 @@ extern void func_8004989C(s32);
 void func_841442BC(void *arg0)
 {
     u8 id;
-    s32 text;
+    u8 *text; // PORT: a pointer (was s32)
     u8 index;
 
     index = ((u8 *)arg0)[1];
@@ -1969,7 +1969,7 @@ void func_841442BC(void *arg0)
 }
 
 extern u8 func_8413FD04(u8 arg0, u8 arg1, u8 arg2);
-extern void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, s32 arg4);
+extern void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, u8 *arg4);
 void BattleUi_DrawNameRow(void *row) {
     s32 i;
     u16 x;
@@ -1982,13 +1982,13 @@ void BattleUi_DrawNameRow(void *row) {
         slot = func_8413FD04(kind, ((u8 *)row)[2], i);
         if (slot == 0xFF) break;
         entry = ((u8 **)&D_841951F8)[kind] + slot * 88;
-        func_84143E64(*(s16 *)((u8 *)row + 18) + D_84186D18 + x, *(s16 *)((u8 *)row + 20) + D_84186D1C, entry[24], *(u16 *)(entry + 46), (s32)(entry + 76));
+        func_84143E64(*(s16 *)((u8 *)row + 18) + D_84186D18 + x, *(s16 *)((u8 *)row + 20) + D_84186D1C, entry[24], *(u16 *)(entry + 46), entry + 76);
         x += 67;
     }
 }
 
 /* mkdraft:func_84144514 begin */
-extern void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, s32 arg4);
+extern void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, u8 *arg4);
 
 #ifndef M2C_FIELD
 #define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
@@ -2013,7 +2013,7 @@ void func_84144514(void *arg0) {
     var_t0 = &D_841951F8[M2C_FIELD(arg0, u8 *, 1)];
     var_v1 = *var_t0;
     for (var_s2 = 0; var_s2 < (s32) var_v1[8]; var_s2++) {
-        func_84143E64((M2C_FIELD(arg0, s16 *, 0x12) + D_84186D18 + var_s3) & 0xFFFF, (M2C_FIELD(arg0, s16 *, 0x14) + D_84186D1C + var_s4) & 0xFFFF, (s32) M2C_FIELD(var_v1, u8 *, var_s2 * 0x58 + 0x18), M2C_FIELD(var_v1, u16 *, var_s2 * 0x58 + 0x2E), (s32) (var_v1 + var_s2 * 0x58 + 0x4C));
+        func_84143E64((M2C_FIELD(arg0, s16 *, 0x12) + D_84186D18 + var_s3) & 0xFFFF, (M2C_FIELD(arg0, s16 *, 0x14) + D_84186D1C + var_s4) & 0xFFFF, (s32) M2C_FIELD(var_v1, u8 *, var_s2 * 0x58 + 0x18), M2C_FIELD(var_v1, u16 *, var_s2 * 0x58 + 0x2E), (u8 *)(var_v1 + var_s2 * 0x58 + 0x4C));
         var_s3 = (var_s3 + 0x43) & 0xFFFF;
         if (var_s2 == 2) {
             var_s3 = 0;
@@ -2163,7 +2163,7 @@ void func_84144B98(void *arg0) {
 
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_800495BC(s32, s32, s32 *);
-void func_84144BF4(void *arg0) { s32 resource = func_8004C874(0x16, 0); *(s16 *)((u8 *)arg0 + 0xA) = *(s16 *)((u8 *)arg0 + 0xA) - 1; if (*(s16 *)((u8 *)arg0 + 0xA) < -(s32)D_8419D7A0) { *(s16 *)((u8 *)arg0 + 0xA) = 0; } func_800495BC(*(s16 *)((u8 *)arg0 + 0xA), *(s16 *)((u8 *)arg0 + 0xC), (s32 *)resource); func_800495BC(*(s16 *)((u8 *)arg0 + 0xA) + D_8419D7A0, *(s16 *)((u8 *)arg0 + 0xC), (s32 *)resource); }
+void func_84144BF4(void *arg0) { void *resource = func_8004C874(0x16, 0); /* PORT: a pointer (was s32) */ *(s16 *)((u8 *)arg0 + 0xA) = *(s16 *)((u8 *)arg0 + 0xA) - 1; if (*(s16 *)((u8 *)arg0 + 0xA) < -(s32)D_8419D7A0) { *(s16 *)((u8 *)arg0 + 0xA) = 0; } func_800495BC(*(s16 *)((u8 *)arg0 + 0xA), *(s16 *)((u8 *)arg0 + 0xC), (s32 *)resource); func_800495BC(*(s16 *)((u8 *)arg0 + 0xA) + D_8419D7A0, *(s16 *)((u8 *)arg0 + 0xC), (s32 *)resource); }
 
 /* mkdraft:func_84144C88 begin */
 extern void func_84144118();
@@ -2392,32 +2392,22 @@ void func_84145B2C(void *arg0) {
     case 16:
     case 17:
     case 18:
-        func_84145830();
+        func_84145830(arg0); // PORT: pass the panel (retail left it in a0)
         break;
     case 9:
-        func_84145AB4();
+        func_84145AB4(arg0); // PORT: pass the panel (retail left it in a0)
         break;
     case 4:
     case 5:
     case 6:
     case 7:
     case 8:
-        func_841459E8();
+        func_841459E8(arg0); // PORT: pass the panel (retail left it in a0)
         break;
     }
 }
 
 /* mkdraft:func_84145BA0 begin */
-extern u8 D_84186150[];
-extern u8 D_84186154[];
-extern u8 D_84186158[];
-extern u8 D_8418615C[];
-extern u8 D_84186160[];
-extern u8 D_84186164[];
-extern u8 D_84186168[];
-extern u8 D_8418616C[];
-extern u8 D_84186170[];
-extern u8 D_84186174[];
 
 extern void func_84141F20(u8 *arg0);
 extern void func_84142B78(void *);
@@ -2454,102 +2444,102 @@ void func_84145BA0(u8 arg0) {
     // it in a scratch register after every call inside every loop, which this compiler
     // emits only when the 16 limits are 16 distinct adcons. Both spellings link to the
     // same word. Diff score 136 without these spellings.
-    p = D_84186188;
+    p = (u8 *)D_84186188;
     do {
         func_84140F1C(p);
         p += 0x28;
-    } while (p < D_84186150 + 0x858); // FAKE
+    } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     gSPDisplayList(D_800D0510++, D_841869E0);
     func_8413F034();
-    p = D_84186188;
+    p = (u8 *)D_84186188;
     do {
         func_84140F98(p);
         p += 0x28;
-    } while (p < D_84186154 + 0x854); // FAKE
+    } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     func_8413EDCC();
-    p = D_84186188;
+    p = (u8 *)D_84186188;
     do {
         func_84141020(p);
         p += 0x28;
-    } while (p < D_84186158 + 0x850); // FAKE
+    } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     func_8413F1F8();
-    p = D_84186188;
+    p = (u8 *)D_84186188;
     do {
         func_841410A0(p);
         p += 0x28;
-    } while (p < D_8418615C + 0x84C); // FAKE
+    } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     func_8413F27C();
-    p = D_84186188;
+    p = (u8 *)D_84186188;
     do {
         func_84141BE0(p);
         p += 0x28;
-    } while (p < D_84186160 + 0x848); // FAKE
+    } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
-    p = D_84186188;
+    p = (u8 *)D_84186188;
     do {
         func_84141F20(p);
         p += 0x28;
-    } while (p < D_84186164 + 0x844); // FAKE
-    p = D_84186188;
+    } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
+    p = (u8 *)D_84186188;
     do {
         func_84141768(p);
         p += 0x28;
-    } while (p < D_84186168 + 0x840); // FAKE
+    } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     func_8413F82C();
-    p = D_84186188;
+    p = (u8 *)D_84186188;
     do {
         func_8414216C(p);
         p += 0x28;
-    } while (p < D_8418616C + 0x83C); // FAKE
+    } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     func_8413FA34();
-    p = D_84186188;
+    p = (u8 *)D_84186188;
     do {
         func_841420A4(p);
         p += 0x28;
-    } while (p < D_84186170 + 0x838); // FAKE
-    p = D_84186188;
+    } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
+    p = (u8 *)D_84186188;
     do {
         func_841427DC(p);
         p += 0x28;
-    } while (p < D_84186174 + 0x834); // FAKE
-    p = D_84186188;
+    } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
+    p = (u8 *)D_84186188;
     do {
         func_84142B78(p);
         p += 0x28;
-    } while (p < D_841869E0 - 0x38); // FAKE
+    } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
     func_8413FAB8();
-    p = D_84186188;
+    p = (u8 *)D_84186188;
     do {
         func_84142DCC(p);
         p += 0x28;
-    } while (p < D_84186A20 - 0x78); // FAKE
+    } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     func_84142E44(D_841868B8);
     func_8413F300();
-    p = D_84186188;
+    p = (u8 *)D_84186188;
     do {
         func_84143D8C(p);
         p += 0x28;
-    } while (p < D_84186188 + 0x820); // FAKE
+    } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     func_8413E63C(0, 0, 0, 0);
-    p = D_84186188;
+    p = (u8 *)D_84186188;
     do {
         func_84145B2C(p);
         p += 0x28;
-    } while (p < D_841861D8 + 0x7D0); // FAKE
+    } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     gSPDisplayList(D_800D0510++, D_80094DE0);
-    p = D_84186188;
+    p = (u8 *)D_84186188;
     do {
         func_84145744(p);
         p += 0x28;
-    } while (p < D_84186200 + 0x7A8); // FAKE
+    } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     gSPDisplayList(D_800D0510++, D_84186A60);
     func_84140D68(D_84186278);
     func_84140D68(D_841862A0);
     func_841457C4(D_84186728);
     func_800498C4();
     func_800496A4(2, -1);
-    p = D_84186188;
+    p = (u8 *)D_84186188;
     do {
         func_84144C88(p);
         p += 0x28;
@@ -2582,44 +2572,44 @@ u8 *func_841460C0(u8 arg0, u8 arg1, u8 arg2) {
         // FAKE: splitting the 0xC8-byte stride into 5 * 0x28 reproduces the
         // retail two-step multiply chain; arg1 * 0xC8 alone scores 1640.
         index = arg1 * 5;
-        result = &D_84186188[index * 0x28];
+        result = &((u8 *)D_84186188)[index * 0x28];
         break;
     case 1:
         // FAKE: as case 0; 0x78 = 3 * 0x28.
         index = arg1 * 3;
-        result = &D_84186188[(index * 0x28) + 0x28];
+        result = &((u8 *)D_84186188)[(index * 0x28) + 0x28];
         break;
-    case 2: result = &D_84186188[(arg1 * 0x28) + 0x50]; break;
-    case 3: result = &D_84186188[(arg1 * 0x28) + 0xF0]; break;
-    case 4: result = &D_84186188[(arg1 * 0x28) + 0x140]; break;
-    case 5: result = &D_84186188[(arg1 * 0x28) + 0x190]; break;
-    case 6: result = &D_84186188[(arg1 * 0x28) + 0x1E0]; break;
-    case 7: result = &D_84186188[(arg1 * 0x28) + 0x230]; break;
-    case 8: result = &D_84186188[(arg1 * 0x28) + 0x280]; break;
-    case 9: result = &D_84186188[(arg1 * 0x28) + 0x2D0]; break;
-    case 10: result = &D_84186188[(arg1 * 0x28) + 0x320]; break;
+    case 2: result = &((u8 *)D_84186188)[(arg1 * 0x28) + 0x50]; break;
+    case 3: result = &((u8 *)D_84186188)[(arg1 * 0x28) + 0xF0]; break;
+    case 4: result = &((u8 *)D_84186188)[(arg1 * 0x28) + 0x140]; break;
+    case 5: result = &((u8 *)D_84186188)[(arg1 * 0x28) + 0x190]; break;
+    case 6: result = &((u8 *)D_84186188)[(arg1 * 0x28) + 0x1E0]; break;
+    case 7: result = &((u8 *)D_84186188)[(arg1 * 0x28) + 0x230]; break;
+    case 8: result = &((u8 *)D_84186188)[(arg1 * 0x28) + 0x280]; break;
+    case 9: result = &((u8 *)D_84186188)[(arg1 * 0x28) + 0x2D0]; break;
+    case 10: result = &((u8 *)D_84186188)[(arg1 * 0x28) + 0x320]; break;
     case 11:
         // FAKE: as case 0; arg2's 0x50-byte stride is 2 * 0x28.
         index = arg2 * 2;
-        result = &D_84186188[(arg1 * 0x28) + (index * 0x28) + 0x370];
+        result = &((u8 *)D_84186188)[(arg1 * 0x28) + (index * 0x28) + 0x370];
         break;
-    case 12: result = &D_84186188[(arg1 * 0x28) + 0x410]; break;
-    case 13: result = &D_84186188[(arg1 * 0x28) + 0x460]; break;
-    case 14: result = &D_84186188[(arg1 * 0x28) + 0x4B0]; break;
-    case 15: result = &D_84186188[(arg1 * 0x28) + 0x500]; break;
+    case 12: result = &((u8 *)D_84186188)[(arg1 * 0x28) + 0x410]; break;
+    case 13: result = &((u8 *)D_84186188)[(arg1 * 0x28) + 0x460]; break;
+    case 14: result = &((u8 *)D_84186188)[(arg1 * 0x28) + 0x4B0]; break;
+    case 15: result = &((u8 *)D_84186188)[(arg1 * 0x28) + 0x500]; break;
     case 16: result = D_841866D8; break;
     case 17: result = D_84186700; break;
     case 18: result = D_84186728; break;
-    case 19: result = &D_84186188[(arg1 * 0x28) + 0x5C8]; break;
-    case 20: result = &D_84186188[(arg1 * 0x28) + 0x618]; break;
+    case 19: result = &((u8 *)D_84186188)[(arg1 * 0x28) + 0x5C8]; break;
+    case 20: result = &((u8 *)D_84186188)[(arg1 * 0x28) + 0x618]; break;
     case 21: result = D_841867F0; break;
-    case 22: result = &D_84186188[(arg1 * 0x28) + 0x690]; break;
+    case 22: result = &((u8 *)D_84186188)[(arg1 * 0x28) + 0x690]; break;
     case 23: result = D_84186868; break;
     case 24: result = D_84186890; break;
     case 25: result = D_841868B8; break;
     case 27: result = D_84186908; break;
     case 29: result = D_84186930; break;
-    case 28: result = &D_84186188[(arg1 * 0x28) + 0x7D0]; break;
+    case 28: result = &((u8 *)D_84186188)[(arg1 * 0x28) + 0x7D0]; break;
     }
     return result;
 }
@@ -3577,7 +3567,7 @@ void func_841482BC(void) {
     u8 *next;
     func_8413D2C0(0, 1);
     func_8413D2C0(1, 1);
-    p = D_84186188; end = D_841869A8;
+    p = (u8 *)D_84186188; end = D_841869A8;
     do { func_841481BC(p); next = p + 0x28; p = next; } while (p != end);
 }
 
@@ -3592,16 +3582,16 @@ void func_8414831C(u8 arg0) {
     // BattleUi_UpdateElementColor, then set bits 0 and 1 of byte 8.
     offset = 0;
     do {
-        func_84146B0C(&D_84186188[offset], 0);
-        BattleUi_UpdateElementColor(&D_84186188[offset], 0);
+        func_84146B0C(&((u8 *)D_84186188)[offset], 0);
+        BattleUi_UpdateElementColor(&((u8 *)D_84186188)[offset], 0);
         offset += 0x28;
-        D_84186188[offset - 0x20] |= 1;
-        D_84186188[offset - 0x20] |= 2;
+        ((u8 *)D_84186188)[offset - 0x20] |= 1;
+        ((u8 *)D_84186188)[offset - 0x20] |= 2;
     } while (offset != 52 * 0x28); // D_841869A8 ends the array
     if (arg0 != 0 && func_800061EC() == 0) {
         D_8419D7A0 = func_80049148(2, -1, func_8004C874(22, 0)) + 80;
-        D_84186188[0x788] &= ~1;
-        D_84186188[0x788] &= ~2;
+        ((u8 *)D_84186188)[0x788] &= ~1;
+        ((u8 *)D_84186188)[0x788] &= ~2;
     }
 }
 

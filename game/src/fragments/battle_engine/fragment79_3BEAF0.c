@@ -96,7 +96,7 @@ extern u8 func_84154B24(void);
 extern u8 *func_84154B64(u8 arg0);
 
 
-void func_8414F4A0(s32 arg0, s32 arg1) {
+void func_8414F4A0(u8 *arg0, s32 arg1) { // PORT: arg0 is a pointer (was s32)
     s32 pad[2]; // FAKE: stack-frame padding only; without it the diff score rises to 50
     s32 sp34;
     s32 temp_s4;
@@ -220,12 +220,12 @@ void func_8414F748(void *arg0) {
 }
 /* mkdraft:func_8414F748 end */
 
-extern void func_8414F4A0(s32, s32);
-void func_8414F894(s32 arg0) {
+extern void func_8414F4A0(u8 *, s32);
+void func_8414F894(u8 *arg0) {
     func_8414F4A0(arg0, 83);
 }
 
-void func_8414F8B4(s32 arg0) {
+void func_8414F8B4(u8 *arg0) {
     u8 temp_v0;
     u8 temp_t7;
 
@@ -408,10 +408,10 @@ void func_8414FB24(u8 *arg0) {
             func_8414FA3C(arg0);
             break;
         case 114:
-            func_8414F894((s32)arg0);
+            func_8414F894((u8 *)arg0);
             break;
         case 116:
-            func_8414F8B4((s32)arg0);
+            func_8414F8B4((u8 *)arg0);
             break;
         case 120:
             func_8414F93C(arg0);

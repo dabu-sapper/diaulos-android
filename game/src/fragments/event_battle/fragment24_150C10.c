@@ -1270,7 +1270,7 @@ void func_82B038BC(void *arg0) {
 
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_8004B35C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4);// PORT: as defined in game/src/4AC10.c
-void func_82B03934(s32 arg0, s32 arg1) { s32 temp = func_8004C990(0x156, 0); func_8004B35C(arg0, arg1, 0x78, 0x20, temp); }
+void func_82B03934(s32 arg0, s32 arg1) { void *temp = func_8004C990(0x156, 0); /* PORT: a texture pointer (was s32) */ func_8004B35C(arg0, arg1, 0x78, 0x20, temp); }
 
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);

@@ -458,17 +458,17 @@ void func_84125650(u8 *arg0, u8 arg1) {
 
     i = 0;
     do {
-        func_84125508((u8 *)((u32)arg0 + (i << 1) + 0x3C), *(u16 *)((u32)arg0 + (i << 1) + 0x32), *(u8 *)((u32)arg0 + i + 0x1E));
+        func_84125508(arg0 + (i << 1) + 0x3C, *(u16 *)(arg0 + (i << 1) + 0x32), *(u8 *)(arg0 + i + 0x1E)); // PORT: no (u32) pointer casts
         i = (i + 1) & 0xFF;
     } while (i < 5);
-    flags = *(u16 *)((u8 *)&arg1 - 1);
+    flags = arg1; // PORT: was *(u16 *)((u8 *)&arg1 - 1), the zero byte above arg1 on the N64 stack
     if (!arg0) {
     }
     if (flags & 0x40) {
-        *(u16 *)((u32)arg0 + 0x40) >>= 2;
+        *(u16 *)((u8 *)arg0 + 0x40) >>= 2; // PORT: no (u32) math
     }
     if (flags & 0x10) {
-        *(u16 *)((u32)arg0 + 0x3C) >>= 1;
+        *(u16 *)((u8 *)arg0 + 0x3C) >>= 1; // PORT: no (u32) math
     }
 }
 
@@ -3333,8 +3333,7 @@ void func_8412D6C0(void) {
     }
     slot = (u8)(slot - 1);
     func_84136678(D_841951BC, -1);
-    raw_slot = (s32)func_80062CE0(D_84195208[D_841951BD][slot + 5]);
-    func_8004C54C(0x1E, raw_slot);
+    func_8004C54C(0x1E, func_80062CE0(D_84195208[D_841951BD][slot + 5])); // PORT: the move name pointer went through the s32 local
     amount = (func_84125080() & 3) + 2;
     if ((D_84195208[D_841951BD][slot + 9] & 0x3F) < amount) {
         D_84195208[D_841951BD][slot + 9] &= 0x3F;

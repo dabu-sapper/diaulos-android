@@ -4,6 +4,8 @@
 #include "global.h"
 #include "color_adjustment.h"
 #include "geo_camera.h" // PORT: the geo camera / graph node types
+#include "port_endian.h"
+#include <string.h>
 
 struct SceneLoadContext;
 
@@ -110,39 +112,13 @@ extern ActivePokemon *D_8419019C;    // the shown move's target
 extern ActivePokemonCallback D_84183D50;      // a step that does nothing (a finished step is set to it)
 extern ActivePokemonCallbackSet D_84183D54[36];
 
-typedef struct Func8410056CParticleS8 {
-    u8 pad[0x98];
-    s8 active;
-    u8 tail[3];
-} Func8410056CParticleS8;
-
-typedef struct {
-    u8 pad_00[1];
-    u8 mode;
-    u8 divisor;
-    u8 count;
-    s16 *values;
-} Func84100688Table;
-
-typedef struct {
-    Func84100688Table *table;
-    u8 *frames;
-} Anim84100B3C;
-
-typedef struct unk_func_841027B4 {
-    /* 0x00 */ u8 unk_00[0x18];
-    /* 0x18 */ f32 unk_18;
-    /* 0x1C */ f32 unk_1C;
-    /* 0x20 */ Vec3f unk_20;
-    /* 0x2C */ Vec3f unk_2C;
-    /* 0x38 */ Vec3f unk_38;
-    /* 0x44 */ Vec3f unk_44;
-    /* 0x50 */ Vec3f unk_50;
-} unk_func_841027B4;
-
-typedef struct unk_D_84190074 {
-    /* 0x0000 */ MtxF unk_0000[0x16D];
-} unk_D_84190074;
+// PORT: the battle effect system. The effect scripts (D_84182154, read by func_84108654) are raw N64 words; their
+// commands point at descriptor trees, which the port lifts as the types below (PORT_LIFT_AS: the lifter converts each
+// tree once, byte order swapped and links widened to host pointers). A script command turns a descriptor into a spawn
+// entry (BattleEffectSpawn, pool D_84190150), which emits particles (BattleParticle, pool D_8418C950). The descriptor
+// kinds by spawn kind: 0, 1 and 7 BattleEffectEmitter; 2, 4 and 8 BattleEffectColorCue; 5 BattleEffectTint; 6
+// BattleEffectLayerCue. No Stadium 1 counterpart (its particles are a different system), so the names are the port's,
+// from what the code does with each field. N64 offsets are given for every field.
 
 typedef struct {
     u16 x;
@@ -155,6 +131,215 @@ typedef struct {
     u16 y;
     u16 width;
 } RectJitterRange;
+
+// A keyframe table (func_84100688): which key interval a frame falls in.
+typedef struct {
+    /* 0x00 */ u8 pad_00[1]; // 0: step through the samples; 1: interpolate (func_84100710)
+    /* 0x01 */ u8 mode;      // 0: the frame wraps at divisor (func_84100688)
+    /* 0x02 */ u8 divisor;   // frames in the cycle
+    /* 0x03 */ u8 count;     // keyframes
+    /* 0x04 */ s16 *values;  // keyframe times
+    /* 0x08 */ s16 unk_08;   // the size scale's random range, for a size track's table (func_84106AC4)
+    /* 0x0A */ s16 unk_0A;   // the size scale's base
+} Func84100688Table; // N64 size 0xC (the last two fields are read only through size tracks)
+
+// A keyframed s16 value: the table and one sample per keyframe (func_84101084, func_84101C00, func_8410119C).
+typedef struct BattleEffectTrack {
+    /* 0x00 */ Func84100688Table *table;
+    /* 0x04 */ s16 *values;
+    /* 0x08 */ s16 unk_08; // random range (func_84106AC4, the speed ramp's track)
+    /* 0x0A */ s16 unk_0A; // base
+} BattleEffectTrack; // N64 size 0xC
+
+// A keyframed colour: RGBA samples, four bytes per keyframe (func_84100710 / func_84100874 / func_841009D8).
+typedef struct {
+    /* 0x00 */ Func84100688Table *table;
+    /* 0x04 */ u8 *frames;
+} Anim84100B3C; // N64 size 0x8
+typedef struct BattleEffectColorTrack {
+    /* 0x00 */ Func84100688Table *table;
+    /* 0x04 */ u8 *prim; // RGBA per keyframe
+    /* 0x08 */ u8 *env;  // RGBA per keyframe
+} BattleEffectColorTrack; // N64 size 0xC
+
+// Emitter, + 0x0C: the particle's model scale, rotation, offset and alpha, each picked per particle by a selector
+// nibble of `selectors` (func_8410679C, func_84106540).
+typedef struct BattleEffectShapeSet {
+    /* 0x00 */ u16 selectors;
+    /* 0x04 */ s16 (*scales)[4]; // {size x1000, end size, step, start frame} (func_84101D54)
+    /* 0x08 */ Vec3s *rotations;
+    /* 0x0C */ Vec3s *offsets;
+    /* 0x10 */ s16 *alphas;
+} BattleEffectShapeSet; // N64 size 0x14
+
+typedef struct BattleEffectCount {
+    /* 0x00 */ s16 mode; // 1: value * index + 1, 2: index % value + 1, 3: random, else value (func_84106AC4)
+    /* 0x02 */ s16 value;
+} BattleEffectCount; // N64 size 0x4
+typedef struct BattleEffectJitter {
+    /* 0x00 */ s16 mode;
+    /* 0x02 */ RectJitterRange range;
+} BattleEffectJitter; // N64 size 0x8
+typedef struct BattleEffectEuler {
+    /* 0x00 */ s16 mode;
+    /* 0x02 */ ParticleEulerRange range;
+} BattleEffectEuler; // N64 size 0x8
+typedef struct BattleEffectPlacement {
+    /* 0x00 */ s32 unk_00; // not read
+    /* 0x04 */ BattleEffectJitter *jitter; // added to the rotation (func_841063D8)
+    /* 0x08 */ BattleEffectEuler *euler;   // a start offset along random angles (func_84105FC8)
+} BattleEffectPlacement; // N64 size 0xC
+// A speed that ramps toward a target (func_8410119C): all values in hundredths.
+typedef struct BattleEffectRamp {
+    /* 0x00 */ s16 unk_00; // 0: set at frame unk_02
+    /* 0x02 */ s16 unk_02; // start frame
+    /* 0x04 */ s16 unk_04; // base
+    /* 0x06 */ s16 unk_06; // target
+    /* 0x08 */ s16 unk_08; // step toward the target
+    /* 0x0A */ s16 unk_0A; // random range added to the base
+} BattleEffectRamp; // N64 size 0xC
+typedef struct BattleEffectSpeed {
+    /* 0x00 */ s16 direction; // func_841013F4's direction
+    /* 0x04 */ BattleEffectRamp *ramp;
+    /* 0x08 */ BattleEffectTrack *track;
+} BattleEffectSpeed; // N64 size 0xC
+typedef struct BattleEffectRise {
+    /* 0x00 */ u8 unk_00; // start frame
+    /* 0x01 */ s8 unk_01; // change per frame (0: set at the start frame)
+    /* 0x02 */ u8 unk_02; // random range of the height percentage (particle 0x97)
+    /* 0x03 */ u8 unk_03; // base of the height percentage
+    /* 0x04 */ s16 unk_04; // limit
+} BattleEffectRise; // N64 size 0x6
+typedef struct BattleEffectFall {
+    /* 0x00 */ s16 unk_00; // start frame
+    /* 0x02 */ s16 unk_02; // fall per frame, hundredths
+} BattleEffectFall; // N64 size 0x4
+typedef struct BattleEffectDynamics {
+    /* 0x00 */ BattleEffectSpeed *speed;
+    /* 0x04 */ BattleEffectRise *rise;
+    /* 0x08 */ BattleEffectFall *fall;
+} BattleEffectDynamics; // N64 size 0xC
+// One rotation axis (func_84101888).
+typedef struct BattleEffectSpin {
+    /* 0x00 */ u16 flags;
+    /* 0x02 */ s16 value;   // start frame
+    /* 0x04 */ s16 minimum; // end frame (0: none)
+    /* 0x06 */ s16 maximum; // target angle
+    /* 0x08 */ s16 step;    // random range of the step
+    /* 0x0A */ s16 offset;  // step
+} BattleEffectSpin; // N64 size 0xC
+// One offset axis (func_84101A08, func_841065E0).
+typedef struct BattleEffectDrift {
+    /* 0x00 */ s16 unk_00; // 1: the random part is drawn for the first particle only
+    /* 0x02 */ s16 unk_02; // start frame
+    /* 0x04 */ s16 unk_04; // end frame (0: none)
+    /* 0x06 */ s16 unk_06; // start offset
+    /* 0x08 */ s16 unk_08; // target
+    /* 0x0A */ s16 unk_0A; // step
+    /* 0x0C */ u16 unk_0C; // random range of the start offset
+} BattleEffectDrift; // N64 size 0xE
+typedef struct BattleEffectMotion {
+    /* 0x00 */ BattleEffectDynamics *dynamics;
+    /* 0x04 */ BattleEffectSpin *(*spin)[3];
+    /* 0x08 */ BattleEffectDrift *(*drift)[3];
+    /* 0x0C */ BattleEffectTrack *velocity;
+} BattleEffectMotion; // N64 size 0x10
+typedef struct BattleEffectAnchor {
+    /* 0x00 */ s16 kind; // 0: GeoRender_FindAnchorPosition into D_8418C958[index]; 1: read D_8418C958[index]
+    /* 0x02 */ s16 index;
+} BattleEffectAnchor; // N64 size 0x4
+// Emitter, + 0x10.
+typedef struct BattleEffectSpawnSet {
+    /* 0x00 */ BattleEffectCount *count;
+    /* 0x04 */ BattleEffectPlacement *placement;
+    /* 0x08 */ BattleEffectTrack **size; // points at the size track's pointer (func_84101C00, func_84106AC4)
+    /* 0x0C */ BattleEffectMotion *motion;
+    /* 0x10 */ BattleEffectAnchor *anchor;
+} BattleEffectSpawnSet; // N64 size 0x14
+typedef struct BattleEffectFadeIn {
+    /* 0x00 */ u8 target;
+    /* 0x01 */ u8 step;
+    /* 0x02 */ s16 frame;
+} BattleEffectFadeIn; // N64 size 0x4
+typedef struct BattleEffectFade {
+    /* 0x00 */ u8 *fadeOut; // {start alpha, target, step, frame}; func_84106F34 copies it to particle 0x87
+    /* 0x04 */ BattleEffectFadeIn *fadeIn;
+} BattleEffectFade; // N64 size 0x8
+// Emitter, + 0x14.
+typedef struct BattleEffectLook {
+    /* 0x00 */ s16 modelId; // D_8418CA20 index (0: no model)
+    /* 0x02 */ s16 animId;  // D_8418CA20 index of a transform animation
+    /* 0x04 */ s16 endFrame;
+    /* 0x06 */ s16 rayDistance; // BattleAnim_GetPointAlongCameraRay
+    /* 0x08 */ BattleEffectColorTrack *colors;
+    /* 0x0C */ BattleEffectFade *fade;
+} BattleEffectLook; // N64 size 0x10
+// Spawn kinds 0, 1 and 7: a burst of particles.
+typedef struct BattleEffectEmitter {
+    /* 0x00 */ u8 delay;  // frames before the first burst (spawn entry 0x04)
+    /* 0x01 */ u8 period; // frames between bursts (0x05)
+    /* 0x02 */ u8 repeat; // bursts (0x07)
+    /* 0x03 */ u8 count;  // particles per burst
+    /* 0x04 */ u32 flags;
+    /* 0x08 */ u32 flags2;
+    /* 0x0C */ BattleEffectShapeSet *shape;
+    /* 0x10 */ BattleEffectSpawnSet *spawn;
+    /* 0x14 */ BattleEffectLook *look;
+} BattleEffectEmitter; // N64 size 0x18
+// Spawn kinds 2, 4 and 8: one colour sequence (func_84100B3C).
+typedef struct BattleEffectColorCue {
+    /* 0x00 */ u32 delay;
+    /* 0x04 */ Anim84100B3C *colors;
+} BattleEffectColorCue; // N64 size 0x8
+// Spawn kind 5: the effect owner's tint (func_84100C68).
+typedef struct BattleEffectTint {
+    /* 0x00 */ u16 delay;
+    /* 0x02 */ u16 endFrame;
+    /* 0x04 */ BattleEffectColorTrack *colors;
+} BattleEffectTint; // N64 size 0x8
+// Spawn kind 6: three colour layers (func_84100DE4).
+typedef struct BattleEffectLayerCue {
+    /* 0x00 */ u16 delay;
+    /* 0x02 */ u16 endFrame;
+    /* 0x04 */ Anim84100B3C *layers[3];
+} BattleEffectLayerCue; // N64 size 0x10
+PORT_LIFT_TYPE(BattleEffectEmitter);
+PORT_LIFT_TYPE(BattleEffectColorCue);
+PORT_LIFT_TYPE(BattleEffectTint);
+PORT_LIFT_TYPE(BattleEffectLayerCue);
+
+// PORT: the look of a particle's emitter, NULL for the other spawn kinds: their descriptors are shorter, and the N64
+// read whatever followed them (fragment79_377F80.c's model-id checks).
+static inline BattleEffectLook *Port_ParticleLook(BattleParticle *p) {
+    if (p->descriptor == NULL || !(p->mode == 0 || p->mode == 1 || p->mode == 7)) {
+        return NULL;
+    }
+    return ((BattleEffectEmitter *)p->descriptor)->look;
+}
+
+// A pending spawn (func_84105DD0; 64 in D_84190150), ticked by func_84107B68.
+typedef struct BattleEffectSpawn {
+    /* 0x00 */ void *source; // the descriptor (see above)
+    /* 0x04 */ u8 delay;
+    /* 0x05 */ u8 period;
+    /* 0x06 */ s8 done;   // bursts so far
+    /* 0x07 */ s8 repeat; // bursts (0: endless)
+    /* 0x08 */ u8 flags;  // 1: in use
+    /* 0x09 */ u8 kind;
+    /* 0x0A */ s16 moveId;
+} BattleEffectSpawn; // N64 size 0xC
+extern BattleEffectSpawn *D_84190150;
+extern BattleEffectSpawn *D_84190174; // the spawn the script command being run made
+
+// BattleParticle (a particle, 300 in D_8418C950) is in structs.h: fragment26 draws them too.
+extern BattleParticle *D_8418C950;
+extern s32 D_8418C954;
+extern u8 *D_84190170; // PORT: the script command being run, in the raw script (was s32)
+
+typedef struct unk_D_84190074 {
+    /* 0x0000 */ MtxF unk_0000[0x16D];
+} unk_D_84190074;
+
 
 typedef struct { void (*callback)(void); s32 size; } ScriptCommand;
 
@@ -173,17 +358,6 @@ typedef struct unk_D_84190218 {
     /* 0x0A */ u8 b;
 } unk_D_84190218;
 
-typedef struct unk_D_841844D0 {
-    s16 unk0;
-    s16 unk2;
-    f32 unk4;
-    s16 unk8;
-    s16 unkA;
-    f32 unkC;
-    f32 unk10;
-    f32 unk14;
-    f32 unk18;
-} unk_D_841844D0;
 
 // One of a camera controller's seven per-frame steps: update(camera, context), context being the side's actor
 typedef void (*BattleCameraStep)(S1_unk_D_86002F34_00C *camera, ActivePokemon *context);
@@ -239,6 +413,75 @@ typedef struct BattleCameraController {
 extern BattleCameraController *D_841911E0; // 1P's
 extern BattleCameraController *D_841911E4; // 2P's
 extern BattleCameraController *D_841911E8; // the one being updated
+
+// The battle HUD panels: 52 records of 0x28 bytes at D_84186188, walked by func_84145BA0's draw passes (each
+// pass draws the records whose kind it handles). PORT: typed so the lifter converts them to host byte order
+// (they were raw big-endian bytes read as s16 / s32 fields at N64 offsets). No pointers: host offsets are N64 ones.
+typedef struct BattlePanel {
+    /* 0x00 */ u8 kind;
+    /* 0x01 */ u8 unk_01;
+    /* 0x02 */ u8 unk_02;
+    /* 0x03 */ u8 unk_03;
+    /* 0x04 */ s32 value;
+    /* 0x08 */ u8 flags; // bit 0: hidden
+    /* 0x09 */ u8 unk_09;
+    /* 0x0A */ s16 x;
+    /* 0x0C */ s16 y;
+    /* 0x0E */ s16 width;
+    /* 0x10 */ s16 height;
+    /* 0x12 */ s16 unk_12;
+    /* 0x14 */ s16 unk_14;
+    /* 0x16 */ s16 unk_16;
+    /* 0x18 */ s16 unk_18;
+    /* 0x1A */ s16 unk_1A;
+    /* 0x1C */ s16 unk_1C;
+    /* 0x1E */ s16 unk_1E;
+    /* 0x20 */ s16 unk_20;
+    /* 0x22 */ u8 r;
+    /* 0x23 */ u8 g;
+    /* 0x24 */ u8 b;
+    /* 0x25 */ u8 a;
+    /* 0x26 */ u8 unk_26[2];
+} BattlePanel; // N64 size 0x28
+extern BattlePanel D_84186188[52];
+
+// The battle camera presets: 0x1C-byte records at D_8418455C, picked by index (40 records; 37 and 38 are the
+// wide 80-degree shots, record 39 the species preset BattleAnim_LoadSpeciesCameraPreset DMAs from ROM).
+// PORT: ROM-format data, kept big-endian (record 39 arrives by raw DMA); read a record with Port_CameraPreset
+// (the decomp read the fields at their N64 offsets).
+typedef struct BattleCameraPreset {
+    /* 0x00 */ s16 pitch;
+    /* 0x02 */ s16 yaw;
+    /* 0x04 */ f32 distance; // scales the species' camera distance
+    /* 0x08 */ s16 orbitPitch; // controller unk_3C (func_8410B884)
+    /* 0x0A */ s16 orbitYaw; // controller unk_3E
+    /* 0x0C */ f32 orbitDistance; // controller unk_40
+    /* 0x10 */ f32 fovy;
+    /* 0x14 */ f32 unk_14; // controller unk_4C
+    /* 0x18 */ f32 unk_18; // controller unk_48
+} BattleCameraPreset; // N64 size 0x1C (was unk_D_841844D0; the table starts 5 records earlier, at D_841844D0)
+extern u8 D_8418455C[];
+static inline BattleCameraPreset Port_CameraPreset(s32 index) {
+    const u8 *p = D_8418455C + index * 0x1C;
+    BattleCameraPreset preset;
+    u32 w;
+    preset.pitch = (s16)Port_ReadBE16(p + 0x00);
+    preset.yaw = (s16)Port_ReadBE16(p + 0x02);
+    w = Port_ReadBE32(p + 0x04); memcpy(&preset.distance, &w, 4);
+    preset.orbitPitch = (s16)Port_ReadBE16(p + 0x08);
+    preset.orbitYaw = (s16)Port_ReadBE16(p + 0x0A);
+    w = Port_ReadBE32(p + 0x0C); memcpy(&preset.orbitDistance, &w, 4);
+    w = Port_ReadBE32(p + 0x10); memcpy(&preset.fovy, &w, 4);
+    w = Port_ReadBE32(p + 0x14); memcpy(&preset.unk_14, &w, 4);
+    w = Port_ReadBE32(p + 0x18); memcpy(&preset.unk_18, &w, 4);
+    return preset;
+}
+// The scripted camera shots at D_84185258: 0xE-byte records of s16 at.xyz, eye.xyz, fovy (BE ROM data).
+// PORT: read with Port_CameraShot (the decomp read D_84185258 / D_84185264 at N64 offsets).
+static inline s16 Port_CameraShot(s32 index, s32 field) {
+    extern u8 D_84185258;
+    return (s16)Port_ReadBE16(&D_84185258 + index * 0xE + field * 2);
+}
 extern BattleCameraStep D_84184148;        // a step that does nothing (a finished step is set to it)
 extern BattleCameraStepSet D_8418414C[32];
 
@@ -390,12 +633,12 @@ typedef struct {
 
 typedef struct { u32 mask; u32 other; u8 count; u8 entries[13][4]; } BattleTextRecord;
 
-struct Change { s16 kindValue; u16 value, maximum, status, dvs, timer; f32 delta; u8 *name; u8 species, level, kind, pad; };
+struct Change { s16 kindValue; u16 value, maximum, status, dvs, timer; f32 delta; u32 name /* PORT: a Port_PtrToHandle handle, as BattleSnapshotSideChange (was u8 *, which moved the later fields) */; u8 species, level, kind, pad; };
 
     struct Snapshot { u8 prefix[44]; struct Change changes[2]; };
 
 struct BattleSnapshotDisplayState {
-    u32 name;
+    u32 name; // PORT: a Port_PtrToHandle handle of the nickname (the N64 kept the pointer)
     f32 value;
     u16 maximum, status, dvs;
     u8 level, species;
@@ -406,7 +649,7 @@ struct BattleSnapshotSideChange {
     s16 start;
     u16 value, maximum, status, dvs, timer;
     f32 delta;
-    u32 name;
+    u32 name; // PORT: a Port_PtrToHandle handle (see BattleSnapshotDisplayState)
     u8 species, level, kind, pad;
 };
 
@@ -424,11 +667,25 @@ struct BattleSnapshotState {
     u8 remainder[536];
 };
 
+// Per-side command selection state, D_84195248[2]. N64 size 0x18; the host copy is wider because of
+// the two input pointers, so never index it with the N64 24-byte stride.
 struct unk_D_84195248 {
-    u8 *inputs[2];
-    u8 unk08, selected, input0, input1, active, phase, kind, unk0F;
-    u8 unk10[8];
-};
+    /* 0x00 */ u8 *inputs[2];  // controller records from D_800CE060
+    /* 0x08 */ u8 unk08;
+    /* 0x09 */ u8 selected;    // which of inputs[] drives the menu
+    /* 0x0A */ u8 input0;      // D_800CE060 index of inputs[0]
+    /* 0x0B */ u8 input1;
+    /* 0x0C */ u8 active;
+    /* 0x0D */ u8 phase;
+    /* 0x0E */ u8 kind;
+    /* 0x0F */ u8 delay;       // CPU think countdown (was unk0F)
+    /* 0x10 */ u8 unk10;
+    /* 0x11 */ u8 unk11;
+    /* 0x12 */ u8 cpuCommand;  // CPU pick: low nibble delay, high nibble command
+    /* 0x13 */ u8 cpuChoice;   // CPU pick: low nibble delay, high nibble move/party slot
+    /* 0x14 */ u8 unk14[4];
+}; // size = 0x18 on N64
+extern struct unk_D_84195248 D_84195248[2]; // PORT: D_84195251..56 are N64 aliases into it
 
 struct BattleSnapshotPartyMember {
     u8 bytes[88];
@@ -543,20 +800,40 @@ typedef struct Unk8414327C {
     /* 0x0C */ s16 unkC;
 } Unk8414327C;
 
-typedef struct {
-    u8 unk_00[2];
-    u8 effect;
-    u8 unk_03;
-    u8 unk_04[8];
-    s32 amount;
-    u8 unk_10[0x10];
-} Calc_841487A8;
+// PORT: Calc_841487A8 and F84148D54_Ctx were local views of Fragment79DamageContext (below).
 
-typedef struct { s64 unk0; u8 pad8[4]; s32 dmg; u8 pad10[4]; u8 *unk_14; } F84148D54_Ctx;
 
 typedef struct { u8 b[0xCC]; } F84148D54_Rec;
 
-typedef struct Fragment79DamageContext { u8 unk_00, unk_01; u8 effect, power, type, level; u8 unk_06, unk_07; u16 attack, defense; s32 damage; u8 *attacker, *defender; u8 *unk_18; u8 *unk_1C; } Fragment79DamageContext;
+// Damage-calculation record filled by func_84149D54 and finalized by func_84149D0C. N64 size 0x20;
+// the host copy is wider because of the four pointers, so never address it with N64 offsets.
+typedef struct Fragment79DamageContext {
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ u8 unk_01;   // move id
+    /* 0x02 */ u8 effect;
+    /* 0x03 */ u8 power;
+    /* 0x04 */ u8 type;
+    /* 0x05 */ u8 level;
+    /* 0x06 */ u8 unk_06;
+    /* 0x07 */ u8 unk_07;
+    /* 0x08 */ u16 attack;
+    /* 0x0A */ u16 defense;
+    /* 0x0C */ s32 damage;
+    /* 0x10 */ u8 *attacker;  // attacker side record + 8 (battle mon)
+    /* 0x14 */ u8 *defender;  // defender side record + 8
+    /* 0x18 */ u8 *unk_18;    // attacker side record (D_8419E780 entry)
+    /* 0x1C */ u8 *unk_1C;    // defender side record
+} Fragment79DamageContext; // size = 0x20 on N64
+
+// Accuracy record filled by func_8414A180 and finalized by func_8414A144 (N64 size 0xC).
+typedef struct Fragment79AccuracyContext {
+    /* 0x00 */ u8 move;
+    /* 0x01 */ u8 effect;
+    /* 0x02 */ u8 accuracy;
+    /* 0x03 */ u8 weather;
+    /* 0x04 */ u8 *attacker; // attacker side record + 8
+    /* 0x08 */ u8 *defender; // defender side record + 8
+} Fragment79AccuracyContext; // size = 0xC on N64
 
 typedef struct unk_D_841951F0_9D4 {
     u8 unk_00[0x40];
@@ -639,14 +916,7 @@ typedef struct {
     u32 scale_34[2];
 } Fragment79EffectView;
 
-typedef struct {
-    u8 unk_00[12];
-    s32 amount;
-    const u8 *mon;
-    const u8 *opponent;
-    const u8 *side_record;
-    const u8 *other_record;
-} Fragment79DamageCalculation;
+
 
 typedef struct unk_func_8414CB10 {
     /* 0x00 */ u8 *mon;
@@ -970,56 +1240,64 @@ typedef struct {
 } AuxiliaryEffect;
 
 /* Function prototypes */
-void func_84100044(u8 *arg0, s32 arg1);
-s32 func_84100054(u8 *arg0, s32 arg1);
-s32 func_84100074(u8 *arg0, s32 arg1);
-void func_84100094(u8 *arg0);
-s32 func_8410009C(u8 *arg0);
+void func_84100020(BattleParticle *arg0, s32 arg1);
+void func_84100030(BattleParticle *arg0, u32 arg1);
+void func_84100044(BattleParticle *arg0, s32 arg1);
+s32 func_84100054(BattleParticle *arg0, s32 arg1);
+s32 func_84100074(BattleParticle *arg0, s32 arg1);
+void func_84100094(BattleParticle *arg0);
+s32 func_8410009C(BattleParticle *arg0);
 void func_84100134(void);
-void func_84100174(u8 *arg0);
-u8 * func_84100260(void);
-u8 * func_84100328(void);
-void func_84100348(u8 *arg0);
-void func_84100350(u8 *arg0);
+void func_84100174(BattleParticle *arg0);
+BattleParticle *func_84100260(void);
+BattleParticle *func_84100328(void);
+void func_84100348(BattleParticle *arg0);
+void func_84100350(BattleParticle *arg0);
 void func_841003AC(s32 arg0);
 s32 Particle_CountActive(void);
 s16 func_84100688(Func84100688Table *arg0, u32 arg1);
-u8 * func_84100710(u8 *out, Func84100688Table **anim, s32 time);
-u8 * func_84100874(u8 *out, Func84100688Table **anim, s32 time);
-u8 * func_841009D8(u8 *out, Func84100688Table **anim, s32 time);
-void func_84100B3C(u8 *arg0);
-void func_84100C68(u8 *arg0);
-void func_84100DE4(u8 *arg0);
-void func_84101084(Func84100688Table **arg0, u8 *arg1);
-void func_8410119C(u8 *arg0, u8 *arg1);
-void func_841013F4(u8 *arg0, s16 arg1);
+u8 *func_84100710(u8 *out, BattleEffectColorTrack *anim, s32 time);
+u8 *func_84100874(u8 *out, BattleEffectColorTrack *anim, s32 time);
+u8 *func_841009D8(u8 *out, BattleEffectColorTrack *anim, s32 time);
+void func_84100B3C(BattleParticle *arg0);
+void func_84100C68(BattleParticle *arg0);
+void func_84100DE4(BattleParticle *arg0);
+void func_84101084(BattleEffectTrack *arg0, BattleParticle *arg1);
+void func_8410119C(BattleParticle *arg0, BattleEffectSpeed *arg1);
+void func_841013F4(BattleParticle *arg0, s16 arg1);
 void func_84101888(s16 *arg0, void *arg1, u8 arg2, s16 *arg3);
-void func_84101A08(f32 *arg0, u8 *arg1, u8 arg2);
-void func_84101AF4(u8 *arg0, u8 *arg1);
-void func_84101C00(u8 *arg0, Func84100688Table **arg1, u8 *arg2);
-void func_84101D54(u8 *arg0);
-void func_841027B4(u8 *arg0);
-void func_8410291C(u8 *arg0);
+void func_84101A08(f32 *arg0, BattleEffectDrift *arg1, u8 arg2);
+void func_84101AF4(BattleParticle *arg0, BattleEffectEmitter *arg1);
+void func_84101C00(BattleParticle *arg0, BattleEffectTrack *arg1, BattleEffectEmitter *arg2);
+void func_84101D54(BattleParticle *arg0);
+void func_84102750(S1_unk_D_86002F58_004_000 *arg0, BattleEffectEmitter *arg1);
+void func_841027B4(BattleParticle *arg0);
+void func_8410291C(BattleParticle *arg0);
 void func_841029DC(void);
-void func_84102B3C(u8 *record, void *matrix, s32 type);
-Gfx * func_84102D38(Gfx *arg0, Gfx **arg1);
+void func_84102B3C(BattleParticle *record, void *matrix, s32 type);
+Gfx *func_84102D38(Gfx *arg0, BattleParticle *arg1);
+void func_84102E84(u16 arg0, BattleParticle *arg1);
+void func_841031F4(BattleParticle *record, BattleEffectEmitter *arg1, void *matrix);
+void func_841032F0(BattleParticle *record, void *matrix);
 void BattleAnim_RegisterAssetTable(S1_arg1_func_80019420* arg0);
 void func_8410358C(void);
 void func_841036E8(SceneBackgroundRequest *arg0, s16 arg1);
 void func_841037A0(MtxF* arg0);
 void func_841046E0(u8 *arg0);
 void func_8410474C(void);
-s32 func_841047A4(u8 *arg0);
+BattleParticle *func_841047A4(S1_unk_D_86002F58_004_000 *arg0);
 u8 * func_841047AC(void);
-void func_8410488C(u8 *arg0);
+void func_8410488C(BattleParticle *arg0);
+void func_84104818(u8 *arg0);
 void BattleAnim_SetModelAnimFrame(u8 *arg0, s16 arg1);
 void BattleAnim_BindModelAnim(u8 *arg0, s16 arg1);
 void BattleAnim_BindModelAnimReversed(u8 *arg0, s16 arg1);
 void func_841049B4(u8* arg0);
 s32 BattleAnim_IsModelAnimComplete(u8 *arg0);
-void func_84104A00(u8 *arg0);
-u8 * func_84104F54(u8 *arg0);
-s32 func_84104FB0(u8 *arg0);
+void func_84104A00(BattleParticle *arg0);
+S1_unk_D_86002F58_004_000 *func_84104D28(BattleEffectSpawn *arg0, BattleParticle *arg1, s32 arg2);
+S1_unk_D_86002F58_004_000 *func_84104F54(BattleParticle *arg0);
+intptr_t func_84104FB0(u8 *arg0);
 void func_841050E4(s32 arg0, u8 *arg1);
 void func_84105120(void);
 void func_841052AC(void);
@@ -1049,23 +1327,28 @@ void func_84105CE8(void);
 void func_84105CF0(void);
 void func_84105CF8(u8 *arg0);
 void func_84105D00(void);
-u8 * func_84105D40(void);
+BattleEffectSpawn *func_84105D40(void);
+BattleEffectSpawn *func_84105DD0(void);
+void func_84105E20(BattleEffectSpawn *arg0);
+void func_84105E3C(void);
 s16 func_84105E9C(s16 sign, u16 range);
 void func_84105F10(Vec3f *pos, Vec3f velocity, f32 scale);
-void func_84105FC8(f32 *arg0, s16 arg1, ParticleEulerRange range, u8 *arg4);
+void func_84105FC8(f32 *arg0, s16 arg1, ParticleEulerRange range, BattleParticle *arg4);
 void func_841063D8(s16 *rect, s16 mode, RectJitterRange range, s16 keep);
-s16 func_84106540(void *arg0, void *arg1, u16 arg2, unsigned long arg3);
-void func_841065E0(void *arg0, void *arg1, void *arg2, s16 arg3, f32 arg4);
-void func_8410668C(u8 *arg0);
-void func_84106AC4(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3);
-void func_84106F34(u8 *arg0, u8 *arg1);
-void func_84107170(u8 *arg0, u8 *arg1);
-void func_841076B8(u8 *root);
-s32 func_841077E8(u8 *arg0);
-s32 func_84107838(u8 *arg0);
-s32 func_841078B8(u8 *arg0);
-s32 func_84107948(u8 *arg0);
-s32 func_84107998(u8 *arg0);
+s16 func_84106540(BattleEffectSpawn *arg0, BattleEffectEmitter *arg1, u16 arg2, unsigned long arg3);
+void func_841065E0(f32 *arg0, BattleEffectDrift *arg1, s16 *arg2, s16 arg3, f32 arg4);
+void func_8410668C(BattleParticle *arg0);
+void func_8410679C(BattleParticle *arg0, BattleEffectSpawn *arg1, u32 arg2, f32 arg3);
+void func_84106AC4(BattleParticle *arg0, BattleEffectEmitter *arg1, s32 arg2, f32 arg3);
+void func_84106F34(BattleParticle *arg0, BattleEffectEmitter *arg1);
+void func_84107170(BattleEffectSpawn *arg0, BattleParticle *arg1);
+void func_841072BC(BattleEffectSpawn *root, s32 mode, s32 updateFlag);
+void func_841076B8(BattleEffectSpawn *root);
+s32 func_841077E8(BattleEffectSpawn *arg0);
+s32 func_84107838(BattleEffectSpawn *arg0);
+s32 func_841078B8(BattleEffectSpawn *arg0);
+s32 func_84107948(BattleEffectSpawn *arg0);
+s32 func_84107998(BattleEffectSpawn *arg0);
 void func_84107B68(void);
 void func_84107CE0(void);
 void func_84107CEC(void);
@@ -1103,7 +1386,7 @@ f32 func_84109590(void);
 f32 func_841095DC(void);
 void func_84109630(ActivePokemon *arg0, Vec3f *pos);
 void func_84109780(void *position);
-s32 func_841097E4(s32 arg0);
+s32 func_841097E4(Vec3f *arg0);
 void func_84109A18(ActivePokemon *arg0, Vec3f *pos);
 void func_84109B9C(u8 *arg0);
 s32 func_84109BC0(s32 arg0, u8 *arg1);
@@ -1123,61 +1406,61 @@ void func_8410AFD4(void);
 void func_8410B08C(void);
 void func_8410B1CC(void);
 void func_8410B224(void);
-void func_8410B27C(u8 *arg0, u8 *arg1);
-void func_8410B2DC(u8 *arg0, u8 *arg1);
-BattleCameraController *func_8410B330(u8 *arg0);
-void func_8410B594(u8 *arg0);
-void func_8410B60C(S1_unk_D_86002F34_00C *arg0, void *arg1, BattleCameraController *arg2, u8 *arg3);
-void func_8410B704(S1_unk_D_86002F34_00C *arg0, void *arg1, BattleCameraController *arg2, u8 *arg3);
-void func_8410C304(u8 *arg0, ActivePokemon *arg1, s32 arg2);
-void func_8410C840(S1_unk_D_86002F34_00C *arg0, void *arg1, BattleCameraController *arg2, u8 *arg3);
+void func_8410B27C(S1_unk_D_86002F34_00C *arg0, S1_unk_D_86002F34_00C *arg1);
+void func_8410B2DC(S1_unk_D_86002F34_00C *arg0, S1_unk_D_86002F34_00C *arg1);
+BattleCameraController *func_8410B330(S1_unk_D_86002F34_00C *arg0);
+void func_8410B594(ActivePokemon *arg0);
+void func_8410B60C(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1, BattleCameraController *arg2, u8 *arg3);
+void func_8410B704(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1, BattleCameraController *arg2, u8 *arg3);
+void func_8410C304(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1, s32 arg2);
+void func_8410C840(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1, BattleCameraController *arg2, u8 *arg3);
 void func_8410CD3C(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1, s32 arg2);
-void BattleAnim_UpdateCameraHeightTarget(u8 *arg0, u8 *arg1);
+void BattleAnim_UpdateCameraHeightTarget(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 void BattleAnim_ModelDispatch_024(S1_unk_D_86002F34_00C *arg0, s32 arg1);
-void func_8410D174(S1_unk_D_86002F34_00C *arg0, void *arg1);
+void func_8410D174(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 void BattleAnim_AdjustCameraDistanceMild(BattleCameraController *arg0, f32 distance, s16 angle_x, s16 angle_y, u8 *origin, u8 *target);
 void BattleAnim_AdjustCameraDistanceLowerBands(BattleCameraController *arg0, f32 distance, s16 angle_x, s16 angle_y, u8 *origin, u8 *target);
 void BattleAnim_AdjustCameraDistanceStrong(BattleCameraController *arg0, f32 distance, s16 angle_x, s16 angle_y, u8 *origin, u8 *target);
 void BattleAnim_AdjustCameraDistance(BattleCameraController *arg0, f32 distance, s16 pitch, s16 angle, u8 *from, u8 *to);
 void func_8410E688(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
-void func_8410E7D0(u8 *arg0, ActivePokemon *arg1);
+void func_8410E7D0(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 void func_8410E8E4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 void BattleAnim_ModelDispatch_072(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
-void func_8410F0D0(S1_unk_D_86002F34_00C *arg0, u8 *arg1);
-void BattleAnim_ModelDispatch_127(S1_unk_D_86002F34_00C *arg0, u8 *arg1);
-void func_8410F3E8(S1_unk_D_86002F34_00C *arg0, void *arg1);
+void func_8410F0D0(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
+void BattleAnim_ModelDispatch_127(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
+void func_8410F3E8(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 void BattleAnim_ModelDispatch_148(S1_unk_D_86002F34_00C *arg0, s32 arg1);
 void BattleAnim_ModelDispatch_149(S1_unk_D_86002F34_00C *arg0, s32 arg1);
 void func_8410F78C(S1_unk_D_86002F34_00C *arg0, s32 arg1);
 void BattleAnim_ModelDispatch_156(S1_unk_D_86002F34_00C *arg0, s32 arg1);
-void BattleAnim_ModelDispatch_134(u8 *arg0, s32 arg1);
-void func_8410F92C(u8 *arg0, f32 arg1);
-void BattleAnim_ModelDispatch_162(u8 *arg0, s32 arg1);
-void BattleAnim_ModelDispatch_163(u8 *arg0, s32 arg1);
-void func_8410F9FC(u8 *arg0, ActivePokemon *arg1);
-void BattleAnim_ModelDispatch_170(u8 *arg0, ActivePokemon *arg1);
-void BattleAnim_ModelDispatch_204(S1_unk_D_86002F34_00C *arg0, s32 arg1);
-void BattleAnim_ModelDispatch_029(S1_unk_D_86002F34_00C *arg0, s32 arg1);
+void BattleAnim_ModelDispatch_134(S1_unk_D_86002F34_00C *arg0, s32 arg1);
+void func_8410F92C(S1_unk_D_86002F34_00C *arg0, f32 arg1);
+void BattleAnim_ModelDispatch_162(S1_unk_D_86002F34_00C *arg0, s32 arg1);
+void BattleAnim_ModelDispatch_163(S1_unk_D_86002F34_00C *arg0, s32 arg1);
+void func_8410F9FC(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
+void BattleAnim_ModelDispatch_170(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
+void BattleAnim_ModelDispatch_204(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
+void BattleAnim_ModelDispatch_029(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 void BattleAnim_ModelDispatch_030(S1_unk_D_86002F34_00C *arg0, s32 arg1);
-void BattleAnim_ModelDispatch_057(S1_unk_D_86002F34_00C *arg0, s32 arg1);
+void BattleAnim_ModelDispatch_057(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 void BattleAnim_ModelDispatch_058(S1_unk_D_86002F34_00C *arg0, s32 arg1);
-void BattleAnim_ModelDispatch_064(S1_unk_D_86002F34_00C *arg0, s32 arg1);
+void BattleAnim_ModelDispatch_064(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 void BattleAnim_ModelDispatch_065(S1_unk_D_86002F34_00C *arg0, s32 arg1);
-void func_84110118(S1_unk_D_86002F34_00C *arg0, s32 arg1);
-void BattleAnim_ModelDispatch_190(u8 *arg0, ActivePokemon *arg1);
-void BattleAnim_ModelDispatch_001(u8 *arg0, ActivePokemon *arg1);
-void BattleAnim_ModelDispatch_078(u8 *arg0, ActivePokemon *arg1);
-void BattleAnim_ModelDispatch_099(u8 *arg0, ActivePokemon *arg1);
-void BattleAnim_ModelDispatch_085(u8 *arg0, ActivePokemon *arg1);
-void BattleAnim_ModelDispatch_106(u8 *arg0, ActivePokemon *arg1);
-void BattleAnim_ModelDispatch_036(u8 *arg0, ActivePokemon *arg1);
-void BattleAnim_ModelDispatch_043(u8 *arg0, ActivePokemon *arg1);
-void BattleAnim_ModelDispatch_218(u8 *arg0, void *arg1);
-void func_84110718(u8 *arg0, ActivePokemon *arg1);
-void BattleAnim_ModelDispatch_079(S1_unk_D_86002F34_00C *arg0, void *arg1);
-void BattleAnim_ModelDispatch_191(S1_unk_D_86002F34_00C *arg0, void *arg1);
-void BattleAnim_ModelDispatch_184(S1_unk_D_86002F34_00C *arg0, void *arg1);
-void BattleAnim_ModelDispatch_093(u8 *arg0, void *arg1);
+void func_84110118(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
+void BattleAnim_ModelDispatch_190(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
+void BattleAnim_ModelDispatch_001(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
+void BattleAnim_ModelDispatch_078(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
+void BattleAnim_ModelDispatch_099(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
+void BattleAnim_ModelDispatch_085(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
+void BattleAnim_ModelDispatch_106(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
+void BattleAnim_ModelDispatch_036(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
+void BattleAnim_ModelDispatch_043(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
+void BattleAnim_ModelDispatch_218(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
+void func_84110718(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
+void BattleAnim_ModelDispatch_079(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
+void BattleAnim_ModelDispatch_191(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
+void BattleAnim_ModelDispatch_184(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
+void BattleAnim_ModelDispatch_093(u8 *arg0, ActivePokemon *arg1);
 void BattleAnim_ModelDispatch_113(u8 *arg0, u8 *arg1);
 void BattleAnim_ModelDispatch_141(u8 *arg0, ActivePokemon *arg1);
 void BattleAnim_UpdateCameraFromInput(u8 *arg0, u8 *arg1);
@@ -1191,8 +1474,8 @@ void BattleAnim_ModelDispatch_044(u8 *arg0, void *arg1);
 void BattleAnim_ModelDispatch_071(u8 *arg0, void *arg1);
 void func_8411123C(u8 *arg0, s32 arg1);
 void func_841113F8(ActivePokemon *arg0, s32 arg1);
-void BattleAnim_UpdateAudioProjections(u8 *arg0, u8 *arg1);
-void BattleAnim_RunCameraStageCallbacks(u8 *arg0, u8 *arg1);
+void BattleAnim_UpdateAudioProjections(S1_unk_D_86002F34_00C *arg0, S1_unk_D_86002F34_00C *arg1);
+void BattleAnim_RunCameraStageCallbacks(S1_unk_D_86002F34_00C *arg0, S1_unk_D_86002F34_00C *arg1);
 void BattleAnim_AllocateSideObjects(void);
 void func_84111BEC(ActivePokemon *arg0);
 void func_84111C1C(void);
@@ -1219,7 +1502,7 @@ void BattleAnim_LoadModelResource(ActivePokemon *arg0);
 void func_8411281C(ActivePokemon *arg0);
 void func_8411283C(ActivePokemon *arg0);
 void func_8411293C(ActivePokemon *arg0, S1_unk_D_86002F58_004_000 *arg1, s16 arg2);
-void func_841129E8(ActivePokemon *arg0, s16 arg1, s32 arg2);
+void func_841129E8(ActivePokemon *arg0, s16 arg1, void *arg2);
 void func_84112A40(ActivePokemon *arg0);
 void func_84112B44(ActivePokemon *arg0);
 void BattleAnim_LoadSpecialModel(ActivePokemon *arg0);
@@ -1398,7 +1681,7 @@ s32 func_8411F82C(s32 arg0);
 s32 func_8411F878(s32 arg0);
 s32 func_8411F8C4(s32 arg0);
 void func_8411F90C(s32 arg0, s32 arg1);
-void func_8411F94C(void *arg0, void *arg1);
+void func_8411F94C(s32 arg0, s32 arg1);
 void func_8411F9D8(s32 arg0, s32 arg1);
 void func_8411FB2C(s32 arg0, s32 arg1);
 void func_8411FB2C_padding(void);
@@ -1427,7 +1710,7 @@ f32 * func_841202D0(f32 *arg0, f32 *arg1);
 s16 * func_841202F0(s16 *arg0, s16 *arg1);
 void func_8412063C(ActivePokemon *arg0);
 void BattleAnim_InitActorFromActionFlags(ActivePokemon *arg0);
-void func_84120AC4(void *arg0, void *arg1);
+void func_84120AC4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 void func_84120E7C(ActivePokemon *arg0);
 void func_841210CC(ActivePokemon *arg0);
 void func_84121130(ActivePokemon *arg0);
@@ -1914,15 +2197,16 @@ u8 func_841493E8(void);
 void func_84149400(void);
 u8 func_84149424(void);
 void func_84149430(Fragment79DamageContext *arg0);
-void MoveDamage_ComputeBase_fragment79(void *arg0);
-void func_841496C0(u8 *arg0);
-void func_8414978C(u8 *arg0);
-void func_841497E8(void *arg0);
-void func_84149928(void *arg0);
-void func_84149A50(void *arg0);
-void func_84149AC8(void *arg0);
-void func_84149C70(void *arg0);
-void func_84149D0C(void *arg0);
+void MoveDamage_ComputeBase_fragment79(Fragment79DamageContext *arg0);
+void func_841496C0(Fragment79DamageContext *arg0);
+void func_8414978C(Fragment79DamageContext *arg0);
+void func_841497E8(Fragment79DamageContext *arg0);
+void func_84149928(Fragment79DamageContext *arg0);
+void func_84149A50(Fragment79DamageContext *arg0);
+void func_84149AC8(Fragment79DamageContext *arg0);
+void func_84149C70(Fragment79DamageContext *arg0);
+void func_84149D0C(Fragment79DamageContext *arg0);
+void func_84149D54(Fragment79DamageContext *arg0, u8 arg1, u8 arg2);
 u8 func_84149E58(u8 *arg0);
 s32 func_84149EC8(u8 *arg0);
 void func_84149EC8_padding(void);
@@ -1956,15 +2240,15 @@ void func_8414C4AC(void);
 s32 func_8414C7D4(u8 arg0);
 s32 func_8414C858(u8 *arg0);
 u8 * func_8414C98C(u8 *record);
-void func_8414CA00(s32 arg0, u8 arg1, u8 arg2);
+void func_8414CA00(u8 *arg0, u8 arg1, u8 arg2);
 void BattleEffects_PlanCalculatedRecovery(void *state, u8 side, u8 move);
 void func_8414CB10(void *arg0, u8 arg1, u8 arg2);
 void func_8414CB74(u8 *arg0, u8 arg1, u8 arg2);
 void func_8414CD18(void *state, u8 side, u8 move);
 void func_8414CDB8(u8 *arg0, u8 arg1, u8 arg2);
 void BattleEffects_PlanSharedHP(void *state, u8 side);
-void func_8414CEE0(s32 arg0, u8 arg1, u8 arg2);
-void func_8414CF74(s32 arg0, u8 arg1, u8 arg2);
+void func_8414CEE0(u8 *arg0, u8 arg1, u8 arg2);
+void func_8414CF74(u8 *arg0, u8 arg1, u8 arg2);
 void func_8414D008(void *state, u8 side, u8 move);
 s32 func_8414D680(u8 arg0, u8 arg1);
 void BattleEffects_CopyOpposingMove(void *state);
@@ -1975,7 +2259,7 @@ void BattleEffects_SetOpposingAmountFromHP(void *state);
 void func_8414E2A8(u8 *arg0, u8 arg1, s32 arg2);
 void BattleEffects_ClearInsufficientAmount(void *state);
 void BattleEffects_DoubleConditionalScale(void *state);
-void func_8414E760(s32 arg0);
+void func_8414E760(u8 *arg0);
 void BattleEffects_DoubleScaleForIncomingAmount(void *state);
 void BattleEffects_HalveAmountsForStatus(void *state);
 void func_8414EE20(u8 *arg0, u8 arg1);
@@ -1991,8 +2275,8 @@ void func_8414F618(void *arg0);
 void func_8414F668(u8 *arg0);
 void func_8414F6D0(void *arg0);
 void func_8414F748(void *arg0);
-void func_8414F894(s32 arg0);
-void func_8414F8B4(s32 arg0);
+void func_8414F894(u8 *arg0);
+void func_8414F8B4(u8 *arg0);
 void func_8414F93C(void *arg0);
 void func_8414FA3C(void *arg0);
 void func_8414FB24(u8 *arg0);
@@ -2039,7 +2323,7 @@ void BattlePlan_AddHitObstacleBonus(u8 *plan, u8 side);
 void BattlePlan_AddPerishSongBonus(u8 *plan, u8 side);
 void BattlePlan_AddSandstormBonus(u8 *plan, u8 side);
 void BattlePlan_ScoreEndure(u8 *plan, u8 side);
-void func_84153304(s32 arg0, u8 arg1, u8 arg2);
+void func_84153304(void *arg0, u8 arg1, u8 arg2);
 void func_8415335C(void *arg0, u8 arg1);
 void func_84153454(void *arg0, u8 arg1);
 void BattlePlan_AddBatonPassBonus(u8 *plan, u8 side);
@@ -2072,16 +2356,16 @@ s32 func_84156860(void);
 s32 func_84156868(void);
 void func_84156870(void);
 void func_84156870_padding(void);
-void func_84156880(void);
-void BattleAnim_EffectTertiaryOwnerBonePosition();
-void BattleAnim_EffectSecondaryOwnerBonePosition(s32 arg0);
+void func_84156880(Vec3f *arg0);
+void BattleAnim_EffectTertiaryOwnerBonePosition(Vec3f *arg0);
+void BattleAnim_EffectSecondaryOwnerBonePosition(Vec3f *arg0);
 f32 BattleAnim_EffectTertiaryOwnerModelScale(void);
 f32 BattleAnim_EffectSecondaryOwnerModelScale(void);
 f32 func_84156940(void);
-void func_84156960(void);
-void func_84156980(s32 arg0);
+void func_84156960(Vec3f *arg0);
+void func_84156980(Vec3f *arg0);
 f32 func_841569A0(void);
-void func_841569C0(s32 arg0);
+void func_841569C0(Vec3f *arg0);
 void BattleAnim_CalcVectorAtToDm(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* arg4, f32* arg5);
 void BattleAnim_CalcVectorAtToDm2(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* arg4, f32* arg5);
 void BattleAnim_ResetSharedEffectMatrix(void);

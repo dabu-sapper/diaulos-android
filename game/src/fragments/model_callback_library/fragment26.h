@@ -127,7 +127,8 @@ typedef struct { DispatchLayer26 *primary; DispatchLayer26 *secondary; } Dispatc
 
 typedef struct { u8 pad[0x14]; u8 *object; u8 pad18[2]; s16 kind; u8 pad1C; u8 opacity; } DispatchContext26;
 
-typedef struct { u8 pad[0x84]; u8 pr; u8 pg; u8 pb; u8 pa; u8 pad88[3]; u8 er; u8 eg; u8 eb; u8 ea; } DispatchObject26;
+// PORT: the particle being drawn (was a struct of N64 offsets: colours at 0x84 and 0x8B)
+typedef BattleParticle DispatchObject26;
 
 // PORT: the callbacks' node is a graph node (was a struct with the user data at N64 offset 0x14)
 typedef S1_GraphNode Func8100338CStateK;
@@ -138,11 +139,8 @@ typedef struct { s16 xyz[3]; u16 flag; s16 uv[2]; ParticleVertexTail26 tail; } P
 
 typedef struct { u8 pad[0x20]; void *vertices; u8 pad24[2]; s16 count; } ParticleMeshCopy26;
 
-typedef struct { u8 pad[0x87]; u8 opacity; } ParticleOpacityCopy26;
-
-typedef struct { u8 pad[0x14]; ParticleOpacityCopy26 *object; } ParticleMeshContextCopy26;
-
-typedef struct { s16 pad; s16 count; ParticleVertex26 *source; ParticleOpacityCopy26 *object; } ParticleCopyShort26;
+// PORT: the object is the drawn particle, reached through the display object's back-pointer (was N64 offsets 0x14 / 0x87)
+typedef struct { s16 pad; s16 count; ParticleVertex26 *source; BattleParticle *object; } ParticleCopyShort26;
 
 typedef struct { s16 mode; s16 period; } ParticleSettings26;
 
