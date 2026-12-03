@@ -8,16 +8,7 @@
 
 typedef union { u8 rgba[4]; u32 word; } unk_func_87F01110_color;
 
-typedef struct F2340Node {
-    u8 pad_00[4];
-    struct F2340Node *prev;
-    struct F2340Node *next;
-} F2340Node;
-
-typedef struct {
-    u8 pad_00[0xC];
-    F2340Node *child;
-} F2340State;
+// F2340Node / F2340State: graph container nodes, now S1_GraphNode (func_87F02340)
 
 // F2684State is in fragment64_shared.h (PORT: typed pool)
 
@@ -352,7 +343,7 @@ s32 func_87F01A40(void);
 void func_87F01D44(void);
 void func_87F01F34(s32 arg0);
 s32 func_87F02104(void);
-void func_87F02340(F2340State *arg0);
+void func_87F02340(S1_GraphNode *arg0);
 void func_87F02388(void *arg0);
 // PORT: func_87F023B0 is declared in port_types.h
 void func_87F0242C(void *arg0);

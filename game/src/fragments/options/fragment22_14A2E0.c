@@ -205,7 +205,7 @@ void func_8270030C(u8 *arg0) // PORT: the preview image (was s32)
   var_s6 = 0x40;
   if (temp_v0 != 0)
   {
-    gSPDisplayList(D_800D0510++, &D_82703250);
+    gSPDisplayList(D_800D0510++, D_82703250);
     sp6C = arg0;
     sp70 = 0;
     do

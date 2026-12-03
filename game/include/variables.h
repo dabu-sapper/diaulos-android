@@ -1407,7 +1407,7 @@ extern u8 D_82700000;
 extern u32 D_827031B8;
 extern void* D_827031C0;
 extern u8 *D_827031C8; // PORT: the model preview image (func_80043678; was s32)
-extern Gfx D_82703250;
+extern Gfx D_82703250[]; // PORT: unsized, so the lifter takes the whole list (as one Gfx it lifted only the first command)
 extern s16 *D_8270329C[5]; // PORT: Options rows' option-id lists (was u32)
 extern u8 D_827032C0[];
 extern u8 D_827032D0[];

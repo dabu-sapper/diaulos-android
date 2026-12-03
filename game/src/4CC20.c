@@ -1,3 +1,5 @@
+#include <stdio.h>
+#include <stdlib.h>
 #include "global.h"
 #include "color_adjustment.h"
 #include <stdarg.h>
@@ -385,6 +387,12 @@ void *func_8004C990(s32 arg0, s32 arg1) { // PORT: returns the texture (was s32)
         temp_v0 = func_8004C3B0(D_80097120->archives[RM_TEXTURES], arg0);
         if (temp_v0 != NULL && arg1 >= 0 && (u32)arg1 < PORT_BE32(*(u32 *)temp_v0)) {
             var_v1 = temp_v0 + PORT_BE32(*(u32 *)(temp_v0 + arg1 * 4 + 4)) - 8;
+            { static unsigned char seen[1024][32]; const char *dir = getenv("PORT_DUMP_TEX");
+              if (dir && arg0 < 1024 && arg1 < 32 && !seen[arg0][arg1]) { char path[512]; FILE *f; u8 *next;
+                u32 n = PORT_BE32(*(u32 *)temp_v0); u32 len = 0x10000;
+                if ((u32)arg1 + 1 < n) { next = temp_v0 + PORT_BE32(*(u32 *)(temp_v0 + arg1 * 4 + 8)) - 8; if (next > var_v1) len = next - var_v1; }
+                seen[arg0][arg1] = 1; snprintf(path, sizeof path, "%s/%d_%d.bin", dir, arg0, arg1);
+                if ((f = fopen(path, "wb"))) { fwrite(var_v1, 1, len, f); fclose(f); } } }
         }
     }
     return var_v1;
