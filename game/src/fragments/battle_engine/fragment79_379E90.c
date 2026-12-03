@@ -108,7 +108,9 @@ void func_8410A9B4(void) {
 extern s32 func_8410580C(s32 arg0, S1_unk_D_86002F34_00C *arg1, s32 arg2); // PORT: as defined in src/fragments/battle_engine/fragment79_3749B0.c
 s32 func_8410A9D4(s32 arg0, u8 *arg1) {
     if (arg0 == 2) {
-        func_8410580C(5, &D_84190428, *(s32 *)(arg1 + 0x14));
+        // PORT: the node's callback data (was the word at N64 offset 0x14, inside the host node's links): the geo
+        // layout passes 3, the step that draws the sprite particles (func_84105630)
+        func_8410580C(5, &D_84190428, (s32)(intptr_t)((S1_GraphNode *)arg1)->unk_14);
     }
     return 0;
 }

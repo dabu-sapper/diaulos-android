@@ -1323,7 +1323,7 @@ void func_841031F4(BattleParticle *record, BattleEffectEmitter *arg1, void *matr
     s32 i;
 
     if (arg1 != NULL && arg1->look != NULL && *(id = &arg1->look->modelId) != 0) { // PORT: typed (was the word at +0x14)
-        entry = D_8418CA20[*id];
+        entry = (u8 *)func_80003240((uintptr_t)D_8418CA20[*id]); // PORT: resource entries keep pseudo addresses
         model = Port_EffectLink(entry + 4); // PORT: big-endian blob data (see Port_EffectLink)
         type = Port_ReadBE16(entry);
         count = Port_ReadBE16(entry + 2);
@@ -1336,11 +1336,13 @@ void func_841031F4(BattleParticle *record, BattleEffectEmitter *arg1, void *matr
 }
 
 void func_841032F0(BattleParticle *record, void *matrix) { // PORT: matrix is the camera node (was s32)
+    u8 *entry;
     u8 *model;
     u16 type;
 
-    model = Port_EffectLink(D_8418CB88 + 4); // PORT: big-endian blob data (see Port_EffectLink)
-    type = Port_ReadBE16(D_8418CB88);
+    entry = (u8 *)func_80003240((uintptr_t)D_8418CB88); // PORT: resource entries keep pseudo addresses
+    model = Port_EffectLink(entry + 4); // PORT: big-endian blob data (see Port_EffectLink)
+    type = Port_ReadBE16(entry);
     func_84102B3C(record, matrix, type);
     Port_DrawEffectPart(record, model);
 }

@@ -454,7 +454,7 @@ extern void ParticleGfx_BuildBillboardMatrix(MtxF *, MtxF *, Vec3f, f32);
 void func_84104528(MtxF *arg0, Vec3f arg1, f32 arg2) {
     MtxF mat;
 
-    ParticleGfx_BuildBillboardMatrix(&mat, (MtxF *)((u8 *)arg0 + 0x64), arg1, arg2);
+    ParticleGfx_BuildBillboardMatrix(&mat, &((S1_unk_D_86002F34_00C *)arg0)->unk_60.mtxf /* PORT: the camera's view matrix (was N64 offset 0x64) */, arg1, arg2);
     func_841037A0(&mat);
 }
 
@@ -462,7 +462,7 @@ extern void ParticleGfx_BuildBillboardRotatedMatrix(MtxF *, MtxF *, Vec3f, f32, 
 void func_84104590(MtxF *arg0, Vec3f arg1, f32 arg2, s16 arg3) {
     MtxF mat;
 
-    ParticleGfx_BuildBillboardRotatedMatrix(&mat, (MtxF *)((u8 *)arg0 + 0x64), arg1, arg2, arg3);
+    ParticleGfx_BuildBillboardRotatedMatrix(&mat, &((S1_unk_D_86002F34_00C *)arg0)->unk_60.mtxf /* PORT: the camera's view matrix (was N64 offset 0x64) */, arg1, arg2, arg3);
     func_841037A0(&mat);
 }
 
@@ -470,7 +470,7 @@ extern void ParticleGfx_BuildBillboardMatrixYScaled(MtxF *, MtxF *, Vec3f, f32);
 void func_84104600(MtxF *arg0, Vec3f arg1, f32 arg2) {
     MtxF mat;
 
-    ParticleGfx_BuildBillboardMatrixYScaled(&mat, (MtxF *)((u8 *)arg0 + 0x64), arg1, arg2);
+    ParticleGfx_BuildBillboardMatrixYScaled(&mat, &((S1_unk_D_86002F34_00C *)arg0)->unk_60.mtxf /* PORT: the camera's view matrix (was N64 offset 0x64) */, arg1, arg2);
     func_841037A0(&mat);
 }
 
@@ -478,6 +478,6 @@ extern void ParticleGfx_BuildBillboardRotatedMatrixYScaled(MtxF *, MtxF *, Vec3f
 void func_84104668(MtxF *arg0, Vec3f arg1, f32 arg2, s16 arg3) {
     MtxF mat;
 
-    ParticleGfx_BuildBillboardRotatedMatrixYScaled(&mat, (MtxF *)((u8 *)arg0 + 0x64), arg1, arg2, arg3);
+    ParticleGfx_BuildBillboardRotatedMatrixYScaled(&mat, &((S1_unk_D_86002F34_00C *)arg0)->unk_60.mtxf /* PORT: the camera's view matrix (was N64 offset 0x64) */, arg1, arg2, arg3);
     func_841037A0(&mat);
 }
