@@ -19,7 +19,7 @@ void func_86206790(f32 *arg0, f32 *arg1, s32 *arg2, s32 *arg3) {
     *arg3 = temp_v0;
 }
 
-s32 SceneMotion_ComputeNearbyDirection(f32 *origin, f32 *direction, u8 *object, f32 *output) {
+s32 SceneMotion_ComputeNearbyDirection(f32 *origin, f32 *direction, MinigameModelSlot *object, f32 *output) {
     f32 speed_scale;
     f32 time_scale;
     f32 x;
@@ -27,16 +27,16 @@ s32 SceneMotion_ComputeNearbyDirection(f32 *origin, f32 *direction, u8 *object, 
     f32 z;
     u8 *metadata;
     s32 result;
-    metadata = *(u8 **)(object + 32);
+    metadata = object->data;
     speed_scale = 5.0f;
     speed_scale *= *(f32 *)(((u8 *)D_8620E198) + 216);
     time_scale = *(f32 *)(((u8 *)D_8620E198) + 204);
     x = (origin[0] - direction[0] * 18.0f * speed_scale * time_scale) + D_862090C0[0];
     y = D_862090C0[1] + 30.0f;
     z = (origin[2] - direction[2] * 18.0f * speed_scale * time_scale) + D_862090C0[2];
-    output[0] = *(f32 *)(object + 72) - x;
-    output[1] = *(f32 *)(object + 76) - y;
-    output[2] = *(f32 *)(object + 80) - z;
+    output[0] = object->model.unk_024.x - x;
+    output[1] = object->model.unk_024.y - y;
+    output[2] = object->model.unk_024.z - z;
     if (func_87D005E8(&output[0], &output[1], &output[2]) < *(f32 *)(metadata + 52) * (*(f32 *)(((u8 *)D_8620E198) + 100) * 0.75f * 100.0f) + 108.5f) {
         func_8620573C(output, direction);
         result = 1;
@@ -62,7 +62,7 @@ s16 SceneInput_SelectScoredDirection(s32 index, s32 rank, f32 threshold) {
     f32 relative[3];
     SceneDirectionChoice *choice;
     f32 *direction;
-    u8 *object;
+    MinigameModelSlot *object;
     u8 *metadata;
     f32 best;
     f32 (*directions)[3];
@@ -76,9 +76,9 @@ s16 SceneInput_SelectScoredDirection(s32 index, s32 rank, f32 threshold) {
     result = 0;
     for (i = 0; i < 5; i++) {
         best = 0.0f;
-        object = *(u8 **)(D_8620E198 + 384);
+        object = FURRET_HOST->ballPool.head;
         while (object != 0) {
-            metadata = *(u8 **)(object + 32);
+            metadata = object->data;
             directions = choice->directions;
             direction_index = *(u8 *)(D_8620E198 + 474066 + index * 24);
             origin = choice->origin;
@@ -87,19 +87,19 @@ s16 SceneInput_SelectScoredDirection(s32 index, s32 rank, f32 threshold) {
             relative[1] = 0.0f;
             relative[2] = 0.0f;
             if (SceneMotion_ComputeNearbyDirection(origin, direction, object, relative)) {
-                relative[0] += *(f32 *)(object + 16);
+                relative[0] += object->unk_10.x;
                 relative[1] = 0.0f;
-                relative[2] += *(f32 *)(object + 24);
+                relative[2] += object->unk_10.z;
                 func_87D0059C(&relative[0], &relative[2]);
                 score = relative[2] * direction[2] + relative[0] * direction[0];
                 score *= *(s32 *)(metadata + 48);
             } else {
                 score = -1.0f;
             }
-            if (best < score || object == *(u8 **)(D_8620E198 + 384)) {
+            if (best < score || object == FURRET_HOST->ballPool.head) {
                 best = score;
             }
-            object = *(u8 **)(object + 4);
+            object = object->next;
         }
         *score_cursor = best;
         *choice_cursor = choice;
@@ -295,7 +295,7 @@ void func_862070B0(void)
     var_s3 = D_86208F28;
     var_s6 = 0;
     var_s1 = 0;
-    if (((*((u8 *) ((*((u8 **) (D_8620E198 + 0xF4))) + 0x2180))) != 4) && ((*((u32 *) var_s7)) & 0x10000000))
+    if (((*((u8 *) ((*((u8 **) (FURRET_HOST->session))) + 0x2180))) != 4) && ((*((u32 *) var_s7)) & 0x10000000))
     {
       var_v0 = func_86206EF8(var_fp, var_s7);
       var_s5 = var_v0;

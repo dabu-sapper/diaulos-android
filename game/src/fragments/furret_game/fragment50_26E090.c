@@ -58,7 +58,7 @@ void SceneAux_RenderModel(s32 event, void *node) {
         gDPSetCombineLERP(D_800D0510++, 0, 0, 0, TEXEL0, ENVIRONMENT, 0, TEXEL0, 0, 0, 0, 0, COMBINED, 0, 0, 0, COMBINED);
         gDPSetEnvColor(D_800D0510++, 0, 0, 0, 150);
         gSPSegment(D_800D0510++, 15, func_8004CA60((u8 *)func_8004C990(434, (*(AuxTextureIds *)(D_8620E198 + 474296))[((u32)current->unk_000.unk_14)])));
-        gSPDisplayList(D_800D0510++, *(Gfx **)(D_8620E198 + 473984));
+        gSPDisplayList(D_800D0510++, FURRET_HOST->auxShadowDL);
         GeoRender_ApplyMaterialState();
     }
 }
@@ -66,23 +66,23 @@ void SceneAux_RenderModel(s32 event, void *node) {
 extern void func_80037E3C(struct S1_GraphNode *, AuxGraphCallback, void *); // PORT: called undeclared by the decomp (IDO declares it implicitly)
 void SceneAux_CreateModels(void) {
     s32 index;
-    u8 *item;
+    MinigameModelSlot *item;
     for (index = 0; index < 4; index++) {
-        item = func_87F025B8(D_8620E198 + 472380, 0);
+        item = func_87F025B8(&FURRET_HOST->auxPool, 0);
         if (item != 0) {
-            func_80037E3C((struct S1_GraphNode *)(item + 36), (AuxGraphCallback)SceneAux_UpdatePosition, item);
-            func_8003F1DC(item + 36);
-            func_8003F114(item + 36, 0, -1, *(void **)(D_8620E198 + 368));
-            *(s32 *)(item + 56) = index;
-            *(f32 *)(item + 92) = 9.0f;
-            *(f32 *)(item + 88) = 9.0f;
-            *(f32 *)(item + 84) = 9.0f;
-            *(s16 *)(item + 66) = -14199;
+            func_80037E3C((struct S1_GraphNode *)&item->model, (AuxGraphCallback)SceneAux_UpdatePosition, item);
+            func_8003F1DC(&item->model);
+            func_8003F114(&item->model, 0, -1, FURRET_HOST->auxGeo);
+            item->model.unk_000.unk_14 = index;
+            item->model.unk_030.x = 9.0f;
+            item->model.unk_030.y = 9.0f;
+            item->model.unk_030.z = 9.0f;
+            item->model.unk_01E.x = -14199;
             switch (index) {
-                case 0: *(s16 *)(item + 68) = 8192; break;
-                case 1: *(s16 *)(item + 68) = 24576; break;
-                case 2: *(s16 *)(item + 68) = -8192; break;
-                case 3: *(s16 *)(item + 68) = -24576; break;
+                case 0: item->model.unk_01E.y = 8192; break;
+                case 1: item->model.unk_01E.y = 24576; break;
+                case 2: item->model.unk_01E.y = -8192; break;
+                case 3: item->model.unk_01E.y = -24576; break;
             }
         }
     }
@@ -91,9 +91,9 @@ void SceneAux_CreateModels(void) {
 void SceneAux_LoadResources(void) {
     u8 *state;
     state = MainPool_AllocState(main_pool_get_available(), 0);
-    *(void **)(D_8620E198 + 368) = process_geo_layout((struct S1_MemoryBlock *)state, D_862091F0);
+    FURRET_HOST->auxGeo = process_geo_layout((struct S1_MemoryBlock *)state, D_862091F0);
     MainPool_FinalizeAllocation((struct S1_MemoryBlock *)state);
-    *(s32 *)(D_8620E198 + 473984) = func_87F08DF8((void *)func_8004C990(434, 6), 0.0f, -12.0f, 0x0F000000);
-    func_87F024F4(D_8620E198 + 472380, D_8620E198 + 472400, 4);
+    FURRET_HOST->auxShadowDL = func_87F08DF8((void *)func_8004C990(434, 6), 0.0f, -12.0f, 0x0F000000);
+    func_87F024F4(&FURRET_HOST->auxPool, FURRET_HOST->auxSlots, 4);
     SceneAux_CreateModels();
 }

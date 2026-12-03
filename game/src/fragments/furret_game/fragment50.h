@@ -3,19 +3,39 @@
 
 #include "global.h"
 #include "geo.h"
+#include "fragment64_shared.h"
+#include "fragments/minigame_shared_library/fragment64.h"
 
-typedef struct F86200080Node {
-    f32 r;
-    f32 g;
-    f32 b;
-    u8 unk_C[4];
+/* PORT: one triangle of the stage's collision (0x14 bytes): its plane (func_862005B4 computes x, y, z, w, and
+ * func_86200080 draws the normal as the vertex colour) and the three indices into the set's points. */
+typedef struct FurretTriangle {
+    f32 x, y, z, w;
     u8 indices[3];
     u8 unk_13;
-} F86200080Node;
+} FurretTriangle;
 
-typedef struct Candidate86200AD4Obj { u8 pad0[0x10]; Vec3f v; u8 pad1[0x2C]; Vec3f p; } Candidate86200AD4Obj;
+/* PORT: the stage's collision is four sets (D_8620DF60, 0xC bytes each on the N64): a quadrant of the floor. */
+typedef struct FurretCollisionSet {
+    Vec3f *points;
+    FurretTriangle *triangles;
+    s32 count;
+} FurretCollisionSet;
+extern FurretCollisionSet D_8620DF60[4];
 
-typedef struct Candidate86200AD4Obj1 { u8 pad0[0x34]; f32 q34; u8 pad38[0x10]; f32 q48; } Candidate86200AD4Obj1;
+/* PORT: a ball's record, MinigameModelSlot.data of FurretState.ballSlots (0x4C bytes on the N64, offsets given;
+ * func_86201E70 fills it). */
+typedef struct FurretBall {
+    /* 0x00 */ Vec3f unk_00;      // the spawn position
+    /* 0x0C */ Vec3f velDelta;    // collision impulses added to the slot's velocity (func_8620218C, func_86200AD4)
+    /* 0x18 */ Vec3f posDelta;    // pushes added to the slot's position (func_8620218C)
+    /* 0x24 */ Vec3f force;       // added to the velocity too (func_8620573C, player contacts)
+    /* 0x30 */ s32 size;          // 1, 2, 3 or 5 (func_86201E70's argument)
+    /* 0x34 */ f32 scale;         // 1.0, 1.5, 2.0 or 2.5
+    /* 0x38 */ s8 screen[2];      // the ball's projected position (func_87C03B60)
+    /* 0x3A */ u8 unk_3A[2];
+    /* 0x3C */ Vec3f unk_3C;      // the spawn position again
+    /* 0x48 */ f32 unk_48;        // 0 at spawn; func_86200AD4 reads it as the ball's speed
+} FurretBall;
 
 typedef struct {
     /* 0x00000 */ u8 pad0[0x73BB4];
@@ -90,23 +110,23 @@ void func_862002A4(void);
 void func_86200344(s32 arg0, s32 arg1);
 void SceneMotion_CreateThreeModels(void);
 void func_862006C8(void);
-s32 func_86200738(s32 arg0, s32 arg1);
+s32 func_86200738(s32 arg0, S1_GraphNode *arg1);
 s32 func_86200794(s32 a, SceneDirectionalLight *p);
 s32 func_862007FC(s32 arg0, SceneDirectionalLight *arg1);
 void func_862007FC_padding(void);
-s32 func_86200870(void *arg0);
-s32 SceneCollision_TestBoundedPlaneHit(u8 *node, f32 *plane, f32 limit, f32 *first, f32 *second, f32 *third);
-void func_86200AD4(Candidate86200AD4Obj *arg0, Candidate86200AD4Obj1 *arg1, Vec3f *arg2, Vec3f *arg3, f32 arg4);
+FurretTriangle *func_86200870(MinigameModelSlot *slot);
+s32 SceneCollision_TestBoundedPlaneHit(MinigameModelSlot *node, f32 *plane, f32 limit, f32 *first, f32 *second, f32 *third);
+void func_86200AD4(MinigameModelSlot *arg0, FurretBall *arg1, Vec3f *arg2, Vec3f *arg3, f32 arg4);
 void func_862012F8(void);
-void func_86201300(void *arg0, void *arg1);
+void func_86201300(MinigameModelSlot *arg0, FurretCollisionSet *arg1);
 void func_8620148C(void);
 void func_862014B8(s32 arg0, s32 arg1);
 void func_86201620(void);
 void func_8620169C(void);
-void func_862017F8(void *arg0);
+void func_862017F8(FurretBall *arg0);
 void func_86201A58(void);
 void func_86201DE4(s32 arg0, s32 arg1);
-void func_8620218C(void *a0, void *a1);
+void func_8620218C(MinigameModelSlot *a0, MinigameModelSlot *a1);
 void func_86202574(void);
 void func_862025E0(void);
 void func_862026C8(void);
@@ -129,7 +149,7 @@ void func_86204A9C(void);
 void func_86204EB8(void);
 void func_86204F20(void);
 void func_862052A0(void);
-s32 func_86205308(s32 arg0, s32 arg1);
+s32 func_86205308(uintptr_t arg0, uintptr_t arg1);
 void SceneModel_InitPlayerAttachment(u8 *source, s32 player_index);
 void func_862055E8(void);
 void func_86205724(s32 index);
@@ -164,119 +184,66 @@ void Geometry_ComputeLineProjection(f32 *point, f32 *start, f32 *end, f32 *dista
 f32 Geometry_ComputePlaneParameter(f32 *plane, f32 *point, f32 *direction);
 
 
-void func_86200080(s32 arg0, u8 *arg1);
-void func_862005B4(s32 arg0, s32 arg1, s32 arg2);
-void func_86200C30(s32 baseAddr, void *objv, void *triv, s32 *count, f32 *arg4);
-void func_86201418(s32 arg0, s32 arg1, void *arg2);
-s32 func_8620157C(s32 arg0);
+void func_86200080(Vtx *arg0, FurretCollisionSet *arg1);
+void func_862005B4(Vec3f *arg0, FurretTriangle *arg1, s32 arg2);
+void func_86200C30(Vec3f *points, MinigameModelSlot *objv, FurretTriangle *triv, s32 *count, f32 *arg4);
+void func_86201418(FurretTriangle *arg0, MinigameModelSlot *arg1, Vec3f *arg2);
+MinigameModelSlot *func_8620157C(FurretBall *arg0);
 s32 SceneMotion_IsCrossXZNonnegative(f32 start_x, f32 start_z, f32 end_x, f32 end_z);
 void func_86201E70(s32 arg0);
 void func_862048B0(void);
 void func_86204FEC(void);
-void func_862055F0(u8 *arg0, s32 arg1, s32 arg2);
+void func_862055F0(MinigameModelSlot *arg0, s32 arg1, s32 arg2);
 s32 func_8620581C(s32 arg0, u8 *arg1, u8 *arg2);
 void func_862070B0(void);
 s32 Geometry_IsPointInTriangleXZ(f32 point_x, f32 point_z, f32 first_x, f32 first_z, f32 second_x, f32 second_z, f32 third_x, f32 third_z);
 
-/* Accessed through D_8620E198 in fragment furret_game; fields are the offsets those accesses use. */
-typedef struct unk_D_8620E198 {
-    /* 0x00 */ f32 unk_00;
-    /* 0x04 */ f32 unk_04;
-    /* 0x08 */ f32 unk_08;
-    /* 0x0C */ f32 unk_0C;
-    /* 0x10 */ f32 unk_10;
-    /* 0x14 */ f32 unk_14;
-    /* 0x18 */ f32 unk_18;
-    /* 0x1C */ f32 unk_1C;
-    /* 0x20 */ f32 unk_20;
-    /* 0x24 */ f32 unk_24;
-    /* 0x28 */ f32 unk_28;
-    /* 0x2C */ f32 unk_2C;
-    /* 0x30 */ f32 unk_30;
-    /* 0x34 */ f32 unk_34;
-    /* 0x38 */ f32 unk_38;
-    /* 0x3C */ s32 unk_3C;
-    /* 0x40 */ s32 unk_40;
-    /* 0x44 */ s32 unk_44;
-    /* 0x48 */ s32 unk_48;
-    /* 0x4C */ s32 unk_4C;
-    /* 0x50 */ s32 unk_50;
-    /* 0x54 */ s32 unk_54;
-    /* 0x58 */ s32 unk_58;
-    /* 0x5C */ s32 unk_5C;
-    /* 0x60 */ u8 unk_60;
-    /* 0x61 */ u8 unk_61;
-    /* 0x62 */ u8 unk_62;
-    /* 0x63 */ char unk_63[0x1];
-    /* 0x64 */ f32 unk_64;
-    /* 0x68 */ f32 unk_68;
-    /* 0x6C */ f32 unk_6C;
-    /* 0x70 */ char unk_70[0xC];
-    /* 0x7C */ f32 unk_7C;
-    /* 0x80 */ char unk_80[0x4];
-    /* 0x84 */ f32 unk_84;
-    /* 0x88 */ char unk_88[0x6];
-    /* 0x8E */ s16 unk_8E;
-    /* 0x90 */ s32 unk_90;
-    /* 0x94 */ char unk_94[0x38];
-    /* 0xCC */ f32 unk_CC;
-    /* 0xD0 */ f32 unk_D0;
-    /* 0xD4 */ f32 unk_D4;
-    /* 0xD8 */ f32 unk_D8;
-    /* 0xDC */ f32 unk_DC;
-    /* 0xE0 */ f32 unk_E0;
-    /* 0xE4 */ u8 unk_E4;
-    /* 0xE5 */ char unk_E5[0x3];
-    /* 0xE8 */ s32 unk_E8;
-    /* 0xEC */ s32 unk_EC;
-    /* 0xF0 */ void *unk_F0;
-    /* 0xF4 */ void *unk_F4;
-    /* 0xF8 */ char unk_F8[0x34];
-    /* 0x12C */ void *unk_12C;
-    /* 0x130 */ void *unk_130;
-    /* 0x134 */ void *unk_134;
-    /* 0x138 */ void *unk_138;
-    /* 0x13C */ void *unk_13C;
-    /* 0x140 */ void *unk_140;
-    /* 0x144 */ void *unk_144;
-    /* 0x148 */ void *unk_148;
-    /* 0x14C */ char unk_14C[0x20];
-    /* 0x16C */ void *unk_16C;
-    /* 0x170 */ void *unk_170;
-    /* 0x174 */ char unk_174[0x4];
-    /* 0x178 */ s32 unk_178;
-    /* 0x17C */ char unk_17C[0x4];
-    /* 0x180 */ void *unk_180;
-    /* 0x184 */ char unk_184[0x72738];
-    /* 0x728BC */ void *unk_728BC;
-    /* 0x728C0 */ char unk_728C0[0x12C0];
-    /* 0x73B80 */ void *unk_73B80;
-    /* 0x73B84 */ char unk_73B84[0x28];
-    /* 0x73BAC */ s32 unk_73BAC;
-    /* 0x73BB0 */ s32 unk_73BB0;
-    /* 0x73BB4 */ char unk_73BB4[0x8];
-    /* 0x73BBC */ s32 unk_73BBC;
-    /* 0x73BC0 */ s32 unk_73BC0;
-    /* 0x73BC4 */ char unk_73BC4[0xE];
-    /* 0x73BD2 */ u8 unk_73BD2;
-    /* 0x73BD3 */ char unk_73BD3[0x1];
-    /* 0x73BD4 */ s32 unk_73BD4;
-    /* 0x73BD8 */ s32 unk_73BD8;
-    /* 0x73BDC */ char unk_73BDC[0x10];
-    /* 0x73BEC */ s32 unk_73BEC;
-    /* 0x73BF0 */ s32 unk_73BF0;
-    /* 0x73BF4 */ char unk_73BF4[0x10];
-    /* 0x73C04 */ s32 unk_73C04;
-    /* 0x73C08 */ s32 unk_73C08;
-    /* 0x73C0C */ char unk_73C0C[0xE];
-    /* 0x73C1A */ u8 unk_73C1A;
-    /* 0x73C1B */ char unk_73C1B[0x9];
-    /* 0x73C24 */ s32 unk_73C24;
-    /* 0x73C28 */ char unk_73C28[0x94];
-    /* 0x73CBC */ s32 unk_73CBC;
-    /* 0x73CC0 */ s32 unk_73CC0;
-} unk_D_8620E198;
-extern u8 *D_8620E198; // PORT: untyped (was unk_D_8620E198 *): the block is allocated and read at N64 offsets
+/* PORT: the state block of Furret's Frolic (D_8620E198 = D_8620E1A0, the bss of the fragment; 0x73D44 bytes on the
+ * N64, read there at fixed offsets). The N64 part keeps its offsets for scalars (the parameters at 0x00-0xE4, the
+ * players' records at 0x73BA8..0x73C1B, the camera block at 0x70, the fade timer at 0x120, the projection at
+ * 0x73CC4, the balls' records at 0xC788: all free of pointers). Everything that holds a pointer, or is a pool of
+ * MinigameModelSlot (0x18C bytes on the N64, bigger on the host), lives in FurretHost after it, typed. The N64 bytes
+ * where those sat are not used. */
+typedef struct FurretHost {
+    u8 *session;                            // N64 0xF4: the mini-game session (the fragment's second argument)
+    void *stageGeo;                         // N64 0xF0: process_geo_layout(D_86208038)
+    MinigamePlayerGlow glow;                // N64 0xF8: the players' highlight (func_87F0D48C)
+    void *ballModels[4];                    // N64 0x12C: func_8004DF38(pool, 153, 0..3), one per ball size
+    void *shadowGeo;                        // N64 0x13C: process_geo_layout(D_862093B8)
+    void *models155[3];                     // N64 0x140: func_8004DF38(pool, 155, 0..2)
+    SceneModelResources playerResources;    // N64 0x14C: per player, two model resources
+    void *messagePanel;                     // N64 0x16C: WidgetTree_RunMessagePanelSilent(handle, 0xB7)
+    F2684State ballPool;                    // N64 0x174: the balls (func_87F0252C)
+    MinigameModelSlot ballSlots[128];       // N64 0x188
+    F2684State pool1;                       // N64 0xED88: one-frame models placed by func_8620157C
+    MinigameModelSlot pool1Slots[0x400];    // N64 0xED9C
+    F2684State pool2;                       // N64 0x71D9C: the three models of SceneMotion_CreateThreeModels
+    MinigameModelSlot pool2Slots[3];        // N64 0x71DB0
+    Vtx *triangleVertices[4];              // N64 0x72254: the vertex lists func_862002A4 fills
+    F2684State playerPool;                  // N64 0x72264: the four players' models
+    MinigameModelSlot playerSlots[4];       // N64 0x72278
+    MinigameMarkers markers;                // N64 0x728A8: the player markers (func_87F029B8)
+    F2684State pool3;                       // N64 0x728C8: SceneModels_CreatePairs' models
+    MinigameModelSlot pool3Slots[8];        // N64 0x728DC
+    F2684State auxPool;                     // N64 0x7353C: SceneAux_CreateModels' models
+    MinigameModelSlot auxSlots[4];          // N64 0x73550
+    void *auxGeo;                           // N64 0x170: process_geo_layout(D_862091F0)
+    Gfx *auxShadowDL;                       // N64 0x73A00: func_87F08DF8(...)
+    MinigameTwinklePool twinkles;           // N64 0x73B88
+    MinigameInstructions instructions;      // N64 0x73C1C
+    Fragment64PanelState panel;             // N64 0x73C54
+} FurretHost;
+
+#define FURRET_N64_SIZE 0x73D48
+typedef struct FurretState {
+    u8 n64[FURRET_N64_SIZE];
+    FurretHost host;
+} FurretState;
+extern FurretState D_8620E1A0;
+extern FurretState *D_8620E198;
+#define FURRET_HOST (&D_8620E198->host)
+#define FURRET_ADDR(off) ((u8 *)D_8620E198 + (off)) // a field of the N64 part
+
 /* Five 0x40-byte direction choices; the byte at +0x3C of the base is read in
    fragment50_266A60.c. */
 extern SceneDirectionChoice D_86208F28[5];
