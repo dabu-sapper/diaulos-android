@@ -157,7 +157,7 @@ void func_8821DE58(void) {
         return;
     }
     if (((*(u8 *)((u8 *)D_882345F4 + 0x26) & 2) != 0) && (func_88202158(D_88234620, 0x1000) != 0)) {
-        func_8004C54C(0x1A, (s32)((u8 *)D_882345F4 + 0x3C));
+        func_8004C54C(0x1A, ((u8 *)D_882345F4 + 0x3C));
         LabPC_OpenMessageDialog(
             func_8004C8A0(buffer, 0x80, 0x25, 0x65), (s16)(*(s16 *)((u8 *)D_882347F0 + 0x6C) + 0xAB),
             (s16)(*(s16 *)((u8 *)D_882347F0 + 0x6E) + 0xA3), 4, 0xFF, 0xAA, 0x8C, 2, 2,
@@ -289,7 +289,7 @@ void func_8821E4B4(void)
     {
       if (temp_v0 == 7)
       {
-        func_882033B0((s32) D_882345F4, D_88234620);
+        func_882033B0(D_882345F4, D_88234620);
         func_8821E21C(((u8 *) D_882345F4)[(s8) D_889041A0 + 0xA], 1);
       }
     }
@@ -355,7 +355,6 @@ void func_8821E710(void) {
 
 /* mkdraft:func_8821E73C begin */
 extern void LabPC_InitTwoChoiceDialog(void *);
-extern s32 func_88004804(s32,s32,s16,s16,s32,s32,s32,s32,s32, void (*)(void),void (*)(void),void (*)(void), void (*)(void),s32,s32);
 
 
 
@@ -373,7 +372,7 @@ s32 func_8821E73C(s32 arg0) {
         y = 0x162;
     }
     result = func_88004804(
-        (s32)((u8 *)(D_882347F0) + 0x18),
+        ((u8 *)(D_882347F0) + 0x18),
         0,
         0x24D,
         y,
@@ -390,7 +389,7 @@ s32 func_8821E73C(s32 arg0) {
         3
     );
     *(void **)((u8 *)(D_882347F0) + 0x14) =
-        (void *)((result * 0x4C) + (s32)D_8800ED50);
+        (void *)&D_8800ED50[result];
     *(s32 *)((u8 *)(*(void **)((u8 *)(D_882347F0) + 8)) + 0x2C) = 0;
     if (arg0 == 5 || arg0 == 6) {
         button = func_88201FE0(D_88234620);
@@ -465,9 +464,6 @@ void func_8821EAD8(void) {
 
 
 extern void func_889035A0(void *, void *, s16, s16);
-extern s32 func_88004804(s32,s32,s16,s16,s32,s32,s32,s32,s32,
-                          void (*)(void),void (*)(void),void (*)(void),
-                          void (*)(void),s32,s32);
 void func_8821EB00(void) {
     u32 *global;
     s32 result;
@@ -478,7 +474,7 @@ void func_8821EB00(void) {
                            func_8821E964, func_8821EAD8,
                            func_8821E8C8, func_8821E8EC, 0, 1);
     global = &D_882347F0;
-    (*(void **)((u8 *)(*global) + 0x58)) = (u8 *)D_8800ED50 + (result * 0x4C);
+    (*(void **)((u8 *)(*global) + 0x58)) = (u8 *)&D_8800ED50[result];
     (*(s16 *)((u8 *)(*(void **)((u8 *)(*global) + 0x58)) + 0x10)) = 0xBE;
     (*(s16 *)((u8 *)(*(void **)((u8 *)(*global) + 0x58)) + 0x12)) = 0xC5;
     (*(s32 *)((u8 *)(*(void **)((u8 *)(*global) + 8)) + 0x2C)) = 0;
@@ -1079,7 +1075,7 @@ void func_882206A0(s32 arg0) {
                            *(s16 *)((u8 *)(*global) + 0x6E), 0, 1, 0xDC, 0xDC, 0xB4,
                            func_8821EE00, func_8821F01C,
                            func_8821EC10, func_8821EC34, 2, 0);
-    (*(void **)((u8 *)(*global) + 8)) = (u8 *)D_8800ED50 + (result * 0x4C);
+    (*(void **)((u8 *)(*global) + 8)) = (u8 *)&D_8800ED50[result];
     (*(s16 *)((u8 *)(*(void **)((u8 *)(*global) + 8)) + 0x10)) = 0x156;
     (*(s16 *)((u8 *)(*(void **)((u8 *)(*global) + 8)) + 0x12)) = 0x146;
     (*(u32 *)((u8 *)(*global) + 0)) = arg0;

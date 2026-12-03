@@ -80,7 +80,7 @@ void func_880022F0(void);
 s16 func_8800230C(Fragment29Node *node);
 void func_8800254C(Fragment29Node *node);
 void func_88002640(Fragment29Node *arg0);
-void func_88002720(s16 *arg0, u16 arg1, s32 *arg2);
+void func_88002720(s16 *arg0, u16 arg1, F29TextMask *arg2);
 s32 func_88002A08(u8 **arg0, u16 arg1, s32 arg2, s16 arg3);
 void func_88002EC0(s16 x, s16 y, u16 width, u16 height, u8 mode);
 u8 func_880032C4(void);
@@ -113,7 +113,6 @@ void func_880024FC(Fragment29Node *node, s8 *selection, u8 count, u16 period, u1
 void func_88002BA0(u8 arg0, u8 arg1, u8 arg2);
 void func_88003480(s32 mode, u16 width, u16 height, s16 *x, s16 *y);
 void func_88004180(void);
-void func_880046EC(s32 payload, s32 mode, s16 x, s16 y, s32 a, s32 b, u8 r, u8 g, u8 blue, s32 *p0, s32 *p1, s32 *p2, s32 *p3, u8 delay, u8 kind, void *storage);
 void func_88005714(void *arg0);
 void func_88005740(void);
 void func_88005B60(s32 mode, void (*update)(void), void (*tick)(void), void (*done)(void));

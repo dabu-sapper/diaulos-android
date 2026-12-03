@@ -44,7 +44,7 @@ void func_88216520(void) {
 
 
 /* mkdraft:func_88216544 begin */
-extern s32 D_882345CC;
+extern u8 *D_882345CC; // PORT: a pointer (fragment31_port_globals.c)
 
 extern u8 D_8823474D;
 // PORT: main_pool_push_state is declared in main_pool.h
@@ -63,7 +63,6 @@ extern void func_88203744(void *);
 extern void func_8821DAC0(void *, void *, void *);
 extern void Input_SetRepeatController(void *);
 extern void func_88200020(u8);
-extern void func_882000AC(u8, s16, s16, u16, u16, s32, s32, u8);
 extern s32 func_88227224();
 extern void func_88001C6C(void *, u16, u8, s16, u8, s16, s16, s16, s16, s16, s32);
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
@@ -117,7 +116,7 @@ void func_88216544(void) {
     func_8821DAC0(pool, (u8 *)D_88234740 + 0xC4, (u8 *)D_88234740 + 0xF8);
     Input_SetRepeatController(D_80087200);
     func_88200020(1);
-    func_882000AC(0, 0x28, 0x48, 0x233, 0x17F, (s32)func_88227224, (s32)func_882164E0, 0);
+    func_882000AC(0, 0x28, 0x48, 0x233, 0x17F, func_88227224, func_882164E0, 0);
     D_889041B4 = 0;
     D_88234746 = 0;
     *(s32 *)((u8 *)D_88234740 + 0x0) = 1;
@@ -267,7 +266,6 @@ extern void func_8822C374(s32);
 
 extern void func_882033B0(u8 *, u8 *);
 
-extern void func_88003A00(u8 *);
 
 extern void func_880020CC(u8 *);
 
@@ -329,7 +327,7 @@ void func_88217040(void) {
         return;
     }
     one=1;
-    if(*(s32 *)(D_88234564+28)==2 && D_8823474C==0 && D_8823474D==0 && D_880068B4==one) {
+    if(D_88234564[0].state==2 && D_8823474C==0 && D_8823474D==0 && D_880068B4==one) {
         entry=D_88234750[*(s16 *)(D_88006880+8)];
         switch(D_889041B4) {
         case 0:
@@ -434,7 +432,7 @@ mode3_done:
         }
     }
 finish:
-    func_88003A00(D_88234564);
+    func_88003A00((u8 *)&D_88234564[0]);
 }
 #ifndef M2C_FIELD /* m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
@@ -634,7 +632,7 @@ void func_8821811C(void) {
     s8 buf1DC[8];
 
     if (D_880068B8 != 0) {
-        if (*(s32 *)(D_88234564 + 0x1C) != 2) {
+        if (D_88234564[0].state != 2) {
             func_882001E8();
             func_882052F8();
     if (i) { } // FAKE
@@ -824,7 +822,7 @@ void func_8821811C(void) {
                 s32 w;
 
                 func_8004D19C(0x37, 0x4F, D_8800ECCC, 0, 0);
-                func_8004D1FC((s32)SB->pA4);
+                func_8004D1FC(SB->pA4);
                 GfxRect_DrawTextured(0x55, 0x52, SB->pA4[0], SB->pA4[1], -0x10, -0x10, 0x400, 0x400, 0); w = func_80049290(8, 1, func_8004C874(0x25, 1));
                 TRF(D_800D0510++, (w + 0x6A) << 2, 0x56 << 2,
                                         ((u16)SB->pA4[1] + w + 0x6A) << 2,
@@ -845,7 +843,7 @@ void func_8821811C(void) {
                     gDPPipeSync(D_800D0510++);
                     gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255);
                     GW(0xE200001C, 0x504240);
-                    func_8004D19C(0x223, 0x4F, (s32)SB->pA0, 0, 0);
+                    func_8004D19C(0x223, 0x4F, SB->pA0, 0, 0);
                     gSPDisplayList(D_800D0510++, D_80094E00); func_8004D19C(0x22B, 0x4F, D_8800ECD8, 0, 0x200000); }
                 if (D_8823474C != 0) {
                     if (D_882347B4 == 0) { gSPDisplayList(D_800D0510++, D_80094E00);
@@ -1021,7 +1019,7 @@ void func_8821811C(void) {
         }
         gDPPipeSync(D_800D0510++); gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255);
         func_8004D334(0xEF, 0);
-        func_8004D27C((s32)SB->pA8, 0x100, 1);
+        func_8004D27C(SB->pA8, 0x100, 1);
         func_8004D40C(1);
         y = 0x93 - (*(s16 *)(D_88006880 + 0x22)); for (i = 0, pp = (*(s16 *)(D_88006880 + 0xA)) + (u8 **)D_88234750; i != n; i++, pp++, y += 0x14) { func_88000EC0(buf1DC, (*(s16 *)(D_88006880 + 0xA)) + i + 1, 1);
             ty = y + 3;

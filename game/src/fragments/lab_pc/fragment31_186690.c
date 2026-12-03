@@ -1,4 +1,6 @@
 #include "global.h"
+#include "fragment30_globals.h"
+void func_88002720(s16 *arg0, u16 arg1, F29TextMask *arg2); // PORT: as defined in fragment29_168330.c
 #include "fragment31.h"
 #include "3E40.h"
 #include "3280.h"
@@ -348,7 +350,6 @@ extern void func_882295E4(s32, s32, void (*)(void));
 extern void func_88228BCC(s32, s32, void (*)(void));
 extern void func_88206430(void);
 extern void func_880020CC(u8 *);
-extern void func_88002720(u8 *, s32, void *);
 
 extern void func_88206460(void);
 extern void func_882308A0(s32);
@@ -372,7 +373,7 @@ void func_882143EC(void) {
     if (D_8800EF58 != 0) {
         return;
     }
-    if (*(s32 *)(D_88234564 + 0xA4) != 2) {
+    if (D_88234564[2].state != 2) {
         goto done;
     }
     s = D_88234730;
@@ -870,7 +871,7 @@ extern void func_80047650(s32);
 extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw); // PORT: as defined in src/47580.c
 extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
 // PORT: func_8004C874 is declared in port_types.h
-void func_88215D4C(void) { u8 *p; p = StorageList_GetEntry(1, *D_88234730); if (((s8 *)p)[0x66] != 0) { func_8004989C(0x20); func_800496A4(0x10, 2); func_80047634(1); func_80049064(0x13F, 0x154, 1, (s32)p); func_80047650(1); func_800496A4(8, 1); func_80048E30((u8 *)D_8800687C, 0xD5, 0x196, (const char *)(p + 0x66), 1); func_800496A4(4, 1); func_80048E30((u8 *)D_8800687C, 0x13E, 0x19A, (const char *)func_8004C874(0xD, 9), 1); func_80049668(0); func_800495F8(0x161, 0x19A, 0, "%05d", *(u16 *)(p + 0x72)); } }
+void func_88215D4C(void) { u8 *p; p = StorageList_GetEntry(1, *D_88234730); if (((s8 *)p)[0x66] != 0) { func_8004989C(0x20); func_800496A4(0x10, 2); func_80047634(1); func_80049064(0x13F, 0x154, 1, p); func_80047650(1); func_800496A4(8, 1); func_80048E30((u8 *)D_8800687C, 0xD5, 0x196, (const char *)(p + 0x66), 1); func_800496A4(4, 1); func_80048E30((u8 *)D_8800687C, 0x13E, 0x19A, (const char *)func_8004C874(0xD, 9), 1); func_80049668(0); func_800495F8(0x161, 0x19A, 0, "%05d", *(u16 *)(p + 0x72)); } }
 
 /* mkdraft:func_88215E54 begin */
 extern s32 func_8004D1FC(u8 *arg0);
@@ -972,12 +973,10 @@ void func_88215E54(void)
 /* mkdraft:func_88215E54 end */
 
 /* mkdraft:func_882160F8 begin */
-extern void func_88206714(u8 *, u8);
 extern void func_88207D14(u8 *);
 extern void func_88207D80(u8, s32, s16, u8 *, u8 *, s32);
 extern void func_88215E54(void);
 extern void func_88215420(u8, u8);
-extern void func_88206CC0(u8 *, u8, s32, s16, u8 *, u8 *, void *);
 extern void StorageList_DrawRows(u8, u8);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
@@ -1005,12 +1004,12 @@ void func_882160F8(void) {
         return;
     }
 
-    if (*(s32 *)(D_88234564 + 0x1C) != 2) {
+    if (D_88234564[0].state != 2) {
         func_88206668();
         return;
     }
 
-    if (*(s32 *)(D_88234564 + 0xA4) != 2) {
+    if (D_88234564[2].state != 2) {
         func_88206714(D_88233880, D_88234730[0]);
         func_800498C4();
         func_88215C4C();

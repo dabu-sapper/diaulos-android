@@ -247,16 +247,14 @@ extern u8 D_8850D678[];
 /* Trade menu state word plus the two result words; scalar users read/write .state. */
 extern MenuResult D_88523018;
 
-/* Accessed through D_885229A0 in fragment trade_machine; fields are the offsets those accesses use, size from its allocation. */
-typedef struct unk_D_885229A0 {
-    /* 0x00 */ void *unk_00;
-    /* 0x04 */ void *unk_04;
-    /* 0x08 */ void *unk_08;
-    /* 0x0C */ void *unk_0C;
-    /* 0x10 */ char unk_10[0xC];
-    /* 0x1C */ s32 unk_1C;
-    /* 0x20 */ char unk_20[0x4];
-} unk_D_885229A0;
+/* The trade machine menu state at D_885229A0 (0x24 bytes on the N64: four window slot pointers, the blink envelope at
+ * 0x10, a flag at 0x1C and a word at 0x20).
+ * PORT: the scalars stay at their N64 offsets in n64[]; the four window pointers go at the end. */
+typedef struct TradeMenuState {
+    u8 n64[0x24];
+    LabWindowNode *windows[4]; // N64 0x00..0x0C: D_8800ED50 slots
+} TradeMenuState;
+#define TRADE_MENU ((TradeMenuState *)D_885229A0)
 extern u8 *D_885229A0; // PORT: untyped (was unk_D_885229A0 *): the block is allocated and read at N64 offsets
 
 #endif // _FRAGMENT34_H_

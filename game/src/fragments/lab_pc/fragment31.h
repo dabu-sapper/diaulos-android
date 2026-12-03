@@ -70,23 +70,26 @@ typedef struct { u16 h[0x3B]; } Rec76;
 
 struct Record0 { u8 bytes[0x74]; u16 tail; };
 
-typedef struct {
-    s16 x;
-    s16 unk_02;
-    s16 y;
-    s16 unk_06;
-    s16 unk_08;
-    s16 unk_0A;
-    struct {
-        s32 enabled;
-    } mask;
-    u8 unk_10[0xA];
-    s16 width;
-    u8 unk_1C[8];
-    s32 unk_24;
-    s32 unk_28;
-    s32 state;
-} F31Panel;
+/* The Lab PC main menu (0x30 bytes at 0x88234680 on the N64): the two panels slide in (states 0-2), the menu takes input
+ * (3), then the panels slide out (6/7 -> 4/8) and next() starts the chosen mode.
+ * PORT: C-owned (fragment31_port_globals.c) with host types; the decomp's D_88234688 (selection), D_8823468C (mask)
+ * and D_882346AC (state) are its fields. */
+typedef struct LabPcMainMenu {
+    /* 0x00 */ s16 slideX, slideXStep;   // left panel offset and its step
+    /* 0x04 */ s16 slideY, slideYStep;   // right panel offset and its step
+    /* 0x08 */ s16 selection;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ F29TextMask mask;         // rows that cannot be chosen (no Transfer Pak data)
+    /* 0x14 */ u8 unk_14[4];
+    /* 0x18 */ u8 unk_18;
+    /* 0x1A */ s16 width;                // widest item (func_88002958)
+    /* 0x1C */ void (*next)(void);       // the chosen mode's entry
+    /* 0x20 */ u8 timer;
+    /* 0x24 */ s32 nextMode;             // becomes D_88234560
+    /* 0x28 */ s32 returnState;
+    /* 0x2C */ s32 state;
+} LabPcMainMenu;
+extern LabPcMainMenu D_88234680;
 
 typedef struct { s32 a, b; } Pair8_882041F0;
 
@@ -674,7 +677,9 @@ s32 func_88205D7C(void);
 void func_88205DB0(void);
 void func_88205DE8(void);
 void func_88205E18(void);
-void func_8820659C(s16 arg0, s16 arg1, s32 arg2, s32 arg3);
+void func_8820659C(s16 arg0, s16 arg1, u8 *arg2, s32 arg3);
+void func_88206714(u8 ***arg0, u8 arg1);
+void func_88206CC0(u8 ***arg0, u8 arg1, s32 arg2, s16 arg3, void *arg4, void *arg5, void (*arg6)(void));
 void func_88206668(void);
 void func_88206C2C(u16 arg0);
 void func_88207ED0(void);
@@ -1008,7 +1013,7 @@ void LabPC_DrawStatChangeValues(void);
 void LabPC_StartStatChangeAnimation(void);
 
 
-void func_882000AC(u8 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, s32 arg5, s32 arg6, u8 arg7);
+void func_882000AC(u8 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, LabWindowCallback arg5, LabWindowCallback arg6, u8 arg7);
 void func_88200180(u8 arg0);
 void func_882001E8(void);
 void func_88200470(s32 arg0, u8 arg1);
@@ -1090,8 +1095,8 @@ void func_88232820(s32 arg0);
 void func_88232E30(s32 arg0);
 
 
-extern s32 D_8800ECD8;
-extern s32 D_882345C8;
+extern u8 *D_8800ECD8; // PORT: a pointer (fragment29_port_globals.c)
+extern u8 *D_882345C8; // PORT: a pointer (fragment31_port_globals.c)
 extern s32 D_882346F0;
 extern s32 D_882346F4;
 extern unk_D_88234700 *D_88234700;
@@ -1534,16 +1539,14 @@ typedef struct unk_D_882349A0 {
 } unk_D_882349A0;
 extern unk_D_882349A0 *D_882349A0;
 
-/* Accessed through D_882349B0 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
-typedef struct unk_D_882349B0 {
-    /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ void *unk_04;
-    /* 0x08 */ char unk_08[0xE0];
-    /* 0xE8 */ s32 unk_E8;
-    /* 0xEC */ char unk_EC[0x34];
-    /* 0x120 */ void *unk_120;
-    /* 0x124 */ char unk_124[0x100];
-} unk_D_882349B0;
+/* The two-window dialog fragment31_1A3960.c allocates at D_882349B0 (0x224 bytes on the N64).
+ * PORT: its scalar fields stay at their N64 offsets in n64[] (0x08 the menu block func_882304B0 fills, 0xE8 the
+ * cancelled flag, 0xEC an F29TextLayout, 0x124 the text); the pointers the N64 keeps in 4-byte words go at the end. */
+typedef struct LabPcDialog882349B0 {
+    u8 n64[0x224];
+    LabWindowNode *windows[2]; // N64 0x00 and 0x04: the D_8800ED50 slots of its two windows
+    u8 *strings[1];            // N64 0x120: the one-line string list of the text layout at 0xEC
+} LabPcDialog882349B0;
 extern u8 *D_882349B0; // PORT: untyped (was unk_D_882349B0 *): the block is allocated and read at N64 offsets
 
 /* Accessed through D_88234810 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
@@ -1563,7 +1566,7 @@ typedef struct unk_D_88234980 {
 } unk_D_88234980;
 extern unk_D_88234980 *D_88234980;
 
-extern u8 *D_88234564;
+extern LabWindow *D_88234564; // PORT: the Lab PC's windows (func_88200020), typed
 extern LabPCStorageList D_88234630[];
 extern s32 D_88234660;
 extern u8 *D_88234620;

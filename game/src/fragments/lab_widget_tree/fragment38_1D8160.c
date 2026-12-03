@@ -137,7 +137,7 @@ s32 LabPC_FindLevelUpEvolution(u8 *pokemon, s32 use_clock) {
                         return rule[2];
                     }
                     if (use_clock != 0) {
-                        GbSave_ReadRtcTimeWithSavedOffset(D_88006868, (s32)&days, (s32)&hour, (s32)&minute, (s32)&second);
+                        GbSave_ReadRtcTimeWithSavedOffset(D_88006868, &days, &hour, &minute, &second);
                         if (hour >= 4 && hour < 18) {
                             return 196;
                         }

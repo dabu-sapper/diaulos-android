@@ -128,7 +128,7 @@ void func_8820C258(void) {
         363, 79, 61, 112, 256, 112, 372, 112, 567, 112,
         136, 112, 154, 112, 154, 344, 174, 344, 447, 112,
         465, 112, 465, 344, 485, 344, 5, 34, func_8820C000);
-    func_8004C54C(21, (s32)&D_8800686D);
+    func_8004C54C(21, &D_8800686D);
     func_8004C8A0((u8*)D_88234710 + 0x6C, 64, 33, 19);
     func_88005B60(0, D_88000E4C, D_88000E4C, D_88000E4C);
 }
@@ -378,7 +378,7 @@ void func_8820CF8C(void) {
     if (D_8800EF58 != 0) {
         return;
     }
-    if (*(s32 *)((u8 *)D_88234564 + 0xA4) != 2 || ST_U8(0xAC) != 0 || D_880068B4 != 1) {
+    if (D_88234564[2].state != 2 || ST_U8(0xAC) != 0 || D_880068B4 != 1) {
         goto end;
     }
     if ((IDLE_A() ? 1 : 0) != 0 && (IDLE_B() ? 1 : 0) != 0 && D_882346F0 == 0) {
@@ -1267,9 +1267,7 @@ void func_8820FD80(void) {
 extern s32 func_8004CA10(u8 *);
 extern void func_88002C2C(u8, u8, u8);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern void func_88206714(u8 *, u8);
 extern void func_88207D14(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_179030.c
-extern void func_88206CC0(s32 **arg0, u8 arg1, s32 arg2, s16 arg3, void *arg4, void *arg5, void (*arg6)(void));// PORT: as defined in game/src/fragments/lab_pc/fragment31_179030.c
 extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
 extern void func_882027F0(u8 *, s32, s32, s32, s32, s32, s32);
 extern void func_88207D80(u8, s32, s16, u8 *, u8 *, s32);
@@ -1296,9 +1294,9 @@ void func_8820FDF8(void) {
             func_8822C4A0();
             func_800499EC();
         }
-    } else if (*(s32 *)((u8 *)D_88234564 + 0x1C) != 2) {
+    } else if (D_88234564[0].state != 2) {
         func_88206668();
-    } else if (*(s32 *)((u8 *)D_88234564 + 0xA4) != 2) {
+    } else if (D_88234564[2].state != 2) {
         func_88206714(D_882337E0, *(u8 *)D_88234710);
         func_800498C4();
         func_8820FD80();
@@ -1306,7 +1304,7 @@ void func_8820FDF8(void) {
     } else {
         u8 *str;
 
-    func_88207D14((s32)D_88234710 + 0xAC);
+    func_88207D14(D_88234710 + 0xAC);
     for (i = 0; i < 2; i++) {
         if (*(s16 *)((u8 *)D_88234710 + i * 0x2C + 0x36) == 0) {
             types[i] = 8;
@@ -1320,7 +1318,7 @@ void func_8820FDF8(void) {
     }
     func_88005C7C();
     func_88206CC0(D_882337E0, *(u8 *)D_88234710, *(s32 *)((u8 *)D_88234710 + 4), *(s16 *)((u8 *)D_88234710 + 8),
-                  (s32)((u8 *)D_88234710 + 0x14), (s32)((u8 *)D_88234710 + 0x40), func_8820FD58);
+                  ((u8 *)D_88234710 + 0x14), ((u8 *)D_88234710 + 0x40), func_8820FD58);
     if (*(s32 *)((u8 *)D_88234710 + 4) == 0) {
         func_8820E6A4();
     }
@@ -1359,10 +1357,10 @@ void func_8820FDF8(void) {
         }
         switch (i) {
             case 0:
-                func_80049064(0xA9, 0x53, 1, (s32)str);
+                func_80049064(0xA9, 0x53, 1, str);
                 break;
             case 1:
-                func_80049064(0x1D5, 0x53, 1, (s32)str);
+                func_80049064(0x1D5, 0x53, 1, str);
                 break;
         }
         j++;

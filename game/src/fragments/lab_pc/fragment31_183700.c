@@ -1,4 +1,6 @@
 #include "global.h"
+#include "fragment30_globals.h"
+void func_88002720(s16 *arg0, u16 arg1, F29TextMask *arg2); // PORT: as defined in fragment29_168330.c
 #include "fragment31.h"
 #include "47580.h"
 #include "3E40.h"
@@ -501,7 +503,6 @@ extern void *func_8004C874(s32 arg0, s32 arg1); // PORT: as defined in src/4CC20
 extern void func_88206508(void *arg0, u8 *arg1); // PORT: as defined in src/fragments/lab_pc/fragment31_179030.c
 extern void func_88001900(void);
 extern void func_880020CC(void *);
-extern void func_88002720(void *, u16, void *);
 extern void func_882064B4(s32, void *, void *, void *);
 extern s32 func_88200D04(s32);
 extern void func_882295E4(s32, s32, void *);
@@ -529,7 +530,7 @@ void func_88211550(void) {
     if (D_8800EF58 != 0) {
         return;
     }
-    if (*(s32 *)((u8 *)D_88234564 + 0xA4) == 2 && P8[0x64] == 0 && D_880068B4 == 1) {
+    if (D_88234564[2].state == 2 && P8[0x64] == 0 && D_880068B4 == 1) {
         if (EMPTY0 != 0 && EMPTY1 != 0 && D_882346F0 == 0 &&
             ((P8[0] == 0 && (BTN & 0x10) != 0) || (P8[0] == 1 && (BTN & 0x20) != 0))) {
             func_800226C0(0x135);
@@ -980,8 +981,6 @@ extern s32 func_88000808();
 extern u8 func_880032C4(void);
 extern void func_88005C7C(void);
 extern void func_88005F08(void);
-extern s32 func_88206714();
-extern s32 func_88206CC0();
 extern void func_88207D14(u8 *arg0);
 extern s32 func_88207D80();
 extern void func_882125C0(u8 arg0, u8 arg1);
@@ -997,14 +996,14 @@ void func_88212EA0(void)
 
   if (D_880068B8 != 0)
   {
-    if ((*((s32 *) (((u8 *) (D_88234564)) + 0x1C))) != 2)
+    if (D_88234564[0].state != 2)
     {
       func_88206668();
       return;
     }
-    if ((*((s32 *) (((u8 *) (D_88234564)) + 0xA4))) != 2)
+    if (D_88234564[2].state != 2)
     {
-      func_88206714(&D_88233800, *((u8 *) (((u8 *) ((u32) D_88234720)) + 0)));
+      func_88206714(D_88233800, *((u8 *) (((u8 *) ((u32) D_88234720)) + 0)));
       func_800498C4();
       func_88212E00();
       func_800499EC();
@@ -1030,7 +1029,7 @@ void func_88212EA0(void)
     }
 
     func_88005C7C();
-    func_88206CC0(&D_88233800, *((u8 *) (((u8 *) ((u32) D_88234720)) + 0)), *((s32 *) (((u8 *) ((u32) D_88234720)) + 4)), *((s16 *) (((u8 *) ((u32) D_88234720)) + 8)), ((u8 *) ((u32) D_88234720)) + 0xC, ((u8 *) ((u32) D_88234720)) + 0x38, &D_88000E4C);
+    func_88206CC0(D_88233800, *((u8 *) (((u8 *) ((u32) D_88234720)) + 0)), *((s32 *) (((u8 *) ((u32) D_88234720)) + 4)), *((s16 *) (((u8 *) ((u32) D_88234720)) + 8)), ((u8 *) ((u32) D_88234720)) + 0xC, ((u8 *) ((u32) D_88234720)) + 0x38, &D_88000E4C);
  do { gSPDisplayList(D_800D0510++, D_80094E00); func_88000808(D_8800686C, 0x46, 0x50, 1, 0x200000); func_8004D19C(0x238, 0x50, D_882345C8, 1, 0x200000); gSPDisplayList(D_800D0510++, D_80094F50); func_800498C4(); } while (0);
     func_880006BC((u8 *)&D_88005FA0);
     *((s32 *) (((u8 *) ((u32) D_88234720)) + 0x74)) = 0;

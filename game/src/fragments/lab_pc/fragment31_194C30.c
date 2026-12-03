@@ -198,7 +198,6 @@ extern s32 func_8821B95C(void);
 extern s32 func_8821B468(void);
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
 extern s32 func_88216D98(s8, s8);
-extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, void *, void *, void *, void *, s32, s32);
 void func_88221F54(s8 arg0, s8 arg1) {
     u32 i;
     u8 count;
@@ -247,7 +246,7 @@ void func_88221F54(s8 arg0, s8 arg1) {
                 for (i = 0; i < count; i++) {
                     M31->enabled[i] = 1 - func_8821B884(i);
                     style = (M31->enabled[i] == 0) ? 0x1A : 0x19;
-                    func_8004C54C(0x19, (s32)func_8004C874(0x25, i + 0x3F));
+                    func_8004C54C(0x19, func_8004C874(0x25, i + 0x3F));
                     M31->items[i] = func_8004C8A0(M31->bufs[i], 0x40, 0x25, style);
                 }
                 break;
@@ -278,7 +277,7 @@ void func_88221F54(s8 arg0, s8 arg1) {
                 M31->items[0] = func_8004C874(0x25, 0x17);
                 M31->enabled[1] = 1 - func_8821B95C();
                 style = (M31->enabled[1] == 0) ? 0x1A : 0x19;
-                func_8004C54C(0x19, (s32)func_8004C874(0x25, 0x24));
+                func_8004C54C(0x19, func_8004C874(0x25, 0x24));
                 M31->items[1] = func_8004C8A0(M31->bufs[1], 0x40, 0x25, style);
                 break;
             case 6:
@@ -289,7 +288,7 @@ void func_88221F54(s8 arg0, s8 arg1) {
                         M31->enabled[i] = 1 - func_8821B8EC(i);
                     }
                     style = (M31->enabled[i] == 0) ? 0x1A : 0x19;
-                    func_8004C54C(0x19, (s32)func_8004C874(0x25, i + 0x25));
+                    func_8004C54C(0x19, func_8004C874(0x25, i + 0x25));
                     M31->items[i] = func_8004C8A0(M31->bufs[i], 0x40, 0x25, style);
                 }
                 break;
@@ -320,7 +319,7 @@ void func_88221F54(s8 arg0, s8 arg1) {
     func_88002AA8(M31->menu, 0, (u8 **)M31->items, count, 8, 1, 6, 15, 16, 13, 16, 1, cursor, &flags);
     idx = func_88004804(M31->menu, 0, func_88216D98(arg0, arg1), 0x93, 0, 1, 0xDC, 0xDC, 0xB4, func_88221C54,
                         func_88221F28, func_882219B0, func_882219D8, 0, 0);
-    M31->unk0 = (u8 *)D_8800ED50 + idx * 0x4C;
+    M31->unk0 = (u8 *)&D_8800ED50[idx];
     D_880068B4 = 0;
     M31->unk130 = 1;
 }

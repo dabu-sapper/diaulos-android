@@ -359,9 +359,6 @@ void func_88223850(void) {
 }
 
 // PORT: Util_Malloc is declared in port_types.h
-extern s32 func_88004804(s32, s32, s16, s16, s32, s32, s32, s32, s32,
-                         void (*)(void), void (*)(void), void (*)(void),
-                         void (*)(void), s32, s32);
 
 
 void func_882241B8(void) {
@@ -373,7 +370,7 @@ void func_882241B8(void) {
     result = func_88004804(0, 3, 167, 146, 0, 1, 220, 220, 180,
                            func_882235CC, func_88223850, func_88223320,
                            func_88223348, 0, 0);
-    *(void **)D_88234850 = (u8 *)D_8800ED50 + result * 0x4C;
+    *(void **)D_88234850 = (u8 *)&D_8800ED50[result];
     *(s16 *)(*(s32 *)D_88234850 + 0x10) = 253;
     *(s16 *)(*(s32 *)D_88234850 + 0x12) = 303;
     D_880068B4 = 0;

@@ -225,7 +225,6 @@ extern u8 D_88234758[];
 extern const char D_88234390[];
 extern s32 func_80049290(s32 font, s32 flags, const char *text);
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 
 // Allocates a 0x20-byte object at D_88234840 whose first word points at entry
 // func_88004804(...) of the 0x4C-byte table at D_8800ED50. Fields 0x10/0x12 of that entry are
@@ -238,7 +237,7 @@ void func_88223120(void) {
     s16 y;
 
     D_88234840 = Util_Malloc(0x20);
-    *(void **) D_88234840 = (void *) ((u8 *)D_8800ED50 + func_88004804(NULL, 3, 167, 146, 0, 1, 220, 220, 180, &func_882226F0, &func_88222CBC, (s32 *) func_88222690, (s32 *) func_882226B4, 2, 0) * 0x4C);
+    *(void **) D_88234840 = (void *) ((u8 *)&D_8800ED50[func_88004804(NULL, 3, 167, 146, 0, 1, 220, 220, 180, &func_882226F0, &func_88222CBC, (s32 *) func_88222690, (s32 *) func_882226B4, 2, 0)]);
     *(s16 *) ((u8 *) *(void **) ((u8 *)D_88234840) + 0x10) = 272;
     *(s16 *) ((u8 *) *(void **) ((u8 *)D_88234840) + 0x12) = 126;
     D_88234840->unk_04 = D_88234758[2];

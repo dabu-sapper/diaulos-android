@@ -8,7 +8,6 @@
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: Util_Malloc is declared in port_types.h
 void func_800226C0(u32);
-void func_88002720(s16*, u16, s32*);
 void func_88004990(u8, u8);
 
 
@@ -32,7 +31,7 @@ void func_88228A48(void) {
         func_88001900();
         D_880068B4 = 1;
     }
-    Util_Free((s32)D_88234890);
+    Util_Free(D_88234890);
 }
 
 void func_88228AB4(void) {
@@ -69,7 +68,6 @@ void func_88228BA4(void) {
 
 // PORT: func_8004C874 is declared in port_types.h
 u8 *func_88002AA8(u8 *node, s32 align, u8 **strings, u16 count, s32 font, s16 spacingX, s16 spacingY, s16 left, s16 right, s16 top, s16 bottom, s32 constrain, s16 selection, void *mask);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
-s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 
 
 
@@ -84,7 +82,7 @@ void func_88228BCC(s16 arg0, s16 arg1, s32 arg2)
   *((s32 *) (((u8 *) D_88234890) + 0x10)) = 4;
   *((s16 *) (((u8 *) D_88234890) + 0x14)) = 1;
   *((s16 *) (((u8 *) D_88234890) + 0x16)) = 4;
-  *((void **) (((u8 *) D_88234890) + 0)) = (void *) ((func_88004804(D_88234890 + 4, 2, arg0, arg1, 4, 1, 0xDC, 0xDC, 0xB4, &func_88228AB4, &func_88228BA4, &func_88228A20, &func_88228A48, 0, 0) * 0x4C) + ((u8 *)&D_8800ED50));
+  *((void **) (((u8 *) D_88234890) + 0)) = (void *) ((u8 *)&D_8800ED50[func_88004804(D_88234890 + 4, 2, arg0, arg1, 4, 1, 0xDC, 0xDC, 0xB4, &func_88228AB4, &func_88228BA4, &func_88228A20, &func_88228A48, 0, 0)]);
   D_880068B4 = 0;
   *((s32 *) (((u8 *) D_88234890) + 0x60)) = arg2;
 }

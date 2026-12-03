@@ -1,4 +1,6 @@
 #include "global.h"
+#include "fragment30_globals.h"
+void func_88002720(s16 *arg0, u16 arg1, F29TextMask *arg2); // PORT: as defined in fragment29_168330.c
 #include "controller.h"
 #include "fragment38.h"
 #include "269B0.h"
@@ -122,7 +124,6 @@ void func_8890077C(void) {
     Input_SetRepeatController(D_80087200);
 }
 
-extern void func_88002720(s16 *,u16,void *);
 extern void func_88004990(u8, s32);
 
 void LabPC_HandleChoiceInput(void) {
@@ -213,8 +214,6 @@ void func_88900ADC(void) {
 
 typedef struct LabPCChoiceDialog LabPCChoiceDialog;
 extern void LabPC_InitTwoChoiceDialog(LabPCChoiceDialog *);
-extern u8 func_88004804(s32,s32,s16,s16,s32,s32,u8,u8,u8,
-                         s32 *,s32 *,s32 *,s32 *,u8,u8);
 
 
 void LabPC_OpenChoiceWindow(s32 mode) {
@@ -237,10 +236,10 @@ void LabPC_OpenChoiceWindow(s32 mode) {
     }
     LabPC_InitTwoChoiceDialog((LabPCChoiceDialog *)(D_88904190 + 4));
     slot = func_88004804(
-        (s32)(D_88904190 + 8), 0, x, y, style, 1,
+        (D_88904190 + 8), 0, x, y, style, 1,
         *(u8 *)(D_88904190 + 297), *(u8 *)(D_88904190 + 298), *(u8 *)(D_88904190 + 299),
         (s32 *)LabPC_HandleChoiceInput, (s32 *)func_88900ADC, (s32 *)func_8890077C, (s32 *)func_88900754, 1, 2);
-    *(u8 **)(D_88904190 + 4) = (u8 *)D_8800ED50 + slot * 76;
+    *(u8 **)(D_88904190 + 4) = (u8 *)&D_8800ED50[slot];
     *(u8 *)(D_88904190 + 300) = 3;
 }
 
@@ -297,7 +296,7 @@ void func_88900DB4(void) {
         *(u8 *)(D_88904190 + 0x12A),
         *(u8 *)(D_88904190 + 0x12B),
         (s32 *)LabPC_HandleMovePaneInput, (s32 *)func_88900D8C, (s32 *)func_88900C54, (s32 *)&D_88000E4C, 1, 1);
-    *(u8 **)(D_88904190 + 0x48) = (u8 *)D_8800ED50 + result * 0x4C;
+    *(u8 **)(D_88904190 + 0x48) = (u8 *)&D_8800ED50[result];
     *(s16 *)(*(u8 **)(D_88904190 + 0x48) + 0x10) = 0xBE;
     *(s16 *)(*(u8 **)(D_88904190 + 0x48) + 0x12) = 0xC5;
     *(u8 *)(D_88904190 + 0x12C) = 3;
@@ -787,11 +786,11 @@ u8 LabPC_OpenEvolutionView(s32 kind, u8 *pokemon, s8 slot, s32 context,
         *(s32 *)(D_88904190 + 328) = 71;
         *(s32 *)(D_88904190 + 332) = 72;
     }
-    *(u8 **)(D_88904190 + 0) = (u8 *)D_8800ED50 + func_88004804(
+    *(u8 **)(D_88904190 + 0) = (u8 *)&D_8800ED50[func_88004804(
         0, 3, (s16)(*(s8 *)(D_88904190 + 301) + 159),
         (s16)(*(s8 *)(D_88904190 + 302) + 146), 0, 2,
         *(u8 *)(D_88904190 + 297), *(u8 *)(D_88904190 + 298), *(u8 *)(D_88904190 + 299),
-        (s32 *)func_88900F54, (s32 *)func_88901A24, cb2, cb3, delay, 0) * 76;
+        (s32 *)func_88900F54, (s32 *)func_88901A24, cb2, cb3, delay, 0)];
     *(s16 *)(*(u8 **)(D_88904190 + 0) + 16) = 376;
     *(s16 *)(*(u8 **)(D_88904190 + 0) + 18) = 303;
     *(s32 *)(D_88904190 + 92) = kind;
@@ -800,7 +799,7 @@ u8 LabPC_OpenEvolutionView(s32 kind, u8 *pokemon, s8 slot, s32 context,
     *(s32 *)(D_88904190 + 284) = context;
     *(void (**)(void))(D_88904190 + 304) = done;
     HAL_Strcpy((s8 *)(D_88904190 + 108), (s8 *)(pokemon + 52));
-    func_8005DC48(slot, (s32)(D_88904190 + 140));
+    func_8005DC48(slot, (D_88904190 + 140));
     func_88902624(kind, pokemon, slot);
     *(u8 *)(D_88904190 + 300) = 3;
     *(u8 *)(D_88904190 + 296) = 0;

@@ -1,4 +1,6 @@
 #include "global.h"
+#include "fragment30_globals.h"
+void func_88002720(s16 *arg0, u16 arg1, F29TextMask *arg2); // PORT: as defined in fragment29_168330.c
 #include "fragment31.h"
 #include "35D40.h"
 #include "36300.h"
@@ -151,7 +153,6 @@ s32 func_88224688(void) {
 extern void func_88001900(void);
 extern void func_880020CC(void *);
 extern void func_8800225C(void *, s16, s16);
-extern void func_88002720(s16 *, u16, void *);
 extern s32 func_8821B79C(void);
 extern void func_8821C0B0(void);
 
@@ -453,7 +454,6 @@ extern u8 D_88234758[];
 extern s32 func_8800005C(void);
 extern void func_88000288(void *arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7);
 extern void func_88001C6C(void *arg0, u16 arg1, u8 arg2, s16 arg3, u8 arg4, s16 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9, s32 arg10);
-extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 
 
 void func_882254B8(void)
@@ -485,7 +485,7 @@ void func_882254B8(void)
   u8 temp_v0;
   void *temp_t0;
   D_88234860 = Util_Malloc(0x144);
-    *((void **) (((u8 *) D_88234860) + 0)) = (void *) ((func_88004804(NULL, 3, 0xA7, 0x7C, 0, 1, 0xDC, 0xDC, 0xB4, &func_882246FC, &func_8822497C, (s32 *) func_882243C0, (s32 *) func_882243E8, 0, 0) * 0x4C) + (u8 *)D_8800ED50);
+    *((void **) (((u8 *) D_88234860) + 0)) = (void *) ((u8 *)&D_8800ED50[func_88004804(NULL, 3, 0xA7, 0x7C, 0, 1, 0xDC, 0xDC, 0xB4, &func_882246FC, &func_8822497C, (s32 *) func_882243C0, (s32 *) func_882243E8, 0, 0)]);
     *((s16 *) (((u8 *) (*((void **) (((u8 *) D_88234860) + 0)))) + 0x10)) = 0x16F;
       // FAKE: the stores below and the fill loop share one physical source
       // line. Splitting them changes IDO's line-based grouping of statements and
@@ -992,7 +992,7 @@ void func_88226378(void) {
 extern s32 func_80049290(s32,s32,void *);
 extern void func_88002820(s16 x, s16 y, s8 style, u8 **text, u16 count, s16 spacing, void *mask); // PORT: as defined (mask is an F29TextMask) in src/fragments/pokemon_lab_support/fragment29_168330.c
 
-extern u8 *D_882345CC;
+extern u8 *D_882345CC; // PORT: a pointer (fragment31_port_globals.c)
 extern void func_88002BA0();
 extern void func_8004D27C();
 extern void func_8004D1FC();
@@ -1227,7 +1227,7 @@ void func_88227224(void) {
     } else {
         var_s1_2 = 2;
     }
-    M2C_FIELD(D_88234870, void **, 4) = (void *) ((func_88004804(NULL, 3, 0xA7, 0x92, 0, 1, 0xDC, 0xDC, 0xB4, &func_88226378, &func_88226918, func_88225C20, func_88225C48, var_s1_2, 0) * 0x4C) + (u8 *)D_8800ED50);
+    M2C_FIELD(D_88234870, void **, 4) = (void *) ((u8 *)&D_8800ED50[func_88004804(NULL, 3, 0xA7, 0x92, 0, 1, 0xDC, 0xDC, 0xB4, &func_88226378, &func_88226918, func_88225C20, func_88225C48, var_s1_2, 0)]);
     M2C_FIELD(M2C_FIELD(D_88234870, void **, 4), s16 *, 0x10) = 0xCA;
     M2C_FIELD(M2C_FIELD(D_88234870, void **, 4), s16 *, 0x12) = 0xA7;
     if (func_8003514C() == 0) {
@@ -1235,11 +1235,11 @@ void func_88227224(void) {
     } else {
         var_v0 = 0x7E;
     }
-    M2C_FIELD(D_88234870, void **, 8) = (void *) ((func_88004804(D_88234870 + 0x10, 1, 0x175, var_v0, 0, 1, 0x96, 0x96, 0x82, (s32) D_88000E4C, (s32) D_88000E4C, (void (*)()) (s32) D_88000E4C, (void (*)()) (s32) D_88000E4C, var_s1_2, 0) * 0x4C) + (u8 *)D_8800ED50);
+    M2C_FIELD(D_88234870, void **, 8) = (void *) ((u8 *)&D_8800ED50[func_88004804(D_88234870 + 0x10, 1, 0x175, var_v0, 0, 1, 0x96, 0x96, 0x82, D_88000E4C, D_88000E4C, (void (*)()) (s32) D_88000E4C, (void (*)()) (s32) D_88000E4C, var_s1_2, 0)]);
     if (M2C_FIELD(D_88234870, u8 *, 0) == 3) {
         M2C_FIELD(D_88234870, void **, 0x74) = func_8004C874(0x25, (void *)0x36);
         func_88002AA8(D_88234870 + 0x40, 0, D_88234870 + 0x74, 1, 8, 1, 6, 0xF, 0x12, 0xD, 0x10, 0, 0, &D_88006020);
-        M2C_FIELD(D_88234870, void **, 0xC) = (void *) ((func_88004804(D_88234870 + 0x40, 0, 0x170, 0x13D, 2, 1, 0x96, 0x96, 0x82, (s32) D_88000E4C, (s32) D_88000E4C, (void (*)()) (s32) D_88000E4C, (void (*)()) (s32) D_88000E4C, var_s1_2, 0) * 0x4C) + (u8 *)D_8800ED50);
+        M2C_FIELD(D_88234870, void **, 0xC) = (void *) ((u8 *)&D_8800ED50[func_88004804(D_88234870 + 0x40, 0, 0x170, 0x13D, 2, 1, 0x96, 0x96, 0x82, D_88000E4C, D_88000E4C, (void (*)()) (s32) D_88000E4C, (void (*)()) (s32) D_88000E4C, var_s1_2, 0)]);
     }
     D_880068B4 = 0;
     M2C_FIELD(D_88234870, u8 **, 0x98) = Util_Malloc(M2C_FIELD(D_88234870, u16 *, 0x18));
@@ -1273,7 +1273,7 @@ void func_882277F8(void) {
     Util_Free(*(s32 *)((u8 *)D_88234880 + 0x28));
     Util_Free(*(s32 *)((u8 *)D_88234880 + 0x38));
     Util_Free(*(s32 *)((u8 *)D_88234880 + 0x3C));
-    Util_Free((s32)D_88234880);
+    Util_Free(D_88234880);
 }
 
 extern void func_88001900(void);
@@ -1315,7 +1315,6 @@ void func_88227A04(void *arg0) {
 }
 
 extern s32 func_8800005C(void);
-extern void func_88002720(s16 *, u16, void *);
 extern s32 func_88203FB4(void);
 
 
@@ -1590,7 +1589,7 @@ void func_88228390(void) {
     }
     idx = func_88004804(0, 3, 0xA7, 0x92, 0, 1, 0xDC, 0xDC, 0xB4, func_88227A60, func_88227EE8, func_882277D0,
                         func_882278EC, 2, 0);
-    *(u8 **)D_88234880 = &((u8 *)D_8800ED50)[idx * 0x4C];
+    *(u8 **)D_88234880 = (u8 *)&D_8800ED50[idx];
     *(s16 *)(*(u8 **)D_88234880 + 0x10) = 0xB0;
     *(s16 *)(*(u8 **)D_88234880 + 0x12) = 0x97;
     if (func_8003514C() == 0) {
@@ -1603,8 +1602,8 @@ void func_88228390(void) {
     } else {
         Color_SetRGB(&color, 0x96, 0x96, 0x82);
     }
-    *(u8 **)((u8 *)D_88234880 + 4) = ((T4C *)D_8800ED50)[func_88004804((u8 *)D_88234880 + 8, 1, 0x15B, posX, 0, 1, color.r, color.g, color.b, (s32 *)(s32)D_88000E4C,
-                        (s32 *)(s32)D_88000E4C, (s32 *)(s32)D_88000E4C, (s32 *)(s32)D_88000E4C, 2, 0)].b;
+    *(u8 **)((u8 *)D_88234880 + 4) = (u8 *)&D_8800ED50[func_88004804((u8 *)D_88234880 + 8, 1, 0x15B, posX, 0, 1, color.r, color.g, color.b, (s32 *)(s32)D_88000E4C,
+                        (s32 *)(s32)D_88000E4C, (s32 *)(s32)D_88000E4C, (s32 *)(s32)D_88000E4C, 2, 0)];
     D_880068B4 = 0;
     *(s32 *)((u8 *)D_88234880 + 0x64) = 1;
     for (j = 0; j < 3; j++) {

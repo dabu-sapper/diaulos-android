@@ -182,7 +182,6 @@ void func_8822D874(void) {
 // PORT: func_8004C874 is declared in port_types.h
 // PORT: func_8004C54C is declared in port_types.h
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
-extern u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8, s32 *, s32 *, s32 *, s32 *, u8, u8);
 
 
 // Create the two-choice sort dialog and attach its input and lifecycle callbacks.
@@ -214,7 +213,7 @@ void LabPC_CreateSortDialog(s32 collection, void *selection, void *label_overrid
         label = func_8004C874(33, 21);
         break;
     }
-    func_8004C54C(74, (s32)label);
+    func_8004C54C(74, label);
     *(void **)(D_88234940 + 12) = func_8004C8A0((u8 *)D_88234940 + 0x5C, 128, 33, 27);
     *(s32 *)(D_88234940 + 8) = 0;
     *(s32 *)(D_88234940 + 16) = 4;
@@ -222,7 +221,7 @@ void LabPC_CreateSortDialog(s32 collection, void *selection, void *label_overrid
     *(s16 *)(D_88234940 + 22) = 4;
     slot = func_88004804(D_88234940 + 4, 2, 320, 240, 4, 1, 220, 220, 180,
         (s32 *)LabPC_UpdateSortDialogInput, (s32 *)func_8822D874, (s32 *)func_8822D750, (s32 *)func_8822D778, 0, 0);
-    *(u8 **)D_88234940 = (u8 *)D_8800ED50 + 76 * slot;
+    *(u8 **)D_88234940 = (u8 *)&D_8800ED50[slot];
     D_880068B4 = 0;
 }
 
@@ -249,7 +248,7 @@ void LabPC_DestroyOwnedLists(void) {
     Util_Free(*(s32 *)((u8 *)D_88234950 + 0x50));
     Util_Free(*(s32 *)((u8 *)D_88234950 + 0x60));
     Util_Free(*(s32 *)((u8 *)D_88234950 + 0x64));
-    Util_Free((s32)D_88234950);
+    Util_Free(D_88234950);
 }
 
 void func_8822DC34(void) {
@@ -461,7 +460,7 @@ void func_8822E290(u8 arg0, LabPCBytePair *arg1, LabPCBytePair *arg2) {
             } else list->flags[i] = 0;
         }
     }
-    ((LabPCListChoiceState *)D_88234950)->unk_08 = D_8800ED50 + func_88004804((s32)&((LabPCListChoiceState *)D_88234950)->unk_30, 1, side_x, 104, side, 1, rgb[0], rgb[1], rgb[2],
+    ((LabPCListChoiceState *)D_88234950)->unk_08 = D_8800ED50 + func_88004804(&((LabPCListChoiceState *)D_88234950)->unk_30, 1, side_x, 104, side, 1, rgb[0], rgb[1], rgb[2],
         (s32 *)D_88000E4C, (s32 *)D_88000E4C, (s32 *)D_88000E4C, (s32 *)D_88000E4C, 0, 0) * 76;
     D_880068B4 = 0;
 }

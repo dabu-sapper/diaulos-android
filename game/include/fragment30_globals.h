@@ -50,11 +50,55 @@ typedef struct {
 // PORT: typed (was u8[]) so the lifter lifts it in host layout; a one-element array keeps the decomp's uses
 extern F29TextMask D_88006020[1];
 
-/* 0x4C-byte node entries allocated by fragment 30; fragments 29-38 reach them by byte offset. */
-typedef struct {
-    u8 unk_00[0x4C];
-} unk_D_8800ED50;
-extern unk_D_8800ED50 D_8800ED50[];
+/* A Lab UI window (0x44 bytes on the N64): the framed boxes of the Lab, Lab PC, trade machine and Pokédex menus.
+ * func_88003A00 animates it open (state 1) and closed (state 3), and func_880040D4/func_88004180 call its update and
+ * draw callbacks while it is open.
+ * PORT: the scalar fields keep their N64 offsets, since many callers still reach them by byte offset; the four
+ * callbacks, which the N64 keeps in 4-byte words at 0x34..0x40, are host pointers at the end (pack(4) keeps the first
+ * at 0x34), so callers must name them. sizeof is 0x54 on the host, not 0x44. */
+typedef void (*LabWindowCallback)(void);
+#pragma pack(push, 4)
+typedef struct LabWindow {
+    /* 0x00 */ s16 x, y;               // current rect, grows toward the target while opening
+    /* 0x04 */ u16 width, height;
+    /* 0x08 */ s16 targetX, targetY;   // F29Rect starts here (8 bytes before it)
+    /* 0x0C */ u16 targetWidth, targetHeight;
+    /* 0x10 */ s32 anchor;             // func_88003480 mode
+    /* 0x14 */ s32 style;              // 3 = zooms open; 1/2 framed boxes
+    /* 0x18 */ u8 red, green, blue;
+    /* 0x1C */ s32 state;              // 0 closed, 1 opening, 2 open, 3 closing
+    /* 0x20 */ s8 timer;
+    /* 0x24 */ s32 contentKind;        // 0 F29TextLayout, 1 two string lists, 2 heading + text
+    /* 0x28 */ s32 updateEnabled;
+    /* 0x2C */ s32 drawEnabled;
+    /* 0x30 */ s32 frameVisible;
+    /* 0x34 */ LabWindowCallback update;
+    /*      */ LabWindowCallback draw;
+    /*      */ LabWindowCallback onOpened;
+    /*      */ LabWindowCallback onClosed;
+} LabWindow;
+
+/* fragment 30's six window slots (0x4C bytes each on the N64), handed out by func_88004804. */
+typedef struct LabWindowNode {
+    /* 0x00 */ u8 id;
+    /* 0x01 */ u8 group;               // which of the four draw passes of func_88004180 draws it
+    /* 0x02 */ u8 pad_02[2];
+    /* 0x04 */ LabWindow window;
+    /*      */ void *content;          // N64 0x48: the F29TextLayout (or list data) the window sizes itself to
+} LabWindowNode;
+#pragma pack(pop)
+// PORT: C-owned (fragment29_port_globals.c): the lifter sized it as one 0x50-byte entry, so slots 1..5 overran
+// into the next symbols. The decomp's D_8800ED9C/EDE8/EE34/EE80/EECC are &D_8800ED50[1..5].
+extern LabWindowNode D_8800ED50[6];
+// PORT: payload is the window's content pointer and p0..p3 its callbacks (update, draw, onOpened, onClosed)
+void func_880046EC(void *payload, s32 mode, s16 x, s16 y, s32 a, s32 b, u8 r, u8 g, u8 blue, LabWindowCallback p0,
+                   LabWindowCallback p1, LabWindowCallback p2, LabWindowCallback p3, u8 delay, u8 kind, void *storage);
+u8 func_88004804(void *payload, s32 mode, s16 x, s16 y, s32 a, s32 b, u8 r, u8 g, u8 blue, LabWindowCallback p0,
+                 LabWindowCallback p1, LabWindowCallback p2, LabWindowCallback p3, u8 delay, u8 kind);
+void func_880048D4(void *payload, s32 mode, s16 x, s16 y, s32 a, s32 b, u8 r, u8 g, u8 blue, LabWindowCallback p0,
+                   LabWindowCallback p1, LabWindowCallback p2, LabWindowCallback p3, u8 delay, u8 kind, s32 slot);
+void func_88003A00(u8 *window);
+void func_88003FBC(void *window);
 
 /* Bytes fragment 30 copies the GB Tower port D_88006868 into (D_8800EF41) and its neighbor. */
 extern s8 D_8800EF41;

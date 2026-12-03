@@ -436,7 +436,6 @@ extern s32 func_8005CB38(s32, s32);
 extern void *func_8005EE88(s32 arg0, s32 arg1, void *arg2);// PORT: as defined in game/src/585D0.c
 // PORT: func_8004C874 is declared in port_types.h
 // PORT: func_8004C54C is declared in port_types.h
-extern s32 func_88004804(void *, s32, s32, s32, s32, s32, s32, s32, s32, void *, void *, void *, void *, s32, s32);
 
 
 

@@ -391,8 +391,6 @@ extern s32 func_88002958(u8 **, s32, s32, s32); // PORT: a string array
 // Returns the selected resource address as a 32-bit word.
 //@src/4CC20.c
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_880048D4(s32, s32, s16, s16, s32, s32, u8, u8, u8,
-                           s32 *, s32 *, s32 *, s32 *, u8, u8, s32);
 extern s32 D_8800EDE8;
 void func_885075A8(void) {
     s8 pad;
@@ -566,7 +564,7 @@ void func_88507FA8(s32 arg0) {
     D_88523018.unk_04 = 0;
     D_88523018.unk_08 = 0;
     for (i = 0; i < 6; i++) {
-        D_88523010->windows[i] = (u8 *)D_8800ED50 + i * 76;
+        D_88523010->windows[i] = (u8 *)&D_8800ED50[i];
     }
     func_880048D4(0, 3, 73, 88, 0, 1, 230, 255, 240,
         (s32 *)func_88507724, (s32 *)func_8850779C,

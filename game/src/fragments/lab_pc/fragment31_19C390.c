@@ -28,7 +28,7 @@ void func_88229138(void) {
         func_88001900();
         D_880068B4 = 1;
     }
-    Util_Free((s32)D_882348B0);
+    Util_Free(D_882348B0);
 }
 
 /* mkdraft:func_882291A4 begin */
@@ -161,7 +161,6 @@ extern s32 func_8004C54C(s32 index, const void *value); // PORT: as defined in s
 extern void *func_8004C874(s32 arg0, s32 arg1); // PORT: as defined in src/4CC20.c
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
 extern u8 *func_88002AA8(u8 *node, s32 align, u8 **strings, u16 count, s32 font, s16 spacingX, s16 spacingY, s16 left, s16 right, s16 top, s16 bottom, s32 constrain, s16 selection, void *mask);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
-extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 
 
 
@@ -234,14 +233,14 @@ void func_882295E4(s16 arg0, s16 arg1, s32 arg2)
   func_88000288(((u8 *) D_882348B0) + 0x1A0, 0, 0xFF, 0x1E, (s32) (a.spread + e.x), (s32) ((b.spread * 1.0f) + ((7.0f * new_var) / 60.0f)), (s32) ((c.spread * 1.0f) + ((3.0f * ((f32) c.raw)) / 60.0f)), (s32) ((d.spread * 1.0f) + ((6.0f * ((f32) d.raw)) / 60.0f)));
 
   sprintf((char *) (((u8 *) D_882348B0) + 0x54), "<COL1,LOAD,240,120,30,%d>", *((s16 *) (((u8 *) D_882348B0) + 0x1A2)));
-  func_8004C54C(0x47, (s32) (((u8 *) D_882348B0) + 0x54));
+  func_8004C54C(0x47, (((u8 *) D_882348B0) + 0x54));
   *((void **) (((u8 *) D_882348B0) + 0xC)) = func_8004C8A0(((u8 *) D_882348B0) + 0x94, 0x100, 0x27, 1);
   *((s32 *) (((u8 *) D_882348B0) + 8)) = 0;
   *((s32 *) (((u8 *) D_882348B0) + 0x10)) = 4;
   *((s16 *) (((u8 *) D_882348B0) + 0x14)) = 1;
   *((s16 *) (((u8 *) D_882348B0) + 0x16)) = 4;
 
-  *((void **) (((u8 *) D_882348B0) + 0)) = (void *) ((func_88004804(((u8 *) D_882348B0) + 4, 2, arg0, arg1, 4, 1, 0xDC, 0xDC, 0xB4, &func_882291A4, (s32 *) func_882295BC, (s32 *) func_88229110, (s32 *) func_88229138, 0, 0) * 0x4C) + (u8 *)D_8800ED50);
+  *((void **) (((u8 *) D_882348B0) + 0)) = (void *) ((u8 *)&D_8800ED50[func_88004804(((u8 *) D_882348B0) + 4, 2, arg0, arg1, 4, 1, 0xDC, 0xDC, 0xB4, &func_882291A4, (s32 *) func_882295BC, (s32 *) func_88229110, (s32 *) func_88229138, 0, 0)]);
   D_880068B4 = 0;
   *((s32 *) (((u8 *) D_882348B0) + 0x1B4)) = arg2;
 

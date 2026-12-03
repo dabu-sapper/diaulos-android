@@ -29,7 +29,6 @@ typedef struct LabPCChoiceDialog {
 extern void func_88002820(s16,s16,s8,u8 **,u16,s16,LabPCTextMask *);
 // PORT: func_8004C874 is declared in port_types.h
 extern u8 *func_88002AA8(u8 *,s32,u8 **,u16,s32,s16,s16,s16,s16,s16,s16,s32,s16,void *);
-extern u8 func_88004804(s32,s32,s16,s16,s32,s32,u8,u8,u8,s32 *,s32 *,s32 *,s32 *,u8,u8);
 // PORT: Util_Malloc is declared in port_types.h
 // PORT: Util_Free is declared in port_types.h
 extern void Input_SetRepeatController(void *); // PORT: a pointer
@@ -173,7 +172,7 @@ void LabPC_CloseMessageDialog(void) {
         D_889041B4 = 0;
     }
     callback = dialog->callback;
-    Util_Free((s32)dialog);
+    Util_Free(dialog);
     callback();
 }
 
@@ -203,7 +202,7 @@ void LabPC_OpenMessageDialog(s8 *title,s16 x,s16 y,s32 style,u8 red,u8 green,u8 
     HAL_Strcpy(((LabPCMessageDialog *)D_889041B0)->title,title);
     ((LabPCMessageDialog *)D_889041B0)->text = (u8 *)((LabPCMessageDialog *)D_889041B0)->title;
     func_88002AA8((u8 *)&((LabPCMessageDialog *)D_889041B0)->layout,0,&((LabPCMessageDialog *)D_889041B0)->text,1,8,1,6,15,18,13,16,0,0,D_88006020);
-    ((LabPCMessageDialog *)D_889041B0)->window = D_8800ED50 + func_88004804((s32)&((LabPCMessageDialog *)D_889041B0)->layout,0,x,y,style,1,red,green,blue,(s32 *)func_88903BB4,(s32 *)func_88903C28,extra,(s32 *)LabPC_CloseMessageDialog,delay,kind) * 76;
+    ((LabPCMessageDialog *)D_889041B0)->window = D_8800ED50 + func_88004804(&((LabPCMessageDialog *)D_889041B0)->layout,0,x,y,style,1,red,green,blue,(s32 *)func_88903BB4,(s32 *)func_88903C28,extra,(s32 *)LabPC_CloseMessageDialog,delay,kind) * 76;
     ((LabPCMessageDialog *)D_889041B0)->callback = callback;
     if (done != NULL) {
         *done = 0;

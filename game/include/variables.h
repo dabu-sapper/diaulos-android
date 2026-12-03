@@ -4049,17 +4049,13 @@ extern u8 D_8800688E;
 extern s16 D_88006890;
 extern s16 D_880068A2;
 extern u8* D_880068B0;
-extern s32 D_8800ECCC;
-extern s32 D_8800ECD0;
-extern s32 D_8800ECD4;
-extern s32 D_8800ECE0;
-extern s32 D_8800ECE4;
-extern s32 D_8800ECE8;
-extern s32 D_8800ECEC;
-extern u8 D_8800ED9C[];
-extern u8 D_8800EE34;
-extern u8 D_8800EE80[];
-extern u8 D_8800EECC[];
+extern u8 *D_8800ECCC; // PORT: a pointer (fragment29_port_globals.c)
+extern u8 *D_8800ECD0; // PORT: a pointer (fragment29_port_globals.c)
+extern u8 *D_8800ECD4; // PORT: a pointer (fragment29_port_globals.c)
+extern u8 *D_8800ECE0; // PORT: a pointer (fragment29_port_globals.c)
+extern u8 *D_8800ECE4; // PORT: a pointer (fragment29_port_globals.c)
+extern u8 *D_8800ECE8; // PORT: a pointer (fragment29_port_globals.c)
+extern u8 *D_8800ECEC; // PORT: a pointer (fragment29_port_globals.c)
 extern s8 D_8800EF18;
 extern s8 D_8800EF20;
 extern u8 D_8800EF30[];
@@ -4089,14 +4085,14 @@ extern s32 D_88233760[];
 extern u16 D_88233770[];
 extern u8 D_88233780[];
 extern Gfx D_88233790[];
-extern u8 D_882337E0[];
-extern u8 D_88233800;
+extern u8 **D_882337E0[8]; // PORT: pointers to the Lab PC frame image globals
+extern u8 **D_88233800[8]; // PORT: pointers to the Lab PC frame image globals (D_882345A0...)
 extern u8 D_88233820;
 extern u8 D_8823382C;
 extern u8 D_88233836;
 extern u8 D_88233838[];
 extern u8 D_88233844[];
-extern u8 D_88233880[];
+extern u8 **D_88233880[8]; // PORT: pointers to the Lab PC frame image globals
 extern u8 D_882338A0[];
 extern u8 D_882338A8[];
 extern u8 D_882338BE[][7];
@@ -4109,19 +4105,19 @@ extern u8 D_88233B60[];
 extern char D_882344F0[];
 extern char D_88234540[];
 extern s32 D_88234560;
-extern s32 D_88234580;
-extern s32 D_88234598;
-extern s32 D_8823459C;
-extern s32 D_882345A0;
-extern s32 D_882345A4;
-extern s32 D_882345A8;
-extern s32 D_882345AC;
-extern s32 D_882345B0;
-extern s32 D_882345B4;
-extern s32 D_882345B8;
-extern s32 D_882345BC;
-extern s32 D_882345C0;
-extern s32 D_882345C4;
+extern u8 *D_88234580; // PORT: a pointer (fragment31_port_globals.c)
+extern u8 *D_88234598; // PORT: a pointer (fragment31_port_globals.c)
+extern u8 *D_8823459C; // PORT: a pointer (fragment31_port_globals.c)
+extern u8 *D_882345A0; // PORT: a pointer (fragment31_port_globals.c)
+extern u8 *D_882345A4; // PORT: a pointer (fragment31_port_globals.c)
+extern u8 *D_882345A8; // PORT: a pointer (fragment31_port_globals.c)
+extern u8 *D_882345AC; // PORT: a pointer (fragment31_port_globals.c)
+extern u8 *D_882345B0; // PORT: a pointer (fragment31_port_globals.c)
+extern u8 *D_882345B4; // PORT: a pointer (fragment31_port_globals.c)
+extern u8 *D_882345B8; // PORT: a pointer (fragment31_port_globals.c)
+extern u8 *D_882345BC; // PORT: a pointer (fragment31_port_globals.c)
+extern u8 *D_882345C0; // PORT: a pointer (fragment31_port_globals.c)
+extern u8 *D_882345C4; // PORT: a pointer (fragment31_port_globals.c)
 extern u8 D_882345D4;
 extern u8 D_882345E0;
 extern u8 D_882345F8[];
@@ -4129,13 +4125,8 @@ extern u8 D_88234618[];
 extern s32 D_88234638;
 extern s32 D_88234644[];
 extern void* D_88234664;
-extern u8 D_88234688;
-extern u8 D_8823468C;
-extern s32 D_882346AC;
-extern u8 D_882346B0;
-extern u8 D_882346BC;
-extern s16 D_882346C8;
-extern u16 D_882346CA;
+extern s16 D_882346C8; // PORT: C-owned
+extern u16 D_882346CA; // PORT: C-owned
 extern u8* D_882346D0[];
 extern s32 D_88234714;
 extern s32 D_88234718;
@@ -4160,8 +4151,8 @@ extern s32 D_882347B0;
 extern u16 D_882347BC;
 extern s32 D_882347C0;
 extern s32 D_882347D0;
-extern u8* D_882347E0;
-extern s32 D_882347E4;
+extern struct ModelPreviewState *D_882347E0; // PORT: C-owned (fragment31_port_globals.c)
+extern u8 *D_882347E4; // PORT: the preview image (func_80043678); C-owned
 extern u32 D_882347F0;
 extern u8** D_88234800;
 extern u8* D_88234870;

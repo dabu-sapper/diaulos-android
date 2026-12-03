@@ -1,4 +1,6 @@
 #include "global.h"
+#include "fragment30_globals.h"
+void func_88002720(s16 *arg0, u16 arg1, F29TextMask *arg2); // PORT: as defined in fragment29_168330.c
 #include "fragment31.h"
 #include "3A00.h"
 #include "44E70.h"
@@ -25,8 +27,6 @@ void func_880006BC(u8*);
 void func_88005C7C(void);
 void func_88005F08(void);
 void func_88206668(void);
-void func_88206714(s32**, u8);
-void func_88206CC0(s32**, u8, s32, s16, void*, void*, void*);
 void func_88207D80(u8, s32, s16, void*, void*, u16);
 void Gfx_SetScissorRect(Gfx**, s16, s16, s16, s16);
 
@@ -364,7 +364,6 @@ void func_8820908C(void) {
 extern void func_88206508(void *arg0, u8 *arg1); // PORT: as defined in src/fragments/lab_pc/fragment31_179030.c
 extern void func_882064B4();
 extern void func_8822E290();
-extern void func_88002720();
 extern void func_880020CC();
 extern s32 func_88200D04();
 extern void func_88228F30();
@@ -399,7 +398,7 @@ void func_88209278(void) {
     if (D_8800EF58 != 0) {
         return;
     }
-    if (*(s32 *)((u8 *)D_88234564 + 0xA4) == 2 && D8(0x68) == 0 && D_880068B4 == 1) {
+    if (D_88234564[2].state == 2 && D8(0x68) == 0 && D_880068B4 == 1) {
         if ((IDLE_A() ? 1 : 0) != 0 && (IDLE_B() ? 1 : 0) != 0 && D_882346F0 == 0) {
             if ((D8(0) == 0 && (PAD() & 0x10)) || (D8(0) == 1 && (PAD() & 0x20))) {
                 func_800226C0(0x135);
@@ -1043,7 +1042,7 @@ void func_8820B124(void) {
     } else {
         func_88000488((s32 *)((u8 *)D_88234700 + 0x84), 0);
     }
-    func_80049064(0x6E, 0x14F, 1, (s32)(record + 0x34));
+    func_80049064(0x6E, 0x14F, 1, (record + 0x34));
     i = 0;
     y = 0x14F;
     if (!(record[0x1E] & 1)) {
@@ -1149,7 +1148,7 @@ void func_8820B6C8(void) {
     extern void func_88207D14(u8 *);
     extern s32 func_880032C4(void);
     extern Gfx D_80094E00[], D_80094F50[], D_80094DE0[];
-    extern u8 D_882337C0[], D_8800686C;
+    extern u8 **D_882337C0[8]; extern u8 D_8800686C; // PORT: pointers to the frame image globals
     extern s8 D_88006868;
     extern s16 Envelope_Advance(void *);
     extern void func_88000308(void *, s16);
@@ -1163,9 +1162,9 @@ void func_8820B6C8(void) {
     s32 active;
     u8 *record;
     if (D_880068B8) {
-        if (*(s32 *)((u8 *)D_88234564+28)!=2) {
+        if (D_88234564[0].state!=2) {
             func_88206668();
-        } else if (*(s32 *)((u8 *)D_88234564+164)!=2) {
+        } else if (D_88234564[2].state!=2) {
             func_88206714(D_882337C0,D_88234700->index);
             func_800498C4();
             func_8820B020();

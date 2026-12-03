@@ -310,9 +310,7 @@ void func_88504EB8(void) {
 }
 
 /* mkdraft:func_88504EE8 begin */
-extern void func_880048D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, void (*arg9)(void), void (*arg10)(void), void *arg11, void (*arg12)(void), s32 arg13, s32 arg14, s32 arg15);
 
-extern u8 D_8800EDE8[];
 
 // Create the two secondary trade-machine panels in func_880048D4 node slots 1 and 2, then give
 // their rects their retail sizes: slot 1 is 0x1C7 x 0xA7 at (0x5E, 0xDA) and slot 2 is
@@ -323,13 +321,13 @@ extern u8 D_8800EDE8[];
 
 void func_88504EE8(void) {
     func_880048D4(0, 3, 0x5E, 0xDA, 0, 1, 0xE6, 0xFF, 0xF0, (void (*)(void)) ((uintptr_t) &D_88000E4C), (void (*)(void)) ((uintptr_t) &D_88000E4C), func_88504EAC, (void (*)(void)) ((uintptr_t) &D_88000E4C), 0, 0, 1); // PORT: uintptr_t (was u32, cut the host address) // FAKE: keeping the node callback address as a u32 expression makes IDO spill it at 0x4C; spelling it as a plain address rematerializes the constant (diff 2001).
-    *(void **)((u8 *)D_885229A0 + 4) = &D_8800ED9C;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 4) + 0x10) = 0x1C7;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 4) + 0x12) = 0xA7;
+    TRADE_MENU->windows[1] = &D_8800ED50[1];
+    TRADE_MENU->windows[1]->window.targetWidth = 0x1C7;
+    TRADE_MENU->windows[1]->window.targetHeight = 0xA7;
     func_880048D4(0, 3, 0x5B, 0x18F, 0, 1, 0xE6, 0xFF, 0xF0, (void (*)(void)) ((uintptr_t) &D_88000E4C), (void (*)(void)) ((uintptr_t) &D_88000E4C), (void *) ((uintptr_t) &D_88000E4C), (void (*)(void)) ((uintptr_t) &D_88000E4C), 0, 0, 2);
-    *(void **)((u8 *)D_885229A0 + 8) = &D_8800EDE8;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 8) + 0x10) = 0x1CC;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 8) + 0x12) = 0x31;
+    TRADE_MENU->windows[2] = &D_8800ED50[2];
+    TRADE_MENU->windows[2]->window.targetWidth = 0x1CC;
+    TRADE_MENU->windows[2]->window.targetHeight = 0x31;
 }
 /* mkdraft:func_88504EE8 end */
 
@@ -663,14 +661,13 @@ void func_885059B8(void) {
     func_88504D9C();
 }
 
-extern void func_880048D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, void (*arg9)(void), void (*arg10)(void), void *arg11, void (*arg12)(void), s32 arg13, s32 arg14, s32 arg15);
 void func_88505A7C(void) {
     *(s32 *)((u8 *)&D_885229A8 + 0) = 3;
     D_8852300A = 0;
     func_880048D4(0, 3, 0xC5, 0xF1, 0, 1, 0xE6, 0xFF, 0xF0, func_885057F4, func_885059B8, &D_88000E4C, func_885057BC, 0, 0, 3);
-    *(void **)((u8 *)D_885229A0 + 0x0C) = &D_8800EE34;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 0x0C) + 0x10) = 0xF9;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 0x0C) + 0x12) = 0x79;
+    TRADE_MENU->windows[3] = &D_8800ED50[3];
+    TRADE_MENU->windows[3]->window.targetWidth = 0xF9;
+    TRADE_MENU->windows[3]->window.targetHeight = 0x79;
 }
 
 /* mkdraft:func_88505B58 begin */
@@ -859,7 +856,7 @@ void func_88505EDC(void)
     case 3:
       break;
     case 1:
-      if (((*((s32 *) (((u8 *) (*((void **) (((u8 *) D_885229A0) + 4)))) + 0x20))) == 2) && ((*((s32 *) (((u8 *) D_885229A0) + 0x1C))) != 0)) {
+      if ((TRADE_MENU->windows[1]->window.state == 2) && ((*((s32 *) (((u8 *) D_885229A0) + 0x1C))) != 0)) {
         func_88505B58();
       }
       break;
@@ -881,7 +878,7 @@ extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 // Draws the three-slot menu panel: the prompt strings, each slot's name and "%s %05d" score
 // line from D_8850D678, and the two player-name rows selected by D_8852300C.
 #define MENU_STATE (*(s32 *)&D_885229A8)
-#define MENU_NODE(n) (*(s32 *)(*(u8 **)((u8 *)D_885229A0 + (n)) + 0x20))
+#define MENU_NODE(n) (TRADE_MENU->windows[(n) / 4]->window.state)
 void func_88506018(void) {
     const char *str;
     s32 i;
@@ -994,20 +991,19 @@ void func_88506018(void) {
 // PORT: Util_Malloc is declared in port_types.h
 // PORT: D_8800ED50 is declared in a header
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
-extern void func_880048D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, void (*arg9)(void), void (*arg10)(void), void *arg11, void (*arg12)(void), s32 arg13, s32 arg14, s32 arg15);
 extern s32 D_880068B4;
 void func_88506618(void) {
     func_88504828();
-    D_885229A0 = Util_Malloc(0x24);
+    D_885229A0 = Util_Malloc(sizeof(TradeMenuState)); // PORT: was 0x24
     func_88505718();
     D_88523009 = -1;
     if (D_885229B8 == 0) {
         D_88523009 = 0;
     }
     func_880048D4(0, 3, 0x41, 0x3E, 0, 1, 0xE6, 0xFF, 0xF0, func_88505EDC, func_88506018, &D_88000E4C, func_88504EB8, 0, 0, 0);
-    *(void **)((u8 *)D_885229A0 + 0) = &D_8800ED50;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 0) + 0x10) = 0x201;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 0) + 0x12) = 0x8E;
+    TRADE_MENU->windows[0] = &D_8800ED50[0];
+    TRADE_MENU->windows[0]->window.targetWidth = 0x201;
+    TRADE_MENU->windows[0]->window.targetHeight = 0x8E;
     func_88504EE8();
     func_88000288((u8 *)D_885229A0 + 0x10, 0, 0xAA, 0x46, (s32)((f32)1 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)1 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)20 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)20 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)1 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)1 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)20 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)20 / 60.0f > 0.0f) ? 0.5f : -0.5f)));
     D_880068B4 = 0;

@@ -30,7 +30,7 @@ void func_8822AD4C(void) {
         func_88001900();
         D_880068B4 = 1;
     }
-    Util_Free((s32) D_882348F0);
+    Util_Free(D_882348F0);
 }
 
 void func_8822ADB0(void) {
@@ -66,7 +66,6 @@ extern s32 func_8004C594(s32 index, s32 value);
 extern s32 func_88002AA8();
 // PORT: func_8004C54C is declared in port_types.h
 void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
-s32 func_88004804(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 
 
 void func_8822AF00(s32 arg0) {
@@ -80,8 +79,8 @@ void func_8822AF00(s32 arg0) {
         func_8004C54C(0x1A, arg0);
         switch (D_882347BC) {
         case 0x800:
-            func_8004C54C(0x25, (s32)func_8822AE2C((char *)buf1, ((u8 *)D_8800EF54)[0], ((u8 *)D_8800EF54)[1]));
-            func_8004C54C(0x28, (s32)func_8822AE2C((char *)buf2,
+            func_8004C54C(0x25, func_8822AE2C((char *)buf1, ((u8 *)D_8800EF54)[0], ((u8 *)D_8800EF54)[1]));
+            func_8004C54C(0x28, func_8822AE2C((char *)buf2,
                                                       *(u8 *)(*(s32 *)*(s32 *)D_882345F4 + 8),
                                                       *(u8 *)(*(s32 *)D_882345F4 + 4)));
             result = 0x76;
@@ -99,8 +98,8 @@ void func_8822AF00(s32 arg0) {
             result = 0x79;
             break;
         case 0x10:
-            func_8004C54C(0x1B, (s32)func_8004B7A4(((u8 *)D_882345F4)[8]));
-            func_8004C54C(0x1C, (s32)func_8004B7A4(D_8823475C));
+            func_8004C54C(0x1B, func_8004B7A4(((u8 *)D_882345F4)[8]));
+            func_8004C54C(0x1C, func_8004B7A4(D_8823475C));
             result = 0x7A;
             break;
         case 0x20:
@@ -128,7 +127,7 @@ void func_8822AF00(s32 arg0) {
         }
         *(s32 *)(D_882348F0 + 0x38) = func_8004C8A0((void *)(D_882348F0 + 0x3C), 0x200, 0x25, result);
         func_88002AA8((void *)(D_882348F0 + 4), 0, (void *)(D_882348F0 + 0x38), 1, 8, 1, 6, 0xF, 0x12, 0xD, 0x10, 0, 0, &D_88006020);
-        *((void **)((u8 *)D_882348F0)) = (void *)((func_88004804((s32)(D_882348F0 + 4), 0, 0x17C, 0x11F, 4, 1, 0xFF, 0xAA, 0x8C, &func_8822ADB0, &func_8822AE04, &func_8822AD40, &func_8822AD4C, 0, 0) * 0x4C) + ((u8 *)&D_8800ED50));
+        *((void **)((u8 *)D_882348F0)) = (void *)((u8 *)&D_8800ED50[func_88004804((D_882348F0 + 4), 0, 0x17C, 0x11F, 4, 1, 0xFF, 0xAA, 0x8C, &func_8822ADB0, &func_8822AE04, &func_8822AD40, &func_8822AD4C, 0, 0)]);
         D_880068B4 = 0;
         D_882347BC = 0;
     }
@@ -186,7 +185,7 @@ void func_8822B2D8(void) {
         func_800496A4(8, 1);
         func_8004989C(26);
         func_80047634(1);
-        func_80049064(376, 267, 1, (s32)*(u8 **)(D_88234900 + 4));
+        func_80049064(376, 267, 1, *(u8 **)(D_88234900 + 4));
         func_80047650(1);
     }
 }
@@ -195,7 +194,6 @@ void func_8822B2D8(void) {
 // PORT: func_8004C54C is declared in port_types.h
 void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
 s32 *func_800635E0(u8 arg0);// PORT: as defined in game/src/641E0.c
-s32 func_88004804(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 void *func_8820137C(void *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_174460.c
 void *func_8820137C(void *arg0); // PORT: as defined in src/fragments/lab_pc/fragment31_174460.c
 
@@ -207,7 +205,7 @@ void func_8822B43C(u8 arg0)
   *((s32 *) (((u8 *) D_88234900) + 4)) = func_8820137C(D_882345F4);
   func_8004C54C(0x18, func_800635E0(arg0));
   func_8004C8A0(D_88234900 + 8, 0x40, 0x25, 0x75);
-  *((void **) (((u8 *) D_88234900) + 0)) = (void *) ((func_88004804(0, 3, 0xC7, 0xE0, 0, 1, 0xDC, 0xDC, 0xB4, &func_8822B284, &func_8822B2D8, &func_8822B240, &func_8822B24C, 2, 0) * 0x4C) + ((u8 *)&D_8800ED50));
+  *((void **) (((u8 *) D_88234900) + 0)) = (void *) ((u8 *)&D_8800ED50[func_88004804(0, 3, 0xC7, 0xE0, 0, 1, 0xDC, 0xDC, 0xB4, &func_8822B284, &func_8822B2D8, &func_8822B240, &func_8822B24C, 2, 0)]);
   *((s16 *) (((u8 *) (*((void **) (((u8 *) D_88234900) + 0)))) + 0x10)) = 0x165;
   *((s16 *) (((u8 *) (*((void **) (((u8 *) D_88234900) + 0)))) + 0x12)) = 0x81;
   D_880068B4 = 0;

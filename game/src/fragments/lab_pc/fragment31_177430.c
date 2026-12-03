@@ -12,31 +12,19 @@
 #include "fragment30_globals.h"
 
 
-extern F31Panel D_88234680[];
+// PORT: D_88234680 is the LabPcMainMenu (fragment31.h)
+extern Fragment29Envelope D_882346B0; // PORT: C-owned (fragment31_port_globals.c)
+extern Fragment29Envelope D_882346BC;
 
 void func_882041B0(void) {
-    (*(s32 *)((u8 *)(&D_88234680) + (0x2C))) = (s32) (*(s32 *)((u8 *)(&D_88234680) + (0x28)));
+    D_88234680.state = D_88234680.returnState;
     func_800226C0(0x132);
 }
 
 void func_882041E0(void) {
-    D_882346AC = 2;
+    D_88234680.state = 2; // PORT: D_882346AC is the state field
 }
 
-typedef struct {
-    s16 x, y, w, h;
-    s16 unk8;
-    s16 unkA;
-    s32 unkC;
-    u8 *unk10;
-    u8 unk14[4];
-    u8 unk18;
-    u8 pad19;
-    s16 unk1A;
-    u8 pad1C[0xC];
-    s32 unk28;
-    s32 unk2C;
-} F31Menu;
 
 extern u8 *D_88234568[];
 extern s32 func_88002958(u8 **, u16, s32, s16);
@@ -50,26 +38,26 @@ void func_882041F0(void) {
     s32 count;
     s32 i;
 
-    ((F31Menu *)&D_88234680)->unk2C = 0;
-    ((F31Menu *)&D_88234680)->unk8 = 0;
-    ((F31Menu *)&D_88234680)->x = 0x44;
-    ((F31Menu *)&D_88234680)->w = 0x138;
-    ((F31Menu *)&D_88234680)->y = (600.0f / func_80001FF0()) + ((600.0f / func_80001FF0()) > 0.0f ? 0.5f : -0.5f);
-    ((F31Menu *)&D_88234680)->h = (3000.0f / func_80001FF0()) + ((3000.0f / func_80001FF0()) > 0.0f ? 0.5f : -0.5f);
+    D_88234680.state = 0;
+    D_88234680.selection = 0;
+    D_88234680.slideX = 0x44;
+    D_88234680.slideY = 0x138;
+    D_88234680.slideXStep = (600.0f / func_80001FF0()) + ((600.0f / func_80001FF0()) > 0.0f ? 0.5f : -0.5f);
+    D_88234680.slideYStep = (3000.0f / func_80001FF0()) + ((3000.0f / func_80001FF0()) > 0.0f ? 0.5f : -0.5f);
     if (func_8800005C() != 0) {
         D_88234694.g = 0;
         D_88234694.b = 0;
         D_88234694.a = 0;
         D_88234694.r = 0;
-        ((F31Menu *)&D_88234680)->unk18 = 1;
-        ((F31Menu *)&D_88234680)->unkC = 1;
-        ((F31Menu *)&D_88234680)->unk10 = (u8 *)&D_88234694;
+        D_88234680.unk_18 = 1;
+        D_88234680.mask.enabled = 1;
+        D_88234680.mask.flags = (u8 *)&D_88234694;
         count = 4;
     } else {
-        *(Pair8_882041F0 *)&D_8823468C = *(Pair8_882041F0 *)D_88006020;
+        D_88234680.mask = D_88006020[0];
         count = 5;
     }
-    ((F31Menu *)&D_88234680)->unk1A = func_88002958(D_88234568, 5, 0x10, 1);
+    D_88234680.width = func_88002958(D_88234568, 5, 0x10, 1);
     for (i = 0; i < 5; i++) {
         D_882346D0[i] = (u8 *)func_8004C874(0x1F, i + 6);
     }
@@ -79,7 +67,6 @@ void func_882041F0(void) {
 
 extern void func_88000288(void *, s16, s16, s16, u8, u8, u8, u8);
 extern void func_88200134();
-extern void func_88003A00(u8 *arg0);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
 extern void Input_SetRepeatController(void *); // PORT: a pointer
 // PORT: Util_Free is declared in port_types.h
 // PORT: main_pool_pop_state is declared in main_pool.h
@@ -87,33 +74,30 @@ extern void Input_SetRepeatController(void *); // PORT: a pointer
 
 // k frames at 60 fps, scaled to the current frame rate and rounded half away from zero.
 #define FPS_ROUND(k) ((f32)(k) * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)(k) / 60.0f > 0.0f) ? 0.5f : -0.5f))
-#define P ((u8 *)&D_88234680)
-#define S16(o) (*(s16 *)(P + (o)))
-#define S32(o) (*(s32 *)(P + (o)))
 
 void func_88204400(void) {
-    switch (S32(0x2C)) {
+    switch (D_88234680.state) {
     case 0:
-        S32(0x2C) = 1;
-        S16(0) = S16(0) - S16(0) % S16(2);
+        D_88234680.state = 1;
+        D_88234680.slideX = D_88234680.slideX - D_88234680.slideX % D_88234680.slideXStep;
         func_800226C0(0x12F);
         break;
     case 1:
-        S16(0) = S16(0) - S16(2);
-        if (S16(0) <= 0) {
-            S16(0) = 0;
-            S32(0x2C) = 2;
-            S16(4) = S16(4) - S16(4) % S16(6);
+        D_88234680.slideX = D_88234680.slideX - D_88234680.slideXStep;
+        if (D_88234680.slideX <= 0) {
+            D_88234680.slideX = 0;
+            D_88234680.state = 2;
+            D_88234680.slideY = D_88234680.slideY - D_88234680.slideY % D_88234680.slideYStep;
             func_800226C0(0x130);
         }
         break;
     case 2:
-        S16(4) = S16(4) - S16(6);
-        if (S16(4) <= 0) {
-            S16(4) = 0;
-            S32(0x2C) = 3;
+        D_88234680.slideY = D_88234680.slideY - D_88234680.slideYStep;
+        if (D_88234680.slideY <= 0) {
+            D_88234680.slideY = 0;
+            D_88234680.state = 3;
             Input_SetRepeatController(D_80087200);
-            func_882000AC(0, D_882346C8, 0x141, D_882346CA, 0x60, (s32)D_88000E4C, (s32)func_882041B0, 0);
+            func_882000AC(0, D_882346C8, 0x141, D_882346CA, 0x60, D_88000E4C, func_882041B0, 0);
             func_88000288(&D_882346B0,
                           (s16)((s32)FPS_ROUND(13) + (s32)FPS_ROUND(10) + (s32)FPS_ROUND(5)), 0xFF, 0,
                           (s32)FPS_ROUND(13), (s32)FPS_ROUND(10), (s32)FPS_ROUND(5), (s32)FPS_ROUND(7));
@@ -123,91 +107,90 @@ void func_88204400(void) {
         }
         break;
     case 3: {
-        if (((s32 *)D_88234564)[7] == 2) {
+        if (D_88234564[0].state == 2) {
             if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
                 func_800226C0(0x133);
-                switch (*(u16 *)(P + 8)) {
+                switch ((u16)D_88234680.selection) {
                 case 0:
-                    S32(0x24) = 0;
-                    S32(0x1C) = (s32)func_88216544;
+                    D_88234680.nextMode = 0;
+                    D_88234680.next = func_88216544;
                     break;
                 case 1:
-                    S32(0x24) = 1;
-                    S32(0x1C) = (s32)func_88208174;
+                    D_88234680.nextMode = 1;
+                    D_88234680.next = func_88208174;
                     break;
                 case 2:
-                    S32(0x24) = 2;
-                    S32(0x1C) = (s32)func_882105B0;
+                    D_88234680.nextMode = 2;
+                    D_88234680.next = func_882105B0;
                     break;
                 case 3:
-                    S32(0x24) = 3;
-                    S32(0x1C) = (s32)func_8820C258;
+                    D_88234680.nextMode = 3;
+                    D_88234680.next = func_8820C258;
                     break;
                 case 4:
-                    S32(0x24) = 4;
-                    S32(0x1C) = (s32)func_88213530;
+                    D_88234680.nextMode = 4;
+                    D_88234680.next = func_88213530;
                     break;
                 }
-                S32(0x28) = 6;
+                D_88234680.returnState = 6;
                 func_88200134(0, 0);
             } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
                 func_800226C0(0x56);
-                S32(0x24) = 6;
-                S32(0x1C) = (s32)D_88000E4C;
-                S32(0x28) = 7;
+                D_88234680.nextMode = 6;
+                D_88234680.next = D_88000E4C;
+                D_88234680.returnState = 7;
                 func_88200134(0, 0);
-                S16(6) = (s32)(2880.0f / func_80001FF0() + ((2880.0f / func_80001FF0() > 0.0f) ? 0.5f : -0.5f));
+                D_88234680.slideYStep = (s32)(2880.0f / func_80001FF0() + ((2880.0f / func_80001FF0() > 0.0f) ? 0.5f : -0.5f));
             } else {
-                func_88002720(&D_88234688, 5, &D_8823468C);
+                func_88002720(&D_88234680.selection, 5, &D_88234680.mask);
             }
         }
-        func_88003A00((s32)D_88234564);
+        func_88003A00((u8 *)&D_88234564[0]);
         break;
     }
     case 4:
-        *(u8 *)(P + 0x20) -= 1;
-        if (*(u8 *)(P + 0x20) == 0) {
-            D_88234560 = S32(0x24);
+        D_88234680.timer -= 1;
+        if (D_88234680.timer == 0) {
+            D_88234560 = D_88234680.nextMode;
             Util_Free((void *)D_88234564);
             main_pool_pop_state(0x50435345);
-            ((void (*)(void))S32(0x1C))();
-            S32(0x2C) = 5;
+            D_88234680.next();
+            D_88234680.state = 5;
         }
         break;
     case 5:
         func_882041E0();
         break;
     case 6:
-        S16(4) = S16(6) + S16(4);
-        if (S16(4) >= 0xF5) {
-            S16(4) = 0xF5;
-            S32(0x2C) = 4;
-            *(u8 *)(P + 0x20) = 2;
+        D_88234680.slideY = D_88234680.slideYStep + D_88234680.slideY;
+        if (D_88234680.slideY >= 0xF5) {
+            D_88234680.slideY = 0xF5;
+            D_88234680.state = 4;
+            D_88234680.timer = 2;
         }
         break;
     case 7:
-        S16(4) = S16(6) + S16(4);
-        if (S16(4) >= 0x138) {
-            S16(4) = 0x138;
-            S32(0x2C) = 8;
+        D_88234680.slideY = D_88234680.slideYStep + D_88234680.slideY;
+        if (D_88234680.slideY >= 0x138) {
+            D_88234680.slideY = 0x138;
+            D_88234680.state = 8;
             func_800226C0(0x131);
         }
         break;
     case 8:
-        S16(0) = S16(2) + S16(0);
-        if (S16(0) >= 0x44) {
-            S16(0) = 0x44;
+        D_88234680.slideX = D_88234680.slideXStep + D_88234680.slideX;
+        if (D_88234680.slideX >= 0x44) {
+            D_88234680.slideX = 0x44;
             Util_Free((void *)D_88234564);
             main_pool_pop_state(0x50435345);
-            D_88234560 = S32(0x24);
-            ((void (*)(void))S32(0x1C))();
-            S32(0x2C) = 0;
+            D_88234560 = D_88234680.nextMode;
+            D_88234680.next();
+            D_88234680.state = 0;
         }
         break;
     }
 }
 #undef FPS_ROUND
-#undef P
 #undef S16
 #undef S32
 
@@ -251,22 +234,22 @@ void func_882052F8(void) {
     s32 i,y;
     struct {u8 r,g,b;} color;
     s32 alpha;
-    if(D_88234680[0].state==0) return;
+    if(D_88234680.state==0) return;
     gSPDisplayList(D_800D0510++,D_80094E38);
     gDPSetAlphaCompare(D_800D0510++,G_AC_NONE);
     func_8004D1FC(D_8800ECC4);
     func_8004D27C(D_8800ECC0,128,1);
     func_88000578(&color,D_8800686C);
     func_88002C2C(color.r,color.g,color.b);
-    if(D_88234680[0].state!=3) {
-        GfxRect_DrawTextured(0,0,385,60-D_88234680[0].x,0,0,
+    if(D_88234680.state!=3) {
+        GfxRect_DrawTextured(0,0,385,60-D_88234680.slideX,0,0,
             (s32)((1024.0f*func_8004CA10(D_8800ECC4)/385.0f)+(1024.0f*func_8004CA10(D_8800ECC4)/385.0f>0.0f?0.5f:-0.5f)),0,0);
     }
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++,220,150,255,255);
-    GfxRect_DrawTextured(393,0,247,304-D_88234680[0].y,0,0,
+    GfxRect_DrawTextured(393,0,247,304-D_88234680.slideY,0,0,
         (s32)((1024.0f*func_8004CA10(D_8800ECC4)/247.0f)+(1024.0f*func_8004CA10(D_8800ECC4)/247.0f>0.0f?0.5f:-0.5f)),0,0);
-    if(D_88234680[0].state==3 && *(s32 *)((s32)D_88234564+28)==2) {
+    if(D_88234680.state==3 && D_88234564[0].state==2) {
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++,220,220,180,255);
         GfxRect_DrawTextured(D_882346C8+5,326,(u16)D_882346CA-13,83,0,0,
@@ -274,33 +257,33 @@ void func_882052F8(void) {
     }
     func_88002BA0(220,220,180);
     func_88200180(0);
-    if(D_88234680[0].state!=3) {
+    if(D_88234680.state!=3) {
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++,color.r,color.g,color.b,255);
-        func_88205114(392,67-D_88234680[0].x);
+        func_88205114(392,67-D_88234680.slideX);
     }
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++,220,150,255,255);
-    func_88205200(388,311-D_88234680[0].y);
-    if(D_88234680[0].state!=3) {
+    func_88205200(388,311-D_88234680.slideY);
+    if(D_88234680.state!=3) {
         gSPDisplayList(D_800D0510++,D_80094E00);
-        func_88000808(*(u8 *)&D_8800686D[-1],54,34-D_88234680[0].x,0,0x200000);
+        func_88000808(*(u8 *)&D_8800686D[-1],54,34-D_88234680.slideX,0,0x200000);
     }
     gSPDisplayList(D_800D0510++,D_80094F50);
     func_800498C4();
     func_800496A4(8,2);
-    if(D_88234680[0].state!=3) func_80048E30(D_8800687C,82,35-D_88234680[0].x,D_8800686D,1);
-    if(D_88234680[0].state==3 && *(s32 *)((s32)D_88234564+28)==2) {
+    if(D_88234680.state!=3) func_80048E30(D_8800687C,82,35-D_88234680.slideX,D_8800686D,1);
+    if(D_88234680.state==3 && D_88234564[0].state==2) {
         func_80049668(1);
         func_8004989C(26);
-        func_80048E30(D_8800687C,D_882346C8+15,332,D_882346D0[D_88234680[0].unk_08],1);
+        func_80048E30(D_8800687C,D_882346C8+15,332,D_882346D0[D_88234680.selection],1);
     }
-    switch(D_88234680[0].state) {
+    switch(D_88234680.state) {
     case 4:
-        switch(D_88234680[0].unk_24) {
+        switch(D_88234680.nextMode) {
         case 0:case 1:case 2:case 3:case 4:
             func_80049668(1);
-            func_80048E30(D_8800687C,403,35,D_88234568[D_88234680[0].unk_24],1);break;
+            func_80048E30(D_8800687C,403,35,D_88234568[D_88234680.nextMode],1);break;
         }
         break;
     case 5:
@@ -312,28 +295,28 @@ void func_882052F8(void) {
         break;
     case 2:case 3:case 6:case 7:
         func_800496A4(16,1);
-        for(i=0,y=141-D_88234680[0].y;i!=5;i++,y+=32) {
-            if(i==4 && D_88234680[0].mask.enabled==1) func_8004972C(255,255,255,100);
-            if(D_88234680[0].y<245 && (i==D_88234680[0].unk_08 || (D_88234680[0].state!=6 &&
-                !(D_88234680[0].state==3 && D_88234680[0].unk_28==6 && *(s32 *)((s32)D_88234564+28)==3)))) {
+        for(i=0,y=141-D_88234680.slideY;i!=5;i++,y+=32) {
+            if(i==4 && D_88234680.mask.enabled==1) func_8004972C(255,255,255,100);
+            if(D_88234680.slideY<245 && (i==D_88234680.selection || (D_88234680.state!=6 &&
+                !(D_88234680.state==3 && D_88234680.returnState==6 && D_88234564[0].state==3)))) {
                 if(y<35) func_80048E30(D_8800687C,403,35,D_88234568[i],1);
                 else func_80048E30(D_8800687C,403,y,D_88234568[i],1);
             }
-            if(i==4 && D_88234680[0].mask.enabled==1) func_8004972C(255,255,255,255);
+            if(i==4 && D_88234680.mask.enabled==1) func_8004972C(255,255,255,255);
         }
         break;
     }
-    if(D_88234680[0].state!=3) {
+    if(D_88234680.state!=3) {
         func_800496A4(4,2);
-        func_800495F8(374,39-D_88234680[0].x,2,"%s %05d",func_8004C874(13,9),D_8800686A);
+        func_800495F8(374,39-D_88234680.slideX,2,"%s %05d",func_8004C874(13,9),D_8800686A);
     }
-    if(D_88234680[0].state==3 && *(s32 *)((s32)D_88234564+28)==2) {
+    if(D_88234680.state==3 && D_88234564[0].state==2) {
         func_800496A4(8,2);
         func_8004972C(255,255,255,Envelope_Advance(&D_882346B0));
         func_80049064(382,207,2,func_8004C874(31,0));
     }
     func_800499EC();
-    if(D_88234680[0].state==3 && *(s32 *)((s32)D_88234564+28)==2) {
+    if(D_88234680.state==3 && D_88234564[0].state==2) {
         alpha=Envelope_Advance(&D_882346BC);
         gSPDisplayList(D_800D0510++,D_88233790);
         for(i=0;i<4;i++) {
@@ -345,9 +328,9 @@ void func_882052F8(void) {
             gDPSetEnvColor(D_800D0510++,D_88233780[i*3],D_88233780[i*3+1],D_88233780[i*3+2],alpha);
             GfxRect_DrawTextured(((s16 *)D_88233770)[i*2],((s16 *)D_88233770)[i*2+1],((s16 *)D_88234588[i])[0],((s16 *)D_88234588[i])[1],-16,-16,1024,1024,0);
         }
-        func_8004B314(395,D_88234680[0].unk_08*32-D_88234680[0].y+135,(u16)D_88234680[0].width+16,36);
+        func_8004B314(395,D_88234680.selection*32-D_88234680.slideY+135,(u16)D_88234680.width+16,36);
     }
 }
 s32 func_88205D7C(void) {
-    return (D_882346AC == 3) ? 1 : 0;
+    return (D_88234680.state == 3) ? 1 : 0; // PORT: D_882346AC is the state field
 }

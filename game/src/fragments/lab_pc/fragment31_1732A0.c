@@ -10,18 +10,19 @@
 
 void func_88200020(u8 count) {
     u32 i;
-    u8 *entry;
+    LabWindow *entry;
 
-    // Allocates count 0x44-byte entries and clears each entry's active flag at +0x1C
+    // Allocates count windows (0x44 bytes each on the N64) and clears each one's state
     // (func_882000AC sets it to 1). The unsigned size matches a sizeof() product.
-    D_88234564 = Util_Malloc(count * 0x44U);
-    for (i = 0, entry = D_88234564; i != count; i++, entry += 0x44) {
-        *(s32 *)(entry + 0x1C) = 0;
+    D_88234564 = Util_Malloc(count * sizeof(LabWindow));
+    for (i = 0, entry = D_88234564; i != count; i++, entry++) {
+        entry->state = 0;
     }
 }
 
-void func_882000AC(u8 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, s32 arg5, s32 arg6, u8 arg7) {
-    u8 *entry = D_88234564 + arg0 * 0x44;
+// PORT: arg5/arg6 are the window's onOpened/onClosed callbacks (were s32)
+void func_882000AC(u8 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, LabWindowCallback arg5, LabWindowCallback arg6, u8 arg7) {
+    u8 *entry = (u8 *)&D_88234564[arg0];
     *(s16 *)(entry + 0) = 0;
     *(s16 *)(entry + 2) = 0;
     *(u16 *)(entry + 4) = 0;
@@ -30,14 +31,14 @@ void func_882000AC(u8 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, s32 arg5, s3
     *(s16 *)(entry + 0xA) = arg2;
     *(u16 *)(entry + 0xC) = arg3;
     *(u16 *)(entry + 0xE) = arg4;
-    *(s32 *)(entry + 0x3C) = arg5;
-    *(s32 *)(entry + 0x40) = arg6;
+    ((LabWindow *)entry)->onOpened = arg5;
+    ((LabWindow *)entry)->onClosed = arg6;
     *(s32 *)(entry + 0x1C) = 1;
     *(s8 *)(entry + 0x20) = -arg7;
 }
 
 void func_88200134(u8 arg0, u8 arg1) {
-    u8 *entry = D_88234564 + arg0 * 0x44;
+    u8 *entry = (u8 *)&D_88234564[arg0];
     if (*(s32 *)(entry + 0x1C) != 0) {
         entry[0x20] = *(s8 *)(entry + 0x20) + arg1 + 1;
     }
@@ -46,7 +47,7 @@ void func_88200134(u8 arg0, u8 arg1) {
 extern void func_88002CB8(s16, s16, u16, u16);
 
 void func_88200180(u8 arg0) {
-    u8 *entry = D_88234564 + arg0 * 0x44;
+    u8 *entry = (u8 *)&D_88234564[arg0];
 
     if (*(s32 *)(entry + 0x1C) != 0) {
         func_88003FBC(entry);

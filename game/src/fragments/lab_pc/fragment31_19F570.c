@@ -16,7 +16,6 @@ extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_800226C0(u32);
-void func_88002720(s16*, u16, s32*);
 void func_8820C114(u8, s32);
 
 
@@ -139,7 +138,6 @@ void func_8822C6AC(void) {
 
 // PORT: Util_Malloc is declared in port_types.h
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
-extern u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8, s32 *, s32 *, s32 *, s32 *, u8, u8);
 
 void func_8822C6D8(u8 arg0, s32 *arg1, u8 *arg2) {
     s32 i;
@@ -175,10 +173,10 @@ void func_8822C6D8(u8 arg0, s32 *arg1, u8 *arg2) {
     } else {
         x = 474;
     }
-    slot = func_88004804((s32)((u8 *)D_88234920 + 24), 0, (s16)x, 104, 1, 1,
+    slot = func_88004804(((u8 *)D_88234920 + 24), 0, (s16)x, 104, 1, 1,
                          220, 220, 180, (s32 *)func_8822C5EC, (s32 *)func_8822C6AC,
                          (s32 *)func_8822C53C, (s32 *)func_8822C570, 0, 0);
-    *D_88234920 = (u8 *)D_8800ED50 + slot * 76;
+    *D_88234920 = (u8 *)&D_8800ED50[slot];
     D_880068B4 = 0;
 }
 
@@ -407,7 +405,7 @@ u8 *func_8822CED0(u8 arg0, s16 arg1, u8 arg2, void (*arg3)(void)) {
     slot = func_88004804(0, 3, x, y, 0, 1, 220, 220, 180,
                          (s32 *)func_8822C93C, (s32 *)func_8822CC50,
                          (s32 *)func_8822C8E0, (s32 *)func_8822C904, 2, 0);
-    *(u8 **)D_88234930 = (u8 *)D_8800ED50 + slot * 76;
+    *(u8 **)D_88234930 = (u8 *)&D_8800ED50[slot];
     *(s16 *)(*(u8 **)D_88234930 + 16) = width;
     *(s16 *)(*(u8 **)D_88234930 + 18) = 61;
     D_880068B4 = 0;
