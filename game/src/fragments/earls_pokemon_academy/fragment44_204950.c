@@ -220,7 +220,7 @@ void func_8AF16E60(void) {
     s16 value;
     s16 sentinel;
 
-    source = D_8AF2BA94;
+    source = D_8AF2BA90[1];
     index = 0;
     sentinel = -1;
     for (;;) {
@@ -242,7 +242,7 @@ s32 func_8AF16EB0(u8 arg0) {
     u16 *entry;
     u16 value;
     s32 result;
-    entry = D_8AF2BAA4;
+    entry = D_8AF2BA90[5];
     entry += arg0;
     value = *--entry;
     result = 0;

@@ -190,7 +190,7 @@ void func_8AF0A900(s16 arg0) {
     u16 flags;
     u16 shifted_flags;
     s32 i;
-    entry = D_8AF2BAB0;
+    entry = D_8AF2BA90[8];
     byte_offset = arg0 * 2;
     entry = (u16 *)((u8 *)entry + byte_offset - 2);
     flags = *entry;
@@ -626,7 +626,6 @@ void func_8AF0B850(void) {
     }
 }
 
-extern s32 func_80043E70(u8 *arg0, s32 arg1);// PORT: as defined in game/src/44300.c
 
 void func_8AF0BB04(void) {
     if (D_8AF2694C != 0) {

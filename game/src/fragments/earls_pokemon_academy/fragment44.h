@@ -26,6 +26,7 @@ typedef struct unk_func_8AF0007C {
 
 #include "4EE50.h" // PORT: UiNode
 #include "44300.h" // PORT: PokeIconList44300
+#include "43700.h" // PORT: ModelPreviewState
 #include "fragments/academy_shared_library/fragment43.h" // PORT: the Academy library, declared once
 
 // One loaded UI page (a layout from resource archive 6 built into a node tree): ten slots at D_8AF2BE98.
@@ -118,12 +119,25 @@ struct unk_D_8AF27E30 {
 }; // size = 0x34 on the N64
 extern struct unk_D_8AF27E30 D_8AF27E30[], D_8AF28274[], D_8AF284E4[];
 
+// A test of the Academy (D_8AF279F0, D_8AF27BCC, D_8AF27D20: 7, 5 and 4 records; 0x44 bytes on the N64).
+// func_8AF220E8 selects the table into D_8AF3A198; func_8AF2205C fills the host fields.
 struct unk_D_8AF279F0 {
-    u8 pad00[0x10];
-    s32 unk_10;
-    s32 unk_14;
-    u8 pad1C[0x2C];
+    /* 0x00 */ s16 id;        // the picture id (func_8004E0F0(0, id, n))
+    /* 0x02 */ u8 pad02[2];
+    /* 0x04 */ s32 unk_04;    // ids of three nodes of the test page
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ s32 unk_10;    // the lesson book key and cursor key (func_8AF079FC)
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ u8 picture[2]; // which of textures[] to draw: [0] normally, [1] for the selected cleared test
+    /* 0x1A */ u8 species[3]; // the party the test asks for, in any order (func_8AF2228C)
+    /* 0x1D */ u8 pad1D[3];
+    /* 0x20 */ UiNode *nodes[5]; // the nodes of unk_04, unk_08, unk_0C, then 'ff_N' and 'fb_N'
+    /* 0x34 */ u8 *textures[3];
+    /* 0x40 */ s16 status;    // func_80054410: 1 cleared, 2 ...
+    /* 0x42 */ u8 pad42[2];
 };
+extern struct unk_D_8AF279F0 D_8AF279F0[], D_8AF27BCC[], D_8AF27D20[];
 
 // One page of the lesson book.
 typedef struct F44BookPage {
@@ -272,11 +286,6 @@ typedef struct Fragment44ImageReference {
     s32 value;
 } Fragment44ImageReference;
 
-typedef struct unk_func_8AF21C58 {
-    u8 unk_00[64];
-    s16 unk_40;
-    u8 unk_42[2];
-} unk_func_8AF21C58;
 
 
 struct Panel44 {
@@ -384,7 +393,7 @@ void func_8AF07960(s16 arg0, s16 arg1);
 void func_8AF07A90(void);
 s32 func_8AF07BC0(void);
 void func_8AF07C84(void);
-void func_8AF07CB0(u8 *arg0, s32 arg1, s32 arg2);
+void func_8AF07CB0(UiNode *arg0, s32 arg1, s32 arg2);
 void func_8AF07CBC(void);
 void func_8AF07EBC(void);
 void func_8AF07FF0(void);
@@ -399,7 +408,7 @@ s32 func_8AF08980(s32 mode, UiNode *record);
 s32 func_8AF08A1C(s32 mode, UiNode *record);
 void func_8AF08AC0(void);
 void func_8AF08B14(void);
-void func_8AF08B68(u8 *arg0, s32 arg1, s32 arg2);
+void func_8AF08B68(UiNode *arg0, s32 arg1, s32 arg2);
 void func_8AF08B74(void);
 void func_8AF08CB4(void);
 s16 func_8AF09130(void);
@@ -412,7 +421,7 @@ void func_8AF0A244(void);
 void func_8AF0A340(void);
 void func_8AF0A4AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 s32 func_8AF0A6E4(s32 phase, UiNode *object);
-s32 func_8AF0A800(void *arg0);
+s32 func_8AF0A800(ModelPreviewState *arg0);
 s32 func_8AF0A850(s32 arg0, UiNode *arg1);
 void func_8AF0A888(void);
 void func_8AF0A900(s16 arg0);
@@ -447,7 +456,7 @@ void func_8AF1043C(void);
 void func_8AF10540(void);
 void func_8AF10840(void);
 void func_8AF108BC(void);
-void func_8AF10938(u8 *arg0, s32 arg1, s32 arg2);
+void func_8AF10938(UiNode *arg0, s32 arg1, s32 arg2);
 void func_8AF10944(void);
 void func_8AF10AB8(void);
 void func_8AF10D08(void);
@@ -486,7 +495,7 @@ s32 func_8AF179C0(s32 mode, UiNode *record);
 s32 func_8AF17A5C(s32 mode, UiNode *record);
 void func_8AF17AF8(void);
 s32 func_8AF17BA8();
-void func_8AF17F0C(u8 *arg0, s32 arg1, s32 arg2);
+void func_8AF17F0C(UiNode *arg0, s32 arg1, s32 arg2);
 void func_8AF17F18(void);
 void func_8AF1812C(void);
 void func_8AF18190(void);
@@ -521,7 +530,7 @@ s32 func_8AF1C43C(s32 mode, UiNode *record);
 s32 func_8AF1C4D8(s32 mode, UiNode *record);
 void func_8AF1C574(void);
 void func_8AF1C5F0(void);
-void func_8AF1C66C(u8 *arg0, s32 arg1, s32 arg2);
+void func_8AF1C66C(UiNode *arg0, s32 arg1, s32 arg2);
 void func_8AF1C678(void);
 void func_8AF1C830(void);
 void func_8AF1CDAC(f32 *arg0, f32 arg1, f32 arg2);
@@ -570,7 +579,7 @@ s16 func_8AF21C04(void);
 void func_8AF21C58(void);
 void func_8AF21D14(void);
 void func_8AF21EE0(void);
-s32 func_8AF220E8(void);
+UiNode *func_8AF220E8(void);
 void func_8AF221C4(void);
 s32 func_8AF2228C(void);
 s32 func_8AF22384(void);
@@ -653,18 +662,18 @@ s32 func_8AF19B40(u8 arg0);
 s32 func_8AF19BDC(u8 arg0);
 void func_8AF19E24(s16 arg0);
 void func_8AF19E50(s16 arg0);
-u8 *func_8AF19E7C(u8 *arg0, s32 arg1, u16 arg2, s16 arg3);
-u8 *func_8AF19FAC(u8 *arg0, s32 arg1, u16 arg2, s16 arg3);
+Unk8AF19CB0 *func_8AF19E7C(Unk8AF19CB0 *arg0, s16 *arg1, u16 arg2, s16 arg3);
+Unk8AF19CB0 *func_8AF19FAC(Unk8AF19CB0 *arg0, s16 *arg1, u16 arg2, s16 arg3);
 void func_8AF1A0DC(s16 arg0);
 void func_8AF1A1B8(s16 arg0, s16 arg1);
 void func_8AF1A2B8(void *arg0);
-void func_8AF1B4D0(u8 *arg0, s32 arg1, s32 arg2);
+void func_8AF1B4D0(UiNode *arg0, s32 arg1, s32 arg2);
 s32 func_8AF1E2F0(u8 arg0, u8 arg1);
 s32 func_8AF1F130(s32 arg0, UiNode *arg1);
 s32 func_8AF1F294(s32 arg0, UiNode *arg1);
 s32 func_8AF1F978(void);
 s32 func_8AF20ED0(s32 arg0, UiNode *arg1);
-s32 func_8AF219B4(s32 arg0, u8 *arg1);
+s32 func_8AF219B4(s32 arg0, UiNode *arg1);
 void func_8AF21FBC(s16 arg0);
 s32 func_8AF223C8(void);
 void func_8AF22608(s16 arg0);
@@ -686,14 +695,12 @@ extern s16 D_8AF2F990;
 extern struct MenuGridEntry D_8AF316C8[];
 extern s16 D_8AF37798;
 extern u8 D_8AF37799;
-extern u8 D_8AF39A00[];
-extern u8 D_8AF39C00[];
 extern F43_49A8State D_8AF39E00;
 extern F43_49A8State D_8AF39E78;
 extern F43_49A8State D_8AF39EF0;
 extern F43_49A8State D_8AF39F68;
-extern u8 D_8AF39FE0;
-extern u8 D_8AF39FF0;
+extern MenuScrollState D_8AF39FE0; // PORT: was u8
+extern MenuScrollState D_8AF39FF0;
 extern DualTexture43State D_8AF3A010[1];
 extern UiNode *D_8AF3A03C;
 extern UiNode *D_8AF3A040;
@@ -702,7 +709,7 @@ extern UiNode *D_8AF3A048;
 extern s16 D_8AF3A080;
 extern s16 D_8AF3A082;
 extern UiNode *D_8AF3A124;
-extern u8 *D_8AF3A198;
+extern struct unk_D_8AF279F0 *D_8AF3A198;
 extern UiNode *D_8AF3A664;
 
 /* Accessed through D_8AF37718 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
@@ -715,15 +722,7 @@ typedef struct unk_D_8AF37718 {
 } unk_D_8AF37718;
 extern unk_D_8AF37718 *D_8AF37718;
 
-/* Accessed through D_8AF2CAE4 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
-typedef struct unk_D_8AF2CAE4 {
-    /* 0x00 */ char unk_00[0x40];
-    /* 0x40 */ f32 unk_40;
-    /* 0x44 */ f32 unk_44;
-    /* 0x48 */ f32 unk_48;
-    /* 0x4C */ f32 unk_4C;
-} unk_D_8AF2CAE4;
-extern unk_D_8AF2CAE4 *D_8AF2CAE4;
+extern F43_49A8State *D_8AF2CAE4;
 
 /* Accessed through D_8AF300B8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF300B8 {
@@ -872,13 +871,7 @@ typedef struct unk_D_8AF35184 {
 } unk_D_8AF35184;
 extern UiNode *D_8AF35184;
 
-/* Accessed through D_8AF2CAE8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
-typedef struct unk_D_8AF2CAE8 {
-    /* 0x00 */ char unk_00[0x40];
-    /* 0x40 */ f32 unk_40;
-    /* 0x44 */ f32 unk_44;
-} unk_D_8AF2CAE8;
-extern unk_D_8AF2CAE8 *D_8AF2CAE8;
+extern F43_49A8State *D_8AF2CAE8;
 
 /* Accessed through D_8AF300BC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF300BC {
@@ -1312,20 +1305,8 @@ typedef struct unk_D_8AF2CB58 {
 } unk_D_8AF2CB58;
 extern UiNode *D_8AF2CB58;
 
-/* Accessed through D_8AF2CAD8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
-typedef struct unk_D_8AF2CAD8 {
-    /* 0x00 */ char unk_00[0x48];
-    /* 0x48 */ f32 unk_48;
-    /* 0x4C */ f32 unk_4C;
-} unk_D_8AF2CAD8;
 extern F43_49A8State *D_8AF2CAD8;
 
-/* Accessed through D_8AF2CADC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
-typedef struct unk_D_8AF2CADC {
-    /* 0x00 */ char unk_00[0x48];
-    /* 0x48 */ f32 unk_48;
-    /* 0x4C */ f32 unk_4C;
-} unk_D_8AF2CADC;
 extern F43_49A8State *D_8AF2CADC;
 
 /* Accessed through D_8AF2CAE0 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
@@ -1429,7 +1410,7 @@ extern UiNode *D_8AF3A154;
 
 extern NodeA1FC *D_8AF2BDD8; // PORT: the context block 66DF0.c passes to func_8AF02208
 extern u32 D_8AF2BDC4;
-extern s16 *D_8AF2BA90[];
+extern s16 *D_8AF2BA90[14]; // tables of archive D_47B920 (func_80004B4C); the decomp's D_8AF2BA94..D_8AF2BAC4 are its elements
 // PORT: Academy globals with host types (were declared in variables.h with N64-width types)
 extern UiNode *D_8AF2E8C0, *D_8AF2E8C8; // the frame and the Pokémon picture of the library page
 extern UiNode *D_8AF2BF48;
@@ -1778,4 +1759,5 @@ extern DualTexture43State D_8AF3A408[], D_8AF3A438[];
 extern Growth43State D_8AF3A6E8[];
 extern PokeIconList44300 *D_8AF26A44; // PORT: holds a pointer
 extern F43TextEntry D_8AF30158[]; // 9 banks of 13 lines
+extern Unk8AF19CB0 D_8AF357D0[]; // PORT: was s32; 0x1F2 records (0x1758 bytes on the N64)
 #endif // _FRAGMENT44_H_

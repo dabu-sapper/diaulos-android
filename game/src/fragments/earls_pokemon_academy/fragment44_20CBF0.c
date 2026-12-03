@@ -134,7 +134,7 @@ void func_8AF1EAF4(void) {
     func_8004C54C(61, func_8004C874(59, D_8AF3779A + 18));
     UI_TEXT(title)->entry = 196;
     sel = func_8AF01718(D_8AF2BA90[0], D_8AF3779A);
-    flags = D_8AF2BAB0;
+    flags = D_8AF2BA90[8];
     dest = D_8AF38F10;
     while (1) {
         id = *sel;

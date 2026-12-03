@@ -22,10 +22,10 @@ s32 func_8AF0BB40(s16 move) {
         result = 0;
     } else {
         if (type == 0x1B) {
-            table = D_8AF2BA9C;
+            table = D_8AF2BA90[3];
             mask = 0x8000;
         } else {
-            table = D_8AF2BA98;
+            table = D_8AF2BA90[2];
             mask = 0xFFFF;
         }
         if (!(table[move - 1] & mask)) {

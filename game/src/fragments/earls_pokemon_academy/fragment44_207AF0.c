@@ -1,6 +1,6 @@
 #include "global.h"
 #include "fragment44.h"
-extern void *D_8AF37030, *D_8AF35188, *D_8AF35174, *D_8AF35178; // PORT: declaration kept from the port branch (merge)
+extern UiNode *D_8AF37030, *D_8AF35188, *D_8AF35174, *D_8AF35178; // PORT: nodes of the move list page
 // PORT: D_8AF351A4 is declared in fragment44.h // PORT: declaration kept from the port branch (merge)
 // PORT: D_8AF3517C is declared in a header
 // PORT: D_8AF3518C is declared in a header
@@ -86,7 +86,6 @@ s32 *func_8AF199D8(s16 arg0) {
     return var_v1;
 }
 
-extern s16 *D_8AF2BA90[];
 s16 func_8AF19A1C(s16 arg0) {
     s16 *source;
     s16 count;
@@ -172,7 +171,6 @@ s32 func_8AF19BDC(u8 arg0) {
     return 1;
 }
 
-extern s16 *D_8AF2BA90[];
 // PORT: func_8004C874 is declared in port_types.h
 
 
@@ -186,7 +184,7 @@ void func_8AF19CB0(s16 arg0, s16 arg1) {
 
     D_8AF35050 = 0;
     sprintf(&D_8AF354A8, &D_8AF29C40, func_8004C874(0x3B, arg0 + 0xC7));
-    _bzero(&D_8AF357D0, 0x1758);
+    _bzero(D_8AF357D0, 0x1F2 * sizeof(Unk8AF19CB0)); // 0x1758 on the N64
     slot = &D_8AF2BA90[arg1];
     source = *slot;
     n = arg0 * 1;
@@ -200,7 +198,7 @@ void func_8AF19CB0(s16 arg0, s16 arg1) {
         source++;
     }
 
-    destination = (Unk8AF19CB0 *)&D_8AF357D0;
+    destination = D_8AF357D0;
     while (1) {
         value = *source;
         id = value;
@@ -209,7 +207,7 @@ void func_8AF19CB0(s16 arg0, s16 arg1) {
         }
         if (func_8AF19BDC(id) != 0) {
             destination->unk0 = value;
-            if (slot == &D_8AF2BAA8) {
+            if (slot == &D_8AF2BA90[6]) {
                 destination->unk1 = func_8AF19AC4(id);
                 destination->unk4 = func_8AF19880(destination->unk0);
                 destination->unk8 = func_8AF19908((u8 *)destination);
@@ -237,7 +235,7 @@ void func_8AF19E50(s16 arg0) {
 /* mkdraft:func_8AF19E7C begin */
 
 
-u8 *func_8AF19E7C(u8 *arg0, s32 arg1, u16 arg2, s16 arg3)
+Unk8AF19CB0 *func_8AF19E7C(Unk8AF19CB0 *arg0, s16 *arg1, u16 arg2, s16 arg3)
 {
   u8 *src;
   u8 *end;
@@ -256,20 +254,20 @@ u8 *func_8AF19E7C(u8 *arg0, s32 arg1, u16 arg2, s16 arg3)
       value = *src;
       index = value * 2;
       id = (u8)(*src);
-      if (((*((s16 *) ((arg1 + index) - 2))) & arg2) && (func_8AF19BDC(id) != 0))
+      if ((arg1[index / 2 - 1] & arg2) && (func_8AF19BDC(id) != 0))
       {
-        *arg0 = value;
-        arg0[1] = func_8AF19AC4(id);
-        *((s32 **) (arg0 + 4)) = func_8AF19880(arg0[0]);
+        arg0->unk0 = value;
+        arg0->unk1 = func_8AF19AC4(id);
+        arg0->unk4 = func_8AF19880(arg0->unk0);
         if ((index < 0x17C) || (index == 0x1FE))
         {
-          *((s32 **) (arg0 + 8)) = func_8AF19908(arg0);
+          arg0->unk8 = func_8AF19908((u8 *)arg0);
         }
         else
         {
-          *((s32 **) (arg0 + 8)) = func_8AF199D8(arg0[1]);
+          arg0->unk8 = func_8AF199D8(arg0->unk1);
         }
-        arg0 += 0xC;
+        arg0++;
         filled++;
       }
       end = D_8AF36F30 + count;
@@ -284,7 +282,7 @@ u8 *func_8AF19E7C(u8 *arg0, s32 arg1, u16 arg2, s16 arg3)
 /* mkdraft:func_8AF19FAC begin */
 
 
-u8 *func_8AF19FAC(u8 *arg0, s32 arg1, u16 arg2, s16 arg3) {
+Unk8AF19CB0 *func_8AF19FAC(Unk8AF19CB0 *arg0, s16 *arg1, u16 arg2, s16 arg3) {
     u8 *src;
     u8 *end;
     s16 filled;
@@ -301,16 +299,16 @@ u8 *func_8AF19FAC(u8 *arg0, s32 arg1, u16 arg2, s16 arg3) {
             value = *src;
             index = value * 2;
             id = (u8)(*src);
-            if (((*((s16 *)((arg1 + index) - 2))) & arg2) && (func_8AF19BDC(id) != 0)) {
-                *arg0 = value;
-                arg0[1] = func_8AF19B40(id);
-                *((s32 **)(arg0 + 4)) = func_8AF198C4(arg0[0]);
+            if ((arg1[index / 2 - 1] & arg2) && (func_8AF19BDC(id) != 0)) {
+                arg0->unk0 = value;
+                arg0->unk1 = func_8AF19B40(id);
+                arg0->unk4 = func_8AF198C4(arg0->unk0);
                 if ((index < 0x17C) || (index == 0x1FE)) {
-                    *((s32 **)(arg0 + 8)) = func_8AF19970(arg0);
+                    arg0->unk8 = func_8AF19970((u8 *)arg0);
                 } else {
-                    *((s32 **)(arg0 + 8)) = func_8AF199D8(arg0[1]);
+                    arg0->unk8 = func_8AF199D8(arg0->unk1);
                 }
-                arg0 += 0xC;
+                arg0++;
                 filled++;
             }
             end = D_8AF36F30 + count;
@@ -325,53 +323,53 @@ void func_8AF1A0DC(s16 arg0) {
     s16 *p = &arg0;
     s32 padding[4];
     s16 sp22;
-    s32 sp1C;
-    u8 *temp_v0;
+    s16 *sp1C;
+    Unk8AF19CB0 *temp_v0;
     s16 value;
 
-    sp1C = D_8AF2BAAC;
+    sp1C = D_8AF2BA90[7];
     D_8AF35050 = 2;
     sprintf(&D_8AF354A8, &D_8AF29D44,
             func_8004C874(0x3B, *p + 0xD2));
     sp22 = func_8AF19A1C(6);
-    _bzero(&D_8AF357D0, 0x1758);
+    _bzero(D_8AF357D0, 0x1F2 * sizeof(Unk8AF19CB0)); // 0x1758 on the N64
     value = *p;
     if (value == 1) {
-        temp_v0 = func_8AF19E7C(&D_8AF357D0, sp1C, 0x4000, sp22);
-        temp_v0[0] = 0xFF;
-        temp_v0[0xC] = 0xFF;
-        func_8AF19E7C(temp_v0 + 0x18, sp1C, 0x100, sp22);
+        temp_v0 = func_8AF19E7C(D_8AF357D0, sp1C, 0x4000, sp22);
+        temp_v0[0].unk0 = 0xFF;
+        temp_v0[1].unk0 = 0xFF;
+        func_8AF19E7C(temp_v0 + 2, sp1C, 0x100, sp22);
         return;
     }
-    func_8AF19E7C(&D_8AF357D0, sp1C, (0x8000 >> value) & 0xFFFF, sp22);
+    func_8AF19E7C(D_8AF357D0, sp1C, (0x8000 >> value) & 0xFFFF, sp22);
 }
 // PORT: func_8004C874 is declared in port_types.h
 void func_8AF1A1B8(s16 arg0, s16 arg1) {
     s16 *p0 = &arg0;
     s32 padding[4];
     s16 sp22;
-    s32 temp_s0;
-    u8 *temp_v0;
+    s16 *temp_s0;
+    Unk8AF19CB0 *temp_v0;
     s16 value;
 
-    temp_s0 = D_8AF2BAC4;
+    temp_s0 = D_8AF2BA90[13];
     D_8AF35050 = 2;
     sprintf(&D_8AF354A8, &D_8AF29DA0, func_8004C874(0x3B, arg1));
     sp22 = func_8AF19A1C(0xC);
-    _bzero(&D_8AF357D0, 0x1758);
+    _bzero(D_8AF357D0, 0x1F2 * sizeof(Unk8AF19CB0)); // 0x1758 on the N64
     value = *p0;
     switch (value) {
     case 0:
-        temp_v0 = func_8AF19FAC(&D_8AF357D0, temp_s0, 0x8000, sp22);
-        temp_v0[0] = 0xFF;
-        temp_v0[0xC] = 0xFF;
-        func_8AF19FAC(temp_v0 + 0x18, temp_s0, 0x200, sp22);
+        temp_v0 = func_8AF19FAC(D_8AF357D0, temp_s0, 0x8000, sp22);
+        temp_v0[0].unk0 = 0xFF;
+        temp_v0[1].unk0 = 0xFF;
+        func_8AF19FAC(temp_v0 + 2, temp_s0, 0x200, sp22);
         return;
     case 4:
-        func_8AF19FAC(&D_8AF357D0, temp_s0, 0x400, sp22);
+        func_8AF19FAC(D_8AF357D0, temp_s0, 0x400, sp22);
         return;
     default:
-        func_8AF19FAC(&D_8AF357D0, temp_s0, (0x8000 >> value) & 0xFFFF, sp22);
+        func_8AF19FAC(D_8AF357D0, temp_s0, (0x8000 >> value) & 0xFFFF, sp22);
         return;
     }
 }
@@ -535,7 +533,7 @@ extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // P
 // PORT: func_8AC02C80 is declared in fragment43.h
 // PORT: D_8AF3517C is declared in a header
 // PORT: D_8AF3518C is declared in a header
-extern void *D_8AF37074, *D_8AF37078;
+extern UiNode *D_8AF37074, *D_8AF37078;
 
 void func_8AF1A764(void) {
     s32 i;
@@ -546,7 +544,7 @@ void func_8AF1A764(void) {
     UiNode *ers1;
     UiNode *ers2;
     UiNode *ers3;
-    u8 *p;
+    Unk8AF19CB0 *p;
 
     func_8004C4B0(8);
     func_8004C4B0(0xA);
@@ -576,11 +574,11 @@ void func_8AF1A764(void) {
     func_8AC06E98((void *)page);
     D_8AF357B4 = 0;
     D_8AF36F28 = 0;
-    p = (u8 *)&D_8AF357D0;
-    for (i = 0; i < 0xF9; i++, p += 12) {
-        if (p[0] > 0) {
+    p = D_8AF357D0;
+    for (i = 0; i < 0xF9; i++, p++) {
+        if (p->unk0 > 0) {
             D_8AF36F28++;
-            if (p[0] != 0xFF) {
+            if (p->unk0 != 0xFF) {
                 D_8AF357B4++;
             }
         } else {
@@ -643,7 +641,7 @@ void func_8AF1A764(void) {
     D_8AF357B0 = func_8004C874(0x3B, 0x46);
     // FAKE: the (u32) conversion keeps the row offset as a separate *4 then *12;
     // without it IDO folds the row stride into one *48.
-    func_8AF1A2B8(((Unk8AF19CB0 *)&D_8AF357D0) + D_8AF357AC + (u32)(D_8AF357AE * 4));
+    func_8AF1A2B8(D_8AF357D0 + D_8AF357AC + (u32)(D_8AF357AE * 4));
     func_8AC0651C(&D_8AF357C0, (D_8AF36F28 - 1) / 4, 20, visible, 8);
 }
 
@@ -723,7 +721,7 @@ s16 func_8AF1AE30(void) {
         }
     }
     if (prevCol != D_8AF357AC || prevRow != D_8AF357AE) {
-        func_8AF1A2B8(((Unk8AF19CB0 *)&D_8AF357D0) + D_8AF357AC + (u32)(D_8AF357AE * 4));
+        func_8AF1A2B8(D_8AF357D0 + D_8AF357AC + (u32)(D_8AF357AE * 4));
     }
     func_8AC0619C(&D_8AF35058, D_8AF2BDC6);
     func_8AC06220(&D_8AF350D0, D_8AF2BDC6);
@@ -792,7 +790,7 @@ void func_8AF1B23C(void) {
     // spelling.
     u8 *D_8AF357C0_ptr = &D_8AF357C0;
     s32 var_s2;
-    u8 *var_s1;
+    Unk8AF19CB0 *var_s1;
     s32 var_s0;
     u8 temp_v1_2;
 
@@ -804,16 +802,16 @@ void func_8AF1B23C(void) {
     func_800498C4();
     func_800496A4(4, 0);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    var_s1 = (u8 *)&D_8AF357D0;
+    var_s1 = D_8AF357D0;
     for (var_s2 = 0; var_s2 < sp42; var_s2++) {
-        for (var_s0 = 0; var_s0 != 4; var_s0++, var_s1 += 12) {
-            temp_v1_2 = var_s1[0];
+        for (var_s0 = 0; var_s0 != 4; var_s0++, var_s1++) {
+            temp_v1_2 = var_s1->unk0;
             if (temp_v1_2 == 0) {
                 var_s2 = sp42;
                 break;
             }
             if ((temp_v1_2 != 0xFFU) && ((*D_8AF357C2_ptr - 2) < var_s2) && (var_s2 < (*D_8AF357C2_ptr + 11))) {
-                func_800495BC(D_8AF35180->x + (var_s0 * 130) + 6, ((D_8AF35180->y + (var_s2 * 20)) - *(s16 *)&D_8AF357C0) + 4, *(s32 *)(var_s1 + 4));
+                func_800495BC(D_8AF35180->x + (var_s0 * 130) + 6, ((D_8AF35180->y + (var_s2 * 20)) - *(s16 *)&D_8AF357C0) + 4, var_s1->unk4);
             }
         }
     }

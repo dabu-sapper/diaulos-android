@@ -38,9 +38,6 @@ void func_8AF07960(s16 arg0, s16 arg1) {
  * (offsets 7*0x44 and 12*0x44 past D_8AF279F0). See func_8AF220E8, which
  * selects the same three tables and records their entry counts (7/5/4).
  * //@src/fragments/44/fragment44_20F140.c */
-extern struct unk_D_8AF279F0 D_8AF279F0[];
-extern struct unk_D_8AF279F0 D_8AF27BCC[];
-extern struct unk_D_8AF279F0 D_8AF27D20[];
 
 void func_8AF079FC(s16 arg0, s16 arg1) {
     /* Never assigned on any path: when arg0 matches no case below, the switch

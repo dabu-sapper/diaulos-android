@@ -143,7 +143,7 @@ void func_8AF0F2EC(void) {
     func_80047738(0, func_8004C990(0x138, 0), 0, 0);
     func_80047738(1, func_8004C990(0x138, 1), 0, 0);
 
-    p = D_8AF2BAB4;
+    p = D_8AF2BA90[9];
     p += D_8AF2D302;
     a5a = *--p;
     D_8AF2F9CE = a5a;
@@ -1177,7 +1177,7 @@ void func_8AF123C0(void) {
     s16 value;
     s16 sentinel;
 
-    source = D_8AF2BA94;
+    source = D_8AF2BA90[1];
     index = 0;
     sentinel = -1;
     for (;;) {
@@ -1223,7 +1223,7 @@ void func_8AF124A8(s16 category) {
     sprintf(D_8AF315A0, D_8AF296C0);
     sprintf(D_8AF314A0, D_8AF296C4, func_8004C874(0x3B, category + 0x5D));
     _bzero((s32 *)D_8AF316C8, 0x3E8);
-    entry = D_8AF2BA94;
+    entry = D_8AF2BA90[1];
     remaining = (s16)category;
     for (;;) {
         if (remaining == 0) break;
@@ -1452,7 +1452,7 @@ s32 func_8AF12E30(s16 arg0) {
      * index first and swap the base-load/scale temp colors (t6/t7). Same idiom as
      * func_8AF16EB0's family of checks against D_8AF2BAA4.
      * //@src/fragments/44/fragment44_204950.c */
-    entry = (u16 *)((u8 *)D_8AF2BA9C + (arg0 << 1));
+    entry = (u16 *)((u8 *)D_8AF2BA90[3] + (arg0 << 1));
     result = 0;
     if (*--entry & 1) {
         return 1;

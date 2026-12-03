@@ -101,7 +101,6 @@ void func_8AF037EC(void) {
 
 extern void func_800231A0(s32, u32, s32, s32);
 extern void func_800238C4(void);
-extern s32 func_80026098();
 extern s32 func_800504BC(s16 *);
 
 s32 func_8AF03878(s32 arg0, UiNode *arg1) {
@@ -135,7 +134,7 @@ s32 func_8AF03878(s32 arg0, UiNode *arg1) {
         p = &D_8AF2C2F4[idx];
         if (*p == 0 && D_8AF2BF74 == 0 && D_8AF2BF7C < angle &&
             angle < D_8AF2BF7C + D_8AF2BF78) {
-            entry = (struct UnkEntry8 *)D_8AF2BABC;
+            entry = (struct UnkEntry8 *)D_8AF2BA90[11];
         loopK:
             if (D_8AF2C090 == entry->id) {
 entry = (struct UnkEntry8 *)((u8 *)entry + off + 2);
@@ -372,7 +371,6 @@ s32 func_8AF03F4C(s32 arg0, UiNode *arg1) {
 
 /* mkdraft:func_8AF03FF8 begin */
 
-extern s32 func_80026098(); /* FAKE: void in src/229E0.c; s32 here so the caller's `bnez v0` test exists (score without the s32 typing: 1085) */
 extern s32 func_8004C594(s32, s32);
 extern void func_8AF00130(s32);
 
@@ -1341,7 +1339,7 @@ void func_8AF05EE0(F44ListObject *arg0) {
     D_8AF2C08A = 1;
     func_8004C594(2, D_8AF2C08A);
     D_8AF2C08C = 99;
-    tbl = (u16 *)D_8AF2BAB8;
+    tbl = (u16 *)D_8AF2BA90[10];
 loop:
     if (*tbl == D_8AF2C090) {
         D_8AF2C08C = tbl[1];

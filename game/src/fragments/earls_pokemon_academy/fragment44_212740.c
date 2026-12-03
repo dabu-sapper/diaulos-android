@@ -421,17 +421,16 @@ void func_8AF258B4(s16 arg0, s16 arg1) {
     func_8AF24508(arg1);
 }
 
-extern u8 *D_8AF2BDD8;
 
 void func_8AF25908(void) {
-    u8 *entry = D_8AF2BDD8;
+    NodeA1FC *entry = D_8AF2BDD8;
 
-    D_8AF3A3CA = *entry;
+    D_8AF3A3CA = entry->unk_00;
     D_8AF3A3C8 = 2;
     D_8AF279E0 = 1;
     D_8AF3A3CE = D_8AF3A3CA;
     D_8AF3A3CC = D_8AF3A3C8;
-    func_8AF24508(*entry);
+    func_8AF24508(entry->unk_00);
 }
 
 // PORT: func_8AC007FC is declared in fragment43.h
@@ -480,7 +479,6 @@ s16 func_8AF25974(void) {
 }
 
 // PORT: D_8AF263C0 is declared in a header
-extern u8 *D_8AF2BDD8;
 extern void func_8AF00130(s32);
 // PORT: func_8AC004E0 is declared in fragment43.h
 
@@ -561,7 +559,7 @@ s16 func_8AF25A84(s16 arg0) {
                 break;
             case 1:
                 func_8AF00130(0xBF);
-                e = *(unk_func_8AF25A84 **)(D_8AF2BDD8 + 8);
+                e = D_8AF2BDD8->value;
                 switch (D_8AF3A3CA) {
                     case 0:
                         e->a = 1;

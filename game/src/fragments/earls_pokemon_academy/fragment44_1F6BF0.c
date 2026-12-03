@@ -194,12 +194,12 @@ scale:
         f32 scale = 0.6f;
         f32 shrink = 0.01f;
 
-        D_8AF2CAE4->unk_40 = scale;
-        D_8AF2CAE4->unk_44 = scale;
-        D_8AF2CAE8->unk_40 = shrink;
-        D_8AF2CAE8->unk_44 = shrink;
-        D_8AF2CAE4->unk_48 = 120.0f;
-        D_8AF2CAE4->unk_4C = 180.0f;
+        D_8AF2CAE4->scaleX = scale;
+        D_8AF2CAE4->scaleY = scale;
+        D_8AF2CAE8->scaleX = shrink;
+        D_8AF2CAE8->scaleY = shrink;
+        D_8AF2CAE4->x = 120.0f;
+        D_8AF2CAE4->y = 180.0f;
     }
 }
 /* mkdraft:func_8AF08CB4 end */

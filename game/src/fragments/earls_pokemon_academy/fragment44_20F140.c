@@ -17,13 +17,11 @@ void func_8004B314(s32, s32, s32, s32);
 // PORT: func_8004E308 is declared in 4EE50.h
 // PORT: func_8004C54C is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h
-extern u8 D_8AF39A00[], D_8AF39C00[];
+extern s16 D_8AF39A00[], D_8AF39C00[]; // item lists (0x200 bytes each)
 // PORT: declared in fragment44.h with host types
-extern u8 D_8AF39FE0, D_8AF39FF0;
 // PORT: declared in fragment44.h with host types
 
 extern s16 D_8AF3A080, D_8AF3A082;
-extern u8 *D_8AF3A198;
 // PORT: func_8004D19C is declared in port_types.h
 
 // Not referenced by code or data (debug format strings); they open this file's .rodata.
@@ -146,7 +144,7 @@ void func_8AF210FC(s16 arg0) {
 // Sets up the screen's archive (overlay 0x8A): clears the work buffers, looks up its
 // nodes and clip tables, prints the two-digit value from D_8AF37799 and shows the panels.
 void func_8AF2123C(void) {
-    extern u8 *D_8AF3A04C;
+    extern UiNode *D_8AF3A04C;
     // PORT: func_8AF00504 is declared in fragment44.h
     // PORT: func_8AF003A8 is declared in fragment44.h
     // PORT: func_8AC06E98 is declared in fragment43.h
@@ -171,14 +169,14 @@ void func_8AF2123C(void) {
     s32 tensChar;
 
     _bzero(D_8AF279B0, 2 * sizeof(F44ListObject) + 0x100);
-    _bzero(&D_8AF39FE0, 0xE);
-    _bzero(&D_8AF39FF0, 0xE);
+    _bzero(&D_8AF39FE0, sizeof(MenuScrollState));
+    _bzero(&D_8AF39FF0, sizeof(MenuScrollState));
     func_8AF00504(0x8A);
-    archive = (u8 *)func_8AF003A8(0x8A);
+    archive = func_8AF003A8(0x8A);
     D_8AF3A04C = archive;
     func_8AC06E98(archive);
     D_8AF3A000 = func_8AC06D8C(D_8AF3A04C, 0x77695F31);
-    func_8004E308((u8 *)D_8AF3A000, func_8AF20ED0, D_8AF279B0);
+    func_8004E308(D_8AF3A000, func_8AF20ED0, D_8AF279B0);
     D_8AF3A004 = func_8AC06D8C(D_8AF3A04C, 0x77695F32);
     func_8004E308(D_8AF3A004, func_8AF20ED0, &D_8AF279B0[1]);
     D_8AF3A03C = func_8AC06D8C(D_8AF3A04C, 0x79613175);
@@ -351,60 +349,60 @@ void func_8AF21960(void *arg0, u16 *arg1) {
 }
 /* mkdraft:func_8AF21960 end */
 
-s32 func_8AF219B4(s32 arg0, u8 *arg1) {
+s32 func_8AF219B4(s32 arg0, UiNode *arg1) {
     struct { s16 x; s16 y; } pos;
     s16 x;
     s16 y;
     s16 index;
-    u8 *record;
+    struct unk_D_8AF279F0 *record;
     s32 texture;
-    u8 *node;
-    index = *(s16 *)(arg1 + 0x22);
-    record = D_8AF3A198 + index * 68;
+    UiNode *node;
+    index = (s16)(intptr_t)arg1->userData;
+    record = &D_8AF3A198[index];
     switch (arg0) {
     case 0:
-        node = *(u8 **)(record + 0x30);
-        *(u16 *)(node + 2) &= ~1;
-        *(Fragment44ImageReference *)(*(u8 **)(record + 0x30) + 0x2C) = *(Fragment44ImageReference *)(D_8AF3A124 + 0x3C);
+        node = record->nodes[4];
+        node->status &= ~1;
+        memcpy(UI_IMAGE(record->nodes[4])->primColor, UI_PANEL(D_8AF3A124)->fillColor, 4);
         break;
     case 1:
         func_800504BC(&pos.x);
         x = pos.x;
-        x += *(s16 *)(arg1 + 8);
+        x += arg1->x;
         y = pos.y;
-        y += *(s16 *)(arg1 + 10);
+        y += arg1->y;
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
-        texture = record[0x18];
-        if (index == D_8AF3A082 && *(s16 *)(record + 0x40) == 1) texture = record[0x19];
-        func_8004D19C(x, y, *(s32 *)(record + 0x34 + texture * 4), 0, 0);
+        texture = record->picture[0];
+        if (index == D_8AF3A082 && record->status == 1) texture = record->picture[1];
+        func_8004D19C(x, y, record->textures[texture], 0, 0);
         switch (*(u16 *)&D_8AF3A080) {
         case 9:
-            node = *(u8 **)(record + 0x30);
-            *(u16 *)(node + 2) |= 1;
+            node = record->nodes[4];
+            node->status |= 1;
             break;
         case 0:
             if (index == D_8AF3A082) {
-                node = *(u8 **)(record + 0x30);
-                *(u16 *)(node + 2) |= 1;
+                node = record->nodes[4];
+                node->status |= 1;
                 func_8004B2CC(x, y, 64, 64, 255, 255, 0, 1);
             } else {
-                node = *(u8 **)(record + 0x30);
-                *(u16 *)(node + 2) &= ~1;
+                node = record->nodes[4];
+                node->status &= ~1;
             }
             break;
         case 3: case 4: case 5: case 6: case 7:
             if (index == D_8AF3A082) {
-                node = *(u8 **)(record + 0x30);
-                *(u16 *)(node + 2) |= 1;
+                node = record->nodes[4];
+                node->status |= 1;
             } else {
-                node = *(u8 **)(record + 0x30);
-                *(u16 *)(node + 2) &= ~1;
+                node = record->nodes[4];
+                node->status &= ~1;
             }
             break;
         default:
-            node = *(u8 **)(record + 0x30);
-            *(u16 *)(node + 2) &= ~1;
+            node = record->nodes[4];
+            node->status &= ~1;
             break;
         }
         break;
@@ -434,8 +432,8 @@ s16 func_8AF21C04(void) {
 }
 
 void func_8AF21C58(void) {
-    unk_func_8AF21C58 *record = D_8AF3A082 + (unk_func_8AF21C58 *)D_8AF3A198;
-    s16 mode = record->unk_40;
+    struct unk_D_8AF279F0 *record = &D_8AF3A198[D_8AF3A082];
+    s16 mode = record->status;
 
     switch (mode) {
     case 1:
@@ -458,13 +456,13 @@ extern u8 func_80054410(s32 arg0);
 
 void func_8AF21D14(void) {
     s16 value;
-    u8 *entry;
+    struct unk_D_8AF279F0 *entry;
 
     D_8AF2BDD8->unk_01 = (u8) D_8AF3A082;
     value = func_8AF21C04();
     UI_TEXT(D_8AF3A094)->entry = value + 0xBA;
-    entry = (D_8AF3A082 * 0x44) + D_8AF3A198;
-    if (*(s16 *)(entry + 0x40) == 1) {
+    entry = &D_8AF3A198[D_8AF3A082];
+    if (entry->status == 1) {
         UiColor_Set(UI_TEXT(D_8AF3A094)->color, 0xC8C8C8FF);
         UiColor_Set(UI_TEXT(D_8AF3A094)->color2, 0xC8C8C8FF);
     } else {
@@ -504,7 +502,7 @@ void func_8AF21D14(void) {
 
 void func_8AF21EE0(void) {
     s16 temp_v0;
-    *(u8 *)(D_8AF2BDD8 + 1) = (u8)D_8AF3A082;
+    D_8AF2BDD8->unk_01 = (u8)D_8AF3A082;
     temp_v0 = func_8AF21C04();
     switch (D_8AF3A176) {
     case 4:
@@ -557,14 +555,11 @@ void func_8AF21FBC(s16 arg0) {
     UI_TEXT(D_8AF3A098)->entry = 242;
 }
 
-extern u8 D_8AF279F0[];
-extern u8 D_8AF27BCC[];
-extern u8 D_8AF27D20[];
 // PORT: func_8AF00504 is declared in fragment44.h
 // PORT: func_8AF003A8 is declared in fragment44.h
-s32 func_8AF220E8(void) {
+UiNode *func_8AF220E8(void) {
     UiNode *sp1C;
-    u8 temp_v0 = *D_8AF2BDD8;
+    u8 temp_v0 = D_8AF2BDD8->unk_00;
     switch (temp_v0) {
     case 0:
         D_8AF3A19C = 7;
@@ -608,17 +603,17 @@ void func_8AF221C4(void) {
 }
 
 s32 func_8AF2228C(void) {
-    u8 *entry;
+    struct unk_D_8AF279F0 *entry;
     u8 *party;
     s32 result;
     s32 a, b, c, x, y, z;
 
     result = 0;
-    entry = D_8AF3A198 + D_8AF3A082 * 0x44;
-    a = entry[0x1A];
-    b = entry[0x1B];
-    c = entry[0x1C];
-    party = *(u8 **)(D_8AF2BDD8 + 4);
+    entry = &D_8AF3A198[D_8AF3A082];
+    a = entry->species[0];
+    b = entry->species[1];
+    c = entry->species[2];
+    party = (u8 *)D_8AF2BDD8->next;
     x = party[0x18];
     y = party[0x70];
     party += 0xC8; // FAKE
@@ -645,7 +640,7 @@ s32 func_8AF2228C(void) {
 }
 
 s32 func_8AF22384(void) {
-    u8 *entry = *(u8 **)(D_8AF2BDD8 + 4);
+    u8 *entry = (u8 *)D_8AF2BDD8->next;
     s32 first = *(u16 *)(entry + 0x3E);
     s32 second = *(u16 *)(entry + 0x96);
     s32 third;
@@ -665,13 +660,13 @@ s32 func_8AF223C8(void) {
     s16 count;
     s32 i;
     s32 mode;
-    u8 *entry;
+    struct unk_D_8AF279F0 *entry;
 
     mode = 0;
     count = 0;
-    if ((*D_8AF2BDD8) == 1) {
+    if (D_8AF2BDD8->unk_00 == 1) {
         mode = 7;
-    } else if ((*D_8AF2BDD8) == 2) {
+    } else if (D_8AF2BDD8->unk_00 == 2) {
         mode = 0xC;
     }
     entry = D_8AF3A198;
@@ -679,32 +674,32 @@ s32 func_8AF223C8(void) {
     if (D_8AF3A19C > 0) {
         do {
             ret = func_80054410(mode + i);
-            *(s16 *)(entry + 0x40) = ret;
+            entry->status = ret;
             if ((D_8AF3A148 != 0) && (i == D_8AF3A14C)) {
-                *(u16 *)(*(u8 **)(entry + 0x20) + 2) &= ~2;
-                *(u16 *)(*(u8 **)(entry + 0x24) + 2) &= ~2;
+                entry->nodes[0]->status &= ~2;
+                entry->nodes[1]->status &= ~2;
                 if (ret == 1) {
                     count += 1;
                 }
             } else {
                 switch (ret) {
                 case 1:
-                    *(u16 *)(*(u8 **)(entry + 0x20) + 2) |= 2;
+                    entry->nodes[0]->status |= 2;
                     count += 1;
-                    *(u16 *)(*(u8 **)(entry + 0x24) + 2) &= ~2;
+                    entry->nodes[1]->status &= ~2;
                     break;
                 case 2:
-                    *(u16 *)(*(u8 **)(entry + 0x20) + 2) &= ~2;
-                    *(u16 *)(*(u8 **)(entry + 0x24) + 2) |= 2;
+                    entry->nodes[0]->status &= ~2;
+                    entry->nodes[1]->status |= 2;
                     break;
                 default:
-                    *(u16 *)(*(u8 **)(entry + 0x20) + 2) &= ~2;
-                    *(u16 *)(*(u8 **)(entry + 0x24) + 2) &= ~2;
+                    entry->nodes[0]->status &= ~2;
+                    entry->nodes[1]->status &= ~2;
                     break;
                 }
             }
             i += 1;
-            entry += 0x44;
+            entry++;
         } while (i < D_8AF3A19C);
     }
     return count;
@@ -717,8 +712,8 @@ extern void func_80054E48(s32);
 
 void func_8AF22594(void) {
     if (func_8AF223C8() >= D_8AF3A19C) {
-        D_8AF3A144 = func_8005453C(*D_8AF2BDD8);
-        func_800545B4(*D_8AF2BDD8, 1);
+        D_8AF3A144 = func_8005453C(D_8AF2BDD8->unk_00);
+        func_800545B4(D_8AF2BDD8->unk_00, 1);
         func_80051D64(0x13, 0);
         func_80054E48(3);
     }
@@ -956,10 +951,10 @@ extern void func_80054488(s32, u8);
 //@src/fragments/44/fragment44_1EE290.c
 void func_8AF233B4(void) {
     UiNode *archive;
-    u8 *entry;
-    void *i; // PORT: holds a pointer
+    struct unk_D_8AF279F0 *entry;
+    s32 i;
     s16 slot;
-    void (*callback)(void);
+    UiNodeCallback callback;
     s16 result;
 
     D_8AF3A148 = 0;
@@ -995,8 +990,8 @@ void func_8AF233B4(void) {
     func_8AC06400(D_8AF3A298, D_8AF3A134);
     func_8AC05E40(archive, 'aaaa', D_8AF3A310);
     func_8AC06400(D_8AF3A310, D_8AF3A138);
-    D_8AF3A0B0 = (u16 *)func_8AC06D8C(archive, 'nmST');
-    D_8AF3A0B4 = (u16 *)func_8AC06D8C(archive, 'nmRV');
+    D_8AF3A0B0 = func_8AC06D8C(archive, 'nmST');
+    D_8AF3A0B4 = func_8AC06D8C(archive, 'nmRV');
     D_8AF3A0B8 = func_8AC06D8C(archive, 'swin');
     D_8AF3A0BC = func_8AC06D8C(archive, 'stme');
     D_8AF3A0C0 = func_8AC06D8C(archive, 'strt');
@@ -1010,16 +1005,16 @@ void func_8AF233B4(void) {
     entry = D_8AF3A198;
     callback = func_8AF219B4;
     for (i = 0; i < D_8AF3A19C; i++) {
-        *(u8 **)(entry + 0x20) = func_8AC06D8C(archive, *(s32 *)(entry + 4));
-        *(u8 **)(entry + 0x24) = func_8AC06D8C(archive, *(s32 *)(entry + 8));
-        *(u8 **)(entry + 0x28) = func_8AC06D8C(archive, *(s32 *)(entry + 0xC));
-        *(u8 **)(entry + 0x2C) = func_8AC06D8C(archive, i + 'ff_1');
-        *(u8 **)(entry + 0x30) = func_8AC06D8C(archive, i + 'fb_1');
-        func_8004E308(*(u8 **)(entry + 0x28), callback, i);
-        *(s32 *)(entry + 0x34) = func_8004E0F0(0, *(s16 *)entry, 0);
-        *(s32 *)(entry + 0x38) = func_8004E0F0(0, *(s16 *)entry, 1);
-        *(s32 *)(entry + 0x3C) = func_8004E0F0(0, *(s16 *)entry, 2);
-        entry += 0x44;
+        entry->nodes[0] = func_8AC06D8C(archive, entry->unk_04);
+        entry->nodes[1] = func_8AC06D8C(archive, entry->unk_08);
+        entry->nodes[2] = func_8AC06D8C(archive, entry->unk_0C);
+        entry->nodes[3] = func_8AC06D8C(archive, i + 'ff_1');
+        entry->nodes[4] = func_8AC06D8C(archive, i + 'fb_1');
+        func_8004E308(entry->nodes[2], callback, (void *)(intptr_t)i);
+        entry->textures[0] = func_8004E0F0(0, entry->id, 0);
+        entry->textures[1] = func_8004E0F0(0, entry->id, 1);
+        entry->textures[2] = func_8004E0F0(0, entry->id, 2);
+        entry++;
     }
     D_8AF3A160 = func_8AC06D8C(archive, 'yub1');
     D_8AF3A164 = func_8AC06D8C(archive, 'yub2');
@@ -1028,7 +1023,7 @@ void func_8AF233B4(void) {
     func_8004E308(D_8AF3A164, func_8AF013D8, 0);
     func_8004E308(D_8AF3A168, func_8AF013D8, 0);
     if (D_8AF2BA6E == 1) {
-        D_8AF3A082 = D_8AF2BDD8[1];
+        D_8AF3A082 = D_8AF2BDD8->unk_01;
         func_8AF22608(0);
         func_8AC0080C(8);
     } else if (D_8AF26564 != 0) {
@@ -1042,13 +1037,13 @@ void func_8AF233B4(void) {
         func_8AF22608(0);
     }
     D_8AF3A084 = 0;
-    if ((D_8AF2BA6E == 1) && (D_8AF2BDD8[2] != 0)) {
+    if ((D_8AF2BA6E == 1) && (D_8AF2BDD8->unk_02 != 0)) {
         D_8AF2BA6E = 0;
     }
     if (D_8AF2BA6E == 1) {
         D_8AF3A174 = 3;
         D_8AF3A176 = 7;
-        switch ((*(u8 **)(D_8AF2BDD8 + 4))[0x9C6]) {
+        switch (D_8AF2BDD8->next->unk_9C6) {
             case 0:
             case 4:
                 if (func_8AF2228C() != 0) {
@@ -1241,8 +1236,8 @@ label_1:
       if ((*((u16 *) (((u8 *) D_8AF263C0) + 8))) & 0x8000)
       {
         func_8AF00130(0xC2);
-        func_8005453C(*D_8AF2BDD8);
-        if (((*(u8 *) (&D_8AF3A144)) == 0) && (func_8005453C(*D_8AF2BDD8) == 1) && (D_8AF3A174 == 1))
+        func_8005453C(D_8AF2BDD8->unk_00);
+        if (((*(u8 *) (&D_8AF3A144)) == 0) && (func_8005453C(D_8AF2BDD8->unk_00) == 1) && (D_8AF3A174 == 1))
         {
           func_8AF22608(8);
           func_8AC0080C(4);
@@ -1352,7 +1347,7 @@ label_1:
         {
           case 0:
             func_8AF00130(0xC1);
-            D_8AF2BDD8[1] = (u8) D_8AF3A082;
+            D_8AF2BDD8->unk_01 = (u8) D_8AF3A082;
             D_8AF2BA68 = 2;
             func_8AC006F4();
             func_8AC00738();
@@ -1360,7 +1355,7 @@ label_1:
 
           case 1:
             func_8AF00130(0xC2);
-            switch (D_8AF2BDD8[0])
+            switch (D_8AF2BDD8->unk_00)
             {
               case 0:
                 var_v0 = 3;
@@ -1378,7 +1373,7 @@ label_1:
                 break;
 
             }
-            func_8AF079FC(D_8AF2BDD8[0], D_8AF3A082);
+            func_8AF079FC(D_8AF2BDD8->unk_00, D_8AF3A082);
             D_8AF3A084 = D_8AF3A082;
             func_8AC0080C(4);
             func_8AC006F4();
