@@ -442,7 +442,7 @@ void Geo_NodePerspective(void *root) {
 }
 
 // PORT: the camera viewport is typed (was read at N64 offsets 0x18 + 4..10, which the host layout moves)
-void Geo_NodeBackground(u8 *arg0) { S1_unk_D_86002F34_00C_018 *state = &((S1_unk_D_86002F34_00C *)D_80094908)->unk_18; GfxImage_FillRectangle(&D_800D0510, state->x, state->y, state->width, state->height, *(s32 *)(arg0 + 0x18)); gDPPipeSync(D_800D0510++); gSPSetOtherMode(D_800D0510++, G_SETOTHERMODE_H, 20, 2, 0x100000); }
+void Geo_NodeBackground(u8 *arg0) { S1_unk_D_86002F34_00C_018 *state = &((S1_unk_D_86002F34_00C *)D_80094908)->unk_18; GfxImage_FillRectangle(&D_800D0510, state->x, state->y, state->width, state->height, ((S1_unk_D_86002F34_alt16 *)arg0)->unk_18 /* PORT: typed background node (was N64 offset 0x18) */); gDPPipeSync(D_800D0510++); gSPSetOtherMode(D_800D0510++, G_SETOTHERMODE_H, 20, 2, 0x100000); }
 
 void Geo_NodeClearDepth(s32 arg0) {
     S1_unk_D_86002F34_00C_018 *state = &((S1_unk_D_86002F34_00C *)D_80094908)->unk_18; // PORT: typed (was N64 offsets 0x18 + 4..10)
@@ -462,6 +462,15 @@ void Geo_NodeFog(S1_GraphNode *root) {
     gDPSetColor(D_800D0510++, G_SETFOGCOLOR, node->unk_1C);
 }
 
+// PORT: writes a light's colour bytes as the N64's word stores laid them out (r, g, b, a over col[] + pad1, and again
+// over colc[] + pad2)
+static void Geo_StoreLightColor(Light *light, Color_RGBA8_u32 color) {
+    light->l.col[0] = light->l.colc[0] = color.r;
+    light->l.col[1] = light->l.colc[1] = color.g;
+    light->l.col[2] = light->l.colc[2] = color.b;
+    light->l.pad1 = light->l.pad2 = color.a;
+}
+
 void Geo_NodeLight(S1_GraphNode *root) {
     SceneDirectionalLight *node = (SceneDirectionalLight *)root;
     SceneLightRecord *light;
@@ -472,14 +481,14 @@ void Geo_NodeLight(S1_GraphNode *root) {
     light = (SceneLightRecord *)&D_80094910->lights->l[D_80094910->lightCount];
     if (node->overrideDirection == 0) {
         light->directional.l.pad1 = 0;
-        *(u32 *)light->directional.l.col = node->color.rgba;
-        *(u32 *)light->directional.l.colc = node->color.rgba;
+        // PORT: the N64 stored .rgba (0xRRGGBBAA) as a word over col[] + pad1 (and colc[] + pad2); stored by byte here,
+        // since the word would land byte-reversed on a little-endian host
+        Geo_StoreLightColor(&light->directional, node->color);
         light->directional.l.dir[0] = (120.0f * D_80088E50[((u16)node->pitch >> 4)]) * D_80087E50[((u16)node->yaw >> 4)];
         light->directional.l.dir[1] = 120.0f * D_80087E50[((u16)node->pitch >> 4)];
         light->directional.l.dir[2] = (120.0f * D_80088E50[((u16)node->pitch >> 4)]) * D_80088E50[((u16)node->yaw >> 4)];
     } else {
-        light->point.color = node->color.rgba;
-        light->point.colorCopy = node->color.rgba;
+        Geo_StoreLightColor(&light->directional, node->color); // PORT: by byte (was point.color/colorCopy = .rgba)
         light->point.position.x = node->direction.x;
         light->point.position.y = node->direction.y;
         light->point.position.z = node->direction.z;
@@ -501,18 +510,20 @@ void Geo_NodeLight(S1_GraphNode *root) {
 void func_8003B03C(s32 arg0) {}
 
 void Geo_NodeAmbientLight(void *root) {
-    SceneAmbientLightNode *node = root;
+    // PORT: the ambient light node's colour is three bytes (GeoNode_CreateAmbientLight); read by name, not through a
+    // Color_RGBA8_u32 (whose named bytes follow the number's order on the host)
+    S1_unk_D_86002F34_alt19 *node = root;
     s32 i;
     Lights7 *lights;
     lights = D_80094910->lights;
-    if (node->color.r == 0xFF && node->color.g == 0xFF && node->color.b == 0xFF) {
+    if (node->r == 0xFF && node->g == 0xFF && node->b == 0xFF) {
         lights->a.l.colc[0] = lights->a.l.col[0];
         lights->a.l.colc[1] = lights->a.l.col[1];
         lights->a.l.colc[2] = lights->a.l.col[2];
     } else {
-        lights->a.l.colc[0] = lights->a.l.col[0] = node->color.r;
-        lights->a.l.colc[1] = lights->a.l.col[1] = node->color.g;
-        lights->a.l.colc[2] = lights->a.l.col[2] = node->color.b;
+        lights->a.l.colc[0] = lights->a.l.col[0] = node->r;
+        lights->a.l.colc[1] = lights->a.l.col[1] = node->g;
+        lights->a.l.colc[2] = lights->a.l.col[2] = node->b;
     }
     D_80094910->activeLights = D_80094910->lightCount;
     gSPSetGeometryMode(D_800D0510++, G_LIGHTING);
@@ -554,7 +565,7 @@ void func_8003B350(u8 *arg0) {
     matrix = &D_80124F68.matrices[D_80124F68.top];
     if (((u8 *)D_8009491C)[2] & 2) {
         Vec3f_SetComponentsDuplicate(&position, matrix->mf[3][0], 0.0f, matrix->mf[3][2]);
-        Vec3s_SetComponents(&rotation, 0, *(s16 *)((u8 *)D_8009491C + 0x20), 0);
+        Vec3s_SetComponents(&rotation, 0, ((S1_unk_D_86002F58_004_000 *)D_8009491C)->unk_01E.y /* PORT: typed (was N64 offset 0x20) */, 0);
         MtxF_SetRotationTranslationF(D_80124F68.matrices[D_80124F68.top + 1].mf, &position, &rotation);
         D_80124F68.top++;
         GeoRender_CommitMatrix(NULL);
@@ -606,7 +617,7 @@ void func_8003B5AC(u8 *arg0) {
         f32 matrix[4][4];
     } scratch;
 
-    MtxF_SetRotationTranslationF(scratch.matrix, (Vec3f *)(arg0 + 0x18), (Vec3s *)(arg0 + 0x24));
+    MtxF_SetRotationTranslationF(scratch.matrix, (Vec3f *)&((S1_unk_D_86002F34_alt5 *)arg0)->unk_18, (Vec3s *)&((S1_unk_D_86002F34_alt5 *)arg0)->unk_24); // PORT: typed translate-rotate node (was N64 offsets 0x18/0x24)
     GeoRender_PushMultipliedMatrix((MtxF *)scratch.matrix, NULL);
     Geo_ProcessNodeChildren(arg0);
     D_80124F68.top -= 1; // PORT: typed (was N64 offset 0x10A0)
@@ -618,16 +629,16 @@ void func_8003B600(u8 *arg0) {
         status = 1;
     }
     if (status != 0) {
-        GeoRender_PushScaledMatrix((S1_Vec3f *)(arg0 + 0x18), sPortShadowScaledMatrix);
+        GeoRender_PushScaledMatrix(&((S1_unk_D_86002F34_alt22 *)arg0)->unk_18, sPortShadowScaledMatrix); // PORT: typed translate node (was N64 offset 0x18)
     } else {
-        sPortShadowScaledMatrix = GeoRender_PushScaledMatrix((S1_Vec3f *)(arg0 + 0x18), NULL); // PORT: was D_8009499C
+        sPortShadowScaledMatrix = GeoRender_PushScaledMatrix(&((S1_unk_D_86002F34_alt22 *)arg0)->unk_18, NULL); // PORT: was D_8009499C; typed translate node (was N64 offset 0x18)
     }
     Geo_ProcessNodeChildren(arg0);
     D_80124F68.top--; // PORT: typed (was N64 offset 0x10A0)
 }
 
 void func_8003B690(void *arg0) { // PORT: a node pointer (was s32)
-    sPortShadowScaledMatrix = GeoRender_PushScaledMatrix((S1_Vec3f *)((u8 *)arg0 + 0x18), NULL); // PORT: was D_8009499C
+    sPortShadowScaledMatrix = GeoRender_PushScaledMatrix(&((S1_unk_D_86002F34_alt22 *)arg0)->unk_18, NULL); // PORT: was D_8009499C; typed translate node (was N64 offset 0x18)
     Geo_PrepareShadowChildren(arg0);
     D_80124F68.top = D_80124F68.top - 1; // PORT: typed (was N64 offset 0x10A0)
 }
@@ -1004,13 +1015,15 @@ void GeoRender_AdvanceFrameCounter(void) { D_80094904++; }
 s32 GeoRender_IsModelFrameCurrent(void) { s32 var_v1 = 1; if (D_80094910 != NULL) { var_v1 = D_80094910->unk_1A == D_80094904; } return var_v1; }
 
 S1_Vec3f *GeoRender_FindAnchorPosition(u8 *object, s16 id, S1_Vec3f *out) {
+    // PORT: typed display object (was N64 offsets 0xA7/0xA8 + i * 0x10)
+    S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)object;
     s32 i;
-    for (i = 0; i < object[0xA7]; i++) {
-        if (id == *(u16 *)(object + i * 0x10 + 0xA8)) {
+    for (i = 0; i < obj->anchorCount; i++) {
+        if (id == obj->anchors[i].unk_00) {
             if (out != NULL) {
-                *out = *(S1_Vec3f *)(object + i * 0x10 + 0xAC);
+                *out = *(S1_Vec3f *)&obj->anchors[i].unk_04;
             }
-            return (S1_Vec3f *)(object + i * 0x10 + 0xAC);
+            return (S1_Vec3f *)&obj->anchors[i].unk_04;
         }
     }
     return NULL;

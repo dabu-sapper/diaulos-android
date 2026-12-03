@@ -82,7 +82,7 @@ void GeoRender_SetFogColor(SceneMaterialParameters *node) {
 }
 
 void GeoRender_RestoreRenderMode(s32 arg0) {
-    if ((*(s32 *)((u8 *)(D_801263A8) + (0x14))) & 0xFF) {
+    if (((SceneMaterialState *)D_801263A8)->fogColor.a) { // PORT: typed (was N64 offset 0x14, & 0xFF)
         GeoRender_SetRenderMode();
     }
 }
@@ -99,14 +99,14 @@ void GeoRender_SetPrimitiveColor(ScenePrimitiveColor *node) {
 }
 
 void func_8003D188(u8 *arg0) {
-    if (((u8 *)D_801263A8)[0x25] != arg0[0]) {
+    if (((SceneMaterialState *)D_801263A8)->combineMode != arg0[0]) { // PORT: typed (was N64 offset 0x25)
         func_8003CBD4();
         func_8003CB3C(D_800D0510++, arg0[0], arg0[1]);
-        ((u8 *)D_801263A8)[0x25] = arg0[0];
+        ((SceneMaterialState *)D_801263A8)->combineMode = arg0[0];
     }
 }
 
-void func_8003D1F8(s32 arg0) { if (func_8003CD58(((u8 *)D_801263A8)[0x25]) == 0) { Gfx *command = D_800D0510++; command->words.w0 = 0xD7000000; command->words.w1 = 0xFFFFFFFF; } *(s32 *)((u8 *)D_801263A8 + 0x18) = 0; *(s32 *)((u8 *)D_801263A8 + 0x1C) = 0; *(s32 *)((u8 *)D_801263A8 + 0x20) = 0; }
+void func_8003D1F8(s32 arg0) { if (func_8003CD58(((SceneMaterialState *)D_801263A8)->combineMode) == 0) { Gfx *command = D_800D0510++; command->words.w0 = 0xD7000000; command->words.w1 = 0xFFFFFFFF; } /* PORT: typed (were N64 offsets 0x18/0x1C/0x20) */ ((SceneMaterialState *)D_801263A8)->unknown18 = NULL; ((SceneMaterialState *)D_801263A8)->unknown1C = NULL; ((SceneMaterialState *)D_801263A8)->unknown20 = NULL; }
 
 void GeoRender_BindTexture(SceneMaterialParameters *node) {
     SceneBoundTexture *texture;
@@ -193,7 +193,7 @@ void func_8003D7B8(s16 arg0) {
 s16 func_8003D808(s16 arg0) {
     s16 value = arg0 & 0xF;
     s16 result = value;
-    if (D_801261B1 < 0xFF) {
+    if (D_801261B0.level < 0xFF) { // PORT: D_801261B1 aliases D_801261B0.level
         switch (value) {
         case 1: result = 5; break;
         case 2: result = 7; break;
@@ -242,7 +242,7 @@ void GeoRender_SubmitMaterial(s16 format, Mtx *matrix) {
 
 // PORT: arg0 is the display list (was s32), as Stadion's GeoRender_SubmitDisplayList
 void func_8003DA20(Gfx *arg0, s32 arg1) {
-    if (D_800949A0 != 0 && !(D_801261A4 & 2) && D_801261B1 > 0) {
+    if (D_800949A0 != 0 && !(D_801261A4 & 2) && D_801261B0.level > 0) { // PORT: D_801261B1 aliases D_801261B0.level
         if (arg0 != NULL) {
             if ((uintptr_t)arg0 >= 0x81000000U && (uintptr_t)arg0 < 0x90000000U) {
                 gSPDisplayList(D_800D0510++, (Gfx *)Memmap_GetFragmentVaddr((uintptr_t)arg0));

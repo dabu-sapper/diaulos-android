@@ -323,7 +323,6 @@ LIFT_STORAGE(D_800D1B5E, 6);
 LIFT_STORAGE(D_800D1B6A, 6);
 LIFT_STORAGE(D_800D1B70, 16);
 LIFT_STORAGE(D_800D1B78, 8);
-LIFT_STORAGE(D_800D1B7C, 8);
 LIFT_STORAGE(D_800D1B80, 8);
 LIFT_STORAGE(D_800D1B88, 16);
 LIFT_STORAGE(D_800D1B90, 176);
@@ -2271,8 +2270,8 @@ extern unsigned char D_841901B4[];
 extern unsigned char D_841901B8[];
 LIFT_STORAGE(D_841901C0, 64);
 LIFT_STORAGE(D_841901E0, 64);
-LIFT_STORAGE(D_84190200, 12);
-extern unsigned char D_84190204[];
+LIFT_STORAGE(D_84190200, 8);
+LIFT_STORAGE(D_84190204, 8);
 extern unsigned char D_84190208[];
 LIFT_STORAGE(D_8419020C, 8);
 LIFT_STORAGE(D_84190210, 16);
@@ -5447,8 +5446,8 @@ const LiftType gLiftTypes[] = {
     { 16, 16, 890, 3 }, // r:union Vtx@gbi.h:1046
     { 4, 8, 893, 1 }, // p:r:Frag41_State@fragment41.h:8
     { 48, 48, 894, 7 }, // r:Frag41_State@fragment41.h:8
-    { 408, 408, 901, 5 }, // r:Entry_8AC07A8C@fragment43.h:362
-    { 24, 24, 906, 1 }, // r:Particle_8AC075A8@fragment43.h:347
+    { 408, 408, 901, 5 }, // r:Entry_8AC07A8C@fragment43.h:363
+    { 24, 24, 906, 1 }, // r:Particle_8AC075A8@fragment43.h:348
     { 4, 8, 907, 1 }, // p:r:struct unk_func_8AF0007C@fragment44.h:6
     { 40, 40, 908, 3 }, // r:struct unk_func_8AF0007C@fragment44.h:6
     { 4, 8, 911, 1 }, // p:r:Snapshot_8AF09B60@fragment44.h:93
@@ -5616,19 +5615,19 @@ const LiftType gLiftTypes[] = {
     { 2, 2, 1448, 1 }, // r:struct AccuracyStageRatio@fragment79.h:597
     { 40, 40, 1449, 6 }, // r:struct BattlePanel@fragment79.h:420
     { 32, 32, 1455, 1 }, // r:struct S1_unk_D_843C2C00_024@fragment79_3C60B0.c:800
-    { 4, 8, 1456, 1 }, // p:r:struct Strip400State_79@fragment79.h:1014
-    { 6456, 6464, 1457, 7 }, // r:struct Strip400State_79@fragment79.h:1014
-    { 16, 16, 1464, 1 }, // r:struct Strip400Node_79@fragment79.h:1007
-    { 4, 8, 1465, 1 }, // p:r:Fragment79GridState@fragment79.h:1086
-    { 7188, 7200, 1466, 6 }, // r:Fragment79GridState@fragment79.h:1086
-    { 448, 448, 1472, 1 }, // ar:Fragment79GridNode@fragment79.h:1080[16]
-    { 28, 28, 1473, 2 }, // r:Fragment79GridNode@fragment79.h:1080
-    { 4, 8, 1475, 1 }, // p:r:Fragment79PhaseGridState@fragment79.h:1102
-    { 8212, 8224, 1476, 6 }, // r:Fragment79PhaseGridState@fragment79.h:1102
-    { 512, 512, 1482, 1 }, // ar:Fragment79PhaseGridNode@fragment79.h:1095[16]
-    { 32, 32, 1483, 3 }, // r:Fragment79PhaseGridNode@fragment79.h:1095
-    { 4, 8, 1486, 1 }, // p:r:Fragment79FlatGridState@fragment79.h:1111
-    { 7188, 7200, 1487, 6 }, // r:Fragment79FlatGridState@fragment79.h:1111
+    { 4, 8, 1456, 1 }, // p:r:struct Strip400State_79@fragment79.h:1041
+    { 6456, 6464, 1457, 7 }, // r:struct Strip400State_79@fragment79.h:1041
+    { 16, 16, 1464, 1 }, // r:struct Strip400Node_79@fragment79.h:1034
+    { 4, 8, 1465, 1 }, // p:r:Fragment79GridState@fragment79.h:1113
+    { 7188, 7200, 1466, 6 }, // r:Fragment79GridState@fragment79.h:1113
+    { 448, 448, 1472, 1 }, // ar:Fragment79GridNode@fragment79.h:1107[16]
+    { 28, 28, 1473, 2 }, // r:Fragment79GridNode@fragment79.h:1107
+    { 4, 8, 1475, 1 }, // p:r:Fragment79PhaseGridState@fragment79.h:1129
+    { 8212, 8224, 1476, 6 }, // r:Fragment79PhaseGridState@fragment79.h:1129
+    { 512, 512, 1482, 1 }, // ar:Fragment79PhaseGridNode@fragment79.h:1122[16]
+    { 32, 32, 1483, 3 }, // r:Fragment79PhaseGridNode@fragment79.h:1122
+    { 4, 8, 1486, 1 }, // p:r:Fragment79FlatGridState@fragment79.h:1138
+    { 7188, 7200, 1487, 6 }, // r:Fragment79FlatGridState@fragment79.h:1138
     { 4, 8, 1493, 1 }, // p:r:struct S1_TexturedRibbonSheet@fragment79_3D0D70.c:19
     { 856, 864, 1494, 6 }, // r:struct S1_TexturedRibbonSheet@fragment79_3D0D70.c:19
     { 80, 80, 1500, 4 }, // r:struct S1_TexturedRibbonSheetNode@fragment79_3D0D70.c:10
@@ -5652,10 +5651,10 @@ const LiftType gLiftTypes[] = {
     { 16, 32, 1699, 5 }, // r:struct SceneBackgroundRequest@port_types.h:151
     { 4, 8, 1704, 1 }, // p:r:struct BattlePortraitModel@fragment79.h:501
     { 412, 464, 1705, 34 }, // r:struct BattlePortraitModel@fragment79.h:501
-    { 24, 32, 1739, 3 }, // r:struct unk_D_84195248@fragment79.h:670
-    { 20, 20, 1742, 3 }, // r:struct unk_D_8419A008@fragment79.h:687
-    { 864, 872, 1745, 8 }, // r:TrailPoolRecord@fragment79.h:1187
-    { 80, 80, 1753, 2 }, // r:TrailPoolSample@fragment79.h:1174
+    { 24, 32, 1739, 3 }, // r:struct unk_D_84195248@fragment79.h:672
+    { 20, 20, 1742, 3 }, // r:struct unk_D_8419A008@fragment79.h:701
+    { 864, 872, 1745, 8 }, // r:TrailPoolRecord@fragment79.h:1214
+    { 80, 80, 1753, 2 }, // r:TrailPoolSample@fragment79.h:1201
     { 68, 68, 1755, 4 }, // r:struct F80BattleParameters@fragment80.h:48
     { 12, 12, 1759, 3 }, // r:F84202744Entry@fragment80.h:13
     { 132, 132, 1762, 5 }, // r:struct F842029A8State@fragment80.h:29
@@ -7460,8 +7459,8 @@ const LiftOp gLiftOps[] = {
     { 1, 360, 408, 4, 1, 4, 8, 38, 0, 0, 0, 0 },
     { 0, 364, 416, 1, 48, 1, 1, -1, 0, 0, 0, 0 },
     { 1, 0, 0, 4, 2, 4, 8, 0, 0, 0, 0, 0 },
-    { 0, 8, 16, 1, 8, 1, 1, -1, 0, 0, 0, 0 },
-    { 0, 16, 24, 1, 8, 1, 1, -1, 0, 0, 0, 0 },
+    { 0, 8, 16, 1, 12, 1, 1, -1, 0, 0, 0, 0 },
+    { 0, 20, 28, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 12, 12, 2, 3, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 18, 18, 1, 1, 1, 1, -1, 0, 0, 0, 0 },
@@ -7929,7 +7928,6 @@ const LiftSym gLiftSyms[] = {
     { 0x800D1B6A, 0x6, 6, 0, 0, 1, 0x0, D_800D1B6A }, // D_800D1B6A
     { 0x800D1B70, 0x8, 2, 73, 0, 1, 0x0, D_800D1B70 }, // D_800D1B70
     { 0x800D1B78, 0x4, 1, 13, 0, 1, 0x0, D_800D1B78 }, // D_800D1B78
-    { 0x800D1B7C, 0x4, 1, 13, 0, 1, 0x0, D_800D1B7C }, // D_800D1B7C
     { 0x800D1B80, 0x4, 1, 13, 0, 1, 0x0, D_800D1B80 }, // D_800D1B80
     { 0x800D1B88, 0x8, 2, 75, 0, 1, 0x0, D_800D1B88 }, // D_800D1B88
     { 0x800D1B90, 0x8, 8, 0, 0, 1, 0x0, D_800D1B90 }, // D_800D1B90
@@ -9877,7 +9875,7 @@ const LiftSym gLiftSyms[] = {
     { 0x841901B8, 0x8, 2, 2, 79, 0, 0x901B8, D_841901B8 }, // D_841901B8
     { 0x841901C0, 0x20, 8, 29, 79, 0, 0x901C0, D_841901C0 }, // D_841901C0
     { 0x841901E0, 0x20, 8, 29, 79, 0, 0x901E0, D_841901E0 }, // D_841901E0
-    { 0x84190200, 0x4, 1, 6, 79, 0, 0x90200, D_84190200 }, // D_84190200
+    { 0x84190200, 0x4, 1, 11, 79, 0, 0x90200, D_84190200 }, // D_84190200
     { 0x84190204, 0x4, 1, 6, 79, 0, 0x90204, D_84190204 }, // D_84190204
     { 0x84190208, 0x4, 1, 6, 79, 0, 0x90208, D_84190208 }, // D_84190208
     { 0x8419020C, 0x4, 1, 11, 79, 0, 0x9020C, D_8419020C }, // D_8419020C
@@ -12800,7 +12798,7 @@ const LiftSym gLiftSyms[] = {
     { 0x8FD02198, 0x110, 272, 0, 86, 0, 0x2198, D_8FD02198 }, // D_8FD02198
     { 0x8FD022A8, 0x3B8, 476, 14, 86, 0, 0x22A8, D_8FD022A8 }, // D_8FD022A8
 };
-const uint32_t gLiftSymCount = 5189;
+const uint32_t gLiftSymCount = 5188;
 
 const LiftImage gLiftImages[] = {
     { "resident", 0x80000400, 0x0 },

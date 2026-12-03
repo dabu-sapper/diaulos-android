@@ -1752,10 +1752,6 @@ void Geo_NodeLight(S1_GraphNode *root) ;
 void func_8003B03C(s32 arg0) ;
 
 extern Gfx *D_800D0510;
-typedef struct {
-    S1_GraphNode node;
-    S1_Color_RGBA8_u32 color;
-} SceneAmbientLightNode;
 void Geo_NodeAmbientLight(void *root) ;
 
 extern Gfx* D_800D0510;

@@ -10,7 +10,7 @@ void func_8410AE50(BattleCameraController *arg0, s16 a1, s16 a2, s16 a3, s16 a4)
 }
 
 extern void GeoCamera_SetViewport(u8 *, s16, s16, s16, s16);
-extern void GeoCamera_SetPerspective(u8 *, s32, f32, f32);
+extern void GeoCamera_SetPerspective(u8 *, f32, f32, f32); // PORT: fovy is a float (was declared s32, which shifted every float argument)
 void func_80038E14(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7); // PORT: as in 229E0.h (the local prototype passed the eye as s32, converting the floats)
 void func_8410AE8C(S1_unk_D_86002F34_00C *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) { GeoCamera_SetViewport(arg0, arg1, arg2, arg3, (s16)arg4); /* PORT: was *(s16 *)((u8 *)&arg4 + 2), the BE low half */ GeoCamera_SetPerspective(arg0, arg0->unk_24.fovy, 20.0f, 6400.0f); func_80038E14(arg0, arg0->unk_60.eye.x, arg0->unk_60.eye.y, arg0->unk_60.eye.z, arg0->unk_60.at.x, arg0->unk_60.at.y, arg0->unk_60.at.z, 0); }
 

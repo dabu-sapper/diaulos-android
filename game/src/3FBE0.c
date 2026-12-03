@@ -144,11 +144,21 @@ s32 ModelAnim_SetEventTrack(void *arg0, s32 arg1) {
 }
 
 void func_8003F454(void *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) { // PORT: a host pointer (was s32)
-    Color_SetRGBA((Color_RGBA8 *)&((S1_unk_D_86002F58_004_000 *)arg0)->unk_0A0, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, (u8) (s32) arg4);
+    // PORT: set by name (Color_SetRGBA wrote the bytes in memory order, which a little-endian Color_RGBA8_u32 reverses)
+    Color_RGBA8_u32 *color = &((S1_unk_D_86002F58_004_000 *)arg0)->unk_0A0;
+    color->r = arg1 & 0xFF;
+    color->g = arg2 & 0xFF;
+    color->b = arg3 & 0xFF;
+    color->a = (u8)(s32)arg4;
 }
 
 void func_8003F498(void *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) { // PORT: a host pointer (was s32)
-    Color_SetRGBA((Color_RGBA8 *)&((S1_unk_D_86002F58_004_000 *)arg0)->unk_0A0, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, (u8) (s32) arg4);
+    // PORT: set by name (Color_SetRGBA wrote the bytes in memory order, which a little-endian Color_RGBA8_u32 reverses)
+    Color_RGBA8_u32 *color = &((S1_unk_D_86002F58_004_000 *)arg0)->unk_0A0;
+    color->r = arg1 & 0xFF;
+    color->g = arg2 & 0xFF;
+    color->b = arg3 & 0xFF;
+    color->a = (u8)(s32)arg4;
 }
 
 void func_8003F4DC(u8 *arg0, u8 value) { ((S1_unk_D_86002F58_004_000 *)arg0)->materialAlpha = value; } // PORT: typed (was arg0[0x1D])

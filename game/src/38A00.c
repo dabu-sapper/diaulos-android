@@ -188,9 +188,10 @@ void func_80038390(void *arg0, S1_Vec3s *arg1, u8 arg2, u8 arg3, u8 arg4) {
 
 void func_800383DC(void *arg0, s16 arg1, s16 arg2) {
     if (arg0 != NULL) {
-        (*(s16 *)((u8 *)(arg0) + (0x1C))) = arg1;
-        (*(s16 *)((u8 *)(arg0) + (0x1E))) = arg2;
-        (*(s8 *)((u8 *)(arg0) + (0x2B))) = 0;
+        // PORT: typed through SceneDirectionalLight (were its N64 offsets 0x1C, 0x1E and 0x2B)
+        ((SceneDirectionalLight *)arg0)->pitch = arg1;
+        ((SceneDirectionalLight *)arg0)->yaw = arg2;
+        ((SceneDirectionalLight *)arg0)->overrideDirection = 0;
     }
 }
 

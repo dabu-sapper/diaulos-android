@@ -171,7 +171,7 @@ void func_8410A524(s32 arg0, S1_MemoryBlock *arg1, void *arg2) {
     D_84190208 = arg0;
     Audio_SetChannelGroupCounts(0xFF, 0xFF, 0xFF, 0);
     func_8410A4EC(1.0f);
-    D_84190200 = (s32)Port_CallBlobEntry(arg2, 0, 0);
+    D_84190200 = (void *)Port_CallBlobEntry(arg2, 0, 0); // PORT: pointer-sized
     D_8419020C = process_geo_layout(arg1, D_84183548);
     D_84190204 = (s32)Port_CallBlobEntry(arg2, 1, 0);
 }

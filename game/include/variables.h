@@ -2468,7 +2468,7 @@ extern s32 D_841901AC;
 extern u32 D_841901B0;
 extern u8 D_841901B4;
 extern u32 D_841901B8;
-extern s32 D_84190200;
+extern void *D_84190200; // PORT: the stage geo layout the stage file returns (geo command 0x27 branches through it; was s32)
 extern s32 D_84190204;
 extern s32 D_84190208;
 extern void *D_8419020C; // PORT: geo layouts (were s32)
