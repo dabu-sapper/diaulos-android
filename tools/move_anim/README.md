@@ -50,4 +50,7 @@ ares to reach the battle plus about 2 minutes per move, and less for the port. `
   port | ares | difference.
 - Report per move: the worst picture, what differs (missing particles, wrong colour/blend, wrong position, camera,
   timing), and whether it repeats across moves (the same effect type usually shares one cause).
+- Two ares runs of the same batch drew the same random numbers and reached the sync points at the same frames; 1702
+  of 1728 ares frames were identical and 26 differed (score up to 12). A score that low on a single picture can be
+  ares's own run-to-run noise: look for differences that last over several pictures.
 - Do not fix the game from a type agent: list findings; fixes go to their own threads.
