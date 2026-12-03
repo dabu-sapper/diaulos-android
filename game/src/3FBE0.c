@@ -13,13 +13,13 @@ void func_8003F018(S1_unk_D_86002F58_004_000 *arg0) {
 }
 
 void func_8003F03C(S1_unk_D_86002F58_004_000 *arg0, void *arg1) {
-    GeoNode_CreateModelPart(NULL, arg0, -1, &D_800948D0, &D_800948DC, (S1_Vec3f *) D_800948E4);
+    GeoNode_CreateModelPart(NULL, arg0, -1, &D_800948D0, &D_800948DC, &D_800948E4);
     func_80038F8C(arg1, arg0);
     arg0->unk_000.unk_01 &= ~1;
 }
 
 void ModelRenderer_AttachSecondaryDisplayObject(void *arg0) {
-    GeoNode_CreateModelPart(NULL, arg0, 0, &D_800948D0, &D_800948DC, (S1_Vec3f *) D_800948E4);
+    GeoNode_CreateModelPart(NULL, arg0, 0, &D_800948D0, &D_800948DC, &D_800948E4);
     func_80038F8C(&D_80126438, arg0);
     ((S1_unk_D_86002F58_004_000 *)arg0)->unk_000.unk_01 &= ~1; // PORT: typed (was a raw +1 byte)
 }

@@ -1808,7 +1808,7 @@ void *func_8003936C(s32 arg0) ;
 void *GeoRender_GetMatrix(s32 arg0) ;
 
 extern u8 D_80126010;
-extern u8 D_800948E4[];
+extern S1_Vec3f D_800948E4; // PORT: the unit scale (1, 1, 1), typed so the lift swaps it (was u8[], raw big-endian)
 void GeoRender_ResetTransformStack(void) ;
 
 extern u8 D_80126010;

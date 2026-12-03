@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "229E0.h" // PORT: ModelFrame
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: func_8003F454 is declared in port_types.h
@@ -1055,7 +1056,7 @@ void func_84101D54(u8 *arg0) {
     }
 }
 extern u8 D_8418C958;
-extern void *GeoRender_FindAnchorPosition(void *, s16, void *); // PORT: void * where the definition takes a pointer
+// PORT: GeoRender_FindAnchorPosition is declared in 229E0.h
 void func_84102750(s32 arg0, void *arg1) {
     void *temp_v0;
     void *temp_v1;
@@ -1065,7 +1066,7 @@ void func_84102750(s32 arg0, void *arg1) {
         if (temp_v1 != NULL) {
             temp_v0 = *(void **)((u8 *)temp_v1 + 0x10);
             if ((temp_v0 != NULL) && (*(s16 *)temp_v0 == 0)) {
-                GeoRender_FindAnchorPosition(arg0, 1, (s32)(u32)((u8 *)&D_8418C958 + *(s16 *)((u8 *)temp_v0 + 2) * 0xC));
+                GeoRender_FindAnchorPosition(arg0, 1, (S1_Vec3f *)((u8 *)&D_8418C958 + *(s16 *)((u8 *)temp_v0 + 2) * 0xC) /* PORT: a pointer (was truncated to 32 bits) */);
             }
         }
     }
@@ -1368,7 +1369,7 @@ void func_841032F0(u8 *record, s32 matrix) {
     gSPDisplayList(D_800D0510++, *(u32 *)(model + 8));
 }
 
-extern u8 *D_80094910;
+// PORT: D_80094910 is declared in 229E0.h (a ModelFrame *)
 extern void func_841031F4(u8 *, void *, s32);
 void func_84103394(s32 arg0) {
     s32 i;
@@ -1386,7 +1387,7 @@ void func_84103394(s32 arg0) {
                     if ((child != NULL) && ((*(u32 *)((u8 *)child + 8) & 2) != 0)) {
                         result = 3;
                     }
-                    if (result == *(s16 *)(D_80094910 + 0x18)) {
+                    if (result == ((ModelFrame *)D_80094910)->unk_18 /* PORT: typed (was N64 offset 0x18) */) {
                         func_841031F4(record, child, arg0);
                     }
                 }

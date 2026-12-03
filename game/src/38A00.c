@@ -513,10 +513,12 @@ void func_80038E14(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
     f32 inv = (f32)(-1.0 / sqrtf((arg4 - arg1) * (arg4 - arg1) + (arg6 - arg3) * (arg6 - arg3)));
     f32 sx = (arg4 - arg1) * inv;
     f32 sz = (arg6 - arg3) * inv;
-    u8 *ptr = (u8 *)arg0 + 0x60;
-    Vec3f_SetComponentsDuplicate((void *)((u8 *)arg0 + 0xA8), arg1, arg2, arg3);
-    Vec3f_SetComponentsDuplicate((void *)(ptr + 0x54), arg4, arg5, arg6);
-    Vec3f_SetComponentsDuplicate((void *)(ptr + 0x60), D_80087E50[arg7 >> 4] * sz, D_80088E50[arg7 >> 4], -D_80087E50[arg7 >> 4] * sx);
+    // PORT: typed (were N64 offsets 0xA8, 0x60 + 0x54, 0x60 + 0x60: the host camera's unk_60 holds two pointers
+    // before the vectors, so the eye landed in the matrix, the at in place and the up past the struct, uninitialised)
+    S1_unk_D_86002F34_00C_060 *view = &((S1_unk_D_86002F34_00C *)arg0)->unk_60;
+    Vec3f_SetComponentsDuplicate((void *)&view->eye, arg1, arg2, arg3);
+    Vec3f_SetComponentsDuplicate((void *)&view->at, arg4, arg5, arg6);
+    Vec3f_SetComponentsDuplicate((void *)&view->up, D_80087E50[arg7 >> 4] * sz, D_80088E50[arg7 >> 4], -D_80087E50[arg7 >> 4] * sx);
 }
 
 void GeoCamera_SetBackground(S1_unk_D_86002F34_00C* arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) {

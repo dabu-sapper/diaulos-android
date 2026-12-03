@@ -104,7 +104,7 @@ void GeoRender_ResetTransformStack(void) {
     };
 
     ((struct State *)&D_80126010)->flag = 0;
-    ((struct State *)&D_80126010)->value = *(struct Vec3Words *)D_800948E4;
+    ((struct State *)&D_80126010)->value = *(struct Vec3Words *)&D_800948E4;
 }
 
 void func_800393F0(S1_Vec3f *arg0) {
@@ -746,7 +746,7 @@ void Geo_NodeModelPart(void *root) {
     MtxF matrix;
     S1_Color_RGBA8_u32 reset_color;
     S1_unk_D_86002F58_004_000 *node = (S1_unk_D_86002F58_004_000 *)root;
-    if (node->animType == *(s16 *)((u8 *)D_80094910 + 0x18) || node->animType == 10) {
+    if (node->animType == ((ModelFrame *)D_80094910)->unk_18 /* PORT: typed (was N64 offset 0x18) */ || node->animType == 10) {
         node->anchorCount = 0;
         func_8003E7B0((S1_unk_D_86002F58_004_000_040_raw *)&node->unk_040, D_80094904, (node->unk_000.unk_02 & 0x20) != 0);
         ModelAnim_BeginEventContext(&node->unk_054, D_80094904, (node->unk_000.unk_02 & 0x20) != 0);
