@@ -64,7 +64,7 @@ s32 Audio_RenderNextBuffer(s32 arg0, s32 samples, s32 initialize, s32 arg3) {
 }
 
 void Audio_InitializeBufferMemory(void *buffer) {
-    u32 aligned = ((u32)buffer + 0xF) & ~0xF;
+    uintptr_t aligned = ((uintptr_t)buffer + 0xF) & ~(uintptr_t)0xF; // PORT: was u32 (truncated the host pointer)
     u32 mask;
     D_800D198C = (void *)aligned;
     D_800D1990[0] = (s16 *)((u8 *)D_800D198C + 0x2380);
