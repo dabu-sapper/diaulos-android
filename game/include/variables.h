@@ -4024,8 +4024,6 @@ extern u8 D_87F13BD8[];
 extern u8* D_87F15B88;
 extern u8* D_87F15B90;
 extern u8 D_87F15B98[];
-extern u32 D_87F15BB0;
-extern u32 D_87F15BB8;
 extern u8 D_88005FA4[];
 extern s8 D_88005FE8[];
 extern u8 D_88006028[];

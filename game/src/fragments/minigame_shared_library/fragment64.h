@@ -4,6 +4,7 @@
 #include "global.h"
 #include "geo.h"
 #include "fragment64_shared.h"
+#include "fragments/minigame_shared_math/fragment3.h"
 
 typedef union { u8 rgba[4]; u32 word; } unk_func_87F01110_color;
 
@@ -563,5 +564,7 @@ void func_87F0F158(void *arg0, s32 arg1);
 
 extern u8 *D_87F0F610;
 extern u8 D_87F113D0[18];
+
+extern PakSaveHandshake D_87F15BB0; // PORT: typed (was a u32; fragment3_main fills 0x1C bytes of it, and D_87F15BB8 is its result)
 
 #endif // _FRAGMENT64_H_
