@@ -665,20 +665,17 @@ extern u8 D_81312170[];
 extern u8 D_81312180;
 extern u8 D_81312A40;
 extern u8 D_81400000[];
-extern s32 D_814077A0;
-extern s32 D_814077A4;
+extern void *D_814077A0; // PORT: the widget tree (func_81600E28; was s32)
+extern struct unk_D_8009DF70_1C *D_814077A4; // PORT: was s32
 extern s32 D_814077A8;
-extern u8* D_814077AC;
-extern s32 D_814077B4;
-extern s32 D_814077B8;
+extern struct unk_D_8009DF70_28 *D_814077AC; // PORT: the team order block (was u8*)
+extern u8 *D_814077B4; // PORT: the bound frame buffer image (was s32)
+extern u8 *D_814077B8; // PORT: the bound frame buffer image (was s32)
 extern u8* D_814077C0;
 extern u8* D_814077C4;
 extern u8* D_814077C8;
 extern u8* D_814077CC;
-extern u8* D_814077D0[];
-extern u8* D_814077D4;
-extern u8* D_814077D8;
-extern u8* D_814077DC;
+extern u8 *D_814077D0[4]; // PORT: the four images func_814005B0 loads from file 0x3D (D_814077D0..D_814077DC on the N64)
 extern u8* D_814077E0;
 extern u8* D_814077E4;
 extern u8* D_814077E8;
@@ -692,12 +689,7 @@ extern u8* D_81407804;
 extern u8* D_81407808;
 extern u8* D_8140780C;
 extern u8* D_81407810;
-extern u8* D_81407814;
-extern u8* D_81407818;
-extern u8* D_8140781C;
-extern u8* D_81407820;
-extern u8* D_81407824;
-extern u8* D_81407828;
+extern u8 *D_81407814[6]; // PORT: the six slot number images func_814005B0 loads from file 0x33 (D_81407814..D_81407828 on the N64)
 extern u8 D_8140782C[];
 extern u8 D_81407830[];
 extern u8 D_81407834[];
@@ -719,8 +711,7 @@ extern u8 D_81407877[];
 extern u8 D_814078B0[];
 extern u8 D_814078B8[];
 extern const s32 D_81407954[][3];
-extern u8* D_81407BB0;
-extern u8 D_81407BB8;
+extern u8 *D_81407BB0; // the background image (func_8004D690); its address + 1 is a second widget id
 extern u8 D_81500000[];
 extern u8 D_81509440[];
 extern u8 D_81509674[];

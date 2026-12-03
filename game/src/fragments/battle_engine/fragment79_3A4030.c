@@ -3112,7 +3112,7 @@ extern M2C_UNK D_1000000;
 extern M2C_UNK D_446E30;
 extern M2C_UNK D_447D00;
 
-u8 func_8413E2EC(s32 arg0, s32 arg1) {
+u8 func_8413E2EC(s32 arg0, u8 *arg1) { // PORT: arg1 is the battle (D_8009DF70->unk_1C; was s32)
     void *sp24; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x504D4254);
