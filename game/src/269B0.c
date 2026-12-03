@@ -64,8 +64,13 @@ s32 Audio_RenderNextBuffer(s32 arg0, s32 samples, s32 initialize, s32 arg3) {
 }
 
 void Audio_InitializeBufferMemory(void *buffer) {
-    uintptr_t aligned = ((uintptr_t)buffer + 0xF) & ~(uintptr_t)0xF; // PORT: was u32 (truncated the host pointer)
+    uintptr_t aligned = ((uintptr_t)buffer + 0xF) & ~(uintptr_t)0xF; // PORT: was u32, which cut the host pointer
     u32 mask;
+    if (!Port_AudioEnabled()) {
+        // PORT: the sound engine is gated off, so the audio task never opened the cartridge handle (func_80035020)
+        // that the ROM reads below use; leave D_80090B8C clear and the GB sound player idle (the Quiz calls this).
+        return;
+    }
     D_800D198C = (void *)aligned;
     D_800D1990[0] = (s16 *)((u8 *)D_800D198C + 0x2380);
     D_800D1990[1] = (s16 *)((u8 *)D_800D1990[0] + 0x2000);

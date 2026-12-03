@@ -684,13 +684,8 @@ extern s32 D_80128C60;
 extern Mtx D_80129038;
 extern f32 D_80129080[4][4];
 extern f32 D_80129120[4][4];
-extern u8 D_801291E0;
-extern s8 D_8012B363;
-extern s32 D_8012B364;
-extern u8 D_8012B386;
-extern u8 D_8012B39E;
-extern u8 D_8012B3B6;
-extern u8 D_8012B3CE;
+extern struct unk_D_801291E0 D_801291E0; // PORT: the mini-game session, C-owned in 72C30.c (72C30.h); D_8012B363,
+                                         // D_8012B364, D_8012B368 and D_8012B386.. are its fields
 extern u8 D_8012B3F6;
 extern s32 D_8012B3F8;
 extern s8 D_8012B410;
@@ -1407,7 +1402,7 @@ extern u8 D_82700000;
 extern u32 D_827031B8;
 extern void* D_827031C0;
 extern u8 *D_827031C8; // PORT: the model preview image (func_80043678; was s32)
-extern Gfx D_82703250;
+extern Gfx D_82703250[]; // PORT: unsized, so the lifter takes the whole list (as one Gfx it lifted only the first command)
 extern s16 *D_8270329C[5]; // PORT: Options rows' option-id lists (was u32)
 extern u8 D_827032C0[];
 extern u8 D_827032D0[];
@@ -4006,11 +4001,8 @@ extern f32 D_87F11728;
 extern f64 D_87F11730;
 extern f64 D_87F11738;
 extern f32 D_87F11740;
-extern u8 D_87F11750[];
-extern u8** D_87F11768;
-extern u8 D_87F11770[];
 extern u8 D_87F11940[];
-extern u8 D_87F11988;
+// PORT: D_87F11988 is declared in fragment64_shared.h (unk_D_87F11980)
 extern u8 D_87F119E0[];
 extern u8 D_87F119E4[];
 extern f32 D_87F119E8;
@@ -4020,7 +4012,7 @@ extern s32 D_87F119F4;
 extern s32 D_87F119F8;
 extern u8 D_87F11A00[];
 extern u8 D_87F13BD8[];
-extern u8* D_87F15B88;
+extern struct MinigameInstructions *D_87F15B88; // PORT: the instructions screen being drawn (was u8 *)
 extern u8* D_87F15B90;
 extern u8 D_87F15B98[];
 extern u8 D_88005FA4[];

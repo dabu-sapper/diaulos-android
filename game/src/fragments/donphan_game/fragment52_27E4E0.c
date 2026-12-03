@@ -2244,7 +2244,7 @@ extern void *func_8004DDF4(s32);
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern u8 *func_8004DF38(s32, s32, s32);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern ColorAdjustment func_87F0AD50(s32, s32, s32);
+extern ColorAdjustment func_87F0AD50(void *, s32, s32);
 extern void *func_8004E018(s32, s32, s32, ColorAdjustment); // PORT: void * where the definition takes a pointer
 // PORT: func_8004C990 is declared in port_types.h
 extern Gfx *func_87F08E3C(void *, s32);
@@ -2305,7 +2305,7 @@ void func_86405F28(void)
   {
     func_8004DDF4(0x6C);
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    tint = func_87F0AD50((s32) (*((u8 **) (((u8 *)D_86416C00) + 0x70))), 6, i);
+    tint = func_87F0AD50(*((u8 **) (((u8 *)D_86416C00) + 0x70)), 6, i);
     *((s32 *) ((((u8 *)D_86416C00) + (i * 4)) + 0x788)) = func_8004E018((s32) pool, 0x6C, 0, tint);
     *((s32 *) ((((u8 *)D_86416C00) + (i * 4)) + 0x798)) = func_8004E018((s32) pool, 0x6C, 1, tint);
     MainPool_FinalizeAllocation(pool);
