@@ -171,4 +171,84 @@ struct S1_unk_D_86002F58_004_000_040_004 {
     /* 0x18 */ u32 unk_18;
 };
 
+// The display object (a model instance: graph node, animation, transform, anchors); was in 229E0.h
+typedef struct S1_unk_D_86002F58_004_000_040_raw S1_unk_D_86002F58_004_000_040_raw;
+typedef union S1_unk_D_86002F58_004_000_040_raw_08 S1_unk_D_86002F58_004_000_040_raw_08;
+union S1_unk_D_86002F58_004_000_040_raw_08 {
+    struct {
+        s16 unk_00;
+        s16 unk_02;
+    };
+    s32 raw;
+};
+struct S1_unk_D_86002F58_004_000_040_raw {
+    /* 0x00 */ s16 unk_00;
+    /* 0x04 */ S1_unk_D_86002F58_004_000_040_004* unk_04;
+    /* 0x08 */ S1_unk_D_86002F58_004_000_040_raw_08 unk_08;
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ char unk10[0x2];
+    /* 0x12 */ u16 unk_12;
+};
+typedef struct S1_unk_D_86002F58_004_000_040 S1_unk_D_86002F58_004_000_040;
+typedef struct S1_unk_D_86002F58_004_000 S1_unk_D_86002F58_004_000;
+typedef struct S1_unk_D_86002F58_004_000_054 S1_unk_D_86002F58_004_000_054;
+typedef struct S1_unk_D_86002F58_004_000_0A8 S1_unk_D_86002F58_004_000_0A8;
+typedef struct S1_unk_D_86002F58_004_000_054_004 S1_unk_D_86002F58_004_000_054_004;
+struct S1_unk_D_86002F58_004_000_040 {
+    /* 0x00 */ s16 unk_00;
+    /* 0x04 */ S1_unk_D_86002F58_004_000_040_004* unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ u32 unk_0C;
+    /* 0x10 */ char unk10[0x2];
+    /* 0x12 */ u16 unk_12;
+};
+struct S1_unk_D_86002F58_004_000_054 {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ u16 unk_02; // bit 0: the event track is held (fragment79's func_84111E50 / func_84111E80 skip it)
+    /* 0x04 */ S1_unk_D_86002F58_004_000_054_004* unk_04;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ u16 unk_0A;
+};
+struct S1_unk_D_86002F58_004_000_0A8 {
+    /* 0x00 */ u16 unk_00;
+    /* 0x02 */ u8 unk_02;
+    /* 0x04 */ Vec3f unk_04;
+};
+struct S1_unk_D_86002F58_004_000 {
+    /* 0x000 */ S1_unk_D_86002F58_004_000_000 unk_000;
+    /* 0x018 */ s16 animType; // Model_InitDisplayObject's arg1
+    /* 0x01A */ s16 modelId; // Model_InitDisplayObject's arg2; a species id in most battle-scene consumers
+    /* 0x01C */ u8 textureMode; // Model_SetMaterialTextureMode
+    /* 0x01D */ u8 materialAlpha; // Model_SetMaterialAlpha
+    /* 0x01E */ Vec3s unk_01E;			//	total Rotation
+    /* 0x024 */ Vec3f unk_024;			//	global Position
+    /* 0x030 */ Vec3f unk_030;			//	scale
+    /* 0x03C */ Color_RGBA8_u32 unk_03C;
+    /* 0x040 */ S1_unk_D_86002F58_004_000_040 unk_040;
+    /* 0x054 */ S1_unk_D_86002F58_004_000_054 unk_054;
+    /* 0x060 */ MtxF unk_060;
+    /* 0x0A0 */ Color_RGBA8_u32 unk_0A0;    //  vertex color ?
+    /* 0x0A4 */ char unk0A4[2];
+    /* 0x0A6 */ u8 poolIndex; // stable index into the shared displayObjectPool; GeoRender_RecordAnchorPosition/etc.
+    /* 0x0A7 */ u8 anchorCount; // GeoRender_RecordAnchorPosition/FindAnchorPosition; caps at 0xC (12)
+    /* 0x0A8 */ S1_unk_D_86002F58_004_000_0A8 anchors[1]; // declared size undersells - indexed up to anchorCount (max 12)
+    /* 0x0B8 */ char unk0B8[0x24];
+    /* 0x0DC */ Vec3f unk_0DC;
+    /* 0x0E0 */ char unk0E0[0x4];
+    /* 0x0EC */ Vec3f unk_0EC;
+    /* 0x0F8 */ char unk0F8[0x4];
+    /* 0x0FC */ Vec3f unk_0FC;
+    /* 0x108 */ char unk108[0x60];
+};
+struct S1_unk_D_86002F58_004_000_054_004 {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ char unk_02[0x2];
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ u16 unk_08;
+    /* 0x0A */ u16 unk_0A;
+    /* 0x0C */ void* unk_0C;
+    /* 0x10 */ void* unk_10;
+};
+
 #endif // _STRUCTS_H_

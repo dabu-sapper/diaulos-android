@@ -51,6 +51,13 @@ void *func_800071A4(s32 fmt, s32 size, s32 width, s32 height, s32 side);
 int Port_AudioEnabled(void);
 void Port_SpinWait(void); // PORT: lets other threads run during a busy wait (src/port/os_devices.cpp)
 
+/* src/port/xcheck.c: battle cross-check hooks against ares (PORT_XCHECK_RNG, PORT_XCHECK_MOVES1/2, PORT_SYNC events) */
+void Port_XcheckBattleStart(void);
+unsigned int Port_XcheckOsGetCount(int fn, const char *name, unsigned int count);
+void Port_XcheckApplyMoves(u8 *const teams[2]);
+void Port_XcheckMoveStart(int side1);
+void Port_XcheckCommandStart(void);
+
 
 /* game/src/4420.c: ROM archives (a 0x10-byte header and 0x10-byte file entries) and the loaders */
 void *BinArchive_Open(void *romStart, void *romEnd, s32 mode, s32 noCache);
@@ -130,6 +137,9 @@ s32 func_800422B4(struct SceneLoadContext *arg0, s32 arg1, u16 arg2, u16 arg3);
 s32 func_8004239C(struct SceneLoadContext *arg0, s32 arg1);
 s32 func_800427B8(struct SceneLoadContext *arg0);
 s32 func_80042808(struct SceneLoadContext *arg0);
+// PORT: the first geometry of a load context's model (the decomp's *(*(ctx + 0x38) + 8)), for callers that see
+// SceneLoadContext only as an incomplete type (fragment79's battle actors); game/src/41B60.c
+void *PokeIcon_GetLoadedGeometry(struct SceneLoadContext *context);
 s32 func_80042858(struct SceneLoadContext *arg0);
 s32 func_800428A8(struct SceneLoadContext *arg0);
 s32 func_800428F8(struct SceneLoadContext *arg0);

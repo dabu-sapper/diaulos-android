@@ -548,6 +548,11 @@ void PokeIcon_InitLoadContext(SceneLoadContext *context, s32 flags, s32 modelBuf
     osCreateMesgQueue(&context->queues[3].queue, context->queues[3].messages, 2);
 }
 
+// PORT: see port_types.h
+void *PokeIcon_GetLoadedGeometry(SceneLoadContext *context) {
+    return ((SceneProcessedModel *)context->loadedModel)->geometry[0];
+}
+
 SceneLoadContext *PokeIcon_AllocLoadContext(u32 flags) {
     SceneLoadContext *context = (SceneLoadContext *)main_pool_alloc(sizeof(SceneLoadContext), 1);
     s32 doubleBuffered;

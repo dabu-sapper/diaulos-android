@@ -109,11 +109,11 @@ s32 BattleAnim_IsModelAnimComplete(u8 *arg0) { s32 result = 0; if (*(s32 *)(arg0
 extern u8 D_8418C958[];
 extern s32 ParticleMath_HasBits(s32 *arg0, s32 arg1);
 extern s32 GeoRender_FindAnchorPosition();
-extern void func_8411DCCC(u8 *arg0, f32 *arg1);
-extern f32 func_8411E1BC(u8 *arg0);
-extern s32 func_8411E1D4(s32 arg0);
+extern void func_8411DCCC(ActivePokemon *arg0, f32 *arg1);
+extern f32 func_8411E1BC(ActivePokemon *arg0);
+extern s32 func_8411E1D4(ActivePokemon *arg0);
 extern f32 func_8411EF90(u8 *arg0);
-extern s32 func_8411E1F8(u8 *arg0);
+extern s32 func_8411E1F8(ActivePokemon *arg0);
 extern u8 *D_84193DD0;
 
 

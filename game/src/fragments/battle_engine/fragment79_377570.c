@@ -80,7 +80,7 @@ extern s32 D_8416A210;
 extern s16 D_8416A214;
 extern ScriptCommand D_8416A218[];
 extern u8 *D_84193DD0;
-extern s32 func_8411E1F8(s32);
+extern s32 func_8411E1F8(ActivePokemon *);
 extern s32 func_8006456C(s32);
 // PORT: func_80003240 is declared in memmap.h
 extern u8 *func_84105DD0(void);// PORT: as defined in game/src/fragments/battle_engine/fragment79_375530.c
@@ -249,7 +249,6 @@ void func_84108358(void) {
     }
 }
 
-extern s32 D_84190198;
 void func_841083B0(void) {
     s32 index;
 
@@ -265,7 +264,7 @@ void func_841083B0(void) {
         case 231:
         case 232:
             D_8416A210 = 0;
-            switch (*(s16 *)((u8 *)(u32)D_84190194 + 0x1A)) {
+            switch (D_84190194->displayObject.modelId) {
                 case 0x23:
                 case 0x34:
                 case 0x42:

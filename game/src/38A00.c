@@ -366,7 +366,7 @@ S1_unk_D_86002F58_004_000 *GeoNode_CreateModelPart(S1_MainPoolState *pool, void 
         node->unk_040.unk_0C = 0x10000;
         node->unk_040.unk_12 = 0;
         node->unk_054.unk_00 = 0;
-        *(s16 *)((u8 *)&node->unk_054 + 2) = 0; // PORT: the halfword after unk_054.unk_00 (was node + 0x56)
+        node->unk_054.unk_02 = 0;
         node->unk_054.unk_04 = NULL;
         node->unk_054.unk_08 = 0;
         node->unk_054.unk_0A = 0;

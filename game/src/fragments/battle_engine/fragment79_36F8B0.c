@@ -191,7 +191,7 @@ void func_84100350(u8 *arg0) {
 /* mkdraft:func_841003AC begin */
 extern void Audio_SetChannelGroupCounts(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
 extern void func_84104818(u8 *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_373F70.c
-extern s32 func_8411E188(s8 arg0);
+extern ActivePokemon *func_8411E188(s8 arg0);
 extern u8 D_84190218[];
 extern s32 D_84193DD0;
 
@@ -204,8 +204,8 @@ void func_841003AC(s32 arg0) {
     s32 flag;
     s32 i;
     u8 *record;
-    s32 handle1;
-    s32 handle2;
+    ActivePokemon *handle1;
+    ActivePokemon *handle2;
 
     record = D_8418C950;
     switch (((u8 *)D_84193DD0)[8]) {
@@ -670,8 +670,8 @@ void func_8410119C(u8 *arg0, u8 *arg1) {
 extern Vec3f *ParticleMath_RotateVec3fY(Vec3f *, Vec3f, Vec3s);
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
-extern u8 func_8411E358(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
-extern u32 func_8411EE54(u8 *arg0);
+extern u8 func_8411E358(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
+extern u32 func_8411EE54(ActivePokemon *arg0);
 
 void func_841013F4(u8 *arg0, s16 arg1) {
     Vec3f velocity;
@@ -687,9 +687,9 @@ void func_841013F4(u8 *arg0, s16 arg1) {
     rotated.x = 0.0f;
     rotated.y = 0.0f;
     rotated.z = 0.0f;
-    angles.x = *(s16 *)(D_84190194 + 0x1E);
-    angles.y = *(s16 *)(D_84190194 + 0x20);
-    angles.z = *(s16 *)(D_84190194 + 0x22);
+    angles.x = D_84190194->displayObject.unk_01E.x;
+    angles.y = D_84190194->displayObject.unk_01E.y;
+    angles.z = D_84190194->displayObject.unk_01E.z;
     switch (arg1) {
     case 0:
         ParticleMath_RotateVec3fY(&rotated, velocity, angles);
@@ -832,8 +832,8 @@ void func_84101A08(f32 *arg0, u8 *arg1, u8 arg2) {
     }
 }
 
-extern u8 func_8411E358(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
-extern u32 func_8411EE54(u8 *arg0);
+extern u8 func_8411E358(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
+extern u32 func_8411EE54(ActivePokemon *arg0);
 extern s32 ParticleMath_LacksBits(void *arg0, s32 arg1);
 void func_84101AF4(u8 *arg0, u8 *arg1) {
     f32 scale;
@@ -987,7 +987,7 @@ void func_84101D54(u8 *arg0) {
                                 if(*(s16 *)(arg0+96)<*(s16 *)(dynamics[1]+4)) *(s16 *)(arg0+96)=*(s16 *)(dynamics[1]+4);
                             }
                             if(arg0[151]==100) *(f32 *)(arg0+72)+=0.01f*(*(s16 *)(arg0+96))*scale;
-                            else *(f32 *)(arg0+72)+=((u32)arg0[151]/100.0f)*0.01f*(*(s16 *)(arg0+96))*scale;
+                            else *(f32 *)(arg0+72)+=((u32) arg0[151]/100.0f)*0.01f*(*(s16 *)(arg0+96))*scale;
                         }
                     }
                     if(dynamics[2] && arg0[127]>=*(s16 *)dynamics[2]) *(f32 *)(arg0+72)-=0.01f*(*(s16 *)(dynamics[2]+2))*scale;
@@ -1233,8 +1233,8 @@ void func_84102B3C(u8 *record, void *matrix, s32 type) {
     }
 }
 
-extern s32 func_8411E164(s32);
-extern s32 func_8411EF64(s32);
+extern ActivePokemon *func_8411E164(ActivePokemon *);
+extern s32 func_8411EF64(ActivePokemon *);
 extern Gfx *D_800D0510;
 
 // Load the other player's color buffer as an RGBA16 texture.

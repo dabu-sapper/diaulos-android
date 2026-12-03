@@ -2,16 +2,14 @@
 #include "fragment79.h"
 
 
-extern s32 D_84191208;
-extern s32 D_8419120C;
-s32 func_8411F750(s32 arg0) {
+ActivePokemon *func_8411F750(s32 arg0) {
     if (arg0 == 0) {
         return D_84191208;
     }
     return D_8419120C;
 }
 
-s32 func_8411F770(s32 arg0) { if (arg0 == D_84191208) return 0; return 1; }
+s32 func_8411F770(ActivePokemon *arg0) { if (arg0 == D_84191208) return 0; return 1; }
 
 extern u8 *D_84193DD0; extern void func_8411FEE8(u16);
 s32 func_8411F794(s32 arg0) { if (((*(u16 *)((u8 *)(u32)D_84193DD0 + (arg0 << 4) + 0x12)) & 0x2) != 0) { func_8411FEE8(0); return 1; } return 0; }
@@ -40,21 +38,19 @@ s32 func_8411F8C4(s32 arg0) { if ((*(u16 *)((u8 *)(u32)D_84193DD0 + (arg0 << 4) 
 
 extern void func_8410B104(void);
 extern void func_800238C4(void);
-extern s32 func_8411F750(s32);
-extern void func_841125F4(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
+extern ActivePokemon *func_8411F750(s32);
+extern void func_841125F4(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
 void func_8411F90C(s32 arg0, s32 arg1) {
     func_8410B104();
     func_800238C4();
     func_841125F4(func_8411F750(arg0), 0x1F);
 }
 
-extern s32 D_84191208;
-extern s32 D_8419120C;
 extern s32 func_8003570C(void);
 extern u8 *D_841911E0;
-extern void func_84111348(s32, s32);
-extern void func_841125F4(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
-extern s32 func_8411F750(s32 arg0);
+extern void func_84111348(ActivePokemon *, s32);
+extern void func_841125F4(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
+extern ActivePokemon *func_8411F750(s32 arg0);
 extern void func_8411FEE8(u16 arg0);
 void func_8411F94C(void *arg0, void *arg1) {
     u32 v0;
@@ -67,8 +63,8 @@ void func_8411F94C(void *arg0, void *arg1) {
     func_84111348(func_8411F750((s32) arg0), 0xA);
 }
 
-extern void func_84112564(s32);
-extern void func_84111348(s32, s32);
+extern void func_84112564(ActivePokemon *);
+extern void func_84111348(ActivePokemon *, s32);
 extern u8 *D_841911E0;
 void func_8411F9D8(s32 arg0, s32 arg1) {
     func_8411FEE8(0x12C);
@@ -79,15 +75,15 @@ void func_8411F9D8(s32 arg0, s32 arg1) {
     func_84111348(func_8411F750(arg0), 0x12);
 }
 
-extern void func_841125F4(void *arg0, s32 arg1); void func_8411FA50(s32 arg0, s32 arg1) { func_841125F4(func_8411F750(arg0), 0x16); } // PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
+extern void func_841125F4(ActivePokemon *arg0, s32 arg1); void func_8411FA50(s32 arg0, s32 arg1) { func_841125F4(func_8411F750(arg0), 0x16); } // PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
 
-extern void func_841125F4(void *arg0, s32 arg1); void func_8411FA7C(s32 arg0, s32 arg1) { func_841125F4(func_8411F750(arg0), 2); } // PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
+extern void func_841125F4(ActivePokemon *arg0, s32 arg1); void func_8411FA7C(s32 arg0, s32 arg1) { func_841125F4(func_8411F750(arg0), 2); } // PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
 
-extern void func_841125F4(void *arg0, s32 arg1); void func_8411FAA8(s32 arg0, s32 arg1) { func_841125F4(func_8411F750(arg0), 8); } // PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
+extern void func_841125F4(ActivePokemon *arg0, s32 arg1); void func_8411FAA8(s32 arg0, s32 arg1) { func_841125F4(func_8411F750(arg0), 8); } // PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
 
-extern void func_841125F4(void *arg0, s32 arg1); void func_8411FAD4(s32 arg0, s32 arg1) { func_841125F4(func_8411F750(arg0), 6); } // PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
+extern void func_841125F4(ActivePokemon *arg0, s32 arg1); void func_8411FAD4(s32 arg0, s32 arg1) { func_841125F4(func_8411F750(arg0), 6); } // PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
 
-extern void func_841125F4(void *arg0, s32 arg1); void func_8411FB00(s32 arg0, s32 arg1) { func_841125F4(func_8411F750(arg0), 7); } // PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
+extern void func_841125F4(ActivePokemon *arg0, s32 arg1); void func_8411FB00(s32 arg0, s32 arg1) { func_841125F4(func_8411F750(arg0), 7); } // PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
 
 void func_8411FB2C(s32 arg0, s32 arg1) {
     func_841125F4(func_8411F750(arg0), 0xF);

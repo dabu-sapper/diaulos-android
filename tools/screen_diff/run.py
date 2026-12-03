@@ -13,10 +13,11 @@ The route (tools/screen_diff/routes/*.route) is a list of tokens, counted in VI 
   <number>                                                 wait that many frames
   shot:<label>                                             a checkpoint: capture this frame on both sides
   sync:<event>                                             a sync point: each side waits here until its game reaches
-                                                           the event, then goes on counting frames (events: cmd = a
-                                                           battle command phase starts, move = a move's presentation
-                                                           starts, after its "X used Y" message; anim1 = a move
-                                                           animation of 1P's Pokémon starts);
+                                                           the event, then goes on counting frames (events: cmd = the
+                                                           engine asks for 1P's action, about 100 frames before the
+                                                           command menu takes input; move = a
+                                                           move's presentation starts ("X used Y!"); anim1 = the
+                                                           same for a move of 1P's Pokémon);
                                                            put it right after the press that leads to the event
 and header lines:
   @sram <file>         start from this Stadium 2 SRAM (32 KiB, N64 byte order; relative to the route file or $DIAULOS_SAVES);
@@ -32,14 +33,13 @@ and header lines:
                        until the first input; presses happen on the same frame on both sides, and the game waits for
                        them, which lines the two up again)
   @rng <seed>          seed the battle's random numbers alike on both sides (PORT_XCHECK_RNG / ARES_REF_XCHECK_RNG:
-                       Battle_Random, the COM's BattleAi_StirRandom and guRandom); without it battles differ, since
-                       both games time their random numbers with the CPU counter. The values drawn go to
-                       <out>/port_rng.txt and <out>/ares_rng.txt (run.py compares them). Both sides also log each
-                       battle scene state change to <out>/port_phase.txt / ares_phase.txt, and run.py lists the
-                       states that last a different number of frames (phase_diff.py: where the pacing differs)
-  @weak_com            one hit wins: whenever 1P reads its command buttons, the COM's shown Pokémon is left at 1 HP
-                       and the rest of its team at 0, alike on both sides (PORT_DEBUG_WEAK_COM / ARES_REF_WEAK_COM),
-                       to reach later tournament rounds and the Cup clear; use it with @rng and sync points
+                       Battle_InitState's osGetCount seed; guRandom and the LCG func_8003570C restart at each battle
+                       and each move's presentation); without it battles differ, since both games time their random
+                       numbers with the CPU counter. The seeds drawn go to <out>/port_rng.txt and <out>/ares_rng.txt
+                       (run.py compares them)
+  @moves1 <m1>,<m2>,<m3>,<m4>  every Pokémon of 1P gets these moves (Gold/Silver move ids, tools/move_anim/moves.tsv;
+                       0 = none) when the battle starts (PORT_XCHECK_MOVES1 / ARES_REF_MOVES1)
+  @moves2 <m1>,...     the same for side 2 (the COM): e.g. 150 (Splash) so that only 1P's moves animate
 # starts a comment.
 
 The port runs hidden at 640x480 (PORT_RESOLUTION=2x, 4:3; SCREEN_DIFF_PORT_RESOLUTION overrides it), lockstep at full
@@ -59,7 +59,7 @@ BUTTONS = {"A": 0x8000, "B": 0x4000, "Z": 0x2000, "START": 0x1000, "UP": 0x0800,
 
 def parse_route(path):
     """-> dict(presses=[(frame, spec, hold)], shots=[(frame, label)], end, sram, gb, window)"""
-    r = dict(presses=[], shots=[], sram=None, gb=None, gbsav=None, window=(12, 120), boot_offset=-165, rng=None, syncs=[], weak_com=False, sticks=[])
+    r = dict(presses=[], shots=[], sram=None, gb=None, gbsav=None, window=(12, 120), boot_offset=-165, rng=None, syncs=[], moves=[None, None], sticks=[])
     frame = 0
     for raw in open(path, encoding="utf-8"):
         line = raw.split("#", 1)[0].strip()
@@ -82,8 +82,8 @@ def parse_route(path):
                 r["boot_offset"] = int(val)
             elif key == "rng":
                 r["rng"] = str(int(val, 0))
-            elif key == "weak_com":
-                r["weak_com"] = True
+            elif key in ("moves1", "moves2"):
+                r["moves"][int(key[-1]) - 1] = ",".join(str(int(v, 0)) for v in val.replace(" ", "").split(","))
             else:
                 sys.exit("%s: unknown header @%s" % (path, key))
             continue
@@ -123,7 +123,7 @@ def parse_route(path):
     return r
 
 
-SYNC_EVENTS = ("cmd", "move", "anim1")  # PORT_SYNC events: game/src/fragments/battle (Port_SyncEvent), tools/ares_ref (hooks)
+SYNC_EVENTS = ("cmd", "move", "anim1")  # PORT_SYNC events: src/port/xcheck.c (Port_XcheckMoveStart), tools/ares_ref (hooks)
 
 
 def mask(spec):
@@ -200,10 +200,11 @@ def run_port(r, out, extra_env):
         env["PORT_SYNC_LOG"] = os.path.join(out, "port_sync.txt")
     if r["rng"]:
         env["PORT_XCHECK_RNG"] = r["rng"]
+    if r["rng"] or any(r["moves"]):
         env["PORT_XCHECK"] = os.path.join(out, "port_rng.txt")
-        env["PORT_PHASELOG"] = os.path.join(out, "port_phase.txt")
-    if r["weak_com"]:
-        env["PORT_DEBUG_WEAK_COM"] = "1"
+    for side, moves in enumerate(r["moves"]):
+        if moves:
+            env["PORT_XCHECK_MOVES%d" % (side + 1)] = moves
     env.update(extra_env)
     binary = os.path.abspath(os.environ.get("PORT_BIN", os.path.join(ROOT, "build", "diaulos")))
     with open(os.path.join(out, "port.log"), "w") as log:
@@ -260,10 +261,11 @@ def run_ares(r, out):
         env["ARES_REF_SYNC_LOG"] = os.path.join(out, "ares_sync.txt")
     if r["rng"]:
         env["ARES_REF_XCHECK_RNG"] = r["rng"]
+    if r["rng"] or any(r["moves"]):
         env["ARES_REF_XCHECK"] = os.path.join(out, "ares_rng.txt")
-        env["ARES_REF_PHASELOG"] = os.path.join(out, "ares_phase.txt")
-    if r["weak_com"]:
-        env["ARES_REF_WEAK_COM"] = "1"
+    for side, moves in enumerate(r["moves"]):
+        if moves:
+            env["ARES_REF_MOVES%d" % (side + 1)] = moves
     link = os.path.join(out, "rom.z64")  # nall rewrites path arguments with spaces
     if os.path.lexists(link):
         os.remove(link)
