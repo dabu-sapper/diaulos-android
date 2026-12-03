@@ -21,7 +21,7 @@
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-s32 WidgetTree_RunMessagePanelSilent(s32, s32);
+void *WidgetTree_RunMessagePanelSilent(void *, s32);
 // PORT: func_8004C8C0 is declared in 4CC20.h
 // PORT: func_8004DDF4 is declared in 4CC20.h
 // PORT: main_pool_get_available is declared in main_pool.h
