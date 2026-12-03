@@ -1771,6 +1771,7 @@ void geo_layout_cmd_set_node_flag4(void) ;
 
 void geo_layout_cmd_create_group(void) ;
 
+extern void *D_80094BB0; // PORT: a node pointer (func_81005F80 keeps its callback node; was s32)
 extern void (*D_80094BB4[])(void);
 void *process_geo_layout(S1_MemoryBlock *pool, void *script) ;
 
@@ -1847,6 +1848,8 @@ struct SceneProcessedModel {
 };
 // PORT: the decomp's view of the type 0xE node (entry at N64 0x2C); on the host it is GeoShadowContextNode
 typedef GeoShadowContextNode SceneGeometryNode;
+// PORT: the type 0xE node's getAnimationBank(arg, 0) (N64 +0x2C) as the host calls it (3FBE0.c)
+void *Port_ModelAnimationBank(void *asset, s32 arg);
 extern void *process_geo_layout(S1_MemoryBlock *, void *);
 // K&R definition (no prototype): this file's caller of the narrowed `u8 format`
 // formal must forward the cached s16 format word as a full lw; a prototyped

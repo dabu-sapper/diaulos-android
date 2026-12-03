@@ -81,7 +81,8 @@ static void *Port_SceneAnimationBank(void *assetArg, s32 arg) {
     return ((SceneAnimationBankGetter)asset->entry)(arg, 0);
 }
 
-// PORT: for callers outside this file that called the model's getAnimationBank (N64 +0x2C of its asset) directly
+// PORT: the node's getAnimationBank call for code outside this file (the model callback library calls it through
+// D_80094920, the type 0xE node: N64 +0x2C); arg 0 gives the host SceneProcessedModel
 void *Port_ModelAnimationBank(void *asset, s32 arg) {
     return Port_SceneAnimationBank(asset, arg);
 }
@@ -323,7 +324,7 @@ s32 func_8003F970(s32 arg0, u16 arg1) {
 s32 SceneObject_SetModelVariant(u8 *object, s32 kind, u16 value) {
     s32 result = 0;
     if (object != NULL) {
-        ((S1_unk_D_86002F58_004_000 *)object)->poolIndex = func_8003F970(kind, value); // PORT: typed (was object[0xA6])
+        ((S1_unk_D_86002F58_004_000 *)object)->poolIndex = func_8003F970(kind, value); // PORT: typed (was N64 offset 0xA6)
         result = 1;
     }
     return result;

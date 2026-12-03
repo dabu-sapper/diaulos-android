@@ -2,7 +2,18 @@
 #define _FRAGMENT26_H_
 
 #include "global.h"
-#include "geo_camera.h" // PORT: S1_GraphNode for the callbacks' node argument
+#include <stddef.h>
+#include "229E0.h" // PORT: the host graph node and model-part types
+
+/*
+ * PORT: material data. The event-5 geo callbacks (func_8100338C and its siblings) and the battle engine's effect models
+ * (func_8100348C) describe a node's combiner, colors, texture animation and geometry mode with a tree of records in the
+ * model data: DispatchLayers26 -> DispatchLayer26 -> {ParticleTextureBase26, DispatchAnimation26, DispatchColor26,
+ * DispatchGeometry26}, the animation -> {ParticleTileSettings26, DispatchTrack26, ParticleTextureSequence26}. In ROM
+ * models the records are big-endian with 32-bit N64 addresses; Port_PdlDecodeLayers (fragment26_15EA30.c) reads them
+ * into these types, with host pointers, before the decomp code walks them. The Particle*26 types are the decomp's
+ * other views of the same records (a color track is read as ParticleColorTrack26, ParticleSplineFive26, ...).
+ */
 
 typedef struct { u8 pad_00[4]; s16 count; u8 pad_06[2]; s16 *values; } Func810006C4Table;
 
@@ -15,7 +26,7 @@ typedef struct {
 typedef struct {
     u8 pad[8];
     s16 *times;
-    void *padC; // PORT: the five-channel values pointer (was u8[4], which the host pointer outgrows)
+    u8 padC[4];
     u8 *colors;
 } ParticleColorTrack26;
 
@@ -32,11 +43,11 @@ typedef struct {
     s16 count;
     u8 pad6[2];
     s16 *times;
-    void *padC; // PORT: the five-channel values pointer (was u8[4])
+    u8 padC[4];
     u8 *values;
 } ParticleSplineColors26;
 
-typedef struct ParticleTextureTile26 {
+typedef struct {
     u8 format;
     u8 size;
     u8 cms;
@@ -62,29 +73,20 @@ typedef struct {
     s16 unused;
     s16 mode;
     ParticleTileSettings26 *tile;
-    void *unused8; // PORT: DispatchAnimation26's track pointer (was u32)
+    void *unused8; // the color track (DispatchAnimation26.track)
     ParticleTextureSequence26 *sequence;
 } ParticleTextureAnimation26;
 
 typedef struct {
-    void *texture;
-    u32 unused4;
-    struct ParticleTextureTile26 *format; // PORT: the tile settings (was u32)
+    void *texture; // an N64 address (the display list translator resolves it)
+    u32 unused4;   // nonzero: the texture uses an RGBA16 TLUT
+    ParticleTextureTile26 *tile; // PORT: the tile settings (was u32 format, cast to a pointer by func_8100124C)
 } ParticleTextureBase26;
 
 typedef struct {
     ParticleTextureBase26 *base;
     ParticleTextureAnimation26 *animation;
 } ParticleTextureSettings26;
-
-typedef struct {
-    u8 pad[0x1A];
-    s16 kind;
-    u8 pad1C;
-    u8 opacity;
-} ParticleCombineContext26;
-
-typedef struct { unsigned char pad_00[0x1C]; u8 unk_1C; } Func810033DCGlobalG2;
 
 typedef struct {
     u8 colorA0;
@@ -107,8 +109,6 @@ typedef struct {
 
 typedef struct { s16 first; s16 second; } Func810023ACRangeA;
 
-typedef struct { u8 pad[0x44]; void *flag; s32 value; } Func810023ACContextA;
-
 typedef struct { u8 pad[0x7F]; u8 value; } Func810023ACInputA;
 
 typedef struct { u8 r; u8 g; u8 b; u8 a; u8 lod; } DispatchPrim26;
@@ -125,115 +125,69 @@ typedef struct { ParticleTextureBase26 *base; DispatchAnimation26 *animation; Di
 
 typedef struct { DispatchLayer26 *primary; DispatchLayer26 *secondary; } DispatchLayers26;
 
-typedef struct { u8 pad[0x14]; u8 *object; u8 pad18[2]; s16 kind; u8 pad1C; u8 opacity; } DispatchContext26;
+// PORT: the decomp's views of a color track and a layer must fall on the host DispatchTrack26/DispatchLayer26 fields
+_Static_assert(offsetof(Func810006C4Table, count) == offsetof(DispatchTrack26, keys), "");
+_Static_assert(offsetof(Func810006C4Table, values) == offsetof(DispatchTrack26, times), "");
+_Static_assert(offsetof(ParticleFiveChannelTrack26, values) == offsetof(DispatchTrack26, prim), "");
+_Static_assert(offsetof(ParticleColorTrack26, colors) == offsetof(DispatchTrack26, env), "");
+_Static_assert(offsetof(ParticleSplineFive26, values) == offsetof(DispatchTrack26, prim), "");
+_Static_assert(offsetof(ParticleSplineColors26, values) == offsetof(DispatchTrack26, env), "");
+_Static_assert(offsetof(ParticleTextureAnimation26, tile) == offsetof(DispatchAnimation26, tile), "");
+_Static_assert(offsetof(ParticleTextureAnimation26, sequence) == offsetof(DispatchAnimation26, sequence), "");
+_Static_assert(offsetof(ParticleTextureSettings26, animation) == offsetof(DispatchLayer26, animation), "");
 
-// PORT: the particle being drawn (was a struct of N64 offsets: colours at 0x84 and 0x8B)
-typedef BattleParticle DispatchObject26;
+DispatchLayers26 *Port_PdlDecodeLayers(const void *data);
+DispatchTrack26 *Port_PdlDecodeTrack(const void *data);
 
-// PORT: the callbacks' node is a graph node (was a struct with the user data at N64 offset 0x14)
-typedef S1_GraphNode Func8100338CStateK;
+typedef struct { u8 pad[0x84]; u8 pr; u8 pg; u8 pb; u8 pa; u8 pad88[3]; u8 er; u8 eg; u8 eb; u8 ea; } DispatchObject26;
 
 typedef union { s16 packed; struct { s8 red, green, blue; u8 alpha; } color; } ParticleVertexTail26;
 
 typedef struct { s16 xyz[3]; u16 flag; s16 uv[2]; ParticleVertexTail26 tail; } ParticleVertex26;
 
-typedef struct { u8 pad[0x20]; void *vertices; u8 pad24[2]; s16 count; } ParticleMeshCopy26;
+typedef struct { u8 pad[0x87]; u8 opacity; } ParticleOpacityCopy26;
 
-// PORT: the object is the drawn particle, reached through the display object's back-pointer (was N64 offsets 0x14 / 0x87)
-typedef struct { s16 pad; s16 count; ParticleVertex26 *source; BattleParticle *object; } ParticleCopyShort26;
+typedef struct { s16 pad; s16 count; ParticleVertex26 *source; ParticleOpacityCopy26 *object; } ParticleCopyShort26;
 
+// The first two fields of a color track (DispatchTrack26.type and .count), as func_81003680 reads them.
 typedef struct { s16 mode; s16 period; } ParticleSettings26;
 
-typedef struct { u8 pad[0x14]; ParticleSettings26 *settings; u8 color[3]; u8 pad1b; s16 x; s16 y; } ParticleNode26;
+// PORT: the callback data of this library's geo callbacks comes from the ROM's model data: big-endian, with 32-bit N64
+// addresses. Port_PdlWords reads the address lists (display lists, textures) as words; they stay N64 addresses, which
+// the display list translator resolves when it draws them (as the geo layout processor keeps them, 40600.c).
+// (Was a u32 * read in host order, and pad[0x14] node views: on the host the graph node is 0x30 bytes.)
+typedef struct DisplayListAddresses26 {
+    /* 0x00 */ uintptr_t segments[2];
+    /* 0x08 */ uintptr_t textures[8];
+} DisplayListAddresses26; // N64: 2 + n words
 
-typedef struct { u8 pad[0x1e]; s16 x; s16 y; } ParticleCoords26;
+void Port_PdlWords(const void *data, uintptr_t *out, s32 count);
+DisplayListAddresses26 Port_PdlAddresses(const void *data);
 
-typedef struct {
-    u32 segments[2];
-    u32 textures[1];
-} DisplayListAddresses26;
+// A display-list graph node (S1_unk_D_86002F34_alt7 and the other nodes with a Gfx * at unk_18): the callback data is
+// S1_GraphNode.unk_14, the built display list follows the node header. (Was a flat N64 view {pad[0x14]; data; gfx}.)
+#define PDL_NODE_WITH_DATA(type, name)                    \
+    union {                                               \
+        S1_GraphNode node;                                \
+        struct {                                          \
+            u8 pad_[offsetof(S1_GraphNode, unk_14)];      \
+            type name;                                    \
+        };                                                \
+    }
 
-typedef struct {
-    unsigned char pad[0x14];
-    u32* addresses;
-    Gfx* gfx;
-} Func810038BCState;
+typedef struct DisplayListState26 {
+    PDL_NODE_WITH_DATA(void *, addresses);
+    /* 0x18 */ Gfx *gfx;
+} DisplayListState26;
+_Static_assert(offsetof(DisplayListState26, gfx) == offsetof(S1_unk_D_86002F34_alt7, unk_18),
+               "DisplayListState26.gfx must be the display-list node's unk_18");
 
-typedef struct {
-    unsigned char pad[0x14];
-    u32 *addresses;
-    Gfx *gfx;
-} Func81003A74State;
-
-typedef struct {
-    unsigned char pad[0x14];
-    u32 *textures;
-    Gfx *gfx;
-} TextureState81003B78h2;
-
-typedef struct {
-    unsigned char pad_00[0x1A];
-    s16 modelId;
-    unsigned char pad_1C[0x24];
-    s16 unk_40;
-    unsigned char pad_42[6];
-    s32 unk_48;
-} GlobalState81003B78h2;
-
-typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-    u16 unk_04;
-} Func81003CC0Range;
-
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-} Func81003CC0Flag;
-
-typedef struct {
-    u8 pad[4];
-    Func81003CC0Flag *flag;
-    u8 pad_08[12];
-    Func81003CC0Range *range;
-} Func81003CC0State;
-
-typedef struct {
-    u8 pad_00[0x40];
-    s16 unk_40;
-    u8 pad_42[6];
-    u32 unk_48;
-} Func81003CC0Global;
-
-typedef struct {
-    u8 pad_00[0x14];
-    void *unk_14;
-    u8 pad_18[4];
-    u16 unk_1C;
-    u8 pad_1E[2];
-    s16 unk_20;
-} Func81003D50StateAlt;
-
-typedef struct {
-    u8 pad_00[0x0C];
-    void *unk_0C;
-    s32 unk_10;
-} Func81003D50TableAlt;
-
-typedef struct {
-    u8 pad_00[0x10];
-    void *unk_10;
-} Func81003DACResultAlt;
-
-typedef struct {
-    u8 pad_00[0x0A];
-    u16 unk_0A;
-} Func81003DACEntryAlt;
-
-typedef struct {
-    u8 pad_00[0x2C];
-    s32 (*callback)(s32, s32);
-} Func81003DACGlobalAlt;
+// The callback data of DisplayList_SetFlagInRange/OutOfRange: three u16 (big-endian in ROM models).
+typedef struct AnimationFrameRange26 {
+    /* 0x00 */ u16 animationId;
+    /* 0x02 */ u16 firstFrame;
+    /* 0x04 */ u16 lastFrame;
+} AnimationFrameRange26; // size = 0x6
 
 typedef struct {
     s16 active; u8 pad_02[2];
@@ -248,7 +202,12 @@ typedef struct {
 // PORT: the header lives in the loaded model data (raw big-endian); its pool word is an N64 address
 #include "port_endian.h"
 #include "memmap.h"
-#define F26_HEADER_POOL(header) ((void *)func_80003240(Port_ReadBE32((const u8 *)(header) + 8)))
+// (a null word stays NULL: func_80003240 maps 0 to 0x80000000)
+static inline void *F26_HeaderPool(const void *header) {
+    u32 addr = Port_ReadBE32((const u8 *)header + 8);
+    return addr != 0 ? (void *)func_80003240(addr) : NULL;
+}
+#define F26_HEADER_POOL(header) F26_HeaderPool(header)
 
 typedef struct {
     s16 active;
@@ -263,19 +222,6 @@ typedef struct {
 } ParticlePoolHeader26;
 
 typedef struct {
-    u8 unknown[0x1A];
-    s16 model_id;
-    u8 unknown_1C;
-    u8 opacity;
-    u8 unknown_1E[0x12];
-    Vec3f scale;
-    u8 unknown_3C[4];
-    s16 animation_id;
-    u8 unknown_42[6];
-    s32 frame_fixed;
-} ParticleEffectModel26;
-
-typedef struct {
     s16 frames[6];
 } ParticleTriggerFrames26;
 
@@ -283,21 +229,14 @@ typedef struct { s16 active; u8 data[0x2A]; } Func81005480Slot;
 
 typedef struct { f32 mf[4][4]; } ParticleMatrixF26;
 
-typedef struct { u32 setup, geometry; u32 textures[8]; } ParticleRenderResources26;
+// PORT: N64 addresses read from the model data (Port_PdlWords; were u32)
+typedef struct { uintptr_t setup, geometry; uintptr_t textures[8]; } ParticleRenderResources26;
 
 typedef struct { u8 unknown[2]; u8 flags; } ParticleRenderFlags26;
 
-typedef struct { u8 unknown[0x2C]; void *(*query)(s32, s32); } ParticleRenderController26;
-
-typedef struct {
-    u8 unknown[0x14];
-    void *addresses;
-    Gfx *gfx;
-} ParticleDisplayListState26;
-
 typedef struct {
     /* 0x00 */ s16 unk_00;
-    /* 0x04 */ u32 unk_04[8];
+    /* 0x04 */ uintptr_t unk_04[8]; // PORT: N64 texture addresses, widened (were u32 in the model data)
 } unk_func_81005E00;
 
 /* Function prototypes */
@@ -313,45 +252,45 @@ u8 * func_81000894(u8 *dest, void *settings, u32 frame);
 u8 func_810009C0(s32 count, u8 *times, u8 *values, u8 frame);
 u8 * func_81000E54(u8 *dest, ParticleSplineFive26 *settings, u32 frame);
 u8 * func_8100107C(u8 *dest, ParticleSplineColors26 *settings, u32 frame);
-Gfx * func_8100124C(Gfx *gfx, void *texture, void *metadata, s32 tmem, s32 tile);
+Gfx * func_8100124C(Gfx *gfx, void *texture, ParticleTextureTile26 *settings, s32 tmem, s32 tile);
 Gfx * func_81001F14(Gfx *gfx, ParticleTextureSettings26 *settings, s32 format, s32 tile, u32 frame);
 void func_810020E0(Gfx *gfx, ParticleCombineFields26 *values, s32 mode, u8 selector);
-s32 func_810023AC(Func810023ACRangeA *arg0, u8 *arg1, Func810023ACContextA *arg2);
+s32 func_810023AC(DispatchLayer26 *arg0, u8 *arg1, S1_unk_D_86002F58_004_000 *arg2);
 Gfx *func_810024E0(Gfx *address, void *layerData, s32 mode, u8 *explicitObject, u8 selector);
-void func_8100338C(s32 arg0, Func8100338CStateK *state);
-void func_810033DC(s32 arg0, Func8100338CStateK *state);
-void func_8100343C(s32 arg0, Func8100338CStateK *state);
+void func_8100338C(s32 arg0, S1_GraphNode *state);
+void func_810033DC(s32 arg0, S1_GraphNode *state);
+void func_8100343C(s32 arg0, S1_GraphNode *state);
 void func_8100348C(u8 *arg0, void *arg1);
-void func_810034C0(s32 arg0, Func8100338CStateK *state);
+void func_810034C0(s32 arg0, S1_GraphNode *state);
 void func_81003510(s32 arg0);
 void func_81003524(s32 arg0, s32 arg1);
-void func_81003680(s32 event, ParticleNode26 *node);
+void func_81003680(s32 event, SceneDirectionalLight *node);
 void func_81003750(u8 *arg0, s32 arg1);
 void func_8100375C(u8 *arg0, s32 arg1);
-s32 func_81003768(s32 event, u8 *node); // PORT: as defined in src/fragments/model_callback_library/fragment26_15EA30.c
-void DisplayList_InitIndexedTextureSegment(s32 arg0, Func810038BCState* state);
-void DisplayList_InitTwoSegmentChain(s32 arg0, Func810038BCState* state);
-void func_810039CC(s32 arg0, Func810038BCState* state);
-void DisplayList_BuildOptionalPlusSegment(Gfx *gfx, u32 *addresses);
-void func_81003A74(s32 arg0, Func81003A74State *state);
-Gfx * DisplayList_BuildSelectedTextureSegment(Gfx *gfx, u32 *textures, s32 index);
-void DisplayList_InitSelectedTextureSegment(s32 arg0, TextureState81003B78h2 *state);
-void DisplayList_SetFlagInRange(s32 arg0, Func81003CC0State *arg1);
-void DisplayList_SetFlagOutOfRange(s32 arg0, Func81003CC0State *arg1);
-void func_81003D50(Func81003D50StateAlt *arg0, s32 arg1, Func81003D50TableAlt *arg2);
-void func_81003DAC(s32 arg0, Func81003D50StateAlt *arg1);
+s32 func_81003768(s32 event, u8 *node);
+void DisplayList_InitIndexedTextureSegment(s32 arg0, DisplayListState26* state);
+void DisplayList_InitTwoSegmentChain(s32 arg0, DisplayListState26* state);
+void func_810039CC(s32 arg0, DisplayListState26* state);
+void DisplayList_BuildOptionalPlusSegment(Gfx *gfx, DisplayListAddresses26 *addresses);
+void func_81003A74(s32 arg0, DisplayListState26 *state);
+Gfx * DisplayList_BuildSelectedTextureSegment(Gfx *gfx, uintptr_t *textures, s32 index);
+void DisplayList_InitSelectedTextureSegment(s32 arg0, DisplayListState26 *state);
+void DisplayList_SetFlagInRange(s32 arg0, S1_GraphNode *arg1);
+void DisplayList_SetFlagOutOfRange(s32 arg0, S1_GraphNode *arg1);
+void func_81003D50(S1_unk_D_86002F34_alt10 *node, s32 frame, void *track);
+void func_81003DAC(s32 arg0, S1_unk_D_86002F34_alt10 *node);
 void func_81003ECC(void *context);
 void func_81003F44(void);
 void Particle31_SpawnSpeciesEffect(Func81003E60State *slot);
 void Particle31_UpdateSpeciesEffectTrigger(Func81003E60State *slot);
 Gfx * Particle31_BuildDisplayList(Gfx *gfx, Func81005480Slot *slots, void *arg2, s16 arg3);
-void Particle31_DisplayListCallback(s32 phase, ParticleDisplayListState26 *state);
+void Particle31_DisplayListCallback(s32 phase, DisplayListState26 *state);
 void func_81005628(u8 *arg0);
-void func_81005758(ParticleEffectModel26 *model, u8 *data); // PORT: as defined in src/fragments/model_callback_library/fragment26_162710.c
-void DisplayList_BuildScrollingDualTexture(Gfx *gfx, u32 *textures);
-void DisplayList_InitScrollingDualTexture(s32 phase, Func81003A74State *state);
-void func_81005E00(Gfx *gfx, u32 *arg1);
-void func_81005F38(s32 arg0, Func81003A74State *state);
+void func_81005758(S1_unk_D_86002F58_004_000 *model, u8 *data);
+void DisplayList_BuildScrollingDualTexture(Gfx *gfx, uintptr_t *textures);
+void DisplayList_InitScrollingDualTexture(s32 phase, DisplayListState26 *state);
+void func_81005E00(Gfx *gfx, unk_func_81005E00 *arg1);
+void func_81005F38(s32 arg0, DisplayListState26 *state);
 s32 func_81005F80(s32 arg0, void *arg1);
 void func_81005FB0(u8 *arg0, s32 arg1);
 void func_81005FBC(u8 *arg0, s32 arg1);
@@ -359,16 +298,5 @@ void func_81005FC8(u8 *arg0, s32 arg1);
 void func_81005FE0(u8 *arg0, s32 arg1);
 void func_81005FF8(u8 *arg0, s32 arg1);
 void func_8100600C(u8 *arg0, s32 arg1);
-
-
-Gfx* DisplayList_BuildIndexedTextureSegment(Gfx* gfx, DisplayListAddresses26* addresses, s32 index);
-void DisplayList_BuildTwoSegmentChain(Gfx* gfx, u32* addresses);
-void DisplayList_BuildConditionalSegment(Gfx* gfx, u32* addresses);
-void func_81003E60(Func81003E60State *arg0);
-Gfx * Particle31_DrawAndUpdateSpeciesEffect(Gfx *gfx, Func81005480Slot *raw_slot, void *raw_resources, s16 legacy_slot);
-
-
-extern Func81003E60StateRetry *D_81006780;
-extern Func81003ECCHeaderRetry *D_8100678C;
 
 #endif // _FRAGMENT26_H_

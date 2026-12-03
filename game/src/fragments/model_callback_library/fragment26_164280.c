@@ -1,9 +1,9 @@
 #include "global.h"
 #include "fragment26.h"
-#include "6E850.h"
-#include "geo.h"
 
 
+extern void func_8007087C(void);
+extern Gfx *func_80070974(Gfx *);
 #define Func810059D0_LoadTextureBlock(pkt, timg) { \
     gDPSetTextureImage((pkt), G_IM_FMT_IA, G_IM_SIZ_16b, 1, (timg)); \
     gDPSetTile((pkt), G_IM_FMT_IA, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD); \
@@ -22,21 +22,23 @@ Gfx *DisplayList_BuildAnimatedModelTexture(Gfx *gfx, DisplayListAddresses26 *add
     return gfx;
 }
 
-typedef struct { u8 pad[0x14]; u8 *addresses; } Func810059D0Addresses;
-typedef struct { u8 pad[0x14]; Func810059D0Addresses *addresses; Gfx *gfx; } AnimatedModelTextureState26;
-extern void *func_8003F54C(void *); // PORT: Gfx_AllocDisplayList is declared in port_types.h
-void func_81005AC0(s32 phase, AnimatedModelTextureState26 *state) {
+// PORT: D_8009491C and D_80094904 are declared in 229E0.h, Gfx_AllocDisplayList in port_types.h
+extern void *func_8003F54C(void *);
+/**
+ * Geo callback for the animated flame textures (Charmander's line, Magmar, Moltres, ...): when the current part's model
+ * has a flame header (func_8003F54C), builds DisplayList_BuildAnimatedModelTexture with frame D_80094904 % 8.
+ */
+void func_81005AC0(s32 phase, DisplayListState26 *state) {
     Gfx *gfx;
-    DisplayListAddresses26 *addresses;
+    DisplayListAddresses26 addresses;
     u16 index;
     if (phase == 2) {
         if (func_8003F54C(D_8009491C) != NULL) {
             index = D_80094904;
-            addresses = state->addresses;
-            gfx = (Gfx *)Gfx_AllocDisplayList(320);
+            addresses = Port_PdlAddresses(state->addresses); // PORT: N64 address list in the model data
+            gfx = (Gfx *)Gfx_AllocDisplayList(40 * sizeof(Gfx)); // PORT: 40 commands (was 320 N64 bytes)
             state->gfx = gfx;
-            DisplayList_BuildAnimatedModelTexture(gfx, addresses, index % 8);
+            DisplayList_BuildAnimatedModelTexture(gfx, &addresses, index % 8);
         }
     }
 }
-

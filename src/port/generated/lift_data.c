@@ -5391,11 +5391,11 @@ const LiftType gLiftTypes[] = {
     { 112, 112, 777, 2 }, // r:struct unk_D_82B126A8@fragment24.h:87
     { 4, 8, 779, 1 }, // p:r:struct WhiteCityButtonRecord@fragment25.h:37
     { 52, 52, 780, 3 }, // r:struct WhiteCityButtonRecord@fragment25.h:37
-    { 12, 12, 783, 1 }, // r:ParticleTriggerFrames26@fragment26.h:278
-    { 4, 8, 784, 1 }, // p:r:Func81003E60StateRetry@fragment26.h:253
-    { 44, 44, 785, 3 }, // r:Func81003E60StateRetry@fragment26.h:253
-    { 4, 8, 788, 1 }, // p:r:Func81003ECCHeaderRetry@fragment26.h:244
-    { 12, 12, 789, 2 }, // r:Func81003ECCHeaderRetry@fragment26.h:244
+    { 12, 12, 783, 1 }, // r:ParticleTriggerFrames26@fragment26.h:224
+    { 4, 8, 784, 1 }, // p:r:Func81003E60StateRetry@fragment26.h:212
+    { 44, 44, 785, 3 }, // r:Func81003E60StateRetry@fragment26.h:212
+    { 4, 8, 788, 1 }, // p:r:Func81003ECCHeaderRetry@fragment26.h:198
+    { 12, 12, 789, 2 }, // r:Func81003ECCHeaderRetry@fragment26.h:198
     { 3, 3, 791, 1 }, // r:struct Color88217F70@fragment30_globals.h:72
     { 3, 3, 792, 1 }, // r:Color_88000510@fragment29.h:9
     { 8, 16, 793, 2 }, // r:F29TextMask@fragment30_globals.h:46

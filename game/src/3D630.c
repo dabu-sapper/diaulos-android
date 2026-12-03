@@ -83,7 +83,7 @@ void GeoRender_SetFogColor(SceneMaterialParameters *node) {
 }
 
 void GeoRender_RestoreRenderMode(s32 arg0) {
-    if (((SceneMaterialState *)D_801263A8)->fogColor.a) { // PORT: typed (was N64 offset 0x14, & 0xFF)
+    if (((SceneMaterialState *)D_801263A8)->fogColor.a) { // PORT: typed (was the low byte of the word at N64 offset 0x14)
         GeoRender_SetRenderMode();
     }
 }
@@ -107,7 +107,17 @@ void func_8003D188(u8 *arg0) {
     }
 }
 
-void func_8003D1F8(s32 arg0) { if (func_8003CD58(((SceneMaterialState *)D_801263A8)->combineMode) == 0) { Gfx *command = D_800D0510++; command->words.w0 = 0xD7000000; command->words.w1 = 0xFFFFFFFF; } /* PORT: typed (were N64 offsets 0x18/0x1C/0x20) */ ((SceneMaterialState *)D_801263A8)->unknown18 = NULL; ((SceneMaterialState *)D_801263A8)->unknown1C = NULL; ((SceneMaterialState *)D_801263A8)->unknown20 = NULL; }
+// PORT: typed through SceneMaterialState (were N64 offsets 0x25 and 0x18..0x20; on the host 0x20 is primitiveColor)
+void func_8003D1F8(s32 arg0) {
+    if (func_8003CD58(((SceneMaterialState *)D_801263A8)->combineMode) == 0) {
+        Gfx *command = D_800D0510++;
+        command->words.w0 = 0xD7000000;
+        command->words.w1 = 0xFFFFFFFF;
+    }
+    ((SceneMaterialState *)D_801263A8)->unknown18 = NULL;
+    ((SceneMaterialState *)D_801263A8)->unknown1C = NULL;
+    ((SceneMaterialState *)D_801263A8)->unknown20 = NULL;
+}
 
 void GeoRender_BindTexture(SceneMaterialParameters *node) {
     SceneBoundTexture *texture;
@@ -215,7 +225,7 @@ void GeoRender_SubmitMaterial(s16 format, Mtx *matrix) {
             GeoRender_ApplyMaterialState();
             ((SceneMaterialState *)D_801263A8)->unknown00 = 1;
         }
-        if (D_801261B0.fogColor.rgba & 0xFF) {
+        if (D_801261B0.fogColor.a) { // PORT: the alpha byte by name (was .rgba & 0xFF)
             GeoRender_SetFogColor((&D_801261B0));
         } else {
             GeoRender_RestoreRenderMode((s32)(&D_801261B0));

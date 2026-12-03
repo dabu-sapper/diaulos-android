@@ -5,6 +5,7 @@
 #include "4CC20.h"
 #include "36300.h"
 #include "3280.h"
+#include "port_endian.h"
 
 
 // PORT: main_pool_pop_state is declared in main_pool.h
@@ -67,6 +68,21 @@ void *func_8004B7A4(s32 arg0) {
     return result;
 }
 
+// PORT: D_801270B0 holds the 0xFD0-byte species model table that func_8004B6E0 copies out of a ROM file, so it is
+// big-endian bytes; every read goes through Port_ReadBE16/32 (the decomp reads the words natively). Each species has a
+// 16-byte record:
+//   0x0 s16 model scale x100 (func_8004B888), 0x2 u8 (func_8004B8E4), 0x3 u8 (func_8004BA34),
+//   0x4 s32 (-1 when unused; func_8004B98C, func_8004B9E0), 0x8 s16 and 0xA s16 (func_8004B920),
+//   0xC u32 packed 10-bit x, y, z model offset (func_8004B7E0)
+// D_801270B2..D_801270BC are the record's fields in the first entry (linker aliases into the lifted block).
+static const u8 *Port_SpeciesModelRecord(s32 index) {
+    return &D_801270B0 + (index << 4);
+}
+
+extern Vec3f D_800948D0;
+extern Vec3f *Vec3f_FromVec3s(Vec3f *, Vec3s *);
+extern Vec3s *Vec3s_FromVec3f(Vec3s *, Vec3f *);
+extern s32 func_8004B754(s32 a);
 s32 func_8004B7E0(s32 arg0, Vec3f *arg1) {
     s32 result = 0;
     s32 value;
@@ -75,7 +91,7 @@ s32 func_8004B7E0(s32 arg0, Vec3f *arg1) {
     value = func_8004B754(arg0);
     *arg1 = D_800948D0;
     if (value >= 0) {
-        packed = ((unk_D_801270B0 *)&D_801270B0)[value].unk_0C;
+        packed = Port_ReadBE32(Port_SpeciesModelRecord(value) + 0xC); // PORT: big-endian (was a native read of D_801270BC)
         vec.x = (s16)(packed >> 16) >> 6;
         vec.y = (s16)(packed >> 6) >> 4;
         vec.z = (s16)(packed << 6) >> 6;
@@ -89,7 +105,7 @@ f32 func_8004B888(s32 arg0) {
     f32 result = 1.0f;
     s32 value = func_8004B754(arg0);
     if (value >= 0) {
-        result = (f32)((unk_D_801270B0 *)&D_801270B0)[value].unk_00 / 100;
+        result = (f32)(s16)Port_ReadBE16(Port_SpeciesModelRecord(value)) / 100; // PORT: big-endian
     }
     return result;
 }
@@ -109,10 +125,10 @@ s16 func_8004B920(s32 arg0, s32 arg1) {
     if (value >= 0) {
         switch (arg1) {
         case 0:
-            result = *(s16 *)((u8 *)D_801270B8 + (value * 16));
+            result = (s16)Port_ReadBE16(Port_SpeciesModelRecord(value) + 0x8); // PORT: big-endian (the decomp truncated the address)
             break;
         case 1:
-            result = *(s16 *)((u8 *)D_801270BA + (value * 16));
+            result = (s16)Port_ReadBE16(Port_SpeciesModelRecord(value) + 0xA); // PORT: big-endian (the decomp truncated the address)
             break;
         }
         }
@@ -123,7 +139,7 @@ s32 func_8004B98C(s32 arg0) {
     s32 result = 0;
     s32 value = func_8004B754(arg0);
     if (value >= 0) {
-        result = ((unk_D_801270B0 *)&D_801270B0)[value].unk_04;
+        result = (s32)Port_ReadBE32(Port_SpeciesModelRecord(value) + 0x4); // PORT: big-endian
         if (result != -1) {
             result = 2;
         } else {
@@ -142,7 +158,7 @@ Result_8004B9E0 func_8004B9E0(s32 arg0) {
 
     local.result.value = 0;
     if (index >= 0) {
-        local.result.value = ((unk_D_801270B0 *)&D_801270B0)[index].unk_04;
+        local.result.value = (s32)Port_ReadBE32(Port_SpeciesModelRecord(index) + 0x4); // PORT: big-endian
     }
     return local.result;
 }

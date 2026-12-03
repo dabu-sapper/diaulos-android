@@ -164,6 +164,12 @@ u32 Port_RelocateDataBlob(struct Fragment* f) {
             }
         }
     }
+    // The relocation table is the blob's bss: Memmap_RelocateFragment clears it on N64 once the words are relocated,
+    // but returns before that here (PORT_STATIC_FRAGMENTS). Model data points into it (Grimer's second scrolling
+    // sludge texture, fragment26_164400.c, is a cleared buffer there), so clear it as the game does.
+    if (f->sizeInRam > f->relocOffset) {
+        bzero((u8*)f + f->relocOffset, f->sizeInRam - f->relocOffset);
+    }
     return vbase;
 }
 
