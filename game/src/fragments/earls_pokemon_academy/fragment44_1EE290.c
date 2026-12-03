@@ -1098,6 +1098,9 @@ s32 func_8AF02208(s32 arg0, NodeA1FC *arg1) {
     archive = BinArchive_Open(D_47B920, D_47D310, 1, 1);
     for (i = 0; i != 14; i++) {
         D_8AF2BA90[i] = func_80004B4C(archive, i);
+        // PORT: every table of this archive is read as s16/u16 (species lists, move masks, flags, the
+        // lesson page counts at [10]); the archive brings them in as big-endian bytes, so swap them once here.
+        Port_SwapHalves(D_8AF2BA90[i], ((BinArchive *)archive)->files[i].size / 2);
     }
     func_80047588(0x1C, 0);
     func_8004C4B0(0x36);

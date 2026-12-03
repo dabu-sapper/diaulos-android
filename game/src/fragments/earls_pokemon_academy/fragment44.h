@@ -904,7 +904,7 @@ extern UiNode *D_8AF3A154;
 
 extern NodeA1FC *D_8AF2BDD8; // PORT: the context block 66DF0.c passes to func_8AF02208
 extern u32 D_8AF2BDC4;
-extern s16 *D_8AF2BA90[14]; // tables of archive D_47B920 (func_80004B4C); the decomp's D_8AF2BA94..D_8AF2BAC4 are its elements
+extern s16 *D_8AF2BA90[14]; // tables of archive D_47B920 (func_80004B4C), swapped to host order at load; the decomp's D_8AF2BA94..D_8AF2BAC4 are its elements
 // PORT: Academy globals with host types (were declared in variables.h with N64-width types)
 extern UiNode *D_8AF2E8C0, *D_8AF2E8C8; // the frame and the Pokémon picture of the library page
 extern UiNode *D_8AF2BF48;
