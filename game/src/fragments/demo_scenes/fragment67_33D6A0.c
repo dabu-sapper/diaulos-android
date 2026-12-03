@@ -1,4 +1,5 @@
 #include "global.h"
+u16 Port_ModelAnimEndFrame(const void *curve); // PORT: game/src/3EA20.c
 #include "controller.h"
 #include "fragment67.h"
 #include "3FBE0.h"
@@ -148,7 +149,7 @@ void func_8290102C(void) {
         return;
     }
     if (D_829188C8 == 0) {
-        frame = D_8291889C->model.unk_040.unk_04->unk_0A; // PORT: was *(u16 *)(*(u8 **)(record + 0x48) + 0xA)
+        frame = Port_ModelAnimEndFrame(D_8291889C->model.unk_040.unk_04); // PORT: the curve's end frame (raw BE data; was *(u16 *)(*(u8 **)(record + 0x48) + 0xA))
         ModelAnim_SetFrame((u8 *)&D_8291889C->model,
                            (s16)((D_82911C6A[D_82918858 * 0x14] / frame + 1) * frame - D_82911C6A[D_82918858 * 0x14]));
     }
