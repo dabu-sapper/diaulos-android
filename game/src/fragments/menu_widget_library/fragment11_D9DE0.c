@@ -528,6 +528,9 @@ void Fragment11_DrawTexturedPanelBorder(s32 arg0, s32 arg1, s32 arg2, s32 arg3, 
 }
 /* mkdraft:Fragment11_DrawTexturedPanelBorder end */
 
+// Fills (arg1, arg2, arg3, arg4) with the gradient texture D_8160BD5C shaded from the RGB bytes arg5 (env) to
+// arg6 (prim). arg0 != 0 runs the gradient down the rectangle with a flipped texture rectangle (the scroll bar track);
+// otherwise across it.
 void func_81604024(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s32 *arg6)
 {
   Gfx *gfx;
@@ -615,6 +618,7 @@ void func_81604A44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 /* mkdraft:func_81604A44 end */
 
 extern void func_81604A44(s32, s32, s32, s32, s32);
+// The scroll bar track: a thin frame and a vertical gradient fill.
 void func_816054D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_81604A44(arg0, arg1, arg2, arg3, 1);
 }
@@ -1082,6 +1086,7 @@ extern void func_8004D1FC(void *);
 extern void func_81607408(void);
 
 
+// A list scroll bar at (arg0, arg1, arg2, arg3): the track, then the two-piece thumb at fraction arg4 (0 top, 1 bottom).
 void func_81607440(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     Gfx *gfx;
     Gfx *gfx2;
