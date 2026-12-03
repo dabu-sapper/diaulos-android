@@ -2686,7 +2686,7 @@ extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as 
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
 extern Gfx *func_87F08E3C(void *, s32);
-extern Func80041FA0State func_87F0AD50(s32, s32, s32);
+extern Func80041FA0State func_87F0AD50(void *, s32, s32);
 extern void *func_8004DFEC(s32, s32, Func80041FA0State);
 extern Func80041FA0State D_8610A1E4;
 // PORT: func_80041FA0 is declared in port_types.h
@@ -2731,7 +2731,7 @@ void func_86107A20(void) {
         func_8004DDF4(0x35);
         pool = MainPool_AllocState(main_pool_get_available(), 0);
         *(s32 *)((u8 *)D_8610AD20 + i * 4 + 0x6CC) =
-            func_8004DFEC((s32)pool, 0x35, func_87F0AD50(*(s32 *)((u8 *)D_8610AD20), 0, i));
+            func_8004DFEC((s32)pool, 0x35, func_87F0AD50(*(u8 **)((u8 *)(uintptr_t)D_8610AD20), 0, i));
         MainPool_FinalizeAllocation(pool);
     }
     ModelRenderer_InitDisplayRoots();

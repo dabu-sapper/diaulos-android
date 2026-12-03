@@ -1,4 +1,5 @@
 #include "global.h"
+#include "72C30.h" // PORT: MinigameSession
 #include "color_adjustment.h"
 #include "fragment64.h"
 #include "641E0.h"
@@ -7,11 +8,12 @@
 #include "3A00.h"
 
 
-s32 func_87F0AB60(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result;
+// The mon port arg2 plays mini-game arg1 with (MinigameSession.mons). PORT: typed (read the N64 pointer table).
+u8 *func_87F0AB60(void *arg0, s32 arg1, s32 arg2) {
+    u8 *result = NULL; // PORT: initialised (see below)
 
     if (arg1 >= 0 && arg1 < 12) {
-        result = *(s32 *)((u8 *)arg0 + arg2 * 1728 + arg1 * 4);
+        result = MG_SESSION_MON(arg0, arg2, arg1);
     }
     //!bug The original returns an uninitialized result for indices outside 0..11.
     return result;
@@ -74,15 +76,15 @@ void func_87F0ACDC(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     *(ColorAdjustment *)arg0 = func_87F0ABA4(entry, arg3); // PORT: entry passed as a pointer (was (s32))
 }
 
-s32 func_87F0AB60(s32, s32, s32);
+u8 *func_87F0AB60(void *, s32, s32);
 ColorAdjustment func_87F0ABA4(u8 *arg0, s32 mode);
 
-ColorAdjustment func_87F0AD50(s32 arg0, s32 arg1, s32 arg2) {
+ColorAdjustment func_87F0AD50(void *arg0, s32 arg1, s32 arg2) { // PORT: arg0 is the session (was s32)
     return func_87F0ABA4(func_87F0AB60(arg0, arg1, arg2), arg2);
 }
 
-s32 func_87F0AD98(func_87F0AD98Row *arg0, s32 arg1, s32 arg2) {
-    u8 *entry = arg0[arg2].entries[arg1];
+s32 func_87F0AD98(void *arg0, s32 arg1, s32 arg2) { // PORT: the session (the Row view read the N64 pointer table)
+    u8 *entry = MG_SESSION_MON(arg0, arg2, arg1);
     entry += 4;
     return func_8006456C(*(u16 *)(entry + 0x16));
 }

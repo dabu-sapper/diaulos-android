@@ -684,13 +684,8 @@ extern s32 D_80128C60;
 extern Mtx D_80129038;
 extern f32 D_80129080[4][4];
 extern f32 D_80129120[4][4];
-extern u8 D_801291E0;
-extern s8 D_8012B363;
-extern s32 D_8012B364;
-extern u8 D_8012B386;
-extern u8 D_8012B39E;
-extern u8 D_8012B3B6;
-extern u8 D_8012B3CE;
+extern struct unk_D_801291E0 D_801291E0; // PORT: the mini-game session, C-owned in 72C30.c (72C30.h); D_8012B363,
+                                         // D_8012B364, D_8012B368 and D_8012B386.. are its fields
 extern u8 D_8012B3F6;
 extern s32 D_8012B3F8;
 extern s8 D_8012B410;
@@ -4020,7 +4015,7 @@ extern s32 D_87F119F4;
 extern s32 D_87F119F8;
 extern u8 D_87F11A00[];
 extern u8 D_87F13BD8[];
-extern u8* D_87F15B88;
+extern struct MinigameInstructions *D_87F15B88; // PORT: the instructions screen being drawn (was u8 *)
 extern u8* D_87F15B90;
 extern u8 D_87F15B98[];
 extern u8 D_88005FA4[];

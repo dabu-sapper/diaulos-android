@@ -1,4 +1,5 @@
 #include "global.h"
+#include "72C30.h" // PORT: MinigameSession (MG_SESSION_MON)
 #include "geo.h" // PORT: the render globals
 #include "controller.h"
 #include "fragment54.h"
@@ -1289,7 +1290,7 @@ void func_86602828(void) {
     D_86607408 = WidgetTree_RunMessagePanelSilent(pool, 0xBE);
     MainPool_FinalizeAllocation(pool);
     for (i = 0; i < 4; i++) {
-        *(s32 *)(D_8660A990 + i * 0x58 + 0x50) = *(u8 *)(*(s32 *)((u8 *)D_86607230 + i * 0x6C0 + 0x14) + 4);
+        *(s32 *)(D_8660A990 + i * 0x58 + 0x50) = *(u8 *)(MG_SESSION_MON(D_86607230, i, 5) + 4);
         if (*(s32 *)(D_8660A990 + i * 0x58 + 0x50) == 0x19) {
             *(s32 *)(D_8660A990 + i * 0x58 + 0x50) = 0xC9;
         } else {

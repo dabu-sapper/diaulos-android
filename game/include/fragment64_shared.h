@@ -232,6 +232,22 @@ typedef struct MinigameInput {
     /* 0x4 */ u8 *session;  // byte 0x2182: the ports players hold
     /* 0x8 */ s8 port;      // the port that pressed, -1 none (func_87F0E650)
 } MinigameInput;
+/* PORT: the instructions screen shown before each mini-game (func_87F06EAC, fragment64_3290A0: the title, the four
+ * player rows with their 1P-4P / COM badge, name and colour, the rules text and the controls), as a host struct. The
+ * mini-games embed it in their state. 0x38 bytes on the N64. */
+typedef struct MinigameInstructions {
+    /* 0x00 */ void *archive;            // func_8004DC6C(game): the screen's UI script
+    /* 0x04 */ struct UiNode *tree;      // func_8004EB58: its node tree (nodes looked up by id, e.g. 'PM1C')
+    /* 0x08 */ u32 status;               // func_8004DCFC; bits 0-1 set once built
+    /* 0x0C */ void *geo;                // D_87F10D00: the 3D scene behind the panel
+    /* 0x10 */ u8 humanPorts;            // session byte 0x2182: bit i draws badge 1P+i, else COM (texture 0x1AB)
+    /* 0x14 */ const char *names[4];     // each row's mon name: its Game Boy nickname (record + 0x38), or a name from
+                                         // text file 0x44 ("PICHUP", "PICHUR".. in ares for COM rows)
+    /* 0x24 */ s8 fromGameBoy[4];        // the row's mon came from a Game Boy party (draws texture 0x1AC over it)
+    /* 0x28 */ u32 frames;
+    /* 0x2C */ MinigameInput input;
+} MinigameInstructions;
+
 void func_87F0E390(MinigameInput *arg0, u8 *arg1);
 u16 func_87F0E39C(MinigameInput *arg0, s32 arg1, s32 arg2);
 s32 func_87F0E420(MinigameInput *arg0, s32 arg1, s32 arg2);

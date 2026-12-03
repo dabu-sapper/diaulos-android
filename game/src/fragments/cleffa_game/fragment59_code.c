@@ -1,4 +1,5 @@
 #include "global.h"
+#include "72C30.h" // PORT: MinigameSession (MG_SESSION_MON)
 #include "fragment64_shared.h"
 #include "controller.h" // PORT: D_800CE060 (was a local u8[])
 #include "geo.h" // PORT: the render globals
@@ -308,7 +309,7 @@ extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 func_87F0AD98(void *, s32, s32); // PORT: void * where the definition takes a pointer
 extern void func_8004DDF4(s32);
-extern ColorAdjustment func_87F0AD50(s32, s32, s32);
+extern ColorAdjustment func_87F0AD50(void *, s32, s32);
 extern void *func_8004DFEC(s32, s32, ColorAdjustment);
 extern s32 PokeIcon_InitResourceArchives();
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
@@ -409,36 +410,36 @@ void func_8690073C(void) {
 
     for (i = 0; i < 4; i++) {
         ColorAdjustment tmp;
-        type = *(u8 *)(*(s32 *)(*(s32 *)(D_8691AD58 + 0xC) + i * 0x6C0 + 0x1C) + 4);
+        type = *(u8 *)(MG_SESSION_MON(*(void **)(D_8691AD58 + 0xC), i, 7) + 4);
         if (type == 0xAD) {
             D_8691A438[i] = 1;
             s3 = &D_86919030[i];
-            if (func_87F0AD98(*(s32 *)(D_8691AD58 + 0xC), 7, i) != 0) {
+            if (func_87F0AD98(*(void **)(D_8691AD58 + 0xC), 7, i) != 0) {
                 func_8004DDF4(0xBA);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
-                tmp = func_87F0AD50(*(s32 *)(D_8691AD58 + 0xC), 7, i);
+                tmp = func_87F0AD50(*(void **)(D_8691AD58 + 0xC), 7, i);
                 *s3 = (s32)func_8004DFEC(pool, 0xBA, tmp);
                 MainPool_FinalizeAllocation(pool);
             } else {
                 func_8004DDF4(0x72);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
-                tmp = func_87F0AD50(*(s32 *)(D_8691AD58 + 0xC), 7, i);
+                tmp = func_87F0AD50(*(void **)(D_8691AD58 + 0xC), 7, i);
                 *s3 = (s32)func_8004DFEC(pool, 0x72, tmp);
                 MainPool_FinalizeAllocation(pool);
             }
         } else if (type == 0xAE) {
             D_8691A438[i] = 0;
             s3 = &D_86919030[i];
-            if (func_87F0AD98(*(s32 *)(D_8691AD58 + 0xC), 7, i) != 0) {
+            if (func_87F0AD98(*(void **)(D_8691AD58 + 0xC), 7, i) != 0) {
                 func_8004DDF4(0xCD);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
-                tmp = func_87F0AD50(*(s32 *)(D_8691AD58 + 0xC), 7, i);
+                tmp = func_87F0AD50(*(void **)(D_8691AD58 + 0xC), 7, i);
                 *s3 = (s32)func_8004DFEC(pool, 0xCD, tmp);
                 MainPool_FinalizeAllocation(pool);
             } else {
                 func_8004DDF4(0x77);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
-                tmp = func_87F0AD50(*(s32 *)(D_8691AD58 + 0xC), 7, i);
+                tmp = func_87F0AD50(*(void **)(D_8691AD58 + 0xC), 7, i);
                 *s3 = (s32)func_8004DFEC(pool, 0x77, tmp);
                 MainPool_FinalizeAllocation(pool);
             }

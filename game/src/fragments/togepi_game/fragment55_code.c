@@ -1,4 +1,5 @@
 #include "global.h"
+#include "72C30.h" // PORT: MinigameSession (MG_SESSION_MON)
 #include "geo.h"
 extern S1_GraphNode D_87F15B70[1]; // PORT: a graph container node (fragment64_shared.h), host-sized
 #include "geo.h" // PORT: the render globals
@@ -2444,7 +2445,7 @@ extern void *func_8004DDF4(s32);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern ColorAdjustment func_87F0AD50(s32, s32, s32);
+extern ColorAdjustment func_87F0AD50(void *, s32, s32);
 extern void *func_8004DFEC(s32, s32, ColorAdjustment); // PORT: void * where the definition takes a pointer
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_87F024CC(void);
@@ -2577,7 +2578,7 @@ M2C_UNK func_86706E34() {
     D_8670BB74 = 0x10 - *(u8 *)((u8 *)D_8670FEB0 + 0x2182);
     MainPool_FinalizeAllocation(pool);
     for (i = 0; i < 4; i++) {
-        *(s32 *)((u8 *)&D_86728408[i] + 0x98) = *(u8 *)(*(u8 **)((u8 *)D_8670FEB0 + i * 0x6C0 + 0x20) + 4);
+        *(s32 *)((u8 *)&D_86728408[i] + 0x98) = *(u8 *)(MG_SESSION_MON(D_8670FEB0, i, 8) + 4);
         if (*(s32 *)((u8 *)&D_86728408[i] + 0x98) == 0xAF) {
             *(s32 *)((u8 *)&D_86728408[i] + 0x98) = 0x6D;
         } else {
@@ -2585,7 +2586,7 @@ M2C_UNK func_86706E34() {
         }
         func_8004DDF4(*(s32 *)((u8 *)&D_86728408[i] + 0x98));
         pool = MainPool_AllocState(main_pool_get_available(), 0);
-        tint = func_87F0AD50((s32)D_8670FEB0, 8, i);
+        tint = func_87F0AD50(D_8670FEB0, 8, i);
         D_8670FEC8[i] = func_8004DFEC(pool, *(s32 *)((u8 *)&D_86728408[i] + 0x98), tint);
         MainPool_FinalizeAllocation(pool);
     }
