@@ -3,6 +3,11 @@
 
 #include "global.h"
 #include "geo.h"
+#include "44300.h" // PORT: PokeIconList44300
+#include "4EE50.h" // PORT: UiNode
+#include "72C30.h" // PORT: MinigameSession
+#include "fragment64_shared.h" // PORT: MinigameInstructions
+#include "fragments/minigame_shared_library/fragment64.h" // PORT: FadeTimer, Fragment64PanelState
 
 
 typedef struct unk_D_8691A448_entry {
@@ -100,6 +105,16 @@ typedef struct { s32 unk_00[4][6][7]; } unk_D_8690ECD8_type;
 typedef struct { s32 unk_00[7]; } unk_D_8690EF78_type;
 
 
+/* PORT: Copycat Cleffa's game state (D_8691AD60, 0x20 bytes on the N64; D_8691AD58 points at it). */
+typedef struct CleffaGame {
+    /* 0x00 */ s32 state;           // 0..2 instructions, 4 playing, ... 0xB/0xC wind-down; func_86901AA8's switch
+    /* 0x04 */ s32 nextState;       // the state to go to after state 0xB
+    /* 0x08 */ void *geo;           // process_geo_layout(D_8690EBC0): the stage's graph, drawn by Geo_RenderRootNode
+    /* 0x0C */ MinigameSession *session;
+    /* 0x10 */ s32 result;          // returned by the fragment entry
+    /* 0x14 */ FadeTimer fade;      // func_87F0C650.. (3 words on the N64)
+} CleffaGame; // size = 0x20 on the N64
+
 /* Function prototypes */
 s32 GeoCallback_InitCamera(s32 arg0, void *arg1);
 s32 func_869000D0(s32 arg0, SceneDirectionalLight *arg1);
@@ -113,7 +128,7 @@ void func_86901414(void);
 void func_86901640(void);
 void func_86901AA8(void);
 void func_869020CC(void);
-s32 func_86902134(s32 arg0, s32 arg1);
+s32 func_86902134(s32 arg0, MinigameSession *arg1);
 void func_8690241C(void);
 void func_86902640(void);
 s32 func_86904D48(void);
@@ -158,6 +173,24 @@ extern s32 D_8690E120;
 extern u8 D_8691A2A0[];
 extern s32 D_8691A424;
 extern s32 D_8691AB68[4];
-extern u8 *D_8691AD58;
+extern CleffaGame *D_8691AD58;
+
+/* PORT: pointers that were declared s32 / u8 (variables.h): host-wide now. */
+extern PokeIconList44300 *D_8690F9E0;     // the Pokémon icon list func_800437B4 builds (func_8004418C/func_80043A0C fill it)
+extern u8 *D_8690F9E4;                    // func_8004BA70(1)
+extern MinigameInstructions D_8690F9E8;   // N64: 0x38 bytes at 0x8690F9E8
+extern Fragment64PanelState D_8690FA20;   // N64: starts at 0x8690FA20
+extern UiNode *D_8690FAB0[4];             // func_8004EB58 of the scripts D_8690FAD0 (D_8690FAB0, +4, D_8690FAB8, D_8690FABC)
+extern UiNode *D_8690FAC0[4];             // func_8004EB58 of the scripts D_8690FAE0 (D_8690FAC0, D_8690FAC4, D_8690FAC8, D_8690FACC)
+extern void *D_8690FAD0[4];               // func_8004DC6C(130, 131, 125, 133)
+extern void *D_8690FAE0[4];               // func_8004DC6C(126, 129, 127, 128)
+extern void *D_8690FC94;                  // WidgetTree_RunMessagePanelSilent(pool, 0x75)
+extern void *D_8690FE3C;                  // ... 0x74
+extern void *D_8690FFE4;                  // ... 0x76
+extern void *D_86911290;                  // process_geo_layout(pool, D_8690E124)
+extern void *D_8691143C;                  // process_geo_layout(pool, D_8690E19C)
+extern void *D_86919020;                  // process_geo_layout(pool, D_8690E1D0)
+extern void *D_86919030[4];               // func_8004DFEC models, one per player
+extern void *D_86919CF0[4];               // WidgetTree_RunMessagePanelSilent(pool, 0x50, 0x64, 0x65, 0x66)
 
 #endif // _FRAGMENT59_H_

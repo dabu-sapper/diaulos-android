@@ -33,8 +33,8 @@ unk_D_8691A448 D_8691A7D8; // backup copy of D_8691A448
 s32 D_8691AB68[4];
 unk_D_8691AB78 D_8691AB78[40];
 #define D_8691AB80 ((u8 *)D_8691AB78 + 8)
-u8 *D_8691AD58;
-u8 D_8691AD60[0x20];
+CleffaGame *D_8691AD58;
+CleffaGame D_8691AD60;
 s32 D_8691AD80[4];
 s32 D_8691AD90;
 s32 D_8691AD94;
@@ -161,7 +161,7 @@ void func_869001AC(void) {
         i++;
         D_8691AB68[i - 1] = 0;
     } while ((s32 *)D_8691AB78 != &D_8691AB68[i]);
-    switch ((*(s8 *)((*(u8 **)(D_8691AD58 + 0xC)) + 0x2181))) {
+    switch ((D_8691AD58->session->unk_2181)) {
         case 0:
             *(s32 *)(D_8691A2A0 + 0x78) = 0;
             break;
@@ -175,8 +175,8 @@ void func_869001AC(void) {
             *(s32 *)(D_8691A2A0 + 0x78) = 3;
             break;
     }
-    if (((*(u8 **)(D_8691AD58 + 0xC))[0x2182] & 1) && ((*(u8 **)(D_8691AD58 + 0xC))[0x2182] & 2) &&
-        ((*(u8 **)(D_8691AD58 + 0xC))[0x2182] & 4) && ((*(u8 **)(D_8691AD58 + 0xC))[0x2182] & 8)) {
+    if (((D_8691AD58->session->unk_2182) & 1) && ((D_8691AD58->session->unk_2182) & 2) &&
+        ((D_8691AD58->session->unk_2182) & 4) && ((D_8691AD58->session->unk_2182) & 8)) {
         *(s32 *)(D_8691A2A0 + 0x7C) = 1;
         *(s32 *)(D_8691A2A0 + 0x78) = 1;
     } else {
@@ -186,7 +186,6 @@ void func_869001AC(void) {
 }
 /* mkdraft:func_869001AC end */
 
-extern s32 func_87F08208(void *);
 extern void ModelAnim_SetAnimation(void *, s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void StageContext_SetClearColor(s32);
@@ -211,7 +210,7 @@ void func_869003C8(void) {
         } while (var_s0 != &D_869195E0);
         StageContext_SetClearColor(0xFFFF);
         StageFade_StartFromTransparent(0x14);
-        *(s32 *)D_8691AD58 = 2;
+        D_8691AD58->state = 2;
         func_800225C4(0x28);
         Audio_PlayDefaultSound(0xCF0B);
         D_8690E11C = 0;
@@ -283,7 +282,7 @@ s32 func_86900698(s32 arg0, u8 *arg1) {
 
     idx = *(s32 *)(arg1 + 0x14);
     if (D_80094904 != D_8691ADB0[idx]) {
-        if (arg0 != 0 && arg0 == 2 && *(s32 *)D_8691AD58 != 6) {
+        if (arg0 != 0 && arg0 == 2 && D_8691AD58->state != 6) {
             rec = D_86919D00 + idx * 0x168;
             *(f32 *)(arg1 + 0x24) = *(f32 *)(rec + 0xDC);
             *(f32 *)(arg1 + 0x28) = *(f32 *)(rec + 0xE0);
@@ -299,8 +298,6 @@ s32 func_86900698(s32 arg0, u8 *arg1) {
 #include "3FBE0.h"
 #include "44E70.h"
 extern s32 func_80001FF0(void);
-extern void func_87F0C650(u8 *);
-extern void func_87F0C694(u8 *, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
@@ -338,11 +335,9 @@ extern void func_8690CF8C(s32);
 extern void func_81900154(void);
 extern void func_81900020(s32);
 // PORT: func_8003F03C is declared in port_types.h
-extern void func_87F06430(u8 *, s32);
 extern void ModelAnim_SetAnimation(void *, s32);
 extern int guRandom(void);
 extern void ModelAnim_SetFrame(u8 *, s16);
-extern void func_87F029B8(u8 *, s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void fragment64_main(s32);
 extern void func_87F00688(void);
@@ -384,17 +379,17 @@ void func_8690073C(void) {
     } else {
         D_8690F998 = 0;
     }
-    func_87F0C650(D_8691AD58 + 0x14);
-    if (*(u8 *)(*(s32 *)(D_8691AD58 + 0xC) + 0x2180) == 4) {
-        func_87F0C694(D_8691AD58 + 0x14, 0x14);
+    func_87F0C650(&D_8691AD58->fade);
+    if (D_8691AD58->session->unk_2180 == 4) {
+        func_87F0C694(&D_8691AD58->fade, 0x14);
     }
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    *(s32 *)(D_8691AD58 + 8) = process_geo_layout(pool, D_8690EBC0);
+    D_8691AD58->geo = process_geo_layout(pool, D_8690EBC0);
     for (i = 0; i < 4; i++) {
-        (&D_8690FAB0)[i] = func_8004EB58(pool, D_8690FAD0[i]);
+        D_8690FAB0[i] = func_8004EB58(pool, D_8690FAD0[i]);
     }
     for (i = 0; i < 4; i++) {
-        (&D_8690FAC0)[i] = func_8004EB58(pool, D_8690FAE0[i]);
+        D_8690FAC0[i] = func_8004EB58(pool, D_8690FAE0[i]);
     }
     D_8690FC94 = WidgetTree_RunMessagePanelSilent(pool, 0x75);
     D_8690FE3C = WidgetTree_RunMessagePanelSilent(pool, 0x74);
@@ -410,36 +405,36 @@ void func_8690073C(void) {
 
     for (i = 0; i < 4; i++) {
         ColorAdjustment tmp;
-        type = *(u8 *)(MG_SESSION_MON(*(void **)(D_8691AD58 + 0xC), i, 7) + 4);
+        type = *(u8 *)(MG_SESSION_MON(D_8691AD58->session, i, 7) + 4);
         if (type == 0xAD) {
             D_8691A438[i] = 1;
             s3 = &D_86919030[i];
-            if (func_87F0AD98(*(void **)(D_8691AD58 + 0xC), 7, i) != 0) {
+            if (func_87F0AD98(D_8691AD58->session, 7, i) != 0) {
                 func_8004DDF4(0xBA);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
-                tmp = func_87F0AD50(*(void **)(D_8691AD58 + 0xC), 7, i);
+                tmp = func_87F0AD50(D_8691AD58->session, 7, i);
                 *s3 = (s32)func_8004DFEC(pool, 0xBA, tmp);
                 MainPool_FinalizeAllocation(pool);
             } else {
                 func_8004DDF4(0x72);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
-                tmp = func_87F0AD50(*(void **)(D_8691AD58 + 0xC), 7, i);
+                tmp = func_87F0AD50(D_8691AD58->session, 7, i);
                 *s3 = (s32)func_8004DFEC(pool, 0x72, tmp);
                 MainPool_FinalizeAllocation(pool);
             }
         } else if (type == 0xAE) {
             D_8691A438[i] = 0;
             s3 = &D_86919030[i];
-            if (func_87F0AD98(*(void **)(D_8691AD58 + 0xC), 7, i) != 0) {
+            if (func_87F0AD98(D_8691AD58->session, 7, i) != 0) {
                 func_8004DDF4(0xCD);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
-                tmp = func_87F0AD50(*(void **)(D_8691AD58 + 0xC), 7, i);
+                tmp = func_87F0AD50(D_8691AD58->session, 7, i);
                 *s3 = (s32)func_8004DFEC(pool, 0xCD, tmp);
                 MainPool_FinalizeAllocation(pool);
             } else {
                 func_8004DDF4(0x77);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
-                tmp = func_87F0AD50(*(void **)(D_8691AD58 + 0xC), 7, i);
+                tmp = func_87F0AD50(D_8691AD58->session, 7, i);
                 *s3 = (s32)func_8004DFEC(pool, 0x77, tmp);
                 MainPool_FinalizeAllocation(pool);
             }
@@ -451,8 +446,8 @@ void func_8690073C(void) {
     D_8690F9E4 = func_8004BA70(1);
     ModelRenderer_InitDisplayRoots();
     func_87F024CC();
-    func_87F01870(*(s32 *)(D_8691AD58 + 0xC));
-    func_87F01F34(*(void **)(D_8691AD58 + 0xC));
+    func_87F01870(D_8691AD58->session);
+    func_87F01F34(D_8691AD58->session);
     func_87F00030();
     GeoNode_CreateContainer(0, D_8690F938);
     GeoNode_CreateContainer(0, D_8690F950);
@@ -567,9 +562,9 @@ void func_8690073C(void) {
         *(f32 *)(&D_869195E0 + i * 0x168 + 0x34) = 0.075f;
         *(f32 *)(&D_869195E0 + i * 0x168 + 0x38) = 0.075f;
     }
-    func_87F029B8(&D_8690F9A0, *(u8 *)(*(s32 *)(D_8691AD58 + 0xC) + 0x2182));
-    func_87F029B8(&D_8690F9C0, *(u8 *)(*(s32 *)(D_8691AD58 + 0xC) + 0x2182));
-    func_87F0D48C(D_8690FA88, *(s32 *)(D_8691AD58 + 0xC), D_87F119C0);
+    func_87F029B8(&D_8690F9A0, D_8691AD58->session->unk_2182);
+    func_87F029B8(&D_8690F9C0, D_8691AD58->session->unk_2182);
+    func_87F0D48C(D_8690FA88, D_8691AD58->session, D_87F119C0);
 
     for (i = 0; i < 4; i++) {
         fa = D_8690E0B0 + i * 3;
@@ -607,7 +602,7 @@ void func_8690073C(void) {
     }
     func_869001AC();
 
-    if (*(u8 *)(*(s32 *)(D_8691AD58 + 0xC) + 0x2180) == 4) {
+    if (D_8691AD58->session->unk_2180 == 4) {
         for (i = 0; i < 4; i++) {
             func_8003F1DC(&D_86919040 + i * 0x168);
             func_8003F114(&D_869195E0 + i * 0x168, 0, -1, D_86919030[i]);
@@ -616,10 +611,10 @@ void func_8690073C(void) {
             ModelAnim_SetEventTrack(&D_869195E0 + i * 0x168, 0);
         }
         StageFade_StartFromOpaque(0x14);
-        *(s32 *)D_8691AD58 = 4;
+        D_8691AD58->state = 4;
         fragment64_main(0x19);
         func_87F00688();
-        *(s32 *)D_8691AD58 = 4;
+        D_8691AD58->state = 4;
         func_87F00688();
         func_800225C4(0x28);
     }
@@ -631,28 +626,24 @@ extern Gfx *D_800D0510;
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(Gfx **, u16);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
-extern s32 func_87F00930(void);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void Geo_RenderRootNode(u8 *);
-extern void func_87F07FE8(u8 *);
 extern void func_87F022F0(void);
-extern void func_87F0A5BC(u8 *);
 extern void func_81900214(s32);
 extern void func_87F01D44(void);
-extern void func_87F0C88C(u8 *);
 extern void func_80008648(void);
 void func_86901414(void) {
     func_80043E70(D_8690F9E0, 1);
     BgStage_DrawFrame();
-    if (*(s32 *)D_8691AD58 == 8 || *(s32 *)D_8691AD58 == 9 || *(s32 *)D_8691AD58 == 10) {
+    if (D_8691AD58->state == 8 || D_8691AD58->state == 9 || D_8691AD58->state == 10) {
         GfxImage_FillCurrent(&D_800D0510, 1);
     }
     GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 0x140, 0xF0);
     if (func_87F00930() == 0) {
         GeoRender_AdvanceFrameCounter();
     }
-    Geo_RenderRootNode(*(u8 **)(D_8691AD58 + 8));
-    switch (*(u32 *)D_8691AD58) {
+    Geo_RenderRootNode(D_8691AD58->geo);
+    switch (D_8691AD58->state) {
     case 0:
     case 1:
     case 2:
@@ -693,16 +684,16 @@ void func_86901414(void) {
     if (func_87F00930() == 1) {
         func_87F01D44();
     }
-    func_87F0C88C(D_8691AD58 + 0x14);
+    func_87F0C88C(&D_8691AD58->fade);
     func_80008648();
 }
 
 extern void StageContext_SetClearColor(s32);
 extern s32 StageFade_StartFromTransparent(s32);
 void func_869015F0(s32 arg0) {
-    *(s32 *)(D_8691AD58 + 0x10) = arg0;
-    *(s32 *)D_8691AD58 = 0xB;
-    *(s32 *)(D_8691AD58 + 4) = 0xC;
+    D_8691AD58->result = arg0;
+    D_8691AD58->state = 0xB;
+    D_8691AD58->nextState = 0xC;
     StageContext_SetClearColor((u16)0xFFFF);
     StageFade_StartFromTransparent(0xA);
 }
@@ -814,21 +805,17 @@ void func_86901640(void) {
         }
         if (A2A0(0x4C)++ >= 60) {
             A2A0(0x4C) = 0;
-            *(s32 *)D_8691AD58 = 7;
+            D_8691AD58->state = 7;
         }
     }
 }
 
 
 // PORT: func_87F0277C is declared in port_types.h
-extern void func_87F006BC(void);
-extern s32 func_87F006AC(void);
 extern s32 func_87F01A40(void);
 extern s32 func_87F02104(void);
 extern void func_80021ED8(s32);
 extern s32 StageContext_GetFadeMode(void);
-extern s32 Fragment64_UpdateBounceAndConfirm(u8 *);
-extern s32 func_87F0C6F4(u8 *);
 #define SA ((SA_t *)D_8691A2A0)
 void func_86901AA8(void) {
     s32 i;
@@ -840,13 +827,13 @@ void func_86901AA8(void) {
     if (func_87F00930() == 0) {
         func_87F006BC();
     }
-    if (*(s32 *)D_8691AD58 == 4 && SA->f48 == 0 && SA->f18C != 0) {
+    if (D_8691AD58->state == 4 && SA->f48 == 0 && SA->f18C != 0) {
         if (SA->f188++ == 0x7D) {
             func_80021ED8(0x1E);
             SA->f190 = 1;
         }
     }
-    switch (*(s32 *)D_8691AD58) {
+    switch (D_8691AD58->state) {
     case 3:
     case 4:
     case 6:
@@ -863,14 +850,14 @@ void func_86901AA8(void) {
     default:
         break;
     }
-    switch (*(s32 *)D_8691AD58) {
+    switch (D_8691AD58->state) {
     case 0:
         m = &D_869195E0; do {
             func_8003F1DC(m);
             m += 0x168;
         } while (m != D_86919B80);
         if (StageContext_GetFadeMode() == 0) {
-            *(s32 *)D_8691AD58 = 1;
+            D_8691AD58->state = 1;
         }
         break;
     case 1:
@@ -898,7 +885,7 @@ void func_86901AA8(void) {
         case 0:
         case 2:
             if (func_87F006AC() == 2) {
-                *(s32 *)D_8691AD58 = 4;
+                D_8691AD58->state = 4;
             }
             break;
         case 3:
@@ -969,10 +956,10 @@ void func_86901AA8(void) {
     case 9:
         func_86909FAC();
         if (Fragment64_UpdateBounceAndConfirm(D_8690FA20) != 0) {
-            if (*(u8 *)(*(u8 **)(D_8691AD58 + 0xC) + 0x2180) == 1) {
+            if (D_8691AD58->session->unk_2180 == 1) {
                 func_869015F0(2);
             } else {
-                *(s32 *)D_8691AD58 = 0xA;
+                D_8691AD58->state = 0xA;
             }
         }
         break;
@@ -982,8 +969,8 @@ void func_86901AA8(void) {
         switch (func_87F02104()) {
         case 1:
             StageContext_SetClearColor(0);
-            *(s32 *)D_8691AD58 = 0xB;
-            *(s32 *)(D_8691AD58 + 4) = 0;
+            D_8691AD58->state = 0xB;
+            D_8691AD58->nextState = 0;
             StageFade_StartFromTransparent(0xA);
             p = D_86919030;
             i = 0;
@@ -1005,8 +992,8 @@ void func_86901AA8(void) {
         break;
     case 11:
         if (StageContext_GetFadeMode() == 1) {
-            *(s32 *)D_8691AD58 = *(s32 *)(D_8691AD58 + 4);
-            if (*(s32 *)D_8691AD58 == 0) {
+            D_8691AD58->state = D_8691AD58->nextState;
+            if (D_8691AD58->state == 0) {
                 func_869001AC();
                 StageFade_StartFromOpaque(0xA);
             }
@@ -1014,9 +1001,9 @@ void func_86901AA8(void) {
         break;
     }
     func_87F0D5B8(&D_8690FA88);
-    if (func_87F0C6F4(D_8691AD58 + 0x14) != 0) {
-        *(s32 *)(D_8691AD58 + 0x10) = 3;
-        *(s32 *)D_8691AD58 = 0xC;
+    if (func_87F0C6F4(&D_8691AD58->fade) != 0) {
+        D_8691AD58->result = 3;
+        D_8691AD58->state = 0xC;
     }
 }
 
@@ -1030,11 +1017,10 @@ void func_869020CC(void) {
         func_80064D28();
         func_86901AA8();
         func_86901414();
-    } while (*(s32 *)D_8691AD58 != 0xC);
+    } while (D_8691AD58->state != 0xC);
 }
 
 /* mkdraft:func_86902134 begin */
-extern u8 D_8691AD60[];
 // PORT: D_800CE100 is declared in a header
 extern s32 D_1000000;
 extern u8 D_446E30[];
@@ -1046,8 +1032,6 @@ extern void func_80027EE0(s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
-extern void func_87F06EAC(s32, void *, void *);
-extern void func_87F09EBC(void *, void *);
 extern void func_8004DDF4(s32);
 extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/src/4CC20.c
@@ -1059,13 +1043,12 @@ extern void func_80006158(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 extern void Gfx_FreeDisplayListBuffers(void);
-extern void func_87F0F480(void *);
 
 // main_pool_push_state is declared with its definition's s32 return type; a void
 // prototype in this translation unit puts the D_8691AD58 address in $2 instead of $3.
 
 
-s32 func_86902134(s32 arg0, s32 arg1) {
+s32 func_86902134(s32 arg0, MinigameSession *arg1) {
     void *stage; // PORT: a pointer (was 32-bit)
     s32 pad; // FAKE: unused stack slot; the frame layout shifts without it (score 78).
     s32 flags;
@@ -1073,16 +1056,16 @@ s32 func_86902134(s32 arg0, s32 arg1) {
     s32 temp_v0;
 
     main_pool_push_state(0x4B414D45);
-    D_8691AD58 = D_8691AD60;
-    *(void **)(D_8691AD58 + 0xC) = (void *)arg1;
-    if (*(u8 *)(*(u8 **)(D_8691AD58 + 0xC) + 0x2180) == 4) {
+    D_8691AD58 = &D_8691AD60;
+    D_8691AD58->session = arg1;
+    if (D_8691AD58->session->unk_2180 == 4) {
         func_80027EE0(0xFFF);
     }
     Gfx_InitDisplayListBuffers(0x20000, 0);
     stage = StageContext_Allocate(0, 0, 2, 1, 2, 1);
     func_8004C09C(303);
-    func_87F06EAC(103, &D_8690F9E8, *(void **)(D_8691AD58 + 0xC));
-    func_87F09EBC(D_8690FA20, *(void **)(D_8691AD58 + 0xC));
+    func_87F06EAC(103, &D_8690F9E8, D_8691AD58->session);
+    func_87F09EBC(D_8690FA20, D_8691AD58->session);
     func_8004DDF4(117);
     func_8004DDF4(116);
     func_8004DDF4(118);
@@ -1146,9 +1129,9 @@ s32 func_86902134(s32 arg0, s32 arg1) {
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4B414D45);
-    func_87F0F480(*(void **)(D_8691AD58 + 0xC));
+    func_87F0F480(D_8691AD58->session);
     func_80027EE0(0xFFE);
-    return *(s32 *)(D_8691AD58 + 0x10);
+    return D_8691AD58->result;
 }
 /* mkdraft:func_86902134 end */
 
@@ -1317,7 +1300,7 @@ void func_86902640(void) {
             break;
     }
 
-    if (*(s32 *)D_8691AD58 != 13) {
+    if (D_8691AD58->state != 13) {
     retry_pick:
         if ((*(s32 *)(D_8691A2A0 + 0x48) == 2) || (*(s32 *)(D_8691A2A0 + 0x48) == 3)) {
             if (guRandom() % 100 < chance) {
@@ -2239,7 +2222,7 @@ void func_869054D4(void) {
             ModelAnim_SetEventTrack(&D_869195E0 + i * 0x168, 0);
         }
         StageFade_StartFromOpaque(20);
-        *(s32 *)D_8691AD58 = 4;
+        D_8691AD58->state = 4;
         fragment64_main(25);
         func_87F00688();
     }
@@ -2277,7 +2260,7 @@ void func_86905630(void) {
     D_8690EB48 = (D_8690EB4C[7] * fadeIn) + (D_8690EB4C[3] * fadeOut);
     if (frame >= 0x87) {
         *(s32 *)(D_8691A2A0 + 0x4C) = 0;
-        *(s32 *)D_8691AD58 = 5;
+        D_8691AD58->state = 5;
     }
 }
 /* mkdraft:func_86905630 end */
@@ -2868,7 +2851,7 @@ void func_8690580C(void) {
     }
     if (counter >= 0x54) {
         *(s32 *)(D_8691A2A0 + 0x4C) = 0;
-        *(s32 *)D_8691AD58 = 6;
+        D_8691AD58->state = 6;
     }
 }
 
@@ -2906,75 +2889,75 @@ void func_86907614(void) {
 case 0:
  prim = 0xFFFFFFFF;
  env = 0x9B0078FF;
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x50503143, &prim, &env);
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x5050314D, &prim, &env);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x5050314D, 13);
+func_87F0A6C8(D_8690FAC0[index], 0x50503143, &prim, &env);
+func_87F0A6C8(D_8690FAC0[index], 0x5050314D, &prim, &env);
+func_87F0A688(D_8690FAC0[index], 0x5050314D, 13);
 prim = 0xFFFFFFFF;
 env = 0x006400FF;
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x50503243, &prim, &env);
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x5050324D, &prim, &env);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x5050324D, 9);
+func_87F0A6C8(D_8690FAC0[index], 0x50503243, &prim, &env);
+func_87F0A6C8(D_8690FAC0[index], 0x5050324D, &prim, &env);
+func_87F0A688(D_8690FAC0[index], 0x5050324D, 9);
 prim = 0xFFFFFFFF;
 env = 0x000082FF;
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x50503343, &prim, &env);
+func_87F0A6C8(D_8690FAC0[index], 0x50503343, &prim, &env);
 break;
 case 1:
  prim = 0xFFFFFFFF;
  env = 0x9B0078FF;
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x50503143, &prim, &env);
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x5050314D, &prim, &env);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x5050314D, 14);
+func_87F0A6C8(D_8690FAC0[index], 0x50503143, &prim, &env);
+func_87F0A6C8(D_8690FAC0[index], 0x5050314D, &prim, &env);
+func_87F0A688(D_8690FAC0[index], 0x5050314D, 14);
 prim = 0xFFFFFFFF;
 env = 0x006400FF;
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x50503243, &prim, &env);
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x5050324D, &prim, &env);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x5050324D, 9);
+func_87F0A6C8(D_8690FAC0[index], 0x50503243, &prim, &env);
+func_87F0A6C8(D_8690FAC0[index], 0x5050324D, &prim, &env);
+func_87F0A688(D_8690FAC0[index], 0x5050324D, 9);
 prim = 0xFFFFFFFF;
 env = 0x000082FF;
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x50503343, &prim, &env);
+func_87F0A6C8(D_8690FAC0[index], 0x50503343, &prim, &env);
 break;
 case 2:
  prim = 0xFFFFFFFF;
  env = 0x9B0078FF;
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x50503143, &prim, &env);
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x5050314D, &prim, &env);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x5050314D, 15);
+func_87F0A6C8(D_8690FAC0[index], 0x50503143, &prim, &env);
+func_87F0A6C8(D_8690FAC0[index], 0x5050314D, &prim, &env);
+func_87F0A688(D_8690FAC0[index], 0x5050314D, 15);
 prim = 0xFFFFFFFF;
 env = 0x006400FF;
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x50503243, &prim, &env);
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x5050324D, &prim, &env);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x5050324D, 10);
+func_87F0A6C8(D_8690FAC0[index], 0x50503243, &prim, &env);
+func_87F0A6C8(D_8690FAC0[index], 0x5050324D, &prim, &env);
+func_87F0A688(D_8690FAC0[index], 0x5050324D, 10);
 prim = 0xFFFFFFFF;
 env = 0x000082FF;
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x50503343, &prim, &env);
+func_87F0A6C8(D_8690FAC0[index], 0x50503343, &prim, &env);
 break;
 case 3:
  prim = 0xFFFFFFFF;
  env = 0x9B0078FF;
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x50503143, &prim, &env);
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x5050314D, &prim, &env);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x5050314D, 16);
+func_87F0A6C8(D_8690FAC0[index], 0x50503143, &prim, &env);
+func_87F0A6C8(D_8690FAC0[index], 0x5050314D, &prim, &env);
+func_87F0A688(D_8690FAC0[index], 0x5050314D, 16);
 prim = 0xFFFFFFFF;
 env = 0x006400FF;
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x50503243, &prim, &env);
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x5050324D, &prim, &env);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x5050324D, 10);
+func_87F0A6C8(D_8690FAC0[index], 0x50503243, &prim, &env);
+func_87F0A6C8(D_8690FAC0[index], 0x5050324D, &prim, &env);
+func_87F0A688(D_8690FAC0[index], 0x5050324D, 10);
 prim = 0xFFFFFFFF;
 env = 0x000082FF;
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x50503343, &prim, &env);
+func_87F0A6C8(D_8690FAC0[index], 0x50503343, &prim, &env);
 break;
 case 4:
  prim = 0xFFFFFFFF;
  env = 0x9B0078FF;
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x50503443, &prim, &env);
+func_87F0A6C8(D_8690FAC0[index], 0x50503443, &prim, &env);
 prim = 0xFFFFFFFF;
 env = 0x006400FF;
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x50503243, &prim, &env);
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x5050324D, &prim, &env);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x5050324D, 11);
+func_87F0A6C8(D_8690FAC0[index], 0x50503243, &prim, &env);
+func_87F0A6C8(D_8690FAC0[index], 0x5050324D, &prim, &env);
+func_87F0A688(D_8690FAC0[index], 0x5050324D, 11);
 prim = 0xFFFFFFFF;
 env = 0x000082FF;
-func_87F0A6C8(((s32 *)&D_8690FAC0)[index], 0x50503343, &prim, &env);
+func_87F0A6C8(D_8690FAC0[index], 0x50503343, &prim, &env);
 break;
 }
 if (D_8691A448.unk_388 != 0) {
@@ -2984,83 +2967,83 @@ if (D_8691A448.unk_388 != 0) {
             case 0:
                 switch (D_8691A448.unk_32C) {
                 case 0:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 14);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 14);
                     break;
                 case 1:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 17);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 17);
                     break;
                 case 2:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 15);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 15);
                     break;
                 case 3:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 13);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 13);
                     break;
                 case 4:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 15);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 15);
                     break;
                 case 5:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 7);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 7);
                     break;
                 case 6:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 8);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 8);
                     break;
                 case 7:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 2);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 2);
                     break;
                 case 8:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 17);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 17);
                     break;
                 case 9:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 9);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 9);
                     break;
                 }
                 break;
             case 1:
                 switch (D_8691A448.unk_32C) {
                 case 0:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 14);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 14);
                     break;
                 case 1:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 17);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 17);
                     break;
                 case 2:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 1);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 1);
                     break;
                 case 3:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 16);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 16);
                     break;
                 case 4:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 15);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 15);
                     break;
                 case 5:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 13);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 13);
                     break;
                 case 6:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 15);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 15);
                     break;
                 case 7:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 10);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 10);
                     break;
                 case 8:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 4);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 4);
                     break;
                 case 9:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 7);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 7);
                     break;
                 case 10:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 8);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 8);
                     break;
                 case 11:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 2);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 2);
                     break;
                 case 12:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 17);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 17);
                     break;
                 case 13:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 5);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 5);
                     break;
                 case 14:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 9);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 9);
                     break;
                 }
                 break;
@@ -3069,40 +3052,40 @@ if (D_8691A448.unk_388 != 0) {
                 case 0:
                     switch (D_8691A448.unk_330) {   /* switch 5; irregular */
                     case 0:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 14);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 14);
                         break;
                     case 1:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 17);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 17);
                         break;
                     case 2:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3243, 14);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3343, 17);break;
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3243, 14);
+func_87F0A688(D_8690FAC0[index], 0x4E4D3343, 17);break;
                     }
                     break;
                 case 1:
                     switch (D_8691A448.unk_330) {   /* switch 6; irregular */
                     case 0:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 1);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 1);
                         break;
                     case 1:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 16);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 16);
                         break;
                     case 2:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3243, 1);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3343, 16);break;
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3243, 1);
+func_87F0A688(D_8690FAC0[index], 0x4E4D3343, 16);break;
                     }
                     break;
                 case 2:
                     switch (D_8691A448.unk_330) {   /* switch 7; irregular */
                     case 0:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 15);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 15);
                         break;
                     case 1:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 13);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 13);
                         break;
                     case 2:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3243, 15);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3343, 13);break;
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3243, 15);
+func_87F0A688(D_8690FAC0[index], 0x4E4D3343, 13);break;
                     }
                     break;
                 }
@@ -3112,52 +3095,52 @@ func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3343, 13);break;
                 case 0:
                     switch (D_8691A448.unk_330) {   /* switch 9; irregular */
                     case 0:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 15);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 15);
                         break;
                     case 1:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 10);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 10);
                         break;
                     case 3:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 4);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 4);
                         break;
                     case 6:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3443, 15);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 10);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3543, 4);break;
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3443, 15);
+func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 10);
+func_87F0A688(D_8690FAC0[index], 0x4E4D3543, 4);break;
                     }
                     break;
                 case 1:
                     switch (D_8691A448.unk_330) {   /* switch 10; irregular */
                     case 0:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 7);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 7);
                         break;
                     case 1:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 8);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 8);
                         break;
                     case 3:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 2);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 2);
                         break;
                     case 6:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3443, 7);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 8);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3543, 2);break;
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3443, 7);
+func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 8);
+func_87F0A688(D_8690FAC0[index], 0x4E4D3543, 2);break;
                     }
                     break;
                 case 2:
                     switch (D_8691A448.unk_330) {   /* switch 11; irregular */
                     case 0:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 17);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 17);
                         break;
                     case 1:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 5);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 5);
                         break;
                     case 3:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 9);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 9);
                         break;
                     case 6:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3443, 17);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 5);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3543, 9);break;
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3443, 17);
+func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 5);
+func_87F0A688(D_8690FAC0[index], 0x4E4D3543, 9);break;
                     }
                     break;
                 }
@@ -3170,77 +3153,77 @@ func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3543, 9);break;
             case 0:
                 switch (D_8690E8CC[D_8691A448.unk_32C]) {
                 case 0:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 15);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 15);
                     break;
                 case 1:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 14);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 14);
                     break;
                 case 2:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 7);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 7);
                     break;
                 case 10:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 9);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 9);
                     break;
                 case 11:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 8);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 8);
                     break;
                 case 12:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 13);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 13);
                     break;
                 case 13:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 17);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 17);
                     break;
                 case 15:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 2);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 2);
                     break;
                 }
                 break;
             case 1:
                 switch (D_8690E8EC[D_8691A448.unk_32C]) {
                 case 0:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 15);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 15);
                     break;
                 case 1:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 14);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 14);
                     break;
                 case 2:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 7);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 7);
                     break;
                 case 3:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 3);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 3);
                     break;
                 case 4:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 6);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 6);
                     break;
                 case 5:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 1);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 1);
                     break;
                 case 6:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 10);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 10);
                     break;
                 case 8:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 5);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 5);
                     break;
                 case 9:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 4);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 4);
                     break;
                 case 10:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 9);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 9);
                     break;
                 case 11:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 8);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 8);
                     break;
                 case 12:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 13);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 13);
                     break;
                 case 13:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 17);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 17);
                     break;
                 case 15:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 2);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 2);
                     break;
                 case 16:
-                    func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 16);
+                    func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 16);
                     break;
                 }
                 break;
@@ -3249,86 +3232,86 @@ func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3543, 9);break;
                 case 0:
                     switch (D_8691A448.unk_330) {   /* switch 16; irregular */
                     case 0:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 15);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 15);
                         break;
                     case 1:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 14);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 14);
                         break;
                     case 2:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3243, 14);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3343, 15);break;
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3243, 14);
+func_87F0A688(D_8690FAC0[index], 0x4E4D3343, 15);break;
                     }
                     break;
                 case 3:
                     switch (D_8691A448.unk_330) {   /* switch 17; irregular */
                     case 0:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 3);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 3);
                         break;
                     case 1:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 6);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 6);
                         break;
                     case 2:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3243, 3);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3343, 6);break;
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3243, 3);
+func_87F0A688(D_8690FAC0[index], 0x4E4D3343, 6);break;
                     }
                     break;
                 case 5:
                     switch (D_8691A448.unk_330) {   /* switch 18; irregular */
                     case 0:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 1);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 1);
                         break;
                     case 1:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 10);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 10);
                         break;
                     case 2:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3243, 1);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3343, 10);break;
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3243, 1);
+func_87F0A688(D_8690FAC0[index], 0x4E4D3343, 10);break;
                     }
                     break;
                 case 8:
                     switch (D_8691A448.unk_330) {   /* switch 19; irregular */
                     case 0:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 5);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 5);
                         break;
                     case 1:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 4);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 4);
                         break;
                     case 2:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3243, 5);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3343, 4);break;
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3243, 5);
+func_87F0A688(D_8690FAC0[index], 0x4E4D3343, 4);break;
                     }
                     break;
                 case 10:
                     switch (D_8691A448.unk_330) {   /* switch 20; irregular */
                     case 0:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 9);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 9);
                         break;
                     case 1:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 8);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 8);
                         break;
                     case 2:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3243, 9);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3343, 8);break;
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3243, 9);
+func_87F0A688(D_8690FAC0[index], 0x4E4D3343, 8);break;
                     }
                     break;
                 case 13:
                     switch (D_8691A448.unk_330) {
                     case 0:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 17);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 17);
                         break;
                     }
                     break;
                 case 15:
                     switch (D_8691A448.unk_330) {   /* switch 21; irregular */
                     case 0:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 2);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 2);
                         break;
                     case 1:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 16);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 16);
                         break;
                     case 2:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3243, 2);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3343, 16);break;
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3243, 2);
+func_87F0A688(D_8690FAC0[index], 0x4E4D3343, 16);break;
                     }
                     break;
                 }
@@ -3338,57 +3321,57 @@ func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3343, 16);break;
                 case 0:
                     switch (D_8691A448.unk_330) {   /* switch 23; irregular */
                     case 0:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 15);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 15);
                         break;
                     case 1:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 14);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 14);
                         break;
                     case 3:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 7);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 7);
                         break;
                     case 6:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3443, 14);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 15);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3543, 7);break;
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3443, 14);
+func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 15);
+func_87F0A688(D_8690FAC0[index], 0x4E4D3543, 7);break;
                     }
                     break;
                 case 3:
                     switch (D_8691A448.unk_330) {   /* switch 24; irregular */
                     case 0:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 3);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 3);
                         break;
                     case 1:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 6);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 6);
                         break;
                     case 2:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3243, 3);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3343, 6);break;
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3243, 3);
+func_87F0A688(D_8690FAC0[index], 0x4E4D3343, 6);break;
                     }
                     break;
                 case 5:
                     switch (D_8691A448.unk_330) {   /* switch 25; irregular */
                     case 0:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 1);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 1);
                         break;
                     case 1:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 10);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 10);
                         break;
                     case 2:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3243, 1);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3343, 10);break;
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3243, 1);
+func_87F0A688(D_8690FAC0[index], 0x4E4D3343, 10);break;
                     }
                     break;
                 case 8:
                     switch (D_8691A448.unk_330) {   /* switch 26; irregular */
                     case 0:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 5);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 5);
                         break;
                     case 1:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3143, 4);
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3143, 4);
                         break;
                     case 2:
-                        func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3243, 5);
-func_87F0A688(((s32 *)&D_8690FAC0)[index], 0x4E4D3343, 4);break;
+                        func_87F0A688(D_8690FAC0[index], 0x4E4D3243, 5);
+func_87F0A688(D_8690FAC0[index], 0x4E4D3343, 4);break;
                     }
                     break;
                 }
@@ -3400,11 +3383,11 @@ case 0:
 case 1:
 case 2:
 case 3:
-    func_800503A4(((s32 *)&D_8690FAC0)[index]);
+    func_800503A4(D_8690FAC0[index]);
     func_8690C7F0(index);
     break;
 case 4:
-    func_800503A4(((s32 *)&D_8690FAC0)[index]);
+    func_800503A4(D_8690FAC0[index]);
     break;
 }
 if (timer < 84 && timer >= 12) {
@@ -3450,7 +3433,7 @@ void func_8690941C(void) {
     func_87F0277C(&D_86911298);
     if (D_8691A2E8 == 4 && frame >= 0x1D) {
         D_8691A2EC = 0;
-        *(s32 *)D_8691AD58 = 8;
+        D_8691AD58->state = 8;
         return;
     }
     if (frame < 0x1E) {
@@ -3653,7 +3636,7 @@ void func_8690941C(void) {
                 }
                 break;
         }
-        *(s32 *)D_8691AD58 = 5;
+        D_8691AD58->state = 5;
     }
 }
 
@@ -3673,14 +3656,14 @@ void func_86909EAC(void) {
         *(s32 *)(D_8691A2A0 + 0x70) = 1;
         color1 = 0xFFB400FF;
         color2 = 0x000096FF;
-        func_87F0A6C8(D_8690FABC, 0x50503643, &color1, &color2);
-        func_800503A4(D_8690FABC);
+        func_87F0A6C8(D_8690FAB0[3], 0x50503643, &color1, &color2);
+        func_800503A4(D_8690FAB0[3]);
     } else if (var_v0 < 90) {
         *(s32 *)(D_8691A2A0 + 0x70) = 1;
         color1 = 0xFFB400FF;
         color2 = 0x000096FF;
-        func_87F0A6C8(D_8690FABC, 0x50503643, &color1, &color2);
-        func_800503A4(D_8690FABC);
+        func_87F0A6C8(D_8690FAB0[3], 0x50503643, &color1, &color2);
+        func_800503A4(D_8690FAB0[3]);
         func_8690CA50();
     } else {
         *(s32 *)(D_8691A2A0 + 0x70) = 0;
@@ -3688,7 +3671,6 @@ void func_86909EAC(void) {
 }
 
 extern s32 func_869053B4(s32);
-extern void func_87F0C930(void *);
 #define W(off) (*(s32 *)(D_8691A2A0 + (off)))
 #define SOUND_SWITCH()                                   \
     if (D_8691ADA4 != 0) {                               \
@@ -3729,8 +3711,8 @@ void func_86909FAC(void) {
     s32 left;
 
     frame = W(0x4C)++;
-    if (*(u8 *)(*(u8 **)(D_8691AD58 + 0xC) + 0x2180) == 4) {
-        func_87F0C930(D_8691AD58 + 0x14);
+    if (D_8691AD58->session->unk_2180 == 4) {
+        func_87F0C930(&D_8691AD58->fade);
     }
     if (frame < 0x78) {
         fa = (f32)frame / 120.0f * 180.0f * 182.0416718f;
@@ -3897,7 +3879,7 @@ void func_86909FAC(void) {
         }
     }
     if (frame == 0x122) {
-        *(s32 *)D_8691AD58 = 9;
+        D_8691AD58->state = 9;
     }
 }
 #undef W
@@ -3918,18 +3900,18 @@ void func_8690AA64(void) {
         *(s32 *)(D_8691A2A0 + 0x70) = 1;
         color1 = 0xFFB400FF;
         color2 = 0x000096FF;
-        func_87F0A6C8(D_8690FAB8, 0x50503543, &color1, &color2);
-        func_800503A4(D_8690FAB8);
-        func_87F0A6C8(D_8690FABC, 0x50503643, &color1, &color2);
-        func_800503A4(D_8690FABC);
+        func_87F0A6C8(D_8690FAB0[2], 0x50503543, &color1, &color2);
+        func_800503A4(D_8690FAB0[2]);
+        func_87F0A6C8(D_8690FAB0[3], 0x50503643, &color1, &color2);
+        func_800503A4(D_8690FAB0[3]);
     } else if (state < 210) {
         *(s32 *)(D_8691A2A0 + 0x70) = 1;
         color1 = 0xFFB400FF;
         color2 = 0x000096FF;
-        func_87F0A6C8(D_8690FAB8, 0x50503543, &color1, &color2);
-        func_800503A4(D_8690FAB8);
-        func_87F0A6C8(D_8690FABC, 0x50503643, &color1, &color2);
-        func_800503A4(D_8690FABC);
+        func_87F0A6C8(D_8690FAB0[2], 0x50503543, &color1, &color2);
+        func_800503A4(D_8690FAB0[2]);
+        func_87F0A6C8(D_8690FAB0[3], 0x50503643, &color1, &color2);
+        func_800503A4(D_8690FAB0[3]);
         func_8690CA50();
     } else if (state < 290) {
         *(s32 *)(D_8691A2A0 + 0x70) = 0;
@@ -4242,8 +4224,6 @@ void func_8690B848(void) {
     }
 }
 
-extern void func_87F0C930(void *);
-extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
 void func_8690B89C(void) {
     s32 *p;
     s32 max;
@@ -4260,10 +4240,10 @@ void func_8690B89C(void) {
             D_8691AB68[i] = 1;
         }
     }
-    if (*(u8 *)(*(u8 **)(D_8691AD58 + 0xC) + 0x2180) == 4) {
-        func_87F0C930(D_8691AD58 + 0x14);
+    if (D_8691AD58->session->unk_2180 == 4) {
+        func_87F0C930(&D_8691AD58->fade);
     } else {
-        Fragment64_StartPlayerPanel(D_8690FA20, *(void **)(D_8691AD58 + 0xC), 7, D_8691AB68[0], D_8691AB68[1], D_8691AB68[2], D_8691AB68[3]);
+        Fragment64_StartPlayerPanel(D_8690FA20, D_8691AD58->session, 7, D_8691AB68[0], D_8691AB68[1], D_8691AB68[2], D_8691AB68[3]);
     }
 }
 
@@ -4275,10 +4255,10 @@ void func_8690B984(void) {
     u8 *controller;
     for (i = 0; i != 4; i++) {
         switch (i) {
-case 0: if ((*(u8 **)(D_8691AD58 + 12))[0x2180] != 4 && ((*(u8 **)(D_8691AD58 + 12))[0x2182] & 1)) continue; break;
-case 1: if ((*(u8 **)(D_8691AD58 + 12))[0x2180] != 4 && ((*(u8 **)(D_8691AD58 + 12))[0x2182] & 2)) continue; break;
-case 2: if ((*(u8 **)(D_8691AD58 + 12))[0x2180] != 4 && ((*(u8 **)(D_8691AD58 + 12))[0x2182] & 4)) continue; break;
-case 3: if ((*(u8 **)(D_8691AD58 + 12))[0x2180] != 4 && ((*(u8 **)(D_8691AD58 + 12))[0x2182] & 8)) continue; break;
+case 0: if ((D_8691AD58->session->unk_2180) != 4 && ((D_8691AD58->session->unk_2182) & 1)) continue; break;
+case 1: if ((D_8691AD58->session->unk_2180) != 4 && ((D_8691AD58->session->unk_2182) & 2)) continue; break;
+case 2: if ((D_8691AD58->session->unk_2180) != 4 && ((D_8691AD58->session->unk_2182) & 4)) continue; break;
+case 3: if ((D_8691AD58->session->unk_2180) != 4 && ((D_8691AD58->session->unk_2182) & 8)) continue; break;
 }
 controller = ((u8 *)D_800CE060) + i * 40;
 *(u16 *)(controller + 8) &= ~0x8000;
@@ -4423,7 +4403,7 @@ s32 func_8690C20C(s32 arg0)
   s32 random;
   thresholds = *((unk_D_8690ECD8_type *) D_8690ECD8);
   offsets = *((unk_D_8690EF78_type *) D_8690EF78);
-  switch (*((s8 *) ((*((u8 **) (D_8691AD58 + 0xC))) + 0x2181)))
+  switch ((s8)D_8691AD58->session->unk_2181)
   {
     case 0:
       mode = 0;
@@ -4477,7 +4457,7 @@ s32 func_8690C20C(s32 arg0)
 
 
 // Computes the label variant func_8690C6C4 draws (its NMxC string groups on
-// D_8690FAC0..D_8690FACC) from the game mode word D_8691A2E8. With
+// D_8690FAC0[0..3]) from the game mode word D_8691A2E8. With
 // D_8691A448.unk_388 set (the special stage flag func_86902640 rolls),
 // modes 0/1 and 4 give 0 and 3 and mode 2/3 map unk_330 (0,1 -> 0; 2 -> 1;
 // 3 -> 0; 6 -> 2). Without it, mode 2 indexes D_8690E928[unk_32C] (13 keeps
@@ -4598,19 +4578,19 @@ void func_8690C6C4(s32 arg0) {
     sp20 = 0x960000FF;
     switch (arg0) {
     case 0:
-        func_87F0A6C8(D_8690FAC0, 0x4E4D3143, &sp24, &sp20);
+        func_87F0A6C8(D_8690FAC0[0], 0x4E4D3143, &sp24, &sp20);
         return;
     case 1:
-        func_87F0A6C8(D_8690FAC4, 0x4E4D3243, &sp24, &sp20);
-        func_87F0A6C8(D_8690FAC4, 0x4E4D3343, &sp24, &sp20);
+        func_87F0A6C8(D_8690FAC0[1], 0x4E4D3243, &sp24, &sp20);
+        func_87F0A6C8(D_8690FAC0[1], 0x4E4D3343, &sp24, &sp20);
         return;
     case 2:
-        func_87F0A6C8(D_8690FAC8, 0x4E4D3443, &sp24, &sp20);
-        func_87F0A6C8(D_8690FAC8, 0x4E4D3143, &sp24, &sp20);
-        func_87F0A6C8(D_8690FAC8, 0x4E4D3543, &sp24, &sp20);
+        func_87F0A6C8(D_8690FAC0[2], 0x4E4D3443, &sp24, &sp20);
+        func_87F0A6C8(D_8690FAC0[2], 0x4E4D3143, &sp24, &sp20);
+        func_87F0A6C8(D_8690FAC0[2], 0x4E4D3543, &sp24, &sp20);
         return;
     case 3:
-        func_87F0A6C8(D_8690FACC, 0x4E4D3143, &sp24, &sp20);
+        func_87F0A6C8(D_8690FAC0[3], 0x4E4D3143, &sp24, &sp20);
         return;
     }
 }
@@ -4663,50 +4643,50 @@ void func_8690CA50(void) {
     color1 = -0x4BFF01;
     color2 = 0x96FF;
     if (func_86904D48() < 10) {
-        func_87F0A6C8((*(s32 *)((u8 *)(&D_8690FAB0) + (0))), 0x50503743, &color1, &color2);
-        func_87F0A6C8((*(s32 *)((u8 *)(&D_8690FAB0) + (0))), 0x5042374D, &color1, &color2);
-        func_87F0A6C8((*(s32 *)((u8 *)(&D_8690FAB0) + (0))), 0x5041304D, &color1, &color2);
-        func_87F0A688((*(s32 *)((u8 *)(&D_8690FAB0) + (0))), 0x5041304D, func_86904D48());
+        func_87F0A6C8(D_8690FAB0[0], 0x50503743, &color1, &color2);
+        func_87F0A6C8(D_8690FAB0[0], 0x5042374D, &color1, &color2);
+        func_87F0A6C8(D_8690FAB0[0], 0x5041304D, &color1, &color2);
+        func_87F0A688(D_8690FAB0[0], 0x5041304D, func_86904D48());
         digit = func_86904D48();
         switch (digit) {
         case 0:
         case 1:
         case 6:
         case 8:
-            func_87F0A688((*(s32 *)((u8 *)(&D_8690FAB0) + (0))), 0x5042374D, 3);
+            func_87F0A688(D_8690FAB0[0], 0x5042374D, 3);
             break;
         case 3:
-            func_87F0A688((*(s32 *)((u8 *)(&D_8690FAB0) + (0))), 0x5042374D, 0);
+            func_87F0A688(D_8690FAB0[0], 0x5042374D, 0);
             break;
         default:
-            func_87F0A688((*(s32 *)((u8 *)(&D_8690FAB0) + (0))), 0x5042374D, 1);
+            func_87F0A688(D_8690FAB0[0], 0x5042374D, 1);
             break;
         }
-        func_800503A4((*(s32 *)((u8 *)(&D_8690FAB0) + (0))));
+        func_800503A4(D_8690FAB0[0]);
         return;
     }
-    func_87F0A6C8((*(s32 *)((u8 *)(&D_8690FAB0) + (4))), 0x50503743, &color1, &color2);
-    func_87F0A6C8((*(s32 *)((u8 *)(&D_8690FAB0) + (4))), 0x5042374D, &color1, &color2);
-    func_87F0A6C8((*(s32 *)((u8 *)(&D_8690FAB0) + (4))), 0x5041314D, &color1, &color2);
-    func_87F0A6C8((*(s32 *)((u8 *)(&D_8690FAB0) + (4))), 0x5041324D, &color1, &color2);
-    func_87F0A688((*(s32 *)((u8 *)(&D_8690FAB0) + (4))), 0x5041314D, func_86904D48() / 10);
-    func_87F0A688((*(s32 *)((u8 *)(&D_8690FAB0) + (4))), 0x5041324D, func_86904D48() % 10);
+    func_87F0A6C8(D_8690FAB0[1], 0x50503743, &color1, &color2);
+    func_87F0A6C8(D_8690FAB0[1], 0x5042374D, &color1, &color2);
+    func_87F0A6C8(D_8690FAB0[1], 0x5041314D, &color1, &color2);
+    func_87F0A6C8(D_8690FAB0[1], 0x5041324D, &color1, &color2);
+    func_87F0A688(D_8690FAB0[1], 0x5041314D, func_86904D48() / 10);
+    func_87F0A688(D_8690FAB0[1], 0x5041324D, func_86904D48() % 10);
     digit = func_86904D48() % 10U;
     switch (digit) {
     case 0:
     case 1:
     case 6:
     case 8:
-        func_87F0A688((*(s32 *)((u8 *)(&D_8690FAB0) + (4))), 0x5042374D, 3);
+        func_87F0A688(D_8690FAB0[1], 0x5042374D, 3);
         break;
     case 3:
-        func_87F0A688((*(s32 *)((u8 *)(&D_8690FAB0) + (4))), 0x5042374D, 0);
+        func_87F0A688(D_8690FAB0[1], 0x5042374D, 0);
         break;
     default:
-        func_87F0A688((*(s32 *)((u8 *)(&D_8690FAB0) + (4))), 0x5042374D, 1);
+        func_87F0A688(D_8690FAB0[1], 0x5042374D, 1);
         break;
     }
-    func_800503A4((*(s32 *)((u8 *)(&D_8690FAB0) + (4))));
+    func_800503A4(D_8690FAB0[1]);
 }
 
 extern void *D_87F119DC;
@@ -4991,7 +4971,7 @@ void func_8690DC88(void) {
     s32 var_v0;
     s32 var_v0_2;
 
-    temp_v0 = *(s32 *)((u8 *)D_8691AD58 + 0);
+    temp_v0 = D_8691AD58->state;
     switch (temp_v0) {
     case 6:
         if (D_8691A2EC >= 0x32) {
