@@ -1,5 +1,6 @@
 #include "global.h"
 #include "728D0.h"
+#include "port_endian.h"
 #include "615D0.h"
 #include "638E0.h"
 #include "C180.h"
@@ -90,12 +91,14 @@ void func_80071E48(u8 *dst, u8 *src) {
 
     ((unk_func_80071E48_arg0 *)dst)->unk_08 = func_80061B88(((unk_func_80071E48_arg0 *)dst)->unk_00, ((unk_func_80071E48_arg0 *)dst)->unk_1D);
 
-    ((unk_func_80071E48_arg0 *)dst)->unk_0C = ((unk_func_80071E48_arg1 *)src)->unk_0A;
-    ((unk_func_80071E48_arg0 *)dst)->unk_0E = ((unk_func_80071E48_arg1 *)src)->unk_0C;
-    ((unk_func_80071E48_arg0 *)dst)->unk_10 = ((unk_func_80071E48_arg1 *)src)->unk_0E;
-    ((unk_func_80071E48_arg0 *)dst)->unk_12 = ((unk_func_80071E48_arg1 *)src)->unk_10;
-    ((unk_func_80071E48_arg0 *)dst)->unk_14 = ((unk_func_80071E48_arg1 *)src)->unk_12;
-    ((unk_func_80071E48_arg0 *)dst)->unk_16 = ((unk_func_80071E48_arg1 *)src)->unk_14;
+    // PORT: src is a rental record straight from a ROM archive (fragment14/20 tables, 72720.c): its stat exp and DV
+    // words are big-endian. Read natively they came out byte-swapped (Arbok's HP 294 instead of 287).
+    ((unk_func_80071E48_arg0 *)dst)->unk_0C = Port_ReadBE16(&((unk_func_80071E48_arg1 *)src)->unk_0A);
+    ((unk_func_80071E48_arg0 *)dst)->unk_0E = Port_ReadBE16(&((unk_func_80071E48_arg1 *)src)->unk_0C);
+    ((unk_func_80071E48_arg0 *)dst)->unk_10 = Port_ReadBE16(&((unk_func_80071E48_arg1 *)src)->unk_0E);
+    ((unk_func_80071E48_arg0 *)dst)->unk_12 = Port_ReadBE16(&((unk_func_80071E48_arg1 *)src)->unk_10);
+    ((unk_func_80071E48_arg0 *)dst)->unk_14 = Port_ReadBE16(&((unk_func_80071E48_arg1 *)src)->unk_12);
+    ((unk_func_80071E48_arg0 *)dst)->unk_16 = Port_ReadBE16(&((unk_func_80071E48_arg1 *)src)->unk_14);
     ((unk_func_80071E48_arg0 *)dst)->unk_1C = ((unk_func_80071E48_arg1 *)src)->unk_09;
 
     ((unk_func_80071E48_arg0 *)dst)->unk_28 = Pokemon_CalculateStat(0, ((unk_func_80071E48_arg0 *)dst)->unk_00, ((unk_func_80071E48_arg0 *)dst)->unk_0C, ((unk_func_80071E48_arg0 *)dst)->unk_1D, ((unk_func_80071E48_arg0 *)dst)->unk_16);
