@@ -53,6 +53,9 @@ ares to reach the battle plus about 2 minutes per move, and less for the port. `
 - Two ares runs of the same batch drew the same random numbers and reached the sync points at the same frames; 1702
   of 1728 ares frames were identical and 26 differed (score up to 12). A score that low on a single picture can be
   ares's own run-to-run noise: look for differences that last over several pictures.
+- `tools/move_anim/sheets.py <out> <dest>` turns a report into one contact sheet per move (`<dest>/<id>_<NAME>.jpg`:
+  the port | ares | difference pictures every 45 frames, each labelled with its frame and score) and `<dest>/summary.md`
+  (each move's worst picture and its scores by frame, and the runs' sync lines). This is what a per-type review reads.
 - Pictures shown to Julius: always the RGB diff method of the handoff (`compare.py`'s `cmp/<batch>__<label>.png`:
   port | ares | difference, red where they differ), never a lone port or ares screenshot, unless the port side
   could not run at all.
