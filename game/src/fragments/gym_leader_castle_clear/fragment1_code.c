@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64_shared.h" // PORT: the twinkle pool types
 #include "geo.h" // PORT: the render globals
 #include "fragment1.h"
 #include "44E70.h"
@@ -84,7 +85,7 @@ extern void PokeIcon_InitResourceArchives();
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 void ModelRenderer_InitDisplayRoots(void);
-void func_87F02CB0(void *arg0, s32 arg1);
+// PORT: func_87F02CB0 is declared in fragment64.h
 // PORT: func_8003F018 is declared in port_types.h
 void func_8350026C(void) {
     s32 sp1C[3];
@@ -115,9 +116,9 @@ void func_83500300(void) {
     s32 r;
     f32 vx;
     f32 vz;
-    u8 *obj;
-    u8 *state;
-    u8 *col;
+    MinigameModelSlot *obj;
+    MinigameTwinkle *state;
+    MinigameTwinkle *col;
 
     D_83503CE8 = 3.5f;
     D_83503CE0 = 5.0f;
@@ -146,18 +147,18 @@ void func_83500300(void) {
             if (D_83503CEC >= 126) {
                 D_83503CEC = 0;
             }
-            state = *(u8 **)(obj + 0x20);
-            *(f32 *)(obj + 0x10) = RAND01() * vz * 0;
-            *(f32 *)(obj + 0x14) = RAND01() * (vx < 0 ? -vx : vx) * (-1.5 * D_83503CE4);
-            *(f32 *)(obj + 0x18) = 0.0f;
-            *(f32 *)(state + 0x18) = 1.0f;
-            col = *(u8 **)(obj + 0x20);
-            col[0x10] = 255;
-            col[0x11] = 255;
-            col[0x12] = 255;
-            col[0x13] = 255;
+            state = obj->data;
+            obj->unk_10.x = RAND01() * vz * 0;
+            obj->unk_10.y = RAND01() * (vx < 0 ? -vx : vx) * (-1.5 * D_83503CE4);
+            obj->unk_10.z = 0.0f;
+            state->damping = 1.0f;
+            col = obj->data;
+            col->environment[0] = 255;
+            col->environment[1] = 255;
+            col->environment[2] = 255;
+            col->environment[3] = 255;
             // FAKE: one line, so as1 schedules the 0x15..0x17 stores like retail
-            col[0x14] = (func_8003570C() % 176) * D_83503CF0 + 80; col[0x15] = 255; col[0x16] = 0; col[0x17] = 255;
+            col->primitive[0] = (func_8003570C() % 176) * D_83503CF0 + 80; col->primitive[1] = 255; col->primitive[2] = 0; col->primitive[3] = 255;
         }
     }
 }

@@ -2206,7 +2206,7 @@ s32 func_861060F8(void *arg0, void *arg1) {
 /* mkdraft:func_861060F8 end */
 
 extern void *D_87F119DC;
-extern void *func_87F0328C(u8 *, s32, f32, f32, f32, f32, s32);
+extern MinigameModelSlot *func_87F0328C(MinigameTwinklePool *, s32, f32, f32, f32, f32, s32);
 
 void func_861061B0(s32 arg0) {
     /* Typed views of D_8610AD20 and D_87F119DC. Member access is load-bearing
@@ -2228,10 +2228,10 @@ void func_861061B0(s32 arg0) {
     u32 rand1;
     u32 rand2;
     u32 rand3;
-    u8 *obj;
-    u8 *state;
-    u8 *color;
-    u8 *color2;
+    MinigameModelSlot *obj;
+    MinigameTwinkle *state;
+    MinigameTwinkle *color;
+    MinigameTwinkle *color2;
     s32 i;
 
     for (i = 0; i != 5; i++) {
@@ -2239,66 +2239,67 @@ void func_861061B0(s32 arg0) {
         rand1 = func_8003570C();
         rand2 = func_8003570C();
         rand3 = func_8003570C();
-        obj = func_87F0328C((u8 *)(u32)D_8610AD20 + 0x8FF8, 0,
+        obj = func_87F0328C((MinigameTwinklePool *)((u8 *)(uintptr_t)D_8610AD20 + 0x8FF8), // PORT: TODO the context blob still has N64 layout
+                            0,
                             ((2.0f * ((f32)rand0 / 4294967296.0f)) - 1.0f) * (700.0f * (0.04f * ((Context861061B0 *)(u32)D_8610AD20)->scale)) + ((Object861061B0 *)(u8 *)D_87F119DC)->x,
                             ((2.0f * ((f32)rand1 / 4294967296.0f)) - 1.0f) * (700.0f * (0.04f * ((Context861061B0 *)(u32)D_8610AD20)->scale)) + ((Object861061B0 *)(u8 *)D_87F119DC)->y,
                             ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z,
                             ((f32)rand2 / 4294967296.0f) + 1.0f,
                             (rand3 & 0xF) + 0xA);
-        if (obj != 0) {
-            state = *(u8 **)(obj + 0x20);
-            *(f32 *)(obj + 0x10) = ((2.0f * ((f32)func_8003570C() / 4294967296.0f)) - 1.0f) * 3.0f + ((Context861061B0 *)(u32)D_8610AD20)->unk_9774;
-            *(f32 *)(obj + 0x14) = (2.0f * ((f32)func_8003570C() / 4294967296.0f)) * 7.5f + 1.0f;
-            *(f32 *)(obj + 0x18) = 0.0f;
-            *(f32 *)(state + 0x18) = 1.0f;
-            color = *(u8 **)(obj + 0x20);
-            *(f32 *)(color + 0x20) = 0.0f;
-            *(f32 *)(color + 0x24) = -0.98f;
-            *(f32 *)(color + 0x28) = 0.0f;
+        if (obj != NULL) {
+            state = obj->data;
+            obj->unk_10.x = ((2.0f * ((f32)func_8003570C() / 4294967296.0f)) - 1.0f) * 3.0f + ((Context861061B0 *)(u32)D_8610AD20)->unk_9774;
+            obj->unk_10.y = (2.0f * ((f32)func_8003570C() / 4294967296.0f)) * 7.5f + 1.0f;
+            obj->unk_10.z = 0.0f;
+            state->damping = 1.0f;
+            color = obj->data;
+            color->velocity[0] = 0.0f;
+            color->velocity[1] = -0.98f;
+            color->velocity[2] = 0.0f;
             switch (arg0) {
             case 0:
-                color2 = *(u8 **)(obj + 0x20);
-                color2[0x10] = 0xC8;
-                color2[0x11] = 0xC8;
-                color2[0x12] = 0xFF;
-                color2[0x13] = 0xFF;
-                color2[0x14] = 0;
-                color2[0x15] = 0;
-                color2[0x16] = 0xFF;
-                color2[0x17] = 0xFF;
+                color2 = obj->data;
+                color2->environment[0] = 0xC8;
+                color2->environment[1] = 0xC8;
+                color2->environment[2] = 0xFF;
+                color2->environment[3] = 0xFF;
+                color2->primitive[0] = 0;
+                color2->primitive[1] = 0;
+                color2->primitive[2] = 0xFF;
+                color2->primitive[3] = 0xFF;
                 break;
             case 1:
-                color2 = *(u8 **)(obj + 0x20);
-                color2[0x10] = 0xC8;
-                color2[0x11] = 0xFF;
-                color2[0x12] = 0xC8;
-                color2[0x13] = 0xFF;
-                color2[0x14] = 0;
-                color2[0x15] = 0xFF;
-                color2[0x16] = 0;
-                color2[0x17] = 0xFF;
+                color2 = obj->data;
+                color2->environment[0] = 0xC8;
+                color2->environment[1] = 0xFF;
+                color2->environment[2] = 0xC8;
+                color2->environment[3] = 0xFF;
+                color2->primitive[0] = 0;
+                color2->primitive[1] = 0xFF;
+                color2->primitive[2] = 0;
+                color2->primitive[3] = 0xFF;
                 break;
             case 2:
-                color2 = *(u8 **)(obj + 0x20);
-                color2[0x10] = 0xFF;
-                color2[0x11] = 0xC8;
-                color2[0x12] = 0xC8;
-                color2[0x13] = 0xFF;
-                color2[0x14] = 0xFF;
-                color2[0x15] = 0;
-                color2[0x16] = 0;
-                color2[0x17] = 0xFF;
+                color2 = obj->data;
+                color2->environment[0] = 0xFF;
+                color2->environment[1] = 0xC8;
+                color2->environment[2] = 0xC8;
+                color2->environment[3] = 0xFF;
+                color2->primitive[0] = 0xFF;
+                color2->primitive[1] = 0;
+                color2->primitive[2] = 0;
+                color2->primitive[3] = 0xFF;
                 break;
             case 3:
-                color2 = *(u8 **)(obj + 0x20);
-                color2[0x10] = 0xFF;
-                color2[0x11] = 0xFF;
-                color2[0x12] = 0xC8;
-                color2[0x13] = 0xFF;
-                color2[0x14] = 0xFF;
-                color2[0x15] = 0xFF;
-                color2[0x16] = 0;
-                color2[0x17] = 0xFF;
+                color2 = obj->data;
+                color2->environment[0] = 0xFF;
+                color2->environment[1] = 0xFF;
+                color2->environment[2] = 0xC8;
+                color2->environment[3] = 0xFF;
+                color2->primitive[0] = 0xFF;
+                color2->primitive[1] = 0xFF;
+                color2->primitive[2] = 0;
+                color2->primitive[3] = 0xFF;
                 break;
             }
         }
@@ -2698,7 +2699,7 @@ extern void func_87F024CC(void);
 // PORT: func_87F024F4 is declared in port_types.h
 // PORT: D_80126420 is declared in geo.h
 extern void func_87F029B8(void *, s32);
-extern void func_87F02CB0(void *, s32);
+extern void func_87F02CB0(MinigameTwinklePool *, s32);
 extern void func_87F034F0(void *, void *, s32);
 extern void func_87F03BB0(void *, s32);
 extern void func_87F01870(void *);
@@ -2761,7 +2762,7 @@ void func_86107A20(void) {
     func_87F029B8((u8 *)D_8610AD20 + 0x8FD8,
                   *(u8 *)((u8 *)(u32)*(s32 *)((u8 *)D_8610AD20) + 0x2182));
     func_87F0D48C((u8 *)D_8610AD20 + 4, (void *)*(s32 *)((u8 *)D_8610AD20), D_87F119C0);
-    func_87F02CB0((u8 *)D_8610AD20 + 0x8FF8, 0x80);
+    func_87F02CB0((MinigameTwinklePool *)((u8 *)(uintptr_t)D_8610AD20 + 0x8FF8), 0x80); // PORT: TODO blob layout
     func_87F034F0(&D_8610ACF0, (u8 *)D_8610AD20 + 0x9018, 0x20);
     func_87F03BB0((u8 *)D_8610AD20 + 0x903C, 0x40);
     func_87F01870((void *)*(s32 *)((u8 *)D_8610AD20));
@@ -2916,7 +2917,7 @@ void func_861086AC(void) {
 /* PORT: func_87F026E8 is declared in port_types.h */ // PORT: void * where the definition takes a pointer
 extern void func_86109F58();
 extern void func_87F01F34(void *);
-extern void func_87F034CC(void *);
+extern void func_87F034CC(F2684State *);
 
 void func_8610880C(void) {
     s32 var_s0;
@@ -2952,7 +2953,7 @@ void func_8610880C(void) {
         func_87F026E8(D_8610AD20 + 0x8C40, var_s0);
         var_s0 += 0x18C;
     }
-    func_87F034CC(D_8610AD20 + 0x8FF8);
+    func_87F034CC((F2684State *)((u8 *)(uintptr_t)D_8610AD20 + 0x8FF8));
     func_86109F58(D_8610AD20 + 0x905C);
     p = *(struct S **)((u8 *)D_8610AD20 + 0x8FEC); p->f |= 0x10000000;
     p = *(struct S **)((u8 *)D_8610AD20 + 0x8FEC) + 1; p->f |= 0x10000000;

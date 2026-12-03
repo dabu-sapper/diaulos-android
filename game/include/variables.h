@@ -2058,7 +2058,7 @@ extern f32 D_83503E44;
 extern f64 D_83503E48;
 extern s16 D_83503E82;
 extern s16 D_83503E84;
-extern u8 D_83503F30;
+extern struct MinigameTwinklePool D_83503F30; // PORT: twinkle pool (func_87F02CB0)
 extern s32 D_83503F50;
 extern s32 D_83503F54;
 extern u8 D_83503F58[];
@@ -3083,7 +3083,7 @@ extern u8 D_8650D9A0[];
 extern u8 D_8650D9B8[];
 extern s32 D_8650D9D4;
 extern s32 D_8650D9E0[];
-extern u8 D_8650D9F8[];
+extern struct MinigameTwinklePool D_8650D9F8; // PORT: twinkle pool (func_87F02CE0)
 extern u8 D_8650DA18[];
 extern u8 D_8650DA38[];
 extern u8 D_8650DA60[];
@@ -6015,4 +6015,7 @@ extern Color_RGBA8 D_8AC081B0[];
 extern Vec3f D_800948D0;
 extern Color_RGBA8 D_80128C5C;
 extern void *D_80094BB0;
+// PORT: twinkle pools (func_87F02CE0, MinigameTwinklePool) of the prize screen
+extern struct MinigameTwinklePool D_83404808;
+extern struct MinigameTwinklePool D_83404828;
 #endif
