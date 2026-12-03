@@ -2242,10 +2242,10 @@ extern void *func_8004DDF4(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern u8 *func_8004DF38(s32, s32, s32);
+extern u8 *func_8004DF38(void *, s32, s32);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern ColorAdjustment func_87F0AD50(void *, s32, s32);
-extern void *func_8004E018(s32, s32, s32, ColorAdjustment); // PORT: void * where the definition takes a pointer
+extern void *func_8004E018(void *, s32, s32, ColorAdjustment); // PORT: void * where the definition takes a pointer
 // PORT: func_8004C990 is declared in port_types.h
 extern Gfx *func_87F08E3C(void *, s32);
 extern void func_87F024CC(void);

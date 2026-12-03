@@ -185,7 +185,7 @@ extern f32 D_8670BE7C;
 extern s16 D_8670BE80;
 extern s16 D_8670BE84;
 extern Stage55Slot D_8670C980[4][60];
-extern s32 D_8670FF08[12];
+extern void *D_8670FF08[12]; // PORT: pointers (were s32)
 extern Row86706A30 D_867100C8[];
 extern Row86706A30 D_86710C20[];
 extern Row86706A30 D_867111C0[];

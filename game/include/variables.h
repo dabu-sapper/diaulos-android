@@ -3304,16 +3304,16 @@ extern f32 D_8670C8A0;
 extern f32 D_8670C8A4;
 extern f32 D_8670C8A8;
 extern u8* D_8670C900;
-extern s32 D_8670C958;
+extern Gfx *D_8670C958; // PORT: a pointer (was s32)
 extern void* D_8670C95C;
-extern s32 D_8670C960;
+extern void *D_8670C960; // PORT: a pointer (was s32)
 extern void* D_8670C964;
-extern s32 D_8670C968;
-extern s32 D_8670C96C;
-extern s32 D_8670C970;
+extern void *D_8670C968; // PORT: a pointer (was s32)
+extern Gfx *D_8670C96C; // PORT: a pointer (was s32)
+extern void *D_8670C970; // PORT: a pointer (was s32)
 extern f32 D_8670C974;
 extern void* D_8670C978;
-extern s32 D_8670C97C;
+extern void *D_8670C97C; // PORT: a pointer (was s32)
 extern s32 D_8670C984[4][60][4];
 extern s32 D_8670D888;
 extern u8 D_8670D8B8[];
@@ -3327,23 +3327,23 @@ extern u8 D_8670F868[];
 extern u8 D_8670F880[];
 extern u8 D_8670FEB8[];
 extern void* D_8670FEC4;
-extern s32 D_8670FEC8[];
-extern s32 D_8670FED8;
-extern s32 D_8670FEDC;
-extern s32 D_8670FEE0;
-extern s32 D_8670FEE4;
-extern s32 D_8670FEE8;
-extern s32 D_8670FEEC;
-extern s32 D_8670FEF0;
-extern s32 D_8670FEF4;
-extern s32 D_8670FEF8;
-extern s32 D_8670FEFC;
-extern s32 D_8670FF00;
-extern s32 D_8670FF38[];
-extern s32 D_8670FF4C;
-extern s32 D_8670FF50;
+extern void *D_8670FEC8[4]; // PORT: pointers (were s32)
+extern void *D_8670FED8; // PORT: a pointer (was s32)
+extern void *D_8670FEDC; // PORT: a pointer (was s32)
+extern void *D_8670FEE0; // PORT: a pointer (was s32)
+extern void *D_8670FEE4; // PORT: a pointer (was s32)
+extern void *D_8670FEE8; // PORT: a pointer (was s32)
+extern void *D_8670FEEC; // PORT: a pointer (was s32)
+extern void *D_8670FEF0; // PORT: a pointer (was s32)
+extern void *D_8670FEF4; // PORT: a pointer (was s32)
+extern void *D_8670FEF8; // PORT: a pointer (was s32)
+extern void *D_8670FEFC; // PORT: a pointer (was s32)
+extern void *D_8670FF00; // PORT: a pointer (was s32)
+extern void *D_8670FF38[4]; // PORT: pointers (were s32)
+extern void *D_8670FF4C; // PORT: a pointer (was s32)
+extern void *D_8670FF50; // PORT: a pointer (was s32)
 extern void* D_8670FF54;
-extern s32 D_8670FF58;
+extern void *D_8670FF58; // PORT: a pointer (was s32)
 extern f32 D_86710C08[];
 extern s16 D_86710C40[][0xB4];
 extern f32 D_86710C4C;
