@@ -31,9 +31,11 @@ ares to reach the battle plus about 2 minutes per move, and less for the port. `
 
 ## What it does
 
-- Route: `tools/screen_diff/routes/free_battle.route`'s input to the first command menu (1P: Arbok, COM: Alakazam,
-  Rental Only), then per move: A (Battle), the move's C button, a sync point at "<user> used <move>!", a picture every
-  15 frames for 540 frames, then a sync point at the next command menu.
+- Route: `tools/screen_diff/routes/free_battle.route`'s input to the battle's start (1P: Arbok, COM: Alakazam,
+  Rental Only), then per move: a sync point at the command menu (the first one too, so that both games show the menu
+  and its idle camera shots for the same time: their cycle carries over into the next turns' cameras), A (Battle) and
+  the move's C button 120 frames later, a sync point at "<user> used <move>!", and a picture every 15 frames for 540
+  frames.
 - Hooks (same rules in `src/port/xcheck.c` and `tools/ares_ref/ares_ref.cpp`): every 1P Pokémon gets the batch's four
   moves and every COM Pokémon only Splash; every move hits (`@hit`: the hit check's accuracy roll counts as 0, so a
   move still fails only for its own reasons, such as Dream Eater on an awake target); the battle's random seed is

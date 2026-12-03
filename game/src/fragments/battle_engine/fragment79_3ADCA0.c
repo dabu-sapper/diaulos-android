@@ -2326,6 +2326,11 @@ void func_841457C4(void *arg0) {
     }
 }
 
+// An outline of four raw fill rectangles around an HP panel (left and top 1-2 pixels, right and bottom 2-4 pixels out),
+// after func_8413E63C(0, 0, 0, 0). The cycle type is still 1-cycle with the TEX0 * PRIM combiner of the HP digits, so the
+// RDP does not fill: it samples the loaded texture at s = t = 0, a transparent texel, and the outline shows nothing
+// (checked against ares). Fast3D used to stretch the last texture rectangle's texture over it (chrome bars around the
+// panels); libultraship's GfxDpFillRectangle now samples s = t = 0 as the RDP does.
 void func_84145830(arg0) void *arg0; {
     Gfx *temp_v1;
     Gfx *temp_v2;

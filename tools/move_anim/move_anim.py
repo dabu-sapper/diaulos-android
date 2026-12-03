@@ -11,14 +11,16 @@ Usage:
 Stadium 2 uses); a TYPE (FIRE, NORMAL, ...) stands for all moves of that type.
 
 How it works: tools/screen_diff/routes/free_battle.route's input (title -> White City -> Free Battle, Rental Only, six
-rentals each, Arbok leading for 1P against Alakazam) is followed by one turn per move. The battle hooks
+rentals each, Arbok leading for 1P against Alakazam) up to the battle's start is followed by one turn per move. The battle hooks
 (PORT_XCHECK_MOVES1/2 in src/port/xcheck.c, ARES_REF_MOVES1/2 in tools/ares_ref) give every 1P Pokémon the batch's
 four moves and every COM Pokémon only Splash (which has no animation), every move hits (@hit: the hit check's accuracy
 roll counts as 0 on both sides, PORT_XCHECK_HIT / ARES_REF_HIT), and both games draw the same random numbers
 (@rng: the battle's seed, and guRandom / the camera LCG restart at each move). Each turn presses A (Battle) and the
-move's C button (C-Up, C-Right, C-Down, C-Left = slots 1-4), waits for the move's presentation to start (sync:anim1:
-the "<user> used <move>!" message, which the animation follows), then takes a picture every STEP frames for LENGTH frames, and waits for the next
-command menu (sync:cmd). The sync points line both games up at each move's start, whatever their speed before.
+move's C button (C-Up, C-Right, C-Down, C-Left = slots 1-4) 120 frames after the command menu comes up (sync:cmd, the
+first menu too: the port reaches it about 65 frames before ares, and the menu's idle camera shots run on a cycle that
+carries over into the next turns' cameras), waits for the move's presentation to start (sync:anim1: the
+"<user> used <move>!" message, which the animation follows), then takes a picture every STEP frames for LENGTH frames.
+The sync points line both games up at each menu and each move's start, whatever their speed before.
 
 A batch holds up to four moves; a move that would upset the turns after it (charging, recharging, switching out,
 fainting the user, locking it into a move, ending the battle) goes last in its batch (SOLO below), and a charging
@@ -96,7 +98,8 @@ def batches(moves):
 
 
 def prefix_lines():
-    """free_battle.route up to the battle's first command menu (its battle_start / command_menu shots dropped)."""
+    """free_battle.route up to the battle's start (its shots dropped, and its last line, the wait for the first command
+    menu: make_route waits for that menu with a sync point instead)."""
     lines = []
     for raw in open(PREFIX_ROUTE, encoding="utf-8"):
         line = raw.split("#", 1)[0].strip()
@@ -105,7 +108,8 @@ def prefix_lines():
         line = " ".join(t for t in line.split() if not t.lower().startswith("shot:"))
         if line:
             lines.append(line)
-    return lines
+    assert lines[-1].isdigit(), lines[-1]  # the wait for the first command menu
+    return lines[:-1]
 
 
 def make_route(batch, seed):
@@ -117,12 +121,11 @@ def make_route(batch, seed):
            "@hit\n",
            "@window %d %d\n" % WINDOW]
     out += [l + "\n" for l in prefix_lines()]
-    first = True
     for slot, m in enumerate(batch):
         label = "%03d_%s" % (m["id"], m["name"])
-        # the first menu: as free_battle.route's command_menu checkpoint; later ones: 120 frames after sync:cmd
-        out.append(("# %s (slot %d)\n" % (label, slot + 1)) + ("" if first else "sync:cmd 120\n"))
-        first = False
+        # every command menu, the first too: 120 frames after sync:cmd, so that both games have shown the menu (and its
+        # idle camera shots, whose cycle carries over into the next turns) for the same time when the move is picked
+        out.append("# %s (slot %d)\nsync:cmd 120\n" % (label, slot + 1))
         out.append("A 290 %s sync:anim1\n" % C_BUTTONS[slot])
         for capture in range(2 if m["effect"] in CHARGE else 1):
             if capture:
