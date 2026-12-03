@@ -1,12 +1,5 @@
 #include "global.h"
 #include "fragment34.h"
-#include "3280.h"
-#include "56F90.h"
-#include "audio_cue_dispatch.h"
-#include "dp_intro.h"
-#include "65820.h"
-#include "controller.h"
-#include "fragment30_globals.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void ModelRenderer_InitDisplayRoots(void);
@@ -15,7 +8,9 @@ u8 StageContext_GetFadeMode(void);
 
 
 /* mkdraft:func_88500020 begin */
+extern u8 *func_88500CF0(u8);
 extern s8 D_8850D6D8[];
+extern u8 D_8850D678[];
 
 
 extern CopyRecord88500020 D_8850D6E0;
@@ -58,11 +53,14 @@ void func_88500020(void) {
 }
 /* mkdraft:func_88500020 end */
 
+extern void func_8850A0EC(s32);
 extern s32 func_88504E94(s32);
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
 extern void func_8005A0F4(s32);
 extern void func_88503830(s32, s32);
+extern void func_88507FA8(s32);
+extern s32 func_80001FF0(void);
 extern void StageFade_StartFromTransparent(s32);
 void func_885002A0(s32 mode) {
     D_8850D670 = mode;
@@ -97,6 +95,8 @@ void func_885002A0(s32 mode) {
     }
 }
 
+extern void func_885002A0(s32);
+extern void func_8850A0EC(s32);
 
 void func_88500460(s32 arg0) {
     D_8850D6CC = arg0;
@@ -121,6 +121,7 @@ void func_88500460(s32 arg0) {
 #endif
 
 M2C_UNK func_80008648();                            /* extern */
+M2C_UNK BgStage_DrawFrame();                            /* extern */
 void func_80049064(s32 x, s32 y, s32 mode, const char *text); /* extern */ // PORT: as defined in game/src/47580.c
 M2C_UNK func_800496A4(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_800498C4();                            /* extern */
@@ -128,6 +129,7 @@ M2C_UNK func_800499EC();                            /* extern */
 /* PORT: func_8004C874 is declared in port_types.h */                /* extern */
 M2C_UNK func_88004180();                            /* extern */
 M2C_UNK func_8850C998();                            /* extern */
+extern s32 D_880068B8;
 
 void func_88500494(void) {
     BgStage_DrawFrame();
@@ -143,9 +145,12 @@ void func_88500494(void) {
     func_88004180();
     func_80008648();
 }
-
-
+extern s32 D_880068B4;
+extern u8 *D_80087200;
+extern void func_800226C0(s32);
+extern void func_80057944(u8);
 extern s32 func_88504E94(s32);
+extern s32 func_8850CED8(s32);
 extern s32 fragment29_main(u8);
 
 // Steps the state machine at D_8850D670 while D_880068B4 is set. Returns 0 once
@@ -163,10 +168,10 @@ s32 func_8850052C(void) {
                 }
                 break;
             case 1:
-                if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
+                if (*(u16 *)(D_80087200 + 8) & 0x4000) {
                     func_800226C0(3);
                     func_885002A0(7);
-                } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
+                } else if (*(u16 *)(D_80087200 + 8) & 0x8000) {
                     func_800226C0(2);
                     func_885002A0(2);
                 }
@@ -260,9 +265,13 @@ s32 func_8850052C(void) {
     }
     return result;
 }
+
+extern s32 StageFade_StartFromOpaque(s32);
+extern s32 func_80064D28(void);
 extern s32 func_880040D4(void);
 extern s32 func_8850AEA8(void);
 extern s32 D_8850D674;
+extern s32 D_88523018;
 
 // Fragment 34's main loop. Starts an opaque fade whose duration is the VI
 // count from func_80001FF0 times 0.3f, halved and truncated to 16 bits
@@ -276,7 +285,7 @@ s32 func_8850089C(void) {
 
     StageFade_StartFromOpaque((u32) (((f32) func_80001FF0() * 0.3f) / 2) & 0xFFFF);
     do {
-        if (D_88523018.state != 3) {
+        if (D_88523018 != 3) {
             func_80064D28();
         }
         func_8850AEA8();
@@ -289,11 +298,17 @@ s32 func_8850089C(void) {
 }
 
 /* mkdraft:func_885009D0 begin */
-
-
-
-
+extern s32 D_80128C64;
+extern s32 D_880068B4;
+extern s32 D_880068B8;
+extern s32 D_8800ECC0;
+extern s32 D_8800ECC4;
+extern s32 D_8800ECC8;
+extern s32 D_8800ECF4;
+extern s32 D_8800ECF8;
+extern s32 D_8800ED08;
 extern s32 D_8850D674;
+extern s32 D_88523018;
 
 void *PokeIcon_AllocLoadContext(s32);          /* extern */ // PORT: void * where the definition takes a pointer
 s32 func_800476A0(s32 *, s32);   /* extern */
@@ -332,9 +347,9 @@ s32 func_885009D0(void) {
     D_8800ECEC = func_8004C990(0x33, 5);
     func_8004C8C0(0xBF);
     D_8800ECF4 = func_8004C990(0xBF, 5);
-    D_8800ECF8 = (u8 *)func_8004C990(0xBF, 4);
-    func_800476A0((s32 *)&D_8800ED08, 1);
-    func_800476FC((s32 *)&D_8800ED08, 1);
+    D_8800ECF8 = func_8004C990(0xBF, 4);
+    func_800476A0(&D_8800ED08, 1);
+    func_800476FC(&D_8800ED08, 1);
     func_8004C8C0(0x147);
     func_8004C8C0(0x148);
     func_8004C8C0(0x146);
@@ -359,7 +374,7 @@ s32 func_885009D0(void) {
     D_8850D6C9 = -1;
     func_8850C948();
     func_88504A54();
-    D_88523018.state = 0;
+    D_88523018 = 0;
     return func_88004014();
 }
 /* mkdraft:func_885009D0 end */
@@ -395,6 +410,7 @@ M2C_UNK func_8850089C();                            /* extern */
 M2C_UNK func_885009D0();                            /* extern */
 /* PORT: main_pool_pop_state is declared in main_pool.h */               /* extern */
 /* PORT: main_pool_push_state is declared in main_pool.h */              /* extern */
+extern s32 D_8800687C;
 
 s32 func_88500C10(s32 arg0, M2C_UNK arg1) {
     void *sp24; // PORT: a pointer (was 32-bit)

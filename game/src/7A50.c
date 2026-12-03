@@ -1,6 +1,5 @@
 #include "global.h"
 #include "7A50.h"
-#include "3280.h"
 
 
 S1_unk_D_800A7440* GfxRect_SetBounds(S1_unk_D_800A7440* arg0, s16 x1, s16 y1, s16 x2, s16 y2) {
@@ -130,5 +129,5 @@ void GfxImage_ClearDepthRectangle(Gfx **displayList, s32 x, s32 y, s32 width, s3
 }
 
 void GfxImage_FillCurrent(void *arg0, u16 arg1) {
-    GfxImage_FillRectangle(arg0, 0, 0, (s32)((GfxImage *)D_80087220)->width, (s32)((GfxImage *)D_80087220)->height, (arg1 << 0x10) | arg1);
+    GfxImage_FillRectangle(arg0, 0, 0, (s32) (*(u16 *)((u8 *)(D_80087220) + (4))), (s32) (*(u16 *)((u8 *)(D_80087220) + (6))), (arg1 << 0x10) | arg1);
 }

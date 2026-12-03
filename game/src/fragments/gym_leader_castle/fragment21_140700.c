@@ -1,7 +1,5 @@
 #include "global.h"
 #include "fragment21.h"
-#include "audio_cue_dispatch.h"
-#include "4CC20.h"
 
 /* func_82500780 is in its own file so that its function static
  * D_82508F7C can be pinned (see datamig_bss.ld). IDO keeps a function
@@ -16,6 +14,7 @@
 #define ENTRY (D_82508D10 + idx * 0x3C) // 0x3C-byte record of entry idx
 extern s32 D_82508798;
 // PORT: func_8004C990 is declared in port_types.h
+extern void func_800226C0(s32);
 s32 func_82500780(s32 arg0, u8 *arg1) {
     static s16 D_82508F7C;
     s32 pad0; // unused locals keep the retail stack layout

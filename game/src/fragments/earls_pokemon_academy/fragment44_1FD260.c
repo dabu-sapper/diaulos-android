@@ -1,14 +1,8 @@
 #include "global.h"
 #include "fragment44.h"
-#include "47580.h"
-#include "638E0.h"
-#include "641E0.h"
-#include "4AC10.h"
-#include "4F800.h"
-#include "4C2E0.h"
-#include "44E70.h"
 
 
+extern void Ui_DrawGradientQuad(s32, s32, u16, u16, s32 *, s32 *);
 s32 func_8AF0EFF0(void *arg0) {
     void *temp_v0;
 
@@ -51,6 +45,7 @@ s32 func_8AF0F040(s32 mode, void *record) {
     return 0;
 }
 
+extern void func_800504BC(s16 *);
 
 void func_8AF0F1A0(s32 mode, void *record) {
     s16 index;
@@ -67,6 +62,8 @@ void func_8AF0F1A0(s32 mode, void *record) {
     }
 }
 
+extern s32 func_80063BB8(u8);
+extern u8 func_80062D98(u8);
 extern u8 *func_8AF12410(u8 *, s16);
 
 void func_8AF0F220(u8 code) {
@@ -100,11 +97,14 @@ extern void *func_8AF00504(s16);
 extern s32 func_8AF003A8(s16);
 extern void func_8AC06E98(void *);
 extern s32 func_8AC06D8C(s32, s32);
+extern void func_8004E308(void *, void *, void *);
 extern void func_8AC02C80(s32, s32, s32, void *);
 extern void func_8AF0F220(u8);
 
 extern void func_8004C4B0();
 extern s32 func_8004C8C0(s32);
+extern void func_800476A0(void *, s32);
+extern void func_800476FC(void *, s32);
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_80047738(s32, s32, s32, s32);
 extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
@@ -408,7 +408,7 @@ extern void func_8AC007FC(void);
 extern s32 func_80044144(void *); // PORT: void * where the definition takes a pointer
 extern void func_8AF00130(s32);
 extern void func_8AC06D70(void *, u32, u32, s32);
-
+extern void *D_8AF263C0;
 
 s32 func_8AF1000C(void) {
     s16 result;
@@ -474,6 +474,7 @@ s32 func_8AF1025C(s16 code) {
     return result;
 }
 
+extern void Gfx_DrawTextureRgba16(s16, s16, s16, s16, u8 *, s16, s32);
 
 /* Preserve one logical source line for IDO's instruction scheduling. */
 void func_8AF102AC(s16 x, s16 y, u8 *image) { \
@@ -512,6 +513,8 @@ void func_8AF102AC(s16 x, s16 y, u8 *image) { \
 
 struct B4410State;
 extern s32 func_8004410C(struct B4410State *, s32);
+extern Gfx *D_800D0510;
+extern Gfx D_80094E38[];
 
 void func_8AF1043C(void) {
     s32 i;
@@ -658,24 +661,24 @@ void func_8AF10938(u8 *arg0, s32 arg1, s32 arg2) {
 
 
 void func_8AF10944(void) {
-    D_8AF300C8->unk_02 &= ~1;
-    D_8AF300CC->unk_02 &= ~1;
-    D_8AF300D0->unk_02 &= ~1;
+    *(u16 *)((u8 *)D_8AF300C8 + 2) &= ~1;
+    *(u16 *)((u8 *)D_8AF300CC + 2) &= ~1;
+    *(u16 *)((u8 *)D_8AF300D0 + 2) &= ~1;
     func_8AF10938(D_8AF30128, (s32)0xC3A05AFF, (s32)0xE1C38CFF);
     func_8AF10938(D_8AF3012C, (s32)0xC3A05AFF, (s32)0xE1C38CFF);
     func_8AF10938(D_8AF30130, (s32)0xC3A05AFF, (s32)0xE1C38CFF);
     if (D_8AF31000 == 0) {
         switch (D_8AF300C4) {
         case 0:
-            D_8AF300C8->unk_02 |= 1;
+            *(u16 *)((u8 *)D_8AF300C8 + 2) |= 1;
             func_8AF10938(D_8AF30128, (s32)0xFFFF00FF, (s32)0xFFFF00FF);
             break;
         case 2:
-            D_8AF300CC->unk_02 |= 1;
+            *(u16 *)((u8 *)D_8AF300CC + 2) |= 1;
             func_8AF10938(D_8AF3012C, (s32)0xFFFF00FF, (s32)0xFFFF00FF);
             break;
         case 1:
-            D_8AF300D0->unk_02 |= 1;
+            *(u16 *)((u8 *)D_8AF300D0 + 2) |= 1;
             func_8AF10938(D_8AF30130, (s32)0xFFFF00FF, (s32)0xFFFF00FF);
             break;
         }
@@ -769,20 +772,20 @@ void func_8AF10D08(void) {
     D_8AF30130 = (void *)func_8AC06D8C(page, 0x6B5F3230);
     D_8AF30134 = (void *)func_8AC06D8C(page, 0x6E6E6E6E);
     D_8AF30138 = (void *)func_8AC06D8C(page, 0x6E5F6E5F);
-    D_8AF30134->unk_02 &= 0xFFFE;
-    D_8AF30134->unk_02 &= 0xFFFD;
+    *(u16 *)((u8 *)D_8AF30134 + 2) &= 0xFFFE;
+    *(u16 *)((u8 *)D_8AF30134 + 2) &= 0xFFFD;
     D_8AF3013C = (void *)func_8AC06D8C(page, 0x74747474);
     D_8AF30140 = (void *)func_8AC06D8C(page, 0x745F745F);
-    D_8AF3013C->unk_02 &= 0xFFFE;
-    D_8AF3013C->unk_02 &= 0xFFFD;
+    *(u16 *)((u8 *)D_8AF3013C + 2) &= 0xFFFE;
+    *(u16 *)((u8 *)D_8AF3013C + 2) &= 0xFFFD;
     D_8AF30144 = (void *)func_8AC06D8C(page, 0x6B6B6B6B);
     D_8AF30148 = (void *)func_8AC06D8C(page, 0x6B5F6B5F);
-    D_8AF30144->unk_02 &= 0xFFFE;
-    D_8AF30144->unk_02 &= 0xFFFD;
+    *(u16 *)((u8 *)D_8AF30144 + 2) &= 0xFFFE;
+    *(u16 *)((u8 *)D_8AF30144 + 2) &= 0xFFFD;
     D_8AF3014C = (void *)func_8AC06D8C(page, 0x6B326B32);
     D_8AF30150 = (void *)func_8AC06D8C(page, 0x6B5F325F);
-    D_8AF3014C->unk_02 &= 0xFFFE;
-    D_8AF3014C->unk_02 &= 0xFFFD;
+    *(u16 *)((u8 *)D_8AF3014C + 2) &= 0xFFFE;
+    *(u16 *)((u8 *)D_8AF3014C + 2) &= 0xFFFD;
     func_8004E308((void *)D_8AF30138, (void *)func_8AF10570, NULL);
     func_8004E308((void *)D_8AF30140, (void *)func_8AF1060C, NULL);
     func_8004E308((void *)D_8AF30148, (void *)func_8AF106A8, NULL);
@@ -790,8 +793,8 @@ void func_8AF10D08(void) {
     page = func_8AF003A8(0x35);
     func_8AC02C80(page, 0x74697431, 0x74697432, D_8AF300E8);
     D_8AF30114 = (void *)func_8AC06D8C(page, 0x7469746C);
-    D_8AF30114->unk_30 = 0x36;
-    D_8AF30114->unk_32 = 0x10;
+    *(s16 *)((u8 *)D_8AF30114 + 0x30) = 0x36;
+    *(s16 *)((u8 *)D_8AF30114 + 0x32) = 0x10;
     D_8AF26F1C = func_8AC01354(D_8AF26A58, 10);
     D_8AF26F20 = func_8AC01354(D_8AF26DD8, 9);
     D_8AF26F24 = func_8AC01354(D_8AF26B98, 18);
@@ -823,14 +826,14 @@ void func_8AF10D08(void) {
     }
 scale:
     if (D_8AF31000 != 0) {
-        D_8AF300B8->unk_40 = 0.6f;
-        D_8AF300B8->unk_44 = 0.6f;
-        D_8AF300BC->unk_40 = 0.01f;
-        D_8AF300BC->unk_44 = 0.01f;
-        D_8AF300C0->unk_40 = 0.01f;
-        D_8AF300C0->unk_44 = 0.01f;
-        D_8AF300B8->unk_48 = 120.0f;
-        D_8AF300B8->unk_4C = 180.0f;
+        *(f32 *)((u8 *)D_8AF300B8 + 0x40) = 0.6f;
+        *(f32 *)((u8 *)D_8AF300B8 + 0x44) = 0.6f;
+        *(f32 *)((u8 *)D_8AF300BC + 0x40) = 0.01f;
+        *(f32 *)((u8 *)D_8AF300BC + 0x44) = 0.01f;
+        *(f32 *)((u8 *)D_8AF300C0 + 0x40) = 0.01f;
+        *(f32 *)((u8 *)D_8AF300C0 + 0x44) = 0.01f;
+        *(f32 *)((u8 *)D_8AF300B8 + 0x48) = 120.0f;
+        *(f32 *)((u8 *)D_8AF300B8 + 0x4C) = 180.0f;
     }
     func_8AC0080C(4);
 }
@@ -888,8 +891,8 @@ s16 func_8AF113D8(void) {
                 func_8AF00130(0xC0);
                 D_8AF31000 = 5;
                 D_8AF30FF8 = 0;
-                D_8AF30118 = (s32)D_8AF300A8->unk_48;
-                D_8AF3011A = (s32)D_8AF300A8->unk_4C;
+                D_8AF30118 = (s32)*(f32 *)((u8 *)D_8AF300A8 + 0x48);
+                D_8AF3011A = (s32)*(f32 *)((u8 *)D_8AF300A8 + 0x4C);
                 func_8AF10840();
             }
             break;
@@ -904,8 +907,8 @@ s16 func_8AF113D8(void) {
                 D_8AF30FFC = 0;
                 D_8AF31002 = 0;
                 D_8AF31004 = 0;
-                D_8AF30118 = (s32)D_8AF300AC->unk_48;
-                D_8AF3011A = (s32)D_8AF300AC->unk_4C;
+                D_8AF30118 = (s32)*(f32 *)((u8 *)D_8AF300AC + 0x48);
+                D_8AF3011A = (s32)*(f32 *)((u8 *)D_8AF300AC + 0x4C);
                 func_8AF10840();
             }
             break;
@@ -917,8 +920,8 @@ s16 func_8AF113D8(void) {
                 D_8AF31000 = 6;
                 D_8AF30FFA = 0;
                 D_8AF30FFE = 0;
-                D_8AF30118 = (s32)D_8AF300B0->unk_48;
-                D_8AF3011A = (s32)D_8AF300B0->unk_4C;
+                D_8AF30118 = (s32)*(f32 *)((u8 *)D_8AF300B0 + 0x48);
+                D_8AF3011A = (s32)*(f32 *)((u8 *)D_8AF300B0 + 0x4C);
                 func_8AF10840();
             }
             break;
@@ -1053,8 +1056,8 @@ s16 func_8AF113D8(void) {
             break;
         }
         scale = 1.1f;
-        D_8AF300B4->unk_40 = scale;
-        D_8AF300B4->unk_44 = scale;
+        *(f32 *)((u8 *)D_8AF300B4 + 0x40) = scale;
+        *(f32 *)((u8 *)D_8AF300B4 + 0x44) = scale;
         break;
     case 1:
     case 5:
@@ -1147,41 +1150,43 @@ s16 func_8AF113D8(void) {
     func_8AF10944();
     switch (*(u16 *)&D_8AF31000) {
     case 1:
-        D_8AF30134->unk_02 |= 1;
-        D_8AF3013C->unk_02 &= 0xFFFE;
-        D_8AF30144->unk_02 &= 0xFFFE;
-        D_8AF3014C->unk_02 &= 0xFFFE;
+        *(u16 *)((u8 *)D_8AF30134 + 2) |= 1;
+        *(u16 *)((u8 *)D_8AF3013C + 2) &= 0xFFFE;
+        *(u16 *)((u8 *)D_8AF30144 + 2) &= 0xFFFE;
+        *(u16 *)((u8 *)D_8AF3014C + 2) &= 0xFFFE;
         break;
     case 4:
-        D_8AF30134->unk_02 &= 0xFFFE;
-        D_8AF3013C->unk_02 |= 1;
-        D_8AF30144->unk_02 &= 0xFFFE;
-        D_8AF3014C->unk_02 &= 0xFFFE;
+        *(u16 *)((u8 *)D_8AF30134 + 2) &= 0xFFFE;
+        *(u16 *)((u8 *)D_8AF3013C + 2) |= 1;
+        *(u16 *)((u8 *)D_8AF30144 + 2) &= 0xFFFE;
+        *(u16 *)((u8 *)D_8AF3014C + 2) &= 0xFFFE;
         break;
     case 2:
-        D_8AF30134->unk_02 &= 0xFFFE;
-        D_8AF3013C->unk_02 &= 0xFFFE;
-        D_8AF30144->unk_02 |= 1;
-        D_8AF3014C->unk_02 &= 0xFFFE;
+        *(u16 *)((u8 *)D_8AF30134 + 2) &= 0xFFFE;
+        *(u16 *)((u8 *)D_8AF3013C + 2) &= 0xFFFE;
+        *(u16 *)((u8 *)D_8AF30144 + 2) |= 1;
+        *(u16 *)((u8 *)D_8AF3014C + 2) &= 0xFFFE;
         break;
     case 3:
-        D_8AF30134->unk_02 &= 0xFFFE;
-        D_8AF3013C->unk_02 &= 0xFFFE;
-        D_8AF30144->unk_02 |= 1;
-        D_8AF3014C->unk_02 |= 1;
+        *(u16 *)((u8 *)D_8AF30134 + 2) &= 0xFFFE;
+        *(u16 *)((u8 *)D_8AF3013C + 2) &= 0xFFFE;
+        *(u16 *)((u8 *)D_8AF30144 + 2) |= 1;
+        *(u16 *)((u8 *)D_8AF3014C + 2) |= 1;
         break;
     case 0:
     default:
-        D_8AF30134->unk_02 &= 0xFFFE;
-        D_8AF3013C->unk_02 &= 0xFFFE;
-        D_8AF30144->unk_02 &= 0xFFFE;
-        D_8AF3014C->unk_02 &= 0xFFFE;
+        *(u16 *)((u8 *)D_8AF30134 + 2) &= 0xFFFE;
+        *(u16 *)((u8 *)D_8AF3013C + 2) &= 0xFFFE;
+        *(u16 *)((u8 *)D_8AF30144 + 2) &= 0xFFFE;
+        *(u16 *)((u8 *)D_8AF3014C + 2) &= 0xFFFE;
         break;
     }
     return ret;
 }
 
 
+extern void func_800498C4(void);
+extern void func_800499EC(void);
 void func_8AF12398(void) {
     func_800498C4();
     func_800499EC();
@@ -1224,6 +1229,7 @@ u8 *func_8AF12410(u8 *pixels, s16 count) {
     return pixels;
 }
 
+extern struct MenuGridEntry D_8AF316C8[];
 
 
 void func_8AF124A8(s16 category) {
@@ -1266,6 +1272,7 @@ void func_8AF124A8(s16 category) {
     func_8AF12410(destination, count);
 }
 
+extern struct MenuGridEntry D_8AF316C8[];
 
 u8 *func_8AF125D0(s16 category) {
     u8 *output;
@@ -1328,6 +1335,7 @@ u8 *func_8AF1271C(u8 *output, s16 *table, u16 mask) { \
     return func_8AF12410(destination, count);
 }
 
+extern s16 *D_8AF2BA90[];
 
 void func_8AF127E8(s16 group, s16 selected) {
     char *heading;
@@ -1392,6 +1400,9 @@ s32 func_8AF129F8(u8 arg0) {
     }
 }
 
+extern u8 func_80062D5C(u8);
+extern u8 func_80062E10(u8);
+extern u8 func_80062DD4(u8);
 
 void func_8AF12A4C(u8 *record) {
     u8 id;
@@ -1402,10 +1413,10 @@ void func_8AF12A4C(u8 *record) {
     id = record[0];
     category = record[1];
     texture_index = id - 1;
-    D_8AF31178->unk_30 = 6;
-    D_8AF31178->unk_32 = texture_index;
-    D_8AF3117C->unk_30 = 7;
-    D_8AF3117C->unk_32 = texture_index;
+    *(s16 *)((u8 *)D_8AF31178 + 0x30) = 6;
+    *(s16 *)((u8 *)D_8AF31178 + 0x32) = texture_index;
+    *(s16 *)((u8 *)D_8AF3117C + 0x30) = 7;
+    *(s16 *)((u8 *)D_8AF3117C + 0x32) = texture_index;
     D_8AF316B2[0] = func_80062D5C(id);
     D_8AF316B2[1] = func_80062E10(id);
     rate = func_80062DD4(id);
@@ -1418,20 +1429,20 @@ void func_8AF12A4C(u8 *record) {
         func_8004C54C(0x2F, (void *)func_8004C874(0xC, D_8AF263C4[category]));
         func_8004C54C(0x3D, (void *)D_8AF314A0);
         func_8004C54C(0x3F, (void *)D_8AF315A0);
-        D_8AF31188->unk_30 = 0x3B;
-        D_8AF31188->unk_32 = 0x9F;
+        *(s16 *)((u8 *)D_8AF31188 + 0x30) = 0x3B;
+        *(s16 *)((u8 *)D_8AF31188 + 0x32) = 0x9F;
         break;
     case 1:
         func_8004C54C(0x3F, (void *)D_8AF315A0);
-        D_8AF31188->unk_30 = 0x3B;
-        D_8AF31188->unk_32 = 0xA0;
+        *(s16 *)((u8 *)D_8AF31188 + 0x30) = 0x3B;
+        *(s16 *)((u8 *)D_8AF31188 + 0x32) = 0xA0;
         break;
     case 2:
         func_8004C54C(0x2F, (void *)func_8004C874(0xC, D_8AF263C4[category]));
         func_8004C54C(0x3E, (void *)D_8AF314A0);
         func_8004C54C(0x3F, (void *)D_8AF315A0);
-        D_8AF31188->unk_30 = 0x3B;
-        D_8AF31188->unk_32 = 0xA1;
+        *(s16 *)((u8 *)D_8AF31188 + 0x30) = 0x3B;
+        *(s16 *)((u8 *)D_8AF31188 + 0x32) = 0xA1;
         break;
     }
     func_8004C54C(0x31, (void *)D_8AF312A0);
@@ -1439,17 +1450,17 @@ void func_8AF12A4C(u8 *record) {
     func_8004C594(2, D_8AF316B0);
     D_8AF31D78 = func_8AF129F8(id);
     if (D_8AF31D78 >= 0) {
-        D_8AF3118C->unk_32 = D_8AF31D78 + 0xA8;
-        D_8AF3118C->unk_02 |= 1;
-        D_8AF31190->unk_02 |= 1;
+        *(s16 *)((u8 *)D_8AF3118C + 0x32) = D_8AF31D78 + 0xA8;
+        *(u16 *)((u8 *)D_8AF3118C + 2) |= 1;
+        *(u16 *)((u8 *)D_8AF31190 + 2) |= 1;
     } else {
-        D_8AF3118C->unk_02 &= ~1;
-        D_8AF31190->unk_02 &= ~1;
+        *(u16 *)((u8 *)D_8AF3118C + 2) &= ~1;
+        *(u16 *)((u8 *)D_8AF31190 + 2) &= ~1;
     }
     if (record[2] != 0) {
-        D_8AF31180->unk_32 = 0xA2;
+        *(s16 *)((u8 *)D_8AF31180 + 0x32) = 0xA2;
     } else {
-        D_8AF31180->unk_32 = 0x67;
+        *(s16 *)((u8 *)D_8AF31180 + 0x32) = 0x67;
     }
     if (D_8AF316B2[0] >= 2) {
         sprintf(D_8AF311A0, D_8AF29778, D_8AF316B2[0]);
@@ -1551,14 +1562,14 @@ void func_8AF12EB8(void) {
     func_8004E308(fifth, (void *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
     func_8004E308(sixth, (void *)Fragment43_FillRectangleCallback, (s32 *)0xFFF1);
     D_8AF31188 = (void *)func_8AC06D8C(page, 0x7469746C);
-    D_8AF31188->unk_30 = 0x3B;
-    D_8AF31188->unk_32 = 0x9F;
+    *(s16 *)((u8 *)D_8AF31188 + 0x30) = 0x3B;
+    *(s16 *)((u8 *)D_8AF31188 + 0x32) = 0x9F;
     D_8AF3118C = (void *)func_8AC06D8C(page, 0x62756E32);
-    D_8AF3118C->unk_30 = 0x3B;
-    D_8AF3118C->unk_32 = 0xA8;
+    *(s16 *)((u8 *)D_8AF3118C + 0x30) = 0x3B;
+    *(s16 *)((u8 *)D_8AF3118C + 0x32) = 0xA8;
     D_8AF31180 = (void *)func_8AC06D8C(page, 0x736C6966);
-    D_8AF31180->unk_30 = 0x3B;
-    D_8AF31180->unk_32 = 0xA2;
+    *(s16 *)((u8 *)D_8AF31180 + 0x30) = 0x3B;
+    *(s16 *)((u8 *)D_8AF31180 + 0x32) = 0xA2;
     D_8AF31178 = (void *)func_8AC06D8C(page, 0x77617A61);
     D_8AF3117C = (void *)func_8AC06D8C(page, 0x62756E5F);
     D_8AF31190 = (void *)func_8AC06D8C(page, 0x6D61726B);
@@ -1597,6 +1608,13 @@ extern s32 func_8AC06630(s16, void *);
 extern void func_8AC0619C(void *, u16);
 extern void func_8AC06220(void *, u16);
 extern void func_8AC063AC(void *, u16);
+struct MenuInputState {
+    u8 header[6];
+    u16 held;
+    u16 pressed;
+    u16 unknown;
+    u16 repeat;
+};
 
 s32 func_8AF133C0(void) {
     s16 result;
@@ -1613,9 +1631,9 @@ s32 func_8AF133C0(void) {
     old_row = D_8AF316A6;
     func_8AC007FC();
     if (D_8AF31198 < 4) {
-        D_8AF31194->unk_02 |= 2;
+        *(u16 *)((u8 *)D_8AF31194 + 2) |= 2;
     } else {
-        D_8AF31194->unk_02 &= 0xFFFD;
+        *(u16 *)((u8 *)D_8AF31194 + 2) &= 0xFFFD;
     }
     result = 14;
     if (D_8AF316BC != 0) {
@@ -1670,10 +1688,16 @@ s32 func_8AF133C0(void) {
 }
 
 extern void func_8AC0077C(s32, s32, s32, s32);
+extern void func_800496A4(s32, s32);
+extern void func_8004972C(s32, s32, s32, s32);
+extern void func_800495BC(s32, s32, void *);
 extern void func_8AC00738(void);
 extern s32 func_8AC0665C(void *, s16);
 extern s32 func_8AC0672C(void *, s16);
 extern void func_8AC05F00(void *);
+extern void func_8004B314(s32, s32, s32, s32);
+extern Color_RGBA8 D_8AC081B0[];
+extern u32 D_8AF2BDC4;
 
 void func_8AF13718(void) {
     s32 pad;
@@ -1703,8 +1727,8 @@ void func_8AF13718(void) {
     x2 = *(s16 *)((u8 *)D_8AF31184 + 0xC) + *(s16 *)((u8 *)D_8AF31184 + 8);
     y2 = *(s16 *)((u8 *)D_8AF31184 + 0xE) + *(s16 *)((u8 *)D_8AF31184 + 0xA);
     func_8AC0077C(x, y, x2, y2);
-    D_8AF3118C->unk_02 &= 0xFFFD;
-    D_8AF31190->unk_02 &= 0xFFFD;
+    *(u16 *)((u8 *)D_8AF3118C + 2) &= 0xFFFD;
+    *(u16 *)((u8 *)D_8AF31190 + 2) &= 0xFFFD;
     func_800498C4();
     func_800496A4(4, 0);
     entry = D_8AF316C8;
@@ -1731,15 +1755,15 @@ void func_8AF13718(void) {
                     }
                     color = &D_8AC081B0[entry->palette];
                     func_8004972C(color->r, color->g, color->b, alpha);
-                    if (col == D_8AF316A4 && row == D_8AF316A6 && (D_8AF3118C->unk_02 & 1)) {
+                    if (col == D_8AF316A4 && row == D_8AF316A6 && (*(u16 *)((u8 *)D_8AF3118C + 2) & 1)) {
                         p = &tmp;
                         *p = *color;
                         tmp.a = 0xFF;
                         *(F8AF13718_Word *)((u8 *)D_8AF3118C + 0x28) = *(F8AF13718_Word *)p;
                         *(F8AF13718_Word *)((u8 *)D_8AF3118C + 0x2C) = *(F8AF13718_Word *)p;
                         *(F8AF13718_Word *)((u8 *)D_8AF31190 + 0x2C) = *(F8AF13718_Word *)p;
-                        D_8AF3118C->unk_02 |= 2;
-                        D_8AF31190->unk_02 |= 2;
+                        *(u16 *)((u8 *)D_8AF3118C + 2) |= 2;
+                        *(u16 *)((u8 *)D_8AF31190 + 2) |= 2;
                     }
                     func_800495BC(px, py, func_8004C874(6, kind - 1));
                 }

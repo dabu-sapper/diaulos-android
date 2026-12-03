@@ -1,21 +1,17 @@
 #include "global.h"
 #include "fragment52.h"
-#include "3FBE0.h"
-#include "3280.h"
-#include "3A00.h"
-#include "4CC20.h"
-#include "fragment64_shared.h"
-#include "geo.h"
 
 
 extern void func_87F05FB0(f32 out[4][4], f32 basis[4][4], f32 *pos, u16 *angles, void *arg4);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_328C20.c
-void func_86408D00(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
+extern s32 D_80094908;
+void func_86408D00(s32 arg0, s32 arg1) {
     if (arg0 == 2) {
-        func_87F05FB0(&arg1->unk_060, D_80094908->unk_60.mtxf.mf, &arg1->unk_024, &arg1->unk_01E, &arg1->unk_030);
+        func_87F05FB0(arg1 + 0x60, D_80094908 + 0x64, arg1 + 0x24, arg1 + 0x1E, arg1 + 0x30);
     }
 }
 
 /* mkdraft:func_86408D4C begin */
+extern u8 *D_87F119DC;
 
 
 void func_86408D4C(void)
@@ -25,18 +21,18 @@ void func_86408D4C(void)
   s32 masked;
   f32 alpha;
   f32 beta;
-  record = *((u8 **) (((u8 *)D_87F119DC) + 0x38));
+  record = *((u8 **) (D_87F119DC + 0x38));
   if ((*((s32 *) (record + 4))) & 0x10000000)
   {
-    *((Vec3f *) (((u8 *)D_87F119DC) + 0x48)) = *((Vec3f *) ((*((u8 **) (record + 0x0C))) + 0x48));
-    *((f32 *) (((u8 *)D_87F119DC) + 0x48)) += (-30.0f) + (30.0f * ((f32) (*((s32 *) record))));
-    *((f32 *) (((u8 *)D_87F119DC) + 0x4C)) += 110.0f;
-    *((s16 *) (((u8 *)D_87F119DC) + 0x46)) += 0xFFF;
+    *((Vec3f *) (D_87F119DC + 0x48)) = *((Vec3f *) ((*((u8 **) (record + 0x0C))) + 0x48));
+    *((f32 *) (D_87F119DC + 0x48)) += (-30.0f) + (30.0f * ((f32) (*((s32 *) record))));
+    *((f32 *) (D_87F119DC + 0x4C)) += 110.0f;
+    *((s16 *) (D_87F119DC + 0x46)) += 0xFFF;
     flags = *((s32 *) (record + 4));
     if (flags & 0x20000000)
     {
-      alpha = ((f32) (*((s32 *) (((u8 *)D_87F119DC) + 0x1C)))) / 10.0f;
-      if ((*((s32 *) (((u8 *)D_87F119DC) + 0x1C))) >= 11)
+      alpha = ((f32) (*((s32 *) (D_87F119DC + 0x1C)))) / 10.0f;
+      if ((*((s32 *) (D_87F119DC + 0x1C))) >= 11)
       {
         masked = flags & 0xDFFFFFFF;
         *((s32 *) (record + 4)) = masked;
@@ -44,39 +40,41 @@ void func_86408D4C(void)
       }
       else
       {
-        *((f32 *) (((u8 *)D_87F119DC) + 0x54)) = ((1.0f - alpha) * 1.5f) + 1.5f;
-        beta = *((f32 *) (((u8 *)D_87F119DC) + 0x54));
-        *((f32 *) (((u8 *)D_87F119DC) + 0x5C)) = beta;
-        *((f32 *) (((u8 *)D_87F119DC) + 0x58)) = beta;
+        *((f32 *) (D_87F119DC + 0x54)) = ((1.0f - alpha) * 1.5f) + 1.5f;
+        beta = *((f32 *) (D_87F119DC + 0x54));
+        *((f32 *) (D_87F119DC + 0x5C)) = beta;
+        *((f32 *) (D_87F119DC + 0x58)) = beta;
       }
     }
     flags = *((s32 *) (record + 4));
     if (flags & 0x40000000)
     {
-      alpha = ((f32) (*((s32 *) (((u8 *)D_87F119DC) + 0x1C)))) / 10.0f;
-      if ((*((s32 *) (((u8 *)D_87F119DC) + 0x1C))) >= 11)
+      alpha = ((f32) (*((s32 *) (D_87F119DC + 0x1C)))) / 10.0f;
+      if ((*((s32 *) (D_87F119DC + 0x1C))) >= 11)
       {
         *((s32 *) (record + 4)) = flags & 0xAFFFFFFF;
         return;
       }
-      *((s16 *) (((u8 *)D_87F119DC) + 0x46)) += 0xFFF;
-      *((s32 *) (((u8 *)D_87F119DC) + 0xC4)) = -1;
-      *((u8 *) (((u8 *)D_87F119DC) + 0xC7)) = (u8) ((1.0f - alpha) * 255.0f);
-      *((u8 *) (((u8 *)D_87F119DC) + 0x41)) = *((u8 *) (((u8 *)D_87F119DC) + 0xC7));
+      *((s16 *) (D_87F119DC + 0x46)) += 0xFFF;
+      *((s32 *) (D_87F119DC + 0xC4)) = -1;
+      *((u8 *) (D_87F119DC + 0xC7)) = (u8) ((1.0f - alpha) * 255.0f);
+      *((u8 *) (D_87F119DC + 0x41)) = *((u8 *) (D_87F119DC + 0xC7));
     }
   }
 }
 /* mkdraft:func_86408D4C end */
 
 /* mkdraft:func_86408F84 begin */
+extern void *D_8009491C;
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
+extern void *func_8004CA60(void *);
 extern void GeoRender_ApplyMaterialState(void);
 extern u8 D_864095D0[];
 
 
 void func_86408F84(s32 arg0, s32 arg1) {
-    S1_unk_D_86002F58_004_000 *context;
+    u8 *context;
     u8 *state;
     u8 *node;
     u8 *prim;
@@ -84,7 +82,7 @@ void func_86408F84(s32 arg0, s32 arg1) {
 
     if (arg0 == 5) {
         context = D_8009491C;
-        state = context->unk_000.unk_14;
+        state = *(u8 **)(context + 0x14);
         if (*(s32 *)(state + 4) & 0x10000000) {
             node = *(u8 **)(*(u8 **)(state + 0xC) + 0x20);
             prim = D_864095D0 + (*(s32 *)node << 3);
@@ -94,11 +92,11 @@ void func_86408F84(s32 arg0, s32 arg1) {
             gDPSetCombine(D_800D0510++, 0x30D3FF, 0x5FFEFE38);
             // Both palette colors take their opacity from the context.
             gDPSetColor(D_800D0510++, G_SETPRIMCOLOR,
-                (_SHIFTL(context->materialAlpha, 0, 8) |
+                (_SHIFTL(context[0x1D], 0, 8) |
                  ((_SHIFTL(prim[1], 16, 8) | _SHIFTL(prim[2], 8, 8)) |
                   _SHIFTL(prim[0], 24, 8))));
             gDPSetColor(D_800D0510++, G_SETENVCOLOR,
-                (_SHIFTL(context->materialAlpha, 0, 8) |
+                (_SHIFTL(context[0x1D], 0, 8) |
                  ((_SHIFTL(env[1], 16, 8) | _SHIFTL(env[2], 8, 8)) |
                   _SHIFTL(env[0], 24, 8))));
             gSPSegment(D_800D0510++, 15, func_8004CA60(func_8004C990(384, 0)));
@@ -110,8 +108,10 @@ void func_86408F84(s32 arg0, s32 arg1) {
 /* mkdraft:func_86408F84 end */
 
 extern s32 func_80037E3C(void *, void *, void *);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
 extern u8 *func_87F025B8(void *, void *);
+extern void func_86408D4C(void);
 void func_8640912C(void *arg0, s32 arg1) {
     u8 *object;
     u8 *base;
@@ -155,6 +155,7 @@ void func_86409260(void) {
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern s32 func_87F08E3C(void *, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
+extern void func_8004C8C0(s32);
 void func_86409280(unk_func_86409280 *arg0, void *arg1) {
     s32 pool;
     s32 dl;

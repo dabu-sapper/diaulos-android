@@ -1,20 +1,28 @@
 #include "global.h"
 #include "66B50.h"
-#include "517E0.h"
-#include "dp_intro.h"
-#include "3280.h"
-#include "35D60.h"
-#include "4F800.h"
-#include "65820.h"
 
 
+extern u8 D_81600000[];
+extern u8 D_81800000[];
+extern u8 D_82800000[];
 
+extern u8 fragment11_ROM_START[];
+extern u8 fragment12_ROM_START[];
+extern u8 fragment4_ROM_START[];
+extern u8 fragment5_ROM_START[];
+extern u8 fragment10_ROM_START[];
 
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void Fragment_Load(s32, void *, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
+extern void func_80064C94(s32);
+extern void Audio_EnableModeFlag(void);
+extern void Audio_ResetRequestId(void);
 extern void func_80055948(s32);
+extern void func_80054210(void *);
+extern void func_80054248(void *);
+extern void Audio_WaitForPendingTasks(void);
 extern void Display_ClearFramebufferLine(s32);
 extern void Display_WaitForFrames(s32);
 extern void Audio_SetProcessingEnabled(s32);
@@ -28,6 +36,7 @@ extern void GbTower_StartPortSession(s32);
 extern void GbTower_ValidatePortCartridge(s32);
 extern void func_80051D64(s32, s32);
 extern void func_80054E48(s32);
+extern void Game_SetState(s32);
 
 
 void func_80065F50(void) {

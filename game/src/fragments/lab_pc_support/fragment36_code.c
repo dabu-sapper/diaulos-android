@@ -1,21 +1,13 @@
 #include "global.h"
 #include "fragment36.h"
-#include "44E70.h"
-#include "47580.h"
-#include "4AC10.h"
-#include "4CC20.h"
-#include "audio_cue_dispatch.h"
-#include "dp_intro.h"
-#include "35D40.h"
-#include "3E40.h"
-#include "3280.h"
-#include "controller.h"
-extern void _bzero(void *, s32);
 
 
 /* The 412-byte name-entry state allocated by func_88700364. */
 
+extern Fragment36NameEntry *D_88701E00;
 extern s32 func_80049290(s32, s32, const char *);
+extern void func_80049628(s32, s32, s32);
+extern void func_800226C0(s32);
 /* Center one glyph within a 16-pixel keyboard cell. */
 void func_88700020(s32 x, s32 y, s32 character) {
     char text[2];
@@ -98,6 +90,7 @@ extern s32 func_8004C8C0(u16);
 extern s32 func_8003514C(void);
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_8000612C(void);
+extern s32 func_80001FF0(void);
 extern u16 D_88701B00[], D_88701BD4[], D_88701CC4[];
 /* Allocate the name-entry state and select its keyboard, sounds and pulse. */
 void func_88700364(u32 mode, u8 *output, u32 callback) {
@@ -283,7 +276,8 @@ void func_88700C34(void) {
 }
 
 /* mkdraft:func_88700CE4 begin */
-
+extern Fragment36NameEntry *D_88701E00;
+extern void *D_80087200;
 
 
 void func_88700CE4(void) {
@@ -299,7 +293,7 @@ void func_88700CE4(void) {
     // 0x0C field is buttonsRepeat. Both are read raw because only those two words of the record
     // are used here.
     //@include/controller.h
-    pressed = *(u16 *) ((u8 *)D_80087200 + 8);
+    pressed = *(u16 *) ((u8 *) D_80087200 + 8);
     if (pressed & 0x8000) {
         if (D_88701E00->keyboard_row == D_88701E00->keyboard_rows) {
             if (D_88701E00->keyboard_column < 5) {
@@ -342,7 +336,7 @@ void func_88700CE4(void) {
                 func_88700B58();
             }
         } else {
-            repeat = *(u16 *) ((u8 *)D_80087200 + 0xC);
+            repeat = *(u16 *) ((u8 *) D_80087200 + 0xC);
             if (repeat & 2) {
                 old_cursor = D_88701E00->cursor;
                 if (old_cursor != 0) {
@@ -377,7 +371,7 @@ void func_88700CE4(void) {
                 // plays only when the keyboard position actually changed.
                 previous_position[0] = D_88701E00->keyboard_column;
                 previous_position[1] = D_88701E00->keyboard_row;
-                repeat = *(u16 *) ((u8 *)D_80087200 + 0xC);
+                repeat = *(u16 *) ((u8 *) D_80087200 + 0xC);
                 if (repeat & 0x200) {
                     if (D_88701E00->keyboard_row == D_88701E00->keyboard_rows) {
                         if (D_88701E00->keyboard_column >= 5) {
@@ -401,7 +395,7 @@ void func_88700CE4(void) {
                         }
                     }
                 }
-                repeat = *(u16 *) ((u8 *)D_80087200 + 0xC);
+                repeat = *(u16 *) ((u8 *) D_80087200 + 0xC);
                 if (repeat & 0x800) {
                     D_88701E00->keyboard_row--;
                     if (D_88701E00->keyboard_row < 0) {
@@ -439,6 +433,9 @@ s16 func_887011E8(s16 arg0)
 {
   return (s16) ((((*((s16 *) (((u8 *) D_88701E00) + 0xE))) + (*((s16 *) (((u8 *) D_88701E00) + 0x5C)))) + (arg0 * 0x16)) + ((arg0 / 5) * 4));
 }
+
+extern u8 D_80094DE0[];
+extern u8 D_80094E38[];
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h

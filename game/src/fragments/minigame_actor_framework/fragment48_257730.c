@@ -1,6 +1,5 @@
 #include "global.h"
 #include "fragment48.h"
-#include "BF50.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void ModelAnim_ClearEventTrack(u8*);
@@ -84,6 +83,7 @@ f32 func_87C018C8(void) {
 }
 
 
+extern f32 MathUtil_Random_ZeroOne(void);
 
 void func_87C01910(void *arg0) {
     u8 *var_a0 = arg0;
@@ -327,6 +327,7 @@ s32 func_87C01FB0(void **arg0) {
     return result;
 }
 
+extern u8 *func_87C017D0(void **, s32);
 s32 func_87C01FE0(void **arg0, s32 arg1) {
     u8 *state = func_87C017D0(arg0, arg1);
     s32 result;
@@ -338,6 +339,7 @@ s32 func_87C01FE0(void **arg0, s32 arg1) {
     return result;
 }
 
+extern u8 *func_87C0182C(void **, s32);
 s32 func_87C02010(void **arg0, s32 arg1) {
     u8 *state = func_87C0182C(arg0, arg1);
     s32 result;

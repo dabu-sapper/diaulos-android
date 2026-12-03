@@ -1,6 +1,5 @@
 #include "global.h"
 #include "fragment79.h"
-#include "6E850.h"
 
 extern Fragment79PhaseGridState *D_841876E0;
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
@@ -9,6 +8,7 @@ extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f3
 extern void func_80070C68(Mtx *, f32, f32, f32, f32, f32, f32);
 extern f32 sqrtf(f32);
 extern f32 __sinf(f32);
+extern void PhaseGrid16_RecomputeNormal(s32, s32);
 void PhaseGrid16_AddRipple(s16 origin_column, s16 origin_row) {
     Fragment79PhaseGridNode* node = &D_841876E0->nodes[0][0];
     s32 row;
@@ -31,6 +31,7 @@ void PhaseGrid16_AddRipple(s16 origin_column, s16 origin_row) {
     }
 }
 
+extern void PhaseGrid16_AddRipple(s16, s16);
 void PhaseGrid16_Initialize(s16 duration) {
     s32 row;
     s32 column;

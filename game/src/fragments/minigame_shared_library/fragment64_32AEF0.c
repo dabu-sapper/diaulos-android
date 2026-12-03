@@ -1,6 +1,5 @@
 #include "global.h"
 #include "fragment64.h"
-#include "3280.h"
 
 
 extern void func_87F09120(Gfx **, u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -244,6 +243,7 @@ s32 func_87F08D6C(void *arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5) 
     return result;
 }
 
+extern s32 func_87F08D6C(void *, s32, f32, f32, s32, s32);
 s32 func_87F08DF8(void *arg0, f32 arg1, f32 arg2, s32 arg3) {
     return func_87F08D6C(arg0, 0, arg1, arg2, arg3, 1);
 }

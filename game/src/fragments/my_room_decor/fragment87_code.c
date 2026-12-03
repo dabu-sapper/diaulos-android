@@ -1,8 +1,5 @@
 #include "global.h"
 #include "fragment87.h"
-#include "585D0.h"
-#include "654A0.h"
-extern void _bzero(void *, s32);
 
 
 extern void GbSave_SetRoomMapBlock(s32, u8, u8);
@@ -77,6 +74,8 @@ void RoomDecor_SetPlant_fragment87(u8 slot, u8 decoration, s32 update_map) {
     }
 }
 
+extern void func_8005F9CC(s32, u16);
+extern void func_8005F9F4(s32, u16);
 void RoomDecor_SetPoster_fragment87(u8 slot, u8 decoration, s32 update_map) {
     u8 *decorations;
     u8 block_id;
@@ -103,6 +102,7 @@ void RoomDecor_SetPoster_fragment87(u8 slot, u8 decoration, s32 update_map) {
 
 extern u8 *GbSave_GetRoomSpriteIds(s32);
 extern u8 func_8005D92C(s32);
+extern void GbSave_SetMapObjectState(s32, s32, s32);
 void func_81B002EC(u8 arg0, u8 arg1, s32 arg2) {
     u8 *sp2C;
     u8 *sp28;

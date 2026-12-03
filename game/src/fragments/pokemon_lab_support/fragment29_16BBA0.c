@@ -1,8 +1,5 @@
 #include "global.h"
 #include "fragment29.h"
-#include "dp_intro.h"
-#include "3E40.h"
-#include "fragment30_globals.h"
 
 
 extern F29Callbacks D_8800EF50;

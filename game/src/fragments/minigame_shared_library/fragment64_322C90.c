@@ -1,11 +1,6 @@
 #include "global.h"
 #include "fragment64.h"
-#include "4CC20.h"
-#include "38A00.h"
-#include "3A00.h"
-#include "40600.h"
-#include "3280.h"
-#include "fragment64.h"
+
 
 void fragment64_main(s32 value) {
     *(s32 *)D_87F11768 = value;
@@ -14,6 +9,7 @@ void fragment64_main(s32 value) {
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
+extern void *process_geo_layout(void *, void *);
 extern s32 func_8004C8C0(u16);
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_87F08E3C(void *, s32);
@@ -39,6 +35,10 @@ void func_87F00030(void) {
 }
 
 extern void func_87F026E8(void *, void *);
+extern void *D_87F119DC;
+extern f32 D_80087E50[];
+extern f32 D_80088E50[];
+
 
 void func_87F00138(void) {
     f32 temp_fa0;
@@ -105,6 +105,7 @@ extern Gfx *D_800D0510;
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 
+
 void func_87F003F8(s32 arg0, s32 arg1) {
     u8 *state;
     void *handle; // PORT: a pointer (was 32-bit)
@@ -135,6 +136,7 @@ extern void func_87F026E8(void *, void *);
 extern u8 *func_87F025B8(void *, void *);
 extern void func_80037E3C(void *, void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
+extern void func_8003F114(u8 *, s16, s16, void *);
 void func_87F00534(f32 arg0, f32 arg1) {
     u8 *obj;
 
@@ -161,6 +163,7 @@ void func_87F005F0(f32 arg0, f32 arg1) {
     func_87F00534(arg0, arg1);
 }
 
+extern void func_87F005F0(f32, f32);
 void func_87F00688(void) {
     func_87F005F0(0.0f, 0.0f);
 }
@@ -168,6 +171,7 @@ void func_87F00688(void) {
 u32 func_87F006AC(void) {
     return *(u32 *)((u8 *)D_87F11768 + 0xC);
 }
+
 
 s32 func_87F006BC(void) {
     *(s32 *)((u8 *)D_87F11768 + 12) = 0;
@@ -213,6 +217,7 @@ s32 func_87F006BC(void) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
+M2C_UNK func_800495BC(M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK func_800496A4(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8004972C(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK func_800498C4();                            /* extern */

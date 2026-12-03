@@ -1,14 +1,5 @@
 #include "global.h"
 #include "fragment17.h"
-#include "3280.h"
-#include "3A00.h"
-#include "4420.h"
-#include "47580.h"
-#include "4CC20.h"
-#include "4EE50.h"
-#include "4F800.h"
-#include "78D0.h"
-#include "8470.h"
 
 // This object's .data (0x8220D6F0-0x8220D770): four animation key lists, the
 // records that point at them, the record table used by func_822000F0, and the
@@ -89,6 +80,8 @@ s32 func_82200020(s32 arg0, void *arg1) {
 /* mkdraft:func_82200020 end */
 
 /* mkdraft:func_822000F0 begin */
+extern s32 func_800506A4(void *);
+extern void func_80050578(void *, s32);
 
 s32 func_822000F0(s32 arg0, void *arg1) {
     s32 index = *(s32 *)((u8 *)arg1 + 0x20);
@@ -117,6 +110,11 @@ extern s32 func_8004C8C0(u16 arg0);
 // PORT: func_8004D690 is declared in port_types.h
 extern void *func_8004DC6C(s32 arg0);
 extern void func_8004DCFC(u8 *cursor, s32 *flags);
+extern void func_8004E308(void *arg0, void *arg1, void *arg2);
+extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
+extern void *func_8005049C(void *arg0, s32 arg1);
+extern void func_8005053C(void *arg0, u8 *arg1);
+extern void func_80050578(void *arg0, s32 arg1);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
@@ -225,11 +223,13 @@ extern void Gfx_FreeDisplayListBuffers(void);
 // PORT: func_8004C09C is declared in port_types.h
 extern void func_80055948(s32);
 extern void func_80054E48(s32);
+extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 // PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
+extern void func_82200184(s32 *, s32);
 extern void func_822033BC(s32 *);
 extern void func_8220792C(s32 *, s32);
 

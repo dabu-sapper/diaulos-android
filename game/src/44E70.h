@@ -22,9 +22,4 @@ void func_8004657C(void);
 void func_800468A0(u8 *arg0);
 void Gfx_SetViewportDimensions(void *arg0, s16 arg1, s16 arg2);
 
-
-void func_80046204(u8 *image, s32 format, s32 size, u32 width, u32 height, u32 uls, u32 ult, u32 lrs, u32 lrt, s32 palette, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt); // PORT: host types, as in 44E70.c
-void func_80046634(u8 *image); // PORT: host types, as in 44E70.c
-void Gfx_SetVertexAttributes(Vtx* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9);
-
 #endif // _44E70_H_

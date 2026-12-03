@@ -1,13 +1,6 @@
 #include "global.h"
 #include "fragment34.h"
-#include "4CC20.h"
-#include "44E70.h"
-#include "7A50.h"
-#include "audio_cue_dispatch.h"
-#include "fragments/lab_widget_tree/fragment38.h"
-#include "BF50.h"
-#include "4C2E0.h"
-#include "fragment30_globals.h"
+
 
 // Unreferenced debug message ("%s: bug technique (%d) found!"); it opens this file's
 // .rodata at 0x8850D530, ahead of func_885084EC's jump table.
@@ -113,7 +106,7 @@ void func_885084EC(u8 arg0, s32 arg1) {
 // without that struct's s16 at 0x0E. func_8850A0EC writes every field, func_8850A3F0 and
 // func_8850A710 count unk_18 down, and func_8850A8BC sets and clears bits of the u16 unk_0E.
 extern unk_D_88523030 D_88523030;
-
+extern f32 D_80087E50[];
 s32 func_8850CED8(s32);
 extern void func_8850A0EC(s32);
 void func_885084EC(u8, s32);
@@ -125,6 +118,7 @@ void func_88508780(u8 *arg0) {
 }
 
 /* mkdraft:func_885087D4 begin */
+extern f32 D_80087E50[];
 
 void func_885087D4(unk_D_88523100 *arg0) {
     arg0->unk_04 = D_88523034 + arg0->unk_02;
@@ -191,6 +185,7 @@ void func_88508B98(unk_D_88523100 *arg0) {
     }
 }
 
+extern s32 MathUtil_Random16(void);
 void func_88508BEC(u8 *arg0) {
     *(s16 *)(arg0 + 0x14) = *(s16 *)(arg0 + 0x14) + 1;
     *(s16 *)(arg0 + 8) = *(s16 *)(arg0 + 0x14) + *(s16 *)(arg0 + 8);
@@ -327,7 +322,9 @@ void func_88508F78(s16 x, s16 y, f32 scale, s16 idx) {
     }
 }
 
+extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
 extern void func_88508F78(s16, s16, f32, s16);
+extern Gfx *D_800D0510;
 void func_88509290(void) {
     s32 changed = 0;
     s32 limit = 2;
@@ -416,6 +413,8 @@ void func_88509538(u8 *arg0) {
     }
 }
 
+extern f32 D_80088E50[];
+extern void func_800226C0(s32);
 // Close to Pokemon Stadium's TradeCable_UpdateBallSpinPulse; GS uses 0x50-byte ball records,
 // keeps the ball index in a u8 for func_88509418, and plays sound 0x144.
 void func_885095EC(unk_func_88509418 *ball) {
@@ -438,6 +437,7 @@ void func_885095EC(unk_func_88509418 *ball) {
         }
     }
 }
+
 
 void TradeCable_SpawnBallTrailGhost(unk_func_88509418 *arg0) {
     s32 i;
@@ -513,8 +513,10 @@ void func_88509870(u8 *arg0) {
     }
 }
 
+extern s32 D_88523018;
 extern s32 func_8850CED8(s32);
 extern void func_88509418(u8, s32);
+extern void func_800226C0(s32);
 void func_8850998C(void) {
     s32 i;
     u8 *ptr;
@@ -541,6 +543,7 @@ void func_8850998C(void) {
 }
 
 extern u8 D_8850D6D8;
+extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
 void func_88509A38(void) {
     s32 i;
     s32 j;
@@ -614,7 +617,8 @@ void func_88509EC8(void) {
     }
 }
 
-
+extern void func_88900494();
+extern s32 D_880068B4;
 
 void func_88509F40(void) {
     D_880068B4 = 1;
@@ -622,8 +626,10 @@ void func_88509F40(void) {
 }
 
 extern u8 *func_88500CF0(u8);
+extern void LabPC_InitEvolutionView(void);
 extern u8 LabPC_OpenEvolutionView(s32, u8 *, s32, s32, void *, void *, void *, s32);
-
+extern void *func_8004B7A4(s32);
+extern s32 D_880068B4;
 extern u8 D_8850D6D8;
 void func_88509F68(s16 arg0) {
     u8 i;
@@ -776,6 +782,7 @@ void func_8850A3F0(void) {
     }
 }
 
+extern f32 D_80087E50[];
 s32 func_8850CED8(s32);
 extern void func_8850A0EC(s32);
 void func_885084EC(u8, s32);
@@ -826,7 +833,7 @@ void func_8850A710(void) {
 }
 
 void func_8850A8BC(void) {
-    if (D_88523018.state == 1) {
+    if (D_88523018 == 1) {
         D_88523030.unk_0E &= 0xFFF6;
     } else {
         D_88523030.unk_0E |= 9;
@@ -976,6 +983,9 @@ void func_8850AEA8(void) {
 }
 
 /* mkdraft:func_8850AFDC begin */
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern s32 func_8004D1FC(u8 *arg0);
+
 
 void func_8850AFDC(u8 *arg0, s16 arg1, s16 arg2, f32 arg3, s16 arg4, s16 arg5, s16 arg6) {
     s16 width;
@@ -1156,6 +1166,7 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // arg5's offset and the unmirrored increment are shared by both GfxRect_DrawTextured calls.
 //@src/44E70.c
 
+
 void func_8850BACC(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5) {
     u16 *texture;
     s16 width;
@@ -1182,6 +1193,7 @@ void func_8850BACC(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5) {
 }
 
 extern void GfxImage_SetRenderTarget(Gfx **displayList, GfxImage *image);// PORT: as defined in game/src/7A50.c
+extern void BgStage_DrawFrame(void);
 extern void func_80045DB4(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_8850BDE8(void) {
@@ -1302,10 +1314,15 @@ void func_8850C948(void) {
 // lvalue so the base address stays in a single register instead of being recalculated.
 #define SCISSOR_RECT ((unk_D_88523148 *) &D_88523148)
 
+extern u8 D_80094DE0[];
+extern u8 D_80094E38[];
+extern u8 D_80094F50[];
 extern u32 D_8850D674;
+extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
 extern void func_8850AFDC(u8 *, s16, s16, f32, s16, s16, s16);
 extern void func_8850BACC(s16, s16, f32, s16, s16, s16);
 extern void func_8850C514(s16, s16, f32, s16, s16, s16);
+
 
 void func_8850C998(void) {
     u8 alpha;

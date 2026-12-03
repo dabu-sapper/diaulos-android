@@ -541,6 +541,19 @@ struct S1_Fragment {
       u32 sizeInRam;
       char data[RELOCATIONS_SIZE];
 };
+struct S1_MainPoolState {
+      s32 freeSpace;
+      S1_MainPoolBlock *listHeadL;
+      S1_MainPoolBlock *listHeadR;
+      struct S1_MainPoolState *prev;
+};
+typedef void (*S1_AllocateFunc)(struct S1_MainPoolBlock*, u32);
+struct S1_MainPoolBlock {
+      struct S1_MainPoolBlock *prev;
+      struct S1_MainPoolBlock *next;
+      S1_AllocateFunc func;
+      s32 arg;
+};
 void func_800047B0(S1_MainPoolState* arg0, u32 arg1, S1_Fragment* arg2) {
     Memmap_NormalizeFragmentHeader((struct Fragment *)arg2); // PORT: the header words are big-endian
     arg1 = Port_FragmentSlotOf(arg2, arg1); // PORT

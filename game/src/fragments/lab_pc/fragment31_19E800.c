@@ -1,16 +1,15 @@
 #include "global.h"
 #include "fragment31.h"
-#include "3E40.h"
-#include "controller.h"
-#include "fragment30_globals.h"
-
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
+void LabPC_OpenMessageDialog(s8*, s16, s16, s32, u8, u8, u8, u8, u8, s32*, s32*, s32*, void*);
 void* func_8004C8A0(void*, s32, s32, s32);
 u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8, s32*, s32*, s32*, s32*, u8, u8);
 
 
 
+extern s32 D_882345F4;
+extern s32 D_880068B8;
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -44,18 +43,20 @@ void func_8822B580(s32 arg0) {
     D_880068B8 = 1;
 }
 extern void Input_SetRepeatController(s32);
-
+extern s32 D_80087200;
+extern s32 D_880068B8;
 
 void func_8822B614(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B8 = 0;
 }
 
+extern s8 D_889041B8;
 void func_8822B63C(void) {
-    if (D_88234910->unk_18C == 0) {
+    if (*(s32 *)((u8 *)(D_88234910) + 0x18C) == 0) {
         Input_SetRepeatController(D_80087200);
-        *(s32 *)((u8 *)(D_88234910->unk_00) + 0x2C) = 1;
-        D_88234910->unk_48 = 1;
+        *(s32 *)((u8 *)(*(void **)((u8 *)(D_88234910) + 0)) + 0x2C) = 1;
+        *(s32 *)((u8 *)(D_88234910) + 0x48) = 1;
         D_889041B8 = 2;
     }
 }
@@ -65,12 +66,12 @@ void func_8822B6A4(void) {
     u32 buttons;
     u8 *menu;
 
-    buttons = *(u16 *)((u8 *)D_80087200 + 8);
-    menu = (u8 *)(((u8 *)D_88234910) + 116);
+    buttons = *(u16 *)(D_80087200 + 8);
+    menu = (u8 *)(D_88234910 + 116);
     if (buttons & 0x8000) {
         if (*(s16 *)(menu + 40) == 0) {
-            D_88234910->unk_18C = 1;
-            switch (D_88234910->unk_4C) {
+            *(s32 *)(D_88234910 + 396) = 1;
+            switch (*(s16 *)(D_88234910 + 76)) {
             case 2:
                 func_8822B580(2);
                 break;
@@ -86,10 +87,10 @@ void func_8822B6A4(void) {
             func_800226C0(72);
             D_880068B8 = 1;
         }
-        func_88004990(*((u8 *)D_88234910->unk_04), 0);
+        func_88004990(**(u8 **)(D_88234910 + 4), 0);
     } else if (buttons & 0x4000) {
         func_800226C0(72);
-        func_88004990(*((u8 *)D_88234910->unk_04), 0);
+        func_88004990(**(u8 **)(D_88234910 + 4), 0);
         D_880068B8 = 1;
     } else {
         func_88002720((s16 *)(menu + 40), *(u16 *)(menu + 12), (unk_func_88002720 *)(menu + 44));
@@ -98,24 +99,24 @@ void func_8822B6A4(void) {
 
 extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
 void func_8822B7E4(void) {
-    func_8821D930((((u8 *)D_88234910) + 88));
+    func_8821D930((D_88234910 + 88));
 }
 
-
+extern u8 D_8800ED50[];
 void func_8822B80C(void) {
     s32 index;
 
-    index = func_88004804(((u8 *)D_88234910) + 0x58, 2, 380, 287, 4, 1, 220, 220, 180, func_8822B6A4, func_8822B7E4,
+    index = func_88004804(D_88234910 + 0x58, 2, 380, 287, 4, 1, 220, 220, 180, func_8822B6A4, func_8822B7E4,
                           func_8822B614, func_8822B63C, 0, 1);
-    D_88234910->unk_04 = &((u8 *)D_8800ED50)[index * 0x4C];
+    *(u8 **)(D_88234910 + 4) = &D_8800ED50[index * 0x4C];
     *(s32 *)(*(u8 **)D_88234910 + 0x2C) = 0;
-    D_88234910->unk_48 = 2;
+    *(s32 *)(D_88234910 + 0x48) = 2;
     D_880068B8 = 1;
 }
 
 s32 func_8821C0B0();
 extern void func_8822AF00(s32);
-
+extern s32 D_882345F4;
 
 void func_8822B8FC(void) {
     if (func_8821C0B0() == 0) {
@@ -123,7 +124,7 @@ void func_8822B8FC(void) {
     }
 }
 
-
+extern u8 D_880068B4[];
 extern u8 func_88903B00[];
 void func_8822B930(s32 arg0) {
     u8 buffer[128];
@@ -145,21 +146,21 @@ extern void func_88001900(void);
 // PORT: Util_Free is declared in port_types.h
 
 void func_8822B9EC(void) {
-    if (D_88234910->unk_190 != 0) {
-        func_8004C54C(24, (s32)func_800635E0(D_88234910->unk_189));
-        if (D_88234910->unk_194 == 4) {
-            if (D_88234910->unk_18C != 0) {
+    if (*(s32 *)(D_88234910 + 400) != 0) {
+        func_8004C54C(24, (s32)func_800635E0(*(u8 *)(D_88234910 + 393)));
+        if (*(s32 *)(D_88234910 + 404) == 4) {
+            if (*(s32 *)(D_88234910 + 396) != 0) {
                 func_8822B930(116);
             } else {
                 func_8822B930(108);
             }
         } else {
-            if (D_88234910->unk_194 == 3) {
-                func_8004C54C(25, ((u8 *)D_88234910) + 329);
+            if (*(s32 *)(D_88234910 + 404) == 3) {
+                func_8004C54C(25, D_88234910 + 329);
             } else {
-                func_8004C54C(25, (s32)func_8004C874(37, D_88234910->unk_194 + 103));
+                func_8004C54C(25, (s32)func_8004C874(37, *(s32 *)(D_88234910 + 404) + 103));
             }
-            if (D_88234910->unk_18C != 0) {
+            if (*(s32 *)(D_88234910 + 396) != 0) {
                 func_8822B930(115);
             } else {
                 func_8822B930(114);
@@ -167,7 +168,7 @@ void func_8822B9EC(void) {
         }
     } else {
         func_88001900();
-        D_880068B4 = 1;
+        *(s32 *)D_880068B4 = 1;
     }
     Util_Free(D_88234910);
 }
@@ -179,11 +180,11 @@ extern s32 func_8800005C(void);
 
 void func_8822BAF8(void) {
     u8 *base;
-    base = (u8 *)D_88234910 + 0x24;
+    base = (u8 *)(u32)D_88234910 + 0x24;
     if (((u8 *)&D_889041B8)[0] == 0) {
         if (*(u16 *)((u8 *)(u32)D_80087200 + 8) & 0x4000) {
             func_800226C0(0x48);
-            func_88004990(*(((u8 *)D_88234910->unk_00)), 0);
+            func_88004990(*(*(u8 **)((u8 *)(u32)D_88234910 + 0)), 0);
             D_880068B8 = 1;
         } else if (*(u16 *)((u8 *)(u32)D_80087200 + 8) & 0x8000) {
             // func_8800005C is s32 func_8800005C(void) (@src/fragments/29/fragment29_166060.c).
@@ -197,7 +198,7 @@ void func_8822BAF8(void) {
                     func_8822B80C();
                     break;
                 }
-            } else if (func_80063754(D_88234910->unk_189) != 0) {
+            } else if (func_80063754(*(u8 *)((u8 *)(u32)D_88234910 + 0x189)) != 0) {
                 switch (*(s16 *)(base + 0x28)) {
                 case 0:
                 case 1:
@@ -221,6 +222,9 @@ void func_8822BAF8(void) {
 /* mkdraft:func_8822BAF8 end */
 
 /* mkdraft:func_8822BC58 begin */
+extern u8 D_88234630[];
+extern Gfx *D_800D0510;
+extern Gfx D_80094E38[];
 extern void func_88002BA0(u8, u8, u8);
 extern s32 func_8004D334(s32, s32);
 extern void func_8004D40C(s32);
@@ -244,7 +248,7 @@ extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/la
 
 
 void func_8822BC58(void) {
-    u8 *menu = (u8 *)(((u8 *)D_88234910) + 0x24);
+    u8 *menu = (u8 *)(D_88234910 + 0x24);
 
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_88002BA0(255, 255, 255);
@@ -255,7 +259,7 @@ void func_8822BC58(void) {
                      *(s16 *)(menu + 2) + 6, 0, "%d/%d",
                      ((LabPCStorageList *)D_88234630)[3].count,
                      ((LabPCStorageList *)D_88234630)[3].capacity);
-    } else if (func_80063754(D_88234910->unk_189) != 0) {
+    } else if (func_80063754(*(u8 *)(D_88234910 + 0x189)) != 0) {
         func_8004D5B8(*(s16 *)(menu + 0) + func_80049290(8, 1, *(char **)(*(u8 **)(menu + 8))) + 6,
                      *(s16 *)(menu + 2) + 6, 0, "%d/%d",
                      ((LabPCStorageList *)D_88234630)[1].count,
@@ -265,21 +269,23 @@ void func_8822BC58(void) {
                      ((LabPCStorageList *)D_88234630)[3].count,
                      ((LabPCStorageList *)D_88234630)[3].capacity);
     }
-    func_8821D930(((u8 *)D_88234910) + 8);
+    func_8821D930(D_88234910 + 8);
 }
 /* mkdraft:func_8822BC58 end */
 
 
 extern s32 func_882025B4(u8, u8);
 
-
+extern unk_func_88002720 D_88006020;
 
 extern u8 D_88233910[], D_88233914[], D_8823391C[];
 
+extern u8 D_8800686D[], D_8800ED50[];
 
 // PORT: Util_Malloc is declared in port_types.h
 
 
+extern void D_88000E4C(void);
 
 extern u8 *func_88002AA8(u8 *node, s32 align, u8 **strings, u16 count, s32 font, s16 spacingX, s16 spacingY, s16 left, s16 right, s16 top, s16 bottom, s32 constrain, s16 selection, void *mask);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
 
@@ -290,13 +296,13 @@ void func_8822BE00(u8 arg0) {
     u8 i;
     s16 sel;
 
-    mask = *(unk_func_88002720 *)D_88006020;
+    mask = D_88006020;
     sel = 0;
     D_88234910 = (u32)Util_Malloc(0x198);
-    D_88234910->unk_189 = arg0;
-    D_88234910->unk_18C = 0;
-    D_88234910->unk_190 = 0;
-    mask.unk_04 = (u8 *)(((u8 *)D_88234910) + 0xC4);
+    *(u8 *)(D_88234910 + 0x189) = arg0;
+    *(s32 *)(D_88234910 + 0x18C) = 0;
+    *(s32 *)(D_88234910 + 0x190) = 0;
+    mask.unk_04 = (u8 *)(D_88234910 + 0xC4);
     _bzero(mask.unk_04, 5);
     if (func_8800005C() != 0) {
         if (func_80063754(arg0) != 0) {
@@ -320,7 +326,7 @@ void func_8822BE00(u8 arg0) {
         for (i = 0; i < limit; i++) {
             if (*rows.codes == 3) {
                 func_8004C54C(0x15, (s32)D_8800686D);
-                ((s32 *)(((u8 *)D_88234910) + 0xA8))[i] = (s32)func_8004C8A0((void *)(((u8 *)D_88234910) + 0x149), 0x40, 0x25, 0x6A);
+                ((s32 *)(D_88234910 + 0xA8))[i] = (s32)func_8004C8A0((void *)(D_88234910 + 0x149), 0x40, 0x25, 0x6A);
             } else {
                 ((s32 *)(D_88234910 + 0xA8))[i] = func_8004C874(0x25, *rows.codes + 0x67);
             }
@@ -336,7 +342,7 @@ void func_8822BE00(u8 arg0) {
     }
     if (sel == limit) {
         LabPC_OpenMessageDialog((s8 *)func_8004C874(0x25, 0x6E), 0x17C, 0x11F, 4, 0xFF, 0xAA, 0x8C, 2, 0,
-                                &D_880068B4, &D_880068B8, (s32 *)func_88903B00, (void (*)(void))D_88000E4C);
+                                (s32 *)D_880068B4, &D_880068B8, (s32 *)func_88903B00, (void (*)(void))D_88000E4C);
         Util_Free(D_88234910);
         return;
     }
@@ -347,19 +353,19 @@ void func_8822BE00(u8 arg0) {
         Util_Free(D_88234910);
         return;
     }
-    func_88002AA8((void *)(((u8 *)D_88234910) + 0x24), 0, (void *)(((u8 *)D_88234910) + 0xA8), rows.count, 8, 1, 6, 0, 0, 0, 0, 0,
+    func_88002AA8((void *)(D_88234910 + 0x24), 0, (void *)(D_88234910 + 0xA8), rows.count, 8, 1, 6, 0, 0, 0, 0, 0,
                   sel, &mask);
     func_8004C54C(0x18, (s32)func_800635E0(arg0));
-    D_88234910->unk_10 = (s32)func_8004C8A0((void *)(((u8 *)D_88234910) + 0xC9), 0x80, 0x25, 0x6D);
-    D_88234910->unk_0C = 0;
-    D_88234910->unk_14 = 4;
-    D_88234910->unk_18 = 1;
-    D_88234910->unk_1A = 4;
+    *(s32 *)(D_88234910 + 0x10) = (s32)func_8004C8A0((void *)(D_88234910 + 0xC9), 0x80, 0x25, 0x6D);
+    *(s32 *)(D_88234910 + 0xC) = 0;
+    *(s32 *)(D_88234910 + 0x14) = 4;
+    *(s16 *)(D_88234910 + 0x18) = 1;
+    *(s16 *)(D_88234910 + 0x1A) = 4;
     if (func_80063754(arg0) != 0) {
         for (i = 0; i < 2; i++) {
             ((s32 *)(D_88234910 + 0xBC))[i] = func_8004C874(0x25, i + 0x70);
         }
-        func_88002AA8((void *)(((u8 *)D_88234910) + 0x74), 0, (void *)(((u8 *)D_88234910) + 0xBC), 2, 8, 1, 6, 0, 0, 0, 0, 0, 0,
+        func_88002AA8((void *)(D_88234910 + 0x74), 0, (void *)(D_88234910 + 0xBC), 2, 8, 1, 6, 0, 0, 0, 0, 0, 0,
                       &D_88006020);
     *(s32 *)(D_88234910 + 0x60) = func_8004C874(0x25, 0x6F);
     *(s32 *)(D_88234910 + 0x5C) = 0;
@@ -367,8 +373,8 @@ void func_8822BE00(u8 arg0) {
     *(s16 *)(D_88234910 + 0x68) = 1;
     *(s16 *)(D_88234910 + 0x6A) = 4;
     }
-    *(void **)D_88234910 = &((u8 *)D_8800ED50)[func_88004804((void *)(((u8 *)D_88234910) + 8), 2, 0xA8, 0x93, 0, 1, 0xDC, 0xDC, 0xB4,
+    *(void **)D_88234910 = &D_8800ED50[func_88004804((void *)(D_88234910 + 8), 2, 0xA8, 0x93, 0, 1, 0xDC, 0xDC, 0xB4,
                                                       func_8822BAF8, func_8822BC58, func_8822B9C4, func_8822B9EC, 2,
                                                       0) * 0x4C];
-    D_880068B4 = 0;
+    *(s32 *)D_880068B4 = 0;
 }

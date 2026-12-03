@@ -1,12 +1,9 @@
 #include "global.h"
 #include "fragment44.h"
-#include "4F800.h"
-#include "4C2E0.h"
-#include "4CC20.h"
-extern void _bzero(void *, s32);
 
 
 /* mkdraft:func_8AF20950 begin */
+extern void func_800504BC(s16 *);
 extern void func_8AC007B8(s32, s32, s32, s32);
 extern void func_8AC00738(void);
 
@@ -91,10 +88,14 @@ void func_8AF20A78(void *arg0, u8 *destination) {
 extern s32 D_8AF39840;
 extern s32 D_8AF398B8;
 extern s32 D_8AF39930;
+extern s32 D_8AF2BE28;
+extern s16 D_8AF37798;
+extern u8 D_8AF37799;
 
 extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 // PORT: func_8004C54C is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h
+extern void func_8004E308(void *, void (*)(s32, u8 *), u8 *);
 extern void func_8AC02C80(s32, s32, s32, s32 *);
 extern void func_8AC05ED4(s32, s32, s32 *);
 extern s32 func_8AC0651C(s32 *, s16, s16, s16, s16);
@@ -103,6 +104,7 @@ extern void func_8AC06E98(void *arg0);// PORT: as defined in game/src/fragments/
 extern s32 func_8AF003A8(s32);
 extern void func_8AF00504(s32);
 extern u8 func_8AF01654(u8);
+extern void Fragment44_InitializeScrollList(u8 *, s32 *, s32 *, s32);
 extern void func_8AF1E32C(s16 *, u8);
 
 
@@ -180,7 +182,7 @@ M2C_UNK func_8AC06220(M2C_UNK *, u16);              /* extern */
 M2C_UNK func_8AC0686C(M2C_UNK *, s16);              /* extern */
 M2C_UNK func_8AF00130(M2C_UNK);                     /* extern */
 s32 func_8AF0326C(u8 *);                          /* extern */
-
+extern u8 *D_8AF263C0;
 extern M2C_UNK D_8AF39840;
 extern M2C_UNK D_8AF398B8;
 extern M2C_UNK D_8AF39930;

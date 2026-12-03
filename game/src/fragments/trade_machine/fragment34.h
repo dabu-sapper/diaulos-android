@@ -2,8 +2,6 @@
 #define _FRAGMENT34_H_
 
 #include "global.h"
-#include "geo.h"
-#include "fragment30_globals.h"
 
 typedef struct Item88500020 {
     s32 words[0x16];
@@ -61,6 +59,9 @@ typedef struct { u8 pad00[0x30]; s8 cur; s8 sel[2]; } Fragment34SelView;
 
 typedef struct { u8 pad00[0x2C]; u8 curRecord; } Fragment34RecordView;
 
+typedef struct {
+    u8 data[0x4C];
+} Fragment34Node;
 
 typedef struct {
     /* 0x000 */ u8 unk_000[4];
@@ -144,7 +145,7 @@ void func_88501570(void);
 void func_88501AE8(void);
 void func_88503644(void);
 void func_885037EC(void);
-s32 func_885045B0(s32 mode, S1_GraphNode *arg1); // PORT: host types, as in fragment34_1C1BC0.c
+s32 func_885045B0(s32 mode, void *arg1);
 void func_88504704(void);
 s16 func_885047B4(u8 *arg0);
 void func_88504828(void);
@@ -208,55 +209,5 @@ void func_8850B914(s16 arg0, s16 arg1, f32 arg2);
 void func_8850B980(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5);
 void func_8850B9F4(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6);
 void func_8850BDE8(void);
-
-
-void func_885002A0(s32 mode);
-u8 * func_88500CF0(u8 arg0);
-void func_88500D60(s8 arg0);
-void func_88501274(s16 arg0);
-s32 func_8850130C(u8 *arg0, s32 arg1, s32 arg2);
-void func_88504AF0(s16 x, s16 y);
-void func_88505038(void *arg0, s32 arg1);
-void func_88505A7C(void);
-void func_88505B58(void);
-void func_88505EDC(void);
-void func_88506AA8(void);
-void func_8850716C(void);
-void func_88507370(void);
-void func_885075A8(void);
-void func_88507FA8(s32 arg0);
-void func_88508490(void);
-void func_885084EC(u8 arg0, s32 arg1);
-void func_88508F78(s16 x, s16 y, f32 scale, s16 idx);
-void func_88509418(u8 arg0, s32 arg1);
-void func_8850A0EC(s32 arg0);
-void func_8850AFDC(u8 *arg0, s16 arg1, s16 arg2, f32 arg3, s16 arg4, s16 arg5, s16 arg6);
-void func_8850B2DC(u8 *tex0, u8 *tex1, s16 x, s16 y, f32 scale, s16 arg5, s16 arg6, s16 arg7, u16 arg8, s16 arg9);
-void func_8850BACC(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5);
-void func_8850C514(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5);
-s32 func_8850CED8(s32 arg0);
-
-
-extern unk_D_885229B0 D_885229B0[];
-extern F34ConfirmMenu *D_88523010;
-
-/* Four 20-byte player-info records filled by func_88504704; byte offsets are used
-   throughout (e.g. D_8850D67C + base->id * 20 for the sibling record), so the array
-   is declared as bytes rather than Fragment34Entry. */
-extern u8 D_8850D678[];
-/* Trade menu state word plus the two result words; scalar users read/write .state. */
-extern MenuResult D_88523018;
-
-/* Accessed through D_885229A0 in fragment trade_machine; fields are the offsets those accesses use, size from its allocation. */
-typedef struct unk_D_885229A0 {
-    /* 0x00 */ void *unk_00;
-    /* 0x04 */ void *unk_04;
-    /* 0x08 */ void *unk_08;
-    /* 0x0C */ void *unk_0C;
-    /* 0x10 */ char unk_10[0xC];
-    /* 0x1C */ s32 unk_1C;
-    /* 0x20 */ char unk_20[0x4];
-} unk_D_885229A0;
-extern unk_D_885229A0 *D_885229A0;
 
 #endif // _FRAGMENT34_H_

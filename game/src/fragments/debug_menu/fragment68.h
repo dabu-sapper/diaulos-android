@@ -17,8 +17,4 @@ void func_8F00068C(void);
 s32 func_8F0007C8(void);
 s32 fragment68_main(s32 selection, s32 unused);
 
-
-void func_8F000098(void);
-void func_8F000284(void);
-
 #endif // _FRAGMENT68_H_

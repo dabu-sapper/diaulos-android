@@ -49,6 +49,8 @@ void func_8410878C(s32 arg0, s32 arg1, s32 arg2) {
     D_841901B8 = 1;
 }
 
+extern void func_8410874C();
+extern u8 *D_84193DD0;
 void func_841089D8(s32 arg0);
 void func_841087B8(s32 arg0, s32 arg1, s32 arg2) {
     if (((*(u8 *)((u8 *)(D_84193DD0) + (9))) & 7) == 1) {
@@ -110,6 +112,7 @@ void func_8410890C(s32 arg0, s32 arg1) {
     }
 }
 
+extern u8 D_8418C958;
 void func_84108940(void *arg0, s32 arg1) {
     u8 *p = (u8 *)&D_8418C958 + arg1 * 0xC;
     *(f32 *)((u8 *)arg0 + 0x0) = *(f32 *)(p + 0x0);
@@ -482,6 +485,8 @@ void func_841093E8(void) {
     func_84156820();
 }
 
+extern void func_84109394();
+extern void func_841093E8();
 void func_84109460(s32 arg0) {
     if (arg0 == 0) {
         if (D_841901AC == 0) {
@@ -498,6 +503,7 @@ u32 func_841094A4(void) {
 }
 
 extern u8 *D_84190198;
+extern s32 func_8411EF5C(u8 *arg0);
 s32 BattleAnim_GetSecondaryOwnerSpecies(void) {
     return func_8411EF5C(D_84190198);
 }
@@ -553,6 +559,9 @@ f32 func_841095DC(void) {
 }
 
 extern Vec3f *ParticleMath_RotateVec3fY(Vec3f *, Vec3f, Vec3s);
+extern s32 func_8411EE5C(u8 *arg0);
+extern s32 func_8411EE64(u8 *arg0);
+extern s32 func_8411EE6C(u8 *arg0);
 void func_84109630(u8 *arg0, Vec3f *pos) {
     Vec3f offset;
     Vec3f rotated;
@@ -583,6 +592,7 @@ void func_84109780(void *position) {
     func_84109630((s32) D_84190198, (s32)position);
 }
 
+extern s32 func_8411E22C(u8 *);
 s32 func_841097E4(s32 arg0) {
     if (GeoRender_FindAnchorPosition(D_8419019C, func_8411E22C(D_8419019C), arg0) == 0) {
         func_8411DCCC((s32) D_8419019C, arg0);

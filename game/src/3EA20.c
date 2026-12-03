@@ -362,9 +362,9 @@ s32 ModelAnim_BindTransformCurve(S1_unk_D_86002F58_004_000* arg0, s16 arg1, void
     return ptr->unk_08 >> 0x10;
 }
 
-s32 ModelAnim_SetSpeed(void *arg0, s32 arg1) { ((S1_unk_D_86002F58_004_000 *)arg0)->unk_040.unk_0C = arg1; return ((S1_unk_D_86002F58_004_000 *)arg0)->unk_040.unk_08 >> 16; }
+s32 ModelAnim_SetSpeed(u8 *arg0, s32 arg1) { ((S1_unk_D_86002F58_004_000 *)arg0)->unk_040.unk_0C = arg1; return ((S1_unk_D_86002F58_004_000 *)arg0)->unk_040.unk_08 >> 16; }
 
-void ModelAnim_SetFrame(void *arg0, s16 value) { ((S1_unk_D_86002F58_004_000 *)arg0)->unk_040.unk_08 = ((s32)value << 16) - (s32)((S1_unk_D_86002F58_004_000 *)arg0)->unk_040.unk_0C; }
+void ModelAnim_SetFrame(u8 *arg0, s16 value) { ((S1_unk_D_86002F58_004_000 *)arg0)->unk_040.unk_08 = ((s32)value << 16) - (s32)((S1_unk_D_86002F58_004_000 *)arg0)->unk_040.unk_0C; }
 
 // PORT: these read the model object's transform channel through S1_unk_D_86002F58_004_000 (the decomp's ModelAnim,
 // Func3EC34 and Func3EC54 views put the fields at their N64 offsets); the curve header through HDR_*
@@ -481,15 +481,15 @@ s16 ModelAnim_BindEventTrack(S1_unk_D_86002F58_004_000* arg0, s16 arg1, uintptr_
 
 // PORT: the event channel is unk_054 (was raw N64 offsets 0x54..0x5C); 0x56 is the u16 after unk_00 (no field yet)
 #define EVENT_FLAGS(arg0) (*(u16 *)((u8 *)&((S1_unk_D_86002F58_004_000 *)(arg0))->unk_054 + 2))
-void ModelAnim_SetEventFrame(void *arg0, s16 value) { ((S1_unk_D_86002F58_004_000 *)arg0)->unk_054.unk_08 = value - 1; }
+void ModelAnim_SetEventFrame(u8 *arg0, s16 value) { ((S1_unk_D_86002F58_004_000 *)arg0)->unk_054.unk_08 = value - 1; }
 
-void func_8003EF60(void *arg0) { EVENT_FLAGS(arg0) |= 1; }
+void func_8003EF60(u8 *arg0) { EVENT_FLAGS(arg0) |= 1; }
 
-void func_8003EF70(void *arg0) { EVENT_FLAGS(arg0) &= (u16)~1; }
+void func_8003EF70(u8 *arg0) { EVENT_FLAGS(arg0) &= (u16)~1; }
 
 s32 ModelAnim_IsEventFrame(u8 *arg0, s16 value) { return value == ((S1_unk_D_86002F58_004_000 *)arg0)->unk_054.unk_08 + 1; }
 
 s32 ModelAnim_IsEventTrackNearEnd(u8 *arg0) { return HDR_END(((S1_unk_D_86002F58_004_000 *)arg0)->unk_054.unk_04) == ((S1_unk_D_86002F58_004_000 *)arg0)->unk_054.unk_08 + 2; }
 
-s32 ModelAnim_IsEventTrackDone(void *arg0) { return HDR_END(((S1_unk_D_86002F58_004_000 *)arg0)->unk_054.unk_04) == ((S1_unk_D_86002F58_004_000 *)arg0)->unk_054.unk_08 + 1; }
+s32 ModelAnim_IsEventTrackDone(u8 *arg0) { return HDR_END(((S1_unk_D_86002F58_004_000 *)arg0)->unk_054.unk_04) == ((S1_unk_D_86002F58_004_000 *)arg0)->unk_054.unk_08 + 1; }
 

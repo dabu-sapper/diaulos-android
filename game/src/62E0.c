@@ -1,7 +1,5 @@
 #include "global.h"
 #include "62E0.h"
-#include "57C0.h"
-#include "dp_intro.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void Display_ClearFramebufferLine(u16);
@@ -47,6 +45,7 @@ void SoftReset_ClearLines640(u16* buf) {
     }
 }
 
+extern s32 D_800CE050;
 void func_800057DC(void) {
     if (D_800CE040 <= 15) {
         if (D_800CE040 == 0) {
@@ -66,7 +65,11 @@ void func_800057DC(void) {
 }
 
 
+extern u8 D_800CD020[];
 extern void func_80005568(void *);
+extern void func_80004F34(void *);
+extern struct_80001FE4 *func_80001FE4(void);
+extern s32 Display_IsCurrentFramebuffer(void);
 
 void func_800058B4(UNUSED void *arg0) {
     f32 scale;
@@ -91,11 +94,11 @@ void func_800058B4(UNUSED void *arg0) {
                 } else {
                     SoftReset_ClearLines320(osViGetCurrentFramebuffer());
                 }
-                ((unk_D_800CDA60 *)D_800CDA60)->unk_5E0++;
-            } else if (((unk_D_800CDA60 *)D_800CDA60)->unk_5E0 == 16) {
+                (*(s32 *)(D_800CDA60 + 0x5E0))++;
+            } else if (*(s32 *)(D_800CDA60 + 0x5E0) == 16) {
                 osViBlack(1);
                 osViSetYScale(scale);
-                ((unk_D_800CDA60 *)D_800CDA60)->unk_5E0++;
+                (*(s32 *)(D_800CDA60 + 0x5E0))++;
             }
         }
     }
@@ -104,7 +107,7 @@ void func_800058B4(UNUSED void *arg0) {
 extern void Sched_InitClientQueue(void *, s32, s32);
 void SoftReset_CreateThread(void) {
     Sched_InitClientQueue(D_800CDA60, 2, 1);
-    ((unk_D_800CDA60 *)D_800CDA60)->unk_5E0 = 0;
+    *(s32 *)(D_800CDA60 + 0x5E0) = 0;
     osCreateThread((OSThread *)D_800CDA60, 0x15, func_800058B4, NULL, &D_800CE040, 0x1E);
     osStartThread((OSThread *)D_800CDA60);
 }

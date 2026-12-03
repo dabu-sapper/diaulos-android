@@ -1,11 +1,11 @@
 #include "global.h"
 #include "fragment79.h"
-#include "geo.h"
 
 
 /* mkdraft:func_84105120 begin */
 extern s32 D_84190188;
 extern s32 D_841901A8;
+extern s32 D_84190218;
 
 // as1 orders the independent instructions of one block by the .loc line of the
 // statement each came from, and statements on equal lines keep ugen order. ugen
@@ -62,6 +62,7 @@ s32 func_841051D8(u16 arg0, u16 arg1) {
     return func_8410922C(arg0 - 0x2000, arg1);
 }
 
+extern s32 func_841051D8(u16, u16);
 void func_84105250(u16 *arg0, u16 arg1) {
     u16 value;
     value = *arg0;
@@ -74,6 +75,7 @@ void func_84105250(u16 *arg0, u16 arg1) {
 
 /* mkdraft:func_841052AC begin */
 extern s32 D_84190188;
+extern s32 func_841051D8(u16, u16);
 void func_84105250(u16 *, u16);
 
 // Dispatches on D_84190188 for index D_84190180: reads a 16-bit table word and
@@ -212,6 +214,8 @@ void func_841055D8(u8 *arg0) {
 extern void func_84103394(void *);
 extern void func_84103478(u8 *);
 extern void func_8410933C(u8 *);
+extern u8 *D_80094908;
+extern Gfx *D_800D0510;
 extern s32 D_84190074;
 
 
@@ -219,7 +223,7 @@ void func_84105630(u8 *arg0, s32 arg1) {
     // Active scene transform state. Geo_NodePerspective reads the same
     // projection (0x24, 0x28) and camera (0x60) fields.
     //@src/340C0.c
-    S1_unk_D_86002F34_00C *scene = D_80094908;
+    u8 *scene = D_80094908;
 
     switch (arg1) {
     case 0:
@@ -232,9 +236,9 @@ void func_84105630(u8 *arg0, s32 arg1) {
         break;
     case 3:
         func_8410933C(arg0);
-        gSPPerspNormalize(D_800D0510++, scene->unk_24.perspNorm);
-        gSPMatrix(D_800D0510++, ((u32)scene->unk_24.mtx), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-        gSPMatrix(D_800D0510++, ((u32)scene->unk_60.p_mtxf), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
+        gSPPerspNormalize(D_800D0510++, *(u16 *)(scene + 0x28));
+        gSPMatrix(D_800D0510++, *(u32 *)(scene + 0x24), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+        gSPMatrix(D_800D0510++, *(u32 *)(scene + 0x60), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
         gSPDisplayList(D_800D0510++, D_8416A1C0);
         func_84103394(scene);
         gSPDisplayList(D_800D0510++, D_8416A170);
@@ -251,6 +255,7 @@ void func_84105630(u8 *arg0, s32 arg1) {
     }
 }
 
+extern void func_84105630(u8 *, s32);
 s32 func_8410580C(s32 arg0, u8 *arg1, s32 arg2) {
     switch (arg0) {
     case 0:

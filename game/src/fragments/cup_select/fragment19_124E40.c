@@ -1,14 +1,5 @@
 #include "global.h"
 #include "fragment19.h"
-#include "44E70.h"
-#include "audio_cue_dispatch.h"
-#include "38A00.h"
-#include "3A00.h"
-#include "3D630.h"
-#include "3FBE0.h"
-#include "3280.h"
-#include "4CC20.h"
-#include "geo.h"
 
 
 void func_82303D60(Vec2s *arg0, Vec2s *arg1, Vec2s *arg2) { arg0->x = arg1->x + arg2->x; arg0->y = arg1->y + arg2->y; }
@@ -31,6 +22,7 @@ s32 func_82303D84(u32 arg0) {
 
 extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
+extern void func_800226C0(s32);
 void func_82303E14(u8 *arg0) {
     s32 pad; // FAKE
     f32 ratio;
@@ -97,9 +89,10 @@ void func_82303E14(u8 *arg0) {
 
 /* mkdraft:func_82304260 begin */
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
+extern Vec2s D_82306AF4;
 
 
-s32 func_82304260(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
+s32 func_82304260(s32 arg0, u8 *arg1) {
     u8 padding[0xC]; /* FAKE: only claims stack so the frame is 0x50; without it the frame is 0x48 and the score is 27 */
     s32 index;
     u8 *record;
@@ -107,7 +100,7 @@ s32 func_82304260(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     f32 scale;
     Vec2s *result_dst = &D_82306AF4;
 
-    index = ((s32)arg1->unk_000.unk_14);
+    index = *(s32 *)(arg1 + 0x14);
     switch (arg0) {
     case 0:
         /* Per-instance flag array: one s16 flag per 0x2F0-byte slot. */
@@ -118,20 +111,20 @@ s32 func_82304260(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
         record = D_82306AF8 + index * 0x2F0 + 8;
         func_82303E14(record);
         if (*(s16 *)(record + 0x2D4) != 0) {
-            /* Index-dependent alpha written to arg1->materialAlpha (+0x1D). */
+            /* Index-dependent id written to the renderable at arg1+0x1D. */
             if (index < *(s16 *)D_82306AF8) {
-                arg1->materialAlpha = 0xFF;
+                *(u8 *)(arg1 + 0x1D) = 0xFF;
             } else {
-                arg1->materialAlpha = 0x80;
+                *(u8 *)(arg1 + 0x1D) = 0x80;
             }
             /* func_82303D60 sums two Vec2s near the end of the record. */
             func_82303D60(&result, (Vec2s *)(record + 0x2DE), (Vec2s *)(record + 0x2E2));
             /* Screen position: 320/240 is the screen centre, -579 the fixed depth. */
-            Vec3f_SetComponentsDuplicate( (void *)&arg1->unk_024,
+            Vec3f_SetComponentsDuplicate((void *)(arg1 + 0x24),
                                          (f32)result.x - 320.0f,
                                          240.0f - (f32)result.y,
                                          -579.0f);
-            arg1->unk_01E.z = *(s16 *)(record + 0x2DA);
+            *(s16 *)(arg1 + 0x22) = *(s16 *)(record + 0x2DA);
             if (func_82301428() != index) {
                 scale = 1.0f;
             } else {
@@ -139,7 +132,7 @@ s32 func_82304260(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
                 scale = 1.05f;
                 *result_dst = result;
             }
-            Vec3f_SetComponentsDuplicate( (void *)&arg1->unk_030, scale, scale, scale);
+            Vec3f_SetComponentsDuplicate((void *)(arg1 + 0x30), scale, scale, scale);
         }
         break;
     }
@@ -149,15 +142,16 @@ s32 func_82304260(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
 
 /* mkdraft:func_823043D8 begin */
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
+extern void func_82303D60(Vec2s *arg0, Vec2s *arg1, Vec2s *arg2);
 // The return type must also be applied to the file-scope declaration at
 // fragment19_124E40.c:30; Vec3f_SetComponentsDuplicate returns its first argument.
 
 
-s32 func_823043D8(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
+s32 func_823043D8(s32 arg0, void *arg1) {
     // 0x2F0-byte records addressed from D_82306AF8.
     typedef struct { u8 bytes[0x2F0]; } Record;
     s32 result; // FAKE: never referenced; its slot moves position to 0x34 and makes the frame 0x48. Without it the differ scores 39 (frame 0x40).
-    s32 selected_index = ((s32)arg1->unk_000.unk_14);
+    s32 selected_index = *(s32 *)((u8 *)arg1 + 0x14);
     s32 current_index;
     Record *entry;
     Vec2s position;
@@ -172,13 +166,13 @@ s32 func_823043D8(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
         }
         if (*(s16 *)((u8 *)entry + 0x2D4) != 0) {
             if (selected_index < *(s16 *)base) {
-                arg1->materialAlpha = 0xFF;
+                *(u8 *)((u8 *)arg1 + 0x1D) = 0xFF;
             } else {
-                arg1->materialAlpha = 0x80;
+                *(u8 *)((u8 *)arg1 + 0x1D) = 0x80;
             }
             func_82303D60(&position, (Vec2s *)((u8 *)entry + 0x2DE), (Vec2s *)((u8 *)entry + 0x2E2));
-            Vec3f_SetComponentsDuplicate( (void *)&arg1->unk_024, (f32)position.x - 320.0f, 240.0f - (f32)position.y, -579.0f);
-            arg1->unk_01E.z = *(s16 *)((u8 *)entry + 0x2DA);
+            Vec3f_SetComponentsDuplicate((void *)((u8 *)arg1 + 0x24), (f32)position.x - 320.0f, 240.0f - (f32)position.y, -579.0f);
+            *(s16 *)((u8 *)arg1 + 0x22) = *(s16 *)((u8 *)entry + 0x2DA);
             current_index = func_82301428();
             if (current_index != selected_index) {
                 scale = 1.0f;
@@ -195,9 +189,8 @@ s32 func_823043D8(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 extern Vec2s D_82306AF0;
 extern Vec2s D_82306AF4;
-extern u8 D_82306DD4[];
 extern void func_82303D60(Vec2s *arg0, Vec2s *arg1, Vec2s *arg2);
-s32 func_82304520(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
+s32 func_82304520(s32 arg0, s32 arg1) {
     u8 padding[0x14];
     Vec2s sp20;
     s32 temp_v0;
@@ -205,11 +198,11 @@ s32 func_82304520(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     temp_v0 = func_82301428();
     if ((arg0 != 0) && (arg0 == 2) && (*(s16 *)(D_82306DD4 + (temp_v0 * 0x2F0)) != 0)) {
         func_82303D60(&sp20, &D_82306AF0, &D_82306AF4);
-        Vec3f_SetComponentsDuplicate( (void *)&arg1->unk_024,
+        Vec3f_SetComponentsDuplicate((void *)(arg1 + 0x24),
                                       (f32)sp20.x - 320.0f,
                                       240.0f - (f32)sp20.y,
                                       -579.0f);
-        Vec3f_SetComponentsDuplicate( (void *)&arg1->unk_030, 1.1f, 1.1f, 1.1f);
+        Vec3f_SetComponentsDuplicate((void *)(arg1 + 0x30), 1.1f, 1.1f, 1.1f);
     }
     return 0;
 }
@@ -218,6 +211,12 @@ s32 func_82304520(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
 extern s32 func_80046540(s32, s32);
 extern s32 func_800464F8(s32, s32);
 extern void func_800459AC(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
+extern Gfx *D_800D0510;
+
+
+extern u8 *func_8004CA60();
+
 #define gDPPrim2(pkt, m, l, r, g, b, a) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL(G_SETPRIMCOLOR, 24, 8) | _SHIFTL(m, 8, 8) | _SHIFTL(l, 0, 8)); _g->words.w1 = (_SHIFTL(g, 16, 8) | _SHIFTL(b, 8, 8) | _SHIFTL(r, 24, 8) | _SHIFTL(a, 0, 8)); }
 #define gDPEnv2(pkt, r, g, b, a) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(G_SETENVCOLOR, 24, 8); _g->words.w1 = (unsigned int)(_SHIFTL(g, 16, 8) | _SHIFTL(b, 8, 8) | _SHIFTL(r, 24, 8) | _SHIFTL(a, 0, 8)); }
 
@@ -270,20 +269,12 @@ void func_82304608(s32 x, s32 y, void *texture, u8 *colorTop, u8 *colorBottom, s
 }
 
 /* mkdraft:func_823049A8 begin */
-extern u8 D_82305BC0[];
-extern u8 D_82305BD0[];
-extern u8 D_82305BE8[];
-extern u8 D_82305C08[];
-extern u16 D_82306AEC;
-extern s16 D_82306AFC;
+extern void *D_8009491C;
 
-extern s32 func_82301428(void);
 extern s32 func_82303D84(u32);
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_82304608(s32, s32, void *, u8 *, u8 *, s32);
 extern void GeoRender_ApplyMaterialState(void);
-
-extern void func_8003CD84(void);
 
 
 s32 func_823049A8(s32 arg0, s32 arg1) {
@@ -298,7 +289,7 @@ s32 func_823049A8(s32 arg0, s32 arg1) {
     u8 padding[12];
 
     if ((arg0 != 0) && (arg0 == 5)) {
-        palette_index = ((s32)D_8009491C->unk_000.unk_14);
+        palette_index = *(s32 *)((u8 *)D_8009491C + 0x14);
         if (func_82301428() != palette_index) {
             blend = 0;
         } else {
@@ -329,14 +320,7 @@ s32 func_823049A8(s32 arg0, s32 arg1) {
 /* mkdraft:func_823049A8 end */
 
 /* mkdraft:func_82304C88 begin */
-extern u8 D_82305BCC[];
-extern u8 D_82305BF4[];
-extern u8 D_82305BD0[];
-extern u8 D_82305C08[];
-extern u8 D_82306DD0[];
-extern u16 D_82306AEC;
-extern s16 D_82306AFC;
-extern s32 func_82301428(void);
+extern void *D_8009491C;
 extern s32 func_82303D84(u32);
 extern void func_82304608(s32, s32, void *, u8 *, u8 *, s32);
 
@@ -354,7 +338,7 @@ s32 func_82304C88(s32 arg0, s32 arg1) {
     u8 sp28[4];
 
     if ((arg0 != 0) && (arg0 == 5)) {
-        sp4C = ((s32)D_8009491C->unk_000.unk_14);
+        sp4C = *(s32 *)((u8 *)D_8009491C + 0x14);
         if (func_82301428() != sp4C) {
             weight = 0;
         } else {
@@ -387,10 +371,14 @@ s32 func_82304C88(s32 arg0, s32 arg1) {
 extern s32 func_80046540(s32, s32);
 extern s32 func_800464F8(s32, s32);
 extern void func_800459AC(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
+extern Gfx *D_800D0510;
+
 // Texture data begins after this eight-byte header; same layout as TextureRenderHeader
 // in src/4CC20.c.
 //@src/4CC20.c
 
+extern u8 *func_8004CA60(TextureRenderHeader *);
 
 // The retail words carry alpha in the low byte and pack the colour bytes as g, b, r;
 // PR/gbi.h's gDPSetPrimColor and gDPSetEnvColor use r, g, b, a instead.
@@ -456,6 +444,9 @@ void func_82304F5C(s32 x, s32 y, void *texture, void *colorTop, void *colorBotto
 }
 /* mkdraft:func_82304F5C end */
 
+extern void GeoRender_ApplyMaterialState(void);
+extern s32 func_82303D84(u32);
+extern void func_82304F5C(s32, s32, void *, void *, void *, s32);
 s32 func_823052FC(s32 arg0, s32 arg1) {
     u8 *var_a3;
     s32 temp_v1;
@@ -481,6 +472,7 @@ s32 func_823052FC(s32 arg0, s32 arg1) {
 extern void *process_geo_layout(void *, void *);
 // PORT: func_8003F018 is declared in port_types.h
 extern void func_80037E3C(void *, void *, void *); // PORT: void * where the definition takes a pointer
+extern void func_8003F114(void *, s32, s32, void *);
 extern s32 func_82304520();
 
 extern Rec_823053A8 D_82306B00[4];
@@ -542,6 +534,7 @@ void func_823053A8(void) {
 }
 
 /* mkdraft:func_823055DC begin */
+extern void func_800226C0(s32);
 
 
 void func_823055DC(u8 *arg0) {
@@ -636,6 +629,7 @@ void func_8230570C(arg0, var_a1)
     }
 }
 
+extern void func_800226C0(s32);
 void func_8230583C(u8 *arg0)
 {
   s32 var_s2;
@@ -676,6 +670,7 @@ void func_8230583C(u8 *arg0)
 }
 
 extern void func_8230570C();
+extern void func_8230583C(u8 *);
 void func_82305914(void) {
     switch ((*(s16 *)((u8 *)(D_82306AF8) + (2)))) {      /* irregular */
     case 1:

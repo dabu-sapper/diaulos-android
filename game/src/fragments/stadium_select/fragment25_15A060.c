@@ -1,8 +1,5 @@
 #include "global.h"
-#include "4F800.h"
-#include "4EE50.h"
 #include "fragment25.h"
-#include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_80051D64(s32, s32);
@@ -101,6 +98,9 @@ void func_82100214(s32 x, s32 y, s32 width, s32 height) {
     }
 }
 
+extern Gfx *D_800D0510;
+extern Gfx D_80094E38[];
+extern Gfx D_80094E78[];
 extern void func_82100020(s32, s32, s32, s32, u8 *, u8 *);
 
 // arg1[4]-arg1[7] are passed as the x, y, width and height parameters of func_82100214;
@@ -138,6 +138,8 @@ void func_82100658(void *arg0) {
     func_80055EF0((u8 *)arg0 + 8, flag);
     func_80054210(arg0);
 }
+
+extern void *func_8005049C(void *, s32);
 void func_821006AC(s32 arg0, s32 arg1) {
     s32 *p = D_821040A4;
     if (*p != 0x5F454E44) {
@@ -153,6 +155,7 @@ void func_821006AC(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_82100764 begin */
+extern u8 D_80094F50[];
 // PORT: func_8004D19C is declared in port_types.h
 
 // Emits the E38 display list, an env colour and a prim colour that share the
@@ -235,7 +238,7 @@ s32 func_82100AEC(s32 a, void *p) {
     if (a == 1 && *(u8 *)p == 4) {
         *(s16 *)((u8 *)p + 0x30) = 0x1c;
         *(s16 *)((u8 *)p + 0x32) =
-            *(s32 *)((u8 *)*(void **)((u8 *)D_8210418C->unk_04 + 8) + 0x14);
+            *(s32 *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)D_8210418C + 4) + 8) + 0x14);
     }
     return 0;
 }
@@ -244,7 +247,7 @@ s32 func_82100B2C(s32 a, void *p) {
     if (a == 1 && *(u8 *)p == 4) {
         *(s16 *)((u8 *)p + 0x30) = 0x1c;
         *(s16 *)((u8 *)p + 0x32) =
-            *(s32 *)((u8 *)*(void **)((u8 *)D_8210418C->unk_04 + 8) + 0x10);
+            *(s32 *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)D_8210418C + 4) + 8) + 0x10);
     }
     return 0;
 }
@@ -254,12 +257,12 @@ extern s32 func_80049148(s32 font, s32 flags, const char *format, ...);// PORT: 
 s32 func_82100B6C(s32 arg0, void *arg1) {
     if (arg0 == 1) {
         if (*(u8 *)arg1 == 4) {
-            s32 value = func_8004C874(0x1C, *(s32 *)((u8 *)*(void **)((u8 *)D_8210418C->unk_04 + 8) + 0x10));
+            s32 value = func_8004C874(0x1C, *(s32 *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)D_8210418C + 4) + 8) + 0x10));
             *(s16 *)((u8 *)arg1 + 0xC) =
                 *(s32 *)((u8 *)arg1 + 0x20) +
                 func_80049148(*(u16 *)((u8 *)arg1 + 0x24), 0, value, arg1) + 0x1A;
         }
-        return func_82100514(arg0, arg1, *(void **)((u8 *)D_8210418C->unk_04 + 4));
+        return func_82100514(arg0, arg1, *(void **)((u8 *)*(void **)((u8 *)D_8210418C + 4) + 4));
     }
     return 0;
 }
@@ -271,7 +274,7 @@ s32 func_82100C14(s32 arg0, void *arg1) {
     return result;
 }
 
-
+extern void *D_80087200;
 extern f32 func_82101AB4();
 extern f32 func_82101AFC();
 extern f32 func_82101B44();
@@ -395,6 +398,8 @@ s32 func_82100D9C(void *arg0) {
 
 /* mkdraft:func_82100F68 begin */
 extern s32 func_800468A0(s32);
+extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
+extern void BgStage_DrawFrame(void);
 extern void func_81801420(void);
 extern s32 func_82100764(f32);
 extern s32 func_821023F4(s32);
@@ -448,7 +453,9 @@ extern s32 func_800476FC(s32, s32);
 extern s32 func_80047738(s32, s32, s32, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
+extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
+extern void *func_8005049C(void *, s32);
 extern s32 func_82100AEC(s32, void *);
 extern s32 func_82100B2C(s32, void *);
 extern s32 func_82100B6C(s32, void *);
@@ -579,12 +586,14 @@ void func_82101420(s32 arg0) {
 /* mkdraft:func_8210144C begin */
 extern u8 D_446E30[];
 extern u8 D_447D00[];
+extern u8 D_82900000[];
 extern u8 fragment67_ROM_START[];
 extern u8 fragment68_ROM_START[];
 extern u8 D_1000000[];
 extern u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
 extern s32 Fragment_LoadAndCall(s32 arg0, u8 *romStart, u8 *romEnd, u32 arg3, u32 arg4);
 extern void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1);
+extern s32 StageFade_StartFromOpaque(s32 duration);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_80008514 is declared in port_types.h
 extern void func_800086A4(s32 frames);
@@ -670,6 +679,8 @@ s32 func_821016F0(void *arg0) {
 }
 
 #include "global.h"
+
+extern void *func_8005049C(void *, s32);
 // PORT: MainPool_AllocAligned is declared in main_pool.h
 
 

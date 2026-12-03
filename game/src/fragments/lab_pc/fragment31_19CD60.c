@@ -1,13 +1,10 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment31.h"
-#include "audio_cue_dispatch.h"
-#include "fragments/pokemon_lab_support/fragment29.h"
-#include "3E40.h"
-#include "fragment30_globals.h"
 
 
 extern void Input_SetRepeatController(s32);
+extern s32 D_880068B8;
 
 void func_88229AE0(void) {
     Input_SetRepeatController(D_80087200);
@@ -22,14 +19,19 @@ void func_88229B08(void) {
     Util_Free(D_882348C0);
 }
 
+extern void func_800226C0(s32);
+extern void func_88004990(u8, u8);
+extern void func_8821B980(u16, s32);
 extern s32 func_8821C0B0(void);
+extern void func_8800225C(void *, s16, s16);
+extern void func_88002720(s16 *, u16, void *);
 
 void func_88229B44(void) {
     u8 *menu;
     u32 buttons;
 
     buttons = D_80087200->buttonsPressed;
-    menu = (u8 *)(((u8 *)D_882348C0) + 32);
+    menu = (u8 *)(D_882348C0 + 32);
     if (buttons & 0x4000) {
         func_800226C0(72);
         func_88004990(**(u8 **)D_882348C0, 0);
@@ -60,7 +62,7 @@ void func_88229B44(void) {
 
 extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
 void func_88229C88(void) {
-    func_8821D930((((u8 *)D_882348C0) + 4));
+    func_8821D930((D_882348C0 + 4));
 }
 
 // PORT: Util_Malloc is declared in port_types.h
@@ -68,8 +70,8 @@ void func_88229C88(void) {
 extern u8 *func_88002AA8(u8 *node, s32 align, u8 **strings, u16 count, s32 font, s16 spacingX, s16 spacingY, s16 left, s16 right, s16 top, s16 bottom, s32 constrain, s16 selection, void *mask);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern s32 func_8821B924(u8);
-
-
+extern u8 D_8800ED50[];
+extern s32 D_880068B4;
 
 /* Menu state at D_882348C0: four label ids at 0x54, the menu at 0x20, and the
  * three-entry selection mask at 0x64 that func_88002AA8 receives as its {1, data}

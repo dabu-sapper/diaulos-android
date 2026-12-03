@@ -1,7 +1,5 @@
 #include "global.h"
-#include "4EE50.h"
 #include "fragment44.h"
-#include "4CC20.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_8004B314(s32, s32, s32, s32);
@@ -13,6 +11,7 @@ void func_8AF02F18(void*);
 
 extern Snapshot_8AF09B60 *D_8AF27930;
 extern Snapshot_8AF09B60 D_8AF37868;
+extern s16 D_8AF37798;
 
 void func_8AF1DB40(void) {
     *D_8AF27930 = D_8AF37868;
@@ -54,6 +53,7 @@ extern Blob14_8AF1DCD4 D_8AF37F38; extern s32 D_8AF27938; void func_8AF1DCA8(voi
 extern u8 *func_8AF00504(s32);
 extern s32 func_8AF003A8(s32);
 extern u8 *func_8AC06D8C(u8 *, s32);
+extern s32 func_8004E308(u8 *, void *, u8 *);
 extern void func_8AC03C28(void);
 extern void func_8AC05E40(u8 *, s32, u8 *);
 extern void func_8AC05ED4(u8 *, s32, u8 *);
@@ -62,6 +62,7 @@ extern void func_8AC06400(u8 *, u8 *);
 extern void func_8AC0651C(u8 *, s16, s16, s16, s16);
 extern Blob14_8AF1DCD4 D_8AF37F48;
 extern s16 D_8AF37798;
+extern s16 D_8AF2BA90[];
 // PORT: func_8004C874 is declared in port_types.h
 // PORT: func_8004C54C is declared in port_types.h
 extern s32 func_8004C594(s32, s32);
@@ -138,7 +139,7 @@ void func_8AF1DCD4(void) {
     ((Node8AF1DCD4 *)n3)->f02 |= 2;
 }
 
-
+extern void *D_8AF263C0;
 
 
 extern s16 D_8AF2D302;
@@ -147,6 +148,7 @@ extern s32 func_8AF0326C(void *);
 
 extern void func_8AF00130(s32);
 
+extern u8 func_8AF01654(u8);
 
 extern void func_8AC0686C(void *, s16);
 

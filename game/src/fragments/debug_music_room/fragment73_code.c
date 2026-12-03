@@ -1,13 +1,5 @@
 #include "global.h"
 #include "fragment73.h"
-#include "3280.h"
-#include "4420.h"
-#include "44E70.h"
-#include "47580.h"
-#include "4CC20.h"
-#include "65820.h"
-#include "78D0.h"
-#include "audio_cue_dispatch.h"
 
 
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
@@ -56,10 +48,19 @@ void func_8F500020(void) {
     Camera_ComputeEyeFromAngles(p + 0xB4, p + 0xA8, 1250.0f, 0x71C, 0);
 }
 
+extern void func_800498C4(void);
+extern void func_800496A4(s32, s32);
+extern void Font_EnableTwoCycleTexturing(void);
+extern void Font_DisableTwoCycleTexturing(void);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800497E4(s32, s32, s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
+extern void func_800495F8(s32, s32, s32, const char*, ...);
 extern s32 func_8004C594(s32, s32);
+extern void* func_8004C8A0(void*, s32, s32, s32);
+extern void func_800495BC(s32, s32, const char*, ...);
+extern void func_8004989C(s32);
+extern void func_800499EC(void);
 s16 D_8F500980[2] = { 0x28, 0x29 };
 void func_8F500130(void) {
     s16* selected;
@@ -98,6 +99,9 @@ void func_8F500130(void) {
     func_800499EC();
 }
 
+extern Gfx* D_800D0510;
+extern Gfx D_80094E38[];
+extern void Gfx_DrawTextureRgba16(s16, s16, s16, s16, u8 *, s16, s32);
 void func_8F5002F4(void) {
     static s32 sX = 0xC0;
     static s32 sY = 0x118;
@@ -120,8 +124,10 @@ f32 D_8F500990[4] = { 0.6f, 0.0f, 0.0f, 0.0f };
 extern s32 ModelAnim_IsFinished(void*);
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 extern s32 func_80043678(void*);
+extern void BgStage_DrawFrame(void);
 extern void func_800468A0(u8 *);
 extern Gfx* D_800D0510;
+extern Gfx D_80094E38[];
 extern void Ui_DrawAnimatedTextureMarker(s16, s16);
 extern void func_80008648(void);
 void func_8F500414(void) {
@@ -152,12 +158,12 @@ void func_8F500414(void) {
     func_80008648();
 }
 
-#include "35D60.h"
 #include "controller.h"
 
 
 extern void func_800225C4(s32);
 extern void func_80022644(s32);
+extern void func_800226C0(s32);
 
 
 s32 func_8F500544(void) {
@@ -232,6 +238,7 @@ s32 func_8F500544(void) {
 
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromTransparent(s32);
+extern void func_80035424(s32);
 s32 func_8F500774(s32 incoming) {
     s32 state = incoming;
     switch (incoming) {
@@ -255,7 +262,10 @@ s32 func_8F500774(s32 incoming) {
     }
     return state;
 }
+
+extern void StageFade_StartFromOpaque(s32);
 extern void func_800086A4(s32);
+extern void func_80064D28();
 void func_8F500810(void) {
     s32 temp_v0;
     s32 var_s0;

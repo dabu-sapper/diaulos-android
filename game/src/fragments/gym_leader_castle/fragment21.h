@@ -200,45 +200,4 @@ void func_825082C8(s16 *arg0);
 void CellularTransition_Draw(void);
 s32 func_82508670(void);
 
-
-s32 func_82501490(s32 mode, s32 kind, void *config, u8 flags, s32 counter);
-void func_825015D8(u16 arg0);
-void func_825020A8(void);
-void func_82502120(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
-void func_82502854(s32 arg0);
-s32 func_82502DDC(void *arg0, s32 arg1, u16 arg2);
-s32 func_82502E20(void *arg0, s32 arg1, s32 arg2);
-s32 func_82502E60(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4);
-void func_82502EBC(s32 arg0, s32 arg1);
-void func_82503750(void);
-s32 func_82503954(s32 arg0);
-s32 func_82503F28(s32 arg0, s32 arg1);
-void func_8250483C(void);
-s32 func_82504BA0(s32 *arg0, s32 arg1);
-void func_82504C50(void *arg0, s32 arg1);
-void func_82504CC8(void *arg0, s32 arg1);
-void func_82505420(void *arg0);
-void * Fragment21_FindRecord(s32 kind, s32 id);
-void func_82506FB8(s32 arg0);
-void func_8250771C(void);
-s32 func_82507CF4(void);
-s32 Fragment21_SetRecordColorTransition(s32 record_id, void *target_color, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s32 arg6);
-s32 func_8250865C(void);
-
-
-extern s32 D_82508F80;
-
-/* Accessed through D_82508680 in fragment gym_leader_castle; fields are the offsets those accesses use. */
-typedef struct unk_D_82508680 {
-    /* 0x00 */ char unk_00[0x2];
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ u16 unk_04;
-    /* 0x06 */ char unk_06[0x2];
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ s16 unk_0C;
-    /* 0x0E */ s16 unk_0E;
-} unk_D_82508680;
-extern unk_D_82508680 *D_82508680;
-
 #endif // _FRAGMENT21_H_

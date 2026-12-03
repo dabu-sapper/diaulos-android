@@ -1,8 +1,9 @@
 #include "global.h"
 #include "fragment67.h"
-#include "BF50.h"
-#include "36300.h"
-#include "4CC20.h"
+
+
+extern f32 D_80088E50[];
+extern Gfx *D_800D0510;
 
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 // PORT: MtxF_SetRotationTranslationF is declared in 229E0.h
@@ -52,6 +53,7 @@ void func_829062B0(s32 arg0) {
 void func_829062B0_padding(void) {}
 
 /* mkdraft:func_829063EC begin */
+extern s32 MathUtil_Random16(void);
 
 u16 func_829063EC(s32 arg0) {
     return ((f32)(u32)MathUtil_Random16() / D_829174D0) * arg0;
@@ -59,6 +61,7 @@ u16 func_829063EC(s32 arg0) {
 /* mkdraft:func_829063EC end */
 
 /* mkdraft:func_829064D0 begin */
+extern f32 MathUtil_Random_ZeroOne(void);
 
 void func_829064D0(s32 arg0, void *arg1) {
     f32 sp24;
@@ -100,6 +103,8 @@ void func_82906680(void *arg0) {
 }
 
 /* mkdraft:func_82906748 begin */
+extern s32 Math_StepToS32(s32, s32, s32, s32);
+extern void func_829064D0(s32, void *);
 
 void func_82906748(void *arg0) {
     u8 *temp_s0;

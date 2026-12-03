@@ -1,10 +1,5 @@
 #include "global.h"
 #include "fragment11.h"
-#include "4420.h"
-#include "audio_cue_dispatch.h"
-#include "36220.h"
-#include "3A00.h"
-#include "controller.h"
 
 
 f32 fragment11_main(f32 arg0) {
@@ -374,6 +369,7 @@ void func_81600954(void *arg0) {
     }
 }
 
+extern s32 func_816007F8(void *arg0, s32 arg1);
 void func_816009C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *temp_v0;
 
@@ -411,6 +407,7 @@ void func_81600A34(u8 *arg0, void *id, s32 arg2, s32 x, s32 y, s32 width, s32 he
 }
 
 s32 func_816007F8();
+extern void func_816009C0(s32, s32, s32, s32);
 
 void func_81600AF0(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
@@ -572,6 +569,7 @@ void *func_81600E28(void *pool, s32 arg1, s32 count) {
     return ctx;
 }
 
+extern Gfx *D_800D0510;
 void func_81600F0C(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     s32 right;
     s32 bottom;
@@ -716,8 +714,10 @@ void func_816013EC(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     gDPSetScissor(D_800D0510++, G_SC_NON_INTERLACE, 0, 0, 320, 240);
 }
 
+extern u8 *D_8008720C;
 extern s32 func_800356CC(s32);
 extern void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2);// PORT: as defined in game/src/4420.c
+extern void func_800226C0(s32);
 void func_816018CC(s32 arg0) {
     s32 pad_frame[2];
     s32 sp1C;
@@ -725,7 +725,7 @@ void func_816018CC(s32 arg0) {
     s32 temp_v1;
     s32 var_v0;
 
-    if ((*(u16 *)((u8 *)D_8008720C + 6) & 0x2000) && (*(u16 *)((u8 *)D_8008720C + 8) & 0x8000)) {
+    if ((*(u16 *)(D_8008720C + 6) & 0x2000) && (*(u16 *)(D_8008720C + 8) & 0x8000)) {
         sp18 = osViGetCurrentFramebuffer();
         sp1C = func_800356CC(9);
         temp_v1 = func_800356CC(9);
