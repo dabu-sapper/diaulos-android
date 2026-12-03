@@ -129,7 +129,7 @@ s32 func_83503918(s32 arg0, void *arg1) {
 }
 /* mkdraft:func_83503918 end */
 
-// PORT: C for the decomp's hand-maintained func_83503720 (hand_asm/fragments/1/func_83503720_manual.s), translated
+// PORT: C for the decomp's hand-maintained func_83503720 (hand_asm/fragments/gym_leader_castle_clear/func_83503720_manual.s), translated
 // from its instructions: the state machine of this fragment's loop (func_835038BC). The jump table jtbl_83503E64 holds
 // cases 0..4 at 0x83503758, 0x835037D4, 0x8350383C, 0x8350384C and 0x83503880.
 extern s32 D_83503DAC;

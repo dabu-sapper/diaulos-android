@@ -350,7 +350,7 @@ void func_813033DC(u8 *arg0) {
     }
 }
 
-s32 func_81311C70(void *arg0, void *arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
+s32 func_81311C70(void *arg0, void *arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/fragments/team_entry/fragment14_109280.c
 extern u8 D_81311D60;
 void func_8130345C(void *arg0) {
     s32 temp_v0;
@@ -405,7 +405,7 @@ void *func_813035A0(void *arg0) {
     }
     return &D_81311E5C[((((u32) *(u32 *)(*(u8 **)(*(u8 **)((u8 *)(u32)(*(s32 *)((u8 *)arg0 + 0x4DA0) + 0x20000) - 0x5EB8) + 0x940) + 0x40) << 5) >> 0x1F) == 0) * 108 + idx * 36];
 }
-extern s32 func_81311C70(void *arg0, void *arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
+extern s32 func_81311C70(void *arg0, void *arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/fragments/team_entry/fragment14_109280.c
 extern s32 func_8160A8DC(u8 *);
 extern void func_8160A928(u8 *, s32);
 extern void func_8160A94C(u8 *);
@@ -531,8 +531,8 @@ s32 func_81303A38(void *arg0) {
 }
 
 extern u8 D_800CE060[];
-extern void func_81311B98(u8 *arg0, void *arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
-extern void func_81311C18(u8 *arg0);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
+extern void func_81311B98(u8 *arg0, void *arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/fragments/team_entry/fragment14_109280.c
+extern void func_81311C18(u8 *arg0);// PORT: as defined in game/src/fragments/team_entry/fragment14_109280.c
 extern void func_8160B6E4(void *);
 extern s32 func_8160A8DC(u8 *);
 extern s32 func_8160A920(u8 *);
@@ -572,7 +572,7 @@ void func_81303A88(unk_func_81303648 *arg0) {
     }
 }
 
-extern s32 func_81311C70(void *arg0, void *arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
+extern s32 func_81311C70(void *arg0, void *arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/fragments/team_entry/fragment14_109280.c
 void func_81303BF4(u8 *arg0) {
     u8 *table;
     table = &D_81311DA8[func_81302BB0(arg0) * 36];
@@ -587,7 +587,7 @@ void func_81303BF4(u8 *arg0) {
     }
 }
 
-extern void func_81311C18(u8 *arg0);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
+extern void func_81311C18(u8 *arg0);// PORT: as defined in game/src/fragments/team_entry/fragment14_109280.c
 void func_81303CA0(void *arg0) {
     void *temp_a0;
 
@@ -600,7 +600,7 @@ void func_81303CA0(void *arg0) {
     *(u8 *)((u8 *)arg0 + 0x4DBD) = 6;
 }
 
-extern void func_81311C18(u8 *arg0);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
+extern void func_81311C18(u8 *arg0);// PORT: as defined in game/src/fragments/team_entry/fragment14_109280.c
 void func_81303D04(void *arg0) {
     if (func_81311C70((*(s32 *)((u8 *)(arg0) + (0x4DA0))) + 0x74, &D_81311DF0, (*(u8 *)((u8 *)(arg0) + (0xA))), -1) != 0) {
         func_81311C18((*(s32 *)((u8 *)(arg0) + (0x4DA0))) + 0x74);
@@ -628,7 +628,7 @@ void func_81303D60(u8 *arg0) {
     arg0[19901] = 14;
 }
 
-extern s32 func_81311C70(void *arg0, void *arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
+extern s32 func_81311C70(void *arg0, void *arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/fragments/team_entry/fragment14_109280.c
 void func_81303E20(u8 *arg0) {
     s32 temp_v0_2;
     void *temp_v0;
@@ -848,7 +848,7 @@ s32 func_8130437C(u8 *arg0) {
 /* mkdraft:func_8130437C end */
 
 extern s32 func_8160B8E0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/fragments/menu_widget_library/fragment11_E1E10.c
-extern void func_81311C18(u8 *arg0);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
+extern void func_81311C18(u8 *arg0);// PORT: as defined in game/src/fragments/team_entry/fragment14_109280.c
 extern s32 func_8160A920(u8 *);
 extern void func_8160A928(u8 *, s32);
 extern s32 func_8160A9CC();

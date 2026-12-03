@@ -754,7 +754,7 @@ void func_81310BF8(s32 arg0) {
 /* mkdraft:func_81310BF8 end */
 
 extern s32 func_81600DA8(void *arg0, void *arg1);
-extern void func_81311650(Frag14State *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
+extern void func_81311650(Frag14State *arg0, void *arg1);// PORT: as defined in game/src/fragments/team_entry/fragment14_109280.c
 void func_81311030(s32 arg0, s32 arg1) {
     if (func_81600DA8((void *)arg1, (void *)(arg0 + 1)) != 0) {
         func_81310A14((u8 *)arg0);

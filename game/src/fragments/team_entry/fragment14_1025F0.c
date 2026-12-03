@@ -528,7 +528,7 @@ f32 func_8130B4E8(unk_func_8130B06C *arg0, s16 *rect) {
 }
 
 extern void func_8160B5BC(void *, s16 *);
-extern void func_8130EB04(u8 *arg0, s16 arg1, u8 *arg2, s16 arg3, unk_D_8130EB04 *arg4, unk_func_8130D45C *arg5, unk_func_8130D45C *arg6, s32 arg7);// PORT: as defined in game/src/fragments/14/fragment14_104FC0.c
+extern void func_8130EB04(u8 *arg0, s16 arg1, u8 *arg2, s16 arg3, unk_D_8130EB04 *arg4, unk_func_8130D45C *arg5, unk_func_8130D45C *arg6, s32 arg7);// PORT: as defined in game/src/fragments/team_entry/fragment14_104FC0.c
 s32 func_8130B620(void *arg0, s32 arg1)
 {
     struct AddressRecord8130B620 {
@@ -588,7 +588,7 @@ s32 func_8130B7F8(void *arg0) {
 }
 
 extern f32 func_816092FC(void);
-extern void func_8130F5AC(u8 *arg0);// PORT: as defined in game/src/fragments/14/fragment14_104FC0.c
+extern void func_8130F5AC(u8 *arg0);// PORT: as defined in game/src/fragments/team_entry/fragment14_104FC0.c
 s32 func_8130B88C(void *arg0) {
     struct S { u8 pad[0xE8F0]; f32 x; u8 gap[8]; f32 y; u8 gap2[0x12]; u8 flag; };
 
@@ -738,7 +738,7 @@ s32 func_8130BC44(void *arg0) {
 }
 
 extern f32 func_816092FC(void);
-extern void func_8130F5AC(u8 *arg0);// PORT: as defined in game/src/fragments/14/fragment14_104FC0.c
+extern void func_8130F5AC(u8 *arg0);// PORT: as defined in game/src/fragments/team_entry/fragment14_104FC0.c
 s32 func_8130BD2C(void *arg0) {
     struct S { u8 pad0[0xE8F0]; f32 value; u8 gap0[8]; f32 zero; u8 gap1[0x12]; u8 state; };
     struct S *s = arg0;

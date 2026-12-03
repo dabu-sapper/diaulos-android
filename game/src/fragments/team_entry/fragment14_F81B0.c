@@ -12,12 +12,12 @@ u8 func_800606F4(s32);
 
 
 /* Keep the original named rodata ahead of this file's seven switch tables. */
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/14/fragment14_F81B0/D_81312180.s")
+#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/team_entry/fragment14_F81B0/D_81312180.s")
 
 
-extern void func_81310894(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_1077C0.c
+extern void func_81310894(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/team_entry/fragment14_1077C0.c
 extern s32 func_8131109C(void *);
-extern f32 func_8130F7B8(u8 *arg0, s16 *arg1);// PORT: as defined in game/src/fragments/14/fragment14_1077C0.c
+extern f32 func_8130F7B8(u8 *arg0, s16 *arg1);// PORT: as defined in game/src/fragments/team_entry/fragment14_1077C0.c
 
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
@@ -397,9 +397,9 @@ s32 Fragment14_GetSelectionExitStatus(void *arg0) {
     return 0;
 }
 
-extern s32 func_8130A570(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/14/fragment14_1025F0.c
-extern s32 func_81304208(u8 *arg0);// PORT: as defined in game/src/fragments/14/fragment14_FAD40.c
-extern void func_81311C18(u8 *arg0);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
+extern s32 func_8130A570(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/team_entry/fragment14_1025F0.c
+extern s32 func_81304208(u8 *arg0);// PORT: as defined in game/src/fragments/team_entry/fragment14_FAD40.c
+extern void func_81311C18(u8 *arg0);// PORT: as defined in game/src/fragments/team_entry/fragment14_109280.c
 void func_81300BA0(s32 arg0) { func_8130A570(arg0 + 0xDA8, 0); func_81304208(arg0 + 0x15370); func_81311C18(arg0 + 0x74); }
 
 void func_81300BE8(void *arg0, void *arg1, s32 arg2) {
@@ -632,8 +632,8 @@ void func_8130150C(void *arg0) {
 
 extern void func_813000BC(void *arg0, s32 arg1);
 extern void Fragment14_AdvanceSelectionSlot(void *arg0, s32 arg1);
-extern f32 func_8130F7B8(u8 *arg0, s16 *arg1);// PORT: as defined in game/src/fragments/14/fragment14_1077C0.c
-extern void func_81310894(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_1077C0.c
+extern f32 func_8130F7B8(u8 *arg0, s16 *arg1);// PORT: as defined in game/src/fragments/team_entry/fragment14_1077C0.c
+extern void func_81310894(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/team_entry/fragment14_1077C0.c
 extern s32 func_8131109C(void *);
 void Fragment14_UpdateSlotDialog(void *arg0, s32 arg1) {
     s32 result;
@@ -670,13 +670,13 @@ void Fragment14_UpdateSlotDialog(void *arg0, s32 arg1) {
 
 extern void Fragment14_AdvanceSelectionSlot(void *, s32);
 extern void func_81300BE8(void *, void *, s32);
-extern void func_8130F2C4(u8 *arg0, u8 *arg1);// PORT: as defined in game/src/fragments/14/fragment14_104FC0.c
+extern void func_8130F2C4(u8 *arg0, u8 *arg1);// PORT: as defined in game/src/fragments/team_entry/fragment14_104FC0.c
 extern s32 func_81304AD0(void *);
 extern void func_81306F74(void *, void *);
 // PORT: Fragment14_UpdateGridState is declared in fragment14.h
-extern void func_81303EF4(unk_func_81303648 *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_FAD40.c
-extern void func_8130A044(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_FF070.c
-extern void func_81311AAC(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
+extern void func_81303EF4(unk_func_81303648 *arg0, void *arg1);// PORT: as defined in game/src/fragments/team_entry/fragment14_FAD40.c
+extern void func_8130A044(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/team_entry/fragment14_FF070.c
+extern void func_81311AAC(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/team_entry/fragment14_109280.c
 void func_81301648(Fragment14SetupState *arg0, s32 arg1) {
     s32 result;
 
@@ -702,7 +702,7 @@ void func_81301648(Fragment14SetupState *arg0, s32 arg1) {
 }
 
 extern void func_813000BC(void *arg0, s32 arg1);
-extern void func_81311AAC(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
+extern void func_81311AAC(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/team_entry/fragment14_109280.c
 void Fragment14_UpdateSelectionPreview(void *arg0, s32 arg1) {
     s32 result;
 
@@ -814,8 +814,8 @@ void Fragment14_UpdateSelectionCommit(void *arg0, s32 arg1) {
 }
 
 void func_8130C334(void *);
-void func_81311AAC(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
-void func_8130F2C4(u8 *arg0, u8 *arg1);// PORT: as defined in game/src/fragments/14/fragment14_104FC0.c
+void func_81311AAC(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/team_entry/fragment14_109280.c
+void func_8130F2C4(u8 *arg0, u8 *arg1);// PORT: as defined in game/src/fragments/team_entry/fragment14_104FC0.c
 void func_8130B3B8(void *, void *);
 void func_813000BC(void *, s32);
 void func_81301BDC(s32 arg0, s32 arg1) {
@@ -845,7 +845,7 @@ void func_81301CCC(u8 *arg0, s32 arg1) {}
 void func_81301CD8(u8 *arg0, s32 arg1) {}
 
 extern void func_81311030(s32);
-extern f32 func_8130F7B8(u8 *arg0, s16 *arg1);// PORT: as defined in game/src/fragments/14/fragment14_1077C0.c
+extern f32 func_8130F7B8(u8 *arg0, s16 *arg1);// PORT: as defined in game/src/fragments/team_entry/fragment14_1077C0.c
 void func_81301CE4(s32 arg0) {
     s32 temp_a0 = arg0 + 0xF64C;
     func_81311030(temp_a0);
@@ -853,10 +853,10 @@ void func_81301CE4(s32 arg0) {
 }
 
 extern void func_8130881C(void *); // PORT: void * where the definition takes a pointer; the call count differs from the definition
-extern void func_8130302C(unk_func_81303648 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/14/fragment14_FAD40.c
-extern void func_8130DEB8(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_104FC0.c
-extern void func_813060C8(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_FD770.c
-extern void func_81311650(Frag14State *arg0, void *arg1);// PORT: as defined in game/src/fragments/14/fragment14_109280.c
+extern void func_8130302C(unk_func_81303648 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/team_entry/fragment14_FAD40.c
+extern void func_8130DEB8(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/team_entry/fragment14_104FC0.c
+extern void func_813060C8(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/team_entry/fragment14_FD770.c
+extern void func_81311650(Frag14State *arg0, void *arg1);// PORT: as defined in game/src/fragments/team_entry/fragment14_109280.c
 void func_81301D28(s32 arg0, s32 arg1)
 {
   func_8130881C(arg0 + 0xDA8);

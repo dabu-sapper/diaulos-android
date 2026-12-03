@@ -777,7 +777,7 @@ void func_81308E3C(void *arg0)
 }
 
 /* mkdraft:func_81308F54 begin */
-extern void func_8130EB04(u8 *arg0, s16 arg1, u8 *arg2, s16 arg3, unk_D_8130EB04 *arg4, unk_func_8130D45C *arg5, unk_func_8130D45C *arg6, s32 arg7);// PORT: as defined in game/src/fragments/14/fragment14_104FC0.c
+extern void func_8130EB04(u8 *arg0, s16 arg1, u8 *arg2, s16 arg3, unk_D_8130EB04 *arg4, unk_func_8130D45C *arg5, unk_func_8130D45C *arg6, s32 arg7);// PORT: as defined in game/src/fragments/team_entry/fragment14_104FC0.c
 extern s32 func_8130456C(void *, void *);
 extern s32 func_8160A920(u8 *);
 
@@ -816,7 +816,7 @@ void func_81308F54(void *arg0) {
 }
 /* mkdraft:func_81308F54 end */
 
-extern s32 func_8130437C(u8 *arg0);// PORT: as defined in game/src/fragments/14/fragment14_FAD40.c
+extern s32 func_8130437C(u8 *arg0);// PORT: as defined in game/src/fragments/team_entry/fragment14_FAD40.c
 void func_8130911C(void *arg0) {
     struct S { u8 pad0[0x137AC]; s32 value; u8 gap0[0x20]; f32 fvalue; u8 gap1[0x10]; s32 flag; u8 gap2[0x8]; s32 flag2; u8 gap3[1]; u8 state; };
     struct S *s = arg0;

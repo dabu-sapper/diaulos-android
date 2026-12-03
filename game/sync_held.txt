@@ -548,3 +548,6 @@ src/dp_intro.c: func_8000177C
 src/dp_intro.c: Vi_SelectMode
 src/dp_intro.c: func_80001684
 src/dp_intro.h: struct ProvisionalContext
+
+## fa626fb3 (decomp PR #2774)
+(none: fragment folder renames only)

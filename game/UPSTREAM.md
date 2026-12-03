@@ -4,7 +4,7 @@ This directory is the `src/`, `include/` and `lib/ultralib/` of the Pokémon Sta
 [team-hippodrome/pokestadiumgs](https://github.com/team-hippodrome/pokestadiumgs), with the port's changes edited in
 place (marked `PORT` where they are port-only).
 
-Last synced with: `d4cf550d` (`master`, decomp PR #2773)
+Last synced with: `fa626fb3` (`master`, decomp PR #2774)
 
 `README.md` is the decomp's own README.
 
