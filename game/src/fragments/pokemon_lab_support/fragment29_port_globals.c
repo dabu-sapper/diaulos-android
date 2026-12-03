@@ -31,3 +31,9 @@ LabWindowNode D_8800ED50[6];
 // pointers no longer overlap the next symbol.
 u8 *D_8800687C;
 u8 *D_880068B0;
+
+#include "47580.h"
+// PORT: the Lab's font item groups (fragment 30/31/34 hand them to func_800476A0/func_800476FC, up to 2). On the N64
+// a group is 0x10 bytes, so the lifter gave D_8800ED08 0x20 bytes; host groups are 0x20 bytes each, and clearing them
+// every frame (func_800498C4) zeroed the D-pad repeat counters at D_8800ED30, so a held D-pad repeated right away.
+u8 D_8800ED08[2 * sizeof(struct FontItemGroup)] __attribute__((aligned(8)));
