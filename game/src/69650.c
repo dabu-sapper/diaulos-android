@@ -3,10 +3,12 @@
 
 
 void func_80068A50(void *arg0, void *arg1) {
+    FreeBattleSetup *setup = arg0; // PORT: typed
+
     if (arg0 != NULL) {
-        _bzero(arg0, 0x5C);
-        *(u8 *)arg0 = 0;
-        *(Copy9Layout *)((u8 *)arg0 + 4) = *(Copy9Layout *)arg1;
+        _bzero(arg0, sizeof(FreeBattleSetup));
+        setup->controller = 0;
+        setup->config = *(FreeBattleConfig *)arg1;
     }
 }
 
@@ -74,14 +76,14 @@ void func_80068B78(Unk68B78 *arg0) {
     u16 temp_s0;
 
     sp38 = D_8009DF30;
-    func_80068AB0(arg0->unk_44);
-    if (arg0->unk_44 != 0xE) {
-        func_8006A444(arg0->unk_44);
+    func_80068AB0(arg0->rules.unk_34);
+    if (arg0->rules.unk_34 != 0xE) {
+        func_8006A444(arg0->rules.unk_34);
     } else {
-        func_8006A4AC(arg0->unk_10);
+        func_8006A4AC(&arg0->rules);
     }
     var_a1 = 0;
-    if (arg0->bf_08) {
+    if (FREE_BATTLE_SETUP_BF08(arg0)) {
         var_a1 = 1;
         sp38.unk_00 = arg0->unk_54;
         sp38.unk_04 = arg0->unk_55;
@@ -97,9 +99,9 @@ void func_80068B78(Unk68B78 *arg0) {
     }
     func_8006ABD8(&sp38);
     func_8006AC28(var_a1);
-    func_8006AE90(arg0->bf_00);
+    func_8006AE90(FREE_BATTLE_SETUP_BF00(arg0));
     func_80064CB8(0);
-    func_80064CD0(arg0->bf_05);
+    func_80064CD0(FREE_BATTLE_SETUP_BF05(arg0));
     temp_s0 = func_8006A3E0();
     func_8006AB8C(temp_s0, func_8006A424(), func_8006A388());
 }
@@ -116,16 +118,16 @@ extern void Fragment_Load(s32, void *, void *);
 s32 func_80068CBC(void *arg0) {
     s32 var_v1;
     s32 sp2C;
-    void *temp_v0;
-    temp_v0 = main_pool_alloc(0x5C, 0);
+    FreeBattleSetup *temp_v0; // PORT: typed
+    temp_v0 = main_pool_alloc(sizeof(FreeBattleSetup), 0);
     func_80068A50(temp_v0, arg0);
     Fragment_Load((((u32)D_81600000 & 0x0FF00000) >> 20) - 0x10, fragment11_ROM_START, fragment12_ROM_START);
     Fragment_Load((((u32)D_81800000 & 0x0FF00000) >> 20) - 0x10, fragment4_ROM_START, fragment5_ROM_START);
     Fragment_Load((((u32)D_81700000 & 0x0FF00000) >> 20) - 0x10, fragment18_ROM_START, fragment19_ROM_START);
-    Fragment_LoadAndCall((((u32)D_83100000 & 0x0FF00000) >> 20) - 0x10, fragment6_ROM_START, fragment7_ROM_START, 0, temp_v0);
+    Fragment_LoadAndCall((((u32)D_83100000 & 0x0FF00000) >> 20) - 0x10, fragment6_ROM_START, fragment7_ROM_START, 0, (uintptr_t)temp_v0);
     var_v1 = 1;
-    *(Copy9Layout *)arg0 = *(Copy9Layout *)((u8 *)temp_v0 + 4);
-    if ((*(u8 *)((u8 *)temp_v0 + 0x58) & 1) != 0) {
+    *(FreeBattleConfig *)arg0 = temp_v0->config;
+    if (FREE_BATTLE_SETUP_CANCELLED(temp_v0) != 0) {
         var_v1 = 0;
     } else {
         var_v1 = 1;
@@ -165,7 +167,7 @@ void func_80068E14(void) {
     s32 temp_s0;
     s32 pad74;
     s32 pad70;
-    Copy9Layout sp64;
+    FreeBattleConfig sp64;
     s32 pad60;
     s16 sp5C[2];
 
@@ -183,7 +185,7 @@ void func_80068E14(void) {
             Audio_SetModeBlocking(7, 0, 0);
             if (var_fp != 0) {
                 var_fp = 0;
-                _bzero(&sp64, sizeof(Copy9Layout));
+                _bzero(&sp64, sizeof(FreeBattleConfig));
             }
             func_8006A180();
             if (func_80068CBC(&sp64) != 0) {

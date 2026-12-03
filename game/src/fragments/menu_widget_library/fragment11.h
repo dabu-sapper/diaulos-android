@@ -3,32 +3,33 @@
 
 #include "global.h"
 
-typedef struct unk_func_81600884_node {
-    /* 0x00 */ s16 rect[4];
-    /* 0x08 */ s32 id;
-    /* 0x0C */ u8 unk_0C[20];
-} unk_func_81600884_node; // size = 0x20
+// The widget tree (func_81600E28): the widgets drawn each frame with their rects, to work out which are covered.
+// PORT: host layout; N64 offsets in the comments.
+typedef struct WidgetTreeNode {
+    /* 0x00 */ s16 x, y, width, height;
+    /* 0x08 */ void *id;     // the widget's key: its definition's address (was an s32)
+    /* 0x0C */ s16 unk_0C;   // frames spent not visible
+    /* 0x10 */ struct WidgetTreeNode *prev;
+    /* 0x14 */ struct WidgetTreeNode *next;
+    /* 0x18 */ s32 visible;
+    /* 0x1C */ s32 unk_1C;
+} WidgetTreeNode; // size = 0x20 on the N64
 
-typedef struct unk_func_81600A34_List {
-    u8 *head;
-    u8 *tail;
-} unk_func_81600A34_List;
+typedef struct WidgetTreeList {
+    /* 0x00 */ WidgetTreeNode *first;
+    /* 0x04 */ WidgetTreeNode *last;
+    /* 0x08 */ WidgetTreeNode *cursor; // the last node kept from the previous frame
+} WidgetTreeList; // size = 0xC on the N64
 
-typedef struct unk_func_81600E28_List {
-    /* 0x00 */ u8 *head;
-    /* 0x04 */ u8 *tail;
-    /* 0x08 */ u8 *unk_08;
-} unk_func_81600E28_List; // size = 0xC
-
-typedef struct unk_func_81600E28 {
+typedef struct WidgetTree {
     /* 0x00 */ s32 node_count;
     /* 0x04 */ s32 list_index;
-    /* 0x08 */ u8 *nodes;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ unk_func_81600E28_List lists[2];
-    /* 0x28 */ unk_func_81600E28_List *list;
-    /* 0x2C */ u8 unk_2C[4];
-} unk_func_81600E28; // size = 0x30
+    /* 0x08 */ WidgetTreeNode *nodes;
+    /* 0x0C */ s32 unk_0C;       // 1: a 640x480 screen (func_81600520)
+    /* 0x10 */ WidgetTreeList lists[2];
+    /* 0x28 */ WidgetTreeList *list;     // this frame's
+    /* 0x2C */ WidgetTreeList *previous; // the previous frame's
+} WidgetTree; // size = 0x30 on the N64
 
 typedef struct { u8 unk_00[0x01]; u8 unk_01; u8 unk_02[0x5E]; } GbBoxEntry;
 
@@ -70,17 +71,23 @@ s32 func_816005E8(void *arg0, void *arg1);
 void func_81600648(u8 *arg0);
 void func_816006BC(u8 *arg0);
 s32 func_8160072C(s16 *arg0);
-void * func_81600744(void *arg0, s32 arg1);
-void * func_81600780(void *arg0, s32 arg1);
-s32 func_816007BC(void *arg0);
+void *func_81600744(void *arg0, void *arg1);
+void *func_81600780(void *arg0, void *arg1);
+WidgetTreeNode *func_816007BC(void *arg0);
+WidgetTreeNode *func_816007F8(void *arg0, void *arg1);
+void *func_81600848(void *arg0, void *arg1);
+void func_816009C0(void *arg0, WidgetTreeNode *arg1, void *arg2, s32 arg3);
+void func_81600B30(void *arg0);
+void func_81600E04(void *arg0);
+void func_81600F0C(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 void func_816007E0(void);
 void func_816007E0_padding(void);
 void func_816007E0_padding2(void);
 void * func_81600884(void *arg0);
 void func_816008EC(void *arg0, u8 *arg1);
 void func_81600954(void *arg0);
-void func_81600A34(u8 *arg0, void *id, s32 arg2, s32 x, s32 y, s32 width, s32 height);
-void func_81600AF0(s32 arg0, s32 arg1, s32 arg2);
+void func_81600A34(void *arg0, void *id, s32 arg2, s32 x, s32 y, s32 width, s32 height);
+void func_81600AF0(void *arg0, void *arg1, s32 arg2);
 s32 func_81600DA8(void *arg0, void *arg1);
 void * func_81600E28(void *pool, s32 arg1, s32 count);
 void func_816013EC(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);

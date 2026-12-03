@@ -1110,7 +1110,7 @@ extern s32 func_82502E20(void *, s32, s32);
 extern s32 func_82502E60(s32, s32, s32, void *, u16);
 extern s32 func_82501490(s32, s32, void *, u8, s32);
 extern void func_817000A4(void);
-extern void func_81700974(s32, s32, s32, s32, void *, void *, void *, s32);
+extern s32 func_81700974(s32, s32, s32, s32, const char *, u8 *, u8 *, s32); // PORT: as defined in fragment18 (arg4 is the text)
 extern void func_81700C70(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 // PORT: func_8004C874 is declared in port_types.h

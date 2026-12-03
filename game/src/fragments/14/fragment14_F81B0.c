@@ -201,7 +201,7 @@ void Fragment14_ConfigureControllerSelection(void *arg0, s32 arg1, s32 arg2, s32
 
 /* mkdraft:func_81300570 begin */
 extern void func_817000A4();
-extern void func_81700974(s32, s32, s32, s32, s32, void *, void *, s32);
+extern s32 func_81700974(s32, s32, s32, s32, const char *, u8 *, u8 *, s32); // PORT: as defined in fragment18 (arg4 is the text)
 extern s32 func_81700C0C(s32 arg0);
 
 // Draw the setup panel's name and description rows, then keep the description

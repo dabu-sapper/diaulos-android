@@ -1091,7 +1091,7 @@ extern s32 func_8004C4B0(s32);
 extern void *process_geo_layout(void *, void *);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_817000A4(void);
-extern void func_81700974(s32, s32, s32, s32, s32, void *, void *, s32);
+extern s32 func_81700974(s32, s32, s32, s32, const char *, u8 *, u8 *, s32); // PORT: as defined in fragment18 (arg4 is the text)
 extern void func_81700C70(s32);
 extern s32 func_82301B2C(s32, u8 *);
 extern s32 func_823019F4(s32, u8 *);
