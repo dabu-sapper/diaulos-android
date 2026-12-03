@@ -36,7 +36,6 @@ void func_8411DCCC(ActivePokemon *arg0, f32 *arg1) {
     }
 }
 
-extern u8 *D_841911E0;
 extern s32 GeoRender_FindAnchorPosition();
 extern void Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 
@@ -54,7 +53,7 @@ void *arg1;
 
     sp24 = D_84183AB0;
     if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0x5F) {
-        Vec3f_SetComponentsDuplicate(arg1, *(f32 *)(D_841911E0 + 0x50), *(f32 *)(D_841911E0 + 0x54), *(f32 *)(D_841911E0 + 0x58));
+        Vec3f_SetComponentsDuplicate(arg1, D_841911E0->unk_50, D_841911E0->unk_54, D_841911E0->unk_58);
         return;
     }
     if ((*(s16 *)((u8 *)arg0 + 0x1A)) == 0x33) {
@@ -153,14 +152,14 @@ void func_8411E084(void) {
 
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
-void func_8411E0A4(void *arg0, void *arg1, void *arg2) {
+void func_8411E0A4(void *arg0, void *arg1, BattleCameraController *arg2) {
 #ifndef CC_CHECK
     extern void func_8411DD8C();
 #endif
     func_8411DD8C(arg0, arg1);
-    *(f32 *)((u8 *)arg1 + 4) += *(f32 *)((u8 *)arg2 + 0x7C);
-    *(f32 *)((u8 *)arg1 + 0) += *(f32 *)((u8 *)arg2 + 0x78) * D_80087E50[*(u16 *)((u8 *)arg0 + 0x20) >> 4];
-    *(f32 *)((u8 *)arg1 + 8) += *(f32 *)((u8 *)arg2 + 0x78) * D_80088E50[*(u16 *)((u8 *)arg0 + 0x20) >> 4];
+    *(f32 *)((u8 *)arg1 + 4) += arg2->unk_7C;
+    *(f32 *)((u8 *)arg1 + 0) += arg2->unk_78 * D_80087E50[*(u16 *)((u8 *)arg0 + 0x20) >> 4];
+    *(f32 *)((u8 *)arg1 + 8) += arg2->unk_78 * D_80088E50[*(u16 *)((u8 *)arg0 + 0x20) >> 4];
 }
 
 s32 func_8411E140(ActivePokemon *arg0) {

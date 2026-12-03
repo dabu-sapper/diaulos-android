@@ -643,14 +643,14 @@ void func_841098FC(Vec3f *arg0) {
 extern s32 func_8411E46C(ActivePokemon *, s32);
 extern s32 func_8411E580(ActivePokemon *, s32);
 extern s32 func_8411ED40(ActivePokemon *, s32);
-void func_84109A18(u8 *arg0, Vec3f *pos) {
+void func_84109A18(ActivePokemon *arg0, Vec3f *pos) {
     Vec3f offset;
     Vec3f rotated;
 
     offset.x = (s8)func_8411E46C(arg0, D_8419018C);
     offset.y = (s8)func_8411E580(arg0, D_8419018C);
     offset.z = (s8)func_8411ED40(arg0, D_8419018C);
-    ParticleMath_RotateVec3fY(&rotated, offset, *(Vec3s *)(arg0 + 0x1E));
+    ParticleMath_RotateVec3fY(&rotated, offset, arg0->displayObject.unk_01E);
     pos->x += rotated.x;
     pos->y += rotated.y;
     pos->z += rotated.z;
