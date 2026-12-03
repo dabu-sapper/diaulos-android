@@ -4001,11 +4001,8 @@ extern f32 D_87F11728;
 extern f64 D_87F11730;
 extern f64 D_87F11738;
 extern f32 D_87F11740;
-extern u8 D_87F11750[];
-extern u8** D_87F11768;
-extern u8 D_87F11770[];
 extern u8 D_87F11940[];
-extern u8 D_87F11988;
+// PORT: D_87F11988 is declared in fragment64_shared.h (unk_D_87F11980)
 extern u8 D_87F119E0[];
 extern u8 D_87F119E4[];
 extern f32 D_87F119E8;

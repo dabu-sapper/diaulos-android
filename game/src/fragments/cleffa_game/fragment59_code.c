@@ -317,7 +317,7 @@ extern void *func_800437B4(void *, s32, s32, s32); // PORT: void * where the def
 extern u8 *func_8004BA70(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 extern void func_87F024CC(void);
 extern void func_87F01870(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_3235A0.c
-extern void func_87F01F34(s32);
+extern void func_87F01F34(void *); // PORT: the session (was s32)
 extern void func_87F00030(void);
 extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
 // PORT: func_87F0252C is declared in port_types.h
@@ -452,7 +452,7 @@ void func_8690073C(void) {
     ModelRenderer_InitDisplayRoots();
     func_87F024CC();
     func_87F01870(*(s32 *)(D_8691AD58 + 0xC));
-    func_87F01F34(*(s32 *)(D_8691AD58 + 0xC));
+    func_87F01F34(*(void **)(D_8691AD58 + 0xC));
     func_87F00030();
     GeoNode_CreateContainer(0, D_8690F938);
     GeoNode_CreateContainer(0, D_8690F950);

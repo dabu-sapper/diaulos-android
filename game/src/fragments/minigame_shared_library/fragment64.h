@@ -6,6 +6,12 @@
 #include "fragment64_shared.h"
 #include "fragments/minigame_shared_math/fragment3.h"
 
+// PORT: the countdown and its display root, typed so the lifter gives them host-size storage (were u8[]; the
+// root, a host S1_GraphNode, ran over D_87F11768).
+extern S1_GraphNode D_87F11750[1];
+extern MinigameCountdown *D_87F11768;
+extern MinigameCountdown D_87F11770;
+
 typedef union { u8 rgba[4]; u32 word; } unk_func_87F01110_color;
 
 // F2340Node / F2340State: graph container nodes, now S1_GraphNode (func_87F02340)
@@ -333,7 +339,7 @@ void func_87F019A4(void);
 void func_87F019F0(void);
 s32 func_87F01A40(void);
 void func_87F01D44(void);
-void func_87F01F34(s32 arg0);
+void func_87F01F34(void *arg0);
 s32 func_87F02104(void);
 void func_87F02340(S1_GraphNode *arg0);
 void func_87F02388(void *arg0);

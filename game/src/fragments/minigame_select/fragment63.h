@@ -462,6 +462,10 @@ extern MinigameSelectTracker *D_87E1EBD8;
 extern MinigameSelectSequence D_87E1A870[6];
 extern MinigameSelectSequence D_87E1A988[3];
 extern MinigameSelectSequence D_87E1AA10[6];
+// PORT: the sequences' frame lists (texture entries, -1 for none). Declared so the lifter lays them out: no C code names
+// them, so the pointers in the tables above had nothing to resolve to.
+extern u32 D_87E1A7BC[3], D_87E1A7C8[14], D_87E1A838[3], D_87E1A844[3], D_87E1A850[4], D_87E1A860[4], D_87E1A8D8[8],
+    D_87E1A8F8[15], D_87E1A934[21], D_87E1A9D8[3], D_87E1A9E4[3], D_87E1A9F0[4], D_87E1AA00[4];
 extern struct unk_func_800505AC D_87E1A5E4; // an image animation key list (4F800.h), lifted with its pointer
 
 

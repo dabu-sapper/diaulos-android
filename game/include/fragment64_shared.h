@@ -71,6 +71,22 @@ typedef struct F2684State {
     /* 0x10 */ MinigameModelSlot *tail;
 } F2684State;
 
+/* PORT: the pre-game countdown (D_87F11768 = &D_87F11770; func_87F00030 sets it up, func_87F006BC steps it,
+ * func_87F0085C prints "%d" while count > 0 and "GO" at 0). 0x1C4 bytes on the N64; holds pointers, so typed. */
+typedef struct MinigameCountdown {
+    /* 0x000 */ s32 framesPerCount; // 20
+    /* 0x004 */ s32 timer;          // framesPerCount * 5, counted down
+    /* 0x008 */ s32 flags;          // bit 0: finished, bit 1: running
+    /* 0x00C */ s32 state;          // returned by func_87F006BC: 1 counting, 2 at one, 3 at "GO"
+    /* 0x010 */ s32 count;          // timer / framesPerCount
+    /* 0x014 */ f32 fraction;       // progress through the current count
+    /* 0x018 */ Gfx *countDL;       // drawn while count > 0 (func_87F003F8)
+    /* 0x01C */ Gfx *finalDL;       // drawn at count 0
+    /* 0x020 */ F2684State pool;    // one model slot
+    /* 0x034 */ MinigameModelSlot slots[1];
+    /* 0x1C0 */ void *geo;          // process_geo_layout(D_87F0F5B8)
+} MinigameCountdown;
+
 /* PORT: a twinkle (func_87F0328C, fragment64_325920): a pulsing six-pointed star glint drawn with texture file 147
  * entry 0 (32x32 IA8; the main-menu cursor trail uses the same texture). A slot's record. Its scalars stay at their N64 offsets, which
  * mini-games write directly (colours at 0x10, damping 0x18, velocity 0x20); the two pointers moved to the end.
@@ -210,19 +226,6 @@ extern S1_GraphNode D_87F15B70[1]; // PORT: a graph container node (GeoNode_Crea
  * fragment64 hands its address to GeoNode_CreateContainer/func_87F029EC. */
 extern S1_GraphNode D_87F119C0[1]; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
 
-/* Accessed through D_87F11980 in fragment 64; fields are the offsets those accesses use. */
-typedef struct unk_D_87F11980 {
-    /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ void *unk_04;
-    /* 0x08 */ char unk_08[0x4];
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ u32 unk_10;
-    /* 0x14 */ char unk_14[0x4];
-    /* 0x18 */ void *unk_18;
-    /* 0x1C */ char unk_1C[0xC];
-    /* 0x28 */ u8 unk_28;
-} unk_D_87F11980;
-extern u8 *D_87F11980; // PORT: byte view; the block is read at N64 offsets (unk_D_87F11980 has pointer fields)
 
 /* PORT: the mini-games' input reader (func_87F0E390 / func_87F0E524), as a host struct: 0xC bytes on the N64, whose
  * offsets are given. With no player on any port (session byte 0x2182), it counts frames and, past the caller's
@@ -232,6 +235,22 @@ typedef struct MinigameInput {
     /* 0x4 */ u8 *session;  // byte 0x2182: the ports players hold
     /* 0x8 */ s8 port;      // the port that pressed, -1 none (func_87F0E650)
 } MinigameInput;
+
+/* The in-game menu of UI script 0x75 (func_87F01F34 builds it, func_87F02104 runs it: three options cycled with up and
+ * down, START picks; mini-games call it when START is pressed mid-game). PORT: as a host struct, N64 offsets given
+ * (the decomp's unk_D_87F11980, completed); its storage is D_87F11988. Name its options once their text is checked. */
+typedef struct unk_D_87F11980 {
+    /* 0x00 */ void *archive;           // func_8004DC6C(0x75)
+    /* 0x04 */ struct UiNode *tree;     // func_8004EB58
+    /* 0x08 */ s32 status;              // func_8004DCFC
+    /* 0x0C */ s32 selected;            // 1..3
+    /* 0x10 */ u32 flags;               // 0x10000000: reset on the next update (save the controllers' flags)
+    /* 0x14 */ MinigameInput input;     // input.session (N64 0x18) is the session
+    /* 0x20 */ u16 controllerFlags[4];  // ControllerState.flags saved while the menu is open
+    /* 0x28 */ u8 alpha;                // fades in by 0x14 a frame up to 0xB4
+} unk_D_87F11980;
+extern unk_D_87F11980 *D_87F11980; // PORT: typed (was a byte view read at N64 offsets)
+extern unk_D_87F11980 D_87F11988;  // PORT: host-sized storage (was u8 in variables.h)
 /* PORT: the instructions screen shown before each mini-game (func_87F06EAC, fragment64_3290A0: the title, the four
  * player rows with their 1P-4P / COM badge, name and colour, the rules text and the controls), as a host struct. The
  * mini-games embed it in their state. 0x38 bytes on the N64. */
