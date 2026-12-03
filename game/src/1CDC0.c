@@ -11,7 +11,9 @@ s32 func_8001C1C0(u8 **arg0, u8 arg1) {
     u8 bits;
     s32 result;
 
-    value = D_8008FB90[arg1];
+    // PORT: the argument table for commands 0xA0-0xFF is at 0x8008FC30 (D_8008FC20 + 0x10). The original reads it
+    // as D_8008FB90[cmd], an address inside another lifted object; on the host that read lands outside the table.
+    value = D_8008FC20[0x10 + arg1 - 0xA0];
     result = 0;
     bits = value & 3;
     if (bits == 1) {
@@ -1073,9 +1075,10 @@ void func_8001DFF4(SequenceChannel *channel) {
 
         // Commands 0xA0 - 0xFF
         if (cmd >= 0xA0) {
-            // The argument table for commands 0xA0-0xFF starts at 0x8008FC30,
-            // D_8008FB90 + 0xA0 (entry 0x81 for command 0xA0: one s16 argument).
-            high_bits = (D_8008FB90 + 0xA0)[cmd - 0xA0];
+            // The argument table for commands 0xA0-0xFF starts at 0x8008FC30, D_8008FC20 + 0x10 (entry 0x81 for
+            // command 0xA0: one s16 argument). The original reads it as D_8008FB90 + cmd, past the end of the lifted
+            // object at 0x8008FB90.
+            high_bits = D_8008FC20[0x10 + cmd - 0xA0];
             low_bits = high_bits & 3;
 
             // Read the command's arguments.

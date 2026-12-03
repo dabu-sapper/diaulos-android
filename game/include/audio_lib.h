@@ -53,14 +53,25 @@ typedef struct AdsrSettings {
     /* 0x4 */ EnvelopePoint *envelope;
 } AdsrSettings; // size = 0x8
 
+// The bit-field unions that the driver also reads or writes as a whole (asByte: constants, bytes from sequence
+// scripts) list their fields in reverse on a little-endian host, so that each field sits on the same bit as on the
+// N64 (whose compiler allocates bit-fields from the most significant bit).
 typedef struct AdsrState {
     union {
         struct {
+#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+            u8 status : 4;
+            u8 release : 1;
+            u8 decay : 1;
+            u8 hang : 1;
+            u8 unused : 1;
+#else
             /* 0x00 */ u8 unused : 1;
             /* 0x00 */ u8 hang : 1;
             /* 0x00 */ u8 decay : 1;
             /* 0x00 */ u8 release : 1;
             /* 0x00 */ u8 status : 4;
+#endif
         } s;
         /* 0x00 */ u8 asByte;
     } action;
@@ -205,12 +216,21 @@ typedef struct SoundFont {
 
 typedef union StereoData {
     struct {
+#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+        u8 strongReverbLeft : 1;
+        u8 strongReverbRight : 1;
+        u8 strongLeft : 1;
+        u8 strongRight : 1;
+        u8 type : 2;
+        u8 unused : 2;
+#else
         /* 0x0 */ u8 unused : 2;
         /* 0x0 */ u8 type : 2;
         /* 0x0 */ u8 strongRight : 1;
         /* 0x0 */ u8 strongLeft : 1;
         /* 0x0 */ u8 strongReverbRight : 1;
         /* 0x0 */ u8 strongReverbLeft : 1;
+#endif
     } s;
     /* 0x0 */ u8 asByte;
 } StereoData; // size = 0x1
@@ -395,9 +415,17 @@ typedef struct SequenceChannel {
     /* 0x00 */ u8 unused : 1;
     union {
         struct {
+#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+            u8 unused : 5;
+            u8 pan : 1;
+            u8 volume : 1;
+            u8 freqScale : 1;
+#else
             /* 0x01 */ u8 freqScale : 1;
             /* 0x01 */ u8 volume : 1;
             /* 0x01 */ u8 pan : 1;
+            /* 0x01 */ u8 unused : 5;
+#endif
         } s;
         /* 0x01 */ u8 asByte;
     } changes;
@@ -467,6 +495,24 @@ typedef struct SequenceLayer {
     /* 0x09 */ u8 targetReverbVol;
     union {
         struct {
+#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+            u16 bit_F : 1;
+            u16 bit_E : 1;
+            u16 bit_D : 1;
+            u16 bit_C : 1;
+            u16 bit_B : 1;
+            u16 bit_A : 1;
+            u16 bit_9 : 1;
+            u16 bit_8 : 1;
+            u16 bit_7 : 1;
+            u16 bit_6 : 1;
+            u16 bit_5 : 1;
+            u16 bit_4 : 1;
+            u16 useVibrato : 1;
+            u16 bit_2 : 1;
+            u16 bit_1 : 1;
+            u16 bit_0 : 1;
+#else
             /* 0x0A */ u16 bit_0 : 1;
             /* 0x0A */ u16 bit_1 : 1;
             /* 0x0A */ u16 bit_2 : 1;
@@ -483,6 +529,7 @@ typedef struct SequenceLayer {
             /* 0x0A */ u16 bit_D : 1;
             /* 0x0A */ u16 bit_E : 1;
             /* 0x0A */ u16 bit_F : 1;
+#endif
         } s;
         /* 0x0A */ u16 asByte;
     } unk_0A;

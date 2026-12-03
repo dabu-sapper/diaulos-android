@@ -435,7 +435,7 @@ void AudioThread_QueueCmdPtr(u32 opArgs, void *data) {
 s32 func_800187AC(void) {
     s32 ret;
 
-    if (!Port_AudioEnabled()) { // PORT: no sound engine runs, so func_80018620 never made the queue; drop the commands
+    if (!Port_AudioEnabled()) { // PORT: sound engine off (PORT_AUDIO=0): func_80018620 never made the queue; drop the commands
         gAudioContext.threadCmdReadPos = gAudioContext.threadCmdWritePos;
         return 0;
     }
@@ -885,7 +885,7 @@ s32 func_8001926C(s32 seqPlayerIndex, s32 channelIndex, s32 layerIndex, s32 *loo
     Note *note;
     TunedSample *tunedSample;
 
-    // PORT: no sound engine runs while the audio engine is gated off (Audio_ThreadMain), so no layer plays a note
+    // PORT: with the sound engine off (PORT_AUDIO=0, Audio_ThreadMain) no layer plays a note
     if (!Port_AudioEnabled() || seqPlayer == NULL) {
         return FALSE;
     }
@@ -927,8 +927,8 @@ s32 func_8001926C(s32 seqPlayerIndex, s32 channelIndex, s32 layerIndex, s32 *loo
 // PORT: was void; func_80025D44 (the title screen's timeout) reads v0, func_800193B8's count of playing notes.
 s32 func_80019378(void) {
     if (!Port_AudioEnabled()) {
-        // PORT: no sound engine runs, so no note ever plays and the title would time out at once (ares leaves it when
-        // its music ends, ~frame 3830). Report the music as still playing.
+        // PORT: with the sound engine off (PORT_AUDIO=0) no note ever plays and the title would time out at once (ares
+        // leaves it when its music ends, ~frame 3830). Report the music as still playing.
         return 1;
     }
     return func_800193B8(0);

@@ -32,27 +32,28 @@ void AudioChannel_Update(SequenceChannel *channel, s32 recalculateVolume, s32 ap
         SequenceLayer *layer = channel->layers[i];
 
         if ((layer != NULL) && layer->enabled && (layer->note != NULL)) {
-            u8 *changes = &channel->changes.asByte;
+            // the channel's change bits (freqScale 0x80, volume 0x40, pan 0x20); a note's first update takes them all
+            u8 changes = channel->changes.asByte;
 
             if (layer->notePropertiesNeedInit) {
-                changes = D_8008FC20; // every change bit set
+                changes = D_8008FC20[0]; // 0xE0
                 layer->notePropertiesNeedInit = FALSE;
             }
-            if (((StereoData *)changes)->s.unused & 2) { // changes.s.freqScale (bit 7)
+            if (changes & 0x80) { // changes.s.freqScale
                 if (layer->unk_0A.s.bit_1 == 0) {
                     layer->noteFreqScale = layer->freqScale;
                 } else {
                     layer->noteFreqScale = layer->freqScale * chanFreqScale;
                 }
             }
-            if ((((StereoData *)changes)->s.unused & 1) || recalculateVolume) { // changes.s.volume (bit 6)
+            if ((changes & 0x40) || recalculateVolume) { // changes.s.volume
                 if (layer->unk_0A.s.bit_0 == 0) {
                     layer->noteVelocity = layer->velocitySquare;
                 } else {
                     layer->noteVelocity = channel->appliedVolume * layer->velocitySquare;
                 }
             }
-            if (((StereoData *)changes)->s.type & 2) { // changes.s.pan (bit 5)
+            if (changes & 0x20) { // changes.s.pan
                 if (layer->unk_0A.s.bit_8 == 0) {
                     // Stadium 2's own code: the matching decomp stores the layer's pan, as a float, over
                     // noteVelocity (MM sets notePan = pan here)

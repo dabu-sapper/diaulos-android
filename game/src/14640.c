@@ -816,13 +816,15 @@ static void *AudioLoad_HostAlloc(AudioHostFont *font, size_t size) {
     return ptr;
 }
 
+#define AUDIO_FONT_MAX_SAMPLES 2048 // some fonts have more than 256 distinct samples
+
 typedef struct AudioFontBuild {
     AudioHostFont *font;
     u8 *raw;
     u32 rawSize;
     SampleBankRelocInfo *reloc;
-    u32 sampleOffsets[256];
-    Sample *samples[256];
+    u32 sampleOffsets[AUDIO_FONT_MAX_SAMPLES];
+    Sample *samples[AUDIO_FONT_MAX_SAMPLES];
     s32 numSamples;
 } AudioFontBuild;
 
@@ -851,8 +853,8 @@ static Sample *AudioLoad_BuildSample(AudioFontBuild *build, u32 offset) {
             return build->samples[i];
         }
     }
-    if (build->numSamples == 256) {
-        fprintf(stderr, "[audio] font has more than 256 samples\n");
+    if (build->numSamples == AUDIO_FONT_MAX_SAMPLES) {
+        fprintf(stderr, "[audio] font has more than %d samples\n", AUDIO_FONT_MAX_SAMPLES);
         return NULL;
     }
 
@@ -1041,6 +1043,10 @@ void func_800151E0(s32 fontId, u8 *fontData, SampleBankRelocInfo *sampleBankRelo
             inst->highPitchTunedSample.tuning = AudioLoad_RawF32(&build, offset + 28);
         }
         font->instruments[i] = inst;
+    }
+    if (getenv("PORT_TRACE_FONTS") != NULL) {
+        fprintf(stderr, "[audio] font %d: %d drums %d sfx %d instruments, %d samples, raw 0x%X\n", fontId, numDrums,
+                numSfx, numInstruments, build.numSamples, rawSize);
     }
 }
 
