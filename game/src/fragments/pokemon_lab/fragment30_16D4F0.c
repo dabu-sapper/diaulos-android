@@ -712,7 +712,7 @@ void func_881023CC(void) {
 
 
 
-extern u8 D_88A01C38[];
+// PORT: D_88A01C38 is declared in fragment30_globals.h
 // PORT: mem_pool_try_init is declared in main_pool.h
 // PORT: Util_Malloc is declared in port_types.h
 extern s32 func_8800005C(void);
@@ -723,7 +723,8 @@ extern void func_8004C8C0();
 extern void func_80055948(s32);
 extern void func_8005487C(void *);
 extern void func_88A00D0C(u32);
-extern s32 func_88A00248(void *, u8 *, u8 *, u8 *, s32, s32); // PORT: void * where the definition takes a pointer
+// PORT: func_88A00248 is declared in fragment39.h (typed box model)
+extern s16 func_88A00248(void *pool, BoxGroup **groups, Box **boxes, BoxEntry58 **records, u8 n, u8 port);
 #define F31_ROUND(n) ((s32)((f32)(n) * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)(n) / 60.0f > 0.0f) ? 0.5f : -0.5f)))
 
 #define ctx ((Unk881024F8 *)D_88104E80)
@@ -791,7 +792,7 @@ s32 func_881024F8(s32 arg0) {
         if (ctx->unk05 != 0 || ctx->unk06 != 0) {
             func_80055948(1);
             func_80055948(2);
-            func_88A00248(pool, (u8 *)&D_88A01C30, (u8 *)&D_88A01C34, D_88A01C38, 3, D_88006868);
+            func_88A00248(pool, &D_88A01C30, &D_88A01C34, &D_88A01C38, 3, D_88006868);
         }
         if (arg0 == 8) {
             ctx->unk08 = -1;

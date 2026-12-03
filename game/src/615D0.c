@@ -736,7 +736,7 @@ char *func_800625E0(char *arg0, s32 arg1) {
     return arg0;
 }
 
-extern s32 func_80062C24(s32);
+extern s32 func_80062C24(void *);
 // PORT: func_8004C874 is declared in port_types.h
 void GbMail_ImportRecord(u8 *dest, u8 *src) {
     s32 language = 1;
@@ -759,7 +759,7 @@ void GbMail_ImportRecord(u8 *dest, u8 *src) {
             break;
         }
     }
-    if (func_80062C24((s32)(dest + 0x44))) {
+    if (func_80062C24(dest + 0x44)) {
         func_80060C98((s8 *)dest, dest + 0x44, language);
     } else {
         HAL_Strcpy((s8 *)dest, (s8 *)func_8004C874(0x41, 5));
@@ -901,7 +901,7 @@ void func_80062BD4(void *arg0, s32 arg1, s32 arg2) {
 
 s32 func_80062C18(s32 arg0) { return 1; }
 
-s32 func_80062C24(s32 arg0) { return 1; }
+s32 func_80062C24(void *arg0) { return 1; }
 
 void func_80062C30(u8 *arg0) {
     s32 temp_v0 = func_8003514C();

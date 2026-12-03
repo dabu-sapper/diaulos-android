@@ -1020,13 +1020,13 @@ void func_88226918(s32 arg0) {
         A = ST + 0x14;
         B = F(0x98, u8 *);
         C = F(0xA8, s8 *);
-        s2 = ((u8 *)D_88A01C30)[0x10] * 0x18 + (u8 *)D_88A01C34;
+        s2 = (u8 *)&D_88A01C34[D_88A01C30[0].count];
         break;
     case 2:
         A = ST + 0x24;
         B = F(0x9C, u8 *);
         C = F(0xAC, s8 *);
-        s2 = (u8 *)D_88A01C34 + ((u8 *)D_88A01C30)[0x10] * 0x18 + ((u8 *)D_88A01C30)[0x24] * 0x18;
+        s2 = (u8 *)&D_88A01C34[D_88A01C30[0].count + D_88A01C30[1].count];
         break;
     }
 
@@ -1039,7 +1039,7 @@ void func_88226918(s32 arg0) {
     func_88002EC0(0xE7, 0x10B, 0x44, 0x1E, 2);
     func_8004D40C(2);
     func_8004D5B8(func_80049290(8, 1, func_8004C874(0x25, 0x2C)) + 0xD6, 0xC3, 0, "%d/%d",
-                  ((u8 *)D_88A01C34)[0x15], ((u8 *)D_88A01C34)[0x14]);
+                  D_88A01C34[0].count, D_88A01C34[0].capacity);
     func_8004D40C(1);
     i = 0;
     switch (arg0 = F(0x84, s16)) {
@@ -1454,11 +1454,11 @@ void func_88227EE8(s32 arg0) {
     s32 row;
     switch (arg0 = *(s16 *)((u8 *)D_88234880 + 0x44)) {
     case 1:
-        entry = ((u8 *)D_88A01C34) + 24 * ((u8 *)D_88A01C30)[16];
+        entry = (u8 *)&D_88A01C34[D_88A01C30[0].count];
         list = (u8 *)D_88234880 + 0xC;
         break;
     case 2:
-        entry = ((u8 *)D_88A01C34) + 24 * ((u8 *)D_88A01C30)[16] + 24 * ((u8 *)D_88A01C30)[36];
+        entry = (u8 *)&D_88A01C34[D_88A01C30[0].count + D_88A01C30[1].count];
         list = (u8 *)D_88234880 + 0x1C;
         break;
     }
@@ -1470,7 +1470,7 @@ void func_88227EE8(s32 arg0) {
     func_88002BA0(255,255,255);
     func_8004D334(239,0);
     func_8004D40C(2);
-    func_8004D5B8(188 + func_80049290(8,1,func_8004C874(37,(void *)44)),215,0,"%d/%d",((u8 *)D_88A01C34)[21],((u8 *)D_88A01C34)[20]);
+    func_8004D5B8(188 + func_80049290(8,1,func_8004C874(37,(void *)44)),215,0,"%d/%d",D_88A01C34[0].count,D_88A01C34[0].capacity);
     if ((arg0 = *(s16 *)((u8 *)D_88234880 + 0x44)) == 1 || arg0 == 2) {
         x = *(u16 *)((u8 *)D_88234880 + 0x34) + *(s16 *)(*(u8 **)((u8 *)D_88234880 + 4) + 12) + 30;
         y = *(s16 *)(*(u8 **)((u8 *)D_88234880 + 4) + 14) + 12;
@@ -1483,7 +1483,7 @@ void func_88227EE8(s32 arg0) {
     gSPDisplayList(D_800D0510++, D_80094F50);
     func_800498C4();
     func_800496A4(4,1);
-    func_8004C54C(37,((void **)((u8 *)D_88234880 + 0x54))[(**(u8 ***)D_882345F4)[8]]);
+    func_8004C54C(37,((void **)((u8 *)D_88234880 + 0x54))[((BoxEntry58 *)D_882345F4)->box->group->index]);
     func_8004989C(20);
     func_80048E30(D_8800687C,178,157,func_8004C8A0(text,64,37,43),1);
     }
@@ -1546,7 +1546,7 @@ void func_88228390(void) {
         list->anyDone = 0;
         list->done = Util_Malloc(list->count);
         for (j = 0; j < list->count; j++, cur += 0x18) {
-            if (cur == *(u8 **)D_882345F4 || cur[0x14] == cur[0x15]) {
+            if (cur == (u8 *)((BoxEntry58 *)D_882345F4)->box || cur[0x14] == cur[0x15]) {
                 list->anyDone = 1;
                 list->done[j] = 1;
                 if (list->selected == j) {
@@ -1562,7 +1562,7 @@ void func_88228390(void) {
     _bzero((u8 *)D_88234880 + 0x50, 3);
     *(s32 *)((u8 *)D_88234880 + 0x48) = 0;
     *(u8 **)((u8 *)D_88234880 + 0x4C) = (u8 *)D_88234880 + 0x50;
-    if ((u8 *)D_88A01C34 == *(u8 **)D_882345F4 || ((u8 *)D_88A01C34)[0x15] == ((u8 *)D_88A01C34)[0x14]) {
+    if ((u8 *)D_88A01C34 == (u8 *)((BoxEntry58 *)D_882345F4)->box || D_88A01C34[0].count == D_88A01C34[0].capacity) {
         *(s32 *)((u8 *)D_88234880 + 0x48) = 1;
         *((u8 *)D_88234880 + 0x50) = 1;
         *(s16 *)((u8 *)D_88234880 + 0x44) = 1;

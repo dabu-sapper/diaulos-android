@@ -4,7 +4,7 @@
 #include "global.h"
 #include "fragment30_globals.h"
 
-typedef struct { s16 tick, value, start, end; u8 delay, rise, hold, fall; } Fragment29Envelope;
+// PORT: Fragment29Envelope is in fragment30_globals.h
 
 typedef struct {
     u8 red;

@@ -1153,9 +1153,11 @@ void func_80053908(s32 arg0, s32 arg1) {
         func_80051BF0(arg0, (u8 *) arg1, 2);
     }
 }
-extern void GbMail_ImportRecord(void);
-void func_80053A30(void) {
-    GbMail_ImportRecord();
+extern void GbMail_ImportRecord(u8 *dest, u8 *src);
+// PORT: forwards both arguments (the decomp read it as void(void), so the port dropped them and
+// GbMail_ImportRecord ran on garbage registers).
+void func_80053A30(u8 *dest, u8 *src) {
+    GbMail_ImportRecord(dest, src);
 }
 
 void func_80053A50(u8 *arg0, u8 *arg1) {
@@ -1190,13 +1192,6 @@ void func_80053B04(u16 *a0,u16 *a1){a0[0]=a1[0];a0[1]=a1[1];func_80060C08((s8 *)
 
 s32 func_80053B38(s32 arg0, s32 arg1, s32 arg2, u8 *arg3)
 {
-#ifndef CC_CHECK
-  // func_80053A30 is defined above as `void func_80053A30(void)`; cases 22 and 23 pass
-  // it two arguments that its body ignores. IDO accepts the extra arguments through
-  // this unprototyped declaration, but the GCC-based cc-check keeps the prototype
-  // from the definition, so its branch below calls through a cast instead.
-  void func_80053A30();
-#endif
   s32 result = 0;
   if (arg2 < func_8005370C(arg0, arg1))
   {
@@ -1219,19 +1214,11 @@ s32 func_80053B38(s32 arg0, s32 arg1, s32 arg2, u8 *arg3)
         break;
 
       case 22:
-#ifdef CC_CHECK
-        ((void (*)()) func_80053A30)(arg3, (((u8 *) func_80051208(0)) + (arg2 * 0x2F)) + 2);
-#else
-        func_80053A30(/* PORT: extra argument dropped: arg3, (((u8 *) func_80051208(0)) + (arg2 * 0x2F)) + 2 */);
-#endif
+        func_80053A30(arg3, (((u8 *) func_80051208(0)) + (arg2 * 0x2F)) + 2);
         break;
 
       case 23:
-#ifdef CC_CHECK
-        ((void (*)()) func_80053A30)(arg3, (((u8 *) func_80051274(0)) + (arg2 * 0x2F)) + 2);
-#else
-        func_80053A30(/* PORT: extra argument dropped: arg3, (((u8 *) func_80051274(0)) + (arg2 * 0x2F)) + 2 */);
-#endif
+        func_80053A30(arg3, (((u8 *) func_80051274(0)) + (arg2 * 0x2F)) + 2);
         break;
 
       case 24:

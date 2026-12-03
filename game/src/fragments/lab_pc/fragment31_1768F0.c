@@ -165,7 +165,6 @@ void func_88203A58(u8 *arg0) {
 }
 
 /* mkdraft:func_88203BE4 begin */
-extern LabPCStorageList D_88234648;
 
 
 void func_88203BE4(u8 *arg0, void *arg1, s8 arg2) {
@@ -181,7 +180,7 @@ void func_88203BE4(u8 *arg0, void *arg1, s8 arg2) {
         *v1 = src;
         goto end;
     }
-    if (arg1 == (void *)&D_88234648) {
+    if (arg1 == (void *)&D_88234630[2]) {
         *v1 = src;
         D_88A01C40[arg2] = 1;
         D_88234660 = 1;
@@ -256,24 +255,24 @@ void func_88204080(void *arg0) {
 
     var_s4 = func_8005CB38(D_88006868, 33);
     var_s6 = func_800532C4(17);
-    D_88234670[0] = mem_pool_alloc(arg0, var_s4 << 2);
-    D_88234670[1] = mem_pool_alloc(arg0, var_s6 << 2);
+    D_88234670[0] = mem_pool_alloc(arg0, var_s4 * sizeof(s8 *)); // PORT: pointer-sized slots (was << 2)
+    D_88234670[1] = mem_pool_alloc(arg0, var_s6 * sizeof(s8 *));
     var_s1 = 0;
     if (var_s4 != 0) {
         do {
-            *(void **)((u8 *)D_88234670[0] + (var_s1 * 4)) =
+            D_88234670[0][var_s1] =
                 mem_pool_alloc(arg0, 9);
             func_8005EE88(D_88006868, var_s1,
-                         *(void **)((u8 *)D_88234670[0] + (var_s1 * 4)));
+                         D_88234670[0][var_s1]);
             var_s1++;
         } while (var_s1 != var_s4);
     }
     var_s1 = 0;
     if (var_s6 != 0) {
         do {
-            *(void **)((u8 *)D_88234670[1] + (var_s1 * 4)) =
+            D_88234670[1][var_s1] =
                 mem_pool_alloc(arg0, 18);
-            func_80053524(var_s1, *(void **)((u8 *)D_88234670[1] + (var_s1 * 4)));
+            func_80053524(var_s1, D_88234670[1][var_s1]);
             var_s1++;
         } while (var_s1 != var_s6);
     }

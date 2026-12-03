@@ -4161,7 +4161,7 @@ extern s32 D_882348E0;
 extern u32 D_882348F0;
 extern u8** D_88234920;
 extern s32 D_88234960;
-extern u8** D_88234970;
+extern struct LabPcBoxGrid *D_88234970;
 extern u8** D_88234990;
 extern u8 D_88300000[];
 extern u8 D_88308740[];

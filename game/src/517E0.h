@@ -180,7 +180,7 @@ s32 func_800535D4(s32 arg0, s32 arg1, void *arg2, u8 *arg3, u16 arg4);
 u8 func_8005370C(s32 arg0, s32 arg1);
 void func_80053808(s32 arg0, s32 arg1, s32 arg2);
 void func_80053908(s32 arg0, s32 arg1);
-void func_80053A30(void);
+void func_80053A30(u8 *dest, u8 *src);
 void func_80053A50(u8 *arg0, u8 *arg1);
 void func_80053AC8(u16 *a0,u16 *a1);
 void func_80053B04(u16 *a0,u16 *a1);

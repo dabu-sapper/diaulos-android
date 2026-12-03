@@ -30,3 +30,10 @@ Fragment29Envelope D_882346B0;
 Fragment29Envelope D_882346BC;
 s16 D_882346C8;
 u16 D_882346CA;
+
+// PORT: the four Lab PC storage lists (N64 stride 12: count, capacity, entries, changed). The lifter split the block
+// into D_88234630 / D_8823463C / D_88234648 with differing pointer widening; C-owned here as one host array.
+LabPCStorageList D_88234630[4];
+
+// PORT: box-name tables (see fragment31.h); D_88234670 is &D_8823466C[1].
+s8 **D_8823466C[5];

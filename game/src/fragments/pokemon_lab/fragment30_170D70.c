@@ -31,7 +31,7 @@ typedef struct {
     /* 0x048 */ u8 unk_48[90];
     /* 0x0A2 */ u8 selected;
     /* 0x0A3 */ u8 unk_A3;
-    /* 0x0A4 */ unk_func_88103D30_entry entries[2];
+    /* 0x0A4 */ BoxEntry58 entries[2]; // PORT: host-sized records (box pointer at the end)
     /* 0x164 */ s32 unk_164;
     /* 0x168 */ s32 unk_168;
     /* 0x16C */ u8 unk_16C;
@@ -197,8 +197,8 @@ void func_88103CE0(void) {
     D_880068B8 = 1;
 }
 
-void func_88103D30(unk_func_88103D30 *arg0) {
-    unk_func_88103D30_entry **entry;
+void func_88103D30(Box *arg0) {
+    BoxEntry58 **entry;
     unk_D_88104EA0 *state;
 
     entry = &arg0->entries[arg0->count];
@@ -206,10 +206,10 @@ void func_88103D30(unk_func_88103D30 *arg0) {
     ((unk_D_88104EA0 *)D_88104EA0)->unk_164 = 1;
     state = D_88104EA0;
     *entry = &state->entries[state->selected];
-    (*entry)->owner = arg0;
+    (*entry)->box = arg0;
     (*entry)->index = arg0->count;
     arg0->count++;
-    arg0->unk_0C = 1;
+    arg0->changed = 1;
 }
 
 
@@ -224,7 +224,7 @@ extern s32 GbTower_PollPortState(s8);
 void func_88103DC8(void) {
     s32 pad; // FAKE: unused stack slot at sp+0x24; diff score 26 without it.
     unk_D_88104EA0_list *list;
-    unk_func_88103D30 *target;
+    Box *target;
     s32 row;
     s32 pressed;
 
@@ -288,11 +288,11 @@ void func_88103DC8(void) {
             switch (row) {
                 case 1:
                     list = &D_88104EA0->lists[0];
-                    target = ((unk_func_88103D30 *)D_88A01C34) + ((unk_D_88A01C30 *)D_88A01C30)->unk_10 + list->cursor;
+                    target = &D_88A01C34[D_88A01C30[0].count + list->cursor];
                     break;
                 case 2:
                     list = &D_88104EA0->lists[1];
-                    target = ((unk_func_88103D30 *)D_88A01C34) + ((unk_D_88A01C30 *)D_88A01C30)->unk_24 + ((unk_D_88A01C30 *)D_88A01C30)->unk_10 + list->cursor;
+                    target = &D_88A01C34[D_88A01C30[1].count + D_88A01C30[0].count + list->cursor];
                     break;
             }
             if (D_88104EA0->unk_40 != 0) {
@@ -362,11 +362,11 @@ void func_88104214(void)
     switch (*(s16 *)((u8 *)D_88104EA0 + 0x44)) {
     case 1:
         list = (u8 *)D_88104EA0 + 0xC;
-        entry = 0x18 * ((unk_D_88A01C30 *)D_88A01C30)->unk_10 + (u8 *)D_88A01C34;
+        entry = (u8 *)&D_88A01C34[D_88A01C30[0].count];
         break;
     case 2:
         list = (u8 *)D_88104EA0 + 0x1C;
-        entry = 0x18 * ((unk_D_88A01C30 *)D_88A01C30)->unk_24 + (u8 *)D_88A01C34 + 0x18 * ((unk_D_88A01C30 *)D_88A01C30)->unk_10;
+        entry = (u8 *)&D_88A01C34[D_88A01C30[1].count + D_88A01C30[0].count];
         break;
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
@@ -375,7 +375,7 @@ void func_88104214(void)
     if (*(s32 *)((u8 *)D_88104EA0 + 0x164) == 0 && func_8800005C() == 0) {
         func_8004D40C(2);
         func_8004D5B8(func_80049290(8, 1, *(s32 *)((u8 *)D_88104EA0 + 0x54)) + 0x50,
-            0xC9, 0, (const char *)D_88104E70, ((unk_func_88103D30 *)D_88A01C34)->count, ((unk_func_88103D30 *)D_88A01C34)->unk_14);
+            0xC9, 0, (const char *)D_88104E70, D_88A01C34[0].count, D_88A01C34[0].capacity);
     }
     switch (*(s16 *)((u8 *)D_88104EA0 + 0x44)) {
     case 1:
@@ -383,9 +383,9 @@ void func_88104214(void)
         x = *(u16 *)((u8 *)D_88104EA0 + 0x34) + 0x139;
         y = 0x83;
         for (i = 0; i < *(u16 *)(list + 4); i++) {
-            func_88000FC4(x, y, 1, 2, entry[0x15], entry[0x14]);
+            func_88000FC4(x, y, 1, 2, ((Box *)entry)->count, ((Box *)entry)->capacity);
             y += 0x14;
-            entry += 0x18;
+            entry += sizeof(Box); // PORT: was 0x18
         }
         break;
     }
@@ -457,7 +457,7 @@ s32 func_88104730(u8 arg0) {
     *(s32 *)((u8 *)D_88104EA0 + 0x2C) = 4;
     *(s16 *)((u8 *)D_88104EA0 + 0x30) = 1;
     *(s16 *)((u8 *)D_88104EA0 + 0x32) = 4;
-    entry = ((unk_D_88A01C30 *)D_88A01C30)->unk_10 * 0x18 + (u8 *)D_88A01C34;
+    entry = (u8 *)&D_88A01C34[D_88A01C30[0].count];
     for (i = 0; i < 2; i++) {
         j = 0;
         if (i == 0) {
@@ -496,7 +496,7 @@ s32 func_88104730(u8 arg0) {
         *(void **)(list + 0xC) = Util_Malloc(*(u16 *)(list + 4));
         if (*(u16 *)(list + 4) != 0) {
             do {
-                if (*(u8 *)(entry + 0x14) == *(u8 *)(entry + 0x15)) {
+                if (((Box *)entry)->capacity == ((Box *)entry)->count) {
                     *(s32 *)(list + 8) = 1;
                     ((u8 *)*(void **)(list + 0xC))[j] = 1;
                     if (j == *(s16 *)(list + 6)) {
@@ -506,7 +506,7 @@ s32 func_88104730(u8 arg0) {
                     ((u8 *)*(void **)(list + 0xC))[j] = 0;
                 }
                 j++;
-                entry += 0x18;
+                entry += sizeof(Box); // PORT: was 0x18
             } while (j < *(u16 *)(list + 4));
         }
     }
@@ -515,7 +515,7 @@ s32 func_88104730(u8 arg0) {
     _bzero((u8 *)D_88104EA0 + 0x50, 3);
     *(s32 *)((u8 *)D_88104EA0 + 0x48) = 0;
     *(u8 **)((u8 *)D_88104EA0 + 0x4C) = (u8 *)D_88104EA0 + 0x50;
-    if (func_8800005C() != 0 || ((unk_func_88103D30 *)D_88A01C34)->unk_14 == ((unk_func_88103D30 *)D_88A01C34)->count) {
+    if (func_8800005C() != 0 || D_88A01C34[0].capacity == D_88A01C34[0].count) {
         *(s32 *)((u8 *)D_88104EA0 + 0x48) = 1;
         *(u8 *)((u8 *)D_88104EA0 + 0x50) = 1;
         *(s16 *)((u8 *)D_88104EA0 + 0x44) = 1;

@@ -15,13 +15,13 @@ u8 *func_88A00710(s32 arg0, s16 arg1) {
         result = (u8 *)((u8 *)D_88A01C64 + (arg1 << 1) + 9);
         break;
     case 1:
-        result = *(u8 **)((u8 *)D_88A01C64 + 0xF0) + (arg1 << 1);
+        result = ITEM_STORAGE->lists[0] + (arg1 << 1);
         break;
     case 2:
-        result = *(u8 **)((u8 *)D_88A01C64 + 0xF8) + (arg1 << 1);
+        result = ITEM_STORAGE->lists[1] + (arg1 << 1);
         break;
     case 3:
-        result = *(u8 **)((u8 *)D_88A01C64 + 0x100) + (arg1 << 1);
+        result = ITEM_STORAGE->lists[2] + (arg1 << 1);
         break;
     }
     return result;
@@ -181,10 +181,9 @@ void func_88A00B44(u8 *arg0, u8 *arg1) {
 extern void _bcopy(u8 *, u8 *, s32);
 extern void func_88A00978(u8 *, u8 *);
 // PORT: mem_pool_alloc is declared in main_pool.h
-extern u8 *D_88A01C60;
 
 
-void func_88A00D0C(s32 arg0) {
+void func_88A00D0C(void *arg0) { // PORT: arg0 is the memory pool (was s32)
     s32 pad[2]; // FAKE: dead stack pad; DIFF 2 without it
     u16 sp3C[2]; // FAKE: 2-element array only to force the 4-byte-aligned frame slot at 0x3c; DIFF 2 as a scalar u16
     s32 sp38_arr[2];
@@ -200,40 +199,40 @@ void func_88A00D0C(s32 arg0) {
 
     temp_s1 = GbSave_GetRecordCapacity(0x22) & 0xFFFF;
     sp3C[0] = func_80053230(0x12);
-    D_88A01C60 = mem_pool_alloc(arg0, 0xB0);
-    D_88A01C64 = mem_pool_alloc(arg0, 0x114);
-    *(u8 **)((u8 *)D_88A01C60 + 0x9C) = mem_pool_alloc(arg0, (sp38_arr[1] = temp_s1) * 2);
-    *(u8 **)((u8 *)D_88A01C64 + 0xF0) = mem_pool_alloc(arg0, (sp38_arr[1] * 2) + 2);
+    D_88A01C60 = mem_pool_alloc(arg0, sizeof(ItemDeckSource)); // PORT: was 0xB0
+    D_88A01C64 = mem_pool_alloc(arg0, sizeof(ItemStorage)); // PORT: was 0x114
+    ITEM_SOURCE->lists[0] = mem_pool_alloc(arg0, (sp38_arr[1] = temp_s1) * 2);
+    ITEM_STORAGE->lists[0] = mem_pool_alloc(arg0, (sp38_arr[1] * 2) + 2);
     temp_s1_2 = sp3C[0] * 2;
     sp38_arr[0] = (s32) sp3C[0];
-    *(u8 **)((u8 *)D_88A01C60 + 0xA4) = mem_pool_alloc(arg0, temp_s1_2);
+    ITEM_SOURCE->lists[1] = mem_pool_alloc(arg0, temp_s1_2);
     temp_a1 = (sp38_arr[0] * 2) + 2;
     sp2C = temp_a1; // FAKE: dead store; DIFF 13 without it
-    *(u8 **)((u8 *)D_88A01C64 + 0xF8) = mem_pool_alloc(arg0, temp_a1);
-    *(u8 **)((u8 *)D_88A01C60 + 0xAC) = mem_pool_alloc(arg0, temp_s1_2);
-    *(u8 **)((u8 *)D_88A01C64 + 0x100) = mem_pool_alloc(arg0, temp_a1);
+    ITEM_STORAGE->lists[1] = mem_pool_alloc(arg0, temp_a1);
+    ITEM_SOURCE->lists[2] = mem_pool_alloc(arg0, temp_s1_2);
+    ITEM_STORAGE->lists[2] = mem_pool_alloc(arg0, temp_a1);
     temp_v0 = func_8006218C(0x23, (s32) D_88006868, 0, 0);
     Deck_ReadEntries(D_88A01C60, 1, temp_v0);
     func_8006229C(temp_v0);
     func_88A00978(D_88A01C60, D_88A01C64);
     temp_v0_2 = func_8006218C(0x22, (s32) D_88006868, 0, 0);
-    *(u8 *)((u8 *)D_88A01C60 + 0x98) = Deck_ReadEntries(*(u8 **)((u8 *)D_88A01C60 + 0x9C), sp38_arr[1], temp_v0_2);
+    *(u8 *)((u8 *)D_88A01C60 + 0x98) = Deck_ReadEntries(ITEM_SOURCE->lists[0], sp38_arr[1], temp_v0_2);
     func_8006229C(temp_v0_2);
-    _bcopy(*(u8 **)((u8 *)D_88A01C60 + 0x9C), *(u8 **)((u8 *)D_88A01C64 + 0xF0), *(u8 *)((u8 *)D_88A01C60 + 0x98) * 2);
+    _bcopy(ITEM_SOURCE->lists[0], ITEM_STORAGE->lists[0], *(u8 *)((u8 *)D_88A01C60 + 0x98) * 2);
     *(u8 *)((u8 *)D_88A01C64 + 0xEF) = *(u8 *)((u8 *)D_88A01C60 + 0x98);
     temp_v0_3 = func_8006218C(0x12, 0, 0, 0);
-    *(u8 *)((u8 *)D_88A01C60 + 0xA0) = Deck_ReadEntries(*(u8 **)((u8 *)D_88A01C60 + 0xA4), sp38_arr[0], temp_v0_3);
+    *(u8 *)((u8 *)D_88A01C60 + 0xA0) = Deck_ReadEntries(ITEM_SOURCE->lists[1], sp38_arr[0], temp_v0_3);
     func_8006229C(temp_v0_3);
-    _bcopy(*(u8 **)((u8 *)D_88A01C60 + 0xA4), *(u8 **)((u8 *)D_88A01C64 + 0xF8), *(u8 *)((u8 *)D_88A01C60 + 0xA0) * 2);
+    _bcopy(ITEM_SOURCE->lists[1], ITEM_STORAGE->lists[1], *(u8 *)((u8 *)D_88A01C60 + 0xA0) * 2);
     *(u8 *)((u8 *)D_88A01C64 + 0xF4) = *(u8 *)((u8 *)D_88A01C60 + 0xA0);
     temp_v0_4 = func_8006218C(0x12, 0, 1, 0);
-    *(u8 *)((u8 *)D_88A01C60 + 0xA8) = Deck_ReadEntries(*(u8 **)((u8 *)D_88A01C60 + 0xAC), sp38_arr[0], temp_v0_4);
+    *(u8 *)((u8 *)D_88A01C60 + 0xA8) = Deck_ReadEntries(ITEM_SOURCE->lists[2], sp38_arr[0], temp_v0_4);
     func_8006229C(temp_v0_4);
-    _bcopy(*(u8 **)((u8 *)D_88A01C60 + 0xAC), *(u8 **)((u8 *)D_88A01C64 + 0x100), *(u8 *)((u8 *)D_88A01C60 + 0xA8) * 2);
+    _bcopy(ITEM_SOURCE->lists[2], ITEM_STORAGE->lists[2], *(u8 *)((u8 *)D_88A01C60 + 0xA8) * 2);
     *(u8 *)((u8 *)D_88A01C64 + 0xFC) = *(u8 *)((u8 *)D_88A01C60 + 0xA8);
     for (var_s1 = 0; var_s1 != 4; var_s1++) {
         temp_s1 = var_s1 * 4;
-        *(s32 *)((u8 *)&D_88A01C64[temp_s1] + 0x104) = 0;
+        ITEM_STORAGE->dirty[temp_s1] = 0;
         func_88A015A0(var_s1);
     }
 }
@@ -329,21 +328,21 @@ s32 func_88A01074(u8 arg0, u8 arg1, s32 arg2) {
             limit = GbSave_GetRecordCapacity(0x22);
             if (D_88A01C64[0xEF] >= limit) {
                 remaining = 0;
-                table = *(u8 **)(D_88A01C64 + 0xF0);
+                table = ITEM_STORAGE->lists[0];
             }
             break;
         case 2:
             limit = func_80053230(0x12) & 0xFFFF;
             if (D_88A01C64[0xF4] >= limit) {
                 remaining = 0;
-                table = *(u8 **)(D_88A01C64 + 0xF8);
+                table = ITEM_STORAGE->lists[1];
             }
             break;
         case 3:
             limit = func_80053230(0x12) & 0xFFFF;
             if (D_88A01C64[0xFC] >= limit) {
                 remaining = 0;
-                table = *(u8 **)(D_88A01C64 + 0x100);
+                table = ITEM_STORAGE->lists[2];
             }
             break;
         }
@@ -549,21 +548,21 @@ void func_88A01990(void) {
                 case 1:
                     handle = func_8006218C(34, D_88006868, 0, 1);
                     if (handle != NULL) {
-                        Deck_WriteEntries(*(u8 **)(D_88A01C64 + 0xF0), D_88A01C64[0xEF], handle);
+                        Deck_WriteEntries(ITEM_STORAGE->lists[0], D_88A01C64[0xEF], handle);
                         func_8006229C(handle);
                     }
                     break;
                 case 2:
                     handle = func_8006218C(18, 0, 0, 1);
                     if (handle != NULL) {
-                        Deck_WriteEntries(*(u8 **)(D_88A01C64 + 0xF8), D_88A01C64[0xF4], handle);
+                        Deck_WriteEntries(ITEM_STORAGE->lists[1], D_88A01C64[0xF4], handle);
                         func_8006229C(handle);
                     }
                     break;
                 case 3:
                     handle = func_8006218C(18, 0, 1, 1);
                     if (handle != NULL) {
-                        Deck_WriteEntries(*(u8 **)(D_88A01C64 + 0x100), D_88A01C64[0xFC], handle);
+                        Deck_WriteEntries(ITEM_STORAGE->lists[2], D_88A01C64[0xFC], handle);
                         func_8006229C(handle);
                     }
                     break;

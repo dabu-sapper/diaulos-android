@@ -9,6 +9,9 @@
  * 39 (0x88A0xxxx).
  */
 
+/* A blink/fade envelope (func_88000288 sets it up, Envelope_Advance steps it). */
+typedef struct { s16 tick, value, start, end; u8 delay, rise, hold, fall; } Fragment29Envelope;
+
 extern s32 D_880068B4;
 extern s32 D_880068B8;
 
@@ -90,6 +93,45 @@ typedef struct LabWindowNode {
 // PORT: C-owned (fragment29_port_globals.c): the lifter sized it as one 0x50-byte entry, so slots 1..5 overran
 // into the next symbols. The decomp's D_8800ED9C/EDE8/EE34/EE80/EECC are &D_8800ED50[1..5].
 extern LabWindowNode D_8800ED50[6];
+
+/* The Lab's Pokémon storage model, built by func_88A00248 (fragment 39) from the Transfer Pak saves: a group per
+ * source (the two Game Boy save kinds and the Stadium boxes), each with boxes of Pokémon records.
+ * PORT: the scalar fields keep their N64 offsets, since much of the Lab PC reads them by byte offset; the pointers the
+ * N64 keeps in 4-byte words (a record's box at 0, a box's group at 0 and entries at 0x10, a group's boxes at 0xC) are
+ * host pointers at the end, and callers must name them. Strides are sizeof, not 0x60/0x18/0x14. */
+struct Box;
+struct BoxGroup;
+typedef struct BoxEntry58 {
+    /* 0x00 */ u8 unk_00[4];             // N64: the box pointer (see box)
+    /* 0x04 */ s8 index;                 // position in its box
+    /* 0x05 */ u8 unk_05[3];
+    /* 0x08 */ u8 data[0x58];            // the Pokémon (Deck_ReadEntries)
+    /* 0x60 */ struct Box *box;
+} BoxEntry58;
+
+typedef struct Box {
+    /* 0x00 */ u8 unk_00[4];             // N64: the group pointer (see group)
+    /* 0x04 */ u8 index;
+    /* 0x08 */ s32 isParty;              // set for the first group's boxes
+    /* 0x0C */ s32 changed;              // written back by func_88A0057C
+    /* 0x10 */ u8 unk_10[4];             // N64: the entries pointer (see entries)
+    /* 0x14 */ u8 capacity;
+    /* 0x15 */ u8 count;
+    /* 0x16 */ u8 unk_16;
+    /* 0x18 */ struct BoxGroup *group;
+    /*      */ BoxEntry58 **entries;
+} Box;
+
+typedef struct BoxGroup {
+    /* 0x00 */ s32 type;                 // save record kind (D_88A01B70)
+    /* 0x04 */ s32 port;
+    /* 0x08 */ u8 index;
+    /* 0x0C */ u8 unk_0C[4];             // N64: the boxes pointer (see boxes)
+    /* 0x10 */ u8 count;
+    /* 0x11 */ u8 count2;
+    /* 0x12 */ u8 capacity;
+    /* 0x14 */ Box **boxes;
+} BoxGroup;
 // PORT: payload is the window's content pointer and p0..p3 its callbacks (update, draw, onOpened, onClosed)
 void func_880046EC(void *payload, s32 mode, s16 x, s16 y, s32 a, s32 b, u8 r, u8 g, u8 blue, LabWindowCallback p0,
                    LabWindowCallback p1, LabWindowCallback p2, LabWindowCallback p3, u8 delay, u8 kind, void *storage);
@@ -132,32 +174,45 @@ typedef struct {
     /* 0x08 */ u8 unk_08[8];
 } unk_D_88104EA0_list; // size = 0x10
 
-typedef struct {
-    /* 0x00 */ u8 unk_00[16];
-    /* 0x10 */ u8 unk_10;
-    /* 0x11 */ u8 unk_11[19];
-    /* 0x24 */ u8 unk_24;
-} unk_D_88A01C30;
-extern unk_D_88A01C30 *D_88A01C30;
+// PORT: the box model of fragment 39 (func_88A00248): its groups, boxes and records; C-owned
+// (fragment39_port_globals.c) since the N64 keeps the three pointers in adjacent 4-byte words.
+extern BoxGroup *D_88A01C30;
+extern Box *D_88A01C34;
+extern BoxEntry58 *D_88A01C38;
+/* Fragment 39's item storage (func_88A00D0C). The cartridge-side copy D_88A01C60 (N64 0xB0 bytes) holds the
+ * raw bag image Deck_ReadEntries fills, then three (count, list) pairs; the Lab copy D_88A01C64 (N64 0x114)
+ * holds the bag as [item, quantity] pairs plus the three lists and per-list dirty flags.
+ * PORT: scalars keep their N64 offsets (callers index both as bytes), list pointers moved to the end. */
+typedef struct ItemDeckSource {
+    /* 0x00 */ u8 bag[0x98];
+    /* 0x98 */ u8 count1; u8 pad_99[3];
+    /* 0x9C */ u8 n64_list1[4];
+    /* 0xA0 */ u8 count2; u8 pad_A1[3];
+    /* 0xA4 */ u8 n64_list2[4];
+    /* 0xA8 */ u8 count3; u8 pad_A9[3];
+    /* 0xAC */ u8 n64_list3[4];
+    u8 *lists[3];
+} ItemDeckSource;
+typedef struct ItemStorage {
+    /* 0x000 */ u8 total;
+    /* 0x001 */ u8 counts[4];
+    /* 0x005 */ u8 starts[4];
+    /* 0x009 */ u8 bag[0xE6];          // [item, quantity] pairs
+    /* 0x0EF */ u8 count1;
+    /* 0x0F0 */ u8 n64_list1[4];
+    /* 0x0F4 */ u8 count2; u8 pad_F5[3];
+    /* 0x0F8 */ u8 n64_list2[4];
+    /* 0x0FC */ u8 count3; u8 pad_FD[3];
+    /* 0x100 */ u8 n64_list3[4];
+    /* 0x104 */ s32 dirty[4];
+    u8 *lists[3];
+} ItemStorage;
+#define ITEM_SOURCE ((ItemDeckSource *)D_88A01C60)
+#define ITEM_STORAGE ((ItemStorage *)D_88A01C64)
+extern u8 *D_88A01C60; // C-owned (fragment39_port_globals.c)
 extern u8 *D_88A01C64;
 extern u8 D_889041B8;
 
-typedef struct unk_func_88103D30 unk_func_88103D30;
-
-typedef struct {
-    unk_func_88103D30 *owner;
-    u8 index;
-    u8 unk_05[91];
-} unk_func_88103D30_entry;
-
-struct unk_func_88103D30 {
-    u8 unk_00[12];
-    s32 unk_0C;
-    unk_func_88103D30_entry **entries;
-    u8 unk_14;
-    u8 count;
-};
-extern u8 *D_88A01C34; // PORT: untyped (was unk_func_88103D30 *): the block is allocated and read at N64 offsets
 void D_88000E4C(void);
 extern s8 D_889041A0;
 extern u8 *D_8800ECF4;

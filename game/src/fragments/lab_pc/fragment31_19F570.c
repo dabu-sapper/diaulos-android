@@ -51,7 +51,7 @@ extern u8 LabPC_OpenEvolutionView(s32, u8 *, s32, s32, void *, void *, void *, s
 
 void func_8822C374(s32 arg0) {
     LabPC_InitEvolutionView();
-    LabPC_OpenEvolutionView(arg0, D_882345F4 + 8, D_88006868, (**(u8 ***)D_882345F4)[8] == 2,
+    LabPC_OpenEvolutionView(arg0, D_882345F4 + 8, D_88006868, ((BoxEntry58 *)D_882345F4)->box->group->index == 2,
                             func_8822C2F0, func_8822C30C, func_8822C2FC,
                             (u16)(u32)((f32)func_80001FF0() * 0.5f / 2));
     D_880068B4 = 0;

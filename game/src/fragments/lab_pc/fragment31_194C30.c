@@ -74,7 +74,7 @@ void func_88221AF0(void) {
 extern void func_882206A0(s32);
 extern s32 func_88229CB0();
 extern s32 func_8822A534();
-extern s32 func_88227224();
+extern void func_88227224(void); // PORT: as defined in fragment31_197640.c
 extern s32 func_88223120();
 extern void func_88221A34(s32 (*arg0)());
 

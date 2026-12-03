@@ -45,7 +45,7 @@ void func_882322B8(void) {
 }
 
 void LabPC_MarkUnflaggedListEntries(u8 *state) {
-    u8 **entry = *(u8 ***)(state + 16);
+    u8 **entry = (u8 **)((Box *)state)->entries; // PORT: named pointer
     u32 i;
 
     for (i = 0; i < state[21]; i++, entry++) {
@@ -118,7 +118,7 @@ void LabPC_DrawListExchangeEntries(void) {
                 }
                 if (motion->rename) {
                     for (i = 0; i != 2; i++) {
-                        HAL_Strcpy(D_88234670[(*(u8 **)motion->lists[i])[8] - 1][motion->lists[i][4]], motion->names[i]);
+                        HAL_Strcpy(D_88234670[((Box *)motion->lists[i])->group->index - 1][motion->lists[i][4]], motion->names[i]);
                     }
                 }
                 switch (D_8800EF50.mode) {
@@ -131,7 +131,7 @@ void LabPC_DrawListExchangeEntries(void) {
                 }
                 break;
             case 13:
-                HAL_Strcpy(D_88234670[(*(u8 **)motion->lists[0])[8] - 1][motion->lists[0][4]], motion->names[0]);
+                HAL_Strcpy(D_88234670[((Box *)motion->lists[0])->group->index - 1][motion->lists[0][4]], motion->names[0]);
                 break;
             }
         }
@@ -145,7 +145,7 @@ void LabPC_DrawListExchangeEntries(void) {
             } else {
                 LabPC_SetListExchangeAlphaCompare(255);
             }
-            func_882129DC(x, y, (s32)D_88234670[(*(u8 **)motion->lists[i])[8] - 1][motion->lists[i][4]]);
+            func_882129DC(x, y, (const char *)D_88234670[((Box *)motion->lists[i])->group->index - 1][motion->lists[i][4]]);
             if (D_8800EF50.mode == 13) {
                 LabPC_SetListExchangeAlphaCompare(255);
             } else {

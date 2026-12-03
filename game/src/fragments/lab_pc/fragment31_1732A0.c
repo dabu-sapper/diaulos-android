@@ -99,8 +99,8 @@ u8 func_882002F8(u8 *arg0, u8 *arg1) {
     return value;
 }
 
-u32 func_8820030C(u32 *arg0, u32 *arg1) {
-    u32 value = *arg0;
+void *func_8820030C(void **arg0, void **arg1) { // PORT: swaps pointer slots (was u32)
+    void *value = *arg0;
 
     *arg0 = *arg1;
     *arg1 = value;

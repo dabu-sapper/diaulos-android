@@ -27,12 +27,12 @@ s32 func_88D00020(void) {
         ret = 1;
     } else if (D_80087200->buttonsPressed & START_BUTTON) {
         func_800226C0(2);
-        dst = *(u8 **)(D_88A01C64 + 0xF8);
+        dst = ITEM_STORAGE->lists[1];
         for (i = 0; i < 250; i++, dst += 2) {
             dst[0] = D_88D00740[i];
             dst[1] = 99;
         }
-        dst = *(u8 **)(D_88A01C64 + 0x100);
+        dst = ITEM_STORAGE->lists[2];
         for (i = 0; i < 250; i++, dst += 2) {
             dst[0] = D_88D0083C[i];
             dst[1] = 99;
@@ -162,7 +162,7 @@ void func_88D004C8(void) {
 // PORT: mem_pool_try_init is declared in main_pool.h
 extern u8 func_8005D92C(s32);
 extern s32 func_80055948(s32);
-extern void func_88A00D0C(s32);
+extern void func_88A00D0C(void *);
 
 
 void func_88D005CC(void) {

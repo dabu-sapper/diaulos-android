@@ -73,17 +73,18 @@ extern s32 GbSave_GetRecordCapacity(s32);
 // PORT: mem_pool_alloc is declared in main_pool.h
 
 
-void func_8821DAC0(void *pool, u8 **arg1, u8 **arg2) {
+void func_8821DAC0(void *pool, StorageListView *arg1, StorageListView *arg2) { // PORT: typed (were u8 **)
     s16 count;
-    u8 **p;
+    StorageListView *p;
     s32 i;
 
     count = GbSave_GetRecordCapacity(0x22) + func_80053230(0x12) * 2 + 0x72;
-    *arg1 = mem_pool_alloc(pool, count * 4);
-    *arg2 = mem_pool_alloc(pool, count * 4);
+    arg1->entries = mem_pool_alloc(pool, count * 4);
+    arg2->entries = mem_pool_alloc(pool, count * 4);
     p = arg1;
     for (i = 0; i < 2; i++) {
-        func_88001C6C(p + 2, 1, 7, 0xD2, 23, 12,
+        // PORT: the scroll record at N64 +8 (was p + 2 on a u8 **, +16 on the host)
+        func_88001C6C(&p->scroll, 1, 7, 0xD2, 23, 12,
                       (s32)(540.0f / func_80001FF0() + ((540.0f / func_80001FF0() > 0.0f) ? 0.5f : -0.5f)),
                       32, 32, 0xF0C, 70);
         p = arg2;
@@ -922,7 +923,7 @@ s32 func_882202E8(u8 species, u8 item) {
     return result;
 }
 
-extern u8 *D_88A01C38;
+// PORT: D_88A01C38 is declared in fragment30_globals.h
 void func_88220400(s32 mode, u8 *list) {
     u8 *entry;
     u8 **dst;

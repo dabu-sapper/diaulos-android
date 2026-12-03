@@ -41,7 +41,7 @@ void func_8821B438(void) {
 
 extern u16 D_88234758; extern s32 D_88234778; s32 func_8821B468(void) { s32 result = 0; if (D_88234758 == 0) { if (D_88234778 == 0) result = 1; } return result; }
 
-extern u8 (*D_88A01C38)[96];
+// PORT: D_88A01C38 is declared in fragment30_globals.h
 // Collect eligible 96-byte records and optionally update the one-time byte-40 marker.
 //@src/fragments/29/fragment29_166060.c
 void StorageList_BuildPointers(s32 detect_marker) {
@@ -53,14 +53,15 @@ void StorageList_BuildPointers(s32 detect_marker) {
 
     mode = func_8800005C() != 0 ? 1 : 0;
     D_88234744 = 0;
-    for (index = 0, record = (u8 *)D_88A01C38, destination = (u8 **)D_88234750; index < (u16)D_882345F0; index++, record += 96) {
+    // PORT: records are BoxEntry58 (host size), and the box pointer is ->box
+    for (index = 0, record = (u8 *)D_88A01C38, destination = (u8 **)D_88234750; index < (u16)D_882345F0; index++, record += sizeof(BoxEntry58)) {
         if (detect_marker != 0 && D_882347C0 == 0) {
             eligible = mode != 0 ? func_880007B0(record + 8) : 1;
             if (eligible != 0 && func_8006461C(record[40]) != 0) {
                 D_882347C0 = 1;
             }
         }
-        if (*(s32 *)(*(u8 **)record + 8) != 0) {
+        if (((BoxEntry58 *)record)->box->isParty != 0) {
             eligible = mode != 0 ? func_880007B0(record + 8) : 1;
             if (eligible != 0) {
                 *destination++ = record;

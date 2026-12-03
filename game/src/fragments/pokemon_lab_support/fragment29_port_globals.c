@@ -25,3 +25,9 @@ u8 *D_8800ED04;
 #include "fragment30_globals.h"
 // PORT: the six Lab window slots (see LabWindowNode).
 LabWindowNode D_8800ED50[6];
+
+// PORT: fragment 30 bss pointers that sit in 4-byte slots right before scalar data the lifter keeps in N64 layout
+// (D_88006880's struct, D_880068B4): the Lab's font state and a fragment 37 byte table. C-owned so their host
+// pointers no longer overlap the next symbol.
+u8 *D_8800687C;
+u8 *D_880068B0;

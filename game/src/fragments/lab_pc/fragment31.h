@@ -12,26 +12,7 @@ typedef struct unk_func_88200320_record {
     u16 halfwords[59];
 } unk_func_88200320_record;
 
-typedef struct BoxEntry58 {
-    u8 unk_00[8];
-    u8 data[0x58];
-} BoxEntry58;
-
-typedef struct Box {
-    u8 unk_00[0xC];
-    s32 changed;
-    BoxEntry58 **entries;
-    u8 unk_14;
-    u8 count;
-} Box;
-
-typedef struct BoxGroup {
-    s32 type;
-    s32 port;
-    u8 unk_08[4];
-    Box **boxes;
-    u8 count;
-} BoxGroup;
+// PORT: BoxEntry58, Box and BoxGroup are in fragment30_globals.h
 
 typedef struct LabPCStorageList {
     u8 count;
@@ -107,7 +88,7 @@ typedef struct {
 } unk_D_88234700;
 
 typedef struct {
-    s32 unk_00; // func_88207F18(1, index) result
+    void *unk_00; // func_88207F18(1, index) result (record pointer; LabPCListFadeMotion.list)
     s8 delta;   // records[index].unk_10 - records[index].unk_12
     u8 index;
 } unk_func_88208FF0;
@@ -542,19 +523,23 @@ typedef struct {
     u8 **unk_64;
 } LabPCListChoiceState;
 
-typedef struct GridData {
-    /* 0x00 */ u8 unk00[0x10];
-    /* 0x10 */ s32 *unk10;
-    /* 0x14 */ u8 unk14;
-    /* 0x15 */ u8 unk15;
-} GridData;
-
-typedef struct Grid {
-    /* 0x00 */ u32 unk0;
+/* The box contents grid (func_8822FA58): 6 x 5 cells over one box's records. Util_Malloc(0x30) on the N64;
+ * PORT: scalars keep their N64 offsets, the five pointer slots moved to the end. */
+typedef struct LabPcBoxGrid {
+    /* 0x00 */ u8 n64_node[4];
     /* 0x04 */ s16 x;
     /* 0x06 */ s16 y;
-    /* 0x08 */ GridData *unk8;
-} Grid;
+    /* 0x08 */ u8 n64_ptrs[0x14]; // box, iconBuffer, images[3]
+    /* 0x1C */ u8 capacity;       // highlighted cell bound (largest box size)
+    /* 0x1D */ u8 pad_1D;
+    /* 0x1E */ Fragment29Envelope blink;
+    /* 0x2A */ u8 pad_2A[2];
+    /* 0x2C */ s32 blinkOn;
+    LabWindowNode *node;
+    Box *box;
+    u8 *iconBuffer;               // capacity * 0xC80 bytes, one icon per record
+    s16 *images[3];               // func_8004C990(0x9A / 0xF1 / 0xF3, 0)
+} LabPcBoxGrid;
 
 typedef struct {
     u8 unk_00[2];
@@ -643,7 +628,7 @@ typedef struct LabPCStatFieldMotion {
 
 /* Function prototypes */
 u8 func_882002F8(u8 *arg0, u8 *arg1);
-u32 func_8820030C(u32 *arg0, u32 *arg1);
+void *func_8820030C(void **arg0, void **arg1);
 void func_88200320(void *arg0, void *arg1);
 u32 func_88200458(u32 *arg0, u32 *arg1);
 s32 func_88200598(s32 arg0, s32 arg1, s32 arg2);
@@ -1017,8 +1002,8 @@ void func_882000AC(u8 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, LabWindowCal
 void func_88200180(u8 arg0);
 void func_882001E8(void);
 void func_88200470(s32 arg0, u8 arg1);
-void func_88201420(s32 arg0, s32 arg1);
-void func_88201608(s32 arg0);
+void func_88201420(void *arg0, s32 arg1);
+void func_88201608(void *arg0);
 void func_88201628(u8 *arg0, u8 *arg1);
 s32 func_88201F0C(void);
 s32 func_88201F7C(void *arg0);
@@ -1319,68 +1304,33 @@ typedef struct unk_D_88234860 {
 } unk_D_88234860;
 extern u8 *D_88234860; // PORT: untyped (was unk_D_88234860 *): the block is allocated and read at N64 offsets
 
-/* Accessed through D_88234740 in fragment lab_pc; fields are the offsets those accesses use. */
-typedef struct unk_D_88234740 {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s8 unk_04;
-    /* 0x05 */ s8 unk_05;
-    /* 0x06 */ s8 unk_06;
-    /* 0x07 */ s8 unk_07;
-    /* 0x08 */ s8 unk_08;
-    /* 0x09 */ s8 unk_09;
-    /* 0x0A */ char unk_0A[0x2];
-    /* 0x0C */ s8 unk_0C;
-    /* 0x0D */ s8 unk_0D;
-    /* 0x0E */ s8 unk_0E;
-    /* 0x0F */ s8 unk_0F;
-    /* 0x10 */ s8 unk_10;
-    /* 0x11 */ s8 unk_11;
-    /* 0x12 */ s8 unk_12;
-    /* 0x13 */ s8 unk_13;
-    /* 0x14 */ s8 unk_14;
-    /* 0x15 */ s8 unk_15;
-    /* 0x16 */ s8 unk_16;
-    /* 0x17 */ char unk_17[0x3];
-    /* 0x1A */ s8 unk_1A;
-    /* 0x1B */ s8 unk_1B;
-    /* 0x1C */ s8 unk_1C;
-    /* 0x1D */ s8 unk_1D;
-    /* 0x1E */ s8 unk_1E;
-    /* 0x1F */ char unk_1F[0x5];
-    /* 0x24 */ s32 unk_24;
-    /* 0x28 */ s32 unk_28;
-    /* 0x2C */ s32 unk_2C;
-    /* 0x30 */ s32 unk_30;
-    /* 0x34 */ s32 unk_34;
-    /* 0x38 */ char unk_38[0x8];
-    /* 0x40 */ s32 unk_40;
-    /* 0x44 */ s32 unk_44;
-    /* 0x48 */ s32 unk_48;
-    /* 0x4C */ s32 unk_4C;
-    /* 0x50 */ s32 unk_50;
-    /* 0x54 */ s32 unk_54;
-    /* 0x58 */ s32 unk_58;
-    /* 0x5C */ char unk_5C[0x1C];
-    /* 0x78 */ s32 unk_78;
-    /* 0x7C */ s32 unk_7C;
-    /* 0x80 */ s32 unk_80;
-    /* 0x84 */ s32 unk_84;
-    /* 0x88 */ s32 unk_88;
-    /* 0x8C */ char unk_8C[0x8];
-    /* 0x94 */ s8 unk_94;
-    /* 0x95 */ s8 unk_95;
-    /* 0x96 */ s8 unk_96;
-    /* 0x97 */ char unk_97[0x1];
-    /* 0x98 */ s16 unk_98;
-    /* 0x9A */ char unk_9A[0x2];
-    /* 0x9C */ s32 unk_9C;
-    /* 0xA0 */ s32 unk_A0;
-    /* 0xA4 */ s32 unk_A4;
-    /* 0xA8 */ s32 unk_A8;
-    /* 0xAC */ char unk_AC[0x80];
+/* A Pokémon list of the Lab PC storage screens (0x34 bytes on the N64): the entries array func_8821DAC0 allocates and
+ * the scroll record func_88001C6C sets up at +8.
+ * PORT: the N64 word at +4 is not used; the host pointer takes 0..7 so the scroll record keeps its N64 offset. */
+typedef struct StorageListView {
+    /* 0x00 */ u8 *entries;
+    /* 0x08 */ StorageListScrollRecord scroll;
+} StorageListView;
+
+/* The Lab PC Pokémon storage screen (fragment31_189760.c, 0x130 bytes on the N64), allocated from its mem pool.
+ * PORT: host layout; the decomp kept the label strings and images in 4-byte words. */
+typedef struct LabPcStorageUi {
+    /* 0x000 */ void *active;            // nonzero while the screen takes input (func_88216EFC)
+    /* 0x004 */ s8 row;
+    /* 0x005 */ u8 widths[4][7];         // column widths of each of the four list layouts
+    /* 0x024 */ u8 *labels[4][7];        // column headings (func_8004C874 strings)
+    /* 0x094 */ u8 digitWidths[3];       // widths of "9", "99", "999"
+    /* 0x098 */ s16 unk_98;
+    /* 0x09C */ u8 *frame;               // image 0xBF/1
+    /* 0x0A0 */ s16 *imageA0;            // images (0xC0/0, 0xBF/0, 0xF3/0): [0] width, [1] height
+    /* 0x0A4 */ s16 *imageA4;
+    /* 0x0A8 */ s16 *imageA8;
+    /* 0x0AC */ Fragment29Envelope blinkAC;
+    /* 0x0B8 */ Fragment29Envelope blinkB8;
+    /* 0x0C4 */ StorageListView lists[2];
     /* 0x12C */ u8 unk_12C;
-} unk_D_88234740;
-extern unk_D_88234740 *D_88234740;
+} LabPcStorageUi;
+extern LabPcStorageUi *D_88234740;
 
 /* Accessed through D_88234820 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
 typedef struct unk_D_88234820 {
@@ -1573,7 +1523,10 @@ extern u8 *D_88234620;
 extern s8 D_88234746;
 /* Two name tables filled by func_88204080 (mem_pool_alloc results): D_88234670[0] holds
    9-byte and [1] 18-byte names, indexed one-based via the unk_00[8] byte. */
-extern s8 **D_88234670[];
+// PORT: D_8823466C is the slot before D_88234670, and the box-name lookups index it by group (1 or 2), so
+// D_8823466C[g] == D_88234670[g - 1]. C-owned as one array so the host keeps that adjacency.
+extern s8 **D_8823466C[5];
+#define D_88234670 (&D_8823466C[1])
 /* Count stored from the s16 at D_88234930 + 4; read as unsigned in the column-count
    arithmetic (zero-extended), stored as a byte in fragment31_19F570.c. */
 extern u8 D_88234934;
