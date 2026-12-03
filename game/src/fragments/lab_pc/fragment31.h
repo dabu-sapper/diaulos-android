@@ -434,8 +434,11 @@ typedef struct { u8 b[0x4C]; } T4C;
 
 // PORT: Cleanup_88228DA8 is LabPcConfirmDialog.
 
-/* The cartridge load dialog (fragment31_19C390.c, func_882295E4; Util_Malloc(0x1B8) on the N64): a kind-2 window
- * whose heading is a "<COL1,LOAD,...>" string that pulses. PORT: host layout (N64 offsets noted). */
+/* The Lab PC save-and-quit dialog (fragment31_19C390.c, func_882295E4; Util_Malloc(0x1B8) on the N64): a kind-2
+ * window titled "Quit?" (0x27/1, read from the port's message table) with choices "Save and quit", "Quit without
+ * saving", "Cancel" (0x27/4..6); "Save and quit" retitles it "Saving..." (0x27/3) while the Game Pak is written. The
+ * "<COL1,LOAD,...>" string is a colour-pulse text code for the title, not a cartridge load. PORT: host layout (N64
+ * offsets noted). */
 typedef struct unk_D_882348B0 {
     /* 0x000 */ LabWindowNode *window;
     /* 0x004 */ LabHeadedText body;
@@ -1172,6 +1175,7 @@ extern unk_D_882346F8 *D_882346F8;
  * is the sort menu, the others filter or search). Items with a greyed variant are formatted into bufs. N64: 0x134
  * bytes (menu at 4, items at 0x38, flags at 0x58, bufs at 0x60, enabled at 0x120, mode/sub at 0x12C). PORT: host
  * layout. */
+// Seen on screen (lab_red_menus route, hdr_menu): on the POKeMON column it lists "List A to Z" .. "Cancel selections".
 typedef struct LabPcColumnMenu {
     /* 0x000 */ LabWindowNode *window;
     /* 0x004 */ LabPCTextList menu;       // kind-0 window content
@@ -1389,7 +1393,10 @@ typedef struct unk_D_88234840 {
 extern unk_D_88234840 *D_88234840;
 
 /* A two- or three-choice confirmation: func_88228BCC (fragment31_19BCA0.c, D_88234890, 0x64 bytes on the N64,
- * result at 0x5C) and func_88228F30 (fragment31_19C000.c, D_882348A0, 0x68 bytes, result at 0x60). PORT: host layout. */
+ * result at 0x5C) and func_88228F30 (fragment31_19C000.c, D_882348A0, 0x68 bytes, result at 0x60). Text from the port's
+ * message table: D_88234890 is "Quit?" (0x27/0) with "Yes"/"No" (0x27/7, 8); D_882348A0 is headed 0x27/2 ("You have no
+ * POKeMON suitable for battle in your party.") with 0x27/4..6 ("Save and quit", "Quit without saving", "Cancel").
+ * PORT: host layout. */
 typedef struct LabPcConfirmDialog {
     /* 0x00 */ LabWindowNode *window;
     /* 0x04 */ LabHeadedText body;        // kind-2 window content
@@ -1405,13 +1412,13 @@ void func_88228BCC(s16 x, s16 y, LabWindowCallback onConfirm);
  * moved to" item. Choices
  * 0-2 set D_8823476C and call func_8821B980(0x200, 1); choice 3 calls func_8821B980(0x200, 0). The choice already in
  * effect is greyed out: choice i < 3 when func_8821B924(i), choice 3 when none of those is. N64: body at 4, labels at 0x54, flags at 0x64 (0x68 bytes). PORT: host layout. */
-typedef struct LabPcMovableGroupMenu {
+typedef struct LabPcGroupKindMenu {
     /* 0x00 */ LabWindowNode *window;
     /* 0x04 */ LabHeadedText body;        // kind-2 window content
     /* 0x54 */ u8 *labels[4];
     /* 0x64 */ u8 disabled[4];            // the mask flags handed to func_88002AA8: a set flag greys that row out
-} LabPcMovableGroupMenu;
-extern LabPcMovableGroupMenu *D_882348C0;
+} LabPcGroupKindMenu;
+extern LabPcGroupKindMenu *D_882348C0;
 
 /* Accessed through D_882348A0 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
 typedef struct unk_D_882348A0 {

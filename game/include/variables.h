@@ -978,7 +978,7 @@ extern void* D_8220DED8[];
 extern s32 D_8220DEE0[][2];
 extern f32 D_8220DEF0;
 extern u8 D_8220DEF8[];
-extern Gfx D_8220E010;
+extern Gfx D_8220E010[]; // PORT: C-owned in fragment17_port_globals.c
 extern f32 D_8220E048;
 extern f32 D_8220E04C;
 extern f32 D_8220E050;
@@ -4062,7 +4062,7 @@ extern u8 D_8800EF30[];
 extern s16 D_8800EF32;
 extern u8 *D_8800EF3C; // PORT: a texture record (func_8004C990); C-owned in fragment29_port_globals.c
 extern u8 D_88100000[];
-extern Gfx D_88104D88;
+extern Gfx D_88104D88[]; // PORT: C-owned in fragment30_port_globals.c
 extern u16 D_88104DF0[];
 extern u8 D_88104E50;
 extern u8 D_88104E51;

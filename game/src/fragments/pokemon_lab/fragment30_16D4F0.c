@@ -471,7 +471,7 @@ void func_881015A8(u8 *texture, s32 clipX, s32 clipY, s32 clipWidth, s32 clipHei
     s32 tileX;
     s32 tileY;
 
-    gSPDisplayList(D_800D0510++, &D_88104D88);
+    gSPDisplayList(D_800D0510++, D_88104D88);
     for (tileY = 0; tileY != 0x1E0; tileY += 0x20) {
         tileX = 0;
 draw_tile:
