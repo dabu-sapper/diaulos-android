@@ -163,6 +163,7 @@ typedef struct {
     s16 w;
     s16 h;
 } unk_D_88523148;
+extern unk_D_88523148 D_88523148;
 
 /* Function prototypes */
 void func_88500020(void);

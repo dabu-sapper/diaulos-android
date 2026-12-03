@@ -346,7 +346,7 @@ void func_88509290(void) {
         if (i == limit) break;
     } while (1);
     if (changed != 0) {
-        u8 *q = &D_88523148;
+        u8 *q = (u8 *)&D_88523148;
         Gfx_SetScissorRect(&D_800D0510, *(s16 *)(q + 0), *(s16 *)(q + 2), *(s16 *)(q + 4), *(s16 *)(q + 6));
     }
 }
@@ -585,8 +585,7 @@ void func_88509A38(void) {
             }
         }
     }
-    Gfx_SetScissorRect(&D_800D0510, *(s16 *)(&D_88523148 + 0), *(s16 *)(&D_88523148 + 2), *(s16 *)(&D_88523148 + 4),
-                  *(s16 *)(&D_88523148 + 6));
+    Gfx_SetScissorRect(&D_800D0510, D_88523148.x, D_88523148.y, D_88523148.w, D_88523148.h);
 }
 
 // The open evolution view: the species index, its party data and the view handle.
@@ -648,10 +647,10 @@ void func_88509F68(s16 arg0) {
 }
 
 void func_8850A0A0(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
-    (*(s16 *)((u8 *)(&D_88523148) + (0))) = arg0;
-    (*(s16 *)((u8 *)(&D_88523148) + (2))) = arg1;
-    (*(s16 *)((u8 *)(&D_88523148) + (4))) = arg2;
-    (*(s16 *)((u8 *)(&D_88523148) + (6))) = arg3;
+    D_88523148.x = arg0;
+    D_88523148.y = arg1;
+    D_88523148.w = arg2;
+    D_88523148.h = arg3;
 }
 
 // Close to Pokemon Stadium's TradeCable_SetSequenceState: states below 18 are stored in

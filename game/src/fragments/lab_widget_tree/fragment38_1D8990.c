@@ -12,20 +12,19 @@
 
 
 extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
+// PORT: arg0 is a LabPCTextList (func_88002AA8 fills it); typed, since the N64 offsets read the
+// first string as an s32 and truncated its pointer.
 void func_889033A0(void *arg0) {
+    LabPCTextList *list = arg0;
+
     func_800498C4();
-    func_800496A4((*(s32 *)((u8 *)(arg0) + (0x10))), (*(s16 *)((u8 *)(arg0) + (0x14))));
+    func_800496A4(list->font, list->spacing_x);
     func_8004989C(0x1A);
-    func_80049064((*(s16 *)((u8 *)(arg0) + (0))), (*(s16 *)((u8 *)(arg0) + (2))), (*(s32 *)((u8 *)(arg0) + (4))), *(*(s32 **)((u8 *)(arg0) + (8))));
+    func_80049064(list->x, list->y, list->align, (const char *)list->strings[0]);
     func_800499EC();
 }
 
-typedef struct LabPCChoiceDialog {
-    u8 *window;
-    LabPCTextList layout;
-    u8 *strings[2];
-    s32 result;
-} LabPCChoiceDialog;
+// PORT: LabPCChoiceDialog is in fragment38.h
 extern void func_88002820(s16,s16,s8,u8 **,u16,s16,LabPCTextMask *);
 // PORT: func_8004C874 is declared in port_types.h
 // PORT: func_88002AA8 is declared in fragment30_globals.h
@@ -57,12 +56,14 @@ void LabPC_InitTwoChoiceDialog(LabPCChoiceDialog *dialog) {
 }
 
 void func_889035A0(void *arg0, u8 *arg1, s16 arg2, s16 arg3) {
-    (*(s16 *)((u8 *)(arg0) + (4))) = arg2;
-    (*(s16 *)((u8 *)(arg0) + (6))) = arg3;
-    (*(u8 **)((u8 *)(arg0) + (8))) = arg1;
-    (*(s16 *)((u8 *)(arg0) + (0xC))) = 0;
-    (*(s8 *)((u8 *)(arg0) + (0xE))) = func_88902B70(arg1);
-    (*(s32 *)((u8 *)(arg0) + (0x10))) = 0;
+    LabPCControllerMovePane *pane = arg0; // PORT: typed (was N64 byte offsets)
+
+    pane->x = arg2;
+    pane->y = arg3;
+    pane->pokemon = arg1;
+    pane->selected = 0;
+    pane->count = func_88902B70(arg1);
+    pane->state = 0;
 }
 
 extern Gfx *D_800D0510;
@@ -145,7 +146,7 @@ void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane) {
 void func_88903B00(void) {
     s32 *temp_v0;
 
-    temp_v0 = (*(s32 **)((u8 *)(D_889041B0) + (0x240)));
+    temp_v0 = ((LabPCMessageDialog *)D_889041B0)->cancel;
     if (temp_v0 == NULL) {
         D_880068B8 = 0;
         return;
@@ -180,8 +181,8 @@ void func_88903BB4(void) {
     s32 *temp_v0;
 
     if ((D_80087200->buttonsPressed) & 0xC000) {
-        func_88004990(*(*(u8 **)((u8 *)(D_889041B0) + (0))), 0);
-        temp_v0 = (*(s32 **)((u8 *)(D_889041B0) + (0x240)));
+        func_88004990(*((LabPCMessageDialog *)D_889041B0)->window, 0);
+        temp_v0 = ((LabPCMessageDialog *)D_889041B0)->cancel;
         if (temp_v0 != NULL) {
             *temp_v0 = 1;
             return;
@@ -191,7 +192,7 @@ void func_88903BB4(void) {
 }
 
 void func_88903C28(void) {
-    func_889033A0(D_889041B0 + 4);
+    func_889033A0(&((LabPCMessageDialog *)D_889041B0)->layout);
 }
 
 void LabPC_OpenMessageDialog(s8 *title,s16 x,s16 y,s32 style,u8 red,u8 green,u8 blue,u8 delay,u8 kind,s32 *done,s32 *cancel,s32 *extra,void (*callback)(void)) {
@@ -202,7 +203,7 @@ void LabPC_OpenMessageDialog(s8 *title,s16 x,s16 y,s32 style,u8 red,u8 green,u8 
     HAL_Strcpy(((LabPCMessageDialog *)D_889041B0)->title,title);
     ((LabPCMessageDialog *)D_889041B0)->text = (u8 *)((LabPCMessageDialog *)D_889041B0)->title;
     func_88002AA8((u8 *)&((LabPCMessageDialog *)D_889041B0)->layout,0,&((LabPCMessageDialog *)D_889041B0)->text,1,8,1,6,15,18,13,16,0,0,D_88006020);
-    ((LabPCMessageDialog *)D_889041B0)->window = D_8800ED50 + func_88004804(&((LabPCMessageDialog *)D_889041B0)->layout,0,x,y,style,1,red,green,blue,(s32 *)func_88903BB4,(s32 *)func_88903C28,extra,(s32 *)LabPC_CloseMessageDialog,delay,kind) * 76;
+    ((LabPCMessageDialog *)D_889041B0)->window = (u8 *)&D_8800ED50[func_88004804(&((LabPCMessageDialog *)D_889041B0)->layout,0,x,y,style,1,red,green,blue,(s32 *)func_88903BB4,(s32 *)func_88903C28,extra,(s32 *)LabPC_CloseMessageDialog,delay,kind)]; // PORT: was D_8800ED50 + slot * 76 (N64 byte stride)
     ((LabPCMessageDialog *)D_889041B0)->callback = callback;
     if (done != NULL) {
         *done = 0;

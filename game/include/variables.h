@@ -4262,7 +4262,7 @@ extern s16 D_88523048;
 // PORT: D_8852304C is GfxImage * (fragments/trade_machine/fragment34.h)
 extern u8 D_88523050[];
 extern u8 D_88523100[];
-extern u8 D_88523148;
+// PORT: D_88523148 is unk_D_88523148 in trade_machine/fragment34.h
 extern u8 D_88600000[];
 extern s8* D_88601500[4];
 extern u8 D_88601510[];

@@ -103,7 +103,7 @@ s32 func_88902CF0(void *arg0, u8 *arg1, s8 arg2) {
     return 0;
 }
 
-s32 func_88902E4C(u32 *cursor, u8 *pokemon, s8 slot) {
+s32 func_88902E4C(u8 **cursor, u8 *pokemon, s8 slot) {
     *cursor = func_80064800(pokemon[0]);
     return func_88902CF0(cursor, pokemon, slot);
 }
