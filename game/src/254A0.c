@@ -24,7 +24,9 @@ void func_800248EC(void *arg0) {
     *((u8 *)arg0 + 1) = 1;
 }
 
-extern u8 D_80090A58[27];    // cue ids that keep their variant when arg3 is 1 or 2
+// cue ids that keep their variant when arg3 is 1 or 2 (27). PORT: no size, so the compiler assumes no 16-byte
+// alignment (a lifted alias, D_80090094 + 0x9C4, is not aligned)
+extern u8 D_80090A58[];
 extern u8 D_800D17C0[2][0xA0]; // the two cached cue banks (slots handed out by Audio_GetOrCacheResourceId)
 extern u32 D_800D1908[2];      // the ROM table entry of the bank being loaded: offset, size
 extern u8 D_80091B04;
