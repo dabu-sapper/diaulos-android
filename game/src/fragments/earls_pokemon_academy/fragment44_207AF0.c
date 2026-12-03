@@ -755,7 +755,7 @@ s16 func_8AF1AE30(void) {
 }
 
 /* mkdraft:func_8AF1B23C begin */
-extern void func_800495BC(s32, s32, s32 *);
+// PORT: func_800495BC is declared in 47580.h
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800498C4(void);

@@ -394,8 +394,8 @@ void func_8AF14648(void) {
     func_8004C8C0(0x37U);
     func_8004C8C0(0x38U);
     func_8004C8C0(0x143U);
-    func_800476A0(&D_8AF31E10, 3);
-    func_800476FC(&D_8AF31E10, 3);
+    func_800476A0(D_8AF31E10, 3);
+    func_800476FC(D_8AF31E10, 3);
     func_80047738(0, func_8004C990(0x37, 0), 0, 0);
     if (func_8AF00020() != 0) {
         func_80047738(1, func_8004C990(0x37, 1), 0, 0);

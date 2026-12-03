@@ -3,6 +3,7 @@
 
 #include "global.h"
 #include "4EE50.h" // PORT: UiNode
+#include "47580.h" // PORT: struct FontItemGroup
 #include "fragments/academy_shared_library/fragment43.h" // PORT: the Academy library, declared once
 
 
@@ -549,4 +550,5 @@ extern void *D_8AB11D08; // PORT: void * (was u32): holds func_8004D690's image
    + arg0 * 0x94 through a (u8 *) cast. */
 extern s32 D_8AB12CBC;
 
+extern struct FontItemGroup D_8AB16478[9]; // PORT: font queues (0x10 bytes each on the N64, 0x20 on the host; was u8[])
 #endif // _FRAGMENT45_H_

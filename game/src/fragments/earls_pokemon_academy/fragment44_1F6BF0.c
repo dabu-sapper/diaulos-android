@@ -49,7 +49,7 @@ s32 func_8AF08A1C(s32 mode, UiNode *record) {
         func_8AC015B0(x, y, (D_8AF266E8), D_8AF265A4, D_8AF2C9E2);
         break;
     }
-    D_8AF26908 = -1;
+    D_8AF266E8[17].state = -1; // PORT: was D_8AF26908, the last entry's state
     return 0;
 }
 /* mkdraft:func_8AF08A1C end */

@@ -27,6 +27,7 @@ typedef struct unk_func_8AF0007C {
 #include "4EE50.h" // PORT: UiNode
 #include "44300.h" // PORT: PokeIconList44300
 #include "43700.h" // PORT: ModelPreviewState
+#include "47580.h" // PORT: struct FontItemGroup
 #include "fragments/academy_shared_library/fragment43.h" // PORT: the Academy library, declared once
 
 // One loaded UI page (a layout from resource archive 6 built into a node tree): ten slots at D_8AF2BE98.
@@ -1230,7 +1231,7 @@ extern UiNode *D_8AF3A638;
 extern UiNode *D_8AF3A6E0;
 
 extern F43TextEntry D_8AF265A8[]; // PORT: was a raw byte array; used as F43TextEntry
-extern F43TextEntry D_8AF266E8[]; // PORT: was a raw byte array; used as F43TextEntry
+extern F43TextEntry D_8AF266E8[18]; // PORT: 18 entries; splat split the last one off as D_8AF26908 (its state)
 extern F43_49A8State D_8AF2C9E8[]; // PORT: was a raw byte array; used as F43_49A8State
 extern F43_49A8State D_8AF2CA60[]; // PORT: was a raw byte array; used as F43_49A8State
 extern F43TextEntry D_8AF26A58[]; // PORT: was a raw byte array; used as F43TextEntry
@@ -1261,4 +1262,7 @@ extern Gfx D_8AF26418[]; // PORT: the display list that ends textured text (was 
 // animations. Declared u8[] they were lifted as one raw byte block (s16 read in N64 byte order).
 extern s16 D_8AF264A0[26], D_8AF264D4[18], D_8AF264F8[18];
 extern unk_func_800505AC_entry D_8AF26478[8], D_8AF2651C[8];
+// PORT: the screens' font queues (func_800476A0 groups, 0x10 bytes each on the N64, 0x20 on the host). Declared
+// u8 they were sized for the N64 and the host records ran into the next globals.
+extern struct FontItemGroup D_8AF2FF18[2], D_8AF31E10[3], D_8AF37080[7], D_8AF35030[2], D_8AF3A050[3], D_8AF3A3A0[2];
 #endif // _FRAGMENT44_H_

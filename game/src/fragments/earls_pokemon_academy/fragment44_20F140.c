@@ -17,7 +17,7 @@ void func_8004B314(s32, s32, s32, s32);
 // PORT: func_8004E308 is declared in 4EE50.h
 // PORT: func_8004C54C is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h
-extern s16 D_8AF39A00[], D_8AF39C00[]; // item lists (0x200 bytes each)
+extern s16 D_8AF39A00[0x100], D_8AF39C00[0x100]; // item lists (0x200 bytes each). PORT: sized: unsized the lifter stretched the first over the bss up to 0x8AF3A6F8, making the later globals aliases at N64 offsets
 // PORT: declared in fragment44.h with host types
 // PORT: declared in fragment44.h with host types
 

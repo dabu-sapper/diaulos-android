@@ -277,8 +277,8 @@ void func_8AF181F4(void) {
     func_8004C4B0(7);
     func_8004C8C0(0x37U);
     func_8004C8C0(0x143U);
-    func_800476A0(&D_8AF35030, 2);
-    func_800476FC(&D_8AF35030, 2);
+    func_800476A0(D_8AF35030, 2);
+    func_800476FC(D_8AF35030, 2);
     func_80047738(0, func_8004C990(0x37, 0), 0, 0);
     if (func_8AF00020() != 0) {
         func_80047738(1, func_8004C990(0x37, 1), 0, 0);

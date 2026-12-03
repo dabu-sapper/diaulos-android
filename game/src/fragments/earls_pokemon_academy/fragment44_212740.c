@@ -290,7 +290,7 @@ void func_8AF24AE0(void) {
     (UI_TEXT(D_8AF3A3C0)->entry) = (s16)v;
 }
 
-extern u8 D_8AF3A3A0[];
+
 
 extern struct Panel44 D_8AF3A470, D_8AF3A4E8, D_8AF3A560;
 
