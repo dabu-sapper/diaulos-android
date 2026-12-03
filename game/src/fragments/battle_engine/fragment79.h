@@ -4,6 +4,102 @@
 #include "global.h"
 #include "color_adjustment.h"
 
+struct SceneLoadContext;
+
+// The battle scene's Pokémon (D_84191200[2], D_84191208 = 1P's, D_8419120C = 2P's; main_pool_alloc(0x7F8) each on
+// the N64): Stadium 2's version of Stadium 1's ActivePokemon (Stadion battle_engine.h), whose names it takes for the
+// shared parts. Stadium 2's battle state lives in the GB-style engine (D_84195208 / D_841951F8 / D_84195200), so
+// there is no ActivePokemonState, thumbnail or caption here. Offsets in comments are N64 ones
+// (tools/n64_layout.py ActivePokemon game/src/fragments/battle_engine/fragment79.h).
+typedef struct PokemonAfterimage {
+    /* 0x000 */ S1_unk_D_86002F58_004_000 displayObject;
+    /* 0x168 */ char unk168[0x1];
+    /* 0x169 */ u8 minimized;
+    /* 0x16A */ s16 unk_16A;
+    /* 0x16C */ s16 unk_16C;
+    /* 0x16E */ char unk16E[0x2];
+} PokemonAfterimage; // N64 size = 0x170
+
+struct ActivePokemon;
+typedef void (*ActivePokemonCallback)(struct ActivePokemon *);
+// D_84183D54: 36 sets of the 7 per-frame steps an ActivePokemon runs (func_841125F4 copies one into callbacks)
+typedef struct ActivePokemonCallbackSet {
+    /* 0x00 */ ActivePokemonCallback steps[7];
+} ActivePokemonCallbackSet; // N64 size = 0x1C
+
+typedef struct ActivePokemon {
+    /* 0x000 */ S1_unk_D_86002F58_004_000 displayObject;
+    /* 0x168 */ char unk168[0x16C];
+    /* 0x2D4 */ u8 *animationRecords;
+    /* 0x2D8 */ PokemonAfterimage afterimages[2];
+    /* 0x5B8 */ char unk5B8[0x4];
+    /* 0x5BC */ Func80041FA0State unk_5BC;
+    /* 0x5C0 */ struct SceneLoadContext *unk_5C0;
+    /* 0x5C4 */ char unk5C4[0x4];
+    /* 0x5C8 */ ActivePokemonCallback callbacks[7];
+    /* 0x5E4 */ Vec3f unk_5E4;
+    /* 0x5F0 */ Vec3f unk_5F0;
+    /* 0x5FC */ s16 unk_5FC;
+    /* 0x5FE */ s16 unk_5FE;
+    /* 0x600 */ s16 unk_600;
+    /* 0x602 */ s16 unk_602;
+    /* 0x604 */ s16 unk_604;
+    /* 0x606 */ s16 unk_606;
+    /* 0x608 */ f32 unk_608;
+    /* 0x60C */ f32 unk_60C;
+    /* 0x610 */ f32 unk_610;
+    /* 0x614 */ char unk614[0x2];
+    /* 0x616 */ s8 unk_616;
+    /* 0x617 */ s8 unk_617;
+    /* 0x618 */ u8 unk_618; // the move being shown
+    /* 0x619 */ s8 unk_619;
+    /* 0x61A */ u8 unk_61A;
+    /* 0x61B */ u8 unk_61B;
+    /* 0x61C */ u8 unk_61C;
+    /* 0x61D */ u8 unk_61D;
+    /* 0x61E */ char unk61E[0x1];
+    /* 0x61F */ u8 unk_61F;
+    /* 0x620 */ u8 unk_620;
+    /* 0x621 */ char unk621[0x2];
+    /* 0x623 */ s8 unk_623;
+    /* 0x624 */ s8 unk_624;
+    /* 0x625 */ char unk625[0x3];
+    /* 0x628 */ s16 unk_628;
+    /* 0x62A */ s16 unk_62A;
+    /* 0x62C */ s16 unk_62C;
+    /* 0x62E */ char unk62E[0x6];
+    /* 0x634 */ f32 unk_634;
+    /* 0x638 */ f32 unk_638;
+    /* 0x63C */ f32 unk_63C;
+    /* 0x640 */ f32 unk_640;
+    /* 0x644 */ f32 unk_644;
+    /* 0x648 */ f32 unk_648;
+    /* 0x64C */ f32 unk_64C;
+    /* 0x650 */ f32 unk_650;
+    /* 0x654 */ f32 unk_654;
+    /* 0x658 */ s16 unk_658;
+    /* 0x65A */ char unk65A[0x2];
+    /* 0x65C */ u16 unk_65C;
+    /* 0x65E */ char unk65E[0x3];
+    /* 0x661 */ u8 unk_661;
+    /* 0x662 */ char unk662[0x2];
+    /* 0x664 */ u8 *unk_664; // func_84113004
+    /* 0x668 */ u8 *unk_668; // func_8411300C
+    /* 0x66C */ u8 *unk_66C;
+    /* 0x670 */ u8 *teamRoster;
+    /* 0x674 */ u8 *unk_674;
+    /* 0x678 */ u8 *unk_678; // func_84112FFC
+    /* 0x67C */ u8 *unk_67C;
+    /* 0x680 */ S1_unk_D_86002F58_004_000 pokeBall;
+    /* 0x7E8 */ s16 unk_7E8;
+    /* 0x7EA */ s16 unk_7EA;
+    /* 0x7EC */ u16 unk_7EC;
+    /* 0x7EE */ char unk7EE[0x6];
+    /* 0x7F4 */ u16 unk_7F4;
+    /* 0x7F6 */ s8 unk_7F6;
+    /* 0x7F7 */ char unk7F7[0x1];
+} ActivePokemon; // N64 size = 0x7F8
+
 typedef struct Func8410056CParticleS8 {
     u8 pad[0x98];
     s8 active;

@@ -16,7 +16,10 @@ if '--find' in sys.argv:
 name = args[0]
 src = args[1] if len(args) > 1 else str(root / 'game/include/229E0.h')
 flags = ['-target', 'mips-unknown-linux-gnu', '-x', 'c', '-std=gnu11', '-D_LANGUAGE_C', '-DF3DEX_GBI_2', '-DVERSION_US=1',
-         '-DNON_MATCHING', '-DPORT_N64_LAYOUT=1']
+         '-DNON_MATCHING', '-DPORT_N64_LAYOUT=1', '-ffreestanding']
+# the pip libclang has no builtin headers of its own: use the system clang's, or the host libc's stdint.h is found
+import glob
+flags += ['-isystem' + d for d in sorted(glob.glob('/usr/lib/llvm-*/lib/clang/*/include'))[-1:]]
 for d in ['game/include', 'game/src', 'src/port/sdk', 'src/port/sdk/PR', 'src/port', 'libultraship/include',
           'libultraship/include/libultraship', 'game/lib/ultralib/include', 'game']:
     flags.append('-I' + str(root / d))
