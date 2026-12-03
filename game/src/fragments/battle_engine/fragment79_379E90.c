@@ -148,8 +148,6 @@ void func_8411F694(s32, u8 *, u8 *);
 // PORT: main_pool_get_available is declared in main_pool.h
 extern s32 D_84190518;
 extern s32 D_841910DC;
-extern s32 D_84191208;
-extern s32 D_8419120C;
 extern s32 D_84193DD0;
 
 
@@ -193,12 +191,12 @@ void func_8410AA18(void *arg0, s32 arg1, s32 arg2) {
     func_84111868(0, D_84190428, D_841910E0);
     func_8411F694(0, D_84190230, D_84190320);
     func_8410580C(0, D_84190428, 0);
-    *(s32 *)(D_84191208 + 0x5C0) = PokeIcon_AllocLoadContext(5);
-    *(s32 *)(D_8419120C + 0x5C0) = PokeIcon_AllocLoadContext(5);
+    D_84191208->unk_5C0 = PokeIcon_AllocLoadContext(5);
+    D_8419120C->unk_5C0 = PokeIcon_AllocLoadContext(5);
     D_8419051C = PokeIcon_AllocLoadContext(2);
     D_84190518 = PokeIcon_AllocSpecialModelContext(0xFC);
-    *(s32 *)(D_84191208 + 0x5BC) = 0;
-    func_80041FA0(D_84190518, 0xFC, *(Func80041FA0State *)(D_84191208 + 0x5BC));
+    D_84191208->unk_5BC.word = 0;
+    func_80041FA0(D_84190518, 0xFC, *(Func80041FA0State *)&D_84191208->unk_5BC.bytes);
     func_800428F8(D_84190518);
     D_841910DC = BinArchive_Open(func_800356CC(0), 0, 1, 1);
     D_84193DD0 = arg2;

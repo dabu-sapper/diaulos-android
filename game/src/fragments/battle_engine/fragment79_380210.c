@@ -3,7 +3,7 @@
 #include "fragment79.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-s32 func_8411E1F8(s32);
+s32 func_8411E1F8(ActivePokemon *);
 
 
 extern u8 *D_841911E0;
@@ -11,13 +11,13 @@ extern u8 *D_841911E8;
 extern u8 D_8418393C;
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern void func_841203B4(u8 *, f32, f32);
-extern void func_84120BB4(u8 *, s32);
+extern void func_84120BB4(u8 *, ActivePokemon *);
 extern void func_8410DFC4(u8 *, void *);
 extern u8 *D_84193DD0;
 extern s32 D_841911EC;
 extern s32 D_84184148;
-extern void func_8410C934(u8 *arg0, s32 arg1, s16 arg2);
-extern void BattleAnim_UpdateCameraWave(u8 *, s32);
+extern void func_8410C934(u8 *arg0, ActivePokemon *arg1, s16 arg2);
+extern void BattleAnim_UpdateCameraWave(u8 *, ActivePokemon *);
 
 extern void func_8410DFC4(u8 *, void *);
 extern s32 func_8411DC80(u16, s32 *, s32);
@@ -25,7 +25,7 @@ void BattleAnim_ModelDispatch_093(u8 *arg0, void *arg1) {
     extern u8 *D_841911E8;
     extern s32 func_8411DC80(u16, s32 *, s32);
     extern void func_8410DFC4(u8 *, void *);
-    extern void func_8410E688(u8 *, void *);
+    extern void func_8410E688(u8 *, ActivePokemon *);
     extern u8 D_8418393C;
 
     D_841911E8 = func_8410B330(arg0);
@@ -37,9 +37,9 @@ void BattleAnim_ModelDispatch_093(u8 *arg0, void *arg1) {
     }
 }
 
-extern void func_8411EF20(u8 *);
-extern void func_8410C934(u8 *arg0, s32 arg1, s16 arg2);
-extern void func_8411EF08(u8 *arg0);
+extern void func_8411EF20(ActivePokemon *);
+extern void func_8410C934(u8 *arg0, ActivePokemon *arg1, s16 arg2);
+extern void func_8411EF08(ActivePokemon *arg0);
 extern s32 D_84184148;
 extern u8 * D_841911E0;
 extern u8 * D_841911E8;
@@ -51,14 +51,14 @@ void BattleAnim_ModelDispatch_113(u8 *arg0, u8 *arg1) {
  *(s32 *)(D_841911E8+D_841911EC*8+8)=D_84184148;
 }
 
-extern void func_8410C934(u8 *arg0, s32 arg1, s16 arg2);
-extern void func_8411EF08(u8 *arg0);
-extern void func_8411EF20(u8 *arg0);
+extern void func_8410C934(u8 *arg0, ActivePokemon *arg1, s16 arg2);
+extern void func_8411EF08(ActivePokemon *arg0);
+extern void func_8411EF20(ActivePokemon *arg0);
 extern s32 D_84184148;
 extern u8 * D_841911E0;
 extern u8 * D_841911E8;
 extern s32 D_841911EC;
-void BattleAnim_ModelDispatch_141(u8 *arg0, s32 arg1) {
+void BattleAnim_ModelDispatch_141(u8 *arg0, ActivePokemon *arg1) {
     D_841911E8 = func_8410B330(arg0);
     if (D_841911E8 == D_841911E0) {
         func_8411EF08((u8 *)arg1);
@@ -73,7 +73,7 @@ extern f32 D_80088E50[];
 extern f32 D_80087E50[];
 extern u8 *D_841911E4;
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
-void BattleAnim_UpdateCameraWave(u8 *arg0, s32 arg1) {
+void BattleAnim_UpdateCameraWave(u8 *arg0, ActivePokemon *arg1) {
     f32 vertical;
     f32 distance;
     f32 offset;
@@ -95,7 +95,6 @@ void BattleAnim_UpdateCameraWave(u8 *arg0, s32 arg1) {
 
 extern u8 *D_841911E8;
 extern u8 *D_84193DD0;
-extern s32 D_8419120C;
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 void BattleAnim_UpdateCameraFromInput(u8 *arg0, u8 *arg1) {
@@ -106,7 +105,7 @@ void BattleAnim_UpdateCameraFromInput(u8 *arg0, u8 *arg1) {
         Vec3f_SetComponentsDuplicate((f32 *)(*(u8 **)D_841911E8 + 180), 0.0f, 40.0f, 0.0f);
         if (D_80087200->buttonsHeld & 0x400) *(f32 *)(D_841911E8 + 116) -= 8;
         if (D_80087200->buttonsHeld & 0x800) *(f32 *)(D_841911E8 + 116) += 8;
-        ((u8 *)D_8419120C)[1] |= 1;
+        D_8419120C->displayObject.unk_000.unk_01 |= 1;
         break;
     default:
         if (*(s16 *)(D_84193FA0 + 144) != 0) {
@@ -129,10 +128,10 @@ void BattleAnim_UpdateCameraFromInput(u8 *arg0, u8 *arg1) {
         *(f32 *)(D_841911E8 + 116), *(s16 *)(D_841911E8 + 144), *(s16 *)(D_841911E8 + 146));
 }
 
-extern void BattleAnim_UpdateCameraWave(u8 *, s32);
+extern void BattleAnim_UpdateCameraWave(u8 *, ActivePokemon *);
 extern void func_8410DFC4(u8 *, void *);
 extern s32 func_8411DC80(u16, s32 *, s32);
-void BattleAnim_ModelDispatch_009(u8 *arg0, s32 arg1) {
+void BattleAnim_ModelDispatch_009(u8 *arg0, ActivePokemon *arg1) {
     s32 index;
 
     index = func_8411E1F8(arg1);
@@ -154,8 +153,8 @@ void BattleAnim_ModelDispatch_176(u8 *arg0, s32 arg1) {
     func_84108940(arg0 + 0xB4, 0);
 }
 
-extern void func_8411EFE4(void *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
-void BattleAnim_ModelDispatch_022(u8 *arg0, s32 arg1) {
+extern void func_8411EFE4(ActivePokemon *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
+void BattleAnim_ModelDispatch_022(u8 *arg0, ActivePokemon *arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120BB4(arg0, arg1);
     func_8411EFE4(arg1);
@@ -168,7 +167,7 @@ void BattleAnim_ModelDispatch_023(u8 *arg0, u8 *arg1) {
     BattleAnim_UpdateCameraHeightTarget(arg0, arg1);
 }
 
-void BattleAnim_ModelDispatch_015(u8 *arg0, s32 arg1) {
+void BattleAnim_ModelDispatch_015(u8 *arg0, ActivePokemon *arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120BB4(arg0, arg1);
     func_8410C934(arg0, arg1, (*(s16 *)((u8 *)(D_841911E8) + (0x98))));

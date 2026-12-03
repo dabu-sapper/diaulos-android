@@ -5,19 +5,18 @@
 void func_84100030(u8*, u32);
 s32 func_84100054(u8*, s32);
 void func_84100348(u8*);
-u8 func_8411E244(void*, s32);
+u8 func_8411E244(ActivePokemon *, s32);
 
 
 
-extern u8 *D_84190198;
 void func_841086F0(arg0, arg1, arg2)
     s32 arg0;
-    u8 *arg1;
-    u8 *arg2;
+    ActivePokemon *arg1;
+    ActivePokemon *arg2;
 {
     D_84190180 = arg0;
     D_84190184 = 1;
-    D_84190194 = (s32)arg1;
+    D_84190194 = arg1;
     D_84190198 = arg1;
     D_8419019C = arg2;
     D_841901B8 = 0;
@@ -37,13 +36,13 @@ void func_84108728(void) {
 extern void func_841086F0();
 extern u32 D_84190188;
 
-void func_8410874C(s32 arg0, s32 arg1, s32 arg2) {
+void func_8410874C(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2) {
     func_841086F0(arg0, arg1, arg2);
     D_84190194 = arg2;
     D_84190188 = 2;
     D_841901B8 = 1;
 }
-void func_8410878C(s32 arg0, s32 arg1, s32 arg2) {
+void func_8410878C(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2) {
     D_84190194 = arg2;
     D_84190188 = 2;
     D_841901B8 = 1;
@@ -52,7 +51,7 @@ void func_8410878C(s32 arg0, s32 arg1, s32 arg2) {
 extern void func_8410874C();
 extern u8 *D_84193DD0;
 void func_841089D8(s32 arg0);
-void func_841087B8(s32 arg0, s32 arg1, s32 arg2) {
+void func_841087B8(s32 arg0, ActivePokemon *arg1, ActivePokemon *arg2) {
     if (((*(u8 *)((u8 *)(D_84193DD0) + (9))) & 7) == 1) {
         switch (arg0) {                             /* irregular */
         case 0x2D:
@@ -103,7 +102,7 @@ void func_841088CC(s32 arg0) {
     }
 }
 
-void func_8410890C(s32 arg0, s32 arg1) {
+void func_8410890C(s32 arg0, ActivePokemon *arg1) {
     D_8419018C = arg0;
     D_84190190 = 1;
     D_84190194 = arg1;
@@ -133,13 +132,13 @@ extern void func_84105E3C(); extern void func_841003AC(); extern void func_84109
 /* mkdraft:func_84108A10 begin */
 extern float sqrtf(float value);
 
-void func_84108A10(s32 arg0)
+void func_84108A10(ActivePokemon *arg0)
 {
   s32 var_s1;
   u8 *var_s0;
   void *temp_v0;
   var_s0 = D_8418C950;
- var_s1 = 0; do { if ((((*((s8 *) (((u8 *) var_s0) + 0x98))) != 0) && (func_84100054(var_s0, 0x10000) != 0)) && (arg0 == (*((s32 *) (((u8 *) var_s0) + 8))))) { func_84100030(var_s0, 0x10080U); if (func_84100054(var_s0, 0x8000) != 0) { func_84100348(var_s0); if (1) { } if (1) { } if (1) { } if (1) { } if (1) { } if (1) { } temp_v0 = *((void **) (((u8 *) var_s0) + 0xC));
+ var_s1 = 0; do { if ((((*((s8 *) (((u8 *) var_s0) + 0x98))) != 0) && (func_84100054(var_s0, 0x10000) != 0)) && ((s32)(uintptr_t)arg0 == (*((s32 *) (((u8 *) var_s0) + 8))))) { func_84100030(var_s0, 0x10080U); if (func_84100054(var_s0, 0x8000) != 0) { func_84100348(var_s0); if (1) { } if (1) { } if (1) { } if (1) { } if (1) { } if (1) { } temp_v0 = *((void **) (((u8 *) var_s0) + 0xC));
         if (temp_v0 != NULL)
         {
           *((u8 *) (((u8 *) temp_v0) + 1)) = (u8) ((*((u8 *) (((u8 *) temp_v0) + 1))) & (~1));
@@ -154,10 +153,10 @@ void func_84108A10(s32 arg0)
 /* mkdraft:func_84108A10 end */
 
 /* mkdraft:func_84108AF8 begin */
-extern s32 func_8411E1F8(s32);
+extern s32 func_8411E1F8(ActivePokemon *);
 
 
-void func_84108AF8(u8 *arg0) {
+void func_84108AF8(ActivePokemon *arg0) {
     s32 index;
     u8 *entry;
     u8 *child;
@@ -177,19 +176,19 @@ void func_84108AF8(u8 *arg0) {
             child = *(u8 **)(entry + 16);
             // D_84193DD0 + 16 is an array of 16-byte species records; element 0 is
             // the flag word tested here.
-            if (((((u16 (*)[8])((D_84193DD0 + 16)))[func_8411E1F8((s32)arg0)][0] & 7) != 0) &&
+            if (((((u16 (*)[8])((D_84193DD0 + 16)))[func_8411E1F8(arg0)][0] & 7) != 0) &&
                 (child != NULL) && (*(u8 **)(child + 20) != NULL)) {
                 // Species 18 in the 7-mask case.
                 if (*(s16 *)(*(u8 **)(child + 20)) == 18) {
                     result = 1;
                 }
             }
-            if (((((u16 (*)[8])((D_84193DD0 + 16)))[func_8411E1F8((s32)arg0)][0] == 0x20) &&
+            if (((((u16 (*)[8])((D_84193DD0 + 16)))[func_8411E1F8(arg0)][0] == 0x20) &&
                  (object != NULL) && (*(u8 **)(object + 20) != NULL)) &&
                 (*(s16 *)(*(u8 **)(object + 20)) == 317)) {
                 result = 1;
             }
-            if (((((u16 (*)[8])((D_84193DD0 + 18)))[func_8411E1F8((s32)arg0)][0] & 4) != 0) &&
+            if (((((u16 (*)[8])((D_84193DD0 + 18)))[func_8411E1F8(arg0)][0] & 4) != 0) &&
                 (object != NULL) && (*(u8 **)(object + 20) != NULL)) {
                 // Species 211 in the 4-mask case.
                 if (*(s16 *)(*(u8 **)(object + 20)) == 211) {
@@ -214,7 +213,7 @@ void func_84108AF8(u8 *arg0) {
 /* mkdraft:func_84108CE8 begin */
 
 
-void func_84108CE8(s32 arg0) {
+void func_84108CE8(ActivePokemon *arg0) {
     s16 *temp_v1;
     s32 var_s1;
     u8 *var_s0;
@@ -223,7 +222,7 @@ void func_84108CE8(s32 arg0) {
 
     var_s0 = D_8418C950;
     for (var_s1 = 0; var_s1 != 0x12C; var_s0 += 0x9C) {
-        if ((*((s8 *) (((u8 *) var_s0) + 0x98)) != 0) && (func_84100054(var_s0, 0x10000) != 0) && (arg0 == *((s32 *) (((u8 *) var_s0) + 8))) && ((temp_v0 = *((void **) (((u8 *) var_s0) + 0x10)), (temp_v0 == NULL)) || (temp_v1 = *((s16 **) (((u8 *) temp_v0) + 0x14)), (temp_v1 == NULL)) || (*temp_v1 != 0xD3))) {
+        if ((*((s8 *) (((u8 *) var_s0) + 0x98)) != 0) && (func_84100054(var_s0, 0x10000) != 0) && ((s32)(uintptr_t)arg0 == *((s32 *) (((u8 *) var_s0) + 8))) && ((temp_v0 = *((void **) (((u8 *) var_s0) + 0x10)), (temp_v0 == NULL)) || (temp_v1 = *((s16 **) (((u8 *) temp_v0) + 0x14)), (temp_v1 == NULL)) || (*temp_v1 != 0xD3))) {
             func_84100030(var_s0, 0x10080);
             if (func_84100054(var_s0, 0x8000) != 0) {
                 func_84100348(var_s0);
@@ -257,7 +256,7 @@ void func_84108CE8(s32 arg0) {
 
 M2C_UNK func_84100020(u8 *, M2C_UNK);             /* extern */
 
-void func_84108E00(s32 arg0, s32 arg1) {
+void func_84108E00(ActivePokemon *arg0, s32 arg1) {
     s16 *temp_v1;
     s16 *temp_v1_2;
     s16 *temp_v1_3;
@@ -272,7 +271,7 @@ void func_84108E00(s32 arg0, s32 arg1) {
     var_s0 = D_8418C950;
     var_s1 = 0;
     do {
-        if ((M2C_FIELD(var_s0, s8 *, 0x98) != 0) && (arg0 == M2C_FIELD(var_s0, s32 *, 8))) {
+        if ((M2C_FIELD(var_s0, s8 *, 0x98) != 0) && ((s32)(uintptr_t)arg0 == M2C_FIELD(var_s0, s32 *, 8))) {
             switch (arg1) {                         /* irregular */
             case 0:
                 temp_v0 = M2C_FIELD(var_s0, u8 **, 0x10);
@@ -313,7 +312,7 @@ void func_84108E00(s32 arg0, s32 arg1) {
         var_s0 += 0x9C;
     } while (var_s1 != 0x12C);
 }
-void func_84108F88(s32 arg0, s32 arg1) {
+void func_84108F88(ActivePokemon *arg0, s32 arg1) {
     u8 *record;
     u8 *temp;
     s16 *id;
@@ -324,7 +323,7 @@ void func_84108F88(s32 arg0, s32 arg1) {
     found = 0;
     i = 0;
     do {
-        if ((*(s8 *)(record + 0x98) != 0) && (*(s32 *)(record + 8) == arg0)) {
+        if ((*(s8 *)(record + 0x98) != 0) && (*(s32 *)(record + 8) == (s32)(uintptr_t)arg0)) {
             switch (arg1) {
                 case 0:
                     temp = *(u8 **)(record + 0x10);
@@ -502,8 +501,7 @@ u32 func_841094A4(void) {
     return D_84190090;
 }
 
-extern u8 *D_84190198;
-extern s32 func_8411EF5C(u8 *arg0);
+extern s32 func_8411EF5C(ActivePokemon *arg0);
 s32 BattleAnim_GetSecondaryOwnerSpecies(void) {
     return func_8411EF5C(D_84190198);
 }
@@ -520,7 +518,7 @@ u32 func_841094EC(void) {
     return D_841901B8;
 }
 
-extern u32 func_8411EE54(u8 *arg0);
+extern u32 func_8411EE54(ActivePokemon *arg0);
 f32 func_841094F8(void) {
     f32 var_ft1;
     u32 temp_v0;
@@ -548,7 +546,7 @@ f32 func_84109590(void) {
     return var_ft1 * D_84188E28;
 }
 
-extern u8 func_8411E358(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
+extern u8 func_8411E358(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 f32 func_841095DC(void) {
     f32 var_ft1;
     u32 temp_v0;
@@ -559,25 +557,25 @@ f32 func_841095DC(void) {
 }
 
 extern Vec3f *ParticleMath_RotateVec3fY(Vec3f *, Vec3f, Vec3s);
-extern s32 func_8411EE5C(u8 *arg0);
-extern s32 func_8411EE64(u8 *arg0);
-extern s32 func_8411EE6C(u8 *arg0);
-void func_84109630(u8 *arg0, Vec3f *pos) {
+extern s32 func_8411EE5C(ActivePokemon *arg0);
+extern s32 func_8411EE64(ActivePokemon *arg0);
+extern s32 func_8411EE6C(ActivePokemon *arg0);
+void func_84109630(ActivePokemon *arg0, Vec3f *pos) {
     Vec3f offset;
     Vec3f rotated;
 
     offset.x = (s8)func_8411EE5C(arg0);
     offset.y = (s8)func_8411EE64(arg0);
     offset.z = (s8)func_8411EE6C(arg0);
-    ParticleMath_RotateVec3fY(&rotated, offset, *(Vec3s *)(arg0 + 0x1E));
+    ParticleMath_RotateVec3fY(&rotated, offset, *(Vec3s *)&arg0->displayObject.unk_01E.x);
     pos->x += rotated.x;
     pos->y += rotated.y;
     pos->z += rotated.z;
 }
 
 extern Vec3f *GeoRender_FindAnchorPosition(u8 *, s16, Vec3f *); // PORT: as in 229E0.h
-s32 func_8411E21C(u8 *arg0);
-extern void func_8411DCCC(u8 *arg0, f32 *arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
+s32 func_8411E21C(ActivePokemon *arg0);
+extern void func_8411DCCC(ActivePokemon *arg0, f32 *arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 void func_8410971C(s32 arg0) {
     if (GeoRender_FindAnchorPosition(D_84190194, func_8411E21C((u8 *) D_84190194), arg0) == 0) {
         func_8411DCCC(D_84190194, arg0);
@@ -587,17 +585,17 @@ void func_8410971C(s32 arg0) {
 
 void func_84109780(void *position) {
     if (GeoRender_FindAnchorPosition(D_84190198, func_8411E21C(D_84190198), position) == 0) {
-        func_8411DCCC((s32) D_84190198, (s32)position);
+        func_8411DCCC(D_84190198, (s32)position);
     }
-    func_84109630((s32) D_84190198, (s32)position);
+    func_84109630(D_84190198, (s32)position);
 }
 
-extern s32 func_8411E22C(u8 *);
+extern s32 func_8411E22C(ActivePokemon *);
 s32 func_841097E4(s32 arg0) {
     if (GeoRender_FindAnchorPosition(D_8419019C, func_8411E22C(D_8419019C), arg0) == 0) {
-        func_8411DCCC((s32) D_8419019C, arg0);
+        func_8411DCCC(D_8419019C, arg0);
     }
-    func_84109630((s32) D_8419019C, arg0);
+    func_84109630(D_8419019C, arg0);
 }
 
 void func_84109848(s32 arg0) {
@@ -617,16 +615,16 @@ void func_841098C0(s32 arg0) {
 
 /* mkdraft:func_841098FC begin */
 
-extern f32 func_8411E1BC(u8 *);
-extern s32 func_8411E1F8(s32);
+extern f32 func_8411E1BC(ActivePokemon *);
+extern s32 func_8411E1F8(ActivePokemon *);
 
 
 void func_841098FC(Vec3f *arg0) {
     if (GeoRender_FindAnchorPosition(D_8419019C, func_8411E22C(D_8419019C), arg0) == 0) {
-        arg0->x = *(f32 *)(D_8419019C + 0x24);
-        arg0->z = *(f32 *)(D_8419019C + 0x2C);
+        arg0->x = D_8419019C->displayObject.unk_024.x;
+        arg0->z = D_8419019C->displayObject.unk_024.z;
     }
-    arg0->y = *(f32 *)(D_8419019C + 0x28) + func_8411E1BC(D_8419019C);
+    arg0->y = D_8419019C->displayObject.unk_024.y + func_8411E1BC(D_8419019C);
     func_84109630(D_8419019C, arg0);
     if (((u16 (*)[8])D_84193DD0)[func_8411E1F8(D_8419019C)][9] & 4) {
         arg0->z = 0.0f;
@@ -642,9 +640,9 @@ void func_841098FC(Vec3f *arg0) {
 }
 /* mkdraft:func_841098FC end */
 
-extern s32 func_8411E46C(u8 *, s32);
-extern s32 func_8411E580(u8 *, s32);
-extern s32 func_8411ED40(u8 *, s32);
+extern s32 func_8411E46C(ActivePokemon *, s32);
+extern s32 func_8411E580(ActivePokemon *, s32);
+extern s32 func_8411ED40(ActivePokemon *, s32);
 void func_84109A18(u8 *arg0, Vec3f *pos) {
     Vec3f offset;
     Vec3f rotated;

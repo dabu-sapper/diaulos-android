@@ -137,6 +137,9 @@ s32 func_800422B4(struct SceneLoadContext *arg0, s32 arg1, u16 arg2, u16 arg3);
 s32 func_8004239C(struct SceneLoadContext *arg0, s32 arg1);
 s32 func_800427B8(struct SceneLoadContext *arg0);
 s32 func_80042808(struct SceneLoadContext *arg0);
+// PORT: the first geometry of a load context's model (the decomp's *(*(ctx + 0x38) + 8)), for callers that see
+// SceneLoadContext only as an incomplete type (fragment79's battle actors); game/src/41B60.c
+void *PokeIcon_GetLoadedGeometry(struct SceneLoadContext *context);
 s32 func_80042858(struct SceneLoadContext *arg0);
 s32 func_800428A8(struct SceneLoadContext *arg0);
 s32 func_800428F8(struct SceneLoadContext *arg0);

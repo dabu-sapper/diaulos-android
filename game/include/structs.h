@@ -204,6 +204,7 @@ struct S1_unk_D_86002F58_004_000_040 {
 };
 struct S1_unk_D_86002F58_004_000_054 {
     /* 0x00 */ s16 unk_00;
+    /* 0x02 */ u16 unk_02; // bit 0: the event track is held (fragment79's func_84111E50 / func_84111E80 skip it)
     /* 0x04 */ S1_unk_D_86002F58_004_000_054_004* unk_04;
     /* 0x08 */ s16 unk_08;
     /* 0x0A */ u16 unk_0A;
