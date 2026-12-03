@@ -5,6 +5,7 @@
 #include "4CC20.h"
 #include "72540.h"
 #include "BF50.h"
+#include "fragment64_shared.h"
 
 extern void *func_87C00160(void *, void *, void *);
 extern f64 func_87C00208(void *, void *);
@@ -56,8 +57,6 @@ void func_86000C6C(u8* arg0, s32 arg1, unk_func_86000C6C* arg2, f32 arg3, f32 ar
 
 
 extern Fragment47TrailColorTable D_8600D1A0;
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
 // PORT: func_8004C990 is declared in port_types.h
 
 void func_86000CCC(Fragment47TrailBuffer *arg0) {
@@ -189,10 +188,10 @@ void func_86001A58(u8 *arg0, s32 arg1) {
     *(s32 *)arg0 = arg1;
 }
 
-extern u8 D_87F15B70[];
 // PORT: func_8003F03C is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
+
 extern void func_87C01888(void *, void *, void *);
 extern void func_80037E3C(S1_GraphNode* arg0, S1_func_D_86002F34_000_010 arg1, void* arg2); // PORT: as defined in src/38A00.c
 extern void func_86001B1C(u8 *);
@@ -1285,8 +1284,6 @@ s32 func_86004494(void *arg0, f64 arg1) {
 }
 
 extern f64 D_8600DEF8;
-extern Gfx *D_800D0510;
-extern Gfx D_80094D90[];
 extern f32 __sinf(f32);
 void func_86004544(u8 *arg0) {
     u8 pad[4];

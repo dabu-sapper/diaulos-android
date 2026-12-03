@@ -10,17 +10,18 @@
 #include "3A00.h"
 #include "4CC20.h"
 #include "8470.h"
+#include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8* Asset_LoadToSegment(s32, u8*, u8*, s32);
 void Gfx_FreeDisplayListBuffers(void);
 void Gfx_InitDisplayListBuffers(s32, s32);
-void func_80006148(void*);
+void func_80006148(ControllerState *arg0); // PORT: as defined in src/6670.c
 void func_80006158(void);
 // PORT: func_80008514 is declared in port_types.h
 void func_80008574(void);
 void func_80027EE0(u16);
-u8* func_80047588(s32, s32);
+u8 *func_80047588(s32 flags, s32 side); // PORT: as defined in src/47580.c
 void func_80047610(void);
 // PORT: func_8004C09C is declared in port_types.h
 void func_8004C398(void);
@@ -223,8 +224,6 @@ void func_87E00590(void) {
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 // PORT: func_8004D150 is declared in port_types.h
-extern Gfx* D_800D0510;
-extern Gfx D_80094F50[];
 
 void func_87E005C0(void) {
     void *var_sp24; // PORT: a pointer (was 32-bit)
@@ -235,8 +234,6 @@ void func_87E005C0(void) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-extern Gfx D_80094E38[];
-extern Gfx D_80094DE0[];
 extern void func_800468A0(u8 *);
 void func_87E00648(s32 arg0) {
     switch (arg0) {
@@ -255,7 +252,6 @@ void func_87E00648(s32 arg0) {
     }
 }
 
-extern Gfx *D_800D0510;
 // PORT: func_80046634 is declared in 44E70.h
 
 
@@ -665,7 +661,7 @@ void func_87E013AC(void) {
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern u8 D_800CE060[];
+
 extern u8 D_800CE100[];
 s32 func_87E01424(s32 arg0, s32 arg1) {
     void *display; // PORT: a pointer (was 32-bit)
@@ -727,7 +723,7 @@ void func_87E015F4(s32 arg0, s32 arg1) {
 }
 
 extern void func_87F02340(s32 *);
-extern u8 D_80126420;
+
 void func_87E01628(void) {
     func_87F02340(&D_80126420);
     func_87F02340(&D_87E1B9C0);

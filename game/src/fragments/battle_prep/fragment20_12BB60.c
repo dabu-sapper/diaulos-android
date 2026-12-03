@@ -11,9 +11,6 @@ void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // The free-slot scan advances by 2068 bytes; update wraps the point index at 256.
 typedef char RecordTrailSize[sizeof(RecordTrail) == 2068 ? 1 : PORT_N64_LAYOUT_CHECK];
 // PORT: func_8004C990 is declared in port_types.h
-extern Gfx *D_800D0510;
-extern Gfx D_80094E78[];
-extern Gfx D_80094F50[];
 
 void func_82603A90(s16 *arg0) {
     *arg0 = -1;
@@ -74,11 +71,7 @@ void TrailEffect_Advance(RecordTrail *arg0, s32 arg1) {
     }
 }
 
-
 /* mkdraft:func_82603D70 begin */
-extern Gfx *D_800D0510;
-
-
 void func_82603D70(RecordTrail *arg0, s32 arg1, s32 arg2)
 {
   s32 i;
@@ -160,7 +153,7 @@ s32 TrailEffect_Initialize(void) {
 }
 
 /* mkdraft:func_82604170 begin */
-extern f32 D_80087E50[];
+
 extern Vec2f D_826153B0;
 extern Vec2f D_826153B8;
 extern RecordTrail D_8261A488;
@@ -169,7 +162,6 @@ extern RecordTrail D_8261A488;
 // enabled, the first frame after enabling (flag bit 0 of D_826163E0[4] clear) also starts a
 // new trail in the first free slot, with a randomized vertical start point. Returns the
 // enable flag.
-
 
 s32 func_82604170(void) {
     s32 result;

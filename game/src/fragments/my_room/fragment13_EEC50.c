@@ -115,9 +115,9 @@ void func_82401000(void) {
 }
 
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-extern u8 D_80094DB8[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
+// PORT: D_80094DB8 is declared in a header
 void func_82401198(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg2 < 4 || arg3 < 4) {
         return;
@@ -249,8 +249,8 @@ extern void func_82401F08(s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);// PORT: as defined in game/src/47580.c
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 void func_824021AC(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         func_800498C4();
@@ -274,8 +274,8 @@ extern void func_82401F08(s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);// PORT: as defined in game/src/47580.c
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 void func_8240227C(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         func_800498C4();
@@ -429,8 +429,8 @@ void Fragment13_DrawScrollIndicatorPanel(void *arg0, void *list, f32 selection, 
 
 extern Color_RGB8 D_82407870;
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 extern Gfx * D_800D0510;
 void Fragment13_DrawScrollingLabelPanel(s32 context, void *list, f32 selection, s16 group, f32 amount, s32 base_y, s32 show, s32 direction) {
     s32 y;
@@ -604,7 +604,7 @@ void func_82403624(s32 arg0, void *arg1, s32 group, f32 amount, s32 end, s32 sta
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 extern void Fragment13_DrawClippedTextureRect(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4, s16 arg5, f32 arg6, f32 arg7);
-extern u8 D_80094EC0[];
+// PORT: D_80094EC0 is declared in a header
 
 
 void func_82403C84(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -661,8 +661,8 @@ f32 func_82403F10(void) {
 }
 
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 // PORT: func_8004D19C is declared in port_types.h
 void func_82403F58(void) {
     gSPDisplayList(D_800D0510++, D_80094E38);
@@ -672,8 +672,8 @@ void func_82403F58(void) {
 }
 
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 // PORT: func_8004D19C is declared in port_types.h
 void func_82404000(void) {
     gSPDisplayList(D_800D0510++, D_80094E38);

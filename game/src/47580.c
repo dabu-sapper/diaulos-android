@@ -134,7 +134,6 @@ s32 func_80046BB4(u8 *arg0, s32 arg1, u8 *arg2) {
     return result;
 }
 
-extern Gfx * D_800D0510;
 void func_80046C18(u8 *arg0) {
     struct { u8 r, g, b, a; } color;
     if (arg0[0x7C] > 0) {
@@ -187,7 +186,6 @@ s32 func_80046D70(u8 *arg0, s32 arg1, u8 *arg2) {
     return result;
 }
 
-extern Gfx * D_800D0510;
 void func_80046DD4(u8 *arg0) {
     struct { u8 r, g, b, a; } color;
     if (arg0[0x7D] > 0) {
@@ -1423,10 +1421,8 @@ void func_800498C4(void) {
     gSPDisplayList(D_800D0510++, D_80094FB8);
 }
 
-extern u8 D_80094E38[];
 // PORT: Util_Free is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
-extern Gfx * D_800D0510;
 void func_800499EC(void) {
     s32 i;
     s32 offset;
@@ -1459,15 +1455,14 @@ void func_800499EC(void) {
     gSPDisplayList(D_800D0510++, D_80095000);
 }
 
-extern u8 *D_80126F50; extern Gfx *D_800D0510; extern u8 D_80095018[];
+extern u8 *D_80126F50; extern u8 D_80095018[];
 void Font_EnableTwoCycleTexturing(void) {
     D_80126F50[0x7A] |= 1;
     D_80126F50[0x7A] &= 0xFFFD;
     gSPDisplayList(D_800D0510++, D_80095018);
 }
 
-extern u8 D_80095040[]; extern Gfx *D_800D0510;
-void Font_DisableTwoCycleTexturing(void) { D_80126F50[0x7A] &= 0xFFFC; gSPDisplayList(D_800D0510++, D_80095040); }
+extern u8 D_80095040[]; void Font_DisableTwoCycleTexturing(void) { D_80126F50[0x7A] &= 0xFFFC; gSPDisplayList(D_800D0510++, D_80095040); }
 
 void func_80049BDC(void) {
     s32 color;
@@ -1478,7 +1473,6 @@ void func_80049BDC(void) {
     gSPDisplayList(D_800D0510++, D_80095068);
 }
 
-extern Gfx *D_800D0510;
 void Font_EndTexturedTextRendering(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (u32)D_80095098; }
 
 void func_80049C70(s32 *first, s32 *second, u8 *text) {

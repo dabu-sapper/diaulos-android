@@ -15,6 +15,7 @@
 #include "7A50.h"
 #include "65820.h"
 #include "6670.h"
+#include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_80051830(void*, void*);
@@ -74,8 +75,6 @@ const char D_8FB03B24[4] = "%s:";
 const char D_8FB03B28[4] = "%s";
 const char D_8FB03B2C[28] = "Registered PokeMon Editor";
 
-extern Gfx *D_800D0510;
-extern u8 D_80094DE0[];
 void func_8FB00020(s32 arg0, s32 arg1, s32 arg2) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
     gDPPipeSync(D_800D0510++);
@@ -209,7 +208,7 @@ void func_8FB002BC(NameEditBuffer *arg0, u16 arg1) {
     }
 }
 
-extern s32 D_80087200;
+
 extern const u8 D_8FB038D8[];
 extern void func_800226C0();
 // Text starts at byte 14; the capacity halfword follows it at byte 32.
@@ -486,7 +485,7 @@ s32 func_8FB00F78(void *arg0, void *arg1) {
 }
 
 /* mkdraft:func_8FB00FE8 begin */
-extern s32 D_80087200;
+
 
 
 s32 func_8FB00FE8(void *arg0)
@@ -817,7 +816,7 @@ s32 func_8FB01C14(void *arg0, void *arg1, s32 arg2) {
     return 0;
 }
 /* mkdraft:func_8FB01CF8 begin */
-extern s32 D_80087200;
+
 
 
 s32 func_8FB01CF8(u8 *arg0, s32 arg1, s32 arg2) {
@@ -1131,7 +1130,7 @@ s32 func_8FB02608(void *arg0) {
 }
 /* mkdraft:func_8FB02608 end */
 
-extern s32 D_80087200;
+
 void func_8FB02698(void *arg0) {
     u16 buttons;
     u16 pressed;

@@ -752,7 +752,7 @@ void func_86506E78(s32 arg0, s32 arg1) {
 // The fragment's .data tables from D_8650D1E0 up to func_86507AFC's statics live in
 // this file so that the function-scope statics D_8650D3DC/D_8650D3E0 keep their
 // retail addresses (IDO addresses statics section-relative, unlike externs).
-extern u8 D_80126420[];
+// PORT: D_80126420 is declared in geo.h
 extern u8 D_81900DE0[];
 f32 D_8650D1E0 = 45.0f;
 s32 D_8650D1E4 = 0;

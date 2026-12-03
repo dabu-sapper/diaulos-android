@@ -39,8 +39,6 @@ void func_87F0C694(void *arg0, s32 arg1) {
     state->pending = 0;
 }
 
-extern Gfx* D_800D0510;
-extern Gfx D_80094E38[], D_80094F50[];
 // PORT: func_8004C874 is declared in port_types.h
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h

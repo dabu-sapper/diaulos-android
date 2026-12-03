@@ -163,8 +163,8 @@ void func_83500300(void) {
 }
 
 /* mkdraft:func_83500708 begin */
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 
@@ -282,8 +282,8 @@ void func_83500C14(void) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 
@@ -415,8 +415,8 @@ extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 extern f32 D_80087E50[];
 extern unk_D_83503B00 D_83503E88;
 
@@ -636,8 +636,8 @@ void func_83501DC0(void) {
 /* mkdraft:func_83502BFC begin */
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 
 
 void func_83502BFC(void)

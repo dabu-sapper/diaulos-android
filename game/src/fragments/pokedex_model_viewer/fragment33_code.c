@@ -29,7 +29,8 @@ void GfxImage_ClearDepthRectangle(Gfx**, s32, s32, s32, s32);
 #include "47580.h"
 #include "4CC20.h"
 #include "8470.h"
-extern s32 D_8800687C;
+#include "fragment30_globals.h"
+
 
 
 s32 func_88400020(s32 arg0, s32 arg1) {
@@ -180,8 +181,6 @@ void func_8840045C(s16 x, s16 y, s16 width, s16 height) {
     GfxRect_DrawTextured(x + 8, y + height - 8, width - 16, 8, 736, 0, 0, 0x400, 0);
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094DE0[], D_80094DB8[], D_80094E38[], D_80094F50[];
 extern s32 func_886000F0(s32);
 void func_800498C4(void);
 void func_800499EC(void);
@@ -449,9 +448,9 @@ void func_88401364(s32 arg0) {
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
 extern u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47580.c
-extern s32 D_8800687C;
 // PORT: func_80008514 is declared in port_types.h
 // PORT: Util_Free is declared in port_types.h
+
 extern void func_80047610(void);
 extern void func_8004C398(void);
 s32 fragment33_main(s32 arg0, s32 arg1) {

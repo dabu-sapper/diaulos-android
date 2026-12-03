@@ -4,6 +4,7 @@
 #include "audio_cue_dispatch.h"
 #include "36300.h"
 #include "3280.h"
+#include "fragment64_shared.h"
 #include "geo.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
@@ -16,9 +17,6 @@ void func_8003F114(u8*, s16, s16, void*);
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16);
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 
 void func_87E18410(u8 *arg0) {
     void *handle; // PORT: a pointer (was 32-bit)
@@ -34,7 +32,6 @@ void func_87E18410(u8 *arg0) {
 /* mkdraft:func_87E18410 end */
 
 
-extern void *D_87F119DC;
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, s16 *, f32, f32, f32, s32, s32);
 extern void func_87E13558(void *, f32, f32, f32, s32);

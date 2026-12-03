@@ -24,7 +24,6 @@ void func_83200028(void *arg0, void *arg1, void *arg2) {
 
 
 /* mkdraft:func_83200078 begin */
-extern Gfx *D_800D0510;
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern s32 func_8004CA10(void *arg0);
 extern s32 func_8004CA24(void *arg0);
@@ -83,9 +82,6 @@ extern void WidgetResources_DrawRecords(void *arg0, void *arg1, void *arg2);
 extern u8 *WidgetTexture_GetDescriptor(void *arg0);
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_818055E0(void *arg0, void *arg1);
-extern Gfx *D_800D0510;
-
-
 extern WidgetTextureRefList D_83200CF8;
 
 

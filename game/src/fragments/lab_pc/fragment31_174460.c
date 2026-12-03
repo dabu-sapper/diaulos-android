@@ -2,6 +2,7 @@
 #include "fragment31.h"
 #include "641E0.h"
 #include "C180.h"
+#include "fragment30_globals.h"
 extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
@@ -10,7 +11,8 @@ void func_88203A58(u8*);
 
 
 extern s16 func_88A00248(void *, s32 *, u8 **, void *, s32, s8);
-extern s8 D_88006868;
+extern void _bcopy(void *, void *, s32);
+
 extern s16 D_882345F0;
 extern s32 D_88A01C30;
 extern u8 *D_88A01C34;
@@ -423,7 +425,7 @@ s32 func_88201F0C(void) {
     return 1;
 }
 
-extern s8 D_8800686D[];
+
 s32 func_88201F7C(void *arg0) {
     s32 result = 1;
     if (D_882345D4 == 0) {

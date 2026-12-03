@@ -41,7 +41,7 @@ u8* func_8004D878(u8*, s32, u8*);
 static Frag69Entry D_8F1DEE68[0x81];
 
 
-extern u8 D_80126420;
+// PORT: D_80126420 is declared in geo.h
 extern u8 D_1000000[];
 
 u32 D_8F103900[] = {
@@ -569,7 +569,7 @@ void func_8F100E78(void) {
 }
 
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 void func_8F10128C(void) {
     u8 *texture;
 

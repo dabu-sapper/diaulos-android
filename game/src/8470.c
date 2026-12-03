@@ -15,7 +15,6 @@ void Gfx_SwapDisplayListBuffer(void);
 
 
 StageContextRecord *D_800D0554; // PORT: a host pointer, defined here (the lifter placed it in an N64-sized block)
-extern Gfx *D_800D0510;
 void StageFade_Update(void) {
     u8 alpha, red, green, blue;
     if (((u8 *)D_800D0554)[0x11] != 0) {
@@ -295,7 +294,7 @@ void StageLoader_WaitForRetrace(void) {
     }
 }
 
-extern Gfx *D_800D0510; void func_80008624(void) { Memmap_SetSegments(&D_800D0510); }
+void func_80008624(void) { Memmap_SetSegments(&D_800D0510); } // PORT: Memmap_SetSegments (was func_80002178)
 
 s32 func_80008648(void) {
     StageLoader_BeginFrame();

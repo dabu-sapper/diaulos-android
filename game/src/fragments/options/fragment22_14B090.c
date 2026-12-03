@@ -940,8 +940,6 @@ s32 func_82702658(void) {
     return (D_827034EC & 1U) != 0;
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);

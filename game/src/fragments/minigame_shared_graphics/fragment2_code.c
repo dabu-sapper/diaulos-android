@@ -13,7 +13,6 @@ static Fragment2State D_81900820;
 // so func_8190037C's sBlinkTimer stays at 0x81900DFC.
 static u8 sFragment2StatePad[0x1C];
 
-
 extern s32 D_81900DE0;
 // PORT: func_8004C990 is declared in port_types.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
@@ -49,7 +48,6 @@ void func_81900020(s32 arg0) {
     }
 }
 
-
 void func_81900154(void) {
     D_81900718 = 1;
 }
@@ -71,7 +69,6 @@ void func_81900164(s32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4) {
     D_81900820.models[arg4].index = arg4;
 }
 
-extern f32 D_80087E50[];
 // Each active model pulses: both scale fields get half the base scale plus a
 // sine-table term (|sin| * half) indexed by the phase in unk_014.
 void func_81900214(s32 arg0) {
@@ -144,11 +141,9 @@ void func_8190037C(s32 arg0) {
 // lw, not lbu) and gDPSetPrimColor/gDPSetEnvColor keep only its low 8 bits.
 // The env color reuses primAlpha because the table has no separate env alpha.
 
-extern Gfx *D_800D0510;
 extern Fragment2Color D_81900784[];
 // PORT: func_8004C990 is declared in port_types.h
 extern void GeoRender_ApplyMaterialState(void);
-
 
 void func_81900500(s32 arg0, s32 arg1) {
     s32 pad; // FAKE: unused stack slot the retail frame reserves (score 16 without it)

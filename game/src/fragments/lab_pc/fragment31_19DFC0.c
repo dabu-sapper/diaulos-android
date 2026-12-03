@@ -6,6 +6,7 @@
 #include "fragments/lab_widget_tree/fragment38.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "3E40.h"
+#include "fragment30_globals.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: Util_Malloc is declared in port_types.h
@@ -20,8 +21,8 @@ void func_8822AD40(void) {
 extern void func_88220AD0(s32, s32);
 extern s32 D_88234660;
 void Input_SetRepeatController(s32 value);
-extern s32 D_880068B4;
 // PORT: Util_Free is declared in port_types.h
+
 void func_8822AD4C(void) {
     if (D_88234660 != 0) {
         func_88220AD0(0x17C, 0x11F);
@@ -58,11 +59,11 @@ char *func_8822AE2C(char *arg0, u8 arg1, u8 arg2) {
     return arg0;
 }
 
-extern u8 D_88006020[];
-extern s32 D_8800EF54;
-extern s32 D_882345F4;
-extern s32 D_880068B4;
-extern volatile unsigned char D_8800ED50;
+
+
+
+
+
 extern s32 func_8004C594(s32 index, s32 value);
 extern s32 func_88002AA8();
 // PORT: func_8004C54C is declared in port_types.h
@@ -129,7 +130,7 @@ void func_8822AF00(s32 arg0) {
         }
         *(s32 *)(D_882348F0 + 0x38) = func_8004C8A0((void *)(D_882348F0 + 0x3C), 0x200, 0x25, result);
         func_88002AA8((void *)(D_882348F0 + 4), 0, (void *)(D_882348F0 + 0x38), 1, 8, 1, 6, 0xF, 0x12, 0xD, 0x10, 0, 0, &D_88006020);
-        *((void **)((u8 *)D_882348F0)) = (void *)((func_88004804((s32)(D_882348F0 + 4), 0, 0x17C, 0x11F, 4, 1, 0xFF, 0xAA, 0x8C, &func_8822ADB0, &func_8822AE04, &func_8822AD40, &func_8822AD4C, 0, 0) * 0x4C) + (&D_8800ED50));
+        *((void **)((u8 *)D_882348F0)) = (void *)((func_88004804((s32)(D_882348F0 + 4), 0, 0x17C, 0x11F, 4, 1, 0xFF, 0xAA, 0x8C, &func_8822ADB0, &func_8822AE04, &func_8822AD40, &func_8822AD4C, 0, 0) * 0x4C) + ((u8 *)&D_8800ED50));
         D_880068B4 = 0;
         D_882347BC = 0;
     }
@@ -154,16 +155,14 @@ void func_8822B284(void) {
 }
 
 /* mkdraft:func_8822B2D8 begin */
-extern Gfx *D_800D0510;
-extern Gfx D_80094DE0[];
-extern u8 *D_8800687C;
+
 // FAKE: int return, not the callee's real void *. func_8822AE2C calls
 // func_8004C874 before any declaration, creating an implicit int() prototype in
 // this file; a pointer-returning declaration here conflicts with it. Only the
 // value is forwarded to func_80048E30, so the return type does not affect
 // codegen. Without this line the build fails on "conflicting types".
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
+extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw); // PORT: as defined in src/47580.c
 extern void func_80049668(s32);
 extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
 extern void func_80047650(s32);
@@ -200,8 +199,9 @@ void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as define
 s32 *func_800635E0(u8 arg0);// PORT: as defined in game/src/641E0.c
 s32 func_88004804(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 void *func_8820137C(void *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_174460.c
-extern volatile unsigned char D_8800ED50;
-extern s32 D_882345F4;
+void *func_8820137C(void *arg0); // PORT: as defined in src/fragments/lab_pc/fragment31_174460.c
+
+
 
 void func_8822B43C(u8 arg0)
 {
@@ -209,7 +209,7 @@ void func_8822B43C(u8 arg0)
   *((s32 *) (((u8 *) D_88234900) + 4)) = func_8820137C(D_882345F4);
   func_8004C54C(0x18, func_800635E0(arg0));
   func_8004C8A0(D_88234900 + 8, 0x40, 0x25, 0x75);
-  *((void **) (((u8 *) D_88234900) + 0)) = (void *) ((func_88004804(0, 3, 0xC7, 0xE0, 0, 1, 0xDC, 0xDC, 0xB4, &func_8822B284, &func_8822B2D8, &func_8822B240, &func_8822B24C, 2, 0) * 0x4C) + (&D_8800ED50));
+  *((void **) (((u8 *) D_88234900) + 0)) = (void *) ((func_88004804(0, 3, 0xC7, 0xE0, 0, 1, 0xDC, 0xDC, 0xB4, &func_8822B284, &func_8822B2D8, &func_8822B240, &func_8822B24C, 2, 0) * 0x4C) + ((u8 *)&D_8800ED50));
   *((s16 *) (((u8 *) (*((void **) (((u8 *) D_88234900) + 0)))) + 0x10)) = 0x165;
   *((s16 *) (((u8 *) (*((void **) (((u8 *) D_88234900) + 0)))) + 0x12)) = 0x81;
   D_880068B4 = 0;

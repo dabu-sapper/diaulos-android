@@ -9,6 +9,8 @@
 #include "3A00.h"
 #include "641E0.h"
 #include "36300.h"
+#include "controller.h"
+#include "fragment30_globals.h"
 
 
 // PORT: Util_Free is declared in port_types.h
@@ -66,9 +68,9 @@ s32 func_8822E950();
 s32 func_88800020();
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: mem_pool_try_init is declared in main_pool.h
-extern s32 D_80087200;
+
 extern s32 D_88000E4C;
-extern s32 D_880068B4;
+
 
 
 void func_882105B0(void)
@@ -406,7 +408,7 @@ typedef struct LabPCListExchangeMotion {
 
 // Published through D_8800EF54; size 0x50.
 
-extern void *D_8800EF54;
+
 extern s8 **D_8823466C[];
 // PORT: Util_Malloc is declared in port_types.h
 extern void func_88232820(s32);
@@ -498,11 +500,13 @@ void func_882114EC(void) {
     }
 }
 
-extern s32 D_80087200;
-extern s32 D_880068B4;
-extern u8 D_88006020[];
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_88206508(void *arg0, u8 *arg1);// PORT: as defined in game/src/fragments/lab_pc/fragment31_179030.c
+
+
+
+extern void *func_8004C874(s32 arg0, s32 arg1); // PORT: as defined in src/4CC20.c
+extern void func_88206508(void *arg0, u8 *arg1); // PORT: as defined in src/fragments/lab_pc/fragment31_179030.c
 extern void func_88001900(void);
 extern void func_880020CC(void *);
 extern void func_88002720(void *, u16, void *);
@@ -794,7 +798,6 @@ done:
     }
     return result;
 }
-extern Gfx *D_800D0510;
 extern s32 D_88A01C30;
 
 
@@ -883,7 +886,8 @@ void func_882125C0(u8 arg0, u8 arg1)
 
 extern void func_80047650(s32);
 extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);// PORT: as defined in game/src/47580.c
-extern s32 D_8800687C;
+extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw); // PORT: as defined in src/47580.c
+
 void func_882129DC(s16 arg0, s16 arg1, s32 arg2) {
     func_800496A4(8, 2);
     func_80047634(1);
@@ -911,7 +915,7 @@ extern s32 func_8800005C(void);
 // unk_00 is a pointer, unk_04 and unk_15 are the bytes this function reads. The
 // remaining fields are not identified.
 
-extern Color88217F70 D_88005FA0;
+
 extern void func_880006E0(Color88217F70 *);
 
 // Draw the rows of one column's scroll window that are visible in the list: each row is
@@ -977,10 +981,6 @@ void func_88212E00(void) {
 }
 
 extern s32 D_88234564;
-extern Gfx *D_800D0510;
-extern Gfx D_80094DE0[];
-extern Gfx D_80094E00[];
-extern Gfx D_80094F50[];
 extern s16 Envelope_Advance();
 extern void Gfx_SetScissorRect();
 // PORT: func_8004D19C is declared in port_types.h

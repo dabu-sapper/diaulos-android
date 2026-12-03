@@ -37,7 +37,7 @@ s32 Storage_QueueRomWrite(void *dram, uintptr_t devAddr, s32 size, OSMesgQueue *
 s32 Storage_QueueSramTransfer(s32 write, void *dram, uintptr_t devAddr, s32 size, OSMesgQueue *reply, s32 jam);
 s32 Storage_QueueFlashTransfer(s32 write, void *dram, s16 page, OSMesgQueue *reply, s32 jam);
 void *Util_Malloc(s32 size);
-void Util_Free(void *addr);
+void Util_Free(void *arg0); // PORT: as defined in src/3E40.c
 
 /* game/src/8470.c and game/src/dp_intro.c */
 StageContextRecord *StageContext_Allocate(s8 resolution, s8 mode, s8 imageCount, s8 depthFlag, s8 type, s32 allocate);
@@ -70,9 +70,9 @@ void *func_8004C3B0(void *archive, s32 file_number);
 void *func_8004C3EC(void *archive, s32 file_number, s32 useCache);
 s32 func_8004C468(void *archive, s32 file_number);
 void *func_8004C4A4(void);
-s32 func_8004C54C(s32 index, const void *string);
-void *func_8004C874(s32 file, s32 entry);
-void *func_8004C990(s32 file, s32 entry);
+s32 func_8004C54C(s32 index, const void *value); // PORT: as defined in src/4CC20.c
+void *func_8004C874(s32 arg0, s32 arg1); // PORT: as defined in src/4CC20.c
+void *func_8004C990(s32 arg0, s32 arg1); // PORT: as defined in src/4CC20.c
 void *func_8004D690(s32 file);
 
 
@@ -103,7 +103,7 @@ Gfx *Gfx_AllocDisplayList(s32 arg0); // PORT: as defined in src/78D0.c
 void Gfx_GetDisplayListRange(void **start, s32 *size);
 
 s32 func_8004D150(s32 x, s32 y, void *texture, s32 align, s32 flags, s32 arg5);
-s32 func_8004D19C(s32 x, s32 y, void *texture, s32 align, s32 arg4);
+s32 func_8004D19C(s32 a0, s32 a1, void *a2, s32 a3, s32 a4); // PORT: as defined in src/4CC20.c
 void func_8004D1C4(s32 x, s32 y, s32 w, s32 h, void *texture, s32 align, s32 arg6);
 
 /* game/src/4420.c: EEPROM block transfers (arg0 is the buffer) */

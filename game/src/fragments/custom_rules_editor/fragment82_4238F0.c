@@ -22,7 +22,6 @@ extern Fragment82Rectangle D_82D0716C, D_82D07174, D_82D0717C;
 extern u8 D_82D07184, D_82D07188, D_82D0718C, D_82D07194;
 extern Color_RGBA8 D_82D06F90, D_82D06F94, D_82D06F98, D_82D06F9C;
 
-extern Gfx* D_800D0510;
 void ParticleGfx_SetPrimColor_fragment82(u8 r, u8 g, u8 b, u8 a) {
     gDPSetPrimColor(D_800D0510++, 0, 0, r, g, b, a);
 }
@@ -236,7 +235,6 @@ void func_82D03A5C(s16 arg0, s16 arg1, u16 arg2, f32 arg3) {
     func_82D02D5C(x, (s16)(arg1 + (u16)((f32)(u16)(arg2 - 0x14) * arg3) + 0xA), 0x101, 2);
 }
 
-extern f32 D_80087E50[];
 extern void func_82D02D5C(s16, s16, u16, u16);
 void func_82D03BEC(s16 arg0, s16 arg1, u16 arg2) {
     s32 sp34;
@@ -246,7 +244,6 @@ void func_82D03BEC(s16 arg0, s16 arg1, u16 arg2) {
     GfxRect_DrawTextured(arg0, (s16)(arg1 + arg2 + sp34), 0x20, 0xA, 0, 0x120, 0x400, -0x400, 0);
 }
 
-extern Gfx D_80094DE0[];
 extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
 extern void func_800496A4(s32, s32);
 extern void func_800498C4(void);
@@ -561,8 +558,6 @@ void func_82D04C44(void *arg0) {
 }
 
 extern Color_RGBA8 D_82D06FA4, D_82D06FA8, D_82D06FAC, D_82D06FB0;
-extern Gfx D_80094DE0[];
-extern Gfx D_80094E38[];
 extern u8* func_8004D878(u8* destination, s32 id, u8* mon);// PORT: as defined in game/src/4CC20.c
 extern void func_8004D998(s32, s32, void *, s32, s32);
 #define SCIS_RECT_G(pkt, ulx, uly, lrx, lry) \
@@ -705,9 +700,7 @@ void func_82D04DC8(Fragment82MenuRow *row) {
     func_82D02B44(D_82D07198.x, D_82D07198.y, D_82D07198.width, D_82D07198.height);
 }
 
-
 extern Color_RGBA8 D_82D06FA4;
-extern Gfx D_80094DE0[];
 extern void func_82D02B44(s16 x, s16 y, u16 width, u16 height);
 void func_82D0599C(void *arg0) {
     Fragment82MenuRow *row = arg0;

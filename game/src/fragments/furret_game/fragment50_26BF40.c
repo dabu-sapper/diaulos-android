@@ -2,6 +2,7 @@
 #include "fragment50.h"
 #include "fragments/minigame_actor_framework/fragment48.h"
 #include "fragments/minigame_physics_support/fragment65.h"
+#include "fragment64_shared.h"
 
 
 /* The first 24 bytes of the per-player model metadata. */
@@ -11,7 +12,6 @@ extern void ModelAnim_SetAnimation(u8 *, s16);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_862055F0(u8 *, s32, s32);
 extern s32 func_8002781C(s32, u8, u8 *);
-extern u8 *D_87F119DC;
 extern s32 ModelAnim_IsFinished(u8 *);
 extern s32 func_8003EC54(u8 *);
 extern void func_87F02684(void *); // PORT: void * where the definition takes a pointer
@@ -346,18 +346,18 @@ void SceneModel_UpdateAnimatedPosition(void) {
     u8 *attachment;
     s32 frame;
 
-    metadata = *(u8 **)(D_87F119DC + 32);
-    func_87C03B60((u8 *)(u32)D_8620E198 + 474308, (f32 *)(D_87F119DC + 72), (f32 *)(metadata + 24));
-    if (*(s16 *)(D_87F119DC + 100) == 2) {
-        frame = (*(s32 *)(D_87F119DC + 108) >> 16) - 4;
+    metadata = *(u8 **)(((u8 *)D_87F119DC) + 32);
+    func_87C03B60((u8 *)(u32)D_8620E198 + 474308, (f32 *)(((u8 *)D_87F119DC) + 72), (f32 *)(metadata + 24));
+    if (*(s16 *)(((u8 *)D_87F119DC) + 100) == 2) {
+        frame = (*(s32 *)(((u8 *)D_87F119DC) + 108) >> 16) - 4;
         frame = frame < 0 ? 0 : frame;
     } else {
         frame = 0;
     }
     rotation = D_862090C0 + frame * 3;
-    *(f32 *)(metadata + 12) = rotation[0] + *(f32 *)(D_87F119DC + 72);
-    *(f32 *)(metadata + 16) = rotation[1] + *(f32 *)(D_87F119DC + 76);
-    *(f32 *)(metadata + 20) = rotation[2] + *(f32 *)(D_87F119DC + 80);
+    *(f32 *)(metadata + 12) = rotation[0] + *(f32 *)(((u8 *)D_87F119DC) + 72);
+    *(f32 *)(metadata + 16) = rotation[1] + *(f32 *)(((u8 *)D_87F119DC) + 76);
+    *(f32 *)(metadata + 20) = rotation[2] + *(f32 *)(((u8 *)D_87F119DC) + 80);
     attachment = *(u32 *)metadata * 24 + *(u8 **)((u8 *)(u32)D_8620E198 + 469184);
     *(f32 *)(attachment + 4) = rotation[0];
     *(f32 *)(attachment + 8) = rotation[1] + 180.0f;

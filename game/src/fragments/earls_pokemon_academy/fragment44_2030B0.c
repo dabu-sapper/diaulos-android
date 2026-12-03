@@ -3,6 +3,7 @@
 #include "63CF0.h"
 #include "641E0.h"
 #include "4CC20.h"
+#include "controller.h"
 extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
@@ -20,9 +21,6 @@ void func_8AF0A340(void);
 
 
 /* mkdraft:func_8AF14E40 begin */
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 
 
 // arg4 is a packed RGBA color word (red in the high byte); func_8AF15AD8 passes
@@ -119,8 +117,6 @@ void func_8AF15384(u8 arg0) {
             break;
     }
 }
-
-extern Gfx *D_800D0510;
 
 void func_8AF154EC(s32 arg0, s32 arg1) {
     gSPTextureRectangle(D_800D0510++, arg0 << 2, arg1 << 2,
@@ -356,21 +352,6 @@ extern void func_8AC007FC(void);
 extern void func_8AC062A4(void *, u16);
 extern void func_8AC06328(void *, u16);
 extern void func_8AF00130(s32);
-
-// D_8AF263C0 holds &D_8AF2A590, the per-frame copy of ControllerState D_80087200 that
-// func_8AF0007C takes (asm/us/data/fragments/44/fragment44_data.data.s holds the
-// initialiser, and no code stores to the pointer), so the words below are the
-// controller record's button fields at the same offsets.
-//@include/controller.h
-//@src/fragments/44/fragment44_1EE290.c
-typedef struct MenuInputState {
-    u8 header[6];
-    /* 0x06 */ u16 held;
-    /* 0x08 */ u16 pressed;
-    /* 0x0A */ u16 released;
-    /* 0x0C */ u16 repeat;
-} MenuInputState;
-extern MenuInputState *D_8AF263C0;
 
 // Frame handler for the type matchup grid that func_8AF15F28 sets up and func_8AF15670
 // draws (20 is its row spacing). D_8AF33770 holds the type pairs the C buttons pick,

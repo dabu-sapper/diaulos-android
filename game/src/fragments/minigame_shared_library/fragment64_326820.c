@@ -116,7 +116,6 @@ u8 *func_87F03F38(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
 /* mkdraft:func_87F04018 begin */
 
 
-extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
 extern void GeoRender_ApplyMaterialState(void);
 

@@ -8,6 +8,7 @@
 #include "3A00.h"
 #include "4CC20.h"
 #include "7A50.h"
+#include "fragment64_shared.h"
 #include "geo.h"
 
 
@@ -36,7 +37,6 @@ s32 func_87E01834(s32 arg0) {
 }
 
 /* mkdraft:func_87E01868 begin */
-extern void *D_87F119DC;
 extern void func_87F0B154(void *);
 extern void func_87F0B0FC(void *, f32, f32, f32, s32);
 extern void func_87E13558(void *, f32, f32, f32, s32);
@@ -87,7 +87,6 @@ void func_87E01868(void) {
 /* mkdraft:func_87E01868 end */
 
 /* mkdraft:func_87E01A5C begin */
-extern Gfx *D_800D0510;
 extern void GeoRender_ApplyMaterialState(void);
 
 void func_87E01A5C(s32 arg0, s32 arg1) {
@@ -411,8 +410,6 @@ void func_87E02470(u8 *arg0) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[], D_80094F50[];
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16);
 // PORT: func_8004D19C is declared in port_types.h
 

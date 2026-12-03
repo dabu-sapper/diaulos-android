@@ -2,6 +2,7 @@
 #define _FRAGMENT29_H_
 
 #include "global.h"
+#include "fragment30_globals.h"
 
 typedef struct { s16 tick, value, start, end; u8 delay, rise, hold, fall; } Fragment29Envelope;
 
@@ -15,10 +16,7 @@ typedef struct { u8 pad0[4]; s16 mode; u8 pad6[2]; s32 status; u8 padC[4]; u16 x
 
 typedef struct { u8 pad0[8]; u16 flags; } Fragment29Input;
 
-typedef struct {
-    s32 enabled;
-    u8 *flags;
-} F29TextMask;
+// PORT: F29TextMask is in fragment30_globals.h (the type of D_88006020)
 
 typedef struct {
     u8 reserved[8];
@@ -51,12 +49,6 @@ typedef struct {
     u16 width, total_width;
 } unk_func_880036CC;
 
-typedef struct {
-    s32 mode;
-    void *data;
-    s16 count, limit;
-    void (*update)(void), (*tick)(void), (*done)(void);
-} F29Callbacks;
 
 /* Function prototypes */
 s32 func_8800005C(void);

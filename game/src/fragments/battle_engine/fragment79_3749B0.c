@@ -213,7 +213,6 @@ void func_841055D8(u8 *arg0) {
 extern void func_84103394(void *);
 extern void func_84103478(u8 *);
 extern void func_8410933C(u8 *);
-extern Gfx *D_800D0510;
 extern s32 D_84190074;
 
 

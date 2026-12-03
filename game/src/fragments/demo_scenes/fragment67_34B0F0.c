@@ -10,6 +10,7 @@
 #include "65820.h"
 #include "4420.h"
 #include "71E10.h"
+#include "controller.h"
 
 // PORT: .bss in the decomp's assembly; a pointer here, so the port defines it (the lifter sizes .bss as N64 words)
 void *D_8291BC48;
@@ -129,7 +130,7 @@ s32 func_8290E81C(void) {
     return 0;
 }
 
-extern u8 *D_80087200;
+
 
 void func_8290E8D8(void) {
     switch (D_8291BC50.unk_08) {
@@ -173,7 +174,7 @@ void func_8290E8D8(void) {
                     D_8291BE6F = 0;
                 }
             }
-            if (*(u16 *)(D_80087200 + 8) & 0x8000) {
+            if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
                 D_8291BC40 = 0;
                 D_8291BC44 = 1;
                 func_800226C0(140);
@@ -182,7 +183,6 @@ void func_8290E8D8(void) {
     }
 }
 
-extern Gfx *D_800D0510;
 void func_8290EAC0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     s32 right;
     s32 bottom;
@@ -261,7 +261,6 @@ void func_8290EAC0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
-extern Gfx *D_800D0510;
 extern Mtx D_80094890;
 void func_8290EFA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *arg5, u8 arg6) {
     Vtx *temp_s2;
@@ -332,7 +331,6 @@ void func_8290F374(arg0, arg1, arg2, arg3, arg4)
     GfxRect_DrawTextured(arg0, arg1, arg2, arg3, 0, 0, 0x400, 0x400, 0);
 }
 
-extern Gfx D_80094E38[];
 extern void func_800468A0(u8 *);
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
@@ -488,7 +486,7 @@ extern s32 D_447D00;
 extern s32 D_82C00000;
 extern s32 fragment83_ROM_START;
 extern s32 fragment84_ROM_START;
-extern u8 *D_80087200;
+
 
 
 s32 func_8290FB3C(s32 arg0, s32 arg1) {
@@ -523,7 +521,7 @@ s32 func_8290FB3C(s32 arg0, s32 arg1) {
             if (D_8291BC40 == 0) {
                 var_s0 = 0;
             }
-            if ((D_8291BC58 == 4) && (*(u16 *) (D_80087200 + 8) & 0x10)) {
+            if ((D_8291BC58 == 4) && (*(u16 *) ((u8 *)D_80087200 + 8) & 0x10)) {
                 var_s0 = 2;
                 func_800226C0(0xD2);
             }

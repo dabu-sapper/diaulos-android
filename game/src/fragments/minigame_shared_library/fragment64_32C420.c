@@ -8,7 +8,6 @@
 #include "3280.h"
 extern void _bzero(void *, s32);
 
-
 void Fragment64_IncrementMatchingCounters(u8 *root, s32 slot) {
     s32 row;
     s32 kind;
@@ -47,8 +46,6 @@ void func_87F0989C(void *arg0) {
     Audio_PlayDefaultSound(0xCF11);
 }
 
-
-extern f32 D_80088E50[0x1000];
 void Fragment64_AdvancePanelAnimation(Fragment64MotionState *state) {
     s32 mode;
     s32 frame;
@@ -98,8 +95,6 @@ void Fragment64_AdvancePanelAnimation(Fragment64MotionState *state) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[], D_80094F50[];
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 void Fragment64_DrawExpandingPanel(Fragment64MotionState *state) {

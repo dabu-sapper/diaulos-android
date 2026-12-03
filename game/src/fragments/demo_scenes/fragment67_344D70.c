@@ -1716,7 +1716,7 @@ void func_8290DED4_padding(void) {}
 
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 // PORT: D_800D0510 is declared in 229E0.h
 void func_8290DF6C(void) {
     do {

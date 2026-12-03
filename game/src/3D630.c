@@ -193,7 +193,7 @@ void func_8003D7B8(s16 arg0) {
 s16 func_8003D808(s16 arg0) {
     s16 value = arg0 & 0xF;
     s16 result = value;
-    if (D_801261B1 < 0xFF) {
+    if (D_801261B0.level < 0xFF) {
         switch (value) {
         case 1: result = 5; break;
         case 2: result = 7; break;
@@ -242,7 +242,7 @@ void GeoRender_SubmitMaterial(s16 format, Mtx *matrix) {
 
 // PORT: arg0 is the display list (was s32), as Stadion's GeoRender_SubmitDisplayList
 void func_8003DA20(Gfx *arg0, s32 arg1) {
-    if (D_800949A0 != 0 && !(D_801261A4 & 2) && D_801261B1 > 0) {
+    if (D_800949A0 != 0 && !(D_801261A4 & 2) && D_801261B0.level > 0) {
         if (arg0 != NULL) {
             if ((uintptr_t)arg0 >= 0x81000000U && (uintptr_t)arg0 < 0x90000000U) {
                 gSPDisplayList(D_800D0510++, (Gfx *)Memmap_GetFragmentVaddr((uintptr_t)arg0));

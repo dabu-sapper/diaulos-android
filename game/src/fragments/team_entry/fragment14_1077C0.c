@@ -4,6 +4,7 @@
 #include "4CC20.h"
 #include "585D0.h"
 #include "audio_cue_dispatch.h"
+#include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s8* HAL_Strcpy(s8*, s8*);
@@ -469,7 +470,7 @@ s32 func_813102A4(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 /* mkdraft:func_8131058C begin */
-extern u8 D_800CE060[];
+
 
 
 s32 func_8131058C(u8 *arg0) {
@@ -481,7 +482,7 @@ s32 func_8131058C(u8 *arg0) {
     // D_800CE060 holds four 0x28-byte ControllerState records; +0x8 is buttonsPressed and
     // +0xC is buttonsRepeat.
     //@include/controller.h
-    entry = D_800CE060 + arg0[0x39] * 0x28;
+    entry = (u8 *)D_800CE060 + arg0[0x39] * 0x28;
     *(f32 *)(arg0 + 0x30) = 16.0f;
     if (*(s32 *)(arg0 + 0xA8) == 0) {
         func_800226C0(5);

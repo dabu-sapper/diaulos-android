@@ -7,6 +7,7 @@
 #include "audio_cue_dispatch.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "3E40.h"
+#include "fragment30_globals.h"
 extern void _bzero(void *, s32);
 
 
@@ -18,7 +19,7 @@ void func_88229EE0(void) {
 }
 
 // PORT: Util_Free is declared in port_types.h
-extern s32 D_880068B4;
+
 
 void func_88229F08(void) {
     Input_SetRepeatController(D_80087200);
@@ -123,11 +124,13 @@ s32 func_88229FB0(void) {
 }
 
 /* mkdraft:func_8822A2B4 begin */
-extern void func_80048E30(u8 *, s32, s32, const char *, s32);
+extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw); // PORT: as defined in src/47580.c
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_88002820(s32, s32, s32, void *, s32, s32, void *); // PORT: void * where the definition takes a pointer
+extern void func_88002820(s16 x, s16 y, s8 style, u8 **text, u16 count, s16 spacing, F29TextMask *mask); // PORT: as defined in src/fragments/pokemon_lab_support/fragment29_168330.c
 extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
-extern s32 D_8800687C;
+extern void func_88002820(s16 x, s16 y, s8 style, u8 **text, u16 count, s16 spacing, F29TextMask *mask); // PORT: as defined in src/fragments/pokemon_lab_support/fragment29_168330.c
+extern void func_8821D930(u8 *arg0); // PORT: as defined in src/fragments/lab_pc/fragment31_190BB0.c
+
 // EntryCache186690 *: byte 0xC is the count of entries Deck_ReadEntries filled.
 //@{src/fragments/31/fragment31_189760.c}
 extern u8 *D_882347C4;
@@ -179,7 +182,7 @@ void func_8822A2B4(void) {
 /* mkdraft:func_8822A2B4 end */
 
 extern u8 D_88000E4C[];
-extern u8 D_8800ED50[];
+
 extern u8 D_88234758[];
 extern u8 *D_882347C4;
 // PORT: Util_Malloc is declared in port_types.h
@@ -241,10 +244,10 @@ void func_8822A534(void) {
     *(s16 *)((u8 *)(u32)D_882348D0 + 0x1E) = 4;
 
     *(s32 *)((u8 *)(u32)D_882348D0 + 0) = func_88004804((u8 *)(u32)D_882348D0 + 0xC, 2, 0xA7, 0x7C, 0, 1, 0xDC, 0xDC, 0xB4,
-                           func_88229FB0, func_8822A2B4, func_88229EE0, func_88229F08, 2, 0) * 76 + D_8800ED50;
+                           func_88229FB0, func_8822A2B4, func_88229EE0, func_88229F08, 2, 0) * 76 + (u8 *)D_8800ED50;
 
     *(s32 *)((u8 *)(u32)D_882348D0 + 4) = func_88004804(0, 3, (s16)(*(u16 *)((u8 *)*(s32 *)(u32)D_882348D0 + 0x10) + 0xAB), 0x7C, 0, 1, 0x96, 0x96, 0x82,
-                           D_88000E4C, D_88000E4C, D_88000E4C, D_88000E4C, 2, 0) * 76 + D_8800ED50;
+                           D_88000E4C, D_88000E4C, D_88000E4C, D_88000E4C, 2, 0) * 76 + (u8 *)D_8800ED50;
     *(u16 *)((u8 *)*(s32 *)((u8 *)(u32)D_882348D0 + 4) + 0x12) = *(u16 *)((u8 *)*(s32 *)(u32)D_882348D0 + 0x12);
 
     if (D_882347C4[0xC] == 0) {
@@ -261,7 +264,7 @@ void func_8822A534(void) {
              : 61) + 41;
 
     *(s32 *)((u8 *)(u32)D_882348D0 + 8) = func_88004804(0, 3, 0xA7, 311, 0, 1, 0xDC, 0xDC, 0xB4,
-                           D_88000E4C, D_88000E4C, D_88000E4C, D_88000E4C, 2, 0) * 76 + D_8800ED50;
+                           D_88000E4C, D_88000E4C, D_88000E4C, D_88000E4C, 2, 0) * 76 + (u8 *)D_8800ED50;
     *(s16 *)((u8 *)*(s32 *)((u8 *)(u32)D_882348D0 + 8) + 0x10) = 311;
     *(s16 *)((u8 *)*(s32 *)((u8 *)(u32)D_882348D0 + 8) + 0x12) = 123;
     D_880068B4 = 0;

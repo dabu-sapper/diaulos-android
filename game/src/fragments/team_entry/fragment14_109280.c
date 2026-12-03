@@ -4,6 +4,7 @@
 #include "4CC20.h"
 #include "audio_cue_dispatch.h"
 #include "fragments/menu_widget_library/fragment11.h"
+#include "controller.h"
 
 
 // PORT: func_8004C874 is declared in port_types.h
@@ -189,9 +190,6 @@ extern void Fragment11_DrawThickPanelFrame(s32, s32, s32, s32);
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004CA24(void *);
 // PORT: func_8004D19C is declared in port_types.h
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 
 // Draws the framed panel and its child object for one fragment record. The 0.1f
 // cutoff is written as a literal: IDO emits it as the function's first .rodata
@@ -250,7 +248,7 @@ void func_81311650(Frag14State *arg0, void *arg1) {
 }
 
 /* mkdraft:func_81311894 begin */
-extern u8 D_800CE060[];
+
 
 
 void func_81311894(u8 *arg0) {
@@ -264,7 +262,7 @@ void func_81311894(u8 *arg0) {
     record = (Frag14Record *)*(void **)arg0;
     count = record->entry_count;
     if (*(s8 *)(arg0 + 0x1A) >= 0) {
-        entry = D_800CE060 + *(s8 *)(arg0 + 0x1A) * 0x28;
+        entry = ((u8 *)D_800CE060) + *(s8 *)(arg0 + 0x1A) * 0x28;
         flags = *(u16 *)(entry + 0xC);
         if (*(u16 *)(entry + 0xC) & 0x8000) {
             s16 idx = ((Frag14State *)arg0)->index;

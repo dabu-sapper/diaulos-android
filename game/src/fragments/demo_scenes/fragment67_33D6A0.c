@@ -265,8 +265,6 @@ void func_82901510(u8 *arg0) {
 extern void func_829000F8(u8, u8, u8, u8);
 extern void func_82900AFC(s16 arg0, s16 arg1, u16 arg2, u16 arg3, u16 *arg4);// PORT: as defined in game/src/fragments/demo_scenes/fragment67_33CB20.c
 extern void func_82900254(s16, s16, u16, u16, s16, s16, s16, s16);
-extern Gfx *D_800D0510;
-
 void func_82901554(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     void *var_v0; // PORT: a pointer (was 32-bit)
 
@@ -279,8 +277,6 @@ void func_82901554(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     func_82900254(arg0, arg1, arg2, arg3, D_829188B0[3], D_829188B0[4], D_829188B0[1], D_829188B0[2]);
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094D90[];
 void func_82901628(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     gSPDisplayList(D_800D0510++, D_80094D90);
     Gfx_FillRectRgb(arg0, arg1, arg2, arg3, 0, 0, 0);
@@ -378,7 +374,6 @@ void func_82901AE0(void) {
 extern void BgStage_DrawFrame(void);
 // PORT: GfxImage_FillRectangle is declared in 229E0.h
 extern void func_80008648(void);
-extern Gfx *D_800D0510;
 void func_82901BA8(void) {
     BgStage_DrawFrame();
     if (D_82918868[0x31] == 3 || D_82918868[0x32] == 0 || D_82918868[0x32] == 6) {

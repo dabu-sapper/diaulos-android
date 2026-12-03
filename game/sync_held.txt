@@ -645,3 +645,91 @@ game/src/fragments/togepi_game/fragment55_code.c
 game/src/fragments/trade_machine/fragment34_1C1BC0.c
 game/src/fragments/scyther_game/fragment53_code.c
 game/src/fragments/move_relearner_scene/fragment57_code.c
+
+## a8834dc1 (decomp PR #2777, shared globals)
+src/39C70.c: Geo_NodeShadow
+src/39C70.c: func_8003C2D8
+src/39C70.c: Geo_NodeDisplayList
+src/39C70.c: func_8003BF9C
+src/39C70.c: Geo_NodeModelPart
+src/39C70.c: Geo_PrepareAnimatedPart
+src/39C70.c: Geo_NodeAnimatedPart
+src/39C70.c: func_8003B690
+src/39C70.c: func_8003B600
+src/39C70.c: func_8003B5AC
+src/39C70.c: Geo_NodeCullDistance
+src/39C70.c: func_8003B350
+src/39C70.c: Geo_NodeModelRoot
+src/39C70.c: GeoRender_ResetTransformStack
+src/39C70.c: GeoRender_PushScaledMatrix
+src/39C70.c: GeoRender_PushMultipliedMatrix
+src/39C70.c: GeoRender_SetMatrix
+src/39C70.c: GeoRender_CommitMatrix
+src/39C70.c: func_80039070
+src/3D630.c: GeoRender_SubmitMaterial
+src/3D630.c: GeoRender_SelectMaterialSlot
+src/3D630.c: GeoRender_EnableTextureGeneration
+src/3D630.c: GeoRender_BindTexture
+src/3D630.c: func_8003D1F8
+src/3D630.c: func_8003D188
+src/3D630.c: GeoRender_SetPrimitiveColor
+src/3D630.c: GeoRender_RestoreRenderMode
+src/3D630.c: GeoRender_SetFogColor
+src/3D630.c: GeoRender_ApplyMaterialState
+src/3D630.c: GeoRender_SetRenderMode
+src/fragments/battle_engine/fragment79_379E90.c: func_8410A6A4
+src/fragments/cleffa_game/fragment59_code.c: func_8690ABCC
+src/fragments/earls_pokemon_academy/fragment44_2030B0.c: func_8AF16064
+src/fragments/eevee_game/fragment61_code.c: func_86B04870
+src/fragments/furret_game/fragment50_266A60.c: SceneMotion_IsCrossXZNonnegative
+src/fragments/golbat_game/fragment49_code.c: func_86103384
+src/fragments/lab_pc/fragment31_194450.c: func_882215A8
+src/fragments/lab_pc/fragment31_194C30.c: func_88221F54
+src/fragments/lab_pc/fragment31_19E800.c: func_8822BE00
+src/fragments/lab_pc/fragment31_1A03C0.c: func_8822E290
+src/fragments/lab_pc/fragment31_1A3730.c: func_882304B0
+src/fragments/lab_pc/fragment31_1A46B0.c: LabPC_DrawCrossColumnSwapEntries
+src/fragments/lab_pc/fragment31_1A46B0.c: LabPC_DrawInColumnSwapEntries
+src/fragments/lab_pc/fragment31_1A4B70.c: LabPC_DrawListSwapEntries
+src/fragments/lab_pc/fragment31_1A4B70.c: LabPC_DrawQuantityTransferEntries
+src/fragments/lab_pc/fragment31_1A4FF0.c: LabPC_DrawCrossColumnListSwapEntries
+src/fragments/lab_pc/fragment31_1A53B0.c: LabPC_DrawListExchangeEntries
+src/fragments/lab_pc/fragment31_1A5AE0.c: LabPC_DrawFieldSwapLabels
+src/fragments/lab_pc/fragment31_1A5E10.c: LabPC_DrawRecordTransferEntries
+src/fragments/lab_pc/fragment31_1A6360.c: LabPC_DrawStatChangeValues
+src/fragments/lab_widget_tree/fragment38_1D8990.c: LabPC_OpenMessageDialog
+src/fragments/minigame_select/fragment63_30E370.c: func_87E0AA8C
+src/fragments/minigame_select/fragment63_310270.c: ListSlots_UpdateTransferAnimation
+src/fragments/minigame_select/fragment63_310270.c: func_87E0C93C
+src/fragments/minigame_select/fragment63_317060.c: func_87E14BA8
+src/fragments/minigame_select/fragment63_319010.c: func_87E16B50
+src/fragments/minigame_shared_library/fragment64_324A10.c: func_87F02104
+src/fragments/minigame_shared_library/fragment64_324A10.c: func_87F01F34
+src/fragments/mrmime_game/fragment51_275E40.c: func_86300FB4
+src/fragments/pokemon_lab/fragment30_170430.c: func_881035C0
+src/fragments/team_entry/fragment14_1025F0.c: func_8130BC44
+src/fragments/team_entry/fragment14_FF070.c: func_81309AE0
+Port-side conflict resolutions (whole functions):
+game/src/3D630.c: 1 (whole from the port: func_8003DA20)
+game/src/39C70.c: 3 (whole from the port: func_8003BEF0, GeoRender_GetMatrix, func_8003936C)
+game/src/fragments/furret_game/fragment50_26BF40.c: 7 (whole from the port: SceneModel_UpdateAlternateAnimation, SceneModel_UpdateAnimationState)
+game/src/fragments/donphan_game/fragment52_2853B0.c: 1 (whole from the port: func_86406EF0)
+game/src/fragments/demo_scenes/fragment67_3422F0.c: 1 (whole from the port: func_829060BC)
+game/src/fragments/menu_ui_support/fragment4_AE600.c: 2 (whole from the port: Gfx_SetupOrthoProjection)
+game/src/fragments/lab_widget_tree/fragment38_1D8160.c: 1 (whole from the port: LabPC_FindLevelUpEvolution)
+game/src/fragments/trade_machine/fragment34_1BD630.c: 1
+game/src/fragments/menu_widget_library/fragment11_D9DE0.c: 5 (whole from the port: func_816083A4, func_81607DB0, func_81607B1C)
+game/src/fragments/battle_engine/fragment79_3C60B0.c: 17 (whole from the port: BattleAnim_StartEffect39CombinedTrail_Draw, BattleAnim_StartEffect70DoubleTextureTrail_Draw, BattleAnim_StartEffect77DoubleTextureTrail_Draw, BattleAnim_StartEffect4DoubleTextureTrail_Draw, BattleAnim_StartEffect26DoubleTextureTrail_Draw, BattleAnim_StartEffect78Radial20_Draw, BattleAnim_StartEffect44Trail40GridAlt_Draw, BattleAnim_StartEffect43Trail40Variant_Draw, BattleAnim_StartEffect42Trail40_Draw, BattleAnim_StartEffect98Radial20_Draw, BattleAnim_EndEffect33Radial20_Draw, BattleAnim_EndEffect32Radial20_Draw, BattleAnim_StartEffect33Radial20_Draw, BattleAnim_StartEffect7TexturedRibbonSheet_Draw, func_841570D4, func_84156FE8, func_84156EFC)
+game/src/fragments/lab_pc/fragment31_179030.c: 1 (whole from the port: func_88206508)
+game/src/fragments/lab_pc/fragment31_17B150.c: 1 (whole from the port: func_8820B6C8)
+game/src/fragments/lab_pc/fragment31_193D50.c: 1 (whole from the port: func_88220AD0)
+game/src/fragments/lab_pc/fragment31_17F280.c: 1 (whole from the port: func_8820FDF8)
+game/src/fragments/lab_pc/fragment31_1900C0.c: 1
+game/src/fragments/mrmime_game/fragment51_275E40.c: 3 (whole from the port: func_863013C8, Fragment51_UpdateResultAnimations)
+game/src/fragments/mrmime_game/fragment51_27A440.c: 1 (whole from the port: func_86304620)
+game/src/fragments/pokedex/fragment32_1B1330.c: 1
+game/src/fragments/pokemon_lab/fragment30_16D4F0.c: 1
+game/include/229E0.h: 1
+51 hunks kept on the port's side
+Whole files kept in the port form again (the step-4 list above; PR #2777 only moved their externs).
+Functions put back in the port form because the decomp now reaches the held unk_func_87F0277C through D_87F119DC->: see step5_post.py in the PR notes (fragments 50, 51, 63, 64).

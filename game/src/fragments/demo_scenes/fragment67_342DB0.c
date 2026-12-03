@@ -5,8 +5,6 @@
 #include "4CC20.h"
 
 
-extern f32 D_80088E50[];
-extern Gfx *D_800D0510;
 
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 // PORT: MtxF_SetRotationTranslationF is declared in 229E0.h
@@ -123,7 +121,6 @@ void func_82906748(void *arg0) {
 
 /* mkdraft:func_82906808 begin */
 // PORT: func_8004C990 is declared in port_types.h
-extern Gfx *D_800D0510;
 
 
 void func_82906808(void) {

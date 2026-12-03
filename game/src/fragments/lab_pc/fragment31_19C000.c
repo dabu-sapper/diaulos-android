@@ -2,6 +2,8 @@
 #include "fragment31.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "3E40.h"
+#include "controller.h"
+#include "fragment30_globals.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: Util_Malloc is declared in port_types.h
@@ -12,15 +14,15 @@ void func_88004990(u8, u8);
 
 
 extern void Input_SetRepeatController(s32);
-extern s32 D_80087200;
+
 
 void func_88228D80(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B8 = 0;
 }
 
-extern s32 D_880068B4;
 // PORT: Util_Free is declared in port_types.h
+
 void func_88228DA8(void) {
     Cleanup_88228DA8 *state = (Cleanup_88228DA8 *)D_882348A0;
 
@@ -65,7 +67,7 @@ void func_88228F08(void) {
 // PORT: func_8004C874 is declared in port_types.h
 u8 *func_88002AA8(u8 *node, s32 align, u8 **strings, u16 count, s32 font, s16 spacingX, s16 spacingY, s16 left, s16 right, s16 top, s16 bottom, s32 constrain, s16 selection, void *mask);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
 s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
-extern unsigned char D_8800ED50;
+
 
 // Same code as fragment31_19BCA0's func_88228BCC on a 0x68-byte state at D_882348A0;
 // GS loads three menu strings (39, 4-6) instead of two, passes func_88002AA8 a
@@ -88,7 +90,7 @@ void func_88228F30(s16 arg0, s16 arg1, s32 arg2)
   *((s32 *) (((u8 *) D_882348A0) + 0x10)) = 4;
   *((s16 *) (((u8 *) D_882348A0) + 0x14)) = 1;
   *((s16 *) (((u8 *) D_882348A0) + 0x16)) = 4;
-  *((void **) (((u8 *) D_882348A0) + 0)) = (void *) ((func_88004804(D_882348A0 + 4, 2, arg0, arg1, 4, 1, 0xDC, 0xDC, 0xB4, &func_88228E14, &func_88228F08, &func_88228D80, &func_88228DA8, 0, 0) * 0x4C) + (&D_8800ED50));
+  *((void **) (((u8 *) D_882348A0) + 0)) = (void *) ((func_88004804(D_882348A0 + 4, 2, arg0, arg1, 4, 1, 0xDC, 0xDC, 0xB4, &func_88228E14, &func_88228F08, &func_88228D80, &func_88228DA8, 0, 0) * 0x4C) + ((u8 *)&D_8800ED50));
   D_880068B4 = 0;
   *((s32 *) (((u8 *) D_882348A0) + 0x64)) = arg2;
 }

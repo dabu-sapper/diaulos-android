@@ -215,7 +215,6 @@ s32 func_80043BD4(Func80043BD4State *arg0, s32 arg1, s32 arg2) {
 
 /* mkdraft:func_80043C14 begin */
 extern s8 D_80094CF4;
-extern Gfx *D_800D0510;
 // PORT: Pokemon_GetDisplaySpecies is declared in 641E0.h
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 // PORT: func_8003F1DC is declared in port_types.h

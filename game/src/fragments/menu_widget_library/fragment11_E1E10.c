@@ -3,6 +3,7 @@
 #include "47580.h"
 #include "4AC10.h"
 #include "4CC20.h"
+#include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 Deck_FindFirstFreeTeamSlot(void);
@@ -305,9 +306,6 @@ extern void func_81600F0C(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);// P
 extern void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);// PORT: as defined in game/src/4CC20.c
 extern void func_816099E0(s32, s32, f32, f32);
 // PORT: func_8004C874 is declared in port_types.h
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 
 void func_8160ABF0(s32 arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, f32 arg6, s32 arg7, s32 arg8, s32 arg9) {
     s32 i;
@@ -397,9 +395,6 @@ void func_8160ABF0(s32 arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 
 
 void func_8160B128(s32 x, s32 y, s32 arg2, s32 arg3, s32 arg4, s8 *arg5, u16 arg6, s32 arg7, f32 scale, s32 rect) {
@@ -418,10 +413,10 @@ void func_8160B128(s32 x, s32 y, s32 arg2, s32 arg3, s32 arg4, s8 *arg5, u16 arg
         func_81605F94(x - 1, y - 0x12, arg3, D_8160BF20, 1.0f);
     }
     if (cond) {
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
-        gDPSetEnvColor((*(Gfx **)&D_800D0510)++, 0xFF, 0x6E, 0x3C, 0xFF);
+        gSPDisplayList(D_800D0510++, D_80094E38);
+        gDPSetEnvColor(D_800D0510++, 0xFF, 0x6E, 0x3C, 0xFF);
         func_8004D19C(x + 0x12E, y - 0x11, func_8004C990(0x30, 0), 0, 0);
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
+        gSPDisplayList(D_800D0510++, D_80094F50);
     }
     func_800498C4();
     func_8004972C(0xFF, 0xFF, 0xFF, (s32)(255.0f * scale));
@@ -495,7 +490,7 @@ void func_8160B5BC(u8 *arg0, u8 *arg1) {
     *(s16 *)(arg1 + 2) = (s16)((func_8160A31C(*(s8 *)(arg0 + 8)) * ratio) + (func_8160A31C(*(s8 *)(arg0 + 9)) * inv_ratio));
 }
 
-extern u8 D_800CE060[];
+
 s32 func_8160B6E4(void *arg0) {
     s8 a3;
     s8 v1;
@@ -505,7 +500,7 @@ s32 func_8160B6E4(void *arg0) {
     a3 = ((s8 *)arg0)[9];
     v1 = ((s8 *)arg0)[8];
     if (v1 == a3) {
-        entry = D_800CE060 + ((u8 *)arg0)[0xA] * 40;
+        entry = (u8 *)D_800CE060 + ((u8 *)arg0)[0xA] * 40;
         a2 = *(u16 *)(entry + 0xC);
         if ((a2 & 0x800) && (v1 >= 3)) {
             func_800226C0(1);

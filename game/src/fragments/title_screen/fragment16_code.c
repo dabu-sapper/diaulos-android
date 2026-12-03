@@ -103,8 +103,6 @@ void Fragment16_UpdateGridFill(void) {
 /* mkdraft:Fragment16_UpdateGridFill end */
 
 /* mkdraft:func_820001F0 begin */
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 
 
 void func_820001F0(F16State1D58 *arg0) { // PORT: typed (was s16 *)
@@ -271,8 +269,6 @@ void func_82000794(void) {
 
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
-extern u8 D_80094E38[];
-extern Gfx *D_800D0510;
 void Fragment16_DrawFadingOverlay(void) {
     void *texture; // PORT: a pointer (was 32-bit)
     if (sFadeState.mode != 0 && sFadeState.alpha > 0) { // PORT: was D_82001EA0, D_82001EA4.alpha

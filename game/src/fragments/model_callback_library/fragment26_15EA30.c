@@ -415,7 +415,8 @@ typedef struct { u8 r; u8 g; u8 b; u8 a; } DispatchEnv26;
 
 
 
-s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8 selector) {
+intptr_t func_810024E0(intptr_t address, void *layerData, // PORT: address is the display-list pointer (was s32)
+                        s32 mode, u8 *explicitObject, u8 selector) {
     S1_unk_D_86002F58_004_000 *context;
     Gfx *gfx;
     DispatchObject26 *object;
@@ -437,7 +438,7 @@ s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8
     }
     if (primary != NULL) {
         if (primary->color != NULL) {
-            address = (s32)primary->color->combine; /* Reuse the incoming carrier to preserve call scheduling. */
+            address = (intptr_t)primary->color->combine; /* Reuse the incoming carrier to preserve call scheduling. */
             func_810020E0(gfx++, (ParticleCombineFields26 *)address, mode, selector);
             if (primary->animation == NULL || primary->animation->track == NULL) {
                 if (primary->color->prim != NULL) {
@@ -579,13 +580,12 @@ s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8
         if (((DispatchLayer26 **)layerData)[0]->base->texture != ((DispatchLayer26 **)layerData)[1]->base->texture) { tmem = 0x100; }
         gfx = func_81001F14(gfx, (ParticleTextureSettings26 *)((DispatchLayers26 *)layerData)->secondary, tmem, 1, frame);
     }
-    return (s32)gfx;
+    return (intptr_t)gfx;
 }
 
-extern s32 D_800D0510;
 void func_8100338C(s32 arg0, Func8100338CStateK *state) {
     if (arg0 == 5) {
-        D_800D0510 = func_810024E0(D_800D0510, state->unk_14, 0, 0, state->unk_03);
+        D_800D0510 = (Gfx *)func_810024E0((intptr_t)D_800D0510, state->unk_14, 0, 0, state->unk_03);
     }
 }
 
@@ -596,25 +596,25 @@ void func_810033DC(s32 arg0, Func8100338CStateK *state) {
         Func8100338CStateK *temp = state;
         void *value = temp->unk_14;
         if (global->textureMode == 0) {
-            D_800D0510 = func_810024E0(D_800D0510, value, 1, 0, temp->unk_03);
+            D_800D0510 = (Gfx *)func_810024E0((intptr_t)D_800D0510, value, 1, 0, temp->unk_03);
         }
     }
 }
 
 void func_8100343C(s32 arg0, Func8100338CStateK *state) {
     if (arg0 == 5) {
-        D_800D0510 = func_810024E0(D_800D0510, state->unk_14, 2, 0, state->unk_03);
+        D_800D0510 = (Gfx *)func_810024E0((intptr_t)D_800D0510, state->unk_14, 2, 0, state->unk_03);
     }
 }
 
 void func_8100348C(s32 arg0, s32 arg1) {
     s32 value = 0;
-    D_800D0510 = func_810024E0(D_800D0510, arg1, 0, arg0, value);
+    D_800D0510 = (Gfx *)func_810024E0((intptr_t)D_800D0510, arg1, 0, arg0, value);
 }
 
 void func_810034C0(s32 arg0, Func8100338CStateK *state) {
     if (arg0 == 5) {
-        D_800D0510 = func_810024E0(D_800D0510, state->unk_14, 4, 0, state->unk_03);
+        D_800D0510 = (Gfx *)func_810024E0((intptr_t)D_800D0510, state->unk_14, 4, 0, state->unk_03);
     }
 }
 
@@ -673,7 +673,7 @@ void func_8100352C(s32 event, void *node)
     /* Keep the allocation result live here for the original IDO register
      * reservation. This side-effect-free check emits no instructions. */
     if (allocated != NULL) { }
-    gSPSegment((*((Gfx **)(&D_800D0510)))++, 15, osVirtualToPhysical(allocated));
+    gSPSegment(D_800D0510++, 15, osVirtualToPhysical(allocated));
   }
 }
 

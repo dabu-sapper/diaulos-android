@@ -11,15 +11,14 @@
 #include "40600.h"
 #include "3280.h"
 #include "4CC20.h"
+#include "fragment64_shared.h"
 #include "geo.h"
-
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void* GeoNode_CreateContainer(void*, void*);
 void func_800476A0(u8*, s32);
 s32 func_800476FC(s32, s32);
 s32 func_80047738(s32, s32, s32, s32);
-
-
+#include "controller.h"
 
 void func_87E0F170(void) {
     u8 *base = (u8 *)(u32)D_87E1EBB8;
@@ -29,8 +28,6 @@ void func_87E0F170(void) {
 }
 
 void func_87E0F188(s32 arg0) { u8 *base = (u8 *)(u32)D_87E1EBB8; if ((*(s32 *)base != arg0) && ((*(s8 *)(base + 4) & 1) == 0)) { *(s32 *)base = arg0; *(s16 *)(base + 6) = 0; *(u8 *)(base + 4) = 1; } }
-
-
 
 s32 func_87E0F1C4(void)
 {
@@ -99,10 +96,6 @@ void func_87E0F288(void *arg0, s32 arg1) {
     *(s32 *)((u8 *)state + 0xC) = value | arg1;
     *(s32 *)((u8 *)state + 0x1C) = 0;
 }
-
-/* mkdraft:func_87E0F33C begin */
-extern void *D_87F119DC;
-extern f32 D_80088E50[];
 
 
 void func_87E0F33C(void) {
@@ -189,7 +182,6 @@ void func_87E0F33C(void) {
 }
 /* mkdraft:func_87E0F33C end */
 
-extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
 void func_87E0F664(s32 arg0, s32 arg1) {
     void *temp_v0;
@@ -213,12 +205,8 @@ void func_87E0F740(u8 *arg0, s32 arg1) {
     *(s32 *)arg0 = 0;
 }
 
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-extern Gfx *D_800D0510;
 extern void func_800504BC(s16 *);
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 D_800CE060[];
 
 
 void func_87E0F74C(s32 arg0, void *arg1)
@@ -374,10 +362,8 @@ void func_87E0FC90(s32 arg0, u8 *arg1, void *arg2, u32 arg3, u32 arg4) {
 
 }
 
-
 // arg1: 0x00 frame counter, 0x0C state index, 0x10 current frame data,
 // 0x14 flags (bit 1 set while a frame sequence is running).
-
 
 void func_87E0FDB4(s32 arg0, u32 *arg1, u8 *arg2, s32 arg3, u32 arg4) {
     if (arg0 != 0) {
@@ -432,9 +418,6 @@ void func_87E0FDB4(s32 arg0, u32 *arg1, u8 *arg2, s32 arg3, u32 arg4) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 extern void func_800504BC(s16 *);
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: GfxRect_DrawTextured is declared in 44E70.h
@@ -533,7 +516,6 @@ void func_87E10214(s32 arg0, void *arg1) {
 // FAKE: s32 preserves register allocation for the final display-list append.
 // func_87E1087C registers this as a void callback with func_87F0AB08;
 // callers consume no return value.
-
 
 s32 func_87E102D4(s32 arg0, u8 *arg1) {
     s16 sp58[4];
@@ -739,7 +721,6 @@ extern void func_87F0A6C8(TreeNode_80050428 *arg0, s32 arg1, u32 *arg2, u32 *arg
 
 // FAKE: func_8004DCFC returns void; the s32 declaration leaves v0 reserved so uopt
 // colors the D_87E1EBB8 load temp v1. Measured diff score without it: 60.
-
 
 void func_87E10B30(void) {
     u8 *slot;
@@ -986,7 +967,6 @@ s32 func_87E11534(s32 count, s32 selected, u8 *entry, u8 inc, u8 dec) {
 
 /* mkdraft:func_87E1162C begin */
 
-
 void func_87E1162C(s32 *arg0, s32 *arg1, s32 *arg2) {
     s32 advance;
     u8 *node;
@@ -1184,8 +1164,6 @@ void func_87E11C38(s32 arg0) {
     func_8004C54C(0x54, func_8004C874(0x32, *((s32 *)(entry + 4))));
 }
 
-extern void *D_87F119DC;
-
 void func_87E11CC0(void) {
     s32 (*temp_v1)();
     void *temp_v0;
@@ -1199,7 +1177,6 @@ void func_87E11CC0(void) {
 
 }
 
-
 void func_87E11D00(s32 arg0, s32 arg1) {
     S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
@@ -1209,7 +1186,6 @@ void func_87E11D00(s32 arg0, s32 arg1) {
     if (arg0 != 5) {
         return;
     }
-
 
     context = D_8009491C;
     temp_v0 = context->unk_000.unk_14;
@@ -1225,7 +1201,7 @@ void func_87E11D00(s32 arg0, s32 arg1) {
 }
 
 extern void func_87E11E48(s32 *, s32, s32);
-extern u8 D_80126420;
+
 
 void func_87E11E18(s32 arg0, s32 arg1) {
     func_87E11E48(&D_80126420, arg0, arg1);

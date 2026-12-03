@@ -14,6 +14,7 @@
 #include "3EA20.h"
 #include "4420.h"
 #include "47580.h"
+#include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void GeoRender_ApplyMaterialState(void);
@@ -53,7 +54,9 @@ void func_82700020(void *arg0) {
 
 Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
-extern void *D_80087200;
+Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
+s32 func_8003F2C4(void *, u8 *, s16);
+
 
 
 void func_827000B8(void)
@@ -168,7 +171,6 @@ void func_827000B8(void)
 
 /* mkdraft:func_8270030C begin */
 extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern Gfx *D_800D0510;
 
 /* PORT: Gfx_AllocDisplayList is declared in port_types.h */                  /* extern */
 void Gfx_SetVertexAttributes(Gfx *, s32, s16, s32, s32, s32, s32, s32, s32, s32); /* extern */
@@ -290,8 +292,6 @@ void func_82700604(void) {
     func_82700020(model);
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);

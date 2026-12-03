@@ -9,10 +9,11 @@
 #include "3E40.h"
 #include "4AC10.h"
 #include "517E0.h"
+#include "fragment30_globals.h"
 extern void _bzero(void *, s32);
 
 
-extern s8 D_88006868;
+
 extern void func_88A017B4(u8, s16);
 extern void func_88A01990(void);
 extern void func_8005DFD4(s32, s32);
@@ -56,7 +57,7 @@ void func_88103058(void) {
 }
 
 // PORT: Util_Free is declared in port_types.h
-extern s32 D_880068B4;
+
 void func_88103080(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B4 = 1;
@@ -70,7 +71,8 @@ void func_881030BC(void) {
 
 /* mkdraft:func_881030F4 begin */
 extern s32 GbTower_PollPortState(s8);
-extern s8 D_8800EF41;
+extern s32 func_8005A228(s8);
+
 
 // Per-frame update of the GB Tower port menu state at D_88104E90. The u8 at +0xD0 counts
 // 0 -> 1 -> 2 and then runs the sequence held in the s8 at +0xD1: 1 runs the GbTower_PollPortState
@@ -162,13 +164,15 @@ void func_881030F4(void) {
 }
 /* mkdraft:func_881030F4 end */
 
-extern s32 D_8800687C;
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
 extern s32 func_800472E0(u8 *arg0);// PORT: as defined in game/src/47580.c
 // PORT: func_8004C54C is declared in port_types.h
 extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);// PORT: as defined in game/src/47580.c
-extern void func_88002820(s32, s32, s32, void *, s32, s32, void *); // PORT: void * where the definition takes a pointer
+extern void func_88002820(s16 x, s16 y, s8 style, u8 **text, u16 count, s16 spacing, F29TextMask *mask); // PORT: as defined in src/fragments/pokemon_lab_support/fragment29_168330.c
+
+extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw); // PORT: as defined in src/47580.c
+extern void func_88002820(s16 x, s16 y, s8 style, u8 **text, u16 count, s16 spacing, F29TextMask *mask); // PORT: as defined in src/fragments/pokemon_lab_support/fragment29_168330.c
 
 void func_881033FC(void) {
     typedef struct {
@@ -212,10 +216,10 @@ void func_881033FC(void) {
                    (s16)(*(s16 *)((u8 *)D_88104E90 + 0x2C) * 0x1A + 0xC5));
 }
 
-extern unk_func_881035C0 D_88006020;
-extern u8 D_8800686D[];
-extern u8 D_8800ED50[];
 // PORT: Util_Malloc is declared in port_types.h
+
+
+
 extern u8 func_88A01074(u8, u8, s32);
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
 extern u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8, s32 *, s32 *, s32 *, s32 *, u8, u8);
@@ -224,7 +228,7 @@ s32 func_881035C0(u8 arg0) {
     u32 i;
     s16 selected = 0;
     u8 slot;
-    unk_func_881035C0 mask = D_88006020;
+    unk_func_881035C0 mask = *(unk_func_881035C0 *)D_88006020;
     u8 *node;
 
     D_88104E90 = Util_Malloc(212);
@@ -254,7 +258,7 @@ s32 func_881035C0(u8 arg0) {
     slot = func_88004804(0, 3, 80, 140, 0, 3, 255, 255, 255,
                          (s32 *)func_881030F4, (s32 *)func_881033FC,
                          (s32 *)func_88103058, (s32 *)func_88103080, 0, 0);
-    node = D_8800ED50 + slot * 76;
+    node = (u8 *)D_8800ED50 + slot * 76;
     *(u8 **)D_88104E90 = node;
     *(s16 *)(*(u8 **)D_88104E90 + 16) = 479;
     *(s16 *)(*(u8 **)D_88104E90 + 18) = 146;

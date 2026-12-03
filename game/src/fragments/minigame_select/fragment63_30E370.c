@@ -8,8 +8,8 @@
 #include "3A00.h"
 #include "40600.h"
 #include "4CC20.h"
+#include "fragment64_shared.h"
 #include "geo.h"
-
 
 extern void func_87E10EA8(s32);
 extern void func_87E10E64(s32);
@@ -31,7 +31,6 @@ void func_87E0AA00(void *arg0) {
     func_87E10F2C(entry[2]);
 }
 
-extern u8 *D_87F119DC;
 extern void func_87F0B4AC(void *, void *, void *, void *);
 extern void func_87E13558(void *, f32, f32, f32, s32);
 void func_87E0AA8C(void) {
@@ -42,7 +41,6 @@ void func_87E0AA8C(void) {
     func_87E13558(D_87F119DC, -34.0f, 11.0f, 0.0f, 6);
 }
 
-extern Gfx *D_800D0510;
 extern void GeoRender_ApplyMaterialState(void);
 void func_87E0AAE4(s32 arg0, s32 arg1) {
     void *context;
@@ -110,7 +108,6 @@ extern void func_87F0B2F4(u8 *, s16 *, f32, f32, f32, s32, s32);
 // func_87F0B2F4 then starts an animation with the 0x14000 flag word.
 // func_87E0168C and the three func_87E134xx calls run whether or not the entry
 // allocation succeeded.
-
 
 void func_87E0AC8C(u8 *arg0) {
     u8 *obj;
@@ -195,7 +192,6 @@ void func_87E0AE64(void *arg0) {
     }
 }
 
-
 // Walks the node list at arg0 + 0x28 and for each node submits its state
 // (the object at node + 0x38's offset 0xC) to func_87F0B1A4 with the node's
 // position floats at offsets 0x48..0x50 (the second offset shifted by
@@ -235,7 +231,6 @@ extern s32 func_87F0E610(u8 *, u8 *);
 extern s32 func_87F0E630(u8 *, u8 *);
 extern s32 Audio_PlayDefaultSound(s32);
 extern void func_87F0277C(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
-
 
 s32 func_87E0B0EC(u8 *arg0) {
     s32 result = 2;
@@ -296,16 +291,11 @@ s32 func_87E0B0EC(u8 *arg0) {
 }
 
 /* mkdraft:func_87E0B2CC begin */
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16);
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 extern void func_87F061F0(void);
 extern void func_87F06240(s32, s32, f32, f32, s32);
-extern f32 D_80087E50[];
-
 
 void func_87E0B2CC(void *arg0) {
     f32 temp_fs0;

@@ -8,6 +8,8 @@
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "3E40.h"
 #include "3280.h"
+#include "controller.h"
+#include "fragment30_globals.h"
 
 
 extern F31Panel D_88234680[];
@@ -35,7 +37,7 @@ typedef struct {
     s32 unk28;
     s32 unk2C;
 } F31Menu;
-extern u8 D_88006020[];
+
 extern u8 *D_88234568[];
 extern s32 func_88002958(u8 **, u16, s32, s16);
 // PORT: func_8004C874 is declared in port_types.h
@@ -82,7 +84,7 @@ extern void D_88000E4C(void);
 extern void Input_SetRepeatController(s32);
 // PORT: Util_Free is declared in port_types.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern s32 D_80087200;
+
 extern s32 D_88234564;
 
 // k frames at 60 fps, scaled to the current frame rate and rounded half away from zero.
@@ -234,14 +236,10 @@ void func_88205200(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_88205200 end */
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094E00[];
-extern Gfx D_80094F50[];
-extern void *D_8800ECC4;
-extern void *D_8800ECC0;
-extern u8 D_8800686D[];
-extern void *D_8800687C;
+
+
+
+
 extern void *D_88234588[];
 extern s32 func_8004D1FC(void *);
 extern s32 func_8004D27C(void *, s32, s32);
@@ -288,7 +286,7 @@ void func_882052F8(void) {
     func_88205200(388,311-D_88234680[0].y);
     if(D_88234680[0].state!=3) {
         gSPDisplayList(D_800D0510++,D_80094E00);
-        func_88000808(D_8800686D[-1],54,34-D_88234680[0].x,0,0x200000);
+        func_88000808(*(u8 *)&D_8800686D[-1],54,34-D_88234680[0].x,0,0x200000);
     }
     gSPDisplayList(D_800D0510++,D_80094F50);
     func_800498C4();

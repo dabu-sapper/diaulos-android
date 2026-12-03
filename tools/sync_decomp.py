@@ -19,7 +19,7 @@ side, so the port's form of them survives the merge unchanged. Typing those acce
 Afterwards: resolve conflicts (`git diff --name-only --diff-filter=U` does not apply, grep for '<<<<<<<'), update
 game/UPSTREAM.md, rebuild the decomp at <to> (make extract && make rom) and run tools/regen_generated.sh.
 """
-import pathlib, re, subprocess, sys
+import difflib, pathlib, re, subprocess, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 game = root / "game"
@@ -122,7 +122,9 @@ def hold_functions(base, theirs, names):
         new, old = tt[s:e], bt[bf[name][0]:bf[name][1]]
         if new == old:
             continue
-        used = set(re.findall(r"\b[A-Za-z_]\w*\b", new)) & names
+        # only the lines the decomp changed count: a function that merely mentions such a struct elsewhere is merged
+        changed = [l[1:] for l in difflib.ndiff(old.split("\n"), new.split("\n")) if l[:1] in "+-"]
+        used = set(re.findall(r"\b[A-Za-z_]\w*\b", "\n".join(changed))) & names
         if name.startswith("struct "):
             # a layout-divergent struct whose field types changed (not only names or pointee types) keeps its old
             # definition, so the port's code that reads it (held functions included) still sees its layout

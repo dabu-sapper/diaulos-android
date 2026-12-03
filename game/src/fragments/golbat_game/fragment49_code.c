@@ -2695,7 +2695,7 @@ extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definitio
 extern void func_87F024CC(void);
 extern void func_87F0252C(void *, void *, void *, s32);
 extern void func_87F024F4(void *, void *, s32);
-extern u8 D_80126420[];
+// PORT: D_80126420 is declared in geo.h
 extern void func_87F029B8(void *, s32);
 extern void func_87F0D48C(void *, void *, void *);
 extern void func_87F02CB0(void *, s32);

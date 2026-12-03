@@ -79,8 +79,8 @@ s32 func_86B00158(s32 arg0, SceneDirectionalLight *arg1) {
 extern s32 D_86B18118[];
 extern s32 D_86B18128[];
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 extern s32 func_8004D1FC(u8 *arg0);
 
 #define TEX_W_86B001C4(t) ((f32)(u32)((u16 *)(t))[0])
@@ -2866,8 +2866,8 @@ void func_86B081B4(void) {
 
 
 /* mkdraft:func_86B08214 begin */
-extern u8 D_80094E78[];
-extern u8 D_80094F50[];
+// PORT: D_80094E78 is declared in a header
+// PORT: D_80094F50 is declared in a header
 extern s32 func_8004D1FC(u8 *arg0);
 extern u16 D_80094904;
 extern Gfx *D_800D0510;
@@ -3316,7 +3316,7 @@ void func_86B09834(void) {
     }
 #define COL86B0990C(off) (*(s32 *)(D_86B17A78 + (off)))
 extern void func_87F0D600(u8 *, s32, s32, s32, f32, f32);
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 
 void func_86B0990C(void) {
     f32 inv;

@@ -54,7 +54,6 @@ void func_8290299C(u8 arg0) {
     D_82918978 = record->unk_1C;
 }
 
-extern Gfx *D_800D0510;
 extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80045DB4(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 

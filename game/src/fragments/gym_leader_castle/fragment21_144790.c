@@ -444,8 +444,6 @@ void Fragment21_DrawTexturedBorder(s32 x, s32 y, s32 width, s32 height) {
 
 
 /* mkdraft:func_82505A64 begin */
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 #ifndef ROUND_MAX
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 #endif
@@ -508,8 +506,6 @@ extern Fragment21Context D_82508FF0;
 // D_8250900C/D_82509010; D_82509014's x/y pair follows.
 extern F21TextOffsets D_8250900C;
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 // PORT: func_8004D19C is declared in port_types.h
 // PORT: func_8004C54C is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h
@@ -1124,7 +1120,6 @@ void Fragment21_UpdateContextAndRecords(void) {
     }
 }
 
-extern Gfx *D_800D0510;
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 
 

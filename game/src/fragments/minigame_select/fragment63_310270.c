@@ -8,6 +8,7 @@
 #include "3A00.h"
 #include "40600.h"
 #include "4CC20.h"
+#include "fragment64_shared.h"
 #include "geo.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
@@ -37,7 +38,6 @@ int ListSlots_FindSelectedRecord(void *context) {
     return result;
 }
 
-extern void *D_87F119DC;
 extern void func_87F0B4AC(void *, f32 *, f32 *, s16 *);
 void func_87E0C93C(void) {
     void *state = D_87F119DC;
@@ -48,7 +48,6 @@ void func_87E0C93C(void) {
         (s16 *)((u8 *)state + 0x42));
 }
 
-extern Gfx *D_800D0510;
 extern void GeoRender_ApplyMaterialState();
 void func_87E0C974(s32 arg0, s32 arg1) {
     void *context;
@@ -100,7 +99,6 @@ void func_87E0CA2C(void *arg0, s32 arg1) {
     func_87F0BD30(entry + 0xDC, 0x140, 0x24, color1);
     ListSlots_ResetEntryState(arg0, arg1);
 }
-
 
 void func_87E0CB88(void) {
     func_8004C8C0(0x1B2);
@@ -523,7 +521,6 @@ void func_87E0DAE0(void *arg0, s32 arg1) {
     func_87E0CC18(arg0);
 }
 
-
 extern void func_87E13558(u8 *, f32, f32, f32, s32);
 extern void Audio_PlayDefaultSound(u16);
 void ListSlots_UpdateEntryCycling(u8 *context) {
@@ -566,12 +563,10 @@ s32 func_87E0DC78(u8 *arg0) {
     return result;
 }
 
-extern void *D_87F119D8;
 extern void func_87F026E8(void *, void *);
-extern f32 D_80087E50[];
+
 extern void Audio_PlayDefaultSound(u16);
 extern void func_87F0B4AC(void *, f32 *, f32 *, s16 *);
-extern void * D_87F119DC;
 void ListSlots_UpdateTransferAnimation(void) {
     u8 *state;
     u8 *context;
@@ -611,7 +606,6 @@ void ListSlots_UpdateTransferAnimation(void) {
 }
 
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
-
 
 void func_87E0DE34(void *arg0)
 {
@@ -674,7 +668,6 @@ void func_87E0DE34(void *arg0)
   }
 }
 
-
 s32 func_87E0E110(void *arg0) {
     s32 sp24 = 0;
     s32 *sp20;
@@ -705,7 +698,6 @@ s32 func_87E0E110(void *arg0) {
 
     return sp24;
 }
-
 
 void func_87E0E2C8(void *arg0) {
     s32 *var_v1 = *(s32 **)((u8 *)arg0 + 56);
@@ -750,7 +742,6 @@ void func_87E0E32C(void) {
 /* mkdraft:func_87E0E32C end */
 
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
-
 
 void func_87E0E3EC(u8 *arg0) {
     SlotRecord *record = (SlotRecord *)(*(u8 **)(arg0 + 4) + 0x2190);
@@ -808,7 +799,6 @@ void func_87E0E3EC(u8 *arg0) {
 #define M2C_CARRY 0
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
-
 
 s32 func_87E0E714(u8 *arg0) {
     s32 sp24;
@@ -905,10 +895,7 @@ extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16);
 // PORT: func_8004D19C is declared in port_types.h
 extern void func_87F0BD48(void *);
 extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
-extern f32 D_80088E50[];
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
-extern Gfx * D_800D0510;
+
 void ListSlots_DrawPanel(void *context) {
     typedef union { struct { u8 r, g, b, a; } channels; u32 packed; } SlotPanelColor;
     typedef struct { u8 flags; u8 unk_01[3]; SlotPanelColor color; } SlotPanelIcon;

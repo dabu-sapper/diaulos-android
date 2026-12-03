@@ -1121,7 +1121,7 @@ loop:
 
 /* Rest of this object's .data, after func_86702E50's counter (0x8670BE68). */
 extern s32 D_1000000;
-extern u8 D_80126420[];
+// PORT: D_80126420 is declared in geo.h
 f32 D_8670BE6C = 3.0f;
 f32 D_8670BE70 = 0.55f;
 s16 D_8670BE74[2] = { 0x2C0, 0 };

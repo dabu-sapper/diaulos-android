@@ -16,6 +16,7 @@
 #include "7A50.h"
 #include "fragment17.h"
 #include "geo.h"
+#include "controller.h"
 
 // The constructor enumerates 100 rectangle names for each clipping buffer.
 
@@ -42,11 +43,10 @@ extern s16 D_822106CC, D_822106CE;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 // PORT: func_800503A4 is declared in 4F800.h
 
-
-extern Gfx *D_800D0510;
 // Declarations shared with fragment17_1162A0.c (one object before the split).
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
-extern f32 D_80087E50[];
+extern Gfx *Gfx_AllocDisplayList(s32);
+
 extern s32 StageContext_GetFadeMode(void);
 extern s32 StageContext_GetFadeMode(void); extern void func_800086A4(s32); extern void StageFade_StartFromOpaque(s32); extern void func_80064D28(void); extern void func_8220B930(void); extern void func_8220C340(void); extern void func_82204148(void); extern s32 func_82208A1C(s32); extern void func_800548C4(void *); extern void func_80051D64(s32, s32); extern s32 D_8220DA0C; extern u8 D_8220EC28[];
 extern s32 StageFade_StartFromTransparent(s32);
@@ -62,8 +62,8 @@ extern s32 func_82205C14(s32, void *);
 // PORT: main_pool_get_available is declared in main_pool.h
 extern u32 func_800060E8(void);
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern void *D_80087200;
 // PORT: func_8004C874 is declared in port_types.h
+
 extern void BgStage_DrawFrame();
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
@@ -469,7 +469,6 @@ void func_82209E90(void) {
     D_822106B0[6] = 0.0f;
 }
 
-
 s32 func_82209EA8(void) {
     switch (D_822106B2) {
         case 0:
@@ -761,7 +760,6 @@ s32 func_8220AC64(void) {
     return result;
 }
 
-
 void func_8220ACF4(void) {
     D_822106BA = -1;
 }
@@ -774,12 +772,10 @@ s32 func_8220AD10(void) {
     return D_822106B8;
 }
 
-
 void func_8220AD1C(s16 *arg0) {
     arg0[0] = D_822106CC;
     arg0[1] = D_822106CE;
 }
-
 
 void func_8220AD38(s32 arg0, void *arg1) {
     void *temp_v0;
@@ -791,7 +787,6 @@ void func_8220AD38(s32 arg0, void *arg1) {
     }
 }
 
-
 void func_8220AD70(s32 arg0, void *arg1) {
     void *temp_v0;
 
@@ -801,7 +796,6 @@ void func_8220AD70(s32 arg0, void *arg1) {
         (*(s16 *)((u8 *)(arg1) + (2))) = (s16) (*(s16 *)((u8 *)(temp_v0) + (0xE)));
     }
 }
-
 
 void func_8220ADA8(s32 arg0, void *arg1) {
     void *temp_v0;
@@ -820,7 +814,6 @@ s32 func_8220ADE0(s32 arg0) {
     }
     return result;
 }
-
 
 s32 func_8220AE10(void) {
     return D_822106B2 == 3;

@@ -37,7 +37,7 @@ extern ControllerState *D_80087208;
 extern ControllerState *D_8008720C;
 
 // Defined in src/6670.c.
-void func_80006148(ControllerState *controller);
+void func_80006148(ControllerState *arg0); // PORT: as defined in src/6670.c
 void func_80006158(void);
 s32 func_800061C4(ControllerState *controller);
 

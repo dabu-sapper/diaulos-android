@@ -4,7 +4,7 @@ This directory is the `src/`, `include/` and `lib/ultralib/` of the Pokémon Sta
 [team-hippodrome/pokestadiumgs](https://github.com/team-hippodrome/pokestadiumgs), with the port's changes edited in
 place (marked `PORT` where they are port-only).
 
-Last synced with: `0f66da4a` (`master`, decomp PR #2776)
+Last synced with: `a8834dc1` (`master`, decomp PR #2777)
 
 `README.md` is the decomp's own README.
 
@@ -40,3 +40,14 @@ SceneBackgroundRequest, SceneLoadQueue, SceneLoadContext, SceneLoadResult, and G
 S1_unk_D_86002F34_000_014 and SceneAnimationBank, which are read from N64-layout data. Display objects that live in
 storage the lifter sizes for the N64 (`unsigned char[N64 size]` in lift_data.c, e.g. fragment 53's D_86510010) are
 not host objects: code that indexes them stays in the port's form until the lift gives them host-sized storage.
+
+Shared globals (decomp PR #2777): the decomp moved most local `extern` declarations into central headers
+(variables.h, fragment30_globals.h, fragment64_shared.h). Where a central type would change how the port's code or the
+data lifter treats a global, the port keeps its own view, with a PORT note:
+- `D_80126420` is declared in geo.h as `S1_GraphNode[1]` (the decomp's `u8[]` would let the lifter place the
+  0x30-byte host node in 0x18 N64 bytes).
+- `D_88006020` is `F29TextMask[1]` (moved to fragment30_globals.h) so it is lifted in host layout.
+- `D_87F11980` is `u8 *` and `D_87F119DC` is `void *`: both objects are read at N64 byte offsets and their decomp
+  types have pointer fields.
+When a global's central type becomes a pointer, check the port's own lines for integer arithmetic on it
+(`X += 8` on a `Gfx *` skips 8 commands).

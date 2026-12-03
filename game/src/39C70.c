@@ -108,8 +108,8 @@ void GeoRender_ResetTransformStack(void) {
 }
 
 void func_800393F0(S1_Vec3f *arg0) {
-    S1_Vec3f *vec = (S1_Vec3f *)&D_80126010;
-    s32 *counter = (s32 *)((u8 *)&D_80126010 + 0x180);
+    S1_Vec3f *vec = D_80126010.vectors;
+    s32 *counter = &D_80126010.top;
     vec[*counter + 1].x = vec[*counter].x * arg0->x;
     vec[*counter + 1].y = vec[*counter].y * arg0->y;
     vec[*counter + 1].z = vec[*counter].z * arg0->z;

@@ -1,11 +1,11 @@
 #include "global.h"
 #include "fragment51.h"
 #include "3FBE0.h"
+#include "fragment64_shared.h"
 #include "geo.h"
 
 
 /* mkdraft:func_86303F50 begin */
-extern Gfx *D_800D0510;
 extern u8 *D_863075D8;
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *arg0);// PORT: as defined in game/src/4CC20.c
@@ -33,7 +33,6 @@ void func_86303F50(s32 arg0, s32 arg1) {
 /* mkdraft:func_86303F50 end */
 
 /* mkdraft:func_863040C4 begin */
-extern Gfx *D_800D0510;
 extern u8 *D_863075D8;
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *arg0);// PORT: as defined in game/src/4CC20.c
@@ -56,9 +55,7 @@ void func_863040C4(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_863040C4 end */
 
-s32 func_87F026E8(void *, void *); // PORT: void * where the definition takes a pointer
-extern s32 D_87F119D8;
-extern void *D_87F119DC;
+s32 func_87F026E8(void *, void *);
 
 void func_8630421C(void)
 {
@@ -101,8 +98,6 @@ void func_86304318(f32 x, f32 y, f32 z, f32 scale, u8 kind) {
 }
 
 /* mkdraft:func_863043E4 begin */
-extern s32 D_87F119D8;
-extern void *D_87F119DC;
 extern u8 *D_863075D8;
 extern s32 func_87F026E8(void *, void *); // PORT: void * where the definition takes a pointer
 

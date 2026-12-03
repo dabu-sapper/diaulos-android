@@ -9,6 +9,7 @@
 #include "71E10.h"
 #include "728D0.h"
 #include "audio_cue_dispatch.h"
+#include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_81606F88(s32, s32, f32, s32);
@@ -518,7 +519,6 @@ s32 func_81308014(void) {
 s32 D_81311F84[] = { 7680, 38400 };
 f32 D_81311F8C = 0.43f;
 
-extern Gfx *D_800D0510;
 extern void func_81605950(void);
 extern void *func_8160771C(u16 arg0, u16 arg1, u16 arg2);
 extern void func_816059CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *color);
@@ -530,8 +530,6 @@ extern void func_81608550(s32, s32, s32, s32, f32);
 extern void func_8160324C(f32 alpha);
 extern void func_81603984(s32 arg0, s32 arg1);
 extern void func_8160852C(void);
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 #define SCALE (*(f32 *)(arg0 + 0x137D0))
 #define OWNER (*(u8 **)(arg0 + 0x137AC) + 0x15370)
 #define sx (x0 + i * 0x80)
@@ -622,8 +620,6 @@ extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 extern void func_816048E0(s32, s32, s32, s32, f32);
 extern f32 (*D_8160BD00)(f32);
 extern void func_81607408(void);
-extern Gfx *D_800D0510;
-extern Gfx D_80094D90[];
 void func_8130881C(u8 *arg0, void *arg1) {
     f32 fx;
     f32 fy;
@@ -1103,13 +1099,13 @@ void func_813098B0(void *arg0) {
     func_800226C0(0x12);
 }
 
-extern u8 D_800CE060[];
+
 void func_81309928(struct State *arg0) {
     struct State { u8 pad[0x137D0]; f32 value; u8 gap[0x10]; s32 dirty; u8 gap2[0xF]; u8 idx; };
     u8 *record;
     u16 a1;
     s32 v1;
-    record = D_800CE060 + arg0->idx * 0x28;
+    record = ((u8 *)D_800CE060) + arg0->idx * 0x28;
     a1 = *(u16 *)(record + 0xC);
     arg0->value = 16.0f;
     v1 = *(u16 *)(record + 0xC);
@@ -1133,7 +1129,6 @@ void func_81309ACC(u8 *arg0) {
 }
 
 extern f32 func_816092FC(void);
-extern u8 D_800CE060[];
 void func_81309AE0(void *arg0) {
     struct State {
         u8 pad0[0x137D4];

@@ -1,3 +1,4 @@
+#include "fragment64_shared.h"
 #include "global.h"
 #include "fragment51.h"
 #include "fragments/minigame_actor_framework/fragment48.h"
@@ -79,8 +80,6 @@ void func_86305E20(u8 *arg0) {
         func_800277F0(0x6F04, position);
     }
 }
-
-extern void *D_87F119DC;
 
 typedef struct {
     f32 x;
@@ -201,14 +200,12 @@ void func_863060CC(s32 arg0) {
 
 /* mkdraft:func_863060FC begin */
 extern u8 *D_863075D8;
-extern void *D_87F119DC;
 extern f32 D_86307590;
 extern f32 D_86307594;
 extern f32 D_86307598;
 extern f32 D_8630759C;
 extern f32 D_863075A0;
-extern f32 D_80087E50[];
-extern f32 D_80088E50[0x1000];
+
 extern void func_800277F0(u16, void *);
 
 // Per-frame update of the overlay state at D_87F119DC, gated on the mode word
@@ -294,8 +291,6 @@ void func_863060FC(void **arg0) {
 }
 /* mkdraft:func_863060FC end */
 
-extern void *D_87F119DC;
-
 // Advances the screen tint state at D_87F119DC by one frame. The mode word at
 // +0xC holds two fade bits: while 0x1000000 is set the tint is white and its
 // alpha at +0xC7 fades from 255 to 0 as the frame counter at +0x1C goes from 0
@@ -378,7 +373,6 @@ void func_86306690(u8 *arg0, s8 *arg1) {
 // leaving +-250 updates the scores and sets the flag.
 extern f32 D_863075A4;
 extern f32 D_863075A8;
-extern void *D_87F119D8;
 extern void func_87F026E8(void *, void *);
 
 typedef struct {
@@ -432,7 +426,7 @@ void func_86306710(void **arg0) {
         if (*(f32 *)((u8 *)D_87F119DC + 0x48) < -350.0f || *(f32 *)((u8 *)D_87F119DC + 0x48) > 350.0f ||
             *(f32 *)((u8 *)D_87F119DC + 0x4C) < -350.0f || *(f32 *)((u8 *)D_87F119DC + 0x4C) > 350.0f ||
             *(u8 *)((u8 *)D_87F119DC + 0x41) == 0) {
-            func_87F026E8(D_87F119D8, D_87F119DC);
+            func_87F026E8(D_87F119D8, ((u8 *)D_87F119DC));
             ((Unk86306710Ctx *)D_863075D8)->unk_8F28 = 1;
             ((Unk86306710Ctx *)D_863075D8)->unk_8F2C = 0;
         }
@@ -450,7 +444,7 @@ void func_86306710(void **arg0) {
     if (*(s32 *)D_863075D8 == 5) {
         *(s32 *)((u8 *)D_87F119DC + 0xC) |= 0x20000000;
     }
-    func_86306690(D_87F119DC, arg0);
+    func_86306690(((u8 *)D_87F119DC), arg0);
     func_8630665C(arg0);
 }
 

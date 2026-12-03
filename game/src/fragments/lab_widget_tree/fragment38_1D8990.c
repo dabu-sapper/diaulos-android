@@ -8,6 +8,7 @@
 #include "C180.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "3E40.h"
+#include "fragment30_globals.h"
 
 
 extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
@@ -32,8 +33,8 @@ extern u8 func_88004804(s32,s32,s16,s16,s32,s32,u8,u8,u8,s32 *,s32 *,s32 *,s32 *
 // PORT: Util_Malloc is declared in port_types.h
 // PORT: Util_Free is declared in port_types.h
 extern void Input_SetRepeatController(s32);
-extern u8 D_88006020[];
-extern u8 D_8800ED50[];
+
+
 extern u8 D_889041B8;
 void LabPC_DrawSelectableTextList(void *parent, LabPCTextList *list) {
     u8 height = func_800472B8(list->font);
@@ -66,10 +67,8 @@ void func_889035A0(void *arg0, u8 *arg1, s16 arg2, s16 arg3) {
     (*(s32 *)((u8 *)(arg0) + (0x10))) = 0;
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094DE0[];
-extern u8 D_88005FA0[];
-extern u8 *D_8800687C;
+
+
 extern s32 func_80048E30(u8 *,s32,s32,const char *,s32);
 extern s32 func_80049290(s32,s32,const char *);
 void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane) {
@@ -87,7 +86,7 @@ void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
     func_880008B0(pane->x + 354, pane->y + 269, 157);
     func_800498C4();
-    func_880006BC(D_88005FA0);
+    func_880006BC(&D_88005FA0);
     func_800496A4(8, 1);
     y = pane->y + 165;
     for (i = 0; i < pane->count; i++, y += 26) {
@@ -96,7 +95,7 @@ void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane) {
         names[i] = move == 252 ? func_8004C874(69, 19) : (const char *)func_80062CE0(move);
         func_80048E30(D_8800687C, pane->x + 354, y, names[i], 1);
     }
-    func_880006E0(D_88005FA0);
+    func_880006E0(&D_88005FA0);
     func_800496A4(4, 0);
     x = pane->x + 354;
     y = pane->y + 277;

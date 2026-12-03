@@ -30,8 +30,6 @@ void func_82000CE0(void);
 #include "4EE50.h"
 
 // Shared fragment 16 state owned by fragment16_code.c and the fragment data.
-extern Gfx *D_800D0510;
-
 void func_82000DE0(void) {
 }
 

@@ -8,6 +8,7 @@
 #include "dp_intro.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "3EA20.h"
+#include "fragment30_globals.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_880015F4(s16, s16, u16, u16, s16*, s32, s32, s32);
@@ -35,18 +36,18 @@ extern s32 D_88234568;
 extern s32 D_8823457C;
 extern Quad800548C4 D_88234588;
 extern void *D_80128C64;
-extern s32 D_8800ECC0;
-extern s32 D_8800ECC4;
-extern s32 D_8800ECC8;
+
+
+
 extern s32 D_8800ECDC;
 extern s32 D_8800ECF0;
 extern s32 D_8800ECF4;
 extern s32 D_8800ECF8;
-extern s32 D_8800ECFC;
+
 extern s32 D_8800ED00;
-extern s32 D_8800ED04;
+
 extern s32 D_8800ED08;
-extern s8 D_88006868;
+
 
 
 void func_8821CE40(s32 arg0) {
@@ -143,8 +144,6 @@ void func_8821CE40(s32 arg0) {
     D_882345D4 = 0;
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E00[];
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 void func_8821D308(void) {
     if (func_88205D7C()) {
@@ -298,7 +297,7 @@ M2C_UNK func_8004C398();                            /* extern */
 void func_8821CE40(s32 arg0);                     /* extern */
 /* PORT: main_pool_pop_state is declared in main_pool.h */               /* extern */
 /* PORT: main_pool_push_state is declared in main_pool.h */              /* extern */
-extern s32 D_8800687C;
+// PORT: D_8800687C is declared in a header
 
 s32 func_8821D848(s32 arg0, M2C_UNK arg1) {
     void *sp24; // PORT: a pointer (was 32-bit)

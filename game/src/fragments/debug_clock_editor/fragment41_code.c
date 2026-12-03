@@ -179,8 +179,6 @@ s32 func_88C00084(void) {
     return result;
 }
 
-extern Gfx* D_800D0510;
-
 void func_88C006B8(void) {
     GfxImage_FillRectangle(&D_800D0510, 50, 90, 293, 155, 0x7C67);
     func_800498C4();
@@ -368,7 +366,6 @@ void func_88C00CE4(f32 arg0, s32 arg1) {
 }
 /* mkdraft:func_88C00CE4 end */
 
-extern u8 D_80094E38[];
 extern void BgStage_DrawFrame(void);
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h

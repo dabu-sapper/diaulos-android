@@ -109,7 +109,6 @@ void func_88307DA4(void) {
 }
 
 
-extern Gfx *D_800D0510;
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
 extern void func_88000510(u8 *, s8);

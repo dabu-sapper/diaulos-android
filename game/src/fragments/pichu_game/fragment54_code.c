@@ -2016,7 +2016,7 @@ extern void func_86601188(s32, s32);
 
 // This file's .data from D_86606710 up to func_866049D4's statics
 // (0x86606710 .. 0x86606EBF).
-extern u8 D_80126420[];
+// PORT: D_80126420 is declared in geo.h
 extern u8 D_1000000[];
 s32 D_86606710 = 0x0;
 s32 D_86606714 = 0x0;

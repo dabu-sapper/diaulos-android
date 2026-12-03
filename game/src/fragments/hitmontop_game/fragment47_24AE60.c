@@ -1162,9 +1162,6 @@ void func_86006D64(s32 state) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c

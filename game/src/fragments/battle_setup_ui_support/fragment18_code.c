@@ -104,8 +104,6 @@ s32 func_8170024C(void)
 }
 /* mkdraft:func_8170024C end */
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);// PORT: as defined in game/src/47580.c

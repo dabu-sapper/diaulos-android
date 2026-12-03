@@ -11,6 +11,7 @@
 #include "65820.h"
 #include "4CC20.h"
 #include "47580.h"
+#include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void Font_DisableTwoCycleTexturing(void);
@@ -108,7 +109,7 @@ void func_8F400198(void) {
     Dma_CopyChunks(D_8F4020E4, temp_v0, temp_v0 + 0xBDC);
 }
 
-extern void *D_80087200;
+
 extern s32 func_80042FBC(void *, s32);
 extern s32 func_8004B7E0(s32, void *);
 extern f32 func_8004B888(s32);
@@ -676,11 +677,9 @@ void func_8F4015FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 
 extern void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2);// PORT: as defined in game/src/4420.c
 extern void func_8F4001CC(void);
-extern void *D_80087200;
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
+
 extern void func_8F4015FC(s32, s32, s32, s32, s32, s32);
-#define GFX_DL (*(Gfx **)&D_800D0510)
+#define GFX_DL D_800D0510
 void func_8F401750(void) {
     s16 temp_a3;
     u8 *temp_t2;
@@ -701,8 +700,7 @@ void func_8F401750(void) {
 }
 
 /* mkdraft:func_8F401828 begin */
-extern u8 D_80094E38[];
-#define GFX_DL (*(Gfx **)&D_800D0510)
+#define GFX_DL D_800D0510
 
 // Draw the 40x40 preview thumbnail of grid cell D_8F402102: column (*index % 16) and
 // row ((*index / 16) % 10), offset from D_8F402048/D_8F40204C.
@@ -770,7 +768,7 @@ void func_8F401918(s32 arg0) {
     func_8F400EE0(sp1C, sp18);
     func_80008648();
 }
-extern void *D_80087200;
+
 
 s32 func_8F401A08(s16 *arg0) {
     s32 sp1C;
@@ -817,7 +815,7 @@ s32 func_8F401A08(s16 *arg0) {
     return sp1C;
 }
 extern void func_8F4001CC();
-extern void *D_80087200;
+
 s32 func_8F401B74(s32 arg0) {
     s32 sp1C;
 
@@ -832,7 +830,7 @@ s32 func_8F401B74(s32 arg0) {
 
 extern void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2);// PORT: as defined in game/src/4420.c
 extern void func_8F4001CC(void);
-extern void *D_80087200;
+
 s32 func_8F401BC4(s32 arg0) {
     s32 sp1C;
     s32 sp18;
@@ -959,11 +957,11 @@ void func_8F401D88(void) {
 
 extern void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2);// PORT: as defined in game/src/4420.c
 extern void func_8F4001CC(void);
-extern void *D_80087200;
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
+
 extern void func_8004C4B0(s32);
 extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 // PORT: func_80008514 is declared in port_types.h

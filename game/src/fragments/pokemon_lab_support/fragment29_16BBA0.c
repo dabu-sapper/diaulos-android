@@ -2,10 +2,8 @@
 #include "fragment29.h"
 #include "dp_intro.h"
 #include "3E40.h"
-
-
-extern F29Callbacks D_8800EF50;
 // PORT: Util_Free is declared in port_types.h
+#include "fragment30_globals.h"
 
 void func_88005B60(s32 mode, void (*update)(void), void (*tick)(void), void (*done)(void)) {
     D_8800EF50.mode = mode;
@@ -26,8 +24,9 @@ void func_88005B60(s32 mode, void (*update)(void), void (*tick)(void), void (*do
 }
 
 void func_88005C7C(void) {
-    if (((*(s16 *)((u8 *)(&D_8800EF50) + (8))) != 0) && ((*(s32 *)((u8 *)(&D_8800EF50) + (0))) != 0)) {
-        (*(s32 (**)())((u8 *)(&D_8800EF50) + (0xC)))();
+    // PORT: fields, not N64 offsets (D_8800EF50 is a host F29Callbacks: count +8 -> +0x10, update +0xC -> +0x18)
+    if (D_8800EF50.count != 0 && D_8800EF50.mode != 0) {
+        D_8800EF50.update();
     }
 }
 

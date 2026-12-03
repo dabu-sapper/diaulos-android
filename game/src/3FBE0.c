@@ -6,13 +6,13 @@
 
 
 void ModelRenderer_InitDisplayRoots(void) {
-    GeoNode_CreateContainer(0, &D_80126420);
+    GeoNode_CreateContainer(0, D_80126420);
     GeoNode_CreateContainer(0, &D_80126438);
 }
 
 // PORT: the model object is a host pointer (was s32); field accesses typed
 void func_8003F018(S1_unk_D_86002F58_004_000 *arg0) {
-    func_8003F03C(arg0, &D_80126420);
+    func_8003F03C(arg0, D_80126420);
 }
 
 void func_8003F03C(S1_unk_D_86002F58_004_000 *arg0, void *arg1) {

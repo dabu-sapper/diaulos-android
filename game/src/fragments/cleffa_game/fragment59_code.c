@@ -2884,14 +2884,14 @@ extern void func_8690C7F0(s32);
 
 // PORT: func_8004D19C is declared in port_types.h
 
-extern u8 D_80094E78[], D_80094F50[];
+// PORT: D_80094E78 is declared in a header
 
 extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 
 
 extern void func_87F0A6C8(void *, s32, s32 *, s32 *); // PORT: void * where the definition takes a pointer
 
-extern u8 D_80094F50[];
+// PORT: D_80094F50 is declared in a header
 
 extern s32 func_87F0A688(void *, s32, s32); // PORT: void * where the definition takes a pointer
 
@@ -4626,8 +4626,8 @@ void func_8690C6C4(s32 arg0) {
 }
 
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 extern s32 func_8004410C(void *, s32); // PORT: void * where the definition takes a pointer
 
 void func_8690C7F0(s32 arg0) {
@@ -4993,7 +4993,7 @@ end:
 }
 
 /* mkdraft:func_8690DC88 begin */
-extern s32 D_80087E50;
+// PORT: D_80087E50 is declared in a header
 extern void *D_87F119DC;
 
 

@@ -138,7 +138,7 @@ void func_8AF1DCD4(void) {
     ((Node8AF1DCD4 *)n3)->f02 |= 2;
 }
 
-extern void *D_8AF263C0;
+
 
 
 extern s16 D_8AF2D302;

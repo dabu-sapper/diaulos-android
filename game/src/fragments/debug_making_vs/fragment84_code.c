@@ -11,6 +11,7 @@
 #include "7A50.h"
 #include "641E0.h"
 #include "517E0.h"
+#include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_800496A4(s32, s32);
@@ -21,7 +22,6 @@ void func_80064D28(void);
 
 
 
-extern Gfx* D_800D0510;
 void ParticleGfx_SetPrimColor_fragment84(u8 r, u8 g, u8 b, u8 a) {
     gDPSetPrimColor(D_800D0510++, 0, 0, r, g, b, a);
 }
@@ -46,7 +46,6 @@ void func_8FC000F4(s32 arg0, s32 arg1) {
 }
 void func_8FC000F4_padding(void) {}
 
-extern u8 D_80094DE0[];
 void func_8FC00138(s32 arg0, s32 arg1, s32 arg2) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
     gDPPipeSync(D_800D0510++);
@@ -100,9 +99,7 @@ void func_8FC00558(void) {
     func_8FC003F8(0x186, 0xFF, 0x6E, 0x3C, 0, 0xE1, 0x50);
 }
 
-extern u8 D_80094E38[];
 extern void func_8004D998(s32, s32, void *, s32, s32);
-extern Gfx* D_800D0510;
 void func_8FC0069C(void) {
     s32 p;
     s32 j;
@@ -273,7 +270,6 @@ void func_8FC00B68(void) {
     func_800499EC();
 }
 
-extern Gfx *D_800D0510;
 extern void func_8FC003F8(s16, s16, u16, u16, u8, u8, u8);
 void func_8FC00E90(void) {
     BgStage_DrawFrame();
@@ -874,7 +870,7 @@ void func_8FC02168(void) {
     }
 }
 
-extern void *D_80087200;
+
 void func_8FC021D0(void) {
     func_80064D28();
     if (D_8FC02438 != 0) {

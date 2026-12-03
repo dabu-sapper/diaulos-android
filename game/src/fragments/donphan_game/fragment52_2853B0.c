@@ -14,8 +14,9 @@ void func_8003F114(u8*, s16, s16, void*);
 
 /* mkdraft:func_86406EF0 begin */
 extern u8 *D_86416C00;
-extern u8 *D_87F119DC;
 extern void ModelAnim_SetAnimation(void *, s32);
+#include "fragment64_shared.h"
+extern void func_8003F210(void *, s32);
 extern void func_8002781C(s32, u8, void *);
 
 

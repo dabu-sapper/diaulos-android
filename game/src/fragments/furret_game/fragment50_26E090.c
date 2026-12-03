@@ -16,7 +16,6 @@ struct S1_GraphNode;
 struct S1_MemoryBlock;
 
 extern u8 *D_8620E198;
-extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
 extern u32 D_862091F0[];
 // PORT: func_8004C990 is declared in port_types.h

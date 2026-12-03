@@ -194,9 +194,9 @@ void func_833003B0(s32 arg0) {
     }
 }
 
-extern void *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_800D0510 is declared in a header
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 #define gDL (*(Gfx **)&D_800D0510)
@@ -254,9 +254,9 @@ void func_833005F0(Arg833005F0 *arg0) {
 }
 
 
-extern void *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_800D0510 is declared in a header
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // PORT: func_8004C990 is declared in port_types.h
@@ -1174,10 +1174,10 @@ void func_8330309C(s32 arg0) {
 }
 
 /* mkdraft:func_83303220 begin */
-extern void *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094EC0[];
-extern u8 D_80094F50[];
+// PORT: D_800D0510 is declared in a header
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094EC0 is declared in a header
+// PORT: D_80094F50 is declared in a header
 s32 D_833091F8 = 0;
 s32 D_833091FC = 15;
 s32 D_83309200 = 0;
@@ -1233,7 +1233,7 @@ void func_83303220(void) {
 }
 /* mkdraft:func_83303220 end */
 
-extern void *D_800D0510;
+// PORT: D_800D0510 is declared in a header
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(void *, u16);
 extern void GeoRender_AdvanceFrameCounter(void);

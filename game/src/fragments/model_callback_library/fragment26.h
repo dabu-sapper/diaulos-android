@@ -319,7 +319,7 @@ Gfx * func_8100124C(Gfx *gfx, void *texture, u32 metadata, s32 tmem, s32 tile);
 Gfx * func_81001F14(Gfx *gfx, ParticleTextureSettings26 *settings, s32 format, s32 tile, u32 frame);
 void func_810020E0(Gfx *gfx, ParticleCombineFields26 *values, s32 mode, u8 selector);
 s32 func_810023AC(Func810023ACRangeA *arg0, u8 *arg1, Func810023ACContextA *arg2);
-s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8 selector);
+intptr_t func_810024E0(intptr_t address, void *layerData, s32 mode, u8 *explicitObject, u8 selector);
 void func_8100338C(s32 arg0, Func8100338CStateK *state);
 void func_810033DC(s32 arg0, Func8100338CStateK *state);
 void func_8100343C(s32 arg0, Func8100338CStateK *state);

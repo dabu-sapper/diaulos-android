@@ -77,14 +77,12 @@ void func_8F6000EC(s32 x, s32 y, u8* image) {
     }
 }
 
-extern Gfx D_80094E38[];
 // PORT: func_8004D19C is declared in port_types.h
-extern u8 D_800D0510[];
 void func_8F6001FC(void) {
     Gfx* packet;
     s16 coordinates[2];
 
-    packet = (*((Gfx**)&D_800D0510))++;
+    packet = D_800D0510++;
     gSPDisplayList(packet, D_80094E38);
     if (D_8F600BFE == 1) {
         func_8F6000EC(172, 240, D_8F600C08);

@@ -11,6 +11,7 @@
 #include "audio_cue_dispatch.h"
 #include "fragments/lab_common_support/fragment39.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
+#include "fragment30_globals.h"
 
 
 void LabPC_SwapBytePairContents(LabPCBytePair *arg0, LabPCBytePair *arg1) {
@@ -144,8 +145,8 @@ void func_8822D750(void) {
     D_880068B8 = 0;
 }
 
-extern s32 D_880068B4;
 // PORT: Util_Free is declared in port_types.h
+
 void func_8822D778(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B4 = 1;
@@ -183,8 +184,8 @@ void func_8822D874(void) {
 // PORT: func_8004C54C is declared in port_types.h
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
 extern u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8, s32 *, s32 *, s32 *, s32 *, u8, u8);
-extern u8 D_88006020[];
-extern u8 D_8800ED50[];
+
+
 // Create the two-choice sort dialog and attach its input and lifecycle callbacks.
 void LabPC_CreateSortDialog(s32 collection, void *selection, void *label_override) {
     s32 message;
@@ -222,7 +223,7 @@ void LabPC_CreateSortDialog(s32 collection, void *selection, void *label_overrid
     *(s16 *)(D_88234940 + 22) = 4;
     slot = func_88004804(D_88234940 + 4, 2, 320, 240, 4, 1, 220, 220, 180,
         (s32 *)LabPC_UpdateSortDialogInput, (s32 *)func_8822D874, (s32 *)func_8822D750, (s32 *)func_8822D778, 0, 0);
-    *(u8 **)D_88234940 = D_8800ED50 + 76 * slot;
+    *(u8 **)D_88234940 = (u8 *)D_8800ED50 + 76 * slot;
     D_880068B4 = 0;
 }
 
@@ -311,9 +312,6 @@ void LabPC_UpdateListChoiceDialogInput(void) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 extern u8 *D_88A01C30;
 extern u8 *D_88A01C34;
 extern void func_88002820(s16, s16, s8, u8 **, u16, s16, F31TextMask *);
@@ -376,7 +374,7 @@ void LabPC_DrawListChoiceDialog(void) {
     }
 }
 
-extern s8 D_88006868;
+
 extern void D_88000E4C(void);
 extern s32 func_80049290(s32, s32, const char *);
 void func_8822E290(u8 arg0, LabPCBytePair *arg1, LabPCBytePair *arg2) {

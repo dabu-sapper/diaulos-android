@@ -31,17 +31,17 @@ s32 func_87F01DA0(s32 arg0, void *arg1) {
     case 1:
         switch (*(u32 *)((u8 *)arg1 + 0x20)) {
         case 0:
-            if (*(s32 *)(D_87F11980 + 0xC) == 1) {
+            if (*(s32 *)((u8 *)D_87F11980 + 0xC) == 1) {
                 flag = 1;
             }
             break;
         case 1:
-            if (*(s32 *)(D_87F11980 + 0xC) == 2) {
+            if (*(s32 *)((u8 *)D_87F11980 + 0xC) == 2) {
                 flag = 1;
             }
             break;
         case 2:
-            if (*(s32 *)(D_87F11980 + 0xC) == 3) {
+            if (*(s32 *)((u8 *)D_87F11980 + 0xC) == 3) {
                 flag = 1;
             }
             break;
@@ -76,7 +76,7 @@ void func_87F01E8C(s32 arg0, u8 *arg1) {
                     flag = 3;
                     break;
             }
-            if (flag == *(u32 *)(D_87F11980 + 0xC)) {
+            if (flag == *(u32 *)((u8 *)D_87F11980 + 0xC)) {
                 *(u16 *)(arg1 + 2) |= 2;
             } else {
                 *(u16 *)(arg1 + 2) &= 0xFFFD;
@@ -195,6 +195,6 @@ s32 func_87F02104(void) {
 }
 /* mkdraft:func_87F02104 end */
 
-extern u8 *D_87F11980; extern void func_87F08FA0(u8); extern void func_800503A4(void *); void func_87F022F0(void) { func_87F08FA0(D_87F11980[0x28]); func_800503A4(*(void **)(D_87F11980 + 4)); }
+extern void func_87F08FA0(u8); extern void func_800503A4(void *); void func_87F022F0(void) { func_87F08FA0(((u8 *)D_87F11980)[0x28]); func_800503A4(*(void **)((u8 *)D_87F11980 + 4)); }
 
-extern u8 *D_87F11980; void func_87F02328(void) { D_87F11980[0x28] = 0; }
+void func_87F02328(void) { ((u8 *)D_87F11980)[0x28] = 0; }

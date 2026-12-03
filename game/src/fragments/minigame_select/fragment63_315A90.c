@@ -8,7 +8,7 @@
 #include "geo.h"
 
 
-extern void *D_87F119DC;
+#include "fragment64_shared.h"
 extern void func_87F0B4AC(void *, f32 *, f32 *, s16 *);
 extern void func_87F0D1A8(void *, void *, s32, s32, s32);
 void func_87E12120(void) {
@@ -28,7 +28,6 @@ void func_87E12120(void) {
     }
 }
 
-extern Gfx *D_800D0510;
 
 
 

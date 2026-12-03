@@ -17,7 +17,6 @@
 #include "audio_cue_dispatch.h"
 #include "dp_intro.h"
 #include "fragments/battle_setup_ui_support/fragment18.h"
-
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8 StageContext_GetFadeMode(void);
 void StageContext_SetClearColor(u16);
@@ -37,8 +36,7 @@ void func_82305988(u16, s32);
 void func_823059D4(void);
 void func_823059F0(void);
 void func_82305A0C(void);
-
-
+#include "controller.h"
 
 // Wipe setup words at 0x82305E68, written by func_82302320. It is the first object of this
 // file's .bss (pinned in datamig_bss.ld) so the transition header lands at 0x82305EB0. The
@@ -62,7 +60,6 @@ static f32 sTransitionTail_5EE0;
 //@src/2CA0.c
 
 static F19State5EE4 sState5EE4;
-
 
 void func_82300020(s32 arg0) {
     s16 *base;
@@ -96,7 +93,6 @@ void func_8230009C(void) {
         func_82300020(1);
     }
 }
-
 
 s32 func_823000E8(void) {
     return D_82305EE4 == 0;
@@ -200,12 +196,6 @@ void func_82300368(void) {
             break;
     }
 }
-
-
-extern u8 D_80094E38[];
-
-extern Gfx *D_800D0510;
-
 
 void func_823003B4(s16 *arg0) {
     s32 pad[1]; // FAKE: reserves original stack slots.
@@ -333,8 +323,6 @@ s32 func_82300AD4(void) {
     return result;
 }
 
-
-
 // Slides each row in (case 1), then fades it in; case 3 slides all rows back out.
 // The frame counts are function statics in this file's .data (0x82305B88..0x82305B93),
 // so uopt keeps them in registers across the loops.
@@ -429,7 +417,6 @@ void func_82300AF8(void) {
     }
 }
 
-
 void func_82300F00(void) { D_82305E68[0x74 / 2] = 0; D_82305E68[0x76 / 2] = 0; (*(f32 *)((u8 *)D_82305E68 + 0x78)) = 0.0f; }
 
 void func_82300F1C(void) {
@@ -521,7 +508,6 @@ void *func_823010EC(s32 arg0, s32 arg1, s16 arg2) {
 }
 
 /* mkdraft:func_82301140 begin */
-extern Gfx *D_800D0510;
 // Filled textured rectangle from corner (arg0*4-offset, arg1*4-offset) to
 // (corner + 4*arg2, corner + 4*arg2), offset = arg2*2, with texel steps
 // 0x8000/arg2. The right-edge sums are named s32 locals whose addend is written
@@ -551,9 +537,6 @@ void func_82301140(s32 arg0, s32 arg1, s16 arg2) {
 }
 /* mkdraft:func_82301140 end */
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E78[];
-extern f32 D_80088E50[];
 // PORT: func_8004C990 is declared in port_types.h
 
 
@@ -564,7 +547,6 @@ extern f32 D_80088E50[];
 // for D_82305D88, D_80088E50 and D_82305E68 in that order and the three matching
 // `addiu %lo` in reverse. A do-while that assigns `entry` in a plain preheader
 // statement puts the D_82305D88 `addiu` first and leaves three words wrong.
-
 
 void func_8230125C(void) {
     unk_D_82305D88_entry *entry;
@@ -664,8 +646,6 @@ s32 func_82301494(s32 value) {
     return result;
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 s32 func_823014EC(s32 arg0, u8 *arg1) {
     s32 slot;
     s32 index;
@@ -876,7 +856,6 @@ s32 func_823019F4(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-
 s32 func_82301B2C(s32 arg0, u8 *arg1) {
     s32 one;
     unk_func_82301B2C *sub;
@@ -925,8 +904,6 @@ s32 func_82301B2C(s32 arg0, u8 *arg1) {
 }
 
 /* mkdraft:func_82301C80 begin */
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 
 s32 func_82301C80(s32 arg0, u8 *arg1) {
     s32 height;
@@ -988,10 +965,6 @@ void func_82301DA0(s32 x, s32 y, s32 width, s32 height) {
 }
 
 /* mkdraft:func_82301EF0 begin */
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094E78[];
-
 
 s32 func_82301EF0(s32 arg0, s16 *arg1) {
     s32 pad0; // FAKE: with pad1, enlarges the stack frame to 0x30; score 10 without them.
@@ -1239,7 +1212,6 @@ void func_82302B44(void) {
     func_800499EC();
 }
 
-extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
 void func_82302B8C(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 flip) {
     u8 *tex;
@@ -1323,7 +1295,7 @@ s32 func_823030A4(void) {
 }
 
 extern s32 func_8006A600(s32 arg0, s32 arg1, s32 arg2);
-extern void *D_80087200;
+
 
 // Movement-table walk for one entry of D_82305A74 (0x24 bytes per entry). The four
 // direction bits of the button word at D_80087200+8 select one neighbour index each
@@ -1331,7 +1303,6 @@ extern void *D_80087200;
 // against the function-entry value to decide whether the menu position moved.
 // The index and the button-word base are read through pointer locals so they stay in
 // registers across the four checks instead of being reloaded at each use.
-
 
 s32 func_823030C4(void) {
     s32 result;
@@ -1413,7 +1384,7 @@ s32 func_823030C4(void) {
 }
 
 /* mkdraft:func_82303308 begin */
-extern void *D_80087200;
+
 s32 func_82305A28();
 
 // Controller-driven counter: D_82305E6E is stepped down/up by the 0x200/0x100

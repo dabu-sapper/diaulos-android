@@ -340,8 +340,6 @@ s32 func_82206400(s32 arg0, void *arg1) {
 }
 /* mkdraft:func_82206400 end */
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 UiAnimationCursor_Step(u8 *);
 

@@ -15,7 +15,6 @@ s32 SceneObject_SetModelVariant(u8 *object, s32 kind, u16 value); // PORT: as de
 /* mkdraft:func_8411F340 begin */
 // PORT: GfxImage_SetRenderTarget is declared in 7A50.h
 extern void Geo_RenderRootNode(u8 *);
-extern Gfx *D_800D0510;
 
 
 void func_8411F340(u8 *arg0, void *arg1) {

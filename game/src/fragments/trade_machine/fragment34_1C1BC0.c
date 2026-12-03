@@ -643,7 +643,7 @@ void func_885057F4(void) {
 
 // PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);// PORT: as defined in game/src/47580.c
-extern s32 D_8800687C;
+// PORT: D_8800687C is declared in a header
 void func_885059B8(void) {
     s32 i;
     s32 value;
@@ -875,9 +875,9 @@ void func_88505EDC(void)
 /* mkdraft:func_88505EDC end */
 
 extern Gfx *D_800D0510;
-extern u8 D_80094DB8[];
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
+// PORT: D_80094DB8 is declared in a header
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 extern s32 Envelope_Advance(void *);
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 // Draws the three-slot menu panel: the prompt strings, each slot's name and "%s %05d" score
@@ -994,7 +994,7 @@ void func_88506018(void) {
 }
 
 // PORT: Util_Malloc is declared in port_types.h
-extern u8 D_8800ED50;
+// PORT: D_8800ED50 is declared in a header
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_880048D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, void (*arg9)(void), void (*arg10)(void), void *arg11, void (*arg12)(void), s32 arg13, s32 arg14, s32 arg15);
 extern u8 D_88000E4C;

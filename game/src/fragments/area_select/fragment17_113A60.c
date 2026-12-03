@@ -196,7 +196,6 @@ s32 func_822047BC(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
-extern Gfx *D_800D0510;
 
 // PORT: func_8004C990 is declared in port_types.h
 extern void GfxImage_SetRenderTarget(Gfx **, void *, s32, u8 *); // PORT: void * where the definition takes a pointer; the call count differs from the definition
@@ -296,7 +295,6 @@ void func_82204804(s32 arg0) {
     }
 }
 
-extern u8 D_80094EC0[];
 extern void BgStage_DrawFrame(void);
 void func_8220510C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *base;

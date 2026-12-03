@@ -8,18 +8,19 @@
 #include "3A00.h"
 
 
-extern u8 *D_87F119DC;
 // PORT: func_8003F1DC is declared in port_types.h
+#include "fragment64_shared.h"
+extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 ModelAnim_SetAnimation(void *, s32);
 extern u8 *func_87F025B8(void *, void (*)(void));
 extern u8 *D_8620E198;
 extern void func_87F02684(void *);
-extern u8 D_87F15B70[];
 // PORT: func_8004DDF4 is declared in 4CC20.h
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
+
 extern void func_87F0252C(void *, void *, void *, s32);
 
 void SceneModels_SelectAlternateAnimation(void) {
