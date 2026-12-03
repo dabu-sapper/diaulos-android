@@ -1,4 +1,5 @@
 #include "global.h"
+#include "72C30.h" // PORT: MinigameSession (MG_SESSION_MON)
 #include "fragment64_shared.h"
 #include "geo.h" // PORT: the render globals
 #include "controller.h"
@@ -305,7 +306,7 @@ void func_865059A0(void) {
     D_8650DB38[0] = process_geo_layout(pool, (void *)D_8650DB18);
     MainPool_FinalizeAllocation(pool);
     for (i = 0; i < 4; i++) {
-        D_86511698[i].kind = *(u8 *)(*(u8 **)((u8 *)D_8650DB10 + i * 0x6C0 + 8) + 4);
+        D_86511698[i].kind = *(u8 *)(MG_SESSION_MON(D_8650DB10, i, 2) + 4);
         if (D_86511698[i].kind == 0x7F) {
             D_86511698[i].kind = 0x37;
         } else if (D_86511698[i].kind == 0x7B) {

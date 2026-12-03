@@ -222,7 +222,7 @@ extern void func_87F00030(void);
 // PORT: func_87F024F4 is declared in port_types.h
 extern void func_87F03BB0(void *, s32);
 extern Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
-extern void func_87F0AD50(ColorAdjustment *, u8 *, s32, s32);
+extern ColorAdjustment func_87F0AD50(void *, s32, s32); // PORT: returns the struct (was its hidden result pointer)
 extern s32 func_8004E018(void *, s32, s32, ColorAdjustment);
 extern void func_87F06430(u8 *, s32);
 // PORT: func_8003F018 is declared in port_types.h
@@ -408,7 +408,7 @@ void func_86A004B4(void) {
     for (i = 0; i < 4; i++) {
         func_8004DDF4(0x7F);
         state = MainPool_AllocState(main_pool_get_available(), 0);
-        func_87F0AD50(&sp64, *(u8 **)(D_86A46548 + 0xC), 9, i);
+        sp64 = func_87F0AD50(*(u8 **)(D_86A46548 + 0xC), 9, i);
         ((s32 *)D_86A42D50)[i] = func_8004E018(state, 0x7F, 0, sp64);
         D_86A42D60[i] = func_8004E018(state, 0x7F, 1, sp64);
         MainPool_FinalizeAllocation(state);

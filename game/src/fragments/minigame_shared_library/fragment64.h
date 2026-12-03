@@ -160,9 +160,7 @@ typedef struct TargetGraphNode TargetGraphNode;
 
 typedef s32 (*TargetGraphCallback)(s32, TargetGraphNode *);
 
-typedef struct {
-    u8 *entries[0x1B0];
-} func_87F0AD98Row;
+// func_87F0AD98Row: the session ports, now MinigameSession.mons
 
 
 typedef struct unk_func_87F0C000 {
@@ -283,13 +281,7 @@ typedef struct unk_func_87F0E660 {
     /* 0x6A8 */ u8 unk_6A8[0x18];
 } unk_func_87F0E660; // size = 0x6C0
 
-typedef struct {
-    void *unk_00[12];
-    struct {
-        u8 unk_00[0x5C];
-    } unk_30[18];
-    u8 unk_6A8[0x18];
-} Elem;
+// Elem: the session ports, now MinigameSession (72C30.h)
 
 typedef struct unk_func_87F0EE0C {
     u8 unk_000[1704];
@@ -347,7 +339,7 @@ void func_87F019A4(void);
 void func_87F019F0(void);
 s32 func_87F01A40(void);
 void func_87F01D44(void);
-void func_87F01F34(s32 arg0);
+void func_87F01F34(void *arg0);
 s32 func_87F02104(void);
 void func_87F02340(S1_GraphNode *arg0);
 void func_87F02388(void *arg0);
@@ -392,9 +384,9 @@ void func_87F06804(u8 *node, struct unk_func_87F06804 color);
 void func_87F0691C(s32 kind, u8 *node);
 void func_87F06AA8(s32 kind, u8 *node);
 void func_87F06D24(s32 kind, u8 *node);
-void func_87F0785C(u8 *arg0);
-void func_87F07FE8(u8 *arg0);
-s32 func_87F08208(u8 *arg0);
+void func_87F0785C(struct MinigameInstructions *arg0);
+void func_87F07FE8(struct MinigameInstructions *arg0);
+s32 func_87F08208(struct MinigameInstructions *arg0);
 Gfx *func_87F08280(F64Rec *arg0, s32 arg1, F64Image *arg2, u8 *arg3, Vtx *arg4, s32 arg5);
 void func_87F088EC(Vtx *vtx, f32 s, f32 t, f32 x_offset, f32 y_offset, f32 scale, u16 *image_size);
 Vtx *func_87F08A94(unk_func_87F08A94 *arg0, u16 *arg1);
@@ -417,7 +409,7 @@ void *func_87F0A61C(void);
 void func_87F0A66C(u8 *arg0, u32 *arg1, u32 *arg2);
 void func_87F0A91C(s32 arg0, u8 *arg1);
 void func_87F0ACDC(void *arg0, s32 arg1, void *arg2, s32 arg3);
-s32 func_87F0AD98(func_87F0AD98Row *arg0, s32 arg1, s32 arg2);
+s32 func_87F0AD98(void *arg0, s32 arg1, s32 arg2);
 s32 func_87F0AFD0(u8 *arg0, f32 *arg1, f32 *arg2, s16 *rotation);
 void func_87F0B0FC(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4);
 void func_87F0B154(void *arg0);
@@ -492,13 +484,13 @@ void func_87F057EC(void *arg0, s32 arg1, s32 arg2);
 void func_87F05954(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_87F05B88(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_87F05FB0(f32 out[4][4], f32 basis[4][4], f32 *pos, u16 *angles, void *arg4);
-void func_87F06EAC(register s32 arg0, u8 *arg1, u8 *arg2);
+void func_87F06EAC(s32 arg0, struct MinigameInstructions *arg1, struct unk_D_801291E0 *arg2);
 void func_87F08C68(s8 *arg0, void *arg1);
 Gfx *func_87F08D6C(void *arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5);
 Gfx *func_87F08E7C(u16 arg0, u16 arg1, u8 arg2, u8 arg3, s32 arg4);
 void func_87F08FA0(u8 arg0);
 void func_87F09504(Gfx **displayList, u8 *image, s32 format, s32 size, u32 width, u32 height, u32 uls, u32 ult, u32 lrs, u32 lrt, s32 palette, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
-ColorAdjustment func_87F0AD50(s32 arg0, s32 arg1, s32 arg2);
+ColorAdjustment func_87F0AD50(void *arg0, s32 arg1, s32 arg2);
 void func_87F0C358(unk_func_87F0C358 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7);
 void func_87F0DC4C(State *state);
 s32 func_87F0E420(MinigameInput *arg0, s32 arg1, s32 arg2);
