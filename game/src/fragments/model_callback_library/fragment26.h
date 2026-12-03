@@ -190,26 +190,6 @@ typedef struct AnimationFrameRange26 {
 } AnimationFrameRange26; // size = 0x6
 
 typedef struct {
-    u8 pad_00[0x14];
-    void *unk_14;
-    u8 pad_18[4];
-    u16 unk_1C;
-    u8 pad_1E[2];
-    s16 unk_20;
-} Func81003D50StateAlt;
-
-typedef struct {
-    u8 pad_00[0x0C];
-    void *unk_0C;
-    s32 unk_10;
-} Func81003D50TableAlt;
-
-typedef struct {
-    u8 pad_00[0x0A];
-    u16 unk_0A;
-} Func81003DACEntryAlt;
-
-typedef struct {
     s16 active; u8 pad_02[2];
     Vec3f position; Vec3f velocity; Vec3f scale;
     s16 misc; u8 pad_2A[2];
@@ -297,8 +277,8 @@ Gfx * DisplayList_BuildSelectedTextureSegment(Gfx *gfx, uintptr_t *textures, s32
 void DisplayList_InitSelectedTextureSegment(s32 arg0, DisplayListState26 *state);
 void DisplayList_SetFlagInRange(s32 arg0, S1_GraphNode *arg1);
 void DisplayList_SetFlagOutOfRange(s32 arg0, S1_GraphNode *arg1);
-void func_81003D50(Func81003D50StateAlt *arg0, s32 arg1, Func81003D50TableAlt *arg2);
-void func_81003DAC(s32 arg0, Func81003D50StateAlt *arg1);
+void func_81003D50(S1_unk_D_86002F34_alt10 *node, s32 frame, void *track);
+void func_81003DAC(s32 arg0, S1_unk_D_86002F34_alt10 *node);
 void func_81003ECC(void *context);
 void func_81003F44(void);
 void Particle31_SpawnSpeciesEffect(Func81003E60State *slot);

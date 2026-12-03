@@ -357,8 +357,8 @@ S1_unk_D_86002F58_004_000 *GeoNode_CreateModelPart(S1_MainPoolState *pool, void 
         node->unk_01E = *rotation;
         node->materialAlpha = 0xFF;
         node->textureMode = 0;
-        node->unk_0A0.rgba = 0xFFFFFF00U;
-        node->unk_03C.rgba = 0xFFFFFF00U;
+        node->unk_0A0.rgba = PORT_BE32(0xFFFFFF00U); // PORT: .rgba holds r, g, b, a in memory order (white, alpha 0)
+        node->unk_03C.rgba = PORT_BE32(0xFFFFFF00U); // PORT: as above
         node->poolIndex = 0;
         node->unk_040.unk_00 = 0;
         node->unk_040.unk_04 = NULL;
@@ -444,7 +444,7 @@ S1_unk_D_86002F34_alt10* GeoNode_CreateShadowTexture(S1_MainPoolState* arg0, S1_
         arg1->unk_18 = arg4;
         arg1->unk_1C = arg5;
         arg1->unk_1E = arg6;
-        arg1->unk_24.rgba = (r << 0x18) | (g << 0x10) | (b << 8) | a;
+        arg1->unk_24.rgba = PORT_BE32((r << 0x18) | (g << 0x10) | (b << 8) | a); // PORT: .rgba holds r, g, b, a in memory order (read by field)
         GeoNode_Init(arg1, 0x1A);
     }
 

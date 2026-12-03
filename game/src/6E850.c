@@ -1352,6 +1352,21 @@ void func_8007087C(void) {
 
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern Gfx *Model_Draw(Gfx *, void *, void *);
+// PORT: D_8009F3D0 is the identity Mtx that follows the 0x20-byte mesh template D_8009F3B0 in ROM (integer halves
+// 0x00010000 on the diagonal, fractions 0). The decomp declares D_8009F3B0 as f32[4][4], so the lifter's copy stops
+// half way through the matrix and the alias reads past it; the host builds the same identity instead.
+static Mtx *Port_FlameIdentityMtx(void) {
+    static Mtx identity;
+    static s32 ready;
+    MtxF unit;
+    if (!ready) {
+        MtxF_Identity((f32 *)&unit);
+        MtxF_ToFixed(&identity, &unit);
+        ready = 1;
+    }
+    return &identity;
+}
+
 Gfx *func_80070974(Gfx *arg0) {
     s16 *state;
     void *entry;
@@ -1364,7 +1379,7 @@ Gfx *func_80070974(Gfx *arg0) {
     }
     entry = (void *)func_80003240(Port_ReadBE32((u8 *)state + 0xC + (s16)*state * 4)); // PORT: was ((void **)state)[n + 3]
     matrix = Gfx_AllocDisplayList(0xA0);
-    gSPMatrix(arg0++, D_8009F3D0, G_MTX_LOAD | G_MTX_PUSH);
+    gSPMatrix(arg0++, Port_FlameIdentityMtx(), G_MTX_LOAD | G_MTX_PUSH); // PORT: was D_8009F3D0
     gfx = func_80070A4C(arg0);
     gfx = Model_Draw(gfx, entry, matrix);
     gSPPopMatrixN(gfx++, G_MTX_MODELVIEW, 1);
@@ -1376,9 +1391,9 @@ Gfx *func_80070974(Gfx *arg0) {
 Gfx *func_80070A4C(Gfx *gfx) {
     u8 material_alpha;
 
-    material_alpha = *(u8 *)((u8 *)D_8009491C + 29);
+    material_alpha = ((S1_unk_D_86002F58_004_000 *)D_8009491C)->materialAlpha; // PORT: typed (was N64 offset 29)
     gSPDisplayList(gfx++, D_8009F448);
-    switch (*(s16 *)((u8 *)D_8009491C + 26)) {
+    switch (((S1_unk_D_86002F58_004_000 *)D_8009491C)->modelId) { // PORT: typed (was N64 offset 26)
         default:
             gDPSetPrimColor(gfx++, 0, material_alpha, 255, 255, 255, 255);
             gDPSetEnvColor(gfx++, 180 - (D_80094904 % 8) * 10, 32, 0, 0);

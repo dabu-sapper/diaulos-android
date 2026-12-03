@@ -73,33 +73,54 @@ void DisplayList_SetFlagOutOfRange(s32 arg0, S1_GraphNode *arg1) {
     }
 }
 
-// TODO(port): func_81003D50/func_81003DAC still use the N64 view of their node (unk_14 at 0x14, u16 at 0x1C, s16 at
-// 0x20): the node type is not known yet, so it has no host struct. No model reached them so far.
-extern s32 ModelAnim_ResolveEventIndex();
-void func_81003D50(Func81003D50StateAlt *arg0, s32 arg1, Func81003D50TableAlt *arg2) {
-    arg0->unk_20 = -1;
-    arg0->unk_1C = *(u8 *)(ModelAnim_ResolveEventIndex(arg1, arg2->unk_0C, arg0->unk_14) + arg2->unk_10);
+// PORT: the callback sits on a shadow-texture node (type 0x1A, S1_unk_D_86002F34_alt10: unk_1C texture index,
+// unk_20 texture event track), as on Smeargle's tail (its paint colour): at init it moves the node's event track into
+// the callback data and turns the event lookup off (-1); at each draw it picks the texture from that event track, using
+// the model's variant (SceneObject_SetModelVariant, poolIndex) as the frame. The event track is model data: a header
+// with the frame count at 0x0A and the N64 addresses of the {u16 keyCount, u16 baseIndex} index records at 0x0C and of
+// the u8 values at 0x10, big-endian in ROM models (the decomp read it through a flat N64 view of the node).
+static u16 Port_EventU16(const void *base, s32 offset) { // raw-ness from the table's own address
+    const u8 *p = (const u8 *)base + offset;
+    return Port_VIsRaw(base) ? Port_ReadBE16(p) : *(const u16 *)p;
+}
+static u32 Port_EventU32(const void *base, s32 offset) {
+    const u8 *p = (const u8 *)base + offset;
+    return Port_VIsRaw(base) ? Port_ReadBE32(p) : *(const u32 *)p;
+}
+
+extern s32 ModelAnim_ResolveEventIndex(s32 frame, EventIndex *indices, s32 track);
+void func_81003D50(S1_unk_D_86002F34_alt10 *node, s32 frame, void *track) {
+    const u8 *records = (const u8 *)func_80003240(Port_EventU32(track, 0x0C));
+    const u8 *values = (const u8 *)func_80003240(Port_EventU32(track, 0x10));
+    s32 slot = (s32)(intptr_t)node->unk_00.unk_14;
+    EventIndex index;
+
+    node->unk_20 = -1;
+    index.keyCount = Port_EventU16(records, slot * 4);
+    index.baseIndex = Port_EventU16(records, slot * 4 + 2);
+    node->unk_1C = values[ModelAnim_ResolveEventIndex(frame, &index, 0)];
 }
 
 // PORT: D_80094920 is declared in 229E0.h
-void func_81003DAC(s32 arg0, Func81003D50StateAlt *arg1) {
-    Func81003D50StateAlt *state = arg1;
+void func_81003DAC(s32 arg0, S1_unk_D_86002F34_alt10 *node) {
     s32 frame;
-    Func81003DACEntryAlt *entry;
+    void *track;
 
     switch (arg0) {
         case 0:
-            state->unk_14 = (void *)(s32)state->unk_20;
+            node->unk_00.unk_14 = (void *)(intptr_t)node->unk_20; // PORT: the track index kept in the callback data
             break;
         case 2:
             if ((D_8009491C != NULL) && (D_80094920 != NULL)) {
                 frame = (s8)((S1_unk_D_86002F58_004_000 *)D_8009491C)->poolIndex; // PORT: typed (was byte 0xA6)
-                // PORT: the type 0xE node's getAnimationBank (was a call through N64 +0x2C); the host SceneProcessedModel
-                entry = *(Func81003DACEntryAlt **)((SceneProcessedModel *)Port_ModelAnimationBank(D_80094920, 0))->eventTracks;
-                if (frame < 0 || frame >= entry->unk_0A) {
+                // PORT: the type 0xE node's getAnimationBank (was a call through N64 +0x2C); its first event track
+                // is an N64 address in the model data
+                track = (void *)func_80003240(
+                    (uintptr_t)((void **)((SceneProcessedModel *)Port_ModelAnimationBank(D_80094920, 0))->eventTracks)[0]);
+                if (frame < 0 || frame >= Port_EventU16(track, 0x0A)) {
                     frame = 0;
                 }
-                func_81003D50(state, frame, entry);
+                func_81003D50(node, frame, track);
             }
             break;
         default:

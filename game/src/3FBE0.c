@@ -36,8 +36,8 @@ void func_8003F114(u8 *node, s16 animation, s16 model, void *data) {
     ((S1_unk_D_86002F58_004_000 *)node)->unk_000.unk_02 |= 0x20;
     ((S1_unk_D_86002F58_004_000 *)node)->unk_000.unk_02 |= 0x40;
     ((S1_unk_D_86002F58_004_000 *)node)->unk_000.unk_02 &= ~2;
-    ((S1_unk_D_86002F58_004_000 *)node)->unk_0A0.rgba = 0xFFFFFF00U;
-    ((S1_unk_D_86002F58_004_000 *)node)->unk_03C.rgba = 0xFFFFFF00U;
+    ((S1_unk_D_86002F58_004_000 *)node)->unk_0A0.rgba = PORT_BE32(0xFFFFFF00U); // PORT: .rgba holds r, g, b, a in memory order (white, alpha 0)
+    ((S1_unk_D_86002F58_004_000 *)node)->unk_03C.rgba = PORT_BE32(0xFFFFFF00U); // PORT: as above
     ((S1_unk_D_86002F58_004_000 *)node)->poolIndex = 0;
     ((S1_unk_D_86002F58_004_000 *)node)->unk_040.unk_00 = -1;
     ((S1_unk_D_86002F58_004_000 *)node)->unk_040.unk_04 = NULL;
@@ -312,7 +312,7 @@ s32 func_8003F970(s32 arg0, u16 arg1) {
 s32 SceneObject_SetModelVariant(u8 *object, s32 kind, u16 value) {
     s32 result = 0;
     if (object != NULL) {
-        object[0xA6] = func_8003F970(kind, value);
+        ((S1_unk_D_86002F58_004_000 *)object)->poolIndex = func_8003F970(kind, value); // PORT: typed (was N64 offset 0xA6)
         result = 1;
     }
     return result;

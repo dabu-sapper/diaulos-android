@@ -441,7 +441,15 @@ void Geo_NodePerspective(void *root) {
     }
 }
 
-void Geo_NodeBackground(u8 *arg0) { u8 *state = (u8 *)D_80094908 + 0x18; GfxImage_FillRectangle(&D_800D0510, *(s16 *)(state + 4), *(s16 *)(state + 6), *(s16 *)(state + 8), *(s16 *)(state + 10), *(s32 *)(arg0 + 0x18)); gDPPipeSync(D_800D0510++); gSPSetOtherMode(D_800D0510++, G_SETOTHERMODE_H, 20, 2, 0x100000); }
+// PORT: typed through the camera's viewport and S1_unk_D_86002F34_alt16 (were N64 offsets 0x18 into each node, which
+// land inside the host S1_GraphNode)
+void Geo_NodeBackground(u8 *arg0) {
+    S1_unk_D_86002F34_00C_018 *viewport = &((S1_unk_D_86002F34_00C *)D_80094908)->unk_18;
+    GfxImage_FillRectangle(&D_800D0510, viewport->x, viewport->y, viewport->width, viewport->height,
+                           ((S1_unk_D_86002F34_alt16 *)arg0)->unk_18);
+    gDPPipeSync(D_800D0510++);
+    gSPSetOtherMode(D_800D0510++, G_SETOTHERMODE_H, 20, 2, 0x100000);
+}
 
 void Geo_NodeClearDepth(s32 arg0) {
     void *state = (u8 *)D_80094908 + 0x18;
@@ -553,7 +561,7 @@ void func_8003B350(u8 *arg0) {
     matrix = &D_80124F68.matrices[D_80124F68.top];
     if (((u8 *)D_8009491C)[2] & 2) {
         Vec3f_SetComponentsDuplicate(&position, matrix->mf[3][0], 0.0f, matrix->mf[3][2]);
-        Vec3s_SetComponents(&rotation, 0, *(s16 *)((u8 *)D_8009491C + 0x20), 0);
+        Vec3s_SetComponents(&rotation, 0, ((S1_unk_D_86002F58_004_000 *)D_8009491C)->unk_01E.y, 0); // PORT: typed (was N64 offset 0x20)
         MtxF_SetRotationTranslationF(D_80124F68.matrices[D_80124F68.top + 1].mf, &position, &rotation);
         D_80124F68.top++;
         GeoRender_CommitMatrix(NULL);
@@ -605,7 +613,9 @@ void func_8003B5AC(u8 *arg0) {
         f32 matrix[4][4];
     } scratch;
 
-    MtxF_SetRotationTranslationF(scratch.matrix, (Vec3f *)(arg0 + 0x18), (Vec3s *)(arg0 + 0x24));
+    // PORT: typed through S1_unk_D_86002F34_alt5 (node type 0x12; were N64 offsets 0x18 and 0x24, past the host node)
+    MtxF_SetRotationTranslationF(scratch.matrix, (Vec3f *)&((S1_unk_D_86002F34_alt5 *)arg0)->unk_18,
+                                 (Vec3s *)&((S1_unk_D_86002F34_alt5 *)arg0)->unk_24);
     GeoRender_PushMultipliedMatrix((MtxF *)scratch.matrix, NULL);
     Geo_ProcessNodeChildren(arg0);
     D_80124F68.top -= 1; // PORT: typed (was N64 offset 0x10A0)
@@ -617,16 +627,18 @@ void func_8003B600(u8 *arg0) {
         status = 1;
     }
     if (status != 0) {
-        GeoRender_PushScaledMatrix((S1_Vec3f *)(arg0 + 0x18), sPortShadowScaledMatrix);
+        // PORT: typed through S1_unk_D_86002F34_alt22 (node type 0x13, a scale; was N64 offset 0x18, past the host node)
+        GeoRender_PushScaledMatrix(&((S1_unk_D_86002F34_alt22 *)arg0)->unk_18, sPortShadowScaledMatrix);
     } else {
-        sPortShadowScaledMatrix = GeoRender_PushScaledMatrix((S1_Vec3f *)(arg0 + 0x18), NULL); // PORT: was D_8009499C
+        sPortShadowScaledMatrix = GeoRender_PushScaledMatrix(&((S1_unk_D_86002F34_alt22 *)arg0)->unk_18, NULL); // PORT: was D_8009499C
     }
     Geo_ProcessNodeChildren(arg0);
     D_80124F68.top--; // PORT: typed (was N64 offset 0x10A0)
 }
 
 void func_8003B690(void *arg0) { // PORT: a node pointer (was s32)
-    sPortShadowScaledMatrix = GeoRender_PushScaledMatrix((S1_Vec3f *)((u8 *)arg0 + 0x18), NULL); // PORT: was D_8009499C
+    // PORT: typed through S1_unk_D_86002F34_alt22 (was N64 offset 0x18); the pointer was D_8009499C
+    sPortShadowScaledMatrix = GeoRender_PushScaledMatrix(&((S1_unk_D_86002F34_alt22 *)arg0)->unk_18, NULL);
     Geo_PrepareShadowChildren(arg0);
     D_80124F68.top = D_80124F68.top - 1; // PORT: typed (was N64 offset 0x10A0)
 }
@@ -774,7 +786,7 @@ void Geo_NodeModelPart(void *root) {
             if (node->modelId >= 0) {
                 func_80070860(node);
             }
-            reset_color.rgba = 0xFFFFFF00;
+            reset_color.rgba = PORT_BE32(0xFFFFFF00); // PORT: .rgba holds r, g, b, a in memory order
             GeoRender_SetMaterialParams(reset_color, 0xFF, 0);
             D_8009491C = NULL;
         }
@@ -1002,14 +1014,16 @@ void GeoRender_AdvanceFrameCounter(void) { D_80094904++; }
 
 s32 GeoRender_IsModelFrameCurrent(void) { s32 var_v1 = 1; if (D_80094910 != NULL) { var_v1 = D_80094910->unk_1A == D_80094904; } return var_v1; }
 
+// PORT: typed through SceneDisplayObjectAnchors, as func_8003C2D8 records them (were N64 offsets 0xA7, 0xA8 and 0xAC)
 S1_Vec3f *GeoRender_FindAnchorPosition(u8 *object, s16 id, S1_Vec3f *out) {
+    SceneDisplayObjectAnchors *anchors = (SceneDisplayObjectAnchors *)object;
     s32 i;
-    for (i = 0; i < object[0xA7]; i++) {
-        if (id == *(u16 *)(object + i * 0x10 + 0xA8)) {
+    for (i = 0; i < anchors->anchorCount; i++) {
+        if (id == anchors->anchors[i].id) {
             if (out != NULL) {
-                *out = *(S1_Vec3f *)(object + i * 0x10 + 0xAC);
+                *out = anchors->anchors[i].position;
             }
-            return (S1_Vec3f *)(object + i * 0x10 + 0xAC);
+            return &anchors->anchors[i].position;
         }
     }
     return NULL;
