@@ -50,7 +50,7 @@ Gfx *func_87F08280(F64Rec *arg0, s32 arg1, F64Image *arg2, u8 *arg3, Vtx *arg4, 
     }
     size += (gdl - gfx) * arg0->count;
     main_pool_try_free(gfx);
-    gfx = (Gfx *)main_pool_alloc(size * 8, 0);
+    gfx = (Gfx *)main_pool_alloc(size * sizeof(Gfx), 0); // PORT: host Gfx (was 8 bytes a command)
     gdl = gfx;
     if (arg5) {
         gSPSetGeometryMode(gdl++, G_CULL_BACK);

@@ -727,7 +727,7 @@ void func_87E0E32C(void) {
     model = ((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_14 + 4;
     func_87F0B4AC(model, (f32 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024.x, (f32 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_030.x, (s16 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_01E.x);
     if (*(s32 *)(model + 0x84) != 0) {
-        func_87E015F4((s32)(u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024.x, (s32)buf);
+        func_87E015F4(&((MinigameModelSlot *)D_87F119DC)->model.unk_024, (s8 *)buf);
         func_8002781C(0xCE0E, node[3], buf);
     }
     if (*(s32 *)(((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_14 + 0x88) == 0) {

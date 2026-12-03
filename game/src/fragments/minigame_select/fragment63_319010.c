@@ -810,20 +810,18 @@ s32 func_87E17EC8(u8 *arg0) {
 }
 
 // PORT: main_pool_push_state is declared in main_pool.h
-extern void func_87E03594(void *, s32);
-extern void func_87E03CEC(void *);
 void func_87E17ED0(void *arg0) {
     main_pool_push_state(0x4D51454A);
-    func_87E03594((u8 *)arg0 + 0x30, *(s32 *)((u8 *)arg0 + 0x264));
-    func_87E03CEC((u8 *)arg0 + 0x30);
+    // TODO(port): the menu at +0x30 still uses N64 offsets; this block (unk_2260) gets its host struct next
+    func_87E03594((MinigameSelectPlayerMenu *)((u8 *)arg0 + 0x30), *(u8 **)((u8 *)arg0 + 0x264));
+    func_87E03CEC((MinigameSelectPlayerMenu *)((u8 *)arg0 + 0x30));
 }
 
 extern void func_87E01628();
-extern void func_87E03D28(u8 *);
 // PORT: main_pool_pop_state is declared in main_pool.h
 
 void func_87E17F14(s32 arg0) {
-    func_87E03D28(arg0 + 0x30);
+    func_87E03D28((MinigameSelectPlayerMenu *)((u8 *)arg0 + 0x30));
     func_87E01628();
     main_pool_pop_state(0x4D51454A);
 }

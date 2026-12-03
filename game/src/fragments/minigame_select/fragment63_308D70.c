@@ -20,468 +20,408 @@ s32 ModelAnim_SetSpeed(u8 *arg0, s32 arg1); // PORT: as defined in src/3EA20.c
 void func_8002781C(u16, u8, void*);
 
 
+/* PORT: this file is the select screen's twelve-game picker (D_87E1BA20->unk_734, D_87E1EB90), typed with
+ * MinigameSelectGameMenu and its records (fragment63.h); it read them at N64 offsets and kept pointers in s32. */
+
+#define MENU D_87E1EB90
+#define SLOT ((MinigameModelSlot *)D_87F119DC)
+
+static s32 motion_busy(u8 *motion) { // the interpolation record's word at 0x84 is nonzero while it moves
+    return *(s32 *)(motion + 0x84);
+}
 
 s32 func_87E05400(u32 arg0) {
     s32 var_v1;
-    void *temp_v0;
+    MinigameSelectGameCursor *cursor = &MENU->cursors[0];
 
-    temp_v0 = (*(void **)((u8 *)(D_87E1EB90) + (0x158)));
-    var_v1 = (*(s32 *)((u8 *)(temp_v0) + (0x98))) == 0;
-    if ((arg0 >= 2U) && (var_v1 == 0) && ((u32) (*(u32 *)((u8 *)(temp_v0) + (0x80))) >= (u32) ((u32) (*(u32 *)((u8 *)(temp_v0) + (0x84))) / arg0))) {
+    var_v1 = motion_busy(cursor->motion) == 0;
+    if ((arg0 >= 2U) && (var_v1 == 0) && (*(u32 *)(cursor->motion + 0x6C) >= *(u32 *)(cursor->motion + 0x70) / arg0)) {
         var_v1 = 1;
     }
     return var_v1;
 }
 
-/* mkdraft:func_87E05458 begin */
 extern void func_87F0B1A4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32DC40.c
 
-// Positions the camera's view node once per new camera object. When the
-// state has no current camera (its word at 0x8 is null), the node at
-// state + 0x4 receives the camera's position (0x48..0x50) with x shifted
-// by -10.0 and y by 28.0. Whenever the camera object changes, the state
-// records it and func_87F0B1A4 starts an interpolation toward that shifted
-// position with priority 7. Finally the byte at 0x25 of both the view node
-// and the object at state + 0xA0 has bit 0 set or cleared depending on
-// whether the state's word at 0x174 equals 1.
+// Moves the cursor onto a card. Without a card yet, the cursor's model jumps to the card's position (x -10, y +28);
+// on a new card it records it and starts an interpolation there (priority 7). Both cursor models are shown only
+// while a player chooses (mode 1).
+void func_87E05458(MinigameModelSlot *arg0) {
+    MinigameSelectGameCursor *root = &MENU->cursors[0];
 
-void func_87E05458(void *arg0) {
-    u8 *root;
-
-    root = *(u8 **)((u8 *)D_87E1EB90 + 0x158);
-    if (*(u8 **)(root + 8) == NULL) {
-        *(Vec3f *)(*(u8 **)(root + 4) + 0x48) = *(Vec3f *)((u8 *)arg0 + 0x48);
-        *(f32 *)(*(u8 **)(root + 4) + 0x48) += -10.0f;
-        *(f32 *)(*(u8 **)(root + 4) + 0x4C) += 28.0f;
+    if (root->target == NULL) {
+        root->slot->model.unk_024 = arg0->model.unk_024;
+        root->slot->model.unk_024.x += -10.0f;
+        root->slot->model.unk_024.y += 28.0f;
     }
-    if (*(u8 **)(root + 8) != arg0) {
-        *(u8 **)(root + 8) = arg0;
-        func_87F0B1A4((s32)(root + 0x14),
-                      *(u8 **)(root + 4) + 0x48,
-                      *(f32 *)((u8 *)arg0 + 0x48) + -10.0f,
-                      *(f32 *)((u8 *)arg0 + 0x4C) + 28.0f,
-                      *(f32 *)((u8 *)arg0 + 0x50),
-                      7, 0);
+    if (root->target != arg0) {
+        root->target = arg0;
+        func_87F0B1A4(root->motion, &root->slot->model.unk_024.x, arg0->model.unk_024.x + -10.0f,
+                      arg0->model.unk_024.y + 28.0f, arg0->model.unk_024.z, 7, 0);
     }
-    if (*(s32 *)((u8 *)D_87E1EB90 + 0x174) == 1) {
-        *(u8 *)(*(u8 **)(*(u8 **)((u8 *)D_87E1EB90 + 0x158) + 4) + 0x25) |= 1;
-        *(u8 *)(*(u8 **)(*(u8 **)((u8 *)D_87E1EB90 + 0x158) + 0xA0) + 0x25) |= 1;
+    if (MENU->mode == 1) {
+        MENU->cursors[0].slot->model.unk_000.unk_01 |= 1;
+        MENU->cursors[1].slot->model.unk_000.unk_01 |= 1;
     } else {
-        *(u8 *)(*(u8 **)(*(u8 **)((u8 *)D_87E1EB90 + 0x158) + 4) + 0x25) &= ~1;
-        *(u8 *)(*(u8 **)(*(u8 **)((u8 *)D_87E1EB90 + 0x158) + 0xA0) + 0x25) &= ~1;
+        MENU->cursors[0].slot->model.unk_000.unk_01 &= ~1;
+        MENU->cursors[1].slot->model.unk_000.unk_01 &= ~1;
     }
 }
-/* mkdraft:func_87E05458 end */
 
 #define SINS_87E055B0(x) D_80087E50[(u16)(x) >> 4]
 extern s32 func_87F0B4AC(void *, f32 *, f32 *, s16 *);
 #define ROUND_87E055B0(x) ((x) >= 0.0f ? (s32)((x) + 0.5f) : (s32)((x) - 0.5f))
 #define DEG_87E055B0(d) ROUND_87E055B0((d) * 182.04167f)
 void func_87E055B0(void) {
-    u8 *obj = ((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_14;
-    u8 *src;
+    MinigameSelectGameCursor *obj = (MinigameSelectGameCursor *)SLOT->model.unk_000.unk_14;
+    MinigameModelSlot *src;
 
-    switch (*(s32 *)obj) {
+    switch (obj->kind) {
         case 0:
-            func_87F0B4AC(obj + 0x14, (f32 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024.x, (f32 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_030.x, (s16 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_01E.x);
-            if (*(s32 *)(obj + 0x98) == 0) {
-                src = *(u8 **)(obj + 8);
+            func_87F0B4AC(obj->motion, &SLOT->model.unk_024.x, &SLOT->model.unk_030.x, &SLOT->model.unk_01E.x);
+            if (motion_busy(obj->motion) == 0) {
+                src = obj->target;
                 if (src != NULL) {
-                    *(Vec3f *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024 = *(Vec3f *)(src + 0x48);
-                    ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x += -10.0f;
-                    ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y += 28.0f;
+                    SLOT->model.unk_024 = src->model.unk_024;
+                    SLOT->model.unk_024.x += -10.0f;
+                    SLOT->model.unk_024.y += 28.0f;
                 }
             }
             break;
         case 1:
-            *(Vec3f *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024 = *(Vec3f *)(*(u8 **)(obj + 8) + 0x48);
-            ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x += -10.0f;
-            ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y += -5.0f;
-            ((MinigameModelSlot *)D_87F119DC)->model.unk_01E.z = DEG_87E055B0(SINS_87E055B0(DEG_87E055B0((f32)(((MinigameModelSlot *)D_87F119DC)->frames % 360) * 5.0f)) * 10.0f);
+            SLOT->model.unk_024 = obj->target->model.unk_024;
+            SLOT->model.unk_024.x += -10.0f;
+            SLOT->model.unk_024.y += -5.0f;
+            SLOT->model.unk_01E.z = DEG_87E055B0(SINS_87E055B0(DEG_87E055B0((f32)(SLOT->frames % 360) * 5.0f)) * 10.0f);
             break;
     }
 }
 
 extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState();
+extern void GeoRender_ApplyMaterialState(void);
 void func_87E05874(s32 arg0, s32 arg1) {
     S1_unk_D_86002F58_004_000 *context;
-    void *temp_v0;
+    MinigameSelectGameCursor *cursor;
 
     if (arg0 == 5) {
         context = D_8009491C;
-        temp_v0 = context->unk_000.unk_14;
+        cursor = (MinigameSelectGameCursor *)context->unk_000.unk_14;
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
-        gSPSegment(D_800D0510++, 0xF,
-                   func_8004CA60(*(u8 **)((u8 *)temp_v0 + 0xC)));
-        gSPDisplayList(D_800D0510++, *(void **)((u8 *)temp_v0 + 0x10));
+        gSPSegment(D_800D0510++, 0xF, func_8004CA60(cursor->texture));
+        gSPDisplayList(D_800D0510++, cursor->displayList);
         GeoRender_ApplyMaterialState();
     }
 }
 
+// The banner's twelve game icons: the selected one fades in, the others out.
 void func_87E05944(void) {
-    u8 *temp_t0; // PORT: a pointer (was s32)
-    s32 var_a0;
-    u8 *var_v1;
+    MinigameSelectGameBanner *banner = SLOT->data;
+    s32 i;
 
-    temp_t0 = ((MinigameModelSlot *)D_87F119DC)->data;
-    var_v1 = (u8 *)temp_t0 + 0x90;
-    for (var_a0 = 0; var_a0 != 0xC; var_a0 += 1, var_v1 += 8) {
-        if (var_a0 == *(s32 *)((u8 *)D_87E1EB90 + 8)) {
-            if (*(u8 *)(var_v1 + 4) >= 0xE7) {
-                *(u8 *)(var_v1 + 4) = 0xFF;
+    for (i = 0; i != 12; i++) {
+        MinigameSelectGameIcon *icon = &banner->icons[i];
+        if (i == MENU->selected) {
+            if (icon->alpha >= 0xE7) {
+                icon->alpha = 0xFF;
             } else {
-                *(u8 *)(var_v1 + 4) = *(u8 *)(var_v1 + 4) + 0x19;
+                icon->alpha += 0x19;
             }
         } else {
-            if (*(u8 *)(var_v1 + 4) < 0x19) {
-                *(u8 *)(var_v1 + 4) = 0;
+            if (icon->alpha < 0x19) {
+                icon->alpha = 0;
             } else {
-                *(u8 *)(var_v1 + 4) = *(u8 *)(var_v1 + 4) - 0x19;
+                icon->alpha -= 0x19;
             }
         }
     }
-    func_87F0B4AC((u8 *)temp_t0 + 8, (f32 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024.x,
-                  (f32 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_030.x, (s16 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_01E.x);
+    func_87F0B4AC(banner->motion, &SLOT->model.unk_024.x, &SLOT->model.unk_030.x, &SLOT->model.unk_01E.x);
 }
-extern void GeoRender_ApplyMaterialState();
+
 void func_87E059F4(s32 arg0, s32 arg1) {
     S1_unk_D_86002F58_004_000 *context;
-    void *temp_v0;
-    void *temp_a0;
+    MinigameModelSlot *slot;
+    MinigameSelectGameBanner *banner;
+
     if (arg0 == 5) {
         context = D_8009491C;
-        temp_v0 = context->unk_000.unk_14;
-        temp_a0 = *(void **)((u8 *)temp_v0 + 0x20);
+        slot = (MinigameModelSlot *)context->unk_000.unk_14;
+        banner = slot->data;
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
-        gSPSegment(D_800D0510++, 0xF,
-                   *(void **)((u8 *)(*(void **)((u8 *)temp_a0 + 4)) + 8));
-        gSPDisplayList(D_800D0510++, *(void **)temp_a0);
-        GeoRender_ApplyMaterialState(temp_a0);
+        gSPSegment(D_800D0510++, 0xF, ((GfxImage *)banner->image)->img_p);
+        gSPDisplayList(D_800D0510++, banner->displayList);
+        GeoRender_ApplyMaterialState();
     }
 }
 
-/* mkdraft:func_87E05AB0 begin */
-extern void func_87E05458();
 extern void func_87F0B0FC(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4);
-extern void func_87F0B154();
+extern void func_87F0B154(void *arg0);
 
 void func_87E05AB0(void) {
-    u8 *object;
+    MinigameSelectGameCard *card = SLOT->data;
     Vec3f saved_position;
     u8 alpha;
 
-    object = ((MinigameModelSlot *)D_87F119DC)->data;
-    func_87F0B4AC(object, (f32 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024.x, (f32 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_030.x, (s16 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_01E.x);
-    if (*(s32 *)((u8 *)D_87E1EB90 + 8) == *(s8 *)(object + 0x98)) {
-        if (((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r < 230) {
-            ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r += 25;
+    func_87F0B4AC(card->motion, &SLOT->model.unk_024.x, &SLOT->model.unk_030.x, &SLOT->model.unk_01E.x);
+    if (MENU->selected == card->index) {
+        if (SLOT->model.unk_03C.r < 230) {
+            SLOT->model.unk_03C.r += 25;
         } else {
-            ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r = 255;
+            SLOT->model.unk_03C.r = 255;
         }
-        func_87F0B0FC(object, 0, 15.0f, 5.0f, 6);
-        saved_position = *(Vec3f *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024;
-        (((MinigameModelSlot *)D_87F119DC)->model.unk_024.z) += 15.0f;
-        func_87E05458(D_87F119DC);
-        *(Vec3f *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024 = saved_position;
+        func_87F0B0FC(card->motion, 0, 15.0f, 5.0f, 6);
+        saved_position = SLOT->model.unk_024;
+        SLOT->model.unk_024.z += 15.0f;
+        func_87E05458(SLOT);
+        SLOT->model.unk_024 = saved_position;
     } else {
-        ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r -= 25;
-        if (((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r < 200) {
-            ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r = 200;
+        SLOT->model.unk_03C.r -= 25;
+        if (SLOT->model.unk_03C.r < 200) {
+            SLOT->model.unk_03C.r = 200;
         }
-        func_87F0B154();
+        func_87F0B154(card->motion); // PORT: retail calls it with no argument; $a0 still holds the card (its motion)
     }
-    alpha = ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r;
-    ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.b = alpha;
-    ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.g = alpha;
+    alpha = SLOT->model.unk_03C.r;
+    SLOT->model.unk_03C.b = alpha;
+    SLOT->model.unk_03C.g = alpha;
 }
-/* mkdraft:func_87E05AB0 end */
-
-/* mkdraft:func_87E05BF0 begin */
-extern void GeoRender_ApplyMaterialState(void);
 
 void func_87E05BF0(s32 arg0, s32 arg1) {
     S1_unk_D_86002F58_004_000 *context;
-    Func87E0375CColor *temp_a0;
-    void *temp_a1;
+    MinigameModelSlot *slot;
+    MinigameSelectGameCard *card;
+
     if (arg0 == 5) {
         context = D_8009491C;
-        temp_a0 = context->unk_000.unk_14;
-        temp_a1 = *(void **)((u8 *)temp_a0 + 0x20);
+        slot = (MinigameModelSlot *)context->unk_000.unk_14;
+        card = slot->data;
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0x50FFFF, -0xDC8);
-        gDPSetEnvColor(D_800D0510++, temp_a0->red, temp_a0->green,
-                       temp_a0->blue, 0xFF);
-        gSPSegment(D_800D0510++, 0xF,
-                   *(void **)((u8 *)(*(void **)((u8 *)temp_a1 + 0x90)) + 8));
-        gSPDisplayList(D_800D0510++, *(void **)((u8 *)temp_a1 + 0x8C));
+        gDPSetEnvColor(D_800D0510++, slot->model.unk_03C.r, slot->model.unk_03C.g, slot->model.unk_03C.b, 0xFF);
+        gSPSegment(D_800D0510++, 0xF, ((GfxImage *)card->image)->img_p);
+        gSPDisplayList(D_800D0510++, card->displayList);
         GeoRender_ApplyMaterialState();
-    }}
-/* mkdraft:func_87E05BF0 end */
+    }
+}
 
 extern Func80041FA0State D_87E1A174;
-// PORT: func_80041FA0 is declared in port_types.h
-// PORT: func_800428F8 is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
-// PORT: ModelAnim_SetEventTrack is declared in port_types.h
-void func_87E05CE4(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4) {
+void func_87E05CE4(SceneLoadContext *arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4) {
     Func80041FA0State temp_a2 = D_87E1A174;
     func_80041FA0(arg0, (u16)arg1, temp_a2);
     func_800428F8(arg0);
-    func_8003F114((void *)arg2, 0, 0, *(s32 *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)arg0 + 0x38) + 8)));
+    func_8003F114(arg2, 0, 0, PokeIcon_GetLoadedGeometry(arg0)); // PORT: was loadedModel->geometry[0] at N64 offsets
     ModelAnim_SetResourceAnimation(arg0, arg2, arg3);
     ModelAnim_SetEventTrack(arg2, arg4);
 }
 
-// PORT: func_8003F1DC is declared in port_types.h
-// PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
+// The two Pokémon of the selected game: a new game reloads them (D_87E19F64), the current one plays an idle
+// animation picked at random (or its "chosen" animation, 0x14, once the game is confirmed) and now and then an event
+// track.
 void func_87E05D74(void) {
-    u8 *obj;
-    u8 *entry;
+    MinigameSelectGamePokemon *obj = SLOT->data;
+    MinigameSelectPokemonPose *entry;
+    u8 *model = (u8 *)&SLOT->model;
     s32 r;
 
-    obj = ((MinigameModelSlot *)D_87F119DC)->data;
-    func_87F0B4AC(obj + 8, (f32 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024.x, (f32 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_030.x, (s16 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_01E.x);
-    if (*(s32 *)obj == *(s32 *)((u8 *)D_87E1EB90 + 8)) {
-        entry = D_87E19F64[*(s32 *)obj][*(s32 *)(obj + 4)];
-        if (((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_01 & 1) {
-            if (*(s32 *)((u8 *)D_87E1EB90 + 4) == 2) {
-                ModelAnim_SetSpeed(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 0x20000);
+    func_87F0B4AC(obj->motion, &SLOT->model.unk_024.x, &SLOT->model.unk_030.x, &SLOT->model.unk_01E.x);
+    if (obj->game == MENU->selected) {
+        entry = D_87E19F64[obj->game][obj->which];
+        if (SLOT->model.unk_000.unk_01 & 1) {
+            if (MENU->phase == 2) {
+                ModelAnim_SetSpeed(model, 0x20000);
             }
-            if (ModelAnim_IsFinished((void *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00)) {
-                if (*(s32 *)((u8 *)D_87E1EB90 + 4) == 2) {
-                    ModelAnim_SetResourceAnimation(*(s32 *)(obj + 0x90), ((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), *(s32 *)(entry + 0x14));
+            if (ModelAnim_IsFinished(model)) {
+                if (MENU->phase == 2) {
+                    ModelAnim_SetResourceAnimation(obj->icon, model, entry->chosenAnimation);
                 } else {
                     r = func_8003570C() & 3;
-                    ModelAnim_SetResourceAnimation(*(s32 *)(obj + 0x90), ((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), -1);
-                    ModelAnim_SetResourceAnimation(*(s32 *)(obj + 0x90), ((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), *(s32 *)((u8 *)((s32 *)entry + r) + 4));
-                    ModelAnim_SetEventTrack((s32)(u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00, -1);
-                    ModelAnim_SetEventTrack((s32)(u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00, *(s32 *)((u8 *)((s32 *)entry + r) + 0x18));
+                    ModelAnim_SetResourceAnimation(obj->icon, model, -1);
+                    ModelAnim_SetResourceAnimation(obj->icon, model, entry->animations[r]);
+                    ModelAnim_SetEventTrack(model, -1);
+                    ModelAnim_SetEventTrack(model, entry->eventTracks[r]);
                 }
             }
             // The redundant second 0x7C test is in the retail branch sequence.
-            if ((((MinigameModelSlot *)D_87F119DC)->model.unk_054.unk_04 == 0) || ((((MinigameModelSlot *)D_87F119DC)->model.unk_054.unk_04 != 0) && ModelAnim_IsEventTrackDone((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00))) {
+            if ((SLOT->model.unk_054.unk_04 == 0) || ((SLOT->model.unk_054.unk_04 != 0) && ModelAnim_IsEventTrackDone(model))) {
                 if ((f32)func_8003570C() / 4294967296.0f < (f64)0.05f) {
-                    ModelAnim_SetEventTrack((s32)(u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00, -1);
-                    ModelAnim_SetEventTrack((s32)(u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00, *(s32 *)(entry + 0x28));
+                    ModelAnim_SetEventTrack(model, -1);
+                    ModelAnim_SetEventTrack(model, entry->idleEventTrack);
                 }
             }
         }
     } else {
-        *(s32 *)obj = *(s32 *)((u8 *)D_87E1EB90 + 8);
-        if (*(s32 *)obj != -1) {
-            entry = D_87E19F64[*(s32 *)obj][*(s32 *)(obj + 4)];
+        obj->game = MENU->selected;
+        if (obj->game != -1) {
+            entry = D_87E19F64[obj->game][obj->which];
         } else {
             entry = NULL;
         }
         if (entry != NULL) {
-            func_8003F1DC((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00);
-            func_87E05CE4(*(s32 *)(obj + 0x90), *(s32 *)entry, (s32)(u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00, *(s32 *)(entry + 4), *(s32 *)(entry + 0x18));
-            *(Vec3f *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024 = *(Vec3f *)(entry + 0x38);
-            *(Vec3s *)&((MinigameModelSlot *)D_87F119DC)->model.unk_01E = *(Vec3s *)(entry + 0x30);
-            ((MinigameModelSlot *)D_87F119DC)->model.unk_030.x = ((MinigameModelSlot *)D_87F119DC)->model.unk_030.y = ((MinigameModelSlot *)D_87F119DC)->model.unk_030.z = *(f32 *)(entry + 0x2C);
-            ((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_01 |= 1;
+            func_8003F1DC(model);
+            func_87E05CE4(obj->icon, entry->species, model, entry->animations[0], entry->eventTracks[0]);
+            SLOT->model.unk_024 = entry->position;
+            SLOT->model.unk_01E = entry->rotation;
+            SLOT->model.unk_030.x = SLOT->model.unk_030.y = SLOT->model.unk_030.z = entry->scale;
+            SLOT->model.unk_000.unk_01 |= 1;
         } else {
-            ((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_01 &= ~1;
+            SLOT->model.unk_000.unk_01 &= ~1;
         }
     }
 }
 
-/* PORT: func_87F0252C is declared in port_types.h */ // PORT: void * where the definition takes a pointer
-
 void func_87F024CC(void);
-// PORT: main_pool_alloc is declared in main_pool.h
-void func_87F024CC(void);
-// PORT: main_pool_alloc is declared in main_pool.h
-void func_87E06068(s32 arg0) {
+// PORT: the pool sizes were the N64 slot size (0x18C) times the count
+void func_87E06068(MinigameSelectGameMenu *arg0) {
     func_87F024CC();
-    func_87F0252C(&D_87E1B9C0, arg0 + 0x18, main_pool_alloc(0x141C, 0), 0xD);
-    func_87F0252C(&D_80126420, arg0 + 0x2C, main_pool_alloc(0x318, 0), 2);
-    func_87F0252C(&D_87E1B9D8, arg0 + 0x40, main_pool_alloc(0x318, 0), 2);
+    func_87F0252C(&D_87E1B9C0, &arg0->pool, main_pool_alloc(13 * sizeof(MinigameModelSlot), 0), 0xD);
+    func_87F0252C(&D_80126420, &arg0->pokemonPool, main_pool_alloc(2 * sizeof(MinigameModelSlot), 0), 2);
+    func_87F0252C(&D_87E1B9D8, &arg0->cursorPool, main_pool_alloc(2 * sizeof(MinigameModelSlot), 0), 2);
 }
 
-// PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-// PORT: func_87F025B8 is declared in port_types.h
 extern void func_87F0AFD0(void *, void *, void *, void *);
-// PORT: func_8004C990 is declared in port_types.h
 
-void func_87E06100(void *arg0) {
-    f32 temp_fs0;
-    s32 temp_v0_2;
-    s32 var_a1;
-    s32 temp_a1;
-    s32 var_s3;
-    s32 var_s5;
-    void *temp_s1;
-    u8 *temp_s2;
-    u8 *temp_v0;
-    void *temp_v0_3;
-    void *var_s6;
+// The cursor (kind 0, its texture showing which controller chooses) and its shadow (kind 1), which follows it.
+void func_87E06100(MinigameSelectGameMenu *arg0) {
+    s32 i;
+    s32 port;
+    s32 entry;
+    MinigameSelectGameCursor *cursor;
+    MinigameModelSlot *slot;
+    MinigameModelSlot *first = NULL;
 
-    var_s6 = NULL;
-    for (var_s3 = 0, var_s5 = 0, temp_fs0 = 0.8f; var_s3 != 2; var_s3++, var_s5 += 0x9C) {
-        temp_s2 = *(u8 **)((u8 *)arg0 + 0x158) + var_s5;
-        temp_v0 = func_87F025B8((u8 *)arg0 + 0x40, (void *)func_87E055B0);
-        if (temp_v0 != NULL) {
-            temp_s1 = temp_v0 + 0x24;
-            *(void **)((u8 *)arg0 + 0x54) = temp_v0;
-            func_8003F1DC(temp_s1);
-            func_8003F114(temp_s1, 0, -1, *(s32 *)((u8 *)arg0 + 0x168));
-            *(u8 **)(temp_v0 + 0x38) = temp_s2;
-            *(void **)(temp_s2 + 4) = temp_v0;
-            switch (var_s3) {
+    for (i = 0; i != 2; i++) {
+        cursor = &arg0->cursors[i];
+        slot = func_87F025B8(&arg0->cursorPool, (void *)func_87E055B0);
+        if (slot != NULL) {
+            arg0->cursorSlot = slot;
+            func_8003F1DC(&slot->model);
+            func_8003F114((u8 *)&slot->model, 0, -1, arg0->cursorModel);
+            slot->model.unk_000.unk_14 = (intptr_t)cursor;
+            cursor->slot = slot;
+            switch (i) {
             case 0:
-                *(void **)(temp_s2 + 8) = NULL;
-                *(f32 *)(temp_v0 + 0x54) = temp_fs0;
-                *(f32 *)(temp_v0 + 0x58) = temp_fs0;
-                *(f32 *)(temp_v0 + 0x5C) = temp_fs0;
-                temp_v0_2 = *(s32 *)((u8 *)arg0 + 0x178);
-                var_s6 = temp_v0;
-                if ((temp_v0_2 >= 0) && (temp_v0_2 < 4)) {
-                    if (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x170) + 0x2182) & (1 << temp_v0_2)) {
-                        temp_a1 = 6;
-                    } else {
-                        temp_a1 = 2;
-                    }
-                    var_a1 = temp_a1 + temp_v0_2;
+                cursor->target = NULL;
+                slot->model.unk_030.x = 0.8f;
+                slot->model.unk_030.y = 0.8f;
+                slot->model.unk_030.z = 0.8f;
+                port = arg0->port;
+                first = slot;
+                if ((port >= 0) && (port < 4)) {
+                    entry = ((arg0->session[0x2182] & (1 << port)) ? 6 : 2) + port;
                 } else {
-                    var_a1 = 1;
+                    entry = 1;
                 }
-                *(s32 *)(temp_s2 + 0xC) = func_8004C990(0x1B2, var_a1);
+                cursor->texture = func_8004C990(0x1B2, entry);
                 break;
             case 1:
-                *(void **)(temp_s2 + 8) = var_s6;
+                cursor->target = first;
                 break;
             }
-            func_87F0AFD0(temp_s2 + 0x14, temp_v0 + 0x48, temp_v0 + 0x54, temp_v0 + 0x42);
-            temp_v0_3 = *(void **)(temp_s2 + 4);
-            *(u8 *)((u8 *)temp_v0_3 + 0x25) &= ~1;
+            func_87F0AFD0(cursor->motion, &slot->model.unk_024, &slot->model.unk_030, &slot->model.unk_01E);
+            cursor->slot->model.unk_000.unk_01 &= ~1;
         }
     }
 }
 
 extern void func_87F0B24C(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32DC40.c
-/* PORT: func_87F02684 is declared in port_types.h */ // PORT: void * where the definition takes a pointer
-extern void func_87E05944();
-extern void func_87E05AB0();
-extern void func_87E05D74();
-void func_87E06290(u8 *arg0) {
-    u8 *b;
-    u8 *list;
-    u8 *target;
-    s32 i;
-    u8 *node;
-    u8 *a;
-    u8 *obj;
+extern void func_87F0B2F4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32DC40.c
 
-    func_87F02684((s32)arg0 + 0x40);
-    func_87F02684((s32)arg0 + 0x2C);
-    func_87F02684((s32)arg0 + 0x18);
+void func_87E06290(MinigameSelectGameMenu *arg0) {
+    MinigameSelectPokemonPose *pose;
+    MinigameSelectGameCard *card;
+    MinigameSelectGamePokemon *pokemon;
+    MinigameModelSlot *obj;
+    s32 i;
+
+    func_87F02684(&arg0->cursorPool);
+    func_87F02684(&arg0->pokemonPool);
+    func_87F02684(&arg0->pool);
     for (i = 0; i < 1; i++) {
-        obj = func_87F025B8(arg0 + 0x18, (void *)func_87E05944);
+        obj = func_87F025B8(&arg0->pool, (void *)func_87E05944);
         if (NULL != obj) {
-            a = arg0 + 0x58;
-            node = obj + 0x24;
-            func_8003F1DC(node);
-            func_8003F114(node, 0, -1, *(s32 *)(arg0 + 0x160));
-            *(u8 **)(obj + 0x38) = obj;
-            *(u32 *)(obj + 0xC) |= 0x10000000;
-            *(u8 **)(obj + 0x20) = a;
-            target = a + 8;
-            node = obj + 0x48;
-            *(f32 *)(obj + 0x4C) = 240.0f;
-            func_87F0AFD0(target, node, obj + 0x54, obj + 0x42);
-            func_87F0B1A4((s32)target, node, 0, 89.5f, 0.0f, 0x14, 0);
+            func_8003F1DC(&obj->model);
+            func_8003F114((u8 *)&obj->model, 0, -1, arg0->bannerModel);
+            obj->model.unk_000.unk_14 = (intptr_t)obj;
+            obj->flags |= 0x10000000;
+            obj->data = &arg0->banner;
+            obj->model.unk_024.y = 240.0f;
+            func_87F0AFD0(arg0->banner.motion, &obj->model.unk_024, &obj->model.unk_030, &obj->model.unk_01E);
+            func_87F0B1A4(arg0->banner.motion, &obj->model.unk_024.x, 0, 89.5f, 0.0f, 0x14, 0);
         }
     }
     for (i = 0; i < 12; i++) {
-        target = *(u8 **)(arg0 + 0x150) + i * 0x9C;
-        obj = func_87F025B8(arg0 + 0x18, (void *)func_87E05AB0);
+        card = &arg0->cards[i];
+        obj = func_87F025B8(&arg0->pool, (void *)func_87E05AB0);
         if (obj != NULL) {
-            a = (u8 *)D_87E19FC4[i];
-            b = (u8 *)D_87E1A054[i];
-            node = obj + 0x24;
-            func_8003F1DC(node);
-            func_8003F114(node, 0, -1, *(s32 *)(arg0 + 0x164));
-            *(u8 **)(obj + 0x38) = obj;
-            *(u32 *)(obj + 0xC) |= 0x20000000;
-            *(u8 **)(obj + 0x20) = target;
-            node = obj + 0x48;
-            *(f32 *)(obj + 0x48) = ((f32 *)a)[0];
-            *(f32 *)(obj + 0x4C) = ((f32 *)a)[1];
-            *(f32 *)(obj + 0x50) = ((f32 *)a)[2];
-            *(f32 *)(obj + 0x54) = 0.625f;
-            *(f32 *)(obj + 0x58) = 0.625f;
-            *(f32 *)(obj + 0x5C) = 0.625f;
-            if (i == *(s32 *)(arg0 + 8)) {
-                *(s32 *)(obj + 0x60) = -1;
+            func_8003F1DC(&obj->model);
+            func_8003F114((u8 *)&obj->model, 0, -1, arg0->cardModel);
+            obj->model.unk_000.unk_14 = (intptr_t)obj;
+            obj->flags |= 0x20000000;
+            obj->data = card;
+            obj->model.unk_024.x = D_87E19FC4[i][0];
+            obj->model.unk_024.y = D_87E19FC4[i][1];
+            obj->model.unk_024.z = D_87E19FC4[i][2];
+            obj->model.unk_030.x = 0.625f;
+            obj->model.unk_030.y = 0.625f;
+            obj->model.unk_030.z = 0.625f;
+            if (i == arg0->selected) {
+                obj->model.unk_03C.rgba = 0xFFFFFFFF;
             } else {
-                *(u32 *)(obj + 0x60) = 0xC8C8C8FF;
+                obj->model.unk_03C.rgba = 0xC8C8C8FF;
             }
-            func_87F0AFD0(target, node, obj + 0x54, obj + 0x42);
-            func_87F0B1A4((s32)target, node, D_87E1A054[i][0], D_87E1A054[i][1], ((f32 *)b)[2], 0x14, 0);
+            func_87F0AFD0(card->motion, &obj->model.unk_024, &obj->model.unk_030, &obj->model.unk_01E);
+            func_87F0B1A4(card->motion, &obj->model.unk_024.x, D_87E1A054[i][0], D_87E1A054[i][1], D_87E1A054[i][2], 0x14, 0);
         }
     }
     for (i = 0; i < 2; ++i) {
-        b = *(u8 **)(arg0 + 0x154) + i * 0x94;
-        a = D_87E19F64[*(s32 *)(arg0 + 8)][i];
-        obj = func_87F025B8(arg0 + 0x2C, (void *)func_87E05D74);
+        pokemon = &arg0->pokemon[i];
+        pose = D_87E19F64[arg0->selected][i];
+        obj = func_87F025B8(&arg0->pokemonPool, (void *)func_87E05D74);
         if (NULL != obj) {
-            *(s32 *)b = *(s32 *)(arg0 + 8);
-            node = obj + 0x24;
-            func_8003F1DC(node);
-            *(u8 **)(obj + 0x20) = *(u8 **)(arg0 + 0x154) + i * 0x94;
-            *(u32 *)(obj + 0xC) |= 0x40000000;
-            if (NULL != a) {
-                func_87E05CE4(*(s32 *)(b + 0x90), *(s32 *)a, (s32)node, *(s32 *)(a + 4), *(s32 *)(a + 0x18));
-                *(Vec3f *)(obj + 0x48) = *(Vec3f *)(a + 0x38);
-                *(Vec3s *)(obj + 0x42) = *(Vec3s *)(a + 0x30);
-                *(f32 *)(obj + 0x54) = 0.0f;
-                *(f32 *)(obj + 0x58) = 0.0f;
-                *(f32 *)(obj + 0x5C) = 0.0f;
+            pokemon->game = arg0->selected;
+            func_8003F1DC(&obj->model);
+            obj->data = pokemon;
+            obj->flags |= 0x40000000;
+            if (NULL != pose) {
+                func_87E05CE4(pokemon->icon, pose->species, (u8 *)&obj->model, pose->animations[0], pose->eventTracks[0]);
+                obj->model.unk_024 = pose->position;
+                obj->model.unk_01E = pose->rotation;
+                obj->model.unk_030.x = 0.0f;
+                obj->model.unk_030.y = 0.0f;
+                obj->model.unk_030.z = 0.0f;
             }
-            target = b + 8;
-            node = obj + 0x54;
-            func_87F0AFD0(target, obj + 0x48, node, obj + 0x42);
-            if (NULL != a) {
-                func_87F0B24C((s32)target, node, *(f32 *)(a + 0x2C), *(f32 *)(a + 0x2C), *(f32 *)(a + 0x2C), 0x14, 0);
+            func_87F0AFD0(pokemon->motion, &obj->model.unk_024, &obj->model.unk_030, &obj->model.unk_01E);
+            if (NULL != pose) {
+                func_87F0B24C(pokemon->motion, &obj->model.unk_030.x, pose->scale, pose->scale, pose->scale, 0x14, 0);
             } else {
-                *(u8 *)(obj + 0x25) &= ~1;
+                obj->model.unk_000.unk_01 &= ~1;
             }
         }
     }
-    if (a == 0) {} // FAKE
     func_87E06100(arg0);
 }
 
-// PORT: GfxImage_SetRenderTarget is declared in 7A50.h
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 extern void func_87F0BD48(u8 *);
-// PORT: func_8004D19C is declared in port_types.h
 
-// FAKE: K&R implicit-int parameter; the natural ANSI form fails to build because the already-matched caller func_87E079FC calls it with no arguments.
-
-void func_87E0664C(arg0) {
+// Draws the banner: its panel, then the twelve game icons at their fade alphas.
+void func_87E0664C(MinigameSelectGameMenu *arg0) {
     s32 i;
-    u8 *var_s0;
-    u8 *state;
+    GfxImage *image = arg0->banner.image;
 
-    GfxImage_SetRenderTarget(&D_800D0510, *(void **)((u8 *)arg0 + 0x5C));
-    state = *(u8 **)((u8 *)arg0 + 0x5C);
-    GfxImage_FillRectangle(&D_800D0510, 0, 0, *(u16 *)(state + 4), *(u16 *)(state + 6), 0);
-    func_87F0BD48((u8 *)arg0 + 0x148);
+    GfxImage_SetRenderTarget(&D_800D0510, image);
+    GfxImage_FillRectangle(&D_800D0510, 0, 0, image->width, image->height, 0);
+    func_87F0BD48(arg0->panel);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, 0x00504340, 0);
     gDPSetCombine(D_800D0510++, 0x30D261, 0x55A6FF7F);
     gDPSetPrimColor(D_800D0510++, 0, 0, 255, 240, 200, 255);
-    for (i = 0, var_s0 = (u8 *)arg0 + 0xE8; i != 0xC; i++, var_s0 += 8) {
+    for (i = 0; i != 0xC; i++) {
         gDPPipeSync(D_800D0510++);
-        gDPSetEnvColor(D_800D0510++, 100, 60, 0, *(u8 *)(var_s0 + 4));
-        func_8004D19C(9, 3, *(s32 *)var_s0, 0, 0);
+        gDPSetEnvColor(D_800D0510++, 100, 60, 0, arg0->banner.icons[i].alpha);
+        func_8004D19C(9, 3, arg0->banner.icons[i].texture, 0, 0);
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
@@ -491,24 +431,21 @@ u32 func_87E067F0(s32 arg0, s32 arg1) {
     return D_87E19B4C[arg0];
 }
 
-// PORT: GfxImage_SetRenderTarget is declared in 7A50.h
-// PORT: func_8004C990 is declared in port_types.h
-// PORT: func_8004D19C is declared in port_types.h
-void func_87E06808(u8 *arg0) {
-    u8 *var_s1;
-    s32 var_s2;
+// Draws each card's picture into its render target.
+void func_87E06808(MinigameSelectGameMenu *arg0) {
+    MinigameSelectGameCard *card = arg0->cards;
+    s32 i;
 
-    var_s1 = *(u8 **)((u8 *)arg0 + 0x150);
-    for (var_s2 = 0; var_s2 != 0xC; var_s2 += 1, var_s1 += 0x9C) {
-        GfxImage_SetRenderTarget(&D_800D0510, *(s32 *)(var_s1 + 0x90));
+    for (i = 0; i != 0xC; i += 1, card++) {
+        GfxImage_SetRenderTarget(&D_800D0510, card->image);
         GfxImage_FillCurrent(&D_800D0510, 0xFFFE);
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, 0x0F0A7008, 0);
-        func_8004D19C(0, 0, func_8004C990(0x172, func_87E067F0(var_s2, *(s32 *)(var_s1 + 0x88))), 0, 0);
+        func_8004D19C(0, 0, func_8004C990(0x172, func_87E067F0(i, card->unk_88)), 0, 0);
     }
 }
 
-void func_87E06908(s32 arg0) {
+void func_87E06908(void) {
     func_8004C8C0(0x18B);
     func_8004C8C0(0x177);
     func_8004C8C0(0x176);
@@ -527,360 +464,252 @@ void func_87E06908(s32 arg0) {
     func_8004C8C0(0x1B2);
 }
 
-/* mkdraft:func_87E069A4 begin */
-// PORT: main_pool_get_available is declared in main_pool.h
-// PORT: MainPool_AllocState is declared in main_pool.h
-// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern Gfx *func_87F08E7C(u16, u16, u8, u8, s32);
-// PORT: func_8004C990 is declared in port_types.h
 extern void func_87F0BD30(u8 *, u16, u16, s32);
 
-void func_87E069A4(u8 *arg0) {
-    s32 state;
-    s32 sp28;
-    s32 var_v1;
-    u8 *var_v0;
+// The banner: its model, display list and panel, and the twelve icons' textures (hidden at first).
+void func_87E069A4(MinigameSelectGameMenu *arg0) {
+    static const s16 files[12] = { 0x18B, 0x190, 0x18C, 0x195, 0x176, 0x198, 0x17F, 0x19B, 0x1A1, 0x177, 0x193, 0x184 };
+    void *state;
+    s32 i;
 
     state = MainPool_AllocState(main_pool_get_available(), 0);
-    sp28 = state;
-    *(s32 *)((u8 *)arg0 + 0x160) = process_geo_layout(state, &D_87E19AB0);
-    MainPool_FinalizeAllocation(sp28);
-    *(s32 *)((u8 *)arg0 + 0x58) = func_87F08E7C(0x102, 0x17, 0, 2, 0xF000000);
-    func_87F0BD30(arg0 + 0x148, 0x102, 0x17, 0xFFC85AFF);
-    var_v1 = 0;
-    var_v0 = arg0;
-    do {
-        var_v1 += 4;
-        *(u8 *)(var_v0 + 0xF4) = 0;
-        *(u8 *)(var_v0 + 0xFC) = 0;
-        *(u8 *)(var_v0 + 0x104) = 0;
-        var_v0 += 0x20;
-        *(u8 *)(var_v0 + 0xCC) = 0;
-    } while (var_v1 != 0xC);
-    *(s32 *)((u8 *)arg0 + 0xE8) = func_8004C990(0x18B, 0);
-    *(s32 *)((u8 *)arg0 + 0xF0) = func_8004C990(0x190, 0);
-    *(s32 *)((u8 *)arg0 + 0xF8) = func_8004C990(0x18C, 0);
-    *(s32 *)((u8 *)arg0 + 0x100) = func_8004C990(0x195, 0);
-    *(s32 *)((u8 *)arg0 + 0x108) = func_8004C990(0x176, 0);
-    *(s32 *)((u8 *)arg0 + 0x110) = func_8004C990(0x198, 0);
-    *(s32 *)((u8 *)arg0 + 0x118) = func_8004C990(0x17F, 0);
-    *(s32 *)((u8 *)arg0 + 0x120) = func_8004C990(0x19B, 0);
-    *(s32 *)((u8 *)arg0 + 0x128) = func_8004C990(0x1A1, 0);
-    *(s32 *)((u8 *)arg0 + 0x130) = func_8004C990(0x177, 0);
-    *(s32 *)((u8 *)arg0 + 0x138) = func_8004C990(0x193, 0);
-    *(s32 *)((u8 *)arg0 + 0x140) = func_8004C990(0x184, 0);
-}
-/* mkdraft:func_87E069A4 end */
-
-// PORT: func_800071A4 is declared in port_types.h
-
-void func_87E06B18(void *arg0) {
-    (*(s32 *)((u8 *)(arg0) + (0x5C))) = func_800071A4(0, 2, 0x102, 0x17, 0);
-}
-
-extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
-void func_87E06B54(u8 *arg0) {
-    s32 i;
-    void *entry;
-
-    entry = main_pool_alloc(0x128, 0);
-    *(s32 *)((u8 *)arg0 + 0x154) = (s32)entry;
-    for (i = 0; i != 2; i += 1, entry = (void *)((u8 *)entry + 0x94)) {
-        *(s32 *)((u8 *)entry + 0) = -1;
-        *(s32 *)((u8 *)entry + 4) = i;
-        *(s32 *)((u8 *)entry + 0x90) = PokeIcon_AllocLoadContext(5);
-    }
-}
-
-/* mkdraft:func_87E06BCC begin */
-// PORT: main_pool_get_available is declared in main_pool.h
-// PORT: MainPool_AllocState is declared in main_pool.h
-// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern Gfx *func_87F08E7C(u16, u16, u8, u8, s32);
-
-void func_87E06BCC(u8 *arg0) {
-    s32 state;
-    s32 unk;
-    s32 i;
-    s32 temp;
-    u8 *record;
-
-    state = MainPool_AllocState(main_pool_get_available(), 0);
-    *(s32 *)((u8 *)arg0 + 0x164) = process_geo_layout(state, &D_87E19AE4);
+    arg0->bannerModel = process_geo_layout(state, &D_87E19AB0);
     MainPool_FinalizeAllocation(state);
-    *(s32 *)((u8 *)arg0 + 0x150) = main_pool_alloc(0x750, 0);
-    unk = func_87F08E7C(0x40, 0x40, 0, 2, 0xF000000);
-    record = *(u8 **)((u8 *)arg0 + 0x150);
-    for (i = 0; i != 12; i++, record += 0x9C, *(s32 *)(record - 0xC) = temp) {
-        *(u8 *)(record + 0x98) = i;
-        *(s32 *)(record + 0x88) = 0;
-        *(s32 *)(record + 0x8C) = unk;
-        *(f32 *)(record + 0x94) = 0.0f;
-        temp = func_800071A4(0, 2, 0x40, 0x40, 0);
+    arg0->banner.displayList = func_87F08E7C(0x102, 0x17, 0, 2, 0xF000000);
+    func_87F0BD30(arg0->panel, 0x102, 0x17, 0xFFC85AFF);
+    for (i = 0; i < 12; i++) {
+        arg0->banner.icons[i].alpha = 0;
+    }
+    for (i = 0; i < 12; i++) {
+        arg0->banner.icons[i].texture = func_8004C990(files[i], 0);
     }
 }
-/* mkdraft:func_87E06BCC end */
 
-// PORT: main_pool_get_available is declared in main_pool.h
-// PORT: MainPool_AllocState is declared in main_pool.h
-// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
+void func_87E06B18(MinigameSelectGameMenu *arg0) {
+    arg0->banner.image = func_800071A4(0, 2, 0x102, 0x17, 0);
+}
+
+extern SceneLoadContext *PokeIcon_AllocLoadContext(u32 flags); // PORT: as defined in src/41B60.c
+void func_87E06B54(MinigameSelectGameMenu *arg0) {
+    s32 i;
+
+    arg0->pokemon = main_pool_alloc(2 * sizeof(MinigameSelectGamePokemon), 0);
+    for (i = 0; i != 2; i += 1) {
+        arg0->pokemon[i].game = -1;
+        arg0->pokemon[i].which = i;
+        arg0->pokemon[i].icon = PokeIcon_AllocLoadContext(5);
+    }
+}
+
+void func_87E06BCC(MinigameSelectGameMenu *arg0) {
+    void *state;
+    Gfx *displayList;
+    s32 i;
+
+    state = MainPool_AllocState(main_pool_get_available(), 0);
+    arg0->cardModel = process_geo_layout(state, &D_87E19AE4);
+    MainPool_FinalizeAllocation(state);
+    arg0->cards = main_pool_alloc(12 * sizeof(MinigameSelectGameCard), 0);
+    displayList = func_87F08E7C(0x40, 0x40, 0, 2, 0xF000000);
+    for (i = 0; i != 12; i++) {
+        arg0->cards[i].index = i;
+        arg0->cards[i].unk_88 = 0;
+        arg0->cards[i].displayList = displayList;
+        arg0->cards[i].unk_94 = 0.0f;
+        arg0->cards[i].image = func_800071A4(0, 2, 0x40, 0x40, 0);
+    }
+}
+
 extern Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 extern Gfx *func_87F08DF8(void *arg0, f32 arg1, f32 arg2, s32 arg3);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
-// PORT: func_8004C990 is declared in port_types.h
-void func_87E06CB4(void *arg0) {
-    s32 state;
+void func_87E06CB4(MinigameSelectGameMenu *arg0) {
+    void *state;
+    MinigameSelectGameCursor *cursors;
 
     state = MainPool_AllocState(main_pool_get_available(), 0);
-    *(s32 *)((u8 *)arg0 + 0x168) = process_geo_layout(state, &D_87E19B18);
+    arg0->cursorModel = process_geo_layout(state, &D_87E19B18);
     MainPool_FinalizeAllocation(state);
-    state = main_pool_alloc(0x138, 0);
-    *(s32 *)((u8 *)arg0 + 0x158) = state;
-    *(s32 *)(state + 0) = 0;
-    *(s32 *)(state + 0xC) = func_8004C990(0x1B2, 1);
-    *(s32 *)(state + 0x10) = func_87F08E3C(*(s32 *)(state + 0xC), 0x0F000000);
-    state = *(s32 *)((u8 *)arg0 + 0x158);
-    state += 0x9C;
-    *(s32 *)(state + 0) = 1;
-    *(s32 *)(state + 0xC) = func_8004C990(0x169, 0);
-    *(s32 *)(state + 0x10) = func_87F08DF8(*(s32 *)(state + 0xC), 0x41000000, 0xC1180000, 0x0F000000);
+    cursors = main_pool_alloc(2 * sizeof(MinigameSelectGameCursor), 0);
+    arg0->cursors = cursors;
+    cursors[0].kind = 0;
+    cursors[0].texture = func_8004C990(0x1B2, 1);
+    cursors[0].displayList = func_87F08E3C(cursors[0].texture, 0x0F000000);
+    cursors[1].kind = 1;
+    cursors[1].texture = func_8004C990(0x169, 0);
+    // PORT: the floats (8.0, -9.5) were passed as their bit patterns
+    cursors[1].displayList = func_87F08DF8(cursors[1].texture, 8.0f, -9.5f, 0x0F000000);
 }
 
-void func_87E06D84(u8 *arg0) {}
+void func_87E06D84(MinigameSelectGameMenu *arg0) {}
 
-// PORT: main_pool_push_state is declared in main_pool.h
 extern void func_87F0BD10(void);
+extern SceneLoadContext *PokeIcon_AllocLoadContext(u32 flags); // PORT: as defined in src/41B60.c
 extern void PokeIcon_InitResourceArchives(void);
 extern void func_87E10E64(s32);
 extern void func_87E10EA8(s32);
 extern void func_87E10F2C(s32);
 
-void func_87E06D8C(u8 *arg0, s32 arg1) {
+void func_87E06D8C(MinigameSelectGameMenu *arg0, u8 *arg1) { // PORT: the session is a pointer (was s32)
     main_pool_push_state(1296516947);
-    *(s32 *)(arg0 + 368) = arg1;
-    *(s32 *)(arg0 + 8) = *(s8 *)((u8 *)(u32)arg1 + 8579);
-    *(s32 *)(arg0 + 4) = 0;
-    *(s32 *)(arg0 + 0) = 0;
-    arg0[396] &= ~0x80;
+    arg0->session = arg1;
+    arg0->selected = (s8)arg1[0x2183];
+    arg0->phase = 0;
+    arg0->frame = 0;
+    arg0->flags &= ~0x80;
     func_87F0BD10();
     PokeIcon_InitResourceArchives();
     func_87E06D84(arg0);
-    func_87E06908((s32)arg0);
+    func_87E06908();
     func_87E069A4(arg0);
     func_87E06BCC(arg0);
-    func_87E06B54((s32)arg0);
+    func_87E06B54(arg0);
     func_87E06CB4(arg0);
     func_87E06B18(arg0);
-    func_87E06068((s32)arg0);
+    func_87E06068(arg0);
     func_87E10E64(-1);
     func_87E10EA8(-1);
     func_87E10F2C(-1);
 }
 
-s32 func_87E06E48(void *arg0) {
-    s32 result;
+// Whether every card, the banner and both Pokémon have stopped moving.
+s32 func_87E06E48(MinigameSelectGameMenu *arg0) {
+    s32 result = 1;
     s32 i;
-    void *entry;
 
-    result = 1;
-    entry = *(void **)((u8 *)arg0 + 0x150);
     for (i = 0; i < 12; i++) {
-        if (*(s32 *)((u8 *)entry + 0x84)) { result = 0; i = 0; break; }
-        entry = (void *)((u8 *)entry + 0x9C);
+        if (motion_busy(arg0->cards[i].motion)) { result = 0; break; }
     }
-    if (*(s32 *)((u8 *)arg0 + 0xE4)) result = 0;
-    entry = *(void **)((u8 *)arg0 + 0x154);
+    if (motion_busy(arg0->banner.motion)) result = 0;
     for (i = 0; i < 2; i++) {
-        if (*(s32 *)((u8 *)entry + 0x8C)) { result = 0; break; }
-        entry = (void *)((u8 *)entry + 0x94);
+        if (motion_busy(arg0->pokemon[i].motion)) { result = 0; break; }
     }
     return result;
 }
 
-extern void func_87F0B1A4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32DC40.c
-
-// Sends the flagged entries of the two object lists at arg0+0x24 and arg0+0x38
-// to func_87F0B1A4 with node+0x48 as the position pointer. A flagged entry of
-// the first list passes the entry's object with the three floats of the 12-byte
-// D_87E1A0E4 vector selected by the object's signed byte at 0x98. A flagged
-// entry of the second list passes the object 8 bytes in, with floats copied
-// from the entry's position, Y lowered by 20 and Z advanced by 150.
-// Old-style (K&R) definition: its only caller, func_87E07330, passes no
-// arguments in retail, so the call keeps that form for the IDO build.
-
-void func_87E06EC0(arg0)
-void *arg0;
-{
-    u8 *node;
-    u8 *object;
-    u8 *state;
+// Sends the cards to their D_87E1A0E4 positions and the Pokémon 20 down and 150 forward (priority 15).
+void func_87E06EC0(MinigameSelectGameMenu *arg0) {
+    MinigameModelSlot *node;
     Vec3f pos;
-    u32 index; // FAKE: never read; this unused local grows the frame from 0x68 to 0x70 as in retail. Diff score 87 without it.
-    node = *(u8 **)((u8 *)arg0 + 0x24);
-    if (node != NULL) {
-        do {
-            object = NULL;
-            if (*(s32 *)(node + 0xC) & 0x20000000) {
-                object = *(u8 **)(node + 0x20);
-                state = &D_87E1A0E4[*(s8 *)(object + 0x98) * 12];
-            }
-            if (object != NULL) {
-                func_87F0B1A4(object, node + 0x48, *(f32 *)(state + 0), *(f32 *)(state + 4), *(f32 *)(state + 8), 0xF, 0x2000);
-            }
-            node = *(u8 **)(node + 4);
-        } while (node != NULL);
+
+    for (node = arg0->pool.head; node != NULL; node = node->next) {
+        if (node->flags & 0x20000000) {
+            MinigameSelectGameCard *card = node->data;
+            f32 *target = D_87E1A0E4[card->index];
+            func_87F0B1A4(card->motion, &node->model.unk_024.x, target[0], target[1], target[2], 0xF, 0x2000);
+        }
     }
-    node = *(u8 **)((u8 *)arg0 + 0x38);
-    if (node != NULL) {
-        do {
-            object = NULL;
-            if (*(s32 *)(node + 0xC) & 0x40000000) {
-                object = *(u8 **)(node + 0x20) + 8;
-                state = (u8 *)&pos;
-                pos = *(Vec3f *)(node + 0x48);
-                pos.y = pos.y - 20.0f;
-                pos.z = pos.z + 150.0f;
-            }
-            if (object != NULL) {
-                func_87F0B1A4(object, node + 0x48, *(f32 *)(state + 0), *(f32 *)(state + 4), *(f32 *)(state + 8), 0xF, 0x2000);
-            }
-            node = *(u8 **)(node + 4);
-        } while (node != NULL);
+    for (node = arg0->pokemonPool.head; node != NULL; node = node->next) {
+        if (node->flags & 0x40000000) {
+            MinigameSelectGamePokemon *pokemon = node->data;
+            pos = node->model.unk_024;
+            pos.y = pos.y - 20.0f;
+            pos.z = pos.z + 150.0f;
+            func_87F0B1A4(pokemon->motion, &node->model.unk_024.x, pos.x, pos.y, pos.z, 0xF, 0x2000);
+        }
     }
 }
 
-extern void func_87F0B1A4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32DC40.c
-extern void func_87F0B2F4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32DC40.c
-void func_87E07040(s32 arg0, void *arg1, s32 arg2) {
-    u8 *temp_s0;
+void func_87E07040(u8 *arg0, MinigameModelSlot *arg1, s32 arg2) {
     u32 temp_v0;
     u32 temp_v1;
     u32 temp_a0;
-    temp_s0 = (u8 *)arg1;
-    func_87F0B1A4(arg0, temp_s0 + 0x48, *(f32 *)(temp_s0 + 0x48), *(f32 *)(temp_s0 + 0x4C) + -360.0f, *(f32 *)(temp_s0 + 0x50), arg2, 0x2000);
+
+    func_87F0B1A4(arg0, &arg1->model.unk_024.x, arg1->model.unk_024.x, arg1->model.unk_024.y + -360.0f, arg1->model.unk_024.z, arg2, 0x2000);
     temp_v1 = func_8003570C();
     temp_v0 = func_8003570C();
     temp_a0 = func_8003570C();
-    func_87F0B2F4(arg0, (void *)(temp_s0 + 0x42), (f32)temp_v1 / 4294967296.0f * 90.0f - 45.0f, (f32)temp_v0 / 4294967296.0f * 90.0f - 45.0f, (f32)temp_a0 / 4294967296.0f * 360.0f - 180.0f, arg2, 0);
+    func_87F0B2F4(arg0, (f32 *)&arg1->model.unk_01E, (f32)temp_v1 / 4294967296.0f * 90.0f - 45.0f, (f32)temp_v0 / 4294967296.0f * 90.0f - 45.0f, (f32)temp_a0 / 4294967296.0f * 360.0f - 180.0f, arg2, 0);
 }
 
-extern void func_87E07040(s32, void *, s32);
-extern void func_87F0B24C(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32DC40.c
-void func_87E07194(void *arg0) {
-    u8 *var_s0;
-    s32 temp_v0;
-    f32 temp_f0;
+// Drops the cards and the banner off the screen and shrinks the Pokémon away (backing out).
+void func_87E07194(MinigameSelectGameMenu *arg0) {
+    MinigameModelSlot *node;
 
-    var_s0 = *(u8 **)((u8 *)arg0 + 0x24);
-    if (var_s0 != NULL) {
-        do {
-            temp_v0 = *(s32 *)(var_s0 + 0xC);
-            if (temp_v0 & 0x20000000) {
-                func_87E07040(*(s32 *)(var_s0 + 0x20), var_s0, 0xF);
-            } else if (temp_v0 & 0x10000000) {
-                func_87E07040(*(s32 *)(var_s0 + 0x20) + 8, var_s0, 0xF);
-            }
-            var_s0 = *(u8 **)(var_s0 + 4);
-        } while (var_s0 != NULL);
+    for (node = arg0->pool.head; node != NULL; node = node->next) {
+        if (node->flags & 0x20000000) {
+            func_87E07040(((MinigameSelectGameCard *)node->data)->motion, node, 0xF);
+        } else if (node->flags & 0x10000000) {
+            func_87E07040(((MinigameSelectGameBanner *)node->data)->motion, node, 0xF);
+        }
     }
-    var_s0 = *(u8 **)((u8 *)arg0 + 0x38);
-    if (var_s0 != NULL) {
-        temp_f0 = 0.0f;
-        do {
-            func_87F0B24C(*(s32 *)(var_s0 + 0x20) + 8,
-                          var_s0 + 0x54, 0.0f, 0.0f, temp_f0, 0xF, 0);
-            var_s0 = *(u8 **)(var_s0 + 4);
-        } while (var_s0 != NULL);
+    for (node = arg0->pokemonPool.head; node != NULL; node = node->next) {
+        func_87F0B24C(((MinigameSelectGamePokemon *)node->data)->motion, &node->model.unk_030.x, 0.0f, 0.0f, 0.0f, 0xF, 0);
     }
 }
 
-s32 func_87E07278(u8 *arg0) {
+s32 func_87E07278(MinigameSelectGameMenu *arg0) {
     s32 count = 0;
     s32 i;
     for (i = 0; i < 12; i++) {
-        if (*(u16 *)(*(u8 **)(arg0 + 0x170) + 0x21F4) & (1 << i)) {
+        if (*(u16 *)(arg0->session + 0x21F4) & (1 << i)) {
             count++;
         }
     }
     return count;
 }
 
-void func_87E072FC(void *a, u16 b) {
-    u8 *p;
-    p = *(u8 **)((u8 *)a + 368);
-    *(u16 *)(p + 8692) |= b;
-    p = *(u8 **)((u8 *)a + 368);
-    if (*(u16 *)(p + 8692) == 0xFFF)
-        *(u16 *)(p + 8692) = 0;
+// Marks games as played (session 0x21F4); once all twelve are, the set starts over.
+void func_87E072FC(MinigameSelectGameMenu *a, u16 b) {
+    *(u16 *)(a->session + 0x21F4) |= b;
+    if (*(u16 *)(a->session + 0x21F4) == 0xFFF)
+        *(u16 *)(a->session + 0x21F4) = 0;
 }
 
 extern void func_87E0168C(s32, s32, s32);
-extern void func_87E06EC0();
 
-void func_87E07330(void *arg0) {
-#ifdef CC_CHECK
-    func_87E06EC0(0);
-#else
-    func_87E06EC0(PORT_MISSING_ARG);
-#endif
-    (*(s32 *)((u8 *)(arg0) + (4))) = 2;
+void func_87E07330(MinigameSelectGameMenu *arg0) {
+    func_87E06EC0(arg0); // PORT: retail passes nothing; $a0 still holds arg0
+    arg0->phase = 2;
     func_87E0168C(0, 0x64, -1);
 }
 
-/* mkdraft:func_87E0736C begin */
 s32 Audio_PlayDefaultSound();
 
-
-
-
-void func_87E0736C(void *arg0) {
+// The roulette (mode 0): the cursor steps from game to game, and after stepsNeeded steps stops at random on a game
+// not played yet.
+void func_87E0736C(MinigameSelectGameMenu *arg0) {
     u8 buffer[4];
     u16 mask;
 
-    // 0x188 selects the running phase; 0x17C counts the frames spent in it.
-    switch (*(u32 *)((u8 *)arg0 + 0x188)) {
+    switch (arg0->roulettePhase) {
     case 0:
-        if (*(u32 *)((u8 *)arg0 + 0x17C) >= 21U) {
-            func_87E015F4(*(u32 *)((u8 *)arg0 + 0x54) + 72, buffer);
-            func_8002781C(0xCF04, *(u8 *)((u8 *)arg0 + 0x17B), buffer);
-            (*(s32 *)((u8 *)arg0 + 8))++;
-            if (*(s32 *)((u8 *)arg0 + 8) >= 12) {
-                *(s32 *)((u8 *)arg0 + 8) = 0;
+        if (arg0->timer >= 21U) {
+            func_87E015F4(&arg0->cursorSlot->model.unk_024, (s8 *)buffer);
+            func_8002781C(0xCF04, (u8)arg0->port, buffer);
+            arg0->selected++;
+            if (arg0->selected >= 12) {
+                arg0->selected = 0;
             }
-            (*(s32 *)((u8 *)arg0 + 0x180))++;
-            if (*(s32 *)((u8 *)arg0 + 0x184) < *(s32 *)((u8 *)arg0 + 0x180)) {
-                mask = 1 << *(s32 *)((u8 *)arg0 + 8);
-                if ((*(u16 *)((u8 *)(*(void **)((u8 *)arg0 + 0x170)) + 0x21F4) & mask) == 0) {
+            arg0->steps++;
+            if (arg0->stepsNeeded < arg0->steps) {
+                mask = 1 << arg0->selected;
+                if ((*(u16 *)(arg0->session + 0x21F4) & mask) == 0) {
                     if ((func_8003570C() % (13 - func_87E07278(arg0))) == 0) {
                         func_87E072FC(arg0, mask);
-                        *(u32 *)((u8 *)arg0 + 0x188) = 1;
-                        *(u32 *)((u8 *)arg0 + 0x17C) = 0;
+                        arg0->roulettePhase = 1;
+                        arg0->timer = 0;
                     }
                 }
             }
         }
         break;
     case 1:
-        if (*(u32 *)((u8 *)arg0 + 0x17C) >= 31U) {
+        if (arg0->timer >= 31U) {
             func_87E07330(arg0);
             Audio_PlayDefaultSound(0xCF05);
-            if (1) { } // karodo: the empty block boundary keeps the tail increment's
-                       // temp in v0; without it uopt colors it v1 (diff score 40).
         }
         break;
     default:
         break;
     }
 
-    (*(u32 *)((u8 *)arg0 + 0x17C)) += 1;
+    arg0->timer += 1;
 }
-/* mkdraft:func_87E0736C end */
 
-/* mkdraft:func_87E074BC begin */
-
-u16 func_87E074BC(u8 *arg0) {
+// The computer's input when no player chooses: steps toward the target game (D_87E19B7C's neighbours), then A.
+u16 func_87E074BC(MinigameSelectGameMenu *arg0) {
     u8 *record;
     u16 result;
     s32 indices[4];
@@ -888,33 +717,20 @@ u16 func_87E074BC(u8 *arg0) {
     s32 smallest;
     s32 smallest_index;
 
-    record = D_87E19B7C + *(s32 *)(arg0 + 8) * 4;
+    record = D_87E19B7C + arg0->selected * 4;
     result = 0;
-    if (*(s32 *)(arg0 + 0xC) == *(s32 *)(arg0 + 8)) {
-        if (*(u32 *)arg0 >= 31) {
+    if (arg0->target == arg0->selected) {
+        if (arg0->frame >= 31) {
             result = 0x8000;
         }
-    } else if (*(u32 *)arg0 >= 16) {
-        *(u32 *)arg0 = 0;
-        if ((f32)(*(s32 *)(arg0 + 0xC) - record[0]) > 0.0f) {
-            indices[0] = *(s32 *)(arg0 + 0xC) - record[0];
-        } else {
-            indices[0] = -(*(s32 *)(arg0 + 0xC) - record[0]);
-        }
-        if ((f32)(*(s32 *)(arg0 + 0xC) - record[1]) > 0.0f) {
-            indices[1] = *(s32 *)(arg0 + 0xC) - record[1];
-        } else {
-            indices[1] = -(*(s32 *)(arg0 + 0xC) - record[1]);
-        }
-        if ((f32)(*(s32 *)(arg0 + 0xC) - record[2]) > 0.0f) {
-            indices[2] = *(s32 *)(arg0 + 0xC) - record[2];
-        } else {
-            indices[2] = -(*(s32 *)(arg0 + 0xC) - record[2]);
-        }
-        if ((f32)(*(s32 *)(arg0 + 0xC) - record[3]) > 0.0f) {
-            indices[3] = *(s32 *)(arg0 + 0xC) - record[3];
-        } else {
-            indices[3] = -(*(s32 *)(arg0 + 0xC) - record[3]);
+    } else if (arg0->frame >= 16) {
+        arg0->frame = 0;
+        for (i = 0; i < 4; i++) {
+            if ((f32)(arg0->target - record[i]) > 0.0f) {
+                indices[i] = arg0->target - record[i];
+            } else {
+                indices[i] = -(arg0->target - record[i]);
+            }
         }
         smallest = indices[0];
         smallest_index = 0;
@@ -933,137 +749,115 @@ u16 func_87E074BC(u8 *arg0) {
     }
     return result;
 }
-/* mkdraft:func_87E074BC end */
 
-extern s32 func_87E05400(u32);
-extern void func_87E072FC(void *, u16);
-
-
-void func_87E076E0(void *arg0) {
+// A player (or the computer) chooses (mode 1): the D-pad moves between neighbouring cards, A confirms, B backs out.
+void func_87E076E0(MinigameSelectGameMenu *arg0) {
     u8 *table;
     u16 buttons;
-    s8 result[4]; // FAKE: 4-byte size reproduces the target's 12-byte named-local region
+    s8 result[4];
 
-    table = D_87E19B7C + *(s32 *)((u8 *)arg0 + 8) * 4;
-    if ((1 << *(s32 *)((u8 *)arg0 + 0x178)) & *(u8 *)(*(u8 **)((u8 *)arg0 + 0x170) + 0x2182)) {
-        buttons = *(u16 *)((u8 *)D_800CE060 + *(s32 *)((u8 *)arg0 + 0x178) * 0x28 + 8);
+    table = D_87E19B7C + arg0->selected * 4;
+    if ((1 << arg0->port) & arg0->session[0x2182]) {
+        buttons = D_800CE060[arg0->port].buttonsPressed; // PORT: the host ControllerState (was N64 stride 0x28)
     } else {
         buttons = func_87E074BC(arg0);
     }
-    if ((*(u32 *)((u8 *)arg0 + 0x18C) >> 31) != 0) {
+    if (arg0->flags & 0x80) {
         if (func_87E05400(1) != 0) {
-            if (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x170) + 0x2180) == 1) {
-                func_87E072FC(arg0, (1 << *(s32 *)((u8 *)arg0 + 8)) & 0xFFFF);
+            if (arg0->session[0x2180] == 1) {
+                func_87E072FC(arg0, (1 << arg0->selected) & 0xFFFF);
             }
             func_87E07330(arg0);
         }
     } else {
         if (buttons & 0x8000) {
             Audio_PlayDefaultSound(0xCF05, buttons);
-            // FAKE: redundant & 0xFF on a u8 read; deleting it moves the tail's
-            // t-registers one slot behind the target starting at this load.
-            *(u8 *)((u8 *)arg0 + 0x18C) = (*(u8 *)((u8 *)arg0 + 0x18C) & 0xFF) | 0x80;
+            arg0->flags |= 0x80;
         }
         if (buttons & 0x4000) {
-            if ((func_87E05400(1) != 0) && (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x170) + 0x2180) == 0)) {
+            if ((func_87E05400(1) != 0) && (arg0->session[0x2180] == 0)) {
                 func_87E07194(arg0);
-                *(s32 *)((u8 *)arg0 + 4) = 3;
+                arg0->phase = 3;
                 func_800226C0(3);
             }
         }
         if ((func_87E05400(2) != 0) && ((buttons & 0x8000) == 0) && ((buttons & 0x4000) == 0)) {
             if (buttons & 0x800) {
-                *(s32 *)((u8 *)arg0 + 8) = table[0];
+                arg0->selected = table[0];
             }
             if (buttons & 0x400) {
-                *(s32 *)((u8 *)arg0 + 8) = table[1];
+                arg0->selected = table[1];
             }
             if (buttons & 0x200) {
-                *(s32 *)((u8 *)arg0 + 8) = table[2];
+                arg0->selected = table[2];
             }
             if (buttons & 0x100) {
-                *(s32 *)((u8 *)arg0 + 8) = table[3];
+                arg0->selected = table[3];
             }
             if (buttons & 0xF00) {
-                func_87E015F4(*(s32 *)((u8 *)arg0 + 0x54) + 0x48, result);
-                func_8002781C(0xCF04, *(u8 *)((u8 *)arg0 + 0x17B), result);
+                func_87E015F4(&arg0->cursorSlot->model.unk_024, result);
+                func_8002781C(0xCF04, (u8)arg0->port, result);
             }
         }
     }
 }
 
-// PORT: func_87F0277C is declared in port_types.h
-s32 func_87E078DC(u8 *arg0) {
-    s32 temp_v0;
+s32 func_87E078DC(MinigameSelectGameMenu *arg0) {
     s32 sp20;
 
     sp20 = 2;
     D_87E1EB90 = arg0;
-    func_87F0277C(arg0 + 0x18);
-    func_87F0277C(arg0 + 0x2C);
-    func_87F0277C(arg0 + 0x40);
-    temp_v0 = *(s32 *)(arg0 + 4);
-    switch (temp_v0) {
+    func_87F0277C(&arg0->pool);
+    func_87F0277C(&arg0->pokemonPool);
+    func_87F0277C(&arg0->cursorPool);
+    switch (arg0->phase) {
     case 0:
-        if (func_87E06E48((void *)arg0) != 0) *(s32 *)(arg0 + 4) = 1;
+        if (func_87E06E48(arg0) != 0) arg0->phase = 1;
         break;
-    case 1: {
-        s32 temp_v0_2;
-        temp_v0_2 = *(s32 *)(arg0 + 0x174);
-        switch (temp_v0_2) {
+    case 1:
+        switch (arg0->mode) {
         case 0:
-            func_87E0736C((void *)arg0);
+            func_87E0736C(arg0);
             break;
         case 1:
-            func_87E076E0((void *)arg0);
+            func_87E076E0(arg0);
             break;
         }
         break;
-    }
     case 2:
-        if (func_87E06E48((void *)arg0) != 0) {
+        if (func_87E06E48(arg0) != 0) {
             sp20 = 0;
-            *(u8 *)(*(s32 *)(arg0 + 0x170) + 0x2183) = *(s32 *)(arg0 + 8);
+            arg0->session[0x2183] = arg0->selected;
         }
         break;
     case 3:
-        if (func_87E06E48((void *)arg0) != 0) {
+        if (func_87E06E48(arg0) != 0) {
             sp20 = 1;
-            *(u8 *)(*(s32 *)(arg0 + 0x170) + 0x2183) = *(s32 *)(arg0 + 8);
+            arg0->session[0x2183] = arg0->selected;
         }
         break;
     }
-    *(s32 *)(arg0 + 0) = *(s32 *)(arg0 + 0) + 1;
+    arg0->frame = arg0->frame + 1;
     return sp20;
 }
 
-extern void func_87E0664C();
-extern void func_87E06808(u8 *);
-
-void func_87E079FC(s32 arg0) {
-#ifdef CC_CHECK
-    func_87E0664C(0);
-#else
-    func_87E0664C(PORT_MISSING_ARG);
-#endif
+void func_87E079FC(MinigameSelectGameMenu *arg0) {
+    func_87E0664C(arg0); // PORT: retail passes nothing; $a0 still holds arg0
     func_87E06808(arg0);
     BgStage_DrawFrame();
 }
 
-/* mkdraft:func_87E07A2C begin */
-
-s32 func_87E07A2C(u8 *state) {
+// A random game not played yet, the target the computer steps toward.
+s32 func_87E07A2C(MinigameSelectGameMenu *state) {
     s32 selection;
     s32 used_bit;
     s32 remaining;
     s32 step;
-    u8 *data;
 
     selection = 0;
     remaining = func_8003570C() % 145U;
-    data = *(u8 **)(state + 0x170);
-    if (*(u16 *)(data + 0x21F4) == 0xFFF) {
-        *(u16 *)(data + 0x21F4) = 0;
+    if (*(u16 *)(state->session + 0x21F4) == 0xFFF) {
+        *(u16 *)(state->session + 0x21F4) = 0;
     }
     for (step = 0; step < (s32)remaining; step++) {
         do {
@@ -1071,39 +865,37 @@ s32 func_87E07A2C(u8 *state) {
             if (selection >= 12) {
                 selection = 0;
             }
-            used_bit = *(u16 *)(*(u8 **)(state + 0x170) + 0x21F4) & ((u32)(1 << selection));
+            used_bit = *(u16 *)(state->session + 0x21F4) & ((u32)(1 << selection));
         } while (used_bit);
     }
     return selection;
 }
-/* mkdraft:func_87E07A2C end */
-void func_87E07AC4(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0) = 0;
-    *(s32 *)(arg0 + 8) = (s32)*(s8 *)((u8 *)*(void **)(arg0 + 0x170) + 0x2183);
-    *(s32 *)(arg0 + 4) = 0;
-    *(s32 *)(arg0 + 0x188) = 0;
-    *(s32 *)(arg0 + 0x17C) = 0;
-    *(s32 *)(arg0 + 0x180) = 0;
-    *(s32 *)(arg0 + 0x184) = (func_8003570C() % 13U) + 6;
-    *(s32 *)(arg0 + 0x178) = arg1;
-    *(s32 *)(arg0 + 0xC) = func_87E07A2C(arg0);
-    if (*(u8 *)((u8 *)*(void **)(arg0 + 0x170) + 0x2180) == 0) {
-        *(s32 *)(arg0 + 0x174) = 1;
-    } else if (*(s8 *)((u8 *)*(void **)(arg0 + 0x170) + 0x218F) == 0) {
-        *(s32 *)(arg0 + 0x174) = 0;
+
+void func_87E07AC4(MinigameSelectGameMenu *arg0, s32 arg1) {
+    arg0->frame = 0;
+    arg0->selected = (s8)arg0->session[0x2183];
+    arg0->phase = 0;
+    arg0->roulettePhase = 0;
+    arg0->timer = 0;
+    arg0->steps = 0;
+    arg0->stepsNeeded = (func_8003570C() % 13U) + 6;
+    arg0->port = arg1;
+    arg0->target = func_87E07A2C(arg0);
+    if (arg0->session[0x2180] == 0) {
+        arg0->mode = 1;
+    } else if ((s8)arg0->session[0x218F] == 0) {
+        arg0->mode = 0;
     } else {
-        *(s32 *)(arg0 + 0x174) = 1;
+        arg0->mode = 1;
     }
     func_87E06290(arg0);
 }
 
-/* PORT: func_87F02684 is declared in port_types.h */ // PORT: void * where the definition takes a pointer
 extern void func_87E01628(void);
-// PORT: main_pool_pop_state is declared in main_pool.h
-void func_87E07B74(s32 arg0) {
-    func_87F02684(arg0 + 0x18);
-    func_87F02684(arg0 + 0x2C);
-    func_87F02684(arg0 + 0x40);
+void func_87E07B74(MinigameSelectGameMenu *arg0) { // PORT: a pointer (was s32)
+    func_87F02684(&arg0->pool);
+    func_87F02684(&arg0->pokemonPool);
+    func_87F02684(&arg0->cursorPool);
     func_87E01628();
     main_pool_pop_state(0x4D474753);
 }

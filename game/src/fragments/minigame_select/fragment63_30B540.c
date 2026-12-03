@@ -877,8 +877,8 @@ void func_87E08EF0(void *arg0) {
         case 7:
             func_87E08B90((s32)arg0);
             *(s32 *)((u8 *)arg0 + 4) = 2;
-            func_87E06D8C((u8 *)arg0 + 0x498, *(s32 *)((u8 *)arg0 + 0x20));
-            func_87E07AC4((u8 *)arg0 + 0x498, *(s8 *)((u8 *)arg0 + 0x494));
+            func_87E06D8C((MinigameSelectGameMenu *)((u8 *)arg0 + 0x498), *(u8 **)((u8 *)arg0 + 0x20)); // TODO(port): this block (unk_8C4) still uses N64 offsets
+            func_87E07AC4((MinigameSelectGameMenu *)((u8 *)arg0 + 0x498), *(s8 *)((u8 *)arg0 + 0x494));
             func_87E00030();
             break;
         }
@@ -886,11 +886,10 @@ void func_87E08EF0(void *arg0) {
 }
 /* mkdraft:func_87E08EF0 end */
 
-extern s32 func_87E078DC(void *);
 void func_87E094C0(void *arg0) {
     s32 result;
 
-    result = func_87E078DC((u8 *)arg0 + 0x498);
+    result = func_87E078DC((MinigameSelectGameMenu *)((u8 *)arg0 + 0x498));
     if (result == 2) {
         return;
     }
@@ -1381,9 +1380,8 @@ void func_87E0A724(u8 *arg0) {
     }
 }
 
-extern void func_87E079FC(s32);
 void func_87E0A7A0(s32 arg0) {
-    func_87E079FC(arg0 + 0x498);
+    func_87E079FC((MinigameSelectGameMenu *)((u8 *)arg0 + 0x498));
     func_87E00590();
 }
 

@@ -50,9 +50,9 @@ void func_87E00044(void) { func_8004C8C0(260); func_8004C8C0(424); }
 void func_87E0006C(void) {
     main_pool_push_state(0x4D464D53);
     func_87E00044();
-    func_87E02794(D_87E1BA20->unk_28, D_87E1BA20->session);
-    func_87E03594(D_87E1BA20->unk_2B0, D_87E1BA20->session);
-    func_87E0520C(D_87E1BA20->unk_4B8, D_87E1BA20->session);
+    func_87E02794(&D_87E1BA20->unk_28, D_87E1BA20->session);
+    func_87E03594(&D_87E1BA20->unk_2B0, D_87E1BA20->session);
+    func_87E0520C(&D_87E1BA20->unk_4B8, D_87E1BA20->session);
 }
 
 // PORT: main_pool_pop_state is declared in main_pool.h
@@ -68,32 +68,30 @@ void func_87E00100(s32 arg0) {
     func_87E17F74(D_87E1BA20->unk_2260, D_87E1BA20->session);
 }
 
-extern void func_87E01EB0(u8 *);
 
 void func_87E00148(void) {
     D_87E1BA20->phase = 0;
-    func_87E01EB0(D_87E1BA20->unk_28);
+    func_87E01EB0(&D_87E1BA20->unk_28);
     func_87E015C0(0);
 }
 
-extern void func_87E03CEC(u8 *);
 extern void func_87F0F3E4(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_3312D0.c
 void func_87E00184(void) {
     func_87F0F3E4(D_87E1BA20->session);
-    func_87E03CEC(D_87E1BA20->unk_2B0);
+    func_87E03CEC(&D_87E1BA20->unk_2B0);
     D_87E1BA20->phase = 1;
 }
 
 extern void func_87F0F390(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_3312D0.c
 void func_87E001CC(void) {
-    func_87E03D28(D_87E1BA20->unk_2B0);
+    func_87E03D28(&D_87E1BA20->unk_2B0);
     func_87F0F390(D_87E1BA20->session);
 }
 
 
 void func_87E00204(void) {
     D_87E1BA20->phase = 3;
-    func_87E04A14(D_87E1BA20->unk_4B8);
+    func_87E04A14(&D_87E1BA20->unk_4B8);
 }
 
 // Returns the index of the lowest set bit among bits 0-3 of the byte at
@@ -116,8 +114,8 @@ s32 func_87E0023C(u8 *);
 void func_87E015C0(s32 arg0);
 void func_87E0027C(void) {
     D_87E1BA20->phase = 4;
-    func_87E06D8C(D_87E1BA20->unk_734, D_87E1BA20->session);
-    func_87E07AC4(D_87E1BA20->unk_734, func_87E0023C(D_87E1BA20->session));
+    func_87E06D8C(&D_87E1BA20->unk_734, D_87E1BA20->session);
+    func_87E07AC4(&D_87E1BA20->unk_734, func_87E0023C(D_87E1BA20->session));
     func_87E015C0(1);
 }
 
@@ -301,7 +299,6 @@ void func_87E0072C(void) {
 
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
-extern void func_87E079FC(u8 *);
 extern void func_87E0A918(u8 *);
 extern void func_87E183A0(u8 *);
 extern void func_87F0DFB4(u8 *);
@@ -316,19 +313,19 @@ void func_87E00A84(void) {
     }
     switch (D_87E1BA20->phase) {
         case 4:
-            func_87E079FC(D_87E1BA20->unk_734);
+            func_87E079FC(&D_87E1BA20->unk_734);
             func_87E00590();
             break;
         case 0:
-            func_87E0276C(D_87E1BA20->unk_28);
+            func_87E0276C(&D_87E1BA20->unk_28);
             func_87E00590();
             break;
         case 1:
-            func_87E03448(D_87E1BA20->unk_2B0);
+            func_87E03448(&D_87E1BA20->unk_2B0);
             func_87E00590();
             break;
         case 3:
-            func_87E053D0(D_87E1BA20->unk_4B8);
+            func_87E053D0(&D_87E1BA20->unk_4B8);
             func_87E00590();
             break;
         case 5:
@@ -371,13 +368,12 @@ void func_87E00BDC(s32 *arg0) {
     }
 }
 
-extern s32 func_87E021CC(u8 *);
 
 void func_87E00C70(s32 *arg0) {
-    s32 state = func_87E021CC(D_87E1BA20->unk_28);
+    s32 state = func_87E021CC(&D_87E1BA20->unk_28);
 
     if (state != 5) {
-        func_87E01F04(D_87E1BA20->unk_28);
+        func_87E01F04(&D_87E1BA20->unk_28);
         switch (state) {
             case 1:
                 *(s32 *)(D_87E1BA20->session + 0x2184) = 2;
@@ -464,7 +460,7 @@ void func_87E00E04(s32 arg0) {
 
 void func_87E00ED4(s32 arg0) {
     s32 temp_v0;
-    temp_v0 = func_87E04114(D_87E1BA20->unk_2B0);
+    temp_v0 = func_87E04114(&D_87E1BA20->unk_2B0);
     if (temp_v0 != 2) {
         func_87E001CC();
         switch (temp_v0) {
@@ -478,13 +474,12 @@ void func_87E00ED4(s32 arg0) {
     }
 }
 
-extern void func_87E04AA4(u8 *);
 
 void func_87E00F4C(s32 arg0) {
-    s32 state = func_87E04ED4(D_87E1BA20->unk_4B8);
+    s32 state = func_87E04ED4(&D_87E1BA20->unk_4B8);
 
     if (state != 5) {
-        func_87E04AA4(D_87E1BA20->unk_4B8);
+        func_87E04AA4(&D_87E1BA20->unk_4B8);
         switch (state) {
             case 0:
             case 1:
@@ -508,14 +503,12 @@ void func_87E00F4C(s32 arg0) {
     }
 }
 
-extern s32 func_87E078DC(u8 *);
-extern void func_87E07B74(u8 *);
 // state is func_87E0132C's loop state, passed through func_87E0123C. Setting it to 2 makes that
 // loop wait for the fade started here to reach fade mode 1 (same exit as func_87E01128).
 void func_87E0101C(s32 *state) {
     s32 result;
 
-    result = func_87E078DC(D_87E1BA20->unk_734);
+    result = func_87E078DC(&D_87E1BA20->unk_734);
     // FAKE: redundant guard, the switch has no case 2; diff score 460 without it.
     if (result != 2) {
         switch (result) {
@@ -527,14 +520,14 @@ void func_87E0101C(s32 *state) {
                 StageFade_StartFromTransparent(5);
                 break;
             case 1:
-                func_87E07B74(D_87E1BA20->unk_734);
+                func_87E07B74(&D_87E1BA20->unk_734);
                 func_87E000D4();
                 func_87E002E4();
                 break;
             }
             break;
         case 1:
-            func_87E07B74(D_87E1BA20->unk_734);
+            func_87E07B74(&D_87E1BA20->unk_734);
             func_87E0006C();
             if (*(u8 *)(D_87E1BA20->session + 0x2182) == 15) {
                 func_87E00184();
@@ -717,7 +710,7 @@ void func_87E015C0(s32 arg0)
 
 extern void func_87C03B60(u8 *arg0, Vec3f *arg1, s8 *arg2);// PORT: as defined in game/src/fragments/minigame_actor_framework/fragment48_2597B0.c
 
-void func_87E015F4(s32 arg0, s32 arg1) {
+void func_87E015F4(Vec3f *arg0, s8 *arg1) { // PORT: pointers (were s32)
     func_87C03B60(D_87E1BA20->unk_2E08.projection, arg0, arg1); // N64 0x3074
 }
 
