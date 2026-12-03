@@ -34,7 +34,8 @@ def main():
         moves.setdefault(m.group(1), []).append((int(m.group(2)), e))
 
     lines = ["# Move animations: port vs ares", "",
-             "Score = mean RGB difference 0-255 after a slight blur (0 = identical; under ~15 is a close match).",
+             "Score = mean RGB difference 0-255 after a slight blur (0 = identical). With the arena matching ares, most "
+             "pictures of a correct move score 2-6; a picture well above its neighbours is worth a look.",
              "Pictures: port | ares | difference (red where they differ), every %d frames from \"X used Y!\"." % every,
              ""]
     for run in sorted({e["run"] for e in entries}):
