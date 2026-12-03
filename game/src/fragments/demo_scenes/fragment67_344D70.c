@@ -22,7 +22,7 @@ extern u8 D_447D00[]; // PORT: declaration kept from the port branch (merge)
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 void ModelRenderer_InitDisplayRoots(void);
-s32 WidgetTree_RunMessagePanelSilent(s32, s32);
+void *WidgetTree_RunMessagePanelSilent(void *, s32);
 s32 func_8290E438(s32, s32);
 // PORT: ModelAnim_SetAnimation is declared in 229E0.h
 

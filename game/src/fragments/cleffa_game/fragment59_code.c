@@ -302,12 +302,12 @@ extern s32 func_80001FF0(void);
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
-extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
+extern void *WidgetTree_RunMessagePanelSilent(void *, s32);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 func_87F0AD98(void *, s32, s32); // PORT: void * where the definition takes a pointer
 extern void func_8004DDF4(s32);
 extern ColorAdjustment func_87F0AD50(void *, s32, s32);
-extern void *func_8004DFEC(s32, s32, ColorAdjustment);
+extern void *func_8004DFEC(void *, s32, ColorAdjustment);
 extern s32 PokeIcon_InitResourceArchives();
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 extern void *func_800437B4(void *, s32, s32, s32); // PORT: void * where the definition takes a pointer

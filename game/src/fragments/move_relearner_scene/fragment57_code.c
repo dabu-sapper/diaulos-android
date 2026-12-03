@@ -722,7 +722,7 @@ extern void ModelRenderer_InitDisplayRoots(void);
 extern void *GeoNode_CreateContainer(void *, void *);
 extern void func_8004DDF4(s32);
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern s32 WidgetTree_RunMessagePanelSilent(void *, s32);
+extern void *WidgetTree_RunMessagePanelSilent(void *, s32);
 extern void PokeIcon_InitResourceArchives(void);
 extern void func_87F024CC(void);
 extern void func_87F02CE0(void *, MinigameTwinklePool *, s32);
