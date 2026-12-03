@@ -997,8 +997,8 @@ s32 func_8004DEF8(s32 arg0) { // PORT: was void; callers read v0
     return func_8004DE84(arg0, 0);
 }
 
-s32 WidgetTree_RunMessagePanelSilent(s32 arg0, s32 arg1) {
-    return (s32)func_8004DF38(arg0, arg1, 0);
+void *WidgetTree_RunMessagePanelSilent(void *arg0, s32 arg1) { // PORT: pool and model are pointers (were s32)
+    return func_8004DF38(arg0, arg1, 0);
 }
 
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c

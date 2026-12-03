@@ -261,10 +261,10 @@ extern void *func_8004DDF4(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
+extern void *WidgetTree_RunMessagePanelSilent(void *, s32);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern F53Tint func_87F0AD50(void *, s32, s32);
-extern s32 func_8004DFEC(void *, s32, F53Tint);
+extern void *func_8004DFEC(void *, s32, F53Tint);
 extern void Fragment53_CountTrajectorySamplesInRange(void);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_87F01870(void *);
@@ -274,7 +274,7 @@ extern void func_87F024CC(void);
 
 void func_865059A0(void) {
     s32 i;
-    u8 *pool;
+    void *pool;
 
     if (*((u8 *)D_8650DB10 + 0x2180) == 4) {
         func_87F0C650(D_8650DA60);
@@ -285,9 +285,9 @@ void func_865059A0(void) {
     func_8004DDF4(0xBE);
     func_81900020(*(void **)D_865118F8);
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    D_8650DB74 = WidgetTree_RunMessagePanelSilent((s32)pool, 0x82);
-    D_8650DB78 = WidgetTree_RunMessagePanelSilent((s32)pool, 0x83);
-    D_8650DB7C = WidgetTree_RunMessagePanelSilent((s32)pool, 0xBE);
+    D_8650DB74 = WidgetTree_RunMessagePanelSilent(pool, 0x82);
+    D_8650DB78 = WidgetTree_RunMessagePanelSilent(pool, 0x83);
+    D_8650DB7C = WidgetTree_RunMessagePanelSilent(pool, 0xBE);
     D_8650DB20 = (void *)process_geo_layout(pool, D_8650D1E8);
     D_8650DB24 = process_geo_layout(pool, D_8650C760);
     D_8650DB40[0] = process_geo_layout(pool, D_8650CFC4);

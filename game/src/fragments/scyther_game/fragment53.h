@@ -21,10 +21,6 @@ struct Fragment53ActorState {
     u8 tail[0xC];
 };
 
-struct Fragment53Model { u8 opaque[0x168]; };
-
-typedef struct { u8 opaque[0x2D0]; } Fragment53ModelPair;
-
 typedef struct F53Tint { s32 raw; } F53Tint;
 
 typedef struct Fragment53FlashColor {
@@ -36,27 +32,6 @@ typedef struct Fragment53FlashColor {
     s32 env_g;
     s32 env_b;
 } Fragment53FlashColor;
-
-struct Fragment53ModelPos {
-    u8 pad0[0x1E];
-    s16 rotY;
-    u8 pad20[2];
-    s16 unk22;
-    f32 x;
-    f32 y;
-    f32 z;
-    u8 rest[0x168 - 0x30];
-};
-
-typedef struct {
-    u8 pad0[0x24];
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 unk30;
-    volatile f32 unk34;
-    u8 rest[0x168 - 0x38];
-} F53Model;
 
 typedef struct {
     f32 scale;
@@ -71,6 +46,9 @@ struct Fragment53ControllerRecord {
     u8 rest[0x1E];
 };
 
+
+/* PORT: the index func_80037E3C stored in a node (the callbacks read it at N64 +0x14; a pointer slot on the host) */
+#define F53_NODE_INDEX(node) ((s32)(intptr_t)((S1_GraphNode *)(node))->unk_14)
 
 /* Function prototypes */
 void func_86504EB0(s32 arg0, void *arg1); // PORT: as defined in fragment53_28E360.c
@@ -131,8 +109,13 @@ void func_865040E4(s32 arg0);
 extern s32 D_8650C49C[4];
 extern s32 D_8650D2EC[];
 extern s32 D_8650D2FC[];
-extern struct Fragment53Model D_8650E120[];
-extern struct Fragment53Model D_8650E6C0[];
+// PORT: the model-object arrays (host S1_unk_D_86002F58_004_000: 0x198 bytes, not the N64's 0x168). Arrays of four are
+// one per player; D_865105B0 holds two per player (variables.h: D_8650DB80, D_8650EC60, D_8650F7A0, D_865105B0, D_865110F0).
+extern S1_unk_D_86002F58_004_000 D_8650E120[4];
+extern S1_unk_D_86002F58_004_000 D_8650E6C0[4];
+extern S1_unk_D_86002F58_004_000 D_8650F200[4];
+extern S1_unk_D_86002F58_004_000 D_86510010[4];
+extern S1_unk_D_86002F58_004_000 D_8650FD40;
 extern struct Fragment53ActorState D_86511698[];
 
 s32 func_87F08208(MinigameInstructions *arg0); // PORT: as defined in fragment64_3290A0.c

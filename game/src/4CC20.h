@@ -115,7 +115,7 @@ void *func_8004DDAC(s32 arg0); // PORT: returns a host pointer
 void *func_8004DDF4(s32 arg0); // PORT: returns a host pointer
 void *func_8004DE3C(void *arg0, s32 arg1); // PORT: arg0 is a pool state (was s32)
 s32 func_8004DEF8(s32 arg0);
-s32 WidgetTree_RunMessagePanelSilent(s32 arg0, s32 arg1);
+void *WidgetTree_RunMessagePanelSilent(void *arg0, s32 arg1);
 u8* func_8004DF38(void *pool, s32 id, s32 index);
 
 // PORT: func_8004C54C is declared in port_types.h
