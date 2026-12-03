@@ -8,39 +8,39 @@ void func_82204488(s16*);
 
 /* mkdraft:Fragment17_OptionColorCallback begin */
 
-s32 Fragment17_OptionColorCallback(s32 mode, void *node) {
+s32 Fragment17_OptionColorCallback(s32 mode, void *node) { // PORT: node is a UiTextNode (fields typed)
     s32 visible;
     typedef struct { u32 rgba; } Fragment17OptionColorWord;
 
-    s32 index = *(s32 *)((u8 *)node + 0x20);
+    s32 index = (s32)(intptr_t)((UiNode *)node)->userData /* PORT: typed */;
     s32 selection = func_8220AD10();
 
     switch (mode) {
     case 0:
-        ((Fragment17OptionColorWord *)D_82210610)[index] = *(Fragment17OptionColorWord *)((u8 *)node + 0x28);
-        ((Fragment17OptionColorWord *)D_82210628)[index] = *(Fragment17OptionColorWord *)((u8 *)node + 0x2C);
+        ((Fragment17OptionColorWord *)D_82210610)[index] = *(Fragment17OptionColorWord *)((UiTextNode *)node)->color;
+        ((Fragment17OptionColorWord *)D_82210628)[index] = *(Fragment17OptionColorWord *)((UiTextNode *)node)->color2;
         break;
     case 1:
         visible = 1;
         switch (index) {
         case 5:
             if (D_8220EB90 != 0) {
-                *(u16 *)((u8 *)node + 2) |= 2;
+                ((UiNode *)node)->status |= 2;
             } else {
-                *(u16 *)((u8 *)node + 2) &= ~2;
+                ((UiNode *)node)->status &= ~2;
                 visible = 0;
             }
             break;
         }
         if (visible != 0) {
             if (selection != index) {
-                *(Fragment17OptionColorWord *)((u8 *)node + 0x28) = ((Fragment17OptionColorWord *)D_82210610)[index];
-                *(Fragment17OptionColorWord *)((u8 *)node + 0x2C) = ((Fragment17OptionColorWord *)D_82210628)[index];
+                *(Fragment17OptionColorWord *)((UiTextNode *)node)->color = ((Fragment17OptionColorWord *)D_82210610)[index];
+                *(Fragment17OptionColorWord *)((UiTextNode *)node)->color2 = ((Fragment17OptionColorWord *)D_82210628)[index];
             } else {
-                *(u8 *)((u8 *)node + 0x28) = 0xFF;
-                *(u8 *)((u8 *)node + 0x29) = 0xFF;
-                *(u8 *)((u8 *)node + 0x2A) = 0;
-                *(Fragment17OptionColorWord *)((u8 *)node + 0x2C) = *(Fragment17OptionColorWord *)((u8 *)node + 0x28);
+                ((UiTextNode *)node)->color[0] = 0xFF;
+                ((UiTextNode *)node)->color[1] = 0xFF;
+                ((UiTextNode *)node)->color[2] = 0;
+                *(Fragment17OptionColorWord *)((UiTextNode *)node)->color2 = *(Fragment17OptionColorWord *)((UiTextNode *)node)->color;
             }
         }
         break;
@@ -404,14 +404,14 @@ void func_822067C4(s32 arg0, void *arg1) {
     }
 }
 
-extern void func_82204494(s16 *);
-void func_82206804(s32 arg0) {
+extern void func_82204494(s16 *, UiImageNode *); // PORT: the node rides along in a1 on the N64
+void func_82206804(s32 arg0, void *arg1) { // PORT: takes the node (a UI callback) to pass it on
     switch (arg0) {                                 /* irregular */
     case 0:
         func_82204488(&D_822105E8);
         return;
     case 1:
-        func_82204494(&D_822105E8);
+        func_82204494(&D_822105E8, arg1);
         return;
     }
 }

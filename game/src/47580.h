@@ -8,7 +8,7 @@ struct FontHeightRecord {
     s16 unk00;
     s16 height;
     u8 *data;
-    s32 unk08;
+    u8 *unk08; // PORT: the glyph bitmap pointer (was s32, which truncated the host address)
 };
 
 struct FontTableHeader {

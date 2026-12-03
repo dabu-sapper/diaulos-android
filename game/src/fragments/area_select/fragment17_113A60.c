@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment17.h"
+#include "port_endian.h" // PORT
 
 
 // The fragment loader clears these two-halfword transition-control records.
@@ -11,8 +12,8 @@ static F17TransitionState sTransition105EC;
  * `lui $at` across the field stores, as the retail object does. */
 static s16 sFade105F0[14];
 
-extern s16 D_822106B4;
-extern s16 D_822106CC, D_822106CE;
+// PORT: extern s16 D_822106B4; (now fields of sTransitionRecord, fragment17.h)
+// PORT: extern s16 D_822106CC, D_822106CE; (now fields of sTransitionRecord, fragment17.h)
 extern void func_800226C0(s32);
 // PORT: Vec3f_SetComponentsDuplicate is declared in 229E0.h
 void func_822040A0(s16 *arg0) {
@@ -117,17 +118,14 @@ extern Color_RGB8 D_8220DB98;
 // blends from D_8220DB94 to D_8220DB98 during the fade-in (D_8220DB9C frames),
 // holds (D_8220DBA0 frames, setting D_8220EB90), then the alpha fades out over
 // D_8220DBA4 frames. Writes RGBA to arg1[0x2C..0x2F] and toggles bit 1 of the
-// flags at arg1 + 2. Callers pass only arg0, hence the K&R definition.
-void func_82204494(arg0, arg1)
-    s16 *arg0;
-    u8 *arg1;
-{
+// flags at arg1 + 2. Callers pass only arg0, hence the K&R definition (PORT: func_82206804 passes the node it got).
+void func_82204494(s16 *arg0, UiImageNode *arg1) { // PORT: prototyped; arg1 is the image node
     s32 d;
     s16 **pp = &arg0; // arg0 is reloaded from its stack home after each store
     s32 active = 0;
     f32 alpha = 0.0f;
     f32 blend = 0.0f;
-    u8 *dst = arg1; // keeps arg1 in a1
+    u8 *dst = arg1->primColor; // keeps arg1 in a1 // PORT: was arg1 + 0x2C (the indices below are rebased)
     Color_RGB8 from = D_8220DB94;
     Color_RGB8 to = D_8220DB98;
 
@@ -153,14 +151,14 @@ void func_82204494(arg0, arg1)
             (*pp)[0] = 0;
         }
     }
-    dst[0x2C] = ROUND_82204494((to.r - from.r) * blend) + from.r;
-    dst[0x2D] = ROUND_82204494((to.g - from.g) * blend) + from.g;
-    dst[0x2E] = ROUND_82204494((to.b - from.b) * blend) + from.b;
-    dst[0x2F] = ROUND_82204494(255.0f * alpha);
-    if (active && dst[0x2F] > 0) {
-        *(u16 *)(dst + 2) |= 2;
+    dst[0] = ROUND_82204494((to.r - from.r) * blend) + from.r;
+    dst[1] = ROUND_82204494((to.g - from.g) * blend) + from.g;
+    dst[2] = ROUND_82204494((to.b - from.b) * blend) + from.b;
+    dst[3] = ROUND_82204494(255.0f * alpha);
+    if (active && dst[3] > 0) {
+        arg1->node.status |= 2; // PORT: typed (was dst + 2)
     } else {
-        *(u16 *)(dst + 2) &= ~2;
+        arg1->node.status &= ~2;
     }
 }
 
@@ -225,8 +223,8 @@ void func_82204804(s32 arg0) {
     // the first two multiply steps only when the symbol is the first operand of
     // this sum; the retail prologue has it there.
     base = (u8 *)(D_8220D8D0 + arg0 * 52);
-    tex0 = (void *)func_8004C990(2, *(u16 *)(base + 0xC));
-    tex1 = (void *)func_8004C990(2, *(u16 *)(base + 0xE));
+    tex0 = (void *)func_8004C990(2, Port_ReadBE16(base + 0xC) /* PORT: BE */);
+    tex1 = (void *)func_8004C990(2, Port_ReadBE16(base + 0xE) /* PORT: BE */);
     prim = base + 0x2A;
     env = base + 0x2D;
     if (*(s16 *)(((Fragment17SlideState *)D_8220DA08)->unk_20) != 0) {
@@ -242,14 +240,14 @@ void func_82204804(s32 arg0) {
         }
     }
     state = (u8 *)(arg0 * 24 + (u8 *)&D_8220EB98);
-    GfxImage_SetRenderTarget(&D_800D0510, *(s32 *)(state + 4), arg0, prim);
+    GfxImage_SetRenderTarget(&D_800D0510, gFragment17PanelImages[arg0], arg0, prim); // PORT: was the word at state + 4
     gSPDisplayList(D_800D0510++, D_8220D860);
-    gDPSetPrimColor2(D_800D0510++, 0, *(s16 *)(base + 0x10), prim[0], prim[1], prim[2], 0xFF);
+    gDPSetPrimColor2(D_800D0510++, 0, (s16)Port_ReadBE16(base + 0x10) /* PORT: BE */, prim[0], prim[1], prim[2], 0xFF);
     gDPSetEnvColor2(D_800D0510++, env[0], env[1], env[2], 0xFF);
     func_80045DB4(func_8004CA60((u8 *)tex0), 0, 0, *(u8 *)((u8 *)tex0 + 4),
                   (s32)*(u8 *)((u8 *)tex0 + 5), (s32)*(u16 *)((u8 *)tex0 + 0),
                   (s32)*(u16 *)((u8 *)tex0 + 2), 1, 0, 0, 0, 5, 5,
-                  (s32)*(s16 *)(base + 0x1C), (s32)*(s16 *)(base + 0x1E));
+                  (s32)(s16)Port_ReadBE16(base + 0x1C) /* PORT: BE */, (s32)(s16)Port_ReadBE16(base + 0x1E) /* PORT: BE */);
     uls = (u32)(*(f32 *)(state + 8) * 4.0f);
     ult = (u32)(*(f32 *)(state + 0xC) * 4.0f);
     lrs = (u32)((*(f32 *)(state + 8) + 31.0f) * 4.0f);
@@ -258,35 +256,35 @@ void func_82204804(s32 arg0) {
     func_80045DB4(func_8004CA60((u8 *)tex1), 0x100, 1, *(u8 *)((u8 *)tex1 + 4),
                   (s32)*(u8 *)((u8 *)tex1 + 5), (s32)*(u16 *)((u8 *)tex1 + 0),
                   (s32)*(u16 *)((u8 *)tex1 + 2), 1, 0, 0, 0, 5, 5,
-                  (s32)*(s16 *)(base + 0x20), (s32)*(s16 *)(base + 0x22));
+                  (s32)(s16)Port_ReadBE16(base + 0x20) /* PORT: BE */, (s32)(s16)Port_ReadBE16(base + 0x22) /* PORT: BE */);
     uls = (u32)(*(f32 *)(state + 0x10) * 4.0f);
     ult = (u32)(*(f32 *)(state + 0x14) * 4.0f);
     lrs = (u32)((*(f32 *)(state + 0x10) + 31.0f) * 4.0f);
     lrt = (u32)((*(f32 *)(state + 0x14) + 31.0f) * 4.0f);
     gDPSetTileSize(D_800D0510++, 1, uls, ult, lrs, lrt);
     GfxRect_DrawTextured(0, 0, 0x20, 0x20, 0, 0, 0x400, 0x400, 0);
-    *(f32 *)(state + 8) += (f32)*(s16 *)(base + 0x14) * 0.25f;
+    *(f32 *)(state + 8) += (f32)(s16)Port_ReadBE16(base + 0x14) /* PORT: BE */ * 0.25f;
     if (*(f32 *)(state + 8) >= 32.0f) {
         *(f32 *)(state + 8) -= 32.0f;
     }
     if (*(f32 *)(state + 8) < 0.0f) {
         *(f32 *)(state + 8) += 32.0f;
     }
-    *(f32 *)(state + 0xC) += (f32)*(s16 *)(base + 0x16) * 0.25f;
+    *(f32 *)(state + 0xC) += (f32)(s16)Port_ReadBE16(base + 0x16) /* PORT: BE */ * 0.25f;
     if (*(f32 *)(state + 0xC) >= 32.0f) {
         *(f32 *)(state + 0xC) -= 32.0f;
     }
     if (*(f32 *)(state + 0xC) < 0.0f) {
         *(f32 *)(state + 0xC) += 32.0f;
     }
-    *(f32 *)(state + 0x10) += (f32)*(s16 *)(base + 0x18) * 0.25f;
+    *(f32 *)(state + 0x10) += (f32)(s16)Port_ReadBE16(base + 0x18) /* PORT: BE */ * 0.25f;
     if (*(f32 *)(state + 0x10) >= 32.0f) {
         *(f32 *)(state + 0x10) -= 32.0f;
     }
     if (*(f32 *)(state + 0x10) < 0.0f) {
         *(f32 *)(state + 0x10) += 32.0f;
     }
-    *(f32 *)(state + 0x14) += (f32)*(s16 *)(base + 0x1A) * 0.25f;
+    *(f32 *)(state + 0x14) += (f32)(s16)Port_ReadBE16(base + 0x1A) /* PORT: BE */ * 0.25f;
     if (*(f32 *)(state + 0x14) >= 32.0f) {
         *(f32 *)(state + 0x14) -= 32.0f;
     }
@@ -313,7 +311,7 @@ void func_8220510C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     f32 s;
 
     base = D_8220D8D0 + arg1 * 52;
-    hdr = (u16 *)func_8004C990(3, *(u16 *)(base + 8));
+    hdr = (u16 *)func_8004C990(3, Port_ReadBE16(base + 8) /* PORT: BE */);
     step = func_82204780(hdr[0], 0x800);
     remaining = hdr[1];
     count = func_822047BC(remaining, step);
@@ -321,11 +319,11 @@ void func_8220510C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_82204804(arg1);
     BgStage_DrawFrame();
     gSPDisplayList(D_800D0510++, D_80094EC0);
-    gDPSetEnvColor(D_800D0510++, 255, 255, 255, *(s16 *)(base + 0x12));
+    gDPSetEnvColor(D_800D0510++, 255, 255, 255, (s16)Port_ReadBE16(base + 0x12) /* PORT: BE */);
     state = (u8 *)(arg1 * 24 + (u8 *)&D_8220EB98);
     for (i = 0; i < count; i++) {
         h = (remaining < step) ? remaining : step;
-        gDPSetTextureImage(D_800D0510++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, *(u32 *)(*(u8 **)(state + 4) + 8));
+        gDPSetTextureImage(D_800D0510++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, gFragment17PanelImages[arg1]->img_p) /* PORT: was the word at state + 4 */;
         t = (f32)step * (f32)i;
         s = 0.0f;
         gDPSetTile(D_800D0510++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 0, 0x0000, G_TX_LOADTILE, 0, G_TX_NOMIRROR | G_TX_WRAP, 5, G_TX_NOLOD, G_TX_NOMIRROR | G_TX_WRAP, 5, G_TX_NOLOD);
@@ -361,15 +359,15 @@ void func_822056C0(u8 *arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4) {
     u16 *tex;
 
     base = D_8220D8D0 + arg1 * 52;
-    tex = (u16 *)func_8004C990(8, *(u16 *)(base + 0xA));
+    tex = (u16 *)func_8004C990(8, Port_ReadBE16(base + 0xA) /* PORT: BE */);
     w = func_82204780(tex[0], 0x1000);
     cut = *(s16 *)((u8 *)&D_8220EB98 + arg1 * 24) * tex[1] / 10;
     rem = tex[1] - cut;
     n = func_822047BC(cut, w);
     img = func_8004CA60((u8 *)tex);
     tex2 = NULL;
-    if (arg4 && *(s16 *)(base + 6) != -1) {
-        tex2 = (u16 *)func_8004C990(9, *(s16 *)(base + 6));
+    if (arg4 && (s16)Port_ReadBE16(base + 6) /* PORT: BE */ != -1) {
+        tex2 = (u16 *)func_8004C990(9, (s16)Port_ReadBE16(base + 6) /* PORT: BE */);
     }
     if (tex2 == NULL) {
         tex2 = (u16 *)func_8004C990(*(u16 *)(arg0 + 0x24), *(u16 *)(arg0 + 0x26));

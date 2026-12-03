@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment17.h"
+#include "port_endian.h" // PORT
 #include "229E0.h" // PORT: S1_GraphNode
 
 
@@ -7,23 +8,13 @@
 static F17FadeRenderState sFadeState;
 // PORT: C-owned so it holds a host pointer (lifted, it was an s32): the geo layout root
 void *D_82210578;
+GfxImage *gFragment17PanelImages[3]; // PORT: see fragment17.h
 // The constructor enumerates 100 rectangle names for each clipping buffer.
 
 // func_8220AA54 initializes enabled in six consecutive 28-byte records.
-extern Fragment17ChoiceEntry D_8220DEF4[];
-// Loader-cleared transition record at 0x822106B0. The scene's state machine
-// value is at +2 (also read as D_822106B2); func_82209360 sets the 0x14/0x18
-// scales and the 0x1E screen position when its zoom finishes.
-typedef struct F17TransitionRecord {
-    s16 unk_00;
-    F17TransitionState transition;
-    u8 unk_06[0xE];
-    f32 unk_14;
-    f32 unk_18;
-    s16 unk_1C;
-    s16 unk_1E;
-} F17TransitionRecord;
-extern s16 D_822106CC, D_822106CE;
+// PORT: D_8220DEF4 is a view of the loaded image (fragment17.h)
+// PORT: the transition record type (a second, shorter copy of it was here) is F17TransitionRecord in fragment17.h
+// PORT: extern s16 D_822106CC, D_822106CE; (now fields of sTransitionRecord, fragment17.h)
 extern void func_800226C0(s32);
 // PORT: Vec3f_SetComponentsDuplicate is declared in 229E0.h
 extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
@@ -517,7 +508,7 @@ void func_8220792C(void *arg0, s32 arg1) {
     var_s2_2 = (u8 *)&D_8220EB98, var_s2 = D_8220EBE0;
     do {
         temp_s0_2 = var_s2_2;
-        (*(s32 *)((u8 *)(temp_s0_2) + 4)) = func_800071A4(0, 2, 0x20, 0x20, 1);
+        gFragment17PanelImages[(temp_s0_2 - (u8 *)&D_8220EB98) / 0x18] = func_800071A4(0, 2, 0x20, 0x20, 1); // PORT: was the word at +4
         (*(f32 *)((u8 *)(temp_s0_2) + 0xC)) = 0.0f;
         (*(f32 *)((u8 *)(temp_s0_2) + 8)) = 0.0f;
         (*(f32 *)((u8 *)(temp_s0_2) + 0x14)) = 0.0f;
@@ -542,7 +533,7 @@ void func_8220792C(void *arg0, s32 arg1) {
     func_8004E308(func_8005049C(D_8220DA14, 0x6F705F6D), Fragment17_OptionColorCallback, 4);
     func_8004E308(func_8005049C(D_8220DA14, 0x636F5F6D), Fragment17_OptionColorCallback, 5);
     func_8004E308(func_8005049C(D_8220DA14, 0x63617274), (s32 (*)(s32, void *)) func_822067C4, 0);
-    func_8004E308(func_8005049C(D_8220DA14, 0x6D6F5F6C), (s32 (*)(s32, void *)) func_82206804, 0);
+    func_8004E308(func_8005049C(D_8220DA14, 0x6D6F5F6C), func_82206804, 0);
     func_8004E308(D_8220DA18, func_82205C14, 0);
     func_8004E308(func_8005049C(D_8220DA18, 0x4D57494E), func_82205CE8, 0);
     func_8004E308(func_8005049C(D_8220DA18, 0x4D534731), func_82205D78, 0);
@@ -899,7 +890,7 @@ void func_82208954(s32 arg0) {
 
     record = D_8220D8D0 + arg0 * 0x34;
     D_8220EB84 = 0;
-    if (*(s16 *)(record + 4) != 0) {
+    if ((s16)Port_ReadBE16(record + 4) /* PORT: BE */ != 0) {
         func_8220AD1C(coords);
         func_8220B7A0(coords[0], coords[1], record + 0x24, record + 0x27);
     }
@@ -1028,7 +1019,7 @@ s32 func_82208A1C(s32 arg0) {
             if (((Fragment17SlideState *)D_8220DA08)->unk_24 != 0) {
                 func_80035424(5);
             } else {
-                switch (*(s16 *)record) {
+                switch ((s16)Port_ReadBE16(record)) { // PORT: D_8220D8D0 is big-endian bytes
                 case 1:
                     func_80035424(5);
                     break;

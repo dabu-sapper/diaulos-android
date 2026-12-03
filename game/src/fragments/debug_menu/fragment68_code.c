@@ -1,11 +1,16 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment68.h"
+#include "43700.h" // PORT: ModelPreviewState
 
 
-extern void* PokeIcon_AllocLoadContext(s32 arg0);
+// PORT: PokeIcon_AllocLoadContext is declared in 229E0.h
 extern void PokeIcon_InitResourceArchives(void);
-extern u16* ModelPreview_Create(void* arg0, s32 arg1, s32 arg2);
+// PORT: ModelPreview_Create is declared in 43700.h
+
+// PORT: C-owned so the pixel pointer is 8 bytes (lifted, D_8F00092C sat in its upper half)
+u8 *D_8F000928;
+s32 D_8F00092C;
 
 void func_8F000020(s32 arg0) {
     void* var_v0;
@@ -188,8 +193,8 @@ extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern s32 func_80042FBC(void *, s32);
 extern void func_80064D28(void);
-extern s32 func_80043064(void*);
-extern s32 func_80043678(void*);
+// PORT: func_80043064 is declared in 43700.h
+// PORT: func_80043678 is declared in 43700.h
 
 void func_8F00068C(void) {
     s32 state = 0;
@@ -199,7 +204,7 @@ void func_8F00068C(void) {
     func_800086A4(2);
     StageFade_StartFromOpaque(5);
     do {
-        saved = *(F68SavedVector*)(*(u8**)((u8*)D_8F000924 + 0x1C) + 0x1E);
+        saved = *(F68SavedVector*)&((S1_unk_D_86002F58_004_000 *)((ModelPreviewState *)D_8F000924)->model)->unk_01E /* PORT: typed (was +0x1C, +0x1E) */;
         remaining = D_8F00092C;
         if (remaining == 0) {
             D_8F00092C = 150;
@@ -212,7 +217,7 @@ void func_8F00068C(void) {
         }
         func_80064D28();
         if (func_80043064(D_8F000924)) {
-            *(F68SavedVector*)(*(u8**)((u8*)D_8F000924 + 0x1C) + 0x1E) = saved;
+            *(F68SavedVector*)&((S1_unk_D_86002F58_004_000 *)((ModelPreviewState *)D_8F000924)->model)->unk_01E /* PORT: typed (was +0x1C, +0x1E) */ = saved;
         }
         D_8F000928 = func_80043678(D_8F000924);
         func_8F0004EC();

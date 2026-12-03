@@ -234,7 +234,7 @@ extern void func_82200184(void *, intptr_t);
 extern void func_822033BC(void *);
 extern void func_8220792C(void *, s32);
 
-void func_822003EC(u32 arg0, intptr_t arg1) { // PORT: arg1 is Game_State02_Run's &sp30
+s32 func_822003EC(u32 arg0, intptr_t arg1) { // PORT: arg1 is Game_State02_Run's &sp30; returns the choice (the N64 leaves func_82200374's v0)
     s32 phase;
     s32 mode;
     void *configuration; // PORT: a pointer (was 32-bit)
@@ -311,5 +311,5 @@ void func_822003EC(u32 arg0, intptr_t arg1) { // PORT: arg1 is Game_State02_Run'
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x47424348); // "GBCH"
-    func_82200374();
+    return func_82200374(); // PORT: returned explicitly
 }

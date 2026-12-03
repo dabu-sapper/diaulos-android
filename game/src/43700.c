@@ -3,7 +3,12 @@
 #include "43700.h"
 
 
-s32 func_80042B00(s32 arg0, s32 arg1) {
+
+// PORT: C-owned so it holds a host pointer (lifted, it was an s32): the model node the preview layout's callback
+// reports
+void *D_80126F40;
+
+s32 func_80042B00(s32 arg0, void *arg1) { // PORT: arg1 is the node (was s32)
     if (!arg0) {
         D_80126F40 = arg1;
     }
@@ -37,18 +42,19 @@ void func_80042BB0(u16 *arg0) {
 
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern s32 process_geo_layout();
+extern void *process_geo_layout(); // PORT: returns the root node
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void GeoCamera_SetViewport(void *, s16, s16, s16, s32);
-extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
+// PORT: GeoCamera_SetViewport is declared in 229E0.h
+// PORT: GeoCamera_SetPerspective is declared in 229E0.h
 void func_80042BC0(u8 *arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4) {
-    s32 temp;
+    ModelPreviewState *state = (ModelPreviewState *)arg0; // PORT: typed (were raw offsets 0x18/0x1C)
+    void *temp;
     temp = MainPool_AllocState(main_pool_get_available(), 0);
-    *(s32 *)(arg0 + 0x18) = process_geo_layout(temp, &D_80094C64);
-    *(s32 *)(arg0 + 0x1C) = D_80126F40;
+    state->layout = (void *)process_geo_layout(temp, &D_80094C64);
+    state->model = D_80126F40;
     MainPool_FinalizeAllocation(temp);
-    GeoCamera_SetViewport((void *)(u32)*(u32 *)((u8 *)(u32)*(u32 *)(arg0 + 0x18) + 0xC), arg1, arg2, arg3, arg4);
-    GeoCamera_SetPerspective((void *)(u32)*(u32 *)((u8 *)(u32)*(u32 *)(arg0 + 0x18) + 0xC), 30.0f, 100.0f, 12800.0f);
+    GeoCamera_SetViewport(((S1_GraphNode *)state->layout)->unk_0C, arg1, arg2, arg3, arg4); // PORT: the root's camera
+    GeoCamera_SetPerspective(((S1_GraphNode *)state->layout)->unk_0C, 30.0f, 100.0f, 12800.0f);
 }
 
 // PORT: main_pool_alloc is declared in main_pool.h
@@ -81,7 +87,7 @@ ModelPreviewState *ModelPreview_Create(void *resource, s32 width, s32 height) {
 
 s32 func_80042D54(u8 *arg0, u16 arg1) { s32 result = 0; if (arg0 != NULL) { *(u16 *)(arg0 + 2) = arg1; result = 1; } return result; }
 
-s32 func_80042D74(u8 *arg0, s32 arg1) { s32 result = 0; if (arg0 != NULL) { *(s32 *)(arg0 + 8) = arg1; result = 1; } return result; }
+s32 func_80042D74(u8 *arg0, void *arg1) { s32 result = 0; if (arg0 != NULL) { ((ModelPreviewState *)arg0)->callback = arg1; result = 1; } return result; } // PORT: typed (was an s32 at +8)
 
 extern Vec3s D_800948DC;
 extern s32 Pokemon_GetDisplaySpecies(u8 *);
@@ -108,12 +114,12 @@ void ModelPreview_RefreshSelection(void *state) {
     ((ModelPreviewState *)state)->rotationStep = 256;
     ((ModelPreviewState *)state)->countdown = 0;
     ((ModelPreviewState *)state)->scale = func_8004B888(species);
-    func_8004B7E0(species, (Vec3f *)(((ModelPreviewState *)state)->model + 0x24));
-    *(Vec3s *)(((ModelPreviewState *)state)->model + 0x1E) = D_800948DC;
+    func_8004B7E0(species, &((S1_unk_D_86002F58_004_000 *)((ModelPreviewState *)state)->model)->unk_024); // PORT: typed (was model + 0x24)
+    ((S1_unk_D_86002F58_004_000 *)((ModelPreviewState *)state)->model)->unk_01E = D_800948DC; // PORT: typed (was model + 0x1E)
     func_8003F1DC(((ModelPreviewState *)state)->model);
-    func_8003F114(((ModelPreviewState *)state)->model, 0, (s16)species, ((PreviewResourceView *)((ModelPreviewState *)state)->resource)->model->models[0]);
+    func_8003F114(((ModelPreviewState *)state)->model, 0, (s16)species, ((SceneProcessedModel *)((SceneLoadContext *)((ModelPreviewState *)state)->resource)->loadedModel)->geometry[0] /* PORT: typed via host SceneLoadContext/SceneProcessedModel (was N64 +0x38 -> +8) */);
     SceneObject_SetModelVariant(((ModelPreviewState *)state)->model, species, variant);
-    ModelAnim_SetResourceAnimation((SceneAnimationResource *)((ModelPreviewState *)state)->resource, ((ModelPreviewState *)state)->model, 1);
+    ModelAnim_SetResourceAnimation((SceneLoadContext *)((ModelPreviewState *)state)->resource, ((ModelPreviewState *)state)->model, 1);
     ((ModelPreviewState *)state)->model[2] &= ~0x40;
     ((ModelPreviewState *)state)->model[2] |= 0x80;
     func_80042BB0((u16 *)selection);
@@ -128,7 +134,7 @@ s32 ModelPreview_SetSelection(u8 *root, s32 from_record, s32 value, s32 load) {
     Func80041FA0State adjustment;
     u8 *selection;
     s32 variant;
-    selection = root + 0x28;
+    selection = ((ModelPreviewState *)root)->selection; // PORT: typed (was root + 0x28)
     if ((*(u16 *)selection & 2) == 0) {
         variant = 0;
         func_80042B20(selection, from_record, value, &species, &adjustment.word);
@@ -136,13 +142,13 @@ s32 ModelPreview_SetSelection(u8 *root, s32 from_record, s32 value, s32 load) {
             variant = func_8006456C(*(u16 *)((u8 *)value + 0x16));
         }
         if (load != 0) {
-            result = func_80041FD0((s32)((ModelPreviewState *)root)->resource, (u16)species, adjustment, variant);
+            result = func_80041FD0(((ModelPreviewState *)root)->resource, /* PORT: no s32 cast */ (u16)species, adjustment, variant);
         } else {
             result = 1;
         }
         if (((ModelPreviewState *)root)->flags & 0x100) {
             if (load != 0) {
-                func_800428F8((s32)((ModelPreviewState *)root)->resource);
+                func_800428F8(((ModelPreviewState *)root)->resource); // PORT: no s32 cast
             }
             ModelPreview_RefreshSelection(root);
         }
@@ -179,8 +185,8 @@ s32 ModelPreview_TryCopySelection(PreviewSelectionView *dest, PreviewSelectionVi
 // PORT: func_800427B8 is declared in port_types.h
 s32 func_80043064(u8 *arg0) {
     s32 result = 0;
-    if (func_800427B8(*(s32 *)(arg0 + 0x14)) != 0) { // PORT: it takes one argument
-        result = *(u16 *)(u32)*(u32 *)((u8 *)(u32)*(u32 *)(arg0 + 0x14) + 0x38);
+    if (func_800427B8(((ModelPreviewState *)arg0)->resource) != 0) { // PORT: it takes one argument
+        result = *(u16 *)((u8 *)((ModelPreviewState *)arg0)->resource + 0x38); // FIXME(port): +0x38 of the resource context is still a raw N64 offset
         ModelPreview_RefreshSelection(arg0);
     }
     return result;
@@ -294,13 +300,13 @@ extern s16 Math_StepToS(s16, s16, s16);
 void ModelPreview_UpdateAutoRotation(u8 *state) {
     s16 step;
     s16 increment;
-    s16 *rotation = (s16 *)(*(u8 **)(state + 0x1C) + 0x1E);
+    s16 *rotation = &((S1_unk_D_86002F58_004_000 *)((ModelPreviewState *)state)->model)->unk_01E.x; // PORT: typed
 
-    if (*(s16 *)(state + 0xE) < 256) {
-        *(s16 *)(state + 0xE) += 16;
+    if (((ModelPreviewState *)state)->rotationStep < 256) {
+        ((ModelPreviewState *)state)->rotationStep += 16;
     }
-    rotation[1] += *(s16 *)(state + 0xE);
-    increment = *(s16 *)(state + 0xE);
+    rotation[1] += ((ModelPreviewState *)state)->rotationStep;
+    increment = ((ModelPreviewState *)state)->rotationStep;
     step = (rotation[0] < 0 ? -rotation[0] : rotation[0]) / 12;
     if (step < 8) {
         step = 8;
@@ -312,8 +318,8 @@ void ModelPreview_UpdateAutoRotation(u8 *state) {
 }
 
 extern s32 func_8004335C();
-extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-void func_80043500(u8 *arg0) {
+// PORT: Vec3f_SetComponentsDuplicate is declared in 229E0.h
+void func_80043500(u8 *arg0) { // PORT: arg0 is a ModelPreviewState (fields typed)
     s32 result;
     u16 flags;
     s16 countdown;
@@ -325,24 +331,24 @@ void func_80043500(u8 *arg0) {
     }
     flags = *(u16 *)(arg0 + 0);
     if (*(u16 *)(arg0 + 0) & 2) {
-        result = func_8004335C((*(u16 *)(arg0 + 0) & 1) != 0, *(s32 *)(arg0 + 0x1C) + 0x1E);
+        result = func_8004335C((*(u16 *)(arg0 + 0) & 1) != 0, &((S1_unk_D_86002F58_004_000 *)((ModelPreviewState *)arg0)->model)->unk_01E);
         if (result == 0) {
-            result = func_80043444((u8 *)((u32)*(u32 *)(arg0 + 0x1C) + 0x1E));
+            result = func_80043444((u8 *)&((S1_unk_D_86002F58_004_000 *)((ModelPreviewState *)arg0)->model)->unk_01E);
         }
     }
     if (result != 0) {
-        *(s16 *)(arg0 + 0xE) = 0;
-        *(s16 *)(arg0 + 0xC) = 0x78;
+        ((ModelPreviewState *)arg0)->rotationStep = 0;
+        ((ModelPreviewState *)arg0)->countdown = 0x78;
     } else if (*(u16 *)(arg0 + 0) & 4) {
-        countdown = *(s16 *)(arg0 + 0xC);
+        countdown = ((ModelPreviewState *)arg0)->countdown;
         if (countdown > 0) {
-            *(s16 *)(arg0 + 0xC) = countdown - 1;
+            ((ModelPreviewState *)arg0)->countdown = countdown - 1;
         } else {
             ModelPreview_UpdateAutoRotation(arg0);
         }
     }
-    scale = *(f32 *)(arg0 + 0x10);
-    Vec3f_SetComponentsDuplicate((f32 *)((u32)*(u32 *)(arg0 + 0x1C) + 0x30), scale, scale, scale);
+    scale = ((ModelPreviewState *)arg0)->scale;
+    Vec3f_SetComponentsDuplicate((f32 *)&((S1_unk_D_86002F58_004_000 *)((ModelPreviewState *)arg0)->model)->unk_030, scale, scale, scale);
 }
 
 extern Gfx *D_800D0510;
@@ -350,7 +356,7 @@ extern void GfxImage_FillCurrent();
 extern void GfxImage_ClearDepthRectangle();
 void func_800435D4(u8 *arg0) {
     void (*callback)();
-    callback = *(void (**)())(arg0 + 8);
+    callback = ((ModelPreviewState *)arg0)->callback; // PORT: typed (was +8)
     if (callback == NULL) {
         GfxImage_FillCurrent(&D_800D0510, *(u16 *)(arg0 + 2));
     } else {
@@ -366,13 +372,13 @@ extern void GfxImage_SetRenderTarget();
 extern void func_800435D4();
 extern void GeoRender_AdvanceFrameCounter();
 extern void Geo_RenderRootNode();
-s32 func_80043678(u8 *arg0) {
+u8 *func_80043678(u8 *arg0) { // PORT: returns the image's pixels (was s32); fields typed
     func_80043500(arg0);
-    GfxImage_SetRenderTarget(&D_800D0510, *(s32 *)(arg0 + 0x20));
+    GfxImage_SetRenderTarget(&D_800D0510, ((ModelPreviewState *)arg0)->image);
     func_800435D4(arg0);
     GeoRender_AdvanceFrameCounter();
-    Geo_RenderRootNode(*(s32 *)(arg0 + 0x18));
-    return *(s32 *)((u8 *)(u32)*(u32 *)(arg0 + 0x20) + 8);
+    Geo_RenderRootNode(((ModelPreviewState *)arg0)->layout);
+    return ((GfxImage *)((ModelPreviewState *)arg0)->image)->img_p;
 }
 
 void func_800436CC(s32 value) { if (value >= 0 && value < 7) D_80094C60 = value; }

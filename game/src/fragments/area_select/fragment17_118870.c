@@ -1,31 +1,20 @@
 #include "global.h"
 #include "fragment17.h"
+#include "port_endian.h" // PORT
 #include "229E0.h" // PORT: S1_GraphNode
 
 
 // The constructor enumerates 100 rectangle names for each clipping buffer.
 
 // func_8220AA54 initializes enabled in six consecutive 28-byte records.
-extern Fragment17ChoiceEntry D_8220DEF4[];
+// PORT: D_8220DEF4 is a view of the loaded image (fragment17.h)
 // Loader-cleared transition record at 0x822106B0 (a .bss static, pinned in
 // datamig_bss.ld; +0x20/+0x22 are cleared by func_82208EB0). The scene's state machine
 // value is at +2 (also read as D_822106B2); func_82209360 sets the 0x14/0x18
 // scales and the 0x1E screen position when its zoom finishes.
-typedef struct F17TransitionRecord {
-    s16 unk_00;
-    F17TransitionState transition;
-    u16 unk_06;
-    s16 unk_08;
-    u8 unk_0A[0xA];
-    f32 unk_14;
-    f32 unk_18;
-    s16 unk_1C;
-    s16 unk_1E;
-    s16 unk_20;
-    s16 unk_22;
-} F17TransitionRecord;
-static F17TransitionRecord sTransitionRecord;
-extern s16 D_822106CC, D_822106CE;
+// PORT: F17TransitionRecord is in fragment17.h; the record is the single owner of D_822106B0..D_822106D7
+F17TransitionRecord sTransitionRecord;
+// PORT: extern s16 D_822106CC, D_822106CE; (now fields of sTransitionRecord, fragment17.h)
 extern void func_800226C0(s32);
 // PORT: Vec3f_SetComponentsDuplicate is declared in 229E0.h
 extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
@@ -139,16 +128,16 @@ s32 func_82208EB0(void *arg0) {
         rec->unk_14 = 0.75f;
         rec->unk_18 = 0.75f;
         e = &D_8220DEF4[rec->unk_08];
-        if (*(s32 *)((u8 *)e + 8) != 0) {
+        if ((s32)Port_ReadBE32((u8 *)e + 8) /* PORT: unk_04 is big-endian bytes */ != 0) {
             rec->unk_06 |= 1;
         } else {
             rec->unk_06 &= ~1;
         }
-        (&D_822106CC)[0] = *(s16 *)((u8 *)e + 0xC);
+        (&sTransitionRecord.unk_1C)[0] = (s16)Port_ReadBE16((u8 *)e + 0xC) /* PORT: unk_04 is big-endian bytes */;
         if (rec->unk_00 < 0) {
-            (&D_822106CC)[1] = -0x20;
+            (&sTransitionRecord.unk_1C)[1] = -0x20;
         } else {
-            (&D_822106CC)[1] = *(s16 *)((u8 *)e + 0xE);
+            (&sTransitionRecord.unk_1C)[1] = (s16)Port_ReadBE16((u8 *)e + 0xE) /* PORT: unk_04 is big-endian bytes */;
         }
         rec->unk_20 = 0;
         rec->unk_22 = 0;
@@ -157,39 +146,39 @@ s32 func_82208EB0(void *arg0) {
         D_8220DEE0[idx][0], D_8220DEE0[idx][1]);
 }
 
-extern s16 D_822106D4;
+// PORT: extern s16 D_822106D4; (now fields of sTransitionRecord, fragment17.h)
 // Moves the menu selection (sTransitionRecord.unk_08) in direction arg0 and starts the
 // transition when it changes. Writing the record through a local pointer gives retail's
 // per-access `lui` (shared for the +2/+4 pair) instead of a hoisted base register.
 void func_82209000(s32 arg0) {
-    s16 prev = D_822106B8;
-    Fragment17ChoiceEntry *cur = &D_8220DEF4[D_822106B8];
+    s16 prev = sTransitionRecord.unk_08;
+    Fragment17ChoiceEntry *cur = &D_8220DEF4[sTransitionRecord.unk_08];
     Fragment17ChoiceEntry *nw;
     s16 n;
     F17TransitionRecord *rec = &sTransitionRecord;
 
     switch (arg0) {
     case 0:
-        n = *(s16 *)((u8 *)cur + 0x14);
+        n = (s16)Port_ReadBE16((u8 *)cur + 0x14) /* PORT: unk_04 is big-endian bytes */;
         if (n >= 0 && D_8220DEF4[n].enabled != 0) {
             rec->unk_08 = n;
         }
         break;
     case 1:
-        n = *(s16 *)((u8 *)cur + 0x16);
+        n = (s16)Port_ReadBE16((u8 *)cur + 0x16) /* PORT: unk_04 is big-endian bytes */;
         if (n >= 0 && D_8220DEF4[n].enabled != 0) {
             rec->unk_08 = n;
         }
         break;
     case 2:
-        n = *(s16 *)((u8 *)cur + 0x18);
+        n = (s16)Port_ReadBE16((u8 *)cur + 0x18) /* PORT: unk_04 is big-endian bytes */;
         if (n >= 0 && D_8220DEF4[n].enabled != 0) {
             rec->unk_08 = n;
         }
         break;
     case 3:
-        n = *(s16 *)((u8 *)cur + 0x1A);
-        if (n >= 0 && D_8220DEF4[*(s16 *)((u8 *)cur + 0x18)].enabled != 0) {
+        n = (s16)Port_ReadBE16((u8 *)cur + 0x1A) /* PORT: unk_04 is big-endian bytes */;
+        if (n >= 0 && D_8220DEF4[(s16)Port_ReadBE16((u8 *)cur + 0x18) /* PORT: unk_04 is big-endian bytes */].enabled != 0) {
             rec->unk_08 = n;
         }
         break;
@@ -198,13 +187,13 @@ void func_82209000(s32 arg0) {
         nw = &D_8220DEF4[rec->unk_08];
         rec->transition.state = 4;
         rec->transition.unk_02 = 0;
-        if (*(s32 *)((u8 *)nw + 8) == 0) {
+        if ((s32)Port_ReadBE32((u8 *)nw + 8) /* PORT: unk_04 is big-endian bytes */ == 0) {
             rec->unk_06 &= ~1;
         } else {
             rec->unk_06 |= 1;
         }
-        *(unk_func_8220AC64_pair *)&D_822106D4 = *(unk_func_8220AC64_pair *)&D_822106CC;
-        if (*(s32 *)((u8 *)cur + 4) != 0 || *(s32 *)((u8 *)nw + 4) != 0) {
+        *(unk_func_8220AC64_pair *)&sTransitionRecord.unk_24 = *(unk_func_8220AC64_pair *)&sTransitionRecord.unk_1C;
+        if ((s32)Port_ReadBE32((u8 *)cur + 4) /* PORT: unk_04 is big-endian bytes */ != 0 || (s32)Port_ReadBE32((u8 *)nw + 4) /* PORT: unk_04 is big-endian bytes */ != 0) {
             func_800226C0(0x34);
         } else {
             func_800226C0(1);
@@ -231,7 +220,7 @@ void func_822091F0(void) {
 
     transition = &sTransitionRecord.transition;
     record = &sTransitionRecord;
-    state = (s16 *)D_822106B0;
+    state = (s16 *)&sTransitionRecord;
     state[2]++;
     done = 0;
     frame = state[2];
@@ -262,7 +251,7 @@ void func_822091F0(void) {
     }
 }
 
-extern s16 D_822106B4, D_822106BE;
+// PORT: extern s16 D_822106B4, D_822106BE; (now fields of sTransitionRecord, fragment17.h)
 void func_82209360(void) {
     F17TransitionState *transition;
     f32 *scales;
@@ -275,12 +264,12 @@ void func_82209360(void) {
     F17TransitionRecord *record;
     transition = &sTransitionRecord.transition;
     record = &sTransitionRecord;
-    scales = D_822106B0;
-    state = (s16 *)D_822106B0;
+    scales = ((f32 *)&sTransitionRecord);
+    state = (s16 *)&sTransitionRecord;
     state[2]++;
     done = 0;
     if (state[2] >= 2) {
-        width = D_822106B4 - 2;
+        width = sTransitionRecord.transition.unk_02 - 2;
         progress = width / 5.0f;
         if (progress >= 1.0f) {
             progress = 1.0f;
@@ -295,7 +284,7 @@ void func_82209360(void) {
         if (done) {
             transition->state = 3;
             transition->unk_02 = 0;
-            D_822106BE = 0;
+            (*(s16 *)&sTransitionRecord.unk_0A[4]) = 0;
             scales[5] = 0.75f;
             record->unk_18 = 0.75f;
             record->unk_1E = 320;
@@ -303,7 +292,7 @@ void func_82209360(void) {
     }
 }
 
-extern s16 D_822106D4;
+// PORT: extern s16 D_822106D4; (now fields of sTransitionRecord, fragment17.h)
 // Idle animation and input for the transition menu: bobs the record's scale
 // (state[6]/unk_14), sways the cursor (unk_1C/1E by unk_20/22) and handles A/B
 // and the D-pad.
@@ -319,7 +308,7 @@ void func_822094C4(void) {
     F17TransitionRecord *rec;
 
     rec = &sTransitionRecord;
-    state = (s16 *)D_822106B0;
+    state = (s16 *)&sTransitionRecord;
     entry = &D_8220DEF4[state[4]];
     state[7] += 0x1800;
     ((f32 *)state)[6] = (D_80087E50[(u16)state[7] >> 4] * 0.20000005f + 1.0f) * 0.75f;
@@ -332,10 +321,10 @@ void func_822094C4(void) {
         r = 0 - r;
     }
     rec->unk_20 = (r > 0.0f ? 0.5f : -0.5f) + r;
-    rec->unk_1C = *(s16 *)((u8 *)entry + 0xC) + rec->unk_20;
+    rec->unk_1C = (s16)Port_ReadBE16((u8 *)entry + 0xC) /* PORT: BE */ + rec->unk_20;
     r2 = D_80087E50[*(u16 *)&rec->unk_0A[6] >> 4] * 10.0f;
     rec->unk_22 = -(s32)(s16)(s32)((r2 > 0.0f ? 0.5f : -0.5f) + r2);
-    rec->unk_1E = *(s16 *)((u8 *)entry + 0xE) + rec->unk_22;
+    rec->unk_1E = (s16)Port_ReadBE16((u8 *)entry + 0xE) /* PORT: BE */ + rec->unk_22;
     if (*(s16 *)&rec->unk_0A[0] == -1) {
         do { btn = *(u16 *)((u8 *)D_80087200 + 8); } while (0); // FAKE
         if (btn & 0x8000) {
@@ -361,7 +350,7 @@ void func_822094C4(void) {
             if (sel) {
                 rec->transition.state = 5;
                 rec->transition.unk_02 = 0;
-                *(Vec2s *)&D_822106D4 = *(Vec2s *)&rec->unk_1C;
+                *(Vec2s *)&sTransitionRecord.unk_24 = *(Vec2s *)&rec->unk_1C;
                 rec->unk_14 = 0.75f;
                 rec->unk_18 = 0.75f;
             }
@@ -380,15 +369,15 @@ void func_822094C4(void) {
     }
 }
 
-extern s16 D_822106C0, D_822106D4;
+// PORT: extern s16 D_822106C0, D_822106D4; (now fields of sTransitionRecord, fragment17.h)
 // Lerps the transition record's position (unk_1C/1E) from the saved start point
 // D_822106D4/D_822106D6 toward the entry's target over five frames. FAKE forms
 // reproduce retail's load order: D_822106D6 is read through the record base
 // (0x822106B0 + 0x26) so it stays after the unk_1C store.
 void func_8220980C(void) {
-    s16 *state = (s16 *)D_822106B0;
+    s16 *state = (s16 *)&sTransitionRecord;
     s16 *entry;
-    s16 *pt; // FAKE: second name for D_822106D4
+    s16 *pt; // FAKE: second name for sTransitionRecord.unk_24
     s32 z = 0; // FAKE: zero index
     F17TransitionRecord *rec = &sTransitionRecord;
     f32 progress;
@@ -397,26 +386,26 @@ void func_8220980C(void) {
 
     entry = (s16 *)&D_8220DEF4[state[4]];
     state[2]++;
-    pt = &D_822106D4;
+    pt = &sTransitionRecord.unk_24;
     if (state[2] < 5) {
-        progress = D_822106B4 / 5.0f;
-        v = (entry[6] - ((Vec2s *)&D_822106D4)->x) * progress + ((Vec2s *)pt)->x;
+        progress = sTransitionRecord.transition.unk_02 / 5.0f;
+        v = ((s16)Port_ReadBE16(&entry[6]) - ((Vec2s *)&sTransitionRecord.unk_24)->x) * progress + ((Vec2s *)pt)->x;
         (&sTransitionRecord)[z].unk_1C = ((v > 0.0f) ? 0.5f : -0.5f) + v;
-        v2 = *(s16 *)((u8 *)rec + 0x26) + (entry[7] - *(s16 *)((u8 *)rec + 0x26)) * progress;
+        v2 = *(s16 *)((u8 *)rec + 0x26) + ((s16)Port_ReadBE16(&entry[7]) - *(s16 *)((u8 *)rec + 0x26)) * progress;
         (&sTransitionRecord)[z].unk_1E = ((v2 > 0.0f) ? 0.5f : -0.5f) + v2;
     } else {
         rec->transition.state = 3;
         rec->transition.unk_02 = 0;
-        D_822106C0 = 0;
-        rec->unk_1C = entry[6];
-        rec->unk_1E = entry[7];
+        (*(s16 *)&sTransitionRecord.unk_0A[6]) = 0;
+        rec->unk_1C = (s16)Port_ReadBE16(&entry[6]);
+        rec->unk_1E = (s16)Port_ReadBE16(&entry[7]);
     }
 }
 
 // Moves the transition record's position (unk_1C/1E) from D_822106D4/D6 toward the
 // selected entry's corner over five frames, then snaps it and starts state 6.
 void func_82209974(void) {
-    s16 *state = (s16 *)D_822106B0;
+    s16 *state = (s16 *)&sTransitionRecord;
     F17TransitionRecord *rec = &sTransitionRecord;
     Fragment17ChoiceEntry *entry;
     s16 tx;
@@ -427,24 +416,24 @@ void func_82209974(void) {
     entry = &D_8220DEF4[state[4]];
     state[2]++;
     if (((u16 *)state)[3] & 1) {
-        tx = *(s16 *)&entry->unk_04[8] - 16;
+        tx = (s16)Port_ReadBE16(&entry->unk_04[8]) /* PORT: BE */ - 16;
     } else {
-        tx = *(s16 *)&entry->unk_04[8] + 16;
+        tx = (s16)Port_ReadBE16(&entry->unk_04[8]) /* PORT: BE */ + 16;
     }
-    if (D_822106B4 < 5) {
-        progress = D_822106B4 / 5.0f;
+    if (sTransitionRecord.transition.unk_02 < 5) {
+        progress = sTransitionRecord.transition.unk_02 / 5.0f;
         x = state[18] + (tx - state[18]) * progress;
         state[14] = (x > 0.0f ? 0.5f : -0.5f) + x;
-        y = state[19] + (*(s16 *)&entry->unk_04[10] + 16 - state[19]) * progress;
+        y = state[19] + ((s16)Port_ReadBE16(&entry->unk_04[10]) /* PORT: BE */ + 16 - state[19]) * progress;
         state[15] = (y > 0.0f ? 0.5f : -0.5f) + y;
-        D_822106D0 = (s32)((x > 0.0f ? 0.5f : -0.5f) + x) - state[18];
-        D_822106D2 = (s32)((y > 0.0f ? 0.5f : -0.5f) + y) - *(s16 *)&entry->unk_04[10];
+        sTransitionRecord.unk_20 = (s32)((x > 0.0f ? 0.5f : -0.5f) + x) - state[18];
+        sTransitionRecord.unk_22 = (s32)((y > 0.0f ? 0.5f : -0.5f) + y) - (s16)Port_ReadBE16(&entry->unk_04[10]) /* PORT: BE */;
     } else {
         rec->transition.state = 6;
         rec->transition.unk_02 = 0;
         rec->unk_1C = tx;
-        rec->unk_1E = *(s16 *)&entry->unk_04[10] + 16;
-        *(unk_func_8220AC64_pair *)&D_822106D4 = *(unk_func_8220AC64_pair *)&D_822106CC;
+        rec->unk_1E = (s16)Port_ReadBE16(&entry->unk_04[10]) /* PORT: BE */ + 16;
+        *(unk_func_8220AC64_pair *)&sTransitionRecord.unk_24 = *(unk_func_8220AC64_pair *)&sTransitionRecord.unk_1C;
     }
 }
 
@@ -454,7 +443,7 @@ void func_82209974(void) {
 // IDO load a fresh 0.0f as retail does, and the (s32) round casts give retail's
 // t-register rotation.
 void func_82209BA4(void) {
-    s16 *state = (s16 *)D_822106B0;
+    s16 *state = (s16 *)&sTransitionRecord;
     F17TransitionRecord *rec = &sTransitionRecord;
     s16 *choice;
     f32 progress;
@@ -469,24 +458,24 @@ void func_82209BA4(void) {
     choice = (s16 *)&D_8220DEF4[state[4]];
     state[2]++;
     if (state[2] >= 5) {
-        n = D_822106B4 - 5;
+        n = sTransitionRecord.transition.unk_02 - 5;
         progress = n / 5.0f;
-        target = choice[8] + choice[6];
+        target = (s16)Port_ReadBE16(&choice[8]) + (s16)Port_ReadBE16(&choice[6]);
         base = state[18];
         x = (target - base) * progress + base;
         state[14] = (x > 0.0f ? 0.5f : -0.5f) + x;
-        y = state[19] + (choice[7] + choice[9] - state[19]) * progress;
+        y = state[19] + ((s16)Port_ReadBE16(&choice[7]) + (s16)Port_ReadBE16(&choice[9]) - state[19]) * progress;
         state[15] = (y > 0.0f ? 0.5f : -0.5f) + y;
-        D_822106D0 = (s32)((x > 0.0f ? 0.5f : -0.5f) + x) - state[18];
-        D_822106D2 = (s32)((y > 0.0f ? 0.5f : -0.5f) + y) - choice[7];
+        sTransitionRecord.unk_20 = (s32)((x > 0.0f ? 0.5f : -0.5f) + x) - state[18];
+        sTransitionRecord.unk_22 = (s32)((y > 0.0f ? 0.5f : -0.5f) + y) - (s16)Port_ReadBE16(&choice[7]);
         if (n == 5) {
             rec->transition.state = 7;
             rec->transition.unk_02 = 0;
             rec->unk_1C = target;
-            rec->unk_1E = choice[9] + choice[7];
-            D_822106BA = rec->unk_08;
+            rec->unk_1E = (s16)Port_ReadBE16(&choice[9]) + (s16)Port_ReadBE16(&choice[7]);
+            (*(s16 *)&sTransitionRecord.unk_0A[0]) = rec->unk_08;
         }
-        x = target - D_822106CC; // distance left
+        x = target - sTransitionRecord.unk_1C; // distance left
         if (x < 0) {
             x = -x;
         }
@@ -496,22 +485,22 @@ void func_82209BA4(void) {
         }
         rec->unk_14 = scale;
         base = func_822091E0(scale);
-        scale = D_822106C4;
+        scale = sTransitionRecord.unk_14;
         factor = 1.0f - 0.9f * progress;
         scale *= factor;
-        D_822106C8 = base * factor;
+        sTransitionRecord.unk_18 = base * factor;
         rec->unk_14 = scale;
     }
 }
 
 void func_82209E90(void) {
-    D_822106B0[5] = 0.0f;
-    D_822106B0[6] = 0.0f;
+    ((f32 *)&sTransitionRecord)[5] = 0.0f;
+    ((f32 *)&sTransitionRecord)[6] = 0.0f;
 }
 
 
 s32 func_82209EA8(void) {
-    switch (D_822106B2) {
+    switch (sTransitionRecord.transition.state) {
         case 0:
             break;
         case 1:
@@ -544,18 +533,18 @@ s32 func_82209F50(void *arg0) {
     f32 x;
     f32 y;
 
-    fade = 1.0f - (f32)(320 - D_822106CE) / 360.0f;
+    fade = 1.0f - (f32)(320 - sTransitionRecord.unk_1E) / 360.0f;
     if (fade < 0.001f) {
         fade = 0.0f;
     } else if (1.0f < fade) {
         fade = 1.0f;
     }
-    x = D_822106C4 * fade;
-    y = D_822106C8 * fade;
-    if (D_822106B6 & 1) {
+    x = sTransitionRecord.unk_14 * fade;
+    y = sTransitionRecord.unk_18 * fade;
+    if (sTransitionRecord.unk_06 & 1) {
         x = 0.0f - x;
     }
-    Vec3f_SetComponentsDuplicate((f32 *)&((S1_unk_D_86002F58_004_000 *)arg0)->unk_024.x, (f32)D_822106CC - 320.0f, 240.0f - (f32)(D_822106D2 + 0x15E), -579.0f);
+    Vec3f_SetComponentsDuplicate((f32 *)&((S1_unk_D_86002F58_004_000 *)arg0)->unk_024.x, (f32)sTransitionRecord.unk_1C - 320.0f, 240.0f - (f32)(sTransitionRecord.unk_22 + 0x15E), -579.0f);
     Vec3f_SetComponentsDuplicate((f32 *)&((S1_unk_D_86002F58_004_000 *)arg0)->unk_030.x, x, y, 1.0f);
 }
 
@@ -566,12 +555,12 @@ s32 func_8220A098(void *arg0) {
     s32 pad[4]; // FAKE: reserves the 0x30-byte frame; diff score 58 without it.
     f32 x;
 
-    x = D_822106B0[5];
-    if (*(u16 *)((u8 *)D_822106B0 + 6) & 1) {
+    x = ((f32 *)&sTransitionRecord)[5];
+    if (*(u16 *)((u8 *)&sTransitionRecord + 6) & 1) {
         x = 0.0f - x;
     }
-    Vec3f_SetComponentsDuplicate((f32 *)&((S1_unk_D_86002F58_004_000 *)arg0)->unk_024.x, D_822106CC - 320.0f, 240.0f - D_822106CE, -579.0f);
-    Vec3f_SetComponentsDuplicate((f32 *)&((S1_unk_D_86002F58_004_000 *)arg0)->unk_030.x, x, D_822106C8, 1.0f);
+    Vec3f_SetComponentsDuplicate((f32 *)&((S1_unk_D_86002F58_004_000 *)arg0)->unk_024.x, sTransitionRecord.unk_1C - 320.0f, 240.0f - sTransitionRecord.unk_1E, -579.0f);
+    Vec3f_SetComponentsDuplicate((f32 *)&((S1_unk_D_86002F58_004_000 *)arg0)->unk_030.x, x, sTransitionRecord.unk_18, 1.0f);
 }
 
 s32 func_8220A154(s32 arg0, void *arg1) { s32 flag = (s32)(intptr_t)((S1_GraphNode *)arg1)->unk_14; /* PORT: typed (the geo command's parameter word) */ switch (arg0) { case 0: func_82208EB0(arg1); break; case 2: if (flag == 0) { func_82209EA8(); func_82209F50(arg1); } else { func_8220A098(arg1); } break; } return 0; }
@@ -602,7 +591,7 @@ void func_8220A1C4(void *texture) { // PORT: a pointer (was s32)
     y = remaining_height / 2;
     image = func_8004CA60((u8 *)texture);
     if (vertices != NULL) {
-        fade = 1.0f - (f32)(320 - D_822106CE) / 200.0f;
+        fade = 1.0f - (f32)(320 - sTransitionRecord.unk_1E) / 200.0f;
         if (fade < 0.001f) {
             fade = 0.0f;
         } else if (fade > 1.0f) {
@@ -678,7 +667,7 @@ void func_8220A608(void *texture) { // PORT: a pointer (was s32)
     y = remaining_height / 2;
     image = func_8004CA60((u8 *)texture);
     if (vertices != NULL) {
-        fade = 1.0f - (f32)(320 - D_822106CE) / 360.0f;
+        fade = 1.0f - (f32)(320 - sTransitionRecord.unk_1E) / 360.0f;
         if (fade < 0.001f) {
             fade = 0.0f;
         } else if (fade > 1.0f) {
@@ -738,7 +727,7 @@ void func_8220AA54(s32 arg0, s32 arg1) {
     Fragment17ChoiceEntry *choice;
     s16 *selection;
 
-    selection = (s16 *)D_822106B0;
+    selection = (s16 *)&sTransitionRecord;
     for (index = 0; index < 6; index++) {
         choice = &D_8220DEF4[index];
         if (index == 5) {
@@ -785,7 +774,7 @@ s32 func_8220AC38(void) {
 }
 /* mkdraft:func_8220AC38 end */
 
-extern s16 D_822106D4;
+// PORT: extern s16 D_822106D4; (now fields of sTransitionRecord, fragment17.h)
 s32 func_8220AC64(void) {
     F17TransitionState *state = &sTransitionRecord.transition;
     s32 result = 0;
@@ -793,10 +782,10 @@ s32 func_8220AC64(void) {
     if (*(s16 *)(D_82210698 + 0x1A) == 3) {
         state->state = 5;
         state->unk_02 = 0;
-        *(unk_func_8220AC64_pair *)&D_822106D4 = *(unk_func_8220AC64_pair *)&D_822106CC;
-        D_822106C4 = 0.75f;
-        D_822106C8 = 0.75f;
-        D_822106BA = -1;
+        *(unk_func_8220AC64_pair *)&sTransitionRecord.unk_24 = *(unk_func_8220AC64_pair *)&sTransitionRecord.unk_1C;
+        sTransitionRecord.unk_14 = 0.75f;
+        sTransitionRecord.unk_18 = 0.75f;
+        (*(s16 *)&sTransitionRecord.unk_0A[0]) = -1;
         func_800226C0(57);
         result = 1;
     }
@@ -805,21 +794,21 @@ s32 func_8220AC64(void) {
 
 
 void func_8220ACF4(void) {
-    D_822106BA = -1;
+    (*(s16 *)&sTransitionRecord.unk_0A[0]) = -1;
 }
 
 s32 func_8220AD04(void) {
-    return D_822106BA;
+    return (*(s16 *)&sTransitionRecord.unk_0A[0]);
 }
 
 s32 func_8220AD10(void) {
-    return D_822106B8;
+    return sTransitionRecord.unk_08;
 }
 
 
 void func_8220AD1C(s16 *arg0) {
-    arg0[0] = D_822106CC;
-    arg0[1] = D_822106CE;
+    arg0[0] = sTransitionRecord.unk_1C;
+    arg0[1] = sTransitionRecord.unk_1E;
 }
 
 
@@ -865,5 +854,5 @@ s32 func_8220ADE0(s32 arg0) {
 
 
 s32 func_8220AE10(void) {
-    return D_822106B2 == 3;
+    return sTransitionRecord.transition.state == 3;
 }

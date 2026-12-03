@@ -8,7 +8,6 @@
 
 
 static u8 sFontHeader[4]; // PORT: see func_80046980
-    u8 *unk08; // PORT: data + the bitmap offset (was s32)
 // PORT: the six font records (12 bytes each on the N64, at offset 0 of the 0x80-byte font state D_80126F50) and the
 // font archive pointer (at 0x48) hold host pointers, so they are kept here; the state block keeps its N64 byte layout
 // for the fields from 0x48 on (the cached texture at 0x4C, the font stack at 0x74, flags at 0x7A..0x7E). There is

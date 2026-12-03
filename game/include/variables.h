@@ -552,7 +552,7 @@ extern void* D_80122A20;
 extern void *D_80126F1C; // PORT: an archive (was s32)
 extern void *D_80126F18; // PORT: the model archive (the decomp reaches it as D_80126530 + 0x9E8)
 extern void *D_80126F20; // PORT: an archive (the decomp reaches it as D_80126530 + 0x9F0)
-extern s32 D_80126F40;
+extern void *D_80126F40; // PORT: C-owned in 43700.c
 extern u8 D_80126F58[];
 extern u16 D_80126F5A;
 extern u8* D_80126F5C;
@@ -5917,7 +5917,7 @@ extern s32 D_8F000918;
 extern s32 D_8F00091C;
 extern s32 D_8F000920;
 extern u16* D_8F000924;
-extern s32 D_8F000928;
+extern u8 *D_8F000928; // PORT: the preview's pixels (func_80043678); C-owned in fragment68_code.c
 extern s32 D_8F00092C;
 extern char D_8F103B2C[];
 extern char D_8F103B38[];
@@ -6043,7 +6043,7 @@ extern s16 D_8F5009AC;
 extern s16 D_8F5009B0;
 extern void* D_8F5009B4;
 extern u8* D_8F5009B8;
-extern s32 D_8F5009BC;
+extern u8 *D_8F5009BC; // PORT: the preview's pixels (func_80043678); C-owned in fragment73_code.c
 extern s16 D_8F600BC0[];
 extern s16 D_8F600BC8[];
 extern char D_8F600BD0[];
