@@ -223,7 +223,7 @@ extern void func_87F00030(void);
 extern void func_87F03BB0(void *, s32);
 extern Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 extern ColorAdjustment func_87F0AD50(void *, s32, s32); // PORT: returns the struct (was its hidden result pointer)
-extern s32 func_8004E018(void *, s32, s32, ColorAdjustment);
+extern void *func_8004E018(void *, s32, s32, ColorAdjustment);
 extern void func_87F06430(u8 *, s32);
 // PORT: func_8003F018 is declared in port_types.h
 extern void func_80037E3C(u8 *, void *, void *); // PORT: void * where the definition takes a pointer
