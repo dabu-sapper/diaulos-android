@@ -45,14 +45,14 @@ s32 func_885045B0(s32 mode, void *arg1) {
     s32 index;
 
     if (mode == 5) {
-        index = *(s32 *)((u8 *)D_8009491C + 0x14);
+        index = (s32)D_8009491C->unk_000.unk_14; // PORT: typed (were N64 offsets 0x14 and 0x1D)
         gDPPipeSync(D_800D0510++);
-        gDPSetEnvColor(D_800D0510++, 0, 0, 0, ((u8 *)D_8009491C)[0x1D]);
+        gDPSetEnvColor(D_800D0510++, 0, 0, 0, D_8009491C->materialAlpha);
         if (D_885229B0[index].unk_004 != -1) {
             gSPSegment(D_800D0510++, 0xF,
-                       func_8004CA60(func_8004C990(0x39, *(u16 *)((u8 *)&D_885229B0[index] + 0x190))));
+                       func_8004CA60(func_8004C990(0x39, (u16)D_885229B0[index].unk_190)));
             gSPSegment(D_800D0510++, 0xE, func_8004CA60(func_8004C990(0x104, D_885229B0[index].unk_004)));
-            gSPDisplayList(D_800D0510++, *(void **)((u8 *)arg1 + 0x14));
+            gSPDisplayList(D_800D0510++, ((S1_GraphNode *)arg1)->unk_14); // PORT: the graph node's word at N64 0x14
         }
         GeoRender_ApplyMaterialState();
     }
@@ -138,9 +138,9 @@ void func_88504828(void) {
 
     rec = D_885229B0;
     for (i = 0; i < 4; i++, rec++) {
-        *(s32 *)((u8 *)rec + 0x0) = 0;
-        *(s16 *)((u8 *)rec + 0x4) = -1;
-        *(s32 *)((u8 *)rec + 0x8) = 0;
+        rec->unk_000 = 0;
+        rec->unk_004 = -1;
+        rec->unk_008 = 0;
     }
 
     func_88504704();
@@ -160,8 +160,8 @@ void func_88504828(void) {
                 // temp-creation order: index temp t8 first, multiply chain after.
                 rec = &D_885229B0[((s8 *)D_88523008)[0]++];
             }
-            *(s16 *)((u8 *)rec + 0x4) = i;
-            *(s32 *)((u8 *)rec + 0x8) = readiness;
+            rec->unk_004 = i;
+            rec->unk_008 = readiness;
             switch (readiness) {
                 case 0:
                 case 2:
@@ -169,30 +169,30 @@ void func_88504828(void) {
                 case 4:
                     switch (*(u8 *)(info + 1)) {
                         case 1:
-                            *(s16 *)((u8 *)rec + 0x190) = 6;
+                            rec->unk_190 = 6;
                             break;
                         case 2:
-                            *(s16 *)((u8 *)rec + 0x190) = 5;
+                            rec->unk_190 = 5;
                             break;
                         case 3:
-                            *(s16 *)((u8 *)rec + 0x190) = 1;
+                            rec->unk_190 = 1;
                             break;
                         case 4:
-                            *(s16 *)((u8 *)rec + 0x190) = 8;
+                            rec->unk_190 = 8;
                             break;
                         case 5:
-                            *(s16 *)((u8 *)rec + 0x190) = 4;
+                            rec->unk_190 = 4;
                             break;
                         case 6:
-                            *(s16 *)((u8 *)rec + 0x190) = 7;
+                            rec->unk_190 = 7;
                             break;
                         default:
-                            *(s16 *)((u8 *)rec + 0x190) = 2;
+                            rec->unk_190 = 2;
                             break;
                     }
                     break;
                 case 1:
-                    *(s16 *)((u8 *)rec + 0x190) = 3;
+                    rec->unk_190 = 3;
                     break;
             }
         }
@@ -200,11 +200,10 @@ void func_88504828(void) {
 
     rec = D_885229B0;
     for (i = 0; i < *(s8 *)D_88523008; i++, rec++) {
-        node = (u8 *)rec + 0x28;
-        func_8003F018(node);
-        func_8003F114(node, 0, -1, D_88523004);
-        *(s32 *)(node + 0x14) = i;
-        *(u8 *)(node + 1) &= ~1;
+        func_8003F018(&rec->model); // PORT: the model field (was rec + 0x28 bytes)
+        func_8003F114((u8 *)&rec->model, 0, -1, D_88523004);
+        rec->model.unk_000.unk_14 = i;
+        rec->model.unk_000.unk_01 &= ~1;
     }
 }
 
@@ -213,7 +212,7 @@ void func_88504828(void) {
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 void func_88504A54(void) {
-    s32 state;
+    S1_MemoryBlock *state; // PORT: was s32
     state = MainPool_AllocState(main_pool_get_available(), 0);
     D_88523000 = process_geo_layout(state, &D_8850D25C);
     D_88523004 = process_geo_layout(state, &D_8850D228);
@@ -343,7 +342,7 @@ void func_88504EE8(void) {
 
 void func_88505038(void *arg0, s32 arg1) {
     unk_D_885229B0 *slot = (unk_D_885229B0 *)arg0;
-    u8 *entry = (u8 *)arg0 + 0x28;
+    u8 *entry = (u8 *)&slot->model; // PORT: the model field (was arg0 + 0x28 bytes)
 
     *(s32 *)arg0 = arg1;
     switch (arg1) {
@@ -505,15 +504,6 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 
 
 void func_885055A0(void) {
-    struct SlotModel {
-        u8 unk_000[0x1D];
-        u8 alpha;        /* 0x01D */
-        u8 unk_01E[4];   /* 0x01E rotation, x and y */
-        s16 rotationZ;   /* 0x022 */
-        f32 position[3]; /* 0x024 */
-        f32 scaleX;      /* 0x030 */
-        f32 scaleY;      /* 0x034 */
-    };
     s32 i;
     unk_D_885229B0 *p;
 
@@ -542,16 +532,16 @@ void func_885055A0(void) {
                     break;
             }
             if (*(s32 *)p != 0) {
-                struct SlotModel *model = (struct SlotModel *)((u8 *)p + 0x28);
+                S1_unk_D_86002F58_004_000 *model = &p->model; // PORT: host model fields (were a SlotModel overlay)
 
-                Vec3f_SetComponentsDuplicate(model->position,
+                Vec3f_SetComponentsDuplicate(&model->unk_024,
                                              (f32)p->unk_00C - 320.0f,
                                              240.0f - (f32)p->unk_00E,
                                              -579.0f);
-                model->rotationZ = p->unk_018;
-                model->alpha = p->unk_01A;
-                model->scaleX = p->unk_020 * p->unk_01C;
-                model->scaleY = p->unk_024 * p->unk_01C;
+                model->unk_01E.z = p->unk_018;
+                model->materialAlpha = p->unk_01A;
+                model->unk_030.x = p->unk_020 * p->unk_01C;
+                model->unk_030.y = p->unk_024 * p->unk_01C;
             }
             i++;
             p++;
@@ -683,8 +673,8 @@ void func_88505B58(void)
   s32 mode_index;
   s16 temp_a0;
   s32 flags;
-  u8 *p;
-  u8 *end;
+  unk_D_885229B0 *p; // PORT: record pointers (were u8 * walked by 0x194)
+  unk_D_885229B0 *end;
   unk_D_885229B0 *slot;
   MathUtil_Random16();
   flags = *((u16 *) (((u8 *) D_80087200) + 8));
@@ -693,29 +683,29 @@ void func_88505B58(void)
     if (D_88523009 != (-1))
     {
       slot = &D_885229B0[D_88523009];
-      if (((*((s32 *) (((u8 *) slot) + 0x19C))) == (-1)) || ((*((s16 *) (((u8 *) slot) + 0x198))) == (-1)))
+      if ((slot[1].unk_008 == (-1)) || (slot[1].unk_004 == (-1))) // PORT: the next record (was slot + 0x19C/0x198)
       {
         func_800226C0(5);
         return;
       }
-      if ((*((s32 *) (((u8 *) slot) + 0x19C))) == 0)
+      if (slot[1].unk_008 == 0)
       {
         func_800226C0(0x8F);
         *((s32 *) (&D_885229A8)) = 2;
         *((s16 *) (((u8 *) (&D_885229A8)) + 4)) = 8;
         for (mode_index = 0; mode_index != 3; mode_index++)
         {
-          p = (u8 *) (&D_885229B0[mode_index]);
-          if ((*((s16 *) (p + 0x198))) != (-1))
+          p = &D_885229B0[mode_index];
+          if (p[1].unk_004 != (-1))
           {
             if (mode_index != D_88523009)
             {
-              func_88505038(p + 0x194, 6);
+              func_88505038(&p[1], 6);
             }
             else
             {
-              func_88505038(p + 0x194, 4);
-              if (!p) // FAKE: empty block after func_88505038(p + 0x194, 4); diff score 80 without it.
+              func_88505038(&p[1], 4);
+              if (!p) // FAKE: empty block after func_88505038(&p[1], 4); diff score 80 without it.
               {
               }
             }
@@ -725,10 +715,10 @@ void func_88505B58(void)
         func_88004990(1, 0);
         func_88004990(2, 0);
         D_880068B8 = 1;
-        func_80057908(*((u8 *) (((u8 *) (&D_88522B49)) + (D_88523009 * 0x194))));
+        func_80057908((u8)D_885229B0[D_88523009 + 1].unk_004); // PORT: was the low byte of that s16 at D_88522B49 + i * 0x194
         return;
       }
-      switch (*((s32 *) (((u8 *) slot) + 0x19C)))
+      switch (slot[1].unk_008)
       {
         case 1:
           result = func_8004C874(0x34, 9);
@@ -756,11 +746,11 @@ void func_88505B58(void)
   {
     func_800226C0(3);
     *((s32 *) (&D_885229A8)) = 0;
-    p = (u8 *) (&D_885229B0[0]); end = (u8 *) (&D_88523000);
+    p = &D_885229B0[0]; end = &D_885229B0[4]; // PORT: by element (the N64 ran to D_88523000 in 0x194 steps)
     do
     {
       func_88505038(p, 0);
-      p += 0x194;
+      p++;
     }
     while (p != end);
     func_88004990(0, 0);
@@ -937,7 +927,7 @@ void func_88506018(void) {
                 }
                 xs = i * 0x8E + 0xB2;
                 ent = NULL;
-                switch (*(s32 *)((u8 *)&D_885229B0[i + 1] + 8)) {
+                switch (D_885229B0[i + 1].unk_008) {
                 case 0:
                 case 3:
                 case 4:

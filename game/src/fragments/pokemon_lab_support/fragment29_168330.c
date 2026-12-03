@@ -21,7 +21,7 @@ void func_880022F0(void) { D_8800ED40 = 10; D_8800ED41 = 1; }
 
 s16 func_8800230C(Fragment29Node *node) {
     s16 selected = 0;
-    s16 enabled = *(s16 *)((u8 *)node + 0x18);
+    s16 enabled = node->enabled;
 
     if ((enabled & 0x200) && (*(u16 *)((u8 *)D_80087200 + 8) & 0x200)) {
         selected = 0x200;
@@ -34,7 +34,7 @@ s16 func_8800230C(Fragment29Node *node) {
     }
     if (selected != 0) {
         func_880022F0();
-        func_800226C0(*(s32 *)((u8 *)node + 0x1C));
+        func_800226C0(node->sound);
     } else if (node->alt != 0) {
         (*(s8 *)&D_8800ED40)--;
         if (*(s8 *)&D_8800ED40 <= 0) {
@@ -52,8 +52,8 @@ s16 func_8800230C(Fragment29Node *node) {
                 D_8800ED40 = 1;
                 (*(s8 *)&D_8800ED41)--;
                 if (*(s8 *)&D_8800ED41 <= 0) {
-                    D_8800ED41 = *(s8 *)((u8 *)node + 0x1A);
-                    func_800226C0(*(s32 *)((u8 *)node + 0x1C));
+                    D_8800ED41 = node->repeat;
+                    func_800226C0(node->sound);
                 }
             }
         }
@@ -63,18 +63,18 @@ s16 func_8800230C(Fragment29Node *node) {
 
 void func_880024FC(Fragment29Node *node, s8 *selection, u8 count, u16 period,
                    u16 step, u16 alternate, s16 enabled, s8 repeat, s32 sound) {
-    *(s8 **)node = selection;
-    *(s16 *)((u8 *)node + 4) = 0;
-    *(s32 *)((u8 *)node + 8) = 0;
-    *(u8 *)((u8 *)node + 0xC) = count;
-    *(u16 *)((u8 *)node + 0xE) = period;
-    *(u16 *)((u8 *)node + 0x10) = step;
-    *(u16 *)((u8 *)node + 0x12) = alternate;
-    *(s16 *)((u8 *)node + 0x14) = 0;
-    *(s16 *)((u8 *)node + 0x16) = 0;
-    *(s16 *)((u8 *)node + 0x18) = enabled;
-    *(s8 *)((u8 *)node + 0x1A) = repeat;
-    *(s32 *)((u8 *)node + 0x1C) = sound;
+    node->selection = selection; // PORT: fields (were N64 offsets)
+    node->mode = 0;
+    node->status = 0;
+    node->count = count;
+    node->period = period;
+    node->x = step;
+    node->alt = alternate;
+    node->out = 0;
+    node->phase = 0;
+    node->enabled = enabled;
+    node->repeat = repeat;
+    node->sound = sound;
 }
 
 void func_8800254C(Fragment29Node *node) {
@@ -82,26 +82,26 @@ void func_8800254C(Fragment29Node *node) {
 
     if (node->mode != 0) {
         changed = 0;
-        *(s16 *)((u8 *)node + 0x16) += node->out;
-        if (*(s16 *)((u8 *)node + 0x16) < 0) {
-            *(s16 *)((u8 *)node + 0x16) += *(u16 *)((u8 *)node + 0xE);
-            if (node->status == 0 || *(s16 *)((u8 *)node + 0x16) == 0) {
-                --**(s8 **)node;
-                if (**(s8 **)node < 0) {
-                    **(s8 **)node = *(u8 *)((u8 *)node + 0xC) - 1;
+        node->phase += node->out;
+        if (node->phase < 0) {
+            node->phase += node->period;
+            if (node->status == 0 || node->phase == 0) {
+                --*node->selection;
+                if (*node->selection < 0) {
+                    *node->selection = node->count - 1;
                 }
             }
             changed = 1;
-        } else if (*(s16 *)((u8 *)node + 0x16) >= *(u16 *)((u8 *)node + 0xE)) {
-            *(s16 *)((u8 *)node + 0x16) -= *(u16 *)((u8 *)node + 0xE);
-            ++**(s8 **)node;
-            if (**(s8 **)node >= *(u8 *)((u8 *)node + 0xC)) {
-                **(s8 **)node = 0;
+        } else if (node->phase >= node->period) {
+            node->phase -= node->period;
+            ++*node->selection;
+            if (*node->selection >= node->count) {
+                *node->selection = 0;
             }
             changed = 1;
         }
         if (changed && node->status) {
-            *(s16 *)((u8 *)node + 0x16) = 0;
+            node->phase = 0;
             node->out = 0;
             node->status = 0;
             node->mode = 0;

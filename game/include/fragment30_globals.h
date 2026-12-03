@@ -269,4 +269,23 @@ extern u8 *D_8800ECF8;
 /* Window buffer passed to func_800476A0/func_800476FC in fragments 30/31/34. */
 extern u8 D_8800ED08[];
 extern s16 *D_8800ED00;
+/* A scrolling selection driven by the D-pad / stick (func_880024FC sets it up, func_88002640 runs it each frame): while
+ * a direction is held, phase advances by velocity and the selection steps once per period, wrapping in [0, count).
+ * N64: 0x20 bytes with the selection pointer at 0. PORT: host layout (the N64 offsets wrote over the pointer's high
+ * half). */
+typedef struct Fragment29Node {
+    /* 0x00 */ s8 *selection;
+    /* 0x04 */ s16 mode;      // the held direction button (0x10, 0x20, 0x100, 0x200) or 0
+    /* 0x08 */ s32 status;    // set when the direction changes mid-step: stop at the next step
+    /* 0x0C */ u8 count;
+    /* 0x0E */ u16 period;
+    /* 0x10 */ u16 x;         // velocity with the fast buttons (0x110 / 0x220) held
+    /* 0x12 */ u16 alt;       // velocity otherwise; 0 also turns off key repeat
+    /* 0x14 */ s16 out;       // current velocity
+    /* 0x16 */ s16 phase;
+    /* 0x18 */ s16 enabled;   // direction buttons this node reacts to
+    /* 0x1A */ s8 repeat;
+    /* 0x1C */ s32 sound;
+} Fragment29Node;
+
 #endif // FRAGMENT30_GLOBALS_H

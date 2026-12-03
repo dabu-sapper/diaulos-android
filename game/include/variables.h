@@ -4212,8 +4212,6 @@ extern s16 D_88308EB4;
 extern s16 D_88308EB6;
 extern s16 D_88308EB8[];
 extern s16 D_88308EC0;
-extern s32 D_88308ED0;
-extern s32 D_88308EF0;
 extern s16 D_88308F10;
 extern u8 D_88400000[];
 extern u8 D_88401740;
@@ -4241,7 +4239,7 @@ extern u8 D_8850D67C[];
 extern u8 D_8850D6C8;
 extern s8 D_8850D6C9;
 extern s32 D_8850D6CC;
-extern u8* D_8850D6D0;
+// PORT: D_8850D6D0 is Fragment34State * (fragments/trade_machine/fragment34.h)
 extern u8 D_8850D6D9[];
 extern s8 D_8850E361;
 extern u8 D_8850E368;
@@ -4251,8 +4249,7 @@ extern u8 D_88522998[];
 extern u8 D_885229A8;
 extern s32 D_885229B8;
 extern u8 D_88522B49[];
-extern s32 D_88523000;
-extern s32 D_88523004;
+// PORT: D_88523000 / D_88523004 are void * (fragment34.h)
 extern u8 D_88523008[];
 extern s8 D_88523009;
 extern s8 D_8852300A;
@@ -4262,7 +4259,7 @@ extern s32 D_8852301C;
 extern s32 D_88523020;
 extern s16 D_88523034;
 extern s16 D_88523048;
-extern s32 D_8852304C;
+// PORT: D_8852304C is GfxImage * (fragments/trade_machine/fragment34.h)
 extern u8 D_88523050[];
 extern u8 D_88523100[];
 extern u8 D_88523148;

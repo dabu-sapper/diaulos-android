@@ -12,7 +12,7 @@ typedef struct {
     u8 blue;
 } Color_88000510;
 
-typedef struct { u8 pad0[4]; s16 mode; u8 pad6[2]; s32 status; u8 padC[4]; u16 x; u16 alt; s16 out; } Fragment29Node;
+// PORT: Fragment29Node is in fragment30_globals.h
 
 typedef struct { u8 pad0[8]; u16 flags; } Fragment29Input;
 

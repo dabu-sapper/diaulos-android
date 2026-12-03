@@ -2,6 +2,7 @@
 #define _FRAGMENT32_H_
 
 #include "global.h"
+#include "fragment30_globals.h"
 
 
 typedef struct { s32 unk0; char pad4[0xA]; s16 unkE; s16 unk10; u16 unk12; u16 unk14; s16 unk16; } Ent88308E38;
@@ -56,15 +57,10 @@ typedef struct {
     s32 unk4; // FAKE: unused second word; sizes the record so the two locals land at 0x50/0x48 (diff score 12 with plain s32 locals).
 } unk_func_8830780C_pos;
 
-typedef struct unk_D_88308ED0 {
-    /* 0x00 */ u8 unk_00[4];
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ u8 unk_06[2];
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ u8 unk_0C[0xA];
-    /* 0x16 */ s16 unk_16;
-    /* 0x18 */ u8 unk_18[8];
-} unk_D_88308ED0; // size = 0x20
+// D_88308ED0 / D_88308EF0: the Pokédex's two scrolling selections (Fragment29Node; N64 0x20 bytes each, adjacent).
+// PORT: C-owned as one host-size array (fragment32_port_globals.c); D_88308EF0 is element 1.
+extern Fragment29Node D_88308ED0[2];
+#define D_88308EF0 (D_88308ED0[1])
 
 typedef struct {
     u8 pad0[0xA];

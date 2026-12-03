@@ -6,10 +6,11 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 func_80001FF0(void);
-void func_880024FC(void*, s8*, u8, u16, u16, u16, s16, s8, s32);
 
 
 
+void func_880024FC(Fragment29Node *node, s8 *selection, u8 count, u16 period, u16 step, u16 alternate, s16 enabled, s8 repeat, s32 sound); // PORT: as in fragment29.h
+void func_88002640(Fragment29Node *arg0); // PORT: as in fragment29.h
 extern s8 D_88601894;
 // Returns the entry at (base + offset) wrapped into the table length: list 0 uses base
 // D_88601894 with the 17-entry D_883087C0, list 1 uses D_88601895 with the 18-entry D_883087D4.
@@ -82,7 +83,7 @@ void func_88307C2C(void)
     var_fv0 = -0.5f;
   }
   new_var4 = 1800.0f / ((f32) sp30);
-  func_880024FC(&D_88308ED0, &D_88601894, 0x11, 0x8C, (s32) (var_fv0 + new_var4), 0xA, 0x300, 0xE, 0x4B);
+  func_880024FC(&D_88308ED0[0], &D_88601894, 0x11, 0x8C, (s32) (var_fv0 + new_var4), 0xA, 0x300, 0xE, 0x4B);
   sp30 = func_80001FF0();
   if (new_var3 = (1800.0f / (new_var2 = (f32) func_80001FF0())) > 0.0f)
   {
@@ -94,17 +95,16 @@ void func_88307C2C(void)
   }
   new_var = 1800.0f / ((f32) sp30);
   new_var = var_fv0_2 + new_var;
-  func_880024FC(&D_88308EF0, &D_88601895, 0x12, 0x8C, (s32) new_var, 0xA, 0x300, 0xE, 0x4B);
+  func_880024FC(&D_88308ED0[1], &D_88601895, 0x12, 0x8C, (s32) new_var, 0xA, 0x300, 0xE, 0x4B);
 }
 /* mkdraft:func_88307C2C end */
 
-extern void func_88002640(void *);
 
 void func_88307DA4(void) {
     switch (D_88308EB1) {
     case 0:
     case 1:
-        func_88002640((u8 *)&D_88308ED0 + D_88308EB1 * 32);
+        func_88002640(&D_88308ED0[D_88308EB1]); // PORT: element, not N64 byte stride
         break;
     }
 }
@@ -120,17 +120,17 @@ void func_88307DE8(void) {
     s32 count;
     s32 x;
     s32 y;
-    unk_D_88308ED0 *node;
+    Fragment29Node *node;
     u8 color[4];
 
     Gfx_SetScissorRect(&D_800D0510, 391, 0, 140, 480);
     for (i = 0, y = 96; i < 2; i++, y += 56) {
-        node = &((unk_D_88308ED0 *)&D_88308ED0)[i];
-        count = (node->unk_16 == 0) ? 1 : 2;
+        node = &D_88308ED0[i];
+        count = (node->phase == 0) ? 1 : 2;
         for (j = 0, x = 461; j != count; j++, x += 140) {
             func_88000510(color, func_88307AD0(i, j));
             func_8004972C(color[0], color[1], color[2], 255);
-            func_80049064(x - node->unk_16, y, 1, func_88307BCC(i, j));
+            func_80049064(x - node->phase, y, 1, func_88307BCC(i, j));
         }
     }
     Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
@@ -141,14 +141,14 @@ s32 func_88307F28(void) {
     s32 second;
     s32 result;
 
-    if (((unk_D_88308ED0 *)&D_88308ED0)[0].unk_04 == 0 && ((unk_D_88308ED0 *)&D_88308ED0)[0].unk_08 == 0 && ((unk_D_88308ED0 *)&D_88308ED0)[0].unk_16 == 0) {
+    if (D_88308ED0[0].mode == 0 && D_88308ED0[0].status == 0 && D_88308ED0[0].phase == 0) {
         first = 1;
     } else {
         first = 0;
     }
     result = first != 0;
     if (result) {
-        if (((unk_D_88308ED0 *)&D_88308ED0)[1].unk_04 == 0 && ((unk_D_88308ED0 *)&D_88308ED0)[1].unk_08 == 0 && ((unk_D_88308ED0 *)&D_88308ED0)[1].unk_16 == 0) {
+        if (D_88308ED0[1].mode == 0 && D_88308ED0[1].status == 0 && D_88308ED0[1].phase == 0) {
             second = 1;
         } else {
             second = 0;

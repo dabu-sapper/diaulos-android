@@ -50,57 +50,48 @@ void func_88500D60(s8 arg0) {
     u8 *dst;
     s32 i;
 
-    i = 0x0A; // FAKE: index through a variable; diff score 40 without it.
-    group = D_8850D6D0[i] * 0xA960 + arg0 * 0xA74 + 0xC8C + &D_8850D6D8;
+    group = D_8850D6D0->side * 0xA960 + arg0 * 0xA74 + 0xC8C + &D_8850D6D8;
     do {} while (0); // FAKE: diff score 40 without it.
     entry = group + 4;
-    dst = ((u8 **)(D_8850D6D0 + 0x14))[D_8850D6D0[0x11]];
+    dst = D_8850D6D0->decoded[D_8850D6D0->bufferNext];
     for (i = 0; i < group[0]; i++) {
         func_8004D878(dst, entry[0], entry);
         dst += 0xC80;
         entry += 0x58;
     }
-    D_8850D6D0[0x11] ^= 1;
+    D_8850D6D0->bufferNext ^= 1;
 }
 
 s8 func_88500E4C(void) {
-    typedef struct {
-        u8 pad2F[0x2F];
-        u8 count;
-        s8 index;
-        u8 pad31;
-    } State;
-    State *state;
     s8 index;
     s8 result;
 
-    state = (State *)D_8850D6D0;
-    index = state->index;
-    if (index >= state->count) {
+    index = D_8850D6D0->listSelected; // PORT: Fragment34State fields (the decomp overlaid a struct at N64 offsets)
+    if (index >= D_8850D6D0->listCount) {
         result = 0;
     } else {
-        result = *((s8 *)state + index + 0x32);
+        result = D_8850D6D0->list[index + 1];
     }
     return result;
 }
 
 extern void func_88004990(u8, s32);
 void func_88500E80(void) {
-    *(s32 *)(*(u8 **)((u8 *)D_8850D6D0 + 0) + 0x34) = 1;
-    *(s32 *)(*(u8 **)((u8 *)D_8850D6D0 + 4) + 0x34) = 1;
-    func_88004990(**(u8 **)((u8 *)D_8850D6D0 + 0), 0);
-    func_88004990(**(u8 **)((u8 *)D_8850D6D0 + 4), 0);
+    D_8850D6D0->window0->window.frameVisible = 1;
+    D_8850D6D0->window1->window.frameVisible = 1;
+    func_88004990(D_8850D6D0->window0->id, 0);
+    func_88004990(D_8850D6D0->window1->id, 0);
     D_880068B8 = 1;
 }
 
 void func_88500EF4(void) {
-    *(s32 *)(*(u8 **)((u8 *)D_8850D6D0 + 4) + 0x30) = 0;
+    D_8850D6D0->window1->window.drawEnabled = 0;
 }
 
 extern void func_880002F4(u8 *, s16);
 void func_88500F08(void) {
-    *(s32 *)(*(u8 **)((u8 *)D_8850D6D0 + 4) + 0x30) = 1;
-    func_880002F4(D_8850D6D0 + 0x74, (s32)(13.0f * func_80001FF0() / 60.0f + ((func_80001FF0() * 13.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)) + (s32)(10.0f * func_80001FF0() / 60.0f + ((func_80001FF0() * 10.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)) + (s32)(5.0f * func_80001FF0() / 60.0f + ((func_80001FF0() * 5.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)));
+    D_8850D6D0->window1->window.drawEnabled = 1;
+    func_880002F4((u8 *)&D_8850D6D0->envelope74, (s32)(13.0f * func_80001FF0() / 60.0f + ((func_80001FF0() * 13.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)) + (s32)(10.0f * func_80001FF0() / 60.0f + ((func_80001FF0() * 10.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)) + (s32)(5.0f * func_80001FF0() / 60.0f + ((func_80001FF0() * 5.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)));
 }
 
 extern void func_8000612C(void);
@@ -108,21 +99,15 @@ void func_885010EC(void) {
     typedef struct {
         s32 words[0x320];
     } CopyRecord;
-    typedef struct {
-        u8 pad00[0x10];
-        u8 index;
-        u8 pad11[3];
-        u8 *records[1];
-    } MainState;
     u8 *state;
 
-    state = (D_8850D6D0[0xA] * 0xA960) + &D_8850D6D8;
+    state = (D_8850D6D0->side * 0xA960) + &D_8850D6D8;
     func_8000612C();
-    *(s32 *)(*(u8 **)(D_8850D6D0 + 4) + 0x2C) = 1;
-    *(s32 *)(D_8850D6D0 + 0x64) = 1;
+    D_8850D6D0->window1->window.updateEnabled = 1;
+    D_8850D6D0->unk_64 = 1;
     if (D_88804058 != 0) {
         state[1] = 1;
-        *(CopyRecord *)(state + 8) = *(CopyRecord *)((*(s8 *)(state + 0xC88) * 0xC80) + ((MainState *)D_8850D6D0)->records[((MainState *)D_8850D6D0)->index]);
+        *(CopyRecord *)(state + 8) = *(CopyRecord *)((*(s8 *)(state + 0xC88) * 0xC80) + D_8850D6D0->decoded[D_8850D6D0->bufferShown]);
         func_88500E80();
     } else {
         state[1] = 0;
@@ -135,10 +120,10 @@ extern s32 func_88802DCC(s32 arg0, u8* arg1, void (*arg2)(void), void (*arg3)(vo
 
 void func_885011EC(u8* arg0) {
     func_88802DCC(3, arg0, func_88500EF4, func_885010EC, func_88500F08, NULL, 0, 2);
-    ((unk_D_8850D6D0*)D_8850D6D0)->unk_04->unk_2C = 0;
-    ((unk_D_8850D6D0*)D_8850D6D0)->unk_04->unk_34 = 1;
-    ((unk_D_8850D6D0*)D_8850D6D0)->unk_08 = 2;
-    ((unk_D_8850D6D0*)D_8850D6D0)->unk_64 = 0;
+    D_8850D6D0->window1->window.updateEnabled = 0;
+    D_8850D6D0->window1->window.frameVisible = 1;
+    D_8850D6D0->window0Timer = 2;
+    D_8850D6D0->unk_64 = 0;
 }
 
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
@@ -161,7 +146,7 @@ void func_885011EC(u8* arg0) {
 void LabPC_OpenMessageDialog(s8 *title,s16 x,s16 y,s32 style,u8 red,u8 green,u8 blue,u8 delay,u8 kind,s32 *done,s32 *cancel,s32 *extra,void (*callback)(void)); /* extern */ // PORT: as defined in game/src/fragments/lab_widget_tree/fragment38_1D8990.c
 
 void func_88501274(s16 arg0) {
-    LabPC_OpenMessageDialog(func_8004C874(0x34, arg0), 0x141, 0x108, 4, 0xFF, 0xAA, 0x8C, 0, 2, M2C_FIELD(D_8850D6D0, s32 *, 4) + 0x2C, D_8850D6D0 + 0x88, &D_88000E4C, func_8000612C);
+    LabPC_OpenMessageDialog(func_8004C874(0x34, arg0), 0x141, 0x108, 4, 0xFF, 0xAA, 0x8C, 0, 2, &D_8850D6D0->window1->window.updateEnabled, &D_8850D6D0->dialogCancel, &D_88000E4C, func_8000612C);
 }
 s32 func_8850130C(u8 *arg0, s32 arg1, s32 arg2) {
     s32 result = 0;
@@ -240,7 +225,8 @@ extern u8 *func_88500CF0(u8);
 extern s32 func_8850130C(u8 *, s32, s32);
 extern void func_88501274(s16);
 extern void func_88500D60(s8);
-extern void func_88002640(u8 *, u8 **);
+void func_88002640(Fragment29Node *arg0); // PORT: as in fragment29.h (the N64 call also passed &D_80087200 in a1, unused)
+void func_880024FC(Fragment29Node *node, s8 *selection, u8 count, u16 period, u16 step, u16 alternate, s16 enabled, s8 repeat, s32 sound); // PORT: as in fragment29.h
 extern void func_880002F4(u8 *, s16);
 
 
@@ -268,49 +254,49 @@ void func_88501570(void) {
         u8 pad0C8A[6];
         Row rows[1];
     } State;
-    if ((D_8850D6D0[8] != 0) || (D_8850D6D0[9] != 0)) {
-        if (D_8850D6D0[8] != 0) {
-            D_8850D6D0[8] -= 1;
-            if (D_8850D6D0[8] == 0) {
-                *((s32 *) ((*((u8 **) (D_8850D6D0 + 4))) + 0x34)) = 0;
+    if ((D_8850D6D0->window0Timer != 0) || (D_8850D6D0->window1Timer != 0)) {
+        if (D_8850D6D0->window0Timer != 0) {
+            D_8850D6D0->window0Timer -= 1;
+            if (D_8850D6D0->window0Timer == 0) {
+                D_8850D6D0->window1->window.frameVisible = 0;
             }
         }
-        if (D_8850D6D0[9] != 0) {
-            D_8850D6D0[9] -= 1;
-            if (D_8850D6D0[9] == 0) {
-                *((s32 *) ((*((u8 **) (D_8850D6D0 + 0))) + 0x34)) = 0;
+        if (D_8850D6D0->window1Timer != 0) {
+            D_8850D6D0->window1Timer -= 1;
+            if (D_8850D6D0->window1Timer == 0) {
+                D_8850D6D0->window0->window.frameVisible = 0;
             }
         }
     } else {
-        old30 = *((s8 *) (D_8850D6D0 + 0x30));
-        old56 = *((s16 *) (D_8850D6D0 + 0x56));
-        state = (D_8850D6D0[0xA] * 0xA960) + (&D_8850D6D8);
+        old30 = D_8850D6D0->listSelected;
+        old56 = D_8850D6D0->listScroll.phase;
+        state = (D_8850D6D0->side * 0xA960) + (&D_8850D6D8);
         // FAKE: D_8850D6D0 tested against itself; no side effect, the dead branch only changes
         // register allocation (diff score 60 without it).
         if (D_8850D6D0 && D_8850D6D0) {
         }
         id = D_8850D679[(*((s8 *) state)) * 0x14];
         ready = (D_88804054 == 0) && (fragment29_main(id) == 0);
-        if ((*((s16 *) (D_8850D6D0 + 0x56))) == 0) {
+        if ((D_8850D6D0->listScroll.phase) == 0) {
             if ((*((u16 *) ((u8 *)D_80087200 + 8))) & 0x4000) {
                 func_800226C0(3, &D_80087200, &D_8850D6D0, state);
                 func_88500E80();
             } else if ((*((u16 *) ((u8 *)D_80087200 + 8))) & 0x8000) {
-                *((s8 *) (state + 0xC88)) = ((*((s16 *) (D_8850D6D0 + 0xE))) * 6) + (*((s16 *) (D_8850D6D0 + 0xC)));
+                *((s8 *) (state + 0xC88)) = ((D_8850D6D0->cursorY) * 6) + (D_8850D6D0->cursorX);
                 // FAKE: comma expression ((0, 0x31)) in place of the addend 0x31 (diff score 10
                 // without it).
-                *((s8 *) (state + 0xC89)) = *((s8 *) ((D_8850D6D0 + (*((s8 *) (D_8850D6D0 + 0x30)))) + ((0, 0x31))));
+                *((s8 *) (state + 0xC89)) = (s8)D_8850D6D0->list[D_8850D6D0->listSelected];
                 // FAKE: comma expression ((0, 0xC8C)) in place of the addend 0xC8C (diff score 10
                 // without it).
                 if ((*((s8 *) (state + 0xC88))) >= ((s32) (*((u8 *) ((state + ((*((s8 *) (state + 0xC89))) * 0xA74)) + ((0, 0xC8C))))))) {
                     func_800226C0(5, &D_80087200, &D_8850D6D0, state);
                 } else {
                     next = -1;
-                    if (func_8850130C(func_88500CF0(D_8850D6D0[0xA]), *((s8 *) (state + 0xC89)), id) != 0) {
+                    if (func_8850130C(func_88500CF0(D_8850D6D0->side), *((s8 *) (state + 0xC89)), id) != 0) {
                         next = 0x1D;
-                    } else if ((((D_8850D6D0[0xA] == 1) && (ready != 0)) && (D_8850E361 != 0)) && (func_80063754(func_88500CF0(1)[1]) != 0)) {
+                    } else if ((((D_8850D6D0->side == 1) && (ready != 0)) && (D_8850E361 != 0)) && (func_80063754(func_88500CF0(1)[1]) != 0)) {
                         next = 0x1B;
-                    } else if ((D_8850D6D0[0xA] == 1) && (func_88501380() != 0)) {
+                    } else if ((D_8850D6D0->side == 1) && (func_88501380() != 0)) {
                         next = 0x1C;
                     } else {
                         func_800226C0(0x90);
@@ -321,61 +307,61 @@ void func_88501570(void) {
                     }
                 }
             } else {
-                old[0] = *((s16 *) (D_8850D6D0 + 0xC));
-                old[1] = *((s16 *) (D_8850D6D0 + 0xE));
+                old[0] = D_8850D6D0->cursorX;
+                old[1] = D_8850D6D0->cursorY;
                 if ((*((u16 *) ((u8 *)D_80087200 + 0xC))) & 0x800) {
-                    *((s16 *) (D_8850D6D0 + 0xE)) -= 1;
-                    if ((*((s16 *) (D_8850D6D0 + 0xE))) < 0) {
-                        *((s16 *) (D_8850D6D0 + 0xE)) = 4;
+                    D_8850D6D0->cursorY -= 1;
+                    if ((D_8850D6D0->cursorY) < 0) {
+                        D_8850D6D0->cursorY = 4;
                     }
                 } else if ((*((u16 *) ((u8 *)D_80087200 + 0xC))) & 0x400) {
-                    *((s16 *) (D_8850D6D0 + 0xE)) += 1;
-                    if ((*((s16 *) (D_8850D6D0 + 0xE))) >= 5) {
-                        *((s16 *) (D_8850D6D0 + 0xE)) = 0;
+                    D_8850D6D0->cursorY += 1;
+                    if ((D_8850D6D0->cursorY) >= 5) {
+                        D_8850D6D0->cursorY = 0;
                     }
                 }
                 if ((*((u16 *) ((u8 *)D_80087200 + 0xC))) & 0x200) {
-                    *((s16 *) (D_8850D6D0 + 0xC)) -= 1;
-                    if ((*((s16 *) (D_8850D6D0 + 0xC))) < 0) {
-                        *((s16 *) (D_8850D6D0 + 0xC)) = 5;
+                    D_8850D6D0->cursorX -= 1;
+                    if ((D_8850D6D0->cursorX) < 0) {
+                        D_8850D6D0->cursorX = 5;
                     }
                 } else if ((*((u16 *) ((u8 *)D_80087200 + 0xC))) & 0x100) {
-                    *((s16 *) (D_8850D6D0 + 0xC)) += 1;
-                    if ((*((s16 *) (D_8850D6D0 + 0xC))) >= 6) {
-                        *((s16 *) (D_8850D6D0 + 0xC)) = 0;
+                    D_8850D6D0->cursorX += 1;
+                    if ((D_8850D6D0->cursorX) >= 6) {
+                        D_8850D6D0->cursorX = 0;
                     }
                 }
-                if ((old[0] != (*((s16 *) (D_8850D6D0 + 0xC)))) || (old[1] != (*((s16 *) (D_8850D6D0 + 0xE))))) {
+                if ((old[0] != (D_8850D6D0->cursorX)) || (old[1] != (D_8850D6D0->cursorY))) {
                     func_800226C0(1, &D_80087200, &D_8850D6D0, state);
                 }
             }
         }
-        if (((*((s16 *) (D_8850D6D0 + 0x56))) != 0) || (!((*((u16 *) ((u8 *)D_80087200 + 8))) & 0xC000))) {
-            if (((*((u8 *) (D_8850D6D0 + 0x2F))) == 0) || ((*((s32 *) (D_8850D6D0 + 0x84))) == 0)) {
+        if (((D_8850D6D0->listScroll.phase) != 0) || (!((*((u16 *) ((u8 *)D_80087200 + 8))) & 0xC000))) {
+            if (((D_8850D6D0->listCount) == 0) || ((D_8850D6D0->unk_84) == 0)) {
                 if ((*((u16 *) ((u8 *)D_80087200 + 8))) & 0x30) {
                     func_800226C0(5, &D_80087200);
                 }
             } else {
-                func_88002640(D_8850D6D0 + 0x40, &D_80087200);
-                if ((old56 == 0) && ((*((s16 *) (D_8850D6D0 + 0x56))) != 0)) {
-                    if ((*((s16 *) (D_8850D6D0 + 0x44))) != 0x10) {
+                func_88002640(&D_8850D6D0->listScroll);
+                if ((old56 == 0) && ((D_8850D6D0->listScroll.phase) != 0)) {
+                    if ((D_8850D6D0->listScroll.mode) != 0x10) {
                         // FAKE: D_8850E361 tested twice in one condition; dead branch (diff score 15
                         // without it).
                         if ((!D_8850E361) && (!D_8850E361)) {
                         }
-                        if ((*((s16 *) (D_8850D6D0 + 0x44))) == 0x20) {
+                        if ((D_8850D6D0->listScroll.mode) == 0x20) {
                             // FAKE: comma expression ((0, 0x31)) in place of the addend 0x31 (diff
                             // score 10 without it).
-                            func_88500D60(*((s8 *) ((D_8850D6D0 + (*((s8 *) (D_8850D6D0 + 0x30)))) + ((0, 0x31)))));
+                            func_88500D60((s8)D_8850D6D0->list[D_8850D6D0->listSelected]);
                         }
                     } else {
                         func_88500D60(func_88500E4C());
                     }
-                } else if ((old56 != 0) && ((*((s16 *) (D_8850D6D0 + 0x56))) == 0)) {
-                    func_880002F4(D_8850D6D0 + 0x74, 0);
+                } else if ((old56 != 0) && ((D_8850D6D0->listScroll.phase) == 0)) {
+                    func_880002F4((u8 *)&D_8850D6D0->envelope74, 0);
                 }
-                if (old30 != (*((s8 *) (D_8850D6D0 + 0x30)))) {
-                    D_8850D6D0[0x10] ^= 1;
+                if (old30 != (D_8850D6D0->listSelected)) {
+                    D_8850D6D0->bufferShown ^= 1;
                 }
             }
         }
@@ -412,11 +398,6 @@ extern void func_880009A8(s32, s16, s16, s16, s16, s16, s16);
 
 /* Accessors for the state block at D_8850D6D0. */
 #define ST D_8850D6D0
-#define STB(o) (ST[o])
-#define STH(o) (*(s16 *)(ST + (o)))
-#define STHU(o) (*(u16 *)(ST + (o)))
-#define STW(o) (*(s32 *)(ST + (o)))
-#define STP(o) (*(s16 **)(ST + (o)))
 /* Row selected on the current side (byte 0x30 picks sel[0] or sel[1]). */
 #define CUR_SEL (((Fragment34SelView *)ST)->sel[((Fragment34SelView *)ST)->cur])
 /* Mixes a and b by env / 255 (env = 255 gives a). */
@@ -449,11 +430,11 @@ void func_88501AE8(void) {
     u8 env;
     Fragment34BoxGroup *base;
 
-    env = Envelope_Advance(ST + 0x74);
-    base = (Fragment34BoxGroup *)(ST[0xA] * 0xA960 + &D_8850D6D8);
+    env = Envelope_Advance(&D_8850D6D0->envelope74);
+    base = (Fragment34BoxGroup *)(D_8850D6D0->side * 0xA960 + &D_8850D6D8);
     sel[0] = CUR_SEL;
     rowp[0] = &base->rows[sel[0]].count;
-    if (STH(0x56) == 0) {
+    if (D_8850D6D0->listScroll.phase == 0) {
         nrows = 1;
     } else {
         sel[1] = func_88500E4C();
@@ -461,7 +442,7 @@ void func_88501AE8(void) {
         nrows = 2;
     }
 
-    if (STB(8) != 0) {
+    if (D_8850D6D0->window0Timer != 0) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         func_88002C2C(0xE6, 0xFF, 0xF0);
         func_8004D1FC(D_8800ECC4);
@@ -470,9 +451,9 @@ void func_88501AE8(void) {
                              0, 0);
     }
 
-    if (STB(9) != 0) {
+    if (D_8850D6D0->window1Timer != 0) {
         gSPDisplayList(D_800D0510++, D_80094E00);
-        func_88000808(D_8850D679[base->id * 20], (s16)(STB(0xA) * 273 + 62), 42, 0, 0x200000);
+        func_88000808(D_8850D679[base->id * 20], (s16)(D_8850D6D0->side * 273 + 62), 42, 0, 0x200000);
         gSPDisplayList(D_800D0510++, D_80094F50);
     }
     gSPDisplayList(D_800D0510++, D_80094DE0);
@@ -486,14 +467,14 @@ void func_88501AE8(void) {
         FILL(0x09A909A9);
         found = 0;
         for (j = 0, y = 115; j < 5; j++, y += 66) {
-            x = xoff - STH(0x56) + 59;
+            x = xoff - D_8850D6D0->listScroll.phase + 59;
             for (i = 0; i < 6; i++, x += 87) {
                 if (found == 0) {
                     if ((sel[col] == 0 && GbSave_GetRecordCapacity(32) == k) || (sel[col] != 0 && k == ((Fragment34RecordView *)ST)->curRecord)) {
                         gDPPipeSync(D_800D0510++);
                         gDPSetFillColor(D_800D0510++, 0x39CF39CF);
                         found = 1;
-                    } else if (STW(0x80) != 0) {
+                    } else if (D_8850D6D0->unk_80 != 0) {
                         gDPPipeSync(D_800D0510++);
                         if (k >= rowp[col][0]) {
                             gDPSetFillColor(D_800D0510++, 0x09A909A9);
@@ -516,12 +497,12 @@ void func_88501AE8(void) {
     gDPPipeSync(D_800D0510++);
     gDPSetFillColor(D_800D0510++, 0x7D3F7D3F);
     for (; col != nrows; col++, xoff += 527) {
-        x = 145 - STH(0x56) + xoff;
+        x = 145 - D_8850D6D0->listScroll.phase + xoff;
         for (i = 0; i < 5; i++, x += 87) {
             func_88001144(x, 115, 1, 329, 0x300000);
         }
         y = 180;
-        x = xoff - STH(0x56) + 59;
+        x = xoff - D_8850D6D0->listScroll.phase + 59;
         for (j = 0; j < 4; j++, y += 66) {
             func_88001144(x, y, 521, 1, 0x300000);
         }
@@ -532,16 +513,16 @@ void func_88501AE8(void) {
     Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
     gDPPipeSync(D_800D0510++);
     gDPSetFillColor(D_800D0510++, 0x7D3F7D3F);
-    for (i = 0, x = STH(0x94); i < STB(0x2D); i++, x += 24) {
+    for (i = 0, x = D_8850D6D0->layout[4]; i < D_8850D6D0->unk_2D; i++, x += 24) {
         gDPFillRectangle(D_800D0510++, x, 85, x, 104);
     }
     i = 0;
     gDPPipeSync(D_800D0510++);
     gDPSetFillColor(D_800D0510++, 0x09A909A9);
-    gDPFillRectangle(D_800D0510++, STH(0x98), 85, STH(0x9A) + STH(0x98) - 1, 104);
+    gDPFillRectangle(D_800D0510++, D_8850D6D0->layout[6], 85, D_8850D6D0->layout[7] + D_8850D6D0->layout[6] - 1, 104);
     gSPDisplayList(D_800D0510++, D_80094D90);
 
-    if (STH(0x56) == 0 && (s8)STB(0x30) == 0) {
+    if (D_8850D6D0->listScroll.phase == 0 && (s8)D_8850D6D0->listSelected == 0) {
         color.r = RND8(LERP(255, 0));
         color.g = RND8(LERP(255, 140));
         color.b = RND8(LERP(0, 100));
@@ -549,13 +530,13 @@ void func_88501AE8(void) {
         Color_SetRGB(&color, 0, 0x8C, 0x64);
     }
     gDPSetPrimColor(D_800D0510++, 0, 0, color.r, color.g, color.b, 255);
-    gDPFillRectangle(D_800D0510++, 95, 85, STH(0x92) + 95, 105);
+    gDPFillRectangle(D_800D0510++, 95, 85, D_8850D6D0->layout[3] + 95, 105);
 
-    x = STH(0x96);
-    for (i = 0; i < STB(0x2D); i++, x += 24) {
-        if (i >= STB(0x2E) || base->rows[i + 1].count == 0) {
+    x = D_8850D6D0->layout[5];
+    for (i = 0; i < D_8850D6D0->unk_2D; i++, x += 24) {
+        if (i >= D_8850D6D0->rowCount || base->rows[i + 1].count == 0) {
             Color_SetRGB(&color, 0x46, 0x46, 0x46);
-        } else if (STH(0x56) == 0 && i + 1 == CUR_SEL) {
+        } else if (D_8850D6D0->listScroll.phase == 0 && i + 1 == CUR_SEL) {
             color.r = RND8(LERP(255, 0));
             color.g = RND8(LERP(255, 70));
             color.b = RND8(LERP(0, 130));
@@ -568,22 +549,22 @@ void func_88501AE8(void) {
     i = 0;
 
     gSPDisplayList(D_800D0510++, D_80094E38);
-    func_8004D1FC((s32)STP(0x28));
-    GfxRect_DrawTextured(STH(0xA0), 87, STP(0x28)[0], STP(0x28)[1], -16, -16, 1024, 1024, 0);
+    func_8004D1FC((u8 *)D_8850D6D0->texture28);
+    GfxRect_DrawTextured(D_8850D6D0->layout[10], 87, D_8850D6D0->texture28[0], D_8850D6D0->texture28[1], -16, -16, 1024, 1024, 0);
     func_88002BA0(0xFF, 0xFF, 0xFF);
     func_8004D27C(D_8800ECC8, 0x180, 2);
-    if (STB(8) != 0) {
-        func_88002EC0(STH(0x8E), 82, STHU(0x90), 26, 3);
-        func_88002EC0(92, 82, STHU(0x8C), 26, 3);
+    if (D_8850D6D0->window0Timer != 0) {
+        func_88002EC0(D_8850D6D0->layout[1], 82, D_8850D6D0->layout[2], 26, 3);
+        func_88002EC0(92, 82, D_8850D6D0->layout[0], 26, 3);
         func_8004D19C(64, 83, D_8800ECCC, 0, 0);
-        func_8004D19C(STH(0x9C), 83, D_8800ECD0, 0, 0);
+        func_8004D19C(D_8850D6D0->layout[8], 83, D_8800ECD0, 0, 0);
     }
     func_8004D334(239, 0);
     func_8004D40C(1);
-    func_8004D27C(STW(0x20), 0x100, 1);
+    func_8004D27C(D_8850D6D0->texture20, 0x100, 1);
 
-    x = STH(0x9E) + 4;
-    for (i = 0; i < STB(0x2E); i++, x += 24) {
+    x = D_8850D6D0->layout[9] + 4;
+    for (i = 0; i < D_8850D6D0->rowCount; i++, x += 24) {
         gDPPipeSync(D_800D0510++);
         if (base->rows[i + 1].count == 0) {
             gDPSetEnvColor(D_800D0510++, 0xA0, 0xA0, 0xA0, 0xFF);
@@ -596,28 +577,28 @@ void func_88501AE8(void) {
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 0xE6, 0xFF, 0xF0, 0xFF);
     for (; col != nrows; col++, xoff += 527) {
-        func_88002EC0(56 - STH(0x56) + xoff, 112, 527, 335, 3);
+        func_88002EC0(56 - D_8850D6D0->listScroll.phase + xoff, 112, 527, 335, 3);
     }
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, 0xFF);
-    func_8004D27C((s32)STP(0x24), 0x180, 2);
+    func_8004D27C((u8 *)D_8850D6D0->texture24, 0x180, 2);
 
     for (col = 0, xoff = 0; col != nrows; col++, xoff += 527) {
         k = 0;
         y = 145;
         e = rowp[col] + 4;
         for (j = 0; j < 5; j++, y += 66) {
-            x = xoff - STH(0x56) + 73;
+            x = xoff - D_8850D6D0->listScroll.phase + 73;
             for (i = 0; i < 6; i++, x += 87) {
                 if (k == rowp[col][0]) {
                     j = 5;
                     break;
                 }
                 if ((e[0x1E] & 1) == 0) {
-                    func_80044424(x - 9, y, STP(0x20)[0], STP(0x20)[1], 0, 0, 1024, 1024, 0, 1);
+                    func_80044424(x - 9, y, D_8850D6D0->texture20[0], D_8850D6D0->texture20[1], 0, 0, 1024, 1024, 0, 1);
                     if (e[0] == 0xFC) {
                         for (v = 0; v < 2; v++) {
-                            func_80044424(x + v * 9, y, STP(0x24)[0], STP(0x24)[1], 0, 0, 1024, 1024, 0, 2);
+                            func_80044424(x + v * 9, y, D_8850D6D0->texture24[0], D_8850D6D0->texture24[1], 0, 0, 1024, 1024, 0, 2);
                         }
                     } else {
                         func_8004D5B8(x, y, 0, "%d", e[0x1D]);
@@ -632,11 +613,11 @@ void func_88501AE8(void) {
     xoff = 0;
 
     for (; col != nrows; col++, xoff += 527) {
-        d = ((u8 **)(ST + 0x14))[STB(0x10) ^ col];
+        d = D_8850D6D0->decoded[D_8850D6D0->bufferShown ^ col];
         k = 0;
         y = 119;
         for (j = 0; j < 5; j++, y += 66) {
-            x = 100 - STH(0x56) + xoff;
+            x = 100 - D_8850D6D0->listScroll.phase + xoff;
             for (i = 0; i < 6; i++, x += 87) {
                 if (k == rowp[col][0]) {
                     j = 5;
@@ -651,20 +632,20 @@ void func_88501AE8(void) {
 
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 0xFF, 0xAA, 0x00, 0xFF);
-    func_8004D1FC(STW(0x1C));
+    func_8004D1FC(D_8850D6D0->texture1C);
     for (col = 0, xoff = 0; col != nrows; col++, xoff += 527) {
         k = 0;
         y = 125;
         e = rowp[col] + 4;
         for (j = 0; j < 5; j++, y += 66) {
-            x = 82 - STH(0x56) + xoff;
+            x = 82 - D_8850D6D0->listScroll.phase + xoff;
             for (i = 0; i < 6; i++, x += 87) {
                 if (k == rowp[col][0]) {
                     j = 5;
                     break;
                 }
                 if ((e[0x1E] & 1) == 0 && e[1] != 0) {
-                    GfxRect_DrawTextured(x, y, STP(0x1C)[0], STP(0x1C)[1], 0, 0, 1024, 1024, 0);
+                    GfxRect_DrawTextured(x, y, D_8850D6D0->texture1C[0], D_8850D6D0->texture1C[1], 0, 0, 1024, 1024, 0);
                 }
                 k++;
                 e += 0x58;
@@ -674,14 +655,14 @@ void func_88501AE8(void) {
 
     gSPDisplayList(D_800D0510++, D_80094F50);
     func_800498C4();
-    STW(0x60) = 0;
-    if (STW(0x64) == 0) {
-        func_880002F4(ST + 0x68, (s16)(FRAMES_AT_60HZ(5) +
+    D_8850D6D0->unk_60 = 0;
+    if (D_8850D6D0->unk_64 == 0) {
+        func_880002F4((u8 *)&D_8850D6D0->envelope68, (s16)(FRAMES_AT_60HZ(5) +
                                       // FAKE: the comma only changes the stack slot of the rounding term
                                       (s32)((f32)8 * func_80001FF0() / 60.0f + (((0, (f32)8) * func_80001FF0() / 60.0f > 0.0f) ? 0.5f : -0.5f)) +
                                       FRAMES_AT_60HZ(30)));
     }
-    func_88000308(&color, (s16)Envelope_Advance(ST + 0x68));
+    func_88000308(&color, (s16)Envelope_Advance(&D_8850D6D0->envelope68));
     gDPSetPrimColor(D_800D0510++, 0, 0, color.r, color.g, color.b, 255);
     func_800496A4(4, 1);
 
@@ -690,7 +671,7 @@ void func_88501AE8(void) {
         y = 160;
         e = rowp[col] + 4;
         for (j = 0; j < 5; j++, y += 66) {
-            x = 64 - STH(0x56) + xoff;
+            x = 64 - D_8850D6D0->listScroll.phase + xoff;
             for (i = 0; i < 6; i++, x += 87) {
                 if (k == rowp[col][0]) {
                     j = 5;
@@ -698,10 +679,10 @@ void func_88501AE8(void) {
                 }
                 if (x >= -100 && x < 640) {
                     if (func_880007B0(e) == 0) {
-                        func_88000488(ST + 0x60, 1);
+                        func_88000488((u8 *)&D_8850D6D0->unk_60, 1);
                     }
                     func_80048E30(D_8800687C, x, y, e + 0x34, 1);
-                    func_88000488(ST + 0x60, 0);
+                    func_88000488((u8 *)&D_8850D6D0->unk_60, 0);
                     if ((e[0x1E] & 1) == 0 && e[0] != 0xFC) {
                         v = func_80064474(e[0], *(u16 *)(e + 0x16));
                         if (v != 0) {
@@ -717,18 +698,18 @@ void func_88501AE8(void) {
     }
 
     Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
-    if (STH(0x56) == 0) {
-        func_800495F8(STH(0xA2), 87, 1, (char *)base->rows[CUR_SEL].name);
+    if (D_8850D6D0->listScroll.phase == 0) {
+        func_800495F8(D_8850D6D0->layout[11], 87, 1, (char *)base->rows[CUR_SEL].name);
     }
-    if (STB(9) != 0) {
-        func_800495F8(STB(0xA) * 273 + 190, 47, 0, "%s %05d", (s32)func_8004C874(13, 9),
+    if (D_8850D6D0->window1Timer != 0) {
+        func_800495F8(D_8850D6D0->side * 273 + 190, 47, 0, "%s %05d", (char *)func_8004C874(13, 9), // PORT: was (s32), truncating the string
                       *(u16 *)(D_8850D67C + base->id * 20));
         func_800496A4(8, 1);
-        func_80048E30(D_8800687C, STB(0xA) * 273 + 88, 43, &D_8850D678[base->id * 20 + 6], 1);
+        func_80048E30(D_8800687C, D_8850D6D0->side * 273 + 88, 43, &D_8850D678[base->id * 20 + 6], 1);
     }
     func_800499EC();
-    if (STH(0x56) == 0) {
-        func_880009A8(*(s32 *)(*(u8 **)(ST + 4) + 0x2C), STH(0xC) * 87 + 59, STH(0xE) * 66 + 115, 86, 65, 0, 0);
+    if (D_8850D6D0->listScroll.phase == 0) {
+        func_880009A8(D_8850D6D0->window1->window.updateEnabled, D_8850D6D0->cursorX * 87 + 59, D_8850D6D0->cursorY * 66 + 115, 86, 65, 0, 0);
     }
 }
 
@@ -739,22 +720,22 @@ extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // P
 
 // Picks the value passed to func_88501274: 26 after clearing the word at
 // D_8850D6D0 + 0x84, or 25 after passing a value mapped from the byte
-// D_8850D679[func_88504E94(1 - D_8850D6D0[0xA]) * 20] to func_8004C990 and
+// D_8850D679[func_88504E94(1 - D_8850D6D0->side) * 20] to func_8004C990 and
 // func_80047738; otherwise calls func_8000612C. Always clears D_880068B8.
 void func_88503644(void) {
     s16 next = -1;
-    u8 id = D_8850D679[func_88504E94(D_8850D6D0[0xA]) * 20];
+    u8 id = D_8850D679[func_88504E94(D_8850D6D0->side) * 20];
     s32 ready = (D_88804054 == 0);
     s32 param;
 
     if (ready) {
         ready = (fragment29_main(id) == 0);
     }
-    if (D_8850D6D0[0xA] == 1 && ready && func_80063754(func_88500CF0(0)[1])) {
-        *(s32 *)(D_8850D6D0 + 0x84) = 0;
+    if (D_8850D6D0->side == 1 && ready && func_80063754(func_88500CF0(0)[1])) {
+        D_8850D6D0->unk_84 = 0;
         next = 26;
     } else if (D_88804054 != 0 && fragment29_main(id) == 0) {
-        switch (D_8850D679[func_88504E94(1 - D_8850D6D0[0xA]) * 20]) {
+        switch (D_8850D679[func_88504E94(1 - D_8850D6D0->side) * 20]) {
             case 1:
                 param = 5;
                 break;
@@ -809,17 +790,15 @@ extern s32 GbSave_GetRecordCapacity(s32);
 extern s32 func_8004C8C0(s32);
 extern void func_8005EE88(s32, s32, u8 *);
 extern s8 *HAL_Strcpy(s8 *arg0, s8 *arg1);// PORT: as defined in game/src/C180.c
-extern void func_880024FC(u8 *, u8 *, u8, s32, s32, s32, s32, s32, s32);
 extern u8 *func_88000578(u8 *, u8);
 extern void func_88000288(u8 *, s16, s32, s32, s32, s32, s32, s32);
 
-#define STATE_S16(offset) (*(s16 *)(D_8850D6D0 + (offset)))
 
 /* Allocates the 0xA4-byte state at D_8850D6D0 for slot arg0. Reads the arg1 deck records (group 0
-   and D_8850D6D0[0x2E] more) into the slot's 0xA960-byte block at D_8850D6D8, then creates the two
+   and D_8850D6D0->rowCount more) into the slot's 0xA960-byte block at D_8850D6D8, then creates the two
    0x4C-byte D_8800ED50 nodes stored at D_8850D6D0[0] and [4]. */
 void func_88503830(u8 arg0, s8 arg1) {
-    s32 poolState;
+    void *poolState; // PORT: was s32
     u8 *group;
     s32 i;
     u8 *record;
@@ -830,71 +809,71 @@ void func_88503830(u8 arg0, s8 arg1) {
 
     main_pool_push_state(0x50495550);
     func_88800020();
-    D_8850D6D0 = Util_Malloc(0xA4);
-    D_8850D6D0[0xA] = arg0;
-    D_8850D6D0[0x2C] = GbSave_GetRecordCapacity(33);
+    D_8850D6D0 = Util_Malloc(sizeof(*D_8850D6D0)); // PORT: was 0xA4
+    D_8850D6D0->side = arg0;
+    D_8850D6D0->capacity = GbSave_GetRecordCapacity(33);
     poolState = MainPool_AllocState(main_pool_get_available(), 0);
-    *(void **)(D_8850D6D0 + 0x14) = MainPool_AllocAligned(poolState, D_8850D6D0[0x2C] * 3200, 8);
-    *(void **)(D_8850D6D0 + 0x18) = MainPool_AllocAligned(poolState, D_8850D6D0[0x2C] * 3200, 8);
+    D_8850D6D0->decoded[0] = MainPool_AllocAligned(poolState, D_8850D6D0->capacity * 3200, 8);
+    D_8850D6D0->decoded[1] = MainPool_AllocAligned(poolState, D_8850D6D0->capacity * 3200, 8);
     MainPool_FinalizeAllocation(poolState);
     func_8004C8C0(154);
-    *(void **)(D_8850D6D0 + 0x1C) = (void *)func_8004C990(154, 0);
+    D_8850D6D0->texture1C = (void *)func_8004C990(154, 0);
     func_8004C8C0(241);
-    *(void **)(D_8850D6D0 + 0x20) = (void *)func_8004C990(241, 0);
+    D_8850D6D0->texture20 = (void *)func_8004C990(241, 0);
     func_8004C8C0(243);
-    *(void **)(D_8850D6D0 + 0x24) = (void *)func_8004C990(243, 0);
+    D_8850D6D0->texture24 = (void *)func_8004C990(243, 0);
     func_8004C8C0(252);
-    *(void **)(D_8850D6D0 + 0x28) = (void *)func_8004C990(252, 0);
+    D_8850D6D0->texture28 = (void *)func_8004C990(252, 0);
     if (func_8003514C() == 0) {
-        D_8850D6D0[0x2D] = 9;
-        STATE_S16(0x8C) = 269;
-        STATE_S16(0x8E) = 442;
-        STATE_S16(0x90) = 135;
-        STATE_S16(0x92) = 47;
-        STATE_S16(0x94) = 142;
-        STATE_S16(0x96) = 143;
-        STATE_S16(0x98) = 445;
-        STATE_S16(0x9A) = 129;
-        STATE_S16(0x9C) = 365;
-        STATE_S16(0x9E) = 150;
-        STATE_S16(0xA0) = 99;
-        STATE_S16(0xA2) = 509;
+        D_8850D6D0->unk_2D = 9;
+        D_8850D6D0->layout[0] = 269;
+        D_8850D6D0->layout[1] = 442;
+        D_8850D6D0->layout[2] = 135;
+        D_8850D6D0->layout[3] = 47;
+        D_8850D6D0->layout[4] = 142;
+        D_8850D6D0->layout[5] = 143;
+        D_8850D6D0->layout[6] = 445;
+        D_8850D6D0->layout[7] = 129;
+        D_8850D6D0->layout[8] = 365;
+        D_8850D6D0->layout[9] = 150;
+        D_8850D6D0->layout[10] = 99;
+        D_8850D6D0->layout[11] = 509;
         switch (D_8850D678[arg1 * 20 + 1]) {
             case 1:
             case 2:
             case 3:
             case 4:
-                D_8850D6D0[0x2E] = 8;
+                D_8850D6D0->rowCount = 8;
                 break;
             default:
-                D_8850D6D0[0x2E] = 9;
+                D_8850D6D0->rowCount = 9;
                 break;
         }
     } else {
-        D_8850D6D0[0x2D] = 14;
-        STATE_S16(0x8C) = 365;
-        STATE_S16(0x8E) = 491;
-        STATE_S16(0x90) = 86;
-        STATE_S16(0x92) = 23;
-        STATE_S16(0x94) = 118;
-        STATE_S16(0x96) = 119;
-        STATE_S16(0x98) = 494;
-        STATE_S16(0x9A) = 80;
-        STATE_S16(0x9C) = 461;
-        STATE_S16(0x9E) = 126;
-        STATE_S16(0xA0) = 87;
-        STATE_S16(0xA2) = 534;
-        D_8850D6D0[0x2E] = 14;
+        D_8850D6D0->unk_2D = 14;
+        D_8850D6D0->layout[0] = 365;
+        D_8850D6D0->layout[1] = 491;
+        D_8850D6D0->layout[2] = 86;
+        D_8850D6D0->layout[3] = 23;
+        D_8850D6D0->layout[4] = 118;
+        D_8850D6D0->layout[5] = 119;
+        D_8850D6D0->layout[6] = 494;
+        D_8850D6D0->layout[7] = 80;
+        D_8850D6D0->layout[8] = 461;
+        D_8850D6D0->layout[9] = 126;
+        D_8850D6D0->layout[10] = 87;
+        D_8850D6D0->layout[11] = 534;
+        D_8850D6D0->rowCount = 14;
     }
     group = &D_8850D6D8 + arg0 * 0xA960;
     group[0] = arg1;
     group[1] = 0;
     group[0xC88] = 0;
     group[0xC89] = 0;
-    D_8850D6D0[0x31] = 0;
-    D_8850D6D0[0x2F] = 0;
+    D_8850D6D0->list[0] = 0;
+    D_8850D6D0->listCount = 0;
     group += 0xC8C;
-    for (i = 0; i < D_8850D6D0[0x2E] + 1; i++) {
+    for (i = 0; i < D_8850D6D0->rowCount + 1; i++) {
         if (i == 0) {
             record = func_8006218C(32, arg1, 0, 0);
             capacity = GbSave_GetRecordCapacity(32);
@@ -904,8 +883,8 @@ void func_88503830(u8 arg0, s8 arg1) {
         if (record != NULL) {
             group[0] = Deck_ReadEntries(group + 4, capacity, record);
             if (i != 0 && group[0] != 0) {
-                D_8850D6D0[0x2F]++;
-                D_8850D6D0[D_8850D6D0[0x2F] + 0x31] = i;
+                D_8850D6D0->listCount++;
+                D_8850D6D0->list[D_8850D6D0->listCount] = i;
                 func_8005EE88(arg1, i - 1, group + 0xA54);
             }
             func_80062304(record);
@@ -916,40 +895,40 @@ void func_88503830(u8 arg0, s8 arg1) {
         }
         group += 0xA74;
     }
-    D_8850D6D0[0x30] = 0;
-    func_880024FC(D_8850D6D0 + 0x40, D_8850D6D0 + 0x30, (u8)(D_8850D6D0[0x2F] + 1), 527,
+    D_8850D6D0->listSelected = 0;
+    func_880024FC(&D_8850D6D0->listScroll, &D_8850D6D0->listSelected, (u8)(D_8850D6D0->listCount + 1), 527,
                   (s32)(1980.0f / func_80001FF0() + ((1980.0f / func_80001FF0() > 0.0f) ? 0.5f : -0.5f)), 0, 48,
                   0, 10);
-    D_8850D6D0[0x10] = 0;
-    D_8850D6D0[0x11] = 0;
+    D_8850D6D0->bufferShown = 0;
+    D_8850D6D0->bufferNext = 0;
     func_88500D60(0);
     func_88000578(color, D_8850D678[arg1 * 20 + 1]);
     // FAKE: the u32 conversion keeps arg0 from being shared with the group address computation.
     node = func_88004804(0, 3, (s16)((u32)arg0 * 273 + 51), 32, 0, 1, color[0], color[1], color[2],
                          (u8 *)&D_88000E4C, (u8 *)&D_88000E4C, (u8 *)&D_88000E4C, (u8 *)&D_88000E4C, 0, 0);
-    *(u8 **)D_8850D6D0 = &D_8800ED50[node];
-    *(s16 *)(*(u8 **)D_8850D6D0 + 0x10) = 267;
-    *(s16 *)(*(u8 **)D_8850D6D0 + 0x12) = 45;
+    D_8850D6D0->window0 = &D_8800ED50[node];
+    D_8850D6D0->window0->window.targetWidth = 267;
+    D_8850D6D0->window0->window.targetHeight = 45;
     node = func_88004804(0, 3, 51, 73, 0, 2, 230, 0xFF, 240, (u8 *)func_88501570, (u8 *)func_88501AE8,
                          (u8 *)func_88503644, (u8 *)func_885037EC, 0, 1);
-    *(u8 **)(D_8850D6D0 + 4) = &D_8800ED50[node];
-    *(s16 *)(*(u8 **)(D_8850D6D0 + 4) + 0x10) = 540;
-    *(s16 *)(*(u8 **)(D_8850D6D0 + 4) + 0x12) = 382;
-    D_8850D6D0[8] = 2;
-    D_8850D6D0[9] = 2;
-    STATE_S16(0xE) = 0;
-    STATE_S16(0xC) = STATE_S16(0xE);
-    *(s32 *)(D_8850D6D0 + 0x64) = 1;
-    func_88000288(D_8850D6D0 + 0x68, FRAMES_AT_60HZ(5) + FRAMES_AT_60HZ(8) + FRAMES_AT_60HZ(30), 0xFF, 0,
+    D_8850D6D0->window1 = &D_8800ED50[node];
+    D_8850D6D0->window1->window.targetWidth = 540;
+    D_8850D6D0->window1->window.targetHeight = 382;
+    D_8850D6D0->window0Timer = 2;
+    D_8850D6D0->window1Timer = 2;
+    D_8850D6D0->cursorY = 0;
+    D_8850D6D0->cursorX = D_8850D6D0->cursorY;
+    D_8850D6D0->unk_64 = 1;
+    func_88000288((u8 *)&D_8850D6D0->envelope68, FRAMES_AT_60HZ(5) + FRAMES_AT_60HZ(8) + FRAMES_AT_60HZ(30), 0xFF, 0,
                   FRAMES_AT_60HZ(5), FRAMES_AT_60HZ(8), FRAMES_AT_60HZ(30), FRAMES_AT_60HZ(8));
-    func_88000288(D_8850D6D0 + 0x74, 0, 0xFF, 0, FRAMES_AT_60HZ(13), FRAMES_AT_60HZ(10), FRAMES_AT_60HZ(5),
+    func_88000288((u8 *)&D_8850D6D0->envelope74, 0, 0xFF, 0, FRAMES_AT_60HZ(13), FRAMES_AT_60HZ(10), FRAMES_AT_60HZ(5),
                   FRAMES_AT_60HZ(7));
     i = D_88804054 != 0;
     if (i) {
         i = fragment29_main(D_8850D678[arg1 * 20 + 1]) == 0;
     }
-    *(s32 *)(D_8850D6D0 + 0x80) = i;
-    *(s32 *)(D_8850D6D0 + 0x84) = 1;
+    D_8850D6D0->unk_80 = i;
+    D_8850D6D0->unk_84 = 1;
     D_880068B4 = 0;
 }
 
