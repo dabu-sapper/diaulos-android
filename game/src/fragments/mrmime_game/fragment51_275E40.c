@@ -1,6 +1,17 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment51.h"
+#include "27590.h"
+#include "3280.h"
+#include "4420.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "65820.h"
+#include "78D0.h"
+#include "7A50.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_86305B44(void);
@@ -533,7 +544,6 @@ void Fragment51_UpdateResultAnimations(void *arg0) {
 extern void *D_87F119DC;
 extern void *D_863075D8;
 extern ControllerState D_800CE060[];
-extern void func_80027A28(u16, u8);
 extern s32 ModelAnim_SetAnimation(void *, s32);
 
 
@@ -832,8 +842,12 @@ void func_86301E54(void) {
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void *process_geo_layout(void *, void *);
-extern void *func_8004DDF4(s32);
+// PORT: func_8004DDF4 is declared in 4CC20.h
+#include "3A00.h"
+#include "40600.h"
+#include "39C70.h"
+// PORT: main_pool_get_available is declared in main_pool.h
+// PORT: func_8004DDF4 is declared in 4CC20.h
 extern u8 *func_8004DF38(s32, s32, s32);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 extern void *func_8004DFEC(s32, s32, Fragment51InitTint);
@@ -1006,10 +1020,8 @@ void func_86302634(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 /* mkdraft:func_8630271C begin */
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *arg0);
-extern s32 func_80001FF0(void);
 extern void func_87F061F0(void);
 extern void func_87F06240(s32, s32, f32, f32, s32);
 extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
@@ -1141,10 +1153,8 @@ void func_8630271C(void) {
 /* mkdraft:func_8630271C end */
 
 extern void BgStage_DrawFrame(void);
-extern void GfxImage_FillCurrent(void *, u16);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
-extern void GeoRender_AdvanceFrameCounter(void);
-extern void Geo_RenderRootNode(void *);
+// PORT: Geo_RenderRootNode is declared in 39C70.h
 extern void func_87F0A5BC(void *);
 extern void func_87F07FE8(void *);
 extern void func_87F022F0(void);
@@ -1190,7 +1200,6 @@ extern void StageFade_StartFromTransparent(s32);
 extern void func_800225C4(s32);
 extern void Audio_PlayDefaultSound(s32);
 extern void func_86300020(s32);
-extern void func_800226C0(s32);
 void func_86303110(void) {
     s32 temp_v0;
 
@@ -1212,7 +1221,6 @@ void func_86303110(void) {
 }
 
 extern void func_86306D3C(void);
-extern s32 func_80001FF0(void);
 extern void * D_863075D8;
 void Fragment51_UpdateSpawnCount(void) {
     if (((Fragment51SpawnContext *)D_863075D8)->remaining_frames > 0) {
@@ -1230,7 +1238,6 @@ void Fragment51_UpdateSpawnCount(void) {
     }
 }
 
-extern s32 func_80001FF0(void);
 extern void Audio_PlayDefaultSound(s32);
 extern Fragment51PlayerRecord D_863072F8[4];
 extern void * D_863075D8;
@@ -1424,7 +1431,6 @@ void Fragment51_UpdateState(void) {
 extern void *D_863075D8;
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
 void func_86303974(void) {
     func_800086A4(2);
     StageFade_StartFromOpaque(0xA);
@@ -1441,16 +1447,11 @@ extern u8 D_447D00[];
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_80027EE0(u16);
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern void Gfx_FreeDisplayListBuffers(void);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
-extern s32 func_8004C8C0(u16);
 extern void func_87F09EBC(void *, void *);
 extern void func_87F06EAC(s32, void *, void *);
 extern void func_87F061D0(void);
-extern u8 *func_80047588(s32, s32);
-extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 // PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
 extern void func_80047610(void);

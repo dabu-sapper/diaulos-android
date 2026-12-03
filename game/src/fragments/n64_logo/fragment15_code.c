@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment15.h"
+#include "65820.h"
+#include "7A50.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 StageFade_StartFromOpaque(s32);
@@ -13,7 +15,6 @@ void func_83F00020(void) {
 }
 
 extern Gfx *D_800D0510;
-extern void GfxImage_FillCurrent(void *, u16);
 extern void BgStage_DrawFrame(void);
 extern void func_80008648(void);
 // PORT: func_8004C990 is declared in port_types.h
@@ -52,7 +53,6 @@ s32 func_83F0012C(void) {
 
 extern u8 StageContext_GetFadeMode(void);
 extern void Audio_ApplyCommandPreset(s32);
-extern void func_80064F54(void);
 extern void StageContext_SetClearColor(s32);
 extern s32 StageFade_StartFromTransparent(s32);
 s32 func_83F001A8(s32 arg0) {
@@ -88,7 +88,6 @@ s32 func_83F001A8(s32 arg0) {
     return state;
 }
 
-extern void func_83F0002C();
 s32 func_83F001A8(s32);
 void func_83F00298(void) {
     s32 temp_v0;

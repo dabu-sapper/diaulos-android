@@ -1,6 +1,13 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment47.h"
+#include "72540.h"
+#include "3EA20.h"
+#include "3FBE0.h"
+#include "38A00.h"
+#include "BF50.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void GeoRender_AdvanceFrameCounter(void);
@@ -14,7 +21,6 @@ void func_800225C4(s32);
 /* mkdraft:func_86004840 begin */
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
-extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 extern void func_87C037C0(void *, void *);
 
@@ -68,8 +74,6 @@ void func_86004968(void *arg0) {
     }
 }
 extern void ModelAnim_SetAnimation(void *, s32);
-extern void ModelAnim_SetSpeed(void *, s32);
-extern void ModelAnim_SetFrame(void *, s16);
 void func_860049B8(Func860049B8Context *arg0, f64 arg1) {
     s32 i;
     s32 j;
@@ -190,11 +194,8 @@ void func_86004F2C(void *arg0, void *arg1, Fragment47Vec3d *arg2)
     }
 }
 
-extern s32 MathUtil_Random16(void);
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern s32 func_8004C8C0(u16 arg0);
-extern s32 func_80071940(s32 arg0, s32 arg1);
-extern void func_80071A40(s32 arg0, s16 *arg1);
 extern s32 func_8600062C();
 extern void func_87F00030(void);
 extern void func_87F01870(void *arg0);
@@ -260,7 +261,6 @@ extern void func_87F02CB0(s32, s32);
 extern void func_86002470(u8 *object, s32 resource_file, s32 *models);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_2471D0.c
 extern void func_86001A60(u8 *arg0, s32 *arg1);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_2471D0.c
 // PORT: func_8003F018 is declared in port_types.h
-extern s32 func_80071ADC(s32, s32);
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void func_86007648(s32, s32);
 
@@ -868,7 +868,6 @@ void func_86006364(s32 arg0) {
 }
 
 extern s32 func_87F08208(void *);
-extern void func_800226C0(s32);
 extern s32 StageContext_GetFadeMode(void);
 extern void func_860057D0(s32, f64);
 extern void func_86006364(s32);
@@ -1109,7 +1108,6 @@ void func_86006D24(s32 arg0) {
 
 
 extern s32 func_80008970(void);
-extern s32 func_80001FF0(void);
 extern void func_87F0D5B8(void *);
 extern void func_860033E8(void *);
 extern s32 func_87F0C6F4(void *);

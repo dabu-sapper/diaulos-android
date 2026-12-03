@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment64.h"
+#include "36300.h"
+#include "4CC20.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 func_80001FF0(void);
@@ -8,7 +10,6 @@ s32 func_80001FF0(void);
 
 
 
-extern void func_8004C8C0(s32);
 void func_87F0C980(void) {
     D_87F15B90 = D_87F15B98;
     *(s32 *)(D_87F15B90 + 0) = 0;
@@ -18,7 +19,6 @@ void func_87F0C980(void) {
     func_8004C8C0(0x1B9);
 }
 
-extern u32 func_8003570C(void);
 void func_87F0C9D0(s32 arg0) {
     if (*(s32 *)(D_87F15B90 + 0x10) != 0 && arg0 == 0) {
         (*(s32 *)(D_87F15B90 + 0))++;

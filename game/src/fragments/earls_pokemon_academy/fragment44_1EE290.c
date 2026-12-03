@@ -1,5 +1,20 @@
 #include "global.h"
 #include "fragment44.h"
+#include "3280.h"
+#include "4420.h"
+#include "47580.h"
+#include "4AC10.h"
+#include "4CC20.h"
+#include "4EE50.h"
+#include "4F800.h"
+#include "641E0.h"
+#include "65820.h"
+#include "78D0.h"
+#include "audio_cue_dispatch.h"
+#include "3A00.h"
+#include "44E70.h"
+#include "6670.h"
+#include "35D40.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8 StageContext_GetFadeMode(void);
@@ -96,7 +111,6 @@ void func_8AF263AC(void);
 
 
 
-s32 func_8003514C();
 s32 func_8AF244D0();
 
 s32 func_8AF00020(void) {
@@ -110,7 +124,6 @@ s32 func_8AF00020(void) {
 }
 
 
-extern void func_80064D28(void);
 extern unk_func_8AF0007C *D_80087200;
 extern unk_func_8AF0007C D_8AF2A590;
 extern unk_func_8AF0007C *D_8AF263C0;
@@ -125,7 +138,6 @@ void func_8AF0007C(s32 arg0) {
     }
 }
 
-extern void func_800226C0(s32);
 void func_8AF00130(s32 code) {
     func_800226C0(code);
 }
@@ -239,14 +251,12 @@ s32 func_8AF003A8(s16 arg0) {
 }
 
 /* mkdraft:func_8AF00410 begin */
-extern s32 D_8AF2BF10;
-extern s32 func_8AF00360(s32);
 extern void func_8AC00FFC(s32);
 extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
+// PORT: func_8004EB58 is declared in 4EE50.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 
 u8 *func_8AF00410(s16 arg0) {
@@ -282,15 +292,12 @@ u8 *func_8AF00410(s16 arg0) {
 /* mkdraft:func_8AF00410 end */
 
 /* mkdraft:func_8AF00504 begin */
-extern u8 *func_8AF0017C(s16);
-extern s32 D_8AF2BF10;
-extern s32 func_8AF00360(s32);
 extern void func_8AC00FFC(s32);
 extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
+// PORT: func_8004EB58 is declared in 4EE50.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 func_8AC00DF4();
 
@@ -333,7 +340,7 @@ u8 *func_8AF00504(s16 arg0) {
 }
 /* mkdraft:func_8AF00504 end */
 
-extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
+// PORT: func_800503A4 is declared in 4F800.h
 extern void func_8AC00738();
 void func_8AF00620(void) {
     s32 var_s1;
@@ -353,8 +360,6 @@ void func_8AF00620(void) {
 
 /* mkdraft:func_8AF00690 begin */
 extern void func_8AC01064(s32);
-extern s32 func_8AF00360(s32);
-extern s32 D_8AF2BF10;
 
 
 void func_8AF00690(void) {
@@ -692,7 +697,6 @@ void func_8AF00E24(void) {
 /* mkdraft:func_8AF01020 begin */
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern s32 func_8004D1FC(u8 *arg0);
 extern Gfx *D_800D0510;
 extern f32 D_80087E50[];
 extern s32 D_8AF2BDC4;
@@ -719,7 +723,6 @@ extern u8 D_80094F50[];
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
-extern s32 func_8004D1FC(u8 *);
 extern Gfx *D_800D0510;
 extern f32 D_80087E50[];
 extern s32 D_8AF2BDC4;
@@ -760,8 +763,6 @@ void func_8AF0118C(s16 arg0, s16 arg1, void *arg2) {
 }
 /* mkdraft:func_8AF0118C end */
 
-extern void func_800504BC(s16 *);
-extern void func_8AF0118C(s16, s16, void *);
 s32 func_8AF013D8(s32 mode, void *record) {
     s16 values[2];
     s16 first;
@@ -784,9 +785,6 @@ s32 func_8AF013D8(s32 mode, void *record) {
 }
 
 extern s16 D_8AF2BAD0[];
-extern u8 func_80063804(u8);
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
 void func_8AF0145C(void) {
     s16 *out;
     s32 t;
@@ -826,7 +824,6 @@ s32 func_8AF01618(u8 arg0, u8 arg1) {
     return 0;
 }
 
-extern u8 func_80063A48(u8);
 extern s32 func_80064474(u8, u16);
 u8 func_8AF01654(u8 arg0) {
     u8 result = func_80063A48(arg0);
@@ -841,7 +838,6 @@ u8 func_8AF01654(u8 arg0) {
 
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern void Ui_DrawGradientPanel(s32, s32, s32, s32, s32, s32);
 void func_8AF016BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     Ui_DrawGradientPanel(arg0, arg1, arg2, arg3, arg4, arg5);
@@ -933,7 +929,7 @@ void func_8AF017A4(void) {
 }
 extern void BgStage_DrawFrame(void);
 extern s32 func_8AC00840(void);
-extern void func_80046634(u8 *);
+// PORT: func_80046634 is declared in 44E70.h
 extern void func_8AC00F04(s32);
 extern void func_8AC005D8(void);
 extern void func_80008648(void);
@@ -1215,19 +1211,14 @@ extern s16 *D_8AF2BA90[];
 extern void func_8AC00FEC(void);
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern void Gfx_FreeDisplayListBuffers(void);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
 extern s32 func_80055948(s32);
 extern void func_8005487C();
-extern s32 func_8004C8C0(u16);
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: BinArchive_Open is declared in port_types.h
 // PORT: func_80004B4C is declared in port_types.h
-extern u8 *func_80047588(s32, s32);
 extern s32 func_8004C4B0(s32);
-extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 // PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
@@ -1235,7 +1226,6 @@ extern s32 func_80051D64(s32, s32);
 extern s32 func_80054E48(s32);
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern void func_80006158(void);
 
 s32 func_8AF02208(s32 arg0, s32 arg1) {
     UNUSED s32 pad;

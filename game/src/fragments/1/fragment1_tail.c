@@ -1,9 +1,15 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment1.h"
+#include "78D0.h"
+#include "fragments/minigame_shared_library/fragment64.h"
+#include "8470.h"
+#include "4CC20.h"
+#include "3280.h"
+#include "65820.h"
+#include "47580.h"
+#include "4420.h"
 
-extern void func_83503048(void);
-extern void func_835034A8(void);
 void func_835035F0(void) {
     switch (D_83503BB4) {
         case 0:
@@ -50,11 +56,7 @@ s32 func_83503678(s32 arg0) {
 // PORT: func_83503720 (hand-maintained assembly in the decomp) is in C at the end of this file
 s32 func_83503720(s32);
 
-extern void func_83502EF0();
 s32 func_83503720(s32);
-extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
-void func_80064D28(void);
 void func_835038BC(void) {
     s32 temp_v0;
     s32 var_s0;
@@ -80,21 +82,13 @@ extern unk_D_83503E80 D_83503E80;
 
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern void Gfx_FreeDisplayListBuffers(void);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
 // PORT: func_8004D690 is declared in port_types.h
 extern void func_8004C4B0(s32);
-extern void func_8004C8C0(s32);
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
-extern void func_80047588(s32, s32);
-extern void Asset_LoadToSegment(u32, u8 *, u8 *, s32);
-extern void func_87F0DBE0(u8 *, s32);
 // PORT: func_80008514 is declared in port_types.h
-extern void func_800086A4(s32);
-extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 
@@ -145,8 +139,8 @@ extern void func_80021ED8(s32);
 extern void func_800225C4(s32);
 extern void StageContext_SetClearColor(u16);
 extern s32 StageFade_StartFromTransparent(s32);
-extern void func_87F034CC(void *);
-extern void func_87F0DC4C(void *);
+// PORT: func_87F034CC is declared in fragment64.h
+// PORT: func_87F0DC4C is declared in fragment64.h
 s32 func_83503720(s32 arg0) {
     s32 *state = &D_83503BA8;
 
@@ -186,7 +180,7 @@ s32 func_83503720(s32 arg0) {
         case 3:
             if (StageContext_GetFadeMode() == 1) {
                 state[2] = 2;
-                func_87F034CC(&D_83503F30);
+                ((void (*)(void *))func_87F034CC)(&D_83503F30); // PORT: fragment64.h declares it (void); the call passes a state as before
                 state[0] = 4;
                 state[4] = 0;
             }

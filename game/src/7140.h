@@ -33,4 +33,7 @@ void rsp_init(void);
 // PORT: Storage_QueueSramTransfer is declared in port_types.h
 // PORT: Storage_QueueFlashTransfer is declared in port_types.h
 
+
+void Dma_QueueRequestMessage(void *arg0, s32 arg1);
+
 #endif // _7140_H_

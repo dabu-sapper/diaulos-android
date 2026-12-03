@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment44.h"
+#include "4CC20.h"
 
 
 // Resets two flag halfwords (bit 0 of +0x02 in *D_8AF2C638/*D_8AF2C63C) and the two RGBA colors at

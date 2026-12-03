@@ -1,8 +1,14 @@
 #include "global.h"
 #include "fragment63.h"
+#include "39C70.h"
+#include "3D630.h"
+#include "3FBE0.h"
+#include "3A00.h"
+#include "4CC20.h"
+#include "40600.h"
+#include "3280.h"
 
 
-extern void func_8004C8C0(s32);
 extern void func_87F0277C(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
 
 
@@ -59,8 +65,6 @@ void func_87E12D80(void) {
 }
 extern void *D_8009491C;
 extern Gfx *D_800D0510;
-extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState();
 
 // Same code as fragment63's func_87E05874, but GS selects the texture (0x258) and the
 // display list (0x260) by the index at 0x4 of the model data.
@@ -108,7 +112,6 @@ extern void func_87F0252C(void *, void *, void *, s32);
 void func_87E13268(Func87E13268_State *arg0) {
     s32 sp24;
     s32 temp_v0;
-    extern u8 D_87E1EBC0;
     extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
     // PORT: MainPool_AllocState is declared in a header (memmap.h, main_pool.h)
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -127,7 +130,6 @@ void func_87E13268(Func87E13268_State *arg0) {
 }
 
 void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern u8 D_87E1EBC0;
 extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -143,7 +145,6 @@ void func_87E1331C(void *arg0) {
     MainPool_FinalizeAllocation(sp1C);
 }
 
-extern u8 *D_87E1EBD8;
 void func_87E13380(void *arg0) {
     D_87E1EBD8 = arg0;
     *(s32 *)((u8 *)arg0 + 0x00) = 4;
@@ -162,7 +163,6 @@ void func_87E13380(void *arg0) {
     func_87E13268(arg0);
 }
 
-extern u8 *D_87E1EBD8;
 void func_87E133F0(void) {
     func_87F0277C((s32) (D_87E1EBD8 + 0x2C));
     if ((*(s32 *)((u8 *)(D_87E1EBD8) + (0))) & 4) {
@@ -217,12 +217,10 @@ void func_87E13558(u8 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4) {
 }
 
 void func_87E13654(void) {
-    extern u8 *D_87E1EBD8;
     *(u32 *)D_87E1EBD8 |= 4;
 }
 
 void func_87E1366C(void) {
-    extern u8 *D_87E1EBD8;
     *(u32 *)D_87E1EBD8 &= 0xFFFFFFFB;
 }
 

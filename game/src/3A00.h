@@ -21,4 +21,9 @@ typedef struct S1_MemoryPool {
 // PORT: mem_pool_free is declared in main_pool.h
 // PORT: MainPool_ResetState is declared in main_pool.h
 
+
+// PORT: MainPool_AllocState is declared in main_pool.h
+// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
+// PORT: MainPool_AllocAligned is declared in main_pool.h
+
 #endif // _3A00_H_

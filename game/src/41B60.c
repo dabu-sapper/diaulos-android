@@ -1,6 +1,7 @@
 #include "229E0.h"
 #include "41B60.h"
 #include "4420.h" // PORT: S1_BinArchive
+#include "4C2E0.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: Memmap_RelocateFragment is declared in memmap.h
@@ -631,8 +632,6 @@ void func_80041FA0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2) {
 }
 
 /* mkdraft:func_80041FD0 begin */
-extern s32 func_8004B98C(s32);
-extern Result_8004B9E0 func_8004B9E0(s32);
 
 
 s32 func_80041FD0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
@@ -947,7 +946,6 @@ void func_800429A0(SceneLoadContext *arg0) {
 // PORT: func_800422B4 is declared in port_types.h
 // PORT: func_800428F8 is declared in port_types.h
 // PORT: func_80042968 is declared in port_types.h
-extern s32 func_80042ADC(u8 *arg0);
 u8 *func_800429D8(SceneLoadContext *arg0, s32 arg1) { // PORT: a host context pointer (was s32)
     u8 *bank;
     Func80041FA0State state;

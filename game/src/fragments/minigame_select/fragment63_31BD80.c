@@ -1,5 +1,9 @@
 #include "global.h"
 #include "fragment63.h"
+#include "72C30.h"
+#include "audio_cue_dispatch.h"
+#include "36300.h"
+#include "3280.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_8003F114(u8*, s16, s16, void*);
@@ -159,7 +163,6 @@ void func_87E18828(u8 *arg0) {
     func_87E0168C(3, 0x8C, 9);
 }
 
-extern void func_87E01628();
 // PORT: main_pool_pop_state is declared in main_pool.h
 
 void func_87E189E8(s32 arg0) {
@@ -232,7 +235,6 @@ void func_87E18A14(u8 *arg0, s32 arg1, s32 arg2) {
     func_87E10EA8(-1);
     func_87E10F2C(-1);
 }
-extern u32 func_8003570C(void);
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, s16 *, f32, f32, f32, s32, s32);
 /* mkdraft:func_87E18B0C begin */
@@ -332,13 +334,9 @@ s32 func_87E18ECC(void *arg0)
 }
 
 extern s32 func_87F0E610(u8 *, u8 *);
-extern s32 func_87E18ECC(void *);
 extern void Audio_PlayDefaultSound(s32);
-extern void func_87E11BA4(s32);
 extern s8 func_87F0E650(u8 *);
-extern void Minigame_SetPlayerMask(s8);
 extern void func_87E0168C(s32, s32, s32);
-extern void func_800226C0(s32);
 extern void func_87F0277C(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
 
 

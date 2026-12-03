@@ -1,9 +1,10 @@
 #include "global.h"
 #include "fragment44.h"
+#include "47580.h"
+#include "4F800.h"
 
 
 /* mkdraft:func_8AF08980 begin */
-extern void func_800504BC(s16 *);
 extern void func_8AC015B0(s16, s16, s32, s32, s16);
 
 s32 func_8AF08980(s32 mode, void *record) {
@@ -128,7 +129,7 @@ extern s32 func_8AF003A8(s16);
 extern void func_8AC06E98(void *);
 extern void func_8AC05E40(s32, s32, s32);
 extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
+// PORT: func_8004E308 is declared in 4EE50.h
 extern void func_8AC02C80(s32, s32, s32, void *);
 extern s16 func_8AC01354(void *, s32);
 
@@ -432,8 +433,6 @@ s16 func_8AF09130(void) {
     return ret;
 }
 
-extern void func_800498C4(void);
-extern void func_800499EC(void);
 void func_8AF09B2C(void) {
     func_800498C4();
     func_800499EC();

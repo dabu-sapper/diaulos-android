@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment26.h"
+#include "fragments/battle_engine/fragment79.h"
+#include "3E40.h"
+#include "3FBE0.h"
 
 
 u32 ParticleGfx_GetFrameDivisor(s32 arg0) {
@@ -383,7 +386,6 @@ void func_810020E0(Gfx *gfx, ParticleCombineFields26 *values, s32 mode, u8 selec
                     _SHIFTL(values->alphaB1, 3, 3) | _SHIFTL(values->alphaD1, 0, 3);
 }
 
-extern s32 func_84100054(u8 *, s32);
 s32 func_810023AC(Func810023ACRangeA *arg0, u8 *arg1, Func810023ACContextA *arg2) {
     s32 result = 0;
     Func810023ACRangeA *range = *(Func810023ACRangeA **)((u8 *)arg0 + 4);

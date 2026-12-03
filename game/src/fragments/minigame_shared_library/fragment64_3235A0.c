@@ -1,6 +1,11 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment64.h"
+#include "4EE50.h"
+#include "8470.h"
+#include "3A00.h"
+#include "3280.h"
+#include "4CC20.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_87F0E390(u8*, s32);
@@ -93,7 +98,6 @@ void func_87F00944(u8 *arg0, unk_func_87F01110_color arg1, unk_func_87F01110_col
 #undef PULSE_CHANNEL_R
 
 /* mkdraft:func_87F01110 begin */
-extern u8 *D_87F0F610;
 
 extern void func_87F00944(u8 *arg0, unk_func_87F01110_color arg1, unk_func_87F01110_color arg2, s32 arg3);
 
@@ -271,10 +275,9 @@ void func_87F012BC(s32 arg0, void *arg1) {
 // bank id. func_87F01870 calls it with (0, 118) for the one-player mode and
 // (1, 194), (2, 121) for the two-player mode.
 extern void *func_8004DC6C(s32 id);
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
+// PORT: func_8004EB58 is declared in 4EE50.h
 extern void func_87F0AA80(void *node, s32 id, void *data);
 extern void *func_87F0AB08(void *node, s32 id, void (*callback)(s32, void *), void *arg);
-extern s32 func_87F01110(s32, u8 *);
 // FAKE: the callee returns void (//@src/4CC20.c) but is declared with an s32
 // result, because the discarded result keeps v0 reserved in uopt's temp
 // coloring. A void declaration scores 20 (the slot pointer lands in $v1).
@@ -392,8 +395,6 @@ void func_87F019F0(void) {
 }
 
 /* mkdraft:func_87F01A40 begin */
-extern u8 *D_87F0F610;
-extern u8 StageContext_GetFadeMode(void);
 extern void Audio_PlayDefaultSound(s32);
 extern void func_80028014(void);
 
@@ -501,7 +502,6 @@ end:
 }
 /* mkdraft:func_87F01A40 end */
 
-extern void func_87F08FA0(u8);
 extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 void func_87F01D44(void) {
     if ((u32)D_87F0F610[0x3D] >> 7) {

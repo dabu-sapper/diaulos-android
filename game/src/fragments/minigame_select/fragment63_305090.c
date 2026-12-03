@@ -1,5 +1,13 @@
 #include "global.h"
 #include "fragment63.h"
+#include "8470.h"
+#include "audio_cue_dispatch.h"
+#include "3280.h"
+#include "36300.h"
+#include "3FBE0.h"
+#include "3A00.h"
+#include "4CC20.h"
+#include "7A50.h"
 
 
 // PORT: func_8004C990 is declared in port_types.h
@@ -10,7 +18,6 @@ s32 func_87E01720(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     return func_8004C990(arg3, ((u8 *)arg4)[index]);
 }
 
-extern s32 func_87E01720(s32, s32, s32, s32, void *);
 s32 func_87E01798(s32 arg0) {
     return func_87E01720(arg0, 4, 4, 0x1A6, D_87E19720);
 }
@@ -105,7 +112,6 @@ void func_87E01A5C(s32 arg0, s32 arg1) {
 extern void func_87F02684(u8 *);
 extern u8 *func_87F025B8(u8 *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 func_87F0AFD0(u8 *, f32 *, f32 *, s16 *);
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void func_87F0B24C(u8 *, f32 *, f32, f32, f32, s32, s32);
@@ -187,8 +193,6 @@ void func_87E01E24(F1E24StateB *arg0) {
     arg0->out_285 = value / 2;
 }
 
-extern void func_87E01E24();
-extern void func_87E01B50();
 extern void func_87E134C0();
 extern void func_87E13490();
 extern void func_87E13480();
@@ -224,7 +228,6 @@ s32 func_87E01F0C(u32 arg0) {
 
 extern void func_87F0B1A4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6);
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
-extern u32 func_8003570C(void);
 
 // Walks the list at arg0 + 0x14. Each entry carries an object at offset
 // 0x20; func_87F0B1A4 receives the object's state at object + 0x10 and the
@@ -287,10 +290,8 @@ void func_87E02150(s32 *arg0) {
 }
 
 /* mkdraft:func_87E021CC begin */
-extern void func_800226C0(s32);
 extern s32 Audio_PlayDefaultSound(s32);
 extern void func_87E0168C(s32, s32, s32);
-extern s32 func_87E01F0C(u32);
 extern void func_87F0277C(void *);
 extern s32 func_87F0E610(u8 *, u8 *);
 
@@ -374,7 +375,6 @@ s32 func_87E021CC(u32 arg0) {
 }
 /* mkdraft:func_87E021CC end */
 
-extern void func_8004C8C0(s32);
 void func_87E02438(void) {
     func_8004C8C0(0x1A4);
     func_8004C8C0(0x1A5);
@@ -413,7 +413,6 @@ void func_87E02470(u8 *arg0) {
 
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[], D_80094F50[];
-extern void GfxImage_SetRenderTarget(Gfx **, void *);
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16);
 // PORT: func_8004D19C is declared in port_types.h
 
@@ -462,15 +461,11 @@ void func_87E02538(u8 *arg0) {
     }
 }
 
-extern void BgStage_DrawFrame(void);
 void func_87E0276C(u8 *arg0) {
     func_87E02538(arg0);
     BgStage_DrawFrame();
 }
 
-extern void func_87E02438();
-extern void func_87E02470();
-extern void func_87E01DB4();
 void func_87E02794(void *arg0, s32 arg1) {
     *(s32 *)((u8 *)arg0 + 0x280) = arg1;
     *(s32 *)arg0 = 0;

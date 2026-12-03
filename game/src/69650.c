@@ -1,5 +1,10 @@
 #include "global.h"
 #include "69650.h"
+#include "26CC0.h"
+#include "35D60.h"
+#include "3280.h"
+#include "65820.h"
+extern void _bzero(void *, s32);
 
 
 void func_80068A50(void *arg0, void *arg1) {
@@ -72,8 +77,6 @@ extern void func_8006A4AC(void *);
 extern void func_8006ABD8(void *);
 extern void func_8006AC28(s32);
 extern void func_8006AE90(u32);
-extern void func_80064CB8(s32);
-extern void func_80064CD0(u32);
 extern s32 func_8006A3E0(void);
 extern s32 func_8006A424(void);
 extern s32 func_8006A388(void);
@@ -156,7 +159,6 @@ extern u8 fragment82_ROM_START[];
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern SceneContext69650 *BattleScene_ResetParticipantModelFlags(s32);
-extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern void func_8006A180(void);
 extern void *func_8006B928(void);
 extern void *func_8006C58C(void);// PORT: as defined in game/src/6AA80.c
@@ -165,7 +167,6 @@ extern void func_8006ACCC(s32);
 extern void func_8006B0B8(void);
 extern void *func_8006BAC4(void);
 extern s32 func_8006AEB4(void);
-extern void func_80026938(u16);
 extern s32 func_8006A48C(void);
 extern s32 func_8006A51C(s32);
 extern void Audio_RequestIfChanged(s32);
@@ -174,7 +175,6 @@ extern u8 *func_8006C644(void);
 extern s32 func_8006A328(u16);
 extern s32 func_8006A2F8(u16);
 extern void func_8006A2EC(void);
-extern void Game_SetState(s32);
 
 void func_80068E14(void) {
     s32 state;

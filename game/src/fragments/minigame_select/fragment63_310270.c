@@ -1,5 +1,13 @@
 #include "global.h"
 #include "fragment63.h"
+#include "44E70.h"
+#include "dp_intro.h"
+#include "36300.h"
+#include "3D630.h"
+#include "3280.h"
+#include "3A00.h"
+#include "40600.h"
+#include "4CC20.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_8003F114(u8*, s16, s16, void*);
@@ -41,7 +49,6 @@ void func_87E0C93C(void) {
 
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern void GeoRender_ApplyMaterialState();
 void func_87E0C974(s32 arg0, s32 arg1) {
     void *context;
 
@@ -57,7 +64,6 @@ void func_87E0C974(s32 arg0, s32 arg1) {
 }
 
 extern void func_87F0BD30(void *, s32, s32, s32);
-extern void ListSlots_ResetEntryState(void *, s32);
 void func_87E0CA2C(void *arg0, s32 arg1) {
     u8 *entry;
     s32 color1;
@@ -94,7 +100,6 @@ void func_87E0CA2C(void *arg0, s32 arg1) {
     ListSlots_ResetEntryState(arg0, arg1);
 }
 
-extern void func_8004C8C0(s32);
 
 void func_87E0CB88(void) {
     func_8004C8C0(0x1B2);
@@ -392,7 +397,6 @@ void func_87E0D75C(u8 *arg0) {
     }
 }
 
-extern u32 func_8003570C(void);
 s32 func_87E0D7D8(u8 *arg0) {
     s32 i;
     s32 selected;
@@ -436,7 +440,6 @@ s32 func_87E0D7D8(u8 *arg0) {
 }
 
 extern void func_87E13558(u8 *, f32, f32, f32, s32);
-extern u32 func_8003570C(void);
 void func_87E0D8EC(u8 *arg0) {
     s32 selected;
     s32 i;
@@ -480,7 +483,6 @@ void func_87E0D8EC(u8 *arg0) {
     *(s32 *)(arg0 + 0x404) = (func_8003570C() % 9) + 4;
 }
 
-extern void ListSlots_ResetEntryState(void *, s32);
 extern void func_87E134C0(void);
 extern void func_87E13490(void);
 extern void func_87E13480(void *);
@@ -567,7 +569,6 @@ extern void *D_87F119D8;
 extern void func_87F026E8(void *, void *);
 extern f32 D_80087E50[];
 extern void Audio_PlayDefaultSound(u16);
-extern void ListSlots_ResetEntryState(void *arg0, s32 arg1);
 extern void func_87F0B4AC(void *, f32 *, f32 *, s16 *);
 extern void * D_87F119DC;
 void ListSlots_UpdateTransferAnimation(void) {
@@ -609,8 +610,6 @@ void ListSlots_UpdateTransferAnimation(void) {
 }
 
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
-extern s32 func_80001FF0(void);
-extern void *func_87E12070(void *, s32, s32);
 
 
 void func_87E0DE34(void *arg0)
@@ -674,10 +673,7 @@ void func_87E0DE34(void *arg0)
   }
 }
 
-extern s32 func_80001FF0(void);
-extern void func_87E0DE34(void *);
 
-extern void ListSlots_ResetEntryState(void *, s32);
 s32 func_87E0E110(void *arg0) {
     s32 sp24 = 0;
     s32 *sp20;
@@ -753,8 +749,6 @@ void func_87E0E32C(void) {
 /* mkdraft:func_87E0E32C end */
 
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
-extern void *func_87E12070(void *, s32, s32);
-extern s32 func_80001FF0(void);
 
 
 void func_87E0E3EC(u8 *arg0) {
@@ -865,7 +859,6 @@ s32 func_87E0E850(void *arg0)
 
 extern void func_87E120F8(void *);
 extern void func_87F0277C(void *);
-extern s32 func_87E0E850(void *arg0);
 s32 ListSlots_UpdateState(u8 *state) {
     s32 i;
     s32 result;
@@ -909,8 +902,6 @@ s32 ListSlots_UpdateState(u8 *state) {
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16);
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
-extern s32 func_8004D1FC(u8 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern void func_87F0BD48(void *);
 extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 extern f32 D_80088E50[];

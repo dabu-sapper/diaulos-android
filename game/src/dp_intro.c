@@ -1,5 +1,9 @@
 #include "global.h"
 #include "dp_intro.h"
+#include "9E00.h"
+#include "AC80.h"
+#include "4420.h"
+#include "7A50.h"
 
 
 #define ALIGN16(val) (((val) + 0xFu) & ~0xFu)
@@ -61,7 +65,6 @@ void func_80001684(void *arg0, void *arg1, s32 arg2) {
 }
 
 
-extern s32 osTvType;
 extern OSViMode osViModeTable[];
 
 void Vi_SelectMode(s8 arg0, s8 arg1) {
@@ -117,8 +120,6 @@ extern s32 D_800871D0;
 extern void func_80004BEC(void *);
 extern OSMesg func_80004F34(u8 *arg0);// PORT: as defined in game/src/57C0.c
 extern s32 Sched_TryReceiveClientQueue(void *);
-extern void func_80009EB4(void *, u16, s32);
-extern void profiler_log_worker_time(s32);
 
 /* A local `ctx` variable holding this cast (computed once) makes IDO
  * spill/rematerialize the pointer across calls instead of keeping it live
@@ -226,11 +227,10 @@ void DisplayWorker_DrainEvents(void) {
     func_80004F34(&DW);
 }
 
-extern void func_80001FA8(u8 *, u8, u8, u8, u8, void *, s32, uintptr_t);
+// PORT: func_80001FA8 is declared in dp_intro.h
 extern void Sched_InitClientQueue(void *, s32, s32);
 extern void func_80005568(void *);
 extern u8 D_800CD020[];
-extern void profiler_log_worker_time(s32);
 
 void func_80001B20(UNUSED void *arg0) {
     OSMesg msg;
@@ -284,11 +284,8 @@ void func_80001CD4(void) {
 
 s32 func_80001CDC(s32 arg0) { return func_80001CB0(arg0); }
 
-extern s32 func_80001CDC(s32);
-extern void func_80001B20(void *);
 // PORT: func_800071A4 is declared in port_types.h
 extern void Display_ClearFramebufferLine(u16);
-extern void func_80003F74(u8 *, u8 *, u8 *, s32);
 void Thread5_CreateThread(void) {
     OSThread *thread = &DW.thread;
     if (func_80001CDC(osTvType) == 0) {

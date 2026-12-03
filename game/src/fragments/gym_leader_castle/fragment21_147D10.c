@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment21.h"
+extern void _bzero(void *, s32);
 
 
 // The transition state and flags share this loader-cleared runtime record.

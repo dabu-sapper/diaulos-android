@@ -1,12 +1,15 @@
 #include "global.h"
 #include "4C2E0.h"
+#include "4420.h"
+#include "4CC20.h"
+#include "36300.h"
+#include "3280.h"
 
 
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
 s32 func_800356CC(s32 arg0);
 // PORT: func_8004C4A4 is declared in port_types.h
-extern u8 *func_800042C0(u8 *, u8 *, s32, s32);
 s32 func_8004B6E0(void) {
     s32 pad_frame[2];
     s32 sp1C;
@@ -45,9 +48,6 @@ void *func_8004B7A4(s32 arg0) {
 }
 
 extern Vec3f D_800948D0;
-extern Vec3f *Vec3f_FromVec3s(Vec3f *, Vec3s *);
-extern Vec3s *Vec3s_FromVec3f(Vec3s *, Vec3f *);
-extern s32 func_8004B754(s32 a);
 s32 func_8004B7E0(s32 arg0, Vec3f *arg1) {
     s32 result = 0;
     s32 value;
@@ -137,7 +137,6 @@ s32 func_8004BA34(s32 arg0) {
     return result;
 }
 
-extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern u8 D_447D00[];
 u8 *func_8004BA70(s32 arg0) {
     u8 *result;
@@ -199,7 +198,6 @@ s32 func_8004BC6C(s32 arg0, s32 arg1) {
     return result;
 }
 
-extern s32 func_8004B754(s32 a);
 void func_8004BCBC(s32 arg0, s32 arg1) {
     s32 value = func_8004B754(arg0);
     struct { Vec3s vec; s16 pad[3]; } storage;
@@ -218,7 +216,6 @@ void func_8004BD28(s32 arg0, f32 arg1) {
     }
 }
 
-extern s32 func_8004B754(s32);
 void func_8004BD78(s32 a, s16 b) {
     s32 i = func_8004B754(a);
     if (i >= 0)
@@ -272,7 +269,6 @@ void func_8004BEEC(s32 arg0, s32 arg1, s16 arg2) {
     }
 }
 
-extern s32 func_8004B754(s32 a);
 void func_8004BF3C(s32 arg0, s32 arg1, s32 arg2) {
     s32 value = func_8004B754(arg1);
     struct { Vec3s vec; s16 pad[3]; } storage;

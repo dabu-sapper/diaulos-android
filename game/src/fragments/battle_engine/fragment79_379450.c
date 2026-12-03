@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "40600.h"
 
 
 extern unk_D_841833E0 D_841833E0[];

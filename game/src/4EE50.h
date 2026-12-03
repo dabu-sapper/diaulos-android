@@ -113,4 +113,8 @@ u16 func_8004EB38(u16 *arg0);
 s32 func_8004EB40(u16 *arg0);
 UiNode *func_8004EB58(void *pool, void *script);
 
+
+void func_8004E748(UiNode *node); // PORT: typed node (was s32)
+s32 func_8004EB1C(s32 value);
+
 #endif // _4EE50_H_

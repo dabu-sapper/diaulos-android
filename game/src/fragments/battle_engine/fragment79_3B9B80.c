@@ -1,14 +1,15 @@
 #include "global.h"
 #include "fragment79.h"
+#include "638E0.h"
+#include "36300.h"
+#include "4420.h"
+extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_8414FB24(u8*);
 
 
 
-extern u8 func_84154B24(void);
-extern void func_80003F74(void *, void *, void *, s32);
-extern u8 D_15833A0[];
 extern u8 *D_841951F8[];
 
 // Copies the 0x44-byte record arg1 (1-based) of D_15833A0 into this side's
@@ -105,12 +106,9 @@ void func_8414A4E4(u8 *arg0, u8 arg1, u8 arg2, u8 arg3) {
     } while (i != 0x80);
 }
 
-extern u8 func_80062D20(u8);
 extern u8 *D_84195200[];
 extern u8 *D_84195208[];
 extern u8 *func_8414A3A0(u8);
-extern void func_841485A4(u8 *, u16, u16);
-extern u8 *func_84154B64(u8);
 #define rec ((A59CRec *)recp)
 void func_8414A59C(u8 *recp, u8 side) {
     u8 *fp;
@@ -280,13 +278,7 @@ void func_8414A59C(u8 *recp, u8 side) {
 /* mkdraft:func_8414B574 begin */
 extern u8 *D_841951F8[];
 extern u8 *D_84195208[];
-extern u8 func_84154B24(void);
-extern void func_84149294(u8);
-extern void func_8414A440(u8 *, u8, u8);
-extern void func_8414A4E4(u8 *, u8, u8, u8);
-extern void func_8414A59C(u8 *, u8);
 extern s32 func_8414A3C0(u8, u32);
-extern s32 func_8414C924(u8, u8);
 
 // 0x58-byte record stride: the target indexes the same base with a
 // /4 quotient (record) and a %4 remainder (byte within the record).
@@ -414,7 +406,6 @@ s32 func_8414B958(u8 arg0) {
 }
 /* mkdraft:func_8414B958 end */
 
-extern void func_841485A4(u8 *, u16, u16);
 void func_8414B9D0(void) {
     s32 side;
     u8 *party;
@@ -495,7 +486,6 @@ void func_8414BDA0(void) {
     }
 }
 
-extern void func_8414B574(void);
 void func_8414BEB0(void) {
     func_8414B574();
     func_8414B73C();
@@ -507,7 +497,6 @@ void func_8414BEE8(void) {
     _bzero(D_8419D7C0, 0xFC0);
 }
 
-extern u8 func_80062D20(u8);
 s32 func_8414BF10(u8 arg0, u8 arg1) {
     u8 temp_v0;
 
@@ -520,7 +509,6 @@ s32 func_8414BF10(u8 arg0, u8 arg1) {
     return 1;
 }
 
-extern s32 func_8413888C(u8);
 s32 func_8414BF94(u8 side, u8 slot) {
     s32 status;
     u8 *mon;
@@ -593,11 +581,7 @@ s32 func_8414C048(u8 arg0, u8 arg1, u8 arg2) {
 }
 /* mkdraft:func_8414C048 end */
 
-extern u8 func_84154B24(void);
 extern u8 *D_841951F8[];
-extern s32 func_8414BF94(u8, u8);
-extern s32 func_8414BF10(u8, u8);
-extern s32 func_8414C048(u8, u8, u8);
 extern u8 D_84195248[];
 
 
@@ -667,7 +651,6 @@ void func_8414C18C(void)
 }
 
 /* mkdraft:func_8414C3BC begin */
-extern u32 func_8003570C(void);
 
 u8 func_8414C3BC(void) {
     s32 i;
@@ -707,9 +690,6 @@ u8 func_8414C3BC(void) {
 
 /* mkdraft:func_8414C4AC begin */
 extern u8 D_84195248[];
-extern s32 *func_80062CE0(u8);
-extern void func_84156730(u8, u8);
-extern s32 func_84156774(u8, u8);
 extern s32 func_84156800(s32, s32);
 
 // Chooses this side's command for the turn and stores it in D_84195248[side].
@@ -896,7 +876,6 @@ u8 *func_8414C98C(u8 *record) {
     return slot;
 }
 
-extern u8 *func_84154B30(u8);
 void func_8414C9AC(u8 *arg0, u8 arg1) {
     arg0[0] = arg1;
     arg0[2] = func_84154B30(0)[1];

@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment79.h"
+#include "6E850.h"
+#include "BF50.h"
+extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
@@ -33,7 +36,6 @@ void func_84156880(void) {
 }
 
 void BattleAnim_EffectSecondaryOwnerAnchorPosition(f32 *position) {
-    extern void func_84109780(void *);
     func_84109780(position);
 }
 
@@ -42,22 +44,18 @@ void BattleAnim_EffectTertiaryOwnerBonePosition() {
 }
 
 void BattleAnim_EffectSecondaryOwnerBonePosition(s32 arg0) {
-    extern void func_84109884(s32);
     func_84109884(arg0);
   }
 
 f32 BattleAnim_EffectTertiaryOwnerModelScale(void) {
-    extern f32 func_84109590(void);
     return func_84109590();
   }
 
 f32 BattleAnim_EffectSecondaryOwnerModelScale(void) {
-    extern f32 func_84109544(void);
     return func_84109544();
 }
 
 f32 func_84156940(void) {
-    extern f32 func_841094F8(void);
     return func_841094F8();
   }
 
@@ -66,21 +64,17 @@ f32 func_84156940(void) {
   }
 
 void func_84156980(s32 arg0) {
-    extern void func_84109848(s32);
     func_84109848(arg0);
   }
 
 f32 func_841569A0(void) {
-    extern f32 func_841095DC(void);
     return func_841095DC();
   }
 
 void func_841569C0(s32 arg0) {
-    extern void func_84109B1C(s32);
     func_84109B1C(arg0);
   }
 
-extern void func_80070C14(f32 *, f32 *, f32 *);
 void BattleAnim_CalcVectorAtToDm(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* arg4, f32* arg5) {
     Vec3f anchor_pos;
     Vec3f bone_pos;
@@ -115,7 +109,6 @@ void BattleAnim_CalcVectorAtToDm(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32
     *arg5 = diff_z;
 }
 
-extern void func_80070C14(f32 *, f32 *, f32 *);
 void BattleAnim_CalcVectorAtToDm2(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* arg4, f32* arg5) {
     Vec3f anchor_pos;
     Vec3f bone_pos;
@@ -161,7 +154,6 @@ void BattleAnim_ResetSharedEffectMatrix(void) {
     func_8007D454(D_841A4D08, 0.0f, 0.0f, 0.0f);
 }
 
-extern void BattleAnim_InitializeTerrainGrid(s32, s16, s32);
 void BattleAnim_StartEffect34TerrainGrid_Init(void) {
     u8 pad[8];
     f32 sp1C;
@@ -196,7 +188,6 @@ void func_84156CC4(void) {
 }
 
 extern void Radial20_StartZVelocityWave(f32, f32, f32, f32, f32, f32, s16, u8, u8, u8, u8, u8, u8, u8, f32, f32, f32, s16);
-extern void TrailEffectPool_Start(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, f32, f32, f32, s16);
 
 void BattleAnim_StartEffect19Radial20_EmitVariantD(void) {
     f32 x;
@@ -576,7 +567,6 @@ void func_84157E58(void) {
 // PORT: PhaseGrid16_Initialize is declared in fragment79.h
 void BattleAnim_StartEffect42Trail40_Init(void) {
     s32 temp[3];
-    extern void BattleAnim_EffectSecondaryOwnerAnchorPosition();
     BattleAnim_ResetSharedEffectMatrix();
     BattleAnim_EffectSecondaryOwnerAnchorPosition(temp);
     RippleGrid16_Initialize(0x708);
@@ -595,7 +585,6 @@ void BattleAnim_StartEffect42Trail40_Draw(void) {
 
 void BattleAnim_StartEffect43Trail40Variant_Init(void) {
     s32 temp[3];
-    extern void BattleAnim_EffectSecondaryOwnerAnchorPosition();
     BattleAnim_ResetSharedEffectMatrix();
     BattleAnim_EffectSecondaryOwnerAnchorPosition(temp);
     PhaseGrid16_Initialize(0x708);
@@ -614,7 +603,6 @@ void BattleAnim_StartEffect43Trail40Variant_Draw(void) {
 
 void BattleAnim_StartEffect44Trail40GridAlt_Init(void) {
     s32 temp[3];
-    extern void BattleAnim_EffectSecondaryOwnerAnchorPosition();
     // PORT: FlatGrid16_Initialize is declared in fragment79.h
     BattleAnim_ResetSharedEffectMatrix();
     BattleAnim_EffectSecondaryOwnerAnchorPosition(temp);
@@ -642,8 +630,6 @@ void BattleAnim_StartEffect45FourStreamTrail_Init(void) {
 // owner bone position; returns -1 at frame 50, else FourStreamTrail_IsComplete() from frame 2.
 // Same body as Pokemon Stadium 1 BattleAnim_StartEffect45FourStreamTrail_Update
 // (src/fragments/battle_engine/battle_engine_343BA0.c there).
-extern void func_80070C14(f32 *, f32 *, f32 *);
-extern void FourStreamTrail_Start(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, f32, f32, f32, s16);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 s32 func_841580C8(void) {
@@ -707,9 +693,6 @@ void BattleAnim_StartEffect62OwnerLinkedFourStream_Init(void) {
     OwnerLinkedFourStream_Init();
 }
 
-extern void OwnerLinkedFourStream_Start(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, f32, f32, f32, s16);
-extern void OwnerAnchoredFourStream_Start(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, f32, f32, f32, s16);
-extern u8 *func_84109B88(Vec3f, u8);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 s32 BattleAnim_StartEffect62OwnerLinkedFourStream_Update(void) {
@@ -1136,9 +1119,6 @@ void BattleAnim_StartEffect39CombinedTrail_Draw(void) {
 }
 
 extern u8 *D_80094908;
-extern void func_80070C14(f32 *, f32 *, f32 *);
-extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *);
-extern f32 Math_AbsF32(f32);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 
@@ -1220,7 +1200,6 @@ void BattleAnim_BuildTerrainCameraBounds(void *output) {
     ((f32 *)output)[8] = planeUpZ * eyeXOrHalfHeight;
 }
 
-extern s16 MathUtil_Atan2s(f32, f32);
 
 f32 BattleAnim_SampleTerrainHeightAndSlope(f32 x, f32 z, f32 *slope) {
     f32 cellX;

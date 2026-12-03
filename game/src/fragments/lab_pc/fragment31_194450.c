@@ -1,10 +1,12 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment31.h"
+#include "641E0.h"
+#include "audio_cue_dispatch.h"
+#include "4C2E0.h"
 
 
 extern void Input_SetRepeatController(s32);
-extern s32 D_880068B8;
 
 void func_882211D0(void) {
     Input_SetRepeatController(D_80087200);
@@ -34,12 +36,8 @@ extern u8 D_889041B8;
 extern u8 func_88903B00[];
 extern void LabPC_OpenMessageDialog(s8 *title, s16 x, s16 y, s32 style, u8 red, u8 green, u8 blue, u8 delay,
                                     u8 kind, s32 *done, s32 *cancel, s32 *extra, void (*callback)(void));
-extern void func_800226C0(s32);
 // PORT: func_8004C54C is declared in port_types.h
 extern s8 *func_8004C8A0(void *, s32, s32, s32);
-extern void *func_800635E0(u8);
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
 extern void func_88002720(void *, u16, void *);
 extern void func_8821B980(u16, s32);
 extern s32 func_8821C0B0(void);
@@ -128,11 +126,7 @@ void func_8822157C(void) {
 
 /* mkdraft:func_882215A8 begin */
 // PORT: Util_Malloc is declared in port_types.h
-extern void *func_8004B7A4(s32 arg0);
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_80063754(s32 arg0);
-extern u8 func_8006397C(u8 arg0);
-extern u8 func_800639C0(u8 arg0);
 extern u8 *func_88002AA8(u8 *node, s32 align, u8 **strings, u16 count, s32 font, s16 spacingX, s16 spacingY, s16 left, s16 right, s16 top, s16 bottom, s32 constrain, s16 selection, void *mask);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern s32 func_8821B7E4(u8 arg0);

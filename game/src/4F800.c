@@ -1,5 +1,19 @@
 #include "global.h"
 #include "4F800.h"
+#include "44E70.h"
+#include "4AC10.h"
+#include "4CC20.h"
+#include "56F90.h"
+#include "585D0.h"
+#include "615D0.h"
+#include "65820.h"
+#include "dp_intro.h"
+#include "8470.h"
+#include "3280.h"
+#include "3E40.h"
+#include "47580.h"
+#include "57C0.h"
+extern void _bzero(void *, s32);
 #include "4EE50.h"
 
 // PORT: the draw state (lifted .data and bss on the N64) is defined here with host types.
@@ -43,9 +57,9 @@ s32 func_8004EC7C(s16 x, s16 y) {
 }
 
 void func_8004EC00(s32 arg0, s32 arg1);
-void func_8004ECD4(UiNode *arg0, s32 arg1, s32 arg2);
+// PORT: func_8004ECD4 is declared in 4F800.h
 void func_8004EC5C(void);
-void func_8004EE04(UiNode *arg0, s32 arg1, s32 arg2);
+// PORT: func_8004EE04 is declared in 4F800.h
 void func_800501A0(UiNode *arg0, s32 arg1, s32 arg2);
 void UiPanelNode_Draw(UiNode *node, s32 x, s32 y);
 void UiTextNode_Draw(UiNode *node, s32 x, s32 y);
@@ -113,10 +127,8 @@ void func_8004EE94(void) {
 // Same layout as TextureRenderHeader in 4CC20.c: texture data begins after this eight-byte header.
 //@src/4CC20.c
 
-extern u8 *func_8004CA60(TextureRenderHeader *texture);
 extern void func_800459AC(u8 *image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette, s32 cms,
                           s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 
 // Draws the border of the width x height box at (x, y) from four corner textures. Each corner is drawn
 // at its own size; the edges between corners are drawn with dsdx or dtdy 0, which repeats the
@@ -225,8 +237,6 @@ void Ui_DrawMirroredTextureBorder(s32 x, s32 y, s32 width, s32 height, TextureRe
 }
 
 // PORT: func_80008494 is declared in port_types.h
-extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
-extern void Ui_DrawGradientQuad(s32, s32, s32, s32, u8 *, u8 *);
 extern Gfx *D_800D0510;
 extern Gfx D_80094DB8[], D_80094DE0[], D_80097218[];
 // PORT: func_8004C990 is declared in port_types.h
@@ -426,7 +436,7 @@ void UiImageNode_DrawUnscaled(UiImageNode *node, s32 x, s32 y) {
     }
 }
 
-extern void *func_8004DDAC(s32);
+// PORT: func_8004DDAC is declared in 4CC20.h
 // Scales a row-major grid of 16-by-16 RGBA16 tiles to the node dimensions.
 // Each tile occupies 512 bytes in the image returned by the current resource pack.
 //@src/4CC20.c
@@ -496,18 +506,6 @@ void func_800501A0(UiNode *base, s32 arg1, s32 arg2) {
     D_800971F8 = NULL;
 }
 
-extern void *func_8004C8A0(void *, s32, s32, s32);
-extern s32 func_80049148(s32, s32, const char *, ...);
-extern u8 func_80050518(u8);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004989C(s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800497E4(s32, s32, s32, s32);
-extern void func_800495BC(s32, s32, const char *, ...);
-extern void Font_EnableTwoCycleTexturing(void);
-extern void Font_DisableTwoCycleTexturing(void);
-extern void func_800499EC(void);
 // Loads and aligns resource text, applies font spacing and optional two-color rendering,
 // then traverses child nodes through func_8004ECD4.
 //@src/47580.c
@@ -702,7 +700,6 @@ extern u8 D_800CD020[];
 // PORT: func_80003240 is declared in memmap.h
 extern void Sched_InitClientQueue();
 extern void func_80005568();
-extern void func_80004F34();
 void GbTower_AudioThread(s32 arg0) {
     CallbackThread_80050700 callback = (CallbackThread_80050700)func_80003240(D_815097B0);
     __osSetFpcCsr(0x01000C01);
@@ -737,11 +734,6 @@ loop:
 // PORT: main_pool_alloc is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern s32 func_80064C88(void);
-extern s32 func_8005A014(s32);
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
-extern s32 func_80062304(u8 *);
 
 // PORT: func_8004C09C is declared in port_types.h
 extern u8 *func_8004D878(u8 *, s32, u8 *);
@@ -790,8 +782,7 @@ u8 *GbTower_LoadPartyIcons(void) {
 // PORT: main_pool_alloc is declared in main_pool.h
 extern void Fragment_Load(s32, void *, void *);
 extern void *func_80047524(void);// PORT: as defined in game/src/47580.c
-extern u8 *func_80047558(void *arg0, s32 arg1);// PORT: as defined in game/src/47580.c
-extern u8 GbTower_SetPollMask(u8);
+// PORT: func_80047558 is declared in 47580.h
 
 // Same code as Pokemon Stadium's GbTower_Start (src/gb_tower_audio.c): allocates the
 // emulator state (D_801281B0) and audio thread (D_801281B4), loads the fragment at
@@ -825,8 +816,6 @@ void *GbTower_RecvExitMesg(void) {
     return sp1C;
 }
 
-extern u8 GbTower_SetPollMask(u8);
-extern void Display_ApplyPendingVideoMode(void);
 extern void func_800055B0();
 // PORT: main_pool_pop_state is declared in main_pool.h
 void func_80050B40(void *arg0) {

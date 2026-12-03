@@ -1,5 +1,11 @@
 #include "global.h"
 #include "6AA80.h"
+#include "65820.h"
+#include "71E10.h"
+#include "73C80.h"
+#include "517E0.h"
+#include "3E40.h"
+#include "4CC20.h"
 
 
 // PORT: main_pool_push_state is declared in main_pool.h
@@ -7,7 +13,6 @@
 extern void Audio_RequestIfChanged(s32);
 extern void Fragment_Load(s32, void *, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
-extern s32 Game_SetState(s32);
 extern u8 D_88000000;
 extern u8 D_88B00000;
 extern u8 fragment29_ROM_START;
@@ -32,7 +37,6 @@ extern s32 func_80054E48(s32);
 extern void func_80055948(s32);
 extern void Save_ResetAndCommitTypedRecord(s32, s32);
 extern s16 D_8009DF74;
-extern s32 D_8009DF70;
 extern s32 D_8009DF10;
 extern s32 D_8009DF20;
 extern s32 D_8009DF30;
@@ -150,7 +154,6 @@ extern void *func_80069F20(); void func_8006A160(void) { func_80069F20(0, 0, 0);
 extern void *func_80069F20(); void func_8006A160(void) { func_80069F20(PORT_MISSING_ARG, PORT_MISSING_ARG, PORT_MISSING_ARG); }
 #endif
 
-extern s32 D_8009DF70;
 void func_8006A180(void) {
     u8 *ptr;
     if (D_8009DF70 != 0) {
@@ -722,7 +725,6 @@ s32 func_8006B0B8(void) {
 
 
 /* mkdraft:func_8006B428 begin */
-extern s32 D_8009DF70;
 
 
 // D_8009DF70 holds the unk_D_8009DF70 base pointer; the pointer-typed test emits the
@@ -853,7 +855,6 @@ s32 func_8006B854(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_8006B928 begin */
-extern s32 func_800718B8(s32);
 
 
 u8 * func_8006B928(void) {
@@ -906,7 +907,6 @@ void func_8006BA74(u8 *arg0) {
 }
 
 void *func_8006BAC4(void) {
-    extern void func_80073394(u8 *, u8 *, u8, u8);
     s32 i;
     u16 mode;
     s32 copy_index;
@@ -972,8 +972,6 @@ void *func_8006BAC4(void) {
     }
     return result;
 }
-extern s32 func_80064CC4(void);
-extern s16 func_80064CDC(void);
 void *func_8006BF78(s32 arg0) {
     s32 k;
     s32 pad[3];
@@ -1116,7 +1114,6 @@ void func_8006C5AC(s32 arg0, void *arg1, s32 arg2, s32 arg3)
 
 extern void *func_8006BF78(s32); void *func_8006C644(void) { return func_8006BF78(1); }
 
-extern s32 func_800718B8(s32);
 extern void func_80073208(u8 *arg0, u8 *arg1);// PORT: as defined in game/src/73C80.c
 void *func_8006C664(void) {
     u8 *result = NULL; volatile s32 *globalp = &D_8009DF70;
@@ -1255,7 +1252,6 @@ extern s16 D_8009DF74; void func_8006CC0C(void) { D_8009DF74 = 0; }
 
 // PORT: Util_Malloc is declared in port_types.h
 // PORT: Util_Free is declared in port_types.h
-extern void func_80054B7C();
 extern void func_80051D64(s32, s32);
 s32 func_8006CC18(s32 arg0, s32 arg1) {
     s32 result;
@@ -1366,7 +1362,6 @@ s32 func_8006CF70(s16 arg0) {
 
 /* mkdraft:func_8006D068 begin */
 extern s32 func_8004C594(s32, s32);
-extern void func_8004C8A0(s8 *, s32, s32, s32);
 
 
 void func_8006D068(s8 *arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5) {

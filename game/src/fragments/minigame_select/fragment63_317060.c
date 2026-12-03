@@ -1,6 +1,14 @@
 #include "global.h"
 #include "color_adjustment.h"
 #include "fragment63.h"
+#include "641E0.h"
+#include "4CC20.h"
+#include "3EA20.h"
+#include "36300.h"
+#include "3A00.h"
+#include "3D630.h"
+#include "3280.h"
+#include "39C70.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 ModelAnim_HasCrossedFrame(void*, s16);
@@ -47,8 +55,6 @@ void func_87E1374C(void) {
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState(void);
 void func_87E13848(s32 arg0, s32 arg1) {
     u8 *context;
     void *temp_v0;
@@ -121,7 +127,6 @@ void *func_87E13C94(u8 *arg0) {
 
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern void GeoRender_ApplyMaterialState(void);
 void func_87E13D18(s32 arg0, s32 arg1) {
     Func87E13D18Context *context;
     void *temp_v0;
@@ -139,7 +144,6 @@ void func_87E13D18(s32 arg0, s32 arg1) {
 }
 
 extern f32 D_80087E50[];
-extern u32 func_8003570C(void);
 extern void func_87E13924(void *, s32);
 extern void * D_87F119DC;
 void func_87E13E04(void) {
@@ -165,7 +169,6 @@ void func_87E13E04(void) {
 extern void *func_87F025B8(void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-extern u32 func_8003570C(void);
 
 
 void func_87E13F84(s32 arg0, s32 arg1) {
@@ -260,9 +263,7 @@ void func_87E14458(void) {
     func_87E13924(D_87F119DC, (*(s32 *)((u8 *)(D_87F119DC) + (0x20))));
 }
 
-extern u16 Pokemon_GetDisplaySpecies(u8 *);
 extern ColorAdjustment func_8003F5AC(u8 *);
-extern s32 func_8006456C(s32);
 // PORT: func_80041FA0 is declared in port_types.h
 // PORT: func_80041FD0 is declared in port_types.h
 // PORT: func_800428F8 is declared in port_types.h
@@ -375,8 +376,6 @@ s32 func_87E146DC(void *arg0, s32 arg1, s32 arg2) {
 }
 /* mkdraft:func_87E146DC end */
 
-extern s32 ModelAnim_IsFinished(void *);
-extern void ModelAnim_SetFrame(void *, s32);
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void * D_87F119DC;
@@ -401,8 +400,6 @@ void func_87E14898(void *arg0) {
     }
 }
 
-extern s32 ModelAnim_IsEventTrackDone(u8 *);
-extern u32 func_8003570C(void);
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
 void func_87E14984(void *arg0) {
     s32 sp1C;
@@ -469,8 +466,6 @@ void func_87E14A60(void) {
 }
 /* mkdraft:func_87E14A60 end */
 
-extern s32 ModelAnim_IsFinished(void *);
-extern void ModelAnim_SetFrame(void *, s32);
 extern void * D_87F119DC;
 void func_87E14BA8(void) {
     extern void ModelAnim_SetAnimation(void *, s32);
@@ -620,11 +615,8 @@ extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as 
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
 extern void PokeIcon_InitResourceArchives(void);
-extern void func_8004DDF4(s32);
 extern void func_87E11E48(void *, u8 *, s32);
-extern void func_8004C8C0(s32);
 // PORT: MainPool_AllocAligned is declared in main_pool.h
-extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 extern void func_87F0252C(void *, u8 *, u8 *, s32);
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer

@@ -4,9 +4,24 @@ This directory is the `src/`, `include/` and `lib/ultralib/` of the Pokémon Sta
 [team-hippodrome/pokestadiumgs](https://github.com/team-hippodrome/pokestadiumgs), with the port's changes edited in
 place (marked `PORT` where they are port-only).
 
-Last synced with: `903a3c7` (`master`, 2026-11-30)
+Last synced with: `288d0360` (`master`, decomp PR #2772)
 
 `README.md` is the decomp's own README.
 
 To sync with a newer decomp commit, three-way merge the decomp's changes since the commit above into this directory,
-then update the commit above.
+then update the commit above. Go one decomp PR (first-parent merge on `master`) at a time:
+
+1. `tools/sync_decomp.py <pokestadiumgs> <from> <to>`: merges each changed file (renames followed) with the port's copy as
+   "ours"; conflicts keep diff3 markers. It never takes the decomp side of a hunk the port changed.
+2. `tools/sync_resolve_decls.py $(grep -rl '^<<<<<<< port' game)`: resolves the hunks where the decomp only deleted
+   lines or only changed declarations, keeping every line the port added. Resolve what is left by hand.
+3. Build with `ninja -k 0`. Clashes between the decomp's per-file headers and the port's host-typed prototypes:
+   `tools/strip_local_decls.py <port header> <names>` for names the port centralizes (port_types.h, main_pool.h,
+   memmap.h); otherwise the decomp header takes the port definition's signature, with a `PORT` note. Calls the decomp
+   leaves undeclared (IDO's implicit declarations) get the port's old declaration back.
+4. `tools/check_proto_width.py` (libclang) and `tools/audit_width.py <build dir>` on the old and new trees: no new
+   declaration/definition width mismatches, and every new pointer/integer warning explained.
+5. Build the decomp at `<to>` (`make extract && make rom`), then `tools/lift/regen_lift.sh`, `tools/gen_func_table.py`
+   and `tools/gen_fragment_entries.py` with `PORT_DECOMP_DIR` pointing at it.
+6. Boot to game frame 1540 (`PORT_SHOT_AT=300,600,900,1200,1540 PORT_STOP_AT=1540`) and byte-compare the pictures
+   with the same run of the tree before the sync; the boot is deterministic at those frames.

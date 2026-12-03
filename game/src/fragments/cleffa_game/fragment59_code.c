@@ -126,9 +126,6 @@ s32 func_86900138(s32 arg0, void *arg1) {
 void func_86900138_padding(void) {}
 
 /* mkdraft:func_869001AC begin */
-extern u8 D_8691A2A0[];
-extern s32 D_8691AB68[4];
-extern u8 *D_8691AD58;
 extern void func_819006A0(void *);
 extern void func_87F02684(void *);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
@@ -187,9 +184,6 @@ void func_869001AC(void) {
 }
 /* mkdraft:func_869001AC end */
 
-extern s32 D_8690E120;
-extern u8 *D_8691AD58;
-extern s32 D_8690E11C;
 extern s32 func_87F08208(void *);
 extern void ModelAnim_SetAnimation(void *, s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
@@ -232,8 +226,6 @@ void func_869004A4(void) {
 }
 
 extern void func_81900164(s32, f32, f32, f32, s32);
-extern u8 D_8691A2A0[];
-extern s32 D_8691AB68[];
 extern u16 D_80094904;
 
 
@@ -302,6 +294,8 @@ s32 func_86900698(s32 arg0, u8 *arg1) {
 }
 
 #include "color_adjustment.h"
+#include "3FBE0.h"
+#include "44E70.h"
 extern s32 func_80001FF0(void);
 extern void func_87F0C650(u8 *);
 extern void func_87F0C694(u8 *, s32);
@@ -319,7 +313,6 @@ extern s32 PokeIcon_InitResourceArchives();
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 extern void *func_800437B4(void *, s32, s32, s32); // PORT: void * where the definition takes a pointer
 extern u8 *func_8004BA70(s32 arg0);// PORT: as defined in game/src/4C2E0.c
-extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_87F024CC(void);
 extern void func_87F01870(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_3235A0.c
 extern void func_87F01F34(s32);
@@ -361,7 +354,6 @@ extern void *D_8690E19C[];
 extern s32 D_8691A438[];
 extern UnkE438 D_8690E438[];
 // FAKE: D_8690E438[17]'s fields as scalars, so retail's separate luis come out.
-extern s32 D_8691A424;
 extern u8 D_87F15B70[];
 extern SkelF9 D_8690F9A0;
 extern SkelF9 D_8690F9C0;
@@ -648,13 +640,9 @@ extern void func_87F07FE8(u8 *);
 extern void func_87F022F0(void);
 extern void func_87F0A5BC(u8 *);
 extern void func_81900214(s32);
-extern s32 D_8691A424;
 extern void func_87F01D44(void);
 extern void func_87F0C88C(u8 *);
 extern void func_80008648(void);
-extern s32 D_8690E11C;
-extern s32 D_8690E120;
-extern u8 * D_8691AD58;
 void func_86901414(void) {
     func_80043E70(D_8690F9E0, 1);
     BgStage_DrawFrame();
@@ -711,7 +699,6 @@ void func_86901414(void) {
     func_80008648();
 }
 
-extern u8 *D_8691AD58;
 extern void StageContext_SetClearColor(s32);
 extern s32 StageFade_StartFromTransparent(s32);
 void func_869015F0(s32 arg0) {
@@ -1051,7 +1038,6 @@ void func_869020CC(void) {
 }
 
 /* mkdraft:func_86902134 begin */
-extern u8 *D_8691AD58;
 extern u8 D_8691AD60[];
 extern u8 D_800CE060[];
 extern u8 D_800CE100[];
@@ -1172,7 +1158,6 @@ s32 func_86902134(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_86902134 end */
 
-extern u8 D_8691A2A0[];
 
 // Sets D_8691A768 to a random amount chosen by the word at D_8691A2A0 + 0x48,
 // scaled by a factor chosen by the word at D_8691A2A0 + 0x78.
@@ -2268,8 +2253,6 @@ void func_869054D4(void) {
 
 /* mkdraft:func_86905630 begin */
 extern f32 D_80088E50[];
-extern u8 *D_8691AD58;
-extern u8 D_8691A2A0[];
 extern void func_80021ED8(s32);
 
 
@@ -3680,7 +3663,6 @@ void func_8690941C(void) {
     }
 }
 
-extern u8 D_8691A2A0[];
 extern void func_87F0A6C8(void *, s32, s32 *, s32 *); // PORT: void * where the definition takes a pointer
 extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 void func_86909EAC(void) {
@@ -3973,7 +3955,6 @@ void func_8690AA64(void) {
 
 extern void *D_87F119DC;
 extern s32 D_87F119D8;
-extern u8 D_8691A2A0[];
 extern void func_87F026E8(void *, void *, u8 *, s32); // PORT: void * where the definition takes a pointer
 
 
@@ -4273,7 +4254,6 @@ void func_8690B848(void) {
     }
 }
 
-extern s32 D_8691AB68[4];
 extern void func_87F0C930(void *);
 extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
 void func_8690B89C(void) {
@@ -4427,7 +4407,6 @@ if ((D_8691A448.unk_334[i] - current) != 0) {
 } } }
 
 /* mkdraft:func_8690C20C begin */
-extern u8 *D_8691AD58;
 extern s32 D_8691A2C8[];
 
 
@@ -4652,7 +4631,6 @@ extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 extern s32 func_8004410C(void *, s32); // PORT: void * where the definition takes a pointer
-extern void Gfx_DrawTextureRgba16(s16, s16, s16, s16, u8 *, s16, s32);
 
 void func_8690C7F0(s32 arg0) {
     switch (arg0) {

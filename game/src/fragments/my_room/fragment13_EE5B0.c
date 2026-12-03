@@ -1,5 +1,24 @@
 #include "global.h"
 #include "fragment13.h"
+#include "3280.h"
+#include "4CC20.h"
+#include "56F90.h"
+#include "585D0.h"
+#include "78D0.h"
+#include "7A50.h"
+#include "fragments/menu_widget_library/fragment11.h"
+#include "fragments/minigame_shared_math/fragment3.h"
+#include "39C70.h"
+#include "3FBE0.h"
+#include "6670.h"
+#include "8470.h"
+#include "72540.h"
+#include "3A00.h"
+#include "40600.h"
+#include "audio_cue_dispatch.h"
+#include "35D60.h"
+#include "47580.h"
+#include "4420.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 StageFade_StartFromOpaque(s32);
@@ -14,7 +33,6 @@ void Fragment13_UpdateGroupScene(u8*, void*);
 
 
 extern u32 D_800D0510;
-extern void Gfx_SetScissorRect(void *, s32, s32, s32, s32);
 s32 func_82400530(s32 arg0, s32 arg1) {
     if (arg0 == 2) {
         Gfx_SetScissorRect(&D_800D0510, 0xD, 0x27, 0x126, 0xA1);
@@ -47,9 +65,7 @@ s32 func_82400584(s32 arg0, u8 *arg1) {
 // 12-byte entries: func_824005D8 scales the index by 12 and reads unk_0.
 
 extern unk_D_82407458 *D_82407458;
-extern void func_8003F114(void *arg0, s16 arg1, s16 arg2, void *arg3);
 // PORT: func_8003F1DC is declared in port_types.h
-extern s32 func_80071ADC(u8 *arg0, s32 arg1);
 
 
 s32 func_824005D8(s32 arg0, void *arg1) {
@@ -90,7 +106,6 @@ void func_824006C8(s32 arg0, s32 arg1) {
     }
 }
 
-extern s32 func_8005A134(s32);
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern void *func_81600E28(void *pool, s32 arg1, s32 count);// PORT: as defined in game/src/fragments/menu_widget_library/fragment11_D7BC0.c
 extern s32 func_82400020(void *);
@@ -100,10 +115,6 @@ extern void Fragment13_SyncSceneSelections(u8 *, void *, void *);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void ModelRenderer_InitDisplayRoots(void);
-extern s32 func_80071AA0(s32, s32);
-extern void func_80071A40(s32, s16 *);
-extern void func_80071940(s32, s32);
 void func_82400704(s32 arg0) {
     s32 temp_v0;
     s32 sp20;
@@ -131,10 +142,7 @@ void func_82400704(s32 arg0) {
     Fragment13_SyncSceneSelections(D_824090A0, &D_82409308, s0);
 }
 
-extern void BgStage_DrawFrame(void);
-extern void GeoRender_AdvanceFrameCounter(void);
 extern void Fragment13_DrawGroupScene(void *, void *);
-extern void func_80008648(void);
 void func_82400880(void) {
     BgStage_DrawFrame();
     GeoRender_AdvanceFrameCounter();
@@ -143,10 +151,6 @@ void func_82400880(void) {
 }
 
 /* mkdraft:func_824008C4 begin */
-s32 StageContext_GetFadeMode();
-s32 StageFade_StartFromTransparent(s32);
-s32 func_800226C0(s32);
-s32 func_80035424(s32);
 
 
 s32 func_824008C4(s32 arg0) {
@@ -211,19 +215,11 @@ void func_824009AC(void) {
 /* mkdraft:func_82400A9C begin */
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern void Gfx_FreeDisplayListBuffers(void);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_80008514 is declared in port_types.h
-extern void func_80008574(void);
 // PORT: func_8004C09C is declared in port_types.h
 extern void func_8004C398(void);
-extern void func_80047588(s32, s32);
 extern void func_80047610(void);
-extern void func_80057908(u8);
-extern void func_80057944(u8);
-extern void func_80006158(void);
-extern void fragment3_main(void *);
 extern u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);// PORT: as defined in game/src/4420.c
 extern u8 D_1000000[];
 extern u8 D_446E30[];

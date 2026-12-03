@@ -1,5 +1,8 @@
 #include "global.h"
 #include "72540.h"
+#include "3280.h"
+#include "3A00.h"
+extern void _bzero(s32, s32);
 
 
 // PORT: MainPool_AllocAligned is declared in main_pool.h
@@ -37,7 +40,6 @@ void func_80071984(s32 arg0, s32 arg1) {
     *(s32 *)((u8 *)arg0 + 0xAA4) += delta;
 }
 
-extern void func_80071984(s32, s32);
 void func_80071A40(s32 arg0, s16 *arg1) {
     s16 *ptr;
 

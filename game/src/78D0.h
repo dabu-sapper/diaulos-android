@@ -11,4 +11,6 @@ void Gfx_SwapDisplayListBuffer(void);
 // PORT: Gfx_GetDisplayListRange is declared in port_types.h
 s32 Gfx_GetDisplayListRemaining(void);
 
+
+
 #endif // _78D0_H_

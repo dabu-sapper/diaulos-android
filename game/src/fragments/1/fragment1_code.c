@@ -1,5 +1,15 @@
 #include "global.h"
 #include "fragment1.h"
+#include "44E70.h"
+#include "7A50.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/minigame_shared_library/fragment64.h"
+#include "36300.h"
+#include "38A00.h"
+#include "3D630.h"
+#include "4CC20.h"
+#include "3A00.h"
+#include "8470.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void Font_DisableTwoCycleTexturing(void);
@@ -18,8 +28,6 @@ void func_800499EC(void);
 
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState(void);
 void func_83500020(s32 arg0, s32 arg1) {
     s32 pad[2];
     if (arg0 == 0) {
@@ -35,7 +43,6 @@ void func_83500020(s32 arg0, s32 arg1) {
     }
 }
 
-extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, s32);
 extern f32 D_80088E50[];
 
 s32 func_83500124(s32 arg0, s32 arg1) {
@@ -94,8 +101,6 @@ void func_8350026C(void) {
     func_8003F018((s32) &D_83503F70);
 }
 
-extern u8 *func_87F0328C(u8 *arg0, s32 arg1, f32 x, f32 y, f32 z, f32 scale, s32 arg6);
-extern u32 func_8003570C(void);
 #define RAND01() (func_8003570C() / 4294967296.0f)
 void func_83500300(void) {
     static f32 D_83503CDC = -40.0f;
@@ -161,7 +166,6 @@ void func_83500300(void) {
 /* mkdraft:func_83500708 begin */
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 
@@ -281,7 +285,6 @@ void func_83500C14(void) {
 
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 
@@ -333,7 +336,6 @@ void func_835012C8(void) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-extern void func_800226C0(s32);
 #define ROUND_MAX3(x) ((x) + ((x) > 0 ? 0.5f : -0.5f))
 #define BE0 (*(f32 *)((u8 *)&D_83503BA8 + 0x38))
 void func_8350182C(void) {
@@ -412,12 +414,8 @@ void func_83501D3C(void) {
 
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 *func_8004CA60(u8 *);
 // PORT: func_8004D19C is declared in port_types.h
-extern void func_800226C0(s32);
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-extern void func_87F0DC3C(u8 *);
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 extern f32 D_80087E50[];
@@ -725,14 +723,10 @@ void func_83502BFC(void)
 /* mkdraft:func_83502BFC end */
 
 /* mkdraft:func_83502EF0 begin */
-extern void GfxImage_FillCurrent(void *, u16);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
-extern void func_80008648(void);
 extern void BgStage_DrawFrame(void);
 extern void Geo_RenderRootNode(u8 *);
 extern void func_800468A0(u8 *);
-extern void func_83502BFC(void);
-extern void func_87F0DFB4(void *);
 
 
 void func_83502EF0(void) {
@@ -833,7 +827,6 @@ void func_83503048(void)
 /* mkdraft:func_83503048 end */
 
 /* mkdraft:func_83503188 begin */
-extern void func_800226C0(s32);
 
 // Arena timer state; D_83503BA8+0xC / +0x10 are its two counters.
 // func_835034A8 (below in this file) drives the same block.
@@ -881,7 +874,6 @@ void func_83503188(void) {
 /* mkdraft:func_83503188 end */
 
 /* mkdraft:func_83503324 begin */
-extern void func_800226C0(s32);
 
 
 void func_83503324(void) {
@@ -962,9 +954,6 @@ void func_835034A8(void)
   }
 }
 extern unk_D_83503B00 D_83503B00;
-extern u8 StageContext_GetFadeMode(void);
-extern s32 StageFade_StartFromOpaque(s32);
-extern void func_87F0DBFC(u8 *, s32, u8, s32);
 void func_83503548(void) {
     s32 mode;
 

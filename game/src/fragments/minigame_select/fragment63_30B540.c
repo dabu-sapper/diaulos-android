@@ -1,5 +1,10 @@
 #include "global.h"
 #include "fragment63.h"
+#include "517E0.h"
+#include "dp_intro.h"
+#include "35D40.h"
+#include "3280.h"
+#include "8470.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_87E126B4(s32);
@@ -10,15 +15,12 @@ void func_87F0D5B8(u8*);
 extern void func_87E0C5E4(void *);
 extern void func_87E12BE8(void *);
 extern void func_87E15324(void *);
-extern void func_87E11B30(s32);
 extern void func_87E10EA8(s32);
 extern void func_87E10F2C(s32);
 extern void func_87E0168C(s32, s32, s32);
 
 
 extern void func_80051D64(s32, s32);
-extern void func_8005493C(u16 *);
-extern void func_80054974(u16 *);
 extern void func_80054E48(s32);
 extern void func_80055948(s32);
 void func_87E07BD0(void) {
@@ -35,8 +37,6 @@ void func_87E07BD0(void) {
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_80055948(s32);
-extern void func_8005493C(u16 *);
-extern void func_80054974(u16 *);
 extern void func_80051D64(s32, s32);
 extern void func_80054E48(s32);
 void func_87E07C20(s32 arg0) {
@@ -52,7 +52,6 @@ void func_87E07C20(s32 arg0) {
     main_pool_pop_state(0x4D475346);
 }
 
-extern void func_87E07C20(s32);
 void func_87E07C90(void) {
     func_87E07C20(2);
 }
@@ -62,10 +61,7 @@ void func_87E07CB0(void) {
 }
 
 /* mkdraft:func_87E07CD0 begin */
-extern s32 func_8003514C();
 extern void Audio_PlayDefaultSound(s32);
-extern void func_87E07C90();
-extern void func_87E07CB0();
 extern void *D_80087200;
 
 
@@ -327,8 +323,6 @@ void func_87E081A0(void *arg0) {
 }
 /* mkdraft:func_87E081A0 end */
 
-extern void func_87E080F8(s32);
-extern void func_87E01628(void);
 // PORT: main_pool_pop_state is declared in main_pool.h
 void func_87E082E4(void *arg0, s32 arg1) {
     *(s32 *)((u8 *)arg0 + 0) = arg1;
@@ -364,7 +358,6 @@ s32 func_87E0835C(void *arg0, s32 arg1) {
 }
 
 
-extern s32 func_87E016D8(void *);
 extern void func_87E155E8(void *, s32, s32, void *, s32, s32);
 
 
@@ -481,7 +474,6 @@ void func_87E085CC(u8 *arg0, s32 arg1) {
     func_87E0168C(3, 140, 20);
 }
 
-extern void func_87E0ADA8(u8 *, s32, s32 *, s32, s32);
 void func_87E087B0(void *arg0) {
     main_pool_push_state(0x434D5456);
     func_87E0ADA8((u8 *)arg0 + 0x24, 0, (s32 *)(*(s32 *)((u8 *)arg0 + 0x20) + 0x2188), 9, 5);
@@ -489,8 +481,6 @@ void func_87E087B0(void *arg0) {
     func_87E0AC8C((u8 *)arg0 + 0x24);
 }
 
-extern void func_87E01628();
-extern void func_87E0AC6C(s32);
 // PORT: main_pool_pop_state is declared in main_pool.h
 
 void func_87E08810(s32 arg0) {
@@ -502,7 +492,6 @@ void func_87E08810(s32 arg0) {
 extern void func_87E0D8EC(void *);
 extern void func_87E127FC(void *);
 extern void func_87E10E64(s32);
-extern void func_87E10F50(s32);
 extern void func_87E10EA8(s32);
 extern void func_87E10F2C(s32);
 extern void func_87E0168C(s32, s32, s32);
@@ -523,8 +512,6 @@ void func_87E08844(s32 arg0, s32 arg1) {
     func_87E10F2C(-1);
     func_87E0168C(3, 0x8C, 0x14);
 }
-extern s32 func_87E07DD0(s32);
-extern void func_87E11B30(s32);
 extern void func_87E10E64(s32);
 extern void func_87E10EA8(s32);
 extern void func_87E10F2C(s32);
@@ -607,7 +594,6 @@ void func_87E088E0(F63_088E0_Owner *p) {
 
 extern void func_87E0C628(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30F070.c
 extern void func_87E0DAE0(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_310270.c
-extern void func_87E12674(s32, s32);
 extern void func_87E14FF4(u8 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_317060.c
 extern void func_87E179F4(u8 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_319010.c
 extern void func_87F0D48C(u8 *arg0, void *arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32FE10.c
@@ -621,9 +607,6 @@ void func_87E08B14(s32 arg0) {
     func_87F0D48C(arg0 + 0x1970, *(s32 *)((u8 *)arg0 + 0x20), 0);
 }
 
-extern void func_87E0BE28(s32);
-extern void func_87E0CD84(s32);
-extern void func_87E12D28(s32);
 extern void func_87E1532C(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_317060.c
 void func_87E08B90(s32 arg0) {
     func_87E0BE28(arg0 + 0x60);
@@ -634,11 +617,7 @@ void func_87E08B90(s32 arg0) {
     main_pool_pop_state(0x434D4C42);
 }
 
-extern void func_87E08B14(s32);
-extern void func_87E08844(s32, s32);
-extern void func_87E015C0(s32);
 extern void func_80021ED8(s32);
-extern void func_87E0D41C();
 void func_87E08BEC(s32 arg0, void *arg1) {
     main_pool_push_state(0x4D47434D);
     *(s32 *)(arg0 + 0x1C) = 0;
@@ -670,12 +649,7 @@ void func_87E08BEC(s32 arg0, void *arg1) {
 }
 
 extern s32 func_87E0B0EC(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30E370.c
-extern void func_87E08810(s32);
-extern void func_87E08B14(s32);
-extern void func_87E08844(s32, s32);
-extern void func_87E015C0(s32);
 extern void func_80021ED8(s32);
-extern void func_87E082E4(void *, s32);
 void func_87E08CD8(s32 arg0) {
     s32 sp24;
     s32 temp_v0;
@@ -746,22 +720,14 @@ s32 func_87E08E8C(u8 *state, s32 port, u32 threshold) {
 }
 
 /* mkdraft:func_87E08EF0 begin */
-extern s32 func_80001FF0(void);
 extern void Audio_PlayDefaultSound(s32);
 extern s32 func_87F0E610(u8 *, u8 *);
 extern void func_87E17B34(u8 *);
-extern void func_87E17DAC(u8 *, s32);
 extern void func_87E17EB8(u8 *);
 extern void func_87E0C590(u8 *, s32);
 extern void func_87E0D43C(u8 *);
 extern s32 func_87E0F144(u8 *, s32);
 extern void func_87E12AA0(void *arg0, s32 arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_select/fragment63_315A90.c
-extern void WidgetTree_RunMessagePanelSilent_fragment63(s32, s32);
-extern void func_87E0C608(u8 *, s32);
-extern void func_87E12CB8(s32);
-extern void func_87E12B34(s32);
-extern void func_87E06D8C(u8 *, s32);
-extern void func_87E07AC4(u8 *, s32);
 
 
 void func_87E08EF0(void *arg0) {
@@ -936,16 +902,10 @@ void func_87E094C0(void *arg0) {
 }
 
 /* mkdraft:func_87E09514 begin */
-extern s32 func_80001FF0(void);
 extern void Audio_PlayDefaultSound(s32);
-extern s32 func_87E07ED8(s32);
-extern s32 func_87E08E8C(u8 *, s32, u32);
-extern void func_87E085CC(u8 *, s32);
 extern void func_87E0C4B4(u8 *);
-extern void func_87E10F50(s32);
 extern void func_87E10EA8(s32);
 extern void func_87E10F2C(s32);
-extern void func_87E11B30(s32);
 
 
 void func_87E09514(F63_088E0_Owner *arg0) {
@@ -981,11 +941,8 @@ void func_87E09514(F63_088E0_Owner *arg0) {
 /* mkdraft:func_87E09514 end */
 
 /* mkdraft:func_87E09654 begin */
-extern s32 func_80001FF0(void);
 extern void Audio_PlayDefaultSound(s32);
 extern void func_87E0168C(s32, s32, s32);
-extern void func_87E08844(s32, s32);
-extern s32 func_87E08E8C(u8 *, s32, u32);
 extern void func_87E0C4B4(u8 *);
 extern void func_87E0D3C0(void *);
 extern void func_87E0D3F4(void *);
@@ -993,11 +950,6 @@ extern void func_87E0D75C(void *);
 extern s32 func_87E0D7D8(void *);
 extern void func_87E10EA8(s32);
 extern void func_87E10F2C(s32);
-extern void func_87E10F50(s32);
-extern void func_87E11B30(s32);
-extern void func_87E12C1C(s32);
-extern void func_87E12C50(s32);
-extern void func_87E12C84(s32);
 
 
 void func_87E09654(u8 *arg0) {
@@ -1134,7 +1086,6 @@ block_18:
 /* mkdraft:func_87E09654 end */
 
 s32 func_87E07ED8(s32);
-extern s32 func_87E08E8C(u8 *, s32, u32);
 
 // Forward the selected-port or elapsed-threshold result to the state handlers.
 s32 func_87E09BDC(void *arg0, s32 arg1) {
@@ -1149,14 +1100,10 @@ s32 func_87E09BDC(void *arg0, s32 arg1) {
     return func_87E08E8C(arg0, var_a1, arg1);
 }
 
-extern s32 func_80001FF0(void);
 extern void func_80027774(u16, u8);
 extern void Audio_PlayDefaultSound(s32);
 extern s32 ListSlots_UpdateState(u8 *);
 extern void func_87E15478(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_317060.c
-extern void func_87E154E4(s32);
-extern void func_87E14F98(s32);
-extern void func_87E10F50(s32);
 
 void func_87E09C20(s32 arg0) {
     s32 sp2C;
@@ -1285,14 +1232,11 @@ void func_87E09F20(u8 *arg0) {
         func_87E07CD0();
     }
 }
-extern s32 func_87E07ED8(s32);
-extern void func_87E14F98(s32);
 extern void func_87F0F3E4(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_3312D0.c
 extern void func_87E10EA8(s32);
 extern void func_87E10F2C(s32);
 extern s32 func_87E15698(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_317060.c
 extern s32 func_87F0F2B8(void *, s32); // PORT: void * where the definition takes a pointer
-extern void func_87E10F50(s32);
 extern void func_87F0F390(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_3312D0.c
 
 void func_87E0A1B8(s32 arg0) {
@@ -1329,7 +1273,6 @@ void func_87E0A1B8(s32 arg0) {
     }
 }
 
-extern s32 StageFade_StartFromTransparent(s32);
 // After the rate-derived delay, wait for confirmation and enter the fade state.
 void func_87E0A2D4(void *arg0) {
     s32 threshold;
@@ -1380,9 +1323,7 @@ void func_87E0A2D4(void *arg0) {
     }
 }
 
-extern void func_87E082E4(void *, s32);
 u8 StageContext_GetFadeMode(void);
-extern void StageFade_StartFromOpaque(s32);
 void func_87E0A5BC(void *arg0) {
     if (StageContext_GetFadeMode() == 1) {
         if ((u32) (*(u32 *)((u8 *)(arg0) + (0x7B8))) >= 6U) {
@@ -1419,8 +1360,6 @@ s32 func_87E0A620(void *arg0) {
 }
 /* mkdraft:func_87E0A620 end */
 
-extern void func_87E0C8DC(s32);
-extern void func_87E0F124(s32);
 extern void func_87E17D40(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_319010.c
 
 void func_87E0A724(s32 arg0) {
@@ -1446,8 +1385,6 @@ void func_87E0A7A0(s32 arg0) {
     func_87E00590();
 }
 
-extern void func_87E0C8DC(s32);
-extern void func_87E0F124(s32);
 
 void func_87E0A7C8(s32 arg0) {
     func_87E0C8DC(arg0 + 0x60);
@@ -1491,13 +1428,6 @@ void func_87E0A8E0(s32 arg0) {
     WidgetTree_OpenMessagePanel_fragment63(arg0 + 0x644);
 }
 
-extern void func_87E0B6D4(s32);
-extern void func_87E0A7A0(s32);
-extern void func_87E0A7C8(s32);
-extern void func_87E0A800(s32);
-extern void func_87E0A838(s32);
-extern void func_87E0A870(s32);
-extern void func_87E0A8A8(s32);
 
 void func_87E0A918(s32 arg0) {
     switch (*(u32 *)((u8 *)arg0 + 4)) {

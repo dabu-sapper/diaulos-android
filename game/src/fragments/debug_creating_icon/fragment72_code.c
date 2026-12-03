@@ -1,5 +1,16 @@
 #include "global.h"
 #include "fragment72.h"
+#include "8470.h"
+#include "audio_cue_dispatch.h"
+#include "36220.h"
+#include "3280.h"
+#include "44E70.h"
+#include "7A50.h"
+#include "78D0.h"
+#include "3EA20.h"
+#include "65820.h"
+#include "4CC20.h"
+#include "47580.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void Font_DisableTwoCycleTexturing(void);
@@ -89,7 +100,6 @@ void func_8F400020(void) {
 }
 
 extern void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2);// PORT: as defined in game/src/4420.c
-s32 func_800356CC(s32);
 
 void func_8F400198(void) {
     s32 temp_v0;
@@ -98,7 +108,6 @@ void func_8F400198(void) {
     Dma_CopyChunks(D_8F4020E4, temp_v0, temp_v0 + 0xBDC);
 }
 
-extern void func_800226C0(s32);
 extern void *D_80087200;
 extern s32 func_80042FBC(void *, s32);
 extern s32 func_8004B7E0(s32, void *);
@@ -648,8 +657,7 @@ void func_8F401464(void) {
 
 // Close to fragment20's func_82609938; also skips drawing when arg5 is not positive.
 //@src/fragments/20/fragment20_12C460.c
-extern void func_80046204(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+// PORT: func_80046204 is declared in 44E70.h
 void func_8F4015FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 temp_v0;
     s32 var_s0;
@@ -667,8 +675,6 @@ void func_8F4015FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 }
 
 extern void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2);// PORT: as defined in game/src/4420.c
-extern s32 func_800356CC(s32);
-extern void func_800226C0(s32);
 extern void func_8F4001CC(void);
 extern void *D_80087200;
 extern Gfx *D_800D0510;
@@ -696,7 +702,6 @@ void func_8F401750(void) {
 
 /* mkdraft:func_8F401828 begin */
 extern u8 D_80094E38[];
-extern void Gfx_DrawTextureRgba16(s16, s16, s16, s16, u8 *, s16, s32);
 #define GFX_DL (*(Gfx **)&D_800D0510)
 
 // Draw the 40x40 preview thumbnail of grid cell D_8F402102: column (*index % 16) and
@@ -725,8 +730,6 @@ void func_8F401828(void) {
 }
 /* mkdraft:func_8F401828 end */
 
-extern void GfxImage_FillCurrent(void *, u16);
-extern s32 func_80008648(void);
 extern void BgStage_DrawFrame(void);
 extern s32 func_80043E70(u8 *arg0, s32 arg1);// PORT: as defined in game/src/44300.c
 extern void func_8F400EE0(s32, s32);
@@ -767,7 +770,6 @@ void func_8F401918(s32 arg0) {
     func_8F400EE0(sp1C, sp18);
     func_80008648();
 }
-extern void func_800226C0(s32);
 extern void *D_80087200;
 
 s32 func_8F401A08(s16 *arg0) {
@@ -814,7 +816,6 @@ s32 func_8F401A08(s16 *arg0) {
     }
     return sp1C;
 }
-extern void func_800226C0(s32);
 extern void func_8F4001CC();
 extern void *D_80087200;
 s32 func_8F401B74(s32 arg0) {
@@ -830,8 +831,6 @@ s32 func_8F401B74(s32 arg0) {
 }
 
 extern void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2);// PORT: as defined in game/src/4420.c
-extern s32 func_800356CC(s32);
-extern void func_800226C0(s32);
 extern void func_8F4001CC(void);
 extern void *D_80087200;
 s32 func_8F401BC4(s32 arg0) {
@@ -849,8 +848,6 @@ s32 func_8F401BC4(s32 arg0) {
 }
 
 /* mkdraft:func_8F401C30 begin */
-extern u8 StageContext_GetFadeMode(void);
-extern s32 StageFade_StartFromTransparent(s32 duration);
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
 
@@ -912,9 +909,6 @@ s32 func_8F401C30(s32 arg0) {
 /* mkdraft:func_8F401C30 end */
 
 /* mkdraft:func_8F401D88 begin */
-extern void ModelAnim_SetFrame(u8 *arg0, s16 value);
-extern s32 StageFade_StartFromOpaque(s32 duration);
-extern void func_800086A4(s32 frames);
 extern s32 func_80043064();
 extern s32 func_80043678(u8 *arg0);// PORT: as defined in game/src/43700.c
 extern s32 func_8004B7E0(s32, void *);
@@ -924,7 +918,6 @@ extern f32 func_8004BAE8(s32, s32);
 extern s16 func_8004BB58(s32, s32);
 extern s32 func_8004BBA8(s32, s32, void *);
 extern s32 func_8004BC6C(s32, s32);
-extern void func_80064D28(void);
 
 
 void func_8F401D88(void) {
@@ -965,23 +958,17 @@ void func_8F401D88(void) {
 /* mkdraft:func_8F401D88 end */
 
 extern void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2);// PORT: as defined in game/src/4420.c
-extern s32 func_800356CC(s32);
-extern void func_800226C0(s32);
 extern void func_8F4001CC(void);
 extern void *D_80087200;
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
 extern void func_8004C4B0(s32);
-extern void func_80047588(s32, s32);
 extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 // PORT: func_80008514 is declared in port_types.h
-extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern void Gfx_FreeDisplayListBuffers(void);
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];

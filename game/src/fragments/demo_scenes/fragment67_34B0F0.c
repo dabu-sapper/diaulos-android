@@ -1,5 +1,15 @@
 #include "global.h"
 #include "fragment67.h"
+#include "47580.h"
+#include "8470.h"
+#include "78D0.h"
+#include "3280.h"
+#include "audio_cue_dispatch.h"
+#include "36300.h"
+#include "7A50.h"
+#include "65820.h"
+#include "4420.h"
+#include "71E10.h"
 
 // PORT: .bss in the decomp's assembly; a pointer here, so the port defines it (the lifter sizes .bss as N64 words)
 void *D_8291BC48;
@@ -99,7 +109,6 @@ void func_8290E76C(void) {
 
 
 extern unk_D_8291BC68 D_8291BC68;
-extern void func_800226C0(s32);
 
 s32 func_8290E81C(void) {
     if (D_8291BC68.text[D_8291BC68.index] == 0) {
@@ -121,7 +130,6 @@ s32 func_8290E81C(void) {
 }
 
 extern u8 *D_80087200;
-extern s32 Math_StepToS32(s32, s32, s32, s32);
 
 void func_8290E8D8(void) {
     switch (D_8291BC50.unk_08) {
@@ -250,7 +258,6 @@ void func_8290EAC0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 // Close to Pokemon Stadium's BattleHud_DrawGradientRect; GS takes the vertex alpha as arg6
 // instead of 0xFF, sets G_SHADE | G_SHADING_SMOOTH, and draws with G_RM_XLU_SURF instead
 // of G_RM_OPA_SURF.
-extern GfxImage *func_8000731C(void);
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
@@ -329,13 +336,6 @@ extern Gfx D_80094E38[];
 extern void func_800468A0(u8 *);
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
-extern s32 func_80049148(s32, s32, const char *, ...);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_8004989C(s32);
-extern void func_800495BC(s32, s32, const char *, ...);
-extern void func_800499EC(void);
 
 void func_8290F42C(void) {
     s32 w;
@@ -423,15 +423,12 @@ void func_8290F42C(void) {
 }
 
 
-extern void BgStage_DrawFrame(void);
-extern void func_80008648(void);
 void func_8290FA00(void) {
     BgStage_DrawFrame();
     func_8290F42C();
     func_80008648();
 }
 
-extern void StageFade_StartFromOpaque(s32);
 extern void func_80021ED8(s32);
 void func_8290FA30(void) {
     s32 var_s0;
@@ -448,14 +445,12 @@ void func_8290FA30(void) {
     D_8291BC44 = 0;
 }
 
-extern void func_80064D28(void);
 void func_8290FA9C(void) {
     func_80064D28();
     func_8290E8D8();
     func_8290FA00();
 }
 
-extern void StageFade_StartFromTransparent(s32);
 extern void func_800225C4(s32);
 void func_8290FACC(void) {
     s32 var_s0;
@@ -476,11 +471,8 @@ void func_8290FB1C(void) {
 /* mkdraft:func_8290FB3C begin */
 extern u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);// PORT: as defined in game/src/4420.c
 extern s32 Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
-extern s32 Gfx_FreeDisplayListBuffers(void);
-extern s32 Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_80008514 is declared in port_types.h
-extern s32 func_80008574(void);
 extern u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47580.c
 extern s32 func_80047610(void);
 // PORT: func_8004C09C is declared in port_types.h
@@ -488,7 +480,6 @@ extern s32 func_8004C398(void);
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C8C0(s32);
 // PORT: func_8004D690 is declared in port_types.h
-extern s32 func_800718B8(s32);
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: D_1000000 is declared in 229E0.h

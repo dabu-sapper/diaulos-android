@@ -1,5 +1,11 @@
 #include "global.h"
 #include "fragment44.h"
+#include "47580.h"
+#include "3A00.h"
+#include "3280.h"
+#include "3E40.h"
+#include "269B0.h"
+#include "4EE50.h"
 
 
 void func_8AF035E0(void *arg0) {
@@ -97,7 +103,6 @@ void func_8AF037EC(void) {
 
 extern void func_800231A0(s32, u32, s32, s32);
 extern void func_800238C4(void);
-extern void func_80026068(u32);
 extern s32 func_80026098();
 extern s32 func_800504BC(s16 *);
 
@@ -620,11 +625,6 @@ s32 func_8AF0455C(s32 arg0, u8 *arg1) {
     return 0;
 }
 extern s32 func_800504BC(s16 *);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, void *, s32);
-extern void func_800499EC(void);
 // PORT: func_8004C874 is declared in port_types.h
 void func_8AF04894(s32 arg0, u8 *arg1) {
     s16 pos[5];
@@ -712,7 +712,7 @@ s32 func_8AF04A54(s32 arg0, u8 *arg1) {
 }
 /* mkdraft:func_8AF04A54 end */
 
-extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
+// PORT: func_8004E308 is declared in 4EE50.h
 extern s32 func_8AC06D8C(s32, s32);
 void func_8AF04C50(void *arg0, s32 arg1, u8 *arg2) {
     void *callback = func_8AF0455C;
@@ -732,7 +732,7 @@ void func_8AF04C50(void *arg0, s32 arg1, u8 *arg2) {
     }
 }
 
-extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
+// PORT: func_8004E308 is declared in 4EE50.h
 extern s32 func_8AC06D8C(s32, s32);
 void func_8AF04CC8(void *arg0, s32 arg1, u8 *arg2) {
     void *callback = func_8AF044C4;
@@ -814,7 +814,7 @@ s32 arg1;
 
 extern s32 func_8AC06D8C(s32, s32);
 extern void func_8AC03C28(void);
-extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
+// PORT: func_8004E308 is declared in 4EE50.h
 void func_8AF04E8C(s32 arg0) {
     s32 result;
     s32 i;
@@ -831,7 +831,7 @@ void func_8AF04E8C(s32 arg0) {
 
 /* mkdraft:func_8AF04F38 begin */
 extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
+// PORT: func_8004E308 is declared in 4EE50.h
 extern void func_8AC04604(void);
 
 void func_8AF04F38(s32 arg0) {
@@ -856,7 +856,7 @@ void func_8AF04F38(s32 arg0) {
 /* mkdraft:func_8AF04F38 end */
 
 extern void *func_8004DC6C(s32);
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
+// PORT: func_8004EB58 is declared in 4EE50.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h

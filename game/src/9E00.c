@@ -1,6 +1,8 @@
 #include "global.h"
 #include "controller.h"
 #include "9E00.h"
+#include "6670.h"
+#include "dp_intro.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: Memmap_GetLoadedFragmentVaddr is declared in memmap.h
@@ -14,8 +16,6 @@ void crash_screen_sleep(s32 ms) {
     while (osGetTime() < cycles) {}
 }
 
-extern void Cont_StartReadInputs(void);
-extern void func_80005F0C(void);
 void crash_screen_wait_for_button_combo(void) {
     s32 result = 0;
     s32 index = 0;
@@ -43,7 +43,6 @@ void crash_screen_wait_for_button_combo(void) {
 }
 
 #define CRASH_SCREEN (*(CrashScreenView *)D_800D05B0)
-extern f32 func_80002090(void);
 void crash_screen_draw_rect(s32 x, s32 y, s32 width, s32 height) {
     u16* ptr;
     s32 i;
@@ -114,7 +113,6 @@ void crash_screen_draw_glyph(s32 x, s32 y, s32 glyph) {
 void *crash_screen_copy_to_buf(void *dest, const void *src, s32 size) { return (u8 *)memcpy(dest, src, size) + size; }
 
 #include <stdarg.h>
-extern void crash_screen_draw_glyph(s32, s32, s32);
 void crash_screen_printf(s32 x, s32 y, const char *fmt, ...) {
     signed char *ptr;
     s32 glyph;

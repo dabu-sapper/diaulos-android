@@ -1,5 +1,11 @@
 #include "global.h"
 #include "fragment64.h"
+#include "3280.h"
+#include "3A00.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "4EE50.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 func_80001FF0(void);
@@ -363,13 +369,12 @@ extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as 
 
 extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
 
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
+// PORT: func_8004EB58 is declared in 4EE50.h
 
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 
 extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/src/4CC20.c
 
-extern s32 func_8004C8C0(s32);
 
 extern void func_87F0A6C8(TreeNode_80050428 *arg0, s32 arg1, u32 *arg2, u32 *arg3);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32D260.c
 
@@ -541,13 +546,7 @@ func_87F06734(arg0, arg1, arg2);
 extern Gfx *D_800D0510;
 extern f32 D_80087E50[];
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004D1FC(void *);
 extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);// PORT: as defined in game/src/47580.c
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 
 void func_87F0785C(u8 *arg0) {

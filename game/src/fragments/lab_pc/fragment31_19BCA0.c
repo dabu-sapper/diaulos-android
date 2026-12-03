@@ -1,6 +1,8 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment31.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: Util_Malloc is declared in port_types.h
@@ -11,7 +13,6 @@ void func_88004990(u8, u8);
 
 
 extern void Input_SetRepeatController(s32);
-extern s32 D_880068B8;
 
 void func_88228A20(void) {
     Input_SetRepeatController(D_80087200);
@@ -19,7 +20,6 @@ void func_88228A20(void) {
 }
 
 extern s32 D_880068B4;
-extern void func_88001900(void);
 // PORT: Util_Free is declared in port_types.h
 void func_88228A48(void) {
     Cleanup_88228A48 *state = (Cleanup_88228A48 *)D_88234890;

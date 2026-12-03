@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment31.h"
+#include "3E40.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void LabPC_OpenMessageDialog(s8*, s16, s16, s32, u8, u8, u8, u8, u8, s32*, s32*, s32*, void*);
@@ -9,7 +10,6 @@ u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8, s32*, s32*, s32*, s32
 
 
 extern s32 D_882345F4;
-extern s32 D_880068B8;
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -44,7 +44,6 @@ void func_8822B580(s32 arg0) {
 }
 extern void Input_SetRepeatController(s32);
 extern s32 D_80087200;
-extern s32 D_880068B8;
 
 void func_8822B614(void) {
     Input_SetRepeatController(D_80087200);

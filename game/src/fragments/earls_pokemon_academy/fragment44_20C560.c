@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment44.h"
+#include "641E0.h"
+#include "4CC20.h"
+extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_8AC00738(void);
@@ -19,9 +22,7 @@ s32 func_8AF1E2F0(u8 arg0, u8 arg1) {
     return 0;
 }
 
-extern u8 func_80063804(u8);
 extern s32 func_80064474(u8, u16);
-extern u8 func_8AF01654(u8);
 // Writes to arg0, terminated by -1, each species from func_80063804(1) through
 // func_80063804(251) whose nibble-packed group byte (func_8AF01654) has arg1
 // in either nibble (func_8AF1E2F0). Other than for groups 13 and 15, the

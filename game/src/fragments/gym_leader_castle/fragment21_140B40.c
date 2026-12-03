@@ -1,5 +1,18 @@
 #include "global.h"
 #include "fragment21.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4EE50.h"
+#include "4F800.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "36220.h"
+#include "517E0.h"
+#include "fragments/battle_setup_ui_support/fragment18.h"
+#include "3280.h"
+#include "3A00.h"
+#include "8470.h"
+extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: func_80004B4C is declared in port_types.h
@@ -12,15 +25,12 @@ void func_82507BD0(void);
 
 /* Declarations carried over from fragment21_13FFA0.c, which this file
  * continued before func_82500780 was given its own file. */
-extern s32 D_82508F80;
 extern f32 D_80088E50[];
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
-extern void func_82502120(void *, void *, s32, s32, s32);
 extern u8 D_80094E78[];
 extern s32 func_8004D1FC(u8 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 s32 func_825001F8(s32 arg0, void *arg1);
 #ifndef ROUND_MAX
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
@@ -81,7 +91,6 @@ extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 s32 func_82500D68(s32 arg0, u8 *arg1) {
     s32 pad0; // FAKE
     s32 index;
@@ -212,10 +221,9 @@ extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
+// PORT: func_8004EB58 is declared in 4EE50.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void *func_8005049C(void *, s32);
-extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
+// PORT: func_8004E308 is declared in 4EE50.h
 void func_825012B4(void) {
     u8 *cfg;
     u8 *base; // FAKE
@@ -446,9 +454,6 @@ void func_82501754(u16 *arg0) {
     }
 }
 
-extern void func_800226C0(s32);
-extern s32 func_8250865C(void);
-extern s32 Fragment21_SetRecordColorTransition(s32, void *, s16, s16, s16, s16, s32);
 void func_82501814(u16 *arg0_) {
     static s16 D_825087C0 = 0x1E;
     static s16 D_825087C4 = 0xA;
@@ -567,9 +572,7 @@ void func_82501CDC(void *arg0) {
 }
 
 
-extern void func_800226C0(s32);
 extern void func_800225C4(s32);
-extern s32 func_80001FF0(void);
 extern void func_82508620(void);
 
 void func_82501D18(Fragment21Fade *fade) {
@@ -662,8 +665,7 @@ void func_8250202C(void) {
 }
 
 extern void CellularTransition_Draw(void);
-extern s32 func_8250865C(void);
-extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
+// PORT: func_800503A4 is declared in 4F800.h
 void func_825020A8(void) { u32 index; if (D_82508F8C != 0) { CellularTransition_Draw(); if (func_8250865C() != 0) { index = D_82508F88 & 0xFF; func_800503A4(D_82508F9C[index]); } } }
 
 
@@ -802,7 +804,6 @@ void func_82502528(void) {
 extern s32 func_8006AB68(s32, s32, s32);
 extern void func_8004C4B0();
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_80049C70(s32 *, s32 *, void *);
 extern u8* func_8004E0F0(u8* destination, s32 id, s32 index);// PORT: as defined in game/src/4CC20.c
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
@@ -858,8 +859,6 @@ void func_82502634(s32 arg0, u16 arg1, u8 arg2, void *arg3, u8 *arg4, s32 arg5) 
 // loaded data. IDO shares one lui across the three stores, so the record is
 // defined here and pinned by datamig_bss.ld.
 // PORT: BinArchive_Open is declared in port_types.h
-extern s32 func_800356CC(s32);
-extern void func_80055EF0(void *, s32);
 void func_82502854(s32 arg0) {
     static struct { s32 archive; s16 unk4; s16 unk6; } D_82508D08 = { 0 };
     s32 enabled;
@@ -1102,19 +1101,11 @@ s32 func_82502E60(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4) {
 
 extern void func_82500780();
 // PORT: func_8004D690 is declared in port_types.h
-extern void func_800226C0(s32);
 extern void func_8004C8C0(s32);
 extern void Audio_RequestIfChanged(s32);
-extern s32 func_82502DDC(void *, s32, u16);
-extern s32 func_82502E20(void *, s32, s32);
-extern s32 func_82502E60(s32, s32, s32, void *, u16);
-extern s32 func_82501490(s32, s32, void *, u8, s32);
-extern void func_817000A4(void);
-extern void func_81700974(s32, s32, s32, s32, void *, void *, void *, s32);
-extern void func_81700C70(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 // PORT: func_8004C874 is declared in port_types.h
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
+// PORT: func_8004EB58 is declared in 4EE50.h
 void func_82502EBC(s32 arg0, s32 arg1) {
     static struct { s16 unk0; s16 unk2; s16 unk4; s16 unk6; } D_82508F70;
     s32 res;
@@ -1326,8 +1317,6 @@ void func_82503748(void) {
 }
 
 extern Gfx *D_800D0510;
-extern void func_82502120();
-extern void func_80046634();
 void func_82503750(void) {
     s32 pad[2];
     Color_RGBA8 prim;
@@ -1340,13 +1329,7 @@ void func_82503750(void) {
     func_80046634(D_82508D00);
 }
 
-extern void func_80008648();
-extern void BgStage_DrawFrame();
-extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
-extern void func_81700908();
-extern void func_825020A8();
-extern void func_82503750();
-extern void func_8250771C();
+// PORT: func_800503A4 is declared in 4F800.h
 s32 func_8250865C();
 
 void func_82503840(void) {
@@ -1382,12 +1365,6 @@ s32 func_82503954(s32 arg0) {
     return result;
 }
 
-extern s32 func_82503954(s32);
-extern s32 func_82501490(s32, s32, void *, u8, s32);
-extern s32 Fragment21_SetRecordColorTransition(s32, void *, s16, s16, s16, s16, s32);
-extern void func_800226C0(s32);
-extern void func_825015D8(u16);
-extern s32 func_80001FF0(void);
 extern void func_800225C4(s32);
 s32 func_82503988(void) {
     s32 ret;

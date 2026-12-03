@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment35.h"
+#include "4CC20.h"
 
 
 extern u8 *D_88601890;

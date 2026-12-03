@@ -1,15 +1,18 @@
 #include "global.h"
 #include "fragment71.h"
+#include "65820.h"
+#include "78D0.h"
+#include "7A50.h"
+#include "3280.h"
+#include "4420.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "517E0.h"
+#include "8470.h"
 
 
-extern void func_800476A0(void *, s32);
-extern void func_800476FC(void *, s32);
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_80047738(s32, s32, s32, s32);
-extern void func_80054210(void *);
 extern void func_8005487C(void *);
-extern void func_8005493C(void *);
-extern void func_80055EF0(void *, s32);
 void func_8F300020(void) {
     *(s16 *)D_8F300F20 = 0;
     *(s16 *)(D_8F300F20 + 2) = 0;
@@ -28,14 +31,6 @@ void func_8F300020(void) {
 void func_8F300020_padding(void) {}
 
 /* mkdraft:func_8F3000E8 begin */
-extern void Font_DisableTwoCycleTexturing(void);
-extern void Font_EnableTwoCycleTexturing(void);
-extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
-extern void func_800496A4(s32 a0, s32 a1);
-extern void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void func_800497E4(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
 // PORT: func_8004C874 is declared in port_types.h
 
 // Two-element halfword table at 0x8F300EAC (0x4E, 0x4F), indexed by the record
@@ -156,10 +151,6 @@ void func_8F3000E8(void) {
 }
 /* mkdraft:func_8F3000E8 end */
 
-extern void GfxImage_FillCurrent(s32 *, s32);
-extern void func_80008648();
-extern void BgStage_DrawFrame();
-extern void func_8F3000E8();
 extern u8 D_800D0510;
 
 void func_8F300770(void) {
@@ -170,10 +161,6 @@ void func_8F300770(void) {
 }
 
 extern u8 *D_80087200;
-extern void func_80054248(void *);
-extern void func_800548C4(void *);
-extern void func_80054974(void *);
-extern void func_80055F6C(void *, s32);
 extern void func_80051D64(s32, s32);
 
 // Bits 0x800/0x400 of the halfword at D_80087200 + 0xC move the cursor D_8F300E10
@@ -306,8 +293,6 @@ s32 func_8F3007B0(void) {
 }
 
 /* mkdraft:func_8F300AD0 begin */
-extern u8 StageContext_GetFadeMode(void);
-extern s32 StageFade_StartFromTransparent(s32);
 
 // Stage-1 update: 0 waits for the fade mode, 1 applies the controller-driven fade
 // value, 2 waits for func_8F3007B0, 3 advances once the fade mode reaches 1.
@@ -417,9 +402,6 @@ s32 func_8F300AD0(s32 arg0)
 }
 /* mkdraft:func_8F300AD0 end */
 
-extern void StageFade_StartFromOpaque(s32);
-extern void func_800086A4(s32);
-extern void func_80064D28();
 s32 func_8F300AD0(s32);
 void func_8F300CAC(void) {
     s32 temp_v0;
@@ -438,20 +420,12 @@ void func_8F300CAC(void) {
 
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
 extern void func_8004C4B0(s32);
-extern void func_8004C8C0(s32);
-extern void func_80047588(s32, s32);
-extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
-extern void func_80055A34(void);
 // PORT: func_80008514 is declared in port_types.h
-extern void func_80008574(void);
-extern void func_80055028(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern void Gfx_FreeDisplayListBuffers(void);
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];

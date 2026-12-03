@@ -1,5 +1,10 @@
 #include "global.h"
 #include "fragment44.h"
+#include "4CC20.h"
+#include "638E0.h"
+#include "641E0.h"
+extern void _bzero(s32 *, s32);
+extern void _bzero(s32 *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_800495BC(s32, s32, const char*, ...);
@@ -36,10 +41,6 @@ void func_8AF166E0(u8* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8
     *(unk_func_8AF145B4*)(arg0 + 40) = *arg13;
 }
 
-extern u8 func_80063804(u8);
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
-extern s16 func_8AF01530(s16);
 // Lists in D_8AF33DC0, terminated by -1, every species from func_80063804(1)
 // through func_80063804(251) whose first or second type (func_8006397C,
 // func_800639C0) maps through func_8AF01530 to arg0; D_8AF340BC counts them.
@@ -259,9 +260,6 @@ s32 func_8AF16EB0(u8 arg0) {
 /* mkdraft:func_8AF16EF0 begin */
 // PORT: func_8004C874 is declared in port_types.h
 // PORT: func_8004C54C is declared in port_types.h
-extern u8 func_80062D98(u8);
-extern s16 func_8AF01530(s16);
-extern s32 func_8AF16EB0(u8);
 
 
 void func_8AF16EF0(s16 arg0) {

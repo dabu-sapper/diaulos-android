@@ -1,10 +1,23 @@
 #include "global.h"
 #include "fragment66.h"
-
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void func_8004E308(void*, void*, void*);
-void* func_8005049C(void*, s32);
-
+// PORT: func_8004E308 is declared in 4EE50.h
+// PORT: func_8005049C is declared in 4F800.h
+#include "4420.h"
+#include "47580.h"
+#include "4EE50.h"
+#include "4F800.h"
+#include "65820.h"
+#include "78D0.h"
+#include "7A50.h"
+#include "dp_intro.h"
+#include "39C70.h"
+#include "3D630.h"
+#include "44E70.h"
+#include "3280.h"
+#include "3A00.h"
+#include "40600.h"
+#include "4CC20.h"
 /* Two six-word bounds records used by the event callbacks and renderer. */
 static F66OutputBounds sFirstBounds;
 static F66OutputBounds sSecondBounds;
@@ -12,20 +25,16 @@ static F66OutputBounds sSecondBounds;
 static u8 sBoundsToViewGap[0x7D0];
 static F66OwnedViewPrefix sOwnedView;
 static u8 sViewToEventGap[0x2918];
-extern F66ViewState D_82E06138;
-extern s32 D_82E05650;
 
 
 #ifndef CC_CHECK
 F66RecView;
-extern F66RecView D_82E05968[100];
 #define F66_RECS ((F66RecView *)D_82E05968)
 #else
 #define F66_RECS ((F66RecView *)0)
 #endif
 #define F66_TIMERS ((F66Timer *)&D_82E07130)
 extern F66TimerTable D_82E04F84;
-extern s32 func_82E00E5C(s32, u8 *);
 
 
 s32 func_82E00020(s32 arg0, u8 *arg1) {
@@ -119,7 +128,6 @@ s32 func_82E0048C(s32 phase, u8 *memory) {
 /* Same storage as D_82E06138 (aliases.ld), with the callback's coordinate view.
  * Keep the direct scalar store separate from the following structured accesses. */
 extern F66ViewState D_82E06138_view;
-extern s32 D_82E05650;
 s32 func_82E00700(s32 kind, u8* event) {
     switch (kind) {
     case 0:
@@ -146,7 +154,6 @@ s32 func_82E00700(s32 kind, u8* event) {
     return 0;
 }
 
-extern s32 D_82E05650;
 s32 func_82E007F0(s32 arg0, u8 *arg1) {
     switch (arg0) {
     case 0:
@@ -163,7 +170,6 @@ s32 func_82E007F0(s32 arg0, u8 *arg1) {
 }
 
 /* mkdraft:func_82E00868 begin */
-extern s32 D_82E05650;
 extern s32 D_82E05948;
 extern s32 D_82E0594C;
 
@@ -226,17 +232,9 @@ s32 func_82E00868(s32 kind, void *data) {
 /* mkdraft:func_82E00868 end */
 
 extern s32 D_82E07C60[], D_82E07DF0[], D_82E07F80[], D_82E08110[], D_82E082A0[], D_82E08430[], D_82E088E0[], D_82E08750[];
-extern F66ViewState D_82E06138;
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_800498C4(void);
-extern void Font_EnableTwoCycleTexturing(void);
-extern void Font_DisableTwoCycleTexturing(void);
-extern void func_800496A4(s32, s32);
-extern void func_80049770(s32, s32, s32, s32, s32);
 /* Declared int-returning (the real one is void) so v0 stays pinned across the call, as in retail. */
 extern s32 func_80049828(s32, s32, s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, char *, s32);
-extern void func_800499EC(void);
 
 s32 func_82E00E5C(s32 kind, u8 *event) {
     s32 i;
@@ -382,7 +380,6 @@ s32 func_82E017E0(s32 kind, u8* event) {
     return 0;
 }
 
-extern s32 D_82E05650;
 s32 func_82E01898(s32 kind, u8* event) {
     s32 numerator = 5;
     s32 denominator = 6;
@@ -416,8 +413,6 @@ s32 func_82E019B0(s32 arg0, u8 *arg1) {
 }
 
 /* mkdraft:func_82E01A00 begin */
-extern F66ViewState D_82E06138;
-extern s32 D_82E05650;
 
 
 /* Initialize the alternate bounds and the view dimensions from node parameters. */
@@ -635,7 +630,6 @@ s32 func_82E02378(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern s32 D_82E05650;
 s32 func_82E0248C(s32 arg0, u8 *arg1) {
     s32 mode;
     switch (arg0) {
@@ -653,7 +647,6 @@ s32 func_82E0248C(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern s32 func_80001FF0(void);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
@@ -662,7 +655,6 @@ extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as 
 extern void ModelRenderer_InitDisplayRoots(void);
 // PORT: func_8003F018 is declared in port_types.h
 // PORT: main_pool_push_state is declared in main_pool.h
-extern void func_82E04040(s32);
 extern void func_80021ED8(s32);
 extern u8 D_82E04EB0[], D_82E04F1C[], D_82E04F50[];
 extern u8 D_82E05660[], D_82E057C8[];
@@ -691,19 +683,12 @@ void func_82E02508(void) {
 }
 
 extern void BgStage_DrawFrame(void);
-extern void GfxImage_FillCurrent(Gfx **, s32);
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
-extern void GfxImage_SetRenderTarget(Gfx **, void *);
-extern void func_82E02CA4(s32);
 // PORT: func_8004D690 is declared in port_types.h
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern void GeoRender_AdvanceFrameCounter(void);
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
-extern void func_800503A4(void *);
 extern void func_80008648(void);
-extern void func_82E02EB0(s32, s32, s32);
-extern void func_82E02F00(s32, s32, u8);
 extern Gfx *D_800D0510;
 extern s32 D_82E05654;
 void func_82E02658(void) {
@@ -772,8 +757,6 @@ s32 func_82E02828(s32 arg0) {
 
 extern void StageFade_StartFromOpaque(s32);
 extern void func_800086A4(s32);
-extern void func_80064D28();
-extern void func_82E02658();
 s32 func_82E02828(s32);
 void func_82E028D0(void) {
     s32 var_s0;
@@ -791,13 +774,9 @@ void func_82E028D0(void) {
 /* mkdraft:func_82E0292C begin */
 extern s32 func_80055948(s32);
 extern void func_80055EF0(void *, s32);
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern void Gfx_FreeDisplayListBuffers(void);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
 extern s32 func_8004C4B0(s32);
-extern u8 *func_80047588(s32, s32);
-extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 // PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
@@ -863,8 +842,6 @@ void func_82E02AA4(s32 arg0) {
 }
 /* mkdraft:func_82E02AA4 end */
 
-extern void Font_EndTexturedTextRendering_fragment66();
-extern void func_82E02AA4(s32);
 
 void func_82E02CA4(s32 arg0) {
     Font_EndTexturedTextRendering_fragment66();
@@ -881,8 +858,6 @@ void func_82E02CCC(s32 arg0, s32 arg1, s32 arg2)
  do { c0 = arg0; height = 0xF0; for (var_t4 = arg1; var_t4 < (arg1 + height); var_t4 += 6) { temp_t5 = var_t4 + 6; { Gfx *_g = D_800D0510++; _g->words.w1 = (u32) arg2; _g->words.w0 = 0xFD10013F; } { Gfx *_g = D_800D0510++; _g->words.w1 = 0x07080200; _g->words.w0 = 0xF510A000; } arg2 += 0xF00; { Gfx *_g = D_800D0510++; _g->words.w1 = 0; _g->words.w0 = 0xE6000000; } { Gfx *_g = D_800D0510++; _g->words.w0 = 0xF4000000; _g->words.w1 = 0x074FC014; } gDPPipeSync(D_800D0510++); { Gfx *_g = D_800D0510++; _g->words.w1 = 0x80200; _g->words.w0 = 0xF510A000; } { Gfx *_g = D_800D0510++; _g->words.w0 = 0xF2000000; _g->words.w1 = 0x4FC014; } { Gfx *_g = D_800D0510++; _g->words.w0 = (((((c0 + 0x140) << 2) & 0xFFF) << 0xC) | 0xE4000000) | ((temp_t5 << 2) & 0xFFF); _g->words.w1 = (((c0 << 2) & 0xFFF) << 0xC) | ((var_t4 << 2) & 0xFFF); } { Gfx *_g = D_800D0510++; _g->words.w1 = 0; _g->words.w0 = 0xE1000000; } { Gfx *_g = D_800D0510++; _g->words.w0 = 0xF1000000; _g->words.w1 = 0x04000400; } } } while (0);
 }
 
-extern void Font_EndTexturedTextRendering_fragment66(void);
-extern void func_82E02CCC(s32, s32, s32);
 void func_82E02EB0(s32 arg0, s32 arg1, s32 arg2) {
     Font_EndTexturedTextRendering_fragment66();
     func_82E02CCC(arg0, arg1, arg2);
@@ -1166,8 +1141,7 @@ void func_82E0393C(void) {
 // PORT: func_8003F1DC is declared in port_types.h
 extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8*, s32*);
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
-extern void func_82E0424C(s32);
+// PORT: func_8004EB58 is declared in 4EE50.h
 void func_82E04040(s32 scene) {
     void* allocation;
     u8* resource;
@@ -1286,7 +1260,6 @@ void func_82E0424C(s32 arg0) {
     }
 }
 
-extern F66RecView D_82E05968[100];
 extern s32 D_82E05948, D_82E0594C;
 void func_82E04734(void) {
     s32 i;
@@ -1300,7 +1273,6 @@ void func_82E04734(void) {
 
 extern Gfx *D_800D0510;
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
-extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 
 
 void func_82E047C4(s32 arg0) {
@@ -1356,8 +1328,6 @@ void func_82E047C4(s32 arg0) {
     }
 }
 
-extern void GeoRender_ApplyMaterialState();
-extern void func_82E047C4(s32);
 s32 func_82E04AE4(s32 arg0, s32 arg1) {
     if ((arg0 != 0) && (arg0 == 5)) {
         func_82E047C4((*(s32 *)((u8 *)(D_82E07600) + (8))));
@@ -1369,7 +1339,6 @@ s32 func_82E04AE4(s32 arg0, s32 arg1) {
 /* mkdraft:func_82E04B28 begin */
 extern Gfx *D_800D0510;
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
-extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 
 void func_82E04B28(s32 arg0) {
     Vtx *vertices;
@@ -1423,7 +1392,6 @@ void func_82E04B28(s32 arg0) {
 }
 /* mkdraft:func_82E04B28 end */
 
-extern void func_82E04B28(s32);
 s32 func_82E04E60(s32 arg0, s32 arg1) {
     if ((arg0 != 0) && (arg0 == 5)) {
         func_82E04B28((*(s32 *)((u8 *)(D_82E07600) + (8))));

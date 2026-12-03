@@ -1,5 +1,9 @@
 #include "global.h"
 #include "fragment14.h"
+#include "3280.h"
+#include "4CC20.h"
+#include "C180.h"
+#include "6670.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8 func_8005D92C(s32);
@@ -151,7 +155,6 @@ void func_81300350(void) {
 }
 
 extern void *func_81609530(s32);
-extern s8 *HAL_Strcpy(s8 *, s8 *);
 extern void func_81307DC0(void *, s32, s32, s32, void *);
 extern void func_8005D9E0(s32, void *);
 extern void func_81302EE4(void *, void *, void *, s32, void *, void *);
@@ -280,7 +283,6 @@ extern void PokeIcon_InitResourceArchives(void);
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 extern void *ModelPreview_Create(void *, s32, s32); // PORT: void * where the definition takes a pointer
 extern u8* func_8004D878(u8* destination, s32 id, u8* mon);// PORT: as defined in game/src/4CC20.c
-extern void func_800060F4(s16, s16);
 extern s32 func_80055948(s32);
 extern s32 func_80055A74(s32);
 extern void func_80055BF8(void);

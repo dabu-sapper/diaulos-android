@@ -1,5 +1,10 @@
 #include "global.h"
 #include "fragment2.h"
+#include "47580.h"
+#include "3FBE0.h"
+#include "3280.h"
+#include "3A00.h"
+#include "4CC20.h"
 
 // Defined here (pinned at 0x81900820 by datamig_bss.ld) so as1 can fold the
 // shared `lui $at` for stores to its fields, as in func_81900020.
@@ -17,7 +22,6 @@ extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as 
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void GeoNode_CreateContainer(void *, void *);
 // PORT: func_8003F03C is declared in port_types.h
-extern void func_8004C8C0(s32);
 extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 void func_81900020(s32 arg0) {
     Fragment2State *st = &D_81900820;
@@ -97,11 +101,6 @@ void func_81900214(s32 arg0) {
     (&D_81900820)[z].unk_014 += D_81900710;
 }
 
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
-extern void func_800499EC(void);
 // Draws three debug readouts while any of the four models is active. The
 // readout whose index matches D_81900DF8 blinks: it is hidden for the first
 // 10 of every 21 frames. sBlinkTimer lives at 0x81900DFC, past the fragment's
@@ -149,7 +148,6 @@ extern Gfx *D_800D0510;
 extern void *D_8009491C;
 extern Fragment2Color D_81900784[];
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 
 

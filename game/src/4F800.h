@@ -52,4 +52,11 @@ void func_80050994(void *arg0);
 void * GbTower_RecvExitMesg(void);
 void func_80050B40(void *arg0);
 
+
+void func_8004EC00(s32 arg0, s32 arg1);
+void func_8004ECD4(UiNode *arg0, s32 arg1, s32 arg2); // PORT: typed node
+void func_8004EE04(UiNode *arg0, s32 arg1, s32 arg2); // PORT: typed node
+void UiImageNode_DrawUnscaled(UiImageNode *node, s32 x, s32 y); // PORT: typed node
+u8 func_80050518(u8 arg0);
+
 #endif // _4F800_H_

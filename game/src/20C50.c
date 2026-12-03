@@ -1,5 +1,6 @@
 #include "global.h"
 #include "20C50.h"
+extern void _bzero(void *, s32);
 
 
 // PORT: the two sample buffers are pointers (they were s32, which truncates them on a 64-bit host)

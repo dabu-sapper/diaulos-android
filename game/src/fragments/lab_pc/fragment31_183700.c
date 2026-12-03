@@ -1,5 +1,14 @@
 #include "global.h"
 #include "fragment31.h"
+#include "47580.h"
+#include "3E40.h"
+#include "audio_cue_dispatch.h"
+#include "3280.h"
+#include "dp_intro.h"
+#include "C180.h"
+#include "3A00.h"
+#include "641E0.h"
+#include "36300.h"
 
 
 // PORT: Util_Free is declared in port_types.h
@@ -44,11 +53,8 @@ void *func_882104DC(s32 mode, u8 slot) {
 }
 
 extern s32 D_88A01C30;
-extern s32 D_882346F0;
-extern s32 D_882346F4;
 void Input_SetRepeatController(s32);
 // PORT: Util_Malloc is declared in port_types.h
-s32 func_80001FF0();
 s32 func_8004C4B0(s32);
 void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
 void func_88001C6C(void *arg0, u16 arg1, u8 arg2, s16 arg3, u8 arg4, s16 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9, s32 arg10);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_167940.c
@@ -63,7 +69,6 @@ s32 func_88800020();
 extern s32 D_80087200;
 extern s32 D_88000E4C;
 extern s32 D_880068B4;
-extern s32 D_880068B8;
 
 
 void func_882105B0(void)
@@ -218,7 +223,6 @@ void func_882105B0(void)
 }
 
 extern s32 func_880007B0(u8 *);
-extern s32 func_80063754(s32);
 extern s32 D_88A01C30;
 s32 func_88210D48(void *arg0) {
     s32 result;
@@ -286,7 +290,6 @@ s32 func_88210E40(void *arg0) {
     return result;
 }
 
-extern s32 D_882346F0;
 extern s32 func_8800005C(void);
 s32 func_88210ECC(void *arg0) {
     s32 result = 0;
@@ -367,7 +370,6 @@ s32 func_88211018(void) {
 }
 
 extern u8 *func_800534FC(s32);
-extern s8 *HAL_Strcpy(s8 *, s8 *);
 extern s32 func_8004C594(s32, s32);
 extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
 void *func_88211084(void *arg0, void *arg1) {
@@ -380,7 +382,6 @@ void *func_88211084(void *arg0, void *arg1) {
     return arg1;
 }
 
-extern s32 HAL_Strcmp(const s8 *, const s8 *);
 extern s8 **D_8823466C[];
 s32 func_882110FC(void *arg0) {
     s32 result = 0;
@@ -408,7 +409,6 @@ typedef struct LabPCListExchangeMotion {
 extern void *D_8800EF54;
 extern s8 **D_8823466C[];
 // PORT: Util_Malloc is declared in port_types.h
-extern void func_800226C0(s32);
 extern void func_88232820(s32);
 
 
@@ -484,9 +484,7 @@ void func_88211168(s32 arg0, s8 *arg1) {
 }
 /* mkdraft:func_88211168 end */
 
-extern void func_800226C0(s32);
 void func_88001900(void);
-extern s32 D_882346F0;
 void func_882114EC(void) {
     s16 temp_v1;
 
@@ -502,11 +500,9 @@ void func_882114EC(void) {
 
 extern s32 D_80087200;
 extern s32 D_880068B4;
-extern s16 D_8800EF58;
 extern u8 D_88006020[];
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_88206508(void *arg0, u8 *arg1);// PORT: as defined in game/src/fragments/lab_pc/fragment31_179030.c
-extern void func_800226C0(s32);
 extern void func_88001900(void);
 extern void func_880020CC(void *);
 extern void func_88002720(void *, u16, void *);
@@ -742,7 +738,6 @@ end:
 
 // Layout of the D_88234720 state, as in fragment31_186690's State18690.
 //@src/fragments/31/fragment31_186690.c
-extern s32 D_882346F4;
 
 // Same code as fragment31_186690's func_882152F4 on D_88234720; in mode 2 GS compares
 // against the halfword at 0x66, and while D_88234724 is set it also accepts the mode-0
@@ -800,7 +795,6 @@ done:
     return result;
 }
 extern Gfx *D_800D0510;
-extern s32 D_882346F0;
 extern s32 D_88A01C30;
 
 
@@ -887,10 +881,8 @@ void func_882125C0(u8 arg0, u8 arg1)
   }
 }
 
-extern void func_80047634(s32);
 extern void func_80047650(s32);
 extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);// PORT: as defined in game/src/47580.c
-extern void func_800496A4(s32, s32);
 extern s32 D_8800687C;
 void func_882129DC(s16 arg0, s16 arg1, s32 arg2) {
     func_800496A4(8, 2);
@@ -899,14 +891,12 @@ void func_882129DC(s16 arg0, s16 arg1, s32 arg2) {
     func_80047650(1);
 }
 
-extern void func_800495F8(s32, s32, s32, s32 *, s32);
 void func_88212A3C(s16 arg0, s16 arg1, u8 arg2) {
     func_800496A4(4, 1);
     func_800495F8(arg0 + 0xD3, arg1 + 4, 2, "%d", (s32) arg2);
 }
 
 /* mkdraft:func_88212A94 begin */
-extern s32 D_882346F0;
 extern s32 D_88A01C30;
 extern s8 **D_8823466C[];
 extern s32 func_88005CC0(s32, void *);
@@ -923,7 +913,6 @@ extern s32 func_8800005C(void);
 
 extern Color88217F70 D_88005FA0;
 extern void func_880006E0(Color88217F70 *);
-extern Color88217F70 *Color_SetRGB(Color88217F70 *, s32, s32, s32);
 
 // Draw the rows of one column's scroll window that are visible in the list: each row is
 // 27 pixels tall, the first row sits at y = 128 above the window's residual offset, and
@@ -975,11 +964,9 @@ void func_88212A94(u8 column, u8 limit) {
 }
 /* mkdraft:func_88212A94 end */
 
-extern s16 D_8800EF58;
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
 extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);// PORT: as defined in game/src/47580.c
-extern void func_800496A4(s32, s32);
 void func_88212E00(void) {
     if (D_8800EF58 == 0 && D_882346F0 == 0) {
         func_800496A4(4, 2);
@@ -990,19 +977,12 @@ void func_88212E00(void) {
 }
 
 extern s32 D_88234564;
-extern s16 D_8800EF58;
 extern Gfx *D_800D0510;
 extern Gfx D_80094DE0[];
 extern Gfx D_80094E00[];
 extern Gfx D_80094F50[];
-extern s32 D_880068B8;
-extern u8 D_8800686C;
-extern s32 D_882345C8;
 extern s16 Envelope_Advance();
-extern s32 func_80001FF0(void);
 extern void Gfx_SetScissorRect();
-extern void func_800498C4(void);
-extern void func_800499EC(void);
 // PORT: func_8004D19C is declared in port_types.h
 extern void func_880002F4(u8 *arg0, s16 arg1);
 extern u8 *func_88000308(u8 *arg0, s16 arg1);

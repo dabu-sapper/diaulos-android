@@ -1,5 +1,14 @@
 #include "global.h"
 #include "fragment63.h"
+#include "4CC20.h"
+#include "3280.h"
+#include "3A00.h"
+#include "3FBE0.h"
+#include "36300.h"
+#include "7A50.h"
+#include "40600.h"
+#include "audio_cue_dispatch.h"
+#include "8470.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 ModelAnim_IsEventTrackDone(u8*);
@@ -94,7 +103,6 @@ void func_87E055B0(void) {
 
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState();
 void func_87E05874(s32 arg0, s32 arg1) {
     u8 *context;
@@ -235,7 +243,6 @@ void func_87E05CE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 // PORT: func_8003F1DC is declared in port_types.h
-extern u32 func_8003570C(void);
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 void func_87E05D74(void) {
     u8 *obj;
@@ -460,7 +467,7 @@ void func_87E06290(u8 *arg0) {
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern void GfxImage_SetRenderTarget(Gfx **, void *);
+// PORT: GfxImage_SetRenderTarget is declared in 7A50.h
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 extern void func_87F0BD48(u8 *);
 // PORT: func_8004D19C is declared in port_types.h
@@ -495,8 +502,7 @@ u32 func_87E067F0(s32 arg0, s32 arg1) {
 
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern void GfxImage_SetRenderTarget(Gfx **, void *);
-extern void GfxImage_FillCurrent(Gfx **, u16);
+// PORT: GfxImage_SetRenderTarget is declared in 7A50.h
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 void func_87E06808(s32 arg0) {
@@ -513,7 +519,6 @@ void func_87E06808(s32 arg0) {
     }
 }
 
-extern void func_8004C8C0(s32);
 void func_87E06908(s32 arg0) {
     func_8004C8C0(0x18B);
     func_8004C8C0(0x177);
@@ -759,7 +764,6 @@ void *arg0;
 
 extern void func_87F0B1A4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32DC40.c
 extern void func_87F0B2F4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32DC40.c
-extern u32 func_8003570C(void);
 void func_87E07040(s32 arg0, void *arg1, s32 arg2) {
     u8 *temp_s0;
     u32 temp_v0;
@@ -944,7 +948,6 @@ u16 func_87E074BC(u8 *arg0) {
 
 extern s32 func_87E05400(u32);
 extern void func_87E072FC(void *, u16);
-extern void func_800226C0(s32);
 extern u8 D_800CE060[];
 
 void func_87E076E0(void *arg0) {
@@ -1045,7 +1048,6 @@ s32 func_87E078DC(s32 arg0) {
     return sp20;
 }
 
-extern void BgStage_DrawFrame();
 extern void func_87E0664C();
 extern void func_87E06808(s32);
 
@@ -1086,7 +1088,6 @@ s32 func_87E07A2C(u8 *state) {
     return selection;
 }
 /* mkdraft:func_87E07A2C end */
-extern u32 func_8003570C(void);
 void func_87E07AC4(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0) = 0;
     *(s32 *)(arg0 + 8) = (s32)*(s8 *)((u8 *)*(void **)(arg0 + 0x170) + 0x2183);

@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment61.h"
+#include "44E70.h"
+#include "dp_intro.h"
+#include "fragments/minigame_actor_framework/fragment48.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8* Asset_LoadToSegment(s32, u8*, u8*, s32);
@@ -74,15 +77,12 @@ s32 func_86B00158(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern s32 D_86B0D160;
-extern u8 *D_86B181C0;
 extern s32 D_86B18118[];
 extern s32 D_86B18128[];
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 extern s32 func_8004D1FC(u8 *arg0);
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 
 #define TEX_W_86B001C4(t) ((f32)(u32)((u16 *)(t))[0])
 #define TEX_H_86B001C4(t) ((f32)(u32)((u16 *)(t))[1])
@@ -144,7 +144,6 @@ extern void func_87F02328(void);
 extern u8 D_86B0E9A0, D_86B0EE60, D_86B12AD0, D_86B13A68, D_86B0E1A8, D_86B0E7F8;
 
 
-extern u8 *D_86B181C0;
 extern f32 __cosf(f32);
 extern f32 __sinf(f32);
 // Fragment 61's 0x4B4-byte runtime state at 0x86B17A78 (D_86B17A78 in the other
@@ -211,8 +210,6 @@ void func_86B00994(void) {
 }
 void func_86B00994_padding(void) {}
 
-extern s32 func_80001FF0(void);
-extern u8 *D_86B181C0;
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -466,8 +463,6 @@ extern void func_87F0A5BC(void *);
 extern void func_87F01D44(void);
 extern void func_87F0C88C(void *);
 extern void func_80008648(void);
-extern s32 D_86B0D160;
-extern u8 * D_86B181C0;
 void func_86B014E8(void) {
     s32 mode;
 
@@ -538,7 +533,6 @@ void func_86B014E8(void) {
     func_80008648();
 }
 
-extern u8 *D_86B181C0;
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
 void func_86B01720(s32 arg0) {
@@ -550,7 +544,8 @@ void func_86B01720(s32 arg0) {
 }
 
 #include "PR/ultratypes.h"
-extern u8 *D_86B181C0;
+#include "3D630.h"
+#include "BF50.h"
 extern void func_86B0CB1C(s32);
 extern void func_86B04500(s32, s32, s32, s32);
 extern void func_800280C0(void);
@@ -649,9 +644,6 @@ extern void func_87F06430(void *, s32);
 extern s32 func_87F00930(void);
 extern void func_87F006BC(void);
 extern void func_87F0277C(s32 *);
-extern u8 D_86B17F30;
-extern u8 *D_86B181C0;
-extern u8 D_86B16DA0[];
 extern s32 StageContext_GetFadeMode(void);
 extern s32 func_87F01A40(void);
 extern s32 func_87F006AC(void);
@@ -662,7 +654,6 @@ extern s32 func_87F02104(void);
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
 extern void StageFade_StartFromOpaque(s32);
-extern u8 D_86B17340[];
 extern u8 D_86B17364[];
 extern u8 D_87F15B70;
 extern void func_87F0D5B8(void *);
@@ -886,7 +877,6 @@ void func_86B01A94(void) {
 
 
 extern void func_800086A4(s32);
-extern u8 * D_86B181C0;
 void func_86B02180(void) { s32 mode; u8 **state; func_800086A4(2); StageFade_StartFromOpaque(0xA); mode = 0xD; state = (u8 **)((u8 *)&D_86B181C0 + 0); do { func_80064D28(); func_86B01A94(); func_86B014E8(); } while (*(s32 *)*state != mode); }
 
 extern u8 D_1000000[];
@@ -939,8 +929,6 @@ s32 func_86B021E8(s32 arg0, void *arg1) {
 }
 
 extern u16 D_80094904;
-extern u8 D_86B16DA0[];
-extern u8 *D_86B181C0;
 extern f32 __cosf(f32);
 extern f32 __sinf(f32);
 extern f32 sqrtf(f32);
@@ -1255,7 +1243,6 @@ s32 func_86B03228(s32 arg0, s32 arg1) {
 }
 
 
-extern u8 D_86B16DA0[];
 extern s32 func_8003EC54(s32 *);
 s32 func_86B0355C(s32 arg0, u8 *arg1) {
     s32 idx = *(s32 *)(arg1 + 0x14);
@@ -1632,11 +1619,7 @@ void func_86B03628(void) {
 }
 
 /* mkdraft:func_86B04500 begin */
-extern s32 D_86B0E188;
 extern s32 D_86B0E190;
-extern s32 D_86B0E194;
-extern s32 D_86B0E198;
-extern u8 D_86B0E9A0;
 extern void ModelAnim_SetFrame(u8 *arg0, s16 value);
 extern void ModelAnim_SetAnimation(void *, s32);
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
@@ -1731,11 +1714,7 @@ extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// POR
 // PORT: func_8003F1DC is declared in port_types.h
 extern void ModelAnim_SetAnimation(void *, s32);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
-extern u8 D_86B0EE60;
-extern s32 D_86B0E188;
 extern s32 D_86B0E18C;
-extern s32 D_86B0E194;
-extern s32 D_86B0E198;
 
 
 void func_86B04970(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4,
@@ -1973,7 +1952,6 @@ extern u8 *func_87F025B8(u8 *, void (*)(void));
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void ModelAnim_SetAnimation(void *, s32);
-extern u8 D_86B12AD0;
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 extern s32 D_86B0E19C;
@@ -2037,7 +2015,6 @@ extern u8 *func_87F025B8(u8 *, void (*)(void));
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void ModelAnim_SetAnimation(void *, s32);
 extern s32 D_86B0E1A4;
-extern u8 D_86B13A68;
 void func_86B05484(f32 arg0, f32 arg1, f32 arg2, s32 arg3) {
     u8 *object;
     u8 *base;
@@ -2118,8 +2095,6 @@ f32 func_86B05738(f32 arg0) { f32 angle = arg0;
 
 extern int guRandom(void);
 extern u8 D_800CE060[];
-extern u8 *D_86B181C0;
-extern u8 D_86B16DA0[];
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 extern f32 __sinf(f32);
@@ -2127,7 +2102,6 @@ extern f32 __cosf(f32);
 extern void func_8002781C(u16 resource_id, u8 mode, ...);
 extern s32 func_8003EC54(s32 *);
 extern u8 *func_87F03F38(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
-extern f32 func_87C039D4(u8 *arg0, void *arg1, f32 *arg2);
 
 // Per-player views of the state block at D_86B17A78: p0 = base + i * 4 (s32/f32 arrays),
 // p2 = base + i * 8 (f32 pairs), p3 = base + i * 2 (s16 / u8 pairs).
@@ -2746,7 +2720,6 @@ void func_86B057B0(void) {
 }
 
 
-s16 MathUtil_Atan2s(f32 y, f32 x);
 s16 func_86B07D58(f32 arg0, f32 arg1) {
     return (s16) ((s32) (MathUtil_Atan2s(arg0, -arg1) + 0x3FFF) % 65535);
 }
@@ -2883,12 +2856,6 @@ f32 func_86B08120(f32 arg0, f32 arg1) {
 }
 
 extern void func_87F0277C(s32 *);
-extern u8 D_86B0E1A8;
-extern u8 D_86B0E7F8;
-extern u8 D_86B0E9A0;
-extern u8 D_86B0EE60;
-extern u8 D_86B12AD0;
-extern u8 D_86B13A68;
 void func_86B081B4(void) {
     func_87F0277C(&D_86B0E9A0);
     func_87F0277C(&D_86B0EE60);
@@ -2902,7 +2869,6 @@ void func_86B081B4(void) {
 /* mkdraft:func_86B08214 begin */
 extern u8 D_80094E78[];
 extern u8 D_80094F50[];
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 extern s32 func_8004D1FC(u8 *arg0);
 extern u16 D_80094904;
 extern Gfx *D_800D0510;
@@ -2940,8 +2906,6 @@ void func_86B08214(void)
 extern void ModelAnim_SetAnimation(void *, s32);
 extern void func_86B0B608(s32);
 extern void func_87F00688(void);
-extern u8 D_86B17340[];
-extern u8 D_86B16DA0[];
 extern s32 D_86B17908;
 
 // D_86B181F0 (Unk86B181F0) is declared above func_86B00A3C; its unk18 records hold an RGBA color at 0x12..0x15.
@@ -3026,9 +2990,6 @@ void func_86B08CEC(void) {
 }
 
 extern void func_87F02684(void *);
-extern u8 D_86B0E9A0;
-extern u8 D_86B0EE60;
-extern u8 * D_86B181C0;
 void func_86B08CF4(void) {
     s32 state;
     *(f32 *)(D_86B17A78 + 0xF8) = (f32)((f64)*(f32 *)(D_86B17A78 + 0xF8) - 0.016);
@@ -3058,9 +3019,6 @@ void func_86B08E08(void) {
 }
 
 extern void func_87F02684(void *);
-extern u8 D_86B0E9A0;
-extern u8 D_86B0EE60;
-extern u8 * D_86B181C0;
 void func_86B08E10(void) {
     s32 old;
     *(f32 *)(D_86B17A78 + 0xF8) = (f32)((f64)*(f32 *)(D_86B17A78 + 0xF8) - 0.016);
@@ -3242,7 +3200,6 @@ void func_86B09480(void) {
     }
 }
 
-extern u8 D_86B17F30;
 extern s32 D_86B180D4;
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
@@ -3680,7 +3637,6 @@ extern s32 D_86B0E7F0;
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
 extern u8 * func_87F025B8(u8 *, void (*)(void));
-extern u8 D_86B0E1A8;
 void func_86B0B608(s32 arg0) {
     u8 *object;
     object = func_87F025B8(&D_86B0E1A8, D_86B0B600);
@@ -3703,7 +3659,6 @@ void func_86B0B608(s32 arg0) {
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState(void);
 void func_86B0B6CC(s32 arg0, s32 arg1) {
     s32 pad[2];
     void *temp_v0; // PORT: a pointer (was 32-bit)
@@ -3772,7 +3727,6 @@ extern s32 D_86B0E99C;
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
 extern u8 * func_87F025B8(u8 *, void (*)(void));
-extern u8 D_86B0E7F8;
 void func_86B0B9A0(void) {
     u8 *object;
     u8 *base;
@@ -3793,7 +3747,6 @@ void func_86B0B9A0(void) {
 }
 
 extern u8 *D_8009491C;
-extern void GeoRender_ApplyMaterialState(void);
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 * func_8004CA60(u8 *);
 extern Gfx * D_800D0510;
@@ -3817,7 +3770,6 @@ void func_86B0BA28(s32 arg0, s32 arg1) {
     }
 }
 
-extern u8 *D_86B181C0;
 extern u8 D_800CE060[];
 
 void func_86B0BB24(s32 arg0) {
@@ -4280,7 +4232,6 @@ s32 func_86B0BF2C(u8 *arg0)
 /* mkdraft:func_86B0BF2C end */
 
 /* mkdraft:func_86B0CB1C begin */
-extern u8 *D_86B181C0;
 
 
 void func_86B0CB1C(s32 arg0) {

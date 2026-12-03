@@ -102,11 +102,18 @@ void func_8810013C(void *arg0, void *arg1, s32 arg2)
   *((s16 *) (((u8 *) arg0) + 2)) = (s16) (((*((s16 *) (((u8 *) arg1) + 2))) + (((s32) (*((u16 *) (((u8 *) arg1) + 6)))) >> 1)) - (((s32) (*((u16 *) new_var))) >> 1));
 }
 #include "controller.h"
+#include "35D60.h"
+#include "44E70.h"
+#include "4AAD0.h"
+#include "65820.h"
+#include "7A50.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "4AC10.h"
+#include "3A00.h"
+#include "517E0.h"
 
-extern s32 func_80001FF0(void);
 extern u32 Credits_RandomRange(u32 arg0);
-extern s32 Input_GetRepeatedDPad(void);
-extern void func_800226C0(s32 arg0);
 extern s32 D_880068B4;
 
 
@@ -331,8 +338,6 @@ void func_88100264(void) {
 extern Gfx *D_800D0510;
 extern GfxImage *func_8000731C(void); // PORT: returns the bound GfxImage (was s32)
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
-extern void Gfx_SetViewportDimensions(void *, s16, s16);
-extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern Mtx D_80094890;
 // Draws an arg2 x arg3 quad at (arg0, arg1) in an orthographic screen projection, shaded
 // from RGBA color arg4 on the top edge to arg5 on the bottom (translucent surface mode);
@@ -447,9 +452,7 @@ void func_88101184(s32 center_x, s32 center_y, s32 texture, f32 scale) {
 }
 /* mkdraft:func_88101184 end */
 
-extern s32 D_880068B8;
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_88101184(s32, s32, s32, f32);
 void func_881014E4(f32 arg0) {
     if (D_880068B8 != 0) {
         if (*(u8 *)(D_88104E80 + 4) != 0) {
@@ -466,7 +469,6 @@ void func_881014E4(f32 arg0) {
 
 /* mkdraft:func_881015A8 begin */
 extern Gfx *D_800D0510;
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 
 void func_881015A8(u32 texture, s32 clipX, s32 clipY, s32 clipWidth, s32 clipHeight) {
@@ -510,12 +512,11 @@ extern f32 D_88104D60[], D_88104E00[];
 extern s16 D_88104DC0[], D_88104DD0[], D_88104DE0[];
 
 
-extern u8 D_8800686C;
 
 
 extern void BgStage_DrawFrame(void), func_80008648(void), func_88004180(void);
 
-extern void Gfx_SetScissorRect(Gfx **, s16,s16,s16,s32);
+// PORT: Gfx_SetScissorRect is declared in 7A50.h
 
 extern void func_8004B35C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4); // PORT: func_8004D19C is declared in port_types.h // PORT: as defined in game/src/4AC10.c
 
@@ -534,7 +535,6 @@ extern void func_800495F8(s32,s32,s32,void *,...);
 
 extern void func_8004C594(s32,s32);
 
-extern void func_8810179C(s32);
 
 extern u8 D_88006868[], D_8800686D[], D_8800ED08[];
 
@@ -650,11 +650,8 @@ void func_8810179C(s32 arg0) {
     func_80008648();
 }
 /* mkdraft:func_88102234 begin */
-extern s32 func_80001FF0(void);
 extern void StageContext_SetClearColor(u16);
 extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
-extern void func_8810179C(s32);
 
 void func_88102234(void) {
     s32 count;
@@ -674,11 +671,7 @@ void func_88102234(void) {
 }
 /* mkdraft:func_88102234 end */
 
-extern void func_800226C0(s32);
 extern void func_880040D4();
-extern void func_88100264();
-extern void func_8810179C(s32);
-extern s8 D_8800EF40;
 void func_88102338(void) {
     func_800226C0(4);
     if (D_88006860 == 7) {
@@ -694,12 +687,8 @@ void func_88102338(void) {
 }
 
 /* mkdraft:func_881023CC begin */
-extern s32 func_80001FF0(void);
-extern void func_80035424(s32);
 extern void StageContext_SetClearColor(u16);
 extern void StageFade_StartFromTransparent(s32);
-extern void func_80064D28(void);
-extern void func_8810179C(s32);
 
 
 void func_881023CC(void) {
@@ -729,7 +718,6 @@ extern u8 D_8800686D[];
 extern u8 D_8800ED08[];
 extern s32 D_8800ECC0;
 extern s32 D_8800ECC4;
-extern s32 D_880068AC;
 extern u8 D_88A01C30[];
 extern u8 D_88A01C34[];
 extern u8 D_88A01C38[];
@@ -742,10 +730,8 @@ extern void func_88000288(u8 *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_8004C8C0();
 extern void func_80055948(s32);
 extern void func_8005487C(void *);
-extern s32 func_800549DC(s32);
 extern void func_88A00D0C(u32);
 extern s32 func_88A00248(void *, u8 *, u8 *, u8 *, s32, s32); // PORT: void * where the definition takes a pointer
-extern void func_8810009C(s32, s32);
 #define F31_ROUND(n) ((s32)((f32)(n) * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)(n) / 60.0f > 0.0f) ? 0.5f : -0.5f)))
 
 #define ctx ((Unk881024F8 *)D_88104E80)

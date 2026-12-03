@@ -1,6 +1,21 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment69.h"
+#include "47580.h"
+#include "3FBE0.h"
+#include "8470.h"
+#include "4CC20.h"
+#include "3A00.h"
+#include "39C70.h"
+#include "4AC10.h"
+#include "35D40.h"
+#include "3280.h"
+#include "44E70.h"
+#include "7A50.h"
+#include "3EA20.h"
+#include "4420.h"
+#include "36220.h"
+#include "65820.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8* Asset_LoadToSegment(s32, u8*, u8*, s32);
@@ -12,7 +27,7 @@ u8* func_80047588(s32, s32);
 void func_80047610(void);
 // PORT: func_8004C09C is declared in port_types.h
 void func_8004C398(void);
-s32 func_8004C8C0(s32);
+// PORT: func_8004C8C0 is declared in 4CC20.h
 u8* func_8004D878(u8*, s32, u8*);
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
@@ -238,7 +253,6 @@ void func_8F1003EC(void)
 }
 
 
-extern void Ui_DrawGradientPanel(s32, s32, s32, s32, s32, s32);
 // The two colors are initialized locals: IDO copies them from anonymous .data templates, which
 // is why their bytes sit between func_8F100020's static and the tables below.
 void func_8F10049C(Fragment69MenuState *arg0) {
@@ -276,15 +290,6 @@ extern u8 D_8F1039E8[];
 extern u8 D_8F103A04[];
 extern void *D_8F103A20[];
 extern void *D_8F103A28[];
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void Font_EnableTwoCycleTexturing(void);
-extern void func_800497E4(s32, s32, s32, s32);
-extern s32 func_8003514C(void);
-extern void func_800495BC(s32, s32, const char *, ...);
-extern void Font_DisableTwoCycleTexturing(void);
-extern void func_800499EC(void);
 void func_8F100594(Fragment69MenuState *arg0) {
     void *text;
     void *itemText;
@@ -469,8 +474,7 @@ void func_8F100D58(s32 arg0, void *arg1) {
     *(f32 *)((u8 *)arg1 + 4) = 0.0f;
 }
 
-extern void func_8004D1FC(u8 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
+// PORT: GfxRect_DrawTextured is declared in 44E70.h
 void func_8F100DCC(void *arg0, void *arg1) {
     u8 *sp3C;
     void *temp_s0;
@@ -486,13 +490,10 @@ void func_8F100DCC(void *arg0, void *arg1) {
 // Four signed bytes passed to func_80041FD0 as one word.
 
 
-extern Vec3s D_8F1DEE50;
-extern Unk8F101318_AnimRec *D_8F1DECA0;
 extern Vec3s D_800948DC;
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void ModelRenderer_InitDisplayRoots(void);
 // PORT: func_8003F018 is declared in port_types.h
 extern void func_80037E3C(void *, void *, void *);
 // PORT: func_80041FD0 is declared in port_types.h
@@ -502,13 +503,9 @@ extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definitio
 extern void PokeIcon_InitResourceArchives(void);
 // PORT: func_800428F8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *, s16, s16, void *);
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
-extern void func_800476A0(void *, s32);
-extern void func_800476FC(void *, s32);
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_80047738(s32, s32, void *, s32);
 
 void func_8F100E78(void) {
     void *cb;
@@ -573,7 +570,6 @@ void func_8F100E78(void) {
 
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern void Gfx_DrawTextureRgba16(s16, s16, s16, s16, u8 *, s16, s32);
 void func_8F10128C(void) {
     u8 *texture;
 
@@ -583,12 +579,10 @@ void func_8F10128C(void) {
 }
 
 
-extern Unk8F101318_AnimRec *D_8F1DECA0;
 extern u16 D_80094904;
 extern void *D_80094BB0;
 
 
-extern void func_8004989C(s32);
 extern s32 ModelAnim_AdvanceCurveFrame(void *, u16);
 extern s16 ModelAnim_AdvanceEventFrame(void *, u16);
 extern void *func_8004B7A4(s32);
@@ -822,11 +816,7 @@ void func_8F101318(void) {
     func_800499EC();
 }
 
-extern void BgStage_DrawFrame(void);
-extern void GfxImage_FillCurrent(void *, u16);
-extern void GeoRender_AdvanceFrameCounter(void);
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
-extern void func_80008648(void);
 extern s32 D_8F103988;
 extern s32 D_8F103984;
 void func_8F101CDC(void) {
@@ -851,8 +841,6 @@ void func_8F101CDC(void) {
 }
 
 /* mkdraft:func_8F101DA0 begin */
-extern Vec3s D_8F1DEE50;
-extern Unk8F101318_AnimRec *D_8F1DECA0;
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
 
@@ -904,7 +892,6 @@ void func_8F101DA0(void) {
 }
 /* mkdraft:func_8F101DA0 end */
 
-extern Unk8F101318_AnimRec *D_8F1DECA0;
 // PORT: func_80041FD0 is declared in port_types.h
 void func_8F101FF4(void) {
     s32 old = D_8F1DEE24;
@@ -928,9 +915,7 @@ void func_8F101FF4(void) {
     }
 }
 
-extern Unk8F101318_AnimRec *D_8F1DECA0;
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
-extern s32 ModelAnim_IsFinished(u8 *);
 extern void func_80024974();
 // Debug animation selector for D_8F1DECA8. D-pad left/right steps D_8F1DEE2C through the
 // animation count at byte 4 of the record returned by the callback at D_8F1DECB4 + 0x2C,
@@ -1031,7 +1016,6 @@ void func_8F102394(void) {
 // Func80041FA0State (union of the four state bytes) is declared above
 // func_8F101FF4 in src/fragments/69/fragment69_code.c.
 
-extern Unk8F101318_AnimRec *D_8F1DECA0;
 // PORT: func_80041FD0 is declared in port_types.h
 extern void func_8004BDB0(s32 arg0, s32 arg1, s16 arg2);
 // The packed state reaches func_8004BE18 as a 4-byte value; the union parameter
@@ -1074,7 +1058,6 @@ void func_8F102488(void) {
 }
 /* mkdraft:func_8F102488 end */
 
-extern Unk8F101318_AnimRec *D_8F1DECA0;
 // PORT: func_80041FD0 is declared in port_types.h
 void func_8F102618(void) {
     if (D_80087200->buttonsRepeat & 0x200) {
@@ -1121,7 +1104,6 @@ void func_8F102708(void) {
 }
 
 extern void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2);// PORT: as defined in game/src/4420.c
-s32 func_800356CC(s32);
 
 void func_8F1027F8(void) {
     s32 temp_v0;
@@ -1372,7 +1354,6 @@ s32 func_8F102F94(void) {
 extern void *D_80094BB0;
 
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *, s16, s16, void *);
 extern f32 func_8004B888(s32);
 // PORT: func_800428F8 is declared in port_types.h
 // PORT: func_800427B8 is declared in port_types.h
@@ -1538,14 +1519,11 @@ s32 func_8F103194(void)
 }
 
 /* mkdraft:func_8F103478 begin */
-extern u8 StageContext_GetFadeMode(void);
-extern void StageFade_StartFromTransparent(s32);
 extern s32 func_8F10018C(s32);
 extern void func_8F100274(s32);
 extern s32 func_8F1001D0(s32);
 extern s32 func_8F103194(void);
 // PORT: func_80041FD0 is declared in port_types.h
-extern Unk8F101318_AnimRec *D_8F1DECA0;
 extern s32 D_8F1039A4;
 extern u32 D_8F1039A8;
 extern u32 D_8F1039AC;
@@ -1664,9 +1642,6 @@ s32 func_8F103478(s32 arg0) {
 }
 /* mkdraft:func_8F103478 end */
 
-extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
 extern void func_8F102FB4(s32, s32);
 extern s32 func_8F103478(s32);
 extern void func_8F1003EC(void);

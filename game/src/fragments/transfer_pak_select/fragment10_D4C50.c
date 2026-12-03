@@ -1,23 +1,31 @@
 #include "global.h"
 #include "fragment10.h"
+#include "3280.h"
+#include "4420.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "65820.h"
+#include "78D0.h"
+#include "fragments/menu_widget_library/fragment11.h"
+#include "26850.h"
+#include "3A00.h"
+extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 func_80008648(void);
 // PORT: func_8004C990 is declared in port_types.h
 void func_81600F0C(u8*, s16, s16, s16, s16);
 void func_81607408(void);
-void func_816098B0(void*, void*);
+// PORT: func_816098B0 is declared in fragment11.h
 void func_82802224(u8*, void*);
 void BgStage_DrawFrame(void);
 
 
 
-extern s32 func_8004C8C0(u16);
 // PORT: func_8004D690 is declared in port_types.h
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void *func_81600E28(void *, s32, s32);
 extern void func_82801510(void *, s32, s32, s32, s32);
 
 void func_82800020(u8 *arg0, s16 *arg1, s32 arg2) {
@@ -53,7 +61,6 @@ void func_828000CC(u8 *arg0) {
     func_80008648();
 }
 
-extern void func_81600954(void *);
 extern void func_81600A34(u8 *arg0, void *id, s32 arg2, s32 x, s32 y, s32 width, s32 height);// PORT: as defined in game/src/fragments/menu_widget_library/fragment11_D7BC0.c
 extern void func_82801BE8(void *, void *);
 extern void func_81600B30(void *);
@@ -64,14 +71,11 @@ void func_8280018C(u8 *arg0, s32 arg1) {
     func_81600B30(*(void **)(arg0 + 8));
 }
 
-extern void func_80064D28(void);
-extern void func_816018CC(s32);
 extern void func_800086A4(s32);
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromOpaque(s32);
 extern void StageFade_StartFromTransparent(s32);
 extern void StageContext_SetClearColor(u16);
-extern void func_80025CBC(s32);
 extern void func_800225C4(s32);
 s32 func_828001FC(u8 *arg0)
 {
@@ -184,12 +188,8 @@ s32 func_828001FC(u8 *arg0)
 /* mkdraft:fragment10_main begin */
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern void Gfx_FreeDisplayListBuffers(void);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
-extern u8 *func_80047588(s32, s32);
-extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 // PORT: func_80008514 is declared in port_types.h
 extern void func_80008624(void);
@@ -198,8 +198,6 @@ extern void StageLoader_WaitForRetrace(void);
 extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern void func_816031AC(void);
-extern s32 func_828001FC(u8 *);
 
 s32 fragment10_main(s32 arg0, s16 *arg1) {
     void *configuration; // PORT: a pointer (was 32-bit)

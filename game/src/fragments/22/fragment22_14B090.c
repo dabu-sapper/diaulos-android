@@ -1,6 +1,13 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment22.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "517E0.h"
+#include "audio_cue_dispatch.h"
+#include "35D60.h"
+#include "26850.h"
+#include "4AC10.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_8005314C(void);
@@ -13,16 +20,12 @@ s32 func_80055028(void);
 
 
 
-extern void func_800226C0(s32);
-extern void func_800548C4(Quad800548C4 *);
 extern void func_80051D64(s32, s32);
 extern void func_82701300(void *, u8 *, s32);
 
 typedef char Fragment22RowEntrySizeCheck[sizeof(Fragment22RowEntry) == 40 ? 1 : PORT_N64_LAYOUT_CHECK];
 typedef char Fragment22RowOptionCountsSizeCheck[sizeof(Fragment22RowOptionCounts) == 10 ? 1 : PORT_N64_LAYOUT_CHECK];
 extern Fragment22RowOptionCounts D_82703280;
-extern s32 func_80035160(s32);
-extern void func_80025C50(u32);
 extern void func_8002A7E8(s32);
 
 s32 func_82700DD0(s32 value) {
@@ -251,7 +254,6 @@ void func_82701300(void *arg0, u8 *arg1, s32 arg2) {
 // keeps uopt from holding the record's address in a register.
 static Fragment22Menu D_827034E0;
 extern Quad800548C4 *D_82703500;
-extern s32 func_8004C8C0(s32);
 
 s32 func_827013F0(Quad800548C4 *arg0, void *arg1) {
     s32 i;
@@ -944,11 +946,7 @@ extern Gfx D_80094E38[];
 // PORT: func_8004D19C is declared in port_types.h
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_800495F8(s32, s32, s32, const char *, ...);
-extern void func_800498C4(void);
 extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800496A4(s32, s32);
-extern void func_800499EC(void);
 
 void func_82702810(Fragment22RowEntry *entry) {
     TextureRenderHeader *texture;
@@ -1113,7 +1111,6 @@ void func_82702DF8(void *record, s32 selected) {
     }
 }
 
-extern void func_8004989C(s32);
 
 void func_82702E78(void *record) {
     Fragment22Menu *menu = record;
@@ -1140,7 +1137,6 @@ void func_82702E78(void *record) {
 }
 
 /* mkdraft:func_82702F70 begin */
-extern void Ui_DrawAnimatedTextureMarker(s16, s16);
 
 s32 func_82702F70(void) {
     s32 i;

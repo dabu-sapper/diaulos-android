@@ -1,5 +1,13 @@
 #include "global.h"
 #include "fragment44.h"
+#include "4AC10.h"
+#include "4F800.h"
+#include "517E0.h"
+#include "63CF0.h"
+#include "641E0.h"
+#include "35D40.h"
+#include "4CC20.h"
+#include "43700.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: func_8004C54C is declared in port_types.h
@@ -44,7 +52,6 @@ void func_8AF0A340(void) {
 
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
-extern s32 func_8004D1FC(u8 *);
 void func_8AF0A3A8(s32 x, s32 y, s16 index) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_8004D1FC(D_8AF2D510[index]);
@@ -87,7 +94,6 @@ void func_8AF0A4AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 }
 /* mkdraft:func_8AF0A4AC end */
 
-extern void func_800504BC(s16 *arg0);
 
 // Selects the value, scale and texture row for a 150-pixel bar at the node's translated UI position.
 s32 func_8AF0A6E4(s32 phase, void *object) {
@@ -153,7 +159,6 @@ s32 func_8AF0A6E4(s32 phase, void *object) {
     return 0;
 }
 
-extern void Ui_DrawGradientQuad(s32, s32, u16, u16, s32 *, s32 *);
 s32 func_8AF0A800(void *arg0) {
     void *temp_v0;
 
@@ -180,8 +185,6 @@ void func_8AF0A888(void) {
     D_8AF2D438 = func_8004C990(0xAD, 4);
 }
 
-extern s32 func_8003514C(void);
-extern u8 func_8005431C(void);
 
 // Apply the entry mask and mode overrides to bit 1 of the UI node flags.
 // The node flag halfword is at byte offset 2.
@@ -240,11 +243,6 @@ void func_8AF0A900(s16 arg0) {
 }
 
 
-extern s32 func_8006397C(u8);
-extern s32 func_800639C0(u8);
-extern s16 func_8AF01530(s16);
-extern s16 Trade_GetSelectedBox(s16);
-extern s16 func_80063454(u8, u8, u8, s32);
 extern u8 D_8AF2D302[];
 
 /**
@@ -313,17 +311,14 @@ extern void func_8AF00504(s32);
 extern s32 func_8AF003A8(s32);
 extern void func_8AC06E98(void *arg0);// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 extern s32 func_8AC06D8C(s32, s32);
-extern u8 Pokemon_GetBaseStat(u8, s32);
 extern void func_8AC05E40(s32, s32, void *);
 extern void func_8AC06400(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 extern s32 D_8AF2BA88;
 extern u16 *D_8AF2BA84;
-extern void *ModelPreview_Create(void *, s32, s32); // PORT: void * where the definition takes a pointer
-extern void func_80042D74(void *, void *);
-extern s32 func_80042FBC(void *, s32);
+// PORT: ModelPreview_Create is declared in 43700.h
 extern void func_8AF013D8();
-extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
+// PORT: func_8004E308 is declared in 4EE50.h
 void func_8AF0ACDC(void) {
     s32 pad[2]; // FAKE
     u8 *data = D_8AF26944;
@@ -580,7 +575,6 @@ void func_8AF0B7BC(s16 arg0)
 extern u8 *D_8AF2BA8C;
 extern void func_8AC043A8(s32, s32, s32);
 extern void func_8AC043E0(s32, s32, s32);
-extern void func_8AF01C84(s32, s32, u8 *);
 
 // Draws the type matchup grid and applies pending node-state changes.
 void func_8AF0B850(void) {

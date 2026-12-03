@@ -1,5 +1,10 @@
 #include "global.h"
 #include "fragment34.h"
+#include "3280.h"
+#include "56F90.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "65820.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void ModelRenderer_InitDisplayRoots(void);
@@ -8,7 +13,6 @@ u8 StageContext_GetFadeMode(void);
 
 
 /* mkdraft:func_88500020 begin */
-extern u8 *func_88500CF0(u8);
 extern s8 D_8850D6D8[];
 extern u8 D_8850D678[];
 
@@ -53,14 +57,11 @@ void func_88500020(void) {
 }
 /* mkdraft:func_88500020 end */
 
-extern void func_8850A0EC(s32);
 extern s32 func_88504E94(s32);
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
 extern void func_8005A0F4(s32);
 extern void func_88503830(s32, s32);
-extern void func_88507FA8(s32);
-extern s32 func_80001FF0(void);
 extern void StageFade_StartFromTransparent(s32);
 void func_885002A0(s32 mode) {
     D_8850D670 = mode;
@@ -95,8 +96,6 @@ void func_885002A0(s32 mode) {
     }
 }
 
-extern void func_885002A0(s32);
-extern void func_8850A0EC(s32);
 
 void func_88500460(s32 arg0) {
     D_8850D6CC = arg0;
@@ -129,7 +128,6 @@ M2C_UNK func_800499EC();                            /* extern */
 /* PORT: func_8004C874 is declared in port_types.h */                /* extern */
 M2C_UNK func_88004180();                            /* extern */
 M2C_UNK func_8850C998();                            /* extern */
-extern s32 D_880068B8;
 
 void func_88500494(void) {
     BgStage_DrawFrame();
@@ -147,10 +145,7 @@ void func_88500494(void) {
 }
 extern s32 D_880068B4;
 extern u8 *D_80087200;
-extern void func_800226C0(s32);
-extern void func_80057944(u8);
 extern s32 func_88504E94(s32);
-extern s32 func_8850CED8(s32);
 extern s32 fragment29_main(u8);
 
 // Steps the state machine at D_8850D670 while D_880068B4 is set. Returns 0 once
@@ -267,7 +262,6 @@ s32 func_8850052C(void) {
 }
 
 extern s32 StageFade_StartFromOpaque(s32);
-extern s32 func_80064D28(void);
 extern s32 func_880040D4(void);
 extern s32 func_8850AEA8(void);
 extern s32 D_8850D674;
@@ -300,7 +294,6 @@ s32 func_8850089C(void) {
 /* mkdraft:func_885009D0 begin */
 extern s32 D_80128C64;
 extern s32 D_880068B4;
-extern s32 D_880068B8;
 extern s32 D_8800ECC0;
 extern s32 D_8800ECC4;
 extern s32 D_8800ECC8;

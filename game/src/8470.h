@@ -40,4 +40,7 @@ void BgStage_DrawFrame(void);
 s32 func_80008970(void);
 s32 StageContext_IsHighResolution(void);
 
+
+// PORT: func_80008494 is declared in port_types.h
+
 #endif // _8470_H_

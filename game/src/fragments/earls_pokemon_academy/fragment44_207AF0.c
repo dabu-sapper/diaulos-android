@@ -1,5 +1,11 @@
 #include "global.h"
 #include "fragment44.h"
+#include "4AC10.h"
+#include "638E0.h"
+#include "47580.h"
+#include "4CC20.h"
+extern void _bzero(void *, s32);
+extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8 func_8005431C(void);
@@ -110,7 +116,6 @@ s16 func_8AF19A1C(s16 arg0) {
     return count;
 }
 
-extern u8 func_80062F68(u8);
 s32 func_8AF19AC4(u8 arg0) {
     u8 value;
     s32 result = 0;
@@ -128,7 +133,6 @@ s32 func_8AF19AC4(u8 arg0) {
     return result;
 }
 
-extern u8 func_80063014(u8);
 s32 func_8AF19B40(u8 arg0) {
     u8 temp_v0;
     s32 result = 0;
@@ -168,11 +172,6 @@ s32 func_8AF19BDC(u8 arg0) {
 
 extern s16 *D_8AF2BA90[];
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_8AF19BDC(u8);
-extern s32 func_8AF19AC4(u8);
-extern s32 func_8AF19B40(u8);
-extern s32 *func_8AF19880(s16);
-extern s32 *func_8AF198C4(s16);
 
 
 void func_8AF19CB0(s16 arg0, s16 arg1) {
@@ -234,10 +233,6 @@ void func_8AF19E50(s16 arg0) {
 }
 
 /* mkdraft:func_8AF19E7C begin */
-extern s32 func_8AF19BDC(u8);
-extern s32 func_8AF19AC4(u8);
-extern s32 *func_8AF19880(s16);
-extern s32 *func_8AF199D8(s16);
 
 
 u8 *func_8AF19E7C(u8 *arg0, s32 arg1, u16 arg2, s16 arg3)
@@ -285,10 +280,6 @@ u8 *func_8AF19E7C(u8 *arg0, s32 arg1, u16 arg2, s16 arg3)
 /* mkdraft:func_8AF19E7C end */
 
 /* mkdraft:func_8AF19FAC begin */
-extern s32 func_8AF19BDC(u8);
-extern s32 func_8AF19B40(u8);
-extern s32 *func_8AF198C4(s16);
-extern s32 *func_8AF199D8(s16);
 
 
 u8 *func_8AF19FAC(u8 *arg0, s32 arg1, u16 arg2, s16 arg3) {
@@ -328,8 +319,6 @@ u8 *func_8AF19FAC(u8 *arg0, s32 arg1, u16 arg2, s16 arg3) {
 }
 /* mkdraft:func_8AF19FAC end */
 
-extern s16 func_8AF19A1C(s16);
-extern u8 *func_8AF19E7C(u8 *, s32, u16, s16);
 // PORT: func_8004C874 is declared in port_types.h
 void func_8AF1A0DC(s16 arg0) {
     s16 *p = &arg0;
@@ -356,7 +345,6 @@ void func_8AF1A0DC(s16 arg0) {
     func_8AF19E7C(&D_8AF357D0, sp1C, (0x8000 >> value) & 0xFFFF, sp22);
 }
 
-extern u8 *func_8AF19FAC(u8 *, s32, u16, s16);
 // PORT: func_8004C874 is declared in port_types.h
 void func_8AF1A1B8(s16 arg0, s16 arg1) {
     s16 *p0 = &arg0;
@@ -391,11 +379,6 @@ void func_8AF1A1B8(s16 arg0, s16 arg1) {
 // PORT: func_8004C874 is declared in port_types.h
 // PORT: func_8004C54C is declared in port_types.h
 extern s32 func_8004C594(s32 index,s32 value);
-extern u8 func_80062D5C(u8 arg0);
-extern u8 func_80062D98(u8 arg0);
-extern u8 func_80062DD4(u8 arg0);
-extern u8 func_80062E10(u8 arg0);
-extern s16 func_8AF01530(s16 arg0);
 extern void *D_8AF3517C;
 extern void *D_8AF35184;
 extern void *D_8AF3518C;
@@ -530,12 +513,7 @@ void func_8AF1A72C(void) {
 }
 
 extern void func_8004C4B0(s32);
-extern void func_8004C8C0(s32);
-extern void func_800476A0(void *, s32);
-extern void func_800476FC(void *, s32);
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_80047738(s32, s32, s32, s32);
-extern void func_8AF1A2B8(void *);
 extern void func_8AC0651C(void *, s16, s16, s16, s16);
 extern void func_8AC05ED4(s32, s32, void *);
 extern void func_8AC02898(void);
@@ -771,12 +749,6 @@ s16 func_8AF1AE30(void) {
 }
 
 /* mkdraft:func_8AF1B23C begin */
-extern void func_800495BC(s32, s32, s32 *);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
-extern void func_8004B314(s16, s16, s32, s32);
 extern void func_8AC00738(void);
 extern void func_8AC0077C(s16, s16, s16, s16);
 extern void func_8AC05F00(void *);
@@ -852,7 +824,6 @@ void func_8AF1B4D0(u8 *arg0, s32 arg1, s32 arg2) {
     *(s32 *)(arg0 + 0x2C) = arg2;
 }
 
-extern void func_8AF1B4D0(u8 *, s32, s32);
 void func_8AF1B4DC(void) {
     *(u16 *)(D_8AF371F4 + 2) &= 0xFFFE;
     *(u16 *)(D_8AF371F8 + 2) &= 0xFFFE;
@@ -969,10 +940,6 @@ s16 func_8AF1B770(void) {
 }
 /* mkdraft:func_8AF1B770 end */
 
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800499EC(void);
 void func_8AF1B910(void) {
     func_800498C4();
     func_800496A4(0x10, 0);

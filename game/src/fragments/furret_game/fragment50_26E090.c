@@ -1,5 +1,12 @@
 #include "global.h"
 #include "fragment50.h"
+#include "fragments/minigame_shared_library/fragment64.h"
+#include "38A00.h"
+#include "3A00.h"
+#include "3D630.h"
+#include "40600.h"
+#include "3280.h"
+#include "4CC20.h"
 
 
 struct S1_GraphNode;
@@ -9,17 +16,12 @@ extern u8 *D_8620E198;
 extern Gfx *D_800D0510;
 extern u8 *D_8009491C;
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState(void);
 extern u8 *func_87F025B8(void *, void (*)(void));
-extern void func_80037E3C(struct S1_GraphNode *, AuxGraphCallback, void *);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void *process_geo_layout(struct S1_MemoryBlock *, void *);
-extern s32 func_87F08DF8(void *, f32, f32, s32);
 extern void func_87F024F4(void *, u8 *, s32);
 
 void SceneAux_UpdatePosition(s32 event, u8 *node) {
@@ -57,6 +59,7 @@ void SceneAux_RenderModel(s32 event, void *node) {
     }
 }
 
+extern void func_80037E3C(struct S1_GraphNode *, AuxGraphCallback, void *); // PORT: called undeclared by the decomp (IDO declares it implicitly)
 void SceneAux_CreateModels(void) {
     s32 index;
     u8 *item;

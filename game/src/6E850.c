@@ -1,5 +1,11 @@
 #include "global.h"
 #include "6E850.h"
+#include "2CA0.h"
+#include "fragments/model_callback_library/fragment26.h"
+#include "36300.h"
+#include "BF50.h"
+#include "3FBE0.h"
+#include "39C70.h"
 
 
 // Not referenced by code or data (debug format strings); they open this file's .rodata.
@@ -410,7 +416,6 @@ void func_8006E944(f32 (*arg0)[4], void *arg1, BlendWeight1F arg2) {
 /* mkdraft:func_8006E944 end */
 
 // PORT: Memmap_GetSegmentVaddr is declared in memmap.h
-extern s16 func_8006DE74(s16 *arg0, s32 arg1);
 void func_8006EA18(u8 *model, u8 *transforms, u8 *out) {
     u8 *vertices;
     s32 count;
@@ -686,7 +691,6 @@ void func_8006F23C(void *arg0) {
     mvtx->cmd.blendWeight = -1.0f;
 }
 
-extern void func_8006EFF0(f32 *, f32 *, f32, f32, f32);
 void func_8006F438(void *arg0, u8 *arg1, void *arg2, f32 arg3)
 {
   u8 *record;
@@ -738,7 +742,6 @@ void func_8006F438(void *arg0, u8 *arg1, void *arg2, f32 arg3)
 
 }
 
-extern void func_8006F0A8(f32 *, f32 *, f32, f32, f32);
 void func_8006F548(void *arg0, u8 *arg1, void *arg2, f32 arg3)
 {
   u8 *record;
@@ -1128,7 +1131,6 @@ void func_8006FF80(Model_8006FF80 *model, Vtx *vtxBuf) {
 }
 
 // PORT: Memmap_GetSegmentVaddr is declared in memmap.h
-extern void func_8006FF80();
 Gfx *Model_Draw(Gfx *arg0, void *arg1, s32 arg2) {
     void *segment;
     segment = (void *)(u32)Memmap_GetSegmentVaddr(*(u32 *)((u8 *)arg1 + 4));
@@ -1151,9 +1153,7 @@ s16 ModelRenderer_GetObjectType(void) {
     return result;
 }
 
-extern u16 *func_8003F54C(void *);
 extern s16 D_80129078;
-extern void func_81003ECC(void *);
 void func_8007074C(void *arg0)
 {
   u32 new_var;
@@ -1181,9 +1181,7 @@ void func_8007074C(void *arg0)
   }
 }
 
-extern u16 *func_8003F54C(void *);
 extern u16 D_80094904[];
-extern void func_81003F44(void);
 void func_800707D0(void *arg0) {
     u16 *state = func_8003F54C(arg0);
 
@@ -1202,10 +1200,6 @@ void func_800707D0(void *arg0) {
 
 extern s16 D_80129078; void func_80070860(void *arg0) { D_80129078++; } // PORT: arg0 is the display object (was s32)
 
-extern void MtxF_Copy(u32 *, u32 *);
-extern u32 *func_8003936C(s32);
-extern void func_8006E1C8();
-extern void func_8006FBC4();
 void func_80071068(f32 arg0[4][4]);
 void func_8007087C(void) {
     u16 *state;
@@ -1229,7 +1223,6 @@ void func_8007087C(void) {
 }
 
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
-extern Gfx *Model_Draw(Gfx *, void *, s32);
 Gfx *func_80070974(Gfx *arg0) {
     s16 *state;
     void *entry;
@@ -1284,7 +1277,6 @@ void Vec3f_CrossProductComponents(f32 a0, f32 a1, f32 a2, f32 a3, f32 a4, f32 a5
 
 void func_80070C14(f32 *arg0, f32 *arg1, f32 *arg2) { f32 x = *arg0; f32 y = *arg1; f32 z = *arg2; f32 length = sqrtf(x * x + y * y + z * z); if (length > 0.0f) { x /= length; y /= length; z /= length; } *arg0 = x; *arg1 = y; *arg2 = z; }
 
-extern s16 MathUtil_Atan2s(f32, f32);
 extern void guTranslate(Mtx *, f32, f32, f32);
 extern void guMtxCatL(Mtx *, Mtx *, Mtx *);
 // Writes to mtx a translation to (arg1, arg2, arg3) followed by rotations that aim along the

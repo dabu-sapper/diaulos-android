@@ -487,8 +487,7 @@ void func_800045E0(void *base_addr, intptr_t addr) { // PORT: the pool block's a
     }
 }
 
-extern u8 *func_800042C0(u8 *, u8 *, s32, s32);
-extern void func_800045E0(void *, intptr_t);
+// PORT: func_800045E0 is declared in 4420.h
 u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3) {
     u8 *vaddr = func_800042C0(rom_start, rom_end, arg3, 0);
     if (vaddr != NULL && id > 0) {
@@ -509,7 +508,7 @@ void func_800046C0(void *base_addr, intptr_t addr) { // PORT: base_addr is a hos
     }
 }
 
-s32 Port_FragmentSlotOf(void *image, s32 fallback);
+// PORT: Port_FragmentSlotOf is declared in port_types.h
 void func_80004718(s32 arg0, u8 *arg1) {
     UNUSED s32 pad;
     s32 allocationSize;
@@ -710,7 +709,6 @@ void func_800049B8(void *archive) {
 
 struct S1_BinArchive;
 struct S1_BinArchiveFile4420;
-extern u8 * func_800042C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3);
 // PORT: func_80004458 is declared in 4420.h
 u8 *func_800049D8(S1_MainPoolState *arg0, struct S1_BinArchive *arg1, struct S1_BinArchiveFile4420 *arg2) {
     UNUSED s32 pad;

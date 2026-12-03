@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment64.h"
+#include "3A00.h"
+#include "3280.h"
 
 
 // PORT: main_pool_get_available is declared in main_pool.h

@@ -1,6 +1,18 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment70.h"
+#include "3280.h"
+#include "4420.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "4EE50.h"
+#include "4F800.h"
+#include "65820.h"
+#include "78D0.h"
+#include "7A50.h"
+#include "35D40.h"
+#include "3A00.h"
+#include "8470.h"
 
 
 s32 func_8F200020(s32 kind, TargetGraphNode* node) {
@@ -49,8 +61,8 @@ s32 func_8F200020(s32 kind, TargetGraphNode* node) {
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8*, s32*);
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
-extern void func_8004E308(TargetGraphNode*, s32 (*)(s32, TargetGraphNode*), void*);
+// PORT: func_8004EB58 is declared in 4EE50.h
+// PORT: func_8004E308 is declared in 4EE50.h
 
 void func_8F20015C(void) {
     s32 allocation;
@@ -81,16 +93,6 @@ void func_8F200214(void) {
 void func_8F200250(void) {
 }
 
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void Font_EnableTwoCycleTexturing(void);
-extern void Font_DisableTwoCycleTexturing(void);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800497E4(s32, s32, s32, s32);
-extern s32 func_8003514C(void);
-extern void func_800495F8(s32, s32, s32, const char*);
-extern void func_800495BC(s32, s32, const char*, ...);
-extern void func_800499EC(void);
 extern char D_8F200880[], D_8F200898[], D_8F2008A8[], D_8F2008C0[], D_8F2008D0[], D_8F2008E4[];
 
 void func_8F200258(void) {
@@ -142,10 +144,6 @@ void func_8F200258(void) {
     func_800499EC();
 }
 
-extern void BgStage_DrawFrame(void);
-extern void GfxImage_FillCurrent(void *, u16);
-extern void func_800503A4(u8 *);
-extern void func_80008648(void);
 extern u8 D_800D0510[];
 void func_8F200424(void) {
     u8 *value;
@@ -190,9 +188,6 @@ s32 func_8F200494(void) {
     return result;
 }
 
-extern s32 StageContext_GetFadeMode();
-extern void StageFade_StartFromTransparent();
-extern s32 func_8F200494();
 s32 func_8F200588(s32 arg0) {
     s32 result = arg0;
     s32 temp_v0;
@@ -225,10 +220,6 @@ s32 func_8F200588(s32 arg0) {
 
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_80008514 is declared in port_types.h
-extern void func_80008574(void);
-extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
 
 void func_8F20063C(void) {
     s32 state = 0;
@@ -279,11 +270,7 @@ void func_8F20063C(void) {
     } while (running);
 }
 
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern void Gfx_FreeDisplayListBuffers(void);
 // PORT: func_8004C09C is declared in port_types.h
-extern u8* func_80047588(s32, s32);
-extern u8* Asset_LoadToSegment(s32, u8*, u8*, s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 extern void func_80047610(void);
 extern void func_8004C398(void);

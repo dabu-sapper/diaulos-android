@@ -1,5 +1,6 @@
 #include "global.h"
 #include "AC80.h"
+extern void _bzero(s32 *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 HAL_Printf(s16, s16, const char*, ...);
@@ -15,7 +16,6 @@ void profiler_log_worker_time(s32 arg0) {
         OSTime times[4];
         u8 tail[0xA0];
     } ProfilerRecordWorker;
-    extern u8 D_800D0F90;
     if (arg0 == 0) {
         ((ProfilerRecordWorker *)&D_800D0F90)[*(s16 *)((u8 *)&D_800D0F90 + 0x25A)].times[arg0] = gSched.lastRetrace; // PORT: was D_800CDA28
     } else {
@@ -32,7 +32,6 @@ void profiler_log_worker_time(s32 arg0) {
 }
 /* mkdraft:profiler_log_worker_time end */
 
-extern u8 D_800D0F90;
 void profiler_log_thread4_time(void) {
     ProfilerRecordA170 *record = (ProfilerRecordA170 *)&D_800D0F90;
     record += *(s16 *)((u8 *)&D_800D0F90 + 0x25A);
@@ -42,7 +41,6 @@ void profiler_log_thread4_time(void) {
     }
 }
 
-extern u8 D_800D0F90;
 OSTime profiler_log_gfx_time(s32 arg0) {
     OSTime time;
     if (arg0 == 0) {
@@ -58,7 +56,6 @@ OSTime profiler_log_gfx_time(s32 arg0) {
     return time;
 }
 
-extern u8 D_800D0F90;
 void profiler_log_vblank_time(void) {
     ProfilerRecord *record = (ProfilerRecord *)&D_800D0F90;
     record += *(s16 *)((u8 *)&D_800D0F90 + 0x25C);
@@ -119,7 +116,6 @@ void draw_profiler_bar_cpu_keep_max(OSTime start, OSTime end, s16 posY, s16 *las
     if (ulx < lrx) draw_profiler_rect(ulx, lrx, posY, 0xA67F);
 }
 
-extern void draw_profiler_rect(s32, s32, s32, s32);
 void draw_reference_profiler_bars(void) {
     draw_profiler_rect(0x1E, 0x4F, 0xDC, 0x2ABF);
     draw_profiler_rect(0x4F, 0x80, 0xDC, 0xFFCB);
@@ -127,8 +123,6 @@ void draw_reference_profiler_bars(void) {
     draw_profiler_rect(0xB1, 0xE2, 0xDC, 0xF94B);
 }
 
-extern u8 D_800D0F90;
-extern s16 D_80087E30;
 
 void func_8000A730(void) {
     s32 i;
@@ -254,7 +248,6 @@ void draw_profiler(s32 profiler_mode) {
 
 // Profiler frame record, 0xC8 bytes, as in Pokemon Stadium's ProfilerFrameData
 // (src/profiler.h); three of them start at D_800D0F90.
-extern s16 D_80087E30;
 // 1 / 770296.0f each, the scale Pokemon Stadium's print_profiler_metrics applies.
 
 // Same code as Pokemon Stadium's print_profiler_metrics (src/profiler.c); GS first
@@ -274,7 +267,6 @@ void func_8000B0F0(void) {
     HAL_Printf(240, 220, D_800A1CE8, (profiler_2->gfxTimes[2] - profiler_2->gfxTimes[0]) * D_800A1CFC);
 }
 
-extern u8 D_800D0F90;
 
 void clear_profiler_data(void) {
     _bzero(&D_800D0F90, 0xC8);
@@ -283,7 +275,6 @@ void clear_profiler_data(void) {
 }
 
 /* mkdraft:func_8000B28C begin */
-extern s16 D_80087E30;
 
 void func_8000B28C(void) {
     *(OSTime *)&D_80087E30 = 0;

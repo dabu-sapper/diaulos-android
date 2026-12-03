@@ -1,5 +1,18 @@
 #include "global.h"
 #include "fragment31.h"
+#include "35D40.h"
+#include "36300.h"
+#include "3E40.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4AC10.h"
+#include "641E0.h"
+#include "74020.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "3280.h"
+extern void _bzero(void *, s32);
+extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 LabPC_OpenMessageDialog(); // the declaration this file uses below
@@ -73,8 +86,6 @@ void func_882244F8(s32 arg0) {
 }
 
 extern void Input_SetRepeatController(void *);
-extern void func_800226C0(s32);
-extern void func_882244F8(s32 arg0);
 extern void * D_80087200;
 void func_88224554(void) {
     u8 i;
@@ -139,11 +150,8 @@ extern void func_88001900(void);
 extern void func_880020CC(void *);
 extern void func_8800225C(void *, s16, s16);
 extern void func_88002720(s16 *, u16, void *);
-extern void func_800226C0(s32);
 extern s32 func_8821B79C(void);
-extern void func_8821B980(u16, s32);
 extern void func_8821C0B0(void);
-extern void func_882244F8(s32);
 extern void *D_80087200;
 extern u8 D_88234758[];
 
@@ -251,16 +259,9 @@ extern void func_880006BC();
 extern void *func_88000510(void *, s8);
 extern void func_880006E0();
 extern void func_80048E30();
-extern void func_80049064();
 extern s32 func_8004D334(s32, s32);
 extern void func_8004D40C();
 extern void func_8004D5B8();
-extern void func_800498C4();
-extern void func_800496A4();
-extern void func_8004972C();
-extern void func_800499EC();
-extern void func_8004B314();
-extern void func_8004B2CC();
 // PORT: func_8004C874 is declared in port_types.h
 extern s32 Envelope_Advance();
 extern u8 *func_88000308(u8 *, s16);
@@ -450,8 +451,6 @@ const char D_882343BC[] = "";
 extern s32 D_880068B4;
 extern u8 D_88234758[];
 extern u8 D_8800ED50[];
-extern s32 func_80001FF0(void);
-extern u8 func_80073510(u8 arg0);
 extern s32 func_8800005C(void);
 extern void func_88000288(void *arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7);
 extern void func_88001C6C(void *arg0, u16 arg1, u8 arg2, s16 arg3, u8 arg4, s16 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9, s32 arg10);
@@ -741,8 +740,6 @@ done:
     return result;
 }
 
-extern s32 func_88225EA0(void);
-extern s32 func_88225EEC(void);
 void func_88225F38(void)
 {
   s32 first;
@@ -845,7 +842,6 @@ void func_88226100(void) {
 // the full 32-bit rounded ratios: the target stores the mfc1 results straight
 // into the 0x18/0x1C stack arguments with no sll/sra pair.
 //@src/44E70.c
-extern void func_80044424(s16, s16, s16, s16, s16, s16, s32, s32, s32, s32);
 
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 
@@ -1013,19 +1009,7 @@ extern void func_8004D40C();
 extern void func_8004D5B8();
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_88000FC4();
-extern void GfxRect_DrawTextured();
-extern s32 func_8003514C();
-extern s32 func_88225EA0();
-extern s32 func_88225EEC();
-extern void func_800498C4();
-extern void func_800496A4();
 extern void func_80048E30();
-extern void func_8004972C();
-extern void func_800495F8();
-extern void func_8004989C();
-extern void func_80049064();
-extern void func_800499EC();
-extern void func_8004B314();
 #define ST ((u8 *)D_88234870)
 #define F(o, t) (*(t *)(ST + (o)))
 
@@ -1192,7 +1176,6 @@ const char D_882343CC[] = "";
 extern u8 D_88000E4C[];
 extern s8 D_88006868;
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_8003514C(void);
 extern void func_8004C8C0(s32);
 // PORT: func_8004C990 is declared in port_types.h
 extern u16 func_800532C4(s32);
@@ -1303,7 +1286,6 @@ void func_882277F8(void) {
 }
 
 extern void func_88001900(void);
-extern void func_882277F8();
 
 void func_882278EC(void) {
     func_88001900();
@@ -1329,10 +1311,7 @@ void func_88227974(void *arg0) {
     LabPC_OpenMessageDialog(temp, 0x17C, 0x11F, 4, 0xFF, 0xAA, 0x8C, 2, 1, *(u8 **)D_88234880 + 0x2C, 0, func_88903B00, D_88000E4C);
 }
 
-extern void func_800226C0(s32);
 extern void func_882017F8(u8 *arg0, u8 *arg1, s8 arg2);// PORT: as defined in game/src/fragments/lab_pc/fragment31_174460.c
-extern void func_88227924();
-extern void func_882310A0();
 extern s32 D_882345F4;
 extern s8 D_88234746;
 void func_88227A04(void *arg0) {
@@ -1345,11 +1324,7 @@ void func_88227A04(void *arg0) {
     func_88227924();
 }
 
-extern void func_800226C0(s32);
 extern s32 func_8800005C(void);
-extern s32 func_80063754(u8);
-extern s32 func_88201F7C(void *);
-extern void func_88227924(void);
 extern void func_88002720(s16 *, u16, void *);
 extern s32 func_88203FB4(void);
 extern void *D_80087200;
@@ -1471,13 +1446,10 @@ extern void func_8004D5B8();
 
 extern void func_88000FC4(s32,s32,s32,s32,s32,s32);
 
-extern void func_800498C4(void);
 
-extern void func_800496A4(s32,s32);
 
 // PORT: func_8004C54C is declared in port_types.h
 
-extern void func_8004989C(s32);
 
 extern void *func_8004C8A0(void *,s32,s32,s32);
 
@@ -1485,13 +1457,10 @@ extern void func_80048E30(void *,s32,s32,void *,s32);
 
 extern void func_88002820(s16,s16,s32,void *,s32,s32,void *);
 
-extern void func_800499EC(void);
 
 extern void func_880009A8(s32,s16,s16,s16,s32,s32,s32);
 
-extern void func_8004B2CC(s32,s32,s32,s32,s32,s32,s32,s32);
 
-extern void func_8004B314(s32,s32,s32,s32);
 
 void func_88227EE8(s32 arg0) {
     u8 i;
@@ -1551,7 +1520,6 @@ void func_88227EE8(s32 arg0) {
         func_8004B314(*(s16 *)(*(u8 **)((u8 *)D_88234880+4)+12)+19,*(s16 *)(*(u8 **)((u8 *)D_88234880+4)+14)+20*row+6,*(u16 *)((u8 *)D_88234880+0x36)+10,26);
     }
 }
-extern Color_RGBA8 *Color_SetRGB(Color_RGBA8 *, u8, u8, u8);
 extern s32 func_80049290();
 extern void func_88903B00();
 extern u8 D_88000E4C[];

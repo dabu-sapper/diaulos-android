@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment79.h"
+#include "7A50.h"
+#include "3FBE0.h"
+#include "3280.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void ModelAnim_SetFrame(u8*, s16);
@@ -10,8 +13,7 @@ s32 SceneObject_SetModelVariant(u8*, s32, u16);
 
 
 /* mkdraft:func_8411F340 begin */
-extern void GfxImage_SetRenderTarget(Gfx **, void *);
-extern void GfxImage_FillCurrent(Gfx **, u16);
+// PORT: GfxImage_SetRenderTarget is declared in 7A50.h
 extern void Geo_RenderRootNode(u8 *);
 extern Gfx *D_800D0510;
 
@@ -38,7 +40,6 @@ void func_8411F340(u8 *arg0, void *arg1) {
 extern s32 D_84191208;
 extern u8 *D_84193DD0;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_8003F114(u8 *, s16, s16, void *);
 // PORT: func_8003F1DC is declared in port_types.h
 void func_8411F400(s32 arg0, u8 *arg1) {
     u8 *node;
@@ -71,8 +72,6 @@ void func_8411F4F4(u8 *arg0, u8 *arg1) {
     Camera_ComputeEyeFromAngles(arg0 + 0xB4, arg0 + 0xA8, *(s32 *)(*(u8 **)(arg1 + 0x668) + 4), *(s16 *)(*(u8 **)(arg1 + 0x668) + 0), *(s16 *)(*(u8 **)(arg1 + 0x668) + 2));
 }
 
-extern void func_8411F400();
-extern void func_8411F4F4();
 void func_8411F558(u8 *arg0, s32 arg1) {
     func_8411F400(arg0, arg1);
     func_8411F4F4(arg0, arg1);
@@ -103,7 +102,6 @@ void func_8411F5F4(s32 arg0, s32 arg1) {
 
 void func_8411F688(u8 *arg0, s32 arg1) {}
 
-extern void func_8411F5F4(s32, s32);
 s32 func_8411F694(s32 arg0, s32 arg1, s32 arg2) {
     switch (arg0) {
     case 0: func_8411F598(); break;

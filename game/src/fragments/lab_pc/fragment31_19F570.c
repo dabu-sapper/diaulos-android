@@ -1,5 +1,16 @@
 #include "global.h"
 #include "fragment31.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4AAD0.h"
+#include "4CC20.h"
+#include "C180.h"
+#include "dp_intro.h"
+#include "fragments/lab_widget_tree/fragment38.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
+extern void _bzero(void *, s32);
+extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_800226C0(u32);
@@ -8,7 +19,6 @@ void func_8820C114(u8, s32);
 
 
 
-extern s32 D_880068B8;
 void func_8822C2F0(void) {
     D_880068B8 = 0;
 }
@@ -17,12 +27,8 @@ void func_8822C2FC(void) {
     D_880068B8 = 1;
 }
 
-extern u8 *fragment38_main(void);
-extern s8 *HAL_Strcpy(s8 *, s8 *);
-extern void func_88900494(void);
 extern s32 func_8821C0B0(void);
 extern void func_8822AF00(s8 *);
-extern void func_88001900(void);
 extern s32 D_880068B4;
 
 void func_8822C30C(void) {
@@ -40,8 +46,6 @@ void func_8822C30C(void) {
 
 extern u8 *D_882345F4;
 extern s8 D_88006868;
-extern s32 func_80001FF0(void);
-extern void LabPC_InitEvolutionView(void);
 extern u8 LabPC_OpenEvolutionView(s32, u8 *, s32, s32, void *, void *, void *, s32);
 extern s32 D_880068B4;
 void func_8822C374(s32 arg0) {
@@ -52,9 +56,7 @@ void func_8822C374(s32 arg0) {
     D_880068B4 = 0;
 }
 
-extern void func_80049064(s32, s32, s32, const char *);
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_8800005C(void);
 
 void func_8822C4A0(void) {
     s32 sp1C;
@@ -99,7 +101,6 @@ void func_8822C570(void) {
     Util_Free(*(volatile void **)(&D_88234920));
 }
 
-extern void func_88004990(u8, s32);
 
 void func_8822C5AC(void) {
     func_88004990(**D_88234920, 0);
@@ -130,7 +131,7 @@ void func_8822C5EC(void) {
     }
 }
 
-extern void LabPC_DrawSelectableTextList(void *, void *);
+// PORT: LabPC_DrawSelectableTextList is declared in fragment38.h
 void func_8822C6AC(void) {
     LabPC_DrawSelectableTextList(*D_88234920, (u8 *)D_88234920 + 0x18);
 }
@@ -185,7 +186,6 @@ void func_8822C8E0(void) {
     Input_SetRepeatController(D_80087200);
 }
 
-extern void func_88001900();
 
 void func_8822C904(void) {
     func_88001900();
@@ -197,9 +197,7 @@ void func_8822C904(void) {
 extern s32 D_880068B4;
 extern void Input_SetRepeatController(void *);
 extern void *D_80087200;
-extern void func_88004990(u8, s32);
 extern s8 D_88234934;
-extern s32 Input_GetRepeatedDPad(void);
 
 
 void func_8822C93C(void)
@@ -328,16 +326,8 @@ extern u8 D_80094F50[];
 extern Gfx *D_800D0510;
 extern void *D_8800687C;
 extern s32 D_882345D0;
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
-extern void func_88000EC0(s8 *, s16, s32);
-extern void func_80049628(s32, s32, s32);
-extern void func_800499EC(void);
-extern s32 func_8004D1FC(u8 *);
-extern void func_88002BA0(u8, u8, u8);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 
 void func_8822CC50(void) {
@@ -384,7 +374,6 @@ void func_8822CC50(void) {
 }
 
 extern s32 func_80049290(s32, s32, const char *);
-extern void func_88003480(s32, u16, u16, s16 *, s16 *);
 
 u8 *func_8822CED0(u8 arg0, s16 arg1, u8 arg2, void (*arg3)(void)) {
     s32 i;

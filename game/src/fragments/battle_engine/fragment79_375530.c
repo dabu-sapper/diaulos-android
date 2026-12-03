@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "3280.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 ParticleMath_HasBits(s32*, s32);
@@ -87,7 +88,6 @@ void func_84105E20(u8 *arg0)
   *((s8 *) (((u8 *) arg0) + 6)) = ((s8) (*((s8 *) (((u8 *) arg0) + 7)))) & 0xFF;
 }
 
-extern void func_84105E20(u8 *);
 void func_84105E3C(void) {
     u8 *ptr = D_84190150;
     s32 i = 0;
@@ -589,9 +589,6 @@ extern u8 func_8411E46C(void *arg0, s32 arg1);// PORT: as defined in game/src/fr
 extern u8 func_8411E580(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern u8 func_8411ED40(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern u32 func_8411EE54(u8 *arg0);
-extern s32 func_8411EE5C(u8 *arg0);
-extern s32 func_8411EE64(u8 *arg0);
-extern s32 func_8411EE6C(u8 *arg0);
 
 
 void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
@@ -762,9 +759,6 @@ s32 func_84107948(u8 *arg0) {
     return 0;
 }
 
-extern void func_841072BC();
-extern s32 func_8411E21C(u8 *arg0);
-extern s32 func_8411E224(u8 *arg0);
 extern s32 func_8411E244(u8 *arg0, s32 arg1);
 
 // Queries an id for arg0 and dispatches it through func_841072BC. The record

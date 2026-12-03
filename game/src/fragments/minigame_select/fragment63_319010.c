@@ -1,13 +1,23 @@
 #include "global.h"
 #include "color_adjustment.h"
 #include "fragment63.h"
+#include "dp_intro.h"
+#include "fragments/minigame_actor_framework/fragment48.h"
+#include "fragments/minigame_physics_support/fragment65.h"
+#include "4CC20.h"
+#include "3280.h"
+#include "3FBE0.h"
+#include "3D630.h"
+#include "40600.h"
+#include "36300.h"
+#include "39C70.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 s32 WidgetTree_RunMessagePanelSilent(s32, s32);
-s32 func_8004C8C0(s32);
-void *func_8004DDF4(s32);
+// PORT: func_8004C8C0 is declared in 4CC20.h
+// PORT: func_8004DDF4 is declared in 4CC20.h
 // PORT: main_pool_get_available is declared in main_pool.h
 void* GeoNode_CreateContainer(void*, void*);
 
@@ -48,8 +58,6 @@ void func_87E15874(f32 *arg0, f32 *arg1, f32 *arg2) {
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState(void);
 void func_87E15920(s32 arg0, s32 arg1) {
     u8 *context;
     void *temp_v0;
@@ -89,7 +97,6 @@ void func_87E15A78(void *arg0) {
 
 extern void func_80035A10(f32 *);
 extern void Vec3f_CrossProduct(f32 *, f32 *, f32 *);
-extern u32 func_8003570C(void);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern f32 D_87E1B344[][3];
 void func_87E15AD0(f32 *arg0) {
@@ -296,7 +303,6 @@ void func_87E16738(void *arg0) {
 }
 
 extern void func_87C037C0(void *, void *);
-extern void func_87C03B60(void *, void *, void *);
 extern void func_8002781C(u16, u8, void *);
 
 // Bounces the 8 records at arg0+0x40 (6 floats each: position, then velocity) off y = 0, playing
@@ -363,7 +369,6 @@ void func_87E16AA4(void *arg0) {
     func_87E1643C(arg0, v0, v1, v2);
 }
 
-extern void func_87D00354(void *arg0, f32 *arg1);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 // The file declares D_800CE060 as u8[] further down (line ~544), so a typed
 // `extern ControllerState D_800CE060[4]` is a hard conflicting-types error at
@@ -465,7 +470,6 @@ void func_87E16DC0(void *a0) {
     }
 }
 
-extern s32 func_80001FF0(void);
 void func_87E16FC4(void *arg0) {
     s32 i;
 
@@ -576,8 +580,6 @@ s32 func_87E176A0(s32 arg0, s32 arg1) {
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState(void);
 void func_87E176FC(s32 arg0, s32 arg1) {
     u8 *context;
     void *temp_v0;
@@ -596,9 +598,7 @@ void func_87E176FC_padding(void) {}
 
 extern u8 *D_87F119DC;
 extern void func_87C037C0(void *, void *);
-extern void func_87C03B60(void *, void *, void *);
 extern void func_8002781C(u16, u8, void *);
-extern void MtxF_Copy(void *, void *);
 void func_87E177E0(void) {
     s8 screen[8];
 

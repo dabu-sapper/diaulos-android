@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment51.h"
+#include "3FBE0.h"
 
 
 /* mkdraft:func_86303F50 begin */
@@ -120,7 +121,6 @@ extern s32 D_87F119D8;
 extern void *D_87F119DC;
 extern u8 *D_863075D8;
 extern s32 func_87F026E8(void *, void *); // PORT: void * where the definition takes a pointer
-extern void func_86304318(f32, f32, f32, f32, u8);
 
 
 void func_863043E4(void)
@@ -166,7 +166,6 @@ void func_863043E4(void)
 }
 /* mkdraft:func_863043E4 end */
 
-extern void func_863043E4(void);
 void func_86304544(u8 *parent) {
     u8 *object;
 

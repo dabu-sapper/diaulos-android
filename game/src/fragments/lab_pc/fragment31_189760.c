@@ -1,5 +1,15 @@
 #include "global.h"
 #include "fragment31.h"
+#include "47580.h"
+#include "3E40.h"
+#include "3280.h"
+#include "3A00.h"
+#include "638E0.h"
+#include "44E70.h"
+#include "dp_intro.h"
+#include "4AAD0.h"
+#include "36300.h"
+#include "4C2E0.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 func_8004CA10(u16*);
@@ -17,10 +27,7 @@ extern void func_8821CE40(s32);
 extern s32 func_8821BA34(u16, void *);
 // PORT: func_8004C874 is declared in port_types.h
 extern s32 D_8800687C;
-extern u8 * D_88234730;
-extern s32 D_882346F0;
 extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);// PORT: as defined in game/src/47580.c
-extern void func_80047634(s32);
 void func_882164E0(void) {
     Util_Free(D_88234564);
     main_pool_pop_state(0x4C495354);
@@ -35,12 +42,9 @@ void func_88216520(void) {
 
 
 /* mkdraft:func_88216544 begin */
-extern u8 *D_88234740;
-extern u16 D_88234744;
 extern s32 D_882345CC;
 extern s32 D_882345D0;
 extern s32 D_880068B4;
-extern s32 D_880068B8;
 extern u8 D_889041B8;
 extern s8 D_88234746;
 extern u8 D_8823474D;
@@ -56,7 +60,6 @@ extern s32 func_8004C4B0(s32);
 extern s32 func_8004C8C0(u16);
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_80049290(s32, s32, const char *);
-extern s32 func_80001FF0(void);
 extern void func_882011E0(void *);
 extern void StorageList_Initialize(struct MemPool3A00 *);
 extern void func_88A00D0C(void *);
@@ -173,7 +176,6 @@ void func_88216544(void) {
 }
 /* mkdraft:func_88216544 end */
 
-extern u8 *D_88234740;
 u8 *func_88216D54(s32 arg0) { switch (arg0) { case 0: case 1: return D_88234740 + 0xC4; case 2: return D_88234740 + 0xF8; } }
 
 // Returns the start of column arg1 for entry arg0: 48, 78, then 168 plus the widths of
@@ -278,7 +280,6 @@ extern void func_882215A8(u8, s16);
 
 extern void func_88221F54(s8, s8);
 
-extern s32 Input_GetRepeatedDPad(void);
 
 extern void func_8822AA9C(void *);
 
@@ -300,7 +301,6 @@ extern u8 **D_88234750;
 
 extern u8 *D_88234620;
 
-extern u32 D_882347B4;
 
 extern s32 func_88202FD4(u8 *, u8 *);
 
@@ -458,10 +458,8 @@ finish:
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-void func_80049628(s32, s32, s32);
 void func_88000EC0(s8 *, s16, s32);
 s32 func_88216D98(s8, s8);
-void func_800495F8(s32, s32, s32, const char *, ...);
 
 void func_88217C90(s8 arg0, s16 arg1, s16 arg2) {
     s8 sp4A;
@@ -492,12 +490,9 @@ void func_88217C90(s8 arg0, s16 arg1, s16 arg2) {
 }
 extern Color88217F70 D_88233700[];
 extern void func_880006E0(Color88217F70 *);
-extern void func_8004972C(s32, s32, s32, s32);
 extern s32 func_80049290(s32, s32, const char *);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
-extern void func_80049628(s32, s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
-extern u8 * D_88234740;
 void StorageList_DrawCategoryLabel(s16 x, s16 y, u8 category, u8 ordinal, u8 alpha) {
     const char *text;
     if (alpha == 0) return;
@@ -527,9 +522,7 @@ void StorageList_DrawCategoryLabel(s16 x, s16 y, u8 category, u8 ordinal, u8 alp
 
 extern Color88217F70 *func_88000510(Color88217F70 *, s8);
 extern void func_880006E0(Color88217F70 *);
-extern u8 func_80062D98(u8);
 extern s32 *func_80062CE0(u8 arg0);// PORT: as defined in game/src/638E0.c
-extern void func_8004972C(s32, s32, s32, s32);
 void func_88217F70(s16 x, s16 y, u8 move, u8 alpha) {
     Color88217F70 color;
 
@@ -573,15 +566,8 @@ void func_882180C4(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     }
 }
 
-void * Color_SetRGB(void *, u8, u8, u8);
 s16 Envelope_Advance(void *);
-void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-void func_80044424(s16, s16, s16, s16, s16, s16, s16, s16, s32, s32);
 s32 func_80049668(s32);
-void func_800496A4(s32, s32);
-void func_800498C4(void);
-void func_800499EC(void);
-void * func_8004B7A4(s32);
 // PORT: func_8004D19C is declared in port_types.h
 s32 func_8004D1FC(void *);
 s32 func_8004D27C(void *, s32, s32);
@@ -618,7 +604,6 @@ extern Gfx D_80094E00[];
 extern u8 D_88005FA0[];
 extern s32 D_8800ECC4;
 extern s32 D_8800ECC8;
-extern s32 D_8800ECD8;
 extern u8 *D_8800ECF4;
 extern u8 *D_8800ECF8;
 extern s32 D_8800ECFC;

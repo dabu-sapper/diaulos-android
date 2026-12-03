@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment64.h"
+#include "3280.h"
+#include "3A00.h"
+#include "4CC20.h"
 
 
 extern void GraphNode_RemoveChild(F2340State *, F2340Node *);
@@ -260,7 +263,6 @@ s32 func_87F02878(s32 arg0, s32 arg1) {
 /* mkdraft:func_87F02878 end */
 
 extern u32 D_87F119C0;
-extern void func_87F029EC(void *, u8 *, u8);
 void func_87F029B8(s32 arg0, u8 arg1) {
     func_87F029EC(&D_87F119C0, (u8 *)arg0, arg1);
 }
@@ -270,7 +272,6 @@ void func_87F029B8(s32 arg0, u8 arg1) {
 // PORT: MainPool_AllocAligned is declared in main_pool.h
 extern void *process_geo_layout(void *, void *);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern s32 func_8004C8C0(u16);
 extern void func_80037E3C(void *, s32 (*)(s32, u8 *), void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);

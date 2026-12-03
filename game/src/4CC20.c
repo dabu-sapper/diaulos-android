@@ -2,6 +2,13 @@
 #include "color_adjustment.h"
 #include <stdarg.h>
 #include "4CC20.h"
+#include "3280.h"
+#include "44E70.h"
+#include "4C2E0.h"
+#include "4EE50.h"
+#include "641E0.h"
+#include "40600.h"
+#include "36220.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u16 Color_AdjustRGB5551(); // parameters of a type this file does not declare
@@ -11,7 +18,6 @@ u16 Color_AdjustRGB5551(); // parameters of a type this file does not declare
 // PORT: BinArchive_Open is declared in port_types.h
 // PORT: func_800049B8 is declared in port_types.h
 // PORT: func_80004B4C is declared in port_types.h
-s32 func_800356CC(s32);
 
 // PORT: the resource manager the decomp reaches through raw offsets into the 0x22C-byte block at D_80097120, as a
 // struct with host pointers. On the N64: flags at 0, the archive pointers at 4..0x28 and the values at 0x2C + i * 4
@@ -737,11 +743,8 @@ typedef union ResourceIconTint {
     Result_8004B9E0 result;
 } ResourceIconTint;
 extern S1_arg1_func_80010CA8 func_8003F5AC(u8*);
-extern s32 Pokemon_GetDisplaySpecies(u8*);
+// PORT: Pokemon_GetDisplaySpecies is declared in 641E0.h
 extern s32 func_8003F954(u16);
-extern s32 func_8006456C(s32);
-extern s32 func_8004B98C(s32);
-extern Result_8004B9E0 func_8004B9E0(s32);
 typedef struct ResourceIconWork {
     s32 mode;
     ResourceIconTint color;
@@ -785,7 +788,6 @@ u8* func_8004D878(u8* destination, s32 id, u8* mon) {
     return result;
 }
 
-extern void Gfx_DrawTextureRgba16(s16, s16, s16, s16, u8 *, s16, s32);
 void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4) {
     s32 var_v0;
 
@@ -857,8 +859,6 @@ s32 func_8004DAF0(void *arg0, s32 *arg1) {
     return result.value;
 }
 
-extern u16 func_8004EB38(u16*);
-extern s32 func_8004EB40(u16*);
 s32 func_8004DB5C(u8* cursor, s32* errors) {
     s32 result = 1;
     u8* scan = cursor;

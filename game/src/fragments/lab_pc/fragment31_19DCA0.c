@@ -1,8 +1,12 @@
 #include "global.h"
 #include "fragment31.h"
+#include "47580.h"
+#include "641E0.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
 
 
-extern void func_88001900();
 extern s32 D_880068B4;
 
 void func_8822AA20(void) {
@@ -20,8 +24,6 @@ void func_8822AA50(void) {
     Util_Free(D_882348E0);
 }
 
-extern void func_800226C0(s32);
-extern void func_88004990(u8, s32);
 extern s32 D_8800EF54;
 void func_8822AA9C(s32 arg0) {
     func_88004990(*(*(u8 **)((u8 *)(u32)D_882348E0 + (0))), 0);
@@ -41,12 +43,8 @@ void func_8822AA9C(s32 arg0) {
 extern Gfx *D_800D0510;
 extern Gfx D_80094DE0[];
 extern u8 *D_8800687C;
-extern void func_880008B0(s16, s16, s16);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
-extern void func_800499EC(void);
 
 void func_8822AB28(void) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
@@ -64,7 +62,6 @@ extern s32 func_88004804(s32, s32, s16, s16, s32, s32, s32, s32, s32,
                          void (*)(void), s32, s32);
 extern u8 D_8800ED50[];
 // PORT: func_8004C54C is declared in port_types.h
-extern void *func_800635E0(u8);
 extern void func_8004C8A0(void *, s32, s32, s32);
 extern u8 D_88234746;
 

@@ -1,5 +1,7 @@
 #include "global.h"
 #include "6DEC0.h"
+#include "56F90.h"
+#include "585D0.h"
 
 
 extern u16 D_80094904;
@@ -56,9 +58,6 @@ extern u8 fragment37_ROM_START[];
 extern u8 fragment40_ROM_START[];
 
 extern void PokeIcon_InitResourceArchives(void);
-extern void func_80057908(u8);
-extern void func_8005A0F4(s32);
-extern void func_80057944(u8);
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 extern s32 func_8005D92C(s32);
 

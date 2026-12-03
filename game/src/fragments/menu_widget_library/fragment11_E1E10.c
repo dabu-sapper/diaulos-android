@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment11.h"
+#include "47580.h"
+#include "4AC10.h"
+#include "4CC20.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 Deck_FindFirstFreeTeamSlot(void);
@@ -106,7 +109,6 @@ s32 func_8160A438(u8 *arg0, s32 arg1, s32 arg2) {
 /* mkdraft:func_8160A438 end */
 
 /* mkdraft:func_8160A50C begin */
-extern f32 func_816092FC();
 
 // Advances each nonzero byte of the six-byte group at 0x0B-0x10 of arg0 by
 // (s32)(func_816092FC() * 8.0f); a byte whose sum reaches 0x100 stores 0 instead.
@@ -299,24 +301,10 @@ s32 func_8160A9F0(u8 *arg0) {
 }
 /* mkdraft:func_8160A9F0 end */
 
-extern void func_81607360(s32);
-extern void func_81607408();
 extern void func_81600F0C(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);// PORT: as defined in game/src/fragments/menu_widget_library/fragment11_D7BC0.c
-extern void func_81608044(s32, s32, s32, s32, f32, s32 *);
-extern void func_81604944(s32, s32, s32, s32, s32 *, s32 *);
-extern s32 func_8160A2E8(s32);
-extern s32 func_8160A31C(s32);
 extern void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);// PORT: as defined in game/src/4CC20.c
-extern void func_81608550(s32, s32, s32, s32, f32);
 extern void func_816099E0(s32, s32, f32, f32);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_800495BC(s32, s32, const char *, ...);
-extern void func_800499EC(void);
-extern s32 func_80049148();
-extern void func_81608A38(s32, s32, u8, f32);
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
@@ -406,19 +394,9 @@ void func_8160ABF0(s32 arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg
 }
 
 /* mkdraft:func_8160B128 begin */
-extern void func_81607360(s32);
-extern void func_81607408();
-extern void func_81605D24(s32, s32, s32, s32, u8 *);
-extern void func_8160615C(s32, s32, s32, f32);
-extern void func_81605F94(s32, s32, s32, u8 *, f32);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_800495BC(s32, s32, const char *, ...);
-extern void func_800499EC(void);
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
@@ -464,9 +442,6 @@ void func_8160B128(s32 x, s32 y, s32 arg2, s32 arg3, s32 arg4, s8 *arg5, u16 arg
 }
 /* mkdraft:func_8160B128 end */
 
-extern void func_8004B2CC(s32, s32, s16, s16, s32, s32, s32, s32);
-extern void func_8004B314(s32, s32, s16, s16);
-extern void func_8160ABF0(s32, s32, void *, void *, s32, s32, f32, s32, s32, s32);
 extern s32 func_8160A8DC(u8 *);
 
 
@@ -496,10 +471,6 @@ void func_8160B3E0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f
     }
 }
 
-extern void func_81604944(s32, s32, s32, s32, s32 *, s32 *);
-extern void func_81607360(s32);
-extern void func_81607408();
-extern void func_81608A38(s32, s32, u8, f32);
 void func_8160B54C(s32 arg0, s32 arg1, s32 arg2) {
     func_81607360(arg2);
     func_81604944(arg0, arg1, 0x1D9, 0x8F, &D_8160BF18, &D_8160BF10);

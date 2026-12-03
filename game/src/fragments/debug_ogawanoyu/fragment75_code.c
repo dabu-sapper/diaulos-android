@@ -1,13 +1,24 @@
 #include "global.h"
 #include "fragment75.h"
+#include "47580.h"
+#include "8470.h"
+#include "4CC20.h"
+#include "3280.h"
+#include "3FBE0.h"
+#include "3A00.h"
+#include "78D0.h"
+#include "95C0.h"
+#include "7A50.h"
+#include "6DEC0.h"
+#include "39C70.h"
+#include "3EA20.h"
+#include "65820.h"
+#include "4420.h"
 
 
 extern Gfx *D_800D0510;
-extern u8 *func_8004CA60(u8 *);
 extern s32 func_8004CA10(u8 *);
 extern s32 func_8004CA24(u8 *);
-extern s32 func_8004CA38(u8 *);
-extern s32 func_8004CA4C(u8 *);
 extern void func_80045DB4(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_8FA00020(s16 x, s16 y, s16 w, s16 h) {
@@ -157,7 +168,6 @@ extern void func_8FA010B0(s16, s16, u8);
 extern void func_8FA01110(s16);
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern void func_8FA005A0(f32, void *);
-extern void ModelRenderer_InitDisplayRoots(void);
 extern void PokeIcon_InitResourceArchives(void);
 // PORT: func_8003F018 is declared in port_types.h
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
@@ -167,11 +177,8 @@ extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definitio
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
-extern void func_800476A0(void *, s32);
-extern void func_800476FC(void *, s32);
 extern F75Arg4 D_8FA02040;
 extern Vec3s D_800948DC;
-extern Vec3s D_8FA02048;
 extern s32 D_8FA01950[];
 void func_8FA00724(void) {
     s32 alloc;
@@ -244,12 +251,6 @@ void func_8FA00724(void) {
 void func_8FA00AC0(void) {
 }
 
-extern void func_800498C4(void);
-extern void func_800499EC(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495BC(s16, s16, const char *, ...);
-extern void HAL_Printf(s16, s16, const char *, ...);
 extern s32 func_80054410(s32);
 extern u8 func_8005453C(s32);
 extern u8 func_8005431C(void);
@@ -303,14 +304,9 @@ const char D_8FA01CDC[] = "--- Ogawa No Yu   GameProc() start ---\n";
 
 
 extern Gfx *D_800D0510;
-extern void GfxImage_FillCurrent(Gfx **, s32);
 extern void BgStage_DrawFrame(void);
-extern void func_8006D2C0(void);
-extern s32 func_80008648(void);
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
-extern void GeoRender_AdvanceFrameCounter(void);
-extern s32 ModelAnim_IsFinished(void *);
 extern void func_8FA00020(s16, s16, s16, s16);
 
 
@@ -347,7 +343,6 @@ void func_8FA00E2C(void) {
 
 /* mkdraft:func_8FA00F4C begin */
 extern u8 *D_80087200;
-extern Vec3s D_8FA02048;
 extern void func_8FA005A0(f32, void *);
 
 
@@ -601,8 +596,6 @@ s32 func_8FA0125C(void) {
 }
 /* mkdraft:func_8FA0125C end */
 
-extern s32 StageContext_GetFadeMode(void);
-extern void StageFade_StartFromTransparent(s32);
 
 // Same code as fragment63's func_87E0132C; in state 1 GS advances to state 2 and
 // starts StageFade_StartFromTransparent(5) when func_8FA0125C returns 1.
@@ -640,24 +633,15 @@ void func_8FA017B0(void) {
 
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
 extern void func_8FA00F4C(void);
 extern s32 func_8FA01718(s32);
 extern s32 func_80055948(s32);
 extern s32 func_80054E48(s32);
-extern void Gfx_InitDisplayListBuffers(s32,s32);
-extern void Gfx_FreeDisplayListBuffers(void);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
-extern s32 func_8004C8C0(u16);
 // PORT: func_8004C990 is declared in port_types.h
-extern u8* func_80047588(s32,s32);
-extern u8* Asset_LoadToSegment(s32,u8*,u8*,s32);
 extern u8 D_1000000[],D_446E30[],D_447D00[];
 // PORT: func_80008514 is declared in port_types.h
-extern void func_80008574(void);
 extern void func_80051D64(s32,s32);
 extern void func_80047610(void);
 void func_8FA017B8(void) {

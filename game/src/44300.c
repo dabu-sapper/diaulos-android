@@ -1,5 +1,13 @@
 #include "global.h"
 #include "44300.h"
+#include "641E0.h"
+#include "7A50.h"
+#include "39C70.h"
+#include "3EA20.h"
+#include "3280.h"
+#include "3A00.h"
+#include "40600.h"
+extern void _bzero(void *, s32);
 
 
 extern s32 D_80094CF0; s32 func_80043700(s32 arg0, s32 arg1) { if (!arg0) { D_80094CF0 = arg1; } return 0; }
@@ -29,7 +37,6 @@ void func_80043714(void *arg0, s32 arg1, s32 arg2) {
 
 // PORT: main_pool_alloc is declared in main_pool.h
 // PORT: func_800071A4 is declared in port_types.h
-extern void GfxImage_AttachDepthBuffer(u8 *, u8 *);
 
 // Same code as Pokemon Stadium's PokeIcon_CreateRenderList (src/poke_icon.c): allocates
 // arg1 slots, each with an arg2 x arg3 16-bit color image cleared to 0 and sharing the
@@ -71,7 +78,7 @@ PokeIconList44300 *func_800437B4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return list;
 }
-extern s32 Pokemon_GetDisplaySpecies();
+// PORT: Pokemon_GetDisplaySpecies is declared in 641E0.h
 extern s32 func_8004BA34(s32);
 extern void func_8004B7E0(s32, void *);
 extern f32 func_8004B888(s32);
@@ -209,20 +216,16 @@ s32 func_80043BD4(Func80043BD4State *arg0, s32 arg1, s32 arg2) {
 /* mkdraft:func_80043C14 begin */
 extern s8 D_80094CF4;
 extern Gfx *D_800D0510;
-extern s32 Pokemon_GetDisplaySpecies();
+// PORT: Pokemon_GetDisplaySpecies is declared in 641E0.h
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void GfxImage_SetRenderTarget(Gfx **displayList, GfxImage *image);// PORT: as defined in game/src/7A50.c
-extern void GeoRender_AdvanceFrameCounter(void);
-extern void func_8003C964(s32);
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
-extern void GfxImage_FillCurrent(Gfx **, u16);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 extern s32 SceneObject_SetModelVariant(u8 *, s32, u16);
-extern void ModelAnim_SetFrame(u8 *, s16);
 
 // Three-component vector copied into the model's 0x24 field.
 
@@ -291,8 +294,7 @@ void func_80043C14(PokeIconList44300 *arg0, s32 arg1) {
 
 
 extern u16 Color_AdjustRGB5551(u16, ColorAdjustment); // PORT: as in 229E0.h; the packed adjustment word is passed as a ColorAdjustment
-extern s32 Pokemon_GetDisplaySpecies();
-extern s32 func_8006456C(s32);
+// PORT: Pokemon_GetDisplaySpecies is declared in 641E0.h
 // PORT: func_800427B8 is declared in port_types.h
 // PORT: func_800428F8 is declared in port_types.h
 // PORT: func_80041FD0 is declared in port_types.h
@@ -402,7 +404,6 @@ extern s32 func_8004BB58(s32, s32);
 extern s32 func_8004BC6C(s32, s32);
 extern f32 func_8004BAE8(s32, s32);
 extern void func_8004BBA8(s32, s32, void *);
-extern s32 func_80043AEC(CopyState_80043AEC *, s32, void *);
 s32 func_8004418C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_v1;
     u8 sp28[0xC];

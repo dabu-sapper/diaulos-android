@@ -13,7 +13,7 @@ void func_80047610(void);
 // PORT: func_8004C09C is declared in port_types.h
 void func_8004C398(void);
 s32 func_8004C4B0(s32);
-s32 func_8004C8C0(s32);
+// PORT: func_8004C8C0 is declared in 4CC20.h
 s32 func_8005ED78(s32);
 s32 func_80064C88(void);
 void func_8AC0695C(void*, s32, s16, s16, s16, s16, s16, s16, s32, s32, s32);
@@ -30,12 +30,25 @@ extern Gfx D_8AE07330[], D_8AE07368[], D_8AE07380[], D_8AE07398[], D_8AE073F0[],
 extern Vtx D_8AE07490[], D_8AE07510[];
 extern s32 D_8AE098EC, D_8AE098F0;
 #include "controller.h"
+#include "4CC20.h"
+#include "47580.h"
+#include "4F800.h"
+#include "8470.h"
+#include "3A00.h"
+#include "3280.h"
+#include "4420.h"
+#include "65820.h"
+#include "audio_cue_dispatch.h"
+#include "4EE50.h"
+#include "3FBE0.h"
+#include "4C2E0.h"
+#include "7A50.h"
+#include "6DEC0.h"
+#include "39C70.h"
 extern Gfx *D_800D0510;
 extern u8 D_8AE071E8[], D_8AE07228[];
 extern s32 D_8AE09918, D_8AE09900, D_8AE09908, D_8AE09910, D_8AE09914;
-extern s32 func_8004D1FC(u8 *);
 
-extern void func_800226C0(s32 sound);
 
 void Fragment46_PlaySound(s32 sound) {
     func_800226C0(sound);
@@ -43,8 +56,6 @@ void Fragment46_PlaySound(s32 sound) {
 
 extern Triple32 D_8AE078F4;
 extern Triple32 D_8AE07900;
-extern Triple32 D_8AE098B8;
-extern Triple32 D_8AE098C8;
 void func_8AE00040(void) {
     D_8AE098B0 = 1;
     D_8AE084E4 = D_8AE098A8;
@@ -56,8 +67,6 @@ void func_8AE00040(void) {
 
 extern Triple32 D_8AE078DC;
 extern Triple32 D_8AE078E8;
-extern Triple32 D_8AE098B8;
-extern Triple32 D_8AE098C8;
 extern Triple32 D_8AE0790C;
 extern Triple32 D_8AE07918;
 void func_8AE000C8(void) {
@@ -79,7 +88,6 @@ void func_8AE0014C(void) {
 }
 
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_80049148(s32, s32, const char *, ...);
 extern void Fragment46_PlaySound(s32 sound);
 void func_8AE001D4(void) {
     D_8AE09B54 = 1;
@@ -88,7 +96,6 @@ void func_8AE001D4(void) {
     Fragment46_PlaySound(0x47);
 }
 
-extern s32 func_80049148(s32, s32, const char *, ...);
 // PORT: func_8004C874 is declared in port_types.h
 extern void Fragment46_PlaySound(s32 sound);
 void func_8AE00230(s32 arg0) { if (arg0 != 0) { if ((D_8AE084EC != 1) && (D_8AE09B54 == 1)) { Fragment46_PlaySound(0x48); } } D_8AE09B54 = 0; D_8AE09B44 = func_8004C874(0x2B, 5); D_8AE09B48 = func_80049148(1, 0, D_8AE09B44); }
@@ -198,7 +205,6 @@ void func_8AE004C0(Fragment46LookupEntry *arg0, Mtx *arg1, Mtx *arg2, u8 arg3) {
 #ifndef FRAGMENT46_LOOKUP_ENTRY_DEFINED
 #define FRAGMENT46_LOOKUP_ENTRY_DEFINED
 #endif
-extern Fragment46LookupEntry D_8AE08508[];
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void MtxF_SetLookAt(f32 (*)[4], void *, void *, s16);
 extern void func_80070DEC(f32 (*)[4], f32 (*)[4]);
@@ -230,7 +236,7 @@ void Fragment46_BuildLookupMatrices(void) {
 
 extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
+// PORT: func_8004EB58 is declared in 4EE50.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -281,7 +287,6 @@ s32 func_8AE00CC8(s32 arg0) {
 }
 /* mkdraft:func_8AE00CC8 end */
 
-extern Fragment46LookupEntry D_8AE08508[];
 Fragment46LookupEntry *func_8AE00E54(s16 arg0) {
     Fragment46LookupEntry *entry;
     s32 i;
@@ -856,7 +861,6 @@ void Fragment46_InitializeSelection(void) {
 }
 
 /* mkdraft:func_8AE02398 begin */
-extern void func_800504BC(s16 *);
 extern s16 D_8AE0889C;
 
 s32 func_8AE02398(s32 arg0, void *arg1) {
@@ -899,7 +903,6 @@ s32 func_8AE02398(s32 arg0, void *arg1) {
 /* mkdraft:func_8AE02398 end */
 
 /* mkdraft:func_8AE02470 begin */
-extern void func_800504BC(s16 *);
 
 s32 func_8AE02470(s32 arg0, void *arg1) {
     s16 *q = &D_8AE098E4;
@@ -939,9 +942,6 @@ s32 func_8AE02470(s32 arg0, void *arg1) {
 }
 /* mkdraft:func_8AE02470 end */
 
-extern s32 D_8AE098E8;
-extern s32 D_8AE098EC;
-extern s32 D_8AE098F0;
 
 s32 func_8AE02568(s32 arg0, void *arg1) {
     s16 cur;
@@ -991,7 +991,6 @@ s32 func_8AE02568(s32 arg0, void *arg1) {
 }
 
 /* mkdraft:func_8AE026C8 begin */
-extern void func_800504BC(s16 *);
 
 s32 func_8AE026C8(s32 arg0, void *arg1) {
     short *p = &D_8AE0991C;
@@ -1105,18 +1104,11 @@ s32 func_8AE028F8(s32 arg0, Fragment46Owner028F8 *arg1) {
 // PORT: BinArchive_Open is declared in port_types.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void ModelRenderer_InitDisplayRoots(void);
 // PORT: func_80004B4C is declared in port_types.h
-extern void func_800476A0(u8 *, s32);
-extern s32 func_800476FC(s32, s32);
-extern s32 func_80047738(s32, s32, s32, s32);
 extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 // PORT: func_8004C54C is declared in port_types.h
-extern void func_8004C8A0(void *, s32, s32, s32);
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004E308(void *, s32 (*)(s32, void *), void *); // PORT: void * where the definition takes a pointer
-extern void func_8005053C(void *, u8 *);
-extern void func_80050578(void *, s32);
+// PORT: func_8004E308 is declared in 4EE50.h
 extern void func_8AC027D0(s32, s32, void *, s32);
 extern s32 func_8AC06D8C(s32, s32);
 extern s32 func_8AE00C1C(s32);
@@ -1273,10 +1265,7 @@ s32 arg1;
     return (s32) result;
 }
 
-extern s32 func_80049148(s32, s32, const char *, ...);
-extern void func_800495BC(s32, s32, const char *, ...);
 // PORT: func_8004C54C is declared in port_types.h
-extern void func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_8AE032C8();
 void Fragment46_DrawVariantDetails(s32 arg0, s32 arg1, u8 *arg2, s32 arg3) {
     s32 text_width;
@@ -1323,11 +1312,8 @@ void Fragment46_DrawVariantDetails(s32 arg0, s32 arg1, u8 *arg2, s32 arg3) {
     if (D_8AE09E64 >= 4) func_800495BC(arg0 + D_8AE09B5C + D_8AE09E60, arg1, (const char *)func_8AE03214(arg2[4]));
 }
 
-extern void func_800495BC(s32, s32, const char *, ...);
 extern s32 func_8AE032C8();
 // PORT: func_8004C54C is declared in port_types.h
-extern void func_8004C8A0(void *, s32, s32, s32);
-extern s32 func_80049148(s32, s32, const char *, ...);
 void func_8AE035BC(s32 arg0, s32 arg1, u8 *arg2) {
     char sp120[0x100];
     char sp20[0x100];
@@ -1399,8 +1385,6 @@ void func_8AE035BC(s32 arg0, s32 arg1, u8 *arg2) {
 
 extern s32 func_8AE032C8();
 // PORT: func_8004C54C is declared in port_types.h
-extern void func_8004C8A0(void *, s32, s32, s32);
-extern void func_800495BC(s32, s32, const char *, ...);
 void func_8AE038DC(s32 arg0, s32 arg1, void *arg2) {
     u8 sp28[0x100];
     _bzero(sp28, 0x100);
@@ -1411,10 +1395,7 @@ void func_8AE038DC(s32 arg0, s32 arg1, void *arg2) {
     }
 }
 
-extern s32 func_80049148(s32, s32, const char *, ...);
-extern void func_800495BC(s32, s32, const char *, ...);
 // PORT: func_8004C54C is declared in port_types.h
-extern void func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_8AE032C8();
 void Fragment46_DrawCategoryDetails(s32 arg0, s32 arg1, u8 *arg2) {
     s32 text_width;
@@ -1448,10 +1429,7 @@ void Fragment46_DrawCategoryDetails(s32 arg0, s32 arg1, u8 *arg2) {
     if (D_8AE09E64 >= 4) func_800495BC(arg0 + D_8AE09B5C + D_8AE09E60, arg1, (const char *)func_8AE03214(arg2[3]));
 }
 
-extern void func_800495BC(s32, s32, const char *, ...);
-extern s32 func_80049148(s32, s32, const char *, ...);
 // PORT: func_8004C54C is declared in port_types.h
-extern void func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_8AE032C8();
 void Fragment46_DrawRecordRange(s32 arg0, s32 arg1, u8 *arg2) {
     s32 text_width;
@@ -1485,12 +1463,8 @@ extern s16 D_8AE084FA;
 // func_8AE03D94.s's .rodata, so replacing the GLOBAL_ASM block requires defining
 // it here to keep the fragment rodata layout (0x8AE0840C..0x8AE08413).
 const u8 D_8AE0840C[8] = "ERR!";
-extern void func_800498C4(void);
 extern void func_80049668(s32);
-extern void func_800496A4(s32, s32);
-extern void func_800495F8(s32, s32, s32, const char *);
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_800499EC(void);
 extern void *func_8AE01564(s16, s16);
 extern void func_8AE035BC(s32, s32, u8 *);
 extern void Fragment46_DrawVariantDetails(s32, s32, u8 *, s32);
@@ -1735,7 +1709,6 @@ void func_8AE04618(s16 arg0, s16 arg1, s16 w, s16 h) {
 
 extern Gfx *D_800D0510;
 extern u8 D_8AE07228[];
-extern s32 func_8004D1FC(u8 *);
 
 void func_8AE04BFC(s32 arg0, s32 arg1, u16 arg2)
 {
@@ -1775,7 +1748,6 @@ void func_8AE04BFC(s32 arg0, s32 arg1, u16 arg2)
 }
 
 extern Gfx *D_800D0510;
-extern s32 func_8004D1FC(u8 *);
 void func_8AE04EB8(s32 arg0, s32 arg1) {
     gSPDisplayList(D_800D0510++, D_8AE07268);
     arg0 *= 4;
@@ -1827,14 +1799,9 @@ extern s16 D_8AE076A0[], D_8AE07758[], D_8AE0781C[];
 extern s16 D_8AE084F8, D_8AE084FA;
 extern s32 D_8AE098D8, D_8AE098E0, D_8AE098E8;
 extern void BgStage_DrawFrame(void);
-extern void GfxImage_FillCurrent(void *, u16);
-extern void func_8006D2C0(void);
-extern void GeoRender_AdvanceFrameCounter(void);
 extern void Geo_RenderRootNode(u8 *);
-extern void func_800503A4(u8 *);
 extern void func_8AE04618(s16, s16, s16, s16);
 extern void func_8AE04BFC(s32, s32, u16);
-extern s32 func_80008648(void);
 // PORT: func_8004D19C is declared in port_types.h
 extern Gfx * D_800D0510;
 void Fragment46_DrawSelectionFrame(void) {
@@ -1932,7 +1899,6 @@ Fragment46LookupEntry *func_8AE0559C(s16 arg0) {
     }
 }
 
-extern Fragment46LookupEntry D_8AE08508[];
 s16 func_8AE0566C(s16 arg0) {
     Fragment46LookupEntry *entry;
     s16 key;
@@ -2117,7 +2083,6 @@ Fragment46Entry *func_8AE05BF0(void) {
     return temp_v0;
 }
 
-extern void func_80064D28(void);
 extern void Fragment46_PlaySound(s32 sound);
 extern void Fragment46_InitializeSelection(void);
 void Fragment46_HandleSelectionInput(void) {
@@ -2219,8 +2184,6 @@ void Fragment46_HandleSelectionInput(void) {
     }
 }
 
-extern s32 StageContext_GetFadeMode(void);
-extern void StageFade_StartFromTransparent(s32);
 extern void Fragment46_PlaySound(s32 sound);
 s32 func_8AE0605C(s32 arg0) {
     s32 sp1C;
@@ -2249,9 +2212,6 @@ s32 func_8AE0605C(s32 arg0) {
     return sp1C;
 }
 
-extern void StageFade_StartFromOpaque(s32);
-extern void func_800086A4(s32);
-extern void func_80064D28();
 extern void func_8AE00380();
 extern void Fragment46_DrawSelectionFrame();
 extern void Fragment46_HandleSelectionInput();
@@ -2282,9 +2242,6 @@ void *func_8AE06198(s32 arg0, s32 arg1, u16 arg2) { void *base; void *result; u8
 /* mkdraft:func_8AE0626C begin */
 extern s32 D_8AE098D8;
 extern s32 D_8AE098E0;
-extern s32 D_8AE098E8;
-extern s32 D_8AE098EC;
-extern s32 D_8AE098F0;
 extern s32 D_8AE09900;
 extern s32 D_8AE09908;
 extern s32 D_8AE09910;

@@ -1,5 +1,12 @@
 #include "global.h"
 #include "fragment52.h"
+#include "38A00.h"
+#include "3D630.h"
+#include "3FBE0.h"
+#include "40600.h"
+#include "3280.h"
+#include "3A00.h"
+#include "4CC20.h"
 
 
 extern F52State* D_86416C00;
@@ -8,14 +15,10 @@ extern Gfx* D_800D0510;
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void* process_geo_layout(void*, void*);
-extern void func_8004C8C0(s32);
 // PORT: func_8004C990 is declared in port_types.h
-extern void* func_8004CA60(void*);
 extern Gfx* func_87F08E3C(void*, s32);
 extern void func_87F0252C(void*, F52Group*, F52Item*, s32);
 extern void func_87F026E8(F52Group*, F52Item*);
-extern void GeoRender_ApplyMaterialState(void);
 void func_86407AA0(void) {
     void* pool;
     pool = MainPool_AllocState(main_pool_get_available(), 0);
@@ -80,10 +83,9 @@ void func_86407CE0(s32 kind, F52Node* node) {
 }
 
 extern F52Item* func_87F025B8(F52Group*, void*);
-extern void func_80037E3C(void*, void (*)(s32, F52Node*), void*);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(void*, s16, s16, void*);
 
+extern void func_80037E3C(void*, void (*)(s32, F52Node*), void*); // PORT: called undeclared by the decomp (IDO declares it implicitly)
 void func_86407D58(void* argument) {
     F52Item* item;
     /* Keep these statements grouped: their line relationship affects IDO scheduling. */

@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment25.h"
+#include "3A00.h"
+#include "4CC20.h"
 
 
 /* C-owned .rodata slice [0x82104110, 0x82104130), the yaml subsegment
@@ -67,7 +69,6 @@ void func_82101CB4(f32 *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) 
  * func_82101E70 in the file. func_82101E70's own inline 6.2831855f supplies
  * the following word, so the C in this file reproduces the whole
  * [0x82104110, 0x82104120) slice without asm-processor .late_rodata dummies. */
-extern void func_82101CB4(f32 *, f32, f32, f32, f32, f32);
 
 
 void func_82101D88(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
@@ -117,7 +118,6 @@ extern f32 func_82102C98(f32 *);
 // func_821028E0's f32 return value, which that body leaves in $fv0.
 //@src/fragments/25/fragment25_15CBC0.c
 extern f32 func_82102D10(f32 *);
-extern void func_82102B94(u8 *, f32, f32);
 
 
 void func_82101FB4(u8 *arg0, f32 *arg1, f32 arg2) {
@@ -181,7 +181,6 @@ extern f32 D_82103DB4;
 extern void func_82102B80(f32 *, f32, f32);
 extern f32 func_82102C78(f32 *);
 extern f32 func_82102D10(f32 *);
-extern void func_82101FB4(u8 *, f32 *, f32);
 
 
 s32 func_82102190(u8 *arg0, f32 arg1, f32 arg2, f32 arg3) {
@@ -234,7 +233,6 @@ s32 func_82102190(u8 *arg0, f32 arg1, f32 arg2, f32 arg3) {
     return done == 0;
 }
 
-extern void func_82102444(s32, s32);
 void func_821023F4(s32 arg0) {
     s32 var_s0;
     s32 var_s1;

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment44.h"
+#include "4F800.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_8AC06400(void*, void*);
@@ -11,9 +12,7 @@ void func_8AF1EAC8(void);
 
 
 /* mkdraft:func_8AF1C3A0 begin */
-extern void func_800504BC(s16 *);
 extern void func_8AC015B0(s16, s16, s32, s32, s16);
-extern s16 D_8AF37798;
 
 s32 func_8AF1C3A0(s32 mode, void *record) {
     s16 x;
@@ -38,7 +37,6 @@ s32 func_8AF1C3A0(s32 mode, void *record) {
 /* mkdraft:func_8AF1C3A0 end */
 
 /* mkdraft:func_8AF1C43C begin */
-extern void func_800504BC(s16 *);
 extern void func_8AC015B0(s16, s16, s32, s32, s16);
 
 s32 func_8AF1C43C(s32 mode, void *record) {
@@ -64,7 +62,6 @@ s32 func_8AF1C43C(s32 mode, void *record) {
 /* mkdraft:func_8AF1C43C end */
 
 /* mkdraft:func_8AF1C4D8 begin */
-extern void func_800504BC(s16 *);
 extern void func_8AC015B0(s16, s16, s32, s32, s16);
 
 s32 func_8AF1C4D8(s32 mode, void *record) {
@@ -146,7 +143,6 @@ void func_8AF1C678(void) {
     }
 }
 
-extern s16 D_8AF37798;
 
 void func_8AF1C804(void) {
     D_8AF3779E = 0;
@@ -160,7 +156,7 @@ void func_8AF1C804(void) {
 // func_8AF1C830 (src/fragments/44/fragment44_20A610.c) - matched C body.
 // US target: asm/us/nonmatchings/fragments/44/fragment44_20A610/func_8AF1C830.s
 
-extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
+// PORT: func_8004E308 is declared in 4EE50.h
 extern s16 func_8AC01354(u8 *, s32);
 extern void func_8AC02C80(s32, s32, s32, void *);
 extern void func_8AC05E40(s32, s32, s32);

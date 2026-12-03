@@ -1,5 +1,10 @@
 #include "global.h"
 #include "fragment63.h"
+#include "3FBE0.h"
+#include "3280.h"
+#include "3A00.h"
+#include "40600.h"
+#include "4CC20.h"
 
 
 extern void *D_87F119DC;
@@ -26,7 +31,6 @@ extern Gfx *D_800D0510;
 
 extern void *D_8009491C;
 
-extern void *func_8004CA60(void *);
 
 extern void GeoRender_ApplyMaterialState(void);
 
@@ -146,7 +150,6 @@ void func_87E12568(s32 arg0) {
     // PORT: MainPool_AllocState is declared in a header (memmap.h, main_pool.h)
     extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
     // PORT: MainPool_FinalizeAllocation is declared in a header (memmap.h, main_pool.h)
-    extern void func_87E123B8(s32);
 
     sp24 = (u8 *)main_pool_alloc(0xC60, 0);
     sp20 = (u8 *)main_pool_alloc(0x4A0, 0);
@@ -186,8 +189,6 @@ void func_87E12568(s32 arg0) {
     func_87E123B8(arg0);
 }
 
-extern void func_8004C8C0(s32);
-extern void func_87E12568(s32);
 void func_87E12674(s32 arg0, s32 arg1) {
     *(s32 *)arg0 = arg1;
     func_8004C8C0(0x167);
@@ -243,7 +244,6 @@ void func_87E127B8(void *arg0, s32 arg1, void **arg2, void **arg3) {
     }
 }
 
-extern void func_87E126D4(s32, void *, s32, s32, s32);
 void func_87E127FC(s32 arg0) {
     func_87E126D4(arg0, &D_87E1ABC4, 0, 30, 4096);
 }

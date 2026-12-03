@@ -1,6 +1,15 @@
 #include "global.h"
 #include "controller.h"
 #include "43700.h"
+#include "4C2E0.h"
+#include "641E0.h"
+#include "7A50.h"
+#include "3FBE0.h"
+#include "3280.h"
+#include "3A00.h"
+#include "39C70.h"
+#include "40600.h"
+#include "36300.h"
 
 
 s32 func_80042B00(s32 arg0, s32 arg1) {
@@ -15,8 +24,7 @@ void func_80042B14(u8 *arg0) {
     *(u32 *)(arg0 + 4) = 0;
 }
 
-extern s32 Pokemon_GetDisplaySpecies();
-extern void func_8003F5AC();
+// PORT: Pokemon_GetDisplaySpecies is declared in 641E0.h
 void func_80042B20(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
     if (arg1 != 0) {
         *arg3 = Pokemon_GetDisplaySpecies(arg2);
@@ -37,7 +45,6 @@ void func_80042BB0(u16 *arg0) {
 
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern s32 process_geo_layout();
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void GeoCamera_SetViewport(void *, s16, s16, s16, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
@@ -53,7 +60,6 @@ void func_80042BC0(u8 *arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4) {
 
 // PORT: main_pool_alloc is declared in main_pool.h
 // PORT: func_800071A4 is declared in port_types.h
-extern void GfxImage_AttachDepthBuffer(u8 *, u8 *);
 ModelPreviewState *ModelPreview_Create(void *resource, s32 width, s32 height) {
     ModelPreviewState *state;
 
@@ -84,12 +90,8 @@ s32 func_80042D54(u8 *arg0, u16 arg1) { s32 result = 0; if (arg0 != NULL) { *(u1
 s32 func_80042D74(u8 *arg0, s32 arg1) { s32 result = 0; if (arg0 != NULL) { *(s32 *)(arg0 + 8) = arg1; result = 1; } return result; }
 
 extern Vec3s D_800948DC;
-extern s32 Pokemon_GetDisplaySpecies(u8 *);
-extern f32 func_8004B888(s32);
-extern s32 func_8004B7E0(s32, Vec3f *);
+// PORT: Pokemon_GetDisplaySpecies is declared in 641E0.h
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *, s16, s16, void *);
-extern s32 SceneObject_SetModelVariant(u8 *, s32, u16);
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 // Resolve the pending record/species selection into the preview display object.
 void ModelPreview_RefreshSelection(void *state) {
@@ -120,7 +122,6 @@ void ModelPreview_RefreshSelection(void *state) {
 }
 
 // PORT: func_80041FD0 is declared in port_types.h
-extern s32 func_8006456C(s32);
 // PORT: func_800428F8 is declared in port_types.h
 s32 ModelPreview_SetSelection(u8 *root, s32 from_record, s32 value, s32 load) {
     s32 result = 0;
@@ -289,7 +290,6 @@ s32 func_8004335C(s32 arg0, u8 *arg1) {
 
 s32 func_80043444(u8 *arg0) { return 0; }
 
-extern s16 Math_StepToS(s16, s16, s16);
 // Advance rotationY while damping rotationX back to zero.
 void ModelPreview_UpdateAutoRotation(u8 *state) {
     s16 step;
@@ -346,7 +346,6 @@ void func_80043500(u8 *arg0) {
 }
 
 extern Gfx *D_800D0510;
-extern void GfxImage_FillCurrent();
 extern void GfxImage_ClearDepthRectangle();
 void func_800435D4(u8 *arg0) {
     void (*callback)();
@@ -362,10 +361,7 @@ void func_800435D4(u8 *arg0) {
 }
 
 extern void func_80043500();
-extern void GfxImage_SetRenderTarget();
 extern void func_800435D4();
-extern void GeoRender_AdvanceFrameCounter();
-extern void Geo_RenderRootNode();
 s32 func_80043678(u8 *arg0) {
     func_80043500(arg0);
     GfxImage_SetRenderTarget(&D_800D0510, *(s32 *)(arg0 + 0x20));

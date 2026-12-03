@@ -1,5 +1,9 @@
 #include "global.h"
 #include "fragment64.h"
+#include "4CC20.h"
+#include "38A00.h"
+#include "3A00.h"
+#include "3280.h"
 
 
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -7,7 +11,6 @@
 // PORT: MainPool_AllocAligned is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(void *, void *);
-extern s32 func_8004C8C0(u16);
 extern void func_87F024F4(void *, u8 *, s32);
 
 void func_87F03BB0(u8 *arg0, s32 arg1) {
@@ -30,7 +33,6 @@ void func_87F03BB0(u8 *arg0, s32 arg1) {
 extern u16 D_80094904;
 extern void *D_80094908;
 extern void func_87F026E8(void *, u8 *);
-extern void func_87F05FB0(f32 [4][4], f32 [4][4], f32 *, u16 *, void *);
 s32 func_87F03D9C(s32 arg0, u8 *arg1) {
     u8 *object;
     f32 *scale;
@@ -77,11 +79,10 @@ void func_87F03EDC(u8 *arg0, u8 *arg1) {
 }
 
 extern void *func_87F025B8(void *, void *);
-extern void func_80037E3C(void *, void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-extern s32 func_87F03D9C(s32, u8 *);
 
+extern void func_80037E3C(void *, void *, void *); // PORT: called undeclared by the decomp (IDO declares it implicitly)
 u8 *func_87F03F38(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
     u8 *obj;
     u8 *sub;
@@ -115,7 +116,6 @@ u8 *func_87F03F38(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
 extern void *D_8009491C;
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 
 

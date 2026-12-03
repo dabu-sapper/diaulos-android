@@ -1,5 +1,13 @@
 #include "global.h"
 #include "fragment63.h"
+#include "audio_cue_dispatch.h"
+#include "36300.h"
+#include "3D630.h"
+#include "3FBE0.h"
+#include "3280.h"
+#include "3A00.h"
+#include "40600.h"
+#include "4CC20.h"
 
 
 extern void func_87E10EA8(s32);
@@ -35,7 +43,6 @@ void func_87E0AA8C(void) {
 
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern void GeoRender_ApplyMaterialState(void);
 void func_87E0AAE4(s32 arg0, s32 arg1) {
     void *context;
 
@@ -50,7 +57,6 @@ void func_87E0AAE4(s32 arg0, s32 arg1) {
     }
 }
 
-extern void func_8004C8C0(s32);
 void func_87E0AB9C(void) {
     func_8004C8C0(425);
 }
@@ -86,7 +92,6 @@ void func_87E0AC6C(s32 arg0) {
 }
 
 /* mkdraft:func_87E0AC8C begin */
-extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_87E0168C(s32 arg0, u8 arg1, s32 arg2);
 extern void func_87E13480(u8 *arg0);
@@ -129,7 +134,6 @@ void func_87E0AC8C(u8 *arg0) {
 }
 /* mkdraft:func_87E0AC8C end */
 
-extern void func_87E11C38(s32);
 void func_87F061D0(void);
 void func_87E0ADA8(u8 *arg0, s32 arg1, s32 *arg2, s32 arg3, s32 arg4) {
     (*(s32 *)((u8 *)(arg0) + (0))) = 0;
@@ -190,7 +194,6 @@ void func_87E0AE64(void *arg0) {
     }
 }
 
-extern u32 func_8003570C(void);
 
 // Walks the node list at arg0 + 0x28 and for each node submits its state
 // (the object at node + 0x38's offset 0xC) to func_87F0B1A4 with the node's
@@ -230,7 +233,6 @@ void func_87E0AF44(void *arg0) {
 extern s32 func_87F0E610(u8 *, u8 *);
 extern s32 func_87F0E630(u8 *, u8 *);
 extern s32 Audio_PlayDefaultSound(s32);
-extern void func_800226C0(s32);
 extern void func_87F0277C(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
 
 

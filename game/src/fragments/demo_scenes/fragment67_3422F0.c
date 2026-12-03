@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment67.h"
+#include "40600.h"
 
 
 s32 func_829057F0(s32 arg0, u8 *arg1) {

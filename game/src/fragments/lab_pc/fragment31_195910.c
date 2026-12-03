@@ -1,6 +1,13 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment31.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4AC10.h"
+#include "4CC20.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: Util_Malloc is declared in port_types.h
@@ -13,8 +20,6 @@
 // fragments/31/fragment31_195910] subsegment).
 const char D_88234390[] = "9";
 
-extern void func_88004EB0();
-extern s32 D_880068B8;
 
 void func_88222690(void) {
     func_88004EB0();
@@ -32,20 +37,15 @@ void func_882226B4(void) {
 }
 
 
-extern void func_800226C0(s32);
-
-extern void func_88004990(u8, u8);
 
 
-extern void func_8821B980(u16, s32);
+
 
 extern void func_8821B700(s32, s32);
 
 extern s32 func_8821C0B0(void);
 
-extern void func_8800225C(void *, s16, s16);
 
-extern s32 func_88004EC0(void);
 
 extern s32 func_8821B778(void);
 
@@ -169,24 +169,10 @@ extern f32 D_80087E50[];
 extern u8 *D_8800687C;
 extern u8 *D_8800ECC8;
 extern u8 *D_882345D0;
-extern void func_880008B0(s16, s16, s16);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 extern void func_80049668(s32);
-extern void func_88000EC0(s8 *, s16, s32);
-extern void func_80049628(s32, s32, s32);
-extern void func_80049064(s32, s32, s32, const char *);
 extern s32 func_8821B778(void);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800499EC(void);
-extern void func_88002BA0(u8, u8, u8);
-extern s32 func_8004D27C(u8 *, s32, s32);
-extern void func_88002EC0(s16, s16, u16, u16, u8);
-extern void func_8004B314(s32, s32, s32, s32);
-extern s32 func_8004D1FC(u8 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 
 void func_88222CBC(void) {

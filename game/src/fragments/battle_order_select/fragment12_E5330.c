@@ -1,5 +1,13 @@
 #include "global.h"
 #include "fragment12.h"
+#include "fragments/menu_widget_library/fragment11.h"
+#include "8470.h"
+#include "3280.h"
+#include "3A00.h"
+#include "78D0.h"
+#include "26850.h"
+#include "4420.h"
+#include "44E70.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 StageFade_StartFromOpaque(s32);
@@ -10,13 +18,11 @@ void func_80064D28(void);
 
 
 
-extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
 void func_81400020(s32 arg0) {
     func_81600A34((void *)arg0, D_81407BB0, 0, 0, 0, 0x280, 0x1E0);
     func_81600A34((void *)arg0, D_81407BB0 + 1, 1, 0, 0x1A1, 0x230, 0x3F);
 }
 
-extern s32 func_81600DA8(void *, void *);
 extern void func_81600F0C(void *, s32, s32, s32, s32);
 extern void Fragment12_DrawScrollingFooter(s32, s32);
 void func_81400098(s32 arg0) {
@@ -49,8 +55,6 @@ void func_81400124(void) {
     func_81406EA8(&D_81407BB8);
 }
 
-extern void func_80008648();
-extern void BgStage_DrawFrame();
 extern void func_81400098(s32);
 extern void func_81407118(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_order_select/fragment12_E7C00.c
 void func_81400194(void) {
@@ -69,10 +73,7 @@ void func_81400194(void) {
     func_80008648();
 }
 
-extern s32 StageContext_GetFadeMode(void);
-extern void StageFade_StartFromTransparent(s32);
 extern s32 func_81407258(u8 *);
-extern void func_80025CBC(s32);
 s32 func_81400218(s32 arg0) {
     s32 result = arg0;
     s32 temp_v0;
@@ -112,9 +113,7 @@ extern void func_81400020(s32);
 extern void func_81400194();
 s32 func_81400218(s32);
 extern void func_81406F44(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_order_select/fragment12_E7C00.c
-extern void func_81600954(void *);
 extern void func_81600B30(void *); // PORT: void * where the definition takes a pointer
-extern void func_816018CC(s32);
 void func_814002E8(void) {
     s32 temp_v0;
     s32 var_s1;
@@ -172,17 +171,12 @@ s32 func_81400398(void *arg0) {
 
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
 extern void func_80047588(s32, s32);
 extern void func_8004C8C0(s32);
-extern void func_8160317C(void);
-extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 // PORT: func_80008514 is declared in port_types.h
-extern void func_80008574(void);
 extern void func_8004C398(void);
-extern void Gfx_FreeDisplayListBuffers(void);
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
@@ -284,9 +278,6 @@ void func_814005B0(void) {
 }
 extern Gfx *D_800D0510;
 void Fragment11_DrawThickPanelFrame(s32, s32, s32, s32);
-void func_81607B1C(s32, s32, s32, s32, f32, u8 *, u8 *);
-void func_81607DB0(s32, s32, s32, s32, f32, u8 *, u8 *);
-void func_81608918(s32, s32, f32 *);
 void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 void func_800498C4(void);
 void func_800499EC(void);
@@ -474,7 +465,6 @@ void func_81401178(s32 arg0) {
 
 /* mkdraft:func_814011B4 begin */
 extern Gfx *D_800D0510;
-extern void func_81602240(f32, f32, f32, f32, s32, s32, f32, f32);
 
 
 void func_814011B4(s32 arg0, s32 arg1, f32 arg2, f32 arg3) {
@@ -509,7 +499,6 @@ void func_81401394(void) {
     gDPSetCombine(D_800D0510++, 0xFFB3FF, 0xFF65FEFF);
 }
 
-extern void func_81602240(f32, f32, f32, f32, s32, s32, f32, f32);
 // Eight-byte header at the start of a texture returned by func_8004C990; same
 // layout as TextureRenderHeader in src/4CC20.c.
 //@src/4CC20.c
@@ -528,8 +517,6 @@ void func_81401404(s32 arg0, s32 arg1, f32 arg2) {
 /* mkdraft:func_814014C8 begin */
 extern Gfx *D_800D0510;
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
-extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
-extern void func_816083A4(void);
 
 
 void func_814014C8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u8 *arg6, u8 *arg7) {
@@ -562,7 +549,6 @@ void func_814014C8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
 // Existing color payloads immediately before the upper animation state.
 u8 D_81407870[4] = { 100, 100, 100, 100 };
 u8 D_81407874[6] = { 0, 0, 0, 100, 100, 100 };
-f32 func_816092FC(void);
 f32 __sinf(f32);
 s32 func_814028A0(s32);
 extern u8 D_80094F50[];
@@ -723,8 +709,6 @@ void func_814024B4(s32 x, s32 y, s32 index) {
 
 s32 func_80049148(s32, s32, const char *, ...);
 // PORT: func_8004D19C is declared in port_types.h
-void func_81605950(void);
-void func_816059CC(s32, s32, s32, s32, u8 *);
 // Original footer format payloads, including the unused measurement debug string.
 const char D_814078D0[4] = "";
 const char D_814078D4[20] = "%s%s\0\0\0\0<LENGTH>%d\n";

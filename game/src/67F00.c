@@ -80,12 +80,6 @@ void func_800675A0(Func800675A0Dest *arg0, Func800675A0Source *arg1) {
     arg0->record = arg1->records[arg1->index];
 }
 
-extern u8 D_81600000[];
-extern u8 D_81800000[];
-extern u8 fragment11_ROM_START[];
-extern u8 fragment12_ROM_START[];
-extern u8 fragment4_ROM_START[];
-extern u8 fragment5_ROM_START[];
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void Audio_SetModeBlocking(s32, s32, s32);

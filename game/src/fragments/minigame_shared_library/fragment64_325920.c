@@ -1,8 +1,11 @@
 #include "global.h"
 #include "fragment64.h"
+#include "4CC20.h"
+#include "38A00.h"
+#include "3A00.h"
+#include "3280.h"
 
 
-extern void func_87F02CE0(void *, u8 *, s32);
 extern u8 D_80126420;
 
 void func_87F02CB0(s32 arg0, s32 arg1) {
@@ -14,7 +17,6 @@ void func_87F02CB0(s32 arg0, s32 arg1) {
 // PORT: MainPool_AllocAligned is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(void *, void *);
-extern s32 func_8004C8C0(u16);
 extern void func_87F0252C(void *, void *, u8 *, s32);
 
 void func_87F02CE0(void *arg0, u8 *arg1, s32 arg2) {
@@ -40,7 +42,6 @@ void func_87F02CE0(void *arg0, u8 *arg1, s32 arg2) {
 extern u16 D_80094904;
 extern void *D_80094908;
 extern void func_87F026E8(void *, u8 *);
-extern void func_87F05FB0(f32 [4][4], f32 [4][4], f32 *, u16 *, void *);
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 extern f32 __sinf(f32);
@@ -156,10 +157,9 @@ void func_87F03204(void *arg0, void *arg1)
 }
 
 extern void *func_87F025B8(void *, void *);
-extern s32 func_87F02F00(s32, S1_GraphNode *);
-extern void func_80037E3C(S1_GraphNode *, s32 (*)(s32, S1_GraphNode *), void *);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
+extern void func_80037E3C(S1_GraphNode *, s32 (*)(s32, S1_GraphNode *), void *); // PORT: called undeclared by the decomp (IDO declares it implicitly)
 void *func_87F0328C(u8 *arg0, s32 arg1, f32 x, f32 y, f32 z, f32 scale, s32 arg6) {
     u8 *object;
     u8 *model;
@@ -199,7 +199,6 @@ void *func_87F0328C(u8 *arg0, s32 arg1, f32 x, f32 y, f32 z, f32 scale, s32 arg6
 extern void *D_8009491C;
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 void func_87F0339C(s32 arg0, void *arg1) {
     void *context;
