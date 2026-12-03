@@ -906,7 +906,7 @@ extern s32 D_82001EC8;
 extern u8 D_82001ED0[];
 extern u8 D_82001ED6;
 extern u8 D_82100000[];
-extern u8 D_82103D70[];
+// PORT: D_82103D70 (White City's button lists) is declared in fragment25.h with its host type
 extern f32 D_82103D94; // PORT: 5.0f (was s32: passed as a float)
 extern f32 D_82103D98; // PORT: 0.1257f (was s32: passed as a float)
 extern f32 D_82103D9C;
@@ -927,10 +927,8 @@ extern f32 D_82104160;
 extern f32 D_82104164;
 extern f32 D_82104168;
 extern f32 D_8210416C;
-extern u8 D_82104170[];
-extern s32 D_82104174;
-extern u8* D_82104188;
-extern u8* D_8210418C;
+// PORT: D_82104170 (White City's state) is defined in fragment25_15A060.c; D_82104174, D_82104188 and D_8210418C are
+// its fields result, info and menu
 extern u8 D_82104210[];
 extern u8 D_82200000[];
 extern s32 D_8220D770;
