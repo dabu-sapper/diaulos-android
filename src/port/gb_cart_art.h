@@ -21,7 +21,10 @@
 //   stored bank plus PICS_FIX $36): each candidate is tried and the one whose LZ stream decodes is kept;
 // - the pic: Gen 2's LZ format (home/decompress.asm), the first frame's tiles column-major;
 // - PokemonPalettes (8 bytes per Pokémon: the normal pair, then the shiny pair; white and black around them) by its
-//   entry 000.
+//   entry 000; the shiny pair is the second half of each entry.
+// - Crystal's front pic animations (engine/gfx/pic_animation.asm): the animation script, the frames and the bitmasks,
+//   their tables found through the code that reads them (GetMonAnimPointer, GetMonFramesPointer,
+//   GetMonBitmaskPointer). Gold and Silver have none.
 
 #include <cstdint>
 #include <string>
@@ -38,6 +41,15 @@ struct GbCartArt {
     std::vector<uint8_t> shade; // width * height shades, 0 (white) .. 3 (black), row-major
     uint32_t rgb[4] = { 0xE0F8D0, 0x88C070, 0x346856, 0x081820 }; // 0xRRGGBB per shade; DMG green without palette data
     bool romPalette = false;    // rgb[] came from the ROM's palette (SGB for Gen 1, GBC for Gen 2)
+    bool shiny = false;         // rgb[] is the shiny palette (Gen 2 only)
+
+    // Crystal's front pic animation (anim.asm, played on a loop): frames[0] is shade (the still picture); timeline
+    // lists (frame, duration in 60 Hz ticks) as the script plays them, repeats expanded. Empty: no animation.
+    std::vector<std::vector<uint8_t>> frames;
+    std::vector<std::pair<int, int>> timeline;
+    int timelineTicks = 0; // the sum of the timeline's durations
+    // the picture to show `tick` 60 Hz ticks after the animation started (the still picture without one)
+    const std::vector<uint8_t>& FrameAt(uint64_t tick) const;
 };
 
 // version from the header title (0x134), as the launcher names carts
@@ -46,7 +58,8 @@ std::string GbCartVersion(const std::vector<uint8_t>& rom);
 // the Pokédex number the launcher draws for a version ("" -> 0)
 int GbCartLabelDex(const std::string& version);
 
-// decode the label Pokémon of a whole GB ROM image; false (art.width == 0) when it cannot be found
-bool DecodeGbCartArt(const std::vector<uint8_t>& rom, GbCartArt& art);
+// decode the label Pokémon of a whole GB ROM image; false (art.width == 0) when it cannot be found. shiny: use the
+// Pokémon's shiny palette (Gen 2; Gen 1 has none and ignores it).
+bool DecodeGbCartArt(const std::vector<uint8_t>& rom, GbCartArt& art, bool shiny = false);
 
 } // namespace Port
