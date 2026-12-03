@@ -453,7 +453,7 @@ void Fragment64_StartPlayerPanel(Fragment64PanelState *state, u8 *root, s32 arg2
 s32 Fragment64_UpdateBounceAndConfirm(Fragment64PanelState *state);
 void func_87F0A5BC(void *arg0);
 void func_87F0A5F0(s32 arg0);
-s32 func_87F0A61C(void);
+void *func_87F0A61C(void);
 void func_87F0A66C(u8 *arg0, u32 *arg1, u32 *arg2);
 void func_87F0A91C(s32 arg0, u8 *arg1);
 void func_87F0ACDC(void *arg0, s32 arg1, void *arg2, s32 arg3);

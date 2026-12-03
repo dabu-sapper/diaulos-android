@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64_shared.h"
 #include "geo.h" // PORT: the render globals
 #include "fragment61.h"
 #include "44E70.h"
@@ -242,11 +243,12 @@ extern void StageFade_StartFromOpaque(s32);
 extern void func_800225C4(s32);
 extern u8 D_86B0D9A8, D_86B0D18C, D_86B0D1C0, D_86B0D88C;
 extern s32 D_86B0E7F0, D_86B0E99C, D_86B180D4, D_86B0E188, D_86B0E190, D_86B0E18C, D_86B0E194, D_86B0E198, D_86B0E19C, D_86B0E1A0, D_86B0E1A4, D_86B17908;
-extern u8 D_86B0E9A0, D_86B0E9B8, D_86B0EE60, D_86B0EE78, D_86B12AD0, D_86B12AF0, D_86B0E088, D_86B13A68, D_86B13A80;
+extern u8 D_86B0E9A0, D_86B0E9B8, D_86B0EE60, D_86B0EE78, D_86B12AD0, D_86B12AF0, D_86B13A68, D_86B13A80;
+extern S1_GraphNode D_86B0E088; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
 extern s32 D_86B180F8[], D_86B18108[], D_86B18150[], D_86B18178, D_86B181A8[], D_86B18118[], D_86B18128[];
-extern u8 D_86B0E070, D_86B17F30, D_86B17F48;
+extern S1_GraphNode D_86B0E070; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern u8 D_86B17F30, D_86B17F48;
 extern u8 D_86B16DA0[], D_86B17340[], D_86B17364[];
-extern u8 D_87F15B70;
 extern u8 D_86B0E1A8, D_86B0E1C0, D_86B0E7F8, D_86B0E810, D_86B178E8;
 extern s32 func_86B023FC();
 extern s32 func_86B03228();
@@ -654,7 +656,6 @@ extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern u8 D_86B17364[];
-extern u8 D_87F15B70;
 extern void func_87F0D5B8(void *);
 extern s32 func_87F0C6F4(void *);
 extern void Audio_PlayDefaultSound(s32);
@@ -1271,7 +1272,7 @@ extern f32 func_86B05738(f32);
 extern void func_86B04970(s32, s32, s32, s32, f32, f32, f32);
 extern void func_86B052BC(s32);
 extern void func_8003EF60(void *);
-#define V20 (*(u32 *)((u8 *)D_87F119DC + 0x20))
+#define V20 (((MinigameModelSlot *)D_87F119DC)->dataIndex)
 void func_86B03628(void) {
     u32 m;
     s32 i;
@@ -1342,11 +1343,11 @@ void func_86B03628(void) {
     st = *(s32 *)(D_86B17A78 + 0x344);
     if (st != 0) {
         if (st < 0x47) {
-            *(s32 *)((u8 *)D_87F119DC + 0xC4) = 0x9F;
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.rgba = 0x9F;
         } else if (st < 0x6E) {
-            *(s32 *)((u8 *)D_87F119DC + 0xC4) = 0x1B7 - st * 4;
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.rgba = 0x1B7 - st * 4;
         } else {
-            *(s32 *)((u8 *)D_87F119DC + 0xC4) = 0;
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.rgba = 0;
         }
     }
 
@@ -1372,9 +1373,9 @@ void func_86B03628(void) {
                         ((s32 *)(D_86B17A78 + 0xC8))[i] = 0xD;
                         func_8002781C(0xAF05, i, D_86B17A78 + i * 2 + 0x49C);
                         func_86B04970(mode, d2, buttons, result,
-                                      *(f32 *)((u8 *)D_87F119DC + 0x48),
-                                      *(f32 *)((u8 *)D_87F119DC + 0x4C),
-                                      *(f32 *)((u8 *)D_87F119DC + 0x50));
+                                      ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x,
+                                      ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y,
+                                      ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z);
                         *(s32 *)(D_86B17A78 + 0x354) = 1;
                     } else {
                         if (((s32 *)(D_86B17A78 + 0x34))[i] == 6 || ((s32 *)(D_86B17A78 + 0x34))[i] == 10) {
@@ -1397,9 +1398,9 @@ void func_86B03628(void) {
                                 n = 0;
                             }
                             func_86B04970(mode, d2, m, result,
-                                          ((V16 *)((u8 *)D_87F119DC + 0xD0))[9 - n].x,
-                                          ((V16 *)((u8 *)D_87F119DC + 0xD0))[9 - n].y,
-                                          ((V16 *)((u8 *)D_87F119DC + 0xD0))[9 - n].z);
+                                          ((V16 *)&((MinigameModelSlot *)D_87F119DC)->model.anchors[0].unk_04.x)[9 - n].x,
+                                          ((V16 *)&((MinigameModelSlot *)D_87F119DC)->model.anchors[0].unk_04.x)[9 - n].y,
+                                          ((V16 *)&((MinigameModelSlot *)D_87F119DC)->model.anchors[0].unk_04.x)[9 - n].z);
                                                     break;
                         case 1:
                             ((s32 (*)[5])(D_86B17A78 + 0x1C4))[i][((s32 *)(D_86B17A78 + 0x1B4))[i]] = 2;
@@ -1412,9 +1413,9 @@ void func_86B03628(void) {
                                 n = 0;
                             }
                             func_86B04970(mode, d2, m, result,
-                                          ((V16 *)((u8 *)D_87F119DC + 0xD0))[9 - n].x,
-                                          ((V16 *)((u8 *)D_87F119DC + 0xD0))[9 - n].y,
-                                          ((V16 *)((u8 *)D_87F119DC + 0xD0))[9 - n].z);
+                                          ((V16 *)&((MinigameModelSlot *)D_87F119DC)->model.anchors[0].unk_04.x)[9 - n].x,
+                                          ((V16 *)&((MinigameModelSlot *)D_87F119DC)->model.anchors[0].unk_04.x)[9 - n].y,
+                                          ((V16 *)&((MinigameModelSlot *)D_87F119DC)->model.anchors[0].unk_04.x)[9 - n].z);
                                                     break;
                         }
                         ((s32 *)(D_86B17A78 + 0xC8))[i] = 0xD;
@@ -1472,9 +1473,9 @@ void func_86B03628(void) {
                         ((s32 *)(D_86B17A78 + 0xC8))[i] = 0xD;
                         func_8002781C(0xAF05, i, D_86B17A78 + i * 2 + 0x49C);
                         func_86B04970(mode, d2, D_86B0D838[i], result,
-                                      *(f32 *)((u8 *)D_87F119DC + 0x48),
-                                      *(f32 *)((u8 *)D_87F119DC + 0x4C),
-                                      *(f32 *)((u8 *)D_87F119DC + 0x50));
+                                      ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x,
+                                      ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y,
+                                      ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z);
                         *(s32 *)(D_86B17A78 + 0x354) = 1;
                     } else {
                         if (((s32 *)(D_86B17A78 + 0x34))[i] == 6 || ((s32 *)(D_86B17A78 + 0x34))[i] == 10) {
@@ -1497,9 +1498,9 @@ void func_86B03628(void) {
                                 n = 0;
                             }
                             func_86B04970(mode, d2, m, result,
-                                          ((V16 *)((u8 *)D_87F119DC + 0xD0))[9 - n].x,
-                                          ((V16 *)((u8 *)D_87F119DC + 0xD0))[9 - n].y,
-                                          ((V16 *)((u8 *)D_87F119DC + 0xD0))[9 - n].z);
+                                          ((V16 *)&((MinigameModelSlot *)D_87F119DC)->model.anchors[0].unk_04.x)[9 - n].x,
+                                          ((V16 *)&((MinigameModelSlot *)D_87F119DC)->model.anchors[0].unk_04.x)[9 - n].y,
+                                          ((V16 *)&((MinigameModelSlot *)D_87F119DC)->model.anchors[0].unk_04.x)[9 - n].z);
                                                     break;
                         case 1:
                             ((s32 (*)[5])(D_86B17A78 + 0x1C4))[i][((s32 *)(D_86B17A78 + 0x1B4))[i]] = 2;
@@ -1512,9 +1513,9 @@ void func_86B03628(void) {
                                 n = 0;
                             }
                             func_86B04970(mode, d2, m, result,
-                                          ((V16 *)((u8 *)D_87F119DC + 0xD0))[9 - n].x,
-                                          ((V16 *)((u8 *)D_87F119DC + 0xD0))[9 - n].y,
-                                          ((V16 *)((u8 *)D_87F119DC + 0xD0))[9 - n].z);
+                                          ((V16 *)&((MinigameModelSlot *)D_87F119DC)->model.anchors[0].unk_04.x)[9 - n].x,
+                                          ((V16 *)&((MinigameModelSlot *)D_87F119DC)->model.anchors[0].unk_04.x)[9 - n].y,
+                                          ((V16 *)&((MinigameModelSlot *)D_87F119DC)->model.anchors[0].unk_04.x)[9 - n].z);
                                                     break;
                         }
                         ((s32 *)(D_86B17A78 + 0xC8))[i] = 0xD;
@@ -1602,12 +1603,12 @@ void func_86B03628(void) {
     if (mode == 1) {
         switch (d2) {
         case 0:
-            ModelAnim_SetEventFrame((u8 *)D_87F119DC + 0x24, (s16)(9 - *(s32 *)(D_86B17A78 + d1 * 4 + 0x348)));
-            func_8003EF60((u8 *)D_87F119DC + 0x24);
+            ModelAnim_SetEventFrame(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), (s16)(9 - *(s32 *)(D_86B17A78 + d1 * 4 + 0x348)));
+            func_8003EF60((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00);
             break;
         case 1:
-            ModelAnim_SetEventFrame((u8 *)D_87F119DC + 0x24, (s16)(9 - *(s32 *)(D_86B17A78 + d1 * 4 + 0x348)));
-            func_8003EF60((u8 *)D_87F119DC + 0x24);
+            ModelAnim_SetEventFrame(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), (s16)(9 - *(s32 *)(D_86B17A78 + d1 * 4 + 0x348)));
+            func_8003EF60((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00);
             break;
         }
     }
@@ -1908,36 +1909,36 @@ void func_86B05194(void) {
     s32 state_value;
 
     result = 0;
-    value = *(s32 *)((u8 *)D_87F119DC + 0x20);
+    value = ((MinigameModelSlot *)D_87F119DC)->dataIndex;
     switch (value) {
     case 0:
-        state_value = *(s32 *)((u8 *)D_87F119DC + 0x1C);
+        state_value = ((MinigameModelSlot *)D_87F119DC)->frames;
         if (state_value == 0) {
             func_86B052BC(1);
-            state_value = *(s32 *)((u8 *)D_87F119DC + 0x1C);
+            state_value = ((MinigameModelSlot *)D_87F119DC)->frames;
         }
         if (state_value == 2) {
             func_86B052BC(1);
-            state_value = *(s32 *)((u8 *)D_87F119DC + 0x1C);
+            state_value = ((MinigameModelSlot *)D_87F119DC)->frames;
         }
         if (state_value == 4) {
             func_86B052BC(1);
-            state_value = *(s32 *)((u8 *)D_87F119DC + 0x1C);
+            state_value = ((MinigameModelSlot *)D_87F119DC)->frames;
         }
         if (state_value == 6) {
             func_86B052BC(1);
-            state_value = *(s32 *)((u8 *)D_87F119DC + 0x1C);
+            state_value = ((MinigameModelSlot *)D_87F119DC)->frames;
         }
         if (state_value == 8) {
             func_86B052BC(1);
-            state_value = *(s32 *)((u8 *)D_87F119DC + 0x1C);
+            state_value = ((MinigameModelSlot *)D_87F119DC)->frames;
         }
         if (state_value >= 9) {
             result = 1;
         }
         break;
     case 1:
-        if (*(s32 *)((u8 *)D_87F119DC + 0x1C) >= 8) {
+        if (((MinigameModelSlot *)D_87F119DC)->frames >= 8) {
             result = 1;
         }
         break;
@@ -2000,8 +2001,8 @@ void func_86B05428(void) {
     s32 var_v0;
 
     var_v0 = 0;
-    (*(s8 *)((u8 *)(D_87F119DC) + (0x41))) = (s8) (*(s32 *)((u8 *)(D_87F119DC) + (0x20)));
-    if ((*(s32 *)((u8 *)(D_87F119DC) + (0x1C))) >= 0x18) {
+    (((MinigameModelSlot *)D_87F119DC)->model.materialAlpha) = (s8) (((MinigameModelSlot *)D_87F119DC)->dataIndex);
+    if ((((MinigameModelSlot *)D_87F119DC)->frames) >= 0x18) {
         var_v0 = 1;
     }
     if (var_v0 != 0) {
@@ -3183,12 +3184,12 @@ void func_86B09480(void) {
     s32 done = 0;
     f32 value;
 
-    frame = *(s32 *)((u8 *)D_87F119DC + 28);
+    frame = ((MinigameModelSlot *)D_87F119DC)->frames;
     if (frame > 10) {
         value = (f64)(frame - 10) * 0.06 + 2.0;
-        *(f32 *)((u8 *)D_87F119DC + 92) = value;
-        *(f32 *)((u8 *)D_87F119DC + 88) = value;
-        *(f32 *)((u8 *)D_87F119DC + 84) = value;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.z = value;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.y = value;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.x = value;
         *(s32 *)(D_86B17A78 + 148) -= 12;
     }
     if (frame > 30) {
@@ -3687,32 +3688,32 @@ void func_86B0B7B4(void)
   switch (D_86B17ABC)
   {
     case 0:
-      *((f32 *) (((u8 *) D_87F119DC) + 0x5C)) = 7.0f;
-      temp_fv0 = *((f32 *) (((u8 *) D_87F119DC) + 0x5C));
-      *((f32 *) (((u8 *) D_87F119DC) + 0x58)) = temp_fv0;
-      *((f32 *) (((u8 *) D_87F119DC) + 0x54)) = temp_fv0;
+      *((f32 *) &((MinigameModelSlot *)D_87F119DC)->model.unk_030.z) = 7.0f;
+      temp_fv0 = *((f32 *) &((MinigameModelSlot *)D_87F119DC)->model.unk_030.z);
+      *((f32 *) &((MinigameModelSlot *)D_87F119DC)->model.unk_030.y) = temp_fv0;
+      *((f32 *) &((MinigameModelSlot *)D_87F119DC)->model.unk_030.x) = temp_fv0;
       new_var = 0xFF;
-      *((s8 *) (((u8 *) D_87F119DC) + 0x41)) = new_var;
+      *((s8 *) &((MinigameModelSlot *)D_87F119DC)->model.materialAlpha) = new_var;
       return;
 
     case 1:
       temp_fv0_2 = (f64) (((f32) (func_8003EC54(&D_86B17910) - 1)) / 30.0f);
       temp_fv1 = 1.0 - temp_fv0_2;
       temp_fa0 = (f32) ((temp_fv1 * 7.0) + (3.5 * temp_fv0_2));
-      *((f32 *) (((u8 *) D_87F119DC) + 0x5C)) = temp_fa0;
-      *((f32 *) (((u8 *) D_87F119DC) + 0x58)) = temp_fa0;
-      *((f32 *) (((u8 *) D_87F119DC) + 0x54)) = temp_fa0;
-      *((s32 *) (((u8 *) D_87F119DC) + 0x38)) = (s32) ((temp_fv1 * 128.0) + (64.0 * temp_fv0_2));
+      *((f32 *) &((MinigameModelSlot *)D_87F119DC)->model.unk_030.z) = temp_fa0;
+      *((f32 *) &((MinigameModelSlot *)D_87F119DC)->model.unk_030.y) = temp_fa0;
+      *((f32 *) &((MinigameModelSlot *)D_87F119DC)->model.unk_030.x) = temp_fa0;
+      *((s32 *) &((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_14) = (s32) ((temp_fv1 * 128.0) + (64.0 * temp_fv0_2));
       return;
 
     case 2:
       temp_fv1_2 = ((f32) (func_8003EC54(&D_86B17910) - 1)) / 27.0f;
       temp_fv0_3 = 1.0 - ((f64) temp_fv1_2);
       temp_fa0_2 = (f32) ((temp_fv0_3 * 3.5) + ((f64) (7.0f * temp_fv1_2)));
-      *((f32 *) (((u8 *) D_87F119DC) + 0x5C)) = temp_fa0_2;
-      *((f32 *) (((u8 *) D_87F119DC) + 0x58)) = temp_fa0_2;
-      *((f32 *) (((u8 *) D_87F119DC) + 0x54)) = temp_fa0_2;
-      *((s8 *) (((u8 *) D_87F119DC) + 0x41)) = (s8) ((s32) ((temp_fv0_3 * 64.0) + ((f64) (128.0f * temp_fv1_2))));
+      *((f32 *) &((MinigameModelSlot *)D_87F119DC)->model.unk_030.z) = temp_fa0_2;
+      *((f32 *) &((MinigameModelSlot *)D_87F119DC)->model.unk_030.y) = temp_fa0_2;
+      *((f32 *) &((MinigameModelSlot *)D_87F119DC)->model.unk_030.x) = temp_fa0_2;
+      *((s8 *) &((MinigameModelSlot *)D_87F119DC)->model.materialAlpha) = (s8) ((s32) ((temp_fv0_3 * 64.0) + ((f64) (128.0f * temp_fv1_2))));
       return;
 
   }

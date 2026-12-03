@@ -576,7 +576,7 @@ void ListSlots_UpdateTransferAnimation(void) {
     f32 sine;
     s32 rounded;
     s32 selected;
-    context = *(u8 **)((u8 *)D_87F119DC + 32);
+    context = ((MinigameModelSlot *)D_87F119DC)->data;
     state = D_87F119DC;
     model = *(u8 **)(state + 56) + 4;
     func_87F0B4AC(model, (f32 *)(state + 72), (f32 *)(state + 84), (s16 *)(state + 66));
@@ -589,12 +589,12 @@ void ListSlots_UpdateTransferAnimation(void) {
         }
         sine = D_80087E50[(u16)rounded >> 4];
         scale = 0.5f * sine + 1.0f;
-        *(f32 *)((u8 *)D_87F119DC + 92) = scale;
-        *(f32 *)((u8 *)D_87F119DC + 88) = scale;
-        *(f32 *)((u8 *)D_87F119DC + 84) = scale;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.z = scale;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.y = scale;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.x = scale;
         Audio_PlayDefaultSound(0xCE0E);
     }
-    if (*(s32 *)(*(u8 **)((u8 *)D_87F119DC + 56) + 136) == 0) {
+    if (*(s32 *)(((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_14 + 136) == 0) {
         selected = ListSlots_FindSelectedRecord(context);
         if (selected != -1) {
             (*(s32 *)(*(u8 **)(context + 4) + selected * 24 + 8592))++;
@@ -722,18 +722,18 @@ void func_87E0E32C(void) {
     u8 *model;
     u8 buf[4];
 
-    node = *(u8 **)((u8 *)D_87F119DC + 0x38);
+    node = ((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_14;
     // FAKE: the repeated load is uopt's copy-propagation block for model; with a
     // single load, model's uses fold into a compiler temp at 0x28(sp) instead of
     // model's own slot at 0x30(sp) (diff score 16). The load is CSE'd, so it
     // emits no instruction.
-    model = *(u8 **)((u8 *)D_87F119DC + 0x38) + 4;
-    func_87F0B4AC(model, (f32 *)((u8 *)D_87F119DC + 0x48), (f32 *)((u8 *)D_87F119DC + 0x54), (s16 *)((u8 *)D_87F119DC + 0x42));
+    model = ((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_14 + 4;
+    func_87F0B4AC(model, (f32 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024.x, (f32 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_030.x, (s16 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_01E.x);
     if (*(s32 *)(model + 0x84) != 0) {
-        func_87E015F4((s32)((u8 *)D_87F119DC + 0x48), (s32)buf);
+        func_87E015F4((s32)(u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024.x, (s32)buf);
         func_8002781C(0xCE0E, node[3], buf);
     }
-    if (*(s32 *)(*(u8 **)((u8 *)D_87F119DC + 0x38) + 0x88) == 0) {
+    if (*(s32 *)(((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_14 + 0x88) == 0) {
         func_87E0E2C8(D_87F119DC);
         func_87F026E8(D_87F119D8, D_87F119DC);
         Audio_PlayDefaultSound(0xCF0C);

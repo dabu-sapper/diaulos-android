@@ -54,7 +54,10 @@ typedef struct MinigameModelSlot {
     /* 0x0C */ s32 flags;            // bit 0: in use
     /* 0x10 */ S1_Vec3f unk_10;
     /* 0x1C */ s32 frames;           // counted by func_87F0277C
-    /* 0x20 */ void *data;           // owned by the slot's fragment
+    /* 0x20 */ union {
+        void *data;    // owned by the slot's fragment
+        s32 dataIndex; // or an index (a player, a table row), as some fragments keep there
+    };
     /* 0x24 */ S1_unk_D_86002F58_004_000 model;
 } MinigameModelSlot;
 
@@ -79,11 +82,11 @@ extern void *D_87F119D8;
 
 /* Byte buffer in fragment 64's overlay that fragments 47-61 pass to func_8003F03C/func_87F0252C
  * (every use is address-only). */
-extern u8 D_87F15B70[];
+extern S1_GraphNode D_87F15B70[1]; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
 
 /* Scene buffer passed as the output buffer to func_87F0D48C in fragments 49/59 (decayed);
  * fragment64 hands its address to GeoNode_CreateContainer/func_87F029EC. */
-extern u8 D_87F119C0[];
+extern S1_GraphNode D_87F119C0[1]; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
 
 /* Accessed through D_87F11980 in fragment 64; fields are the offsets those accesses use. */
 typedef struct unk_D_87F11980 {

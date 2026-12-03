@@ -64,42 +64,42 @@ void func_87E044B8(void) {
     u8 level;
     u8 level2;
 
-    node = *(u8 **)((u8 *)D_87F119DC + 0x20);
+    node = ((MinigameModelSlot *)D_87F119DC)->data;
     if ((*(s32 *)D_87E1EB80 == 2) &&
         (D_87E1EB80->unk_04 == *(s32 *)node) &&
         (*(s32 *)(node + 0x90) == 0)) {
-        func_87F0B2F4(node + 0xC, (u8 *)D_87F119DC + 0x42, 100.0f, 0.0f, 0.0f, 10,
+        func_87F0B2F4(node + 0xC, ((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_01E.x), 100.0f, 0.0f, 0.0f, 10,
                       0x10000);
     }
-    func_87F0B4AC(node + 0xC, (u8 *)D_87F119DC + 0x48, (u8 *)D_87F119DC + 0x54,
-                  (u8 *)D_87F119DC + 0x42);
+    func_87F0B4AC(node + 0xC, ((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024.x), ((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_030.x),
+                  ((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_01E.x));
     if (D_87E1EB80->unk_04 == *(s32 *)node) {
-        if (*(u8 *)((u8 *)D_87F119DC + 0x60) < 0xE6) {
-            *(u8 *)((u8 *)D_87F119DC + 0x60) = *(u8 *)((u8 *)D_87F119DC + 0x60) + 0x19;
+        if (((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r < 0xE6) {
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r = ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r + 0x19;
         } else {
-            *(u8 *)((u8 *)D_87F119DC + 0x60) = 0xFF;
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r = 0xFF;
         }
-        *(Func87E01868Vec *)pos = *(Func87E01868Vec *)((u8 *)D_87F119DC + 0x48);
-        *(f32 *)((u8 *)D_87F119DC + 0x50) = *(f32 *)((u8 *)D_87F119DC + 0x50) + 30.0f;
+        *(Func87E01868Vec *)pos = *(Func87E01868Vec *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z = ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z + 30.0f;
         func_87E13558(D_87F119DC, -63.0f, -2.0f, 0.0f, 6);
-        *(Func87E01868Vec *)((u8 *)D_87F119DC + 0x48) = *(Func87E01868Vec *)pos;
+        *(Func87E01868Vec *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024 = *(Func87E01868Vec *)pos;
         if (*(s32 *)D_87E1EB80 != 2) {
             func_87F0B0FC(node + 0xC, 0.0f, 30.0f, 10.0f, 6);
         }
     } else {
-        *(u8 *)((u8 *)D_87F119DC + 0x60) = *(u8 *)((u8 *)D_87F119DC + 0x60) - 0x19;
-        if (*(u8 *)((u8 *)D_87F119DC + 0x60) < 0xC8) {
-            *(u8 *)((u8 *)D_87F119DC + 0x60) = 0xC8;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r = ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r - 0x19;
+        if (((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r < 0xC8) {
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r = 0xC8;
         }
         func_87F0B154(node + 0xC);
     }
     /* FAKE: level and level2 make IDO reserve the spare 0x38 and 0x3c stack
        slots, which place pos and node at 0x40 and 0x4c in the retail frame.
        Both stores copy the single byte loaded from 0x60. */
-    level = *(u8 *)((u8 *)D_87F119DC + 0x60);
-    *(u8 *)((u8 *)D_87F119DC + 0x62) = level;
+    level = ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r;
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.b = level;
     level2 = level;
-    *(u8 *)((u8 *)D_87F119DC + 0x61) = level2;
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.g = level2;
 }
 
 /* mkdraft:func_87E0469C begin */

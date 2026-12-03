@@ -27,8 +27,6 @@ void func_80047610(void);
 void func_8004C398(void);
 s32 func_80055948(s32);
 s32 func_87E0A620(void*);
-void func_87E11248(u8*);
-void func_87E1144C(u8 *, u8 *); // PORT: pointers (was s32)
 void func_87E13654(void);
 void func_87F0DBE0(u8*, s32);
 void func_87F0EECC(void);
@@ -155,7 +153,7 @@ extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as 
 extern void func_87F0E390(u8 *, s32);
 // PORT: func_8004D690 is declared in port_types.h
 extern void *GeoNode_CreateContainer(void *, void *);
-extern void func_87E107B4(u8 *);
+extern void func_87E107B4(MinigameSelectView *);
 extern void func_87E13380(u8 *);
 
 void func_87E00394(void) {
@@ -177,7 +175,7 @@ void func_87E00394(void) {
     GeoNode_CreateContainer(NULL, &D_87E1B9D8);
     GeoNode_CreateContainer(NULL, &D_87E1B9F0);
     GeoNode_CreateContainer(NULL, &D_87E1BA08);
-    func_87E107B4(D_87E1BA20->unk_24C8);
+    func_87E107B4(&D_87E1BA20->unk_24C8);
     D_87E1BA20->unk_2E04 = 1;
     func_87E13380(D_87E1BA20->unk_2E08);
     switch (*(s32 *)(D_87E1BA20->session + 0x2184)) {
@@ -687,10 +685,10 @@ s32 func_87E01424(s32 arg0, u8 *arg1) { // PORT: arg1 is the session record (was
     func_87F0DBE0(D_87E1BA20->unk_30F4, display);
     func_8004C09C(295);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
-    func_87E1144C(D_87E1BA20->unk_24C8, D_87E1BA20->session);
-    func_80047588(*(s32 *)(D_87E1BA20->unk_24C8 + 0x2BC) | 1, 0); // N64 0x2784
+    func_87E1144C(&D_87E1BA20->unk_24C8, D_87E1BA20->session);
+    func_80047588(D_87E1BA20->unk_24C8.errors | 1, 0); // N64 0x2784
     func_87F0EECC();
-    func_87E11248(D_87E1BA20->unk_24C8);
+    func_87E11248(&D_87E1BA20->unk_24C8);
     func_87E00394();
     func_80008514(display);
     func_87E013AC();

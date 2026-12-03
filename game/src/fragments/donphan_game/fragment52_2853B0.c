@@ -23,21 +23,21 @@ extern s32 ModelAnim_HasCrossedFrame(u8 *, s16); // PORT: called undeclared by t
 void func_86406EF0(void) {
     u8 *node;
 
-    node = *(u8 **)(D_87F119DC + 0x20);
+    node = ((MinigameModelSlot *)D_87F119DC)->data;
     switch (*(s32 *)(((u8 *)D_86416C00) + 0x10)) {
     case 1:
         break;
     case 2:
-        if (*(s16 *)(D_87F119DC + 0x64) != 1) {
-            ModelAnim_SetAnimation(D_87F119DC + 0x24, 1);
-            ModelAnim_SetFrame(D_87F119DC + 0x24, (s16)(func_8003570C() % 7U));
+        if (((MinigameModelSlot *)D_87F119DC)->model.unk_040.unk_00 != 1) {
+            ModelAnim_SetAnimation(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 1);
+            ModelAnim_SetFrame(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), (s16)(func_8003570C() % 7U));
         }
         *(f32 *)(node + 0x18) += 3.5f;
-        *(f32 *)(D_87F119DC + 0x48) += *(f32 *)(D_87F119DC + 0x10) * *(f32 *)(node + 0x18);
-        *(f32 *)(D_87F119DC + 0x4C) += *(f32 *)(D_87F119DC + 0x14) * *(f32 *)(node + 0x18);
-        *(f32 *)(D_87F119DC + 0x50) += *(f32 *)(D_87F119DC + 0x18) * *(f32 *)(node + 0x18);
-        if (ModelAnim_HasCrossedFrame(D_87F119DC + 0x24, 1) != 0) {
-            func_87C03B60(((u8 *)D_86416C00) + 0xCEC8, D_87F119DC + 0x48, node + 0x58);
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x += ((MinigameModelSlot *)D_87F119DC)->unk_10.x * *(f32 *)(node + 0x18);
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y += ((MinigameModelSlot *)D_87F119DC)->unk_10.y * *(f32 *)(node + 0x18);
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z += ((MinigameModelSlot *)D_87F119DC)->unk_10.z * *(f32 *)(node + 0x18);
+        if (ModelAnim_HasCrossedFrame(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 1) != 0) {
+            func_87C03B60(((u8 *)D_86416C00) + 0xCEC8, ((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024.x), node + 0x58);
             func_8002781C(0x5F00, *(u8 *)(node + 3), node + 0x58);
         }
         break;

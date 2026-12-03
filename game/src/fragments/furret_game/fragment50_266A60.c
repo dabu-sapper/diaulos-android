@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64_shared.h"
 #include "controller.h" // PORT: D_800CE060 (was a local u8[])
 #include "geo.h" // PORT: the render globals
 #include "fragment50.h"
@@ -576,24 +577,24 @@ void func_862017F8(void *arg0) {
     index = -1;
     entry = NULL;
     if (*(s32 *)((u8 *)D_8620E198 + 0x73BAC) > 0) {
-        if ((*(s32 *)((u8 *)D_87F119DC + 0xC) << 3) < 0) return;
-        if (*(f32 *)((u8 *)D_87F119DC + 0x48) <= 0.0f &&
-            *(f32 *)((u8 *)D_87F119DC + 0x50) < 0.0f &&
+        if ((((MinigameModelSlot *)D_87F119DC)->flags << 3) < 0) return;
+        if (((MinigameModelSlot *)D_87F119DC)->model.unk_024.x <= 0.0f &&
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z < 0.0f &&
             SceneMotion_IsCrossXZNonnegative(0.0f, -1200.0f, -1200.0f, 0.0f)) {
             index = 0;
         }
-        if (0.0f < *(f32 *)((u8 *)D_87F119DC + 0x48) &&
-            *(f32 *)((u8 *)D_87F119DC + 0x50) <= 0.0f &&
+        if (0.0f < ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x &&
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z <= 0.0f &&
             SceneMotion_IsCrossXZNonnegative(1200.0f, 0.0f, 0.0f, -1200.0f)) {
             index = 1;
         }
-        if (*(f32 *)((u8 *)D_87F119DC + 0x48) < 0.0f &&
-            0.0f <= *(f32 *)((u8 *)D_87F119DC + 0x50) &&
+        if (((MinigameModelSlot *)D_87F119DC)->model.unk_024.x < 0.0f &&
+            0.0f <= ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z &&
             SceneMotion_IsCrossXZNonnegative(-1200.0f, 0.0f, 0.0f, 1200.0f)) {
             index = 2;
         }
-        if (0.0f <= *(f32 *)((u8 *)D_87F119DC + 0x48) &&
-            0.0f < *(f32 *)((u8 *)D_87F119DC + 0x50) &&
+        if (0.0f <= ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x &&
+            0.0f < ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z &&
             SceneMotion_IsCrossXZNonnegative(0.0f, 1200.0f, 1200.0f, 0.0f)) {
             index = 3;
         }
@@ -604,7 +605,7 @@ void func_862017F8(void *arg0) {
                     func_80027A28(0xBF02, (u8)i);
                 }
             }
-            *(s32 *)((u8 *)D_87F119DC + 0xC) |= 0x10000000;
+            ((MinigameModelSlot *)D_87F119DC)->flags |= 0x10000000;
             *(s32 *)entry += *(s32 *)((u8 *)arg0 + 0x30);
         }
     }

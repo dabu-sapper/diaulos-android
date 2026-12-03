@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64_shared.h"
 #include "fragment64.h"
 #include "3280.h"
 #include "3A00.h"

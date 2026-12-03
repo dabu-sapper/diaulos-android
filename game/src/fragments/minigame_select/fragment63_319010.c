@@ -606,7 +606,7 @@ void func_87E177E0(void) {
     s8 screen[8];
 
     func_87C037C0((u8 *)D_87E1EC88 + 0x10D8, *(void **)(*(u8 **)((u8 *)D_87E1EC88 + 0xC) + 0xC));
-    func_87C03B60((u8 *)D_87E1EC88 + 0x10D8, D_87F119DC + 0x48, screen);
+    func_87C03B60((u8 *)D_87E1EC88 + 0x10D8, ((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024.x), screen);
     switch (((u8 *)D_87E1EC88)[1]) {
     case 0:
     case 2:
@@ -616,18 +616,18 @@ void func_87E177E0(void) {
         func_8002781C(0xC009, ((u8 *)D_87E1EC88)[2], screen);
         break;
     case 3:
-        if ((*(s32 *)(D_87F119DC + 0xC) << 2) < 0) {
+        if ((((MinigameModelSlot *)D_87F119DC)->flags << 2) < 0) {
             func_8002781C(0xCF0D, ((u8 *)D_87E1EC88)[2], screen);
-            *(s32 *)(D_87F119DC + 0xC) &= ~0x20000000;
+            ((MinigameModelSlot *)D_87F119DC)->flags &= ~0x20000000;
         }
         break;
     case 5:
-        *(f32 *)(D_87F119DC + 0x54) *= 0.8f;
-        *(f32 *)(D_87F119DC + 0x58) *= 0.8f;
-        *(f32 *)(D_87F119DC + 0x5C) *= 0.8f;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.x *= 0.8f;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.y *= 0.8f;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.z *= 0.8f;
         break;
     }
-    MtxF_Copy(D_87F119DC + 0x84, (u8 *)D_87E1EC88 + 0x348);
+    MtxF_Copy(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_060.xx), (u8 *)D_87E1EC88 + 0x348);
 }
 
 extern void func_87E177E0();

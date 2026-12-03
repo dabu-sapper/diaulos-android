@@ -254,39 +254,39 @@ void SceneModel_SelectPlayerDirection(s32 player_index, s32 choice_index) {
 void SceneModel_UpdateAnimationState(u8 *metadata) {
     s32 ticks;
 
-    switch (*(u16 *)(D_87F119DC + 100)) {
+    switch (((MinigameModelSlot *)D_87F119DC)->model.unk_040.unk_00) {
     case 5:
-        if (ModelAnim_IsFinished(D_87F119DC + 36)) {
+        if (ModelAnim_IsFinished((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00)) {
             *(s32 *)(metadata + 4) = *(s32 *)(metadata + 8);
             func_862055F0(D_87F119DC, *(s32 *)metadata, *(s32 *)(metadata + 8));
-            ModelAnim_SetAnimation(D_87F119DC + 36, 6);
+            ModelAnim_SetAnimation(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 6);
         }
         break;
     case 0:
-        if (ModelAnim_IsFinished(D_87F119DC + 36)) {
-            ModelAnim_SetAnimation(D_87F119DC + 36, 2);
+        if (ModelAnim_IsFinished((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00)) {
+            ModelAnim_SetAnimation(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 2);
         }
         break;
     case 2:
-        if (func_8003EC54(D_87F119DC + 36) == 4) {
-            ModelAnim_SetAnimation(D_87F119DC + 36, 1);
+        if (func_8003EC54((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00) == 4) {
+            ModelAnim_SetAnimation(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 1);
         }
-        if (ModelAnim_IsFinished(D_87F119DC + 36)) {
-            ModelAnim_SetAnimation(D_87F119DC + 36, 1);
+        if (ModelAnim_IsFinished((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00)) {
+            ModelAnim_SetAnimation(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 1);
         }
         ticks = *(s32 *)((u8 *)D_8620E198 + 60);
-        if (*(s32 *)(D_87F119DC + 28) > 3 * ticks + 6 * ticks) {
-            *(u32 *)(D_87F119DC + 12) &= 0x9EFFFFFF;
+        if (((MinigameModelSlot *)D_87F119DC)->frames > 3 * ticks + 6 * ticks) {
+            ((MinigameModelSlot *)D_87F119DC)->flags &= 0x9EFFFFFF;
         }
         break;
     case 6:
-        if (ModelAnim_IsFinished(D_87F119DC + 36)) {
-            ModelAnim_SetAnimation(D_87F119DC + 36, 1);
+        if (ModelAnim_IsFinished((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00)) {
+            ModelAnim_SetAnimation(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 1);
         }
         break;
     case 1:
-        if (*(u32 *)(D_87F119DC + 12) & 0x80000000) {
-            *(u32 *)(D_87F119DC + 12) &= 0x7FFFFFFF;
+        if (((MinigameModelSlot *)D_87F119DC)->flags & 0x80000000) {
+            ((MinigameModelSlot *)D_87F119DC)->flags &= 0x7FFFFFFF;
         }
         break;
     }
@@ -298,14 +298,14 @@ void SceneModel_UpdateAlternateAnimation(u8 *metadata) {
     s32 counter;
 
     if (*(u32 *)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 24 + 474044) & 0x80000000) {
-        if (*(s16 *)(D_87F119DC + 100) != 3) {
-            func_8003F1DC(D_87F119DC + 36);
-            func_8003F114(D_87F119DC + 36, 0, -1, *(void **)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
-            ModelAnim_SetAnimation(D_87F119DC + 36, 3);
-            *(s16 *)(*(u8 **)(D_87F119DC + 104) + 6) = 66;
+        if (((MinigameModelSlot *)D_87F119DC)->model.unk_040.unk_00 != 3) {
+            func_8003F1DC((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00);
+            func_8003F114(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 0, -1, *(void **)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
+            ModelAnim_SetAnimation(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 3);
+            *(s16 *)(((MinigameModelSlot *)D_87F119DC)->model.unk_040.unk_04 + 6) = 66;
             return;
         }
-        if (ModelAnim_HasCrossedFrame(D_87F119DC + 36, 69) && (*(u8 **)(*(u8 **)((u8 *)D_8620E198 + 244) + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 1728 + 12))[4] == 162) {
+        if (ModelAnim_HasCrossedFrame(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 69) && (*(u8 **)(*(u8 **)((u8 *)D_8620E198 + 244) + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 1728 + 12))[4] == 162) {
             counter = metadata[26];
             ticks = *(s32 *)((u8 *)D_8620E198 + 60);
             if ((s32)counter < ticks * 2) {
@@ -315,7 +315,7 @@ void SceneModel_UpdateAlternateAnimation(u8 *metadata) {
                 metadata[26]++;
             }
         }
-    } else if (ModelAnim_IsFinished(D_87F119DC + 36)) {
+    } else if (ModelAnim_IsFinished((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00)) {
         player_index = ((ScenePlayerSelectionPrefix *)metadata)->player_index;
         if (*(u32 *)((u8 *)D_8620E198 + player_index * 24 + 474044) & 0x40000000) {
             if (((ScenePlayerSelectionPrefix *)metadata)->choice != 0) {
@@ -326,11 +326,11 @@ void SceneModel_UpdateAlternateAnimation(u8 *metadata) {
             *(u32 *)((u8 *)D_8620E198 + player_index * 24 + 474044) |= 0x01000000;
             return;
         }
-        if (*(s16 *)(D_87F119DC + 100) != 4) {
-            func_8003F1DC(D_87F119DC + 36);
-            func_8003F114(D_87F119DC + 36, 0, -1, *(void **)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
-            ModelAnim_SetAnimation(D_87F119DC + 36, 4);
-            *(s16 *)(*(u8 **)(D_87F119DC + 104) + 6) = 116;
+        if (((MinigameModelSlot *)D_87F119DC)->model.unk_040.unk_00 != 4) {
+            func_8003F1DC((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00);
+            func_8003F114(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 0, -1, *(void **)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
+            ModelAnim_SetAnimation(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 4);
+            *(s16 *)(((MinigameModelSlot *)D_87F119DC)->model.unk_040.unk_04 + 6) = 116;
         }
     }
 }
@@ -341,18 +341,18 @@ void SceneModel_UpdateAnimatedPosition(void) {
     u8 *attachment;
     s32 frame;
 
-    metadata = *(u8 **)(((u8 *)D_87F119DC) + 32);
-    func_87C03B60((u8 *)D_8620E198 + 474308, (f32 *)(((u8 *)D_87F119DC) + 72), (f32 *)(metadata + 24));
-    if (*(s16 *)(((u8 *)D_87F119DC) + 100) == 2) {
-        frame = (*(s32 *)(((u8 *)D_87F119DC) + 108) >> 16) - 4;
+    metadata = ((MinigameModelSlot *)D_87F119DC)->data;
+    func_87C03B60((u8 *)D_8620E198 + 474308, (f32 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024.x, (f32 *)(metadata + 24));
+    if (((MinigameModelSlot *)D_87F119DC)->model.unk_040.unk_00 == 2) {
+        frame = (((MinigameModelSlot *)D_87F119DC)->model.unk_040.unk_08 >> 16) - 4;
         frame = frame < 0 ? 0 : frame;
     } else {
         frame = 0;
     }
     rotation = D_862090C0 + frame * 3;
-    *(f32 *)(metadata + 12) = rotation[0] + *(f32 *)(((u8 *)D_87F119DC) + 72);
-    *(f32 *)(metadata + 16) = rotation[1] + *(f32 *)(((u8 *)D_87F119DC) + 76);
-    *(f32 *)(metadata + 20) = rotation[2] + *(f32 *)(((u8 *)D_87F119DC) + 80);
+    *(f32 *)(metadata + 12) = rotation[0] + ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x;
+    *(f32 *)(metadata + 16) = rotation[1] + ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y;
+    *(f32 *)(metadata + 20) = rotation[2] + ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z;
     attachment = *(u32 *)metadata * 24 + *(u8 **)((u8 *)D_8620E198 + 469184);
     *(f32 *)(attachment + 4) = rotation[0];
     *(f32 *)(attachment + 8) = rotation[1] + 180.0f;

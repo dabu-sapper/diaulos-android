@@ -3,6 +3,76 @@
 
 #include "global.h"
 #include "color_adjustment.h"
+#include "fragment64_shared.h"
+#include "47580.h"
+#include "4EE50.h"
+#include "4F800.h"
+#include "controller.h"
+
+/* PORT: the select screen's view block (func_87E1144C; D_87E1BA20->unk_24C8), as a host struct: 0x93C bytes on the
+ * N64, whose offsets are given. Its UI trees, model pool and geo root hold host pointers. */
+typedef struct MinigameSelectTree {
+    /* 0x00 */ struct UiNode *tree; // func_8004EB58
+    /* 0x04 */ u8 alpha;            // faded by func_87E11534; drawn while nonzero (func_87E11A5C)
+} MinigameSelectTree;               // 8 bytes on the N64
+
+/* An idle animation (func_87E0FBB4 blinks, func_87E0FC90/func_87E0FDB4 sequences); 0x18 bytes, all words. */
+typedef struct MinigameSelectIdle {
+    /* 0x00 */ u32 sequenceTimer;
+    /* 0x04 */ u32 blinkTimer;
+    /* 0x08 */ u32 blinkFrame;
+    /* 0x0C */ u32 sequence;      // index into a MinigameSelectSequence table
+    /* 0x10 */ s32 sequenceFrame; // -1 when idle
+    /* 0x14 */ u32 flags;         // bit 0 blinking, bit 1 playing a sequence
+} MinigameSelectIdle;
+
+typedef struct MinigameSelectSequence {
+    /* 0x00 */ u32 *frames;
+    /* 0x04 */ u32 count;
+} MinigameSelectSequence; // 8 bytes on the N64 (D_87E1A870, D_87E1A988, D_87E1AA10)
+
+typedef struct MinigameSelectStick {
+    /* 0x00 */ u32 frames;
+    /* 0x04 */ u32 state; // func_87E0F740
+} MinigameSelectStick;
+
+typedef struct MinigameSelectView {
+    /* 0x000 */ u8 *text;      // message being typed out (func_87E0F188 / func_87E0F1C4)
+    /* 0x004 */ u8 textActive; // bit 0
+    /* 0x006 */ s16 textPos;
+    /* 0x008 */ s32 unk_08;
+    /* 0x00C */ s32 unk_0C;
+    /* 0x010 */ s32 unk_10;
+    /* 0x014 */ s32 unk_14;
+    /* 0x018 */ s32 unk_18;
+    /* 0x01C */ MinigameSelectTree unk_1C[2];
+    /* 0x02C */ MinigameSelectTree unk_2C[50];
+    /* 0x1BC */ MinigameSelectTree unk_1BC[4];
+    /* 0x1DC */ MinigameSelectTree unk_1DC[1];
+    /* 0x1E4 */ MinigameSelectIdle unk_1E4;
+    /* 0x1FC */ MinigameSelectIdle unk_1FC;
+    /* 0x214 */ MinigameSelectIdle unk_214;
+    /* 0x22C */ struct FontItemGroup fontGroups[9]; // func_800476A0
+    /* 0x2BC */ s32 errors;    // func_8004DCFC results, read by fragment63_303990.c
+    /* 0x2C0 */ s32 frame;
+    /* 0x2C4 */ u8 *session;   // read at N64 offsets (0x2182 ...)
+    /* 0x2C8 */ F2684State pool;
+    /* 0x2DC */ MinigameModelSlot slots[4];
+    /* 0x90C */ void *modelData; // process_geo_layout, passed to func_8003F114
+    /* 0x910 */ s32 unk_910;     // func_87F08DF8
+    /* 0x914 */ MinigameSelectStick sticks[4];
+    /* 0x934 */ void *geoRoot;
+    /* 0x938 */ s8 cursor;
+    /* 0x93A */ u16 unk_93A;     // func_80054668
+} MinigameSelectView;
+extern MinigameSelectView *D_87E1EBB8;
+
+/* PORT: idle-animation sequence tables, typed so their frame pointers lift (were s32[] in variables.h) */
+extern MinigameSelectSequence D_87E1A870[6];
+extern MinigameSelectSequence D_87E1A988[3];
+extern MinigameSelectSequence D_87E1AA10[6];
+extern struct unk_func_800505AC D_87E1A5E4; // an image animation key list (4F800.h), lifted with its pointer
+
 
 typedef struct unk_func_87E00D54_Record {
     /* 0x000 */ u8 unk_000[0x6B8];
@@ -429,8 +499,8 @@ void func_87E0F170(void);
 void func_87E0F33C(void);
 void func_87E0F664(s32 arg0, s32 arg1);
 void func_87E0FBB4(s32 arg0, u8 *arg1, u32 arg2, u32 arg3);
-void func_87E0FC90(s32 arg0, u8 *arg1, void *arg2, u32 arg3, u32 arg4);
-void func_87E0FDB4(s32 arg0, u32 *arg1, u8 *arg2, s32 arg3, u32 arg4);
+void func_87E0FC90(s32 arg0, u8 *arg1, MinigameSelectSequence *arg2, u32 arg3, u32 arg4);
+void func_87E0FDB4(s32 arg0, u32 *arg1, MinigameSelectSequence *arg2, s32 arg3, u32 arg4);
 void func_87E0FFA0(void *arg0, s32 arg1);
 void func_87E10094(s32 arg0, void *arg1);
 void func_87E10154(s32 arg0, void *arg1);
@@ -441,19 +511,19 @@ void func_87E105FC(void *arg0, u8 arg1);
 void func_87E10628(void);
 void func_87E10670(void);
 void func_87E1078C(void);
-void func_87E1097C(s32 *arg0, s32 arg1);
-void func_87E109FC(s32 *arg0, s32 arg1);
+void func_87E1097C(MinigameSelectTree *arg0, s32 arg1);
+void func_87E109FC(MinigameSelectTree *arg0, s32 arg1);
 void func_87E10B30(void);
-void func_87E10F74(void *arg0, s32 arg1);
-void func_87E10FD0(void *arg0, s32 arg1);
-void func_87E1102C(void *arg0, s32 arg1);
-void func_87E11088(void *arg0, s32 arg1);
-void func_87E110E4(void *arg0, s32 arg1);
-void func_87E11148(void *arg0, s32 arg1);
-void func_87E11248(u8 *arg0);
+void func_87E10F74(struct FontItemGroup *arg0, s32 arg1);
+void func_87E10FD0(struct FontItemGroup *arg0, s32 arg1);
+void func_87E1102C(struct FontItemGroup *arg0, s32 arg1);
+void func_87E11088(struct FontItemGroup *arg0, s32 arg1);
+void func_87E110E4(struct FontItemGroup *arg0, s32 arg1);
+void func_87E11148(struct FontItemGroup *arg0, s32 arg1);
+void func_87E11248(MinigameSelectView *arg0);
 void func_87E113C8(void);
 void func_87E1142C(void);
-void func_87E1144C(u8 *arg0, u8 *arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_312AE0.c
+void func_87E1144C(MinigameSelectView *arg0, u8 *arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_312AE0.c
 void func_87E1162C(s32 *arg0, s32 *arg1, s32 *arg2);
 void func_87E119DC(void);
 void func_87E11AB8(void);
@@ -607,18 +677,18 @@ void func_87E0D41C(u8 *arg0);
 void func_87E0DE34(void *arg0);
 s32 func_87E0E850(void *arg0);
 void func_87E0F124(s32 arg0);
-void func_87E0F188(s32 arg0);
+void func_87E0F188(u8 *arg0);
 s32 func_87E0F1C4(void);
-void func_87E0F288(void *arg0, s32 arg1);
+void func_87E0F288(MinigameModelSlot *arg0, s32 arg1);
 void func_87E0F740(u8 *arg0, s32 arg1);
 void func_87E0F74C(s32 arg0, void *arg1);
 s32 func_87E10598(s32 arg0, void *arg1);
-void func_87E1087C(s32 *arg0, s32 arg1);
+void func_87E1087C(MinigameSelectTree *arg0, s32 arg1);
 void func_87E10F50(s32 arg0);
-s32 func_87E11534(s32 count, s32 selected, u8 *entry, u8 inc, u8 dec);
+s32 func_87E11534(s32 count, s32 selected, MinigameSelectTree *entry, u8 inc, u8 dec);
 void func_87E11850(s32 arg0);
 void func_87E11924(s32 arg0);
-void func_87E11A5C(s32 arg0, u8 *arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_312AE0.c
+void func_87E11A5C(s32 arg0, MinigameSelectTree *arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_312AE0.c
 void func_87E11B30(s32 arg0);
 void func_87E11BA4(s32 arg0);
 void func_87E11C38(s32 arg0);
@@ -650,7 +720,7 @@ s32 func_87E18ECC(void *arg0);
 void func_87E1918C(s32 arg0);
 
 
-extern u8 D_87E1EBC0;
+extern S1_GraphNode D_87E1EBC0; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
 extern u8 *D_87E1EBD8;
 
 /* Accessed through D_87E1EC88 in fragment minigame_select; fields are the offsets those accesses use. */
@@ -670,6 +740,7 @@ extern u8 *D_87E1EC88; // PORT: untyped (was unk_D_87E1EC88 *): the block is all
 /* The Mini-Game Park select screen's state (D_87E1BA28, pointed to by D_87E1BA20; 0x3128 bytes on the N64).
  * PORT: a host struct, C-owned (fragment63_303990.c). The sub-screens' blocks (func_87E02794's at 0x28, ...) keep
  * their N64 byte layout until they are typed. */
+
 typedef struct unk_D_87E1BA20 {
     /* 0x0000 */ u8 *session;        // the Mini-Game Park session record (fragment63_main's arg1; read at N64 offsets)
     /* 0x0004 */ void *images[3];    // background images (func_8004D690(18)), by background mode
@@ -685,7 +756,7 @@ typedef struct unk_D_87E1BA20 {
     /* 0x0734 */ u8 unk_734[0x190];  // func_87E06D8C
     /* 0x08C4 */ u8 unk_8C4[0x199C]; // func_87E08BEC
     /* 0x2260 */ u8 unk_2260[0x268]; // func_87E17F74
-    /* 0x24C8 */ u8 unk_24C8[0x93C]; // func_87E1144C (D_87E1EBB8)
+    /* 0x24C8 */ MinigameSelectView unk_24C8; // func_87E1144C (D_87E1EBB8)
     /* 0x2E04 */ s32 unk_2E04;
     /* 0x2E08 */ u8 unk_2E08[0x2EC]; // func_87E13380
     /* 0x30F4 */ u8 unk_30F4[0x14];  // func_87F0DBE0
@@ -718,16 +789,6 @@ typedef struct unk_D_87E1EB50 {
 } unk_D_87E1EB50;
 extern unk_D_87E1EB50 *D_87E1EB50;
 
-/* Accessed through D_87E1EBB8 in fragment minigame_select; fields are the offsets those accesses use. */
-typedef struct unk_D_87E1EBB8 {
-    /* 0x00 */ char unk_00[0x2C4];
-    /* 0x2C4 */ void *unk_2C4;
-    /* 0x2C8 */ char unk_2C8[0x644];
-    /* 0x90C */ s32 unk_90C;
-    /* 0x910 */ char unk_910[0x28];
-    /* 0x938 */ s8 unk_938;
-} unk_D_87E1EBB8;
-extern u8 *D_87E1EBB8; // PORT: untyped (was unk_D_87E1EBB8 *): the block is allocated and read at N64 offsets
 
 /* Accessed through D_87E1EB90 in fragment minigame_select; fields are the offsets those accesses use. */
 typedef struct unk_D_87E1EB90 {

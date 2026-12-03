@@ -1,4 +1,6 @@
 #include "global.h"
+#include "geo.h"
+extern S1_GraphNode D_87F15B70[1]; // PORT: a graph container node (fragment64_shared.h), host-sized
 #include "geo.h" // PORT: the render globals
 #include "fragment55.h"
 #include "3EA20.h"
@@ -2395,7 +2397,7 @@ void func_86706B88(void) {
     from_variant = &D_86728408[target_variant];
     D_87F119DC->out48 = *(f32 *)((u8 *)from_variant + 0x78) + ((-180.0f + (120 * (f32)tier)) * D_8670B3C4);
     D_87F119DC->out4C = 120.0f;
-    *(s16 *)((u8 *)D_87F119DC + 0x42) = (s16)(D_8670C06C << 8);
+    *(s16 *)((u8 *)D_87F119DC + 0x42) = (s16)(D_8670C06C << 8); // TODO(port): togepi reads its slot through State86706A30 (N64 layout)
     variant_z = D_86710C20[tier].z;
     to_variant = &D_86728408[tier];
     D_87F119DC->out50 = (variant_z + (D_86710C20[target_variant].z - variant_z)) - ((((f32)(*(s32 *)((u8 *)to_variant + 0x24) << 5) + *(f32 *)((u8 *)to_variant + 0x28)) - (*(f32 *)((u8 *)from_variant + 0x28) + (f32)(*(s32 *)((u8 *)from_variant + 0x24) << 5))) / *camera_depth);
@@ -2481,7 +2483,6 @@ extern Model86726A48 D_86727420;
 extern Model86726A48 D_86727588;
 extern Model86726A48 D_867272B8;
 extern Model86726A48 D_867268E0;
-extern u8 D_87F15B70[];
 extern s32 D_8670C070[];
 extern s32 D_8670C084[];
 

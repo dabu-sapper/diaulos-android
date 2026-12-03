@@ -137,7 +137,7 @@ void func_87E02B60(void) {
     u8 *ctx;
     u8 *st;
 
-    obj = *(u8 **)((u8 *)D_87F119DC + 0x20);
+    obj = ((MinigameModelSlot *)D_87F119DC)->data;
     ctx = D_87E1EB78; st = *(u8 **)((u8 *)D_87E1EB78 + 0x204);
     if ((1 << *(s32 *)obj) & *(u8 *)(*(u8 **)((u8 *)D_87E1EB78 + 0x204) + 0x2182)) {
         sel[0] = *(s32 *)obj + 6;
@@ -175,12 +175,12 @@ void func_87E02B60(void) {
             *(f32 *)(obj + 0x10) = 0.0f;
         }
     }
-    frac = (*(s32 *)((u8 *)D_87F119DC + 0x1C) % 60) / 60.0f;
-    *(s16 *)((u8 *)D_87F119DC + 0x46) = *(f32 *)(obj + 0xC) * D_80087E50[(u16)(u32)(65535.0f * frac) >> 4];
-    frac = (*(s32 *)((u8 *)D_87F119DC + 0x1C) % 15) / 15.0f;
+    frac = (((MinigameModelSlot *)D_87F119DC)->frames % 60) / 60.0f;
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_01E.z = *(f32 *)(obj + 0xC) * D_80087E50[(u16)(u32)(65535.0f * frac) >> 4];
+    frac = (((MinigameModelSlot *)D_87F119DC)->frames % 15) / 15.0f;
     angle = (u16)(u32)(65535.0f * frac) >> 4;
-    *(f32 *)((u8 *)D_87F119DC + 0x54) = *(f32 *)(obj + 0x10) * D_80087E50[angle] * 0.05f + 0.62f;
-    *(f32 *)((u8 *)D_87F119DC + 0x58) = *(f32 *)(obj + 0x10) * D_80088E50[angle] * 0.025f + 0.62f;
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_030.x = *(f32 *)(obj + 0x10) * D_80087E50[angle] * 0.05f + 0.62f;
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_030.y = *(f32 *)(obj + 0x10) * D_80088E50[angle] * 0.025f + 0.62f;
     *(u8 **)(obj + 8) = func_8004CA60((u8 *)func_8004C990(0x1B2, sel[0]));
 }
 
@@ -377,32 +377,32 @@ void func_87E035E4(void) {
     Vec3f saved;
     u8 alpha;
 
-    obj = *(u8 **)((u8 *)D_87F119DC + 0x20);
-    func_87F0B4AC(obj + 0x10, (u8 *)D_87F119DC + 0x48,
-                  (u8 *)D_87F119DC + 0x54, (u8 *)D_87F119DC + 0x42);
+    obj = ((MinigameModelSlot *)D_87F119DC)->data;
+    func_87F0B4AC(obj + 0x10, ((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024.x),
+                  ((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_030.x), ((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_01E.x));
     if (*(s32 *)((u8 *)D_87E1EB78 + 4) == *(s32 *)(obj + 4)) {
-        if (*(u8 *)((u8 *)D_87F119DC + 0x60) < 230) {
-            *(u8 *)((u8 *)D_87F119DC + 0x60) += 25;
+        if (((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r < 230) {
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r += 25;
         } else {
-            *(u8 *)((u8 *)D_87F119DC + 0x60) = 255;
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r = 255;
         }
         (*(s32 *)obj)++;
-        saved = *(Vec3f *)((u8 *)D_87F119DC + 0x48);
-        *(f32 *)((u8 *)D_87F119DC + 0x50) += 30.0f;
+        saved = *(Vec3f *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z += 30.0f;
         func_87E13558((u8 *)D_87F119DC, -90.0f, -2.0f, 0.0f, 6);
-        *(Vec3f *)((u8 *)D_87F119DC + 0x48) = saved;
+        *(Vec3f *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024 = saved;
         func_87F0B0FC(obj + 0x10, 0.0f, 30.0f, 10.0f, 6);
     } else {
-        *(u8 *)((u8 *)D_87F119DC + 0x60) -= 25;
-        if (*(u8 *)((u8 *)D_87F119DC + 0x60) < 200) {
-            *(u8 *)((u8 *)D_87F119DC + 0x60) = 200;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r -= 25;
+        if (((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r < 200) {
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r = 200;
         }
         *(s32 *)obj = 0;
         func_87F0B154(obj + 0x10);
     }
-    alpha = *(u8 *)((u8 *)D_87F119DC + 0x60);
-    *(u8 *)((u8 *)D_87F119DC + 0x62) = alpha;
-    *(u8 *)((u8 *)D_87F119DC + 0x61) = alpha;
+    alpha = ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.r;
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.b = alpha;
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_03C.g = alpha;
 }
 
 extern void GeoRender_ApplyMaterialState(void);

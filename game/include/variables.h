@@ -2826,8 +2826,8 @@ extern u8 D_8610A9D8[];
 extern f32 D_8610AC74;
 extern f32 D_8610AC78;
 extern f32 D_8610AC7C;
-extern u8 D_8610ACF0[];
-extern u8 D_8610AD08[];
+extern struct S1_GraphNode D_8610ACF0; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern struct S1_GraphNode D_8610AD08; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
 extern s32 D_8610AD20;
 extern u8 D_8610AD28[];
 extern u8 D_86200000[];
@@ -3812,13 +3812,12 @@ extern s32 D_87E1A4DC[];
 extern s32 D_87E1A4E4[];
 extern s32 D_87E1A5AC[];
 extern s32 D_87E1A5BC[];
-extern u8 D_87E1A5C0;
-extern u8 D_87E1A5C4;
-extern u8 D_87E1A5C8;
-extern u8 D_87E1A5CC;
-extern u8 D_87E1A5D0;
-extern u8 D_87E1A5D4;
-extern u8 D_87E1A5E4;
+extern u32 D_87E1A5C0; // PORT: an RGBA word (func_87F0A66C)
+extern u32 D_87E1A5C4; // PORT: an RGBA word (func_87F0A66C)
+extern u32 D_87E1A5C8; // PORT: an RGBA word (func_87F0A66C)
+extern u32 D_87E1A5CC; // PORT: an RGBA word (func_87F0A66C)
+extern u32 D_87E1A5D0; // PORT: an RGBA word (func_87F0A66C)
+extern u32 D_87E1A5D4; // PORT: an RGBA word (func_87F0A66C)
 extern s32 D_87E1A5EC[];
 extern s32 D_87E1A620[];
 extern s32 D_87E1A684[];
@@ -3829,13 +3828,10 @@ extern u32 D_87E1A784[];
 extern u32 D_87E1A798[];
 extern s32 D_87E1A800[];
 extern s32 D_87E1A81C[];
-extern s32 D_87E1A870[];
 extern s32 D_87E1A8A0[];
 extern s32 D_87E1A8BC[];
-extern s32 D_87E1A988[];
 extern s32 D_87E1A9A0[];
 extern s32 D_87E1A9BC[];
-extern s32 D_87E1AA10[];
 extern u8 D_87E1AA40[];
 extern s32 D_87E1AA4C;
 extern u8 D_87E1AA80;
@@ -3873,17 +3869,17 @@ extern char D_87E1B9AC[];
 extern char D_87E1B9B4[];
 extern char D_87E1B9B8[];
 extern char D_87E1B9BC[];
-extern u8 D_87E1B9C0;
-extern u8 D_87E1B9D8;
-extern u8 D_87E1B9F0;
-extern u8 D_87E1BA08;
+extern struct S1_GraphNode D_87E1B9C0; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern struct S1_GraphNode D_87E1B9D8; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern struct S1_GraphNode D_87E1B9F0; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern struct S1_GraphNode D_87E1BA08; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
 extern u8 D_87E1BA28[];
 extern u8 D_87E1EB60[];
-extern u8 D_87E1EBA0;
+extern struct S1_GraphNode D_87E1EBA0; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
 extern u8 D_87E1EBE0[];
 extern u8 D_87E1EBF8[];
 extern u8 D_87E1EC10;
-extern u8 D_87E1EC70;
+extern struct S1_GraphNode D_87E1EC70; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
 extern u32* D_87E1EC90;
 extern u8 D_87F0F530[];
 extern u8 D_87F0F5B8[];
