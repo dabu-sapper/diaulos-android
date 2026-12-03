@@ -512,7 +512,7 @@ void Fragment11_DrawTexturedPanelBorder(s32 arg0, s32 arg1, s32 arg2, s32 arg3, 
         gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
         func_8004D1FC((void *)D_8160BD58);
         gDPSetColor((*(Gfx **)&D_800D0510)++, G_SETPRIMCOLOR, (_SHIFTL(((u8 *)arg5)[1], 16, 8) | _SHIFTL(((u8 *)arg5)[2], 8, 8) | _SHIFTL(((u8 *)arg5)[0], 24, 8)));
-        gDPSetColor((*(Gfx **)&D_800D0510)++, G_SETENVCOLOR, (_SHIFTL(arg4[1], 16, 8) | _SHIFTL(arg4[2], 8, 8) | _SHIFTL(arg4[0], 24, 8) | _SHIFTL(0xFF, 0, 8)));
+        gDPSetColor((*(Gfx **)&D_800D0510)++, G_SETENVCOLOR, (_SHIFTL(((u8 *)arg4)[1], 16, 8) | _SHIFTL(((u8 *)arg4)[2], 8, 8) | _SHIFTL(((u8 *)arg4)[0], 24, 8) | _SHIFTL(0xFF, 0, 8))); // arg4 is an RGB byte triple
         gDPSetCombine((*(Gfx **)&D_800D0510)++, 0x50D2A1, 0x33A5B6DB);
         gDPSetRenderMode((*(Gfx **)&D_800D0510)++, 0, 0x0F0A7008);
         func_81602240(arg0, arg1, 8.0f, 8.0f, 0, 0, 1.0f, 1.0f);
@@ -574,13 +574,8 @@ void Fragment11_DrawBorderedPanelFill(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s3
 extern void Fragment11_DrawThickPanelFrame();
 extern void func_81608044(s32, s32, s32, s32, f32, s32 *);
 void func_816048E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
-#ifdef CC_CHECK
-    /* Retail calls this with the caller's registers untouched; the K&R definition above reads as a
-       prototype to clang, so the host check needs the argument-less call spelled through a cast. */
-    ((void (*)(void))Fragment11_DrawThickPanelFrame)();
-#else
-    Fragment11_DrawThickPanelFrame(PORT_MISSING_ARG, PORT_MISSING_ARG, PORT_MISSING_ARG, PORT_MISSING_ARG);
-#endif
+    // Retail calls this with no arguments spelled out: a0-a3 still hold this function's own x, y, width and height.
+    Fragment11_DrawThickPanelFrame(arg0, arg1, arg2, arg3); // PORT: those registers passed explicitly
     func_81608044(arg0 + 8, arg1 + 8, arg2 - 0x13, arg3 - 0x13, 0.0f, &D_8160BE50);
 }
 
@@ -1134,22 +1129,22 @@ f32 func_8160762C(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
 
 void *func_81607680(u16 arg0, u16 arg1, u16 arg2) {
     if (arg0 <= 0) {
-        return (arg1 & 1) ? &D_8160BE6C : &D_8160BE64;
+        return (arg1 & 1) ? D_8160BE6C : D_8160BE64;
     }
     if (arg0 >= arg2) {
-        return (arg1 & 0x400) ? &D_8160BE68 : &D_8160BE64;
+        return (arg1 & 0x400) ? D_8160BE68 : D_8160BE64;
     }
-    return (arg1 & (1 << arg0)) ? &D_8160BE60 : &D_8160BE64;
+    return (arg1 & (1 << arg0)) ? D_8160BE60 : D_8160BE64;
 }
 
 void *func_8160771C(u16 arg0, u16 arg1, u16 arg2) {
     if (arg0 <= 0) {
-        return (arg1 & 1) ? &D_8160BE7C : &D_8160BE74;
+        return (arg1 & 1) ? D_8160BE7C : D_8160BE74;
     }
     if (arg0 >= arg2) {
-        return (arg1 & 0x400) ? &D_8160BE78 : &D_8160BE74;
+        return (arg1 & 0x400) ? D_8160BE78 : D_8160BE74;
     }
-    return (arg1 & (1 << arg0)) ? &D_8160BE70 : &D_8160BE74;
+    return (arg1 & (1 << arg0)) ? D_8160BE70 : D_8160BE74;
 }
 
 void func_816077B8(u16 arg0, u16 arg1, u16 arg2) {
@@ -1552,7 +1547,9 @@ void func_81609344(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){s32 width=arg4?
 
 void func_8160945C(s16 *arg0, s16 *arg1, s16 *arg2, f32 arg3) { arg0[0] = arg1[0] + (arg2[0] - arg1[0]) * arg3; arg0[1] = arg1[1] + (arg2[1] - arg1[1]) * arg3; arg0[2] = arg1[2] + (arg2[2] - arg1[2]) * arg3; arg0[3] = arg1[3] + (arg2[3] - arg1[3]) * arg3; }
 
-const u8 D_8160C128[0x58] = { 0x00, 0x3A, 0x00, 0xA5, 0x02, 0x0F, 0x01, 0x1B, 0x00, 0x35, 0x00, 0x46, 0x02, 0x19, 0x01, 0x80, 0x00, 0x55, 0x00, 0x67, 0x01, 0xD8, 0x01, 0x3E, 0x00, 0x2F, 0x01, 0x27, 0x02, 0x24, 0x00, 0x9F, 0x00, 0x2F, 0x01, 0xF4, 0x02, 0x24, 0x00, 0x9F, 0xFD, 0xF1, 0x00, 0xA5, 0x02, 0x0F, 0x01, 0x1B, 0x00, 0x35, 0x00, 0x46, 0x02, 0x19, 0x00, 0xBF, 0x02, 0x80, 0x00, 0xA5, 0x02, 0x0F, 0x01, 0x1B, 0x02, 0x80, 0x01, 0x27, 0x02, 0x24, 0x00, 0x9F, 0xFD, 0xDC, 0x01, 0x27, 0x02, 0x24, 0x00, 0x9F, 0x00, 0x35, 0x01, 0xE0, 0x02, 0x19, 0x00, 0x14 };
+// Panel rectangles (x, y, width, height) that func_81609530 hands out by index.
+// PORT: s16 values (retail's big-endian .rodata bytes, read as s16 by func_8160945C).
+const s16 D_8160C128[11][4] = { { 58, 165, 527, 283 }, { 53, 70, 537, 384 }, { 85, 103, 472, 318 }, { 47, 295, 548, 159 }, { 47, 500, 548, 159 }, { -527, 165, 527, 283 }, { 53, 70, 537, 191 }, { 640, 165, 527, 283 }, { 640, 295, 548, 159 }, { -548, 295, 548, 159 }, { 53, 480, 537, 20 } };
 // .rodata color read by func_8160955C (still assembly).
 const u8 D_8160C180[8] = { 0x96, 0x96, 0x96, 0xFF, 0xFF, 0x00, 0x00, 0x00 };
 
@@ -1560,7 +1557,7 @@ void *func_81609530(s32 arg0) {
     if ((arg0 < 0) || (arg0 >= 0xB)) {
         return NULL;
     }
-    return (arg0 * 8) + D_8160C128;
+    return (void *)D_8160C128[arg0];
 }
 
 /* mkdraft:func_8160955C begin */
