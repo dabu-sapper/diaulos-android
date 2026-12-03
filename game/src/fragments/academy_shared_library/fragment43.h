@@ -2,6 +2,7 @@
 #define _FRAGMENT43_H_
 
 #include "global.h"
+#include "4EE50.h" // PORT: UiNode / UiImageNode
 
 typedef struct unk_func_8AC049A8_State {
     u8 unk_00[0x24];
@@ -209,7 +210,7 @@ typedef struct {
 } F43_49A8Src;
 
 typedef struct {
-    u8 unk_00[0x38];
+    /* 0x00 */ UiImageNode node; // copy of the bound image node (func_8AC05E40)
     u8 *tex;
     Gfx *dl;
     f32 scaleX;
@@ -427,8 +428,9 @@ s32 func_8AC044DC(s32 arg0, void *arg1);
 s32 func_8AC0456C(s32 arg0, void *arg1);
 s32 func_8AC04604(s32 arg0, void *arg1);
 void func_8AC04744(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_8AC05ED4(s32 arg0, s32 arg1, s32 arg2);
-void func_8AC05F00(void *arg0);
+void func_8AC05E40(void *page, s32 id, F43_49A8State *state);
+void func_8AC05ED4(void *page, s32 id, F43_49A8State *state);
+void func_8AC05F00(F43_49A8State *state);
 void func_8AC05F38(Fragment43Motion602C *arg0);
 void func_8AC0602C(Fragment43Motion602C *arg0, u16 arg1, s32 arg2);
 void func_8AC060E4(Fragment43Motion602C *arg0, u16 arg1, s32 arg2);

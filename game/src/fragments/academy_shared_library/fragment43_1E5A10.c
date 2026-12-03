@@ -966,8 +966,7 @@ s32 func_8AC02564(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
+extern UiNode *func_8AC06D8C(void *page, s32 id); // PORT: returns the node (was s32)
 void func_8AC02770(s32 arg0, s32 arg1, void *arg2, s16 arg3) {
     s32 v0;
 
@@ -978,8 +977,7 @@ void func_8AC02770(s32 arg0, s32 arg1, void *arg2, s16 arg3) {
     func_8004E308(v0, (s32 *) &func_8AC02564, (s32 *) arg2);
 }
 
-extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
+extern UiNode *func_8AC06D8C(void *page, s32 id); // PORT: returns the node (was s32)
 void func_8AC027D0(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
     s32 v0;
 
@@ -1106,8 +1104,7 @@ s32 Fragment43_SecondaryTextureCallback(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
+extern UiNode *func_8AC06D8C(void *page, s32 id); // PORT: returns the node (was s32)
 extern s32 Fragment43_SecondaryTextureCallback(s32, void *);
 extern s32 Fragment43_DualTextureCallback(s32, void *);
 extern s32 Fragment43_ClippedTextureCallback(s32, void *);
@@ -1630,8 +1627,7 @@ extern f32 D_80087E50[];
 // PORT: func_8004C54C is declared in port_types.h
 s32 func_8AC04604(s32 arg0, void *arg1) { s32 red; s16 index; s16 *entry; char *buffer; f32 value; f32 inverse; index=*(s16 *)((u8 *)arg1+0x22); switch(arg0) { case 0: D_8AC08508[index]=0; break; case 1: entry=&D_8AC08508[index]; value=D_80087E50[(u16)*entry>>4]*0.5f+0.5f; inverse=1.0f-value; buffer=D_8AC08208+(index<<7); red=(s32)(240.0f*value+255.0f*inverse); sprintf(buffer,D_8AC07FBC,red,(s32)(155.0f*value+150.0f*inverse),(s32)(100.0f*value+255.0f*inverse),red,(s32)(155.0f*value+150.0f*inverse),(s32)(100.0f*value+255.0f*inverse)); func_8004C54C(0x47,(s32)buffer); *entry+=0x790; } return 0; }
 
-extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
-s32 func_8AC06D8C(s32, s32);
+UiNode *func_8AC06D8C(void *page, s32 id); // PORT: returns the node (was s32)
 extern s32 Fragment43_GrowthRectCallback(s32, void *);
 
 void func_8AC04744(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -1715,7 +1711,7 @@ s32 Fragment43_GrowthRectCallback(s32 arg0, void *arg1) {
 }
 
 extern void func_800504BC(s16 *);
-s32 func_8AC049A8(s32 arg0, void *arg1) {
+s32 func_8AC049A8(s32 arg0, UiNode *arg1) { // PORT: arg1 is the node; typed accesses (were N64 offsets)
     F43_49A8State *st;
     f32 h4;
     f32 x4;
@@ -1738,12 +1734,12 @@ s32 func_8AC049A8(s32 arg0, void *arg1) {
     s32 pz[4]; // FAKE
     f32 yoff;
 
-    st = *(F43_49A8State **)((u8 *)arg1 + 0x20);
-    D_8AC07DDC = *(s32 *)((u8 *)arg1 + 4);
+    st = arg1->userData;
+    D_8AC07DDC = arg1->id;
     func_800504BC(pos);
     switch (arg0) {
     case 0:
-        res = (u8 *)func_8004C990(*(u16 *)((u8 *)st + 0x24), *(u16 *)((u8 *)st + 0x26));
+        res = (u8 *)func_8004C990(st->node.archive, st->node.entry);
         st->tex = func_8004CA60(res);
         st->width = func_8004CA10((u16 *)res);
         st->height = func_8004CA24((u16 *)res);
@@ -1756,25 +1752,25 @@ s32 func_8AC049A8(s32 arg0, void *arg1) {
         st->rem = st->height % st->sliceH;
         st->format = func_8004CA38(res);
         st->size = size;
-        st->flipX = (*(u8 *)((u8 *)arg1 + 1) & 1) != 0;
-        st->flipY = (*(u8 *)((u8 *)arg1 + 1) & 2) != 0;
+        st->flipX = (arg1->flags & 1) != 0;
+        st->flipY = (arg1->flags & 2) != 0;
         *(s32 *)&st->colR = -1;
-        st->x = (f32)(*(s16 *)((u8 *)arg1 + 8) + pos[0]) + (f32)st->width * 0.5f;
-        st->y = (f32)(*(s16 *)((u8 *)arg1 + 0xA) + pos[1]) + (f32)st->height * 0.5f;
+        st->x = (f32)(arg1->x + pos[0]) + (f32)st->width * 0.5f;
+        st->y = (f32)(arg1->y + pos[1]) + (f32)st->height * 0.5f;
         st->x2 = st->x;
         st->y2 = st->y;
         st->dl = NULL;
         st->scaleX = 1.0f;
         st->scaleY = 1.0f;
-        *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD;
+        arg1->status &= 0xFFFD;
         st->reinit = 0;
         break;
     case 1:
-        res = (u8 *)func_8004C990(*(u16 *)((u8 *)st + 0x24), *(u16 *)((u8 *)st + 0x26));
+        res = (u8 *)func_8004C990(st->node.archive, st->node.entry);
         st->tex = func_8004CA60(res);
         if (st->reinit != 0) {
-            st->x = (f32)(*(s16 *)((u8 *)arg1 + 8) + pos[0]) + (f32)st->width * 0.5f;
-            st->y = (f32)(*(s16 *)((u8 *)arg1 + 0xA) + pos[1]) + (f32)st->height * 0.5f;
+            st->x = (f32)(arg1->x + pos[0]) + (f32)st->width * 0.5f;
+            st->y = (f32)(arg1->y + pos[1]) + (f32)st->height * 0.5f;
         }
         sx = st->scaleX;
         sy = st->scaleY;
@@ -1839,24 +1835,30 @@ s32 func_8AC049A8(s32 arg0, void *arg1) {
 }
 
 
-extern s32 func_8AC049A8(s32, void *);
-extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
-extern s32 func_8AC06D8C(s32, s32);
-void func_8AC05E40(s32 arg0, s32 arg1, s32 arg2) { typedef struct { s32 w[14]; } CopyBlock; CopyBlock *src; CopyBlock *dst; s32 *result; _bzero((void *)arg2, 0x78); result = func_8AC06D8C(arg0, arg1); src = (void *)result; dst = (void *)arg2; *dst = *src; *(s16 *)((u8 *)arg2 + 0x70) = 0; func_8004E308(result, (s32 *)&func_8AC049A8, (s32 *)arg2); }
+extern s32 func_8AC049A8(s32 event, UiNode *node);
 
-extern void func_8AC05E40(s32, s32, s32);
-void func_8AC05ED4(s32 arg0, s32 arg1, s32 arg2) {
-    func_8AC05E40(arg0, arg1, arg2);
-    *(s16 *)((u8 *)arg2 + 0x70) = 1;
+// Binds a sliced-image sprite to the image node `id` of `page`: state starts as a copy of the node
+// (archive/entry are read back by func_8AC049A8), and the node's callback draws it from state.
+void func_8AC05E40(void *page, s32 id, F43_49A8State *state) { // PORT: typed (were s32)
+    UiNode *node;
+
+    _bzero(state, sizeof(*state));
+    node = func_8AC06D8C(page, id);
+    state->node = *(UiImageNode *)node;
+    state->useDl = 0;
+    func_8004E308(node, func_8AC049A8, state);
+}
+
+// Same, but the callback records its drawing into state->dl for func_8AC05F00 to replay.
+void func_8AC05ED4(void *page, s32 id, F43_49A8State *state) { // PORT: typed (were s32)
+    func_8AC05E40(page, id, state);
+    state->useDl = 1;
 }
 
 extern Gfx *D_800D0510;
-void func_8AC05F00(void *arg0) {
-    Gfx *temp_v1;
-    if (*(s16 *)((u8 *)arg0 + 0x70) != 0) {
-        temp_v1 = D_800D0510++;
-        temp_v1->words.w0 = 0xDE000000;
-        temp_v1->words.w1 = *(s32 *)((u8 *)arg0 + 0x3C);
+void func_8AC05F00(F43_49A8State *state) { // PORT: typed (DL pointer was read as s32 at N64 offset 0x3C)
+    if (state->useDl != 0) {
+        gSPDisplayList(D_800D0510++, state->dl);
     }
 }
 
@@ -2297,14 +2299,14 @@ void func_8AC06D70(void *arg0, s32 arg1, s32 arg2, u16 arg3) {
 // The fragment loader zeroes this runtime area after consuming relocation data.
 //@src/2CA0.c
 static F43LookupFailure sLookupFailure = { 0 };
-s32 func_8AC06D8C(s32 arg0, s32 arg1) {
-    s32 result;
+UiNode *func_8AC06D8C(void *page, s32 id) { // PORT: page and result are node pointers (were s32)
+    UiNode *result;
     F43LookupFailure *state = &sLookupFailure;
 
-    result = func_8005049C(arg0, arg1);
-    if (result == 0) {
+    result = func_8005049C(page, id);
+    if (result == NULL) {
         state->unk_04 = 0;
-        state->id = arg1;
+        state->id = id;
     }
     return result;
 }
