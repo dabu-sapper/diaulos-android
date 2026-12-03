@@ -17,18 +17,18 @@ void func_8AF1EAC8(void);
 s32 func_8AF1C3A0(s32 mode, UiNode *record) {
     s16 x;
     s16 y;
-    void *preserved;
+    UiNode *preserved;
     s16 values[2];
 
     preserved = record;
     switch (mode) {
     case 0:
-        *(u16 *)((u8 *)preserved + 2) &= 0xFFFD;
+        preserved->status &= 0xFFFD;
         break;
     case 1:
         func_800504BC(values);
-        x = *(s16 *)((u8 *)preserved + 8) + values[0];
-        y = *(s16 *)((u8 *)preserved + 0xA) + values[1];
+        x = preserved->x + values[0];
+        y = preserved->y + values[1];
         func_8AC015B0(x, y, (D_8AF274A0), D_8AF27920, D_8AF37798);
         break;
     }
@@ -42,18 +42,18 @@ s32 func_8AF1C3A0(s32 mode, UiNode *record) {
 s32 func_8AF1C43C(s32 mode, UiNode *record) {
     s16 x;
     s16 y;
-    void *preserved;
+    UiNode *preserved;
     s16 values[2];
 
     preserved = record;
     switch (mode) {
     case 0:
-        *(u16 *)((u8 *)preserved + 2) &= 0xFFFD;
+        preserved->status &= 0xFFFD;
         break;
     case 1:
         func_800504BC(values);
-        x = *(s16 *)((u8 *)preserved + 8) + values[0];
-        y = *(s16 *)((u8 *)preserved + 0xA) + values[1];
+        x = preserved->x + values[0];
+        y = preserved->y + values[1];
         func_8AC015B0(x, y, (D_8AF275E0), D_8AF27928, D_8AF3779C);
         break;
     }
@@ -67,18 +67,18 @@ s32 func_8AF1C43C(s32 mode, UiNode *record) {
 s32 func_8AF1C4D8(s32 mode, UiNode *record) {
     s16 x;
     s16 y;
-    void *preserved;
+    UiNode *preserved;
     s16 values[2];
 
     preserved = record;
     switch (mode) {
     case 0:
-        *(u16 *)((u8 *)preserved + 2) &= 0xFFFD;
+        preserved->status &= 0xFFFD;
         break;
     case 1:
         func_800504BC(values);
-        x = *(s16 *)((u8 *)preserved + 8) + values[0];
-        y = *(s16 *)((u8 *)preserved + 0xA) + values[1];
+        x = preserved->x + values[0];
+        y = preserved->y + values[1];
         func_8AC015B0(x, y, (D_8AF277E0), D_8AF27924, D_8AF3779A);
         break;
     }
@@ -246,14 +246,14 @@ void func_8AF1C830(void) {
         f32 small = D_8AF29E58;
         f32 big = D_8AF29E5C;
 
-        D_8AF37718->unk_40 = big;
-        D_8AF37718->unk_44 = big;
-        D_8AF3771C->unk_40 = small;
-        D_8AF3771C->unk_44 = small;
-        D_8AF37720->unk_40 = small;
-        D_8AF37720->unk_44 = small;
-        D_8AF37718->unk_48 = 120.0f;
-        D_8AF37718->unk_4C = 180.0f;
+        D_8AF37718->scaleX = big;
+        D_8AF37718->scaleY = big;
+        D_8AF3771C->scaleX = small;
+        D_8AF3771C->scaleY = small;
+        D_8AF37720->scaleX = small;
+        D_8AF37720->scaleY = small;
+        D_8AF37718->x = 120.0f;
+        D_8AF37718->y = 180.0f;
     }
 }
 /* mkdraft:func_8AF1C830 end */
@@ -360,8 +360,8 @@ case 1: D_8AF37714 = D_8AF37710; break;
 default: D_8AF37714 = D_8AF37708; break;
 }
 scale = 1.1f;
-D_8AF37714->unk_40 = scale;
-D_8AF37714->unk_44 = scale;
+D_8AF37714->scaleX = scale;
+D_8AF37714->scaleY = scale;
 break;
 case 1: case 4: case 7:
 D_8AF37718 = D_8AF37708;
@@ -382,31 +382,31 @@ default: scale = 1.1f; break;
 }
 switch (D_8AF3779E) {
 case 4: case 5: case 6:
-func_8AF1CDAC((f32 *)((u8 *)D_8AF37718 + 0x40), 0.6f, 0.1f);
-func_8AF1CDAC((f32 *)((u8 *)D_8AF3771C + 0x40), 0.01f, 0.4f);
-func_8AF1CDAC((f32 *)((u8 *)D_8AF37720 + 0x40), 0.01f, 0.4f);
-func_8AF1CDAC((f32 *)((u8 *)D_8AF37718 + 0x44), 0.6f, 0.1f);
-func_8AF1CDAC((f32 *)((u8 *)D_8AF3771C + 0x44), 0.01f, 0.4f);
-func_8AF1CDAC((f32 *)((u8 *)D_8AF37720 + 0x44), 0.01f, 0.4f);
-*(f32 *)((u8 *)D_8AF37718 + 0x48) += (120.0f - (*(f32 *)((u8 *)D_8AF37718 + 0x48))) * 0.25f;
-*(f32 *)((u8 *)D_8AF37718 + 0x4C) += (180.0f - (*(f32 *)((u8 *)D_8AF37718 + 0x4C))) * 0.25f;
-if (-0.2f < (120.0f - (*(f32 *)((u8 *)D_8AF37718 + 0x48)))) *(f32 *)((u8 *)D_8AF37718 + 0x48) = 120.0f;
-if (-0.2f < (180.0f - (*(f32 *)((u8 *)D_8AF37718 + 0x4C)))) *(f32 *)((u8 *)D_8AF37718 + 0x4C) = 180.0f;
-if ((s16)(*(f32 *)((u8 *)D_8AF37718 + 0x48)) == 120 && (s16)(*(f32 *)((u8 *)D_8AF37718 + 0x4C)) == 180) {
+func_8AF1CDAC(&D_8AF37718->scaleX, 0.6f, 0.1f);
+func_8AF1CDAC(&D_8AF3771C->scaleX, 0.01f, 0.4f);
+func_8AF1CDAC(&D_8AF37720->scaleX, 0.01f, 0.4f);
+func_8AF1CDAC(&D_8AF37718->scaleY, 0.6f, 0.1f);
+func_8AF1CDAC(&D_8AF3771C->scaleY, 0.01f, 0.4f);
+func_8AF1CDAC(&D_8AF37720->scaleY, 0.01f, 0.4f);
+D_8AF37718->x += (120.0f - (D_8AF37718->x)) * 0.25f;
+D_8AF37718->y += (180.0f - (D_8AF37718->y)) * 0.25f;
+if (-0.2f < (120.0f - (D_8AF37718->x))) D_8AF37718->x = 120.0f;
+if (-0.2f < (180.0f - (D_8AF37718->y))) D_8AF37718->y = 180.0f;
+if ((s16)(D_8AF37718->x) == 120 && (s16)(D_8AF37718->y) == 180) {
 switch (D_8AF3779E) { case 4: D_8AF3779E = 1; break; case 6: D_8AF3779E = 3; break; case 5: D_8AF3779E = 2; break; }
 } break;
 case 7: case 8: case 9:
-func_8AF1CDEC((f32 *)((u8 *)D_8AF37718 + 0x40), scale, 0.1f);
-func_8AF1CDEC((f32 *)((u8 *)D_8AF3771C + 0x40), 1.0f, 0.4f);
-func_8AF1CDEC((f32 *)((u8 *)D_8AF37720 + 0x40), 1.0f, 0.4f);
-func_8AF1CDEC((f32 *)((u8 *)D_8AF37718 + 0x44), 1.1f, 0.1f);
-func_8AF1CDEC((f32 *)((u8 *)D_8AF3771C + 0x44), 1.0f, 0.4f);
-func_8AF1CDEC((f32 *)((u8 *)D_8AF37720 + 0x44), 1.0f, 0.4f);
-*(f32 *)((u8 *)D_8AF37718 + 0x48) += ((f32)D_8AF37794 - (*(f32 *)((u8 *)D_8AF37718 + 0x48))) * 0.25f;
-*(f32 *)((u8 *)D_8AF37718 + 0x4C) += ((f32)D_8AF37796 - (*(f32 *)((u8 *)D_8AF37718 + 0x4C))) * 0.25f;
-if (((f32)D_8AF37794 - (*(f32 *)((u8 *)D_8AF37718 + 0x48))) < 1.0f) *(f32 *)((u8 *)D_8AF37718 + 0x48) = (f32)D_8AF37794;
-if (((f32)D_8AF37796 - (*(f32 *)((u8 *)D_8AF37718 + 0x4C))) < 1.0f) *(f32 *)((u8 *)D_8AF37718 + 0x4C) = (f32)D_8AF37796;
-if (D_8AF37794 == (s16)(*(f32 *)((u8 *)D_8AF37718 + 0x48)) && D_8AF37796 == (s16)(*(f32 *)((u8 *)D_8AF37718 + 0x4C))) { D_8AF3779E = 0; func_8AF1C5F0(); }
+func_8AF1CDEC(&D_8AF37718->scaleX, scale, 0.1f);
+func_8AF1CDEC(&D_8AF3771C->scaleX, 1.0f, 0.4f);
+func_8AF1CDEC(&D_8AF37720->scaleX, 1.0f, 0.4f);
+func_8AF1CDEC(&D_8AF37718->scaleY, 1.1f, 0.1f);
+func_8AF1CDEC(&D_8AF3771C->scaleY, 1.0f, 0.4f);
+func_8AF1CDEC(&D_8AF37720->scaleY, 1.0f, 0.4f);
+D_8AF37718->x += ((f32)D_8AF37794 - (D_8AF37718->x)) * 0.25f;
+D_8AF37718->y += ((f32)D_8AF37796 - (D_8AF37718->y)) * 0.25f;
+if (((f32)D_8AF37794 - (D_8AF37718->x)) < 1.0f) D_8AF37718->x = (f32)D_8AF37794;
+if (((f32)D_8AF37796 - (D_8AF37718->y)) < 1.0f) D_8AF37718->y = (f32)D_8AF37796;
+if (D_8AF37794 == (s16)(D_8AF37718->x) && D_8AF37796 == (s16)(D_8AF37718->y)) { D_8AF3779E = 0; func_8AF1C5F0(); }
 break;
 }
 func_8AF1C678();

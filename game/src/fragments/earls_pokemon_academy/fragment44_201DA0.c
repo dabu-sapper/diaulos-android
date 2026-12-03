@@ -427,12 +427,12 @@ void func_8AF14648(void) {
     D_8AF33758 = func_8AC06D8C(((void *)temp_v0), 0x73696C76);
     D_8AF3375C = func_8AC06D8C(((void *)temp_v0), 0x63727973);
     if (D_8AF26940 == 0) {
-        *(s16 *)((u8 *)D_8AF33754 + 0x24) = 0xBE;
-        *(s16 *)((u8 *)D_8AF33754 + 0x26) = 0;
-        *(s16 *)((u8 *)D_8AF33758 + 0x24) = 0xBE;
-        *(s16 *)((u8 *)D_8AF33758 + 0x26) = 0;
-        *(s16 *)((u8 *)D_8AF3375C + 0x24) = 0xBE;
-        *(s16 *)((u8 *)D_8AF3375C + 0x26) = 0;
+        UI_IMAGE(D_8AF33754)->archive = 0xBE;
+        UI_IMAGE(D_8AF33754)->entry = 0;
+        UI_IMAGE(D_8AF33758)->archive = 0xBE;
+        UI_IMAGE(D_8AF33758)->entry = 0;
+        UI_IMAGE(D_8AF3375C)->archive = 0xBE;
+        UI_IMAGE(D_8AF3375C)->entry = 0;
     }
     if (func_8AF00020() == 0) {
         D_8AF3375C->status &= ~1;

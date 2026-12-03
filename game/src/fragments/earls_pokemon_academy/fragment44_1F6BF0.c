@@ -345,8 +345,8 @@ s16 func_8AF09130(void) {
             break;
         }
         f = 1.1f;
-        D_8AF2CAE0->unk_40 = f;
-        D_8AF2CAE0->unk_44 = f;
+        D_8AF2CAE0->scaleX = f;
+        D_8AF2CAE0->scaleY = f;
         break;
     case 1:
     case 3:
@@ -371,10 +371,10 @@ s16 func_8AF09130(void) {
     switch (D_8AF2CB74) {
     case 3:
     case 4:
-        func_8AF090B0((f32 *)((u8 *)D_8AF2CAE4 + 0x40), 0.6f, 0.1f);
-        func_8AF090B0((f32 *)((u8 *)D_8AF2CAE8 + 0x40), 0.01f, 0.4f);
-        func_8AF090B0((f32 *)((u8 *)D_8AF2CAE4 + 0x44), 0.6f, 0.1f);
-        func_8AF090B0((f32 *)((u8 *)D_8AF2CAE8 + 0x44), 0.01f, 0.4f);
+        func_8AF090B0(&D_8AF2CAE4->scaleX, 0.6f, 0.1f);
+        func_8AF090B0(&D_8AF2CAE8->scaleX, 0.01f, 0.4f);
+        func_8AF090B0(&D_8AF2CAE4->scaleY, 0.6f, 0.1f);
+        func_8AF090B0(&D_8AF2CAE8->scaleY, 0.01f, 0.4f);
         D_8AF2CAE4->x += (120.0f - D_8AF2CAE4->x) * 0.25f;
         D_8AF2CAE4->y += (180.0f - D_8AF2CAE4->y) * 0.25f;
         if (-0.2f < 120.0f - D_8AF2CAE4->x) {
@@ -396,10 +396,10 @@ s16 func_8AF09130(void) {
         break;
     case 5:
     case 6:
-        func_8AF090F0((f32 *)((u8 *)D_8AF2CAE4 + 0x40), f, 0.1f);
-        func_8AF090F0((f32 *)((u8 *)D_8AF2CAE8 + 0x40), 1.0f, 0.4f);
-        func_8AF090F0((f32 *)((u8 *)D_8AF2CAE4 + 0x44), 1.1f, 0.1f);
-        func_8AF090F0((f32 *)((u8 *)D_8AF2CAE8 + 0x44), 1.0f, 0.4f);
+        func_8AF090F0(&D_8AF2CAE4->scaleX, f, 0.1f);
+        func_8AF090F0(&D_8AF2CAE8->scaleX, 1.0f, 0.4f);
+        func_8AF090F0(&D_8AF2CAE4->scaleY, 1.1f, 0.1f);
+        func_8AF090F0(&D_8AF2CAE8->scaleY, 1.0f, 0.4f);
         D_8AF2CAE4->x += ((f32)D_8AF2CB5C - D_8AF2CAE4->x) * 0.25f;
         D_8AF2CAE4->y += ((f32)D_8AF2CB5E - D_8AF2CAE4->y) * 0.25f;
         if (((f32)D_8AF2CB5C - D_8AF2CAE4->x) < 1.0f) {

@@ -341,7 +341,7 @@ void func_8AF16EF0(s16 arg0) {
 /* mkdraft:func_8AF16EF0 end */
 
 extern void func_8004C594(s32, s16);
-void func_8AF171D8(s32 arg0) {
+void func_8AF171D8(u8 *arg0) {
     (UI_TEXT(D_8AF342E0)->archive) = 0x3B;
     (UI_TEXT(D_8AF342E0)->entry) = (s16) (D_8AF34D64 + 0xDB);
     func_8004C594(2, D_8AF34800);
@@ -398,24 +398,24 @@ loop_1:
     }
     temp_v0_3 = func_8AC06D8C(temp_v0, 0x7469746C);
     D_8AF342EC = temp_v0_3;
-    (D_8AF342EC->unk_30) = 0x3B;
-    (D_8AF342EC->unk_32) = 0xC5;
+    UI_TEXT(D_8AF342EC)->archive = 0x3B;
+    UI_TEXT(D_8AF342EC)->entry = 0xC5;
     temp_v0_4 = func_8AC06D8C(temp_v0, 0x736C6966);
     D_8AF342E4 = temp_v0_4;
-    (D_8AF342E4->unk_30) = 0x3B;
-    (D_8AF342E4->unk_32) = 0x67;
+    UI_TEXT(D_8AF342E4)->archive = 0x3B;
+    UI_TEXT(D_8AF342E4)->entry = 0x67;
     D_8AF342E0 = func_8AC06D8C(temp_v0, 0x62756E31);
     temp_v0_5 = func_8AC06D8C(temp_v0, 0x77695F31);
     D_8AF342E8 = temp_v0_5;
-    D_8AF347F0 = D_8AF342E8->unk_08;
-    D_8AF347F2 = D_8AF342E8->unk_0A;
-    sp2A = (s16) ((s16) (D_8AF342E8->unk_0E) / 20);
+    D_8AF347F0 = D_8AF342E8->x;
+    D_8AF347F2 = D_8AF342E8->y;
+    sp2A = (s16) ((s16) (D_8AF342E8->height) / 20);
     D_8AF347F8 = func_8004C874(0x3B, 0x3D);
     D_8AF347FC = func_8004C874(0x3B, 0x46);
     func_8AC02C80(temp_v0, 0x725F6C5F, 0x725F725F, &D_8AF34D38);
     func_8AC05ED4(temp_v0, 0x79615F75, &D_8AF341F0);
     func_8AC05ED4(temp_v0, 0x79615F73, &D_8AF34268);
-    func_8AF171D8((s32) ((D_8AF347F4 * 3) + &D_8AF34818[D_8AF347F6 * 4][0]));
+    func_8AF171D8((D_8AF347F4 * 3) + &D_8AF34818[D_8AF347F6 * 4][0]);
     func_8AC0651C(&D_8AF34808, (s16) ((s32) (D_8AF34C32 - 1) / 4), 0x14, sp2A, 0xA);
 }
 /* mkdraft:func_8AF17264 end */
@@ -464,7 +464,7 @@ s16 func_8AF174DC(void) {
         // The [][3] row scaling keeps (D_8AF347F6 * 4) and the *3 as two separate
         // multiplies; a flat `* 4 * 3` gets reassociated by cfe into IDO's canonical
         // *12 expansion, which orders the shift/subtract differently than retail.
-        func_8AF171D8((s32)((D_8AF347F4 * 3) + &D_8AF34818[D_8AF347F6 * 4][0]));
+        func_8AF171D8((D_8AF347F4 * 3) + &D_8AF34818[D_8AF347F6 * 4][0]);
     }
     func_8AC0619C(&D_8AF341F0, D_8AF2BDC6);
     func_8AC06220(&D_8AF34268, D_8AF2BDC6);
