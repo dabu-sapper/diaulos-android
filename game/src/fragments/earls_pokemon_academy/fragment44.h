@@ -904,6 +904,7 @@ extern UiNode *D_8AF3A154;
 
 extern NodeA1FC *D_8AF2BDD8; // PORT: the context block 66DF0.c passes to func_8AF02208
 extern u32 D_8AF2BDC4;
+extern s16 D_8AF2D302; // the selected species (Library, tests); PORT: N64 code reads its low byte as byte 1 or as D_8AF2D303
 extern s16 *D_8AF2BA90[14]; // tables of archive D_47B920 (func_80004B4C), swapped to host order at load; the decomp's D_8AF2BA94..D_8AF2BAC4 are its elements
 // PORT: Academy globals with host types (were declared in variables.h with N64-width types)
 extern UiNode *D_8AF2E8C0, *D_8AF2E8C8; // the frame and the Pokémon picture of the library page
@@ -985,7 +986,7 @@ extern UiNode *D_8AF2D380;
 extern UiNode *D_8AF2D384;
 extern UiNode *D_8AF2D388;
 extern UiNode *D_8AF2D38C;
-extern UiNode *D_8AF2D390[];
+extern UiNode *D_8AF2D390[7]; // 'ca_1'..'ca_7'; the decomp's D_8AF2D394, D_8AF2D3A0 and D_8AF2D3A8 are its elements
 extern UiNode *D_8AF2D3AC;
 extern UiNode *D_8AF2D3B0;
 extern UiNode *D_8AF2D3B4;
@@ -994,7 +995,7 @@ extern UiNode *D_8AF2D3BC;
 extern UiNode *D_8AF2D3C0;
 extern UiNode *D_8AF2D3CC;
 extern UiNode *D_8AF2D3D0;
-extern UiNode *D_8AF2D440[];
+extern UiNode *D_8AF2D440[15]; // the 15 type-matchup nodes (ids D_8AF26950)
 extern UiNode *D_8AF2D47C;
 extern UiNode *D_8AF2D480;
 extern UiNode *D_8AF2D484;

@@ -131,7 +131,6 @@ void func_8AF1DCD4(void) {
 
 
 
-extern s16 D_8AF2D302;
 
 
 extern void func_8AF00130(s32);

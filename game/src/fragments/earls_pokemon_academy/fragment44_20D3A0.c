@@ -204,7 +204,6 @@ s32 func_8AF1F590(s16 arg0) {
 
 extern s32 func_80063804(u8);
 // PORT: func_8AC00FAC is declared in fragment43.h
-extern s32 D_8AF2D302;
 
 void func_8AF1F5F0(void) {
  u8 *var_s0;
@@ -221,8 +220,8 @@ void func_8AF1F5F0(void) {
     var_v0 = func_80063804(var_s8);
     var_s1 = var_v0;
     var_s4 = func_8AF01654(var_v0 & 0xFF);
-    if (func_8AF1F590(*(s16 *)&D_8AF2D302)) {
-       temp_s0 = func_8AC00FAC(*((u8 *)&D_8AF2D302 + 1)) & 0xFF;
+    if (func_8AF1F590(D_8AF2D302)) {
+       temp_s0 = func_8AC00FAC((u8)D_8AF2D302 /* PORT: low byte */) & 0xFF;
        var_v0 = func_8AC00FAC(var_s1);
        if (temp_s0 == var_v0) {
           if (!func_8AF1E2F0(var_s4, 15)) *var_s2++ = var_s1;
@@ -231,7 +230,7 @@ void func_8AF1F5F0(void) {
        var_s3 = 0;
        var_s0 = D_8AF27988;
        do {
-          if (*(s16 *)&D_8AF2D302 == var_s0[0]) {
+          if (D_8AF2D302 == var_s0[0]) {
              var_s3 = 1;
              if ((var_s1 == 132) || (func_8AF1F40C(var_s0[1], var_s1) && !func_8AF1F514(var_s1) && !func_8AF1E2F0(var_s4, 15))) {
                 *var_s2++ = var_s1;
@@ -240,7 +239,7 @@ void func_8AF1F5F0(void) {
           var_s0 += 2;
        } while (var_s0 != D_8AF27996);
        if (!var_s3) {
-          if (var_s1 == 132 || (func_8AF1F490(*(s16 *)&D_8AF2D302, var_s1) && !func_8AF1F514(var_s1) && !func_8AF1E2F0(var_s4, 15))) {
+          if (var_s1 == 132 || (func_8AF1F490(D_8AF2D302, var_s1) && !func_8AF1F514(var_s1) && !func_8AF1E2F0(var_s4, 15))) {
              *var_s2++ = var_s1;
           }
        }
@@ -267,7 +266,6 @@ void func_8AF1F5F0(void) {
 
 s32 func_80063804(u8);                               /* extern */
 /* PORT: func_8AC00FAC is declared in fragment43.h */                               /* extern */
-extern s32 D_8AF2D302;
 
 void func_8AF1F7B8(void) {
     s16 *var_s4;
@@ -283,7 +281,7 @@ void func_8AF1F7B8(void) {
         r = func_80063804(var_s0);
         temp_v0 = r;
         temp_s2 = func_8AF01654(r & 0xFF);
-        temp_s3 = func_8AC00FAC(M2C_FIELD(&D_8AF2D302, u8 *, 1)) & 0xFF;
+        temp_s3 = func_8AC00FAC((u8)D_8AF2D302 /* PORT: low byte */) & 0xFF;
         r = func_8AC00FAC(temp_v0);
         if (temp_s3 == r) {
             if (func_8AF1E2F0(temp_s2, 0xF) == 0) {
@@ -312,7 +310,6 @@ void func_8AF1F7B8(void) {
 
 s32 func_80063804(u8);                               /* extern */
 /* PORT: func_8AC00FAC is declared in fragment43.h */                               /* extern */
-extern s32 D_8AF2D302;
 
 void func_8AF1F898(void) {
     s16 *var_s4;
@@ -328,7 +325,7 @@ void func_8AF1F898(void) {
         r = func_80063804(var_s0);
         temp_v0 = r;
         temp_s2 = func_8AF01654(r & 0xFF);
-        temp_s3 = func_8AC00FAC(M2C_FIELD(&D_8AF2D302, u8 *, 1)) & 0xFF;
+        temp_s3 = func_8AC00FAC((u8)D_8AF2D302 /* PORT: low byte */) & 0xFF;
         r = func_8AC00FAC(temp_v0);
         if (temp_s3 == r) {
             if (func_8AF1E2F0(temp_s2, 0xF) == 0) {
@@ -493,7 +490,7 @@ void func_8AF1FCA4(void) {
     func_8AC02C80(root, 0x725F6C5F, 0x725F725F, D_8AF39438);
     func_8AC05ED4(root, 0x635F755F, (u8 *)&D_8AF39498);
     func_8AC05ED4(root, 0x635F6C5F, (u8 *)&D_8AF39510);
-    switch (*(s16 *)&D_8AF2D302) {
+    switch (D_8AF2D302) {
     case 0xEC:
     case 0xED:
     case 0x6A:
@@ -586,7 +583,7 @@ void func_8AF1FCA4(void) {
         D_8AF39474->status |= 1;
         break;
     }
-    func_8004C54C(0x19, func_8004B7A4(*(s16 *)&D_8AF2D302));
+    func_8004C54C(0x19, func_8004B7A4(D_8AF2D302));
     if (D_8AF39430 != 2) {
         UiNode *obj;
 

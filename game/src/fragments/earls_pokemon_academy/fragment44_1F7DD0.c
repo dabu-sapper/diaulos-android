@@ -136,7 +136,6 @@ void func_8AF09CF4(void) {
 }
 
 
-extern s16 D_8AF2D302;
 // PORT: func_8AC0619C is declared in fragment43.h
 // PORT: func_8AC06220 is declared in fragment43.h
 // PORT: func_8AC063AC is declared in fragment43.h

@@ -36,7 +36,6 @@ extern MenuScrollState D_8AF39190; extern s32 D_8AF27968; void func_8AF1EAC8(voi
 
 extern MenuScrollState D_8AF391A0;
 
-extern s16 D_8AF2D302;
 extern void func_8AF00130(s32);
 // PORT: func_8AC0686C is declared in fragment43.h
 // PORT: func_8AC0619C is declared in fragment43.h

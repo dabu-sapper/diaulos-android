@@ -113,7 +113,6 @@ extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 // PORT: func_8AC00FAC is declared in fragment43.h
 // PORT: func_8AC02770 is declared in fragment43.h
 // PORT: func_8004C54C is declared in port_types.h
-extern s16 D_8AF2D302;
 extern void *D_8AF2BA88;
 // PORT: D_8AF2FA08 is declared in fragment44.h
 // PORT: D_8AF2FA20 is declared in fragment44.h
@@ -155,7 +154,7 @@ void func_8AF0F2EC(void) {
     D_8AF2FA8C = NULL;
     D_8AF2FA90 = NULL;
     _bzero((s32 *)D_8AF2F9D0, 0xE);
-    D_8AF2F9CC = func_8AC00FAC(D_8AF2D303);
+    D_8AF2F9CC = func_8AC00FAC((u8)D_8AF2D302) /* PORT: the species low byte (was D_8AF2D303, byte 3 of the big-endian word at D_8AF2D300) */;
     D_8AF2F9DE = 0;
     D_8AF2F9D0[0] = D_8AF2F9CC;
     func_8AF0F220(D_8AF2F9CC);
@@ -321,13 +320,13 @@ void func_8AF0F2EC(void) {
             case 1:
                 UI_TEXT(D_8AF2FA50[i])->archive = 0x3B;
                 UI_TEXT(D_8AF2FA50[i])->entry = 0x48;
-                sprintf(D_8AF2FC18, "%d", D_8AF2FA74);
+                sprintf(D_8AF2FC18, "%d", D_8AF2FA70[1][1]); // PORT: was D_8AF2FA74
                 func_8004C54C(0x3B, (void *)D_8AF2FC18);
                 break;
             case 2:
                 UI_TEXT(D_8AF2FA50[i])->archive = 0x3B;
                 UI_TEXT(D_8AF2FA50[i])->entry = 0x49;
-                sprintf(D_8AF2FD18, "%d", D_8AF2FA77);
+                sprintf(D_8AF2FD18, "%d", D_8AF2FA70[2][1]); // PORT: was D_8AF2FA77
                 func_8004C54C(0x3C, (void *)D_8AF2FD18);
                 break;
             default:

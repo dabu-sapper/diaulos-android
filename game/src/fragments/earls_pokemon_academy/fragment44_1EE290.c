@@ -616,9 +616,9 @@ void func_8AF0118C(s16 arg0, s16 arg1, void *arg2) {
     // temp-walk slot, which puts the index chain's integer temps in retail order
     // (t6, t7, t8, t9, t2, t3). Diff score 670 with a single << 0xC.
     temp_s1 += 40.0f * D_80087E50[((((s32)D_8AF2BDC4 << 6) << 6) & 0xFFFF) >> 4];
-    sp20 = (FIELD(arg2, u8 *, 1) & 1) != 0;
+    sp20 = (((UiNode *)arg2)->flags & 1) != 0;
     gSPDisplayList(D_800D0510++, D_80094E38);
-    sp24 = func_8004C990((s32) FIELD(arg2, u16 *, 0x24), (s32) FIELD(arg2, u16 *, 0x26));
+    sp24 = func_8004C990((s32) UI_IMAGE(arg2)->archive, (s32) UI_IMAGE(arg2)->entry); // PORT: host fields (were N64 offsets 0x24/0x26)
     sp2C = func_8004CA10((u16 *) sp24);
     sp2A = func_8004CA24((u16 *) sp24);
     func_8004D1FC((u8 *) sp24);
@@ -627,7 +627,7 @@ void func_8AF0118C(s16 arg0, s16 arg1, void *arg2) {
     // consecutive 8-byte stores. The if-branch's E1 word is the object's s16 at +0xC
     // shifted left 5, which the macro's _SHIFTL(s,16,16) folds into retail's sll ...,21.
     if (sp20 != 0) {
-        gSPTextureRectangle(D_800D0510++, temp_s1, arg1 * 4, temp_s1 + sp2C * 4, (arg1 + sp2A) * 4, G_TX_RENDERTILE, FIELD(arg2, s16 *, 0xC) << 5, 0, 0xFC00, 0x400);
+        gSPTextureRectangle(D_800D0510++, temp_s1, arg1 * 4, temp_s1 + sp2C * 4, (arg1 + sp2A) * 4, G_TX_RENDERTILE, ((UiNode *)arg2)->width << 5, 0, 0xFC00, 0x400);
     } else {
         gSPTextureRectangle(D_800D0510++, temp_s1, arg1 * 4, temp_s1 + sp2C * 4, (arg1 + sp2A) * 4, G_TX_RENDERTILE, 0, 0, 0x400, 0x400);
     }

@@ -208,10 +208,10 @@ void func_8AF0A900(s16 arg0) {
         }
     }
     if (func_8003514C() != 0) {
-        D_8AF2D394[1] &= ~2;
+        D_8AF2D390[1]->status &= ~2; // PORT: was D_8AF2D394[1] (element 1's status halfword)
     }
     if (byte_offset == 502 && (func_8005431C() & 0x10)) {
-        D_8AF2D3A8[1] |= 2;
+        D_8AF2D390[6]->status |= 2; // PORT: was D_8AF2D3A8[1] (element 6's status halfword)
     }
     if (D_8AF26940 == 0) {
         for (i = 4; i < 7; i++) {
@@ -239,11 +239,10 @@ void func_8AF0A900(s16 arg0) {
 }
 
 
-extern u8 D_8AF2D302[];
 
 /**
  * Fills D_8AF2D3D8[typeSlot] for all 17 attacking-type slots with the matchup
- * multiplier of that type against the species whose byte sits at D_8AF2D302[1].
+ * multiplier of that type against the selected species D_8AF2D302 (its low byte).
  * func_8006397C/func_800639C0 are the species -> type 1 / type 2 converters
  * (see src/641E0.c:100), and func_80063454 is the matchup multiplier lookup
  * (see src/63CF0.c:105). The consumer func_8AF0B7BC below scans the filled
@@ -251,21 +250,15 @@ extern u8 D_8AF2D302[];
  */
 void func_8AF0AAF8(void)
 {
-    u8 *species_byte;
     s32 unused_slot_30; // FAKE: declared-only; reserves the 4-byte stack slot at 0x30(sp)
     s16 unused_slot_2e; // FAKE: declared-only; reserves the 2-byte stack slot at 0x2e(sp)
     u8 types[2];
     u32 i;
-    s32 species_offset;
     s16 *matchups = &D_8AF2D3D8;
 
-    i = 1;
-    types[0] = func_8006397C(D_8AF2D302[i]);
-    species_offset = (u8) i;
-    if (!species_offset) { // FAKE: empty if
-    }
-    species_byte = &D_8AF2D302[species_offset];
-    types[1] = func_800639C0(*species_byte);
+    // PORT: the species' low byte (the N64 read byte 1 of the big-endian s16)
+    types[0] = func_8006397C((u8)D_8AF2D302);
+    types[1] = func_800639C0((u8)D_8AF2D302);
     for (i = 0; i < 17; i++) {
         matchups[i] = func_80063454((u8) Trade_GetSelectedBox(i), types[0], types[1], 0);
     }
@@ -346,13 +339,13 @@ void func_8AF0ACDC(void) {
     func_8AF00504(0x3A);
     page = func_8AF003A8(0x3A);
     func_8AC06E98(page);
-    func_8004C594(3, (*(s16 *)D_8AF2D302));
+    func_8004C594(3, D_8AF2D302);
     D_8AF2D380 = (u8 *)func_8AC06D8C(page, 0x6E616D65);
     UI_TEXT(D_8AF2D380)->archive = 0;
-    UI_TEXT(D_8AF2D380)->entry = (*(s16 *)D_8AF2D302) - 1;
-    func_8004C54C(0x2C, func_8004C874(2, (*(s16 *)D_8AF2D302) - 1));
-    func_8004C54C(0x2D, func_8004C874(3, (*(s16 *)D_8AF2D302) - 1));
-    func_8004C54C(0x2E, func_8004C874(1, (*(s16 *)D_8AF2D302) - 1));
+    UI_TEXT(D_8AF2D380)->entry = D_8AF2D302 - 1;
+    func_8004C54C(0x2C, func_8004C874(2, D_8AF2D302 - 1));
+    func_8004C54C(0x2D, func_8004C874(3, D_8AF2D302 - 1));
+    func_8004C54C(0x2E, func_8004C874(1, D_8AF2D302 - 1));
     D_8AF2D384 = (u8 *)func_8AC06D8C(page, 0x63757031);
     D_8AF2D388 = (u8 *)func_8AC06D8C(page, 0x63757032);
     D_8AF2D38C = (u8 *)func_8AC06D8C(page, 0x63757033);
@@ -363,10 +356,9 @@ void func_8AF0ACDC(void) {
     D_8AF2D390[4] = (void *)func_8AC06D8C(page, 0x63615F35);
     D_8AF2D390[5] = (void *)func_8AC06D8C(page, 0x63615F36);
     D_8AF2D390[6] = (void *)func_8AC06D8C(page, 0x63615F37);
-    func_8AF0A900((*(s16 *)D_8AF2D302));
+    func_8AF0A900(D_8AF2D302);
     if (D_8AF26940 == 0) {
         for (i = 0; i < 3; i++) {
-            // PORT: D_8AF2D3A0 is &D_8AF2D390[4] on the N64; the lifted symbol is separate storage.
             UI_IMAGE(D_8AF2D390[4 + i])->archive = 0xBE;
             UI_IMAGE(D_8AF2D390[4 + i])->entry = 0;
         }
@@ -407,11 +399,11 @@ void func_8AF0ACDC(void) {
     D_8AF2D47C = (void *)func_8AC06D8C(page, 0x65727330);
     D_8AF2D480 = (void *)func_8AC06D8C(page, 0x65727331);
     D_8AF2D484 = (void *)func_8AC06D8C(page, 0x65727332);
-    sp8 = (u8)(s32)(id = *(u16 *)D_8AF2D302);
+    sp8 = (u8)(s32)(id = (u16)D_8AF2D302);
     D_8AF2C9E0 = 0;
     s1 = data;
     data = NULL; // FAKE
-    *(u16 *)(s1 + 0x2C) = *(u16 *)D_8AF2D302;
+    *(u16 *)(s1 + 0x2C) = (u16)D_8AF2D302;
     s1 += 0x28;
     s1[6] = Pokemon_GetBaseStat(sp8, 0);
     s1[7] = Pokemon_GetBaseStat(sp8, 1);

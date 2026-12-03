@@ -5063,9 +5063,6 @@ extern s16 D_8AF2CC36;
 extern s16 D_8AF2D300;
 extern u8 D_8AF2D303;
 extern s16 D_8AF2D304;
-extern u16* D_8AF2D394;
-extern u8* D_8AF2D3A0[];
-extern u16* D_8AF2D3A8;
 extern s16 D_8AF2D3D8;
 extern s32 D_8AF2D420;
 extern void *D_8AF2D428; // PORT: holds a pointer
@@ -5102,9 +5099,7 @@ extern u16 D_8AF2F9CE;
 extern s16 D_8AF2F9D0[];
 extern s16 D_8AF2F9DE;
 extern s16 D_8AF2F9E0[][3];
-extern u8 D_8AF2FA70[][3];
-extern u8 D_8AF2FA74;
-extern u8 D_8AF2FA77;
+extern u8 D_8AF2FA70[8][3]; // evolution entries; the decomp's D_8AF2FA74 and D_8AF2FA77 are [1][1] and [2][1]
 extern char D_8AF2FC18[];
 extern char D_8AF2FD18[];
 extern s16 D_8AF300C4;

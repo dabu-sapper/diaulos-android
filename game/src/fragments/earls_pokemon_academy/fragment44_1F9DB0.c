@@ -507,7 +507,6 @@ void func_8AF0CA00(s16 arg0) {
     }
 }
 
-extern u8 D_8AF2D302[];
 
 void func_8AF0CE6C(s16 arg0, s16 arg1) {
     s32 i;
@@ -519,8 +518,8 @@ void func_8AF0CE6C(s16 arg0, s16 arg1) {
         flag = 0x40;
     }
     func_8004C874(0, arg0 - 1);
-    D_8AF2ED00 = func_8006397C(D_8AF2D302[1]);
-    D_8AF2ED02 = func_800639C0(D_8AF2D302[1]);
+    D_8AF2ED00 = func_8006397C((u8)D_8AF2D302 /* PORT: low byte */);
+    D_8AF2ED02 = func_800639C0((u8)D_8AF2D302 /* PORT: low byte */);
     _bzero(D_8AF2D758, 20 * sizeof(F44MoveSlot)); // 0x190 on the N64
     D_8AF2E89E = 0;
     func_8004C874(0, arg1 - 1);
@@ -797,9 +796,9 @@ void func_8AF0D7C8(void) {
     if (func_8AF00020() == 0) {
         D_8AF2E8D8->status &= ~1;
     }
-    func_8004D878((void *)D_8AF2ED08, *(s16 *)D_8AF2D302, 0);
-    D_8AF2ED00 = func_8006397C(D_8AF2D302[1]);
-    D_8AF2ED02 = func_800639C0(D_8AF2D302[1]);
+    func_8004D878((void *)D_8AF2ED08, D_8AF2D302, 0);
+    D_8AF2ED00 = func_8006397C((u8)D_8AF2D302 /* PORT: low byte */);
+    D_8AF2ED02 = func_800639C0((u8)D_8AF2D302 /* PORT: low byte */);
     D_8AF2E898 = 0;
     D_8AF2E89A = 0;
     D_8AF2ECFA = 0;
@@ -809,11 +808,11 @@ void func_8AF0D7C8(void) {
     _bzero(D_8AF2EA08, sizeof(MenuScrollState));
     _bzero(D_8AF2EA18, sizeof(MenuScrollState));
     D_8AF2ECF8 = 0;
-    func_8004C54C(0x19, func_8004C874(0, *(s16 *)D_8AF2D302 - 1));
-    D_8AF2D590 = func_8AC00FAC(D_8AF2D302[1]);
-    func_8AF0CA00(*(s16 *)D_8AF2D302);
-    func_8AF0CE6C(*(s16 *)D_8AF2D302, D_8AF2D590);
-    func_8AF0D398(*(s16 *)D_8AF2D302);
+    func_8004C54C(0x19, func_8004C874(0, D_8AF2D302 - 1));
+    D_8AF2D590 = func_8AC00FAC((u8)D_8AF2D302 /* PORT: low byte */);
+    func_8AF0CA00(D_8AF2D302);
+    func_8AF0CE6C(D_8AF2D302, D_8AF2D590);
+    func_8AF0D398(D_8AF2D302);
     func_8AF0C7C8(D_8AF2D5C8, D_8AF2D758);
     func_8AF0C7C8(D_8AF2D5C8, D_8AF2D8E8);
     func_8AF0C7C8(D_8AF2D758, D_8AF2D5C8);
