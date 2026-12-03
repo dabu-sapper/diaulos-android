@@ -53,4 +53,7 @@ ares to reach the battle plus about 2 minutes per move, and less for the port. `
 - Two ares runs of the same batch drew the same random numbers and reached the sync points at the same frames; 1702
   of 1728 ares frames were identical and 26 differed (score up to 12). A score that low on a single picture can be
   ares's own run-to-run noise: look for differences that last over several pictures.
+- Pictures shown to Julius: always the RGB diff method of the handoff (`compare.py`'s `cmp/<batch>__<label>.png`:
+  port | ares | difference, red where they differ), never a lone port or ares screenshot, unless the port side
+  could not run at all.
 - Do not fix the game from a type agent: list findings; fixes go to their own threads.
