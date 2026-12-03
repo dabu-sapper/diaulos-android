@@ -937,14 +937,13 @@ extern unsigned char D_82408F2C[];
 extern unsigned char D_82408F38[];
 extern unsigned char D_82408F40[];
 extern unsigned char D_82408F78[];
-LIFT_STORAGE(D_824090A0, 4208);
+LIFT_STORAGE(D_824090A0, 3872);
 extern unsigned char D_82409284[];
 extern unsigned char D_82409288[];
 extern unsigned char D_824092B0[];
 extern unsigned char D_824092EC[];
 extern unsigned char D_82409FB8[];
 extern unsigned char D_82409FBC[];
-extern unsigned char D_82409FC0[];
 LIFT_STORAGE(D_8240AA68, 8);
 LIFT_STORAGE(D_82500000, 32);
 LIFT_STORAGE(D_82508680, 8);
@@ -5976,7 +5975,7 @@ const LiftType gLiftTypes[] = {
     { 4, 8, 3097, 1 }, // p:r:struct BattleCameraController@fragment79.h:377
     { 164, 224, 3098, 5 }, // r:struct BattleCameraController@fragment79.h:377
     { 8, 16, 3103, 2 }, // r:struct BattleCameraStage@fragment79.h:365
-    { 16, 32, 3105, 5 }, // r:struct SceneBackgroundRequest@port_types.h:157
+    { 16, 32, 3105, 5 }, // r:struct SceneBackgroundRequest@port_types.h:158
     { 4, 8, 3110, 1 }, // p:r:struct BattlePortraitModel@fragment79.h:502
     { 412, 464, 3111, 34 }, // r:struct BattlePortraitModel@fragment79.h:502
     { 24, 32, 3145, 3 }, // r:struct unk_D_84195248@fragment79.h:673
@@ -10283,7 +10282,6 @@ const LiftSym gLiftSyms[] = {
     { 0x824092EC, 0xCCC, 3276, 0, 6, 0, 0x92EC, D_824092EC }, // D_824092EC
     { 0x82409FB8, 0x4, 1, 6, 6, 0, 0x9FB8, D_82409FB8 }, // D_82409FB8
     { 0x82409FBC, 0x4, 1, 6, 6, 0, 0x9FBC, D_82409FBC }, // D_82409FBC
-    { 0x82409FC0, 0x150, 336, 0, 6, 0, 0x9FC0, D_82409FC0 }, // D_82409FC0
     { 0x8240AA68, 0x4, 1, 11, 6, 1, 0x0, D_8240AA68 }, // D_8240AA68
     { 0x82500000, 0x20, 32, 0, 15, 0, 0x0, D_82500000 }, // D_82500000
     { 0x82508680, 0x4, 1, 179, 15, 0, 0x8680, D_82508680 }, // D_82508680
@@ -14496,7 +14494,7 @@ const LiftSym gLiftSyms[] = {
     { 0x8FD02198, 0x110, 272, 0, 86, 0, 0x2198, D_8FD02198 }, // D_8FD02198
     { 0x8FD022A8, 0x3B8, 476, 14, 86, 0, 0x22A8, D_8FD022A8 }, // D_8FD022A8
 };
-const uint32_t gLiftSymCount = 5152;
+const uint32_t gLiftSymCount = 5151;
 
 const LiftImage gLiftImages[] = {
     { "resident", 0x80000400, 0x0 },
@@ -40093,6 +40091,7 @@ extern unsigned char D_82210578[];
 extern unsigned char D_822106D8[];
 extern unsigned char D_822109D4[];
 extern unsigned char D_82210C40[];
+extern unsigned char D_82409FC0[];
 extern unsigned char D_82615330[];
 extern unsigned char D_8261533C[];
 extern unsigned char D_82615A80[];
@@ -40855,6 +40854,7 @@ const LiftFunc gLiftHostData[] = {
     { 0x822106D8, (void*)D_822106D8 },
     { 0x822109D4, (void*)D_822109D4 },
     { 0x82210C40, (void*)D_82210C40 },
+    { 0x82409FC0, (void*)D_82409FC0 },
     { 0x82615330, (void*)D_82615330 },
     { 0x8261533C, (void*)D_8261533C },
     { 0x82615A80, (void*)D_82615A80 },
@@ -41399,7 +41399,7 @@ const LiftFunc gLiftHostData[] = {
     { 0x8FC0C768, (void*)D_8FC0C768 },
     { 0x8FE00118, (void*)D_8FE00118 },
 };
-const uint32_t gLiftHostDataCount = 760;
+const uint32_t gLiftHostDataCount = 761;
 
 const LiftPart gLiftParts[] = {
     { 0x80000400, 0xA7A80, 0x1000, 0 },
