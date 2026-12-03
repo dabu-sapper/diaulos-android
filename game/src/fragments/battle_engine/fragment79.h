@@ -2596,7 +2596,7 @@ extern void func_84111348(ActivePokemon *arg0, s32 arg1); // PORT: as defined in
 extern s32 func_84111C8C(ActivePokemon *arg0); // PORT: as defined in src/fragments/battle_engine/fragment79_380A00.c
 // PORT: func_84111CF8 is declared by the port (merge)
 extern void func_84111D64(ActivePokemon *arg0, s32 arg1); // PORT: as defined in src/fragments/battle_engine/fragment79_380A00.c
-void func_84111FEC(void);
+void func_84111FEC(ActivePokemon *arg0);
 // PORT: func_84112158 is declared by the port (merge)
 // PORT: BattleAnim_SetAnimationAndFrame is declared by the port (merge)
 extern void func_84112218(ActivePokemon *arg0, s32 arg1, s32 arg2); // PORT: as defined in src/fragments/battle_engine/fragment79_380A00.c

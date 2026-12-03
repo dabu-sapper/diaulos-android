@@ -1,6 +1,7 @@
 #include "global.h"
 #include "fragment79.h"
 #include "6AA80.h" // PORT: unk_D_8009DF70_1C, the battle block D_841951F0 points to
+#include "color_adjustment.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 char* HAL_Memset(char*, s32, u32);
@@ -2590,7 +2591,7 @@ void func_8412AFE0(void) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK func_8003F6E0(u8 *, u8 *, u8);              /* extern */
+extern ColorAdjustment func_8003F6E0(u8 *arg1, s32 arg2); // PORT: as defined in src/3FBE0.c
 
 void func_8412B1D4(void) {
     s32 var_a1;
@@ -2621,7 +2622,10 @@ void func_8412B1D4(void) {
     _bcopy(D_84195208[D_841951BD] + 0x32, D_84195208[D_841951BC] + 0x32, 0xA);
     _bcopy(D_84195208[D_841951BD] + 0x3C, D_84195208[D_841951BC] + 0x3C, 0xA);
     _bcopy(D_84195208[D_841951BD] + 0x1E, D_84195208[D_841951BC] + 0x1E, 7);
-    func_8003F6E0(D_84195208[D_841951BC] + 0x50, D_84195200[D_841951BC], *D_84195208[D_841951BD]);
+    // PORT: func_8003F6E0 returns the tint by value, which IDO returns through a hidden pointer in a0: retail passes
+    // the destination (+0x50, as Battle_InitializeActivePokemon's func_8003F5AC) first. Called with three arguments,
+    // the host read the destination as the source record and dropped the result.
+    *(ColorAdjustment *)(D_84195208[D_841951BC] + 0x50) = func_8003F6E0(D_84195200[D_841951BC], *D_84195208[D_841951BD]);
     var_a1 = 0;
     do {
         temp_v0_3 = &D_84195208[D_841951BC][var_a1];

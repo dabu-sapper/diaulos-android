@@ -252,11 +252,14 @@ extern char *func_800625E0(char *arg0, s32 arg1);
 extern s32 HAL_Strcmp(const s8 *a, const s8 *b);
 
 
-SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
+// The same icon tint as func_8003F5AC, with the species given separately: Transform (func_8412B1D4) recolours the
+// user's form with the target's species and the user's own nickname and trainer. Returns the struct by value like
+// func_8003F5AC (IDO passed the result through a hidden pointer in a0; was typed SizeResult).
+ColorAdjustment func_8003F6E0(u8 *arg1, s32 arg2)
 {
     char speciesName[16];
     char nickname[16];
-    SizeResult result;
+    ColorAdjustment result;
     s16 low;
     s16 high;
     s8 *storedName;
@@ -276,7 +279,7 @@ SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
         for (p = ((unk_func_8003F5AC_arg1 *)arg1)->unk_40; *p; p++) {
             sum += *p & 0xff;
         }
-        result.value = (s16)(((high - low) << 6) * sum / 255 + (low << 6));
+        result.unk_00 = (s16)(((high - low) << 6) * sum / 255 + (low << 6));
     }
     return result;
 }
