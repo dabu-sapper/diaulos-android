@@ -78,6 +78,11 @@ static void *Port_SceneAnimationBank(void *assetArg, s32 arg) {
     return ((SceneAnimationBankGetter)asset->entry)(arg, 0);
 }
 
+// PORT: for callers outside this file that called the model's getAnimationBank (N64 +0x2C of its asset) directly
+void *Port_ModelAnimationBank(void *asset, s32 arg) {
+    return Port_SceneAnimationBank(asset, arg);
+}
+
 s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation) {
     s32 result = 0;
     SceneAnimationBank *bank;
@@ -266,14 +271,15 @@ SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
 }
 /* mkdraft:func_8003F6E0 end */
 
-void func_8003F818(s32 *arg0, s32 arg1) {
-    _bzero(arg0, 0x10);
-    *arg0 = arg1;
+// PORT: the request is typed (SceneBackgroundRequest; were raw N64 offsets and s32 pointers)
+void func_8003F818(SceneBackgroundRequest *arg0, void *arg1) {
+    _bzero(arg0, sizeof(SceneBackgroundRequest)); // PORT: was 0x10, the N64 size
+    arg0->context = arg1;
 }
 
-void func_8003F84C(u8 *arg0, u32 value1, u32 value2) { arg0[4] |= 0x80; *(u32 *)(arg0 + 8) = value1; *(u32 *)(arg0 + 0xC) = value2; }
+void func_8003F84C(SceneBackgroundRequest *arg0, void *value1, void *value2) { arg0->flags |= 0x80; arg0->source = (intptr_t)value1; arg0->background = value2; }
 
-void func_8003F864(u8 *arg0) { arg0[4] = (u8)(arg0[4] & ~0x10); }
+void func_8003F864(SceneBackgroundRequest *arg0) { arg0->flags = (u8)(arg0->flags & ~0x10); }
 
 void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) {
     if (!(request->flags & 0x40) && (request->flags & 0x80)) {
@@ -281,16 +287,16 @@ void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) {
         request->flags |= 0x40;
         request->flags &= ~0x10;
         if (request->flags & 0x20) {
-            PokeIcon_WaitBackgroundLoad((s32)request->context);
-            request->background = *(s32 *)(request->context + 0x3C);
+            PokeIcon_WaitBackgroundLoad((SceneLoadContext *)request->context); // PORT: a pointer (was cast to s32)
+            request->background = ((SceneLoadContext *)request->context)->loadedBackground; // PORT: typed (N64 +0x3C)
             request->flags &= ~0xE0;
         }
     }
 }
 
-void func_8003F904(u8 *arg0) {
-    if (func_80042808(*(s32 *)arg0)) {
-        *(s32 *)(arg0 + 0xC) = *(s32 *)(*(s32 *)arg0 + 0x3C), arg0[4] = (arg0[4] & ~0xE0), arg0[4] |= 0x10;
+void func_8003F904(SceneBackgroundRequest *arg0) { // PORT: typed (were raw offsets and s32 pointers)
+    if (func_80042808((SceneLoadContext *)arg0->context)) {
+        arg0->background = ((SceneLoadContext *)arg0->context)->loadedBackground, arg0->flags = (arg0->flags & ~0xE0), arg0->flags |= 0x10;
     }
 }
 

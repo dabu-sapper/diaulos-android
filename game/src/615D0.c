@@ -821,7 +821,7 @@ void Pokemon_ValidateSpeciesForGbPort(void *record, u8 port) {
     }
 }
 
-extern s32 func_80064800(u8);
+extern u8 *func_80064800(u8);
 extern u8 func_80062E10(u8);
 void Pokemon_ValidateMovesForGbPort(void *record, u8 port) {
     u8 *mon = record;

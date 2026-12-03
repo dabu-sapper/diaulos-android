@@ -24,11 +24,11 @@ void func_8411DCCC(ActivePokemon *arg0, f32 *arg1) {
     arg1[0] = arg0->displayObject.unk_024.x;
     arg1[2] = arg0->displayObject.unk_024.z;
     index = func_8411E1F8(arg0);
-    if ((*(u16 *)((u8 *)(u32)D_84193DD0 + (index << 4) + 0x12) & 2) != 0) {
+    if ((*(u16 *)((u8 *)D_84193DD0 + (index << 4) + 0x12) & 2) != 0) {
         arg1[1] = arg0->unk_638 + 200.0f;
     } else {
         index = func_8411E1F8(arg0);
-        if ((*(u16 *)((u8 *)(u32)D_84193DD0 + (index << 4) + 0x12) & 4) != 0) {
+        if ((*(u16 *)((u8 *)D_84193DD0 + (index << 4) + 0x12) & 4) != 0) {
             arg1[1] = 0.0f;
         } else {
             arg1[1] = arg0->unk_638;
@@ -591,11 +591,11 @@ void func_8411EE74(ActivePokemon *arg0) {
     s32 index;
     arg0->displayObject.unk_000.unk_01 &= 0xFFFE;
     index = func_8411E1F8(arg0);
-    if ((*(u16 *)((u8 *)(u32)D_84193DD0 + (index << 4) + 0x10) & 7) != 0) {
+    if ((*(u16 *)((u8 *)D_84193DD0 + (index << 4) + 0x10) & 7) != 0) {
         func_84108E00(arg0, 2);
     }
     index = func_8411E1F8(arg0);
-    if (*(u16 *)((u8 *)(u32)D_84193DD0 + (index << 4) + 0x10) == 0x20) {
+    if (*(u16 *)((u8 *)D_84193DD0 + (index << 4) + 0x10) == 0x20) {
         func_84108E00(arg0, 1);
     }
 }
@@ -624,8 +624,7 @@ s32 func_8411EF5C(ActivePokemon *arg0) {
     return arg0->displayObject.modelId;
 }
 
-extern s32 D_84190414, D_84190418;
-s32 func_8411EF64(ActivePokemon *arg0) {
+GfxImage *func_8411EF64(ActivePokemon *arg0) {
     if (arg0 == D_84191208) return D_84190414;
     return D_84190418;
 }

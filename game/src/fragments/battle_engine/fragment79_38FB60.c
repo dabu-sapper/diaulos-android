@@ -139,7 +139,7 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_8411EFE4(ActivePokemon *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 void func_8412063C(ActivePokemon *arg0) {
     func_8411EFE4(arg0);
-    Vec3f_SetComponentsDuplicate((f32 *)(D_841911E0->camera + 0xC0), 0.0f, 1.0f, 0.0f);
+    Vec3f_SetComponentsDuplicate(&D_841911E0->camera->unk_60.up.x, 0.0f, 1.0f, 0.0f);
     Vec3f_SetComponentsDuplicate((f32 *)&arg0->displayObject.unk_030.x, 1.0f, 1.0f, 1.0f);
     (arg0->displayObject.unk_000.unk_02) &= 0xFFFD;
     func_8412060C(arg0);
@@ -240,9 +240,9 @@ void func_84120AC4(void *arg0, void *arg1) {
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 void func_8411EF2C(ActivePokemon *arg0);
 void func_8410B578(f32 arg0);
-void func_84120BB4(u8 *arg0, ActivePokemon *arg1) {
+void func_84120BB4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     (arg1->unk_7EA) = 0;
-    Vec3f_SetComponentsDuplicate((f32 *) (arg0 + 0xC0), 0.0f, 1.0f, 0.0f);
+    Vec3f_SetComponentsDuplicate(&arg0->unk_60.up.x, 0.0f, 1.0f, 0.0f);
     func_8411EF2C(arg1);
     BattleAnim_InitActorFromActionFlags(D_84191208);
     BattleAnim_InitActorFromActionFlags(D_8419120C);
@@ -286,7 +286,7 @@ extern ActivePokemon *func_8411E164(ActivePokemon *);
 extern void func_841125F4(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_8410B578(f32);
-void func_84120D34(void *arg0, ActivePokemon *arg1)
+void func_84120D34(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1)
 {
   s32 temp_v1;
   (arg1->unk_7EA) = 0;
@@ -298,7 +298,7 @@ void func_84120D34(void *arg0, ActivePokemon *arg1)
   BattleAnim_InitActorFromActionFlags(D_84191208);
   BattleAnim_InitActorFromActionFlags(D_8419120C);
   func_841125F4(func_8411E164(arg1), 0); // PORT: was temp_v1, arg1 kept in an s32
-  Vec3f_SetComponentsDuplicate((f32 *) ((u8 *)arg0 + 0xC0), 0.0f, 1.0f, 0.0f);
+  Vec3f_SetComponentsDuplicate((f32 *) ((u8 *)&arg0->unk_60.up), 0.0f, 1.0f, 0.0f);
   temp_v1 = (arg1->displayObject.modelId);
   if ((temp_v1 != 0x32) && (((arg1->displayObject.modelId)) != 0x33))
   {
@@ -355,8 +355,6 @@ void func_84120E7C(ActivePokemon *arg0) {
 extern Vec3f D_84183C98;
 extern Vec3s D_84183CA4;
 extern void ModelAnim_SetFrame(u8 *, s16);
-extern void func_80037120(u8 *, u8 *, f32 *, s16 *, s16 *);
-extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 
 // Places each of the two attached objects on the line from arg0->unk_024 to its own
@@ -625,7 +623,7 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern f32 D_80087E50[];
 extern f32 D_80088E50[0x1000];
 void func_84121AB8(ActivePokemon *arg0) {
-    Vec3f_SetComponentsDuplicate((f32 *)(D_841911E0->camera + 0xC0), 0.0f, 1.0f, 0.0f);
+    Vec3f_SetComponentsDuplicate(&D_841911E0->camera->unk_60.up.x, 0.0f, 1.0f, 0.0f);
     (arg0->unk_5FE) = 0;
     (arg0->unk_600) = 0;
     (arg0->unk_5FC) = 0;
@@ -657,9 +655,9 @@ void func_84121B18(ActivePokemon *arg0) {
     BattleAnim_StepToS16((s16 *)&arg0->unk_5FC, 0x5B0, 0x3C);
     BattleAnim_StepToS16((s16 *)&arg0->unk_600, -0x8000, arg0->unk_5FC);
 
-    dx = *(f32 *)(D_841911E0->camera + 0xB4) - *(f32 *)(D_841911E0->camera + 0xA8);
-    dy = *(f32 *)(D_841911E0->camera + 0xB8) - *(f32 *)(D_841911E0->camera + 0xAC);
-    dz = *(f32 *)(D_841911E0->camera + 0xBC) - *(f32 *)(D_841911E0->camera + 0xB0);
+    dx = D_841911E0->camera->unk_60.at.x - D_841911E0->camera->unk_60.eye.x;
+    dy = D_841911E0->camera->unk_60.at.y - D_841911E0->camera->unk_60.eye.y;
+    dz = D_841911E0->camera->unk_60.at.z - D_841911E0->camera->unk_60.eye.z;
 
     distance = sqrtf(dx * dx + dy * dy + dz * dz);
 
@@ -669,9 +667,9 @@ void func_84121B18(ActivePokemon *arg0) {
 
     oneMinusCos = 1.0 - COSS(arg0->unk_600);
 
-    *(f32 *)(D_841911E0->camera + 0xC0) = (oneMinusCos * dirX * dirY) - (SINS(arg0->unk_600) * dirZ);
-    *(f32 *)(D_841911E0->camera + 0xC4) = COSS(arg0->unk_600) + ((oneMinusCos * dirY) * dirY);
-    *(f32 *)(D_841911E0->camera + 0xC8) = (SINS(arg0->unk_600) * dirX) + ((oneMinusCos * dirY) * dirZ);
+    D_841911E0->camera->unk_60.up.x = (oneMinusCos * dirX * dirY) - (SINS(arg0->unk_600) * dirZ);
+    D_841911E0->camera->unk_60.up.y = COSS(arg0->unk_600) + ((oneMinusCos * dirY) * dirY);
+    D_841911E0->camera->unk_60.up.z = (SINS(arg0->unk_600) * dirX) + ((oneMinusCos * dirY) * dirZ);
     if (arg0->displayObject.unk_024.y < 0.0f) {
         arg0->displayObject.unk_024.y = 0.0f;
     }
@@ -695,7 +693,7 @@ void func_84121CAC(ActivePokemon *arg0) {
         func_841202F0((s16 *)((u8 *)&arg0->afterimages[i].displayObject.unk_01E), (s16 *)&arg0->displayObject.unk_01E.x);
         Vec3f_SetComponentsDuplicate((f32 *)((u8 *)&arg0->afterimages[i].displayObject.unk_030), 1.0f, 1.0f, 1.0f);
         ModelAnim_SetFrame((u8 *)((u8 *)&arg0->afterimages[i].displayObject), (s16)((arg0->displayObject.unk_040.unk_08) >> 16));
-        ModelAnim_SetResourceAnimation(arg0->unk_5C0, (s32)((u8 *)&arg0->afterimages[i].displayObject), arg0->displayObject.unk_040.unk_00);
+        ModelAnim_SetResourceAnimation(arg0->unk_5C0, (u8 *)&arg0->afterimages[i].displayObject, /* PORT: was cast to s32 */ arg0->displayObject.unk_040.unk_00);
     }
 }
 
@@ -1212,7 +1210,6 @@ void func_84123A90(ActivePokemon *arg0) {
 /* mkdraft:func_84123B08 begin */
 extern f32 D_80087E50[];
 extern f32 D_80088E50[0x1000];
-extern void func_80037120(u8 *, u8 *, f32 *, s16 *, s16 *);
 extern void func_8411F1AC(ActivePokemon *, f32 *);
 extern void func_841203B4(f32 *, f32, f32);
 extern s32 BattleAnim_StepToS16(s16 *, s16, s16);
@@ -1233,7 +1230,7 @@ void func_84123B08(ActivePokemon *arg0) {
         func_841203B4((f32 *)&arg0->displayObject.unk_030.z, 0.2f, 0.5f);
         BattleAnim_StepToS16((s16 *)&arg0->unk_606, -0x4000, 0xAAA);
         if (arg0->unk_606 == -0x4000) {
-            func_80037120((D_841911E0->camera) + 0xB4, (D_841911E0->camera) + 0xA8, &sp34, &sp2E, &sp2C);
+            func_80037120(&D_841911E0->camera->unk_60.at, &D_841911E0->camera->unk_60.eye, &sp34, &sp2E, &sp2C);
             func_8411F1AC(arg0, sp44);
             arg0->unk_602 = arg0->unk_602 + 0x71C;
             temp_fv0 = D_80087E50[((u16)arg0->unk_602) >> 4] * 12.0f;

@@ -88,6 +88,15 @@ void func_84105250(u16 *, u16);
 // naming it in a local puts it in a global web register instead (score 130).
 
 
+// PORT: an effect word's pair (0x4000 set: D_84182A18, else D_84172A18) and list (0x8000 set: D_84182A30); the
+// decomp indexed D_84172A18 / D_84162A30 with the flag bit in the index.
+static u16 *Port_EffectPair(s32 word) {
+    return (word & 0x4000) ? D_84182A18[word - 0x4000] : D_84172A18[word];
+}
+static u16 *Port_EffectList(s32 word) {
+    return D_84182A30[word - 0x8000];
+}
+
 void func_841052AC(void) {
     s32 index;
     s32 flag;
@@ -97,36 +106,36 @@ void func_841052AC(void) {
     switch (D_84190188) {
     case 0:
         index = D_84190180;
-        flag = *(u16 *)(D_84182A5C + index * 8);
+        flag = D_84182A5C[index].effects[0];
         if (flag & 0x8000) {
-            func_84105250(D_84162A30[flag], index);
+            func_84105250(Port_EffectList(flag), index);
         } else if (flag & 0x4000) {
-            value = *(u16 *)(D_84172A18 + flag * 4);
+            value = Port_EffectPair(flag)[0];
             if (value & 0x8000) {
-                func_84105250(D_84162A30[value], index);
+                func_84105250(Port_EffectList(value), index);
             } else {
-                func_841051D8(*(u16 *)(D_84172A18 + flag * 4), index);
+                func_841051D8(value, index);
             }
         } else {
-            func_841051D8(*(u16 *)(D_84182A5C + index * 8), index);
+            func_841051D8(D_84182A5C[index].effects[0], index);
         }
         break;
     case 1:
         index = D_84190180;
-        value = *(u16 *)(D_84172A1A + *(u16 *)(D_84182A5C + index * 8) * 4);
+        value = Port_EffectPair(D_84182A5C[index].effects[0])[1];
         if (value & 0x8000) {
-            func_84105250(D_84162A30[value], index);
+            func_84105250(Port_EffectList(value), index);
         } else {
-            func_841051D8(*(u16 *)(D_84172A1A + *(u16 *)(D_84182A5C + index * 8) * 4), index);
+            func_841051D8(value, index);
         }
         break;
     case 2:
         index = D_84190180;
-        value = *(u16 *)(D_84182A5E + index * 8);
+        value = D_84182A5C[index].effects[1];
         if (value & 0x8000) {
-            func_84105250(D_84162A30[value], index);
+            func_84105250(Port_EffectList(value), index);
         } else {
-            func_841051D8(*(u16 *)(D_84182A5E + index * 8), index);
+            func_841051D8(value, index);
         }
         break;
     }
@@ -142,11 +151,11 @@ void func_8410545C(void) {
 
     if (D_84190190 != 0) {
         idx = D_8419018C;
-        value = *(u16 *)(D_84182A5C + idx * 8);
+        value = D_84182A5C[idx].effects[0]; // PORT: typed (were N64 strides)
         if (value & 0x8000) {
-            func_84105250(D_84162A30[value], idx);
+            func_84105250(Port_EffectList(value), idx);
         } else {
-            func_841051D8(*(u16 *)(D_84182A5C + idx * 8), idx);
+            func_841051D8(value, idx);
         }
         D_84190190 = 0;
     }
@@ -198,8 +207,8 @@ void func_841054D4(void) {
     }
 }
 
-extern void func_841092B8(u8 *);
-void func_841055D8(u8 *arg0) {
+extern void func_841092B8(void *);
+void func_841055D8(S1_unk_D_86002F34_00C *arg0) { // PORT: a camera node (was u8 *)
     func_841054D4();
     func_84105B90(arg0);
     func_841052AC();
@@ -212,18 +221,18 @@ void func_841055D8(u8 *arg0) {
 
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void func_84103394(void *);
-extern void func_84103478(u8 *);
-extern void func_8410933C(u8 *);
+extern void func_84103478(void *);
+extern void func_8410933C(void *);
 extern u8 *D_80094908;
 extern Gfx *D_800D0510;
-extern s32 D_84190074;
+extern unk_D_84190074 *D_84190074; // PORT: a pointer (was s32)
 
 
-void func_84105630(u8 *arg0, s32 arg1) {
+void func_84105630(S1_unk_D_86002F34_00C *arg0, s32 arg1) { // PORT: a camera node (was u8 *)
     // Active scene transform state. Geo_NodePerspective reads the same
     // projection (0x24, 0x28) and camera (0x60) fields.
     //@src/340C0.c
-    u8 *scene = D_80094908;
+    S1_unk_D_86002F34_00C *scene = D_80094908; // PORT: typed (was u8 *)
 
     switch (arg1) {
     case 0:
@@ -236,15 +245,15 @@ void func_84105630(u8 *arg0, s32 arg1) {
         break;
     case 3:
         func_8410933C(arg0);
-        gSPPerspNormalize(D_800D0510++, *(u16 *)(scene + 0x28));
-        gSPMatrix(D_800D0510++, *(u32 *)(scene + 0x24), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-        gSPMatrix(D_800D0510++, *(u32 *)(scene + 0x60), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
+        gSPPerspNormalize(D_800D0510++, scene->unk_24.perspNorm);
+        gSPMatrix(D_800D0510++, PORT_PHYS(scene->unk_24.mtx), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+        gSPMatrix(D_800D0510++, PORT_PHYS(scene->unk_60.p_mtxf), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
         gSPDisplayList(D_800D0510++, D_8416A1C0);
         func_84103394(scene);
         gSPDisplayList(D_800D0510++, D_8416A170);
         // Projection matrix occupies the last 0x60 bytes of the 0x5BE0-byte buffer.
-        guOrtho((Mtx *)(D_84190074 + 0x5B80), 0.0f, 320.0f, 0.0f, 240.0f, -2.0f, 2.0f, 1.0f);
-        gSPMatrix(D_800D0510++, (D_84190074 + 0x5B80) & 0x1FFFFFFF,
+        guOrtho((Mtx *)((u8 *)D_84190074 + 0x5B80), 0.0f, 320.0f, 0.0f, 240.0f, -2.0f, 2.0f, 1.0f);
+        gSPMatrix(D_800D0510++, PORT_PHYS((u8 *)D_84190074 + 0x5B80), // PORT: was (s32 + 0x5B80) & 0x1FFFFFFF
                   G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
         func_84103478(arg0);
         gSPDisplayList(D_800D0510++, D_8416A170);
@@ -255,8 +264,8 @@ void func_84105630(u8 *arg0, s32 arg1) {
     }
 }
 
-extern void func_84105630(u8 *, s32);
-s32 func_8410580C(s32 arg0, u8 *arg1, s32 arg2) {
+extern void func_84105630(S1_unk_D_86002F34_00C *, s32);
+s32 func_8410580C(s32 arg0, S1_unk_D_86002F34_00C *arg1, s32 arg2) { // PORT: arg1 is a camera node (was u8 *)
     switch (arg0) {
     case 0:
         func_84105120();

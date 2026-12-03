@@ -193,7 +193,7 @@ extern void Audio_SetChannelGroupCounts(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
 extern void func_84104818(u8 *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_373F70.c
 extern ActivePokemon *func_8411E188(s8 arg0);
 extern u8 D_84190218[];
-extern s32 D_84193DD0;
+extern u8 *D_84193DD0;
 
 // Per-frame particle-system update: picks the audio channel group when the sound state byte at
 // D_84193DD0+8 is one of 0x27/0x2B/0x86/0xB8, silences the 9 channel bytes of D_84190218, and then
@@ -1234,7 +1234,7 @@ void func_84102B3C(u8 *record, void *matrix, s32 type) {
 }
 
 extern ActivePokemon *func_8411E164(ActivePokemon *);
-extern s32 func_8411EF64(ActivePokemon *);
+extern GfxImage *func_8411EF64(ActivePokemon *);
 extern Gfx *D_800D0510;
 
 // Load the other player's color buffer as an RGBA16 texture.
@@ -1325,7 +1325,7 @@ extern u8 *D_8418CA20[];
 // PORT: func_80003240 is declared in memmap.h
 extern void func_8100348C();
 extern void func_84102E84(u16, u8 *);
-void func_841031F4(u8 *record, void *arg1, s32 matrix) {
+void func_841031F4(u8 *record, void *arg1, void *matrix) { // PORT: matrix is the camera node (was s32)
     s16 *id;
     u8 *entry;
     u8 *model;
@@ -1340,7 +1340,7 @@ void func_841031F4(u8 *record, void *arg1, s32 matrix) {
         type = *(u16 *)entry;
         count = *(u16 *)(entry + 2);
         draw = (void (*)(u8 *, s32))func_80003240(func_8100348C);
-        func_84102B3C(record, (void *)matrix, type);
+        func_84102B3C(record, matrix, type);
         for (i = 0; i < count; i++) {
             draw(record, *(s32 *)model);
             func_84102E84(*(u16 *)(model + 6), record);
@@ -1354,7 +1354,7 @@ extern Gfx *D_800D0510;
 // PORT: func_80003240 is declared in memmap.h
 extern void func_8100348C();
 extern void func_84102E84(u16, u8 *);
-void func_841032F0(u8 *record, s32 matrix) {
+void func_841032F0(u8 *record, void *matrix) { // PORT: matrix is the camera node (was s32)
     s32 pad[2]; // FAKE
     u8 *model;
     u16 type;
@@ -1363,15 +1363,15 @@ void func_841032F0(u8 *record, s32 matrix) {
     model = *(u8 **)(D_8418CB88 + 4);
     type = *(u16 *)D_8418CB88;
     draw = (void (*)(u8 *, s32))func_80003240(func_8100348C);
-    func_84102B3C(record, (void *)matrix, type);
+    func_84102B3C(record, matrix, type);
     draw(record, *(s32 *)model);
     func_84102E84(*(u16 *)(model + 6), record);
     gSPDisplayList(D_800D0510++, *(u32 *)(model + 8));
 }
 
 // PORT: D_80094910 is declared in 229E0.h (a ModelFrame *)
-extern void func_841031F4(u8 *, void *, s32);
-void func_84103394(s32 arg0) {
+extern void func_841031F4(u8 *, void *, void *);
+void func_84103394(void *arg0) { // PORT: the camera node (was s32)
     s32 i;
     s32 result;
     u8 *record;
@@ -1396,9 +1396,9 @@ void func_84103394(s32 arg0) {
     }
 }
 
-extern void func_841032F0(u8 *, s32);
-extern void func_841031F4(u8 *, void *, s32);
-void func_84103478(s32 arg0) {
+extern void func_841032F0(u8 *, void *);
+extern void func_841031F4(u8 *, void *, void *);
+void func_84103478(void *arg0) { // PORT: the camera node (was s32)
     s32 mask = 0x100800;
     s32 i;
     u8 *record;

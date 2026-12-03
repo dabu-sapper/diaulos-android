@@ -14,17 +14,15 @@ extern void func_841112C8(void);
 extern void func_84111248();
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
-extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
-extern void func_84120BB4(u8 *, ActivePokemon *);
+extern void func_84120BB4(S1_unk_D_86002F34_00C *, ActivePokemon *);
 extern void func_8410B884(u8 *, void *, BattleCameraController *, s16);
 extern u8 *D_84193DD0;
 extern void func_8411FEE8(s32);
 extern s32 D_841911EC;
-extern void func_8410C934(u8 *arg0, ActivePokemon *arg1, s16 arg2);
+extern void func_8410C934(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1, s16 arg2);
 extern void func_8410E73C();
-extern void func_8410B420(u8 *, ActivePokemon *, s16);
-extern void func_8410EA58(u8 *, void *, s16);
+extern void func_8410B420(S1_unk_D_86002F34_00C *, ActivePokemon *, s16);
+extern void func_8410EA58(S1_unk_D_86002F34_00C *, void *, s16);
 extern void func_8411EF20(ActivePokemon *);
 extern void func_8411EF08(ActivePokemon *arg0);
 extern void func_8411EFE4(ActivePokemon *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
@@ -32,7 +30,7 @@ extern void func_8410B104(void);
 extern void func_8410B578(f32 arg0);
 extern void func_8410E878(u8 *arg0, ActivePokemon *arg1);
 
-extern void func_8410D088(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_37A6E0.c
+extern void func_8410D088(S1_unk_D_86002F34_00C *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_37A6E0.c
 extern void func_8410E878(u8 *, ActivePokemon *);
 void BattleAnim_ModelDispatch_016(u8 *arg0, ActivePokemon *arg1) {
     *(f32 *)(arg0 + 0x2C) = 45.0f;
@@ -46,8 +44,8 @@ void BattleAnim_ModelDispatch_044(u8 *arg0, void *arg1) {
     func_8410E73C(arg0, arg1);
 }
 
-extern void func_8410B420(u8 *, ActivePokemon *, s16);
-extern void func_8410EA58(u8 *, void *, s16);
+extern void func_8410B420(S1_unk_D_86002F34_00C *, ActivePokemon *, s16);
+extern void func_8410EA58(S1_unk_D_86002F34_00C *, void *, s16);
 extern s32 D_841911EC;
 void BattleAnim_ModelDispatch_071(u8 *arg0, void *arg1) {
     D_841911E8 = func_8410B330(arg0);
@@ -116,7 +114,6 @@ void func_841113F8(ActivePokemon *arg0, s32 arg1) {
 extern Vec3f D_841839C0;
 extern Vec3f D_841839CC;
 extern void func_8002421C(s32, f32, s32);
-extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 extern u8 * D_84193DD0;
 void BattleAnim_UpdateAudioProjections(u8 *arg0, u8 *arg1) {
     Vec3f origin = D_841839C0;
@@ -130,7 +127,7 @@ void BattleAnim_UpdateAudioProjections(u8 *arg0, u8 *arg1) {
     func_80037120((u8 *)&D_84191208->displayObject.unk_024, (arg0 + 168), &distance, &angle, &pitch);
     func_8002421C(0, (f32)pitch, (s32)distance);
     if (*(u16 *)((u8 *)D_84193DD0 + 4) == 34 || *(u16 *)((u8 *)D_84193DD0 + 4) == 101) {
-        if (D_841910E1 & 16) {
+        if (D_841910E0.unk_00.unk_01 & 16) {
             func_80037120((u8 *)&D_8419120C->displayObject.unk_024, arg1 + 168, &distance, &angle, &pitch);
         } else {
             func_80037120((u8 *)&D_8419120C->displayObject.unk_024, (arg0 + 168), &distance, &angle, &pitch);
@@ -139,7 +136,7 @@ void BattleAnim_UpdateAudioProjections(u8 *arg0, u8 *arg1) {
         func_80037120((u8 *)&D_8419120C->displayObject.unk_024, (arg0 + 168), &distance, &angle, &pitch);
     }
     func_8002421C(1, (f32)pitch, (s32)distance);
-    if (D_841910E1 & 16) {
+    if (D_841910E0.unk_00.unk_01 & 16) {
         func_80037120(arg1 + 180, (arg1 + 168), &distance, &angle, &pitch);
         func_80037120(&origin, &reference, &reference_distance, &reference_angle, &reference_pitch);
         pitch = reference_pitch - pitch;
@@ -184,9 +181,6 @@ s32 func_84111868(s32 arg0, u8 *arg1, u8 *arg2) {
     return 0;
 }
 
-extern s32 D_84195208[];
-extern s32 D_841951F8[];
-extern s32 D_84195200[];
 // PORT: main_pool_alloc is declared in main_pool.h
 void BattleAnim_AllocateSideObjects(void) {
     D_84191200[0] = main_pool_alloc(sizeof(ActivePokemon), 0); // PORT: was 2040 (0x7F8), the N64 size
@@ -254,8 +248,8 @@ s32 func_84111C8C(ActivePokemon *arg0) {
     u8 *v0;
 
     v0 = arg0->displayObject.unk_000.unk_0C;
-    result = ((u8 *(*)(s32, s32)) *(u8 **)(v0 + 0x2C))(0, 0);
-    if ((*(u8 *)(result + 5) - 1 < 0) || (func_8411DC80(arg0->displayObject.modelId, (s32 *)D_84183A28, 0x12) != 0)) {
+    result = (u8 *)Port_ModelAnimationBank(v0, 0); // PORT: was a call through the asset's N64 +0x2C getter
+    if ((*(u8 *)(result + 5) - 1 < 0) || (func_8411DC80(arg0->displayObject.modelId, (s32 *)D_84183A28, 0x12) != 0)) { // PORT: the bank's eventCount (+5 on both)
         return 1;
     }
     return 0;
@@ -268,8 +262,8 @@ s32 func_84111CF8(ActivePokemon *arg0) {
     u8 *v0;
 
     v0 = arg0->displayObject.unk_000.unk_0C;
-    result = ((u8 *(*)(s32, s32)) *(u8 **)(v0 + 0x2C))(0, 0);
-    if ((*(u8 *)(result + 5) - 1 < 0) || (func_8411DC80(arg0->displayObject.modelId, (s32 *)D_84183A3C, 0x12) != 0)) {
+    result = (u8 *)Port_ModelAnimationBank(v0, 0); // PORT: was a call through the asset's N64 +0x2C getter
+    if ((*(u8 *)(result + 5) - 1 < 0) || (func_8411DC80(arg0->displayObject.modelId, (s32 *)D_84183A3C, 0x12) != 0)) { // PORT: the bank's eventCount (+5 on both)
         return 1;
     }
     return 0;
@@ -277,7 +271,6 @@ s32 func_84111CF8(ActivePokemon *arg0) {
 
 void func_84111D64(ActivePokemon *arg0, s32 arg1) {
     // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
-    extern s32 D_84190518;
     if (arg0->unk_658 == 0xFC) {
         ModelAnim_SetResourceAnimation(D_84190518, arg0, arg1);
     } else {
@@ -357,7 +350,7 @@ void func_8411200C(ActivePokemon *arg0) {
     } else if (temp == 0xA9) {
         func_84111D64(arg0, 7);
     } else {
-        func_84111D64(arg0, *(u8 *)((u8 *)(u32)arg0->animationRecords + 0x13D8));
+        func_84111D64(arg0, *(u8 *)((u8 *)arg0->animationRecords + 0x13D8));
     }
     func_84111DB4(arg0, 0);
 }
@@ -375,7 +368,7 @@ void func_841120AC(ActivePokemon *arg0, s32 arg1, s32 arg2) {
 }
 
 extern void func_84111D64(ActivePokemon *, s32);
-void func_84112158(ActivePokemon *arg0, s32 arg1) { func_84111D64(arg0, *(u8 *)((u8 *)(u32)arg0->animationRecords + arg1 * 0x14)); func_84111E50(arg0, *(s8 *)((u8 *)(u32)arg0->animationRecords + arg1 * 0x14 + 1)); func_84111DB4(arg0, 0); func_84111E80(arg0, 0); }
+void func_84112158(ActivePokemon *arg0, s32 arg1) { func_84111D64(arg0, *(u8 *)((u8 *)arg0->animationRecords + arg1 * 0x14)); func_84111E50(arg0, *(s8 *)((u8 *)arg0->animationRecords + arg1 * 0x14 + 1)); func_84111DB4(arg0, 0); func_84111E80(arg0, 0); }
 
 void BattleAnim_SetAnimationAndFrame(ActivePokemon *arg0, s32 animation, s32 event, s32 frame) {
     func_84111D64(arg0, animation);
@@ -386,8 +379,8 @@ void BattleAnim_SetAnimationAndFrame(ActivePokemon *arg0, s32 animation, s32 eve
 
 /* mkdraft:func_84112218 begin */
 void func_84112218(ActivePokemon *arg0, s32 arg1, s32 arg2) {
-    func_84111D64(arg0, *(u8 *)((u8 *)(u32)arg0->animationRecords + arg1 * 0x14));
-    func_84111E50(arg0, *(u8 *)((u8 *)(u32)arg0->animationRecords + arg1 * 0x14 + 1));
+    func_84111D64(arg0, *(u8 *)((u8 *)arg0->animationRecords + arg1 * 0x14));
+    func_84111E50(arg0, *(u8 *)((u8 *)arg0->animationRecords + arg1 * 0x14 + 1));
     func_84111DB4(arg0, arg2);
     func_84111E80(arg0, arg2);
 }
@@ -536,7 +529,6 @@ void func_84112704(ActivePokemon *arg0) {
     (arg0->unk_648) = (f32) (*(f32 *)((u8 *)(temp_v0) + (0x14)));
 }
 
-extern u8 *D_841910DC;
 extern void func_80003F74(u8 *, u8 *, u8 *, s32);
 void BattleAnim_LoadModelResource(ActivePokemon *arg0) {
     u8 *start;
@@ -573,7 +565,7 @@ void func_8411283C(ActivePokemon *arg0) {
         func_8003F114(elem, 0, arg0->unk_658, PokeIcon_GetLoadedGeometry(arg0->unk_5C0));
         index = func_8411E1F8(arg0);
         SceneObject_SetModelVariant(arg0, arg0->displayObject.modelId, *(u16 *)((u8 *)D_84193DD0 + (index << 4) + 0x14));
-        ModelAnim_SetResourceAnimation(arg0->unk_5C0, (s32)elem, 0);
+        ModelAnim_SetResourceAnimation(arg0->unk_5C0, elem, 0); // PORT: elem was cast to s32
         *(u8 *)(elem + 2) &= ~0x40;
         *(u8 *)(elem + 1) &= ~1;
     }
@@ -606,7 +598,7 @@ void func_841129E8(ActivePokemon *arg0, s16 arg1, s32 arg2) {
     func_8003F114(arg0, 0, arg1, arg2);
     index = func_8411E1F8(arg0);
     SceneObject_SetModelVariant(arg0, arg1,
-        *(u16 *)((u8 *)(u32)D_84193DD0 + (index << 4) + 0x14));
+        *(u16 *)((u8 *)D_84193DD0 + (index << 4) + 0x14));
 }
 
 /* mkdraft:func_84112A40 begin */
@@ -628,7 +620,7 @@ void func_84112A40(ActivePokemon *arg0) {
         index = func_8411E1F8(arg0);
         SceneObject_SetModelVariant(elem, arg0->displayObject.modelId, *(u16 *)((u8 *)D_84193DD0 + (index << 4) + 0x14));
         ModelAnim_SetFrame(elem, 0);
-        ModelAnim_SetResourceAnimation(arg0->unk_5C0, (s32)elem, 0);
+        ModelAnim_SetResourceAnimation(arg0->unk_5C0, elem, 0); // PORT: elem was cast to s32
         *(u8 *)(elem + 2) &= ~0x40;
         *(u8 *)(elem + 1) &= ~1;
     }
@@ -642,7 +634,6 @@ void func_84112B44(ActivePokemon *arg0) {
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_84108E00(ActivePokemon *, s32);
 extern void func_84112158(ActivePokemon *arg0, s32 arg1);
-extern s32 D_84190518;
 extern u8 * D_84193DD0;
 void BattleAnim_LoadSpecialModel(ActivePokemon *arg0) {
     if ((((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8(arg0)][1] & 4) != 0) {
@@ -655,7 +646,7 @@ void BattleAnim_LoadSpecialModel(ActivePokemon *arg0) {
         func_84112B44(arg0);
         func_84113014(arg0);
         func_8003F1DC(arg0);
-        func_841129E8(arg0, 252, **(s32 **)(*(u8 **)((u8 *)D_84190518 + 56) + 8));
+        func_841129E8(arg0, 252, PokeIcon_GetLoadedGeometry(D_84190518)); // PORT: read loadedModel->geometry[0] at N64 offsets
         func_84112158(arg0, 251);
         func_84112704(arg0);
         func_841242C0();
@@ -711,8 +702,8 @@ void func_84112E40(ActivePokemon *arg0) {
     extern ActivePokemon *func_8411F750(s32);
     s32 index;
 
-    index = func_8411E1F8(func_8411F750(*(u8 *)(u32)D_84193DD0)); // PORT: the actor went through the s32 local
-    if ((*(u16 *)((u8 *)(u32)D_84193DD0 + (index << 4) + 0x12) & 1) != 0) {
+    index = func_8411E1F8(func_8411F750(*(u8 *)D_84193DD0)); // PORT: the actor went through the s32 local
+    if ((*(u16 *)((u8 *)D_84193DD0 + (index << 4) + 0x12) & 1) != 0) {
         BattleAnim_LoadSpecialModel(arg0);
         return;
     }
@@ -727,7 +718,7 @@ void func_84112EAC(ActivePokemon *arg0) {
 }
 
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8411F558(u8 *, ActivePokemon *);
+extern void func_8411F558(S1_unk_D_86002F34_00C *, ActivePokemon *);
 extern void func_84112158(ActivePokemon *arg0, s32 arg1);
 extern void func_8411EFE4(ActivePokemon *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 void func_84112EDC(ActivePokemon *arg0) {
@@ -744,9 +735,9 @@ void func_84112EDC(ActivePokemon *arg0) {
     func_841242C0();
     func_8411EFE4(arg0);
     if (D_84191208 == arg0) {
-        func_8411F558(*(u8 **)(D_84193F88 + 0x168), arg0);
+        func_8411F558(D_84193F88->camera, arg0);
     } else {
-        func_8411F558(*(u8 **)(D_84193F8C + 0x168), arg0);
+        func_8411F558(D_84193F8C->camera, arg0);
     }
     func_84112A40(arg0);
     arg0->unk_7EA = 0;
@@ -758,15 +749,15 @@ void func_84112FD0(u8 *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
     func_80041FD0(arg0, arg1, arg2, arg3);
 }
 
-void func_84112FFC(ActivePokemon *arg0, s32 arg1) {
+void func_84112FFC(ActivePokemon *arg0, u8 *arg1) { // PORT: arg1 is a pointer (was s32)
     arg0->unk_678 = arg1;
 }
 
-void func_84113004(ActivePokemon *arg0, s32 arg1) {
+void func_84113004(ActivePokemon *arg0, u8 *arg1) { // PORT: arg1 is a pointer (was s32)
     arg0->unk_664 = arg1;
 }
 
-void func_8411300C(ActivePokemon *arg0, s32 arg1) {
+void func_8411300C(ActivePokemon *arg0, u8 *arg1) { // PORT: arg1 is a pointer (was s32)
     arg0->unk_668 = arg1;
 }
 
@@ -775,10 +766,25 @@ void func_8411300C(ActivePokemon *arg0, s32 arg1) {
 extern u8 _gp;
 extern u8 D_49B780[];
 extern void func_80003F74(u8 *, u8 *, u8 *, s32);
-extern void func_84112FFC(ActivePokemon *, s32);
-extern void func_84113004(ActivePokemon *, s32);
-extern void func_8411300C(ActivePokemon *, s32);
+extern void func_84112FFC(ActivePokemon *, u8 *);
+extern void func_84113004(ActivePokemon *, u8 *);
+extern void func_8411300C(ActivePokemon *, u8 *);
 
+
+// PORT: the per-species battle records func_84113014 copies from ROM stay big-endian; these swap the fields the
+// battle reads (the others are left as stored).
+static void Port_SwapSpeciesOffsets(u8 *p) { // 0x20 (unk_678): f32 x, y, z, 0xC; s16 0x10, 0x12
+    Port_SwapWords(p, 4);
+    Port_SwapHalves(p + 0x10, 2);
+}
+static void Port_SwapSpeciesScales(u8 *p) { // 0x30 (unk_664): f32 words
+    Port_SwapWords(p, 12);
+}
+static void Port_SwapSpeciesE98(u8 *p) { // 0x20 (unk_668): s16 0, 2; f32 4, 8, 0xC; s16 0x10, 0x12
+    Port_SwapHalves(p, 2);
+    Port_SwapWords(p + 4, 3);
+    Port_SwapHalves(p + 0x10, 2);
+}
 
 void func_84113014(ActivePokemon *arg0) {
     u8 *p1;
@@ -805,65 +811,63 @@ void func_84113014(ActivePokemon *arg0) {
     p4 = (u8 *)((s32)&D_49B780 - (0 - (((s32)((arg0->unk_658 * 0x50 - 0x50) + &D_8970)) & 0xFFFFFF)));
     if (arg0 == D_84191208) {
         func_80003F74(D_84193ED8 + func_8411E1F8(arg0) * 0x50, p4, p4 + 0x50, 0);
-        func_80003F74(D_84193DF8 + func_8411E1F8(arg0) * 0x20, p3, p3 + 0x20, 0);
-        func_80003F74(D_84193E38 + func_8411E1F8(arg0) * 0x30, p1, p1 + 0x30, 0);
+        func_80003F74(D_84193DF8 + func_8411E1F8(arg0) * 0x20, p3, p3 + 0x20, 0); Port_SwapSpeciesOffsets(D_84193DF8 + func_8411E1F8(arg0) * 0x20); // PORT
+        func_80003F74(D_84193E38 + func_8411E1F8(arg0) * 0x30, p1, p1 + 0x30, 0); Port_SwapSpeciesScales(D_84193E38 + func_8411E1F8(arg0) * 0x30); // PORT
         if (arg0->unk_658 != 0xFC) {
-            func_80003F74(D_84193E98 + func_8411E1F8(arg0) * 0x20, p2, p2 + 0x20, 0);
+            func_80003F74(D_84193E98 + func_8411E1F8(arg0) * 0x20, p2, p2 + 0x20, 0); Port_SwapSpeciesE98(D_84193E98 + func_8411E1F8(arg0) * 0x20); // PORT
         }
     } else {
         func_80003F74(D_84193ED8 + func_8411E1F8(arg0) * 0x50, p4, p4 + 0x50, 0);
-        func_80003F74(D_84193DF8 + func_8411E1F8(arg0) * 0x20, p3, p3 + 0x20, 0);
-        func_80003F74(D_84193E38 + func_8411E1F8(arg0) * 0x30, p1, p1 + 0x30, 0);
+        func_80003F74(D_84193DF8 + func_8411E1F8(arg0) * 0x20, p3, p3 + 0x20, 0); Port_SwapSpeciesOffsets(D_84193DF8 + func_8411E1F8(arg0) * 0x20); // PORT
+        func_80003F74(D_84193E38 + func_8411E1F8(arg0) * 0x30, p1, p1 + 0x30, 0); Port_SwapSpeciesScales(D_84193E38 + func_8411E1F8(arg0) * 0x30); // PORT
         if (arg0->unk_658 != 0xFC) {
-            func_80003F74(D_84193E98 + func_8411E1F8(arg0) * 0x20, p2, p2 + 0x20, 0);
+            func_80003F74(D_84193E98 + func_8411E1F8(arg0) * 0x20, p2, p2 + 0x20, 0); Port_SwapSpeciesE98(D_84193E98 + func_8411E1F8(arg0) * 0x20); // PORT
             *(f32 *)(D_84193E98 + func_8411E1F8(arg0) * 0x20 + 8) *= -1.0f;
             *(s16 *)(D_84193E98 + func_8411E1F8(arg0) * 0x20 + 2) *= -1;
             if (*(s16 *)(D_84193EAA + func_8411E1F8(arg0) * 0x20) != 0x200) {
                 p2 = (u8 *)((((s32)((*(s16 *)(D_84193EAA + func_8411E1F8(arg0) * 0x20) * 0x20 - 0x40) + &D_5730)) & 0xFFFFFF) + (s32)&D_49B780);
-                func_80003F74(D_84193E98 + func_8411E1F8(arg0) * 0x20, p2, p2 + 0x20, 0);
+                func_80003F74(D_84193E98 + func_8411E1F8(arg0) * 0x20, p2, p2 + 0x20, 0); Port_SwapSpeciesE98(D_84193E98 + func_8411E1F8(arg0) * 0x20); // PORT
             }
         }
     }
-    arg0->unk_67C = (s32)D_84193ED8 + func_8411E1F8(arg0) * 0x50;
-    func_84112FFC(arg0, (s32)D_84193DF8 + func_8411E1F8(arg0) * 0x20);
-    func_84113004(arg0, (s32)D_84193E38 + func_8411E1F8(arg0) * 0x30);
+    arg0->unk_67C = D_84193ED8 + func_8411E1F8(arg0) * 0x50; // PORT: the pointers here were s32
+    func_84112FFC(arg0, D_84193DF8 + func_8411E1F8(arg0) * 0x20);
+    func_84113004(arg0, D_84193E38 + func_8411E1F8(arg0) * 0x30);
     if (arg0->unk_658 != 0xFC) {
-        func_8411300C(arg0, (s32)D_84193E98 + func_8411E1F8(arg0) * 0x20);
+        func_8411300C(arg0, D_84193E98 + func_8411E1F8(arg0) * 0x20);
     }
 }
 
 s32 func_841133EC(ActivePokemon *arg0) {
-    extern u8 D_84193DDC;
-    return D_84193DDC & 0xD0;
+    return D_84193DD8.flags & 0xD0; // PORT: was D_84193DDC
 }
 
-extern u8 D_84193DDC;
-extern s32 func_8003F904(u8 *);
+extern s32 func_8003F904(SceneBackgroundRequest *);
 s32 func_84113400(ActivePokemon *arg0) {
-    func_8003F904(D_84193DD8);
-    return D_84193DDC & 0xC0;
+    func_8003F904(&D_84193DD8);
+    return D_84193DD8.flags & 0xC0; // PORT: was D_84193DDC
 }
 
-extern void func_8410373C(u8 *);
+extern void func_8410373C(SceneBackgroundRequest *);
 
 s32 func_84113430(ActivePokemon *arg0) {
     if (func_84113400(arg0) == 0) {
-        func_8410373C(D_84193DD8);
+        func_8410373C(&D_84193DD8);
         return 1;
     }
     return 0;
 }
 
-extern void func_84103640(u8 *, s32);
+extern void func_84103640(SceneBackgroundRequest *, s16);
 void func_8411346C(s32 arg0) {
     func_8411FEE8(0xFFFF);
-    func_84103640(D_84193DD8, 0);
+    func_84103640(&D_84193DD8, 0);
 }
 
-extern void func_84103694(s32, s16);
+extern void func_84103694(SceneBackgroundRequest *, s16);
 void func_841134A0(ActivePokemon *arg0) {
     func_8411FEE8(0xFFFF);
-    func_84103694((s32)D_84193DD8, arg0->unk_618);
+    func_84103694(&D_84193DD8, arg0->unk_618);
 }
 
 extern s32 func_80062D20(u8);
@@ -876,11 +880,11 @@ void func_841134D8(ActivePokemon *arg0) {
         }
     }
     func_84111C44();
-    func_84103694((s32)D_84193DD8, arg0->unk_618);
+    func_84103694(&D_84193DD8, arg0->unk_618);
 }
 
 void func_84113560(s32 arg0) {
-    func_84103694((s32)D_84193DD8, (s16)arg0);
+    func_84103694(&D_84193DD8, (s16)arg0);
 }
 
 extern u8 D_84190520[];
@@ -998,7 +1002,7 @@ void BattleAnim_Dispatch_190(ActivePokemon *arg0) {
     }
     func_841136E8(arg0);
     index = func_8411E1F8(arg0);
-    if ((*(u16 *)((u8 *)(u32)D_84193DD0 + (index << 4) + 0x12) & 8) != 0) {
+    if ((*(u16 *)((u8 *)D_84193DD0 + (index << 4) + 0x12) & 8) != 0) {
         Vec3f_SetComponentsDuplicate((f32 *)&arg0->displayObject.unk_030.x,
             0.8000000119f, 0.8000000119f, 0.8000000119f);
     }
@@ -1240,7 +1244,6 @@ void func_84114804(ActivePokemon *arg0) {
     }
 }
 
-f32 func_8410EB50();
 void BattleAnim_Dispatch_015(ActivePokemon *arg0) {
     (arg0->unk_618) = (u8) (*(u8 *)((u8 *)(D_84193DD0) + (8)));
     func_84111C44();
@@ -2355,13 +2358,13 @@ void func_841179C4(ActivePokemon *arg0) {
     temp_v0 = D_84193DD0[9] & 7;
     if ((temp_v0 != 6) && (temp_v0 != 2) && (temp_v0 != 5)) {
         func_84111D64(arg0,
-            *(u8 *)((u8 *)(u32)arg0->animationRecords + 0x13D8));
+            *(u8 *)((u8 *)arg0->animationRecords + 0x13D8));
         func_84111DB4(arg0, 0);
     }
 }
 
 extern void func_84111348(ActivePokemon *arg0, s32 arg1);
-extern void func_84120BB4(u8 *, ActivePokemon *);
+extern void func_84120BB4(S1_unk_D_86002F34_00C *, ActivePokemon *);
 void func_84117A24(ActivePokemon *arg0) {
 
     if (((arg0->unk_619 + 2) == arg0->unk_7E8) &&
@@ -2748,7 +2751,7 @@ void BattleAnim_Dispatch_064(ActivePokemon *arg0) {
 arg0->callbacks[D_841911F4] = D_84183D50;
 }
 
-extern void func_84103694(s32, s16);
+extern void func_84103694(SceneBackgroundRequest *, s16);
 extern void func_84113560(s32 arg0);
 extern void func_8411FEE8(s32);
 extern u8 * D_84193DD0;
@@ -2779,7 +2782,7 @@ void BattleAnim_DispatchCategoryRecord(ActivePokemon *arg0) {
         case 72: func_84113560(293); break;
         case 86: func_84113560(295); break;
         case 88: func_84113560(297); break;
-        case 89: func_84103694((s32)D_84193DD8, 195); break;
+        case 89: func_84103694(&D_84193DD8, 195); break;
     }
 arg0->callbacks[D_841911F4] = D_84183D50;
 }
@@ -3012,7 +3015,7 @@ void BattleAnim_Dispatch_197(ActivePokemon *arg0) {
 arg0->callbacks[D_841911F4] = D_84183D50;
 }
 
-extern void func_84103694(s32, s16);
+extern void func_84103694(SceneBackgroundRequest *, s16);
 extern void func_84111348(ActivePokemon *arg0, s32 arg1);
 extern void func_84113560(s32 arg0);
 extern void func_8411FEE8(s32);
@@ -3027,7 +3030,7 @@ void BattleAnim_DispatchDelayedCategory(ActivePokemon *arg0) {
     case 50: func_84113560(263); break;
     case 53: func_84113560(287); break;
     case 54: func_84113560(268); break;
-    case 48: func_84103694((s32)D_84193DD8, 275); break;
+    case 48: func_84103694(&D_84193DD8, 275); break;
     case 51: func_84113560(288); break;
     }
     switch (*(u16 *)(D_84193DD0 + 4)) {
@@ -3180,7 +3183,7 @@ void func_84119908(ActivePokemon *arg0) {
     s32 index;
 
     table = arg0->displayObject.unk_000.unk_0C;
-    local.saved = (*(u8 *(**)(s32, s32))(table + 0x2C))(0, 0);
+    local.saved = (u8 *)Port_ModelAnimationBank(table, 0); // PORT: was a call through the asset's N64 +0x2C getter
     arg0->unk_7E8 = 0;
     arg0->unk_7F6 = 0;
     func_84111C44();
@@ -3469,12 +3472,12 @@ void func_8411A310(ActivePokemon *arg0) {
     u8 *temp_v1;
     s32 temp_a3;
     temp_v0 = arg0->displayObject.unk_000.unk_0C;
-    temp_v1 = ((u8 * (*)(s32, s32))*(void **)(temp_v0 + 0x2C))(0, 0);
+    temp_v1 = (u8 *)Port_ModelAnimationBank(temp_v0, 0); // PORT: was a call through the asset's N64 +0x2C getter
     if (arg0->unk_7E8 >= arg0->unk_61A) {
         func_84111E50(arg0, *(s8 *)(arg0->animationRecords + 0x13C5));
         if (*(s8 *)(arg0->animationRecords + 0x13C5) >= 0) {
-            if (temp_v1[5] > 0) {
-                temp_a3 = *(u16 *)(arg0->displayObject.unk_054.unk_04 + 0xA) - 1;
+            if (temp_v1[5] > 0) { // the bank's eventCount (+5 on both)
+                temp_a3 = arg0->displayObject.unk_054.unk_04->unk_0A - 1; // PORT: typed (N64 +0xA)
                 if (temp_a3 < arg0->unk_61A) {
                     func_84111E80(arg0, temp_a3);
                 } else {
@@ -3700,7 +3703,7 @@ void BattleAnim_Dispatch_163(ActivePokemon *arg0) {
         arg0->unk_7E8 = 0;
         arg0->unk_7F6 = 1;
         index = func_8411E1F8(arg0);
-        if ((*(u16 *)((u8 *)(u32)D_84193DD0 + (index << 4) + 0x10) & 7) != 0) {
+        if ((*(u16 *)((u8 *)D_84193DD0 + (index << 4) + 0x10) & 7) != 0) {
             func_8410890C(0x100, arg0);
         }
 arg0->callbacks[D_841911F4] = D_84183D50;
@@ -4032,7 +4035,7 @@ void func_8411B710(ActivePokemon *arg0) {
     s32 index;
     if ((arg0->unk_7EC & 1) == 0) {
         index = func_8411E1F8(arg0);
-        arg0->unk_65C = *(u16 *)((u8 *)(u32)D_84193DD0 + (index << 4) + 0xC);
+        arg0->unk_65C = *(u16 *)((u8 *)D_84193DD0 + (index << 4) + 0xC);
     }
 }
 
@@ -4166,7 +4169,7 @@ void func_8411BAB8(ActivePokemon *arg0) {
     s32 index;
     if ((arg0->unk_7EC & 1) == 0) {
         index = func_8411E1F8(arg0);
-        arg0->unk_65C = *(u16 *)((u8 *)(u32)D_84193DD0 + (index << 4) + 0xC);
+        arg0->unk_65C = *(u16 *)((u8 *)D_84193DD0 + (index << 4) + 0xC);
     }
 }
 
@@ -4175,7 +4178,7 @@ extern u32 func_8003570C(void);
 extern s32 func_8006456C(s32);
 extern void func_84111248(void);
 extern void func_8411FEE8(s32);
-extern void func_8410C544(u8 *arg0, ActivePokemon *arg1, s32 arg2);// PORT: as defined in game/src/fragments/battle_engine/fragment79_37A6E0.c
+extern void func_8410C544(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1, s32 arg2);// PORT: as defined in game/src/fragments/battle_engine/fragment79_37A6E0.c
 extern u8 * D_84193DD0;
 void BattleAnim_InitializePackedModelState(ActivePokemon *arg0) {
     extern u8 D_84183AA8[];
@@ -4225,7 +4228,7 @@ arg0->callbacks[D_841911F4] = D_84183D50;
     }
 }
 
-extern void func_8410C720(u8 *, ActivePokemon *, f32, f32, f32, s32);
+extern void func_8410C720(S1_unk_D_86002F34_00C *, ActivePokemon *, f32, f32, f32, s32);
 extern void func_80023A3C(s32, s32, s32);
 extern void func_80024480(s16, s32);
 extern s32 func_8006456C(s32);
@@ -4348,10 +4351,10 @@ void BattleAnim_UpdateCategoryCameraSequence(ActivePokemon *arg0) {
     }
 }
 
-extern void func_8410C720(u8 *, ActivePokemon *, f32, f32, f32, s32);
+extern void func_8410C720(S1_unk_D_86002F34_00C *, ActivePokemon *, f32, f32, f32, s32);
 
 /* mkdraft:func_8411C1D4 begin */
-extern void func_8410C720(u8 *, ActivePokemon *, f32, f32, f32, s32);
+extern void func_8410C720(S1_unk_D_86002F34_00C *, ActivePokemon *, f32, f32, f32, s32);
 
 
 void func_8411C1D4(ActivePokemon *arg0, BattleCameraController *arg1, s32 arg2) {
@@ -4396,7 +4399,7 @@ arg0->callbacks[D_841911F4] = D_84183D50;
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-void func_8410C544(u8 *arg0, ActivePokemon *arg1, s32 arg2);               /* extern */ // PORT: as defined in game/src/fragments/battle_engine/fragment79_37A6E0.c
+void func_8410C544(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1, s32 arg2);               /* extern */ // PORT: as defined in game/src/fragments/battle_engine/fragment79_37A6E0.c
 
 void func_8411C310(ActivePokemon *arg0) {
     func_84112158(D_84191208, 0xFC);
@@ -4425,7 +4428,7 @@ extern void func_80024480(s16, s32);
 extern s32 func_8006456C(s32);
 extern void func_8410890C(s32, ActivePokemon *);
 extern void func_84108A10(ActivePokemon *);
-extern void func_8410C544(u8 *arg0, ActivePokemon *arg1, s32 arg2);// PORT: as defined in game/src/fragments/battle_engine/fragment79_37A6E0.c
+extern void func_8410C544(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1, s32 arg2);// PORT: as defined in game/src/fragments/battle_engine/fragment79_37A6E0.c
 extern void func_84111248(void);
 extern void func_841112C8(void);
 extern void func_84111348(ActivePokemon *arg0, s32 arg1);
@@ -4507,7 +4510,7 @@ void BattleAnim_UpdateSideTrackViewportTransition(ActivePokemon *arg0) {
     }
 }
 
-extern void func_8410C400(u8 *, void *, f32, f32, f32, s32);
+extern void func_8410C400(S1_unk_D_86002F34_00C *, void *, f32, f32, f32, s32);
 extern void func_8410B884(u8 *arg0, void *arg1, BattleCameraController *arg2, s16 arg3);
 void func_8411C7B8(ActivePokemon *arg0, void *arg1, s32 arg2) {
     *(s16 *)((u8 *)arg1 + 0x98) = 0;
@@ -4802,8 +4805,6 @@ void BattleAnim_Dispatch_211(ActivePokemon *arg0) {
 arg0->callbacks[D_841911F4] = D_84183D50;
 }
 
-extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
-extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
 extern void func_84111348(ActivePokemon *arg0, s32 arg1);
 extern void func_8411FEE8(s32);
 void func_8411D388(ActivePokemon *arg0) {
@@ -4814,8 +4815,8 @@ void func_8411D388(ActivePokemon *arg0) {
 
     switch (arg0->unk_7F6) {
     case 0:
-        Camera_ComputeEyeFromAngles(D_841904DC, (u8 *)position, D_841911E0->unk_40, D_841911E0->unk_3C, D_841911E0->unk_3E);
-        func_80037120((s32)D_841904D0, (s32)position, (s32 *)&distance, &angleY, &angleX);
+        Camera_ComputeEyeFromAngles(&D_84190428.unk_60.at, (u8 *)position, D_841911E0->unk_40, D_841911E0->unk_3C, D_841911E0->unk_3E);
+        func_80037120(&D_84190428.unk_60.eye, position, (f32 *)&distance, &angleY, &angleX);
         if ((distance <= 1.75f) && (arg0->unk_7E8 >= 6)) {
             arg0->unk_7E8 = 0;
             arg0->unk_7F6 = 1;
@@ -4935,7 +4936,7 @@ void func_8411D65C(void) {
 }
 
 // PORT: func_800428F8 is declared in port_types.h
-extern void func_8003F818(s32 *, s32);
+extern void func_8003F818(SceneBackgroundRequest *, void *);
 extern s32 func_8006456C(s32);
 extern void func_841125A4(ActivePokemon *arg0);
 extern void func_8411EFE4(ActivePokemon *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
@@ -4960,7 +4961,7 @@ void BattleAnim_InitializeActorFromSide(ActivePokemon *arg0) {
     func_841242C0();
     if (arg0->unk_658 == 50 || arg0->unk_658 == 51) arg0->displayObject.unk_000.unk_02 &= ~0x40;
     if (arg0 == D_84191208) func_841125A4(arg0);
-    func_8003F818((s32 *)D_84193DD8, D_8419051C);
+    func_8003F818(&D_84193DD8, D_8419051C);
     func_8411EFE4(arg0);
     func_841125A4(arg0);
     func_8411283C(arg0);

@@ -171,7 +171,6 @@ void func_84148A4C(u8 *arg0) {
     } while (i != 0xFC);
 }
 
-extern u8 *D_84195208[];
 void func_84148AC8(u8 *arg0) {
     s32 i;
 
@@ -194,7 +193,6 @@ void func_84148B40(u8 *arg0) {
     }
 }
 
-extern u8 *D_841951F8[];
 u8 func_84148BB4(u8 arg0) {
     u8 index;
     s32 result;
@@ -258,15 +256,13 @@ s32 func_84148C74(u8 arg0) {
 }
 /* mkdraft:func_84148C74 end */
 
-extern u8 *D_841951F8[];
-extern u8 func_80062CE0(u8);
+extern s32 *func_80062CE0(u8); // PORT: returns a pointer (was declared u8)
 extern s32 func_84156800(u8 *, s32);
 extern void func_84149D54(void *, u8, u8);
 extern void func_841485A4(u8 *, u16, u16);
 extern void func_84154820(u8, u8);
 extern u32 func_8003570C(void);
 extern void func_841557B0(void);
-extern u8 *D_84195200[];
 void func_84148D54(u8 arg0) {
     u8 m;
     u8 r3;
@@ -380,8 +376,6 @@ void func_84148D54(u8 arg0) {
 
 
 /* mkdraft:func_84149294 begin */
-extern u8 *D_841951F8[];
-extern u8 *D_84195208[];
 extern void func_84148D54(u8);
 // The definition takes a u8 battler index (//@src/fragments/79/fragment79_3B9B80.c),
 // but this prototype is s32 so that IDO passes the index through instead of
@@ -564,7 +558,6 @@ void func_841497E8(void *arg0) {
 }
 
 
-extern u8 *D_841951F0;
 
 // Same code as fragment80's MoveDamage_ApplyEffect_fragment80; GS reads the level at
 // 0xC and HP at 0x28 of the Pokemon records, and effect 41 deals the move's power only

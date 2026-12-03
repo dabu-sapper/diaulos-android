@@ -360,10 +360,6 @@ Gfx* DoubleTextureTrail_LoadTextures(Gfx* arg0, S1_DoubleTextureTrail* arg1) {
     return arg0;
 }
 
-typedef struct {
-    u8 unk_00[168];
-    S1_Vec3f eye;
-} TrailCameraView;
 extern s32 func_800711B0(void);
 extern Gfx *func_84163380(Gfx *, S1_Vec3f *, S1_Vec3f *, S1_Vec3f *, f32, u8, u8, u8, u8);
 extern void Gfx_SetCombineMode(Gfx *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -379,13 +375,13 @@ Gfx* DoubleTextureTrail_DrawAll(Gfx* gfx) {
     S1_Vec3f first_position;
     S1_Vec3f last_position;
     S1_Vec3f camera_eye;
-    TrailCameraView* camera;
+    S1_unk_D_86002F34_00C *camera;
     s32 texture_v;
     Vtx* vertex;
     void *vertex_buffer_address; // PORT: a pointer (was 32-bit)
     f32 vertex_angle;
 
-    camera = (TrailCameraView *)func_841094A4();
+    camera = func_841094A4();
     trail = (S1_DoubleTextureTrail *)D_84187D40;
 
     for (i = 0; i < 4; i++, trail++) {
@@ -427,9 +423,9 @@ Gfx* DoubleTextureTrail_DrawAll(Gfx* gfx) {
             if ((trail->unk_086.r | trail->unk_086.g | trail->unk_086.b | trail->unk_086.a) != 0) {
                 last_position = trail->unk_0B0[9].unk_10;
                 first_position = trail->unk_0B0[0].unk_10;
-                camera_eye.x = camera->eye.x;
-                camera_eye.y = camera->eye.y;
-                camera_eye.z = camera->eye.z;
+                camera_eye.x = camera->unk_60.eye.x;
+                camera_eye.y = camera->unk_60.eye.y;
+                camera_eye.z = camera->unk_60.eye.z;
                 gfx = func_84163380(gfx, &first_position, &last_position, &camera_eye, 20.0f, trail->unk_086.r, trail->unk_086.g,
                                      trail->unk_086.b, trail->unk_086.a * trail->unk_08C);
             }

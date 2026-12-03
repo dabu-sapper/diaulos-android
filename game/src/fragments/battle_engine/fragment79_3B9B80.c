@@ -9,7 +9,6 @@ void func_8414FB24(u8*);
 extern u8 func_84154B24(void);
 extern void func_80003F74(void *, void *, void *, s32);
 extern u8 D_15833A0[];
-extern u8 *D_841951F8[];
 
 // Copies the 0x44-byte record arg1 (1-based) of D_15833A0 into this side's
 // block at +0x49C, after clearing it.  arg1 == 0xFF leaves the block alone,
@@ -37,7 +36,6 @@ void func_8414A2F0(u8 arg0, volatile u8 arg1) {
     }
 }
 
-extern u8 *D_841951F8[];
 u8 *func_8414A3A0(u8 arg0) {
     return D_841951F8[arg0] + 0x49C;
 }
@@ -106,8 +104,6 @@ void func_8414A4E4(u8 *arg0, u8 arg1, u8 arg2, u8 arg3) {
 }
 
 extern u8 func_80062D20(u8);
-extern u8 *D_84195200[];
-extern u8 *D_84195208[];
 extern u8 *func_8414A3A0(u8);
 extern void func_841485A4(u8 *, u16, u16);
 extern u8 *func_84154B64(u8);
@@ -278,8 +274,6 @@ void func_8414A59C(u8 *recp, u8 side) {
 #undef rec
 
 /* mkdraft:func_8414B574 begin */
-extern u8 *D_841951F8[];
-extern u8 *D_84195208[];
 extern u8 func_84154B24(void);
 extern void func_84149294(u8);
 extern void func_8414A440(u8 *, u8, u8);
@@ -358,9 +352,7 @@ void func_8414B73C(void) {
     }
 }
 
-extern u8 *D_84195200[];
 extern u32 func_8414A258(void);
-extern u8 * D_84195208[];
 s32 func_8414B7BC(u8 side) {
     s32 result;
 
@@ -378,7 +370,6 @@ s32 func_8414B7BC(u8 side) {
 }
 
 extern u32 func_8414A258(void);
-extern u8 * D_84195208[];
 s32 func_8414B878(u8 side) {
     u8 other;
     s32 result = 0;
@@ -398,7 +389,6 @@ s32 func_8414B878(u8 side) {
 }
 
 /* mkdraft:func_8414B958 begin */
-extern u8 *D_84195208[];
 extern u32 func_8414A258(void);
 
 s32 func_8414B958(u8 arg0) {
@@ -579,7 +569,7 @@ s32 func_8414C048(u8 arg0, u8 arg1, u8 arg2) {
     }
     if (D_84195256[(u32)arg0 * 24] != 5) {
         /* D_8419520C names slot 1 of the two-pointer record table. */
-        if ((*(u8 **)((u8 *)D_8419520C + -((s32)arg0 * (s32)sizeof(D_8419520C[0]))))[17] & 0x80) {
+        if (D_84195208[1 - arg0][17] & 0x80 /* PORT: the other side */) {
             return 0;
         }
         if (D_84195208[arg0][27] > 0) {
@@ -594,7 +584,6 @@ s32 func_8414C048(u8 arg0, u8 arg1, u8 arg2) {
 /* mkdraft:func_8414C048 end */
 
 extern u8 func_84154B24(void);
-extern u8 *D_841951F8[];
 extern s32 func_8414BF94(u8, u8);
 extern s32 func_8414BF10(u8, u8);
 extern s32 func_8414C048(u8, u8, u8);

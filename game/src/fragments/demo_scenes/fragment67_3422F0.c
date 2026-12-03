@@ -1,14 +1,15 @@
 #include "global.h"
+#include "geo_camera.h" // PORT: SceneDirectionalLight, the camera
 #include "fragment67.h"
 
 
 s32 func_829057F0(s32 arg0, u8 *arg1) {
     if (arg0 == 2) {
-        arg1[0x18] = 0xFF;
-        arg1[0x19] = 0xFF;
-        arg1[0x1A] = 0xFF;
-        *(s16 *)(arg1 + 0x1C) = D_82919D2E + 0x2000;
-        *(s16 *)(arg1 + 0x1E) = D_82919D30 + 0x2000;
+        ((SceneDirectionalLight *)arg1)->color.r = 0xFF;
+        ((SceneDirectionalLight *)arg1)->color.g = 0xFF;
+        ((SceneDirectionalLight *)arg1)->color.b = 0xFF;
+        ((SceneDirectionalLight *)arg1)->pitch = D_82919D2E + 0x2000;
+        ((SceneDirectionalLight *)arg1)->yaw = D_82919D30 + 0x2000;
     }
     return 0;
 }
@@ -24,29 +25,29 @@ s32 func_82905830(s32 arg0, u8 *arg1) {
     s16 pad0;
     s16 pad1;
     s16 pad2;
-    s16 sp30;
+    f32 sp30; // PORT: the distance func_80037120 stores (was s16, which the f32 store overran)
     s16 sp2E;
     s16 sp2C;
 
     if (arg0 == 0) {
-        arg1[0x18] = D_829120C0[D_82919D24 * 12];
-        arg1[0x19] = D_829120C0[D_82919D24 * 12 + 1];
-        arg1[0x1A] = D_829120C0[D_82919D24 * 12 + 2];
+        ((SceneDirectionalLight *)arg1)->color.r = D_829120C0[D_82919D24 * 12];
+        ((SceneDirectionalLight *)arg1)->color.g = D_829120C0[D_82919D24 * 12 + 1];
+        ((SceneDirectionalLight *)arg1)->color.b = D_829120C0[D_82919D24 * 12 + 2];
     }
     if (arg0 == 2) {
         if ((((Color_RGBA8 *)D_82919DD0)->r & ((Color_RGBA8 *)D_82919DD0)->g &
              ((Color_RGBA8 *)D_82919DD0)->b) == 0xFF) {
-            arg1[0x18] = D_829120C0[D_82919D24 * 12];
-            arg1[0x19] = D_829120C0[D_82919D24 * 12 + 1];
-            arg1[0x1A] = D_829120C0[D_82919D24 * 12 + 2];
+            ((SceneDirectionalLight *)arg1)->color.r = D_829120C0[D_82919D24 * 12];
+            ((SceneDirectionalLight *)arg1)->color.g = D_829120C0[D_82919D24 * 12 + 1];
+            ((SceneDirectionalLight *)arg1)->color.b = D_829120C0[D_82919D24 * 12 + 2];
         } else {
-            arg1[0x18] = (((Color_RGBA8 *)D_82919DD0)->r * D_829120C0[D_82919D24 * 12]) / 255;
-            arg1[0x19] = (((Color_RGBA8 *)D_82919DD0)->g * D_829120C0[D_82919D24 * 12 + 1]) / 255;
-            arg1[0x1A] = (((Color_RGBA8 *)D_82919DD0)->b * D_829120C0[D_82919D24 * 12 + 2]) / 255;
+            ((SceneDirectionalLight *)arg1)->color.r = (((Color_RGBA8 *)D_82919DD0)->r * D_829120C0[D_82919D24 * 12]) / 255;
+            ((SceneDirectionalLight *)arg1)->color.g = (((Color_RGBA8 *)D_82919DD0)->g * D_829120C0[D_82919D24 * 12 + 1]) / 255;
+            ((SceneDirectionalLight *)arg1)->color.b = (((Color_RGBA8 *)D_82919DD0)->b * D_829120C0[D_82919D24 * 12 + 2]) / 255;
         }
-        func_80037120((u8 *)D_80094908 + 0xB4, (u8 *)D_80094908 + 0xA8, &sp30, &sp2E, &sp2C);
-        *(s16 *)(arg1 + 0x1C) = sp2E + 0x2000;
-        *(s16 *)(arg1 + 0x1E) = sp2C - 0x2000;
+        func_80037120(&((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.at, &((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.eye, /* PORT: typed (N64 +0xB4 / +0xA8) */ &sp30, &sp2E, &sp2C);
+        ((SceneDirectionalLight *)arg1)->pitch = sp2E + 0x2000;
+        ((SceneDirectionalLight *)arg1)->yaw = sp2C - 0x2000;
     }
     return 0;
 }
@@ -67,29 +68,29 @@ s32 func_82905A88(s32 arg0, u8 *arg1) {
     s16 pad0;
     s16 pad1;
     s16 pad2;
-    s16 sp30;
+    f32 sp30; // PORT: the distance func_80037120 stores (was s16, which the f32 store overran)
     s16 sp2E;
     s16 sp2C;
 
     if (arg0 == 0) {
-        arg1[0x18] = D_829120C0[D_82919D24 * 12 + 4];
-        arg1[0x19] = D_829120C0[D_82919D24 * 12 + 5];
-        arg1[0x1A] = D_829120C0[D_82919D24 * 12 + 6];
+        ((SceneDirectionalLight *)arg1)->color.r = D_829120C0[D_82919D24 * 12 + 4];
+        ((SceneDirectionalLight *)arg1)->color.g = D_829120C0[D_82919D24 * 12 + 5];
+        ((SceneDirectionalLight *)arg1)->color.b = D_829120C0[D_82919D24 * 12 + 6];
     }
     if (arg0 == 2) {
         if ((((Color_RGBA8 *)(D_82919DD0 + 4))->r & ((Color_RGBA8 *)(D_82919DD0 + 4))->g &
              ((Color_RGBA8 *)(D_82919DD0 + 4))->b) == 0xFF) {
-            arg1[0x18] = D_829120C0[D_82919D24 * 12 + 4];
-            arg1[0x19] = D_829120C0[D_82919D24 * 12 + 5];
-            arg1[0x1A] = D_829120C0[D_82919D24 * 12 + 6];
+            ((SceneDirectionalLight *)arg1)->color.r = D_829120C0[D_82919D24 * 12 + 4];
+            ((SceneDirectionalLight *)arg1)->color.g = D_829120C0[D_82919D24 * 12 + 5];
+            ((SceneDirectionalLight *)arg1)->color.b = D_829120C0[D_82919D24 * 12 + 6];
         } else {
-            arg1[0x18] = (((Color_RGBA8 *)(D_82919DD0 + 4))->r * D_829120C0[D_82919D24 * 12 + 4]) / 255;
-            arg1[0x19] = (((Color_RGBA8 *)(D_82919DD0 + 4))->g * D_829120C0[D_82919D24 * 12 + 5]) / 255;
-            arg1[0x1A] = (((Color_RGBA8 *)(D_82919DD0 + 4))->b * D_829120C0[D_82919D24 * 12 + 6]) / 255;
+            ((SceneDirectionalLight *)arg1)->color.r = (((Color_RGBA8 *)(D_82919DD0 + 4))->r * D_829120C0[D_82919D24 * 12 + 4]) / 255;
+            ((SceneDirectionalLight *)arg1)->color.g = (((Color_RGBA8 *)(D_82919DD0 + 4))->g * D_829120C0[D_82919D24 * 12 + 5]) / 255;
+            ((SceneDirectionalLight *)arg1)->color.b = (((Color_RGBA8 *)(D_82919DD0 + 4))->b * D_829120C0[D_82919D24 * 12 + 6]) / 255;
         }
-        func_80037120((u8 *)D_80094908 + 0xB4, (u8 *)D_80094908 + 0xA8, &sp30, &sp2E, &sp2C);
-        *(s16 *)(arg1 + 0x1C) = -0x2000 - sp2E;
-        *(s16 *)(arg1 + 0x1E) = sp2C + 0x6000;
+        func_80037120(&((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.at, &((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.eye, /* PORT: typed (N64 +0xB4 / +0xA8) */ &sp30, &sp2E, &sp2C);
+        ((SceneDirectionalLight *)arg1)->pitch = -0x2000 - sp2E;
+        ((SceneDirectionalLight *)arg1)->yaw = sp2C + 0x6000;
     }
     return 0;
 }
@@ -98,29 +99,29 @@ s32 func_82905A88(s32 arg0, u8 *arg1) {
 // func_82905830's color step for the row's third color and the third tint.
 s32 func_82905CE4(s32 arg0, u8 *arg1) {
     if (arg0 == 0) {
-        arg1[0x18] = D_829120C0[D_82919D24 * 12 + 8];
-        arg1[0x19] = D_829120C0[D_82919D24 * 12 + 9];
-        arg1[0x1A] = D_829120C0[D_82919D24 * 12 + 10];
+        ((SceneDirectionalLight *)arg1)->color.r = D_829120C0[D_82919D24 * 12 + 8];
+        ((SceneDirectionalLight *)arg1)->color.g = D_829120C0[D_82919D24 * 12 + 9];
+        ((SceneDirectionalLight *)arg1)->color.b = D_829120C0[D_82919D24 * 12 + 10];
     }
     if (arg0 == 2) {
         if ((((Color_RGBA8 *)(D_82919DD0 + 8))->r & ((Color_RGBA8 *)(D_82919DD0 + 8))->g &
              ((Color_RGBA8 *)(D_82919DD0 + 8))->b) == 0xFF) {
-            arg1[0x18] = D_829120C0[D_82919D24 * 12 + 8];
-            arg1[0x19] = D_829120C0[D_82919D24 * 12 + 9];
-            arg1[0x1A] = D_829120C0[D_82919D24 * 12 + 10];
+            ((SceneDirectionalLight *)arg1)->color.r = D_829120C0[D_82919D24 * 12 + 8];
+            ((SceneDirectionalLight *)arg1)->color.g = D_829120C0[D_82919D24 * 12 + 9];
+            ((SceneDirectionalLight *)arg1)->color.b = D_829120C0[D_82919D24 * 12 + 10];
         } else {
-            arg1[0x18] = (((Color_RGBA8 *)(D_82919DD0 + 8))->r * D_829120C0[D_82919D24 * 12 + 8]) / 255;
-            arg1[0x19] = (((Color_RGBA8 *)(D_82919DD0 + 8))->g * D_829120C0[D_82919D24 * 12 + 9]) / 255;
-            arg1[0x1A] = (((Color_RGBA8 *)(D_82919DD0 + 8))->b * D_829120C0[D_82919D24 * 12 + 10]) / 255;
+            ((SceneDirectionalLight *)arg1)->color.r = (((Color_RGBA8 *)(D_82919DD0 + 8))->r * D_829120C0[D_82919D24 * 12 + 8]) / 255;
+            ((SceneDirectionalLight *)arg1)->color.g = (((Color_RGBA8 *)(D_82919DD0 + 8))->g * D_829120C0[D_82919D24 * 12 + 9]) / 255;
+            ((SceneDirectionalLight *)arg1)->color.b = (((Color_RGBA8 *)(D_82919DD0 + 8))->b * D_829120C0[D_82919D24 * 12 + 10]) / 255;
         }
     }
     return 0;
 }
 
 s32 func_82905EE4(s32 arg0, u8 *arg1) {
-    arg1[0x18] = 100;
-    arg1[0x19] = 100;
-    arg1[0x1A] = 100;
+    ((SceneDirectionalLight *)arg1)->color.r = 100;
+    ((SceneDirectionalLight *)arg1)->color.g = 100;
+    ((SceneDirectionalLight *)arg1)->color.b = 100;
     return 0;
 }
 

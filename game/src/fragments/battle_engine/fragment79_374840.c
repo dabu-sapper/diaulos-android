@@ -7,7 +7,7 @@ s32 func_84104FB0(u8 *arg0) {
 }
 
 extern u8 *D_8009491C;
-extern s32 func_8411EF64(ActivePokemon *);
+extern GfxImage *func_8411EF64(ActivePokemon *);
 Gfx *func_84104FB8(Gfx *gfx, s32 frame) {
     u8 *tex = (u8 *)func_8411EF64(*(s32 *)(func_84104FB0(D_8009491C) + 8));
     u32 width = *(u16 *)(tex + 4);

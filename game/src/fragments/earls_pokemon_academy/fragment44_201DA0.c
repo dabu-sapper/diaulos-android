@@ -185,7 +185,7 @@ void func_8AF13B30(void *arg0) {
 }
 /* mkdraft:func_8AF13B30 end */
 
-extern s32 func_80064800(u8 arg0);
+extern u8 *func_80064800(u8 arg0);
 extern u8 func_80062F68(u8 arg0);
 extern u8 func_80063014(u8 arg0);
 extern s32 func_80063BF4(u8 arg0, u8 arg1);

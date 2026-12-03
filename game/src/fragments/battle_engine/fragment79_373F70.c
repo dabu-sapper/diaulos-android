@@ -13,7 +13,7 @@ extern Vec3f D_800948E4; // PORT: the unit scale, typed as in 229E0.h (was u8[])
 extern u8 D_800948D0[];
 void func_841046E0(u8 *arg0) {
     GeoNode_CreateModelPart(0, arg0, -1, D_800948D0, D_800948DC, (u8 *)&D_800948E4);
-    func_80038F8C(D_84190030, arg0);
+    func_80038F8C((u8 *)&D_84190030, arg0);
     arg0[1] &= 0xFFFE;
 }
 
@@ -21,10 +21,10 @@ void func_841046E0(u8 *arg0) {
 void func_8410474C(void) {
     s32 i;
 
-    GeoNode_CreateContainer(0, D_84190030);
-    for (i = 0; i < 32; i++) {
-        func_841046E0(&D_8418D2A0[i * 0x16C]);
-        *(u32 *)&D_8418D2A0[i * 0x16C + 0x168] = 0;
+    GeoNode_CreateContainer(0, &D_84190030);
+    for (i = 0; i < 32; i++) { // PORT: indexes the typed shapes (was a 0x16C-byte stride)
+        func_841046E0((u8 *)&D_8418D2A0[i].shape);
+        D_8418D2A0[i].inUse = 0;
     }
 }
 
@@ -43,13 +43,13 @@ u8 *func_841047AC(void) {
     entry = NULL;
     i = 0;
     do {
-        if (*(s32 *)(D_8418D2A0 + i * 0x16C + 0x168) == 0) {
-            *(s32 *)(D_8418D2A0 + i * 0x16C + 0x168) = 1;
-            entry = D_8418D2A0 + i * 0x16C;
+        if (D_8418D2A0[i].inUse == 0) { // PORT: typed (was the word at +0x168 of a 0x16C-byte entry)
+            D_8418D2A0[i].inUse = 1;
+            entry = (u8 *)&D_8418D2A0[i];
             break;
         }
         i++;
-    } while (D_84190020 != D_8418D2A0 + i * 0x16C);
+    } while (i != 32); // PORT: was until the address D_84190020, the end of the N64 array
     if (entry == NULL) {
         func_84105CA0("Can't Alloc Hms Effect Dynamic");
     }
@@ -62,16 +62,16 @@ void func_84104818(u8 *arg0) {
     s32 i;
 
     for (i = 0; i < 32; i++) {
-        if (arg0 == (u8 *)D_8418D2A0 + i * 0x16C) {
+        if (arg0 == (u8 *)&D_8418D2A0[i]) { // PORT: typed shapes (was a 0x16C-byte stride)
             break;
         }
     }
-    if (D_84190020 == (u8 *)D_8418D2A0 + i * 0x16C) {
+    if (i == 32) { // PORT: was the address D_84190020, the end of the N64 array
         func_84105CA0("Can't Remove Hms Shape");
     }
-    *(s32 *)((u8 *)D_8418D2A0 + i * 0x16C + 0x168) = 0;
-    ((u8 *)D_8418D2A0 + i * 0x16C)[2] &= 0xFFFD;
-    func_8003F1DC((u8 *)D_8418D2A0 + i * 0x16C);
+    D_8418D2A0[i].inUse = 0;
+    D_8418D2A0[i].shape.unk_000.unk_02 &= 0xFFFD;
+    func_8003F1DC(&D_8418D2A0[i]);
 }
 extern void func_84104818(u8 *);
 void func_8410488C(u8 *arg0) {
@@ -174,7 +174,7 @@ void func_84104A00(u8 *arg0) {
         // enables the block below, which rebuilds the vector from the floats at
         // +0x24, +0x28 and +0x2C of the object at arg0+8.
         index = func_8411E1F8(*(u8 **)(arg0 + 8));
-        if ((*(u16 *)((u8 *)(u32)D_84193DD0 + (index << 4) + 0x12) & 4) != 0) {
+        if ((*(u16 *)((u8 *)D_84193DD0 + (index << 4) + 0x12) & 4) != 0) {
             if (!ParticleMath_HasBits((s32 *)(obj + 8), 8)) {
                 if (!ParticleMath_HasBits((s32 *)(obj + 4), 0x40000)) {
                     *(f32 *)(arg0 + 0x38) = *(f32 *)(*(u8 **)(arg0 + 8) + 0x24);
@@ -193,9 +193,9 @@ void func_84104A00(u8 *arg0) {
             *(f32 *)(arg0 + 0x2C) = 0.0f;
             *(f32 *)(arg0 + 0x30) = 0.0f;
             *(f32 *)(arg0 + 0x34) = 0.0f;
-            *(f32 *)(arg0 + 0x38) = *(f32 *)(D_84190020 + 0);
-            *(f32 *)(arg0 + 0x3C) = *(f32 *)(D_84190020 + 4);
-            *(f32 *)(arg0 + 0x40) = *(f32 *)(D_84190020 + 8);
+            *(f32 *)(arg0 + 0x38) = D_84190020[0];
+            *(f32 *)(arg0 + 0x3C) = D_84190020[1];
+            *(f32 *)(arg0 + 0x40) = D_84190020[2];
         }
     }
 }
@@ -261,13 +261,13 @@ u8 *func_84104D28(u8 *arg0, u8 *arg1, s32 arg2) {
             ((Vec3f *)(arg1 + 0x44))->z +
             ((Vec3f *)(arg1 + 0x50))->z;
         if (ParticleMath_HasBits(model + 8, 0x10)) {
-            *(f32 *)(D_84190020 + 0) =
+            D_84190020[0] =
                 ((Vec3f *)(arg1 + 0x38))->x +
                 ((Vec3f *)(arg1 + 0x2C))->x;
-            *(f32 *)(D_84190020 + 4) =
+            D_84190020[1] =
                 ((Vec3f *)(arg1 + 0x38))->y +
                 ((Vec3f *)(arg1 + 0x2C))->y;
-            *(f32 *)(D_84190020 + 8) =
+            D_84190020[2] =
                 ((Vec3f *)(arg1 + 0x38))->z +
                 ((Vec3f *)(arg1 + 0x2C))->z;
         }

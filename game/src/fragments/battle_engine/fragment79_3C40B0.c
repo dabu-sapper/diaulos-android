@@ -32,7 +32,6 @@ void func_84154820(u8 arg0, u8 arg1) {
 }
 /* mkdraft:func_84154820 end */
 
-extern u8 *D_841951F8[];
 void func_841548CC(u8 arg0) {
     D_8419E780[arg0 * 0xCC] = D_841951F8[arg0][8];
     D_8419E780[arg0 * 0xCC + 1] = D_841951F8[arg0][0xA];
@@ -48,7 +47,6 @@ extern void func_84156550(void);
 extern void func_8415541C(u8 *, u8, u8);
 extern void func_841554B4(u8 *, u8, u8);
 extern void func_841551D4(u8 *, u8, u8);
-extern u8 *D_841951F0;
 /* Side flags at 0x8419E918 (read back by the getters below as D_8419E918..B).
  * A function-scope static so as1 shares the `lui $at` for its stores; the TU's
  * .bss is pinned there by datamig_bss.ld. */
@@ -124,8 +122,6 @@ s32 func_84154B9C(u8 arg0, u16 arg1) {
 }
 
 
-extern u8 *D_84195208[];
-extern u8 *D_84195200[];
 void func_84154C10(u8 *arg0, u8 arg1) {
     u8 *value = D_84195208[arg1];
     u8 *aux = D_84195200[arg1];
@@ -252,7 +248,6 @@ void func_84154DF8(u8 *arg0, u8 arg1, u8 arg2) {
     *(s32 *)(arg0 + 0x48) = 0;
 }
 
-extern u8 *D_841951F8[];
 extern u8 func_8006397C(u8 arg0);
 extern u8 func_800639C0(u8 arg0);
 
