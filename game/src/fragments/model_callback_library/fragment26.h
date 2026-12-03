@@ -248,8 +248,12 @@ typedef struct {
 
 typedef struct {
     u8 pad[8];
-    u8 *pool;
+    u32 pool; // PORT: the slot pool's N64 address, big-endian in the model data: read with F26_HEADER_POOL (was u8 *)
 } Func81003ECCHeaderRetry;
+// PORT: the header lives in the loaded model data (raw big-endian); its pool word is an N64 address
+#include "port_endian.h"
+#include "memmap.h"
+#define F26_HEADER_POOL(header) ((void *)func_80003240(Port_ReadBE32((const u8 *)(header) + 8)))
 
 typedef struct {
     s16 active;
@@ -260,7 +264,7 @@ typedef struct {
 typedef struct {
     u8 unknown[6];
     s16 enabled;
-    u8 *pool;
+    u32 pool; // PORT: see F26_HEADER_POOL (was u8 *)
 } ParticlePoolHeader26;
 
 typedef struct {

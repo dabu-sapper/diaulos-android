@@ -1,5 +1,7 @@
 #include "global.h"
 #include "6E850.h"
+#include "229E0.h" // PORT: S1_unk_D_86002F58_004_000 (the model part)
+#include "port_endian.h"
 
 
 // Not referenced by code or data (debug format strings); they open this file's .rodata.
@@ -1144,30 +1146,32 @@ Gfx *Model_Draw(Gfx *arg0, void *arg1, s32 arg2) {
 }
 
 // PORT: func_80003240 is declared in memmap.h
-extern s32 D_8009491C;
+extern void *D_8009491C; // PORT: the current model part (was s32)
 s16 ModelRenderer_GetObjectType(void) {
     s16 result;
-    result = *(s16 *)func_80003240((uintptr_t)D_8009491C + 0x1A); // PORT: an s16 pointer
+    result = ((S1_unk_D_86002F58_004_000 *)D_8009491C)->modelId; // PORT: typed (was N64 offset 0x1A)
     return result;
 }
 
-extern u16 *func_8003F54C(void *);
+// PORT: func_8003F54C is declared in 229E0.h (returns void *)
 extern s16 D_80129078;
 extern void func_81003ECC(void *);
+// PORT: arg0 is the model part (S1_unk_D_86002F58_004_000: modelId was read at N64 offset 0x1A). The state is the
+// particle header in the loaded model data (raw big-endian): its three words at 0xC are N64 addresses (were
+// dereferenced as truncated host pointers). The stores are zeros, the same in either byte order.
 void func_8007074C(void *arg0)
 {
-  u32 new_var;
   u16 *state = func_8003F54C(arg0);
   s16 *result;
   if (state != 0)
   {
     s32 i;
-    if ((*((s16 *) (((u8 *) arg0) + 0x1A))) != 0xDB)
+    if (((S1_unk_D_86002F58_004_000 *)arg0)->modelId != 0xDB)
     {
       for (i = 0; i < 3; i++)
       {
-        new_var = *((u32 *) ((((u8 *) state) + (i * 4)) + 0xC));
-        *((s16 *) (new_var + 2)) = 0;
+        u8 *entry = (u8 *)func_80003240(Port_ReadBE32((u8 *)state + 0xC + i * 4));
+        *((s16 *) (entry + 2)) = 0;
       }
 
       *((s16 *) (((u8 *) state) + 2)) = 0;
@@ -1181,21 +1185,21 @@ void func_8007074C(void *arg0)
   }
 }
 
-extern u16 *func_8003F54C(void *);
-extern u16 D_80094904[];
+// PORT: func_8003F54C is declared in 229E0.h
+// PORT: D_80094904 (u16) is declared in 229E0.h
 extern void func_81003F44(void);
 void func_800707D0(void *arg0) {
     u16 *state = func_8003F54C(arg0);
 
-    if ((state != NULL) && (*(s16 *)((u8 *)arg0 + 0x1A) != 0xDB)) {
+    if ((state != NULL) && (((S1_unk_D_86002F58_004_000 *)arg0)->modelId != 0xDB)) { // PORT: typed (was N64 offset 0x1A)
         state[0] = 0;
         state[1]++;
-        if (state[2] == D_80094904[0]) {
+        if (state[2] == D_80094904) {
             state[3] = 0;
         } else {
             state[3] = 1;
         }
-        state[2] = D_80094904[0];
+        state[2] = D_80094904;
         ((void (*)(void))func_80003240((uintptr_t)func_81003F44))();
     }
 }
@@ -1203,7 +1207,7 @@ void func_800707D0(void *arg0) {
 extern s16 D_80129078; void func_80070860(void *arg0) { D_80129078++; } // PORT: arg0 is the display object (was s32)
 
 extern void MtxF_Copy(u32 *, u32 *);
-extern u32 *func_8003936C(s32);
+// PORT: func_8003936C is declared in 229E0.h (returns void *)
 extern void func_8006E1C8();
 extern void func_8006FBC4();
 void func_80071068(f32 arg0[4][4]);
@@ -1259,7 +1263,7 @@ Gfx *func_80070A4C(Gfx *gfx) {
     switch (*(s16 *)((u8 *)D_8009491C + 26)) {
         default:
             gDPSetPrimColor(gfx++, 0, material_alpha, 255, 255, 255, 255);
-            gDPSetEnvColor(gfx++, 180 - (D_80094904[0] % 8) * 10, 32, 0, 0);
+            gDPSetEnvColor(gfx++, 180 - (D_80094904 % 8) * 10, 32, 0, 0);
             break;
         case 146:
             gDPSetPrimColor(gfx++, 0, material_alpha, 255, 255, 255, 200);
@@ -1370,10 +1374,10 @@ void func_80070FDC(f32 arg0[4][4]) {
     guMtxCatF(scaleMtx, translateMtx, arg0);
 }
 
-extern u8 *D_80094908;
+// PORT: D_80094908 is declared in 229E0.h (void *)
 void func_80071068(float arg0[4][4]) {
     float temp[18];
-    func_80070DEC((float (*)[4])(temp + 1), D_80094908 + 0x64);
+    func_80070DEC((float (*)[4])(temp + 1), (f32 *)&((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.mtxf); // PORT: typed (was N64 offset 0x64, the view matrix)
     guMtxCatF((float (*)[4])(temp + 1), arg0, arg0);
 }
 

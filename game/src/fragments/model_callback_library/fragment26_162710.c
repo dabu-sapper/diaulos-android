@@ -21,7 +21,7 @@ void func_81003ECC(void *context) {
     s32 i;
     D_8100678C = func_8003F54C(context);
     if (D_8100678C != NULL) {
-        D_81006780 = (Func81003E60StateRetry *)D_8100678C->pool;
+        D_81006780 = (Func81003E60StateRetry *)F26_HEADER_POOL(D_8100678C); // PORT: an N64 address in the model data
         if (D_81006780 != NULL) {
             for (i = 0; i < 10; i++) {
                 func_81003E60(D_81006780);
@@ -457,7 +457,7 @@ void Particle31_DisplayListCallback(s32 phase, ParticleDisplayListState26 *state
         context = D_8009491C;
         D_8100678C = func_8003F54C(context);
         if (D_8100678C != NULL) {
-            D_81006780 = (Func81003E60StateRetry *)D_8100678C->pool;
+            D_81006780 = (Func81003E60StateRetry *)F26_HEADER_POOL(D_8100678C); // PORT: an N64 address in the model data
             if (D_81006780 != NULL) {
                 if (D_81006788 == 0) {
                     display_list = (Gfx *)Gfx_AllocDisplayList(1280);
@@ -498,7 +498,7 @@ void func_81005628(u8 *arg0) {
 
     D_8100678C = func_8003F54C(D_8009491C);
     if (D_8100678C != NULL) {
-        D_81006780 = (Func81003E60StateRetry *)D_8100678C->pool;
+        D_81006780 = (Func81003E60StateRetry *)F26_HEADER_POOL(D_8100678C); // PORT: an N64 address in the model data
         if (D_81006780 != NULL) {
             for (i = 0; i < 10; i++) {
                 if (((Func81003E60State *)D_81006780)->active == 1) {
@@ -565,7 +565,7 @@ void func_81005758(ParticleEffectModel26 *model, u8 *data) {
 
     D_8100678C = func_8003F54C(D_8009491C);
     if (D_8100678C != NULL) {
-        D_81006780 = (Func81003E60StateRetry *) D_8100678C->pool;
+        D_81006780 = (Func81003E60StateRetry *)F26_HEADER_POOL(D_8100678C); // PORT: an N64 address in the model data
         if (D_81006780 != NULL) {
             for (i = 0; i < 10; i++) {
                 slot = (Func81003E60State *) D_81006780;
