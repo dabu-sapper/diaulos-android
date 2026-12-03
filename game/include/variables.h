@@ -2121,8 +2121,9 @@ extern u16 D_84185196;
 extern u16 D_8418519E;
 extern u16 D_841851A6;
 extern u16 D_841851AE;
-extern s16 D_841851BC[][13];
-extern s16 D_841851D4[][13];
+// PORT: six camera tracks of 13 halfwords (the last one is the track's data size). Sized so the lifter lifts all six;
+// D_841851D4 (the map's label at [0][12]) is not a table of its own and is read as D_841851BC[n][12].
+extern s16 D_841851BC[6][13];
 extern u8 D_84185258;
 extern u8 D_84185264;
 extern u8 D_84185400[];

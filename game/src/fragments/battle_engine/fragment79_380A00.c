@@ -896,7 +896,7 @@ void BattleAnim_LoadCameraTrackResource(u8 arg0) {
     if (D_841910D8 == 25 && arg0 == 3) arg0 = 1;
     D_841911F9 = arg0;
     rom = D_49B780 + (D_84183A90[D_841911F9] & 0xFFFFFF);
-    func_80003F74(D_84190520, rom, rom + D_841851D4[D_841911F9][0], 0);
+    func_80003F74(D_84190520, rom, rom + D_841851BC[D_841911F9][12], 0); // PORT: was D_841851D4[n][0], the same halfword
 }
 
 extern u8 D_49B780[];
