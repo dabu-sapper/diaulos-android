@@ -51,7 +51,7 @@ s32 func_82F00020(u32 arg0) {
     }
 }
 
-extern s32 func_80064800(u8 arg0);
+extern u8 *func_80064800(u8 arg0);
 extern s32 Pokemon_GetMoveLearnLevelForVersion(u8 version, u8 species, u8 move, u8 level);
 
 

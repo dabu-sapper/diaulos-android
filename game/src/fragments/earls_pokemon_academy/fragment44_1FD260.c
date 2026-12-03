@@ -62,7 +62,7 @@ void func_8AF0F1A0(s32 mode, void *record) {
     }
 }
 
-extern s32 func_80063BB8(u8);
+extern u8 *func_80063BB8(u8);
 extern u8 func_80062D98(u8);
 extern u8 *func_8AF12410(u8 *, s16);
 

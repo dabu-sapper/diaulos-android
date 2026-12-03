@@ -78,6 +78,8 @@ void *func_8004C3EC(void *archive, s32 file_number, s32 useCache);
 s32 func_8004C468(void *archive, s32 file_number);
 void *func_8004C4A4(void);
 s32 func_8004C54C(s32 index, const void *string);
+// The model asset's animation bank (src/3FBE0.c): the decomp called the asset's getter at N64 +0x2C
+void *Port_ModelAnimationBank(void *asset, s32 arg); // a SceneAnimationBank *
 void *func_8004C874(s32 file, s32 entry);
 void *func_8004C990(s32 file, s32 entry);
 void *func_8004D690(s32 file);
@@ -132,7 +134,7 @@ s16 ModelAnim_BindEventTrack(struct S1_unk_D_86002F58_004_000 *arg0, s16 arg1, u
 void func_8006D430(void *arg0);
 void func_80041FA0(struct SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2);
 s32 func_80041FD0(struct SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3);
-s32 func_800421E0(struct SceneLoadContext *arg0, s32 arg1, void *arg2);
+s32 func_800421E0(struct SceneLoadContext *arg0, intptr_t arg1, void *arg2); // PORT: arg1 may be a pointer (was s32)
 s32 func_800422B4(struct SceneLoadContext *arg0, s32 arg1, u16 arg2, u16 arg3);
 s32 func_8004239C(struct SceneLoadContext *arg0, s32 arg1);
 s32 func_800427B8(struct SceneLoadContext *arg0);
@@ -144,6 +146,15 @@ s32 func_80042858(struct SceneLoadContext *arg0);
 s32 func_800428A8(struct SceneLoadContext *arg0);
 s32 func_800428F8(struct SceneLoadContext *arg0);
 void PokeIcon_WaitBackgroundLoad(struct SceneLoadContext *arg0);
+// A request to load a model's background resource list (fragment79's D_84193DD8). PORT: source (the s16 id list)
+// and background (the output table, later the loaded background) hold pointers (were s32 at N64 offsets 8 / 0xC).
+typedef struct SceneBackgroundRequest {
+    /* 0x00 */ u8 *context; // a SceneLoadContext
+    /* 0x04 */ u8 flags;
+    /* 0x05 */ u8 unknown05[3];
+    /* 0x08 */ intptr_t source;
+    /* 0x0C */ void *background;
+} SceneBackgroundRequest; // N64 size 0x10
 void func_80042968(struct SceneLoadContext *arg0);
 void func_800429A0(struct SceneLoadContext *arg0);
 s32 func_80042A64(struct SceneLoadContext *arg0);

@@ -106,7 +106,7 @@ u8 Pokemon_FindEvolutionMethod(u8 species, u8 target, u8 level) {
     if (level <= 0 || level >= 101) {
         return 0;
     }
-    record = *(u8 **)(D_8009D27C + species_index * 12);
+    record = D_8009D278[species_index].evolutions;
     if (record == NULL) {
         return 0;
     }
@@ -125,9 +125,9 @@ u8 Pokemon_FindEvolutionMethod(u8 species, u8 target, u8 level) {
     return 0;
 }
 
-u8 func_80063B7C(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_8009D278[index * 12]; return 0; }
+u8 func_80063B7C(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_8009D278[index].preEvolution; return 0; }
 
-s32 func_80063BB8(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return *(s32 *)(D_8009D27C + index * 12); return 0; }
+u8 *func_80063BB8(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_8009D278[index].evolutions; return 0; } // PORT: returned the pointer as s32
 
 s32 func_80063BF4(u8 arg0, u8 arg1) { s32 index = arg0; s32 bit_index; if ((arg0 > 0) && (arg0 < 0xFC) && (arg1 > 0) && (arg1 < 0x3A)) { bit_index = arg1 - 1; return (D_80098318[index * 22 + (bit_index / 8)] & (1 << (bit_index % 8))) != 0; } return 0; }
 
@@ -227,13 +227,13 @@ s32 func_80063F4C(u8 species, u8 move, u8 level, u8 mask, u8 flag) {
     u8 *e;
 
     if (species > 0 && species < 0xFC && move > 0 && move < 0xFC && level > 0 && level < 0x65) {
-        e = D_8009D284 + (species - 1) * 12;
+        e = (u8 *)&D_8009D278[species];
         if (e[1] == species) {
             if (level >= 5 && flag) {
                 limit = 0x64;
             }
         }
-        p = *(LearnEntry **)(e + 8);
+        p = ((PokemonEvolutionEntry *)e)->learnset;
         while ((entryLevel = p->level) != 0) {
             result = entryLevel;
             if (entryLevel > limit) {
@@ -334,8 +334,8 @@ loop_3:
     {
       return 1;
     }
-    temp_s1 = D_8009D284 + (cur * 12);
-    temp_a0 = *(temp_s1 - 12);
+    temp_s1 = (u8 *)&D_8009D278[cur + 1];
+    temp_a0 = ((PokemonEvolutionEntry *)temp_s1)[-1].preEvolution;
     if (temp_a0 != 0)
     {
       switch (Pokemon_FindEvolutionMethod(temp_a0, arg0, arg2))
@@ -350,7 +350,7 @@ loop_3:
           break;
       }
 
-      cur = (arg0 = *(temp_s1 - 12));
+      cur = (arg0 = ((PokemonEvolutionEntry *)temp_s1)[-1].preEvolution);
       goto loop_3;
     }
     return 0;
@@ -442,6 +442,6 @@ char *func_800647C8(u8 arg0) {
     return (char *)&D_800A5160;
 }
 
-s32 func_80064800(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return *(s32 *)(D_8009D280 + index * 12); return 0; }
+u8 *func_80064800(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return (u8 *)D_8009D278[index].learnset; return 0; } // PORT: returned the pointer as s32
 
 s32 func_8006483C(u8 *arg0) { s32 value; if (!(arg0[0x1E] & 1)) return 0; value = arg0[0x1C]; if (value < 6) return 1; if (value < 0xB) return 2; if (value < 0x29) return 3; return 4; }

@@ -108,7 +108,7 @@ s32 func_88902E4C(u32 *cursor, u8 *pokemon, s8 slot) {
     return func_88902CF0(cursor, pokemon, slot);
 }
 
-extern s32 func_80063BB8(u8);
+extern u8 *func_80063BB8(u8);
 extern s32 func_8800005C(void);
 extern s32 GbSave_ReadRtcTimeWithSavedOffset(u8 port, u16 *days, u8 *hours, u8 *minutes, u8 *seconds);// PORT: as defined in game/src/585D0.c
 extern u8 D_88006868;

@@ -1048,86 +1048,7 @@ union S1_Vec2s_s32 {
     };
     s32 xy;
 };
-typedef Color_RGBA8_u32 S1_Color_RGBA8_u32;
-typedef struct S1_GraphNode S1_GraphNode;
-typedef struct S1_unk_D_86002F34_00C S1_unk_D_86002F34_00C;
-typedef struct S1_unk_D_86002F34_00C_040 S1_unk_D_86002F34_00C_040;
-typedef struct S1_unk_D_86002F34_00C_0CC S1_unk_D_86002F34_00C_0CC;
-typedef struct S1_unk_D_86002F34_00C_060 S1_unk_D_86002F34_00C_060;
-typedef struct S1_unk_D_86002F34_00C_024 S1_unk_D_86002F34_00C_024;
-typedef struct S1_unk_D_86002F34_00C_018 S1_unk_D_86002F34_00C_018;
-typedef s32 (*S1_func_D_86002F34_000_010)(s32, struct S1_GraphNode*);
-// PORT: func_80003240 is declared in memmap.h
-struct S1_GraphNode {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
-    /* 0x03 */ u8 unk_03;
-    /* 0x04 */ struct S1_GraphNode* unk_04;
-    /* 0x08 */ struct S1_GraphNode* unk_08;
-    /* 0x0C */ struct S1_unk_D_86002F34_00C* unk_0C;
-    /* 0x10 */ S1_func_D_86002F34_000_010 unk_10;
-    /* 0x14 */ void* unk_14;
-};
-struct S1_unk_D_86002F34_00C_040 {
-    /* 0x00 */ Mtx* mtx;
-    /* 0x04 */ f32 l;
-    /* 0x08 */ f32 r;
-    /* 0x0C */ f32 b;
-    /* 0x10 */ f32 t;
-    /* 0x14 */ f32 n;
-    /* 0x18 */ f32 f;
-    /* 0x1C */ f32 scale;
-};
-struct S1_unk_D_86002F34_00C_0CC {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ S1_Color_RGBA8_u32 color;
-    /* 0x08 */ u16 unk_08;
-    /* 0x0A */ u16 unk_0A;
-    /* 0x0C */ s16 unk_0C;
-    /* 0x0E */ s16 unk_0E;
-    /* 0x10 */ s16 unk_10;
-    /* 0x12 */ s16 unk_12;
-    /* 0x14 */ s16 unk_14;
-    /* 0x16 */ s16 unk_16;
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ s16 unk_1A;
-    /* 0x1C */ u8* texture;
-};
-struct S1_unk_D_86002F34_00C_024 {
-    /* 0x00 */ Mtx* mtx;
-    /* 0x04 */ u16 perspNorm;
-    /* 0x08 */ f32 fovy;
-    /* 0x0C */ f32 aspect;
-    /* 0x10 */ f32 near;
-    /* 0x14 */ f32 far;
-    /* 0x18 */ f32 scale;
-};
-struct S1_unk_D_86002F34_00C_060 {
-    /* 0x00 */ MtxF* p_mtxf;
-    /* 0x04 */ MtxF mtxf;
-    /* 0x44 */ LookAt* lookat;
-    /* 0x48 */ S1_Vec3f eye;
-    /* 0x54 */ S1_Vec3f at;
-    /* 0x60 */ S1_Vec3f up;
-};
-struct S1_unk_D_86002F34_00C_018 {
-    /* 0x00 */ Vp* vp;
-    /* 0x04 */ s16 x;
-    /* 0x06 */ s16 y;
-    /* 0x08 */ s16 width;
-    /* 0x0A */ s16 height;
-};
-struct S1_unk_D_86002F34_00C {
-    /* 0x00 */ S1_GraphNode unk_00;
-    /* 0x18 */ S1_unk_D_86002F34_00C_018 unk_18;	//	viewPort
-    /* 0x24 */ S1_unk_D_86002F34_00C_024 unk_24;	//	projection
-    /* 0x40 */ S1_unk_D_86002F34_00C_040 unk_40;
-    /* 0x60 */ S1_unk_D_86002F34_00C_060 unk_60;	//	camera
-    /* 0xCC */ S1_unk_D_86002F34_00C_0CC unk_CC;
-    /* 0xEC */ char unkEC[0x4];
-};
+#include "geo_camera.h" // PORT: the graph node and camera types
 extern Vtx *GeoOverlay_BuildFadeQuad(S1_unk_D_86002F34_00C_0CC *, S1_unk_D_86002F34_00C_040 *);
 typedef struct S1_MainPoolState S1_MainPoolState;
 typedef struct S1_MainPoolBlock S1_MainPoolBlock;
@@ -1589,18 +1510,7 @@ void *func_8003820C(S1_MainPoolState *arg0, S1_GraphNode *arg1) ; // PORT: typed
 S1_unk_D_8690A610* GeoNode_CreateFog(S1_MainPoolState *arg0, S1_unk_D_8690A610* arg1, s16 arg2, s16 arg3, u8 r, u8 g, u8 b, u8 a) ;
 
 extern S1_Vec3s D_800948DC;
-typedef struct {
-    S1_GraphNode node;
-    S1_Color_RGBA8_u32 color;
-    s16 pitch;
-    s16 yaw;
-    S1_Vec3s direction;
-    u16 pad26;
-    u8 red;
-    u8 green;
-    u8 blue;
-    u8 overrideDirection;
-} SceneDirectionalLight;
+// PORT: SceneDirectionalLight is declared in geo_camera.h
 void *GeoNode_CreateLight(S1_MainPoolState *pool, void *storage, s16 pitch, s16 yaw, u8 red, u8 green, u8 blue, u8 alpha) ;
 
 typedef struct Candidate38390Node {
@@ -1785,17 +1695,7 @@ extern void *D_8009490C; // PORT: a node pointer (was s32)
 extern void Geo_ProcessNodeChildren(void *);
 void Geo_NodeType3Pass(void *arg0) ;
 
-typedef struct {
-    S1_GraphNode node; // PORT: the graph node header (was u8 pad[0x1A], N64 offsets), as Stadion's unk_D_86002F34_alt1
-    s16 unk_18;
-    u16 unk_1A;
-    s8 lightCount;
-    s8 unknown1D;
-    s8 activeLights;
-    s8 extraGeometryMode;
-    u32 unknown20;
-    Lights7 *lights;
-} ModelFrame;
+// PORT: ModelFrame is declared in geo_camera.h
 extern ModelFrame *D_80094910;
 extern u16 D_80094904;
 extern void ModelAnim_ResetCurveContext(void);
@@ -2314,25 +2214,19 @@ s32 func_8003F4F4(void *arg0, s32 arg1) ;
 // PORT: func_80003240 is declared in memmap.h
 void *func_8003F54C(void *arg0) ;
 
-void func_8003F818(s32 *arg0, s32 arg1) ;
+void func_8003F818(SceneBackgroundRequest *arg0, void *arg1) ;
 
-void func_8003F84C(u8 *arg0, u32 value1, u32 value2) ;
+void func_8003F84C(SceneBackgroundRequest *arg0, void *value1, void *value2) ;
 
-void func_8003F864(u8 *arg0) ;
+void func_8003F864(SceneBackgroundRequest *arg0) ;
 
 /* PORT: func_800421E0 is declared in port_types.h */ // PORT: host types, as in 41B60.c
 /* PORT: PokeIcon_WaitBackgroundLoad is declared in port_types.h */ // PORT: host types, as in 41B60.c
-typedef struct {
-    u8 *context;
-    u8 flags;
-    u8 unknown05[3];
-    s32 source;
-    s32 background;
-} SceneBackgroundRequest;
+// PORT: SceneBackgroundRequest is declared in port_types.h (host pointer fields)
 void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) ;
 
 /* PORT: func_80042808 is declared in port_types.h */ // PORT: host types, as in 41B60.c
-void func_8003F904(u8 *arg0) ;
+void func_8003F904(SceneBackgroundRequest *arg0) ;
 
 s32 func_8003F954(u16 value) ;
 
@@ -2556,7 +2450,7 @@ extern void *process_geo_layout(S1_MemoryBlock *, void *);
 void Fragment_ProcessGeoLayoutList(S1_MemoryBlock* arg0, S1_arg1_func_80019420* arg1) ;
 
 /* mkdraft:func_800416C8 begin */
-typedef struct { s16 kind; s16 id; s16 buffer; s8 variant; u8 unknown07; OSMesgQueue *reply; void *data; s32 source; u8 *destination; s32 size; S1_arg1_func_80010CA8 adjustment; } SceneWorkerMessageLoad;
+typedef struct { s16 kind; s16 id; s16 buffer; s8 variant; u8 unknown07; OSMesgQueue *reply; void *data; intptr_t source /* PORT: was s32 */; u8 *destination; s32 size; S1_arg1_func_80010CA8 adjustment; } SceneWorkerMessageLoad;
 // PORT: MainPool_InitState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern OSThread D_80126530;
@@ -2665,7 +2559,7 @@ typedef struct {
     u8 unknown07;
     OSMesgQueue *reply;
     void *data;
-    s32 source;
+    intptr_t source; // PORT: a pointer for some requests (was s32)
     void *destination;
     s32 size;
     S1_arg1_func_80010CA8 adjustment;

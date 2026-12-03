@@ -75,7 +75,6 @@ void func_8414EFD0(u8 *arg0) {
 }
 
 /* mkdraft:func_8414EFF0 begin */
-extern void *D_841951F0;
 extern void BattleEffects_PlanResidualDamage(u8 *state, u8 side);
 extern void BattlePlan_ApplyPursuitMultiplier(u8 *state, u8 side);
 extern u8 func_84148C74(u8);

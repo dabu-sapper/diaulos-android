@@ -10,9 +10,9 @@ void func_8414CA00(s32 arg0, u8 arg1, u8 arg2) {
     func_84149D54(rec, arg1, arg2);
     func_84149D0C(rec);
     if (*(u16 *)(*(u8 **)(rec + 0x14) + 0x42) > 0) {
-        *(u16 *)((u8 *)(u32)arg0 + arg1 * 2 + 0x1A) = *(s32 *)(rec + 0xC);
+        *(u16 *)((u8 *)arg0 + arg1 * 2 + 0x1A) = *(s32 *)(rec + 0xC);
     } else {
-        *(u16 *)((u8 *)(u32)arg0 + arg1 * 2 + 0xE) = *(s32 *)(rec + 0xC);
+        *(u16 *)((u8 *)arg0 + arg1 * 2 + 0xE) = *(s32 *)(rec + 0xC);
     }
 }
 
@@ -37,7 +37,6 @@ void BattleEffects_PlanCalculatedRecovery(void *state, u8 side, u8 move) {
     }
 }
 
-extern u8 *D_841951F8[];
 
 void func_8414CB10(void *arg0, u8 arg1, u8 arg2) {
     unk_func_8414CB10 info; //!bug: never filled in before info.mon is read
@@ -45,7 +44,7 @@ void func_8414CB10(void *arg0, u8 arg1, u8 arg2) {
     u8 *selected;
 
     if (D_841951F8[arg1][9] == 1) {
-        *(u16 *)((u8 *)(u32)arg0 + arg1 * 2 + 0xE) = 0;
+        *(u16 *)((u8 *)arg0 + arg1 * 2 + 0xE) = 0;
     }
     mon = info.mon;
     selected = (u8 *)((u32)arg0 + arg1 * 2 + 4);
@@ -170,7 +169,7 @@ void func_8414CEE0(s32 arg0, u8 arg1, u8 arg2) {
 
     func_84149D54(rec, arg1, arg2);
     func_84149D0C(rec);
-    value = (u8 *)(u32)arg0 + arg1 * 2 + 4;
+    value = (u8 *)arg0 + arg1 * 2 + 4;
     if (*(u16 *)(*(u8 **)(rec + 0x14) + 0x42) > 0) {
         *(u16 *)(value + 0x16) = *(s32 *)(rec + 0xC);
     } else {
@@ -185,7 +184,7 @@ void func_8414CF74(s32 arg0, u8 arg1, u8 arg2) {
 
     func_84149D54(rec, arg1, arg2);
     func_84149D0C(rec);
-    value = (u8 *)(u32)arg0 + arg1 * 2 + 4;
+    value = (u8 *)arg0 + arg1 * 2 + 4;
     if (*(u16 *)(*(u8 **)(rec + 0x14) + 0x42) > 0) {
         *(u16 *)(value + 0x16) = *(s32 *)(rec + 0xC);
     } else {
@@ -196,7 +195,6 @@ void func_8414CF74(s32 arg0, u8 arg1, u8 arg2) {
 
 extern void func_84149D54(void *, u8, u8);
 extern void func_84154FC4(void *, u8, u8);
-extern u8 *D_841951F8[];
 
 
 void func_8414D008(void *state, u8 side, u8 move) {
@@ -406,7 +404,7 @@ void func_8414D51C(s32 arg0, u8 arg1) {
     u8 move;
 
     value = func_84154B64(arg1);
-    move = *((u8 *)(u32)arg0 + arg1 + 6);
+    move = *((u8 *)arg0 + arg1 + 6);
     switch (func_80062D20(move)) {
         case 0x27:
         case 0x4B:
@@ -440,7 +438,7 @@ void func_8414D610(s32 arg0, u8 arg1) {
     s32 diff;
 
     value = func_84154B64(arg1);
-    diff = *(u16 *)(value + 0x28) - *(u16 *)((u8 *)(u32)arg0 + arg1 * 2 + 0x26);
+    diff = *(u16 *)(value + 0x28) - *(u16 *)((u8 *)arg0 + arg1 * 2 + 0x26);
     if (diff < 0) {
         *(u16 *)(value + 0x28) = 0;
     } else if (diff > *(u16 *)(value + 0x2A)) {
@@ -762,50 +760,50 @@ void func_8414E2A8(u8 *arg0, u8 arg1, s32 arg2) {
     opponent = func_84154B64(other_index);
     base = arg0 + 4;
     if ((u32)other_index == arg0[5]) {
-        // FAKE: this (u8 *)(u32) round trip puts the pointer in the first ADDU source
+        // FAKE: this (u8 *)round trip puts the pointer in the first ADDU source
         // slot; with plain arg0 + record_index * 2 the function scores 10.
-        if (*(u16 *)(opponent + 0x28) < *(u16 *)((u8 *)(u32)arg0 + record_index * 2 + 0xE)) {
+        if (*(u16 *)(opponent + 0x28) < *(u16 *)((u8 *)arg0 + record_index * 2 + 0xE)) {
             return;
         }
     }
     if (opponent[0x19] & 0x10) {
         return;
     }
-    // FAKE: the (u8 *)(u32) round trips on base below put the pointer in the first
+    // FAKE: the (u8 *)round trips on base below put the pointer in the first
     // ADDU source slot; as plain base[...] accesses the function scores 165.
-    if (func_800630C0(*(u8 *)((u8 *)(u32)base + record_index + 2))) {
+    if (func_800630C0(*(u8 *)((u8 *)base + record_index + 2))) {
         if (func_84149424() < 0x80 || arg2 != 0 || (arg0[1] & 2)) {
             if (func_84156618(other_index, func_84154B30(other_index)[1], 4)) {
-                if (*(u8 *)((u8 *)(u32)base + other_index + 6) *
-                        *(u16 *)((u8 *)(u32)base + other_index * 2 + 0xA) <
-                    *(u8 *)((u8 *)(u32)base + record_index + 6) *
-                        *(u16 *)((u8 *)(u32)base + record_index * 2 + 0xA)) {
+                if (*(u8 *)((u8 *)base + other_index + 6) *
+                        *(u16 *)((u8 *)base + other_index * 2 + 0xA) <
+                    *(u8 *)((u8 *)base + record_index + 6) *
+                        *(u16 *)((u8 *)base + record_index * 2 + 0xA)) {
                     base[1] = record_index;
-                    *(u8 *)((u8 *)(u32)base + other_index + 2) = 0x44;
-                    *(u8 *)((u8 *)(u32)base + other_index + 8) = 0;
+                    *(u8 *)((u8 *)base + other_index + 2) = 0x44;
+                    *(u8 *)((u8 *)base + other_index + 8) = 0;
                 }
             }
-        } else if (*(u8 *)((u8 *)(u32)base + other_index + 2) == 0x44) {
+        } else if (*(u8 *)((u8 *)base + other_index + 2) == 0x44) {
             base[1] = record_index;
-            *(u8 *)((u8 *)(u32)base + other_index + 2) = 0xF3;
-            *(u8 *)((u8 *)(u32)base + other_index + 8) = 0;
+            *(u8 *)((u8 *)base + other_index + 2) = 0xF3;
+            *(u8 *)((u8 *)base + other_index + 8) = 0;
         }
     } else {
         if (func_84149424() >= 0x80 || arg2 != 0 || (arg0[1] & 2)) {
             if (func_84156618(other_index, func_84154B30(other_index)[1], 8)) {
-                if (*(u8 *)((u8 *)(u32)base + other_index + 6) *
-                        *(u16 *)((u8 *)(u32)base + other_index * 2 + 0xA) <
-                    *(u8 *)((u8 *)(u32)base + record_index + 6) *
-                        *(u16 *)((u8 *)(u32)base + record_index * 2 + 0xA)) {
+                if (*(u8 *)((u8 *)base + other_index + 6) *
+                        *(u16 *)((u8 *)base + other_index * 2 + 0xA) <
+                    *(u8 *)((u8 *)base + record_index + 6) *
+                        *(u16 *)((u8 *)base + record_index * 2 + 0xA)) {
                     base[1] = record_index;
-                    *(u8 *)((u8 *)(u32)base + other_index + 2) = 0xF3;
-                    *(u8 *)((u8 *)(u32)base + other_index + 8) = 0;
+                    *(u8 *)((u8 *)base + other_index + 2) = 0xF3;
+                    *(u8 *)((u8 *)base + other_index + 8) = 0;
                 }
             }
-        } else if (*(u8 *)((u8 *)(u32)base + other_index + 2) == 0xF3) {
+        } else if (*(u8 *)((u8 *)base + other_index + 2) == 0xF3) {
             base[1] = record_index;
-            *(u8 *)((u8 *)(u32)base + other_index + 2) = 0x44;
-            *(u8 *)((u8 *)(u32)base + other_index + 8) = 0;
+            *(u8 *)((u8 *)base + other_index + 2) = 0x44;
+            *(u8 *)((u8 *)base + other_index + 8) = 0;
         }
     }
 }
@@ -898,7 +896,7 @@ void func_8414E760(s32 arg0) {
     func_84154B64(side);
     rec = func_84154B64(other);
     if (func_841556C4(rec, 0x6F) != 0 || func_841556C4(rec, 0x74) != 0)
-        *(u8 *)((u8 *)(u32)arg0 + side + 0xA) = 0;
+        *(u8 *)((u8 *)arg0 + side + 0xA) = 0;
 }
 
 void BattleEffects_DoubleScaleForIncomingAmount(void *state) {
@@ -935,7 +933,7 @@ void func_8414E880(s32 arg0) {
     other = 1 - side;
     func_84154B64(side);
     func_84154B64(other);
-    move = func_80062D20(*((u8 *)(u32)arg0 + side + 6));
+    move = func_80062D20(*((u8 *)arg0 + side + 6));
     switch (move) {
     case 0x9:
         BattleEffects_CopyOpposingMove((void *)arg0);
@@ -1016,7 +1014,7 @@ void func_8414EA4C(s32 arg0) {
     view = (Fragment79EffectView *)(((u32)arg0 & 0xFFFFFFFF) + 4);
     entry = (u8 *)view + side;
 
-    if (side == *((u8 *)(u32)arg0 + 5)) {
+    if (side == *((u8 *)arg0 + 5)) {
         switch (entry[2]) {
         case 0x59:
         case 0x5A:
@@ -1056,9 +1054,9 @@ void BattleEffects_ApplyOpposingByteWeight(s32 state) {
     side = func_84154B24();
     other = 1 - side;
     divisor = 255;
-    *((u8 *)(u32)state + side + 0xA) =
-        *((u8 *)(u32)state + side + 0xA) *
-        (divisor - *((u8 *)(u32)state + other + 0xC)) / divisor;
+    *((u8 *)state + side + 0xA) =
+        *((u8 *)state + side + 0xA) *
+        (divisor - *((u8 *)state + other + 0xC)) / divisor;
 }
 
 extern void func_8414DC58(s32, u8);
@@ -1072,7 +1070,7 @@ void func_8414EC18(s32 arg0) {
     other = 1 - current;
     func_84154B64(current);
     func_84154B64(other);
-    switch (func_80062D20(*((u8 *)(u32)arg0 + other + 6))) {
+    switch (func_80062D20(*((u8 *)arg0 + other + 6))) {
     case 0x6F:
         BattleEffects_ApplyOpposingByteWeight(arg0);
         break;
@@ -1081,7 +1079,7 @@ void func_8414EC18(s32 arg0) {
         func_8414DC58(arg0, other);
         break;
     case 0x30:
-        *(u16 *)((u8 *)(u32)arg0 + other * 2 + 0x1E) = 0;
+        *(u16 *)((u8 *)arg0 + other * 2 + 0x1E) = 0;
         break;
     case 0x9B:
         func_8414EA4C(arg0);

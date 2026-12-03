@@ -358,6 +358,8 @@ uintptr_t Port_CallBlobEntry(void* frag, s32 a0, s32 a1) {
             u32 ds = Port_BlobLoad32(f, link, next, &ok);
             u32 dop = ds >> 26, drs = (ds >> 21) & 31, drt = (ds >> 16) & 31, drd = (ds >> 11) & 31;
             s32 dimm = (s16)(ds & 0xFFFF);
+            if (sTraceBlob)
+                fprintf(stderr, "[blob] %08x: %08x  (delay slot)\n", next, ds);
             switch (dop) {
                 case 0x00:
                     if ((ds & 0x3F) == 0x25)
@@ -393,7 +395,7 @@ uintptr_t Port_CallBlobEntry(void* frag, s32 a0, s32 a1) {
             }
             if (target == 0xDEAD0000) {
                 u32 v = r[2];
-                if (v >= link && v < link + size) {
+                if (v >= link && v < link + size && Port_VAddrOfLink(f, v) != 0) {
                     return Port_VAddrOfLink(f, v);
                 }
                 return v;

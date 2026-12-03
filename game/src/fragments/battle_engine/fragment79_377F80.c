@@ -410,14 +410,14 @@ void func_841091CC(void) {
 
 
 void func_8410922C(s32 arg0) {
-    ((void (*)(s32))D_84183700[arg0])(arg0);
+    D_84183700[arg0](arg0);
     if (*(s8 *)((u8 *)&D_841901B4 + 0) >= 8) {
         D_841901B4 = 0;
     }
     // FAKE: dead address comparison forces IDO to materialize the destination base with `la`
     // (lui+addiu+addu) while the source load stays folded (lui %hi + addu + lw %lo); without
     // this line the store folds too and the function is 34 instructions (score 955).
-    if (&D_841901C0[*(s8 *)((u8 *)&D_841901B4 + 0)] == (s32 *)0) {
+    if (&D_841901C0[*(s8 *)((u8 *)&D_841901B4 + 0)] == NULL) {
     }
     D_841901C0[*(s8 *)((u8 *)&D_841901B4 + 0)] = D_84183778[arg0];
     D_841901E0[*(s8 *)((u8 *)&D_841901B4 + 0)] = D_841837F0[arg0];
@@ -430,9 +430,9 @@ void func_841092B8(void* arg0) {
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        if ((D_841901C0[i] != 0) && (((s32 (*)(void))D_841901C0[i])() != 0)) {
-            D_841901C0[i] = 0;
-            D_841901E0[i] = 0;
+        if ((D_841901C0[i] != NULL) && (D_841901C0[i]() != 0)) {
+            D_841901C0[i] = NULL;
+            D_841901E0[i] = NULL;
         }
     }
 }
@@ -443,8 +443,8 @@ void func_8410933C(void* arg0) {
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        if (D_841901E0[i] != 0) {
-            ((void (*)(void))D_841901E0[i])();
+        if (D_841901E0[i] != NULL) {
+            D_841901E0[i]();
         }
     }
 }
@@ -496,8 +496,8 @@ void func_84109460(s32 arg0) {
     }
 }
 
-extern u32 D_84190090;
-u32 func_841094A4(void) {
+extern S1_unk_D_86002F34_00C *D_84190090;
+S1_unk_D_86002F34_00C *func_841094A4(void) { // PORT: a pointer (was u32)
     return D_84190090;
 }
 

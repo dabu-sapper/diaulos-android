@@ -23,33 +23,33 @@ void BattleAnim_GetPointAlongCameraRay(u8 *arg0, f32 arg1) {
     *(f32 *)(arg0 + 8) = arg1 * *(f32 *)(D_84190114 + 0x60) + *(f32 *)(D_84190114 + 0x48);
 }
 
-extern u8 *D_84190090;
+extern S1_unk_D_86002F34_00C *D_84190090; // PORT: the particle camera (was u8 *)
 extern s32 MathUtil_Atan2s(f32, f32);
 void func_84105988(u8 *arg0, u8 *arg1) {
-    f32 x = *(f32 *)(D_84190090 + 0xA8) - *(f32 *)(D_84190090 + 0xB4);
-    f32 y = *(f32 *)(D_84190090 + 0xAC) - *(f32 *)(D_84190090 + 0xB8);
-    f32 z = *(f32 *)(D_84190090 + 0xB0) - *(f32 *)(D_84190090 + 0xBC);
+    f32 x = D_84190090->unk_60.eye.x - D_84190090->unk_60.at.x;
+    f32 y = D_84190090->unk_60.eye.y - D_84190090->unk_60.at.y;
+    f32 z = D_84190090->unk_60.eye.z - D_84190090->unk_60.at.z;
     *(s16 *)arg0 = MathUtil_Atan2s(sqrtf(x * x + z * z), y);
     *(s16 *)arg1 = MathUtil_Atan2s(z, x);
 }
 
 void func_84105A0C(u8 *arg0) {
-    f32 x = *(f32 *)(D_84190090 + 0xA8) - *(f32 *)(D_84190090 + 0xB4);
-    f32 z = *(f32 *)(D_84190090 + 0xB0) - *(f32 *)(D_84190090 + 0xBC);
+    f32 x = D_84190090->unk_60.eye.x - D_84190090->unk_60.at.x;
+    f32 z = D_84190090->unk_60.eye.z - D_84190090->unk_60.at.z;
     *(s16 *)arg0 = MathUtil_Atan2s(z, x);
 }
 
 void func_84105A54(u8 *arg0, u8 *arg1) {
-    f32 x = *(f32 *)(D_84190090 + 0xB4) - *(f32 *)(D_84190090 + 0xA8);
-    f32 y = *(f32 *)(D_84190090 + 0xB8) - *(f32 *)(D_84190090 + 0xAC);
-    f32 z = *(f32 *)(D_84190090 + 0xBC) - *(f32 *)(D_84190090 + 0xB0);
+    f32 x = D_84190090->unk_60.at.x - D_84190090->unk_60.eye.x;
+    f32 y = D_84190090->unk_60.at.y - D_84190090->unk_60.eye.y;
+    f32 z = D_84190090->unk_60.at.z - D_84190090->unk_60.eye.z;
     *(s16 *)arg0 = MathUtil_Atan2s(sqrtf(x * x + z * z), y);
     *(s16 *)arg1 = MathUtil_Atan2s(z, x);
 }
 
 void func_84105AD8(u8 *arg0) {
-    f32 x = *(f32 *)(D_84190090 + 0xB4) - *(f32 *)(D_84190090 + 0xA8);
-    f32 z = *(f32 *)(D_84190090 + 0xBC) - *(f32 *)(D_84190090 + 0xB0);
+    f32 x = D_84190090->unk_60.at.x - D_84190090->unk_60.eye.x;
+    f32 z = D_84190090->unk_60.at.z - D_84190090->unk_60.eye.z;
     *(s16 *)arg0 = MathUtil_Atan2s(z, x);
 }
 
@@ -74,14 +74,14 @@ void func_84105B7C(u8 *arg0) {
 extern void MtxF_Copy(u32 *, u32 *);
 extern void ParticleMath_CopyVec3f(f32 *, f32 *);
 
-void func_84105B90(u8 *arg0) {
+void func_84105B90(S1_unk_D_86002F34_00C *arg0) { // PORT: a camera node (was u8 *)
     u8 *var_s0;
 
     D_84190090 = arg0;
     D_84190114 = D_84190098;
-    MtxF_Copy((u32 *)D_84190114, (u32 *)(arg0 + 100));
-    ParticleMath_CopyVec3f((f32 *)(D_84190114 + 64), (f32 *)(arg0 + 168));
-    ParticleMath_CopyVec3f((f32 *)(D_84190114 + 76), (f32 *)(arg0 + 180));
+    MtxF_Copy((u32 *)D_84190114, (u32 *)&arg0->unk_60.mtxf); // PORT: typed (N64 +100)
+    ParticleMath_CopyVec3f((f32 *)(D_84190114 + 64), &arg0->unk_60.eye.x); // PORT: typed (N64 +168)
+    ParticleMath_CopyVec3f((f32 *)(D_84190114 + 76), &arg0->unk_60.at.x); // PORT: typed (N64 +180)
     var_s0 = D_84190114;
     func_84105A54(var_s0 + 112, var_s0 + 114);
     var_s0 = D_84190114;

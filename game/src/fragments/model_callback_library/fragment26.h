@@ -2,6 +2,7 @@
 #define _FRAGMENT26_H_
 
 #include "global.h"
+#include "geo_camera.h" // PORT: S1_GraphNode for the callbacks' node argument
 
 typedef struct { u8 pad_00[4]; s16 count; u8 pad_06[2]; s16 *values; } Func810006C4Table;
 
@@ -14,7 +15,7 @@ typedef struct {
 typedef struct {
     u8 pad[8];
     s16 *times;
-    u8 padC[4];
+    void *padC; // PORT: the five-channel values pointer (was u8[4], which the host pointer outgrows)
     u8 *colors;
 } ParticleColorTrack26;
 
@@ -31,11 +32,11 @@ typedef struct {
     s16 count;
     u8 pad6[2];
     s16 *times;
-    u8 padC[4];
+    void *padC; // PORT: the five-channel values pointer (was u8[4])
     u8 *values;
 } ParticleSplineColors26;
 
-typedef struct {
+typedef struct ParticleTextureTile26 {
     u8 format;
     u8 size;
     u8 cms;
@@ -61,14 +62,14 @@ typedef struct {
     s16 unused;
     s16 mode;
     ParticleTileSettings26 *tile;
-    u32 unused8;
+    void *unused8; // PORT: DispatchAnimation26's track pointer (was u32)
     ParticleTextureSequence26 *sequence;
 } ParticleTextureAnimation26;
 
 typedef struct {
     void *texture;
     u32 unused4;
-    u32 format;
+    struct ParticleTextureTile26 *format; // PORT: the tile settings (was u32)
 } ParticleTextureBase26;
 
 typedef struct {
@@ -128,12 +129,8 @@ typedef struct { u8 pad[0x14]; u8 *object; u8 pad18[2]; s16 kind; u8 pad1C; u8 o
 
 typedef struct { u8 pad[0x84]; u8 pr; u8 pg; u8 pb; u8 pa; u8 pad88[3]; u8 er; u8 eg; u8 eb; u8 ea; } DispatchObject26;
 
-typedef struct {
-    unsigned char pad_00[3];
-    u8 unk_03;
-    unsigned char pad_04[0x10];
-    void *unk_14;
-} Func8100338CStateK;
+// PORT: the callbacks' node is a graph node (was a struct with the user data at N64 offset 0x14)
+typedef S1_GraphNode Func8100338CStateK;
 
 typedef union { s16 packed; struct { s8 red, green, blue; u8 alpha; } color; } ParticleVertexTail26;
 
@@ -318,7 +315,7 @@ u8 * func_81000894(u8 *dest, void *settings, u32 frame);
 u8 func_810009C0(s32 count, u8 *times, u8 *values, u8 frame);
 u8 * func_81000E54(u8 *dest, ParticleSplineFive26 *settings, u32 frame);
 u8 * func_8100107C(u8 *dest, ParticleSplineColors26 *settings, u32 frame);
-Gfx * func_8100124C(Gfx *gfx, void *texture, u32 metadata, s32 tmem, s32 tile);
+Gfx * func_8100124C(Gfx *gfx, void *texture, void *metadata, s32 tmem, s32 tile);
 Gfx * func_81001F14(Gfx *gfx, ParticleTextureSettings26 *settings, s32 format, s32 tile, u32 frame);
 void func_810020E0(Gfx *gfx, ParticleCombineFields26 *values, s32 mode, u8 selector);
 s32 func_810023AC(Func810023ACRangeA *arg0, u8 *arg1, Func810023ACContextA *arg2);
