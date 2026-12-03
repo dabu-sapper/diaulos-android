@@ -2982,6 +2982,7 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
     struct PartyRow { u8 bytes[88]; };
     struct Team { u8 header[24]; struct PartyRow rows[12]; u8 tail[168]; };
 
+    Port_XcheckBattleStart(); // PORT: battle cross-check (src/port/xcheck.c)
     D_84195278 = 2;
     D_84195279 = 2;
     D_8419A006 = 2;
@@ -3037,6 +3038,7 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
                 ((struct Team *)D_841951F8[i])->rows[j].bytes[36] = 0;
             }
         }
+        Port_XcheckApplyMoves((u8 *const *)D_841951F8); // PORT: battle cross-check: PORT_XCHECK_MOVES1/2 (src/port/xcheck.c)
         func_8413D6D4(D_84195208[0], D_84195200[0]);
         func_8413D6D4(D_84195208[1], D_84195200[1]);
         func_84138530(0, D_84195200[0]);
@@ -3066,7 +3068,8 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
         *(s16 *)(((u8 *)&D_8419A008) + 12) = 0;
         *(s16 *)(((u8 *)&D_8419A008) + 16) = ((u8 *)D_841951F0)[2496] * 60;
         if (((u8 *)D_841951F0)[2498] != 2) {
-            **(u32 **)((u8 *)D_841951F0 + 2520) = osGetCount();
+            // PORT: battle cross-check: PORT_XCHECK_RNG seeds the battle (src/port/xcheck.c)
+            **(u32 **)((u8 *)D_841951F0 + 2520) = Port_XcheckOsGetCount(0, "Battle_InitState", osGetCount());
         }
         if (((u8 *)D_841951F0)[2498] == 1) {
             HAL_Memset(*(u8 **)((u8 *)D_841951F0 + 2520) + 4, 0xFF, 103);

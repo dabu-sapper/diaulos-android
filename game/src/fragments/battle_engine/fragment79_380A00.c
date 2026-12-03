@@ -482,8 +482,14 @@ void func_841125A4(s32 arg0) {
     }
 }
 
+// Sets an actor's seven presentation callbacks to set arg1 of D_84183D54. Set 2 is "<user> used <move>!" on the user's
+// actor (the move's animation follows: set 4 attacks, BattleAnim_BeginMoveAnimation; set 9 stat changes, ...).
 void func_841125F4(void *arg0, s32 arg1) {
     void *temp_v0;
+
+    if (arg1 == 2) { // PORT: battle cross-check: a move's presentation starts (src/port/xcheck.c)
+        Port_XcheckMoveStart((u32)(uintptr_t)arg0 == (u32)(uintptr_t)D_84191208);
+    }
 
     temp_v0 = (arg1 * 0x1C) + &D_84183D54;
     (*(s32 *)((u8 *)(arg0) + (0x5C8))) = (s32) (*(s32 *)((u8 *)(temp_v0) + (0)));

@@ -216,7 +216,7 @@ s32 osGbpakCheckConnector(void* pfs, u8* status) { (void)pfs; if (status) *statu
 // No Controller Pak either: no bit set in the pattern
 s32 osPfsIsPlug(void* mq, u8* pattern) { (void)mq; if (pattern) *pattern = 0; return 0; }
 
-// Plethron's battle cross-check and route tools (xcheck.cpp) are not part of Diaulos yet: always inactive
+// Move-animation frame capture and battle boot (Plethron's xcheck.cpp) are not ported: always inactive
 int Port_XcheckAnimActive(void) { return 0; }
 const char* Port_XcheckFramePath(void) { return NULL; }
 int Port_XcheckWantDraw(void) { return 0; }

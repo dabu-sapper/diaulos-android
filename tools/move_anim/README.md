@@ -1,0 +1,53 @@
+# Move-animation tests (port vs ares)
+
+`move_anim.py` plays chosen moves in a Free Battle on the port and on the original game in ares, takes pictures of
+each move's animation at the same moments on both sides, and ranks the differences. It is meant to be run one Pokémon
+type at a time (one agent per type), then the worst pictures are looked at by eye.
+
+## One-time setup (cloud container)
+
+1. Build the port (`cmake -G Ninja -B build && ninja -C build`, see the main README) and ares with the reference
+   driver: `tools/ares_ref/build.sh <work dir>` (about 10 minutes; needs `mesa-vulkan-drivers libvulkan-dev` for
+   paraLLEl-RDP). `ares_ref` must be rebuilt after any change to `tools/ares_ref/ares_ref.cpp`.
+2. A virtual display for the port: `nohup Xvfb :99 -screen 0 1280x1024x24 &` and `export DISPLAY=:99`.
+3. Environment: `ROM` = the Pokémon Stadium 2 (USA) .z64 (plain or debug-menu patched), `ARES_REF_BUILD` /
+   `ARES_REF_SRC` = the ares build and source directories, `PORT_BIN` = `build/diaulos`, `SDL_AUDIO_DRIVER=dummy`.
+   Python needs numpy and Pillow.
+
+Never commit the pictures or anything taken from the ROM.
+
+## Running a type
+
+```
+tools/move_anim/move_anim.py list FIRE                  # the moves that will be played
+tools/move_anim/move_anim.py run /tmp/ma_fire FIRE      # both games, then the report
+tools/move_anim/move_anim.py run /tmp/ma_fire FIRE --ares-only   # only ares (e.g. while the port cannot battle)
+```
+
+Moves can also be named one by one (`EMBER 53 fire_blast`). NORMAL has 109 moves: split it between agents by id
+ranges (`move_anim.py list NORMAL`, then name the moves). Each batch of four moves is one battle: about 5 minutes of
+ares to reach the battle plus about 2 minutes per move, and less for the port. `--jobs N` runs N batches at once
+(default 2; each takes about one core per game).
+
+## What it does
+
+- Route: `tools/screen_diff/routes/free_battle.route`'s input to the first command menu (1P: Arbok, COM: Alakazam,
+  Rental Only), then per move: A (Battle), the move's C button, a sync point at "<user> used <move>!", a picture every
+  15 frames for 540 frames, then a sync point at the next command menu.
+- Hooks (same rules in `src/port/xcheck.c` and `tools/ares_ref/ares_ref.cpp`): every 1P Pokémon gets the batch's four
+  moves and every COM Pokémon only Splash; the battle's random seed is fixed, and guRandom and the camera LCG restart
+  at each move, so particles and camera choices match.
+- Moves that would derail the next turns (charging, recharge, switching, self-KO, multi-turn locks) go last in their
+  batch; charging moves get a second capture (`_hit`) for the attack turn.
+
+## Reading the results
+
+- `<out>/<batch>/run.log`: "sync points reached n/m" per side. A timeout means the move did not play on that side
+  (for example "But it failed!" against Splash, such as Dream Eater or Counter). Only a timeout on the port side alone
+  is a port problem.
+- `<out>/report/report.md`: every picture, worst first, with score (mean RGB difference 0-255), the ares frame offset
+  that matched best, and hints (missing content, colour shift, blur, timing). `<out>/report/cmp/*.png` shows
+  port | ares | difference.
+- Report per move: the worst picture, what differs (missing particles, wrong colour/blend, wrong position, camera,
+  timing), and whether it repeats across moves (the same effect type usually shares one cause).
+- Do not fix the game from a type agent: list findings; fixes go to their own threads.

@@ -17,9 +17,17 @@
  *  try the RAND macro too
  *   
  */
+static unsigned int xseed = 174823885; // PORT: file scope, for Port_GuRandomSeed
+
+// PORT: battle cross-check (src/port/xcheck.c): both games restart the generator at each move's presentation, so the
+// particles that draw from it match
+void Port_GuRandomSeed(unsigned int seed)
+{
+    xseed = seed;
+}
+
 int guRandom(void)
 {
-    static unsigned int xseed = 174823885;
     unsigned int x;
 
     x = (xseed<<2) + 2;
