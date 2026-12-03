@@ -195,7 +195,7 @@ void *arg0;
     func_87E0B9F0(arg0);
 }
 
-extern void func_87F02684(void *); // PORT: void * where the definition takes a pointer
+/* PORT: func_87F02684 is declared in port_types.h */ // PORT: void * where the definition takes a pointer
 void func_87E0BE28(s32 arg0) {
     func_87F02684(arg0 + 12);
 }
@@ -260,7 +260,7 @@ void func_87E0BEB4(arg0) {
     }
 }
 
-void func_87E0BFFC(s32 arg0, s32 sel, s32 mode) {
+void func_87E0BFFC(u8 *arg0, s32 sel, s32 mode) {
     u8 *node;
     u8 *object;
     s32 i;
@@ -406,7 +406,7 @@ void func_87E0C4B4(void *arg0) {
     }
 }
 
-extern void func_87E0BB5C(); extern void func_87E0BFFC(s32, s32, s32);
+extern void func_87E0BB5C(); extern void func_87E0BFFC(u8 *, s32, s32);
 #ifdef CC_CHECK
 void func_87E0C590(s32 arg0, s32 arg1) { func_87E0BB5C(0); func_87E0BFFC(arg0, arg1, 1); }
 #else
@@ -434,7 +434,7 @@ void func_87E0C628(void *arg0, s32 arg1) {
     func_87E0B884(arg0);
 }
 
-extern void func_87F0277C(void *, s32 *);
+// PORT: func_87F0277C is declared in port_types.h
 s32 func_87E0C664(s32 *arg0) {
     s32 temp_v0;
     s32 sp18;
@@ -449,7 +449,7 @@ s32 func_87E0C664(s32 *arg0) {
     if ((temp_v0 != 0) && (temp_v0 == 1)) {
         sp18 = 0;
     }
-    func_87F0277C((u8 *)arg0 + 0xC, arg0);
+    func_87F0277C((u8 *)arg0 + 0xC);
     return sp18;
 }
 

@@ -13,14 +13,14 @@
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 ModelAnim_SetAnimation(void *, s32);
-extern u8 *func_87F025B8(void *, void (*)(void));
-extern void func_87F02684(void *);
+// PORT: func_87F025B8 is declared in port_types.h
+// PORT: func_87F02684 is declared in port_types.h
 // PORT: func_8004DDF4 is declared in 4CC20.h
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 
-extern void func_87F0252C(void *, void *, void *, s32);
+// PORT: func_87F0252C is declared in port_types.h
 
 void SceneModels_SelectAlternateAnimation(void) {
     switch (*(s32 *)(D_8620E198 + 232)) {

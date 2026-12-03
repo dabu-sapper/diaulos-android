@@ -68,8 +68,8 @@ void func_87E027E0(void *arg0)
 }
 /* mkdraft:func_87E028D8 begin */
 extern void func_87F024CC(void);
-extern void func_87F024F4();
-extern void func_87F0252C();
+// PORT: func_87F024F4 is declared in port_types.h
+// PORT: func_87F0252C is declared in port_types.h
 
 void func_87E028D8(void *arg0) {
     void *pool;
@@ -425,9 +425,9 @@ void func_87E0375C(s32 arg0, s32 arg1) {
     }}
 
 /* mkdraft:func_87E03850 begin */
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 extern void func_87E0168C(s32, u8, s32);
-extern void func_87F02684(void *); // PORT: void * where the definition takes a pointer
+/* PORT: func_87F02684 is declared in port_types.h */ // PORT: void * where the definition takes a pointer
 extern s32 func_87F0AFD0(u8 *arg0, f32 *arg1, f32 *arg2, s16 *rotation);
 extern void func_87F0B1A4(u8 *, u8 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
@@ -524,8 +524,8 @@ void func_87E03A08(void *arg0) {
  }
 }
 // PORT: func_8003F1DC is declared in port_types.h
-extern void *func_87F025B8(void *arg0, void *arg1);
-extern void func_87F02684(void *); // PORT: void * where the definition takes a pointer
+// PORT: func_87F025B8 is declared in port_types.h
+/* PORT: func_87F02684 is declared in port_types.h */ // PORT: void * where the definition takes a pointer
 
 void func_87E03B70(void *arg0) {
     s32 var_s2;
@@ -588,9 +588,9 @@ void func_87E03CEC(void *arg0) {
     func_87E13480(0);
 }
 
-extern void func_87F02684(void *); // PORT: void * where the definition takes a pointer
-void func_87E03D28(s32 arg0) {
-    func_87F02684(arg0 + 8);
+/* PORT: func_87F02684 is declared in port_types.h */ // PORT: void * where the definition takes a pointer
+void func_87E03D28(u8 *arg0) { // PORT: a pointer (was s32)
+    func_87F02684((struct F2684State *)(arg0 + 8));
 }
 
 s32 func_87E03D48(s32 arg0) {
@@ -717,7 +717,7 @@ void func_87E04048(void *arg0) {
 /* mkdraft:func_87E04114 begin */
 extern s32 Audio_PlayDefaultSound(s32);
 extern void func_87E0168C(s32 arg0, u8 arg1, s32 arg2);
-extern void func_87F0277C(void *arg0);
+// PORT: func_87F0277C is declared in port_types.h
 extern s32 func_87F0E610(u8 *arg0, u8 *arg1);
 
 

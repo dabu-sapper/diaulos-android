@@ -142,7 +142,7 @@ s32 func_864001E0(f32 *arg0, f32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg
 }
 /* mkdraft:func_864001E0 end */
 
-extern s32 func_87F026E8(void *, void *); // PORT: void * where the definition takes a pointer
+/* PORT: func_87F026E8 is declared in port_types.h */ // PORT: void * where the definition takes a pointer
 extern s32 D_87F119D8;
 extern void *D_87F119DC;
 
@@ -248,7 +248,7 @@ void func_864007B8(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
 extern void func_80037E3C(void *, void *, void *);
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
-extern u8 *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: D_86416C00 is declared in a header
 void func_86400804(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, s32 arg7) {
     u8 *object;
@@ -285,7 +285,7 @@ void func_86400804(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
 }
 
 /* mkdraft:func_864009D4 begin */
-extern s32 func_87F026E8(void *, void *); // PORT: void * where the definition takes a pointer
+/* PORT: func_87F026E8 is declared in port_types.h */ // PORT: void * where the definition takes a pointer
 extern s32 D_87F119D8;
 extern void *D_87F119DC;
 // PORT: D_86416C00 is declared in a header
@@ -448,7 +448,7 @@ void func_86400DDC(s32 arg0, s32 arg1)
 }
 
 // PORT: D_86416C00 is declared in a header
-extern u8 *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 void func_864012A0(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
@@ -2034,7 +2034,7 @@ void func_86405778(void) {
 }
 
 /* mkdraft:func_864057E0 begin */
-extern u8 *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void func_86407D58(u8 *, u8 *);
@@ -2146,7 +2146,7 @@ extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// POR
 void func_86405BEC(void) { u8 *obj; f32 value; obj = ((u8 *)D_86416C00) + 0xC8BC; func_8003F03C(obj, D_86409C70); func_8003F1DC(obj); func_8003F114(obj, 0, -1, *(s32 *)(((u8 *)D_86416C00) + 0x7A8)); *(f32 *)(obj + 0x38) = 0.37f; *(f32 *)(obj + 0x34) = 0.37f; *(f32 *)(obj + 0x30) = 0.37f; obj = ((u8 *)D_86416C00) + 0xCA24; func_8003F018(obj); func_8003F1DC(obj); func_8003F114(obj, 0, -1, *(s32 *)(((u8 *)D_86416C00) + 0x7AC)); value = 0.37f; *(f32 *)(obj + 0x38) = value; *(f32 *)(obj + 0x34) = value; *(f32 *)(obj + 0x30) = value; }
 
 // PORT: D_86416C00 is declared in a header
-extern s32 func_87F026E8(void *, void *); // PORT: void * where the definition takes a pointer
+/* PORT: func_87F026E8 is declared in port_types.h */ // PORT: void * where the definition takes a pointer
 extern void func_86409240(s32);
 extern void func_86407330(f32, f32, f32, f32, f32, f32);
 extern void func_87F0CB58(void);
@@ -2194,7 +2194,7 @@ void func_86405CB4(void) {
 }
 
 // PORT: D_86416C00 is declared in a header
-extern void func_87F0277C(u8 *);
+// PORT: func_87F0277C is declared in port_types.h
 extern s32 func_87F08208(u8 *);
 extern void func_800225C4(s32);
 extern void Audio_PlayDefaultSound(s32);
@@ -2222,7 +2222,7 @@ void func_86405E08(void) {
 // PORT: D_86416C00 is declared in a header
 extern void func_87C037C0(u8 *, void *); // PORT: void * where the definition takes a pointer
 extern void func_87F00688(void);
-extern void func_87F0277C(u8 *);
+// PORT: func_87F0277C is declared in port_types.h
 
 void func_86405EA4(void) {
     func_87C037C0(((u8 *)D_86416C00) + 0xCEC8, *(s32 *)(*(u8 **)(((u8 *)D_86416C00) + 0xB4) + 0xC));
@@ -2260,8 +2260,8 @@ extern void func_87F01870(void *);
 extern void func_87F01F34(void *);
 extern void func_87F00030(void);
 extern void func_87F0C980(void);
-extern void func_87F024F4(void *, void *, s32);
-extern void func_87F0252C(void *, void *, void *, s32);
+// PORT: func_87F024F4 is declared in port_types.h
+// PORT: func_87F0252C is declared in port_types.h
 extern void func_86409280(void *, void *);
 extern void func_87F029B8(s32, u8);
 extern void func_87F0D48C(u8 *arg0, void *arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32FE10.c
@@ -2516,7 +2516,7 @@ void func_86406660(s32 arg0) {
     StageFade_StartFromTransparent(0xA);
 }
 
-extern void func_87F0277C(u8 *);
+// PORT: func_87F0277C is declared in port_types.h
 extern void func_86409260(u8 *);
 void func_864066B4(void) {
     func_86405778();

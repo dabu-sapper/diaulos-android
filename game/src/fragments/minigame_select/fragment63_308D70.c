@@ -227,7 +227,7 @@ extern Func80041FA0State D_87E1A174;
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
-void func_87E05CE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void func_87E05CE4(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4) {
     Func80041FA0State temp_a2 = D_87E1A174;
     func_80041FA0(arg0, (u16)arg1, temp_a2);
     func_800428F8(arg0);
@@ -290,7 +290,7 @@ void func_87E05D74(void) {
     }
 }
 
-extern void func_87F0252C(u8 *, void *, void *, s32); // PORT: void * where the definition takes a pointer
+/* PORT: func_87F0252C is declared in port_types.h */ // PORT: void * where the definition takes a pointer
 
 void func_87F024CC(void);
 // PORT: main_pool_alloc is declared in main_pool.h
@@ -305,7 +305,7 @@ void func_87E06068(s32 arg0) {
 
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 extern void func_87F0AFD0(void *, void *, void *, void *);
 // PORT: func_8004C990 is declared in port_types.h
 
@@ -365,7 +365,7 @@ void func_87E06100(void *arg0) {
 }
 
 extern void func_87F0B24C(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32DC40.c
-extern void func_87F02684(void *); // PORT: void * where the definition takes a pointer
+/* PORT: func_87F02684 is declared in port_types.h */ // PORT: void * where the definition takes a pointer
 extern void func_87E05944();
 extern void func_87E05AB0();
 extern void func_87E05D74();
@@ -494,7 +494,7 @@ u32 func_87E067F0(s32 arg0, s32 arg1) {
 // PORT: GfxImage_SetRenderTarget is declared in 7A50.h
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
-void func_87E06808(s32 arg0) {
+void func_87E06808(u8 *arg0) {
     u8 *var_s1;
     s32 var_s2;
 
@@ -580,7 +580,7 @@ void func_87E06B18(void *arg0) {
 }
 
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
-void func_87E06B54(s32 arg0) {
+void func_87E06B54(u8 *arg0) {
     s32 i;
     void *entry;
 
@@ -992,8 +992,8 @@ void func_87E076E0(void *arg0) {
     }
 }
 
-extern void func_87F0277C(void *);
-s32 func_87E078DC(s32 arg0) {
+// PORT: func_87F0277C is declared in port_types.h
+s32 func_87E078DC(u8 *arg0) {
     s32 temp_v0;
     s32 sp20;
 
@@ -1038,7 +1038,7 @@ s32 func_87E078DC(s32 arg0) {
 }
 
 extern void func_87E0664C();
-extern void func_87E06808(s32);
+extern void func_87E06808(u8 *);
 
 void func_87E079FC(s32 arg0) {
 #ifdef CC_CHECK
@@ -1097,7 +1097,7 @@ void func_87E07AC4(u8 *arg0, s32 arg1) {
     func_87E06290(arg0);
 }
 
-extern void func_87F02684(void *); // PORT: void * where the definition takes a pointer
+/* PORT: func_87F02684 is declared in port_types.h */ // PORT: void * where the definition takes a pointer
 extern void func_87E01628(void);
 // PORT: main_pool_pop_state is declared in main_pool.h
 void func_87E07B74(s32 arg0) {

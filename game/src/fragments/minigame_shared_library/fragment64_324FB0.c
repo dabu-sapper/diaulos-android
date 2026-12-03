@@ -17,7 +17,7 @@ void func_87F02340(F2340State *arg0) {
     }
 }
 
-extern void func_87F026E8(F2684State *, u8 *);
+// PORT: func_87F026E8 is declared in port_types.h
 
 
 
@@ -27,16 +27,16 @@ void func_87F02388(void *arg0) {
 }
 
 void func_87F023B0(void *arg0, F2684State *arg1) {
-    u8 *item;
+    MinigameModelSlot *item; // PORT: typed slots (0x18C bytes on the N64)
     s32 i;
 
     item = arg1->items;
     i = 0;
     while (i < arg1->count) {
         func_87F026E8(arg1, item);
-        GraphNode_RemoveChild(arg0, (F2340Node *)(item + 0x24));
+        GraphNode_RemoveChild(arg0, (F2340Node *)&item->model);
         i += 1;
-        item += 0x18C;
+        item++;
     }
 }
 
@@ -82,63 +82,64 @@ void func_87F024CC(void) {
     GeoNode_CreateContainer(0, &D_87F119C0);
 }
 
-extern void func_87F0252C(void *, F2684State *, u8 *, s32);
-
-void func_87F024F4(F2684State *arg0, u8 *arg1, s32 arg2) {
+void func_87F024F4(F2684State *arg0, MinigameModelSlot *arg1, s32 arg2) {
     func_87F0252C(D_80126420, arg0, arg1, arg2);
 }
 
 // PORT: func_8003F03C is declared in port_types.h
-void func_87F0252C(void *arg0, F2684State *arg1, u8 *arg2, s32 arg3) {
+// PORT: arg2 is an array of arg3 host slots (sizeof(MinigameModelSlot) each; 0x18C on the N64)
+void func_87F0252C(void *arg0, F2684State *arg1, MinigameModelSlot *arg2, s32 arg3) {
     s32 i;
 
     arg1->count = arg3;
-    *(s32 *)((u8 *)arg1 + 4) = 0;
+    arg1->used = 0;
     arg1->items = arg2;
-    *(s32 *)((u8 *)arg1 + 0xC) = 0;
-    *(s32 *)((u8 *)arg1 + 0x10) = 0;
+    arg1->head = NULL;
+    arg1->tail = NULL;
     for (i = 0; i < arg1->count; i++) {
-        *(s32 *)(arg2 + 0xC) = 0;
-        *(s32 *)arg2 = 0;
-        *(s32 *)(arg2 + 4) = 0;
-        func_8003F03C((s32)(arg2 + 0x24), arg0);
-        arg2 += 0x18C;
+        arg2->flags = 0;
+        arg2->prev = NULL;
+        arg2->next = NULL;
+        func_8003F03C(&arg2->model, arg0);
+        arg2++;
     }
 }
 
 /* mkdraft:func_87F025B8 begin */
 
-void *func_87F025B8(void *arg0, void *arg1) {
-    void *var_v1;
-    void *var_v0;
+// Takes a free slot of the pool, gives it the update callback arg1 and appends it to the in-use list.
+// PORT: typed (the slot's callback and links were stored as 32-bit words)
+MinigameModelSlot *func_87F025B8(F2684State *arg0, void (*arg1)(void)) {
+    MinigameModelSlot *var_v1;
+    MinigameModelSlot *var_v0;
 
     var_v1 = NULL;
-    if (*(s32 *)((u8 *)arg0 + 4) < *(s32 *)((u8 *)arg0 + 0)) {
-        var_v0 = *(void **)((u8 *)arg0 + 8);
+    if (arg0->used < arg0->count) {
+        var_v0 = arg0->items;
         do {
-            if (*(s32 *)((u8 *)var_v0 + 0xC) == 0) {
+            if (var_v0->flags == 0) {
                 var_v1 = var_v0;
             } else {
-                var_v0 = (void *)((u8 *)var_v0 + 0x18C);
+                var_v0++;
             }
         } while (var_v1 == NULL);
-        *(s32 *)((u8 *)var_v1 + 0xC) = 1;
-        *(s32 *)((u8 *)var_v1 + 8) = arg1;
-        *(s32 *)((u8 *)var_v1 + 0x1C) = 0;
-        *(f32 *)((u8 *)var_v1 + 0x18) = 0.0f;
-        *(f32 *)((u8 *)var_v1 + 0x14) = 0.0f;
-        *(f32 *)((u8 *)var_v1 + 0x10) = 0.0f;
-        func_87F0242C((u8 *)var_v1 + 0x24);
-        *(s32 *)((u8 *)arg0 + 4) += 1;
-        *(void **)((u8 *)var_v1 + 0) = *(void **)((u8 *)arg0 + 0x10);
-        *(s32 *)((u8 *)var_v1 + 4) = 0;
-        if (*(void **)((u8 *)arg0 + 0xC) == NULL) {
-            *(void **)((u8 *)arg0 + 0xC) = var_v1;
+        var_v1->flags = 1;
+        var_v1->update = arg1;
+        var_v1->frames = 0;
+        var_v1->unk_10.z = 0.0f;
+        var_v1->unk_10.y = 0.0f;
+        var_v1->unk_10.x = 0.0f;
+        func_87F0242C(&var_v1->model);
+        arg0->used += 1;
+        var_v1->prev = arg0->tail;
+        var_v1->next = NULL;
+        if (arg0->head == NULL) {
+            arg0->head = var_v1;
         }
-        if (*(void **)((u8 *)arg0 + 0x10) != NULL) {
-            *(void **)((u8 *)*(void **)((u8 *)arg0 + 0x10) + 4) = var_v1;
+        if (arg0->tail != NULL) {
+            arg0->tail->next = var_v1;
         }
-        *(void **)((u8 *)arg0 + 0x10) = var_v1;
+        arg0->tail = var_v1;
     }
     return var_v1;
 }
@@ -146,14 +147,14 @@ void *func_87F025B8(void *arg0, void *arg1) {
 
 
 void func_87F02684(F2684State *arg0) {
-    u8 *item;
+    MinigameModelSlot *item;
     s32 i;
     item = arg0->items;
     i = 0;
     while (i < arg0->count) {
         func_87F026E8(arg0, item);
         i += 1;
-        item += 0x18C;
+        item++;
     }
 }
 
@@ -161,38 +162,34 @@ void func_87F02684(F2684State *arg0) {
 // Releases an active 0x18C-byte item: clears its active flag (+0xC) and unlinks
 // it from the state's active list (head +0xC, tail +0x10, count +4), the inverse
 // of the append in func_87F025B8. Items link through prev (+0) and next (+4).
-void func_87F026E8(F2684State *state, u8 *item) {
-    u8 *neighbor;
-
-    if (*(s32 *)(item + 0xC) & 1) {
-        func_8003F1DC(item + 0x24);
-        *(s32 *)(item + 0xC) = 0;
-        neighbor = *(u8 **)item;
-        if (neighbor != NULL) {
-            *(u8 **)(neighbor + 4) = *(u8 **)(item + 4);
+void func_87F026E8(F2684State *state, MinigameModelSlot *item) { // PORT: typed
+    if (item->flags & 1) {
+        func_8003F1DC(&item->model);
+        item->flags = 0;
+        if (item->prev != NULL) {
+            item->prev->next = item->next;
         } else {
-            *(u8 **)((u8 *)state + 0xC) = *(u8 **)(item + 4);
+            state->head = item->next;
         }
-        neighbor = *(u8 **)(item + 4);
-        if (neighbor != NULL) {
-            *(u8 **)neighbor = *(u8 **)item;
+        if (item->next != NULL) {
+            item->next->prev = item->prev;
         } else {
-            *(u8 **)((u8 *)state + 0x10) = *(u8 **)item;
+            state->tail = item->prev;
         }
-        *(s32 *)((u8 *)state + 4) -= 1;
+        state->used -= 1;
     }
 }
 void func_87F0277C(void *arg0) {
     D_87F119D8 = arg0;
-    D_87F119DC = *(unk_func_87F0277C **)((u8 *)arg0 + 12);
+    D_87F119DC = ((F2684State *)arg0)->head; // PORT: typed slots
     while (D_87F119DC != NULL) {
-        if (((unk_func_87F0277C *)D_87F119DC)->unk_0C & 1) {
-            if (((unk_func_87F0277C *)D_87F119DC)->unk_08 != NULL) {
-                ((unk_func_87F0277C *)D_87F119DC)->unk_08();
+        if (((MinigameModelSlot *)D_87F119DC)->flags & 1) {
+            if (((MinigameModelSlot *)D_87F119DC)->update != NULL) {
+                ((MinigameModelSlot *)D_87F119DC)->update();
             }
-            ((unk_func_87F0277C *)D_87F119DC)->unk_1C++;
+            ((MinigameModelSlot *)D_87F119DC)->frames++;
         }
-        D_87F119DC = ((unk_func_87F0277C *)D_87F119DC)->unk_04;
+        D_87F119DC = ((MinigameModelSlot *)D_87F119DC)->next;
     }
 }
 

@@ -108,8 +108,8 @@ void func_87E01A5C(s32 arg0, s32 arg1) {
     }}
 /* mkdraft:func_87E01A5C end */
 
-extern void func_87F02684(u8 *);
-extern u8 *func_87F025B8(u8 *, void *);
+// PORT: func_87F02684 is declared in port_types.h
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern s32 func_87F0AFD0(u8 *, f32 *, f32 *, s16 *);
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
@@ -166,7 +166,7 @@ void func_87E01B50(void *arg0)
 
 // PORT: main_pool_alloc is declared in main_pool.h
 extern void func_87F024CC(void);
-extern void func_87F024F4(void *, u8 *, s32);
+// PORT: func_87F024F4 is declared in port_types.h
 void func_87E01DB4(void * arg0) {
     u8 *mem;
     s32 i;
@@ -208,7 +208,7 @@ void func_87E01EB0(void *arg0) {
 
 void func_87E01F04(u8 *arg0) {}
 
-s32 func_87E01F0C(u32 arg0) {
+s32 func_87E01F0C(u8 *arg0) {
     u8 *entry = (u8 *)arg0 + 0x1C;
     s32 result = 1;
     s32 index;
@@ -291,11 +291,11 @@ void func_87E02150(s32 *arg0) {
 /* mkdraft:func_87E021CC begin */
 extern s32 Audio_PlayDefaultSound(s32);
 extern void func_87E0168C(s32, s32, s32);
-extern void func_87F0277C(void *);
+// PORT: func_87F0277C is declared in port_types.h
 extern s32 func_87F0E610(u8 *, u8 *);
 
 
-s32 func_87E021CC(u32 arg0) {
+s32 func_87E021CC(u8 *arg0) {
     u32 sp34;
     s32 sp30;
     u16 temp_a1;

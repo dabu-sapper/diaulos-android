@@ -45,7 +45,7 @@ void func_86406EF0(void) {
 }
 /* mkdraft:func_86406EF0 end */
 
-extern void func_87F026E8(void *, void *);
+// PORT: func_87F026E8 is declared in port_types.h
 void func_86407034(void) {
     u8 *entry = *(u8 **)((u8 *)D_86416C00 + 0xEC);
 
@@ -57,7 +57,7 @@ void func_86407034(void) {
     }
 }
 
-extern u8 *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 void func_8640708C(void) {
     s32 i;
     u8 *node;

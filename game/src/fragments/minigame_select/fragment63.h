@@ -273,10 +273,10 @@ void func_87E00E04(s32 arg0);
 void func_87E00ED4(s32 arg0);
 void func_87E00F4C(s32 arg0);
 void func_87E0101C(s32 *state);
-void func_87E01128(s32 arg0);
+void func_87E01128(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_303990.c
 void func_87E0123C(s32 *arg0);
 void func_87E013AC(void);
-s32 func_87E01424(s32 arg0, s32 arg1);
+s32 func_87E01424(s32 arg0, u8 *arg1);
 void func_87E015F4(s32 arg0, s32 arg1);
 u8 * func_87E0167C(void);
 u8 * func_87E016C8(void);
@@ -319,7 +319,7 @@ void func_87E0469C(s32 arg0, s32 arg1);
 void func_87E04790(u8 *arg0);
 void func_87E049A4(void * arg0);
 void func_87E04A14(u8 *arg0);
-s32 func_87E04AC4(u32 arg0);
+s32 func_87E04AC4(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_307D60.c
 void func_87E04AFC(void *arg0);
 void func_87E04D2C(void *arg0);
 s32 func_87E04ED4(u8 *arg0);
@@ -331,7 +331,7 @@ void func_87E055B0(void);
 void func_87E05874(s32 arg0, s32 arg1);
 void func_87E059F4(s32 arg0, s32 arg1);
 void func_87E05BF0(s32 arg0, s32 arg1);
-void func_87E05CE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void func_87E05CE4(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);// PORT: as defined in game/src/fragments/minigame_select/fragment63_308D70.c
 void func_87E06068(s32 arg0);
 void func_87E06100(void *arg0);
 void func_87E06290(u8 *arg0);
@@ -339,7 +339,7 @@ u32 func_87E067F0(s32 arg0, s32 arg1);
 void func_87E06908(s32 arg0);
 void func_87E069A4(u8 *arg0);
 void func_87E06B18(void *arg0);
-void func_87E06B54(s32 arg0);
+void func_87E06B54(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_308D70.c
 void func_87E06BCC(u8 *arg0);
 void func_87E06CB4(void *arg0);
 void func_87E06D84(u8 *arg0);
@@ -365,20 +365,20 @@ s32 func_87E08564(s32 arg0);
 void func_87E087B0(void *arg0);
 void func_87E088E0(F63_088E0_Owner *p);
 void func_87E08B90(s32 arg0);
-void func_87E08CD8(s32 arg0);
+void func_87E08CD8(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30B540.c
 void func_87E08D70(void *arg0);
 void func_87E08EF0(void *arg0);
 void func_87E094C0(void *arg0);
 void func_87E09514(F63_088E0_Owner *arg0);
 void func_87E09654(u8 *arg0);
 s32 func_87E09BDC(void *arg0, s32 arg1);
-void func_87E09C20(s32 arg0);
+void func_87E09C20(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30B540.c
 void func_87E09F20(u8 *arg0);
 void func_87E0A1B8(s32 arg0);
 void func_87E0A2D4(void *arg0);
 void func_87E0A5BC(void *arg0);
 s32 func_87E0A620(void *arg0);
-void func_87E0A724(s32 arg0);
+void func_87E0A724(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30B540.c
 void func_87E0A8E0(s32 arg0);
 void func_87E0AA00(void *arg0);
 void func_87E0AA8C(void);
@@ -453,7 +453,7 @@ void func_87E11148(void *arg0, s32 arg1);
 void func_87E11248(u8 *arg0);
 void func_87E113C8(void);
 void func_87E1142C(void);
-void func_87E1144C(s32 arg0, s32 arg1);
+void func_87E1144C(u8 *arg0, u8 *arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_312AE0.c
 void func_87E1162C(s32 *arg0, s32 *arg1, s32 *arg2);
 void func_87E119DC(void);
 void func_87E11AB8(void);
@@ -523,7 +523,7 @@ void func_87E17F48(void);
 void func_87E17F74(void *arg0, void *arg1);
 void func_87E18034(u8 *arg0, s32 arg1);
 s32 func_87E18054(u8 *arg0);
-s32 func_87E18120(s32 arg0);
+s32 func_87E18120(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_319010.c
 void func_87E181B4(u8 *arg0, s32 arg1);
 s32 func_87E182A8(u8 *arg0);
 void func_87E18410(u8 *arg0);
@@ -550,14 +550,14 @@ s32 func_87E01834(s32 arg0);
 void func_87E01B50(void *arg0);
 void func_87E01DB4(void * arg0);
 void func_87E01E24(F1E24StateB *arg0);
-s32 func_87E01F0C(u32 arg0);
+s32 func_87E01F0C(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_305090.c
 void func_87E02438(void);
 void func_87E02470(u8 *arg0);
 void func_87E02794(void *arg0, s32 arg1);
 void func_87E027E0(void *arg0);
 void func_87E03448(u8 *arg0);
 void func_87E03594(void *arg0, s32 arg1);
-void func_87E03D28(s32 arg0);
+void func_87E03D28(u8 *arg0);
 void func_87E0520C(void *arg0, s32 arg1);
 s32 func_87E05400(u32 arg0);
 void func_87E05458(void *arg0);
@@ -565,7 +565,7 @@ void func_87E05944(void);
 void func_87E05AB0(void);
 void func_87E05D74(void);
 void func_87E0664C(); // PORT: was "(arg0)", a K&R parameter list only IDO accepts in a declaration
-void func_87E06808(s32 arg0);
+void func_87E06808(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_308D70.c
 void func_87E06D8C(u8 *arg0, s32 arg1);
 void func_87E07040(s32 arg0, void *arg1, s32 arg2);
 void func_87E072FC(void *a, u16 b);
@@ -573,14 +573,14 @@ void func_87E07AC4(u8 *arg0, s32 arg1);
 void func_87E07C20(s32 arg0);
 void func_87E07C90(void);
 void func_87E07CB0(void);
-s32 func_87E07DD0(s32 arg0);
-s32 func_87E07ED8(s32 arg0);
-void func_87E080F8(s32 arg0);
+s32 func_87E07DD0(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30B540.c
+s32 func_87E07ED8(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30B540.c
+void func_87E080F8(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30B540.c
 void func_87E082E4(void *arg0, s32 arg1);
 void func_87E085CC(u8 *arg0, s32 arg1);
 void func_87E08810(s32 arg0);
-void func_87E08844(s32 arg0, s32 arg1);
-void func_87E08B14(s32 arg0);
+void func_87E08844(u8 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30B540.c
+void func_87E08B14(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30B540.c
 s32 func_87E08E8C(u8 *state, s32 port, u32 threshold);
 void func_87E0A7A0(s32 arg0);
 void func_87E0A7C8(s32 arg0);
@@ -595,7 +595,7 @@ void func_87E0B7F4(void);
 void func_87E0BE28(s32 arg0);
 s32 func_87E0BE78(void *arg0);
 void func_87E0BEB4(); // PORT: was "(arg0)", a K&R parameter list only IDO accepts in a declaration
-void func_87E0BFFC(s32 arg0, s32 sel, s32 mode);
+void func_87E0BFFC(u8 *arg0, s32 sel, s32 mode);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30F070.c
 void func_87E0C290(u8 *arg0, s32 selected);
 void WidgetTree_RunMessagePanelSilent_fragment63(s32 arg0, s32 arg1);
 void func_87E0C608(u8 *arg0, s32 arg1);
@@ -618,27 +618,27 @@ void func_87E10F50(s32 arg0);
 s32 func_87E11534(s32 count, s32 selected, u8 *entry, u8 inc, u8 dec);
 void func_87E11850(s32 arg0);
 void func_87E11924(s32 arg0);
-void func_87E11A5C(s32 arg0, s32 arg1);
+void func_87E11A5C(s32 arg0, u8 *arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_312AE0.c
 void func_87E11B30(s32 arg0);
 void func_87E11BA4(s32 arg0);
 void func_87E11C38(s32 arg0);
 void * func_87E12070(void *arg0, s32 arg1, s32 arg2);
-void func_87E123B8(s32 arg0);
+void func_87E123B8(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_315A90.c
 void func_87E12568(s32 arg0);
-void func_87E12674(s32 arg0, s32 arg1);
-void func_87E126D4(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
-void func_87E12B34(s32 arg0);
+void func_87E12674(u8 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_315A90.c
+void func_87E126D4(u8 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);// PORT: as defined in game/src/fragments/minigame_select/fragment63_315A90.c
+void func_87E12B34(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_315A90.c
 void func_87E12C1C(s32 arg0);
 void func_87E12C50(s32 arg0);
 void func_87E12C84(s32 arg0);
 void func_87E12CB8(s32 arg0);
 void func_87E12D28(s32 arg0);
-void func_87E13924(void *arg0, s32 arg1);
-void func_87E13F84(s32 arg0, s32 arg1);
-void func_87E1425C(s32 arg0);
+void func_87E13924(void *arg0, u8 *arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_317060.c
+void func_87E13F84(u8 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_317060.c
+void func_87E1425C(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_317060.c
 s32 func_87E14578(u8 *arg0, s32 *arg1, s32 *arg2);
-s32 func_87E146DC(void *arg0, s32 arg1, s32 arg2);
-void func_87E14F98(s32 arg0);
+s32 func_87E146DC(void *arg0, u8 *arg1, s32 arg2);// PORT: as defined in game/src/fragments/minigame_select/fragment63_317060.c
+void func_87E14F98(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_317060.c
 void func_87E154E4(s32 arg0);
 void func_87E15E18(f32 *arg0, f32 *arg1, s32 *arg2, s32 arg3);
 void func_87E1614C(f32 *arg0, f32 *arg1, s32 *arg2, s32 arg3, s32 *arg4, s32 arg5);
@@ -667,26 +667,33 @@ typedef struct unk_D_87E1EC88 {
 } unk_D_87E1EC88;
 extern u8 *D_87E1EC88; // PORT: untyped (was unk_D_87E1EC88 *): the block is allocated and read at N64 offsets
 
-/* Accessed through D_87E1BA20 in fragment minigame_select; fields are the offsets those accesses use. */
+/* The Mini-Game Park select screen's state (D_87E1BA28, pointed to by D_87E1BA20; 0x3128 bytes on the N64).
+ * PORT: a host struct, C-owned (fragment63_303990.c). The sub-screens' blocks (func_87E02794's at 0x28, ...) keep
+ * their N64 byte layout until they are typed. */
 typedef struct unk_D_87E1BA20 {
-    /* 0x00 */ void *unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s32 unk_14;
-    /* 0x18 */ s32 unk_18;
-    /* 0x1C */ s32 unk_1C;
-    /* 0x20 */ void *unk_20;
-    /* 0x24 */ s32 unk_24;
-    /* 0x28 */ char unk_28[0x275C];
-    /* 0x2784 */ s32 unk_2784;
-    /* 0x2788 */ char unk_2788[0x67C];
+    /* 0x0000 */ u8 *session;        // the Mini-Game Park session record (fragment63_main's arg1; read at N64 offsets)
+    /* 0x0004 */ void *images[3];    // background images (func_8004D690(18)), by background mode
+    /* 0x0010 */ s32 bgMode;
+    /* 0x0014 */ s32 prevBgMode;
+    /* 0x0018 */ u32 bgFade;         // 0..9
+    /* 0x001C */ s32 result;         // fragment63_main's return value
+    /* 0x0020 */ void *geoRoot;      // process_geo_layout(D_87E19670)
+    /* 0x0024 */ s32 phase;          // which sub-screen runs (func_87E00A84)
+    /* 0x0028 */ u8 unk_28[0x288];   // func_87E02794 (top menu)
+    /* 0x02B0 */ u8 unk_2B0[0x208];  // func_87E03594
+    /* 0x04B8 */ u8 unk_4B8[0x27C];  // func_87E0520C
+    /* 0x0734 */ u8 unk_734[0x190];  // func_87E06D8C
+    /* 0x08C4 */ u8 unk_8C4[0x199C]; // func_87E08BEC
+    /* 0x2260 */ u8 unk_2260[0x268]; // func_87E17F74
+    /* 0x24C8 */ u8 unk_24C8[0x93C]; // func_87E1144C (D_87E1EBB8)
     /* 0x2E04 */ s32 unk_2E04;
-    /* 0x2E08 */ char unk_2E08[0x30C];
+    /* 0x2E08 */ u8 unk_2E08[0x2EC]; // func_87E13380
+    /* 0x30F4 */ u8 unk_30F4[0x14];  // func_87F0DBE0
+    /* 0x3108 */ u8 unk_3108[0xC];   // func_87F0E390
     /* 0x3114 */ s32 unk_3114;
+    /* 0x3118 */ u8 unk_3118[0x10];
 } unk_D_87E1BA20;
-extern u8 *D_87E1BA20; // PORT: untyped (was unk_D_87E1BA20 *): the block is allocated and read at N64 offsets
+extern unk_D_87E1BA20 *D_87E1BA20; // PORT: typed (was u8 *: the block was read at N64 offsets)
 
 /* Accessed through D_87E1EB78 in fragment minigame_select; fields are the offsets those accesses use. */
 typedef struct unk_D_87E1EB78 {

@@ -112,7 +112,7 @@ void func_86408F84(s32 arg0, s32 arg1) {
 extern s32 func_80037E3C(void *, void *, void *);
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
-extern u8 *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 void func_8640912C(void *arg0, s32 arg1) {
     u8 *object;
     u8 *base;
@@ -139,14 +139,14 @@ void func_8640912C(void *arg0, s32 arg1) {
         }
     }
 }
-extern void func_87F02684(void);
-void func_86409240(void) {
-    func_87F02684();
+// PORT: func_87F02684 is declared in port_types.h
+void func_86409240(struct F2684State *arg0) { // PORT: arg0 passes through in $a0 (the decomp dropped it)
+    func_87F02684(arg0);
 }
 
-extern void func_87F0277C(void);
-void func_86409260(void) {
-    func_87F0277C();
+// PORT: func_87F0277C is declared in port_types.h
+void func_86409260(void *arg0) { // PORT: arg0 passes through in $a0 (the decomp dropped it)
+    func_87F0277C(arg0);
 }
 
 // PORT: func_8004C990 is declared in port_types.h
@@ -155,7 +155,7 @@ void func_86409260(void) {
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern s32 func_87F08E3C(void *, s32);
-extern void func_87F0252C(void *, void *, void *, s32);
+// PORT: func_87F0252C is declared in port_types.h
 void func_86409280(unk_func_86409280 *arg0, void *arg1) {
     s32 pool;
     s32 dl;

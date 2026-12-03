@@ -13,13 +13,13 @@ extern void func_862055F0(u8 *, s32, s32);
 extern s32 func_8002781C(s32, u8, u8 *);
 extern s32 ModelAnim_IsFinished(u8 *);
 extern s32 func_8003EC54(u8 *);
-extern void func_87F02684(void *); // PORT: void * where the definition takes a pointer
+/* PORT: func_87F02684 is declared in port_types.h */ // PORT: void * where the definition takes a pointer
 extern s32 func_8620581C(s32, u8 *, u8 *);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 ModelAnim_HasCrossedFrame(u8 *, s16);
 extern void func_800277F0(u16, void *);
-extern u8 *func_87F025B8(u8 *, void (*)(void));
+// PORT: func_87F025B8 is declared in port_types.h
 
 void SceneModel_InitPlayerAttachment(u8 *source, s32 player_index) {
     u8 *flag_model;
@@ -431,7 +431,7 @@ void SceneModel_InitPlayers(void) {
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
 extern s32 func_8004E018(void *, s32, s32, ColorAdjustment);
 extern s32 func_8004DFEC(void *, s32, ColorAdjustment);
-extern void func_87F024F4(void *, void *, s32);
+// PORT: func_87F024F4 is declared in port_types.h
 
 #define SCENE ((u8 *)D_8620E198)
 

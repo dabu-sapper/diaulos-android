@@ -179,4 +179,15 @@ void *Lift_ResolveAs(u32 addr, int type);
 #define PORT_LIFT_TYPE(T) extern T gLiftTypeProbe_##T; extern const s32 gLiftTypeOf_##T
 #define PORT_LIFT_AS(addr, T) ((T *)Lift_ResolveAs((u32)(addr), gLiftTypeOf_##T))
 
+// The minigame model slot pool (fragment64_324FB0.c; types in fragment64_shared.h), declared once with host types
+struct F2684State;
+struct MinigameModelSlot;
+void func_87F0252C(void *arg0, struct F2684State *arg1, struct MinigameModelSlot *arg2, s32 arg3);
+void func_87F024F4(struct F2684State *arg0, struct MinigameModelSlot *arg1, s32 arg2);
+struct MinigameModelSlot *func_87F025B8(struct F2684State *arg0, void (*arg1)(void));
+void func_87F02684(struct F2684State *arg0);
+void func_87F026E8(struct F2684State *state, struct MinigameModelSlot *item);
+void func_87F0277C(void *arg0);
+void func_87F023B0(void *arg0, struct F2684State *arg1);
+
 #endif // PORT_TYPES_H

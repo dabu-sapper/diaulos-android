@@ -373,7 +373,7 @@ void func_86306690(u8 *arg0, s8 *arg1) {
 // leaving +-250 updates the scores and sets the flag.
 extern f32 D_863075A4;
 extern f32 D_863075A8;
-extern void func_87F026E8(void *, void *);
+// PORT: func_87F026E8 is declared in port_types.h
 
 typedef struct {
     u8 unk_0000[0x8F28];
@@ -519,7 +519,7 @@ void func_86306CC4(void) {
     func_86306710(&D_87F119DC);
 }
 
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void func_86304544(void *);

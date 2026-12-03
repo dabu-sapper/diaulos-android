@@ -107,7 +107,7 @@ void func_87E07CD0(void) {
 /* mkdraft:func_87E07DD0 begin */
 // Find the first of four entries with the high status bit set. The neighboring
 // count and search helpers decode the same flag from these 24-byte records.
-s32 func_87E07DD0(s32 arg0) {
+s32 func_87E07DD0(u8 *arg0) {
     s32 i;
     s32 ret;
 
@@ -131,7 +131,7 @@ s32 func_87E07E08(void *arg0) {
     return count;
 }
 
-s32 func_87E07E38(s32 arg0) {
+s32 func_87E07E38(u8 *arg0) {
     s32 ret = -1;
     s32 found = 0;
     s32 i;
@@ -158,7 +158,7 @@ s32 func_87E07E38(s32 arg0) {
     return ret;
 }
 
-s32 func_87E07ED8(s32 arg0) {
+s32 func_87E07ED8(u8 *arg0) {
     s32 i;
     s32 ret;
 
@@ -172,7 +172,7 @@ s32 func_87E07ED8(s32 arg0) {
     return ret;
 }
 
-s32 func_87E07E38(s32);
+s32 func_87E07E38(u8 *);
 extern void func_87F0F1C0(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_3312D0.c
 
 void func_87E07F18(s32 arg0) {
@@ -262,7 +262,7 @@ s32 func_87E0808C(void *arg0) {
     return result;
 }
 
-void func_87E080F8(s32 arg0) {
+void func_87E080F8(u8 *arg0) {
     u8 *entry = (u8 *)arg0 + 8;
     s32 i;
     s32 j;
@@ -498,7 +498,7 @@ extern void func_87E10EA8(s32);
 extern void func_87E10F2C(s32);
 extern void func_87E0168C(s32, s32, s32);
 
-void func_87E08844(s32 arg0, s32 arg1) {
+void func_87E08844(u8 *arg0, s32 arg1) {
     *(s32 *)((u8 *)arg0 + 0x7B8) = 0;
     *(s32 *)((u8 *)arg0 + 4) = 1;
     *(s32 *)((u8 *)arg0 + 8) = arg1;
@@ -599,7 +599,7 @@ extern void func_87E0DAE0(void *arg0, s32 arg1);// PORT: as defined in game/src/
 extern void func_87E14FF4(u8 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_317060.c
 extern void func_87E179F4(u8 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_319010.c
 extern void func_87F0D48C(u8 *arg0, void *arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32FE10.c
-void func_87E08B14(s32 arg0) {
+void func_87E08B14(u8 *arg0) {
     main_pool_push_state(0x434D4C42);
     func_87E0C628(arg0 + 0x60, *(s32 *)((u8 *)arg0 + 0x20));
     func_87E0DAE0(arg0 + 0x8C, *(s32 *)((u8 *)arg0 + 0x20));
@@ -620,7 +620,7 @@ void func_87E08B90(s32 arg0) {
 }
 
 extern void func_80021ED8(s32);
-void func_87E08BEC(s32 arg0, void *arg1) {
+void func_87E08BEC(u8 *arg0, void *arg1) {
     main_pool_push_state(0x4D47434D);
     *(s32 *)(arg0 + 0x1C) = 0;
     *(void **)(arg0 + 0x20) = arg1;
@@ -652,7 +652,7 @@ void func_87E08BEC(s32 arg0, void *arg1) {
 
 extern s32 func_87E0B0EC(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30E370.c
 extern void func_80021ED8(s32);
-void func_87E08CD8(s32 arg0) {
+void func_87E08CD8(u8 *arg0) {
     s32 sp24;
     s32 temp_v0;
 
@@ -1087,7 +1087,7 @@ block_18:
 }
 /* mkdraft:func_87E09654 end */
 
-s32 func_87E07ED8(s32);
+s32 func_87E07ED8(u8 *);
 
 // Forward the selected-port or elapsed-threshold result to the state handlers.
 s32 func_87E09BDC(void *arg0, s32 arg1) {
@@ -1107,7 +1107,7 @@ extern void Audio_PlayDefaultSound(s32);
 extern s32 ListSlots_UpdateState(u8 *);
 extern void func_87E15478(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_317060.c
 
-void func_87E09C20(s32 arg0) {
+void func_87E09C20(u8 *arg0) {
     s32 sp2C;
     s32 var_v1;
     s32 var_v1_2;
@@ -1364,7 +1364,7 @@ s32 func_87E0A620(void *arg0) {
 
 extern void func_87E17D40(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_319010.c
 
-void func_87E0A724(s32 arg0) {
+void func_87E0A724(u8 *arg0) {
     func_87E0C8DC(arg0 + 0x60);
     func_87E0F124(arg0 + 0x8C);
     func_87E00590();
@@ -1431,7 +1431,7 @@ void func_87E0A8E0(s32 arg0) {
 }
 
 
-void func_87E0A918(s32 arg0) {
+void func_87E0A918(u8 *arg0) {
     switch (*(u32 *)((u8 *)arg0 + 4)) {
         case 0:
             func_87E0B6D4(arg0 + 0x24);

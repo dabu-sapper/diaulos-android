@@ -145,7 +145,7 @@ void func_87E0CC18(void *arg0) {
     func_87E11E18((u8 *)arg0 + 0x3D8, 3);
 }
 
-extern void func_87F02684(void *); // PORT: void * where the definition takes a pointer
+/* PORT: func_87F02684 is declared in port_types.h */ // PORT: void * where the definition takes a pointer
 extern void func_87E134C0(void);
 void func_87E0CD84(s32 arg0) {
     func_87F02684(arg0 + 0x10);
@@ -563,7 +563,7 @@ s32 func_87E0DC78(u8 *arg0) {
     return result;
 }
 
-extern void func_87F026E8(void *, void *);
+// PORT: func_87F026E8 is declared in port_types.h
 
 extern void Audio_PlayDefaultSound(u16);
 extern void func_87F0B4AC(void *, f32 *, f32 *, s16 *);
@@ -849,7 +849,7 @@ s32 func_87E0E850(void *arg0)
 }
 
 extern void func_87E120F8(void *);
-extern void func_87F0277C(void *);
+// PORT: func_87F0277C is declared in port_types.h
 s32 ListSlots_UpdateState(u8 *state) {
     s32 i;
     s32 result;

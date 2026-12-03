@@ -66,7 +66,7 @@ extern s32 func_87F08E3C(void *, s32);
 extern void *process_geo_layout(void *, void *);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 // PORT: main_pool_alloc is declared in main_pool.h
-extern void func_87F0252C(void *, void *, u8 *, s32);
+// PORT: func_87F0252C is declared in port_types.h
 
 void func_87F0D48C(u8 *arg0, void *arg1, void *arg2) {
     u8 *pool;
@@ -223,7 +223,7 @@ void func_87F0DA08(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_87F0DA08 end */
 
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data); // PORT: as defined in src/3FBE0.c
 

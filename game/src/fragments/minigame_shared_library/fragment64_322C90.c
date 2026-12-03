@@ -17,7 +17,7 @@ void fragment64_main(s32 value) {
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_87F08E3C(void *, s32);
 extern void *GeoNode_CreateContainer(void *, void *);
-extern void func_87F0252C(void *, void *, u8 *, s32);
+// PORT: func_87F0252C is declared in port_types.h
 
 void func_87F00030(void) {
     u8 *var_v0;
@@ -37,7 +37,7 @@ void func_87F00030(void) {
     func_87F0252C(D_87F11750, (u8 *)D_87F11768 + 32, (u8 *)D_87F11768 + 52, 1);
 }
 
-extern void func_87F026E8(void *, void *);
+// PORT: func_87F026E8 is declared in port_types.h
 
 void func_87F00138(void) {
     f32 temp_fa0;
@@ -128,8 +128,8 @@ void func_87F003F8(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_87F003F8 end */
 
-extern void func_87F026E8(void *, void *);
-extern u8 *func_87F025B8(void *, void *);
+// PORT: func_87F026E8 is declared in port_types.h
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_80037E3C(void *, void *, void *); // PORT: called undeclared by the decomp (IDO declares it implicitly)

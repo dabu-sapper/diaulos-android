@@ -207,7 +207,7 @@ extern f32 __cosf(f32);
 extern f32 __sinf(f32);
 extern void func_8003F114(u8 *, s16, s16, void *);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void *func_87F025B8(void *, void (*)(void));
+// PORT: func_87F025B8 is declared in port_types.h
 //!bug: declared to return a value but never returns one; the caller ignores it.
 
 
@@ -235,7 +235,7 @@ s32 func_863005B8(void) {
 }
 /* mkdraft:func_863005B8 end */
 
-extern void *func_87F025B8(void *, void (*)(void));
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 //!bug: declared to return a value but never returns one; the caller ignores it.
@@ -440,7 +440,7 @@ void func_86300FB4(void) {
     MtxF_Copy((u32 *)((u8 *)state + 0x84), (u32 *)((u8 *)source + 0x84));
 }
 
-extern void *func_87F025B8(void *, void (*)(void));
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 ModelAnim_SetAnimation(void *, s32);
@@ -742,7 +742,7 @@ extern u32 func_8003570C();
 extern void func_8003F114(u8 *, s16, s16, void *);
 // PORT: func_8003F1DC is declared in port_types.h
 extern s32 ModelAnim_SetAnimation(void *, s32);
-extern void * func_87F025B8(void *, void (*)(void));
+// PORT: func_87F025B8 is declared in port_types.h
 void Fragment51_InitPlayerActor(s32 player_index) {
     Fragment51PlayerActor *actor;
     Fragment51PlayerRecord *player;
@@ -796,7 +796,7 @@ void func_86301E14(void) {
     } while (var_s0 != 4);
 }
 
-extern void func_87F02684(void *);
+// PORT: func_87F02684 is declared in port_types.h
 void func_86301E54(void) {
     typedef struct {
         u8 pad[0x8F24];
@@ -843,8 +843,8 @@ extern void func_87F00030(void);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void *GeoNode_CreateContainer(void *, void *);
 extern void func_87F024CC(void);
-extern void func_87F024F4(void *, u8 *, s32);
-extern void func_87F0252C(void *, void *, u8 *, s32);
+// PORT: func_87F024F4 is declared in port_types.h
+// PORT: func_87F0252C is declared in port_types.h
 extern s32 func_87F08E3C(void *, s32);
 extern void func_87F0D48C(u8 *arg0, void *arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32FE10.c
 extern void func_86303C00(void *);
@@ -929,7 +929,7 @@ void Fragment51_InitScene(void) {
     }
 }
 
-extern void func_87F0277C();
+// PORT: func_87F0277C is declared in port_types.h
 void func_86302404(void) {
     s32 i;
 
@@ -1290,7 +1290,7 @@ void func_863035B0(void) {
 extern s32 func_87F01A40(void);
 extern u32 func_87F006AC(void);
 extern void func_80021ED8(s32);
-extern void func_87F0277C();
+// PORT: func_87F0277C is declared in port_types.h
 extern void Audio_PlayDefaultSound(s32);
 extern void func_86300020(s32 arg0);
 void func_86303610(void) {

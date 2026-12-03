@@ -138,10 +138,10 @@ void func_86200344(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_86200344 end */
 
-extern void func_87F0277C(void *);
+// PORT: func_87F0277C is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
-extern void * func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: D_8620E198 is declared in a header
 void SceneMotion_CreateThreeModels(void) {
     s32 i;
@@ -462,7 +462,7 @@ void func_86201418(s32 arg0, s32 arg1, void *arg2) {
 
 extern void *D_87F119D8;
 extern void *D_87F119DC;
-extern void func_87F026E8(void *, void *);
+// PORT: func_87F026E8 is declared in port_types.h
 void func_8620148C(void) {
     func_87F026E8(D_87F119D8, D_87F119DC);
 }
@@ -480,7 +480,7 @@ void func_862014B8(s32 arg0, s32 arg1) {
     }
 }
 
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: D_8620E198 is declared in a header
@@ -612,7 +612,7 @@ void func_862017F8(void *arg0) {
 /* mkdraft:func_862017F8 end */
 
 extern void *D_87F119D8;
-extern void func_87F026E8(void *, void *);
+// PORT: func_87F026E8 is declared in port_types.h
 #define G ((u8 *)D_8620E198)
 #define O ((u8 *)D_87F119DC)
 #define F(p, off) (*(f32 *)((p) + (off)))
@@ -711,7 +711,7 @@ void func_86201DE4(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_86201E70 begin */
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: D_8620E198 is declared in a header
@@ -1025,7 +1025,7 @@ void func_862028F0(void) {
 }
 /* mkdraft:func_862028F0 end */
 
-extern void func_87F026E8(void *, void *);
+// PORT: func_87F026E8 is declared in port_types.h
 extern void func_87F0C094(void *, f32, f32, f32, f32, s16, s16);
 // PORT: D_8620E198 is declared in a header
 // The 0x73BAC field is accessed through this padded struct rather than a raw
@@ -1146,7 +1146,7 @@ extern void func_87F024CC(void);
 
 extern void func_87F02CB0(void *,s32);
 
-extern void func_87F0252C(void *,void *,void *,s32);
+// PORT: func_87F0252C is declared in port_types.h
 
 extern void func_87F029B8(void *,s32);
 

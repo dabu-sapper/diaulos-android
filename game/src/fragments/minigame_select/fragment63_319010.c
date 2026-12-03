@@ -29,7 +29,7 @@ void* GeoNode_CreateContainer(void*, void*);
 extern void func_80038E14(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7);// PORT: as defined in game/src/38A00.c
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 extern void func_87F0455C(void);
 extern void func_87F04314(s32, s32, s32, void *, s32, s32, s32, s32, s32, void *, void *, void *);
 void func_87E156A0(void *arg0) {
@@ -655,7 +655,7 @@ void func_87E17928(u8 *arg0) {
 }
 
 extern void func_87F0C094(void *, f32, f32, f32, f32, s32, s32);
-extern void func_87F0252C(void *, void *, void *, s32);
+// PORT: func_87F0252C is declared in port_types.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
@@ -686,7 +686,7 @@ void func_87E179F4(u8 *arg0, s32 arg1) {
 extern void Audio_PlayDefaultSound(s32);
 
 extern void func_800279C4(s32);
-extern void func_87F0277C(void *);
+// PORT: func_87F0277C is declared in port_types.h
 
 
 s32 func_87E17B34(void *arg0) {
@@ -761,7 +761,7 @@ void func_87E17D40(u8 *arg0) {
 }
 
 /* mkdraft:func_87E17DAC begin */
-extern void func_87F02684(u8 *);
+// PORT: func_87F02684 is declared in port_types.h
 
 // Re-initialises the record published through D_87E1EC88: the first four bytes
 // become (-1, 1, arg1, 0), the pointer is advanced 0x30 bytes to the field block
@@ -819,7 +819,7 @@ void func_87E17ED0(void *arg0) {
 }
 
 extern void func_87E01628();
-extern void func_87E03D28(s32);
+extern void func_87E03D28(u8 *);
 // PORT: main_pool_pop_state is declared in main_pool.h
 
 void func_87E17F14(s32 arg0) {
@@ -901,7 +901,7 @@ s32 func_87E18054(u8 *arg0) {
 
 extern void func_87E17F14(s32);
 extern void func_87E18A14(void *, s32, s32);
-s32 func_87E18120(s32 arg0) {
+s32 func_87E18120(u8 *arg0) {
     s32 result;
     s32 state;
     result = 0;

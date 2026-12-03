@@ -127,7 +127,7 @@ void func_86900138_padding(void) {}
 
 /* mkdraft:func_869001AC begin */
 extern void func_819006A0(void *);
-extern void func_87F02684(void *);
+// PORT: func_87F02684 is declared in port_types.h
 extern void ModelAnim_SetEventFrame(u8 *, s16);
 extern void func_8003EF60(u8 *);
 extern void func_87F02328();
@@ -318,8 +318,8 @@ extern void func_87F01870(void *arg0);// PORT: as defined in game/src/fragments/
 extern void func_87F01F34(s32);
 extern void func_87F00030(void);
 extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
-extern void func_87F0252C(void *, void *, void *, s32);
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F0252C is declared in port_types.h
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern s32 func_8004C8C0(s32);
@@ -332,7 +332,7 @@ extern void func_80037E3C(u8 *, void *, void *); // PORT: void * where the defin
 extern void ModelAnim_SetEventFrame(u8 *, s16);
 extern void func_8003EF60(u8 *);
 extern void func_8690CF8C(s32);
-extern void func_87F024F4(void *, void *, s32);
+// PORT: func_87F024F4 is declared in port_types.h
 extern void func_81900154(void);
 extern void func_81900020(s32);
 // PORT: func_8003F03C is declared in port_types.h
@@ -711,7 +711,7 @@ void func_869015F0(s32 arg0) {
 
 extern void func_80027A28(s32, u8);
 extern void Audio_PlayDefaultSound(s32);
-extern void func_87F0277C(u8 *);
+// PORT: func_87F0277C is declared in port_types.h
 extern s16 MathUtil_Atan2s(f32 y, f32 x);
 
 #define A2A0(off) (*(s32 *)(D_8691A2A0 + (off)))
@@ -822,7 +822,7 @@ void func_86901640(void) {
 }
 
 
-extern void func_87F0277C(u8 *);
+// PORT: func_87F0277C is declared in port_types.h
 extern void func_87F006BC(void);
 extern s32 func_87F006AC(void);
 extern s32 func_87F01A40(void);
@@ -1200,7 +1200,7 @@ void func_8690241C(void) {
 extern unk_D_8691A448 D_8691A448;
 extern unk_D_8690E558 D_8690E558[];
 extern unk_D_8690E7BC D_8690E7BC[];
-extern void func_87F02684(void *);
+// PORT: func_87F02684 is declared in port_types.h
 extern s32 func_8690C20C(s32);
 
 // Shared by the four D_8690E8CC/D_8690E8EC/D_8690E928/D_8690E944 table switches in
@@ -3437,7 +3437,7 @@ gSPDisplayList(D_800D0510++, D_80094F50);
 }
 }
 
-extern void func_87F0277C(u8 *);
+// PORT: func_87F0277C is declared in port_types.h
 extern s32 func_869053B4(s32);
 #define W(off) (*(s32 *)(D_8691A2A0 + (off)))
 void func_8690941C(void) {
@@ -3952,7 +3952,7 @@ void func_8690AA64(void) {
 
 extern void *D_87F119DC;
 extern s32 D_87F119D8;
-extern void func_87F026E8(void *, void *, u8 *, s32); // PORT: void * where the definition takes a pointer
+/* PORT: func_87F026E8 is declared in port_types.h */ // PORT: void * where the definition takes a pointer
 
 
 void func_8690ABCC(void) {
@@ -3997,12 +3997,12 @@ void func_8690ABCC(void) {
             }
         }
         D_8691A448.unk_324 -= 1;
-        func_87F026E8(D_87F119D8, obj, D_8691A2A0, result);
+        func_87F026E8(D_87F119D8, obj); // PORT: two arguments (the decomp passed two extra)
         *(s32 *)(D_8691A2A0 + 0x88) -= 1;
     }
 }
 
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 extern s32 D_8691A318;
 
 
@@ -4806,7 +4806,7 @@ void func_8690CCB8(void) {
     }
 }
 
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 void func_8690CF8C(s32 arg0) {
@@ -5051,7 +5051,7 @@ void func_8690DC88(void) {
 }
 /* mkdraft:func_8690DC88 end */
 
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 void func_8690DF18(void) {

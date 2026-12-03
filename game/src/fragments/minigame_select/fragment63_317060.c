@@ -71,7 +71,7 @@ void func_87E13848(s32 arg0, s32 arg1) {
     }
 }
 
-void func_87E13924(void *arg0, s32 arg1) {
+void func_87E13924(void *arg0, u8 *arg1) {
     f32 v;
 
     switch (*(s32 *)((u8 *)arg1 + 0x164)) {
@@ -106,7 +106,7 @@ void func_87E13924(void *arg0, s32 arg1) {
     }
 }
 
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 void *func_87E13C94(u8 *arg0) {
@@ -143,7 +143,7 @@ void func_87E13D18(s32 arg0, s32 arg1) {
     }
 }
 
-extern void func_87E13924(void *, s32);
+extern void func_87E13924(void *, u8 *);
 void func_87E13E04(void) {
     if (!(*(u32 *)((u8 *)D_87F119DC + 0xC) & 0x10000000)) {
         func_87E13924(D_87F119DC, *(s32 *)((u8 *)D_87F119DC + 0x20));
@@ -164,11 +164,11 @@ void func_87E13E04(void) {
 }
 
 /* mkdraft:func_87E13F84 begin */
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 
-void func_87E13F84(s32 arg0, s32 arg1) {
+void func_87E13F84(u8 *arg0, s32 arg1) {
     s32 i;
     u8 *item;
     s32 *node;
@@ -202,7 +202,7 @@ void func_87E13F84(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_87E1425C begin */
 
-void func_87E1425C(s32 arg0) {
+void func_87E1425C(u8 *arg0) {
     u8 *record;
     f32 amp;
     f32 step;
@@ -251,7 +251,7 @@ void func_87E1425C(s32 arg0) {
 }
 /* mkdraft:func_87E1425C end */
 
-extern void func_87E13924(void *, s32);
+extern void func_87E13924(void *, u8 *);
 
 void func_87E14458(void) {
     func_87E13924(D_87F119DC, (*(s32 *)((u8 *)(D_87F119DC) + (0x20))));
@@ -339,7 +339,7 @@ s32 func_87E14578(u8 *arg0, s32 *arg1, s32 *arg2) {
 extern s32 func_87E14578();
 extern void func_87F0C358(void *, s32, f32, f32, f32, f32, f32, f32);
 
-s32 func_87E146DC(void *arg0, s32 arg1, s32 arg2) {
+s32 func_87E146DC(void *arg0, u8 *arg1, s32 arg2) {
     s32 result = 0;
     s32 out0;
     s32 out1;
@@ -417,7 +417,7 @@ void func_87E14984(void *arg0) {
 }
 
 /* mkdraft:func_87E14A60 begin */
-extern s32 func_87E146DC(void *, s32, s32);
+extern s32 func_87E146DC(void *, u8 *, s32);
 
 
 void func_87E14A60(void) {
@@ -577,11 +577,11 @@ void func_87E14E08(u8 *arg0) {
     }
 }
 
-extern void func_87E120F8(s32);
-extern void func_87E1425C(s32);
-extern void func_87F0277C(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
+extern void func_87E120F8(void *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_312AE0.c
+extern void func_87E1425C(u8 *);
+/* PORT: func_87F0277C is declared in port_types.h */// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
 extern void func_87F0C3EC(s32 *);
-void func_87E14F98(s32 arg0) {
+void func_87E14F98(u8 *arg0) {
     func_87E14E08((u8 *)arg0);
     func_87F0277C(arg0 + 4);
     func_87F0277C(arg0 + 0x18);
@@ -601,7 +601,7 @@ extern void PokeIcon_InitResourceArchives(void);
 extern void func_87E11E48(void *, u8 *, s32);
 // PORT: MainPool_AllocAligned is declared in main_pool.h
 extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
-extern void func_87F0252C(void *, u8 *, u8 *, s32);
+// PORT: func_87F0252C is declared in port_types.h
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 void func_87E14FF4(u8 *arg0, s32 arg1) {
     Unk87E14FF4D *dd;
@@ -673,7 +673,7 @@ void func_87E15324(u8 *arg0) {}
 void func_87E1532C(u8 *arg0) {}
 
 extern s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation); // PORT: as defined in src/3FBE0.c
-extern void * func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 void func_87E15334(u8 *arg0)
 {
     F15334StackChild *child;
@@ -682,8 +682,8 @@ void func_87E15334(u8 *arg0)
      do {         pool[0] = arg0 + 0x2C;         child = func_87F025B8(pool[0], func_87E14D24);         if (child != 0) {             func_8003F1DC(child->anim);             func_8003F114(child->anim, 0, -1, *(s32 *)(arg0 + 0x60));             scale = 0.15f;             child->scale[0] = scale;             child->scale[1] = scale;             child->scale[2] = scale;             child->opacity = 0xFF;             *(F15334StackChild **)(arg0 + 0x40) = child;         }         child = func_87F025B8(pool[0], func_87E14BA8);         if (child != 0) {             func_8003F1DC(child->anim);             func_8003F114(child->anim, 0, -1, *(s32 *)(arg0 + 0x5C));             ModelAnim_SetAnimation(child->anim, 0);             scale = 0.32f;             child->scale[2] = scale;             child->scale[1] = scale;             child->scale[0] = scale;             child->height = 5.0f;             child->alpha = 0xC8;         }     } while (0);
 }
 
-extern void *func_87F025B8(void *, void *);
-extern s32 func_87E146DC(void *, s32, s32);
+// PORT: func_87F025B8 is declared in port_types.h
+extern s32 func_87E146DC(void *, u8 *, s32);
 void func_87E15430(void *arg0) {
     void *result;
     result = func_87F025B8((u8 *)arg0 + 0x18, (void *)func_87E14A60);
@@ -712,7 +712,7 @@ void func_87E15478(u8 *arg0) {
     }
 }
 
-extern void func_87E13F84(s32, s32);
+extern void func_87E13F84(u8 *, s32);
 void func_87E154E4(s32 arg0) {
     func_87E13F84(arg0, 0x10000000);
 }

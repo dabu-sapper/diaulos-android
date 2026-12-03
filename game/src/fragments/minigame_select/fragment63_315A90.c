@@ -70,14 +70,14 @@ void func_87E121AC(s32 arg0, s32 arg1) {
     }
 }
 // PORT: func_8004C990 is declared in port_types.h
-extern void *func_87F025B8(void *, void (*)(void));
+// PORT: func_87F025B8 is declared in port_types.h
 extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 extern void func_87F0AFD0(void *, void *, void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 
 
-void func_87E123B8(s32 arg0) {
+void func_87E123B8(u8 *arg0) {
     struct Vector { s32 x, y, z; };
 
     s32 i;
@@ -126,7 +126,7 @@ void func_87E123B8(s32 arg0) {
 }
 
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern void func_87F0252C(void *, void *, void *, s32);
+// PORT: func_87F0252C is declared in port_types.h
 void func_87E12568(s32 arg0) {
     u8 *sp24;
     u8 *sp20;
@@ -140,7 +140,7 @@ void func_87E12568(s32 arg0) {
     u8 *var_v0;
     u8 *var_v1;
 // PORT: main_pool_alloc is declared in main_pool.h
-    extern void func_87F0252C(void *, void *, void *, s32);
+    // PORT: func_87F0252C is declared in port_types.h
 // PORT: main_pool_get_available is declared in main_pool.h
     // PORT: MainPool_AllocState is declared in a header (memmap.h, main_pool.h)
     extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
@@ -184,7 +184,7 @@ void func_87E12568(s32 arg0) {
     func_87E123B8(arg0);
 }
 
-void func_87E12674(s32 arg0, s32 arg1) {
+void func_87E12674(u8 *arg0, s32 arg1) {
     *(s32 *)arg0 = arg1;
     func_8004C8C0(0x167);
     func_8004C8C0(0x1BB);
@@ -192,14 +192,14 @@ void func_87E12674(s32 arg0, s32 arg1) {
     func_87E12568(arg0);
 }
 
-extern void func_87F0277C(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
+/* PORT: func_87F0277C is declared in port_types.h */// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
 void func_87E126B4(s32 arg0) {
     func_87F0277C((arg0 + 4));
 }
 
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 // PORT: func_8004C990 is declared in port_types.h
-void func_87E126D4(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+void func_87E126D4(u8 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     u8 *var_s0;
     u8 *var_s2 = *(u8 **)(arg0 + 12);
     s32 var_s3;
@@ -298,7 +298,7 @@ void func_87E12AA0(void *arg0, s32 arg1, void *arg2) {
     }
 }
 
-void func_87E12B34(s32 arg0) {
+void func_87E12B34(u8 *arg0) {
     u8 *var_p;
     u8 *var_q;
     s32 var_s0 = 0;
@@ -340,7 +340,7 @@ void func_87E12CB8(s32 arg0) {
     }
 }
 
-extern void func_87F02684(void *); // PORT: void * where the definition takes a pointer
+/* PORT: func_87F02684 is declared in port_types.h */ // PORT: void * where the definition takes a pointer
 void func_87E12D28(s32 arg0) {
     func_87F02684((arg0 + 4));
 }

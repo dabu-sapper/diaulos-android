@@ -11,7 +11,7 @@
 #include "3280.h"
 
 
-extern void func_87F0277C(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
+/* PORT: func_87F0277C is declared in port_types.h */// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
 
 extern void func_87F0B4AC(void *, void *, void *, void *);
 
@@ -78,7 +78,7 @@ void func_87E130F0(s32 arg0, s32 arg1) {
         GeoRender_ApplyMaterialState();
     }
 }
-extern void *func_87F025B8(void *, void (*)(void));
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 void func_87E131D8(void *arg0) {
@@ -101,7 +101,7 @@ void func_87E13248(void) {
 
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
-extern void func_87F0252C(void *, void *, void *, s32);
+// PORT: func_87F0252C is declared in port_types.h
 
 void func_87E13268(Func87E13268_State *arg0) {
     s32 sp24;

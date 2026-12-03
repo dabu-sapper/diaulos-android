@@ -43,6 +43,33 @@ typedef struct unk_func_87F0277C {
     /* 0xC4 */ s32 unk_C4;
 } unk_func_87F0277C;
 
+/* PORT: the pooled model object behind unk_func_87F0277C, as a host struct: the list links, the update callback and
+ * its state (N64 0x00-0x23), then the model object (S1_unk_D_86002F58_004_000, N64 0x24-0x18B), whose fields
+ * unk_func_87F0277C flattens (unk_24 = model.unk_000.unk_00, unk_38 = model.unk_000.unk_14, ...). 0x18C bytes on the
+ * N64; the pools (F2684State) step by sizeof(MinigameModelSlot). */
+typedef struct MinigameModelSlot {
+    /* 0x00 */ struct MinigameModelSlot *prev;
+    /* 0x04 */ struct MinigameModelSlot *next;
+    /* 0x08 */ void (*update)(void); // func_87F0277C calls it with D_87F119DC = this slot
+    /* 0x0C */ s32 flags;            // bit 0: in use
+    /* 0x10 */ S1_Vec3f unk_10;
+    /* 0x1C */ s32 frames;           // counted by func_87F0277C
+    /* 0x20 */ void *data;           // owned by the slot's fragment
+    /* 0x24 */ S1_unk_D_86002F58_004_000 model;
+} MinigameModelSlot;
+
+/* PORT: the pool of MinigameModelSlot (func_87F0252C): the slots array, and the in-use list in allocation order.
+ * 0x14 bytes on the N64. */
+typedef struct F2684State {
+    /* 0x00 */ s32 count;
+    /* 0x04 */ s32 used;
+    /* 0x08 */ MinigameModelSlot *items;
+    /* 0x0C */ MinigameModelSlot *head;
+    /* 0x10 */ MinigameModelSlot *tail;
+} F2684State;
+
+// The pool API (func_87F0252C ...) is declared in port_types.h
+
 extern void *D_87F119DC; // PORT: untyped (was unk_func_87F0277C *): the fragments read this object at N64 byte offsets, and unk_func_87F0277C has pointer fields
 
 /* Queue state func_87F0277C (//@src/fragments/minigame_shared_library/fragment64_324FB0.c) stores in D_87F119D8;

@@ -596,7 +596,7 @@ void func_87E105FC(void *arg0, u8 arg1) {
 
 void func_87E10628(void) { func_8004C8C0(0x164); func_8004C8C0(0x165); func_8004C8C0(0x171); func_8004C8C0(0x170); func_8004C8C0(0x1B5); func_8004C8C0(0x1B8); }
 
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 
@@ -622,7 +622,7 @@ void func_87E10670(void) {
 
 }
 
-extern void func_87F02684(void *); // PORT: void * where the definition takes a pointer
+/* PORT: func_87F02684 is declared in port_types.h */ // PORT: void * where the definition takes a pointer
 void func_87E1078C(void) {
     func_87F02684(((u8 *)D_87E1EBB8) + 712);
 }
@@ -639,7 +639,7 @@ extern void MainPool_FinalizeAllocation(void *arg0); // PORT: as defined in src/
 extern void *process_geo_layout(S1_MemoryBlock *, void *);
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_87F08DF8(void *, f32, f32, s32);
-extern void func_87F0252C(void *, void *, void *, s32);
+// PORT: func_87F0252C is declared in port_types.h
 void func_87E107B4(void *arg0) {
     void *sp20;
     s32 sp28;
@@ -906,7 +906,7 @@ void func_87E1142C(void) {
     func_8004C4B0(50);
 }
 
-void func_87E1144C(s32 arg0, s32 arg1) {
+void func_87E1144C(u8 *arg0, u8 *arg1) { // PORT: pointers (was s32)
     D_87E1EBB8 = arg0;
     *(s32 *)((u8 *)D_87E1EBB8 + 0x8) = -1;
     *(s32 *)((u8 *)D_87E1EBB8 + 0xC) = -1;
@@ -1076,7 +1076,7 @@ void func_87E11924(s32 arg0) {
 
 }
 
-extern void func_87F0277C();
+// PORT: func_87F0277C is declared in port_types.h
 void func_87E119DC(void) {
     s32 sp2C;
     s32 sp24;
@@ -1090,7 +1090,7 @@ void func_87E119DC(void) {
 }
 
 extern void func_800503A4(void *);
-void func_87E11A5C(s32 arg0, s32 arg1) {
+void func_87E11A5C(s32 arg0, u8 *arg1) {
     s32 i = 0;
     while (i < arg0) {
         if (*(u8 *)(arg1 + 4) > 0) {
@@ -1202,7 +1202,7 @@ void func_87E11D00(s32 arg0, s32 arg1) {
     GeoRender_ApplyMaterialState();
 }
 
-extern void func_87E11E48(s32 *, s32, s32);
+extern void func_87E11E48(s32 *arg0, u8 *arg1, s32 arg2); // PORT: host types, as in fragment63_312AE0.c
 
 
 void func_87E11E18(s32 arg0, s32 arg1) {
@@ -1214,7 +1214,7 @@ void func_87E11E18(s32 arg0, s32 arg1) {
 // PORT: MainPool_AllocAligned is declared in main_pool.h
 extern s32 func_87F08E3C(void *, s32);
 
-void func_87E11E48(s32 *arg0, s32 arg1, s32 arg2) {
+void func_87E11E48(s32 *arg0, u8 *arg1, s32 arg2) {
     unk_func_87E11E48_item *items;
     unk_func_87E11E48_record *records;
     u8 *pool;
@@ -1237,7 +1237,7 @@ void func_87E11E48(s32 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 void *func_87E12070(void *arg0, s32 arg1, s32 arg2) {
@@ -1257,7 +1257,7 @@ void *func_87E12070(void *arg0, s32 arg1, s32 arg2) {
     return temp_v0;
 }
 
-extern void func_87F0277C(void);
-void func_87E120F8(void) {
-    func_87F0277C();
+// PORT: func_87F0277C is declared in port_types.h
+void func_87E120F8(void *arg0) { // PORT: arg0 passes through in $a0 (the decomp dropped it)
+    func_87F0277C(arg0);
 }

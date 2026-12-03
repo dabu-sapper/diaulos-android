@@ -2308,7 +2308,7 @@ extern Stage55VariantIndex D_86728458[];
 extern f32 D_8670C04C[];
 extern f32 D_8670C05C;
 extern f32 D_8670C060[];
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 extern void func_87F0DB3C(u8 *, s32, void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 void Stage55_SpawnVariantEffect(s32 arg0) {
@@ -2454,7 +2454,7 @@ extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the d
 extern void func_87F03BB0(void *, s32);
 extern void func_87F03700(void *, s32);
 extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
-extern void func_87F0252C(void *, void *, void *, s32);
+// PORT: func_87F0252C is declared in port_types.h
 extern void func_87F0D48C(void *, void *, void *);
 // PORT: func_8003F03C is declared in port_types.h
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
@@ -3441,7 +3441,7 @@ loop:
     }
 }
 
-extern void func_87F0277C(void *);
+// PORT: func_87F0277C is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 
 void Stage55_UpdateResourcePools(void) {
