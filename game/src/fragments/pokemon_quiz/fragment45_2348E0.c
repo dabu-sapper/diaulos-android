@@ -66,11 +66,11 @@ extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/s
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 // PORT: func_8004EB58 is declared in 4EE50.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern void *func_8AC06D8C();
+// PORT: func_8AC06D8C is declared in fragment43.h
 // PORT: func_8004E308 is declared in 4EE50.h
-extern void func_8AC05E40(void *, s32, s32);
-extern void func_8AC00270();
-extern void func_8AC03D24();
+/* PORT: func_8AC05E40 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC00270 is declared in fragment43.h
+// PORT: func_8AC03D24 is declared in fragment43.h
 extern s32 TextLabel_DrawCallback(s32, void *);
 void *func_8AB0F87C(void) {
     s32 temp_v0;

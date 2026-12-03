@@ -542,17 +542,17 @@ extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct F
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
 extern void func_8AF1A2B8(void *);
-extern void func_8AC0651C(void *, s16, s16, s16, s16);
-extern void func_8AC05ED4(s32, s32, void *);
-extern void func_8AC02898(void);
-extern void func_8AC03C28(void);
-extern void Fragment43_FillRectangleCallback(void);
-extern void *func_8AF00504(s16);
-extern s32 func_8AF003A8(s16);
-extern void func_8AC06E98(void *);
-extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
-extern void func_8AC02C80(s32, s32, s32, void *);
+// PORT: func_8AC0651C is declared in fragment43.h
+/* PORT: func_8AC05ED4 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC02898 is declared in fragment43.h
+// PORT: func_8AC03C28 is declared in fragment43.h
+// PORT: Fragment43_FillRectangleCallback is declared in fragment43.h
+// PORT: func_8AF00504 is declared in fragment44.h
+// PORT: func_8AF003A8 is declared in fragment44.h
+// PORT: func_8AC06E98 is declared in fragment43.h
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8004E308 is declared in 4EE50.h */ // PORT: void * where the definition takes a pointer
+// PORT: func_8AC02C80 is declared in fragment43.h
 // PORT: D_8AF3517C is declared in a header
 // PORT: D_8AF3518C is declared in a header
 extern void *D_8AF37074, *D_8AF37078;
@@ -668,12 +668,12 @@ void func_8AF1A764(void) {
 }
 
 
-extern void func_8AC007FC(void);
-extern void func_8AC0686C(void *, s16);
-extern s32 func_8AC0660C(s16);
-extern s32 func_8AC06630(s16, void *);
-extern void func_8AC0619C(void *, u16);
-extern void func_8AC06220(void *, u16);
+// PORT: func_8AC007FC is declared in fragment43.h
+// PORT: func_8AC0686C is declared in fragment43.h
+// PORT: func_8AC0660C is declared in fragment43.h
+// PORT: func_8AC06630 is declared in fragment43.h
+// PORT: func_8AC0619C is declared in fragment43.h
+// PORT: func_8AC06220 is declared in fragment43.h
 // PORT: D_8AF263C0 is declared in a header
 extern void func_8AF00130(s32);
 
@@ -783,11 +783,11 @@ extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void func_8004B314(s16, s16, s32, s32);
-extern void func_8AC00738(void);
-extern void func_8AC0077C(s16, s16, s16, s16);
-extern void func_8AC05F00(void *);
-extern s32 func_8AC0665C(u8 *, s16);
-extern s32 func_8AC0672C(u8 *, s16);
+// PORT: func_8AC00738 is declared in fragment43.h
+// PORT: func_8AC0077C is declared in fragment43.h
+// PORT: func_8AC05F00 is declared in fragment43.h
+// PORT: func_8AC0665C is declared in fragment43.h
+// PORT: func_8AC0672C is declared in fragment43.h
 
 // Lays the D_8AF357D0 cell table out over the D_8AF35180 rectangle: one
 // func_800495BC call per 12-byte cell, 4 columns per row and sp42 rows, after
@@ -881,13 +881,13 @@ void func_8AF1B5D4(void) {
 }
 
 /* mkdraft:func_8AF1B5E0 begin */
-extern void *func_8AF00504(s16);
-extern s32 func_8AF003A8(s16);
-extern void func_8AC06E98(void *);
-extern void func_8AC05E40(s32, s32, s32);
-extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
-extern void func_8AC02C80(s32, s32, s32, void *);
+// PORT: func_8AF00504 is declared in fragment44.h
+// PORT: func_8AF003A8 is declared in fragment44.h
+// PORT: func_8AC06E98 is declared in fragment43.h
+/* PORT: func_8AC05E40 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8004E308 is declared in 4EE50.h */ // PORT: void * where the definition takes a pointer
+// PORT: func_8AC02C80 is declared in fragment43.h
 extern s32 func_8AF013D8(s32, void *);
 
 void func_8AF1B5E0(void) {
@@ -917,7 +917,7 @@ void func_8AF1B5E0(void) {
 
 /* mkdraft:func_8AF1B770 begin */
 // PORT: D_8AF263C0 is declared in a header
-extern s32 func_8AC06400(u8 *, u8 *);
+// PORT: func_8AC06400 is declared in fragment43.h
 extern void func_8AF00130(s32);
 extern void func_8AF1BB84(s32);
 

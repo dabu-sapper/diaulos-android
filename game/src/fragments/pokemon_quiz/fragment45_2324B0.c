@@ -136,14 +136,14 @@ extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/s
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 // PORT: func_8004EB58 is declared in 4EE50.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern void *func_8AC06D8C();
+// PORT: func_8AC06D8C is declared in fragment43.h
 extern void func_8AB01378(s32, void *, s16);
 extern s32 func_8AB00548(void);
 // PORT: func_8004E308 is declared in 4EE50.h
-extern void func_8AC02C80(void *, s32, s32, void *);
-extern void func_8AC05E40(void *, s32, s32);
-extern void func_8AC06400(void *, void *);
-extern void func_8AC033B8();
+// PORT: func_8AC02C80 is declared in fragment43.h
+/* PORT: func_8AC05E40 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC06400 is declared in fragment43.h
+// PORT: func_8AC033B8 is declared in fragment43.h
 extern s32 TextLabel_DrawCallback(s32, void *);
 extern s32 TextNumber_DrawCallback(s32, void *);
 extern s32 func_8AB01C04(s32, void *);
@@ -440,7 +440,7 @@ s32 func_8AB0E2EC(s32 arg0) {
 // PORT: func_8004C874 is declared in port_types.h
 extern u8 D_8AB126A8[], D_8AB127A8[], D_8AB17110[];
 extern s32 D_8AB12D50, D_8AB12DE4, D_8AB12E78;
-extern void func_8AC063AC(void *, u16);
+// PORT: func_8AC063AC is declared in fragment43.h
 s32 TextMode8_HandlePromptState(s32 phase) {
     s16 *counter = &D_8AB1723C;
     s32 result = 0x25;

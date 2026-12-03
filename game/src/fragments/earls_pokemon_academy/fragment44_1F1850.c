@@ -26,7 +26,7 @@ void func_8AF03624(void *arg0) {
 }
 
 f32 Math_AbsF32(f32);
-extern s32 func_8AC06D8C(s32, s32);
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 
 void func_8AF03678(void *arg0, s32 arg1)
 {
@@ -84,8 +84,8 @@ void func_8AF03798(void) {
     D_8AF2C560 = angle + increment;
 }
 
-extern void func_8AC0619C(s32 *, u16);
-extern void func_8AC06220(s32 *, u16);
+// PORT: func_8AC0619C is declared in fragment43.h
+// PORT: func_8AC06220 is declared in fragment43.h
 void func_8AF037EC(void) {
     switch (D_8AF2C094) {                           /* irregular */
     case 0:
@@ -297,7 +297,7 @@ s32 func_8AF03DF0(s32 arg0, void *arg1) {
 // func_8AC0077C and func_800504BC are void in their own files, but their return
 // values are read here (FAKE): the live 64-bit v0/v1 result keeps v0 and v1 busy, so
 // h, inner and w land in t0, t1 and t2 like retail.
-extern s64 func_8AC0077C(s32, s32, s32, s32);
+// PORT: func_8AC0077C is declared in fragment43.h
 
 s32 func_8AF03E38(s32 arg0, void *arg1) {
     void *inner = *(void **)((u8 *)arg1 + 0x20);
@@ -322,7 +322,8 @@ s32 func_8AF03E38(s32 arg0, void *arg1) {
         D_8AF2BF7C = y;
         bottom = y + h + r * 0; // FAKE r * 0
         h = 0; // FAKE: kills y + h so bottom stays a var in its own home
-        r = func_8AC0077C(x, y, x + w, bottom);
+        func_8AC0077C(x, y, x + w, bottom); // PORT: void; r is only a matching fake
+        r = 0;
         if (bottom) {} // FAKE
         if ((y + 0x37) < D_8AF26464) {
             D_8AF2BF6C = 1;
@@ -339,7 +340,7 @@ s32 func_8AF03E38(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern void func_8AC00738();
+// PORT: func_8AC00738 is declared in fragment43.h
 
 s32 func_8AF03F14(s32 arg0, s32 arg1) {
     if ((arg0 != 0) && (arg0 == 1)) {
@@ -541,7 +542,7 @@ void func_8AF0454C(u8 *arg0) {
 }
 
 
-extern u8 func_8AC00334(s16, s16);
+// PORT: func_8AC00334 is declared in fragment43.h
 
 extern void func_8AF01020(s16, s16);
 
@@ -700,7 +701,7 @@ s32 func_8AF04A54(s32 arg0, u8 *arg1) {
 /* mkdraft:func_8AF04A54 end */
 
 // PORT: func_8004E308 is declared in 4EE50.h
-extern s32 func_8AC06D8C(s32, s32);
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 void func_8AF04C50(void *arg0, s32 arg1, u8 *arg2) {
     void *callback = func_8AF0455C;
     *(s32 *)((u8 *)arg0 + 0x4E8) = *(s32 *)(arg2 + 0x14);
@@ -720,7 +721,7 @@ void func_8AF04C50(void *arg0, s32 arg1, u8 *arg2) {
 }
 
 // PORT: func_8004E308 is declared in 4EE50.h
-extern s32 func_8AC06D8C(s32, s32);
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 void func_8AF04CC8(void *arg0, s32 arg1, u8 *arg2) {
     void *callback = func_8AF044C4;
     u8 *offset;
@@ -799,8 +800,8 @@ s32 arg1;
     return (s32 *)((u8 *)arg0 + index * 0xC + 0x28);
 }
 
-extern s32 func_8AC06D8C(s32, s32);
-extern void func_8AC03C28(void);
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC03C28 is declared in fragment43.h
 // PORT: func_8004E308 is declared in 4EE50.h
 void func_8AF04E8C(s32 arg0) {
     s32 result;
@@ -817,9 +818,9 @@ void func_8AF04E8C(s32 arg0) {
 }
 
 /* mkdraft:func_8AF04F38 begin */
-extern s32 func_8AC06D8C(s32, s32);
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 // PORT: func_8004E308 is declared in 4EE50.h
-extern void func_8AC04604(void);
+// PORT: func_8AC04604 is declared in fragment43.h
 
 void func_8AF04F38(s32 arg0) {
     s32 value;
@@ -847,15 +848,15 @@ extern void *func_8004DC6C(s32);
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void func_8AC00DF4(s32);
+// PORT: func_8AC00DF4 is declared in fragment43.h
 extern s32 func_8004DCFC(u8 *, s32 *);
-extern void func_8AC03334(s32, s32, s32, void *);
+// PORT: func_8AC03334 is declared in fragment43.h
 extern void func_8004C8C0(s32);
-extern void func_8AC05E40(s32, s32, void *);
-extern void func_8AC06400(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
-extern void func_8AC05ED4(s32, s32, void *);
-extern void func_8AC027D0(s32, s32, void *, s32);
-extern void func_8AC02C80(s32, s32, s32, void *);
+/* PORT: func_8AC05E40 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC06400 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC05ED4 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC027D0 is declared in fragment43.h
+// PORT: func_8AC02C80 is declared in fragment43.h
 extern void func_80021ED8(s32);
 extern s32 func_8AF013D8(s32, void *);
 extern s32 func_8AF03E38(s32, void *);
@@ -1063,9 +1064,9 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern void func_8AC00FFC(s32);
+// PORT: func_8AC00FFC is declared in fragment43.h
 extern s32 func_8004C4B0(s32);
-extern void func_8AC006F4(void);
+// PORT: func_8AC006F4 is declared in fragment43.h
 extern u8 *func_8AF04D68(void);
 
 // Resets the per-mode id buffer at arg0 + 0x28, then replays the id list
@@ -1242,8 +1243,8 @@ extern s32 func_8AF05E14(void *, s32);
 extern s32 func_8AF03878(s32, void *);
 extern s32 func_8AF03BC4(s32, void *);
 extern s32 *func_8AF04E2C();
-extern s32 func_8AC06D8C(s32, s32);
-extern void func_8AC00FFC(s32);
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC00FFC is declared in fragment43.h
 extern s32 func_8004DCFC(u8 *, s32 *);
 extern void func_80021ED8(s32);
 
@@ -1397,8 +1398,8 @@ loop:
 
 extern void func_8AF03678(void *, s32);
 extern void func_80021ED8(s32);
-extern void func_8AC01064(s32);
-extern s32 func_8AC06D8C(s32, s32);
+// PORT: func_8AC01064 is declared in fragment43.h
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 extern s32 * func_8AF04E2C();
 void func_8AF06450(void *arg0, s32 arg1) {
     u8 *sub = (u8 *)arg0 + 0x28;
@@ -1439,9 +1440,9 @@ void func_8AF06450(void *arg0, s32 arg1) {
     func_80021ED8(7);
 }
 
-extern s32 func_8AC008E4(void);
+// PORT: func_8AC008E4 is declared in fragment43.h
 
-extern void func_8AC00824(void);
+// PORT: func_8AC00824 is declared in fragment43.h
 
 extern void func_8AF258B4(s32, s16);
 
@@ -1646,9 +1647,9 @@ void func_8AF06E74() {
 }
 
 extern u8 D_8AF2BDCC[];
-extern void func_8AC05F00(void *);
-extern void func_8AC0695C();
-extern void func_8AC06A2C();
+// PORT: func_8AC05F00 is declared in fragment43.h
+// PORT: func_8AC0695C is declared in fragment43.h
+// PORT: func_8AC06A2C is declared in fragment43.h
 extern u8 *func_8AF04D68();
 
 // State machine for the mode stored in D_8AF2BA6C: func_8AF04D68 picks the
@@ -1704,7 +1705,7 @@ void func_8AF06EA4(void *volatile arg0) {
 
 // PORT: main_pool_alloc is declared in main_pool.h
 extern void Audio_InitializeBufferMemory(void *buffer);// PORT: as defined in game/src/269B0.c
-extern void func_8AC00FFC(s32);
+// PORT: func_8AC00FFC is declared in fragment43.h
 
 void func_8AF070B4(void) {
     if (D_8AF2646C == 0) {
@@ -1716,7 +1717,7 @@ void func_8AF070B4(void) {
 }
 
 extern void func_8002602C();
-extern void func_8AC01064(s32);
+// PORT: func_8AC01064 is declared in fragment43.h
 void func_8AF07110(void) {
     func_8002602C();
     if (D_8AF2646C != 0) {

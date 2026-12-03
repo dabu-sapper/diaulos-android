@@ -23,12 +23,25 @@ typedef struct unk_func_8AF0007C {
     u8 unk_0E[26];
 } unk_func_8AF0007C;
 
-typedef struct Lookup_8AF003A8 {
-    s16 unused;
-    s16 id;
-    s32 state;
-    s32 value;
-} Lookup_8AF003A8;
+#include "4EE50.h" // PORT: UiNode
+#include "fragments/academy_shared_library/fragment43.h" // PORT: the Academy library, declared once
+
+// One loaded UI page (a layout from resource archive 6 built into a node tree): ten slots at D_8AF2BE98.
+// PORT: the N64 slot is 0xC bytes with the page tree as a 32-bit word at 0x8; here it is a host pointer.
+typedef struct F44PageSlot {
+    /* 0x0 */ s16 serial; // load order (D_8AF2BF10 when loaded); 0 = free
+    /* 0x2 */ s16 id;     // layout id in archive 6
+    /* 0x4 */ s16 state;  // 1 = loaded by func_8AF00410 (not drawn by func_8AF00620)
+    /* 0x8 */ UiNode *page;
+} F44PageSlot; // size = 0xC on the N64
+
+extern F44PageSlot D_8AF2BE98[10];
+
+UiNode *func_8AF003A8(s16 id);
+F44PageSlot *func_8AF00410(s16 id);
+F44PageSlot *func_8AF00504(s16 id);
+F44PageSlot *func_8AF0017C(s16 id);
+F44PageSlot *func_8AF00240(s16 serial);
 
 typedef struct F44LoadInputs {
     u8 tag_key;
@@ -37,12 +50,12 @@ typedef struct F44LoadInputs {
 } F44LoadInputs;
 
 typedef struct F44LoadWork {
-    u8 *found;
+    F44PageSlot *found;
     s32 tag;
-    u8 *entry;
-    u8 *record;
-    s32 stream;
-    u8 *pool;
+    F44PageSlot *entry;
+    UiNode *record;
+    void *stream; // PORT: the layout (was s32)
+    void *pool;
     F44LoadInputs inputs;
 } F44LoadWork;
 
@@ -149,10 +162,6 @@ struct MenuGridEntry {
     u8 blink;
 };
 
-struct MenuScrollState {
-    s16 fields[7];
-};
-
 typedef struct {
     u32 w;
 } F8AF13718_Word;
@@ -246,7 +255,6 @@ typedef struct {
 
 /* Function prototypes */
 s32 func_8AF00020(void);
-u8 * func_8AF00240(s16 arg0);
 void func_8AF00620(void);
 void func_8AF00690(void);
 void func_8AF00760(void);
@@ -542,9 +550,7 @@ void func_8AF26324(void);
 void func_8AF263AC(void);
 
 
-u8 * func_8AF0017C(s16 arg0);
 s32 func_8AF00360(s32 arg0);
-u8 * func_8AF00410(s16 arg0);
 void func_8AF0118C(s16 arg0, s16 arg1, void *arg2);
 s16 func_8AF01530(s16 arg0);
 s16 Trade_GetSelectedBox(s16 arg0);

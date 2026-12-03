@@ -23,9 +23,9 @@ void StageContext_SetClearColor(u16);
 s32 StageFade_StartFromTransparent(s32);
 void func_80035424(s32);
 // PORT: func_8004D690 is declared in port_types.h
-void func_8AC006F4(void);
-void func_8AC00DE8(void);
-s32 func_8AC06D8C(s32, s32);
+// PORT: func_8AC006F4 is declared in fragment43.h
+// PORT: func_8AC00DE8 is declared in fragment43.h
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 void func_8AF07160(void);
 s32 func_8AF07180(void);
 void func_8AF073B4(void);
@@ -140,68 +140,47 @@ void func_8AF00130(s32 code) {
     func_800226C0(code);
 }
 
-extern u8 D_8AF2BE98[]; extern s32 D_8AF2BF10; void func_8AF00150(void) { _bzero(D_8AF2BE98, 0x78); D_8AF2BF10 = 0; }
+extern s32 D_8AF2BF10;
+void func_8AF00150(void) { bzero(D_8AF2BE98, sizeof(D_8AF2BE98)); D_8AF2BF10 = 0; } // PORT: host slot size
 
-u8 *func_8AF0017C(s16 arg0) {
+// The page slot holding layout id (0 finds a free slot).
+// PORT: typed slots (the N64 code walks 0xC-byte records)
+F44PageSlot *func_8AF0017C(s16 arg0) {
     s32 i;
-    u8 *entry;
-    entry = D_8AF2BE98;
-    if (arg0 == D_8AF2BE9A) {
-        return entry;
-    }
-    entry += 0xC;
-    if (arg0 == *(s16 *)(entry + 2)) {
-        return entry;
-    }
-    entry += 0xC;
-    i = 2;
-    do {
-        if (arg0 == *(s16 *)(entry + 2)) {
-            return entry;
+
+    for (i = 0; i < 10; i++) {
+        if (arg0 == D_8AF2BE98[i].id) {
+            return &D_8AF2BE98[i];
         }
-        i++;
-        entry += 0xC;
-    } while (i != 0xA);
+    }
     return NULL;
 }
 
 /* mkdraft:func_8AF00240 begin */
 
-u8 *func_8AF00240(s16 arg0) {
+// The page slot with load serial arg0.
+F44PageSlot *func_8AF00240(s16 arg0) {
     s32 i;
-    u8 *entry;
-    entry = D_8AF2BE98;
-    if (arg0 == *(s16 *)(D_8AF2BEA4 - 0xC)) {
-        return entry;
-    }
-    entry += 0xC;
-    if (arg0 == *(s16 *)entry) {
-        return entry;
-    }
-    entry += 0xC;
-    i = 2;
-    do {
-        if (arg0 == *(s16 *)entry) {
-            return entry;
+
+    for (i = 0; i < 10; i++) {
+        if (arg0 == D_8AF2BE98[i].serial) {
+            return &D_8AF2BE98[i];
         }
-        i++;
-        entry += 0xC;
-    } while (i != 0xA);
+    }
     return NULL;
 }
 /* mkdraft:func_8AF00240 end */
 
-void func_8AF00304(s16 arg0, s32 arg1)
-{
-  void *temp_v0;
-  if ((arg0 == 0x89) || (arg0 == 0x92))
-  {
-    temp_v0 = func_8AC06D8C(arg1 ^ 0, 0x70696330 /* PORT: extra argument dropped: arg1 */);
-    if (temp_v0 != 0)
-    {
-      *((u16 *) (((u8 *) temp_v0) + 2)) = (u16) ((*((u16 *) (((u8 *) temp_v0) + 2))) & 0xFFFE);
+// Pages 0x89 and 0x92 hide their 'pic0' node.
+void func_8AF00304(s16 arg0, UiNode *arg1) { // PORT: the page is a pointer (was s32)
+    UiNode *pic;
+
+    if ((arg0 == 0x89) || (arg0 == 0x92)) {
+        pic = func_8AC06D8C(arg1, 0x70696330); // 'pic0' (PORT: the decomp's extra argument dropped)
+        if (pic != NULL) {
+            pic->status &= ~UI_NODE_STATUS_ACTIVE;
+        }
     }
-  }
 }
 
 /* The explicit sizes reproduce the retail .rodata layout: the two strings sit
@@ -224,32 +203,28 @@ s32 func_8AF00360(s32 arg0)
   s32 packed;
   int masked;
   packed = 0xFFFF;
-  sprintf(buffer, D_8AF28760, ((u8 *) (&arg0))[3]);
+  sprintf(buffer, D_8AF28760, (u8)arg0); // PORT: the low byte (was byte 3 of the big-endian word)
   result = (((s8) buffer[0]) << 8) | ((s8) buffer[1]);
   masked = result & packed;
   packed = masked;
   return packed | 0x234C0000;
 }
 
-s32 func_8AF003A8(s16 arg0) {
-    struct { Lookup_8AF003A8 *entry; s32 unused; } local;
+// The page tree of layout id arg0, or NULL.
+UiNode *func_8AF003A8(s16 arg0) { // PORT: returns the tree (was s32)
     s32 index;
 
-    local.entry = (Lookup_8AF003A8 *)D_8AF2BE98;
-    index = 0;
-    do {
-        if (arg0 == local.entry->id) {
-            func_8AF00304(arg0, local.entry->value);
-            return local.entry->value;
+    for (index = 0; index < 10; index++) {
+        if (arg0 == D_8AF2BE98[index].id) {
+            func_8AF00304(arg0, D_8AF2BE98[index].page);
+            return D_8AF2BE98[index].page;
         }
-        index++;
-        local.entry++;
-    } while (index != 10);
-    return 0;
+    }
+    return NULL;
 }
 
 /* mkdraft:func_8AF00410 begin */
-extern void func_8AC00FFC(s32);
+// PORT: func_8AC00FFC is declared in fragment43.h
 extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -257,15 +232,13 @@ extern void func_8004DCFC(u8 *, s32 *);
 // PORT: func_8004EB58 is declared in 4EE50.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 
-u8 *func_8AF00410(s16 arg0) {
-    u8 *found;
-    u8 *entry;
-    u8 *allocState;
-    s32 dc6c;
-    u8 *rec;
+F44PageSlot *func_8AF00410(s16 arg0) {
+    F44PageSlot *entry;
+    void *layout;
+    void *allocState;
+    UiNode *rec;
 
-    found = func_8AF0017C(arg0);
-    if (found != NULL) {
+    if (func_8AF0017C(arg0) != NULL) {
         return NULL;
     }
     entry = func_8AF0017C(0);
@@ -273,33 +246,33 @@ u8 *func_8AF00410(s16 arg0) {
         return NULL;
     }
     D_8AF2BF10 = D_8AF2BF10 + 1;
-    *(s16 *)(entry + 0) = D_8AF2BF10;
-    *(s16 *)(entry + 2) = arg0;
-    *(s16 *)(entry + 4) = 1;
+    entry->serial = D_8AF2BF10;
+    entry->id = arg0;
+    entry->state = 1;
     func_8AC00FFC(func_8AF00360((u8)D_8AF2BF10));
-    dc6c = func_8004DC6C(arg0);
-    func_8004DCFC((u8 *)dc6c, NULL);
+    layout = func_8004DC6C(arg0); // PORT: pointers (were s32)
+    func_8004DCFC(layout, NULL);
     allocState = MainPool_AllocState(main_pool_get_available(), 0);
-    rec = (u8 *)func_8004EB58((s32)allocState, dc6c);
-    *(s32 *)(entry + 8) = (s32)rec;
+    rec = func_8004EB58(allocState, layout);
+    entry->page = rec;
     MainPool_FinalizeAllocation(allocState);
-    *(u16 *)(rec + 2) |= 1;
-    *(u16 *)(rec + 2) |= 2;
+    rec->status |= UI_NODE_STATUS_ACTIVE;
+    rec->status |= UI_NODE_STATUS_VISIBLE;
     return entry;
 }
 /* mkdraft:func_8AF00410 end */
 
 /* mkdraft:func_8AF00504 begin */
-extern void func_8AC00FFC(s32);
+// PORT: func_8AC00FFC is declared in fragment43.h
 extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: func_8004EB58 is declared in 4EE50.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern s32 func_8AC00DF4();
+// PORT: func_8AC00DF4 is declared in fragment43.h
 
-u8 *func_8AF00504(s16 arg0) {
+F44PageSlot *func_8AF00504(s16 arg0) {
     static F44LoadState sLoadState;
     F44LoadWork load;
 
@@ -312,24 +285,24 @@ u8 *func_8AF00504(s16 arg0) {
         return NULL;
     }
     D_8AF2BF10 = D_8AF2BF10 + 1;
-    *(s16 *)(load.entry + 0) = D_8AF2BF10;
+    load.entry->serial = D_8AF2BF10;
     load.inputs.asset = arg0;
-    *(s16 *)(load.entry + 2) = load.inputs.asset;
+    load.entry->id = load.inputs.asset;
     load.inputs.state = 0;
-    *(s16 *)(load.entry + 4) = load.inputs.state;
+    load.entry->state = load.inputs.state;
     load.inputs.tag_key = (u8)D_8AF2BF10;
     load.tag = func_8AF00360(load.inputs.tag_key);
     func_8AC00FFC(load.tag);
     sLoadState.flag = 0;
     sLoadState.tag = load.tag;
     load.stream = func_8004DC6C(arg0);
-    func_8004DCFC((u8 *)load.stream, NULL);
+    func_8004DCFC(load.stream, NULL);
     load.pool = MainPool_AllocState(main_pool_get_available(), 0);
-    load.record = (u8 *)func_8004EB58((s32)load.pool, load.stream);
-    *(s32 *)(load.entry + 8) = (s32)load.record;
+    load.record = func_8004EB58(load.pool, load.stream);
+    load.entry->page = load.record;
     MainPool_FinalizeAllocation(load.pool);
-    *(u16 *)(load.record + 2) |= 1;
-    *(u16 *)(load.record + 2) |= 2;
+    load.record->status |= UI_NODE_STATUS_ACTIVE;
+    load.record->status |= UI_NODE_STATUS_VISIBLE;
     if (D_8AF2BACC != 0) {
         func_8AC00DF4(load.record);
     }
@@ -338,28 +311,23 @@ u8 *func_8AF00504(s16 arg0) {
 /* mkdraft:func_8AF00504 end */
 
 // PORT: func_800503A4 is declared in 4F800.h
-extern void func_8AC00738();
+// PORT: func_8AC00738 is declared in fragment43.h
 void func_8AF00620(void) {
-    s32 var_s1;
-    u8 *var_s0;
+    s32 i;
 
-    var_s0 = D_8AF2BE98;
-    var_s1 = 0;
-    do {
-        if (((*(s16 *)((u8 *)(var_s0) + (2))) != 0) && ((*(s16 *)((u8 *)(var_s0) + (4))) == 0)) {
+    for (i = 0; i < 10; i++) {
+        if ((D_8AF2BE98[i].id != 0) && (D_8AF2BE98[i].state == 0)) {
             func_8AC00738();
-            func_800503A4((*(s32 *)((u8 *)(var_s0) + (8))));
+            func_800503A4(D_8AF2BE98[i].page);
         }
-        var_s1 += 1;
-        var_s0 += 0xC;
-    } while (var_s1 != 0xA);
+    }
 }
 
 /* mkdraft:func_8AF00690 begin */
-extern void func_8AC01064(s32);
+// PORT: func_8AC01064 is declared in fragment43.h
 
 void func_8AF00690(void) {
-    u8 *entry;
+    F44PageSlot *entry;
     s32 i;
 
     if (D_8AF2BF10 > 0) {
@@ -370,13 +338,10 @@ void func_8AF00690(void) {
                 D_8AF2BF10 = D_8AF2BF10 - 1;
                 if (D_8AF2BF10 <= 0) break;
             } else {
-                do {
-                    func_8AC01064(func_8AF00360(((u8 *)&D_8AF2BF10)[3]));
-                    *(u16 *)((u8 *)(*(void **)(entry + 8)) + 2) =
-                        (u16)(*(u16 *)((u8 *)(*(void **)(entry + 8)) + 2) & ~1);
-                    D_8AF2BF10 = D_8AF2BF10 - 1;
-                    _bzero(entry, 0xC);
-                } while (0);
+                func_8AC01064(func_8AF00360((u8)D_8AF2BF10)); // PORT: the low byte (was byte 3 of the word)
+                entry->page->status &= ~UI_NODE_STATUS_ACTIVE;
+                D_8AF2BF10 = D_8AF2BF10 - 1;
+                bzero(entry, sizeof(*entry));
                 if (D_8AF2BF10 <= 0) break;
             }
             i++;
@@ -840,7 +805,7 @@ s16 *func_8AF01718(s16 *arg0, s32 arg1) {
     return arg0;
 }
 
-extern void func_8AC00824(void);
+// PORT: func_8AC00824 is declared in fragment43.h
 void func_8AF01750(void) {
     func_8AC00824();
     func_8AF00D90();
@@ -909,10 +874,10 @@ void func_8AF017A4(void) {
     }
 }
 extern void BgStage_DrawFrame(void);
-extern s32 func_8AC00840(void);
+// PORT: func_8AC00840 is declared in fragment43.h
 // PORT: func_80046634 is declared in 44E70.h
-extern void func_8AC00F04(s32);
-extern void func_8AC005D8(void);
+// PORT: func_8AC00F04 is declared in fragment43.h
+// PORT: func_8AC005D8 is declared in fragment43.h
 extern void func_80008648(void);
 void func_8AF01910(void) {
     func_8AF10540();
@@ -1047,8 +1012,8 @@ s32 func_8AF01D7C(s32 arg0)
 
 M2C_UNK StageFade_StartFromOpaque(M2C_UNK);         /* extern */
 M2C_UNK func_800086A4(M2C_UNK);                     /* extern */
-s32 func_80043678(u8 *arg0);                             /* extern */ // PORT: as defined in game/src/43700.c
-M2C_UNK func_8AC0080C(M2C_UNK);                     /* extern */
+u8 *func_80043678(u8 *arg0);                             /* extern */ // PORT: as defined in game/src/43700.c // PORT: as defined in game/src/43700.c
+/* PORT: func_8AC0080C is declared in fragment43.h */                     /* extern */
 void func_8AF0007C(s32);                         /* extern */
 s32 func_8AF01D7C(s32);                             /* extern */
 M2C_UNK func_8AF0282C(M2C_UNK *, M2C_UNK);          /* extern */
@@ -1089,9 +1054,9 @@ void func_8AF01EAC(void) {
         var_s1 = temp_v0;
     } while (temp_v0 != 4);
 }
-extern void Fragment43_CopyMenuColors(void);
+// PORT: Fragment43_CopyMenuColors is declared in fragment43.h
 extern void PokeIcon_InitResourceArchives(void);
-extern void func_8AC0011C(u8 *bias);
+// PORT: func_8AC0011C is declared in fragment43.h
 extern void func_8AF258B4(s16 arg0, s16 arg1);
 
 // Fragment 44's menu setup. Resets the menu state words (D_8AF2BA68/
@@ -1180,7 +1145,7 @@ void func_8AF01FFC(void) {
 }
 
 /* mkdraft:func_8AF02208 begin */
-extern void func_8AC00FEC(void);
+// PORT: func_8AC00FEC is declared in fragment43.h
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: StageContext_Allocate is declared in port_types.h

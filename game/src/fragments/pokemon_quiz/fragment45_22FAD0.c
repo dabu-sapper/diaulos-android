@@ -32,11 +32,11 @@ extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/s
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 // PORT: func_8004EB58 is declared in 4EE50.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern void *func_8AC06D8C();
+// PORT: func_8AC06D8C is declared in fragment43.h
 extern void func_8AB01378(s32, void *, s16);
 extern s32 func_8AB00548(void);
 // PORT: func_8004E308 is declared in 4EE50.h
-extern void func_8AC05E40(void *, s32, s32);
+/* PORT: func_8AC05E40 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 extern s32 TextLabel_DrawCallback(s32, void *);
 extern s32 TextNumber_DrawCallback(s32, void *);
 extern s32 func_8AB01C04(s32, void *);
@@ -129,7 +129,7 @@ void *func_8AB0A950(void) {
     node2 = D_8AB16F48[2];
     *(u16 *)((u8 *)node2 + 2) &= ~2;
     *(u16 *)((u8 *)D_8AB16F48[3] + 2) &= ~2;
-    D_8AB16ED0[0] = func_8AC06D8C(D_8AB16CF0, 0x72656131, node, node2);
+    D_8AB16ED0[0] = func_8AC06D8C(D_8AB16CF0, 0x72656131) /* PORT: extra arguments dropped */;
     D_8AB16ED0[1] = func_8AC06D8C(D_8AB16CF0, 0x72656132);
     D_8AB16ED0[2] = func_8AC06D8C(D_8AB16CF0, 0x72656133);
     D_8AB16ED0[3] = func_8AC06D8C(D_8AB16CF0, 0x72656134);
@@ -139,9 +139,9 @@ void *func_8AB0A950(void) {
     node2 = D_8AB16ED0[2];
     *(u16 *)((u8 *)node2 + 2) &= ~2;
     *(u16 *)((u8 *)D_8AB16ED0[3] + 2) &= ~2;
-    D_8AB16EE0 = func_8AC06D8C(D_8AB16CF0, 0x71776669, node, node2);
+    D_8AB16EE0 = func_8AC06D8C(D_8AB16CF0, 0x71776669) /* PORT: extra arguments dropped */;
     *(u16 *)((u8 *)D_8AB16EE0 + 2) &= 0xFFFE;
-    D_8AB16EE4 = func_8AC06D8C(D_8AB16CF0, 0x65666374, &D_8AB16EE0);
+    D_8AB16EE4 = func_8AC06D8C(D_8AB16CF0, 0x65666374) /* PORT: extra arguments dropped */;
     func_8AB00548();
     func_8004E308(D_8AB16EE4, func_8AC033B8, &D_8AB16508);
     D_8AB16D08 = func_8AC06D8C(D_8AB16CF0, 0x6D6F6E64);
@@ -154,7 +154,7 @@ void *func_8AB0A950(void) {
     func_8004E308(D_8AB12688, TextLabel_DrawCallback, &D_8AB12BA8);
     D_8AB16F58 = func_8AC06D8C(D_8AB16CF0, 0x74696D77);
     *(u16 *)((u8 *)D_8AB16F58 + 2) |= 1;
-    D_8AB16F5C = func_8AC06D8C(D_8AB16CF0, 0x6174696D, &D_8AB16F58);
+    D_8AB16F5C = func_8AC06D8C(D_8AB16CF0, 0x6174696D) /* PORT: extra arguments dropped */;
     func_8004E308(D_8AB16F5C, TextNumber_DrawCallback, &D_8AB16F6C);
     func_8AC02C80(D_8AB16CF0, 0x71777531, 0x71777532, &D_8AB16EE8);
     func_8AC02C80(D_8AB16CF0, 0x71777331, 0x71777332, &D_8AB16F18);

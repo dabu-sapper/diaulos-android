@@ -9,11 +9,11 @@ extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_8004B314(s32, s32, s32, s32);
-void func_8AC00738(void);
-void func_8AC007B8(s32, s32, s32, s32);
-void func_8AC05F00(void*);
-s32 func_8AC0665C(s16*, s16);
-s32 func_8AC0672C(void*, s16);
+// PORT: func_8AC00738 is declared in fragment43.h
+// PORT: func_8AC007B8 is declared in fragment43.h
+// PORT: func_8AC05F00 is declared in fragment43.h
+// PORT: func_8AC0665C is declared in fragment43.h
+// PORT: func_8AC0672C is declared in fragment43.h
 void func_8AF02F18(void*);
 
 
@@ -365,13 +365,13 @@ extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // P
 extern s32 func_8004C4B0(s32 value);
 // PORT: func_8004C874 is declared in port_types.h
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8AC02C80(s32 arg0, s32 arg1, s32 arg2, void *arg3);
-extern void func_8AC05ED4(s32 arg0, s32 arg1, s32 arg2);
-extern void func_8AC0651C(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
-extern s32 func_8AC06D8C(s32 arg0, s32 arg1);
-extern void func_8AC06E98(void *arg0);
-extern s32 func_8AF003A8(s16 arg0);
-extern void func_8AF00504(s32);
+// PORT: func_8AC02C80 is declared in fragment43.h
+/* PORT: func_8AC05ED4 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC0651C is declared in fragment43.h
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC06E98 is declared in fragment43.h
+// PORT: func_8AF003A8 is declared in fragment44.h
+// PORT: func_8AF00504 is declared in fragment44.h
 extern void func_8AF02DA4(s32 arg0, s32 arg1);
 
 s32 func_8AF141E8(s16, s16);
@@ -489,9 +489,9 @@ void func_8AF14648(void) {
 }
 
 
-void func_8AC0619C(u8 *, u16);
-void func_8AC06220(u8 *, u16);
-void func_8AC0686C(u8 *, s16);
+// PORT: func_8AC0619C is declared in fragment43.h
+// PORT: func_8AC06220 is declared in fragment43.h
+// PORT: func_8AC0686C is declared in fragment43.h
 void func_8AF00130(s32);
 s32 func_8AF0326C(u8 *);
 

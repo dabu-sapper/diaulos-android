@@ -110,8 +110,8 @@ void Fragment44_CullScrollRecordsBelow(void *arg0) {
 }
 
 // PORT: main_pool_get_available is declared in main_pool.h
-extern void func_8AC00FFC(s32);
-extern void func_8AC01064(s32);
+// PORT: func_8AC00FFC is declared in fragment43.h
+// PORT: func_8AC01064 is declared in fragment43.h
 
 // Row-job callback. Every mode records the job's tag in D_8AF2BF30 and clears its busy byte.
 // Mode 0 deactivates the job. Mode 1 loads the tag's archive, allocates rows * width 0xC80-byte
@@ -464,7 +464,7 @@ void Fragment44_AlignAndStepScrollDown(void *arg0) {
 }
 
 /* mkdraft:func_8AF0326C begin */
-extern void func_8AC007FC(void);
+// PORT: func_8AC007FC is declared in fragment43.h
 extern void func_8AF00130(s32);
 
 

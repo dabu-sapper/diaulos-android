@@ -9,13 +9,13 @@ extern void _bzero(void *, s32);
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: func_8004C8C0 is declared in 4CC20.h
 // PORT: func_8004C990 is declared in port_types.h
-void func_8004E308(void*, void*, void*);
-void func_8AC02C80(s32, s32, s32, void*);
-void func_8AC05ED4(s32, s32, s32);
-s32 func_8AC06D8C(s32, s32);
-void func_8AC06E98(void*);
-s32 func_8AF003A8(s16);
-u8* func_8AF00504(s16);
+// PORT: func_8004E308 is declared in 4EE50.h
+// PORT: func_8AC02C80 is declared in fragment43.h
+/* PORT: func_8AC05ED4 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC06E98 is declared in fragment43.h
+// PORT: func_8AF003A8 is declared in fragment44.h
+// PORT: func_8AF00504 is declared in fragment44.h
 void func_8AF0A340(void);
 
 
@@ -138,10 +138,10 @@ void func_8AF15584(s16 arg0, s16 arg1, s16 arg2) {
     }
 }
 
-extern void func_8AC00738(void);
-extern void func_8AC0077C(s32, s32, s32, s32);
-extern void func_8AC043A8(s32, s32, s32);
-extern void func_8AC043E0(s32, s32, s32);
+// PORT: func_8AC00738 is declared in fragment43.h
+// PORT: func_8AC0077C is declared in fragment43.h
+// PORT: func_8AC043A8 is declared in fragment43.h
+// PORT: func_8AC043E0 is declared in fragment43.h
 
 
 void func_8AF15670(s32 arg0)
@@ -232,10 +232,10 @@ void func_8AF15954(s16 value, s16 x, s16 y) {
     }
 }
 
-extern void func_8AC00738(void);
-extern void func_8AC0077C(s32, s32, s32, s32);
-extern void func_8AC043A8(s32, s32, s32);
-extern void func_8AC043E0(s32, s32, s32);
+// PORT: func_8AC00738 is declared in fragment43.h
+// PORT: func_8AC0077C is declared in fragment43.h
+// PORT: func_8AC043A8 is declared in fragment43.h
+// PORT: func_8AC043E0 is declared in fragment43.h
 
 
 void func_8AF15AD8(s32 arg0) {
@@ -346,9 +346,9 @@ void func_8AF15F28(void) {
 }
 
 /* mkdraft:func_8AF16064 begin */
-extern void func_8AC007FC(void);
-extern void func_8AC062A4(void *, u16);
-extern void func_8AC06328(void *, u16);
+// PORT: func_8AC007FC is declared in fragment43.h
+// PORT: func_8AC062A4 is declared in fragment43.h
+// PORT: func_8AC06328 is declared in fragment43.h
 extern void func_8AF00130(s32);
 
 // Frame handler for the type matchup grid that func_8AF15F28 sets up and func_8AF15670
@@ -571,7 +571,7 @@ s16 func_8AF16064(void) {
 }
 /* mkdraft:func_8AF16064 end */
 
-extern void func_8AC05F00(void *);
+// PORT: func_8AC05F00 is declared in fragment43.h
 void func_8AF1666C(void) {
     if (D_8AF33C78 == 3) {
         if (D_8AF33C72 > 0) {

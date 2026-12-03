@@ -7,8 +7,8 @@ extern void _bzero(void *, s32);
 
 
 /* mkdraft:func_8AF20950 begin */
-extern void func_8AC007B8(s32, s32, s32, s32);
-extern void func_8AC00738(void);
+// PORT: func_8AC007B8 is declared in fragment43.h
+// PORT: func_8AC00738 is declared in fragment43.h
 
 s32 func_8AF20950(s32 arg0, u8 *arg1) {
     struct { s32 pad[2]; s16 angles[2]; } scratch;
@@ -96,13 +96,13 @@ extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 // PORT: func_8004C54C is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h
 // PORT: func_8004E308 is declared in 4EE50.h
-extern void func_8AC02C80(s32, s32, s32, s32 *);
-extern void func_8AC05ED4(s32, s32, s32 *);
-extern s32 func_8AC0651C(s32 *, s16, s16, s16, s16);
-extern void *func_8AC06D8C(s32, s32);
-extern void func_8AC06E98(void *arg0);// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
-extern s32 func_8AF003A8(s32);
-extern void func_8AF00504(s32);
+// PORT: func_8AC02C80 is declared in fragment43.h
+/* PORT: func_8AC05ED4 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC0651C is declared in fragment43.h
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC06E98 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AF003A8 is declared in fragment44.h
+// PORT: func_8AF00504 is declared in fragment44.h
 // PORT: Fragment44_InitializeScrollList is declared in fragment44.h
 extern void func_8AF1E32C(s16 *, u8);
 
@@ -176,9 +176,9 @@ void func_8AF20B7C(void) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK func_8AC0619C(M2C_UNK *, u16);              /* extern */
-M2C_UNK func_8AC06220(M2C_UNK *, u16);              /* extern */
-M2C_UNK func_8AC0686C(M2C_UNK *, s16);              /* extern */
+/* PORT: func_8AC0619C is declared in fragment43.h */              /* extern */
+/* PORT: func_8AC06220 is declared in fragment43.h */              /* extern */
+/* PORT: func_8AC0686C is declared in fragment43.h */              /* extern */
 M2C_UNK func_8AF00130(M2C_UNK);                     /* extern */
 s32 func_8AF0326C(u8 *);                          /* extern */
 
@@ -201,10 +201,10 @@ s16 func_8AF20DB0(void) {
     func_8AC06220(&D_8AF398B8, D_8AF2BDC6);
     return sp1E;
 }
-void func_8AC00738(void);                           /* extern */
-void func_8AC05F00(M2C_UNK *);                       /* extern */
-s32 func_8AC06800(M2C_UNK *, s16);                  /* extern */
-s32 func_8AC06834(M2C_UNK *, s16);                  /* extern */
+/* PORT: func_8AC00738 is declared in fragment43.h */                           /* extern */
+/* PORT: func_8AC05F00 is declared in fragment43.h */                       /* extern */
+/* PORT: func_8AC06800 is declared in fragment43.h */                  /* extern */
+/* PORT: func_8AC06834 is declared in fragment43.h */                  /* extern */
 extern M2C_UNK D_8AF39840;
 extern M2C_UNK D_8AF398B8;
 extern M2C_UNK D_8AF39930;

@@ -110,7 +110,7 @@ void func_8AC0011C(u8 *bias) {
 
 extern void func_8005053C(UiImageNode *arg0, u8 *arg1); // PORT: as defined in src/4F800.c
 extern void func_80050578(UiImageNode *arg0, void *arg1); // PORT: as defined in src/4F800.c
-s32 func_8AC00270(s32 arg0, u8 *arg1)
+s32 func_8AC00270(s32 arg0, UiNode *arg1) // PORT: the node (was u8 *)
 {
   unsigned int new_var2;
   u8 *new_var;
@@ -118,9 +118,9 @@ s32 func_8AC00270(s32 arg0, u8 *arg1)
   switch (arg0)
   {
     case 0:
-      func_8005053C(arg1, &D_8AC081F8);
+      func_8005053C((UiImageNode *)arg1, &D_8AC081F8);
       new_var = &D_8AC07C00;
-      func_80050578(arg1, new_var);
+      func_80050578((UiImageNode *)arg1, new_var);
       break;
     case 1:
       break;
@@ -212,7 +212,7 @@ s32 func_8AC004E0(s16 arg0) {
 
 void func_8AC005D8(void) { gDPPipeSync(D_800D0510++); gDPSetScissor(D_800D0510++, G_SC_NON_INTERLACE, D_8AC08514, D_8AC08516, D_8AC08518, D_8AC0851A); }
 
-extern void func_8AC005D8();
+// PORT: func_8AC005D8 is declared in fragment43.h
 void func_8AC006B8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_8AC08514 = (s16) arg0;
     D_8AC08516 = (s16) arg1;
@@ -237,7 +237,7 @@ void func_8AC00738(void) {
     func_8AC005D8();
 }
 
-extern void func_8AC005D8();
+// PORT: func_8AC005D8 is declared in fragment43.h
 void func_8AC0077C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_8AC08514 = (s16) arg0; D_8AC08516 = (s16) arg1; D_8AC08518 = (s16) arg2; D_8AC0851A = (s16) arg3; func_8AC005D8();
 }
@@ -291,7 +291,7 @@ s32 func_8AC008E4(void) {
     return 0;
 }
 
-void func_8AC00908(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
+void func_8AC00908(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     s32 right;
     s32 bottom;
     s32 x1;
@@ -371,9 +371,9 @@ void func_8AC00DE8(void) {
 
 // Looks up the nodes tagged "WP00" to "WP99" under arg0 (D_8AC07E50 is the format "%02d"),
 // appends each one found to the D_8AC08528 list and sets bit 1 of its halfword at +2.
-void func_8AC00DF4(s32 arg0) {
+void func_8AC00DF4(UiNode *arg0) { // PORT: the page is a pointer (was s32)
     s32 i;
-    s32 node;
+    UiNode *node;
     u16 digits;
     s8 text[4];
     u32 tag;
@@ -384,13 +384,11 @@ void func_8AC00DF4(s32 arg0) {
         do {
             sprintf((char *)text, D_8AC07E50, i);
             digits = (text[0] << 8) | text[1];
-            // FAKE: masking the u16 is a no-op that keeps the masked copy in its own register;
-            // diff score 80 without it.
             tag = (tag & 0xFFFF0000) | (digits & 0xFFFF);
             node = func_8005049C(arg0, tag);
-            if (node != 0) {
-                (&D_8AC08528)[D_8AC08524] = (void *)node;
-                *(u16 *)(node + 2) |= 2;
+            if (node != NULL) {
+                D_8AC08528[D_8AC08524] = node;
+                node->status |= UI_NODE_STATUS_VISIBLE;
                 D_8AC08524++;
             }
             i++;
@@ -398,25 +396,16 @@ void func_8AC00DF4(s32 arg0) {
     }
 }
 
-extern void func_8AC00908(s32, s16, s16, s16, s16);
-void func_8AC00F04(s32 arg0) {
-    s32 var_s0;
-    void **var_s1;
-    void *temp_v0;
-    s32 var_v1;
+void func_8AC00F04(u8 *arg0) { // PORT: the background image is a pointer (was s32)
+    s32 i;
+    UiNode *node;
+
     if ((D_8AC08524 >= 0) && (D_8AC08524 < 0x64)) {
-        var_s0 = 0;
-        if (D_8AC08524 > 0) {
-            var_s1 = &D_8AC08528;
-            do {
-                temp_v0 = *var_s1;
-                if ((temp_v0 != NULL) && ((*(u16 *)((u8 *)temp_v0 + 2) & 2) != 0)) {
-                    var_v1 = *(s16 *)((u8 *)temp_v0 + 0xE);
-                    func_8AC00908(arg0, *(s16 *)((u8 *)temp_v0 + 8), *(s16 *)((u8 *)temp_v0 + 0xA), *(s16 *)((u8 *)temp_v0 + 0xC), var_v1);
-                }
-                var_s0 += 1;
-                var_s1++;
-            } while (var_s0 < D_8AC08524);
+        for (i = 0; i < D_8AC08524; i++) {
+            node = D_8AC08528[i];
+            if ((node != NULL) && ((node->status & UI_NODE_STATUS_VISIBLE) != 0)) {
+                func_8AC00908(arg0, node->x, node->y, node->width, node->height);
+            }
         }
     }
 }
@@ -505,16 +494,16 @@ void Fragment43_DrawDarkOverlayRect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
 
 
 // PORT: func_8004C874 is declared in port_types.h
-s16 func_8AC01354(unk_func_8AC01354 *arg0, s32 arg1) {
+s16 func_8AC01354(F43TextEntry *arg0, s32 arg1) {
     s16 count;
     s32 i;
     s32 comparison;
 
     count = 0;
     for (i = 0; i < arg1; i++) {
-        arg0->unk_10 = func_8004C874(arg0->unk_08, arg0->unk_0C);
-        arg0->unk_14 = func_80049148(8, 0, arg0->unk_10);
-        comparison = HAL_Strcmp((const s8 *)arg0->unk_10, D_8AC07F28);
+        arg0->text = func_8004C874(arg0->archive, arg0->entry);
+        arg0->width = func_80049148(8, 0, arg0->text);
+        comparison = HAL_Strcmp((const s8 *)arg0->text, D_8AC07F28);
         arg0++;
         if (comparison == 0) {
             break;
@@ -524,53 +513,40 @@ s16 func_8AC01354(unk_func_8AC01354 *arg0, s32 arg1) {
     return count;
 }
 
-s32 Fragment43_DrawTextEntries(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s16 arg4) {
-    typedef struct {
-        s16 state;
-        s16 x;
-        s16 y;
-        s16 unk_06;
-        s32 unk_08;
-        s32 unk_0C;
-        const char *text;
-        s16 width;
-        u8 normal[4];
-        u8 selected[4];
-        u8 unk_1E[2];
-    } TextEntry;
+s32 Fragment43_DrawTextEntries(s16 arg0, s16 arg1, F43TextEntry *arg2, s32 arg3, s16 arg4) { // PORT: the entries are a pointer (was s32)
+    typedef F43TextEntry TextEntry;
     s16 width = -1;
     s32 i;
     D_8AC099B8 = 0;
     D_8AC099BA = 0;
     func_800498C4();
     func_800496A4(8, 0);
-    for (i = 0; i < arg3; i++, arg2 += sizeof(TextEntry)) {
+    for (i = 0; i < arg3; i++, arg2++) {
         if (arg4 == i) {
-            D_8AC099B8 = arg0 + ((TextEntry *)arg2)->x - 10;
-            D_8AC099BA = arg1 + ((TextEntry *)arg2)->y - 5;
+            D_8AC099B8 = arg0 + arg2->x - 10;
+            D_8AC099BA = arg1 + arg2->y - 5;
         }
-        if (((TextEntry *)arg2)->state > 0) {
+        if (arg2->state > 0) {
             if (arg4 == i) {
-                ((TextEntry *)arg2)->state = 2;
-                width = func_80049148(8, 0, ((TextEntry *)arg2)->text) + 20;
-                func_8004972C(((TextEntry *)arg2)->selected[0], ((TextEntry *)arg2)->selected[1], ((TextEntry *)arg2)->selected[2], ((TextEntry *)arg2)->selected[3]);
+                arg2->state = 2;
+                width = func_80049148(8, 0, arg2->text) + 20;
+                func_8004972C(arg2->selected[0], arg2->selected[1], arg2->selected[2], arg2->selected[3]);
             } else {
-                ((TextEntry *)arg2)->state = 1;
-                func_8004972C(((TextEntry *)arg2)->normal[0], ((TextEntry *)arg2)->normal[1], ((TextEntry *)arg2)->normal[2], ((TextEntry *)arg2)->normal[3]);
+                arg2->state = 1;
+                func_8004972C(arg2->normal[0], arg2->normal[1], arg2->normal[2], arg2->normal[3]);
             }
-            func_800495BC(arg0 + ((TextEntry *)arg2)->x, arg1 + ((TextEntry *)arg2)->y, ((TextEntry *)arg2)->text);
+            func_800495BC(arg0 + arg2->x, arg1 + arg2->y, arg2->text);
         }
     }
     func_800499EC();
     return width;
 }
 
-extern s32 Fragment43_DrawTextEntries(s16, s16, s32, s32, s16);
-void func_8AC01574(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s16 arg4) {
+void func_8AC01574(s16 arg0, s16 arg1, F43TextEntry *arg2, s32 arg3, s16 arg4) {
     Fragment43_DrawTextEntries(arg0, arg1, arg2, arg3, arg4);
 }
 
-void func_8AC015B0(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s16 arg4) {
+void func_8AC015B0(s16 arg0, s16 arg1, F43TextEntry *arg2, s32 arg3, s16 arg4) {
     s32 temp_v0;
     s16 temp_a2;
     temp_v0 = Fragment43_DrawTextEntries(arg0, arg1, arg2, arg3, arg4);
@@ -582,166 +558,126 @@ void func_8AC015B0(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s16 arg4) {
     func_8004B314(D_8AC099B8, D_8AC099BA, 0x1E, 0x1E);
 }
 
-void func_8AC01634(void *arg0) {
-    void *temp_v0;
-
-    temp_v0 = (*(void **)((u8 *)(arg0) + (0)));
-    (*(s16 *)((u8 *)(temp_v0) + (8))) = (s16) ((*(s16 *)((u8 *)(arg0) + (0x14))) - (*(s16 *)((u8 *)(&D_8AC099BC) + (0))));
-    (*(s16 *)((u8 *)(temp_v0) + (0xA))) = (s16) ((*(s16 *)((u8 *)(arg0) + (0x16))) - (*(s16 *)((u8 *)(&D_8AC099BC) + (2))));
+void func_8AC01634(F43Widget *arg0) {
+    arg0->node->x = arg0->u.pin.x - D_8AC099BC[0];
+    arg0->node->y = arg0->u.pin.y - D_8AC099BC[1];
 }
 
-void func_8AC01664(void *arg0)
-{
-  void *temp_v0;
-  void *temp_v1;
-  temp_v0 = *((void **) (((u8 *) arg0) + 0));
-  temp_v1 = *((void **) (((u8 *) arg0) + 0x14));
-  *((s16 *) (((u8 *) temp_v0) + 8)) = (s16) (((*((s16 *) (((u8 *) temp_v1) + 0xE))) + (*((s16 *) (((u8 *) arg0) + 0x18)))) - (*((s16 *) (((u8 *) (&D_8AC099BC)) + 0))));
-  *((s16 *) (((u8 *) temp_v0) + 0xA)) = (s16) (((*((s16 *) (((u8 *) temp_v1) + 0x10))) + (*((s16 *) (((u8 *) arg0) + 0x1A)))) - (*((s16 *) (((u8 *) (&D_8AC099BC)) + 2))));
+void func_8AC01664(F43Widget *arg0) {
+    F43Widget *parent = arg0->u.follow.parent;
+
+    arg0->node->x = (parent->x + arg0->u.follow.dx) - D_8AC099BC[0];
+    arg0->node->y = (parent->y + arg0->u.follow.dy) - D_8AC099BC[1];
 }
 
-void func_8AC016A8(void *arg0)
-{
+void func_8AC016A8(F43Widget *p) {
     s16 x, y, dx, dy;
-    F43RectDest16A8 *dest;
-    F43RectParent16A8 *parent;
-    F43RectOwner16A8 *p = arg0;
+    UiNode *dest;
+    F43Widget *parent;
     u8 r, g, b, a;
 
-    dest = p->dest;
-    parent = p->parent;
+    dest = p->node;
+    parent = p->u.rect.parent;
     x = parent->x;
     y = parent->y;
-    dx = p->x;
-    dy = p->y;
-    dest->x = x + dx - *(s16 *)&D_8AC099BC;
-    dest->y = y + dy - D_8AC099BE;
-    r = p->r;
-    g = p->g;
-    b = p->b;
-    a = p->a;
+    dx = p->u.rect.dx;
+    dy = p->u.rect.dy;
+    dest->x = x + dx - D_8AC099BC[0];
+    dest->y = y + dy - D_8AC099BC[1];
+    r = p->u.rect.color[0];
+    g = p->u.rect.color[1];
+    b = p->u.rect.color[2];
+    a = p->u.rect.color[3];
     gSPDisplayList(D_800D0510++, D_80094DB8);
-    Gfx_FillRectRgba((s16)(x + p->left), (s16)(y + p->top), (s16)(dx + p->right), (s16)(dy + p->bottom), r, g, b, a);
+    Gfx_FillRectRgba((s16)(x + p->u.rect.left), (s16)(y + p->u.rect.top), (s16)(dx + p->u.rect.right),
+                     (s16)(dy + p->u.rect.bottom), r, g, b, a);
 }
 
-void Fragment43_DrawForwardTextureStrip(void *arg0) {
-    u32 r, g, b;
+void Fragment43_DrawForwardTextureStrip(F43Widget *arg0) {
     s16 x, y, dx, dy;
-    u32 a;
-    u8 er, eg, eb, ea;
-    F43RectParent16A8 *parent;
-    Render43Strip *draw;
-    parent = ((Render43StripOwner *)arg0)->draw.parent;
+    F43Widget *parent;
+    typeof(arg0->u.strip) *draw;
+
+    draw = &arg0->u.strip;
+    parent = draw->parent;
     x = parent->x;
     y = parent->y;
-    dx = ((Render43StripOwner *)arg0)->unk_0E - x;
-    dy = ((Render43StripOwner *)arg0)->draw.y;
-    draw = &((Render43StripOwner *)arg0)->draw;
-    r = draw->prim[0];
-    g = draw->prim[1];
-    b = draw->prim[2];
-    a = draw->prim[3];
-    er = draw->env[0];
-    eg = draw->env[1];
-    eb = draw->env[2];
-    ea = draw->env[3];
+    dx = arg0->x - x;
+    dy = draw->dy;
     gSPDisplayList(D_800D0510++, D_8AC07C10);
-    gDPSetPrimColor(D_800D0510++, 0, 0, r, g, b, a);
-    gDPSetEnvColor(D_800D0510++, er, eg, eb, ea);
+    gDPSetPrimColor(D_800D0510++, 0, 0, draw->prim[0], draw->prim[1], draw->prim[2], draw->prim[3]);
+    gDPSetEnvColor(D_800D0510++, draw->env[0], draw->env[1], draw->env[2], draw->env[3]);
     func_8004D1FC(draw->texture);
     gSPTextureRectangle(D_800D0510++, (x + draw->left) << 2, (y + draw->top) << 2,
         (x + dx + draw->right) << 2, (y + dy + draw->bottom) << 2,
         G_TX_RENDERTILE, 0, 0, 0, 0x400);
 }
 
-void Fragment43_DrawReverseTextureStrip(void *arg0) {
-    u32 r, g, b;
+void Fragment43_DrawReverseTextureStrip(F43Widget *arg0) {
     s16 x, y, dx, dy;
-    u32 a;
-    u8 er, eg, eb, ea;
-    F43RectParent16A8 *parent;
-    Render43Strip *draw;
-    parent = ((Render43StripOwner *)arg0)->draw.parent;
+    F43Widget *parent;
+    typeof(arg0->u.strip) *draw;
+
+    draw = &arg0->u.strip;
+    parent = draw->parent;
     x = parent->x;
     y = parent->y;
-    dx = ((Render43StripOwner *)arg0)->unk_0E - x;
-    dy = ((Render43StripOwner *)arg0)->draw.y;
-    draw = &((Render43StripOwner *)arg0)->draw;
-    r = draw->prim[0];
-    g = draw->prim[1];
-    b = draw->prim[2];
-    a = draw->prim[3];
-    er = draw->env[0];
-    eg = draw->env[1];
-    eb = draw->env[2];
-    ea = draw->env[3];
+    dx = arg0->x - x;
+    dy = draw->dy;
     gSPDisplayList(D_800D0510++, D_8AC07C10);
-    gDPSetPrimColor(D_800D0510++, 0, 0, r, g, b, a);
-    gDPSetEnvColor(D_800D0510++, er, eg, eb, ea);
+    gDPSetPrimColor(D_800D0510++, 0, 0, draw->prim[0], draw->prim[1], draw->prim[2], draw->prim[3]);
+    gDPSetEnvColor(D_800D0510++, draw->env[0], draw->env[1], draw->env[2], draw->env[3]);
     func_8004D1FC(draw->texture);
     gSPTextureRectangle(D_800D0510++, (x + draw->left) << 2, (y + draw->top) << 2,
         (x + dx + draw->right) << 2, (y + dy + draw->bottom) << 2,
         G_TX_RENDERTILE, 0, draw->bottom << 5, 0, -0x400);
 }
 
-void func_8AC01B74(void *arg0)
-{
-    F43RectDest16A8 *node;
-    F43_1B74Draw *p;
-    F43RectParent16A8 *parent;
+void func_8AC01B74(F43Widget *arg0) {
+    UiNode *node;
+    typeof(arg0->u.strip) *p;
+    F43Widget *parent;
     s16 x, y, dx, dy;
-    u8 r, g, b, a, er, eg, eb, ea;
     s32 x1, y1;
 
-    p = &((F43_1B74Owner *)arg0)->draw;
-    node = ((F43_1B74Owner *)arg0)->node;
+    p = &arg0->u.strip;
+    node = arg0->node;
     parent = p->parent;
     x = parent->x;
     y = parent->y;
-    dx = p->x;
-    dy = p->y;
+    dx = p->dx;
+    dy = p->dy;
     x1 = x + dx;
-    node->x = x1 - *(s16 *)&D_8AC099BC;
+    node->x = x1 - D_8AC099BC[0];
     y1 = y + dy;
-    node->y = y1 - D_8AC099BE;
-    r = p->prim[0];
-    g = p->prim[1];
-    b = p->prim[2];
-    a = p->prim[3];
-    er = p->env[0];
-    eg = p->env[1];
-    eb = p->env[2];
-    ea = p->env[3];
+    node->y = y1 - D_8AC099BC[1];
     gSPDisplayList(D_800D0510++, D_8AC07C10);
-    gDPSetPrimColor(D_800D0510++, 0, 0, r, g, b, a);
-    gDPSetEnvColor(D_800D0510++, er, eg, eb, ea);
+    gDPSetPrimColor(D_800D0510++, 0, 0, p->prim[0], p->prim[1], p->prim[2], p->prim[3]);
+    gDPSetEnvColor(D_800D0510++, p->env[0], p->env[1], p->env[2], p->env[3]);
     func_8004D1FC(p->texture);
+    // right and bottom are the width and height here
     gSPTextureRectangle(D_800D0510++, (x + p->left) << 2, (y + p->top) << 2,
-        ((u32)x1 + p->width) << 2, (y1 + p->height) << 2,
+        ((u32)x1 + p->right) << 2, (y1 + p->bottom) << 2,
         0, 0, 0, 0, 0x400);
 }
 
-void func_8AC01D88(void *arg0)
-{
-    F43D88COwner *p = arg0;
-    F43D88COutput *output;
-    F43D88CParent *parent;
-    F43D88CPayload *q;
+void func_8AC01D88(F43Widget *p) {
+    typeof(p->u.clip) *q = &p->u.clip;
+    UiNode *output;
+    F43Widget *parent;
     s16 x;
     s16 y;
     s16 dx;
     s16 dy;
-    s16 *origin = (s16 *)&D_8AC099BC;
 
-    output = p->output;
-    parent = p->data.parent;
-    dx = p->data.dx;
+    output = p->node;
+    parent = q->parent;
+    dx = q->dx;
     x = parent->x;
-    dy = p->data.dy;
+    dy = q->dy;
     y = parent->y;
-    output->x = x + dx - origin[0];
-    output->y = y + dy - origin[1];
-    q = &p->data;
+    output->x = x + dx - D_8AC099BC[0];
+    output->y = y + dy - D_8AC099BC[1];
     if (p->ready == 0) {
         p->ready = 1;
         return;
@@ -757,28 +693,23 @@ void func_8AC01D88(void *arg0)
                         G_TX_RENDERTILE, 0, 0, 0, 0x400);
 }
 
-extern void func_8AC0077C(s32, s32, s32, s32);
-void func_8AC01F20(void *arg0) {
-    void *temp_v0;
+void func_8AC01F20(F43Widget *arg0) {
+    UiNode *node = arg0->node;
 
-    temp_v0 = (*(void **)((u8 *)(arg0) + (0)));
-    if ((*(s16 *)((u8 *)(arg0) + (4))) == 0) {
-        (*(s16 *)((u8 *)(arg0) + (4))) = 1;
-        (*(u16 *)((u8 *)(temp_v0) + (2))) = (u16) ((*(u16 *)((u8 *)(temp_v0) + (2))) & 0xFFFD);
+    if (arg0->ready == 0) {
+        arg0->ready = 1;
+        node->status &= ~UI_NODE_STATUS_VISIBLE;
         return;
     }
-    (*(u16 *)((u8 *)(temp_v0) + (2))) = (u16) ((*(u16 *)((u8 *)(temp_v0) + (2))) | 2);
+    node->status |= UI_NODE_STATUS_VISIBLE;
     func_8AC0077C(D_8AC099C0, D_8AC099C2, D_8AC099C4, D_8AC099C6);
 }
 
-void func_8AC01F8C(unk_func_8AC01F8C *arg0) {
-    unk_func_8AC01F8C_output *output;
-
-    output = arg0->output;
+void func_8AC01F8C(F43Widget *arg0) {
     gSPDisplayList(D_800D0510++, D_80094DB8);
-    output->x = D_80087E50[(u16)((u32)arg0->step * (arg0->counter & arg0->mask)) >> 4] *
-                    arg0->amplitude + arg0->base_x;
-    arg0->counter++;
+    arg0->node->x = D_80087E50[(u16)((u32)arg0->u.wave.step * (arg0->u.wave.counter & arg0->u.wave.mask)) >> 4] *
+                    arg0->u.wave.amplitude + arg0->nodeX;
+    arg0->u.wave.counter++;
 }
 
 // Loader-cleared state between the main-pool marks and func_8AC0202C's
@@ -787,10 +718,10 @@ void func_8AC01F8C(unk_func_8AC01F8C *arg0) {
 // linker_scripts/us/datamig_bss.ld.
 static u8 D_8AC097B0[0x218];
 
-void func_8AC0202C(void *arg0) {
+void func_8AC0202C(F43Widget *arg0) {
     static unk_D_8AC099C8 D_8AC099C8;
-    F43_202CDraw *d;
-    s32 *node;
+    typeof(arg0->u.image) *d;
+    UiNode *node;
     u16 w, h;
     u8 er, eg, eb, ea;
     u32 pr;
@@ -799,20 +730,20 @@ void func_8AC0202C(void *arg0) {
     u8 *e;
     u16 nw, nh;
 
-    d = &((F43_202COwner *)arg0)->draw;
-    node = ((F43_202COwner *)arg0)->node;
-    x = ((F43_202COwner *)arg0)->x;
-    y = ((F43_202COwner *)arg0)->y;
+    d = &arg0->u.image;
+    node = arg0->node;
+    x = arg0->x;
+    y = arg0->y;
     if (node == NULL) {
         D_8AC099C8.unk_00 = 0;
         D_8AC099C8.unk_04 = 0;
         nw = 0;
         nh = 0;
     } else {
-        D_8AC099C8.unk_00 = (void *)node[1];
+        D_8AC099C8.unk_00 = (void *)(intptr_t)node->id; // PORT: the node's id word
         D_8AC099C8.unk_04 = 0;
-        nw = ((s16 *)node)[6];
-        nh = ((s16 *)node)[7];
+        nw = node->width;
+        nh = node->height;
     }
     if (d->texture == NULL) {
         w = 0;
@@ -861,50 +792,51 @@ void func_8AC0202C(void *arg0) {
     }
 }
 
-extern s32 func_8AC02564(s32, void *);
 
 
 // PORT: func_8004C990 is declared in port_types.h
 
-s32 func_8AC02564(s32 arg0, void *arg1) {
-    u8 *s0 = *(u8 **)((u8 *)arg1 + 0x20);
-    u8 *v1 = *(u8 **)s0;
-    func_800504BC((s16 *)&D_8AC099BC);
-    *(s16 *)(s0 + 0xE) = *(s16 *)(v1 + 8) + *(s16 *)&D_8AC099BC;
-    *(s16 *)(s0 + 0x10) = *(s16 *)(v1 + 0xA) + ((s16 *)&D_8AC099BC)[1];
+// The motion of a widget node: runs before every draw (event 1) with the widget as the node's user data.
+s32 func_8AC02564(s32 arg0, UiNode *arg1) { // PORT: typed widget and node (were N64 offsets)
+    F43Widget *s0 = arg1->userData;
+    UiNode *v1 = s0->node;
+
+    func_800504BC(D_8AC099BC);
+    s0->x = v1->x + D_8AC099BC[0];
+    s0->y = v1->y + D_8AC099BC[1];
 
     switch (arg0) {
     case 0:
-        *(s16 *)(s0 + 4) = 0;
-        switch (*(s16 *)(s0 + 0x12)) {
+        s0->ready = 0;
+        switch (s0->kind) {
         case 6:
-            *(s16 *)(s0 + 0x16) = 0;
+            s0->u.wave.counter = 0;
             break;
         case 10:
-            *(void **)(s0 + 0x1C) = (void *)func_8004C990(*(u16 *)(v1 + 0x24), *(u16 *)(v1 + 0x26));
-            *(u16 *)(v1 + 2) &= ~2;
+            s0->u.image.texture = func_8004C990(((UiImageNode *)v1)->archive, ((UiImageNode *)v1)->entry);
+            v1->status &= ~UI_NODE_STATUS_VISIBLE;
             break;
         default:
-            *(u16 *)(v1 + 2) &= ~2;
+            v1->status &= ~UI_NODE_STATUS_VISIBLE;
             break;
         }
-        *(s16 *)(s0 + 6) = *(s16 *)(s0 + 0xE);
-        *(s16 *)(s0 + 8) = *(s16 *)(s0 + 0x10);
-        *(s16 *)(s0 + 0xA) = *(s16 *)(v1 + 8);
-        *(s16 *)(s0 + 0xC) = *(s16 *)(v1 + 0xA);
+        s0->startX = s0->x;
+        s0->startY = s0->y;
+        s0->nodeX = v1->x;
+        s0->nodeY = v1->y;
         break;
     case 1:
-        if (*(s16 *)(s0 + 4) > 0) {
-            switch (*(s16 *)(s0 + 0x12)) {
+        if (s0->ready > 0) {
+            switch (s0->kind) {
             case 6:
             case 10:
                 break;
             default:
-                *(u16 *)(v1 + 2) |= 2;
+                v1->status |= UI_NODE_STATUS_VISIBLE;
                 break;
             }
         }
-        switch (*(s16 *)(s0 + 0x12)) {
+        switch (s0->kind) {
         case 1: func_8AC01634(s0); break;
         case 2: func_8AC01664(s0); break;
         case 3: func_8AC016A8(s0); break;
@@ -913,76 +845,77 @@ s32 func_8AC02564(s32 arg0, void *arg1) {
         case 4: func_8AC01B74(s0); break;
         case 5: func_8AC01D88(s0); break;
         case 9: func_8AC01F20(s0); break;
-        case 6: func_8AC01F8C((unk_func_8AC01F8C *)s0); break;
+        case 6: func_8AC01F8C(s0); break;
         case 10: func_8AC0202C(s0); break;
         default: break;
         }
-        if (*(s16 *)(s0 + 4) == 0) {
-            *(s16 *)(s0 + 4) = 1;
+        if (s0->ready == 0) {
+            s0->ready = 1;
         }
         break;
     }
-    *(s16 *)(s0 + 0x12) = 0;
+    s0->kind = 0;
     return 0;
 }
 
-extern UiNode *func_8AC06D8C(void *page, s32 id); // PORT: returns the node (was s32)
-void func_8AC02770(s32 arg0, s32 arg1, void *arg2, s16 arg3) {
-    s32 v0;
+void func_8AC02770(UiNode *arg0, s32 arg1, F43Widget *arg2, s16 arg3) { // PORT: typed (were s32 / void *)
+    UiNode *v0;
 
-    _bzero(arg2, 0x30);
+    bzero(arg2, sizeof(*arg2));
     v0 = func_8AC06D8C(arg0, arg1);
-    (*(s32 *)((u8 *)(arg2) + (0))) = v0;
-    (*(s16 *)((u8 *)(arg2) + (0x12))) = arg3;
-    func_8004E308(v0, (s32 *) &func_8AC02564, (s32 *) arg2);
+    arg2->node = v0;
+    arg2->kind = arg3;
+    func_8004E308(v0, func_8AC02564, arg2);
 }
 
-extern UiNode *func_8AC06D8C(void *page, s32 id); // PORT: returns the node (was s32)
-void func_8AC027D0(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
-    s32 v0;
+// Also tints the image node: render mode 1, prim color arg3 (0xRRGGBBAA).
+void func_8AC027D0(UiNode *arg0, s32 arg1, F43Widget *arg2, u32 arg3) { // PORT: typed (were s32 / void *)
+    UiImageNode *v0;
 
-    v0 = func_8AC06D8C(arg0, arg1);
-    _bzero(arg2, 0x30);
-    (*(s32 *)((u8 *)(arg2) + (0))) = v0;
-    func_8004E308(v0, (s32 *) &func_8AC02564, (s32 *) arg2);
-    (*(s32 *)((u8 *)(v0) + (0x2C))) = arg3;
-    (*(u8 *)((u8 *)(v0) + (0x28))) = 1;
+    v0 = (UiImageNode *)func_8AC06D8C(arg0, arg1);
+    bzero(arg2, sizeof(*arg2));
+    arg2->node = &v0->node;
+    func_8004E308(&v0->node, func_8AC02564, arg2);
+    UiColor_Set(v0->primColor, arg3);
+    v0->renderMode = 1;
 }
 
-void func_8AC02830(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
-    s32 v0;
+// Also tints the image node: render mode 2, prim color arg3 and env color arg4 (0xRRGGBBAA).
+void func_8AC02830(UiNode *arg0, s32 arg1, F43Widget *arg2, u32 arg3, u32 arg4) { // PORT: typed (were s32 / void *)
+    UiImageNode *v0;
 
-    v0 = func_8AC06D8C(arg0, arg1);
-    _bzero(arg2, 0x30);
-    (*(s32 *)((u8 *)(arg2) + (0))) = v0;
-    func_8004E308(v0, (s32 *) &func_8AC02564, (s32 *) arg2);
-    (*(s32 *)((u8 *)(v0) + (0x2C))) = arg3;
-    (*(s32 *)((u8 *)(v0) + (0x30))) = arg4;
-    (*(u8 *)((u8 *)(v0) + (0x28))) = 2;
+    v0 = (UiImageNode *)func_8AC06D8C(arg0, arg1);
+    bzero(arg2, sizeof(*arg2));
+    arg2->node = &v0->node;
+    func_8004E308(&v0->node, func_8AC02564, arg2);
+    UiColor_Set(v0->primColor, arg3);
+    UiColor_Set(v0->envColor, arg4);
+    v0->renderMode = 2;
 }
 
 extern s32 func_80049668(s32);
 extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);// PORT: as defined in game/src/47580.c
-s32 func_8AC02898(s32 arg0, struct Fragment43RenderState *arg1) {
-    s16 sp3E; s16 sp3C; s16 sp3A; s16 sp38; s32 sp34; u8 padding[8]; struct Fragment43PackedWord sp28; struct Fragment43PackedWord sp24;
-    sp34 = arg1->callback;
+// Draws the string in a text node's user data with the node's font and colors.
+s32 func_8AC02898(s32 arg0, UiNode *arg1) { // PORT: typed text node (was an N64-offset struct)
+    UiTextNode *text = (UiTextNode *)arg1;
+    s16 pos[2];
+    s16 x, y;
+
     switch (arg0) {
     case 0:
-        arg1->flags &= 0xFFFD;
+        arg1->status &= ~UI_NODE_STATUS_VISIBLE;
         break;
     case 1:
-        func_800504BC(&sp38);
-        sp3E = sp38 + arg1->x;
-        sp3C = sp3A + arg1->y;
-        sp28 = *(struct Fragment43PackedWord *)((u8 *)arg1 + 0x28);
-        sp24 = *(struct Fragment43PackedWord *)((u8 *)arg1 + 0x2C);
+        func_800504BC(pos);
+        x = pos[0] + arg1->x;
+        y = pos[1] + arg1->y;
         func_800498C4();
-        func_800496A4(arg1->mode, 0);
-        func_8004972C(((u8 *)&sp28)[0], ((u8 *)&sp28)[1], ((u8 *)&sp28)[2], ((u8 *)&sp28)[3]);
-        func_800497E4(((u8 *)&sp24)[0], ((u8 *)&sp24)[1], ((u8 *)&sp24)[2], ((u8 *)&sp24)[3]);
+        func_800496A4(text->font, 0);
+        func_8004972C(text->color[0], text->color[1], text->color[2], text->color[3]);
+        func_800497E4(text->color2[0], text->color2[1], text->color2[2], text->color2[3]);
         func_80049668(0);
-        func_8004989C(arg1->shade);
-        func_800495F8(sp3E, sp3C, arg1->alpha, sp34);
+        func_8004989C(text->spacing);
+        func_800495F8(x, y, text->align, (const char *)arg1->userData);
         func_800499EC();
         break;
     }
@@ -990,18 +923,17 @@ s32 func_8AC02898(s32 arg0, struct Fragment43RenderState *arg1) {
 }
 
 // PORT: func_8004C990 is declared in port_types.h
-s32 func_8AC02998(s32 arg0, void *arg1) {
-    void *temp_v1;
+s32 func_8AC02998(s32 arg0, UiNode *arg1) { // PORT: typed node and block (were N64 offsets)
+    DualTexture43State *temp_v1 = arg1->userData;
 
-    temp_v1 = (*(void **)((u8 *)(arg1) + (0x20)));
     switch (arg0) {
         case 0:
-            (*(s32 *)((u8 *)(temp_v1) + (0x10))) = func_8004C990((*(u16 *)((u8 *)(arg1) + (0x24))), (*(u16 *)((u8 *)(arg1) + (0x26))));
+            temp_v1->image = func_8004C990(((UiImageNode *)arg1)->archive, ((UiImageNode *)arg1)->entry);
             break;
         case 1:
-            func_800504BC((s16 *)(&D_8AC099BC));
-            (*(s16 *)((u8 *)(temp_v1) + (8))) = (*(s16 *)((u8 *)(arg1) + (8))) + (*(s16 *)((u8 *)(&D_8AC099BC) + (0)));
-            (*(s16 *)((u8 *)(temp_v1) + (0xA))) = (*(s16 *)((u8 *)(arg1) + (0xA))) + (*(s16 *)((u8 *)(&D_8AC099BC) + (2)));
+            func_800504BC(D_8AC099BC);
+            temp_v1->left = arg1->x + D_8AC099BC[0];
+            temp_v1->top = arg1->y + D_8AC099BC[1];
             break;
     }
     return 0;
@@ -1011,17 +943,17 @@ extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 // PORT: func_80046204 is declared in 44E70.h
 // PORT: func_8004C990 is declared in port_types.h
-s32 Fragment43_SecondaryTextureCallback(s32 arg0, void *arg1) {
-    DualTexture43Node *node = arg1;
+s32 Fragment43_SecondaryTextureCallback(s32 arg0, UiNode *arg1) { // PORT: typed image node (was an N64-offset struct)
+    UiImageNode *node = (UiImageNode *)arg1;
     DualTexture43State *state;
     s16 left;
     s16 top;
     s16 right;
     s16 bottom;
-    state = node->state;
+    state = arg1->userData;
     switch (arg0) {
     case 0:
-        state->second = (u8 *)func_8004C990(node->id, node->index);
+        state->second = (u8 *)func_8004C990(node->archive, node->entry);
         state->format = func_8004CA38(state->second);
         state->size = func_8004CA4C(state->second);
         state->width = func_8004CA10((u16 *)state->image);
@@ -1029,10 +961,10 @@ s32 Fragment43_SecondaryTextureCallback(s32 arg0, void *arg1) {
         state->height = func_8004CA24((u16 *)state->second);
         break;
     case 1:
-        if (node->flags & 2) {
-            func_800504BC((s16 *)&D_8AC099BC);
-            state->x = *(s16 *)&D_8AC099BC + node->x;
-            state->y = ((s16 *)&D_8AC099BC)[1] + node->y;
+        if (arg1->status & UI_NODE_STATUS_VISIBLE) {
+            func_800504BC(D_8AC099BC);
+            state->x = D_8AC099BC[0] + arg1->x;
+            state->y = D_8AC099BC[1] + arg1->y;
             if (state->y > 0) {
                 left = state->left + state->width;
                 top = state->top;
@@ -1052,38 +984,26 @@ s32 Fragment43_SecondaryTextureCallback(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern UiNode *func_8AC06D8C(void *page, s32 id); // PORT: returns the node (was s32)
-extern s32 Fragment43_SecondaryTextureCallback(s32, void *);
-extern s32 Fragment43_DualTextureCallback(s32, void *);
-extern s32 Fragment43_ClippedTextureCallback(s32, void *);
-extern s32 func_8AC02998(s32, void *);
-extern s32 func_8AC02D04(s32, void *);
-extern s32 func_8AC03050(s32, void *);
 // PORT: func_8004C990 is declared in port_types.h
-void func_8AC02C80(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    s32 v0;
-
-    _bzero(arg3, 0x2C);
-    v0 = func_8AC06D8C(arg0, arg1);
-    (*(s32 *)((u8 *)(arg3) + (0))) = v0;
-    v0 = func_8AC06D8C(arg0, arg2);
-    (*(s32 *)((u8 *)(arg3) + (4))) = v0;
-    func_8004E308((*(s32 *)((u8 *)(arg3) + (0))), (s32 *) func_8AC02998, (s32 *) arg3);
-    func_8004E308((*(s32 *)((u8 *)(arg3) + (4))), (s32 *) &Fragment43_SecondaryTextureCallback, (s32 *) arg3);
+void func_8AC02C80(UiNode *arg0, s32 arg1, s32 arg2, DualTexture43State *arg3) { // PORT: typed (were s32 / void *)
+    bzero(arg3, sizeof(*arg3));
+    arg3->first = func_8AC06D8C(arg0, arg1);
+    arg3->second_node = func_8AC06D8C(arg0, arg2);
+    func_8004E308(arg3->first, func_8AC02998, arg3);
+    func_8004E308(arg3->second_node, Fragment43_SecondaryTextureCallback, arg3);
 }
 
-s32 func_8AC02D04(s32 arg0, void *arg1) {
-    void *temp_v1;
+s32 func_8AC02D04(s32 arg0, UiNode *arg1) { // PORT: typed node and block (were N64 offsets)
+    DualTexture43State *temp_v1 = arg1->userData;
 
-    temp_v1 = (*(void **)((u8 *)(arg1) + (0x20)));
     switch (arg0) {
         case 0:
-            (*(s32 *)((u8 *)(temp_v1) + (0x10))) = func_8004C990((*(u16 *)((u8 *)(arg1) + (0x24))), (*(u16 *)((u8 *)(arg1) + (0x26))));
+            temp_v1->image = func_8004C990(((UiImageNode *)arg1)->archive, ((UiImageNode *)arg1)->entry);
             break;
         case 1:
-            func_800504BC((s16 *)(&D_8AC099BC));
-            (*(s16 *)((u8 *)(temp_v1) + (8))) = (*(s16 *)((u8 *)(arg1) + (8))) + (*(s16 *)((u8 *)(&D_8AC099BC) + (0)));
-            (*(s16 *)((u8 *)(temp_v1) + (0xA))) = (*(s16 *)((u8 *)(arg1) + (0xA))) + (*(s16 *)((u8 *)(&D_8AC099BC) + (2)));
+            func_800504BC(D_8AC099BC);
+            temp_v1->left = arg1->x + D_8AC099BC[0];
+            temp_v1->top = arg1->y + D_8AC099BC[1];
             break;
     }
     return 0;
@@ -1093,17 +1013,17 @@ extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 // PORT: func_80046204 is declared in 44E70.h
 // PORT: func_8004C990 is declared in port_types.h
-s32 Fragment43_DualTextureCallback(s32 arg0, void *arg1) {
-    DualTexture43Node *node = arg1;
+s32 Fragment43_DualTextureCallback(s32 arg0, UiNode *arg1) { // PORT: typed image node (was an N64-offset struct)
+    UiImageNode *node = (UiImageNode *)arg1;
     DualTexture43State *state;
     s16 left;
     s16 top;
     s16 right;
     s16 bottom;
-    state = node->state;
+    state = arg1->userData;
     switch (arg0) {
     case 0:
-        state->second = (u8 *)func_8004C990(node->id, node->index);
+        state->second = (u8 *)func_8004C990(node->archive, node->entry);
         state->format = func_8004CA38(state->image);
         state->size = func_8004CA4C(state->image);
         state->width = func_8004CA10((u16 *)state->image);
@@ -1111,10 +1031,10 @@ s32 Fragment43_DualTextureCallback(s32 arg0, void *arg1) {
         state->height = func_8004CA24((u16 *)state->image);
         break;
     case 1:
-        if (node->flags & 2) {
-            func_800504BC((s16 *)&D_8AC099BC);
-            state->x = *(s16 *)&D_8AC099BC + node->x;
-            state->y = ((s16 *)&D_8AC099BC)[1] + node->y;
+        if (arg1->status & UI_NODE_STATUS_VISIBLE) {
+            func_800504BC(D_8AC099BC);
+            state->x = D_8AC099BC[0] + arg1->x;
+            state->y = D_8AC099BC[1] + arg1->y;
             if (state->y > 0) {
                 left = state->left;
                 top = state->top;
@@ -1133,30 +1053,25 @@ s32 Fragment43_DualTextureCallback(s32 arg0, void *arg1) {
     return 0;
 }
 
-void func_8AC02FCC(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    s32 v0;
-
-    _bzero(arg3, 0x2C);
-    v0 = func_8AC06D8C(arg0, arg1);
-    (*(s32 *)((u8 *)(arg3) + (0))) = v0;
-    v0 = func_8AC06D8C(arg0, arg2);
-    (*(s32 *)((u8 *)(arg3) + (4))) = v0;
-    func_8004E308((*(s32 *)((u8 *)(arg3) + (0))), (s32 *) func_8AC02D04, (s32 *) arg3);
-    func_8004E308((*(s32 *)((u8 *)(arg3) + (4))), (s32 *) &Fragment43_DualTextureCallback, (s32 *) arg3);
+void func_8AC02FCC(UiNode *arg0, s32 arg1, s32 arg2, DualTexture43State *arg3) { // PORT: typed (were s32 / void *)
+    bzero(arg3, sizeof(*arg3));
+    arg3->first = func_8AC06D8C(arg0, arg1);
+    arg3->second_node = func_8AC06D8C(arg0, arg2);
+    func_8004E308(arg3->first, func_8AC02D04, arg3);
+    func_8004E308(arg3->second_node, Fragment43_DualTextureCallback, arg3);
 }
 
-s32 func_8AC03050(s32 arg0, void *arg1) {
-    void *temp_v1;
+s32 func_8AC03050(s32 arg0, UiNode *arg1) { // PORT: typed node and block (were N64 offsets)
+    DualTexture43State *temp_v1 = arg1->userData;
 
-    temp_v1 = (*(void **)((u8 *)(arg1) + (0x20)));
     switch (arg0) {
         case 0:
-            (*(s32 *)((u8 *)(temp_v1) + (0x10))) = func_8004C990((*(u16 *)((u8 *)(arg1) + (0x24))), (*(u16 *)((u8 *)(arg1) + (0x26))));
+            temp_v1->image = func_8004C990(((UiImageNode *)arg1)->archive, ((UiImageNode *)arg1)->entry);
             break;
         case 1:
-            func_800504BC((s16 *)(&D_8AC099BC));
-            (*(s16 *)((u8 *)(temp_v1) + (8))) = (*(s16 *)((u8 *)(arg1) + (8))) + (*(s16 *)((u8 *)(&D_8AC099BC) + (0)));
-            (*(s16 *)((u8 *)(temp_v1) + (0xA))) = (*(s16 *)((u8 *)(arg1) + (0xA))) + (*(s16 *)((u8 *)(&D_8AC099BC) + (2)));
+            func_800504BC(D_8AC099BC);
+            temp_v1->left = arg1->x + D_8AC099BC[0];
+            temp_v1->top = arg1->y + D_8AC099BC[1];
             break;
     }
     return 0;
@@ -1166,18 +1081,18 @@ extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 // PORT: func_80046204 is declared in 44E70.h
 // PORT: func_8004C990 is declared in port_types.h
-s32 Fragment43_ClippedTextureCallback(s32 arg0, void *arg1) {
-    DualTexture43Node *node = arg1;
+s32 Fragment43_ClippedTextureCallback(s32 arg0, UiNode *arg1) { // PORT: typed image node (was an N64-offset struct)
+    UiImageNode *node = (UiImageNode *)arg1;
     DualTexture43State *state;
     s16 left;
     s16 top;
     s16 right;
     s16 bottom;
-    state = node->state;
-    D_8AC07D20 = *(u32 *)node->unk_04;
+    state = arg1->userData;
+    D_8AC07D20 = arg1->id;
     switch (arg0) {
     case 0:
-        state->second = (u8 *)func_8004C990(node->id, node->index);
+        state->second = (u8 *)func_8004C990(node->archive, node->entry);
         state->format = func_8004CA38(state->second);
         state->size = func_8004CA4C(state->second);
         state->width = func_8004CA10((u16 *)state->image);
@@ -1185,10 +1100,10 @@ s32 Fragment43_ClippedTextureCallback(s32 arg0, void *arg1) {
         state->height = func_8004CA24((u16 *)state->image);
         break;
     case 1:
-        if (node->flags & 2) {
-            func_800504BC((s16 *)&D_8AC099BC);
-            state->x = *(s16 *)&D_8AC099BC + node->x;
-            state->y = ((s16 *)&D_8AC099BC)[1] + node->y;
+        if (arg1->status & UI_NODE_STATUS_VISIBLE) {
+            func_800504BC(D_8AC099BC);
+            state->x = D_8AC099BC[0] + arg1->x;
+            state->y = D_8AC099BC[1] + arg1->y;
             if ((state->top < 480) && (state->y + state->height > 0)) {
                 left = state->left + state->width;
                 top = state->top - 1;
@@ -1207,16 +1122,12 @@ s32 Fragment43_ClippedTextureCallback(s32 arg0, void *arg1) {
     return 0;
 }
 
-void func_8AC03334(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    s32 v0;
-
-    _bzero(arg3, 0x2C);
-    v0 = func_8AC06D8C(arg0, arg1);
-    (*(s32 *)((u8 *)(arg3) + (0))) = v0;
-    v0 = func_8AC06D8C(arg0, arg2);
-    (*(s32 *)((u8 *)(arg3) + (4))) = v0;
-    func_8004E308((*(s32 *)((u8 *)(arg3) + (0))), (s32 *) func_8AC03050, (s32 *) arg3);
-    func_8004E308((*(s32 *)((u8 *)(arg3) + (4))), (s32 *) &Fragment43_ClippedTextureCallback, (s32 *) arg3);
+void func_8AC03334(UiNode *arg0, s32 arg1, s32 arg2, DualTexture43State *arg3) { // PORT: typed (were s32 / void *)
+    bzero(arg3, sizeof(*arg3));
+    arg3->first = func_8AC06D8C(arg0, arg1);
+    arg3->second_node = func_8AC06D8C(arg0, arg2);
+    func_8004E308(arg3->first, func_8AC03050, arg3);
+    func_8004E308(arg3->second_node, Fragment43_ClippedTextureCallback, arg3);
 }
 
 extern s32 func_8004CA10(u16 *);
@@ -1224,19 +1135,18 @@ extern s32 func_8004CA24(u16 *);
 extern void func_80045DB4(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 
-s32 func_8AC033B8(s32 arg0, void *arg1) {
+s32 func_8AC033B8(s32 arg0, UiNode *arg1) { // PORT: typed node (was an N64-offset struct)
     s16 pos[2];
     s16 x, y, w, h;
     Sprite43Tile *tile;
     u8 *data;
     s16 width, height, size;
     s16 format;
-    Sprite43Quad *quad;
     u8 *image;
     u8 primR, primG, primB, primA, level;
     u8 envR, envG, envB, envA;
 
-    tile = ((Sprite43Quad *)arg1)->tile;
+    tile = arg1->userData;
     image = tile->image;
     primR = tile->primR;
     primG = tile->primG;
@@ -1252,11 +1162,10 @@ s32 func_8AC033B8(s32 arg0, void *arg1) {
         break;
     case 1:
         func_800504BC(pos);
-        quad = arg1;
-        x = quad->x + pos[0];
-        y = quad->y + pos[1];
-        w = quad->width;
-        h = quad->height;
+        x = arg1->x + pos[0];
+        y = arg1->y + pos[1];
+        w = arg1->width;
+        h = arg1->height;
         data = func_8004CA60(image);
         width = func_8004CA10((u16 *)image);
         height = func_8004CA24((u16 *)image);
@@ -1311,22 +1220,22 @@ s32 func_8AC033B8(s32 arg0, void *arg1) {
     return 0;
 }
 
-s32 Fragment43_FillRectangleCallback(s32 arg0, void *arg1) {
+s32 Fragment43_FillRectangleCallback(s32 arg0, UiNode *arg1) { // PORT: typed node (was N64 offsets)
     s16 pos[2];
     s16 x;
     s16 y;
     s16 w;
     s16 h;
-    u16 color = *(s32 *)((u8 *)arg1 + 0x20);
+    u16 color = (u16)(uintptr_t)arg1->userData; // the fill color is the user data word
     switch (arg0) {
     case 0:
         break;
     case 1:
         func_800504BC(pos);
-        x = *(s16 *)((u8 *)arg1 + 8) + pos[0];
-        y = *(s16 *)((u8 *)arg1 + 10) + pos[1];
-        w = *(s16 *)((u8 *)arg1 + 12);
-        h = *(s16 *)((u8 *)arg1 + 14);
+        x = arg1->x + pos[0];
+        y = arg1->y + pos[1];
+        w = arg1->width;
+        h = arg1->height;
         gDPPipeSync(D_800D0510++);
         gDPSetCycleType(D_800D0510++, G_CYC_FILL);
         gDPSetRenderMode(D_800D0510++, G_RM_NOOP, G_RM_NOOP2);
@@ -1338,7 +1247,7 @@ s32 Fragment43_FillRectangleCallback(s32 arg0, void *arg1) {
     return 0;
 }
 
-s32 func_8AC03AFC(s32 arg0, void *arg1) {
+s32 func_8AC03AFC(s32 arg0, UiNode *arg1) { // PORT: typed text node (was N64 offsets)
     s16 pos[2];
     s32 pad; // FAKE
     s32 unused; // FAKE
@@ -1350,11 +1259,14 @@ s32 func_8AC03AFC(s32 arg0, void *arg1) {
             s16 y;
             s16 w;
             s16 h;
-            x = *(s16 *)((u8 *)arg1 + 8) + pos[0];
-            y = *(s16 *)((u8 *)arg1 + 0xA) + pos[1];
-            w = *(s16 *)((u8 *)arg1 + 0xC);
-            h = *(s16 *)((u8 *)arg1 + 0xE);
-            color = *(Color_RGBA8 *)((u8 *)arg1 + 0x28);
+            x = arg1->x + pos[0];
+            y = arg1->y + pos[1];
+            w = arg1->width;
+            h = arg1->height;
+            color.r = ((UiTextNode *)arg1)->color[0];
+            color.g = ((UiTextNode *)arg1)->color[1];
+            color.b = ((UiTextNode *)arg1)->color[2];
+            color.a = ((UiTextNode *)arg1)->color[3];
             gSPDisplayList(D_800D0510++, D_8AC07D90);
             gDPSetPrimColor(D_800D0510++, 0, 0, color.r, color.g, color.b, color.a);
             unused = x | y; // FAKE
@@ -1364,21 +1276,16 @@ s32 func_8AC03AFC(s32 arg0, void *arg1) {
     return 0;
 }
 
-s32 func_8AC03C28(s32 arg0, void *arg1) {
-    struct Word {
-        s32 value;
-    };
-    void *temp_v0;
+// The image node takes its prim/env colors from the text node in its user data (color, color2).
+s32 func_8AC03C28(s32 arg0, UiNode *arg1) { // PORT: typed nodes (were N64 offsets)
+    UiImageNode *image = (UiImageNode *)arg1;
+    UiTextNode *source = arg1->userData;
 
-    temp_v0 = *(void **)((u8 *)arg1 + 0x20);
     switch (arg0) {
     case 0:
-        *(struct Word *)((u8 *)arg1 + 0x2C) = *(struct Word *)((u8 *)temp_v0 + 0x28);
-        *(struct Word *)((u8 *)arg1 + 0x30) = *(struct Word *)((u8 *)temp_v0 + 0x2C);
-        break;
     case 1:
-        *(struct Word *)((u8 *)arg1 + 0x2C) = *(struct Word *)((u8 *)temp_v0 + 0x28);
-        *(struct Word *)((u8 *)arg1 + 0x30) = *(struct Word *)((u8 *)temp_v0 + 0x2C);
+        memcpy(image->primColor, source->color, 4);
+        memcpy(image->envColor, source->color2, 4);
         break;
     }
     return 0;
@@ -1410,7 +1317,7 @@ s32 func_8AC03C74(s16 arg0)
 }
 
 // PORT: func_8004C990 is declared in port_types.h
-s32 func_8AC03D24(s32 arg0, void *arg1)
+s32 func_8AC03D24(s32 arg0, UiNode *arg1) // PORT: typed image node (was an N64-offset struct)
 {
     s16 pos[2];
     s16 x;
@@ -1423,21 +1330,21 @@ s32 func_8AC03D24(s32 arg0, void *arg1)
     u16 th;
     Color_RGBA8 prim;
     Color_RGBA8 env;
-    F43D24State *s = arg1;
+    UiImageNode *s = (UiImageNode *)arg1;
 
-    prim = s->prim;
-    env = s->env;
+    prim.r = s->primColor[0]; prim.g = s->primColor[1]; prim.b = s->primColor[2]; prim.a = s->primColor[3];
+    env.r = s->envColor[0]; env.g = s->envColor[1]; env.b = s->envColor[2]; env.a = s->envColor[3];
     switch (arg0) {
     case 0:
-        s->flags &= ~2;
+        arg1->status &= ~UI_NODE_STATUS_VISIBLE;
         break;
     case 1:
         func_800504BC(pos);
-        x = pos[0] + s->x;
-        y = pos[1] + s->y;
-        w = s->w;
-        h = s->h;
-        texture = (u8 *)func_8004C990(s->id, s->index);
+        x = pos[0] + arg1->x;
+        y = pos[1] + arg1->y;
+        w = arg1->width;
+        h = arg1->height;
+        texture = (u8 *)func_8004C990(s->archive, s->entry);
         tw = func_8AC03C74((s16)func_8004CA10((u16 *)texture));
         th = func_8AC03C74((s16)func_8004CA24((u16 *)texture));
         gSPDisplayList(D_800D0510++, D_8AC07CD8);
@@ -1486,8 +1393,7 @@ void func_8AC04418(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_8AC04154(arg0, arg1, arg2, arg3, *(Color_RGBA8 *)(void *)D_8AC07DD8);
 }
 
-extern void func_8AC03F64(s32, s32, s32, Color_RGBA8);
-s32 func_8AC0444C(s32 arg0, void *arg1) {
+s32 func_8AC0444C(s32 arg0, UiNode *arg1) { // PORT: typed text node (was N64 offsets)
     struct { s32 pad[2]; s16 angles[2]; } scratch;
     if ((arg0 != 0) && (arg0 == 1)) {
         func_800504BC(scratch.angles);
@@ -1496,17 +1402,17 @@ s32 func_8AC0444C(s32 arg0, void *arg1) {
             Color_RGBA8 color;
             s16 y;
             s16 z;
-            x = *(s16 *)((u8 *)arg1 + 8) + scratch.angles[0];
-            y = *(s16 *)((u8 *)arg1 + 0xA) + scratch.angles[1];
-            z = *(s16 *)((u8 *)arg1 + 0xC);
-            color = *(Color_RGBA8 *)((u8 *)arg1 + 0x28);
+            x = arg1->x + scratch.angles[0];
+            y = arg1->y + scratch.angles[1];
+            z = arg1->width;
+            memcpy(&color, ((UiTextNode *)arg1)->color, 4);
             func_8AC03F64(x, y, z, color);
         }
     }
     return 0;
 }
 
-s32 func_8AC044DC(s32 arg0, void *arg1) {
+s32 func_8AC044DC(s32 arg0, UiNode *arg1) { // PORT: typed text node (was N64 offsets)
     struct { s32 pad[2]; s16 angles[2]; } scratch;
     if ((arg0 != 0) && (arg0 == 1)) {
         func_800504BC(scratch.angles);
@@ -1515,18 +1421,17 @@ s32 func_8AC044DC(s32 arg0, void *arg1) {
             Color_RGBA8 color;
             s16 y;
             s16 z;
-            x = *(s16 *)((u8 *)arg1 + 8) + scratch.angles[0];
-            y = *(s16 *)((u8 *)arg1 + 0xA) + scratch.angles[1];
-            z = *(s16 *)((u8 *)arg1 + 0xE);
-            color = *(Color_RGBA8 *)((u8 *)arg1 + 0x28);
+            x = arg1->x + scratch.angles[0];
+            y = arg1->y + scratch.angles[1];
+            z = arg1->height;
+            memcpy(&color, ((UiTextNode *)arg1)->color, 4);
             func_8AC0405C(x, y, z, color);
         }
     }
     return 0;
 }
 
-extern void func_8AC04154(s32, s32, s32, s32, Color_RGBA8);
-s32 func_8AC0456C(s32 arg0, void *arg1) {
+s32 func_8AC0456C(s32 arg0, UiNode *arg1) { // PORT: typed text node (was N64 offsets)
     struct { s32 pad[2]; s16 angles[2]; } scratch;
     if ((arg0 != 0) && (arg0 == 1)) {
         func_800504BC(scratch.angles);
@@ -1536,11 +1441,11 @@ s32 func_8AC0456C(s32 arg0, void *arg1) {
             Color_RGBA8 color;
             s16 z;
             s16 w;
-            x = *(s16 *)((u8 *)arg1 + 8) + scratch.angles[0];
-            y = *(s16 *)((u8 *)arg1 + 0xA) + scratch.angles[1];
-            z = *(s16 *)((u8 *)arg1 + 0xC);
-            w = *(s16 *)((u8 *)arg1 + 0xE);
-            color = *(Color_RGBA8 *)((u8 *)arg1 + 0x28);
+            x = arg1->x + scratch.angles[0];
+            y = arg1->y + scratch.angles[1];
+            z = arg1->width;
+            w = arg1->height;
+            memcpy(&color, ((UiTextNode *)arg1)->color, 4);
             func_8AC04154(x, y, x + z, y + w, color);
         }
     }
@@ -1548,39 +1453,39 @@ s32 func_8AC0456C(s32 arg0, void *arg1) {
 }
 
 // PORT: func_8004C54C is declared in port_types.h
-s32 func_8AC04604(s32 arg0, void *arg1) { s32 red; s16 index; s16 *entry; char *buffer; f32 value; f32 inverse; index=*(s16 *)((u8 *)arg1+0x22); switch(arg0) { case 0: D_8AC08508[index]=0; break; case 1: entry=&D_8AC08508[index]; value=D_80087E50[(u16)*entry>>4]*0.5f+0.5f; inverse=1.0f-value; buffer=D_8AC08208+(index<<7); red=(s32)(240.0f*value+255.0f*inverse); sprintf(buffer,D_8AC07FBC,red,(s32)(155.0f*value+150.0f*inverse),(s32)(100.0f*value+255.0f*inverse),red,(s32)(155.0f*value+150.0f*inverse),(s32)(100.0f*value+255.0f*inverse)); func_8004C54C(0x47,(s32)buffer); *entry+=0x790; } return 0; }
+s32 func_8AC04604(s32 arg0, UiNode *arg1) { // PORT: typed node; the index is the user data word (was N64 offset 0x22)
+    s32 red; s16 index; s16 *entry; char *buffer; f32 value; f32 inverse; index=(s16)(intptr_t)arg1->userData; switch(arg0) { case 0: D_8AC08508[index]=0; break; case 1: entry=&D_8AC08508[index]; value=D_80087E50[(u16)*entry>>4]*0.5f+0.5f; inverse=1.0f-value; buffer=D_8AC08208+(index<<7); red=(s32)(240.0f*value+255.0f*inverse); sprintf(buffer,D_8AC07FBC,red,(s32)(155.0f*value+150.0f*inverse),(s32)(100.0f*value+255.0f*inverse),red,(s32)(155.0f*value+150.0f*inverse),(s32)(100.0f*value+255.0f*inverse)); func_8004C54C(0x47,buffer); *entry+=0x790; } return 0; }
 
-UiNode *func_8AC06D8C(void *page, s32 id); // PORT: returns the node (was s32)
-extern s32 Fragment43_GrowthRectCallback(s32, void *);
 
-void func_8AC04744(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 sp1C;
+void func_8AC04744(Growth43State *arg0, UiNode *arg1, s32 arg2, s32 arg3) { // PORT: typed (were s32)
+    UiNode *panel;
 
-    sp1C = func_8AC06D8C(arg1, arg2);
-    *arg0 = func_8AC06D8C(arg1, arg3);
-    func_8004E308(sp1C, &Fragment43_GrowthRectCallback, arg0);
+    panel = func_8AC06D8C(arg1, arg2);
+    arg0->output = func_8AC06D8C(arg1, arg3);
+    func_8004E308(panel, Fragment43_GrowthRectCallback, arg0);
 }
 
-s32 Fragment43_GrowthRectCallback(s32 arg0, void *arg1) {
+s32 Fragment43_GrowthRectCallback(s32 arg0, UiNode *arg1) { // PORT: typed panel node (was an N64-offset struct)
     s32 current_size;
     Growth43State *state;
-    Growth43Node *node = arg1;
+    UiPanelNode *panel = (UiPanelNode *)arg1;
+    UiNode *node = arg1;
     s16 center_x;
     s16 center_y;
     s16 changed;
 
     s16 difference_x;
     s16 difference_y;
-    state = node->state;
+    state = arg1->userData;
     switch (arg0) {
     case 0:
         state->x = node->x;
         state->y = node->y;
-        state->width = node->inner_width;
-        state->height = node->inner_height;
+        state->width = panel->fillWidth;
+        state->height = panel->fillHeight;
         state->finished = 0;
         if (state->output != NULL) {
-            state->output->flags &= ~2;
+            state->output->status &= ~2;
         }
         center_x = node->x + state->width / 2;
         center_y = node->y + state->height / 2;
@@ -1588,8 +1493,8 @@ s32 Fragment43_GrowthRectCallback(s32 arg0, void *arg1) {
         node->y = center_y - 7;
         node->width = 90;
         node->height = 14;
-        node->inner_width = node->width - 8;
-        node->inner_height = node->height - 8;
+        panel->fillWidth = node->width - 8;
+        panel->fillHeight = node->height - 8;
         break;
     case 1:
         if (state->finished == 0) {
@@ -1622,12 +1527,12 @@ s32 Fragment43_GrowthRectCallback(s32 arg0, void *arg1) {
             if (changed == 0) {
                 state->finished = 1;
                 if (state->output != NULL) {
-                    state->output->flags |= 2;
+                    state->output->status |= 2;
                 }
             }
         }
-        node->inner_width = node->width - 8;
-        node->inner_height = node->height - 8;
+        panel->fillWidth = node->width - 8;
+        panel->fillHeight = node->height - 8;
         break;
     }
     return 0;
@@ -1758,7 +1663,6 @@ s32 func_8AC049A8(s32 arg0, UiNode *arg1) { // PORT: arg1 is the node; typed acc
 }
 
 
-extern s32 func_8AC049A8(s32 event, UiNode *node);
 
 // Binds a sliced-image sprite to the image node `id` of `page`: state starts as a copy of the node
 // (archive/entry are read back by func_8AC049A8), and the node's callback draws it from state.
@@ -1785,35 +1689,35 @@ void func_8AC05F00(F43_49A8State *state) { // PORT: typed (DL pointer was read a
     }
 }
 
-void func_8AC05F38(Fragment43Motion602C *arg0) {
+void func_8AC05F38(F43_49A8State *arg0) {
     f32 step;
 
-    if (1.0f < arg0->unk40) {
-        arg0->unk40 -= 0.05f;
-        if (arg0->unk40 < 1.0f) {
-            arg0->unk40 = 1.0f;
+    if (1.0f < arg0->scaleX) {
+        arg0->scaleX -= 0.05f;
+        if (arg0->scaleX < 1.0f) {
+            arg0->scaleX = 1.0f;
         }
-    } else if (arg0->unk40 < 1.0f) {
-        arg0->unk40 += 0.05f;
-        if (1.0f < arg0->unk40) {
-            arg0->unk40 = 1.0f;
+    } else if (arg0->scaleX < 1.0f) {
+        arg0->scaleX += 0.05f;
+        if (1.0f < arg0->scaleX) {
+            arg0->scaleX = 1.0f;
         }
     }
     step = 0.05f;
-    if (1.0f < arg0->unk44) {
-        arg0->unk44 -= step;
-        if (arg0->unk44 < 1.0f) {
-            arg0->unk44 = 1.0f;
+    if (1.0f < arg0->scaleY) {
+        arg0->scaleY -= step;
+        if (arg0->scaleY < 1.0f) {
+            arg0->scaleY = 1.0f;
         }
-    } else if (arg0->unk44 < 1.0f) {
-        arg0->unk44 += step;
-        if (1.0f < arg0->unk44) {
-            arg0->unk44 = 1.0f;
+    } else if (arg0->scaleY < 1.0f) {
+        arg0->scaleY += step;
+        if (1.0f < arg0->scaleY) {
+            arg0->scaleY = 1.0f;
         }
     }
 }
 
-void func_8AC0602C(Fragment43Motion602C *arg0, u16 arg1, s32 arg2) {
+void func_8AC0602C(F43_49A8State *arg0, u16 arg1, s32 arg2) {
     f32 *temp_v0;
     f32 temp_fv0;
 
@@ -1823,15 +1727,15 @@ void func_8AC0602C(Fragment43Motion602C *arg0, u16 arg1, s32 arg2) {
         temp_fv0 = 0.3f;
         if (arg0) {
         }
-        arg0->unk40 = 1.0f - (*temp_v0 * temp_fv0);
-        arg0->unk44 = (*temp_v0 * temp_fv0) + 1.0f;
+        arg0->scaleX = 1.0f - (*temp_v0 * temp_fv0);
+        arg0->scaleY = (*temp_v0 * temp_fv0) + 1.0f;
     } else {
         func_8AC05F38(arg0);
     }
-    arg0->unk4C = arg0->unk54 + ((f32)arg0->unk5A * 0.5f * (1.0f - arg0->unk44));
+    arg0->y = arg0->y2 + ((f32)arg0->height * 0.5f * (1.0f - arg0->scaleY));
 }
 
-void func_8AC060E4(Fragment43Motion602C *arg0, u16 arg1, s32 arg2) {
+void func_8AC060E4(F43_49A8State *arg0, u16 arg1, s32 arg2) {
     f32 *temp_v0;
     f32 temp_fv0;
 
@@ -1841,63 +1745,63 @@ void func_8AC060E4(Fragment43Motion602C *arg0, u16 arg1, s32 arg2) {
         temp_fv0 = 0.3f;
         if (arg0) {
         }
-        arg0->unk40 = 1.0f - (*temp_v0 * temp_fv0);
-        arg0->unk44 = (*temp_v0 * temp_fv0) + 1.0f;
+        arg0->scaleX = 1.0f - (*temp_v0 * temp_fv0);
+        arg0->scaleY = (*temp_v0 * temp_fv0) + 1.0f;
     } else {
         func_8AC05F38(arg0);
     }
-    arg0->unk4C = arg0->unk54 - ((f32)arg0->unk5A * 0.5f * (1.0f - arg0->unk44));
+    arg0->y = arg0->y2 - ((f32)arg0->height * 0.5f * (1.0f - arg0->scaleY));
 }
 
-void func_8AC0619C(Fragment43Motion602C *arg0, u16 arg1) {
+void func_8AC0619C(F43_49A8State *arg0, u16 arg1) {
     f32 *temp_v0;
     f32 temp_fv0;
 
     arg1 <<= 12;
     temp_v0 = &D_80088E50[arg1 >> 4];
     temp_fv0 = 0.3f;
-    arg0->unk40 = 1.0f - (*temp_v0 * temp_fv0);
-    arg0->unk44 = (*temp_v0 * temp_fv0) + 1.0f;
-    arg0->unk4C = arg0->unk54 + ((f32)arg0->unk5A * 0.5f * (1.0f - arg0->unk44));
+    arg0->scaleX = 1.0f - (*temp_v0 * temp_fv0);
+    arg0->scaleY = (*temp_v0 * temp_fv0) + 1.0f;
+    arg0->y = arg0->y2 + ((f32)arg0->height * 0.5f * (1.0f - arg0->scaleY));
 }
 
-void func_8AC06220(Fragment43Motion602C *arg0, u16 arg1) {
+void func_8AC06220(F43_49A8State *arg0, u16 arg1) {
     f32 *temp_v0;
     f32 temp_fv0;
 
     arg1 <<= 12;
     temp_v0 = &D_80088E50[arg1 >> 4];
     temp_fv0 = 0.3f;
-    arg0->unk40 = 1.0f - (*temp_v0 * temp_fv0);
-    arg0->unk44 = (*temp_v0 * temp_fv0) + 1.0f;
-    arg0->unk4C = arg0->unk54 - ((f32)arg0->unk5A * 0.5f * (1.0f - arg0->unk44));
+    arg0->scaleX = 1.0f - (*temp_v0 * temp_fv0);
+    arg0->scaleY = (*temp_v0 * temp_fv0) + 1.0f;
+    arg0->y = arg0->y2 - ((f32)arg0->height * 0.5f * (1.0f - arg0->scaleY));
 }
 
-void func_8AC062A4(Fragment43Motion602C *arg0, u16 arg1) {
+void func_8AC062A4(F43_49A8State *arg0, u16 arg1) {
     f32 *temp_v0;
     f32 temp_fv0;
 
     arg1 <<= 12;
     temp_v0 = &D_80088E50[arg1 >> 4];
     temp_fv0 = 0.3f;
-    arg0->unk40 = 1.0f - (*temp_v0 * temp_fv0);
-    arg0->unk44 = (*temp_v0 * temp_fv0) + 1.0f;
-    arg0->unk48 = arg0->unk50 + ((f32)arg0->unk58 * 0.5f * (1.0f - arg0->unk40));
+    arg0->scaleX = 1.0f - (*temp_v0 * temp_fv0);
+    arg0->scaleY = (*temp_v0 * temp_fv0) + 1.0f;
+    arg0->x = arg0->x2 + ((f32)arg0->width * 0.5f * (1.0f - arg0->scaleX));
 }
 
-void func_8AC06328(Fragment43Motion602C *arg0, u16 arg1) {
+void func_8AC06328(F43_49A8State *arg0, u16 arg1) {
     f32 *temp_v0;
     f32 temp_fv0;
 
     arg1 <<= 12;
     temp_v0 = &D_80088E50[arg1 >> 4];
     temp_fv0 = 0.3f;
-    arg0->unk40 = 1.0f - (*temp_v0 * temp_fv0);
-    arg0->unk44 = (*temp_v0 * temp_fv0) + 1.0f;
-    arg0->unk48 = arg0->unk50 - ((f32)arg0->unk58 * 0.5f * (1.0f - arg0->unk40));
+    arg0->scaleX = 1.0f - (*temp_v0 * temp_fv0);
+    arg0->scaleY = (*temp_v0 * temp_fv0) + 1.0f;
+    arg0->x = arg0->x2 - ((f32)arg0->width * 0.5f * (1.0f - arg0->scaleX));
 }
 
-void func_8AC063AC(Fragment43Motion602C *arg0, u16 arg1) {
+void func_8AC063AC(F43_49A8State *arg0, u16 arg1) {
     f32 *temp_v0;
     f32 temp_fv0;
 
@@ -1906,15 +1810,15 @@ void func_8AC063AC(Fragment43Motion602C *arg0, u16 arg1) {
     temp_fv0 = 0.2f;
     if (arg0) {
     }
-    arg0->unk40 = (*temp_v0 * temp_fv0) + 1.0f;
-    arg0->unk44 = (*temp_v0 * temp_fv0) + 1.0f;
+    arg0->scaleX = (*temp_v0 * temp_fv0) + 1.0f;
+    arg0->scaleY = (*temp_v0 * temp_fv0) + 1.0f;
 }
 
-void func_8AC06400(void *arg0, void *arg1) {
-    (*(f32 *)((u8 *)(arg0) + (0x40))) = 1.0f;
-    (*(f32 *)((u8 *)(arg0) + (0x44))) = 1.0f;
-    (*(f32 *)((u8 *)(arg0) + (0x48))) = (f32)(*(s16 *)((u8 *)(arg1) + (0xC))) * 0.5f + (f32)(*(s16 *)((u8 *)(arg1) + (0x8)));
-    (*(f32 *)((u8 *)(arg0) + (0x4C))) = (f32)(*(s16 *)((u8 *)(arg1) + (0xE))) * 0.5f + (f32)(*(s16 *)((u8 *)(arg1) + (0xA)));
+void func_8AC06400(F43_49A8State *arg0, UiNode *arg1) { // PORT: typed (were N64 offsets)
+    arg0->scaleX = 1.0f;
+    arg0->scaleY = 1.0f;
+    arg0->x = (f32)arg1->width * 0.5f + (f32)arg1->x;
+    arg0->y = (f32)arg1->height * 0.5f + (f32)arg1->y;
 }
 
 s32 func_8AC06464(s16 arg0, void *arg1) {
@@ -2004,7 +1908,7 @@ s32 func_8AC0665C(s16 *arg0, s16 arg1) {
 /* mkdraft:func_8AC0672C begin */
 #pragma pack(1)
 #pragma pack(0)
-s32 func_8AC06490(s16 arg0, void *arg1);
+// PORT: func_8AC06490 is declared in fragment43.h
 
 s32 func_8AC0672C(void *arg0, s16 arg1)
 {
@@ -2082,137 +1986,139 @@ void func_8AC0686C(MenuScrollState *scroll, s16 cursor_row) {
     }
 }
 
-void func_8AC0695C(void *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s32 arg8, s32 arg9, s32 arg10) {
-    (*(s16 *)((u8 *)(arg0) + (0x12))) = 7;
-    (*(s32 *)((u8 *)(arg0) + (0x14))) = arg1;
-    (*(s16 *)((u8 *)(arg0) + (0x18))) = arg2;
-    (*(s16 *)((u8 *)(arg0) + (0x1A))) = arg3;
-    (*(s16 *)((u8 *)(arg0) + (0x1C))) = arg4;
-    (*(s16 *)((u8 *)(arg0) + (0x1E))) = arg5;
-    (*(s16 *)((u8 *)(arg0) + (0x20))) = arg6;
-    (*(s16 *)((u8 *)(arg0) + (0x22))) = arg7;
-    (*(s32 *)((u8 *)(arg0) + (0x24))) = arg8;
-    (*(s32 *)((u8 *)(arg0) + (0x28))) = arg9;
-    (*(s32 *)((u8 *)(arg0) + (0x2C))) = arg10;
+void func_8AC0695C(F43Widget *arg0, F43Widget *arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, u32 arg8, u32 arg9,
+                  u8 *arg10) { // PORT: typed (were N64 offsets); arg8/arg9 are 0xRRGGBBAA, arg10 the texture
+    arg0->kind = 7;
+    arg0->u.strip.parent = arg1;
+    arg0->u.strip.dx = arg2;
+    arg0->u.strip.dy = arg3;
+    arg0->u.strip.left = arg4;
+    arg0->u.strip.top = arg5;
+    arg0->u.strip.right = arg6;
+    arg0->u.strip.bottom = arg7;
+    UiColor_Set(arg0->u.strip.prim, arg8);
+    UiColor_Set(arg0->u.strip.env, arg9);
+    arg0->u.strip.texture = arg10;
 }
 
-void func_8AC069C4(void *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s32 arg8, s32 arg9, s32 arg10) {
-    (*(s16 *)((u8 *)(arg0) + (0x12))) = 4;
-    (*(s32 *)((u8 *)(arg0) + (0x14))) = arg1;
-    (*(s16 *)((u8 *)(arg0) + (0x18))) = arg2;
-    (*(s16 *)((u8 *)(arg0) + (0x1A))) = arg3;
-    (*(s16 *)((u8 *)(arg0) + (0x1C))) = arg4;
-    (*(s16 *)((u8 *)(arg0) + (0x1E))) = arg5;
-    (*(s16 *)((u8 *)(arg0) + (0x20))) = arg6;
-    (*(s16 *)((u8 *)(arg0) + (0x22))) = arg7;
-    (*(s32 *)((u8 *)(arg0) + (0x24))) = arg8;
-    (*(s32 *)((u8 *)(arg0) + (0x28))) = arg9;
-    (*(s32 *)((u8 *)(arg0) + (0x2C))) = arg10;
+void func_8AC069C4(F43Widget *arg0, F43Widget *arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, u32 arg8, u32 arg9,
+                  u8 *arg10) { // PORT: typed (were N64 offsets); arg8/arg9 are 0xRRGGBBAA, arg10 the texture
+    arg0->kind = 4;
+    arg0->u.strip.parent = arg1;
+    arg0->u.strip.dx = arg2;
+    arg0->u.strip.dy = arg3;
+    arg0->u.strip.left = arg4;
+    arg0->u.strip.top = arg5;
+    arg0->u.strip.right = arg6;
+    arg0->u.strip.bottom = arg7;
+    UiColor_Set(arg0->u.strip.prim, arg8);
+    UiColor_Set(arg0->u.strip.env, arg9);
+    arg0->u.strip.texture = arg10;
 }
 
-void func_8AC06A2C(void *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s32 arg8, s32 arg9, s32 arg10) {
-    (*(s16 *)((u8 *)(arg0) + (0x12))) = 8;
-    (*(s32 *)((u8 *)(arg0) + (0x14))) = arg1;
-    (*(s16 *)((u8 *)(arg0) + (0x18))) = arg2;
-    (*(s16 *)((u8 *)(arg0) + (0x1A))) = arg3;
-    (*(s16 *)((u8 *)(arg0) + (0x1C))) = arg4;
-    (*(s16 *)((u8 *)(arg0) + (0x1E))) = arg5;
-    (*(s16 *)((u8 *)(arg0) + (0x20))) = arg6;
-    (*(s16 *)((u8 *)(arg0) + (0x22))) = arg7;
-    (*(s32 *)((u8 *)(arg0) + (0x24))) = arg8;
-    (*(s32 *)((u8 *)(arg0) + (0x28))) = arg9;
-    (*(s32 *)((u8 *)(arg0) + (0x2C))) = arg10;
+void func_8AC06A2C(F43Widget *arg0, F43Widget *arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, u32 arg8, u32 arg9,
+                  u8 *arg10) { // PORT: typed (were N64 offsets); arg8/arg9 are 0xRRGGBBAA, arg10 the texture
+    arg0->kind = 8;
+    arg0->u.strip.parent = arg1;
+    arg0->u.strip.dx = arg2;
+    arg0->u.strip.dy = arg3;
+    arg0->u.strip.left = arg4;
+    arg0->u.strip.top = arg5;
+    arg0->u.strip.right = arg6;
+    arg0->u.strip.bottom = arg7;
+    UiColor_Set(arg0->u.strip.prim, arg8);
+    UiColor_Set(arg0->u.strip.env, arg9);
+    arg0->u.strip.texture = arg10;
 }
 
 // PORT: func_8004C990 is declared in port_types.h
-void func_8AC06A94(F43A94State *a, F43A94Owner *b, F43A94Node *c, void *arg3)
-{
-    s32 unused;
+// Grows the widget's clip texture (kind 5) from the image of owner's node to that width plus the text of c:
+// the owner's node is recentred as it grows.
+void func_8AC06A94(F43Widget *a, F43Widget *b, UiTextNode *c, u16 *arg3) { // PORT: typed (were N64-offset structs)
     u16 *h;
     const char *r;
-    F43A94Sub *p;
+    typeof(a->u.clip) *p;
     s16 d;
 
-    p = &a->sub;
+    p = &a->u.clip;
     a->kind = 5;
-    if (a->state == 0) {
-        h = (u16 *)func_8004C990(b->node->id, b->node->index);
-        r = func_8004C874(c->id30, c->id32);
-        p->owner = b;
-        p->target = *h + func_80049148(c->id, 0, r);
-        p->current = *h;
-        p->zeroA = 0;
-        p->step = (p->target - p->current) / 6;
-        p->base = *h;
-        p->zeroE = 0;
-        p->zero10 = 0;
-        p->limit = ((u16 *)arg3)[1];
-        p->data = arg3;
-        a->state = 1;
-        c->flags &= 0xFFFD;
+    if (a->ready == 0) {
+        h = func_8004C990(((UiImageNode *)b->node)->archive, ((UiImageNode *)b->node)->entry);
+        r = func_8004C874(c->archive, c->entry);
+        p->parent = b;
+        p->target = *h + func_80049148(c->font, 0, r);
+        p->dx = *h;
+        p->dy = 0;
+        p->step = (p->target - p->dx) / 6;
+        p->left = *h;
+        p->top = 0;
+        p->right = 0;
+        p->bottom = arg3[1];
+        p->texture = (u8 *)arg3;
+        a->ready = 1;
+        c->node.status &= ~UI_NODE_STATUS_VISIBLE;
     } else {
-        c->flags |= 2;
-        if (p->current < p->target) {
-            p->current += p->step;
-            if (p->current > p->target) {
-                p->current = p->target;
+        c->node.status |= UI_NODE_STATUS_VISIBLE;
+        if (p->dx < p->target) {
+            p->dx += p->step;
+            if (p->dx > p->target) {
+                p->dx = p->target;
             }
         }
-        d = p->current - a->offset + b->offset;
-        b->node->y = b->center - d / 2;
+        d = p->dx - a->startX + b->startX;
+        b->node->x = b->nodeX - d / 2;
     }
 }
 
-void func_8AC06C10(void *arg0, void *arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s32 arg8, s32 arg9, s32 arg10)
-{
-    F43C10StateCandidate *p = arg0;
-    F43C10LinkCandidate *q = arg1;
+void func_8AC06C10(F43Widget *p, F43Widget *q, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, u32 arg8, u32 arg9,
+                   u8 *arg10) { // PORT: typed (were N64-offset structs)
     s16 delta;
-    p->unk12 = 4;
-    p->unk14 = q;
-    p->unk18 = arg2;
-    p->unk1A = arg3;
-    p->unk1C = arg4;
-    p->unk1E = arg5;
-    p->unk20 = arg6;
-    p->unk22 = arg7;
-    p->unk24 = arg8;
-    p->unk28 = arg9;
-    p->unk2C = arg10;
-    if (p->unk04 == 0) {
-        p->unk04 = 1;
+
+    p->kind = 4;
+    p->u.strip.parent = q;
+    p->u.strip.dx = arg2;
+    p->u.strip.dy = arg3;
+    p->u.strip.left = arg4;
+    p->u.strip.top = arg5;
+    p->u.strip.right = arg6;
+    p->u.strip.bottom = arg7;
+    UiColor_Set(p->u.strip.prim, arg8);
+    UiColor_Set(p->u.strip.env, arg9);
+    p->u.strip.texture = arg10;
+    if (p->ready == 0) {
+        p->ready = 1;
         return;
     }
-    delta = (arg2 - p->unk06) + q->unk06;
-    q->unk00->unk08 = q->unk0A - delta / 2;
+    delta = (arg2 - p->startX) + q->startX;
+    q->node->x = q->nodeX - delta / 2;
 }
 
-void func_8AC06CC8(void *arg0, void *arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s32 arg8)
-{
+void func_8AC06CC8(F43Widget *arg0, F43Widget *arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7,
+                   u8 *arg8) { // PORT: typed (were N64 offsets)
     s16 delta;
-    *(s16 *)((u8 *)arg0 + 0x12) = 5;
-    *(void **)((u8 *)arg0 + 0x14) = arg1;
-    *(s16 *)((u8 *)arg0 + 0x1C) = arg2;
-    *(s16 *)((u8 *)arg0 + 0x1E) = arg3;
-    *(s16 *)((u8 *)arg0 + 0x20) = arg4;
-    *(s16 *)((u8 *)arg0 + 0x22) = arg5;
-    *(s16 *)((u8 *)arg0 + 0x24) = arg6;
-    *(s16 *)((u8 *)arg0 + 0x26) = arg7;
-    *(s32 *)((u8 *)arg0 + 0x28) = arg8;
-    if (*(s16 *)((u8 *)arg0 + 4) == 0) {
-        *(s16 *)((u8 *)arg0 + 4) = 1;
+
+    arg0->kind = 5;
+    arg0->u.clip.parent = arg1;
+    arg0->u.clip.dx = arg2;
+    arg0->u.clip.dy = arg3;
+    arg0->u.clip.left = arg4;
+    arg0->u.clip.top = arg5;
+    arg0->u.clip.right = arg6;
+    arg0->u.clip.bottom = arg7;
+    arg0->u.clip.texture = arg8;
+    if (arg0->ready == 0) {
+        arg0->ready = 1;
         return;
     }
-    delta = *(s16 *)((u8 *)arg1 + 6) + ((arg2 - *(s16 *)((u8 *)arg0 + 6)) ^ 0);
-    *(s16 *)((u8 *)*(void **)arg1 + 8) = *(s16 *)((u8 *)arg1 + 0xA) - delta / 2;
+    delta = arg1->startX + (arg2 - arg0->startX);
+    arg1->node->x = arg1->nodeX - delta / 2;
 }
 
-void func_8AC06D70(void *arg0, s32 arg1, s32 arg2, u16 arg3) {
-    u8 *ptr = (u8 *)arg0;
-    *(s16 *)(ptr + 0x12) = 0xA;
-    *(s32 *)(ptr + 0x14) = arg1;
-    *(s32 *)(ptr + 0x18) = arg2;
-    *(s16 *)(ptr + 0x20) = arg3;
+void func_8AC06D70(F43Widget *arg0, u32 arg1, u32 arg2, u16 arg3) { // PORT: typed; colors are 0xRRGGBBAA
+    arg0->kind = 10;
+    UiColor_Set(arg0->u.image.prim, arg1);
+    UiColor_Set(arg0->u.image.env, arg2);
+    arg0->u.image.mode = arg3;
 }
 
 // Failed node lookups retain the missing ID and clear the adjacent byte.
@@ -2231,29 +2137,27 @@ UiNode *func_8AC06D8C(void *page, s32 id) { // PORT: page and result are node po
     return result;
 }
 
-void func_8AC06DC8(void *arg0, void *arg1) {
-  u8 *slot;
-  s32 i;
-  unsigned long long limit;
-  slot = ((u8 *) D_8AC08798) + (D_8AC08790 * 8);
-  D_8AC08790++;
-  if (arg0 == 0) return;
-  slot[4] = 0;
-  *((s32 *) slot) = *((s32 *) (((u8 *) arg0) + 4));
-  limit = D_8AC08790 - 1;
-  i = 0;
-  while (i < (D_8AC08790 - 1)) { i++; }
-  if ((*((s32 *) (((u8 *) arg0) + 4))) != 0) *((s32 *) slot) = *((s32 *) (((u8 *) arg0) + (4 & 0xFFFFu)));
-  if (*((void **) (((u8 *) arg0) + 0x18))) {
-    func_8AC06DC8(*((void **) (((u8 *) arg0) + 0x18)), *((void **) (((u8 *) arg0) + 0x18)));
-  }
-  if ((*((void **) (((u8 *) arg0) + 0x14))) != arg1) {
-    func_8AC06DC8(*((void **) (((u8 *) arg0) + 0x14)), arg1);
-  }
-  D_8AC08790--;
+// Debug: walks the node tree recording each node's id (D_8AC08798: 8-byte records, D_8AC08790 deep).
+void func_8AC06DC8(UiNode *arg0, UiNode *arg1) { // PORT: typed nodes (were N64 offsets)
+    u8 *slot;
+
+    slot = ((u8 *)D_8AC08798) + (D_8AC08790 * 8);
+    D_8AC08790++;
+    if (arg0 == NULL) {
+        return;
+    }
+    slot[4] = 0;
+    *(s32 *)slot = arg0->id;
+    if (arg0->children != NULL) {
+        func_8AC06DC8(arg0->children, arg0->children);
+    }
+    if (arg0->prev != arg1) {
+        func_8AC06DC8(arg0->prev, arg1);
+    }
+    D_8AC08790--;
 }
 
-void func_8AC06E98(void *arg0) {
+void func_8AC06E98(UiNode *arg0) {
     D_8AC08790 = 0;
     func_8AC06DC8(arg0, arg0);
 }

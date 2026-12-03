@@ -127,7 +127,7 @@ void func_8AF07AAC(s32 arg0)
 }
 /* mkdraft:func_8AF07AAC end */
 
-extern void func_8AC007FC(void);
+// PORT: func_8AC007FC is declared in fragment43.h
 // Returns the next value for the state D_8AF2BA6C: func_8AF00B74 calls this from
 // its switch on D_8AF2BA6C, and func_8AF00D90 starts a transition when the
 // returned value differs from D_8AF2BA6C.

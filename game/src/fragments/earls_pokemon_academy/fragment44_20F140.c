@@ -5,15 +5,15 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_8004B314(s32, s32, s32, s32);
-void func_8AC05F00(void*);
-s32 func_8AC06800(void*, s16);
-s32 func_8AC06834(void*, s16);
+// PORT: func_8AC05F00 is declared in fragment43.h
+// PORT: func_8AC06800 is declared in fragment43.h
+// PORT: func_8AC06834 is declared in fragment43.h
 
 
-extern void func_8AF00504(s32);
-extern s32 func_8AF003A8(s16);
-extern u8 *func_8AC06D8C(s32, s32);
-extern void func_8AC02C80(s32, s32, s32, u8 *);
+// PORT: func_8AF00504 is declared in fragment44.h
+// PORT: func_8AF003A8 is declared in fragment44.h
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC02C80 is declared in fragment43.h
 // PORT: func_8004E308 is declared in 4EE50.h
 // PORT: func_8004C54C is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h
@@ -38,8 +38,8 @@ const char D_8AF2A170[] = "EGG_NAME_S2 : ogSetCursorMode() step1\n";
 const char D_8AF2A198[] = "EGG_NAME_S2 : ogSetCursorMode() step2\n";
 const char D_8AF2A1C0[] = "pane_wi_1(%d,%d) pane_wi_2(%d,%d)\n";
 /* mkdraft:func_8AF20ED0 begin */
-extern void func_8AC007B8(s32, s32, s32, s32);
-extern void func_8AC00738(void);
+// PORT: func_8AC007B8 is declared in fragment43.h
+// PORT: func_8AC00738 is declared in fragment43.h
 
 s32 func_8AF20ED0(s32 arg0, u8 *arg1) {
     struct { s32 pad[2]; s16 angles[2]; } scratch;
@@ -116,7 +116,7 @@ void func_8AF20FF8(s32 arg0, u8 *destination) {
 }
 
 /* mkdraft:func_8AF210FC begin */
-extern void func_8AC06570(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5);
+// PORT: func_8AC06570 is declared in fragment43.h
 // PORT: Fragment44_InitializeScrollList is declared in fragment44.h
 
 void func_8AF210FC(s16 arg0) {
@@ -149,13 +149,13 @@ void func_8AF210FC(s16 arg0) {
 void func_8AF2123C(void) {
     extern u8 *D_8AF3A04C;
     extern s32 func_8AF20ED0(s32, u8 *);
-    extern void func_8AF00504(s32);
-    extern s32 func_8AF003A8(s16);
-    extern void func_8AC06E98(u8 *);
-    extern u8 *func_8AC06D8C(s32, s32);
+    // PORT: func_8AF00504 is declared in fragment44.h
+    // PORT: func_8AF003A8 is declared in fragment44.h
+    // PORT: func_8AC06E98 is declared in fragment43.h
+    /* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
     // PORT: func_8004E308 is declared in 4EE50.h
-    extern void func_8AC05ED4(s32, s32, u8 *);
-    extern void func_8AC02C80(s32, s32, s32, u8 *);
+    /* PORT: func_8AC05ED4 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+    // PORT: func_8AC02C80 is declared in fragment43.h
     extern u8 func_8AF01654(u8);
     extern void func_8AF1E32C(void *, u8);
     extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
@@ -254,9 +254,9 @@ const char D_8AF2A3D8[] = "jump Hint end \n";
 
 /* mkdraft:func_8AF21610 begin */
 extern s32 func_8AF0326C(u8 *);
-extern void func_8AC0602C(void *, u16, s32);
-extern void func_8AC060E4(void *, u16, s32);
-extern void func_8AC0686C(void *, s16);
+// PORT: func_8AC0602C is declared in fragment43.h
+// PORT: func_8AC060E4 is declared in fragment43.h
+// PORT: func_8AC0686C is declared in fragment43.h
 extern void func_8AF00130(s32);
 
 
@@ -564,8 +564,8 @@ void func_8AF21FBC(s16 arg0) {
 extern u8 D_8AF279F0[];
 extern u8 D_8AF27BCC[];
 extern u8 D_8AF27D20[];
-extern void func_8AF00504(s32);
-extern s32 func_8AF003A8(s16);
+// PORT: func_8AF00504 is declared in fragment44.h
+// PORT: func_8AF003A8 is declared in fragment44.h
 s32 func_8AF220E8(void) {
     s32 sp1C;
     u8 temp_v0 = *D_8AF2BDD8;
@@ -729,7 +729,7 @@ void func_8AF22594(void) {
     }
 }
 
-extern s32 func_8AC07AF4(s32, s32, u8 *, u8 *);
+// PORT: func_8AC07AF4 is declared in fragment43.h
 // PORT: func_8004C874 is declared in port_types.h
 // PORT: func_8004C54C is declared in port_types.h
 extern void func_80021ED8(s32);
@@ -939,15 +939,15 @@ extern void func_8004C8C0(s32);
 extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
 extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
 extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
-extern void func_8AC07A8C(void);
-extern u8 *func_8AC06D8C(s32, s32);
-extern void func_8AC05E40(s32, s32, u8 *);
-extern void func_8AC06400(u8 *, u8 *);
-extern void func_8AC02C80(s32, s32, s32, u8 *);
+// PORT: func_8AC07A8C is declared in fragment43.h
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC05E40 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC06400 is declared in fragment43.h
+// PORT: func_8AC02C80 is declared in fragment43.h
 // PORT: func_8004E308 is declared in 4EE50.h
 extern u8* func_8004E0F0(u8* destination, s32 id, s32 index);// PORT: as defined in game/src/4CC20.c
-extern void func_8AC0080C(s32);
-extern void func_8AC006F4(void);
+// PORT: func_8AC0080C is declared in fragment43.h
+// PORT: func_8AC006F4 is declared in fragment43.h
 extern void func_80054488(s32, u8);
 extern void func_8AF013D8(void);
 
@@ -1099,7 +1099,7 @@ void func_8AF233B4(void) {
     D_8AF3A170 = 0;
 }
 
-extern void func_8AC006B8(s32, s32, s32, s32);
+// PORT: func_8AC006B8 is declared in fragment43.h
 void func_8AF23B38(void) {
     func_8AC006B8(56, 26, 584, 454);
 }
@@ -1108,12 +1108,12 @@ void func_8AF23B38(void) {
 #include "26850.h"
 extern void func_80021ED8(s32);
 extern void func_8AF00130(s32);
-extern s32 func_8AC07AF4();
+// PORT: func_8AC07AF4 is declared in fragment43.h
 
-extern void func_8AC006F4(void);
-extern void func_8AC007FC(void);
-extern void func_8AC0080C(s32);
-extern void func_8AC00824(void);
+// PORT: func_8AC006F4 is declared in fragment43.h
+// PORT: func_8AC007FC is declared in fragment43.h
+// PORT: func_8AC0080C is declared in fragment43.h
+// PORT: func_8AC00824 is declared in fragment43.h
 
 s16 func_8AF23B64(void)
 {
@@ -1425,8 +1425,8 @@ label_1:
 
 extern void func_800498C4();
 extern void func_800499EC();
-extern void func_8AC005D8();
-extern void func_8AC075A8();
+// PORT: func_8AC005D8 is declared in fragment43.h
+// PORT: func_8AC075A8 is declared in fragment43.h
 void func_8AF2447C(void) {
     if (D_8AF2BA6E == 1) {
         func_8AF23B38();

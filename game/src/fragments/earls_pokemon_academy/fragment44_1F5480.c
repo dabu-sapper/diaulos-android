@@ -68,14 +68,14 @@ void func_8AF07300(void) {
     }
 }
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
-extern s32 func_8AC00270(s32, u8 *);
-extern void func_8AC02770(s32, s32, void *, s16);
-extern void func_8AC027D0(s32, s32, void *, s32);
-extern void func_8AC04744(s32 *, s32, s32, s32);
-extern s32 func_8AC06D8C(s32, s32);
-extern s32 func_8AF003A8(s16);
-extern void func_8AF00504(s32);
+/* PORT: func_8004E308 is declared in 4EE50.h */ // PORT: void * where the definition takes a pointer
+// PORT: func_8AC00270 is declared in fragment43.h
+// PORT: func_8AC02770 is declared in fragment43.h
+// PORT: func_8AC027D0 is declared in fragment43.h
+// PORT: func_8AC04744 is declared in fragment43.h
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AF003A8 is declared in fragment44.h
+// PORT: func_8AF00504 is declared in fragment44.h
 extern s32 func_8AF013D8(s32, void *);
 
 // Builds the two-page element set: loads pages 0xD2 and 0x35, looks up the named elements
@@ -136,8 +136,8 @@ void func_8AF073B4(void) {
 
 /* mkdraft:func_8AF0769C begin */
 
-extern void func_8AC007FC(void);
-extern void func_8AC06A94(void *, void *, void *, void *);
+// PORT: func_8AC007FC is declared in fragment43.h
+// PORT: func_8AC06A94 is declared in fragment43.h
 extern void func_8AF00130(s32);
 
 // Per-frame handler for the pair of candidate cards on the character-select screen.

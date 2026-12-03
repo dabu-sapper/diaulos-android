@@ -47,15 +47,15 @@ typedef struct { u16 h[7]; } Hdr14_8AF09CF4; extern Hdr14_8AF09CF4 D_8AF2D258; e
 // PORT: func_8004C54C is declared in port_types.h
 s32 func_8004C594(s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
-void func_8AC02C80(s32, s32, s32, s32 *);
-void func_8AC05E40(s32, s32, s32 *);
-void func_8AC05ED4(s32, s32, s32 *);
-void func_8AC06400(s32 *, void *);
-void func_8AC0651C(u8 *, s16, s16, s16, s16);
-void *func_8AC06D8C(s32, s32);
-void func_8AC06E98(void *arg0);// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
-s32 func_8AF003A8(s32);
-void func_8AF00504(s32);
+// PORT: func_8AC02C80 is declared in fragment43.h
+/* PORT: func_8AC05E40 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC05ED4 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC06400 is declared in fragment43.h
+// PORT: func_8AC0651C is declared in fragment43.h
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC06E98 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AF003A8 is declared in fragment44.h
+// PORT: func_8AF00504 is declared in fragment44.h
 void func_8AF02DA4(s32, s32);
 s16 *func_8AF01718(s16 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/earls_pokemon_academy/fragment44_1EE290.c
 extern s32 D_8AF2BAD0;
@@ -143,10 +143,10 @@ void func_8AF09CF4(void) {
 
 
 extern s16 D_8AF2D302;
-extern void func_8AC0619C(void *, u16);
-extern void func_8AC06220(void *, u16);
-extern void func_8AC063AC(void *, u16);
-extern void func_8AC0686C(void *, s16);
+// PORT: func_8AC0619C is declared in fragment43.h
+// PORT: func_8AC06220 is declared in fragment43.h
+// PORT: func_8AC063AC is declared in fragment43.h
+// PORT: func_8AC0686C is declared in fragment43.h
 extern void func_8AF00130(s32 code);
 extern s32 func_8AF0326C(void *);
 
@@ -194,11 +194,11 @@ s16 func_8AF0A0B4(void) {
     return result;
 }
 
-extern void func_8AC007B8(s32, s32, s32, s32);
-extern void func_8AC00738(void);
-extern void func_8AC05F00(void *);
-extern s32 func_8AC0665C(s16 *, s16);
-extern s32 func_8AC0672C(void *, s16);
+// PORT: func_8AC007B8 is declared in fragment43.h
+// PORT: func_8AC00738 is declared in fragment43.h
+// PORT: func_8AC05F00 is declared in fragment43.h
+// PORT: func_8AC0665C is declared in fragment43.h
+// PORT: func_8AC0672C is declared in fragment43.h
 
 // Same code as func_8AF1E1F4 in fragment44_20BDB0.c, for this file's snapshot D_8AF26930,
 // list D_8AF2D258 and strings D_8AF2D168/D_8AF2D1E0.

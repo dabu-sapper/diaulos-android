@@ -58,7 +58,7 @@ void func_8AF0A3A8(s32 x, s32 y, s16 index) {
 }
 
 /* mkdraft:func_8AF0A4AC begin */
-extern s32 func_8AC010D4(u8 *arg0, u16 arg1, u16 arg2);
+// PORT: func_8AC010D4 is declared in fragment43.h
 // PORT: func_8004D19C is declared in port_types.h
 
 
@@ -304,12 +304,12 @@ void func_8AF0AB84(u8 arg0) {
     }
 }
 extern void func_8004C4B0(s32);
-extern void func_8AF00504(s32);
-extern s32 func_8AF003A8(s32);
-extern void func_8AC06E98(void *arg0);// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
-extern s32 func_8AC06D8C(s32, s32);
-extern void func_8AC05E40(s32, s32, void *);
-extern void func_8AC06400(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AF00504 is declared in fragment44.h
+// PORT: func_8AF003A8 is declared in fragment44.h
+/* PORT: func_8AC06E98 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC05E40 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC06400 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 extern SceneLoadContext *PokeIcon_AllocLoadContext(u32 flags); // PORT: as defined in src/41B60.c
 extern s32 D_8AF2BA88;
 extern u16 *D_8AF2BA84;
@@ -452,9 +452,9 @@ void func_8AF0ACDC(void) {
     }
 }
 
-s32 func_8AC006F4();
-s32 func_8AC007FC();
-s32 func_8AC063AC(s32 *, u16, s16);
+// PORT: func_8AC006F4 is declared in fragment43.h
+// PORT: func_8AC007FC is declared in fragment43.h
+// PORT: func_8AC063AC is declared in fragment43.h
 s32 func_8AF00130(s32);
 
 
@@ -533,7 +533,7 @@ s16 func_8AF0B544(void)
     D_8AF2D3C8->unk_02 = (u16) ((D_8AF2D3C8->unk_02) | 1);
   }
   var_a2 = var_a2;
-  func_8AC063AC(&D_8AF2D490, D_8AF2BDC6, var_a2);
+  func_8AC063AC(&D_8AF2D490, D_8AF2BDC6); // PORT: extra argument dropped
   D_8AF2D508 += 1;
   return var_a2;
 }
@@ -568,8 +568,8 @@ void func_8AF0B7BC(s16 arg0)
   while (var_s0 != 0x11);
 }
 extern u8 *D_8AF2BA8C;
-extern void func_8AC043A8(s32, s32, s32);
-extern void func_8AC043E0(s32, s32, s32);
+// PORT: func_8AC043A8 is declared in fragment43.h
+// PORT: func_8AC043E0 is declared in fragment43.h
 
 // Draws the type matchup grid and applies pending node-state changes.
 void func_8AF0B850(void) {

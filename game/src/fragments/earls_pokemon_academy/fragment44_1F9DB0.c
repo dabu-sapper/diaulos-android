@@ -721,19 +721,19 @@ extern s16 D_8AF2F990, D_8AF2E898, D_8AF2E89A, D_8AF2ECFA, D_8AF2ECFC, D_8AF2ECF
 extern u8 D_8AF2E9F8[], D_8AF2EA08[], D_8AF2EA18[];
 extern u8 D_8AF2EA28[], D_8AF2EAA0[], D_8AF2EB18[], D_8AF2EB90[], D_8AF2EC08[], D_8AF2EC80[];
 extern void func_8004C4B0(s32);
-extern void func_8AF00504(s32);
-extern s32 func_8AF003A8(s32);
-extern void func_8AC06E98(void *arg0);// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
-extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
-extern void Fragment43_FillRectangleCallback();
+// PORT: func_8AF00504 is declared in fragment44.h
+// PORT: func_8AF003A8 is declared in fragment44.h
+/* PORT: func_8AC06E98 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8004E308 is declared in 4EE50.h */ // PORT: void * where the definition takes a pointer
+// PORT: Fragment43_FillRectangleCallback is declared in fragment43.h
 extern s32 D_8AF2E8B0, D_8AF2E8B4, D_8AF2E8B8, D_8AF2E8BC;
 extern s32 D_8AF2E8C0, D_8AF2E8C8;
 extern u8* func_8004D878(u8* destination, s32 id, u8* mon);// PORT: as defined in game/src/4CC20.c
-extern void func_8AC02C80(s32, s32, s32, void *);
-extern void func_8AC05ED4(s32, s32, void *);
-extern void func_8AC0651C(void *, s16, s32, s32, s32);
-extern s16 func_8AC00FAC(u8);
+// PORT: func_8AC02C80 is declared in fragment43.h
+/* PORT: func_8AC05ED4 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC0651C is declared in fragment43.h
+// PORT: func_8AC00FAC is declared in fragment43.h
 // Sets up the screen that page 0x45 holds. It looks up the eleven 'ers1'..'er11'
 // elements and gives each one Fragment43_FillRectangleCallback. It caches the
 // other named elements, then counts the filled entries of the three 0x14-byte
@@ -911,10 +911,10 @@ void func_8AF0E130(void) {
 }
 
 /* mkdraft:func_8AF0E190 begin */
-extern void func_8AC007FC(void);
-extern void func_8AC0686C(void *, s16);
-extern void func_8AC0602C(void *, u16, s32);
-extern void func_8AC060E4(void *, u16, s32);
+// PORT: func_8AC007FC is declared in fragment43.h
+// PORT: func_8AC0686C is declared in fragment43.h
+// PORT: func_8AC0602C is declared in fragment43.h
+// PORT: func_8AC060E4 is declared in fragment43.h
 extern void func_8AF00130(s32);
 
 extern u8 D_8AF2E9F8[];
@@ -1075,13 +1075,13 @@ s16 func_8AF0E190(void) {
 }
 /* mkdraft:func_8AF0E190 end */
 
-extern void func_8AC04418(s32, s32, s32, s32);
-extern void func_8AC0077C(s32, s32, s32, s32);
+// PORT: func_8AC04418 is declared in fragment43.h
+// PORT: func_8AC0077C is declared in fragment43.h
 extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);// PORT: as defined in game/src/47580.c
-extern void func_8AC00738(void);
-extern s32 func_8AC0665C(void *, s16);
-extern s32 func_8AC0672C(void *, s16);
-extern void func_8AC05F00(void *);
+// PORT: func_8AC00738 is declared in fragment43.h
+// PORT: func_8AC0665C is declared in fragment43.h
+// PORT: func_8AC0672C is declared in fragment43.h
+// PORT: func_8AC05F00 is declared in fragment43.h
 extern void func_8004B314(s16, s16, s32, s32);
 extern void func_8004D998(s32, s32, u8 *, s32, s32);
 // Declared with an int return (as an implicit declaration would give); the call's v0 def affects register allocation.

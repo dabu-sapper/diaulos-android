@@ -76,16 +76,15 @@ void func_8AF07FF0(void) {
 }
 
 /* mkdraft:func_8AF08000 begin */
-extern s32 func_8AC00270;
 extern s32 func_8AF013D8(s32, void *);
 
-u8 *func_8AF00504(s16 arg0);// PORT: as defined in game/src/fragments/earls_pokemon_academy/fragment44_1EE290.c
-s32 func_8AF003A8(s32 arg0);
-u8 *func_8AC06D8C(s32 arg0, s32 arg1);
-s32 func_8004E308(void *arg0, s32 *arg1, void *arg2); // PORT: void * where the definition takes a pointer
-s32 func_8AC04744(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_8AC05E40(s32 arg0, s32 arg1, s32 *arg2);
-s32 func_8AC02C80(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
+/* PORT: func_8AF00504 is declared in fragment44.h */// PORT: as defined in game/src/fragments/earls_pokemon_academy/fragment44_1EE290.c
+// PORT: func_8AF003A8 is declared in fragment44.h
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8004E308 is declared in 4EE50.h */ // PORT: void * where the definition takes a pointer
+// PORT: func_8AC04744 is declared in fragment43.h
+/* PORT: func_8AC05E40 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC02C80 is declared in fragment43.h
 
 void func_8AF08000(void) {
     s32 page;
@@ -345,7 +344,7 @@ s16 func_8AF08758(s16 arg0)
   return arg0;
 }
 /* mkdraft:func_8AF087D4 begin */
-void func_8AC007FC(void);
+// PORT: func_8AC007FC is declared in fragment43.h
 
 s16 func_8AF087D4(void) {
     s16 ret;

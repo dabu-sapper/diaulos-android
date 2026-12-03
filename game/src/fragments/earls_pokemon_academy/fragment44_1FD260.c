@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment44.h"
+#include "44300.h"
+struct SceneLoadContext *PokeIcon_AllocLoadContext(u32 flags); // PORT: as defined in src/41B60.c
 #include "47580.h"
 #include "638E0.h"
 #include "641E0.h"
@@ -96,12 +98,12 @@ void func_8AF0F220(u8 code) {
     }
 }
 
-extern void *func_8AF00504(s16);
-extern s32 func_8AF003A8(s16);
-extern void func_8AC06E98(void *);
-extern s32 func_8AC06D8C(s32, s32);
+// PORT: func_8AF00504 is declared in fragment44.h
+// PORT: func_8AF003A8 is declared in fragment44.h
+// PORT: func_8AC06E98 is declared in fragment43.h
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 // PORT: func_8004E308 is declared in 4EE50.h
-extern void func_8AC02C80(s32, s32, s32, void *);
+// PORT: func_8AC02C80 is declared in fragment43.h
 extern void func_8AF0F220(u8);
 
 extern void func_8004C4B0();
@@ -111,12 +113,8 @@ extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct F
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
 extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
-extern s32 func_8AC00FAC(u8);
-extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
-extern void *func_800437B4(void *, s32, s32, s32); // PORT: void * where the definition takes a pointer
-extern void func_80043A0C(void* arg0, void* arg1, s32 arg2);// PORT: as defined in game/src/44300.c
-extern s32 func_80043BD4(s32, s32, s32 (*)(void *));
-extern void func_8AC02770(s32, s32, void *, s16);
+// PORT: func_8AC00FAC is declared in fragment43.h
+// PORT: func_8AC02770 is declared in fragment43.h
 extern void func_8AF0F1A0(s32, void *);
 extern s32 func_8AF0F040(s32, void *);
 // PORT: func_8004C54C is declared in port_types.h
@@ -407,10 +405,9 @@ void func_8AF0F2EC(void) {
 }
 
 
-extern void func_8AC007FC(void);
-extern s32 func_80044144(void *); // PORT: void * where the definition takes a pointer
+// PORT: func_8AC007FC is declared in fragment43.h
 extern void func_8AF00130(s32);
-extern void func_8AC06D70(void *, u32, u32, s32);
+// PORT: func_8AC06D70 is declared in fragment43.h
 
 
 s32 func_8AF1000C(void) {
@@ -514,7 +511,6 @@ void func_8AF102AC(s16 x, s16 y, u8 *image) { \
 }
 
 struct B4410State;
-extern u8 *func_8004410C(struct B4410State *, s32); // PORT: returns the icon image (44300.c)
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 
@@ -537,7 +533,6 @@ void func_8AF1043C(void) {
     }
 }
 
-extern s32 func_80043E70(u8 *arg0, s32 arg1);// PORT: as defined in game/src/44300.c
 
 void func_8AF10540(void) {
     if (D_8AF26A44 != 0) {
@@ -545,7 +540,7 @@ void func_8AF10540(void) {
     }
 }
 
-extern void func_8AC015B0(s16, s16, s32, s32, s16);
+// PORT: func_8AC015B0 is declared in fragment43.h
 
 s32 func_8AF10570(s32 mode, void *record) {
     s16 x;
@@ -589,7 +584,7 @@ s32 func_8AF1060C(s32 mode, void *record) {
     return 0;
 }
 
-extern void func_8AC01574(s16, s16, s32, s32, s16);
+// PORT: func_8AC01574 is declared in fragment43.h
 
 s32 func_8AF106A8(s32 mode, void *record) {
     void *preserved;
@@ -729,14 +724,14 @@ void func_8AF10CD4(void) {
     D_8AF300C4 = 0;
 }
 
-extern void *func_8AF00504(s16);
-extern s32 func_8AF003A8(s16);
-extern void func_8AC06E98(void *);
-extern void func_8AC05E40(s32, s32, s32);
-extern s32 func_8AC06D8C(s32, s32);
-extern void func_8AC02C80(s32, s32, s32, void *);
-extern s16 func_8AC01354(void *, s32);
-extern void func_8AC0080C(s16);
+// PORT: func_8AF00504 is declared in fragment44.h
+// PORT: func_8AF003A8 is declared in fragment44.h
+// PORT: func_8AC06E98 is declared in fragment43.h
+/* PORT: func_8AC05E40 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC02C80 is declared in fragment43.h
+// PORT: func_8AC01354 is declared in fragment43.h
+// PORT: func_8AC0080C is declared in fragment43.h
 extern s32 func_8AF013D8(s32, void *);
 extern s32 func_8AF10570(s32, void *);
 extern s32 func_8AF1060C(s32, void *);
@@ -861,7 +856,7 @@ void func_8AF11398(f32 *arg0, f32 arg1, f32 arg2) {
 extern void func_8AF124A8(s16);
 extern u8 *func_8AF125D0(s16);
 extern void func_8AF127E8(s16, s16);
-extern void func_8AC06400(void *, void *);
+// PORT: func_8AC06400 is declared in fragment43.h
 extern void func_8AF11358(f32 *, f32, f32);
 extern void func_8AF11398(f32 *, f32, f32);
 
@@ -1498,10 +1493,10 @@ void func_8AF12E7C(void) {
 
 extern void func_8004C4B0(s32);
 extern s32 func_8AF12E30(s16);
-extern s32 Fragment43_FillRectangleCallback(s32, void *);
-extern void func_8AC06400(void *, void *);
-extern void func_8AC0651C(void *, s16, s16, s16, s16);
-extern void func_8AC05ED4(s32, s32, s32);
+// PORT: Fragment43_FillRectangleCallback is declared in fragment43.h
+// PORT: func_8AC06400 is declared in fragment43.h
+// PORT: func_8AC0651C is declared in fragment43.h
+/* PORT: func_8AC05ED4 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 extern struct MenuScrollState D_8AF31DF8;
 
 void func_8AF12EB8(void) {
@@ -1596,12 +1591,12 @@ void func_8AF12EB8(void) {
     }
 }
 
-extern void func_8AC0686C(void *, s16);
-extern s32 func_8AC0660C(s16);
-extern s32 func_8AC06630(s16, void *);
-extern void func_8AC0619C(void *, u16);
-extern void func_8AC06220(void *, u16);
-extern void func_8AC063AC(void *, u16);
+// PORT: func_8AC0686C is declared in fragment43.h
+// PORT: func_8AC0660C is declared in fragment43.h
+// PORT: func_8AC06630 is declared in fragment43.h
+// PORT: func_8AC0619C is declared in fragment43.h
+// PORT: func_8AC06220 is declared in fragment43.h
+// PORT: func_8AC063AC is declared in fragment43.h
 
 s32 func_8AF133C0(void) {
     s16 result;
@@ -1674,11 +1669,11 @@ s32 func_8AF133C0(void) {
     return result;
 }
 
-extern void func_8AC0077C(s32, s32, s32, s32);
-extern void func_8AC00738(void);
-extern s32 func_8AC0665C(void *, s16);
-extern s32 func_8AC0672C(void *, s16);
-extern void func_8AC05F00(void *);
+// PORT: func_8AC0077C is declared in fragment43.h
+// PORT: func_8AC00738 is declared in fragment43.h
+// PORT: func_8AC0665C is declared in fragment43.h
+// PORT: func_8AC0672C is declared in fragment43.h
+// PORT: func_8AC05F00 is declared in fragment43.h
 
 void func_8AF13718(void) {
     s32 pad;
@@ -1727,7 +1722,7 @@ void func_8AF13718(void) {
             top = &D_8AF316BA;
             if (*top - 2 < row && row < *top + 11) {
                 px = *(s16 *)((u8 *)D_8AF31184 + 8) + col * 130 + 6;
-                py = *(s16 *)((u8 *)D_8AF31184 + 0xA) + row * 20 - D_8AF316B8.fields[0] + 4;
+                py = *(s16 *)((u8 *)D_8AF31184 + 0xA) + row * 20 - D_8AF316B8.scroll_y + 4;
                 if (y - 20 < py && py < y2 + 20) {
                     if (entry->blink == 0) {
                         alpha = 0xFF;
@@ -1761,7 +1756,7 @@ void func_8AF13718(void) {
     }
     if (D_8AF316BC == 0) {
         D_8AF31E06 = D_8AF316A0 + D_8AF316A4 * 130 - 4;
-        D_8AF31E08 = D_8AF316A2 + D_8AF316A6 * 20 - D_8AF316B8.fields[0] - 6;
+        D_8AF31E08 = D_8AF316A2 + D_8AF316A6 * 20 - D_8AF316B8.scroll_y - 6;
     }
     func_8004B314(D_8AF31E06, D_8AF31E08, 130, 36);
 }

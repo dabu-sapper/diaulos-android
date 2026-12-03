@@ -5,11 +5,11 @@
 extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void func_8AC00738(void);
-void func_8AC007B8(s32, s32, s32, s32);
-void func_8AC05F00(void*);
-s32 func_8AC06800(void*, s16);
-s32 func_8AC06834(void*, s16);
+// PORT: func_8AC00738 is declared in fragment43.h
+// PORT: func_8AC007B8 is declared in fragment43.h
+// PORT: func_8AC05F00 is declared in fragment43.h
+// PORT: func_8AC06800 is declared in fragment43.h
+// PORT: func_8AC06834 is declared in fragment43.h
 void func_8AF02F18(void*);
 
 
@@ -94,21 +94,21 @@ void func_8AF1E4B8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
 }
 
 /* mkdraft:func_8AF1E54C begin */
-extern void *func_8AF00504(s16);
-extern s32 func_8AF003A8(s16);
-extern void func_8AC06E98(void *);
-extern s32 func_8AC06D8C(s32, s32);
-extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
-extern s32 func_8AC03C28(s32, void *);
-extern void func_8AC02C80(s32, s32, s32, void *);
-extern void func_8AC05ED4(s32, s32, s32);
+// PORT: func_8AF00504 is declared in fragment44.h
+// PORT: func_8AF003A8 is declared in fragment44.h
+// PORT: func_8AC06E98 is declared in fragment43.h
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8004E308 is declared in 4EE50.h */ // PORT: void * where the definition takes a pointer
+// PORT: func_8AC03C28 is declared in fragment43.h
+// PORT: func_8AC02C80 is declared in fragment43.h
+/* PORT: func_8AC05ED4 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 extern void func_8AF02DA4(void *, void *);
 // PORT: func_8004C874 is declared in port_types.h
 // PORT: func_8004C54C is declared in port_types.h
 // Returns 1 on success. The return type also decides the register of the last
 // reload: declaring it void selects v0 instead of v1. //@{src/4CC20.c}
 extern s32 func_8004C594(s32, s32);
-extern void func_8AC0651C(void *, s16, s16, s16, s16);
+// PORT: func_8AC0651C is declared in fragment43.h
 
 
 void func_8AF1E54C(void) {
@@ -184,9 +184,9 @@ void func_8AF1E54C(void) {
 
 extern s32 func_8AF0326C(void *);
 extern void func_8AF00130(s32);
-extern void func_8AC0686C(void *, s16);
-extern void func_8AC0619C(s32 *, u16);
-extern void func_8AC06220(s32 *, u16);
+// PORT: func_8AC0686C is declared in fragment43.h
+// PORT: func_8AC0619C is declared in fragment43.h
+// PORT: func_8AC06220 is declared in fragment43.h
 s16 func_8AF1E840(void) {
     s16 result = 0x19;
     u8 *state = (u8 *)D_8AF27940;

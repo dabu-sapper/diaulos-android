@@ -3,7 +3,7 @@
 #include "4F800.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void func_8AC06400(void*, void*);
+// PORT: func_8AC06400 is declared in fragment43.h
 void func_8AF00130(s32);
 void func_8AF01020(s16, s16);
 void func_8AF1DCA8(void);
@@ -12,7 +12,7 @@ void func_8AF1EAC8(void);
 
 
 /* mkdraft:func_8AF1C3A0 begin */
-extern void func_8AC015B0(s16, s16, s32, s32, s16);
+// PORT: func_8AC015B0 is declared in fragment43.h
 
 s32 func_8AF1C3A0(s32 mode, void *record) {
     s16 x;
@@ -37,7 +37,7 @@ s32 func_8AF1C3A0(s32 mode, void *record) {
 /* mkdraft:func_8AF1C3A0 end */
 
 /* mkdraft:func_8AF1C43C begin */
-extern void func_8AC015B0(s16, s16, s32, s32, s16);
+// PORT: func_8AC015B0 is declared in fragment43.h
 
 s32 func_8AF1C43C(s32 mode, void *record) {
     s16 x;
@@ -62,7 +62,7 @@ s32 func_8AF1C43C(s32 mode, void *record) {
 /* mkdraft:func_8AF1C43C end */
 
 /* mkdraft:func_8AF1C4D8 begin */
-extern void func_8AC015B0(s16, s16, s32, s32, s16);
+// PORT: func_8AC015B0 is declared in fragment43.h
 
 s32 func_8AF1C4D8(s32 mode, void *record) {
     s16 x;
@@ -157,13 +157,13 @@ void func_8AF1C804(void) {
 // US target: asm/us/nonmatchings/fragments/44/fragment44_20A610/func_8AF1C830.s
 
 // PORT: func_8004E308 is declared in 4EE50.h
-extern s16 func_8AC01354(u8 *, s32);
-extern void func_8AC02C80(s32, s32, s32, void *);
-extern void func_8AC05E40(s32, s32, s32);
-extern s32 func_8AC06D8C(s32, s32);
-extern void func_8AC06E98(void *);
-extern s32 func_8AF003A8(s16);
-extern void func_8AF00504(s32);
+// PORT: func_8AC01354 is declared in fragment43.h
+// PORT: func_8AC02C80 is declared in fragment43.h
+/* PORT: func_8AC05E40 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC06E98 is declared in fragment43.h
+// PORT: func_8AF003A8 is declared in fragment44.h
+// PORT: func_8AF00504 is declared in fragment44.h
 
 
 void func_8AF1C830(void) {

@@ -4,8 +4,8 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_8004B314(s32, s32, s32, s32);
-void func_8AC007B8(s32, s32, s32, s32);
-void func_8AC05F00(void*);
+// PORT: func_8AC007B8 is declared in fragment43.h
+// PORT: func_8AC05F00 is declared in fragment43.h
 void func_8AF02F18(void*);
 
 
@@ -50,16 +50,16 @@ void func_8AF1DC14(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
 
 extern Blob14_8AF1DCD4 D_8AF37F38; extern s32 D_8AF27938; void func_8AF1DCA8(void) { _bzero(&D_8AF37F38, 0xE); D_8AF27938 = 0; }
 
-extern u8 *func_8AF00504(s32);
-extern s32 func_8AF003A8(s32);
-extern u8 *func_8AC06D8C(u8 *, s32);
-extern s32 func_8004E308(u8 *, void *, u8 *);
-extern void func_8AC03C28(void);
-extern void func_8AC05E40(u8 *, s32, u8 *);
-extern void func_8AC05ED4(u8 *, s32, u8 *);
-extern void func_8AC02C80(u8 *, s32, s32, u8 *);
-extern void func_8AC06400(u8 *, u8 *);
-extern void func_8AC0651C(u8 *, s16, s16, s16, s16);
+// PORT: func_8AF00504 is declared in fragment44.h
+// PORT: func_8AF003A8 is declared in fragment44.h
+// PORT: func_8AC06D8C is declared in fragment43.h
+// PORT: func_8004E308 is declared in 4EE50.h
+// PORT: func_8AC03C28 is declared in fragment43.h
+// PORT: func_8AC05E40 is declared in fragment43.h
+// PORT: func_8AC05ED4 is declared in fragment43.h
+// PORT: func_8AC02C80 is declared in fragment43.h
+// PORT: func_8AC06400 is declared in fragment43.h
+// PORT: func_8AC0651C is declared in fragment43.h
 extern Blob14_8AF1DCD4 D_8AF37F48;
 // PORT: func_8004C874 is declared in port_types.h
 // PORT: func_8004C54C is declared in port_types.h
@@ -147,13 +147,13 @@ extern s32 func_8AF0326C(void *);
 extern void func_8AF00130(s32);
 
 
-extern void func_8AC0686C(void *, s16);
+// PORT: func_8AC0686C is declared in fragment43.h
 
-extern void func_8AC0619C(void *, u16);
+// PORT: func_8AC0619C is declared in fragment43.h
 
-extern void func_8AC06220(void *, u16);
+// PORT: func_8AC06220 is declared in fragment43.h
 
-extern void func_8AC063AC(void *, u16);
+// PORT: func_8AC063AC is declared in fragment43.h
 
 s16 func_8AF1E034(void) {
     s16 result;
@@ -201,9 +201,9 @@ s16 func_8AF1E034(void) {
     return result;
 }
 
-extern void func_8AC00738(void);
-extern s32 func_8AC0665C(s16 *, s16);
-extern s32 func_8AC0672C(void *, s16);
+// PORT: func_8AC00738 is declared in fragment43.h
+// PORT: func_8AC0665C is declared in fragment43.h
+// PORT: func_8AC0672C is declared in fragment43.h
 void func_8AF1E1F4(void) {
     Snapshot_8AF09B60 *snapshot;
     u8 *bytes; // FAKE: a u8 * copy of snapshot; diff score 24 without it.

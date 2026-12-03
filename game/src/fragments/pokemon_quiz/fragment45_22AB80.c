@@ -71,8 +71,8 @@ s32 func_8AB05A6C(s32 arg0, u8 *arg1) {
 
 
 // PORT: func_8004E308 is declared in 4EE50.h
-extern void func_8AC05E40(void *, u32, u8 *);
-extern void *func_8AC06D8C(void *, u32, ...);
+// PORT: func_8AC05E40 is declared in fragment43.h
+// PORT: func_8AC06D8C is declared in fragment43.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -81,8 +81,8 @@ extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/s
 // PORT: func_8004EB58 is declared in 4EE50.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern s32 TextLabel_DrawCallback(s32, u8 *);
-extern s32 func_8AC00270(s32, u8 *);
-extern s32 func_8AC03D24(s32, u8 *);
+// PORT: func_8AC00270 is declared in fragment43.h
+// PORT: func_8AC03D24 is declared in fragment43.h
 
 void *func_8AB05B88(void) {
     s32 temp_v0;
@@ -125,7 +125,7 @@ void *func_8AB05B88(void) {
     func_8004E308(D_8AB16954, func_8AB05A6C, NULL);
     D_8AB1695C = func_8AC06D8C(D_8AB167A0, 0x666B6931);
     D_8AB1695C->unk_02 &= 0xFFFD;
-    D_8AB16960 = func_8AC06D8C(D_8AB167A0, 0x666B6932, &D_8AB1695C);
+    D_8AB16960 = func_8AC06D8C(D_8AB167A0, 0x666B6932) /* PORT: extra arguments dropped */;
     D_8AB16A08 = func_8AC06D8C(D_8AB167A0, 0x57503030);
     D_8AB16A0C = func_8AC06D8C(D_8AB167A0, 0x57503031);
     D_8AB16A10 = func_8AC06D8C(D_8AB167A0, 0x57503032);
@@ -134,9 +134,9 @@ void *func_8AB05B88(void) {
     a2->unk_02 |= 2;
     a3 = D_8AB16A10;
     *(u16 *)((u8 *)a3 + 2) |= 2;
-    D_8AB16968 = func_8AC06D8C(D_8AB167A0, 0x7175736E, a2, a3);
+    D_8AB16968 = func_8AC06D8C(D_8AB167A0, 0x7175736E) /* PORT: extra arguments dropped */;
     D_8AB16968->unk_02 &= 0xFFFD;
-    D_8AB169F8 = func_8AC06D8C(D_8AB167A0, 0x73656E31, &D_8AB16968);
+    D_8AB169F8 = func_8AC06D8C(D_8AB167A0, 0x73656E31) /* PORT: extra arguments dropped */;
     func_8004E308(D_8AB169F8, func_8AC0444C, NULL);
     D_8AB169FC = func_8AC06D8C(D_8AB167A0, 0x73656E32);
     D_8AB16A00 = func_8AC06D8C(D_8AB167A0, 0x73656E33);

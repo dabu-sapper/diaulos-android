@@ -6,7 +6,7 @@
 #include "4F800.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void func_8AC0077C(s32, s32, s32, s32);
+// PORT: func_8AC0077C is declared in fragment43.h
 
 
 
@@ -108,15 +108,15 @@ void func_8AF1BB84(s16 arg0) {
 }
 
 /* mkdraft:func_8AF1BB9C begin */
-extern void func_8AF00504(s32);
-extern void* func_8AF003A8(s16);
-extern void func_8004E308();
-extern s32 func_8AC06D8C(s32, s32);
-extern void func_8AC06E98(void*);
-extern void func_8AC02C80(s32, s32, s32, void*);
-extern void func_8AC02770(s32, s32, void*, s16);
-extern void func_8AC05ED4(s32, s32, s32);
-extern void func_8AC05E40(s32, s32, s32*);
+// PORT: func_8AF00504 is declared in fragment44.h
+// PORT: func_8AF003A8 is declared in fragment44.h
+// PORT: func_8004E308 is declared in 4EE50.h
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC06E98 is declared in fragment43.h
+// PORT: func_8AC02C80 is declared in fragment43.h
+// PORT: func_8AC02770 is declared in fragment43.h
+/* PORT: func_8AC05ED4 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC05E40 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 
 
 void func_8AF1BB9C(void) {
@@ -178,11 +178,11 @@ s32 func_8AF1BF00(void) {
 
 /* mkdraft:func_8AF1BF38 begin */
 
-extern void func_8AC007FC(void);
-extern void func_8AC0619C(u8 *, u16);
-extern void func_8AC06220(u8 *, u16);
-extern void func_8AC063AC(void *, u16);
-extern void func_8AC06D70(void *arg0, s32 arg1, s32 arg2, u16 arg3);
+// PORT: func_8AC007FC is declared in fragment43.h
+// PORT: func_8AC0619C is declared in fragment43.h
+// PORT: func_8AC06220 is declared in fragment43.h
+// PORT: func_8AC063AC is declared in fragment43.h
+// PORT: func_8AC06D70 is declared in fragment43.h
 extern void func_8AF00130(s32 code);
 
 
@@ -252,7 +252,7 @@ s16 func_8AF1BF38(void) {
 }
 /* mkdraft:func_8AF1BF38 end */
 
-extern void func_8AC05F00(void *);
+// PORT: func_8AC05F00 is declared in fragment43.h
 
 void func_8AF1C31C(void) {
     func_800498C4();

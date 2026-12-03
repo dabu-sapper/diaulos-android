@@ -2,6 +2,8 @@
 #define _FRAGMENT45_H_
 
 #include "global.h"
+#include "4EE50.h" // PORT: UiNode
+#include "fragments/academy_shared_library/fragment43.h" // PORT: the Academy library, declared once
 
 
 typedef struct Copy34 { s32 words[13]; } Copy34;

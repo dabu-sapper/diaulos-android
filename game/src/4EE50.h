@@ -84,6 +84,31 @@ typedef struct UiTextNode {
     /* 0x32 */ u16 entry;
 } UiTextNode;
 
+// The RGBA colors of the nodes are byte arrays (R, G, B, A). The N64 code stores them as one 32-bit word 0xRRGGBBAA;
+// on a little-endian host that word reverses the bytes, so set and read them through these.
+static inline void UiColor_Set(u8 *color, u32 rgba) {
+    color[0] = rgba >> 24;
+    color[1] = rgba >> 16;
+    color[2] = rgba >> 8;
+    color[3] = rgba;
+}
+static inline u32 UiColor_Get(const u8 *color) {
+    return ((u32)color[0] << 24) | ((u32)color[1] << 16) | ((u32)color[2] << 8) | color[3];
+}
+
+// Typed views of a node that the code knows the type of. PORT: the N64 code reached the subtype fields by offset;
+// UiNode_ReportType logs a node whose type differs (a wrong guess in the port's typing), it never changes behaviour.
+void UiNode_ReportType(const UiNode *node, u8 expected, const char *file, int line);
+static inline void *UiNode_As(void *node, u8 expected, const char *file, int line) {
+    if (node != NULL && ((UiNode *)node)->type != expected) {
+        UiNode_ReportType(node, expected, file, line);
+    }
+    return node;
+}
+#define UI_PANEL(n) ((UiPanelNode *)UiNode_As((n), UI_NODE_PANEL, __FILE__, __LINE__))
+#define UI_IMAGE(n) ((UiImageNode *)UiNode_As((n), UI_NODE_IMAGE, __FILE__, __LINE__))
+#define UI_TEXT(n) ((UiTextNode *)UiNode_As((n), UI_NODE_TEXT, __FILE__, __LINE__))
+
 // One entry of the command table (D_80097150), indexed by a command's first halfword.
 typedef struct UiScriptOp {
     void (*run)(void);

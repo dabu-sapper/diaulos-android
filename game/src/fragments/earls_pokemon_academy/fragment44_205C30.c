@@ -5,7 +5,7 @@
 #include "4F800.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-s16 func_8AC01354(void*, s32);
+// PORT: func_8AC01354 is declared in fragment43.h
 void func_8AF00130(s32);
 
 
@@ -29,7 +29,7 @@ const char D_8AF29AE0[] = "ogSetPage_ITEM_MENU() End\n";
 
 
 /* mkdraft:func_8AF179C0 begin */
-extern void func_8AC015B0(s16, s16, s32, s32, s16);
+// PORT: func_8AC015B0 is declared in fragment43.h
 
 s32 func_8AF179C0(s32 mode, void *record) {
     s16 x;
@@ -54,7 +54,7 @@ s32 func_8AF179C0(s32 mode, void *record) {
 /* mkdraft:func_8AF179C0 end */
 
 /* mkdraft:func_8AF17A5C begin */
-extern void func_8AC015B0(s16, s16, s32, s32, s16);
+// PORT: func_8AC015B0 is declared in fragment43.h
 
 s32 func_8AF17A5C(s32 mode, void *record) {
     s16 x;
@@ -252,13 +252,13 @@ extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct F
 extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
 extern s32 func_8004C4B0(s32 value);
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004E308();
-extern void func_8AC02C80(s32 arg0, s32 arg1, s32 arg2, void *arg3);
-extern void func_8AC05E40(s32 arg0, s32 arg1, s32 arg2);
-extern s32 func_8AC06D8C(s32 arg0, s32 arg1);
-extern void func_8AC06E98(void *arg0);
-extern s32 func_8AF003A8(s16 arg0);
-extern void func_8AF00504(s32);
+// PORT: func_8004E308 is declared in 4EE50.h
+// PORT: func_8AC02C80 is declared in fragment43.h
+/* PORT: func_8AC05E40 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC06E98 is declared in fragment43.h
+// PORT: func_8AF003A8 is declared in fragment44.h
+// PORT: func_8AF00504 is declared in fragment44.h
 
 extern void func_8AF013D8(void);
 
@@ -409,7 +409,7 @@ extern s16 D_8AF34FF4, D_8AF34FF6, D_8AF34FF8, D_8AF34FFA;
 
 
 
-extern void func_8AC06400(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC06400 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 
 s16 func_8AF18888(void) {
     s16 result = 19;

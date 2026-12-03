@@ -22,8 +22,8 @@ extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/s
 // PORT: func_8004E308 is declared in 4EE50.h
 extern void func_8AB00B98(u8 *, u32);
 extern int func_8AB023EC();
-extern void func_8AC05E40(void *, u32, u8 *);
-extern void *func_8AC06D8C(void *, u32, ...);
+// PORT: func_8AC05E40 is declared in fragment43.h
+// PORT: func_8AC06D8C is declared in fragment43.h
 
 // Pointed to by D_8AB1129C in .data; it opens this file's .rodata.
 const char D_8AB11A00[] = "\n";

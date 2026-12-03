@@ -22,7 +22,7 @@ s32 func_8AF244D0(void) {
     return var_v1;
 }
 
-extern s32 func_8AC004E0(s16);
+// PORT: func_8AC004E0 is declared in fragment43.h
 void func_8AF24508(s16 arg0) {
     u8 flags;
     u8 mask;
@@ -38,7 +38,7 @@ void func_8AF24508(s16 arg0) {
 }
 
 extern u8 func_80054794(void);
-extern s32 func_8AC004E0(s16);
+// PORT: func_8AC004E0 is declared in fragment43.h
 extern void func_800547F4(s32);
 extern void func_80051D64(s32, s32);
 extern void func_80054E48(s32);
@@ -303,17 +303,17 @@ extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct 
 extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
 extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
 
-extern void func_8AF00504(s16);
+// PORT: func_8AF00504 is declared in fragment44.h
 
-extern s32 func_8AF003A8(s16), func_8AC06D8C(s32,u32);
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 
-extern void func_8AC04744(void *,s32,u32,u32), func_8AC05E40(s32,u32,void *), func_8AC06400(void *,void *), func_8AC02C80(s32,u32,u32,void *);
+/* PORT: func_8AC05E40 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 
-extern void func_8004E308(void *,void (*)(void),void *);
+// PORT: func_8004E308 is declared in 4EE50.h
 
-extern void func_8AF013D8(void), func_8AC03AFC(void), func_8AC03C28(void), func_8AC00270(void);
+extern void func_8AF013D8(void);
 
-extern s32 Fragment43_TryGrantCompletionReward(s16);
+// PORT: Fragment43_TryGrantCompletionReward is declared in fragment43.h
 
 
 extern void *D_8AF3A664;
@@ -437,8 +437,8 @@ void func_8AF25908(void) {
     func_8AF24508(*entry);
 }
 
-extern void func_8AC007FC(void);
-extern void func_8AC063AC(s32 *, u16);
+// PORT: func_8AC007FC is declared in fragment43.h
+// PORT: func_8AC063AC is declared in fragment43.h
 s16 func_8AF25974(void) {
     s16 var_v0;
 
@@ -485,7 +485,7 @@ s16 func_8AF25974(void) {
 // PORT: D_8AF263C0 is declared in a header
 extern u8 *D_8AF2BDD8;
 extern void func_8AF00130(s32);
-extern s32 func_8AC004E0(s16);
+// PORT: func_8AC004E0 is declared in fragment43.h
 
 
 s16 func_8AF25A84(s16 arg0) {

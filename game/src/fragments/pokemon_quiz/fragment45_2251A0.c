@@ -451,8 +451,8 @@ s32 func_8AB01340(s16 arg0) {
     return result;
 }
 
-extern void func_8AC05E40(s32, void *, s32);
-extern void func_8AC06400(void *, void *);
+// PORT: func_8AC05E40 is declared in fragment43.h
+// PORT: func_8AC06400 is declared in fragment43.h
 void func_8AB01378(s32 arg0, void *arg1, s16 arg2) {
     void *temp_v0;
     void *temp_v1;
@@ -1710,17 +1710,17 @@ void func_8AB04038(void) {
 }
 
 extern void PokeIcon_InitResourceArchives(void);
-extern void func_8AC07A8C(void);
+// PORT: func_8AC07A8C is declared in fragment43.h
 extern void func_80035700(u32);
 extern u8 D_8AB12F00[];
-extern void func_8AC00DE8(void);
-extern void *func_8AC06D8C(void *, u32, ...);
-extern void func_8AC06400(void *, void *);
+// PORT: func_8AC00DE8 is declared in fragment43.h
+// PORT: func_8AC06D8C is declared in fragment43.h
+// PORT: func_8AC06400 is declared in fragment43.h
 extern u8 D_8AB14458[], D_8AB14468[], D_8AB144E0[], D_8AB14558[], D_8AB145D0[];
 extern u8 D_8AB14268[], D_8AB14278[], D_8AB142F0[], D_8AB14368[], D_8AB143E0[];
 extern u8 D_8AB127A8[];
 extern u8 D_8AB12BA8[];
-extern s32 func_8AC03AFC(s32, u8 *);
+// PORT: func_8AC03AFC is declared in fragment43.h
 
 extern u8 D_8AB12CC8[], D_8AB12D5C[], D_8AB12DF0[], D_8AB12E84[];
 extern s32 func_8AB01C88(s32, u8 *);
@@ -1734,7 +1734,7 @@ extern void func_8AB03CE8(void);
 // PORT: D_8AB1266C is declared in a header
 // PORT: D_8AB12670 is declared in a header
 // PORT: D_8AB12674 is declared in a header
-extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
+/* PORT: func_8004E308 is declared in 4EE50.h */ // PORT: void * where the definition takes a pointer
 void func_8AB04210(void) {
     void *s2;
     s32 i;
@@ -2104,7 +2104,7 @@ void func_8AB05254(void) {
 extern void func_800086A4(s32);
 extern s32 StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
-extern s32 func_80043678(u8 *);
+extern u8 *func_80043678(u8 *arg0);// PORT: as defined in game/src/43700.c
 extern void func_8AB04EE8(s32);
 void TextInterface_RunMainLoop(void) {
     s32 previous_state;

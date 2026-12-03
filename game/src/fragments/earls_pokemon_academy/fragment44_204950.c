@@ -14,11 +14,11 @@ void func_800498C4(void);
 void func_800499EC(void);
 void* func_8004B7A4(s32);
 s32 func_8004C4B0(s32);
-void func_8AC00738(void);
-void func_8AC007B8(s32, s32, s32, s32);
-void func_8AC05F00(void*);
-s32 func_8AC0665C(s16*, s16);
-s32 func_8AC0672C(void*, s16);
+// PORT: func_8AC00738 is declared in fragment43.h
+// PORT: func_8AC007B8 is declared in fragment43.h
+// PORT: func_8AC05F00 is declared in fragment43.h
+// PORT: func_8AC0665C is declared in fragment43.h
+// PORT: func_8AC0672C is declared in fragment43.h
 void func_8AF02F18(void*);
 
 
@@ -94,13 +94,13 @@ void func_8AF16878(u8 arg0, u8 arg1) {
     D_8AF341BF = arg1;
 }
 
-extern void *func_8AF00504(s16);
-extern s32 func_8AF003A8(s16);
-extern void func_8AC06E98(void *);
-extern s32 func_8AC06D8C(s32, s32);
-extern void func_8AC05ED4(s32, s32, s32);
-extern void func_8AC02C80(s32, s32, s32, void *);
-extern void func_8AC0651C(void *, s16, s16, s16, s16);
+// PORT: func_8AF00504 is declared in fragment44.h
+// PORT: func_8AF003A8 is declared in fragment44.h
+// PORT: func_8AC06E98 is declared in fragment43.h
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC05ED4 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC02C80 is declared in fragment43.h
+// PORT: func_8AC0651C is declared in fragment43.h
 // PORT: func_8004C874 is declared in port_types.h
 // PORT: func_8004C54C is declared in port_types.h
 extern void func_8AF02DA4(s32, s32);
@@ -179,9 +179,9 @@ void func_8AF169A4(void) {
 
 extern s32 func_8AF0326C(void *);
 extern void func_8AF00130(s32);
-extern void func_8AC0686C(void *, s16);
-extern void func_8AC0619C(s32 *, u16);
-extern void func_8AC06220(s32 *, u16);
+// PORT: func_8AC0686C is declared in fragment43.h
+// PORT: func_8AC0619C is declared in fragment43.h
+// PORT: func_8AC06220 is declared in fragment43.h
 s16 func_8AF16D2C(void) {
     s16 result = 0x11;
     unk_D_8AF27150 *state = D_8AF27150;
@@ -360,13 +360,13 @@ void func_8AF1722C(void) {
 }
 
 /* mkdraft:func_8AF17264 begin */
-extern s32 func_8AC06D8C(s32 arg0, s32 arg1);
-extern void func_8AC06E98(void *arg0);
-extern void func_8AC02C80(s32 arg0, s32 arg1, s32 arg2, void *arg3);
-extern void func_8AC05ED4(s32 arg0, s32 arg1, s32 arg2);
-extern void func_8AC0651C(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
-extern s32 func_8AF003A8(s16 arg0);
-extern void *func_8AF00504(s16);
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC06E98 is declared in fragment43.h
+// PORT: func_8AC02C80 is declared in fragment43.h
+/* PORT: func_8AC05ED4 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC0651C is declared in fragment43.h
+// PORT: func_8AF003A8 is declared in fragment44.h
+// PORT: func_8AF00504 is declared in fragment44.h
 
 
 void func_8AF17264(void) {
@@ -426,9 +426,9 @@ loop_1:
 /* mkdraft:func_8AF17264 end */
 
 /* mkdraft:func_8AF174DC begin */
-extern void func_8AC007FC(void);
-extern s32 func_8AC0660C(s16);
-extern s32 func_8AC06630(s16, void *);
+// PORT: func_8AC007FC is declared in fragment43.h
+// PORT: func_8AC0660C is declared in fragment43.h
+// PORT: func_8AC06630 is declared in fragment43.h
 
 s16 func_8AF174DC(void) {
     s16 result;
@@ -477,8 +477,8 @@ s16 func_8AF174DC(void) {
 }
 /* mkdraft:func_8AF174DC end */
 
-extern void func_8AC04418(s32, s32, s32, s32);
-extern void func_8AC0077C(s32, s32, s32, s32);
+// PORT: func_8AC04418 is declared in fragment43.h
+// PORT: func_8AC0077C is declared in fragment43.h
 
 void func_8AF176C4(void) {
     // Function-scope static: retail reloads it with separate lui/lh and lui/sh.

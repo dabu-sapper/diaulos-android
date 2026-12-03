@@ -4693,15 +4693,14 @@ extern s16 D_8AC0851E;
 extern s16 D_8AC08520;
 extern s16 D_8AC08522;
 extern s32 D_8AC08524;
-extern void* D_8AC08528;
+extern struct UiNode *D_8AC08528[100]; // the 'WPnn' nodes of the page (func_8AC00DF4)
 extern s16 D_8AC086B8;
 extern s32 D_8AC086C0[];
 extern s16 D_8AC08790;
 extern u8 D_8AC08798[];
 extern s16 D_8AC099B8;
 extern s16 D_8AC099BA;
-extern u8 D_8AC099BC;
-extern s16 D_8AC099BE;
+extern s16 D_8AC099BC[2]; // the draw origin (func_800504BC): x, y
 extern s16 D_8AC099C0;
 extern s16 D_8AC099C2;
 extern s16 D_8AC099C4;
