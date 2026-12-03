@@ -80,7 +80,6 @@ void func_8410A6A4(void) {
 }
 
 extern s32 func_8410580C(s32, u8 *, s32);
-extern s32 D_841911E4;
 void func_8410A884(void) {
     func_8410A444();
     if (D_84190410 == 0) {
@@ -96,10 +95,10 @@ void func_8410A884(void) {
         Geo_RenderRootNode(D_84190210);
     }
     if (D_841910E1 & 0x10) {
-        if (*(s16 *)((u8 *)D_841911E4 + 0x9C) != 0) {
-            Ui_DrawGradientQuad(0, *(s16 *)((u8 *)D_841911E4 + 0x9C) - 1, 320, 2, &D_84183870, &D_84183874);
+        if (D_841911E4->unk_9C != 0) {
+            Ui_DrawGradientQuad(0, D_841911E4->unk_9C - 1, 320, 2, &D_84183870, &D_84183874);
         } else {
-            Ui_DrawGradientQuad(*(s16 *)((u8 *)D_841911E4 + 0x9A) - 1, 0, 2, 240, &D_84183870, &D_84183874);
+            Ui_DrawGradientQuad(D_841911E4->unk_9A - 1, 0, 2, 240, &D_84183870, &D_84183874);
         }
     }
 }

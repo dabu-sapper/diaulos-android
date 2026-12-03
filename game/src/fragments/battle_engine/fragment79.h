@@ -45,9 +45,9 @@ typedef struct ActivePokemon {
     /* 0x602 */ s16 unk_602;
     /* 0x604 */ s16 unk_604;
     /* 0x606 */ s16 unk_606;
-    /* 0x608 */ f32 unk_608;
+    /* 0x608 */ f32 launchSpeed;
     /* 0x60C */ f32 unk_60C;
-    /* 0x610 */ f32 unk_610;
+    /* 0x610 */ f32 swayDamping;
     /* 0x614 */ char unk614[0x2];
     /* 0x616 */ s8 unk_616;
     /* 0x617 */ s8 unk_617;
@@ -184,10 +184,62 @@ typedef struct unk_D_841844D0 {
     f32 unk18;
 } unk_D_841844D0;
 
-typedef struct {
-    s32 context;
-    void (*update)(u8 *, s32);
-} BattleCameraStage;
+// One of a camera controller's seven per-frame steps: update(camera, context), context being the side's actor
+typedef void (*BattleCameraStep)(u8 *camera, ActivePokemon *context);
+typedef struct BattleCameraStage {
+    /* 0x00 */ ActivePokemon *context;
+    /* 0x04 */ BattleCameraStep update;
+} BattleCameraStage; // N64 size = 0x8
+
+// D_8418414C: 32 sets of seven steps (func_84111348 / func_841113F8 copy one into a controller)
+typedef struct BattleCameraStepSet {
+    /* 0x00 */ BattleCameraStep steps[7];
+} BattleCameraStepSet; // N64 size = 0x1C
+
+// D_841911E0 / D_841911E4: each side's camera controller (main_pool_alloc(0xA4) in func_8410B27C);
+// D_841911E8 is the one being updated (func_8410B330 finds it by camera). Offsets in comments are N64 ones.
+typedef struct BattleCameraController {
+    /* 0x00 */ u8 *camera; // func_8410B27C's arg0 / arg1
+    /* 0x04 */ BattleCameraStage stages[7]; // run by BattleAnim_RunCameraStageCallbacks
+    /* 0x3C */ s16 unk_3C;
+    /* 0x3E */ s16 unk_3E;
+    /* 0x40 */ f32 unk_40;
+    /* 0x44 */ f32 unk_44;
+    /* 0x48 */ f32 unk_48;
+    /* 0x4C */ f32 unk_4C;
+    /* 0x50 */ f32 unk_50;
+    /* 0x54 */ f32 unk_54;
+    /* 0x58 */ f32 unk_58;
+    /* 0x5C */ f32 unk_5C;
+    /* 0x60 */ f32 unk_60;
+    /* 0x64 */ f32 unk_64;
+    /* 0x68 */ f32 unk_68;
+    /* 0x6C */ f32 unk_6C;
+    /* 0x70 */ f32 unk_70;
+    /* 0x74 */ f32 unk_74;
+    /* 0x78 */ f32 unk_78;
+    /* 0x7C */ f32 unk_7C;
+    /* 0x80 */ f32 unk_80;
+    /* 0x84 */ f32 unk_84;
+    /* 0x88 */ f32 unk_88;
+    /* 0x8C */ f32 unk_8C;
+    /* 0x90 */ s16 unk_90;
+    /* 0x92 */ s16 unk_92;
+    /* 0x94 */ s16 unk_94;
+    /* 0x96 */ s16 unk_96;
+    /* 0x98 */ s16 unk_98;
+    /* 0x9A */ s16 unk_9A;
+    /* 0x9C */ s16 unk_9C;
+    /* 0x9E */ s16 unk_9E;
+    /* 0xA0 */ s16 unk_A0;
+    /* 0xA2 */ s16 unk_A2;
+} BattleCameraController; // N64 size = 0xA4
+
+extern BattleCameraController *D_841911E0; // 1P's
+extern BattleCameraController *D_841911E4; // 2P's
+extern BattleCameraController *D_841911E8; // the one being updated
+extern BattleCameraStep D_84184148;        // a step that does nothing (a finished step is set to it)
+extern BattleCameraStepSet D_8418414C[32];
 
 typedef struct {
     s16 unk_00;
@@ -211,18 +263,6 @@ typedef struct unk_D_84193DD0_entry {
     /* 0x02 */ u16 unk_02;
     /* 0x04 */ u8 unk_04[12];
 } unk_D_84193DD0_entry; // size = 0x10
-
-typedef struct unk_func_841204BC {
-    /* 0x000 */ u8 unk_000[0x20];
-    /* 0x020 */ s16 rotationY;
-    /* 0x024 */ Vec3f unk_024;
-    /* 0x030 */ u8 unk_030[0x5C0];
-    /* 0x5F0 */ Vec3f unk_5F0;
-    /* 0x5FC */ u8 unk_5FC[0xC];
-    /* 0x608 */ f32 launchSpeed;
-    /* 0x60C */ f32 unk_60C;
-    /* 0x610 */ f32 swayDamping;
-} unk_func_841204BC;
 
 typedef struct ActorOscillationStep {
     s16 unk_00;
@@ -1005,7 +1045,7 @@ f32 func_841095DC(void);
 void func_84109630(ActivePokemon *arg0, Vec3f *pos);
 void func_84109780(void *position);
 s32 func_841097E4(s32 arg0);
-void func_84109A18(u8 *arg0, Vec3f *pos);
+void func_84109A18(ActivePokemon *arg0, Vec3f *pos);
 void func_84109B9C(u8 *arg0);
 s32 func_84109BC0(s32 arg0, u8 *arg1);
 s32 func_84109E18(s32 arg0, u8 *arg1);
@@ -1026,20 +1066,20 @@ void func_8410B1CC(void);
 void func_8410B224(void);
 void func_8410B27C(u8 *arg0, u8 *arg1);
 void func_8410B2DC(u8 *arg0, u8 *arg1);
-u8 * func_8410B330(u8 *arg0);
+BattleCameraController *func_8410B330(u8 *arg0);
 void func_8410B594(u8 *arg0);
-void func_8410B60C(u8 *arg0, void *arg1, u8 *arg2, u8 *arg3);
-void func_8410B704(u8 *arg0, void *arg1, u8 *arg2, u8 *arg3);
+void func_8410B60C(u8 *arg0, void *arg1, BattleCameraController *arg2, u8 *arg3);
+void func_8410B704(u8 *arg0, void *arg1, BattleCameraController *arg2, u8 *arg3);
 void func_8410C304(u8 *arg0, ActivePokemon *arg1, s32 arg2);
-void func_8410C840(u8 *arg0, void *arg1, u8 *arg2, u8 *arg3);
+void func_8410C840(u8 *arg0, void *arg1, BattleCameraController *arg2, u8 *arg3);
 void func_8410CD3C(u8 *arg0, ActivePokemon *arg1, s32 arg2);
 void BattleAnim_UpdateCameraHeightTarget(u8 *arg0, u8 *arg1);
 void BattleAnim_ModelDispatch_024(u8 *arg0, s32 arg1);
 void func_8410D174(u8 *arg0, void *arg1);
-void BattleAnim_AdjustCameraDistanceMild(u8 *arg0, f32 distance, s16 angle_x, s16 angle_y, u8 *origin, u8 *target);
-void BattleAnim_AdjustCameraDistanceLowerBands(u8 *arg0, f32 distance, s16 angle_x, s16 angle_y, u8 *origin, u8 *target);
-void BattleAnim_AdjustCameraDistanceStrong(u8 *arg0, f32 distance, s16 angle_x, s16 angle_y, u8 *origin, u8 *target);
-void BattleAnim_AdjustCameraDistance(u8 *arg0, f32 distance, s16 pitch, s16 angle, u8 *from, u8 *to);
+void BattleAnim_AdjustCameraDistanceMild(BattleCameraController *arg0, f32 distance, s16 angle_x, s16 angle_y, u8 *origin, u8 *target);
+void BattleAnim_AdjustCameraDistanceLowerBands(BattleCameraController *arg0, f32 distance, s16 angle_x, s16 angle_y, u8 *origin, u8 *target);
+void BattleAnim_AdjustCameraDistanceStrong(BattleCameraController *arg0, f32 distance, s16 angle_x, s16 angle_y, u8 *origin, u8 *target);
+void BattleAnim_AdjustCameraDistance(BattleCameraController *arg0, f32 distance, s16 pitch, s16 angle, u8 *from, u8 *to);
 void func_8410E688(u8 *arg0, ActivePokemon *arg1);
 void func_8410E7D0(u8 *arg0, ActivePokemon *arg1);
 void func_8410E8E4(u8 *arg0, ActivePokemon *arg1);
@@ -1117,9 +1157,9 @@ void BattleAnim_RunObjectCallbacks(ActivePokemon *arg0);
 void func_841126C8(ActivePokemon *arg0);
 void func_84112704(ActivePokemon *arg0);
 void BattleAnim_LoadModelResource(ActivePokemon *arg0);
-void func_8411281C(u8 *arg0);
+void func_8411281C(ActivePokemon *arg0);
 void func_8411283C(ActivePokemon *arg0);
-void func_8411293C(ActivePokemon *arg0, u8 *arg1, s16 arg2);
+void func_8411293C(ActivePokemon *arg0, S1_unk_D_86002F58_004_000 *arg1, s16 arg2);
 void func_841129E8(ActivePokemon *arg0, s16 arg1, s32 arg2);
 void func_84112A40(ActivePokemon *arg0);
 void func_84112B44(ActivePokemon *arg0);
