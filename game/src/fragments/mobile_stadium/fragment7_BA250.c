@@ -2216,7 +2216,7 @@ void Fragment7_HandleTeamActions(Fragment7TeamActionState *state, s32 selection)
 }
 
 extern s32 func_8005DA1C(s32);
-extern s32 func_8005DC48(s32, s32);
+extern s8 *func_8005DC48(s32, void *);
 extern u8 *func_80060D70(u8 *, s8 *);
 extern void func_80051864(void *, void *);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
@@ -2228,7 +2228,7 @@ void Fragment7_BuildControllerTeam(Fragment7ExportTeam *destination, Fragment7Ex
     controller = source->controller;
     if (controller >= 0 && controller < 4) {
         destination->trainer_id = func_8005DA1C(controller);
-        func_80060D70(destination->name, (s8 *)func_8005DC48(source->controller, (s32)name));
+        func_80060D70(destination->name, func_8005DC48(source->controller, name));
     } else {
         destination->trainer_id = 0;
         func_80060D70(destination->name, D_8300F920);
@@ -2436,7 +2436,7 @@ void func_83008290(void *arg0v, void *arg1v) {
     }
     if ((selection >= 0) && (selection < 4)) {
         *(s16 *)((u8 *)arg0v + 0xC) = func_8005DA1C(selection);
-        func_8005DC48(selection, (s32)arg0v);
+        func_8005DC48(selection, arg0v);
     } else {
         *(s16 *)((u8 *)arg0v + 0xC) = 0;
         // FAKE: a plain u8 assignment loads D_8300F924 through a fresh address

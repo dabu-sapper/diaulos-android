@@ -1403,6 +1403,7 @@ char *func_816087C8(u8 *arg0) {
         case 2:
             return func_8004C874(13, 30);
     }
+    return (char *)(uintptr_t)gender; // PORT: v0 still holds the gender byte
 }
 
 extern s32 func_80064474(u8, u16);

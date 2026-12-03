@@ -800,7 +800,7 @@ u8 LabPC_OpenEvolutionView(s32 kind, u8 *pokemon, s8 slot, s32 context,
     *(s32 *)(D_88904190 + 284) = context;
     *(void (**)(void))(D_88904190 + 304) = done;
     HAL_Strcpy((s8 *)(D_88904190 + 108), (s8 *)(pokemon + 52));
-    func_8005DC48(slot, (s32)(D_88904190 + 140));
+    func_8005DC48(slot, D_88904190 + 140);
     func_88902624(kind, pokemon, slot);
     *(u8 *)(D_88904190 + 300) = 3;
     *(u8 *)(D_88904190 + 296) = 0;

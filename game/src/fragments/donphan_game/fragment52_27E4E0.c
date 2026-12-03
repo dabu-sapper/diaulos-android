@@ -1373,6 +1373,7 @@ s32 func_86403CB4() {
     while (node != NULL) {
         node = *(void **)((u8 *)node + 4);
     }
+    return 0; // PORT: v0 is the walk's cursor, NULL at the end
 }
 
 s32 func_86403CDC(void *arg0, void *arg1, f32 arg2) {

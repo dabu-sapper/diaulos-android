@@ -419,6 +419,8 @@ extern void AudioSequence_Disable(void *);
 extern void func_8001F7F0(void *);
 /* Bitfield view of the slot byte at offset 0: bit 7 is set and bit 6 cleared
    when the slot becomes active (the 0x80/0xBF masks in this function). */
+// PORT: v0 falls through as func_8001510C's / func_8001F7F0's last call; only func_80014A18 / func_80014A5C forward it,
+// and every caller of those discards it.
 s32 func_80014AA8(s32 arg0, s32 arg1, s32 arg2) {
     u8 *obj;
     s32 index;

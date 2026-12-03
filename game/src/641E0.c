@@ -207,9 +207,9 @@ s32 Pokemon_CanLearnGen1Machine(u8 species, u8 machine)
     return 0;
 }
 
-void func_80063EE4(u8 arg0, u8 arg1) {
+s32 func_80063EE4(u8 arg0, u8 arg1) { // PORT: was void; callers read v0
     u8 a = arg0;
-    func_80063CC4(a, func_80063044(arg1));
+    return func_80063CC4(a, func_80063044(arg1));
 }
 
 s32 func_80063F18(u8 arg0, u8 arg1) {
@@ -388,7 +388,7 @@ s32 func_8006461C(s32 arg0) { s32 temp_v0 = arg0 & 0xFF; s32 *value = &arg0; if 
 s32 func_80064650(arg0, arg1) u16 arg0; u8 arg1; { s32 value = arg1; if (arg0 == 0) return 1; if (value == 0) return 0; if (value & 7) return 2; if (value & 8) return 3; if (value & 0x10) return 4; if (value & 0x20) return 5; return 6; }
 
 s32 func_80064650();
-void func_800646C8(s32 arg0, s32 arg1) { s32 *p0 = &arg0; s32 *p1 = &arg1; func_8004C874(0xE, func_80064650((*p0) & 0xFFFF, (*p1) & 0xFF)); }
+const char *func_800646C8(s32 arg0, s32 arg1) { s32 *p0 = &arg0; s32 *p1 = &arg1; return func_8004C874(0xE, func_80064650((*p0) & 0xFFFF, (*p1) & 0xFF)); } // PORT: was void; callers read v0
 
 s32 func_80064700(s32 arg0) {
     s32 *ptr = &arg0;
