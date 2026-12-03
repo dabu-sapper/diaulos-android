@@ -3321,7 +3321,7 @@ extern unsigned char D_87E1A5CC[];
 extern unsigned char D_87E1A5D0[];
 extern unsigned char D_87E1A5D4[];
 LIFT_STORAGE(D_87E1A5E4, 16);
-LIFT_STORAGE(D_87E1A5EC, 464);
+LIFT_STORAGE(D_87E1A5EC, 644);
 extern unsigned char D_87E1A620[];
 extern unsigned char D_87E1A684[];
 extern unsigned char D_87E1A6E8[];
@@ -3329,14 +3329,27 @@ extern unsigned char D_87E1A74C[];
 extern unsigned char D_87E1A76C[];
 extern unsigned char D_87E1A784[];
 extern unsigned char D_87E1A798[];
-LIFT_STORAGE(D_87E1A800, 56);
+extern unsigned char D_87E1A7BC[];
+extern unsigned char D_87E1A7C8[];
+extern unsigned char D_87E1A800[];
 extern unsigned char D_87E1A81C[];
+extern unsigned char D_87E1A838[];
+extern unsigned char D_87E1A844[];
+extern unsigned char D_87E1A850[];
+extern unsigned char D_87E1A860[];
 LIFT_STORAGE(D_87E1A870, 96);
-LIFT_STORAGE(D_87E1A8A0, 56);
+LIFT_STORAGE(D_87E1A8A0, 232);
 extern unsigned char D_87E1A8BC[];
+extern unsigned char D_87E1A8D8[];
+extern unsigned char D_87E1A8F8[];
+extern unsigned char D_87E1A934[];
 LIFT_STORAGE(D_87E1A988, 48);
-LIFT_STORAGE(D_87E1A9A0, 56);
+LIFT_STORAGE(D_87E1A9A0, 112);
 extern unsigned char D_87E1A9BC[];
+extern unsigned char D_87E1A9D8[];
+extern unsigned char D_87E1A9E4[];
+extern unsigned char D_87E1A9F0[];
+extern unsigned char D_87E1AA00[];
 LIFT_STORAGE(D_87E1AA10, 96);
 LIFT_STORAGE(D_87E1AA40, 776);
 extern unsigned char D_87E1AA4C[];
@@ -6052,13 +6065,13 @@ const LiftType gLiftTypes[] = {
     { 28, 40, 1619, 3 }, // r:Unk86B181F0@fragment61.h:41
     { 396, 396, 1622, 3 }, // r:Unk86B_18C@fragment61.h:39
     { 24, 24, 1625, 3 }, // r:Unk86B_18@fragment61.h:37
-    { 12, 12, 1628, 1 }, // r:struct unk_func_87E04400@fragment63.h:501
+    { 12, 12, 1628, 1 }, // r:struct unk_func_87E04400@fragment63.h:505
     { 8, 16, 1629, 1 }, // ap:r:struct MinigameSelectPokemonPose@fragment63.h:132[2]
     { 68, 68, 1630, 5 }, // r:struct MinigameSelectPokemonPose@fragment63.h:132
     { 8, 16, 1635, 2 }, // r:struct MinigameSelectSequence@fragment63.h:29
     { 52, 52, 1637, 1 }, // as4u[13]
-    { 4, 8, 1638, 1 }, // p:r:struct unk_D_87E1BA20@fragment63.h:1052
-    { 12584, 15656, 1639, 341 }, // r:struct unk_D_87E1BA20@fragment63.h:1052
+    { 4, 8, 1638, 1 }, // p:r:struct unk_D_87E1BA20@fragment63.h:1056
+    { 12584, 15656, 1639, 341 }, // r:struct unk_D_87E1BA20@fragment63.h:1056
     { 396, 464, 1980, 37 }, // r:struct MinigameModelSlot@fragment64_shared.h:50
     { 152, 160, 2017, 4 }, // r:struct MinigameSelectCard@fragment63.h:74
     { 20, 32, 2021, 4 }, // r:struct unk_func_87E03470@fragment63.h:323
@@ -12460,14 +12473,27 @@ const LiftSym gLiftSyms[] = {
     { 0x87E1A76C, 0x18, 6, 2, 62, 0, 0x1A76C, D_87E1A76C }, // D_87E1A76C
     { 0x87E1A784, 0x14, 5, 2, 62, 0, 0x1A784, D_87E1A784 }, // D_87E1A784
     { 0x87E1A798, 0x24, 9, 2, 62, 0, 0x1A798, D_87E1A798 }, // D_87E1A798
+    { 0x87E1A7BC, 0xC, 3, 2, 62, 0, 0x1A7BC, D_87E1A7BC }, // D_87E1A7BC
+    { 0x87E1A7C8, 0x38, 14, 2, 62, 0, 0x1A7C8, D_87E1A7C8 }, // D_87E1A7C8
     { 0x87E1A800, 0x1C, 7, 6, 62, 0, 0x1A800, D_87E1A800 }, // D_87E1A800
     { 0x87E1A81C, 0x1C, 7, 6, 62, 0, 0x1A81C, D_87E1A81C }, // D_87E1A81C
+    { 0x87E1A838, 0xC, 3, 2, 62, 0, 0x1A838, D_87E1A838 }, // D_87E1A838
+    { 0x87E1A844, 0xC, 3, 2, 62, 0, 0x1A844, D_87E1A844 }, // D_87E1A844
+    { 0x87E1A850, 0x10, 4, 2, 62, 0, 0x1A850, D_87E1A850 }, // D_87E1A850
+    { 0x87E1A860, 0x10, 4, 2, 62, 0, 0x1A860, D_87E1A860 }, // D_87E1A860
     { 0x87E1A870, 0x30, 6, 508, 62, 0, 0x1A870, D_87E1A870 }, // D_87E1A870
     { 0x87E1A8A0, 0x1C, 7, 6, 62, 0, 0x1A8A0, D_87E1A8A0 }, // D_87E1A8A0
     { 0x87E1A8BC, 0x1C, 7, 6, 62, 0, 0x1A8BC, D_87E1A8BC }, // D_87E1A8BC
+    { 0x87E1A8D8, 0x20, 8, 2, 62, 0, 0x1A8D8, D_87E1A8D8 }, // D_87E1A8D8
+    { 0x87E1A8F8, 0x3C, 15, 2, 62, 0, 0x1A8F8, D_87E1A8F8 }, // D_87E1A8F8
+    { 0x87E1A934, 0x54, 21, 2, 62, 0, 0x1A934, D_87E1A934 }, // D_87E1A934
     { 0x87E1A988, 0x18, 3, 508, 62, 0, 0x1A988, D_87E1A988 }, // D_87E1A988
     { 0x87E1A9A0, 0x1C, 7, 6, 62, 0, 0x1A9A0, D_87E1A9A0 }, // D_87E1A9A0
     { 0x87E1A9BC, 0x1C, 7, 6, 62, 0, 0x1A9BC, D_87E1A9BC }, // D_87E1A9BC
+    { 0x87E1A9D8, 0xC, 3, 2, 62, 0, 0x1A9D8, D_87E1A9D8 }, // D_87E1A9D8
+    { 0x87E1A9E4, 0xC, 3, 2, 62, 0, 0x1A9E4, D_87E1A9E4 }, // D_87E1A9E4
+    { 0x87E1A9F0, 0x10, 4, 2, 62, 0, 0x1A9F0, D_87E1A9F0 }, // D_87E1A9F0
+    { 0x87E1AA00, 0x10, 4, 2, 62, 0, 0x1AA00, D_87E1AA00 }, // D_87E1AA00
     { 0x87E1AA10, 0x30, 6, 508, 62, 0, 0x1AA10, D_87E1AA10 }, // D_87E1AA10
     { 0x87E1AA40, 0xC, 12, 0, 62, 0, 0x1AA40, D_87E1AA40 }, // D_87E1AA40
     { 0x87E1AA4C, 0x34, 13, 6, 62, 0, 0x1AA4C, D_87E1AA4C }, // D_87E1AA4C
@@ -14677,7 +14703,7 @@ const LiftSym gLiftSyms[] = {
     { 0x8FD02198, 0x110, 272, 0, 86, 0, 0x2198, D_8FD02198 }, // D_8FD02198
     { 0x8FD022A8, 0x3B8, 476, 14, 86, 0, 0x22A8, D_8FD022A8 }, // D_8FD022A8
 };
-const uint32_t gLiftSymCount = 5541;
+const uint32_t gLiftSymCount = 5554;
 
 const LiftImage gLiftImages[] = {
     { "resident", 0x80000400, 0x0 },
