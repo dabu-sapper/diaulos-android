@@ -383,6 +383,7 @@ void unplace();
 // those addresses (battle-engine link addresses are relocated), one line "K <frame> <addr> ra=<ra> sp=<sp> a0..a3
 // [<off>=<word at sp+off>...]" (when does a function run, what does it get). ARES_REF_PEEK_AT=@<file>: the list from a
 // file (one per line); with ARES_REF_PEEK_CHANGED=1 a line is written only when the words differ from the last line's.
+// ARES_REF_PEEK_FRAMES=<first>-<last> limits the lines to those route frames (for calls made many times a frame).
 // Besides sp offsets, an item can be an absolute address (0x8xxxxxxx) or "a<off>": the word at a0 + off.
 FILE* gPeekLog = nullptr;
 struct Peek { u32 link; std::vector<long long> offs; };
@@ -390,6 +391,7 @@ const long long kPeekA0 = 1LL << 40;
 std::vector<Peek> gPeeks;
 bool gPeekChanged = false;
 std::vector<u32> gPeekLast;
+u64 gPeekFirst = 0, gPeekLastFrame = ~0ull;
 bool inBattle(u32 link) { return link >= kLinkBase && link < kLinkBase + 0x100000; }
 u32 peekAddress(u32 link) { return inBattle(link) ? rt(link) : link; }
 u32 peekWord(long long o, u32 sp) {
@@ -423,7 +425,7 @@ bool hook(u32 address) {
         else if (gBase && vaddr < gBase + gBaseSize && gBase < vaddr + size) unplace(); // other code over the old place
         return false;
     }
-    if (gPeekLog) {
+    if (gPeekLog && gFrame >= gPeekFirst && gFrame <= gPeekLastFrame) {
         for (auto& pk : gPeeks) {
             if (address != peekAddress(pk.link)) continue;
             u32 sp = (u32)cpu.ipu.r[29].u64;
@@ -547,6 +549,10 @@ void init() {
             for (char& c : at) if (c == '\n' || c == ' ') c = ',';
         }
         gPeekChanged = getenv("ARES_REF_PEEK_CHANGED") != nullptr;
+        if (const char* r = getenv("ARES_REF_PEEK_FRAMES")) {
+            gPeekFirst = strtoull(r, nullptr, 10);
+            if (const char* dash = strchr(r, '-')) gPeekLastFrame = strtoull(dash + 1, nullptr, 10);
+        }
         std::stringstream all(at);
         std::string item;
         while (std::getline(all, item, ',')) {

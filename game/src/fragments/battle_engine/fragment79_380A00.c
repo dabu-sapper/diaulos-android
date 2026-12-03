@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "port_endian.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 ModelAnim_IsFinished(void*);
@@ -889,6 +890,8 @@ void BattleAnim_LoadCameraTrackResource(u8 arg0) {
     D_841911F9 = arg0;
     rom = D_49B780 + (D_84183A90[D_841911F9] & 0xFFFFFF);
     func_80003F74(D_84190520, rom, rom + D_841851BC[D_841911F9][12], 0); // PORT: was D_841851D4[n][0], the same halfword
+    // PORT: the track is six channels of s16 keyframes (func_8410BDA0), big-endian in ROM: swap them to host order.
+    Port_SwapHalves(D_84190520, (u16)D_841851BC[D_841911F9][12] / 2);
 }
 
 extern u8 D_49B780[];
@@ -1214,7 +1217,7 @@ extern s32 func_8411DC80(u16, s32 *, s32);
 void func_84114804(ActivePokemon *arg0) {
     u8 id;
     if ((arg0->unk_7EC & 1) == 0) {
-        BattleAnim_SelectCameraPreset(D_841911E0, *(u16 *)(D_841849B6 + (arg0->unk_618 * 8)));
+        BattleAnim_SelectCameraPreset(D_841911E0, Port_ReadBE16(D_841849B6 + (arg0->unk_618 * 8))); // PORT: BE read (raw ROM bytes in the lifted D_841844D0 block; native reads gave 0x2800 for 40)
         id = arg0->unk_618;
         if (id == 0x39) { arg0->unk_61F = 10; }
         else if (id == 0x42) { arg0->unk_61F = 4; }
@@ -1754,16 +1757,16 @@ void func_84116010(ActivePokemon *arg0) {
             index = 0x104;
         }
         if (*(u16 *)(D_84193DD0 + 4) == 0x16) {
-            BattleAnim_SelectCameraPreset(D_841911E0, D_84185196);
+            BattleAnim_SelectCameraPreset(D_841911E0, Port_ReadBE16((const u8 *)&D_84185196)); // PORT: BE read (raw ROM bytes in the lifted D_841844D0 block; native reads gave 0x2800 for 40)
         }
         if (*(u16 *)(D_84193DD0 + 4) == 0x17) {
-            BattleAnim_SelectCameraPreset(D_841911E0, D_8418519E);
+            BattleAnim_SelectCameraPreset(D_841911E0, Port_ReadBE16((const u8 *)&D_8418519E)); // PORT: BE read (raw ROM bytes in the lifted D_841844D0 block; native reads gave 0x2800 for 40)
         }
         if (*(u16 *)(D_84193DD0 + 4) == 0x18) {
-            BattleAnim_SelectCameraPreset(D_841911E0, D_841851A6);
+            BattleAnim_SelectCameraPreset(D_841911E0, Port_ReadBE16((const u8 *)&D_841851A6)); // PORT: BE read (raw ROM bytes in the lifted D_841844D0 block; native reads gave 0x2800 for 40)
         }
         if (*(u16 *)(D_84193DD0 + 4) == 0x19) {
-            BattleAnim_SelectCameraPreset(D_841911E0, D_841851AE);
+            BattleAnim_SelectCameraPreset(D_841911E0, Port_ReadBE16((const u8 *)&D_841851AE)); // PORT: BE read (raw ROM bytes in the lifted D_841844D0 block; native reads gave 0x2800 for 40)
         }
         arg0->unk_61F = 0xFF;
         BattleAnim_ApplyAnimationRecord(arg0, index);
@@ -1907,7 +1910,7 @@ void BattleAnim_Dispatch_156(ActivePokemon *arg0) {
         arg0->unk_7F6 = 1;
         arg0->unk_7E8 = 0;
         BattleAnim_SelectCameraPreset(D_841911E0,
-            *(u16 *)((u8 *)D_841849B6 + (arg0->unk_618 << 3)));
+            Port_ReadBE16(D_841849B6 + (arg0->unk_618 << 3))); // PORT: BE read (raw ROM bytes in the lifted D_841844D0 block; native reads gave 0x2800 for 40)
         func_84111348(arg0, 0);
 arg0->callbacks[D_841911F4] = D_84183D50;
     }
@@ -2122,15 +2125,15 @@ void BattleAnim_ConfigureAnimationCamera(ActivePokemon *arg0) {
     switch (*(u16 *)(D_84193DD0 + 4)) {
     case 16: case 20: case 75: BattleAnim_SelectCameraPreset(D_841911E0, 40); break;
     case 17: D_841911E0->unk_98 = D_84183BDC[func_8003570C() % 6]; break;
-    case 13: BattleAnim_SelectCameraPreset(D_841911E0, *(u16 *)(D_841849BA + arg0->unk_618 * 8)); break;
-    case 15: BattleAnim_SelectCameraPreset(D_841911E0, *(u16 *)(D_841849BA + arg0->unk_618 * 8)); break;
+    case 13: BattleAnim_SelectCameraPreset(D_841911E0, Port_ReadBE16(D_841849BA + arg0->unk_618 * 8)); break; // PORT: BE read (raw ROM bytes in the lifted D_841844D0 block; native reads gave 0x2800 for 40)
+    case 15: BattleAnim_SelectCameraPreset(D_841911E0, Port_ReadBE16(D_841849BA + arg0->unk_618 * 8)); break; // PORT: BE read (raw ROM bytes in the lifted D_841844D0 block; native reads gave 0x2800 for 40)
     case 21: D_841911E0->unk_98 = 3; break;
-    case 14: case 59: BattleAnim_SelectCameraPreset(D_841911E0, *(u16 *)(D_841849BA + arg0->unk_618 * 8)); break;
+    case 14: case 59: BattleAnim_SelectCameraPreset(D_841911E0, Port_ReadBE16(D_841849BA + arg0->unk_618 * 8)); break; // PORT: BE read (raw ROM bytes in the lifted D_841844D0 block; native reads gave 0x2800 for 40)
     case 18: D_841911E0->unk_98 = 3; break;
-    case 11: BattleAnim_SelectCameraPreset(D_841911E0, *(u16 *)(D_841849BA + arg0->unk_618 * 8)); break;
-    case 12: BattleAnim_SelectCameraPreset(D_841911E0, *(u16 *)(D_841849BA + arg0->unk_618 * 8)); break;
+    case 11: BattleAnim_SelectCameraPreset(D_841911E0, Port_ReadBE16(D_841849BA + arg0->unk_618 * 8)); break; // PORT: BE read (raw ROM bytes in the lifted D_841844D0 block; native reads gave 0x2800 for 40)
+    case 12: BattleAnim_SelectCameraPreset(D_841911E0, Port_ReadBE16(D_841849BA + arg0->unk_618 * 8)); break; // PORT: BE read (raw ROM bytes in the lifted D_841844D0 block; native reads gave 0x2800 for 40)
     case 19: D_841911E0->unk_98 = 22; break;
-    default: BattleAnim_SelectCameraPreset(D_841911E0, *(u16 *)(D_841849BA + arg0->unk_618 * 8)); break;
+    default: BattleAnim_SelectCameraPreset(D_841911E0, Port_ReadBE16(D_841849BA + arg0->unk_618 * 8)); break; // PORT: BE read (raw ROM bytes in the lifted D_841844D0 block; native reads gave 0x2800 for 40)
     }
 }
 
@@ -3841,7 +3844,7 @@ void func_8411B070(ActivePokemon *arg0) {
     if (func_84113430(arg0)) {
         arg0->unk_7E8 = 0;
         func_8411AF6C(arg0);
-        BattleAnim_SelectCameraPreset(D_841911E0, *(u16 *)(D_841849B6 + arg0->unk_618 * 8));
+        BattleAnim_SelectCameraPreset(D_841911E0, Port_ReadBE16(D_841849B6 + arg0->unk_618 * 8)); // PORT: BE read (raw ROM bytes in the lifted D_841844D0 block; native reads gave 0x2800 for 40)
         func_84111348(arg0, 0);
         func_84111E50(arg0, arg0->unk_617);
         func_84111D64(arg0, arg0->unk_616);
@@ -3914,7 +3917,7 @@ void BattleAnim_Dispatch_079(ActivePokemon *arg0) {
     arg0->unk_7E8 = 0;
     func_84112158(arg0, 0xFB);
     BattleAnim_SelectCameraPreset(D_841911E0,
-        *(u16 *)((u8 *)D_841849B6 + (arg0->unk_618 << 3)));
+        Port_ReadBE16(D_841849B6 + (arg0->unk_618 << 3))); // PORT: BE read (raw ROM bytes in the lifted D_841844D0 block; native reads gave 0x2800 for 40)
     func_84111348(arg0, 0);
     arg0->unk_7F6 = 1;
     func_80030420(func_8411E1F8(arg0) & 0xFF,
