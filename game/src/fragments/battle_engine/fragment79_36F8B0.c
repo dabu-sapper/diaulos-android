@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+s16 Port_ModelAnimFlags(const void *curve); // PORT: game/src/3EA20.c
 #include "229E0.h" // PORT: ModelFrame
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
@@ -1117,7 +1118,7 @@ void func_8410291C(BattleParticle *arg0) {
     if (arg0->model == NULL) return;
     if (state == NULL) return;
     if (arg0->model->unk_040.unk_04 == NULL) return;
-    if ((*(s16 *)arg0->model->unk_040.unk_04 & 2) == 0) return;
+    if ((Port_ModelAnimFlags(arg0->model->unk_040.unk_04) & 2) == 0) return; // PORT: the curve's flags (raw BE data; was a native s16 read)
     if (ParticleMath_LacksBits(&state->flags, 0x2000) == 0) return;
     if (ParticleMath_HasBits(&state->flags, 0x4000) != 0) {
         if (arg0->model->unk_040.unk_08 == 0) func_84100094(arg0);
