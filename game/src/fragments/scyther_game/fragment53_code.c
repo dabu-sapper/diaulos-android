@@ -1307,7 +1307,7 @@ void func_86504740(s32 arg0, void *arg1) {
                 D_865119A0[F53_NODE_INDEX(arg1)] = D_865119A0[F53_NODE_INDEX(arg1)] + 0.6;
             }
             if (D_8650C4F0 == 1) {
-                D_8650F200[F53_NODE_INDEX(arg1)].unk_01E.y = D_8650F200[F53_NODE_INDEX(arg1)].unk_01E.y + 64.0f * D_8650C4F8;
+                D_8650F200[F53_NODE_INDEX(arg1)].unk_01E.x = D_8650F200[F53_NODE_INDEX(arg1)].unk_01E.y + 64.0f * D_8650C4F8;
             }
             D_8650F200[F53_NODE_INDEX(arg1)].unk_024.y = ((f64)(D_8650D1A4 + 0x5C) + 4.9 * (f64)D_8650D1A8 * (f64)D_8650D1A8)
                 - (4.9 * (f64)D_8650C508 * (f64)(D_865119A0[F53_NODE_INDEX(arg1)] - (f32)D_8650D1A8)) * (f64)(D_865119A0[F53_NODE_INDEX(arg1)] - (f32)D_8650D1A8);

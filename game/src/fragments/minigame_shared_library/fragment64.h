@@ -333,9 +333,9 @@ u32 func_87F006AC(void);
 s32 func_87F006BC(void);
 void func_87F0085C(void);
 u32 func_87F00930(void);
-void func_87F012BC(s32 arg0, void *arg1);
+void func_87F012BC(s32 arg0, struct UiNode *arg1);
 void func_87F014C4(s32 arg0, s32 arg1);
-void func_87F01870(void *arg0);
+void func_87F01870(u8 *arg0);
 void func_87F01934(void);
 void func_87F019A4(void);
 void func_87F019F0(void);
@@ -472,7 +472,7 @@ s32 func_87F0F480(State_87F0F480 *arg0);
 
 
 void func_87F005F0(f32 arg0, f32 arg1);
-s32 func_87F01110(s32 arg0, u8 *arg1);
+s32 func_87F01110(s32 arg0, struct UiNode *arg1);
 s32 func_87F01DA0(s32 arg0, void *arg1);
 void func_87F01E8C(s32 arg0, u8 *arg1);
 void func_87F029EC(void *arg0, u8 *arg1, u8 arg2);
@@ -506,7 +506,22 @@ void func_87F0EEFC(void *arg0, s32 arg1);
 void func_87F0F158(void *arg0, s32 arg1);
 
 
-extern u8 *D_87F0F610;
+/* PORT: the block at D_87F11940 (the mini-game's player-slot menu and its controller flags), a host struct; N64 offsets
+ * given. func_87F01870 sets it up from the session, func_87F014C4 builds one UI tree per slot. */
+typedef struct Fragment64SlotMenu {
+    /* 0x00 */ MinigameInput input;
+    /* 0x0C */ u8 *session;              // the mini-game session (MinigameSession)
+    /* 0x10 */ s32 mode;                 // 0 for a one-player mini-game, 1 for two
+    /* 0x14 */ void *archive[3];         // func_8004DC6C(bank): slot 0, 1, 2
+    /* 0x20 */ struct UiNode *tree[3];   // func_8004EB58 of each archive
+    /* 0x2C */ s32 status;               // func_8004DCFC
+    /* 0x30 */ s32 value;                // 2 at setup; compared with 2/3/4 by the callbacks below
+    /* 0x34 */ u16 controllerFlags[4];   // ControllerState.flags saved by func_87F01934, put back by func_87F019A4
+    /* 0x3C */ u8 byte3C;                // cleared at setup
+    /* 0x3D */ u8 flags3D;               // bit 0x80: func_87F00930's result
+} Fragment64SlotMenu;
+extern Fragment64SlotMenu D_87F11940; // PORT: host-sized storage (was u8 in variables.h)
+extern Fragment64SlotMenu *D_87F0F610;
 extern u8 D_87F113D0[18];
 
 extern PakSaveHandshake D_87F15BB0; // PORT: typed (was a u32; fragment3_main fills 0x1C bytes of it, and D_87F15BB8 is its result)

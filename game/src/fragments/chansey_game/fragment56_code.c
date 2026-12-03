@@ -23,7 +23,7 @@ s32 StageFade_StartFromOpaque(s32);
 void func_800086A4(s32);
 void func_80021ED8(s32);
 void func_80064D28(void);
-void func_81900214(s32);
+void func_81900214(void *);
 void func_87F00688(void);
 u32 func_87F006AC(void);
 s32 func_87F006BC(void);

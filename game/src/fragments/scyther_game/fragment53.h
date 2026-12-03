@@ -53,7 +53,7 @@ struct Fragment53ControllerRecord {
 /* Function prototypes */
 void func_86504EB0(s32 arg0, void *arg1); // PORT: as defined in fragment53_28E360.c
 void func_8650515C(s32 arg0, void *arg1);
-s32 func_86505858(s32 arg0, s32 arg1);
+s32 func_86505858(s32 arg0, void *arg1);
 s32 func_865058CC(s32 arg0, SceneDirectionalLight *arg1);
 s32 func_86505934(s32 arg0, SceneDirectionalLight *arg1);
 void func_865059A0(void);
@@ -122,5 +122,8 @@ s32 func_87F08208(MinigameInstructions *arg0); // PORT: as defined in fragment64
 
 /* The mini-game session (the `context` Fragment53_RunScene is given): typed as MinigameSession, offsets 0x2180.. kept. */
 extern MinigameSession *D_8650DB10;
+
+extern S1_GraphNode D_8650D9A0[1]; // PORT: graph containers (GeoNode_CreateContainer), host-sized
+extern S1_GraphNode D_8650D9B8[1];
 
 #endif // _FRAGMENT53_H_

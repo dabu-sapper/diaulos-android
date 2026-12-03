@@ -832,7 +832,7 @@ void func_86301E54(void) {
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: func_8004DDF4 is declared in 4CC20.h
 extern u8 *func_8004DF38(void *, s32, s32);
-extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
+extern void *WidgetTree_RunMessagePanelSilent(void *, s32);
 extern void *func_8004DFEC(void *, s32, Fragment51InitTint);
 extern Fragment51InitTint func_87F0AD50(s32, s32, s32);
 extern void func_87F0C650(void *);

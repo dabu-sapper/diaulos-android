@@ -54,7 +54,7 @@ void func_81900154(void) {
 
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 void func_81900164(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4) {
-    Fragment2Model *model;
+    S1_unk_D_86002F58_004_000 *model;
 
     D_81900820.scale = arg3;
     D_81900820.active[arg4] = 1;

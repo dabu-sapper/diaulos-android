@@ -3074,8 +3074,6 @@ extern u8 D_8650D648[];
 extern f64 D_8650D678;
 extern f32 D_8650D6DC;
 extern f64 D_8650D800;
-extern u8 D_8650D9A0[];
-extern u8 D_8650D9B8[];
 extern s32 D_8650D9D4;
 extern s32 D_8650D9E0[];
 extern struct MinigameTwinklePool D_8650D9F8; // PORT: twinkle pool (func_87F02CE0)
@@ -3996,7 +3994,6 @@ extern f32 D_87F11728;
 extern f64 D_87F11730;
 extern f64 D_87F11738;
 extern f32 D_87F11740;
-extern u8 D_87F11940[];
 // PORT: D_87F11988 is declared in fragment64_shared.h (unk_D_87F11980)
 extern u8 D_87F119E0[];
 extern u8 D_87F119E4[];
