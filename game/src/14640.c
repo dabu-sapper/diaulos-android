@@ -1,13 +1,30 @@
+// The loader of Stadium 2's N64 sound driver (MM src/audio/lib/load.c).
+// PORT: typed with the host structures of game/include/audio_lib.h; the decomp reached the context by N64 offset and
+// kept addresses in s32. Two host changes:
+// - Sound fonts. The N64 relocates a font in place (its offsets become addresses). The host builds the font's
+//   instruments, drums, sound effects, samples, loops and books as host structures from the loaded bytes, which stay
+//   as the ROM stores them (see AudioLoad_BuildFont). Envelopes, ADPCM codebooks and loop predictor states are read
+//   in their big-endian form.
+// - The audio tables (sequences, fonts, sample banks) are big-endian bytes in the lifted data; func_80015AB8 puts
+//   them in host order once. The sequence-to-font table stays big-endian (it mixes bytes and 16-bit offsets).
 #include "global.h"
-#include "14640.h"
-#include "186C0.h"
-#include "1A140.h"
-#include "1A360.h"
+#include "audio_lib.h"
+#include "audio_functions.h"
+#include <stdlib.h>
+#include <string.h>
 
-// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-s32* func_8001A4C0(s32, s32);
+extern AudioFrameDmaReq D_800D13B8[64];
+extern AudioHeapInitSizes D_800A42A4;
+extern s32 D_800D1300;
+extern OSMesgQueue D_800D1320;
+extern OSMesg D_800D1338[];
+extern void *D_80122A20;
+extern void *D_80122A28;
+extern void *D_80122A2C;
+extern s32 osTvType;
 
-
+// Same code as Majora's Mask AudioLoad_Dma's caller in Stadium 2: queues a sample DMA for this audio frame
+// (func_80013A8C issues them).
 s32 func_80013A40(u32 devAddr, u8 *ramAddr, u32 size, s32 medium) {
     AudioFrameDmaReq *req;
 
@@ -19,77 +36,57 @@ s32 func_80013A40(u32 devAddr, u8 *ramAddr, u32 size, s32 medium) {
     req->ramAddr = ramAddr;
     req->size = size;
     req->medium = medium;
-    //!bug: no return value on success
+    return 0; // PORT: the decomp has no return on success; no caller reads it
 }
 
-extern u8 D_8011BE90[];
+// Issues the sample DMAs queued this audio frame.
 void func_80013A8C(void) {
-    static const char buffer_name[8] = {66, 85, 70, 70, 69, 82, 0, 0};
-    static const char error_message[36] = {84, 89, 80, 69, 32, 37, 100, 58, 73, 68, 32, 37, 100, 32, 105, 115, 32, 110, 111, 116, 32, 69, 120, 116, 101, 114, 110, 97, 108, 32, 77, 97, 112, 46, 10, 0};
     AudioFrameDmaReq *req;
-    s32 *output;
     u32 i;
-    i = 0;
-    if (gAudioContext.curAudioFrameDmaCount != 0) {
-        do {
-            req = &D_800D13B8[i];
-            output = (s32 *)D_8011E208 + i * 6;
-            func_80015584(output, 0, 0, req->devAddr, (s32)req->ramAddr, req->size, D_8011E0F0, req->medium, buffer_name);
-            i += 1;
-        } while (i < gAudioContext.curAudioFrameDmaCount);
+
+    for (i = 0; i < (u32)gAudioContext.curAudioFrameDmaCount; i++) {
+        req = &D_800D13B8[i];
+        func_80015584(&gAudioContext.curAudioFrameDmaIoMesgBuf[i], OS_MESG_PRI_NORMAL, OS_READ, req->devAddr,
+                      req->ramAddr, req->size, &gAudioContext.curAudioFrameDmaQueue, req->medium, "BUFFER");
     }
     gAudioContext.curAudioFrameDmaCount = 0;
 }
 
-// Same code as Majora's Mask AudioLoad_DecreaseSampleDmaTtls (src/audio/lib/load.c).
-// Counts down the time-to-live byte (0xE) of each 0x10-byte sample DMA buffer at
-// *(D_8011BE90 + 0x29AC); an expired buffer gets its reuse index (0xD) and joins reuse queue 1
-// (0x29BC) or 2 (0x2ABC), whose write positions are the bytes at 0x2BBE and 0x2BBF.
+// Same code as Majora's Mask AudioLoad_DecreaseSampleDmaTtls.
 void func_80013B54(void) {
     u32 i;
 
-    for (i = 0; i < *(u32 *)(D_8011BE90 + 0x29B4); i++) {
-        u8 *dma = (u8 *)(i * 0x10);
+    for (i = 0; i < gAudioContext.sampleDmaListSize1; i++) {
+        SampleDma *dma = &gAudioContext.sampleDmas[i];
 
-        // FAKE: adding the base second orders the addu as the target does; the one-line
-        // pointer sum leaves 2 instructions different.
-        dma += *(u32 *)(D_8011BE90 + 0x29AC);
-
-        if (dma[0xE] != 0) {
-            dma[0xE]--;
-            if (dma[0xE] == 0) {
-                dma[0xD] = D_8011BE90[0x2BBE];
-                D_8011BE90[0x29BC + D_8011BE90[0x2BBE]] = i;
-                D_8011BE90[0x2BBE]++;
+        if (dma->ttl != 0) {
+            dma->ttl--;
+            if (dma->ttl == 0) {
+                dma->reuseIndex = gAudioContext.sampleDmaReuseQueue1WrPos;
+                gAudioContext.sampleDmaReuseQueue1[gAudioContext.sampleDmaReuseQueue1WrPos] = i;
+                gAudioContext.sampleDmaReuseQueue1WrPos++;
             }
         }
     }
 
-    for (i = *(u32 *)(D_8011BE90 + 0x29B4); i < *(u32 *)(D_8011BE90 + 0x29B0); i++) {
-        u8 *dma = (u8 *)(i * 0x10);
+    for (i = gAudioContext.sampleDmaListSize1; i < gAudioContext.sampleDmaCount; i++) {
+        SampleDma *dma = &gAudioContext.sampleDmas[i];
 
-        // FAKE: adding the base second orders the addu as the target does; the one-line
-        // pointer sum leaves 2 instructions different.
-        dma += *(u32 *)(D_8011BE90 + 0x29AC);
-
-        if (dma[0xE] != 0) {
-            dma[0xE]--;
-            if (dma[0xE] == 0) {
-                dma[0xD] = D_8011BE90[0x2BBF];
-                D_8011BE90[0x2ABC + D_8011BE90[0x2BBF]] = i;
-                D_8011BE90[0x2BBF]++;
+        if (dma->ttl != 0) {
+            dma->ttl--;
+            if (dma->ttl == 0) {
+                dma->reuseIndex = gAudioContext.sampleDmaReuseQueue2WrPos;
+                gAudioContext.sampleDmaReuseQueue2[gAudioContext.sampleDmaReuseQueue2WrPos] = i;
+                gAudioContext.sampleDmaReuseQueue2WrPos++;
             }
         }
     }
 
-    *(u32 *)(D_8011BE90 + 0x29B8) = 0;
+    gAudioContext.unused29B8 = 0;
 }
 
-
-
-
-// Close to Ocarina of Time AudioLoad_DmaSampleData (src/code/audio_load.c): GS checks only the
-// remembered short-lived DMA, marks a fresh DMA with ttl 3 and queues it through func_80013A40.
+// Close to Ocarina of Time AudioLoad_DmaSampleData: Stadium 2 checks only the remembered short-lived DMA, marks a
+// fresh DMA with ttl 3 and queues it through func_80013A40.
 void *func_80013C40(u32 devAddr, u32 size, s32 arg2, u8 *dmaIndexRef, s32 medium) {
     s32 hasDma = FALSE;
     SampleDma *dma;
@@ -98,17 +95,19 @@ void *func_80013C40(u32 devAddr, u32 size, s32 arg2, u8 *dmaIndexRef, s32 medium
     u32 dmaDevAddr;
     u32 dmaIndex;
 
-    if (arg2 != 0 || *dmaIndexRef >= gAudioContext.sampleDmaListSize1) {
+    if ((arg2 != 0) || (*dmaIndexRef >= gAudioContext.sampleDmaListSize1)) {
         for (i = gAudioContext.sampleDmaListSize1; i < gAudioContext.sampleDmaCount; i++) {
-            dma = i + gAudioContext.sampleDmas;
+            dma = &gAudioContext.sampleDmas[i];
             bufferPos = devAddr - dma->devAddr;
-            if (0 <= bufferPos && (u32)bufferPos <= dma->size - size) {
-                if (dma->ttl == 0 && gAudioContext.sampleDmaReuseQueue2RdPos != gAudioContext.sampleDmaReuseQueue2WrPos) {
+            if ((0 <= bufferPos) && ((u32)bufferPos <= dma->size - size)) {
+                if ((dma->ttl == 0) &&
+                    (gAudioContext.sampleDmaReuseQueue2RdPos != gAudioContext.sampleDmaReuseQueue2WrPos)) {
                     if (dma->reuseIndex != gAudioContext.sampleDmaReuseQueue2RdPos) {
                         gAudioContext.sampleDmaReuseQueue2[dma->reuseIndex] =
                             gAudioContext.sampleDmaReuseQueue2[gAudioContext.sampleDmaReuseQueue2RdPos];
-                        gAudioContext.sampleDmas[gAudioContext.sampleDmaReuseQueue2[gAudioContext.sampleDmaReuseQueue2RdPos]].reuseIndex =
-                            dma->reuseIndex;
+                        gAudioContext
+                            .sampleDmas[gAudioContext.sampleDmaReuseQueue2[gAudioContext.sampleDmaReuseQueue2RdPos]]
+                            .reuseIndex = dma->reuseIndex;
                     }
                     gAudioContext.sampleDmaReuseQueue2RdPos++;
                 }
@@ -117,22 +116,23 @@ void *func_80013C40(u32 devAddr, u32 size, s32 arg2, u8 *dmaIndexRef, s32 medium
                 return &dma->ramAddr[devAddr - dma->devAddr];
             }
         }
-        if (gAudioContext.sampleDmaReuseQueue2RdPos != gAudioContext.sampleDmaReuseQueue2WrPos && arg2 != 0) {
+        if ((gAudioContext.sampleDmaReuseQueue2RdPos != gAudioContext.sampleDmaReuseQueue2WrPos) && (arg2 != 0)) {
             dmaIndex = gAudioContext.sampleDmaReuseQueue2[gAudioContext.sampleDmaReuseQueue2RdPos];
             gAudioContext.sampleDmaReuseQueue2RdPos++;
-            dma = dmaIndex + gAudioContext.sampleDmas;
+            dma = &gAudioContext.sampleDmas[dmaIndex];
             hasDma = TRUE;
         }
     } else {
-        dma = gAudioContext.sampleDmas + *dmaIndexRef;
+        dma = &gAudioContext.sampleDmas[*dmaIndexRef];
         bufferPos = devAddr - dma->devAddr;
-        if (0 <= bufferPos && (u32)bufferPos <= dma->size - size) {
+        if ((0 <= bufferPos) && ((u32)bufferPos <= dma->size - size)) {
             if (dma->ttl == 0) {
                 if (dma->reuseIndex != gAudioContext.sampleDmaReuseQueue1RdPos) {
                     gAudioContext.sampleDmaReuseQueue1[dma->reuseIndex] =
                         gAudioContext.sampleDmaReuseQueue1[gAudioContext.sampleDmaReuseQueue1RdPos];
-                    gAudioContext.sampleDmas[gAudioContext.sampleDmaReuseQueue1[gAudioContext.sampleDmaReuseQueue1RdPos]].reuseIndex =
-                        dma->reuseIndex;
+                    gAudioContext
+                        .sampleDmas[gAudioContext.sampleDmaReuseQueue1[gAudioContext.sampleDmaReuseQueue1RdPos]]
+                        .reuseIndex = dma->reuseIndex;
                 }
                 gAudioContext.sampleDmaReuseQueue1RdPos++;
             }
@@ -146,7 +146,7 @@ void *func_80013C40(u32 devAddr, u32 size, s32 arg2, u8 *dmaIndexRef, s32 medium
             return NULL;
         }
         dmaIndex = gAudioContext.sampleDmaReuseQueue1[gAudioContext.sampleDmaReuseQueue1RdPos++];
-        dma = dmaIndex + gAudioContext.sampleDmas;
+        dma = &gAudioContext.sampleDmas[dmaIndex];
         hasDma = TRUE;
     }
 
@@ -159,11 +159,7 @@ void *func_80013C40(u32 devAddr, u32 size, s32 arg2, u8 *dmaIndexRef, s32 medium
     return (devAddr - dmaDevAddr) + dma->ramAddr;
 }
 
-
-extern void *GbApu_Alloc(u8 *, s32);
-extern void *func_80010448(void *, s32);
-extern s32 func_800103C8(s32, s32);
-// Same code as Ocarina of Time AudioLoad_InitSampleDmaBuffers (src/code/audio_load.c).
+// Same code as Ocarina of Time AudioLoad_InitSampleDmaBuffers.
 void func_80013EF8(s32 numNotes) {
     SampleDma *dma;
     s32 i;
@@ -171,16 +167,16 @@ void func_80013EF8(s32 numNotes) {
     s32 j;
 
     gAudioContext.sampleDmaBufSize = gAudioContext.sampleDmaBufSize1;
-    gAudioContext.sampleDmas =
-        GbApu_Alloc(D_8011EBF0, 4 * gAudioContext.numNotes * sizeof(SampleDma) * gAudioContext.specUnk4);
-    t2 = 3 * gAudioContext.numNotes * gAudioContext.specUnk4;
+    gAudioContext.sampleDmas = GbApu_Alloc(&gAudioContext.miscPool, 4 * gAudioContext.numNotes * sizeof(SampleDma) *
+                                                                         gAudioContext.audioBufferParameters.specUnk4);
+    t2 = 3 * gAudioContext.numNotes * gAudioContext.audioBufferParameters.specUnk4;
     for (i = 0; i < t2; i++) {
         dma = &gAudioContext.sampleDmas[gAudioContext.sampleDmaCount];
-        dma->ramAddr = func_80010448(D_8011EBF0, gAudioContext.sampleDmaBufSize);
+        dma->ramAddr = func_80010448(&gAudioContext.miscPool, gAudioContext.sampleDmaBufSize);
         if (dma->ramAddr == NULL) {
             break;
         } else {
-            func_800103C8((s32)dma->ramAddr, gAudioContext.sampleDmaBufSize);
+            func_800103C8(dma->ramAddr, gAudioContext.sampleDmaBufSize);
             dma->size = gAudioContext.sampleDmaBufSize;
             dma->devAddr = 0;
             dma->sizeUnused = 0;
@@ -206,11 +202,11 @@ void func_80013EF8(s32 numNotes) {
 
     for (j = 0; j < gAudioContext.numNotes; j++) {
         dma = &gAudioContext.sampleDmas[gAudioContext.sampleDmaCount];
-        dma->ramAddr = func_80010448(D_8011EBF0, gAudioContext.sampleDmaBufSize);
+        dma->ramAddr = func_80010448(&gAudioContext.miscPool, gAudioContext.sampleDmaBufSize);
         if (dma->ramAddr == NULL) {
             break;
         } else {
-            func_800103C8((s32)dma->ramAddr, gAudioContext.sampleDmaBufSize);
+            func_800103C8(dma->ramAddr, gAudioContext.sampleDmaBufSize);
             dma->size = gAudioContext.sampleDmaBufSize;
             dma->devAddr = 0;
             dma->sizeUnused = 0;
@@ -233,774 +229,1034 @@ void func_80013EF8(s32 numNotes) {
     gAudioContext.sampleDmaReuseQueue2WrPos = gAudioContext.sampleDmaCount - gAudioContext.sampleDmaListSize1;
 }
 
-s32 func_80014190(s32 arg0) {
-    if (arg0 == 0xFF) {
-        return 1;
+// Same code as Majora's Mask AudioLoad_IsFontLoadComplete.
+s32 func_80014190(s32 fontId) {
+    if (fontId == 0xFF) {
+        return TRUE;
     }
-    if (((u8 *)&D_8011F1F4)[arg0] >= 2) {
-        return 1;
+    if (gAudioContext.fontLoadStatus[fontId] >= 2) {
+        return TRUE;
     }
-    if (((u8 *)&D_8011F1F4)[func_8001510C(1, arg0)] >= 2) {
-        return 1;
+    if (gAudioContext.fontLoadStatus[func_8001510C(1, fontId)] >= 2) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_80014208(s32 arg0) { if (arg0 == 0xFF) { return 1; } if (((u8 *)&D_8011F258)[arg0] >= 2) { return 1; } if (((u8 *)&D_8011F258)[func_8001510C(0, arg0)] >= 2) { return 1; } return 0; }
-
-s32 func_80014280(s32 arg0) { if (arg0 == 0xFF) { return 1; } if (((u8 *)&D_8011F190)[arg0] >= 2) { return 1; } if (((u8 *)&D_8011F190)[func_8001510C(2, arg0)] >= 2) { return 1; } return 0; }
-
-extern u8 D_8011BE90[];
-extern u8 *D_80121EDC[];
-void func_800142F8(s32 arg0, s32 arg1) { if (arg0 != 0xFF) { u8 *ptr = D_8011BE90 + arg0; if (ptr[0x3364] != 5) ptr[0x3364] = arg1; } }
-
-void func_80014328(s32 arg0, s32 arg1) { if (arg0 != 0xFF) { u8 *ptr = D_8011BE90 + arg0; if (ptr[0x33C8] != 5) ptr[0x33C8] = arg1; } }
-
-extern void func_80012ED8(s32);
-extern u8 D_8011BE90[];
-void func_80014358(s32 arg0, s32 arg1)
-{
-  int new_var2;
-  u8 *ptr;
-  s32 value;
-  u8 *new_var;
-  new_var2 = 5;
-  new_var = D_8011BE90 + arg0;
-  if (arg0 != 0xFF)
-  {
-    ptr = new_var;
-    value = ptr[0x3300];
-    if (0, value != new_var2)
-    {
-      ptr[0x3300] = arg1;
-      value = arg1 & 0xFF;
+// Same code as Majora's Mask AudioLoad_IsSeqLoadComplete.
+s32 func_80014208(s32 seqId) {
+    if (seqId == 0xFF) {
+        return TRUE;
     }
-    if ((value == new_var2) || (value == 2))
-    {
-      func_80012ED8(arg0);
+    if (gAudioContext.seqLoadStatus[seqId] >= 2) {
+        return TRUE;
     }
-  }
+    if (gAudioContext.seqLoadStatus[func_8001510C(0, seqId)] >= 2) {
+        return TRUE;
+    }
+    return FALSE;
 }
 
-void func_800143B8(s32 arg0, s32 arg1) { if (arg0 != 0xFF) { u8 *ptr = D_8011BE90 + arg0; if (ptr[0x3300] != 5) ptr[0x3300] = arg1; } }
+// Same code as Majora's Mask AudioLoad_IsSampleLoadComplete.
+s32 func_80014280(s32 sampleBankId) {
+    if (sampleBankId == 0xFF) {
+        return TRUE;
+    }
+    if (gAudioContext.sampleFontLoadStatus[sampleBankId] >= 2) {
+        return TRUE;
+    }
+    if (gAudioContext.sampleFontLoadStatus[func_8001510C(2, sampleBankId)] >= 2) {
+        return TRUE;
+    }
+    return FALSE;
+}
 
-void func_800143E8(void *arg0, s32 arg1, u16 arg2) { s32 i; ((AudioTable *)arg0)->romAddr = arg1; ((AudioTable *)arg0)->unkMediumParam = arg2; for (i = 0; i < ((AudioTable *)arg0)->numEntries; i++) { if (((AudioTable *)arg0)->entries[i].size != 0 && ((AudioTable *)arg0)->entries[i].medium == 2) { ((AudioTable *)arg0)->entries[i].romAddr += arg1; } } }
+// Same code as Majora's Mask AudioLoad_SetFontLoadStatus.
+void func_800142F8(s32 fontId, s32 loadStatus) {
+    if ((fontId != 0xFF) && (gAudioContext.fontLoadStatus[fontId] != 5)) {
+        gAudioContext.fontLoadStatus[fontId] = loadStatus;
+    }
+}
 
-extern u8 D_8011BE90[];
-s32 func_80014448(s32 arg0, void *arg1) { s32 index; s32 count; s32 value; s32 result; index = *(u16 *)(*(u8 **)(D_8011BE90 + 0x2BD0) + arg0 * 2); count = (*(u8 **)(D_8011BE90 + 0x2BD0))[index++]; value = 0xFF; if (count > 0) { do { value = (*(u8 **)(D_8011BE90 + 0x2BD0))[index++]; result = func_80014D64(value); --count; } while (count > 0); } *(s32 *)arg1 = value; return result; }
+// Same code as Majora's Mask AudioLoad_SetSeqLoadStatus.
+void func_80014328(s32 seqId, s32 loadStatus) {
+    if ((seqId != 0xFF) && (gAudioContext.seqLoadStatus[seqId] != 5)) {
+        gAudioContext.seqLoadStatus[seqId] = loadStatus;
+    }
+}
 
-void func_800144E4(s32 arg0, s32 arg1, s32 arg2, OSMesgQueue *arg3) {
-    s32 temp[2];
+// Same code as Majora's Mask AudioLoad_SetSampleFontLoadStatusAndApplyCaches.
+void func_80014358(s32 sampleBankId, s32 loadStatus) {
+    if (sampleBankId != 0xFF) {
+        if (gAudioContext.sampleFontLoadStatus[sampleBankId] != 5) {
+            gAudioContext.sampleFontLoadStatus[sampleBankId] = loadStatus;
+        }
+
+        if ((gAudioContext.sampleFontLoadStatus[sampleBankId] == 5) ||
+            (gAudioContext.sampleFontLoadStatus[sampleBankId] == 2)) {
+            func_80012ED8(sampleBankId);
+        }
+    }
+}
+
+// Same code as Majora's Mask AudioLoad_SetSampleFontLoadStatus.
+void func_800143B8(s32 sampleBankId, s32 loadStatus) {
+    if ((sampleBankId != 0xFF) && (gAudioContext.sampleFontLoadStatus[sampleBankId] != 5)) {
+        gAudioContext.sampleFontLoadStatus[sampleBankId] = loadStatus;
+    }
+}
+
+// Same code as Majora's Mask AudioLoad_InitTable.
+void func_800143E8(AudioTable *table, u32 romAddr, u16 unkMediumParam) {
+    s32 i;
+
+    table->unkMediumParam = unkMediumParam;
+    table->romAddr = romAddr;
+
+    for (i = 0; i < table->numEntries; i++) {
+        if ((table->entries[i].size != 0) && (table->entries[i].medium == MEDIUM_CART)) {
+            table->entries[i].romAddr += romAddr;
+        }
+    }
+}
+
+// The sequence-to-fonts table (big-endian): a 16-bit offset per sequence to a count byte and that many font ids.
+static u8 *AudioLoad_SeqFontList(s32 seqId, s32 *outNumFonts) {
+    s32 index = Port_ReadBE16(&gAudioContext.sequenceFontTable[seqId * 2]);
+
+    *outNumFonts = gAudioContext.sequenceFontTable[index++];
+    return &gAudioContext.sequenceFontTable[index];
+}
+
+// Same code as Majora's Mask AudioLoad_SyncLoadSeqFonts: loads the sequence's fonts, the last one is the default.
+void *func_80014448(s32 seqId, u32 *outDefaultFontId) {
+    s32 numFonts;
+    u8 *fonts = AudioLoad_SeqFontList(seqId, &numFonts);
+    void *soundFontData = NULL;
+    s32 fontId = 0xFF;
+
+    while (numFonts > 0) {
+        fontId = *fonts++;
+        soundFontData = func_80014D64(fontId);
+        numFonts--;
+    }
+
+    *outDefaultFontId = fontId;
+    return soundFontData;
+}
+
+// Same code as Majora's Mask AudioLoad_SyncLoadSeqParts.
+void func_800144E4(s32 seqId, s32 arg1, s32 arg2, OSMesgQueue *arg3) {
+    u32 defaultFontId;
+
     if (arg1 & 2) {
-        func_80014448(arg0, &temp[0]);
+        func_80014448(seqId, &defaultFontId);
     }
     if (arg1 & 1) {
-        func_80014BD4(arg0);
+        func_80014BD4(seqId);
     }
     if (arg2 != 0) {
-        osSendMesg(arg3, (OSMesg)(arg2 << 24), 0);
+        osSendMesg(arg3, (OSMesg)(uintptr_t)(arg2 << 24), OS_MESG_NOBLOCK);
     }
 }
 
-// Same code as Majora's Mask AudioLoad_SyncLoadSample (src/audio/lib/load.c).
-extern s32 func_80012528(u32, s32, s32, s8, s32);
-s32 func_8001454C(Sample *arg0, s32 arg1) {
-    s32 sample_addr;
+// Same code as Majora's Mask AudioLoad_SyncLoadSample.
+s32 func_8001454C(Sample *sample, s32 fontId) {
+    u8 *sampleAddr;
 
-    if (arg0->isRelocated == 1) {
-        if (arg0->medium != 0) {
-            sample_addr = func_80012528(arg0->size, arg1, (s32)arg0->sampleAddr, arg0->medium, 1);
-            if (sample_addr == 0) {
+    if (sample->isRelocated == 1) {
+        if (sample->medium != MEDIUM_RAM) {
+            sampleAddr = func_80012528(sample->size, fontId, sample->sampleAddr, sample->medium, 1);
+            if (sampleAddr == NULL) {
                 return -1;
             }
 
-            if (arg0->medium == 1) {
-                func_80015570((s32)arg0->sampleAddr, sample_addr, arg0->size, *(s16 *)(D_8011EA58 + 2));
+            if (sample->medium == MEDIUM_UNK) {
+                func_80015570((uintptr_t)sample->sampleAddr, sampleAddr, sample->size,
+                              gAudioContext.sampleBankTable->unkMediumParam);
             } else {
-                func_8001544C((u32)arg0->sampleAddr, (u8 *)sample_addr, arg0->size, arg0->medium);
+                func_8001544C((uintptr_t)sample->sampleAddr, sampleAddr, sample->size, sample->medium);
             }
-            arg0->medium = 0;
-            arg0->sampleAddr = (u8 *)sample_addr;
+            sample->medium = MEDIUM_RAM;
+            sample->sampleAddr = sampleAddr;
         }
     }
-    //! @bug Missing return on the success path; callers ignore the value.
+    return 0; // PORT: the decomp has no return on the success path; callers ignore the value
 }
 
-s32 func_80014638(s32 arg0, s32 arg1, s32 arg2) { s32 *ptr; if (arg1 < 0x7F) { ptr = (s32 *)func_8001A308(arg0, arg1); if (ptr == NULL) return -1; if (((u8 *)ptr)[1] != 0) func_8001454C((Sample *)ptr[2], arg0); func_8001454C((Sample *)ptr[4], arg0); if (((u8 *)ptr)[2] != 0x7F) func_8001454C((Sample *)ptr[6], arg0); } else if (arg1 == 0x7F) { ptr = (s32 *)func_8001A3DC(arg0, arg2); if (ptr == NULL) return -1; func_8001454C((Sample *)ptr[1], arg0); return 0; } }
+// Same code as Majora's Mask AudioLoad_SyncLoadInstrument (instId 0x7F loads drum drumId).
+s32 func_80014638(s32 fontId, s32 instId, s32 drumId) {
+    if (instId < 0x7F) {
+        Instrument *instrument = func_8001A308(fontId, instId);
 
-void func_80014708(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    if (func_80015684(arg0, arg1, arg2, arg3, arg4) == 0) {
-        osSendMesg((OSMesgQueue *)arg4, (OSMesg)-1, 0);
+        if (instrument == NULL) {
+            return -1;
+        }
+        if (instrument->normalRangeLo != 0) {
+            func_8001454C(instrument->lowPitchTunedSample.sample, fontId);
+        }
+        func_8001454C(instrument->normalPitchTunedSample.sample, fontId);
+        if (instrument->normalRangeHi != 0x7F) {
+            return func_8001454C(instrument->highPitchTunedSample.sample, fontId); // PORT: v0
+        }
+    } else if (instId == 0x7F) {
+        Drum *drum = func_8001A3DC(fontId, drumId);
+
+        if (drum == NULL) {
+            return -1;
+        }
+        func_8001454C(drum->tunedSample.sample, fontId);
+        return 0;
+    }
+    return 0; // PORT: the decomp has no return here; the thread command that calls it ignores the value
+}
+
+// Same code as Majora's Mask AudioLoad_AsyncLoad.
+void func_80014708(s32 tableType, s32 id, s32 nChunks, s32 retData, OSMesgQueue *retQueue) {
+    if (func_80015684(tableType, id, nChunks, retData, retQueue) == NULL) {
+        osSendMesg(retQueue, (OSMesg)(uintptr_t)0xFFFFFFFF, OS_MESG_NOBLOCK);
     }
 }
 
-void func_80014740(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_80014708(0, arg0, 0, arg2, arg3);
+// Same code as Majora's Mask AudioLoad_AsyncLoadSeq.
+void func_80014740(s32 seqId, s32 arg1, s32 retData, OSMesgQueue *retQueue) {
+    func_80014708(0, seqId, 0, retData, retQueue);
 }
 
-void func_80014784(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_80014708(2, arg0, 0, arg2, arg3);
+// Same code as Majora's Mask AudioLoad_AsyncLoadSampleBank.
+void func_80014784(s32 sampleBankId, s32 arg1, s32 retData, OSMesgQueue *retQueue) {
+    func_80014708(2, sampleBankId, 0, retData, retQueue);
 }
 
-void func_800147C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_80014708(1, arg0, 0, arg2, arg3);
+// Same code as Majora's Mask AudioLoad_AsyncLoadFont.
+void func_800147C8(s32 fontId, s32 arg1, s32 retData, OSMesgQueue *retQueue) {
+    func_80014708(1, fontId, 0, retData, retQueue);
 }
 
-extern u8 D_8011BE90[];
-s32 func_8001480C(arg0, arg1) s32 arg0; s32 *arg1; { s32 offset; offset = ((u16 *)((struct { u8 pad[0x2BD0]; u8 *base; } *)D_8011BE90)->base)[arg0]; *arg1 = ((u8 *)offset)[(s32)((struct { u8 pad[0x2BD0]; u8 *base; } *)D_8011BE90)->base]; offset++; if (*arg1 == 0) { return 0; } return (s32)((struct { u8 pad[0x2BD0]; u8 *base; } *)D_8011BE90)->base + offset; }
+// Same code as Majora's Mask AudioLoad_GetFontsForSequence: the sequence's font ids, or NULL if it has none.
+u8 *func_8001480C(s32 seqId, u32 *outNumFonts) {
+    s32 numFonts;
+    u8 *fonts = AudioLoad_SeqFontList(seqId, &numFonts);
 
-extern s32 func_8001244C();
-extern u8 D_8011BE90[];
-void func_80014850(s32 arg0) { s32 index; s32 count; s32 value; s32 result; index = *(u16 *)(*(u8 **)(D_8011BE90 + 0x2BD0) + arg0 * 2); count = (*(u8 **)(D_8011BE90 + 0x2BD0))[index++]; if (count > 0) { do { --count; value = (*(u8 **)(D_8011BE90 + 0x2BD0))[index++]; result = func_8001510C(1, value); if (func_8001244C(1, result) == 0) { func_80014900(result); func_800142F8(result, 0); } } while (count > 0); } }
+    *outNumFonts = numFonts;
+    if (numFonts == 0) {
+        return NULL;
+    }
+    return fonts;
+}
 
-// Same code as Majora's Mask AudioLoad_DiscardFont (src/audio/lib/load.c).
-// The font cache starts at D_8011BE90 + 0x2ED0 (D_8011ED60): a persistent entry count followed by
-// 0xC-byte entries with the font ID at 0x1E from the cache start, then two temporary entries whose
-// IDs are at 0xF2 (D_8011EE52) and 0xFE (D_8011EE5E). Taking the cache address in a local, as Majora's
-// Mask does, gives the per-access %hi/%lo loads; the relocations then name D_8011BE90 plus an offset.
-extern void func_800101D8(s32);
-void func_80014900(s32 arg0) {
+// Same code as Majora's Mask AudioLoad_DiscardSeqFonts.
+void func_80014850(s32 seqId) {
+    s32 numFonts;
+    u8 *fonts = AudioLoad_SeqFontList(seqId, &numFonts);
+    s32 fontId;
+
+    while (numFonts > 0) {
+        numFonts--;
+        fontId = func_8001510C(1, *fonts++);
+        if (func_8001244C(1, fontId) == NULL) {
+            func_80014900(fontId);
+            func_800142F8(fontId, 0);
+        }
+    }
+}
+
+// Same code as Majora's Mask AudioLoad_DiscardFont.
+void func_80014900(s32 fontId) {
     u32 i;
-    u8 *pool = D_8011BE90 + 0x2ED0;
-    u8 *persistent;
+    AudioCache *pool = &gAudioContext.fontCache;
+    AudioPersistentCache *persistent;
 
-    if (arg0 == *(s16 *)(pool + 0xF2)) {
-        *(s16 *)(pool + 0xF2) = -1;
-    } else if (arg0 == *(s16 *)(pool + 0xFE)) {
-        *(s16 *)(pool + 0xFE) = -1;
+    if (fontId == pool->temporary.entries[0].id) {
+        pool->temporary.entries[0].id = -1;
+    } else if (fontId == pool->temporary.entries[1].id) {
+        pool->temporary.entries[1].id = -1;
     }
 
-    persistent = pool;
-    for (i = 0; i < *(u32 *)persistent; i++) {
-        if (arg0 == *(s16 *)(persistent + i * 0xC + 0x1E)) {
-            *(s16 *)(persistent + i * 0xC + 0x1E) = -1;
+    persistent = &pool->persistent;
+    for (i = 0; i < persistent->numEntries; i++) {
+        if (fontId == persistent->entries[i].id) {
+            persistent->entries[i].id = -1;
         }
     }
 
-    func_800101D8(arg0);
+    func_800101D8(fontId);
 }
 
-s32 func_8001519C(s32 arg0);
-s32 func_8001519C(s32 arg0);
-void func_800149A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    AudioTableEntry *temp_v1;
+// Same code as Majora's Mask func_8018FA60: sets the address or size of a table entry held in RAM (medium 5).
+// PORT: the entry's address is a u32; a host RAM address cannot be stored there, so medium 5 loads are refused
+// (func_80014E68 / func_80015684). Stadium 2 is not known to use them.
+void func_800149A8(s32 tableType, s32 id, s32 type, s32 data) {
+    AudioTableEntry *entry = &func_8001519C(tableType)->entries[id];
 
-    temp_v1 = &((AudioTable *)func_8001519C(arg0))->entries[arg1];
-    if (temp_v1->medium == 5) {
-        switch (arg2) {                             /* irregular */
-        case 0:
-            temp_v1->romAddr = arg3;
-            return;
-        case 1:
-            temp_v1->size = arg3;
-            break;
+    if (entry->medium == MEDIUM_RAM_UNLOADED) {
+        switch (type) {
+            case 0:
+                entry->romAddr = data;
+                return;
+            case 1:
+                entry->size = data;
+                break;
         }
     }
 }
 
-s32 func_80014A18(s32 arg0, s32 arg1, s32 arg2) {
-    if (*(s32 *)(D_8011BE90 + 0x2D14) != 0) {
+// Same code as Majora's Mask AudioLoad_SyncInitSeqPlayer.
+s32 func_80014A18(s32 playerIndex, s32 seqId, s32 arg2) {
+    if (gAudioContext.resetTimer != 0) {
         return 0;
     }
-    *(s32 *)(*(u8 **)(D_8011BE90 + (arg0 * 4) + 0x604C) + 0xDC) = 0;
-    return func_80014AA8(arg0, arg1, arg2);
+    gAudioContext.seqPlayerPtrs[playerIndex]->skipTicks = 0;
+    return func_80014AA8(playerIndex, seqId, arg2);
 }
 
-s32 func_80014A5C(s32 arg0, s32 arg1, s32 arg2) {
-    if (*(s32 *)(D_8011BE90 + 0x2D14) != 0) {
+// Same code as Majora's Mask AudioLoad_SyncInitSeqPlayerSkipTicks.
+s32 func_80014A5C(s32 playerIndex, s32 seqId, s32 skipTicks) {
+    if (gAudioContext.resetTimer != 0) {
         return 0;
     }
-    *(s32 *)(*(u8 **)(D_8011BE90 + (arg0 * 4) + 0x604C) + 0xDC) = arg2;
-    return func_80014AA8(arg0, arg1, 0);
+    gAudioContext.seqPlayerPtrs[playerIndex]->skipTicks = skipTicks;
+    return func_80014AA8(playerIndex, seqId, 0);
 }
 
-extern u8 D_8011BE90[];
-extern void AudioSequence_Disable(void *);
-extern void func_8001F7F0(void *);
-/* Bitfield view of the slot byte at offset 0: bit 7 is set and bit 6 cleared
-   when the slot becomes active (the 0x80/0xBF masks in this function). */
-// PORT: v0 falls through as func_8001510C's / func_8001F7F0's last call; only func_80014A18 / func_80014A5C forward it,
-// and every caller of those discards it.
-s32 func_80014AA8(s32 arg0, s32 arg1, s32 arg2) {
-    u8 *obj;
-    s32 index;
-    s32 count;
-    s32 value;
-    s32 result;
+// Same code as Majora's Mask AudioLoad_SyncInitSeqPlayerInternal.
+s32 func_80014AA8(s32 playerIndex, s32 seqId, s32 arg2) {
+    SequencePlayer *seqPlayer = gAudioContext.seqPlayerPtrs[playerIndex];
+    u8 *seqData;
+    s32 numFonts;
+    u8 *fonts;
+    s32 fontId;
 
-    obj = *(u8 **)(D_8011BE90 + arg0 * 4 + 0x604C);
-    AudioSequence_Disable(obj);
-    value = 0xFF;
-    index = *(u16 *)(*(u8 **)(D_8011BE90 + 0x2BD0) + arg1 * 2);
-    count = (*(u8 **)(D_8011BE90 + 0x2BD0))[index++];
-    if (count > 0) {
-        do {
-            value = (*(u8 **)(D_8011BE90 + 0x2BD0))[index++];
-            func_80014D64(value);
-            --count;
-        } while (count > 0);
+    AudioSequence_Disable(seqPlayer);
+
+    fontId = 0xFF;
+    fonts = AudioLoad_SeqFontList(seqId, &numFonts);
+    while (numFonts > 0) {
+        fontId = *fonts++;
+        func_80014D64(fontId);
+        numFonts--;
     }
-    result = func_80014BD4(arg1);
-    if (result == 0) {
+
+    seqData = func_80014BD4(seqId);
+    if (seqData == NULL) {
         return 0;
     }
-    func_8001F7F0(obj);
-    obj[4] = arg1;
-    if (value != 0xFF) {
-        obj[5] = func_8001510C(1, value);
+
+    func_8001F7F0(seqPlayer);
+    seqPlayer->seqId = seqId;
+    if (fontId != 0xFF) {
+        seqPlayer->defaultFont = func_8001510C(1, fontId);
     } else {
-        obj[5] = 0xFF;
+        seqPlayer->defaultFont = 0xFF;
     }
-    *(s32 *)(obj + 0x18) = result;
-    *(s32 *)(obj + 0x78) = result;
-    ((unk_func_80014AA8 *)obj)->unk_7 = 1;
-    obj[0x90] = 0;
-    *(s16 *)(obj + 0x10) = 0;
-    ((unk_func_80014AA8 *)obj)->unk_6 = 0;
-    obj[7] = arg0;
+    seqPlayer->seqData = seqData;
+    seqPlayer->scriptState.pc = seqData;
+    seqPlayer->enabled = TRUE;
+    seqPlayer->scriptState.depth = 0;
+    seqPlayer->delay = 0;
+    seqPlayer->finished = FALSE;
+    seqPlayer->playerIndex = playerIndex;
+    return 0; // PORT: v0 held the last call's result; only func_80014A18 / func_80014A5C forward it and their
+              // callers discard it
 }
-s32 func_80014BD4(s32 arg0) {
-    struct { s32 pad; s32 value[2]; } sp20;
-    s32 index;
-    index = func_8001510C(0, arg0);
-    if (((u8 *)&D_8011F258)[index] == 1) {
-        return 0;
+
+// Same code as Majora's Mask AudioLoad_SyncLoadSeq.
+u8 *func_80014BD4(s32 seqId) {
+    s32 didAllocate;
+
+    if (gAudioContext.seqLoadStatus[func_8001510C(0, seqId)] == 1) {
+        return NULL;
     }
-    return func_80014E68(0, arg0, &sp20.value[0]);
+    return func_80014E68(0, seqId, &didAllocate);
 }
 
-s32 func_80014C48(s32 arg0, s32 arg1, s32 arg2);
-
-s32 func_80014C28(s32 arg0, s32 arg1) {
-    return func_80014C48(arg0, arg1, 1);
+// Same code as Majora's Mask AudioLoad_GetSampleBank.
+uintptr_t func_80014C28(u32 sampleBankId, u32 *outMedium) {
+    return func_80014C48(sampleBankId, outMedium, TRUE);
 }
 
-/* mkdraft:func_80014C48 begin */
+// Same code as Majora's Mask AudioLoad_TrySyncLoadSampleBank: the bank's RAM address (outMedium RAM) or its ROM
+// address (outMedium the table's medium).
+uintptr_t func_80014C48(u32 sampleBankId, u32 *outMedium, s32 noLoad) {
+    void *ramAddr;
+    AudioTable *sampleBankTable;
+    u32 realTableId = func_8001510C(2, sampleBankId);
+    s8 cachePolicy;
+    s32 didAllocate;
 
-s32 func_80014C48(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result;
-    AudioTable *base;
-    s32 index;
-    s8 mode;
-
-    index = func_8001510C(2, arg0);
-    base = (AudioTable *)func_8001519C(2);
-    result = func_80015148(2, index);
-    if (result != 0) {
-        if (((u8 *)&D_8011F190)[index] != 1) {
-            func_800143B8(index, 2);
+    sampleBankTable = func_8001519C(2);
+    ramAddr = func_80015148(2, realTableId);
+    if (ramAddr != NULL) {
+        if (gAudioContext.sampleFontLoadStatus[realTableId] != 1) {
+            func_800143B8(realTableId, 2);
         }
-        *(s32 *)arg1 = 0;
-        return result;
+        *outMedium = MEDIUM_RAM;
+        return (uintptr_t)ramAddr;
     }
-    mode = base->entries[arg0].cachePolicy;
-    if (mode == 4 || arg2 == 1) {
-        *(s32 *)arg1 = base->entries[arg0].medium;
-        return base->entries[index].romAddr;
-    }
-    result = func_80014E68(2, arg0, &arg2);
-    if (result != 0) {
-        *(s32 *)arg1 = 0;
-        return result;
-    }
-    *(s32 *)arg1 = base->entries[arg0].medium;
-    return base->entries[index].romAddr;
-}
-/* mkdraft:func_80014C48 end */
 
-// Same code as Majora's Mask AudioLoad_SyncLoadFont (src/audio/lib/load.c).
-s32 func_80014D64(s32 arg0) {
-    s32 fontData;
-    s32 sampleBankId1;
-    s32 sampleBankId2;
+    cachePolicy = sampleBankTable->entries[sampleBankId].cachePolicy;
+    if ((cachePolicy == 4) || (noLoad == TRUE)) {
+        *outMedium = sampleBankTable->entries[sampleBankId].medium;
+        return sampleBankTable->entries[realTableId].romAddr;
+    }
+
+    ramAddr = func_80014E68(2, sampleBankId, &didAllocate);
+    if (ramAddr != NULL) {
+        *outMedium = MEDIUM_RAM;
+        return (uintptr_t)ramAddr;
+    }
+
+    *outMedium = sampleBankTable->entries[sampleBankId].medium;
+    return sampleBankTable->entries[realTableId].romAddr;
+}
+
+// The sample banks a font's samples are relocated against (MM AudioLoad_SyncLoadFont's set-up).
+static void AudioLoad_GetBankReloc(s32 fontId, SampleBankRelocInfo *reloc, s32 noLoad) {
+    reloc->sampleBankId1 = gAudioContext.soundFontList[fontId].sampleBankId1;
+    reloc->sampleBankId2 = gAudioContext.soundFontList[fontId].sampleBankId2;
+    if (reloc->sampleBankId1 != 0xFF) {
+        reloc->baseAddr1 = func_80014C48(reloc->sampleBankId1, &reloc->medium1, noLoad);
+    } else {
+        reloc->baseAddr1 = 0;
+    }
+    if (reloc->sampleBankId2 != 0xFF) {
+        reloc->baseAddr2 = func_80014C48(reloc->sampleBankId2, &reloc->medium2, noLoad);
+    } else {
+        reloc->baseAddr2 = 0;
+    }
+}
+
+// Same code as Majora's Mask AudioLoad_SyncLoadFont.
+void *func_80014D64(s32 fontId) {
+    void *fontData;
     s32 didAllocate;
     SampleBankRelocInfo sampleBankReloc;
-    s32 realFontId = func_8001510C(1, arg0);
+    s32 realFontId = func_8001510C(1, fontId);
 
-    if (D_8011BE90[0x3364 + realFontId] == 1) {
-        return 0;
+    if (gAudioContext.fontLoadStatus[realFontId] == 1) {
+        return NULL;
     }
 
-    sampleBankId1 = (*(u8 **)(D_8011BE90 + 0x2BD8))[realFontId * 0x14 + 2];
-    sampleBankId2 = (*(u8 **)(D_8011BE90 + 0x2BD8))[realFontId * 0x14 + 3];
+    AudioLoad_GetBankReloc(realFontId, &sampleBankReloc, FALSE);
 
-    sampleBankReloc.sampleBankId1 = sampleBankId1;
-    sampleBankReloc.sampleBankId2 = sampleBankId2;
-    if (sampleBankReloc.sampleBankId1 != 0xFF) {
-        sampleBankReloc.baseAddr1 = func_80014C48(sampleBankReloc.sampleBankId1, (s32)&sampleBankReloc.medium1, 0);
-    } else {
-        sampleBankReloc.baseAddr1 = 0;
+    fontData = func_80014E68(1, fontId, &didAllocate);
+    if (fontData == NULL) {
+        return NULL;
     }
-
-    if (sampleBankId2 != 0xFF) {
-        sampleBankReloc.baseAddr2 = func_80014C48(sampleBankId2, (s32)&sampleBankReloc.medium2, 0);
-    } else {
-        sampleBankReloc.baseAddr2 = 0;
-    }
-
-    fontData = func_80014E68(1, arg0, &didAllocate);
-    if (fontData == 0) {
-        return 0;
-    }
-    if (didAllocate == 1) {
-        func_80016C78(realFontId, fontData, &sampleBankReloc, 0);
+    if (didAllocate == TRUE) {
+        func_80016C78(realFontId, fontData, &sampleBankReloc, FALSE);
     }
 
     return fontData;
 }
 
-// Same code as Majora's Mask AudioLoad_SyncLoad (src/audio/lib/load.c).
-extern s32 func_800124A4(s32, s32, s32);
-extern void *func_80010ABC(s32 tableType, s32 size, s32 cache, s32 id);// PORT: as defined in game/src/10BB0.c
-s32 func_80014E68(s32 arg0, s32 arg1, void *arg2) {
+// Same code as Majora's Mask AudioLoad_SyncLoad.
+void *func_80014E68(s32 tableType, s32 id, s32 *didAllocate) {
     u32 size;
     AudioTable *table;
-    s32 medium2;
-    u32 medium;
-    s32 load_status;
-    u32 rom_addr;
-    s32 cache_policy;
-    s32 ram_addr;
-    u32 real_id;
-    s32 medium_unk = 1;
+    s32 medium;
+    s32 loadStatus;
+    u32 romAddr;
+    s32 cachePolicy;
+    void *ramAddr;
+    u32 realId;
 
-    real_id = func_8001510C(arg0, arg1);
-    ram_addr = func_80015148(arg0, real_id);
-    if (ram_addr != 0) {
-        *(s32 *)arg2 = FALSE;
-        load_status = 2;
+    realId = func_8001510C(tableType, id);
+    ramAddr = func_80015148(tableType, realId);
+    if (ramAddr != NULL) {
+        *didAllocate = FALSE;
+        loadStatus = 2;
     } else {
-        table = (AudioTable *)func_8001519C(arg0);
-        size = table->entries[real_id].size;
-        size = (size + 0xF) & ~0xF;
-        medium = table->entries[arg1].medium;
-        cache_policy = table->entries[arg1].cachePolicy;
-        rom_addr = table->entries[real_id].romAddr;
-        switch (cache_policy) {
+        table = func_8001519C(tableType);
+        size = table->entries[realId].size;
+        size = ALIGN16(size);
+        medium = table->entries[id].medium;
+        cachePolicy = table->entries[id].cachePolicy;
+        romAddr = table->entries[realId].romAddr;
+        switch (cachePolicy) {
             case 0:
-                ram_addr = func_800124A4(arg0, real_id, size);
-                if (ram_addr == 0) {
-                    return ram_addr;
+                ramAddr = func_800124A4(tableType, realId, size);
+                if (ramAddr == NULL) {
+                    return ramAddr;
                 }
                 break;
 
             case 1:
-                ram_addr = func_80010ABC(arg0, size, 1, real_id);
-                if (ram_addr == 0) {
-                    return ram_addr;
+                ramAddr = func_80010ABC(tableType, size, 1, realId);
+                if (ramAddr == NULL) {
+                    return ramAddr;
                 }
                 break;
 
             case 2:
-                ram_addr = func_80010ABC(arg0, size, 0, real_id);
-                if (ram_addr == 0) {
-                    return ram_addr;
+                ramAddr = func_80010ABC(tableType, size, 0, realId);
+                if (ramAddr == NULL) {
+                    return ramAddr;
                 }
                 break;
 
             case 3:
             case 4:
-                ram_addr = func_80010ABC(arg0, size, 2, real_id);
-                if (ram_addr == 0) {
-                    return ram_addr;
+                ramAddr = func_80010ABC(tableType, size, 2, realId);
+                if (ramAddr == NULL) {
+                    return ramAddr;
                 }
                 break;
         }
 
-        *(s32 *)arg2 = TRUE;
+        *didAllocate = TRUE;
 
-        medium2 = medium;
-        if (medium == 5) {
-            if (rom_addr == 0) {
-                return 0;
-            }
-
-            if (arg0 == 1) {
-                SoundFont *sound_font = &D_8011EA68[real_id];
-
-                sound_font->numInstruments = ((u16 *)rom_addr)[0];
-                sound_font->numDrums = ((u16 *)rom_addr)[1];
-                sound_font->numSfx = ((u16 *)rom_addr)[2];
-                rom_addr += 0x10;
-                size -= 0x10;
-            }
-
-            _bcopy((void *)rom_addr, (void *)ram_addr, size);
-        } else if (medium2 == medium_unk) {
-            func_80015570(rom_addr, ram_addr, size, (s16)table->unkMediumParam);
+        if (medium == MEDIUM_RAM_UNLOADED) {
+            // PORT: romAddr would be an N64 RAM address (see func_800149A8); not available on the host.
+            return NULL;
+        } else if (medium == MEDIUM_UNK) {
+            func_80015570(romAddr, ramAddr, size, (s16)table->unkMediumParam);
         } else {
-            func_8001544C(rom_addr, (u8 *)ram_addr, size, medium);
+            func_8001544C(romAddr, ramAddr, size, medium);
         }
 
-        load_status = (cache_policy == 0) ? 5 : 2;
+        loadStatus = (cachePolicy == 0) ? 5 : 2;
     }
 
-    switch (arg0) {
+    switch (tableType) {
         case 0:
-            func_80014328(real_id, load_status);
+            func_80014328(realId, loadStatus);
             break;
 
         case 1:
-            func_800142F8(real_id, load_status);
+            func_800142F8(realId, loadStatus);
             break;
 
         case 2:
-            func_80014358(real_id, load_status);
+            func_80014358(realId, loadStatus);
             break;
 
         default:
             break;
     }
 
-    return ram_addr;
+    return ramAddr;
 }
 
-s32 func_8001519C(s32);
-s32 func_8001510C(s32 arg0, s32 arg1) {
+// Same code as Majora's Mask AudioLoad_GetRealTableIndex (an entry of size 0 points at another).
+u32 func_8001510C(s32 tableType, u32 id) {
+    AudioTable *table = func_8001519C(tableType);
+
+    if (table->entries[id].size == 0) {
+        id = table->entries[id].romAddr;
+    }
+    return id;
+}
+
+// Same code as Majora's Mask AudioLoad_SearchCaches.
+void *func_80015148(s32 tableType, s32 id) {
+    void *ramAddr;
+
+    ramAddr = func_8001244C(tableType, id);
+    if (ramAddr != NULL) {
+        return ramAddr;
+    }
+    ramAddr = func_80011250(tableType, 2, id);
+    if (ramAddr != NULL) {
+        return ramAddr;
+    }
+    return NULL;
+}
+
+// Same code as Majora's Mask AudioLoad_GetLoadTable.
+AudioTable *func_8001519C(s32 tableType) {
     AudioTable *table;
-    table = (AudioTable *)func_8001519C(arg0);
-    if (table->entries[arg1].size == 0) {
-        arg1 = table->entries[arg1].romAddr;
+
+    switch (tableType) {
+        case 0:
+            table = gAudioContext.sequenceTable;
+            break;
+        case 1:
+            table = gAudioContext.soundFontTable;
+            break;
+        case 2:
+            table = gAudioContext.sampleBankTable;
+            break;
+        default:
+            table = NULL;
+            break;
     }
-    return arg1;
+    return table;
 }
 
-s32 func_80011250(s32, s32, s32);
-s32 func_8001244C();
-s32 func_80015148(s32 arg0, s32 arg1) {
-    s32 temp_v0;
-    s32 temp_v0_2;
+// ---- PORT: host sound fonts ------------------------------------------------------------------------------------
+// A font's raw bytes (as loaded from the ROM, big-endian) hold offsets from the font's start:
+//   u32 drums offset, u32 sound effects offset, u32 instrument offsets[numInstruments]
+//   drum (0x10):        u8 decayIndex, u8 pan, u8 isRelocated, pad, u32 sample, f32 tuning, u32 envelope
+//   instrument (0x20):  u8 isRelocated, u8 rangeLo, u8 rangeHi, u8 decayIndex, u32 envelope, 3 x {u32 sample, f32 tuning}
+//   sound effect (8):   u32 sample, f32 tuning
+//   sample (0x10):      u32 bits (codec, medium, flags, size), u32 bank offset, u32 loop, u32 book
+//   loop (0x10, + 0x20 predictor state when count != 0), book (s32 order, s32 numPredictors, s16 codebook[])
+// The host structures are built in one allocation per font load. A font's previous build is kept for one more load
+// (notes may still point at its samples while the new one is set up) and freed after that.
 
-    temp_v0_2 = func_8001244C();
-    if (temp_v0_2 != 0) {
-        return temp_v0_2;
+typedef struct AudioHostFont {
+    u8 *arena;
+    size_t size;
+    size_t used;
+} AudioHostFont;
+
+static AudioHostFont sHostFonts[100][2]; // current and previous build per font
+
+static void *AudioLoad_HostAlloc(AudioHostFont *font, size_t size) {
+    void *ptr;
+
+    size = (size + 15) & ~(size_t)15;
+    if (font->used + size > font->size) {
+        fprintf(stderr, "[audio] font arena overflow\n");
+        return NULL;
     }
-    temp_v0 = func_80011250(arg0, 2, arg1);
-    if (temp_v0 != 0) {
-        return temp_v0;
-    }
-    return 0;
+    ptr = font->arena + font->used;
+    font->used += size;
+    return ptr;
 }
 
-s32 func_8001519C(s32 arg0) {
-    s32 result = 0;
-    switch (arg0) {
-    case 0: result = D_8011EA50; break;
-    case 1: result = D_8011EA54; break;
-    case 2: result = D_8011EA58; break;
-    default: break;
-    }
-    return result;
+typedef struct AudioFontBuild {
+    AudioHostFont *font;
+    u8 *raw;
+    u32 rawSize;
+    SampleBankRelocInfo *reloc;
+    u32 sampleOffsets[256];
+    Sample *samples[256];
+    s32 numSamples;
+} AudioFontBuild;
+
+static u32 AudioLoad_RawU32(AudioFontBuild *build, u32 offset) {
+    return Port_ReadBE32(build->raw + offset);
 }
 
-// Same code as Majora's Mask AudioLoad_RelocateFont (src/audio/lib/load.c).
-// Drums keep isRelocated at 0x2, their tuned sample at 0x4 and envelope at 0xC; instruments keep
-// isRelocated, normalRangeLo and normalRangeHi at 0x0-0x2, envelope at 0x4 and tuned samples at
-// 0x8, 0x10 and 0x18; sound effects are 8-byte tuned samples.
-void func_80016B38(Sample **, u32, SampleBankRelocInfo *);
-void func_800151E0(s32 arg0, u32 *arg1, SampleBankRelocInfo *arg2) {
-    void *sound_offset;
-    u32 sound_list_offset;
-    u8 *inst;
-    u8 *drum;
-    u8 *sound_effect;
+static f32 AudioLoad_RawF32(AudioFontBuild *build, u32 offset) {
+    u32 bits = Port_ReadBE32(build->raw + offset);
+    f32 value;
+
+    memcpy(&value, &bits, sizeof(value));
+    return value;
+}
+
+// Builds (once per font load) the host Sample at raw offset `offset`: MM AudioLoad_RelocateSample.
+static Sample *AudioLoad_BuildSample(AudioFontBuild *build, u32 offset) {
+    Sample *sample;
+    u32 bits;
+    u32 loopOffset;
+    u32 bookOffset;
     s32 i;
-    s32 num_drums = D_8011EA68[arg0].numDrums;
-    s32 num_instruments = D_8011EA68[arg0].numInstruments;
-    s32 num_sfx = D_8011EA68[arg0].numSfx;
-    u32 *font_data = arg1;
 
-#define RELOC_TO_RAM(x) (void *)((u32)(x) + (u32)(arg1))
-
-    sound_list_offset = font_data[0];
-
-    if ((sound_list_offset != 0) && (num_drums != 0)) {
-        font_data[0] = (u32)RELOC_TO_RAM(sound_list_offset);
-
-        for (i = 0; i < num_drums; i++) {
-            sound_offset = ((u8 **)font_data[0])[i];
-
-            if (sound_offset == NULL) {
-                continue;
-            }
-            sound_offset = RELOC_TO_RAM(sound_offset);
-            ((u8 **)font_data[0])[i] = drum = sound_offset;
-
-            if (drum[2]) {
-                continue;
-            }
-
-            func_80016B38((Sample **)(drum + 4), (u32)arg1, arg2);
-
-            sound_offset = *(void **)(drum + 0xC);
-            *(void **)(drum + 0xC) = RELOC_TO_RAM(sound_offset);
-
-            drum[2] = TRUE;
+    for (i = 0; i < build->numSamples; i++) {
+        if (build->sampleOffsets[i] == offset) {
+            return build->samples[i];
         }
     }
-
-    sound_list_offset = font_data[1];
-
-    if ((sound_list_offset != 0) && (num_sfx != 0)) {
-        font_data[1] = (u32)RELOC_TO_RAM(sound_list_offset);
-
-        for (i = 0; i < num_sfx; i++) {
-            sound_offset = (u8 *)font_data[1] + i * 8;
-            sound_effect = (u8 *)sound_offset;
-
-            if ((sound_effect == NULL) || (*(Sample **)sound_effect == NULL)) {
-                continue;
-            }
-
-            func_80016B38((Sample **)sound_effect, (u32)arg1, arg2);
-        }
+    if (build->numSamples == 256) {
+        fprintf(stderr, "[audio] font has more than 256 samples\n");
+        return NULL;
     }
 
-    if (num_instruments > 126) {
-        num_instruments = 126;
+    sample = AudioLoad_HostAlloc(build->font, sizeof(Sample));
+    if (sample == NULL) {
+        return NULL;
     }
+    build->sampleOffsets[build->numSamples] = offset;
+    build->samples[build->numSamples++] = sample;
 
-    for (i = 2; i <= 2 + num_instruments - 1; i++) {
-        if (font_data[i] != 0) {
-            font_data[i] = (u32)RELOC_TO_RAM(font_data[i]);
-            inst = (u8 *)font_data[i];
+    bits = AudioLoad_RawU32(build, offset);
+    sample->unk_0 = (bits >> 31) & 1;
+    sample->codec = (bits >> 28) & 7;
+    sample->medium = (bits >> 26) & 3;
+    sample->unk_bit26 = (bits >> 25) & 1;
+    sample->isRelocated = (bits >> 24) & 1;
+    sample->size = bits & 0xFFFFFF;
+    sample->sampleAddr = (u8 *)(uintptr_t)AudioLoad_RawU32(build, offset + 4);
+    loopOffset = AudioLoad_RawU32(build, offset + 8);
+    bookOffset = AudioLoad_RawU32(build, offset + 12);
+    sample->loop = NULL;
+    sample->book = NULL;
 
-            if (!inst[0]) {
-                if (inst[1] != 0) {
-                    func_80016B38((Sample **)(inst + 8), (u32)arg1, arg2);
-                }
+    if ((sample->size != 0) && (sample->isRelocated != 1)) {
+        AdpcmLoop *loop = AudioLoad_HostAlloc(build->font, sizeof(AdpcmLoop));
+        u32 order;
+        u32 numPredictors;
+        AdpcmBook *book;
 
-                func_80016B38((Sample **)(inst + 0x10), (u32)arg1, arg2);
-
-                if (inst[2] != 0x7F) {
-                    func_80016B38((Sample **)(inst + 0x18), (u32)arg1, arg2);
-                }
-
-                sound_offset = *(void **)(inst + 4);
-                *(void **)(inst + 4) = RELOC_TO_RAM(sound_offset);
-
-                inst[0] = TRUE;
+        if (loop != NULL) {
+            loop->header.start = AudioLoad_RawU32(build, loopOffset);
+            loop->header.loopEnd = AudioLoad_RawU32(build, loopOffset + 4);
+            loop->header.count = AudioLoad_RawU32(build, loopOffset + 8);
+            loop->header.sampleEnd = AudioLoad_RawU32(build, loopOffset + 12);
+            if ((loop->header.count != 0) && (loopOffset + 0x30 <= build->rawSize)) {
+                memcpy(loop->predictorState, build->raw + loopOffset + 0x10, sizeof(loop->predictorState));
+            } else {
+                memset(loop->predictorState, 0, sizeof(loop->predictorState));
             }
         }
+        sample->loop = loop;
+
+        order = AudioLoad_RawU32(build, bookOffset);
+        numPredictors = AudioLoad_RawU32(build, bookOffset + 4);
+        if ((order > 16) || (numPredictors > 16)) {
+            order = numPredictors = 0;
+        }
+        book = AudioLoad_HostAlloc(build->font, sizeof(AdpcmBookHeader) + order * numPredictors * 16);
+        if (book != NULL) {
+            book->header.order = order;
+            book->header.numPredictors = numPredictors;
+            memcpy(book->codeBook, build->raw + bookOffset + 8, order * numPredictors * 16);
+        }
+        sample->book = book;
+
+        switch (sample->medium) {
+            case 0:
+                sample->sampleAddr = (u8 *)((uintptr_t)sample->sampleAddr + build->reloc->baseAddr1);
+                sample->medium = build->reloc->medium1;
+                break;
+
+            case 1:
+                sample->sampleAddr = (u8 *)((uintptr_t)sample->sampleAddr + build->reloc->baseAddr2);
+                sample->medium = build->reloc->medium2;
+                break;
+
+            case 2:
+            case 3:
+                break;
+        }
+
+        sample->isRelocated = TRUE;
+
+        if (sample->unk_bit26 && (sample->medium != MEDIUM_RAM)) {
+            gAudioContext.usedSamples[gAudioContext.numUsedSamples++] = sample;
+        }
     }
-
-#undef RELOC_TO_RAM
-
-    D_8011EA68[arg0].drums = (void **)font_data[0];
-    D_8011EA68[arg0].soundEffects = (void *)font_data[1];
-    D_8011EA68[arg0].instruments = (void **)(&font_data[2]);
+    return sample;
 }
 
-// Same code as Majora's Mask AudioLoad_SyncDma (src/audio/lib/load.c).
-void func_8001544C(u32 arg0, u8 *arg1, u32 arg2, s32 arg3) {
-    OSMesgQueue *msgQueue = &D_8011E808;
-    OSIoMesg *ioMesg = &D_8011E824;
+static void AudioLoad_BuildTunedSample(AudioFontBuild *build, TunedSample *tunedSample, u32 offset) {
+    tunedSample->sample = AudioLoad_BuildSample(build, AudioLoad_RawU32(build, offset));
+    tunedSample->tuning = AudioLoad_RawF32(build, offset + 4);
+}
 
-    arg2 = (arg2 + 0xF) & ~0xF;
+// Same code as Majora's Mask AudioLoad_RelocateFont, building host structures (see above) instead of relocating
+// the font in place.
+void func_800151E0(s32 fontId, u8 *fontData, SampleBankRelocInfo *sampleBankReloc) {
+    static AudioFontBuild build;
+    SoundFont *font = &gAudioContext.soundFontList[fontId];
+    s32 numDrums = font->numDrums;
+    s32 numInstruments = font->numInstruments;
+    s32 numSfx = font->numSfx;
+    AudioHostFont *hostFont;
+    u32 rawSize;
+    u32 listOffset;
+    u32 offset;
+    s32 i;
 
-    func_80019540(arg1, arg2);
+    // The font's size in the table bounds the reads.
+    rawSize = gAudioContext.soundFontTable->entries[fontId].size;
+
+    // Retire the previous build; free the one before it.
+    free(sHostFonts[fontId][1].arena);
+    sHostFonts[fontId][1] = sHostFonts[fontId][0];
+    hostFont = &sHostFonts[fontId][0];
+    hostFont->size = 64 * 1024 + (size_t)rawSize * 4;
+    hostFont->arena = calloc(1, hostFont->size);
+    hostFont->used = 0;
+
+    build.font = hostFont;
+    build.raw = fontData;
+    build.rawSize = rawSize;
+    build.reloc = sampleBankReloc;
+    build.numSamples = 0;
+
+    font->drums = NULL;
+    font->soundEffects = NULL;
+    font->instruments = NULL;
+
+    listOffset = AudioLoad_RawU32(&build, 0);
+    if ((listOffset != 0) && (numDrums != 0)) {
+        font->drums = AudioLoad_HostAlloc(hostFont, numDrums * sizeof(Drum *));
+        for (i = 0; i < numDrums; i++) {
+            Drum *drum;
+
+            offset = AudioLoad_RawU32(&build, listOffset + i * 4);
+            if (offset == 0) {
+                font->drums[i] = NULL;
+                continue;
+            }
+            drum = AudioLoad_HostAlloc(hostFont, sizeof(Drum));
+            drum->adsrDecayIndex = fontData[offset];
+            drum->pan = fontData[offset + 1];
+            drum->isRelocated = TRUE;
+            AudioLoad_BuildTunedSample(&build, &drum->tunedSample, offset + 4);
+            drum->envelope = (EnvelopePoint *)(fontData + AudioLoad_RawU32(&build, offset + 12));
+            font->drums[i] = drum;
+        }
+    }
+
+    listOffset = AudioLoad_RawU32(&build, 4);
+    if ((listOffset != 0) && (numSfx != 0)) {
+        font->soundEffects = AudioLoad_HostAlloc(hostFont, numSfx * sizeof(SoundEffect));
+        for (i = 0; i < numSfx; i++) {
+            offset = listOffset + i * 8;
+            if (AudioLoad_RawU32(&build, offset) == 0) {
+                font->soundEffects[i].tunedSample.sample = NULL;
+                font->soundEffects[i].tunedSample.tuning = AudioLoad_RawF32(&build, offset + 4);
+                continue;
+            }
+            AudioLoad_BuildTunedSample(&build, &font->soundEffects[i].tunedSample, offset);
+        }
+    }
+
+    if (numInstruments > 126) {
+        numInstruments = 126;
+    }
+
+    font->instruments = AudioLoad_HostAlloc(hostFont, (numInstruments + 1) * sizeof(Instrument *));
+    for (i = 0; i < numInstruments; i++) {
+        Instrument *inst;
+
+        offset = AudioLoad_RawU32(&build, 8 + i * 4);
+        if (offset == 0) {
+            font->instruments[i] = NULL;
+            continue;
+        }
+        inst = AudioLoad_HostAlloc(hostFont, sizeof(Instrument));
+        inst->isRelocated = TRUE;
+        inst->normalRangeLo = fontData[offset + 1];
+        inst->normalRangeHi = fontData[offset + 2];
+        inst->adsrDecayIndex = fontData[offset + 3];
+        inst->envelope = (EnvelopePoint *)(fontData + AudioLoad_RawU32(&build, offset + 4));
+        if (inst->normalRangeLo != 0) {
+            AudioLoad_BuildTunedSample(&build, &inst->lowPitchTunedSample, offset + 8);
+        } else {
+            inst->lowPitchTunedSample.sample = NULL;
+            inst->lowPitchTunedSample.tuning = AudioLoad_RawF32(&build, offset + 12);
+        }
+        AudioLoad_BuildTunedSample(&build, &inst->normalPitchTunedSample, offset + 16);
+        if (inst->normalRangeHi != 0x7F) {
+            AudioLoad_BuildTunedSample(&build, &inst->highPitchTunedSample, offset + 24);
+        } else {
+            inst->highPitchTunedSample.sample = NULL;
+            inst->highPitchTunedSample.tuning = AudioLoad_RawF32(&build, offset + 28);
+        }
+        font->instruments[i] = inst;
+    }
+}
+
+// Same code as Majora's Mask AudioLoad_SyncDma.
+void func_8001544C(uintptr_t devAddr, u8 *ramAddr, u32 size, s32 medium) {
+    OSMesgQueue *msgQueue = &gAudioContext.syncDmaQueue;
+    OSIoMesg *ioMesg = &gAudioContext.syncDmaIoMesg;
+
+    size = ALIGN16(size);
+
+    func_80019540(ramAddr, size);
 
     while (TRUE) {
-        if (arg2 < 0x400) {
+        if (size < 0x400) {
             break;
         }
-        func_80015584(ioMesg, OS_MESG_PRI_HIGH, OS_READ, arg0, (s32)arg1, 0x400, msgQueue, arg3, "FastCopy");
+        func_80015584(ioMesg, OS_MESG_PRI_HIGH, OS_READ, devAddr, ramAddr, 0x400, msgQueue, medium, "FastCopy");
         osRecvMesg(msgQueue, NULL, OS_MESG_BLOCK);
-        arg2 -= 0x400;
-        arg0 += 0x400;
-        arg1 += 0x400;
+        size -= 0x400;
+        devAddr += 0x400;
+        ramAddr += 0x400;
     }
 
-    if (arg2 != 0) {
-        func_80015584(ioMesg, OS_MESG_PRI_HIGH, OS_READ, arg0, (s32)arg1, arg2, msgQueue, arg3, "FastCopy");
+    if (size != 0) {
+        func_80015584(ioMesg, OS_MESG_PRI_HIGH, OS_READ, devAddr, ramAddr, size, msgQueue, medium, "FastCopy");
         osRecvMesg(msgQueue, NULL, OS_MESG_BLOCK);
     }
 }
 
-void func_80015570(s32 a0, s32 a1, s32 a2, s32 a3) {}
+// Same code as Majora's Mask AudioLoad_SyncDmaUnkMedium (empty in Stadium 2).
+void func_80015570(uintptr_t devAddr, u8 *ramAddr, u32 size, s32 unkMediumParam) {
+}
 
-// Same code as Majora's Mask AudioLoad_Dma (src/audio/lib/load.c). D_8008FA70 is the DMA
-// handler function pointer that func_80015A40 sets.
-extern uintptr_t D_8008FA70; // PORT: function pointer (s32 in the decomp)
-s32 func_80015584(void *arg0, s32 priority, s32 direction, s32 devAddr, s32 ramAddr, s32 size,
-                  void *reqQueue, s32 medium, void *dmaFuncType) {
-    OSIoMesg *mesg = arg0;
+// Same code as Majora's Mask AudioLoad_Dma. D_8008FA70 is the DMA handler (osEPiStartDma unless func_80015A40
+// sets another).
+extern s32 (*D_8008FA70)(OSPiHandle *, OSIoMesg *, s32);
+s32 func_80015584(OSIoMesg *mesg, u32 priority, s32 direction, uintptr_t devAddr, void *ramAddr, u32 size,
+                  OSMesgQueue *reqQueue, s32 medium, const char *dmaFuncType) {
     OSPiHandle *handle;
 
-    if (*(u32 *)(D_8011BE90 + 0x2D14) > 16) {
+    if (gAudioContext.resetTimer > 16) {
         return -1;
     }
 
     switch (medium) {
-        case 2: // cartridge
-            handle = *(OSPiHandle **)(D_8011BE90 + 0x2128);
+        case MEDIUM_CART:
+            handle = gAudioContext.cartHandle;
             break;
 
-        case 3: // disk drive
-            handle = *(OSPiHandle **)(D_8011BE90 + 0x212C);
+        case MEDIUM_DISK_DRIVE:
+            handle = gAudioContext.driveHandle;
             break;
 
         default:
             return 0;
     }
 
-    if (((u32)size % 0x10) != 0) {
-        size = (size + 0xF) & ~0xF;
+    if ((size % 0x10) != 0) {
+        size = ALIGN16(size);
     }
 
     mesg->hdr.pri = priority;
     mesg->hdr.retQueue = reqQueue;
-    mesg->dramAddr = (void *)ramAddr;
+    mesg->dramAddr = ramAddr;
     mesg->devAddr = devAddr;
     mesg->size = size;
     handle->transferInfo.cmdType = 2;
-    ((s32 (*)(OSPiHandle *, OSIoMesg *, s32))D_8008FA70)(handle, mesg, direction);
+    D_8008FA70(handle, mesg, direction);
     return 0;
 }
 
-// Same code as Majora's Mask AudioLoad_Unused1 (src/audio/lib/load.c).
+// Same code as Majora's Mask AudioLoad_Unused1.
 void func_8001565C(void) {
 }
 
-void func_80015664(s32 arg0, s32 arg1) { s32 value; func_80014E68(arg0, arg1, &value); }
+// Same code as Majora's Mask AudioLoad_SyncLoadSimple.
+void func_80015664(s32 tableType, s32 id) {
+    s32 didAllocate;
 
-// Same code as Majora's Mask AudioLoad_AsyncLoadInner (src/audio/lib/load.c).
-// Load status bytes are indexed by real table index: sequences at D_8011F258, fonts at
-// D_8011F1F4 and sample banks at D_8011F190. The completion message packs the caller's
-// value, table type, real index and load status into bytes 3 to 0.
-s32 func_80015684(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    func_80014E68(tableType, id, &didAllocate);
+}
+
+// Same code as Majora's Mask AudioLoad_AsyncLoadInner. The completion message packs the caller's value, the table
+// type, the real index and the load status into bytes 3 to 0.
+void *func_80015684(s32 tableType, s32 id, s32 nChunks, s32 retData, OSMesgQueue *retQueue) {
     u32 size;
     AudioTable *table;
-    s32 ram_addr;
+    void *ramAddr;
     s32 medium;
-    s8 cache_policy;
-    u32 rom_addr;
-    s32 load_status;
-    SoundFont *sound_font;
-    u32 real_id = func_8001510C(arg0, arg1);
-    s32 pad;
+    s8 cachePolicy;
+    u32 romAddr;
+    s32 loadStatus;
+    u32 realId = func_8001510C(tableType, id);
 
-    switch (arg0) {
+    switch (tableType) {
         case 0:
-            if ((&D_8011F258)[real_id] == 1) {
-                return 0;
+            if (gAudioContext.seqLoadStatus[realId] == 1) {
+                return NULL;
             }
             break;
 
         case 1:
-            if ((&D_8011F1F4)[real_id] == 1) {
-                return 0;
+            if (gAudioContext.fontLoadStatus[realId] == 1) {
+                return NULL;
             }
             break;
 
         case 2:
-            if ((&D_8011F190)[real_id] == 1) {
-                return 0;
+            if (gAudioContext.sampleFontLoadStatus[realId] == 1) {
+                return NULL;
             }
             break;
     }
 
-    ram_addr = func_80015148(arg0, real_id);
-    if (ram_addr != 0) {
-        load_status = 2;
-        osSendMesg((OSMesgQueue *)arg4, (OSMesg)(arg3 << 24), OS_MESG_NOBLOCK);
+    ramAddr = func_80015148(tableType, realId);
+    if (ramAddr != NULL) {
+        loadStatus = 2;
+        osSendMesg(retQueue, (OSMesg)(uintptr_t)((u32)retData << 24), OS_MESG_NOBLOCK);
     } else {
-        table = (AudioTable *)func_8001519C(arg0);
-        size = table->entries[real_id].size;
-        size = (size + 0xF) & ~0xF;
-        medium = table->entries[arg1].medium;
-        cache_policy = table->entries[arg1].cachePolicy;
-        rom_addr = table->entries[real_id].romAddr;
-        load_status = 2;
+        table = func_8001519C(tableType);
+        size = table->entries[realId].size;
+        size = ALIGN16(size);
+        medium = table->entries[id].medium;
+        cachePolicy = table->entries[id].cachePolicy;
+        romAddr = table->entries[realId].romAddr;
+        loadStatus = 2;
 
-        switch (cache_policy) {
+        switch (cachePolicy) {
             case 0:
-                ram_addr = func_800124A4(arg0, real_id, size);
-                if (ram_addr == 0) {
-                    return ram_addr;
+                ramAddr = func_800124A4(tableType, realId, size);
+                if (ramAddr == NULL) {
+                    return ramAddr;
                 }
-                load_status = 5;
+                loadStatus = 5;
                 break;
 
             case 1:
-                ram_addr = func_80010ABC(arg0, size, 1, real_id);
-                if (ram_addr == 0) {
-                    return ram_addr;
+                ramAddr = func_80010ABC(tableType, size, 1, realId);
+                if (ramAddr == NULL) {
+                    return ramAddr;
                 }
                 break;
 
             case 2:
-                ram_addr = func_80010ABC(arg0, size, 0, real_id);
-                if (ram_addr == 0) {
-                    return ram_addr;
+                ramAddr = func_80010ABC(tableType, size, 0, realId);
+                if (ramAddr == NULL) {
+                    return ramAddr;
                 }
                 break;
 
             case 3:
             case 4:
-                ram_addr = func_80010ABC(arg0, size, 2, real_id);
-                if (ram_addr == 0) {
-                    return ram_addr;
+                ramAddr = func_80010ABC(tableType, size, 2, realId);
+                if (ramAddr == NULL) {
+                    return ramAddr;
                 }
                 break;
         }
 
-        if (medium == 5) {
-            if (rom_addr == 0) {
-                return 0;
-            }
-
-            if (arg0 == 1) {
-                sound_font = &D_8011EA68[real_id];
-
-                sound_font->numInstruments = ((u16 *)rom_addr)[0];
-                sound_font->numDrums = ((u16 *)rom_addr)[1];
-                sound_font->numSfx = ((u16 *)rom_addr)[2];
-                rom_addr += 0x10;
-                size += -0x10;
-            }
+        if (medium == MEDIUM_RAM_UNLOADED) {
+            // PORT: see func_80014E68.
+            return NULL;
         }
 
-        if (medium == 1) {
-            func_8001647C((s16)table->unkMediumParam, rom_addr, ram_addr, size, medium, arg2, arg4,
-                          (arg3 << 24) | (arg0 << 16) | (real_id << 8) | load_status);
+        if (medium == MEDIUM_UNK) {
+            func_8001647C((s16)table->unkMediumParam, romAddr, ramAddr, size, medium, nChunks, retQueue,
+                          ((u32)retData << 24) | (tableType << 16) | (realId << 8) | loadStatus);
         } else {
-            func_80016500(rom_addr, ram_addr, size, medium, arg2, arg4,
-                          (arg3 << 24) | (arg0 << 16) | (real_id << 8) | load_status);
+            func_80016500(romAddr, ramAddr, size, medium, nChunks, retQueue,
+                          ((u32)retData << 24) | (tableType << 16) | (realId << 8) | loadStatus);
         }
 
-        load_status = 1;
+        loadStatus = 1;
     }
 
-    switch (arg0) {
+    switch (tableType) {
         case 0:
-            func_80014328(real_id, load_status);
+            func_80014328(realId, loadStatus);
             break;
 
         case 1:
-            func_800142F8(real_id, load_status);
+            func_800142F8(realId, loadStatus);
             break;
 
         case 2:
-            func_80014358(real_id, load_status);
+            func_80014358(realId, loadStatus);
             break;
 
         default:
             break;
     }
 
-    return ram_addr;
+    return ramAddr;
 }
 
-void func_80015A10(s32 arg0) { func_80016148(arg0); func_80017070(arg0); func_80016624(arg0); }
+// Same code as Majora's Mask AudioLoad_ProcessLoads.
+void func_80015A10(s32 resetStatus) {
+    func_80016148(resetStatus);
+    func_80017070(resetStatus);
+    func_80016624(resetStatus);
+}
 
-extern uintptr_t D_8008FA70; void func_80015A40(uintptr_t value) { D_8008FA70 = value; }
+// Same code as Majora's Mask AudioLoad_SetDmaHandler.
+void func_80015A40(s32 (*callback)(OSPiHandle *, OSIoMesg *, s32)) {
+    D_8008FA70 = callback;
+}
 
-extern s32 D_8008FA74; void func_80015A4C(s32 value) { D_8008FA74 = value; }
+// Same code as Majora's Mask AudioLoad_SetUnusedHandler.
+extern void *D_8008FA74;
+void func_80015A4C(void *callback) {
+    D_8008FA74 = callback;
+}
 
-// Ocarina of Time AudioLoad_InitSoundFontMeta.
+// Same code as Ocarina of Time AudioLoad_InitSoundFontMeta.
 void func_80015A58(s32 fontId) {
-    SoundFont *font = &gAudioContext.soundFonts[fontId];
+    SoundFont *font = &gAudioContext.soundFontList[fontId];
     AudioTableEntry *entry = &gAudioContext.soundFontTable->entries[fontId];
 
     font->sampleBankId1 = (entry->shortData1 >> 8) & 0xFF;
@@ -1010,284 +1266,333 @@ void func_80015A58(s32 fontId) {
     font->numSfx = entry->shortData3;
 }
 
-// Close to Majora's Mask AudioLoad_Init (src/audio/lib/load.c); GS creates the
-// external-load (D_8011DFC0) and preload-sample (D_8011E058) queues with 32 messages
-// instead of 16. The custom update function pointer (D_80122A20) is the one func_80017B00 calls.
-extern void *D_80122A28;
-extern void *D_80122A2C;
-extern s32 osTvType;
-// Heap sizes read by func_80015AB8; Majora's Mask calls this gAudioHeapInitSizes.
-extern AudioHeapInitSizes D_800A42A4;
-extern u8 D_8011EBE0[];
-extern u8 D_8011EF80[];
-extern s32 D_8008FA78;
-extern void func_800107CC(s32);
-extern void *func_80010510(u8 *, s32);
-extern s32 func_80011B78(void);
-extern void *GbApu_Alloc(u8 *, s32);
-extern void GbApu_InitAllocator(s32 *, s32, s32);
+// PORT: an audio table as lifted (the ROM's big-endian bytes) to host order, in place. Its fields are all 16- and
+// 32-bit numbers, so the N64 layout is kept.
+static void AudioLoad_TableToHostOrder(AudioTable *table) {
+    s32 i;
+
+    table->numEntries = (s16)PORT_BE16(table->numEntries);
+    table->unkMediumParam = (s16)PORT_BE16(table->unkMediumParam);
+    table->romAddr = PORT_BE32(table->romAddr);
+    for (i = 0; i < table->numEntries; i++) {
+        AudioTableEntry *entry = &table->entries[i];
+
+        entry->romAddr = PORT_BE32(entry->romAddr);
+        entry->size = PORT_BE32(entry->size);
+        entry->shortData1 = (s16)PORT_BE16(entry->shortData1);
+        entry->shortData2 = (s16)PORT_BE16(entry->shortData2);
+        entry->shortData3 = (s16)PORT_BE16(entry->shortData3);
+    }
+}
+
+// PORT: the host audio heap. The N64 heap (D_800D2D80, D_800A42A4.heapSize bytes) is sized for N64 structures; the
+// host's notes, channels, sample states and fonts are wider, so the heap is twice the N64 size and the init pool has
+// room for the wider font list. The extra room ends up in the misc pool (func_80011E7C).
+#define PORT_AUDIO_HEAP_SCALE 2
+#define PORT_AUDIO_INIT_POOL_EXTRA 0x4000
+
+// Close to Majora's Mask AudioLoad_Init; Stadium 2 creates the external-load and preload-sample queues with 32
+// messages instead of 16. D_80122A20 is the custom update function func_80017B00 calls.
 void func_80015AB8(void *heap, s32 heapSize) {
-    s32 pad1[9];
+    static s32 sTablesInHostOrder = FALSE;
+    static u8 *sHostHeap = NULL;
     s32 numFonts;
-    s32 pad2[2];
-    u8 *audioCtxPtr;
     void *addr;
     s32 i;
-    s32 j;
+    s32 initPoolSize;
 
     D_80122A20 = NULL;
     D_80122A28 = NULL;
     D_80122A2C = NULL;
 
     for (i = 0; i < 4; i++) {
-        ((void **)(D_8011BE90 + 0x2D18))[i] = NULL;
+        gAudioContext.customSeqFunctions[i] = NULL;
     }
 
-    *(s32 *)(D_8011BE90 + 0x2D14) = 0;
-    D_8011BE90[0x2D28] = FALSE;
+    gAudioContext.resetTimer = 0;
+    gAudioContext.unk_2D28 = FALSE;
 
-    audioCtxPtr = D_8011BE90;
-    for (j = 0x6B90; j >= 0; j--) {
-        *audioCtxPtr++ = 0;
-    }
+    memset(&gAudioContext, 0, sizeof(gAudioContext));
 
     switch (osTvType) {
         case OS_TV_PAL:
-            *(f32 *)(D_8011BE90 + 0x2CF0) = 20.03042f;
-            *(s32 *)(D_8011BE90 + 0x2CF4) = 50;
+            gAudioContext.unk_2CF0 = 20.03042f;
+            gAudioContext.refreshRate = 50;
             break;
 
         case OS_TV_MPAL:
-            *(f32 *)(D_8011BE90 + 0x2CF0) = 16.546f;
-            *(s32 *)(D_8011BE90 + 0x2CF4) = 60;
+            gAudioContext.unk_2CF0 = 16.546f;
+            gAudioContext.refreshRate = 60;
             break;
 
         case OS_TV_NTSC:
         default:
-            *(f32 *)(D_8011BE90 + 0x2CF0) = 16.713f;
-            *(s32 *)(D_8011BE90 + 0x2CF4) = 60;
+            gAudioContext.unk_2CF0 = 16.713f;
+            gAudioContext.refreshRate = 60;
             break;
     }
 
     func_8001951C();
 
     for (i = 0; i < 3; i++) {
-        ((s16 *)(D_8011BE90 + 0x2D04))[i] = 160;
+        gAudioContext.numSamplesPerFrame[i] = 160;
     }
 
-    *(s32 *)(D_8011BE90 + 0x2C30) = 0;
-    *(s32 *)(D_8011BE90 + 0x2C38) = 0;
-    *(s32 *)(D_8011BE90 + 0x2C3C) = 0;
-    D_8011BE90[0x2C2E] = 0;
-    *(void **)(D_8011BE90 + 0x2C4C) = NULL;
-    *(s32 *)(D_8011BE90 + 0x2C84) = 0;
-    *(s32 *)(D_8011BE90 + 0x2CD4) = 0;
+    gAudioContext.totalTaskCount = 0;
+    gAudioContext.rspTaskIndex = 0;
+    gAudioContext.curAiBufferIndex = 0;
+    gAudioContext.soundMode = 0;
+    gAudioContext.curTask = NULL;
+    gAudioContext.rspTask[0].task.t.data_size = 0;
+    gAudioContext.rspTask[1].task.t.data_size = 0;
 
-    osCreateMesgQueue(&D_8011E808, &D_8011E820, 1);
-    osCreateMesgQueue((OSMesgQueue *)D_8011E0F0, D_8011E108, 64);
-    osCreateMesgQueue(&D_8011DFC0, D_8011DFD8, 32);
-    osCreateMesgQueue(&D_8011E058, D_8011E070, 32);
-    *(s32 *)(D_8011BE90 + 0x2C34) = 0;
-    *(s32 *)(D_8011BE90 + 0x29B0) = 0;
-    *(OSPiHandle **)(D_8011BE90 + 0x2128) = osCartRomInit();
+    osCreateMesgQueue(&gAudioContext.syncDmaQueue, &gAudioContext.syncDmaMesg, 1);
+    osCreateMesgQueue(&gAudioContext.curAudioFrameDmaQueue, gAudioContext.curAudioFrameDmaMesgBuf, 64);
+    osCreateMesgQueue(&gAudioContext.externalLoadQueue, gAudioContext.externalLoadMesgBuf, 32);
+    osCreateMesgQueue(&gAudioContext.preloadSampleQueue, gAudioContext.preloadSampleMesgBuf, 32);
+    gAudioContext.curAudioFrameDmaCount = 0;
+    gAudioContext.sampleDmaCount = 0;
+    gAudioContext.cartHandle = osCartRomInit();
 
+    initPoolSize = D_800A42A4.initPoolSize + PORT_AUDIO_INIT_POOL_EXTRA;
     if (heap == NULL) {
-        *(u8 **)(D_8011BE90 + 0x3460) = D_800D2D80;
-        *(s32 *)(D_8011BE90 + 0x3464) = D_800A42A4.heapSize;
+        gAudioContext.audioHeapSize = D_800A42A4.heapSize * PORT_AUDIO_HEAP_SCALE + PORT_AUDIO_INIT_POOL_EXTRA;
+        if (sHostHeap == NULL) {
+            sHostHeap = aligned_alloc(16, ALIGN16(gAudioContext.audioHeapSize));
+        }
+        gAudioContext.audioHeap = sHostHeap;
     } else {
-        void **hp = &heap;
-
-        *(void **)(D_8011BE90 + 0x3460) = *hp;
-        *(s32 *)(D_8011BE90 + 0x3464) = heapSize;
+        gAudioContext.audioHeap = heap;
+        gAudioContext.audioHeapSize = heapSize;
     }
 
-    for (i = 0; i < (*(s32 *)(D_8011BE90 + 0x3464) / (s32)sizeof(u64)); i++) {
-        (*(u64 **)(D_8011BE90 + 0x3460))[i] = 0;
-    }
+    memset(gAudioContext.audioHeap, 0, gAudioContext.audioHeapSize & ~7);
 
-    func_800107CC(D_800A42A4.initPoolSize);
+    func_800107CC(initPoolSize);
 
     for (i = 0; i < 3; i++) {
-        ((void **)(D_8011BE90 + 0x2CF8))[i] = func_80010510(D_8011EBE0, 1344 * sizeof(s16));
+        gAudioContext.aiBuffers[i] = func_80010510(&gAudioContext.initPool, 1344 * sizeof(s16));
     }
 
-    *(u8 **)(D_8011BE90 + 0x2BC0) = D_80086420;
-    *(u8 **)(D_8011BE90 + 0x2BC4) = D_80085D60;
-    *(u8 **)(D_8011BE90 + 0x2BC8) = D_80086330;
-    *(u8 **)(D_8011BE90 + 0x2BD0) = D_80086CC0;
+    if (!sTablesInHostOrder) {
+        AudioLoad_TableToHostOrder((AudioTable *)D_80086420);
+        AudioLoad_TableToHostOrder((AudioTable *)D_80085D60);
+        AudioLoad_TableToHostOrder((AudioTable *)D_80086330);
+        sTablesInHostOrder = TRUE;
+    }
+    gAudioContext.sequenceTable = (AudioTable *)D_80086420;
+    gAudioContext.soundFontTable = (AudioTable *)D_80085D60;
+    gAudioContext.sampleBankTable = (AudioTable *)D_80086330;
+    gAudioContext.sequenceFontTable = D_80086CC0;
 
-    *(s16 *)(D_8011BE90 + 0x2BD4) = **(s16 **)(D_8011BE90 + 0x2BC0);
+    gAudioContext.numSequences = gAudioContext.sequenceTable->numEntries;
 
-    D_8011BE90[0x3455] = 0;
-    D_8011BE90[0x3454] = 1;
+    gAudioContext.specId = 0;
+    gAudioContext.resetStatus = 1;
     func_80011B78();
 
-    func_800143E8(*(void **)(D_8011BE90 + 0x2BC0), (s32)D_14D6660, 0);
-    func_800143E8(*(void **)(D_8011BE90 + 0x2BC4), (s32)D_4AD450, 0);
-    func_800143E8(*(void **)(D_8011BE90 + 0x2BC8), (s32)D_50F7E0, 0);
+    func_800143E8(gAudioContext.sequenceTable, (u32)(uintptr_t)D_14D6660, 0);
+    func_800143E8(gAudioContext.soundFontTable, (u32)(uintptr_t)D_4AD450, 0);
+    func_800143E8(gAudioContext.sampleBankTable, (u32)(uintptr_t)D_50F7E0, 0);
 
-    numFonts = **(s16 **)(D_8011BE90 + 0x2BC4);
-    *(void **)(D_8011BE90 + 0x2BD8) = GbApu_Alloc(D_8011EBE0, numFonts * sizeof(SoundFont));
+    numFonts = gAudioContext.soundFontTable->numEntries;
+    gAudioContext.soundFontList = GbApu_Alloc(&gAudioContext.initPool, numFonts * sizeof(SoundFont));
 
     for (i = 0; i < numFonts; i++) {
         func_80015A58(i);
     }
 
-    if (addr = GbApu_Alloc(D_8011EBE0, D_800A42A4.permanentPoolSize), addr == NULL) {
+    if (addr = GbApu_Alloc(&gAudioContext.initPool, D_800A42A4.permanentPoolSize), addr == NULL) {
         D_800A42A4.permanentPoolSize = 0;
     }
 
-    GbApu_InitAllocator((s32 *)D_8011EF80, (s32)addr, D_800A42A4.permanentPoolSize);
+    GbApu_InitAllocator(&gAudioContext.permanentPool, addr, D_800A42A4.permanentPoolSize);
     D_8008FA78 = TRUE;
-    osSendMesg(*(OSMesgQueue **)(D_8011BE90 + 0x6328), (OSMesg) * (s32 *)(D_8011BE90 + 0x2C30), OS_MESG_NOBLOCK);
+    osSendMesg(gAudioContext.taskStartQueueP, (OSMesg)(intptr_t)gAudioContext.totalTaskCount, OS_MESG_NOBLOCK);
 }
 
-extern u8 D_8011BE90[]; void func_80015E58(void) { *(s32 *)(D_8011BE90 + 0x2074) = 0; *(s32 *)(D_8011BE90 + 0x20D8) = 0; }
+// Same code as Majora's Mask AudioLoad_InitSlowLoads.
+void func_80015E58(void) {
+    gAudioContext.slowLoads[0].status = 0;
+    gAudioContext.slowLoads[1].status = 0;
+}
 
-extern s32 func_80012528(u32, s32, s32, s8, s32);
-extern u8 D_8011BE90[];
-s32 func_80015E6C(s32 arg0, s32 arg1, u8 *arg2) {
-    F15E6CEntry *entry;
-    F15E6CSlot *slot;
-    entry = (F15E6CEntry *)func_8001603C(arg0, arg1);
-    if (entry == 0) {
-        *arg2 = 0;
+// Same code as Majora's Mask AudioLoad_SlowLoadSample.
+s32 func_80015E6C(s32 fontId, s32 instId, s8 *isDone) {
+    Sample *sample;
+    AudioSlowLoad *slowLoad;
+
+    sample = func_8001603C(fontId, instId);
+    if (sample == NULL) {
+        *isDone = 0;
         return -1;
     }
-    if (((entry->flags << 4) >> 30) == 0) {
-        *arg2 = 2;
+
+    if (sample->medium == MEDIUM_RAM) {
+        *isDone = 2;
         return 0;
     }
-    slot = (F15E6CSlot *)&D_8011BE90[*(s32 *)(D_8011BE90 + 0x205C) * 0x64 + 0x2060];
-    if (slot->state == 3) {
-        slot->state = 0;
+
+    slowLoad = &gAudioContext.slowLoads[gAudioContext.slowLoadPos];
+    if (slowLoad->status == 3) {
+        slowLoad->status = 0;
     }
-    slot->data = *entry;
-    slot->status = arg2;
-    slot->buffer = func_80012528(entry->flags & 0xFFFFFF, arg0, entry->address, (s8)((entry->flags << 4) >> 30), 0);
-    if (slot->buffer == 0) {
-        if (((entry->flags << 4) >> 30) == 1 || ((entry->flags << 1) >> 29) == 2) {
-            *arg2 = 0;
+
+    slowLoad->sample = *sample;
+    slowLoad->isDone = isDone;
+    slowLoad->curRamAddr = func_80012528(sample->size, fontId, sample->sampleAddr, sample->medium, 0);
+
+    if (slowLoad->curRamAddr == NULL) {
+        if ((sample->medium == MEDIUM_UNK) || (sample->codec == CODEC_S16_INMEMORY)) {
+            *isDone = 0;
+            return -1;
+        } else {
+            *isDone = 3;
             return -1;
         }
-        *arg2 = 3;
-        return -1;
     }
-    slot->state = 1;
-    slot->size = ((entry->flags & 0xFFFFFF) + 0xF) & ~0xF;
-    slot->current = slot->buffer;
-    slot->source = entry->address;
-    slot->type = (entry->flags << 4) >> 30;
-    slot->id = arg0;
-    slot->index = arg1;
-    if (slot->type == 1) {
-        slot->field4 = *(s16 *)(*(u8 **)(D_8011BE90 + 0x2BC8) + 2);
+
+    slowLoad->status = 1;
+    slowLoad->bytesRemaining = ALIGN16(sample->size);
+    slowLoad->ramAddr = slowLoad->curRamAddr;
+    slowLoad->curDevAddr = (u32)(uintptr_t)sample->sampleAddr;
+    slowLoad->medium = sample->medium;
+    slowLoad->seqOrFontId = fontId;
+    slowLoad->instId = instId;
+    if (slowLoad->medium == MEDIUM_UNK) {
+        slowLoad->unkMediumParam = gAudioContext.sampleBankTable->unkMediumParam;
     }
-    *(s32 *)(D_8011BE90 + 0x205C) ^= 1;
+
+    gAudioContext.slowLoadPos ^= 1;
     return 0;
 }
 
-s32 func_8001603C(s32 arg0, s32 arg1) { s32 *ptr; s32 value; if (arg1 < 0x80) { ptr = func_8001A308(arg0, arg1); if (ptr == NULL) return 0; value = ptr[4]; goto done; } if (arg1 < 0x100) { ptr = func_8001A3DC(arg0, arg1 - 0x80); if (ptr == NULL) return 0; value = ptr[1]; goto done; } ptr = func_8001A4C0(arg0, arg1 - 0x100); if (ptr == NULL) return 0; value = ptr[0]; done: return value; }
-void func_8001603C_padding(void) {}
+// Same code as Majora's Mask AudioLoad_GetFontSample (instruments below 0x80, drums below 0x100, then effects).
+Sample *func_8001603C(s32 fontId, s32 instId) {
+    Sample *sample;
 
-/* mkdraft:func_800160D4 begin */
+    if (instId < 0x80) {
+        Instrument *instrument = func_8001A308(fontId, instId);
 
-void func_800160D4(u8 *arg0) {
-    u8 *result;
+        if (instrument == NULL) {
+            return NULL;
+        }
+        sample = instrument->normalPitchTunedSample.sample;
+    } else if (instId < 0x100) {
+        Drum *drum = func_8001A3DC(fontId, instId - 0x80);
 
-    if (*(s32 *)(arg0 + 0x24) == 0) {
+        if (drum == NULL) {
+            return NULL;
+        }
+        sample = drum->tunedSample.sample;
+    } else {
+        SoundEffect *soundEffect = func_8001A4C0(fontId, instId - 0x100);
+
+        if (soundEffect == NULL) {
+            return NULL;
+        }
+        sample = soundEffect->tunedSample.sample;
+    }
+    return sample;
+}
+
+void func_8001603C_padding(void) {
+}
+
+// Same code as Majora's Mask AudioLoad_FinishSlowLoad.
+void func_800160D4(AudioSlowLoad *slowLoad) {
+    Sample *sample;
+
+    if (slowLoad->sample.sampleAddr == NULL) {
         return;
     }
-    result = (u8 *)func_8001603C(arg0[1], *(u16 *)(arg0 + 2));
-    if (result != 0) {
-        *(unk_func_800160D4 *)(arg0 + 0x20) = *(unk_func_800160D4 *)result;
-        *(s32 *)(result + 4) = *(s32 *)(arg0 + 0x10);
-        result[0] &= ~0xC;
-    }
-}
-/* mkdraft:func_800160D4 end */
 
-// Same code as Majora's Mask AudioLoad_ProcessSlowLoads (src/audio/lib/load.c).
-// Each of the two 0x64-byte slow-load slots at D_8011BE90 + 0x2060 holds a status word at 0x14.
-void GbApu_InitSlowCopySlot(u8 *, s32);
-void func_80016354(s32, s32, s32, s32);
-void func_80016148(s32 arg0) {
-    u8 *slow_load;
+    sample = func_8001603C(slowLoad->seqOrFontId, slowLoad->instId);
+    if (sample == NULL) {
+        return;
+    }
+
+    slowLoad->sample = *sample;
+    sample->sampleAddr = slowLoad->ramAddr;
+    sample->medium = MEDIUM_RAM;
+}
+
+// Same code as Majora's Mask AudioLoad_ProcessSlowLoads.
+void func_80016148(s32 resetStatus) {
+    AudioSlowLoad *slowLoad;
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        slow_load = D_8011BE90 + 0x2060 + i * 0x64;
-        switch (*(s32 *)(D_8011BE90 + 0x2060 + i * 0x64 + 0x14)) {
+        slowLoad = &gAudioContext.slowLoads[i];
+        switch (gAudioContext.slowLoads[i].status) {
             case 2:
-                if (slow_load[0] != 1) {
-                    osRecvMesg((OSMesgQueue *)(slow_load + 0x30), NULL, OS_MESG_BLOCK);
+                if (slowLoad->medium != MEDIUM_UNK) {
+                    osRecvMesg(&slowLoad->msgQueue, NULL, OS_MESG_BLOCK);
                 }
 
-                if (arg0 != 0) {
-                    *(s32 *)(slow_load + 0x14) = 3;
+                if (resetStatus != 0) {
+                    slowLoad->status = 3;
                     continue;
                 }
                 // fallthrough
             case 1:
-                *(s32 *)(slow_load + 0x14) = 2;
-                if (*(s32 *)(slow_load + 0x18) == 0) {
-                    func_800160D4(slow_load);
-                    *(s32 *)(slow_load + 0x14) = 3;
-                    **(s8 **)(slow_load + 0x1C) = 1;
-                } else if (*(s32 *)(slow_load + 0x18) < 0x400) {
-                    if (slow_load[0] == 1) {
-                        s32 size = *(s32 *)(slow_load + 0x18);
-
-                        func_80016354(*(s32 *)(slow_load + 8), *(s32 *)(slow_load + 0xC), size,
-                                      *(s32 *)(slow_load + 4));
+                slowLoad->status = 2;
+                if (slowLoad->bytesRemaining == 0) {
+                    func_800160D4(slowLoad);
+                    slowLoad->status = 3;
+                    *slowLoad->isDone = 1;
+                } else if (slowLoad->bytesRemaining < 0x400) {
+                    if (slowLoad->medium == MEDIUM_UNK) {
+                        func_80016354(slowLoad->curDevAddr, slowLoad->curRamAddr, slowLoad->bytesRemaining,
+                                      slowLoad->unkMediumParam);
                     } else {
-                        GbApu_InitSlowCopySlot(slow_load, *(s32 *)(slow_load + 0x18));
+                        GbApu_InitSlowCopySlot(slowLoad, slowLoad->bytesRemaining);
                     }
-                    *(s32 *)(slow_load + 0x18) = 0;
+                    slowLoad->bytesRemaining = 0;
                 } else {
-                    if (slow_load[0] == 1) {
-                        func_80016354(*(s32 *)(slow_load + 8), *(s32 *)(slow_load + 0xC), 0x400,
-                                      *(s32 *)(slow_load + 4));
+                    if (slowLoad->medium == MEDIUM_UNK) {
+                        func_80016354(slowLoad->curDevAddr, slowLoad->curRamAddr, 0x400, slowLoad->unkMediumParam);
                     } else {
-                        GbApu_InitSlowCopySlot(slow_load, 0x400);
+                        GbApu_InitSlowCopySlot(slowLoad, 0x400);
                     }
-                    *(s32 *)(slow_load + 0x18) -= 0x400;
-                    *(s32 *)(slow_load + 0xC) += 0x400;
-                    *(s32 *)(slow_load + 8) += 0x400;
+                    slowLoad->bytesRemaining -= 0x400;
+                    slowLoad->curRamAddr += 0x400;
+                    slowLoad->curDevAddr += 0x400;
                 }
                 break;
         }
     }
 }
 
-const char D_800A1DC4[9] = "SLOWCOPY";
-void GbApu_InitSlowCopySlot(u8 *arg0, s32 arg1) {
-    void *queue[1];
-    func_80019540(*(void **)(arg0 + 0xC), arg1);
-    queue[0] = arg0 + 0x30;
-    osCreateMesgQueue(queue[0], arg0 + 0x48, 1);
-    func_80015584(arg0 + 0x4C, 0, 0, *(s32 *)(arg0 + 8), *(s32 *)(arg0 + 0xC), arg1, queue[0], *(u8 *)(arg0), (void *)D_800A1DC4);
+// Same code as Majora's Mask AudioLoad_DmaSlowCopy.
+void GbApu_InitSlowCopySlot(AudioSlowLoad *slowLoad, s32 size) {
+    func_80019540(slowLoad->curRamAddr, size);
+    osCreateMesgQueue(&slowLoad->msgQueue, &slowLoad->msg, 1);
+    func_80015584(&slowLoad->ioMesg, OS_MESG_PRI_NORMAL, OS_READ, slowLoad->curDevAddr, slowLoad->curRamAddr, size,
+                  &slowLoad->msgQueue, slowLoad->medium, "SLOWCOPY");
 }
-void func_80016354(s32 a0, s32 a1, s32 a2, s32 a3) {}
 
+// Same code as Majora's Mask AudioLoad_DmaSlowCopyUnkMedium (empty).
+void func_80016354(uintptr_t devAddr, u8 *ramAddr, s32 size, s32 arg3) {
+}
 
-// Same code as Ocarina of Time AudioLoad_SlowLoadSeq (src/code/audio_load.c).
+// Same code as Ocarina of Time AudioLoad_SlowLoadSeq.
 s32 func_80016368(s32 seqId, u8 *ramAddr, s8 *isDone) {
     AudioSlowLoad *slowLoad;
     AudioTable *seqTable;
     u32 size;
 
     seqId = func_8001510C(0, seqId);
-    seqTable = (AudioTable *)func_8001519C(0);
+    seqTable = func_8001519C(0);
     slowLoad = &gAudioContext.slowLoads[gAudioContext.slowLoadPos];
     if (slowLoad->status == 3) {
         slowLoad->status = 0;
     }
 
-    slowLoad->sampleAddr = NULL;
+    slowLoad->sample.sampleAddr = NULL;
     slowLoad->isDone = isDone;
     size = seqTable->entries[seqId].size;
-    size = (size + 0xF) & ~0xF;
+    size = ALIGN16(size);
     slowLoad->curRamAddr = ramAddr;
     slowLoad->status = 1;
     slowLoad->bytesRemaining = size;
@@ -1296,7 +1601,7 @@ s32 func_80016368(s32 seqId, u8 *ramAddr, s8 *isDone) {
     slowLoad->medium = seqTable->entries[seqId].medium;
     slowLoad->seqOrFontId = seqId;
 
-    if (slowLoad->medium == 1) {
+    if (slowLoad->medium == MEDIUM_UNK) {
         slowLoad->unkMediumParam = seqTable->unkMediumParam;
     }
 
@@ -1304,54 +1609,74 @@ s32 func_80016368(s32 seqId, u8 *ramAddr, s8 *isDone) {
     return 0;
 }
 
-/* mkdraft:GbApu_ResetSlotFlags begin */
-extern u8 D_8011BE90[];
-
+// Same code as Majora's Mask AudioLoad_InitAsyncLoads.
 void GbApu_ResetSlotFlags(void) {
     s32 i;
+
     for (i = 0; i < 32; i++) {
-        D_8011BE90[i * 0x58 + 0x14C0] = 0;
+        gAudioContext.asyncLoads[i].status = 0;
     }
 }
-/* mkdraft:GbApu_ResetSlotFlags end */
 
-void *func_8001647C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    void *temp_v0;
-    void *sp2C;
-    temp_v0 = func_80016500(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
-    if (temp_v0 == NULL) {
+// Same code as Majora's Mask AudioLoad_StartAsyncLoadUnkMedium.
+AudioAsyncLoad *func_8001647C(s32 unkMediumParam, uintptr_t devAddr, void *ramAddr, s32 size, s32 medium,
+                              s32 nChunks, OSMesgQueue *retQueue, s32 retMsg) {
+    AudioAsyncLoad *asyncLoad = func_80016500(devAddr, ramAddr, size, medium, nChunks, retQueue, retMsg);
+
+    if (asyncLoad == NULL) {
         return NULL;
     }
-    sp2C = temp_v0;
-    osSendMesg(&D_8011DE50, temp_v0, 0);
-    (*(s32 *)((u8 *)sp2C + (0x18))) = arg0;
-    return sp2C;
+    osSendMesg(&gAudioContext.asyncLoadUnkMediumQueue, asyncLoad, OS_MESG_NOBLOCK);
+    asyncLoad->unkMediumParam = unkMediumParam;
+    return asyncLoad;
 }
 
-extern u8 D_8011BE90[];
-void *func_80016500(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-u8 *slot,*p=D_8011BE90,*limit; do { limit=D_8011C990; if (*(s8 *)(p+0x14C0)==0) { slot=p+0x14C0; break; } p+=0x58; } while(p!=limit); if(p==D_8011C990) return NULL;
-*(s8 *)(slot + 0) = 1;
-*(s32 *)(slot + 8) = arg0;
-*(s32 *)(slot + 4) = arg1;
-*(s32 *)(slot + 0xC) = arg1;
-*(s32 *)(slot + 0x10) = arg2;
-if (arg4 == 0) *(s32 *)(slot + 0x14) = 0x1000;
-else if (arg4 == 1) *(s32 *)(slot + 0x14) = arg2;
-else { s32 n = (((s32)arg2 / arg4) + 0xFF) & ~0xFF; *(s32 *)(slot + 0x14) = n; if ((u32)n < 0x100) *(s32 *)(slot + 0x14) = 0x100; }
-*(s32 *)(slot + 0x20) = arg5;
-*(s8 *)(slot + 1) = 3;
-*(s8 *)(slot + 2) = arg3;
-*(s32 *)(slot + 0x1C) = arg6;
-osCreateMesgQueue((OSMesgQueue *)(slot + 0x24), (OSMesg *)(slot + 0x3C), 1);
-return slot;
+// Same code as Majora's Mask AudioLoad_StartAsyncLoad.
+AudioAsyncLoad *func_80016500(uintptr_t devAddr, void *ramAddr, u32 size, s32 medium, s32 nChunks,
+                              OSMesgQueue *retQueue, s32 retMsg) {
+    AudioAsyncLoad *asyncLoad;
+    s32 i;
 
+    for (i = 0; i < 32; i++) {
+        if (gAudioContext.asyncLoads[i].status == 0) {
+            asyncLoad = &gAudioContext.asyncLoads[i];
+            break;
+        }
+    }
+
+    if (i == 32) {
+        return NULL;
+    }
+
+    asyncLoad->status = 1;
+    asyncLoad->curDevAddr = devAddr;
+    asyncLoad->ramAddr = ramAddr;
+    asyncLoad->curRamAddr = ramAddr;
+    asyncLoad->bytesRemaining = size;
+
+    if (nChunks == 0) {
+        asyncLoad->chunkSize = 0x1000;
+    } else if (nChunks == 1) {
+        asyncLoad->chunkSize = size;
+    } else {
+        asyncLoad->chunkSize = ALIGN256((s32)size / nChunks);
+        if (asyncLoad->chunkSize < 0x100) {
+            asyncLoad->chunkSize = 0x100;
+        }
+    }
+
+    asyncLoad->retQueue = retQueue;
+    asyncLoad->delay = 3;
+    asyncLoad->medium = medium;
+    asyncLoad->retMsg = retMsg;
+    osCreateMesgQueue(&asyncLoad->msgQueue, &asyncLoad->msg, 1);
+    return asyncLoad;
 }
-
 
 // Ocarina of Time AudioLoad_ProcessAsyncLoads.
 void func_80016624(s32 resetStatus) {
-    BackgroundCopyRequest *asyncLoad;
+    AudioAsyncLoad *asyncLoad;
+    OSMesg msg;
     s32 i;
 
     if (gAudioContext.resetTimer == 1) {
@@ -1362,11 +1687,11 @@ void func_80016624(s32 resetStatus) {
         if (resetStatus != 0) {
             // Clear and ignore queue if resetting.
             do {
-            } while (osRecvMesg(&gAudioContext.asyncLoadUnkMediumQueue, (OSMesg *)&asyncLoad, OS_MESG_NOBLOCK) != -1);
-        } else if (osRecvMesg(&gAudioContext.asyncLoadUnkMediumQueue, (OSMesg *)&asyncLoad, OS_MESG_NOBLOCK) == -1) {
+            } while (osRecvMesg(&gAudioContext.asyncLoadUnkMediumQueue, &msg, OS_MESG_NOBLOCK) != -1);
+        } else if (osRecvMesg(&gAudioContext.asyncLoadUnkMediumQueue, &msg, OS_MESG_NOBLOCK) == -1) {
             gAudioContext.curUnkMediumLoad = NULL;
         } else {
-            gAudioContext.curUnkMediumLoad = asyncLoad;
+            gAudioContext.curUnkMediumLoad = msg;
         }
     }
 
@@ -1375,179 +1700,134 @@ void func_80016624(s32 resetStatus) {
     }
 
     for (i = 0; i < 32; i++) {
-        if (gAudioContext.asyncLoads[i].active == 1) {
+        if (gAudioContext.asyncLoads[i].status == 1) {
             asyncLoad = &gAudioContext.asyncLoads[i];
-            if (asyncLoad->copy_type != 1) {
+            if (asyncLoad->medium != MEDIUM_UNK) {
                 BackgroundCopy_ServiceRequest(asyncLoad, resetStatus);
             }
         }
     }
 }
 
-void func_80016748(BackgroundCopyRequest *asyncLoad, s32 resetStatus) {}
-void func_80016754(u8 *async_load) {
-    u32 ret_msg = *(u32 *)(async_load + 0x1C);
-    u32 font_id;
-    s32 pad;
-    OSMesg done_msg;
-    u32 sample_bank_id1;
-    u32 sample_bank_id2;
-    SampleBankRelocInfo sample_bank_reloc;
+// Same code as Majora's Mask AudioLoad_ProcessAsyncLoadUnkMedium (empty).
+void func_80016748(AudioAsyncLoad *asyncLoad, s32 resetStatus) {
+}
 
-    if (1) {} // karodo: also in the Majora's Mask twin; removing it leaves 30 instructions different
-    switch ((ret_msg >> 16) & 0xFF) {
+// Same code as Majora's Mask AudioLoad_FinishAsyncLoad.
+void func_80016754(AudioAsyncLoad *asyncLoad) {
+    u32 retMsg = asyncLoad->retMsg;
+    u32 fontId;
+    OSMesg doneMsg;
+    SampleBankRelocInfo sampleBankReloc;
+
+    switch ((retMsg >> 16) & 0xFF) {
         case 0:
-            func_80014328((ret_msg >> 8) & 0xFF, ret_msg & 0xFF);
+            func_80014328((retMsg >> 8) & 0xFF, retMsg & 0xFF);
             break;
 
         case 2:
-            func_80014358((ret_msg >> 8) & 0xFF, ret_msg & 0xFF);
+            func_80014358((retMsg >> 8) & 0xFF, retMsg & 0xFF);
             break;
 
         case 1:
-            font_id = (ret_msg >> 8) & 0xFF;
-            sample_bank_id1 = D_8011EA68[font_id].sampleBankId1;
-            sample_bank_id2 = D_8011EA68[font_id].sampleBankId2;
-            sample_bank_reloc.sampleBankId1 = sample_bank_id1;
-            sample_bank_reloc.sampleBankId2 = sample_bank_id2;
-            sample_bank_reloc.baseAddr1 =
-                (sample_bank_id1 != 0xFF) ? func_80014C28(sample_bank_id1, (s32)&sample_bank_reloc.medium1) : 0;
-            sample_bank_reloc.baseAddr2 =
-                (sample_bank_id2 != 0xFF) ? func_80014C28(sample_bank_id2, (s32)&sample_bank_reloc.medium2) : 0;
-            func_800142F8(font_id, ret_msg & 0xFF);
-            func_80016C78(font_id, *(s32 *)(async_load + 4), &sample_bank_reloc, 1);
+            fontId = (retMsg >> 8) & 0xFF;
+            AudioLoad_GetBankReloc(fontId, &sampleBankReloc, TRUE);
+            func_800142F8(fontId, retMsg & 0xFF);
+            func_80016C78(fontId, asyncLoad->ramAddr, &sampleBankReloc, TRUE);
             break;
 
         default:
             break;
     }
 
-    done_msg = (OSMesg) *(u32 *)(async_load + 0x1C);
-    if (1) {} // karodo: also in the Majora's Mask twin; removing it leaves 10 instructions different
-    async_load[0] = 0;
-    osSendMesg(*(OSMesgQueue **)(async_load + 0x20), done_msg, OS_MESG_NOBLOCK);
+    doneMsg = (OSMesg)(uintptr_t)asyncLoad->retMsg;
+    asyncLoad->status = 0;
+    osSendMesg(asyncLoad->retQueue, doneMsg, OS_MESG_NOBLOCK);
 }
 
-// Advances one queued copy after its startup delay and completion message.
-void BackgroundCopy_ServiceRequest(BackgroundCopyRequest *job, s32 stop_after_receive) {
-    BackgroundCopyHeader *header;
-    u32 remaining;
-    header = (BackgroundCopyHeader *)D_8011EA58;
-    if (job->delay >= 2) {
-        job->delay--;
+// Same code as Majora's Mask AudioLoad_ProcessAsyncLoad.
+void BackgroundCopy_ServiceRequest(AudioAsyncLoad *asyncLoad, s32 resetStatus) {
+    AudioTable *sampleBankTable = gAudioContext.sampleBankTable;
+
+    if (asyncLoad->delay >= 2) {
+        asyncLoad->delay--;
         return;
     }
-    if (job->delay == 1) {
-        job->delay = 0;
-    } else {
-        if (stop_after_receive != 0) {
-            osRecvMesg(&job->queue, NULL, OS_MESG_BLOCK);
-            job->active = 0;
-            return;
-        }
-        if (osRecvMesg(&job->queue, NULL, OS_MESG_NOBLOCK) == -1) {
-            return;
-        }
-    }
-    remaining = job->remaining;
-    if (remaining == 0) {
-        func_80016754(job);
+
+    if (asyncLoad->delay == 1) {
+        asyncLoad->delay = 0;
+    } else if (resetStatus != 0) {
+        osRecvMesg(&asyncLoad->msgQueue, NULL, OS_MESG_BLOCK);
+        asyncLoad->status = 0;
+        return;
+    } else if (osRecvMesg(&asyncLoad->msgQueue, NULL, OS_MESG_NOBLOCK) == -1) {
         return;
     }
-    if (remaining < job->chunk_size) {
-        if (job->copy_type == 1) {
-            func_80016B24(job->source, job->destination, remaining, header->unknown_02);
-        } else if (job->copy_type == 5) {
-            func_80016AB4(job, remaining);
+
+    if (asyncLoad->bytesRemaining == 0) {
+        func_80016754(asyncLoad);
+        return;
+    }
+
+    if (asyncLoad->bytesRemaining < asyncLoad->chunkSize) {
+        if (asyncLoad->medium == MEDIUM_UNK) {
+            func_80016B24(asyncLoad->curDevAddr, asyncLoad->curRamAddr, asyncLoad->bytesRemaining,
+                          sampleBankTable->unkMediumParam);
+        } else if (asyncLoad->medium == MEDIUM_RAM_UNLOADED) {
+            func_80016AB4(asyncLoad, asyncLoad->bytesRemaining);
         } else {
-            func_80016A24((u8 *)job, remaining);
+            func_80016A24(asyncLoad, asyncLoad->bytesRemaining);
         }
-        job->remaining = 0;
+        asyncLoad->bytesRemaining = 0;
     } else {
-        if (job->copy_type == 1) {
-            func_80016B24(job->source, job->destination, job->chunk_size, header->unknown_02);
-        } else if (job->copy_type == 5) {
-            func_80016AB4(job, job->chunk_size);
+        if (asyncLoad->medium == MEDIUM_UNK) {
+            func_80016B24(asyncLoad->curDevAddr, asyncLoad->curRamAddr, asyncLoad->chunkSize,
+                          sampleBankTable->unkMediumParam);
+        } else if (asyncLoad->medium == MEDIUM_RAM_UNLOADED) {
+            func_80016AB4(asyncLoad, asyncLoad->chunkSize);
         } else {
-            func_80016A24((u8 *)job, job->chunk_size);
+            func_80016A24(asyncLoad, asyncLoad->chunkSize);
         }
-        job->remaining -= job->chunk_size;
-        job->source += job->chunk_size;
-        job->destination += job->chunk_size;
+        asyncLoad->bytesRemaining -= asyncLoad->chunkSize;
+        asyncLoad->curDevAddr += asyncLoad->chunkSize;
+        asyncLoad->curRamAddr += asyncLoad->chunkSize;
     }
 }
 
-const char D_800A1DD0[8] = "BGCOPY";
-void func_80016A24(u8 *arg0, s32 arg1) {
-    void *queue[1];
-    arg1 += 0xF;
-    arg1 &= ~0xF;
-    func_80019540(*(void **)(arg0 + 0xC), arg1);
-    queue[0] = arg0 + 0x24;
-    osCreateMesgQueue(queue[0], arg0 + 0x3C, 1);
-    func_80015584(arg0 + 0x40, 0, 0, *(s32 *)(arg0 + 8), *(s32 *)(arg0 + 0xC), arg1, queue[0], *(s8 *)(arg0 + 2), (void *)D_800A1DD0);
+// Same code as Majora's Mask AudioLoad_AsyncDma.
+void func_80016A24(AudioAsyncLoad *asyncLoad, s32 size) {
+    size = ALIGN16(size);
+    func_80019540(asyncLoad->curRamAddr, size);
+    osCreateMesgQueue(&asyncLoad->msgQueue, &asyncLoad->msg, 1);
+    func_80015584(&asyncLoad->ioMesg, OS_MESG_PRI_NORMAL, OS_READ, asyncLoad->curDevAddr, asyncLoad->curRamAddr, size,
+                  &asyncLoad->msgQueue, asyncLoad->medium, "BGCOPY");
 }
 
-void func_80016AB4(BackgroundCopyRequest *arg0, s32 arg1) {
-    OSMesgQueue *queue[1]; // FAKE: a one-element array for the stack slot; as a plain local diff score 8
-
-    arg1 += 0xF;
-    arg1 &= ~0xF;
-    func_80019540(arg0->destination, arg1);
-    queue[0] = &arg0->queue;
-    osCreateMesgQueue(queue[0], &arg0->message, 1);
-    _bcopy((void *)arg0->source, (void *)arg0->destination, arg1);
-    osSendMesg(queue[0], NULL, 0);
+// Same code as Majora's Mask AudioLoad_AsyncDmaRamUnloaded. PORT: curDevAddr would be an N64 RAM address (medium
+// 5, see func_800149A8); the host never starts such a load, so this only completes it.
+void func_80016AB4(AudioAsyncLoad *asyncLoad, s32 size) {
+    size = ALIGN16(size);
+    func_80019540(asyncLoad->curRamAddr, size);
+    osCreateMesgQueue(&asyncLoad->msgQueue, &asyncLoad->msg, 1);
+    osSendMesg(&asyncLoad->msgQueue, NULL, OS_MESG_NOBLOCK);
 }
 
-void func_80016B24(s32 a0, s32 a1, s32 a2, s32 a3) {}
-
-// Same code as Majora's Mask AudioLoad_RelocateSample (src/audio/lib/load.c).
-// arg0 points at a tuned sample whose first word is its Sample pointer.
-void func_80016B38(Sample **arg0, u32 arg1, SampleBankRelocInfo *arg2) {
-    Sample *sample;
-    void *reloc;
-
-    if ((u32)*arg0 <= 0x80000000) {
-        sample = *arg0 = reloc = (void *)((u32)*arg0 + arg1);
-
-        if ((sample->size != 0) && (sample->isRelocated != 1)) {
-            sample->loop = reloc = (void *)((u32)sample->loop + arg1);
-            sample->book = reloc = (void *)((u32)sample->book + arg1);
-
-            switch (sample->medium) {
-                case 0:
-                    sample->sampleAddr = reloc = (void *)((u32)sample->sampleAddr + arg2->baseAddr1);
-                    sample->medium = arg2->medium1;
-                    break;
-
-                case 1:
-                    sample->sampleAddr = reloc = (void *)((u32)sample->sampleAddr + arg2->baseAddr2);
-                    sample->medium = arg2->medium2;
-                    break;
-
-                case 2:
-                case 3:
-                    break;
-            }
-
-            sample->isRelocated = 1;
-
-            if (sample->unk_bit26 && (sample->medium != 0)) {
-                *(Sample **)(D_8011BE90 + 0x8B8 + *(s32 *)(D_8011BE90 + 0x14B8) * 4) = sample;
-                (*(s32 *)(D_8011BE90 + 0x14B8))++;
-            }
-        }
-    }
+// Same code as Majora's Mask AudioLoad_AsyncDmaUnkMedium (empty).
+void func_80016B24(uintptr_t devAddr, void *ramAddr, s32 size, s32 unkMediumParam) {
 }
 
-// Same code as Ocarina of Time / Majora's Mask AudioLoad_RelocateFontAndPreloadSamples, including
-// its two empty ifs on size and on the disk drive medium (3).
-void func_80016C78(s32 fontId, s32 fontData, SampleBankRelocInfo *sampleBankReloc, s32 isAsync) {
+// MM AudioLoad_RelocateSample. PORT: the host builds a font's samples when it relocates the font
+// (AudioLoad_BuildTunedSample from func_800151E0), so nothing calls this; it stays for the function table.
+void func_80016B38(TunedSample *tunedSample, uintptr_t fontDataAddr, SampleBankRelocInfo *sampleBankReloc) {
+    fprintf(stderr, "[audio] func_80016B38 called: samples are relocated by func_800151E0 on the host\n");
+}
+
+// Same code as Ocarina of Time / Majora's Mask AudioLoad_RelocateFontAndPreloadSamples (the relocation builds host
+// structures, see func_800151E0).
+void func_80016C78(s32 fontId, void *fontData, SampleBankRelocInfo *sampleBankReloc, s32 isAsync) {
     AudioPreloadReq *preload;
     AudioPreloadReq *topPreload;
     Sample *sample;
-    s32 size;
     s32 nChunks;
     u8 *sampleRamAddr;
     s32 preloadInProgress;
@@ -1561,13 +1841,7 @@ void func_80016C78(s32 fontId, s32 fontData, SampleBankRelocInfo *sampleBankRelo
     }
 
     gAudioContext.numUsedSamples = 0;
-    func_800151E0(fontId, (u32 *)fontData, sampleBankReloc);
-
-    size = 0;
-    for (i = 0; i < gAudioContext.numUsedSamples; i++) {
-        size += (gAudioContext.usedSamples[i]->size + 0xF) & ~0xF;
-    }
-    if (size && size) {} // FAKE, as in OoT
+    func_800151E0(fontId, fontData, sampleBankReloc);
 
     for (i = 0; i < gAudioContext.numUsedSamples; i++) {
         if (gAudioContext.preloadSampleStackTop == 120) {
@@ -1576,108 +1850,79 @@ void func_80016C78(s32 fontId, s32 fontData, SampleBankRelocInfo *sampleBankRelo
 
         sample = gAudioContext.usedSamples[i];
         sampleRamAddr = NULL;
-        switch (isAsync) {
-            case FALSE:
-                if (sample->medium == sampleBankReloc->medium1) {
-                    sampleRamAddr = (u8 *)func_80012528(sample->size, sampleBankReloc->sampleBankId1,
-                                                        (s32)sample->sampleAddr, sample->medium, 1);
-                } else if (sample->medium == sampleBankReloc->medium2) {
-                    sampleRamAddr = (u8 *)func_80012528(sample->size, sampleBankReloc->sampleBankId2,
-                                                        (s32)sample->sampleAddr, sample->medium, 1);
-                } else if (sample->medium == 3) {
-                    sampleRamAddr = (u8 *)func_80012528(sample->size, 0xFE, (s32)sample->sampleAddr,
-                                                        sample->medium, 1);
-                }
-                break;
-
-            case TRUE:
-                if (sample->medium == sampleBankReloc->medium1) {
-                    sampleRamAddr = (u8 *)func_80012528(sample->size, sampleBankReloc->sampleBankId1,
-                                                        (s32)sample->sampleAddr, sample->medium, 0);
-                } else if (sample->medium == sampleBankReloc->medium2) {
-                    sampleRamAddr = (u8 *)func_80012528(sample->size, sampleBankReloc->sampleBankId2,
-                                                        (s32)sample->sampleAddr, sample->medium, 0);
-                } else if (sample->medium == 3) {
-                    sampleRamAddr = (u8 *)func_80012528(sample->size, 0xFE, (s32)sample->sampleAddr,
-                                                        sample->medium, 0);
-                }
-                break;
+        if (sample->medium == sampleBankReloc->medium1) {
+            sampleRamAddr = func_80012528(sample->size, sampleBankReloc->sampleBankId1, sample->sampleAddr,
+                                          sample->medium, isAsync ? 0 : 1);
+        } else if (sample->medium == sampleBankReloc->medium2) {
+            sampleRamAddr = func_80012528(sample->size, sampleBankReloc->sampleBankId2, sample->sampleAddr,
+                                          sample->medium, isAsync ? 0 : 1);
+        } else if (sample->medium == MEDIUM_DISK_DRIVE) {
+            sampleRamAddr = func_80012528(sample->size, 0xFE, sample->sampleAddr, sample->medium, isAsync ? 0 : 1);
         }
         if (sampleRamAddr == NULL) {
             continue;
         }
 
-        switch (isAsync) {
-            case FALSE:
-                if (sample->medium == 1) {
-                    func_80015570((s32)sample->sampleAddr, (s32)sampleRamAddr, sample->size,
-                                  gAudioContext.sampleBankTable->unkMediumParam);
-                    sample->sampleAddr = sampleRamAddr;
-                    sample->medium = 0;
-                } else {
-                    func_8001544C((u32)sample->sampleAddr, sampleRamAddr, sample->size, sample->medium);
-                    sample->sampleAddr = sampleRamAddr;
-                    sample->medium = 0;
-                }
-                if (sample->medium == 3) {} // FAKE, as in OoT
-                break;
-
-            case TRUE:
-                preload = &gAudioContext.preloadSampleStack[gAudioContext.preloadSampleStackTop];
-                preload->sample = sample;
-                preload->ramAddr = sampleRamAddr;
-                preload->encodedInfo = (gAudioContext.preloadSampleStackTop << 24) | 0xFFFFFF;
-                preload->isFree = FALSE;
-                preload->endAndMediumKey = (u32)sample->sampleAddr + sample->size + sample->medium;
-                gAudioContext.preloadSampleStackTop++;
-                break;
+        if (!isAsync) {
+            if (sample->medium == MEDIUM_UNK) {
+                func_80015570((uintptr_t)sample->sampleAddr, sampleRamAddr, sample->size,
+                              gAudioContext.sampleBankTable->unkMediumParam);
+            } else {
+                func_8001544C((uintptr_t)sample->sampleAddr, sampleRamAddr, sample->size, sample->medium);
+            }
+            sample->sampleAddr = sampleRamAddr;
+            sample->medium = MEDIUM_RAM;
+        } else {
+            preload = &gAudioContext.preloadSampleStack[gAudioContext.preloadSampleStackTop];
+            preload->sample = sample;
+            preload->ramAddr = sampleRamAddr;
+            preload->encodedInfo = (gAudioContext.preloadSampleStackTop << 24) | 0xFFFFFF;
+            preload->isFree = FALSE;
+            preload->endAndMediumKey = (u32)(uintptr_t)sample->sampleAddr + sample->size + sample->medium;
+            gAudioContext.preloadSampleStackTop++;
         }
     }
     gAudioContext.numUsedSamples = 0;
 
-    if (gAudioContext.preloadSampleStackTop != 0 && !preloadInProgress) {
+    if ((gAudioContext.preloadSampleStackTop != 0) && !preloadInProgress) {
         topPreload = &gAudioContext.preloadSampleStack[gAudioContext.preloadSampleStackTop - 1];
         sample = topPreload->sample;
         nChunks = (sample->size >> 12) + 1;
-        func_80016500((s32)sample->sampleAddr, (s32)topPreload->ramAddr, sample->size, sample->medium, nChunks,
-                      (s32)&D_8011E058, topPreload->encodedInfo);
+        func_80016500((uintptr_t)sample->sampleAddr, topPreload->ramAddr, sample->size, sample->medium, nChunks,
+                      &gAudioContext.preloadSampleQueue, topPreload->encodedInfo);
     }
 }
 
-
-// Same code as Ocarina of Time AudioLoad_ProcessSamplePreloads (src/code/audio_load.c), with the
-// sample address and size cached in locals; GS's RAM medium is 0.
+// Same code as Ocarina of Time AudioLoad_ProcessSamplePreloads.
 s32 func_80017070(s32 resetStatus) {
     Sample *sample;
     AudioPreloadReq *preload;
     u32 preloadIndex;
     u32 key;
     u32 nChunks;
-    s32 pad;
     u32 size;
     u8 *sampleAddr;
+    OSMesg msg;
 
     if (gAudioContext.preloadSampleStackTop > 0) {
         if (resetStatus != 0) {
-            osRecvMesg(&gAudioContext.preloadSampleQueue, (OSMesg *)&preloadIndex,
-                       OS_MESG_NOBLOCK);
+            osRecvMesg(&gAudioContext.preloadSampleQueue, &msg, OS_MESG_NOBLOCK);
             gAudioContext.preloadSampleStackTop = 0;
             return 0;
         }
-        if (osRecvMesg(&gAudioContext.preloadSampleQueue, (OSMesg *)&preloadIndex,
-                       OS_MESG_NOBLOCK) == -1) {
+        if (osRecvMesg(&gAudioContext.preloadSampleQueue, &msg, OS_MESG_NOBLOCK) == -1) {
             return 0;
         }
 
-        preloadIndex >>= 24;
+        preloadIndex = (u32)(uintptr_t)msg >> 24;
         preload = &gAudioContext.preloadSampleStack[preloadIndex];
 
         if (preload->isFree == FALSE) {
             sample = preload->sample;
-            key = (u32)sample->sampleAddr + sample->size + sample->medium;
+            key = (u32)(uintptr_t)sample->sampleAddr + sample->size + sample->medium;
             if (key == preload->endAndMediumKey) {
                 sample->sampleAddr = preload->ramAddr;
-                sample->medium = 0;
+                sample->medium = MEDIUM_RAM;
             }
             preload->isFree = TRUE;
         }
@@ -1696,14 +1941,14 @@ s32 func_80017070(s32 resetStatus) {
             sampleAddr = sample->sampleAddr;
             size = sample->size;
             nChunks = (size >> 12) + 1;
-            key = (u32)sampleAddr + size + sample->medium;
+            key = (u32)(uintptr_t)sampleAddr + size + sample->medium;
             if (key != preload->endAndMediumKey) {
                 preload->isFree = TRUE;
                 gAudioContext.preloadSampleStackTop--;
             } else {
                 size = sample->size;
-                func_80016500((s32)sampleAddr, (s32)preload->ramAddr, size, sample->medium, nChunks,
-                              (s32)&gAudioContext.preloadSampleQueue, preload->encodedInfo);
+                func_80016500((uintptr_t)sampleAddr, preload->ramAddr, size, sample->medium, nChunks,
+                              &gAudioContext.preloadSampleQueue, preload->encodedInfo);
                 break;
             }
         }
@@ -1711,82 +1956,65 @@ s32 func_80017070(s32 resetStatus) {
     return 1;
 }
 
-s32 func_80017224(void *arg0, s32 arg1, void **arg2) {
-    s32 i = 0;
-    while (i < arg1) {
-        if (*(s32 *)((u8 *)arg0 + 4) == *(s32 *)((u8 *)arg2[i] + 4)) {
+// Same code as Majora's Mask AudioLoad_AddToSampleSet.
+s32 func_80017224(Sample *sample, s32 numSamples, Sample **sampleSet) {
+    s32 i;
+
+    for (i = 0; i < numSamples; i++) {
+        if (sample->sampleAddr == sampleSet[i]->sampleAddr) {
             break;
         }
-        i++;
     }
-    if (i == arg1) {
-        arg2[arg1] = arg0;
-        arg1++;
+
+    if (i == numSamples) {
+        sampleSet[numSamples] = sample;
+        numSamples++;
     }
-    return arg1;
+    return numSamples;
 }
 
-// Same code as Majora's Mask AudioLoad_GetSamplesForFont (src/audio/lib/load.c).
-s32 func_8001726C(s32 arg0, void **arg1) {
+// Same code as Majora's Mask AudioLoad_GetSamplesForFont.
+s32 func_8001726C(s32 fontId, Sample **sampleSet) {
     s32 i;
-    s32 num_samples = 0;
-    s32 num_drums = D_8011EA68[arg0].numDrums;
-    s32 num_instruments = D_8011EA68[arg0].numInstruments;
+    s32 numSamples = 0;
+    s32 numDrums = gAudioContext.soundFontList[fontId].numDrums;
+    s32 numInstruments = gAudioContext.soundFontList[fontId].numInstruments;
 
-    for (i = 0; i < num_drums; i++) {
-        u8 *drum = (u8 *)func_8001A3DC(arg0, i);
+    for (i = 0; i < numDrums; i++) {
+        Drum *drum = func_8001A3DC(fontId, i);
 
         if (drum == NULL) {
             continue;
         }
-
-        num_samples = func_80017224(*(void **)(drum + 4), num_samples, arg1);
+        numSamples = func_80017224(drum->tunedSample.sample, numSamples, sampleSet);
     }
 
-    for (i = 0; i < num_instruments; i++) {
-        u8 *instrument = (u8 *)func_8001A308(arg0, i);
+    for (i = 0; i < numInstruments; i++) {
+        Instrument *instrument = func_8001A308(fontId, i);
 
         if (instrument == NULL) {
             continue;
         }
-
-        if (instrument[1] != 0) {
-            num_samples = func_80017224(*(void **)(instrument + 8), num_samples, arg1);
+        if (instrument->normalRangeLo != 0) {
+            numSamples = func_80017224(instrument->lowPitchTunedSample.sample, numSamples, sampleSet);
         }
-
-        if (instrument[2] != 0x7F) {
-            num_samples = func_80017224(*(void **)(instrument + 0x18), num_samples, arg1);
+        if (instrument->normalRangeHi != 0x7F) {
+            numSamples = func_80017224(instrument->highPitchTunedSample.sample, numSamples, sampleSet);
         }
-
-        num_samples = func_80017224(*(void **)(instrument + 0x10), num_samples, arg1);
+        numSamples = func_80017224(instrument->normalPitchTunedSample.sample, numSamples, sampleSet);
     }
 
-    return num_samples;
+    return numSamples;
 }
 
-extern u8 D_8011BE90[];
-void func_800173A0(void *arg0) {
-    void *entry;
-    u32 value;
-    s32 count;
-    entry = *((void **) arg0);
-    value = *((u32 *) entry);
-    count = 0xFFFFFF;
-    if ((value & count) == 0) {
-        return;
+// Same code as Majora's Mask AudioLoad_AddUsedSample: samples flagged for preloading that are not in RAM.
+void func_800173A0(TunedSample *tunedSample) {
+    Sample *sample = tunedSample->sample;
+
+    if ((sample->size != 0) && sample->unk_bit26 && (sample->medium != MEDIUM_RAM)) {
+        gAudioContext.usedSamples[gAudioContext.numUsedSamples++] = sample;
     }
-    if (((s32) ((value << 5) << 1)) >= 0) {
-        return;
-    }
-    if (((value << 4) >> 30) == 0) {
-        return;
-    }
-    *((void **) ((D_8011BE90 + 0x8B8) + ((*((s32 *) (D_8011BE90 + 0x14B8))) * 4))) = entry;
-    *((s32 *) (D_8011BE90 + 0x14B8)) = (*((s32 *) (D_8011BE90 + 0x14B8))) + 1;
 }
-
-// Instrument records returned by func_8001A308/func_8001A3DC/func_8001A4C0; names follow Majora's Mask.
-
 
 // Majora's Mask AudioLoad_PreloadSamplesForFont.
 void func_800173F8(s32 fontId, s32 async, SampleBankRelocInfo *sampleBankReloc) {
@@ -1798,8 +2026,7 @@ void func_800173F8(s32 fontId, s32 async, SampleBankRelocInfo *sampleBankReloc) 
     SoundEffect *soundEffect;
     AudioPreloadReq *preload;
     AudioPreloadReq *topPreload;
-    u8 *addr; //!bug: never initialized, so a sample on neither medium reuses the previous address
-    s32 size;
+    u8 *addr = NULL; //!bug: never initialized on the N64, so a sample on neither medium reuses the previous address
     s32 i;
     Sample *sample;
     s32 preloadInProgress;
@@ -1811,12 +2038,12 @@ void func_800173F8(s32 fontId, s32 async, SampleBankRelocInfo *sampleBankReloc) 
     }
 
     gAudioContext.numUsedSamples = 0;
-    numDrums = gAudioContext.soundFonts[fontId].numDrums;
-    numInstruments = gAudioContext.soundFonts[fontId].numInstruments;
-    numSfx = gAudioContext.soundFonts[fontId].numSfx;
+    numDrums = gAudioContext.soundFontList[fontId].numDrums;
+    numInstruments = gAudioContext.soundFontList[fontId].numInstruments;
+    numSfx = gAudioContext.soundFontList[fontId].numSfx;
 
     for (i = 0; i < numInstruments; i++) {
-        instrument = (Instrument *)func_8001A308(fontId, i);
+        instrument = func_8001A308(fontId, i);
         if (instrument != NULL) {
             if (instrument->normalRangeLo != 0) {
                 func_800173A0(&instrument->lowPitchTunedSample);
@@ -1829,14 +2056,14 @@ void func_800173F8(s32 fontId, s32 async, SampleBankRelocInfo *sampleBankReloc) 
     }
 
     for (i = 0; i < numDrums; i++) {
-        drum = (Drum *)func_8001A3DC(fontId, i);
+        drum = func_8001A3DC(fontId, i);
         if (drum != NULL) {
             func_800173A0(&drum->tunedSample);
         }
     }
 
     for (i = 0; i < numSfx; i++) {
-        soundEffect = (SoundEffect *)func_8001A4C0(fontId, i);
+        soundEffect = func_8001A4C0(fontId, i);
         if (soundEffect != NULL) {
             func_800173A0(&soundEffect->tunedSample);
         }
@@ -1846,148 +2073,125 @@ void func_800173F8(s32 fontId, s32 async, SampleBankRelocInfo *sampleBankReloc) 
         return;
     }
 
-    size = 0;
-    for (i = 0; i < gAudioContext.numUsedSamples; i++) {
-        size += (gAudioContext.usedSamples[i]->size + 0xF) & ~0xF;
-    }
-    if (size) {}
-
     for (i = 0; i < gAudioContext.numUsedSamples; i++) {
         if (gAudioContext.preloadSampleStackTop == 120) {
             break;
         }
 
         sample = gAudioContext.usedSamples[i];
-        if (sample->medium == 0) {
+        if (sample->medium == MEDIUM_RAM) {
             continue;
         }
 
-        switch (async) {
-            case FALSE:
-                if (sample->medium == sampleBankReloc->medium1) {
-                    addr = (u8 *)func_80012528(sample->size, sampleBankReloc->sampleBankId1, (s32)sample->sampleAddr,
-                                               sample->medium, 1);
-                } else if (sample->medium == sampleBankReloc->medium2) {
-                    addr = (u8 *)func_80012528(sample->size, sampleBankReloc->sampleBankId2, (s32)sample->sampleAddr,
-                                               sample->medium, 1);
-                }
-                break;
-
-            case TRUE:
-                if (sample->medium == sampleBankReloc->medium1) {
-                    addr = (u8 *)func_80012528(sample->size, sampleBankReloc->sampleBankId1, (s32)sample->sampleAddr,
-                                               sample->medium, 0);
-                } else if (sample->medium == sampleBankReloc->medium2) {
-                    addr = (u8 *)func_80012528(sample->size, sampleBankReloc->sampleBankId2, (s32)sample->sampleAddr,
-                                               sample->medium, 0);
-                }
-                break;
+        if (sample->medium == sampleBankReloc->medium1) {
+            addr = func_80012528(sample->size, sampleBankReloc->sampleBankId1, sample->sampleAddr, sample->medium,
+                                 async ? 0 : 1);
+        } else if (sample->medium == sampleBankReloc->medium2) {
+            addr = func_80012528(sample->size, sampleBankReloc->sampleBankId2, sample->sampleAddr, sample->medium,
+                                 async ? 0 : 1);
         }
         if (addr == NULL) {
             continue;
         }
 
-        switch (async) {
-            case FALSE:
-                if (sample->medium == 1) {
-                    func_80015570((s32)sample->sampleAddr, (s32)addr, sample->size,
-                                  gAudioContext.sampleBankTable->unkMediumParam);
-                    sample->sampleAddr = addr;
-                    sample->medium = 0;
-                } else {
-                    func_8001544C((u32)sample->sampleAddr, addr, sample->size, sample->medium);
-                    sample->sampleAddr = addr;
-                    sample->medium = 0;
-                }
-                break;
-
-            case TRUE:
-                preload = &gAudioContext.preloadSampleStack[gAudioContext.preloadSampleStackTop];
-                preload->sample = sample;
-                preload->ramAddr = addr;
-                preload->encodedInfo = (gAudioContext.preloadSampleStackTop << 24) | 0xFFFFFF;
-                preload->isFree = FALSE;
-                preload->endAndMediumKey = (u32)sample->sampleAddr + sample->size + sample->medium;
-                gAudioContext.preloadSampleStackTop++;
-                break;
+        if (!async) {
+            if (sample->medium == MEDIUM_UNK) {
+                func_80015570((uintptr_t)sample->sampleAddr, addr, sample->size,
+                              gAudioContext.sampleBankTable->unkMediumParam);
+            } else {
+                func_8001544C((uintptr_t)sample->sampleAddr, addr, sample->size, sample->medium);
+            }
+            sample->sampleAddr = addr;
+            sample->medium = MEDIUM_RAM;
+        } else {
+            preload = &gAudioContext.preloadSampleStack[gAudioContext.preloadSampleStackTop];
+            preload->sample = sample;
+            preload->ramAddr = addr;
+            preload->encodedInfo = (gAudioContext.preloadSampleStackTop << 24) | 0xFFFFFF;
+            preload->isFree = FALSE;
+            preload->endAndMediumKey = (u32)(uintptr_t)sample->sampleAddr + sample->size + sample->medium;
+            gAudioContext.preloadSampleStackTop++;
         }
     }
     gAudioContext.numUsedSamples = 0;
 
-    if (gAudioContext.preloadSampleStackTop != 0 && !preloadInProgress) {
+    if ((gAudioContext.preloadSampleStackTop != 0) && !preloadInProgress) {
         topPreload = &gAudioContext.preloadSampleStack[gAudioContext.preloadSampleStackTop - 1];
         sample = topPreload->sample;
         nChunks = (sample->size >> 12) + 1;
-        func_80016500((s32)sample->sampleAddr, (s32)topPreload->ramAddr, sample->size, sample->medium, nChunks,
-                      (s32)&gAudioContext.preloadSampleQueue, topPreload->encodedInfo);
+        func_80016500((uintptr_t)sample->sampleAddr, topPreload->ramAddr, sample->size, sample->medium, nChunks,
+                      &gAudioContext.preloadSampleQueue, topPreload->encodedInfo);
     }
 }
 
-// Same code as Majora's Mask AudioLoad_LoadPermanentSamples (src/audio/lib/load.c).
+// Same code as Majora's Mask AudioLoad_LoadPermanentSamples.
 void func_80017874(void) {
-    s32 pad;
-    u32 font_id;
-    AudioTable *sample_bank_table;
-    s32 pad2;
+    u32 fontId;
+    AudioTable *sampleBankTable = func_8001519C(2);
     s32 i;
 
-    sample_bank_table = (AudioTable *)func_8001519C(2);
-    for (i = 0; i < *(s32 *)(D_8011BE90 + 0x30FC); i++) {
-        SampleBankRelocInfo sample_bank_reloc;
+    for (i = 0; i < gAudioContext.permanentPool.count; i++) {
+        SampleBankRelocInfo sampleBankReloc;
 
-        if (*(s16 *)(D_8011BE90 + 0x3108 + i * 0xC) == 1) {
-            font_id = func_8001510C(1, *(s16 *)(D_8011BE90 + 0x310A + i * 0xC));
-            sample_bank_reloc.sampleBankId1 = (*(SoundFont **)(D_8011BE90 + 0x2BD8))[font_id].sampleBankId1;
-            sample_bank_reloc.sampleBankId2 = (*(SoundFont **)(D_8011BE90 + 0x2BD8))[font_id].sampleBankId2;
+        if (gAudioContext.permanentEntries[i].tableType == 1) {
+            fontId = func_8001510C(1, gAudioContext.permanentEntries[i].id);
+            sampleBankReloc.sampleBankId1 = gAudioContext.soundFontList[fontId].sampleBankId1;
+            sampleBankReloc.sampleBankId2 = gAudioContext.soundFontList[fontId].sampleBankId2;
 
-            if (sample_bank_reloc.sampleBankId1 != 0xFF) {
-                sample_bank_reloc.sampleBankId1 = func_8001510C(2, sample_bank_reloc.sampleBankId1);
-                sample_bank_reloc.medium1 = sample_bank_table->entries[sample_bank_reloc.sampleBankId1].medium;
+            if (sampleBankReloc.sampleBankId1 != 0xFF) {
+                sampleBankReloc.sampleBankId1 = func_8001510C(2, sampleBankReloc.sampleBankId1);
+                sampleBankReloc.medium1 = sampleBankTable->entries[sampleBankReloc.sampleBankId1].medium;
             }
 
-            if (sample_bank_reloc.sampleBankId2 != 0xFF) {
-                sample_bank_reloc.sampleBankId2 = func_8001510C(2, sample_bank_reloc.sampleBankId2);
-                sample_bank_reloc.medium2 = sample_bank_table->entries[sample_bank_reloc.sampleBankId2].medium;
+            if (sampleBankReloc.sampleBankId2 != 0xFF) {
+                sampleBankReloc.sampleBankId2 = func_8001510C(2, sampleBankReloc.sampleBankId2);
+                sampleBankReloc.medium2 = sampleBankTable->entries[sampleBankReloc.sampleBankId2].medium;
             }
-            func_800173F8(font_id, 0, &sample_bank_reloc);
+            func_800173F8(fontId, FALSE, &sampleBankReloc);
         }
     }
 }
 
-void func_800179B4(void) {}
-void func_800179B4_padding(void) {}
-void func_800179B4_padding2(void) {}
+// Same code as Majora's Mask AudioLoad_Unused3.
+void func_800179B4(void) {
+}
+
+void func_800179B4_padding(void) {
+}
+void func_800179B4_padding2(void) {
+}
 
 // File data before func_800179CC's static, in retail order (rom.yaml .data window 0x90670).
-uintptr_t D_8008FA70 = (uintptr_t)osEPiStartDma; // PORT: function pointer (s32 in the decomp)
-s32 D_8008FA74 = 0;
+s32 (*D_8008FA70)(OSPiHandle *, OSIoMesg *, s32) = osEPiStartDma; // PORT: function pointer (s32 in the decomp)
+void *D_8008FA74 = NULL;                                           // PORT: function pointer (s32 in the decomp)
 s32 D_8008FA78 = 0;
 
-// Same code as Majora's Mask AudioLoad_ScriptLoad (src/audio/lib/load.c).
-// sLoadIndex is the slot index into D_800D1378 and the message value.
-extern OSMesgQueue D_800D1320;
-void func_800179CC(s32 arg0, s32 arg1, s8 *arg2) {
+// Same code as Majora's Mask AudioLoad_ScriptLoad.
+void func_800179CC(s32 tableType, s32 id, s8 *isDone) {
     static u32 sLoadIndex = 0;
 
-    ((s8 **)&D_800D1378)[sLoadIndex] = arg2;
-    func_80014708(arg0, arg1, 0, sLoadIndex, &D_800D1320);
+    D_800D1378[sLoadIndex] = isDone;
+    func_80014708(tableType, id, 0, sLoadIndex, &D_800D1320);
     sLoadIndex++;
     if (sLoadIndex == 16) {
         sLoadIndex = 0;
     }
 }
 
-extern OSMesgQueue D_800D1320;
+// Same code as Majora's Mask AudioLoad_ProcessScriptLoads.
 void func_80017A38(void) {
-    struct { s32 pad; void *value[2]; } sp20;
-    s8 *temp_v0;
-    if (osRecvMesg(&D_800D1320, (OSMesg *)sp20.value, 0) != -1) {
-        temp_v0 = ((s8 **)&D_800D1378)[(u32)sp20.value[0] >> 0x18];
-        if (temp_v0 != NULL) {
-            *temp_v0 = 0;
+    OSMesg msg;
+    s8 *isDone;
+
+    if (osRecvMesg(&D_800D1320, &msg, OS_MESG_NOBLOCK) != -1) {
+        isDone = D_800D1378[(u32)(uintptr_t)msg >> 24];
+        if (isDone != NULL) {
+            *isDone = 0;
         }
     }
 }
 
-extern OSMesgQueue D_800D1320; extern OSMesg D_800D1338[]; void func_80017A90(void){osCreateMesgQueue(&D_800D1320,D_800D1338,0x10);}
-
+// Same code as Majora's Mask AudioLoad_InitScriptLoads.
+void func_80017A90(void) {
+    osCreateMesgQueue(&D_800D1320, D_800D1338, 16);
+}
