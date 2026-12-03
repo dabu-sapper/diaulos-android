@@ -3772,8 +3772,8 @@ extern u8 D_87E19848[];
 extern u8 D_87E1987C[];
 extern u8 D_87E198B0[];
 extern u8 D_87E198E4[];
-extern volatile unsigned char D_87E19934;
-extern s32 D_87E19964;
+extern s32 D_87E19934[4][3]; // PORT: the guide messages by selection (was one byte: the lifter sized it 1 byte)
+extern s32 D_87E19964[3]; // PORT: the guide message with no one joined (was one s32)
 extern u8 D_87E19970[];
 extern u8 D_87E199A4[];
 extern u8 D_87E199D4[];

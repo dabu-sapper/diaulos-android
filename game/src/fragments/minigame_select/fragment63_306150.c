@@ -41,16 +41,16 @@ void func_87E027E0(MinigameSelectPlayerMenu *arg0)
     case 1:
       if (temp_v1[0x2182] != 0)
     {
-      sp1C = (s32 *)((u8 *)&D_87E19934 + arg0->selected * 0xC);
+      sp1C = D_87E19934[arg0->selected];
     }
     else
     {
-      sp1C = (s32 *)&D_87E19964;
+      sp1C = D_87E19964;
     }
       break;
 
     case 3:
-      sp1C = (s32 *)((u8 *)&D_87E19934 + arg0->selected * 0xC + 0x18);
+      sp1C = D_87E19934[arg0->selected + 2];
       break;
 
   }
