@@ -7,44 +7,44 @@
 #include "269B0.h"
 #include "4EE50.h"
 
-void func_8AF035E0(void *arg0) {
+void func_8AF035E0(F44Book *arg0) {
     u32 count = D_8AF2C548;
     if (count < 0xA) {
         u8 *dest = D_8AF2C4F8 + count * 8;
-        *(s32 *)dest = *(s32 *)((u8 *)arg0 + 0x4E4);
-        *(s32 *)(dest + 4) = *(s32 *)((u8 *)arg0 + 0x4E8);
+        *(s32 *)dest = arg0->scrollX;
+        *(s32 *)(dest + 4) = arg0->scrollY;
         D_8AF2C548 = count + 1;
     }
 }
 
-void func_8AF03624(void *arg0) {
+void func_8AF03624(F44Book *arg0) {
     if (--D_8AF2C548 < 0xA) {
-        *(s32 *)((u8 *)arg0 + 0x4E4) = *(s32 *)(D_8AF2C4F8 + D_8AF2C548 * 8);
-        *(s32 *)((u8 *)arg0 + 0x4E8) = *(s32 *)(D_8AF2C4F8 + D_8AF2C548 * 8 + 4);
-        *(s32 *)((u8 *)arg0 + 0x4EC) = *(s32 *)((u8 *)arg0 + 0x4E8);
+        arg0->scrollX = *(s32 *)(D_8AF2C4F8 + D_8AF2C548 * 8);
+        arg0->scrollY = *(s32 *)(D_8AF2C4F8 + D_8AF2C548 * 8 + 4);
+        arg0->targetY = arg0->scrollY;
     }
 }
 
 f32 Math_AbsF32(f32);
 /* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 
-void func_8AF03678(void *arg0, s32 arg1)
+void func_8AF03678(F44Book *arg0, UiNode *arg1)
 {
   int new_var;
   s16 sp22;
   s16 temp_v1;
   func_8AF03624(arg0);
-  temp_v1 = (sp22 = D_8AF2BF78 - (*((s16 *) (((u8 *) func_8AC06D8C(arg1, *((s32 *) (((u8 *) arg0) + 0x4B8)))) + 0xA))));
-  if (((f32) (((s32) D_8AF2BF78) / 2)) < Math_AbsF32((f32) (temp_v1 - (*((s32 *) (((u8 *) arg0) + 0x4E8))))))
+  temp_v1 = (sp22 = D_8AF2BF78 - func_8AC06D8C(arg1, arg0->key)->y);
+  if (((f32) (((s32) D_8AF2BF78) / 2)) < Math_AbsF32((f32) (temp_v1 - (arg0->scrollY))))
   {
-    *((s32 *) (((u8 *) arg0) + 0x4E4)) = 0;
-    *((s32 *) (((u8 *) arg0) + 0x4E8)) = (s32) temp_v1;
+    arg0->scrollX = 0;
+    arg0->scrollY = (s32) temp_v1;
     new_var = 0;
     if (temp_v1 > new_var)
     {
-      *((s32 *) (((u8 *) arg0) + 0x4E8)) = 0;
+      arg0->scrollY = 0;
     }
-    *((s32 *) (((u8 *) arg0) + 0x4EC)) = (s32) (*((s32 *) (((u8 *) arg0) + 0x4E8)));
+    arg0->targetY = (s32) (arg0->scrollY);
   }
 }
 
@@ -52,7 +52,7 @@ void func_8AF03678(void *arg0, s32 arg1)
 extern void func_8005053C(void *, void *);
 extern void func_80050578(void *, void *); // PORT: the second argument is a pointer (unk_func_800505AC *)
 
-s32 func_8AF03730(s32 arg0, u8 *arg1)
+s32 func_8AF03730(s32 arg0, UiNode *arg1)
 {
   unsigned int new_var2;
   u8 *new_var;
@@ -104,7 +104,7 @@ extern void func_800238C4(void);
 extern s32 func_80026098();
 extern s32 func_800504BC(s16 *);
 
-s32 func_8AF03878(s32 arg0, void *arg1) {
+s32 func_8AF03878(s32 arg0, UiNode *arg1) {
     s16 pad0;
     s16 angle;
     s16 idx;
@@ -114,7 +114,7 @@ s32 func_8AF03878(s32 arg0, void *arg1) {
     s16 *p;
     struct UnkEntry8 *entry;
 
-    idx = (s16)(*(s16 *)((u8 *)arg1 + 0x22) % 3);
+    idx = (s16)(((s16)(intptr_t)arg1->userData) % 3);
     switch (arg0) {
     case 0:
         D_8AF2C2F4[idx] = 0;
@@ -125,8 +125,8 @@ s32 func_8AF03878(s32 arg0, void *arg1) {
         break;
     case 1:
         func_800504BC(ages);
-        angle = *(s16 *)((u8 *)arg1 + 0xA) + ages[1];
-        if (D_8AF2C568 == *(s32 *)((u8 *)arg1 + 4) && D_8AF2C324 != 0 && func_80026098() == 0) {
+        angle = arg1->y + ages[1];
+        if (D_8AF2C568 == arg1->id && D_8AF2C324 != 0 && func_80026098() == 0) {
             D_8AF2C324 = 0;
             func_8AF07110();
             func_800238C4();
@@ -152,7 +152,7 @@ entry = (struct UnkEntry8 *)((u8 *)entry + off + 2);
                 // selector v1 (retail).  Without the mask the whole dispatch/tail colouring
                 // flips and the asm-differ score is 300 instead of 0.
                 *(u8 *)((u8 *)&D_8AF2C560 + 2) = val & 0xFFFF;
-                D_8AF2C568 = *(s32 *)((u8 *)arg1 + 4);
+                D_8AF2C568 = arg1->id;
                 func_8AF070B4();
                 break;
             case 1:
@@ -163,7 +163,7 @@ entry = (struct UnkEntry8 *)((u8 *)entry + off + 2);
         }
         if (*p == 1) {
             if (D_8AF2C2FC[idx] > 0) {
-                if (D_8AF2C568 == *(s32 *)((u8 *)arg1 + 4) && D_8AF2C564 != 0 && D_8AF2C2FC[idx] < 0x1A) {
+                if (D_8AF2C568 == arg1->id && D_8AF2C564 != 0 && D_8AF2C2FC[idx] < 0x1A) {
                     D_8AF2C564 = 0;
                     D_8AF2C324 = 1;
                     func_80026068(*(u8 *)((u8 *)&D_8AF2C560 + 2));
@@ -211,7 +211,7 @@ extern s32 func_800504BC(s16 *);
 // coordinate (obj+0xA plus the second halfword of the rectangle filled by
 // func_800504BC) falls inside the [D_8AF2BF7C, D_8AF2BF7C + D_8AF2BF78) window,
 // provided D_8AF2BF74 is clear.
-s32 func_8AF03BC4(s32 mode, void *obj) {
+s32 func_8AF03BC4(s32 mode, UiNode *obj) {
     s16 x;
     // FAKE: unused local. It claims a 4-byte stack home that moves rect to sp+0x28;
     // without it the frame shifts and the diff scores 1218.
@@ -220,14 +220,14 @@ s32 func_8AF03BC4(s32 mode, void *obj) {
     s16 rect[4];
     s16 value;
 
-    index = (*(s16 *)((u8 *)obj + 0x22) % 12);
+    index = (((s16)(intptr_t)obj->userData) % 12);
     switch (mode) {
     case 0:
         ((s16 *)&D_8AF2C308)[index] = 0;
         break;
     case 1:
         func_800504BC(rect);
-        x = *(s16 *)((u8 *)obj + 0xA) + rect[1];
+        x = obj->y + rect[1];
         if (((s16 *)&D_8AF2C308)[index] == 0 && D_8AF2BF74 == 0 &&
             x > *(s32 *)&D_8AF2BF7C && x < *(s32 *)&D_8AF2BF7C + D_8AF2BF78) {
             ((s16 *)&D_8AF2C308)[index] = 1;
@@ -254,41 +254,41 @@ s32 func_8AF03BC4(s32 mode, void *obj) {
 }
 /* mkdraft:func_8AF03BC4 end */
 
-s32 func_8AF03D34(s32 arg0, void *arg1) {
-    void *inner = *(void **)((u8 *)arg1 + 0x20);
+s32 func_8AF03D34(s32 arg0, UiNode *arg1) {
+    F44Book *inner = arg1->userData;
     switch (arg0) {
     case 0:
-        D_8AF2C56C = *(s16 *)((u8 *)arg1 + 8);
-        D_8AF2C570 = *(s16 *)((u8 *)arg1 + 0xA);
-        *(s32 *)((u8 *)inner + 0x4E4) = 0;
-        *(s32 *)((u8 *)inner + 0x4E8) = 0;
-        *(s32 *)((u8 *)inner + 0x4EC) = 0;
+        D_8AF2C56C = arg1->x;
+        D_8AF2C570 = arg1->y;
+        inner->scrollX = 0;
+        inner->scrollY = 0;
+        inner->targetY = 0;
         break;
     case 1:
-        *(s16 *)((u8 *)arg1 + 8) = *(s32 *)((u8 *)inner + 0x4E4) + D_8AF2C56C;
-        *(s16 *)((u8 *)arg1 + 0xA) = *(s32 *)((u8 *)inner + 0x4E8) + D_8AF2C570;
+        arg1->x = inner->scrollX + D_8AF2C56C;
+        arg1->y = inner->scrollY + D_8AF2C570;
         break;
     }
     return 0;
 }
 
-s32 func_8AF03DA8(s32 arg0, void *arg1) {
+s32 func_8AF03DA8(s32 arg0, UiNode *arg1) {
     if (arg0 != 0 && arg0 == 1) {
         if (D_8AF2BF44 != 0) {
-            *(u16 *)((u8 *)arg1 + 0x30) = 0x37;
-            *(u16 *)((u8 *)arg1 + 0x32) = D_8AF2BF44->unk_28;
-            *(u16 *)((u8 *)arg1 + 2) |= 2;
+            UI_TEXT(arg1)->archive = 0x37;
+            UI_TEXT(arg1)->entry = D_8AF2BF44->unk_28;
+            arg1->status |= 2;
         }
     }
     return 0;
 }
 
-s32 func_8AF03DF0(s32 arg0, void *arg1) {
+s32 func_8AF03DF0(s32 arg0, UiNode *arg1) {
     if (arg0 != 0 && arg0 == 1) {
         if (D_8AF2BF44 != 0) {
-            *(u16 *)((u8 *)arg1 + 0x30) = 0x37;
-            *(u16 *)((u8 *)arg1 + 0x32) = D_8AF2BF44->unk_2C;
-            *(u16 *)((u8 *)arg1 + 2) |= 2;
+            UI_TEXT(arg1)->archive = 0x37;
+            UI_TEXT(arg1)->entry = D_8AF2BF44->unk_2C;
+            arg1->status |= 2;
         }
     }
     return 0;
@@ -299,8 +299,8 @@ s32 func_8AF03DF0(s32 arg0, void *arg1) {
 // h, inner and w land in t0, t1 and t2 like retail.
 // PORT: func_8AC0077C is declared in fragment43.h
 
-s32 func_8AF03E38(s32 arg0, void *arg1) {
-    void *inner = *(void **)((u8 *)arg1 + 0x20);
+s32 func_8AF03E38(s32 arg0, UiNode *arg1) {
+    UiNode *inner = arg1->userData;
     s32 x;
     s32 y;
     s32 w;
@@ -314,10 +314,10 @@ s32 func_8AF03E38(s32 arg0, void *arg1) {
         break;
     case 1:
         r = func_800504BC(rect);
-        x = rect[0] + *(s16 *)((u8 *)inner + 8);
-        y = rect[1] + *(s16 *)((u8 *)inner + 0xA);
-        w = *(s16 *)((u8 *)inner + 0xC);
-        h = *(s16 *)((u8 *)inner + 0xE);
+        x = rect[0] + inner->x;
+        y = rect[1] + inner->y;
+        w = inner->width;
+        h = inner->height;
         D_8AF2BF78 = h;
         D_8AF2BF7C = y;
         bottom = y + h + r * 0; // FAKE r * 0
@@ -342,7 +342,7 @@ s32 func_8AF03E38(s32 arg0, void *arg1) {
 
 // PORT: func_8AC00738 is declared in fragment43.h
 
-s32 func_8AF03F14(s32 arg0, s32 arg1) {
+s32 func_8AF03F14(s32 arg0, UiNode *arg1) {
     if ((arg0 != 0) && (arg0 == 1)) {
         func_8AC00738();
     }
@@ -351,7 +351,7 @@ s32 func_8AF03F14(s32 arg0, s32 arg1) {
 
 // PORT: func_8004C874 is declared in port_types.h
 extern s32 func_800472E0(u8 *arg0);// PORT: as defined in game/src/47580.c
-s32 func_8AF03F4C(s32 arg0, void *arg1) {
+s32 func_8AF03F4C(s32 arg0, UiNode *arg1) {
     union { s32 i; s32 pad[5]; } width;
     s32 value;
     switch (arg0) {
@@ -359,9 +359,9 @@ s32 func_8AF03F4C(s32 arg0, void *arg1) {
         D_8AF26470 = 0x1E0;
         break;
     case 1:
-        width.i = *(s8 *)((u8 *)arg1 + 0x26);
-        value = func_800472E0(func_8004C874(*(u16 *)((u8 *)arg1 + 0x30), *(u16 *)((u8 *)arg1 + 0x32)));
-        D_8AF26470 = *(s16 *)((u8 *)arg1 + 0xA) + value * width.i - D_8AF2BF78 - width.i;
+        width.i = UI_TEXT(arg1)->spacing;
+        value = func_800472E0(func_8004C874(UI_TEXT(arg1)->archive, UI_TEXT(arg1)->entry));
+        D_8AF26470 = arg1->y + value * width.i - D_8AF2BF78 - width.i;
         if (D_8AF26470 <= 0) {
             D_8AF26470 = 1;
         }
@@ -376,8 +376,8 @@ extern s32 func_80026098(); /* FAKE: void in src/229E0.c; s32 here so the caller
 extern s32 func_8004C594(s32, s32);
 extern void func_8AF00130(s32);
 
-s32 func_8AF03FF8(s32 arg0, void *arg1) {
-    void *node;
+s32 func_8AF03FF8(s32 arg0, UiNode *arg1) {
+    F44Book *node;
     s16 delta;
     s16 extent;
     s32 position;
@@ -385,58 +385,58 @@ s32 func_8AF03FF8(s32 arg0, void *arg1) {
     s32 step;
     s32 limit;
 
-    node = *(void **)((u8 *)arg1 + 0x20);
+    node = arg1->userData;
     switch (arg0) {
     case 0:
-        D_8AF2C574 = *(s16 *)((u8 *)arg1 + 8);
-        D_8AF2C578 = *(s16 *)((u8 *)arg1 + 0xA);
-        *(s32 *)((u8 *)node + 0x4E4) = 0;
-        *(s32 *)((u8 *)node + 0x4E8) = 0;
-        *(s32 *)((u8 *)node + 0x4EC) = 0;
+        D_8AF2C574 = arg1->x;
+        D_8AF2C578 = arg1->y;
+        node->scrollX = 0;
+        node->scrollY = 0;
+        node->targetY = 0;
         break;
     case 1:
         if (D_8AF2BF74 == 0 && D_8AF2C094 == 1) {
             if (D_8AF2C2F0 != 0 && func_80026098() == 0 && D_8AF2C324 == 0 && (*(u16 *)((u8 *)D_8AF263C0 + 8) & 0x800) && func_8AF03B38() == 0) {
-                delta = *(s16 *)((u8 *)*(void **)((u8 *)node + 0x4C8) + 0xE) + *(s32 *)((u8 *)node + 0x4E8);
+                delta = *(s16 *)((u8 *)node->frame + 0xE) + node->scrollY;
                 if (delta > 0) {
-                    *(s32 *)((u8 *)node + 0x4EC) = 0;
+                    node->targetY = 0;
                     if (D_8AF2C08A >= 2) {
                         func_8AF00130(0xC4);
                     }
                     D_8AF2C08A = 1;
                 } else {
-                    *(s32 *)((u8 *)node + 0x4EC) = delta;
+                    node->targetY = delta;
                     func_8AF00130(0xC4);
                     D_8AF2BF74 = 1;
                     D_8AF2C08A -= 1;
                 }
                 func_8004C594(2, D_8AF2C08A);
             } else if (D_8AF2C2F0 != 0 && func_80026098() == 0 && D_8AF2C324 == 0 && (*(u16 *)((u8 *)D_8AF263C0 + 8) & 0x8400) && func_8AF03B38() == 0) {
-                extent = *(s16 *)((u8 *)*(void **)((u8 *)node + 0x4C8) + 0xE);
-                delta = *(s32 *)((u8 *)node + 0x4E8) - extent;
+                extent = *(s16 *)((u8 *)node->frame + 0xE);
+                delta = node->scrollY - extent;
                 if (delta != (-D_8AF26470 - extent)) {
-                    *(s32 *)((u8 *)node + 0x4EC) = delta;
+                    node->targetY = delta;
                     func_8AF00130(0xC4);
                     D_8AF2BF74 = 2;
                     D_8AF2C08A += 1;
                     func_8004C594(2, D_8AF2C08A);
                 }
             } else {
-                *(s32 *)((u8 *)node + 0x4F4) = 0;
-                *(s32 *)((u8 *)node + 0x4F0) = 0;
+                node->unk_4F4 = 0;
+                node->unk_4F0 = 0;
             }
         }
-        limit = *(s32 *)((u8 *)node + 0x4EC);
+        limit = node->targetY;
         if (limit > 0) {
-            *(s32 *)((u8 *)node + 0x4EC) = 0;
+            node->targetY = 0;
             limit = 0;
         }
         bound = -D_8AF26470;
         if (limit < bound) {
-            *(s32 *)((u8 *)node + 0x4EC) = bound;
+            node->targetY = bound;
             limit = bound;
         }
-        position = *(s32 *)((u8 *)node + 0x4E8);
+        position = node->scrollY;
         step = limit - position;
         limit = 0; // FAKE: register-only dead store that ends the limit web (score without it: 85)
         if (step >= 0x14) {
@@ -445,100 +445,100 @@ s32 func_8AF03FF8(s32 arg0, void *arg1) {
         if (step < -0x13) {
             step = -0x13;
         }
-        *(s32 *)((u8 *)node + 0x4E8) = position + step;
+        node->scrollY = position + step;
         if (step != 0) {
-            *(s16 *)((u8 *)node + 0x4FC) = 1;
+            node->moving = 1;
         } else {
-            *(s16 *)((u8 *)node + 0x4FC) = 0;
+            node->moving = 0;
             D_8AF2BF74 = 0;
         }
-        position = *(s32 *)((u8 *)node + 0x4E8);
+        position = node->scrollY;
         if (position > 0) {
-            *(s32 *)((u8 *)node + 0x4E8) = 0;
+            node->scrollY = 0;
             position = 0;
         }
         bound = -D_8AF26470;
         if (position < bound) {
-            *(s32 *)((u8 *)node + 0x4E8) = bound;
+            node->scrollY = bound;
             position = bound;
         }
         D_8AF26474 = position;
-        *(s16 *)((u8 *)arg1 + 8) = *(s32 *)((u8 *)node + 0x4E4) + D_8AF2C574;
-        *(s16 *)((u8 *)arg1 + 0xA) = *(s32 *)((u8 *)node + 0x4E8) + D_8AF2C578;
+        arg1->x = node->scrollX + D_8AF2C574;
+        arg1->y = node->scrollY + D_8AF2C578;
         break;
     }
     return 0;
 }
 /* mkdraft:func_8AF03FF8 end */
 
-s32 func_8AF04340(s32 arg0, void *arg1) {
-    s32 result;
+s32 func_8AF04340(s32 arg0, UiNode *arg1) {
+    F44Book *result;
 
-    result = *(s32 *)((u8 *)arg1 + 0x20);
+    result = arg1->userData;
     switch (arg0) {
         case 0:
-            D_8AF2C57C = *(s16 *)((u8 *)arg1 + 0xA);
+            D_8AF2C57C = arg1->y;
             break;
         case 1:
             if (D_8AF26470 == 0) {
                 return 0;
             }
-            D_8AF26474 = *(s32 *)((u8 *)result + 0x4E8);
-            *(s16 *)((u8 *)arg1 + 0xA) = D_8AF2C57C - (D_8AF2C088 - 30) * D_8AF26474 / (D_8AF26470 - 40);
-            *(s32 *)((u8 *)arg1 + 0x2C) = -1;
+            D_8AF26474 = result->scrollY;
+            arg1->y = D_8AF2C57C - (D_8AF2C088 - 30) * D_8AF26474 / (D_8AF26470 - 40);
+            UiColor_Set(UI_IMAGE(arg1)->primColor, -1);
             break;
     }
     return 0;
 }
 
-s32 func_8AF04404(s32 arg0, void *arg1) {
-    void *inner = *(void **)((u8 *)arg1 + 0x20);
+s32 func_8AF04404(s32 arg0, UiNode *arg1) {
+    F44Book *inner = arg1->userData;
 
     switch (arg0) {
         case 0:
-            D_8AF2C580 = *(s16 *)((u8 *)arg1 + 0xA);
+            D_8AF2C580 = arg1->y;
             break;
         case 1:
             if (D_8AF26470 == 0) {
                 return 0;
             }
-            D_8AF26474 = *(s32 *)((u8 *)inner + 0x4E8);
-            *(s16 *)((u8 *)arg1 + 0xA) = D_8AF2C580 - (D_8AF2C088 - 30) * D_8AF26474 / D_8AF26470;
-            *(s32 *)((u8 *)arg1 + 0x2C) = -1;
+            D_8AF26474 = inner->scrollY;
+            arg1->y = D_8AF2C580 - (D_8AF2C088 - 30) * D_8AF26474 / D_8AF26470;
+            UiColor_Set(UI_IMAGE(arg1)->primColor, -1);
             break;
     }
     return 0;
 }
 
-s32 func_8AF044C4(s32 arg0, void *arg1) {
-    void *inner = *(void **)((u8 *)arg1 + 0x20);
+s32 func_8AF044C4(s32 arg0, UiNode *arg1) {
+    F44Book *inner = arg1->userData;
     if (arg0 != 0 && arg0 == 1) {
-        if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)((u8 *)inner + 0x4B8)) {
-            *(s32 *)((u8 *)arg1 + 0x28) = 0xFFFF00FF;
-            *(s32 *)((u8 *)arg1 + 0x2C) = 0xFFFF00FF;
+        if (arg1->id == inner->key) {
+            UiColor_Set(UI_TEXT(arg1)->color, 0xFFFF00FF);
+            UiColor_Set(UI_TEXT(arg1)->color2, 0xFFFF00FF);
         } else {
-            *(s32 *)((u8 *)arg1 + 0x28) = -1;
-            *(s32 *)((u8 *)arg1 + 0x2C) = -1;
+            UiColor_Set(UI_TEXT(arg1)->color, -1);
+            UiColor_Set(UI_TEXT(arg1)->color2, -1);
         }
     }
     return 0;
 }
 
-void func_8AF04514(void *arg0) {
-    (*(s16 *)((u8 *)(arg0) + (0x24))) = 0xB5;
-    (*(s16 *)((u8 *)(arg0) + (0x26))) = 1;
-    (*(s32 *)((u8 *)(arg0) + (0x2C))) = -1;
+void func_8AF04514(UiNode *arg0) {
+    (UI_IMAGE(arg0)->archive) = 0xB5;
+    (UI_IMAGE(arg0)->entry) = 1;
+    UiColor_Set(UI_IMAGE(arg0)->primColor, -1);
 }
 
-void func_8AF04530(void *arg0) {
-    (*(s16 *)((u8 *)(arg0) + (0x24))) = 0xB5;
-    (*(s16 *)((u8 *)(arg0) + (0x26))) = 0;
-    (*(s32 *)((u8 *)(arg0) + (0x2C))) = 0xDC0000FF;
+void func_8AF04530(UiNode *arg0) {
+    (UI_IMAGE(arg0)->archive) = 0xB5;
+    (UI_IMAGE(arg0)->entry) = 0;
+    UiColor_Set(UI_IMAGE(arg0)->primColor, 0xDC0000FF);
 }
 
-void func_8AF0454C(u8 *arg0) {
-    *(s16 *)(arg0 + 0x24) = 0xB6;
-    *(s16 *)(arg0 + 0x26) = 0;
+void func_8AF0454C(UiNode *arg0) {
+    UI_IMAGE(arg0)->archive = 0xB6;
+    UI_IMAGE(arg0)->entry = 0;
 }
 
 
@@ -546,89 +546,89 @@ void func_8AF0454C(u8 *arg0) {
 
 extern void func_8AF01020(s16, s16);
 
-s32 func_8AF0455C(s32 arg0, u8 *arg1) {
-    u8 *inner;
+s32 func_8AF0455C(s32 arg0, UiNode *arg1) {
+    F44Book *inner;
     s32 x;
     s32 y;
-    u8 *node = *(u8 **)(arg1 + 0x20);
+    struct unk_D_8AF27E30 *node = arg1->userData;
     u8 flag;
     u8 *entry;
     s16 mode = 0;
     s16 pos[2];
     s32 i;
-    u8 *p;
-    entry = *(u8 **)(D_8AF2BDD8 + 8);
-    inner = D_8AF26460 + 0x28;
+    UiNode *p;
+    entry = D_8AF2BDD8->value;
+    inner = &D_8AF26460->body.book;
     switch (D_8AF2BA6C) {
     case 3: break;
     case 4: mode = 1; break;
     case 5: mode = 2; break;
     }
-    flag = func_8AC00334(mode, (s16)(node[0] - 1));
+    flag = func_8AC00334(mode, (s16)(node->index - 1));
     switch (arg0) {
     case 0:
-        p = *(u8 **)(inner + 0x4C8);
-        *(s32 *)(inner + 0x4D4) = *(s16 *)(p + 8) + 5;
-        *(s32 *)(inner + 0x4DC) = *(s16 *)(p + 0xA) + 190;
-        *(s32 *)(inner + 0x4D8) = *(s16 *)(p + 0xC) + *(s16 *)(p + 8) - 5;
-        *(s32 *)(inner + 0x4E0) = *(s16 *)(p + 0xE) + *(s16 *)(p + 0xA) + 45;
+        p = inner->frame;
+        inner->left = p->x + 5;
+        inner->top = p->y + 190;
+        inner->right = p->width + p->x - 5;
+        inner->bottom = p->height + p->y + 45;
         if (flag == 0) func_8AF04514(arg1);
         else func_8AF0454C(arg1);
         if (mode == *(s8 *)(entry + 0x16)) {
             for (i = 0; i < 10; i++) {
-                if (node[0] == *(s8 *)(entry + i + 4)) func_8AF04530(arg1);
+                if (node->index == *(s8 *)(entry + i + 4)) func_8AF04530(arg1);
             }
         }
         break;
     case 1:
         D_8AF2BF80 = 1;
-        if (*(s32 *)(node + 0xC) == 0) {
+        if (node->unk_0C == 0) {
             func_800504BC(pos);
-            D_8AF26464 = *(s16 *)(arg1 + 0xA) + pos[1];
-        } else if (*(s32 *)(node + 0x10) == 0) {
+            D_8AF26464 = arg1->y + pos[1];
+        } else if (node->unk_10 == 0) {
             func_800504BC(pos);
-            D_8AF26468 = *(s16 *)(arg1 + 0xA) + pos[1];
+            D_8AF26468 = arg1->y + pos[1];
         }
-        if (*(u16 *)(arg1 + 0x26) == 0) flag = 0xFF;
-        if (*(s32 *)(arg1 + 4) == *(s32 *)(inner + 0x4C0)) {
+        if (UI_IMAGE(arg1)->entry == 0) flag = 0xFF;
+        if (arg1->id == inner->cursorKey) {
             if (func_800504BC(pos)) {} // FAKE: keeps the s32 return out of the next block
-            *(s32 *)(inner + 0x4CC) = *(s16 *)(arg1 + 8) + pos[0];
-            *(s32 *)(inner + 0x4D0) = *(s16 *)(arg1 + 0xA) + pos[1];
-            if (*(s32 *)(inner + 0x4E0) < *(s32 *)(inner + 0x4D0)) {
-                *(s32 *)(inner + 0x4E8) -= 10;
-                *(s32 *)(inner + 0x4F8) = 1;
-            } else if (*(s32 *)(inner + 0x4D0) < *(s32 *)(inner + 0x4DC)) {
-                *(s32 *)(inner + 0x4E8) += 10;
-                *(s32 *)(inner + 0x4F8) = -1;
+            inner->cursorX = arg1->x + pos[0];
+            inner->cursorY = arg1->y + pos[1];
+            if (inner->bottom < inner->cursorY) {
+                inner->scrollY -= 10;
+                inner->dir = 1;
+            } else if (inner->cursorY < inner->top) {
+                inner->scrollY += 10;
+                inner->dir = -1;
             } else {
-                *(s32 *)(inner + 0x4F8) = 0;
+                inner->dir = 0;
             }
-            y = (s16)*(s32 *)(inner + 0x4D0);
-            if ((s16)*(s32 *)(inner + 0x4CC) != *(s32 *)(inner + 0x4CC) || y != *(s32 *)(inner + 0x4D0)) func_8AF00130(1);
-            D_8AF2BF84 = *(s32 *)(inner + 0x4CC) - 45;
-            D_8AF2BF86 = *(s32 *)(inner + 0x4D0);
+            y = (s16)inner->cursorY;
+            if ((s16)inner->cursorX != inner->cursorX || y != inner->cursorY) func_8AF00130(1);
+            D_8AF2BF84 = inner->cursorX - 45;
+            D_8AF2BF86 = inner->cursorY;
             func_8AF01020(D_8AF2BF84, D_8AF2BF86);
-            if (flag == 0) *(s32 *)(arg1 + 0x2C) = 0xFFFF00FF;
-        } else if (flag == 0) *(s32 *)(arg1 + 0x2C) = -1;
+            if (flag == 0) UiColor_Set(UI_IMAGE(arg1)->primColor, 0xFFFF00FF);
+        } else if (flag == 0) UiColor_Set(UI_IMAGE(arg1)->primColor, -1);
         break;
     }
     return 0;
 }
 extern s32 func_800504BC(s16 *);
 // PORT: func_8004C874 is declared in port_types.h
-void func_8AF04894(s32 arg0, u8 *arg1) {
+void func_8AF04894(s32 arg0, UiNode *arg1) {
     s16 pos[5];
     switch (arg0) {
     case 0:
-        *(u16 *)(arg1 + 2) &= ~2;
+        arg1->status &= ~2;
         D_8AF2C584 = func_8004C874(0x37, 0x1EE);
         D_8AF2C588 = func_8004C874(0x37, 0x1EF);
         D_8AF2C58C = func_8004C874(0x37, 0x1F0);
         break;
     case 1:
         func_800504BC(pos);
-        pos[3] = *(s16 *)(arg1 + 8) + pos[0];
-        pos[2] = *(s16 *)(arg1 + 0xA) + pos[1];
+        pos[3] = arg1->x + pos[0];
+        pos[2] = arg1->y + pos[1];
         func_800498C4();
         func_800496A4(8, 0);
         func_8004972C(0xFF, 0xFF, 5, 0xFF);
@@ -650,11 +650,11 @@ void func_8AF04894(s32 arg0, u8 *arg1) {
 
 extern unk_D_8AF2BFB4 D_8AF2BFB4;
 extern unk_D_8AF2BFB4 D_8AF2BFB8;
-s32 func_8AF04A14(s32 arg0, u8 *arg1) {
+s32 func_8AF04A14(s32 arg0, UiNode *arg1) {
     switch (arg0) {
         case 0:
-            *(unk_D_8AF2BFB4 *)(arg1 + 0x3C) = D_8AF2BFB4;
-            *(unk_D_8AF2BFB4 *)(arg1 + 0x40) = D_8AF2BFB8;
+            UiColor_Set(UI_PANEL(arg1)->fillColor, D_8AF2BFB4.unk_0);
+            UiColor_Set(UI_PANEL(arg1)->fillColor2, D_8AF2BFB8.unk_0);
             break;
         case 1: // karodo: empty arm; without it the switch compiles as an if
             break;
@@ -672,26 +672,26 @@ s32 func_8AF04A14(s32 arg0, u8 *arg1) {
 // themselves so they cannot be hoisted above the word stores that initialize the words: the
 // retail code loads each byte after the store that wrote it.
 
-s32 func_8AF04A54(s32 arg0, u8 *arg1) {
+s32 func_8AF04A54(s32 arg0, UiNode *arg1) {
     s32 pad; // FAKE: never read or written; as the first auto it moves c from sp+0xC
              // to sp+0x10 and the frame from 0x10 to 0x18. Score 31 without it.
     Color_RGBA8 c;
-    u8 *cur = &D_8AF2C590;
-    u8 *tgt = &D_8AF2C594;
+    u8 *cur = D_8AF2C590;
+    u8 *tgt = D_8AF2C594;
 
     switch (arg0) {
     case 0:
-        D_8AF2C598 = *(s16 *)(arg1 + 8);
-        D_8AF2C59A = *(s16 *)(arg1 + 0xA);
-        *(s32 *)&D_8AF2C590 = *(s32 *)&D_8AF2BFB4;
-        *(s32 *)&D_8AF2C594 = *(s32 *)&D_8AF2BFB8;
+        D_8AF2C598 = arg1->x;
+        D_8AF2C59A = arg1->y;
+        UiColor_Set(D_8AF2C590, D_8AF2BFB4.unk_0); // PORT: the N64 copies the 0xRRGGBBAA words; bytes are RGBA
+        UiColor_Set(D_8AF2C594, D_8AF2BFB8.unk_0);
         c.r = (tgt[0] * 217 + cur[0] * 75) / 292;
         c.g = (tgt[1] * 217 + cur[1] * 75) / 292;
         c.b = (tgt[2] * 217 + cur[2] * 75) / 292;
         c.a = (tgt[3] * 217 + cur[3] * 75) / 292;
-        arg1[0x28] = 0x22;
-        *(Color_RGBA8 *)(arg1 + 0x2C) = c;
-        *(Color_RGBA8 *)(arg1 + 0x30) = c;
+        UI_IMAGE(arg1)->renderMode = 0x22;
+        memcpy(UI_IMAGE(arg1)->primColor, &c, 4);
+        memcpy(UI_IMAGE(arg1)->envColor, &c, 4);
         break;
     case 1: // karodo: empty arm; without it the switch compiles as an if
         break;
@@ -702,39 +702,41 @@ s32 func_8AF04A54(s32 arg0, u8 *arg1) {
 
 // PORT: func_8004E308 is declared in 4EE50.h
 /* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
-void func_8AF04C50(void *arg0, s32 arg1, u8 *arg2) {
+void func_8AF04C50(F44ListObject *arg0, UiNode *arg1, struct unk_D_8AF27E30 *arg2) {
     void *callback = func_8AF0455C;
-    *(s32 *)((u8 *)arg0 + 0x4E8) = *(s32 *)(arg2 + 0x14);
-    *(u8 **)((u8 *)arg0 + 0x528) = arg2;
+    arg0->body.book.cursorKey = arg2->unk_14;
+    arg0->body.book.record = arg2;
     while (1) {
-        s32 value = *(s32 *)(arg2 + 0x14);
+        s32 value = arg2->unk_14;
         UiNode *found;
         if (value == 0) {
             break;
         }
         found = func_8AC06D8C(arg1, value);
         if (found != 0) {
-            func_8004E308(found, callback, (s32)arg2);
+            func_8004E308(found, callback, arg2);
         }
-        arg2 += 0x34;
+        arg2++;
     }
 }
 
 // PORT: func_8004E308 is declared in 4EE50.h
 /* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
-void func_8AF04CC8(void *arg0, s32 arg1, u8 *arg2) {
+void func_8AF04CC8(F44ListObject *arg0, UiNode *arg1, struct unk_D_8AF27E30 *arg2) {
     void *callback = func_8AF044C4;
-    u8 *offset;
-    struct Pair {s32 x; s32 y;}; *(struct Pair *)((u8 *)arg0 + 0x4E0) = *(struct Pair *)(arg2 + 4); *(u8 **)((u8 *)arg0 + 0x528) = arg2;
+    F44Book *offset;
+    arg0->body.book.key = arg2->key; // a two-word copy on the N64
+    arg0->body.book.unk_4BC = arg2->unk_08;
+    arg0->body.book.record = arg2;
     while (1) {
-        s32 value = *(s32 *)(arg2 + 4);
+        s32 value = arg2->key;
         UiNode *found;
         if (value == 0) break;
-        offset = (u8 *)arg0 + 0x28;
+        offset = &arg0->body.book;
         found = func_8AC06D8C(arg1, value);
-        *(s32 *)(*(u8 **)(offset + 0x500) + 0x30) = found;
-        if (found != 0) func_8004E308(found, callback, (s32)offset);
-        arg2 += 0x34;
+        offset->record->node = found; // always the first record, as on the N64
+        if (found != 0) func_8004E308(found, callback, offset);
+        arg2++;
     }
 }
 
@@ -782,12 +784,7 @@ s32 func_8AF04DB8(s32 id) {
     }
     return result;
 }
-
-extern s32 func_8AF04DB8(s32);
-s32 *func_8AF04E2C(arg0, arg1)
-void *arg0;
-s32 arg1;
-{
+F44BookPage *func_8AF04E2C(F44ListObject *arg0, s32 arg1) {
     s32 index;
 
     index = func_8AF04DB8(arg1);
@@ -797,20 +794,20 @@ s32 arg1;
     if (index >= 100) {
         return NULL;
     }
-    return (s32 *)((u8 *)arg0 + index * 0xC + 0x28);
+    return &arg0->body.book.pages[index];
 }
 
 /* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 // PORT: func_8AC03C28 is declared in fragment43.h
 // PORT: func_8004E308 is declared in 4EE50.h
-void func_8AF04E8C(s32 arg0) {
+void func_8AF04E8C(UiNode *arg0) {
     UiNode *result;
     s32 i;
     void *callback = func_8AC03C28;
     func_8AC06D8C(arg0, 0x706C7463);
     result = func_8AC06D8C(arg0, 0x69636E63);
     for (i = 0; i < 6; i++) {
-        s32 value = func_8AC06D8C(arg0, 0x69636E30 + i);
+        UiNode *value = func_8AC06D8C(arg0, 0x69636E30 + i);
         if (value) {
             func_8004E308(value, callback, result);
         }
@@ -822,10 +819,9 @@ void func_8AF04E8C(s32 arg0) {
 // PORT: func_8004E308 is declared in 4EE50.h
 // PORT: func_8AC04604 is declared in fragment43.h
 
-void func_8AF04F38(s32 arg0) {
+void func_8AF04F38(UiNode *arg0) {
     UiNode *value;
-    s32 handles[6];
-    UiNode *handles;
+    UiNode *handles[6];
     s32 i;
     void *callback = func_8AC04604;
 
@@ -838,7 +834,7 @@ void func_8AF04F38(s32 arg0) {
     for (i = 0; i < 6; i++) {
         value = handles[i];
         if (value != 0) {
-            func_8004E308(value, callback, i);
+            func_8004E308(value, callback, (void *)(intptr_t)i);
         }
     }
 }
@@ -859,15 +855,10 @@ extern void func_8004C8C0(s32);
 // PORT: func_8AC027D0 is declared in fragment43.h
 // PORT: func_8AC02C80 is declared in fragment43.h
 extern void func_80021ED8(s32);
-extern s32 func_8AF013D8(s32, void *);
-extern s32 func_8AF03E38(s32, void *);
-extern u8 D_8AF27E30[];
-extern u8 D_8AF28274[];
-extern u8 D_8AF284E4[];
 
-void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
+void func_8AF0501C(F44ListObject *arg0, s32 arg1, s32 arg2) {
     void *state;
-    s32 heap;
+    void *heap;
     UiNode *slid;
     UiNode *obj;
     UiNode *mark;
@@ -876,27 +867,27 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
     UiNode *waku;
     UiNode *oya;
     s32 sfx;
-    UiNode *ent;
+    F44BookPage *ent;
     UiNode *winc;
     UiNode *su;
-    u8 *base;
+    F44Book *base;
 
     winc = NULL;
-    base = (u8 *)arg0 + 0x28;
+    base = &arg0->body.book;
     D_8AF2C322 = 0;
-    if (*(s32 *)((u8 *)arg0 + 0x4D8) < 100) {
+    if (arg0->body.book.count < 100) {
         heap = func_8004DC6C(arg1);
         state = MainPool_AllocState(main_pool_get_available(), 0);
         idx = func_8AF04DB8(arg1);
         obj = func_8004EB58(state, heap);
         MainPool_FinalizeAllocation(state);
         if (idx != -1 && idx < 100) {
-            ent = (s32 *)base + idx * 3;
-            ent[0] = obj;
-            ent[1] = func_8AC06D8C(obj, 0x656E646C);
-            ent[2] = heap;
-            func_8AC00DF4(ent[0]);
-            func_8AF04F38(ent[0]);
+            ent = &base->pages[idx];
+            ent->page = obj;
+            ent->end = func_8AC06D8C(obj, 0x656E646C);
+            ent->layout = heap;
+            func_8AC00DF4(ent->page);
+            func_8AF04F38(ent->page);
             switch (D_8AF2BA6C) {
                 case 3:
                     D_8AF2BFB4.unk_0 = 0xA07819FF;
@@ -920,143 +911,143 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
             switch (arg1) {
                 case 0x59:
                     if (arg2 == 1) {
-                        func_8004DCFC((u8 *)ent[2], 0);
-                        func_8AF04C50(arg0, ent[0], D_8AF27E30);
-                        func_8AF04CC8(arg0, ent[0], D_8AF27E30);
-                        func_8004E308(ent[0], func_8AF03D34, (s32)base);
-                        func_8004E308(ent[1], func_8AF03F4C, (s32)base);
-                        func_8AC03334(ent[0], 0x74305F6C, 0x74305F72, D_8AF2C330);
-                        func_8AC03334(ent[0], 0x74315F6C, 0x74315F72, D_8AF2C35C);
-                        func_8AC03334(ent[0], 0x74325F6C, 0x74325F72, D_8AF2C388);
-                        func_8AC03334(ent[0], 0x74335F6C, 0x74335F72, D_8AF2C3B4);
-                        func_8AC03334(ent[0], 0x74345F6C, 0x74345F72, D_8AF2C3E0);
-                        func_8AC03334(ent[0], 0x74355F6C, 0x74355F72, D_8AF2C40C);
-                        func_8AF04E8C(ent[0]);
+                        func_8004DCFC(ent->layout, 0);
+                        func_8AF04C50(arg0, ent->page, D_8AF27E30);
+                        func_8AF04CC8(arg0, ent->page, D_8AF27E30);
+                        func_8004E308(ent->page, func_8AF03D34, base);
+                        func_8004E308(ent->end, func_8AF03F4C, base);
+                        func_8AC03334(ent->page, 0x74305F6C, 0x74305F72, D_8AF2C330);
+                        func_8AC03334(ent->page, 0x74315F6C, 0x74315F72, D_8AF2C35C);
+                        func_8AC03334(ent->page, 0x74325F6C, 0x74325F72, D_8AF2C388);
+                        func_8AC03334(ent->page, 0x74335F6C, 0x74335F72, D_8AF2C3B4);
+                        func_8AC03334(ent->page, 0x74345F6C, 0x74345F72, D_8AF2C3E0);
+                        func_8AC03334(ent->page, 0x74355F6C, 0x74355F72, D_8AF2C40C);
+                        func_8AF04E8C(ent->page);
                     }
                     break;
                 case 0x42:
                     if (arg2 == 1) {
-                        func_8004DCFC((u8 *)ent[2], 0);
-                        func_8AF04C50(arg0, ent[0], D_8AF28274);
-                        func_8AF04CC8(arg0, ent[0], D_8AF28274);
-                        func_8004E308(ent[0], func_8AF03D34, (s32)base);
-                        func_8004E308(ent[1], func_8AF03F4C, (s32)base);
-                        func_8AC03334(ent[0], 0x74305F6C, 0x74305F72, D_8AF2C330);
-                        func_8AC03334(ent[0], 0x74315F6C, 0x74315F72, D_8AF2C35C);
-                        func_8AC03334(ent[0], 0x74325F6C, 0x74325F72, D_8AF2C388);
-                        func_8AC03334(ent[0], 0x74335F6C, 0x74335F72, D_8AF2C3B4);
-                        func_8AC03334(ent[0], 0x74345F6C, 0x74345F72, D_8AF2C3E0);
-                        func_8AF04E8C(ent[0]);
+                        func_8004DCFC(ent->layout, 0);
+                        func_8AF04C50(arg0, ent->page, D_8AF28274);
+                        func_8AF04CC8(arg0, ent->page, D_8AF28274);
+                        func_8004E308(ent->page, func_8AF03D34, base);
+                        func_8004E308(ent->end, func_8AF03F4C, base);
+                        func_8AC03334(ent->page, 0x74305F6C, 0x74305F72, D_8AF2C330);
+                        func_8AC03334(ent->page, 0x74315F6C, 0x74315F72, D_8AF2C35C);
+                        func_8AC03334(ent->page, 0x74325F6C, 0x74325F72, D_8AF2C388);
+                        func_8AC03334(ent->page, 0x74335F6C, 0x74335F72, D_8AF2C3B4);
+                        func_8AC03334(ent->page, 0x74345F6C, 0x74345F72, D_8AF2C3E0);
+                        func_8AF04E8C(ent->page);
                     }
                     break;
                 case 0x4D:
                     if (arg2 == 1) {
-                        func_8004DCFC((u8 *)ent[2], 0);
-                        func_8AF04C50(arg0, ent[0], D_8AF284E4);
-                        func_8AF04CC8(arg0, ent[0], D_8AF284E4);
-                        func_8004E308(ent[0], func_8AF03D34, (s32)base);
-                        func_8004E308(ent[1], func_8AF03F4C, (s32)base);
-                        func_8AC03334(ent[0], 0x74305F6C, 0x74305F72, D_8AF2C330);
-                        func_8AC03334(ent[0], 0x74315F6C, 0x74315F72, D_8AF2C35C);
-                        func_8AC03334(ent[0], 0x74325F6C, 0x74325F72, D_8AF2C388);
-                        func_8AC03334(ent[0], 0x74335F6C, 0x74335F72, D_8AF2C3B4);
-                        func_8AF04E8C(ent[0]);
+                        func_8004DCFC(ent->layout, 0);
+                        func_8AF04C50(arg0, ent->page, D_8AF284E4);
+                        func_8AF04CC8(arg0, ent->page, D_8AF284E4);
+                        func_8004E308(ent->page, func_8AF03D34, base);
+                        func_8004E308(ent->end, func_8AF03F4C, base);
+                        func_8AC03334(ent->page, 0x74305F6C, 0x74305F72, D_8AF2C330);
+                        func_8AC03334(ent->page, 0x74315F6C, 0x74315F72, D_8AF2C35C);
+                        func_8AC03334(ent->page, 0x74325F6C, 0x74325F72, D_8AF2C388);
+                        func_8AC03334(ent->page, 0x74335F6C, 0x74335F72, D_8AF2C3B4);
+                        func_8AF04E8C(ent->page);
                     }
                     break;
                 case 0x58:
-                    func_8004DCFC((u8 *)ent[2], 0);
-                    func_8004E308(func_8AC06D8C(ent[0], 0x6579655F), func_8AF03730, 0);
-                    func_8004E308(ent[0], func_8AF03F14, (s32)base);
+                    func_8004DCFC(ent->layout, 0);
+                    func_8004E308(func_8AC06D8C(ent->page, 0x6579655F), func_8AF03730, 0);
+                    func_8004E308(ent->page, func_8AF03F14, base);
                     break;
                 case 0x30:
                     func_8004C8C0(sfx);
-                    func_8004DCFC((u8 *)ent[2], 0);
-                    D_8AF2BF64 = (u8 *)func_8AC06D8C(ent[0], 0x6F62695F);
-                    su = (u8 *)func_8AC06D8C(ent[0], 0x735F755F);
-                    D_8AF2C088 = *(s16 *)((u8 *)func_8AC06D8C(ent[0], 0x735F645F) + 0xA) - su->y;
-                    D_8AF2BF50 = func_8AC06D8C(ent[0], 0x6162746E);
-                    func_8AC05E40(ent[0], 0x6162746E, D_8AF2C278);
+                    func_8004DCFC(ent->layout, 0);
+                    D_8AF2BF64 = func_8AC06D8C(ent->page, 0x6F62695F);
+                    su = func_8AC06D8C(ent->page, 0x735F755F);
+                    D_8AF2C088 = func_8AC06D8C(ent->page, 0x735F645F)->y - su->y;
+                    D_8AF2BF50 = func_8AC06D8C(ent->page, 0x6162746E);
+                    func_8AC05E40(ent->page, 0x6162746E, D_8AF2C278);
                     func_8AC06400(D_8AF2C278, D_8AF2BF50);
                     D_8AF2BF50->status &= ~1;
-                    mark = (u8 *)func_8AC06D8C(ent[0], 0x6D61726B);
-                    *(s16 *)(mark + 0x24) = sfx;
-                    *(s16 *)(mark + 0x26) = 0;
-                    func_8004E308(ent[0], func_8AF03F14, (s32)base);
-                    slid = func_8AC06D8C(ent[0], 0x736C6964);
-                    func_8004E308(slid, func_8AF04404, (s32)base);
+                    mark = func_8AC06D8C(ent->page, 0x6D61726B);
+                    UI_IMAGE(mark)->archive = sfx;
+                    UI_IMAGE(mark)->entry = 0;
+                    func_8004E308(ent->page, func_8AF03F14, base);
+                    slid = func_8AC06D8C(ent->page, 0x736C6964);
+                    func_8004E308(slid, func_8AF04404, base);
                     func_8005053C((void *)slid, D_8AF2C4E8);
                     func_80050578((void *)slid, D_8AF26498);
-                    cate = func_8AC06D8C(ent[0], 0x63617465);
+                    cate = func_8AC06D8C(ent->page, 0x63617465);
                     func_8004E308(cate, func_8AF03DA8, cate);
-                    func_8004E308(func_8AC06D8C(ent[0], 0x6B6F756D), func_8AF03DF0, (s32)base);
-                    func_8004E308(func_8AC06D8C(ent[0], 0x66756B69), func_8AF04A54, 0);
-                    func_8AC05ED4(ent[0], 0x79616A31, &D_8AF2C098);
-                    func_8AC05ED4(ent[0], 0x79616A32, &D_8AF2C110);
-                    oya = func_8AC06D8C(ent[0], 0x6F796131);
+                    func_8004E308(func_8AC06D8C(ent->page, 0x6B6F756D), func_8AF03DF0, base);
+                    func_8004E308(func_8AC06D8C(ent->page, 0x66756B69), func_8AF04A54, 0);
+                    func_8AC05ED4(ent->page, 0x79616A31, &D_8AF2C098);
+                    func_8AC05ED4(ent->page, 0x79616A32, &D_8AF2C110);
+                    oya = func_8AC06D8C(ent->page, 0x6F796131);
                     D_8AF2BF54 = oya;
-                    D_8AF2BF54->unk_02 &= ~1;
-                    winc = (u8 *)func_8AC06D8C(ent[0], 0x77696E63);
-                    D_8AF2BF5C = (u8 *)func_8AC06D8C(ent[0], 0x6D696769);
-                    D_8AF2BF58 = (u8 *)func_8AC06D8C(ent[0], 0x68696461);
+                    D_8AF2BF54->status &= ~1;
+                    winc = func_8AC06D8C(ent->page, 0x77696E63);
+                    D_8AF2BF5C = func_8AC06D8C(ent->page, 0x6D696769);
+                    D_8AF2BF58 = func_8AC06D8C(ent->page, 0x68696461);
                     func_8004E308(D_8AF2BF5C, func_8AF013D8, 0);
                     func_8004E308(D_8AF2BF58, func_8AF013D8, 0);
-                    D_8AF2BF48 = (u8 *)func_8AC06D8C(ent[0], 0x74616731);
-                    D_8AF2BF4C = (u8 *)func_8AC06D8C(ent[0], 0x74616732);
-                    func_8AC027D0(ent[0], 0x4D617331, D_8AF2BFC0, D_8AF2BFB8.unk_0);
-                    func_8AC027D0(ent[0], 0x4D617332, D_8AF2BFF0, D_8AF2BFB8.unk_0);
-                    func_8AC027D0(ent[0], 0x4D617333, D_8AF2C028, D_8AF2BFB4.unk_0);
-                    func_8AC027D0(ent[0], 0x4D617334, D_8AF2C058, D_8AF2BFB4.unk_0);
-                    func_8AC02C80(ent[0], 0x725F6C5F, 0x725F725F, D_8AF2BF88);
+                    D_8AF2BF48 = func_8AC06D8C(ent->page, 0x74616731);
+                    D_8AF2BF4C = func_8AC06D8C(ent->page, 0x74616732);
+                    func_8AC027D0(ent->page, 0x4D617331, D_8AF2BFC0, D_8AF2BFB8.unk_0);
+                    func_8AC027D0(ent->page, 0x4D617332, D_8AF2BFF0, D_8AF2BFB8.unk_0);
+                    func_8AC027D0(ent->page, 0x4D617333, D_8AF2C028, D_8AF2BFB4.unk_0);
+                    func_8AC027D0(ent->page, 0x4D617334, D_8AF2C058, D_8AF2BFB4.unk_0);
+                    func_8AC02C80(ent->page, 0x725F6C5F, 0x725F725F, D_8AF2BF88);
                     break;
                 case 4:
-                    func_8004DCFC((u8 *)ent[2], 0);
-                    waku = func_8AC06D8C(ent[0], 0x77616B75);
-                    *(s32 *)(base + 0x4C8) = waku;
+                    func_8004DCFC(ent->layout, 0);
+                    waku = func_8AC06D8C(ent->page, 0x77616B75);
+                    base->frame = waku;
                     func_8004E308(waku, func_8AF03E38, waku);
-                    D_8AF2BF68 = (u8 *)func_8AC06D8C(ent[0], 0x6B6F6B31);
+                    D_8AF2BF68 = func_8AC06D8C(ent->page, 0x6B6F6B31);
                     func_8004E308(D_8AF2BF68, func_8AF04A14, 0);
                     break;
                 case 0x31:
                     func_8004C8C0(sfx);
                     func_8004C8C0(0xB5);
                     func_8004C8C0(0xB6);
-                    D_8AF2BF60 = (u8 *)func_8AC06D8C(ent[0], 0x6F62695F);
-                    func_8004E308(ent[0], func_8AF03F14, (s32)base);
-                    func_8004E308(func_8AC06D8C(ent[0], 0x7469746C), func_8AF04894, (s32)base);
-                    slid = func_8AC06D8C(ent[0], 0x736C6964);
-                    func_8004E308(slid, func_8AF04340, (s32)base);
+                    D_8AF2BF60 = func_8AC06D8C(ent->page, 0x6F62695F);
+                    func_8004E308(ent->page, func_8AF03F14, base);
+                    func_8004E308(func_8AC06D8C(ent->page, 0x7469746C), func_8AF04894, base);
+                    slid = func_8AC06D8C(ent->page, 0x736C6964);
+                    func_8004E308(slid, func_8AF04340, base);
                     func_8005053C((void *)slid, D_8AF2C4E8);
                     func_80050578((void *)slid, D_8AF26498);
-                    su = (u8 *)func_8AC06D8C(ent[0], 0x735F755F);
-                    D_8AF2C088 = *(s16 *)((u8 *)func_8AC06D8C(ent[0], 0x735F645F) + 0xA) - su->y;
-                    func_8004E308(func_8AC06D8C(ent[0], 0x66756B69), func_8AF04A54, 0);
-                    mark = (u8 *)func_8AC06D8C(ent[0], 0x6D61726B);
-                    *(s16 *)(mark + 0x24) = sfx;
-                    *(s16 *)(mark + 0x26) = 0;
-                    func_8AC05ED4(ent[0], 0x79616A31, &D_8AF2C188);
-                    func_8AC05ED4(ent[0], 0x79616A32, &D_8AF2C200);
-                    func_8AC027D0(ent[0], 0x4D617331, D_8AF2BFC0, D_8AF2BFB8.unk_0);
-                    func_8AC027D0(ent[0], 0x4D617332, D_8AF2BFF0, D_8AF2BFB8.unk_0);
-                    func_8AC027D0(ent[0], 0x4D617333, D_8AF2C028, D_8AF2BFB4.unk_0);
-                    func_8AC027D0(ent[0], 0x4D617334, D_8AF2C058, D_8AF2BFB4.unk_0);
-                    func_8AC02C80(ent[0], 0x725F6C5F, 0x725F725F, D_8AF2BF88);
+                    su = func_8AC06D8C(ent->page, 0x735F755F);
+                    D_8AF2C088 = func_8AC06D8C(ent->page, 0x735F645F)->y - su->y;
+                    func_8004E308(func_8AC06D8C(ent->page, 0x66756B69), func_8AF04A54, 0);
+                    mark = func_8AC06D8C(ent->page, 0x6D61726B);
+                    UI_IMAGE(mark)->archive = sfx;
+                    UI_IMAGE(mark)->entry = 0;
+                    func_8AC05ED4(ent->page, 0x79616A31, &D_8AF2C188);
+                    func_8AC05ED4(ent->page, 0x79616A32, &D_8AF2C200);
+                    func_8AC027D0(ent->page, 0x4D617331, D_8AF2BFC0, D_8AF2BFB8.unk_0);
+                    func_8AC027D0(ent->page, 0x4D617332, D_8AF2BFF0, D_8AF2BFB8.unk_0);
+                    func_8AC027D0(ent->page, 0x4D617333, D_8AF2C028, D_8AF2BFB4.unk_0);
+                    func_8AC027D0(ent->page, 0x4D617334, D_8AF2C058, D_8AF2BFB4.unk_0);
+                    func_8AC02C80(ent->page, 0x725F6C5F, 0x725F725F, D_8AF2BF88);
                     func_80021ED8(7);
                     break;
                 default:
-                    func_8004E308(ent[0], func_8AF03FF8, (s32)base);
-                    func_8004E308(ent[1], func_8AF03F4C, (s32)base);
+                    func_8004E308(ent->page, func_8AF03FF8, base);
+                    func_8004E308(ent->end, func_8AF03F4C, base);
                     break;
             }
             if (winc != NULL) {
-                *(s32 *)(winc + 0x3C) = D_8AF2BFB4.unk_0;
-                *(s32 *)(winc + 0x40) = D_8AF2BFB8.unk_0;
+                UiColor_Set(UI_PANEL(winc)->fillColor, D_8AF2BFB4.unk_0);
+                UiColor_Set(UI_PANEL(winc)->fillColor2, D_8AF2BFB8.unk_0);
             }
             if (arg2 == 1) {
-                ent[0]->status |= 1;
-                ent[0]->status |= 2;
+                ent->page->status |= 1;
+                ent->page->status |= 2;
             } else {
-                ent[0]->status &= ~1;
-                ent[0]->status &= ~2;
+                ent->page->status &= ~1;
+                ent->page->status &= ~2;
             }
             D_8AF2C548 = 0;
             D_8AF2BF6C = 0;
@@ -1068,7 +1059,6 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
 // PORT: func_8AC00FFC is declared in fragment43.h
 extern s32 func_8004C4B0(s32);
 // PORT: func_8AC006F4 is declared in fragment43.h
-extern u8 *func_8AF04D68(void);
 
 // Resets the per-mode id buffer at arg0 + 0x28, then replays the id list
 // returned by func_8AF04D68 through func_8AF0501C.
@@ -1077,13 +1067,13 @@ extern u8 *func_8AF04D68(void);
 // returns without recording the id once the counter reaches 100, so the
 // counter is incremented here after every call.
 
-void func_8AF05C10(void *arg0) {
+void func_8AF05C10(F44ListObject *arg0) {
     s32 var_a2;
     s16 temp_a1;
     s16 *var_s0;
-    unk_func_8AF05C10 *sub;
+    F44Book *sub;
 
-    sub = (unk_func_8AF05C10 *)((u8 *)arg0 + 0x28);
+    sub = &arg0->body.book;
     D_8AF2C2F0 = 0;
     if (D_8AF2BE80 == 0) {
         func_8AC00FFC(0x4F475343);
@@ -1092,8 +1082,8 @@ void func_8AF05C10(void *arg0) {
     D_8AF2BF40 = 0;
     func_8004C4B0(0x37);
     func_8AC006F4();
-    sub->unk_4BC = 0;
-    sub->unk_4B0 = 0;
+    sub->unk_4BC &= 0x00FFFFFF; // PORT: a byte store at 0x4BC, the top byte of the big-endian word
+    sub->count = 0;
     D_8AF2BF74 = 0;
     D_8AF2C094 = 0;
     var_s0 = (s16 *)func_8AF04D68();
@@ -1134,60 +1124,57 @@ void func_8AF05C10(void *arg0) {
         }
         func_8AF0501C(arg0, temp_a1, var_a2);
         var_s0++;
-        sub->unk_4B0 += 1;
+        sub->count += 1;
     }
     // Store the id of the mode's table set. func_8AF05E14 reads it back from
-    // arg0 + 0x4DC (sub->unk_4B4) and picks D_8AF27E30, D_8AF28274 or
+    // arg0 + 0x4DC (sub->pageId) and picks D_8AF27E30, D_8AF28274 or
     // D_8AF284E4 from it.
     switch (D_8AF2BE84) {
     case 2:
-        sub->unk_4B4 = 0x59;
+        sub->pageId = 0x59;
         break;
     case 3:
-        sub->unk_4B4 = 0x42;
+        sub->pageId = 0x42;
         break;
     case 4:
-        sub->unk_4B4 = 0x4D;
+        sub->pageId = 0x4D;
         break;
     }
 }
 
-void *func_8AF05DC8(void *arg0) {
-    u8 *node;
+struct unk_D_8AF27E30 *func_8AF05DC8(F44Book *arg0) {
+    struct unk_D_8AF27E30 *node;
     s32 key;
     s32 entry_key;
-    void *result;
+    struct unk_D_8AF27E30 *result;
 
-    node = *(u8 **)((u8 *)arg0 + 0x500);
-    key = *(s32 *)((u8 *)arg0 + 0x4B8);
+    node = arg0->record;
+    key = arg0->key;
     result = NULL;
     if (node == NULL) {
         return NULL;
     }
 loop:
-    entry_key = *(s32 *)(node + 4);
+    entry_key = node->key;
     if (entry_key != 0) {
         if (entry_key == key) {
             result = node;
         } else {
-            node += 0x34;
+            node++;
             goto loop;
         }
     }
     return result;
 }
 
-extern u8 D_8AF27E30[];
-extern u8 D_8AF28274[];
-extern u8 D_8AF284E4[];
-s32 func_8AF05E14(void *arg0, s32 arg1) {
+s32 func_8AF05E14(F44ListObject *arg0, s32 arg1) {
     s32 result;
-    u8 *node;
+    struct unk_D_8AF27E30 *node;
     s32 state;
     s32 entry;
 
     result = -1;
-    state = *(s32 *)((u8 *)arg0 + 0x4DC);
+    state = arg0->body.book.pageId;
     switch (state) {
     default:
         break;
@@ -1202,58 +1189,53 @@ s32 func_8AF05E14(void *arg0, s32 arg1) {
         break;
     }
     while (1) {
-        entry = *(s32 *)(node + 4);
+        entry = node->key;
         if (entry == 0) {
             break;
         }
         if (arg1 == entry) {
-            result = *(s32 *)(node + 0x20);
+            result = node->unk_20;
             break;
         }
-        node += 0x34;
+        node++;
     }
     return result;
 }
 
-s32 func_8AF05E94(void *arg0) {
-    u8 *node;
+s32 func_8AF05E94(F44Book *arg0) {
+    struct unk_D_8AF27E30 *node;
     s32 key;
     s32 entry_key;
     s32 result;
 
-    node = *(u8 **)((u8 *)arg0 + 0x500);
-    key = *(s32 *)((u8 *)arg0 + 0x4B8);
+    node = arg0->record;
+    key = arg0->key;
     result = -1;
     if (node == NULL) {
         return -1;
     }
 loop:
-    entry_key = *(s32 *)(node + 4);
+    entry_key = node->key;
     if (entry_key != 0) {
         if (entry_key == key) {
-            result = *(s32 *)(node + 0x20);
+            result = node->unk_20;
         } else {
-            node += 0x34;
+            node++;
             goto loop;
         }
     }
     return result;
 }
-
-extern s32 func_8AF05E14(void *, s32);
-extern s32 func_8AF03878(s32, void *);
-extern s32 func_8AF03BC4(s32, void *);
-extern s32 *func_8AF04E2C();
 /* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 // PORT: func_8AC00FFC is declared in fragment43.h
 extern s32 func_8004DCFC(u8 *, s32 *);
 extern void func_80021ED8(s32);
 
-void func_8AF05EE0(void *arg0) {
-    u8 *sub;
-    s32 *entry;
-    u8 *current;
-    u8 *old;
+void func_8AF05EE0(F44ListObject *arg0) {
+    F44Book *sub;
+    F44BookPage *entry;
+    UiNode *current;
+    UiNode *old;
     UiNode *h14;
     UiNode *h2;
     UiNode *h7;
@@ -1272,90 +1254,90 @@ void func_8AF05EE0(void *arg0) {
     u16 *tbl;
     s32 key;
 
-    sub = (u8 *)arg0 + 0x28;
+    sub = &arg0->body.book;
     D_8AF2C322 = 0;
     func_8AF03B74();
-    old = (u8 *)*func_8AF04E2C(arg0, *(s32 *)(sub + 0x4B4));
-    if ((D_8AF2C090 = func_8AF05E14(arg0, *(s32 *)(sub + 0x4B8))) == -1) {
+    old = func_8AF04E2C(arg0, sub->pageId)->page;
+    if ((D_8AF2C090 = func_8AF05E14(arg0, sub->key)) == -1) {
         return;
     }
     entry = func_8AF04E2C(arg0, D_8AF2C090);
-    current = (u8 *)*entry;
-    *(s32 *)(sub + 0x4B4) = *(s32 *)&D_8AF2C090;
+    current = entry->page;
+    sub->pageId = *(s32 *)&D_8AF2C090;
     D_8AF2C094 = 1;
     D_8AF2C2F0 = 0;
 
-    h1 = func_8AC06D8C(*entry, 0x53453031);
-    h2 = func_8AC06D8C(*entry, 0x53453032);
-    h3 = func_8AC06D8C(*entry, 0x53453033);
+    h1 = func_8AC06D8C(entry->page, 0x53453031);
+    h2 = func_8AC06D8C(entry->page, 0x53453032);
+    h3 = func_8AC06D8C(entry->page, 0x53453033);
     if (h1 != 0) {
-        func_8004E308(h1, (void *)&func_8AF03878, 0);
+        func_8004E308(h1, (void *)&func_8AF03878, (void *)0);
     }
     if (h2 != 0) {
-        func_8004E308(h2, (void *)&func_8AF03878, 1);
+        func_8004E308(h2, (void *)&func_8AF03878, (void *)1);
     }
     if (h3 != 0) {
-        func_8004E308(h3, (void *)&func_8AF03878, 2);
+        func_8004E308(h3, (void *)&func_8AF03878, (void *)2);
     }
 
-    h4 = func_8AC06D8C(*entry, 0x4A565331);
-    h5 = func_8AC06D8C(*entry, 0x4A565332);
-    h6 = func_8AC06D8C(*entry, 0x4A565333);
+    h4 = func_8AC06D8C(entry->page, 0x4A565331);
+    h5 = func_8AC06D8C(entry->page, 0x4A565332);
+    h6 = func_8AC06D8C(entry->page, 0x4A565333);
     if (h4 != 0) {
-        func_8004E308(h4, (void *)&func_8AF03BC4, 0);
+        func_8004E308(h4, (void *)&func_8AF03BC4, (void *)0);
     }
     if (h5 != 0) {
-        func_8004E308(h5, (void *)&func_8AF03BC4, 1);
+        func_8004E308(h5, (void *)&func_8AF03BC4, (void *)1);
     }
     if (h6 != 0) {
-        func_8004E308(h6, (void *)&func_8AF03BC4, 2);
+        func_8004E308(h6, (void *)&func_8AF03BC4, (void *)2);
     }
 
-    h7 = func_8AC06D8C(*entry, 0x4A564431);
-    h8 = func_8AC06D8C(*entry, 0x4A564432);
-    h9 = func_8AC06D8C(*entry, 0x4A564433);
+    h7 = func_8AC06D8C(entry->page, 0x4A564431);
+    h8 = func_8AC06D8C(entry->page, 0x4A564432);
+    h9 = func_8AC06D8C(entry->page, 0x4A564433);
     if (h7 != 0) {
-        func_8004E308(h7, (void *)&func_8AF03BC4, 3);
+        func_8004E308(h7, (void *)&func_8AF03BC4, (void *)3);
     }
     if (h8 != 0) {
-        func_8004E308(h8, (void *)&func_8AF03BC4, 4);
+        func_8004E308(h8, (void *)&func_8AF03BC4, (void *)4);
     }
     if (h9 != 0) {
-        func_8004E308(h9, (void *)&func_8AF03BC4, 5);
+        func_8004E308(h9, (void *)&func_8AF03BC4, (void *)5);
     }
 
-    h10 = func_8AC06D8C(*entry, 0x4A564331);
-    h11 = func_8AC06D8C(*entry, 0x4A564332);
-    h12 = func_8AC06D8C(*entry, 0x4A564333);
+    h10 = func_8AC06D8C(entry->page, 0x4A564331);
+    h11 = func_8AC06D8C(entry->page, 0x4A564332);
+    h12 = func_8AC06D8C(entry->page, 0x4A564333);
     if (h10 != 0) {
-        func_8004E308(h10, (void *)&func_8AF03BC4, 6);
+        func_8004E308(h10, (void *)&func_8AF03BC4, (void *)6);
     }
     if (h11 != 0) {
-        func_8004E308(h11, (void *)&func_8AF03BC4, 7);
+        func_8004E308(h11, (void *)&func_8AF03BC4, (void *)7);
     }
     if (h12 != 0) {
-        func_8004E308(h12, (void *)&func_8AF03BC4, 8);
+        func_8004E308(h12, (void *)&func_8AF03BC4, (void *)8);
     }
 
-    h13 = func_8AC06D8C(*entry, 0x4A564531);
-    h14 = func_8AC06D8C(*entry, 0x4A564532);
-    h15 = func_8AC06D8C(*entry, 0x4A564533);
+    h13 = func_8AC06D8C(entry->page, 0x4A564531);
+    h14 = func_8AC06D8C(entry->page, 0x4A564532);
+    h15 = func_8AC06D8C(entry->page, 0x4A564533);
     if (h13 != 0) {
-        func_8004E308(h13, (void *)&func_8AF03BC4, 9);
+        func_8004E308(h13, (void *)&func_8AF03BC4, (void *)9);
     }
     if (h14 != 0) {
-        func_8004E308(h14, (void *)&func_8AF03BC4, 0xA);
+        func_8004E308(h14, (void *)&func_8AF03BC4, (void *)0xA);
     }
     if (h15 != 0) {
-        func_8004E308(h15, (void *)&func_8AF03BC4, 0xB);
+        func_8004E308(h15, (void *)&func_8AF03BC4, (void *)0xB);
     }
 
     func_8AF035E0(sub);
-    *(s32 *)(sub + 0x4E4) = 0;
-    *(s32 *)(sub + 0x4E8) = 0;
-    *(s32 *)(sub + 0x4EC) = 0;
+    sub->scrollX = 0;
+    sub->scrollY = 0;
+    sub->targetY = 0;
     D_8AF2BF50->status &= ~1;
-    D_8AF2BF54->unk_02 &= ~1;
+    D_8AF2BF54->status &= ~1;
     D_8AF2C08A = 1;
     func_8004C594(2, D_8AF2C08A);
     D_8AF2C08C = 99;
@@ -1371,64 +1353,61 @@ loop:
 
     func_8AC00FFC(0x5273635A);
     D_8AF2BF40 = 1;
-    func_8004DCFC((u8 *)entry[2], 0);
-    *(u16 *)(current + 2) |= 1;
-    *(u16 *)(current + 2) |= 2;
-    *(u16 *)(old + 2) &= ~1;
-    *(u16 *)(old + 2) &= ~2;
-    old = (u8 *)*func_8AF04E2C(arg0, 0x31);
-    *(u16 *)(old + 2) &= ~1;
-    *(u16 *)(old + 2) &= ~2;
-    current = (u8 *)*func_8AF04E2C(arg0, 0x30);
-    *(u16 *)(current + 2) |= 1;
-    *(u16 *)(current + 2) |= 2;
+    func_8004DCFC(entry->layout, 0);
+    current->status |= 1;
+    current->status |= 2;
+    old->status &= ~1;
+    old->status &= ~2;
+    old = func_8AF04E2C(arg0, 0x31)->page;
+    old->status &= ~1;
+    old->status &= ~2;
+    current = func_8AF04E2C(arg0, 0x30)->page;
+    current->status |= 1;
+    current->status |= 2;
     D_8AF2646C = 0;
     func_80021ED8(103);
 }
 
-s32 func_8AF06404(void *arg0) {
-    u8 *node;
+s32 func_8AF06404(F44Book *arg0) {
+    struct unk_D_8AF27E30 *node;
     s32 key;
     s32 entry_key;
     s32 result;
 
-    node = *(u8 **)((u8 *)arg0 + 0x500);
-    key = *(s32 *)((u8 *)arg0 + 0x4B8);
+    node = arg0->record;
+    key = arg0->key;
     result = -1;
     if (node == NULL) {
         return -1;
     }
 loop:
-    entry_key = *(s32 *)(node + 4);
+    entry_key = node->key;
     if (entry_key != 0) {
         if (entry_key == key) {
-            result = *(s32 *)(node + 0x24);
+            result = node->unk_24;
         } else {
-            node += 0x34;
+            node++;
             goto loop;
         }
     }
     return result;
 }
-
-extern void func_8AF03678(void *, s32);
 extern void func_80021ED8(s32);
 // PORT: func_8AC01064 is declared in fragment43.h
 /* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
-extern s32 * func_8AF04E2C();
-void func_8AF06450(void *arg0, s32 arg1) {
-    u8 *sub = (u8 *)arg0 + 0x28;
-    u8 *old;
+void func_8AF06450(F44ListObject *arg0, s32 arg1) {
+    F44Book *sub = &arg0->body.book;
+    UiNode *old;
     UiNode *current;
-    s32 *entry;
+    F44BookPage *entry;
     D_8AF2C322 = 0;
     func_8AF03B74();
     D_8AF2C094 = 0;
     D_8AF2C2F0 = 0;
-    old = (u8 *)*func_8AF04E2C(arg0, *(s32 *)(sub + 0x4B4));
-    current = (u8 *)*func_8AF04E2C(arg0, arg1);
-    *(s32 *)(sub + 0x4B4) = arg1;
-    func_8AF03678(sub, (s32)current);
+    old = func_8AF04E2C(arg0, sub->pageId)->page;
+    current = func_8AF04E2C(arg0, arg1)->page;
+    sub->pageId = arg1;
+    func_8AF03678(sub, current);
     func_8AF07110();
     if (D_8AF2BF40 != 0) {
         func_8AC01064(0x5273635A);
@@ -1436,20 +1415,20 @@ void func_8AF06450(void *arg0, s32 arg1) {
     }
     current->status |= 1;
     current->status |= 2;
-    *(u16 *)(old + 2) &= ~1;
-    *(u16 *)(old + 2) &= ~2;
-    old = (u8 *)*func_8AF04E2C(arg0, 0x30);
-    *(u16 *)(old + 2) &= ~1;
-    *(u16 *)(old + 2) &= ~2;
-    current = (u8 *)*func_8AF04E2C(arg0, 0x31);
+    old->status &= ~1;
+    old->status &= ~2;
+    old = func_8AF04E2C(arg0, 0x30)->page;
+    old->status &= ~1;
+    old->status &= ~2;
+    current = func_8AF04E2C(arg0, 0x31)->page;
     current->status |= 1;
     current->status |= 2;
     D_8AF2BF60->status |= 1;
     entry = func_8AF04E2C(arg0, 0x58);
-    current = (u8 *)*entry;
+    current = entry->page;
     current->status |= 1;
     current->status |= 2;
-    current = (u8 *)func_8AC06D8C(*entry, 0x6A6F6261);
+    current = func_8AC06D8C(entry->page, 0x6A6F6261);
     current->status |= 1;
     current->status |= 2;
     func_80021ED8(7);
@@ -1465,14 +1444,14 @@ extern void func_8AF258B4(s32, s16);
 
 // PORT: Util_Free is declared in port_types.h
 
-s32 func_8AF065DC(void *arg0) {
+s32 func_8AF065DC(F44ListObject *arg0) {
     s32 pad0[4]; /* FAKE: reserve the original frame's unused local slots. */
     s16 mode = 0;
     s32 pad1[2]; /* FAKE: preserve the original local-variable offsets. */
-    u8 *sub;
+    F44Book *sub;
     s32 result;
     u8 *save;
-    u8 *temporary;
+    F44Book *temporary;
     s32 count;
     s32 pad2[1]; /* FAKE: preserve scratch-pointer stack slots. */
     if (func_8AC008E4() == 0) {
@@ -1489,41 +1468,41 @@ s32 func_8AF065DC(void *arg0) {
         if (D_8AF2BF60) D_8AF2BF60->status |= 1;
         if (D_8AF2BF64) D_8AF2BF64->status |= 1;
     }
-    if (*(s32 *)arg0 == 4) {
-    sub = (u8 *)arg0 + 40;
+    if (arg0->kind == 4) {
+    sub = &arg0->body.book;
     D_8AF2BF44 = func_8AF05DC8(sub);
-    switch (*(s32 *)(sub + 0x4B4)) {
+    switch (sub->pageId) {
     case 89:
-        func_8004C594(2, *(u8 *)D_8AF2BF44);
+        func_8004C594(2, D_8AF2BF44->index);
         func_8004C594(3, 20); break;
     case 66:
         mode = 1;
-        func_8004C594(2, *(u8 *)D_8AF2BF44);
+        func_8004C594(2, D_8AF2BF44->index);
         func_8004C594(3, 11); break;
     case 77:
         mode = 2;
-        func_8004C594(2, *(u8 *)D_8AF2BF44);
+        func_8004C594(2, D_8AF2BF44->index);
         func_8004C594(3, 11); break;
     }
     func_8AF037EC();
     switch (D_8AF2C094) {
     case 0:
-        if (D_8AF2C2F0 && !*(s32 *)(sub + 0x4F8) && D_8AF2BF80 == 1) {
+        if (D_8AF2C2F0 && !sub->dir && D_8AF2BF80 == 1) {
             if (*(u16 *)((u8 *)D_8AF263C0 + 12) & 0x800) {
                 if (D_8AF2BF44 && D_8AF2BF44->unk_0C) {
                     func_8AF00130(1);
-                    *(s32 *)(sub + 0x4B8) = D_8AF2BF44->unk_0C;
-                    *(s32 *)(sub + 0x4C0) = D_8AF2BF44->unk_18;
+                    sub->key = D_8AF2BF44->unk_0C;
+                    sub->cursorKey = D_8AF2BF44->unk_18;
                 }
             } else if (*(u16 *)((u8 *)D_8AF263C0 + 12) & 0x400) {
                 if (D_8AF2BF44 && D_8AF2BF44->unk_10) {
                     func_8AF00130(1);
-                    *(s32 *)(sub + 0x4B8) = D_8AF2BF44->unk_10;
-                    *(s32 *)(sub + 0x4C0) = D_8AF2BF44->unk_1C;
+                    sub->key = D_8AF2BF44->unk_10;
+                    sub->cursorKey = D_8AF2BF44->unk_1C;
                 }
             } else if (*(u16 *)((u8 *)D_8AF263C0 + 8) & 0x8000) {
                 result = func_8AF05E94(sub);
-                if (result != -1 && result != *(s32 *)(sub + 0x4B4)) {
+                if (result != -1 && result != sub->pageId) {
                     func_8AF00130(192);
                     func_8AF05EE0(arg0);
                 }
@@ -1551,7 +1530,7 @@ s32 func_8AF065DC(void *arg0) {
                     if (!D_8AF26564) {
                         D_8AF2C094 = 2;
                         D_8AF2C320 = 0;
-                        D_8AF2BF54->unk_02 |= 1;
+                        D_8AF2BF54->status |= 1;
                         D_8AF2C328 = 0;
                         D_8AF2BF5C->status &= ~1;
                         D_8AF2BF58->status &= ~1;
@@ -1568,7 +1547,7 @@ s32 func_8AF065DC(void *arg0) {
                     func_8AF00130(3);
                     result = func_8AF06404(sub);
                     if (D_8AF26564) { func_80021ED8(7); return -2; }
-                    if (result != -1 && result != *(s32 *)(sub + 0x4B4)) {
+                    if (result != -1 && result != sub->pageId) {
                         func_8AF06450(arg0, result);
                         func_8AC00824();
                     } else return -1;
@@ -1584,11 +1563,11 @@ s32 func_8AF065DC(void *arg0) {
         } else D_8AF2C328 = count + 1;
         if (*(u16 *)((u8 *)D_8AF263C0 + 8) & 0x8000) {
             if (D_8AF2C320 == 0) {
-                save = *(u8 **)(D_8AF2BDD8 + 8);
-                save[21] = *(u8 *)D_8AF2BF44;
-                temporary = Util_Malloc(1284);
+                save = D_8AF2BDD8->value;
+                save[21] = D_8AF2BF44->index;
+                temporary = Util_Malloc(sizeof(F44Book)); // 0x504 bytes on the N64
                 func_8AF03624(temporary);
-                *(s16 *)(save + 24) = *(s32 *)(temporary + 0x4E8);
+                *(s16 *)(save + 24) = temporary->scrollY;
                 Util_Free(temporary);
                 switch (D_8AF2BA6C) {
                 default: save[3] = 0; break;
@@ -1603,10 +1582,10 @@ s32 func_8AF065DC(void *arg0) {
             result = func_8AF06404(sub);
             func_8AF06450(arg0, result);
             func_8AC00824();
-            D_8AF2BF54->unk_02 &= ~1;
+            D_8AF2BF54->status &= ~1;
             D_8AF2BF68->status |= 2;
         } else if (*(u16 *)((u8 *)D_8AF263C0 + 8) & 0x4000) {
-            D_8AF2BF54->unk_02 &= ~1;
+            D_8AF2BF54->status &= ~1;
             D_8AF2BF68->status |= 2;
             func_8AF00130(3);
             result = func_8AF06404(sub);
@@ -1643,29 +1622,22 @@ s32 func_8AF065DC(void *arg0) {
     }
     return 0;
 }
-extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
-s32 *func_8AF04E2C();
+extern void func_800503A4(UiNode *arg0);// PORT: as defined in game/src/4F800.c
 
-// Old-style empty parameter list: func_8AF06EA4 calls this with two arguments
-// that the body never reads, and a prototype with parameters would home them.
-void func_8AF06E74() {
-    s32 *temp_v0;
+// The N64 build declares this with an empty parameter list: func_8AF06EA4's two arguments stay in a0/a1 and
+// reach func_8AF04E2C untouched, so the port passes them on explicitly.
+void func_8AF06E74(F44ListObject *arg0, s32 arg1) {
+    F44BookPage *temp_v0;
 
-#ifdef CC_CHECK
-    temp_v0 = func_8AF04E2C((void *)0, 0);
-#else
-    temp_v0 = func_8AF04E2C(PORT_MISSING_ARG, PORT_MISSING_ARG);
-#endif
+    temp_v0 = func_8AF04E2C(arg0, arg1);
     if (temp_v0 != NULL) {
-        func_800503A4(*temp_v0);
+        func_800503A4(temp_v0->page);
     }
 }
 
-extern u8 D_8AF2BDCC[];
 // PORT: func_8AC05F00 is declared in fragment43.h
 // PORT: func_8AC0695C is declared in fragment43.h
 // PORT: func_8AC06A2C is declared in fragment43.h
-extern u8 *func_8AF04D68();
 
 // State machine for the mode stored in D_8AF2BA6C: func_8AF04D68 picks the
 // -1-terminated s16 list of mode ids; for the "options" entry (0x31) it
@@ -1677,7 +1649,7 @@ extern u8 *func_8AF04D68();
 // callee-saved registers on the loop-invariant panel addresses instead.
 // Score without it: 1153.
 
-void func_8AF06EA4(void *volatile arg0) {
+void func_8AF06EA4(F44ListObject *volatile arg0) {
     u8 *state = func_8AF04D68();
     s16 value;
 
@@ -1687,8 +1659,8 @@ void func_8AF06EA4(void *volatile arg0) {
             break;
         }
         if (value == 49) {
-            func_8AC0695C((void *)&D_8AF2BFF0, (void *)&D_8AF2BFC0, 0, 0, 8, 0, 0, 15, *(u32 *)&D_8AF2BFB8, *(u32 *)&D_8AF2BFB8, *(u32 *)&D_8AF2BDCC);
-            func_8AC06A2C((void *)&D_8AF2C058, (void *)&D_8AF2C028, 0, 0, 8, 0, 0, 15, *(u32 *)&D_8AF2BFB4, *(u32 *)&D_8AF2BFB4, *(u32 *)&D_8AF2BDCC);
+            func_8AC0695C((void *)D_8AF2BFF0, (void *)D_8AF2BFC0, 0, 0, 8, 0, 0, 15, *(u32 *)&D_8AF2BFB8, *(u32 *)&D_8AF2BFB8, D_8AF2BDCC);
+            func_8AC06A2C((void *)D_8AF2C058, (void *)D_8AF2C028, 0, 0, 8, 0, 0, 15, *(u32 *)&D_8AF2BFB4, *(u32 *)&D_8AF2BFB4, D_8AF2BDCC);
         }
         func_8AF06E74(arg0, value);
         state += 2;

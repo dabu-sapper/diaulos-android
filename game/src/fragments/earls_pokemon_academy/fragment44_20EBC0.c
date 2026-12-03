@@ -10,23 +10,23 @@ extern void _bzero(void *, s32);
 // PORT: func_8AC007B8 is declared in fragment43.h
 // PORT: func_8AC00738 is declared in fragment43.h
 
-s32 func_8AF20950(s32 arg0, u8 *arg1) {
+s32 func_8AF20950(s32 arg0, UiNode *arg1) {
     struct { s32 pad[2]; s16 angles[2]; } scratch;
-    s32 *ptr;
+    F44ListObject *ptr;
     s16 x;
     s16 y;
     s16 z;
     s16 w;
 
-    ptr = *(s32 **)(arg1 + 0x20);
+    ptr = arg1->userData;
     if ((arg0 != 0) && (arg0 == 1)) {
         func_800504BC(scratch.angles);
-        x = *(s16 *)(arg1 + 8) + scratch.angles[0];
-        y = *(s16 *)(arg1 + 0xA) + scratch.angles[1];
-        z = *(s16 *)(arg1 + 0xC);
-        w = *(s16 *)(arg1 + 0xE);
-        ptr[2] = x;
-        ptr[3] = y;
+        x = arg1->x + scratch.angles[0];
+        y = arg1->y + scratch.angles[1];
+        z = arg1->width;
+        w = arg1->height;
+        ptr->x = x;
+        ptr->y = y;
         func_8AC007B8(x, y, z, w);
         func_8AF02F18(ptr);
         func_8AC00738();
@@ -36,61 +36,60 @@ s32 func_8AF20950(s32 arg0, u8 *arg1) {
 /* mkdraft:func_8AF20950 end */
 
 
-void func_8AF209E4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
-                   u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
-                   s32 arg11, s32 arg12, const unk_func_8AF145B4 *arg13) {
-    *(s32 *)(arg0 + 0x18) = arg1;
-    *(s32 *)(arg0 + 8) = arg2;
-    *(s32 *)(arg0 + 0xC) = arg3;
-    *(s32 *)(arg0 + 0x10) = arg4;
-    arg0[0x22] = arg5;
-    arg0[0x23] = arg6;
-    arg0[0x24] = arg7;
-    arg0[0x25] = arg8;
-    arg0[0x26] = arg9;
-    arg0[0x27] = arg10;
-    *(s32 *)arg0 = arg11;
-    *(s32 *)(arg0 + 0x14) = -1;
-    *(s32 *)(arg0 + 0x1C) = arg12;
-    *(unk_func_8AF145B4 *)(arg0 + 0x28) = *arg13;
+void func_8AF209E4(F44ListObject *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
+                    u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
+                    s32 arg11, s32 arg12, const F44ListBody *arg13) {
+    arg0->unk_18 = arg1;
+    arg0->x = arg2;
+    arg0->y = arg3;
+    arg0->unk_10 = arg4;
+    arg0->colors[0] = arg5;
+    arg0->colors[1] = arg6;
+    arg0->colors[2] = arg7;
+    arg0->colors[3] = arg8;
+    arg0->colors[4] = arg9;
+    arg0->colors[5] = arg10;
+    arg0->kind = arg11;
+    arg0->unk_14 = -1;
+    arg0->unk_1C = arg12;
+    arg0->body = *arg13;
 }
 
 
-void func_8AF20A78(void *arg0, u8 *destination) {
-    unk_func_8AF145B4 packet;
-    u8 *node;
-    unk_func_8AF145B4 *settings;
+void func_8AF20A78(UiNode *arg0, F44ListObject *destination) {
+    F44ListBody packet;
+    UiNode *node;
+    F44ListBody *settings;
     s32 x;
     s32 y;
 
-    node = (u8 *)arg0;
+    node = arg0;
     settings = &packet;
-    x = *(s16 *)(node + 8);
-    y = *(s16 *)(node + 10);
+    x = node->x;
+    y = node->y;
     _bzero(settings, sizeof(packet));
-    ((s16 *)settings)[0] = *(s16 *)(node + 12);
-    ((s16 *)settings)[1] = *(s16 *)(node + 14);
-    ((s16 *)settings)[10] = 13;
-    settings->unk_00[9] = 85;
-    settings->unk_00[10] = 65;
-    settings->unk_00[11] = 6;
-    ((s16 *)settings)[30] = 3;
-    settings->unk_00[1] = 0;
-    settings->unk_00[2] = 0;
-    ((s16 *)settings)[6] = 0;
-    ((s16 *)settings)[7] = 0;
-    ((s16 *)settings)[9] = 0;
-    ((s16 *)settings)[31] = 1;
-    settings->unk_00[13] = 5;
-    settings->unk_00[14] = 0;
-    ((s16 *)settings)[37] = 65;
+    settings->grid.width = node->width;
+    settings->grid.height = node->height;
+    settings->grid.speed = 13;
+    settings->grid.columnStep = 85;
+    settings->grid.rowStep = 65;
+    settings->grid.columns = 6;
+    settings->grid.visibleRows = 3;
+    settings->grid.scroll = 0;
+    settings->grid.targetScroll = 0;
+    settings->grid.column = 0;
+    settings->grid.cursorRow = 0;
+    settings->grid.moving = 0;
+    settings->grid.unk_3E = 1;
+    settings->grid.left = 5;
+    settings->grid.top = 0;
+    settings->grid.cellTop = 65;
     func_8AF209E4(destination, 10, x, y, 8, 0, 0, 0, 100, 100, 100, 4, 11, settings);
 }
 
 /* mkdraft:func_8AF20B7C begin */
 // PORT: D_8AF39840 is declared in fragment44.h
 // PORT: D_8AF398B8 is declared in fragment44.h
-extern s32 D_8AF39930;
 
 extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 // PORT: func_8004C54C is declared in port_types.h
@@ -150,9 +149,8 @@ void func_8AF20B7C(void) {
     }
     func_8004C54C(25, func_8004B7A4(D_8AF37798));
     Fragment44_InitializeScrollList(D_8AF279A0, &D_8AF39640, &D_8AF2BE28, 0x494C5331);
-    state = (u8 *)D_8AF279A0 + 40;
-    *(s16 *)(state + 24) = 1;
-    func_8AC0651C(&D_8AF39930, (*(s32 *)(state + 32) - 1) / 6, 60, 3, 10);
+    D_8AF279A0->body.grid.mode = 1;
+    func_8AC0651C(&D_8AF39930, (D_8AF279A0->body.grid.count - 1) / 6, 60, 3, 10);
     /* FAKE: single-trip loop; makes IDO allocate the final node reload to v0 (score 15 without) */
     do {
         node->status = node->status | 2;
@@ -180,15 +178,13 @@ void func_8AF20B7C(void) {
 /* PORT: func_8AC06220 is declared in fragment43.h */              /* extern */
 /* PORT: func_8AC0686C is declared in fragment43.h */              /* extern */
 M2C_UNK func_8AF00130(M2C_UNK);                     /* extern */
-s32 func_8AF0326C(u8 *);                          /* extern */
 
 // PORT: D_8AF39840 is declared in fragment44.h
 // PORT: D_8AF398B8 is declared in fragment44.h
-extern M2C_UNK D_8AF39930;
 
 s16 func_8AF20DB0(void) {
     s16 sp1E;
-    u8 *sp18;
+    F44ListObject *sp18;
 
     sp1E = 0x1A;
     sp18 = D_8AF279A0;
@@ -196,7 +192,7 @@ s16 func_8AF20DB0(void) {
         func_8AF00130(3);
         sp1E = 0x18;
     }
-    func_8AC0686C(&D_8AF39930, M2C_FIELD(sp18, s16 *, 0x38));
+    func_8AC0686C(&D_8AF39930, sp18->body.grid.row);
     func_8AC0619C(&D_8AF39840, D_8AF2BDC6);
     func_8AC06220(&D_8AF398B8, D_8AF2BDC6);
     return sp1E;
@@ -207,20 +203,16 @@ s16 func_8AF20DB0(void) {
 /* PORT: func_8AC06834 is declared in fragment43.h */                  /* extern */
 // PORT: D_8AF39840 is declared in fragment44.h
 // PORT: D_8AF398B8 is declared in fragment44.h
-extern M2C_UNK D_8AF39930;
 
 void func_8AF20E4C(void) {
-    u8 *sp24;
-    void *sp18;
-    void *temp_v0;
+    F44ListObject *sp24;
 
     sp24 = D_8AF279A0;
-    sp18 = sp24 + 0x28;
     func_8AC00738();
-    if (func_8AC06800(&D_8AF39930, M2C_FIELD(sp18, s16 *, 0x10)) != 0) {
+    if (func_8AC06800(&D_8AF39930, sp24->body.grid.row) != 0) {
         func_8AC05F00(&D_8AF39840);
     }
-    if (func_8AC06834(&D_8AF39930, M2C_FIELD(sp18, s16 *, 0x10)) != 0) {
+    if (func_8AC06834(&D_8AF39930, sp24->body.grid.row) != 0) {
         func_8AC05F00(&D_8AF398B8);
     }
 }

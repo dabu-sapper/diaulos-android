@@ -2,9 +2,9 @@
 #include "fragment44.h"
 #include "47580.h"
 
-void func_8AF07CB0(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)(arg0 + 0x28) = arg1;
-    *(s32 *)(arg0 + 0x2C) = arg2;
+void func_8AF07CB0(UiNode *arg0, s32 arg1, s32 arg2) {
+    UiColor_Set(UI_TEXT(arg0)->color, arg1);
+    UiColor_Set(UI_TEXT(arg0)->color2, arg2);
 }
 
 void func_8AF07CBC(void) {
@@ -76,7 +76,6 @@ void func_8AF07FF0(void) {
 }
 
 /* mkdraft:func_8AF08000 begin */
-extern s32 func_8AF013D8(s32, void *);
 
 /* PORT: func_8AF00504 is declared in fragment44.h */// PORT: as defined in game/src/fragments/earls_pokemon_academy/fragment44_1EE290.c
 // PORT: func_8AF003A8 is declared in fragment44.h
@@ -137,22 +136,22 @@ void func_8AF08000(void) {
 /* mkdraft:func_8AF08000 end */
 
 void func_8AF08390(void) {
-    static s32 *sObjs[7] = { &D_8AF2C690, &D_8AF2C708, &D_8AF2C780, &D_8AF2C7F8, &D_8AF2C870, &D_8AF2C8E8, NULL };
+    static F43_49A8State *sObjs[7] = { &D_8AF2C690, &D_8AF2C708, &D_8AF2C780, &D_8AF2C7F8, &D_8AF2C870, &D_8AF2C8E8, NULL };
     static u16 sPhase = 0;
     s32 i;
-    u8 *obj;
+    F43_49A8State *obj;
     s32 t;
 
     for (i = 0; i < 6; i++) {
-        obj = (u8 *)sObjs[i];
-        *(s32 *)(obj + 0x6C) = -1;
+        obj = sObjs[i];
+        obj->colR = obj->colG = obj->colB = obj->colA = 0xFF; // one word store of -1 on the N64
         t = sPhase;
         if (i != D_8AF2C960) {
-            *(f32 *)(obj + 0x40) = 0.8f;
-            *(f32 *)(obj + 0x44) = D_80087E50[(u16)(t & 0xFFFF) >> 4] * 0.08f + 0.8f;
+            obj->scaleX = 0.8f;
+            obj->scaleY = D_80087E50[(u16)(t & 0xFFFF) >> 4] * 0.08f + 0.8f;
         } else {
-            *(f32 *)(obj + 0x40) = 1.0f;
-            *(f32 *)(obj + 0x44) = D_80087E50[(u16)((u16)t + 0x4000) >> 4] * 0.1f + 1.0f;
+            obj->scaleX = 1.0f;
+            obj->scaleY = D_80087E50[(u16)((u16)t + 0x4000) >> 4] * 0.1f + 1.0f;
         }
     }
     sPhase += 0x1000;

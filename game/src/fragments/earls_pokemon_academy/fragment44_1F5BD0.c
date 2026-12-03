@@ -6,9 +6,6 @@
 // 0x34-stride entry tables shared with the matched sibling func_8AF079FC
 // (unk_04 is the entry payload read via table[-1] after the materialized
 // decrement; the three tables are the switch's arg0 selections).
-extern struct unk_D_8AF27E30 D_8AF27E30[];
-extern struct unk_D_8AF27E30 D_8AF28274[];
-extern struct unk_D_8AF27E30 D_8AF284E4[];
 
 /* mkdraft:func_8AF07960 begin */
 void func_8AF07960(s16 arg0, s16 arg1) {
@@ -30,7 +27,7 @@ void func_8AF07960(s16 arg0, s16 arg1) {
         break;
     }
     table += arg1;
-    D_8AF26568 = table[-1].unk_04;
+    D_8AF26568 = table[-1].key;
     table--;
     D_8AF2656C = table->unk_14;
     D_8AF26564 = 0;
@@ -77,37 +74,36 @@ void func_8AF07A90(void) {
 }
 
 /* mkdraft:func_8AF07AAC begin */
-extern s32 D_8AF2BDCC;
 // PORT: func_8004C990 is declared in port_types.h
 
 // Copies the pending table selection into D_8AF26570 and reinitializes the
 // 0xAB resource, then commits the selection to the current object. When
 // D_8AF26564 is set, the selection lives in that object's 0x28 entry and is
 // committed only if func_8AF05E94 returns a value other than -1 and other than
-// the entry's 0x4B4 field.
+// the entry's pageId.
 
 
 void func_8AF07AAC(s32 arg0)
 {
-  u8 *object;
+  F44ListObject *object;
   s16 pad; // FAKE: unused; home slot 0x18(sp) for entry instead of 0x1c(sp); diff score 8 without it.
-  u8 *entry;
-  u8 *other;
+  F44Book *entry;
+  F44ListObject *other;
   s32 temp_v0;
   D_8AF26570 = D_8AF26568;
   D_8AF2BE84 = arg0;
   func_8AF05C10(D_8AF26560);
-  *((s32 *) D_8AF26560) = 4;
+  D_8AF26560->kind = 4;
   func_8004C8C0(0xAB);
   D_8AF2BDCC = func_8004C990(0xAB, 2);
   if (D_8AF26564 != 0)
   {
     object = D_8AF26560;
-    entry = object + 0x28;
-    *((s32 *) (object + 0x4E0)) = D_8AF26568;
-    *((s32 *) (object + 0x4E8)) = D_8AF2656C;
+    entry = &object->body.book;
+    object->body.book.key = D_8AF26568;
+    object->body.book.cursorKey = D_8AF2656C;
     temp_v0 = func_8AF05E94(entry);
-    if ((temp_v0 != (-1)) && (temp_v0 != (*((s32 *) (entry + 0x4B4)))))
+    if ((temp_v0 != (-1)) && (temp_v0 != entry->pageId))
     {
       func_8AF05EE0(object);
     }
@@ -116,12 +112,12 @@ void func_8AF07AAC(s32 arg0)
     if (D_8AF26568 != 0)
   {
     other = D_8AF26560;
-    *((s32 *) (other + 0x4E0)) = D_8AF26568;
-    *((s32 *) (other + 0x4E8)) = D_8AF2656C;
+    other->body.book.key = D_8AF26568;
+    other->body.book.cursorKey = D_8AF2656C;
     // The 0x514 store reads 0x510 back; uopt forwards the first store's value,
     // so one lh of the 0x18 field feeds both sw instructions.
-    *((s32 *) (other + 0x510)) = *((s16 *) (((u8 *) (*((void **) (D_8AF2BDD8 + 8)))) + 0x18));
-    *((s32 *) (other + 0x514)) = *((s32 *) (other + 0x510));
+    other->body.book.scrollY = *(s16 *)((u8 *)D_8AF2BDD8->value + 0x18);
+    other->body.book.targetY = other->body.book.scrollY;
   }
   D_8AF2C680 = 0;
 }
@@ -148,7 +144,7 @@ s32 func_8AF07BC0(void) {
     } else if (status == -2) {
         next_state = 31;
     } else if (status == -3) {
-        target = *(s16 **)(D_8AF2BDD8 + 8);
+        target = D_8AF2BDD8->value;
         *target = 11;
         D_8AF2BA68 = 3;
     }
@@ -156,7 +152,6 @@ s32 func_8AF07BC0(void) {
     return next_state;
 }
 
-extern void func_8AF06EA4(void *);
 void func_8AF07C84(void) {
     func_8AF06EA4(D_8AF26560);
 }

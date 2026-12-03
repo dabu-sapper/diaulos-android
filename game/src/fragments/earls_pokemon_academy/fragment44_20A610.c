@@ -14,7 +14,7 @@ void func_8AF1EAC8(void);
 /* mkdraft:func_8AF1C3A0 begin */
 // PORT: func_8AC015B0 is declared in fragment43.h
 
-s32 func_8AF1C3A0(s32 mode, void *record) {
+s32 func_8AF1C3A0(s32 mode, UiNode *record) {
     s16 x;
     s16 y;
     void *preserved;
@@ -29,7 +29,7 @@ s32 func_8AF1C3A0(s32 mode, void *record) {
         func_800504BC(values);
         x = *(s16 *)((u8 *)preserved + 8) + values[0];
         y = *(s16 *)((u8 *)preserved + 0xA) + values[1];
-        func_8AC015B0(x, y, (s32)(D_8AF274A0), D_8AF27920, D_8AF37798);
+        func_8AC015B0(x, y, (D_8AF274A0), D_8AF27920, D_8AF37798);
         break;
     }
     return 0;
@@ -39,7 +39,7 @@ s32 func_8AF1C3A0(s32 mode, void *record) {
 /* mkdraft:func_8AF1C43C begin */
 // PORT: func_8AC015B0 is declared in fragment43.h
 
-s32 func_8AF1C43C(s32 mode, void *record) {
+s32 func_8AF1C43C(s32 mode, UiNode *record) {
     s16 x;
     s16 y;
     void *preserved;
@@ -54,7 +54,7 @@ s32 func_8AF1C43C(s32 mode, void *record) {
         func_800504BC(values);
         x = *(s16 *)((u8 *)preserved + 8) + values[0];
         y = *(s16 *)((u8 *)preserved + 0xA) + values[1];
-        func_8AC015B0(x, y, (s32)(D_8AF275E0), D_8AF27928, D_8AF3779C);
+        func_8AC015B0(x, y, (D_8AF275E0), D_8AF27928, D_8AF3779C);
         break;
     }
     return 0;
@@ -64,7 +64,7 @@ s32 func_8AF1C43C(s32 mode, void *record) {
 /* mkdraft:func_8AF1C4D8 begin */
 // PORT: func_8AC015B0 is declared in fragment43.h
 
-s32 func_8AF1C4D8(s32 mode, void *record) {
+s32 func_8AF1C4D8(s32 mode, UiNode *record) {
     s16 x;
     s16 y;
     void *preserved;
@@ -79,7 +79,7 @@ s32 func_8AF1C4D8(s32 mode, void *record) {
         func_800504BC(values);
         x = *(s16 *)((u8 *)preserved + 8) + values[0];
         y = *(s16 *)((u8 *)preserved + 0xA) + values[1];
-        func_8AC015B0(x, y, (s32)(D_8AF277E0), D_8AF27924, D_8AF3779A);
+        func_8AC015B0(x, y, (D_8AF277E0), D_8AF27924, D_8AF3779A);
         break;
     }
     return 0;
@@ -107,9 +107,9 @@ void func_8AF1C5F0(void) {
     (D_8AF3778C->status) = (u16) ((D_8AF3778C->status) | 2);
 }
 
-void func_8AF1C66C(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)(arg0 + 0x28) = arg1;
-    *(s32 *)(arg0 + 0x2C) = arg2;
+void func_8AF1C66C(UiNode *arg0, s32 arg1, s32 arg2) {
+    UiColor_Set(UI_TEXT(arg0)->color, arg1);
+    UiColor_Set(UI_TEXT(arg0)->color2, arg2);
 }
 
 void func_8AF1C678(void) {
@@ -173,9 +173,9 @@ void func_8AF1C830(void) {
     func_8AF00504(0x35);
     page = func_8AF003A8(0x8C);
     func_8AC06E98((void *)page);
-    func_8AC05E40(page, 0x6E616D65, (s32)D_8AF375A0);
-    func_8AC05E40(page, 0x67727570, (s32)D_8AF37618);
-    func_8AC05E40(page, 0x756D6172, (s32)D_8AF37690);
+    func_8AC05E40(page, 0x6E616D65, D_8AF375A0);
+    func_8AC05E40(page, 0x67727570, D_8AF37618);
+    func_8AC05E40(page, 0x756D6172, D_8AF37690);
     D_8AF37708 = D_8AF375A0;
     D_8AF3770C = D_8AF37618;
     D_8AF37710 = D_8AF37690;

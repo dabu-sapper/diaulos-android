@@ -19,26 +19,26 @@ s32 func_8004C4B0(s32);
 // PORT: func_8AC05F00 is declared in fragment43.h
 // PORT: func_8AC0665C is declared in fragment43.h
 // PORT: func_8AC0672C is declared in fragment43.h
-void func_8AF02F18(void*);
 
 
 
-void func_8AF166E0(u8* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8 arg6, u8 arg7,
-                   u8 arg8, u8 arg9, u8 arg10, s32 arg11, s32 arg12, const unk_func_8AF145B4* arg13) {
-    *(s32*)(arg0 + 24) = arg1;
-    *(s32*)(arg0 + 8) = arg2;
-    *(s32*)(arg0 + 12) = arg3;
-    *(s32*)(arg0 + 16) = arg4;
-    arg0[34] = arg5;
-    arg0[35] = arg6;
-    arg0[36] = arg7;
-    arg0[37] = arg8;
-    arg0[38] = arg9;
-    arg0[39] = arg10;
-    *(s32*)arg0 = arg11;
-    *(s32*)(arg0 + 20) = -1;
-    *(s32*)(arg0 + 28) = arg12;
-    *(unk_func_8AF145B4*)(arg0 + 40) = *arg13;
+void func_8AF166E0(F44ListObject *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
+                    u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
+                    s32 arg11, s32 arg12, const F44ListBody *arg13) {
+    arg0->unk_18 = arg1;
+    arg0->x = arg2;
+    arg0->y = arg3;
+    arg0->unk_10 = arg4;
+    arg0->colors[0] = arg5;
+    arg0->colors[1] = arg6;
+    arg0->colors[2] = arg7;
+    arg0->colors[3] = arg8;
+    arg0->colors[4] = arg9;
+    arg0->colors[5] = arg10;
+    arg0->kind = arg11;
+    arg0->unk_14 = -1;
+    arg0->unk_1C = arg12;
+    arg0->body = *arg13;
 }
 
 // Lists in D_8AF33DC0, terminated by -1, every species from func_80063804(1)
@@ -103,7 +103,6 @@ void func_8AF16878(u8 arg0, u8 arg1) {
 // PORT: func_8AC0651C is declared in fragment43.h
 // PORT: func_8004C874 is declared in port_types.h
 // PORT: func_8004C54C is declared in port_types.h
-extern void func_8AF02DA4(s32, s32);
 extern void func_8004C594(s32, s16);
 
 
@@ -115,7 +114,7 @@ void func_8AF169A4(void) {
     UiNode *wi1;
     u8 *sprite;
     s32 a;
-    u8 conf[0x504];
+    F44ListBody conf;
 
     if (D_8AF341BE != D_8AF341BF) {
         func_8AF00504(0x92);
@@ -131,19 +130,19 @@ void func_8AF169A4(void) {
     UI_TEXT(D_8AF340B4)->entry = 0xC3;
     if (D_8AF341BE != D_8AF341BF) {
         name = func_8004C874(0xC, D_8AF263C4[D_8AF341BE]);
-        sprintf((char *)((u8 *)D_8AF27150 + 0x52C), D_8AF298E0, name,
+        sprintf((char *)&D_8AF27150[1] /* PORT: the next list object is scratch text */, D_8AF298E0, name,
                 func_8004C874(0xC, D_8AF263C4[D_8AF341BF]));
     } else {
-        sprintf((char *)((u8 *)D_8AF27150 + 0x52C), D_8AF298E8,
+        sprintf((char *)&D_8AF27150[1] /* PORT: the next list object is scratch text */, D_8AF298E8,
                 func_8004C874(0xC, D_8AF263C4[D_8AF341BE]));
     }
-    func_8004C54C(0x3D, (s32)((u8 *)D_8AF27150 + 0x52C));
+    func_8004C54C(0x3D, &D_8AF27150[1]);
     D_8AF340B8 = (void *)func_8AC06D8C(page, 0x736C6966);
     UI_TEXT(D_8AF340B8)->archive = 0x3B;
     UI_TEXT(D_8AF340B8)->entry = 0x1C;
     func_8004C594(2, D_8AF340BC);
-    func_8AC05ED4(page, 0x79613175, (s32)&D_8AF340C0);
-    func_8AC05ED4(page, 0x79613173, (s32)&D_8AF34138);
+    func_8AC05ED4(page, 0x79613175, &D_8AF340C0);
+    func_8AC05ED4(page, 0x79613173, &D_8AF34138);
     func_8AC02C80(page, 0x725F6C5F, 0x725F725F, D_8AF341C0);
     if (D_8AF341BE == D_8AF341BF) {
         D_8AF341EC = (void *)func_8AC06D8C(page, 0x6162746E);
@@ -151,68 +150,64 @@ void func_8AF169A4(void) {
     }
     b = wi1->x;
     a = wi1->y;
-    _bzero((s32 *)conf, 0x504);
-    *(s16 *)(conf + 0x00) = wi1->width;
-    *(s16 *)(conf + 0x02) = wi1->height;
-    *(s32 *)(conf + 0x04) = 0;
-    *(s32 *)(conf + 0x08) = 0;
-    *(s16 *)(conf + 0x0C) = 0;
-    *(s16 *)(conf + 0x0E) = 0;
-    *(s16 *)(conf + 0x12) = 0;
-    *(s16 *)(conf + 0x14) = 0xD;
-    *(s32 *)(conf + 0x24) = 0x55;
-    *(s32 *)(conf + 0x28) = 0x41;
-    *(s32 *)(conf + 0x2C) = 6;
-    *(s16 *)(conf + 0x3C) = 3;
-    *(s16 *)(conf + 0x3E) = 1;
-    *(s32 *)(conf + 0x34) = 5;
-    *(s32 *)(conf + 0x38) = 0;
-    *(s16 *)(conf + 0x4A) = 0x41;
-    func_8AF166E0((u8 *)D_8AF27150, 0xA, b, a, 8, 0, 0, 0, 0x64, 0x64, 0x64, 4, 0xB,
-                  (const unk_func_8AF145B4 *)conf);
-    func_8AF02DA4((s32)D_8AF27150, (s32)D_8AF33DC0);
-    D_8AF27150->unk_40 = 1;
-    sprite = (u8 *)D_8AF27150 + 0x28;
-    func_8AC0651C(&D_8AF341B0, (*(s32 *)(sprite + 0x20) - 1) / 6, 0x3C, 3, 0xA);
+    _bzero(&conf, sizeof(conf));
+    conf.grid.width = wi1->width;
+    conf.grid.height = wi1->height;
+    conf.grid.scroll = 0;
+    conf.grid.targetScroll = 0;
+    conf.grid.column = 0;
+    conf.grid.cursorRow = 0;
+    conf.grid.moving = 0;
+    conf.grid.speed = 0xD;
+    conf.grid.columnStep = 0x55;
+    conf.grid.rowStep = 0x41;
+    conf.grid.columns = 6;
+    conf.grid.visibleRows = 3;
+    conf.grid.unk_3E = 1;
+    conf.grid.left = 5;
+    conf.grid.top = 0;
+    conf.grid.cellTop = 0x41;
+    func_8AF166E0(D_8AF27150, 0xA, b, a, 8, 0, 0, 0, 0x64, 0x64, 0x64, 4, 0xB, &conf);
+    func_8AF02DA4(D_8AF27150, D_8AF33DC0);
+    D_8AF27150->body.grid.mode = 1;
+    func_8AC0651C(&D_8AF341B0, (D_8AF27150->body.grid.count - 1) / 6, 0x3C, 3, 0xA);
 }
 
 
-extern s32 func_8AF0326C(void *);
 extern void func_8AF00130(s32);
 // PORT: func_8AC0686C is declared in fragment43.h
 // PORT: func_8AC0619C is declared in fragment43.h
 // PORT: func_8AC06220 is declared in fragment43.h
 s16 func_8AF16D2C(void) {
     s16 result = 0x11;
-    unk_D_8AF27150 *state = D_8AF27150;
+    F44ListObject *state = D_8AF27150;
     if (func_8AF0326C(state) == 0) {
         if ((*(u16 *)((u8 *)D_8AF263C0 + 8)) & 0x4000) {
             func_8AF00130(3);
             result = 0x10;
         }
     }
-    func_8AC0686C(&D_8AF341B0, *(s16 *)((u8 *)state + 0x38));
+    func_8AC0686C(&D_8AF341B0, state->body.grid.row);
     func_8AC0619C(&D_8AF340C0, D_8AF2BDC6);
     func_8AC06220(&D_8AF34138, D_8AF2BDC6);
     return result;
 }
 
 void func_8AF16DC8(void) {
-    unk_D_8AF27150 *state;
+    F44ListObject *state;
     u8 *sprite;
     s32 one = 1; // FAKE: always-true condition variable; diff score 23 without it and its if.
 
     state = D_8AF27150;
-    sprite = ((u8 *)state) + 0x28;
-    func_8AC007B8(*(s32 *)(((u8 *)state) + 8), *(s32 *)(((u8 *)state) + 0xC), *(s16 *)(((u8 *)state) + 0x28), 260);
+    func_8AC007B8(state->x, state->y, state->body.grid.width, 260);
     if (one) {
         func_8AF02F18(state);
         func_8AC00738();
     }
-    if (func_8AC0665C(&D_8AF341B0, *(s16 *)(sprite + 0x10)) != 0) {
+    if (func_8AC0665C(&D_8AF341B0, state->body.grid.row) != 0) {
         func_8AC05F00(&D_8AF340C0);
     }
-    if (func_8AC0672C(&D_8AF341B0, *(s16 *)(sprite + 0x10)) != 0) {
+    if (func_8AC0672C(&D_8AF341B0, state->body.grid.row) != 0) {
         func_8AC05F00(&D_8AF34138);
     }
 }
@@ -340,7 +335,7 @@ void func_8AF16EF0(s16 arg0) {
         destination += 3;
         D_8AF34D66++;
     }
-    func_8004C54C(0x3E, (s32)func_8004C874(0xC, D_8AF263C4[category]));
+    func_8004C54C(0x3E, func_8004C874(0xC, D_8AF263C4[category]));
     D_8AF34D64 = category;
 }
 /* mkdraft:func_8AF16EF0 end */
@@ -401,25 +396,25 @@ loop_1:
             goto loop_1;
         }
     }
-    temp_v0_3 = func_8AC06D8C((s32) temp_v0, 0x7469746C);
+    temp_v0_3 = func_8AC06D8C(temp_v0, 0x7469746C);
     D_8AF342EC = temp_v0_3;
     (D_8AF342EC->unk_30) = 0x3B;
     (D_8AF342EC->unk_32) = 0xC5;
-    temp_v0_4 = func_8AC06D8C((s32) temp_v0, 0x736C6966);
+    temp_v0_4 = func_8AC06D8C(temp_v0, 0x736C6966);
     D_8AF342E4 = temp_v0_4;
     (D_8AF342E4->unk_30) = 0x3B;
     (D_8AF342E4->unk_32) = 0x67;
-    D_8AF342E0 = func_8AC06D8C((s32) temp_v0, 0x62756E31);
-    temp_v0_5 = func_8AC06D8C((s32) temp_v0, 0x77695F31);
+    D_8AF342E0 = func_8AC06D8C(temp_v0, 0x62756E31);
+    temp_v0_5 = func_8AC06D8C(temp_v0, 0x77695F31);
     D_8AF342E8 = temp_v0_5;
     D_8AF347F0 = D_8AF342E8->unk_08;
     D_8AF347F2 = D_8AF342E8->unk_0A;
     sp2A = (s16) ((s16) (D_8AF342E8->unk_0E) / 20);
     D_8AF347F8 = func_8004C874(0x3B, 0x3D);
     D_8AF347FC = func_8004C874(0x3B, 0x46);
-    func_8AC02C80((s32) temp_v0, 0x725F6C5F, 0x725F725F, &D_8AF34D38);
-    func_8AC05ED4((s32) temp_v0, 0x79615F75, (s32) &D_8AF341F0);
-    func_8AC05ED4((s32) temp_v0, 0x79615F73, (s32) &D_8AF34268);
+    func_8AC02C80(temp_v0, 0x725F6C5F, 0x725F725F, &D_8AF34D38);
+    func_8AC05ED4(temp_v0, 0x79615F75, &D_8AF341F0);
+    func_8AC05ED4(temp_v0, 0x79615F73, &D_8AF34268);
     func_8AF171D8((s32) ((D_8AF347F4 * 3) + &D_8AF34818[D_8AF347F6 * 4][0]));
     func_8AC0651C(&D_8AF34808, (s16) ((s32) (D_8AF34C32 - 1) / 4), 0x14, sp2A, 0xA);
 }

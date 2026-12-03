@@ -31,7 +31,7 @@ const char D_8AF29AE0[] = "ogSetPage_ITEM_MENU() End\n";
 /* mkdraft:func_8AF179C0 begin */
 // PORT: func_8AC015B0 is declared in fragment43.h
 
-s32 func_8AF179C0(s32 mode, void *record) {
+s32 func_8AF179C0(s32 mode, UiNode *record) {
     s16 x;
     s16 y;
     void *preserved;
@@ -46,7 +46,7 @@ s32 func_8AF179C0(s32 mode, void *record) {
         func_800504BC(values);
         x = *(s16 *)((u8 *)preserved + 8) + values[0];
         y = *(s16 *)((u8 *)preserved + 0xA) + values[1];
-        func_8AC015B0(x, y, (s32)D_8AF35000, D_8AF27430, D_8AF35008);
+        func_8AC015B0(x, y, D_8AF35000, D_8AF27430, D_8AF35008);
         break;
     }
     return 0;
@@ -56,7 +56,7 @@ s32 func_8AF179C0(s32 mode, void *record) {
 /* mkdraft:func_8AF17A5C begin */
 // PORT: func_8AC015B0 is declared in fragment43.h
 
-s32 func_8AF17A5C(s32 mode, void *record) {
+s32 func_8AF17A5C(s32 mode, UiNode *record) {
     s16 x;
     s16 y;
     void *preserved;
@@ -71,7 +71,7 @@ s32 func_8AF17A5C(s32 mode, void *record) {
         func_800504BC(values);
         x = *(s16 *)((u8 *)preserved + 8) + values[0];
         y = *(s16 *)((u8 *)preserved + 0xA) + values[1];
-        func_8AC015B0(x, y, (s32)D_8AF35004, D_8AF27434, D_8AF3500A);
+        func_8AC015B0(x, y, D_8AF35004, D_8AF27434, D_8AF3500A);
         break;
     }
     return 0;
@@ -158,9 +158,9 @@ s32 func_8AF17BA8() {
 }
 
 
-void func_8AF17F0C(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)(arg0 + 0x28) = arg1;
-    *(s32 *)(arg0 + 0x2C) = arg2;
+void func_8AF17F0C(UiNode *arg0, s32 arg1, s32 arg2) {
+    UiColor_Set(UI_TEXT(arg0)->color, arg1);
+    UiColor_Set(UI_TEXT(arg0)->color2, arg2);
 }
 
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
@@ -260,8 +260,6 @@ extern s32 func_8004C4B0(s32 value);
 // PORT: func_8AF003A8 is declared in fragment44.h
 // PORT: func_8AF00504 is declared in fragment44.h
 
-extern void func_8AF013D8(void);
-
 
 void func_8AF181F4(void) {
     UiNode *temp_v0_2;
@@ -270,7 +268,7 @@ void func_8AF181F4(void) {
     // spill from 0x24(sp) to the retail 0x20(sp); diff score 8 without it.
     UiNode *temp_v0_3;
     UiNode *temp_v0;
-    s32 d_8af34fcc_val;
+    UiNode *d_8af34fcc_val; // PORT: holds a pointer
 
     func_8004C4B0(8);
     func_8004C4B0(0xA);
@@ -291,10 +289,10 @@ void func_8AF181F4(void) {
     func_8AF00504(0x35);
     temp_v0 = func_8AF003A8(0x78);
     func_8AC06E98(temp_v0);
-    D_8AF34FC0 = func_8AC06D8C((s32) temp_v0, 0x6E616D65);
-    D_8AF34FC4 = func_8AC06D8C((s32) temp_v0, 0x6B6F6B61);
-    D_8AF34FC8 = func_8AC06D8C((s32) temp_v0, 0x616B615F);
-    D_8AF34FCC = func_8AC06D8C((s32) temp_v0, 0x6B696E5F);
+    D_8AF34FC0 = func_8AC06D8C(temp_v0, 0x6E616D65);
+    D_8AF34FC4 = func_8AC06D8C(temp_v0, 0x6B6F6B61);
+    D_8AF34FC8 = func_8AC06D8C(temp_v0, 0x616B615F);
+    D_8AF34FCC = func_8AC06D8C(temp_v0, 0x6B696E5F);
     if (func_8AF00020() != 0) {
         d_8af34fcc_val = D_8AF34FCC;
         *(s16 *)((u8 *)(d_8af34fcc_val) + 0x24) = 0xB1;
@@ -304,34 +302,34 @@ void func_8AF181F4(void) {
         *(s16 *)((u8 *)(d_8af34fcc_val) + 0x24) = 0x143;
         *(s16 *)((u8 *)(d_8af34fcc_val) + 0x26) = 1;
     }
-    func_8AC05E40((s32) temp_v0, 0x6E616D65, (s32) &D_8AF34D78);
-    func_8AC05E40((s32) temp_v0, 0x6B6F6B61, (s32) &D_8AF34DF0);
-    func_8AC05E40((s32) temp_v0, 0x616B615F, (s32) &D_8AF34E68);
-    func_8AC05E40((s32) temp_v0, 0x6B696E5F, (s32) &D_8AF34EE0);
+    func_8AC05E40(temp_v0, 0x6E616D65, &D_8AF34D78);
+    func_8AC05E40(temp_v0, 0x6B6F6B61, &D_8AF34DF0);
+    func_8AC05E40(temp_v0, 0x616B615F, &D_8AF34E68);
+    func_8AC05E40(temp_v0, 0x6B696E5F, &D_8AF34EE0);
     D_8AF34F58 = &D_8AF34D78;
     D_8AF34F5C = &D_8AF34DF0;
     D_8AF34F60 = &D_8AF34E68;
     D_8AF34F64 = &D_8AF34EE0;
-    D_8AF34FB0 = func_8AC06D8C((s32) temp_v0, 0x74655F31);
-    D_8AF34FB4 = func_8AC06D8C((s32) temp_v0, 0x74655F33);
+    D_8AF34FB0 = func_8AC06D8C(temp_v0, 0x74655F31);
+    D_8AF34FB4 = func_8AC06D8C(temp_v0, 0x74655F33);
     func_8004E308(D_8AF34FB0, func_8AF013D8, NULL);
     func_8004E308(D_8AF34FB4, func_8AF013D8, NULL);
-    D_8AF34FB8 = func_8AC06D8C((s32) temp_v0, 0x626F6F6B);
-    D_8AF34FBC = func_8AC06D8C((s32) temp_v0, 0x70616765);
-    D_8AF34FD0 = func_8AC06D8C((s32) temp_v0, 0x6E5F7769);
-    D_8AF34FD4 = func_8AC06D8C((s32) temp_v0, 0x6B5F7769);
-    D_8AF34FD8 = func_8AC06D8C((s32) temp_v0, 0x615F7769);
-    D_8AF34FDC = func_8AC06D8C((s32) temp_v0, 0x675F7769);
-    D_8AF34FE0 = func_8AC06D8C((s32) temp_v0, 0x6E5F665F);
-    D_8AF34FE4 = func_8AC06D8C((s32) temp_v0, 0x6B5F665F);
-    D_8AF34FE8 = func_8AC06D8C((s32) temp_v0, 0x615F665F);
-    D_8AF34FEC = func_8AC06D8C((s32) temp_v0, 0x675F665F);
-    D_8AF35020 = func_8AC06D8C((s32) temp_v0, 0x6E6E6E6E);
-    D_8AF35024 = func_8AC06D8C((s32) temp_v0, 0x6E5F6E5F);
+    D_8AF34FB8 = func_8AC06D8C(temp_v0, 0x626F6F6B);
+    D_8AF34FBC = func_8AC06D8C(temp_v0, 0x70616765);
+    D_8AF34FD0 = func_8AC06D8C(temp_v0, 0x6E5F7769);
+    D_8AF34FD4 = func_8AC06D8C(temp_v0, 0x6B5F7769);
+    D_8AF34FD8 = func_8AC06D8C(temp_v0, 0x615F7769);
+    D_8AF34FDC = func_8AC06D8C(temp_v0, 0x675F7769);
+    D_8AF34FE0 = func_8AC06D8C(temp_v0, 0x6E5F665F);
+    D_8AF34FE4 = func_8AC06D8C(temp_v0, 0x6B5F665F);
+    D_8AF34FE8 = func_8AC06D8C(temp_v0, 0x615F665F);
+    D_8AF34FEC = func_8AC06D8C(temp_v0, 0x675F665F);
+    D_8AF35020 = func_8AC06D8C(temp_v0, 0x6E6E6E6E);
+    D_8AF35024 = func_8AC06D8C(temp_v0, 0x6E5F6E5F);
     D_8AF35020->status = (u16) (D_8AF35020->status & 0xFFFE);
     D_8AF35020->status = (u16) (D_8AF35020->status & 0xFFFD);
-    D_8AF35028 = func_8AC06D8C((s32) temp_v0, 0x6B6B6B6B);
-    D_8AF3502C = func_8AC06D8C((s32) temp_v0, 0x6B5F6B5F);
+    D_8AF35028 = func_8AC06D8C(temp_v0, 0x6B6B6B6B);
+    D_8AF3502C = func_8AC06D8C(temp_v0, 0x6B5F6B5F);
     D_8AF35028->status = (u16) (D_8AF35028->status & 0xFFFE);
     D_8AF35028->status = (u16) (D_8AF35028->status & 0xFFFD);
     func_8004E308(D_8AF35024, (s32 *) func_8AF179C0, NULL);

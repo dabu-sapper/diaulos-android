@@ -3,8 +3,7 @@
 #include "4AC10.h"
 
 
-extern Snapshot_8AF09B60 D_8AF2CC38;
-extern Snapshot_8AF09B60 *D_8AF26930;
+extern F44ListObject D_8AF2CC38;
 
 void func_8AF09B60(void) {
     *D_8AF26930 = D_8AF2CC38;
@@ -20,29 +19,29 @@ void func_8AF09BC4(void) {
     D_8AF26934 = 1;
 }
 
-void func_8AF09C34(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
+void func_8AF09C34(F44ListObject *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
                     u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
-                    s32 arg11, s32 arg12, const Payload_8AF09C34 *arg13) {
-    *(s32 *)(arg0 + 0x18) = arg1;
-    *(s32 *)(arg0 + 8) = arg2;
-    *(s32 *)(arg0 + 0xC) = arg3;
-    *(s32 *)(arg0 + 0x10) = arg4;
-    arg0[0x22] = arg5;
-    arg0[0x23] = arg6;
-    arg0[0x24] = arg7;
-    arg0[0x25] = arg8;
-    arg0[0x26] = arg9;
-    arg0[0x27] = arg10;
-    *(s32 *)arg0 = arg11;
-    *(s32 *)(arg0 + 0x14) = -1;
-    *(s32 *)(arg0 + 0x1C) = arg12;
-    *(Payload_8AF09C34 *)(arg0 + 0x28) = *arg13;
+                    s32 arg11, s32 arg12, const F44ListBody *arg13) {
+    arg0->unk_18 = arg1;
+    arg0->x = arg2;
+    arg0->y = arg3;
+    arg0->unk_10 = arg4;
+    arg0->colors[0] = arg5;
+    arg0->colors[1] = arg6;
+    arg0->colors[2] = arg7;
+    arg0->colors[3] = arg8;
+    arg0->colors[4] = arg9;
+    arg0->colors[5] = arg10;
+    arg0->kind = arg11;
+    arg0->unk_14 = -1;
+    arg0->unk_1C = arg12;
+    arg0->body = *arg13;
 }
 
 // 14-byte snapshot header. Copying it as one object is what makes IDO expand the
 // assignment into the retail word reads at 0, 8, 4 and the halfword read at 0xC,
 // instead of the lwl/lwr pairs a pointer cast produces.
-typedef struct { u16 h[7]; } Hdr14_8AF09CF4; extern Hdr14_8AF09CF4 D_8AF2D258; extern s32 D_8AF26938; void func_8AF09CC8(void) { _bzero(&D_8AF2D258, 0xE); D_8AF26938 = 0; }
+extern MenuScrollState D_8AF2D258; extern s32 D_8AF26938; void func_8AF09CC8(void) { _bzero(&D_8AF2D258, 0xE); D_8AF26938 = 0; }
 
 // PORT: func_8004C54C is declared in port_types.h
 s32 func_8004C594(s32, s32);
@@ -56,19 +55,15 @@ s32 func_8004C594(s32, s32);
 /* PORT: func_8AC06E98 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 // PORT: func_8AF003A8 is declared in fragment44.h
 // PORT: func_8AF00504 is declared in fragment44.h
-void func_8AF02DA4(s32, s32);
-s16 *func_8AF01718(s16 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/earls_pokemon_academy/fragment44_1EE290.c
-extern s32 D_8AF2BAD0;
-extern Hdr14_8AF09CF4 D_8AF2D2E8;
+extern MenuScrollState D_8AF2D2E8;
 
 
 void func_8AF09CF4(void) {
     UiNode *page;
-    s32 sel;
+    s16 *sel;
     s32 arg2;
     s32 arg3;
-    ListConfig_8AF09CF4 config;
-    u8 *list;
+    F44ListBody config;
     u8 *dst; // FAKE: never read; reserves the 0x54 stack slot. Diff score 36 without it.
     UiNode *node_wi;
     UiNode *btn;
@@ -88,29 +83,29 @@ void func_8AF09CF4(void) {
     D_8AF2D268 = func_8AC06D8C(page, 0x6162746E);
     func_8AC05E40(page, 0x6162746E, &D_8AF2D270);
     func_8AC06400(&D_8AF2D270, D_8AF2D268);
-    func_8AC05ED4(page, 0x79613175, &D_8AF2D168);
-    func_8AC05ED4(page, 0x79613173, &D_8AF2D1E0);
+    func_8AC05ED4(page, 0x79613175, D_8AF2D168);
+    func_8AC05ED4(page, 0x79613173, D_8AF2D1E0);
     arg2 = node_wi->x;
     arg3 = node_wi->y;
-    _bzero(&config, 0x504);
-    config.unk_00 = node_wi->width;
-    config.unk_02 = node_wi->height;
-    config.unk_14 = 0xD;
-    config.unk_24 = 0x55;
-    config.unk_28 = 0x41;
-    config.unk_2C = 6;
-    config.unk_3C = 3;
-    config.unk_04 = 0;
-    config.unk_08 = 0;
-    config.unk_0C = 0;
-    config.unk_0E = 0;
-    config.unk_12 = 0;
-    config.unk_3E = 1;
-    config.unk_34 = 5;
-    config.unk_38 = 0;
-    config.unk_4A = 0x41;
-    func_8AF09C34((u8 *)D_8AF26930, 0xA, arg2, arg3, 8, 0, 0, 0, 0x64, 0x64, 0x64,
-                  4, 0xB, (Payload_8AF09C34 *)&config);
+    _bzero(&config, sizeof(config));
+    config.grid.width = node_wi->width;
+    config.grid.height = node_wi->height;
+    config.grid.speed = 0xD;
+    config.grid.columnStep = 0x55;
+    config.grid.rowStep = 0x41;
+    config.grid.columns = 6;
+    config.grid.visibleRows = 3;
+    config.grid.scroll = 0;
+    config.grid.targetScroll = 0;
+    config.grid.column = 0;
+    config.grid.cursorRow = 0;
+    config.grid.moving = 0;
+    config.grid.unk_3E = 1;
+    config.grid.left = 5;
+    config.grid.top = 0;
+    config.grid.cellTop = 0x41;
+    func_8AF09C34(D_8AF26930, 0xA, arg2, arg3, 8, 0, 0, 0, 0x64, 0x64, 0x64,
+                  4, 0xB, &config);
     if (D_8AF26934 == 1) {
         func_8AF09B60();
     }
@@ -123,21 +118,20 @@ void func_8AF09CF4(void) {
     case 1:
         func_8004C54C(0x3D, func_8004C874(0xC, D_8AF263C4[D_8AF2C9E2]));
         UI_TEXT(title)->entry = 0xC3;
-        sel = func_8AF01718(&D_8AF2BAD0, D_8AF2C9E2);
+        sel = func_8AF01718(D_8AF2BAD0, D_8AF2C9E2);
         break;
     default:
         UI_TEXT(title)->entry = 0xC4;
         sel = func_8AF01718(D_8AF2BA90[0], D_8AF2C9E0);
         break;
     }
-    func_8AF02DA4((s32)D_8AF26930, sel);
-    list = (u8 *)D_8AF26930 + 0x28;
-    func_8AC0651C((u8 *)&D_8AF2D258, (s16)((*(s32 *)(list + 0x20) - 1) / 6), 0x3C, 3, 0xA);
+    func_8AF02DA4(D_8AF26930, sel);
+    func_8AC0651C((u8 *)&D_8AF2D258, (s16)((D_8AF26930->body.grid.count - 1) / 6), 0x3C, 3, 0xA);
     if (D_8AF26938 != 0) {
         D_8AF2D258 = D_8AF2D2E8;
         D_8AF26938 = 0;
     }
-    func_8004C594(2, *(s32 *)(list + 0x20));
+    func_8004C594(2, D_8AF26930->body.grid.count);
     btn->status |= 2;
 }
 
@@ -148,12 +142,11 @@ extern s16 D_8AF2D302;
 // PORT: func_8AC063AC is declared in fragment43.h
 // PORT: func_8AC0686C is declared in fragment43.h
 extern void func_8AF00130(s32 code);
-extern s32 func_8AF0326C(void *);
 
 
 s16 func_8AF0A0B4(void) {
     s16 result;
-    Snapshot_8AF09B60 *snapshot;
+    F44ListObject *snapshot;
     u8 *bytes; // FAKE: u8 * copy of snapshot; without it the frame shrinks to 0x38 and result moves to 0x36 (diff 813).
     u8 *sub;
     u8 *cfg;
@@ -165,7 +158,7 @@ s16 func_8AF0A0B4(void) {
     bytes = (u8 *)snapshot;
     sub = bytes + 0x28;
     cfg = bytes + 0x44;
-    if (func_8AF0326C(snapshot) == 0 && *(s16 *)(sub + 0x12) == 0) {
+    if (func_8AF0326C(snapshot) == 0 && snapshot->body.grid.moving == 0) {
         if (*(u16 *)((u8 *)D_8AF263C0 + 8) & 0x4000) {
             func_8AF00130(3);
             result = 8;
@@ -173,12 +166,12 @@ s16 func_8AF0A0B4(void) {
         } else if (*(u16 *)((u8 *)D_8AF263C0 + 8) & 0x8000) {
             D_8AF2D2E8 = D_8AF2D258;
             D_8AF26938 = 1;
-            index = *(s16 *)(sub + 0xC) +
-                    *(s32 *)(cfg + 0x10) * *(s16 *)(sub + 0x10);
-            value = *(s16 *)(*(u8 **)(sub + 0x1C) + index * 2);
-            if (index < *(s32 *)(cfg + 4)) {
+            index = snapshot->body.grid.column +
+                    snapshot->body.grid.columns * snapshot->body.grid.row;
+            value = snapshot->body.grid.items[index];
+            if (index < snapshot->body.grid.count) {
                 func_8AF00130(0xC2);
-                *(s16 *)(sub + 0x16) = value;
+                snapshot->body.grid.selected = value;
                 D_8AF2D302 = value;
                 result = 10;
                 D_8AF2D300 = 9;
@@ -187,10 +180,10 @@ s16 func_8AF0A0B4(void) {
             }
         }
     }
-    func_8AC0686C(&D_8AF2D258, *(s16 *)(sub + 0x10));
-    func_8AC0619C((void *)D_8AF2D168, *(u16 *)((u8 *)&D_8AF2BDC4 + 2));
-    func_8AC06220((void *)D_8AF2D1E0, *(u16 *)((u8 *)&D_8AF2BDC4 + 2));
-    func_8AC063AC((void *)&D_8AF2D270, *(u16 *)((u8 *)&D_8AF2BDC4 + 2));
+    func_8AC0686C(&D_8AF2D258, snapshot->body.grid.row);
+    func_8AC0619C((void *)D_8AF2D168, (u16)D_8AF2BDC4 /* PORT: low half of the BE word */);
+    func_8AC06220((void *)D_8AF2D1E0, (u16)D_8AF2BDC4 /* PORT: low half of the BE word */);
+    func_8AC063AC((void *)&D_8AF2D270, (u16)D_8AF2BDC4 /* PORT: low half of the BE word */);
     return result;
 }
 
@@ -204,7 +197,7 @@ s16 func_8AF0A0B4(void) {
 // list D_8AF2D258 and strings D_8AF2D168/D_8AF2D1E0.
 //@src/fragments/44/fragment44_20BDB0.c
 void func_8AF0A244(void) {
-    Snapshot_8AF09B60 *snapshot;
+    F44ListObject *snapshot;
     u8 *bytes; // FAKE: a u8 * copy of snapshot; diff score 24 without it.
     u8 *sub;
     s32 x;
@@ -213,16 +206,16 @@ void func_8AF0A244(void) {
     snapshot = D_8AF26930;
     bytes = (u8 *)snapshot;
     sub = bytes + 0x28;
-    x = *(s16 *)(bytes + 0x34) * *(s32 *)(bytes + 0x4C) + *(s32 *)(bytes + 0x5C) + *(s32 *)(bytes + 8) - 4;
-    y = *(s16 *)(bytes + 0x36) * *(s32 *)(bytes + 0x50) + *(s32 *)(bytes + 0x60) + *(s32 *)(bytes + 0xC) - 2;
-    func_8AC007B8(*(s32 *)(bytes + 8), *(s32 *)(bytes + 0xC), *(s16 *)sub, 260);
+    x = snapshot->body.grid.column * snapshot->body.grid.columnStep + snapshot->body.grid.left + snapshot->x - 4;
+    y = snapshot->body.grid.cursorRow * snapshot->body.grid.rowStep + snapshot->body.grid.top + snapshot->y - 2;
+    func_8AC007B8(snapshot->x, snapshot->y, snapshot->body.grid.width, 260);
     func_8AF02F18(snapshot);
     func_8004B314(x, y, 88, 68);
     func_8AC00738();
-    if (func_8AC0665C((s16 *)&D_8AF2D258, *(s16 *)(sub + 0x10)) != 0) {
+    if (func_8AC0665C((s16 *)&D_8AF2D258, snapshot->body.grid.row) != 0) {
         func_8AC05F00(D_8AF2D168);
     }
-    if (func_8AC0672C(&D_8AF2D258, *(s16 *)(sub + 0x10)) != 0) {
+    if (func_8AC0672C(&D_8AF2D258, snapshot->body.grid.row) != 0) {
         func_8AC05F00(D_8AF2D1E0);
     }
 }

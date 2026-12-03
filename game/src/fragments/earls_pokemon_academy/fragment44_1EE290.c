@@ -26,89 +26,10 @@ void func_80035424(s32);
 // PORT: func_8AC006F4 is declared in fragment43.h
 // PORT: func_8AC00DE8 is declared in fragment43.h
 /* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
-void func_8AF07160(void);
-s32 func_8AF07180(void);
-void func_8AF073B4(void);
-s16 func_8AF0769C(void);
-void func_8AF07954(void);
 void func_8AF07AAC(s32);
-s32 func_8AF07BC0(void);
-void func_8AF07C84(void);
-void func_8AF08000(void);
-s16 func_8AF087D4(void);
-void func_8AF0894C(void);
-void func_8AF08CB4(void);
-s16 func_8AF09130(void);
-void func_8AF09B2C(void);
-void func_8AF09CF4(void);
-s16 func_8AF0A0B4(void);
-void func_8AF0A244(void);
-void func_8AF0ACDC(void);
 s16 func_8AF0B544(void);
-void func_8AF0B850(void);
-void func_8AF0D7C8(void);
-s16 func_8AF0E190(void);
-void func_8AF0E838(void);
-void func_8AF0F2EC(void);
-s32 func_8AF1000C(void);
-void func_8AF1043C(void);
-void func_8AF10D08(void);
-s16 func_8AF113D8(void);
-void func_8AF12398(void);
-void func_8AF12EB8(void);
-s32 func_8AF133C0(void);
-void func_8AF13718(void);
-void func_8AF14648(void);
 s16 func_8AF14BE8(void);
-void func_8AF14D3C(void);
-void func_8AF15F28(void);
-s16 func_8AF16064(void);
-void func_8AF1666C(void);
-void func_8AF169A4(void);
-s16 func_8AF16D2C(void);
-void func_8AF16DC8(void);
-void func_8AF17264(void);
-s16 func_8AF174DC(void);
-void func_8AF176C4(void);
-void func_8AF181F4(void);
-s16 func_8AF18888(void);
-void func_8AF19850(void);
-void func_8AF1A764(void);
-s16 func_8AF1AE30(void);
-void func_8AF1B23C(void);
-void func_8AF1B5E0(void);
-s16 func_8AF1B770(void);
-void func_8AF1B910(void);
-void func_8AF1BB9C(void);
-s16 func_8AF1BF38(void);
-void func_8AF1C31C(void);
-void func_8AF1C830(void);
-s16 func_8AF1CE2C(void);
-void func_8AF1DB30(void);
-void func_8AF1DCD4(void);
-s16 func_8AF1E034(void);
-void func_8AF1E1F4(void);
-void func_8AF1E54C(void);
-s16 func_8AF1E840(void);
-void func_8AF1E8E4(void);
-void func_8AF1EAF4(void);
-s16 func_8AF1EEA8(void);
-void func_8AF1F038(void);
-void func_8AF1FCA4(void);
-s16 func_8AF2078C(void);
-void func_8AF208D0(void);
-void func_8AF20B7C(void);
-s16 func_8AF20DB0(void);
-void func_8AF20E4C(void);
-void func_8AF2123C(void);
-s16 func_8AF21610(void);
-void func_8AF21864(void);
-void func_8AF233B4(void);
 s16 func_8AF23B64(void);
-void func_8AF2447C(void);
-void func_8AF25028(void);
-s16 func_8AF25974(void);
-void func_8AF263AC(void);
 
 
 
@@ -714,7 +635,7 @@ void func_8AF0118C(s16 arg0, s16 arg1, void *arg2) {
 }
 /* mkdraft:func_8AF0118C end */
 
-s32 func_8AF013D8(s32 mode, void *record) {
+s32 func_8AF013D8(s32 mode, UiNode *record) {
     s16 values[2];
     s16 first;
     s16 second;
@@ -723,19 +644,18 @@ s32 func_8AF013D8(s32 mode, void *record) {
     preserved = record;
     switch (mode) {
     case 0:
-        *(u16 *)((u8 *)preserved + 2) = *(u16 *)((u8 *)preserved + 2) & 0xFFFD;
+        ((UiNode *)preserved)->status = ((UiNode *)preserved)->status & 0xFFFD;
         break;
     case 1:
         func_800504BC(values);
-        first = *(s16 *)((u8 *)preserved + 8) + values[0];
-        second = *(s16 *)((u8 *)preserved + 0xA) + values[1];
+        first = ((UiNode *)preserved)->x + values[0];
+        second = ((UiNode *)preserved)->y + values[1];
         func_8AF0118C(first, second, preserved);
         break;
     }
     return 0;
 }
 
-extern s16 D_8AF2BAD0[];
 void func_8AF0145C(void) {
     s16 *out;
     s32 t;
@@ -811,7 +731,7 @@ void func_8AF01750(void) {
     func_8AF00D90();
 }
 
-void Font_EndTexturedTextRendering_fragment44(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (u32)D_8AF26418; }
+void Font_EndTexturedTextRendering_fragment44(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (uintptr_t)D_8AF26418; }
 
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
@@ -829,11 +749,6 @@ void Font_EndTexturedTextRendering_fragment44(void) { Gfx *temp_v1 = D_800D0510+
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK func_8AF0282C(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK D_8AF2BDE0;
-extern M2C_UNK D_8AF2BDF8;
-extern M2C_UNK D_8AF2BE10;
-extern M2C_UNK D_8AF2BE60;
 
 void func_8AF017A4(void) {
     s32 var_v0;
@@ -1016,13 +931,8 @@ u8 *func_80043678(u8 *arg0);                             /* extern */ // PORT: a
 /* PORT: func_8AC0080C is declared in fragment43.h */                     /* extern */
 void func_8AF0007C(s32);                         /* extern */
 s32 func_8AF01D7C(s32);                             /* extern */
-M2C_UNK func_8AF0282C(M2C_UNK *, M2C_UNK);          /* extern */
-extern s32 D_8AF2BA84;
-extern s32 D_8AF2BA8C;
-extern M2C_UNK D_8AF2BDE0;
-extern M2C_UNK D_8AF2BDF8;
-extern M2C_UNK D_8AF2BE10;
-extern M2C_UNK D_8AF2BE60;
+extern u8 *D_8AF2BA84; // PORT: holds a pointer
+extern u8 *D_8AF2BA8C; // PORT: holds a pointer
 
 void func_8AF01EAC(void) {
     s32 temp_v0;
@@ -1094,7 +1004,7 @@ void func_8AF01FFC(void) {
         func_8AF00770(1);
         return;
     case 1:
-        temp_v0 = (*(u8 *)((u8 *)D_8AF2BDD8 + (0)));
+        temp_v0 = D_8AF2BDD8->unk_00;
         if ((temp_v0 == 0) || (temp_v0 == 1) || (temp_v0 == 2)) {
             func_8AF00770(0x1F);
             func_8AF25908();
@@ -1103,7 +1013,7 @@ void func_8AF01FFC(void) {
         func_8AF00770(0x24);
         return;
     case 2:
-        temp_v1 = (*(void **)((u8 *)D_8AF2BDD8 + (8)));
+        temp_v1 = D_8AF2BDD8->value;
         switch ((*(u16 *)((u8 *)temp_v1 + (0)))) {  /* irregular */
         case 0:
         case 1:
@@ -1164,7 +1074,7 @@ extern s32 func_80054E48(s32);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 
-s32 func_8AF02208(s32 arg0, s32 arg1) {
+s32 func_8AF02208(s32 arg0, NodeA1FC *arg1) {
     UNUSED s32 pad;
     void *configuration; // PORT: a pointer (was 32-bit)
     s32 i;

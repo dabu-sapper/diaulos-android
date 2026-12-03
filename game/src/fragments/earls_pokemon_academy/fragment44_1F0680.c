@@ -11,59 +11,55 @@
 
 
 
-extern struct Fragment44RowJob D_8AF2BDF8;
 
 extern u8 *func_8004D878(u8 *, s32, u8 *);
 extern s32 Ui_DrawGradientQuad(s32, s32, s32, s32, void *, void *);
 extern void func_8004D998(s32, s32, u8 *, s32, s32);
 extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
-void Fragment44_RenderScrollRecord(u8 *buffer, void *record, s16 code, s16 index, s16 x, s16 y) {
+void Fragment44_RenderScrollRecord(u8 *buffer, F44GridCell *record, s16 code, s16 index, s16 x, s16 y) {
     Gfx *cursor;
-    u8 *image;
+    GfxImage *image;
     s32 font_height;
-    *(s16 *)record = 1;
-    *(s16 *)((u8 *)record + 2) = index;
-    *(s16 *)((u8 *)record + 4) = x;
-    *(s16 *)((u8 *)record + 6) = y;
-    *(s16 *)((u8 *)record + 8) = (s16)code;
-    image = *(u8 **)((u8 *)record + 0xC);
+    record->active = 1;
+    record->unk_2 = index;
+    record->x = x;
+    record->y = y;
+    record->code = (s16)code;
+    image = record->texture;
     func_8004D878(buffer, (s16)code, NULL);
     GfxImage_SetRenderTarget(&D_800D0510, image);
-    Ui_DrawGradientQuad(0, 0, *(u16 *)(image + 4), *(u16 *)(image + 6), &D_8AF26450, &D_8AF26454);
+    Ui_DrawGradientQuad(0, 0, image->width, image->height, &D_8AF26450, &D_8AF26454);
     cursor = D_800D0510++;
     gSPDisplayList(cursor, D_80094E38);
-    func_8004D998((s32)*(u16 *)(image + 4) / 2, 4, buffer, 1, 0);
+    func_8004D998((s32)image->width / 2, 4, buffer, 1, 0);
     func_800498C4();
     func_800496A4(4, 0);
     func_8004972C(255, 255, 255, 200);
     font_height = func_800472B8(4);
-    func_800495F8((s32)*(u16 *)(image + 4) / 2, *(u16 *)(image + 6) - font_height, 1, D_8AF28940, (char *)func_8004B7A4((s16)code));
+    func_800495F8((s32)image->width / 2, image->height - font_height, 1, D_8AF28940, (char *)func_8004B7A4((s16)code));
     func_800499EC();
 }
 
-
-s32 func_8AF02584(u8 *arg0, u8 *arg1, s16 arg2, s16 arg3, s16 arg4) {
+s32 func_8AF02584(u8 *arg0, F44ListObject *arg1, s16 arg2, s16 arg3, s16 arg4) {
     s32 status_flag;
     s32 status_index;
     s32 has_active_status;
-    u8 *status_base;
-    u8 *status_entry;
+    F44GridCell *status_entry;
 
-    status_flag = *(s16 *)(arg1 + 0x4E);
+    status_flag = (s16)arg1->body.grid.columnStep; // PORT: the N64 reads the low half of the word
     if (arg2 <= 0 || arg2 >= 252) {
         return 0;
     }
-    status_base = arg1 + 0x74;
-    status_entry = status_base;
-    for (status_index = 0; status_index < 36; status_index++, status_entry += 16) {
-        if (*(s16 *)status_entry == 1 && *(s16 *)(status_entry + 8) == arg2) {
+    status_entry = arg1->body.grid.cells;
+    for (status_index = 0; status_index < 36; status_index++, status_entry++) {
+        if (status_entry->active == 1 && status_entry->code == arg2) {
             return 0;
         }
     }
     has_active_status = 0;
-    status_entry = status_base;
-    for (status_index = 0; status_index < 36; status_index++, status_entry += 16) {
-        if (*(s16 *)status_entry == 0) {
+    status_entry = arg1->body.grid.cells;
+    for (status_index = 0; status_index < 36; status_index++, status_entry++) {
+        if (status_entry->active == 0) {
             has_active_status = 1;
             break;
         }
@@ -71,41 +67,41 @@ s32 func_8AF02584(u8 *arg0, u8 *arg1, s16 arg2, s16 arg3, s16 arg4) {
     if (has_active_status == 0) {
         return has_active_status * 0; // FAKE: keeps the flag live across the branch ($a0, plain bnez); without it, score 440
     }
-    Fragment44_RenderScrollRecord(arg0, status_entry, arg2, arg3, *(s32 *)(arg1 + 0x5C) + *(s32 *)(arg1 + 8) + arg3 * status_flag, arg4);
+    Fragment44_RenderScrollRecord(arg0, status_entry, arg2, arg3, arg1->body.grid.left + arg1->x + arg3 * status_flag, arg4);
     return 1;
 }
 
-void Fragment44_CullScrollRecordsAbove(void *arg0) {
+void Fragment44_CullScrollRecordsAbove(F44ListObject *arg0) {
     s32 i;
-    u8 *entry;
+    F44GridCell *entry;
     s16 limit;
     s16 step;
 
-    step = *(s16 *)((u8 *)arg0 + 0x52);
-    entry = (u8 *)arg0 + 0x74;
-    limit = *(s16 *)((u8 *)arg0 + 0x72) + *(s32 *)((u8 *)arg0 + 0xC) - step;
+    step = (s16)arg0->body.grid.rowStep;
+    entry = arg0->body.grid.cells;
+    limit = arg0->body.grid.cellTop + arg0->y - step;
     for (i = 0; i < 36; i++) {
-        if (*(s16 *)entry == 1 && *(s16 *)(entry + 6) < limit) {
-            *(s16 *)entry = 0;
+        if (entry->active == 1 && entry->y < limit) {
+            entry->active = 0;
         }
-        entry += 0x10;
+        entry++;
     }
 }
 
-void Fragment44_CullScrollRecordsBelow(void *arg0) {
+void Fragment44_CullScrollRecordsBelow(F44ListObject *arg0) {
     s32 i;
-    u8 *entry;
+    F44GridCell *entry;
     s16 limit;
     s16 step;
 
-    step = *(s16 *)((u8 *)arg0 + 0x52);
-    entry = (u8 *)arg0 + 0x74;
-    limit = step * (*(s16 *)((u8 *)arg0 + 0x64) - 1) + (*(s16 *)((u8 *)arg0 + 0x72) + *(s32 *)((u8 *)arg0 + 0xC));
+    step = (s16)arg0->body.grid.rowStep;
+    entry = arg0->body.grid.cells;
+    limit = step * (arg0->body.grid.visibleRows - 1) + (arg0->body.grid.cellTop + arg0->y);
     for (i = 0; i < 36; i++) {
-        if (*(s16 *)entry == 1 && *(s16 *)(entry + 6) > limit) {
-            *(s16 *)entry = 0;
+        if (entry->active == 1 && entry->y > limit) {
+            entry->active = 0;
         }
-        entry += 0x10;
+        entry++;
     }
 }
 
@@ -173,26 +169,25 @@ void func_8AF0282C(struct Fragment44RowJob *job, s16 mode) {
     }
 }
 
-extern struct Fragment44RowJob D_8AF2BDE0;
 
-void func_8AF0299C(void *arg0) {
+void func_8AF0299C(F44ListObject *arg0) {
     s16 row;
     s16 step;
     s32 width;
-    s16 *config;
-    u16 *pixels;
+    F44Grid *config;
+    s16 *pixels;
     s16 position;
-    config = (s16 *)((u8 *)arg0 + 0x44);
-    row = (u32)config[20] - 1;
-    step = config[7];
-    width = *(s32 *)(config + 8);
-    position = config[20] - 1;
+    config = &arg0->body.grid;
+    row = (u32)config->firstRow - 1;
+    step = (s16)config->rowStep;
+    width = config->columns;
+    position = config->firstRow - 1;
     if (position >= 0) {
-        position = (*(s32 *)(config + 14) + *(s32 *)((u8 *)arg0 + 0xC)) + step * -1;
-        pixels = *(u16 **)config + row * width;
+        position = (config->top + arg0->y) + step * -1;
+        pixels = config->items + row * width;
         D_8AF2BDE0.tag = 0x4F474954;
         D_8AF2BDE0.owner = arg0;
-        D_8AF2BDE0.pixels = pixels;
+        D_8AF2BDE0.pixels = (u16 *)pixels;
         D_8AF2BDE0.width = width;
         D_8AF2BDE0.rows = 1;
         D_8AF2BDE0.position = position;
@@ -201,23 +196,23 @@ void func_8AF0299C(void *arg0) {
     }
 }
 
-void Fragment44_PrepareTrailingScrollRow(void *arg0) {
+void Fragment44_PrepareTrailingScrollRow(F44ListObject *arg0) {
     s16 count;
     s16 row;
     s16 step;
     s16 width;
-    s16 *config;
-    u16 *pixels;
+    F44Grid *config;
+    s16 *pixels;
     s16 position;
 
-    config = (s16 *)((u8 *)arg0 + 0x44);
-    step = *(s16 *)(config + 0x7);
-    width = *(s16 *)(config + 0x9);
-    count = *(s16 *)(config + 0x11) + *(s16 *)(config + 0x10);
-    row = *(s16 *)(config + 0x14) + count;
-    if (*(s32 *)(config + 0xa) >= row) {
-        position = (s16)(*(s32 *)(config + 0xe) + *(s32 *)((u8 *)arg0 + 0xc) + step * count);
-        pixels = *(u16 **)config + row * width;
+    config = &arg0->body.grid;
+    step = (s16)config->rowStep;
+    width = (s16)config->columns;
+    count = config->unk_3E + config->visibleRows;
+    row = config->firstRow + count;
+    if (config->lastRow >= row) {
+        position = (s16)(config->top + arg0->y + step * count);
+        pixels = config->items + row * width;
         D_8AF2BDF8.tag = 0x4F474942;
         D_8AF2BDF8.owner = arg0;
         D_8AF2BDF8.width = width;
@@ -225,30 +220,30 @@ void Fragment44_PrepareTrailingScrollRow(void *arg0) {
         D_8AF2BDF8.position = position;
         D_8AF2BDF8.step = step;
         D_8AF2BDF8.active = 1;
-        D_8AF2BDF8.pixels = pixels;
+        D_8AF2BDF8.pixels = (u16 *)pixels;
     }
 }
 
-void func_8AF02AE0(void *arg0, struct Fragment44RowJob *job, s32 tag) {
-    u8 *config = (u8 *)arg0 + 0x44;
-    s32 width = *(s32 *)((u8 *)arg0 + 0x54);
-    s32 limit = *(s32 *)((u8 *)arg0 + 0x48);
-    s16 step = *(s16 *)((u8 *)arg0 + 0x52);
+void func_8AF02AE0(F44ListObject *arg0, struct Fragment44RowJob *job, s32 tag) {
+    F44Grid *config = &arg0->body.grid;
+    s32 width = config->columns;
+    s32 limit = config->count;
+    s16 step = (s16)config->rowStep;
     s16 end;
     s16 rows;
     s16 row;
     s16 position;
-    u16 *pixels;
+    s16 *pixels;
 
-    end = *(s32 *)((u8 *)arg0 + 0x54) * *(s16 *)((u8 *)arg0 + 0x6C);
-    row = *(s16 *)((u8 *)arg0 + 0x6C);
-    rows = *(s16 *)((u8 *)arg0 + 0x6E);
+    end = config->columns * config->firstRow;
+    row = config->firstRow;
+    rows = config->loadRows;
     if (end <= limit) {
-        position = *(s32 *)(config + 0x1C) + *(s32 *)((u8 *)arg0 + 0xC);
-        pixels = *(u16 **)config + row * width;
+        position = config->top + arg0->y;
+        pixels = config->items + row * width;
         job->tag = tag;
         job->owner = arg0;
-        job->pixels = pixels;
+        job->pixels = (u16 *)pixels;
         job->width = width;
         job->rows = rows;
         job->position = position;
@@ -257,27 +252,26 @@ void func_8AF02AE0(void *arg0, struct Fragment44RowJob *job, s32 tag) {
     }
 }
 
-void Fragment44_ShiftActiveScrollRecords(void *arg0, s16 delta) {
+void Fragment44_ShiftActiveScrollRecords(F44ListObject *arg0, s16 delta) {
     s32 i;
-    u8 *entry;
+    F44GridCell *entry;
 
     if (delta == 0) { return; }
-    entry = (u8 *)arg0 + 0x74;
+    entry = arg0->body.grid.cells;
     i = 0;
     do {
-        if (*(s16 *)entry == 1) {
-            (*(s16 *)(entry + 6)) += delta;
+        if (entry->active == 1) {
+            entry->y += delta;
         }
-        entry += 0x10;
+        entry++;
         i++;
     } while (i < 36);
 }
 
 // PORT: func_800071A4 is declared in port_types.h
-void Fragment44_InitializeScrollList(s32 arg0, s32 arg1, void *job, s32 tag) {
-    s32 config;
-    u8 *saved_config;
-    u8 *record;
+void Fragment44_InitializeScrollList(F44ListObject *arg0, s16 *arg1, struct Fragment44RowJob *job, s32 tag) {
+    F44Grid *config;
+    F44GridCell *record;
     s16 value;
     s32 step;
     s32 stride;
@@ -285,181 +279,162 @@ void Fragment44_InitializeScrollList(s32 arg0, s32 arg1, void *job, s32 tag) {
     s32 last_row;
     s32 i;
 
-    config = (s32)(saved_config = (u8 *)arg0 + 0x44);
-    step = *(s32 *)(config + 0xC);
-    stride = *(s32 *)(config + 0x10);
-    visible = *(s16 *)(config + 0x20);
-    record = (u8 *)arg0 + 0x74;
-    *(s16 *)((u8 *)arg0 + 0x40) = 0;
-    *(s16 **)config = (s16 *)arg1;
-    *(s32 *)(config + 4) = 0;
+    config = &arg0->body.grid;
+    step = config->rowStep;
+    stride = config->columns;
+    visible = config->visibleRows;
+    record = config->cells;
+    config->mode = 0;
+    config->items = arg1;
+    config->count = 0;
     while (1) {
-        value = *(s16 *)arg1;
+        value = *arg1;
         if (value < 0) { break; }
-        (*(s32 *)(config + 4))++;
-        arg1 += 2;
+        config->count++;
+        arg1++;
     }
-    last_row = *(s32 *)(config + 4) / stride - 1;
-    if (*(s32 *)(config + 4) % stride > 0) { last_row++; }
-    *(s32 *)(config + 0x14) = last_row;
-    *(s16 *)(config + 0x24) = last_row;
-    *(s16 *)(config + 0x26) = (last_row - visible) * step;
-    *(s16 *)(config + 0x2A) = visible + 1;
-    if (*(s32 *)(config + 4) > 0) {
-        *(s16 *)(config + 0x2C) = (visible + 2) * stride;
-        if (*(s16 *)(config + 0x2C) > 36) { *(s16 *)(config + 0x2C) = 36; }
+    last_row = config->count / stride - 1;
+    if (config->count % stride > 0) { last_row++; }
+    config->lastRow = last_row;
+    config->lastRow16 = last_row;
+    config->maxScroll = (last_row - visible) * step;
+    config->loadRows = visible + 1;
+    if (config->count > 0) {
+        config->cellCount = (visible + 2) * stride;
+        if (config->cellCount > 36) { config->cellCount = 36; }
         i = 0;
-        if (*(s16 *)(config + 0x2C) > 0) {
+        if (config->cellCount > 0) {
             do {
-                *(s16 *)(record + 0) = 0;
-                *(s16 *)(record + 2) = 0;
-                *(s16 *)(record + 4) = 0;
-                *(s16 *)(record + 6) = 0;
-                *(s16 *)(record + 8) = 0;
-                *(void **)(record + 0xC) = func_800071A4(0, 2, 0x50, 0x3C, 0);
-                record += 0x10;
+                record->active = 0;
+                record->unk_2 = 0;
+                record->x = 0;
+                record->y = 0;
+                record->code = 0;
+                record->texture = func_800071A4(0, 2, 0x50, 0x3C, 0);
+                record++;
                 i++;
-            } while (i < *(s16 *)(saved_config + 0x2C));
+            } while (i < config->cellCount);
         }
-        func_8AF02AE0((void *)arg0, job, tag);
+        func_8AF02AE0(arg0, job, tag);
     }
 }
 
-extern s32 D_8AF2BE10;
-void func_8AF02DA4(s32 arg0, s32 arg1) {
+void func_8AF02DA4(F44ListObject *arg0, s16 *arg1) {
     Fragment44_InitializeScrollList(arg0, arg1, &D_8AF2BE10, 0x4943414C);
 }
 
-/* mkdraft:func_8AF02DD0 begin */
-
-
-void func_8AF02DD0(void *arg0) {
+void func_8AF02DD0(F44GridCell *arg0) {
     u8 *image;
     s32 width;
     s32 height;
-    u8 *texture;
+    GfxImage *texture;
     s16 kind;
     s16 x;
 
-    if (*(s16 *)((u8 *)arg0) != 1) {
+    if (arg0->active != 1) {
         return;
     }
-    texture = *(u8 **)((u8 *)arg0 + 0xC);
-    kind = *(s16 *)((u8 *)arg0 + 4);
-    height = *(u16 *)(texture + 6);
-    width = *(u16 *)(texture + 4);
-    x = *(s16 *)((u8 *)arg0 + 6);
-    image = *(u8 **)(texture + 8);
+    texture = arg0->texture;
+    kind = arg0->x;
+    height = texture->height;
+    width = texture->width;
+    x = arg0->y;
+    image = texture->img_p;
     Gfx_DrawTextureRgba16(kind, x, width, height / 3, image, width, 0x200000);
     image += width * height / 3 * 2;
     Gfx_DrawTextureRgba16(kind, x + height / 3, width, height / 3, image, width, 0x200000);
     image += width * height / 3 * 2;
     Gfx_DrawTextureRgba16(kind, x + height * 2 / 3, width, height / 3, image, width, 0x200000);
 }
-/* mkdraft:func_8AF02DD0 end */
 
-void func_8AF02F18(void *arg0) {
+void func_8AF02F18(F44ListObject *arg0) {
     s32 i;
-    u8 *ptr;
-    u8 *count_base;
+    F44GridCell *ptr;
 
     gSPDisplayList(D_800D0510++, D_80094E00);
-    count_base = (u8 *)arg0 + 0x44;
-    if (*(s16 *)(count_base + 0x2C) > 0) {
-        ptr = (u8 *)arg0 + 0x74;
+    if (arg0->body.grid.cellCount > 0) {
+        ptr = arg0->body.grid.cells;
         i = 0;
         do {
             func_8AF02DD0(ptr);
             i++;
-            ptr += 0x10;
-        } while (i < *(s16 *)(count_base + 0x2C));
+            ptr++;
+        } while (i < arg0->body.grid.cellCount);
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
 extern void func_8AF00130(s32);
 
-void Fragment44_StepScrollUp(void *arg0) {
-    u8 *state;
-    u8 *config;
+void Fragment44_StepScrollUp(F44ListObject *arg0) {
+    F44Grid *state = &arg0->body.grid;
 
-    state = (u8 *)arg0 + 0x28;
-    if (*(s16 *)((u8 *)arg0 + 0x38) > 0) {
-        if (*(s16 *)(state + 0xE) > 0) {
-            (*(s16 *)(state + 0xE))--;
+    if (state->row > 0) {
+        if (state->cursorRow > 0) {
+            state->cursorRow--;
         } else {
-            config = (u8 *)arg0 + 0x44;
-            if (*(s32 *)(state + 8) < 0) {
-                *(s32 *)(state + 8) += *(s32 *)(config + 0xC);
-                if (*(s32 *)(state + 8) > 0) { *(s32 *)(state + 8) = 0; }
-                *(s16 *)(state + 0x12) = 1;
+            if (state->targetScroll < 0) {
+                state->targetScroll += state->rowStep;
+                if (state->targetScroll > 0) { state->targetScroll = 0; }
+                state->moving = 1;
                 func_8AF0299C(arg0);
             }
         }
-        (*(s16 *)(state + 0x10))--;
+        state->row--;
         func_8AF00130(1);
     }
 }
 
-void Fragment44_StepScrollDown(void *arg0) {
-    u8 *state;
-    u8 *config;
+void Fragment44_StepScrollDown(F44ListObject *arg0) {
+    F44Grid *state = &arg0->body.grid;
 
-    state = (u8 *)arg0 + 0x28;
-    config = (u8 *)arg0 + 0x44;
-    if (*(s16 *)((u8 *)arg0 + 0x38) >= *(s16 *)(config + 0x24)) { return; }
-    if (*(s16 *)(state + 0xE) < *(s16 *)(config + 0x20)) {
-        (*(s16 *)(state + 0xE))++;
+    if (state->row >= state->lastRow16) { return; }
+    if (state->cursorRow < state->visibleRows) {
+        state->cursorRow++;
     } else {
-        if (*(s32 *)(state + 8) > -*(s16 *)(config + 0x26)) {
-            *(s32 *)(state + 8) -= *(s32 *)(config + 0xC);
-            if (*(s32 *)(state + 8) < -*(s16 *)(config + 0x26)) { *(s32 *)(state + 8) = -*(s16 *)(config + 0x26); }
-            *(s16 *)(state + 0x12) = 1;
+        if (state->targetScroll > -state->maxScroll) {
+            state->targetScroll -= state->rowStep;
+            if (state->targetScroll < -state->maxScroll) { state->targetScroll = -state->maxScroll; }
+            state->moving = 1;
             Fragment44_PrepareTrailingScrollRow(arg0);
         }
     }
-    (*(s16 *)(state + 0x10))++;
+    state->row++;
     func_8AF00130(1);
 }
 
-void Fragment44_AlignAndStepScrollUp(void *arg0) {
-    u8 *state;
-    u8 *config;
+void Fragment44_AlignAndStepScrollUp(F44ListObject *arg0) {
+    F44Grid *state = &arg0->body.grid;
 
-    state = (u8 *)arg0 + 0x28;
-    *(s16 *)((u8 *)arg0 + 0x38) = *(s16 *)((u8 *)arg0 + 0x38) - *(s16 *)((u8 *)arg0 + 0x36);
-    if (*(s16 *)((u8 *)arg0 + 0x38) < 0) { *(s16 *)((u8 *)arg0 + 0x38) = 0; }
-    *(s16 *)(state + 0xE) = 0;
-    if (*(s16 *)(state + 0x10) > 0) {
-        config = (u8 *)arg0 + 0x44;
-        if (*(s32 *)(state + 8) < 0) {
-            *(s32 *)(state + 8) += *(s32 *)(config + 0xC);
-            if (*(s32 *)(state + 8) > 0) { *(s32 *)(state + 8) = 0; }
-            *(s16 *)(state + 0x12) = 1;
+    state->row = state->row - state->cursorRow;
+    if (state->row < 0) { state->row = 0; }
+    state->cursorRow = 0;
+    if (state->row > 0) {
+        if (state->targetScroll < 0) {
+            state->targetScroll += state->rowStep;
+            if (state->targetScroll > 0) { state->targetScroll = 0; }
+            state->moving = 1;
             func_8AF0299C(arg0);
         }
-        (*(s16 *)(state + 0x10))--;
+        state->row--;
         func_8AF00130(0xC4);
     }
 }
 
-void Fragment44_AlignAndStepScrollDown(void *arg0) {
-    u8 *state;
-    u8 *config;
+void Fragment44_AlignAndStepScrollDown(F44ListObject *arg0) {
+    F44Grid *state = &arg0->body.grid;
 
-    state = (u8 *)arg0 + 0x28;
-    config = (u8 *)arg0 + 0x44;
-    *(s16 *)((u8 *)arg0 + 0x38) = *(s16 *)((u8 *)arg0 + 0x38) + *(s16 *)(config + 0x20) - *(s16 *)((u8 *)arg0 + 0x36);
-    if (*(s16 *)((u8 *)arg0 + 0x38) > *(s16 *)(config + 0x24)) { *(s16 *)((u8 *)arg0 + 0x38) = *(s16 *)(config + 0x24); }
-    *(s16 *)(state + 0xE) = *(s16 *)(config + 0x20);
-    if (*(s16 *)(state + 0x10) >= *(s16 *)(config + 0x24)) { return; }
-    if (*(s32 *)(state + 8) > -*(s16 *)(config + 0x26)) {
-        *(s32 *)(state + 8) -= *(s32 *)(config + 0xC);
-        if (*(s32 *)(state + 8) < -*(s16 *)(config + 0x26)) { *(s32 *)(state + 8) = -*(s16 *)(config + 0x26); }
-        *(s16 *)(state + 0x12) = 1;
+    state->row = state->row + state->visibleRows - state->cursorRow;
+    if (state->row > state->lastRow16) { state->row = state->lastRow16; }
+    state->cursorRow = state->visibleRows;
+    if (state->row >= state->lastRow16) { return; }
+    if (state->targetScroll > -state->maxScroll) {
+        state->targetScroll -= state->rowStep;
+        if (state->targetScroll < -state->maxScroll) { state->targetScroll = -state->maxScroll; }
+        state->moving = 1;
         Fragment44_PrepareTrailingScrollRow(arg0);
     }
-    (*(s16 *)(state + 0x10))++;
+    state->row++;
     func_8AF00130(0xC4);
 }
 
@@ -469,55 +444,51 @@ extern void func_8AF00130(s32);
 
 
 
-s32 func_8AF0326C(s32 *arg0)
+s32 func_8AF0326C(F44ListObject *arg0)
 {
-  u8 *state;
-  u8 *config;
   s32 was_scrolling;
   was_scrolling = 0;
-  state = ((u8 *) arg0) + 0x28;
-  switch (arg0[0])
+  switch (arg0->kind)
   {
     case 4:
-      config = ((u8 *) arg0) + 0x44;
       func_8AC007FC();
-      if ((*((s16 *) (state + 0x12))) == 1)
+      if ((arg0->body.grid.moving) == 1)
     {
       s32 previous;
-      if ((*((s32 *) (state + 8))) < (*((s32 *) (state + 4))))
+      if ((arg0->body.grid.targetScroll) < (arg0->body.grid.scroll))
       {
-        previous = *((s32 *) (state + 4));
-        *((s32 *) (state + 4)) = (*((s32 *) (state + 4))) - (*((s16 *) (state + 0x14)));
-        if ((*((s32 *) (state + 8))) >= (*((s32 *) (state + 4))))
+        previous = arg0->body.grid.scroll;
+        arg0->body.grid.scroll = (arg0->body.grid.scroll) - (arg0->body.grid.speed);
+        if ((arg0->body.grid.targetScroll) >= (arg0->body.grid.scroll))
         {
-          (*((s16 *) (config + 0x28)))++;
-          *((s16 *) (state + 0x12)) = 0;
-          *((s32 *) (state + 4)) = *((s32 *) (state + 8));
+          (arg0->body.grid.firstRow)++;
+          arg0->body.grid.moving = 0;
+          arg0->body.grid.scroll = arg0->body.grid.targetScroll;
           was_scrolling = 1;
           Fragment44_CullScrollRecordsAbove(arg0);
         }
-        Fragment44_ShiftActiveScrollRecords(arg0, (s16) ((*((s32 *) (state + 4))) - previous));
+        Fragment44_ShiftActiveScrollRecords(arg0, (s16) ((arg0->body.grid.scroll) - previous));
       }
       else
-        if ((*((s32 *) (state + 4))) < (*((s32 *) (state + 8))))
+        if ((arg0->body.grid.scroll) < (arg0->body.grid.targetScroll))
       {
         s32 previous;
-        previous = *((s32 *) (state + 4));
-        *((s32 *) (state + 4)) = (*((s16 *) (state + 0x14))) + (*((s32 *) (state + 4)));
-        if ((*((s32 *) (state + 4))) >= (*((s32 *) (state + 8))))
+        previous = arg0->body.grid.scroll;
+        arg0->body.grid.scroll = (arg0->body.grid.speed) + (arg0->body.grid.scroll);
+        if ((arg0->body.grid.scroll) >= (arg0->body.grid.targetScroll))
         {
-          (*((s16 *) (config + 0x28)))--;
-          *((s16 *) (state + 0x12)) = 0;
-          *((s32 *) (state + 4)) = *((s32 *) (state + 8));
+          (arg0->body.grid.firstRow)--;
+          arg0->body.grid.moving = 0;
+          arg0->body.grid.scroll = arg0->body.grid.targetScroll;
           was_scrolling = 1;
           Fragment44_CullScrollRecordsBelow(arg0);
         }
-        Fragment44_ShiftActiveScrollRecords(arg0, (s16) ((*((s32 *) (state + 4))) - previous));
+        Fragment44_ShiftActiveScrollRecords(arg0, (s16) ((arg0->body.grid.scroll) - previous));
       }
     }
-      if ((*((s16 *) (state + 0x12))) == 0)
+      if ((arg0->body.grid.moving) == 0)
     {
-      if ((*((s16 *) (state + 0x18))) == 0)
+      if ((arg0->body.grid.mode) == 0)
       {
         if (((struct ScrollInput *) D_8AF263C0)->repeat & 0x800)
         {
@@ -531,19 +502,19 @@ s32 func_8AF0326C(s32 *arg0)
         }
         if (((struct ScrollInput *) D_8AF263C0)->repeat & 0x200)
         {
-          if ((*((s16 *) (state + 0xC))) > 0)
+          if ((arg0->body.grid.column) > 0)
           {
             func_8AF00130(1);
-            (*((s16 *) (state + 0xC)))--;
+            (arg0->body.grid.column)--;
           }
           return -1;
         }
         if (((struct ScrollInput *) D_8AF263C0)->repeat & 0x100)
         {
-          if ((*((s16 *) (state + 0xC))) < ((*((s32 *) (((u8 *) arg0) + 0x54))) - 1))
+          if ((arg0->body.grid.column) < ((arg0->body.grid.columns) - 1))
           {
             func_8AF00130(1);
-            (*((s16 *) (state + 0xC)))++;
+            (arg0->body.grid.column)++;
           }
           return -1;
         }
@@ -572,7 +543,7 @@ s32 func_8AF0326C(s32 *arg0)
         }
         break;
       }
-      if ((*((s16 *) (state + 0x18))) == 1)
+      if ((arg0->body.grid.mode) == 1)
       {
         if (((struct ScrollInput *) D_8AF263C0)->held & 0x800)
         {
@@ -586,7 +557,7 @@ s32 func_8AF0326C(s32 *arg0)
         }
         break;
       }
-      if ((*((s16 *) (state + 0x18))) == 2)
+      if ((arg0->body.grid.mode) == 2)
       {
         if (((struct ScrollInput *) D_8AF263C0)->held & 0x8)
         {

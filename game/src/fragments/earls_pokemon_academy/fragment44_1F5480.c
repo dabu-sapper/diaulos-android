@@ -76,7 +76,6 @@ void func_8AF07300(void) {
 /* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 // PORT: func_8AF003A8 is declared in fragment44.h
 // PORT: func_8AF00504 is declared in fragment44.h
-extern s32 func_8AF013D8(s32, void *);
 
 // Builds the two-page element set: loads pages 0xD2 and 0x35, looks up the named elements
 // csr0/csr1, txt0/txt1, msg_, back, wnd0 and eye_, and binds callbacks to the cursor, text
@@ -157,7 +156,7 @@ s16 func_8AF0769C(void) {
     s16 result;
 
     result = 1;
-    func_8AC06A94(&D_8AF2C5D0, &D_8AF2C5A0, D_8AF2C64C, D_8AF2C634);
+    func_8AC06A94(D_8AF2C5D0, D_8AF2C5A0, D_8AF2C64C, D_8AF2C634);
     D_8AF2C612 = 9;
     if (D_8AF2C660 != 0) {
         D_8AF2C664 += 1;

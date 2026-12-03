@@ -85,24 +85,24 @@ extern u8 func_8005453C(s32);
 // func_8005453C, func_80054794 bit or func_8AC004E0 check passes. Only the first six of
 // the nine D_8AF3A63C-D_8AF3A65C words are reset to 0 first.
 void func_8AF24628(void) {
-    D_8AF3A464->flags &= ~1;
-    D_8AF3A468->flags &= ~1;
-    D_8AF3A46C->flags &= ~1;
-    D_8AF3A600->flags &= ~1;
-    D_8AF3A604->flags &= ~1;
-    D_8AF3A608->flags &= ~1;
-    D_8AF3A60C->flags &= ~1;
-    D_8AF3A610->flags &= ~1;
-    D_8AF3A614->flags &= ~1;
-    D_8AF3A618->flags &= ~1;
-    D_8AF3A61C->flags &= ~1;
-    D_8AF3A620->flags &= ~1;
-    D_8AF3A624->flags &= ~1;
-    D_8AF3A628->flags &= ~1;
-    D_8AF3A62C->flags &= ~1;
-    D_8AF3A630->flags &= ~1;
-    D_8AF3A634->flags &= ~1;
-    D_8AF3A638->flags &= ~1;
+    D_8AF3A464->status &= ~1;
+    D_8AF3A468->status &= ~1;
+    D_8AF3A46C->status &= ~1;
+    D_8AF3A600->status &= ~1;
+    D_8AF3A604->status &= ~1;
+    D_8AF3A608->status &= ~1;
+    D_8AF3A60C->status &= ~1;
+    D_8AF3A610->status &= ~1;
+    D_8AF3A614->status &= ~1;
+    D_8AF3A618->status &= ~1;
+    D_8AF3A61C->status &= ~1;
+    D_8AF3A620->status &= ~1;
+    D_8AF3A624->status &= ~1;
+    D_8AF3A628->status &= ~1;
+    D_8AF3A62C->status &= ~1;
+    D_8AF3A630->status &= ~1;
+    D_8AF3A634->status &= ~1;
+    D_8AF3A638->status &= ~1;
 
     D_8AF3A63C = 0;
     D_8AF3A640 = 0;
@@ -112,72 +112,72 @@ void func_8AF24628(void) {
     D_8AF3A650 = 0;
 
     if (func_8005453C(0) == 1) {
-        D_8AF3A61C->flags |= 1;
+        D_8AF3A61C->status |= 1;
         D_8AF3A63C = 1;
     }
 
     if (func_8005453C(1) == 1) {
-        D_8AF3A624->flags |= 1;
+        D_8AF3A624->status |= 1;
         D_8AF3A640 = 1;
     }
 
     if (func_8005453C(2) == 1) {
-        D_8AF3A62C->flags |= 1;
+        D_8AF3A62C->status |= 1;
         D_8AF3A644 = 1;
     }
 
     if (func_8005453C(3) == 1) {
-        D_8AF3A618->flags |= 1;
+        D_8AF3A618->status |= 1;
         D_8AF3A648 = 1;
     }
 
     if (func_8005453C(4) == 1) {
-        D_8AF3A620->flags |= 1;
+        D_8AF3A620->status |= 1;
         D_8AF3A64C = 1;
     }
 
     if (func_8005453C(5) == 1) {
-        D_8AF3A628->flags |= 1;
+        D_8AF3A628->status |= 1;
         D_8AF3A650 = 1;
     }
 
     if (func_8005453C(6) == 1) {
-        D_8AF3A630->flags |= 1;
+        D_8AF3A630->status |= 1;
         D_8AF3A654 = 1;
     }
 
     if (func_8005453C(7) == 1) {
-        D_8AF3A634->flags |= 1;
+        D_8AF3A634->status |= 1;
         D_8AF3A658 = 1;
     }
 
     if (func_8005453C(8) == 1) {
-        D_8AF3A638->flags |= 1;
+        D_8AF3A638->status |= 1;
         D_8AF3A65C = 1;
     }
 
     if ((func_80054794() & 1) != 0) {
-        D_8AF3A464->flags |= 1;
+        D_8AF3A464->status |= 1;
     }
 
     if ((func_80054794() & 2) != 0) {
-        D_8AF3A468->flags |= 1;
+        D_8AF3A468->status |= 1;
     }
 
     if ((func_80054794() & 4) != 0) {
-        D_8AF3A46C->flags |= 1;
+        D_8AF3A46C->status |= 1;
     }
 
     if (func_8AC004E0(0) != 0) {
-        D_8AF3A600->flags |= 1;
-        D_8AF3A604->flags |= 1;
-        D_8AF3A608->flags |= 1;
+        D_8AF3A600->status |= 1;
+        D_8AF3A604->status |= 1;
+        D_8AF3A608->status |= 1;
     }
 
     if (func_8AC004E0(1) != 0) {
-        D_8AF3A60C->flags |= 1;
-        D_8AF3A610->flags |= 1;
-        D_8AF3A614->flags |= 1;
+        D_8AF3A60C->status |= 1;
+        D_8AF3A610->status |= 1;
+        D_8AF3A614->status |= 1;
     }
 }
 
@@ -187,7 +187,7 @@ void func_8AF24A7C(void) {
     s32 index;
 
     for (index = 0; index < 12; index++) {
-        D_8AF3A3D8[index]->flags &= ~1;
+        D_8AF3A3D8[index]->status &= ~1;
     }
 }
 
@@ -198,15 +198,15 @@ void func_8AF24AE0(void) {
     s32 v;
 
     func_8AF24A7C();
-    (UiColor_Get(UI_TEXT(D_8AF3A5F4)->color2)) = 0xBE8C28FF;
-    (UiColor_Get(UI_TEXT(D_8AF3A5F8)->color2)) = 0xBE8C28FF;
-    (UiColor_Get(UI_TEXT(D_8AF3A5FC)->color2)) = 0xBE8C28FF;
-    (UiColor_Get(UI_TEXT(D_8AF3A600)->color2)) = 0x3CB45AFF;
-    (UiColor_Get(UI_TEXT(D_8AF3A604)->color2)) = 0x3CB45AFF;
-    (UiColor_Get(UI_TEXT(D_8AF3A608)->color2)) = 0x3CB45AFF;
-    (UiColor_Get(UI_TEXT(D_8AF3A60C)->color2)) = 0x3C78B4FF;
-    (UiColor_Get(UI_TEXT(D_8AF3A610)->color2)) = 0x3C78B4FF;
-    (UiColor_Get(UI_TEXT(D_8AF3A614)->color2)) = 0x3C78B4FF;
+    UiColor_Set(UI_TEXT(D_8AF3A5F4)->color2, 0xBE8C28FF);
+    UiColor_Set(UI_TEXT(D_8AF3A5F8)->color2, 0xBE8C28FF);
+    UiColor_Set(UI_TEXT(D_8AF3A5FC)->color2, 0xBE8C28FF);
+    UiColor_Set(UI_TEXT(D_8AF3A600)->color2, 0x3CB45AFF);
+    UiColor_Set(UI_TEXT(D_8AF3A604)->color2, 0x3CB45AFF);
+    UiColor_Set(UI_TEXT(D_8AF3A608)->color2, 0x3CB45AFF);
+    UiColor_Set(UI_TEXT(D_8AF3A60C)->color2, 0x3C78B4FF);
+    UiColor_Set(UI_TEXT(D_8AF3A610)->color2, 0x3C78B4FF);
+    UiColor_Set(UI_TEXT(D_8AF3A614)->color2, 0x3C78B4FF);
     // Each arm selects its 16-bit index with a conditional expression placed after the
     // arm's stores: IDO 7.1 hoists the false constant above those stores and moves the
     // true constant into the delay slot of the branch to the switch exit. A plain if
@@ -216,18 +216,18 @@ void func_8AF24AE0(void) {
         case 0:
             switch (D_8AF3A3CA) {
                 case 0:
-                    D_8AF3A3D8[0]->flags |= 1;
-                    (UiColor_Get(UI_TEXT(D_8AF3A5F4)->color2)) = 0xF0E66EFF;
+                    D_8AF3A3D8[0]->status |= 1;
+                    UiColor_Set(UI_TEXT(D_8AF3A5F4)->color2, 0xF0E66EFF);
                     v = D_8AF3A654 ? 61 : 49;
                     break;
                 case 1:
                     (D_8AF3A3E4->status) |= 1;
-                    (UiColor_Get(UI_TEXT(D_8AF3A600)->color2)) = 0x8CFF8CFF;
+                    UiColor_Set(UI_TEXT(D_8AF3A600)->color2, 0x8CFF8CFF);
                     v = D_8AF3A658 ? 62 : 50;
                     break;
                 case 2:
                     (D_8AF3A3F0->status) |= 1;
-                    (UiColor_Get(UI_TEXT(D_8AF3A60C)->color2)) = 0x1EFFFFFF;
+                    UiColor_Set(UI_TEXT(D_8AF3A60C)->color2, 0x1EFFFFFF);
                     v = D_8AF3A65C ? 63 : 51;
                     break;
             }
@@ -236,17 +236,17 @@ void func_8AF24AE0(void) {
             switch (D_8AF3A3CA) {
                 case 0:
                     (D_8AF3A3DC->status) |= 1;
-                    (UiColor_Get(UI_TEXT(D_8AF3A5F8)->color2)) = 0xF0E66EFF;
+                    UiColor_Set(UI_TEXT(D_8AF3A5F8)->color2, 0xF0E66EFF);
                     v = D_8AF3A648 ? 64 : 52;
                     break;
                 case 1:
                     (D_8AF3A3E8->status) |= 1;
-                    (UiColor_Get(UI_TEXT(D_8AF3A604)->color2)) = 0x8CFF8CFF;
+                    UiColor_Set(UI_TEXT(D_8AF3A604)->color2, 0x8CFF8CFF);
                     v = D_8AF3A64C ? 65 : 53;
                     break;
                 case 2:
                     (D_8AF3A3F4->status) |= 1;
-                    (UiColor_Get(UI_TEXT(D_8AF3A610)->color2)) = 0x1EFFFFFF;
+                    UiColor_Set(UI_TEXT(D_8AF3A610)->color2, 0x1EFFFFFF);
                     v = D_8AF3A650 ? 66 : 54;
                     break;
             }
@@ -255,17 +255,17 @@ void func_8AF24AE0(void) {
             switch (D_8AF3A3CA) {
                 case 0:
                     (D_8AF3A3E0->status) |= 1;
-                    (UiColor_Get(UI_TEXT(D_8AF3A5FC)->color2)) = 0xF0E66EFF;
+                    UiColor_Set(UI_TEXT(D_8AF3A5FC)->color2, 0xF0E66EFF);
                     v = D_8AF3A63C ? 67 : 55;
                     break;
                 case 1:
                     (D_8AF3A3EC->status) |= 1;
-                    (UiColor_Get(UI_TEXT(D_8AF3A608)->color2)) = 0x8CFF8CFF;
+                    UiColor_Set(UI_TEXT(D_8AF3A608)->color2, 0x8CFF8CFF);
                     v = D_8AF3A640 ? 68 : 56;
                     break;
                 case 2:
                     (D_8AF3A3F8->status) |= 1;
-                    (UiColor_Get(UI_TEXT(D_8AF3A614)->color2)) = 0x1EFFFFFF;
+                    UiColor_Set(UI_TEXT(D_8AF3A614)->color2, 0x1EFFFFFF);
                     v = D_8AF3A644 ? 69 : 57;
                     break;
             }
@@ -290,7 +290,7 @@ void func_8AF24AE0(void) {
     (UI_TEXT(D_8AF3A3C0)->entry) = (s16)v;
 }
 
-extern u8 D_8AF3A3A0[], D_8AF3A6E8[], D_8AF3A408[], D_8AF3A438[];
+extern u8 D_8AF3A3A0[];
 
 extern struct Panel44 D_8AF3A470, D_8AF3A4E8, D_8AF3A560;
 
@@ -310,8 +310,6 @@ extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // P
 /* PORT: func_8AC05E40 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 
 // PORT: func_8004E308 is declared in 4EE50.h
-
-extern void func_8AF013D8(void);
 
 // PORT: Fragment43_TryGrantCompletionReward is declared in fragment43.h
 
@@ -401,7 +399,7 @@ resource=func_8AF003A8(155);
 D_8AF3A664=(void *)func_8AC06D8C(resource,0x6162746E);
 func_8AC05E40(resource,0x6162746E,&D_8AF3A668);func_8AC06400(&D_8AF3A668,D_8AF3A664);
 D_8AF3A664->status&=~1;
-D_8AF3A6E0=(struct Cursor44 *)func_8AC06D8C(resource,0x6D65646C);
+D_8AF3A6E0=func_8AC06D8C(resource,0x6D65646C);
 for(i=0;i<3;i++) Fragment43_TryGrantCompletionReward((s16)i);
 D_8AF3A3C8=0;D_8AF3A3CA=0;
 if(D_8AF279E0==1) {D_8AF3A3C8=D_8AF3A3CC;D_8AF3A3CA=D_8AF3A3CE;} else func_8AF2458C();
@@ -409,7 +407,6 @@ func_8AF24628();func_8AF24AE0();
 D_8AF3A3D0=0;D_8AF3A662=0;
 if(D_8AF279E4) {D_8AF3A662=1;func_8AF24A7C();D_8AF279E4=0;D_8AF3A6E4=0;}
 }
-extern void func_8AF24508(s16);
 void func_8AF25870(s16 arg0) {
     D_8AF279E0 = 1;
     D_8AF3A3CE = arg0;
@@ -559,7 +556,7 @@ s16 func_8AF25A84(s16 arg0) {
                 break;
             case 2:
                 func_8AF00130(0xBF);
-                *D_8AF2BDD8 = D_8AF3A3CA;
+                D_8AF2BDD8->unk_00 = D_8AF3A3CA;
                 arg0 = 0x1F;
                 break;
             case 1:
@@ -620,7 +617,6 @@ void func_8AF25DF0(void) {
 }
 
 /* mkdraft:func_8AF25EA0 begin */
-extern s32 func_8AF25F40(s16);
 
 void func_8AF25EA0(void) {
     (UI_TEXT(D_8AF3A3C0)->archive) = 0x36;
@@ -670,8 +666,8 @@ s32 func_8AF25F40(s16 mode) {
         case 0:
             tx = panel->unk_50;
             ty = panel->unk_54;
-            x = D_8AF3A6E0->unk_08;
-            y = D_8AF3A6E0->unk_0A;
+            x = D_8AF3A6E0->x;
+            y = D_8AF3A6E0->y;
             scale = 0.1f;
             sStepX = (tx - x) / 15.0f;
             sStepY = (ty - y) / 15.0f;
@@ -703,8 +699,6 @@ s32 func_8AF25F40(s16 mode) {
     }
     return 0;
 }
-
-s32 func_8AF25F40(s16);
 // PORT: declared in fragment44.h with host types
 
 void func_8AF2610C(void) {

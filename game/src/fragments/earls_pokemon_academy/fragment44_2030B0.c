@@ -16,7 +16,6 @@ extern void _bzero(void *, s32);
 // PORT: func_8AC06E98 is declared in fragment43.h
 // PORT: func_8AF003A8 is declared in fragment44.h
 // PORT: func_8AF00504 is declared in fragment44.h
-void func_8AF0A340(void);
 
 
 
@@ -144,7 +143,7 @@ void func_8AF15584(s16 arg0, s16 arg1, s16 arg2) {
 // PORT: func_8AC043E0 is declared in fragment43.h
 
 
-void func_8AF15670(s32 arg0)
+void func_8AF15670(UiNode *arg0)
 {
     s32 pad[1]; // FAKE: never accessed; its 4 bytes at 0x38(sp) make the frame 0x48
     struct {
@@ -160,11 +159,11 @@ void func_8AF15670(s32 arg0)
     s32 var_s2;
     s32 var_s3;
 
-    temp_s3 = (*((s16 *) (arg0 + 8))) + 0x3C;
-    temp_s5 = ((*((s16 *) (arg0 + 8))) - D_8AF33C7A) + 0x3C;
-    temp_s4 = (*((s16 *) (arg0 + 0xA))) + 0x14;
-    ss.c = *((s16 *) (arg0 + 0xA));
-    ss.a = *((s16 *) (arg0 + 0xE));
+    temp_s3 = arg0->x + 0x3C;
+    temp_s5 = (arg0->x - D_8AF33C7A) + 0x3C;
+    temp_s4 = arg0->y + 0x14;
+    ss.c = arg0->y;
+    ss.a = arg0->height;
     var_s1 = temp_s4;
     var_s2 = temp_s3 - 0x14;
     for (var_s0 = 0; var_s0 < 0x11; var_s0++) {
@@ -238,7 +237,7 @@ void func_8AF15954(s16 value, s16 x, s16 y) {
 // PORT: func_8AC043E0 is declared in fragment43.h
 
 
-void func_8AF15AD8(s32 arg0) {
+void func_8AF15AD8(UiNode *arg0) {
     s16 grid_x;
     s16 grid_y;
     s16 width;
@@ -248,12 +247,12 @@ void func_8AF15AD8(s32 arg0) {
     u8 first;
     u8 second;
 
-    grid_x = *(s16 *) (arg0 + 8) + 20;
-    grid_y = *(s16 *) (arg0 + 0xA) + 20;
-    width = *(s16 *) (arg0 + 0xC);
-    height = *(s16 *) (arg0 + 0xE);
-    func_8AC0077C(*(s16 *) (arg0 + 8), *(s16 *) (arg0 + 0xA),
-                  *(s16 *) (arg0 + 8) + width, *(s16 *) (arg0 + 0xA) + height);
+    grid_x = arg0->x + 20;
+    grid_y = arg0->y + 20;
+    width = arg0->width;
+    height = arg0->height;
+    func_8AC0077C(arg0->x, arg0->y,
+                  arg0->x + width, arg0->y + height);
 
     for (i = 0; i < D_8AF33C80; i++) {
         first = D_8AF33770[D_8AF33C72 + i][0];
@@ -294,7 +293,7 @@ void func_8AF15AD8(s32 arg0) {
     D_8AF33DB8 = ((s16 *) ((u8 *) &D_8AF33DB0 + 8))[0] + 1;
 }
 
-s32 func_8AF15E80(s32 arg0, s32 arg1) {
+s32 func_8AF15E80(s32 arg0, UiNode *arg1) {
     if ((arg0 != 0) && (arg0 == 1)) {
         switch (D_8AF33C78) {                       /* irregular */
         case 0:
@@ -335,8 +334,8 @@ void func_8AF15F28(void) {
     // "onof", "r_l_" and "r_r_".
     D_8AF337E0 = func_8AC06D8C(temp_v0, 0x706F5F77);
     func_8004E308(D_8AF337E0, (s32 *)func_8AF15E80, 0);
-    func_8AC05ED4(temp_v0, 0x79615F6C, &D_8AF33CB8);
-    func_8AC05ED4(temp_v0, 0x79615F72, &D_8AF33D30);
+    func_8AC05ED4(temp_v0, 0x79615F6C, D_8AF33CB8);
+    func_8AC05ED4(temp_v0, 0x79615F72, D_8AF33D30);
     D_8AF337E4 = func_8AC06D8C(temp_v0, 0x6F6E6F66);
     func_8AC02C80(temp_v0, 0x725F6C5F, 0x725F725F, D_8AF33C88);
     func_8AF15080();
@@ -383,8 +382,8 @@ s16 func_8AF16064(void) {
     // and "ya_r"; func_8AC06328 is func_8AC062A4 with the offset subtracted instead of
     // added.
     //@src/fragments/43/fragment43_1E5A10.c
-    func_8AC062A4(&D_8AF33CB8, D_8AF2BDC6);
-    func_8AC06328(&D_8AF33D30, D_8AF2BDC6);
+    func_8AC062A4(D_8AF33CB8, D_8AF2BDC6);
+    func_8AC06328(D_8AF33D30, D_8AF2BDC6);
 
     // Holding A or B suppresses the C-button picks below. func_8AF00130 asks
     // func_800226C0 for the sound effects: 1 = cursor move and 3 = cancel, the codes

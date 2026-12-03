@@ -174,11 +174,6 @@ s32 func_8AF19BDC(u8 arg0) {
 
 extern s16 *D_8AF2BA90[];
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_8AF19BDC(u8);
-extern s32 func_8AF19AC4(u8);
-extern s32 func_8AF19B40(u8);
-extern s32 *func_8AF19880(s16);
-extern s32 *func_8AF198C4(s16);
 
 
 void func_8AF19CB0(s16 arg0, s16 arg1) {
@@ -240,10 +235,6 @@ void func_8AF19E50(s16 arg0) {
 }
 
 /* mkdraft:func_8AF19E7C begin */
-extern s32 func_8AF19BDC(u8);
-extern s32 func_8AF19AC4(u8);
-extern s32 *func_8AF19880(s16);
-extern s32 *func_8AF199D8(s16);
 
 
 u8 *func_8AF19E7C(u8 *arg0, s32 arg1, u16 arg2, s16 arg3)
@@ -291,10 +282,6 @@ u8 *func_8AF19E7C(u8 *arg0, s32 arg1, u16 arg2, s16 arg3)
 /* mkdraft:func_8AF19E7C end */
 
 /* mkdraft:func_8AF19FAC begin */
-extern s32 func_8AF19BDC(u8);
-extern s32 func_8AF19B40(u8);
-extern s32 *func_8AF198C4(s16);
-extern s32 *func_8AF199D8(s16);
 
 
 u8 *func_8AF19FAC(u8 *arg0, s32 arg1, u16 arg2, s16 arg3) {
@@ -333,9 +320,6 @@ u8 *func_8AF19FAC(u8 *arg0, s32 arg1, u16 arg2, s16 arg3) {
     return arg0;
 }
 /* mkdraft:func_8AF19FAC end */
-
-extern s16 func_8AF19A1C(s16);
-extern u8 *func_8AF19E7C(u8 *, s32, u16, s16);
 // PORT: func_8004C874 is declared in port_types.h
 void func_8AF1A0DC(s16 arg0) {
     s16 *p = &arg0;
@@ -361,8 +345,6 @@ void func_8AF1A0DC(s16 arg0) {
     }
     func_8AF19E7C(&D_8AF357D0, sp1C, (0x8000 >> value) & 0xFFFF, sp22);
 }
-
-extern u8 *func_8AF19FAC(u8 *, s32, u16, s16);
 // PORT: func_8004C874 is declared in port_types.h
 void func_8AF1A1B8(s16 arg0, s16 arg1) {
     s16 *p0 = &arg0;
@@ -401,7 +383,6 @@ extern u8 func_80062D5C(u8 arg0);
 extern u8 func_80062D98(u8 arg0);
 extern u8 func_80062DD4(u8 arg0);
 extern u8 func_80062E10(u8 arg0);
-extern s16 func_8AF01530(s16 arg0);
 // PORT: D_8AF3517C is declared in a header
 // PORT: D_8AF35184 is declared in a header
 // PORT: D_8AF3518C is declared in a header
@@ -487,27 +468,27 @@ void func_8AF1A2B8(void *arg0)
     {
       sprintf(&D_8AF351A8, &D_8AF29DD8, D_8AF357B0);
     }
-    func_8004C54C(0x30, (s32) (&D_8AF351A8));
+    func_8004C54C(0x30, (&D_8AF351A8));
     func_8004C54C(0x2F, func_8004C874(0xC, (s32) D_8AF263C4[func_8AF01530(func_80062D98(vB))]));
   }
   switch (D_8AF35050)
   {
     case 0:
-      func_8004C54C(0x3D, (s32) (&D_8AF354A8));
+      func_8004C54C(0x3D, (&D_8AF354A8));
       UI_TEXT(D_8AF35184)->archive = 0x3B;
       UI_TEXT(D_8AF35184)->entry = 0xD9;
       break;
 
     case 2:
-      func_8004C54C(0x43, (s32) (&D_8AF354A8));
+      func_8004C54C(0x43, (&D_8AF354A8));
       UI_TEXT(D_8AF35184)->archive = 0x3B;
       UI_TEXT(D_8AF35184)->entry = 0xDA;
       break;
 
   }
 
-  func_8004C54C(0x31, (s32) (&D_8AF352A8));
-  func_8004C54C(0x32, (s32) (&D_8AF353A8));
+  func_8004C54C(0x31, (&D_8AF352A8));
+  func_8004C54C(0x32, (&D_8AF353A8));
   func_8004C594(2, (s32) D_8AF357B4);
   *((s16 *) (0x32 + ((u8 *) D_8AF3517C))) = 0xD1;
   if (D_8AF34D70 == 3)
@@ -541,7 +522,6 @@ extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct 
 extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
-extern void func_8AF1A2B8(void *);
 // PORT: func_8AC0651C is declared in fragment43.h
 /* PORT: func_8AC05ED4 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 // PORT: func_8AC02898 is declared in fragment43.h
@@ -853,12 +833,10 @@ void func_8AF1B23C(void) {
 }
 /* mkdraft:func_8AF1B23C end */
 
-void func_8AF1B4D0(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)(arg0 + 0x28) = arg1;
-    *(s32 *)(arg0 + 0x2C) = arg2;
+void func_8AF1B4D0(UiNode *arg0, s32 arg1, s32 arg2) {
+    UiColor_Set(UI_TEXT(arg0)->color, arg1);
+    UiColor_Set(UI_TEXT(arg0)->color2, arg2);
 }
-
-extern void func_8AF1B4D0(u8 *, s32, s32);
 void func_8AF1B4DC(void) {
     D_8AF371F4->status &= 0xFFFE;
     D_8AF371F8->status &= 0xFFFE;
@@ -888,7 +866,6 @@ void func_8AF1B5D4(void) {
 /* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 /* PORT: func_8004E308 is declared in 4EE50.h */ // PORT: void * where the definition takes a pointer
 // PORT: func_8AC02C80 is declared in fragment43.h
-extern s32 func_8AF013D8(s32, void *);
 
 void func_8AF1B5E0(void) {
     UiNode *page;
@@ -903,8 +880,8 @@ void func_8AF1B5E0(void) {
     func_8004E308(D_8AF371F8, (s32 *)func_8AF013D8, NULL);
     D_8AF37204 = (u8 *)func_8AC06D8C(page, 0x6D5F3230);
     D_8AF37208 = (u8 *)func_8AC06D8C(page, 0x635F3230);
-    func_8AC05E40(page, 0x736F7531, (s32)D_8AF37100);
-    func_8AC05E40(page, 0x736F7532, (s32)D_8AF37178);
+    func_8AC05E40(page, 0x736F7531, D_8AF37100);
+    func_8AC05E40(page, 0x736F7532, D_8AF37178);
     D_8AF371FC = (u8 *)func_8AC06D8C(page, 0x736F7531);
     D_8AF37200 = (u8 *)func_8AC06D8C(page, 0x736F7532);
     page = func_8AF003A8(0x35);
