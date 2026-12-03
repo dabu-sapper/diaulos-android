@@ -1719,6 +1719,7 @@ extern void func_8AB03CE8(void);
 // PORT: D_8AB12670 is declared in a header
 // PORT: D_8AB12674 is declared in a header
 /* PORT: func_8004E308 is declared in 4EE50.h */ // PORT: void * where the definition takes a pointer
+unsigned int Port_XcheckOsGetCount(int fn, const char* name, unsigned int count);
 void func_8AB04210(void) {
     UiNode *s2;
     s32 i;
@@ -1727,7 +1728,8 @@ void func_8AB04210(void) {
     PokeIcon_InitResourceArchives();
     func_8AC07A8C();
     {
-        u32 c = osGetCount();
+        // PORT: screen_diff @rng (src/port/xcheck.c) seeds the quiz alike on both sides: its only entropy is this count
+        u32 c = Port_XcheckOsGetCount(3, "func_8AB04210", osGetCount());
         func_80035700(((c & 0xFFFF0000) >> 16) | ((c & 0xFFFF) << 16));
     }
     for (i = 0; i < 4; i++) {

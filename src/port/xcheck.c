@@ -5,7 +5,8 @@
 //   osGetCount() that Battle_InitState stores as the seed of its random byte buffer; with a seed that call gets a
 //   splitmix64 value instead. The COM's pre-battle choices reseed the resident LCG from osGetCount() too (its team
 //   pick, fragment81 func_84302148; its order and lead, fragment80 func_842033EC with guRandom): those calls get
-//   splitmix64 values as well, and guRandom restarts first. The presentation draws from guRandom (particles) and from the resident LCG
+//   splitmix64 values as well, and guRandom restarts first. Pokémon Quiz (fragment45 func_8AB04210) seeds the LCG that
+//   orders its questions from osGetCount() too: with a seed it gets a splitmix64 value (stream 3). The presentation draws from guRandom (particles) and from the resident LCG
 //   func_8003570C (D_80124D50: camera presets); both restart at each battle's start and at each move's presentation.
 // PORT_XCHECK=<file>: the seeds drawn ("R <function> <call> 0 <value>"), battle starts ("B") and move presentations
 //   ("A side=<n>"), as ares_ref's ARES_REF_XCHECK (frame numbers differ: the port's are route frames).

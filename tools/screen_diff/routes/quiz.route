@@ -1,7 +1,7 @@
 # Title -> main menu -> White City -> Mini-Game Park -> 1P Quiz (RIGHT on the park menu).
 # Answers 30 questions with the C buttons, waits for time-up, then goes through results, the "That's it!" menu and
-# Play again. Questions differ from ares (the quiz seeds its RNG from osGetCount), so question text, answer pictures
-# and the score won't match; layout, timer and menu flow should.
+# Play again. @rng seeds the quiz's question order (its osGetCount seed) alike on both sides, so the questions match ares.
+@rng 1234
 2050
 50 START
 350
