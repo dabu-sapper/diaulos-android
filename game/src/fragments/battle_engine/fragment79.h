@@ -2946,7 +2946,9 @@ extern u8 *D_84187330; // PORT: untyped (was unk_D_84187330 *): the block is all
 extern u8 *D_84193DD0;
 extern u8 *D_84195208[];
 extern u8 *D_84195200[];
-extern u8 *D_8418CA20[256]; // PORT: sized: indexed by a u8 id (BattleAnim_RegisterAssetTable stores up to [255]); unsized, the lift clips it at D_8418CAB0
+extern u8 *D_8418CA20[520]; // PORT: sized: the words from 0x8418CA20 up to D_8418D240 (func_8410358C clears them all); ids
+                             // are s16 and move animation tables register ids past 255 (Fire Punch: 434). Unsized, the lift
+                             // clips it at D_8418CAB0; at [256] id 434 overwrote D_8418D2A0[3]'s graph links.
 extern BattleCameraController *D_841911E4; // PORT: the port's declaration (merge)
 /* Trail pool zeroed with 0x5C90 bytes in fragment79_3C60B0.c. */
 extern TrailPoolRecord D_8419F070[];
