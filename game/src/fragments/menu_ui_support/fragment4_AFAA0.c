@@ -52,17 +52,17 @@ f32 func_81801748(void *arg0) {
 }
 
 void func_81801780(void) {
-    D_81805930 = D_81805CE8;
+    D_81805930 = &D_81805CE8;
 }
 
 void func_81801794(void) {
-    D_81805930 = D_81805CE0;
+    D_81805930 = &D_81805CE0;
 }
 
 extern Rect818017A8 D_81805FE0;
 void func_818017A8(void) {
-    Gfx_SetScissorRect(&D_800D0510, *(s16 *)(D_81805930 + 0), *(s16 *)(D_81805930 + 2), *(s16 *)(D_81805930 + 4), *(s16 *)(D_81805930 + 6));
-    D_81805FE0 = *(Rect818017A8 *)D_81805930;
+    Gfx_SetScissorRect(&D_800D0510, D_81805930->x, D_81805930->y, D_81805930->w, D_81805930->h);
+    D_81805FE0 = *D_81805930;
 }
 
 void func_81801810(u8 *arg0, s32 arg1, s32 arg2) {
@@ -178,7 +178,7 @@ s32 func_81801C30(u8 *arg0, u8 *arg1) {
 }
 
 s32 func_81801C90(u8 *arg0) {
-    return !func_81801C30(arg0, D_81805930);
+    return !func_81801C30(arg0, (u8 *)D_81805930);
 }
 
 extern void func_8180194C(u8 *, u8 *, u8 *, f32);
@@ -194,8 +194,8 @@ void func_81801D04(u8 *arg0) {
     y = *(s16 *)(arg0 + 2);
     w = *(s16 *)(arg0 + 4);
     h = *(s16 *)(arg0 + 6);
-    max_x = *(s16 *)(D_81805930 + 4);
-    max_y = *(s16 *)(D_81805930 + 6);
+    max_x = D_81805930->w;
+    max_y = D_81805930->h;
     if (x < 0) { w += x; x = 0; }
     if (y < 0) { h += y; y = 0; }
     if ((x + w) >= max_x) { w = max_x - x; }
@@ -231,7 +231,7 @@ void func_81801F1C(u8 *arg0, u8 *arg1, u8 *arg2) {
     *(s16 *)(arg0 + 6) = *(s16 *)(arg2 + 6) + *(s16 *)(arg1 + 6);
 }
 
-extern void func_8004C8C0(s32);
+extern s32 func_8004C8C0(u16 arg0); // PORT: as defined in src/4CC20.c
 void func_81801F60(u8 *arg0) {
     func_8004C8C0(*(s16 *)arg0);
 }
@@ -266,10 +266,10 @@ void WidgetTexture_TileViewport(void *arg0, u8 red, u8 green, u8 blue) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
     gDPSetEnvColor(D_800D0510++, red, green, blue, 255);
-    x = *(s16 *)(D_81805930 + 0);
-    while (x < *(s16 *)(D_81805930 + 4)) {
-        y = *(s16 *)(D_81805930 + 2);
-        while (y < *(s16 *)(D_81805930 + 6)) {
+    x = D_81805930->x;
+    while (x < D_81805930->w) {
+        y = D_81805930->y;
+        while (y < D_81805930->h) {
             func_8004D19C(x, y, texture, 0, 0);
             y += func_8004CA24((u16 *)texture);
         }
@@ -301,12 +301,12 @@ u8 *WidgetText_GetBufferedString(void *arg0) {
     return value;
 }
 
-void func_81802208(s32 arg0, f32 arg1) {
+void func_81802208(WidgetStyle *arg0, f32 arg1) { // PORT: a style pointer (was s32)
     if (arg1 < 1.0f) {
         gDPSetRenderMode(D_800D0510++, 0x00504240, 0);
         return;
     }
-    switch (*(s8 *)((u8 *)(u32)arg0 + 8)) {
+    switch (*(s8 *)(arg0 + 8)) {
     case 0:
         gDPSetRenderMode(D_800D0510++, 0x00504240, 0);
         break;
@@ -319,21 +319,21 @@ void func_81802208(s32 arg0, f32 arg1) {
     }
 }
 
-void func_81802308(s32 arg0) {
-    if (*(s8 *)((u8 *)(u32)arg0 + 0xA) >= 0) {
+void func_81802308(WidgetStyle *arg0) { // PORT: a style pointer (was s32)
+    if (*(s8 *)(arg0 + 0xA) >= 0) {
         gDPSetCombine(D_800D0510++,
-            GCCc0w0(*(s8 *)((u8 *)(u32)arg0 + 0xA), *(s8 *)((u8 *)(u32)arg0 + 0xC), *(s8 *)((u8 *)(u32)arg0 + 0xE), *(s8 *)((u8 *)(u32)arg0 + 0x10)) | GCCc1w0(*(s8 *)((u8 *)(u32)arg0 + 0x12), *(s8 *)((u8 *)(u32)arg0 + 0x14)),
-            GCCc0w1(*(s8 *)((u8 *)(u32)arg0 + 0xB), *(s8 *)((u8 *)(u32)arg0 + 0xD), *(s8 *)((u8 *)(u32)arg0 + 0xF), *(s8 *)((u8 *)(u32)arg0 + 0x11)) | GCCc1w1(*(s8 *)((u8 *)(u32)arg0 + 0x13), *(s8 *)((u8 *)(u32)arg0 + 0x16), *(s8 *)((u8 *)(u32)arg0 + 0x18), *(s8 *)((u8 *)(u32)arg0 + 0x15), *(s8 *)((u8 *)(u32)arg0 + 0x17), *(s8 *)((u8 *)(u32)arg0 + 0x19)));
+            GCCc0w0(*(s8 *)(arg0 + 0xA), *(s8 *)(arg0 + 0xC), *(s8 *)(arg0 + 0xE), *(s8 *)(arg0 + 0x10)) | GCCc1w0(*(s8 *)(arg0 + 0x12), *(s8 *)(arg0 + 0x14)),
+            GCCc0w1(*(s8 *)(arg0 + 0xB), *(s8 *)(arg0 + 0xD), *(s8 *)(arg0 + 0xF), *(s8 *)(arg0 + 0x11)) | GCCc1w1(*(s8 *)(arg0 + 0x13), *(s8 *)(arg0 + 0x16), *(s8 *)(arg0 + 0x18), *(s8 *)(arg0 + 0x15), *(s8 *)(arg0 + 0x17), *(s8 *)(arg0 + 0x19)));
     }
 }
 
-void func_81802438(s32 arg0) {
-    switch (*(s8 *)((u8 *)arg0 + 9)) {
+void func_81802438(WidgetStyle *arg0) { // PORT: a style pointer (was s32)
+    switch (*(s8 *)(arg0 + 9)) {
         case 1:
             gSPDisplayList(D_800D0510++, D_81805940);
             break;
         case 2:
-            gSPDisplayList(D_800D0510++, D_81805960);
+            gSPDisplayList(D_800D0510++, D_81805960.dl);
             break;
     }
 }
@@ -346,18 +346,15 @@ void WidgetTexture_SetWeightedColors(void *arg0, f32 weight) {
 }
 
 extern void func_80049828(s32, s32, s32, s32, s32);
-extern void func_81802208(s32, f32);
-extern void func_81802308(s32);
 void func_81802690(u8 *arg0, f32 arg1) {
-    func_81802208((s32)arg0, arg1);
-    func_81802308((s32)arg0);
+    func_81802208(arg0, arg1);
+    func_81802308(arg0);
     func_80049770(0, arg0[0], arg0[1], arg0[2], (s32)((f32)arg0[3] * arg1));
     func_80049828(0, arg0[4], arg0[5], arg0[6], (s32)((f32)arg0[7] * arg1));
 }
 
 /* mkdraft:func_81802754 begin */
-extern void func_81802208(s32, f32);
-extern void func_81802308(s32);
+extern void func_80049770(s32, s32, s32, s32, s32);
 extern void func_80049828(s32, s32, s32, s32, s32);
 
 // Blend eight bytes of arg0 and arg1 using the weight from func_818014A8, then
@@ -375,8 +372,8 @@ void func_81802754(void *arg0, void *arg1, f32 arg2) {
 
     scale = func_818014A8();
     weight = 1.0f - scale;
-    func_81802208((s32)arg0, arg2);
-    func_81802308((s32)arg0);
+    func_81802208(arg0, arg2);
+    func_81802308(arg0);
     dst = dest;
     src1 = arg1;
     src0 = arg0;
@@ -392,13 +389,10 @@ void func_81802754(void *arg0, void *arg1, f32 arg2) {
 }
 /* mkdraft:func_81802754 end */
 
-extern void func_81802438(s32);
-extern void func_81802208(s32, f32);
-extern void func_81802308(s32);
 void WidgetTexture_ApplyStyle(void *style, f32 weight) {
-    func_81802438((s32)style);
-    func_81802208((s32)style, weight);
-    func_81802308((s32)style);
+    func_81802438(style);
+    func_81802208(style, weight);
+    func_81802308(style);
     WidgetTexture_SetWeightedColors(style, weight);
 }
 
@@ -430,44 +424,45 @@ s32 func_81802C14(u8 *arg0) {
 }
 
 extern s32 func_8004D1FC(u8 *);
-u8 *func_81802CA8(void *arg0, s32 arg1) {
+// PORT: D_80094D90 is declared in a header
+// PORT: D_80094DB8 is declared in a header
+u8 *func_81802CA8(void *arg0, s32 arg1) { // PORT: arg0 is a WidgetTextureRef
+    WidgetTextureRef *ref = arg0;
     u8 *value;
     value = WidgetTexture_GetDescriptor(arg0);
     if (value != NULL) {
-        func_81802438(*(s32 *)((u8 *)(u32)arg0 + 0xC));
+        func_81802438(ref->style);
         if (arg1 != 0) {
             func_81802C14(value);
         } else {
             func_8004D1FC(value);
         }
-    } else if (*(u8 *)(*(u8 **)((u8 *)(u32)arg0 + 0xC) + 3) >= 0xFF) {
+    } else if (ref->style[3] >= 0xFF) {
         gSPDisplayList(D_800D0510++, D_80094D90);
     } else {
         gSPDisplayList(D_800D0510++, D_80094DB8);
     }
-    func_81802208(*(s32 *)((u8 *)(u32)arg0 + 0xC), 1.0f);
-    func_81802308(*(s32 *)((u8 *)(u32)arg0 + 0xC));
-    WidgetTexture_SetWeightedColors(*(void **)((u8 *)arg0 + 12), 1.0f);
+    func_81802208(ref->style, 1.0f);
+    func_81802308(ref->style);
+    WidgetTexture_SetWeightedColors(ref->style, 1.0f);
     return value;
 }
 
 void func_81802D98(void *arg0) {
-    func_8004C8C0((s32) (*(s16 *)((u8 *)(arg0) + (0x30))));
-    func_8004C8C0((s32) (*(s16 *)((u8 *)(arg0) + (0))));
+    func_8004C8C0(((WidgetFrameNineSlicePrefix *)arg0)->center.archive); // PORT: typed
+    func_8004C8C0(((WidgetFrameNineSlicePrefix *)arg0)->border.archive);
 }
 
 void func_81802DC8(u8 *arg0) {
     func_8004C8C0(*(s16 *)arg0);
 }
 
-extern void func_8004C8C0(s32);
-void func_81802DE8(u8 *arg0) {
-    u8 *ptr = arg0;
-    s16 v0 = *(s16 *)ptr;
-    while (v0 >= 0) {
-        func_8004C8C0(v0);
-        ptr += 0x20;
-        v0 = *(s16 *)ptr;
+extern s32 func_8004C8C0(u16 arg0); // PORT: as defined in src/4CC20.c
+void func_81802DE8(u8 *arg0) { // PORT: walks WidgetTextureRecord (0x20 on the N64)
+    WidgetTextureRecord *record = (WidgetTextureRecord *)arg0;
+    while (record->archive >= 0) {
+        func_8004C8C0(record->archive);
+        record++;
     }
 }
 
@@ -476,13 +471,11 @@ void func_81802E34(u8 *arg0) {
 }
 
 extern void func_8004C4B0(s32);
-void func_81802E54(u8 *arg0) {
-    u8 *ptr = arg0;
-    s16 v0 = *(s16 *)ptr;
-    while (v0 >= 0) {
-        func_8004C4B0(v0);
-        ptr += 0x20;
-        v0 = *(s16 *)ptr;
+void func_81802E54(u8 *arg0) { // PORT: walks Fragment4TextRecordView (0x20 on the N64)
+    Fragment4TextRecordView *record = (Fragment4TextRecordView *)arg0;
+    while (record->archive >= 0) {
+        func_8004C4B0(record->archive);
+        record++;
     }
 }
 
@@ -493,9 +486,9 @@ void WidgetFrame_DrawNineSlice(WidgetFrameNineSlicePrefix *record, s32 x, s32 y,
     f32 scale_y;
     WidgetFrameInsets *center;
 
-    border = &record->border;
+    border = &record->border.insets;
     if (width >= border->left + border->right && height >= border->top + border->bottom) {
-        func_81802CA8(record, 0);
+        func_81802CA8(&record->border, 0);
         func_81800020((f32)x, (f32)y, border->left, border->top,
                      record->corners[0].s, record->corners[0].t, record->corners[0].scale * 0.03125f, record->corners[0].scale * 0.03125f);
         func_81800020((x + width) - border->right, (f32)y, border->right, border->top,
@@ -512,8 +505,8 @@ void WidgetFrame_DrawNineSlice(WidgetFrameNineSlicePrefix *record, s32 x, s32 y,
                      record->corners[3].s, record->corners[3].t, record->corners[3].scale * 0.03125f, 0.0f);
         func_81800020(border->left + x, (y + height) - border->bottom, width - border->left - border->right, border->bottom,
                      record->corners[3].s, record->corners[3].t, 0.0f, record->corners[2].scale * 0.03125f);
-        if (func_81802CA8(&record->center_archive, record->center_height < 0 || record->center_width < 0) != NULL) {
-            center = &record->center;
+        if (func_81802CA8(&record->center, record->center_height < 0 || record->center_width < 0) != NULL) {
+            center = &record->center.insets;
             if (record->center_width >= 0) {
                 scale_x = (f32)record->center_width / (f32)(width - center->left - center->right);
             } else {
@@ -527,9 +520,9 @@ void WidgetFrame_DrawNineSlice(WidgetFrameNineSlicePrefix *record, s32 x, s32 y,
             func_81800020(center->left + x, center->top + y, (f32)(width - center->left - center->right), (f32)(height - center->top - center->bottom),
                          record->center_s, record->center_t, scale_x, scale_y);
         } else {
-            u8 *color = record->center_style;
+            u8 *color = record->center.style;
 
-            center = &record->center;
+            center = &record->center.insets;
 
             if (color[3] >= 255) {
                 Gfx_FillRectRgb((s16)(center->left + x), (s16)(center->top + y),
@@ -547,8 +540,9 @@ void WidgetFrame_DrawNineSlice(WidgetFrameNineSlicePrefix *record, s32 x, s32 y,
 }
 
 void func_8180351C(void *arg0) {
-    func_8004989C((s32) (*(s8 *)((u8 *)(arg0) + (6))));
-    func_800496A4((s32) (*(s8 *)((u8 *)(arg0) + (4))), (*(s8 *)((u8 *)(arg0) + (5))) + 2);
+    WidgetTextSettings *settings = arg0; // PORT: typed
+    func_8004989C((s32)settings->unk_06);
+    func_800496A4((s32)settings->unk_04, settings->unk_05 + 2);
 }
 
 extern void func_81802754(void *, void *, f32);
@@ -561,16 +555,17 @@ void WidgetText_DrawRecord(void *arg0, void *arg1, f32 weight, s32 variant) {
     } else {
         func_81802690(record->styles[variant], weight);
     }
-    func_8180351C(record->text_settings);
+    func_8180351C(&record->text_settings);
     text = WidgetText_GetBufferedString(record);
     func_800495F8(((s16 *)arg1)[0] + record->x, ((s16 *)arg1)[1] + record->y,
-                 *(s32 *)record->text_settings, (const char *)text);
+                 record->text_settings.unk_00, (const char *)text);
 }
 
 void WidgetText_DrawRecordList(u8 *record, void *origin, f32 weight, s32 variant) {
-    while (*(s16 *)record >= 0) {
-        WidgetText_DrawRecord(record, origin, weight, variant);
-        record += 32;
+    Fragment4TextRecordView *text = (Fragment4TextRecordView *)record; // PORT: typed records
+    while (text->archive >= 0) {
+        WidgetText_DrawRecord(text, origin, weight, variant);
+        text++;
     }
 }
 
@@ -581,10 +576,11 @@ void WidgetText_DrawRecordWithSetup(void *record, void *origin, f32 weight, s32 
 }
 
 void WidgetText_DrawRecordListWithSetup(u8 *record, void *origin, f32 weight, s32 variant) {
+    Fragment4TextRecordView *text = (Fragment4TextRecordView *)record; // PORT: typed records
     func_800498C4();
-    while (*(s16 *)record >= 0) {
-        WidgetText_DrawRecordWithSetup(record, origin, weight, variant);
-        record += 32;
+    while (text->archive >= 0) {
+        WidgetText_DrawRecordWithSetup(text, origin, weight, variant);
+        text++;
     }
     func_800499EC();
 }
@@ -615,13 +611,13 @@ void WidgetTexture_DrawRecord(u8 *record, u8 *origin, f32 weight, s32 variant) {
 
     texture = WidgetTexture_GetDescriptor(record);
     size = (u32)func_8180128C(texture);
-    destination = *(Rect818017A8 *)(record + 4);
-    source_rect = *(Rect818017A8 *)(record + 12);
+    destination = ((WidgetTextureRecord *)record)->dest; // PORT: typed
+    source_rect = ((WidgetTextureRecord *)record)->source;
     func_81801854((u8 *)&destination, (u8 *)&destination, origin);
     width = func_8004CA10((u16 *)texture);
     height = func_8004CA24((u16 *)texture);
     func_818037A0((u8 *)&destination, (u8 *)&source_rect, width, height);
-    WidgetTexture_ApplyStyle(*(void **)(record + 20 + variant * 4), weight);
+    WidgetTexture_ApplyStyle(((WidgetTextureRecord *)record)->styles[variant], weight);
     if (size <= 4096U) {
         func_81803868(texture, &destination, &source_rect);
     } else {
@@ -629,7 +625,7 @@ void WidgetTexture_DrawRecord(u8 *record, u8 *origin, f32 weight, s32 variant) {
     }
 }
 
-void func_81803A74(u8 *arg0, u8 *arg1, f32 arg2, s32 arg3) { while (*(s16 *)arg0 >= 0) { WidgetTexture_DrawRecord(arg0, arg1, arg2, arg3); arg0 += 0x20; } }
+void func_81803A74(u8 *arg0, u8 *arg1, f32 arg2, s32 arg3) { WidgetTextureRecord *record = (WidgetTextureRecord *)arg0; while (record->archive >= 0) { WidgetTexture_DrawRecord((u8 *)record, arg1, arg2, arg3); record++; } } // PORT: typed records
 
 s32 func_81803AE4(u16 arg0) {
     if (arg0 & 0x8000)
@@ -640,38 +636,27 @@ s32 func_81803AE4(u16 arg0) {
 }
 
 void func_81803B18(void *arg0) {
+    WidgetSelectionScript *script = arg0; // PORT: typed
     s32 i;
-    s32 offset;
-    u8 *entry;
-    u8 *list0;
-    u8 *list1;
-    if (*(s32 *)((u8 *)arg0 + 0) != 0) {
-        i = 0;
-        offset = 0;
-        if (*(u8 *)((u8 *)arg0 + 4) > 0) {
-            do {
-                entry = *(u8 **)((u8 *)arg0 + 0) + offset;
-                list0 = *(u8 **)(entry + 0x10);
-                if (list0 != NULL) {
-                    func_81802E54(list0);
-                }
-                list1 = *(u8 **)(entry + 0x14);
-                if (list1 != NULL) {
-                    func_81802DE8(list1);
-                }
-                i += 1;
-                offset += 0x18;
-            } while (i < *(u8 *)((u8 *)arg0 + 4));
+
+    if (script->nodes != NULL) {
+        for (i = 0; i < script->count; i++) {
+            if (script->nodes[i].texts != NULL) {
+                func_81802E54((u8 *)script->nodes[i].texts);
+            }
+            if (script->nodes[i].textures != NULL) {
+                func_81802DE8((u8 *)script->nodes[i].textures);
+            }
         }
     }
 }
 
 u8 *WidgetSelection_GetValuePointer(void *arg0, void *state) {
+    WidgetSelectionScript *script = arg0;
     u8 *value;
-    s32 offset;
 
-    if (*(void **)arg0 != NULL && (offset = *(s32 *)((u8 *)arg0 + 8)) != 0) {
-        value = (u8 *)state + offset;
+    if (script->nodes != NULL && script->valueOffset != 0) {
+        value = Fragment4_StateField(state, script->valueOffset); // PORT: the offset is the N64 one
     } else {
         value = NULL;
     }
@@ -679,18 +664,20 @@ u8 *WidgetSelection_GetValuePointer(void *arg0, void *state) {
 }
 
 s32 WidgetSelection_GetMask(void *arg0, void *state) {
+    WidgetSelectionScript *script = arg0;
     s32 value;
-    s32 offset;
 
-    if (*(void **)arg0 != NULL && (offset = *(s32 *)((u8 *)arg0 + 12)) != 0) {
-        value = *(s32 *)((u8 *)state + offset);
+    if (script->nodes != NULL && script->maskOffset != 0) {
+        value = *(s32 *)Fragment4_StateField(state, script->maskOffset); // PORT: the offset is the N64 one
     } else {
         value = 0;
     }
     return value;
 }
 
-s32 func_81803C14(s32 arg0, s32 arg1) {
+// PORT: in this file 1 << (n + 0x1F) is written ((n + 0x1F) & 0x1F), the MIPS shift: an entry's mask bit is bit n - 1
+// (a count of 32 or more is undefined in C, and clang folded the tests to 0).
+s32 func_81803C14(void *arg0, void *arg1) { // PORT: pointers (were s32)
     s32 mask;
     u8 *value;
 
@@ -699,15 +686,15 @@ s32 func_81803C14(s32 arg0, s32 arg1) {
     if (value == 0) return 0;
     if (mask == 0) return 0;
     if (*value >= 0x21) return 0;
-    return ((1 << (*value + 0x1F)) & mask) != 0;
+    return ((1 << ((*value + 0x1F) & 0x1F)) & mask) != 0;
 }
 
 void WidgetSelection_ResetToDefault(void *script, void *state) {
     u8 *selection;
 
     selection = WidgetSelection_GetValuePointer(script, state);
-    if (*(void **)script != NULL) {
-        *selection = *((u8 *)script + 5);
+    if (((WidgetSelectionScript *)script)->nodes != NULL) {
+        *selection = ((WidgetSelectionScript *)script)->initial;
     }
 }
 
@@ -738,9 +725,16 @@ f32 WidgetSelection_AngleDifference(f32 from, f32 to) {
 
 /* mkdraft:func_81803D80 begin */
 extern WidgetSelection_DirectionAngles D_81805D48;
+// PORT: the data after the four angles: a debug string (0x81805D58), then three text styles (0x81805D70, 0x81805D8C,
+// 0x81805DA8) that the menus' text records point at. Named so the lifter ends D_81805D48 at its four angles: grown
+// over the styles as angles, their bytes came out word-swapped.
+extern u8 D_81805D58[];
+extern WidgetStyle D_81805D70[];
+__attribute__((used)) static void *const sFragment4DataSplits[] = { D_81805D58, D_81805D70 };
 
 
 s32 func_81803D80(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    WidgetSelectionScript *script = arg0; // PORT: typed
     s32 wrap;
     s32 mask;
     Vec2s origin;
@@ -755,39 +749,39 @@ s32 func_81803D80(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     f32 best_angle;
     f32 distance;
     f32 best_distance;
-    u8 *node;
+    WidgetSelectionNode *node;
     s32 pad0; // FAKE: unreferenced; together with pad1 it sets the 0xB0 frame and the
     s32 pad1; // FAKE: spill offsets of the locals above.
 
     // Bit 29 of the selected-node word: set when the menu grants free cursor movement.
-    wrap = (*(u32 *)((u8 *)arg0 + 16) << 2) >> 31;
+    wrap = WIDGET_SELECTION_HIDE_MASKED(script->flags);
     mask = arg3;
     index = arg1;
     if (!wrap) {
         mask = 0;
     }
     while (1) {
-        node = *(u8 **)arg0 + index * 24 - 24;
-        next = *(u8 *)(node + arg2 + 1);
+        node = &script->nodes[index - 1];
+        next = node->neighbors[arg2];
         if (next <= 0) {
             break;
         }
         index = next;
-        if (!(mask & (1 << (next + 0x1F)))) {
+        if (!(mask & (1 << ((next + 0x1F) & 0x1F)))) {
             break;
         }
     }
 
-    if (wrap && ((mask & (1 << (index + 0x1F))) || (arg1 == index))) {
-        func_81801EC0(*(u8 **)arg0 + arg1 * 24 - 18, (u8 *)&origin);
+    if (wrap && ((mask & (1 << ((index + 0x1F) & 0x1F))) || (arg1 == index))) {
+        func_81801EC0((u8 *)&script->nodes[arg1 - 1].rect, (u8 *)&origin);
         best_angle = 100.0f;
         best = arg1;
         best_distance = D_81805F78;
-        for (i = 1; i <= *(u8 *)((u8 *)arg0 + 4); i++) {
+        for (i = 1; i <= script->count; i++) {
             angles = D_81805D48;
-            node = *(u8 **)arg0 + i * 24 - 24;
-            if ((i != arg1) && (!(mask & (1 << (i + 0x1F))))) {
-                func_81801EC0(node + 6, (u8 *)&center);
+            node = &script->nodes[i - 1];
+            if ((i != arg1) && (!(mask & (1 << ((i + 0x1F) & 0x1F))))) {
+                func_81801EC0((u8 *)&node->rect, (u8 *)&center);
                 func_81801878((u8 *)&delta, (u8 *)&center, (u8 *)&origin);
                 angle = WidgetSelection_AngleDifference(angles.angles[arg2], func_81801748(&delta));
                 if (angle > 0.0f) {
@@ -827,7 +821,7 @@ s32 func_81803D80(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     // Bit 29 of the flags word: (word << 2) >> 31 is 0 or -1, and != 0 makes the
     // test a boolean. Splitting the shift from the sign comparison (rather than
     // comparing `word << 2` directly) yields the load in $t7 and the shift in $t9.
-    return ((*(s32 *)((u8 *)arg0 + 16) << 2) >> 31) != 0 && (mask & (1 << (index + 0x1F))) ? arg1 : index;
+    return WIDGET_SELECTION_HIDE_MASKED(script->flags) && (mask & (1 << ((index + 0x1F) & 0x1F))) ? arg1 : index;
 }
 /* mkdraft:func_81803D80 end */
 
@@ -842,47 +836,48 @@ s32 func_81803D80(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern s32 func_81803D80(void *, s32, s32, s32);
 
 
-s32 func_81804088(void *arg0, u8 *arg1) {
+s32 func_81804088(void *arg0, void *arg1) {
+    WidgetSelectionScript *script = arg0; // PORT: typed
     s32 current_value;
     u16 buttons;
-    u8 *volatile entry;
+    WidgetSelectionNode *volatile entry;
     s32 mask;
     s32 selection;
     u8 *value;
     s32 result;
     s32 index;
 
-    buttons = *(u16 *)(arg1 + 0x16);
+    buttons = ((Fragment4StateView *)arg1)->unk_16;
     mask = WidgetSelection_GetMask(arg0, arg1);
     if (!func_81804A20(arg1)) {
         return 0;
     }
     selection = -1;
-    if (*(void **)arg0 != NULL) {
+    if (script->nodes != NULL) {
         value = WidgetSelection_GetValuePointer(arg0, arg1);
-        if (*value == 0 || *(u8 *)((u8 *)arg0 + 4) < *value) {
-            *value = *(u8 *)((u8 *)arg0 + 5);
+        if (*value == 0 || script->count < *value) {
+            *value = script->initial;
         }
-        if (((Fragment4SelectionFlags *)((u8 *)arg0 + 16))->hide_masked_selection) {
-            if (*value < 0x20 && (mask & (1 << (*value + 0x1F)))) {
-                *value = *(u8 *)((u8 *)arg0 + 5);
+        if (WIDGET_SELECTION_HIDE_MASKED(script->flags)) {
+            if (*value < 0x20 && (mask & (1 << ((*value + 0x1F) & 0x1F)))) {
+                *value = script->initial;
             }
         }
         // Selected entry. No statement in this function reads the pointer.
-        entry = *(u8 **)arg0 + *value * 24 - 24;
+        entry = &script->nodes[*value - 1];
         switch (func_81803AE4(buttons)) {
         case 1:
-            if (*(void **)((u8 *)arg0 + 0x14) != NULL) {
-                if (mask & (1 << (*value + 0x1F))) {
+            if (script->callback != NULL) {
+                if (mask & (1 << ((*value + 0x1F) & 0x1F))) {
                     func_800226C0(5);
                 } else {
-                    ((Fragment4SelectionCallback) * (void **)((u8 *)arg0 + 0x14))(arg1, *value);
+                    script->callback(arg1, *value);
                 }
             }
             return *value;
         case -1:
-            if (*(void **)((u8 *)arg0 + 0x14) != NULL) {
-                ((Fragment4SelectionCallback) * (void **)((u8 *)arg0 + 0x14))(arg1, -1);
+            if (script->callback != NULL) {
+                script->callback(arg1, -1);
             }
             return -1;
         }
@@ -907,8 +902,8 @@ s32 func_81804088(void *arg0, u8 *arg1) {
     } else {
         index = func_81803AE4(buttons);
         if (index != 0) {
-            if (*(void **)((u8 *)arg0 + 0x14) != NULL) {
-                ((Fragment4SelectionCallback) * (void **)((u8 *)arg0 + 0x14))(arg1, index);
+            if (script->callback != NULL) {
+                script->callback(arg1, index);
             }
         }
         return index;
@@ -919,107 +914,67 @@ s32 func_81804088(void *arg0, u8 *arg1) {
 /* mkdraft:func_818042E4 begin */
 
 
+// Draws a selection script's entries: the textures of every entry, then the texts, with the selected entry (when
+// arg4 is set and it is not masked) drawn last in variant 1. Masked entries use variant 2.
+// PORT: rewritten over WidgetSelectionScript/WidgetSelectionNode (the N64 code walked 0x18-byte nodes).
 void func_818042E4(void *arg0, u8 *arg1, void *arg2, f32 arg3, s32 arg4) {
-    s32 temp_v0;
-    s32 var_a3;
-    s32 var_a3_2;
-    s32 var_s0;
-    s32 var_s1_2;
-    s32 var_s4;
-    u8 *temp_a0;
-    u8 *temp_a0_2;
-    u8 *temp_a0_3;
-    u8 *temp_a0_4;
-    u8 var_s1;
-    void *temp_v0_2;
-    void *temp_v0_3;
-    void *var_s3;
+    WidgetSelectionScript *script = arg0;
+    WidgetSelectionNode *selected = NULL;
+    s32 mask = 0;
+    s32 i;
+    u8 value;
 
-    var_s3 = NULL;
-    var_s4 = 0;
-    if (*(s32 *)((u8 *)(arg0) + 0) != 0) {
-        if (arg2 != NULL) {
-            var_s1 = *WidgetSelection_GetValuePointer(arg0, arg2);
-            temp_v0 = WidgetSelection_GetMask(arg0, arg2);
-            var_s4 = temp_v0;
-            if (((s32) var_s1 <= 0) || ((s32) *(u8 *)((u8 *)(arg0) + 4) < (s32) var_s1)) {
-                var_s1 = *(u8 *)((u8 *)(arg0) + 5);
-            }
-            if ((arg4 != 0) && (((s32) var_s1 >= 0x20) || !((1 << (var_s1 + 0x1F)) & temp_v0))) {
-                var_s3 = (*(s32 *)((u8 *)(arg0) + 0) + (var_s1 * 0x18)) - 0x18;
-            }
-        }
-        var_s0 = 1;
-        var_s1_2 = 0x18;
-        if ((s32) *(u8 *)((u8 *)(arg0) + 4) > 0) {
-            do {
-                temp_v0_2 = (*(s32 *)((u8 *)(arg0) + 0) + var_s1_2) - 0x18;
-                if (temp_v0_2 != var_s3) {
-                    temp_a0 = *(u8 **)((u8 *)(temp_v0_2) + 0x14);
-                    if (temp_a0 != NULL) {
-                        if ((1 << (var_s0 + 0x1F)) & var_s4) {
-                            var_a3 = 2;
-                        } else {
-                            var_a3 = 0;
-                        }
-                        func_81803A74(temp_a0, arg1, arg3, var_a3);
-                    }
-                }
-                var_s0 += 1;
-                var_s1_2 += 0x18;
-            } while ((s32) *(u8 *)((u8 *)(arg0) + 4) >= var_s0);
-            var_s0 = 1;
-        }
-        if (var_s3 != NULL) {
-            temp_a0_2 = *(u8 **)((u8 *)(var_s3) + 0x14);
-            if (temp_a0_2 != NULL) {
-                func_81803A74(temp_a0_2, arg1, arg3, 1);
-            }
-        }
-        func_800498C4();
-        func_8004972C(0xFF, 0xFF, 0xFF, (s32) (255.0f * arg3));
-        if (var_s1_2) {
-            // karodo
-        }
-        if ((s32) *(u8 *)((u8 *)(arg0) + 4) > 0) {
-            var_s1_2 = 0x18;
-            do {
-                temp_v0_3 = (*(s32 *)((u8 *)(arg0) + 0) + var_s1_2) - 0x18;
-                if (temp_v0_3 != var_s3) {
-                    temp_a0_3 = *(u8 **)((u8 *)(temp_v0_3) + 0x10);
-                    if (temp_a0_3 != NULL) {
-                        if ((1 << (var_s0 + 0x1F)) & var_s4) {
-                            var_a3_2 = 2;
-                        } else {
-                            var_a3_2 = 0;
-                        }
-                        WidgetText_DrawRecordList(temp_a0_3, arg1, arg3, var_a3_2);
-                    }
-                }
-                var_s0 += 1;
-                var_s1_2 += 0x18;
-            } while ((s32) *(u8 *)((u8 *)(arg0) + 4) >= var_s0);
-        }
-        if (var_s3 != NULL) {
-            temp_a0_4 = *(u8 **)((u8 *)(var_s3) + 0x10);
-            if (temp_a0_4 != NULL) {
-                WidgetText_DrawRecordList(temp_a0_4, arg1, arg3, 1);
-            }
-        }
-        func_800499EC();
+    if (script->nodes == NULL) {
+        return;
     }
+    if (arg2 != NULL) {
+        value = *WidgetSelection_GetValuePointer(arg0, arg2);
+        mask = WidgetSelection_GetMask(arg0, arg2);
+        if (value == 0 || script->count < value) {
+            value = script->initial;
+        }
+        if (arg4 != 0 && (value >= 0x20 || !((1 << ((value + 0x1F) & 0x1F)) & mask))) {
+            selected = &script->nodes[value - 1];
+        }
+    }
+    for (i = 1; i <= script->count; i++) {
+        WidgetSelectionNode *node = &script->nodes[i - 1];
+        if (node != selected && node->textures != NULL) {
+            func_81803A74((u8 *)node->textures, arg1, arg3, ((1 << ((i + 0x1F) & 0x1F)) & mask) ? 2 : 0);
+        }
+    }
+    if (selected != NULL && selected->textures != NULL) {
+        func_81803A74((u8 *)selected->textures, arg1, arg3, 1);
+    }
+    func_800498C4();
+    func_8004972C(0xFF, 0xFF, 0xFF, (s32)(255.0f * arg3));
+    for (i = 1; i <= script->count; i++) {
+        WidgetSelectionNode *node = &script->nodes[i - 1];
+        if (node != selected && node->texts != NULL) {
+            WidgetText_DrawRecordList((u8 *)node->texts, arg1, arg3, ((1 << ((i + 0x1F) & 0x1F)) & mask) ? 2 : 0);
+        }
+    }
+    if (selected != NULL && selected->texts != NULL) {
+        WidgetText_DrawRecordList((u8 *)selected->texts, arg1, arg3, 1);
+    }
+    func_800499EC();
 }
 /* mkdraft:func_818042E4 end */
 
-void WidgetSelection_DrawMarker(u8 *script, void *origin, s32 selected, f32 weight, s32 active) {
+extern void Ui_DrawAnimatedTextureMarker(s16, s16);
+extern void func_8004AF18(s32, s32);
+extern void func_8004B314(s32 arg0, s32 arg1, s32 arg2, s32 arg3); // PORT: as defined in src/4AC10.c
+extern void func_8004B2CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6, s32 arg7); // PORT: as defined in src/4AC10.c
+void WidgetSelection_DrawMarker(void *arg0, void *origin, s32 selected, f32 weight, s32 active) {
+    WidgetSelectionScript *script = arg0; // PORT: typed
     Rect818017A8 rect;
 
-    if (*(void **)script != NULL) {
-        rect = *(Rect818017A8 *)(*(u8 **)script + selected * 24 - 18);
+    if (script->nodes != NULL) {
+        rect = script->nodes[selected - 1].rect;
         func_81801854((u8 *)&rect, (u8 *)&rect, origin);
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255.0f * weight);
-        if (*(u32 *)(script + 16) >> 31) {
+        if (WIDGET_SELECTION_MARKER_ICON(script->flags)) {
             if (active) {
                 Ui_DrawAnimatedTextureMarker(rect.x, rect.y);
             } else {

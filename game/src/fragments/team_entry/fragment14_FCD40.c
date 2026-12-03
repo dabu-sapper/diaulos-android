@@ -1,56 +1,49 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment14.h"
-#include "44E70.h"
-#include "47580.h"
-#include "4CC20.h"
-#include "audio_cue_dispatch.h"
-#include "fragments/menu_widget_library/fragment11.h"
-
-
-void func_81304BB0(u8 *arg0, s32 arg1) {
-    u8 sp30[8];
-    u8 sp28[8];
+void func_81304BB0(Fragment14ConfirmPanel *arg0, s32 arg1) {
+    s16 sp30[4];
+    s16 sp28[4];
     f32 sp24;
 
-    sp24 = *(f32 *)(arg0 + 0xC);
-    *(f32 *)(arg0 + 0xC) = 0.0f;
-    Fragment14_InterpolatePanelRectangle(arg0, sp30);
-    *(f32 *)(arg0 + 0xC) = 16.0f;
-    Fragment14_InterpolatePanelRectangle(arg0, sp28);
+    sp24 = arg0->unk_0C;
+    arg0->unk_0C = 0.0f;
+    Fragment14_InterpolatePanelRectangle(arg0, (u8 *)sp30);
+    arg0->unk_0C = 16.0f;
+    Fragment14_InterpolatePanelRectangle(arg0, (u8 *)sp28);
     if (arg1 != 0) {
         func_81609A90(sp30, sp28);
     } else {
         func_81609A90(sp28, sp30);
     }
-    *(f32 *)(arg0 + 0xC) = sp24;
+    arg0->unk_0C = sp24;
 }
 
-void func_81304C3C(u8 *arg0, s32 arg1, s32 arg2) {
-    arg0[0x1A] = 0;
-    *(s32 *)arg0 = arg1;
-    arg0[0x19] = (u8)arg2;
-    *(f32 *)(arg0 + 0x10) = 0.0f;
-    *(f32 *)(arg0 + 0x0C) = 0.0f;
+void func_81304C3C(Fragment14ConfirmPanel *arg0, struct Fragment14State *arg1, s32 arg2) {
+    arg0->state = 0;
+    arg0->owner = arg1;
+    arg0->controller = (u8)arg2;
+    arg0->unk_10 = 0.0f;
+    arg0->unk_0C = 0.0f;
 }
 
-const u32 D_81312470[2] = {0x00220002, 0x00010000};
+Frag14Entry D_81312470[1] = { { 0x22, 2, 1, 0 } };
 
 
-void func_81304C58(u8 *arg0, u8 *arg1) {
+void func_81304C58(Fragment14ConfirmPanel *arg0, u8 *arg1) {
     if (arg1 == NULL) {
-        *(s32 *)(arg0 + 0x14) = 0;
+        arg0->unk_14 = 0;
     } else {
-        *(UnkStruct8_81304C58 *)(arg0 + 4) = *(UnkStruct8_81304C58 *)arg1;
+        memcpy(arg0->origin, arg1, sizeof(arg0->origin));
     }
-    switch (arg0[0x1A]) {
+    switch (arg0->state) {
         case 0:
         case 5:
-            *(f32 *)(arg0 + 0xC) = 0.0f;
+            arg0->unk_0C = 0.0f;
             /* fall through */
         case 4:
-            arg0[0x1A] = 1;
-            arg0[0x18] = 0;
+            arg0->state = 1;
+            arg0->cursor = 0;
             break;
         case 1:
         case 2:
@@ -59,24 +52,23 @@ void func_81304C58(u8 *arg0, u8 *arg1) {
     }
     func_81304BB0(arg0, 1);
 }
-
-f32 Fragment14_InterpolatePanelRectangle(u8 *arg0, u8 *arg1) {
+f32 Fragment14_InterpolatePanelRectangle(Fragment14ConfirmPanel *arg0, u8 *arg1) {
     f32 progress;
     u8 *origin;
 
-    origin = (u8 *)(arg0 + 4);
+    origin = (u8 *)arg0->origin;
     progress = 1.0f;
     /* Keep the integer divisor: IDO lowers / 16.0f differently. */
-    switch (arg0[0x1A]) {
+    switch (arg0->state) {
     case 1:
-        progress = *(f32 *)(arg0 + 0xC) / 16;
+        progress = arg0->unk_0C / 16;
         break;
     case 0:
     case 3:
     case 4:
     case 5:
-        progress = *(f32 *)(arg0 + 0xC) / 16;
-        switch (arg0[0x18]) {
+        progress = arg0->unk_0C / 16;
+        switch (arg0->cursor) {
         case 0:
             origin = func_81609530(0);
             break;
@@ -97,102 +89,101 @@ f32 Fragment14_InterpolatePanelRectangle(u8 *arg0, u8 *arg1) {
     return progress;
 }
 
-s32 func_81304E14(u8 *arg0) {
-    *(f32 *)(arg0 + 0xC) = 0.0f;
+s32 func_81304E14(Fragment14ConfirmPanel *arg0) {
+    arg0->unk_0C = 0.0f;
     return 0;
 }
 
 f32 func_816092FC(void);
-s32 func_81304E24(u8 *arg0) {
-    *(f32 *)(arg0 + 0xC) += func_816092FC();
-    if (*(f32 *)(arg0 + 0xC) >= 16.0f) {
-        *(f32 *)(arg0 + 0xC) = 16.0f;
-        arg0[0x1A] = 2;
+s32 func_81304E24(Fragment14ConfirmPanel *arg0) {
+    arg0->unk_0C += func_816092FC();
+    if (arg0->unk_0C >= 16.0f) {
+        arg0->unk_0C = 16.0f;
+        arg0->state = 2;
     }
     return 1;
 }
 
-s32 Fragment14_UpdatePanelInput(u8 *arg0) {
+extern void func_800226C0(s32);
+s32 Fragment14_UpdatePanelInput(Fragment14ConfirmPanel *arg0) {
     u16 pressed;
     ControllerState *controller;
 
-    controller = &D_800CE060[arg0[0x19]];
-    *(f32 *)(arg0 + 0xC) = 16.0f;
+    controller = &D_800CE060[arg0->controller];
+    arg0->unk_0C = 16.0f;
     pressed = controller->buttonsRepeat;
     if (pressed & 0x8000) {
-        switch (arg0[0x18]) {
+        switch (arg0->cursor) {
         case 0:
-            if (func_81302290(*(void **)arg0) >= 10) {
+            if (func_81302290(arg0->owner) >= 10) {
                 func_800226C0(5);
-                arg0[0x1A] = 3;
+                arg0->state = 3;
                 break;
             }
             /* fall through */
         case 1:
         case 2:
             func_800226C0(0xA3);
-            arg0[0x1A] = 4;
+            arg0->state = 4;
             func_81304BB0(arg0, 0);
             break;
         case 3:
             func_800226C0(3);
-            arg0[0x1A] = 4;
+            arg0->state = 4;
             func_81304BB0(arg0, 0);
             break;
         }
     } else if (pressed & 0x4000) {
-        arg0[0x18] = 3;
+        arg0->cursor = 3;
         func_800226C0(3);
-        arg0[0x1A] = 4;
+        arg0->state = 4;
         func_81304BB0(arg0, 0);
     } else if (pressed & 0x400) {
-        if (arg0[0x18] < 3) {
-            arg0[0x18]++;
+        if (arg0->cursor < 3) {
+            arg0->cursor++;
             func_800226C0(1);
         }
     } else if (pressed & 0x800) {
-        if (arg0[0x18] > 0) {
-            arg0[0x18]--;
+        if (arg0->cursor > 0) {
+            arg0->cursor--;
             func_800226C0(1);
         }
     }
     return 1;
 }
 
-extern s32 func_81311C70(void *arg0, void *arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/fragments/team_entry/fragment14_109280.c
-s32 func_8130500C(u8 *arg0) {
+s32 func_8130500C(Fragment14ConfirmPanel *arg0) {
     s32 result;
 
-    result = func_81311C70(*(s32 *)arg0 + 0x74, D_81311F40, arg0[0x19], -1);
-    *(f32 *)(arg0 + 0xC) = 16.0f;
+    result = func_81311C70(&arg0->owner->menu, D_81311F40, arg0->controller, -1);
+    arg0->unk_0C = 16.0f;
     if (result == 0) {
         goto done;
     }
-    arg0[0x1A] = 2;
+    arg0->state = 2;
 done:
     return 1;
 }
 
-s32 func_81305068(void *arg0) {
-    (*(f32 *)((u8 *)(arg0) + (0xC))) = (f32) ((*(f32 *)((u8 *)(arg0) + (0xC))) - func_816092FC());
-    if ((*(f32 *)((u8 *)(arg0) + (0xC))) <= 0.0f) {
-        (*(f32 *)((u8 *)(arg0) + (0xC))) = 0.0f;
-        (*(s8 *)((u8 *)(arg0) + (0x1A))) = 5;
+s32 func_81305068(Fragment14ConfirmPanel *arg0) {
+    arg0->unk_0C = (f32) (arg0->unk_0C - func_816092FC());
+    if (arg0->unk_0C <= 0.0f) {
+        arg0->unk_0C = 0.0f;
+        arg0->state = 5;
     }
     return 1;
 }
 
-s32 func_813050C0(u8 *arg0) {
-    *(f32 *)(arg0 + 0xC) = 0.0f;
+s32 func_813050C0(Fragment14ConfirmPanel *arg0) {
+    arg0->unk_0C = 0.0f;
     return 0;
 }
-
-void Fragment14_UpdatePanelState(u8 *arg0, void *arg1) {
+void Fragment14_UpdatePanelState(Fragment14ConfirmPanel *arg0, void *arg1) {
     s16 rectangle[4];
     s32 active;
 
     active = 0;
-    switch (arg0[0x1A]) {
+    switch (arg0->state) {
     case 0:
         active = func_81304E14(arg0);
         break;
@@ -215,8 +206,18 @@ void Fragment14_UpdatePanelState(u8 *arg0, void *arg1) {
     Fragment14_InterpolatePanelRectangle(arg0, (u8 *)&rectangle);
     func_81600A34(arg1, arg0, active, rectangle[0], rectangle[1], rectangle[2], rectangle[3]);
 }
-
+extern Gfx *D_800D0510;
+// PORT: D_80094D90 is declared in a header
+extern void Gfx_FillRectRgb(s16, s16, s16, s16, u8, u8, u8);
+extern void func_800498C4(void);
+extern void func_800496A4(s32, s32);
+extern void func_8004989C(s32);
+extern void func_8004972C(s32, s32, s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
+extern void func_800495BC(s32, s32, const char *, ...);
+extern void func_800495F8(s32, s32, s32, const char *, ...);
+extern void func_800499EC(void);
+extern void func_81607408(void);
 void Fragment14_DrawPanelContents(Fragment14PanelRect *rectangle, f32 arg1, s32 arg2, f32 *arg3, void *arg4) {
     s32 lower_height;
     s32 lower_y;
@@ -254,30 +255,29 @@ void Fragment14_DrawPanelContents(Fragment14PanelRect *rectangle, f32 arg1, s32 
     }
     func_81607408();
 }
-
-void Fragment14_DrawSelectionPanel(u8 *arg0, void *arg1) {
+void Fragment14_DrawSelectionPanel(Fragment14ConfirmPanel *arg0, void *arg1) {
     u8 rectangle[8];
     f32 progress;
     f32 opacity;
 
-    if (arg0[0x1A] != 0 && func_81600DA8(arg1, arg0) != 0) {
+    if (arg0->state != 0 && func_81600DA8(arg1, arg0) != 0) {
         progress = Fragment14_InterpolatePanelRectangle(arg0, (u8 *)rectangle);
         if (progress > 0.5f) {
             opacity = (progress - 0.5f) * 2.0f;
         } else {
             opacity = 0.0f;
         }
-        Fragment14_DrawPanelContents((Fragment14PanelRect *)rectangle, opacity, arg0[0x18], (f32 *)(arg0 + 0x10),
-            *(void **)(*(u8 **)(*(u8 **)arg0 + 0x1A148) + 0x940));
+        Fragment14_DrawPanelContents((Fragment14PanelRect *)rectangle, opacity, arg0->cursor, &arg0->unk_10,
+            arg0->owner->data->unk_940);
     }
 }
 
-s32 Fragment14_GetPanelResult(u8 *arg0) {
+s32 Fragment14_GetPanelResult(Fragment14ConfirmPanel *arg0) {
     s32 index;
 
-    if (arg0[0x1A] != 5) {
+    if (arg0->state != 5) {
         return 0;
     }
-    index = arg0[0x18];
+    index = arg0->cursor;
     return index >= 3 ? -1 : index + 1;
 }

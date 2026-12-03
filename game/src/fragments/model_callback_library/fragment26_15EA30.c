@@ -1,14 +1,7 @@
 #include "global.h"
 #include "fragment26.h"
-#include "fragments/battle_engine/fragment79.h"
-#include "3E40.h"
-#include "3FBE0.h"
-#include "geo.h"
 
-extern u32 D_80128C00;
-extern u32 D_80128C30;
-extern u32 D_80128C34;
-extern u32 D_80128C38;
+
 u32 ParticleGfx_GetFrameDivisor(s32 arg0) {
     u32 ret = D_80128C00;
     switch (arg0) {
@@ -150,6 +143,7 @@ u8 func_810009C0(s32 count, u8 *times, u8 *values, u8 frame) {
 }
 
 // PORT: Util_Malloc is declared in port_types.h
+// PORT: Util_Free is declared in port_types.h
 
 u8 *func_81000E54(u8 *dest, ParticleSplineFive26 *settings, u32 frame) {
     u8 *times;
@@ -244,7 +238,7 @@ u8 *func_8100107C(u8 *dest, ParticleSplineColors26 *settings, u32 frame) {
 }
 
 
-Gfx *func_8100124C(Gfx *gfx, void *texture, u32 metadata, s32 tmem, s32 tile) {
+Gfx *func_8100124C(Gfx *gfx, void *texture, void *metadata, s32 tmem, s32 tile) { // PORT: metadata is a pointer (was u32)
     ParticleTextureTile26 *settings = (ParticleTextureTile26 *)metadata;
 
     switch (settings->format) {
@@ -351,16 +345,17 @@ Gfx *func_81001F14(Gfx *gfx, ParticleTextureSettings26 *settings, s32 format, s3
     return gfx;
 }
 
+extern Func810033DCGlobalG2 *D_8009491C;
 
 void func_810020E0(Gfx *gfx, ParticleCombineFields26 *values, s32 mode, u8 selector) {
-    S1_unk_D_86002F58_004_000 *context;
+    ParticleCombineContext26 *context;
 
     gfx->words.w0 = ((((values->colorA0 & 15) << 20) | ((values->colorC0 & 31) << 15) |
                       ((values->alphaA0 & 7) << 12) | ((values->alphaC0 & 7) << 9) |
                       ((values->colorA1 & 15) << 5) | (values->colorC1 & 31)) & 0xFFFFFF) | 0xFC000000;
     if (mode == 1) {
-        context = (S1_unk_D_86002F58_004_000 *)D_8009491C;
-        if (context->modelId == 0xDB && selector == 4) {
+        context = (ParticleCombineContext26 *)D_8009491C;
+        if (((S1_unk_D_86002F58_004_000 *)context)->modelId == 0xDB && selector == 4) { // PORT: typed (N64 +0x1A)
             gfx->words.w1 = _SHIFTL(values->colorB0, 28, 4) | _SHIFTL(values->colorD0, 15, 3) |
                             _SHIFTL(values->alphaB0, 12, 3) | _SHIFTL(values->alphaD0, 9, 3) |
                             _SHIFTL(values->colorB1, 24, 4) | _SHIFTL(values->alphaA1, 21, 3) |
@@ -368,7 +363,7 @@ void func_810020E0(Gfx *gfx, ParticleCombineFields26 *values, s32 mode, u8 selec
                             _SHIFTL(values->alphaB1, 3, 3) | _SHIFTL(values->alphaD1, 0, 3);
             return;
         }
-        if (context->materialAlpha == 0xFF) {
+        if (((S1_unk_D_86002F58_004_000 *)context)->materialAlpha == 0xFF) { // PORT: typed (N64 +0x1D)
             gfx->words.w1 = _SHIFTL(values->colorB0, 28, 4) | _SHIFTL(values->colorD0, 15, 3) |
                             _SHIFTL(values->alphaB0, 12, 3) | _SHIFTL(values->alphaD0, 9, 3) |
                             _SHIFTL(values->colorB1, 24, 4) | _SHIFTL(7, 21, 3) | _SHIFTL(7, 18, 3) |
@@ -391,7 +386,7 @@ void func_810020E0(Gfx *gfx, ParticleCombineFields26 *values, s32 mode, u8 selec
 extern s32 func_84100054(u8 *, s32);
 s32 func_810023AC(Func810023ACRangeA *arg0, u8 *arg1, Func810023ACContextA *arg2) {
     s32 result = 0;
-    Func810023ACRangeA *range = *(Func810023ACRangeA **)((u8 *)arg0 + 4);
+    Func810023ACRangeA *range = (Func810023ACRangeA *)((DispatchLayer26 *)arg0)->animation; // PORT: typed (was the word at N64 +4)
     if (range != NULL) {
         s16 denominator = range->second;
         s16 selector = range->first;
@@ -401,8 +396,8 @@ s32 func_810023AC(Func810023ACRangeA *arg0, u8 *arg1, Func810023ACContextA *arg2
             } else {
                 result = ParticleGfx_GetFrameDivisor(selector);
             }
-        } else if (arg2 != NULL && arg2->flag != NULL) {
-            result = (arg2->value >> 16) / selector;
+        } else if (arg2 != NULL && ((S1_unk_D_86002F58_004_000 *)arg2)->unk_040.unk_04 != NULL) { // PORT: typed (N64 +0x44)
+            result = (((S1_unk_D_86002F58_004_000 *)arg2)->unk_040.unk_08 >> 16) / selector; // PORT: typed (N64 +0x48)
         } else if (arg1 != NULL) {
             result = ((Func810023ACInputA *)arg1)->value / selector;
         }
@@ -410,14 +405,123 @@ s32 func_810023AC(Func810023ACRangeA *arg0, u8 *arg1, Func810023ACContextA *arg2
     return result;
 }
 
-typedef struct { u8 r; u8 g; u8 b; u8 a; } DispatchEnv26;
 
 
+// PORT: a model's material layers (a geo display-list node's callback data) are raw model data: big-endian
+// records whose pointers are N64 addresses. They are converted once into host records of the same types,
+// cached by source address. Data that is not raw (C or lifted) is already in host form.
+#include "data_lift.h"
+static s32 sF26Native;
+static void *Port_F26Link(const u8 *rec, s32 k) {
+    if (sF26Native) {
+        return ((void *const *)rec)[k];
+    }
+    {
+        u32 link = Port_ReadBE32(rec + k * 4);
+        return link != 0 ? (void *)func_80003240(link) : NULL;
+    }
+}
+static void *Port_F26Calloc(size_t size) {
+    extern void *calloc(size_t, size_t);
+    return calloc(1, size);
+}
+static ParticleTextureTile26 *Port_F26Tile(const u8 *p) {
+    ParticleTextureTile26 *t;
+    if (p == NULL) return NULL;
+    t = Port_F26Calloc(sizeof(*t));
+    memcpy(t, p, 8);
+    t->width = (s16)Port_ReadBE16(p + 8);
+    t->height = (s16)Port_ReadBE16(p + 10);
+    return t;
+}
+static s16 *Port_F26Halves(const u8 *p, s32 count) {
+    s16 *v;
+    s32 i;
+    if (p == NULL || count <= 0) return NULL;
+    v = Port_F26Calloc(count * sizeof(s16));
+    for (i = 0; i < count; i++) v[i] = (s16)Port_ReadBE16(p + i * 2);
+    return v;
+}
+static DispatchAnimation26 *Port_F26Animation(const u8 *p) {
+    DispatchAnimation26 *a;
+    const u8 *q;
+    if (p == NULL) return NULL;
+    a = Port_F26Calloc(sizeof(*a));
+    a->selector = (s16)Port_ReadBE16(p);
+    a->mode = (s16)Port_ReadBE16(p + 2);
+    a->tile = Port_F26Halves(Port_F26Link(p, 1), 6);
+    if ((q = Port_F26Link(p, 2)) != NULL) {
+        DispatchTrack26 *t = Port_F26Calloc(sizeof(*t));
+        t->type = (s16)Port_ReadBE16(q);
+        t->count = (s16)Port_ReadBE16(q + 2);
+        t->keys = (s16)Port_ReadBE16(q + 4);
+        t->times = Port_F26Halves(Port_F26Link(q, 2), t->keys > t->count ? t->keys : t->count);
+        t->prim = Port_F26Link(q, 3); // 5-byte records
+        t->env = Port_F26Link(q, 4);  // 4-byte records
+        a->track = t;
+    }
+    if ((q = Port_F26Link(p, 3)) != NULL) {
+        ParticleTextureSequence26 *sq = Port_F26Calloc(sizeof(*sq));
+        const u8 *list = Port_F26Link(q, 1);
+        u32 i;
+        sq->count = Port_ReadBE32(q);
+        sq->textures = Port_F26Calloc((sq->count ? sq->count : 1) * sizeof(void *));
+        for (i = 0; list != NULL && i < sq->count; i++) sq->textures[i] = Port_F26Link(list, i);
+        a->sequence = sq;
+    }
+    return a;
+}
+static DispatchLayer26 *Port_F26Layer(const u8 *p) {
+    DispatchLayer26 *l;
+    const u8 *q;
+    if (p == NULL) return NULL;
+    l = Port_F26Calloc(sizeof(*l));
+    if ((q = Port_F26Link(p, 0)) != NULL) {
+        l->base = Port_F26Calloc(sizeof(*l->base));
+        l->base->texture = Port_F26Link(q, 0);
+        l->base->unused4 = Port_ReadBE32(q + 4);
+        l->base->format = Port_F26Tile(Port_F26Link(q, 2));
+    }
+    l->animation = Port_F26Animation(Port_F26Link(p, 1));
+    if ((q = Port_F26Link(p, 2)) != NULL) {
+        l->color = Port_F26Calloc(sizeof(*l->color));
+        l->color->combine = Port_F26Link(q, 0); // 16 bytes
+        l->color->prim = Port_F26Link(q, 1);    // 5 bytes
+        l->color->env = Port_F26Link(q, 2);     // 4 bytes
+    }
+    if ((q = Port_F26Link(p, 3)) != NULL) {
+        l->geometry = Port_F26Calloc(sizeof(*l->geometry));
+        l->geometry->geometry = Port_ReadBE32(q);
+        l->geometry->s = Port_ReadBE16(q + 4);
+        l->geometry->t = Port_ReadBE16(q + 6);
+    }
+    return l;
+}
+static void *Port_F26Layers(void *data) {
+    static struct { void *src; DispatchLayers26 *out; } sCache[256];
+    static s32 sCount;
+    DispatchLayers26 *out;
+    s32 i;
 
+    if (data == NULL) return NULL;
+    if (!Port_VIsRaw(data) && !Lift_IsRaw(data)) return data; // already host records
+    for (i = 0; i < sCount; i++) {
+        if (sCache[i].src == data) return sCache[i].out;
+    }
+    sF26Native = 0;
+    out = Port_F26Calloc(sizeof(*out));
+    out->primary = Port_F26Layer(Port_F26Link(data, 0));
+    out->secondary = Port_F26Layer(Port_F26Link(data, 1));
+    if (sCount < 256) {
+        sCache[sCount].src = data;
+        sCache[sCount].out = out;
+        sCount++;
+    }
+    return out;
+}
 
-intptr_t func_810024E0(intptr_t address, void *layerData, // PORT: address is the display-list pointer (was s32)
-                        s32 mode, u8 *explicitObject, u8 selector) {
-    S1_unk_D_86002F58_004_000 *context;
+Gfx *func_810024E0(Gfx *address, void *layerData, s32 mode, u8 *explicitObject, u8 selector) { // PORT: the display list head is a pointer (was s32)
+    S1_unk_D_86002F58_004_000 *context; // PORT: the model being drawn (was DispatchContext26, N64 offsets)
     Gfx *gfx;
     DispatchObject26 *object;
     DispatchLayer26 *secondary;
@@ -426,20 +530,23 @@ intptr_t func_810024E0(intptr_t address, void *layerData, // PORT: address is th
     u8 alpha;
 
     context = NULL;
+    layerData = Port_F26Layers(layerData); // PORT: converts the raw model data
+    if (layerData == NULL) {
+        return address;
+    }
     primary = ((DispatchLayers26 *)layerData)->primary;
     secondary = ((DispatchLayers26 *)layerData)->secondary;
-    gfx = (Gfx *)address;
+    gfx = address;
     object = NULL;
     frame = 0;
     if (explicitObject == NULL) { context = (S1_unk_D_86002F58_004_000 *)D_8009491C; }
     if (mode == 0) {
         if (explicitObject != NULL) { object = (DispatchObject26 *)explicitObject; }
-        else { object = (DispatchObject26 *)context->unk_000.unk_14; }
+        else { object = (DispatchObject26 *)(intptr_t)context->unk_000.unk_14; } // PORT: typed (N64 +0x14)
     }
     if (primary != NULL) {
         if (primary->color != NULL) {
-            address = (intptr_t)primary->color->combine; /* Reuse the incoming carrier to preserve call scheduling. */
-            func_810020E0(gfx++, (ParticleCombineFields26 *)address, mode, selector);
+            func_810020E0(gfx++, (ParticleCombineFields26 *)primary->color->combine, mode, selector); // PORT: no reuse of the s32 carrier
             if (primary->animation == NULL || primary->animation->track == NULL) {
                 if (primary->color->prim != NULL) {
                     gDPPipeSync(gfx++);
@@ -539,10 +646,10 @@ intptr_t func_810024E0(intptr_t address, void *layerData, // PORT: address is th
                 }
                 if (track->env != NULL) {
                     u8 envBuffer[4];
-                    DispatchEnv26 *env;
+                    Color_RGBA8 *env;
                     if (type == 0) { env = &track->env[index]; }
-                    else if (track->type == 1) { env = (DispatchEnv26 *)func_81000894(envBuffer, track, index); }
-                    else if (track->type == 2) { env = (DispatchEnv26 *)func_8100107C(envBuffer, (ParticleSplineColors26 *)track, index); }
+                    else if (track->type == 1) { env = (Color_RGBA8 *)func_81000894(envBuffer, track, index); }
+                    else if (track->type == 2) { env = (Color_RGBA8 *)func_8100107C(envBuffer, (ParticleSplineColors26 *)track, index); }
                     if (object == NULL) {
                         gDPSetEnvColor(gfx++, env->r, env->g, env->b, env->a);
                     } else if (func_84100054((u8 *)object, 8)) {
@@ -580,41 +687,42 @@ intptr_t func_810024E0(intptr_t address, void *layerData, // PORT: address is th
         if (((DispatchLayer26 **)layerData)[0]->base->texture != ((DispatchLayer26 **)layerData)[1]->base->texture) { tmem = 0x100; }
         gfx = func_81001F14(gfx, (ParticleTextureSettings26 *)((DispatchLayers26 *)layerData)->secondary, tmem, 1, frame);
     }
-    return (intptr_t)gfx;
+    return gfx;
 }
 
+extern Gfx *D_800D0510; // PORT: was s32
 void func_8100338C(s32 arg0, Func8100338CStateK *state) {
     if (arg0 == 5) {
-        D_800D0510 = (Gfx *)func_810024E0((intptr_t)D_800D0510, state->unk_14, 0, 0, state->unk_03);
+        D_800D0510 = func_810024E0(D_800D0510, state->unk_14, 0, 0, state->unk_03);
     }
 }
 
-
+extern Func810033DCGlobalG2 *D_8009491C;
 void func_810033DC(s32 arg0, Func8100338CStateK *state) {
     if (arg0 == 5) {
-        S1_unk_D_86002F58_004_000 *global = D_8009491C;
+        Func810033DCGlobalG2 *global = D_8009491C;
         Func8100338CStateK *temp = state;
         void *value = temp->unk_14;
-        if (global->textureMode == 0) {
-            D_800D0510 = (Gfx *)func_810024E0((intptr_t)D_800D0510, value, 1, 0, temp->unk_03);
+        if (((S1_unk_D_86002F58_004_000 *)global)->textureMode == 0) { // PORT: typed (N64 +0x1C)
+            D_800D0510 = func_810024E0(D_800D0510, value, 1, 0, temp->unk_03);
         }
     }
 }
 
 void func_8100343C(s32 arg0, Func8100338CStateK *state) {
     if (arg0 == 5) {
-        D_800D0510 = (Gfx *)func_810024E0((intptr_t)D_800D0510, state->unk_14, 2, 0, state->unk_03);
+        D_800D0510 = func_810024E0(D_800D0510, state->unk_14, 2, 0, state->unk_03);
     }
 }
 
-void func_8100348C(s32 arg0, s32 arg1) {
+void func_8100348C(u8 *arg0, void *arg1) { // PORT: both are pointers (were s32)
     s32 value = 0;
-    D_800D0510 = (Gfx *)func_810024E0((intptr_t)D_800D0510, arg1, 0, arg0, value);
+    D_800D0510 = func_810024E0(D_800D0510, arg1, 0, arg0, value);
 }
 
 void func_810034C0(s32 arg0, Func8100338CStateK *state) {
     if (arg0 == 5) {
-        D_800D0510 = (Gfx *)func_810024E0((intptr_t)D_800D0510, state->unk_14, 4, 0, state->unk_03);
+        D_800D0510 = func_810024E0(D_800D0510, state->unk_14, 4, 0, state->unk_03);
     }
 }
 
@@ -629,7 +737,7 @@ void func_81003510(s32 arg0) {
 }
 void func_81003524(s32 arg0, s32 arg1) { if (arg0 == 5) { arg1 = arg1; } }
 
-
+extern ParticleMeshCopy26 *D_80094920;
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 void func_8100352C(s32 event, void *node)
 {
@@ -641,9 +749,9 @@ void func_8100352C(s32 event, void *node)
     ParticleCopyShort26 locals;
     ParticleVertex26 *allocated;
     src = (ParticleVertex26 *)D_8009491C;
-    locals.object = (ParticleOpacityCopy26 *)((S1_unk_D_86002F58_004_000 *)src)->unk_000.unk_14;
-    locals.source = (ParticleVertex26 *)D_80094920->unk_20;
-    locals.count = D_80094920->unk_26;
+    locals.object = ((ParticleMeshContextCopy26 *)src)->object;
+    locals.source = (ParticleVertex26 *)D_80094920->vertices;
+    locals.count = D_80094920->count;
     allocated = (ParticleVertex26 *)Gfx_AllocDisplayList(locals.count * 16);
     i = 0;
     if (locals.count > 0)
@@ -673,7 +781,7 @@ void func_8100352C(s32 event, void *node)
     /* Keep the allocation result live here for the original IDO register
      * reservation. This side-effect-free check emits no instructions. */
     if (allocated != NULL) { }
-    gSPSegment(D_800D0510++, 15, osVirtualToPhysical(allocated));
+    gSPSegment((*((Gfx **)(&D_800D0510)))++, 15, osVirtualToPhysical(allocated));
   }
 }
 
@@ -706,13 +814,13 @@ void func_81003750(u8 *arg0, s32 arg1) {}
 
 void func_8100375C(u8 *arg0, s32 arg1) {}
 
-extern f32 D_80128C58;
+// PORT: D_80128C5C is declared in a header
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 // PORT: func_8003F498 is declared in port_types.h
-s32 func_81003768(s32 event, S1_unk_D_86002F58_004_000 *node) {
+s32 func_81003768(s32 event, u8 *node) {
     if (event == 2) {
-        Vec3f_SetComponentsDuplicate(&node->unk_030, D_80128C58, D_80128C58, D_80128C58);
-        func_8003F498((s32)node, ((u8 *)&D_80128C5C)[0], ((u8 *)&D_80128C5C)[1], ((u8 *)&D_80128C5C)[2], ((u8 *)&D_80128C5C)[3]);
+        Vec3f_SetComponentsDuplicate(&((S1_unk_D_86002F58_004_000 *)node)->unk_030, D_80128C58, D_80128C58, D_80128C58); // PORT: typed (was node + 0x30)
+        func_8003F498(node, ((u8 *)&D_80128C5C)[0], ((u8 *)&D_80128C5C)[1], ((u8 *)&D_80128C5C)[2], ((u8 *)&D_80128C5C)[3]); // PORT: a pointer (was cast to s32)
     }
     return 0;
 }

@@ -54,7 +54,7 @@ void func_818006FC(s32 arg0, s32 arg1, s32 arg2, f32 alpha, s16 arg4, s16 arg5) 
 
 // PORT: func_8004C990 is declared in port_types.h
 
-s32 func_818008E4(s32 arg0) {
+void *func_818008E4(s32 arg0) { // PORT: returns func_8004C990's pointer (was s32)
     switch (arg0) {
     case 7:
         return func_8004C990(0x14C, 0);

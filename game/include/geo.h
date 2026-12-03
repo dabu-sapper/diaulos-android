@@ -9,6 +9,7 @@
  */
 
 #include "global.h"
+#include "geo_camera.h" // PORT: the graph node and camera types (port split of 229E0.h)
 #include "color_adjustment.h"
 
 typedef Vec3s S1_Vec3s;
@@ -30,76 +31,6 @@ typedef struct S1_unk_D_86002F34_00C_060 S1_unk_D_86002F34_00C_060;
 typedef struct S1_unk_D_86002F34_00C_024 S1_unk_D_86002F34_00C_024;
 typedef struct S1_unk_D_86002F34_00C_018 S1_unk_D_86002F34_00C_018;
 typedef s32 (*S1_func_D_86002F34_000_010)(s32, struct S1_GraphNode*);
-struct S1_GraphNode {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
-    /* 0x03 */ u8 unk_03;
-    /* 0x04 */ struct S1_GraphNode* unk_04;
-    /* 0x08 */ struct S1_GraphNode* unk_08;
-    /* 0x0C */ struct S1_GraphNode* unk_0C; // first child; children are linked through unk_04/unk_08
-    /* 0x10 */ S1_func_D_86002F34_000_010 unk_10;
-    /* 0x14 */ void* unk_14;
-};
-struct S1_unk_D_86002F34_00C_040 {
-    /* 0x00 */ Mtx* mtx;
-    /* 0x04 */ f32 l;
-    /* 0x08 */ f32 r;
-    /* 0x0C */ f32 b;
-    /* 0x10 */ f32 t;
-    /* 0x14 */ f32 n;
-    /* 0x18 */ f32 f;
-    /* 0x1C */ f32 scale;
-};
-struct S1_unk_D_86002F34_00C_0CC {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ S1_Color_RGBA8_u32 color;
-    /* 0x08 */ u16 unk_08;
-    /* 0x0A */ u16 unk_0A;
-    /* 0x0C */ s16 unk_0C;
-    /* 0x0E */ s16 unk_0E;
-    /* 0x10 */ s16 unk_10;
-    /* 0x12 */ s16 unk_12;
-    /* 0x14 */ s16 unk_14;
-    /* 0x16 */ s16 unk_16;
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ s16 unk_1A;
-    /* 0x1C */ u8* texture;
-};
-struct S1_unk_D_86002F34_00C_024 {
-    /* 0x00 */ Mtx* mtx;
-    /* 0x04 */ u16 perspNorm;
-    /* 0x08 */ f32 fovy;
-    /* 0x0C */ f32 aspect;
-    /* 0x10 */ f32 near;
-    /* 0x14 */ f32 far;
-    /* 0x18 */ f32 scale;
-};
-struct S1_unk_D_86002F34_00C_060 {
-    /* 0x00 */ MtxF* p_mtxf;
-    /* 0x04 */ MtxF mtxf;
-    /* 0x44 */ LookAt* lookat;
-    /* 0x48 */ S1_Vec3f eye;
-    /* 0x54 */ S1_Vec3f at;
-    /* 0x60 */ S1_Vec3f up;
-};
-struct S1_unk_D_86002F34_00C_018 {
-    /* 0x00 */ Vp* vp;
-    /* 0x04 */ s16 x;
-    /* 0x06 */ s16 y;
-    /* 0x08 */ s16 width;
-    /* 0x0A */ s16 height;
-};
-struct S1_unk_D_86002F34_00C {
-    /* 0x00 */ S1_GraphNode unk_00;
-    /* 0x18 */ S1_unk_D_86002F34_00C_018 unk_18;	//	viewPort
-    /* 0x24 */ S1_unk_D_86002F34_00C_024 unk_24;	//	projection
-    /* 0x40 */ S1_unk_D_86002F34_00C_040 unk_40;
-    /* 0x60 */ S1_unk_D_86002F34_00C_060 unk_60;	//	camera
-    /* 0xCC */ S1_unk_D_86002F34_00C_0CC unk_CC;
-    /* 0xEC */ char unkEC[0x4];
-};
 typedef struct S1_unk_D_86002F34_alt2 S1_unk_D_86002F34_alt2;
 struct S1_unk_D_86002F34_alt2 {
     /* 0x00 */ S1_GraphNode unk_00;
@@ -268,77 +199,7 @@ struct S1_unk_func_80016B30_arg0 {
     /* 0x00 */ S1_Vec3s vec;
     /* 0x06 */ s16 unk_06;
 };
-typedef struct S1_unk_D_86002F58_004_000_040_raw S1_unk_D_86002F58_004_000_040_raw;
-typedef union S1_unk_D_86002F58_004_000_040_raw_08 S1_unk_D_86002F58_004_000_040_raw_08;
-union S1_unk_D_86002F58_004_000_040_raw_08 {
-    struct {
-        s16 unk_00;
-        s16 unk_02;
-    };
-    s32 raw;
-};
-struct S1_unk_D_86002F58_004_000_040_raw {
-    /* 0x00 */ s16 unk_00;
-    /* 0x04 */ S1_unk_D_86002F58_004_000_040_004* unk_04;
-    /* 0x08 */ S1_unk_D_86002F58_004_000_040_raw_08 unk_08;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ char unk10[0x2];
-    /* 0x12 */ u16 unk_12;
-};
-typedef struct S1_unk_D_86002F58_004_000_040 S1_unk_D_86002F58_004_000_040;
-typedef struct S1_unk_D_86002F58_004_000 S1_unk_D_86002F58_004_000;
-typedef struct S1_unk_D_86002F58_004_000_054 S1_unk_D_86002F58_004_000_054;
-typedef struct S1_unk_D_86002F58_004_000_0A8 S1_unk_D_86002F58_004_000_0A8;
-typedef struct S1_unk_D_86002F58_004_000_054_004 S1_unk_D_86002F58_004_000_054_004;
-struct S1_unk_D_86002F58_004_000_040 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x04 */ S1_unk_D_86002F58_004_000_040_004* unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C; // added to unk_08 per frame; ModelAnim_HasCrossedFrame tests its sign
-    /* 0x10 */ char unk10[0x2];
-    /* 0x12 */ u16 unk_12;
-};
-struct S1_unk_D_86002F58_004_000_054 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02; // bit 0 set/cleared by func_8003EF60/func_8003EF70
-    /* 0x04 */ S1_unk_D_86002F58_004_000_054_004* unk_04;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ u16 unk_0A;
-};
-struct S1_unk_D_86002F58_004_000_0A8 {
-    /* 0x00 */ u16 id; // Geo_NodeAnchor's node->unk_18; GeoRender_FindAnchorPosition searches by it
-    /* 0x02 */ u8 unk_02;
-    /* 0x04 */ S1_Vec3f position; // translation of the transform on top of the stack at the anchor node
-};
-struct S1_unk_D_86002F58_004_000 {
-    /* 0x000 */ S1_GraphNode unk_000;
-    /* 0x018 */ s16 animType; // Model_InitDisplayObject's arg1
-    /* 0x01A */ s16 modelId; // Model_InitDisplayObject's arg2; a species id in most battle-scene consumers
-    /* 0x01C */ u8 textureMode; // Model_SetMaterialTextureMode
-    /* 0x01D */ u8 materialAlpha; // Model_SetMaterialAlpha
-    /* 0x01E */ S1_Vec3s unk_01E;			//	total Rotation
-    /* 0x024 */ S1_Vec3f unk_024;			//	global Position
-    /* 0x030 */ S1_Vec3f unk_030;			//	scale
-    /* 0x03C */ S1_Color_RGBA8_u32 unk_03C;
-    /* 0x040 */ S1_unk_D_86002F58_004_000_040 unk_040;
-    /* 0x054 */ S1_unk_D_86002F58_004_000_054 unk_054;
-    /* 0x060 */ MtxF unk_060;
-    /* 0x0A0 */ S1_Color_RGBA8_u32 unk_0A0;    //  vertex color ?
-    /* 0x0A4 */ char unk0A4[2];
-    /* 0x0A6 */ u8 poolIndex; // stable index into the shared displayObjectPool; GeoRender_RecordAnchorPosition/etc.
-    /* 0x0A7 */ u8 anchorCount; // GeoRender_RecordAnchorPosition/FindAnchorPosition; caps at 0xC (12)
-    /* 0x0A8 */ S1_unk_D_86002F58_004_000_0A8 anchors[12]; // filled by func_8003C2D8, count in anchorCount
-};
-struct S1_unk_D_86002F58_004_000_054_004 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ char unk_02[0x2];
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ u16 unk_08;
-    /* 0x0A */ u16 unk_0A;
-    /* 0x0C */ void* unk_0C;
-    /* 0x10 */ void* unk_10;
-};
+// PORT: the display object (S1_unk_D_86002F58_004_000) and its parts are in structs.h
 typedef struct S1_unk_D_800ABE00_cmd8 S1_unk_D_800ABE00_cmd8;
 typedef struct S1_unk_D_86002F34_000_014 S1_unk_D_86002F34_000_014;
 struct S1_unk_D_800ABE00_cmd8 {
@@ -539,18 +400,6 @@ struct S1_unk_D_800ABE00_cmd26 {
 };
 
 /* Node type 0x0B (GeoNode_CreateLight). */
-typedef struct {
-    S1_GraphNode node;
-    S1_Color_RGBA8_u32 color;
-    s16 pitch;
-    s16 yaw;
-    S1_Vec3s direction;
-    u16 pad26;
-    u8 red;
-    u8 green;
-    u8 blue;
-    u8 overrideDirection;
-} SceneDirectionalLight;
 
 /* Node type 0x0E (func_800384C0, drawn by func_8003B350); D_80094920 while its children draw. */
 typedef struct unk_func_800384C0 {
@@ -610,13 +459,6 @@ typedef struct SceneLoadContext { // PORT: tagged, for the forward declarations 
     SceneLoadQueue queues[4];
 } SceneLoadContext;
 
-typedef struct {
-    SceneLoadContext *context;
-    u8 flags;
-    u8 unknown05[3];
-    s32 source;
-    s32 background;
-} SceneBackgroundRequest;
 
 /* Matrix stack of the graph walk (//@src/39C70.c GeoRender_PushMultipliedMatrix): float matrices, their
  * fixed-point copies on top of the stack, and per-level flags. */
@@ -641,7 +483,7 @@ extern s32 D_80094900;
 extern u16 D_80094904; // frame counter, advanced by GeoRender_AdvanceFrameCounter
 extern S1_unk_D_86002F34_00C *D_80094908; // camera node: func_8003A4CC
 extern void *D_8009490C; // Geo_NodeType3Pass. PORT: a node pointer (was s32)
-extern S1_unk_D_86002F34_alt1 *D_80094910; // Geo_NodeModelRoot
+extern ModelFrame *D_80094910; // PORT: the port's declaration (merge)
 extern S1_GraphNode *D_80094914; // Geo_NodeModelPartRoot
 extern void *D_80094918;
 extern S1_unk_D_86002F58_004_000 *D_8009491C; // display object: Geo_NodeModelPart

@@ -16,6 +16,8 @@
 #include "3280.h"
 #include "4C2E0.h"
 #include "4420.h"
+// PORT: D_446E30 is declared in a header
+extern u8 D_447D00[]; // PORT: declaration kept from the port branch (merge)
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
@@ -244,12 +246,12 @@ void func_8290894C(void) {
 // PORT: func_80008514 is declared in port_types.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
-extern u8 D_446E30;
+// PORT: D_446E30 is declared in a header
 extern u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47580.c
 // PORT: func_8004C09C is declared in port_types.h
 // PORT: func_8004DDF4 is declared in 4CC20.h
-extern u8 D_1000000[];
-extern u8 D_447D00[];
+// PORT: D_1000000 is declared in a header
+// PORT: D_447D00 is declared in a header
 void func_80047610(void);
 void Gfx_FreeDisplayListBuffers(void);
 void func_8004C398(void);

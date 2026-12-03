@@ -104,12 +104,12 @@ void GeoRender_ResetTransformStack(void) {
     };
 
     ((struct State *)&D_80126010)->flag = 0;
-    ((struct State *)&D_80126010)->value = *(struct Vec3Words *)D_800948E4;
+    ((struct State *)&D_80126010)->value = *(struct Vec3Words *)&D_800948E4;
 }
 
 void func_800393F0(S1_Vec3f *arg0) {
-    S1_Vec3f *vec = D_80126010.vectors;
-    s32 *counter = &D_80126010.top;
+    S1_Vec3f *vec = (S1_Vec3f *)&D_80126010;
+    s32 *counter = (s32 *)((u8 *)&D_80126010 + 0x180);
     vec[*counter + 1].x = vec[*counter].x * arg0->x;
     vec[*counter + 1].y = vec[*counter].y * arg0->y;
     vec[*counter + 1].z = vec[*counter].z * arg0->z;
@@ -412,7 +412,7 @@ void Geo_NodeModelPartRoot(void *root) {
     void *node;
     node = root;
     if (D_80094914 == NULL && ((S1_GraphNode *)node)->unk_0C != NULL) {
-        D_80094914 = (S1_GraphNode *)node;
+        D_80094914 = (S1_unk_D_86002F34_00C *)node;
         GeoRender_InitMaterialState(((S1_GraphNode *)node)->unk_02 & 7, D_80094900);
         Geo_ProcessNodeChildren(root);
         GeoRender_FlushMaterialSlots();
@@ -441,11 +441,12 @@ void Geo_NodePerspective(void *root) {
     }
 }
 
-void Geo_NodeBackground(u8 *arg0) { u8 *state = (u8 *)D_80094908 + 0x18; GfxImage_FillRectangle(&D_800D0510, *(s16 *)(state + 4), *(s16 *)(state + 6), *(s16 *)(state + 8), *(s16 *)(state + 10), *(s32 *)(arg0 + 0x18)); gDPPipeSync(D_800D0510++); gSPSetOtherMode(D_800D0510++, G_SETOTHERMODE_H, 20, 2, 0x100000); }
+// PORT: the camera viewport is typed (was read at N64 offsets 0x18 + 4..10, which the host layout moves)
+void Geo_NodeBackground(u8 *arg0) { S1_unk_D_86002F34_00C_018 *state = &((S1_unk_D_86002F34_00C *)D_80094908)->unk_18; GfxImage_FillRectangle(&D_800D0510, state->x, state->y, state->width, state->height, *(s32 *)(arg0 + 0x18)); gDPPipeSync(D_800D0510++); gSPSetOtherMode(D_800D0510++, G_SETOTHERMODE_H, 20, 2, 0x100000); }
 
 void Geo_NodeClearDepth(s32 arg0) {
-    void *state = (u8 *)D_80094908 + 0x18;
-    GfxImage_ClearDepthRectangle(&D_800D0510, *(s16 *)((u8 *)state + 4), *(s16 *)((u8 *)state + 6), *(s16 *)((u8 *)state + 8), *(s16 *)((u8 *)state + 10));
+    S1_unk_D_86002F34_00C_018 *state = &((S1_unk_D_86002F34_00C *)D_80094908)->unk_18; // PORT: typed (was N64 offsets 0x18 + 4..10)
+    GfxImage_ClearDepthRectangle(&D_800D0510, state->x, state->y, state->width, state->height);
     gDPPipeSync(D_800D0510++);
     gDPSetCycleType(D_800D0510++, G_CYC_2CYCLE);
 }
@@ -454,8 +455,8 @@ void func_8003AC84(s32 arg0) {}
 
 void Geo_NodeFog(S1_GraphNode *root) {
     S1_unk_D_86002F34_alt3 *node = (S1_unk_D_86002F34_alt3 *)root;
-    D_80094910->unk_1D = 1;
-    D_80094910->unk_20 = node->unk_1C;
+    D_80094910->unknown1D = 1;
+    D_80094910->unknown20 = node->unk_1C;
     gSPFogPosition(D_800D0510++, node->unk_18, node->unk_1A);
     gSPSetGeometryMode(D_800D0510++, G_FOG);
     gDPSetColor(D_800D0510++, G_SETFOGCOLOR, node->unk_1C);
@@ -746,7 +747,7 @@ void Geo_NodeModelPart(void *root) {
     MtxF matrix;
     S1_Color_RGBA8_u32 reset_color;
     S1_unk_D_86002F58_004_000 *node = (S1_unk_D_86002F58_004_000 *)root;
-    if (node->animType == *(s16 *)((u8 *)D_80094910 + 0x18) || node->animType == 10) {
+    if (node->animType == ((ModelFrame *)D_80094910)->unk_18 /* PORT: typed (was N64 offset 0x18) */ || node->animType == 10) {
         node->anchorCount = 0;
         func_8003E7B0((S1_unk_D_86002F58_004_000_040_raw *)&node->unk_040, D_80094904, (node->unk_000.unk_02 & 0x20) != 0);
         ModelAnim_BeginEventContext(&node->unk_054, D_80094904, (node->unk_000.unk_02 & 0x20) != 0);

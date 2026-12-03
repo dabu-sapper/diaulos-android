@@ -15,7 +15,7 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 func_8004CA10(u16*);
-s32 func_80063270(u8);
+char *func_80063270(u8);
 s32 func_80064474(u8, u16);
 void func_882052F8(void);
 void Gfx_SetScissorRect(Gfx**, s16, s16, s16, s16);

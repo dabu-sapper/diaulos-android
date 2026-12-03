@@ -22,7 +22,7 @@ s32 func_8AF00020(void);
 
 /* mkdraft:func_8AF0A340 begin */
 // PORT: func_8004C990 is declared in port_types.h
-s32 func_8004C8C0(u16);
+s32 func_8004C8C0(u16 arg0); // PORT: as defined in src/4CC20.c
 
 // Fills the 18 pointer slots D_8AF2D510 to D_8AF2D558 (D_8AF2D558 is the slot just past
 // the end, 0x48 bytes in total) with the archive 0x14C entries named by the index table
@@ -310,7 +310,7 @@ extern void func_8AC06E98(void *arg0);// PORT: as defined in game/src/fragments/
 extern s32 func_8AC06D8C(s32, s32);
 extern void func_8AC05E40(s32, s32, void *);
 extern void func_8AC06400(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
-extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
+extern SceneLoadContext *PokeIcon_AllocLoadContext(u32 flags); // PORT: as defined in src/41B60.c
 extern s32 D_8AF2BA88;
 extern u16 *D_8AF2BA84;
 // PORT: ModelPreview_Create is declared in 43700.h
@@ -383,12 +383,12 @@ void func_8AF0ACDC(void) {
     D_8AF2D3B8 = (void *)func_8AC06D8C(page, 0x6D747361);
     D_8AF2D3BC = (void *)func_8AC06D8C(page, 0x6D747362);
     D_8AF2D3C0 = (void *)func_8AC06D8C(page, 0x6D747370);
-    func_8004E308((s32)D_8AF2D3AC, func_8AF0A6E4, 0);
-    func_8004E308((s32)D_8AF2D3B0, func_8AF0A6E4, 1);
-    func_8004E308((s32)D_8AF2D3B4, func_8AF0A6E4, 2);
-    func_8004E308((s32)D_8AF2D3B8, func_8AF0A6E4, 3);
-    func_8004E308((s32)D_8AF2D3BC, func_8AF0A6E4, 4);
-    func_8004E308((s32)D_8AF2D3C0, func_8AF0A6E4, 5);
+    func_8004E308(D_8AF2D3AC, func_8AF0A6E4, 0);
+    func_8004E308(D_8AF2D3B0, func_8AF0A6E4, 1);
+    func_8004E308(D_8AF2D3B4, func_8AF0A6E4, 2);
+    func_8004E308(D_8AF2D3B8, func_8AF0A6E4, 3);
+    func_8004E308(D_8AF2D3BC, func_8AF0A6E4, 4);
+    func_8004E308(D_8AF2D3C0, func_8AF0A6E4, 5);
     D_8AF2D3AC[1] &= ~2;
     D_8AF2D3B0[1] &= ~2;
     D_8AF2D3B4[1] &= ~2;
@@ -397,8 +397,8 @@ void func_8AF0ACDC(void) {
     D_8AF2D3C0[1] &= ~2;
     D_8AF2D3C4 = (void *)func_8AC06D8C(page, 0x74655F31);
     D_8AF2D3C8 = (void *)func_8AC06D8C(page, 0x74655F32);
-    func_8004E308((s32)D_8AF2D3C4, func_8AF013D8, 0);
-    func_8004E308((s32)D_8AF2D3C8, func_8AF013D8, 0);
+    func_8004E308(D_8AF2D3C4, func_8AF013D8, 0);
+    func_8004E308(D_8AF2D3C8, func_8AF013D8, 0);
     D_8AF2D3D0 = (void *)func_8AC06D8C(page, 0x626F6F6B);
     i = 0;
     do {
@@ -435,7 +435,7 @@ void func_8AF0ACDC(void) {
     D_8AF2D3CC = (void *)func_8AC06D8C(page, 0x706F6B65);
     D_8AF2BA88 = PokeIcon_AllocLoadContext(1);
     D_8AF2BA84 = ModelPreview_Create(D_8AF2BA88, 0x60, 0x70);
-    func_8004E308((s32)D_8AF2D3CC, func_8AF0A850, 0);
+    func_8004E308(D_8AF2D3CC, func_8AF0A850, 0);
     func_80042D74(D_8AF2BA84, func_8AF0A800);
     func_80042FBC(D_8AF2BA84, id);
     *D_8AF2BA84 |= 0x100;

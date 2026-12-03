@@ -560,6 +560,8 @@ void func_82D04C44(void *arg0) {
 extern Color_RGBA8 D_82D06FA4, D_82D06FA8, D_82D06FAC, D_82D06FB0;
 extern u8* func_8004D878(u8* destination, s32 id, u8* mon);// PORT: as defined in game/src/4CC20.c
 extern void func_8004D998(s32, s32, void *, s32, s32);
+extern char *func_800647C8(u8);
+extern void func_8004B314(s32, s32, s32, s32);
 #define SCIS_RECT_G(pkt, ulx, uly, lrx, lry) \
 { \
     g = (Gfx *)(pkt); \

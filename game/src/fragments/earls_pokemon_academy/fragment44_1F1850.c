@@ -50,7 +50,7 @@ void func_8AF03678(void *arg0, s32 arg1)
 
 /* mkdraft:func_8AF03730 begin */
 extern void func_8005053C(void *, void *);
-extern void func_80050578(void *, s32);
+extern void func_80050578(void *, void *); // PORT: the second argument is a pointer (unk_func_800505AC *)
 
 s32 func_8AF03730(s32 arg0, u8 *arg1)
 {
@@ -62,7 +62,7 @@ s32 func_8AF03730(s32 arg0, u8 *arg1)
     case 0:
       func_8005053C(arg1, &D_8AF2C550);
       new_var = &D_8AF2653C;
-      func_80050578(arg1, (s32) new_var);
+      func_80050578(arg1, new_var);
       break;
     case 1:
       break;
@@ -983,7 +983,7 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     slid = func_8AC06D8C(ent[0], 0x736C6964);
                     func_8004E308(slid, func_8AF04404, (s32)base);
                     func_8005053C((void *)slid, D_8AF2C4E8);
-                    func_80050578((void *)slid, (s32)D_8AF26498);
+                    func_80050578((void *)slid, D_8AF26498);
                     cate = func_8AC06D8C(ent[0], 0x63617465);
                     func_8004E308(cate, func_8AF03DA8, cate);
                     func_8004E308(func_8AC06D8C(ent[0], 0x6B6F756D), func_8AF03DF0, (s32)base);
@@ -996,8 +996,8 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     winc = (u8 *)func_8AC06D8C(ent[0], 0x77696E63);
                     D_8AF2BF5C = (u8 *)func_8AC06D8C(ent[0], 0x6D696769);
                     D_8AF2BF58 = (u8 *)func_8AC06D8C(ent[0], 0x68696461);
-                    func_8004E308((s32)D_8AF2BF5C, func_8AF013D8, 0);
-                    func_8004E308((s32)D_8AF2BF58, func_8AF013D8, 0);
+                    func_8004E308(D_8AF2BF5C, func_8AF013D8, 0);
+                    func_8004E308(D_8AF2BF58, func_8AF013D8, 0);
                     D_8AF2BF48 = (u8 *)func_8AC06D8C(ent[0], 0x74616731);
                     D_8AF2BF4C = (u8 *)func_8AC06D8C(ent[0], 0x74616732);
                     func_8AC027D0(ent[0], 0x4D617331, D_8AF2BFC0, D_8AF2BFB8.unk_0);
@@ -1012,7 +1012,7 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     *(s32 *)(base + 0x4C8) = waku;
                     func_8004E308(waku, func_8AF03E38, waku);
                     D_8AF2BF68 = (u8 *)func_8AC06D8C(ent[0], 0x6B6F6B31);
-                    func_8004E308((s32)D_8AF2BF68, func_8AF04A14, 0);
+                    func_8004E308(D_8AF2BF68, func_8AF04A14, 0);
                     break;
                 case 0x31:
                     func_8004C8C0(sfx);
@@ -1024,7 +1024,7 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     slid = func_8AC06D8C(ent[0], 0x736C6964);
                     func_8004E308(slid, func_8AF04340, (s32)base);
                     func_8005053C((void *)slid, D_8AF2C4E8);
-                    func_80050578((void *)slid, (s32)D_8AF26498);
+                    func_80050578((void *)slid, D_8AF26498);
                     su = (u8 *)func_8AC06D8C(ent[0], 0x735F755F);
                     D_8AF2C088 = *(s16 *)((u8 *)func_8AC06D8C(ent[0], 0x735F645F) + 0xA) - *(s16 *)(su + 0xA);
                     func_8004E308(func_8AC06D8C(ent[0], 0x66756B69), func_8AF04A54, 0);

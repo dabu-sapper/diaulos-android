@@ -1,9 +1,12 @@
 #include "global.h"
 #include "fragment79.h"
-#include "63CF0.h"
-#include "641E0.h"
-#include "36300.h"
-extern void _bzero(void *, s32);
+#include "6AA80.h" // PORT: unk_D_8009DF70_1C, the battle block D_841951F0 points to
+extern u8 func_80063454(u8, u8, u8, s32); // PORT: declaration kept from the port branch (merge)
+extern u8 func_80063660(u8); // PORT: declaration kept from the port branch (merge)
+extern s32 func_800632CC(s32 *, u8, u8, u8, s32); // PORT: declaration kept from the port branch (merge)
+extern u8 func_80063690(u8); // PORT: declaration kept from the port branch (merge)
+extern s32 func_800636C0(u8, u8); // PORT: declaration kept from the port branch (merge)
+extern s32 func_800643CC(s32, s32, s32); // PORT: declaration kept from the port branch (merge)
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8 Audio_LookupScaledRatio_fragment79(u16, u16);
@@ -188,7 +191,6 @@ void func_84148B40(u8 *arg0) {
     }
 }
 
-extern u8 *D_841951F8[];
 u8 func_84148BB4(u8 arg0) {
     u8 index;
     s32 result;
@@ -252,9 +254,13 @@ s32 func_84148C74(u8 arg0) {
 }
 /* mkdraft:func_84148C74 end */
 
-extern u8 *D_841951F8[];
-extern u8 func_80062CE0(u8);
+extern s32 *func_80062CE0(u8); // PORT: returns a pointer (was declared u8)
 extern s32 func_84156800(u8 *, s32);
+extern void func_84149D54(void *, u8, u8);
+extern void func_841485A4(u8 *, u16, u16);
+extern void func_84154820(u8, u8);
+extern u32 func_8003570C(void);
+extern void func_841557B0(void);
 void func_84148D54(u8 arg0) {
     u8 m;
     u8 r3;
@@ -368,7 +374,7 @@ void func_84148D54(u8 arg0) {
 
 
 /* mkdraft:func_84149294 begin */
-extern u8 *D_841951F8[];
+extern void func_84148D54(u8);
 // The definition takes a u8 battler index (//@src/fragments/79/fragment79_3B9B80.c),
 // but this prototype is s32 so that IDO passes the index through instead of
 // masking it with andi at each call site.
@@ -543,9 +549,11 @@ void func_841497E8(void *arg0) {
     }
 }
 
+
+
 // Same code as fragment80's MoveDamage_ApplyEffect_fragment80; GS reads the level at
 // 0xC and HP at 0x28 of the Pokemon records, and effect 41 deals the move's power only
-// while bit 27 of the word at (D_841951F0 + 0x9D4)->0x40 is set (0 damage otherwise).
+// while bit 27 of the rules flags (D_841951F0->unk_9D4->unk_40) is set (0 damage otherwise).
 //@src/fragments/80/fragment80_41A5F0.c
 void func_84149928(void *arg0) {
     Fragment79DamageContext *ctx = arg0;
@@ -562,7 +570,7 @@ void func_84149928(void *arg0) {
         }
         return;
     case 41:
-        if ((*(unk_D_841951F0_9D4 **)(D_841951F0 + 0x9D4))->unk_40_27) {
+        if ((((unk_D_8009DF70_1C *)D_841951F0)->unk_9D4->unk_40 >> 27) & 1) { // PORT: typed battle block; MSB-first flag bit
             ctx->damage = ctx->power;
         } else {
             ctx->damage = 0;

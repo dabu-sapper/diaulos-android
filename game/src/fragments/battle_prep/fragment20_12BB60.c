@@ -141,7 +141,10 @@ s32 TrailEffect_Initialize(void) {
     s32 index;
 
     func_800226C0(100);
-    _bzero(D_826163E0, 16552);
+    // PORT: retail clears 0x40A8 bytes from D_826163E0 through the eight trails at D_826163E8; on the host
+    // they are separate objects.
+    _bzero(D_826163E0, 8);
+    _bzero(D_826163E8, sizeof(RecordTrail) * 8);
     if (func_8004C8C0(307) != 0) {
         ((u16 *)D_826163E0)[0] |= 1;
         ((u16 *)D_826163E0)[1] = 32;
@@ -186,10 +189,11 @@ s32 func_82604170(void) {
         }
         // Init and loop head share a line: as1 orders the two address loads by source line
         // here, and writing them on separate lines reverses the addiu pair.
-        trail = D_826163E8; do {
+        // PORT: retail walks to &D_8261A488, the symbol after the eight records; on the host the two are
+        // separate objects, so the walk counts the records instead.
+        for (trail = D_826163E8; trail < D_826163E8 + 8; trail++) {
             TrailEffect_Advance(trail, *(s16 *)(D_826163E0 + 2));
-            trail++;
-        } while (trail != &D_8261A488);
+        }
     }
     result = (*(u16 *)D_826163E0 & 1) != 0;
     return result;

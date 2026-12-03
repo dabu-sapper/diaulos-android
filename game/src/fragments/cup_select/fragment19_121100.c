@@ -1,22 +1,6 @@
 #include "global.h"
 #include "fragment19.h"
-#include "3280.h"
-#include "39C70.h"
-#include "3A00.h"
-#include "3FBE0.h"
-#include "4420.h"
-#include "44E70.h"
-#include "47580.h"
-#include "4CC20.h"
-#include "4EE50.h"
-#include "4F800.h"
-#include "517E0.h"
-#include "71E10.h"
-#include "8470.h"
-#include "BF50.h"
-#include "audio_cue_dispatch.h"
-#include "dp_intro.h"
-#include "fragments/battle_setup_ui_support/fragment18.h"
+
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8 StageContext_GetFadeMode(void);
 void StageContext_SetClearColor(u16);
@@ -36,7 +20,8 @@ void func_82305988(u16, s32);
 void func_823059D4(void);
 void func_823059F0(void);
 void func_82305A0C(void);
-#include "controller.h"
+
+
 
 // Wipe setup words at 0x82305E68, written by func_82302320. It is the first object of this
 // file's .bss (pinned in datamig_bss.ld) so the transition header lands at 0x82305EB0. The
@@ -61,6 +46,8 @@ static f32 sTransitionTail_5EE0;
 
 static F19State5EE4 sState5EE4;
 
+
+extern s16 D_82305E68[];
 void func_82300020(s32 arg0) {
     s16 *base;
     f32 value;
@@ -83,6 +70,7 @@ void func_82300020(s32 arg0) {
     }
 }
 
+extern void func_82300020(s32);
 void func_8230009C(void) {
     F19State5EE4 *state = &sState5EE4;
     if (D_82305A70[2] == 0) {
@@ -93,6 +81,7 @@ void func_8230009C(void) {
         func_82300020(1);
     }
 }
+
 
 s32 func_823000E8(void) {
     return D_82305EE4 == 0;
@@ -197,6 +186,12 @@ void func_82300368(void) {
     }
 }
 
+
+// PORT: D_80094E38 is declared in a header
+
+extern Gfx *D_800D0510;
+
+
 void func_823003B4(s16 *arg0) {
     s32 pad[1]; // FAKE: reserves original stack slots.
     s32 x;
@@ -246,6 +241,7 @@ void func_823003B4(s16 *arg0) {
     }
 }
 extern void func_800468A0(u8 *);
+extern s16 D_82305E68[];
 s32 func_823008CC(s32 arg0) {
     s32 pad0; // FAKE
     s32 pad1; // FAKE
@@ -322,6 +318,9 @@ s32 func_82300AD4(void) {
     if (D_82305EB4 == 2) result = 1;
     return result;
 }
+
+extern void func_800226C0(s32 arg0);
+
 
 // Slides each row in (case 1), then fades it in; case 3 slides all rows back out.
 // The frame counts are function statics in this file's .data (0x82305B88..0x82305B93),
@@ -417,6 +416,8 @@ void func_82300AF8(void) {
     }
 }
 
+
+extern s16 D_82305E68[];
 void func_82300F00(void) { D_82305E68[0x74 / 2] = 0; D_82305E68[0x76 / 2] = 0; (*(f32 *)((u8 *)D_82305E68 + 0x78)) = 0.0f; }
 
 void func_82300F1C(void) {
@@ -508,6 +509,7 @@ void *func_823010EC(s32 arg0, s32 arg1, s16 arg2) {
 }
 
 /* mkdraft:func_82301140 begin */
+extern Gfx *D_800D0510;
 // Filled textured rectangle from corner (arg0*4-offset, arg1*4-offset) to
 // (corner + 4*arg2, corner + 4*arg2), offset = arg2*2, with texel steps
 // 0x8000/arg2. The right-edge sums are named s32 locals whose addend is written
@@ -537,7 +539,13 @@ void func_82301140(s32 arg0, s32 arg1, s16 arg2) {
 }
 /* mkdraft:func_82301140 end */
 
+extern s16 D_82305E68[];
+extern Gfx *D_800D0510;
+// PORT: D_80094E78 is declared in a header
+extern f32 D_80088E50[];
 // PORT: func_8004C990 is declared in port_types.h
+extern s32 func_8004D1FC(u8 *);
+extern s32 MathUtil_Random16(void);
 
 
 // Walks the 16 entries of 0x0E bytes that span &D_82305D88 up to &D_82305E68.
@@ -547,6 +555,7 @@ void func_82301140(s32 arg0, s32 arg1, s16 arg2) {
 // for D_82305D88, D_80088E50 and D_82305E68 in that order and the three matching
 // `addiu %lo` in reverse. A do-while that assigns `entry` in a plain preheader
 // statement puts the D_82305D88 `addiu` first and leaves three words wrong.
+
 
 void func_8230125C(void) {
     unk_D_82305D88_entry *entry;
@@ -646,6 +655,8 @@ s32 func_82301494(s32 value) {
     return result;
 }
 
+extern Gfx *D_800D0510;
+// PORT: D_80094E38 is declared in a header
 s32 func_823014EC(s32 arg0, u8 *arg1) {
     s32 slot;
     s32 index;
@@ -712,6 +723,7 @@ s32 func_82301638(s32 arg0, u8 *arg1)
   return 0;
 }
 
+extern s16 D_82305E68[];
 extern unk_D_82305EB0 D_823068F0[];
 extern unk_D_82305EB0 D_82306900[];
 s32 func_823016B4(s32 arg0, u8 *arg1) {
@@ -751,6 +763,7 @@ s32 func_823016B4(s32 arg0, u8 *arg1) {
     return 0;
 }
 
+extern s16 D_82305E68[];
 extern unk_D_82305EB0 D_82306930[];
 extern unk_D_82305EB0 D_82306940[];
 s32 func_82301814(s32 arg0, u8 *arg1) {
@@ -856,6 +869,7 @@ s32 func_823019F4(s32 arg0, u8 *arg1) {
     return 0;
 }
 
+
 s32 func_82301B2C(s32 arg0, u8 *arg1) {
     s32 one;
     unk_func_82301B2C *sub;
@@ -904,6 +918,8 @@ s32 func_82301B2C(s32 arg0, u8 *arg1) {
 }
 
 /* mkdraft:func_82301C80 begin */
+extern Gfx *D_800D0510;
+// PORT: D_80094E38 is declared in a header
 
 s32 func_82301C80(s32 arg0, u8 *arg1) {
     s32 height;
@@ -940,6 +956,8 @@ s32 func_82301D78(s32 arg0, s32 arg1) {
 }
 
 // PORT: func_8004C990 is declared in port_types.h
+extern s32 func_8004D1FC(u8 *);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_82301DA0(s32 x, s32 y, s32 width, s32 height) {
     u8 *tex;
     f32 step;
@@ -965,6 +983,10 @@ void func_82301DA0(s32 x, s32 y, s32 width, s32 height) {
 }
 
 /* mkdraft:func_82301EF0 begin */
+extern Gfx *D_800D0510;
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094E78 is declared in a header
+
 
 s32 func_82301EF0(s32 arg0, s16 *arg1) {
     s32 pad0; // FAKE: with pad1, enlarges the stack frame to 0x30; score 10 without them.
@@ -1054,17 +1076,36 @@ void func_82302258(u8 *arg0) {
     }
 }
 
+extern s16 D_82305E68[];
+extern s32 func_8004C8C0(u16);
 extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
-// PORT: func_8004E308 is declared in 4EE50.h
-// PORT: func_8004EB58 is declared in 4EE50.h
+extern void func_8004E308(void *, void *, void *);
+extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
+extern void *func_8005049C(void *, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 func_8004C4B0(s32);
 // PORT: func_8004C874 is declared in port_types.h
 extern void *process_geo_layout(void *, void *);
-extern s32 D_82305EA8, D_82305EAC;
+extern void ModelRenderer_InitDisplayRoots(void);
+extern void func_817000A4(void);
+extern s32 func_81700974(s32, s32, s32, s32, const char *, u8 *, u8 *, s32); // PORT: as defined in fragment18 (arg4 is the text)
+extern void func_81700C70(s32);
+extern s32 func_82301B2C(s32, u8 *);
+extern s32 func_823019F4(s32, u8 *);
+extern s32 func_82301434(s32, u8 *);
+extern s32 func_823015B0(s32, u8 *);
+extern s32 func_823014EC(s32, u8 *);
+extern s32 func_82301964(s32, u8 *);
+extern s32 func_82301C80(s32, u8 *);
+extern s32 func_82301EF0(s32, s16 *);
+extern s32 func_82301638(s32, u8 *);
+extern s32 func_823016B4(s32, u8 *);
+extern s32 func_82301814(s32, u8 *);
+// PORT: D_82305EA8 is declared in a header
+extern s32 D_82305EAC;
 extern Color_RGB8 D_82305BA0;
 extern Color_RGB8 D_82305BA4;
 extern F19Node D_82306860[];
@@ -1104,7 +1145,7 @@ void func_82302320(s32 arg0, s32 arg1) {
     setup->unk_04 = -one;
     setup->unk_06 = 0;
     D_82305E70 = -one;
-    D_82305EA8 = 0;
+    D_82305EA8 = NULL;
     hdr->color.unk_00 = 0xFFFF00FF;
     D_82305E98 = 0;
     hdr->state = 0;
@@ -1205,6 +1246,10 @@ void func_82302320(s32 arg0, s32 arg1) {
     func_82300F00();
 }
 
+extern void func_800498C4(void);
+extern void func_800496A4(s32, s32);
+extern void func_8004972C(s32, s32, s32, s32);
+extern void func_800499EC(void);
 void func_82302B44(void) {
     func_800498C4();
     func_800496A4(8, 0);
@@ -1212,7 +1257,10 @@ void func_82302B44(void) {
     func_800499EC();
 }
 
+extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
+extern s32 func_8004D1FC(u8 *);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_82302B8C(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 flip) {
     u8 *tex;
     f32 scale;
@@ -1238,6 +1286,8 @@ void func_82302B8C(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 f
 }
 
 // PORT: func_8004C990 is declared in port_types.h
+extern s32 func_8004D1FC(u8 *);
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 // Close to func_8260B8CC (fragment20); draws resource 75 instead of 81, returns early when
 // func_8004C990 finds no resource or height is not positive, and passes the resource to
@@ -1272,9 +1322,13 @@ void func_82302D2C(s32 x, s32 y, s32 width, s32 height) {
     }
 }
 
+extern void func_80008648();
+extern void BgStage_DrawFrame();
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
-// PORT: func_800503A4 is declared in 4F800.h
+extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
+extern void func_81700908();
 s32 func_823008CC(s32);
+extern void func_8230125C();
 extern s32 D_82305EAC;
 
 void func_82303038(void) {
@@ -1294,8 +1348,11 @@ s32 func_823030A4(void) {
     return func_823000E8();
 }
 
+extern void func_800226C0(s32 arg0);
 extern s32 func_8006A600(s32 arg0, s32 arg1, s32 arg2);
-
+/* PORT: func_800718B8 is declared in port_types.h */ // PORT: returns the rules record
+extern void *D_80087200;
+// PORT: D_82305EA8 is declared in a header
 
 // Movement-table walk for one entry of D_82305A74 (0x24 bytes per entry). The four
 // direction bits of the button word at D_80087200+8 select one neighbour index each
@@ -1303,6 +1360,7 @@ extern s32 func_8006A600(s32 arg0, s32 arg1, s32 arg2);
 // against the function-entry value to decide whether the menu position moved.
 // The index and the button-word base are read through pointer locals so they stay in
 // registers across the four checks instead of being reloaded at each use.
+
 
 s32 func_823030C4(void) {
     s32 result;
@@ -1384,8 +1442,10 @@ s32 func_823030C4(void) {
 }
 
 /* mkdraft:func_82303308 begin */
-
+extern s16 D_82305E68[];
+extern void *D_80087200;
 s32 func_82305A28();
+extern void func_800226C0(s32 arg0);
 
 // Controller-driven counter: D_82305E6E is stepped down/up by the 0x200/0x100
 // flags at D_80087200+0x8 and clamped to [0, ceiling]. The ceiling is the u16
@@ -1466,12 +1526,16 @@ s32 func_82303308(void)
 }
 /* mkdraft:func_82303308 end */
 
+extern s16 D_82305E68[];
 s32 func_82303488(void) { s32 result = 0; s16 *counter = D_82305E68; if (func_82300AB4()) result = 1; if (func_82300F4C()) result |= 2; if (result == 3) { if (++counter[0] < 2) result = 0; } else result = 0; return result; }
 
+extern void StageLoader_WaitForRetrace(void);
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: func_8004D690 is declared in port_types.h
 extern void func_80008624(void);
+extern void func_82300020(s32);
+extern s32 func_80001FF0(void);
 extern void func_800225C4(s32);
 
 s32 func_82303508(void) {
@@ -1673,23 +1737,29 @@ s32 func_82303B5C(void) {
 }
 
 /* mkdraft:func_82303B94 begin */
-extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, s32, s32);
+extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 extern u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47580.c
 extern void func_80047610(void);
 extern void func_8004C398(void);
 extern void func_80055948(s32);
+extern void func_80055EF0(u8 *, s32);
 extern void func_80008624(void);
+extern void StageLoader_WaitForRetrace(void);
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
+extern s32 func_82303A04(s32, s32);
+// PORT: D_82305EA8 is declared in a header
 extern u8 D_1000000;
 extern u8 D_446E30;
 extern u8 D_447D00;
+// PORT: D_82C00000 is declared in a header
 extern u8 fragment83_ROM_START;
 extern u8 fragment84_ROM_START;
 
 void func_82303B94(s32 arg0, s8 *arg1) {
     // FAKE: alias so uopt loads D_82305EA8 as lui/lw (direct global read hoists its address into an s-register); 1085 without
-    s32 *D_82305EA8_ptr = &D_82305EA8;
+    void **D_82305EA8_ptr = &D_82305EA8; // PORT: pointer-wide
     s32 var_a1;
     u32 var_s0;
     s32 var_s2;
@@ -1723,7 +1793,7 @@ void func_82303B94(s32 arg0, s8 *arg1) {
                 break;
             case 2:
                 var_s0 = 1;
-                if ((*D_82305EA8_ptr) != 0) {
+                if ((*D_82305EA8_ptr) != NULL) {
                     Fragment_LoadAndCall(((u32) ((s32) &D_82C00000 & 0x0FF00000) >> 0x14) - 0x10, &fragment83_ROM_START, &fragment84_ROM_START, 0, *D_82305EA8_ptr);
                 }
                 var_s2 = (D_82305E6A + 1) & 0xFFFF;

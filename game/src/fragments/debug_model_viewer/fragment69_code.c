@@ -505,7 +505,10 @@ extern void PokeIcon_InitResourceArchives(void);
 // PORT: func_8003F1DC is declared in port_types.h
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
+extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
 // PORT: func_8004C990 is declared in port_types.h
+extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
 
 void func_8F100E78(void) {
     void *cb;

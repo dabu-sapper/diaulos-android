@@ -2,19 +2,19 @@
 #include "fragment25.h"
 
 
-void func_82102B80(u8 *arg0, f32 arg1, f32 arg2) {
-    *(f32 *)arg0 = arg1;
-    *(f32 *)(arg0 + 4) = arg2;
+void func_82102B80(f32 *arg0, f32 arg1, f32 arg2) {
+    arg0[0] = arg1;
+    arg0[1] = arg2;
 }
 
-void func_82102B94(u8 *arg0, f32 arg1, f32 arg2) {
-    *(f32 *)(arg0 + 0) = sinf(arg2) * arg1;
-    *(f32 *)(arg0 + 4) = cosf(arg2) * arg1;
+void func_82102B94(f32 *arg0, f32 arg1, f32 arg2) {
+    arg0[0] = sinf(arg2) * arg1;
+    arg0[1] = cosf(arg2) * arg1;
 }
 
-void func_82102BE8(u8 *arg0, u8 *arg1) {
-    *(f32 *)(arg0 + 0) += *(f32 *)(arg1 + 0);
-    *(f32 *)(arg0 + 4) += *(f32 *)(arg1 + 4);
+void func_82102BE8(f32 *arg0, f32 *arg1) {
+    arg0[0] += arg1[0];
+    arg0[1] += arg1[1];
 }
 
 void func_82102C0C(f32 *arg0, const f32 *arg1) {
@@ -32,25 +32,26 @@ void func_82102C54(f32 *arg0, const f32 *arg1, const f32 *arg2) {
     arg0[1] = arg1[1] - arg2[1];
 }
 
-f32 func_82102C78(u8 *arg0) {
-    f32 x = *(f32 *)(arg0 + 0);
-    f32 y = *(f32 *)(arg0 + 4);
+f32 func_82102C78(f32 *arg0) {
+    f32 x = arg0[0];
+    f32 y = arg0[1];
     return sqrtf(x * x + y * y);
 }
 
-f32 func_82102C98(u8 *arg0) {
-    f32 x = *(f32 *)(arg0 + 0);
-    f32 y = *(f32 *)(arg0 + 4);
+f32 func_82102C98(f32 *arg0) {
+    f32 x = arg0[0];
+    f32 y = arg0[1];
     return x * x + y * y;
 }
 
 f32 func_82102CB4(u8 *arg0, u8 *arg1) { f32 x = *(f32 *)(arg0 + 0) - *(f32 *)(arg1 + 0); f32 y = *(f32 *)(arg0 + 4) - *(f32 *)(arg1 + 4); return sqrtf(x * x + y * y); }
 
-f32 func_82102CE4(u8 *arg0, u8 *arg1) { f32 x = *(f32 *)(arg0 + 0) - *(f32 *)(arg1 + 0); f32 y = *(f32 *)(arg0 + 4) - *(f32 *)(arg1 + 4); return x * x + y * y; }
+f32 func_82102CE4(f32 *arg0, f32 *arg1) { f32 x = arg0[0] - arg1[0]; f32 y = arg0[1] - arg1[1]; return x * x + y * y; }
 
-extern void func_821028E0(f32, f32);
-void func_82102D10(f32 *arg0) {
-    func_821028E0(arg0[0], arg0[1]);
+// The vector's heading (atan2 of x over y).
+// PORT: returns the f32 (the decomp's void body left func_821028E0's result in $fv0 for the callers)
+f32 func_82102D10(f32 *arg0) {
+    return func_821028E0(arg0[0], arg0[1]);
 }
 
 void func_82102D34(f32 *arg0) {

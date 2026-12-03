@@ -753,8 +753,8 @@ M2C_UNK func_82902920();                            /* extern */
 /* PORT: main_pool_pop_state is declared in main_pool.h */               /* extern */
 /* PORT: main_pool_push_state is declared in main_pool.h */              /* extern */
 // PORT: D_1000000 is declared in 229E0.h
-extern M2C_UNK D_446E30;
-extern M2C_UNK D_447D00;
+// PORT: D_446E30 is declared in a header
+// PORT: D_447D00 is declared in a header
 
 s32 func_82902808(s32 arg0, M2C_UNK arg1) {
     void *sp24; // PORT: a pointer (was 32-bit)

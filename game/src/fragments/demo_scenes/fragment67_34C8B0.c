@@ -12,12 +12,15 @@
 #include "44E70.h"
 #include "65820.h"
 #include "4420.h"
+extern u8 D_1000000[], D_446E30[], D_447D00[]; // PORT: declaration kept from the port branch (merge)
+extern u8 D_1000000[], D_446E30[], D_447D00[]; // PORT: declaration kept from the port branch (merge)
 
 // PORT: .bss in the decomp's assembly; a pointer here, so the port defines it (the lifter sizes .bss as N64 words)
 void *D_8291BE74;
 
 
 extern F67DisplayRecord D_8291BE80, D_8291BE98;
+extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
 
 extern F67Flow D_8291BE78;
 
@@ -316,10 +319,15 @@ extern F67TextRow D_829172F8[], D_829172FC[], D_82917300[];
 const char D_829177C0[] = "%s";
 const char D_829177C4[] = "%s";
 const char D_829177C8[] = "%s";
+extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
+extern void func_800498C4(void);
+extern void func_800496A4(s32, s32);
+extern void func_8004972C(s32, s32, s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
 
 void func_82911418(void) {
-    func_800476FC((s32)D_8291BEB0, 4);
+    func_800476FC(D_8291BEB0, 4);
     func_80047738(0, func_8004C990(0x38, 5), 0, 0);
     func_80047738(1, func_8004C990(0x38, 1), 0, 0);
     func_80047738(2, func_8004C990(0x38, 7), 0, 0);
@@ -409,7 +417,7 @@ extern s32 func_8004C4B0(s32);
 // PORT: func_80008514 is declared in port_types.h
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern u8 D_1000000[], D_446E30[], D_447D00[];
+// PORT: D_1000000 is declared in a header
 
 s32 func_8291199C(s32 arg0, s32 selection) {
     void *configuration; // PORT: a pointer (was 32-bit)

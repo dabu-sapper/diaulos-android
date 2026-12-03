@@ -3,30 +3,36 @@
 #include "44E70.h"
 #include "47580.h"
 #include "4CC20.h"
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
+
+// PORT: the four banners, defined in C (D_81700DBC, D_81700DC0 and D_81700E40 were labels inside them)
+s32 D_81700DA0;
+unk_D_81700DB0 D_81700DB0[4];
 
 
-void fragment18_main(u8 *arg0) {
-    _bzero(arg0, 0x24);
-    *(s16 *)(arg0 + 0x00) = -1;
-    *(s16 *)(arg0 + 0x02) = -1;
-    *(s16 *)(arg0 + 0x04) = 0;
-    *(s16 *)(arg0 + 0x06) = 0;
-    *(s32 *)(arg0 + 0x08) = 0;
-    *(s16 *)(arg0 + 0x0C) = 0;
-    *(s16 *)(arg0 + 0x0E) = 0;
-    *(s16 *)(arg0 + 0x10) = 0;
-    *(s16 *)(arg0 + 0x12) = 0;
-    *(s16 *)(arg0 + 0x14) = 0;
-    *(s16 *)(arg0 + 0x16) = 0;
-    *(s16 *)(arg0 + 0x18) = 0;
-    *(s16 *)(arg0 + 0x1A) = 0xFF;
-    *(s16 *)(arg0 + 0x1C) = 0;
-    arg0[0x1E] = 0xFF;
-    arg0[0x1F] = 0xFF;
-    arg0[0x20] = 0xFF;
-    arg0[0x21] = 0xFF;
-    arg0[0x22] = 0xFF;
-    arg0[0x23] = 0xFF;
+extern s32 func_8004C8C0(u16 arg0); // PORT: as defined in src/4CC20.c
+void fragment18_main(unk_D_81700DB0 *arg0) { // PORT: typed
+    _bzero(arg0, sizeof(unk_D_81700DB0));
+    arg0->unk_00 = -1;
+    arg0->unk_02 = -1;
+    arg0->unk_04 = 0;
+    arg0->font = 0;
+    arg0->text = 0;
+    arg0->flags = 0;
+    arg0->unk_0E = 0;
+    arg0->unk_10 = 0;
+    arg0->width = 0;
+    arg0->width_with_margin = 0;
+    arg0->unk_16 = 0;
+    arg0->unk_18 = 0;
+    arg0->unk_1A = 0xFF;
+    arg0->unk_1C = 0;
+    arg0->unk_1E[0] = 0xFF;
+    arg0->unk_1E[1] = 0xFF;
+    arg0->unk_1E[2] = 0xFF;
+    arg0->unk_1E[3] = 0xFF;
+    arg0->unk_1E[4] = 0xFF;
+    arg0->unk_1E[5] = 0xFF;
 }
 
 s32 func_817000A4(void) {
@@ -37,70 +43,70 @@ s32 func_817000A4(void) {
     if (D_81700DA0 != 0) {
         func_8004C8C0(0x11C);
         for (i = 0; i < 4; i++) {
-            fragment18_main(D_81700DB0 + i * 0x24);
+            fragment18_main(&D_81700DB0[i]);
         }
     }
     return D_81700DA0;
 }
 
-void func_81700120(void *arg0)
+void func_81700120(unk_D_81700DB0 *arg0)
 {
   s16 temp_v0;
   s16 temp_v1;
-  *((s16 *) (((u8 *) arg0) + 0xE)) = (s16) ((*((s16 *) (((u8 *) arg0) + 0xE))) + 1);
+  arg0->unk_0E = (s16) ((arg0->unk_0E) + 1);
   ;
-  if ((*((s16 *) (((u8 *) arg0) + 0xE))) < 5)
+  if ((arg0->unk_0E) < 5)
   {
-    temp_v1 = *((s16 *) (((u8 *) arg0) + 0x16));
-    *((s16 *) (((u8 *) arg0) + 0x10)) = (s16) ((((s32) (((*((s16 *) (((u8 *) arg0) + 0x14))) - temp_v1) * (*((s16 *) (((u8 *) arg0) + 0xE))))) / 5) + (*((s16 *) (((u8 *) arg0) + 0x16))));
+    temp_v1 = arg0->unk_16;
+    arg0->unk_10 = (s16) ((((s32) (((arg0->width_with_margin) - temp_v1) * (arg0->unk_0E))) / 5) + (arg0->unk_16));
     return;
   }
-  *((s16 *) (((u8 *) arg0) + 4)) = 2;
-  *((s16 *) (((u8 *) arg0) + 0xE)) = 0;
-  *((s16 *) (((u8 *) arg0) + 0x1C)) = 0;
-  *((s16 *) (((u8 *) arg0) + 0x10)) = (s16) (*((s16 *) (((u8 *) arg0) + 0x14)));
+  arg0->unk_04 = 2;
+  arg0->unk_0E = 0;
+  arg0->unk_1C = 0;
+  arg0->unk_10 = (s16) (arg0->width_with_margin);
 }
-void func_81700190(void *arg0) {
+void func_81700190(unk_D_81700DB0 *arg0) {
     s16 temp_v0;
 
-    (*(s16 *)((u8 *)(arg0) + (0xE))) = (s16) ((*(s16 *)((u8 *)(arg0) + (0xE))) + 1);
-    temp_v0 = (*(s16 *)((u8 *)(arg0) + (0xE)));
+    arg0->unk_0E = (s16) (arg0->unk_0E + 1);
+    temp_v0 = arg0->unk_0E;
     if (temp_v0 < 0xA) {
-        (*(s16 *)((u8 *)(arg0) + (0x1C))) = (s16) ((s32) (temp_v0 * 0xFF) / 10);
+        arg0->unk_1C = (s16) ((s32) (temp_v0 * 0xFF) / 10);
         return;
     }
-    (*(s16 *)((u8 *)(arg0) + (0xE))) = 0xA;
-    (*(s16 *)((u8 *)(arg0) + (0x1C))) = 0xFF;
+    arg0->unk_0E = 0xA;
+    arg0->unk_1C = 0xFF;
 }
 
-void func_817001E0(void *arg0)
+void func_817001E0(unk_D_81700DB0 *arg0)
 {
   s16 temp_v0;
   s16 temp_v1;
-  *((s16 *) (((u8 *) arg0) + 0xE)) = (s16) ((*((s16 *) (((u8 *) arg0) + 0xE))) + 1);
-  temp_v0 = *((s16 *) (((u8 *) arg0) + 0xE));
+  arg0->unk_0E = (s16) ((arg0->unk_0E) + 1);
+  temp_v0 = arg0->unk_0E;
   if (temp_v0 < 5)
   {
     temp_v1 = 0xFF - (((s32) (temp_v0 * 0xFF)) / 5);
     if (1)
     {
-      *((s16 *) (((u8 *) arg0) + 0x1C)) = temp_v1;
-      *((s16 *) (((u8 *) arg0) + 0x1A)) = temp_v1;
+      arg0->unk_1C = temp_v1;
+      arg0->unk_1A = temp_v1;
     }
     return;
   }
-  *((s16 *) (((u8 *) arg0) + 4)) = 0;
-  *((s16 *) (((u8 *) arg0) + 0xE)) = 0;
-  *((s16 *) (((u8 *) arg0) + 0x1A)) = 0;
-  *((s16 *) (((u8 *) arg0) + 0x1C)) = 0;
+  arg0->unk_04 = 0;
+  arg0->unk_0E = 0;
+  arg0->unk_1A = 0;
+  arg0->unk_1C = 0;
 }
 
 /* mkdraft:func_8170024C begin */
 s32 func_8170024C(void)
 {
   s32 temp_v1;
-  u8 *var_s0;
- do { temp_v1 = D_81700DA0; if (temp_v1 != 0) { var_s0 = D_81700DB0; do { s16 temp_v0; temp_v0 = (*((s16 *) (var_s0 + 4))); if (temp_v0 != 0) { switch (temp_v0) { case 1: func_81700120(var_s0); break; case 2: func_81700190(var_s0); break; case 3: func_817001E0(var_s0); break; } } var_s0 += 0x24; } while (var_s0 != D_81700E40); temp_v1 = D_81700DA0; } return temp_v1; } while (0);
+  unk_D_81700DB0 *var_s0;
+ do { temp_v1 = D_81700DA0; if (temp_v1 != 0) { var_s0 = D_81700DB0; do { s16 temp_v0; temp_v0 = (var_s0->unk_04); if (temp_v0 != 0) { switch (temp_v0) { case 1: func_81700120(var_s0); break; case 2: func_81700190(var_s0); break; case 3: func_817001E0(var_s0); break; } } var_s0++; } while (var_s0 != &D_81700DB0[4]); temp_v1 = D_81700DA0; } return temp_v1; } while (0);
 }
 /* mkdraft:func_8170024C end */
 
@@ -115,7 +121,7 @@ extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);// PO
 // t9,v0,t8. Same value, CSE'd to the single lh v0.
 
 
-s32 func_8170031C(u8 *arg0) {
+s32 func_8170031C(unk_D_81700DB0 *arg0) {
     s32 x;
     s32 textX;
     s32 innerX;
@@ -133,8 +139,8 @@ s32 func_8170031C(u8 *arg0) {
     capLeft = func_8004C990(0x13F, 0);
     capRight = func_8004C990(0x13F, 1);
     mid = NULL;
-    if (*(s16 *)(arg0 + 0x10) > 0) {
-        switch (*(s16 *)(arg0 + 0x18)) {
+    if (arg0->unk_10 > 0) {
+        switch (arg0->unk_18) {
         case 1:
             mid = func_8004C990(0x11C, 0);
             break;
@@ -142,39 +148,39 @@ s32 func_8170031C(u8 *arg0) {
             mid = func_8004C990(0x11C, 1);
             break;
         }
-        scale = (f32)*(s16 *)(arg0 + 0x10) / (f32)(u32)*capLeft;
-        env = arg0 + 0x1E;
-        if (*(u16 *)(arg0 + 0xC) & 2) {
-            textX = *(s16 *)arg0 - 0x38;
-            x = *(s16 *)arg0 - *(s16 *)(arg0 + 0x10);
+        scale = (f32)arg0->unk_10 / (f32)(u32)*capLeft;
+        env = &arg0->unk_1E[0];
+        if (arg0->flags & 2) {
+            textX = arg0->unk_00 - 0x38;
+            x = arg0->unk_00 - arg0->unk_10;
             if (mid != NULL) {
-                innerX = textX - *(s16 *)(arg0 + 0x12) - *mid - 2;
+                innerX = textX - arg0->width - *mid - 2;
             }
             tile = (*capLeft - 1) << 5;
             step = (s32)((-1024.0f / scale) + (((-1024.0f / scale) > 0.0f) ? 0.5f : -0.5f));
             alignment = 2;
         } else {
-            unused2 = *(s16 *)arg0;
+            unused2 = arg0->unk_00;
             tile = unused2;
-            x = *(s16 *)arg0;
+            x = arg0->unk_00;
             if (mid == NULL) {
-                textX = *(s16 *)arg0 + 0x37;
+                textX = arg0->unk_00 + 0x37;
             } else {
-                textX = *mid + *(s16 *)arg0 + 0x39;
+                textX = *mid + arg0->unk_00 + 0x39;
             }
-            innerX = *(s16 *)arg0 + 0x37;
+            innerX = arg0->unk_00 + 0x37;
             tile = 0;
             step = (s32)((1024.0f / scale) + (((1024.0f / scale) > 0.0f) ? 0.5f : -0.5f));
             alignment = 0;
         }
         gSPDisplayList(D_800D0510++, D_80094E38);
-        gDPSetColor(D_800D0510++, G_SETENVCOLOR, _SHIFTL(env[1], 16, 8) | _SHIFTL(env[2], 8, 8) | _SHIFTL(*(s16 *)(arg0 + 0x1A), 0, 8) | _SHIFTL(env[0], 24, 8));
+        gDPSetColor(D_800D0510++, G_SETENVCOLOR, _SHIFTL(env[1], 16, 8) | _SHIFTL(env[2], 8, 8) | _SHIFTL(arg0->unk_1A, 0, 8) | _SHIFTL(env[0], 24, 8));
         func_8004D1FC((u8 *)capLeft);
-        GfxRect_DrawTextured(x, *(s16 *)(arg0 + 2), *(s16 *)(arg0 + 0x10), 2, tile, 0, step, 0x400, 0);
-        GfxRect_DrawTextured(x, *(s16 *)(arg0 + 2) + 0x10, *(s16 *)(arg0 + 0x10), 2, tile, 0, step, 0x400, 0);
-        scale = (f32)*(s16 *)(arg0 + 0x10) / (f32)(u32)*capRight;
-        env = arg0 + 0x21;
-        if (*(u16 *)(arg0 + 0xC) & 2) {
+        GfxRect_DrawTextured(x, arg0->unk_02, arg0->unk_10, 2, tile, 0, step, 0x400, 0);
+        GfxRect_DrawTextured(x, arg0->unk_02 + 0x10, arg0->unk_10, 2, tile, 0, step, 0x400, 0);
+        scale = (f32)arg0->unk_10 / (f32)(u32)*capRight;
+        env = &arg0->unk_1E[3];
+        if (arg0->flags & 2) {
             tile = (*capRight - 1) << 5;
             step = (s32)((-1024.0f / scale) + (((-1024.0f / scale) > 0.0f) ? 0.5f : -0.5f));
         } else {
@@ -182,36 +188,36 @@ s32 func_8170031C(u8 *arg0) {
             step = (s32)((1024.0f / scale) + (((1024.0f / scale) > 0.0f) ? 0.5f : -0.5f));
         }
         gDPPipeSync(D_800D0510++);
-        gDPSetColor(D_800D0510++, G_SETENVCOLOR, _SHIFTL(env[1], 16, 8) | _SHIFTL(env[2], 8, 8) | _SHIFTL(*(s16 *)(arg0 + 0x1A), 0, 8) | _SHIFTL(env[0], 24, 8));
+        gDPSetColor(D_800D0510++, G_SETENVCOLOR, _SHIFTL(env[1], 16, 8) | _SHIFTL(env[2], 8, 8) | _SHIFTL(arg0->unk_1A, 0, 8) | _SHIFTL(env[0], 24, 8));
         func_8004D1FC((u8 *)capRight);
-        GfxRect_DrawTextured(x, *(s16 *)(arg0 + 2) + 2, *(s16 *)(arg0 + 0x10), 0xE, tile, 0, step, 0x400, 0);
-        if (*(s16 *)(arg0 + 0x14) == *(s16 *)(arg0 + 0x10)) {
-            s32 offset = 0xC - func_800472B8(*(s16 *)(arg0 + 6));
+        GfxRect_DrawTextured(x, arg0->unk_02 + 2, arg0->unk_10, 0xE, tile, 0, step, 0x400, 0);
+        if (arg0->width_with_margin == arg0->unk_10) {
+            s32 offset = 0xC - func_800472B8(arg0->font);
 
             if (mid != NULL) {
                 s32 unused1 = 0xE - mid[1];
 
                 gSPDisplayList(D_800D0510++, D_80094E38);
-                gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, *(s16 *)(arg0 + 0x1C));
-                func_8004D19C(innerX, *(s16 *)(arg0 + 2) + unused1, mid, 0, 0);
+                gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, arg0->unk_1C);
+                func_8004D19C(innerX, arg0->unk_02 + unused1, mid, 0, 0);
             }
             func_800498C4();
-            func_800496A4(*(s16 *)(arg0 + 6), 0);
-            func_8004972C(0, 0, 0, *(s16 *)(arg0 + 0x1C));
-            func_800495F8(textX + 2, *(s16 *)(arg0 + 2) + offset + 2, alignment, *(s32 *)(arg0 + 8));
-            func_8004972C(0xFF, 0xFF, 0xFF, *(s16 *)(arg0 + 0x1C));
-            func_800495F8(textX, *(s16 *)(arg0 + 2) + offset, alignment, *(s32 *)(arg0 + 8));
+            func_800496A4(arg0->font, 0);
+            func_8004972C(0, 0, 0, arg0->unk_1C);
+            func_800495F8(textX + 2, arg0->unk_02 + offset + 2, alignment, arg0->text);
+            func_8004972C(0xFF, 0xFF, 0xFF, arg0->unk_1C);
+            func_800495F8(textX, arg0->unk_02 + offset, alignment, arg0->text);
             func_800499EC();
         }
     }
 }
 
-extern void func_81700020(u8 *);
+extern s32 func_8004C8C0(u16 arg0); // PORT: as defined in src/4CC20.c
 s32 func_81700908(void)
 {
   s32 temp_v1;
-  u8 *var_s0;
- do { temp_v1 = D_81700DA0; if (temp_v1 != 0) { var_s0 = D_81700DB0; do { if ((*((s16 *) (var_s0 + 4))) != 0) { func_8170031C(var_s0); } var_s0 += 0x24; } while (var_s0 != D_81700E40); temp_v1 = D_81700DA0; } return temp_v1; } while (0);
+  unk_D_81700DB0 *var_s0;
+ do { temp_v1 = D_81700DA0; if (temp_v1 != 0) { var_s0 = D_81700DB0; do { if ((var_s0->unk_04) != 0) { func_8170031C(var_s0); } var_s0++; } while (var_s0 != &D_81700DB0[4]); temp_v1 = D_81700DA0; } return temp_v1; } while (0);
 }
 
 /* mkdraft:func_81700974 begin */
@@ -231,55 +237,55 @@ s32 func_81700908(void)
 // +0x14 is 0. Bit 0 of the u16 at +0x0C is always set, and bit 1 of it as well
 // when arg0 is odd.
 //
-// Both the struct copy and the un-named *((s16 *) (entry + 4)) test are needed:
+// Both the struct copy and the un-named entry->unk_04 test are needed:
 // naming that test in a local reserves a register for it and shifts the whole
 // temporary allocation by one, and expanding the copies to six u8 stores loses
 // the byte-register reuse.
 
 
-s32 func_81700974(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5,
+s32 func_81700974(s32 arg0, s32 arg1, s32 arg2, s32 arg3, const char *arg4, u8 *arg5, // PORT: arg4 is the text (was s32)
                   u8 *arg6, s32 arg7) {
     s32 result = 0;
     u16 *lookup = 0;
-    u8 *new_var;
-    u8 *entry;
+    unk_D_81700DB0 *new_var;
+    unk_D_81700DB0 *entry;
     typedef struct { u8 a, b, c; } Color;
 
     if (arg0 < 4) {
-        entry = D_81700DB0 + arg0 * 36;
-        if (*((s16 *) (entry + 4)) == 0) {
+        entry = &D_81700DB0[arg0];
+        if (entry->unk_04 == 0) {
             new_var = entry;
             result = 1;
-            *((s16 *) (new_var + 0x00)) = arg1;
-            *((s16 *) (new_var + 0x02)) = arg2;
-            *((s32 *) (entry + 0x08)) = arg4;
-            *((s16 *) (new_var + 0x06)) = arg3;
-            *((s16 *) (new_var + 0x1C)) = 0xFF;
-            *(Color *) (entry + 0x1E) = *(Color *) arg5;
-            *(Color *) (entry + 0x21) = *(Color *) arg6;
+            new_var->unk_00 = arg1;
+            new_var->unk_02 = arg2;
+            entry->text = arg4;
+            new_var->font = arg3;
+            new_var->unk_1C = 0xFF;
+            *(Color *) &entry->unk_1E[0] = *(Color *) arg5;
+            *(Color *) &entry->unk_1E[3] = *(Color *) arg6;
             if (arg7 != 0) {
                 if (arg3 == 0x10) {
-                    *((s16 *) (new_var + 0x18)) = 2;
+                    new_var->unk_18 = 2;
                     lookup = (u16 *) func_8004C990(0x11C, 1);
                 } else {
-                    *((s16 *) (new_var + 0x18)) = 1;
+                    new_var->unk_18 = 1;
                     lookup = (u16 *) func_8004C990(0x11C, 0);
                 }
             } else {
-                *((s16 *) (entry + 0x18)) = 0;
+                entry->unk_18 = 0;
             }
             if (arg4 != 0) {
-                *((s16 *) (new_var + 0x12)) = func_80049148(arg3, 0, arg4);
-                *((s16 *) (entry + 0x14)) = (*((s16 *) (entry + 0x12))) + 0x4B;
+                new_var->width = func_80049148(arg3, 0, arg4);
+                entry->width_with_margin = (entry->width) + 0x4B;
                 if (lookup != 0) {
-                    *((s16 *) (entry + 0x14)) += (*lookup) + 2;
+                    entry->width_with_margin += (*lookup) + 2;
                 }
             } else {
-                *((s16 *) (new_var + 0x14)) = 0;
+                new_var->width_with_margin = 0;
             }
-            *((u16 *) (new_var + 0x0C)) |= 1;
+            new_var->flags |= 1;
             if (arg0 & 1) {
-                *((u16 *) (entry + 0x0C)) |= 2;
+                entry->flags |= 2;
             }
         }
     }
@@ -290,14 +296,14 @@ s32 func_81700974(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5,
 s32 func_81700AF4(s32 arg0, void *arg1) {
     typedef struct { u8 bytes[4]; } Copy4;
     if (arg0 < 4) {
-        *(Copy4 *)arg1 = *(Copy4 *)(D_81700DB0 + arg0 * 0x24);
+        *(Copy4 *)arg1 = *(Copy4 *)&D_81700DB0[arg0]; // the x and y
     }
     return 0;
 }
 
-s32 func_81700B2C(s32 arg0) { s32 result = 0; if (arg0 < 4) result = *(s16 *)((u8 *)D_81700DC0 + arg0 * 36); return result; }
+s32 func_81700B2C(s32 arg0) { s32 result = 0; if (arg0 < 4) result = D_81700DB0[arg0].unk_10; return result; }
 
-s32 func_81700B58(s32 arg0) { s32 result = 0; if (arg0 < 4) result = (*(u16 *)((u8 *)D_81700DBC + arg0 * 36) & 2) != 0; return result; }
+s32 func_81700B58(s32 arg0) { s32 result = 0; if (arg0 < 4) result = (D_81700DB0[arg0].flags & 2) != 0; return result; }
 
 /* mkdraft:func_81700B8C begin */
 
@@ -307,7 +313,7 @@ s32 func_81700B8C(s32 arg0, const char *arg1) {
 
     // Unsigned address arithmetic remains defined for indices skipped below.
     // Only the guarded path reads or writes the entry.
-    entry = (unk_D_81700DB0 *)((u32)D_81700DB0 + (u32)arg0 * 36U);
+    entry = &D_81700DB0[arg0 & 3]; // PORT: kept in bounds (only read when arg0 < 4)
     if (arg0 < 4 && arg1 != NULL) {
         if (entry->text != arg1) {
             entry->text = arg1;
@@ -320,10 +326,10 @@ s32 func_81700B8C(s32 arg0, const char *arg1) {
 }
 /* mkdraft:func_81700B8C end */
 
-s32 func_81700C0C(s32 arg0) { s32 result = 0; if (arg0 < 4) { u8 *ptr = D_81700DB0 + arg0 * 36; if ((*(u16 *)(ptr + 0xC) & 1) && *(s16 *)(ptr + 4) == 0) { result = 1; *(s16 *)(ptr + 4) = 1; *(s16 *)(ptr + 0xE) = 0; *(s16 *)(ptr + 0x16) = 0; *(s16 *)(ptr + 0x1A) = 0xFF; } } return result; }
+s32 func_81700C0C(s32 arg0) { s32 result = 0; if (arg0 < 4) { unk_D_81700DB0 *ptr = &D_81700DB0[arg0]; if ((ptr->flags & 1) && ptr->unk_04 == 0) { result = 1; ptr->unk_04 = 1; ptr->unk_0E = 0; ptr->unk_16 = 0; ptr->unk_1A = 0xFF; } } return result; }
 
-s32 func_81700C70(s32 arg0) { s32 result = 0; if (arg0 < 4) { u8 *ptr = D_81700DB0 + arg0 * 36; if ((*(u16 *)(ptr + 0xC) & 1) && *(s16 *)(ptr + 4) == 0) { result = 1; *(s16 *)(ptr + 4) = 2; *(s16 *)(ptr + 0xE) = 10; *(s16 *)(ptr + 0x1A) = 0xFF; *(s16 *)(ptr + 0x1C) = 0xFF; *(s16 *)(ptr + 0x10) = *(s16 *)(ptr + 0x14); } } return result; }
+s32 func_81700C70(s32 arg0) { s32 result = 0; if (arg0 < 4) { unk_D_81700DB0 *ptr = &D_81700DB0[arg0]; if ((ptr->flags & 1) && ptr->unk_04 == 0) { result = 1; ptr->unk_04 = 2; ptr->unk_0E = 10; ptr->unk_1A = 0xFF; ptr->unk_1C = 0xFF; ptr->unk_10 = ptr->width_with_margin; } } return result; }
 
-s32 func_81700CDC(s32 arg0) { s32 result=0; if(arg0<4) { u8 *ptr=D_81700DB0+arg0*36; if((*(u16 *)(ptr+12)&1)!=0 && *(s16 *)(ptr+4)==2) { result=1; *(s16 *)(ptr+4)=1; *(s16 *)(ptr+14)=0; *(s16 *)(ptr+28)=0; *(s16 *)(ptr+22)=*(s16 *)(ptr+16); } } return result; }
+s32 func_81700CDC(s32 arg0) { s32 result=0; if(arg0<4) { unk_D_81700DB0 *ptr=&D_81700DB0[arg0]; if((ptr->flags&1)!=0 && ptr->unk_04==2) { result=1; ptr->unk_04=1; ptr->unk_0E=0; ptr->unk_1C=0; ptr->unk_16=ptr->unk_10; } } return result; }
 
-s32 func_81700D44(s32 arg0) { s32 result=0; if(arg0<4) { u8 *ptr=&D_81700DB0[arg0*36]; if((*(u16 *)(ptr+12)&1)!=0 && *(s16 *)(ptr+4)==2) { result=1; *(s16 *)(ptr+4)=3; *(s16 *)(ptr+14)=0; } } return result; }
+s32 func_81700D44(s32 arg0) { s32 result=0; if(arg0<4) { unk_D_81700DB0 *ptr=&D_81700DB0[arg0]; if((ptr->flags&1)!=0 && ptr->unk_04==2) { result=1; ptr->unk_04=3; ptr->unk_0E=0; } } return result; }

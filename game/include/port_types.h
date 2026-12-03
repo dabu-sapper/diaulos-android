@@ -51,6 +51,13 @@ void *func_800071A4(s32 fmt, s32 size, s32 width, s32 height, s32 side);
 int Port_AudioEnabled(void);
 void Port_SpinWait(void); // PORT: lets other threads run during a busy wait (src/port/os_devices.cpp)
 
+/* src/port/xcheck.c: battle cross-check hooks against ares (PORT_XCHECK_RNG, PORT_XCHECK_MOVES1/2, PORT_SYNC events) */
+void Port_XcheckBattleStart(void);
+unsigned int Port_XcheckOsGetCount(int fn, const char *name, unsigned int count);
+void Port_XcheckApplyMoves(u8 *const teams[2]);
+void Port_XcheckMoveStart(int side1);
+void Port_XcheckCommandStart(void);
+
 
 /* game/src/4420.c: ROM archives (a 0x10-byte header and 0x10-byte file entries) and the loaders */
 void *BinArchive_Open(void *romStart, void *romEnd, s32 mode, s32 noCache);
@@ -70,9 +77,11 @@ void *func_8004C3B0(void *archive, s32 file_number);
 void *func_8004C3EC(void *archive, s32 file_number, s32 useCache);
 s32 func_8004C468(void *archive, s32 file_number);
 void *func_8004C4A4(void);
-s32 func_8004C54C(s32 index, const void *value); // PORT: as defined in src/4CC20.c
-void *func_8004C874(s32 arg0, s32 arg1); // PORT: as defined in src/4CC20.c
-void *func_8004C990(s32 arg0, s32 arg1); // PORT: as defined in src/4CC20.c
+s32 func_8004C54C(s32 index, const void *string);
+// The model asset's animation bank (src/3FBE0.c): the decomp called the asset's getter at N64 +0x2C
+void *Port_ModelAnimationBank(void *asset, s32 arg); // a SceneAnimationBank *
+void *func_8004C874(s32 file, s32 entry);
+void *func_8004C990(s32 file, s32 entry);
 void *func_8004D690(s32 file);
 
 
@@ -125,15 +134,27 @@ s16 ModelAnim_BindEventTrack(struct S1_unk_D_86002F58_004_000 *arg0, s16 arg1, u
 void func_8006D430(void *arg0);
 void func_80041FA0(struct SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2);
 s32 func_80041FD0(struct SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3);
-s32 func_800421E0(struct SceneLoadContext *arg0, s32 arg1, void *arg2);
+s32 func_800421E0(struct SceneLoadContext *arg0, intptr_t arg1, void *arg2); // PORT: arg1 may be a pointer (was s32)
 s32 func_800422B4(struct SceneLoadContext *arg0, s32 arg1, u16 arg2, u16 arg3);
 s32 func_8004239C(struct SceneLoadContext *arg0, s32 arg1);
 s32 func_800427B8(struct SceneLoadContext *arg0);
 s32 func_80042808(struct SceneLoadContext *arg0);
+// PORT: the first geometry of a load context's model (the decomp's *(*(ctx + 0x38) + 8)), for callers that see
+// SceneLoadContext only as an incomplete type (fragment79's battle actors); game/src/41B60.c
+void *PokeIcon_GetLoadedGeometry(struct SceneLoadContext *context);
 s32 func_80042858(struct SceneLoadContext *arg0);
 s32 func_800428A8(struct SceneLoadContext *arg0);
 s32 func_800428F8(struct SceneLoadContext *arg0);
 void PokeIcon_WaitBackgroundLoad(struct SceneLoadContext *arg0);
+// A request to load a model's background resource list (fragment79's D_84193DD8). PORT: source (the s16 id list)
+// and background (the output table, later the loaded background) hold pointers (were s32 at N64 offsets 8 / 0xC).
+typedef struct SceneBackgroundRequest {
+    /* 0x00 */ u8 *context; // a SceneLoadContext
+    /* 0x04 */ u8 flags;
+    /* 0x05 */ u8 unknown05[3];
+    /* 0x08 */ intptr_t source;
+    /* 0x0C */ void *background;
+} SceneBackgroundRequest; // N64 size 0x10
 void func_80042968(struct SceneLoadContext *arg0);
 void func_800429A0(struct SceneLoadContext *arg0);
 s32 func_80042A64(struct SceneLoadContext *arg0);
@@ -144,5 +165,10 @@ void *Fragment_LoadResourceFromRomRange(void *pool, void *destination, u32 start
 void *func_800413E8(void *arg0, void *arg1, struct S1_BinArchive *arg2, struct S1_BinArchiveFile4420 *arg3, u8 *arg4, s32 arg5);
 void *func_80041430(void *arg0, void *arg1, void *arg2, s32 arg3, u8 *arg4, s32 arg5);
 s32 Port_FragmentSlotOf(void *image, s32 fallback);
+// Loads a fragment and calls its entry. arg3/arg4 are pointer-wide: entries receive pointers in them, and the decomp's
+// per-file declarations (u32/s32 arguments) truncated those.
+// The rules record of set arg0 (71E10.c); NULL outside 0..14.
+struct BattleRules *func_800718B8(s32 arg0);
+s32 Fragment_LoadAndCall(s32 slot, void *romStart, void *romEnd, uintptr_t arg3, uintptr_t arg4);
 
 #endif // PORT_TYPES_H

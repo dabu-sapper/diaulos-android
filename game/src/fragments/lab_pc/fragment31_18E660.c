@@ -9,6 +9,9 @@
 
 
 extern s32 func_80064474(u8, u16);
+extern s32 func_8006456C(s32), func_80063754(s32);
+extern s32 func_80071CD0(u8 *, s32); // PORT: the bit array is a pointer
+extern s32 func_88000770(u8 *);
 extern u8 D_88234761;
 extern u16 D_88234758;
 // Nonzero bytes collected by func_88224688 from its four input slots.
@@ -76,7 +79,12 @@ typedef struct {
     u8 entries[8][68];
 } EntryCache186690;
 extern EntryCache186690 *D_882347C4;
-
+extern u8 *D_882345F4;
+extern u32 D_882347B4;
+// PORT: func_800718B8 is declared in port_types.h
+extern u8 *func_8006218C(s32, s32, s32, s32);
+extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
+extern s32 func_80062304(u8 *);
 
 extern u8 D_882347B8[];
 extern void StorageList_BuildPointers(s32 arg0);
@@ -244,7 +252,7 @@ s32 func_8821BA34(u16 arg0, void *arg1) {
                     state = D_882347C4->entries[*(s32 *)((u8 *)&D_88234758 + 24) - 3];
                     break;
                 }
-                result = func_80071CD0((s32)(state + 20), match - 1);
+                result = func_80071CD0((u8 *)(state + 20), match - 1);
             }
         }
         break;

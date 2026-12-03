@@ -2,12 +2,7 @@
 #define _67F00_H_
 
 #include "global.h"
-#include "68F90.h"
-
-typedef struct unk_func_80067300_arg0 {
-    /* 0x000 */ u8 pad_000[0x93C];
-    /* 0x93C */ s8 unk_93C;
-} unk_func_80067300_arg0;
+#include "6AA80.h" // PORT: unk_D_8009DF70
 
 typedef struct unk_func_80067300 {
     s16 unk_00;
@@ -35,12 +30,7 @@ typedef struct SceneConfig67B8C {
     s32 words[4];
 } SceneConfig67B8C;
 
-typedef struct SceneContext67B8C {
-    u8 unk_00[0x24];
-    u8 *unk_24;
-    u8 unk_28[4];
-    unk_func_800684F0_2C *unk_2C;
-} SceneContext67B8C;
+typedef unk_D_8009DF70 SceneContext67B8C; // PORT: the battle-setup context (was an N64-offset view)
 
 typedef struct UnkCAE0 {
     u8 unk_00[8];

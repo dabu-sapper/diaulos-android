@@ -8,7 +8,6 @@ extern SceneLoadContext* PokeIcon_AllocLoadContext(u32 flags);
 void StageContext_SetClearColor(u16);
 s32 StageFade_StartFromTransparent(s32);
 void func_800226C0(u32);
-s32 func_80043E70(u8*, s32);
 s32 func_8006AF28(s32, void*);
 s32 func_82614CE0(void);
 
@@ -19,13 +18,14 @@ extern u32 func_8003570C(void);
 extern void func_82600A40(s32 *, s32, s32);
 
 
+extern BattlePrepContext *D_82615340;
 
 void func_82600A40(s32 *output, s32 draw_count, s32 pool_count) {
  s32 i; s32 j; s32 permutation[32]; s32 index; s32 count;
  count = pool_count; pool_count = 0; i = 0;
  if (count > 0) { do { permutation[i] = i; i++; if (i < count) { continue; } break; } while (1); }
  for (i = 0; i < draw_count; i++) {
- if (*(s32 *)((u8 *)D_82615340 + 0x98) == 0) {
+ if (D_82615340->seed == 0) {
  index = guRandom() % (u32)count;
  } else {
  index = func_8003570C() % (u32)count;
@@ -81,7 +81,7 @@ extern void func_80071E48(void *, void *);
 // func_80071B58 indexes 152-byte rows; func_80071BB8 reads count and Pokemon.
 //@src/72720.c
 typedef char RecordPartyPackedRowSize[sizeof(RecordPartyPackedRow) == 152 ? 1 : PORT_N64_LAYOUT_CHECK];
-void RecordSelection_PrepareTwoParties(u8 *context, s32 randomize) {
+void RecordSelection_PrepareTwoParties(BattlePrepContext *context, s32 randomize) {
     u8 row_count;
     u8 *direct_first;
     u8 *direct_second;
@@ -94,14 +94,14 @@ void RecordSelection_PrepareTwoParties(u8 *context, s32 randomize) {
     u8 divisor;
     RecordPartyPackedRow *row;
     RecordSelectionWorkingEntry *entry;
-    row_count = (*(u8 **)(context + 12))[0];
-    direct_first = *(u8 **)(context + 12) + 4;
-    direct_second = *(u8 **)(context + 12) + 156;
-    profiles[0] = *(u8 **)(context + 12) + 308;
-    profiles[1] = *(u8 **)(context + 12) + 460;
-    profiles[2] = *(u8 **)(context + 12) + 612;
+    row_count = context->table[0];
+    direct_first = context->table + 4;
+    direct_second = context->table + 156;
+    profiles[0] = context->table + 308;
+    profiles[1] = context->table + 460;
+    profiles[2] = context->table + 612;
     if (randomize != 0) {
-        if (*(u32 *)(context + 152) != 0) func_80035700(*(u32 *)(context + 152));
+        if (context->seed != 0) func_80035700(context->seed);
         RecordSelection_ChooseSortedIndices(selected, 6, row_count);
         for (record = 0; record < 6; record++) {
             func_82600A40(permutation, 3, 3);
@@ -114,11 +114,11 @@ void RecordSelection_PrepareTwoParties(u8 *context, s32 randomize) {
         if (randomize != 0) {
             record = 0;
             do {
-                row = (RecordPartyPackedRow *)(selected[record] * 152 + *(u8 **)(context + 12) + 4);
-                entry = &((RecordSelectionWorkingGrid *)*(u8 **)context)->groups[side][record];
+                row = (RecordPartyPackedRow *)(selected[record] * 152 + context->table + 4);
+                entry = &((RecordSelectionWorkingGrid *)context->state)->groups[side][record];
                 func_80071E48(entry, &row->pokemon[pair_choices[record][side]]);
-                if ((*(s8 **)context)[side] == -1) {
-                    switch ((*(s16 *)(*(u8 **)context + 12))) {
+                if ((((s8 *)context->state))[side] == -1) {
+                    switch ((*(s16 *)(context->state + 12))) {
                     case 0: divisor = 4; break;
                     case 1: divisor = 2; break;
                     default: divisor = 1; break;
@@ -136,15 +136,15 @@ void RecordSelection_PrepareTwoParties(u8 *context, s32 randomize) {
         if (side == 0) {
             func_8006AED4(side, direct_first);
         } else {
-            if ((*(s16 *)(*(u8 **)context + 12)) == -1) func_8006AED4(side, direct_second);
-            else func_8006AED4(side, profiles[(*(s16 *)(*(u8 **)context + 12))]);
+            if ((*(s16 *)(context->state + 12)) == -1) func_8006AED4(side, direct_second);
+            else func_8006AED4(side, profiles[(*(s16 *)(context->state + 12))]);
         }
         side++;
     } while (side != 2);
 }
 
 extern void func_80071BB8(void *, void *);
-void RecordSelection_LoadLevelMatchedParties(u8 *context) {
+void RecordSelection_LoadLevelMatchedParties(BattlePrepContext *context) {
     s32 highest_level;
     s32 side;
     s32 member;
@@ -156,9 +156,9 @@ void RecordSelection_LoadLevelMatchedParties(u8 *context) {
     highest_level = 0;
     side = 0;
     do {
-        if ((*(RecordSelectionWorkingGrid **)context)->owners[side] >= 0) {
+        if ((((RecordSelectionWorkingGrid *)context->state))->owners[side] >= 0) {
             for (member = 0; member < 6; member++) {
-                scan_entry = &(*(RecordSelectionWorkingGrid **)context)->groups[side][member];
+                scan_entry = &(((RecordSelectionWorkingGrid *)context->state))->groups[side][member];
                 if (highest_level < scan_entry->level) {
                     highest_level = scan_entry->level;
                 }
@@ -168,9 +168,9 @@ void RecordSelection_LoadLevelMatchedParties(u8 *context) {
     } while (side < 4);
     side = 0;
     do {
-        switch ((*(RecordSelectionWorkingGrid **)context)->owners[side]) {
+        switch ((((RecordSelectionWorkingGrid *)context->state))->owners[side]) {
         case -1:
-            index = ((s16 *)(context + 24))[(*(RecordSelectionWorkingGrid **)context)->selection];
+            index = context->rowIndices[(((RecordSelectionWorkingGrid *)context->state))->selection];
             break;
         case -2:
             index = -1;
@@ -179,12 +179,12 @@ void RecordSelection_LoadLevelMatchedParties(u8 *context) {
             index = -1;
             break;
         }
-        if (index >= 0 && index < (*(u8 **)(context + 12))[0]) {
-            row = &((RecordPartyPackedRow *)(*(u8 **)(context + 12) + 4))[index];
-            func_80071BB8(&(*(RecordSelectionWorkingGrid **)context)->groups[side][0], row);
+        if (index >= 0 && index < context->table[0]) {
+            row = &((RecordPartyPackedRow *)(context->table + 4))[index];
+            func_80071BB8(&(((RecordSelectionWorkingGrid *)context->state))->groups[side][0], row);
             level = highest_level > 50 ? highest_level : 50;
             for (member = 0; member < 6; member++) {
-                update_entry = &(*(RecordSelectionWorkingGrid **)context)->groups[side][member];
+                update_entry = &(((RecordSelectionWorkingGrid *)context->state))->groups[side][member];
                 update_entry->level = level;
                 func_82600CF4(update_entry);
             }
@@ -203,7 +203,7 @@ extern void func_84302148(void *, u8, s32);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 // PORT: func_8004C874 is declared in port_types.h
 // Refresh names and metadata; unassigned parties also receive scaled stat experience.
-void RecordSelection_InitializePartyRecords(u8 *context, s32 enabled, s32 suppress_unassigned_flag, s32 profile, s32 update_history) {
+void RecordSelection_InitializePartyRecords(BattlePrepContext *context, s32 enabled, s32 suppress_unassigned_flag, s32 profile, s32 update_history) {
     s32 side;
     s32 record;
     s32 member;
@@ -219,14 +219,14 @@ void RecordSelection_InitializePartyRecords(u8 *context, s32 enabled, s32 suppre
     s8 *name;
     u8 *descriptor;
     if (enabled != 0) {
-        descriptor = context + 176;
+        descriptor = (u8 *)context->descs;
         side = 0;
         do {
             count = (s16 *)descriptor;
             if (side == 0) text_table = 70;
             else text_table = 71;
             for (member = 0; member < *count; member++) {
-                state = *(u8 **)context;
+                state = context->state;
                 if (((s8 *)state)[6] != 0) group = side * 2 + member;
                 else group = side;
                 unassigned = ((RecordSelectionPartyDescriptor *)count)->owners[member] == -1 ? 1 : 0;
@@ -241,13 +241,13 @@ void RecordSelection_InitializePartyRecords(u8 *context, s32 enabled, s32 suppre
                             func_80055F6C(D_826163A0, D_82615344);
                             func_80051D64(20, 0);
                             func_80054E48(3);
-                            state = *(u8 **)context;
+                            state = context->state;
                         }
                     }
                 }
                 func_84302148(&((RecordSelectionWorkingGrid *)state)->groups[group][0], state[137], initialize_flag);
                 for (record = 0; record != 6; record++) {
-                    entry = &((RecordSelectionWorkingGrid *)*(u8 **)context)->groups[group][record];
+                    entry = &((RecordSelectionWorkingGrid *)context->state)->groups[group][record];
                     if (entry->species > 0 && entry->species < 254) {
                         name = (s8 *)entry + 52;
                         _bzero(name, 12);
@@ -275,7 +275,7 @@ void RecordSelection_InitializePartyRecords(u8 *context, s32 enabled, s32 suppre
 
 // Owners -1/-2 select the indexed row or skip it; mode 0x400 selects paired rows.
 typedef char RecordSelectedPartyHeaderSize[sizeof(RecordSelectedPartyHeader) == 144 ? 1 : PORT_N64_LAYOUT_CHECK];
-void RecordSelection_LoadSelectedParties(u8 *context, s32 load_records) {
+void RecordSelection_LoadSelectedParties(BattlePrepContext *context, s32 load_records) {
     s32 side;
     s32 index;
     s32 adjustment;
@@ -283,15 +283,15 @@ void RecordSelection_LoadSelectedParties(u8 *context, s32 load_records) {
     RecordSelectedPartyHeader *state;
     RecordPartyPackedRow *row;
 
-    if (*(u8 **)(context + 12) != NULL) {
+    if (context->table != NULL) {
         side = 0;
         do {
-            state = *(RecordSelectedPartyHeader **)context;
+            state = ((RecordSelectedPartyHeader *)context->state);
             paired_mode = 0x400;
             index = state->owners[side];
             switch (index) {
             case -1:
-                index = ((s16 *)(context + 24))[state->selection];
+                index = context->rowIndices[state->selection];
                 goto load_selected;
             case -2:
                 index = -1;
@@ -303,7 +303,7 @@ void RecordSelection_LoadSelectedParties(u8 *context, s32 load_records) {
             if (index == paired_mode) {
                 if (side < 2) {
                     adjustment = 1 - (side & 1);
-                    index = ((s16 *)(context + 24))[state->selection] - adjustment;
+                    index = context->rowIndices[state->selection] - adjustment;
                 } else {
                     index = -1;
                 }
@@ -311,11 +311,11 @@ void RecordSelection_LoadSelectedParties(u8 *context, s32 load_records) {
                 index = -1;
             }
         load_selected:
-            if (index >= 0 && index < (*(u8 **)(context + 12))[0]) {
-                row = &((RecordPartyPackedRow *)(*(u8 **)(context + 12) + 4))[index];
+            if (index >= 0 && index < context->table[0]) {
+                row = &((RecordPartyPackedRow *)(context->table + 4))[index];
                 if (load_records != 0) {
                     func_80071BB8(&((RecordSelectionWorkingGrid *)state)->groups[side][0], row);
-                    state = *(RecordSelectedPartyHeader **)context;
+                    state = ((RecordSelectedPartyHeader *)context->state);
                 }
                 if (state->metadata_layout == 0) {
                     if (side < 2) {
@@ -332,33 +332,33 @@ void RecordSelection_LoadSelectedParties(u8 *context, s32 load_records) {
     }
 }
 
-void func_82601824(void *arg0) {
+void func_82601824(BattlePrepContext *arg0) {
     u8 *values[4];
     s32 i;
 
-    values[0] = *(u8 **)((u8 *)arg0 + 0xAC) + 0x134;
-    values[1] = *(u8 **)((u8 *)arg0 + 0xAC) + 0x1CC;
-    values[2] = *(u8 **)((u8 *)arg0 + 0xAC) + 0x264;
+    values[0] = arg0->altTable + 0x134;
+    values[1] = arg0->altTable + 0x1CC;
+    values[2] = arg0->altTable + 0x264;
     i = 0;
     do {
         if (i != 0) {
-            func_8006AF28(i, values[(*(s16 *)(*(u8 **)arg0 + 0xC))]);
+            func_8006AF28(i, values[(*(s16 *)(arg0->state + 0xC))]);
         }
         i += 1;
     } while (i != 2);
 }
 
-void func_826018BC(void *arg0) {
+void func_826018BC(BattlePrepContext *arg0) {
     u8 *values[4];
     s32 i;
     u8 *temp_v0;
 
-    values[0] = *(u8 **)((u8 *)arg0 + 0xC) + 0x134;
-    values[1] = *(u8 **)((u8 *)arg0 + 0xC) + 0x1CC;
-    values[2] = *(u8 **)((u8 *)arg0 + 0xC) + 0x264;
+    values[0] = arg0->table + 0x134;
+    values[1] = arg0->table + 0x1CC;
+    values[2] = arg0->table + 0x264;
     i = 0;
     do {
-        temp_v0 = *(u8 **)arg0;
+        temp_v0 = arg0->state;
         if (*(s8 *)(temp_v0 + i) == -1) {
             func_8006AED4(i, values[(*(s16 *)(temp_v0 + 0xC))]);
         }
@@ -369,9 +369,7 @@ void func_826018BC(void *arg0) {
 typedef char RecordTextEntrySizeCheck[sizeof(RecordTextEntry88) == 88 ? 1 : PORT_N64_LAYOUT_CHECK];
 typedef char RecordTextGridSizeCheck[sizeof(RecordTextGridState) == 2256 ? 1 : PORT_N64_LAYOUT_CHECK];
 
-void RecordText_CopyUnassignedEntries(void *arg0) {
-    RecordTextCopyContext *context = (RecordTextCopyContext *)arg0;
-    RecordTextSelectionView *selection;
+void RecordText_CopyUnassignedEntries(BattlePrepContext *context) {
     s8 *records;
     s8 *record;
     u8 *base;
@@ -379,12 +377,11 @@ void RecordText_CopyUnassignedEntries(void *arg0) {
     s8 *result;
     s32 inner;
     s32 outer;
-    records = context->owners;
+    records = (s8 *)context->state;
     base = context->table;
-    selection = (RecordTextSelectionView *)records;
     outer = 0;
     table = base;
-    table += *(s16 *)((u8 *)context + selection->selection * 2 + 24) * 152;
+    table += context->rowIndices[((RecordSelectionWorkingGrid *)context->state)->selection] * 152;
     table += 4;
     record = records;
     do {
@@ -403,7 +400,7 @@ void RecordText_CopyUnassignedEntries(void *arg0) {
     } while (outer != 4);
 }
 
-void RecordNames_LoadFourSlots(u8 *context, s32 override_names) {
+void RecordNames_LoadFourSlots(BattlePrepContext *context, s32 override_names) {
     s32 index;
     s32 selection;
     u8 *table;
@@ -411,11 +408,11 @@ void RecordNames_LoadFourSlots(u8 *context, s32 override_names) {
     s8 *owner;
     u8 *entry;
     void *name;
-    table = *(u8 **)(context + 12);
-    state = *(s8 **)context;
+    table = context->table;
+    state = ((s8 *)context->state);
     selection = *(s16 *)((u8 *)state + 136);
     if (table != 0) {
-        entry = ((u8 (*)[152])table)[((s16 *)context)[selection + 12]] + 4;
+        entry = ((u8 (*)[152])table)[context->rowIndices[selection]] + 4;
         index = 0;
         owner = state;
         do {
@@ -438,24 +435,22 @@ void RecordNames_LoadFourSlots(u8 *context, s32 override_names) {
 
 extern s32 func_8004C594(s32, s32);
 extern void *func_8004C8A0(void *, s32, s32, s32);
-void RecordNames_FormatTwoSlots(u8 *context) {
+void RecordNames_FormatTwoSlots(BattlePrepContext *context) {
     s32 index;
     s32 selection;
     s8 *state;
     u8 *table;
     u8 *record;
     s8 *descriptor;
-    u8 *slot_context;
     void *name;
-    state = *(s8 **)context;
+    state = ((s8 *)context->state);
     selection = *(s16 *)((u8 *)state + 136);
-    table = *(u8 **)(context + 12);
+    table = context->table;
     index = 0;
-    descriptor = (s8 *)(context + 176);
-    slot_context = context;
-    record = ((u8 (*)[152])table)[((s16 *)context)[selection + 12]] + 4;
+    descriptor = (s8 *)context->descs;
+    record = ((u8 (*)[152])table)[context->rowIndices[selection]] + 4;
     do {
-        if (*(s16 *)(slot_context + 176) < 2) {
+        if (context->descs[index].count < 2) {
             if (descriptor[2] >= 0) {
                 func_8004C594(1, descriptor[2] + 1);
                 func_8004C8A0((u8 *)state + index * 12 + 2256, 12, 18, 29);
@@ -471,12 +466,11 @@ void RecordNames_FormatTwoSlots(u8 *context) {
             func_8004C8A0((u8 *)state + index * 12 + 2256, 12, 18, 28);
         }
         index++;
-        slot_context += 1064;
         descriptor += 1064;
     } while (index != 2);
 }
 
-void RecordNames_LoadTwoSlots(u8 *context) {
+void RecordNames_LoadTwoSlots(BattlePrepContext *context) {
     s8 slot;
     u8 *row;
     void *name;
@@ -485,20 +479,20 @@ void RecordNames_LoadTwoSlots(u8 *context) {
     s32 index;
     s8 *state;
     s8 *cursor;
-    state = *(s8 **)context;
-    teams[0] = *(u8 **)(context + 12) + 4;
+    state = ((s8 *)context->state);
+    teams[0] = context->table + 4;
     index = 0;
-    teams[1] = *(u8 **)(context + 12) + 156;
-    profiles[0] = *(u8 **)(context + 12) + 308;
-    profiles[1] = *(u8 **)(context + 12) + 460;
+    teams[1] = context->table + 156;
+    profiles[0] = context->table + 308;
+    profiles[1] = context->table + 460;
     cursor = state;
-    profiles[2] = *(u8 **)(context + 12) + 612;
+    profiles[2] = context->table + 612;
     do {
         slot = *cursor;
         name = 0;
         switch (slot) {
         case -1:
-            row = profiles[*(s16 *)(*(u8 **)context + 12)];
+            row = profiles[*(s16 *)(context->state + 12)];
             break;
         case -2:
             row = 0;
@@ -518,7 +512,7 @@ void RecordNames_LoadTwoSlots(u8 *context) {
     } while (index != 2);
 }
 
-void RecordNames_LoadSelectedOrDefaultSlots(u8 *context) {
+void RecordNames_LoadSelectedOrDefaultSlots(BattlePrepContext *context) {
     s32 index;
     s32 selection;
     s8 *state;
@@ -528,11 +522,11 @@ void RecordNames_LoadSelectedOrDefaultSlots(u8 *context) {
     s8 slot;
     u8 *row;
     void *name;
-    default_row = *(u8 **)(context + 12) + 4;
-    state = *(s8 **)context;
+    default_row = context->table + 4;
+    state = ((s8 *)context->state);
     index = 0;
     selection = *(s16 *)((u8 *)state + 136);
-    selected_row = ((u8 (*)[152])(*(u8 **)(context + 12)))[((s16 *)context)[selection + 12]] + 4;
+    selected_row = ((u8 (*)[152])context->table)[context->rowIndices[selection]] + 4;
     cursor = state;
     do {
         slot = *cursor;
@@ -560,47 +554,41 @@ void RecordNames_LoadSelectedOrDefaultSlots(u8 *context) {
 }
 
 extern void func_80049C70(s32 *, s32 *, void *);
-void RecordText_SelectAndMeasure(void *context, u8 records[][152]) {
+void RecordText_SelectAndMeasure(BattlePrepContext *context, u8 records[][152]) {
     s32 index;
     s32 width;
     s32 height;
     s32 text_id;
-    u8 *cursor;
     u8 *record;
-    u8 *dimensions;
     void *resource;
     index = 0;
-    cursor = (u8 *)context;
-    while (index < *(s16 *)((u8 *)context + 20)) {
-        record = records[*(s16 *)(cursor + 24)] + 4;
-        if (index < *(s16 *)(*(u8 **)context + 136)) {
+    while (index < context->rowCount) {
+        record = records[context->rowIndices[index]] + 4;
+        if (index < *(s16 *)(context->state + 136)) {
             text_id = 39;
         } else {
             text_id = D_82615348[(u32)guRandom() % 3];
         }
         resource = func_8004C874(record[3] + 76, text_id);
         if (resource != 0) {
-            *(s16 *)(cursor + 56) = text_id;
-            dimensions = (u8 *)context + index * 4;
+            context->textIds[index] = text_id;
             func_80049C70(&width, &height, resource);
-            *(s16 *)(dimensions + 88) = width;
-            *(s16 *)(dimensions + 90) = height;
+            context->textSizes[index].width = width;
+            context->textSizes[index].height = height;
         }
         index++;
-        cursor += 2;
     }
 }
 
 extern void PokeIcon_InitResourceArchives(void);
 
-extern PokeIconList44300Extern *func_800437B4(void *, s32, s32, s32);
+extern BattlePrepContext *D_82615340;
 extern u8 *func_8004BA70(s32);
 extern s32 func_8004C4B0(s32);
 extern void func_80055EF0(void *, s32);
-extern s32 func_82610C84(s32, s32);
 
 
-void func_826020C0(u8 *context)
+void func_826020C0(BattlePrepContext *context)
 {
   void *load_context;
   u8 *pad1;
@@ -611,7 +599,7 @@ void func_826020C0(u8 *context)
   u8 *table;
   u16 mode;
   u16 sub;
-  PokeIconList44300Extern *list;
+  PokeIconList44300 *list;
   s16 selection;
   s32 side;
   s32 member;
@@ -626,12 +614,12 @@ void func_826020C0(u8 *context)
   s8 *member_cursor;
   u8 *row;
   load_context = PokeIcon_AllocLoadContext(1);
-  grid = (RecordSelectionWorkingGrid *) (*((u8 **) context));
-  state = *((u8 **) context);
-  table = *((u8 **) (context + 12));
+  grid = (RecordSelectionWorkingGrid *) context->state;
+  state = context->state;
+  table = context->table;
   mode = (*((u16 *) (state + 8))) & 0xFF00;
   sub = (*((u16 *) (state + 8))) & 0xFF;
-  D_82615340 = (Func82615340StateX *) context;
+  D_82615340 = context;
   if (((s8 *) state)[15])
   {
     D_82615344 = 1;
@@ -646,44 +634,44 @@ void func_826020C0(u8 *context)
     case 0x400:
 
     case 0x600:
-      *((s16 *) (context + 20)) = 1;
+      context->rowCount = 1;
       selection = *((s16 *) (state + 136));
       if (selection != 0)
     {
-      *((s16 *) (context + 24)) = ((s16 *) (context + 24))[selection];
-      *((s16 *) (context + 56)) = ((s16 *) (context + 56))[*((s16 *) (state + 136))];
-      *((RecordSelectionTextSize *) (context + 88)) = ((RecordSelectionTextSize *) (context + 88))[*((s16 *) (state + 136))];
+      context->rowIndices[0] = context->rowIndices[selection];
+      context->textIds[0] = context->textIds[*((s16 *) (state + 136))];
+      context->textSizes[0] = context->textSizes[*((s16 *) (state + 136))];
       *((s16 *) (state + 136)) = 0;
     }
       break;
 
     case 0x500:
-      *((s16 *) (context + 20)) = 1;
+      context->rowCount = 1;
       if ((*((s16 *) (state + 136))) != 0)
     {
-      *((s16 *) (context + 24)) = ((s16 *) (context + 28))[*((s16 *) ((*((u8 **) context)) + 12))];
-      *((s16 *) (context + 56)) = ((s16 *) (context + 60))[*((s16 *) ((*((u8 **) context)) + 12))];
-      *((RecordSelectionTextSize *) (context + 88)) = ((RecordSelectionTextSize *) (context + 96))[*((s16 *) ((*((u8 **) context)) + 12))];
+      context->rowIndices[0] = (context->rowIndices + 2)[*((s16 *) (context->state + 12))];
+      context->textIds[0] = (context->textIds + 2)[*((s16 *) (context->state + 12))];
+      context->textSizes[0] = (context->textSizes + 2)[*((s16 *) (context->state + 12))];
       *((s16 *) (state + 136)) = 0;
     }
       break;
 
     case 0x200:
-      *((s16 *) (context + 20)) = 1;
-      *((s16 *) (context + 24)) = ((s16 *) (context + 28))[*((s16 *) ((*((u8 **) context)) + 12))];
-      *((s16 *) (context + 56)) = ((s16 *) (context + 60))[*((s16 *) ((*((u8 **) context)) + 12))];
-      *((RecordSelectionTextSize *) (context + 88)) = ((RecordSelectionTextSize *) (context + 96))[*((s16 *) ((*((u8 **) context)) + 12))];
+      context->rowCount = 1;
+      context->rowIndices[0] = (context->rowIndices + 2)[*((s16 *) (context->state + 12))];
+      context->textIds[0] = (context->textIds + 2)[*((s16 *) (context->state + 12))];
+      context->textSizes[0] = (context->textSizes + 2)[*((s16 *) (context->state + 12))];
       *((s16 *) (state + 136)) = 0;
       break;
 
   }
 
-  *((s16 *) (state + 138)) = *((s16 *) (context + 20));
+  *((s16 *) (state + 138)) = context->rowCount;
   side = 0;
-  for (; side < (*((s16 *) (context + 20))); side++)
+  for (; side < context->rowCount; side++)
   {
     row = table;
-    row += ((s16 *) (context + 24))[side] * 152;
+    row += context->rowIndices[side] * 152;
     row += 4;
     func_8004C4B0(row[3] + 76);
   }
@@ -721,7 +709,7 @@ void func_826020C0(u8 *context)
       if (sub == 2)
     {
       /* FAKE: the (0, ...) comma is load-bearing; without it the differ scores 130. */
-      RecordSelection_InitializePartyRecords(context, (0, (*((s8 *) (state + 14))) == 0), 1, *((s16 *) ((*((u8 **) context)) + 12)), 0);
+      RecordSelection_InitializePartyRecords(context, (0, (*((s8 *) (state + 14))) == 0), 1, *((s16 *) (context->state + 12)), 0);
     }
       break;
 
@@ -760,10 +748,10 @@ void func_826020C0(u8 *context)
 
   }
 
-  if ((*((u8 **) (context + 12))) != 0)
+  if (context->table != 0)
   {
     RecordText_CopyUnassignedEntries(context);
-    RecordText_SelectAndMeasure(context, *((u8 **) (context + 12)));
+    RecordText_SelectAndMeasure(context, context->table);
   }
   PokeIcon_InitResourceArchives();
   side = 0;
@@ -771,7 +759,7 @@ void func_826020C0(u8 *context)
   {
     used = 0;
     member = 0;
-    descriptor = &((RecordSelectionPartyDescriptor *) (context + 176))[side];
+    descriptor = &(context->descs)[side];
     member_cursor = (s8 *) descriptor;
     do
     {
@@ -796,18 +784,18 @@ void func_826020C0(u8 *context)
     side++;
   }
   while (side < 2);
-  *((s16 *) (context + 18)) = 0;
+  context->wideLayout = 0;
   side = 0;
   do
   {
-    if ((*((s16 *) ((context + (side * 1064)) + 176))) >= 2)
+    if (context->descs[side].count >= 2)
     {
-      *((s16 *) (context + 18)) = 1;
+      context->wideLayout = 1;
     }
     side++;
   }
   while (side != 2);
-  if ((*((s16 *) (context + 18))) != 0)
+  if (context->wideLayout != 0)
   {
     icon_count = 24;
     icon_x = 89;
@@ -820,35 +808,29 @@ void func_826020C0(u8 *context)
     icon_height = 78;
   }
   list = func_800437B4(load_context, icon_count, icon_x, icon_height);
-  *((PokeIconList44300Extern **) (context + 4)) = list;
+  context->iconList = list;
   *((u16 *) list) |= 0x4;
-  *((u8 **) (context + 8)) = func_8004BA70(0);
-  func_82610C84((s32) context, 0);
+  context->unk_08 = func_8004BA70(0);
+  func_82610C84(context, 0);
 }
 
 
-void func_826026E8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    *(u16 *)(arg0 + 0xA0) = (u16)1;
-    *(u16 *)(arg0 + 0xA4) = (u16)arg1;
-    *(u16 *)(arg0 + 0xA6) = (u16)arg2;
-    *(u16 *)(arg0 + 0xA8) = (u16)arg3;
-    *(u16 *)(arg0 + 0xAA) = (u16)arg4;
+void func_826026E8(BattlePrepContext *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    arg0->cutout.enabled = 1;
+    arg0->cutout.x = arg1;
+    arg0->cutout.y = arg2;
+    arg0->cutout.w = arg3;
+    arg0->cutout.h = arg4;
 }
 
-void func_82602708(u8 *arg0) {
-    *(u16 *)(arg0 + 0xA0) = 0;
+void func_82602708(BattlePrepContext *arg0) {
+    arg0->cutout.enabled = 0;
 }
 
+extern Gfx *D_800D0510;
 extern void GfxImage_FillCurrent(Gfx **, u16);
-void func_82602710(u8 *arg0) {
-    struct CutoutRect {
-        s16 enabled;
-        s16 pad;
-        s16 x;
-        s16 y;
-        s16 w;
-        s16 h;
-    } *rect;
+void func_82602710(BattlePrepContext *arg0) {
+    BattlePrepCutout *rect;
     s32 pad[1];
     s32 w1;
     s32 h1;
@@ -859,7 +841,7 @@ void func_82602710(u8 *arg0) {
     s32 w4;
     s32 h4;
 
-    rect = (struct CutoutRect *)(arg0 + 0xA0);
+    rect = &arg0->cutout;
     if (rect->enabled == 0) {
         GfxImage_FillCurrent(&D_800D0510, 1);
         return;
@@ -885,14 +867,14 @@ void func_82602710(u8 *arg0) {
         GfxImage_FillRectangle(&D_800D0510, 0, rect->y + rect->h, w4, h4, 1);
     }
 }
-extern void func_82602710(u8 *);
+extern BattlePrepContext *D_82615340;
 extern void BgStage_DrawFrame(void);
 // PORT: TrailEffect_DrawAll is declared in fragment20.h
 extern void func_82614BD0(void);
 extern void func_80008648(void);
 
 void func_82602888(void) {
-    func_80043E70(D_82615340->unk_04, 0);
+    func_80043E70(D_82615340->iconList, 0);
     BgStage_DrawFrame();
     func_82602710(D_82615340);
     TrailEffect_DrawAll();
@@ -918,7 +900,6 @@ void func_826028E0(Func826028E0StateX *arg0) {
 
 extern u8 StageContext_GetFadeMode(void);
 extern s32 Audio_RequestIfChanged(s32);
-extern s32 func_80044144(void *);
 extern s32 func_82614F0C(void);
 
 s32 func_82602930(s32 arg0) {
@@ -928,7 +909,7 @@ s32 func_82602930(s32 arg0) {
         if (StageContext_GetFadeMode() == 0) result = 1;
         break;
     case 1:
-        if (func_80044144(D_82615340->unk_04) != 0) {
+        if (func_80044144(D_82615340->iconList) != 0) {
             result = 2;
             func_82614CE0();
             Audio_RequestIfChanged(0x28);
@@ -960,7 +941,7 @@ void func_82602A0C(void) {
     s32 temp_v0_2;
     s32 var_s0;
 
-    sp24 = (Func826028E0StateX *)*(void **)D_82615340;
+    sp24 = (Func826028E0StateX *)D_82615340->state;
     var_s0 = 0;
     sp22 = sp24->unk_08 & 0xFF00;
     if (StageContext_GetFadeMode() != 0) {
@@ -980,7 +961,7 @@ void func_82602A0C(void) {
     }
 }
 
-void RecordNames_LoadUnassignedFourSlots(u8 *context) {
+void RecordNames_LoadUnassignedFourSlots(BattlePrepContext *context) {
     s32 index;
     s32 selection;
     s8 *state;
@@ -988,12 +969,12 @@ void RecordNames_LoadUnassignedFourSlots(u8 *context) {
     u8 *base;
     u8 *record;
     void *name;
-    state = *(s8 **)context;
+    state = ((s8 *)context->state);
     selection = *(s16 *)((u8 *)state + 136);
-    base = *(u8 **)(context + 12);
+    base = context->table;
     index = 0;
     cursor = state;
-    record = ((u8 (*)[152])base)[((s16 *)context)[selection + 12]] + 4;
+    record = ((u8 (*)[152])base)[context->rowIndices[selection]] + 4;
     do {
         if (*cursor == -1) {
             name = func_8004C874(42, record[1] - 1);
@@ -1006,7 +987,7 @@ void RecordNames_LoadUnassignedFourSlots(u8 *context) {
     } while (index != 4);
 }
 
-void RecordNames_LoadTwoSlotsOptionalDefaults(u8 *context, s32 use_defaults) {
+void RecordNames_LoadTwoSlotsOptionalDefaults(BattlePrepContext *context, s32 use_defaults) {
     s8 slot;
     u8 *row;
     void *name;
@@ -1015,20 +996,20 @@ void RecordNames_LoadTwoSlotsOptionalDefaults(u8 *context, s32 use_defaults) {
     s32 index;
     s8 *state;
     s8 *cursor;
-    state = *(s8 **)context;
-    teams[0] = *(u8 **)(context + 12) + 4;
+    state = ((s8 *)context->state);
+    teams[0] = context->table + 4;
     index = 0;
-    teams[1] = *(u8 **)(context + 12) + 156;
-    profiles[0] = *(u8 **)(context + 12) + 308;
-    profiles[1] = *(u8 **)(context + 12) + 460;
+    teams[1] = context->table + 156;
+    profiles[0] = context->table + 308;
+    profiles[1] = context->table + 460;
     cursor = state;
-    profiles[2] = *(u8 **)(context + 12) + 612;
+    profiles[2] = context->table + 612;
     do {
         slot = *cursor;
         name = 0;
         switch (slot) {
         case -1:
-            row = profiles[*(s16 *)(*(u8 **)context + 12)];
+            row = profiles[*(s16 *)(context->state + 12)];
             break;
         case -2:
             row = 0;
@@ -1048,7 +1029,7 @@ void RecordNames_LoadTwoSlotsOptionalDefaults(u8 *context, s32 use_defaults) {
     } while (index != 2);
 }
 
-void RecordNames_LoadSelectedOrDefaultPair(u8 *context) {
+void RecordNames_LoadSelectedOrDefaultPair(BattlePrepContext *context) {
     s32 index;
     s32 selection;
     s8 *state;
@@ -1058,11 +1039,11 @@ void RecordNames_LoadSelectedOrDefaultPair(u8 *context) {
     s8 slot;
     u8 *row;
     void *name;
-    default_row = *(u8 **)(context + 12) + 4;
-    state = *(s8 **)context;
+    default_row = context->table + 4;
+    state = ((s8 *)context->state);
     index = 0;
     selection = *(s16 *)((u8 *)state + 136);
-    selected_row = ((u8 (*)[152])(*(u8 **)(context + 12)))[((s16 *)context)[selection + 12]] + 4;
+    selected_row = ((u8 (*)[152])context->table)[context->rowIndices[selection]] + 4;
     cursor = state;
     do {
         slot = *cursor;
@@ -1089,7 +1070,7 @@ void RecordNames_LoadSelectedOrDefaultPair(u8 *context) {
     } while (index != 2);
 }
 
-void func_82602E14(void *arg0) {
+void func_82602E14(BattlePrepContext *arg0) {
     s32 selection;
     u8 *record;
     s32 i;
@@ -1100,14 +1081,14 @@ void func_82602E14(void *arg0) {
     void *resource;
     u8 *root;
 
-    root = *(u8 **)arg0;
-    base = *(u8 **)((u8 *)arg0 + 0xC);
+    root = arg0->state;
+    base = arg0->table;
     mode = root[7];
-    for (i = 0; i < *(s16 *)((u8 *)arg0 + 0x14); i++) {
+    for (i = 0; i < arg0->rowCount; i++) {
         record = base;
-        record += *(s16 *)((u8 *)arg0 + 0x18 + i * 2) * 0x98;
+        record += arg0->rowIndices[i] * 0x98;
         record += 4;
-        if (i == *(s16 *)(*(u8 **)arg0 + 0x88)) {
+        if (i == *(s16 *)(arg0->state + 0x88)) {
             switch (mode) {
                 case 0:
                 case 4:
@@ -1123,17 +1104,17 @@ void func_82602E14(void *arg0) {
                     selection = 0x1F;
                     break;
             }
-        } else if (i < *(s16 *)(*(u8 **)arg0 + 0x88)) {
+        } else if (i < *(s16 *)(arg0->state + 0x88)) {
             selection = 0x27;
         } else {
             selection = D_82615378[guRandom() % 3U];
         }
         resource = func_8004C874(record[3] + 0x4C, selection);
         if (resource != 0) {
-            *(s16 *)((u8 *)arg0 + 0x38 + i * 2) = selection;
+            arg0->textIds[i] = selection;
             func_80049C70(&width, &height, resource);
-            *(s16 *)((u8 *)arg0 + 0x58 + i * 4) = width;
-            *(s16 *)((u8 *)arg0 + 0x5A + i * 4) = height;
+            arg0->textSizes[i].width = width;
+            arg0->textSizes[i].height = height;
         }
     }
 }
@@ -1163,15 +1144,13 @@ s32 func_82602FE8(void *arg0) {
 }
 
 #include "229E0.h"
-extern PokeIconList44300 *func_800437B4(void *, s32, s32, s32);
 extern u8 *func_8004BA70(s32);
 extern s32 func_8004C4B0(s32);
 extern void func_80055EF0(void *, s32);
 extern s32 func_826058CC(s32);
-extern s32 func_82610C84(s32, s32);
-extern Func82615340StateX *D_82615370;
+extern BattlePrepContext *D_82615370;
 // Initialize row selection, names, compact party descriptors, and icon resources.
-void RecordSelection_InitializeDisplayContext(u8 *context) {
+void RecordSelection_InitializeDisplayContext(BattlePrepContext *context) {
     SceneLoadContext *load_context;
     u8 *state;
     u8 *table;
@@ -1194,10 +1173,10 @@ void RecordSelection_InitializeDisplayContext(u8 *context) {
     s8 *member_cursor;
     u8 *row;
     load_context = PokeIcon_AllocLoadContext(1);
-    state = *(u8 **)context;
-    table = *(u8 **)(context + 12);
+    state = context->state;
+    table = context->table;
     mode = *(u16 *)(state + 8) & 0xFF00;
-    D_82615370 = (Func82615340StateX *)context;
+    D_82615370 = context;
     if (((s8 *)state)[15] != 0) D_82615374 = 1;
     else D_82615374 = 0;
     func_80055EF0(&D_826163C0, D_82615374);
@@ -1206,56 +1185,56 @@ void RecordSelection_InitializeDisplayContext(u8 *context) {
     switch (mode) {
     case 0x400:
     case 0x600:
-        *(s16 *)(context + 20) = 1;
+        context->rowCount = 1;
         selection = *(s16 *)(state + 136);
         if (selection != 0) {
-            *(s16 *)(context + 24) = ((s16 *)(context + 24))[selection];
-            *(s16 *)(context + 56) = ((s16 *)(context + 56))[*(s16 *)(state + 136)];
-            *(RecordSelectionTextSize *)(context + 88) = ((RecordSelectionTextSize *)(context + 88))[*(s16 *)(state + 136)];
+            context->rowIndices[0] = context->rowIndices[selection];
+            context->textIds[0] = context->textIds[*(s16 *)(state + 136)];
+            context->textSizes[0] = context->textSizes[*(s16 *)(state + 136)];
             *(s16 *)(state + 136) = 0;
         }
         break;
     case 0x500:
-        *(s16 *)(context + 20) = 1;
+        context->rowCount = 1;
         if (*(s16 *)(state + 136) != 0) {
-            *(s16 *)(context + 24) = ((s16 *)(context + 28))[*(s16 *)(*(u8 **)context + 12)];
-            *(s16 *)(context + 56) = ((s16 *)(context + 60))[*(s16 *)(*(u8 **)context + 12)];
-            *(RecordSelectionTextSize *)(context + 88) = ((RecordSelectionTextSize *)(context + 96))[*(s16 *)(*(u8 **)context + 12)];
+            context->rowIndices[0] = (context->rowIndices + 2)[*(s16 *)(context->state + 12)];
+            context->textIds[0] = (context->textIds + 2)[*(s16 *)(context->state + 12)];
+            context->textSizes[0] = (context->textSizes + 2)[*(s16 *)(context->state + 12)];
             *(s16 *)(state + 136) = 0;
         }
         break;
     case 0x200:
-        *(s16 *)(context + 20) = 1;
-            *(s16 *)(context + 24) = ((s16 *)(context + 28))[*(s16 *)(*(u8 **)context + 12)];
-            *(s16 *)(context + 56) = ((s16 *)(context + 60))[*(s16 *)(*(u8 **)context + 12)];
-            *(RecordSelectionTextSize *)(context + 88) = ((RecordSelectionTextSize *)(context + 96))[*(s16 *)(*(u8 **)context + 12)];
+        context->rowCount = 1;
+            context->rowIndices[0] = (context->rowIndices + 2)[*(s16 *)(context->state + 12)];
+            context->textIds[0] = (context->textIds + 2)[*(s16 *)(context->state + 12)];
+            context->textSizes[0] = (context->textSizes + 2)[*(s16 *)(context->state + 12)];
         *(s16 *)(state + 136) = 0;
         break;
     }
-    *(s16 *)(state + 138) = *(s16 *)(context + 20);
+    *(s16 *)(state + 138) = context->rowCount;
     category = func_826058CC(state[7]);
     if (category >= 0 && category < 2) {
         if (((s16 *)(state + 2304))[category] < 99) ((s16 *)(state + 2304))[category]++;
     }
     side = 0;
-    for (; side < *(s16 *)(context + 20); side++) {
+    for (; side < context->rowCount; side++) {
         row = table;
-        row += ((s16 *)(context + 24))[side] * 152;
+        row += context->rowIndices[side] * 152;
         row += 4;
         func_8004C4B0(row[3] + 76);
     }
     side = 0;
     // Name loaders and archive initialization precede display-record compaction.
-    name_mode = *(u16 *)(*(u8 **)context + 8) & 0xFF00;
+    name_mode = *(u16 *)(context->state + 8) & 0xFF00;
     switch (name_mode) {
     case 0x500: RecordNames_LoadTwoSlotsOptionalDefaults(context, 1); break;
     case 0x200: RecordNames_FormatTwoSlots(context); break;
     case 0x400: RecordNames_LoadSelectedOrDefaultPair(context); break;
     default:
-        if (*(u8 **)(context + 12) != NULL) RecordNames_LoadUnassignedFourSlots(context);
+        if (context->table != NULL) RecordNames_LoadUnassignedFourSlots(context);
         break;
     }
-    if (*(u8 **)(context + 12) != NULL) func_82602E14(context);
+    if (context->table != NULL) func_82602E14(context);
     PokeIcon_InitResourceArchives();
     if (((s8 *)state)[6] != 0) group_count = 2;
     else group_count = 1;
@@ -1263,7 +1242,7 @@ void RecordSelection_InitializeDisplayContext(u8 *context) {
         used = 0;
         member = 0;
         if (group_count > 0) {
-            descriptor = &((RecordSelectionPartyDescriptor *)(context + 176))[side];
+            descriptor = &(context->descs)[side];
             member_cursor = (s8 *)descriptor;
             do {
                 member_cursor[4] = 0;
@@ -1277,38 +1256,38 @@ void RecordSelection_InitializeDisplayContext(u8 *context) {
             } while ((member_cursor++, ++member) < group_count);
         }
         for (clear_record = used; clear_record < 12; clear_record++) {
-            _bzero(&((RecordSelectionPartyDescriptor *)(context + 176))[side].entries[clear_record], sizeof(RecordSelectionWorkingEntry));
+            _bzero(&(context->descs)[side].entries[clear_record], sizeof(RecordSelectionWorkingEntry));
         }
         side++;
     } while (side < 2);
     // Four or more occupied entries select the twelve-icon resource layout.
-    *(s16 *)(context + 18) = 0;
+    context->wideLayout = 0;
     side = 0;
     do {
         total = 0;
-        descriptor = &((RecordSelectionPartyDescriptor *)(context + 176))[side];
+        descriptor = &(context->descs)[side];
         for (sum_member = 0; sum_member != 2; sum_member++) {
             total += descriptor->member_sizes[sum_member];
         }
-        if (total >= 4) *(s16 *)(context + 18) = 1;
+        if (total >= 4) context->wideLayout = 1;
         side++;
     } while (side != 2);
-    if (*(s16 *)(context + 18) != 0) { icon_count = 12; icon_height = 78; }
+    if (context->wideLayout != 0) { icon_count = 12; icon_height = 78; }
     else { icon_count = 6; icon_height = 144; }
     list = func_800437B4(load_context, icon_count, 118, icon_height);
-    *(PokeIconList44300 **)(context + 4) = list;
+    context->iconList = list;
     *(u16 *)list |= 0x4;
-    *(u8 **)(context + 8) = func_8004BA70(0);
-    *(s16 *)(context + 16) = 0;
-    if (mode == 0 && func_826058CC(state[7]) == 0 && func_82602FE8(context + 176) != 0) {
-        *(s16 *)(context + 16) = 1;
+    context->unk_08 = func_8004BA70(0);
+    context->unk_10 = 0;
+    if (mode == 0 && func_826058CC(state[7]) == 0 && func_82602FE8(context->descs) != 0) {
+        context->unk_10 = 1;
         if (*(s16 *)(state + 140) < 99) (*(s16 *)(state + 140))++;
     }
-    func_82610C84((s32)context, 1);
+    func_82610C84(context, 1);
 }
 
 void func_82603684(void) {
-    func_80043E70(D_82615370->unk_04, 0);
+    func_80043E70(D_82615370->iconList, 0);
     BgStage_DrawFrame();
     func_82602710(D_82615370);
     TrailEffect_DrawAll();
@@ -1360,7 +1339,7 @@ s32 RecordOwners_AnyUnassigned(void) {
     s32 result;
     s32 index;
     s8 *owners;
-    owners = *(s8 **)D_82615370;
+    owners = (s8 *)D_82615370->state;
     result = 0;
     for (index = 0; index < 4; index++) {
         if (owners[index] == -1) {
@@ -1376,7 +1355,7 @@ s32 func_82603870(s32 arg0) {
     u8 *state;
     s32 result;
 
-    state = *(u8 **)D_82615370;
+    state = D_82615370->state;
     result = arg0;
     // FAKE: two names for one address. The target materialises D_826153A0's
     // address twice in this block (lui t7 + lw, then lui at + sw); IDO 7.1 emits
@@ -1389,7 +1368,7 @@ s32 func_82603870(s32 arg0) {
         if (StageContext_GetFadeMode() == 0) result = 1;
         break;
     case 1:
-        if (func_80044144(D_82615370->unk_04) != 0) {
+        if (func_80044144(D_82615370->iconList) != 0) {
             result = 2;
             func_82614CE0();
             if (RecordOwners_AnyUnassigned() != 0 && func_826058CC(state[7]) != 0) {
@@ -1423,7 +1402,7 @@ void RecordSelection_RunPhaseLoop(void) {
     u16 mode_group;
     s32 next_phase;
     s32 phase;
-    state = *(u8 **)D_82615370;
+    state = D_82615370->state;
     phase = 0;
     mode_group = *(u16 *)(state + 8) & 0xFF00;
     if (StageContext_GetFadeMode() != 0) {

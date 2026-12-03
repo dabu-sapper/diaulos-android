@@ -3,6 +3,27 @@
 
 #include "global.h"
 
+// PORT: the image animation cursor and its key list (the decomp's own structs, pokestadiumgs src/4F800.h): the cursor
+// holds a pointer, so it is reached through these fields rather than N64 offsets.
+typedef struct unk_func_800505AC_entry {
+    /* 0x00 */ s16 unk_00; // frames
+    /* 0x02 */ s16 unk_02; // value
+} unk_func_800505AC_entry;
+
+typedef struct unk_func_800505AC {
+    /* 0x00 */ u16 unk_00; // flags (bit 0: hold the last entry)
+    /* 0x02 */ u16 unk_02; // entry count
+    /* 0x04 */ unk_func_800505AC_entry *unk_04;
+} unk_func_800505AC;
+
+typedef struct unk_func_80050528 {
+    /* 0x00 */ s16 unk_00; // frame counter
+    /* 0x02 */ s16 unk_02; // entry index
+    /* 0x04 */ u16 unk_04; // flags (bit 0: running)
+    /* 0x06 */ u8 pad_06[2];
+    /* 0x08 */ unk_func_800505AC *unk_08;
+} unk_func_80050528;
+
 typedef struct Pair4EC00G { u8 bytes[4]; } Pair4EC00G;
 
 // PORT: the UI node types (Node_8004ECD4, TreeNode_80050428) are UiNode and its kinds in 4EE50.h
@@ -24,24 +45,6 @@ typedef union UiPanelTint {
     struct { u8 r, g, b, a; } channels;
 } UiPanelTint;
 
-typedef struct unk_func_800505AC_entry {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-} unk_func_800505AC_entry;
-
-typedef struct unk_func_800505AC {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ unk_func_800505AC_entry *unk_04;
-} unk_func_800505AC;
-
-typedef struct unk_func_80050528 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ u16 unk_04;
-    /* 0x06 */ u8 pad_06[2];
-    /* 0x08 */ unk_func_800505AC *unk_08;
-} unk_func_80050528;
 
 
 typedef void (*CallbackThread_80050700)();
@@ -75,7 +78,7 @@ UiNode *func_8005049C(UiNode *arg0, s32 arg1);
 void func_800504BC(s16 *arg0);
 void func_80050528(u8 *arg0);
 void func_8005053C(UiImageNode *arg0, u8 *arg1);
-void func_80050578(UiImageNode *arg0, s32 arg1);
+void func_80050578(UiImageNode *arg0, void *arg1); // PORT: arg1 is an unk_func_800505AC * (was s32)
 s32 UiAnimationCursor_NextFrame(u8 *cursor);
 s32 UiAnimationCursor_Step(u8 *cursor);
 s32 func_800506A4(UiImageNode *arg0);

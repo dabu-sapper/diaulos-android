@@ -4,7 +4,7 @@
 #include "615D0.h"
 
 
-extern u8 *D_841951F8[];
+extern void func_84125508(u8 *, u16, u8);
 void BattleMoveState_RefreshSelectedStats(u8 side) {
     u8 *stat_base;
     u8 selected_record;

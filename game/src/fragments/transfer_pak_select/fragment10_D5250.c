@@ -3,7 +3,7 @@
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s8* HAL_Strcpy(s8*, s8*);
 // PORT: func_8004D150 is declared in port_types.h
-void func_81600A34(u8*, void*, s32, s32, s32, s32, s32);
+// PORT: func_81600A34 is declared by the port (merge)
 void func_81801420(void);
 extern s32 func_800472E0(u8 *arg0);// PORT: as defined in game/src/47580.c
 #include "47580.h"
@@ -303,7 +303,7 @@ void func_82801278(u8 *arg0, volatile s32 arg1)
       struct 
       {
         u16 id;
-        s8 name[6];
+        s8 name[14]; // PORT: func_8005D9E0 writes 16 bytes (was 6, which overran the host stack frame)
       } entry;
       *((s32 *) ((arg0 + 0x64) + (i * 4))) = func_81603368(i);
       if (arg0[0x18 + i] == 6)

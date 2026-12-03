@@ -1,12 +1,7 @@
 #include "global.h"
-#include "geo.h"
 #include "6E850.h"
-#include "2CA0.h"
-#include "fragments/model_callback_library/fragment26.h"
-#include "36300.h"
-#include "BF50.h"
-#include "3FBE0.h"
-#include "39C70.h"
+#include "229E0.h" // PORT: S1_unk_D_86002F58_004_000 (the model part)
+#include "port_endian.h"
 
 
 // Not referenced by code or data (debug format strings); they open this file's .rodata.
@@ -211,9 +206,9 @@ void func_8006E1C8(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     }
     scale = 0.1f;
     D_80128C70 = arg1;
-    ((Model_8006FF80 *)arg0)->unk_08 = *(unk_func_8006E1C8 *)arg3;
-    ((Model_8006FF80 *)arg0)->unk_00 = 1;
-    *(void **)((u8 *)arg0 + 4) = (u8 *)arg0 + 8; // PORT: a host pointer (the decomp stores it in the u32 modelSegment)
+    *(unk_func_8006E1C8 *)((u8 *)arg0 + 8) = *(unk_func_8006E1C8 *)arg3;
+    *(s16 *)arg0 = 1;
+    *(void **)((u8 *)arg0 + 4) = (u8 *)arg0 + 8;
     guScale(&D_80129038, scale, scale, scale);
     func_8006DEBC(arg0, arg2, arg4);
     func_8006F23C(arg0);
@@ -358,13 +353,13 @@ void func_8006E7DC(f32 (*arg0)[4], void *arg1) {
     f32 sp38;
     f32 sp34;
 
-    sp3C = ((VertexPosBlend *)arg1)->unk_00.x;
-    sp38 = ((VertexPosBlend *)arg1)->unk_00.y;
-    sp34 = ((VertexPosBlend *)arg1)->unk_00.z;
+    sp3C = (*(f32 *)((u8 *)(arg1) + (0)));
+    sp38 = (*(f32 *)((u8 *)(arg1) + (4)));
+    sp34 = (*(f32 *)((u8 *)(arg1) + (8)));
     guMtxXFMF(arg0, sp3C, sp38, sp34, &sp3C, &sp38, &sp34);
-    ((VertexPosBlend *)arg1)->base.x = sp3C;
-    ((VertexPosBlend *)arg1)->base.y = sp38;
-    ((VertexPosBlend *)arg1)->base.z = sp34;
+    (*(f32 *)((u8 *)(arg1) + (0xC))) = sp3C;
+    (*(f32 *)((u8 *)(arg1) + (0x10))) = sp38;
+    (*(f32 *)((u8 *)(arg1) + (0x14))) = sp34;
 }
 
 void func_8006E858(f32 (*mtx)[4], void *arg1, f32 weight) {
@@ -376,22 +371,22 @@ void func_8006E858(f32 (*mtx)[4], void *arg1, f32 weight) {
     f32 dz;
     s32 pad[3]; // FAKE: unused stack padding; diff score 201 without it.
 
-    x = ((VertexPosBlend *)arg1)->unk_00.x;
-    y = ((VertexPosBlend *)arg1)->unk_00.y;
-    z = ((VertexPosBlend *)arg1)->unk_00.z;
+    x = (*(f32 *)((u8 *)(arg1) + (0)));
+    y = (*(f32 *)((u8 *)(arg1) + (4)));
+    z = (*(f32 *)((u8 *)(arg1) + (8)));
     guMtxXFMF(mtx, x, y, z, &x, &y, &z);
-    dx = x - ((VertexPosBlend *)arg1)->base.x;
-    dy = y - ((VertexPosBlend *)arg1)->base.y;
-    dz = z - ((VertexPosBlend *)arg1)->base.z;
+    dx = x - (*(f32 *)((u8 *)(arg1) + (0xC)));
+    dy = y - (*(f32 *)((u8 *)(arg1) + (0x10)));
+    dz = z - (*(f32 *)((u8 *)(arg1) + (0x14)));
     dx *= weight;
     dy *= weight;
     dz *= weight;
-    ((VertexPosBlend *)arg1)->base.x += dx;
-    ((VertexPosBlend *)arg1)->base.y += dy;
-    ((VertexPosBlend *)arg1)->base.z += dz;
-    ((VertexPosBlend *)arg1)->offset.x += dx * 0.5f;
-    ((VertexPosBlend *)arg1)->offset.y += dy * 0.5f;
-    ((VertexPosBlend *)arg1)->offset.z += dz * 0.5f;
+    (*(f32 *)((u8 *)(arg1) + (0xC))) += dx;
+    (*(f32 *)((u8 *)(arg1) + (0x10))) += dy;
+    (*(f32 *)((u8 *)(arg1) + (0x14))) += dz;
+    (*(f32 *)((u8 *)(arg1) + (0x18))) += dx * 0.5f;
+    (*(f32 *)((u8 *)(arg1) + (0x1C))) += dy * 0.5f;
+    (*(f32 *)((u8 *)(arg1) + (0x20))) += dz * 0.5f;
 }
 
 /* mkdraft:func_8006E944 begin */
@@ -399,24 +394,25 @@ void func_8006E858(f32 (*mtx)[4], void *arg1, f32 weight) {
 void func_8006E944(f32 (*arg0)[4], void *arg1, BlendWeight1F arg2) {
     f32 x; f32 y; f32 z;
     f32 dx; f32 dy; f32 dz;
-    x = ((VertexPosBlend *)arg1)->unk_00.x;
-    y = ((VertexPosBlend *)arg1)->unk_00.y;
-    z = ((VertexPosBlend *)arg1)->unk_00.z;
+    x = (*(f32 *)((u8 *)(arg1) + (0)));
+    y = (*(f32 *)((u8 *)(arg1) + (4)));
+    z = (*(f32 *)((u8 *)(arg1) + (8)));
     guMtxXFMF(arg0, x, y, z, &x, &y, &z);
     if (arg2.t == 0.0f) { dx = (f32) 1; dy = (f32) 1; dz = (f32) 1; }
-    dx = x - ((VertexPosBlend *)arg1)->base.x;
-    dy = y - ((VertexPosBlend *)arg1)->base.y;
-    dz = z - ((VertexPosBlend *)arg1)->base.z;
+    dx = x - (*(f32 *)((u8 *)(arg1) + (0xC)));
+    dy = y - (*(f32 *)((u8 *)(arg1) + (0x10)));
+    dz = z - (*(f32 *)((u8 *)(arg1) + (0x14)));
     dx = dx * arg2.t;
     dy = dy * arg2.t;
     dz = dz * arg2.t;
-    ((VertexPosBlend *)arg1)->offset.x += dx * (f32) 1;
-    ((VertexPosBlend *)arg1)->offset.y += dy * (f32) 1;
-    ((VertexPosBlend *)arg1)->offset.z += dz * (f32) 1;
+    (*(f32 *)((u8 *)(arg1) + (0x18))) += dx * (f32) 1;
+    (*(f32 *)((u8 *)(arg1) + (0x1C))) += dy * (f32) 1;
+    (*(f32 *)((u8 *)(arg1) + (0x20))) += dz * (f32) 1;
 }
 /* mkdraft:func_8006E944 end */
 
 // PORT: Memmap_GetSegmentVaddr is declared in memmap.h
+extern s16 func_8006DE74(s16 *arg0, s32 arg1);
 void func_8006EA18(u8 *model, u8 *transforms, u8 *out) {
     u8 *vertices;
     s32 count;
@@ -648,7 +644,7 @@ void func_8006F23C(void *arg0) {
     f32 weight;
     ModelTransformCmd6E850 *cmd;
 
-    segment = (ModelSegmentAnimDesc *)Memmap_GetSegmentVaddr(((Model_8006FF80 *)arg0)->modelSegment);
+    segment = (ModelSegmentAnimDesc *)Memmap_GetSegmentVaddr(*(u32 *)((u8 *)arg0 + 4));
     temp_s3 = (s16 *)Memmap_GetSegmentVaddr(segment->tableSegment);
     sp64 = (s16 *)Memmap_GetSegmentVaddr(segment->remapSegment);
     sp60 = (s16 *)Memmap_GetSegmentVaddr(*(u32 *)segment->unk_0C);
@@ -692,12 +688,13 @@ void func_8006F23C(void *arg0) {
     mvtx->cmd.blendWeight = -1.0f;
 }
 
+extern void func_8006EFF0(f32 *, f32 *, f32, f32, f32);
 void func_8006F438(void *arg0, u8 *arg1, void *arg2, f32 arg3)
 {
-  ModelAnimVertex *record;
-  ModelTransformCmd6E850 *item;
-  ModelAnimVertex *objA;
-  ModelAnimVertex *objB;
+  u8 *record;
+  u8 *item;
+  u8 *objA;
+  u8 *objB;
   f32 *posA;
   f32 *posB;
   s16 indexA;
@@ -707,35 +704,35 @@ void func_8006F438(void *arg0, u8 *arg1, void *arg2, f32 arg3)
   s16 flagB;
   f32 weight;
   f32 computed;
-  record = (ModelAnimVertex *)arg1;
+  record = arg1;
   for (;;)
   {
-    item = &record->unk_08;
-    record++;
-    indexA = item->targetIndex;
+    item = record + 8;
+    record += 0x50;
+    indexA = *((s16 *) item);
     if (indexA == (-1))
     {
       break;
     }
-    indexB = item->sourceIndex;
-    flagA = item->enableFrom;
-    flagB = item->enableTo;
-    weight = item->blendWeight;
-    objA = (ModelAnimVertex *)(arg1 + (indexA * 0x50));
-    if (objA->position.unk_36 != 0)
+    indexB = *((s16 *) (item + 2));
+    flagA = *((s16 *) (item + 4));
+    flagB = *((s16 *) (item + 6));
+    weight = *((f32 *) (item + 8));
+    objA = arg1 + (indexA * 0x50);
+    if ((*((u16 *) (objA + 0x4A))) != 0)
     {
       flagA = 0;
     }
-    objB = (ModelAnimVertex *)(arg1 + (indexB * 0x50));
-    new_var = &objB->position.unk_36;
+    objB = arg1 + (indexB * 0x50);
+    new_var = (u16 *) (objB + 0x4A);
     if ((*new_var) != 0)
     {
       flagB = 0;
     }
     if ((flagB != 0) || (flagA != 0))
     {
-      posA = (f32 *)&objA->position;
-      posB = (f32 *)&objB->position;
+      posA = (f32 *) (objA + 0x14);
+      posB = (f32 *) (objB + 0x14);
       computed = func_8006EF04(posA, posB);
       func_8006EFF0(posA, posB, weight, computed, arg3);
     }
@@ -743,12 +740,13 @@ void func_8006F438(void *arg0, u8 *arg1, void *arg2, f32 arg3)
 
 }
 
+extern void func_8006F0A8(f32 *, f32 *, f32, f32, f32);
 void func_8006F548(void *arg0, u8 *arg1, void *arg2, f32 arg3)
 {
-  ModelAnimVertex *record;
-  ModelTransformCmd6E850 *item;
-  ModelAnimVertex *objA;
-  ModelAnimVertex *objB;
+  u8 *record;
+  u8 *item;
+  u8 *objA;
+  u8 *objB;
   f32 *posA;
   f32 *posB;
   s16 indexA;
@@ -758,35 +756,35 @@ void func_8006F548(void *arg0, u8 *arg1, void *arg2, f32 arg3)
   s16 flagB;
   f32 weight;
   f32 computed;
-  record = (ModelAnimVertex *)arg1;
+  record = arg1;
   for (;;)
   {
-    item = &record->unk_08;
-    record++;
-    indexA = item->targetIndex;
+    item = record + 8;
+    record += 0x50;
+    indexA = *((s16 *) item);
     if (indexA == (-1))
     {
       break;
     }
-    indexB = item->sourceIndex;
-    flagA = item->enableFrom;
-    flagB = item->enableTo;
-    weight = item->blendWeight;
-    objA = (ModelAnimVertex *)(arg1 + (indexA * 0x50));
-    if (objA->position.unk_36 != 0)
+    indexB = *((s16 *) (item + 2));
+    flagA = *((s16 *) (item + 4));
+    flagB = *((s16 *) (item + 6));
+    weight = *((f32 *) (item + 8));
+    objA = arg1 + (indexA * 0x50);
+    if ((*((u16 *) (objA + 0x4A))) != 0)
     {
       flagA = 0;
     }
-    objB = (ModelAnimVertex *)(arg1 + (indexB * 0x50));
-    new_var = &objB->position.unk_36;
+    objB = arg1 + (indexB * 0x50);
+    new_var = (u16 *) (objB + 0x4A);
     if ((*new_var) != 0)
     {
       flagB = 0;
     }
     if ((flagB != 0) || (flagA != 0))
     {
-      posA = (f32 *)&objA->position;
-      posB = (f32 *)&objB->position;
+      posA = (f32 *) (objA + 0x14);
+      posB = (f32 *) (objB + 0x14);
       computed = func_8006EF04(posA, posB);
       func_8006F0A8(posA, posB, weight, computed, arg3);
     }
@@ -1001,8 +999,8 @@ void func_8006FBC4(void *arg0, f32 (*arg1)[4]) {
     s16 *remap;
     s16 *cursor;
 
-    segment = (ModelSegmentAnimDesc *)Memmap_GetSegmentVaddr(((Model_8006FF80 *)arg0)->modelSegment);
-    count = (u16)segment->vertexCount;
+    segment = (ModelSegmentAnimDesc *)Memmap_GetSegmentVaddr(*(u32 *)((u8 *)arg0 + 4));
+    count = *(u16 *)((u8 *)segment + 4);
     switch (*(u16 *)segment) {
     case 3:
         func_8006EB54(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
@@ -1089,7 +1087,7 @@ void func_8006FBC4(void *arg0, f32 (*arg1)[4]) {
             dst->position.color.x = src->position.color.x;
             dst->position.color.y = src->position.color.y;
             dst->position.color.z = src->position.color.z;
-            dst->position.unk_34 = src->position.unk_34;
+            dst->position.unk_30[4] = src->position.unk_30[4];
         }
         i++;
         cursor++;
@@ -1132,6 +1130,7 @@ void func_8006FF80(Model_8006FF80 *model, Vtx *vtxBuf) {
 }
 
 // PORT: Memmap_GetSegmentVaddr is declared in memmap.h
+extern void func_8006FF80();
 Gfx *Model_Draw(Gfx *arg0, void *arg1, s32 arg2) {
     void *segment;
     segment = (void *)(u32)Memmap_GetSegmentVaddr(*(u32 *)((u8 *)arg1 + 4));
@@ -1145,27 +1144,34 @@ Gfx *Model_Draw(Gfx *arg0, void *arg1, s32 arg2) {
     gSPPopMatrixN(arg0++, G_MTX_MODELVIEW, 1);
     return arg0;
 }
+
+// PORT: func_80003240 is declared in memmap.h
+// PORT: D_8009491C (the current model part) is declared in geo.h
 s16 ModelRenderer_GetObjectType(void) {
     s16 result;
-    result = *(s16 *)func_80003240((uintptr_t)&D_8009491C->modelId); // PORT: an s16 pointer
+    result = ((S1_unk_D_86002F58_004_000 *)((void *)D_8009491C))->modelId; // PORT: typed (was N64 offset 0x1A)
     return result;
 }
 
+// PORT: func_8003F54C is declared in 229E0.h (returns void *)
 extern s16 D_80129078;
+extern void func_81003ECC(void *);
+// PORT: arg0 is the model part (S1_unk_D_86002F58_004_000: modelId was read at N64 offset 0x1A). The state is the
+// particle header in the loaded model data (raw big-endian): its three words at 0xC are N64 addresses (were
+// dereferenced as truncated host pointers). The stores are zeros, the same in either byte order.
 void func_8007074C(void *arg0)
 {
-  u32 new_var;
   u16 *state = func_8003F54C(arg0);
   s16 *result;
   if (state != 0)
   {
     s32 i;
-    if ((*((s16 *) (((u8 *) arg0) + 0x1A))) != 0xDB)
+    if (((S1_unk_D_86002F58_004_000 *)arg0)->modelId != 0xDB)
     {
       for (i = 0; i < 3; i++)
       {
-        new_var = *((u32 *) ((((u8 *) state) + (i * 4)) + 0xC));
-        *((s16 *) (new_var + 2)) = 0;
+        u8 *entry = (u8 *)func_80003240(Port_ReadBE32((u8 *)state + 0xC + i * 4));
+        *((s16 *) (entry + 2)) = 0;
       }
 
       *((s16 *) (((u8 *) state) + 2)) = 0;
@@ -1179,26 +1185,31 @@ void func_8007074C(void *arg0)
   }
 }
 
+// PORT: func_8003F54C is declared in 229E0.h
+// PORT: D_80094904 (u16) is declared in 229E0.h
 extern void func_81003F44(void);
 void func_800707D0(void *arg0) {
     u16 *state = func_8003F54C(arg0);
 
-    if ((state != NULL) && (((unk_func_8007074C_arg0 *)arg0)->unk_1A != 0xDB)) {
+    if ((state != NULL) && (((S1_unk_D_86002F58_004_000 *)arg0)->modelId != 0xDB)) { // PORT: typed (was N64 offset 0x1A)
         state[0] = 0;
         state[1]++;
-        // FAKE: the counter is read as a one-element array; the scalar reads allocate registers differently.
-        if (state[2] == (&D_80094904)[0]) {
+        if (state[2] == D_80094904) {
             state[3] = 0;
         } else {
             state[3] = 1;
         }
-        state[2] = (&D_80094904)[0];
-        ((void (*)(void))func_80003240((uintptr_t)func_81003F44))(); // PORT: uintptr_t
+        state[2] = D_80094904;
+        ((void (*)(void))func_80003240((uintptr_t)func_81003F44))();
     }
 }
 
 extern s16 D_80129078; void func_80070860(void *arg0) { D_80129078++; } // PORT: arg0 is the display object (was s32)
 
+extern void MtxF_Copy(u32 *, u32 *);
+// PORT: func_8003936C is declared in 229E0.h (returns void *)
+extern void func_8006E1C8();
+extern void func_8006FBC4();
 void func_80071068(f32 arg0[4][4]);
 void func_8007087C(void) {
     u16 *state;
@@ -1222,6 +1233,7 @@ void func_8007087C(void) {
 }
 
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
+extern Gfx *Model_Draw(Gfx *, void *, s32);
 Gfx *func_80070974(Gfx *arg0) {
     s16 *state;
     void *entry;
@@ -1246,9 +1258,9 @@ Gfx *func_80070974(Gfx *arg0) {
 Gfx *func_80070A4C(Gfx *gfx) {
     u8 material_alpha;
 
-    material_alpha = D_8009491C->materialAlpha;
+    material_alpha = *(u8 *)((u8 *)((void *)D_8009491C) + 29);
     gSPDisplayList(gfx++, D_8009F448);
-    switch (D_8009491C->modelId) {
+    switch (*(s16 *)((u8 *)((void *)D_8009491C) + 26)) {
         default:
             gDPSetPrimColor(gfx++, 0, material_alpha, 255, 255, 255, 255);
             gDPSetEnvColor(gfx++, 180 - (D_80094904 % 8) * 10, 32, 0, 0);
@@ -1276,6 +1288,7 @@ void Vec3f_CrossProductComponents(f32 a0, f32 a1, f32 a2, f32 a3, f32 a4, f32 a5
 
 void func_80070C14(f32 *arg0, f32 *arg1, f32 *arg2) { f32 x = *arg0; f32 y = *arg1; f32 z = *arg2; f32 length = sqrtf(x * x + y * y + z * z); if (length > 0.0f) { x /= length; y /= length; z /= length; } *arg0 = x; *arg1 = y; *arg2 = z; }
 
+extern s16 MathUtil_Atan2s(f32, f32);
 extern void guTranslate(Mtx *, f32, f32, f32);
 extern void guMtxCatL(Mtx *, Mtx *, Mtx *);
 // Writes to mtx a translation to (arg1, arg2, arg3) followed by rotations that aim along the
@@ -1361,9 +1374,10 @@ void func_80070FDC(f32 arg0[4][4]) {
     guMtxCatF(scaleMtx, translateMtx, arg0);
 }
 
+// PORT: D_80094908 is declared in 229E0.h (void *)
 void func_80071068(float arg0[4][4]) {
     float temp[18];
-    func_80070DEC((float (*)[4])(temp + 1), D_80094908->unk_60.mtxf.mf[0]);
+    func_80070DEC((float (*)[4])(temp + 1), (f32 *)&((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.mtxf); // PORT: typed (was N64 offset 0x64, the view matrix)
     guMtxCatF((float (*)[4])(temp + 1), arg0, arg0);
 }
 

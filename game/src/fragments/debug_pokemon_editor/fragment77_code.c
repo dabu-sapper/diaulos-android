@@ -568,7 +568,14 @@ void func_8F8015A8(void) {
 
 extern s32 D_8F809FB4, D_8F809F98, D_8F809FD4;
 extern u16 D_8F8034CC[][17], D_8F809FD6, D_8F809FF0;
-extern s32 func_800647C8(u8);
+extern u8 func_80073420(u8);
+extern u8 func_80073570(u8);
+extern u8 func_80073510(u8);
+extern u8 func_80062E10(u8);
+extern s32 func_80061B88(s32, u16);
+extern void func_800619E8(u8*);
+extern char *func_800647C8(u8);
+extern s8* HAL_Strcpy(s8*, s8*);
 extern u16 Pokemon_StatExpForTarget(s32, s32, u16, u16, u16);
 // PORT: Pokemon_CalculateStat is declared in 615D0.h
 extern void func_8F8012C0(u8);

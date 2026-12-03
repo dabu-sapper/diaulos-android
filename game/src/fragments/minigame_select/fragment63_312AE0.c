@@ -13,12 +13,14 @@
 #include "4CC20.h"
 #include "fragment64_shared.h"
 #include "geo.h"
+extern u8 D_800CE060[]; // PORT: declaration kept from the port branch (merge)
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void* GeoNode_CreateContainer(void*, void*);
-void func_800476A0(u8*, s32);
-s32 func_800476FC(s32, s32);
-s32 func_80047738(s32, s32, s32, s32);
-#include "controller.h"
+extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
+
+
 
 void func_87E0F170(void) {
     u8 *base = (u8 *)D_87E1EBB8;

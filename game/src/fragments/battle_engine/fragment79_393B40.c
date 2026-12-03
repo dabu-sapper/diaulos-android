@@ -7,9 +7,9 @@ void func_841242B0(u8 *arg0, s32 arg1, s32 arg2) {}
 void func_841242C0(void) {
 }
 
-void func_841242C8(u8 *arg0) {}
+void func_841242C8(ActivePokemon *arg0) {}
 
-void func_841242D0(u8 *arg0) {}
+void func_841242D0(ActivePokemon *arg0) {}
 
 void func_841242D8(void) {
     s16 mode;

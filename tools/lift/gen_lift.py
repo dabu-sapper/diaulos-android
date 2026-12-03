@@ -367,8 +367,12 @@ def main():
         by_image[owner(a) or ('-' if a >= 0x10000000 else 'abs')].append((name, a))
     # Data blobs (models, ...) share one vram slot and stay raw big-endian images, as in stadion: the port relocates
     # them to pseudo addresses when the game loads them (Port_RelocateDataBlob). Their symbols stay link addresses.
-    slots = collections.Counter(images[im]['vram'] & 0xFFF00000 for im in image_names if im != 'resident')
-    blob_images = {im for im in image_names if im != 'resident' and slots[images[im]['vram'] & 0xFFF00000] > 1}
+    # A fragment's extra data segment (fragment25_data2) sits in its own fragment's slot: that is one image, not a blob.
+    base_of = lambda im: re.sub(r'_data\d*$', '', im)
+    slot_owners = collections.defaultdict(set)
+    for im in image_names:
+        if im != 'resident': slot_owners[images[im]['vram'] & 0xFFF00000].add(base_of(im))
+    blob_images = {im for im in image_names if im != 'resident' and len(slot_owners[images[im]['vram'] & 0xFFF00000]) > 1}
     for im in image_names + ['-', 'abs']:
         v = images.get(im, {'rom': 0, 'parts': [], 'nobits': []})
         for name, a in sorted(by_image[im], key=lambda x: x[1]):

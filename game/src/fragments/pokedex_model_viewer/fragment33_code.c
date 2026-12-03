@@ -9,7 +9,7 @@ s32 func_80048E30(u8*, s32, s32, const char*, s32);
 s32 func_8004D1FC(u8*);
 void BgStage_DrawFrame(void);
 void Geo_RenderRootNode(u8*);
-void GfxImage_ClearDepthRectangle(Gfx**, s32, s32, s32, s32);
+void GfxImage_ClearDepthRectangle(Gfx **displayList, s32 x, s32 y, s32 width, s32 height); // PORT: as defined in src/7A50.c
 #include "43700.h"
 #include "44E70.h"
 #include "4C2E0.h"
@@ -106,7 +106,7 @@ void ModelPreview_UpdateAutoRotation_fragment33(void *state) {
 //@src/43700.c
 
 extern unk_D_884017E0 *D_884017E0;
-extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
+extern Vec3f357A8 *Vec3f_SetComponentsDuplicate(Vec3f357A8 *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 void func_884001CC(u8 *arg0) {
     f32 scale;
     s16 countdown;
@@ -288,7 +288,7 @@ void func_88400F48(void) {
 }
 
 /* mkdraft:func_8840104C begin */
-extern s32 func_80026098(void);
+// PORT: func_80026098 is declared by the port (merge)
 
 
 
@@ -309,7 +309,7 @@ void func_8840104C(void) {
     *(s32 *)(D_884017E0->model + 0x4C) = 0x10000;
     do {
         // Nonzero while a GB audio channel is active; input is ignored until the sound ends.
-        channels = func_80026098();
+        channels = GbAudio_GetActiveChannelMask(); // PORT: the mask func_80026098 leaves in $v0 (it is void here)
         func_80064D28();
         if (D_884017E0->unk_31 != 0 && channels == 0) {
             D_884017E0->unk_30 = 3;
@@ -369,8 +369,8 @@ extern s32 func_80049290(s32 font, s32 flags, const char *text);// PORT: as defi
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void GeoCamera_SetViewport(void *, s16, s16, s16, s32);
-extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
+extern void GeoCamera_SetViewport(S1_unk_D_86002F34_00C* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4); // PORT: as defined in src/38A00.c
+extern void GeoCamera_SetPerspective(S1_unk_D_86002F34_00C* arg0, f32 arg1, f32 arg2, f32 arg3); // PORT: as defined in src/38A00.c
 // Allocates D_884017E0 for species `arg0`, fills its unk_34..unk_48 fields, and initializes its
 // preview fields the way ModelPreview_Create does (320x240 viewport, 30/100/12800 perspective).
 // It then selects the species with func_80042FE4 and copies the saved rotation, rotationStep

@@ -1,0 +1,124 @@
+// Battle cross-check hooks against the original game in ares (tools/ares_ref/ares_ref.cpp, namespace xcheck: the same
+// rules at the same places). All off unless their PORT_* switch is set.
+//
+// PORT_XCHECK_RNG=<seed>: the battle's random numbers seeded alike on both sides. The battle's only entropy is the
+//   osGetCount() that Battle_InitState stores as the seed of its random byte buffer; with a seed that call gets a
+//   splitmix64 value instead. The presentation draws from guRandom (particles) and from the resident LCG
+//   func_8003570C (D_80124D50: camera presets); both restart at each battle's start and at each move's presentation.
+// PORT_XCHECK=<file>: the seeds drawn ("R <function> <call> 0 <value>"), battle starts ("B") and move presentations
+//   ("A side=<n>"), as ares_ref's ARES_REF_XCHECK (frame numbers differ: the port's are route frames).
+// PORT_XCHECK_MOVES1 / PORT_XCHECK_MOVES2=<m1>,<m2>,<m3>,<m4>: every Pokémon of side 1 (1P) / 2 gets these moves (move
+//   ids, 0 = none; PP 5 each) when the battle starts (tools/move_anim: the move under test on 1P, Splash on the COM).
+// Sync events (PORT_SYNC, os_devices.cpp): "cmd" when the engine asks for 1P's action (the command menu comes up),
+// "move" when a move's presentation starts ("<user> used <move>!", func_841125F4 set 2; the animation follows),
+// "anim1" when its user is 1P's.
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "DiaulosPort.h"
+
+extern unsigned int D_80124D50; // func_8003570C's state (game/src/36300.c)
+
+static struct {
+    int init, force;
+    uint32_t seed;
+    FILE* out;
+    uint32_t calls[4];
+    uint8_t moves[2][4];
+    int haveMoves[2];
+} g;
+
+static void ParseMoves(const char* s, uint8_t* moves, int* have) {
+    int n = 0;
+    if (s == NULL) return;
+    while (*s && n < 4) {
+        char* end;
+        moves[n++] = (uint8_t)strtoul(s, &end, 0);
+        s = *end == ',' ? end + 1 : end;
+        if (end == s && *s) break;
+    }
+    *have = 1;
+}
+
+static void Init(void) {
+    const char* v;
+    if (g.init) return;
+    g.init = 1;
+    if ((v = getenv("PORT_XCHECK_RNG")) != NULL) {
+        g.force = 1;
+        g.seed = (uint32_t)strtoul(v, NULL, 0);
+    }
+    if ((v = getenv("PORT_XCHECK")) != NULL) g.out = fopen(v, "w");
+    ParseMoves(getenv("PORT_XCHECK_MOVES1"), g.moves[0], &g.haveMoves[0]);
+    ParseMoves(getenv("PORT_XCHECK_MOVES2"), g.moves[1], &g.haveMoves[1]);
+}
+
+// splitmix64 of (seed, function, call index): identical in tools/ares_ref (streamValue)
+static uint32_t StreamValue(uint32_t seed, uint32_t key, uint32_t k) {
+    uint64_t z = ((uint64_t)seed << 32) ^ ((uint64_t)key << 24) ^ k;
+    z += 0x9E3779B97F4A7C15ull;
+    z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;
+    z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;
+    return (uint32_t)(z ^ (z >> 31));
+}
+
+// the presentation's random numbers restart (a battle's or a move's start), as ares_ref's restartEffects
+static void RestartEffects(void) {
+    Port_GuRandomSeed(174823885);
+    D_80124D50 = StreamValue(g.seed, 0xFF, 0);
+}
+
+int Port_XcheckForcingRandom(void) {
+    Init();
+    return g.force;
+}
+
+void Port_XcheckBattleStart(void) {
+    Init();
+    memset(g.calls, 0, sizeof g.calls);
+    if (g.force) RestartEffects();
+    if (g.out) fprintf(g.out, "B\n"), fflush(g.out);
+}
+
+unsigned int Port_XcheckOsGetCount(int fn, const char* name, unsigned int count) {
+    uint32_t v;
+    Init();
+    if (!g.force || fn < 0 || fn >= 4) return count;
+    v = StreamValue(g.seed, (uint32_t)fn << 16, g.calls[fn]);
+    if (g.out) fprintf(g.out, "R %s %u 0 %u\n", name, g.calls[fn], v), fflush(g.out);
+    g.calls[fn]++;
+    return v;
+}
+
+// teams[side]: the side's team (24-byte header, its count at +7, then party rows of 88 bytes: moves at +2, PP at +24)
+void Port_XcheckApplyMoves(uint8_t* const teams[2]) {
+    int side;
+    Init();
+    for (side = 0; side < 2; side++) {
+        uint8_t* team = teams[side];
+        unsigned j, m, count;
+        if (!g.haveMoves[side] || team == NULL) continue;
+        count = team[7];
+        for (j = 0; j < count && j < 12; j++) {
+            uint8_t* row = team + 24 + j * 88;
+            for (m = 0; m < 4; m++) {
+                row[2 + m] = g.moves[side][m];
+                row[24 + m] = g.moves[side][m] ? 5 : 0;
+            }
+        }
+        if (g.out) fprintf(g.out, "M side=%d count=%u\n", side + 1, count), fflush(g.out);
+    }
+}
+
+void Port_XcheckMoveStart(int side1) {
+    Init();
+    if (g.force) RestartEffects();
+    Port_SyncEvent("move");
+    if (side1) Port_SyncEvent("anim1");
+    if (g.out) fprintf(g.out, "A side=%d\n", side1 ? 1 : 2), fflush(g.out);
+}
+
+void Port_XcheckCommandStart(void) {
+    Port_SyncEvent("cmd");
+}

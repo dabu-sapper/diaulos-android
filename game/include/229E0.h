@@ -98,7 +98,7 @@ void func_80024D6C_padding(void) ;
 s32 func_80024E30(u32 arg0) ;
 
 extern s32 D_80090A80;
-extern void func_80024480(s32, s32);
+extern void func_80024480(s32 channel, s32 kind); // PORT: as defined in src/25080.c
 
 void func_80024E8C(s32 arg0) ;
 
@@ -907,7 +907,7 @@ Color_RGBA8 *Color_SetRGBA(Color_RGBA8 *arg0, u8 r, u8 g, u8 b, u8 a) ;
 Vec3f *Vec3f_SetComponents(Vec3f *arg0, f32 x, f32 y, f32 z) ;
 
 typedef Vec3f Vec3f357A8;
-Vec3f357A8 *Vec3f_SetComponentsDuplicate(Vec3f357A8 *arg0, f32 x, f32 y, f32 z) ;
+extern Vec3f357A8 *Vec3f_SetComponentsDuplicate(Vec3f357A8 *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 
 Vec3f *Vec3f_AddInPlace(Vec3f *arg0, Vec3f *arg1) ;
 
@@ -964,28 +964,15 @@ void func_80036714(void *a0,void *a1,void *a2,void *a3,f32 a4); // PORT: pointer
 void MtxF_SetOrthonormalBasis(f32 matrix[4][4], Vec3f *up_direction, Vec3f *position, s32 rotation_y) ;
 
 typedef union S1_Vec2s_s32 S1_Vec2s_s32;
-typedef Color_RGBA8_u32 S1_Color_RGBA8_u32;
-typedef struct S1_GraphNode S1_GraphNode;
-typedef struct S1_unk_D_86002F34_00C S1_unk_D_86002F34_00C;
-typedef struct S1_unk_D_86002F34_00C_040 S1_unk_D_86002F34_00C_040;
-typedef struct S1_unk_D_86002F34_00C_0CC S1_unk_D_86002F34_00C_0CC;
-typedef struct S1_unk_D_86002F34_00C_060 S1_unk_D_86002F34_00C_060;
-typedef struct S1_unk_D_86002F34_00C_024 S1_unk_D_86002F34_00C_024;
-typedef struct S1_unk_D_86002F34_00C_018 S1_unk_D_86002F34_00C_018;
-// PORT: func_80003240 is declared in memmap.h
+#include "geo_camera.h" // PORT: the graph node and camera types
 extern Vtx *GeoOverlay_BuildFadeQuad(S1_unk_D_86002F34_00C_0CC *, S1_unk_D_86002F34_00C_040 *);
 extern Mtx D_80094890;
 typedef struct S1_unk_D_86002F34_alt3 S1_unk_D_86002F34_alt3;
 typedef struct S1_unk_D_800ABCC0_008 S1_unk_D_800ABCC0_008;
 typedef struct S1_unk_D_800ABCC0 S1_unk_D_800ABCC0;
 typedef struct S1_unk_func_80016B30_arg0 S1_unk_func_80016B30_arg0;
-typedef struct S1_unk_D_86002F58_004_000_040_raw S1_unk_D_86002F58_004_000_040_raw;
-typedef union S1_unk_D_86002F58_004_000_040_raw_08 S1_unk_D_86002F58_004_000_040_raw_08;
-typedef struct S1_unk_D_86002F58_004_000_040 S1_unk_D_86002F58_004_000_040;
-typedef struct S1_unk_D_86002F58_004_000 S1_unk_D_86002F58_004_000;
-typedef struct S1_unk_D_86002F58_004_000_054 S1_unk_D_86002F58_004_000_054;
-typedef struct S1_unk_D_86002F58_004_000_0A8 S1_unk_D_86002F58_004_000_0A8;
-typedef struct S1_unk_D_86002F58_004_000_054_004 S1_unk_D_86002F58_004_000_054_004;
+// PORT: the display object (S1_unk_D_86002F58_004_000) and its parts moved to structs.h, so that headers which
+// embed it (fragment79.h's ActivePokemon) need not include this file
 typedef unsigned int S1_uintptr_t;
 typedef struct S1_unk_D_800ABE00_cmd8 S1_unk_D_800ABE00_cmd8;
 typedef struct S1_unk_D_86002F34_000_014 S1_unk_D_86002F34_000_014;
@@ -1068,8 +1055,8 @@ S1_GraphNode* GeoNode_CreateContainer(S1_MainPoolState* arg0, S1_GraphNode* arg1
 
 S1_unk_D_86002F34_alt2* GeoNode_CreateWithReference(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt2* arg1, S1_GraphNode* arg2) ;
 
-extern void GeoCamera_SetViewport(S1_unk_D_86002F34_00C *, s16, s16, s16, s16);
-extern void GeoCamera_SetPerspective(S1_unk_D_86002F34_00C *, f32, f32, f32);
+extern void GeoCamera_SetViewport(S1_unk_D_86002F34_00C* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4); // PORT: as defined in src/38A00.c
+extern void GeoCamera_SetPerspective(S1_unk_D_86002F34_00C* arg0, f32 arg1, f32 arg2, f32 arg3); // PORT: as defined in src/38A00.c
 extern void GeoCamera_SetBackground(S1_unk_D_86002F34_00C *, s16, s16, u8, u8, u8);
 S1_unk_D_86002F34_00C *GeoNode_CreateCamera(S1_MainPoolState *pool, S1_unk_D_86002F34_00C *node, s16 x, s16 y, s16 width, s16 height) ;
 
@@ -1087,6 +1074,8 @@ void *func_8003820C(S1_MainPoolState *arg0, S1_GraphNode *arg1) ; // PORT: typed
 
 S1_unk_D_8690A610* GeoNode_CreateFog(S1_MainPoolState *arg0, S1_unk_D_8690A610* arg1, s16 arg2, s16 arg3, u8 r, u8 g, u8 b, u8 a) ;
 
+extern S1_Vec3s D_800948DC;
+// PORT: SceneDirectionalLight is declared in geo_camera.h
 void *GeoNode_CreateLight(S1_MainPoolState *pool, void *storage, s16 pitch, s16 yaw, u8 red, u8 green, u8 blue, u8 alpha) ;
 
 typedef struct Candidate38390Node {
@@ -1157,9 +1146,9 @@ S1_unk_D_86002F34_alt23* GeoNode_CreateAnchor(S1_MainPoolState* arg0, S1_unk_D_8
 S1_unk_D_86002F34_alt24* GeoNode_CreateGroup(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt24* arg1, s32 arg2, s16 arg3, s16 arg4,
                                     s16 arg5, s16 arg6, s16 arg7, s16 arg8, s32 arg9, u8 r, u8 g, u8 b, u8 a) ;
 
-void GeoCamera_SetViewport(S1_unk_D_86002F34_00C* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) ;
+extern void GeoCamera_SetViewport(S1_unk_D_86002F34_00C* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4); // PORT: as defined in src/38A00.c
 
-void GeoCamera_SetPerspective(S1_unk_D_86002F34_00C* arg0, f32 arg1, f32 arg2, f32 arg3) ;
+extern void GeoCamera_SetPerspective(S1_unk_D_86002F34_00C* arg0, f32 arg1, f32 arg2, f32 arg3); // PORT: as defined in src/38A00.c
 
 void GeoCamera_SetBackground(S1_unk_D_86002F34_00C* arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) ;
 
@@ -1187,12 +1176,13 @@ void *func_8003936C(s32 arg0) ;
 
 void *GeoRender_GetMatrix(s32 arg0) ;
 
-extern u8 D_800948E4[];
+extern SceneScaleStack D_80126010; // PORT: the port's declaration (merge)
+extern S1_Vec3f D_800948E4; // PORT: the unit scale (1, 1, 1), typed so the lift swaps it (was u8[], raw big-endian)
 void GeoRender_ResetTransformStack(void) ;
 
 void func_800393F0(S1_Vec3f *arg0) ;
 
-extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
+void Gfx_SetVertexAttributes(Vtx* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9); // PORT: as defined in src/44E70.c
 // Allocate the four projection-plane corners used by GeoOverlay_DrawFadeQuad.
 Vtx *GeoOverlay_BuildFadeQuad(S1_unk_D_86002F34_00C_0CC *overlay, S1_unk_D_86002F34_00C_040 *projection) ;
 
@@ -1231,17 +1221,8 @@ void func_8003A4CC(S1_GraphNode *arg0) ;
 
 void Geo_NodeType3Pass(void *arg0) ;
 
-typedef struct {
-    S1_GraphNode node; // PORT: the graph node header (was u8 pad[0x1A], N64 offsets), as Stadion's unk_D_86002F34_alt1
-    s16 unk_18;
-    u16 unk_1A;
-    s8 lightCount;
-    s8 unknown1D;
-    s8 activeLights;
-    s8 extraGeometryMode;
-    u32 unknown20;
-    Lights7 *lights;
-} ModelFrame;
+// PORT: ModelFrame is declared in geo_camera.h
+extern ModelFrame *D_80094910;
 extern u16 D_80094904;
 extern void ModelAnim_ResetCurveContext(void);
 extern void ModelAnim_ResetEventContext(void);
@@ -1261,7 +1242,7 @@ extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16); // as defin
 
 void Geo_NodeBackground(u8 *arg0); // PORT: as defined in src/39C70.c
 
-extern void GfxImage_ClearDepthRectangle(void *, s32, s32, s32, s32);
+void GfxImage_ClearDepthRectangle(Gfx **displayList, s32 x, s32 y, s32 width, s32 height); // PORT: as defined in src/7A50.c
 void Geo_NodeClearDepth(s32 arg0) ;
 
 void func_8003AC84(s32 arg0) ;
@@ -1494,7 +1475,7 @@ typedef struct {
 extern s16 D_80094B9C[];
 void GeoRender_BindTexture(SceneMaterialParameters *node) ;
 
-extern u8 D_1000000[];
+extern u8 D_1000000[], D_446E30[], D_447D00[], D_82D00000[]; // PORT: segment and ROM addresses (merge)
 extern u8 D_10019D0[];
 void GeoRender_EnableTextureGeneration(SceneMaterialParameters *node) ;
 
@@ -1623,7 +1604,7 @@ void ModelRenderer_AttachSecondaryDisplayObject(void *arg0) ;
 
 extern void func_8007074C(void *);
 /* PORT: func_8006D430 is declared in port_types.h */ // PORT: a model object pointer (was s32)
-void func_8003F114(u8 *node, s16 animation, s16 model, void *data) ;
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data); // PORT: as defined in src/3FBE0.c
 
 extern void func_8006D438();
 
@@ -1665,19 +1646,19 @@ s32 func_8003F4F4(void *arg0, s32 arg1); // PORT: as defined in src/3FBE0.c
 // PORT: func_80003240 is declared in memmap.h
 void *func_8003F54C(void *arg0); // PORT: as defined in src/3FBE0.c
 
-extern void _bzero(void *arg0, s32 arg1);
-void func_8003F818(s32 *arg0, s32 arg1); // PORT: as defined in src/3FBE0.c
+void func_8003F818(SceneBackgroundRequest *arg0, void *arg1) ;
 
-void func_8003F84C(u8 *arg0, u32 value1, u32 value2); // PORT: as defined in src/3FBE0.c
+void func_8003F84C(SceneBackgroundRequest *arg0, void *value1, void *value2) ;
 
-void func_8003F864(u8 *arg0); // PORT: as defined in src/3FBE0.c
+void func_8003F864(SceneBackgroundRequest *arg0) ;
 
 /* PORT: func_800421E0 is declared in port_types.h */ // PORT: host types, as in 41B60.c
 /* PORT: PokeIcon_WaitBackgroundLoad is declared in port_types.h */ // PORT: host types, as in 41B60.c
+// PORT: SceneBackgroundRequest is declared in port_types.h (host pointer fields)
 void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) ;
 
 /* PORT: func_80042808 is declared in port_types.h */ // PORT: host types, as in 41B60.c
-void func_8003F904(u8 *arg0) ;
+void func_8003F904(SceneBackgroundRequest *arg0) ;
 
 s32 func_8003F954(u16 value) ;
 
@@ -1729,7 +1710,7 @@ void func_8003FE2C(void) ;
 void geo_layout_cmd_create_reference(void) ;
 
 extern S1_unk_D_86002F34_00C *GeoNode_CreateCamera(S1_MainPoolState *, S1_unk_D_86002F34_00C *, s16, s16, s16, s16);
-extern void Camera_ComputeEyeFromAngles(S1_Vec3f *, S1_Vec3f *, f32, s16, s16);
+extern void Camera_ComputeEyeFromAngles(S1_Vec3f *from, S1_Vec3f *to, f32 dist, s16 pitch, s16 yaw); // PORT: as defined in src/36300.c
 void func_8003FEB8(void) ;
 
 void geo_layout_cmd_create_type3(void) ;
@@ -1835,7 +1816,7 @@ extern void Util_Memcpy(u32 *, const u32 *, s32);
 // PORT: MainPool_AllocAligned is declared in main_pool.h
 void *func_8004124C(void *arg0, void *arg1, u8 *arg2, s32 arg3, u32 arg4) ; // PORT: host types, as in 41B60.c
 
-extern void func_80003F74(u8 *, u8 *, u8 *, s32);
+extern void func_80003F74(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3); // PORT: as defined in src/4420.c
 // PORT: Fragment_LoadResourceFromRomRange is declared in port_types.h
 
 #define RELOCATIONS_SIZE 1
@@ -1880,7 +1861,7 @@ SceneProcessedModel *Port_SceneModelOf(void *blob); // PORT: 41B60.c
 void Fragment_ProcessGeoLayoutList(S1_MemoryBlock* arg0, S1_arg1_func_80019420* arg1) ;
 
 /* mkdraft:func_800416C8 begin */
-typedef struct { s16 kind; s16 id; s16 buffer; s8 variant; u8 unknown07; OSMesgQueue *reply; void *data; s32 source; u8 *destination; s32 size; S1_arg1_func_80010CA8 adjustment; } SceneWorkerMessageLoad;
+typedef struct { s16 kind; s16 id; s16 buffer; s8 variant; u8 unknown07; OSMesgQueue *reply; void *data; intptr_t source /* PORT: was s32 */; u8 *destination; s32 size; S1_arg1_func_80010CA8 adjustment; } SceneWorkerMessageLoad;
 // PORT: MainPool_InitState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern OSThread D_80126530;
@@ -1911,13 +1892,14 @@ void func_80041B84(void) ;
 void PokeIcon_InitLoadContext(SceneLoadContext *context, s32 flags, s32 modelBufferSize) ;
 
 // PORT: main_pool_alloc is declared in main_pool.h
-SceneLoadContext *PokeIcon_AllocLoadContext(u32 flags) ;
+extern SceneLoadContext *PokeIcon_AllocLoadContext(u32 flags); // PORT: as defined in src/41B60.c
 
 SceneLoadContext *PokeIcon_AllocSpecialModelContext(u16 modelId) ;
 
 // PORT: BinArchive_Open is declared in port_types.h
 typedef void (*SceneFragmentEntry)(void);
-extern SceneFragmentEntry Fragment_Load(s32, u8 *, u8 *);
+typedef void (*S1_ret_func_80004454)(void); // PORT: as in 4420.h (merge: not every user includes it)
+extern S1_ret_func_80004454 Fragment_Load(s32 arg0, u8* romStart, u8* romEnd); // PORT: as defined in src/4420.c
 extern u8 D_81000000[];
 extern u8 fragment26_ROM_START[];
 extern u8 fragment27_ROM_START[];
@@ -1956,7 +1938,7 @@ typedef struct {
     u8 unknown07;
     OSMesgQueue *reply;
     void *data;
-    s32 source;
+    intptr_t source; // PORT: a pointer for some requests (was s32)
     void *destination;
     s32 size;
     S1_arg1_func_80010CA8 adjustment;

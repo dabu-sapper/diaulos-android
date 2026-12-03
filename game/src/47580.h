@@ -8,7 +8,7 @@ struct FontHeightRecord {
     s16 unk00;
     s16 height;
     u8 *data;
-    s32 unk08;
+    u8 *unk08; // PORT: the glyph bitmap pointer (was s32, which truncated the host address)
 };
 
 struct FontTableHeader {
@@ -45,7 +45,8 @@ struct FontQueuedItem {
 struct FontItemGroup {
     struct FontQueuedItem *head;
     u16 *asset;
-    u8 unk08[8];
+    void (*unk_08)(void *, void *); // PORT: the decomp's fields (was u8 unk08[8])
+    s32 unk_0C;
 };
 
 // PORT: FontHeightState is defined above (the font records are host data in 47580.c; the block keeps its N64 layout)
@@ -71,8 +72,9 @@ u8 * func_80047588(s32 flags, s32 side);
 void func_80047634(u16 arg0);
 void func_80047670(void);
 void Font_EnableLineBreak(void);
-void func_800476A0(u8 *arg0, s32 arg1);
-s32 func_800476FC(s32 arg0, s32 arg1);
+void func_800476A0(void *arg0, s32 arg1);
+s32 func_800476FC(void *arg0, s32 arg1);
+s32 func_80047738(s32 arg0, void *arg1, void *arg2, s32 arg3);
 s32 func_80047790(s32 arg0);
 u8 * func_800477C4(u8 *dest, u8 *input);
 s32 func_80047864(const s8 * arg0);
@@ -116,7 +118,7 @@ s32 func_80047158(s32 arg0);
 s32 func_80047244(u8 *state, s32 font);
 void func_80047398(s32 font, s32 width, s32 height);
 u8 *func_80047558(void *arg0, s32 arg1); // PORT: arg0 is the archive
-s32 func_80047738(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_80047738(s32 arg0, void *arg1, void *arg2, s32 arg3); // PORT: the port's declaration (merge)
 s32 func_800481C0(u8 *arg0, s32 value);
 u8 * func_80048390(u8 *state, u8 *input, s32 *x, s32 y, s32 draw);
 s32 func_80048830(u8 *state, s32 x, s32 y, s32 character, s32 draw);

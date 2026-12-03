@@ -1,6 +1,7 @@
 #include "global.h"
 #include "fragment79.h"
 #include "6E850.h"
+extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *); // PORT: declaration kept from the port branch (merge)
 
 
 #define SQ(x) ((x) * (x))

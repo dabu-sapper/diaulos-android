@@ -1,6 +1,5 @@
 #include "global.h"
 #include "fragment79.h"
-#include "3280.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 ParticleMath_HasBits(s32*, s32);
@@ -81,13 +80,14 @@ u8 *func_84105DD0(void) {
 
 void func_84105E20(u8 *arg0)
 {
-  *((s8 *) (((u8 *) arg0) + 7)) = 0;
-  *((s8 *) (((u8 *) arg0) + 8)) = 0;
-  *((s8 *) (((u8 *) arg0) + 5)) = 0;
-  *((s8 *) (((u8 *) arg0) + 4)) = 0;
-  *((s8 *) (((u8 *) arg0) + 6)) = ((s8) (*((s8 *) (((u8 *) arg0) + 7)))) & 0xFF;
+  (*(s8 *)((u8 *)arg0 + 7)) = 0;
+  (*(s8 *)((u8 *)arg0 + 8)) = 0;
+  (*(s8 *)((u8 *)arg0 + 5)) = 0;
+  (*(s8 *)((u8 *)arg0 + 4)) = 0;
+  (*(s8 *)((u8 *)arg0 + 6)) = ((s8) ((*(s8 *)((u8 *)arg0 + 7)))) & 0xFF;
 }
 
+extern void func_84105E20(u8 *);
 void func_84105E3C(void) {
     u8 *ptr = D_84190150;
     s32 i = 0;
@@ -124,13 +124,16 @@ extern Vec3f *ParticleMath_RotateVec3fY(Vec3f *, Vec3f, Vec3s);
 void func_84105F10(Vec3f *pos, Vec3f velocity, f32 scale) {
     Vec3f rotated;
 
-    ParticleMath_RotateVec3fY(&rotated, velocity, *(Vec3s *)((u8 *)D_84190194 + 0x1E));
+    ParticleMath_RotateVec3fY(&rotated, velocity, *(Vec3s *)&D_84190194->displayObject.unk_01E.x);
     pos->x += rotated.x * scale;
     pos->y += rotated.y * scale;
     pos->z += rotated.z * scale;
 }
 
+
 extern s32 ParticleMath_RandomRange(s32 arg0);
+extern f32 D_80087E50[];
+extern f32 D_80088E50[];
 
 // Writes a three-component velocity to arg0. Modes 0 and 1 store
 // func_84105E9C offsets drawn from range.x, range.y and range.z. Modes 2, 3 and
@@ -138,6 +141,7 @@ extern s32 ParticleMath_RandomRange(s32 arg0);
 // ParticleMath_RandomRange(range.x) + range.y; modes 2 and 3 rotate about all
 // three axes (D_80087E50 holds sine, D_80088E50 cosine of angle >> 4), while
 // mode 5 uses the x angle only.
+
 
 void func_84105FC8(f32 *arg0, s16 arg1, ParticleEulerRange range, u8 *arg4) {
     f32 temp;
@@ -181,6 +185,7 @@ void func_84105FC8(f32 *arg0, s16 arg1, ParticleEulerRange range, u8 *arg4) {
         arg0[2] = 0.0f;
     }
 }
+
 
 // Adds func_84105E9C offsets to rect's first three halfwords: mode 0 draws them
 // with sign 0 (ParticleMath_RandomRange), mode 1 with sign 1
@@ -288,6 +293,7 @@ void func_8410668C(u8 *arg0) {
 s32 ParticleMath_LacksBits();
 extern void fragment27_main(u32 *, u32);
 
+
 void func_8410679C(u8 *arg0, u8 *arg1, u32 arg2, f32 arg3)
 {
   u8 *root;
@@ -300,48 +306,48 @@ void func_8410679C(u8 *arg0, u8 *arg1, u32 arg2, f32 arg3)
   u8 *c2;
   u8 *c3;
   root = *((u8 **) arg1);
-  if ((*((u8 **) (root + 0xC))) == NULL)
+  if (((*(u8 **)(root + 0xC))) == NULL)
   {
     return;
   }
 
-  c0 = *((u8 **) ((*((u8 **) (root + 0xC))) + 4));
-  if ((*((u8 **) ((*((u8 **) (root + 0xC))) + 4))) != NULL)
+  c0 = *((u8 **) (((*(u8 **)(root + 0xC))) + 4));
+  if ((*((u8 **) (((*(u8 **)(root + 0xC))) + 4))) != NULL)
   {
-    index = (*((u16 *) (*((u8 **) (root + 0xC))))) & 0xF;
+    index = (*((u16 *) ((*(u8 **)(root + 0xC))))) & 0xF;
     scale = func_84106540(arg1, root, index, arg2);
-    *((u8 *) (arg0 + 0x7D)) = scale;
+    (*(u8 *)(arg0 + 0x7D)) = scale;
  do { } while (0);
     c0 += ((u8) scale) * 8;
-    *((s8 *) (arg0 + 0x80)) = *((s16 *) (c0 + 6));
-    *((f32 *) (arg0 + 0x1C)) = ((f32) (*((s16 *) c0))) * 0.001f;
+    (*(s8 *)(arg0 + 0x80)) = (*(s16 *)(c0 + 6));
+    (*(f32 *)(arg0 + 0x1C)) = ((f32) (*((s16 *) c0))) * 0.001f;
   }
 
-  c1 = *((u8 **) ((*((u8 **) (root + 0xC))) + 8));
-  if ((*((u8 **) ((*((u8 **) (root + 0xC))) + 8))) != NULL)
+  c1 = *((u8 **) (((*(u8 **)(root + 0xC))) + 8));
+  if ((*((u8 **) (((*(u8 **)(root + 0xC))) + 8))) != NULL)
   {
-    index = ((*((u16 *) (*((u8 **) (root + 0xC))))) >> 4) & 0xF;
+    index = ((*((u16 *) ((*(u8 **)(root + 0xC))))) >> 4) & 0xF;
     scale = func_84106540(arg1, root, index, arg2);
     if ((index == 4) || (index == 5))
     {
-      *((s16 *) (arg0 + 0x6A)) += (*((s16 *) c1)) * scale;
-      *((s16 *) (arg0 + 0x6C)) += (*((s16 *) (c1 + 2))) * scale;
-      *((s16 *) (arg0 + 0x6E)) += (*((s16 *) (c1 + 4))) * scale;
+      (*(s16 *)(arg0 + 0x6A)) += (*((s16 *) c1)) * scale;
+      (*(s16 *)(arg0 + 0x6C)) += ((*(s16 *)(c1 + 2))) * scale;
+      (*(s16 *)(arg0 + 0x6E)) += ((*(s16 *)(c1 + 4))) * scale;
     }
     else
     {
       c1 += scale * 6;
-      *((s16 *) (arg0 + 0x6A)) += *((s16 *) c1);
-      *((s16 *) (arg0 + 0x6C)) += *((s16 *) (c1 + 2));
-      *((s16 *) (arg0 + 0x6E)) += *((s16 *) (c1 + 4));
+      (*(s16 *)(arg0 + 0x6A)) += *((s16 *) c1);
+      (*(s16 *)(arg0 + 0x6C)) += (*(s16 *)(c1 + 2));
+      (*(s16 *)(arg0 + 0x6E)) += (*(s16 *)(c1 + 4));
     }
   }
-  c2 = *((u8 **) ((*((u8 **) (root + 0xC))) + 0xC));
-  if ((*((u8 **) ((*((u8 **) (root + 0xC))) + 0xC))) != NULL)
+  c2 = *((u8 **) (((*(u8 **)(root + 0xC))) + 0xC));
+  if ((*((u8 **) (((*(u8 **)(root + 0xC))) + 0xC))) != NULL)
   {
-    if (((*((u32 *) (root + 4))) & 1) == 0)
+    if ((((*(u32 *)(root + 4))) & 1) == 0)
     {
-      index = ((*((u16 *) (*((u8 **) (root + 0xC))))) >> 8) & 0xF;
+      index = ((*((u16 *) ((*(u8 **)(root + 0xC))))) >> 8) & 0xF;
       c2 += func_84106540(arg1, root, index, arg2) * 6;
       if (func_84100074(arg0, 0x2000))
       {
@@ -352,17 +358,17 @@ void func_8410679C(u8 *arg0, u8 *arg1, u32 arg2, f32 arg3)
       }
       else
       {
-        *((f32 *) (arg0 + 0x2C)) += (f32) ((Vec3s *) c2)->x;
-        *((f32 *) (arg0 + 0x30)) += (f32) ((Vec3s *) c2)->y;
+        (*(f32 *)(arg0 + 0x2C)) += (f32) ((Vec3s *) c2)->x;
+        (*(f32 *)(arg0 + 0x30)) += (f32) ((Vec3s *) c2)->y;
       }
     }
   }
-  c3 = *((u8 **) ((*((u8 **) (root + 0xC))) + 0x10));
-  if ((*((u8 **) ((*((u8 **) (root + 0xC))) + 0x10))) != NULL)
+  c3 = *((u8 **) (((*(u8 **)(root + 0xC))) + 0x10));
+  if ((*((u8 **) (((*(u8 **)(root + 0xC))) + 0x10))) != NULL)
   {
-    index = ((*((u16 *) (*((u8 **) (root + 0xC))))) >> 12) & 0xF;
+    index = ((*((u16 *) ((*(u8 **)(root + 0xC))))) >> 12) & 0xF;
     c3 += func_84106540(arg1, root, index, arg2) * 2;
-    *((u8 *) (arg0 + 0x87)) = *((s16 *) c3);
+    (*(u8 *)(arg0 + 0x87)) = *((s16 *) c3);
     if (ParticleMath_LacksBits((u32 *) (root + 4), 0x200) || ParticleMath_HasBits((u32 *) (root + 4), 0x800))
     {
       fragment27_main((u32 *) (arg0 + 0x14), 0x10);
@@ -469,6 +475,7 @@ void func_84106AC4(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3) {
 
 extern void fragment27_main(u32 *, u32);
 
+
 void func_84106F34(u8 *arg0, u8 *arg1) {
     if (*(u8 **)(arg1 + 0x14) != NULL) {
         if (*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) != NULL) {
@@ -538,7 +545,7 @@ void func_84107170(u8 *arg0, u8 *arg1) {
     M2C_FIELD(arg1, u8 **, 0x10) = temp_s1;
     M2C_FIELD(arg1, u8 *, 0x7C) = (u8) M2C_FIELD(arg0, u8 *, 9);
     M2C_FIELD(arg1, u16 *, 0x68) = (u16) M2C_FIELD(arg0, u16 *, 0xA);
-    M2C_FIELD(arg1, s32 *, 8) = (s32) D_84190194;
+    M2C_FIELD(arg1, s32 *, 8) = (s32)(uintptr_t)D_84190194; // PORT: TODO the particle record keeps its owner actor in 32 bits (+8); needs a host struct
     if (M2C_FIELD(temp_s1, s32 *, 4) & 0x10) {
         func_84100020(arg1, 1);
     }
@@ -577,11 +584,15 @@ extern s32 ParticleMath_LacksBits(void *arg0, s32 arg1);
 extern void func_84100020(u8 *arg0, s32 arg1);
 extern u8 *func_84104D28(u8 *arg0, u8 *arg1, s32 arg2);// PORT: as defined in game/src/fragments/battle_engine/fragment79_373F70.c
 void func_8410679C(u8 *arg0, u8 *arg1, u32 arg2, f32 arg3);
-extern u8 func_8411E358(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
-extern u8 func_8411E46C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
-extern u8 func_8411E580(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
-extern u8 func_8411ED40(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
-extern u32 func_8411EE54(u8 *arg0);
+extern u8 func_8411E358(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
+extern u8 func_8411E46C(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
+extern u8 func_8411E580(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
+extern u8 func_8411ED40(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
+extern u32 func_8411EE54(ActivePokemon *arg0);
+extern s32 func_8411EE5C(ActivePokemon *arg0);
+extern s32 func_8411EE64(ActivePokemon *arg0);
+extern s32 func_8411EE6C(ActivePokemon *arg0);
+
 
 void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
     u8 *child;
@@ -603,7 +614,7 @@ void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
             if (updateFlag) {
                 func_84100020(node, 2);
             }
-            *(s16 *)(node + 0x6C) = D_84190194->unk_20;
+            *(s16 *)(node + 0x6C) = D_84190194->displayObject.unk_01E.y;
             if (*(u32 *)(child + 4) & 0x80) {
                 scale = 1.0f;
             } else if (*(u32 *)(child + 4) & 8) {
@@ -622,7 +633,7 @@ void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
                     offset.z = (f32)(s8)func_8411ED40(D_84190194, *(u16 *)(root + 0xA));
                 }
                 ParticleMath_RotateVec3fY(&rotated, offset,
-                    *(Vec3s *)((u8 *)D_84190194 + 0x1E));
+                    *(Vec3s *)&D_84190194->displayObject.unk_01E.x);
                 *(f32 *)(node + 0x2C) += rotated.x;
                 *(f32 *)(node + 0x30) += rotated.y;
                 *(f32 *)(node + 0x34) += rotated.z;
@@ -751,7 +762,10 @@ s32 func_84107948(u8 *arg0) {
     return 0;
 }
 
-extern s32 func_8411E244(u8 *arg0, s32 arg1);
+extern void func_841072BC();
+extern s32 func_8411E21C(ActivePokemon *arg0);
+extern s32 func_8411E224(ActivePokemon *arg0);
+extern s32 func_8411E244(ActivePokemon *arg0, s32 arg1);
 
 // Queries an id for arg0 and dispatches it through func_841072BC. The record
 // behind arg0 selects the query: bit 0 of record+8 gates the id lookups, bit 3
@@ -759,6 +773,7 @@ extern s32 func_8411E244(u8 *arg0, s32 arg1);
 // between the two single-lookup paths. When bit 0 is clear, the ids live in the
 // 0x10-byte elements at D_84190194+0xA8, counted by the byte at
 // D_84190194+0xA7; ids 0xFF and 0x64 are skipped.
+
 
 // Retail returns without a value on this path; clang requires one for an s32 function.
 #ifdef CC_CHECK
@@ -796,13 +811,13 @@ s32 func_84107998(u8 *arg0) {
                 }
             }
         } else {
-            id = func_8411E244((u8 *) D_84190194, *((u16 *) (arg0 + 0xA)));
+            id = func_8411E244((u8 *) D_84190194, (*(u16 *)(arg0 + 0xA)));
             if ((id ^ 0) != 0xFF) {
                 func_841072BC(arg0, id, 0);
             }
         }
     } else {
-        count = D_84190194->unk_A7;
+        count = *((u8 *) (((u8 *) D_84190194) + 0xA7));
         if (count == 0) {
             RETURN_NO_VALUE;
         }

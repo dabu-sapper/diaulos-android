@@ -8,8 +8,8 @@ extern void _bzero(void *, s32);
 extern void _bzero(void *, s32);
 
 
-s32 func_80071CD0(s32 arg0, s32 arg1) {
-    return *((u8 *)arg0 + (arg1 / 8)) & (1 << (7 - (arg1 % 8)));
+s32 func_80071CD0(u8 *arg0, s32 arg1) { // PORT: arg0 is the bit array
+    return *(arg0 + (arg1 / 8)) & (1 << (7 - (arg1 % 8)));
 }
 
 // Sets or clears one bit of a byte-backed bit array: bit arg1 of the array
@@ -32,7 +32,7 @@ s32 func_80071CD0(s32 arg0, s32 arg1) {
 // The pointer arithmetic stays inline (no temp_a2 local): the store is one
 // statement, so IDO evaluates the branchy ternary before the and-tree's
 // arg1/8 division, matching the target's branch-first layout.
-void func_80071D14(s32 arg0, s32 arg1, s32 arg2)
+void func_80071D14(u8 *arg0, s32 arg1, s32 arg2) // PORT: arg0 is the bit array
 {
   s32 var_v0;
   *((u8 *)arg0 + (arg1 / 8)) = ((*(((u8 *)arg0) + (arg1 / 8))) & (~var_v0)) | ((arg2 != 0) ? (var_v0 = 1 << (7 - (arg1 % 8))) : (var_v0 = 1 << (7 - (arg1 % 8)), 0));
@@ -54,7 +54,7 @@ void func_80071D98(u8 *arg0, s32 arg1) {
 /* mkdraft:func_80071DD8 begin */
 extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 
-void func_80071DD8(s32 arg0) {
+void func_80071DD8(u8 *arg0) { // PORT: arg0 is the bit array
     s32 i;
     s32 name;
     s32 bit;

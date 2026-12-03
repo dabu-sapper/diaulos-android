@@ -16,13 +16,13 @@ void func_8003F018(S1_unk_D_86002F58_004_000 *arg0) {
 }
 
 void func_8003F03C(S1_unk_D_86002F58_004_000 *arg0, void *arg1) {
-    GeoNode_CreateModelPart(NULL, arg0, -1, &D_800948D0, &D_800948DC, (S1_Vec3f *) D_800948E4);
+    GeoNode_CreateModelPart(NULL, arg0, -1, &D_800948D0, &D_800948DC, &D_800948E4);
     func_80038F8C(arg1, arg0);
     arg0->unk_000.unk_01 &= ~1;
 }
 
 void ModelRenderer_AttachSecondaryDisplayObject(void *arg0) {
-    GeoNode_CreateModelPart(NULL, arg0, 0, &D_800948D0, &D_800948DC, (S1_Vec3f *) D_800948E4);
+    GeoNode_CreateModelPart(NULL, arg0, 0, &D_800948D0, &D_800948DC, &D_800948E4);
     func_80038F8C(&D_80126438, arg0);
     ((S1_unk_D_86002F58_004_000 *)arg0)->unk_000.unk_01 &= ~1; // PORT: typed (was a raw +1 byte)
 }
@@ -79,6 +79,11 @@ static void *Port_SceneAnimationBank(void *assetArg, s32 arg) {
         return (void *)func_80003240(Port_CallBlobEntry(asset->entry, arg, 0));
     }
     return ((SceneAnimationBankGetter)asset->entry)(arg, 0);
+}
+
+// PORT: for callers outside this file that called the model's getAnimationBank (N64 +0x2C of its asset) directly
+void *Port_ModelAnimationBank(void *asset, s32 arg) {
+    return Port_SceneAnimationBank(asset, arg);
 }
 
 s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation) {
@@ -189,9 +194,12 @@ void *func_8003F54C(void *arg0) {
 
 /* mkdraft:func_8003F5AC begin */
 extern char *func_80060F68(char *arg0, char *arg1);
+extern char *func_800625E0(char *arg0, s32 arg1);
 
 
-ColorAdjustment *func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *arg1) {
+// The tint for a Pokemon's icon: a hue shift from its species, nickname and trainer name. PORT: returns the struct by
+// value; IDO passes the result through a hidden pointer, which the callers' by-value declarations did not.
+ColorAdjustment func_8003F5AC(unk_func_8003F5AC_arg1 *arg1) {
     char sp50[0x10];
     char sp40[0x10];
     ColorAdjustment sp3C;
@@ -204,7 +212,7 @@ ColorAdjustment *func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *ar
     sp3A = func_8004B920(arg1->species, 0);
     sp38 = func_8004B920(arg1->species, 1);
     sp3C.raw = 0;
-    func_800625E0((s32)sp50, arg1->species);
+    func_800625E0((char *)sp50, arg1->species);
     func_80060F68(sp40, (char *)arg1->unk_34);
     if (arg1->species != 0xEB && HAL_Strcmp((const s8 *)sp40, (const s8 *)sp50) != 0) {
         var_a0 = ((arg1->unk_06 >> 8) & 0xFF) + (arg1->unk_06 & 0xFF);
@@ -223,13 +231,14 @@ ColorAdjustment *func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *ar
         }
         sp3C.unk_00 = ((((sp38 - sp3A) << 6) * var_a0) / 255) + (sp3A << 6);
     }
-    *arg0 = sp3C;
-    return arg0;
+    return sp3C;
 }
 /* mkdraft:func_8003F5AC end */
 
 /* mkdraft:func_8003F6E0 begin */
 extern char *func_80060F68(char *arg0, char *arg1);
+extern char *func_800625E0(char *arg0, s32 arg1);
+extern s32 HAL_Strcmp(const s8 *a, const s8 *b);
 
 
 SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
@@ -245,12 +254,12 @@ SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
     low = func_8004B920(arg2, 0);
     high = func_8004B920(arg2, 1);
     result.raw = 0;
-    func_800625E0((s32)speciesName, ((unk_func_8003F5AC_arg1 *)arg1)->species);
-    storedName = ((unk_func_8003F5AC_arg1 *)arg1)->unk_34;
-    func_80060F68(nickname, (char *)storedName);
-    if (((unk_func_8003F5AC_arg1 *)arg1)->species != 0xEB && HAL_Strcmp((const s8 *)nickname, (const s8 *)speciesName) != 0) {
-        sum = ((u8)(((unk_func_8003F5AC_arg1 *)arg1)->unk_06 >> 8)) + ((u8)((unk_func_8003F5AC_arg1 *)arg1)->unk_06);
-        for (p = ((unk_func_8003F5AC_arg1 *)arg1)->unk_34; *p; p++) {
+    func_800625E0((char *)speciesName, arg1[0]);
+    storedName = (s8 *)(arg1 + 0x34);
+    func_80060F68(nickname, storedName);
+    if (arg1[0] != 0xEB && HAL_Strcmp(nickname, speciesName) != 0) {
+        sum = ((u8)*((u16 *)(arg1 + 6))) + ((u8)((*((u16 *)(arg1 + 6))) >> 8));
+        for (p = (s8 *)(arg1 + 0x34); *p; p++) {
             sum += *p & 0xff;
         }
         for (p = ((unk_func_8003F5AC_arg1 *)arg1)->unk_40; *p; p++) {
@@ -262,14 +271,15 @@ SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
 }
 /* mkdraft:func_8003F6E0 end */
 
-void func_8003F818(s32 *arg0, s32 arg1) {
-    _bzero(arg0, 0x10);
-    *arg0 = arg1;
+// PORT: the request is typed (SceneBackgroundRequest; were raw N64 offsets and s32 pointers)
+void func_8003F818(SceneBackgroundRequest *arg0, void *arg1) {
+    _bzero(arg0, sizeof(SceneBackgroundRequest)); // PORT: was 0x10, the N64 size
+    arg0->context = arg1;
 }
 
-void func_8003F84C(u8 *arg0, u32 value1, u32 value2) { arg0[4] |= 0x80; *(u32 *)(arg0 + 8) = value1; *(u32 *)(arg0 + 0xC) = value2; }
+void func_8003F84C(SceneBackgroundRequest *arg0, void *value1, void *value2) { arg0->flags |= 0x80; arg0->source = (intptr_t)value1; arg0->background = value2; }
 
-void func_8003F864(u8 *arg0) { arg0[4] = (u8)(arg0[4] & ~0x10); }
+void func_8003F864(SceneBackgroundRequest *arg0) { arg0->flags = (u8)(arg0->flags & ~0x10); }
 
 void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) {
     if (!(request->flags & 0x40) && (request->flags & 0x80)) {
@@ -277,16 +287,16 @@ void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) {
         request->flags |= 0x40;
         request->flags &= ~0x10;
         if (request->flags & 0x20) {
-            PokeIcon_WaitBackgroundLoad((s32)request->context);
-            request->background = *(s32 *)(request->context + 0x3C);
+            PokeIcon_WaitBackgroundLoad((SceneLoadContext *)request->context); // PORT: a pointer (was cast to s32)
+            request->background = ((SceneLoadContext *)request->context)->loadedBackground; // PORT: typed (N64 +0x3C)
             request->flags &= ~0xE0;
         }
     }
 }
 
-void func_8003F904(u8 *arg0) {
-    if (func_80042808(*(s32 *)arg0)) {
-        *(s32 *)(arg0 + 0xC) = *(s32 *)(*(s32 *)arg0 + 0x3C), arg0[4] = (arg0[4] & ~0xE0), arg0[4] |= 0x10;
+void func_8003F904(SceneBackgroundRequest *arg0) { // PORT: typed (were raw offsets and s32 pointers)
+    if (func_80042808((SceneLoadContext *)arg0->context)) {
+        arg0->background = ((SceneLoadContext *)arg0->context)->loadedBackground, arg0->flags = (arg0->flags & ~0xE0), arg0->flags |= 0x10;
     }
 }
 
@@ -303,7 +313,7 @@ s32 func_8003F970(s32 arg0, u16 arg1) {
 s32 SceneObject_SetModelVariant(u8 *object, s32 kind, u16 value) {
     s32 result = 0;
     if (object != NULL) {
-        object[0xA6] = func_8003F970(kind, value);
+        ((S1_unk_D_86002F58_004_000 *)object)->poolIndex = func_8003F970(kind, value); // PORT: typed (was object[0xA6])
         result = 1;
     }
     return result;

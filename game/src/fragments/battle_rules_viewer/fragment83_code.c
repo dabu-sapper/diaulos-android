@@ -196,7 +196,7 @@ extern void func_8004D998(s32, s32, void *, s32, s32);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void func_800496A4(s32, s32);
-extern s32 func_800647C8(s32);
+extern char *func_800647C8(u8);
 extern void func_80049064(s32 arg0, s32 arg1, s32 arg2, s8 *text);
 
 // One page of the 6x6 grid drawn by func_82C00F20. Pages follow D_82C05E80 in .bss

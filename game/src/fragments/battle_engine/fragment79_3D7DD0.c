@@ -1,6 +1,7 @@
 #include "global.h"
 #include "fragment79.h"
 #include "6E850.h"
+extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32*, f32*, f32*); // PORT: declaration kept from the port branch (merge)
 
 typedef struct S1_unk_D_843C2C00_064 S1_unk_D_843C2C00_064;
 typedef struct S1_unk_D_843C3508 S1_unk_D_843C3508;
@@ -166,7 +167,7 @@ void BattleAnim_SixSlotTrail_Spawn(s16 arg0, f32 arg1, f32 arg2, f32 arg3, f32 a
 void BattleAnim_SixSlotTrail_ComputeCameraRelativeOffset(s32 arg0, f32* arg1, f32* arg2, f32* arg3, f32 arg4, UNUSED f32 arg5, UNUSED f32 arg6,
                    UNUSED f32 arg7) {
     UNUSED s32 pad[36];
-    unk_func_84168B00* temp_v0 = (unk_func_84168B00*)func_841094A4();
+    S1_unk_D_86002F34_00C *temp_v0 = func_841094A4();
     f32 sp6C;
     f32 sp68;
     f32 sp64;
@@ -177,9 +178,9 @@ void BattleAnim_SixSlotTrail_ComputeCameraRelativeOffset(s32 arg0, f32* arg1, f3
     f32 sp5C;
     f32 sp58;
 
-    sp60 = arg2[0] - temp_v0->eye[0];
-    sp5C = arg2[1] - temp_v0->eye[1];
-    sp58 = arg2[2] - temp_v0->eye[2];
+    sp60 = arg2[0] - temp_v0->unk_60.eye.x;
+    sp5C = arg2[1] - temp_v0->unk_60.eye.y;
+    sp58 = arg2[2] - temp_v0->unk_60.eye.z;
 
     sp6C = arg1[0];
     sp68 = arg1[1];

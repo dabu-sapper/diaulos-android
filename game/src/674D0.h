@@ -2,17 +2,14 @@
 #define _674D0_H_
 
 #include "global.h"
-#include "68F90.h"
+#include "6AA80.h" // PORT: unk_D_8009DF70
 
 
 typedef struct SceneConfig674D0 {
     s32 words[4];
 } SceneConfig674D0;
 
-typedef struct SceneContext674D0 {
-    u8 unk_00[0x2C];
-    unk_func_800684F0_2C *unk_2C;
-} SceneContext674D0;
+typedef unk_D_8009DF70 SceneContext674D0; // PORT: the battle-setup context (was an N64-offset view)
 
 
 /* Function prototypes */

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "port_endian.h" // PORT
 #include "controller.h"
 #include "fragment16.h"
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
@@ -358,7 +359,9 @@ s32 func_8200182C(s32 arg0) {
             switch (Fragment16_HandleListInput()) {
                 case 1:
                     temp_v0_3 = (u8 *)(&D_82001C38) + (D_82001EAC << 3);
-                    var_s0 = (*(s32 *)((u8 *)(temp_v0_3) + (4)));
+                    // PORT: D_82001C38 is lifted as bytes (declared u8[]): its 8-byte entries keep the N64's
+                    // big-endian words, so the next state (5 = leave the title) read as 0x05000000 and START did nothing
+                    var_s0 = (s32)Port_ReadBE32(temp_v0_3 + 4);
                     switch (var_s0) {
                         case 5:
                             var_s0 = 3;

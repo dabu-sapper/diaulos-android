@@ -11,10 +11,12 @@ extern void _bzero(void *, s32);
 extern SceneConfig661F0 D_8009DED0;
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
+extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern void Audio_RequestIfChanged(s32);
 extern void *Fragment_Load(s32, void *, void *);
-extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 extern void *func_8006C58C(void);
+extern void func_80026938(u16);
 extern void *func_8006C644(void);
 extern u8 fragment27_ROM_START[];
 void func_800661F0(void) {
@@ -33,7 +35,7 @@ void func_800661F0(void) {
     _bzero(work, sizeof(work));
     main_pool_push_state(0x706D7063);
     context = BattleScene_ResetParticipantModelFlags(0);
-    func_8006A1FC((s32)work);
+    func_8006A1FC(work);
     func_8006A3B8(1024);
     func_8006ACCC(1);
     do {
@@ -45,7 +47,7 @@ void func_800661F0(void) {
             Audio_SetModeBlocking(4, 0, 0);
             Audio_RequestIfChanged(7);
             Fragment_Load(fragment_a, fragment43_ROM_START, fragment43_ROM_END);
-            value = Fragment_LoadAndCall(fragment_b, fragment44_ROM_START, fragment44_ROM_END, mode, (u32)context->unk_30);
+            value = Fragment_LoadAndCall(fragment_b, fragment44_ROM_START, fragment44_ROM_END, mode, (uintptr_t)context->unk_30);
             switch (value) {
             case 1:
                 state = 2;
@@ -74,7 +76,7 @@ void func_800661F0(void) {
             Audio_SetModeBlocking(9, 0, 0);
             if (func_8006C58C() != NULL) {
                 Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 16,
-                                     fragment20_ROM_START, fragment20_ROM_END, 1, (u32)context->unk_2C);
+                                     fragment20_ROM_START, fragment20_ROM_END, 1, (uintptr_t)context->unk_2C);
                 state = 3;
                 func_8006B0B8();
             }
@@ -87,7 +89,7 @@ void func_800661F0(void) {
                 fragment_c = (((u32)D_81400000 & 0x0FF00000) >> 20) - 16;
                 Fragment_Load(fragment_a, fragment80_ROM_START, fragment80_ROM_END);
                 Fragment_Load(fragment_b, fragment11_ROM_START, fragment11_ROM_END);
-                if (Fragment_LoadAndCall(fragment_c, fragment12_ROM_START, fragment12_ROM_END, 0, (u32)selected) != 1) {
+                if (Fragment_LoadAndCall(fragment_c, ((u8 *)fragment12_ROM_START), fragment12_ROM_END, 0, (uintptr_t)selected) != 1) {
                     state = 1;
                     context->unk_30->unk_02 = 1;
                 } else {
@@ -106,13 +108,13 @@ void func_800661F0(void) {
             Audio_RequestIfChanged(90);
             Fragment_Load(fragment_a, fragment27_ROM_START, fragment27_ROM_END);
             value = func_8006AEB4();
-            Fragment_LoadAndCall(fragment_b, fragment79_ROM_START, fragment79_ROM_END, value, (u32)func_8006C664());
+            Fragment_LoadAndCall(fragment_b, fragment79_ROM_START, fragment79_ROM_END, value, (uintptr_t)func_8006C664());
             break;
         case 5:
             Audio_SetModeBlocking(10, 0, 0);
             if (func_8006C644() != NULL) {
                 Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 16,
-                                     fragment20_ROM_START, fragment20_ROM_END, 2, (u32)context->unk_2C);
+                                     fragment20_ROM_START, fragment20_ROM_END, 2, (uintptr_t)context->unk_2C);
                 state = 1;
             }
             break;
@@ -123,7 +125,7 @@ void func_800661F0(void) {
             Fragment_Load(fragment_a, fragment64_ROM_START, fragment64_ROM_END);
             state = 1;
             Fragment_Load(fragment_b, fragment43_ROM_START, fragment43_ROM_END);
-            Fragment_LoadAndCall(fragment_c, fragment45_ROM_START, fragment45_ROM_END, 0, (u32)work);
+            Fragment_LoadAndCall(fragment_c, fragment45_ROM_START, fragment45_ROM_END, 0, (uintptr_t)work);
             break;
         }
         main_pool_pop_state(0x706D6C70);

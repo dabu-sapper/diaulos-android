@@ -35,16 +35,18 @@ void TeamParameters_Load_fragment80(u8 arg0) {
     s32 offset = arg0 * 0x4E0;
     u8 mode = ((u8 *)D_84203B54 + offset)[0x49A];
     u8 *end;
-    u32 buffer;
+    u8 *buffer; // PORT: a pointer (was u32)
     /* Whole u64s provide the minimum aligned capacity for the 68-byte DMA. */
     u64 scratch[(0x44 + sizeof(u64) - 1) / sizeof(u64)];
     u8 *start;
     end = D_15833A0 + mode * 0x44;
-    buffer = ((u32)scratch & ~7U);
+    buffer = (u8 *)((uintptr_t)scratch & ~(uintptr_t)7);
     start = end - 0x44;
-    func_80003F74((u8 *)buffer, start, end, 0);
+    func_80003F74(buffer, start, end, 0);
+    // PORT: the ROM record is big-endian; flags is its only multi-byte field.
+    ((F80BattleParameters *)buffer)->flags = PORT_BE32(((F80BattleParameters *)buffer)->flags);
     if (start != D_1587718) {
-        _bcopy((u8 *)buffer, (u8 *)D_84203B54 + offset + 0x49C, 0x44);
+        _bcopy(buffer, (u8 *)((F842029A8Record *)D_84203B54) + offset + 0x49C, 0x44);
     }
     _bcopy((u8 *)D_84203B54 + offset + 0x49C, &D_84203A40, 0x44);
 }

@@ -10,7 +10,9 @@ void func_8414FB24(u8*);
 
 
 
-extern u8 *D_841951F8[];
+extern u8 func_84154B24(void);
+// PORT: func_80003F74 is declared by the port (merge)
+extern u8 D_15833A0[];
 
 // Copies the 0x44-byte record arg1 (1-based) of D_15833A0 into this side's
 // block at +0x49C, after clearing it.  arg1 == 0xFF leaves the block alone,
@@ -38,7 +40,6 @@ void func_8414A2F0(u8 arg0, volatile u8 arg1) {
     }
 }
 
-extern u8 *D_841951F8[];
 u8 *func_8414A3A0(u8 arg0) {
     return D_841951F8[arg0] + 0x49C;
 }
@@ -106,6 +107,7 @@ void func_8414A4E4(u8 *arg0, u8 arg1, u8 arg2, u8 arg3) {
     } while (i != 0x80);
 }
 
+extern u8 func_80062D20(u8);
 extern u8 *func_8414A3A0(u8);
 #define rec ((A59CRec *)recp)
 void func_8414A59C(u8 *recp, u8 side) {
@@ -274,7 +276,11 @@ void func_8414A59C(u8 *recp, u8 side) {
 #undef rec
 
 /* mkdraft:func_8414B574 begin */
-extern u8 *D_841951F8[];
+extern u8 func_84154B24(void);
+extern void func_84149294(u8);
+extern void func_8414A440(u8 *, u8, u8);
+extern void func_8414A4E4(u8 *, u8, u8, u8);
+extern void func_8414A59C(u8 *, u8);
 extern s32 func_8414A3C0(u8, u32);
 
 // 0x58-byte record stride: the target indexes the same base with a
@@ -560,7 +566,7 @@ s32 func_8414C048(u8 arg0, u8 arg1, u8 arg2) {
     }
     if (D_84195256[(u32)arg0 * 24] != 5) {
         /* D_8419520C names slot 1 of the two-pointer record table. */
-        if ((*(u8 **)((u8 *)D_8419520C + -((s32)arg0 * (s32)sizeof(D_8419520C[0]))))[17] & 0x80) {
+        if (D_84195208[1 - arg0][17] & 0x80 /* PORT: the other side */) {
             return 0;
         }
         if (D_84195208[arg0][27] > 0) {
@@ -574,7 +580,10 @@ s32 func_8414C048(u8 arg0, u8 arg1, u8 arg2) {
 }
 /* mkdraft:func_8414C048 end */
 
-extern u8 *D_841951F8[];
+extern u8 func_84154B24(void);
+extern s32 func_8414BF94(u8, u8);
+extern s32 func_8414BF10(u8, u8);
+extern s32 func_8414C048(u8, u8, u8);
 extern u8 D_84195248[];
 
 

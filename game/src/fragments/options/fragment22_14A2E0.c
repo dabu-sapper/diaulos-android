@@ -52,9 +52,9 @@ void func_82700020(void *arg0) {
 
 /* mkdraft:func_827000B8 begin */
 
-Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
+Vec3f357A8 *Vec3f_SetComponentsDuplicate(Vec3f357A8 *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
-Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
+Vec3f357A8 *Vec3f_SetComponentsDuplicate(Vec3f357A8 *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 s32 func_8003F2C4(void *, u8 *, s16);
 
 
@@ -173,7 +173,7 @@ void func_827000B8(void)
 extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 /* PORT: Gfx_AllocDisplayList is declared in port_types.h */                  /* extern */
-void Gfx_SetVertexAttributes(Gfx *, s32, s16, s32, s32, s32, s32, s32, s32, s32); /* extern */
+void Gfx_SetVertexAttributes(Vtx* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9); // PORT: as defined in src/44E70.c
 
 
 void func_8270030C(s32 arg0)
@@ -251,7 +251,7 @@ extern u8 D_827031CC[], D_8270321C[], D_82703340[], D_82703350[];
 extern s32 func_8004C4B0(s32);
 extern void func_827013F0(void *, void *);
 extern void PokeIcon_InitResourceArchives(void);
-extern void *PokeIcon_AllocLoadContext(u32);
+extern SceneLoadContext *PokeIcon_AllocLoadContext(u32 flags); // PORT: as defined in src/41B60.c
 
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
@@ -259,7 +259,7 @@ extern void *PokeIcon_AllocLoadContext(u32);
 /* Camera prefix shared with the geometry renderer. */
 //@src/229E0.c
 
-extern void Camera_ComputeEyeFromAngles(Vec3f *, Vec3f *, f32, s16, s16);
+extern void Camera_ComputeEyeFromAngles(S1_Vec3f *from, S1_Vec3f *to, f32 dist, s16 pitch, s16 yaw); // PORT: as defined in src/36300.c
 void func_82700604(void) {
     Fragment22Camera *camera;
     void *pool;
@@ -320,7 +320,7 @@ void func_82700788(void) {
 
 extern void BgStage_DrawFrame(void);
 extern void func_82702F70(void);
-extern void func_80008648(void);
+extern s32 func_80008648(void); // PORT: as defined in src/8470.c
 void func_82700924(void) {
     D_827031C8 = func_80043678(D_827031C4);
     BgStage_DrawFrame();
@@ -335,9 +335,9 @@ s32 func_82700978(void) {
 }
 
 extern s32 D_827031B0, D_827031B4;
-extern s32 StageContext_GetFadeMode(void);
+extern u8 StageContext_GetFadeMode(void); // PORT: as defined in src/8470.c
 extern void func_827030D0(s32);
-extern void StageFade_StartFromTransparent(s32);
+extern s32 StageFade_StartFromTransparent(s32 duration); // PORT: as defined in src/8470.c
 extern void func_800225C4(s32);
 extern s32 D_827031BC;
 s32 func_82700998(s32 state) {
@@ -390,7 +390,7 @@ s32 func_82700998(s32 state) {
 }
 
 extern void func_80008624(void);
-extern s32 StageContext_GetFadeMode(void);
+extern u8 StageContext_GetFadeMode(void); // PORT: as defined in src/8470.c
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_82702658(void);
@@ -418,13 +418,15 @@ void func_82700AF4(void) {
 }
 
 /* mkdraft:func_82700B84 begin */
-extern s32 D_1000000, D_446E30, D_447D00, D_82D00000;
+// PORT: D_1000000 is declared in a header
 extern s32 fragment36_ROM_START, fragment37_ROM_START, fragment82_ROM_START, fragment83_ROM_START;
 extern s32 D_827031B0, D_827031B4, D_827031BC;
 extern u8 D_82703340[], D_82703350[];
 extern u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);// PORT: as defined in game/src/4420.c
-extern void *Fragment_Load(s32, s32 *, s32 *); // PORT: void * where the definition takes a pointer
-extern s32 Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
+extern S1_ret_func_80004454 Fragment_Load(s32 arg0, u8* romStart, u8* romEnd); // PORT: as defined in src/4420.c
+// PORT: Fragment_LoadAndCall is declared in port_types.h
+extern void Gfx_FreeDisplayListBuffers(void); // PORT: as defined in src/78D0.c
+extern void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1); // PORT: as defined in src/78D0.c
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_80008514 is declared in port_types.h
 extern s32 func_80008574();

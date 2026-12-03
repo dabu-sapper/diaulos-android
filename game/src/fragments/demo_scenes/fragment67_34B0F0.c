@@ -260,7 +260,7 @@ void func_8290EAC0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 // of G_RM_OPA_SURF.
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
-extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
+extern void Gfx_SetVertexAttributes(Vtx* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9); // PORT: as defined in src/44E70.c
 extern Mtx D_80094890;
 void func_8290EFA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *arg5, u8 arg6) {
     Vtx *temp_s2;
@@ -468,7 +468,9 @@ void func_8290FB1C(void) {
 
 /* mkdraft:func_8290FB3C begin */
 extern u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);// PORT: as defined in game/src/4420.c
-extern s32 Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
+extern void Gfx_FreeDisplayListBuffers(void); // PORT: as defined in src/78D0.c
+extern void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1); // PORT: as defined in src/78D0.c
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_80008514 is declared in port_types.h
 extern u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47580.c
@@ -476,13 +478,14 @@ extern s32 func_80047610(void);
 // PORT: func_8004C09C is declared in port_types.h
 extern s32 func_8004C398(void);
 extern s32 func_8004C4B0(s32);
-extern s32 func_8004C8C0(s32);
+extern s32 func_8004C8C0(u16 arg0); // PORT: as defined in src/4CC20.c
 // PORT: func_8004D690 is declared in port_types.h
+// PORT: func_800718B8 is declared in port_types.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: D_1000000 is declared in 229E0.h
-extern s32 D_446E30;
-extern s32 D_447D00;
+// PORT: D_446E30 is declared in a header
+// PORT: D_447D00 is declared in a header
 extern s32 fragment83_ROM_START;
 extern s32 fragment84_ROM_START;
 
@@ -491,7 +494,7 @@ extern s32 fragment84_ROM_START;
 s32 func_8290FB3C(s32 arg0, s32 arg1) {
     s16 var_s1;
     void *temp_s2; // PORT: a pointer (was 32-bit)
-    s32 temp_s6;
+    void *temp_s6; // PORT: the rules record
     s32 var_s0;
 
     var_s0 = 1;
@@ -532,7 +535,7 @@ s32 func_8290FB3C(s32 arg0, s32 arg1) {
             }
             break;
         case 2:
-            Fragment_LoadAndCall(((u32) ((s32) &D_82C00000 & 0x0FF00000) >> 0x14) - 0x10, &fragment83_ROM_START, &fragment84_ROM_START, 0x600, temp_s6);
+            Fragment_LoadAndCall(((u32) ((s32) &D_82C00000 & 0x0FF00000) >> 0x14) - 0x10, &fragment83_ROM_START, &fragment84_ROM_START, 0x600, (uintptr_t)temp_s6);
             var_s0 = 1;
             var_s1 = 0;
             D_8291BC44 = 1;

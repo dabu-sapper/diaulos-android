@@ -51,8 +51,8 @@ void func_8AE000C8(void);
 void func_8AE0014C(void);
 void func_8AE001D4(void);
 void func_8AE00230(s32 arg0);
-s32 func_8AE002AC(s32 arg0, SceneDirectionalLight *arg1);
-s32 func_8AE00314(s32 arg0, SceneDirectionalLight *arg1);
+s32 func_8AE002AC(s32 arg0, void *arg1); // PORT: as defined in src/fragments/pokedex_area_map/fragment46_code.c
+s32 func_8AE00314(s32 arg0, void *arg1); // PORT: as defined in src/fragments/pokedex_area_map/fragment46_code.c
 void func_8AE003F8(void);
 void func_8AE0043C(void);
 void Fragment46_BuildLookupMatrices(void);

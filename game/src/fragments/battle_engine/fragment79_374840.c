@@ -7,8 +7,8 @@ s32 func_84104FB0(u8 *arg0) {
     return *(s32 *)(arg0 + 0x14);
 }
 
-extern s32 func_84104FB0(u8 *);
-extern s32 func_8411EF64(s32);
+// PORT: D_8009491C is declared in a header
+extern GfxImage *func_8411EF64(ActivePokemon *arg0); // PORT: as defined in src/fragments/battle_engine/fragment79_38D510.c
 Gfx *func_84104FB8(Gfx *gfx, s32 frame) {
     u8 *tex = (u8 *)func_8411EF64(*(s32 *)(func_84104FB0(D_8009491C) + 8));
     u32 width = *(u16 *)(tex + 4);

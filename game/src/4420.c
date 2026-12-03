@@ -499,7 +499,21 @@ void func_800046C0(void *base_addr, intptr_t addr) { // PORT: base_addr is a hos
     }
 }
 
-// PORT: Port_FragmentSlotOf is declared in port_types.h
+s32 Port_FragmentSlotOf(void *image, s32 fallback);
+// PORT: an archive's relocatable file (a battle stage, ...) has no C counterpart and stays a big-endian image. While
+// func_80004A40 loads one, it is registered as a data blob and its pointer words are rewritten to its pseudo base, as
+// model blobs are (41B60.c), so its entry code (Port_CallBlobEntry) and the data it returns resolve through
+// func_80003240. This must run before the relocation table past sizeInRam is released.
+static int sPortArchiveBlob;
+static void Port_RegisterArchiveBlob(void *image) {
+    struct Fragment *f = image;
+    u32 insn = PORT_BE32(f->inst[0]);
+    u32 link = (((insn & 0x03FFFFFF) << 2) | 0x80000000) & 0xFFF00000;
+    if (sPortArchiveBlob && Port_VAddrOfLink(f, link) == 0) {
+        Port_RelocateDataBlob(f);
+    }
+}
+
 void func_80004718(s32 arg0, u8 *arg1) {
     UNUSED s32 pad;
     s32 allocationSize;
@@ -512,15 +526,18 @@ void func_80004718(s32 arg0, u8 *arg1) {
     if ((u32)allocationSize < sizeInRam) {
         main_pool_realloc(arg1, sizeInRam);
         Memmap_RelocateFragment(arg0, arg1);
+        Port_RegisterArchiveBlob(arg1); // PORT
         return;
     }
     Memmap_RelocateFragment(arg0, arg1);
+    Port_RegisterArchiveBlob(arg1); // PORT
     main_pool_realloc(arg1, ((struct Fragment *)arg1)->sizeInRam);
 }
 void func_800047B0(S1_MainPoolState* arg0, u32 arg1, S1_Fragment* arg2) {
     Memmap_NormalizeFragmentHeader((struct Fragment *)arg2); // PORT: the header words are big-endian
     arg1 = Port_FragmentSlotOf(arg2, arg1); // PORT
     Memmap_RelocateFragment(arg1, arg2);
+    Port_RegisterArchiveBlob(arg2); // PORT
     MainPool_ResetStateToOffset((u8 *)arg0, ((uintptr_t)arg2 + arg2->sizeInRam) - (uintptr_t)arg0->listHeadR);
 }
 
@@ -709,11 +726,13 @@ s32 file_number;
             result = func_800049D8(poolState, archive, file);
             if (result != NULL) {
                 if (PORT_BE32(*(u32 *)(result + 8)) == 0x46524147 && PORT_BE32(*(u32 *)(result + 0xC)) == 0x4D454E54) {
+                    sPortArchiveBlob = 1; // PORT: see Port_RegisterArchiveBlob
                     if (poolState == NULL) {
                         func_80004718(archive->fragmentModuleId, result);
                     } else {
                         func_800047B0(poolState, archive->fragmentModuleId, (S1_Fragment *)result);
                     }
+                    sPortArchiveBlob = 0;
                 }
                 file->cachedPtr = Port_PtrToHandle(result); // PORT: was (u32)result
             }

@@ -18,34 +18,29 @@ void func_80064D28(void);
 
 
 
-void func_81400020(s32 arg0) {
-    func_81600A34((void *)arg0, D_81407BB0, 0, 0, 0, 0x280, 0x1E0);
-    func_81600A34((void *)arg0, D_81407BB0 + 1, 1, 0, 0x1A1, 0x230, 0x3F);
+void func_81400020(void *arg0) {
+    func_81600A34(arg0, D_81407BB0, 0, 0, 0, 0x280, 0x1E0);
+    func_81600A34(arg0, D_81407BB0 + 1, 1, 0, 0x1A1, 0x230, 0x3F);
 }
 
-extern void func_81600F0C(void *, s32, s32, s32, s32);
-extern void Fragment12_DrawScrollingFooter(s32, s32);
-void func_81400098(s32 arg0) {
-    if (func_81600DA8((void *)arg0, D_81407BB0) != 0) {
+void func_81400098(void *arg0) {
+    if (func_81600DA8(arg0, D_81407BB0) != 0) {
         func_81600F0C(D_81407BB0, 0, 0, 0x280, 0x1E0);
     } else {
         func_81600F0C(D_81407BB0, 0, 0x1A1, 0x230, 0x3F);
     }
     Fragment12_DrawScrollingFooter(
-        ((u32)*(s32 *)(*(u8 **)((u8 *)(u32)D_814077AC + 0x844) + 0x40)) >> 31,
-        *(s32 *)((u8 *)(u32)D_814077AC + 0x888)
+        D_814077AC->unk_844->unk_40 >> 31,
+        D_814077AC->unk_888
     );
 }
 
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void func_81406AAC(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_order_select/fragment12_E7C00.c
-extern void func_81406EA8(s32 *);
-void *func_81600E28(void *pool, s32 arg1, s32 count);// PORT: as defined in game/src/fragments/menu_widget_library/fragment11_D7BC0.c
 void func_81400124(void) {
-    s32 sp1C;
-    s32 temp_v0;
+    void *sp1C;
+    void *temp_v0;
 
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
     sp1C = temp_v0;
@@ -55,8 +50,8 @@ void func_81400124(void) {
     func_81406EA8(&D_81407BB8);
 }
 
-extern void func_81400098(s32);
-extern void func_81407118(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_order_select/fragment12_E7C00.c
+extern s32 func_80008648(void); // PORT: as defined in src/8470.c
+extern void BgStage_DrawFrame();
 void func_81400194(void) {
     GfxImage *temp_v0; // PORT: a pointer (was s32)
 
@@ -64,7 +59,7 @@ void func_81400194(void) {
     temp_v0 = func_8000731C();
     D_814077B4 = D_814077B8;
     if (temp_v0 != 0) {
-        D_814077B8 = (*(s32 *)((u8 *)(temp_v0) + (8)));
+        D_814077B8 = temp_v0->img_p;
     } else {
         D_814077B8 = D_814077B4;
     }
@@ -73,7 +68,9 @@ void func_81400194(void) {
     func_80008648();
 }
 
-extern s32 func_81407258(u8 *);
+extern u8 StageContext_GetFadeMode(void); // PORT: as defined in src/8470.c
+extern s32 StageFade_StartFromTransparent(s32 duration); // PORT: as defined in src/8470.c
+extern void func_80025CBC(s32);
 s32 func_81400218(s32 arg0) {
     s32 result = arg0;
     s32 temp_v0;
@@ -109,11 +106,6 @@ s32 func_81400218(s32 arg0) {
     return result;
 }
 
-extern void func_81400020(s32);
-extern void func_81400194();
-s32 func_81400218(s32);
-extern void func_81406F44(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/battle_order_select/fragment12_E7C00.c
-extern void func_81600B30(void *); // PORT: void * where the definition takes a pointer
 void func_814002E8(void) {
     s32 temp_v0;
     s32 var_s1;
@@ -125,7 +117,7 @@ void func_814002E8(void) {
     do {
         func_80064D28();
         func_816018CC(1);
-        func_81600954((void *)D_814077A0);
+        func_81600954(D_814077A0);
         func_81400020(D_814077A0);
         func_81406F44(&D_81407BB8, D_814077A0);
         func_81600B30(D_814077A0);
@@ -137,19 +129,18 @@ void func_814002E8(void) {
 
 extern s32 func_8006CBB8(s32);
 // PORT: func_8004D690 is declared in port_types.h
-s32 func_81400398(void *arg0) {
-    typedef struct { u8 pad_0034[0x34]; s16 kind; u8 pad_0036[4]; u16 value; } Header;
-    typedef struct { u8 pad_0000[0x844]; Header *header; u8 pad_0848[0x54]; s16 value_89C; s16 value_89E; } State;
+// The background image for the rules in play.
+void *func_81400398(unk_D_8009DF70_28 *arg0) {
     u16 var_a1;
     s32 temp_v1;
     s32 temp_v0_2;
-    Header *temp_v0;
-    temp_v0 = ((State *)arg0)->header;
-    temp_v1 = temp_v0->kind;
-    var_a1 = temp_v0->value;
+    BattleRules *temp_v0;
+    temp_v0 = arg0->unk_844;
+    temp_v1 = temp_v0->unk_34;
+    var_a1 = temp_v0->unk_3A;
     switch (temp_v1) {
     case 6: {
-        temp_v0_2 = func_8006CBB8(((State *)arg0)->value_89E);
+        temp_v0_2 = func_8006CBB8(arg0->unk_89E);
         switch (temp_v0_2) {
         case 0: var_a1 = 0x1A; break;
         case 1: var_a1 = 0x1B; break;
@@ -161,7 +152,7 @@ s32 func_81400398(void *arg0) {
         var_a1 = 0x17;
         break;
     }
-    temp_v1 = ((State *)arg0)->value_89C & 0xFF00;
+    temp_v1 = arg0->unk_89C & 0xFF00;
     switch (temp_v1) {
     case 0x400: var_a1 = 0xE; break;
     case 0x500: var_a1 = 0x2E; break;
@@ -174,27 +165,28 @@ s32 func_81400398(void *arg0) {
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
 extern void func_80047588(s32, s32);
-extern void func_8004C8C0(s32);
+extern s32 func_8004C8C0(u16 arg0); // PORT: as defined in src/4CC20.c
+extern u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3); // PORT: as defined in src/4420.c
 // PORT: func_80008514 is declared in port_types.h
 extern void func_8004C398(void);
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-s32 fragment12_main(s32 arg0, s32 arg1) {
+s32 fragment12_main(s32 arg0, void *arg1) {
     void *sp24; // PORT: a pointer (was 32-bit)
 
-    D_814077AC = (u8 *)(u32)arg1;
-    D_814077A4 = *(s32 *)(D_814077AC + 0x840);
+    D_814077AC = arg1;
+    D_814077A4 = D_814077AC->unk_840;
     main_pool_push_state(0x4F474E5A);
     Gfx_InitDisplayListBuffers(0x50000, 0);
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     func_8004C09C(0x4F);
-    D_81407BB0 = (u8 *)(u32)func_81400398(D_814077AC);
+    D_81407BB0 = func_81400398(D_814077AC);
     func_80047588(0x1C, 0);
     func_8004C8C0(0x79);
     func_8160317C();
     func_814005B0();
-    Asset_LoadToSegment(((u32)&D_1000000 & 0x0F000000) >> 24, &D_446E30, D_447D00, 0);
+    Asset_LoadToSegment((u32)((uintptr_t)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_81400124();
     func_80008514(sp24);
     func_814002E8();
@@ -224,10 +216,9 @@ s32 fragment12_main(s32 arg0, s32 arg1) {
 #define M2C_CARRY 0
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
-
-M2C_UNK func_800476A0(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_800476FC(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_80047738(M2C_UNK, u8 *, M2C_UNK, M2C_UNK); /* extern */
+extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_80047738(s32 arg0, void *arg1, void *arg2, s32 arg3); // PORT: as defined in src/47580.c
 M2C_UNK func_8004C4B0(M2C_UNK);                     /* extern */
 /* PORT: func_8004C990 is declared in port_types.h */                /* extern */
 extern M2C_UNK D_81420B20;
@@ -249,10 +240,10 @@ void func_814005B0(void) {
     D_814077C4 = func_8004C990(0x40, 0);
     D_814077C8 = func_8004C990(0x3E, 0);
     D_814077CC = func_8004C990(0x3E, 1);
-    *D_814077D0 = func_8004C990(0x3D, 0);
-    D_814077D4 = func_8004C990(0x3D, 1);
-    D_814077D8 = func_8004C990(0x3D, 2);
-    D_814077DC = func_8004C990(0x3D, 3);
+    D_814077D0[0] = func_8004C990(0x3D, 0);
+    D_814077D0[1] = func_8004C990(0x3D, 1);
+    D_814077D0[2] = func_8004C990(0x3D, 2);
+    D_814077D0[3] = func_8004C990(0x3D, 3);
     D_814077E8 = func_8004C990(0x3F, 4);
     D_814077EC = func_8004C990(0x3F, 7);
     D_814077F0 = func_8004C990(0x3F, 9);
@@ -264,12 +255,12 @@ void func_814005B0(void) {
     D_81407808 = func_8004C990(0x3F, 6);
     D_8140780C = func_8004C990(0x3F, 8);
     D_81407810 = func_8004C990(0x3F, 0xB);
-    D_81407814 = func_8004C990(0x33, 1);
-    D_81407818 = func_8004C990(0x33, 4);
-    D_8140781C = func_8004C990(0x33, 6);
-    D_81407820 = func_8004C990(0x33, 0);
-    D_81407824 = func_8004C990(0x33, 3);
-    D_81407828 = func_8004C990(0x33, 5);
+    D_81407814[0] = func_8004C990(0x33, 1);
+    D_81407814[1] = func_8004C990(0x33, 4);
+    D_81407814[2] = func_8004C990(0x33, 6);
+    D_81407814[3] = func_8004C990(0x33, 0);
+    D_81407814[4] = func_8004C990(0x33, 3);
+    D_81407814[5] = func_8004C990(0x33, 5);
     D_814077E0 = func_8004C990(0x32, 0);
     D_814077E4 = func_8004C990(0x32, 1);
     func_800476A0(&D_81420B20, 1);
@@ -277,12 +268,13 @@ void func_814005B0(void) {
     func_80047738(0, func_8004C990(0x31, 0), 0, 0);
 }
 void Fragment11_DrawThickPanelFrame(s32, s32, s32, s32);
+void func_81607B1C(s32, s32, s32, s32, f32, u8 *, u8 *);
 void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 void func_800498C4(void);
 void func_800499EC(void);
 void func_800496A4(s32, s32);
-void func_800495BC(s32, s32, const char *, ...);
-void func_800495F8(s32, s32, s32, const char *, ...);
+void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...); // PORT: as defined in src/47580.c
+void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...); // PORT: as defined in src/47580.c
 // PORT: func_8004C874 is declared in port_types.h
 
 // Draw two choice rows and their heading with the large font.
@@ -463,6 +455,9 @@ void func_81401178(s32 arg0) {
 }
 
 /* mkdraft:func_814011B4 begin */
+extern Gfx *D_800D0510;
+
+
 void func_814011B4(s32 arg0, s32 arg1, f32 arg2, f32 arg3) {
     f32 d;
     f32 w;
@@ -510,6 +505,7 @@ void func_81401404(s32 arg0, s32 arg1, f32 arg2) {
 
 /* mkdraft:func_814014C8 begin */
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
+extern void Gfx_SetVertexAttributes(Vtx* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9); // PORT: as defined in src/44E70.c
 
 
 void func_814014C8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u8 *arg6, u8 *arg7) {
@@ -543,7 +539,7 @@ void func_814014C8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
 u8 D_81407870[4] = { 100, 100, 100, 100 };
 u8 D_81407874[6] = { 0, 0, 0, 100, 100, 100 };
 f32 __sinf(f32);
-s32 func_814028A0(s32);
+// PORT: D_80094F50 is declared in a header
 
 // Draw the upper panel from the screen top, its type image, and sine-faded ornaments.
 //@src/fragments/12/fragment12_E7C00.c
@@ -687,20 +683,21 @@ void func_8140225C(s32 x, s32 y, s32 mode, u8 type) {
 }
 
 
-// Draws texture `index` of the consecutive pointers D_81407814..D_81407828, which
+// Draws texture `index` of D_81407814 (the consecutive pointers D_81407814..D_81407828 on the N64), which
 // func_814005B0 fills from func_8004C990(0x33, n), at (x, y) using the width and
 // height in the texture header's first two u16 fields. func_8004D1FC loads it:
 //@src/4CC20.c
 void func_814024B4(s32 x, s32 y, s32 index) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, 0x0F0A7008, 0);
-    func_8004D1FC((&D_81407814)[index]);
-    func_81602240(x, y, *(u16 *)(&D_81407814)[index], *(u16 *)((&D_81407814)[index] + 2), 0, 0, 1.0f, 1.0f);
+    func_8004D1FC(D_81407814[index]);
+    func_81602240(x, y, ((TextureRenderHeader *)D_81407814[index])->width, ((TextureRenderHeader *)D_81407814[index])->height, 0, 0, 1.0f, 1.0f);
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-s32 func_80049148(s32, s32, const char *, ...);
+s32 func_80049148(s32 font, s32 flags, const char *format, ...); // PORT: as defined in src/47580.c
 // PORT: func_8004D19C is declared in port_types.h
+void func_816059CC(s32, s32, s32, s32, u8 *);
 // Original footer format payloads, including the unused measurement debug string.
 const char D_814078D0[4] = "";
 const char D_814078D4[20] = "%s%s\0\0\0\0<LENGTH>%d\n";

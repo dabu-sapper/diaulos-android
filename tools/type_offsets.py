@@ -58,7 +58,7 @@ src = pathlib.Path(path).read_text(errors='surrogateescape')
 # function bodies to touch
 spans = []
 if funcs:
-    for fn in funcs:
+    for fn in dict.fromkeys(funcs):
         m = re.search(r'^[^\n;]*\b%s\s*\([^;{]*\)\s*\{' % re.escape(fn), src, re.M)
         if not m:
             sys.exit('function %s not found' % fn)
@@ -69,6 +69,14 @@ if funcs:
                 depth -= 1
                 if depth == 0: break
         spans.append((m.start(), i + 1))
+    spans.sort()  # the bodies are copied in file order, whatever order --func named them in
+    merged = []
+    for a, b in spans:  # a body found through #ifdef'd braces can contain another: keep the outer one
+        if merged and a < merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], b))
+        else:
+            merged.append((a, b))
+    spans = merged
 else:
     spans = [(0, len(src))]
 B = re.escape(base)

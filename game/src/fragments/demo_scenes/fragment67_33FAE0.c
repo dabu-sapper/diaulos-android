@@ -87,10 +87,9 @@ void func_8290325C(void *arg0) {
 // PORT: ModelAnim_SetResourceAnimation is declared in 229E0.h
 // PORT: Vec3s_SetComponents is declared in 229E0.h
 // PORT: Vec3f_SetComponentsDuplicate is declared in 229E0.h
-// Four-byte color adjustment word func_8003F5AC writes through its first argument and
-// func_80041FD0 reads by value.
+// The color adjustment word func_8003F5AC returns and func_80041FD0 reads by value.
 //@include/229E0.h
-extern void func_8003F5AC(Func80041FA0State *, u8 *);
+extern ColorAdjustment func_8003F5AC(u8 *); // PORT: returns by value (IDO's hidden result pointer)
 // PORT: func_80041FD0 is declared in 229E0.h
 // Row of the table D_82919C14 points at, selected by the mode byte at arg0+0x1070; 0x58 bytes
 // per row. D_82919C18 receives the address of the Pokemon record at row offset 8.
@@ -104,7 +103,7 @@ void func_82903298(void *arg0) {
     D_82919C18 = ((unk_D_82919C14_000 *)D_82919C14)[*(u8 *)((u8 *)arg0 + 0x1070)].unk_08;
     *(u16 *)((u8 *)arg0 + 0x106C) = Pokemon_GetDisplaySpecies(D_82919C18);
     func_8003F1DC(model);
-    func_8003F5AC(&adjustment, D_82919C18);
+    adjustment.word = func_8003F5AC(D_82919C18).raw;
     variant = func_8006456C(*(u16 *)(D_82919C18 + 0x16));
     func_80041FD0(*(s32 *)((u8 *)arg0 + 0), *(u16 *)((u8 *)arg0 + 0x106C), adjustment, variant);
     func_800428F8(*(s32 *)((u8 *)arg0 + 0));
@@ -604,6 +603,8 @@ void func_82904824(void *arg0) {
 /* mkdraft:func_829048A0 begin */
 #include "global.h"
 #include "36220.h"
+extern u8 D_446E30[]; // PORT: declaration kept from the port branch (merge)
+extern u8 D_447D00[]; // PORT: declaration kept from the port branch (merge)
 
 extern Vec4 D_829120A8;
 
@@ -1012,9 +1013,9 @@ extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern u8 D_1000000[];
-extern u8 D_446E30[];
-extern u8 D_447D00[];
+// PORT: D_1000000 is declared in a header
+// PORT: D_446E30 is declared in a header
+// PORT: D_447D00 is declared in a header
 s32 func_829056A4(void *arg0, void *arg1) {
     void *sp24; // PORT: a pointer (was 32-bit)
     main_pool_push_state(0x434150);

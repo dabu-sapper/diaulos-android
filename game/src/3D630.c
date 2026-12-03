@@ -1,5 +1,6 @@
 #include "229E0.h"
 #include "3D630.h"
+extern u8 D_801261B1; // PORT: declaration kept from the port branch (merge)
 
 
 void func_8003CA30(Gfx* arg0, S1_arg1_func_81407874_014_000_010* arg1) {
@@ -34,11 +35,11 @@ void GeoRender_SetRenderMode(void) {
     D_801261A8 = 1;
     gDPPipeSync(D_800D0510++);
     ((SceneMaterialState *)D_801263A8)->fogColor.rgba = 0;
-    gDPSetColor(D_800D0510++, G_SETFOGCOLOR, D_80094910->unk_20);
+    gDPSetColor(D_800D0510++, G_SETFOGCOLOR, D_80094910->unknown20);
     if ((D_801261A4 & 1) && D_801261A0 == 1 && (((SceneMaterialState *)D_801263A8)->unknown24 == 6 || ((SceneMaterialState *)D_801263A8)->unknown24 == 8)) {
         mode = 0x107A58;
     }
-    if (D_80094910->unk_1D != 0) {
+    if (D_80094910->unknown1D != 0) {
         gDPSetRenderMode(D_800D0510++, mode, 0xC8000000);
     } else {
         gDPSetRenderMode(D_800D0510++, mode, 0x0C080000);
@@ -67,7 +68,7 @@ void GeoRender_ApplyMaterialState(void) {
     gSPSetGeometryMode(D_800D0510++, G_SHADE | G_CULL_BACK | G_SHADING_SMOOTH);
     gSPClearGeometryMode(D_800D0510++, G_FOG | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR);
     gSPLookAt(D_800D0510++, PORT_PHYS(((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.lookat));
-    if (D_80094910->unk_1D != 0) {
+    if (D_80094910->unknown1D != 0) {
         gSPSetGeometryMode(D_800D0510++, G_FOG);
     }
 }
@@ -193,7 +194,7 @@ void func_8003D7B8(s16 arg0) {
 s16 func_8003D808(s16 arg0) {
     s16 value = arg0 & 0xF;
     s16 result = value;
-    if (D_801261B0.level < 0xFF) {
+    if (D_801261B1 < 0xFF) {
         switch (value) {
         case 1: result = 5; break;
         case 2: result = 7; break;
@@ -242,7 +243,7 @@ void GeoRender_SubmitMaterial(s16 format, Mtx *matrix) {
 
 // PORT: arg0 is the display list (was s32), as Stadion's GeoRender_SubmitDisplayList
 void func_8003DA20(Gfx *arg0, s32 arg1) {
-    if (D_800949A0 != 0 && !(D_801261A4 & 2) && D_801261B0.level > 0) {
+    if (D_800949A0 != 0 && !(D_801261A4 & 2) && D_801261B1 > 0) {
         if (arg0 != NULL) {
             if ((uintptr_t)arg0 >= 0x81000000U && (uintptr_t)arg0 < 0x90000000U) {
                 gSPDisplayList(D_800D0510++, (Gfx *)Memmap_GetFragmentVaddr((uintptr_t)arg0));

@@ -1,18 +1,41 @@
 #include "global.h"
 #include "fragment71.h"
-#include "65820.h"
-#include "78D0.h"
-#include "7A50.h"
-#include "3280.h"
-#include "4420.h"
-#include "47580.h"
-#include "4CC20.h"
-#include "517E0.h"
-#include "8470.h"
-#include "controller.h"
-
-
+extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32); // PORT: declaration kept from the port branch (merge)
+extern void Gfx_FreeDisplayListBuffers(void); // PORT: declaration kept from the port branch (merge)
+extern void Gfx_InitDisplayListBuffers(s32, s32); // PORT: declaration kept from the port branch (merge)
+extern u8 StageContext_GetFadeMode(void); // PORT: declaration kept from the port branch (merge)
+extern void StageFade_StartFromOpaque(s32); // PORT: declaration kept from the port branch (merge)
+extern s32 StageFade_StartFromTransparent(s32); // PORT: declaration kept from the port branch (merge)
+extern void func_80008574(void); // PORT: declaration kept from the port branch (merge)
+extern void func_800086A4(s32); // PORT: declaration kept from the port branch (merge)
+extern void func_80047588(s32, s32); // PORT: declaration kept from the port branch (merge)
+extern void func_8004C8C0(s32); // PORT: declaration kept from the port branch (merge)
+extern void func_800548C4(void *); // PORT: declaration kept from the port branch (merge)
+extern void func_80054974(void *); // PORT: declaration kept from the port branch (merge)
+extern void func_80055028(void); // PORT: declaration kept from the port branch (merge)
+extern void func_80055A34(void); // PORT: declaration kept from the port branch (merge)
+extern void func_80055F6C(void *, s32); // PORT: declaration kept from the port branch (merge)
+extern void func_80064D28(); // PORT: declaration kept from the port branch (merge)
+extern void BgStage_DrawFrame(); // PORT: declaration kept from the port branch (merge)
+extern u8 *D_80087200; // PORT: declaration kept from the port branch (merge)
+extern void Font_DisableTwoCycleTexturing(void); // PORT: declaration kept from the port branch (merge)
+extern void Font_EnableTwoCycleTexturing(void); // PORT: declaration kept from the port branch (merge)
+extern void GfxImage_FillCurrent(s32 *, s32); // PORT: declaration kept from the port branch (merge)
+extern void func_80008648(); // PORT: declaration kept from the port branch (merge)
+extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...); // PORT: declaration kept from the port branch (merge)
+extern void func_800496A4(s32 a0, s32 a1); // PORT: declaration kept from the port branch (merge)
+extern void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3); // PORT: declaration kept from the port branch (merge)
+extern void func_800497E4(s32 a0, s32 a1, s32 a2, s32 a3); // PORT: declaration kept from the port branch (merge)
+extern void func_800498C4(void); // PORT: declaration kept from the port branch (merge)
+extern void func_800499EC(void); // PORT: declaration kept from the port branch (merge)
+extern void func_80054248(void *); // PORT: declaration kept from the port branch (merge)
+extern void func_8005493C(void *); // PORT: declaration kept from the port branch (merge)
+extern void func_80055EF0(void *, s32); // PORT: declaration kept from the port branch (merge)
+extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
 // PORT: func_8004C990 is declared in port_types.h
+extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
+extern void func_80054210(void *);
 extern void func_8005487C(void *);
 void func_8F300020(void) {
     *(s16 *)D_8F300F20 = 0;

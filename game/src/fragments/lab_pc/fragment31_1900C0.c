@@ -18,18 +18,18 @@ void func_882052F8(void);
 
 
 extern s32 func_80055948(s32);
-extern s32 func_8004C8C0(s32);
+extern s32 func_8004C8C0(u16 arg0); // PORT: as defined in src/4CC20.c
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004C4B0(s32);
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_800476A0(s32 *, s32);
-extern s32 func_800476FC(s32 *, s32);
-extern s32 func_80047738(s32, s32, s32, s32);
+extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_80047738(s32 arg0, void *arg1, void *arg2, s32 arg3); // PORT: as defined in src/47580.c
 extern void func_8005487C(Quad8821CE40 *);
-extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
+extern SceneLoadContext *PokeIcon_AllocLoadContext(u32 flags); // PORT: as defined in src/41B60.c
 extern void func_88200020(s32);
 // PORT: main_pool_push_state is declared in main_pool.h
-extern void Camera_ComputeEyeFromAngles(void *, void *, s32, s32, s32); // PORT: void * where the definition takes a pointer
+extern void Camera_ComputeEyeFromAngles(S1_Vec3f *from, S1_Vec3f *to, f32 dist, s16 pitch, s16 yaw); // PORT: as defined in src/36300.c
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 
 extern s32 D_88234568;
@@ -156,7 +156,7 @@ void func_8821D308(void) {
 }
 
 extern void BgStage_DrawFrame(void);
-extern void func_80008648(void);
+extern s32 func_80008648(void); // PORT: as defined in src/8470.c
 void func_8821D3FC(void) {
     u8 *anim;
 
@@ -244,7 +244,7 @@ void func_8821D64C(void) {
 }
 
 /* mkdraft:func_8821D74C begin */
-extern void StageFade_StartFromTransparent(s32);
+extern s32 StageFade_StartFromTransparent(s32 duration); // PORT: as defined in src/8470.c
 
 void func_8821D74C(void) {
     u32 count;
@@ -279,8 +279,8 @@ void func_8821D74C(void) {
 #endif
 
 M2C_UNK Font_EnableLineBreak();                     /* extern */
-M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
-M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
+void Gfx_FreeDisplayListBuffers(void); // PORT: as defined in src/78D0.c
+void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1); // PORT: as defined in src/78D0.c
 /* PORT: StageContext_Allocate is declared in port_types.h */ /* extern */
 /* PORT: func_80008514 is declared in port_types.h */                         /* extern */
 M2C_UNK func_80008574();                            /* extern */

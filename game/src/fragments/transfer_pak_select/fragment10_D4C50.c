@@ -14,7 +14,7 @@ extern void _bzero(void *, s32);
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 func_80008648(void);
 // PORT: func_8004C990 is declared in port_types.h
-void func_81600F0C(u8*, s16, s16, s16, s16);
+void func_81600F0C(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4); // PORT: as defined in src/fragments/menu_widget_library/fragment11_D7BC0.c
 void func_81607408(void);
 // PORT: func_816098B0 is declared in fragment11.h
 void func_82802224(u8*, void*);
@@ -61,7 +61,7 @@ void func_828000CC(u8 *arg0) {
     func_80008648();
 }
 
-extern void func_81600A34(u8 *arg0, void *id, s32 arg2, s32 x, s32 y, s32 width, s32 height);// PORT: as defined in game/src/fragments/menu_widget_library/fragment11_D7BC0.c
+// PORT: func_81600A34 is declared by the port (merge)
 extern void func_82801BE8(void *, void *);
 extern void func_81600B30(void *);
 void func_8280018C(u8 *arg0, s32 arg1) {
@@ -72,9 +72,9 @@ void func_8280018C(u8 *arg0, s32 arg1) {
 }
 
 extern void func_800086A4(s32);
-extern s32 StageContext_GetFadeMode(void);
+extern u8 StageContext_GetFadeMode(void); // PORT: as defined in src/8470.c
 extern void StageFade_StartFromOpaque(s32);
-extern void StageFade_StartFromTransparent(s32);
+extern s32 StageFade_StartFromTransparent(s32 duration); // PORT: as defined in src/8470.c
 extern void StageContext_SetClearColor(u16);
 extern void func_800225C4(s32);
 s32 func_828001FC(u8 *arg0)

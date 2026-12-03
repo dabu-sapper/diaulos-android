@@ -198,6 +198,15 @@ void func_882235CC(void) {
 
 
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
+extern s32 func_8004D334(s32, s32);
+extern void func_8004D40C(s32);
+extern void func_8004D5B8(s32, s32, s32, const char *, ...);
+extern void func_800498C4();
+extern void func_880006BC(u8 *);
+extern void func_800496A4();
+extern Color_88000510 *func_88000510(Color_88000510 *dest, s8 arg0); // PORT: as defined in src/fragments/pokemon_lab_support/fragment29_166060.c
+extern void func_880006E0(Color_88000510 *color); // PORT: as defined in src/fragments/pokemon_lab_support/fragment29_166060.c
+extern char *func_80063270(u8);
 extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);// PORT: as defined in game/src/47580.c
 // PORT: func_8004C874 is declared in port_types.h
 

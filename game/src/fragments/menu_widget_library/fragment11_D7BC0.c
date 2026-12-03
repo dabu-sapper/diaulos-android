@@ -102,28 +102,31 @@ f32 func_81600340(f32 arg0) {
     return (arg0 * arg0 * arg0 * 0.5f) + 0.5f;
 }
 
+// PORT: the widget tree (func_816003B0..func_81600E28) rewritten over WidgetTree/WidgetTreeNode (fragment11.h): the
+// N64 code walked 0x20-byte nodes and a 0x30-byte context by offset, and kept the node ids (widget definition
+// addresses) in s32s.
 void func_816003B0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) { *(u16 *)(arg0 + 0) = arg1; *(u16 *)(arg0 + 2) = arg2; *(u16 *)(arg0 + 4) = arg3; *(u16 *)(arg0 + 6) = arg4; }
 
 void func_816003C8(u8 *arg0) {
-    (*(s32 *)((u8 *)(arg0) + (0x10))) = 0;
-    (*(s32 *)((u8 *)(arg0) + (0x14))) = 0;
-    (*(s32 *)((u8 *)(arg0) + (8))) = 0;
-    (*(s32 *)((u8 *)(arg0) + (0x18))) = 0;
-    (*(s16 *)((u8 *)(arg0) + (0xC))) = 0;
+    WidgetTreeNode *node = (WidgetTreeNode *)arg0;
+
+    node->prev = NULL;
+    node->next = NULL;
+    node->id = NULL;
+    node->visible = 0;
+    node->unk_0C = 0;
     func_816003B0(arg0, 0, 0, 0, 0);
 }
 
+// Unlinks a node and clears it.
 void func_81600408(u8 *arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
+    WidgetTreeNode *node = (WidgetTreeNode *)arg0;
 
-    temp_v0 = (*(void **)((u8 *)(arg0) + (0x10)));
-    if (temp_v0 != NULL) {
-        (*(void **)((u8 *)(temp_v0) + (0x14))) = (void *) (*(void **)((u8 *)(arg0) + (0x14)));
+    if (node->prev != NULL) {
+        node->prev->next = node->next;
     }
-    temp_v0_2 = (*(void **)((u8 *)(arg0) + (0x14)));
-    if (temp_v0_2 != NULL) {
-        (*(void **)((u8 *)(temp_v0_2) + (0x10))) = (void *) (*(void **)((u8 *)(arg0) + (0x10)));
+    if (node->next != NULL) {
+        node->next->prev = node->prev;
     }
     func_816003C8(arg0);
 }
@@ -210,36 +213,32 @@ s32 func_816005E8(void *arg0, void *arg1) {
 }
 
 void func_81600648(u8 *arg0) {
-    u8 *var_s0;
+    WidgetTreeNode *node = (WidgetTreeNode *)arg0;
+    WidgetTreeNode *var_s0;
 
     if (func_816005CC(arg0) == 0) {
-        (*(s32 *)((u8 *)(arg0) + (0x18))) = 0;
+        node->visible = 0;
         return;
     }
-    var_s0 = (*(u8 **)((u8 *)(arg0) + (0x14)));
-    (*(s32 *)((u8 *)(arg0) + (0x18))) = 1;
-    if (var_s0 != NULL) {
-        do {
-            if (func_816004C0(var_s0, arg0) == 0) {
-                func_81600648(var_s0);
-            }
-            var_s0 = (*(u8 **)((u8 *)(var_s0) + (0x14)));
-        } while (var_s0 != NULL);
+    var_s0 = node->next;
+    node->visible = 1;
+    while (var_s0 != NULL) {
+        if (func_816004C0((u8 *)var_s0, arg0) == 0) {
+            func_81600648((u8 *)var_s0);
+        }
+        var_s0 = var_s0->next;
     }
 }
 
 void func_816006BC(u8 *arg0) {
-    void *var_s0;
+    WidgetTreeNode *node = (WidgetTreeNode *)arg0;
+    WidgetTreeNode *var_s0;
 
-    if (((*(s32 *)((u8 *)(arg0) + (0x18))) != 0) && (func_816005CC(arg0) != 0)) {
-        var_s0 = (*(void **)((u8 *)(arg0) + (0x10)));
-        if (var_s0 != NULL) {
-            do {
-                if (Rect_Contains(arg0, var_s0) != 0) {
-                    (*(s32 *)((u8 *)(var_s0) + (0x18))) = 0;
-                }
-                var_s0 = (*(void **)((u8 *)(var_s0) + (0x10)));
-            } while (var_s0 != NULL);
+    if ((node->visible != 0) && (func_816005CC(arg0) != 0)) {
+        for (var_s0 = node->prev; var_s0 != NULL; var_s0 = var_s0->prev) {
+            if (Rect_Contains(arg0, var_s0) != 0) {
+                var_s0->visible = 0;
+            }
         }
     }
 }
@@ -248,325 +247,277 @@ s32 func_8160072C(s16 *arg0) {
     return (u32)arg0[3] * (u32)arg0[2];
 }
 
-void *func_81600744(void *arg0, s32 arg1) {
-    void *result = NULL;
-    void *node;
+// The node of widget `id` in the current frame's list.
+void *func_81600744(void *arg0, void *arg1) {
+    WidgetTreeNode *node;
 
-    node = *(void **)(*(u8 **)((u8 *)arg0 + 0x28));
-    while (node != NULL) {
-        if (arg1 == *(s32 *)((u8 *)node + 8)) {
-            return node;
-        }
-        node = *(void **)((u8 *)node + 0x14);
-    }
-    return result;
-}
-
-void *func_81600780(void *arg0, s32 arg1) {
-    void *result = NULL;
-    void *node;
-
-    node = *(void **)(*(u8 **)((u8 *)arg0 + 0x2C));
-    while (node != NULL) {
-        if (arg1 == *(s32 *)((u8 *)node + 8)) {
-            return node;
-        }
-        node = *(void **)((u8 *)node + 0x14);
-    }
-    return result;
-}
-
-s32 func_816007BC(void *arg0) { u8 *base = *(u8 **)((u8 *)arg0 + 0x28); u8 *next = *(u8 **)(base + 8); s32 result; if (next != NULL) result = *(s32 *)(next + 0x14); else result = *(s32 *)base; return result; }
-
-void func_816007E0(void) {}
-void func_816007E0_padding(void) {}
-void func_816007E0_padding2(void) {}
-
-s32 func_816007F8(void *arg0, s32 arg1) {
-    s32 result;
-    s32 node;
-
-    result = func_816007BC(arg0);
-    node = result;
-    if (result != 0) {
-        do {
-            if (arg1 == *(s32 *)((u8 *)(u32)node + 8)) {
-                return node;
-            }
-            node = *(s32 *)((u8 *)(u32)node + 0x14);
-        } while (node != 0);
-    }
-    return 0;
-}
-
-typedef struct B1648Node B1648Node; typedef struct B1648Holder B1648Holder; typedef struct B1648Root B1648Root; struct B1648Node { u8 pad0[8]; s32 key; u8 pad0C[4]; B1648Node *next; }; struct B1648Holder { u8 pad0[8]; B1648Node *head; }; struct B1648Root { u8 pad0[0x28]; B1648Holder *holder; };
-void *func_81600848(B1648Root *arg0, s32 arg1) { B1648Node *node = arg0->holder->head; while (node != NULL) { if (arg1 == node->key) return node; node = node->next; } return NULL; }
-
-
-void *func_81600884(void *arg0) {
-    s32 node_index;
-    unk_func_81600884_node *node;
-
-    for (node_index = 0; node_index < *(s32 *)arg0; node_index++) {
-        if ((*(unk_func_81600884_node **)((u8 *)arg0 + 8))[node_index].id == 0) {
-            node = &(*(unk_func_81600884_node **)((u8 *)arg0 + 8))[node_index];
-            func_816003C8((u8 *)node);
+    for (node = ((WidgetTree *)arg0)->list->first; node != NULL; node = node->next) {
+        if (arg1 == node->id) {
             return node;
         }
     }
     return NULL;
 }
 
-void func_816008EC(void *arg0, u8 *arg1) {
-    u8 *holder;
-    u8 *node;
+// The node of widget `id` in the previous frame's list.
+void *func_81600780(void *arg0, void *arg1) {
+    WidgetTreeNode *node;
 
-    holder = *(u8 **)((u8 *)arg0 + 0x28);
-    node = *(u8 **)holder;
-    if (arg1 == node) {
-        *(u8 **)holder = *(u8 **)(node + 0x14);
+    for (node = ((WidgetTree *)arg0)->previous->first; node != NULL; node = node->next) {
+        if (arg1 == node->id) {
+            return node;
+        }
     }
-    holder = *(u8 **)((u8 *)arg0 + 0x28);
-    node = *(u8 **)(holder + 8);
-    if (arg1 == node) {
-        *(u8 **)(holder + 8) = *(u8 **)(node + 0x10);
+    return NULL;
+}
+
+// The first node added this frame (after the list's cursor).
+WidgetTreeNode *func_816007BC(void *arg0) {
+    WidgetTreeList *list = ((WidgetTree *)arg0)->list;
+
+    return list->cursor != NULL ? list->cursor->next : list->first;
+}
+
+void func_816007E0(void) {}
+void func_816007E0_padding(void) {}
+void func_816007E0_padding2(void) {}
+
+// The node of widget `id` among those added this frame.
+WidgetTreeNode *func_816007F8(void *arg0, void *arg1) {
+    WidgetTreeNode *node;
+
+    for (node = func_816007BC(arg0); node != NULL; node = node->next) {
+        if (arg1 == node->id) {
+            return node;
+        }
     }
-    holder = *(u8 **)((u8 *)arg0 + 0x28);
-    node = *(u8 **)(holder + 4);
-    if (arg1 == node) {
-        *(u8 **)(holder + 4) = *(u8 **)(node + 0x10);
+    return NULL;
+}
+
+// The node of widget `id` among those kept from before this frame (from the cursor back).
+void *func_81600848(void *arg0, void *arg1) {
+    WidgetTreeNode *node;
+
+    for (node = ((WidgetTree *)arg0)->list->cursor; node != NULL; node = node->prev) {
+        if (arg1 == node->id) {
+            return node;
+        }
+    }
+    return NULL;
+}
+
+void *func_81600884(void *arg0) {
+    WidgetTree *tree = arg0;
+    s32 node_index;
+
+    for (node_index = 0; node_index < tree->node_count; node_index++) {
+        if (tree->nodes[node_index].id == NULL) {
+            func_816003C8((u8 *)&tree->nodes[node_index]);
+            return &tree->nodes[node_index];
+        }
+    }
+    return NULL;
+}
+
+void func_816008EC(void *arg0, u8 *arg1) {
+    WidgetTreeList *list = ((WidgetTree *)arg0)->list;
+    WidgetTreeNode *node = (WidgetTreeNode *)arg1;
+
+    if (node == list->first) {
+        list->first = node->next;
+    }
+    if (node == list->cursor) {
+        list->cursor = node->prev;
+    }
+    if (node == list->last) {
+        list->last = node->prev;
     }
     func_81600408(arg1);
 }
 
-typedef struct ResetNode_81600954 ResetNode_81600954;
-struct ResetNode_81600954 {
-    u8 unused[0x10];
-    ResetNode_81600954 *next;
-    u8 padding[4];
-    s32 reset;
-};
-typedef struct {
-    ResetNode_81600954 *first;
-    ResetNode_81600954 *head;
-    ResetNode_81600954 *tail;
-} Buffer_81600954;
-typedef struct {
-    s32 count;
-    s32 active;
-    u8 unused[8];
-    Buffer_81600954 buffers[2];
-    Buffer_81600954 *current;
-    Buffer_81600954 *previous;
-} State_81600954;
+// Starts a frame: the lists swap, and the new current list's nodes are marked not visible.
 void func_81600954(void *arg0) {
-    State_81600954 *state = arg0;
-    ResetNode_81600954 *node;
+    WidgetTree *tree = arg0;
+    WidgetTreeNode *node;
 
-    state->previous = &state->buffers[state->active];
-    state->active = 1 - state->active;
-    state->current = &state->buffers[state->active];
-    state->current->tail = state->current->head;
-    node = state->current->head;
-    while (node != NULL) {
-        node->reset = 0;
-        node = node->next;
+    tree->previous = &tree->lists[tree->list_index];
+    tree->list_index = 1 - tree->list_index;
+    tree->list = &tree->lists[tree->list_index];
+    tree->list->cursor = tree->list->last;
+    for (node = tree->list->last; node != NULL; node = node->prev) {
+        node->visible = 0;
     }
 }
 
-void func_816009C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *temp_v0;
+void func_816009C0(void *arg0, WidgetTreeNode *arg1, void *arg2, s32 arg3) {
+    WidgetTreeNode *previous;
 
-    func_816007F8((void *)(u32)arg0, arg2);
-    *(s32 *)((u8 *)(u32)arg1 + 0x1C) = arg3;
+    func_816007F8(arg0, arg2);
+    arg1->unk_1C = arg3;
     if (arg3 == 0) {
-        temp_v0 = func_81600780((void *)(u32)arg0, arg2);
-        if (temp_v0 == NULL || *(s32 *)((u8 *)temp_v0 + 0x1C) == 1) {
+        previous = func_81600780(arg0, arg2);
+        if (previous == NULL || previous->unk_1C == 1) {
             arg3 = 1;
         }
     }
-    *(s32 *)((u8 *)(u32)arg1 + 0x18) = arg3;
+    arg1->visible = arg3;
 }
 
+// Adds widget `id` with its rect to this frame's list.
+void func_81600A34(void *arg0, void *id, s32 arg2, s32 x, s32 y, s32 width, s32 height) {
+    WidgetTreeList *list;
+    WidgetTreeNode *node;
 
-void func_81600A34(u8 *arg0, void *id, s32 arg2, s32 x, s32 y, s32 width, s32 height) {
-    u8 *node;
-
-    if (id != 0) {
+    if (id != NULL) {
         node = func_81600884(arg0);
         if (node != NULL) {
-            func_816003B0(node, x, y, width, height);
-            *(s32 *)(node + 8) = (s32)id;
-            func_816009C0((s32)arg0, (s32)node, (s32)id, arg2);
-            if ((*(unk_func_81600A34_List **)(arg0 + 0x28))->head != NULL) {
-                *(u8 **)((*(unk_func_81600A34_List **)(arg0 + 0x28))->tail + 0x14) = node;
-                *(u8 **)(node + 0x10) = (*(unk_func_81600A34_List **)(arg0 + 0x28))->tail;
-                (*(unk_func_81600A34_List **)(arg0 + 0x28))->tail = node;
+            func_816003B0((u8 *)node, x, y, width, height);
+            node->id = id;
+            func_816009C0(arg0, node, id, arg2);
+            list = ((WidgetTree *)arg0)->list;
+            if (list->first != NULL) {
+                list->last->next = node;
+                node->prev = list->last;
+                list->last = node;
             } else {
-                (*(unk_func_81600A34_List **)(arg0 + 0x28))->tail = node;
-                (*(unk_func_81600A34_List **)(arg0 + 0x28))->head = (*(unk_func_81600A34_List **)(arg0 + 0x28))->tail;
+                list->last = node;
+                list->first = list->last;
             }
         }
     }
 }
 
-s32 func_816007F8();
+void func_81600AF0(void *arg0, void *arg1, s32 arg2) {
+    WidgetTreeNode *node;
 
-void func_81600AF0(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
-
-    temp_v0 = func_816007F8(arg0, arg1);
-    if (temp_v0 != 0) {
-        func_816009C0(arg0, temp_v0, arg1, arg2);
+    node = func_816007F8(arg0, arg1);
+    if (node != NULL) {
+        func_816009C0(arg0, node, arg1, arg2);
     }
 }
 
-/* mkdraft:func_81600B30 begin */
-void func_81600B30(B1648Root *arg0) {
-    B1648Node *node;
-    B1648Node *cand;
-    B1648Node *cur;
-    B1648Node *next;
-    s32 temp;
+// Ends a frame: works out which of this frame's widgets are visible, and drops the nodes kept from before.
+void func_81600B30(void *arg0) {
+    WidgetTree *tree = arg0;
+    WidgetTreeNode *node;
+    WidgetTreeNode *cand;
+    WidgetTreeNode *cur;
+    WidgetTreeNode *next;
+    WidgetTreeNode *temp;
     s32 area;
     s32 found;
 
-    node = arg0->holder->head;
-    while (node != NULL) {
-        temp = func_816007F8(arg0, node->key);
-        if (temp != 0) {
-            if (func_816005E8(node, (void *)temp) != 0) {
-                if (*(s32 *)((u8 *)temp + 0x18) == 0) {
-                    *(s16 *)((u8 *)temp + 0xC) = *(s16 *)((u8 *)node + 0xC);
+    for (node = tree->list->cursor; node != NULL; node = node->prev) {
+        temp = func_816007F8(arg0, node->id);
+        if (temp != NULL) {
+            if (func_816005E8(node, temp) != 0) {
+                if (temp->visible == 0) {
+                    temp->unk_0C = node->unk_0C;
                 } else {
-                    *(s16 *)((u8 *)temp + 0xC) = 0;
+                    temp->unk_0C = 0;
                 }
-                node = node->next;
                 continue;
             }
-            *(s32 *)((u8 *)temp + 0x18) = 1;
+            temp->visible = 1;
         }
         cand = NULL;
-        cur = (B1648Node *)func_816007BC(arg0);
-        while (cur != NULL) {
+        for (cur = func_816007BC(arg0); cur != NULL; cur = cur->next) {
             if (Rect_Contains((u8 *)cur, node) != 0) {
-                if ((cand != NULL) && (*(s32 *)((u8 *)cur + 0x18) == 0)) {
+                if ((cand != NULL) && (cur->visible == 0)) {
                     area = func_8160072C((s16 *)cur);
                     if (func_8160072C((s16 *)cand) < area) {
-                        goto cur_next;
-                    }
-                }
-                cand = cur;
-            } else if ((cand == NULL) && (func_81600520(cur, *(s32 *)((u8 *)arg0 + 0xC)) != 0)) {
-                cand = cur;
-            }
-        cur_next:
-            cur = *(B1648Node **)((u8 *)cur + 0x14);
-        }
-        if (cand != NULL) {
-            *(s32 *)((u8 *)cand + 0x18) = 1;
-        }
-        node = node->next;
-    }
-
-    node = (B1648Node *)func_816007BC(arg0);
-    while (node != NULL) {
-        if (*(s32 *)((u8 *)node + 0x18) == 0) {
-            if (*(s16 *)((u8 *)node + 0xC) < 2) {
-                *(s16 *)((u8 *)node + 0xC) = *(s16 *)((u8 *)node + 0xC) + 1;
-            } else {
-                if (func_81600848(arg0, node->key) != NULL) {
-                    found = 0;
-                    for (cur = (B1648Node *)func_816007BC(arg0); (cur != NULL) && (cur != node);
-                         cur = *(B1648Node **)((u8 *)cur + 0x14)) {
-                        if ((*(s32 *)((u8 *)cur + 0x18) != 0) && (func_816004C0((u8 *)node, (u8 *)cur) == 0)) {
-                            found = 1;
-                            break;
-                        }
-                    }
-                    if (found == 0) {
-                        node = *(B1648Node **)((u8 *)node + 0x14);
                         continue;
                     }
                 }
+                cand = cur;
+            } else if ((cand == NULL) && (func_81600520(cur, tree->unk_0C) != 0)) {
+                cand = cur;
             }
-        } else {
-            *(s16 *)((u8 *)node + 0xC) = 0;
         }
-        func_81600648((u8 *)node);
-        node = *(B1648Node **)((u8 *)node + 0x14);
+        if (cand != NULL) {
+            cand->visible = 1;
+        }
     }
 
-    *(B1648Node **)((u8 *)arg0->holder + 0) = (B1648Node *)func_816007BC(arg0);
-    node = arg0->holder->head;
+    node = func_816007BC(arg0);
     while (node != NULL) {
-        next = node->next;
+        if (node->visible == 0) {
+            if (node->unk_0C < 2) {
+                node->unk_0C++;
+            } else if (func_81600848(arg0, node->id) != NULL) {
+                found = 0;
+                for (cur = func_816007BC(arg0); (cur != NULL) && (cur != node); cur = cur->next) {
+                    if ((cur->visible != 0) && (func_816004C0((u8 *)node, (u8 *)cur) == 0)) {
+                        found = 1;
+                        break;
+                    }
+                }
+                if (found == 0) {
+                    node = node->next;
+                    continue;
+                }
+            }
+        } else {
+            node->unk_0C = 0;
+        }
+        func_81600648((u8 *)node);
+        node = node->next;
+    }
+
+    tree->list->first = func_816007BC(arg0);
+    node = tree->list->cursor;
+    while (node != NULL) {
+        next = node->prev;
         func_816008EC(arg0, (u8 *)node);
         node = next;
     }
-    arg0->holder->head = *(B1648Node **)((u8 *)arg0->holder + 4);
-    node = *(B1648Node **)((u8 *)arg0->holder + 4);
-    while (node != NULL) {
+    tree->list->cursor = tree->list->last;
+    for (node = tree->list->last; node != NULL; node = node->prev) {
         func_816006BC((u8 *)node);
-        node = node->next;
     }
 }
-/* mkdraft:func_81600B30 end */
 
+// Whether widget `id` was visible this frame (1 when it is not in the tree).
 s32 func_81600DA8(void *arg0, void *arg1) {
-    void *temp_v0;
+    WidgetTreeNode *node;
 
-    temp_v0 = func_81600744(arg0, (s32)(u32)arg1);
-    if (temp_v0 == NULL) {
+    node = func_81600744(arg0, arg1);
+    if (node == NULL) {
         return 1;
     }
-    if (*(s16 *)((u8 *)temp_v0 + 4) <= 0) {
+    if (node->width <= 0) {
         return 0;
     }
-    if (*(s16 *)((u8 *)temp_v0 + 6) <= 0) {
+    if (node->height <= 0) {
         return 0;
     }
-    return *(s32 *)((u8 *)temp_v0 + 0x18);
+    return node->visible;
 }
 
-void func_81600E04(void *arg0)
-{
-  void *var_v0;
-  void **new_var;
-  var_v0 = *(*((void ***) (((u8 *) arg0) + 0x28)));
-  new_var = *((void ***) (((u8 *) arg0) + 0x28));
-  if (var_v0 != 0)
-  {
-    do
-    {
-      var_v0 = *((void **) (((u8 *) var_v0) + 0x14));
-    }
-    while (var_v0 != 0);
-    var_v0 = *new_var;
-  }
+void func_81600E04(void *arg0) {
 }
 
 // PORT: MainPool_AllocAligned is declared in main_pool.h
 
 
 void *func_81600E28(void *pool, s32 arg1, s32 count) {
-    unk_func_81600E28 *ctx;
+    WidgetTree *ctx;
     u8 *nodes;
     s32 node_count = count * 4 + 1;
     s32 i;
 
-    ctx = MainPool_AllocAligned(pool, sizeof(unk_func_81600E28), 4);
-    nodes = MainPool_AllocAligned(pool, node_count * 0x20, 4);
-    ctx->nodes = nodes;
+    ctx = MainPool_AllocAligned(pool, sizeof(WidgetTree), 4);
+    nodes = MainPool_AllocAligned(pool, node_count * sizeof(WidgetTreeNode), 4);
+    ctx->nodes = (WidgetTreeNode *)nodes;
     ctx->node_count = node_count;
     for (i = 0; i < node_count; i++) {
-        func_816003C8(nodes + i * 0x20);
+        func_816003C8((u8 *)&ctx->nodes[i]);
     }
     for (i = 0; i < 2; i++) {
         ctx->list_index = i;
         ctx->list = &ctx->lists[i];
-        ctx->list->tail = NULL;
-        ctx->list->head = ctx->list->unk_08 = ctx->list->tail;
+        ctx->list->last = NULL;
+        ctx->list->first = ctx->list->cursor = ctx->list->last;
     }
     ctx->unk_0C = arg1;
     return ctx;

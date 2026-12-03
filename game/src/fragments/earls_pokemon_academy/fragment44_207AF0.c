@@ -1,11 +1,11 @@
 #include "global.h"
 #include "fragment44.h"
-#include "4AC10.h"
-#include "638E0.h"
-#include "47580.h"
-#include "4CC20.h"
-extern void _bzero(void *, s32);
-extern void _bzero(void *, s32);
+extern void *D_8AF37030, *D_8AF35188, *D_8AF35174, *D_8AF35178; // PORT: declaration kept from the port branch (merge)
+extern void *D_8AF351A4; // PORT: declaration kept from the port branch (merge)
+// PORT: D_8AF3517C is declared in a header
+// PORT: D_8AF3518C is declared in a header
+// PORT: D_8AF3517C is declared in a header
+// PORT: D_8AF3518C is declared in a header
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8 func_8005431C(void);
@@ -86,6 +86,7 @@ s32 *func_8AF199D8(s16 arg0) {
     return var_v1;
 }
 
+extern s16 *D_8AF2BA90[];
 s16 func_8AF19A1C(s16 arg0) {
     s16 *source;
     s16 count;
@@ -115,6 +116,7 @@ s16 func_8AF19A1C(s16 arg0) {
     return count;
 }
 
+extern u8 func_80062F68(u8);
 s32 func_8AF19AC4(u8 arg0) {
     u8 value;
     s32 result = 0;
@@ -132,6 +134,7 @@ s32 func_8AF19AC4(u8 arg0) {
     return result;
 }
 
+extern u8 func_80063014(u8);
 s32 func_8AF19B40(u8 arg0) {
     u8 temp_v0;
     s32 result = 0;
@@ -169,7 +172,13 @@ s32 func_8AF19BDC(u8 arg0) {
     return 1;
 }
 
+extern s16 *D_8AF2BA90[];
 // PORT: func_8004C874 is declared in port_types.h
+extern s32 func_8AF19BDC(u8);
+extern s32 func_8AF19AC4(u8);
+extern s32 func_8AF19B40(u8);
+extern s32 *func_8AF19880(s16);
+extern s32 *func_8AF198C4(s16);
 
 
 void func_8AF19CB0(s16 arg0, s16 arg1) {
@@ -231,6 +240,10 @@ void func_8AF19E50(s16 arg0) {
 }
 
 /* mkdraft:func_8AF19E7C begin */
+extern s32 func_8AF19BDC(u8);
+extern s32 func_8AF19AC4(u8);
+extern s32 *func_8AF19880(s16);
+extern s32 *func_8AF199D8(s16);
 
 
 u8 *func_8AF19E7C(u8 *arg0, s32 arg1, u16 arg2, s16 arg3)
@@ -278,6 +291,10 @@ u8 *func_8AF19E7C(u8 *arg0, s32 arg1, u16 arg2, s16 arg3)
 /* mkdraft:func_8AF19E7C end */
 
 /* mkdraft:func_8AF19FAC begin */
+extern s32 func_8AF19BDC(u8);
+extern s32 func_8AF19B40(u8);
+extern s32 *func_8AF198C4(s16);
+extern s32 *func_8AF199D8(s16);
 
 
 u8 *func_8AF19FAC(u8 *arg0, s32 arg1, u16 arg2, s16 arg3) {
@@ -317,6 +334,8 @@ u8 *func_8AF19FAC(u8 *arg0, s32 arg1, u16 arg2, s16 arg3) {
 }
 /* mkdraft:func_8AF19FAC end */
 
+extern s16 func_8AF19A1C(s16);
+extern u8 *func_8AF19E7C(u8 *, s32, u16, s16);
 // PORT: func_8004C874 is declared in port_types.h
 void func_8AF1A0DC(s16 arg0) {
     s16 *p = &arg0;
@@ -343,6 +362,7 @@ void func_8AF1A0DC(s16 arg0) {
     func_8AF19E7C(&D_8AF357D0, sp1C, (0x8000 >> value) & 0xFFFF, sp22);
 }
 
+extern u8 *func_8AF19FAC(u8 *, s32, u16, s16);
 // PORT: func_8004C874 is declared in port_types.h
 void func_8AF1A1B8(s16 arg0, s16 arg1) {
     s16 *p0 = &arg0;
@@ -377,6 +397,19 @@ void func_8AF1A1B8(s16 arg0, s16 arg1) {
 // PORT: func_8004C874 is declared in port_types.h
 // PORT: func_8004C54C is declared in port_types.h
 extern s32 func_8004C594(s32 index,s32 value);
+extern u8 func_80062D5C(u8 arg0);
+extern u8 func_80062D98(u8 arg0);
+extern u8 func_80062DD4(u8 arg0);
+extern u8 func_80062E10(u8 arg0);
+extern s16 func_8AF01530(s16 arg0);
+// PORT: D_8AF3517C is declared in a header
+// PORT: D_8AF35184 is declared in a header
+// PORT: D_8AF3518C is declared in a header
+// PORT: D_8AF35190 is declared in a header
+// PORT: D_8AF35194 is declared in a header
+// PORT: D_8AF35198 is declared in a header
+// PORT: D_8AF3519C is declared in a header
+// PORT: D_8AF351A0 is declared in a header
 
 
 void func_8AF1A2B8(void *arg0)
@@ -388,7 +421,7 @@ void func_8AF1A2B8(void *arg0)
   f32 scale;
   s8 *temp_a1;
   s8 *temp_a1_2;
-  unk_D_8AF3519C *new_var;
+  void *new_var;
   temp_a1 = (s8 *) (&vA);
   vA = *((u8 *) (((u8 *) arg0) + 0));
   vB = *((u8 *) (((u8 *) arg0) + 1));
@@ -412,11 +445,11 @@ void func_8AF1A2B8(void *arg0)
   }
   if ((((s32) vA) < 0xBE) || (vA == 0xFF))
   {
-    D_8AF3518C->unk_02 = (u16) ((D_8AF3518C->unk_02) & 0xFFFE);
-    D_8AF35190->unk_02 = (u16) ((D_8AF35190->unk_02) & 0xFFFD);
-    D_8AF35194->unk_02 = (u16) ((D_8AF35194->unk_02) & 0xFFFD);
-    D_8AF3519C->unk_02 = (u16) ((D_8AF3519C->unk_02) | 1);
-    D_8AF351A0->unk_02 = (u16) ((D_8AF351A0->unk_02) & 0xFFFE);
+    *((u16 *) (((u8 *) D_8AF3518C) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF3518C) + 2))) & 0xFFFE);
+    *((u16 *) (((u8 *) D_8AF35190) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF35190) + 2))) & 0xFFFD);
+    *((u16 *) (((u8 *) D_8AF35194) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF35194) + 2))) & 0xFFFD);
+    *((u16 *) (((u8 *) D_8AF3519C) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF3519C) + 2))) | 1);
+    *((u16 *) (((u8 *) D_8AF351A0) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF351A0) + 2))) & 0xFFFE);
   }
   else
   {
@@ -424,13 +457,13 @@ void func_8AF1A2B8(void *arg0)
     if (!D_8AF35194)
     {
     }
-    D_8AF3519C->unk_02 = (u16) ((new_var->unk_02) & 0xFFFE);
-    D_8AF351A0->unk_02 = (u16) ((D_8AF351A0->unk_02) | 1);
-    D_8AF35194->unk_30 = 6;
-    D_8AF35194->unk_32 = (s16) (vB - 1);
-    D_8AF3518C->unk_02 = (u16) ((D_8AF3518C->unk_02) | 1);
-    D_8AF35190->unk_02 = (u16) ((D_8AF35190->unk_02) | 2);
-    D_8AF35194->unk_02 = (u16) ((D_8AF35194->unk_02) | 2);
+    *((u16 *) (((u8 *) D_8AF3519C) + 2)) = (u16) ((*((u16 *) (((u8 *) new_var) + 2))) & 0xFFFE);
+    *((u16 *) (((u8 *) D_8AF351A0) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF351A0) + 2))) | 1);
+    *((s16 *) (((u8 *) D_8AF35194) + 0x30)) = 6;
+    *((s16 *) (((u8 *) D_8AF35194) + 0x32)) = (s16) (vB - 1);
+    *((u16 *) (((u8 *) D_8AF3518C) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF3518C) + 2))) | 1);
+    *((u16 *) (((u8 *) D_8AF35190) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF35190) + 2))) | 2);
+    *((u16 *) (((u8 *) D_8AF35194) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF35194) + 2))) | 2);
     *((u8 *) (((u8 *) (&D_8AF357B6)) + 0)) = func_80062D5C(vB);
     *((u8 *) (((u8 *) (&D_8AF357B6)) + 1)) = func_80062E10(vB);
     vC = func_80062DD4(vB);
@@ -461,14 +494,14 @@ void func_8AF1A2B8(void *arg0)
   {
     case 0:
       func_8004C54C(0x3D, (s32) (&D_8AF354A8));
-      D_8AF35184->unk_30 = 0x3B;
-      D_8AF35184->unk_32 = 0xD9;
+      *((s16 *) (((u8 *) D_8AF35184) + 0x30)) = 0x3B;
+      *((s16 *) (((u8 *) D_8AF35184) + 0x32)) = 0xD9;
       break;
 
     case 2:
       func_8004C54C(0x43, (s32) (&D_8AF354A8));
-      D_8AF35184->unk_30 = 0x3B;
-      D_8AF35184->unk_32 = 0xDA;
+      *((s16 *) (((u8 *) D_8AF35184) + 0x30)) = 0x3B;
+      *((s16 *) (((u8 *) D_8AF35184) + 0x32)) = 0xDA;
       break;
 
   }
@@ -479,18 +512,18 @@ void func_8AF1A2B8(void *arg0)
   *((s16 *) (0x32 + ((u8 *) D_8AF3517C))) = 0xD1;
   if (D_8AF34D70 == 3)
   {
-    D_8AF35198->unk_02 = (u16) ((D_8AF35198->unk_02) | 2);
+    *((u16 *) (((u8 *) D_8AF35198) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF35198) + 2))) | 2);
     if (func_8AF19BA0((s32) vA) != 0)
     {
-      D_8AF35198->unk_32 = 0x113;
+      *((s16 *) (((u8 *) D_8AF35198) + 0x32)) = 0x113;
       if (func_8AF00020() == 0)
       {
-        D_8AF35198->unk_02 = (u16) ((D_8AF35198->unk_02) & 0xFFFD);
+        *((u16 *) (((u8 *) D_8AF35198) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF35198) + 2))) & 0xFFFD);
       }
     }
     else
     {
-      D_8AF35198->unk_32 = 0x111;
+      *((s16 *) (((u8 *) D_8AF35198) + 0x32)) = 0x111;
     }
   }
 }
@@ -503,7 +536,12 @@ void func_8AF1A72C(void) {
 }
 
 extern void func_8004C4B0(s32);
+extern void func_8004C8C0(s32);
+extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
 // PORT: func_8004C990 is declared in port_types.h
+extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
+extern void func_8AF1A2B8(void *);
 extern void func_8AC0651C(void *, s16, s16, s16, s16);
 extern void func_8AC05ED4(s32, s32, void *);
 extern void func_8AC02898(void);
@@ -515,8 +553,8 @@ extern void func_8AC06E98(void *);
 extern s32 func_8AC06D8C(s32, s32);
 extern void func_8004E308(void *, s32 *, s32 *); // PORT: void * where the definition takes a pointer
 extern void func_8AC02C80(s32, s32, s32, void *);
-extern void *D_8AF37030, *D_8AF35188, *D_8AF35174, *D_8AF35178;
-extern void *D_8AF351A4;
+// PORT: D_8AF3517C is declared in a header
+// PORT: D_8AF3518C is declared in a header
 extern void *D_8AF37074, *D_8AF37078;
 
 void func_8AF1A764(void) {
@@ -570,38 +608,38 @@ void func_8AF1A764(void) {
         }
     }
     D_8AF35184 = (void *)func_8AC06D8C(page, 0x7469746C);
-    D_8AF35184->unk_30 = 0x3B;
-    D_8AF35184->unk_32 = 0xD9;
+    *(s16 *)((u8 *)D_8AF35184 + 0x30) = 0x3B;
+    *(s16 *)((u8 *)D_8AF35184 + 0x32) = 0xD9;
     D_8AF37030 = (void *)func_8AC06D8C(page, 0x626F6F6B);
     D_8AF35188 = (void *)func_8AC06D8C(page, 0x62756E32);
     *(u16 *)((u8 *)D_8AF35188 + 2) &= 0xFFFD;
     D_8AF3517C = (void *)func_8AC06D8C(page, 0x736C6966);
-    D_8AF3517C->unk_30 = 0x3B;
-    D_8AF3517C->unk_32 = 0xD1;
+    *(s16 *)((u8 *)D_8AF3517C + 0x30) = 0x3B;
+    *(s16 *)((u8 *)D_8AF3517C + 0x32) = 0xD1;
     D_8AF35174 = (void *)func_8AC06D8C(page, 0x6974656D);
     D_8AF35178 = (void *)func_8AC06D8C(page, 0x62756E5F);
-    func_8004E308((s32)D_8AF35174, (s32 *)func_8AC02898, (s32 *)&D_8AF355A8);
-    func_8004E308((s32)D_8AF35178, (s32 *)func_8AC02898, (s32 *)&D_8AF356A8);
+    func_8004E308(D_8AF35174, (s32 *)func_8AC02898, (s32 *)&D_8AF355A8);
+    func_8004E308(D_8AF35178, (s32 *)func_8AC02898, (s32 *)&D_8AF356A8);
     D_8AF3518C = (void *)func_8AC06D8C(page, 0x6F6E6F66);
     D_8AF35190 = (void *)func_8AC06D8C(page, 0x74797065);
     D_8AF35194 = (void *)func_8AC06D8C(page, 0x775F685F);
     D_8AF35198 = (void *)func_8AC06D8C(page, 0x635F6D67);
-    D_8AF35198->unk_30 = 0x3B;
+    *(s16 *)((u8 *)D_8AF35198 + 0x30) = 0x3B;
     switch (D_8AF34D70) {
     case 2:
-        D_8AF35198->unk_32 = 0x112;
+        *(s16 *)((u8 *)D_8AF35198 + 0x32) = 0x112;
         break;
     case 3:
-        D_8AF35198->unk_32 = 0x111;
+        *(s16 *)((u8 *)D_8AF35198 + 0x32) = 0x111;
         break;
     }
     D_8AF3519C = (void *)func_8AC06D8C(page, 0x70696330);
     D_8AF351A0 = (void *)func_8AC06D8C(page, 0x70696331);
     D_8AF351A4 = (void *)func_8AC06D8C(page, 0x70696363);
-    func_8004E308((s32)D_8AF3519C, (s32 *)func_8AC03C28, (s32 *)D_8AF351A4);
-    func_8004E308((s32)D_8AF351A0, (s32 *)func_8AC03C28, (s32 *)D_8AF351A4);
-    D_8AF3519C->unk_02 &= 0xFFFE;
-    D_8AF351A0->unk_02 &= 0xFFFE;
+    func_8004E308(D_8AF3519C, (s32 *)func_8AC03C28, (s32 *)D_8AF351A4);
+    func_8004E308(D_8AF351A0, (s32 *)func_8AC03C28, (s32 *)D_8AF351A4);
+    *(u16 *)((u8 *)D_8AF3519C + 2) &= 0xFFFE;
+    *(u16 *)((u8 *)D_8AF351A0 + 2) &= 0xFFFE;
     D_8AF35180 = (u8 *)func_8AC06D8C(page, 0x69745F77);
     D_8AF357A8 = *(s16 *)(D_8AF35180 + 8);
     D_8AF357AA = *(s16 *)(D_8AF35180 + 0xA);
@@ -636,7 +674,7 @@ extern s32 func_8AC0660C(s16);
 extern s32 func_8AC06630(s16, void *);
 extern void func_8AC0619C(void *, u16);
 extern void func_8AC06220(void *, u16);
-
+// PORT: D_8AF263C0 is declared in a header
 extern void func_8AF00130(s32);
 
 // The list scroll state at 0x8AF357C0 (the D_8AF357C0/C2/C4 externs used by
@@ -739,6 +777,12 @@ s16 func_8AF1AE30(void) {
 }
 
 /* mkdraft:func_8AF1B23C begin */
+extern void func_800495BC(s32, s32, s32 *);
+extern void func_800496A4(s32, s32);
+extern void func_8004972C(s32, s32, s32, s32);
+extern void func_800498C4(void);
+extern void func_800499EC(void);
+extern void func_8004B314(s16, s16, s32, s32);
 extern void func_8AC00738(void);
 extern void func_8AC0077C(s16, s16, s16, s16);
 extern void func_8AC05F00(void *);
@@ -814,6 +858,7 @@ void func_8AF1B4D0(u8 *arg0, s32 arg1, s32 arg2) {
     *(s32 *)(arg0 + 0x2C) = arg2;
 }
 
+extern void func_8AF1B4D0(u8 *, s32, s32);
 void func_8AF1B4DC(void) {
     *(u16 *)(D_8AF371F4 + 2) &= 0xFFFE;
     *(u16 *)(D_8AF371F8 + 2) &= 0xFFFE;
@@ -854,8 +899,8 @@ void func_8AF1B5E0(void) {
     func_8AC06E98((void *)page);
     D_8AF371F4 = (u8 *)func_8AC06D8C(page, 0x79756231);
     D_8AF371F8 = (u8 *)func_8AC06D8C(page, 0x79756232);
-    func_8004E308((s32)D_8AF371F4, (s32 *)func_8AF013D8, NULL);
-    func_8004E308((s32)D_8AF371F8, (s32 *)func_8AF013D8, NULL);
+    func_8004E308(D_8AF371F4, (s32 *)func_8AF013D8, NULL);
+    func_8004E308(D_8AF371F8, (s32 *)func_8AF013D8, NULL);
     D_8AF37204 = (u8 *)func_8AC06D8C(page, 0x6D5F3230);
     D_8AF37208 = (u8 *)func_8AC06D8C(page, 0x635F3230);
     func_8AC05E40(page, 0x736F7531, (s32)D_8AF37100);
@@ -871,7 +916,7 @@ void func_8AF1B5E0(void) {
 /* mkdraft:func_8AF1B5E0 end */
 
 /* mkdraft:func_8AF1B770 begin */
-
+// PORT: D_8AF263C0 is declared in a header
 extern s32 func_8AC06400(u8 *, u8 *);
 extern void func_8AF00130(s32);
 extern void func_8AF1BB84(s32);
@@ -930,6 +975,10 @@ s16 func_8AF1B770(void) {
 }
 /* mkdraft:func_8AF1B770 end */
 
+extern void func_800498C4(void);
+extern void func_800496A4(s32, s32);
+extern void func_8004972C(s32, s32, s32, s32);
+extern void func_800499EC(void);
 void func_8AF1B910(void) {
     func_800498C4();
     func_800496A4(0x10, 0);

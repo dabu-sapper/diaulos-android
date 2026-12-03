@@ -25,7 +25,7 @@
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_8004989C(s32);
 s32 func_8004C594(s32, s32);
-s32 func_80071CD0(s32, s32);
+s32 func_80071CD0(u8 *, s32); // PORT: the bit array is a pointer
 s32 func_81601EAC(u8, u8);
 void func_81A0022C(void*);
 
@@ -184,7 +184,7 @@ s32 func_83000274(void *arg0, void *arg1, void *arg2)
 
   for (i = 0; i < n; i++)
   {
-    if (func_80071CD0((s32) (((u8 *) arg1) + 0x14), (*((u8 *) (((u8 *) arg2) + (i * 0x58)))) - 1) == 0)
+    if (func_80071CD0((((u8 *) arg1) + 0x14), (*((u8 *) (((u8 *) arg2) + (i * 0x58)))) - 1) == 0)
     {
       *((u8 *) (((u8 *) arg0) + 4)) = 4;
       *((u8 *) (((u8 *) arg0) + 5)) |= 1 << i;
@@ -593,7 +593,7 @@ void func_83001788(void *arg0, s32 arg1) {
     }
 }
 
-extern void WidgetResources_DrawRecords(s32, s32, s32);
+extern void WidgetResources_DrawRecords(void *arg0, void *arg1, void *arg2); // PORT: as defined in src/fragments/menu_ui_support/fragment4_B2D00.c
 extern void func_830043F0(void *, void *, void *, Vec2s *, f32, s32);
 extern void func_81800C18(s32, s32, s32, s32);
 extern void func_818006FC(s32, s32, s32, f32);
@@ -617,7 +617,7 @@ void Fragment7_DrawSavedRecordList(u8 *records, s32 x, s32 y, f32 weight) {
 extern Fragment7ListRect D_8300C0F4;
 extern Fragment7ListRect D_8300C0FC;
 extern void func_81801854(void *, void *, void *);
-extern void WidgetResources_DrawSelection(s32, void *, void *);
+extern void WidgetResources_DrawSelection(void *arg0, void *arg1, void *arg2); // PORT: as defined in src/fragments/menu_ui_support/fragment4_B2D00.c
 void Fragment7_DrawFirstRecordListPanel(s32 definition, void *memory, Vec2s *origin) {
     u8 *state = memory;
     f32 weight;
@@ -796,7 +796,7 @@ s32 Fragment7_HandleTeamGridScroll(void *definition, Fragment7GridScrollState *s
 
 extern Rect02424 D_8300C3EC;
 extern void func_830020CC(void *, f32, s32, s32, f32);
-extern void WidgetResources_DrawRecords(s32, s32, s32);
+extern void WidgetResources_DrawRecords(void *arg0, void *arg1, void *arg2); // PORT: as defined in src/fragments/menu_ui_support/fragment4_B2D00.c
 void func_83002424(s32 arg0, void *arg1, void *arg2) {
     void *state = arg1;
     s32 pad;
@@ -824,7 +824,7 @@ extern u8 D_8300C2A2[], D_8300C3FC[], D_8300C41C[];
 extern void func_81800D70(s32, s32);
 extern void func_81801D04(u8 *);
 extern void func_818017A8(void);
-extern void WidgetResources_DrawSelection(s32, void *, void *);
+extern void WidgetResources_DrawSelection(void *arg0, void *arg1, void *arg2); // PORT: as defined in src/fragments/menu_ui_support/fragment4_B2D00.c
 extern void func_830020CC(void *arg0, f32 arg1, s32 arg2, s32 arg3, f32 arg4);
 void Fragment7_DrawSecondTeamListPanel(s32 definition, void *memory, Vec2s *origin) {
     Fragment7SecondTeamPanelState *state = memory;
@@ -997,7 +997,7 @@ void func_83002F50(void *arg0, s32 arg1) {
 }
 
 // PORT: func_8004C874 is declared in port_types.h
-extern void WidgetResources_DrawSelection(s32, void *, void *);
+extern void WidgetResources_DrawSelection(void *arg0, void *arg1, void *arg2); // PORT: as defined in src/fragments/menu_ui_support/fragment4_B2D00.c
 void Fragment7_DrawRuleSelectionList(s32 definition, void *memory, void *origin_memory) {
     Vec2s *origin = origin_memory;
     Fragment7RuleDrawState *state = memory;
@@ -1237,7 +1237,7 @@ void Fragment7_DrawProfileRecordRow(Fragment7ProfileRowDefinition *definition, v
 extern void func_81801CB8(u8 *, u8 *, u8 *, s32);
 void func_83004218(s32 a,u8 *b,u8 *c){extern u8 *func_818054D0(void *,u8);extern void func_81801CB8(u8 *,u8 *,u8 *,s32);extern u8 D_8300CD00[];extern u8 D_8300F8C0[];struct L{s32 x;s32 y;};struct L l;u8 *p;u8 *q;l.x=0;p=func_818054D0((void *)a,b[0x1C])+0x10;q=func_818054D0((void *)a,b[0x1D])+0x10;if(((a-(s32)D_8300CD00)/0x34)+1==b[0x43]){switch(b[0x1C]){case 0x11:case 0x12:case 0x13:p=D_8300F8C0;break;}switch(b[0x1D]){case 0x11:case 0x12:case 0x13:q=D_8300F8C0;break;}}func_81801CB8(c,p,q,*(s32 *)(b+0x2C));}
 
-extern u8 *func_818054D0(void *, u8);
+// PORT: func_818054D0 is declared by the port (merge)
 void func_830042F0(s32 arg0, void *arg1, u8 *arg2) {
     s32 pad;
     u8 *sp24;
@@ -2031,7 +2031,7 @@ void func_83006EB0(void *arg0, s32 arg1) {
 }
 
 extern Pair D_8300F918;
-extern u8 * func_818054D0(void *,u8);
+// PORT: func_818054D0 is declared by the port (merge)
 void func_83006F30(s32 arg0, void *arg1, u8 *arg2) {
     struct Arg { u8 pad[0x1C]; u8 a; u8 b; u8 pad2[0xE]; s32 c; u8 pad3[0xE]; u8 flag; };
     u8 *sp28;
@@ -2217,7 +2217,9 @@ void Fragment7_HandleTeamActions(Fragment7TeamActionState *state, s32 selection)
 
 extern s32 func_8005DA1C(s32);
 extern s32 func_8005DC48(s32, s32);
-extern void func_80051864(s32, s32);
+extern u8 *func_80060D70(u8 *, s8 *);
+extern void func_80051864(void *, void *);
+extern s8 *HAL_Strcpy(s8 *, s8 *);
 void Fragment7_BuildControllerTeam(Fragment7ExportTeam *destination, Fragment7ExportSource *source, void *unused_rule) {
     s8 name[11];
     s32 count;
@@ -2237,7 +2239,7 @@ void Fragment7_BuildControllerTeam(Fragment7ExportTeam *destination, Fragment7Ex
         }
     }
     for (i = 0; i < count; i++) {
-        func_80051864((s32)&source->entries[i], (s32)&destination->entries[i]);
+        func_80051864((void *)&source->entries[i], (void *)&destination->entries[i]);
     }
     for (; i < 6; i++) {
         destination->entries[i].species = 0;
@@ -2831,6 +2833,7 @@ void Fragment7_InitializeRecordCollections(Fragment7RecordInitializeState *state
 extern s32 func_80057A1C(s32 arg0);
 extern s32 func_80057A80(s32);
 extern s32 func_80057A1C(s32);
+// PORT: func_800718B8 is declared in port_types.h
 extern void WidgetState_Initialize(void *, s32, s32, void *, s32);
 extern u8 D_8300F6C8[], D_8300F738[];
 
@@ -2852,10 +2855,10 @@ void Fragment7_InitializeRecordPanel(void *memory, s32 parent, void *panel_memor
     panel->changed = 0;
     state->mode = 1;
     state->settings.controller = controller;
-    state->fixed_rules[0] = *(Fragment7ActionRule *)(u32)func_800718B8(5);
-    state->fixed_rules[1] = *(Fragment7ActionRule *)(u32)func_800718B8(12);
-    state->fixed_rules[2] = *(Fragment7ActionRule *)(u32)func_800718B8(10);
-    state->fixed_rules[3] = *(Fragment7ActionRule *)(u32)func_800718B8(0);
+    state->fixed_rules[0] = *(Fragment7ActionRule *)func_800718B8(5);
+    state->fixed_rules[1] = *(Fragment7ActionRule *)func_800718B8(12);
+    state->fixed_rules[2] = *(Fragment7ActionRule *)func_800718B8(10);
+    state->fixed_rules[3] = *(Fragment7ActionRule *)func_800718B8(0);
     state->rule_pending = 0;
     state->team_pending = 0;
     state->pending = 0;
@@ -2988,8 +2991,11 @@ void func_83009EC4(void *arg0) {
 
 extern u8 fragment83_ROM_START[];
 extern u8 fragment84_ROM_START[];
-s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
-extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
+extern void StageLoader_WaitForRetrace();
+// PORT: Fragment_LoadAndCall is declared in port_types.h
+// PORT: Fragment_LoadAndCall is declared in port_types.h
+extern s32 func_80008648(void); // PORT: as defined in src/8470.c
+extern void BgStage_DrawFrame();
 extern void func_818017A8();
 extern void WidgetDefinitions_Draw(s32 *);
 void func_8300A208(void) {
@@ -3173,7 +3179,10 @@ void func_8300A71C(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x4D535F31);
 }
 
-s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
+extern u8 fragment10_ROM_START[];
+extern u8 fragment11_ROM_START[];
+extern u8 D_82800000[];
 s32 func_8300A754(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 ret;
     struct {

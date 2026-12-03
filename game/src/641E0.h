@@ -35,7 +35,7 @@ u8 func_80063A04(u8 arg0);
 u8 func_80063A48(u8 arg0);
 u8 Pokemon_FindEvolutionMethod(u8 species, u8 target, u8 level);
 u8 func_80063B7C(u8 arg0);
-s32 func_80063BB8(u8 arg0);
+u8 *func_80063BB8(u8 arg0);
 s32 func_80063BF4(u8 arg0, u8 arg1);
 s32 func_80063C90(u8 arg0, u8 arg1);
 s32 func_80063CC4(u8 arg0, u8 arg1);
@@ -55,8 +55,8 @@ s32 func_8006461C(s32 arg0);
 void func_800646C8(s32 arg0, s32 arg1);
 s32 func_80064700(s32 arg0);
 u16 Pokemon_GetDisplaySpecies(u8 *mon);
-s32 func_800647C8(u8 arg0);
-s32 func_80064800(u8 arg0);
+char *func_800647C8(u8 arg0);
+u8 *func_80064800(u8 arg0);
 s32 func_8006483C(u8 *arg0);
 
 

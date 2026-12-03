@@ -3,22 +3,23 @@
 
 
 // PORT: func_80004B4C is declared in port_types.h
-s32 func_80071B20(s32 arg0, s32 arg1) {
+// File arg1 (0..4) of the rental archive: a count byte, then 0x18-byte rental rows (fragment14 func_81307600).
+u8 *func_80071B20(void *arg0, s32 arg1) { // PORT: pointers (were s32)
     if ((arg1 < 0) || (arg1 >= 5)) {
-        return 0;
+        return NULL;
     }
-    return (s32)func_80004B4C(arg0, arg1);
+    return func_80004B4C(arg0, arg1);
 }
 
-s32 func_80071B58(s32 arg0, s32 arg1, s32 arg2) {
+u8 *func_80071B58(void *arg0, s32 arg1, s32 arg2) { // PORT: pointers (were s32)
     s32 offset;
-    void *base; // PORT: a pointer (was 32-bit)
-    if (arg0 == 0) {
-        return 0;
+    u8 *base;
+    if (arg0 == NULL) {
+        return NULL;
     }
     base = func_80004B4C(arg0, arg1);
-    if (base == 0) {
-        return 0;
+    if (base == NULL) {
+        return NULL;
     }
     offset = arg2 * 0x98;
     return base + offset + 4;

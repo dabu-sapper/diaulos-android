@@ -108,6 +108,8 @@ void func_8AC0011C(u8 *bias) {
     }
 }
 
+extern void func_8005053C(UiImageNode *arg0, u8 *arg1); // PORT: as defined in src/4F800.c
+extern void func_80050578(UiImageNode *arg0, void *arg1); // PORT: as defined in src/4F800.c
 s32 func_8AC00270(s32 arg0, u8 *arg1)
 {
   unsigned int new_var2;
@@ -118,7 +120,7 @@ s32 func_8AC00270(s32 arg0, u8 *arg1)
     case 0:
       func_8005053C(arg1, &D_8AC081F8);
       new_var = &D_8AC07C00;
-      func_80050578(arg1, (s32) new_var);
+      func_80050578(arg1, new_var);
       break;
     case 1:
       break;
@@ -1761,7 +1763,7 @@ s32 func_8AC049A8(s32 arg0, void *arg1) {
 extern s32 func_8AC049A8(s32, void *);
 // PORT: func_8004E308 is declared in 4EE50.h
 extern s32 func_8AC06D8C(s32, s32);
-void func_8AC05E40(s32 arg0, s32 arg1, s32 arg2) { typedef struct { s32 w[14]; } CopyBlock; CopyBlock *src; CopyBlock *dst; s32 *result; _bzero((void *)arg2, 0x78); result = func_8AC06D8C(arg0, arg1); src = (void *)result; dst = (void *)arg2; *dst = *src; *(s16 *)((u8 *)arg2 + 0x70) = 0; func_8004E308((s32)result, (s32 *)&func_8AC049A8, (s32 *)arg2); }
+void func_8AC05E40(s32 arg0, s32 arg1, s32 arg2) { typedef struct { s32 w[14]; } CopyBlock; CopyBlock *src; CopyBlock *dst; s32 *result; _bzero((void *)arg2, 0x78); result = func_8AC06D8C(arg0, arg1); src = (void *)result; dst = (void *)arg2; *dst = *src; *(s16 *)((u8 *)arg2 + 0x70) = 0; func_8004E308(result, (s32 *)&func_8AC049A8, (s32 *)arg2); }
 
 extern void func_8AC05E40(s32, s32, s32);
 void func_8AC05ED4(s32 arg0, s32 arg1, s32 arg2) {

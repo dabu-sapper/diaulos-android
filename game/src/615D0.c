@@ -729,7 +729,8 @@ s32 Deck_WriteEntries(u8 *buffer, s32 remaining, u8 *handle) {
     return transferred;
 }
 
-s32 func_800625E0(s32 arg0, s32 arg1) {
+// Copies species arg1's name into arg0. PORT: arg0 and the result are pointers (were s32).
+char *func_800625E0(char *arg0, s32 arg1) {
     extern char *func_80060F68(char *, char *);
     func_80060F68(arg0, func_8004B7A4(arg1));
     return arg0;
@@ -813,6 +814,8 @@ void Pokemon_ValidateSpeciesForGbPort(void *record, u8 port) {
     }
 }
 
+extern u8 *func_80064800(u8);
+extern u8 func_80062E10(u8);
 void Pokemon_ValidateMovesForGbPort(void *record, u8 port) {
     u8 *mon = record;
     u8 *p;

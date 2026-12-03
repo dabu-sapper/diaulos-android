@@ -1,8 +1,10 @@
 #include "global.h"
 #include "fragment79.h"
-#include "36300.h"
 
-
+extern u8* D_8418CA20[256];
+extern Gfx* D_800D0510;
+extern f32 D_80087E50[];
+extern f32 D_80088E50[0x1000];
 void BattleAnim_RegisterAssetTable(S1_arg1_func_80019420* arg0) {
     if (arg0 != NULL) {
         do {
@@ -19,19 +21,16 @@ extern S1_arg1_func_80019420 *BattleAnim_LoadResourceTable(s32);
 void func_8410358C(void) {
     s32 i;
 
-    i = 0;
-loop:
-    *(s32 *)((u8 *)D_8418CA20 + i * 0x10) = 0;
-    *(s32 *)((u8 *)D_8418CA20 + i * 0x10 + 4) = 0;
-    *(s32 *)((u8 *)D_8418CA20 + i * 0x10 + 8) = 0;
-    *(s32 *)((u8 *)D_8418CA20 + i * 0x10 + 0xC) = 0;
-    i++;
-    if ((u8 *)D_8418D240 != (u8 *)D_8418CA20 + i * 0x10) goto loop;
+    // PORT: cleared the words from D_8418CA20 up to D_8418D240 by N64 address, four per pass. On the host the
+    // variables in that range that C names (D_8418CAB0..D_8418CB88) are entries of D_8418CA20's storage.
+    for (i = 0; i < 256; i++) {
+        D_8418CA20[i] = NULL;
+    }
     BattleAnim_RegisterAssetTable(BattleAnim_LoadResourceTable(0));
 }
 void func_841035DC(s16 arg0) {
     s32 i = 0;
-    u8 *ptr = D_84182A60[arg0][0];
+    u8 *ptr = D_84182A5C[arg0].resources; // PORT: typed (was D_84182A60[arg0][0])
 
     while (*ptr != 131) { // list terminator
         D_8418D240[i] = *ptr++;
@@ -41,39 +40,39 @@ void func_841035DC(s16 arg0) {
 }
 
 extern void func_841035DC(s16);
-extern void func_8003F84C(s32, s16 *, u8 *);
-extern void PokeIcon_RequestBackgroundForObject(void *); // PORT: void * where the definition takes a pointer
-void func_84103640(s32 arg0, s16 arg1) {
+extern void func_8003F84C(SceneBackgroundRequest *, void *, void *);
+extern void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *);
+void func_84103640(SceneBackgroundRequest *arg0, s16 arg1) { // PORT: arg0 is a pointer (was s32)
     func_841035DC(arg1);
     func_8003F84C(arg0, D_8418D240, D_8418D260);
     PokeIcon_RequestBackgroundForObject(arg0);
 }
 
-void func_84103694(s32 arg0, s16 arg1) {
+void func_84103694(SceneBackgroundRequest *arg0, s16 arg1) { // PORT: arg0 is a pointer (was s32)
     func_841035DC(arg1);
     func_8003F84C(arg0, D_8418D240, D_8418D260);
     PokeIcon_RequestBackgroundForObject(arg0);
 }
 
-void func_841036E8(s32 arg0, s16 arg1) {
+void func_841036E8(SceneBackgroundRequest *arg0, s16 arg1) { // PORT: arg0 is a pointer (was s32)
     func_841035DC(arg1);
     func_8003F84C(arg0, D_8418D240, D_8418D260);
     PokeIcon_RequestBackgroundForObject(arg0);
 }
 
 /* mkdraft:func_8410373C begin */
-extern void func_8003F864();
+extern void func_8003F864(SceneBackgroundRequest *);
 
 // Registers every asset table linked into the DMA table D_8418D260 (NULL terminated).
 // `index` is a leftover counter: its value is never read, and the empty block below is
 // all that is left of whatever consumed it in the original source.
 
-void func_8410373C(void) {
+void func_8410373C(SceneBackgroundRequest *arg0) { // PORT: was (void); the request passed through in a0
     s32 index = 0;
     S1_arg1_func_80019420 **table = (S1_arg1_func_80019420 **) D_8418D260;
     S1_arg1_func_80019420 *new_var;
 
-    func_8003F864();
+    func_8003F864(arg0); // PORT: was called without arguments (a0 passed through)
     while ((*table) != NULL) {
         new_var = *table;
         BattleAnim_RegisterAssetTable(new_var);
@@ -85,6 +84,7 @@ void func_8410373C(void) {
 /* mkdraft:func_8410373C end */
 
 extern unk_D_84190074* D_84190074;
+extern void MtxF_ToFixed(void *, MtxF *);
 
 /* mkdraft:func_841037A0 begin */
 void func_841037A0(MtxF* arg0) {
@@ -361,7 +361,8 @@ void ParticleGfx_BuildBillboardRotatedMatrix(MtxF* arg0, MtxF* arg1, Vec3f arg2,
 
 #define COSS(x) D_80088E50[(u16) (x) >> 4]
 #define SINS(x) D_80087E50[(u16) (x) >> 4]
-
+extern f32 D_80087E50[];
+extern f32 D_80088E50[0x1000];
 void ParticleGfx_BuildBillboardRotatedMatrixYScaled(MtxF* arg0, MtxF* arg1, Vec3f arg2, f32 arg3, s16 arg4) {
     f32 temp_fv0 = SINS(arg4);
     f32 temp_fv1 = COSS(arg4);

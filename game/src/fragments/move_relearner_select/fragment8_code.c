@@ -1,22 +1,5 @@
 #include "global.h"
 #include "fragment8.h"
-#include "56F90.h"
-#include "585D0.h"
-#include "641E0.h"
-#include "78D0.h"
-#include "C180.h"
-#include "audio_cue_dispatch.h"
-#include "fragments/menu_widget_library/fragment11.h"
-#include "47580.h"
-#include "8470.h"
-#include "4CC20.h"
-#include "3280.h"
-#include "65820.h"
-#include "4420.h"
-#include "3A00.h"
-#include "63CF0.h"
-extern void _bzero(void *, s32);
-extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: func_8004C990 is declared in port_types.h
@@ -68,6 +51,8 @@ s32 func_82F00020(u32 arg0) {
     }
 }
 
+extern u8 *func_80064800(u8 arg0);
+extern s32 Pokemon_GetMoveLearnLevelForVersion(u8 version, u8 species, u8 move, u8 level);
 
 
 void func_82F001CC(u8 *arg0, u8 *arg1, s32 arg2) {
@@ -176,6 +161,7 @@ void func_82F00580(u8 *arg0) {
     func_8004C54C(66, func_80062CE0(((u8(*)[0x58])arg0)[arg0[0xECE]][arg0[0xED0] - 31]));
 }
 
+extern void func_800226C0(s32);
 void func_82F005F8(void *arg0, s32 arg1) {
     if (arg1 == 1) {
         *(u8 *)((u8 *)(u32)arg0 + 0x1E) = 0;
@@ -188,6 +174,7 @@ void func_82F005F8(void *arg0, s32 arg1) {
     }
 }
 
+extern void func_800226C0(s32);
 
 void func_82F00644(void *arg0, s32 arg1) {
     if (arg1 != 0) {
@@ -263,9 +250,10 @@ void func_82F007C0(void *arg0, s32 arg1) {
     }
 }
 
+// PORT: D_800D0510 is declared in a header
 extern void GfxImage_FillRectangle(void *, s32, s32, s32, s32, s32);
 void func_82F00818(s32 arg0, s32 arg1, s32 arg2) {
-    GfxImage_FillRectangle(&D_800D0510, 0, 0, 0x280, 0x1E0, 0);
+    GfxImage_FillRectangle(((u8 *)D_800D0510), 0, 0, 0x280, 0x1E0, 0);
 }
 
 /* mkdraft:func_82F00860 begin */
@@ -273,6 +261,11 @@ extern f32 func_818055E0(void *, u8 *);
 extern u8 *func_818054D0(void *, u8);
 extern void WidgetResources_DrawRecords(s32, void *, void *);
 extern void WidgetResources_DrawSelection(s32, void *, void *);
+extern void func_800498C4(void);
+extern void func_800496A4(s32, s32);
+extern void func_8004972C(s32, s32, s32, s32);
+extern void func_800495BC();
+extern void func_800499EC(void);
 
 void func_82F00860(s32 arg0, void *arg1, void *arg2) {
     u8 *entry;
@@ -310,6 +303,7 @@ void func_82F00860(s32 arg0, void *arg1, void *arg2) {
 }
 /* mkdraft:func_82F00860 end */
 
+extern void func_800226C0(s32);
 void func_82F00A3C(void *arg0, s32 arg1) {
     if (arg1 < 0) {
         *(u8 *)((u8 *)(u32)arg0 + 0x1E) = 10;
@@ -338,6 +332,7 @@ void func_82F00A3C(void *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_82F00B28 begin */
+extern void func_800226C0(s32);
 extern s32 func_80062F98(u8);
 extern s32 func_80063044(u8);
 
@@ -396,6 +391,8 @@ void func_82F00B28(void *arg0, s32 arg1) {
 /* mkdraft:func_82F00B28 end */
 
 extern s32 func_80064474(u8, u16);
+extern char *func_800647C8(u8);
+extern s32 HAL_Strcmp(const s8 *, const s8 *);
 // PORT: func_8004C874 is declared in port_types.h
 // Returns the gender-symbol string shown after a Pokemon's name. func_80064474
 // returns 0 (genderless), 1 or 2 from the species byte at +0x0 and the word at
@@ -432,6 +429,11 @@ extern void func_818006FC(s32, s32, s32, f32);
 // FAKE: func_8004D998 is void in src/4CC20.c; an int-returning declaration keeps $v0 busy after
 // the call so the display-list pointers below land in $v1 as in the ROM.
 extern void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);// PORT: as defined in game/src/4CC20.c
+extern void func_800495F8();
+extern u8 func_8006397C(u8);
+extern u8 func_800639C0(u8);
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
 // 0x58-byte party records; arg1[0xECE] selects one (1-based) from the array at arg1 + 0x38.
 void func_82F00CF4(s32 arg0, u8 *arg1, s16 *arg2) {
     s16 x;
@@ -453,8 +455,8 @@ void func_82F00CF4(s32 arg0, u8 *arg1, s16 *arg2) {
     func_818006FC(x + 0xC, y + 0x68, 0x82, fade);
     func_818006FC(x + 0xC, y + 0xD8, 0x82, fade);
     if (mon[0] > 0) {
-        gSPDisplayList(D_800D0510++, D_80094E38);
-        gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, (u32)(255.0f * fade));
+        gSPDisplayList((*(Gfx **)((u8 *)D_800D0510))++, ((u8 *)D_80094E38));
+        gDPSetEnvColor((*(Gfx **)((u8 *)D_800D0510))++, 0xFF, 0xFF, 0xFF, (u32)(255.0f * fade));
         for (i = 0; i < 4; i++) {
             alpha = func_80062D98(mon[2 + i]);
             if (mon[2 + i] != 0) {
@@ -466,7 +468,7 @@ void func_82F00CF4(s32 arg0, u8 *arg1, s16 *arg2) {
             func_8004D19C(x + 0x56, y + 0x4E, func_82F00020(func_800639C0(mon[0])), 0, 0);
         }
         func_8004D998(x + 0xC, y + 0x24, (s32)arg1 + 0x248, 0, 1);
-        gSPDisplayList(D_800D0510++, D_80094F50);
+        gSPDisplayList((*(Gfx **)((u8 *)D_800D0510))++, ((u8 *)D_80094F50));
         func_800498C4();
         alpha = 255.0f * fade;
         func_8004972C(0xFF, 0xFF, 0xFF, alpha);
@@ -499,6 +501,7 @@ void func_82F00CF4(s32 arg0, u8 *arg1, s16 *arg2) {
     }
     WidgetResources_DrawSelection(arg0, (s32)arg1, (s32)arg2);
 }
+extern void func_800226C0(s32);
 void func_82F01220(void *arg0, s32 arg1) {
     if (arg1 < 0) {
         ((u8 *)arg0)[0x1E] = 1;
@@ -566,11 +569,14 @@ void func_82F012AC(s32 arg0, u8 *arg1, s16 *arg2) {
             func_8004D19C(x, y, func_82F00020(type), 0, 0);
         }
     }
-    gSPDisplayList(D_800D0510++, D_80094F50);
+    gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094F50));
     WidgetResources_DrawSelection(arg0, (s32)arg1, (s32)arg2);
 }
 extern s32 func_80062D5C(u8);
+extern s32 func_80049148();
+extern char *func_80063270(u8);
 extern u32 func_80062DD4(u8);
+extern void func_8004989C(s32);
 void func_82F01658(s32 x, s32 y, s32 arg2, f32 arg3) {
     f32 pct;
     s32 level;
@@ -611,6 +617,7 @@ void func_82F01658(s32 x, s32 y, s32 arg2, f32 arg3) {
 
 extern void WidgetResources_DrawRecords(s32, void *, void *);
 extern void WidgetResources_DrawSelection(s32, void *, void *);
+extern void func_82F01658(s32, s32, s32, f32);
 void func_82F01958(void *arg0, void *arg1, s16 *arg2) {
     s32 value;
     f32 weight;
@@ -633,6 +640,8 @@ void func_82F019CC(void *arg0, void *arg1, s16 *arg2) {
     WidgetResources_DrawSelection((s32)arg0, (s32)arg1, (s32)arg2);
 }
 
+extern s32 GbSave_GetPortAvailability(s32);
+extern void func_80057908(u8);
 extern u8 func_8005D92C(s32);
 extern s32 func_8005DF20(s32);
 
@@ -715,10 +724,14 @@ s32 func_82F01BAC(void *arg0, s32 arg1, void *arg2) {
 extern void func_8180132C(s32);
 s32 func_81801388(s32, s32);
 extern void WidgetState_Update(u8 *);
+void func_80064D28(void);
 void func_81600AF0(s32 arg0, s32 arg1, s32 arg2);
+extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_80008514 is declared in port_types.h
+extern void func_8004C8C0(s32);
 extern u8 D_446E30;
+u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
 extern u8 D_1000000[];
 extern u8 D_447D00[];
 // PORT: func_8004C09C is declared in port_types.h
@@ -726,9 +739,12 @@ s32 func_8004C4B0(s32 value);
 void WidgetTree_OpenMessagePanel_fragment4(u8 *arg0);
 void func_81801F60(u8 *arg0);
 extern u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47580.c
+extern void func_800086A4(s32);
+extern void StageFade_StartFromOpaque(s32);
 void func_81801794(void);
 extern void func_80021ED8(s32);
 s32 func_81801388(s32, s32);
+void func_80064D28(void);
 void func_81600AF0(s32 arg0, s32 arg1, s32 arg2);
 s32 func_82F01C34(s32 arg0) {
     func_80064D28();
@@ -756,6 +772,8 @@ s32 func_82F01C34(s32 arg0) {
     return arg0;
 }
 
+extern void func_80008648();
+extern void BgStage_DrawFrame();
 extern void func_818017A8();
 extern void WidgetDefinitions_Draw(s32 *);
 
@@ -780,6 +798,7 @@ void func_82F01D74(s32 arg0, s32 arg1) {
 }
 
 // PORT: StageContext_Allocate is declared in port_types.h
+u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
 s32 func_8004C4B0(s32 value);
 void WidgetTree_OpenMessagePanel_fragment4(u8 *arg0);
 void func_81801F60(u8 *arg0);
@@ -807,6 +826,8 @@ void func_82F01DC4(s32 arg0, s32 arg1) {
     func_80021ED8(0x5E);
 }
 
+extern void Gfx_FreeDisplayListBuffers();
+extern void func_80008574();
 extern void func_80047610();
 extern void func_8004C398();
 
@@ -822,6 +843,10 @@ void func_82F01EC8(s32 arg0, s32 arg1) {
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern void *func_81600E28(void *pool, s32 arg1, s32 count);// PORT: as defined in game/src/fragments/menu_widget_library/fragment11_D7BC0.c
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
+extern s32 func_82F01BAC(void *, s32, void *);
+extern void func_82F01DC4(s32, s32);
+extern void func_82F01D74(s32, s32);
+extern void func_82F01EC8(s32, s32);
 // PORT: main_pool_pop_state is declared in main_pool.h
 s32 fragment8_main(s32 arg0, s32 arg1) {
     s32 state;

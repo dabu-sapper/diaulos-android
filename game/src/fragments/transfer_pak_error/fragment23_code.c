@@ -76,6 +76,8 @@ void func_82A00020(void)
 }
 /* mkdraft:func_82A00020 end */
 
+extern s32 func_800506A4(UiImageNode *arg0); // PORT: as defined in src/4F800.c
+// PORT: func_80050578 is declared by the port (merge)
 s32 func_82A00178(s32 arg0, u8 *arg1) {
     if ((arg0 != 0) && (arg0 == 1) && (func_800506A4(arg1) != 0)) {
         func_80050578(arg1, D_82A01898[guRandom() & 3]);

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "port_endian.h"
 #include "4C2E0.h"
 #include "4420.h"
 #include "4CC20.h"
@@ -10,6 +11,24 @@
 // PORT: main_pool_push_state is declared in main_pool.h
 s32 func_800356CC(s32 arg0);
 // PORT: func_8004C4A4 is declared in port_types.h
+extern u8 *func_800042C0(u8 *, u8 *, s32, s32);
+
+// The species model table D_801270B0: 0xFD rows of 16 bytes (s16 scale x100 at 0, u8 at 2 and 3, s32 at 4, two s16 at 8
+// and 0xA, a packed u32 vector at 0xC). PORT: the ROM file is big-endian; swap each row's fields to host order once at
+// load so the accessors below read and write native values.
+static void Port_SwapSpeciesTable(void) {
+    u8 *row = &D_801270B0;
+    s32 i;
+
+    for (i = 0; i < 0xFD0 / 16; i++, row += 16) {
+        *(u16 *)(row + 0x0) = Port_ReadBE16(row + 0x0);
+        *(u32 *)(row + 0x4) = Port_ReadBE32(row + 0x4);
+        *(u16 *)(row + 0x8) = Port_ReadBE16(row + 0x8);
+        *(u16 *)(row + 0xA) = Port_ReadBE16(row + 0xA);
+        *(u32 *)(row + 0xC) = Port_ReadBE32(row + 0xC);
+    }
+}
+
 s32 func_8004B6E0(void) {
     s32 pad_frame[2];
     s32 sp1C;
@@ -22,6 +41,7 @@ s32 func_8004B6E0(void) {
     func_8004C4A4();
     main_pool_push_state(0x504D4442);
     _bcopy(func_800042C0((u8 *) sp1C, sp18, 0, 0), &D_801270B0, 0xFD0);
+    Port_SwapSpeciesTable();
     main_pool_pop_state(0x504D4442);
     return 0;
 }
@@ -89,10 +109,10 @@ s16 func_8004B920(s32 arg0, s32 arg1) {
     if (value >= 0) {
         switch (arg1) {
         case 0:
-            result = ((unk_D_801270B0 *)&D_801270B0)[value].unk_08;
+            result = *(s16 *)((u8 *)D_801270B8 + (value * 16));
             break;
         case 1:
-            result = ((unk_D_801270B0 *)&D_801270B0)[value].unk_0A;
+            result = *(s16 *)((u8 *)D_801270BA + (value * 16));
             break;
         }
         }
@@ -152,25 +172,27 @@ u8 *func_8004BA70(s32 arg0) {
     return result;
 }
 
-f32 func_8004BAE8(s32 arg0, s32 arg1) {
+// The icon pose table (func_8004BA70) is ROM data: 12-byte big-endian rows of
+// s16 scale (percent), s16 unk_02, u32 packed 10-bit rotation, u8 frame.
+f32 func_8004BAE8(u8 *arg0, s32 arg1) {
     f32 result = 1.0f;
     s32 value = func_8004B754(arg1);
-    if ((arg0 != 0) && (value >= 0)) {
-        result = (f32)(value + (unk_func_8004BAE8 *)arg0)->unk_00 / 100;
+    if ((arg0 != NULL) && (value >= 0)) {
+        result = (f32)(s16)Port_ReadBE16(arg0 + value * 0xC) / 100;
     }
     return result;
 }
 
-s16 func_8004BB58(s32 arg0, s32 arg1) {
+s16 func_8004BB58(u8 *arg0, s32 arg1) {
     s16 result = 0;
     s32 value = func_8004B754(arg1);
-    if ((arg0 != 0) && (value >= 0)) {
-        result = (value + (unk_func_8004BAE8 *)arg0)->unk_02;
+    if ((arg0 != NULL) && (value >= 0)) {
+        result = (s16)Port_ReadBE16(arg0 + value * 0xC + 2);
     }
     return result;
 }
 
-s32 func_8004BBA8(s32 arg0, s32 arg1, Vec3f *arg2) {
+s32 func_8004BBA8(u8 *arg0, s32 arg1, Vec3f *arg2) {
     s32 result = 0;
     s32 value;
     u32 packed;
@@ -178,21 +200,22 @@ s32 func_8004BBA8(s32 arg0, s32 arg1, Vec3f *arg2) {
 
     value = func_8004B754(arg1);
     *arg2 = D_800948D0;
-    if ((arg0 != 0) && (value >= 0)) {
-        vec.x = (s16)((value + (unk_func_8004BAE8 *)arg0)->unk_04 >> 16) >> 6;
-        vec.y = (s16)((value + (unk_func_8004BAE8 *)arg0)->unk_04 >> 6) >> 4;
-        vec.z = (s16)((value + (unk_func_8004BAE8 *)arg0)->unk_04 << 6) >> 6;
+    if ((arg0 != NULL) && (value >= 0)) {
+        packed = Port_ReadBE32(arg0 + value * 12 + 4);
+        vec.x = (s16)(packed >> 16) >> 6;
+        vec.y = (s16)(packed >> 6) >> 4;
+        vec.z = (s16)(packed << 6) >> 6;
         Vec3f_FromVec3s(arg2, &vec);
         result = 1;
     }
     return result;
 }
 
-s32 func_8004BC6C(s32 arg0, s32 arg1) {
+s32 func_8004BC6C(u8 *arg0, s32 arg1) {
     s16 result = 0;
     s32 value = func_8004B754(arg1);
-    if ((arg0 != 0) && (value >= 0)) {
-        result = (value + (unk_func_8004BAE8 *)arg0)->unk_08;
+    if ((arg0 != NULL) && (value >= 0)) {
+        result = arg0[value * 0xC + 8];
     }
     return result;
 }
@@ -226,10 +249,10 @@ void func_8004BDB0(s32 arg0, s32 arg1, s16 arg2) {
     if (value >= 0) {
         switch (arg1) {
         case 0:
-            ((unk_D_801270B0 *)&D_801270B0)[value].unk_08 = arg2;
+            *(s16 *)((u8 *)D_801270B8 + (value << 4)) = arg2;
             break;
         case 1:
-            ((unk_D_801270B0 *)&D_801270B0)[value].unk_0A = arg2;
+            *(s16 *)((u8 *)D_801270BA + (value << 4)) = arg2;
             break;
         }
     }
@@ -249,6 +272,7 @@ void func_8004BE50(void) {
 
     temp_v0 = func_800356CC(0xA);
     Dma_CopyChunks(&D_801270B0, temp_v0, temp_v0 + 0xFD0);
+    Port_SwapSpeciesTable();
 }
 
 void func_8004BE84(s32 arg0, s32 arg1, f32 arg2) {

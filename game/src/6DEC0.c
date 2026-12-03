@@ -46,7 +46,7 @@ extern u8 D_81600000[]; extern u8 D_81800000[]; extern u8 D_82800000[]; extern u
 extern u8 fragment4_ROM_START[]; extern u8 fragment5_ROM_START[]; extern u8 fragment10_ROM_START[]; extern u8 fragment11_ROM_START[]; extern u8 fragment12_ROM_START[];
 extern u8 fragment29_ROM_START[]; extern u8 fragment30_ROM_START[]; extern u8 fragment40_ROM_START[]; extern u8 fragment41_ROM_START[]; extern u8 fragment88_ROM_START[];
 /* PORT: main_pool_push_state is declared in main_pool.h */ /* PORT: main_pool_pop_state is declared in main_pool.h */ void Fragment_Load(s32, void *, void *);
-s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *); void func_80064C94(s32); s32 func_80064C88(void);
+/* PORT: Fragment_LoadAndCall is declared in port_types.h */ void func_80064C94(s32); s32 func_80064C88(void);
 
 
 extern u8 fragment30_ROM_START[];

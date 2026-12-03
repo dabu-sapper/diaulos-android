@@ -88,7 +88,7 @@ s32 Type_ChartIndexToId(s32 arg0) {
     return 0;
 }
 // PORT: func_8004C874 is declared in port_types.h
-s32 func_80063270(u8 arg0) {
+char *func_80063270(u8 arg0) {
     void *result; // PORT: a pointer (was 32-bit)
     if (arg0 < 0x1C) {
         result = func_8004C874(0xC, D_80097FD8[Type_IdToChartIndex(arg0)]);
@@ -96,7 +96,7 @@ s32 func_80063270(u8 arg0) {
             return result;
         }
     }
-    return (s32)D_800A5090;
+    return (char *)D_800A5090;
 }
 
 

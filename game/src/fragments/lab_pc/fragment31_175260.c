@@ -241,6 +241,7 @@ extern u8 func_80062DD4(u8);
 //@src/638E0.c
 extern s32 func_80062E10(u8); // FAKE: declared s32 (real return type u8, //@src/638E0.c); diff score 8 with the u8 prototype.
 extern s32 *func_80062CE0(u8 arg0);// PORT: as defined in game/src/638E0.c
+extern char *func_80063270(u8);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 
 

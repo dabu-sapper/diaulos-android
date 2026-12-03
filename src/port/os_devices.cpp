@@ -330,6 +330,14 @@ u32 port_rom_read_u32(u32 off) {
     return ((u32)gRom[off] << 24) | ((u32)gRom[off + 1] << 16) | ((u32)gRom[off + 2] << 8) | gRom[off + 3];
 }
 
+// The debug menu replaces the options menu (65820.c Game_State11_DebugMenu) when the ROM carries jrra's debug menu
+// patch (its `j 0x8007A8A4` at ROM 0x65A44, the start of Game_State11_Options) or the "Debug menu" enhancement
+// (gEnhancements.DebugMenu) is on.
+extern "C" int32_t CVarGetInteger(const char* name, int32_t defaultValue);
+extern "C" s32 Port_DebugMenuEnabled(void) {
+    return port_rom_read_u32(0x65A44) == 0x0801EA29 || CVarGetInteger("gEnhancements.DebugMenu", 0) != 0;
+}
+
 // osVirtualToPhysical: libultraship's (libultra/os_vm.cpp, the same identity mapping); a second copy here is a
 // duplicate symbol for COFF lld, which links both archive members
 
@@ -492,11 +500,15 @@ extern "C" void Port_ProcessControllerInitRequests(void) {
         // controller mappings must never be read by polling while initialization is changing them.
         int32_t result = LUS_osContInit(request->mq, request->bits, request->status);
         // libultraship sets only the port bits. Stadium 2 also checks each port's status type (func_8000644C keeps a
-        // port only when it reports a standard controller), so report one on every connected port.
+        // port only when it reports a standard controller), so report one on every connected port, and no response
+        // on the others as the PIF does (the Free Battle player choices are offered by each port's err_no).
         for (int i = 0; i < 4; i++) {
             if (*request->bits & (1 << i)) {
                 request->status[i].type = CONT_TYPE_NORMAL;
                 request->status[i].err_no = 0;
+            } else {
+                request->status[i].type = 0;
+                request->status[i].err_no = CONT_NO_RESPONSE_ERROR;
             }
         }
         request->completion.set_value(result);

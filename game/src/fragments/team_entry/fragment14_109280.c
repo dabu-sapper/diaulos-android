@@ -90,7 +90,7 @@ extern f32 (*D_8160BD18)(f32, u8 *);
 extern f32 (*D_8160BD1C)(f32);
 
 
-f32 func_81311368(u8 *arg0, s16 *arg1) {
+f32 func_81311368(Frag14State *arg0, s16 *arg1) {
     f32 scale;
     u8 *p;
     f32 h;
@@ -99,17 +99,17 @@ f32 func_81311368(u8 *arg0, s16 *arg1) {
     f32 prod;
 
     scale = 0.0f;
-    p = arg0;
-    if ((*(s32 *)arg0 != 0) && (arg0[0x18] != 0)) {
-        if (*(f32 *)(arg0 + 4) > 0.0f) {
-            if (*(f32 *)(arg0 + 4) < 16) {
-                scale = *(f32 *)(arg0 + 4) / 16;
+    p = (u8 *)arg0;
+    if ((arg0->owner != NULL) && (arg0->status != 0)) {
+        if (arg0->unk_04 > 0.0f) {
+            if (arg0->unk_04 < 16) {
+                scale = arg0->unk_04 / 16;
             } else {
                 scale = 1.0f;
             }
         }
     }
-    D_8160BD18(scale, arg1);
+    D_8160BD18(scale, (u8 *)arg1);
     w = D_8160BD1C(scale);
 
     h = (f32)*(s16 *)(p + 0x16);
@@ -185,8 +185,11 @@ void func_813114B8(Frag14State *arg0, s16 arg1) {
                   ((Frag14EntryExt *)arg0->owner->entries)[arg1].unk_06, str);
 }
 /* mkdraft:func_813114B8 end */
-
 extern void Fragment11_DrawThickPanelFrame(s32, s32, s32, s32);
+extern void func_81608044(s32, s32, s32, s32, f32, s32 *);
+extern void func_800498C4(void);
+extern void func_8004989C(s32);
+extern void func_800499EC(void);
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004CA24(void *);
 // PORT: func_8004D19C is declared in port_types.h
@@ -213,7 +216,7 @@ void func_81311650(Frag14State *arg0, void *arg1) {
     if (func_81600DA8(arg1, arg0) == 0) {
         return;
     }
-    alpha = 1.0f - func_81311368((u8 *)arg0, rect);
+    alpha = 1.0f - func_81311368(arg0, rect);
     Fragment11_DrawThickPanelFrame(rect[0], rect[1], rect[2], rect[3]);
     func_81608044(rect[0] + 8, rect[1] + 8, rect[2] - 0x13, rect[3] - 0x13, alpha,
                   (s32 *)(D_81312170 + *(s8 *)record * 3));
@@ -233,9 +236,9 @@ void func_81311650(Frag14State *arg0, void *arg1) {
         // loads and the addu of the product last (any other order scores 205-360).
         func_81608918(arg0->box_x + record->unk_12 - 42,
                       arg0->box_y + record->unk_10 + record->line_height * arg0->index,
-                      (f32 *)((u8 *)arg0 + 8));
+                      (f32 *)&arg0->unk_08);
     }
-    if (*(s32 *)((u8 *)record + 4) != 0) {
+    if (record->unk_04 != 0) {
         void *gfx;
         gfx = (void *)func_8004C990(0x11B, 0);
         gSPDisplayList(D_800D0510++, D_80094E38);
@@ -251,7 +254,7 @@ void func_81311650(Frag14State *arg0, void *arg1) {
 
 
 
-void func_81311894(u8 *arg0) {
+void func_81311894(Frag14State *arg0) {
     s16 count;
     s32 spare; // FAKE: unused word at 0x20(sp); keeps the frame at 0x28
     u16 flags;
@@ -261,76 +264,76 @@ void func_81311894(u8 *arg0) {
 
     record = (Frag14Record *)*(void **)arg0;
     count = record->entry_count;
-    if (*(s8 *)(arg0 + 0x1A) >= 0) {
-        entry = ((u8 *)D_800CE060) + *(s8 *)(arg0 + 0x1A) * 0x28;
+    if (arg0->unk_1A >= 0) {
+        entry = ((u8 *)D_800CE060) + arg0->unk_1A * 0x28;
         flags = *(u16 *)(entry + 0xC);
         if (*(u16 *)(entry + 0xC) & 0x8000) {
-            s16 idx = ((Frag14State *)arg0)->index;
-            ((Frag14State *)arg0)->status = 3;
+            s16 idx = arg0->index;
+            arg0->status = 3;
             if (idx >= 0) {
-                func_800226C0(*(u16 *)((u8 *)((Frag14State *)arg0)->owner->entries + idx * 8 + 2));
+                func_800226C0(arg0->owner->entries[idx].sfx);
             }
         } else if (*(u16 *)(entry + 0xC) & 0x4000) {
-            func_800226C0(*(u16 *)((u8 *)record + 0x1A));
-            ((Frag14State *)arg0)->index = -1;
-            ((Frag14State *)arg0)->status = 3;
+            func_800226C0(record->cancelSfx);
+            arg0->index = -1;
+            arg0->status = 3;
         }
-        if (((Frag14State *)arg0)->unk_1C != 0) {
+        if (arg0->unk_1C != 0) {
             if (flags & 0x800) {
                 func_800226C0(1);
-                ((Frag14State *)arg0)->index = ((Frag14State *)arg0)->index - 1;
-                if (((Frag14State *)arg0)->index < 0) {
-                    ((Frag14State *)arg0)->index = count - 1;
+                arg0->index = arg0->index - 1;
+                if (arg0->index < 0) {
+                    arg0->index = count - 1;
                 }
             } else if (flags & 0x400) {
                 func_800226C0(1);
-                ((Frag14State *)arg0)->index = ((Frag14State *)arg0)->index + 1;
-                if (((Frag14State *)arg0)->index >= count) {
-                    ((Frag14State *)arg0)->index = 0;
+                arg0->index = arg0->index + 1;
+                if (arg0->index >= count) {
+                    arg0->index = 0;
                 }
             }
         }
     }
-    *(f32 *)(arg0 + 4) = 16.0f;
+    arg0->unk_04 = 16.0f;
 }
 /* mkdraft:func_81311894 end */
 
-void func_813119E4(u8 *arg0) {
+extern f32 func_816092FC(void);
+void func_813119E4(Frag14State *arg0) {
     f32 step = func_816092FC();
-    *(f32 *)(arg0 + 4) += step;
-    if (*(f32 *)(arg0 + 4) >= 16.0f) {
-        *(f32 *)(arg0 + 4) = 16.0f;
-        arg0[0x18] = 2;
+    arg0->unk_04 += step;
+    if (arg0->unk_04 >= 16.0f) {
+        arg0->unk_04 = 16.0f;
+        arg0->status = 2;
     }
 }
 
-void func_81311A3C(u8 *arg0) {
+void func_81311A3C(Frag14State *arg0) {
     f32 step = func_816092FC();
-    *(f32 *)(arg0 + 4) -= step;
-    if (*(f32 *)(arg0 + 4) <= 0.0f) {
-        *(f32 *)(arg0 + 4) = 0.0f;
-        arg0[0x18] = 4;
+    arg0->unk_04 -= step;
+    if (arg0->unk_04 <= 0.0f) {
+        arg0->unk_04 = 0.0f;
+        arg0->status = 4;
     }
 }
 
-void func_81311A90(u8 *arg0) {
-    *(f32 *)(arg0 + 4) = 0.0f;
+void func_81311A90(Frag14State *arg0) {
+    arg0->unk_04 = 0.0f;
 }
 
-void func_81311A9C(u8 *arg0) {
-    *(s32 *)(arg0 + 0) = 0;
-    *(f32 *)(arg0 + 4) = 0.0f;
+void func_81311A9C(Frag14State *arg0) {
+    arg0->owner = NULL;
+    arg0->unk_04 = 0.0f;
 }
-
-void func_81311AAC(u8 *arg0, void *arg1) {
+void func_81311AAC(Frag14State *arg0, void *arg1) {
     s32 flag = 0;
     s16 rect[4];
 
-    if (*(s32 *)arg0 != 0) {
-        switch (arg0[0x18]) {
+    if (arg0->owner != NULL) {
+        switch (arg0->status) {
         case 2:
             func_81311894(arg0);
-            flag = *(s32 *)(arg0 + 0x1C);
+            flag = arg0->unk_1C;
             break;
         case 1:
             func_813119E4(arg0);
@@ -354,42 +357,42 @@ void func_81311AAC(u8 *arg0, void *arg1) {
     }
 }
 
-void func_81311B98(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
+void func_81311B98(Frag14State *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 sp20 = arg2;
 
     func_813110F0(arg0, arg1, arg3);
-    switch (arg0[0x18]) {
+    switch (arg0->status) {
         case 2:
-            *(f32 *)(arg0 + 4) = 16.0f;
+            arg0->unk_04 = 16.0f;
             return;
         case 0:
         case 4:
-            *(f32 *)(arg0 + 4) = 0.0f;
+            arg0->unk_04 = 0.0f;
             break;
         case 1:
         case 3:
             break;
     }
-    arg0[0x18] = 1;
-    arg0[0x19] = 0;
-    arg0[0x1A] = sp20;
+    arg0->status = 1;
+    arg0->index = 0;
+    arg0->unk_1A = sp20;
 }
 
-void func_81311C18(u8 *arg0) {
-    *(s8 *)(arg0 + 0x19) = -1;
-    switch (arg0[0x18]) {
+void func_81311C18(Frag14State *arg0) {
+    arg0->index = -1;
+    switch (arg0->status) {
         case 0:
         case 4:
-            *(f32 *)(arg0 + 4) = 0.0f;
+            arg0->unk_04 = 0.0f;
             return;
         case 2:
-            *(f32 *)(arg0 + 4) = 16.0f;
+            arg0->unk_04 = 16.0f;
             break;
         case 1:
         case 3:
             break;
     }
-    arg0[0x18] = 3;
+    arg0->status = 3;
 }
 
 s32 func_81311C70(void *arg0, void *arg1, s32 arg2, s32 arg3) {
@@ -413,15 +416,15 @@ s32 func_81311C70(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
-void func_81311CFC(void *arg0) {
-    (*(s32 *)((u8 *)(arg0) + (0))) = 0;
-    (*(s8 *)((u8 *)(arg0) + (0x19))) = -1;
-    (*(s8 *)((u8 *)(arg0) + (0x1A))) = 0;
-    (*(s8 *)((u8 *)(arg0) + (0x18))) = 0;
-    (*(s16 *)((u8 *)(arg0) + (0x10))) = 0;
-    (*(s16 *)((u8 *)(arg0) + (0x12))) = 0;
-    (*(s16 *)((u8 *)(arg0) + (0x14))) = 0;
-    (*(s16 *)((u8 *)(arg0) + (0x16))) = 0;
-    (*(f32 *)((u8 *)(arg0) + (4))) = 0.0f;
-    (*(f32 *)((u8 *)(arg0) + (8))) = 0.0f;
+void func_81311CFC(Frag14State *arg0) {
+    arg0->owner = NULL;
+    arg0->index = -1;
+    arg0->unk_1A = 0;
+    arg0->status = 0;
+    arg0->box_x = 0;
+    arg0->box_y = 0;
+    arg0->box_width = 0;
+    arg0->box_height = 0;
+    arg0->unk_04 = 0.0f;
+    arg0->unk_08 = 0.0f;
 }

@@ -65,6 +65,8 @@ void func_8AF0F1A0(s32 mode, void *record) {
     }
 }
 
+extern u8 *func_80063BB8(u8);
+extern u8 func_80062D98(u8);
 extern u8 *func_8AF12410(u8 *, s16);
 
 void func_8AF0F220(u8 code) {
@@ -104,7 +106,10 @@ extern void func_8AF0F220(u8);
 
 extern void func_8004C4B0();
 extern s32 func_8004C8C0(s32);
+extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
+extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct FontItemGroup array (47580.h)
 // PORT: func_8004C990 is declared in port_types.h
+extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
 extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 extern s32 func_8AC00FAC(u8);
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
@@ -509,7 +514,9 @@ void func_8AF102AC(s16 x, s16 y, u8 *image) { \
 }
 
 struct B4410State;
-extern s32 func_8004410C(struct B4410State *, s32);
+extern u8 *func_8004410C(struct B4410State *, s32); // PORT: returns the icon image (44300.c)
+extern Gfx *D_800D0510;
+extern Gfx D_80094E38[];
 
 void func_8AF1043C(void) {
     s32 i;

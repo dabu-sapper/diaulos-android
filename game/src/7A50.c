@@ -54,7 +54,9 @@ void GfxImage_Initialize(GfxImage *arg0, s32 fmt, s32 size, s32 width, s32 heigh
     arg0->fmt = fmt; arg0->size = size; arg0->width = width; arg0->height = height; arg0->img_p = (u8 *)((img_p + 0x3F) & ~0x3F); arg0->depth_p = NULL; }
 
 // PORT: main_pool_alloc is declared in main_pool.h
-void *func_800071A4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) { void *result; s32 bytes; u32 doubled; doubled = (arg2 * arg3) * 2; switch (arg1) { case 0: bytes = (arg2 * arg3 + 1) / 2; break; case 1: bytes = arg2 * arg3; break; case 2: bytes = doubled; break; case 3: bytes = arg2 * arg3 * 4; break; } result = main_pool_alloc(bytes + 0x50, arg4); if (result != NULL) GfxImage_Initialize(result, arg0, arg1, arg2, arg3, (uintptr_t)((u8 *)result + 0x10)); /* PORT: was (u32) */ return result; }
+void *func_800071A4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) { void *result; s32 bytes; u32 doubled; doubled = (arg2 * arg3) * 2; switch (arg1) { case 0: bytes = (arg2 * arg3 + 1) / 2; break; case 1: bytes = arg2 * arg3; break; case 2: bytes = doubled; break; case 3: bytes = arg2 * arg3 * 4; break; } result = main_pool_alloc(bytes + sizeof(GfxImage) + 0x40, arg4); if (result != NULL) GfxImage_Initialize(result, arg0, arg1, arg2, arg3, (uintptr_t)((u8 *)result + sizeof(GfxImage))); /* PORT: was (u32) */ return result; }
+// PORT: the pixels start after the host GfxImage (0x18 bytes; the N64's is 0x10, hence its 0x10 and 0x50): with +0x10
+// an image whose block sat 64-byte aligned had its pixels over its own depth_p
 
 // PORT: typed through GfxImage (was a u32 store at +0xC, which on the host is the high half of img_p)
 void GfxImage_AttachDepthBuffer(u8 *arg0, u8 *arg1) {

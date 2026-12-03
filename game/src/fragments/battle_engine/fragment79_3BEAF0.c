@@ -28,7 +28,8 @@ void func_8414F268(void *arg0) {
 }
 
 /* mkdraft:func_8414F2F4 begin */
-extern u8 *D_841951F8[];
+extern u8 func_84154B24(void);
+extern u8 *func_8414C960(u8);
 
 // Stores the magnitude at +0x14 of arg0, negated, at +0x18: scaled by (level + 10) / 255
 // when the level is below 0x80, stored unscaled otherwise. The level is the largest of the
@@ -170,7 +171,9 @@ void func_8414F6D0(void *arg0) {
 }
 
 /* mkdraft:func_8414F748 begin */
-extern u8 *D_841951F8[];
+extern u8 func_84154B24(void);
+extern s32 func_84126440(u8 arg0);
+extern u8 *func_8414C960(u8 arg0);
 
 // Averages the s32 fields at +0x1C and +0x20 of each qualifying move's D_8419D7C0
 // record (func_8414C960) over the party record at D_84195208[side], then adds that

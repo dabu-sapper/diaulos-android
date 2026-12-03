@@ -74,7 +74,8 @@ s16 func_80064CDC(void) {
 }
 
 void Port_FragmentFree(uintptr_t romStart);
-s32 Fragment_LoadAndCall(s32 arg0, u8* romStart, u8* romEnd, u32 arg3, u32 arg4) {
+// PORT: arg3/arg4 are pointer-wide: fragment entries receive pointers in them (Game_State02_Run passes &sp30)
+s32 Fragment_LoadAndCall(s32 arg0, void* romStart, void* romEnd, uintptr_t arg3, uintptr_t arg4) {
     s32 result;
     S1_FragmentEntry func;
 
@@ -95,7 +96,7 @@ void func_80064D28(void) { Cont_StartReadInputs(); func_80005F0C(); func_80049ED
 
 extern void Display_ClearFramebufferLine(s32);
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 void Game_ShutdownAndLoadFragment(s32 arg0, s32 arg1) {
     osViBlack(1U);
     GbTower_PowerOffAllPaks();
@@ -127,8 +128,123 @@ s32 func_80064E38(void) {
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
 extern u8 fragment22_ROM_START;
+// PORT: the debug menu (jrra's "Pokemon Stadium 2 Debug Menu Patch v1", 2019). The US ROM keeps the debug menu
+// (fragment 68) and its tools, but the code that ran the chosen tool is gone. jrra's patch replaces the first
+// instruction of Game_State11_Options with a jump to a new driver written over unused libultra code (ROM
+// 0x7B4A4-0x7B959, 0x8007A8A4). This is that driver in C, read from the patched ROM. It runs instead of the options
+// menu when the ROM carries the patch (Port_DebugMenuEnabled, ROM word 0x65A44) or the "Debug menu" enhancement is on.
+typedef struct DebugMenuFragment {
+    s32 slot;   // the fragment's segment: ((vram & 0x0FF00000) >> 20) - 0x10
+    u32 romStart;
+    u32 romEnd;
+} DebugMenuFragment;
+
+static const DebugMenuFragment sDebugMenuFragments[] = {
+    { 0x70, 0x166040, 0x16D4D0 }, // fragment29 (pokemon_lab_support)
+    { 0x7A, 0x1DA2E0, 0x1DC1D0 }, // fragment39 (lab_common_support)
+    { 0x7C, 0x1E2E90, 0x1E4D70 }, // fragment41 (debug_clock_editor)
+    { 0x7D, 0x1E4D70, 0x1E59F0 }, // fragment42 (debug_item_editor)
+    { 0xE0, 0x357D20, 0x358830 }, // fragment68 (debug_menu)
+    { 0xE1, 0x358830, 0x35DD90 }, // fragment69 (debug_model_viewer)
+    { 0xE2, 0x35DD90, 0x35E900 }, // fragment70 (debug_screen_viewer)
+    { 0xE3, 0x35E900, 0x35FC90 }, // fragment71 (debug_backup_editor)
+    { 0xE4, 0x35FC90, 0x362890 }, // fragment72 (debug_creating_icon)
+    { 0xE5, 0x362890, 0x363590 }, // fragment73 (debug_music_room)
+    { 0xE6, 0x363590, 0x364500 }, // fragment74 (debug_trainer_viewer)
+    { 0xE7, 0x3667F0, 0x3690C0 }, // fragment76 (debug_ai_editor)
+    { 0xE8, 0x3690C0, 0x36DD90 }, // fragment77 (debug_pokemon_editor)
+    { 0xE9, 0x36DD90, 0x36F890 }, // fragment78 (debug_gb_sram_editor)
+    { 0xEA, 0x364500, 0x3667F0 }, // fragment75 (debug_ogawanoyu)
+    { 0xEB, 0x0D0480, 0x0D4C30 }, // fragment9 (debug_registered_pokemon_editor)
+    { 0xEC, 0x42F160, 0x4320C0 }, // fragment84 (debug_making_vs)
+    { 0xED, 0x4320C0, 0x434720 }, // fragment85 (debug_message_debug)
+    { 0xEE, 0x165EC0, 0x166040 }, // fragment28 (room_of_legend)
+};
+
+// The debug menu's choices (fragment 68 returns 1-16; 0 leaves): the tool's segment and whether it needs a
+// Transfer Pak on controller 1 (otherwise the choice does nothing). 14 has no tool ("Room of Legend").
+static const u8 sDebugMenuChoices[16][2] = {
+    { 0x00, 0 }, { 0xE1, 0 }, { 0xE2, 0 }, { 0xE8, 0 }, { 0xE9, 1 }, { 0xEA, 0 }, { 0xE7, 0 }, { 0xE3, 0 },
+    { 0xE4, 0 }, { 0xE5, 0 }, { 0xE6, 0 }, { 0xEB, 0 }, { 0xEC, 0 }, { 0xED, 0 }, { 0x00, 0 }, { 0x7C, 0 },
+};
+
+static const DebugMenuFragment* DebugMenu_FindFragment(s32 slot) {
+    u32 i;
+
+    for (i = 0; i < sizeof(sDebugMenuFragments) / sizeof(sDebugMenuFragments[0]); i++) {
+        if (sDebugMenuFragments[i].slot == slot) {
+            return &sDebugMenuFragments[i];
+        }
+    }
+    return NULL;
+}
+
+static void DebugMenu_LoadFragment(s32 slot) {
+    const DebugMenuFragment* f = DebugMenu_FindFragment(slot);
+
+    if (f != NULL) {
+        Fragment_Load(f->slot, (u8*)(uintptr_t)f->romStart, (u8*)(uintptr_t)f->romEnd);
+    }
+}
+
+static s32 DebugMenu_RunFragment(s32 slot, s32 arg0, s32 arg1) {
+    const DebugMenuFragment* f = DebugMenu_FindFragment(slot);
+
+    if (f == NULL) {
+        return 0;
+    }
+    return Fragment_LoadAndCall(f->slot, (u8*)(uintptr_t)f->romStart, (u8*)(uintptr_t)f->romEnd, arg0, arg1);
+}
+
+extern s32 func_8005D8C0(void); // the controllers with a Game Boy Game Pak in a Transfer Pak (bit 0 = controller 1)
+extern s32 Port_DebugMenuEnabled(void);
+extern void Audio_RequestIfChanged(s32);
+
+// jrra's driver (0x8007AAD8). (It also tells a development board's host which tool runs, through PI registers at
+// 0x18000200 when 0x180002EC reads "UDEV"; a retail cartridge never does, so that is left out.)
+static void Game_State11_DebugMenu(void) {
+    s32 choice = 0;
+
+    for (;;) {
+        Audio_RequestIfChanged(0x29);
+        main_pool_push_state(0x6462736C); // 'dbsl'
+        choice = DebugMenu_RunFragment(0xE0, choice, 0);
+        main_pool_pop_state(0x6462736C);
+        if (choice == 0) {
+            Game_SetState(2);
+            return;
+        }
+        if (choice < 0) {
+            continue;
+        }
+        if (choice < 16) {
+            if (sDebugMenuChoices[choice][0] == 0) {
+                continue;
+            }
+            if (sDebugMenuChoices[choice][1] != 0 && !(func_8005D8C0() & 1)) {
+                continue;
+            }
+            DebugMenu_RunFragment(sDebugMenuChoices[choice][0], 0, 0);
+        } else if (choice == 16) {
+            // the item editor fills the Game Boy game's item cases: it needs the lab's libraries loaded first
+            if (func_8005D8C0() & 1) {
+                main_pool_push_state(0x6974656D); // 'item'
+                DebugMenu_LoadFragment(0x70);
+                DebugMenu_LoadFragment(0x7A);
+                DebugMenu_RunFragment(0x7D, 0, 0);
+                main_pool_pop_state(0x6974656D);
+            }
+        }
+    }
+}
+
 void Game_State11_Options(void) {
     s32 sp24;
+
+    if (Port_DebugMenuEnabled()) { // PORT
+        Game_State11_DebugMenu();
+        return;
+    }
 
     main_pool_push_state(0x6F70746E);
     sp24 = Fragment_LoadAndCall(((u32) ((s32) &D_82700000 & 0x0FF00000) >> 0x14) - 0x10, &fragment22_ROM_START, fragment23_ROM_START, 0U, 0U);

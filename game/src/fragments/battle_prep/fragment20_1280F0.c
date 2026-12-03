@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment20.h"
+extern Func826002BCState *D_82615324; // PORT: before its first use (merge)
 #include "3280.h"
 #include "4420.h"
 #include "47580.h"
@@ -17,7 +18,7 @@ extern void _bzero(void *arg0, s32 arg1);
 extern s32 func_80054CC4(u8 *arg0, u8 *arg1);// PORT: as defined in game/src/517E0.c
 
 
-void func_82600020(u8 *arg0) {
+void func_82600020(BattlePrepContext *arg0) {
     void *archive; // PORT: a pointer (was 32-bit)
     u8 *desc;
     s32 flag;
@@ -29,36 +30,36 @@ void func_82600020(u8 *arg0) {
     {
         s16 n = *(s16 *)((u8 *)D_82615324 + 4);
         if (n >= 0) {
-            *(void **)(arg0 + 0xC) = func_80004B4C(archive, n);
+            arg0->table = func_80004B4C(archive, n);
         } else {
-            *(u32 *)(arg0 + 0xC) = 0;
+            arg0->table = NULL;
         }
     }
-    *(u32 *)(arg0 + 0xAC) = 0;
+    arg0->altTable = NULL;
     if ((*(u16 *)((u8 *)D_82615324 + 8) & 0xFF00) == 0x700 &&
         *(u8 *)((u8 *)D_82615324 + 0x7C) == 3) {
         flag = 1;
     }
     if (flag != 0) {
-        *(void **)(arg0 + 0xAC) = func_80004B4C(archive, 5);
+        arg0->altTable = func_80004B4C(archive, 5);
     }
-    *(void **)arg0 = D_82615324;
-    *(s16 *)(arg0 + 0x16) = *(s16 *)((u8 *)D_82615324 + 0x88);
-    if (*(void **)(arg0 + 0xC) != 0) {
+    arg0->state = (u8 *)D_82615324;
+    arg0->cursor = *(s16 *)((u8 *)D_82615324 + 0x88);
+    if (arg0->table != NULL) {
         if (func_8006AFB4(*(s16 *)((u8 *)D_82615324 + 4)) == 1) {
-            *(s16 *)(arg0 + 0x14) = (*(u8 **)(arg0 + 0xC))[0] / 2;
-            for (i = 0; i < *(s16 *)(arg0 + 0x14); i++) {
-                *(s16 *)(arg0 + 0x18 + i * 2) = i * 2 + 1;
+            arg0->rowCount = arg0->table[0] / 2;
+            for (i = 0; i < arg0->rowCount; i++) {
+                arg0->rowIndices[i] = i * 2 + 1;
             }
         } else {
-            *(s16 *)(arg0 + 0x14) = (*(u8 **)(arg0 + 0xC))[0];
-            for (i = 0; i < *(s16 *)(arg0 + 0x14); i++) {
-                *(s16 *)(arg0 + 0x18 + i * 2) = i;
+            arg0->rowCount = arg0->table[0];
+            for (i = 0; i < arg0->rowCount; i++) {
+                arg0->rowIndices[i] = i;
             }
         }
     }
-    *(u32 *)(arg0 + 0x9C) = 0;
-    for (i = 0, desc = arg0 + 0xB0; i < 2; i++) {
+    arg0->result = 0;
+    for (i = 0, desc = (u8 *)arg0->descs; i < 2; i++) {
         s32 off;
         s32 j;
         if (*(s8 *)((u8 *)D_82615324 + 6) != 0) {
@@ -86,19 +87,19 @@ void func_82600020(u8 *arg0) {
         }
         desc += 0x428;
     }
-    func_80054CC4(arg0 + 0x900, 0);
+    func_80054CC4(arg0->unk_900, 0);
     TrailEffect_Initialize();
 }
 
-void func_826002BC(Func826002BCContext *arg0) {
+void func_826002BC(BattlePrepContext *arg0) {
     s16 *fallback;
     s32 i;
     s32 a;
     s32 b;
     s16 *out;
-    Func826002BCDescriptor *desc;
+    RecordSelectionPartyDescriptor *desc;
 
-    fallback = arg0->defaults[D_82615324->selection];
+    fallback = (s16 *)&arg0->textSizes[D_82615324->selection];
     for (i = 0; i < 2; i++) {
         a = D_82615324->sides[i];
         b = D_82615324->members[i];
@@ -108,7 +109,7 @@ void func_826002BC(Func826002BCContext *arg0) {
             if (desc->owners[0] >= 0) {
                 if (desc->count == 1) {
                     out[0] = 0x40;
-                    if (desc->flag != 0) {
+                    if (desc->unk_06[0] != 0) {
                         out[1] = 0;
                     } else {
                         out[1] = 1;
@@ -141,12 +142,14 @@ extern void func_8004C398(void);
 extern void func_80051D64(s32, s32);
 extern s32 func_80054E48(s32);
 extern s32 func_80055948(s32);
-extern void func_826005F0(void *);
-extern void func_826020C0(void *);
+extern s32 func_8006D268(u16);
+
 
 // Fragment entry: push the 'EYEC' pool state, run the 'mprc' phase loop until it
 // reports phase 3, then tear the display down and return the selection result.
 
+
+BattlePrepContext D_82615A80;
 
 s32 func_826003BC(s32 arg0, void *arg1) {
     void *configuration; // PORT: a pointer (was 32-bit)
@@ -179,7 +182,7 @@ s32 func_826003BC(s32 arg0, void *arg1) {
         switch (state) {
         case 0:
             state = 1;
-            if (*(s32 *)(D_82615A80 + 0xC) != 0) {
+            if (D_82615A80.table != NULL) {
                 func_826005F0(&D_82615A80);
                 func_826009A0();
             }
@@ -205,6 +208,6 @@ s32 func_826003BC(s32 arg0, void *arg1) {
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x45594543);
-    return *(s32 *)(D_82615A80 + 0x9C);
+    return D_82615A80.result;
 }
 /* mkdraft:func_826003BC end */

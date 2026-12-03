@@ -1,10 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
-#include "fragments/model_callback_library/fragment26.h"
-#include "3EA20.h"
-#include "3E40.h"
-#include "3280.h"
-#include "geo.h"
+#include "229E0.h" // PORT: ModelFrame
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: func_8003F454 is declared in port_types.h
@@ -194,6 +190,9 @@ void func_84100350(u8 *arg0) {
 
 /* mkdraft:func_841003AC begin */
 extern void func_84104818(u8 *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_373F70.c
+extern ActivePokemon *func_8411E188(s8 arg0);
+// PORT: D_84190218 is declared in a header
+extern u8 *D_84193DD0;
 
 // Per-frame particle-system update: picks the audio channel group when the sound state byte at
 // D_84193DD0+8 is one of 0x27/0x2B/0x86/0xB8, silences the 9 channel bytes of D_84190218, and then
@@ -204,8 +203,8 @@ void func_841003AC(s32 arg0) {
     s32 flag;
     s32 i;
     u8 *record;
-    s32 handle1;
-    s32 handle2;
+    ActivePokemon *handle1;
+    ActivePokemon *handle2;
 
     record = D_8418C950;
     switch (((u8 *)D_84193DD0)[8]) {
@@ -661,10 +660,10 @@ void func_8410119C(u8 *arg0, u8 *arg1) {
 }
 
 extern Vec3f *ParticleMath_RotateVec3fY(Vec3f *, Vec3f, Vec3s);
-extern u8 func_8411E358(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
-
-extern u8 func_8411E358(void *arg0, s32 arg1); // PORT: as defined in src/fragments/battle_engine/fragment79_38D510.c
-extern u32 func_8411EE54(u8 *arg0);
+extern f32 D_80087E50[];
+extern f32 D_80088E50[];
+extern u8 func_8411E358(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
+extern u32 func_8411EE54(ActivePokemon *arg0);
 
 void func_841013F4(u8 *arg0, s16 arg1) {
     Vec3f velocity;
@@ -680,9 +679,9 @@ void func_841013F4(u8 *arg0, s16 arg1) {
     rotated.x = 0.0f;
     rotated.y = 0.0f;
     rotated.z = 0.0f;
-    angles.x = D_84190194->unk_1E;
-    angles.y = D_84190194->unk_20;
-    angles.z = D_84190194->unk_22;
+    angles.x = D_84190194->displayObject.unk_01E.x;
+    angles.y = D_84190194->displayObject.unk_01E.y;
+    angles.z = D_84190194->displayObject.unk_01E.z;
     switch (arg1) {
     case 0:
         ParticleMath_RotateVec3fY(&rotated, velocity, angles);
@@ -825,8 +824,8 @@ void func_84101A08(f32 *arg0, u8 *arg1, u8 arg2) {
     }
 }
 
-extern u8 func_8411E358(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
-extern u32 func_8411EE54(u8 *arg0);
+extern u8 func_8411E358(ActivePokemon *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
+extern u32 func_8411EE54(ActivePokemon *arg0);
 extern s32 ParticleMath_LacksBits(void *arg0, s32 arg1);
 void func_84101AF4(u8 *arg0, u8 *arg1) {
     f32 scale;
@@ -977,7 +976,7 @@ void func_84101D54(u8 *arg0) {
                                 if(*(s16 *)(arg0+96)<*(s16 *)(dynamics[1]+4)) *(s16 *)(arg0+96)=*(s16 *)(dynamics[1]+4);
                             }
                             if(arg0[151]==100) *(f32 *)(arg0+72)+=0.01f*(*(s16 *)(arg0+96))*scale;
-                            else *(f32 *)(arg0+72)+=((u32)arg0[151]/100.0f)*0.01f*(*(s16 *)(arg0+96))*scale;
+                            else *(f32 *)(arg0+72)+=((u32) arg0[151]/100.0f)*0.01f*(*(s16 *)(arg0+96))*scale;
                         }
                     }
                     if(dynamics[2] && arg0[127]>=*(s16 *)dynamics[2]) *(f32 *)(arg0+72)-=0.01f*(*(s16 *)(dynamics[2]+2))*scale;
@@ -1045,7 +1044,8 @@ void func_84101D54(u8 *arg0) {
         }
     }
 }
-extern void *GeoRender_FindAnchorPosition(void *, s16, void *); // PORT: void * where the definition takes a pointer
+// PORT: D_8418C958 is declared in a header
+// PORT: GeoRender_FindAnchorPosition is declared in 229E0.h
 void func_84102750(s32 arg0, void *arg1) {
     void *temp_v0;
     void *temp_v1;
@@ -1055,7 +1055,7 @@ void func_84102750(s32 arg0, void *arg1) {
         if (temp_v1 != NULL) {
             temp_v0 = *(void **)((u8 *)temp_v1 + 0x10);
             if ((temp_v0 != NULL) && (*(s16 *)temp_v0 == 0)) {
-                GeoRender_FindAnchorPosition(arg0, 1, (s32)(u32)((u8 *)&D_8418C958 + *(s16 *)((u8 *)temp_v0 + 2) * 0xC));
+                GeoRender_FindAnchorPosition(arg0, 1, (S1_Vec3f *)((u8 *)&D_8418C958 + *(s16 *)((u8 *)temp_v0 + 2) * 0xC) /* PORT: a pointer (was truncated to 32 bits) */);
             }
         }
     }
@@ -1219,7 +1219,10 @@ void func_84102B3C(u8 *record, void *matrix, s32 type) {
     }
 }
 
-extern s32 func_8411E164(s32);
+extern ActivePokemon *func_8411E164(ActivePokemon *);
+extern GfxImage *func_8411EF64(ActivePokemon *arg0); // PORT: as defined in src/fragments/battle_engine/fragment79_38D510.c
+extern Gfx *D_800D0510;
+
 // Load the other player's color buffer as an RGBA16 texture.
 //@src/fragments/79/fragment79_38D510.c
 //@src/7A50.c
@@ -1302,7 +1305,9 @@ void func_84102E84(u16 arg0, u8 *arg1) {
 /* mkdraft:func_84102E84 end */
 
 // PORT: func_80003240 is declared in memmap.h
-void func_841031F4(u8 *record, void *arg1, s32 matrix) {
+extern void func_8100348C();
+extern void func_84102E84(u16, u8 *);
+void func_841031F4(u8 *record, void *arg1, void *matrix) { // PORT: matrix is the camera node (was s32)
     s16 *id;
     u8 *entry;
     u8 *model;
@@ -1317,7 +1322,7 @@ void func_841031F4(u8 *record, void *arg1, s32 matrix) {
         type = *(u16 *)entry;
         count = *(u16 *)(entry + 2);
         draw = (void (*)(u8 *, s32))func_80003240(func_8100348C);
-        func_84102B3C(record, (void *)matrix, type);
+        func_84102B3C(record, matrix, type);
         for (i = 0; i < count; i++) {
             draw(record, *(s32 *)model);
             func_84102E84(*(u16 *)(model + 6), record);
@@ -1328,7 +1333,9 @@ void func_841031F4(u8 *record, void *arg1, s32 matrix) {
 }
 
 // PORT: func_80003240 is declared in memmap.h
-void func_841032F0(u8 *record, s32 matrix) {
+extern void func_8100348C();
+extern void func_84102E84(u16, u8 *);
+void func_841032F0(u8 *record, void *matrix) { // PORT: matrix is the camera node (was s32)
     s32 pad[2]; // FAKE
     u8 *model;
     u16 type;
@@ -1337,16 +1344,15 @@ void func_841032F0(u8 *record, s32 matrix) {
     model = *(u8 **)(D_8418CB88 + 4);
     type = *(u16 *)D_8418CB88;
     draw = (void (*)(u8 *, s32))func_80003240(func_8100348C);
-    func_84102B3C(record, (void *)matrix, type);
+    func_84102B3C(record, matrix, type);
     draw(record, *(s32 *)model);
     func_84102E84(*(u16 *)(model + 6), record);
     gSPDisplayList(D_800D0510++, *(u32 *)(model + 8));
 }
 
-extern void func_841031F4(u8 *, void *, s32);
-extern s32 func_84100054(u8 *arg0, s32 arg1);
-extern s32 func_84100074(u8 *arg0, s32 arg1);
-void func_84103394(s32 arg0) {
+// PORT: D_80094910 is declared in 229E0.h (a ModelFrame *)
+extern void func_841031F4(u8 *record, void *arg1, void *matrix); // PORT: as defined in src/fragments/battle_engine/fragment79_36F8B0.c
+void func_84103394(void *arg0) { // PORT: the camera node (was s32)
     s32 i;
     s32 result;
     u8 *record;
@@ -1362,7 +1368,7 @@ void func_84103394(s32 arg0) {
                     if ((child != NULL) && ((*(u32 *)((u8 *)child + 8) & 2) != 0)) {
                         result = 3;
                     }
-                    if (result == D_80094910->unk_18) {
+                    if (result == ((ModelFrame *)D_80094910)->unk_18 /* PORT: typed (was N64 offset 0x18) */) {
                         func_841031F4(record, child, arg0);
                     }
                 }
@@ -1371,7 +1377,9 @@ void func_84103394(s32 arg0) {
     }
 }
 
-void func_84103478(s32 arg0) {
+extern void func_841032F0(u8 *record, void *matrix); // PORT: as defined in src/fragments/battle_engine/fragment79_36F8B0.c
+extern void func_841031F4(u8 *record, void *arg1, void *matrix); // PORT: as defined in src/fragments/battle_engine/fragment79_36F8B0.c
+void func_84103478(void *arg0) { // PORT: the camera node (was s32)
     s32 mask = 0x100800;
     s32 i;
     u8 *record;

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "6AA80.h" // PORT: unk_D_8009DF70_1C, the battle block D_841951F0 points to
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 char* HAL_Memset(char*, s32, u32);
@@ -19,7 +20,6 @@ extern s32 func_841360C0(u8, s16, u16, u8, u8);
 extern void func_84136D40(u8);
 extern void BattleRecord_AdvanceWriteSlot(void);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
-extern void *D_841951F8[];
 extern void func_84136B9C(u8, s16, u16);
 extern void func_84136BEC(u8, u16, u16);
 extern void func_84135B40(u16 arg0);
@@ -37,8 +37,6 @@ extern void func_841383B4(u8,u8,u8);
 extern void BattleMove_ResolveSelectedMoves(void);
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void BattleRecord_AdvanceWriteSlot(void);
-extern void * D_841951F8[];
-extern u8 * D_84195208[];
 void func_841347A0(void *arg0){u8 v;func_8413425C();func_84137DB8();((u8*)D_841951F0)[0x9C7]=(u8)0;do{((u8*)D_84195208[0])[0x28]=(u8)0;((u8*)D_84195208[1])[0x28]=(u8)0;((u8*)D_841951F8[0])[0x10]=(u8)0;((u8*)D_841951F8[1])[0x10]=(u8)0;D_841951C8=0;func_841362C8((u8)0);func_841362C8((u8)1);func_84131760();func_84137DB8();v=(u8)func_84134098((u8)0);func_841383B4((u8)v,(u8)func_84134098((u8)1),(u8)0);BattleMove_ResolveSelectedMoves();func_84134CBC((u8)0,(u8)0x5A);BattleRecord_AdvanceWriteSlot();func_841343FC();func_84133440();func_84137DB8();}while(D_841951DC==0);}
 
 void func_841348C0(void) {
@@ -246,7 +244,6 @@ void func_841350AC(u8 arg0, u8 arg1, u8 arg2) {
 
 #include "color_adjustment.h"
 extern ColorAdjustment func_8003F5AC(u8 *);
-extern void * D_841951F8[];
 void BattleSnapshot_SetPartyMember(u8 *snapshot, u8 side, u8 index) {
     u8 *party;
     u8 *dst = (u8 *)&((u8(*)[16])snapshot)[side];
@@ -454,7 +451,6 @@ void func_84135B8C(u8 arg0, u16 arg1) {
     }
 }
 
-extern void * D_841951F8[];
 void func_84135BDC(void *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) {
     s32 sp2C;
     s32 sp28;
@@ -567,7 +563,6 @@ s32 func_84135F94(u8 *arg0) {
 }
 
 extern void func_84135BDC(void *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4);
-extern void * D_841951F8[];
 s32 func_84136014(void *arg0, u8 arg1, s16 arg2, u16 arg3, s32 arg4, s32 arg5) {
     s32 result = 0;
     u8 *ptr;
@@ -611,7 +606,6 @@ s32 func_84136194(u8 arg0, u8 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5) {
     func_84136014(ptr, arg1, arg2, arg3, arg4, arg5);
 }
 
-extern void * D_841951F8[];
 void func_84136218(u8 arg0, u8 arg1) {
     u8 *ptr = (u8 *)D_841951F8[arg0];
     u32 *base = D_8419A020 + arg0 * 0x10;
@@ -622,7 +616,7 @@ void func_84136218(u8 arg0, u8 arg1) {
 }
 
 s32 func_84136294(u8 arg0, u8 arg1) {
-    u8 *p = (u8 *)(u32)D_8419A020 + (arg0 << 6);
+    u8 *p = (u8 *)D_8419A020 + (arg0 << 6); // PORT: no u32 round trip
     return (*(u32 *)p & (1 << arg1)) != 0;
 }
 
@@ -680,7 +674,6 @@ void BattleText_CollectEntriesForSide(u8 side) {
 }
 
 extern void BattleText_CollectEntriesForSide(u8);
-extern void * D_841951F8[];
 void func_84136564(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
@@ -870,7 +863,6 @@ void func_84136D84(void) {
 extern struct unk_D_84195248 D_84195248[2];
 
 extern void func_84147228(u8, u8, u8, u8, s32);
-extern void * D_841951F8[];
 void BattleSnapshot_AdvanceSideChanges(void) {
 
     struct BattleSnapshotState *snapshot = (struct BattleSnapshotState *)D_84199D80;
@@ -1296,20 +1288,21 @@ void func_841383B4(u8 arg0, u8 arg1, u8 arg2) {
 void func_84138530(u8 arg0, u8 *arg1) { struct Record { void *ptr; f32 value; u16 field8; u16 fieldA; u16 fieldC; u8 fieldE; u8 fieldF; u8 pad[8]; }; struct Record *record = (struct Record *)D_84195218 + arg0; record->ptr = arg1 + 0x34; record->value = *(u16 *)(arg1 + 0x26); record->field8 = *(u16 *)(arg1 + 0x28); record->fieldA = arg1[0x24]; record->fieldC = *(u16 *)(arg1 + 0x16); record->fieldF = arg1[0]; record->fieldE = arg1[0x1D]; }
 
 void func_841385A8(u8 arg0, u8 arg1) {
-    struct State { u8 pad[0x9D8]; u8 *items; };
+    // PORT: the battle block is a host struct (6AA80.h); its byte buffer is unk_9D8
     if (D_8419527C < 0x67) {
-        u8 field = (((struct State *)D_841951F0)->items + D_8419527C)[4];
+        u8 field = (((unk_D_8009DF70_1C *)D_841951F0)->unk_9D8 + D_8419527C)[4];
         u8 high = arg1 << 4;
-        (((struct State *)D_841951F0)->items + D_8419527C)[4] = arg0 ? ((field & 0xF0) | (arg1 & 0xF)) : ((field & 0xF) | high);
+        (((unk_D_8009DF70_1C *)D_841951F0)->unk_9D8 + D_8419527C)[4] = arg0 ? ((field & 0xF0) | (arg1 & 0xF)) : ((field & 0xF) | high);
     }
 }
+
 s32 func_8413860C(u8 arg0) {
     s32 selected;
     s32 result;
     u8 packed;
     result = D_8419527C;
     if (result < 0x67) {
-        packed = (*((u8 **) (((u8 *) D_841951F0) + 0x9D8)))[result + 4];
+        packed = ((unk_D_8009DF70_1C *)D_841951F0)->unk_9D8[result + 4]; // PORT: typed
         if (arg0) {
             selected = (unsigned int) (packed & 0xF);
         } else {
@@ -1322,7 +1315,7 @@ s32 func_8413860C(u8 arg0) {
 
 
 void func_84138658(void) {
-    extern void *D_841951F8[];
+    extern u8 D_84195218[];
     extern s32 func_800643CC(s32, s32, s32);
     s32 side;
     s32 i;
@@ -1367,7 +1360,6 @@ void func_84138658(void) {
     }
 }
 
-extern void * D_841951F8[];
 s32 func_8413882C(u8 arg0, u8 arg1) {
     u8 *ptr = D_841951F8[arg0];
 
@@ -1427,7 +1419,6 @@ s32 func_84138960(u8 arg0) {
 
 extern void BattleSelection_ShowChoiceError(u8, u8);
 extern void func_800226C0(s32);
-extern void * D_841951F8[];
 extern struct unk_D_84195248 D_84195248[2];
 void BattleSelection_ShowChoiceError(u8 arg0, u8 arg1) {
     switch (((u8 *)D_84195248)[arg0 * 24 + 13]) {
@@ -1650,7 +1641,7 @@ void BattleSelection_HandlePartyChoice(u8 arg0, u8 arg1) {
         return;
     }
     /* D_8419520C names slot 1 of the two-pointer record table. */
-    if (D_84195256[(u32)arg0 * 24] != 5 && ((*(u8 **)((u8 *)D_8419520C + -((s32)arg0 * (s32)sizeof(D_8419520C[0]))))[17] & 0x80) != 0) {
+    if (D_84195256[(u32)arg0 * 24] != 5 && (D_84195208[1 - arg0][17] & 0x80) /* PORT: the other side */ != 0) {
         BattleSelection_ShowChoiceError(arg0, 4);
         return;
     }
@@ -1665,7 +1656,6 @@ void BattleSelection_HandlePartyChoice(u8 arg0, u8 arg1) {
     }
 }
 
-extern void * D_841951F8[];
 void func_84139770(u8 arg0) {
     u8 *base = D_841951F8[arg0];
     s32 i;
@@ -1944,7 +1934,6 @@ void func_8413A8C4(u8 arg0) {
 
 extern void func_800226C0(s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
-extern void * D_841951F8[];
 extern struct unk_D_84195248 D_84195248[2];
 // Close to func_8413AD98; gated on arg2 being below byte 8 of D_841951F8[arg0] instead of a
 // per-slot flag, has no case 7, and case 6 starts with two calls whose first argument is arg3.
@@ -1983,7 +1972,6 @@ void func_8413AB2C(u8 arg0, u8 arg1, s8 arg2, u8 arg3) {
 
 extern void func_800226C0(s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
-extern void * D_841951F8[];
 extern struct unk_D_84195248 D_84195248[2];
 void func_8413AD98(u8 arg0, u8 arg1, u8 arg2) {
     /* Party records use an unsigned byte index and an 88-byte stride. */
@@ -2205,7 +2193,6 @@ void BattleSelection_ProcessControllerPartitions(u8 arg0) {
 extern void BattleSelection_HandleSmallRosterInput(u8);
 extern void BattleSelection_HandleLargeRosterInput(u8);
 extern void BattleSelection_ProcessControllerPartitions(u8);
-extern void * D_841951F8[];
 void func_8413BBEC(s32 arg0) {
     s32 *home = &arg0;
     u8 index = (u8)(*home & 0xFF);
@@ -2228,7 +2215,7 @@ void Battle_HandleConfirmChoiceInput(u8 arg0) {
             func_800226C0(9);
             ((u8 *)D_841951F0)[2502] = arg0 + 3;
             if (((u8 *)D_841951F0)[2498] == 1 && D_8419527C < 104) {
-                (*(u8 **)((u8 *)D_841951F0 + 2520))[107] = D_8419527C;
+                ((unk_D_8009DF70_1C *)D_841951F0)->unk_9D8[107] = D_8419527C; // PORT: typed
             }
             func_8413584C(20);
         } else {
@@ -2242,7 +2229,6 @@ void Battle_HandleConfirmChoiceInput(u8 arg0) {
 }
 
 extern struct unk_D_84195248 D_84195248[2];
-extern void *D_841951F8[];
 extern void func_84139364(u8);
 void func_8413BD94(u8 arg0) {
     u8 **entry = (u8 **)((u8 *)((u8 *)D_84195248) + arg0 * 24);
@@ -2366,7 +2352,6 @@ void func_8413C2C0(u8 arg0) {
 
 extern s32 D_84186154;
 extern void func_8413C2C0(u8);
-extern void * D_841951F8[];
 extern struct unk_D_84195248 D_84195248[2];
 void func_8413C3A8(void) {
     s32 mode;
@@ -2441,7 +2426,7 @@ void func_8413C6AC(u8 arg0, u16 arg1) {
     func_84147228(1, 1, 0, 4, 1);
     D_84195278 = 6;
     if ((((u8 *)D_841951F0)[0x9C2] == 1) && (D_8419527C < 104)) {
-        (*(u8 **)((u8 *)D_841951F0 + 0x9D8))[0x6B] = D_8419527C;
+        ((unk_D_8009DF70_1C *)D_841951F0)->unk_9D8[0x6B] = D_8419527C; // PORT: typed
     }
     func_84147228(24, 0, 0, 10, 0);
 }
@@ -2482,7 +2467,7 @@ void Battle_UpdatePhase(void) {
             }
             if (D_8419527C + 1 >= 256) D_8419527C = 254;
             D_8419527C++;
-            if (((u8 *)D_841951F0)[2498] == 2 && D_8419527C >= (*(u8 **)((u8 *)D_841951F0 + 2520))[107]) {
+            if (((u8 *)D_841951F0)[2498] == 2 && D_8419527C >= ((unk_D_8009DF70_1C *)D_841951F0)->unk_9D8[107]) { // PORT: typed
                 D_84186158 = 1;
             }
             if (D_84195248[0].kind == 5 || D_84195248[1].kind == 5) {
@@ -2777,7 +2762,7 @@ void func_8413D6D4(u8 *arg0, u8 *arg1) { u8 i; _bzero(arg0, 0x54); arg0[0] = arg
 
 extern u8 func_80062E10(u8);
 extern s32 func_80061B88(s32, u16);
-extern s32 func_800647C8(u8);
+extern char *func_800647C8(u8);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 extern void func_800619E8(u8 *);
 void BattleParty_InitializeFallbackTeam(u8 arg0) {
@@ -2824,7 +2809,6 @@ extern u8 *func_8006218C(s32, s32, s32, s32);
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
 extern s32 func_80062304(u8 *);
 extern void BattleParty_InitializeFallbackTeam(u8);
-extern void *D_841951F8[];
 void Battle_LoadPlayerDeck(u8 arg0) {
     struct Team { u8 bytes[1248]; };
     u8 *handle;
@@ -2905,7 +2889,7 @@ void BattleSnapshot_InitializeBuffer(void) {
         *(u16 *)(fields + 0xE) = 1;
         *(u16 *)(fields + 0x10) = 0;
         *(u16 *)(fields + 0x14) = *(u16 *)(*(u8 **)right + 0x16);
-        *(ColorAdjustment *)(colors) = *((ColorAdjustment *)((u8 *)*(u32 *)left + 0x50));
+        *(ColorAdjustment *)(colors) = *((ColorAdjustment *)(*left + 0x50)); // PORT: no u32 round trip
     }
 }
 
@@ -2918,7 +2902,7 @@ extern void func_8002A830(void *);
 extern s32 func_80001FF0(void);
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern void * D_841951F8[];
+extern u8 D_8419A006;
 void Battle_InitState(s32 arg0, u8 *arg1) {
     u8 i;
     u8 j;
@@ -2926,6 +2910,7 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
     struct PartyRow { u8 bytes[88]; };
     struct Team { u8 header[24]; struct PartyRow rows[12]; u8 tail[168]; };
 
+    Port_XcheckBattleStart(); // PORT: battle cross-check (src/port/xcheck.c)
     D_84195278 = 2;
     D_84195279 = 2;
     D_8419A006 = 2;
@@ -2981,6 +2966,7 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
                 ((struct Team *)D_841951F8[i])->rows[j].bytes[36] = 0;
             }
         }
+        Port_XcheckApplyMoves((u8 *const *)D_841951F8); // PORT: battle cross-check: PORT_XCHECK_MOVES1/2 (src/port/xcheck.c)
         func_8413D6D4(D_84195208[0], D_84195200[0]);
         func_8413D6D4(D_84195208[1], D_84195200[1]);
         func_84138530(0, D_84195200[0]);
@@ -3010,10 +2996,11 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
         *(s16 *)(((u8 *)&D_8419A008) + 12) = 0;
         *(s16 *)(((u8 *)&D_8419A008) + 16) = ((u8 *)D_841951F0)[2496] * 60;
         if (((u8 *)D_841951F0)[2498] != 2) {
-            **(u32 **)((u8 *)D_841951F0 + 2520) = osGetCount();
+            // PORT: battle cross-check: PORT_XCHECK_RNG seeds the battle (src/port/xcheck.c)
+            *(u32 *)((unk_D_8009DF70_1C *)D_841951F0)->unk_9D8 = Port_XcheckOsGetCount(0, "Battle_InitState", osGetCount()); // PORT: typed
         }
         if (((u8 *)D_841951F0)[2498] == 1) {
-            HAL_Memset(*(u8 **)((u8 *)D_841951F0 + 2520) + 4, 0xFF, 103);
+            HAL_Memset(((unk_D_8009DF70_1C *)D_841951F0)->unk_9D8 + 4, 0xFF, 103);
         }
         func_841348C0();
     }
@@ -3046,7 +3033,7 @@ M2C_UNK func_80035424(M2C_UNK);                     /* extern */
 M2C_UNK func_80047610();                            /* extern */
 /* PORT: func_8004C09C is declared in port_types.h */                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
-M2C_UNK func_8410AA18(s32, s32, u8 *);              /* extern */
+void func_8410AA18(void *, s32, u8 *); // PORT: arg0 is the stage context (was s32)
 void Battle_InitState(s32, u8 *);                    /* extern */
 M2C_UNK func_8414831C(u8);                          /* extern */
 /* PORT: main_pool_pop_state is declared in main_pool.h */               /* extern */
@@ -3055,7 +3042,7 @@ extern M2C_UNK D_1000000;
 extern M2C_UNK D_446E30;
 extern M2C_UNK D_447D00;
 
-u8 func_8413E2EC(s32 arg0, s32 arg1) {
+u8 func_8413E2EC(s32 arg0, u8 *arg1) { // PORT: arg1 is the battle (D_8009DF70->unk_1C; was s32)
     void *sp24; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x504D4254);

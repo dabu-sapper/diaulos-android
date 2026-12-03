@@ -66,8 +66,20 @@ void func_889035A0(void *arg0, u8 *arg1, s16 arg2, s16 arg3) {
     (*(s32 *)((u8 *)(arg0) + (0x10))) = 0;
 }
 
-
-
+extern Gfx *D_800D0510;
+extern Gfx D_80094DE0[];
+// PORT: D_88005FA0 is declared in a header
+extern u8 *D_8800687C;
+extern void func_880008B0(s16,s16,s16);
+extern void func_880006BC(u8 *);
+extern void func_880006E0(Color_88000510 *color); // PORT: as defined in src/fragments/pokemon_lab_support/fragment29_166060.c
+extern Color_88000510 *func_88000510(Color_88000510 *dest, s8 arg0); // PORT: as defined in src/fragments/pokemon_lab_support/fragment29_166060.c
+extern u8 func_80062D98(u8 arg0); // PORT: as defined in src/638E0.c
+extern u8 func_80062D5C(u8);
+extern u8 func_80062DD4(u8);
+extern s32 *func_80062CE0(u8 arg0); // PORT: as defined in src/638E0.c
+extern char *func_80063270(u8);
+extern u8 func_80062EB0(u8,u8);
 extern s32 func_80048E30(u8 *,s32,s32,const char *,s32);
 extern s32 func_80049290(s32,s32,const char *);
 void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane) {

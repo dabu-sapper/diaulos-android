@@ -1,9 +1,5 @@
 #include "global.h"
 #include "fragment79.h"
-#include "fragments/battle_engine_support/fragment27.h"
-#include "3FBE0.h"
-#include "38A00.h"
-#include "3EA20.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void* GeoNode_CreateContainer(void*, void*);
@@ -11,10 +7,13 @@ void* GeoNode_CreateContainer(void*, void*);
 
 
 extern void GeoNode_CreateModelPart(void *, u8 *, s32, u8 *, u8 *, u8 *); // PORT: void * where the definition takes a pointer
-extern u8 D_800948E4[];
+extern void func_80038F8C(u8 *, u8 *);
+// PORT: D_800948DC is declared in a header
+extern Vec3f D_800948E4; // PORT: the unit scale, typed as in 229E0.h (was u8[])
+// PORT: D_800948D0 is declared in a header
 void func_841046E0(u8 *arg0) {
-    GeoNode_CreateModelPart(0, arg0, -1, (u8 *)&D_800948D0, (u8 *)&D_800948DC, D_800948E4);
-    func_80038F8C(D_84190030, arg0);
+    GeoNode_CreateModelPart(0, arg0, -1, (u8 *)&D_800948D0, (u8 *)&D_800948DC, (u8 *)&D_800948E4);
+    func_80038F8C((u8 *)&D_84190030, arg0);
     arg0[1] &= 0xFFFE;
 }
 
@@ -22,10 +21,10 @@ void func_841046E0(u8 *arg0) {
 void func_8410474C(void) {
     s32 i;
 
-    GeoNode_CreateContainer(0, D_84190030);
-    for (i = 0; i < 32; i++) {
-        func_841046E0(&D_8418D2A0[i * 0x16C]);
-        *(u32 *)&D_8418D2A0[i * 0x16C + 0x168] = 0;
+    GeoNode_CreateContainer(0, &D_84190030);
+    for (i = 0; i < 32; i++) { // PORT: indexes the typed shapes (was a 0x16C-byte stride)
+        func_841046E0((u8 *)&D_8418D2A0[i].shape);
+        D_8418D2A0[i].inUse = 0;
     }
 }
 
@@ -44,13 +43,13 @@ u8 *func_841047AC(void) {
     entry = NULL;
     i = 0;
     do {
-        if (*(s32 *)(D_8418D2A0 + i * 0x16C + 0x168) == 0) {
-            *(s32 *)(D_8418D2A0 + i * 0x16C + 0x168) = 1;
-            entry = D_8418D2A0 + i * 0x16C;
+        if (D_8418D2A0[i].inUse == 0) { // PORT: typed (was the word at +0x168 of a 0x16C-byte entry)
+            D_8418D2A0[i].inUse = 1;
+            entry = (u8 *)&D_8418D2A0[i];
             break;
         }
         i++;
-    } while (D_84190020 != D_8418D2A0 + i * 0x16C);
+    } while (i != 32); // PORT: was until the address D_84190020, the end of the N64 array
     if (entry == NULL) {
         func_84105CA0("Can't Alloc Hms Effect Dynamic");
     }
@@ -63,16 +62,16 @@ void func_84104818(u8 *arg0) {
     s32 i;
 
     for (i = 0; i < 32; i++) {
-        if (arg0 == (u8 *)D_8418D2A0 + i * 0x16C) {
+        if (arg0 == (u8 *)&D_8418D2A0[i]) { // PORT: typed shapes (was a 0x16C-byte stride)
             break;
         }
     }
-    if (D_84190020 == (u8 *)D_8418D2A0 + i * 0x16C) {
+    if (i == 32) { // PORT: was the address D_84190020, the end of the N64 array
         func_84105CA0("Can't Remove Hms Shape");
     }
-    *(s32 *)((u8 *)D_8418D2A0 + i * 0x16C + 0x168) = 0;
-    ((u8 *)D_8418D2A0 + i * 0x16C)[2] &= 0xFFFD;
-    func_8003F1DC((u8 *)D_8418D2A0 + i * 0x16C);
+    D_8418D2A0[i].inUse = 0;
+    D_8418D2A0[i].shape.unk_000.unk_02 &= 0xFFFD;
+    func_8003F1DC(&D_8418D2A0[i]);
 }
 extern void func_84104818(u8 *);
 void func_8410488C(u8 *arg0) {
@@ -80,10 +79,12 @@ void func_8410488C(u8 *arg0) {
     if (ptr != NULL) func_84104818(ptr);
 }
 
+extern void ModelAnim_SetFrame(u8 *, s16);
 void BattleAnim_SetModelAnimFrame(u8 *arg0, s16 arg1) {
     ModelAnim_SetFrame(arg0, arg1);
 }
 
+// PORT: D_8418CA20 is declared in a header
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 void func_841048E0(u8 *arg0, s16 arg1) {
     func_8003F114(arg0, 0, -1, D_8418CA20[arg1]);
@@ -105,10 +106,15 @@ void func_841049B4(u8* arg0) {
 
 s32 BattleAnim_IsModelAnimComplete(u8 *arg0) { s32 result = 0; if (*(s32 *)(arg0 + 0x48) == 0) { result = 1; } return result; }
 
-extern S1_Vec3f *GeoRender_FindAnchorPosition(u8 *object, s16 id, S1_Vec3f *out); // PORT: as defined in src/39C70.c
-extern void func_8411DCCC(u8 *arg0, f32 *arg1);
-extern s32 func_8411E1D4(s32 arg0);
-extern s32 func_8411E1F8(u8 *arg0);
+extern u8 D_8418C958[];
+extern s32 ParticleMath_HasBits(s32 *arg0, s32 arg1);
+extern s32 GeoRender_FindAnchorPosition();
+extern void func_8411DCCC(ActivePokemon *arg0, f32 *arg1);
+extern f32 func_8411E1BC(ActivePokemon *arg0);
+extern s32 func_8411E1D4(ActivePokemon *arg0);
+extern f32 func_8411EF90(u8 *arg0);
+extern s32 func_8411E1F8(ActivePokemon *arg0);
+extern u8 *D_84193DD0;
 
 
 void func_84104A00(u8 *arg0) {
@@ -168,7 +174,7 @@ void func_84104A00(u8 *arg0) {
         // enables the block below, which rebuilds the vector from the floats at
         // +0x24, +0x28 and +0x2C of the object at arg0+8.
         index = func_8411E1F8(*(u8 **)(arg0 + 8));
-        if ((*(u16 *)((u8 *)(u32)D_84193DD0 + (index << 4) + 0x12) & 4) != 0) {
+        if ((*(u16 *)((u8 *)D_84193DD0 + (index << 4) + 0x12) & 4) != 0) {
             if (!ParticleMath_HasBits((s32 *)(obj + 8), 8)) {
                 if (!ParticleMath_HasBits((s32 *)(obj + 4), 0x40000)) {
                     *(f32 *)(arg0 + 0x38) = *(f32 *)(*(u8 **)(arg0 + 8) + 0x24);
@@ -187,9 +193,9 @@ void func_84104A00(u8 *arg0) {
             *(f32 *)(arg0 + 0x2C) = 0.0f;
             *(f32 *)(arg0 + 0x30) = 0.0f;
             *(f32 *)(arg0 + 0x34) = 0.0f;
-            *(f32 *)(arg0 + 0x38) = *(f32 *)(D_84190020 + 0);
-            *(f32 *)(arg0 + 0x3C) = *(f32 *)(D_84190020 + 4);
-            *(f32 *)(arg0 + 0x40) = *(f32 *)(D_84190020 + 8);
+            *(f32 *)(arg0 + 0x38) = D_84190020[0];
+            *(f32 *)(arg0 + 0x3C) = D_84190020[1];
+            *(f32 *)(arg0 + 0x40) = D_84190020[2];
         }
     }
 }
@@ -212,7 +218,9 @@ void func_84104A00(u8 *arg0) {
 // IDO emit the loads and adds in the retail object's order; the same sum over
 // *(f32 *)(arg1 + n) casts orders the last add's operands differently.
 
+extern s32 ParticleMath_HasBits(s32 *arg0, s32 arg1);
 extern void func_84102750(u8 *, void *);
+extern void BattleAnim_GetPointAlongCameraRay(u8 *, f32);
 
 // Allocates an effect object with func_841047AC (an entry of D_8418D2A0),
 // cross-links it with the record arg1 (obj+0x14 = arg1, arg1+0xC = obj) and
@@ -253,13 +261,13 @@ u8 *func_84104D28(u8 *arg0, u8 *arg1, s32 arg2) {
             ((Vec3f *)(arg1 + 0x44))->z +
             ((Vec3f *)(arg1 + 0x50))->z;
         if (ParticleMath_HasBits(model + 8, 0x10)) {
-            *(f32 *)(D_84190020 + 0) =
+            D_84190020[0] =
                 ((Vec3f *)(arg1 + 0x38))->x +
                 ((Vec3f *)(arg1 + 0x2C))->x;
-            *(f32 *)(D_84190020 + 4) =
+            D_84190020[1] =
                 ((Vec3f *)(arg1 + 0x38))->y +
                 ((Vec3f *)(arg1 + 0x2C))->y;
-            *(f32 *)(D_84190020 + 8) =
+            D_84190020[2] =
                 ((Vec3f *)(arg1 + 0x38))->z +
                 ((Vec3f *)(arg1 + 0x2C))->z;
         }
@@ -291,6 +299,8 @@ u8 *func_84104D28(u8 *arg0, u8 *arg1, s32 arg2) {
 }
 /* mkdraft:func_84104D28 end */
 
+extern void BattleAnim_GetPointAlongCameraRay(u8 *, f32);
+extern void func_841048E0(u8 *, s16);
 u8 *func_84104F54(u8 *arg0) {
     u8 *value;
     value = func_841047AC();

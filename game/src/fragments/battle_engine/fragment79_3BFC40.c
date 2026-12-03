@@ -24,7 +24,7 @@ void BattlePlan_ScoreSleep(void *plan, u8 side, u8 chance) {
     if ((other[32] & 0x10) != 0) return;
     if (func_80063660(other[9]) == 23) return;
     if (func_84154B9C(1 - side, 7) != 0) return;
-    *(u8 *)(u32)base |= 2;
+    *(u8 *)base |= 2;
     table = func_8414A3A0(side);
     amount = table[12] * func_8414A264() * chance / 255;
     ((u32 *)(u32)base)[(u32)side + 13] += amount;
@@ -64,7 +64,7 @@ void BattlePlan_ScorePoison(u8 *plan, u8 side, u8 move, u8 chance) {
     if (func_841556C4(own, 111) != 0) {
         ((u32 *)(u32)base)[(u32)side + 13] += amount;
     }
-    *(u8 *)(u32)base |= 2;
+    *(u8 *)base |= 2;
 }
 
 void BattlePlan_ScoreBurn(void *plan, u8 side, u8 move, u8 chance) {
@@ -92,7 +92,7 @@ void BattlePlan_ScoreBurn(void *plan, u8 side, u8 move, u8 chance) {
     if (func_80063660(other[9]) == 21) return;
     if (func_84155544(other + 8, move_type) != 0) return;
     if (func_84155574(other + 8, move_type) == 0) return;
-    *(u8 *)(u32)base |= 2;
+    *(u8 *)base |= 2;
     *(u8 *)((u32)base + (u32)side + 8) = chance;
     ((u32 *)(u32)base)[(u32)side + 13] += amount;
     if (func_841556C4(own, 111) != 0) {
@@ -140,14 +140,15 @@ void BattlePlan_ScoreParalysis(void *plan, u8 side, u8 move, u8 chance) {
     if ((other[32] & 0x10) != 0) return;
     if (func_80063660(other[9]) == 24) return;
     if (func_84155574(other + 8, move_type) == 0) return;
-    *(u8 *)(u32)base |= 2;
+    *(u8 *)base |= 2;
     *(u8 *)((u32)base + (u32)side + 8) = chance;
     amount = func_8414A264();
     table = func_8414A3A0(side);
     ((u32 *)(u32)base)[(u32)side + 13] += table[16] * amount * chance / 255;
 }
 
-extern void *D_841951F8[];
+extern u8 BattleMoveState_FindStrongestMove(u8, u8);
+extern u8 func_8414A270(u8);
 void BattlePlan_ScoreStatIncrease(u8 *plan, u8 side, u8 move, u8 chance, u8 stage, u8 gain) {
     u8 factor;
     u8 *own;
@@ -192,7 +193,7 @@ void BattlePlan_ScoreStatIncrease(u8 *plan, u8 side, u8 move, u8 chance, u8 stag
     if (BattleRecord_HasMove(own, 226) != 0 && ((u8 *)D_841951F8[side])[9] >= 2) {
         ((u32 *)(u32)base)[(u32)side + 13] += amount;
     }
-    *(u8 *)(u32)base |= 2;
+    *(u8 *)base |= 2;
 }
 
 void BattlePlan_ScoreStatReduction(u8 *plan, u8 side, u8 move, u8 chance, u8 stage, u8 drop) {
@@ -266,7 +267,7 @@ void BattlePlan_ScoreHaze(u8 *plan, u8 side) {
         }
     }
     *(u8 *)((u32)base + (u32)side + 8) = 0xFF;
-    *(u8 *)(u32)base |= 2;
+    *(u8 *)base |= 2;
 }
 
 extern void * func_8414A3A0(u8);
@@ -314,9 +315,9 @@ void func_8415132C(void *arg0, u8 arg1) {
         if (sub[0x10] >= 9) {
             var += (sub[0x10] - 7) >> 1;
         }
-        *(u8 *)((u8 *)(u32)base + (u32)arg1 + 8) = 0xFF;
-        *(u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34) += var * mult;
-        *(u8 *)(u32)base |= 2;
+        *(u8 *)((u8 *)base + (u32)arg1 + 8) = 0xFF;
+        *(u32 *)((u8 *)base + ((u32)arg1 << 2) + 0x34) += var * mult;
+        *(u8 *)base |= 2;
     }
 }
 
@@ -383,7 +384,7 @@ void BattlePlan_AddConversionBonus(u8 *plan, u8 side) {
         incoming_type = func_80062D98(move);
         count = BattlePlan_CountResistingMoveSlots(side, incoming_type);
         ((u32 *)(u32)base)[(u32)side + 13] += count * table[48] * amount;
-        *(u8 *)(u32)base |= 2;
+        *(u8 *)base |= 2;
     }
 }
 
@@ -418,15 +419,16 @@ void func_8415178C(void *arg0, u8 arg1, u8 arg2) {
         base=(s32)(u32)arg0+4;
         table=func_8414A3A0(arg1);
         amount=*(u8 *)((u8 *)table+0x3D) * func_8414A2DC();
-        *(u8 *)((u8 *)(u32)base+(u32)arg1+8)=0xFF;
+        *(u8 *)((u8 *)base+(u32)arg1+8)=0xFF;
         if (*(u8 *)((u8 *)arg0+1)&2) amount>>=2;
-        *(s32 *)((u8 *)(u32)base+((u32)arg1<<2)+0x34)+=amount;
-        *(u8 *)(u32)base|=2;
+        *(s32 *)((u8 *)base+((u32)arg1<<2)+0x34)+=amount;
+        *(u8 *)base|=2;
     }
 }
 
 extern void * func_8414A3A0(u8);
-void func_84151838(void *arg0, u8 arg1) { s32 base; void *table; u32 *entry; u8 amount; base = (s32)(u32)arg0 + 4; if ((func_84154B30(arg1)[3] & 8) == 0) { *(u8 *)((u8 *)(u32)base + arg1 + 8) = 0xFF; amount = func_8414A2AC(); table = func_8414A3A0(arg1); entry = (u32 *)((u8 *)(u32)base + (arg1 << 2) + 0x34); *entry += *(u8 *)((u8 *)table + 0x25) * amount; *(u8 *)(u32)base |= 2; } }
+extern u8 * func_84154B30(u8);
+void func_84151838(void *arg0, u8 arg1) { s32 base; void *table; u32 *entry; u8 amount; base = (s32)(u32)arg0 + 4; if ((func_84154B30(arg1)[3] & 8) == 0) { *(u8 *)((u8 *)base + arg1 + 8) = 0xFF; amount = func_8414A2AC(); table = func_8414A3A0(arg1); entry = (u32 *)((u8 *)base + (arg1 << 2) + 0x34); *entry += *(u8 *)((u8 *)table + 0x25) * amount; *(u8 *)base |= 2; } }
 
 
 void func_841518D0(void *arg0, u8 arg1, u8 arg2) {
@@ -450,11 +452,11 @@ void func_84151940(void *arg0, u8 arg1) {
     table = func_8414A3A0(arg1);
     base = (s32)(u32)arg0 + 4;
     amount = *(u8 *)((u8 *)table + 0x2D) * func_8414A2AC();
-    *(u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34) += amount;
-    *(u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34) += (amount * func_841493F4()) / 128;
-    if ((state[0x15] & 0x10) && state[0x1F] >= 2) *(u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34) += amount;
-    *(u8 *)((u8 *)(u32)base + arg1 + 8) = 0xFF;
-    *(u8 *)(u32)base |= 2;
+    *(u32 *)((u8 *)base + ((u32)arg1 << 2) + 0x34) += amount;
+    *(u32 *)((u8 *)base + ((u32)arg1 << 2) + 0x34) += (amount * func_841493F4()) / 128;
+    if ((state[0x15] & 0x10) && state[0x1F] >= 2) *(u32 *)((u8 *)base + ((u32)arg1 << 2) + 0x34) += amount;
+    *(u8 *)((u8 *)base + arg1 + 8) = 0xFF;
+    *(u8 *)base |= 2;
 }
 
 extern void * func_8414A3A0(u8);
@@ -466,11 +468,11 @@ void func_84151A5C(void *arg0, u8 arg1) {
     base = (s32)(u32)arg0 + 4;
     state = func_84154B64(arg1);
     if (0 == (*(u8 *)((u8 *)state + 0x18) & 2)) {
-        *(u8 *)((u8 *)(u32)base + (u32)arg1 + 8) = 0xFF;
+        *(u8 *)((u8 *)base + (u32)arg1 + 8) = 0xFF;
         amount = func_8414A2AC();
         table = func_8414A3A0(arg1);
-        *(u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34) += *(u8 *)((u8 *)table + 0x26) * amount;
-        *(u8 *)(u32)base |= 2;
+        *(u32 *)((u8 *)base + ((u32)arg1 << 2) + 0x34) += *(u8 *)((u8 *)table + 0x26) * amount;
+        *(u8 *)base |= 2;
     }
 }
 
@@ -483,11 +485,11 @@ void func_84151AF4(void *arg0, u8 arg1) {
     base = (s32)(u32)arg0 + 4;
     state = func_84154B64(arg1);
     if (0 == (*(u8 *)((u8 *)state + 0x18) & 4)) {
-        *(u8 *)((u8 *)(u32)base + (u32)arg1 + 8) = 0xFF;
+        *(u8 *)((u8 *)base + (u32)arg1 + 8) = 0xFF;
         amount = func_8414A2AC();
         table = func_8414A3A0(arg1);
-        *(u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34) += *(u8 *)((u8 *)table + 0x27) * amount;
-        *(u8 *)(u32)base |= 2;
+        *(u32 *)((u8 *)base + ((u32)arg1 << 2) + 0x34) += *(u8 *)((u8 *)table + 0x27) * amount;
+        *(u8 *)base |= 2;
     }
 }
 
@@ -508,22 +510,25 @@ void func_84151B8C(s32 arg0, u8 arg1, u8 arg2) {
     if (sub[0x18] & 0x10) return;
     base = arg0 + 4;
     if (state[3] & 4) return;
-    *(u8 *)((u8 *)(u32)base + (u32)arg1 + 8) = arg2;
+    *(u8 *)((u8 *)base + (u32)arg1 + 8) = arg2;
     table = func_8414A3A0(arg1);
     amount = (*(u8 *)((u8 *)table + 0x12) * func_8414A2A0() * arg2) / 255;
-    *(u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34) += amount;
+    *(u32 *)((u8 *)base + ((u32)arg1 << 2) + 0x34) += amount;
     if (func_841556C4(other, 0x6F)) {
-        *(u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34) += amount;
+        *(u32 *)((u8 *)base + ((u32)arg1 << 2) + 0x34) += amount;
     }
-    *(u8 *)(u32)base |= 2;
+    *(u8 *)base |= 2;
 }
 
-void func_84151CD8(void *arg0, u8 arg1) { s32 base; base = (s32)(u32)arg0 + 4; if ((*(u8 *)((u8 *)func_84154B64((1 - arg1) & 0xFF) + 0x19) & 8) == 0) { *(u8 *)((u8 *)(u32)base + arg1 + 8) = 0xFF; *(u8 *)((u8 *)(u32)base) |= 2; } }
+extern u8 *func_84154B64(u8);
+void func_84151CD8(void *arg0, u8 arg1) { s32 base; base = (s32)(u32)arg0 + 4; if ((*(u8 *)((u8 *)func_84154B64((1 - arg1) & 0xFF) + 0x19) & 8) == 0) { *(u8 *)((u8 *)base + arg1 + 8) = 0xFF; *(u8 *)base |= 2; } }
 
 extern void *func_8414A3A0(u8);
-void func_84151D3C(void *arg0, u8 arg1) { void *state; void *table; s32 base; u8 value; state = func_84154B30(arg1); base = (s32)(u32)arg0 + 4; if ((*(u8 *)((u8 *)state + 3) & 0x10) == 0) { *(u8 *)((u8 *)(u32)base + arg1 + 8) = 0xFF; value = func_8414A2AC(); table = func_8414A3A0(arg1); *(u32 *)((u8 *)(u32)base + (arg1 << 2) + 0x34) += (*(u8 *)((u8 *)table + 0x28)) * value; *(u8 *)((u8 *)(u32)base) |= 2; } }
+extern u8 * func_84154B30(u8);
+void func_84151D3C(void *arg0, u8 arg1) { void *state; void *table; s32 base; u8 value; state = func_84154B30(arg1); base = (s32)(u32)arg0 + 4; if ((*(u8 *)((u8 *)state + 3) & 0x10) == 0) { *(u8 *)((u8 *)base + arg1 + 8) = 0xFF; value = func_8414A2AC(); table = func_8414A3A0(arg1); *(u32 *)((u8 *)base + (arg1 << 2) + 0x34) += (*(u8 *)((u8 *)table + 0x28)) * value; *(u8 *)base |= 2; } }
 
-void func_84151DD4(void *arg0, u8 arg1) { void *state; s32 base; state = func_84154B64(arg1); base = (s32)(u32)arg0 + 4; if (((*(u8 *)((u8 *)state + 0x18) & 0x10) == 0) && (((s32)*(u16 *)((u8 *)state + 0x2A) >> 2) < (s32)*(u16 *)((u8 *)state + 0x28))) { *(u8 *)((u8 *)(u32)base + arg1 + 8) = 0xFF; *(u8 *)((u8 *)(u32)base) |= 2; } }
+extern u8 *func_84154B64(u8);
+void func_84151DD4(void *arg0, u8 arg1) { void *state; s32 base; state = func_84154B64(arg1); base = (s32)(u32)arg0 + 4; if (((*(u8 *)((u8 *)state + 0x18) & 0x10) == 0) && (((s32)*(u16 *)((u8 *)state + 0x2A) >> 2) < (s32)*(u16 *)((u8 *)state + 0x28))) { *(u8 *)((u8 *)base + arg1 + 8) = 0xFF; *(u8 *)base |= 2; } }
 
 void BattlePlan_AddMimicBonus(u8 *plan, u8 side) {
     u8 *own;
@@ -547,7 +552,7 @@ void BattlePlan_AddMimicBonus(u8 *plan, u8 side) {
         amount = func_8414A2AC();
         table = func_8414A3A0(side);
         ((u32 *)(u32)base)[(u32)side + 13] += table[62] * amount;
-        *(u8 *)(u32)base |= 2;
+        *(u8 *)base |= 2;
     }
 }
 
@@ -558,12 +563,12 @@ void func_84151F20(void *arg0, u8 arg1) {
     u8 amount;
     s32 base;
     base = (s32)(u32)arg0 + 4;
-    *(u8 *)((u8 *)(u32)base + arg1 + 8) = 0xFF;
+    *(u8 *)((u8 *)base + arg1 + 8) = 0xFF;
     amount = func_8414A2AC();
     table = func_8414A3A0(arg1);
-    entry = (u32 *)((u8 *)(u32)base + (arg1 << 2) + 0x34);
+    entry = (u32 *)((u8 *)base + (arg1 << 2) + 0x34);
     *entry += *(u8 *)((u8 *)table + 0x2F) * amount;
-    *(u8 *)(u32)base |= 2;
+    *(u8 *)base |= 2;
 }
 
 void BattlePlan_AddLeechSeedBonus(u8 *plan, u8 side) {
@@ -583,7 +588,7 @@ void BattlePlan_AddLeechSeedBonus(u8 *plan, u8 side) {
         if (func_841556C4(own, 111) != 0) {
             ((u32 *)(u32)base)[(u32)side + 13] += amount;
         }
-        *(u8 *)(u32)base |= 2;
+        *(u8 *)base |= 2;
     }
 }
 
@@ -605,9 +610,9 @@ void func_84152088(void *arg0, u8 arg1) {
     if (state[0x1D] > 0) {
         return;
     }
-    *(u8 *)((u8 *)(u32)base + (u32)arg1 + 8) = 0xFF;
-    *(u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34) += *(u8 *)((u8 *)func_8414A3A0(arg1) + 0x29) * func_8414A2AC();
-    *(u8 *)(u32)base |= 2;
+    *(u8 *)((u8 *)base + (u32)arg1 + 8) = 0xFF;
+    *(u32 *)((u8 *)base + ((u32)arg1 << 2) + 0x34) += *(u8 *)((u8 *)func_8414A3A0(arg1) + 0x29) * func_8414A2AC();
+    *(u8 *)base |= 2;
 }
 
 extern void * func_8414A3A0(u8);
@@ -623,12 +628,12 @@ void func_84152140(void *arg0, u8 arg1) {
     if ((value != 0) && (value != 0xA5) && (value != 0xE3) && (value != 0x77)) {
         base = (s32)(u32)arg0 + 4;
         if (!(*(u8 *)((u8 *)table + 0x19) & 0x10)) {
-            *(u8 *)((u8 *)(u32)base + (u32)arg1 + 8) = 0xFF;
+            *(u8 *)((u8 *)base + (u32)arg1 + 8) = 0xFF;
             sp18 = base;
             sp1F = func_8414A2A0();
             table = func_8414A3A0(arg1);
-            *(u32 *)((u8 *)(u32)sp18 + ((u32)arg1 << 2) + 0x34) += *(u8 *)((u8 *)table + 0x14) * sp1F;
-            *(u8 *)(u32)sp18 |= 2;
+            *(u32 *)((u8 *)sp18 + ((u32)arg1 << 2) + 0x34) += *(u8 *)((u8 *)table + 0x14) * sp1F;
+            *(u8 *)sp18 |= 2;
         }
     }
 }
@@ -651,13 +656,13 @@ void func_8415220C(void *arg0, u8 arg1) {
     if (val1 != 0) {
         val2 = func_80062D98(val1);
         if ((val2 != 0x13) && (func_84155544(ptr1, val2) == 0)) {
-            *(u8 *)((u8 *)(u32)base + index + 8) = 0xFF;
+            *(u8 *)((u8 *)base + index + 8) = 0xFF;
             ptr2 = func_8414A3A0(index);
             mult = *(u8 *)((u8 *)ptr2 + 0x31) * func_8414A2AC();
             if (func_80063454(val2, *(u8 *)((u8 *)ptr1 + 2), *(u8 *)((u8 *)ptr1 + 3), 0) >= 0xB) {
-                *(u32 *)((u8 *)(u32)base + (index << 2) + 0x34) += mult;
+                *(u32 *)((u8 *)base + (index << 2) + 0x34) += mult;
             }
-            *(u8 *)(u32)base |= 2;
+            *(u8 *)base |= 2;
         }
     }
 }
@@ -674,22 +679,21 @@ void func_84152308(void *arg0, u8 arg1) {
     base = (s32)(u32)arg0 + 4;
     if (*(u8 *)((u8 *)state + 0x19) & 0x20) return;
     
-    *(u8 *)((u8 *)(u32)base + (u32)arg1 + 8) = 0xFF;
+    *(u8 *)((u8 *)base + (u32)arg1 + 8) = 0xFF;
     table = func_8414A3A0(arg1);
     amount = func_8414A2AC();
     amount *= *(u8 *)((u8 *)table + 0x32);
-    *(u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34) += amount;
-    *(u8 *)(u32)base |= 2;
+    *(u32 *)((u8 *)base + ((u32)arg1 << 2) + 0x34) += amount;
+    *(u8 *)base |= 2;
     
 }
 
-extern void *D_841951F8[];
 void func_841523BC(void *arg0, u8 arg1) {
     s32 base;
     base = (s32)(u32)arg0 + 4;
     if (((u8 *)D_841951F8[arg1])[9] >= 2) {
-        *(u8 *)((u8 *)(u32)base + arg1 + 8) = 0xFF;
-        *(u8 *)((u8 *)(u32)base) |= 2;
+        *(u8 *)((u8 *)base + arg1 + 8) = 0xFF;
+        *(u8 *)base |= 2;
     }
 }
 
@@ -704,11 +708,11 @@ void func_84152408(void *arg0, u8 arg1) {
     value = *((u8 *)func_84154B64((1 - (u32)arg1) & 0xFF) + 0x24);
     if ((value != 0) && (value != 0xA5)) {
         base = ((s32)(u32)arg0 + 4) ^ 0;
-        *((u8 *)(u32)base + (u32)arg1 + 8) = 0xFF;
+        *((u8 *)base + (u32)arg1 + 8) = 0xFF;
         mult = func_8414A2D0();
         table = func_8414A3A0(arg1);
-        *(u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34) += *((u8 *)table + 0x33) * mult;
-        *(u8 *)(u32)base |= 2;
+        *(u32 *)((u8 *)base + ((u32)arg1 << 2) + 0x34) += *((u8 *)table + 0x33) * mult;
+        *(u8 *)base |= 2;
     }
 }
 
@@ -747,7 +751,7 @@ void BattlePlan_AddHealBellBonus(u8 *plan, u8 side) {
     own = func_84154B64(side);
     base = (s32)(u32)plan + 4;
     if (func_84154B9C(side, 0xFF) != 0 || (own[23] & 0x80) != 0) {
-        *(u8 *)(u32)base |= 2;
+        *(u8 *)base |= 2;
         *(u8 *)((u32)base + (u32)side + 8) = 0xFF;
         table = func_8414A3A0(side);
         amount = table[52] * func_8414A2AC();
@@ -770,7 +774,7 @@ void BattlePlan_AddStealableItemBonus(u8 *plan, u8 side) {
         amount = func_8414A2AC();
         table = func_8414A3A0(side);
         ((u32 *)(u32)base)[(u32)side + 13] += table[53] * amount;
-        *(u8 *)(u32)base |= 2;
+        *(u8 *)base |= 2;
     }
 }
 
@@ -783,11 +787,11 @@ void func_841526CC(void *arg0, u8 arg1) {
     base = (s32)(u32)arg0 + 4;
     state = func_84154B64(arg1);
     if (((*(u16 *)((u8 *)state + 0x26) & 7) != 0)) {
-        *(u8 *)((u8 *)(u32)base + (u32)arg1 + 8) = 0xFF;
+        *(u8 *)((u8 *)base + (u32)arg1 + 8) = 0xFF;
         amount = func_8414A2AC();
         table = func_8414A3A0(arg1);
-        *(u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34) += *(u8 *)((u8 *)table + 0x36) * amount;
-        *(u8 *)(u32)base |= 2;
+        *(u32 *)((u8 *)base + ((u32)arg1 << 2) + 0x34) += *(u8 *)((u8 *)table + 0x36) * amount;
+        *(u8 *)base |= 2;
     }
 }
 
@@ -805,17 +809,17 @@ void func_84152764(void *arg0, u8 arg1)
     state = func_84154B64(arg1);
     table = (void *)(u32)arg1;
     other = func_84154B64((u8)(1 - (u32)table));
-    if (!(state[0x19] & 0x80) && (*(u8 *)((u8 *)(*(void **)((u8 *)D_841951FC + -(s32)((u32)table << 2))) + 9) >= 2) && (func_841556C4(other, 0x7F) == 0)) {
+    if (!(state[0x19] & 0x80) && (*(u8 *)((u8 *)(D_841951F8[1 - ((u32)table)]) + 9) >= 2) && (func_841556C4(other, 0x7F) == 0)) {
         table = func_8414A3A0(arg1);
         amount = func_8414A2AC();
         amount *= *(u8 *)((u8 *)table + 0x2D);
-        *(u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34) += amount;
-        *(u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34) += (amount * func_841493F4()) / 128;
+        *(u32 *)((u8 *)base + ((u32)arg1 << 2) + 0x34) += amount;
+        *(u32 *)((u8 *)base + ((u32)arg1 << 2) + 0x34) += (amount * func_841493F4()) / 128;
         if ((other[0x15] & 0x10) && (other[0x1F] >= 2)) {
-            *(u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34) += amount;
+            *(u32 *)((u8 *)base + ((u32)arg1 << 2) + 0x34) += amount;
         }
-        *(u8 *)((u8 *)(u32)base + (u32)arg1 + 8) = 0xFF;
-        *(u8 *)(u32)base |= 2;
+        *(u8 *)((u8 *)base + (u32)arg1 + 8) = 0xFF;
+        *(u8 *)base |= 2;
     }
 }
 
@@ -830,10 +834,10 @@ void func_841528C4(void *arg0, u8 arg1) {
         if (*(u16 *)(state + 0x26) & 7) {
             base = (s32)(u32)arg0 + 4;
             if (!(state[0x15] & 1)) {
-                *(u8 *)((u8 *)(u32)base + (u32)arg1 + 8) = 0xFF;
+                *(u8 *)((u8 *)base + (u32)arg1 + 8) = 0xFF;
                 table = func_8414A3A0(arg1);
-                *(u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34) = *(u8 *)((u8 *)table + 0x16) * func_8414A2AC();
-                *(u8 *)(u32)base |= 2;
+                *(u32 *)((u8 *)base + ((u32)arg1 << 2) + 0x34) = *(u8 *)((u8 *)table + 0x16) * func_8414A2AC();
+                *(u8 *)base |= 2;
             }
         }
     }
@@ -854,7 +858,7 @@ void BattlePlan_ScoreCurse(u8 *plan, u8 side) {
             *(u8 *)((u32)base + (u32)side + 8) = 0xFF;
             table = func_8414A3A0(side);
             ((u32 *)(u32)base)[(u32)side + 13] = table[22] * func_8414A2AC();
-            *(u8 *)(u32)base |= 2;
+            *(u8 *)base |= 2;
         }
     } else {
         BattlePlan_ScoreStatIncrease(plan, side, 174, 0xFF, 0, 1);
@@ -877,7 +881,7 @@ void func_84152AC0(void *arg0, u8 arg1) {
     other = func_84154B64((1 - (u32)arg1) & 0xFF);
     base = (s32)(u32)arg0 + 4;
     chance = 0xFF >> own[0x21];
-    *(u8 *)((u8 *)(u32)base + (u32)arg1 + 8) = chance;
+    *(u8 *)((u8 *)base + (u32)arg1 + 8) = chance;
     table = func_8414A3A0(arg1);
     amount = *(u8 *)((u8 *)table + 0x37) * func_8414A2AC() * chance / 255;
     if (*(u8 *)(other + 0x17) & 0x10) ((u32 *)(u32)base)[(u32)arg1 + 13] += amount;
@@ -891,11 +895,12 @@ void func_84152AC0(void *arg0, u8 arg1) {
         // bump; without it the differ scores 65.
         if (1) { ((u32 *)(u32)base)[(u32)arg1 + 13] += amount; }
     }
-    *(u8 *)(u32)base |= 2;
+    *(u8 *)base |= 2;
 }
 
 extern void * func_8414A3A0(u8);
-void func_84152C34(void *arg0, u8 arg1) { s32 base; void *table; u32 *entry; u8 amount; base = (s32)(u32)arg0 + 4; if ((func_84154B30((0x1 - (u32)arg1) & 0xFF)[3] & 1) == 0) { *(u8 *)((u8 *)(u32)base + (u32)arg1 + 8) = 0xFF; amount = func_8414A2AC(); table = func_8414A3A0(arg1); entry = (u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34); *entry += *(u8 *)((u8 *)table + 0x38) * amount; *(u8 *)(u32)base |= 2; } }
+extern u8 * func_84154B30(u8);
+void func_84152C34(void *arg0, u8 arg1) { s32 base; void *table; u32 *entry; u8 amount; base = (s32)(u32)arg0 + 4; if ((func_84154B30((0x1 - (u32)arg1) & 0xFF)[3] & 1) == 0) { *(u8 *)((u8 *)base + (u32)arg1 + 8) = 0xFF; amount = func_8414A2AC(); table = func_8414A3A0(arg1); entry = (u32 *)((u8 *)base + ((u32)arg1 << 2) + 0x34); *entry += *(u8 *)((u8 *)table + 0x38) * amount; *(u8 *)base |= 2; } }
 
 s32 BattlePlan_HasOnlyNormalOrFightingMoves(u8 *state) {
     s32 i;
@@ -950,7 +955,7 @@ void BattlePlan_AddHitObstacleBonus(u8 *plan, u8 side) {
             table = func_8414A3A0(side);
             score = (u32 *)((u32)base + ((u32)side << 2));
             score[13] += count * table[57] * amount;
-            *(u8 *)(u32)base |= 2;
+            *(u8 *)base |= 2;
         }
     }
 }
@@ -969,13 +974,13 @@ void BattlePlan_AddPerishSongBonus(u8 *plan, u8 side) {
         table = func_8414A3A0(side);
         amount = table[58] * func_8414A2AC();
         ((u32 *)(u32)base)[(u32)side + 13] += amount;
-        if ((*(u8 **)((u32)D_841951FC + -(s32)(index << 2)))[9] == 1) {
+        if (D_841951F8[1 - index][9] /* PORT: the other side (was a 4-byte stride back from D_841951FC) */ == 1) {
             ((u32 *)(u32)base)[(u32)side + 13] += amount * 3;
         }
         if (func_841556C4(own, 111) != 0) {
             ((u32 *)(u32)base)[(u32)side + 13] += amount;
         }
-        *(u8 *)(u32)base |= 2;
+        *(u8 *)base |= 2;
     }
 }
 
@@ -1002,7 +1007,7 @@ void BattlePlan_AddSandstormBonus(u8 *plan, u8 side) {
         ((u32 *)(u32)base)[(u32)side + 13] += amount;
     }
     ((u32 *)(u32)base)[(u32)side + 13] += amount / 2;
-    *(u8 *)(u32)base |= 2;
+    *(u8 *)base |= 2;
 }
 
 void BattlePlan_ScoreEndure(u8 *plan, u8 side) {
@@ -1022,7 +1027,7 @@ void BattlePlan_ScoreEndure(u8 *plan, u8 side) {
             ((u32 *)(u32)base)[(u32)side + 13] += amount;
         }
     }
-    *(u8 *)(u32)base |= 2;
+    *(u8 *)base |= 2;
 }
 
 void func_84153304(s32 arg0, u8 arg1, u8 arg2) {
@@ -1049,11 +1054,11 @@ void func_8415335C(void *arg0, u8 arg1) {
         val1 = func_80064474(*(u8 *)ptr1, *(u16 *)((u8 *)ptr1 + 0x40));
         val2 = func_80064474(*(u8 *)ptr2, *(u16 *)((u8 *)ptr2 + 0x40));
         if ((val1 != 0) && (val2 != 0) && (val1 != val2)) {
-            *(u8 *)((u8 *)(u32)base + index + 8) = 0xFF;
+            *(u8 *)((u8 *)base + index + 8) = 0xFF;
             amount = func_8414A2A0();
             ptr1 = func_8414A3A0(index);
-            *(u32 *)((u8 *)(u32)base + (index << 2) + 0x34) += *(u8 *)((u8 *)ptr1 + 0x15) * amount;
-            *(u8 *)(u32)base |= 2;
+            *(u32 *)((u8 *)base + (index << 2) + 0x34) += *(u8 *)((u8 *)ptr1 + 0x15) * amount;
+            *(u8 *)base |= 2;
         }
     }
 }
@@ -1071,15 +1076,14 @@ void func_84153454(void *arg0, u8 arg1) {
     table = func_8414A3A0(arg1);
     if (!(state[3] & 4)) {
         if (func_841556C4(sub, 0x1B) != 0) {
-            *(u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34) += *(u8 *)((u8 *)table + 0xB) * func_8414A2C4();
+            *(u32 *)((u8 *)base + ((u32)arg1 << 2) + 0x34) += *(u8 *)((u8 *)table + 0xB) * func_8414A2C4();
         }
-        *(u8 *)((u8 *)(u32)base + (u32)arg1 + 8) = 0xFF;
-        *(u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34) += *(u8 *)((u8 *)table + 0x3B) * func_8414A2AC();
-        *(u8 *)(u32)base |= 2;
+        *(u8 *)((u8 *)base + (u32)arg1 + 8) = 0xFF;
+        *(u32 *)((u8 *)base + ((u32)arg1 << 2) + 0x34) += *(u8 *)((u8 *)table + 0x3B) * func_8414A2AC();
+        *(u8 *)base |= 2;
     }
 }
 
-extern void * D_841951F8[];
 void BattlePlan_AddBatonPassBonus(u8 *plan, u8 side) {
     u8 *record;
     u8 *sub;
@@ -1106,7 +1110,7 @@ void BattlePlan_AddBatonPassBonus(u8 *plan, u8 side) {
         i++;
     } while (i < 7);
 mark_plan:
-    *(u8 *)(u32)base |= 2;
+    *(u8 *)base |= 2;
 }
 
 u8 *func_84154B30(u8);
@@ -1123,7 +1127,7 @@ void BattlePlan_AddConditionCountBonus(u8 *state, u8 side) {
     count = func_84153718(side);
     entry = (u32 *)(base + ((u32)side << 2));
     entry[13] += ((u32)count << 7) * amount;
-    *(u8 *)(u32)base |= 2;
+    *(u8 *)base |= 2;
 }
 
 extern u8 func_84148C74(u8);
@@ -1224,7 +1228,7 @@ void BattlePlan_AddPsychUpBonus(u8 *plan, u8 side) {
                 BattlePlan_ScoreStatIncrease(plan, side, 244, 0xFF, i, difference);
             }
         }
-        *(u8 *)(u32)base |= 2;
+        *(u8 *)base |= 2;
     }
 }
 

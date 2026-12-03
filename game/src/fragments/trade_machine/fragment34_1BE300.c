@@ -735,6 +735,7 @@ void func_88501AE8(void) {
 extern s32 func_88504E94(u8);
 extern s32 fragment29_main(u8);
 // PORT: func_8004C990 is declared in port_types.h
+extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
 
 // Picks the value passed to func_88501274: 26 after clearing the word at
 // D_8850D6D0 + 0x84, or 25 after passing a value mapped from the byte
