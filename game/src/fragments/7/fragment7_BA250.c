@@ -4,7 +4,7 @@
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_8004989C(s32);
 s32 func_8004C594(s32, s32);
-s32 func_80071CD0(s32, s32);
+s32 func_80071CD0(u8 *, s32); // PORT: the bit array is a pointer
 s32 func_81601EAC(u8, u8);
 void func_81A0022C(void*);
 
@@ -163,7 +163,7 @@ s32 func_83000274(void *arg0, void *arg1, void *arg2)
 
   for (i = 0; i < n; i++)
   {
-    if (func_80071CD0((s32) (((u8 *) arg1) + 0x14), (*((u8 *) (((u8 *) arg2) + (i * 0x58)))) - 1) == 0)
+    if (func_80071CD0((((u8 *) arg1) + 0x14), (*((u8 *) (((u8 *) arg2) + (i * 0x58)))) - 1) == 0)
     {
       *((u8 *) (((u8 *) arg0) + 4)) = 4;
       *((u8 *) (((u8 *) arg0) + 5)) |= 1 << i;
@@ -2843,7 +2843,7 @@ void Fragment7_InitializeRecordCollections(Fragment7RecordInitializeState *state
 extern s32 func_80057A1C(s32 arg0);
 extern s32 func_80057A80(s32);
 extern s32 func_80057A1C(s32);
-extern s32 func_800718B8(s32);
+// PORT: func_800718B8 is declared in port_types.h
 extern void WidgetState_Initialize(void *, s32, s32, void *, s32);
 extern u8 D_8300F6C8[], D_8300F738[];
 
@@ -2865,10 +2865,10 @@ void Fragment7_InitializeRecordPanel(void *memory, s32 parent, void *panel_memor
     panel->changed = 0;
     state->mode = 1;
     state->settings.controller = controller;
-    state->fixed_rules[0] = *(Fragment7ActionRule *)(u32)func_800718B8(5);
-    state->fixed_rules[1] = *(Fragment7ActionRule *)(u32)func_800718B8(12);
-    state->fixed_rules[2] = *(Fragment7ActionRule *)(u32)func_800718B8(10);
-    state->fixed_rules[3] = *(Fragment7ActionRule *)(u32)func_800718B8(0);
+    state->fixed_rules[0] = *(Fragment7ActionRule *)func_800718B8(5);
+    state->fixed_rules[1] = *(Fragment7ActionRule *)func_800718B8(12);
+    state->fixed_rules[2] = *(Fragment7ActionRule *)func_800718B8(10);
+    state->fixed_rules[3] = *(Fragment7ActionRule *)func_800718B8(0);
     state->rule_pending = 0;
     state->team_pending = 0;
     state->pending = 0;
@@ -3008,8 +3008,8 @@ extern u8 D_82C00000[];
 extern u8 fragment83_ROM_START[];
 extern u8 fragment84_ROM_START[];
 extern void StageLoader_WaitForRetrace();
-s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
-extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 extern void func_80008648();
 extern void BgStage_DrawFrame();
 extern void func_818017A8();
@@ -3209,7 +3209,7 @@ void func_8300A71C(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x4D535F31);
 }
 
-s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 extern u8 fragment10_ROM_START[];
 extern u8 fragment11_ROM_START[];
 extern u8 D_82800000[];

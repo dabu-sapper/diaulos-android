@@ -12,7 +12,7 @@ extern void func_80057944(u8);
 extern void func_8006CC0C(void);
 extern void Fragment_Load(s32, void *, void *);
 extern s32 func_80064E38(void);
-extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 extern void func_80064CB8(s16);
 extern void func_80064CD0(s16);
 extern void Game_SetState(s32);

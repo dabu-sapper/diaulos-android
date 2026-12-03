@@ -10,8 +10,6 @@ void func_80068A50(void *arg0, void *arg1) {
     }
 }
 
-extern s32 func_8006A3B8(u16);
-extern s32 func_8006A400(s32);
 void func_80068AB0(u32 arg0) {
     u16 id = 0xFFFF;
     s16 level = 4;
@@ -67,17 +65,8 @@ void func_80068AB0(u32 arg0) {
 
 
 extern SceneConfig69650 D_8009DF30;
-extern void func_8006A444(s32);
-extern void func_8006A4AC(void *);
-extern void func_8006ABD8(void *);
-extern void func_8006AC28(s32);
-extern void func_8006AE90(u32);
 extern void func_80064CB8(s32);
 extern void func_80064CD0(u32);
-extern s32 func_8006A3E0(void);
-extern s32 func_8006A424(void);
-extern s32 func_8006A388(void);
-extern void func_8006AB8C(u16, s32, s32);
 
 void func_80068B78(Unk68B78 *arg0) {
     SceneConfig69650 sp38;
@@ -123,7 +112,7 @@ extern u8 fragment11_ROM_START[];
 extern u8 fragment12_ROM_START[];
 // PORT: main_pool_alloc is declared in main_pool.h
 extern void Fragment_Load(s32, void *, void *);
-extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, void *);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 s32 func_80068CBC(void *arg0) {
     s32 var_v1;
     s32 sp2C;
@@ -155,21 +144,10 @@ extern u8 fragment82_ROM_START[];
 
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern SceneContext69650 *BattleScene_ResetParticipantModelFlags(s32);
 extern s32 Audio_SetModeBlocking(s32, s32, s32);
-extern void func_8006A180(void);
-extern void *func_8006B928(void);
 extern void *func_8006C58C(void);// PORT: as defined in game/src/6AA80.c
-extern void func_8006AC4C(s32);
-extern void func_8006ACCC(s32);
-extern void func_8006B0B8(void);
-extern void *func_8006BAC4(void);
-extern s32 func_8006AEB4(void);
 extern void func_80026938(u16);
-extern s32 func_8006A48C(void);
-extern s32 func_8006A51C(s32);
 extern void Audio_RequestIfChanged(s32);
-extern void *func_8006C664(void);
 extern u8 *func_8006C644(void);
 extern s32 func_8006A328(u16);
 extern s32 func_8006A2F8(u16);

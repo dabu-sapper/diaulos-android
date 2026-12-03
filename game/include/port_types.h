@@ -144,5 +144,10 @@ void *Fragment_LoadResourceFromRomRange(void *pool, void *destination, u32 start
 void *func_800413E8(void *arg0, void *arg1, struct S1_BinArchive *arg2, struct S1_BinArchiveFile4420 *arg3, u8 *arg4, s32 arg5);
 void *func_80041430(void *arg0, void *arg1, void *arg2, s32 arg3, u8 *arg4, s32 arg5);
 s32 Port_FragmentSlotOf(void *image, s32 fallback);
+// Loads a fragment and calls its entry. arg3/arg4 are pointer-wide: entries receive pointers in them, and the decomp's
+// per-file declarations (u32/s32 arguments) truncated those.
+// The rules record of set arg0 (71E10.c); NULL outside 0..14.
+struct BattleRules *func_800718B8(s32 arg0);
+s32 Fragment_LoadAndCall(s32 slot, void *romStart, void *romEnd, uintptr_t arg3, uintptr_t arg4);
 
 #endif // PORT_TYPES_H

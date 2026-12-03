@@ -189,7 +189,7 @@ void func_82B004FC(s32 arg0) {
 }
 
 s32 func_8006A600(u16, s32, s32);
-void *func_800718B8(s32);
+// PORT: func_800718B8 is declared in port_types.h
 s32 func_82B084D4(void);
 
 
@@ -521,7 +521,7 @@ extern u8 *func_80047588(s32, s32);
 extern s32 func_80055948(s32);
 extern void func_8005A014(s32);
 extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
-extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 extern void StageLoader_WaitForRetrace(void);
 extern void func_82B002B8(u32, s32, s32, s32);
 extern s32 func_82B00914(s32);

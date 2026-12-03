@@ -224,7 +224,7 @@ void func_831005F0(void *arg0, void *arg1) {
 /* The two "(0, x)" comma expressions are operand-order controls: without
  * them two addu operands come out swapped. */
 
-extern s32 func_800718B8(s32);
+// PORT: func_800718B8 is declared in port_types.h
 
 
 void func_8310065C(void *arg0, s32 arg1) {
@@ -265,19 +265,19 @@ void func_8310065C(void *arg0, s32 arg1) {
     }
     switch (base[0x3E]) {
         case 1:
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)func_800718B8(5)));
+            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)func_800718B8(5));
             break;
         case 2:
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)func_800718B8(0xC)));
+            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)func_800718B8(0xC));
             break;
         case 3:
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)func_800718B8(7)));
+            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)func_800718B8(7));
             break;
         case 4:
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)func_800718B8(0)));
+            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)func_800718B8(0));
             break;
         case 5:
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)func_800718B8(base[0x3D])));
+            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)func_800718B8(base[0x3D]));
             break;
         case 6:
             /* FAKE: the (0, 0x88) comma fixes addu operand order; score 620 without it. */
@@ -477,7 +477,7 @@ s32 func_83100ED4(void *arg0, u8 *arg1) {
 extern u8 *func_818054D0(void *, u8);
 extern s32 func_81804A20(void *);
 extern s32 func_81805524(void *, u8 *);
-extern s32 func_800718B8(s32);
+// PORT: func_800718B8 is declared in port_types.h
 s32 func_83100FA4(void *arg0, u8 *arg1) {
     u8 temp_v0;
     s32 result[2];
@@ -874,7 +874,7 @@ extern void func_80008648(void);
 extern void StageLoader_WaitForRetrace(void);
 extern void func_8004C398();
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 extern void func_80008624(void);
 extern u8 fragment83_ROM_START[];
 extern u8 fragment84_ROM_START[];

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "6AA80.h" // PORT: unk_D_8009DF70_1C, the battle block D_841951F0 points to
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 char* HAL_Memset(char*, s32, u32);
@@ -3165,7 +3166,7 @@ void BattleDamage_ApplySpecialFormula(void) {
         D_841951C2 = 1;
         break;
     default:
-        if ((D_841951BF == 49 || D_841951BF == 82) && ((((SpecialDamageBits *)*(void **)((u8 *)D_841951F0 + 2516))->fixed_damage) == 0)) {
+        if ((D_841951BF == 49 || D_841951BF == 82) && ((((((unk_D_8009DF70_1C *)D_841951F0)->unk_9D4->unk_40 >> 27) & 1) == 0))) { /* PORT: typed; MSB-first flag bit */
             D_841951C8 = 0;
             D_841951D2 = 1;
         } else {
@@ -6135,7 +6136,7 @@ void func_841341D8(void) {
 void func_8413425C(void) {
     u8 i;
 
-    Battle_SeedRandomByteBuffer(**(void ***)((u8 *)D_841951F0 + 0x9D8));
+    Battle_SeedRandomByteBuffer(*(u32 *)((unk_D_8009DF70_1C *)D_841951F0)->unk_9D8); // PORT: typed (the seed osGetCount wrote)
     func_841341D8();
     ((u8 *)D_841951F0)[0x9C7] = 1;
     ((u8 *)D_841951F0)[0x9C4] = 0;

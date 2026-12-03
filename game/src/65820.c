@@ -49,7 +49,7 @@ s16 func_80064CDC(void) {
 
 void Port_FragmentFree(uintptr_t romStart);
 // PORT: arg3/arg4 are pointer-wide: fragment entries receive pointers in them (Game_State02_Run passes &sp30)
-s32 Fragment_LoadAndCall(s32 arg0, u8* romStart, u8* romEnd, uintptr_t arg3, uintptr_t arg4) {
+s32 Fragment_LoadAndCall(s32 arg0, void* romStart, void* romEnd, uintptr_t arg3, uintptr_t arg4) {
     s32 result;
     S1_FragmentEntry func;
 
@@ -77,7 +77,7 @@ extern void Display_ClearFramebufferLine(s32);
 extern void Display_ApplyPendingVideoMode(void);
 extern void Display_WaitForFrames(s32);
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, uintptr_t, uintptr_t);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 void Game_ShutdownAndLoadFragment(s32 arg0, s32 arg1) {
     osViBlack(1U);
     GbTower_PowerOffAllPaks();

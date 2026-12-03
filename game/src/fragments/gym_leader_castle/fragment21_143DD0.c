@@ -270,8 +270,8 @@ s32 func_825043AC(s32 arg0, s32 arg1) {
     return result;
 }
 
-extern void Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
-s32 func_800718B8(s32);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
+// PORT: func_800718B8 is declared in port_types.h
 extern u8 D_82C00000;
 extern u8 fragment83_ROM_START;
 extern u8 fragment84_ROM_START;

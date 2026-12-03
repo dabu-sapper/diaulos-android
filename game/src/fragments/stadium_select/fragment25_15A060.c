@@ -565,7 +565,7 @@ extern u8 fragment67_ROM_START[];
 extern u8 fragment68_ROM_START[];
 extern u8 D_1000000[];
 extern u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
-extern s32 Fragment_LoadAndCall(s32 arg0, u8 *romStart, u8 *romEnd, u32 arg3, u32 arg4);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 extern void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1);
 extern s32 StageFade_StartFromOpaque(s32 duration);
 // PORT: StageContext_Allocate is declared in port_types.h

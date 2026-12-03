@@ -2,6 +2,7 @@
 #define _66DF0_H_
 
 #include "global.h"
+#include "6AA80.h" // PORT: unk_D_8009DF70
 
 
 typedef struct SceneNode661F0 {
@@ -15,11 +16,7 @@ typedef struct SceneNode661F0 {
 
 typedef struct SceneConfig661F0 { s32 words[4]; } SceneConfig661F0;
 
-typedef struct SceneContext661F0 {
-    u8 unk_00[0x2C];
-    void *unk_2C;
-    SceneNode661F0 *unk_30;
-} SceneContext661F0;
+typedef unk_D_8009DF70 SceneContext661F0; // PORT: the battle-setup context (was an N64-offset view)
 
 
 /* Function prototypes */

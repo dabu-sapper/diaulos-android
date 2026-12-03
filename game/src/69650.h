@@ -2,6 +2,7 @@
 #define _69650_H_
 
 #include "global.h"
+#include "6AA80.h" // PORT: unk_D_8009DF70
 
 
 #pragma pack(1)
@@ -30,10 +31,7 @@ typedef struct Unk68B78 {
     u32 bf_08 : 1;
 } Unk68B78;
 
-typedef struct SceneContext69650 {
-    u8 unk_00[0x2C];
-    void *unk_2C;
-} SceneContext69650;
+typedef unk_D_8009DF70 SceneContext69650; // PORT: the battle-setup context (was an N64-offset view)
 
 
 /* Function prototypes */

@@ -426,7 +426,7 @@ extern s32 D_827031B0, D_827031B4, D_827031BC;
 extern u8 D_82703340[], D_82703350[];
 extern u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);// PORT: as defined in game/src/4420.c
 extern void *Fragment_Load(s32, s32 *, s32 *); // PORT: void * where the definition takes a pointer
-extern s32 Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 extern s32 Gfx_FreeDisplayListBuffers();
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
