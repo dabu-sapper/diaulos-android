@@ -127,7 +127,7 @@ void func_8413E7A8(u8 arg0) {
     func_8004C4B0(8);
     func_8004C4B0(0xC);
     func_8004C4B0(D_841951F8[0x49B] + 0x4C);
-    func_8004C4B0(((u8 *)D_841951FC[0])[0x49B] + 0x4C);
+    func_8004C4B0(D_841951FC[0x49B] + 0x4C);
     if (arg0 != 0) {
         func_8004C4B0(0x16);
     }

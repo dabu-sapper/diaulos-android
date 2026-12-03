@@ -852,3 +852,49 @@ src/fragments/furret_game/fragment50_26E090.c: SceneAux_RenderModel, SceneAux_Cr
 src/fragments/lab_pc/fragment31_1965A0.c: func_88223384, func_882233BC, func_882241B8
 src/fragments/minigame_select/fragment63_308D70.c: func_87E05400, func_87E05458, func_87E05944, func_87E05AB0
 Port lines that indexed or offset a global through a different local declaration keep that view as a cast (wrapold.py): D_86416C00, D_80087200, D_84191208, D_8419120C, D_88A01C30, D_88A01C34.
+
+## Merge of port/debug-menu-move-tests (#7, 9a9ab22) into the sync (2026-12-03)
+Conflict hunks take #7's side. Files the port changed that would not build against the new decomp headers were taken from #7 whole (re-sync these from the decomp later):
+  game/src/39C70.c
+  game/src/4CC20.c
+  game/src/65E20.c
+  game/src/667B0.c
+  game/src/66990.c
+  game/src/66B50.c
+  game/src/672F0.c
+  game/src/67F00.c
+  game/src/69650.c
+  game/src/6E850.c
+  game/src/72C30.c
+  game/src/73C80.c
+  game/src/fragments/area_select/fragment17_10F9E0.c
+  game/src/fragments/area_select/fragment17_1162A0.c
+  game/src/fragments/battle_engine/fragment79_372DE0.c
+  game/src/fragments/battle_engine/fragment79_373F70.c
+  game/src/fragments/battle_engine/fragment79_3749B0.c
+  game/src/fragments/battle_engine/fragment79_375530.c
+  game/src/fragments/battle_engine/fragment79_37A6E0.c
+  game/src/fragments/battle_engine/fragment79_380210.c
+  game/src/fragments/battle_engine/fragment79_380A00.c
+  game/src/fragments/battle_engine/fragment79_38D510.c
+  game/src/fragments/battle_engine/fragment79_38EBD0.c
+  game/src/fragments/battle_engine/fragment79_38FB60.c
+  game/src/fragments/battle_engine/fragment79_393CA0.c
+  game/src/fragments/cup_select/fragment19_121100.c
+  game/src/fragments/earls_pokemon_academy/fragment44_207AF0.c
+  game/src/fragments/earls_pokemon_academy/fragment44_212740.c
+  game/src/fragments/event_battle/fragment24_14FE20.c
+  game/src/fragments/event_battle/fragment24_150C10.c
+  game/src/fragments/free_battle_rules/fragment6_code.c
+  game/src/fragments/gym_leader_castle/fragment21_140B40.c
+  game/src/fragments/lab_ui_support/fragment37_code.c
+  game/src/fragments/menu_ui_support/fragment4_B2D00.c
+  game/src/fragments/menu_widget_library/fragment11_D9DE0.c
+  game/src/fragments/model_callback_library/fragment26_15EA30.c
+  game/src/fragments/model_callback_library/fragment26_162710.c
+  game/src/fragments/move_relearner_select/fragment8_code.c
+  game/src/fragments/pokedex_area_map/fragment46_code.c
+  game/src/fragments/pokemon_quiz/fragment45_2251A0.c
+  game/src/fragments/battle_prep/fragment20_128B10.c
+Headers taken from #7 whole: 43700.h 44300.h 69650.h 73C80.h fragment14.h fragment17.h fragment20.h 6E850.h; geo.h drops what geo_camera.h/structs.h/port_types.h own.
+Port lines whose local declaration was dropped keep their old view as a cast (wrapport.py): D_82305EA8 func_8410C934 func_84115A24 func_84117C18 func_8411C7B8 func_8411E1CC func_8411E21C func_8411E224 func_8411EE5C func_8411EE64 func_8411EE6C func_8411EF08 func_8411EF2C func_8411EF5C func_8411F750 D_82615340 func_80026098 D_1000000 D_446E30 D_447D00 D_82D00000 D_82305EA8 func_8410C934 func_84115A24 func_84117C18 func_8411C7B8 func_8411E1CC func_8411EF08 func_8411F750 func_80026098 
