@@ -1079,6 +1079,7 @@ s32 func_800124A4(s32 arg0, s32 arg1, s32 arg2)
   *((s16 *) ((D_8011BE90 + (locals[0] * 0xC)) + 0x3108)) = arg0;
   *((s16 *) ((D_8011BE90 + (locals[0] * 0xC)) + 0x310A)) = arg1;
   *((s32 *) ((D_8011BE90 + (locals[0] * 0xC)) + 0x3104)) = arg2;
+  return result; // PORT: v0 still holds GbApu_Alloc's result; the decomp has no return
 }
 
 s32 func_80012528(s32 arg0, s32 arg1, s32 arg2, s8 arg3, s32 arg4) {

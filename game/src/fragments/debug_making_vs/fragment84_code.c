@@ -380,7 +380,7 @@ void func_8FC01068(void) {
 
 /* mkdraft:func_8FC0117C begin */
 extern u8 *func_8004D878(u8 *, s32, u8 *);
-extern void func_80060E48(void *, void *);
+extern s8 *func_80060E48(void *, void *);
 
 
 void func_8FC0117C(void) {

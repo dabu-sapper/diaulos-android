@@ -132,7 +132,6 @@ void func_8640826C(void) {
 // list it just queued, which is what keeps the address in a0 across the call.
 extern void func_87F061F0(u32);
 extern void func_87F06240(s32, s32, f32, f32, s32);
-extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 extern void func_87F0CB68(void);
 
 #define MENU_NODE (*(u8 **)((u8 *)D_86416C00 + 0x8000 + 0x4DFC))

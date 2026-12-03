@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64_shared.h" // PORT: the twinkle pool types
 #include "fragment53.h"
 #include "36300.h"
 #include "3EA20.h"
@@ -109,8 +110,8 @@ void func_86500354(s32 arg0, void *arg1)
       { Gfx *_g = D_800D0510++; _g->words.w0 = 0xFB000000; _g->words.w1 = -1U; }
       { Gfx *_g = D_800D0510++; _g->words.w0 = 0xFCFFFFFF; _g->words.w1 = 0xFFFEF238; }
     }
-    { Gfx *_g = D_800D0510++; _g->words.w0 = 0x0100E01C; _g->words.w1 = (u32) vtx; }
-    { Gfx *_g = D_800D0510++; _g->words.w0 = 0xDE000000; _g->words.w1 = (u32) D_8650C288; }
+    gSPVertex(D_800D0510++, vtx, 14, 0); /* PORT: was a hand-built G_VTX storing a (u32) host pointer */
+    gSPDisplayList(D_800D0510++, D_8650C288); /* PORT: was a hand-built G_DL storing a (u32) host pointer */
     GeoRender_ApplyMaterialState();
   }
 }
@@ -622,7 +623,7 @@ extern f32 D_8650D098;
 extern s32 D_8650C5E0;
 extern s32 D_8650D9D8;
 extern struct Fragment53ModelPos D_8650F200[];
-extern void func_87F034CC(void *);
+extern void func_87F034CC(F2684State *);
 extern s32 func_86501280(void);
 // PORT: func_8003F1DC is declared in port_types.h
 void Fragment53_InitRoundState(void) {
@@ -673,7 +674,7 @@ void Fragment53_InitRoundState(void) {
     *(s32 *)((u8 *)&D_8650C5E0 + 0x40) = 0;
     *(s32 *)((u8 *)&D_8650C5E0 + 0x44) = 5;
     *(s32 *)((u8 *)&D_8650C5E0 + 0x48) = 5;
-    func_87F034CC(D_8650D9F8);
+    func_87F034CC(&D_8650D9F8.pool);
     func_86502524();
     *(s32 *)((u8 *)&D_8650C5E0 + 0x50) = 0;
     D_8650D0A8 = 0;
@@ -690,7 +691,7 @@ void Fragment53_InitRoundState(void) {
 
 extern s32 D_8650C49C[];
 extern s32 D_8650C5E0;
-extern void func_87F034CC(void *);
+extern void func_87F034CC(F2684State *);
 void Fragment53_InitActorStateAndOrder(void) {
     s32 i;
     s32 first;
@@ -727,7 +728,7 @@ void Fragment53_InitActorStateAndOrder(void) {
             D_8650D9E0[second] = temporary;
         }
     }
-    func_87F034CC(D_8650D9F8);
+    func_87F034CC(&D_8650D9F8.pool);
     *(s32 *)((u8 *)&D_8650C5E0 + 0x34) = 0;
     *(s32 *)((u8 *)&D_8650C5E0 + 0) = 0;
     *(s32 *)((u8 *)&D_8650C5E0 + 0x20) = 0;
@@ -796,7 +797,7 @@ void func_86502B88(void)
 
 }
 
-extern void *func_87F0328C(void *, s32, f32, f32, f32, f32, s32);
+extern MinigameModelSlot *func_87F0328C(MinigameTwinklePool *, s32, f32, f32, f32, f32, s32);
 
 #define RAND01() ((f32)func_8003570C() / 4294967296.0f)
 #define ABSF(x) ((x) < 0 ? -(x) : (x))
@@ -807,9 +808,9 @@ void func_86502D80(s32 arg0) {
     s32 n;
     f32 a;
     f32 b;
-    u8 *obj;
-    u8 *sub;
-    u8 *col;
+    MinigameModelSlot *obj;
+    MinigameTwinkle *sub;
+    MinigameTwinkle *col;
     f32 one;
 
     if (D_8650C494 == 1) {
@@ -836,25 +837,25 @@ void func_86502D80(s32 arg0) {
                 a = 2.8f;
             }
         }
-        obj = func_87F0328C(D_8650D9F8, 0 * (i / n), // FAKE: 0 * (i / n)
+        obj = func_87F0328C(&D_8650D9F8, 0 * (i / n), // FAKE: 0 * (i / n)
                             *(f32 *)((u8 *)&D_8650E120[arg0] + 0x24) + (f32)D_8650D0B4[arg0] + RAND01() * b * 10.0f,
                             *(f32 *)&D_8650D0B4[4] + RAND01() * ABSF(a) * 15.0f, 150.0f, RAND01() * 1.2f * one,
                             func_8003570C() % 1 + 10);
         if (obj != NULL) {
-            sub = *(u8 **)(obj + 0x20);
-            *(f32 *)(obj + 0x10) = RAND01() * b * D_8650D0D0;
-            *(f32 *)(obj + 0x14) = RAND01() * ABSF(a) * 1.6;
-            *(f32 *)(obj + 0x18) = 0.0f;
-            *(f32 *)(sub + 0x18) = 1.0f;
-            col = *(u8 **)(obj + 0x20);
-            col[0x10] = 0xFF;
-            col[0x11] = 0xFF;
-            col[0x12] = 0xFF;
-            col[0x13] = 0xFF;
-            col[0x14] = 0xFF;
-            col[0x15] = 0xFF;
-            col[0x16] = 0;
-            col[0x17] = 0xFF;
+            sub = obj->data;
+            obj->unk_10.x = RAND01() * b * D_8650D0D0;
+            obj->unk_10.y = RAND01() * ABSF(a) * 1.6;
+            obj->unk_10.z = 0.0f;
+            sub->damping = 1.0f;
+            col = obj->data;
+            col->environment[0] = 0xFF;
+            col->environment[1] = 0xFF;
+            col->environment[2] = 0xFF;
+            col->environment[3] = 0xFF;
+            col->primitive[0] = 0xFF;
+            col->primitive[1] = 0xFF;
+            col->primitive[2] = 0;
+            col->primitive[3] = 0xFF;
         }
     }
 }

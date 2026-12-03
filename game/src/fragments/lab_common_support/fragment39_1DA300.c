@@ -83,7 +83,7 @@ u16 func_88A00020(BoxGroup *groups, Box *boxes, BoxEntry58 *records, u8 n) {
 
 // PORT: groups, boxes and records are typed (were Unk88A00248Rec/Slot/Entry walked at N64 sizes); pointer arrays are
 // sized with sizeof.
-s16 func_88A00248(void *pool, BoxGroup **arg1, Box **arg2, BoxEntry58 **arg3, u8 n, u8 arg5) {
+u16 func_88A00248(void *pool, BoxGroup **arg1, Box **arg2, BoxEntry58 **arg3, u8 n, u8 arg5) {
     Box *q;
     u32 i;
     u8 sum;
@@ -152,7 +152,7 @@ s16 func_88A00248(void *pool, BoxGroup **arg1, Box **arg2, BoxEntry58 **arg3, u8
         r->box = NULL;
         r->index = -1;
     }
-    return func_88A00020(*arg1, *arg2, *arg3, n);
+    return func_88A00020(*arg1, *arg2, *arg3, n); // PORT: was void; func_882011E0 reads v0
 }
 
 /* mkdraft:func_88A0057C begin */

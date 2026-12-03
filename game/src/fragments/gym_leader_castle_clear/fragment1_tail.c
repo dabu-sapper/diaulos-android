@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64_shared.h" // PORT: the twinkle pool types
 #include "controller.h"
 #include "fragment1.h"
 #include "78D0.h"
@@ -87,7 +88,7 @@ extern unk_D_83503E80 D_83503E80;
 // PORT: func_8004D690 is declared in port_types.h
 extern void func_8004C4B0(s32);
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
+extern Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 // PORT: func_80008514 is declared in port_types.h
 extern void func_80047610(void);
 extern void func_8004C398(void);
@@ -180,7 +181,7 @@ s32 func_83503720(s32 arg0) {
         case 3:
             if (StageContext_GetFadeMode() == 1) {
                 state[2] = 2;
-                ((void (*)(void *))func_87F034CC)(&D_83503F30); // PORT: fragment64.h declares it (void); the call passes a state as before
+                func_87F034CC(&D_83503F30.pool);
                 state[0] = 4;
                 state[4] = 0;
             }

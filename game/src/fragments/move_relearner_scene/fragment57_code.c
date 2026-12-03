@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64_shared.h" // PORT: the twinkle pool types
 #include "geo.h" // PORT: the render globals
 #include "controller.h"
 #include "color_adjustment.h"
@@ -28,7 +29,7 @@ static Fragment57DialogContext sDialog;
 
 // The rest of the loader-cleared runtime memory after sDialog (0x8330AC38-0x8330ACE0), in address order, so that
 // func_83300CB0's function-scope statics land at 0x8330ACE0-0x8330ACF8.
-static s32 D_8330AC38[8];
+static MinigameTwinklePool D_8330AC38; // PORT: the twinkle pool (was s32[8], its N64 size)
 static s32 D_8330AC58;
 static f32 D_8330AC5C;
 static f32 D_8330AC60;
@@ -724,7 +725,7 @@ extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as 
 extern s32 WidgetTree_RunMessagePanelSilent(void *, s32);
 extern void PokeIcon_InitResourceArchives(void);
 extern void func_87F024CC(void);
-extern void func_87F02CE0(void *, void *, s32);
+extern void func_87F02CE0(void *, MinigameTwinklePool *, s32);
 // PORT: func_8003F018 is declared in port_types.h
 // PORT: func_8003F03C is declared in port_types.h
 extern s32 func_800356CC(s32);
@@ -1261,7 +1262,7 @@ void func_83303564(void) {
     func_80008648();
 }
 
-extern void *func_87F0328C(void *, s32, f32, f32, f32, f32, s32);
+extern MinigameModelSlot *func_87F0328C(MinigameTwinklePool *, s32, f32, f32, f32, f32, s32);
 
 #define RAND01() ((f32)func_8003570C() / 4294967296.0f)
 #define ABSF(x) ((x) < 0 ? -(x) : (x))
@@ -1284,9 +1285,9 @@ void func_83303640() {
     f32 a;
     f32 b;
     s32 mode;
-    u8 *obj;
-    u8 *sub;
-    u8 *col;
+    MinigameModelSlot *obj;
+    MinigameTwinkle *sub;
+    MinigameTwinkle *col;
 
     if (D_83309218 == 1) {} // FAKE: second use of 1 keeps it in v0 for the first compare
     if (A2B0_S(0x14) == 1) {
@@ -1324,7 +1325,7 @@ void func_83303640() {
                 a = 2.8f;
             }
         }
-        obj = func_87F0328C(D_8330AC38, 0, RAND01() * b * (25.0f * D_83309210) + D_8330ABFC,
+        obj = func_87F0328C(&D_8330AC38, 0, RAND01() * b * (25.0f * D_83309210) + D_8330ABFC,
                             RAND01() * ABSF(a) * (40.0f * D_83309210) + D_83309204, A2B0_F(0x90) + 100.0f,
                             (f64)(RAND01() * 0.8f) * D_83309210, func_8003570C() % 9 + D_83309208);
         if (obj != NULL) {
@@ -1332,20 +1333,20 @@ void func_83303640() {
             if (D_83309214 >= 0x7E) {
                 D_83309214 = 0;
             }
-            sub = *(u8 **)(obj + 0x20);
-            *(f32 *)(obj + 0x10) = RAND01() * b * 0;
-            *(f32 *)(obj + 0x14) = RAND01() * ABSF(a) * (-1.5 * D_8330920C);
-            *(f32 *)(obj + 0x18) = 0.0f;
-            *(f32 *)(sub + 0x18) = 1.0f;
-            col = *(u8 **)(obj + 0x20);
-            col[0x10] = 0xFF;
-            col[0x11] = 0xFF;
-            col[0x12] = 0xFF;
-            col[0x13] = 0xFF;
-            col[0x14] = func_8003570C() % 0xB0 * D_83309218 + 0x50;
-            col[0x17] = 0xFF;
-            col[0x16] = 0;
-            col[0x15] = 0xFF;
+            sub = obj->data;
+            obj->unk_10.x = RAND01() * b * 0;
+            obj->unk_10.y = RAND01() * ABSF(a) * (-1.5 * D_8330920C);
+            obj->unk_10.z = 0.0f;
+            sub->damping = 1.0f;
+            col = obj->data;
+            col->environment[0] = 0xFF;
+            col->environment[1] = 0xFF;
+            col->environment[2] = 0xFF;
+            col->environment[3] = 0xFF;
+            col->primitive[0] = func_8003570C() % 0xB0 * D_83309218 + 0x50;
+            col->primitive[3] = 0xFF;
+            col->primitive[2] = 0;
+            col->primitive[1] = 0xFF;
         }
     }
 }
@@ -3101,7 +3102,7 @@ extern s32 D_8330921C;
 extern void StageContext_SetClearColor(u16 arg0);
 extern s32 StageFade_StartFromTransparent(s32 duration);
 extern s32 func_800225C4(s32);
-extern void func_87F034CC(void *);
+extern void func_87F034CC(F2684State *);
 
 void func_83306D0C(void) {
     // FAKE: pins D_8330921C's address in $a1 for the hold-timer increment,
@@ -3134,7 +3135,7 @@ void func_83306D0C(void) {
             D_8330ABD8 = 1;
         }
         (*holdTimer) = 0;
-        func_87F034CC(&D_8330AC38);
+        func_87F034CC(&D_8330AC38.pool);
         M2C_FIELD(&D_8330AA70, u8 *, 0x1D) = 0xFF;
         M2C_FIELD(&D_8330AA70, f32 *, 0x34) = 0.45f;
         M2C_FIELD(&D_8330AA70, f32 *, 0x38) = (f32) M2C_FIELD(&D_8330AA70, f32 *, 0x34);
@@ -3771,7 +3772,7 @@ s32 func_83307C7C(s32 arg0) {
         F32(0xD0) = 0.0f;
         F32(0xD4) = 10.0f;
         F32(0xDC) = 100.0f;
-        func_87F034CC(&D_8330AC38);
+        func_87F034CC(&D_8330AC38.pool);
         func_8003F114(D_8330A638, 0, -1, D_8330ABE8[0]);
         ModelAnim_SetAnimation(D_8330A638, 0);
         ModelAnim_SetEventTrack((s32 *)D_8330A638, 0);
@@ -3906,7 +3907,7 @@ s32 func_83307C7C(s32 arg0) {
                 D_8330AC20 = 0;
                 func_8003F1DC(&D_8330A4D0);
                 func_8003F1DC(D_8330AA70);
-                func_87F034CC(&D_8330AC38);
+                func_87F034CC(&D_8330AC38.pool);
                 S32(0) = 0xB;
                 S32(0x58) = 1;
                 StageFade_StartFromOpaque(3);

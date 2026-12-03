@@ -13,10 +13,10 @@ typedef struct unk_func_8003F5AC_arg1 {
     /* 0x40 */ s8 unk_40[0x10];
 } unk_func_8003F5AC_arg1;
 
-typedef union { struct { s16 value; s16 pad; }; u32 raw; } SizeResult;
 
 /* Function prototypes */
 ColorAdjustment func_8003F5AC(unk_func_8003F5AC_arg1 *arg1);
+ColorAdjustment func_8003F6E0(u8 *arg1, s32 arg2);
 
 
 void ModelRenderer_InitDisplayRoots(void);

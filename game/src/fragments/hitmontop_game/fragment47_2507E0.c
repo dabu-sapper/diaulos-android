@@ -174,7 +174,6 @@ void func_8600AAD4(void) {
     D_8600DE20 = func_8004C990(401, 4);
 }
 
-extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 void func_8600AB6C(s32 slot, s32 variant, void *context) {
     u8* texture;
 

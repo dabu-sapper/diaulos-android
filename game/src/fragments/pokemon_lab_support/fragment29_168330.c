@@ -632,19 +632,21 @@ void func_88003FBC(void *arg0) {
     }
 }
 
-void func_88004014(void) {
+s32 func_88004014(void) { // PORT: was void; callers read v0, func_80001FF0's result
     s32 i;
+    s32 rate;
     u8 *node = (u8 *)D_8800ED50;
 
     for (i = 0; i < 6; i++, node += sizeof(LabWindowNode)) {
         node[0] = i;
         *(s32 *)(node + 0x20) = 0;
     }
-    if (func_80001FF0() == 60) D_8800EF18 = 8; else D_8800EF18 = 6;
+    if ((rate = func_80001FF0()) == 60) D_8800EF18 = 8; else D_8800EF18 = 6;
     D_8800EF40 = -1;
     D_8800EF41 = 0;
     D_8800EF42 = 320;
     D_8800EF44 = 240;
+    return rate;
 }
 
 void func_880040D4(void) {
@@ -844,6 +846,8 @@ u8 func_88004804(void *payload, s32 mode, s16 x, s16 y, s32 a, s32 b,
             return i;
         }
     }
+    // PORT: v0 is the past-the-end node, N64 0x8800EF18, which callers scale by 0x4C unmasked; a u8 keeps its low byte.
+    return 0x18;
 }
 
 

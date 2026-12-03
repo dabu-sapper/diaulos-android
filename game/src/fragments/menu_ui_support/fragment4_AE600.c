@@ -289,7 +289,8 @@ extern void func_800225C4(s32);
 // fade mode 1.
 //@src/229E0.c
 s32 func_81801388(s32 duration, s32 audio_fade) {
-    switch (StageContext_GetFadeMode()) {
+    u8 mode;
+    switch (mode = StageContext_GetFadeMode()) {
     case 0:
         StageFade_StartFromTransparent(duration);
         switch (audio_fade) {
@@ -306,6 +307,7 @@ s32 func_81801388(s32 duration, s32 audio_fade) {
     case 1:
         return 1;
     }
+    return mode; // PORT: v0 still holds StageContext_GetFadeMode's result
 }
 
 f32 D_81805920 = 0.5f;

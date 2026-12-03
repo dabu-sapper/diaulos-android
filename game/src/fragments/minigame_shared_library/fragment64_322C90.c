@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64_shared.h"
 #include "fragment64.h"
 #include "4CC20.h"
 #include "38A00.h"
@@ -15,9 +16,9 @@ void fragment64_main(s32 value) {
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_87F08E3C(void *, s32);
+extern Gfx *func_87F08E3C(void *, s32);
 extern void *GeoNode_CreateContainer(void *, void *);
-extern void func_87F0252C(void *, void *, u8 *, s32);
+// PORT: func_87F0252C is declared in port_types.h
 
 void func_87F00030(void) {
     u8 *var_v0;
@@ -37,7 +38,7 @@ void func_87F00030(void) {
     func_87F0252C(D_87F11750, (u8 *)D_87F11768 + 32, (u8 *)D_87F11768 + 52, 1);
 }
 
-extern void func_87F026E8(void *, void *);
+// PORT: func_87F026E8 is declared in port_types.h
 
 void func_87F00138(void) {
     f32 temp_fa0;
@@ -54,10 +55,10 @@ void func_87F00138(void) {
     s32 var_v0_2;
     s32 var_v0_3;
 
-    if (*(s32 *)((u8 *)D_87F119DC + 0xC) & 0x10000000) {
-        *(f32 *)((u8 *)D_87F119DC + 0x54) = (f32)(D_87F11438 * *(f32 *)((u8 *)D_87F119DC + 0x54) + *(f32 *)((u8 *)D_87F119DC + 0x54));
-        *(f32 *)((u8 *)D_87F119DC + 0x58) = (f32)(*(f32 *)((u8 *)D_87F119DC + 0x58) + D_87F1143C);
-        if (*(f32 *)((u8 *)D_87F119DC + 0x54) < D_87F11440) {
+    if (((MinigameModelSlot *)D_87F119DC)->flags & 0x10000000) {
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.x = (f32)(D_87F11438 * ((MinigameModelSlot *)D_87F119DC)->model.unk_030.x + ((MinigameModelSlot *)D_87F119DC)->model.unk_030.x);
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.y = (f32)(((MinigameModelSlot *)D_87F119DC)->model.unk_030.y + D_87F1143C);
+        if (((MinigameModelSlot *)D_87F119DC)->model.unk_030.x < D_87F11440) {
             func_87F026E8((u8 *)D_87F11768 + 0x20, (u8 *)D_87F11768 + 0x34);
         }
     } else {
@@ -88,14 +89,14 @@ void func_87F00138(void) {
         }
         temp_fa1 = temp_ft5 * D_87F11450;
         temp_fv0_3 = 2.0f * ((D_80087E50[((s32)(var_v0_3 & 0xFFFF)) >> 4] * temp_fa1 * sp18) + temp_ft5);
-        *(f32 *)((u8 *)D_87F119DC + 0x58) = temp_fv0_3;
-        *(f32 *)((u8 *)D_87F119DC + 0x54) = temp_fv0_3;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.y = temp_fv0_3;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.x = temp_fv0_3;
         if (temp_fa0_2 >= 0.0f) {
             var_v0_3 = (s32)(temp_fa0_2 + 0.5f);
         } else {
             var_v0_3 = (s32)(temp_fa0_2 - 0.5f);
         }
-        *(f32 *)((u8 *)D_87F119DC + 0x58) = (f32)(2.0f * ((D_80088E50[((s32)(var_v0_3 & 0xFFFF)) >> 4] * temp_fa1 * sp18) + temp_ft5));
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.y = (f32)(2.0f * ((D_80088E50[((s32)(var_v0_3 & 0xFFFF)) >> 4] * temp_fa1 * sp18) + temp_ft5));
     }
 }
 
@@ -128,8 +129,8 @@ void func_87F003F8(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_87F003F8 end */
 
-extern void func_87F026E8(void *, void *);
-extern u8 *func_87F025B8(void *, void *);
+// PORT: func_87F026E8 is declared in port_types.h
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_80037E3C(void *, void *, void *); // PORT: called undeclared by the decomp (IDO declares it implicitly)

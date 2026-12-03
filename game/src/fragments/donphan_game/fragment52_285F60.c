@@ -14,9 +14,9 @@ extern u8 D_86409800[], D_86409C70[];
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 // PORT: func_8004C990 is declared in port_types.h
-extern Gfx* func_87F08E3C(void*, s32);
-extern void func_87F0252C(void*, F52Group*, F52Item*, s32);
-extern void func_87F026E8(F52Group*, F52Item*);
+extern Gfx *func_87F08E3C(void*, s32);
+// PORT: func_87F0252C is declared in port_types.h
+// PORT: func_87F026E8 is declared in port_types.h
 void func_86407AA0(void) {
     void* pool;
     pool = MainPool_AllocState(main_pool_get_available(), 0);
@@ -45,9 +45,7 @@ void func_86407BF0(s32 kind, s32 unused) {
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++, 0, 0, 0, 0x80);
         gDPSetCombineLERP(D_800D0510++, 0, 0, 0, ENVIRONMENT, ENVIRONMENT, 0, TEXEL0, 0, 0, 0, 0, COMBINED, 0, 0, 0, COMBINED);
-        { Gfx* segment = D_800D0510++;
-        segment->words.w0 = 0xDB06003C;
-        segment->words.w1 = (u32)func_8004CA60(func_8004C990(0x133, 0)); }
+        gSPSegment(D_800D0510++, 0xF, func_8004CA60(func_8004C990(0x133, 0))); /* PORT: was a hand-built segment word storing a (u32) host pointer */
         gSPDisplayList(D_800D0510++, ((F52State *)D_86416C00)->displayList);
         GeoRender_ApplyMaterialState();
     }
@@ -80,7 +78,7 @@ void func_86407CE0(s32 kind, F52Node* node) {
     }
 }
 
-extern F52Item* func_87F025B8(F52Group*, void*);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 
 extern void func_80037E3C(void*, void (*)(s32, F52Node*), void*); // PORT: called undeclared by the decomp (IDO declares it implicitly)

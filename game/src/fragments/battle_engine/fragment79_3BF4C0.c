@@ -3,7 +3,7 @@
 #include "638E0.h"
 
 
-extern void *func_84156590(u8);
+extern u8 *func_84156590(u8 arg0, u8 arg1); // PORT: as defined in fragment79_3C50B0.c (was declared with one argument)
 extern s32 func_84156618(u8, u8, s32);
 void func_8414FC30(u8 *plan, u8 side) {
     u8 *slot;
@@ -42,7 +42,7 @@ void func_8414FC30(u8 *plan, u8 side) {
         }
     } else if (*(u16 *)(own + 0x26) & 7) {
         a1 = func_84154B30(side)[1];
-        a3 = ((u8 *)func_84156590(side))[0xD];
+        a3 = func_84156590(side, a1)[0xD]; // PORT: retail passes a1 (lbu a1, 1(v0)); it was dropped
         if (func_84156618(side, a1, 0x20) != 0) {
             if (a3 < 2 && move != 0xD6 && move != 0xAD) {
                 slot[4] = 1;

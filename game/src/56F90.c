@@ -401,8 +401,8 @@ s32 func_80057210(s32 arg0, u8 *arg1, u16 arg2, u16 arg3) {
     return result;
 }
 
-void func_80057294(u8 arg0, OSGbpakId *arg1, u8 *arg2) {
-    osGbpakReadId(&gGbPakPfs[arg0], arg1, arg2);
+s32 func_80057294(u8 arg0, OSGbpakId *arg1, u8 *arg2) { // PORT: was void; GbSave_IdentifyFormat reads v0
+    return osGbpakReadId(&gGbPakPfs[arg0], arg1, arg2);
 }
 
 s32 func_800572D8(u8 arg0) {
@@ -434,8 +434,7 @@ s32 func_80057318(u8 arg0) {
         return result;
     }
     //!bug: The successful path reaches the end without a C return.
-    // PORT: v0 still holds the last func_80057210 result (0 here)
-    return result;
+    return 0; // PORT: v0 is func_80057210's result, 0 here
 }
 
 s32 func_800573C4(u8 arg0, u8 *arg1, u8 arg2) {

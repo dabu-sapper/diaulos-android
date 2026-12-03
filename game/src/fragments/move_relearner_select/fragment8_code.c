@@ -418,6 +418,7 @@ u8 *func_82F00C2C(u8 *pokemon) {
             return func_8004C874(13, 30);
     }
     //!bug no return for a gender value other than 0, 1 or 2; $v0 still holds that value.
+    return (u8 *)(uintptr_t)gender; // PORT: v0
 }
 
 extern void WidgetResources_DrawRecords(s32, void *, void *);

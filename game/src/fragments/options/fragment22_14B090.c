@@ -28,11 +28,14 @@ typedef char Fragment22RowOptionCountsSizeCheck[sizeof(Fragment22RowOptionCounts
 extern Fragment22RowOptionCounts D_82703280;
 extern void func_8002A7E8(s32);
 
+extern u32 Port_ReadCartHalfLow(u32 offset); // src/port/os_devices.cpp
 s32 func_82700DD0(s32 value) {
     OSIntMask old_mask;
 
     old_mask = osSetIntMask(OS_IM_NONE);
-    if (!(IO_READ(PI_STATUS_REG) & 3) && (IO_READ(PI_DOM1_ADDR2 + 0xD10) & 0xFFFF) != 1024) {
+    // Anti-piracy: the cartridge word at ROM 0xD10 must end in 0x0400, or the Options cursor goes to -64 (and the
+    // next A press reads a missing row). PORT: the cartridge bus read is the ROM image's word (Port_ReadCartHalfLow)
+    if (!(IO_READ(PI_STATUS_REG) & 3) && (Port_ReadCartHalfLow(0xD10) & 0xFFFF) != 1024) {
         value = -64;
     }
     osSetIntMask(old_mask);
@@ -56,7 +59,7 @@ void *func_82700E38(void *arg0, s32 arg1) {
                 result = ptr;
                 break;
             }
-            ptr += 0x28;
+            ptr += sizeof(Fragment22RowEntry); // PORT: host size (0x28 on the N64)
         } while (i != arg1);
     }
     return result;
@@ -77,7 +80,7 @@ void *func_82700E70(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
                 result = ptr;
                 break;
             }
-            ptr += 0x28;
+            ptr += sizeof(Fragment22RowEntry); // PORT: host size (0x28 on the N64)
         } while (i != arg3);
     }
     return result;
@@ -270,7 +273,7 @@ s32 func_827013F0(Quad800548C4 *arg0, void *arg1) {
     void *entry;
     s32 z = 0; // FAKE: zero index, see the comment above
 
-    _bzero(&D_827034E0, 0x2B4);
+    _bzero(&D_827034E0, sizeof(D_827034E0)); // PORT: host size (0x2B4 on the N64)
     if (func_8004C8C0(0xF7) != 0) {
         (&D_827034E0)[z].state = 0;
         (&D_827034E0)[z].unk_0a = -2;
@@ -997,11 +1000,7 @@ void func_82702954(void *record, s32 selected) {
 /* mkdraft:func_82702A2C begin */
 
 void func_82702A2C(void *arg0, s32 arg1) {
-    struct Panel {
-        s16 index;
-        s16 unk_02;
-        void *data;
-    } *panel;
+    Fragment22RowEntry *panel; // PORT: the row entry's selection/option_count/payload (was a struct at N64 +0x20)
     volatile s32 reserve[4];
     extern struct IDs5 { s16 a, b, c, d, e; } D_827032D8;
     struct IDs5 sp38;
@@ -1015,7 +1014,7 @@ void func_82702A2C(void *arg0, s32 arg1) {
     } else {
         sp34 = D_827032D4;
     }
-    panel = (struct Panel *)((u8 *)arg0 + 0x20);
+    panel = arg0;
     func_800498C4();
     func_8004972C(sp34[0], sp34[1], sp34[2], sp30);
     if (((s16 *)&sp38)[*(s16 *)((u8 *)arg0 + 2)] >= 0) {
@@ -1026,13 +1025,13 @@ void func_82702A2C(void *arg0, s32 arg1) {
             0,
             func_8004C874(0x1A, ((s16 *)&sp38)[*(s16 *)((u8 *)arg0 + 2)]));
     }
-    if (panel->data != 0 && ((s16 *)panel->data)[panel->index] >= 0) {
+    if (panel->payload != NULL && panel->payload[panel->selection] >= 0) {
         func_800496A4(0x10, 0);
         func_800495F8(
             *(s16 *)((u8 *)arg0 + 0x12) + 0x126,
             *(s16 *)((u8 *)arg0 + 0x14) + 4,
             2,
-            func_8004C874(0x1A, ((s16 *)panel->data)[panel->index]));
+            func_8004C874(0x1A, panel->payload[panel->selection]));
     }
     func_800499EC();
 }

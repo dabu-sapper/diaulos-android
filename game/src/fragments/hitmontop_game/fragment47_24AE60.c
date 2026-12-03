@@ -204,7 +204,6 @@ extern void func_87F06EAC(s32, void *, void *);
 extern void func_87F09EBC(u8 *arg0, s32 arg1);
 extern void func_87F0C650(void *arg0);
 extern void func_87F0C694(void *arg0, s32 arg1);
-extern void func_87F0D48C(u8 *arg0, void *arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32FE10.c
 
 
 void func_86004FDC(void *state, void *resource) {
@@ -257,7 +256,7 @@ void func_86004FDC(void *state, void *resource) {
 
 /* mkdraft:func_8600520C begin */
 extern void func_87F029B8(s32, u8);
-extern void func_87F02CB0(s32, s32);
+extern void func_87F02CB0(void *, s32);
 extern void func_86002470(u8 *object, s32 resource_file, s32 *models);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_2471D0.c
 extern void func_86001A60(u8 *arg0, s32 *arg1);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_2471D0.c
 // PORT: func_8003F018 is declared in port_types.h
@@ -914,7 +913,8 @@ void func_86006538(s32 arg0) {
 extern s32 func_87F01A40(s32);
 s32 func_860065E8(s32 arg0) {
     typedef struct { u8 b7 : 1; u8 b6 : 1; u8 b5 : 1; u8 b4 : 1; u8 rest : 4; } StateFlags;
-    switch (func_87F01A40(arg0)) {
+    s32 state;
+    switch (state = func_87F01A40(arg0)) {
         case 3:
             ((StateFlags *)((u8 *)arg0 + 0x75C0))->b5 = 1;
             ((StateFlags *)((u8 *)arg0 + 0x75C0))->b7 = 1;
@@ -927,6 +927,7 @@ s32 func_860065E8(s32 arg0) {
             return 1;
     }
     //!bug: no return value when the result is neither 3 nor 4
+    return state; // PORT: v0 still holds func_87F01A40's result
 }
 
 extern void func_86005CB4(s32, f64, s32);
@@ -1106,7 +1107,6 @@ void func_86006D24(s32 arg0) {
 
 
 extern s32 func_80008970(void);
-extern void func_87F0D5B8(void *);
 extern void func_860033E8(void *);
 extern s32 func_87F0C6F4(void *);
 
@@ -1192,9 +1192,7 @@ void func_86006F20(u8 *arg0) {
     g = D_800D0510++;
     gDPSetRenderMode(g, 0, 0x0F0A7008);
     func_8004D19C(0, 0, func_8004C990(0xDF, 0), 0, 0);
-    g = D_800D0510++;
-    g->words.w1 = (u32)D_80094F50;
-    g->words.w0 = 0xDE000000;
+    gSPDisplayList(D_800D0510++, D_80094F50); /* PORT: was a hand-built G_DL storing a (u32) host pointer */
     func_860049B8((Func860049B8Context *)arg0, *(f64 *)(arg0 + 0x6890));
     if (*(s32 *)(arg0 + 0x7518) >= 2) {
         if (func_87F00930() == 0) {

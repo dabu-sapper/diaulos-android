@@ -563,6 +563,8 @@ s32 func_80018B78(s32 arg0) {
 
 extern s32 D_8008FA78;
 extern u8 D_8011BE90[];
+// PORT: v0 is the caller's (flag clear) or func_80018B78's; its only reader, func_80025C9C, forwards it to a caller
+// that discards it.
 void func_80018C14(void) {
     volatile s32 *word_ptr;
     volatile u8 *byte_ptr;
@@ -580,6 +582,9 @@ s8 func_80018C60(s32 arg0, s32 arg1, s32 arg2)
   u8 *temp_v1;
   u8 *new_var2;
   int new_var;
+  if (!Port_AudioEnabled()) { // PORT: no sound engine runs; its sequence players are read at N64 offsets
+    return -1;
+  }
   new_var = arg1 * 4;
   temp_v1 = D_80121EDC[arg0];
   if (((u32) (*((u32 *) temp_v1))) >> 31)
@@ -590,7 +595,12 @@ s8 func_80018C60(s32 arg0, s32 arg1, s32 arg2)
   return -1;
 }
 
-extern u8 *D_80121EDC[]; s8 func_80018CA4(s32 arg0, s32 arg1) { return *(s8 *)(D_80121EDC[arg0] + arg1 + 0x158); }
+extern u8 *D_80121EDC[]; s8 func_80018CA4(s32 arg0, s32 arg1) {
+    if (!Port_AudioEnabled()) { // PORT: no sound engine runs; its sequence players are read at N64 offsets
+        return 0;
+    }
+    return *(s8 *)(D_80121EDC[arg0] + arg1 + 0x158);
+}
 
 extern s32 D_8011EBD0;
 extern void GbApu_InitAllocator(s32 *, s32, s32);
@@ -859,6 +869,10 @@ s32 func_8001926C(s32 arg0, s32 arg1, s32 arg2, s32 *loopEnd, s32 *samplePosInt)
     u8 *note;
     u8 *tunedSample;
 
+    // PORT: no sound engine runs while the audio engine is gated off (Audio_ThreadMain), so no layer plays a note
+    if (!Port_AudioEnabled() || seqPlayer == NULL) {
+        return FALSE;
+    }
     if ((*(u32 *)seqPlayer >> 31) && (**(u32 **)(seqPlayer + 0x38 + arg1 * 4) >> 31)) {
         layer = *(u8 **)(*(u8 **)(seqPlayer + 0x38 + arg1 * 4) + 0x54 + arg2 * 4);
         if (layer == NULL) {
@@ -896,8 +910,14 @@ s32 func_8001926C(s32 arg0, s32 arg1, s32 arg2, s32 *loopEnd, s32 *samplePosInt)
 
 s32 func_800193B8(s32 flags);
 
-void func_80019378(void) {
-    func_800193B8(0);
+// PORT: was void; func_80025D44 (the title screen's timeout) reads v0, func_800193B8's count of playing notes.
+s32 func_80019378(void) {
+    if (!Port_AudioEnabled()) {
+        // PORT: no sound engine runs, so no note ever plays and the title would time out at once (ares leaves it when
+        // its music ends, ~frame 3830). Report the music as still playing until the engine is ported.
+        return 1;
+    }
+    return func_800193B8(0);
 }
 
 void func_80019398(void) {

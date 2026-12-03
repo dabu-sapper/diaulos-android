@@ -4,6 +4,7 @@
 #include "global.h"
 #include "geo.h"
 #include "fragment64_shared.h"
+#include "fragments/minigame_shared_math/fragment3.h"
 
 typedef union { u8 rgba[4]; u32 word; } unk_func_87F01110_color;
 
@@ -18,40 +19,13 @@ typedef struct {
     F2340Node *child;
 } F2340State;
 
-typedef struct {
-    s32 count;
-    u8 pad_04[4];
-    u8 *items;
-} F2684State;
+// F2684State is in fragment64_shared.h (PORT: typed pool)
 
 typedef struct {
     f32 mf[4][4];
 } unk_87F02F00_matrix;
 
-typedef struct unk_func_87F0328C {
-    f32 unk_00;
-    s32 unk_04;
-    void *unk_08;
-    u8 mode;
-    u8 unk_0D;
-    u16 unk_0E;
-    u32 environment;
-    u32 primitive;
-    f32 unk_18;
-    s16 unk_1C;
-    u8 unk_1E[2];
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-    s32 unk_2C;
-    f32 unk_30;
-} unk_func_87F0328C;
-
-typedef struct unk_func_87F0339C {
-    u8 unk_00[16];
-    Color_RGBA8 environment;
-    Color_RGBA8 primitive;
-} unk_func_87F0339C;
+// unk_func_87F0328C / unk_func_87F0339C: now MinigameTwinkle and MinigameTwinklePool (fragment64_shared.h)
 
 typedef struct unk_func_87F04018 {
     f32 unk_00;
@@ -193,21 +167,6 @@ typedef struct {
     u8 *entries[0x1B0];
 } func_87F0AD98Row;
 
-typedef union SlotPanelColor {
-    struct {
-        u8 r;
-        u8 g;
-        u8 b;
-        u8 a;
-    } channels;
-    u32 packed;
-} SlotPanelColor;
-
-typedef struct SlotPanelBackground {
-    u16 width;
-    u16 height;
-    SlotPanelColor color;
-} SlotPanelBackground;
 
 typedef struct unk_func_87F0C000 {
     f32 unk_00;
@@ -395,21 +354,21 @@ void func_87F01F34(s32 arg0);
 s32 func_87F02104(void);
 void func_87F02340(F2340State *arg0);
 void func_87F02388(void *arg0);
-void func_87F023B0(void *arg0, F2684State *arg1);
+// PORT: func_87F023B0 is declared in port_types.h
 void func_87F0242C(void *arg0);
 void func_87F024CC(void);
-void func_87F0277C(void *arg0);
+// PORT: func_87F0277C is declared in port_types.h
 s32 func_87F02800(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 s32 func_87F02878(s32 arg0, s32 arg1);
 void func_87F029B8(s32 arg0, u8 arg1);
-void func_87F02CB0(s32 arg0, s32 arg1);
-void * func_87F0328C(u8 *arg0, s32 arg1, f32 x, f32 y, f32 z, f32 scale, s32 arg6);
+void func_87F02CB0(struct MinigameTwinklePool *arg0, s32 arg1);
+struct MinigameModelSlot *func_87F0328C(struct MinigameTwinklePool *arg0, s32 arg1, f32 x, f32 y, f32 z, f32 scale, s32 arg6);
 void func_87F0339C(s32 arg0, void *arg1);
-void func_87F034CC(void);
-void func_87F03700(s32 arg0, s32 arg1);
+void func_87F034CC(F2684State *arg0);
+void func_87F03700(void *arg0, s32 arg1);
 s32 func_87F03730(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 void func_87F039F0(s32 arg0, s32 arg1);
-void func_87F03B8C(void);
+void func_87F03B8C(F2684State *arg0);
 void func_87F03BB0(u8 *arg0, s32 arg1);
 void func_87F03EDC(u8 *arg0, u8 *arg1);
 u8 * func_87F03F38(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
@@ -439,13 +398,13 @@ void func_87F06D24(s32 kind, u8 *node);
 void func_87F0785C(u8 *arg0);
 void func_87F07FE8(u8 *arg0);
 s32 func_87F08208(u8 *arg0);
-s32 func_87F08280(F64Rec *arg0, s32 arg1, F64Image *arg2, u8 *arg3, Vtx *arg4, s32 arg5);
+Gfx *func_87F08280(F64Rec *arg0, s32 arg1, F64Image *arg2, u8 *arg3, Vtx *arg4, s32 arg5);
 void func_87F088EC(Vtx *vtx, f32 s, f32 t, f32 x_offset, f32 y_offset, f32 scale, u16 *image_size);
-s32 func_87F08A94(unk_func_87F08A94 *arg0, u16 *arg1);
+Vtx *func_87F08A94(unk_func_87F08A94 *arg0, u16 *arg1);
 void func_87F08C08(s8 *arg0, void *arg1);
-s32 func_87F08DF8(void *arg0, f32 arg1, f32 arg2, s32 arg3);
+Gfx *func_87F08DF8(void *arg0, f32 arg1, f32 arg2, s32 arg3);
 void func_87F08EEC(u16 arg0, u16 arg1, u8 arg2, u8 arg3, f32 arg4, f32 arg5, s32 arg6);
-s32 func_87F08F58(s32 arg0, s32 arg1);
+Gfx *func_87F08F58(void *arg0, s32 arg1);
 void func_87F09040(void);
 void Fragment64_IncrementMatchingCounters(u8 *root, s32 slot);
 void func_87F09870(s32 *arg0);
@@ -457,14 +416,11 @@ void Fragment64_StartPlayerPanel(Fragment64PanelState *state, u8 *root, s32 arg2
 s32 Fragment64_UpdateBounceAndConfirm(Fragment64PanelState *state);
 void func_87F0A5BC(void *arg0);
 void func_87F0A5F0(s32 arg0);
-s32 func_87F0A61C(void);
+void *func_87F0A61C(void);
 void func_87F0A66C(u8 *arg0, u32 *arg1, u32 *arg2);
 void func_87F0A91C(s32 arg0, u8 *arg1);
 void func_87F0ACDC(void *arg0, s32 arg1, void *arg2, s32 arg3);
 s32 func_87F0AD98(func_87F0AD98Row *arg0, s32 arg1, s32 arg2);
-void func_87F0ADE0(u8 *arg0, u32 count);
-u8 * func_87F0AEC0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
-void func_87F0AF4C(u8 *arg0);
 s32 func_87F0AFD0(u8 *arg0, f32 *arg1, f32 *arg2, s16 *rotation);
 void func_87F0B0FC(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4);
 void func_87F0B154(void *arg0);
@@ -474,7 +430,7 @@ void func_87F0B24C(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, 
 void func_87F0B2F4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6);
 u32 func_87F0B4AC(void *state, f32 *arg1, f32 *arg2, s16 *arg3);
 void func_87F0BD10(void);
-void func_87F0BD30(u8 *arg0, u16 arg1, u16 arg2, s32 arg3);
+void func_87F0BD30(SlotPanelBackground *arg0, u16 arg1, u16 arg2, s32 arg3);
 void func_87F0BD48(SlotPanelBackground *arg0);
 void func_87F0C000(unk_func_87F0C000* arg0);
 void func_87F0C094(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s16 arg5, s16 arg6);
@@ -494,26 +450,21 @@ void func_87F0CA68(s32 arg0, void *arg1, u8 *arg2);
 void func_87F0CB24(void);
 void func_87F0CB58(void);
 void func_87F0CB68(void);
-u8 * func_87F0D1A0(u8 *arg0);
 void func_87F0D1A8(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
-void func_87F0D44C(u8 *arg0);
-void func_87F0D48C(u8 *arg0, void *arg1, void *arg2);
-void func_87F0D5B8(u8 *arg0);
-void func_87F0D600(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5);
-s32 func_87F0D96C(s32 arg0, unk_func_87F0D96C *arg1); // PORT: as defined in src/fragments/minigame_shared_library/fragment64_32FE10.c
+s32 func_87F0D96C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 void func_87F0DA08(s32 arg0, s32 arg1);
-void func_87F0DB3C(u8 *arg0, s32 arg1, unk_func_87F0D96C *source); // PORT: as defined in src/fragments/minigame_shared_library/fragment64_32FE10.c
 void func_87F0DBE0(u8 *arg0, s32 arg1);
 void func_87F0DBFC(u8 *arg0, s32 arg1, u8 arg2, s32 arg3);
 void func_87F0DC3C(u8 *arg0);
 void func_87F0DFB4(u8 *arg0);
-u16 func_87F0E39C(u8 *arg0, s32 arg1, s32 arg2);
-void func_87F0E504(u8* arg0, u8* arg1);
-s32 func_87F0E524(u8 *arg0, u8 *arg1, s32 arg2);
-s32 WidgetTree_RunMessagePanelSilent_fragment64(u8 *arg0, u8 *arg1);
-s32 func_87F0E610(u8 *arg0, u8 *arg1);
-s32 func_87F0E630(u8 *arg0, u8 *arg1);
-s8 func_87F0E650(u8 *arg0);
+void func_87F0E390(MinigameInput *arg0, u8 *arg1);
+u16 func_87F0E39C(MinigameInput *arg0, s32 arg1, s32 arg2);
+void func_87F0E504(MinigameInput *arg0, s32 arg1);
+s32 func_87F0E524(MinigameInput *arg0, s32 arg1, s32 arg2);
+s32 WidgetTree_RunMessagePanelSilent_fragment64(MinigameInput *arg0, s32 arg1);
+s32 func_87F0E610(MinigameInput *arg0, s32 arg1);
+s32 func_87F0E630(MinigameInput *arg0, s32 arg1);
+s8 func_87F0E650(MinigameInput *arg0);
 void func_87F0E660(unk_func_87F0E660 *arg0);
 void func_87F0EE0C(unk_func_87F0EE0C *arg0);
 void func_87F0EECC(void);
@@ -534,7 +485,7 @@ s32 func_87F01110(s32 arg0, u8 *arg1);
 s32 func_87F01DA0(s32 arg0, void *arg1);
 void func_87F01E8C(s32 arg0, u8 *arg1);
 void func_87F029EC(void *arg0, u8 *arg1, u8 arg2);
-void func_87F02CE0(void *arg0, u8 *arg1, s32 arg2);
+void func_87F02CE0(void *arg0, struct MinigameTwinklePool *arg1, s32 arg2);
 s32 func_87F02F00(s32 arg0, S1_GraphNode *arg1);
 void func_87F034F0(void *arg0, u8 *arg1, s32 arg2);
 u8 * func_87F03884(u8 *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4, f32 arg5, s16 arg6, f32 arg7, s32 arg8);
@@ -546,14 +497,14 @@ void func_87F05B88(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_87F05FB0(f32 out[4][4], f32 basis[4][4], f32 *pos, u16 *angles, void *arg4);
 void func_87F06EAC(register s32 arg0, u8 *arg1, u8 *arg2);
 void func_87F08C68(s8 *arg0, void *arg1);
-s32 func_87F08D6C(void *arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5);
-s32 func_87F08E7C(u16 arg0, u16 arg1, u8 arg2, u8 arg3, s32 arg4);
+Gfx *func_87F08D6C(void *arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5);
+Gfx *func_87F08E7C(u16 arg0, u16 arg1, u8 arg2, u8 arg3, s32 arg4);
 void func_87F08FA0(u8 arg0);
 void func_87F09504(Gfx **displayList, u8 *image, s32 format, s32 size, u32 width, u32 height, u32 uls, u32 ult, u32 lrs, u32 lrt, s32 palette, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
 ColorAdjustment func_87F0AD50(s32 arg0, s32 arg1, s32 arg2);
 void func_87F0C358(unk_func_87F0C358 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7);
 void func_87F0DC4C(State *state);
-s32 func_87F0E420(u8 *arg0, u8 *arg1, s32 arg2);
+s32 func_87F0E420(MinigameInput *arg0, s32 arg1, s32 arg2);
 s32 func_87F0E6B8(u8 *arg0, s8 arg1, u8 *arg2, s32 arg3, u8 arg4);
 s32 func_87F0E790(void *arg0, void *arg1, u8 arg2);
 s32 func_87F0E84C(void *arg0, void *arg1, u8 arg2);
@@ -566,5 +517,7 @@ void func_87F0F158(void *arg0, s32 arg1);
 
 extern u8 *D_87F0F610;
 extern u8 D_87F113D0[18];
+
+extern PakSaveHandshake D_87F15BB0; // PORT: typed (was a u32; fragment3_main fills 0x1C bytes of it, and D_87F15BB8 is its result)
 
 #endif // _FRAGMENT64_H_

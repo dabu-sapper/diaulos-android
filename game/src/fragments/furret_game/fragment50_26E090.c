@@ -20,13 +20,13 @@ extern u32 D_862091F0[];
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
-extern u8 *func_87F025B8(void *, void (*)(void));
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void func_87F024F4(void *, u8 *, s32);
+// PORT: func_87F024F4 is declared in port_types.h
 
 void SceneAux_UpdatePosition(s32 event, S1_unk_D_86002F58_004_000 *node) {
     u32 index;

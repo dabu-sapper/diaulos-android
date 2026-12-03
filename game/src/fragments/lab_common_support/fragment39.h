@@ -8,12 +8,12 @@
 
 
 /* Function prototypes */
-s16 func_88A00248(void *pool, BoxGroup **groups, Box **boxes, BoxEntry58 **records, u8 n, u8 port);
+u16 func_88A00248(void *pool, BoxGroup **groups, Box **boxes, BoxEntry58 **records, u8 n, u8 port);
 void func_88A0057C(void);
 u8 * func_88A00710(s32 arg0, s16 arg1);
 u8 func_88A007BC(s32 arg0);
 s32 func_88A0083C(u8 *arg0);
-void func_88A00938(u8 *arg0);
+s32 *func_88A00938(u8 *arg0);
 
 
 void func_88A00B44(u8 *arg0, u8 *arg1);

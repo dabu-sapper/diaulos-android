@@ -172,11 +172,11 @@ extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 extern void Pokemon_ValidateSpeciesForGbPort(void *, u8);
 extern void Pokemon_ValidateMovesForGbPort(void *, u8);
 extern void func_80062978(void *, s32);
-void func_80060E48(void *arg0, void *arg1) {
+s8 *func_80060E48(void *arg0, void *arg1) { // PORT: was void; func_8005DC48 returns its v0
     u8 sp1C[11];
     _bcopy(arg1, sp1C, 0xA);
     sp1C[0xA] = 0x50;
-    func_80060C08(arg0, sp1C);
+    return func_80060C08(arg0, sp1C);
 }
 
 void func_80060E88(void *arg0, void *arg1) {

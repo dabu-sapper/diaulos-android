@@ -33,13 +33,19 @@ void func_8003F114(u8 *node, s16 animation, s16 model, void *data); // PORT: as 
  * places it at 0x827034C8 (see linker_scripts/us/datamig_bss.ld). */
 static Fragment22PreviewState sPreviewState;
 
+// PORT: the preview's model object (D_82703360, 0x168 bytes on the N64), C-owned at its host size; the decomp's
+// D_82703382 (rotation z) and D_82703384 (position) are its fields.
+S1_unk_D_86002F58_004_000 D_82703360;
+#define D_82703382 (D_82703360.unk_01E.z)
+#define D_82703384 (D_82703360.unk_024)
+
 void func_82700020(void *arg0) {
     // FAKE: indexing through a constant-propagated zero keeps every field store
     // at sPreviewState+offset; a plain member access makes uopt build a base
     // register for the struct.
     s32 i = 0;
 
-    func_8003F018((s32)&D_82703360);
+    func_8003F018(&D_82703360);
     (&sPreviewState)[i].unk_04 = 0;
     (&sPreviewState)[i].unk_06 = 0;
     (&sPreviewState)[i].data = arg0;
@@ -71,7 +77,7 @@ void func_827000B8(void)
   s16 *yp = &sPreviewState.unk_10;
   s16 *timerPtr = &sPreviewState.unk_06;
   s16 *animPtr = &sPreviewState.unk_0A;
-  s32 *D_82703360_ptr = &D_82703360;
+  S1_unk_D_86002F58_004_000 *D_82703360_ptr = &D_82703360;
   temp_a0 = D_827031C4->model;
   if ((*((u16 *) (((u8 *) D_80087200) + 8))) & 0xCC00)
   {
@@ -158,13 +164,15 @@ void func_827000B8(void)
 
   if ((*modePtr) == 0)
   {
-    *((u8 *) (((u8 *) D_82703360_ptr) + 2)) = (u8) ((*((u8 *) (((u8 *) D_82703360_ptr) + 2))) | 4);
+    D_82703360_ptr->unk_000.unk_02 |= 4;
   }
   else
   {
-    *((u8 *) (((u8 *) D_82703360_ptr) + 2)) = (u8) ((*((u8 *) (((u8 *) D_82703360_ptr) + 2))) & 0xFFFB);
+    D_82703360_ptr->unk_000.unk_02 &= 0xFFFB;
   }
-  Vec3f_SetComponentsDuplicate(&D_82703384, ((f32) sPreviewState.unk_0E) - 320.0f, 240.0f - ((f32) *yp), 0xC410C000);
+  // PORT: z is the float with bits 0xC410C000 (-579.0f; IDO passed the bit pattern in $a3, the prototype converted the
+  // integer's value)
+  Vec3f_SetComponentsDuplicate((Vec3f357A8 *)&D_82703384, ((f32) sPreviewState.unk_0E) - 320.0f, 240.0f - ((f32) *yp), -579.0f);
 
 }
 /* mkdraft:func_827000B8 end */
@@ -176,11 +184,11 @@ extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32
 void Gfx_SetVertexAttributes(Vtx* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9); // PORT: as defined in src/44E70.c
 
 
-void func_8270030C(s32 arg0)
+void func_8270030C(u8 *arg0) // PORT: the preview image (was s32)
 {
   s32 pad[15];
   s32 sp70;
-  s32 sp6C;
+  u8 *sp6C; // PORT: a pointer (was s32)
   s32 temp_s2;
   unsigned int temp_s3;
   s16 temp_s4;
@@ -190,7 +198,7 @@ void func_8270030C(s32 arg0)
   s32 var_s0;
   s32 var_s7;
   void *temp_v0; // PORT: a pointer (was 32-bit)
-  u32 var_s1;
+  u8 *var_s1; // PORT: the vertices (was u32)
   temp_v0 = Gfx_AllocDisplayList(0x200);
   var_s1 = temp_v0;
   var_s7 = 0x80;
@@ -214,14 +222,14 @@ void func_8270030C(s32 arg0)
         }
         temp_s2 = var_s6;
         temp_s3 = temp_s2;
-        Gfx_SetVertexAttributes((Gfx *) var_s1, -0x40, temp_s3, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+        Gfx_SetVertexAttributes((Vtx *) var_s1, -0x40, temp_s3, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
         temp_s2 = temp_s2 - var_s0;
         temp_s5 = temp_s2;
         temp_s4 = var_s0 << 5;
         temp_s6 = temp_s4;
-        Gfx_SetVertexAttributes((Gfx *) (var_s1 + 0x10), -0x40, temp_s5, 0, 0, temp_s6, 0xFF, 0xFF, 0xFF, 0xFF);
-        Gfx_SetVertexAttributes((Gfx *) (var_s1 + 0x20), 0x40, temp_s5, 0, 0x1000, temp_s6, 0xFF, 0xFF, 0xFF, 0xFF);
-        Gfx_SetVertexAttributes((Gfx *) (var_s1 + 0x30), 0x40, temp_s3, 0, 0x1000, 0, 0xFF, 0xFF, 0xFF, 0xFF);
+        Gfx_SetVertexAttributes((Vtx *) (var_s1 + 0x10), -0x40, temp_s5, 0, 0, temp_s6, 0xFF, 0xFF, 0xFF, 0xFF);
+        Gfx_SetVertexAttributes((Vtx *) (var_s1 + 0x20), 0x40, temp_s5, 0, 0x1000, temp_s6, 0xFF, 0xFF, 0xFF, 0xFF);
+        Gfx_SetVertexAttributes((Vtx *) (var_s1 + 0x30), 0x40, temp_s3, 0, 0x1000, 0, 0xFF, 0xFF, 0xFF, 0xFF);
         func_800459AC(sp6C, 0, 2, 0x80, var_s0, 0, 0, 2, 2, 0, 0, 0, 0);
         gSPVertex(D_800D0510++, var_s1, 4, 0);
         gSP2Triangles(D_800D0510++, 0, 1, 2, 0, 0, 2, 3, 0);
@@ -231,7 +239,7 @@ void func_8270030C(s32 arg0)
 /* mkdraft:func_8270030C end */
 
 s32 func_82700598(s32 arg0, s32 arg1) {
-    if ((arg0 != 0) && (arg0 == 5) && (D_827031C8 != 0)) {
+    if ((arg0 != 0) && (arg0 == 5) && (D_827031C8 != NULL)) {
         func_8270030C(D_827031C8);
         GeoRender_ApplyMaterialState();
     }

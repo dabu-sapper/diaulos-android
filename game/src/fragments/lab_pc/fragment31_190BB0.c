@@ -66,6 +66,7 @@ u8 *func_8821DA70(s32 arg0) {
         case 5:
             return func_88213A3C(arg0);
     }
+    // PORT: v0 unreachable: func_882206A0's callers pass 0..5.
 }
 
 extern s32 GbSave_GetRecordCapacity(s32);

@@ -33,14 +33,14 @@ extern void func_8410E878(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 extern void func_8410D088(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_37A6E0.c
 extern void func_8410E878(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 void BattleAnim_ModelDispatch_016(u8 *arg0, ActivePokemon *arg1) {
-    *(f32 *)(arg0 + 0x2C) = 45.0f;
+    ((S1_unk_D_86002F34_00C *)arg0)->unk_24.fovy = 45.0f; // PORT: was *(f32 *)(arg0 + 0x2C), the N64 offset
     func_8410D088(arg0, arg1);
     func_8410E878(arg0, arg1);
 }
 
 extern void func_8410E73C(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 void BattleAnim_ModelDispatch_044(u8 *arg0, void *arg1) {
-    *(f32 *)(arg0 + 0x2C) = 45.0f;
+    ((S1_unk_D_86002F34_00C *)arg0)->unk_24.fovy = 45.0f; // PORT: was *(f32 *)(arg0 + 0x2C), the N64 offset
     func_8410E73C(arg0, arg1);
 }
 
@@ -329,15 +329,17 @@ s32 func_84111FA4(ActivePokemon *arg0) {
     if ((arg0->displayObject.unk_054.unk_04) == 0) {
         return 1;
     }
-    if (ModelAnim_IsEventTrackDone() != 0) {
+    if (ModelAnim_IsEventTrackDone(arg0) != 0) { // PORT: retail passes its a0 through (was called with no argument)
         return 1;
     }
     return 0;
 }
 
-extern s32 func_8003EF60(void);
-void func_84111FEC(void) {
-    (void)func_8003EF60();
+extern void func_8003EF60(u8 *arg0); // PORT: as defined in src/3EA20.c
+// PORT: retail passes its a0 (the actor) straight through to func_8003EF60, which sets bit 0 of the event-channel
+// flags. Declared (void) and called with no argument, the host set that bit at whatever address was left in rdi.
+void func_84111FEC(ActivePokemon *arg0) {
+    func_8003EF60((u8 *)arg0);
 }
 
 extern void func_84111D64(ActivePokemon *, s32);
@@ -424,23 +426,14 @@ void func_84112324(ActivePokemon *arg0) {
 s32 func_84112418(ActivePokemon *arg0) { if (func_84111C8C(arg0)) { if (ModelAnim_IsFinished(arg0) != 0) { func_84111DB4(arg0, 0); } return 0; } return 0; }
 
 extern void func_84111D64(ActivePokemon *, s32);
-extern void func_84111FEC(void);
 extern s32 func_8411DC80(u16, s32 *, s32);
-#ifdef CC_CHECK
-#define CALL_84111FEC(x) ((void (*)(u8 *))func_84111FEC)(x)
-#else
-#define CALL_84111FEC(x) ((void)(x), func_84111FEC()) // PORT: the callee takes no argument (an ignored a0 on the N64)
-#endif
 
 void func_84112464(ActivePokemon *arg0) {
-#ifndef CC_CHECK
-    extern void func_84111FEC();
-#endif
         if (arg0->displayObject.modelId == 0xFC) {
         func_84111D64(arg0, arg0->animationRecords[0x139C]);
         func_84111DB4(arg0, 0);
         arg0->displayObject.unk_000.unk_02 &= 0xFFDF;
-        CALL_84111FEC((u8 *)arg0);
+        func_84111FEC(arg0);
         arg0->unk_7F4 |= 2;
         return;
     }
@@ -454,11 +447,10 @@ void func_84112464(ActivePokemon *arg0) {
         func_84111E80(arg0, 6);
     }
     arg0->displayObject.unk_000.unk_02 &= 0xFFDF;
-    CALL_84111FEC((u8 *)arg0);
+    func_84111FEC(arg0);
     arg0->unk_7F4 |= 2;
 }
 
-#undef CALL_84111FEC
 
 void func_84112564(ActivePokemon *arg0) {
     D_84193DD0[1] |= 1;
