@@ -378,8 +378,15 @@ extern s32 D_8009DF20;
 extern s32 D_8009DF30;
 extern s32 D_8009DF78[];
 extern s32 D_8009DF88[];
-extern u8 D_8009DFA0[];
-extern u8 D_8009DFA8[];
+/* Transfer Pak select screen (fragment10) parameter blocks: [0] Pokemon Lab (func_8006D440), [1] the Lab's controller
+   change, [2] Mystery Gift (Game_State19_Run). PORT: typed, so the lifter swaps them to host order (fragment10 reads
+   the flags as a word); one symbol for all of them (was D_8009DFA0, D_8009DFA8 and D_8009DFB0 as bytes). */
+typedef struct TpakSelectParams {
+    /* 0x0 */ s16 image;      // background image file (func_8004D690)
+    /* 0x2 */ s16 controller;
+    /* 0x4 */ s32 flags;
+} TpakSelectParams; // size = 0x8
+extern TpakSelectParams D_8009DFA0[4];
 extern s16 D_8009DFC0[];
 extern u16 D_8009E3C8[];
 extern s16 D_8009E5CC[];
