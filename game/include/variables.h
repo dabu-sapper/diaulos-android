@@ -1406,18 +1406,15 @@ extern u8 D_826163E0[];
 extern u8 D_82700000;
 extern u32 D_827031B8;
 extern void* D_827031C0;
-extern s32 D_827031C8;
+extern u8 *D_827031C8; // PORT: the model preview image (func_80043678; was s32)
 extern Gfx D_82703250;
-extern u32 D_8270329C[];
+extern s16 *D_8270329C[5]; // PORT: Options rows' option-id lists (was u32)
 extern u8 D_827032C0[];
 extern u8 D_827032D0[];
 extern u8 D_827032D4[];
 extern s32 D_827032E4;
 extern f32 D_827032F0;
 extern void* D_82703358;
-extern s32 D_82703360;
-extern s16 D_82703382;
-extern s32 D_82703384;
 extern s16 D_827034E2;
 extern s16 D_827034E4;
 extern s16 D_827034EA;
