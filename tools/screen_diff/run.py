@@ -24,6 +24,8 @@ and header lines:
                        default: a blank save on both sides
   @gb <name> [<save>]  a Transfer Pak with the Game Boy ROM $GB_ROM_<NAME> and the save $GB_SAV_<NAME> (if set), or
                        with <save>, $GB_SAV_<NAME>_<SAVE> (e.g. `@gb green lab`: $GB_SAV_GREEN_LAB, the Lab routes' save)
+  @gb2 <name> [<save>] the same for a second Transfer Pak, in controller 2 (the Lab's trade needs two paks). Port
+                       only: ares shares one Game Boy cartridge between all paks, so it has no two-pak reference
   @window <before> <after>  the ares frames kept around each checkpoint (default 12 before, 120 after): the port is
                        usually ahead of ares after a load (it loads faster, e.g. the P-OS "NOW LOADING" screen), so
                        tools/screen_diff/compare.py compares the port picture with each of these and keeps the closest;
@@ -59,7 +61,7 @@ BUTTONS = {"A": 0x8000, "B": 0x4000, "Z": 0x2000, "START": 0x1000, "UP": 0x0800,
 
 def parse_route(path):
     """-> dict(presses=[(frame, spec, hold)], shots=[(frame, label)], end, sram, gb, window)"""
-    r = dict(presses=[], shots=[], sram=None, gb=None, gbsav=None, window=(12, 120), boot_offset=-165, rng=None, syncs=[], moves=[None, None], sticks=[])
+    r = dict(presses=[], shots=[], sram=None, gb=None, gbsav=None, gb2=None, gbsav2=None, window=(12, 120), boot_offset=-165, rng=None, syncs=[], moves=[None, None], sticks=[])
     frame = 0
     for raw in open(path, encoding="utf-8"):
         line = raw.split("#", 1)[0].strip()
@@ -73,9 +75,10 @@ def parse_route(path):
                 if os.environ.get("DIAULOS_SAVES"):
                     cand.insert(0, os.path.join(os.environ["DIAULOS_SAVES"], val))
                 r["sram"] = next((c for c in cand if os.path.exists(c)), cand[-1])
-            elif key == "gb":
-                r["gb"], _, sv = val.upper().partition(" ")
-                r["gbsav"] = "GB_SAV_" + r["gb"] + ("_" + sv.strip() if sv.strip() else "")
+            elif key in ("gb", "gb2"):
+                sfx = key[2:]
+                r["gb" + sfx], _, sv = val.upper().partition(" ")
+                r["gbsav" + sfx] = "GB_SAV_" + r["gb" + sfx] + ("_" + sv.strip() if sv.strip() else "")
             elif key == "window":
                 r["window"] = tuple(int(v) for v in val.split())
             elif key == "boot_offset":
@@ -195,6 +198,12 @@ def run_port(r, out, extra_env):
             gbsav = os.path.join(out, "port_gb.sav")
             shutil.copyfile(os.environ[r["gbsav"]], gbsav)
             env["PORT_GB_SAVE"] = gbsav
+    if r["gb2"]:
+        env["PORT_GB_ROM2"] = os.environ["GB_ROM_" + r["gb2"]]
+        if r["gbsav2"] in os.environ or r["gbsav2"] != "GB_SAV_" + r["gb2"]:
+            gbsav = os.path.join(out, "port_gb2.sav")
+            shutil.copyfile(os.environ[r["gbsav2"]], gbsav)
+            env["PORT_GB_SAVE2"] = gbsav
     if r["syncs"]:
         env["PORT_SYNC"] = ",".join("%d:%s" % s for s in r["syncs"])
         env["PORT_SYNC_LOG"] = os.path.join(out, "port_sync.txt")
@@ -257,6 +266,10 @@ def run_ares(r, out):
         if r["gbsav"] in os.environ or r["gbsav"] != "GB_SAV_" + r["gb"]:
             env["ARES_REF_GBSAV"] = os.environ[r["gbsav"]]
         env.setdefault("ARES_REF_GBBOARD", "MBC3" if r["gb"] in ("YELLOW", "PIKACHU") else "MBC1")
+    if r["gb2"]:
+        # ares (pinned commit) has one global Game Boy cartridge shared by every Transfer Pak, so it cannot hold a
+        # second cart: its side of a two-pak route runs with controller 1's pak only and is no reference there.
+        print("[run] @gb2: ares has a single Game Boy cartridge; its frames are not a reference for two-pak screens")
     if r["syncs"]:
         env["ARES_REF_SYNC_LOG"] = os.path.join(out, "ares_sync.txt")
     if r["rng"]:
