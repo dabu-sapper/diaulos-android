@@ -2255,7 +2255,7 @@ s32 func_84129D3C(void) {
     return 0;
 }
 
-s32 func_80063270(u8);
+char *func_80063270(u8);
 // PORT: func_8004C54C is declared in port_types.h
 extern s32 func_84129C8C(u8);
 extern void func_84135B40(u16);
@@ -3295,7 +3295,7 @@ s32 func_8412CFE4(u8 arg0, u8 arg1) {
     return 0;
 }
 
-extern s32 func_80063270(u8);
+extern char *func_80063270(u8);
 // PORT: func_8004C54C is declared in port_types.h
 extern void func_84135B40(u16);
 extern void func_841366C4(u8, s16);

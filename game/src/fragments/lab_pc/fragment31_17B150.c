@@ -1046,7 +1046,7 @@ extern void func_80049628(s32, s32, s32);
 extern s32 func_80049668(s32);
 extern s32 *func_80062CE0(u8);
 extern u8 func_80062D98(u8);
-extern s32 func_80063270(u8);
+extern char *func_80063270(u8);
 extern s32 *func_800635E0(u8);
 extern u8 func_8006397C(u8);
 extern u8 func_800639C0(u8);

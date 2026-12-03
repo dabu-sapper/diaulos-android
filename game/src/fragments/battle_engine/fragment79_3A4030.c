@@ -2827,7 +2827,7 @@ void func_8413D6D4(u8 *arg0, u8 *arg1) { u8 i; _bzero(arg0, 0x54); arg0[0] = arg
 
 extern u8 func_80062E10(u8);
 extern s32 func_80061B88(s32, u16);
-extern s32 func_800647C8(u8);
+extern char *func_800647C8(u8);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 extern void func_800619E8(u8 *);
 void BattleParty_InitializeFallbackTeam(u8 arg0) {

@@ -68,7 +68,7 @@ s32 func_80062304(u8 *arg0);
 s32 func_8006236C(u8 *arg0, s32 arg1);
 s32 Deck_ReadEntries(u8 *buffer, s32 remaining, u8 *handle);
 s32 Deck_WriteEntries(u8 *buffer, s32 remaining, u8 *handle);
-s32 func_800625E0(s32 arg0, s32 arg1);
+char *func_800625E0(char *arg0, s32 arg1);
 void GbMail_ImportRecord(u8 *dest, u8 *src);
 void func_8006276C(s32 arg0, s32 arg1);
 void func_800627F0(s32 arg0, s32 arg1);

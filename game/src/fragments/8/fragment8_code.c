@@ -391,7 +391,7 @@ void func_82F00B28(void *arg0, s32 arg1) {
 /* mkdraft:func_82F00B28 end */
 
 extern s32 func_80064474(u8, u16);
-extern s32 func_800647C8(u8);
+extern char *func_800647C8(u8);
 extern s32 HAL_Strcmp(const s8 *, const s8 *);
 // PORT: func_8004C874 is declared in port_types.h
 // Returns the gender-symbol string shown after a Pokemon's name. func_80064474
@@ -574,7 +574,7 @@ void func_82F012AC(s32 arg0, u8 *arg1, s16 *arg2) {
 }
 extern s32 func_80062D5C(u8);
 extern s32 func_80049148();
-extern s8 *func_80063270(u8);
+extern char *func_80063270(u8);
 extern u32 func_80062DD4(u8);
 extern void func_8004989C(s32);
 void func_82F01658(s32 x, s32 y, s32 arg2, f32 arg3) {

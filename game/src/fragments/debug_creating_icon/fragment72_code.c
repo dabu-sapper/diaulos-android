@@ -104,10 +104,10 @@ extern s32 func_80042FBC(void *, s32);
 extern s32 func_8004B7E0(s32, void *);
 extern f32 func_8004B888(s32);
 extern s32 func_8004BA34(s32);
-extern f32 func_8004BAE8(s32, s32);
-extern s16 func_8004BB58(s32, s32);
-extern s32 func_8004BBA8(s32, s32, void *);
-extern s32 func_8004BC6C(s32, s32);
+extern f32 func_8004BAE8(u8 *, s32);
+extern s16 func_8004BB58(u8 *, s32);
+extern s32 func_8004BBA8(u8 *, s32, void *);
+extern s32 func_8004BC6C(u8 *, s32);
 extern void func_8004BCBC(s32, void *);
 extern void func_8004BD28(s32, f32);
 extern void func_8004BD78(s32, s16);
@@ -459,7 +459,7 @@ void func_8F400C08(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_8F400C58 begin */
 extern void func_80043A0C(void* arg0, void* arg1, s32 arg2);
-extern s32 func_8004410C();
+extern u8 *func_8004410C(); // PORT: returns the icon image (44300.c)
 extern s32 func_80044144();
 extern void func_80044250(s8 value);
 
@@ -500,7 +500,7 @@ void func_8F400C58(void) {
         break;
     case 2:
         *counter_ptr += 1;
-        func_8F400B88(*(u16**)((u8*)D_8F4020D4 + 8), func_8004410C(*base_ptr, 0));
+        func_8F400B88(*(u16**)((u8*)D_8F4020D4 + 8), (u16 *)func_8004410C(*base_ptr, 0));
         func_8F400C08(*counter_ptr, *(u16**)((u8*)D_8F4020D4 + 8));
         if (*counter_ptr < (D_8F402104 - 1)) {
             *state_ptr = 0;
@@ -742,7 +742,7 @@ void func_8F401918(s32 arg0) {
     sp18 = 0;
     state = (u8 *)&D_8F4020C0;
     if (*(void **)(state + 0x10) != NULL) {
-        func_80043E70((s32)*(void **)(state + 0x10), 1);
+        func_80043E70(*(void **)(state + 0x10), 1);
     }
     BgStage_DrawFrame();
     if (*(s16 *)(state + 4) != 0) {
@@ -920,10 +920,10 @@ extern s32 func_80043678(u8 *arg0);// PORT: as defined in game/src/43700.c
 extern s32 func_8004B7E0(s32, void *);
 extern f32 func_8004B888(s32);
 extern s32 func_8004BA34(s32);
-extern f32 func_8004BAE8(s32, s32);
-extern s16 func_8004BB58(s32, s32);
-extern s32 func_8004BBA8(s32, s32, void *);
-extern s32 func_8004BC6C(s32, s32);
+extern f32 func_8004BAE8(u8 *, s32);
+extern s16 func_8004BB58(u8 *, s32);
+extern s32 func_8004BBA8(u8 *, s32, void *);
+extern s32 func_8004BC6C(u8 *, s32);
 extern void func_80064D28(void);
 
 

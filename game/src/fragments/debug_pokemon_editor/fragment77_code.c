@@ -613,7 +613,7 @@ extern u8 func_80073510(u8);
 extern u8 func_80062E10(u8);
 extern s32 func_80061B88(s32, u16);
 extern void func_800619E8(u8*);
-extern s32 func_800647C8(u8);
+extern char *func_800647C8(u8);
 extern s8* HAL_Strcpy(s8*, s8*);
 extern u16 Pokemon_StatExpForTarget(s32, s32, u16, u16, u16);
 extern s16 Pokemon_CalculateStat(s32, s32, s32, s32, s32);

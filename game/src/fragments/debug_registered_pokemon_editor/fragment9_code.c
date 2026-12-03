@@ -97,7 +97,7 @@ s32 func_8FB00170(void* arg0, void* arg1) {
     return func_8FB000D0(arg0, arg1);
 }
 
-extern s32 func_800647C8(u8);
+extern char *func_800647C8(u8);
 // PORT: func_8004C874 is declared in port_types.h
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 s32 func_8FB001C0(u8 *arg0, u8 *arg1) {
@@ -970,7 +970,7 @@ void func_8FB02108(unk_func_8FB02108 *state) {
 
 extern void func_80055A74(s32);
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_80051864(s32, s32);
+extern void func_80051864(void *, void *);
 extern s32 func_80055B14(void *, s32);
 extern s32 func_800535D4(s32, s32, void *, u8 *, u16);
 extern void func_80051D64(s32, s32);
@@ -1017,8 +1017,8 @@ void func_8FB021F8(unk_func_8FB02108 *state) {
         _bzero(&buffer, 0x180);
         for (i = 0; i != 0x210; i += 0x58) {
             if (*(u8 *)(row + i + 0x5C) != 0) {
-                func_80051864((s32)(row + i + 0x5C),
-                              (s32)((u8 *)&buffer.entries[count++][0]));
+                func_80051864((void *)(row + i + 0x5C),
+                              (void *)((u8 *)&buffer.entries[count++][0]));
             }
         }
         if (count != 0) {

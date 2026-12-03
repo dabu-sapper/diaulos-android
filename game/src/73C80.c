@@ -12,7 +12,7 @@ void func_80073080(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
 }
 
 extern u8 *func_80060EC8(void *, void *);
-extern void func_80051864(s32, s32);
+extern void func_80051864(void *, void *);
 typedef char WholeCopySourceSizeCheck[sizeof(WholeCopySource2200)==2200? 1 : PORT_N64_LAYOUT_CHECK];
 typedef char WholeCopyDestinationSizeCheck[sizeof(WholeCopyDestination1128)==1128? 1 : PORT_N64_LAYOUT_CHECK];
 void func_800730BC(WholeCopyDestination1128 *arg0, WholeCopySource2200 *arg1) {
@@ -21,7 +21,7 @@ void func_800730BC(WholeCopyDestination1128 *arg0, WholeCopySource2200 *arg1) {
     for (side = 0; side != 2; side++) {
         func_80060EC8(&arg0->sides[side], arg1->names[side]);
         for (slot = 0; slot != 6; slot++) {
-            func_80051864((s32)&arg1->entries[side][slot], (s32)&arg0->sides[side].entries[slot]);
+            func_80051864((void *)&arg1->entries[side][slot], (void *)&arg0->sides[side].entries[slot]);
         }
         arg0->sides[side].unk_0B = arg1->signed_fields[side][0];
         arg0->sides[side].unk_0C = arg1->signed_fields[side][1];

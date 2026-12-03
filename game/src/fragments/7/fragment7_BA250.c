@@ -2226,7 +2226,7 @@ void Fragment7_HandleTeamActions(Fragment7TeamActionState *state, s32 selection)
 extern s32 func_8005DA1C(s32);
 extern s32 func_8005DC48(s32, s32);
 extern u8 *func_80060D70(u8 *, s8 *);
-extern void func_80051864(s32, s32);
+extern void func_80051864(void *, void *);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 void Fragment7_BuildControllerTeam(Fragment7ExportTeam *destination, Fragment7ExportSource *source, void *unused_rule) {
     s8 name[11];
@@ -2247,7 +2247,7 @@ void Fragment7_BuildControllerTeam(Fragment7ExportTeam *destination, Fragment7Ex
         }
     }
     for (i = 0; i < count; i++) {
-        func_80051864((s32)&source->entries[i], (s32)&destination->entries[i]);
+        func_80051864((void *)&source->entries[i], (void *)&destination->entries[i]);
     }
     for (; i < 6; i++) {
         destination->entries[i].species = 0;

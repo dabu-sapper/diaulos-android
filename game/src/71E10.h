@@ -20,7 +20,8 @@ typedef struct BattleRules {
     /* 0x3C */ s16 unk_3C;        // func_80071914
     /* 0x3E */ s16 unk_3E;        // >= 0: the name is text 0xF entry unk_3E
     /* 0x40 */ u32 unk_40;        // flags, read MSB first: bit 31 six Pokemon and the sum of all levels, bit 30
-                                  // duplicate species allowed, bit 29 duplicate items allowed, bit 27 (fragment79)
+                                  // duplicate species allowed, bit 29 duplicate items allowed, bit 27 (fragment79),
+                                  // bit 26 held items allowed (fragment14 func_8130785C clears them otherwise)
 } BattleRules;
 
 

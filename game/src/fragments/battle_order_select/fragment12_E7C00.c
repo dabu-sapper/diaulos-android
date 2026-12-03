@@ -1506,7 +1506,7 @@ extern void func_800499EC(void);
 extern void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);
 extern void *func_80062CE0(u8 arg0);
 extern u8 func_80062D98(u8 arg0);
-extern s32 func_80063270(u8 arg0);
+extern char *func_80063270(u8 arg0);
 extern u8 func_8006397C(u8 arg0);
 extern u8 func_800639C0(u8 arg0);
 extern void func_81602DA4(s32 arg0);

@@ -2,79 +2,17 @@
 #define _FRAGMENT14_H_
 
 #include "global.h"
+#include "6AA80.h"
+#include "43700.h"
+#include "63CF0.h"
+#include "fragments/menu_widget_library/fragment11.h"
 
-typedef struct unk_D_8130AEF4_entry {
-    /* 0x000 */ u8 unk_000[0x944];
-    /* 0x944 */ s8 unk_944;
-} unk_D_8130AEF4_entry;
+// PORT: fragment14's screen state is one 0x1A170-byte block on the N64 (D_81317800), carved into sub-objects at fixed
+// offsets that the code reached as base + offset. Those sub-objects hold pointers, so on the host they are the typed
+// members of Fragment14State below. N64 offsets are given in the comments.
 
-typedef struct unk_D_8130AEF4 {
-    /* 0x00000 */ u8 unk_00000[0x1A148];
-    /* 0x1A148 */ unk_D_8130AEF4_entry *unk_1A148;
-} unk_D_8130AEF4;
-
-typedef struct unk_D_8130B06C_node {
-    /* 0x0000 */ u8 unk_0000[0x4D94];
-    /* 0x4D94 */ struct unk_D_8130B06C_node *unk_4D94;
-    /* 0x4D98 */ struct unk_D_8130B06C_node *unk_4D98;
-    /* 0x4D9C */ u8 unk_4D9C[4];
-} unk_D_8130B06C_node; // size = 0x4DA0
-
-typedef struct unk_func_8130B06C {
-    /* 0x0000 */ s16 unk_0000[4];
-    /* 0x0008 */ unk_D_8130B06C_node unk_0008[3];
-    /* 0xE8E8 */ unk_D_8130B06C_node *unk_E8E8;
-    /* 0xE8EC */ struct unk_D_8130AEF4 *unk_E8EC;
-    /* 0xE8F0 */ f32 unk_E8F0;
-    /* 0xE8F4 */ u8 unk_E8F4[0xE8FC - 0xE8F4];
-    /* 0xE8FC */ f32 unk_E8FC;
-    /* 0xE900 */ f32 unk_E900;
-    /* 0xE904 */ f32 unk_E904;
-    /* 0xE908 */ s32 unk_E908;
-    /* 0xE90C */ s32 unk_E90C;
-    /* 0xE910 */ u8 unk_E910;
-    /* 0xE911 */ u8 unk_E911;
-    /* 0xE912 */ u8 unk_E912;
-    /* 0xE913 */ u8 unk_E913;
-    /* 0xE914 */ u8 unk_E914;
-    /* 0xE915 */ u8 unk_E915;
-} unk_func_8130B06C;
-
-typedef struct { u8 bytes[8]; } B220J4Bytes;
-
-typedef struct unk_D_8131209C { u8 unk_00[3]; } unk_D_8131209C;
-
-typedef struct { u8 pad[0xE8EC]; void *owner; } B220J4Owner;
-
-typedef struct { u8 pad[0xE8F0]; f32 f0, f1, f2, f3; } B220J4Floats;
-
-typedef struct { u8 pad[0xE908]; s32 word0, word1; u8 mode, count, state, flag, enabled, last; } B220J4Tail;
-
-typedef struct { u8 a, b, c, d, e, f, g, h; } B220J4Fields;
-
-typedef struct { u8 bytes[4]; } B220J4Half;
-
-typedef struct { B220J4Half first, second; } B220J4Nested;
-
-typedef struct { u16 halves[4]; } B220J4Halves;
-
-typedef struct { u8 first[2]; u16 middle; u8 last[4]; } B220J4Mixed;
-
-typedef struct { u8 bytes[0x24]; } C14CEntry;
-
-typedef struct {
-    u8 pad0[0xE8EC];
-    u8 *object;
-    u8 pad1[0x10];
-    f32 value;
-    u8 pad2[8];
-    s32 counter;
-    u8 selection;
-    u8 pad3;
-    u8 state;
-    u8 mode;
-    u8 index;
-} C14CState;
+struct Fragment14State;
+struct Fragment14Grid;
 
 typedef struct unk_func_8130D45C {
     s16 unk_00;
@@ -87,20 +25,273 @@ typedef struct unk_D_8130EB04 {
     /* 0x00 */ s32 unk_00[8];
 } unk_D_8130EB04; // size = 0x20
 
+// The Pokemon detail view (fragment14_104FC0.c): 0x74 bytes on the N64, at the start of the state.
+typedef struct Fragment14Detail {
+    /* 0x00 */ s32 dirty;
+    /* 0x04 */ s32 sfx;
+    /* 0x08 */ s16 x;
+    /* 0x0A */ s16 y;
+    /* 0x0C */ u16 unk_0C;
+    /* 0x0E */ u16 unk_0E;
+    /* 0x10 */ u16 unk_10;
+    /* 0x12 */ u16 unk_12;
+    /* 0x14 */ unk_func_8130D45C from;
+    /* 0x1C */ unk_func_8130D45C to;
+    /* 0x24 */ s32 id;             // the shown entry's id word (PARTY_PANEL_ENTRY_ID)
+    /* 0x28 */ f32 cursorPhase;
+    /* 0x2C */ f32 progress;
+    /* 0x30 */ f32 moveProgress;
+    /* 0x34 */ u8 state;
+    /* 0x35 */ u8 mode;
+    /* 0x36 */ s8 cursor;
+    /* 0x37 */ u8 controller;
+    /* 0x38 */ s8 move;
+    /* 0x39 */ u8 item;
+    /* 0x3C */ unk_D_8130EB04 unk_3C;
+    /* 0x5C */ struct Fragment14Grid *grid; // the state's grid, or NULL
+    /* 0x60 */ u8 *image;                  // func_80043678
+    /* 0x64 */ void *resource;             // PokeIcon_AllocLoadContext
+    /* 0x68 */ ModelPreviewState *model;
+    /* 0x6C */ PartyPanelEntry *data;
+    /* 0x70 */ s32 timer;
+} Fragment14Detail;
+
+// The grid picker (fragment14_FD770.c): 0x90 bytes on the N64, no pointers, so the host layout is the N64's.
+typedef struct Fragment14Grid {
+    /* 0x00 */ u8 raw[0x90];
+} Fragment14Grid;
+_Static_assert(sizeof(Fragment14Grid) == 0x90, "Fragment14Grid keeps the N64 layout");
+
+// One rental list row (func_81307D08): up to five names pointing into Fragment14RentalList.storage.
+typedef struct Fragment14RentalRow {
+    /* 0x00 */ u8 count;
+    /* 0x01 */ u8 unk_01;
+    /* 0x02 */ u8 pad[2];
+    /* 0x04 */ u8 *items[5];
+} Fragment14RentalRow; // size = 0x18 on the N64
+
+// A page of four rental Pokemon, in a ring (func_81307570).
+typedef struct Fragment14RentalPage {
+    /* 0x0000 */ PartyPanelEntry entries[4];
+    /* 0x33A0 */ struct Fragment14RentalPage *next;
+    /* 0x33A4 */ struct Fragment14RentalPage *prev;
+    /* 0x33A8 */ s16 unk_33A8;
+    /* 0x33AA */ s16 unk_33AA;
+    /* 0x33AC */ u8 pad[4];
+} Fragment14RentalPage; // size = 0x33B0 on the N64
+
+// The rental list (fragment14_FF070.c, func_8130A460..func_8130A778): N64 state + 0xDA8.
+typedef struct Fragment14RentalList {
+    /* 0x00000 */ s16 color[4];
+    /* 0x00008 */ Fragment14RentalRow rows[16];
+    /* 0x00188 */ Fragment14RentalPage pages[6];
+    /* 0x137A8 */ Fragment14RentalPage *page;
+    /* 0x137AC */ struct Fragment14State *owner;
+    /* 0x137B0 */ u8 *table;            // the owner's rentalTable
+    /* 0x137B4 */ s16 column;
+    /* 0x137B6 */ s16 row;
+    /* 0x137B8 */ f32 unk_137B8;
+    /* 0x137BC */ f32 unk_137BC;
+    /* 0x137C0 */ f32 x;
+    /* 0x137C4 */ f32 unk_137C4;
+    /* 0x137C8 */ f32 y;
+    /* 0x137CC */ f32 unk_137CC;
+    /* 0x137D0 */ f32 scale;
+    /* 0x137D4 */ s16 timer;
+    /* 0x137D6 */ s16 delay;
+    /* 0x137D8 */ u16 mask;
+    /* 0x137DA */ u8 unk_137DA[2];
+    /* 0x137DC */ s32 unk_137DC;       // y still easing (func_81309EB0)
+    /* 0x137E0 */ s32 unk_137E0;       // x still easing
+    /* 0x137E4 */ s32 dirty;
+    /* 0x137E8 */ s32 unk_137E8;
+    /* 0x137EC */ s32 unk_137EC;
+    /* 0x137F0 */ s32 unk_137F0;
+    /* 0x137F4 */ u8 deck;
+    /* 0x137F5 */ u8 state;
+    /* 0x137F6 */ u8 unk_137F6;
+    /* 0x137F7 */ u8 controller;
+    /* 0x137F8 */ s8 slot;
+    /* 0x137F9 */ u8 scroll;
+    /* 0x137FA */ u8 nextState;
+    /* 0x137FB */ u8 deckCount;
+    /* 0x137FC */ u8 storage[0xDC0];    // the rows' names (func_81307D08)
+} Fragment14RentalList;
+
+// The box view (fragment14_1025F0.c): three party panels in a ring. N64 state + 0xD18, over the grid and the list.
+typedef struct Fragment14BoxView {
+    /* 0x0000 */ s16 color[4];
+    /* 0x0008 */ PartyPanel panels[3];
+    /* 0xE8E8 */ PartyPanel *current;
+    /* 0xE8EC */ struct Fragment14State *owner;
+    /* 0xE8F0 */ f32 unk_E8F0;
+    /* 0xE8F4 */ f32 unk_E8F4;
+    /* 0xE8F8 */ f32 unk_E8F8;
+    /* 0xE8FC */ f32 unk_E8FC;
+    /* 0xE900 */ f32 unk_E900;
+    /* 0xE904 */ f32 unk_E904;
+    /* 0xE908 */ s32 unk_E908;
+    /* 0xE90C */ s32 unk_E90C;
+    /* 0xE910 */ u8 controller;
+    /* 0xE911 */ u8 first;
+    /* 0xE912 */ u8 state;
+    /* 0xE913 */ u8 unk_E913;
+    /* 0xE914 */ u8 unk_E914;
+    /* 0xE915 */ u8 unk_E915;
+} Fragment14BoxView;
+
+// The yes/no panel (fragment14_FCD40.c): N64 state + 0xF630.
+typedef struct Fragment14ConfirmPanel {
+    /* 0x00 */ struct Fragment14State *owner;
+    /* 0x04 */ s16 origin[4];
+    /* 0x0C */ f32 unk_0C;
+    /* 0x10 */ f32 unk_10;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ u8 cursor;
+    /* 0x19 */ u8 controller;
+    /* 0x1A */ u8 state;
+} Fragment14ConfirmPanel;
+
+typedef struct {
+    // Second argument to the string lookups func_8004C874/func_8004C8A0.
+    /* 0x0 */ u16 unk_00;
+    /* 0x2 */ u16 sfx;
+    /* 0x4 */ s16 value;
+    /* 0x6 */ s16 unk_06;
+} Frag14Entry;
+typedef Frag14Entry Frag14EntryExt;
+
+// A menu box's definition (fragment data, 0x24 bytes on the N64).
+typedef struct {
+    /* 0x00 */ u32 unk_00;    // 0 or 0x01000000; the high byte is read as an s8 color index
+    /* 0x04 */ s32 unk_04;    // icon flag
+    /* 0x08 */ s16 anchor_x;
+    /* 0x0A */ s16 anchor_y;
+    // -1 = box starts at the anchor, 0 = centered on it, 1 = ends at it.
+    /* 0x0C */ s16 align_x;
+    /* 0x0E */ s16 align_y;
+    /* 0x10 */ s8 unk_10;
+    /* 0x11 */ s8 unk_11;
+    /* 0x12 */ s8 unk_12;
+    /* 0x13 */ s8 unk_13;
+    /* 0x14 */ s8 font;
+    /* 0x15 */ s8 unk_15;
+    /* 0x16 */ s8 line_height;
+    /* 0x17 */ s8 unk_17;
+    /* 0x18 */ s16 fallback;
+    /* 0x1A */ u16 cancelSfx;
+    /* 0x1C */ u16 entry_count;
+    /* 0x1E */ u16 unk_1E;
+    /* 0x20 */ Frag14Entry *entries;
+} Frag14Record;
+
+// A menu box's state (fragment14_109280.c): 0x20 bytes on the N64.
+typedef struct {
+    /* 0x00 */ Frag14Record *owner;
+    /* 0x04 */ f32 unk_04;
+    /* 0x08 */ f32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ s16 box_x;
+    /* 0x12 */ s16 box_y;
+    /* 0x14 */ s16 box_width;
+    /* 0x16 */ s16 box_height;
+    /* 0x18 */ u8 status;
+    /* 0x19 */ s8 index;
+    /* 0x1A */ s8 unk_1A;
+    /* 0x1B */ u8 pad1B;
+    // Set when any two consecutive entries have different values.
+    /* 0x1C */ s32 unk_1C;
+} Frag14State;
+
+// The slot/controller dialog (fragment14_1077C0.c): N64 state + 0xF64C.
+typedef struct Fragment14SlotDialog {
+    /* 0x00 */ Frag14State menu;
+    /* 0x20 */ s16 colorA[4];
+    /* 0x28 */ s16 colorB[4];
+    /* 0x30 */ f32 unk_30;
+    /* 0x34 */ f32 unk_34;
+    /* 0x38 */ u8 unk_38; // phase byte (see func_8131109C)
+    /* 0x39 */ u8 unk_39; // passed to func_81311C70 as its third argument
+    /* 0x3A */ u8 unk_3A;
+    /* 0x3C */ s32 unk_3C;
+    /* 0x40 */ s32 unk_40;
+    /* 0x44 */ s32 unk_44;
+    /* 0x48 */ s32 unk_48; // entry index (see func_8131109C)
+    /* 0x4C */ u8 *color;   // the owner's color
+    /* 0x50 */ u8 *frameId; // the owner's imageId
+    /* 0x54 */ char names[4][12];
+    /* 0x84 */ u16 ids[4];
+    /* 0x8C */ u8 unk_8C[4]; // per-entry byte indexed by unk_48; func_8130F970 tests it against 2
+    /* 0x90 */ s32 unk_90[4];
+    /* 0xA0 */ s32 unk_A0;
+    /* 0xA4 */ s8 unk_A4;
+    /* 0xA5 */ s8 unk_A5;
+    /* 0xA8 */ s32 unk_A8; // any-selectable flag (set by func_8130FB58)
+    /* 0xAC */ s32 unk_AC;
+} Fragment14SlotDialog; // size = 0xB0 on the N64
+typedef Fragment14SlotDialog unk_func_81310800;
+
+// The party panel the player builds (fragment14_FAD40.c): N64 state + 0x15370.
+typedef struct Fragment14PartyPanel {
+    /* 0x0000 */ PartyPanel base;
+    /* 0x4DA0 */ struct Fragment14State *owner;
+    /* 0x4DA4 */ f32 unk_4DA4;
+    /* 0x4DA8 */ f32 unk_4DA8;
+    /* 0x4DAC */ s32 dirty;
+    /* 0x4DB0 */ s32 unk_4DB0;
+    /* 0x4DB4 */ s32 unk_4DB4;
+    /* 0x4DB8 */ s32 unk_4DB8;
+    /* 0x4DBC */ s8 unk_4DBC;
+    /* 0x4DBD */ u8 state;
+    /* 0x4DBE */ u8 savedOrder[6];
+    /* 0x4DC4 */ u8 unk_4DC4;
+} Fragment14PartyPanel;
+
+// The whole screen (D_81317800).
+typedef struct Fragment14State {
+    /* 0x00000 */ Fragment14Detail detail;
+    /* 0x00074 */ Frag14State menu;
+    /* 0x00098 */ u8 emptyIcon[0xC80];          // func_8004D878's empty-slot icon
+    /* 0x00D18 */ Fragment14Grid grid;
+    /* 0x00DA8 */ Fragment14RentalList list;
+    /* 0x15370 */ Fragment14PartyPanel party;
+    // PORT: the box view (N64 + 0xD18), the confirm panel (+0xF630) and the slot dialog (+0xF64C) overlay the grid
+    // and the list on the N64 (box mode); separate members here.
+    Fragment14BoxView box;
+    Fragment14ConfirmPanel confirm;
+    Fragment14SlotDialog dialog;
+    /* 0x1A138 */ s32 mode;
+    /* 0x1A13C */ s32 unk_1A13C;
+    /* 0x1A140 */ u8 active;
+    /* 0x1A141 */ s8 requested;
+    /* 0x1A142 */ s8 slot;
+    /* 0x1A143 */ s8 selected;
+    /* 0x1A144 */ u8 color[4];
+    /* 0x1A148 */ unk_D_8009DF70_24 *data;
+    /* 0x1A14C */ u8 *rentalTable;
+    /* 0x1A150 */ u8 *imageId;
+    /* 0x1A154 */ s16 rect[4];
+    /* 0x1A15C */ s16 rect2[4];
+    /* 0x1A164 */ char *title;
+    /* 0x1A168 */ s32 status;
+    /* 0x1A16C */ s32 pending;
+} Fragment14State;
+
+extern Frag14Record D_81311D60[1], D_81311D84[1], D_81311DA8[2], D_81311DF0[1], D_81311E14[2], D_81311E5C[6], D_81311F40[1], D_81311FA0[3], D_8131200C[2], D_81312054[2];
+extern Frag14Entry D_81312470[1], D_813125F0[3], D_81312608[1], D_81312610[2], D_81312620[3];
+
+extern Fragment14State D_81317800;
+extern u8 *D_81331970;   // the image id (cleared on entry)
+extern void *D_81331974; // the widget tree
+extern u8 *D_81331978;   // the rental table (func_80071B20)
+extern unk_D_8009DF70_24 *D_8133197C; // the setup record
+extern void *D_81331980; // the archive
+extern s32 D_81331984;
+
 typedef struct unk_D_81312944 {
     /* 0x0 */ char unk_0;
 } unk_D_81312944;
 
-typedef struct unk_D_813120E0 {
-    /* 0x00 */ void *unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ u8 unk_10[8];
-    /* 0x18 */ s16 unk_18[4];
-    /* 0x20 */ const s16 *unk_20;
-} unk_D_813120E0; // size = 0x24
 
 typedef struct unk_D_8130FD10 {
     /* 0x0 */ s16 unk_0[4];
@@ -109,185 +300,6 @@ typedef struct unk_D_8130FD10 {
 typedef struct {
     f32 angles[4];
 } Fragment14Angles;
-
-typedef struct unk_func_81310800 {
-    /* 0x00 */ u8 unk_00[0x38];
-    /* 0x38 */ u8 unk_38; // phase byte (see func_8131109C)
-    /* 0x39 */ u8 unk_39; // passed to func_81311C70 as its third argument
-    /* 0x3A */ u8 unk_3A[0x48 - 0x3A];
-    /* 0x48 */ s32 unk_48; // entry index (see func_8131109C)
-    /* 0x4C */ u8 unk_4C[0x8C - 0x4C];
-    /* 0x8C */ u8 unk_8C[6]; // per-entry byte indexed by unk_48; func_8130F970 tests it against 2
-    /* 0x92 */ u8 unk_92[0xA8 - 0x92];
-    /* 0xA8 */ s32 unk_A8; // any-selectable flag (set by func_8130FB58)
-} unk_func_81310800;
-
-typedef struct {
-    // Second argument to the string lookups func_8004C874/func_8004C8A0.
-    u16 unk_00;
-    u8 pad02[2];
-    s16 value;
-    u8 pad06[2];
-} Frag14Entry;
-
-typedef struct {
-    u8 pad00[8];
-    s16 anchor_x;
-    s16 anchor_y;
-    // -1 = box starts at the anchor, 0 = centered on it, 1 = ends at it.
-    s16 align_x;
-    s16 align_y;
-    s8 unk_10;
-    s8 unk_11;
-    s8 unk_12;
-    s8 unk_13;
-    s8 font;
-    s8 unk_15;
-    s8 line_height;
-    s8 unk_17;
-    s16 fallback;
-    u8 pad1A[2];
-    u16 entry_count;
-    u16 unk_1E;
-    Frag14Entry *entries;
-} Frag14Record;
-
-typedef struct {
-    Frag14Record *owner;
-    f32 unk_04;
-    f32 unk_08;
-    s32 unk_0C;
-    s16 box_x;
-    s16 box_y;
-    s16 box_width;
-    s16 box_height;
-    u8 status;
-    s8 index;
-    s8 unk_1A;
-    u8 pad1B;
-    // Set when any two consecutive entries have different values.
-    s32 unk_1C;
-} Frag14State;
-
-typedef struct {
-    u16 unk_00;
-    u8 pad02[2];
-    s16 value;
-    s16 unk_06;
-} Frag14EntryExt;
-
-typedef struct {
-    u8 pad00000[0x1A138];
-    s32 mode;
-    u8 pad1A13C[4];
-    u8 active;
-    s8 requested;
-    s8 slot;
-    s8 selected;
-    u8 pad1A144[4];
-    u8 *data;
-    u8 pad1A14C[0x18];
-    char *title;
-    s32 status;
-    s32 pending;
-} Fragment14SetupState;
-
-typedef struct unk_D_81327800 {
-    /* 0x0000 */ u8 unk_0000[0xA170];
-    /* 0xA170 */ u8 *unk_A170;
-    /* 0xA174 */ void *unk_A174;
-    /* 0xA178 */ s32 unk_A178;
-    /* 0xA17C */ u8 *unk_A17C;
-    /* 0xA180 */ s32 unk_A180;
-} unk_D_81327800;
-
-typedef struct F14SelectionByte {
-    u8 value;
-} F14SelectionByte;
-
-typedef struct unk_D_81303648_record {
-    /* 0x00 */ u8 unk_00[0x40];
-    /* 0x40 */ u32 unk_40_31 : 1;
-} unk_D_81303648_record;
-
-typedef struct unk_D_81303648_entry {
-    /* 0x000 */ u8 unk_000[0x900];
-    /* 0x900 */ s8 unk_900[0x40];
-    /* 0x940 */ unk_D_81303648_record *unk_940;
-} unk_D_81303648_entry;
-
-typedef struct unk_D_81303648_owner {
-    /* 0x00000 */ u8 unk_00000[0x74];
-    /* 0x00074 */ u8 unk_00074[0x98 - 0x74];
-    /* 0x00098 */ u8 unk_00098[0xD18 - 0x98];
-    /* 0x00D18 */ u8 unk_00D18[0xDA8 - 0xD18];
-    /* 0x00DA8 */ u8 unk_00DA8[0x1A142 - 0xDA8];
-    /* 0x1A142 */ s8 unk_1A142;
-    /* 0x1A143 */ u8 unk_1A143[0x1A148 - 0x1A143];
-    /* 0x1A148 */ unk_D_81303648_entry *unk_1A148;
-    /* 0x1A14C */ u8 unk_1A14C[4];
-    /* 0x1A150 */ s32 unk_1A150;
-} unk_D_81303648_owner;
-
-typedef struct unk_D_81302EE4_mon {
-    /* 0x00 */ u8 species;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02[2];
-    /* 0x04 */ s32 unk_04[0x15];
-} unk_D_81302EE4_mon; // size = 0x58
-
-typedef struct unk_D_81302EE4_party {
-    /* 0x00 */ unk_D_81302EE4_mon mon;
-    /* 0x58 */ s32 unk_58;
-    /* 0x5C */ u8 unk_5C[4];
-} unk_D_81302EE4_party; // size = 0x60
-
-typedef struct unk_D_81303648_slot {
-    /* 0x000 */ void *unk_000;
-    /* 0x004 */ u8 unk_004[4];
-    /* 0x008 */ s8 unk_008;
-    /* 0x009 */ s8 unk_009;
-    /* 0x00A */ u8 unk_00A;
-    /* 0x00B */ u8 unk_00B[0x11 - 0xB];
-    /* 0x011 */ char unk_011[0x20 - 0x11];
-    /* 0x020 */ unk_D_81302EE4_mon mon;
-    /* 0x078 */ s32 unk_078;
-    /* 0x07C */ u8 unk_07C[4];
-    /* 0x080 */ u8 unk_080[0xCE8 - 0x80];
-} unk_D_81303648_slot; // size = 0xCE8
-
-typedef struct unk_func_81303648 {
-    /* 0x0000 */ unk_D_81303648_slot slots[6];
-    /* 0x4D70 */ u8 unk_4D70[0x4D90 - 0x4D70];
-    /* 0x4D90 */ s16 unk_4D90;
-    /* 0x4D92 */ u8 unk_4D92[0x4DA0 - 0x4D92];
-    /* 0x4DA0 */ unk_D_81303648_owner *unk_4DA0;
-    /* 0x4DA4 */ f32 unk_4DA4;
-    /* 0x4DA8 */ u8 unk_4DA8[0x4DAC - 0x4DA8];
-    /* 0x4DAC */ s32 unk_4DAC;
-    /* 0x4DB0 */ s32 unk_4DB0;
-    /* 0x4DB4 */ s32 unk_4DB4;
-    /* 0x4DB8 */ u8 unk_4DB8[0x4DBC - 0x4DB8];
-    /* 0x4DBC */ s8 unk_4DBC;
-    /* 0x4DBD */ u8 unk_4DBD;
-    /* 0x4DBE */ u8 unk_4DBE[6];
-} unk_func_81303648;
-
-typedef struct unk_func_81304A08_20 {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01[3];
-    /* 0x04 */ s32 unk_04[0x15];
-} unk_func_81304A08_20; // size = 0x58
-
-typedef struct unk_func_81304A08 {
-    /* 0x000 */ u8 unk_000[0x20];
-    /* 0x020 */ unk_func_81304A08_20 unk_020;
-    /* 0x078 */ u8 unk_078[0xC70];
-} unk_func_81304A08; // size = 0xCE8
-
-typedef struct {
-    u8 unk[8];
-} UnkStruct8_81304C58;
 
 typedef struct {
     s16 x;
@@ -301,274 +313,194 @@ struct Fragment14GridOrigin {
     s16 x, y;
 };
 
-typedef struct unk_D_81306F74_owner {
-    /* 0x00000 */ u8 unk_00000[0x15370];
-    /* 0x15370 */ u8 unk_15370[1];
-} unk_D_81306F74_owner;
-
-typedef struct unk_func_81306F74 {
-    /* 0x00000 */ s16 unk_00000[4];
-    /* 0x00008 */ u8 unk_00008[0x137AC - 0x8];
-    /* 0x137AC */ unk_D_81306F74_owner *unk_137AC;
-    /* 0x137B0 */ u8 unk_137B0[0x137D0 - 0x137B0];
-    /* 0x137D0 */ f32 unk_137D0;
-    /* 0x137D4 */ u8 unk_137D4[0x137EC - 0x137D4];
-    /* 0x137EC */ s32 unk_137EC;
-    /* 0x137F0 */ s32 unk_137F0;
-    /* 0x137F4 */ u8 unk_137F4;
-    /* 0x137F5 */ u8 unk_137F5;
-} unk_func_81306F74;
-
-typedef struct unk_func_81307128_entry {
-    /* 0x00 */ u8 unk_00[8];
-    /* 0x08 */ u8 unk_08;
-    /* 0x09 */ u8 unk_09[0x18 - 0x9];
-} unk_func_81307128_entry;
-
-typedef struct unk_func_81307128 {
-    /* 0x00000 */ unk_func_81307128_entry entries[0x137B8 / 0x18];
-    /* 0x137B8 */ f32 unk_137B8;
-    /* 0x137BC */ u8 unk_137BC[0x137F4 - 0x137BC];
-    /* 0x137F4 */ u8 unk_137F4;
-    /* 0x137F5 */ u8 unk_137F5[0x137F9 - 0x137F5];
-    /* 0x137F9 */ u8 unk_137F9;
-} unk_func_81307128;
-
-typedef struct F8130785C_Record {
-    u8 count;
-    u8 unk_01;
-    u8 pad[2];
-    u8 *items[5];
-} F8130785C_Record;
-
-typedef struct F8130785C_State {
-    u8 unk_00000[8];
-    F8130785C_Record records[16];
-} F8130785C_State;
-
-typedef struct F8130785C_Tail {
-    u8 unk_0000[0x37AC];
-    u8 *unk_137AC;
-    u8 *unk_137B0;
-    u8 unk_137B4[0x37F4 - 0x37B4];
-    u8 unk_137F4;
-    u8 unk_137F5[3];
-    s8 unk_137F8;
-    u8 unk_137F9[2];
-    u8 unk_137FB;
-} F8130785C_Tail;
-
-typedef struct F8130785C_Flags { u32 pad:5; u32 bit26:1; u32 rest:26; } F8130785C_Flags;
-
-typedef struct {
-    u8 species;
-    u8 item;
-    u8 pad2[0x1B];
-    u8 level;
-    u8 pad1E[0x16];
-    char name[0x2C];
-    u8 icon[0xCE8 - 0x60];
-} F14Mon;
-
-typedef struct unk_tail { u8 pad[0x137F5]; u8 state; } unk_tail;
-
-typedef struct unk_8130924C_entry {
-    u8 pad0[8];
-    u8 flag;
-    u8 data;
-    u8 pad1[0xE];
-} unk_8130924C_entry;
-
-typedef struct F8130A044_State { u8 pad[0x137BC]; f32 unk_137BC; u8 pad2[0x137E4 - 0x137C0]; s32 unk_137E4; } F8130A044_State;
-
 /* Function prototypes */
-void func_8130A5D0(u8 *arg0);
-s32 func_8130A708(u8 *arg0);
-s32 func_8130A760(const u8 *arg0);
-void func_8130A88C(u8 *arg0);
-f32 func_8130A98C(unk_func_8130B06C *arg0);
-s32 func_8130A9C8(u8 *arg0);
-s32 func_8130A9DC(void *arg0);
-s32 func_8130AA18(u8 *arg0);
-s32 func_8130AA54(u8 *arg0, s32 arg1);
-void func_8130AC40(unk_func_8130B06C *arg0, s32 arg1, s32 arg2, f32 arg3);
-void func_8130AF94(unk_func_8130B06C *arg0);
-void func_8130B06C(unk_func_8130B06C *arg0);
-void func_8130B0E0(unk_func_8130B06C *arg0);
-void func_8130B12C(void *arg0);
-s32 func_8130B1F4(u8 *arg0);
-f32 func_8130B4E8(unk_func_8130B06C *arg0, s16 *rect);
-s32 func_8130B74C(void *arg0);
-s32 func_8130B770(void *arg0);
-s32 func_8130B7F8(void *arg0);
-s32 func_8130B88C(void *arg0);
-void func_8130B91C(void *arg0);
-void func_8130B95C(void *arg0);
-void func_8130B9A0(void *arg0);
-void func_8130B9F4(void *arg0);
-void func_8130BA48(void *arg0);
-s32 func_8130BADC(void *arg0);
-s32 func_8130BC44(void *arg0);
-s32 func_8130BD2C(void *arg0);
-s32 func_8130BDB8(unk_func_8130B06C *arg0);
-s32 func_8130BF1C(unk_func_8130B06C *arg0);
-s32 func_8130BFCC(void *arg0);
-s32 func_8130BFF0(void *arg0);
-s32 func_8130C0BC(void *arg0);
-s32 func_8130C14C(void *arg0);
-s32 func_8130C270(void *arg0);
-void func_8130C570(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, void *arg5);
-s32 func_8130CDD4(void *arg0);
-s32 func_8130CE30(u8 *arg0);
-s32 func_8130CE3C(u8 *arg0);
-s32 func_8130CEAC(u8 *arg0);
-f32 func_8130CEF0(u8 *arg0, u8 *arg1);
-f32 func_8130D098(u8 *arg0, unk_func_8130D45C *arg1);
-f32 func_8130D1FC(u8 *arg0, unk_func_8130D45C *arg1);
-f32 func_8130D340(u8 *arg0, unk_func_8130D45C *arg1);
-void func_8130D45C(u8* arg0, unk_func_8130D45C* arg1, unk_func_8130D45C* arg2);
-void func_8130D4E0(u8 *arg0, s16 *pos);
-void func_8130D6A4(u8 *arg0);
-void func_8130DA04(u8 *arg0, void *arg1);
-void func_8130EA8C(u8 *arg0, u8 *arg1);
-void func_8130EC94(u8 *arg0);
-void func_8130EC9C(u8 *arg0);
-void func_8130EF88(u8 *arg0);
-void func_8130F09C(u8 *arg0);
-void func_8130F0FC(u8 *arg0);
-void func_8130F184(u8 *arg0);
-void func_8130F218(u8 *arg0);
-void func_8130F270(u8 *arg0);
-s32 func_8130F630(u8 *arg0);
+void func_8130A5D0(Fragment14RentalList *arg0);
+s32 func_8130A708(Fragment14RentalList *arg0);
+s32 func_8130A760(Fragment14RentalList *arg0);
+void func_8130A88C(Fragment14RentalRow *arg0);
+f32 func_8130A98C(Fragment14BoxView *arg0);
+s32 func_8130A9C8(Fragment14BoxView *arg0);
+s32 func_8130A9DC(Fragment14BoxView *arg0);
+s32 func_8130AA18(Fragment14BoxView *arg0);
+s32 func_8130AA54(Fragment14BoxView *arg0, s32 arg1);
+void func_8130AC40(Fragment14BoxView *arg0, PartyPanel *arg1, s32 arg2, f32 arg3);
+void func_8130AF94(Fragment14BoxView *arg0);
+void func_8130B06C(Fragment14BoxView *arg0);
+void func_8130B0E0(Fragment14BoxView *arg0);
+void func_8130B12C(Fragment14BoxView *arg0);
+PartyPanel *func_8130B1F4(Fragment14BoxView *arg0);
+f32 func_8130B4E8(Fragment14BoxView *arg0, s16 *rect);
+s32 func_8130B74C(Fragment14BoxView *arg0);
+s32 func_8130B770(Fragment14BoxView *arg0);
+s32 func_8130B7F8(Fragment14BoxView *arg0);
+s32 func_8130B88C(Fragment14BoxView *arg0);
+void func_8130B91C(Fragment14BoxView *arg0);
+void func_8130B95C(Fragment14BoxView *arg0);
+void func_8130B9A0(Fragment14BoxView *arg0);
+void func_8130B9F4(Fragment14BoxView *arg0);
+void func_8130BA48(Fragment14BoxView *arg0);
+s32 func_8130BADC(Fragment14BoxView *arg0);
+s32 func_8130BC44(Fragment14BoxView *arg0);
+s32 func_8130BD2C(Fragment14BoxView *arg0);
+s32 func_8130BDB8(Fragment14BoxView *arg0);
+s32 func_8130BF1C(Fragment14BoxView *arg0);
+s32 func_8130BFCC(Fragment14BoxView *arg0);
+s32 func_8130BFF0(Fragment14BoxView *arg0);
+s32 func_8130C0BC(Fragment14BoxView *arg0);
+s32 func_8130C14C(Fragment14BoxView *arg0);
+s32 func_8130C270(Fragment14BoxView *arg0);
+void func_8130C570(s16 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, BattleRules *arg5);
+s32 func_8130CDD4(Fragment14BoxView *arg0);
+s32 func_8130CE30(Fragment14Detail *arg0);
+s32 func_8130CE3C(Fragment14Detail *arg0);
+s32 func_8130CEAC(Fragment14Detail *arg0);
+f32 func_8130CEF0(Fragment14Detail *arg0, u8 *arg1);
+f32 func_8130D098(Fragment14Detail *arg0, unk_func_8130D45C *arg1);
+f32 func_8130D1FC(Fragment14Detail *arg0, unk_func_8130D45C *arg1);
+f32 func_8130D340(Fragment14Detail *arg0, unk_func_8130D45C *arg1);
+void func_8130D45C(Fragment14Detail *arg0, unk_func_8130D45C* arg1, unk_func_8130D45C* arg2);
+void func_8130D4E0(Fragment14Detail *arg0, s16 *pos);
+void func_8130D6A4(Fragment14Detail *arg0);
+void func_8130DA04(Fragment14Detail *arg0, void *arg1);
+void func_8130EA8C(Fragment14Detail *arg0, PartyPanelEntry *arg1);
+void func_8130EC94(Fragment14Detail *arg0);
+void func_8130EC9C(Fragment14Detail *arg0);
+void func_8130EF88(Fragment14Detail *arg0);
+void func_8130F09C(Fragment14Detail *arg0);
+void func_8130F0FC(Fragment14Detail *arg0);
+void func_8130F184(Fragment14Detail *arg0);
+void func_8130F218(Fragment14Detail *arg0);
+void func_8130F270(Fragment14Detail *arg0);
+s32 func_8130F630(Fragment14SlotDialog *arg0);
 void func_8130F69C(void);
-f32 func_8130F6A4(u8 *arg0, s16 *arg1, u8 *arg2);
-f32 func_8130F794(u8 *arg0, s16 *arg1);
-void func_8130F8B4(u8 *arg0, s32 arg1);
-s32 func_8130F970(void *arg0, s32 arg1);
-void func_8130FA0C(u8 *arg0);
-void func_8130FB58(u8 *arg0);
-void func_8130FBC0(void *arg0);
-void func_8130FE28(u8 *arg0);
-s32 func_8130FE8C(u8 *arg0);
-s32 func_8130FE9C(u8 *arg0);
+f32 func_8130F6A4(Fragment14SlotDialog *arg0, s16 *arg1, u8 *arg2);
+f32 func_8130F794(Fragment14SlotDialog *arg0, s16 *arg1);
+void func_8130F8B4(Fragment14SlotDialog *arg0, s32 arg1);
+s32 func_8130F970(Fragment14SlotDialog *arg0, s32 arg1);
+void func_8130FA0C(Fragment14SlotDialog *arg0);
+void func_8130FB58(Fragment14SlotDialog *arg0);
+void func_8130FBC0(Fragment14SlotDialog *arg0);
+void func_8130FE28(Fragment14SlotDialog *arg0);
+s32 func_8130FE8C(Fragment14SlotDialog *arg0);
+s32 func_8130FE9C(Fragment14SlotDialog *arg0);
 void func_8130FEB8(void);
-void func_8130FEC0(u8 *arg0, f32 arg1);
-s32 func_8130FF18(u8 *arg0);
+void func_8130FEC0(Fragment14SlotDialog *arg0, f32 arg1);
+s32 func_8130FF18(Fragment14SlotDialog *arg0);
 f32 func_8130FF70(f32 arg0);
 f32 func_8130FFE0(f32 arg0, f32 arg1);
 f64 MathUtil_Atan2d_fragment14(f64 arg0, f64 arg1);
-s32 func_8131058C(u8 *arg0);
-s32 func_813107A0(u8 *arg0);
+s32 func_8131058C(Fragment14SlotDialog *arg0);
+s32 func_813107A0(Fragment14SlotDialog *arg0);
 s32 func_81310800(unk_func_81310800 *arg0);
-void func_81310A14(u8 *arg0);
-void func_81310BF8(s32 arg0);
+void func_81310A14(Fragment14SlotDialog *arg0);
+void func_81310BF8(Fragment14SlotDialog *arg0);
 s32 func_813110F0(Frag14State *arg0, Frag14Record *arg1, s32 arg2);
-f32 func_81311368(u8 *arg0, s16 *arg1);
+f32 func_81311368(Frag14State *arg0, s16 *arg1);
 void func_813114B8(Frag14State *arg0, s16 arg1);
-void func_81311894(u8 *arg0);
-void func_813119E4(u8 *arg0);
-void func_81311A3C(u8 *arg0);
-void func_81311A90(u8 *arg0);
-void func_81311A9C(u8 *arg0);
+void func_81311894(Frag14State *arg0);
+void func_813119E4(Frag14State *arg0);
+void func_81311A3C(Frag14State *arg0);
+void func_81311A90(Frag14State *arg0);
+void func_81311A9C(Frag14State *arg0);
 void func_81300020(s32 arg0);
 s32 func_81300064(s32 arg0);
-void func_813000DC(u8 *arg0);
-s32 func_813000E4(void *arg0);
-void func_81300244(s32 arg0, s32 arg1, s32 arg2);
-s32 func_813002D0(void *arg0);
-s32 func_81300314(void *arg0, s32 arg1, s32 arg2);
+void func_813000DC(Fragment14PartyPanel *arg0);
+s32 func_813000E4(Fragment14State *arg0);
+void func_81300244(Fragment14State *arg0, s32 arg1, s32 arg2);
+s32 func_813002D0(Fragment14State *arg0);
+s32 func_81300314(Fragment14State *arg0, s32 arg1, s32 arg2);
 void func_81300350(void);
-void func_81300570(Fragment14SetupState *arg0);
-void func_81300B48(u8 *arg0);
-s32 Fragment14_GetSelectionExitStatus(void *arg0);
-void func_81300BA0(s32 arg0);
-void func_81300E34(void *arg0);
-void Fragment14_InitSelectionAdvance(void *arg0);
-void Fragment14_InitSelectionPreview(void *arg0);
-void func_813010B0(Fragment14SetupState *arg0);
-void Fragment14_InitSelectedController(void *arg0);
-s8 func_8130125C(void *arg0, s32 arg1);
-void Fragment14_InitSelectionPanelMode0(void *arg0);
-void Fragment14_InitSelectionPanelMode2(void *arg0);
-void Fragment14_InitSelectionPanelMode1(void *arg0);
-void func_813014D0(void *arg0);
-void func_8130150C(void *arg0);
-void Fragment14_UpdateSlotDialog(void *arg0, s32 arg1);
-void Fragment14_UpdateSelectionPreview(void *arg0, s32 arg1);
-void Fragment14_UpdateSelectionPage(void *arg0, s32 arg1);
-void Fragment14_UpdateControllerDialog(void *arg0, s32 arg1);
-void Fragment14_UpdateSelectionCommit(void *arg0, s32 arg1);
-void func_81301BDC(s32 arg0, s32 arg1);
-void func_81301C54(s32 arg0, s32 arg1);
-void func_81301CCC(u8 *arg0, s32 arg1);
-void func_81301CD8(u8 *arg0, s32 arg1);
-void func_81301CE4(s32 arg0);
-void func_81301D94(s32 arg0);
-void func_81301DD8(s32 arg0, s32 arg1);
-void func_81301E80(s32 arg0, s32 arg1);
-void func_81301EC4(s32 arg0, s32 arg1);
-void func_81301F08(s32 arg0, s32 arg1);
-void func_81301F4C(u8 *arg0, s32 arg1);
-void func_81301F58(u8 *arg0, s32 arg1);
-void Fragment14_EnterSelectionState(void *arg0, s32 arg1);
-s32 func_81302290(void *arg0);
-s32 func_813022D8(void *arg0);
-s32 func_813022F4(void *arg0, void *arg1);
+void func_81300570(Fragment14State *arg0);
+void func_81300B48(Fragment14State *arg0);
+s32 Fragment14_GetSelectionExitStatus(Fragment14State *arg0);
+void func_81300BA0(Fragment14State *arg0);
+void func_81300E34(Fragment14State *arg0);
+void Fragment14_InitSelectionAdvance(Fragment14State *arg0);
+void Fragment14_InitSelectionPreview(Fragment14State *arg0);
+void func_813010B0(Fragment14State *arg0);
+void Fragment14_InitSelectedController(Fragment14State *arg0);
+s8 func_8130125C(Fragment14State *arg0, unk_D_8009DF70_60 *arg1);
+void Fragment14_InitSelectionPanelMode0(Fragment14State *arg0);
+void Fragment14_InitSelectionPanelMode2(Fragment14State *arg0);
+void Fragment14_InitSelectionPanelMode1(Fragment14State *arg0);
+void func_813014D0(Fragment14State *arg0);
+void func_8130150C(Fragment14State *arg0);
+void Fragment14_UpdateSlotDialog(Fragment14State *arg0, void *arg1);
+void Fragment14_UpdateSelectionPreview(Fragment14State *arg0, void *arg1);
+void Fragment14_UpdateSelectionPage(Fragment14State *arg0, void *arg1);
+void Fragment14_UpdateControllerDialog(Fragment14State *arg0, void *arg1);
+void Fragment14_UpdateSelectionCommit(Fragment14State *arg0, void *arg1);
+void func_81301BDC(Fragment14State *arg0, void *arg1);
+void func_81301C54(Fragment14State *arg0, void *arg1);
+void func_81301CCC(Fragment14State *arg0, void *arg1);
+void func_81301CD8(Fragment14State *arg0, void *arg1);
+void func_81301CE4(Fragment14State *arg0, void *arg1);
+void func_81301D94(Fragment14State *arg0, void *arg1);
+void func_81301DD8(Fragment14State *arg0, void *arg1);
+void func_81301E80(Fragment14State *arg0, void *arg1);
+void func_81301EC4(Fragment14State *arg0, void *arg1);
+void func_81301F08(Fragment14State *arg0, void *arg1);
+void func_81301F4C(Fragment14State *arg0, void *arg1);
+void func_81301F58(Fragment14State *arg0, void *arg1);
+void Fragment14_EnterSelectionState(Fragment14State *arg0, s32 arg1);
+s32 func_81302290(Fragment14State *arg0);
+s32 func_813022D8(Fragment14State *arg0);
+s32 func_813022F4(Fragment14State *arg0, PartyPanel *arg1);
 void func_81302390(void *arg0);
 void func_81302438(void *arg0);
-s32 func_8130251C();
+void func_8130251C(void);
 void func_81302634(void);
-void func_8130267C(u8 *arg0);
+void func_8130267C(unk_D_8009DF70_24 *arg0);
 void func_81302854(void);
-void Fragment14_PreloadSelectionResource(u8 *arg0);
-s32 func_813029F0(s32 arg0, s32 arg1);
-s32 func_81302BC0(u8 *arg0);
-s32 func_81302C40(const u8 *arg0);
-s32 func_81302C64(u8 *arg0);
-s32 func_81302CA4(u8 *arg0);
-f32 func_81302CB4(u8 *arg0, s16 *arg1);
-void func_813031D8(u8 *arg0);
-void func_81303228(u8 *arg0);
-void func_81303230(u8 *arg0);
-void func_81303240(u8 *arg0);
-void func_81303248(u8 *arg0);
-void func_813032B0(u8 *arg0);
-void func_813032D0(void *arg0);
-void func_81303364(void *arg0);
-void func_813033DC(u8 *arg0);
-void func_8130345C(void *arg0);
-void func_813034E8(u8 *arg0);
-void * func_813035A0(void *arg0);
-void func_81303648(unk_func_81303648 *arg0, s32 arg1);
-void func_813037F0(u8 *arg0);
-void func_813038D0(unk_func_81303648 *arg0);
-s32 func_81303A38(void *arg0);
-void func_81303A88(unk_func_81303648 *arg0);
-void func_81303BF4(u8 *arg0);
-void func_81303CA0(void *arg0);
-void func_81303D04(void *arg0);
-void func_81303D60(u8 *arg0);
-void func_81303E20(u8 *arg0);
-void func_81303EA8(void *arg0);
-s32 func_81304248(u8 *arg0);
-s32 func_81304678(u8 *arg0, u8 *arg1);
-s32 func_81304884(u8 *arg0, s32 arg1);
-void func_813049AC(u8 *arg0, s16 *arg1);
-s32 func_81304A08(u8 *arg0, unk_func_81304A08_20 *out);
-void func_81304BB0(u8 *arg0, s32 arg1);
-void func_81304C58(u8 *arg0, u8 *arg1);
-f32 Fragment14_InterpolatePanelRectangle(u8 *arg0, u8 *arg1);
-s32 func_81304E14(u8 *arg0);
-s32 func_81304E24(u8 *arg0);
-s32 Fragment14_UpdatePanelInput(u8 *arg0);
-s32 func_8130500C(u8 *arg0);
-s32 func_81305068(void *arg0);
-s32 func_813050C0(u8 *arg0);
-void Fragment14_UpdatePanelState(u8 *arg0, void *arg1);
+void *Fragment14_PreloadSelectionResource(unk_D_8009DF70_24 *arg0);
+s32 func_813029F0(uintptr_t arg0, uintptr_t arg1);
+s32 func_81302BC0(Fragment14PartyPanel *arg0);
+s32 func_81302C40(Fragment14PartyPanel *arg0);
+s32 func_81302C64(Fragment14PartyPanel *arg0);
+s32 func_81302CA4(Fragment14PartyPanel *arg0);
+f32 func_81302CB4(Fragment14PartyPanel *arg0, s16 *arg1);
+void func_813031D8(Fragment14PartyPanel *arg0);
+void func_81303228(Fragment14PartyPanel *arg0);
+void func_81303230(Fragment14PartyPanel *arg0);
+void func_81303240(Fragment14PartyPanel *arg0);
+void func_81303248(Fragment14PartyPanel *arg0);
+void func_813032B0(Fragment14PartyPanel *arg0);
+void func_813032D0(Fragment14PartyPanel *arg0);
+void func_81303364(Fragment14PartyPanel *arg0);
+void func_813033DC(Fragment14PartyPanel *arg0);
+void func_8130345C(Fragment14PartyPanel *arg0);
+void func_813034E8(Fragment14PartyPanel *arg0);
+Frag14Record *func_813035A0(Fragment14PartyPanel *arg0);
+void func_81303648(Fragment14PartyPanel *arg0, void *arg1);
+void func_813037F0(Fragment14PartyPanel *arg0);
+void func_813038D0(Fragment14PartyPanel *arg0);
+s32 func_81303A38(Fragment14PartyPanel *arg0);
+void func_81303A88(Fragment14PartyPanel *arg0);
+void func_81303BF4(Fragment14PartyPanel *arg0);
+void func_81303CA0(Fragment14PartyPanel *arg0);
+void func_81303D04(Fragment14PartyPanel *arg0);
+void func_81303D60(Fragment14PartyPanel *arg0);
+void func_81303E20(Fragment14PartyPanel *arg0);
+void func_81303EA8(Fragment14PartyPanel *arg0);
+s32 func_81304248(Fragment14PartyPanel *arg0);
+s32 func_81304678(Fragment14PartyPanel *arg0, PartyPanelEntry *arg1);
+s32 func_81304884(Fragment14PartyPanel *arg0, s32 arg1);
+void func_813049AC(Fragment14PartyPanel *arg0, s16 *arg1);
+s32 func_81304A08(Fragment14PartyPanel *arg0, unk_D_8009DF70_58 *out);
+void func_81304BB0(Fragment14ConfirmPanel *arg0, s32 arg1);
+void func_81304C58(Fragment14ConfirmPanel *arg0, u8 *arg1);
+f32 Fragment14_InterpolatePanelRectangle(Fragment14ConfirmPanel *arg0, u8 *arg1);
+s32 func_81304E14(Fragment14ConfirmPanel *arg0);
+s32 func_81304E24(Fragment14ConfirmPanel *arg0);
+s32 Fragment14_UpdatePanelInput(Fragment14ConfirmPanel *arg0);
+s32 func_8130500C(Fragment14ConfirmPanel *arg0);
+s32 func_81305068(Fragment14ConfirmPanel *arg0);
+s32 func_813050C0(Fragment14ConfirmPanel *arg0);
+void Fragment14_UpdatePanelState(Fragment14ConfirmPanel *arg0, void *arg1);
 void Fragment14_DrawPanelContents(Fragment14PanelRect *rectangle, f32 arg1, s32 arg2, f32 *arg3, void *arg4);
-void Fragment14_DrawSelectionPanel(u8 *arg0, void *arg1);
-s32 Fragment14_GetPanelResult(u8 *arg0);
-s32 func_813055E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void Fragment14_DrawSelectionPanel(Fragment14ConfirmPanel *arg0, void *arg1);
+s32 Fragment14_GetPanelResult(Fragment14ConfirmPanel *arg0);
+s32 func_813055E0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_8130560C(void *arg0, s32 arg1);
 s32 func_81305634(void *arg0);
 f32 func_813056A0(void *arg0);
@@ -591,33 +523,122 @@ void func_81306954(void *arg0);
 void func_813069B0(u8 *arg0);
 void Fragment14_UpdateGridState(u8 *arg0, void *arg1);
 void Fragment14_BeginGridClose(u8 *arg0);
-s32 func_81306EE0(u8 *arg0, s32 arg1);
-s32 func_81306F20(void *arg0);
-void func_8130707C(void *arg0, s32 arg1);
-void func_81307128(unk_func_81307128 *arg0, s32 arg1, s32 arg2);
+s32 func_81306EE0(Fragment14RentalList *arg0, s32 arg1);
+s32 func_81306F20(Fragment14RentalList *arg0);
+void func_8130707C(Fragment14RentalList *arg0, s32 arg1);
+void func_81307128(Fragment14RentalList *arg0, s32 arg1, s32 arg2);
 void func_813071FC(void);
-void * func_81307204(void *arg0, s32 arg1);
-s32 func_81307228(unk_func_81306F74 *arg0);
-void func_81307570(void *arg0, void *arg1, s32 arg2, s32 arg3);
-void func_81307C94(void *arg0);
-void func_81307D08(void *arg0);
+Fragment14RentalPage *func_81307204(Fragment14RentalPage *arg0, s32 arg1);
+s32 func_81307228(Fragment14RentalList *arg0);
+void func_81307570(Fragment14RentalList *arg0, void *arg1, s32 arg2, s32 arg3);
+void func_81307C94(Fragment14RentalList *arg0);
+void func_81307D08(Fragment14RentalList *arg0);
 s32 func_81308014(void);
-void func_81308F54(void *arg0);
-void func_8130911C(void *arg0);
-void func_813091E0(void *arg0);
-void func_8130924C(void *arg0);
-void func_81309394(void *arg0);
-void func_813094E0(void *arg0);
-void func_81309550(void *arg0);
-void func_813095C4(void *arg0, u16 arg1, s32 arg2);
-void func_813096B4(void *arg0);
-void func_81309820(void *arg0);
-void func_813098B0(void *arg0);
-void func_81309ACC(u8 *arg0);
-void func_81309AE0(void *arg0);
-void func_81309D34(void *arg0);
-void func_81309DD8(void *arg0);
+void func_81308F54(Fragment14RentalList *arg0);
+void func_8130911C(Fragment14RentalList *arg0);
+void func_813091E0(Fragment14RentalList *arg0);
+void func_8130924C(Fragment14RentalList *arg0);
+void func_81309394(Fragment14RentalList *arg0);
+void func_813094E0(Fragment14RentalList *arg0);
+void func_81309550(Fragment14RentalList *arg0);
+void func_813095C4(Fragment14RentalList *arg0, u16 arg1, s32 arg2);
+void func_813096B4(Fragment14RentalList *arg0);
+void func_81309820(Fragment14RentalList *arg0);
+void func_813098B0(Fragment14RentalList *arg0);
+void func_81309ACC(Fragment14RentalList *arg0);
+void func_81309AE0(Fragment14RentalList *arg0);
+void func_81309D34(Fragment14RentalList *arg0);
+void func_81309DD8(Fragment14RentalList *arg0);
 f32 func_81309E80(f32 arg0);
-void func_81309EB0(void *arg0);
+void func_81309EB0(Fragment14RentalList *arg0);
+
+void func_8130DEB8(Fragment14Detail *arg0, void *arg1);
+void func_8130E99C(Fragment14Detail *arg0, Fragment14Grid *arg1, void *arg2, ModelPreviewState *arg3);
+void func_8130EB04(Fragment14Detail *arg0, s16 arg1, PartyPanelEntry *arg2, s16 arg3, unk_D_8130EB04 *arg4, unk_func_8130D45C *arg5, unk_func_8130D45C *arg6, s32 arg7);
+void func_8130F2C4(Fragment14Detail *arg0, u8 *arg1);
+s16 func_8130F578(Fragment14Detail *arg0, s32 *arg1);
+void func_8130F5AC(Fragment14Detail *arg0);
+
+void func_81311650(Frag14State *arg0, void *arg1);
+void func_81311AAC(Frag14State *arg0, void *arg1);
+void func_81311B98(Frag14State *arg0, void *arg1, s32 arg2, s32 arg3);
+void func_81311C18(Frag14State *arg0);
+s32 func_81311C70(void *arg0, void *arg1, s32 arg2, s32 arg3);
+void func_81311CFC(Frag14State *arg0);
+
+void func_81304C3C(Fragment14ConfirmPanel *arg0, struct Fragment14State *arg1, s32 arg2);
+
+void func_81305A10(void *arg0, void *arg1, f32 arg2);
+void func_81305C54(void *arg0, void *arg1, f32 arg2);
+void func_81305FB4(void *arg0, void *arg1, f32 arg2);
+void func_813060C8(void *arg0, void *arg1);
+void func_813068C0(void *arg0);
+s16 func_81306B0C(void *arg0);
+void Fragment14_ResetGrid(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
+void func_81306C18(u8 *arg0, s32 arg1, unk_D_8130EB04 *arg2, s32 arg3);
+
+f32 func_8130F7B8(Fragment14SlotDialog *arg0, s16 *arg1);
+void func_8130FC80(Fragment14SlotDialog *arg0, s32 arg1, s32 arg2, u8 *arg3, u8 *arg4);
+void func_8130FD10(Fragment14SlotDialog *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, unk_D_8130FD10 *arg6, unk_D_8130FD10 *arg7, s32 arg8, s32 arg9);
+s32 func_813102A4(Fragment14SlotDialog *arg0, s32 arg1, s32 arg2);
+void func_81310894(Fragment14SlotDialog *arg0, void *arg1);
+void func_81311030(Fragment14SlotDialog *arg0, void *arg1);
+s32 func_8131109C(Fragment14SlotDialog *arg0);
+
+s32 func_81302BB0(Fragment14PartyPanel *arg0);
+void func_81302E58(Fragment14PartyPanel *arg0, s32 arg1);
+void func_81302EE4(Fragment14PartyPanel *arg0, struct Fragment14State *arg1, const char *arg2, s32 arg3, unk_D_8009DF70_60 *arg4, u8 *arg5);
+void func_8130302C(Fragment14PartyPanel *arg0, void *arg1);
+void func_81303EF4(Fragment14PartyPanel *arg0, void *arg1);
+s32 func_81304178(Fragment14PartyPanel *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_81304208(Fragment14PartyPanel *arg0);
+s32 func_813042E4(Fragment14PartyPanel *arg0);
+s32 func_8130437C(Fragment14PartyPanel *arg0);
+s32 func_81304444(Fragment14PartyPanel *arg0, PartyPanelEntry *arg1, s32 arg2);
+s32 func_8130456C(Fragment14PartyPanel *arg0, PartyPanelEntry *arg1);
+void func_81304788(Fragment14PartyPanel *arg0, s32 *arg1, s32 arg2);
+s32 func_81304AD0(Fragment14PartyPanel *arg0);
+
+f32 func_81306F74(Fragment14RentalList *arg0, s16 *arg1);
+void func_8130728C(Fragment14RentalList *arg0, void *arg1, s32 arg2, s32 arg3);
+void func_813074E4(Fragment14RentalList *arg0, void *arg1, s32 arg2, s32 arg3);
+s32 func_81307600(Fragment14RentalList *arg0, s32 arg1);
+s32 func_8130785C(Fragment14RentalList *arg0, Fragment14RentalPage *arg1, s32 arg2);
+void func_81307DC0(Fragment14RentalList *arg0, struct Fragment14State *arg1, s32 arg2, s32 arg3, u8 *arg4);
+void func_81308078(Fragment14RentalList *arg0, s16 x0, s16 y, s16 x1, s16 y1, Fragment14RentalPage *arg5);
+void func_8130881C(Fragment14RentalList *arg0, void *arg1);
+void func_81308E3C(Fragment14RentalList *arg0);
+void func_81309740(Fragment14RentalList *arg0, s32 arg1, s32 arg2);
+void func_81309928(Fragment14RentalList *arg0);
+void func_81309D00(Fragment14RentalList *arg0);
+void func_8130A044(Fragment14RentalList *arg0, void *arg1);
+
+s32 func_8130A460(Fragment14RentalList *arg0, s32 arg1, s32 arg2, s16 *arg3);
+s32 func_8130A570(Fragment14RentalList *arg0, s32 arg1);
+void func_8130A5E4(Fragment14RentalList *arg0);
+void func_8130A778(Fragment14RentalRow *arg0, s32 arg1, u8 (*callback)(u8));
+u8 func_8130A880(u8 arg0);
+void func_8130A8E0(Fragment14BoxView *arg0, s32 arg1);
+f32 func_8130AAA8(Fragment14BoxView *arg0, f32 arg1, f32 arg2);
+void func_8130AEF4(Fragment14BoxView *arg0, PartyPanel *arg1, s32 arg2);
+void func_8130B220(Fragment14BoxView *arg0, struct Fragment14State *arg1, s32 arg2, s32 arg3);
+void func_8130B320(Fragment14BoxView *arg0, s16 *arg1, s32 arg2, s32 arg3);
+f32 func_8130B3B8(Fragment14BoxView *arg0, s16 *arg1);
+s32 func_8130B620(Fragment14BoxView *arg0, s32 arg1);
+void func_8130C334(Fragment14BoxView *arg0, void *arg1);
+void func_8130CB5C(Fragment14BoxView *arg0, void *arg1);
+
+void func_813000BC(Fragment14State *arg0, s32 arg1);
+void Fragment14_UpdateTitleText(Fragment14State *arg0, s32 arg1);
+void Fragment14_ConfigureControllerSelection(Fragment14State *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+void Fragment14_AdvanceSelectionSlot(Fragment14State *arg0, s32 arg1);
+void func_81300830(Fragment14State *arg0, u8 *arg1, unk_D_8009DF70_24 *arg2, u8 *arg3);
+void func_81300BE8(Fragment14State *arg0, Fragment14PartyPanel *arg1, s32 arg2);
+void func_81301648(Fragment14State *arg0, void *arg1);
+void func_81301D28(Fragment14State *arg0, void *arg1);
+void func_81301E14(Fragment14State *arg0, void *arg1);
+void func_8130209C(Fragment14State *arg0, void *arg1);
+void Fragment14_DrawSelectionState(Fragment14State *arg0, void *arg1);
+s32 func_813026D0(s32 arg0);
 
 #endif // _FRAGMENT14_H_

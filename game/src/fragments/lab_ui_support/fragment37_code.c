@@ -245,7 +245,7 @@ extern const char *func_80062CE0(u8);
 extern u8 func_80062D98(u8);
 extern u8 func_80062D5C(u8);
 extern u8 func_80062DD4(u8);
-extern s8 *func_80063270(u8);
+extern char *func_80063270(u8);
 extern s8 *func_80049290(s32, s8, s8 *);
 extern void func_800495F8(s32, s32, s32, const char *, ...);
 extern void func_800498C4(void);
