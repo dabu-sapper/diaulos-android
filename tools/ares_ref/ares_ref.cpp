@@ -411,7 +411,6 @@ bool hook(u32 address) {
         else if (gBase && vaddr < gBase + gBaseSize && gBase < vaddr + size) unplace(); // other code over the old place
         return false;
     }
-    if (!gBase) return false;
     if (gPeekLog) {
         for (auto& pk : gPeeks) {
             if (address != peekAddress(pk.link)) continue;
@@ -436,6 +435,7 @@ bool hook(u32 address) {
             fflush(gPeekLog);
         }
     }
+    if (!gBase) return false;
     if (address == rt(kInitState)) { // a battle starts (as the port's Port_XcheckBattleStart)
         gCalls.clear();
         gMovesDone = false;
@@ -483,8 +483,8 @@ void setHooks() {
     if (gBase) {
         for (u32 a : { rt(kInitState), rt(kCopyActiveRow), rt(kSetCallbacks), rt(kChooseAction) }) cpu.hostHooks.addresses.push_back(a);
         if (gForce) cpu.hostHooks.addresses.push_back(kOsGetCount);
-        for (auto& pk : gPeeks) cpu.hostHooks.addresses.push_back(peekAddress(pk.link));
     }
+    for (auto& pk : gPeeks) if (gBase || !inBattle(pk.link)) cpu.hostHooks.addresses.push_back(peekAddress(pk.link));
     std::sort(cpu.hostHooks.addresses.begin(), cpu.hostHooks.addresses.end());
     cpu.hostHooks.addresses.erase(std::unique(cpu.hostHooks.addresses.begin(), cpu.hostHooks.addresses.end()),
                                   cpu.hostHooks.addresses.end());
