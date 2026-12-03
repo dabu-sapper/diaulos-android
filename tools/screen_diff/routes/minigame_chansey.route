@@ -1,6 +1,6 @@
-# Title -> Mini-Game Park -> 1P -> game grid: from Pichu RIGHT 60 RIGHT 60 RIGHT 60 UP 60 UP 60 -> instructions -> play.
-# Title -> main menu -> Mini-Game Park -> 1P -> game grid (DOWN picks Pichu's Power Plant) -> its instructions
-# screen -> START. Other games: change the DOWN on the p1 line (check the grid in ares's p1 picture).
+# Title -> Mini-Game Park -> 1P vs 3 COM (Normal) -> Egg Emergency (grid moves from Pichu: RIGHT 60 RIGHT 60 RIGHT 60 UP 60 UP 60) ->
+# its instructions -> START -> the game played by itself -> results. Blank save on both sides.
+@window 2 30
 2050
 50 START
 350
@@ -10,17 +10,19 @@ A 400
 RIGHT 60 UP 60 LEFT 60
 A 600 shot:enter
 A 400 shot:a1
-DOWN 60 A 400 shot:p1
-A 600 shot:grid
-RIGHT 60 RIGHT 60 RIGHT 60 UP 60 UP 60
-100 shot:sel
-A 600 shot:i1
-A 400 shot:i2
-A 400 shot:i3
-A 600 shot:i4
-600 shot:g1
-600 shot:g2
-600 shot:g3
-600 shot:g4
-600 shot:g5
-1200 shot:g6
+DOWN 60 A 400
+A 500 shot:grid
+RIGHT 60 RIGHT 60 RIGHT 60 UP 60 UP 60 100 shot:picked
+A 400 shot:instructions
+START 300 shot:start
+600 shot:play1
+600 shot:play2
+600 shot:play3
+600 shot:play4
+600 shot:play5
+600 shot:play6
+600 shot:play7
+600 shot:play8
+900 shot:end
+A 400 shot:results
+A 400 shot:after

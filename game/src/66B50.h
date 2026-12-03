@@ -5,12 +5,6 @@
 
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    void *unk4;
-} Struct_80065F50_sp30;
-
-typedef struct {
     u8 unk0;
     u8 unk1;
     u8 unk2;
