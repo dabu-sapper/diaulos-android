@@ -1987,7 +1987,7 @@ s32 func_86A04C04(s32 arg0) {
             return 0;
         }
         if (a == 300.000000000000f || c == 300.0000000000000f) {
-            return;
+            return 0x86A443F0 + i * 20; // PORT: v0, as at the end of this case (never reached: the cases above cover it)
         }
         if (0.0f < b && 0.0f < d) {
             return 1;
@@ -2013,8 +2013,11 @@ s32 func_86A04C04(s32 arg0) {
             }
             return 2;
         }
-        break;
+        // PORT: v0 is still the second loop's cursor, the N64 address of D_86A443F0 + i * 20 (i = its exit index).
+        // func_86A046A4 treats any value but 0, 1 or 2 alike.
+        return 0x86A443F0 + i * 20;
     }
+    // PORT: v0 unreachable: func_86A046A4 passes guRandom() % 4.
 }
 
 void func_86A05334(void) {
@@ -3997,6 +4000,7 @@ void func_86A0CED8(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3) {
     *arg1 = (f32) -(((f64) arg3 * 64.0) / temp_fv0);
 }
 
+// PORT: v0 (f0) unreachable when the difficulty byte (+0x2181) is outside 0..3.
 f32 func_86A0CF80(f32 *arg0, f32 *arg1, s32 arg2) {
     s32 i, best, priority, preferred;
     s32 queued = *(s32 *)((u8 *)&D_86A443F0 + arg2 * 4 + 3608);

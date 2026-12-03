@@ -121,6 +121,7 @@ void Gfx_DrawTextureRgba16Ia8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8* arg4, 
 }
 
 // PORT: image is a host pointer (was s32) in these texture loaders
+// PORT: v0 unused: fragment79's func_84140474 only tests it in an empty `if` (a matching fake).
 void func_800459AC(u8 *image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette,
                    s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt) {
     u32 loadSize;

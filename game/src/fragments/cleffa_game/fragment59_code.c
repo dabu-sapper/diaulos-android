@@ -4479,7 +4479,7 @@ s32 func_8690C20C(s32 arg0)
         return func_86904D48() + offsets.unk_00[i];
     }
   }
-
+  return 0x1C; // PORT: v0 holds the loop's end bound (7 entries * 4 bytes) when no threshold passes
 }
 /* mkdraft:func_8690C20C end */
 

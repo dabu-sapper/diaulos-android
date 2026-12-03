@@ -39,6 +39,7 @@ s32 func_81305634(void *arg0) {
     return func_8130560C(arg0, temp_a1);
 }
 
+// PORT: v0 (f0) unreachable: +0x87 is only ever set to 0..5.
 f32 func_813056A0(void *arg0) {
     if (*((u8 *)arg0 + 0x87) == 0) {
         return 0.0f;

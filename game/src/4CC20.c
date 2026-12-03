@@ -980,8 +980,8 @@ s32 func_8004DE84(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
-void func_8004DEF8(s32 arg0) {
-    func_8004DE84(arg0, 0);
+s32 func_8004DEF8(s32 arg0) { // PORT: was void; callers read v0
+    return func_8004DE84(arg0, 0);
 }
 
 extern u8* func_8004DF38(s32, s32, s32);

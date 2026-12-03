@@ -563,13 +563,15 @@ s32 func_813107A0(Fragment14SlotDialog *arg0) {
 // func_81310894 uses the result, but there is no return statement: it returns func_81311C70's
 // value left in $v0.
 s32 func_81310800(unk_func_81310800 *arg0) {
-    if (func_81311C70(arg0,
+    s32 found;
+    if (found = func_81311C70(arg0,
                       (arg0->unk_A8 != 0) ? ((arg0->unk_8C[arg0->unk_48] == 6) ? &D_81312128 : &D_81312104)
                                           : &D_813120E0,
                       arg0->unk_39, -1)) {
         arg0->unk_38 = (arg0->unk_A8 != 0) ? 3 : 4;
     }
     //!bug: no return statement
+    return found; // PORT: v0 still holds func_81311C70's result
 }
 extern void func_81604944(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5); // PORT: as defined in src/fragments/menu_widget_library/fragment11_D9DE0.c
 extern void func_81605D24(s32, s32, s32, s32, u8 *);

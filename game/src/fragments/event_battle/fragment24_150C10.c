@@ -315,7 +315,7 @@ s32 TeamRules_ValidateSelection(s16 *per_mon, s16 *team_error, u8 *rules, s32 co
 
 // PORT: func_8004C874 is declared in port_types.h
 
-s32 func_82B0173C(s32 arg0, s32 arg1) {
+void *func_82B0173C(s32 arg0, s32 arg1) { // PORT: returns text (was s32)
     void *result = 0; // PORT: a pointer (was 32-bit)
 
     switch (arg0) {
@@ -355,8 +355,8 @@ s32 func_82B0173C(s32 arg0, s32 arg1) {
     return result;
 }
 
-extern s32 func_82B0173C(s32, s32);
-void func_82B01850(s32 arg0, s32 arg1) {
+extern void *func_82B0173C(s32, s32);
+void *func_82B01850(s32 arg0, s32 arg1) { // PORT: was void; callers read v0 (text)
     s32 mode;
     switch (arg1 & 0xFFFF0000) {
     case 0x10000:
@@ -378,7 +378,7 @@ void func_82B01850(s32 arg0, s32 arg1) {
         mode = 0;
         break;
     }
-    func_82B0173C(arg0, mode);
+    return func_82B0173C(arg0, mode);
 }
 
 /* mkdraft:func_82B018CC begin */
@@ -2057,7 +2057,7 @@ void func_82B05F60(void) {
 extern u8 D_82B12450[0xFF8];
 extern void func_82B05F60(void);
 extern void *func_82B02800(s32, s32);
-extern s32 func_82B0173C(s32, s32);
+extern void *func_82B0173C(s32, s32);
 extern s32 func_81700B8C(s32 arg0, const char *arg1);// PORT: as defined in game/src/fragments/battle_setup_ui_support/fragment18_code.c
 extern void func_81700CDC(s32 arg0);
 extern void func_82B02924(void *, s32);
@@ -2176,7 +2176,7 @@ void func_82B062F8(void *arg0, s32 arg1) {
 }
 
 extern u8 D_82B12450[0xFF8];
-extern s32 func_82B0173C(s32, s32);
+extern void *func_82B0173C(s32, s32);
 extern s32 func_81700B8C(s32 arg0, const char *arg1);// PORT: as defined in game/src/fragments/battle_setup_ui_support/fragment18_code.c
 extern void func_81700CDC(s32 arg0);
 extern void *func_82B02800(s32, s32);
@@ -2276,7 +2276,7 @@ extern void func_82B070B8(s32, s32);
 extern void func_82B01054(s32);
 extern void func_82B05F60(void);
 extern void func_82B06360(s32);
-extern s32 func_82B0173C(s32, s32);
+extern void *func_82B0173C(s32, s32);
 extern s32 func_81700B8C(s32 arg0, const char *arg1);// PORT: as defined in game/src/fragments/battle_setup_ui_support/fragment18_code.c
 extern void func_81700CDC(s32 arg0);
 extern void *func_82B02800(s32, s32);
@@ -2535,7 +2535,7 @@ void func_82B06C98(void) {
 extern u8 D_82B12450[0xFF8];
 
 extern void func_82B05F60();
-extern s32 func_82B0173C(s32, s32);
+extern void *func_82B0173C(s32, s32);
 extern void *func_82B02800(s32, s32);
 extern void func_82B02924(void *, s32);
 extern void func_82B029B8(u8 *, s32);

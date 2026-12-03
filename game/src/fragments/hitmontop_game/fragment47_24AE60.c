@@ -914,7 +914,8 @@ void func_86006538(s32 arg0) {
 extern s32 func_87F01A40(s32);
 s32 func_860065E8(s32 arg0) {
     typedef struct { u8 b7 : 1; u8 b6 : 1; u8 b5 : 1; u8 b4 : 1; u8 rest : 4; } StateFlags;
-    switch (func_87F01A40(arg0)) {
+    s32 state;
+    switch (state = func_87F01A40(arg0)) {
         case 3:
             ((StateFlags *)((u8 *)arg0 + 0x75C0))->b5 = 1;
             ((StateFlags *)((u8 *)arg0 + 0x75C0))->b7 = 1;
@@ -927,6 +928,7 @@ s32 func_860065E8(s32 arg0) {
             return 1;
     }
     //!bug: no return value when the result is neither 3 nor 4
+    return state; // PORT: v0 still holds func_87F01A40's result
 }
 
 extern void func_86005CB4(s32, f64, s32);

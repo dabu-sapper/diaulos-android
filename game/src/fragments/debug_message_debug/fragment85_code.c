@@ -676,6 +676,7 @@ void *func_8FD01AB8(u8 arg0) {
             return func_8004C874(16, 8);
     }
     //!bug Indices outside 0..7 leave the result unspecified.
+    // PORT: v0 unreachable: both callers (func_8FD01B90) pass 0..7.
 }
 
 // Initializes message slots 25-30 and 42-44 using measured lookup-table entries.
