@@ -567,7 +567,7 @@ extern Gfx D_80094DE0[];
 extern Gfx D_80094E38[];
 extern u8* func_8004D878(u8* destination, s32 id, u8* mon);// PORT: as defined in game/src/4CC20.c
 extern void func_8004D998(s32, s32, void *, s32, s32);
-extern s32 func_800647C8(s32);
+extern char *func_800647C8(u8);
 extern void func_8004B314(s32, s32, s32, s32);
 #define SCIS_RECT_G(pkt, ulx, uly, lrx, lry) \
 { \

@@ -15,6 +15,6 @@ typedef struct unk_func_8003F5AC_arg1 {
 typedef union { struct { s16 value; s16 pad; }; u32 raw; } SizeResult;
 
 /* Function prototypes */
-ColorAdjustment * func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *arg1);
+ColorAdjustment func_8003F5AC(unk_func_8003F5AC_arg1 *arg1);
 
 #endif // _3FBE0_H_

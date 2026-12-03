@@ -2,6 +2,8 @@
 #include "color_adjustment.h"
 #include <stdarg.h>
 #include "4CC20.h"
+#include "4420.h" // BinArchive
+#include "3FBE0.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u16 Color_AdjustRGB5551(); // parameters of a type this file does not declare
@@ -740,7 +742,6 @@ typedef union ResourceIconTint {
     S1_arg1_func_80010CA8 tint;
     Result_8004B9E0 result;
 } ResourceIconTint;
-extern S1_arg1_func_80010CA8 func_8003F5AC(u8*);
 extern s32 Pokemon_GetDisplaySpecies(u8*);
 extern s32 func_8003F954(u16);
 extern s32 func_8006456C(s32);
@@ -761,7 +762,7 @@ u8* func_8004D878(u8* destination, s32 id, u8* mon) {
         if (mon == NULL) {
             result = func_8004D720(destination, id, 0, 0);
         } else {
-            work.color.tint = func_8003F5AC(mon);
+            work.color.tint = func_8003F5AC((unk_func_8003F5AC_arg1 *)mon);
             work.mode = 0;
             id = Pokemon_GetDisplaySpecies(mon);
             if (id == 0xEB) {
@@ -1045,42 +1046,43 @@ void* func_8004E018(s32 pool, s32 id, s32 index, Func8004DFECArg tint) {
     return result;
 }
 
+// Loads texture `index` of file `id` of the trainer image archive (archives[9], N64 +0x28) from ROM into
+// destination (0x2008 bytes, allocated when NULL): the file starts with a big-endian count and offsets that,
+// like func_8004C990's, count from 8 bytes before their own word.
+// PORT: host pointers (the decomp truncated them to u32), and the loaded texture's header is byte-swapped the
+// way func_8004C8C0 swaps the texture archive's.
 u8* func_8004E0F0(u8* destination, s32 id, s32 index) {
     s32 allocated = 0;
     s32 loaded = 0;
-    u32 archiveAddress;
-    s32 lookup;
-    u8* chunk;
-    u8* end;
-    s32* header;
-    if (D_80097120 != 0) {
-        lookup = *(s32*)((u8*)(u32)D_80097120 + 0x28);
-        if (lookup != 0) {
-            archiveAddress = (u32)lookup;
-            lookup = (u32)id;
+    BinArchive *archive;
+    uintptr_t chunk;
+    u32 *header;
+    if (D_80097120 != NULL) {
+        archive = D_80097120->archives[9];
+        if (archive != NULL) {
             if (destination == NULL) {
-                destination = (u8*)(u32)main_pool_alloc(0x2008, 0);
+                destination = main_pool_alloc(0x2008, 0);
                 allocated = 1;
             }
-            if (destination != NULL && id >= 0 && (u32)lookup < (u32)*(s32*)((u8*)(u32)archiveAddress + 0xC)) {
-                chunk = (u8*)(u32)(*(s32*)((u32)archiveAddress + (u32)id * 0x10 + 0x10) + *(s32*)((u8*)(u32)archiveAddress + 4));
-                header = (s32*)(u32)main_pool_alloc(0x10, 1);
+            if (destination != NULL && id >= 0 && (u32)id < archive->num_files) {
+                chunk = archive->files[id].offset + archive->romStart;
+                header = main_pool_alloc(0x10, 1);
                 if (header != NULL) {
-                    end = chunk + 0x10;
-                    func_80003F74((u8*)header, chunk, end, 0);
-                    if (index >= 0 && index < header[0]) {
-                        u8* start = *(s32*)((u8*)header + index * 4 + 4) + chunk - 8;
-                        end = start;
-                        end = end + 0x2008;
-                        func_80003F74(destination, start, end, 0);
+                    func_80003F74((u8*)header, (u8*)chunk, (u8*)(chunk + 0x10), 0);
+                    if (index >= 0 && index < (s32)PORT_BE32(header[0])) {
+                        uintptr_t start = PORT_BE32(header[index + 1]) + chunk - 8;
+                        func_80003F74(destination, (u8*)start, (u8*)(start + 0x2008), 0);
+                        ((u16 *)destination)[0] = PORT_BE16(((u16 *)destination)[0]);
+                        ((u16 *)destination)[1] = PORT_BE16(((u16 *)destination)[1]);
+                        ((u16 *)destination)[3] = PORT_BE16(((u16 *)destination)[3]);
                         loaded = 1;
                     }
-                    main_pool_try_free((s32)header);
+                    main_pool_try_free(header);
                 }
             }
             if (loaded == 0) {
                 if (allocated != 0) {
-                    main_pool_try_free((s32)destination);
+                    main_pool_try_free(destination);
                 }
                 destination = NULL;
             }

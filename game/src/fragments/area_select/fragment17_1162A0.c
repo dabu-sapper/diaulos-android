@@ -1066,8 +1066,8 @@ void func_82208DCC(void) {
         var_s0 = temp_v0;
     } while (temp_v0 != var_s1);
     ;
-    if (D_8220DA0C != (*((s16 *) (*((u8 **) (((u8 *) D_8220DA08) + 0x20)))))) {
-        if ((*((s16 *) (*((u8 **) (((u8 *) D_8220DA08) + 0x20))))) == 0) {
+    if (D_8220DA0C != (*(s16 *)((Fragment17SlideState *)D_8220DA08)->unk_20) /* PORT: typed (was a raw +0x20) */) {
+        if ((*(s16 *)((Fragment17SlideState *)D_8220DA08)->unk_20) /* PORT: typed (was a raw +0x20) */ == 0) {
             *((u16 *) (D_8220EC28 + 2)) &= 0xFFFE;
         } else {
             *((u16 *) (D_8220EC28 + 2)) |= 1;

@@ -433,13 +433,13 @@ u16 Pokemon_GetDisplaySpecies(u8 *mon) {
 }
 
 extern void *func_8004B7A4(s32);
-s32 func_800647C8(u8 arg0) {
+char *func_800647C8(u8 arg0) {
     void *v;
     v = func_8004B7A4(arg0);
     if (v) {
-        return (s32)v;
+        return (char *)v;
     }
-    return (s32)&D_800A5160;
+    return (char *)&D_800A5160;
 }
 
 s32 func_80064800(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return *(s32 *)(D_8009D280 + index * 12); return 0; }

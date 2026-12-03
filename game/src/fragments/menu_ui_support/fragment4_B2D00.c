@@ -5,64 +5,53 @@
 
 // Named bits in the selection script's flag word at offset 16.
 
-extern u8 *func_818054D0(void *, u8);
-void WidgetResources_Release(s32 arg0) {
-    u8 *entry;
+// PORT: the library's functions take host pointers and typed records (they used s32 addresses and N64 offsets).
+void WidgetResources_Release(Fragment4ResourceView *arg0) {
+    Fragment4TextRecordView *text;
+    WidgetTextureRecord *texture;
 
-    if (((Fragment4ResourceView *)arg0)->unk_28 != NULL) {
-        entry = ((Fragment4ResourceView *)arg0)->unk_28;
-        while (*(s16 *)entry >= 0) {
-            func_81802DC8(entry);
-            entry += 32;
+    if (arg0->unk_28 != NULL) {
+        texture = arg0->unk_28;
+        while (texture->archive >= 0) {
+            func_81802DC8((u8 *)texture);
+            texture++;
         }
     }
-    if (((Fragment4ResourceView *)arg0)->unk_24 != NULL) {
-        entry = ((Fragment4ResourceView *)arg0)->unk_24;
-        while (*(s16 *)entry >= 0) {
-            func_81802E34(entry);
-            entry += 32;
+    if (arg0->unk_24 != NULL) {
+        text = arg0->unk_24;
+        while (text->archive >= 0) {
+            func_81802E34((u8 *)text);
+            text++;
         }
     }
-    if (((Fragment4ResourceView *)arg0)->unk_20 != NULL) {
-        func_81803B18(((Fragment4ResourceView *)arg0)->unk_20);
+    if (arg0->unk_20 != NULL) {
+        func_81803B18(arg0->unk_20);
     }
-    if (((Fragment4ResourceView *)arg0)->unk_1C != NULL) {
-        func_81802D98(((Fragment4ResourceView *)arg0)->unk_1C);
+    if (arg0->unk_1C != NULL) {
+        func_81802D98(arg0->unk_1C);
     }
 }
 
 extern void func_8004C8C0(s32 arg0);
-void func_818047E0(s32 arg0) {
-    s32 var_s0;
-    s32 var_a1;
+void func_818047E0(Fragment4DefinitionView *arg0) {
+    WidgetVariant *variant;
 
-    var_s0 = *(s32 *)((u8 *)(u32)arg0 + 0x30);
-    var_a1 = arg0;
-    WidgetResources_Release(arg0 + 4);
-    if (*(s32 *)((u8 *)(u32)var_a1 + 0x30) != 0) {
-        if (*(s16 *)(u8 *)(u32)var_s0 >= 0) {
-            do {
-                WidgetResources_Release(*(s32 *)((u8 *)(u32)var_s0 + 4));
-                var_s0 += 8;
-            } while (*(s16 *)((u8 *)(u32)var_s0) >= 0);
+    variant = arg0->variants;
+    WidgetResources_Release(&arg0->resources);
+    if (arg0->variants != NULL) {
+        while (variant->id >= 0) {
+            WidgetResources_Release(variant->resource);
+            variant++;
         }
         func_8004C8C0(0x1B);
         func_8004C8C0(0x79);
     }
 }
 
-void func_81804858(s32 arg0) {
-    s32 var_s0;
-    s32 var_s1;
-
-    var_s0 = *(s32 *)(u32)arg0;
-    var_s1 = arg0;
-    if (var_s0 != 0) {
-        do {
-            func_818047E0(var_s0);
-            var_s0 = *(s32 *)((u8 *)(u32)var_s1 + 4);
-            var_s1 += 4;
-        } while (var_s0 != 0);
+void func_81804858(Fragment4DefinitionView **arg0) {
+    while (*arg0 != NULL) {
+        func_818047E0(*arg0);
+        arg0++;
     }
 }
 
@@ -76,15 +65,15 @@ void WidgetDefinitions_Initialize(Fragment4DefinitionView **list, Fragment4State
         }
         for (i = 0; i < state->count; i++) {
             resource = func_818054D0(*list, (u8)i);
-            if (*(void **)(resource + 32) != NULL) {
-                WidgetSelection_ResetToDefault(*(void **)(resource + 32), state);
+            if (((Fragment4ResourceView *)resource)->unk_20 != NULL) {
+                WidgetSelection_ResetToDefault(((Fragment4ResourceView *)resource)->unk_20, state);
             }
         }
         list++;
     }
 }
 
-void WidgetState_Initialize(Fragment4StateView *state, s32 controller, s32 count, void *definitions, s32 arg4) {
+void WidgetState_Initialize(Fragment4StateView *state, s32 controller, s32 count, void *definitions, void *arg4) {
     state->unk_04 = arg4;
     state->unk_1C = state->unk_1F = 0;
     state->unk_1D = state->unk_1E = 0;
@@ -106,13 +95,12 @@ void WidgetState_Initialize(Fragment4StateView *state, s32 controller, s32 count
     WidgetDefinitions_Initialize(definitions, state);
 }
 
-extern void func_81804858(s32);
-void WidgetTree_OpenMessagePanel_fragment4(u8 *arg0) {
-    func_81804858(*(s32 *)arg0);
+void WidgetTree_OpenMessagePanel_fragment4(Fragment4StateView *arg0) {
+    func_81804858(arg0->definitions);
 }
 
-s32 func_81804A20(u8 *arg0) {
-    return *(u16 *)(arg0 + 0x1A) == 0;
+s32 func_81804A20(Fragment4StateView *arg0) {
+    return arg0->unk_1A == 0;
 }
 
 s32 WidgetState_AdvanceTransition(Fragment4StateView *state, s32 duration) {
@@ -173,7 +161,7 @@ void WidgetState_RefreshTransitionStatus(void *arg0) {
     s16 start_rect[4];
     s16 end_rect[4];
     Fragment4DefinitionView **list;
-    Fragment4BoundsResourceView *resource;
+    Fragment4ResourceView *resource;
     void *previous;
     s32 end_area;
     s32 start_area;
@@ -183,9 +171,9 @@ void WidgetState_RefreshTransitionStatus(void *arg0) {
     saved_weight = state->unk_2C;
     list = state->definitions;
     flags = D_81805C50;
-    func_81801A28((u8 *)screen, D_81805930, D_81805F90);
+    func_81801A28((u8 *)screen, (u8 *)D_81805930, (u8 *)&D_81805F90);
     while (*list != NULL) {
-        resource = (Fragment4BoundsResourceView *)func_818054D0(*list, state->unk_1F);
+        resource = (Fragment4ResourceView *)func_818054D0(*list, state->unk_1F);
         state->unk_2C = 0.0f;
         resource->bounds(*list, state, start_rect);
         state->unk_2C = 1.0f;
@@ -200,7 +188,7 @@ void WidgetState_RefreshTransitionStatus(void *arg0) {
         }
         if (!weighted) {
             previous = func_818054D0(*list, state->unk_1D);
-            resource = (Fragment4BoundsResourceView *)func_818054D0(*list, state->unk_1C);
+            resource = (Fragment4ResourceView *)func_818054D0(*list, state->unk_1C);
             weighted = WidgetResources_UseTransitionWeight(previous, resource);
         }
         if (end_contained && end_area > 0 && func_81801C30((u8 *)start_rect, (u8 *)screen)) {
@@ -264,17 +252,17 @@ extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
 void WidgetState_Update(Fragment4StateView *state) {
     s32 done = 0;
     s32 result;
-    s32 context;
+    void *context;
     Fragment4DefinitionView **list;
     s16 rect[4];
     Fragment4DefinitionView **activation_list;
-    Fragment4UpdateResourceView *resource;
-    Fragment4UpdateResourceView *activation;
+    Fragment4ResourceView *resource;
+    Fragment4ResourceView *activation;
     s32 next;
     u8 previous_variant;
 
-    *(f32 *)state->unk_0C = state->controller->stickX;
-    *(f32 *)(state->unk_0C + 4) = state->controller->stickY;
+    state->unk_0C[0] = state->controller->stickX;
+    state->unk_0C[1] = state->controller->stickY;
     state->unk_14 = state->controller->buttonsPressed;
     state->unk_16 = state->controller->buttonsRepeat;
     state->unk_18 = state->controller->buttonsHeld;
@@ -336,18 +324,18 @@ void WidgetState_Update(Fragment4StateView *state) {
     state->unk_2C = func_81804AE8(state->unk_2C);
     context = state->unk_04;
     list = state->definitions;
-    if (context != 0) {
-        func_81600954((void *)context);
+    if (context != NULL) {
+        func_81600954(context);
     }
     while (*list != NULL) {
         result = 0;
-        resource = (Fragment4UpdateResourceView *)func_818054D0(*list, state->unk_1F);
+        resource = (Fragment4ResourceView *)func_818054D0(*list, state->unk_1F);
         if (resource->update != NULL) {
             result = resource->update(*list, state);
         }
         resource->bounds(*list, state, rect);
-        if (context != 0) {
-            func_81600A34((void *)context, *list, result, rect[0], rect[1], rect[2], rect[3]);
+        if (context != NULL) {
+            func_81600A34(context, *list, result, rect[0], rect[1], rect[2], rect[3]);
         }
         list++;
     }
@@ -357,7 +345,7 @@ void WidgetState_Update(Fragment4StateView *state) {
         state->unk_1D = state->unk_1E;
         activation_list = state->definitions;
         while (*activation_list != NULL) {
-            activation = (Fragment4UpdateResourceView *)func_818054D0(*activation_list, state->unk_1E);
+            activation = (Fragment4ResourceView *)func_818054D0(*activation_list, state->unk_1E);
             if (activation->activate != NULL) {
                 activation->activate(*activation_list, state);
             }
@@ -371,26 +359,26 @@ extern void Gfx_SetupOrthoProjection(void);
 extern void func_81600B30(void *); // PORT: void * where the definition takes a pointer
 extern s32 func_81600DA8(void *, void *);
 void WidgetDefinitions_Draw(Fragment4StateView *state) {
-    Fragment4DrawResourceView *resource;
+    Fragment4ResourceView *resource;
     Fragment4DefinitionView **list;
-    s32 context;
+    void *context;
     s16 rect[4];
 
     list = state->definitions;
     context = state->unk_04;
     func_81801420();
     if (list != NULL) {
-        if (context != 0) {
+        if (context != NULL) {
             func_81600B30(context);
         }
         Gfx_SetupOrthoProjection();
         while (*list != NULL) {
-            resource = (Fragment4DrawResourceView *)func_818054D0(*list, state->unk_1F);
+            resource = (Fragment4ResourceView *)func_818054D0(*list, state->unk_1F);
             if (resource->draw != NULL) {
                 resource->bounds(*list, state, rect);
                 if (func_81801C90((u8 *)rect) != 0) {
-                    if (resource->content == NULL || rect[3] * rect[2] > 0) {
-                        if (context == 0 || func_81600DA8((void *)context, *list) != 0) {
+                    if (resource->unk_1C == NULL || rect[3] * rect[2] > 0) {
+                        if (context == NULL || func_81600DA8(context, *list) != 0) {
                             func_818017A8();
                             resource->draw(*list, state, rect);
                         }
@@ -402,63 +390,49 @@ void WidgetDefinitions_Draw(Fragment4StateView *state) {
     }
 }
 
-extern void func_818042E4(void *, void *, void *, f32, s32);
-// PORT: WidgetSelection_DrawMarker is declared in fragment4.h
-extern s32 WidgetSelection_GetMask(void *, void *);
-extern u8 *WidgetSelection_GetValuePointer(void *, void *);
-void WidgetSelection_ResetFlaggedVariant(s32 arg0, s32 arg1) {
-    u8 *resource;
-    void *script;
+void WidgetSelection_ResetFlaggedVariant(void *arg0, void *arg1) {
+    Fragment4ResourceView *resource;
+    WidgetSelectionScript *script;
 
-    resource = func_818054D0((void *)arg0, ((Fragment4StateView *)arg1)->unk_1E);
-    script = *(void **)(resource + 32);
-    if (script != NULL && ((Fragment4SelectionFlags *)((u8 *)script + 16))->reset_selection != 0) {
-        WidgetSelection_ResetToDefault(*(void **)(resource + 32), (void *)arg1);
+    resource = (Fragment4ResourceView *)func_818054D0(arg0, ((Fragment4StateView *)arg1)->unk_1E);
+    script = resource->unk_20;
+    if (script != NULL && WIDGET_SELECTION_RESET(script->flags) != 0) {
+        WidgetSelection_ResetToDefault(resource->unk_20, arg1);
     }
 }
 
-extern void func_81801CB8(void *arg0, void *arg1, void *arg2, s32 arg3);
-void func_81805474(void *arg0, u8 *arg1, void *arg2) {
-    void *first_offset;
-    void *first;
-    void *second;
+void func_81805474(void *arg0, void *arg1, void *arg2) {
+    Fragment4StateView *state = arg1;
+    Fragment4ResourceView *first;
+    Fragment4ResourceView *second;
 
-    first = func_818054D0(arg0, arg1[0x1C]);
-    first_offset = (u8 *)first + 0x10;
-    second = func_818054D0(arg0, arg1[0x1D]);
-    func_81801CB8(arg2, first_offset, (u8 *)second + 0x10, *(s32 *)(arg1 + 0x2C));
+    first = (Fragment4ResourceView *)func_818054D0(arg0, state->unk_1C);
+    second = (Fragment4ResourceView *)func_818054D0(arg0, state->unk_1D);
+    func_81801CB8(arg2, (u8 *)&first->rect, (u8 *)&second->rect, state->unk_2C); // PORT: the weight is an f32
 }
 
-u8 *func_818054D0(void *arg0, u8 arg1) {
-    struct Entry {
-        s16 id;
-        s16 unused;
-        void *value;
-    } *entries = *(struct Entry **)((u8 *)arg0 + 0x30);
+Fragment4ResourceView *func_818054D0(void *arg0, u8 arg1) {
+    WidgetVariant *entry = ((Fragment4DefinitionView *)arg0)->variants;
 
-    if (entries != NULL) {
-        struct Entry *entry = entries;
-        s32 value = entry->id;
-        s32 needle = arg1;
-        while (value >= 0) {
-            if (needle == value) {
-                return entry->value;
+    if (entry != NULL) {
+        while (entry->id >= 0) {
+            if (arg1 == entry->id) {
+                return entry->resource;
             }
-            value = entry[1].id;
             entry++;
         }
     }
-    return (u8 *)arg0 + 4;
+    return &((Fragment4DefinitionView *)arg0)->resources;
 }
 
-s32 func_81805524(void *arg0, u8 *arg1) {
-    u8 *entry;
+s32 func_81805524(void *arg0, void *arg1) {
+    Fragment4ResourceView *entry;
     s32 result;
 
-    entry = func_818054D0(arg0, arg1[0x1F]);
+    entry = (Fragment4ResourceView *)func_818054D0(arg0, ((Fragment4StateView *)arg1)->unk_1F);
     result = 0;
-    if (*(void **)(entry + 0x20) != NULL && *(s32 *)(entry + 0x18) != -2) {
-        func_81804088(*(void **)(entry + 0x20), arg1);
+    if (entry->unk_20 != NULL && entry->comparison_key != -2) {
+        func_81804088(entry->unk_20, arg1);
         result = 1;
     }
     if (func_81804A20(arg1) == 0) {
@@ -467,11 +441,11 @@ s32 func_81805524(void *arg0, u8 *arg1) {
     return result;
 }
 
-s32 func_81805594(u8 *arg0, u8 *arg1) { return 1; }
+s32 func_81805594(void *arg0, void *arg1) { return 1; }
 
 s32 StageContext_GetFadeMode(s32);
 
-s32 func_818055A4(void *arg0, u8 *arg1) {
+s32 func_818055A4(void *arg0, void *arg1) {
     s32 var_a0;
 
     var_a0 = func_81805524(arg0, arg1) != 0;
@@ -481,30 +455,27 @@ s32 func_818055A4(void *arg0, u8 *arg1) {
     return var_a0;
 }
 
-f32 func_818055E0(void *arg0, u8 *arg1) {
+f32 func_818055E0(void *arg0, void *arg1) {
     void *first;
     void *second;
     f32 result;
 
-    first = func_818054D0(arg0, arg1[0x1C]);
-    second = func_818054D0(arg0, arg1[0x1D]);
+    first = func_818054D0(arg0, ((Fragment4StateView *)arg1)->unk_1C);
+    second = func_818054D0(arg0, ((Fragment4StateView *)arg1)->unk_1D);
     if (WidgetResources_UseTransitionWeight(first, second) != 0) {
-        result = *(f32 *)(arg1 + 0x28);
+        result = ((Fragment4StateView *)arg1)->unk_28;
     } else {
         result = 1.0f;
     }
     return result;
 }
 
-extern void WidgetResources_DrawSelection(s32, s32, s32);
-extern void WidgetResources_DrawRecords(s32, s32, s32);
-
-void func_81805644(s32 arg0, s32 arg1, s32 arg2) {
+void func_81805644(void *arg0, void *arg1, void *arg2) {
     WidgetResources_DrawRecords(arg0, arg1, arg2);
     WidgetResources_DrawSelection(arg0, arg1, arg2);
 }
 
-void WidgetResources_DrawSelection(s32 arg0, s32 arg1, s32 arg2) {
+void WidgetResources_DrawSelection(void *arg0, void *arg1, void *arg2) {
     Fragment4ResourceView *resource;
     f32 weight;
     u32 mask;
@@ -514,10 +485,10 @@ void WidgetResources_DrawSelection(s32 arg0, s32 arg1, s32 arg2) {
     weight = func_818055E0((void *)arg0, (u8 *)arg1);
     if (resource->unk_20 != NULL) {
         func_818042E4(resource->unk_20, (void *)arg2, (void *)arg1, weight, resource->comparison_key != -2 && weight > 0.99f);
-        if (*(s32 *)resource->unk_20 != 0 && weight > D_81805FD0) {
+        if (resource->unk_20->nodes != NULL && weight > D_81805FD0) {
             mask = WidgetSelection_GetMask(resource->unk_20, (void *)arg1);
             value = *WidgetSelection_GetValuePointer(resource->unk_20, (void *)arg1);
-            if (((Fragment4SelectionFlags *)((u8 *)resource->unk_20 + 16))->hide_masked_selection == 0 ||
+            if (WIDGET_SELECTION_HIDE_MASKED(resource->unk_20->flags) == 0 ||
                 (mask & (1U << (value - 1))) == 0) {
                 WidgetSelection_DrawMarker(resource->unk_20, (void *)arg2, value, weight, resource->comparison_key != -2 && func_81804A20((u8 *)arg1) != 0);
             }
@@ -530,11 +501,10 @@ extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void func_8004972C(s32, s32, s32, s32);
 // PORT: WidgetText_DrawRecord is declared in fragment4.h
-extern void WidgetTexture_DrawRecord(u8 *, u8 *, f32, s32);
-void WidgetResources_DrawRecords(s32 arg0, s32 arg1, s32 arg2) {
+void WidgetResources_DrawRecords(void *arg0, void *arg1, void *arg2) {
     Fragment4ResourceView *resource;
-    u8 *first;
-    u8 *second;
+    Fragment4TextRecordView *first;
+    WidgetTextureRecord *second;
     f32 weight;
 
     resource = (Fragment4ResourceView *)func_818054D0((void *)arg0, ((Fragment4StateView *)arg1)->unk_1F);
@@ -543,21 +513,21 @@ void WidgetResources_DrawRecords(s32 arg0, s32 arg1, s32 arg2) {
     weight = func_818055E0((void *)arg0, (u8 *)arg1);
     if (resource->unk_1C != NULL) {
         WidgetFrame_DrawNineSlice(resource->unk_1C, ((s16 *)arg2)[0], ((s16 *)arg2)[1], ((s16 *)arg2)[2], ((s16 *)arg2)[3]);
-        func_81801E3C((u8 *)arg2, (u8 *)resource->unk_1C + 72);
+        func_81801E3C((u8 *)arg2, (u8 *)&resource->unk_1C->clip);
     }
     if (first != NULL) {
         func_800498C4();
         func_8004972C(255, 255, 255, (s32)(255.0f * weight));
-        while (*(s16 *)first >= 0) {
+        while (first->archive >= 0) {
             WidgetText_DrawRecord(first, (u8 *)arg2, weight, 0);
-            first += 32;
+            first++;
         }
         func_800499EC();
     }
     if (second != NULL) {
-        while (*(s16 *)second >= 0) {
+        while (second->archive >= 0) {
             WidgetTexture_DrawRecord(second, (u8 *)arg2, weight, 0);
-            second += 32;
+            second++;
         }
     }
 }

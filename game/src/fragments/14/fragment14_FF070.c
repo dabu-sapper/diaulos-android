@@ -1,16 +1,14 @@
 #include "global.h"
+#include "controller.h"
 #include "fragment14.h"
 
-// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void func_81606F88(s32, s32, f32, s32);
-
-
+// The rental list: the deck pages (fragment14_FF070.c) the rental screen scrolls through, four Pokemon per page.
 
 extern u8 D_8009F860;
 
-s32 func_81306EE0(u8 *arg0, s32 arg1) {
+s32 func_81306EE0(Fragment14RentalList *arg0, s32 arg1) {
     u8 v1 = D_8009F860;
-    if (arg1 == arg0[0x137FB]) {
+    if (arg1 == arg0->deckCount) {
         if (v1 == 1) {
             return 4;
         }
@@ -21,177 +19,125 @@ s32 func_81306EE0(u8 *arg0, s32 arg1) {
 
 extern f32 (*D_8160BD1C)(f32);
 
-s32 func_81306F20(void *arg0) {
-    struct S { u8 pad[0x137D0]; f32 value; };
-    return (s32)(D_8160BD1C((16 - ((struct S *)arg0)->value) / 16) * 23.0f);
+s32 func_81306F20(Fragment14RentalList *arg0) {
+    return (s32)(D_8160BD1C((16 - arg0->scale) / 16) * 23.0f);
 }
-// The 0x15370-offset block func_81306F74 passes to func_81302BB0.
-// The state func_81306F74 colors: owner at 0x137AC, scale at 0x137D0, flags at 0x137EC/0x137F0,
-// mode at 0x137F5.
-extern s32 func_81302BB0(u8 *);
-extern s16 *func_81609530(s32);
-extern void func_8160945C(s16 *, s16 *, s16 *, f32);
+
+// The list's frame color: highlighted while the party is full (states 1, 2 and 6) or while picking (2 and 5).
 extern f32 (*D_8160BD08)(f32);
-f32 func_81306F74(unk_func_81306F74 *arg0, s16 *arg1) {
+f32 func_81306F74(Fragment14RentalList *arg0, s16 *arg1) {
     f32 scale;
     s16 *color;
 
-    color = arg0->unk_00000;
-    if (arg0->unk_137F5 == 6 || arg0->unk_137F5 == 1 || arg0->unk_137F5 == 2) {
+    color = arg0->color;
+    if (arg0->state == 6 || arg0->state == 1 || arg0->state == 2) {
         if (arg0->unk_137F0 != 0) {
-            color = func_81609530(func_81302BB0(arg0->unk_137AC->unk_15370) ? 2 : 4);
+            color = func_81609530(func_81302BB0(&arg0->owner->party) ? 2 : 4);
         }
     }
-    if (arg0->unk_137F5 == 5 || arg0->unk_137F5 == 2) {
+    if (arg0->state == 5 || arg0->state == 2) {
         if (arg0->unk_137EC != 0) {
             color = func_81609530(8);
         }
     }
-    scale = D_8160BD08(arg0->unk_137D0 / 16);
+    scale = D_8160BD08(arg0->scale / 16);
     func_8160945C(arg1, color, func_81609530(3), scale);
     return scale;
 }
 
-extern f32 func_81306F74(unk_func_81306F74 *, s16 *);
-extern void func_81609A90(s16 *, s16 *);
-void func_8130707C(void *arg0, s32 arg1) {
-    struct S { u8 pad[0x137D0]; f32 value; };
+void func_8130707C(Fragment14RentalList *arg0, s32 arg1) {
     s16 sp30[4];
     s16 sp28[4];
     f32 sp24;
 
-    sp24 = ((struct S *)arg0)->value;
-    ((struct S *)arg0)->value = 0.0f;
+    sp24 = arg0->scale;
+    arg0->scale = 0.0f;
     func_81306F74(arg0, sp30);
-    ((struct S *)arg0)->value = 16.0f;
+    arg0->scale = 16.0f;
     func_81306F74(arg0, sp28);
     if (arg1 != 0) {
         func_81609A90(sp30, sp28);
     } else {
         func_81609A90(sp28, sp30);
     }
-    ((struct S *)arg0)->value = sp24;
+    arg0->scale = sp24;
 }
 
-extern f32 func_8160762C(u8, s32, s32 *, s32 *);
-extern void func_81607440(s32, s32, s32, s32, f32, s32, s32);
-void func_81307128(unk_func_81307128 *arg0, s32 arg1, s32 arg2) {
-    s32 pad; // FAKE
+// The scroll bar beside the list.
+void func_81307128(Fragment14RentalList *arg0, s32 arg1, s32 arg2) {
     s32 sp38;
     s32 sp34;
-    s32 n = (arg0->entries[arg0->unk_137F4].unk_08 + 3) / 4 - 2;
+    s32 n = (arg0->rows[arg0->deck].count + 3) / 4 - 2;
 
-    arg0->unk_137B8 = (func_8160762C(arg0->unk_137F9, n, &sp38, &sp34) - arg0->unk_137B8) * 0.35f + arg0->unk_137B8;
-    func_81607440(arg1 + 7, arg2 + 7, 0x13, 0x8E, arg0->unk_137B8, sp38, sp34);
+    arg0->unk_137B8 = (func_8160762C(arg0->scroll, n, &sp38, &sp34) - arg0->unk_137B8) * 0.35f + arg0->unk_137B8;
+    // PORT: retail also passes sp38/sp34 (whether there is a page above/below); func_81607440 never reads them.
+    func_81607440(arg1 + 7, arg2 + 7, 0x13, 0x8E, arg0->unk_137B8);
 }
 
 void func_813071FC(void) {
 }
 
-void *func_81307204(void *arg0, s32 arg1) {
+Fragment14RentalPage *func_81307204(Fragment14RentalPage *arg0, s32 arg1) {
     while (arg1-- > 0) {
-        arg0 = *(void **)((u8 *)arg0 + 0x33A0);
+        arg0 = arg0->next;
     }
     return arg0;
 }
 
-// The jump table is in the fragment's shared loaded rodata.
-s32 func_81307228(unk_func_81306F74 *arg0) {
-
-    if (arg0->unk_137D0 < 16.0f) {
+// Whether the list is open and idle enough to draw the deck tabs.
+s32 func_81307228(Fragment14RentalList *arg0) {
+    if (arg0->scale < 16.0f) {
         return 0;
     }
-    switch (arg0->unk_137F5) {
-    case 0:
-    case 1:
-    case 2:
-    case 4:
-    case 5:
-    case 6:
-    case 11:
-        return 0;
+    switch (arg0->state) {
     case 3:
     case 7:
     case 8:
     case 9:
     case 10:
         return 1;
+    default:
+        return 0;
     }
-#ifdef CC_CHECK
-    return 0;
-#endif
 }
 
-/* mkdraft:func_8130728C begin */
-extern void func_81600F0C(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);// PORT: as defined in game/src/fragments/menu_widget_library/fragment11_D7BC0.c
-extern s32 func_81600DA8(void *, void *);
-extern void func_816078C4(s32, s32, s32, s32, s32, s32);
-extern void func_81606B5C(s32, s32, s32, s32);
-extern void func_816068C0(s32, s32, s32, s32);
-extern void func_8160710C(s32, s32, s32);
-extern void func_816071AC(s32, s32, s32);
+// The deck tabs, the deck selector and the left/right arrows. Widget ids are four-letter tags.
+void func_8130728C(Fragment14RentalList *arg0, void *arg1, s32 arg2, s32 arg3) {
+    s32 x;
 
-// FAKE: arg4 is an unused 5th formal. Retail callers pass 4 arguments
-// (func_8130881C sets only a0-a3) and the retail prologue homes only a1/a2/a3,
-// never a 5th incoming argument. The formal exists so IDO 7.1 keeps the
-// selector in an expression temporary (spilled at 0x30(sp) across the
-// func_81306F20 call) instead of a declared local's home slot at 0x34(sp).
-// It is assigned but never read, so it is harmless at the ABI level.
-// See func_8130728C.report.md.
-
-
-void func_8130728C(arg0, arg1, arg2, arg3, arg4)
-    void *arg0;
-    void *arg1;
-    s32 arg2;
-    s32 arg3;
-    s32 arg4;
-{
-  struct S { u8 pad[0x137C0]; f32 x; u8 pad4[4]; f32 y; };
-  if ((func_81307228(arg0) != 0) && (func_81600DA8(arg1, (void *) 0x54455854) != 0))
-  {
-    func_81600F0C(*((s32 *) (((u8 *) (*((s32 *) (((u8 *) arg0) + 0x137AC)))) + 0x1A150)), (s16) (arg2 - 0x2F), (s16) (arg3 - 0x37), 0x280, 0x10);
-    func_816078C4(arg2 + 0x111, arg3 - 0x37, (*((u8 *) (((u8 *) arg0) + 0x137F5))) != 0xB, func_81306EE0(arg0, *((u8 *) (((u8 *) arg0) + 0x137F4))), *((u8 *) (((u8 *) arg0) + 0x137F4)), *((u8 *) (((u8 *) arg0) + 0x137FB)));
-  }
-  if (func_81600DA8(arg1, (void *) 0x424F5853) != 0)
-  {
-    if ((*((s32 *) (((u8 *) arg0) + 0x137E8))) != 0)
-    {
-      func_81606B5C(arg2 + 0x30, arg3 - 0x20, *((u16 *) (((u8 *) arg0) + 0x137D8)), *((u8 *) (((u8 *) arg0) + 0x137FB)));
+    if (func_81307228(arg0) != 0 && func_81600DA8(arg1, (void *)0x54455854) != 0) { // 'TEXT'
+        func_81600F0C(arg0->owner->imageId, (s16)(arg2 - 0x2F), (s16)(arg3 - 0x37), 0x280, 0x10);
+        func_816078C4(arg2 + 0x111, arg3 - 0x37, arg0->state != 11, func_81306EE0(arg0, arg0->deck), arg0->deck,
+                      arg0->deckCount);
     }
-    else
-    {
-      func_816068C0(arg2 + 0x57, (func_81306F20(arg0) + arg3) - 0x20, *((u16 *) (((u8 *) arg0) + 0x137D8)), *((u8 *) (((u8 *) arg0) + 0x137FB)));
+    if (func_81600DA8(arg1, (void *)0x424F5853) != 0) { // 'BOXS'
+        if (arg0->unk_137E8 != 0) {
+            func_81606B5C(arg2 + 0x30, arg3 - 0x20, arg0->mask, arg0->deckCount);
+        } else {
+            func_816068C0(arg2 + 0x57, func_81306F20(arg0) + arg3 - 0x20, arg0->mask, arg0->deckCount);
+        }
     }
-  }
-  if (func_81600DA8(arg1, (void *) 0x4C5F4254) != 0)
-  {
-    func_8160710C((s32) (((f32) (arg2 + (arg4 = ((*((s32 *) (((u8 *) arg0) + 0x137E8)) != 0) ? 7 : 46)))) - (((struct S *) arg0)->x)), (func_81306F20(arg0) + arg3) - 0x23, arg4);
-  }
-  if (func_81600DA8(arg1, (void *) 0x525F4254) != 0)
-  {
-    func_816071AC((s32) (((f32) (arg2 + (arg4 = ((*((s32 *) (((u8 *) arg0) + 0x137E8)) != 0) ? 0x1F9 : 0x1D4)))) + (((struct S *) arg0)->y)), (func_81306F20(arg0) + arg3) - 0x23, arg4);
-  }
-}
-/* mkdraft:func_8130728C end */
-
-extern s32 func_81600DA8(void *, void *);
-void func_813074E4(void *arg0, void *arg1, s32 arg2, s32 arg3)
-{
-  arg2 += ((*((s32 *) (((u8 *) arg0) + 0x137E8))) != 0) ? (0x30) : (0x57);
- if (0) { }
-  arg3 = (func_81306F20(arg0) + ((0, arg3))) - 0x20;
-  if (func_81600DA8(arg1, (void *) 0x494E4449) != 0)
-  {
-    func_81606F88(arg2, arg3, *((s32 *) (((u8 *) arg0) + 0x137BC)), *((s32 *) (((u8 *) arg0) + 0x137E8)));
-  }
+    if (func_81600DA8(arg1, (void *)0x4C5F4254) != 0) { // 'L_BT'
+        x = (arg0->unk_137E8 != 0) ? 7 : 46;
+        func_8160710C((s32)((f32)(arg2 + x) - arg0->x), func_81306F20(arg0) + arg3 - 0x23);
+    }
+    if (func_81600DA8(arg1, (void *)0x525F4254) != 0) { // 'R_BT'
+        x = (arg0->unk_137E8 != 0) ? 0x1F9 : 0x1D4;
+        func_816071AC((s32)((f32)(arg2 + x) + arg0->y), func_81306F20(arg0) + arg3 - 0x23);
+    }
 }
 
-extern s32 func_81600DA8(void *, void *);
-extern void func_81606FE0(s32, s32, s32, s32);
-void func_81307570(void *arg0, void *arg1, s32 arg2, s32 arg3) {
-    s32 offset = (*(s32 *)((u8 *)arg0 + 0x137E8) != 0) ? 0x30 : 0x57;
-    if (*(f32 *)((u8 *)arg0 + 0x137D0) < 16.0f) {
+void func_813074E4(Fragment14RentalList *arg0, void *arg1, s32 arg2, s32 arg3) {
+    arg2 += (arg0->unk_137E8 != 0) ? 0x30 : 0x57;
+    arg3 = func_81306F20(arg0) + arg3 - 0x20;
+    if (func_81600DA8(arg1, (void *)0x494E4449) != 0) { // 'INDI'
+        func_81606F88(arg2, arg3, arg0->unk_137BC, arg0->unk_137E8);
+    }
+}
+
+void func_81307570(Fragment14RentalList *arg0, void *arg1, s32 arg2, s32 arg3) {
+    s32 offset = (arg0->unk_137E8 != 0) ? 0x30 : 0x57;
+    if (arg0->scale < 16.0f) {
         return;
     }
     arg2 += offset;
@@ -199,113 +145,12 @@ void func_81307570(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     if (func_81600DA8(arg1, arg0) == 0) {
         return;
     }
-    func_81606FE0(arg2, arg3, *(s32 *)((u8 *)arg0 + 0x137BC), *(s32 *)((u8 *)arg0 + 0x137E8));
+    func_81606FE0(arg2, arg3, arg0->unk_137BC, arg0->unk_137E8);
 }
 
 // Deck loading debug strings. No retail code references them.
 const char D_81312540[] = "Loading %d\n";
 const char D_8131254C[] = "Loaded.\n";
-
-/* mkdraft:func_81307600 begin */
-
-
-s32 func_81307600(void *arg0p, s32 arg1)
-{
-  typedef struct unk_81307600_record
-  {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02[2];
-    u8 *unk_04[5];
-  } unk_81307600_record;
-  typedef struct unk_81307600_state
-  {
-    u8 unk_00000[8];
-    unk_81307600_record records[16];
-    u8 unk_00188[0x37AC - 0x188];
-    u8 *unk_137AC;
-    u8 *unk_137B0;
-    u8 unk_137B4[0x37F8 - 0x37B4];
-    s8 unk_137F8;
-    u8 unk_137F9[0x137FB - 0x137F9];
-    u8 unk_137FB;
-  } unk_81307600_state;
-  extern s32 Deck_ReadEntries(u8 *buffer, s32 remaining, u8 *handle);
-  extern s32 func_8005CB38(s32 arg0, s32 arg1);
-  extern u8 *func_8006218C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-  extern s32 func_80062304(u8 *arg0);
-  extern s32 func_8007126C(s32 arg0, s32 arg1, s32 arg2);
-  extern void func_8130A88C(u8 *arg0);
-  u8 buffer[0x58];
-  u8 *deck;
-  s32 j;
-  s32 mode;
-  s32 handle;
-  s32 total;
-  s32 i;
-  s32 k;
-  unk_81307600_record *record;
-
-  i = 0;
-  record = &((unk_81307600_state *) arg0p)->records[arg1];
-  record->unk_00 = (record->unk_01 = 0);
-  total = ((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137FB;
-  if (arg1 < total)
-  {
-    if (arg1 == 0)
-    {
-      mode = 0x20;
-    }
-    else
-    {
-      mode = 0x21;
-    }
-    if (arg1 > 0)
-    {
-      handle = arg1 - 1;
-    }
-    else
-    {
-      handle = 0;
-    }
-    if ((((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8 < 4) && (((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8 >= 0) && (func_8005CB38(((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8, 0x21) >= arg1))
-    {
-      deck = func_8006218C(mode, ((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8, handle, 0);
-      if (deck != 0)
-      {
-        while (Deck_ReadEntries(buffer, 1, deck) != 0)
-        {
-            if ((!(buffer[0x1E] & 1)) && (func_8007126C(*((s32 *) ((*((u8 **) (((u8 *) ((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137AC) + 0x1A148))) + 0x940)), buffer[0] - 1, buffer[0x1D]) != 0))
-            {
-              record->unk_04[0][record->unk_00] = buffer[0];
-              for (k = 1; k < 5; k++)
-              {
-                record->unk_04[k][record->unk_00] = i;
-              }
-              record->unk_00++;
-            }
-          i++;
-        }
-        func_80062304(deck);
-      }
-    }
-  }
-  else if ((arg1 == total) && (((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137B0 != 0))
-  {
-    record->unk_00 = ((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137B0[0];
-    for (j = 0; j < record->unk_00; j++)
-    {
-      record->unk_04[0][j] = ((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137B0[(j * 0x18) + 5];
-      for (k = 1; k < 5; k++)
-      {
-        record->unk_04[k][j] = j;
-      }
-    }
-  }
-  func_8130A88C((u8 *) record);
-  return record->unk_00;
-}
-/* mkdraft:func_81307600 end */
 
 extern s32 Deck_ReadEntries(u8 *buffer, s32 remaining, u8 *handle);
 extern s32 func_8005CB38(s32 arg0, s32 arg1);
@@ -316,46 +161,94 @@ extern void func_800619E8(u8 *);
 extern void func_80061F44(u8 *);
 extern void func_80071E48(u8 *, u8 *);
 extern void func_8004D878(u8 *, s32, u8 *);
-#define ST ((F8130785C_Tail *)((u8 *)arg0 + 0x10000))
-#define ENTRY(n) (((u8 (*)[0xCE8])arg1)[n])
 
-s32 func_8130785C(void *arg0, void *arg1, s32 arg2) {
+// Fills row arg1 with the rentable Pokemon of deck arg1 (or of the rental table for the last row) and sorts it.
+s32 func_81307600(Fragment14RentalList *arg0, s32 arg1) {
+    u8 buffer[0x58];
+    u8 *deck;
+    s32 j;
+    s32 mode;
+    s32 handle;
+    s32 total;
+    s32 i;
+    s32 k;
+    Fragment14RentalRow *row;
+
+    i = 0;
+    row = &arg0->rows[arg1];
+    row->count = row->unk_01 = 0;
+    total = arg0->deckCount;
+    if (arg1 < total) {
+        mode = (arg1 == 0) ? 0x20 : 0x21;
+        handle = (arg1 > 0) ? arg1 - 1 : 0;
+        if (arg0->slot < 4 && arg0->slot >= 0 && func_8005CB38(arg0->slot, 0x21) >= arg1) {
+            deck = func_8006218C(mode, arg0->slot, handle, 0);
+            if (deck != NULL) {
+                while (Deck_ReadEntries(buffer, 1, deck) != 0) {
+                    if (!(buffer[0x1E] & 1) &&
+                        func_8007126C(arg0->owner->data->unk_940, buffer[0] - 1, buffer[0x1D]) != 0) {
+                        row->items[0][row->count] = buffer[0];
+                        for (k = 1; k < 5; k++) {
+                            row->items[k][row->count] = i;
+                        }
+                        row->count++;
+                    }
+                    i++;
+                }
+                func_80062304(deck);
+            }
+        }
+    } else if (arg1 == total && arg0->table != NULL) {
+        row->count = arg0->table[0];
+        for (j = 0; j < row->count; j++) {
+            row->items[0][j] = arg0->table[j * 0x18 + 5];
+            for (k = 1; k < 5; k++) {
+                row->items[k][j] = j;
+            }
+        }
+    }
+    func_8130A88C(row);
+    return row->count;
+}
+
+// Loads page arg2 of the current deck into arg1's four entries.
+s32 func_8130785C(Fragment14RentalList *arg0, Fragment14RentalPage *arg1, s32 arg2) {
     s32 k;
     s32 idx;
     u8 *deck;
     s32 count;
     u8 buf[8];
-    F8130785C_Record *record;
-    F8130785C_Record *rec2;
+    Fragment14RentalRow *record;
+    Fragment14RentalRow *rec2;
     s32 i;
 
-    *(s16 *)((u8 *)arg1 + 0x33A8) = ST->unk_137F8;
-    *(s16 *)((u8 *)arg1 + 0x33AA) = ST->unk_137F4;
+    arg1->unk_33A8 = arg0->slot;
+    arg1->unk_33AA = arg0->deck;
     count = 0;
     for (i = 0; i < 4; i++) {
-        ENTRY(i)[0] = 0;
-        *(s32 *)(ENTRY(i) + 0x58) = 0;
+        arg1->entries[i].species = 0;
+        memset(arg1->entries[i].id, 0, sizeof(arg1->entries[i].id));
     }
-    if (ST->unk_137F4 < ST->unk_137FB) {
-        record = &((F8130785C_State *)arg0)->records[ST->unk_137F4];
-        if (ST->unk_137F8 < 4 && ST->unk_137F8 >= 0 && func_8005CB38(ST->unk_137F8, 0x21) >= ST->unk_137F4) {
-            if (ST->unk_137F4 == 0) {
-                deck = func_8006218C(0x20, ST->unk_137F8, 0, 0);
+    if (arg0->deck < arg0->deckCount) {
+        record = &arg0->rows[arg0->deck];
+        if (arg0->slot < 4 && arg0->slot >= 0 && func_8005CB38(arg0->slot, 0x21) >= arg0->deck) {
+            if (arg0->deck == 0) {
+                deck = func_8006218C(0x20, arg0->slot, 0, 0);
             } else {
-                deck = func_8006218C(0x21, ST->unk_137F8, ST->unk_137F4 - 1, 0);
+                deck = func_8006218C(0x21, arg0->slot, arg0->deck - 1, 0);
             }
             if (deck != NULL) {
                 i = arg2 * 4;
                 for (k = 0; k != 4; k++) {
                     if (i < record->count) {
-                        idx = func_81306EE0(arg0, ST->unk_137F4);
+                        idx = func_81306EE0(arg0, arg0->deck);
                         buf[count] = record->items[idx][i];
                         if (func_8006236C(deck, buf[count]) != 0) {
-                            count += Deck_ReadEntries(ENTRY(k), 1, deck);
-                            if (ST->unk_137F4 == 0) {
-                                func_800619E8(ENTRY(k));
+                            count += Deck_ReadEntries((u8 *)&arg1->entries[k], 1, deck);
+                            if (arg0->deck == 0) {
+                                func_800619E8((u8 *)&arg1->entries[k]);
                             }
-                            func_80061F44(ENTRY(k));
+                            func_80061F44((u8 *)&arg1->entries[k]);
                         }
                         i++;
                     }
@@ -363,142 +256,104 @@ s32 func_8130785C(void *arg0, void *arg1, s32 arg2) {
                 func_80062304(deck);
             }
         }
-    } else if (ST->unk_137B0 != NULL) {
-        rec2 = &((F8130785C_State *)arg0)->records[ST->unk_137FB];
+    } else if (arg0->table != NULL) {
+        rec2 = &arg0->rows[arg0->deckCount];
         i = arg2 * 4;
         for (k = 0; k != 4; k++) {
-            if (i < ST->unk_137B0[0]) {
-                idx = func_81306EE0(arg0, ST->unk_137F4);
+            if (i < arg0->table[0]) {
+                idx = func_81306EE0(arg0, arg0->deck);
                 buf[count] = rec2->items[idx][i];
-                func_80071E48(ENTRY(count), ((u8 (*)[0x18])ST->unk_137B0)[buf[count]] + 4);
+                func_80071E48((u8 *)&arg1->entries[count], arg0->table + buf[count] * 0x18 + 4);
                 i++;
-                ENTRY(count)[0x1E] |= 4;
+                arg1->entries[count].flags |= 4;
                 count++;
             }
         }
     }
     for (i = 0; i < count; i++) {
-        func_8004D878(ENTRY(i) + 0x60, 0, ENTRY(i));
-        if (ST->unk_137F4 >= ST->unk_137FB) {
-            ENTRY(i)[0x58] = 5;
+        PartyPanelEntry *entry = &arg1->entries[i];
+
+        func_8004D878(entry->icon, 0, (u8 *)entry);
+        if (arg0->deck >= arg0->deckCount) {
+            entry->id[0] = 5;
         } else {
-            ENTRY(i)[0x58] = ST->unk_137F8 + 1;
+            entry->id[0] = arg0->slot + 1;
         }
-        ENTRY(i)[0x5A] = buf[i];
-        ENTRY(i)[0x59] = ST->unk_137F4;
-        ENTRY(i)[0x5B] = ENTRY(i)[0];
+        entry->id[2] = buf[i];
+        entry->id[1] = arg0->deck;
+        entry->id[3] = entry->species;
     }
-    if (!((F8130785C_Flags *)(*(u8 **)(*(u8 **)(ST->unk_137AC + 0x1A148) + 0x940) + 0x40))->bit26) {
+    // Rules flag bit 26 clear: the rules allow no held items.
+    if (((arg0->owner->data->unk_940->unk_40 << 5) >> 31) == 0) {
         for (i = 0; i < count; i++) {
-            ENTRY(i)[1] = 0;
+            arg1->entries[i].item = 0;
         }
     }
     return count;
 }
-#undef ST
-#undef ENTRY
 
-extern s32 func_8130785C(void *, void *, s32);
-void func_81307C94(void *arg0) {
-    s32 var_s0;
-    void *var_s1;
+// Loads the three visible pages starting at the scroll position.
+void func_81307C94(Fragment14RentalList *arg0) {
+    s32 i;
+    Fragment14RentalPage *page;
 
-    var_s1 = (*(void **)((u8 *)(arg0) + (0x137A8)));
-    var_s0 = 0;
+    page = arg0->page;
+    i = 0;
     do {
-        func_8130785C(arg0, var_s1, (*(u8 *)((u8 *)(arg0) + (0x137F9))) + var_s0);
-        var_s0 += 1;
-        var_s1 = (*(void **)((u8 *)(var_s1) + (0x33A0)));
-    } while (var_s0 != 3);
+        func_8130785C(arg0, page, arg0->scroll + i);
+        i++;
+        page = page->next;
+    } while (i != 3);
 }
 
-void func_81307D08(void *arg0) {
+// Points the rows' five sort orders into storage: 30 bytes each per deck, 254 for the rental table row.
+void func_81307D08(Fragment14RentalList *arg0) {
     s32 offset = 0;
     s32 i;
     s32 j;
     s32 step;
 
-    for (i = 0; i < ((u8 *)arg0)[0x137FB] + 1; i++) {
-        if (i != ((u8 *)arg0)[0x137FB]) {
-            step = 0x1E;
-        } else {
-            step = 0xFE;
-        }
+    for (i = 0; i < arg0->deckCount + 1; i++) {
+        step = (i != arg0->deckCount) ? 0x1E : 0xFE;
         for (j = 0; j < 5; j++) {
-            *(u8 **)((u8 *)arg0 + 0xC + i * 0x18 + j * 4) = (u8 *)arg0 + 0x137FC + offset;
+            arg0->rows[i].items[j] = arg0->storage + offset;
             offset += step;
         }
     }
 }
 
-extern s32 func_81307600(void *, s32);
-void func_81307DC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
-    u8 *p;
-    struct State {
-    u8 pad0[0x137A8];
-    void * fA8;
-    s32 fAC;
-    void * fB0;
-    s16 fB4;
-    s16 fB6;
-    u8 pad137B8[0x8];
-    f32 fC0;
-    f32 fC4;
-    f32 fC8;
-    f32 fCC;
-    f32 fD0;
-    s16 fD4;
-    s16 fD6;
-    u16 fD8;
-    u8 pad137DA[0xE];
-    s32 fE8;
-    u8 pad137EC[0x8];
-    u8 fF4;
-    u8 fF5;
-    u8 pad137F6[0x1];
-    u8 fF7;
-    u8 fF8;
-    u8 fF9;
-    u8 fFA;
-    u8 fFB;
-    };
-
+void func_81307DC0(Fragment14RentalList *arg0, struct Fragment14State *arg1, s32 arg2, s32 arg3, u8 *arg4) {
     s32 i;
-    s32 j;
-    u8 *q;
-    ((struct State *)arg0)->fF9 = 0;
-    ((struct State *)arg0)->fAC = arg1;
-    ((struct State *)arg0)->fF7 = arg2;
-    ((struct State *)arg0)->fF5 = 1;
-    ((struct State *)arg0)->fB4 = 0;
-    ((struct State *)arg0)->fB6 = 0;
-    ((struct State *)arg0)->fF8 = arg3;
-    ((struct State *)arg0)->fA8 = (u8 *)arg0 + 0x188;
-    ((struct State *)arg0)->fD4 = 0;
-    ((struct State *)arg0)->fD6 = 1;
-    ((struct State *)arg0)->fD0 = 0.0f;
-    ((struct State *)arg0)->fB0 = arg4;
-    ((struct State *)arg0)->fC0 = 0.0f;
-    ((struct State *)arg0)->fC8 = 0.0f;
-    ((struct State *)arg0)->fC4 = 0.0f;
-    ((struct State *)arg0)->fCC = 0.0f;
-    ((struct State *)arg0)->fD8 = 0;
-    ((struct State *)arg0)->fFA = 0;
-    ((struct State *)arg0)->fE8 = 1;
-    p = (u8 *)arg0;
-    if (*(s32 *)(p + 0x137E8)) ((struct State *)arg0)->fFB = 15;
-    else ((struct State *)arg0)->fFB = 10;
-    q = p;
+
+    arg0->scroll = 0;
+    arg0->owner = arg1;
+    arg0->controller = arg2;
+    arg0->state = 1;
+    arg0->column = 0;
+    arg0->row = 0;
+    arg0->slot = arg3;
+    arg0->page = &arg0->pages[0];
+    arg0->timer = 0;
+    arg0->delay = 1;
+    arg0->scale = 0.0f;
+    arg0->table = arg4;
+    arg0->x = 0.0f;
+    arg0->y = 0.0f;
+    arg0->unk_137C4 = 0.0f;
+    arg0->unk_137CC = 0.0f;
+    arg0->mask = 0;
+    arg0->nextState = 0;
+    arg0->unk_137E8 = 1;
+    arg0->deckCount = (arg0->unk_137E8 != 0) ? 15 : 10;
     for (i = 0; i < 6; i++) {
-        *(void **)(q + 0x33B0 + 0x178) = p + 0x188 + ((i + 1) % 6) * 0x33B0;
-        *(void **)(q + 0x33B0 + 0x17C) = p + 0x188 + ((i + 5) % 6) * 0x33B0;
-        q += 0x33B0;
+        arg0->pages[i].next = &arg0->pages[(i + 1) % 6];
+        arg0->pages[i].prev = &arg0->pages[(i + 5) % 6];
     }
     func_81307D08(arg0);
     for (i = 15; i >= 0; i--) {
         if (func_81307600(arg0, i) > 0) {
-            ((struct State *)arg0)->fF4 = i;
-            ((struct State *)arg0)->fD8 |= 1 << i;
+            arg0->deck = i;
+            arg0->mask |= 1 << i;
         }
     }
 }
@@ -526,10 +381,7 @@ s32 D_81311F84[] = { 7680, 38400 };
 f32 D_81311F8C = 0.43f;
 
 extern Gfx *D_800D0510;
-extern void func_81605950(void);
-extern void *func_8160771C(u16 arg0, u16 arg1, u16 arg2);
 extern void func_816059CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *color);
-extern s32 func_8130456C(void *, void *);
 extern void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);
 extern void func_800498C4(void);
 extern void func_800496A4(s32 a0, s32 a1);
@@ -539,17 +391,16 @@ extern void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_800499EC(void);
 extern s32 func_81601EAC(u8, u8);
 extern void func_81608550(s32, s32, s32, s32, f32);
-extern void func_8160324C(f32 alpha);
-extern void func_81603984(s32 arg0, s32 arg1);
-extern void func_8160852C(void);
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
-#define SCALE (*(f32 *)(arg0 + 0x137D0))
-#define OWNER (*(u8 **)(arg0 + 0x137AC) + 0x15370)
-#define sx (x0 + i * 0x80)
-void func_81308078(u8 *arg0, s16 x0, s16 y, s16 x1, s16 y1, F14Mon *arg5) {
+
+// Draws one page (four Pokemon) of the list at (x0, y), clipped to the list frame at (x1, y1).
+void func_81308078(Fragment14RentalList *arg0, s16 x0, s16 y, s16 x1, s16 y1, Fragment14RentalPage *arg5) {
+    Fragment14PartyPanel *party = &arg0->owner->party;
+    PartyPanelEntry *entries = arg5->entries;
     u8 col[4];
     s32 i;
+    s32 sx;
     s32 item;
     char buf[0x1C];
 
@@ -557,15 +408,16 @@ void func_81308078(u8 *arg0, s16 x0, s16 y, s16 x1, s16 y1, F14Mon *arg5) {
         return;
     }
     func_81605950();
-    func_8160771C(*(u16 *)((u8 *)arg5 + 0x33AA), *(u16 *)(arg0 + 0x137D8), arg0[0x137FB]);
+    func_8160771C(arg5->unk_33AA, arg0->mask, arg0->deckCount);
     col[0] = 0;
     col[1] = 0;
     col[2] = 0;
-    col[3] = SCALE * 100.0f / 16;
+    col[3] = arg0->scale * 100.0f / 16;
     for (i = 0; i < 4; i++) {
+        sx = x0 + i * 0x80;
         if (sx > x1 + 0x224 || sx + 0x80 < x1) continue;
-        if (arg5[i].species == 0) continue;
-        if (func_81304678(OWNER, (u8 *)arg5 + i * 0xCE8) || !func_8130456C(OWNER, &arg5[i])) {
+        if (entries[i].species == 0) continue;
+        if (func_81304678(party, &entries[i]) || !func_8130456C(party, &entries[i])) {
             col[3] = 0x32;
         } else {
             col[3] = 0x64;
@@ -573,90 +425,77 @@ void func_81308078(u8 *arg0, s16 x0, s16 y, s16 x1, s16 y1, F14Mon *arg5) {
         func_816059CC(sx - 8, y - 6, 0x85, 0x34, col);
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
-    gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, SCALE * 255.0f / 16);
+    gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, arg0->scale * 255.0f / 16);
     for (i = 0; i < 4; i++) {
-        if (sx <= x1 + 0x224 && sx + 0x80 >= x1) {
-            if (arg5[i].species != 0) {
-                func_8004D998(sx + 2, y + 2, arg5[i].icon, 0, 1);
-            }
+        sx = x0 + i * 0x80;
+        if (sx <= x1 + 0x224 && sx + 0x80 >= x1 && entries[i].species != 0) {
+            func_8004D998(sx + 2, y + 2, entries[i].icon, 0, 1);
         }
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
     func_800498C4();
     func_800496A4(4, 1);
     for (i = 0; i < 4; i++) {
-        if (sx <= x1 + 0x224 && sx + 0x80 >= x1) {
-            if (arg5[i].species != 0) {
-                if (func_81304678(OWNER, (u8 *)arg5 + i * 0xCE8)) {
-                    // FAKE: empty then-branch (retail branch layout)
-                } else {
-                    if (func_8130456C(OWNER, &arg5[i])) {
-                        func_8004972C(0xFF, 0xFF, 0xFF, (s32)(SCALE * 255.00f / 16));
-                    } else {
-                        func_8004972C(0x96, 0x96, 0x96, (s32)(SCALE * 255.000f / 16));
-                    }
-                    func_800496A4(4, 1);
-                    func_800495BC(sx + 0x29, y + 2, arg5[i].name);
-                    func_800496A4(4, -1);
-                    sprintf(buf, "%s %d", func_8004C874(0xD, 0x15), arg5[i].level);
-                    func_800495BC(sx + 0x29, y + 0x16, buf);
-                }
+        sx = x0 + i * 0x80;
+        if (sx <= x1 + 0x224 && sx + 0x80 >= x1 && entries[i].species != 0 && !func_81304678(party, &entries[i])) {
+            if (func_8130456C(party, &entries[i])) {
+                func_8004972C(0xFF, 0xFF, 0xFF, (s32)(arg0->scale * 255.0f / 16));
+            } else {
+                func_8004972C(0x96, 0x96, 0x96, (s32)(arg0->scale * 255.0f / 16));
             }
+            func_800496A4(4, 1);
+            func_800495BC(sx + 0x29, y + 2, entries[i].name);
+            func_800496A4(4, -1);
+            sprintf(buf, "%s %d", func_8004C874(0xD, 0x15), entries[i].level);
+            func_800495BC(sx + 0x29, y + 0x16, buf);
         }
     }
     func_800499EC();
     gSPDisplayList(D_800D0510++, D_80094E38);
-    gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, SCALE * 255.0000f / 16);
+    gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, arg0->scale * 255.0f / 16);
     func_8160852C();
-    if (arg5 == 0) {} // FAKE
     for (i = 0; i < 4; i++) {
-        s32 species = arg5[i].species;
-        item = arg5[i].item;
-        if (!func_81304678(OWNER, (u8 *)&arg5[i])) {
-            if (sx <= x1 + 0x224 && sx + 0x80 >= x1 && species != 0) {
-                func_81608550(sx + 0x65, y + 0x16, item, func_81601EAC(item, species) != 0 && func_81304884(OWNER, item) == 0, SCALE / 16);
-            }
+        s32 species = entries[i].species;
+
+        sx = x0 + i * 0x80;
+        item = entries[i].item;
+        if (!func_81304678(party, &entries[i]) && sx <= x1 + 0x224 && sx + 0x80 >= x1 && species != 0) {
+            func_81608550(sx + 0x65, y + 0x16, item,
+                          func_81601EAC(item, species) != 0 && func_81304884(party, item) == 0, arg0->scale / 16);
         }
     }
-    func_8160324C(SCALE / 16);
+    func_8160324C(arg0->scale / 16);
     for (i = 0; i < 4; i++) {
-        if (func_81304678(OWNER, (u8 *)&arg5[i])) {
+        if (func_81304678(party, &entries[i])) {
             func_81603984(x0 + i * 0x80 + 0x2D, y + 0xA);
         }
     }
 }
-#undef sx
-#undef SCALE
-#undef OWNER
 
-
-extern void func_81308078(u8 *, s16, s16, s16, s16, F14Mon *);
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 extern void Gfx_FillRectRgb(s16, s16, s16, s16, u8, u8, u8);
 extern void func_8004B314(s32, s32, s32, s32);
-extern void func_816048E0(s32, s32, s32, s32, f32);
 extern f32 (*D_8160BD00)(f32);
 extern void func_81607408(void);
-extern Gfx *D_800D0510;
 extern Gfx D_80094D90[];
-void func_8130881C(u8 *arg0, void *arg1) {
+
+// Draws the list: three pages, sliding sideways while changing decks (state 7) or vertically while
+// scrolling (state 8), then the cursor.
+void func_8130881C(Fragment14RentalList *arg0, void *arg1) {
     f32 fx;
     f32 fy;
-    s16 pos[2];
+    s16 pos[4]; // PORT: func_81306F74 writes a whole rectangle (retail declares two s16s)
     f32 r;
     s32 x;
     s32 y;
     s32 s1;
     s32 i;
-    u8 *s2;
+    Fragment14RentalPage *page;
     s16 t1;
-    s32 sy; // unused, keeps the retail frame layout
-    Gfx *gfx;
-    u8 mode; // unused, keeps the retail frame layout
     f32 k;
     s32 sx;
 
-    func_81306F74((unk_func_81306F74 *)arg0, pos);
+    func_81306F74(arg0, pos);
     x = pos[0] + 0x1F;
     y = pos[1] + 0xB;
     func_8130728C(arg0, arg1, pos[0], pos[1]);
@@ -666,78 +505,70 @@ void func_8130881C(u8 *arg0, void *arg1) {
     func_813074E4(arg0, arg1, pos[0], pos[1]);
     Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
     func_816048E0(pos[0], pos[1], 0x224, 0x9F, 0.0f);
-    r = D_8160BD00((f32)*(s16 *)(arg0 + 0x137D4) / (f32)*(s16 *)(arg0 + 0x137D6));
-    if (*(s16 *)(arg0 + 0x137D6) < 0) {
+    r = D_8160BD00((f32)arg0->timer / (f32)arg0->delay);
+    if (arg0->delay < 0) {
         r = -r;
     }
-    sx = arg0[0x137F5];
-    switch (sx) {
+    switch (arg0->state) {
     case 7:
-        sx = (*(s16 *)(arg0 + 0x137D6) > 0) ? 0x1FB : -0x1FB;
+        sx = (arg0->delay > 0) ? 0x1FB : -0x1FB;
         Gfx_SetScissorRect(&D_800D0510, (s16)x, (s16)y, 0x1F5, 0x86);
-        gfx = D_800D0510++;
-        gfx->words.w0 = 0xDE000000; gfx->words.w1 = (u32)D_80094D90;
+        gSPDisplayList(D_800D0510++, D_80094D90);
         Gfx_FillRectRgb((s16)((s16)(s32)((f32)x - 501.0f * r) - 6), (s16)y, 6, 0x86, 200, 200, 200);
         Gfx_FillRectRgb((s16)((s16)(s32)((f32)x - 501.0f * r) + 0x1F5), (s16)y, 6, 0x86, 200, 200, 200);
-        if (D_800D0510) {} // FAKE
-        if (D_800D0510 + 1) {} // FAKE
-        if (D_800D0510 + 1) {} // FAKE
-        if ((s16)y) {} // FAKE
-        t1 = sx - (0 - (s16)(s32)((f32)x - 501.0f * r));
-        for (i = 0, s1 = y, s2 = *(u8 **)(arg0 + 0x137A8); i < 0x8D; i += 0x2F) {
-            func_81308078(arg0, t1, (s16)s1, pos[0], pos[1], (F14Mon *)s2);
+        t1 = sx + (s16)(s32)((f32)x - 501.0f * r);
+        for (i = 0, s1 = y, page = arg0->page; i < 0x8D; i += 0x2F) {
+            func_81308078(arg0, t1, (s16)s1, pos[0], pos[1], page);
             s1 += 0x2F;
-            s2 = *(u8 **)(s2 + 0x33A0);
+            page = page->next;
         }
-
         for (i = 0, s1 = y; i != 0x8D; i += 0x2F) {
-            func_81308078(arg0, (s16)(s32)((f32)x - 501.0f * r), (s16)s1, pos[0], pos[1], (F14Mon *)s2);
+            func_81308078(arg0, (s16)(s32)((f32)x - 501.0f * r), (s16)s1, pos[0], pos[1], page);
             s1 += 0x2F;
-            s2 = *(u8 **)(s2 + 0x33A0);
+            page = page->next;
         }
         func_81607408();
-        func_81307128((unk_func_81307128 *)arg0, pos[0], pos[1]);
+        func_81307128(arg0, pos[0], pos[1]);
         break;
     case 8:
-
         Gfx_SetScissorRect(&D_800D0510, (s16)x, (s16)y, 0x1F5, 0x86);
-        if (*(s16 *)(arg0 + 0x137D6) > 0) {
-            s2 = *(u8 **)(*(u8 **)(arg0 + 0x137A8) + 0x33A4);
-            s1 = (s16)(s32)((f32)y - 47.0f * r);
+        s1 = (s16)(s32)((f32)y - 47.0f * r);
+        if (arg0->delay > 0) {
+            page = arg0->page->prev;
             for (i = 0; i != 0xBC; i += 0x2F) {
-                func_81308078(arg0, (s16)x, (s16)(s1 + i), pos[0], pos[1], (F14Mon *)s2);
-                s2 = *(u8 **)(s2 + 0x33A0);
+                func_81308078(arg0, (s16)x, (s16)(s1 + i), pos[0], pos[1], page);
+                page = page->next;
             }
         } else {
-            s2 = *(u8 **)(arg0 + 0x137A8);
-            s1 = (s16)(s32)((f32)y - 47.0f * r);
-            for (i = 0; i != 0xBCU; i += 0x2F) {
-                func_81308078(arg0, (s16)x, (s16)(s1 + i - 0x2F), pos[0], pos[1], (F14Mon *)s2);
-                s2 = *(u8 **)(s2 + 0x33A0);
+            page = arg0->page;
+            for (i = 0; i != 0xBC; i += 0x2F) {
+                func_81308078(arg0, (s16)x, (s16)(s1 + i - 0x2F), pos[0], pos[1], page);
+                page = page->next;
             }
         }
         Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
-        func_81307128((unk_func_81307128 *)arg0, pos[0], pos[1]);
+        func_81307128(arg0, pos[0], pos[1]);
         break;
     default:
-        if ((s16)x) {} // FAKE
-        s2 = *(u8 **)(arg0 + 0x137A8);
-        for (i = 0, s1 = y; i != 0x8DU; i += 0x2F) {
-            func_81308078(arg0, (s16)x, (s16)s1, pos[0], pos[1], (F14Mon *)s2);
+        page = arg0->page;
+        for (i = 0, s1 = y; i != 0x8D; i += 0x2F) {
+            func_81308078(arg0, (s16)x, (s16)s1, pos[0], pos[1], page);
             s1 += 0x2F;
-            s2 = *(u8 **)(s2 + 0x33A0);
+            page = page->next;
         }
-        func_81307128((unk_func_81307128 *)arg0, pos[0], pos[1]);
+        func_81307128(arg0, pos[0], pos[1]);
         break;
     }
-    fx = (f32)(*(s16 *)(arg0 + 0x137B4) * 128 + x);
-    fy = (f32)(*(s16 *)(arg0 + 0x137B6) * 47 + y);
-    if (arg0[0x137F5] == 10) {
-        k = (0.0f < r) ? -1.0f : 1.0f; fy += (r + k) * 47.0f;
-    } else if (arg0[0x137F5] == 9) {
-        k = (0.0f < r) ? -1.0f : 1.0f; fx += (r + k) * 128.0f;
+    fx = (f32)(arg0->column * 128 + x);
+    fy = (f32)(arg0->row * 47 + y);
+    if (arg0->state == 10) {
+        k = (0.0f < r) ? -1.0f : 1.0f;
+        fy += (r + k) * 47.0f;
+    } else if (arg0->state == 9) {
+        k = (0.0f < r) ? -1.0f : 1.0f;
+        fx += (r + k) * 128.0f;
     }
-    switch (arg0[0x137F5]) {
+    switch (arg0->state) {
     case 3:
     case 7:
     case 8:
@@ -751,380 +582,221 @@ void func_8130881C(u8 *arg0, void *arg1) {
     func_81307570(arg0, arg1, pos[0], pos[1]);
 }
 
-extern s32 func_8130F578(void *, s32 *);
-extern s32 func_81304444(void *, void *, s32);
-void func_81308E3C(void *arg0)
-{
-  struct W
-  {
-    u8 pad[0x137E4];
-    s32 dirty;
-    u8 gap[0xD];
-    u8 state;
-  };
-  s32 value;
-  s16 status;
-  void *record;
-  s32 result;
-  u8 unused[8];
-  result = func_8130F578(*((void **) (((u8 *) arg0) + 0x137AC)), &value);
-  status = result;
-  if (result > 0)
-  {
-    func_81307204(*((void **) (((u8 *) arg0) + 0x137A8)), *((s16 *) (((u8 *) arg0) + 0x137B6)));
-    ((struct W *) arg0)->state = 3;
-  }
-  if (status == 1)
-  {
-    ;
-    if (func_81304444(((u8 *) (*((void **) (((u8 *) arg0) + 0x137AC)))) + 0x15370, ((*((s16 *) (((u8 *) arg0) + 0x137B4))) * 0xCE8) + ((u8 *) func_81307204(*((void **) (((u8 *) arg0) + 0x137A8)), *((s16 *) (((u8 *) arg0) + 0x137B6)))), value) != 0)
-    {
-      ((struct W *) arg0)->dirty = 1;
-      ((struct W *) arg0)->state = 4;
+extern void func_800226C0(s32);
+
+// State 11: the detail window is open on the selected Pokemon; 1 rents it, 2 backs out.
+void func_81308E3C(Fragment14RentalList *arg0) {
+    s32 value;
+    s16 status;
+    Fragment14RentalPage *page;
+
+    status = func_8130F578(&arg0->owner->detail, &value);
+    if (status > 0) {
+        arg0->state = 3;
     }
-    ((struct W *) arg0)->state = 4;
-  }
-  else
-    if (status == 2)
-  {
-    ((struct W *) arg0)->state = 3;
-  }
+    if (status == 1) {
+        page = func_81307204(arg0->page, arg0->row);
+        if (func_81304444(&arg0->owner->party, &page->entries[arg0->column], value) != 0) {
+            arg0->dirty = 1;
+        }
+        arg0->state = 4;
+    } else if (status == 2) {
+        arg0->state = 3;
+    }
 }
 
-/* mkdraft:func_81308F54 begin */
-extern void func_8130EB04(u8 *arg0, s16 arg1, u8 *arg2, s16 arg3, unk_D_8130EB04 *arg4, unk_func_8130D45C *arg5, unk_func_8130D45C *arg6, s32 arg7);// PORT: as defined in game/src/fragments/14/fragment14_104FC0.c
-extern s32 func_8130456C(void *, void *);
-extern void func_800226C0(s32);
-extern void func_81304788(u8 *, s32 *, s32);
-extern s32 func_8160A920(u8 *);
-
-
-void func_81308F54(void *arg0) {
-    u8 *table;
+// A: open the detail window on the Pokemon under the cursor, if it can be rented.
+void func_81308F54(Fragment14RentalList *arg0) {
+    Fragment14PartyPanel *party = &arg0->owner->party;
+    Fragment14RentalPage *page;
+    PartyPanelEntry *entry;
     s32 mode;
     s32 flags[8];
     s16 offset[4];
     s16 rect[4];
     s16 position[4];
 
-    table = func_81307204(*(u8 **)((u8 *)arg0 + 0x137A8), *(s16 *)((u8 *)arg0 + 0x137B6));
-    if (func_8130456C(
-            *(u8 **)((u8 *)arg0 + 0x137AC) + 0x15370,
-            ((u8 (*)[3304])table)[*(s16 *)((u8 *)arg0 + 0x137B4)]) != 0) {
+    page = func_81307204(arg0->page, arg0->row);
+    entry = &page->entries[arg0->column];
+    if (func_8130456C(party, entry) != 0) {
         func_81306F74(arg0, offset);
-        rect[0] = *(s16 *)((u8 *)arg0 + 0x137B4) * 128 + offset[0] + 31;
-        rect[1] = *(s16 *)((u8 *)arg0 + 0x137B6) * 47 + offset[1] + 11;
+        rect[0] = arg0->column * 128 + offset[0] + 31;
+        rect[1] = arg0->row * 47 + offset[1] + 11;
         rect[2] = 117;
         rect[3] = 40;
-        func_813049AC(*(u8 **)((u8 *)arg0 + 0x137AC) + 0x15370, position);
-        func_81304788(
-            *(u8 **)((u8 *)arg0 + 0x137AC) + 0x15370,
-            flags, func_8160A920(*(u8 **)((u8 *)arg0 + 0x137AC) + 0x15370));
-        mode = func_81302BB0(*(u8 **)((u8 *)arg0 + 0x137AC) + 0x15370) ? 0x98 : 0x92;
-        func_8130EB04(
-            *(u8 **)((u8 *)arg0 + 0x137AC),
-            *(u8 *)((u8 *)arg0 + 0x137F7),
-            ((u8 (*)[3304])table)[*(s16 *)((u8 *)arg0 + 0x137B4)], 0, flags, rect, position, mode);
+        func_813049AC(party, position);
+        func_81304788(party, flags, func_8160A920(&party->base));
+        mode = func_81302BB0(party) ? 0x98 : 0x92;
+        func_8130EB04(&arg0->owner->detail, arg0->controller, entry, 0, (unk_D_8130EB04 *)flags,
+                      (unk_func_8130D45C *)rect, (unk_func_8130D45C *)position, mode);
         func_800226C0(144);
-        ((struct unk_tail *)arg0)->state = 11;
+        arg0->state = 11;
     } else {
         func_800226C0(5);
     }
 }
-/* mkdraft:func_81308F54 end */
 
-extern s32 func_8130437C(u8 *arg0);// PORT: as defined in game/src/fragments/14/fragment14_FAD40.c
-extern void func_800226C0(s32);
-void func_8130911C(void *arg0) {
-    struct S { u8 pad0[0x137AC]; s32 value; u8 gap0[0x20]; f32 fvalue; u8 gap1[0x10]; s32 flag; u8 gap2[0x8]; s32 flag2; u8 gap3[1]; u8 state; };
-    struct S *s = arg0;
-    s32 result = func_8130437C(s->value + 0x15370);
+// B: take back the last pick, or leave the list when the party is empty.
+void func_8130911C(Fragment14RentalList *arg0) {
+    s32 result = func_8130437C(&arg0->owner->party);
+
     if (result == -1) {
-        goto neg1;
+        arg0->unk_137F0 = 0;
+        arg0->dirty = 1;
+        arg0->scale = 16.0f;
+        arg0->state = 6;
+        func_800226C0(3);
+    } else if (result == 1) {
+        arg0->dirty = 1;
+        arg0->state = 4;
+        func_800226C0(3);
     }
-    if (result != 1) {
-        goto end;
-    }
-    s->flag = 1;
-    s->state = 4;
-    func_800226C0(3);
-    goto end;
-neg1:
-    s->flag2 = 0;
-    s->flag = 1;
-    s->fvalue = 16.0f;
-    s->state = 6;
-    func_800226C0(3);
-end:
-    ;
 }
 
-extern s32 func_813042E4(void *, void *); // PORT: void * where the definition takes a pointer; the call count differs from the definition
-extern void func_800226C0(s32);
-void func_813091E0(void *arg0) {
-    struct S { u8 pad0[0x137AC]; s32 value; u8 gap[0x34]; s32 flag; u8 gap1[0xD]; u8 state; };
-    struct S *s = arg0;
-    if (func_813042E4(s->value + 0x15370, s) != 0) {
-        s->flag = 1;
-        s->state = 4;
+// Start: confirm the party.
+void func_813091E0(Fragment14RentalList *arg0) {
+    // PORT: retail also passes arg0 in a1; func_813042E4 takes one argument.
+    if (func_813042E4(&arg0->owner->party) != 0) {
+        arg0->dirty = 1;
+        arg0->state = 4;
         func_800226C0(2);
     }
 }
 
-/* mkdraft:func_8130924C begin */
-extern void func_800226C0(s32);
-
-
-void func_8130924C(void *arg0) {
-    struct S {
-        u8 pad0[0x137A8];
-        void *resource;
-        u8 gap0[0x28];
-        s16 timer;
-        s16 state;
-        u8 gap1[4];
-        s32 active;
-        u8 gap2[0x14];
-        u8 index;
-        u8 flag;
-        u8 gap3[3];
-        u8 current;
-    };
+// R: the next deck that has rentable Pokemon. Each row remembers its scroll position in unk_01.
+void func_8130924C(Fragment14RentalList *arg0) {
     s16 index;
     s16 start;
-    // FAKE: unused slots. The retail frame is 0x38 bytes with the spilled entry pointer at
-    // 0x24(sp), the struct base at 0x28(sp) and start at 0x34(sp); these two declared-after
-    // locals hold 0x30(sp)/0x2C(sp). Without them start lands at 0x2C(sp) in a 0x30-byte frame.
-    UNUSED s32 pad0;
-    UNUSED s32 pad1;
 
-    index = ((struct S *)arg0)->index;
-    start = ((struct S *)arg0)->index;
+    index = arg0->deck;
+    start = arg0->deck;
     do {
         index = (index + 0x11) % 16;
-    } while (index != start && ((unk_8130924C_entry *)arg0)[index].flag == 0);
+    } while (index != start && arg0->rows[index].count == 0);
 
     if (index != start) {
-        ((struct S *)arg0)->index = index;
-        ((struct S *)arg0)->resource = func_81307204(((struct S *)arg0)->resource, 3);
-        ((unk_8130924C_entry *)arg0)[start].data = ((struct S *)arg0)->current;
-        ((struct S *)arg0)->current = ((unk_8130924C_entry *)arg0)[index].data;
+        arg0->deck = index;
+        arg0->page = func_81307204(arg0->page, 3);
+        arg0->rows[start].unk_01 = arg0->scroll;
+        arg0->scroll = arg0->rows[index].unk_01;
         func_800226C0(10);
         func_81307C94(arg0);
-        ((struct S *)arg0)->timer = 0;
-        ((struct S *)arg0)->state = 0x12;
-        ((struct S *)arg0)->flag = 7;
-        ((struct S *)arg0)->active = 1;
+        arg0->timer = 0;
+        arg0->delay = 0x12;
+        arg0->state = 7;
+        arg0->unk_137DC = 1;
     }
 }
-/* mkdraft:func_8130924C end */
 
-/* mkdraft:func_81309394 begin */
-extern void func_800226C0(s32);
-
-// Record table at the object base: 0x18-byte entries. Byte 8 is the scan flag the do-while
-// loop tests (a non-zero entry ends the search); byte 9 is copied to the object's 0x137F9 byte
-// and is also where that byte is stored back, into the entry the scan started from.
-
-
-void func_81309394(void *arg0) {
-    struct S {
-        u8 pad0[0x137A8];
-        void *resource;
-        u8 gap0[0x28];
-        s16 timer;
-        s16 state;
-        u8 gap1[8];
-        s32 active;
-        u8 gap2[0x10];
-        u8 index;
-        u8 flag;
-        u8 gap3[3];
-        u8 current;
-    };
+// Z/L: the previous deck that has rentable Pokemon.
+void func_81309394(Fragment14RentalList *arg0) {
     s16 next;
     s16 start;
-    // FAKE: unused slots. The retail frame is 0x38 bytes with the spilled entry pointer at
-    // 0x24(sp), the struct base at 0x28(sp) and start at 0x34(sp); these two declared-after
-    // locals hold 0x30(sp)/0x2C(sp). Without them start lands at 0x2C(sp) in a 0x30-byte frame
-    // (diff score 26).
-    UNUSED s32 pad0;
-    UNUSED s32 pad1;
 
-    next = ((struct S *)arg0)->index;
-    start = ((struct S *)arg0)->index;
+    next = arg0->deck;
+    start = arg0->deck;
     do {
         next = (next + 0xF) % 16;
-    } while (next != start && ((unk_8130924C_entry *)arg0)[next].flag == 0);
+    } while (next != start && arg0->rows[next].count == 0);
 
     if (next != start) {
-        ((struct S *)arg0)->index = next;
+        arg0->deck = next;
         func_800226C0(10);
-        ((struct S *)arg0)->resource = func_81307204(((struct S *)arg0)->resource, 3);
-        ((unk_8130924C_entry *)arg0)[start].data = ((struct S *)arg0)->current;
-        ((struct S *)arg0)->current = ((unk_8130924C_entry *)arg0)[next].data;
+        arg0->page = func_81307204(arg0->page, 3);
+        arg0->rows[start].unk_01 = arg0->scroll;
+        arg0->scroll = arg0->rows[next].unk_01;
         func_81307C94(arg0);
-        ((struct S *)arg0)->timer = 0;
-        ((struct S *)arg0)->state = -0x12;
-        ((struct S *)arg0)->flag = 7;
-        ((struct S *)arg0)->active = 1;
+        arg0->timer = 0;
+        arg0->delay = -0x12;
+        arg0->state = 7;
+        arg0->unk_137E0 = 1;
     }
 }
-/* mkdraft:func_81309394 end */
 
-extern f32 func_816092FC(void);
-extern void func_800226C0(s32);
-void func_813094E0(void *arg0) {
-    struct S { u8 pad0[0x137B4]; s16 count; u8 gap0[0x1E]; s16 x; s16 y; u8 gap1[0x1D]; u8 state; };
-    struct S *s = arg0;
-    s16 temp_v0;
-
-    temp_v0 = s->count;
-    if (temp_v0 > 0) {
-        s->count = temp_v0 - 1;
-        s->x = -1;
-        s->y = -7;
-        s->state = 9;
+// Left.
+void func_813094E0(Fragment14RentalList *arg0) {
+    if (arg0->column > 0) {
+        arg0->column--;
+        arg0->timer = -1;
+        arg0->delay = -7;
+        arg0->state = 9;
         func_800226C0(1);
     }
 }
 
-extern void func_800226C0(s32);
-void func_81309550(void *arg0) {
-    struct S { u8 pad0[0x137B4]; s16 count; u8 gap0[0x1E]; s16 x; s16 y; u8 gap1[0x1D]; u8 state; };
-    struct S *s = arg0;
-    s16 temp_v0;
-
-    temp_v0 = s->count;
-    if (temp_v0 < 3) {
-        s->count = temp_v0 + 1;
-        s->x = 1;
-        s->y = 7;
-        s->state = 9;
+// Right.
+void func_81309550(Fragment14RentalList *arg0) {
+    if (arg0->column < 3) {
+        arg0->column++;
+        arg0->timer = 1;
+        arg0->delay = 7;
+        arg0->state = 9;
         func_800226C0(1);
     }
 }
 
-extern void func_800226C0(s32);
-
-// Shared fragment-unit state. arg0 is the unit; the record chain head is at
-// 0x137A8, and each record links to the next through its +0x33A4 pointer
-// (func_81307C94 walks the same records through +0x33A0). The small
-// counter/value/flag block at 0x137D4..0x137F9 is also written by
-// func_813094E0 and func_81309550.
-
-
-void func_813095C4(void *arg0, u16 arg1, s32 arg2) {
-    typedef struct {
-        u8 pad0[0x137A8];
-        u8 *data;
-        u8 pad1[0x137D4 - 0x137AC];
-        s16 value;
-        s16 flag;
-        u8 pad2[0x137F5 - 0x137D8];
-        u8 mode;
-        u8 pad3[0x137F9 - 0x137F6];
-        u8 count;
-    } State;
-    State *s = arg0;
-
-    if (s->count > 0) {
-        if (func_8130785C(arg0, *(void **)(s->data + 0x33A4), s->count - 1)) {
+// Scrolls the pages up one, over arg1 frames; arg2 keeps the slide going from where it is.
+void func_813095C4(Fragment14RentalList *arg0, u16 arg1, s32 arg2) {
+    if (arg0->scroll > 0) {
+        if (func_8130785C(arg0, arg0->page->prev, arg0->scroll - 1)) {
             func_800226C0(1);
-            s->count--;
-            s->data = *(void **)(s->data + 0x33A4);
+            arg0->scroll--;
+            arg0->page = arg0->page->prev;
             if (arg2 != 0) {
-                s->value += arg1;
+                arg0->timer += arg1;
             } else {
-                s->value = 0;
+                arg0->timer = 0;
             }
-            s->flag = -arg1;
-            s->mode = 8;
+            arg0->delay = -arg1;
+            arg0->state = 8;
         }
     }
 }
 
-extern void func_800226C0(s32);
-void func_813096B4(void *arg0) {
-    struct S { u8 pad0[0x137B6]; s16 count; u8 gap0[0x1C]; s16 x; s16 y; u8 gap1[0x1D]; u8 state; };
-    struct S *s = arg0;
-    s16 temp_v0;
-
-    temp_v0 = s->count;
-    if (temp_v0 != 0) {
-        s->count = temp_v0 - 1;
-        s->x = -1;
-        s->y = -2;
-        s->state = 10;
+// Up: the cursor, or the pages once it is at the top.
+void func_813096B4(Fragment14RentalList *arg0) {
+    if (arg0->row != 0) {
+        arg0->row--;
+        arg0->timer = -1;
+        arg0->delay = -2;
+        arg0->state = 10;
         func_800226C0(1);
     } else {
         func_813095C4(arg0, 8, 0);
     }
 }
 
-/* mkdraft:func_81309740 begin */
-extern s32 func_8130785C(void *, void *, s32);
-extern void func_800226C0(s32);
-
-
-void func_81309740(void *arg0, s32 arg1, s32 arg2) {
-    typedef struct {
-        u8 pad[0x137A8];
-        void *value;
-        u8 gap0[0x28];
-        s16 timer;
-        s16 delay;
-        u8 gap1[0x1D];
-        u8 flag;
-        u8 gap2[3];
-        u8 count;
-    } State;
-    State *state = (State *)((u8 *)arg0);
-    if (func_8130785C(((u8 *)arg0), func_81307204(state->value, 3), (s32)(state->count + 3)) != 0) {
+// Scrolls the pages down one.
+void func_81309740(Fragment14RentalList *arg0, s32 arg1, s32 arg2) {
+    if (func_8130785C(arg0, func_81307204(arg0->page, 3), arg0->scroll + 3) != 0) {
         func_800226C0(1);
-        state->count++;
-        state->value = *(void **)((u8 *)state->value + 0x33A0);
-        state->timer = (arg2 != 0) ? (state->timer - (u16)arg1) : 0;
-        state->delay = (u16)arg1;
-        state->flag = 8;
+        arg0->scroll++;
+        arg0->page = arg0->page->next;
+        arg0->timer = (arg2 != 0) ? (arg0->timer - (u16)arg1) : 0;
+        arg0->delay = (u16)arg1;
+        arg0->state = 8;
     }
 }
-/* mkdraft:func_81309740 end */
 
-extern void func_81309740(void *, s32, s32);
-void func_81309820(void *arg0) {
-    struct unk_func_81309820 {
-        u8 unk_00000[79798];
-        s16 unk_137B6;
-        u8 unk_137B8[28];
-        s16 unk_137D4;
-        s16 unk_137D6;
-        u8 unk_137D8[29];
-        u8 unk_137F5;
-    };
-    struct unk_func_81309820 *var_a3 = arg0;
-    s16 var_v0 = var_a3->unk_137B6;
-
-    if (var_v0 < 2) {
-        var_a3->unk_137B6 = var_v0 + 1;
-        var_a3->unk_137D4 = 1;
-        var_a3->unk_137D6 = 2;
-        var_a3->unk_137F5 = 10;
+// Down: the cursor, or the pages once it is at the bottom.
+void func_81309820(Fragment14RentalList *arg0) {
+    if (arg0->row < 2) {
+        arg0->row++;
+        arg0->timer = 1;
+        arg0->delay = 2;
+        arg0->state = 10;
         func_800226C0(1);
     } else {
         func_81309740(arg0, 8, 0);
     }
 }
 
-extern void func_800226C0(s32);
-void func_813098B0(void *arg0) {
-    struct S { u8 pad0[0x137B4]; s16 count; s16 count2; u8 gap[0x41]; u8 value; };
-    struct S *s = arg0;
-
+// C-right: cycles the sort order and goes back to the top.
+void func_813098B0(Fragment14RentalList *arg0) {
     D_8009F860 += 1;
-    s->count = 0;
-    s->count2 = 0;
-    s->value = 0;
+    arg0->column = 0;
+    arg0->row = 0;
+    arg0->scroll = 0;
     if (D_8009F860 >= 4) {
         D_8009F860 = 1;
     }
@@ -1132,17 +804,15 @@ void func_813098B0(void *arg0) {
     func_800226C0(0x12);
 }
 
-extern void func_81309740(void *, s32, s32);
-extern u8 D_800CE060[];
-void func_81309928(struct State *arg0) {
-    struct State { u8 pad[0x137D0]; f32 value; u8 gap[0x10]; s32 dirty; u8 gap2[0xF]; u8 idx; };
-    u8 *record;
+// State 3: input.
+void func_81309928(Fragment14RentalList *arg0) {
+    ControllerState *controller = &D_800CE060[arg0->controller];
     u16 a1;
     s32 v1;
-    record = D_800CE060 + arg0->idx * 0x28;
-    a1 = *(u16 *)(record + 0xC);
-    arg0->value = 16.0f;
-    v1 = *(u16 *)(record + 0xC);
+
+    a1 = controller->buttonsRepeat;
+    arg0->scale = 16.0f;
+    v1 = controller->buttonsRepeat;
     if (v1 & 0x8000) { func_81308F54(arg0); }
     else if (v1 & 0x4000) { func_8130911C(arg0); }
     else if (v1 & 0x1000) { func_813091E0(arg0); }
@@ -1158,112 +828,88 @@ void func_81309928(struct State *arg0) {
     arg0->dirty = 1;
 }
 
-void func_81309ACC(u8 *arg0) {
-    *(f32 *)(arg0 + 0x137D0) = 0.0f;
+void func_81309ACC(Fragment14RentalList *arg0) {
+    arg0->scale = 0.0f;
 }
 
-extern void func_81309740(void *, s32, s32);
-extern f32 func_816092FC(void);
-extern u8 D_800CE060[];
-void func_81309AE0(void *arg0) {
-    struct State {
-        u8 pad0[0x137D4];
-        s16 current;
-        s16 target;
-        u8 padD8[0xC];
-        s32 dirty;
-        u8 padE8[0xD];
-        u8 mode;
-        u8 padF6;
-        u8 index;
-    };
-    u8 *record;
+// States 7-10: run the slide; when it ends, keep going if the button is still held.
+void func_81309AE0(Fragment14RentalList *arg0) {
+    ControllerState *controller = &D_800CE060[arg0->controller];
     s32 mode;
 
-    record = D_800CE060 + ((struct State *)arg0)->index * 0x28;
-    mode = ((struct State *)arg0)->mode;
-    if (((struct State *)arg0)->target > 0) {
-        ((struct State *)arg0)->current += func_816092FC();
-        if (((struct State *)arg0)->current >= ((struct State *)arg0)->target) {
-            ((struct State *)arg0)->mode = 3;
+    mode = arg0->state;
+    if (arg0->delay > 0) {
+        arg0->timer += func_816092FC();
+        if (arg0->timer >= arg0->delay) {
+            arg0->state = 3;
             if (mode == 8) {
-                
-                if ((*(u16 *)(record + 0xC)) & 4) {
+                if (controller->buttonsRepeat & 4) {
                     func_81309740(arg0, 2, 1);
-                } else if ((*(u16 *)(record + 0xC)) & 0x400) {
+                } else if (controller->buttonsRepeat & 0x400) {
                     func_81309740(arg0, 8, 1);
                 }
             }
             if (mode == 7) {
-                if (*(u16 *)(record + 6) & 0x10) {
+                if (controller->buttonsHeld & 0x10) {
                     func_8130924C(arg0);
                 }
             }
         }
     } else {
-        ((struct State *)arg0)->current = ((struct State *)arg0)->current - func_816092FC();
-        if (((struct State *)arg0)->current <= ((struct State *)arg0)->target) {
-            ((struct State *)arg0)->mode = 3;
+        arg0->timer = arg0->timer - func_816092FC();
+        if (arg0->timer <= arg0->delay) {
+            arg0->state = 3;
             if (mode == 8) {
-                
-                if ((*(u16 *)(record + 0xC)) & 8) {
+                if (controller->buttonsRepeat & 8) {
                     func_813095C4(arg0, 2, 1);
-                } else if ((*(u16 *)(record + 0xC)) & 0x800) {
+                } else if (controller->buttonsRepeat & 0x800) {
                     func_813095C4(arg0, 8, 1);
                 }
             }
             if (mode == 7) {
-                if (*(u16 *)(record + 6) & 0x20) {
+                if (controller->buttonsHeld & 0x20) {
                     func_81309394(arg0);
                 }
             }
         }
     }
-    ((struct State *)arg0)->dirty = 1;
+    arg0->dirty = 1;
 }
 
-void func_81309D00(u32 arg0)
-{
-    int new_var;
-    u8 *p = (u8 *)((u32)arg0);
-    u8 v = p[0x137FA];
+void func_81309D00(Fragment14RentalList *arg0) {
+    u8 v = arg0->nextState;
 
-    if (v)
-    {
-        p[0x137F5] = v;
-        new_var = 0x137FA;
-        if (0) { }
-        p[new_var] = 0;
+    if (v) {
+        arg0->state = v;
+        arg0->nextState = 0;
     }
 }
 
-extern f32 func_816092FC(void);
-void func_81309D34(void *arg0) {
-    struct S { u8 pad[0x137D0]; f32 value; };
-    struct T { u8 pad[0x137F5]; u8 state; };
-    struct U { u8 pad[0x137E4]; s32 flag; };
-    struct S *s = (struct S *)arg0;
-    s->value += func_816092FC();
-    if (s->value <= 0.0f) s->value = 0.0f;
-    else if (s->value >= 16.0f) { s->value = 16.0f; ((struct T *)arg0)->state = 4; }
-    ((struct U *)arg0)->flag = 1;
+// State 5: open.
+void func_81309D34(Fragment14RentalList *arg0) {
+    arg0->scale += func_816092FC();
+    if (arg0->scale <= 0.0f) {
+        arg0->scale = 0.0f;
+    } else if (arg0->scale >= 16.0f) {
+        arg0->scale = 16.0f;
+        arg0->state = 4;
+    }
+    arg0->dirty = 1;
 }
 
-extern f32 func_816092FC(void);
-void func_81309DD8(void *arg0) {
-    struct S { u8 pad0[0x137D0]; f32 value; u8 gap0[0x10]; s32 status; u8 gap1[0xD]; u8 state; };
-    struct S *s = arg0;
-    f32 temp_fv1;
+// State 6: close.
+void func_81309DD8(Fragment14RentalList *arg0) {
+    f32 scale;
 
-    s->value = (f32)(s->value - func_816092FC());
-    temp_fv1 = s->value;
-    if (temp_fv1 <= 0.0f) {
-        s->state = 2;
-        s->value = 0.0f;
-    } else if (temp_fv1 >= 16.0f) {
-        s->value = 16.0f;
+    arg0->scale = (f32)(arg0->scale - func_816092FC());
+    scale = arg0->scale;
+    if (scale <= 0.0f) {
+        arg0->state = 2;
+        arg0->scale = 0.0f;
+    } else if (scale >= 16.0f) {
+        arg0->scale = 16.0f;
     }
-    s->status = 1;
+    arg0->dirty = 1;
 }
 
 f32 func_81309E80(f32 arg0) {
@@ -1276,99 +922,97 @@ f32 func_81309E80(f32 arg0) {
     return result;
 }
 
-extern f32 func_816092FC(void);
-void func_81309EB0(void *arg0) {
-    struct S { u8 pad[0x137C0]; f32 x; u8 pad4[4]; f32 y; u8 pad10[0x10]; s32 fy; s32 fx; };
-    struct S *s = arg0;
-    f32 dummy, tx, ty, step;
-    tx = s->fx ? D_81311F90 : 0.0f;
-    ty = s->fy ? D_81311F90 : 0.0f;
+// Eases the deck arrows out (x: left, y: right) after a deck change and back in.
+void func_81309EB0(Fragment14RentalList *arg0) {
+    f32 tx, ty, step;
+
+    tx = arg0->unk_137E0 ? D_81311F90 : 0.0f;
+    ty = arg0->unk_137DC ? D_81311F90 : 0.0f;
     step = func_816092FC() * D_81311F9C;
-    if (func_81309E80(s->y - ty) < step) {
-        s->y = ty;
-        s->fy = 0;
-    } else if (ty < s->y) {
-        s->y -= step;
+    if (func_81309E80(arg0->y - ty) < step) {
+        arg0->y = ty;
+        arg0->unk_137DC = 0;
+    } else if (ty < arg0->y) {
+        arg0->y -= step;
     } else {
-        s->y += step;
+        arg0->y += step;
     }
-    if (func_81309E80(s->x - tx) < step) {
-        s->x = tx;
-        s->fx = 0;
-    } else if (tx < s->x) {
-        s->x -= step;
+    if (func_81309E80(arg0->x - tx) < step) {
+        arg0->x = tx;
+        arg0->unk_137E0 = 0;
+    } else if (tx < arg0->x) {
+        arg0->x -= step;
     } else {
-        s->x += step;
+        arg0->x += step;
     }
 }
 
-extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
 extern void func_81606E84(s16 *, s32, s32, f32, s32);
-#define ST(t, off) (*(t *)((u8 *)arg0 + (off)))
 
-void func_8130A044(void *arg0, void *arg1) {
-    s32 pad0[2];
+void func_8130A044(Fragment14RentalList *arg0, void *arg1) {
     s32 dirty;
     s32 prev;
     s32 mode;
-    s32 pad1;
-    s16 pos[2];
-    s32 pad2;
+    s16 pos[4]; // PORT: func_81306F74 writes a whole rectangle (retail declares two s16s)
     s32 x;
     s32 y;
     s16 rect[4];
 
     dirty = 0;
     prev = D_8009F860;
-    mode = ST(u8, 0x137F5);
-    switch (ST(u8, 0x137F5)) {
-        case 1:
-        case 2:
-            func_81309ACC(arg0);
-            return;
-        case 4:
-            func_81309D00((u32)arg0);
-            break;
-        case 5:
-            func_81309D34(arg0);
-            dirty = 1;
-            break;
-        case 6:
-            func_81309DD8(arg0);
-            dirty = 1;
-            break;
-        case 3:
-            func_81309928(arg0);
-            dirty = 1;
-            break;
-        case 11:
-            func_81308E3C(arg0);
-            break;
-        case 7:
-        case 8:
-        case 9:
-        case 10:
-            func_81309AE0(arg0);
-            dirty = 1;
-            break;
+    mode = arg0->state;
+    switch (arg0->state) {
+    case 1:
+    case 2:
+        func_81309ACC(arg0);
+        return;
+    case 4:
+        func_81309D00(arg0);
+        break;
+    case 5:
+        func_81309D34(arg0);
+        dirty = 1;
+        break;
+    case 6:
+        func_81309DD8(arg0);
+        dirty = 1;
+        break;
+    case 3:
+        func_81309928(arg0);
+        dirty = 1;
+        break;
+    case 11:
+        func_81308E3C(arg0);
+        break;
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+        func_81309AE0(arg0);
+        dirty = 1;
+        break;
     }
     func_81309EB0(arg0);
-    if (dirty == 0 && ST(s32, 0x137E4) != 0) {
+    if (dirty == 0 && arg0->dirty != 0) {
         dirty = 1;
-        ((F8130A044_State *)arg0)->unk_137E4 = 0;
+        arg0->dirty = 0;
     }
     func_81306F74(arg0, pos);
     x = pos[0];
     y = pos[1];
     if (func_81307228(arg0) != 0) {
-        func_81600A34(arg1, (void *)0x54455854, ST(u8, 0x137F5) == 7 || prev != D_8009F860 || mode != ST(u8, 0x137F5), x - 0x2F, y - 0x37, 0x280, 0x10);
+        func_81600A34(arg1, (void *)0x54455854, arg0->state == 7 || prev != D_8009F860 || mode != arg0->state,
+                      x - 0x2F, y - 0x37, 0x280, 0x10);
     }
-    func_81600A34(arg1, (void *)0x424F5853, 0, ((ST(s32, 0x137E8) != 0) ? 0x30 : 0x57) + x, func_81306F20(arg0) + y - 0x20, (ST(s32, 0x137E8) != 0) ? 0x1C4 : 0x178, 0x17);
-    func_81600A34(arg1, (void *)0x4C5F4254, 0, (s32)((f32)(((ST(s32, 0x137E8) != 0) ? 7 : 0x2E) + x) - ST(f32, 0x137C0)), func_81306F20(arg0) + y - 0x23, 0x20, 0x18);
-    func_81600A34(arg1, (void *)0x525F4254, 0, (s32)(ST(f32, 0x137C8) + (f32)(((ST(s32, 0x137E8) != 0) ? 0x1F9 : 0x1D4) + x)), func_81306F20(arg0) + y - 0x23, 0x20, 0x18);
-    ((F8130A044_State *)arg0)->unk_137BC = ST(f32, 0x137BC) + ((f32)ST(u8, 0x137F4) - ST(f32, 0x137BC)) * 0.4f;
-    func_81606E84(rect, ((ST(s32, 0x137E8) != 0) ? 0x30 : 0x57) + x, func_81306F20(arg0) + y - 0x20, ST(f32, 0x137BC), ST(s32, 0x137E8));
+    func_81600A34(arg1, (void *)0x424F5853, 0, ((arg0->unk_137E8 != 0) ? 0x30 : 0x57) + x,
+                  func_81306F20(arg0) + y - 0x20, (arg0->unk_137E8 != 0) ? 0x1C4 : 0x178, 0x17);
+    func_81600A34(arg1, (void *)0x4C5F4254, 0, (s32)((f32)(((arg0->unk_137E8 != 0) ? 7 : 0x2E) + x) - arg0->x),
+                  func_81306F20(arg0) + y - 0x23, 0x20, 0x18);
+    func_81600A34(arg1, (void *)0x525F4254, 0, (s32)(arg0->y + (f32)(((arg0->unk_137E8 != 0) ? 0x1F9 : 0x1D4) + x)),
+                  func_81306F20(arg0) + y - 0x23, 0x20, 0x18);
+    arg0->unk_137BC = arg0->unk_137BC + ((f32)arg0->deck - arg0->unk_137BC) * 0.4f;
+    func_81606E84(rect, ((arg0->unk_137E8 != 0) ? 0x30 : 0x57) + x, func_81306F20(arg0) + y - 0x20, arg0->unk_137BC,
+                  arg0->unk_137E8);
     func_81600A34(arg1, (void *)0x494E4449, 0, rect[0], rect[1], rect[2], rect[3]);
     func_81600A34(arg1, arg0, dirty, x, y, 0x224, 0x9F);
 }
-#undef ST

@@ -188,10 +188,12 @@ void *func_8003F54C(void *arg0) {
 extern s32 HAL_Strcmp(const s8 *, const s8 *);
 extern s16 func_8004B920(s32 arg0, s32 arg1);
 extern char *func_80060F68(char *arg0, char *arg1);
-extern s32 func_800625E0(s32 arg0, s32 arg1);
+extern char *func_800625E0(char *arg0, s32 arg1);
 
 
-ColorAdjustment *func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *arg1) {
+// The tint for a Pokemon's icon: a hue shift from its species, nickname and trainer name. PORT: returns the struct by
+// value; IDO passes the result through a hidden pointer, which the callers' by-value declarations did not.
+ColorAdjustment func_8003F5AC(unk_func_8003F5AC_arg1 *arg1) {
     char sp50[0x10];
     char sp40[0x10];
     ColorAdjustment sp3C;
@@ -204,7 +206,7 @@ ColorAdjustment *func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *ar
     sp3A = func_8004B920(arg1->species, 0);
     sp38 = func_8004B920(arg1->species, 1);
     sp3C.raw = 0;
-    func_800625E0((s32)sp50, arg1->species);
+    func_800625E0((char *)sp50, arg1->species);
     func_80060F68(sp40, (char *)arg1->unk_34);
     if (arg1->species != 0xEB && HAL_Strcmp((const s8 *)sp40, (const s8 *)sp50) != 0) {
         var_a0 = ((arg1->unk_06 >> 8) & 0xFF) + (arg1->unk_06 & 0xFF);
@@ -223,15 +225,14 @@ ColorAdjustment *func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *ar
         }
         sp3C.unk_00 = ((((sp38 - sp3A) << 6) * var_a0) / 255) + (sp3A << 6);
     }
-    *arg0 = sp3C;
-    return arg0;
+    return sp3C;
 }
 /* mkdraft:func_8003F5AC end */
 
 /* mkdraft:func_8003F6E0 begin */
 extern s16 func_8004B920(s32 arg0, s32 arg1);
 extern char *func_80060F68(char *arg0, char *arg1);
-extern s32 func_800625E0(s32 arg0, s32 arg1);
+extern char *func_800625E0(char *arg0, s32 arg1);
 extern s32 HAL_Strcmp(const s8 *a, const s8 *b);
 
 
@@ -248,7 +249,7 @@ SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
     low = func_8004B920(arg2, 0);
     high = func_8004B920(arg2, 1);
     result.raw = 0;
-    func_800625E0((s32)speciesName, arg1[0]);
+    func_800625E0((char *)speciesName, arg1[0]);
     storedName = (s8 *)(arg1 + 0x34);
     func_80060F68(nickname, storedName);
     if (arg1[0] != 0xEB && HAL_Strcmp(nickname, speciesName) != 0) {
@@ -306,7 +307,7 @@ s32 func_8003F970(s32 arg0, u16 arg1) {
 s32 SceneObject_SetModelVariant(u8 *object, s32 kind, u16 value) {
     s32 result = 0;
     if (object != NULL) {
-        object[0xA6] = func_8003F970(kind, value);
+        ((S1_unk_D_86002F58_004_000 *)object)->poolIndex = func_8003F970(kind, value); // PORT: typed (was object[0xA6])
         result = 1;
     }
     return result;

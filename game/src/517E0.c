@@ -380,7 +380,7 @@ void func_80051830(void *arg0, void *arg1) {
     (*(u16 *)((u8 *)(arg0) + (0x26))) = (u16) (*(u16 *)((u8 *)(arg0) + (0x28)));
 }
 
-extern void func_800615D0(void *arg0, void *arg1); void func_80051864(s32 a0,s32 a1){func_800615D0(a1,a0);} // PORT: as defined in game/src/615D0.c
+extern void func_800615D0(void *arg0, void *arg1); void func_80051864(void *a0, void *a1){func_800615D0(a1,a0);} // PORT: as defined in game/src/615D0.c
 
 void func_80051890(u8 *arg0, u8 *arg1) {
     u8 *temp_a3 = arg0;
@@ -1286,7 +1286,7 @@ void func_80053E08(u8 *arg0, u8 *arg1) {
     var_s2 = arg1 + 0x10;
     *(u16 *)(arg1 + 0xC) = *(u16 *)(arg0 + 0xC);
     do {
-        func_80051864((s32)var_s0, (s32)var_s2);
+        func_80051864((void *)var_s0, (void *)var_s2);
         var_s1 += 0x3C;
         var_s0 += 0x58;
         var_s2 += 0x3C;
@@ -1320,10 +1320,10 @@ s32 func_80053F04(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
     if ((arg2 < count) || ((arg2 == count) && (arg2 < capacity))) {
         switch (arg0) {
         case 0x10:
-            func_80051864((s32)arg3, (s32)(func_80050E88(0, D_800972C0, arg1) + arg2 * 0x3C + 0x10));
+            func_80051864((void *)arg3, (void *)(func_80050E88(0, D_800972C0, arg1) + arg2 * 0x3C + 0x10));
             break;
         case 0x11:
-            func_80051864((s32)arg3, (s32)(func_80050F60(0, arg1) + arg2 * 0x3C + 0x20));
+            func_80051864((void *)arg3, (void *)(func_80050F60(0, arg1) + arg2 * 0x3C + 0x20));
             break;
         case 0x12:
             entry = (u8 *)func_80051028(0, arg1);
@@ -1611,7 +1611,7 @@ void func_80054AF4(s32 arg0) {
 
 extern s32 func_80050D20(s32 arg0, s32 arg1);
 // PORT: func_800511A4 is defined above with host types
-extern void func_80051864(s32 a0,s32 a1);
+extern void func_80051864(void *a0, void *a1);
 void func_80054B7C(u8 *arg0, u8 *arg1, s32 arg2) {
     u8 *temp_v0;
     u8 *var_s0;
@@ -1623,7 +1623,7 @@ void func_80054B7C(u8 *arg0, u8 *arg1, s32 arg2) {
         *(Header54B7C *)(temp_v0 + 2) = *(Header54B7C *)arg0;
         *(u16 *)(temp_v0 + 0x22) = arg2;
         for (var_s1 = 0; var_s1 < arg2; var_s1++) {
-            func_80051864((s32)(arg1 + var_s1 * 0x58), (s32)(temp_v0 + 0x24 + var_s1 * 0x3C));
+            func_80051864((void *)(arg1 + var_s1 * 0x58), (void *)(temp_v0 + 0x24 + var_s1 * 0x3C));
         }
     }
 }

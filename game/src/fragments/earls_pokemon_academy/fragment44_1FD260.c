@@ -512,7 +512,7 @@ void func_8AF102AC(s16 x, s16 y, u8 *image) { \
 }
 
 struct B4410State;
-extern s32 func_8004410C(struct B4410State *, s32);
+extern u8 *func_8004410C(struct B4410State *, s32); // PORT: returns the icon image (44300.c)
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 

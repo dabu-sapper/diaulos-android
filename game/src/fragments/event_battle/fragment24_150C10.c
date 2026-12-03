@@ -2,7 +2,7 @@
 #include "fragment24.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-s32 func_800718B8(s32);
+// PORT: func_800718B8 is declared in port_types.h
 
 
 
@@ -233,7 +233,7 @@ s32 func_82B01254(void *arg0, s32 arg1) {
     return 0;
 }
 
-extern s32 func_80071CD0(s32, s32);
+extern s32 func_80071CD0(u8 *, s32); // PORT: the bit array is a pointer
 extern s32 func_80071210(u8 *);
 extern s32 func_80071230(u8 *);
 extern s32 func_80071890(void *, s32);
@@ -260,7 +260,7 @@ s32 TeamRules_ValidateSelection(s16 *per_mon, s16 *team_error, u8 *rules, s32 co
             record = i * 88 + (u8 *)records;
             species = record[0];
             if (species != 0) {
-                if (((record[30]) & 1) || func_80071CD0((s32)(rules + 0x14), species - 1) == 0) {
+                if (((record[30]) & 1) || func_80071CD0((u8 *)(rules + 0x14), species - 1) == 0) {
                     flags = 1;
                 }
                 if (func_82B01254(rules, (record[29])) == 0) flags |= 2;

@@ -1730,7 +1730,7 @@ void func_8413D37C(void);
 void func_8413D6D4(u8 *arg0, u8 *arg1);
 void Battle_InitializeSideDisplayStates(void);
 void BattleSnapshot_InitializeBuffer(void);
-u8 func_8413E2EC(s32 arg0, s32 arg1);
+u8 func_8413E2EC(s32 arg0, u8 *arg1);
 void func_8413E63C(u16 arg0, u16 arg1, u16 arg2, u16 arg3);
 void func_8413E6B8(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
 void func_8413E728(u8 arg0);

@@ -1878,7 +1878,7 @@ void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, s32 arg4) {
     }
 }
 
-extern s32 func_800625E0(s32, s32);
+extern char *func_800625E0(char *, s32);
 extern s32 HAL_Strcmp(const s8 *, const s8 *);
 extern void func_800495F8(s32, s32, s32, void *, ...);
 extern s32 func_80064474(u8, u16);
@@ -1888,7 +1888,7 @@ void BattleUi_DrawNameLabel(u16 x, u16 y, u8 kind, u16 id, char *name) {
     color = func_80064474(kind, id);
     if (name != NULL) {
         if (kind == 29 || kind == 32) {
-            if (HAL_Strcmp((s8 *)name, (s8 *)func_800625E0((s32)buf, kind)) == 0) {
+            if (HAL_Strcmp((s8 *)name, (s8 *)func_800625E0((char *)buf, kind)) == 0) {
                 func_800495F8(x, y, 1, name);
                 return;
             }
@@ -2057,7 +2057,7 @@ extern s32 *func_80062CE0(u8 arg0);// PORT: as defined in game/src/638E0.c
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern s32 *func_800635E0(u8);
-extern s32 func_800647C8(u8);
+extern char *func_800647C8(u8);
 
 // Draws the selected party Pokemon panel: the text blob at pokemon+0x34, one
 // row per move slot, then the name label and image at +1,+1 in dark gray and

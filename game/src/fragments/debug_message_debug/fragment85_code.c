@@ -716,7 +716,7 @@ void *func_8FD01AB8(u8 arg0) {
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern s32 *func_80062CE0(u8);
 extern s32 *func_800635E0(u8);
-extern s32 func_80063270(u8);
+extern char *func_80063270(u8);
 extern s32 Type_ChartIndexToId(s32);
 extern void *func_8FD01AB8(u8);
 void func_8FD01B90(void) {

@@ -1,6 +1,10 @@
 #include "global.h"
 #include "fragment6.h"
 
+// PORT: the state and the context, defined in C (see fragment6.h)
+Fragment6State D_831039B0;
+void *D_83103CA4;
+
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void* func_81600E28(void*, s32, s32);
 
@@ -50,28 +54,25 @@ s32 func_83100020(void) {
 
 extern s32 func_80054AA0(s32);
 void func_831000FC(void *arg0) {
+    Fragment6State *state = arg0; // PORT: typed
     s32 i;
     s32 count;
 
     count = 0;
     for (i = 0; i != 0x1E; i++) {
         if ((i < 3) || (func_80054AA0(D_831038E0[i]) != 0)) {
-            ((u8 *)arg0 + count)[0xAC] = i;
+            state->available[count] = i;
             count++;
         }
     }
-    ((u8 *)arg0)[0xCB] = count;
+    state->availableCount = count;
     while (count < 0x1E) {
         count++;
-        *(s8 *)((u8 *)arg0 + count + 0xAB) = -1;
+        state->available[count - 1] = -1;
     }
 }
 
 /* mkdraft:func_831001A8 begin */
-extern void *D_80087200;
-extern void *D_80087204;
-extern void *D_80087208;
-extern void *D_8008720C;
 
 #ifndef M2C_FIELD /* mkdraft: m2c --valid-syntax helpers */
 #define M2C_UNK s32
@@ -90,7 +91,9 @@ extern void *D_8008720C;
 #endif
 
 
-void func_831001A8(u8 *arg0) {
+// PORT: the masks' 1 << (n + 31) shifts are written (n + 31) & 0x1F: MIPS shifts by the count's low five bits, and
+// in C a count of 32 or more is undefined (clang folded the draw side's tests to 0, so masked entries drew as enabled).
+void func_831001A8(Fragment6State *arg0) {
     s32 var_a1;
     s32 var_a1_3;
     s32 var_a1_2;
@@ -98,100 +101,96 @@ void func_831001A8(u8 *arg0) {
     s32 var_v1;
     s32 temp_v0;
     u8 temp_v1;
-    void *temp_a1;
-    void *temp_a1_2;
-    void *temp_a1_3;
-    void *temp_a1_4;
 
-    var_v0 = arg0[0x1D];
-    temp_v0 = arg0[0x1D];
+    var_v0 = arg0->header.unk_1D;
+    temp_v0 = arg0->header.unk_1D;
 
-    *(s32 *)(arg0 + 0x58) = -1;
-    var_a1 = arg0[0xCB] - arg0[0x43];
+    arg0->unk_58 = -1;
+    var_a1 = arg0->availableCount - arg0->config.unk_07;
     if (var_a1 + 2 >= 2) {
-        *(s32 *)(arg0 + 0x58) &= 0xFFFFFFFE; // FAKE: an all-ones mask; written as ~1 the region scores 1435
+        arg0->unk_58 &= 0xFFFFFFFE; // FAKE: an all-ones mask; written as ~1 the region scores 1435
     }
-    var_a1_3 = arg0[0xCB] - arg0[0x43];
+    var_a1_3 = arg0->availableCount - arg0->config.unk_07;
     if (var_a1_3 > 0) {
-        *(s32 *)(arg0 + 0x58) &= 0xFFFFFFFD; // FAKE: an all-ones mask; written as ~2 the region scores 1435
+        arg0->unk_58 &= 0xFFFFFFFD; // FAKE: an all-ones mask; written as ~2 the region scores 1435
     }
     var_v1 = 3;
     do { // FAKE: loop around body, but without an explicit head
-        var_a1_2 = arg0[0xCB] - arg0[0x43]; // FAKE: redundant reach-around load
+        var_a1_2 = arg0->availableCount - arg0->config.unk_07; // FAKE: redundant reach-around load
         if (var_v1 < var_a1_2 + 2) {
-            *(s32 *)(arg0 + 0x58) &= ~(1 << (var_v1 + 31));
+            arg0->unk_58 &= ~(1 << ((var_v1 + 31) & 0x1F));
     }
-        var_a1_2 = arg0[0xCB] - arg0[0x43];
+        var_a1_2 = arg0->availableCount - arg0->config.unk_07;
         if (var_a1_2 >= var_v1) {
-            *(s32 *)(arg0 + 0x58) &= ~(1 << var_v1); // FAKE: same mask pair on back-to-back lines
+            arg0->unk_58 &= ~(1 << var_v1); // FAKE: same mask pair on back-to-back lines
         }
-        var_a1_2 = arg0[0xCB] - arg0[0x43];
+        var_a1_2 = arg0->availableCount - arg0->config.unk_07;
         if (var_v1 < var_a1_2) {
-            *(s32 *)(arg0 + 0x58) &= ~(1 << (var_v1 + 1));
+            arg0->unk_58 &= ~(1 << (var_v1 + 1));
         }
-        var_a1_2 = arg0[0xCB] - arg0[0x43];
+        var_a1_2 = arg0->availableCount - arg0->config.unk_07;
         if (var_v1 < var_a1_2 - 1) {
-            *(s32 *)(arg0 + 0x58) &= ~(1 << (var_v1 + 2));
+            arg0->unk_58 &= ~(1 << (var_v1 + 2));
         }
         var_v1 += 4;
     } while (var_v1 != 11);
 
-    if ((s32)arg0[0x1F] >= 2) {
-        *(s32 *)(arg0 + 0x54) = ~(1 << (arg0[0x41] + 0x1F));
+    if ((s32)arg0->header.unk_1F >= 2) {
+        arg0->unk_54 = ~(1 << ((arg0->config.unk_05 + 0x1F) & 0x1F));
     } else {
-        M2C_FIELD(arg0, s32 *, 0x54) = 0;
+        arg0->unk_54 = 0;
     }
-    if ((s32) M2C_FIELD(arg0, u8 *, 0x1F) >= 3) {
-        M2C_FIELD(arg0, s32 *, 0x50) = (s32) ~(1 << (M2C_FIELD(arg0, u8 *, 0x42) + 0x1F));
+    if ((s32) arg0->header.unk_1F >= 3) {
+        arg0->unk_50 = (s32) ~(1 << ((arg0->config.unk_06 + 0x1F) & 0x1F));
     } else {
-        M2C_FIELD(arg0, s32 *, 0x50) = 0;
+        arg0->unk_50 = 0;
     }
-    if ((D_80087200 == NULL) || (temp_a1 = M2C_FIELD(D_80087200, void **, 0x20), (temp_a1 == NULL)) || (M2C_FIELD(temp_a1, u8 *, 3) != 0)) {
-        M2C_FIELD(arg0, s32 *, 0x54) = (s32) (M2C_FIELD(arg0, s32 *, 0x54) | 0xF);
-        M2C_FIELD(arg0, s32 *, 0x50) = (s32) M2C_FIELD(arg0, s32 *, 0x50); // FAKE: self-assign; without it the differ scores 730
+    if ((D_80087200 == NULL) || (D_80087200->status == NULL) || (D_80087200->status->err_no != 0)) {
+        arg0->unk_54 = (s32) (arg0->unk_54 | 0xF);
+        arg0->unk_50 = (s32) arg0->unk_50; // FAKE: self-assign; without it the differ scores 730
     }
-    if ((D_80087204 == NULL) || (temp_a1_2 = M2C_FIELD(D_80087204, void **, 0x20), (temp_a1_2 == NULL)) || (M2C_FIELD(temp_a1_2, u8 *, 3) != 0)) {
-        M2C_FIELD(arg0, s32 *, 0x54) = (s32) (M2C_FIELD(arg0, s32 *, 0x54) | 2);
-        M2C_FIELD(arg0, s32 *, 0x50) = (s32) (M2C_FIELD(arg0, s32 *, 0x50) | 0x32);
+    if ((D_80087204 == NULL) || (D_80087204->status == NULL) || (D_80087204->status->err_no != 0)) {
+        arg0->unk_54 = (s32) (arg0->unk_54 | 2);
+        arg0->unk_50 = (s32) (arg0->unk_50 | 0x32);
     }
-    if ((D_80087208 == NULL) || (temp_a1_3 = M2C_FIELD(D_80087208, void **, 0x20), (temp_a1_3 == NULL)) || (M2C_FIELD(temp_a1_3, u8 *, 3) != 0)) {
-        M2C_FIELD(arg0, s32 *, 0x54) = (s32) (M2C_FIELD(arg0, s32 *, 0x54) | 4);
-        M2C_FIELD(arg0, s32 *, 0x50) = (s32) (M2C_FIELD(arg0, s32 *, 0x50) | 0x54);
+    if ((D_80087208 == NULL) || (D_80087208->status == NULL) || (D_80087208->status->err_no != 0)) {
+        arg0->unk_54 = (s32) (arg0->unk_54 | 4);
+        arg0->unk_50 = (s32) (arg0->unk_50 | 0x54);
     }
-    if ((D_8008720C == NULL) || (temp_a1_4 = M2C_FIELD(D_8008720C, void **, 0x20), (temp_a1_4 == NULL)) || (M2C_FIELD(temp_a1_4, u8 *, 3) != 0)) {
-        M2C_FIELD(arg0, s32 *, 0x54) = (s32) (M2C_FIELD(arg0, s32 *, 0x54) | 8);
-        M2C_FIELD(arg0, s32 *, 0x50) = (s32) (M2C_FIELD(arg0, s32 *, 0x50) | 0x68);
+    if ((D_8008720C == NULL) || (D_8008720C->status == NULL) || (D_8008720C->status->err_no != 0)) {
+        arg0->unk_54 = (s32) (arg0->unk_54 | 8);
+        arg0->unk_50 = (s32) (arg0->unk_50 | 0x68);
     }
     if ((s32) temp_v0 > 0) {
-        temp_v1 = M2C_FIELD(arg0, u8 *, 0x41);
+        temp_v1 = arg0->config.unk_05;
         switch (temp_v1) {                          /* irregular */
         case 1:
-            M2C_FIELD(arg0, s32 *, 0x50) = (s32) M2C_FIELD(arg0, s32 *, 0x50); // FAKE: self-assign; without it the differ scores 625
+            arg0->unk_50 = (s32) arg0->unk_50; // FAKE: self-assign; without it the differ scores 625
             break;
         case 2:
-            M2C_FIELD(arg0, s32 *, 0x50) = (s32) (M2C_FIELD(arg0, s32 *, 0x50) | 0x32);
+            arg0->unk_50 = (s32) (arg0->unk_50 | 0x32);
             break;
         case 3:
-            M2C_FIELD(arg0, s32 *, 0x50) = (s32) (M2C_FIELD(arg0, s32 *, 0x50) | 0x54);
+            arg0->unk_50 = (s32) (arg0->unk_50 | 0x54);
             break;
         case 4:
-            M2C_FIELD(arg0, s32 *, 0x50) = (s32) (M2C_FIELD(arg0, s32 *, 0x50) | 0x68);
+            arg0->unk_50 = (s32) (arg0->unk_50 | 0x68);
             break;
         }
     }
-    M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    arg0->unk_48 = 0;
     if ((s32) temp_v0 < 2) {
-        if ((((s32) M2C_FIELD(arg0, u8 *, 0x41) >= 2) && !(~M2C_FIELD(arg0, s32 *, 0x50) & 0x70)) || ((M2C_FIELD(arg0, u8 *, 0x41) == 1) && !(~M2C_FIELD(arg0, s32 *, 0x50) & 0xF))) {
-            M2C_FIELD(arg0, s32 *, 0x48) = -2;
+        if ((((s32) arg0->config.unk_05 >= 2) && !(~arg0->unk_50 & 0x70)) || ((arg0->config.unk_05 == 1) && !(~arg0->unk_50 & 0xF))) {
+            arg0->unk_48 = -2;
         }
     } else if ((s32) temp_v0 >= 5) {
-        M2C_FIELD(arg0, s32 *, 0x48) = (s32) ~(1 << (M2C_FIELD(arg0, u8 *, 0x3E) + 0x1F));
-    } else if (((s32) M2C_FIELD(arg0, u8 *, 0x42) >= 5) ^ ((s32) M2C_FIELD(arg0, u8 *, 0x41) >= 2)) {
-        M2C_FIELD(arg0, s32 *, 0x48) = -2;
+        arg0->unk_48 = (s32) ~(1 << ((arg0->config.mode + 0x1F) & 0x1F));
+    } else if (((s32) arg0->config.unk_06 >= 5) ^ ((s32) arg0->config.unk_05 >= 2)) {
+        arg0->unk_48 = -2;
     }
-    M2C_FIELD(arg0, s32 *, 0x4C) = -2;
-    for (var_v0 = 1; var_v0 < (s32) M2C_FIELD(arg0, u8 *, 0x2EC); var_v0++) {
-        M2C_FIELD(arg0, s32 *, 0x4C) &= ~(1 << var_v0);
+    arg0->unk_4C = -2;
+    for (var_v0 = 1; var_v0 < (s32) arg0->savedCount; var_v0++) {
+        arg0->unk_4C &= ~(1 << var_v0);
     }
 }
 /* mkdraft:func_831001A8 end */
@@ -201,114 +200,109 @@ extern s8 Deck_ReadEntries(void *, s32, u8 *);
 extern void func_80062304(u8 *);
 extern void func_800226C0(s32);
 void func_83100584(void *arg0) {
+    Fragment6State *state = arg0; // PORT: typed
     u8 *sp18;
     u8 *temp_v0;
 
     temp_v0 = func_8006218C(0x18, 0, 0, 0);
     if (temp_v0 != NULL) {
         sp18 = temp_v0;
-        ((u8 *)arg0)[0x2EC] = Deck_ReadEntries((u8 *)arg0 + 0xCC, 8, temp_v0);
+        state->savedCount = Deck_ReadEntries(state->saved, 8, temp_v0);
         func_80062304(sp18);
         return;
     }
-    ((u8 *)arg0)[0x2EC] = 0;
+    state->savedCount = 0;
 }
 
 extern void func_800226C0(s32);
-void func_831005F0(void *arg0, void *arg1) {
-    *(Copy831005F0 *)((u8 *)arg0 + 0x68) = *(Copy831005F0 *)arg1;
-    ((u8 *)arg0)[0x64] = 1;
+void func_831005F0(Fragment6State *arg0, void *arg1) {
+    arg0->rules = *(BattleRules *)arg1; // PORT: typed
+    arg0->unk_64 = 1;
     func_800226C0(0xD2);
 }
 
 /* The two "(0, x)" comma expressions are operand-order controls: without
  * them two addu operands come out swapped. */
 
-extern s32 func_800718B8(s32);
+// PORT: func_800718B8 is declared in port_types.h
 
 
+// Fills in the setup record from the screen's choices (arg1: cancelled) and closes the screen.
+// PORT: rewritten over FreeBattleSetup (the record's flags are an N64 bitfield word: FreeBattleSetup_Set*).
 void func_8310065C(void *arg0, s32 arg1) {
-    u8 *base;
+    Fragment6State *base = arg0;
+    FreeBattleSetup *h = base->setup;
     s32 flag;
-    Hdr8310065C *h;
 
-    base = arg0;
-    h = *((Hdr8310065C **)(base + 0x38));
-    h->b0 = arg1;
-    flag = base[0x41] >= 2;
+    FreeBattleSetup_SetCancelled(h, arg1);
+    flag = base->config.unk_05 >= 2;
     if (!flag) {
-        flag = base[0x42] >= 5;
+        flag = base->config.unk_06 >= 5;
     }
-    h = *((Hdr8310065C **)(base + 0x38));
-    h->c7 = flag;
-    (*((Hdr8310065C **)(base + 0x38)))->f54 = 0;
-    if (base[0x41] == 1) {
-        (*((Hdr8310065C **)(base + 0x38)))->f55 = -2;
+    FreeBattleSetup_SetBF08(h, flag);
+    h->unk_54 = 0;
+    if (base->config.unk_05 == 1) {
+        h->unk_55 = -2;
     } else {
-        (*((Hdr8310065C **)(base + 0x38)))->f55 = base[0x41] - 1;
+        h->unk_55 = base->config.unk_05 - 1;
     }
-    if (base[0x42] == 1) {
-        (*((Hdr8310065C **)(base + 0x38)))->f56 = -1;
-        (*((Hdr8310065C **)(base + 0x38)))->f57 = -2;
-    } else if (base[0x42] < 5) {
-        (*((Hdr8310065C **)(base + 0x38)))->f56 = base[0x42] - 1;
-        (*((Hdr8310065C **)(base + 0x38)))->f57 = -2;
-    } else if (base[0x42] == 5) {
-        (*((Hdr8310065C **)(base + 0x38)))->f56 = 1;
-        (*((Hdr8310065C **)(base + 0x38)))->f57 = 2;
-    } else if (base[0x42] == 6) {
-        (*((Hdr8310065C **)(base + 0x38)))->f56 = 1;
-        (*((Hdr8310065C **)(base + 0x38)))->f57 = 3;
-    } else if (base[0x42] == 7) {
-        (*((Hdr8310065C **)(base + 0x38)))->f56 = 2;
-        (*((Hdr8310065C **)(base + 0x38)))->f57 = 3;
+    if (base->config.unk_06 == 1) {
+        h->unk_56 = -1;
+        h->unk_57 = -2;
+    } else if (base->config.unk_06 < 5) {
+        h->unk_56 = base->config.unk_06 - 1;
+        h->unk_57 = -2;
+    } else if (base->config.unk_06 == 5) {
+        h->unk_56 = 1;
+        h->unk_57 = 2;
+    } else if (base->config.unk_06 == 6) {
+        h->unk_56 = 1;
+        h->unk_57 = 3;
+    } else if (base->config.unk_06 == 7) {
+        h->unk_56 = 2;
+        h->unk_57 = 3;
     }
-    switch (base[0x3E]) {
+    switch (base->config.mode) {
         case 1:
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)func_800718B8(5)));
+            h->rules = *func_800718B8(5);
             break;
         case 2:
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)func_800718B8(0xC)));
+            h->rules = *func_800718B8(0xC);
             break;
         case 3:
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)func_800718B8(7)));
+            h->rules = *func_800718B8(7);
             break;
         case 4:
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)func_800718B8(0)));
+            h->rules = *func_800718B8(0);
             break;
         case 5:
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)func_800718B8(base[0x3D])));
+            h->rules = *func_800718B8(base->config.unk_01);
             break;
         case 6:
-            /* FAKE: the (0, 0x88) comma fixes addu operand order; score 620 without it. */
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((base + ((base[0x3F] * 34) * 2)) + (0, 0x88)));
+            h->rules = base->saved[base->config.unk_03 - 1];
             break;
     }
-    h = *((Hdr8310065C **)(base + 0x38));
-    h->b1 = 3 - base[0x3C];
-    h = *((Hdr8310065C **)(base + 0x38));
-    /* FAKE: the (0, 0xAA) comma fixes addu operand order; score 620 without it. */
-    h->b2 = D_831038E0[*((s8 *)(base + base[0x43] + base[0x40] + (0, 0xAA)))];
-    *((S9_8310065C *)((*((u8 **)(base + 0x38))) + 4)) = *((S9_8310065C *)(base + 0x3C));
-    if (base[0x1E] == 8) {
-        (*((Hdr8310065C **)(base + 0x38)))->f0C = 7;
+    FreeBattleSetup_SetBF05(h, 3 - base->config.unk_00);
+    FreeBattleSetup_SetBF00(h, D_831038E0[base->available[base->config.unk_07 + base->config.unk_04 - 1]]);
+    h->config = base->config;
+    if (base->header.unk_1E == 8) {
+        h->config.screen = 7;
     } else {
-        (*((Hdr8310065C **)(base + 0x38)))->f0C = base[0x1E];
+        h->config.screen = base->header.unk_1E;
     }
-    *((s32 *)(base + 0x2F0)) = 1;
+    base->unk_2F0 = 1;
 }
 
 extern void func_81600F0C(void *, s32, s32, s32, s32);
-extern void WidgetResources_DrawRecords(void *, void *, void *);
-void func_83100A98(void *arg0, u8 *arg1, void *arg2) {
-    func_81600F0C(*(void **)(arg1 + 0x5C), 0, 0, 0x280, 0x1E0);
+void func_83100A98(void *arg0, Fragment6State *arg1, void *arg2) {
+    func_81600F0C(arg1->unk_5C, 0, 0, 0x280, 0x1E0);
     WidgetResources_DrawRecords(arg0, arg1, arg2);
 }
 
 extern void func_81700D44(s32);
 extern void func_8170024C(void);
-s32 func_83100AE8(void *arg0, u8 *arg1) {
-    if (arg1[0x1D] == 0) {
+s32 func_83100AE8(void *arg0, Fragment6State *arg1) {
+    if (arg1->header.unk_1D == 0) {
         func_81700D44(0);
         func_81700D44(1);
     }
@@ -318,25 +312,24 @@ s32 func_83100AE8(void *arg0, u8 *arg1) {
 
 extern s32 func_81600DA8(void *, void *);
 extern void func_81700908(void);
-void func_83100B2C(void *arg0, u8 *arg1, void *arg2) {
-    if (func_81600DA8(*(void **)(arg1 + 4), D_83102290) == 0) {
-        func_81600F0C(*(void **)(arg1 + 0x5C), 0, 0, 0x280, 0x46);
+void func_83100B2C(void *arg0, Fragment6State *arg1, void *arg2) {
+    if (func_81600DA8(arg1->header.unk_04, &D_83102290) == 0) {
+        func_81600F0C(arg1->unk_5C, 0, 0, 0x280, 0x46);
     }
     func_81700908();
 }
 
-extern u8 *func_818054D0(void *, u8);
-s32 func_83100B8C(void *arg0, u8 *arg1) {
+s32 func_83100B8C(void *arg0, Fragment6State *arg1) {
     struct { s32 unused; s32 value; f64 tail; } result;
     s32 value;
 
-    func_818054D0(arg0, arg1[0x1F]);
+    func_818054D0(arg0, arg1->header.unk_1F);
     result.value = 0;
-    *(u16 *)(arg1 + 0x60) -= 1;
-    value = *(u16 *)(arg1 + 0x60);
+    arg1->unk_60 -= 1;
+    value = arg1->unk_60;
     if (value == 0) {
-        *(u16 *)(arg1 + 0x60) = func_83100020();
-        value = *(u16 *)(arg1 + 0x60);
+        arg1->unk_60 = func_83100020();
+        value = arg1->unk_60;
     }
     if (value < 8) {
         result.value = 1;
@@ -344,16 +337,13 @@ s32 func_83100B8C(void *arg0, u8 *arg1) {
     return result.value;
 }
 
-extern f32 func_818055E0(void *, u8 *);
-extern void WidgetResources_DrawRecords(void *, void *, void *);
-extern void WidgetTexture_DrawRecord(void *, void *, f32, s32);
-void func_83100BF8(void *arg0, u8 *arg1, void *arg2) {
+void func_83100BF8(void *arg0, Fragment6State *arg1, void *arg2) {
     s32 temp_v0;
     f32 sp18;
 
     sp18 = func_818055E0(arg0, arg1);
     WidgetResources_DrawRecords(arg0, arg1, arg2);
-    temp_v0 = (*(u16 *)(arg1 + 0x60) - 1) / 2;
+    temp_v0 = (arg1->unk_60 - 1) / 2;
     switch (temp_v0) {
     case 1:
     case 3:
@@ -365,17 +355,17 @@ void func_83100BF8(void *arg0, u8 *arg1, void *arg2) {
     }
 }
 
-s32 func_83100CA4(void *arg0, u8 *arg1) {
+s32 func_83100CA4(void *arg0, Fragment6State *arg1) {
     struct { s32 unused; s32 value; f64 tail; } result;
     s32 value;
 
-    func_818054D0(arg0, arg1[0x1F]);
+    func_818054D0(arg0, arg1->header.unk_1F);
     result.value = 0;
-    *(u16 *)(arg1 + 0x62) -= 1;
-    value = *(u16 *)(arg1 + 0x62);
+    arg1->unk_62 -= 1;
+    value = arg1->unk_62;
     if (value == 0) {
-        *(u16 *)(arg1 + 0x62) = func_83100020();
-        value = *(u16 *)(arg1 + 0x62);
+        arg1->unk_62 = func_83100020();
+        value = arg1->unk_62;
     }
     if (value < 8) {
         result.value = 1;
@@ -383,16 +373,13 @@ s32 func_83100CA4(void *arg0, u8 *arg1) {
     return result.value;
 }
 
-extern f32 func_818055E0(void *, u8 *);
-extern void WidgetResources_DrawRecords(void *, void *, void *);
-extern void WidgetTexture_DrawRecord(void *, void *, f32, s32);
-void func_83100D10(void *arg0, u8 *arg1, void *arg2) {
+void func_83100D10(void *arg0, Fragment6State *arg1, void *arg2) {
     s32 temp_v0;
     f32 sp18;
 
     sp18 = func_818055E0(arg0, arg1);
     WidgetResources_DrawRecords(arg0, arg1, arg2);
-    temp_v0 = (*(u16 *)(arg1 + 0x62) - 1) / 2;
+    temp_v0 = (arg1->unk_62 - 1) / 2;
     switch (temp_v0) {
     case 1:
     case 3:
@@ -404,25 +391,23 @@ void func_83100D10(void *arg0, u8 *arg1, void *arg2) {
     }
 }
 
-extern s32 func_81804A20(void *);
-extern s32 func_81805524(void *, u8 *);
-s32 Fragment6_HandleAvailableListScroll(void *definition, u8 *state) {
+s32 Fragment6_HandleAvailableListScroll(void *definition, Fragment6State *state) {
     s32 selection;
     s32 scroll;
     s32 handled;
 
-    func_818054D0(definition, state[0x1F]);
+    func_818054D0(definition, state->header.unk_1F);
     handled = 0;
     if (func_81804A20(state)) {
-        selection = state[0x40];
-        if (selection < 2 && (*(u16 *)(state + 0x16) & 0x800) && (scroll = state[0x43]) > 0) {
-            state[0x43] = scroll - 1;
+        selection = state->config.unk_04;
+        if (selection < 2 && (state->header.unk_16 & 0x800) && (scroll = state->config.unk_07) > 0) {
+            state->config.unk_07 = scroll - 1;
             func_800226C0(1);
             handled = 1;
-        } else if (selection >= 10 && (*(u16 *)(state + 0x16) & 0x400)) {
-            scroll = state[0x43];
-            if (scroll + 10 <= state[0xCB]) {
-                state[0x43] = scroll + 1;
+        } else if (selection >= 10 && (state->header.unk_16 & 0x400)) {
+            scroll = state->config.unk_07;
+            if (scroll + 10 <= state->availableCount) {
+                state->config.unk_07 = scroll + 1;
                 func_800226C0(1);
                 handled = 1;
             }
@@ -434,10 +419,10 @@ s32 Fragment6_HandleAvailableListScroll(void *definition, u8 *state) {
     return handled;
 }
 
-void func_83100E98(u8 *arg0, s32 arg1)
+void func_83100E98(Fragment6State *arg0, s32 arg1)
 {
   s32 result = arg1 - 4;
-  s32 limit = arg0[0xCB] - 9;
+  s32 limit = arg0->availableCount - 9;
   if (limit < result)
   {
     result = limit;
@@ -446,25 +431,21 @@ void func_83100E98(u8 *arg0, s32 arg1)
   {
     result = 0;
   }
-  arg0[0x43] = result;
-  arg0[0x40] = ((arg1 - result) & 0xFFu) + 1;
+  arg0->config.unk_07 = result;
+  arg0->config.unk_04 = ((arg1 - result) & 0xFFu) + 1;
 }
 
-extern u8 *func_818054D0(void *, u8);
-extern s32 func_81804A20(void *);
 extern s32 MathUtil_Random16(void);
-extern void func_83100E98(u8 *, s32);
-extern void func_8310065C(void *, s32);
 extern void func_800226C0(s32);
-s32 func_83100ED4(void *arg0, u8 *arg1) {
+s32 func_83100ED4(void *arg0, Fragment6State *arg1) {
     s16 temp_v0;
 
-    func_818054D0(arg0, arg1[0x1F]);
+    func_818054D0(arg0, arg1->header.unk_1F);
     if (func_81804A20(arg1) != 0) {
-        *(s16 *)(arg1 + 0x66) = *(s16 *)(arg1 + 0x66) - 1;
-        temp_v0 = *(s16 *)(arg1 + 0x66);
+        arg1->unk_66 = arg1->unk_66 - 1;
+        temp_v0 = arg1->unk_66;
         if ((temp_v0 >= 0xB) && ((temp_v0 & 1) == 0)) {
-            func_83100E98(arg1, (MathUtil_Random16() % (s32)arg1[0xCB]) + 1);
+            func_83100E98(arg1, (MathUtil_Random16() % (s32)arg1->availableCount) + 1);
             func_800226C0(1);
         } else if (temp_v0 <= 0) {
             func_8310065C(arg1, 0);
@@ -474,17 +455,14 @@ s32 func_83100ED4(void *arg0, u8 *arg1) {
     return 1;
 }
 
-extern u8 *func_818054D0(void *, u8);
-extern s32 func_81804A20(void *);
-extern s32 func_81805524(void *, u8 *);
-extern s32 func_800718B8(s32);
-s32 func_83100FA4(void *arg0, u8 *arg1) {
+// PORT: func_800718B8 is declared in port_types.h
+s32 func_83100FA4(void *arg0, Fragment6State *arg1) {
     u8 temp_v0;
     s32 result[2];
 
-    func_818054D0(arg0, arg1[0x1F]);
-    if ((func_81804A20(arg1) != 0) && ((*(u16 *)(arg1 + 0x14) & 0x10) != 0) &&
-        (temp_v0 = arg1[0x3E], temp_v0 < 6)) {
+    func_818054D0(arg0, arg1->header.unk_1F);
+    if ((func_81804A20(arg1) != 0) && ((arg1->header.unk_14 & 0x10) != 0) &&
+        (temp_v0 = arg1->config.mode, temp_v0 < 6)) {
         result[0] = 1;
         func_831005F0(arg1, func_800718B8(D_831038E0[0x1F + temp_v0]));
     } else {
@@ -493,76 +471,74 @@ s32 func_83100FA4(void *arg0, u8 *arg1) {
     return result[0];
 }
 
-extern void func_8310065C(void *, s32);
 extern void func_800226C0(s32);
-void func_8310103C(void *arg0, s32 arg1) {
+void func_8310103C(Fragment6State *arg0, s32 arg1) {
     if (arg1 == -1) {
-        *(u8 *)((u8 *)arg0 + 0x1E) = 0;
+        arg0->header.unk_1E = 0;
         func_8310065C(arg0, 1);
         func_800226C0(3);
         return;
     }
     if (arg1 > 0) {
-        *(u8 *)((u8 *)arg0 + 0x1E) = 2;
+        arg0->header.unk_1E = 2;
         func_800226C0(2);
     }
 }
 
-void func_83101090(void *arg0, s32 arg1) {
+void func_83101090(Fragment6State *arg0, s32 arg1) {
     if (arg1 == -1) {
-        *(u8 *)((u8 *)arg0 + 0x1E) = 1;
+        arg0->header.unk_1E = 1;
         func_800226C0(3);
         return;
     }
     if (arg1 == 1) {
-        *(u8 *)((u8 *)arg0 + 0x1E) = 3;
+        arg0->header.unk_1E = 3;
         func_800226C0(2);
         return;
     }
     if (arg1 >= 2) {
-        *(u8 *)((u8 *)arg0 + 0x1E) = 4;
+        arg0->header.unk_1E = 4;
         func_800226C0(2);
     }
 }
 
 extern void func_800226C0(s32);
-void func_83101104(void *arg0, s32 arg1) {
+void func_83101104(Fragment6State *arg0, s32 arg1) {
     if (arg1 == -1) {
-        ((u8 *)arg0)[0x1E] = 2;
+        arg0->header.unk_1E = 2;
         func_800226C0(3);
         return;
     }
     if (arg1 == 6) {
-        ((u8 *)arg0)[0x1E] = 6;
+        arg0->header.unk_1E = 6;
         func_800226C0(0x8C);
         return;
     }
     if (arg1 == 5) {
-        ((u8 *)arg0)[0x1E] = 5;
+        arg0->header.unk_1E = 5;
         func_800226C0(0x8C);
         return;
     }
     if ((arg1 < 5) && (arg1 > 0)) {
-        ((u8 *)arg0)[0x1E] = 7;
+        arg0->header.unk_1E = 7;
         func_800226C0(0x8C);
     }
 }
 
 extern void func_800226C0(s32);
-extern void func_8310065C(void *, s32);
-void func_831011A0(void *arg0, s32 arg1) {
+void func_831011A0(Fragment6State *arg0, s32 arg1) {
     s32 temp_v0;
 
     if (arg1 == -1) {
-        ((u8 *)arg0)[0x1E] = 4;
+        arg0->header.unk_1E = 4;
         func_800226C0(3);
         return;
     }
     if (arg1 > 0) {
-        temp_v0 = ((u8 *)arg0)[0x43] + ((u8 *)arg0)[0x40];
+        temp_v0 = arg0->config.unk_07 + arg0->config.unk_04;
         if (temp_v0 < 2) {
-            ((u8 *)arg0)[0x1E] = 8;
-            *(u16 *)((u8 *)arg0 + 0x66) = 0x1E;
+            arg0->header.unk_1E = 8;
+            arg0->unk_66 = 0x1E;
             D_8009F864 = temp_v0 - 1;
             func_800226C0(2);
             return;
@@ -573,56 +549,43 @@ void func_831011A0(void *arg0, s32 arg1) {
     }
 }
 
-extern Fragment6TextList D_83103168;
-extern u8 D_83102B4C[], D_83102B64[], D_83102F64[], D_831031C8[], D_831031E8[];
-extern void WidgetResources_DrawRecords(void *, void *, void *);
-extern void WidgetResources_DrawSelection(s32, s32, s32);
-extern void func_818042E4(void *, void *, void *, f32, s32);
-extern void WidgetText_DrawRecordListWithSetup(u8 *, void *, f32, s32);
-extern void WidgetText_DrawRecordWithSetup(void *, void *, f32, s32);
-extern void WidgetTexture_DrawRecord(void *, void *, f32, s32);
-extern u8 * func_818054D0(void *, u8);
-extern f32 func_818055E0(void *, u8 *);
-void Fragment6_DrawSelectionControls(void *definition, u8 *state, u8 *origin) {
-    Fragment6TextList text;
-    u8 *resource;
+void Fragment6_DrawSelectionControls(void *definition, Fragment6State *state, u8 *origin) {
+    Fragment4TextRecordView records[3]; // PORT: a copy of D_83103168 (was Fragment6TextList)
+    Fragment4ResourceView *resource;
     f32 weight;
-    Fragment6TextRecord *records;
     s32 variant;
 
-    text = D_83103168;
-    records = text.records;
-    resource = func_818054D0(definition, state[0x1F]);
+    memcpy(records, D_83103168, sizeof(records));
+    resource = func_818054D0(definition, state->header.unk_1F);
     weight = func_818055E0(definition, state);
-    WidgetResources_DrawRecords((s32)definition, (s32)state, (s32)origin);
-    if (*(void **)(resource + 32) != D_83102B4C) {
-        func_818042E4(D_83102B4C, origin, state, weight, 0);
+    WidgetResources_DrawRecords(definition, state, origin);
+    if (resource->unk_20 != &D_83102B4C) {
+        func_818042E4(&D_83102B4C, origin, state, weight, 0);
     } else {
         records[0].blend = 1;
     }
-    if (*(void **)(resource + 32) != D_83102B64) {
-        func_818042E4(D_83102B64, origin, state, weight, 0);
+    if (resource->unk_20 != &D_83102B64) {
+        func_818042E4(&D_83102B64, origin, state, weight, 0);
     } else {
         records[0].blend = 1;
     }
-    if (*(void **)(resource + 32) != D_83102F64) {
-        func_818042E4(D_83102F64, origin, state, weight, 0);
+    if (resource->unk_20 != &D_83102F64) {
+        func_818042E4(&D_83102F64, origin, state, weight, 0);
     } else {
         records[1].blend = 1;
     }
     WidgetText_DrawRecordListWithSetup((u8 *)records, origin, weight, 0);
     variant = 2;
-    if (state[0x1F] == 4 && state[0x3E] < 6) {
+    if (state->header.unk_1F == 4 && state->config.mode < 6) {
         variant = 0;
     }
     WidgetText_DrawRecordWithSetup(D_831031C8, origin, weight, variant);
-    WidgetTexture_DrawRecord(D_831031E8, origin, weight, variant);
-    WidgetResources_DrawSelection((s32)definition, (s32)state, (s32)origin);
+    WidgetTexture_DrawRecord((u8 *)D_831031E8, origin, weight, variant);
+    WidgetResources_DrawSelection(definition, state, origin);
 }
 
 extern Gfx *D_800D0510;
 extern Gfx D_80094DB8[];
-extern u8 D_83103208[], D_83103228[];
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void func_800496A4(s32, s32);
@@ -630,7 +593,7 @@ extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800495BC(s32, s32, const char *, ...);
 extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
 // PORT: func_8004C874 is declared in port_types.h
-void Fragment6_DrawAvailableEntryList(void *definition, u8 *state, s16 *origin) {
+void Fragment6_DrawAvailableEntryList(void *definition, Fragment6State *state, s16 *origin) {
     s32 selected;
     s32 i;
     s32 label;
@@ -639,23 +602,23 @@ void Fragment6_DrawAvailableEntryList(void *definition, u8 *state, s16 *origin) 
     s32 row_y;
     s32 scroll;
 
-    func_818054D0(definition, state[31]);
+    func_818054D0(definition, state->header.unk_1F);
     weight = func_818055E0(definition, state);
     selected = -1;
     if (func_81804A20(state)) {
-        selected = state[64] - 1;
+        selected = state->config.unk_04 - 1;
     }
-    WidgetResources_DrawRecords((s32)definition, (s32)state, (s32)origin);
+    WidgetResources_DrawRecords(definition, state, origin);
     gSPDisplayList(D_800D0510++, D_80094DB8);
     Gfx_FillRectRgba((s16)(origin[0] + 54), (s16)(origin[1] + 54), 253, 286, 0, 0, 0, (u8)(100.0f * weight));
     func_800498C4();
     func_800496A4(8, 1);
     func_8004972C(255, 255, 255, (s32)(255.0f * weight));
     for (i = 0; i < 10; i++) {
-        scroll = state[67];
+        scroll = state->config.unk_07;
         label = 31;
         if (scroll + i > 0) {
-            slot = *((s8 *)state + i + scroll + 171);
+            slot = state->available[i + scroll - 1];
             if (slot < 0) {
                 continue;
             }
@@ -676,42 +639,39 @@ void Fragment6_DrawAvailableEntryList(void *definition, u8 *state, s16 *origin) 
         func_800495BC(origin[0] + 111, origin[1] + row_y + 70, func_8004C874(44, label));
     }
     func_800499EC();
-    scroll = state[67];
+    scroll = state->config.unk_07;
     if (scroll > 0) {
         WidgetTexture_DrawRecord(D_83103208, origin, weight, 0);
     }
-    scroll = state[67];
-    if (scroll + 10 <= state[203]) {
+    scroll = state->config.unk_07;
+    if (scroll + 10 <= state->availableCount) {
         WidgetTexture_DrawRecord(D_83103228, origin, weight, 0);
     }
-    WidgetResources_DrawSelection((s32)definition, (s32)state, (s32)origin);
+    WidgetResources_DrawSelection(definition, state, origin);
 }
 
 extern void func_800226C0(s32);
-void func_83101714(void *arg0, s32 arg1) {
+void func_83101714(Fragment6State *arg0, s32 arg1) {
     if (arg1 == -1) {
-        *(u8 *)((u8 *)arg0 + 0x1E) = 2;
+        arg0->header.unk_1E = 2;
         func_800226C0(3);
         return;
     }
     if (arg1 > 0) {
-        *(u8 *)((u8 *)arg0 + 0x1E) = 4;
+        arg0->header.unk_1E = 4;
         func_800226C0(0x90);
     }
 }
 
-extern u8 *func_818054D0(void *, u8);
-extern s32 func_81804A20(void *);
-extern s32 func_81805524(void *, u8 *);
 extern void func_800226C0(s32);
-s32 func_83101764(void *arg0, u8 *arg1) {
+s32 func_83101764(void *arg0, Fragment6State *arg1) {
     u8 temp_v0;
 
-    func_818054D0(arg0, arg1[0x1F]);
-    if ((func_81804A20(arg1) != 0) && ((*(u16 *)(arg1 + 0x14) & 0x10) != 0)) {
-        temp_v0 = arg1[0x3F];
-        if (arg1[0x2EC] >= temp_v0) {
-            func_831005F0(arg1, (u8 *)arg1 + (temp_v0 * 0x44) + 0x88);
+    func_818054D0(arg0, arg1->header.unk_1F);
+    if ((func_81804A20(arg1) != 0) && ((arg1->header.unk_14 & 0x10) != 0)) {
+        temp_v0 = arg1->config.unk_03;
+        if (arg1->savedCount >= temp_v0) {
+            func_831005F0(arg1, &arg1->saved[temp_v0 - 1]);
         } else {
             func_800226C0(5);
         }
@@ -721,27 +681,26 @@ s32 func_83101764(void *arg0, u8 *arg1) {
     return 1;
 }
 
-extern u8 D_831034C4[], D_83103504[];
 void Fragment6_DrawSavedEntryList(void *definition, u8 *state, s16 *origin) {
-    Fragment6SavedEntryListPrefix *list = (Fragment6SavedEntryListPrefix *)state;
+    Fragment6State *list = (Fragment6State *)state; // PORT: typed
     s32 has_entries;
     s32 i;
     f32 weight;
 
-    has_entries = list->count > 0;
+    has_entries = list->savedCount > 0;
     weight = func_818055E0(definition, state);
-    WidgetResources_DrawRecords((s32)definition, (s32)state, (s32)origin);
+    WidgetResources_DrawRecords(definition, state, origin);
     WidgetTexture_DrawRecord(D_831034C4, (u8 *)origin, weight, has_entries ? 0 : 2);
     WidgetText_DrawRecordWithSetup(D_83103504, origin, weight, has_entries ? 0 : 2);
     func_800498C4();
     func_800496A4(8, 1);
     func_8004972C(255, 255, 255, (s32)(255.0f * weight));
-    for (i = 0; i < list->count; i++) {
-        if (i + 1 == list->selected) {
+    for (i = 0; i < list->savedCount; i++) {
+        if (i + 1 == list->config.unk_03) {
             func_8004972C(255, 255, 0, (s32)(255.0f * weight));
         }
-        func_800495BC(origin[0] + 59, origin[1] + i * 26 + 39, list->entries[i]);
-        if (i + 1 == list->selected) {
+        func_800495BC(origin[0] + 59, origin[1] + i * 26 + 39, list->saved[i].name);
+        if (i + 1 == list->config.unk_03) {
             func_8004972C(255, 255, 255, (s32)(255.0f * weight));
         }
     }
@@ -751,31 +710,27 @@ void Fragment6_DrawSavedEntryList(void *definition, u8 *state, s16 *origin) {
         Gfx_FillRectRgba((s16)(origin[0] + 49), (s16)(origin[1] + i * 26 + 35), 172, 1, 70, 120, 70, (u8)(255.0f * weight));
     }
     Gfx_FillRectRgba((s16)(origin[0] + 15), (s16)(origin[1] + 35), 206, 1, 70, 120, 70, (u8)(255.0f * weight));
-    WidgetResources_DrawSelection((s32)definition, (s32)state, (s32)origin);
+    WidgetResources_DrawSelection(definition, state, origin);
 }
 
-extern u8 *func_818054D0(void *arg0, u8 arg1);
-extern void func_81801CB8(void *arg0, void *arg1, void *arg2, s32 arg3);
-void func_83101B04(void *arg0, u8 *arg1, void *arg2) {
-    void *first_offset;
-    void *first;
-    void *second;
+void func_83101B04(void *arg0, Fragment6State *arg1, void *arg2) {
+    Fragment4ResourceView *first;
+    Fragment4ResourceView *second;
 
-    first = func_818054D0(arg0, arg1[0x1C]);
-    first_offset = (u8 *)first + 0x10;
-    second = func_818054D0(arg0, arg1[0x1D]);
-    func_81801CB8(arg2, first_offset, (u8 *)second + 0x10, *(s32 *)(arg1 + 0x2C));
+    first = func_818054D0(arg0, arg1->header.unk_1C);
+    second = func_818054D0(arg0, arg1->header.unk_1D);
+    func_81801CB8(arg2, (u8 *)&first->rect, (u8 *)&second->rect, arg1->header.unk_2C); // PORT: the weight is an f32
 }
 
-void func_83101B60(void *arg0, s32 arg1) {
+void func_83101B60(Fragment6State *arg0, s32 arg1) {
     if (arg1 == -1) {
-        *(u8 *)((u8 *)arg0 + 0x1E) = 4;
+        arg0->header.unk_1E = 4;
         func_800226C0(3);
         return;
     }
     if (arg1 > 0) {
-        if (*(u8 *)((u8 *)arg0 + 0x2EC) >= arg1) {
-            *(u8 *)((u8 *)arg0 + 0x1E) = 7;
+        if (arg0->savedCount >= arg1) {
+            arg0->header.unk_1E = 7;
             func_800226C0(0x90);
             return;
         }
@@ -784,81 +739,75 @@ void func_83101B60(void *arg0, s32 arg1) {
 }
 
 extern void func_800226C0(s32);
-void func_83101BD4(void *arg0, s32 arg1) {
+void func_83101BD4(Fragment6State *arg0, s32 arg1) {
     if (arg1 == -1) {
-        *(u8 *)((u8 *)arg0 + 0x1E) = 4;
+        arg0->header.unk_1E = 4;
         func_800226C0(3);
         return;
     }
     if (arg1 > 0) {
-        *(u8 *)((u8 *)arg0 + 0x1E) = 7;
+        arg0->header.unk_1E = 7;
         func_800226C0(0x8D);
     }
 }
 
-extern u8 *func_818054D0(void *arg0, u8 arg1);
-extern void func_81801CB8(void *arg0, void *arg1, void *arg2, s32 arg3);
-void func_83101C24(void *arg0, u8 *arg1, void *arg2) {
-    void *first_offset;
-    void *first;
-    void *second;
+void func_83101C24(void *arg0, Fragment6State *arg1, void *arg2) {
+    Fragment4ResourceView *first;
+    Fragment4ResourceView *second;
 
-    first = func_818054D0(arg0, arg1[0x1C]);
-    first_offset = (u8 *)first + 0x10;
-    second = func_818054D0(arg0, arg1[0x1D]);
-    func_81801CB8(arg2, first_offset, (u8 *)second + 0x10, *(s32 *)(arg1 + 0x2C));
+    first = func_818054D0(arg0, arg1->header.unk_1C);
+    second = func_818054D0(arg0, arg1->header.unk_1D);
+    func_81801CB8(arg2, (u8 *)&first->rect, (u8 *)&second->rect, arg1->header.unk_2C); // PORT: the weight is an f32
 }
 
-extern void WidgetState_Initialize(void *, s32, s32, void *, s32);
-void Fragment6_InitializeSelectionState(void *arg0, void *memory, s32 setup_address) {
-    u8 *state = arg0;
+void Fragment6_InitializeSelectionState(void *arg0, void *memory, FreeBattleSetup *setup) { // PORT: typed
+    Fragment6State *state = arg0;
 
-    _bzero(state, 756);
-    *(void **)(state + 0x38) = (void *)setup_address;
-    WidgetState_Initialize(state, *(s8 *)*(void **)(state + 0x38), 9, D_831038A0, (s32)memory);
-    if ((*(u8 **)(state + 0x38))[12] > 0) {
-        *(Fragment6SelectionConfiguration *)(state + 0x3C) = *(Fragment6SelectionConfiguration *)(*(u8 **)(state + 0x38) + 4);
-        state[0x1E] = state[0x1C] = state[0x1D] = state[0x1F] = (*(u8 **)(state + 0x38))[12];
+    _bzero(state, sizeof(Fragment6State));
+    state->setup = setup;
+    WidgetState_Initialize(&state->header, state->setup->controller, 9, D_831038A0, memory);
+    if (state->setup->config.screen > 0) {
+        state->config = state->setup->config;
+        state->header.unk_1E = state->header.unk_1C = state->header.unk_1D = state->header.unk_1F = state->setup->config.screen;
     } else {
-        state[0x1E] = 1;
+        state->header.unk_1E = 1;
     }
-    *(s16 *)(state + 0x60) = func_83100020();
-    *(s16 *)(state + 0x62) = func_83100020();
+    state->unk_60 = func_83100020();
+    state->unk_62 = func_83100020();
     func_83100584(state);
     func_831000FC(state);
     func_831001A8(state);
-    func_83100E98(state, (u8)D_8009F864);
+    func_83100E98((u8 *)state, (u8)D_8009F864);
 }
 
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: func_8004C09C is declared in port_types.h
 // PORT: func_8004D690 is declared in port_types.h
 extern void func_8004C8C0(s32);
-extern void WidgetTree_OpenMessagePanel_fragment4(void *);
 extern void func_8004C594(s32, s32);
 extern void func_817000A4(void);
-extern void func_81700974(s32, s32, s32, s32, s32, void *, void *, s32);
+extern s32 func_81700974(s32, s32, s32, s32, const char *, u8 *, u8 *, s32); // PORT: as defined in fragment18 (arg4 is the text)
 extern void func_81700C70(s32);
 extern void func_81700C0C(s32);
-void func_83101D74(void *arg0) {
+void func_83101D74(Fragment6State *arg0) {
     void *temp_v0;
     void *temp_v1; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x46425352);
     func_8004C09C(7);
     temp_v0 = func_8004D690(0x16);
-    *(void **)((u8 *)arg0 + 0x5C) = temp_v0;
+    arg0->unk_5C = temp_v0;
     func_8004C8C0(0x32);
     func_8004C8C0(0x76);
     WidgetTree_OpenMessagePanel_fragment4(arg0);
-    func_8004C594(1, ((u8 *)arg0)[0x40] + ((u8 *)arg0)[0x43] - 1);
-    func_8004C594(2, ((u8 *)arg0)[0xCB]);
+    func_8004C594(1, arg0->config.unk_04 + arg0->config.unk_07 - 1);
+    func_8004C594(2, arg0->availableCount);
     func_817000A4();
     temp_v1 = func_8004C874(0x2C, 0x3F);
     func_81700974(0, 0, 0x30, 0x10, temp_v1, D_831038C7, D_831038D0, 0);
     temp_v1 = func_8004C874(0x2C, 0x40);
     func_81700974(1, 0x280, 0x30, 8, temp_v1, D_831038C7, D_831038D0, 0);
-    if (((u8 *)arg0)[0x1F] != 0) {
+    if (arg0->header.unk_1F != 0) {
         func_81700C70(0);
         func_81700C70(1);
     } else {
@@ -868,13 +817,11 @@ void func_83101D74(void *arg0) {
 }
 
 extern void BgStage_DrawFrame(void);
-extern void func_818017A8(void);
-extern void WidgetDefinitions_Draw(void *);
 extern void func_80008648(void);
 extern void StageLoader_WaitForRetrace(void);
 extern void func_8004C398();
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 extern void func_80008624(void);
 extern u8 fragment83_ROM_START[];
 extern u8 fragment84_ROM_START[];
@@ -882,36 +829,34 @@ extern u8 D_82C00000[];
 void func_83101EB0(void) {
     BgStage_DrawFrame();
     func_818017A8();
-    WidgetDefinitions_Draw(D_831039B0);
+    WidgetDefinitions_Draw(&D_831039B0.header);
     func_80008648();
     StageLoader_WaitForRetrace();
     func_8004C398();
     main_pool_pop_state(0x46425352);
-    Fragment_LoadAndCall((((u32)&D_82C00000 & 0x0FF00000) >> 20) - 0x10, fragment83_ROM_START, fragment84_ROM_START, 0x200, D_83103A18);
-    func_83101D74(D_831039B0);
+    Fragment_LoadAndCall((((u32)&D_82C00000 & 0x0FF00000) >> 20) - 0x10, fragment83_ROM_START, fragment84_ROM_START, 0x200, (uintptr_t)&D_831039B0.rules);
+    func_83101D74(&D_831039B0);
     func_80008624();
-    D_83103A14 = 0;
+    D_831039B0.unk_64 = 0;
 }
 
 extern void func_80064D28(void);
-extern void WidgetState_Update(u8 *);
-extern s32 func_81801388(s32, s32);
 s32 func_83101F5C(s32 arg0) {
     s32 var_s1;
     s32 var_v1;
 
     var_s1 = 0;
     func_80064D28();
-    if ((D_831039B0[0x1C] == D_831039B0[0x1D]) && (D_831039B0[0x1E] == D_831039B0[0x1D])) {
-        var_s1 = *(s32 *)(D_831039B0 + 0x2F0);
+    if ((D_831039B0.header.unk_1C == D_831039B0.header.unk_1D) && (D_831039B0.header.unk_1E == D_831039B0.header.unk_1D)) {
+        var_s1 = D_831039B0.unk_2F0;
     }
-    func_831001A8(D_831039B0);
+    func_831001A8(&D_831039B0);
     if (var_s1 == 0) {
-        WidgetState_Update(D_831039B0);
+        WidgetState_Update(&D_831039B0.header);
     } else {
         var_s1 = func_81801388(5, 1);
     }
-    func_831001A8(D_831039B0);
+    func_831001A8(&D_831039B0);
     if (var_s1 != 0) {
         var_v1 = 1;
     } else {
@@ -921,24 +866,20 @@ s32 func_83101F5C(s32 arg0) {
 }
 
 extern void BgStage_DrawFrame(void);
-extern void func_818017A8(void);
 extern void func_8004C594(s32, s32);
-extern void WidgetDefinitions_Draw(void *);
 extern void func_80008648(void);
 void func_83101FFC(s32 arg0) {
     BgStage_DrawFrame();
     func_818017A8();
-    func_8004C594(1, D_831039B0[0x40] + D_831039B0[0x43] - 1);
-    func_8004C594(2, D_83103A7B);
-    WidgetDefinitions_Draw(D_831039B0);
+    func_8004C594(1, D_831039B0.config.unk_04 + D_831039B0.config.unk_07 - 1);
+    func_8004C594(2, D_831039B0.availableCount);
+    WidgetDefinitions_Draw(&D_831039B0.header);
     func_80008648();
-    if (D_83103A14 > 0) {
+    if (D_831039B0.unk_64 > 0) {
         func_83101EB0();
     }
 }
 
-s32 func_83101F5C(s32);
-extern void func_83101FFC(s32);
 void func_83102080(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_s0;
@@ -959,16 +900,14 @@ extern void func_80055948(s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
 extern void func_80047588(s32, s32);
-extern void Fragment6_InitializeSelectionState(void *, void *, s32);
 // PORT: func_80008514 is declared in port_types.h
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
-extern void func_81801794(void);
 extern void Audio_RequestIfChanged(s32);
 extern u8 D_1000000;
 extern u8 D_446E30;
 extern u8 D_447D00[];
-void func_831020D0(s32 arg0, s32 arg1) {
+void func_831020D0(s32 arg0, uintptr_t arg1) { // PORT: arg1 is the setup record (was s32)
     void *sp24; // PORT: a pointer (was 32-bit)
     u8 *sp20;
 
@@ -980,8 +919,8 @@ void func_831020D0(s32 arg0, s32 arg1) {
     Gfx_InitDisplayListBuffers(0x10000, 0);
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     func_80047588(0x1C, 0);
-    Fragment6_InitializeSelectionState(D_831039B0, D_83103CA4, arg1);
-    func_83101D74(D_831039B0);
+    Fragment6_InitializeSelectionState(&D_831039B0, D_83103CA4, (FreeBattleSetup *)arg1);
+    func_83101D74(&D_831039B0);
     func_80008514(sp24);
     func_800086A4(2);
     StageFade_StartFromOpaque(5);
@@ -1001,11 +940,9 @@ void func_831021E8(s32 arg0, s32 arg1) {
     Gfx_FreeDisplayListBuffers();
 }
 
-extern void func_83102080(s32, s32);
-extern void func_831020D0(s32, s32);
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
-s32 fragment6_main(s32 arg0, s32 arg1) {
+s32 fragment6_main(uintptr_t arg0, uintptr_t arg1) { // PORT: pointer-wide (S1_FragmentEntry)
     main_pool_push_state(0x4642534C);
     func_831020D0(arg0, arg1);
     func_83102080(arg0, arg1);

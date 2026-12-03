@@ -10,8 +10,8 @@ s32 func_82604170(void);
 
 
 
-s32 D_82615330 = 0;
-void func_826005F0(s32 arg0) {
+BattlePrepContext *D_82615330 = NULL;
+void func_826005F0(BattlePrepContext *arg0) {
     D_82615330 = arg0;
 }
 
@@ -34,11 +34,11 @@ void func_826005FC(void) {
     func_800498C4();
     func_800496A4(8, 0);
     func_8004972C(255, 255, 255, 255);
-    if (*(u16 *)(*(u8 **)D_82615330 + 8) != 0x500) {
-        for (i = 0; i < *(s16 *)((u8 *)D_82615330 + 0x14); i++) {
-            entry = ((s16 *)((u8 *)D_82615330 + 0x18))[i] * 0x98 + *(u8 **)((u8 *)D_82615330 + 0xC) + 4;
+    if (*(u16 *)(D_82615330->state + 8) != 0x500) {
+        for (i = 0; i < D_82615330->rowCount; i++) {
+            entry = D_82615330->rowIndices[i] * 0x98 + D_82615330->table + 4;
             highlighted = 0;
-            if (i == *(s16 *)((u8 *)D_82615330 + 0x16)) {
+            if (i == D_82615330->cursor) {
                 highlighted = 1;
             }
             if (!highlighted) {
@@ -49,7 +49,7 @@ void func_826005FC(void) {
             func_800495BC(120, i * 20 + 220, D_826157D0, func_8004C874(0x29, entry[0] - 1), func_8004C874(0x2A, entry[1] - 1));
         }
     } else {
-        func_800495BC(120, 220, D_826157D8, *(s32 *)((u8 *)D_82615330 + 0x98));
+        func_800495BC(120, 220, D_826157D8, D_82615330->seed);
     }
     func_800499EC();
 }
@@ -57,7 +57,6 @@ void func_826005FC(void) {
 extern void func_80008648();
 extern void BgStage_DrawFrame();
 extern void func_826005FC();
-extern void func_82602710(u8 *arg0);// PORT: as defined in game/src/fragments/battle_prep/fragment20_128B10.c
 // PORT: TrailEffect_DrawAll is declared in fragment20.h
 s32 D_8261533C = 1;
 void func_826007E4(void) {
@@ -70,8 +69,6 @@ void func_826007E4(void) {
     func_80008648();
 }
 
-/* D_82615330 is declared s32 earlier in this file; the (u8 *)D_82615330 casts
- * load that value and dereference it as the stage-state pointer. */
 
 extern s32 StageContext_GetFadeMode(void);
 
@@ -93,28 +90,28 @@ s32 func_82600838(s32 arg0) {
         }
         break;
     case 1:
-        if (*(u16 *)((u8 *)*(void **)D_82615330 + 8) != 0x500) {
+        if (*(u16 *)(D_82615330->state + 8) != 0x500) {
             if (D_80087200->buttonsRepeat & 0x800) {
-                *(s16 *)((u8 *)D_82615330 + 0x16) = *(s16 *)((u8 *)D_82615330 + 0x16) - 1;
-                if (*(s16 *)((u8 *)D_82615330 + 0x16) < 0) {
-                    *(s16 *)((u8 *)D_82615330 + 0x16) = *(s16 *)((u8 *)D_82615330 + 0x14) - 1;
+                D_82615330->cursor = D_82615330->cursor - 1;
+                if (D_82615330->cursor < 0) {
+                    D_82615330->cursor = D_82615330->rowCount - 1;
                 }
             }
             if (D_80087200->buttonsRepeat & 0x400) {
-                *(s16 *)((u8 *)D_82615330 + 0x16) = *(s16 *)((u8 *)D_82615330 + 0x16) + 1;
-                if (*(s16 *)((u8 *)D_82615330 + 0x16) >= *(s16 *)((u8 *)D_82615330 + 0x14)) {
-                    *(s16 *)((u8 *)D_82615330 + 0x16) = 0;
+                D_82615330->cursor = D_82615330->cursor + 1;
+                if (D_82615330->cursor >= D_82615330->rowCount) {
+                    D_82615330->cursor = 0;
                 }
             }
             var_v1 = *base;
         } else {
             var_v1 = D_80087200;
             if (var_v1->buttonsRepeat & 0x800) {
-                *(s32 *)((u8 *)D_82615330 + 0x98) = *(s32 *)((u8 *)D_82615330 + 0x98) + 1;
+                D_82615330->seed = D_82615330->seed + 1;
                 var_v1 = *base;
             }
             if (var_v1->buttonsRepeat & 0x400) {
-                *(s32 *)((u8 *)D_82615330 + 0x98) = *(s32 *)((u8 *)D_82615330 + 0x98) - 1;
+                D_82615330->seed = D_82615330->seed - 1;
                 var_v1 = *base;
             }
         }
@@ -139,8 +136,8 @@ void func_826009A0(void) {
         temp_v0 = func_82600838(var_s0);
         var_s0 = temp_v0;
     } while (temp_v0 != 3);
-    if (*(s16 *)((u8 *)D_82615330 + 0x16) != *(s16 *)(*(u8 **)D_82615330 + 0x88)) {
-        *(s16 *)(*(u8 **)D_82615330 + 0x88) = *(s16 *)((u8 *)D_82615330 + 0x16);
-        *(*(u8 **)D_82615330 + 0xE) = 0;
+    if (D_82615330->cursor != *(s16 *)(D_82615330->state + 0x88)) {
+        *(s16 *)(D_82615330->state + 0x88) = D_82615330->cursor;
+        *(D_82615330->state + 0xE) = 0;
     }
 }

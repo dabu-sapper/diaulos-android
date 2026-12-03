@@ -10,7 +10,7 @@ void func_8004B314(s32, s32, s32, s32);
 /* Preserve the original named zero word in this file's readonly data. */
 const u32 D_813124D0[1] = {0};
 
-s32 func_813055E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_813055E0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 result = (((arg3 + arg1) * 2) + arg2) - 1;
     return result >= 0 ? result : 0;
 }
@@ -26,7 +26,7 @@ s32 func_8130560C(void *arg0, s32 arg1) {
 s32 func_81305634(void *arg0) {
     s32 temp_a1;
 
-    temp_a1 = func_813055E0((s32) arg0, (s32) (*(s16 *)((u8 *)(arg0) + (0x7C))), (s32) (*(s16 *)((u8 *)(arg0) + (8))), (s32) (*(s16 *)((u8 *)(arg0) + (0xA))));
+    temp_a1 = func_813055E0(arg0, (s32) (*(s16 *)((u8 *)(arg0) + (0x7C))), (s32) (*(s16 *)((u8 *)(arg0) + (8))), (s32) (*(s16 *)((u8 *)(arg0) + (0xA))));
     if (((*(s16 *)((u8 *)(arg0) + (0x7C))) == 0) && ((*(s16 *)((u8 *)(arg0) + (8))) == 1) && ((*(s16 *)((u8 *)(arg0) + (0xA))) == 0)) {
         return -1;
     }
@@ -79,9 +79,6 @@ f32 Fragment14_ComputeGridRectangles(void *arg0, void *arg1, void *arg2, void *a
     ((Fragment14PanelRect *)arg3)->y = (s16)((f32)((struct Fragment14GridOrigin *)arg0)->y + 162.0f + (67 - ((Fragment14PanelRect *)arg3)->height) / 2);
     return progress;
 }
-
-extern void func_816048E0(s32, s32, s32, s32, f32);
-extern void func_816073A0(void *);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
@@ -146,21 +143,12 @@ void func_81305BA8(void *arg0, s32 *arg1, s32 *arg2) {
 /* mkdraft:func_81305BA8 end */
 
 /* mkdraft:func_81305C54 begin */
-extern void func_816048E0(s32, s32, s32, s32, f32);
-extern void func_816073A0(void *);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern s32 *func_800635E0(u8 arg0);// PORT: as defined in game/src/641E0.c
 extern void func_800499EC(void);
 extern void func_81607408(void);
-extern void func_8160732C(void *, void *);
-extern void func_8160724C(s16 *, s16 *);
-extern void func_81607360(s32);
-extern void func_81607440(s16, s16, s16, s16, f32, s32, s32);
-extern s32 func_81601980(s32 *, s32);
 extern s32 func_81601FA0(u8);
-extern u8 *func_81602108(u8);
-extern f32 func_8160762C(s32, s32, s32 *, s32 *);
 
 
 void func_81305C54(void *arg0, void *arg1, f32 arg2) {
@@ -208,20 +196,20 @@ void func_81305C54(void *arg0, void *arg1, f32 arg2) {
     func_8160724C((s16 *)&rect1, (s16 *)&workrect);
     func_816073A0(arg1);
     func_81607440(rect1.x, rect1.y, rect1.width, rect1.height,
-                 *(f32 *)((u8 *)arg0 + 0x74), stepX, stepY);
+                 *(f32 *)((u8 *)arg0 + 0x74)); // PORT: the draft passed two more arguments the definition ignores
 
     rect2.x = *(s16 *)((u8 *)arg1 + 0) + 0x26;
     rect2.y = *(s16 *)((u8 *)arg1 + 2) + 0x12;
     rect2.width = 0x158;
     rect2.height = 0x70;
     func_8160724C((s16 *)&rect2, (s16 *)&workrect);
-    func_81607360((s32)&rect2);
+    func_81607360((s16 *)&rect2);
     func_800498C4();
     func_800496A4(8, 0);
 
     for (i = 0; i != 2; ++i) {
         for (j = -1; j != 5; ++j) {
-            value = func_813055E0((s32)arg0, index, i, j);
+            value = func_813055E0(arg0, index, i, j);
             if (value < 0) {
                 continue;
             }
@@ -236,7 +224,7 @@ void func_81305C54(void *arg0, void *arg1, f32 arg2) {
                 if (i == 0) {
                     text = func_8004C874(0xF, 9);
                 } else {
-                    text = (s32)D_813124D0;
+                    text = (void *)D_813124D0;
                 }
             }
             if (valid != 0) {
@@ -261,7 +249,6 @@ void func_81305C54(void *arg0, void *arg1, f32 arg2) {
 
 extern Gfx *D_800D0510;
 extern void func_8004989C(s32);
-extern s32 *func_816020BC(u8 arg0);// PORT: as defined in game/src/fragments/menu_widget_library/fragment11_D9520.c
 void func_81305FB4(void *arg0, void *arg1, f32 arg2) {
     s32 result;
 
@@ -283,17 +270,13 @@ void func_81305FB4(void *arg0, void *arg1, f32 arg2) {
             func_800495BC(
                 *(s16 *)((u8 *)arg1 + 0) + 0xE,
                 *(s16 *)((u8 *)arg1 + 2) + 0xE,
-                func_816020BC((u8)result));
+                (const char *)func_816020BC((u8)result));
             func_800499EC();
             func_81607408();
         }
     }
 }
 
-extern void func_81305A10(void *, void *, f32);
-extern void func_81305C54(void *, void *, f32);
-extern void func_81305FB4(void *, void *, f32);
-extern s32 func_81600DA8(void *, void *);
 void func_813060C8(void *arg0, void *arg1) {
     u8 sp38[8];
     u8 sp30[8];
@@ -313,8 +296,6 @@ void func_813060C8(void *arg0, void *arg1) {
         }
     }
 }
-
-extern s32 func_81601980(s32 *, s32);
 extern void func_800226C0(s32);
 void Fragment14_ConfirmGridSelection(u8 *arg0) {
     s32 selected = func_81305634(arg0);
@@ -482,7 +463,7 @@ void func_81306780(u8 *arg0) {
     flags = *(u16 *)(entry + 0xC);
     // FAKE: the first two tests reread entry + 0xC instead of flags; diff score 600 without it.
     if (*(u16 *)(entry + 0xC) & 0x8000) {
-        Fragment14_ConfirmGridSelection(PORT_MISSING_ARG);
+        Fragment14_ConfirmGridSelection(arg0);
     } else if (*(u16 *)(entry + 0xC) & 0x4000) {
         func_813061E8(arg0);
     } else if (flags & 0x200) {
@@ -542,8 +523,6 @@ void func_81306954(void *arg0) {
 void func_813069B0(u8 *arg0) {
     *(f32 *)(arg0 + 0x78) = 0.0f;
 }
-
-extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
 void Fragment14_UpdateGridState(u8 *arg0, void *arg1) {
     s32 active = 0;
     s16 first[4], second[4], third[4];
@@ -582,14 +561,11 @@ s16 func_81306B0C(void *arg0) {
 
     temp_v0 = (*(u8 *)((u8 *)(arg0) + (0x87)));
     if ((temp_v0 == 0) || (temp_v0 == 5)) {
-        (*(s16 *)((u8 *)(arg0) + (0x80))) = func_813055E0((s32) arg0, (s32) (*(s16 *)((u8 *)(arg0) + (0x7C))), (s32) (*(s16 *)((u8 *)(arg0) + (8))), (s32) (*(s16 *)((u8 *)(arg0) + (0xA))));
+        (*(s16 *)((u8 *)(arg0) + (0x80))) = func_813055E0(arg0, (s32) (*(s16 *)((u8 *)(arg0) + (0x7C))), (s32) (*(s16 *)((u8 *)(arg0) + (8))), (s32) (*(s16 *)((u8 *)(arg0) + (0xA))));
         return (*(s16 *)((u8 *)(arg0) + (0x7E)));
     }
     return -1;
 }
-
-extern void func_81601A38(s32 *, s32);
-extern void func_81602134(void *, void *);
 void Fragment14_ResetGrid(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     func_81601A38((s32 *)(arg0 + 0x54), 0);
     if (arg4 != 0) {
@@ -612,8 +588,6 @@ void Fragment14_ResetGrid(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
 }
 
 /* mkdraft:func_81306C18 begin */
-extern s32 func_816021E8(u8 *, u8);
-extern f32 func_8160762C(s32, s32, s32 *, s32 *);
 
 
 void func_81306C18(u8 *arg0, s32 arg1, unk_D_8130EB04 *arg2, s32 arg3) {

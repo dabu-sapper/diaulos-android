@@ -500,11 +500,15 @@ extern "C" void Port_ProcessControllerInitRequests(void) {
         // controller mappings must never be read by polling while initialization is changing them.
         int32_t result = LUS_osContInit(request->mq, request->bits, request->status);
         // libultraship sets only the port bits. Stadium 2 also checks each port's status type (func_8000644C keeps a
-        // port only when it reports a standard controller), so report one on every connected port.
+        // port only when it reports a standard controller), so report one on every connected port, and no response
+        // on the others as the PIF does (the Free Battle player choices are offered by each port's err_no).
         for (int i = 0; i < 4; i++) {
             if (*request->bits & (1 << i)) {
                 request->status[i].type = CONT_TYPE_NORMAL;
                 request->status[i].err_no = 0;
+            } else {
+                request->status[i].type = 0;
+                request->status[i].err_no = CONT_NO_RESPONSE_ERROR;
             }
         }
         request->completion.set_value(result);

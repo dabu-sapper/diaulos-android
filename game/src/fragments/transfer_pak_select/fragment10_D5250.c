@@ -320,7 +320,7 @@ void func_82801278(u8 *arg0, volatile s32 arg1)
       struct 
       {
         u16 id;
-        s8 name[6];
+        s8 name[14]; // PORT: func_8005D9E0 writes 16 bytes (was 6, which overran the host stack frame)
       } entry;
       *((s32 *) ((arg0 + 0x64) + (i * 4))) = func_81603368(i);
       if (arg0[0x18 + i] == 6)

@@ -128,7 +128,7 @@ extern struct unk_D_8012B3E8 D_8012B3E8;
 extern unk_func_800720A8 D_8012B368;
 extern void func_80072264(u8 *, u8 *, s32);
 extern void Fragment_Load(s32, u8 *, u8 *);
-extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 
 
 void func_800723FC(s32 arg0, s32 *arg1)
@@ -165,7 +165,7 @@ void func_800723FC(s32 arg0, s32 *arg1)
         }
         func_80072264((u8 *) (&D_801291E0), out, ((((((unsigned) (*((u16 *) (((u8 *) (&D_801291E0)) + 0x21A6)))) >> 15) != 0) + ((((unsigned) (*((u16 *) (((u8 *) (&D_801291E0)) + 0x21BE)))) >> 15) != 0)) + ((((unsigned) (*((u16 *) (((u8 *) (&D_801291E0)) + 0x21D6)))) >> 15) != 0)) + ((((unsigned) (*((u16 *) (((u8 *) (&D_801291E0)) + 0x21EE)))) >> 15) != 0));
         Fragment_Load(((((u32) D_8AC00000) & 0x0FF00000) >> 20) - 0x10, fragment43_ROM_START, fragment44_ROM_START);
-        Fragment_LoadAndCall(((((u32) D_8AB00000) & 0x0FF00000) >> 20) - 0x10, fragment45_ROM_START, fragment46_ROM_START, 0, (u32)out);
+        Fragment_LoadAndCall(((((u32) D_8AB00000) & 0x0FF00000) >> 20) - 0x10, fragment45_ROM_START, fragment46_ROM_START, 0, (uintptr_t)out);
 
 // FAKE: the two #line directives only renumber these statements for as1, which
 // orders the pair of %hi bases hoisted before the first bnez, and the one in its
@@ -356,7 +356,7 @@ loop:
     case 0xFE:
         func_80072650(G);
         Fragment_Load(SEG(D_8AC00000), fragment43_ROM_START, fragment43_ROM_END);
-        Fragment_LoadAndCall(SEG(D_8AB00000), fragment45_ROM_START, fragment45_ROM_END, 0, (u32)&D_8012B3E8);
+        Fragment_LoadAndCall(SEG(D_8AB00000), fragment45_ROM_START, fragment45_ROM_END, 0, (uintptr_t)&D_8012B3E8);
         if (D_8012B3F8 != 0) {
             *(s32 *)(G + 0x2184) = 6;
         }
@@ -365,59 +365,59 @@ loop:
     case -1:
         Fragment_Load(SEG(D_87C00000), fragment48_ROM_START, fragment48_ROM_END);
         Fragment_Load(SEG(D_87D00000), fragment65_ROM_START, fragment65_ROM_END);
-        state = Fragment_LoadAndCall(SEG(D_87E00000), fragment63_ROM_START, fragment63_ROM_END, 0, (u32)G);
+        state = Fragment_LoadAndCall(SEG(D_87E00000), fragment63_ROM_START, fragment63_ROM_END, 0, (uintptr_t)G);
         break;
     case 1:
         Fragment_Load(SEG(D_87C00000), fragment48_ROM_START, fragment48_ROM_END);
-        func_800723FC(Fragment_LoadAndCall(SEG(D_86000000), fragment47_ROM_START, fragment47_ROM_END, 0, (u32)G), &state);
+        func_800723FC(Fragment_LoadAndCall(SEG(D_86000000), fragment47_ROM_START, fragment47_ROM_END, 0, (uintptr_t)G), &state);
         break;
     case 2:
         Minigame_UpdateControllerState(G, G[0x2182]);
-        func_800723FC(Fragment_LoadAndCall(SEG(D_86500000), fragment53_ROM_START, fragment53_ROM_END, 0, (u32)G), &state);
+        func_800723FC(Fragment_LoadAndCall(SEG(D_86500000), fragment53_ROM_START, fragment53_ROM_END, 0, (uintptr_t)G), &state);
         break;
     case 5:
         Minigame_UpdateControllerState(G, G[0x2182]);
-        func_800723FC(Fragment_LoadAndCall(SEG(D_86600000), fragment54_ROM_START, fragment54_ROM_END, 0, (u32)G), &state);
+        func_800723FC(Fragment_LoadAndCall(SEG(D_86600000), fragment54_ROM_START, fragment54_ROM_END, 0, (uintptr_t)G), &state);
         break;
     case 8:
         Minigame_UpdateControllerState(G, G[0x2182]);
-        func_800723FC(Fragment_LoadAndCall(SEG(D_86700000), fragment55_ROM_START, fragment55_ROM_END, 0, (u32)G), &state);
+        func_800723FC(Fragment_LoadAndCall(SEG(D_86700000), fragment55_ROM_START, fragment55_ROM_END, 0, (uintptr_t)G), &state);
         break;
     case 10:
-        func_800723FC(Fragment_LoadAndCall(SEG(D_86800000), fragment56_ROM_START, fragment56_ROM_END, 0, (u32)G), &state);
+        func_800723FC(Fragment_LoadAndCall(SEG(D_86800000), fragment56_ROM_START, fragment56_ROM_END, 0, (uintptr_t)G), &state);
         break;
     case 0:
         Fragment_Load(SEG(D_87D00000), fragment65_ROM_START, fragment65_ROM_END);
-        func_800723FC(Fragment_LoadAndCall(SEG(D_86100000), fragment49_ROM_START, fragment49_ROM_END, 0, (u32)G), &state);
+        func_800723FC(Fragment_LoadAndCall(SEG(D_86100000), fragment49_ROM_START, fragment49_ROM_END, 0, (uintptr_t)G), &state);
         break;
     case 3:
         Fragment_Load(SEG(D_87D00000), fragment65_ROM_START, fragment65_ROM_END);
         Fragment_Load(SEG(D_87C00000), fragment48_ROM_START, fragment48_ROM_END);
         Minigame_UpdateControllerState(G, G[0x2182]);
-        func_800723FC(Fragment_LoadAndCall(SEG(D_86200000), fragment50_ROM_START, fragment50_ROM_END, 0, (u32)G), &state);
+        func_800723FC(Fragment_LoadAndCall(SEG(D_86200000), fragment50_ROM_START, fragment50_ROM_END, 0, (uintptr_t)G), &state);
         break;
     case 4:
         Fragment_Load(SEG(D_87D00000), fragment65_ROM_START, fragment65_ROM_END);
         Fragment_Load(SEG(D_87C00000), fragment48_ROM_START, fragment48_ROM_END);
-        func_800723FC(Fragment_LoadAndCall(SEG(D_86300000), fragment51_ROM_START, fragment51_ROM_END, 0, (u32)G), &state);
+        func_800723FC(Fragment_LoadAndCall(SEG(D_86300000), fragment51_ROM_START, fragment51_ROM_END, 0, (uintptr_t)G), &state);
         break;
     case 6:
         Fragment_Load(SEG(D_87D00000), fragment65_ROM_START, fragment65_ROM_END);
         Fragment_Load(SEG(D_87C00000), fragment48_ROM_START, fragment48_ROM_END);
-        func_800723FC(Fragment_LoadAndCall(SEG(D_86400000), fragment52_ROM_START, fragment52_ROM_END, 0, (u32)G), &state);
+        func_800723FC(Fragment_LoadAndCall(SEG(D_86400000), fragment52_ROM_START, fragment52_ROM_END, 0, (uintptr_t)G), &state);
         break;
     case 7:
         Fragment_Load(SEG(D_87C00000), fragment48_ROM_START, fragment48_ROM_END);
         Minigame_UpdateControllerState(G, G[0x2182]);
-        func_800723FC(Fragment_LoadAndCall(SEG(D_86900000), fragment59_ROM_START, fragment59_ROM_END, 0, (u32)G), &state);
+        func_800723FC(Fragment_LoadAndCall(SEG(D_86900000), fragment59_ROM_START, fragment59_ROM_END, 0, (uintptr_t)G), &state);
         break;
     case 9:
         Fragment_Load(SEG(D_87C00000), fragment48_ROM_START, fragment48_ROM_END);
-        func_800723FC(Fragment_LoadAndCall(SEG(D_86A00000), fragment60_ROM_START, fragment60_ROM_END, 0, (u32)G), &state);
+        func_800723FC(Fragment_LoadAndCall(SEG(D_86A00000), fragment60_ROM_START, fragment60_ROM_END, 0, (uintptr_t)G), &state);
         break;
     case 11:
         Fragment_Load(SEG(D_87C00000), fragment48_ROM_START, fragment48_ROM_END);
-        func_800723FC(Fragment_LoadAndCall(SEG(D_86B00000), fragment61_ROM_START, fragment61_ROM_END, 0, (u32)G), &state);
+        func_800723FC(Fragment_LoadAndCall(SEG(D_86B00000), fragment61_ROM_START, fragment61_ROM_END, 0, (uintptr_t)G), &state);
         break;
 
     }

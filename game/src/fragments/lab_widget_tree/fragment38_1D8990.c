@@ -79,7 +79,7 @@ extern u8 func_80062D98(u8);
 extern u8 func_80062D5C(u8);
 extern u8 func_80062DD4(u8);
 extern s32 *func_80062CE0(u8);
-extern s32 func_80063270(u8);
+extern char *func_80063270(u8);
 extern u8 func_80062EB0(u8,u8);
 extern s32 func_80048E30(u8 *,s32,s32,const char *,s32);
 extern void func_800495F8(s32,s32,s32,const char *,...);

@@ -1091,7 +1091,7 @@ extern s32 func_8004C4B0(s32);
 extern void *process_geo_layout(void *, void *);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_817000A4(void);
-extern void func_81700974(s32, s32, s32, s32, s32, void *, void *, s32);
+extern s32 func_81700974(s32, s32, s32, s32, const char *, u8 *, u8 *, s32); // PORT: as defined in fragment18 (arg4 is the text)
 extern void func_81700C70(s32);
 extern s32 func_82301B2C(s32, u8 *);
 extern s32 func_823019F4(s32, u8 *);
@@ -1104,7 +1104,8 @@ extern s32 func_82301EF0(s32, s16 *);
 extern s32 func_82301638(s32, u8 *);
 extern s32 func_823016B4(s32, u8 *);
 extern s32 func_82301814(s32, u8 *);
-extern s32 D_82305EA8, D_82305EAC;
+extern void *D_82305EA8; // PORT: the chosen cup's rules record
+extern s32 D_82305EAC;
 extern Color_RGB8 D_82305BA0;
 extern Color_RGB8 D_82305BA4;
 extern F19Node D_82306860[];
@@ -1144,7 +1145,7 @@ void func_82302320(s32 arg0, s32 arg1) {
     setup->unk_04 = -one;
     setup->unk_06 = 0;
     D_82305E70 = -one;
-    D_82305EA8 = 0;
+    D_82305EA8 = NULL;
     hdr->color.unk_00 = 0xFFFF00FF;
     D_82305E98 = 0;
     hdr->state = 0;
@@ -1349,9 +1350,9 @@ s32 func_823030A4(void) {
 
 extern void func_800226C0(s32 arg0);
 extern s32 func_8006A600(s32 arg0, s32 arg1, s32 arg2);
-extern s32 func_800718B8(s32 arg0);
+/* PORT: func_800718B8 is declared in port_types.h */ // PORT: returns the rules record
 extern void *D_80087200;
-extern s32 D_82305EA8;
+extern void *D_82305EA8; // PORT: a rules pointer
 
 // Movement-table walk for one entry of D_82305A74 (0x24 bytes per entry). The four
 // direction bits of the button word at D_80087200+8 select one neighbour index each
@@ -1737,7 +1738,7 @@ s32 func_82303B5C(void) {
 
 /* mkdraft:func_82303B94 begin */
 extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
-extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, s32, s32);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 extern u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47580.c
 extern void func_80047610(void);
 extern void func_8004C398(void);
@@ -1748,7 +1749,7 @@ extern void StageLoader_WaitForRetrace(void);
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern s32 func_82303A04(s32, s32);
-extern s32 D_82305EA8;
+extern void *D_82305EA8; // PORT: a rules pointer
 extern u8 D_1000000;
 extern u8 D_446E30;
 extern u8 D_447D00;
@@ -1758,7 +1759,7 @@ extern u8 fragment84_ROM_START;
 
 void func_82303B94(s32 arg0, s8 *arg1) {
     // FAKE: alias so uopt loads D_82305EA8 as lui/lw (direct global read hoists its address into an s-register); 1085 without
-    s32 *D_82305EA8_ptr = &D_82305EA8;
+    void **D_82305EA8_ptr = &D_82305EA8; // PORT: pointer-wide
     s32 var_a1;
     u32 var_s0;
     s32 var_s2;
@@ -1792,7 +1793,7 @@ void func_82303B94(s32 arg0, s8 *arg1) {
                 break;
             case 2:
                 var_s0 = 1;
-                if ((*D_82305EA8_ptr) != 0) {
+                if ((*D_82305EA8_ptr) != NULL) {
                     Fragment_LoadAndCall(((u32) ((s32) &D_82C00000 & 0x0FF00000) >> 0x14) - 0x10, &fragment83_ROM_START, &fragment84_ROM_START, 0, *D_82305EA8_ptr);
                 }
                 var_s2 = (D_82305E6A + 1) & 0xFFFF;

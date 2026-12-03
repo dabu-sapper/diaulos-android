@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "6AA80.h" // PORT: unk_D_8009DF70_1C, the battle block D_841951F0 points to
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 char* HAL_Memset(char*, s32, u32);
@@ -641,7 +642,7 @@ void func_84136218(u8 arg0, u8 arg1) {
 }
 
 s32 func_84136294(u8 arg0, u8 arg1) {
-    u8 *p = (u8 *)(u32)D_8419A020 + (arg0 << 6);
+    u8 *p = (u8 *)D_8419A020 + (arg0 << 6); // PORT: no u32 round trip
     return (*(u32 *)p & (1 << arg1)) != 0;
 }
 
@@ -1329,11 +1330,11 @@ void func_84138530(u8 arg0, u8 *arg1) { struct Record { void *ptr; f32 value; u1
 
 extern void * D_841951F0;
 void func_841385A8(u8 arg0, u8 arg1) {
-    struct State { u8 pad[0x9D8]; u8 *items; };
+    // PORT: the battle block is a host struct (6AA80.h); its byte buffer is unk_9D8
     if (D_8419527C < 0x67) {
-        u8 field = (((struct State *)D_841951F0)->items + D_8419527C)[4];
+        u8 field = (((unk_D_8009DF70_1C *)D_841951F0)->unk_9D8 + D_8419527C)[4];
         u8 high = arg1 << 4;
-        (((struct State *)D_841951F0)->items + D_8419527C)[4] = arg0 ? ((field & 0xF0) | (arg1 & 0xF)) : ((field & 0xF) | high);
+        (((unk_D_8009DF70_1C *)D_841951F0)->unk_9D8 + D_8419527C)[4] = arg0 ? ((field & 0xF0) | (arg1 & 0xF)) : ((field & 0xF) | high);
     }
 }
 
@@ -1344,7 +1345,7 @@ s32 func_8413860C(u8 arg0) {
     u8 packed;
     result = D_8419527C;
     if (result < 0x67) {
-        packed = (*((u8 **) (((u8 *) D_841951F0) + 0x9D8)))[result + 4];
+        packed = ((unk_D_8009DF70_1C *)D_841951F0)->unk_9D8[result + 4]; // PORT: typed
         if (arg0) {
             selected = (unsigned int) (packed & 0xF);
         } else {
@@ -2269,7 +2270,7 @@ void Battle_HandleConfirmChoiceInput(u8 arg0) {
             func_800226C0(9);
             ((u8 *)D_841951F0)[2502] = arg0 + 3;
             if (((u8 *)D_841951F0)[2498] == 1 && D_8419527C < 104) {
-                (*(u8 **)((u8 *)D_841951F0 + 2520))[107] = D_8419527C;
+                ((unk_D_8009DF70_1C *)D_841951F0)->unk_9D8[107] = D_8419527C; // PORT: typed
             }
             func_8413584C(20);
         } else {
@@ -2485,7 +2486,7 @@ void func_8413C6AC(u8 arg0, u16 arg1) {
     func_84147228(1, 1, 0, 4, 1);
     D_84195278 = 6;
     if ((((u8 *)D_841951F0)[0x9C2] == 1) && (D_8419527C < 104)) {
-        (*(u8 **)((u8 *)D_841951F0 + 0x9D8))[0x6B] = D_8419527C;
+        ((unk_D_8009DF70_1C *)D_841951F0)->unk_9D8[0x6B] = D_8419527C; // PORT: typed
     }
     func_84147228(24, 0, 0, 10, 0);
 }
@@ -2528,7 +2529,7 @@ void Battle_UpdatePhase(void) {
             }
             if (D_8419527C + 1 >= 256) D_8419527C = 254;
             D_8419527C++;
-            if (((u8 *)D_841951F0)[2498] == 2 && D_8419527C >= (*(u8 **)((u8 *)D_841951F0 + 2520))[107]) {
+            if (((u8 *)D_841951F0)[2498] == 2 && D_8419527C >= ((unk_D_8009DF70_1C *)D_841951F0)->unk_9D8[107]) { // PORT: typed
                 D_84186158 = 1;
             }
             if (D_84195248[0].kind == 5 || D_84195248[1].kind == 5) {
@@ -2826,7 +2827,7 @@ void func_8413D6D4(u8 *arg0, u8 *arg1) { u8 i; _bzero(arg0, 0x54); arg0[0] = arg
 
 extern u8 func_80062E10(u8);
 extern s32 func_80061B88(s32, u16);
-extern s32 func_800647C8(u8);
+extern char *func_800647C8(u8);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 extern void func_800619E8(u8 *);
 void BattleParty_InitializeFallbackTeam(u8 arg0) {
@@ -2955,7 +2956,7 @@ void BattleSnapshot_InitializeBuffer(void) {
         *(u16 *)(fields + 0xE) = 1;
         *(u16 *)(fields + 0x10) = 0;
         *(u16 *)(fields + 0x14) = *(u16 *)(*(u8 **)right + 0x16);
-        *(ColorAdjustment *)(colors) = *((ColorAdjustment *)((u8 *)*(u32 *)left + 0x50));
+        *(ColorAdjustment *)(colors) = *((ColorAdjustment *)(*left + 0x50)); // PORT: no u32 round trip
     }
 }
 
@@ -3069,10 +3070,10 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
         *(s16 *)(((u8 *)&D_8419A008) + 16) = ((u8 *)D_841951F0)[2496] * 60;
         if (((u8 *)D_841951F0)[2498] != 2) {
             // PORT: battle cross-check: PORT_XCHECK_RNG seeds the battle (src/port/xcheck.c)
-            **(u32 **)((u8 *)D_841951F0 + 2520) = Port_XcheckOsGetCount(0, "Battle_InitState", osGetCount());
+            *(u32 *)((unk_D_8009DF70_1C *)D_841951F0)->unk_9D8 = Port_XcheckOsGetCount(0, "Battle_InitState", osGetCount()); // PORT: typed
         }
         if (((u8 *)D_841951F0)[2498] == 1) {
-            HAL_Memset(*(u8 **)((u8 *)D_841951F0 + 2520) + 4, 0xFF, 103);
+            HAL_Memset(((unk_D_8009DF70_1C *)D_841951F0)->unk_9D8 + 4, 0xFF, 103);
         }
         func_841348C0();
     }
@@ -3114,7 +3115,7 @@ extern M2C_UNK D_1000000;
 extern M2C_UNK D_446E30;
 extern M2C_UNK D_447D00;
 
-u8 func_8413E2EC(s32 arg0, s32 arg1) {
+u8 func_8413E2EC(s32 arg0, u8 *arg1) { // PORT: arg1 is the battle (D_8009DF70->unk_1C; was s32)
     void *sp24; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x504D4254);

@@ -178,11 +178,16 @@ def run_port(r, out, extra_env):
         ww, wh = (int(v) for v in os.environ["SCREEN_DIFF_PORT_WINDOW"].split("x"))
         with open(os.path.join(home, "diaulos.cfg.json"), "w") as f:
             f.write('{"Window": {"Width": %d, "Height": %d}}\n' % (ww, wh))
+    # Stadium 2 saves to the flash: a fresh (erased) one per run, or the port would read build/diaulos.flash, left by
+    # earlier runs (White City showed Round 2)
+    flash = os.path.join(out, "port.flash")
+    if os.path.exists(flash):
+        os.remove(flash)
     env = dict(os.environ, PORT_REPLAY=rec, PORT_STOP_AT=str(r["end"]), PORT_SCREENSHOT_DIR=shots,
                PORT_SHOT_AT=",".join(str(f) for f, _ in r["port_shots"]), PORT_SPEED="max", PORT_HIDDEN_WINDOW="1",
                PORT_ASPECT=os.environ.get("SCREEN_DIFF_PORT_ASPECT", "4:3"), PORT_UPSCALE="exact",
                PORT_RESOLUTION=os.environ.get("SCREEN_DIFF_PORT_RESOLUTION", "2x"),
-               PORT_SRAM_FILE=sram, PORT_RECORD=os.path.join(out, "port_last.rec"), SHIP_HOME=home)
+               PORT_SRAM_FILE=sram, PORT_FLASH_FILE=flash, PORT_RECORD=os.path.join(out, "port_last.rec"), SHIP_HOME=home)
     env.setdefault("SDL_AUDIO_DRIVER", "dummy")
     if r["gb"]:
         env["PORT_GB_ROM"] = os.environ["GB_ROM_" + r["gb"]]

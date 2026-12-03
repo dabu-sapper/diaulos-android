@@ -15,7 +15,7 @@ extern u8 fragment10_ROM_START[];
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void Fragment_Load(s32, void *, void *);
-extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 extern void func_80064C94(s32);
 extern void Audio_EnableModeFlag(void);
 extern void Audio_ResetRequestId(void);

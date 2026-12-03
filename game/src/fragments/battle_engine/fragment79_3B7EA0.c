@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "6AA80.h" // PORT: unk_D_8009DF70_1C, the battle block D_841951F0 points to
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8 Audio_LookupScaledRatio_fragment79(u16, u16);
@@ -567,7 +568,7 @@ extern u8 *D_841951F0;
 
 // Same code as fragment80's MoveDamage_ApplyEffect_fragment80; GS reads the level at
 // 0xC and HP at 0x28 of the Pokemon records, and effect 41 deals the move's power only
-// while bit 27 of the word at (D_841951F0 + 0x9D4)->0x40 is set (0 damage otherwise).
+// while bit 27 of the rules flags (D_841951F0->unk_9D4->unk_40) is set (0 damage otherwise).
 //@src/fragments/80/fragment80_41A5F0.c
 void func_84149928(void *arg0) {
     Fragment79DamageContext *ctx = arg0;
@@ -584,7 +585,7 @@ void func_84149928(void *arg0) {
         }
         return;
     case 41:
-        if ((*(unk_D_841951F0_9D4 **)(D_841951F0 + 0x9D4))->unk_40_27) {
+        if ((((unk_D_8009DF70_1C *)D_841951F0)->unk_9D4->unk_40 >> 27) & 1) { // PORT: typed battle block; MSB-first flag bit
             ctx->damage = ctx->power;
         } else {
             ctx->damage = 0;

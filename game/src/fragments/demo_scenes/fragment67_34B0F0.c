@@ -475,7 +475,7 @@ void func_8290FB1C(void) {
 
 /* mkdraft:func_8290FB3C begin */
 extern u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);// PORT: as defined in game/src/4420.c
-extern s32 Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 extern s32 Gfx_FreeDisplayListBuffers(void);
 extern s32 Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
@@ -488,7 +488,7 @@ extern s32 func_8004C398(void);
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C8C0(s32);
 // PORT: func_8004D690 is declared in port_types.h
-extern s32 func_800718B8(s32);
+// PORT: func_800718B8 is declared in port_types.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: D_1000000 is declared in 229E0.h
@@ -503,7 +503,7 @@ extern u8 *D_80087200;
 s32 func_8290FB3C(s32 arg0, s32 arg1) {
     s16 var_s1;
     void *temp_s2; // PORT: a pointer (was 32-bit)
-    s32 temp_s6;
+    void *temp_s6; // PORT: the rules record
     s32 var_s0;
 
     var_s0 = 1;
@@ -544,7 +544,7 @@ s32 func_8290FB3C(s32 arg0, s32 arg1) {
             }
             break;
         case 2:
-            Fragment_LoadAndCall(((u32) ((s32) &D_82C00000 & 0x0FF00000) >> 0x14) - 0x10, &fragment83_ROM_START, &fragment84_ROM_START, 0x600, temp_s6);
+            Fragment_LoadAndCall(((u32) ((s32) &D_82C00000 & 0x0FF00000) >> 0x14) - 0x10, &fragment83_ROM_START, &fragment84_ROM_START, 0x600, (uintptr_t)temp_s6);
             var_s0 = 1;
             var_s1 = 0;
             D_8291BC44 = 1;
