@@ -605,6 +605,7 @@ UiNode *func_8005049C(UiNode *arg0, s32 arg1) {
     return func_80050428(arg0, arg1);
 }
 
+// PORT: v0 is the caller's; fragment44 reads it only as `r * 0` / an empty `if` (matching fakes).
 void func_800504BC(s16 *arg0) {
     if (D_800971F0 != NULL) {
         arg0[0] = *(s16 *)(D_80128128 + D_80128120 * 4);

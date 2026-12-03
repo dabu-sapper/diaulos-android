@@ -624,7 +624,7 @@ s32 func_87E03FF0(MinigameSelectPlayerMenu *arg0) {
         ;
         return func_87E016D8(p) >= 2;
     }
-    return result; // PORT: v0 still held result (the N64 function falls off the end here)
+    return result; // PORT: v0 still holds the flag test, 0 here
 }
 
 s32 func_87E04030(MinigameSelectPlayerMenu *arg0) {

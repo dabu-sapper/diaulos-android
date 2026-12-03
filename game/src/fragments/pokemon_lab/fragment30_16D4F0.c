@@ -11,7 +11,7 @@ s32 func_8004C4B0(s32);
 u8 func_8005D8CC(s32);
 u8 func_8005D92C(s32);
 s32 func_8005DA1C(s32);
-s32 func_8005DC48(s32, s32);
+s8 *func_8005DC48(s32, void *);
 s32 func_8005DDD4(s32);
 s32 func_8005DE8C(s32);
 s32 func_8005DF70(s32);

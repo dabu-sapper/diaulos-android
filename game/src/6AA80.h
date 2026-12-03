@@ -194,7 +194,7 @@ s32 func_8006A48C(void);
 s32 func_8006A4AC(void *arg0);
 s32 func_8006A51C(s32 arg0);
 s32 func_8006A600(u16 code, s32 arg1, s32 arg2);
-void func_8006AB68(s32 arg0, s32 arg1, s32 arg2);
+s32 func_8006AB68(s32 arg0, s32 arg1, s32 arg2);
 s32 func_8006AB8C(u16 arg0, s32 arg1, s32 arg2);
 s32 func_8006ABD8(void *arg0);
 s32 func_8006AC28(s32 value);

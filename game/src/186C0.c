@@ -563,6 +563,8 @@ s32 func_80018B78(s32 arg0) {
 
 extern s32 D_8008FA78;
 extern u8 D_8011BE90[];
+// PORT: v0 is the caller's (flag clear) or func_80018B78's; its only reader, func_80025C9C, forwards it to a caller
+// that discards it.
 void func_80018C14(void) {
     volatile s32 *word_ptr;
     volatile u8 *byte_ptr;
@@ -867,6 +869,10 @@ s32 func_8001926C(s32 arg0, s32 arg1, s32 arg2, s32 *loopEnd, s32 *samplePosInt)
     u8 *note;
     u8 *tunedSample;
 
+    // PORT: no sound engine runs while the audio engine is gated off (Audio_ThreadMain), so no layer plays a note
+    if (!Port_AudioEnabled() || seqPlayer == NULL) {
+        return FALSE;
+    }
     if ((*(u32 *)seqPlayer >> 31) && (**(u32 **)(seqPlayer + 0x38 + arg1 * 4) >> 31)) {
         layer = *(u8 **)(*(u8 **)(seqPlayer + 0x38 + arg1 * 4) + 0x54 + arg2 * 4);
         if (layer == NULL) {
@@ -904,8 +910,14 @@ s32 func_8001926C(s32 arg0, s32 arg1, s32 arg2, s32 *loopEnd, s32 *samplePosInt)
 
 s32 func_800193B8(s32 flags);
 
-void func_80019378(void) {
-    func_800193B8(0);
+// PORT: was void; func_80025D44 (the title screen's timeout) reads v0, func_800193B8's count of playing notes.
+s32 func_80019378(void) {
+    if (!Port_AudioEnabled()) {
+        // PORT: no sound engine runs, so no note ever plays and the title would time out at once (ares leaves it when
+        // its music ends, ~frame 3830). Report the music as still playing until the engine is ported.
+        return 1;
+    }
+    return func_800193B8(0);
 }
 
 void func_80019398(void) {

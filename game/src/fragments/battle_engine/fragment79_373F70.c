@@ -90,20 +90,21 @@ void func_841048E0(u8 *arg0, s16 arg1) {
 }
 
 extern void ModelAnim_BindTransformCurve(u8 *, s32, void *, s32); // PORT: void * where the definition takes a pointer
+u16 Port_ModelAnimEndFrame(const void *curve);
 void BattleAnim_BindModelAnim(u8 *arg0, s16 arg1) {
     ModelAnim_BindTransformCurve(arg0, 0, D_8418CA20[arg1], 0x10000);
 }
 
 void BattleAnim_BindModelAnimReversed(u8 *arg0, s16 arg1) {
     ModelAnim_BindTransformCurve(arg0, 0, D_8418CA20[arg1], 0xFFFF0000);
-    ModelAnim_SetFrame(arg0, (s16)(*(u16 *)(*(u8 **)(arg0 + 0x44) + 0xA) - 1));
+    ModelAnim_SetFrame(arg0, (s16)(Port_ModelAnimEndFrame(((S1_unk_D_86002F58_004_000 *)arg0)->unk_040.unk_04) - 1)); // PORT: the curve's last frame (was N64 offsets 0x44, 0xA)
 }
 
 void func_841049B4(u8* arg0) {
-    ModelAnim_SetFrame(arg0, (s16)(*(u16*)(*(u8**)(arg0 + 0x44) + 0xA) - 1));
+    ModelAnim_SetFrame(arg0, (s16)(Port_ModelAnimEndFrame(((S1_unk_D_86002F58_004_000 *)arg0)->unk_040.unk_04) - 1)); // PORT: the curve's last frame (was N64 offsets 0x44, 0xA)
 }
 
-s32 BattleAnim_IsModelAnimComplete(u8 *arg0) { s32 result = 0; if (*(s32 *)(arg0 + 0x48) == 0) { result = 1; } return result; }
+s32 BattleAnim_IsModelAnimComplete(u8 *arg0) { s32 result = 0; if (((S1_unk_D_86002F58_004_000 *)arg0)->unk_040.unk_08 == 0) { result = 1; } return result; } // PORT: unk_040.unk_08 (was N64 offset 0x48)
 
 extern u8 D_8418C958[];
 extern s32 ParticleMath_HasBits(s32 *arg0, s32 arg1);

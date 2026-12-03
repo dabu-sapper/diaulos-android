@@ -69,15 +69,16 @@ void BattleAnim_UpdateCameraWave(u8 *arg0, ActivePokemon *arg1) {
     s16 elevation;
     D_841911E8 = func_8410B330(arg0);
     if (D_841911E8 != D_841911E4) {
-        func_80037120(arg0 + 168, arg0 + 180, &distance, &elevation, &angle);
+        // PORT: the camera's eye and at (N64 offsets 168 and 180)
+        func_80037120(&((S1_unk_D_86002F34_00C *)arg0)->unk_60.eye, &((S1_unk_D_86002F34_00C *)arg0)->unk_60.at, &distance, &elevation, &angle);
         D_841911E8->unk_96 += 14560;
         func_841203B4((u8 *)&D_841911E8->unk_8C, 0.0f, 0.16f);
         offset = D_841911E8->unk_8C * D_80088E50[D_841911E8->unk_96 >> 4];
         vertical = offset / 3.0f;
-        *(f32 *)(arg0 + 172) += vertical;
-        *(f32 *)(arg0 + 184) += vertical;
-        *(f32 *)(arg0 + 168) += offset * D_80087E50[(u16)(angle + 16384) >> 4];
-        *(f32 *)(arg0 + 180) += offset * D_80087E50[(u16)(angle + 16384) >> 4];
+        ((S1_unk_D_86002F34_00C *)arg0)->unk_60.eye.y += vertical;
+        ((S1_unk_D_86002F34_00C *)arg0)->unk_60.at.y += vertical;
+        ((S1_unk_D_86002F34_00C *)arg0)->unk_60.eye.x += offset * D_80087E50[(u16)(angle + 16384) >> 4];
+        ((S1_unk_D_86002F34_00C *)arg0)->unk_60.at.x += offset * D_80087E50[(u16)(angle + 16384) >> 4];
     }
 }
 
@@ -85,7 +86,7 @@ extern u8 *D_84193DD0;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 void BattleAnim_UpdateCameraFromInput(u8 *arg0, u8 *arg1) {
     D_841911E8 = func_8410B330(arg0);
-    *(f32 *)(arg0 + 44) = 45.0f;
+    ((S1_unk_D_86002F34_00C *)arg0)->unk_24.fovy = 45.0f; // PORT: was *(f32 *)(arg0 + 44), the N64 offset
     switch (*(u16 *)(D_84193DD0 + 4)) {
     case 48: case 49: case 50: case 51: case 52: case 53:
         Vec3f_SetComponentsDuplicate(&D_841911E8->camera->unk_60.at.x, 0.0f, 40.0f, 0.0f);
@@ -149,7 +150,7 @@ void BattleAnim_ModelDispatch_022(u8 *arg0, ActivePokemon *arg1) {
 }
 
 void BattleAnim_ModelDispatch_023(u8 *arg0, u8 *arg1) {
-    *(f32 *)(arg0 + 0x2C) = 45.0f;
+    ((S1_unk_D_86002F34_00C *)arg0)->unk_24.fovy = 45.0f; // PORT: was *(f32 *)(arg0 + 0x2C), the N64 offset
     BattleAnim_UpdateCameraHeightTarget(arg0, arg1);
 }
 

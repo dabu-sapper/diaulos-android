@@ -142,7 +142,7 @@ void func_87C003BC(void *arg0, void *arg1, void *arg2) {
     out->z = a->z - (b->z * scale);
 }
 
-void func_87C00438(void *arg0, void *arg1, void *arg2, void *arg3) {
+f64 func_87C00438(void *arg0, void *arg1, void *arg2, void *arg3) { // PORT: was void; callers read f0 (the scale)
     typedef struct { f64 x; f64 y; f64 z; } V;
     V *a = arg0;
     V *b = arg1;
@@ -155,6 +155,7 @@ void func_87C00438(void *arg0, void *arg1, void *arg2, void *arg3) {
     out->x = a->x - mid->x;
     out->y = a->y - mid->y;
     out->z = a->z - mid->z;
+    return scale;
 }
 
 void *func_87C004C4(void *arg0, void *arg1, void *arg2) {

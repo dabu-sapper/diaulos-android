@@ -558,18 +558,22 @@ s32 func_80034838(u8 arg0, u8 arg1, u8 arg2)
   u16 value;
   u32 i;
   u16 bit;
+  u32 v0; // PORT: the decomp has no return; v0 is the shift when the loop is skipped, else the last bit
   shift = ((u32) ((&D_800D2B94)[arg0 * 0x3C] & 0xFF)) >> 4;
   shift = shift + arg2;
   index = (&D_800D2B94)[arg0 * 0x3C] & 0xF;
   index = index + arg1;
   value = D_800925EC[index];
+  v0 = shift;
   for (i = shift; i < 7U; i++)
   {
     bit = value;
     bit = bit & 0x8000;
+    v0 = bit;
     value = ((u32) value) >> 1;
     value = value | bit;
   }
+  return v0;
 }
 /* mkdraft:func_80034838 end */
 

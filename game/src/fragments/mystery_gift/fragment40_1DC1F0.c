@@ -1034,7 +1034,7 @@ extern void func_8005A034(s32);
 extern void func_80055948(s32);
 extern s32 func_8005DA1C(s32);
 extern s32 func_8005D92C(s32);
-extern void func_8005DC48(s32, u8 *);
+extern s8 *func_8005DC48(s32, void *);
 extern s32 GbSave_ReadRtcTimeWithSavedOffset(u8, void *, void *, void *, void *);
 extern void func_8004C4B0(s32);
 extern void func_8004C8C0(s32);

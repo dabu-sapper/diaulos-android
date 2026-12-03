@@ -86,7 +86,7 @@ s8 * func_80060C98(s8 *arg0, u8 *arg1, s32 arg2);
 s8 * func_80060D1C(s8 *arg0, u8 *arg1);
 u8 * func_80060D70(u8 *arg0, s8 *arg1);
 u8 * func_80060DDC(u8 *arg0, s8 *arg1);
-void func_80060E48(void *arg0, void *arg1);
+s8 *func_80060E48(void *arg0, void *arg1);
 void func_80060E88(void *arg0, void *arg1);
 u8 * func_80060EC8(void *arg0, void *arg1);
 void func_80060EF8(void *arg0, void *arg1);

@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
 
-extern u8* D_8418CA20[256];
 extern Gfx* D_800D0510;
 extern f32 D_80087E50[];
 extern f32 D_80088E50[0x1000];
@@ -23,7 +22,7 @@ void func_8410358C(void) {
 
     // PORT: cleared the words from D_8418CA20 up to D_8418D240 by N64 address, four per pass. On the host the
     // variables in that range that C names (D_8418CAB0..D_8418CB88) are entries of D_8418CA20's storage.
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < (s32)(sizeof(D_8418CA20) / sizeof(D_8418CA20[0])); i++) {
         D_8418CA20[i] = NULL;
     }
     BattleAnim_RegisterAssetTable(BattleAnim_LoadResourceTable(0));

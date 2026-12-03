@@ -80,7 +80,7 @@ u16 func_88A00020(void *arg0, void *arg1, void *arg2, u8 arg3)
 }
 
 
-void func_88A00248(void *pool, Unk88A00248Rec **arg1, Unk88A00248Slot **arg2, Unk88A00248Entry **arg3, u8 n, u8 arg5) {
+u16 func_88A00248(void *pool, Unk88A00248Rec **arg1, Unk88A00248Slot **arg2, Unk88A00248Entry **arg3, u8 n, u8 arg5) {
     Unk88A00248Buf *buf;
     Unk88A00248Slot *q;
     u32 i;
@@ -154,7 +154,7 @@ void func_88A00248(void *pool, Unk88A00248Rec **arg1, Unk88A00248Slot **arg2, Un
         r->unk0 = 0;
         r->unk4 = -1;
     }
-    func_88A00020(*arg1, *arg2, *arg3, n);
+    return func_88A00020(*arg1, *arg2, *arg3, n); // PORT: was void; func_882011E0 reads v0
 }
 
 /* mkdraft:func_88A0057C begin */
