@@ -47,12 +47,7 @@ typedef struct {
     /* 0x03C */ s16 *rightSaveResampleBuf;
     /* 0x040 */ ReverbBufferEntry bufEntry[2][5];
     /* 0x158 */ ReverbBufferEntry subBufEntry[2][5];
-    /* 0x270 */ s32 unk_270;
-    /* 0x274 */ s32 unk_274;
-    /* 0x278 */ u8 pad_278[0x08];
-    /* 0x280 */ s32 unk_280;
-    /* 0x284 */ s32 unk_284;
-    /* 0x288 */ u8 pad_288[0x2D0 - 0x288];
+    /* 0x270 */ u8 unk_270[0x2D0 - 0x270];
 } SynthesisReverb; // size = 0x2D0
 
 typedef struct unk_func_8000C6D8 {

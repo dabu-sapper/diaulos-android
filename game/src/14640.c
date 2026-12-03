@@ -348,7 +348,7 @@ void func_800147C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 extern u8 D_8011BE90[];
-s32 func_8001480C(arg0, arg1) s32 arg0; s32 *arg1; { s32 offset; offset = ((u16 *)((AudioContext *)D_8011BE90)->sequenceFontTable)[arg0]; *arg1 = ((u8 *)offset)[(s32)((AudioContext *)D_8011BE90)->sequenceFontTable]; offset++; if (*arg1 == 0) { return 0; } return (s32)((AudioContext *)D_8011BE90)->sequenceFontTable + offset; }
+s32 func_8001480C(arg0, arg1) s32 arg0; s32 *arg1; { s32 offset; offset = ((u16 *)((struct { u8 pad[0x2BD0]; u8 *base; } *)D_8011BE90)->base)[arg0]; *arg1 = ((u8 *)offset)[(s32)((struct { u8 pad[0x2BD0]; u8 *base; } *)D_8011BE90)->base]; offset++; if (*arg1 == 0) { return 0; } return (s32)((struct { u8 pad[0x2BD0]; u8 *base; } *)D_8011BE90)->base + offset; }
 
 extern s32 func_8001244C();
 extern u8 D_8011BE90[];

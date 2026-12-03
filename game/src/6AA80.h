@@ -119,28 +119,12 @@ typedef struct unk_8006C714_result {
 } unk_8006C714_result; /* size = 0x218 */
 
 typedef struct unk_D_8009DF70 {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ u16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s8 unk_08[4];
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s16 unk_10;
-    /* 0x12 */ s16 unk_12;
-    /* 0x14 */ s16 unk_14;
-    /* 0x16 */ s16 unk_16;
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ u8 unk_1A;
-    /* 0x1B */ u8 unk_1B;
-    /* 0x1C */ unk_D_8009DF70_1C *unk_1C;
-    /* 0x20 */ u8 *unk_20;
-    /* 0x24 */ unk_D_8009DF70_24 *unk_24;
-    /* 0x28 */ unk_D_8009DF70_28 *unk_28;
-    /* 0x2C */ unk_D_8009DF70_2C *unk_2C;
-    /* 0x30 */ NodeA1FC *unk_30;
-    /* 0x34 */ InitA278 *unk_34;
-    /* 0x38 */ unk_8006C714_result *unk_38;
-    /* 0x3C */ CopyA4AC unk_3C;
+    u8 unk_00[8];
+    s8 unk_08[4];
+    u8 unk_0C[24];
+    unk_D_8009DF70_24 *unk_24;
+    u8 unk_28[4];
+    unk_D_8009DF70_2C *unk_2C;
 } unk_D_8009DF70; /* size = 0x80 */
 
 typedef struct unk_func_8006B428 {

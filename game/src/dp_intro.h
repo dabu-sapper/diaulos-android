@@ -20,21 +20,14 @@ typedef struct ProvisionalContext {
     u8 padding1CC[0x814];
     FramebufferInfo *unk9E0;
 
-    u8 padding9E4[0x48];
-    s32 unkA2C;
-
-    u8 paddingA30[0x58];
-    s16 unkA88;
-    u8 unkA8A;
-    u8 unkA8B;
+    u8 padding9E4[0xA8];
     f32 unkA8C;
 
-    u8 unkA90;
-    u8 unkA91;
-    u8 unkA92;
+    u8 paddingA90[3];
     u8 unkA93;
     s32 unkA94;
-    s32 unkA98;
+
+    u8 paddingA98[4];
     s32 unkA9C;
 
     u8 unkAA0;

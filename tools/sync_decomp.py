@@ -38,7 +38,7 @@ def blob(repo, rev, path):
 
 def functions(text):
     """Top-level brace blocks of a C file: {name: (start, end)} character ranges, the declarator included."""
-    out, depth, i, n, start = {}, 0, 0, len(text), 0
+    out, depth, i, n, start, open_pos = {}, 0, 0, len(text), 0, 0
     item_start = 0
     while i < n:
         c = text[i]
@@ -58,21 +58,24 @@ def functions(text):
             continue
         if c == "{":
             if depth == 0:
-                start = item_start
+                start, open_pos = item_start, i
             depth += 1
         elif c == "}":
             depth -= 1
             if depth == 0:
-                head = text[start:i]
-                m = re.search(r"\b([A-Za-z_]\w*)\s*\([^;{}]*\)\s*\{", head)
-                s = re.match(r"\s*(?:typedef\s+)?(?:struct|union)\s*(\w*)\s*\{", head)
+                head = re.sub(r"//[^\n]*|/\*.*?\*/", " ", text[start:open_pos], flags=re.S)
+                head = re.sub(r"(?m)^\s*#.*$", " ", head)  # preprocessor lines (#include, #define) before the item
+                m = re.search(r"\b([A-Za-z_]\w*)\s*\([^;{}]*\)(?:[^;{}()]+;)*\s*$", head)  # K&R parameter lists too
+                s = re.match(r"\s*(?:typedef\s+)?(?:struct|union)\s*(\w*)\s*$", head)
                 if s:
                     # a type definition: named by its tag, or by the typedef name after the closing brace
                     t = re.match(r"\s*(\w+)\s*;", text[i + 1:i + 200])
                     name = s.group(1) or (t.group(1) if t else "")
                     end = i + 1 + (t.end() if t else 0)
                     if name:
-                        out["struct " + name] = (start, end)
+                        # start at the keyword, not at the preprocessor lines or comments in front of it
+                        k = list(re.finditer(r"(?m)^[ \t]*(?:typedef\s+)?(?:struct|union)\b", text[start:open_pos]))
+                        out["struct " + name] = (start + (k[-1].start() if k else 0), end)
                     i = end
                     item_start = end
                     continue
@@ -80,8 +83,28 @@ def functions(text):
                     out[m.group(1)] = (start, i + 1)
                 item_start = i + 1
         elif c == ";" and depth == 0:
-            item_start = i + 1
+            seg = re.sub(r"//[^\n]*|/\*.*?\*/", " ", text[item_start:i + 1], flags=re.S)
+            if not re.search(r"\)(?:[^;{}()]+;)+\s*$", seg):  # not inside a K&R parameter declaration list
+                item_start = i + 1
         i += 1
+    return out
+
+
+def skeleton(block):
+    """The field types of a struct definition, without names, comments or pointee types (every pointer is 'ptr')."""
+    body = re.sub(r"//[^\n]*|/\*.*?\*/", " ", block, flags=re.S)
+    body = body[body.find("{") + 1:body.rfind("}")]
+    out = []
+    for decl in body.split(";"):
+        d = " ".join(decl.split())
+        if not d:
+            continue
+        dims = re.findall(r"\[[^\]]*\]", d)
+        if "*" in d or "(" in d:
+            out.append("ptr" + "".join(dims))
+        else:
+            words = re.sub(r"\[[^\]]*\]", "", d).replace("{", " ").replace("}", " ").split()
+            out.append(" ".join(words[:-1]) + "".join(dims))
     return out
 
 
@@ -101,7 +124,12 @@ def hold_functions(base, theirs, names):
             continue
         used = set(re.findall(r"\b[A-Za-z_]\w*\b", new)) & names
         if name.startswith("struct "):
-            continue  # type definitions merge normally; a clash with a held function is fixed by hand
+            # a layout-divergent struct whose field types changed (not only names or pointee types) keeps its old
+            # definition, so the port's code that reads it (held functions included) still sees its layout
+            if name[7:] in names and skeleton(new) != skeleton(old):
+                tt = tt[:s] + old + tt[e:]
+                held.append(name)
+            continue
         if used:
             tt = tt[:s] + old + tt[e:]
             held.append(name)
@@ -167,7 +195,7 @@ def main():
             continue
         base, theirs = tmp / "base", tmp / "theirs"
         bb, tb = blob(decomp, frm, old), blob(decomp, to, new)
-        if new.endswith(".c"):
+        if new.endswith((".c", ".h")):
             tb, held = hold_functions(bb, tb, names)
             held_all += [f"{new}: {h}" for h in held]
         base.write_bytes(bb)

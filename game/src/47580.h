@@ -45,8 +45,7 @@ struct FontQueuedItem {
 struct FontItemGroup {
     struct FontQueuedItem *head;
     u16 *asset;
-    void (*unk_08)(void *, void *);
-    s32 unk_0C;
+    u8 unk08[8];
 };
 
 // PORT: FontHeightState is defined above (the font records are host data in 47580.c; the block keeps its N64 layout)

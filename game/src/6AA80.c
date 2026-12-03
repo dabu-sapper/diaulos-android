@@ -51,7 +51,7 @@ s32 arg2;
   s32 spare;
   s32 local[4];
   s32 flag;
-  unk_D_8009DF70 *obj;
+  u8 *obj;
   flag = 0;
   if ((arg0 != 0) || (arg1 != 0))
   {
@@ -80,64 +80,64 @@ s32 arg2;
   if (obj != NULL)
   {
     _bzero(obj, 0x80);
-    obj->unk_00 = 0xFFFF;
-    obj->unk_02 = 0;
-    obj->unk_04 = 0;
+    *((u16 *) (obj + 0x0)) = 0xFFFF;
+    *((u16 *) (obj + 0x2)) = 0;
+    *((u16 *) (obj + 0x4)) = 0;
     if (flag != 0)
     {
-      obj->unk_04 |= 1;
+      *((u16 *) (obj + 0x4)) |= 1;
     }
     if (D_8009DF74 != 0)
     {
       D_8009DF74 = 0;
-      obj->unk_04 |= 4;
+      *((u16 *) (obj + 0x4)) |= 4;
     }
-    obj->unk_06 = -1;
+    *((s16 *) (obj + 0x6)) = -1;
     if (obj) {}
-    obj->unk_08[0] = -2;
-    obj->unk_08[1] = -2;
+    *((s8 *) (obj + 0x8)) = -2;
+    *((s8 *) (obj + 0x9)) = -2;
     if ((D_8009DF74 && D_8009DF74) && D_8009DF74)
     {
     }
-    obj->unk_08[2] = -2;
-    obj->unk_08[3] = -2;
-    obj->unk_0C = 0;
-    obj->unk_10 = -1;
-    obj->unk_12 = 0;
-    obj->unk_14 = -1;
-    obj->unk_1A = 0;
-    obj->unk_1C = main_pool_alloc(0x9DC, 0);
-    if (obj->unk_1C != NULL)
+    *((s8 *) (obj + 0xA)) = -2;
+    *((s8 *) (obj + 0xB)) = -2;
+    *((u32 *) (obj + 0xC)) = 0;
+    *((s16 *) (obj + 0x10)) = -1;
+    *((u16 *) (obj + 0x12)) = 0;
+    *((s16 *) (obj + 0x14)) = -1;
+    *((u8 *) (obj + 0x1A)) = 0;
+    *((u8 **) (obj + 0x1C)) = main_pool_alloc(0x9DC, 0);
+    if ((*((u8 **) (obj + 0x1C))) != NULL)
     {
-      _bzero(obj->unk_1C, 0x9DC);
-      obj->unk_20 = main_pool_alloc(0x490, 0);
-      if (obj->unk_20 != NULL)
+      _bzero(*((u8 **) (obj + 0x1C)), 0x9DC);
+      *((u8 **) (obj + 0x20)) = main_pool_alloc(0x490, 0);
+      if ((*((u8 **) (obj + 0x20))) != NULL)
       {
-        _bzero(obj->unk_20, 0x490);
+        _bzero(*((u8 **) (obj + 0x20)), 0x490);
       }
     }
-    obj->unk_24 = main_pool_alloc(0x958, 0);
-    if (obj->unk_24 != NULL)
+    *((u8 **) (obj + 0x24)) = main_pool_alloc(0x958, 0);
+    if ((*((u8 **) (obj + 0x24))) != NULL)
     {
-      _bzero(obj->unk_24, 0x958);
-      obj->unk_24->unk_93C[0] = -1;
+      _bzero(*((u8 **) (obj + 0x24)), 0x958);
+      *((s8 *) ((*((u8 **) (obj + 0x24))) + 0x93C)) = -1;
       if ((((D_8009DF10 & D_8009DF20) + (D_8009DF10 | D_8009DF20)) + ((D_8009DF30 & D_8009DF40) + (D_8009DF30 | D_8009DF40)))) { }
-      obj->unk_24->unk_93C[1] = -1;
-      obj->unk_24->unk_93C[2] = -1;
-      obj->unk_24->unk_93C[3] = -1;
+      *((s8 *) ((*((u8 **) (obj + 0x24))) + 0x93D)) = -1;
+      *((s8 *) ((*((u8 **) (obj + 0x24))) + 0x93E)) = -1;
+      *((s8 *) ((*((u8 **) (obj + 0x24))) + 0x93F)) = -1;
     }
-    obj->unk_28 = main_pool_alloc(0x8A0, 0);
-    if (obj->unk_28 != NULL)
+    *((u8 **) (obj + 0x28)) = main_pool_alloc(0x8A0, 0);
+    if ((*((u8 **) (obj + 0x28))) != NULL)
     {
-      _bzero(obj->unk_28, 0x8A0);
+      _bzero(*((u8 **) (obj + 0x28)), 0x8A0);
     }
-    obj->unk_2C = main_pool_alloc(0x904, 0);
-    if (obj->unk_2C != NULL)
+    *((u8 **) (obj + 0x2C)) = main_pool_alloc(0x904, 0);
+    if ((*((u8 **) (obj + 0x2C))) != NULL)
     {
-      _bzero(obj->unk_2C, 0x904);
+      _bzero(*((u8 **) (obj + 0x2C)), 0x904);
     }
-    obj->unk_30 = NULL;
-    obj->unk_34 = NULL;
+    *((u32 *) (obj + 0x30)) = 0;
+    *((u32 *) (obj + 0x34)) = 0;
     D_8009DF70 = (s32) obj;
   }
   return obj;

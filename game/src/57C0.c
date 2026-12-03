@@ -244,19 +244,10 @@ void func_80004FF4(void) {
 }
 
 typedef struct SchedState57C0 {
-    /* 0x000 */ u8 pad_000[0xA08];
-    /* 0xA08 */ OSTime unk_A08;
-    /* 0xA10 */ S1_unk_D_800AA660 *clientList;
-    /* 0xA14 */ u32 unk_A14;
-    /* 0xA18 */ u32 unk_A18;
-    /* 0xA1C */ u32 unk_A1C;
-    /* 0xA20 */ u32 unk_A20;
-    /* 0xA24 */ u32 unk_A24;
-    /* 0xA28 */ u32 unk_A28;
-    /* 0xA2C */ u32 unk_A2C;
-    /* 0xA30 */ u32 unk_A30;
-    /* 0xA34 */ u32 unk_A34;
-    /* 0xA38 */ s16 shutdownCounter;
+    u8 padA10[0xA10];
+    S1_unk_D_800AA660 *clientList;
+    u8 padA14[0x24];
+    s16 shutdownCounter;
 } SchedState57C0;
 void Sched_NotifyClients(u32 arg0) {
     S1_unk_D_800AA660 *var_s0 = gSched.clients;

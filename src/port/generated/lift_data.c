@@ -478,9 +478,8 @@ extern unsigned char D_80129120[];
 extern unsigned char D_801291E0[];
 extern unsigned char D_8012B364[];
 extern unsigned char D_8012B368[];
-LIFT_STORAGE(D_8012B3E8, 360);
-extern unsigned char D_8012B3F8[];
-extern unsigned char D_8012B410[];
+LIFT_STORAGE(D_8012B3E8, 22);
+LIFT_STORAGE(D_8012B410, 320);
 LIFT_STORAGE(D_80134470, 4);
 LIFT_STORAGE(D_81000000, 384);
 LIFT_STORAGE(D_81006020, 375);
@@ -5185,34 +5184,34 @@ const LiftType gLiftTypes[] = {
     { 128, 128, 32, 1 }, // ar:GbNoiseEntry@325D0.h:42[16]
     { 8, 8, 33, 2 }, // r:GbNoiseEntry@325D0.h:42
     { 4, 8, 35, 1 }, // fp
-    { 6, 6, 36, 2 }, // r:struct Func80034E5CRecord@229E0.h:856
-    { 56, 64, 38, 5 }, // r:AudioSpec@10BB0.h:238
+    { 6, 6, 36, 2 }, // r:struct Func80034E5CRecord@229E0.h:874
+    { 56, 64, 38, 5 }, // r:AudioSpec@10BB0.h:257
     { 24, 24, 43, 4 }, // r:ReverbSettings@10BB0.h:19
     { 12, 12, 47, 1 }, // r:struct Vec3f@math.h:8
     { 6, 6, 48, 1 }, // r:struct Vec3s@math.h:14
-    { 4, 8, 49, 1 }, // p:r:ModelFrame@229E0.h:1863
-    { 40, 72, 50, 10 }, // r:ModelFrame@229E0.h:1863
-    { 24, 48, 60, 6 }, // r:struct S1_GraphNode@229E0.h:1061
-    { 240, 304, 66, 22 }, // r:struct S1_unk_D_86002F34_00C@229E0.h:1122
+    { 4, 8, 49, 1 }, // p:r:ModelFrame@229E0.h:1881
+    { 40, 72, 50, 10 }, // r:ModelFrame@229E0.h:1881
+    { 24, 48, 60, 6 }, // r:struct S1_GraphNode@229E0.h:1079
+    { 240, 304, 66, 22 }, // r:struct S1_unk_D_86002F34_00C@229E0.h:1140
     { 64, 64, 88, 1 }, // r:MtxF@types.h:14
     { 16, 16, 89, 1 }, // af4[4]
     { 32, 32, 90, 1 }, // r:LookAt@gbi.h:1374
     { 16, 16, 91, 4 }, // r:Light@gbi.h:1318
     { 120, 120, 95, 3 }, // r:Lights7@gbi.h:1369
-    { 4, 8, 98, 1 }, // p:r:struct S1_unk_D_86002F34_00C@229E0.h:1122
+    { 4, 8, 98, 1 }, // p:r:struct S1_unk_D_86002F34_00C@229E0.h:1140
     { 44, 44, 99, 1 }, // as4s[11]
-    { 16, 16, 100, 1 }, // r:struct S1_arg1_func_81407874_014_000_010@229E0.h:2083
+    { 16, 16, 100, 1 }, // r:struct S1_arg1_func_81407874_014_000_010@229E0.h:2101
     { 512, 512, 101, 1 }, // as2u[256]
     { 4, 8, 102, 1 }, // p:s1s
     { 2, 2, 103, 1 }, // as1u[2]
     { 6, 6, 104, 1 }, // r:struct unk_D_8009DEA4@65E20.h:9
     { 16, 16, 105, 1 }, // r:struct SceneConfig661F0@66DF0.h:16
-    { 16, 16, 106, 1 }, // r:struct SceneConfig674D0@674D0.h:7
-    { 16, 16, 107, 1 }, // r:struct SceneConfig67B8C@67F00.h:28
+    { 16, 16, 106, 1 }, // r:struct SceneConfig674D0@674D0.h:8
+    { 16, 16, 107, 1 }, // r:struct SceneConfig67B8C@67F00.h:34
     { 16, 16, 108, 1 }, // r:struct SceneConfig68F90@68F90.h:7
-    { 16, 16, 109, 1 }, // r:struct SceneConfig69650@69650.h:11
-    { 16, 16, 110, 1 }, // r:struct SceneConfig69900@69F70.h:7
-    { 12, 12, 111, 1 }, // r:struct AudioHeapInitSizes@14640.h:224
+    { 16, 16, 109, 1 }, // r:struct SceneConfig69650@69650.h:20
+    { 16, 16, 110, 1 }, // r:struct SceneConfig69900@69F70.h:8
+    { 12, 12, 111, 1 }, // r:struct AudioHeapInitSizes@14640.h:249
     { 8, 8, 112, 1 }, // f8
     { 24, 40, 113, 4 }, // r:struct OSMesgQueue@message.h:47
     { 432, 456, 117, 9 }, // r:struct OSThread@thread.h:50
@@ -5223,8 +5222,8 @@ const LiftType gLiftTypes[] = {
     { 6, 20, 132, 2 }, // r:OSContPad@controller.h:98
     { 4, 8, 134, 1 }, // p:r:union Gfx@gbi.h:1702
     { 8, 8, 135, 1 }, // r:struct S1_unk_D_800A7440@structs.h:60
-    { 24, 40, 136, 5 }, // r:GbApuChannelSlot@CE80.h:54
-    { 16, 24, 141, 3 }, // r:struct AudioFrameDmaReq@14640.h:212
+    { 24, 40, 136, 5 }, // r:GbApuChannelSlot@CE80.h:87
+    { 16, 24, 141, 3 }, // r:struct AudioFrameDmaReq@14640.h:237
     { 4, 8, 144, 1 }, // p:r:struct (unnamed at /home/claude/diaulos/game/src/24610.c:258:8)@24610.c:258
     { 2501, 2501, 145, 1 }, // r:struct (unnamed at /home/claude/diaulos/game/src/24610.c:258:8)@24610.c:258
     { 4, 8, 146, 1 }, // p:r:unk_D_800D1B88@229E0.h:448
@@ -5240,365 +5239,365 @@ const LiftType gLiftTypes[] = {
     { 4, 8, 179, 1 }, // p:r:struct OSPiHandle@pi.h:24
     { 116, 144, 180, 6 }, // r:struct OSPiHandle@pi.h:24
     { 36, 48, 186, 5 }, // r:__OSBlockInfo@pi.h:4
-    { 24672, 24920, 191, 32 }, // r:AudioContext@10BB0.h:100
+    { 24672, 24920, 191, 32 }, // r:AudioContext@10BB0.h:135
     { 720, 792, 223, 32 }, // r:SynthesisReverb@10BB0.h:34
     { 16, 32, 255, 9 }, // r:ReverbSample@10BB0.h:7
-    { 27536, 33336, 264, 55 }, // r:struct AudioContext@14640.h:145
+    { 27536, 33336, 264, 55 }, // r:struct AudioContext@14640.h:170
     { 16, 32, 319, 9 }, // r:struct Sample@14640.h:23
     { 20, 32, 328, 4 }, // r:struct AudioPreloadReq@14640.h:71
-    { 88, 136, 332, 15 }, // r:struct BackgroundCopyRequest@14640.h:133
+    { 88, 136, 332, 15 }, // r:struct BackgroundCopyRequest@14640.h:158
     { 100, 128, 347, 10 }, // r:struct AudioSlowLoad@14640.h:96
     { 16, 24, 357, 4 }, // r:struct SampleDma@14640.h:80
     { 32, 32, 361, 6 }, // r:struct AudioTable@14640.h:49
     { 20, 32, 367, 6 }, // r:struct SoundFont@14640.h:9
     { 120, 184, 373, 2 }, // r:struct SequencePlayer@14640.h:91
-    { 8, 16, 375, 2 }, // r:struct AudioCmd@14640.h:114
+    { 8, 16, 375, 2 }, // r:struct AudioCmd@14640.h:139
     { 24, 48, 377, 7 }, // r:OSIoMesg@pi.h:49
     { 4, 8, 384, 1 }, // p:r:struct SoundFont@14640.h:9
     { 16, 16, 385, 1 }, // r:struct S1_unk_func_81206FA0@10BB0.c:232
     { 4, 8, 386, 1 }, // p:f4
     { 84, 88, 387, 2 }, // r:AudioChannelPrefix@1CDC0.h:18
     { 4, 8, 389, 1 }, // p:r:struct OSMesgQueue@message.h:47
-    { 104, 184, 390, 22 }, // r:AudioThreadTaskBuffer@229E0.h:902
-    { 24, 40, 412, 4 }, // r:SceneMaterialParameters@229E0.h:2141
-    { 40, 72, 416, 9 }, // r:struct SceneMaterialState@229E0.h:2110
-    { 24, 48, 425, 7 }, // r:struct S1_unk_D_800ABCC0@229E0.h:1299
+    { 104, 184, 390, 22 }, // r:AudioThreadTaskBuffer@229E0.h:920
+    { 24, 40, 412, 4 }, // r:SceneMaterialParameters@229E0.h:2159
+    { 40, 72, 416, 9 }, // r:struct SceneMaterialState@229E0.h:2128
+    { 24, 48, 425, 7 }, // r:struct S1_unk_D_800ABCC0@229E0.h:1317
     { 28, 28, 432, 4 }, // r:struct S1_unk_D_86002F58_004_000_040_004@structs.h:161
-    { 10, 10, 436, 2 }, // r:struct S1_unk_D_800ABCC0_008@229E0.h:1290
-    { 4, 8, 438, 1 }, // p:r:struct S1_MainPoolState@229E0.h:1134
-    { 16, 32, 439, 4 }, // r:struct S1_MainPoolState@229E0.h:1134
-    { 16, 32, 443, 4 }, // r:struct S1_MainPoolBlock@229E0.h:1141
+    { 10, 10, 436, 2 }, // r:struct S1_unk_D_800ABCC0_008@229E0.h:1308
+    { 4, 8, 438, 1 }, // p:r:struct S1_MainPoolState@229E0.h:1152
+    { 16, 32, 439, 4 }, // r:struct S1_MainPoolState@229E0.h:1152
+    { 16, 32, 443, 4 }, // r:struct S1_MainPoolBlock@229E0.h:1159
     { 8, 16, 447, 2 }, // r:struct TextureSelectionState@4CC20.h:7
     { 4, 4, 449, 1 }, // r:struct Color_RGBA8@color.h:12
     { 4, 8, 450, 1 }, // p:r:VertexNormalCounter@6E850.h:6
     { 16, 16, 451, 3 }, // r:VertexNormalCounter@6E850.h:6
-    { 60, 60, 454, 1 }, // r:struct Copy60@6E850.h:44
+    { 60, 60, 454, 1 }, // r:struct Copy60@6E850.h:61
     { 112, 112, 455, 5 }, // r:struct unk_func_800720A8@72C30.h:24
-    { 24, 24, 460, 2 }, // r:struct unk_func_800720A8_2@72C30.h:17
-    { 16, 16, 462, 3 }, // r:struct unk_D_8012B3E8@72C30.h:36
-    { 168, 168, 465, 1 }, // r:struct unk_D_83503B00@fragment1.h:6
-    { 8, 8, 466, 1 }, // r:unk_D_83503E80@fragment1.h:10
-    { 3, 3, 467, 1 }, // as1u[3]
-    { 16, 16, 468, 1 }, // aas2s[2][4]
-    { 4, 4, 469, 1 }, // as2s[2]
-    { 4, 4, 470, 1 }, // r:struct Vec2s@math.h:25
-    { 32, 32, 471, 1 }, // r:PointGrid@fragment10.h:10
-    { 16, 16, 472, 1 }, // r:PointRow@fragment10.h:6
-    { 60, 72, 473, 5 }, // r:struct Fragment13GroupAnchor@fragment13.h:24
-    { 12, 12, 478, 2 }, // r:struct Fragment13GroupItem@fragment13.h:17
-    { 60, 64, 480, 2 }, // r:struct Fragment13GroupItemSpan@fragment13.h:34
-    { 60, 60, 482, 2 }, // r:struct Fragment13GroupCountSpan@fragment13.h:45
-    { 4, 8, 484, 1 }, // p:r:unk_D_82407458@fragment13.h:10
-    { 12, 12, 485, 2 }, // r:unk_D_82407458@fragment13.h:10
-    { 3, 3, 487, 1 }, // r:struct Color_RGB8@color.h:6
-    { 56, 56, 488, 1 }, // r:Fragment13ColorKeyframe@fragment13.h:69
-    { 3, 3, 489, 1 }, // r:struct unk_D_8131209C@fragment14.h:45
-    { 41348, 41368, 490, 6 }, // r:struct unk_D_81327800@fragment14.h:195
-    { 8, 8, 496, 1 }, // as4s[2]
-    { 28, 28, 497, 2 }, // r:struct Fragment17ChoiceEntry@fragment17.h:139
-    { 12, 12, 499, 2 }, // r:struct Fragment17SlotFrame@fragment17.h:218
-    { 372, 384, 501, 4 }, // r:struct Fragment17TextureRecord@fragment17.h:152
-    { 8, 8, 505, 3 }, // r:struct Fragment17TextureHeader@fragment17.h:144
-    { 368, 376, 508, 3 }, // r:struct Fragment17TransitionModelRecord@fragment17.h:164
-    { 24, 24, 511, 1 }, // r:struct Fragment17SpriteSlot@fragment17.h:179
-    { 16, 24, 512, 3 }, // r:struct F19Node@fragment19.h:96
-    { 4, 4, 515, 1 }, // r:struct unk_D_82305EB0@fragment19.h:19
-    { 752, 760, 516, 4 }, // r:struct Rec_823053A8@fragment19.h:103
-    { 28, 28, 520, 1 }, // r:struct Fragment2Color@fragment2.h:34
-    { 4, 8, 521, 1 }, // p:r:Func826002BCState@fragment20.h:6
-    { 138, 138, 522, 5 }, // r:Func826002BCState@fragment20.h:6
-    { 4, 8, 527, 1 }, // p:r:Func82615340StateX@fragment20.h:28
-    { 8, 16, 528, 2 }, // r:Func82615340StateX@fragment20.h:28
-    { 8, 8, 530, 1 }, // r:struct Vec2f@math.h:20
-    { 2068, 2068, 531, 3 }, // r:RecordTrail@fragment20.h:154
-    { 1676, 1676, 534, 4 }, // r:Fragment21Context@fragment21.h:108
-    { 100, 100, 538, 9 }, // r:Fragment21PoolNode@fragment21.h:82
-    { 8, 8, 547, 1 }, // r:struct F21TextOffsets@fragment21.h:115
-    { 4, 8, 548, 1 }, // p:r:struct Fragment22ModelPreview@fragment22.h:6
-    { 48, 72, 549, 10 }, // r:struct Fragment22ModelPreview@fragment22.h:6
-    { 10, 10, 559, 1 }, // r:struct Fragment22RowOptionCounts@fragment22.h:73
-    { 10, 10, 560, 1 }, // r:struct IDs5@fragment22_14B090.c:998
-    { 6, 6, 561, 1 }, // r:struct IDs@fragment22_14B090.c:1062
-    { 692, 704, 562, 6 }, // r:struct Fragment22Menu@fragment22.h:77
-    { 16, 16, 568, 1 }, // r:Quad800548C4@structs.h:38
-    { 40, 40, 569, 2 }, // r:struct Fragment22RowEntry@fragment22.h:55
-    { 4, 8, 571, 1 }, // p:r:Quad800548C4@structs.h:38
-    { 19760, 19760, 572, 5 }, // r:struct F82B00098_Entry@fragment24.h:6
-    { 6754, 6754, 577, 2 }, // r:struct Target82BState@fragment24_14FE20.c:233
-    { 112, 112, 579, 2 }, // r:struct unk_D_82B126A8@fragment24.h:87
-    { 12, 12, 581, 1 }, // r:ParticleTriggerFrames26@fragment26.h:279
-    { 4, 8, 582, 1 }, // p:r:Func81003E60StateRetry@fragment26.h:254
-    { 44, 44, 583, 3 }, // r:Func81003E60StateRetry@fragment26.h:254
-    { 4, 8, 586, 1 }, // p:r:Func81003ECCHeaderRetry@fragment26.h:249
-    { 12, 16, 587, 2 }, // r:Func81003ECCHeaderRetry@fragment26.h:249
-    { 3, 3, 589, 1 }, // r:struct Color88217F70@fragment31.h:58
-    { 3, 3, 590, 1 }, // r:Color_88000510@fragment29.h:8
-    { 8, 16, 591, 2 }, // r:F31TextMask@fragment31.h:353
-    { 76, 76, 593, 1 }, // r:unk_D_8800ED50@fragment30.h:44
-    { 24, 48, 594, 6 }, // r:F29Callbacks@fragment29.h:54
-    { 4, 8, 600, 1 }, // p:r:unk_D_88104EA0@fragment30_170D70.c:38
-    { 368, 392, 601, 10 }, // r:unk_D_88104EA0@fragment30_170D70.c:38
-    { 16, 16, 611, 3 }, // r:unk_D_88104EA0_list@fragment30.h:30
-    { 96, 104, 614, 3 }, // r:unk_func_88103D30_entry@fragment30_170D70.c:20
-    { 24, 32, 617, 4 }, // r:struct unk_func_88103D30@fragment30_170D70.c:26
-    { 4, 8, 621, 1 }, // p:r:unk_func_88103D30_entry@fragment30_170D70.c:20
-    { 7, 7, 622, 1 }, // as1u[7]
-    { 12, 24, 623, 3 }, // r:struct LabPCStorageList@fragment31.h:31
-    { 12, 16, 626, 2 }, // r:struct unk_D_88234634@fragment31.h:43
-    { 12, 12, 628, 2 }, // r:struct unk_D_8823463C@fragment31.h:204
-    { 12, 16, 630, 2 }, // r:StorageListEntryPointerRecord@fragment31.h:189
-    { 4, 8, 632, 1 }, // p:p:s1s
-    { 48, 48, 633, 6 }, // r:F31Panel@fragment31.h:73
-    { 4, 8, 639, 1 }, // p:r:unk_D_88234700@fragment31.h:100
-    { 96, 96, 640, 3 }, // r:unk_D_88234700@fragment31.h:100
-    { 44, 44, 643, 3 }, // r:unk_D_88234700_Record@fragment31.h:93
-    { 4, 8, 646, 1 }, // p:p:s1u
-    { 4, 8, 647, 1 }, // p:r:EntryCache186690@fragment31_18E660.c:74
-    { 560, 560, 648, 4 }, // r:EntryCache186690@fragment31_18E660.c:74
-    { 68, 68, 652, 1 }, // as1u[68]
-    { 4, 8, 653, 1 }, // p:r:unk_D_882349C0@fragment31.h:556
-    { 8, 8, 654, 2 }, // r:unk_D_882349C0@fragment31.h:556
-    { 4, 8, 656, 1 }, // p:r:unk_func_882313A4@fragment31.h:563
-    { 4, 4, 657, 2 }, // r:unk_func_882313A4@fragment31.h:563
-    { 4, 8, 659, 1 }, // p:r:struct unk_D_884017E0@fragment33.h:6
-    { 76, 104, 660, 15 }, // r:struct unk_D_884017E0@fragment33.h:6
-    { 20, 20, 675, 2 }, // r:Fragment34Entry@fragment34.h:39
-    { 3200, 3200, 677, 1 }, // r:union CopyRecord88500020@fragment34.h:10
-    { 404, 404, 678, 6 }, // r:unk_D_885229B0@fragment34.h:66
-    { 4, 8, 684, 1 }, // p:r:struct F34ConfirmMenu@fragment34.h:84
-    { 48, 72, 685, 6 }, // r:struct F34ConfirmMenu@fragment34.h:84
-    { 12, 12, 691, 1 }, // r:struct MenuResult@fragment34.h:93
-    { 28, 28, 692, 4 }, // r:unk_D_88523030@fragment34.h:103
-    { 12, 24, 696, 3 }, // r:struct Fragment34EvolutionState@fragment34.h:119
-    { 36, 40, 699, 4 }, // r:struct Fragment35TypePreview@fragment35.h:22
-    { 8, 8, 703, 1 }, // r:struct Fragment35TexturePair@fragment35.h:17
-    { 4, 8, 704, 1 }, // p:p:?
-    { 4, 8, 705, 1 }, // p:r:struct Fragment36NameEntry@fragment36.h:12
-    { 412, 424, 706, 13 }, // r:struct Fragment36NameEntry@fragment36.h:12
-    { 4, 8, 719, 1 }, // p:as1u[96]
-    { 96, 96, 720, 1 }, // as1u[96]
-    { 4, 4, 721, 9 }, // r:Fragment4TransitionFlags@fragment4.h:92
-    { 16, 16, 730, 1 }, // r:WidgetSelection_DirectionAngles@fragment4.h:38
-    { 8, 8, 731, 1 }, // r:Rect818017A8@fragment4.h:7
-    { 16, 16, 732, 3 }, // r:union Vtx@gbi.h:1046
-    { 4, 8, 735, 1 }, // p:r:Frag41_State@fragment41.h:8
-    { 48, 48, 736, 7 }, // r:Frag41_State@fragment41.h:8
-    { 408, 408, 743, 5 }, // r:Entry_8AC07A8C@fragment43.h:362
-    { 24, 24, 748, 1 }, // r:Particle_8AC075A8@fragment43.h:347
-    { 4, 8, 749, 1 }, // p:r:struct unk_func_8AF0007C@fragment44.h:6
-    { 40, 40, 750, 3 }, // r:struct unk_func_8AF0007C@fragment44.h:6
-    { 4, 8, 753, 1 }, // p:r:Snapshot_8AF09B60@fragment44.h:93
-    { 1324, 1324, 754, 1 }, // r:Snapshot_8AF09B60@fragment44.h:93
-    { 52, 52, 755, 1 }, // aas2u[2][13]
-    { 4, 4, 756, 1 }, // as2u[2]
-    { 32, 32, 757, 1 }, // as2s[16]
-    { 68, 68, 758, 3 }, // r:struct unk_D_8AF279F0@fragment44.h:86
-    { 52, 52, 761, 5 }, // r:struct unk_D_8AF27E30@fragment44.h:78
-    { 4, 8, 766, 1 }, // p:s2u
-    { 24, 40, 767, 5 }, // r:struct Fragment44RowJob@fragment44.h:44
-    { 4, 4, 772, 1 }, // r:unk_D_8AF2BFB4@fragment44.h:68
-    { 14, 14, 773, 1 }, // r:Hdr14_8AF09CF4@fragment44_1F7DD0.c:45
-    { 6, 6, 774, 1 }, // as2s[3]
-    { 4, 8, 775, 1 }, // p:r:struct R2Obj@fragment44.h:127
-    { 52, 52, 776, 4 }, // r:struct R2Obj@fragment44.h:127
-    { 14, 14, 780, 1 }, // r:struct MenuScrollState@fragment44.h:142
-    { 4, 4, 781, 1 }, // r:struct MenuGridEntry@fragment44.h:135
-    { 34, 34, 782, 1 }, // as2s[17]
-    { 14, 14, 783, 1 }, // r:Blob14_8AF1DCD4@fragment44.h:169
-    { 4, 8, 784, 1 }, // p:r:Flags_8AF24A7C@fragment44.h:210
-    { 4, 4, 785, 1 }, // r:Flags_8AF24A7C@fragment44.h:210
-    { 88, 88, 786, 2 }, // r:struct Panel44@fragment44.h:215
-    { 4, 8, 788, 1 }, // p:r:struct Cursor44@fragment44.h:225
-    { 12, 12, 789, 2 }, // r:struct Cursor44@fragment44.h:225
-    { 52, 52, 791, 1 }, // r:struct Copy34@fragment45.h:7
-    { 12, 12, 792, 1 }, // r:Triple32@fragment46.h:8
-    { 8, 16, 793, 3 }, // r:State028F8@fragment46.h:32
-    { 4, 8, 796, 1 }, // p:r:MtxS@types.h:4
-    { 16, 16, 797, 4 }, // r:Fragment46LookupEntry@fragment46.h:6
-    { 4, 8, 801, 1 }, // p:r:Fragment46LookupEntry@fragment46.h:6
-    { 40, 40, 802, 3 }, // r:Fragment47TrailColorTable@fragment47.h:51
-    { 8, 8, 805, 2 }, // r:Fragment47TrailColorPair@fragment47.h:46
-    { 64, 64, 807, 1 }, // aas1u[16][4]
-    { 24, 24, 808, 1 }, // r:Fragment47SteeringVector@fragment47.h:6
-    { 32, 32, 809, 1 }, // r:struct Block32@fragment48.h:19
-    { 4, 4, 810, 1 }, // r:Func80041FA0State@structs.h:17
-    { 12, 12, 811, 1 }, // r:WidgetTextureRefList@fragment5.h:12
-    { 4, 4, 812, 1 }, // r:WidgetTextureRef@fragment5.h:7
-    { 64, 64, 813, 3 }, // r:struct SceneDirectionChoice@fragment50.h:73
-    { 12, 12, 816, 2 }, // r:Unk_86307254@fragment51_275E40.c:72
-    { 12, 12, 818, 3 }, // r:struct unk_D_863072B8@fragment51.h:122
-    { 76, 80, 821, 5 }, // r:Fragment51PlayerRecord@fragment51_275E40.c:33
-    { 396, 400, 826, 9 }, // r:struct Fragment51PlayerActor@fragment51_275E40.c:745
-    { 16, 16, 835, 1 }, // r:F53Course@fragment53.h:58
-    { 96, 96, 836, 1 }, // r:Ctrl5E0@fragment53.h:6
-    { 28, 28, 837, 1 }, // r:struct Fragment53FlashColor@fragment53.h:27
-    { 360, 360, 838, 1 }, // r:struct Fragment53Model@fragment53.h:21
-    { 360, 360, 839, 6 }, // r:struct Fragment53ModelPos@fragment53.h:37
-    { 360, 360, 845, 3 }, // r:struct F53Obj@fragment53_28E360.c:358
-    { 152, 152, 848, 7 }, // r:struct Fragment53ActorState@fragment53.h:9
-    { 24, 32, 855, 6 }, // r:Frag54Bss7224@fragment54.h:35
-    { 104, 104, 861, 13 }, // r:Stage55MainState@fragment55.h:6
-    { 24, 24, 874, 1 }, // r:Ctx86701C6C@fragment55_code.c:388
-    { 960, 960, 875, 1 }, // ar:Stage55Slot@fragment55.h:27[60]
-    { 16, 16, 876, 2 }, // r:Stage55Slot@fragment55.h:27
-    { 960, 960, 878, 1 }, // aas4s[4][60]
-    { 360, 360, 879, 8 }, // r:Row86706A30@fragment55.h:32
-    { 360, 360, 887, 4 }, // r:struct Stage55FadeModel@fragment55_code.c:19
-    { 360, 360, 891, 1 }, // as2s[180]
-    { 21600, 21600, 892, 1 }, // ar:Row86706A30@fragment55.h:32[60]
-    { 360, 360, 893, 3 }, // r:Model86726A48@fragment55.h:118
-    { 172, 172, 896, 23 }, // r:struct State86703DF4@fragment55.h:46
-    { 172, 172, 919, 2 }, // r:struct (unnamed at /home/claude/diaulos/game/src/fragments/togepi_game/fragment55_code.c:152:8)@frag
-    { 172, 172, 921, 2 }, // r:Stage55VariantIndex@fragment55.h:114
-    { 24, 24, 923, 1 }, // as4s[6]
-    { 28, 28, 924, 1 }, // as4s[7]
-    { 12, 12, 925, 1 }, // as4s[3]
-    { 7200, 7200, 926, 1 }, // ar:struct Fragment56PointModelView@fragment56.h:37[20]
-    { 360, 360, 927, 7 }, // r:struct Fragment56PointModelView@fragment56.h:37
-    { 360, 360, 934, 4 }, // r:struct Fragment56MovingModel@fragment56.h:57
-    { 14400, 14400, 938, 1 }, // ar:struct Fragment56PointModelView@fragment56.h:37[40]
-    { 480, 480, 939, 1 }, // ar:struct Fragment56PointRecord@fragment56.h:47[20]
-    { 24, 24, 940, 3 }, // r:struct Fragment56PointRecord@fragment56.h:47
-    { 32, 32, 943, 1 }, // r:struct Fragment56MotionRecord@fragment56.h:64
-    { 292, 292, 944, 14 }, // r:struct Fragment56PointGroupView@fragment56.h:6
-    { 68, 68, 958, 1 }, // r:Func83300CB0Entry@fragment57.h:73
-    { 4, 4, 959, 2 }, // r:union S1_arg1_func_80010CA8@color_adjustment.h:9
-    { 272, 272, 961, 18 }, // r:struct unk_D_8330A2B0@fragment57.h:38
-    { 20, 20, 979, 1 }, // as1u[20]
-    { 68, 68, 980, 1 }, // r:Func834006A8Entry@fragment58.h:44
-    { 164, 164, 981, 1 }, // r:Fragment58StageRecord@fragment58.h:73
-    { 64, 64, 982, 1 }, // r:Fragment58NodePair@fragment58.h:69
-    { 60, 60, 983, 1 }, // r:Fragment58State@fragment58.h:6
-    { 144, 144, 984, 9 }, // r:Fragment58State188@fragment58.h:24
-    { 32, 32, 993, 1 }, // r:F58Blob@fragment58.h:46
-    { 16, 24, 994, 3 }, // r:UnkE438@fragment59.h:58
-    { 36, 36, 997, 2 }, // r:struct unk_D_8690E558@fragment59.h:69
-    { 36, 36, 999, 1 }, // r:UnkE564@fragment59.h:85
-    { 12, 12, 1000, 1 }, // r:struct unk_D_8690E7BC@fragment59.h:77
-    { 28, 40, 1001, 3 }, // r:SkelF9@fragment59.h:65
-    { 96, 144, 1004, 1 }, // r:Fragment6TextList@fragment6.h:35
-    { 32, 48, 1005, 4 }, // r:Fragment6TextRecord@fragment6.h:28
-    { 5840, 5840, 1009, 37 }, // r:struct unk_D_86A443F0@fragment60.h:12
-    { 28, 28, 1046, 2 }, // r:struct unk_D_86A443F0_108@fragment60.h:6
-    { 20, 20, 1048, 1 }, // af4[5]
-    { 360, 360, 1049, 4 }, // r:Fragment60Model@fragment60.h:66
-    { 32, 32, 1053, 2 }, // r:StagePoolResetRecord@fragment60.h:61
-    { 4, 4, 1055, 1 }, // r:union Color_RGBA8_u32@color.h:25
-    { 28, 40, 1056, 3 }, // r:Fragment60Unk46578@fragment60.h:74
-    { 396, 396, 1059, 3 }, // r:Fragment60Unk46578Obj@fragment60.h:72
-    { 24, 24, 1062, 3 }, // r:Fragment60Unk46578Entry@fragment60.h:70
-    { 40, 40, 1065, 1 }, // aas4s[2][5]
-    { 28, 40, 1066, 3 }, // r:Unk86B181F0@fragment61.h:40
-    { 396, 396, 1069, 3 }, // r:Unk86B_18C@fragment61.h:38
-    { 24, 24, 1072, 3 }, // r:Unk86B_18@fragment61.h:36
-    { 12, 12, 1075, 1 }, // r:struct unk_func_87E04400@fragment63.h:47
-    { 8, 16, 1076, 1 }, // ap:s1u[2]
-    { 52, 52, 1077, 1 }, // as4u[13]
-    { 12, 12, 1078, 1 }, // r:Func87E01868Vec@fragment63.h:15
-    { 4, 8, 1079, 1 }, // p:s4u
-    { 1208, 2408, 1080, 2 }, // r:struct F66TimerTable@fragment66.h:41
-    { 12, 24, 1082, 3 }, // r:struct F66Timer@fragment66.h:35
-    { 20, 20, 1085, 1 }, // r:struct F66RecView@fragment66.h:27
-    { 24, 24, 1086, 1 }, // r:struct F66ViewState@fragment66.h:13
-    { 28, 28, 1087, 4 }, // r:struct Fragment67CameraPreset@fragment67.h:11
-    { 36, 40, 1091, 6 }, // r:struct unk_D_82911E50@fragment67.h:31
-    { 8, 16, 1097, 2 }, // r:struct unk_D_82911E50_Pair@fragment67.h:26
-    { 16, 16, 1099, 1 }, // r:Vec4@fragment67.h:77
-    { 28, 28, 1100, 5 }, // r:struct Rec28_82912DB8@fragment67.h:42
-    { 4, 4, 1105, 1 }, // r:Scene67Direction@fragment67.h:171
-    { 16, 16, 1106, 2 }, // r:unk_D_82913820@fragment67.h:166
-    { 308, 308, 1108, 3 }, // r:unk_D_829139C0@fragment67.h:160
-    { 18, 18, 1111, 3 }, // r:Fragment67Entry@fragment67.h:137
-    { 68, 80, 1114, 6 }, // r:struct F67UiRow@fragment67.h:211
-    { 68, 68, 1120, 2 }, // r:struct F67TextRow@fragment67.h:234
-    { 68, 72, 1122, 2 }, // r:struct F67ColorRow@fragment67.h:229
-    { 4212, 4736, 1124, 3 }, // r:struct unk_D_8291A7C0@fragment67.h:123
-    { 420, 472, 1127, 41 }, // r:struct unk_D_8291A7C0_000@fragment67.h:109
-    { 208, 352, 1168, 15 }, // r:struct SceneLoadContext@229E0.h:2671
-    { 20, 32, 1183, 5 }, // r:SceneAnimationBank@229E0.h:2350
-    { 32, 56, 1188, 5 }, // r:SceneLoadQueue@229E0.h:2667
-    { 24, 48, 1193, 6 }, // r:struct S1_unk_D_86002F58_004_000_000@structs.h:102
-    { 44, 72, 1199, 5 }, // r:struct S1_unk_D_86002F58_004_000_00C@structs.h:120
-    { 24, 48, 1204, 3 }, // r:struct S1_unk_D_86002F58_004_000_004@structs.h:114
-    { 112, 168, 1207, 20 }, // r:struct S1_unk_D_86002F58_004_000_010@structs.h:141
-    { 12, 16, 1227, 3 }, // r:struct S1_unk_D_86002F58_004_000_010_024@structs.h:135
-    { 20, 32, 1230, 5 }, // r:struct S1_unk_D_86002F58_004_000_054_004@229E0.h:1381
-    { 4, 8, 1235, 1 }, // p:r:struct unk_D_8291A7C0_000@fragment67.h:109
-    { 4, 8, 1236, 1 }, // p:r:struct S1_GraphNode@229E0.h:1061
-    { 4, 4, 1237, 1 }, // r:struct unk_D_82911E50_Bytes@fragment67.h:21
-    { 112, 112, 1238, 2 }, // r:F67TextBlock@fragment67.h:81
-    { 360, 408, 1240, 32 }, // r:struct S1_unk_D_86002F58_004_000@229E0.h:1355
-    { 20, 20, 1272, 3 }, // r:struct unk_D_8291BC50@fragment67.h:173
-    { 518, 518, 1275, 4 }, // r:struct unk_D_8291BC68@fragment67.h:186
-    { 6, 6, 1279, 1 }, // r:struct F67Flow@fragment67.h:205
-    { 24, 24, 1280, 6 }, // r:struct F67DisplayRecord@fragment67.h:195
-    { 4, 8, 1286, 1 }, // p:r:struct Unk8F101318_AnimRec@fragment69.h:29
-    { 56, 56, 1287, 6 }, // r:struct Unk8F101318_AnimRec@fragment69.h:29
-    { 32, 48, 1293, 4 }, // r:Fragment7TextRecord@fragment7.h:61
-    { 8, 8, 1297, 1 }, // r:Fragment7ListRect@fragment7.h:71
-    { 8, 8, 1298, 1 }, // r:struct Rect02424@fragment7.h:85
-    { 8, 8, 1299, 1 }, // r:Pair@fragment7.h:205
-    { 40, 40, 1300, 1 }, // r:Table088A0@fragment7.h:366
-    { 8, 8, 1301, 1 }, // as1u[8]
-    { 57424, 57424, 1302, 4 }, // r:Fragment7StageArena@fragment7.h:461
-    { 4, 4, 1306, 1 }, // r:F75Arg4@fragment75.h:6
-    { 48, 56, 1307, 4 }, // r:struct F76MenuEntry@fragment76.h:7
-    { 34, 34, 1311, 1 }, // as2u[17]
-    { 36, 36, 1312, 1 }, // r:F78EditorState@fragment78.h:7
-    { 12, 12, 1313, 1 }, // r:struct unk_D_841833E0@fragment79.h:55
-    { 6, 6, 1314, 1 }, // r:struct ActorOscillationStep@fragment79.h:122
-    { 6, 6, 1315, 1 }, // r:struct AfterimageRotation@fragment79.h:128
-    { 26, 26, 1316, 1 }, // as2s[13]
-    { 2, 2, 1317, 1 }, // r:struct AccuracyStageRatio@fragment79.h:134
-    { 32, 32, 1318, 1 }, // r:struct S1_unk_D_843C2C00_024@fragment79_3C60B0.c:799
-    { 4, 8, 1319, 1 }, // p:r:struct Strip400State_79@fragment79.h:551
-    { 6456, 6464, 1320, 7 }, // r:struct Strip400State_79@fragment79.h:551
-    { 16, 16, 1327, 1 }, // r:struct Strip400Node_79@fragment79.h:544
-    { 4, 8, 1328, 1 }, // p:r:Fragment79GridState@fragment79.h:623
-    { 7188, 7200, 1329, 6 }, // r:Fragment79GridState@fragment79.h:623
-    { 448, 448, 1335, 1 }, // ar:Fragment79GridNode@fragment79.h:617[16]
-    { 28, 28, 1336, 2 }, // r:Fragment79GridNode@fragment79.h:617
-    { 4, 8, 1338, 1 }, // p:r:Fragment79PhaseGridState@fragment79.h:646
-    { 8212, 8224, 1339, 6 }, // r:Fragment79PhaseGridState@fragment79.h:646
-    { 512, 512, 1345, 1 }, // ar:Fragment79PhaseGridNode@fragment79.h:639[16]
-    { 32, 32, 1346, 3 }, // r:Fragment79PhaseGridNode@fragment79.h:639
-    { 4, 8, 1349, 1 }, // p:r:Fragment79FlatGridState@fragment79.h:662
-    { 7188, 7200, 1350, 6 }, // r:Fragment79FlatGridState@fragment79.h:662
-    { 4, 8, 1356, 1 }, // p:r:struct S1_TexturedRibbonSheet@fragment79_3D0D70.c:18
-    { 856, 864, 1357, 6 }, // r:struct S1_TexturedRibbonSheet@fragment79_3D0D70.c:18
-    { 80, 80, 1363, 4 }, // r:struct S1_TexturedRibbonSheetNode@fragment79_3D0D70.c:9
-    { 5, 5, 1367, 1 }, // r:struct S1_unk_D_84389CE0@fragment79_3D7DD0.c:36
-    { 4, 8, 1368, 1 }, // p:r:struct unk_D_84190074@fragment79.h:37
-    { 23360, 23360, 1369, 1 }, // r:struct unk_D_84190074@fragment79.h:37
-    { 11, 11, 1370, 2 }, // r:struct unk_D_84190218@fragment79.h:63
-    { 24, 32, 1372, 3 }, // r:struct unk_D_84195248@fragment79.h:207
-    { 20, 20, 1375, 3 }, // r:struct unk_D_8419A008@fragment79.h:224
-    { 864, 872, 1378, 8 }, // r:TrailPoolRecord@fragment79.h:738
-    { 80, 80, 1386, 2 }, // r:TrailPoolSample@fragment79.h:725
-    { 68, 68, 1388, 4 }, // r:struct F80BattleParameters@fragment80.h:48
-    { 12, 12, 1392, 3 }, // r:F84202744Entry@fragment80.h:13
-    { 132, 132, 1395, 5 }, // r:struct F842029A8State@fragment80.h:29
-    { 16, 16, 1400, 3 }, // r:F84202744State@fragment80.h:21
-    { 4, 8, 1403, 1 }, // p:r:struct F842029A8Record@fragment80.h:39
-    { 1248, 1248, 1404, 4 }, // r:struct F842029A8Record@fragment80.h:39
-    { 88, 88, 1408, 1 }, // as1u[88]
-    { 148, 296, 1409, 3 }, // r:struct Fragment81TypeRow@fragment81.h:41
-    { 8, 16, 1412, 2 }, // r:struct Fragment81TypeEntry@fragment81.h:36
-    { 8, 16, 1414, 2 }, // r:struct Fragment81RulePrefix@fragment81.h:13
-    { 24, 32, 1416, 5 }, // r:struct Fragment81SelectionState@fragment81.h:18
-    { 4, 8, 1421, 1 }, // p:r:struct Fragment81RulePrefix@fragment81.h:13
-    { 782, 782, 1422, 10 }, // r:struct Fragment81MovePoolsPrefix@fragment81.h:48
-    { 40, 48, 1432, 7 }, // r:struct Fragment82MenuRow@fragment82.h:85
-    { 8, 8, 1439, 1 }, // r:struct Fragment82Rectangle@fragment82.h:78
-    { 8, 8, 1440, 1 }, // r:struct Fragment82GlobalState@fragment82.h:80
-    { 4, 4, 1441, 3 }, // r:struct Fragment82SettingsFlagWord@fragment82.h:49
-    { 8, 8, 1444, 1 }, // r:Blob@fragment83_code.c:1624
-    { 30, 30, 1445, 1 }, // as2u[15]
-    { 16, 16, 1446, 1 }, // r:struct Fragment87MapObjectTemplate@fragment87.h:7
-    { 40, 40, 1447, 1 }, // r:struct Fragment87ActorTemplate@fragment87.h:11
-    { 36, 36, 1448, 1 }, // ar:struct Fragment88GiftPokemon@fragment88.h:7[6]
-    { 6, 6, 1449, 2 }, // r:struct Fragment88GiftPokemon@fragment88.h:7
-    { 50, 50, 1451, 3 }, // r:struct Fragment88GiftTeam@fragment88.h:13
+    { 24, 24, 460, 3 }, // r:struct unk_func_800720A8_2@72C30.h:18
+    { 22, 22, 463, 4 }, // r:struct unk_D_8012B3E8@72C30.h:48
+    { 168, 168, 467, 1 }, // r:struct unk_D_83503B00@fragment1.h:6
+    { 8, 8, 468, 1 }, // r:unk_D_83503E80@fragment1.h:10
+    { 3, 3, 469, 1 }, // as1u[3]
+    { 16, 16, 470, 1 }, // aas2s[2][4]
+    { 4, 4, 471, 1 }, // as2s[2]
+    { 4, 4, 472, 1 }, // r:struct Vec2s@math.h:25
+    { 32, 32, 473, 1 }, // r:PointGrid@fragment10.h:10
+    { 16, 16, 474, 1 }, // r:PointRow@fragment10.h:6
+    { 60, 72, 475, 5 }, // r:struct Fragment13GroupAnchor@fragment13.h:24
+    { 12, 12, 480, 2 }, // r:struct Fragment13GroupItem@fragment13.h:17
+    { 60, 64, 482, 2 }, // r:struct Fragment13GroupItemSpan@fragment13.h:34
+    { 60, 60, 484, 2 }, // r:struct Fragment13GroupCountSpan@fragment13.h:45
+    { 4, 8, 486, 1 }, // p:r:unk_D_82407458@fragment13.h:10
+    { 12, 12, 487, 2 }, // r:unk_D_82407458@fragment13.h:10
+    { 3, 3, 489, 1 }, // r:struct Color_RGB8@color.h:6
+    { 56, 56, 490, 1 }, // r:Fragment13ColorKeyframe@fragment13.h:69
+    { 3, 3, 491, 1 }, // r:struct unk_D_8131209C@fragment14.h:45
+    { 41348, 41368, 492, 6 }, // r:struct unk_D_81327800@fragment14.h:195
+    { 8, 8, 498, 1 }, // as4s[2]
+    { 28, 28, 499, 2 }, // r:struct Fragment17ChoiceEntry@fragment17.h:139
+    { 12, 12, 501, 2 }, // r:struct Fragment17SlotFrame@fragment17.h:218
+    { 372, 384, 503, 4 }, // r:struct Fragment17TextureRecord@fragment17.h:152
+    { 8, 8, 507, 3 }, // r:struct Fragment17TextureHeader@fragment17.h:144
+    { 368, 376, 510, 3 }, // r:struct Fragment17TransitionModelRecord@fragment17.h:164
+    { 24, 24, 513, 1 }, // r:struct Fragment17SpriteSlot@fragment17.h:179
+    { 16, 24, 514, 3 }, // r:struct F19Node@fragment19.h:96
+    { 4, 4, 517, 1 }, // r:struct unk_D_82305EB0@fragment19.h:19
+    { 752, 760, 518, 4 }, // r:struct Rec_823053A8@fragment19.h:103
+    { 28, 28, 522, 1 }, // r:struct Fragment2Color@fragment2.h:34
+    { 4, 8, 523, 1 }, // p:r:Func826002BCState@fragment20.h:6
+    { 138, 138, 524, 5 }, // r:Func826002BCState@fragment20.h:6
+    { 4, 8, 529, 1 }, // p:r:Func82615340StateX@fragment20.h:28
+    { 8, 16, 530, 2 }, // r:Func82615340StateX@fragment20.h:28
+    { 8, 8, 532, 1 }, // r:struct Vec2f@math.h:20
+    { 2068, 2068, 533, 3 }, // r:RecordTrail@fragment20.h:154
+    { 1676, 1676, 536, 4 }, // r:Fragment21Context@fragment21.h:108
+    { 100, 100, 540, 9 }, // r:Fragment21PoolNode@fragment21.h:82
+    { 8, 8, 549, 1 }, // r:struct F21TextOffsets@fragment21.h:115
+    { 4, 8, 550, 1 }, // p:r:struct Fragment22ModelPreview@fragment22.h:6
+    { 48, 72, 551, 10 }, // r:struct Fragment22ModelPreview@fragment22.h:6
+    { 10, 10, 561, 1 }, // r:struct Fragment22RowOptionCounts@fragment22.h:73
+    { 10, 10, 562, 1 }, // r:struct IDs5@fragment22_14B090.c:998
+    { 6, 6, 563, 1 }, // r:struct IDs@fragment22_14B090.c:1062
+    { 692, 704, 564, 6 }, // r:struct Fragment22Menu@fragment22.h:77
+    { 16, 16, 570, 1 }, // r:Quad800548C4@structs.h:38
+    { 40, 40, 571, 2 }, // r:struct Fragment22RowEntry@fragment22.h:55
+    { 4, 8, 573, 1 }, // p:r:Quad800548C4@structs.h:38
+    { 19760, 19760, 574, 5 }, // r:struct F82B00098_Entry@fragment24.h:6
+    { 6754, 6754, 579, 2 }, // r:struct Target82BState@fragment24_14FE20.c:233
+    { 112, 112, 581, 2 }, // r:struct unk_D_82B126A8@fragment24.h:87
+    { 12, 12, 583, 1 }, // r:ParticleTriggerFrames26@fragment26.h:279
+    { 4, 8, 584, 1 }, // p:r:Func81003E60StateRetry@fragment26.h:254
+    { 44, 44, 585, 3 }, // r:Func81003E60StateRetry@fragment26.h:254
+    { 4, 8, 588, 1 }, // p:r:Func81003ECCHeaderRetry@fragment26.h:249
+    { 12, 16, 589, 2 }, // r:Func81003ECCHeaderRetry@fragment26.h:249
+    { 3, 3, 591, 1 }, // r:struct Color88217F70@fragment31.h:58
+    { 3, 3, 592, 1 }, // r:Color_88000510@fragment29.h:8
+    { 8, 16, 593, 2 }, // r:F31TextMask@fragment31.h:353
+    { 76, 76, 595, 1 }, // r:unk_D_8800ED50@fragment30.h:44
+    { 24, 48, 596, 6 }, // r:F29Callbacks@fragment29.h:54
+    { 4, 8, 602, 1 }, // p:r:unk_D_88104EA0@fragment30_170D70.c:38
+    { 368, 392, 603, 10 }, // r:unk_D_88104EA0@fragment30_170D70.c:38
+    { 16, 16, 613, 3 }, // r:unk_D_88104EA0_list@fragment30.h:30
+    { 96, 104, 616, 3 }, // r:unk_func_88103D30_entry@fragment30_170D70.c:20
+    { 24, 32, 619, 4 }, // r:struct unk_func_88103D30@fragment30_170D70.c:26
+    { 4, 8, 623, 1 }, // p:r:unk_func_88103D30_entry@fragment30_170D70.c:20
+    { 7, 7, 624, 1 }, // as1u[7]
+    { 12, 24, 625, 3 }, // r:struct LabPCStorageList@fragment31.h:31
+    { 12, 16, 628, 2 }, // r:struct unk_D_88234634@fragment31.h:43
+    { 12, 12, 630, 2 }, // r:struct unk_D_8823463C@fragment31.h:204
+    { 12, 16, 632, 2 }, // r:StorageListEntryPointerRecord@fragment31.h:189
+    { 4, 8, 634, 1 }, // p:p:s1s
+    { 48, 48, 635, 6 }, // r:F31Panel@fragment31.h:73
+    { 4, 8, 641, 1 }, // p:r:unk_D_88234700@fragment31.h:100
+    { 96, 96, 642, 3 }, // r:unk_D_88234700@fragment31.h:100
+    { 44, 44, 645, 3 }, // r:unk_D_88234700_Record@fragment31.h:93
+    { 4, 8, 648, 1 }, // p:p:s1u
+    { 4, 8, 649, 1 }, // p:r:EntryCache186690@fragment31_18E660.c:74
+    { 560, 560, 650, 4 }, // r:EntryCache186690@fragment31_18E660.c:74
+    { 68, 68, 654, 1 }, // as1u[68]
+    { 4, 8, 655, 1 }, // p:r:unk_D_882349C0@fragment31.h:556
+    { 8, 8, 656, 2 }, // r:unk_D_882349C0@fragment31.h:556
+    { 4, 8, 658, 1 }, // p:r:unk_func_882313A4@fragment31.h:563
+    { 4, 4, 659, 2 }, // r:unk_func_882313A4@fragment31.h:563
+    { 4, 8, 661, 1 }, // p:r:struct unk_D_884017E0@fragment33.h:6
+    { 76, 104, 662, 15 }, // r:struct unk_D_884017E0@fragment33.h:6
+    { 20, 20, 677, 2 }, // r:Fragment34Entry@fragment34.h:39
+    { 3200, 3200, 679, 1 }, // r:union CopyRecord88500020@fragment34.h:10
+    { 404, 404, 680, 6 }, // r:unk_D_885229B0@fragment34.h:66
+    { 4, 8, 686, 1 }, // p:r:struct F34ConfirmMenu@fragment34.h:84
+    { 48, 72, 687, 6 }, // r:struct F34ConfirmMenu@fragment34.h:84
+    { 12, 12, 693, 1 }, // r:struct MenuResult@fragment34.h:93
+    { 28, 28, 694, 4 }, // r:unk_D_88523030@fragment34.h:103
+    { 12, 24, 698, 3 }, // r:struct Fragment34EvolutionState@fragment34.h:119
+    { 36, 40, 701, 4 }, // r:struct Fragment35TypePreview@fragment35.h:22
+    { 8, 8, 705, 1 }, // r:struct Fragment35TexturePair@fragment35.h:17
+    { 4, 8, 706, 1 }, // p:p:?
+    { 4, 8, 707, 1 }, // p:r:struct Fragment36NameEntry@fragment36.h:12
+    { 412, 424, 708, 13 }, // r:struct Fragment36NameEntry@fragment36.h:12
+    { 4, 8, 721, 1 }, // p:as1u[96]
+    { 96, 96, 722, 1 }, // as1u[96]
+    { 4, 4, 723, 9 }, // r:Fragment4TransitionFlags@fragment4.h:92
+    { 16, 16, 732, 1 }, // r:WidgetSelection_DirectionAngles@fragment4.h:38
+    { 8, 8, 733, 1 }, // r:Rect818017A8@fragment4.h:7
+    { 16, 16, 734, 3 }, // r:union Vtx@gbi.h:1046
+    { 4, 8, 737, 1 }, // p:r:Frag41_State@fragment41.h:8
+    { 48, 48, 738, 7 }, // r:Frag41_State@fragment41.h:8
+    { 408, 408, 745, 5 }, // r:Entry_8AC07A8C@fragment43.h:362
+    { 24, 24, 750, 1 }, // r:Particle_8AC075A8@fragment43.h:347
+    { 4, 8, 751, 1 }, // p:r:struct unk_func_8AF0007C@fragment44.h:6
+    { 40, 40, 752, 3 }, // r:struct unk_func_8AF0007C@fragment44.h:6
+    { 4, 8, 755, 1 }, // p:r:Snapshot_8AF09B60@fragment44.h:93
+    { 1324, 1324, 756, 1 }, // r:Snapshot_8AF09B60@fragment44.h:93
+    { 52, 52, 757, 1 }, // aas2u[2][13]
+    { 4, 4, 758, 1 }, // as2u[2]
+    { 32, 32, 759, 1 }, // as2s[16]
+    { 68, 68, 760, 3 }, // r:struct unk_D_8AF279F0@fragment44.h:86
+    { 52, 52, 763, 5 }, // r:struct unk_D_8AF27E30@fragment44.h:78
+    { 4, 8, 768, 1 }, // p:s2u
+    { 24, 40, 769, 5 }, // r:struct Fragment44RowJob@fragment44.h:44
+    { 4, 4, 774, 1 }, // r:unk_D_8AF2BFB4@fragment44.h:68
+    { 14, 14, 775, 1 }, // r:Hdr14_8AF09CF4@fragment44_1F7DD0.c:45
+    { 6, 6, 776, 1 }, // as2s[3]
+    { 4, 8, 777, 1 }, // p:r:struct R2Obj@fragment44.h:127
+    { 52, 52, 778, 4 }, // r:struct R2Obj@fragment44.h:127
+    { 14, 14, 782, 1 }, // r:struct MenuScrollState@fragment44.h:142
+    { 4, 4, 783, 1 }, // r:struct MenuGridEntry@fragment44.h:135
+    { 34, 34, 784, 1 }, // as2s[17]
+    { 14, 14, 785, 1 }, // r:Blob14_8AF1DCD4@fragment44.h:169
+    { 4, 8, 786, 1 }, // p:r:Flags_8AF24A7C@fragment44.h:210
+    { 4, 4, 787, 1 }, // r:Flags_8AF24A7C@fragment44.h:210
+    { 88, 88, 788, 2 }, // r:struct Panel44@fragment44.h:215
+    { 4, 8, 790, 1 }, // p:r:struct Cursor44@fragment44.h:225
+    { 12, 12, 791, 2 }, // r:struct Cursor44@fragment44.h:225
+    { 52, 52, 793, 1 }, // r:struct Copy34@fragment45.h:7
+    { 12, 12, 794, 1 }, // r:Triple32@fragment46.h:8
+    { 8, 16, 795, 3 }, // r:State028F8@fragment46.h:32
+    { 4, 8, 798, 1 }, // p:r:MtxS@types.h:4
+    { 16, 16, 799, 4 }, // r:Fragment46LookupEntry@fragment46.h:6
+    { 4, 8, 803, 1 }, // p:r:Fragment46LookupEntry@fragment46.h:6
+    { 40, 40, 804, 3 }, // r:Fragment47TrailColorTable@fragment47.h:51
+    { 8, 8, 807, 2 }, // r:Fragment47TrailColorPair@fragment47.h:46
+    { 64, 64, 809, 1 }, // aas1u[16][4]
+    { 24, 24, 810, 1 }, // r:Fragment47SteeringVector@fragment47.h:6
+    { 32, 32, 811, 1 }, // r:struct Block32@fragment48.h:19
+    { 4, 4, 812, 1 }, // r:Func80041FA0State@structs.h:17
+    { 12, 12, 813, 1 }, // r:WidgetTextureRefList@fragment5.h:12
+    { 4, 4, 814, 1 }, // r:WidgetTextureRef@fragment5.h:7
+    { 64, 64, 815, 3 }, // r:struct SceneDirectionChoice@fragment50.h:73
+    { 12, 12, 818, 2 }, // r:Unk_86307254@fragment51_275E40.c:72
+    { 12, 12, 820, 3 }, // r:struct unk_D_863072B8@fragment51.h:122
+    { 76, 80, 823, 5 }, // r:Fragment51PlayerRecord@fragment51_275E40.c:33
+    { 396, 400, 828, 9 }, // r:struct Fragment51PlayerActor@fragment51_275E40.c:745
+    { 16, 16, 837, 1 }, // r:F53Course@fragment53.h:58
+    { 96, 96, 838, 1 }, // r:Ctrl5E0@fragment53.h:6
+    { 28, 28, 839, 1 }, // r:struct Fragment53FlashColor@fragment53.h:27
+    { 360, 360, 840, 1 }, // r:struct Fragment53Model@fragment53.h:21
+    { 360, 360, 841, 6 }, // r:struct Fragment53ModelPos@fragment53.h:37
+    { 360, 360, 847, 3 }, // r:struct F53Obj@fragment53_28E360.c:358
+    { 152, 152, 850, 7 }, // r:struct Fragment53ActorState@fragment53.h:9
+    { 24, 32, 857, 6 }, // r:Frag54Bss7224@fragment54.h:35
+    { 104, 104, 863, 13 }, // r:Stage55MainState@fragment55.h:6
+    { 24, 24, 876, 1 }, // r:Ctx86701C6C@fragment55_code.c:388
+    { 960, 960, 877, 1 }, // ar:Stage55Slot@fragment55.h:27[60]
+    { 16, 16, 878, 2 }, // r:Stage55Slot@fragment55.h:27
+    { 960, 960, 880, 1 }, // aas4s[4][60]
+    { 360, 360, 881, 8 }, // r:Row86706A30@fragment55.h:32
+    { 360, 360, 889, 4 }, // r:struct Stage55FadeModel@fragment55_code.c:19
+    { 360, 360, 893, 1 }, // as2s[180]
+    { 21600, 21600, 894, 1 }, // ar:Row86706A30@fragment55.h:32[60]
+    { 360, 360, 895, 3 }, // r:Model86726A48@fragment55.h:118
+    { 172, 172, 898, 23 }, // r:struct State86703DF4@fragment55.h:46
+    { 172, 172, 921, 2 }, // r:struct (unnamed at /home/claude/diaulos/game/src/fragments/togepi_game/fragment55_code.c:152:8)@frag
+    { 172, 172, 923, 2 }, // r:Stage55VariantIndex@fragment55.h:114
+    { 24, 24, 925, 1 }, // as4s[6]
+    { 28, 28, 926, 1 }, // as4s[7]
+    { 12, 12, 927, 1 }, // as4s[3]
+    { 7200, 7200, 928, 1 }, // ar:struct Fragment56PointModelView@fragment56.h:37[20]
+    { 360, 360, 929, 7 }, // r:struct Fragment56PointModelView@fragment56.h:37
+    { 360, 360, 936, 4 }, // r:struct Fragment56MovingModel@fragment56.h:57
+    { 14400, 14400, 940, 1 }, // ar:struct Fragment56PointModelView@fragment56.h:37[40]
+    { 480, 480, 941, 1 }, // ar:struct Fragment56PointRecord@fragment56.h:47[20]
+    { 24, 24, 942, 3 }, // r:struct Fragment56PointRecord@fragment56.h:47
+    { 32, 32, 945, 1 }, // r:struct Fragment56MotionRecord@fragment56.h:64
+    { 292, 292, 946, 14 }, // r:struct Fragment56PointGroupView@fragment56.h:6
+    { 68, 68, 960, 1 }, // r:Func83300CB0Entry@fragment57.h:73
+    { 4, 4, 961, 2 }, // r:union S1_arg1_func_80010CA8@color_adjustment.h:9
+    { 272, 272, 963, 18 }, // r:struct unk_D_8330A2B0@fragment57.h:38
+    { 20, 20, 981, 1 }, // as1u[20]
+    { 68, 68, 982, 1 }, // r:Func834006A8Entry@fragment58.h:44
+    { 164, 164, 983, 1 }, // r:Fragment58StageRecord@fragment58.h:73
+    { 64, 64, 984, 1 }, // r:Fragment58NodePair@fragment58.h:69
+    { 60, 60, 985, 1 }, // r:Fragment58State@fragment58.h:6
+    { 144, 144, 986, 9 }, // r:Fragment58State188@fragment58.h:24
+    { 32, 32, 995, 1 }, // r:F58Blob@fragment58.h:46
+    { 16, 24, 996, 3 }, // r:UnkE438@fragment59.h:58
+    { 36, 36, 999, 2 }, // r:struct unk_D_8690E558@fragment59.h:69
+    { 36, 36, 1001, 1 }, // r:UnkE564@fragment59.h:85
+    { 12, 12, 1002, 1 }, // r:struct unk_D_8690E7BC@fragment59.h:77
+    { 28, 40, 1003, 3 }, // r:SkelF9@fragment59.h:65
+    { 96, 144, 1006, 1 }, // r:Fragment6TextList@fragment6.h:35
+    { 32, 48, 1007, 4 }, // r:Fragment6TextRecord@fragment6.h:28
+    { 5840, 5840, 1011, 37 }, // r:struct unk_D_86A443F0@fragment60.h:12
+    { 28, 28, 1048, 2 }, // r:struct unk_D_86A443F0_108@fragment60.h:6
+    { 20, 20, 1050, 1 }, // af4[5]
+    { 360, 360, 1051, 4 }, // r:Fragment60Model@fragment60.h:66
+    { 32, 32, 1055, 2 }, // r:StagePoolResetRecord@fragment60.h:61
+    { 4, 4, 1057, 1 }, // r:union Color_RGBA8_u32@color.h:25
+    { 28, 40, 1058, 3 }, // r:Fragment60Unk46578@fragment60.h:74
+    { 396, 396, 1061, 3 }, // r:Fragment60Unk46578Obj@fragment60.h:72
+    { 24, 24, 1064, 3 }, // r:Fragment60Unk46578Entry@fragment60.h:70
+    { 40, 40, 1067, 1 }, // aas4s[2][5]
+    { 28, 40, 1068, 3 }, // r:Unk86B181F0@fragment61.h:40
+    { 396, 396, 1071, 3 }, // r:Unk86B_18C@fragment61.h:38
+    { 24, 24, 1074, 3 }, // r:Unk86B_18@fragment61.h:36
+    { 12, 12, 1077, 1 }, // r:struct unk_func_87E04400@fragment63.h:47
+    { 8, 16, 1078, 1 }, // ap:s1u[2]
+    { 52, 52, 1079, 1 }, // as4u[13]
+    { 12, 12, 1080, 1 }, // r:Func87E01868Vec@fragment63.h:15
+    { 4, 8, 1081, 1 }, // p:s4u
+    { 1208, 2408, 1082, 2 }, // r:struct F66TimerTable@fragment66.h:41
+    { 12, 24, 1084, 3 }, // r:struct F66Timer@fragment66.h:35
+    { 20, 20, 1087, 1 }, // r:struct F66RecView@fragment66.h:27
+    { 24, 24, 1088, 1 }, // r:struct F66ViewState@fragment66.h:13
+    { 28, 28, 1089, 4 }, // r:struct Fragment67CameraPreset@fragment67.h:11
+    { 36, 40, 1093, 6 }, // r:struct unk_D_82911E50@fragment67.h:31
+    { 8, 16, 1099, 2 }, // r:struct unk_D_82911E50_Pair@fragment67.h:26
+    { 16, 16, 1101, 1 }, // r:Vec4@fragment67.h:77
+    { 28, 28, 1102, 5 }, // r:struct Rec28_82912DB8@fragment67.h:42
+    { 4, 4, 1107, 1 }, // r:Scene67Direction@fragment67.h:171
+    { 16, 16, 1108, 2 }, // r:unk_D_82913820@fragment67.h:166
+    { 308, 308, 1110, 3 }, // r:unk_D_829139C0@fragment67.h:160
+    { 18, 18, 1113, 3 }, // r:Fragment67Entry@fragment67.h:137
+    { 68, 80, 1116, 6 }, // r:struct F67UiRow@fragment67.h:211
+    { 68, 68, 1122, 2 }, // r:struct F67TextRow@fragment67.h:234
+    { 68, 72, 1124, 2 }, // r:struct F67ColorRow@fragment67.h:229
+    { 4212, 4736, 1126, 3 }, // r:struct unk_D_8291A7C0@fragment67.h:123
+    { 420, 472, 1129, 41 }, // r:struct unk_D_8291A7C0_000@fragment67.h:109
+    { 208, 352, 1170, 15 }, // r:struct SceneLoadContext@229E0.h:2691
+    { 28, 48, 1185, 7 }, // r:SceneAnimationBank@229E0.h:2368
+    { 32, 56, 1192, 5 }, // r:SceneLoadQueue@229E0.h:2687
+    { 24, 48, 1197, 6 }, // r:struct S1_unk_D_86002F58_004_000_000@structs.h:102
+    { 44, 72, 1203, 5 }, // r:struct S1_unk_D_86002F58_004_000_00C@structs.h:120
+    { 24, 48, 1208, 3 }, // r:struct S1_unk_D_86002F58_004_000_004@structs.h:114
+    { 112, 168, 1211, 20 }, // r:struct S1_unk_D_86002F58_004_000_010@structs.h:141
+    { 12, 16, 1231, 3 }, // r:struct S1_unk_D_86002F58_004_000_010_024@structs.h:135
+    { 20, 32, 1234, 5 }, // r:struct S1_unk_D_86002F58_004_000_054_004@229E0.h:1399
+    { 4, 8, 1239, 1 }, // p:r:struct unk_D_8291A7C0_000@fragment67.h:109
+    { 4, 8, 1240, 1 }, // p:r:struct S1_GraphNode@229E0.h:1079
+    { 4, 4, 1241, 1 }, // r:struct unk_D_82911E50_Bytes@fragment67.h:21
+    { 112, 112, 1242, 2 }, // r:F67TextBlock@fragment67.h:81
+    { 360, 408, 1244, 32 }, // r:struct S1_unk_D_86002F58_004_000@229E0.h:1373
+    { 20, 20, 1276, 3 }, // r:struct unk_D_8291BC50@fragment67.h:173
+    { 518, 518, 1279, 4 }, // r:struct unk_D_8291BC68@fragment67.h:186
+    { 6, 6, 1283, 1 }, // r:struct F67Flow@fragment67.h:205
+    { 24, 24, 1284, 6 }, // r:struct F67DisplayRecord@fragment67.h:195
+    { 4, 8, 1290, 1 }, // p:r:struct Unk8F101318_AnimRec@fragment69.h:29
+    { 56, 56, 1291, 6 }, // r:struct Unk8F101318_AnimRec@fragment69.h:29
+    { 32, 48, 1297, 4 }, // r:Fragment7TextRecord@fragment7.h:61
+    { 8, 8, 1301, 1 }, // r:Fragment7ListRect@fragment7.h:71
+    { 8, 8, 1302, 1 }, // r:struct Rect02424@fragment7.h:85
+    { 8, 8, 1303, 1 }, // r:Pair@fragment7.h:205
+    { 40, 40, 1304, 1 }, // r:Table088A0@fragment7.h:366
+    { 8, 8, 1305, 1 }, // as1u[8]
+    { 57424, 57424, 1306, 4 }, // r:Fragment7StageArena@fragment7.h:461
+    { 4, 4, 1310, 1 }, // r:F75Arg4@fragment75.h:6
+    { 48, 56, 1311, 4 }, // r:struct F76MenuEntry@fragment76.h:7
+    { 34, 34, 1315, 1 }, // as2u[17]
+    { 36, 36, 1316, 1 }, // r:F78EditorState@fragment78.h:7
+    { 12, 12, 1317, 1 }, // r:struct unk_D_841833E0@fragment79.h:55
+    { 6, 6, 1318, 1 }, // r:struct ActorOscillationStep@fragment79.h:122
+    { 6, 6, 1319, 1 }, // r:struct AfterimageRotation@fragment79.h:128
+    { 26, 26, 1320, 1 }, // as2s[13]
+    { 2, 2, 1321, 1 }, // r:struct AccuracyStageRatio@fragment79.h:134
+    { 32, 32, 1322, 1 }, // r:struct S1_unk_D_843C2C00_024@fragment79_3C60B0.c:799
+    { 4, 8, 1323, 1 }, // p:r:struct Strip400State_79@fragment79.h:551
+    { 6456, 6464, 1324, 7 }, // r:struct Strip400State_79@fragment79.h:551
+    { 16, 16, 1331, 1 }, // r:struct Strip400Node_79@fragment79.h:544
+    { 4, 8, 1332, 1 }, // p:r:Fragment79GridState@fragment79.h:623
+    { 7188, 7200, 1333, 6 }, // r:Fragment79GridState@fragment79.h:623
+    { 448, 448, 1339, 1 }, // ar:Fragment79GridNode@fragment79.h:617[16]
+    { 28, 28, 1340, 2 }, // r:Fragment79GridNode@fragment79.h:617
+    { 4, 8, 1342, 1 }, // p:r:Fragment79PhaseGridState@fragment79.h:646
+    { 8212, 8224, 1343, 6 }, // r:Fragment79PhaseGridState@fragment79.h:646
+    { 512, 512, 1349, 1 }, // ar:Fragment79PhaseGridNode@fragment79.h:639[16]
+    { 32, 32, 1350, 3 }, // r:Fragment79PhaseGridNode@fragment79.h:639
+    { 4, 8, 1353, 1 }, // p:r:Fragment79FlatGridState@fragment79.h:662
+    { 7188, 7200, 1354, 6 }, // r:Fragment79FlatGridState@fragment79.h:662
+    { 4, 8, 1360, 1 }, // p:r:struct S1_TexturedRibbonSheet@fragment79_3D0D70.c:18
+    { 856, 864, 1361, 6 }, // r:struct S1_TexturedRibbonSheet@fragment79_3D0D70.c:18
+    { 80, 80, 1367, 4 }, // r:struct S1_TexturedRibbonSheetNode@fragment79_3D0D70.c:9
+    { 5, 5, 1371, 1 }, // r:struct S1_unk_D_84389CE0@fragment79_3D7DD0.c:36
+    { 4, 8, 1372, 1 }, // p:r:struct unk_D_84190074@fragment79.h:37
+    { 23360, 23360, 1373, 1 }, // r:struct unk_D_84190074@fragment79.h:37
+    { 11, 11, 1374, 2 }, // r:struct unk_D_84190218@fragment79.h:63
+    { 24, 32, 1376, 3 }, // r:struct unk_D_84195248@fragment79.h:207
+    { 20, 20, 1379, 3 }, // r:struct unk_D_8419A008@fragment79.h:224
+    { 864, 872, 1382, 8 }, // r:TrailPoolRecord@fragment79.h:738
+    { 80, 80, 1390, 2 }, // r:TrailPoolSample@fragment79.h:725
+    { 68, 68, 1392, 4 }, // r:struct F80BattleParameters@fragment80.h:48
+    { 12, 12, 1396, 3 }, // r:F84202744Entry@fragment80.h:13
+    { 132, 132, 1399, 5 }, // r:struct F842029A8State@fragment80.h:29
+    { 16, 16, 1404, 3 }, // r:F84202744State@fragment80.h:21
+    { 4, 8, 1407, 1 }, // p:r:struct F842029A8Record@fragment80.h:39
+    { 1248, 1248, 1408, 4 }, // r:struct F842029A8Record@fragment80.h:39
+    { 88, 88, 1412, 1 }, // as1u[88]
+    { 148, 296, 1413, 3 }, // r:struct Fragment81TypeRow@fragment81.h:41
+    { 8, 16, 1416, 2 }, // r:struct Fragment81TypeEntry@fragment81.h:36
+    { 8, 16, 1418, 2 }, // r:struct Fragment81RulePrefix@fragment81.h:13
+    { 24, 32, 1420, 5 }, // r:struct Fragment81SelectionState@fragment81.h:18
+    { 4, 8, 1425, 1 }, // p:r:struct Fragment81RulePrefix@fragment81.h:13
+    { 782, 782, 1426, 10 }, // r:struct Fragment81MovePoolsPrefix@fragment81.h:48
+    { 40, 48, 1436, 7 }, // r:struct Fragment82MenuRow@fragment82.h:85
+    { 8, 8, 1443, 1 }, // r:struct Fragment82Rectangle@fragment82.h:78
+    { 8, 8, 1444, 1 }, // r:struct Fragment82GlobalState@fragment82.h:80
+    { 4, 4, 1445, 3 }, // r:struct Fragment82SettingsFlagWord@fragment82.h:49
+    { 8, 8, 1448, 1 }, // r:Blob@fragment83_code.c:1624
+    { 30, 30, 1449, 1 }, // as2u[15]
+    { 16, 16, 1450, 1 }, // r:struct Fragment87MapObjectTemplate@fragment87.h:7
+    { 40, 40, 1451, 1 }, // r:struct Fragment87ActorTemplate@fragment87.h:11
+    { 36, 36, 1452, 1 }, // ar:struct Fragment88GiftPokemon@fragment88.h:7[6]
+    { 6, 6, 1453, 2 }, // r:struct Fragment88GiftPokemon@fragment88.h:7
+    { 50, 50, 1455, 3 }, // r:struct Fragment88GiftTeam@fragment88.h:13
 };
 const uint32_t gLiftTypeCount = 444;
 const int32_t gLiftGfxType = 10; // display-list commands (data_lift.c liftElems)
@@ -6063,12 +6062,14 @@ const LiftOp gLiftOps[] = {
     { 0, 4, 4, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 4, 8, 8, 0, 4, 24, 24, 119, 0, 0, 0, 0 },
     { 0, 104, 104, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 0, 108, 108, 1, 3, 1, 1, -1, 0, 0, 0, 0 },
+    { 0, 108, 108, 1, 4, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 },
-    { 0, 4, 4, 1, 20, 1, 1, -1, 0, 0, 0, 0 },
+    { 0, 4, 4, 1, 18, 1, 1, -1, 0, 0, 0, 0 },
+    { 0, 22, 22, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 1, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 2, 2, 1, 1, 1, 1, -1, 0, 0, 0, 0 },
-    { 0, 3, 3, 1, 12, 1, 1, -1, 0, 0, 0, 0 },
+    { 0, 3, 3, 1, 13, 1, 1, -1, 0, 0, 0, 0 },
+    { 0, 16, 16, 1, 5, 1, 1, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 4, 42, 4, 4, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 2, 4, 2, 2, -1, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 3, 1, 1, -1, 0, 0, 0, 0 },
@@ -6792,6 +6793,8 @@ const LiftOp gLiftOps[] = {
     { 0, 6, 6, 1, 6, 1, 1, -1, 0, 0, 0, 0 },
     { 1, 12, 16, 4, 1, 4, 8, 11, 0, 0, 0, 0 },
     { 1, 16, 24, 4, 1, 4, 8, 11, 0, 0, 0, 0 },
+    { 1, 20, 32, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
+    { 1, 24, 40, 4, 1, 4, 8, -1, 0, 0, 0, 0 },
     { 1, 0, 0, 4, 1, 4, 8, 60, 0, 0, 0, 0 },
     { 1, 4, 8, 4, 1, 4, 8, 60, 0, 0, 0, 0 },
     { 0, 8, 16, 4, 3, 4, 4, -1, 0, 0, 0, 0 },
@@ -7535,8 +7538,7 @@ const LiftSym gLiftSyms[] = {
     { 0x801291E0, 0x2184, 8580, 0, 0, 1, 0x0, D_801291E0 }, // D_801291E0
     { 0x8012B364, 0x4, 1, 6, 0, 1, 0x0, D_8012B364 }, // D_8012B364
     { 0x8012B368, 0x70, 1, 118, 0, 1, 0x0, D_8012B368 }, // D_8012B368
-    { 0x8012B3E8, 0x10, 1, 120, 0, 1, 0x0, D_8012B3E8 }, // D_8012B3E8
-    { 0x8012B3F8, 0x18, 6, 6, 0, 1, 0x0, D_8012B3F8 }, // D_8012B3F8
+    { 0x8012B3E8, 0x16, 1, 120, 0, 1, 0x0, D_8012B3E8 }, // D_8012B3E8
     { 0x8012B410, 0x140, 320, 18, 0, 1, 0x0, D_8012B410 }, // D_8012B410
     { 0x80134470, 0x4, 4, 0, 0, 1, 0x0, D_80134470 }, // D_80134470
     { 0x81000000, 0x180, 384, 0, 21, 0, 0x0, D_81000000 }, // D_81000000
@@ -12211,7 +12213,7 @@ const LiftSym gLiftSyms[] = {
     { 0x8FD02198, 0x110, 272, 0, 86, 0, 0x2198, D_8FD02198 }, // D_8FD02198
     { 0x8FD022A8, 0x3B8, 476, 14, 86, 0, 0x22A8, D_8FD022A8 }, // D_8FD022A8
 };
-const uint32_t gLiftSymCount = 5149;
+const uint32_t gLiftSymCount = 5148;
 
 const LiftImage gLiftImages[] = {
     { "resident", 0x80000400, 0x0 },

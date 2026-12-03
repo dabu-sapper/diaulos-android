@@ -29,10 +29,9 @@ typedef struct unk_func_800684F0_2C {
 
 typedef struct SceneContext68F90 {
     u8 unk_00[0x1C];
-    unk_func_800684F0_1C *unk_1C;
-    unk_func_80068464_20 *unk_20;
-    u8 unk_24[0x08];
-    unk_func_800684F0_2C *unk_2C;
+    void *unk_1C;
+    u8 unk_20[0x0C];
+    void *unk_2C;
     u8 unk_30[4];
     void *unk_34;
 } SceneContext68F90;

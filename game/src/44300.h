@@ -38,28 +38,25 @@ typedef struct unk_func_80043E70 {
 } unk_func_80043E70;
 
 typedef struct PokeIconSlot44300 {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ u16 unk_04;
-    /* 0x06 */ u8 unk_06;
-    /* 0x07 */ u8 pad_07;
-    /* 0x08 */ IconVector44300 unk_08;
-    /* 0x14 */ f32 unk_14;
-    /* 0x18 */ GfxImage *image; // color image from func_800071A4
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ u8 unk_02[2];
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ u8 unk_06[0x12];
+    /* 0x18 */ u8 *image; // color image from func_800071A4
     /* 0x1C */ s32 unk_1C;
     /* 0x20 */ s32 unk_20;
 } PokeIconSlot44300; // size = 0x24
 
 typedef struct PokeIconList44300 {
-    /* 0x00 */ u16 unk_00;
+    /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 count;
     /* 0x04 */ s16 unk_04;
     /* 0x06 */ s16 unk_06;
     /* 0x08 */ void *unk_08;
     /* 0x0C */ PokeIconSlot44300 *slots;
     /* 0x10 */ u8 *depth; // shared depth image, made when arg0 is not NULL
-    /* 0x14 */ unk_func_80043714 *unk_14;
-    /* 0x18 */ unk_func_80043C14 *unk_18;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ s32 unk_18;
 } PokeIconList44300; // size = 0x1C
 
 typedef struct { u32 words[3]; } CopyValue_80043AEC;

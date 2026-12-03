@@ -588,28 +588,27 @@ Gfx *func_8000D710(Gfx *arg0, s32 arg1, u8 *arg2)
 {
     Gfx *cmd_gfx;
     Gfx *cmd_gfx2;
-    SynthesisReverb *reverb = (SynthesisReverb *)arg2;
 
-    if (reverb->unk_270 != 0) {
+    if (*(s32 *)(arg2 + 0x270) != 0) {
         cmd_gfx = arg0++;
         cmd_gfx->words.w0 = (arg1 & 0xFFFF) | 0x07020000;
-        cmd_gfx->words.w1 = reverb->unk_270;
+        cmd_gfx->words.w1 = *(s32 *)(arg2 + 0x270);
         cmd_gfx2 = arg0++;
         // FAKE: the shift pair folds to << 0x10; the folded first shift
         // claims one IDO temp-walk slot, which the t-register rotation of
         // both slot blocks depends on.
-        cmd_gfx2->words.w0 = ((reverb->resampleFlags << 8) << 8) | 0x07000000 | 0xC70;
-        cmd_gfx2->words.w1 = reverb->unk_280;
+        cmd_gfx2->words.w0 = ((*(u8 *)arg2 << 8) << 8) | 0x07000000 | 0xC70;
+        cmd_gfx2->words.w1 = *(s32 *)(arg2 + 0x280);
     }
-    if (reverb->unk_274 != 0) {
+    if (*(s32 *)(arg2 + 0x274) != 0) {
         cmd_gfx = arg0++;
         cmd_gfx->words.w0 = (arg1 & 0xFFFF) | 0x07020000;
-        cmd_gfx->words.w1 = reverb->unk_274;
+        cmd_gfx->words.w1 = *(s32 *)(arg2 + 0x274);
         cmd_gfx2 = arg0++;
         // FAKE: same << 0x10 fold, spelled differently from the first slot's
         // chain so uopt does not CSE the two folds into one walk-slot claim.
-        cmd_gfx2->words.w0 = ((reverb->resampleFlags << 4) << 12) | 0x07000000 | 0xE10;
-        cmd_gfx2->words.w1 = reverb->unk_284;
+        cmd_gfx2->words.w0 = ((*(u8 *)arg2 << 4) << 12) | 0x07000000 | 0xE10;
+        cmd_gfx2->words.w1 = *(s32 *)(arg2 + 0x284);
     }
     return arg0;
 }

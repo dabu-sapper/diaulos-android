@@ -11,9 +11,6 @@ typedef struct {
     u32 en0 : 1;
     u32 en1 : 1;
     u32 low : 24;
-    /* 0x04 */ u32 unk_04;
-    /* 0x08 */ void *unk_08;
-    /* 0x0C */ u32 unk_0C;
 } unk_D_800D1930;
 
 typedef struct {

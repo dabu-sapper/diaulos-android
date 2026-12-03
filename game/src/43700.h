@@ -46,7 +46,7 @@ typedef struct ModelPreviewState {
 
 typedef struct PreviewSelectionRecord { u16 flags, unknown02; u32 value; } PreviewSelectionRecord;
 
-typedef struct { u16 unk_00; u8 unknown02[6]; void **models; } PreviewResourceModel;
+typedef struct { u8 unknown00[8]; void **models; } PreviewResourceModel;
 
 typedef struct { u8 unknown00[56]; PreviewResourceModel *model; } PreviewResourceView;
 

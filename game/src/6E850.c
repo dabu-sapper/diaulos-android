@@ -212,7 +212,7 @@ void func_8006E1C8(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     D_80128C70 = arg1;
     ((Model_8006FF80 *)arg0)->unk_08 = *(unk_func_8006E1C8 *)arg3;
     ((Model_8006FF80 *)arg0)->unk_00 = 1;
-    ((Model_8006FF80 *)arg0)->modelSegment = (u32)&((Model_8006FF80 *)arg0)->unk_08;
+    *(void **)((u8 *)arg0 + 4) = (u8 *)arg0 + 8; // PORT: a host pointer (the decomp stores it in the u32 modelSegment)
     guScale(&D_80129038, scale, scale, scale);
     func_8006DEBC(arg0, arg2, arg4);
     func_8006F23C(arg0);

@@ -347,7 +347,7 @@ u8 *func_800040D0(void *pool, void *src, PresJpegHeader *file, s32 side) { // PO
     if (pool == NULL) {
         buffer = main_pool_alloc(func_800040C4((u8 *)file), side);
     } else {
-        previous_offset = (s32)((S1_MainPoolState *)pool)->listHeadL;
+        previous_offset = *(s32 *)((u8 *)pool + 4);
         buffer = MainPool_AllocAligned(pool, file->outputSize + 0x100, 0x10);
     }
     if (buffer != NULL) {

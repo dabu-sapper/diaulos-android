@@ -5,21 +5,17 @@
 
 
 typedef struct {
-    /* 0x00 */ u32 flags;
-    /* 0x04 */ u8 version;
-    /* 0x05 */ u8 state;
-    /* 0x06 */ u16 unk_06;
-    /* 0x08 */ u8 unk_08[0x40];
-    /* 0x48 */ u8 unk_48;
-    /* 0x49 */ u8 unk_49;
-    /* 0x4A */ u8 pad_4A[6];
-    /* 0x50 */ u16 trainer_id;
-    /* 0x52 */ u8 trainer_name[12];
-    /* 0x5E */ u8 reserved_5E[2];
-    /* 0x60 */ u8 *save_data;
-    /* 0x64 */ u8 *unk_64;
-    /* 0x68 */ u8 *unk_68;
-    /* 0x6C */ u8 *unk_6C;
+    u32 flags;
+    u8 version;
+    u8 state;
+    u8 unk_06[66];
+    u8 unk_48;
+    u8 unk_49[7];
+    u16 trainer_id;
+    u8 trainer_name[12];
+    u8 reserved_5E[2];
+    u8 *save_data;
+    u8 unk_64[12];
 } GbSavePortView;
 
 typedef struct unk_D_801285D0 {
