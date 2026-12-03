@@ -18,12 +18,12 @@ void func_8004B314(s32, s32, s32, s32);
 // PORT: func_8004C54C is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h
 extern u8 D_8AF39A00[], D_8AF39C00[];
-extern u8 D_8AF39E00, D_8AF39E78, D_8AF39EF0, D_8AF39F68;
+// PORT: declared in fragment44.h with host types
 extern u8 D_8AF39FE0, D_8AF39FF0;
-extern u8 *D_8AF3A03C, *D_8AF3A040, *D_8AF3A044, *D_8AF3A048;
+// PORT: declared in fragment44.h with host types
 
 extern s16 D_8AF3A080, D_8AF3A082;
-extern u8 *D_8AF3A198, *D_8AF3A124;
+extern u8 *D_8AF3A198;
 // PORT: func_8004D19C is declared in port_types.h
 
 // Not referenced by code or data (debug format strings); they open this file's .rodata.
@@ -161,11 +161,11 @@ void func_8AF2123C(void) {
     extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
     // PORT: func_8004C54C is declared in port_types.h
     // PORT: func_8004C874 is declared in port_types.h
-    u8 *archive;
-    u8 *n;
+    UiNode *archive;
+    UiNode *n;
     void *r; // PORT: a pointer (was 32-bit)
-    u8 *a;
-    u8 *b;
+    UiNode *a;
+    UiNode *b;
     u8 packed;
     u8 tens;
     u8 ones;
@@ -192,10 +192,10 @@ void func_8AF2123C(void) {
     func_8AC05ED4((s32)D_8AF3A04C, 0x79613173, &D_8AF39E78);
     func_8AC05ED4((s32)D_8AF3A04C, 0x79613275, &D_8AF39EF0);
     func_8AC05ED4((s32)D_8AF3A04C, 0x79613273, &D_8AF39F68);
-    *(u16 *)(D_8AF3A03C + 2) &= 0xFFFE;
-    *(u16 *)(D_8AF3A040 + 2) &= 0xFFFE;
-    *(u16 *)(D_8AF3A044 + 2) &= 0xFFFE;
-    *(u16 *)(D_8AF3A048 + 2) &= 0xFFFE;
+    D_8AF3A03C->status &= 0xFFFE;
+    D_8AF3A040->status &= 0xFFFE;
+    D_8AF3A044->status &= 0xFFFE;
+    D_8AF3A048->status &= 0xFFFE;
     func_8AC02C80((s32)D_8AF3A04C, 0x725F6C5F, 0x725F725F, D_8AF3A010);
     packed = func_8AF01654(D_8AF37799);
     tens = (packed & 0xF0) >> 4;
@@ -205,9 +205,9 @@ void func_8AF2123C(void) {
     r = func_8004B7A4(D_8AF37798);
     func_8004C54C(0x19, r);
     n = func_8AC06D8C((s32)D_8AF3A04C, 0x736C6966);
-    *(s16 *)(n + 0x30) = 0x3B;
-    *(s16 *)(n + 0x32) = 0x104;
-    *(u16 *)(n + 2) &= 0xFFFD;
+    UI_TEXT(n)->archive = 0x3B;
+    UI_TEXT(n)->entry = 0x104;
+    n->status &= 0xFFFD;
     tensChar = tens + 0xEB;
     tensText = func_8004C874(0x3B, tensChar);
     onesChar = ones + 0xEB;
@@ -215,18 +215,18 @@ void func_8AF2123C(void) {
     sprintf((char *)D_8AF279B0 + 0xA58, "%s/%s", tensText, r);
     func_8004C54C(0x44, (s32)(D_8AF279B0 + 0xA58));
     a = func_8AC06D8C((s32)D_8AF3A04C, 0x67755F31);
-    *(s16 *)(a + 0x30) = 0x3B;
-    *(s16 *)(a + 0x32) = tensChar;
+    UI_TEXT(a)->archive = 0x3B;
+    UI_TEXT(a)->entry = tensChar;
     b = func_8AC06D8C((s32)D_8AF3A04C, 0x67755F32);
-    *(s16 *)(b + 0x30) = 0x3B;
-    *(s16 *)(b + 0x32) = onesChar;
-    *(u16 *)(n + 2) |= 2;
-    *(u16 *)((u8 *)D_8AF3A000 + 2) |= 1;
-    *(u16 *)(D_8AF3A03C + 2) |= 1;
-    *(u16 *)(D_8AF3A040 + 2) |= 1;
-    *(u16 *)((u8 *)D_8AF3A004 + 2) |= 1;
-    *(u16 *)(D_8AF3A044 + 2) |= 1;
-    *(u16 *)(D_8AF3A048 + 2) |= 1;
+    UI_TEXT(b)->archive = 0x3B;
+    UI_TEXT(b)->entry = onesChar;
+    n->status |= 2;
+    D_8AF3A000->status |= 1;
+    D_8AF3A03C->status |= 1;
+    D_8AF3A040->status |= 1;
+    D_8AF3A004->status |= 1;
+    D_8AF3A044->status |= 1;
+    D_8AF3A048->status |= 1;
     func_8AF210FC(0);
     func_8AF210FC(1);
     D_8AF3A008 = 0;
@@ -301,10 +301,10 @@ s16 func_8AF21610(void) {
             func_8AF00130(3);
             D_8AF3A008 = -1;
             result = 0x18;
-            *(u16 *)(D_8AF3A03C + 2) &= 0xFFFE;
-            *(u16 *)(D_8AF3A040 + 2) &= 0xFFFE;
-            *(u16 *)(D_8AF3A044 + 2) &= 0xFFFE;
-            *(u16 *)(D_8AF3A048 + 2) &= 0xFFFE;
+            D_8AF3A03C->status &= 0xFFFE;
+            D_8AF3A040->status &= 0xFFFE;
+            D_8AF3A044->status &= 0xFFFE;
+            D_8AF3A048->status &= 0xFFFE;
         }
     }
     return result;
@@ -466,39 +466,39 @@ void func_8AF21D14(void) {
 
     *(u8 *)(D_8AF2BDD8 + 1) = (u8) D_8AF3A082;
     value = func_8AF21C04();
-    *(s16 *)(D_8AF3A094 + 0x32) = value + 0xBA;
+    UI_TEXT(D_8AF3A094)->entry = value + 0xBA;
     entry = (D_8AF3A082 * 0x44) + D_8AF3A198;
     if (*(s16 *)(entry + 0x40) == 1) {
-        *(s32 *)(D_8AF3A094 + 0x28) = 0xC8C8C8FF;
-        *(s32 *)(D_8AF3A094 + 0x2C) = 0xC8C8C8FF;
+        UiColor_Set(UI_TEXT(D_8AF3A094)->color, 0xC8C8C8FF);
+        UiColor_Set(UI_TEXT(D_8AF3A094)->color2, 0xC8C8C8FF);
     } else {
-        *(s32 *)(D_8AF3A094 + 0x28) = -1;
-        *(s32 *)(D_8AF3A094 + 0x2C) = -1;
+        UiColor_Set(UI_TEXT(D_8AF3A094)->color, -1);
+        UiColor_Set(UI_TEXT(D_8AF3A094)->color2, -1);
     }
     if (D_8AF2BA6E == 1) {
         switch (D_8AF3A174) {
         case 1:
-            *(s16 *)(D_8AF3A08C + 0x32) = (value * 10) + 3;
+            UI_TEXT(D_8AF3A08C)->entry = (value * 10) + 3;
             break;
         case 2:
-            *(s16 *)(D_8AF3A08C + 0x32) = (value * 10) + 6;
+            UI_TEXT(D_8AF3A08C)->entry = (value * 10) + 6;
             break;
         default:
         case 3:
-            *(s16 *)(D_8AF3A08C + 0x32) = (value * 10) + 8;
+            UI_TEXT(D_8AF3A08C)->entry = (value * 10) + 8;
             break;
         }
     } else {
         switch (func_80054410(value)) {
         case 1:
-            *(s16 *)(D_8AF3A08C + 0x32) = (value * 10) + 1;
+            UI_TEXT(D_8AF3A08C)->entry = (value * 10) + 1;
             break;
         case 2:
-            *(s16 *)(D_8AF3A08C + 0x32) = (value * 10) + 2;
+            UI_TEXT(D_8AF3A08C)->entry = (value * 10) + 2;
             break;
         default:
         case 3:
-            *(s16 *)(D_8AF3A08C + 0x32) = value * 10;
+            UI_TEXT(D_8AF3A08C)->entry = value * 10;
             break;
         }
     }
@@ -512,17 +512,17 @@ void func_8AF21EE0(void) {
     temp_v0 = func_8AF21C04();
     switch (D_8AF3A176) {
     case 4:
-        *(s16 *)(D_8AF3A090 + 0x32) = (s16)(((temp_v0 * 5) * 2) + 4);
+        UI_TEXT(D_8AF3A090)->entry = (s16)(((temp_v0 * 5) * 2) + 4);
         return;
     case 5:
-        *(s16 *)(D_8AF3A090 + 0x32) = (s16)(((temp_v0 * 5) * 2) + 5);
+        UI_TEXT(D_8AF3A090)->entry = (s16)(((temp_v0 * 5) * 2) + 5);
         return;
     case 6:
-        *(s16 *)(D_8AF3A090 + 0x32) = (s16)(((temp_v0 * 5) * 2) + 7);
+        UI_TEXT(D_8AF3A090)->entry = (s16)(((temp_v0 * 5) * 2) + 7);
         return;
     case 7:
     default:
-        *(s16 *)(D_8AF3A090 + 0x32) = (s16)(((temp_v0 * 5) * 2) + 9);
+        UI_TEXT(D_8AF3A090)->entry = (s16)(((temp_v0 * 5) * 2) + 9);
         return;
     }
 }
@@ -542,23 +542,23 @@ void func_8AF21FBC(s16 arg0) {
     } while (i != 6);
     switch (arg0) {
     case 1:
-        *(s16 *)(D_8AF3A090 + 50) = 226;
+        UI_TEXT(D_8AF3A090)->entry = 226;
         break;
     case 2:
         if ((flags[2] == 1) && (flags[5] == 1)) {
-            *(s16 *)(D_8AF3A090 + 50) = 230;
+            UI_TEXT(D_8AF3A090)->entry = 230;
         } else if (flags[2] == 1) {
-            *(s16 *)(D_8AF3A090 + 50) = 229;
+            UI_TEXT(D_8AF3A090)->entry = 229;
         } else if ((flags[1] == 1) && (flags[4] == 1)) {
-            *(s16 *)(D_8AF3A090 + 50) = 228;
+            UI_TEXT(D_8AF3A090)->entry = 228;
         } else if ((flags[0] == 1) && (flags[3] == 1)) {
-            *(s16 *)(D_8AF3A090 + 50) = 228;
+            UI_TEXT(D_8AF3A090)->entry = 228;
         } else {
-            *(s16 *)(D_8AF3A090 + 50) = 227;
+            UI_TEXT(D_8AF3A090)->entry = 227;
         }
         break;
     }
-    *(s16 *)(D_8AF3A098 + 50) = 242;
+    UI_TEXT(D_8AF3A098)->entry = 242;
 }
 
 extern u8 D_8AF279F0[];
@@ -567,7 +567,7 @@ extern u8 D_8AF27D20[];
 // PORT: func_8AF00504 is declared in fragment44.h
 // PORT: func_8AF003A8 is declared in fragment44.h
 s32 func_8AF220E8(void) {
-    s32 sp1C;
+    UiNode *sp1C;
     u8 temp_v0 = *D_8AF2BDD8;
     switch (temp_v0) {
     case 0:
@@ -593,19 +593,19 @@ s32 func_8AF220E8(void) {
 }
 
 void func_8AF221C4(void) {
-    *(u16 *)(D_8AF3A160 + 2) &= ~1;
-    *(u16 *)(D_8AF3A164 + 2) &= ~1;
-    *(u16 *)(D_8AF3A168 + 2) &= ~1;
+    D_8AF3A160->status &= ~1;
+    D_8AF3A164->status &= ~1;
+    D_8AF3A168->status &= ~1;
     if (D_8AF3A080 == 3) {
         switch (D_8AF3A140) {
             case 0:
-                *(u16 *)(D_8AF3A160 + 2) |= 1;
+                D_8AF3A160->status |= 1;
                 break;
             case 1:
-                *(u16 *)(D_8AF3A164 + 2) |= 1;
+                D_8AF3A164->status |= 1;
                 break;
             case 2:
-                *(u16 *)(D_8AF3A168 + 2) |= 1;
+                D_8AF3A168->status |= 1;
                 break;
         }
     }
@@ -742,77 +742,77 @@ void func_8AF22608(s16 arg0) {
     switch (*(u16 *)&D_8AF3A080) {
         case 0:
             func_8AF21D14();
-            *(u16 *)(D_8AF3A08C + 2) |= 2;
-            *(u16 *)(D_8AF3A090 + 2) &= ~2;
-            *(u16 *)(D_8AF3A094 + 2) |= 2;
-            *(u16 *)(D_8AF3A098 + 2) &= ~2;
-            *(u16 *)(D_8AF3A0BC + 2) &= ~1;
-            *(u16 *)(D_8AF3A0C0 + 2) |= 1;
-            *(u16 *)(D_8AF3A0A0 + 2) &= ~2;
-            *(u16 *)(D_8AF3A09C + 2) &= ~2;
-            *(u16 *)(D_8AF3A0B8 + 2) &= ~1;
-            *(u16 *)(D_8AF3A150 + 2) &= ~1;
-            *(u16 *)(D_8AF3A124 + 2) |= 1;
-            D_8AF3A154->unk_02 &= ~1;
-            *(u16 *)(D_8AF3A134 + 2) &= ~1;
-            *(u16 *)(D_8AF3A138 + 2) &= ~1;
-            *(u16 *)(D_8AF3A13C + 2) &= ~1;
-            *(u16 *)(D_8AF3A0A4 + 2) &= ~2;
-            *(u16 *)(D_8AF3A0A8 + 2) &= ~2;
-            *(u16 *)(D_8AF3A0AC + 2) &= ~2;
+            D_8AF3A08C->status |= 2;
+            D_8AF3A090->status &= ~2;
+            D_8AF3A094->status |= 2;
+            D_8AF3A098->status &= ~2;
+            D_8AF3A0BC->status &= ~1;
+            D_8AF3A0C0->status |= 1;
+            D_8AF3A0A0->status &= ~2;
+            D_8AF3A09C->status &= ~2;
+            D_8AF3A0B8->status &= ~1;
+            D_8AF3A150->status &= ~1;
+            D_8AF3A124->status |= 1;
+            D_8AF3A154->status &= ~1;
+            D_8AF3A134->status &= ~1;
+            D_8AF3A138->status &= ~1;
+            D_8AF3A13C->status &= ~1;
+            D_8AF3A0A4->status &= ~2;
+            D_8AF3A0A8->status &= ~2;
+            D_8AF3A0AC->status &= ~2;
             break;
         case 1:
-            *(u16 *)(D_8AF3A08C + 2) &= ~2;
-            *(u16 *)(D_8AF3A090 + 2) &= ~2;
-            *(u16 *)(D_8AF3A094 + 2) &= ~2;
-            *(u16 *)(D_8AF3A098 + 2) &= ~2;
-            *(u16 *)(D_8AF3A0BC + 2) |= 1;
-            *(u16 *)(D_8AF3A0C0 + 2) &= ~1;
-            *(u16 *)(D_8AF3A0B8 + 2) &= ~1;
-            *(u16 *)(D_8AF3A150 + 2) |= 1;
-            *(u16 *)(D_8AF3A124 + 2) &= ~1;
-            D_8AF3A154->unk_02 &= ~1;
-            *(u16 *)(D_8AF3A128 + 2) |= 2;
-            *(u16 *)(D_8AF3A12C + 2) &= ~2;
-            *(u16 *)(D_8AF3A130 + 2) &= ~2;
-            *(u16 *)(D_8AF3A13C + 2) |= 1;
-            *(u16 *)(D_8AF3A134 + 2) &= ~1;
+            D_8AF3A08C->status &= ~2;
+            D_8AF3A090->status &= ~2;
+            D_8AF3A094->status &= ~2;
+            D_8AF3A098->status &= ~2;
+            D_8AF3A0BC->status |= 1;
+            D_8AF3A0C0->status &= ~1;
+            D_8AF3A0B8->status &= ~1;
+            D_8AF3A150->status |= 1;
+            D_8AF3A124->status &= ~1;
+            D_8AF3A154->status &= ~1;
+            D_8AF3A128->status |= 2;
+            D_8AF3A12C->status &= ~2;
+            D_8AF3A130->status &= ~2;
+            D_8AF3A13C->status |= 1;
+            D_8AF3A134->status &= ~1;
             break;
         case 2:
-            *(u16 *)(D_8AF3A08C + 2) &= ~2;
-            *(u16 *)(D_8AF3A090 + 2) &= ~2;
-            *(u16 *)(D_8AF3A094 + 2) &= ~2;
-            *(u16 *)(D_8AF3A098 + 2) &= ~2;
-            *(u16 *)(D_8AF3A0BC + 2) |= 1;
-            *(u16 *)(D_8AF3A0C0 + 2) &= ~1;
-            *(u16 *)(D_8AF3A0B8 + 2) &= ~1;
-            *(u16 *)(D_8AF3A150 + 2) &= ~1;
-            *(u16 *)(D_8AF3A124 + 2) &= ~1;
-            D_8AF3A154->unk_02 &= ~1;
-            *(u16 *)(D_8AF3A128 + 2) &= ~2;
-            *(u16 *)(D_8AF3A12C + 2) |= 2;
-            *(u16 *)(D_8AF3A130 + 2) |= 2;
-            *(u16 *)(D_8AF3A13C + 2) |= 1;
-            *(u16 *)(D_8AF3A134 + 2) &= ~1;
+            D_8AF3A08C->status &= ~2;
+            D_8AF3A090->status &= ~2;
+            D_8AF3A094->status &= ~2;
+            D_8AF3A098->status &= ~2;
+            D_8AF3A0BC->status |= 1;
+            D_8AF3A0C0->status &= ~1;
+            D_8AF3A0B8->status &= ~1;
+            D_8AF3A150->status &= ~1;
+            D_8AF3A124->status &= ~1;
+            D_8AF3A154->status &= ~1;
+            D_8AF3A128->status &= ~2;
+            D_8AF3A12C->status |= 2;
+            D_8AF3A130->status |= 2;
+            D_8AF3A13C->status |= 1;
+            D_8AF3A134->status &= ~1;
             break;
         case 4:
         case 6:
             func_8AF21D14();
-            *(u16 *)(D_8AF3A08C + 2) |= 2;
-            *(u16 *)(D_8AF3A090 + 2) &= ~2;
-            *(u16 *)(D_8AF3A094 + 2) |= 2;
-            *(u16 *)(D_8AF3A098 + 2) &= ~2;
-            *(u16 *)(D_8AF3A0BC + 2) &= ~1;
-            *(u16 *)(D_8AF3A0C0 + 2) &= ~1;
-            *(u16 *)(D_8AF3A0B8 + 2) &= ~1;
-            *(u16 *)(D_8AF3A150 + 2) &= ~1;
-            *(u16 *)(D_8AF3A124 + 2) |= 1;
-            D_8AF3A154->unk_02 &= ~1;
-            *(u16 *)(D_8AF3A13C + 2) &= ~1;
-            *(u16 *)(D_8AF3A134 + 2) &= ~1;
-            *(u16 *)(D_8AF3A0A4 + 2) &= ~2;
-            *(u16 *)(D_8AF3A0A8 + 2) &= ~2;
-            *(u16 *)(D_8AF3A0AC + 2) &= ~2;
+            D_8AF3A08C->status |= 2;
+            D_8AF3A090->status &= ~2;
+            D_8AF3A094->status |= 2;
+            D_8AF3A098->status &= ~2;
+            D_8AF3A0BC->status &= ~1;
+            D_8AF3A0C0->status &= ~1;
+            D_8AF3A0B8->status &= ~1;
+            D_8AF3A150->status &= ~1;
+            D_8AF3A124->status |= 1;
+            D_8AF3A154->status &= ~1;
+            D_8AF3A13C->status &= ~1;
+            D_8AF3A134->status &= ~1;
+            D_8AF3A0A4->status &= ~2;
+            D_8AF3A0A8->status &= ~2;
+            D_8AF3A0AC->status &= ~2;
             if (D_8AF3A174 == 1) {
                 if (func_8AC07AF4(0x140, 0xC8, D_8AF279C4, D_8AF279C8) != 0) {
                     func_8AF00130(0xCE);
@@ -823,110 +823,110 @@ void func_8AF22608(s16 arg0) {
             break;
         case 5:
         case 7:
-            *(u16 *)(D_8AF3A08C + 2) |= 2;
-            *(u16 *)(D_8AF3A090 + 2) |= 2;
-            *(u16 *)(D_8AF3A094 + 2) |= 2;
-            *(u16 *)(D_8AF3A098 + 2) &= ~2;
-            *(u16 *)(D_8AF3A0BC + 2) &= ~1;
-            *(u16 *)(D_8AF3A0C0 + 2) &= ~1;
-            *(u16 *)(D_8AF3A0A0 + 2) &= ~2;
-            *(u16 *)(D_8AF3A09C + 2) &= ~2;
-            *(u16 *)(D_8AF3A0B8 + 2) |= 1;
-            *(u16 *)(D_8AF3A150 + 2) |= 1;
-            *(u16 *)(D_8AF3A124 + 2) |= 1;
-            D_8AF3A154->unk_02 &= ~1;
-            *(u16 *)(D_8AF3A13C + 2) &= ~1;
-            *(u16 *)(D_8AF3A134 + 2) &= ~1;
-            *(u16 *)(D_8AF3A138 + 2) |= 1;
-            *(u16 *)(D_8AF3A0A4 + 2) &= ~2;
-            *(u16 *)(D_8AF3A0A8 + 2) &= ~2;
-            *(u16 *)(D_8AF3A0AC + 2) &= ~2;
+            D_8AF3A08C->status |= 2;
+            D_8AF3A090->status |= 2;
+            D_8AF3A094->status |= 2;
+            D_8AF3A098->status &= ~2;
+            D_8AF3A0BC->status &= ~1;
+            D_8AF3A0C0->status &= ~1;
+            D_8AF3A0A0->status &= ~2;
+            D_8AF3A09C->status &= ~2;
+            D_8AF3A0B8->status |= 1;
+            D_8AF3A150->status |= 1;
+            D_8AF3A124->status |= 1;
+            D_8AF3A154->status &= ~1;
+            D_8AF3A13C->status &= ~1;
+            D_8AF3A134->status &= ~1;
+            D_8AF3A138->status |= 1;
+            D_8AF3A0A4->status &= ~2;
+            D_8AF3A0A8->status &= ~2;
+            D_8AF3A0AC->status &= ~2;
             break;
         case 8:
-            *(u16 *)(D_8AF3A08C + 2) |= 2;
-            *(u16 *)(D_8AF3A090 + 2) |= 2;
-            *(u16 *)(D_8AF3A094 + 2) |= 2;
-            *(u16 *)(D_8AF3A098 + 2) &= ~2;
-            *(u16 *)(D_8AF3A0BC + 2) &= ~1;
-            *(u16 *)(D_8AF3A0C0 + 2) &= ~1;
-            *(u16 *)(D_8AF3A0A0 + 2) &= ~2;
-            *(u16 *)(D_8AF3A09C + 2) &= ~2;
-            *(u16 *)(D_8AF3A0B8 + 2) |= 1;
-            *(u16 *)(D_8AF3A150 + 2) |= 1;
-            *(u16 *)(D_8AF3A124 + 2) &= ~1;
-            D_8AF3A154->unk_02 &= ~1;
-            *(u16 *)(D_8AF3A13C + 2) &= ~1;
-            *(u16 *)(D_8AF3A134 + 2) &= ~1;
-            *(u16 *)(D_8AF3A138 + 2) |= 1;
-            *(u16 *)(D_8AF3A0A4 + 2) &= ~2;
-            *(u16 *)(D_8AF3A0A8 + 2) &= ~2;
-            *(u16 *)(D_8AF3A0AC + 2) &= ~2;
+            D_8AF3A08C->status |= 2;
+            D_8AF3A090->status |= 2;
+            D_8AF3A094->status |= 2;
+            D_8AF3A098->status &= ~2;
+            D_8AF3A0BC->status &= ~1;
+            D_8AF3A0C0->status &= ~1;
+            D_8AF3A0A0->status &= ~2;
+            D_8AF3A09C->status &= ~2;
+            D_8AF3A0B8->status |= 1;
+            D_8AF3A150->status |= 1;
+            D_8AF3A124->status &= ~1;
+            D_8AF3A154->status &= ~1;
+            D_8AF3A13C->status &= ~1;
+            D_8AF3A134->status &= ~1;
+            D_8AF3A138->status |= 1;
+            D_8AF3A0A4->status &= ~2;
+            D_8AF3A0A8->status &= ~2;
+            D_8AF3A0AC->status &= ~2;
             func_8AF21FBC(1);
             break;
         case 10:
-            *(u16 *)(D_8AF3A08C + 2) &= ~2;
-            *(u16 *)(D_8AF3A090 + 2) |= 2;
-            *(u16 *)(D_8AF3A094 + 2) &= ~2;
-            *(u16 *)(D_8AF3A098 + 2) &= ~2;
-            *(u16 *)(D_8AF3A0BC + 2) &= ~1;
-            *(u16 *)(D_8AF3A0C0 + 2) &= ~1;
+            D_8AF3A08C->status &= ~2;
+            D_8AF3A090->status |= 2;
+            D_8AF3A094->status &= ~2;
+            D_8AF3A098->status &= ~2;
+            D_8AF3A0BC->status &= ~1;
+            D_8AF3A0C0->status &= ~1;
             D_8AF3A0B0[1] &= ~2;
             D_8AF3A0B4[1] &= ~2;
-            *(u16 *)(D_8AF3A0A0 + 2) &= ~2;
-            *(u16 *)(D_8AF3A09C + 2) &= ~2;
-            *(u16 *)(D_8AF3A0B8 + 2) |= 1;
-            *(u16 *)(D_8AF3A150 + 2) |= 1;
-            *(u16 *)(D_8AF3A124 + 2) &= ~1;
-            D_8AF3A154->unk_02 &= ~1;
-            *(u16 *)(D_8AF3A13C + 2) &= ~1;
-            *(u16 *)(D_8AF3A134 + 2) &= ~1;
-            *(u16 *)(D_8AF3A138 + 2) |= 1;
-            *(u16 *)(D_8AF3A0A4 + 2) &= ~2;
-            *(u16 *)(D_8AF3A0A8 + 2) &= ~2;
-            *(u16 *)(D_8AF3A0AC + 2) &= ~2;
+            D_8AF3A0A0->status &= ~2;
+            D_8AF3A09C->status &= ~2;
+            D_8AF3A0B8->status |= 1;
+            D_8AF3A150->status |= 1;
+            D_8AF3A124->status &= ~1;
+            D_8AF3A154->status &= ~1;
+            D_8AF3A13C->status &= ~1;
+            D_8AF3A134->status &= ~1;
+            D_8AF3A138->status |= 1;
+            D_8AF3A0A4->status &= ~2;
+            D_8AF3A0A8->status &= ~2;
+            D_8AF3A0AC->status &= ~2;
             func_8AF21FBC(2);
             break;
         case 9:
-            *(u16 *)(D_8AF3A08C + 2) &= ~2;
-            *(u16 *)(D_8AF3A090 + 2) |= 2;
-            *(u16 *)(D_8AF3A094 + 2) &= ~2;
-            *(u16 *)(D_8AF3A098 + 2) |= 2;
-            *(u16 *)(D_8AF3A0BC + 2) &= ~1;
-            *(u16 *)(D_8AF3A0C0 + 2) &= ~1;
+            D_8AF3A08C->status &= ~2;
+            D_8AF3A090->status |= 2;
+            D_8AF3A094->status &= ~2;
+            D_8AF3A098->status |= 2;
+            D_8AF3A0BC->status &= ~1;
+            D_8AF3A0C0->status &= ~1;
             D_8AF3A0B0[1] &= ~2;
             D_8AF3A0B4[1] &= ~2;
-            *(u16 *)(D_8AF3A0A0 + 2) &= ~2;
-            *(u16 *)(D_8AF3A09C + 2) &= ~2;
-            *(u16 *)(D_8AF3A0B8 + 2) &= ~1;
-            *(u16 *)(D_8AF3A150 + 2) &= ~1;
-            *(u16 *)(D_8AF3A124 + 2) |= 1;
-            D_8AF3A154->unk_02 &= ~1;
-            *(u16 *)(D_8AF3A13C + 2) &= ~1;
-            *(u16 *)(D_8AF3A134 + 2) &= ~1;
-            *(u16 *)(D_8AF3A0A4 + 2) &= ~2;
-            *(u16 *)(D_8AF3A0A8 + 2) &= ~2;
-            *(u16 *)(D_8AF3A0AC + 2) &= ~2;
+            D_8AF3A0A0->status &= ~2;
+            D_8AF3A09C->status &= ~2;
+            D_8AF3A0B8->status &= ~1;
+            D_8AF3A150->status &= ~1;
+            D_8AF3A124->status |= 1;
+            D_8AF3A154->status &= ~1;
+            D_8AF3A13C->status &= ~1;
+            D_8AF3A134->status &= ~1;
+            D_8AF3A0A4->status &= ~2;
+            D_8AF3A0A8->status &= ~2;
+            D_8AF3A0AC->status &= ~2;
             break;
         case 3:
-            *(u16 *)(D_8AF3A08C + 2) |= 2;
-            *(u16 *)(D_8AF3A090 + 2) &= ~2;
-            *(u16 *)(D_8AF3A094 + 2) |= 2;
-            *(u16 *)(D_8AF3A098 + 2) &= ~2;
-            *(u16 *)(D_8AF3A0BC + 2) &= ~1;
-            *(u16 *)(D_8AF3A0C0 + 2) &= ~1;
-            *(u16 *)(D_8AF3A0B8 + 2) |= 1;
-            *(u16 *)(D_8AF3A150 + 2) |= 1;
-            *(u16 *)(D_8AF3A124 + 2) |= 1;
-            D_8AF3A154->unk_02 &= ~1;
-            *(u16 *)(D_8AF3A13C + 2) &= ~1;
-            *(u16 *)(D_8AF3A134 + 2) &= ~1;
-            *(u16 *)(D_8AF3A138 + 2) &= ~1;
-            *(u16 *)(D_8AF3A0A0 + 2) |= 2;
-            *(u16 *)(D_8AF3A09C + 2) &= ~2;
-            *(u16 *)(D_8AF3A090 + 2) &= ~2;
-            *(u16 *)(D_8AF3A0A4 + 2) |= 2;
-            *(u16 *)(D_8AF3A0A8 + 2) |= 2;
-            *(u16 *)(D_8AF3A0AC + 2) |= 2;
+            D_8AF3A08C->status |= 2;
+            D_8AF3A090->status &= ~2;
+            D_8AF3A094->status |= 2;
+            D_8AF3A098->status &= ~2;
+            D_8AF3A0BC->status &= ~1;
+            D_8AF3A0C0->status &= ~1;
+            D_8AF3A0B8->status |= 1;
+            D_8AF3A150->status |= 1;
+            D_8AF3A124->status |= 1;
+            D_8AF3A154->status &= ~1;
+            D_8AF3A13C->status &= ~1;
+            D_8AF3A134->status &= ~1;
+            D_8AF3A138->status &= ~1;
+            D_8AF3A0A0->status |= 2;
+            D_8AF3A09C->status &= ~2;
+            D_8AF3A090->status &= ~2;
+            D_8AF3A0A4->status |= 2;
+            D_8AF3A0A8->status |= 2;
+            D_8AF3A0AC->status |= 2;
             func_8AF21EE0();
             D_8AF3A140 = 0;
             func_8004C54C(0xC, func_8004C874(0x38, func_8AF21C04() + 0xBA));
@@ -961,7 +961,7 @@ extern void func_8AF013D8(void);
 // is set) or 0.
 //@src/fragments/44/fragment44_1EE290.c
 void func_8AF233B4(void) {
-    s32 archive;
+    UiNode *archive;
     u8 *entry;
     s32 i;
     s16 slot;
@@ -980,7 +980,7 @@ void func_8AF233B4(void) {
     func_80047738(2, func_8004C990(50, 1), 0, 0);
     archive = func_8AF220E8();
     D_8AF3A08C = func_8AC06D8C(archive, 'msg1');
-    *(s16 *)(D_8AF3A08C + 0x30) = 56;
+    UI_TEXT(D_8AF3A08C)->archive = 56;
     D_8AF3A090 = func_8AC06D8C(archive, 'msg2');
     D_8AF3A094 = func_8AC06D8C(archive, 'name');
     D_8AF3A098 = func_8AC06D8C(archive, 'endd');
@@ -1232,7 +1232,7 @@ label_1:
       }
       else
       {
-        D_8AF3A154->unk_02 |= 1;
+        D_8AF3A154->status |= 1;
         func_8AF21960(&D_8AF3A1A8, &D_8AF3A38C[1]);
         if ((*((u16 *) (((u8 *) D_8AF263C0) + 8))) & 0x8000)
         {
@@ -1320,7 +1320,7 @@ label_1:
       break;
 
     case 6:
-      D_8AF3A154->unk_02 |= 1;
+      D_8AF3A154->status |= 1;
       func_8AF21960(&D_8AF3A1A8, &D_8AF3A394[1]);
       if ((*((u16 *) (((u8 *) D_8AF263C0) + 8))) & 0x8000)
       {

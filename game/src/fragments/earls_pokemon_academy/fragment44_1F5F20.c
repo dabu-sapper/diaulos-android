@@ -16,57 +16,57 @@ void func_8AF07CBC(void) {
     func_8AF07CB0(D_8AF2C994, 0xC3A05AFF, 0xE1C38CFF);
     switch (D_8AF2C960) {
     case 1:
-        *(s16 *)(D_8AF2C9C8 + 0x32) = 7;
+        UI_TEXT(D_8AF2C9C8)->entry = 7;
         func_8AF07CB0(D_8AF2C980, 0xFFFF00FF, 0xFFFF00FF);
         break;
     case 2:
-        *(s16 *)(D_8AF2C9C8 + 0x32) = 8;
+        UI_TEXT(D_8AF2C9C8)->entry = 8;
         func_8AF07CB0(D_8AF2C988, 0xFFFF00FF, 0xFFFF00FF);
         break;
     case 3:
-        *(s16 *)(D_8AF2C9C8 + 0x32) = 9;
+        UI_TEXT(D_8AF2C9C8)->entry = 9;
         func_8AF07CB0(D_8AF2C994, 0xFFFF00FF, 0xFFFF00FF);
         break;
     case 0:
-        *(s16 *)(D_8AF2C9C8 + 0x32) = 10;
+        UI_TEXT(D_8AF2C9C8)->entry = 10;
         func_8AF07CB0(D_8AF2C984, 0xFFFF00FF, 0xFFFF00FF);
         break;
     case 4:
-        *(s16 *)(D_8AF2C9C8 + 0x32) = 11;
+        UI_TEXT(D_8AF2C9C8)->entry = 11;
         func_8AF07CB0(D_8AF2C98C, 0xFFFF00FF, 0xFFFF00FF);
         break;
     case 5:
-        *(s16 *)(D_8AF2C9C8 + 0x32) = 12;
+        UI_TEXT(D_8AF2C9C8)->entry = 12;
         func_8AF07CB0(D_8AF2C990, 0xFFFF00FF, 0xFFFF00FF);
         break;
     }
 }
 
 void func_8AF07EBC(void) {
-    *(u16 *)(D_8AF2C964 + 2) &= ~1;
-    *(u16 *)(D_8AF2C968 + 2) &= ~1;
-    *(u16 *)(D_8AF2C96C + 2) &= ~1;
-    *(u16 *)(D_8AF2C970 + 2) &= ~1;
-    *(u16 *)(D_8AF2C974 + 2) &= ~1;
-    *(u16 *)(D_8AF2C978 + 2) &= ~1;
+    D_8AF2C964->status &= ~1;
+    D_8AF2C968->status &= ~1;
+    D_8AF2C96C->status &= ~1;
+    D_8AF2C970->status &= ~1;
+    D_8AF2C974->status &= ~1;
+    D_8AF2C978->status &= ~1;
     switch (D_8AF2C960) {
     case 0:
-        *(u16 *)(D_8AF2C964 + 2) |= 1;
+        D_8AF2C964->status |= 1;
         break;
     case 1:
-        *(u16 *)(D_8AF2C968 + 2) |= 1;
+        D_8AF2C968->status |= 1;
         break;
     case 2:
-        *(u16 *)(D_8AF2C96C + 2) |= 1;
+        D_8AF2C96C->status |= 1;
         break;
     case 3:
-        *(u16 *)(D_8AF2C970 + 2) |= 1;
+        D_8AF2C970->status |= 1;
         break;
     case 4:
-        *(u16 *)(D_8AF2C974 + 2) |= 1;
+        D_8AF2C974->status |= 1;
         break;
     case 5:
-        *(u16 *)(D_8AF2C978 + 2) |= 1;
+        D_8AF2C978->status |= 1;
         break;
     }
 }
@@ -87,15 +87,15 @@ extern s32 func_8AF013D8(s32, void *);
 // PORT: func_8AC02C80 is declared in fragment43.h
 
 void func_8AF08000(void) {
-    s32 page;
+    UiNode *page;
 
     func_8AF00504(0x20);
     func_8AF00504(0x4C);
     func_8AF00504(0x35);
     page = func_8AF003A8(0x4C);
     D_8AF2C9C8 = func_8AC06D8C(page, 0x736C6966);
-    *(s16 *)(D_8AF2C9C8 + 0x30) = 0x3B;
-    *(s16 *)(D_8AF2C9C8 + 0x32) = 7;
+    UI_TEXT(D_8AF2C9C8)->archive = 0x3B;
+    UI_TEXT(D_8AF2C9C8)->entry = 7;
     func_8AC04744(&D_8AF2C9D0, page, 0x73686133, 0x736C6966);
     func_8004E308(func_8AC06D8C(page, 0x6579655F), &func_8AC00270, 0);
     page = func_8AF003A8(0x20);
@@ -127,10 +127,10 @@ void func_8AF08000(void) {
     page = func_8AF003A8(0x35);
     func_8AC02C80(page, 0x74697431, 0x74697432, &D_8AF2C998);
     D_8AF2C9C4 = func_8AC06D8C(page, 0x7469746C);
-    *(s16 *)(D_8AF2C9C4 + 0x30) = 0x36;
-    *(s16 *)(D_8AF2C9C4 + 0x32) = 0x10;
+    UI_TEXT(D_8AF2C9C4)->archive = 0x36;
+    UI_TEXT(D_8AF2C9C4)->entry = 0x10;
     func_8AF07EBC();
-    *(u16 *)(D_8AF2C97C + 2) &= ~(1 << 1);
+    D_8AF2C97C->status &= ~(1 << 1);
     D_8AF2C9CC = 0;
     D_8AF2BDDC = 1;
 }

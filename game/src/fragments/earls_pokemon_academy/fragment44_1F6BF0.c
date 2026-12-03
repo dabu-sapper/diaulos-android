@@ -55,17 +55,17 @@ s32 func_8AF08A1C(s32 mode, void *record) {
 /* mkdraft:func_8AF08A1C end */
 
 void func_8AF08AC0(void) {
-    (*(u16 *)((u8 *)(D_8AF2CB38) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AF2CB38) + (2))) & 0xFFFD);
-    (*(u16 *)((u8 *)(D_8AF2CB40) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AF2CB40) + (2))) & 0xFFFD);
-    (*(u16 *)((u8 *)(D_8AF2CB3C) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AF2CB3C) + (2))) & 0xFFFD);
-    (*(u16 *)((u8 *)(D_8AF2CB44) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AF2CB44) + (2))) & 0xFFFD);
+    (D_8AF2CB38->status) = (u16) ((D_8AF2CB38->status) & 0xFFFD);
+    (D_8AF2CB40->status) = (u16) ((D_8AF2CB40->status) & 0xFFFD);
+    (D_8AF2CB3C->status) = (u16) ((D_8AF2CB3C->status) & 0xFFFD);
+    (D_8AF2CB44->status) = (u16) ((D_8AF2CB44->status) & 0xFFFD);
 }
 
 void func_8AF08B14(void) {
-    (*(u16 *)((u8 *)(D_8AF2CB38) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AF2CB38) + (2))) | 2);
-    (*(u16 *)((u8 *)(D_8AF2CB40) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AF2CB40) + (2))) | 2);
-    (*(u16 *)((u8 *)(D_8AF2CB3C) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AF2CB3C) + (2))) | 2);
-    (*(u16 *)((u8 *)(D_8AF2CB44) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AF2CB44) + (2))) | 2);
+    (D_8AF2CB38->status) = (u16) ((D_8AF2CB38->status) | 2);
+    (D_8AF2CB40->status) = (u16) ((D_8AF2CB40->status) | 2);
+    (D_8AF2CB3C->status) = (u16) ((D_8AF2CB3C->status) | 2);
+    (D_8AF2CB44->status) = (u16) ((D_8AF2CB44->status) | 2);
 }
 
 void func_8AF08B68(u8 *arg0, s32 arg1, s32 arg2) {
@@ -95,20 +95,20 @@ void func_8AF08B74(void) {
     s16 sp1E;
     s16 sp1C;
 
-    M2C_FIELD(D_8AF2CB20, u16 *, 2) = (u16) (M2C_FIELD(D_8AF2CB20, u16 *, 2) & 0xFFFD);
-    M2C_FIELD(D_8AF2CB24, u16 *, 2) = (u16) (M2C_FIELD(D_8AF2CB24, u16 *, 2) & 0xFFFD);
+    D_8AF2CB20->status = (u16) (D_8AF2CB20->status & 0xFFFD);
+    D_8AF2CB24->status = (u16) (D_8AF2CB24->status & 0xFFFD);
     func_8AF08B68((u8 *) D_8AF2CB40, -0x3C5FA501, -0x1E3C7301);
     func_8AF08B68((u8 *) D_8AF2CB44, -0x3C5FA501, -0x1E3C7301);
     if (D_8AF2CB74 == 0) {
         switch (D_8AF2CB1C) {                       /* irregular */
         case 0:
-            sp1E = M2C_FIELD(D_8AF2CB20, s16 *, 8);
-            sp1C = M2C_FIELD(D_8AF2CB20, s16 *, 0xA);
+            sp1E = D_8AF2CB20->x;
+            sp1C = D_8AF2CB20->y;
             func_8AF08B68((u8 *) D_8AF2CB40, -0xFF01, -0xFF01);
             break;
         case 1:
-            sp1E = M2C_FIELD(D_8AF2CB24, s16 *, 8);
-            sp1C = M2C_FIELD(D_8AF2CB24, s16 *, 0xA);
+            sp1E = D_8AF2CB24->x;
+            sp1C = D_8AF2CB24->y;
             func_8AF08B68((u8 *) D_8AF2CB44, -0xFF01, -0xFF01);
             break;
         }
@@ -135,7 +135,7 @@ void func_8AF08C90(void) {
 
 
 void func_8AF08CB4(void) {
-    s32 page;
+    UiNode *page;
 
     func_8AF00504(0x4E);
     func_8AF00504(0x35);
@@ -157,23 +157,23 @@ void func_8AF08CB4(void) {
     D_8AF2CB44 = (void *)func_8AC06D8C(page, 0x745F3230);
     D_8AF2CB48 = (void *)func_8AC06D8C(page, 0x6E6E6E6E);
     D_8AF2CB4C = (void *)func_8AC06D8C(page, 0x6E5F6E5F);
-    D_8AF2CB48->unk_02 &= 0xFFFE;
-    D_8AF2CB48->unk_02 &= 0xFFFD;
+    D_8AF2CB48->status &= 0xFFFE;
+    D_8AF2CB48->status &= 0xFFFD;
     D_8AF2CB50 = (void *)func_8AC06D8C(page, 0x74747474);
     D_8AF2CB54 = (void *)func_8AC06D8C(page, 0x745F745F);
-    *(u16 *)((u8 *)D_8AF2CB50 + 2) &= 0xFFFE;
-    *(u16 *)((u8 *)D_8AF2CB50 + 2) &= 0xFFFD;
+    D_8AF2CB50->status &= 0xFFFE;
+    D_8AF2CB50->status &= 0xFFFD;
     func_8004E308(D_8AF2CB4C, (s32 *)func_8AF08980, NULL);
     func_8004E308(D_8AF2CB54, (s32 *)func_8AF08A1C, NULL);
     page = func_8AF003A8(0x35);
     func_8AC02C80(page, 0x74697431, 0x74697432, D_8AF2CAF0);
     D_8AF2CB58 = (void *)func_8AC06D8C(page, 0x7469746C);
-    D_8AF2CB58->unk_30 = 0x36;
-    D_8AF2CB58->unk_32 = 0x10;
+    UI_TEXT(D_8AF2CB58)->archive = 0x36;
+    UI_TEXT(D_8AF2CB58)->entry = 0x10;
     D_8AF265A0 = func_8AC01354(D_8AF265A8, 10);
     D_8AF265A4 = func_8AC01354(D_8AF266E8, 0x12);
     func_8AF08B74();
-    *(u16 *)((u8 *)D_8AF2CB2C + 2) &= 0xFFFD;
+    D_8AF2CB2C->status &= 0xFFFD;
     switch (D_8AF2CB74) {
     case 1:
         D_8AF2CAE4 = D_8AF2CAD8;
@@ -253,8 +253,8 @@ s16 func_8AF09130(void) {
                 func_8AF00130(0xC0);
                 D_8AF2CB74 = 3;
                 D_8AF2C9E0 = 0;
-                D_8AF2CB5C = D_8AF2CAD8->unk_48;
-                D_8AF2CB5E = D_8AF2CAD8->unk_4C;
+                D_8AF2CB5C = D_8AF2CAD8->x;
+                D_8AF2CB5E = D_8AF2CAD8->y;
                 func_8AF08AC0();
             }
             break;
@@ -265,8 +265,8 @@ s16 func_8AF09130(void) {
                 func_8AF00130(0xC0);
                 D_8AF2CB74 = 4;
                 D_8AF2C9E2 = 0;
-                D_8AF2CB5C = D_8AF2CADC->unk_48;
-                D_8AF2CB5E = D_8AF2CADC->unk_4C;
+                D_8AF2CB5C = D_8AF2CADC->x;
+                D_8AF2CB5E = D_8AF2CADC->y;
                 D_8AF2CB60 = 0;
                 D_8AF2CB62 = 0;
                 func_8AF08AC0();
@@ -417,17 +417,17 @@ s16 func_8AF09130(void) {
     func_8AF08B74();
     switch (D_8AF2CB74) {
     case 1:
-        D_8AF2CB48->unk_02 |= 1;
-        D_8AF2CB50->unk_02 &= 0xFFFE;
+        D_8AF2CB48->status |= 1;
+        D_8AF2CB50->status &= 0xFFFE;
         break;
     case 2:
-        D_8AF2CB50->unk_02 |= 1;
-        D_8AF2CB48->unk_02 &= 0xFFFE;
+        D_8AF2CB50->status |= 1;
+        D_8AF2CB48->status &= 0xFFFE;
         break;
     case 0:
     default:
-        D_8AF2CB48->unk_02 &= 0xFFFE;
-        D_8AF2CB50->unk_02 &= 0xFFFE;
+        D_8AF2CB48->status &= 0xFFFE;
+        D_8AF2CB50->status &= 0xFFFE;
         break;
     }
     return ret;

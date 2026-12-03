@@ -83,16 +83,16 @@ extern s32 func_8004C594(s32, s32);
 
 void func_8AF1EAF4(void) {
     s32 pad0[4]; // FAKE: preserves the original frame size.
-    s32 page;
+    UiNode *page;
     s32 height;
     Payload_8AF09C34 payload;
     s32 visible;
     s16 *sel;
-    s32 w1;
-    s32 slif;
-    s32 title;
-    s32 pic1;
-    s32 pic0;
+    UiNode *w1;
+    UiNode *slif;
+    UiNode *title;
+    UiNode *pic1;
+    UiNode *pic0;
     s16 *dest;
     u16 *flags;
     func_8AF00504(137);
@@ -100,14 +100,14 @@ void func_8AF1EAF4(void) {
     func_8AC06E98(page);
     w1 = func_8AC06D8C(page, 0x77695F31);
     title = func_8AC06D8C(page, 0x7469746C);
-    *(s16 *)((u8 *)title + 0x30) = 59;
+    UI_TEXT(title)->archive = 59;
     slif = func_8AC06D8C(page, 0x736C6966);
-    *(s16 *)((u8 *)slif + 0x30) = 59;
-    *(s16 *)((u8 *)slif + 0x32) = 28;
-    *(u16 *)((u8 *)slif + 2) &= ~2;
+    UI_TEXT(slif)->archive = 59;
+    UI_TEXT(slif)->entry = 28;
+    slif->status &= ~2;
     pic0 = func_8AC06D8C(page, 0x70696330);
     pic1 = func_8AC06D8C(page, 0x70696363);
-    *(u16 *)((u8 *)pic0 + 2) |= 1;
+    pic0->status |= 1;
     func_8004E308(pic0, func_8AC03C28, (void *)pic1);
     D_8AF39110 = (void *)func_8AC06D8C(page, 0x6162746E);
     func_8AC05E40(page, 0x6162746E, D_8AF39118);
@@ -115,11 +115,11 @@ void func_8AF1EAF4(void) {
     func_8AC02C80(page, 0x725F6C5F, 0x725F725F, D_8AF38EE0);
     func_8AC05ED4(page, 0x79613175, D_8AF38DF0);
     func_8AC05ED4(page, 0x79613173, D_8AF38E68);
-    visible = *(s16 *)((u8 *)w1 + 8);
-    height = *(s16 *)((u8 *)w1 + 0xA);
+    visible = w1->x;
+    height = w1->y;
     _bzero(&payload, 1284);
-    *(s16 *)((u8 *)&payload + 0) = *(s16 *)((u8 *)w1 + 0xC);
-    *(s16 *)((u8 *)&payload + 2) = *(s16 *)((u8 *)w1 + 0xE);
+    *(s16 *)((u8 *)&payload + 0) = w1->width;
+    *(s16 *)((u8 *)&payload + 2) = w1->height;
     *(s32 *)((u8 *)&payload + 4) = 0;
     *(s32 *)((u8 *)&payload + 8) = 0;
     *(s16 *)((u8 *)&payload + 0xC) = 0;
@@ -137,7 +137,7 @@ void func_8AF1EAF4(void) {
     func_8AF1EA34((u8 *)D_8AF27960, 10, visible, height, 8, 0, 0, 0, 100, 100, 100, 4, 11, &payload);
     if (D_8AF27964 == 1) func_8AF1E980();
     func_8004C54C(61, func_8004C874(59, D_8AF3779A + 18));
-    *(s16 *)((u8 *)title + 0x32) = 196;
+    UI_TEXT(title)->entry = 196;
     sel = func_8AF01718(D_8AF2BA90[0], D_8AF3779A);
     flags = D_8AF2BAB0;
     dest = D_8AF38F10;
@@ -157,7 +157,7 @@ void func_8AF1EAF4(void) {
         D_8AF27968 = 0;
     }
     func_8004C594(2, *(s32 *)((u8 *)page + 0x20));
-    *(u16 *)((u8 *)slif + 2) |= 2;
+    slif->status |= 2;
 }
 s16 func_8AF1EEA8(void) {
     s16 result;

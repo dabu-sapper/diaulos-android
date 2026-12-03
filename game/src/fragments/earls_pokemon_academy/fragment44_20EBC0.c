@@ -88,8 +88,8 @@ void func_8AF20A78(void *arg0, u8 *destination) {
 }
 
 /* mkdraft:func_8AF20B7C begin */
-extern s32 D_8AF39840;
-extern s32 D_8AF398B8;
+// PORT: D_8AF39840 is declared in fragment44.h
+// PORT: D_8AF398B8 is declared in fragment44.h
 extern s32 D_8AF39930;
 
 extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
@@ -108,9 +108,9 @@ extern void func_8AF1E32C(s16 *, u8);
 
 
 void func_8AF20B7C(void) {
-    s32 page;
+    UiNode *page;
     s32 pad[326]; /* FAKE: unused; forces the 0x550-byte frame (score 7834 without) */
-    void *node;
+    UiNode *node;
     u8 *state;
     u8 dead; /* FAKE: unused; packs grp into 0x2A instead of 0x2B (score 2 without) */
     u8 grp;
@@ -132,20 +132,20 @@ void func_8AF20B7C(void) {
     func_8AF1E32C(&D_8AF39640, grp);
     func_8004C54C(68, func_8004C874(59, grp + 235));
     node = func_8AC06D8C(page, 0x736C6966);
-    *(s16 *)((u8 *)node + 48) = 59;
-    *(u16 *)((u8 *)node + 2) = *(u16 *)((u8 *)node + 2) & 0xFFFD;
+    UI_TEXT(node)->archive = 59;
+    node->status = node->status & 0xFFFD;
     switch (grp) {
     default:
-        *(s16 *)((u8 *)node + 50) = 260;
+        UI_TEXT(node)->entry = 260;
         break;
     case 16:
-        *(s16 *)((u8 *)node + 50) = 256;
+        UI_TEXT(node)->entry = 256;
         break;
     case 15:
-        *(s16 *)((u8 *)node + 50) = 0xFF;
+        UI_TEXT(node)->entry = 0xFF;
         break;
     case 13:
-        *(s16 *)((u8 *)node + 50) = 276;
+        UI_TEXT(node)->entry = 276;
         break;
     }
     func_8004C54C(25, func_8004B7A4(D_8AF37798));
@@ -155,7 +155,7 @@ void func_8AF20B7C(void) {
     func_8AC0651C(&D_8AF39930, (*(s32 *)(state + 32) - 1) / 6, 60, 3, 10);
     /* FAKE: single-trip loop; makes IDO allocate the final node reload to v0 (score 15 without) */
     do {
-        *(u16 *)((u8 *)node + 2) = *(u16 *)((u8 *)node + 2) | 2;
+        node->status = node->status | 2;
     } while (0);
 }
 /* mkdraft:func_8AF20B7C end */
@@ -182,8 +182,8 @@ void func_8AF20B7C(void) {
 M2C_UNK func_8AF00130(M2C_UNK);                     /* extern */
 s32 func_8AF0326C(u8 *);                          /* extern */
 
-extern M2C_UNK D_8AF39840;
-extern M2C_UNK D_8AF398B8;
+// PORT: D_8AF39840 is declared in fragment44.h
+// PORT: D_8AF398B8 is declared in fragment44.h
 extern M2C_UNK D_8AF39930;
 
 s16 func_8AF20DB0(void) {
@@ -205,8 +205,8 @@ s16 func_8AF20DB0(void) {
 /* PORT: func_8AC05F00 is declared in fragment43.h */                       /* extern */
 /* PORT: func_8AC06800 is declared in fragment43.h */                  /* extern */
 /* PORT: func_8AC06834 is declared in fragment43.h */                  /* extern */
-extern M2C_UNK D_8AF39840;
-extern M2C_UNK D_8AF398B8;
+// PORT: D_8AF39840 is declared in fragment44.h
+// PORT: D_8AF398B8 is declared in fragment44.h
 extern M2C_UNK D_8AF39930;
 
 void func_8AF20E4C(void) {

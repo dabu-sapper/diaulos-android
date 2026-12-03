@@ -109,10 +109,10 @@ extern void func_8004C594(s32, s16);
 
 
 void func_8AF169A4(void) {
-    s32 page;
+    UiNode *page;
     void *name;
     s32 b;
-    void *wi1;
+    UiNode *wi1;
     u8 *sprite;
     s32 a;
     u8 conf[0x504];
@@ -127,8 +127,8 @@ void func_8AF169A4(void) {
     func_8AC06E98((void *)page);
     wi1 = (void *)func_8AC06D8C(page, 0x77695F31);
     D_8AF340B4 = (void *)func_8AC06D8C(page, 0x7469746C);
-    D_8AF340B4->unk_30 = 0x3B;
-    D_8AF340B4->unk_32 = 0xC3;
+    UI_TEXT(D_8AF340B4)->archive = 0x3B;
+    UI_TEXT(D_8AF340B4)->entry = 0xC3;
     if (D_8AF341BE != D_8AF341BF) {
         name = func_8004C874(0xC, D_8AF263C4[D_8AF341BE]);
         sprintf((char *)((u8 *)D_8AF27150 + 0x52C), D_8AF298E0, name,
@@ -139,21 +139,21 @@ void func_8AF169A4(void) {
     }
     func_8004C54C(0x3D, (s32)((u8 *)D_8AF27150 + 0x52C));
     D_8AF340B8 = (void *)func_8AC06D8C(page, 0x736C6966);
-    D_8AF340B8->unk_30 = 0x3B;
-    D_8AF340B8->unk_32 = 0x1C;
+    UI_TEXT(D_8AF340B8)->archive = 0x3B;
+    UI_TEXT(D_8AF340B8)->entry = 0x1C;
     func_8004C594(2, D_8AF340BC);
     func_8AC05ED4(page, 0x79613175, (s32)&D_8AF340C0);
     func_8AC05ED4(page, 0x79613173, (s32)&D_8AF34138);
     func_8AC02C80(page, 0x725F6C5F, 0x725F725F, D_8AF341C0);
     if (D_8AF341BE == D_8AF341BF) {
         D_8AF341EC = (void *)func_8AC06D8C(page, 0x6162746E);
-        *(u16 *)((u8 *)D_8AF341EC + 2) &= ~1;
+        D_8AF341EC->status &= ~1;
     }
-    b = *(s16 *)((u8 *)wi1 + 8);
-    a = *(s16 *)((u8 *)wi1 + 0xA);
+    b = wi1->x;
+    a = wi1->y;
     _bzero((s32 *)conf, 0x504);
-    *(s16 *)(conf + 0x00) = *(s16 *)((u8 *)wi1 + 0xC);
-    *(s16 *)(conf + 0x02) = *(s16 *)((u8 *)wi1 + 0xE);
+    *(s16 *)(conf + 0x00) = wi1->width;
+    *(s16 *)(conf + 0x02) = wi1->height;
     *(s32 *)(conf + 0x04) = 0;
     *(s32 *)(conf + 0x08) = 0;
     *(s16 *)(conf + 0x0C) = 0;
@@ -347,8 +347,8 @@ void func_8AF16EF0(s16 arg0) {
 
 extern void func_8004C594(s32, s16);
 void func_8AF171D8(s32 arg0) {
-    (*(s16 *)((u8 *)(D_8AF342E0) + (0x30))) = 0x3B;
-    (*(s16 *)((u8 *)(D_8AF342E0) + (0x32))) = (s16) (D_8AF34D64 + 0xDB);
+    (UI_TEXT(D_8AF342E0)->archive) = 0x3B;
+    (UI_TEXT(D_8AF342E0)->entry) = (s16) (D_8AF34D64 + 0xDB);
     func_8004C594(2, D_8AF34800);
 }
 
@@ -372,12 +372,12 @@ void func_8AF1722C(void) {
 void func_8AF17264(void) {
     s32 pad[3];
     s16 sp2A;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
-    s32 temp_v0_5;
+    UiNode *temp_v0_3;
+    UiNode *temp_v0_4;
+    UiNode *temp_v0_5;
     s32 var_a0;
     u8 *var_v1;
-    void *temp_v0;
+    UiNode *temp_v0;
 
     func_8AF1722C();
     func_8004C4B0(6);

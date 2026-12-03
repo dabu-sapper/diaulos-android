@@ -37,8 +37,8 @@ s32 func_8AF1B9C0(s32 arg0, u8 *arg1) {
             // func_8AC0077C takes corner coordinates; func_8AC007B8 takes the same
             // rectangle as an origin plus width and height.
             //@src/fragments/43/fragment43_1E5A10.c
-            width = *(s16 *)(D_8AF37240 + 0xC);
-            height = *(s16 *)(D_8AF37240 + 0xE);
+            width = D_8AF37240->width;
+            height = D_8AF37240->height;
             func_8AC0077C(D_8AF37560, D_8AF37562, D_8AF37560 + width, D_8AF37562 + height);
             break;
     }
@@ -56,7 +56,7 @@ s32 func_8AF1BA18(s32 arg0, u8 *arg1) {
             D_8AF3759C = *(s8 *)(arg1 + 0x26);
             D_8AF37594 = func_800472E0(func_8004C874(*(u16 *)(arg1 + 0x30), *(u16 *)(arg1 + 0x32)));
             D_8AF37598 = D_8AF37594 * D_8AF3759C;
-            D_8AF27494 = *(s16 *)(arg1 + 0xA) + D_8AF37598 - *(s16 *)((u8 *)D_8AF37240 + 0xE) - D_8AF3759C;
+            D_8AF27494 = *(s16 *)(arg1 + 0xA) + D_8AF37598 - D_8AF37240->height - D_8AF3759C;
             if (D_8AF27494 <= 0) {
                 D_8AF27494 = 1;
             }
@@ -120,12 +120,12 @@ void func_8AF1BB84(s16 arg0) {
 
 
 void func_8AF1BB9C(void) {
-    void *node;
+    UiNode *node;
 
     func_8AF00504(0x84);
     func_8AF00410(D_8AF27490);
     node = func_8AF003A8(D_8AF27490);
-    D_8AF37244 = *(void **)((u8 *)node + 0x18);
+    D_8AF37244 = node->children;
     func_8004E308(D_8AF37244, (s32 *)func_8AF1B9C0, NULL);
     D_8AF37248 = func_8AC06D8C((s32)node, 0x656E646C);
     func_8004E308(D_8AF37248, (s32 *)func_8AF1BA18, NULL);
@@ -133,7 +133,7 @@ void func_8AF1BB9C(void) {
     func_8AC06E98(node);
     D_8AF37240 = func_8AC06D8C((s32)node, 0x77695F31);
     func_8004E308(D_8AF37240, (s32 *)func_8AF1B960, NULL);
-    *(void **)(D_8AF37240 + 0x18) = D_8AF37244;
+    D_8AF37240->children = D_8AF37244;
     func_8AC02C80((s32)D_8AF37240, 0x72626E31, 0x72626E32, &D_8AF37568);
     func_8AC06E98(D_8AF37240);
     func_8004E308(func_8AC06D8C((s32)node, 0x6E756E6F), (s32 *)func_8AF1BAE8, NULL);
@@ -162,7 +162,7 @@ void func_8AF1BB9C(void) {
 
 
 s32 func_8AF1BED8(void) {
-    if ((D_8AF37244->unk_0A) < 0) {
+    if ((D_8AF37244->y) < 0) {
         return 1;
     }
     return 0;
@@ -170,7 +170,7 @@ s32 func_8AF1BED8(void) {
 
 
 s32 func_8AF1BF00(void) {
-    if (-D_8AF27494 < (D_8AF37244->unk_0A)) {
+    if (-D_8AF27494 < (D_8AF37244->y)) {
         return 1;
     }
     return 0;
@@ -202,24 +202,24 @@ s16 func_8AF1BF38(void) {
             } else if ((func_8AF1BED8() != 0) && (*(u16 *)((u8 *)D_8AF263C0 + 8) & 0x800)) {
                 func_8AF00130(0xC4);
                 D_8AF37564 = 1;
-                D_8AF37566 = *(s16 *)(D_8AF37240 + 0xE) + *(s16 *)((u8 *)D_8AF37244 + 0xA);
+                D_8AF37566 = D_8AF37240->height + D_8AF37244->y;
             } else if ((func_8AF1BF00() != 0) && (*(u16 *)((u8 *)D_8AF263C0 + 8) & 0x8400)) {
                 func_8AF00130(0xC4);
                 D_8AF37564 = 2;
-                D_8AF37566 = *(s16 *)((u8 *)D_8AF37244 + 0xA) - *(s16 *)(D_8AF37240 + 0xE);
+                D_8AF37566 = D_8AF37244->y - D_8AF37240->height;
             }
             break;
         case 1:
-            *(s16 *)((u8 *)D_8AF37244 + 0xA) += 0x14;
-            if (D_8AF37566 < *(s16 *)((u8 *)D_8AF37244 + 0xA)) {
-                *(s16 *)((u8 *)D_8AF37244 + 0xA) = D_8AF37566;
+            D_8AF37244->y += 0x14;
+            if (D_8AF37566 < D_8AF37244->y) {
+                D_8AF37244->y = D_8AF37566;
                 D_8AF37564 = 0;
             }
             break;
         case 2:
-            *(s16 *)((u8 *)D_8AF37244 + 0xA) -= 0x14;
-            if (*(s16 *)((u8 *)D_8AF37244 + 0xA) < D_8AF37566) {
-                *(s16 *)((u8 *)D_8AF37244 + 0xA) = D_8AF37566;
+            D_8AF37244->y -= 0x14;
+            if (D_8AF37244->y < D_8AF37566) {
+                D_8AF37244->y = D_8AF37566;
                 D_8AF37564 = 0;
             }
             break;
@@ -243,10 +243,10 @@ s16 func_8AF1BF38(void) {
     func_8AC0619C(D_8AF37278, D_8AF2BDC6);
     func_8AC06220(D_8AF372F0, D_8AF2BDC6);
     if ((func_8AF1BF00() == 0) && (D_8AF37564 == 0)) {
-        D_8AF37274->unk_02 |= 1;
+        D_8AF37274->status |= 1;
         func_8AC063AC(&D_8AF37368, D_8AF2BDC6);
     } else {
-        D_8AF37274->unk_02 &= 0xFFFE;
+        D_8AF37274->status &= 0xFFFE;
     }
     return result;
 }

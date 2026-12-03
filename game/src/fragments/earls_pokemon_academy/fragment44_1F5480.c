@@ -8,22 +8,22 @@
 // 0 sets the *D_8AF2C63C flag and turns *D_8AF2C640's colors yellow, 1 does the same for
 // *D_8AF2C638 and *D_8AF2C644.
 void func_8AF07210(void) {
-    *(u16 *)(D_8AF2C638 + 0x02) &= ~1;
-    *(u16 *)(D_8AF2C63C + 0x02) &= ~1;
-    *(s32 *)(D_8AF2C640 + 0x28) = 0xC3A05AFF;
-    *(s32 *)(D_8AF2C640 + 0x2C) = 0xE1C38CFF;
-    *(s32 *)(D_8AF2C644 + 0x28) = 0xC3A05AFF;
-    *(s32 *)(D_8AF2C644 + 0x2C) = 0xE1C38CFF;
+    D_8AF2C638->status &= ~1;
+    D_8AF2C63C->status &= ~1;
+    UiColor_Set(UI_TEXT(D_8AF2C640)->color, 0xC3A05AFF);
+    UiColor_Set(UI_TEXT(D_8AF2C640)->color2, 0xE1C38CFF);
+    UiColor_Set(UI_TEXT(D_8AF2C644)->color, 0xC3A05AFF);
+    UiColor_Set(UI_TEXT(D_8AF2C644)->color2, 0xE1C38CFF);
     switch (D_8AF2C654) {
         case 0:
-            *(u16 *)(D_8AF2C63C + 0x02) |= 1;
-            *(s32 *)(D_8AF2C640 + 0x28) = 0xFFFF00FF;
-            *(s32 *)(D_8AF2C640 + 0x2C) = 0xFFFF00FF;
+            D_8AF2C63C->status |= 1;
+            UiColor_Set(UI_TEXT(D_8AF2C640)->color, 0xFFFF00FF);
+            UiColor_Set(UI_TEXT(D_8AF2C640)->color2, 0xFFFF00FF);
             break;
         case 1:
-            *(u16 *)(D_8AF2C638 + 0x02) |= 1;
-            *(s32 *)(D_8AF2C644 + 0x28) = 0xFFFF00FF;
-            *(s32 *)(D_8AF2C644 + 0x2C) = 0xFFFF00FF;
+            D_8AF2C638->status |= 1;
+            UiColor_Set(UI_TEXT(D_8AF2C644)->color, 0xFFFF00FF);
+            UiColor_Set(UI_TEXT(D_8AF2C644)->color2, 0xFFFF00FF);
             break;
     }
 }
@@ -50,19 +50,19 @@ void func_8AF07300(void) {
     if (func_80054794() == 7) {
         switch (D_8AF2C654) {                       /* switch 1; irregular */
         case 0:                                     /* switch 1 */
-            M2C_FIELD(D_8AF2C648, s16 *, 0x32) = 0x26;
+            UI_TEXT(D_8AF2C648)->entry = 0x26;
             return;
         case 1:                                     /* switch 1 */
-            M2C_FIELD(D_8AF2C648, s16 *, 0x32) = 0x25;
+            UI_TEXT(D_8AF2C648)->entry = 0x25;
             return;
         }
     } else {
         switch (D_8AF2C654) {                       /* switch 2; irregular */
         case 0:                                     /* switch 2 */
-            M2C_FIELD(D_8AF2C648, s16 *, 0x32) = 2;
+            UI_TEXT(D_8AF2C648)->entry = 2;
             return;
         case 1:                                     /* switch 2 */
-            M2C_FIELD(D_8AF2C648, s16 *, 0x32) = 0x30;
+            UI_TEXT(D_8AF2C648)->entry = 0x30;
             return;
         }
     }
@@ -85,7 +85,7 @@ extern s32 func_8AF013D8(s32, void *);
 
 
 void func_8AF073B4(void) {
-    s32 page;
+    UiNode *page;
 
     D_8AF2C660 = 0;
     D_8AF2C664 = 0;
@@ -101,8 +101,8 @@ void func_8AF073B4(void) {
     D_8AF2C63C = (u8 *)func_8AC06D8C(page, 0x63737231);
     func_8004E308(D_8AF2C638, (s32 *)func_8AF013D8, 0);
     func_8004E308(D_8AF2C63C, (s32 *)func_8AF013D8, 0);
-    *(u16 *)(D_8AF2C638 + 2) &= ~1;
-    *(u16 *)(D_8AF2C63C + 2) &= ~1;
+    D_8AF2C638->status &= ~1;
+    D_8AF2C63C->status &= ~1;
     D_8AF2C640 = (u8 *)func_8AC06D8C(page, 0x74787430);
     D_8AF2C644 = (u8 *)func_8AC06D8C(page, 0x74787431);
     D_8AF2C648 = (u8 *)func_8AC06D8C(page, 0x6D73675F);
@@ -114,8 +114,8 @@ void func_8AF073B4(void) {
     } else {
         D_8AF2C66A = 0;
     }
-    D_8AF2C66E = *(s16 *)(D_8AF2C650 + 0xA);
-    *(s16 *)(D_8AF2C650 + 0xA) = D_8AF2C66E + D_8AF2C66A;
+    D_8AF2C66E = D_8AF2C650->y;
+    D_8AF2C650->y = D_8AF2C66E + D_8AF2C66A;
     D_8AF2C65C = 0;
     page = func_8AF003A8(0x35);
     func_8AC027D0(page, 0x74697431, D_8AF2C5A0, -1);
@@ -123,8 +123,8 @@ void func_8AF073B4(void) {
     func_8AC02770(page, 0x7469746C, D_8AF2C600, 9);
     D_8AF2C634 = func_8004C990(0x11E, 3);
     D_8AF2C64C = (u8 *)func_8AC06D8C(page, 0x7469746C);
-    *(s16 *)(D_8AF2C64C + 0x30) = 0x36;
-    *(s16 *)(D_8AF2C64C + 0x32) = 0xF;
+    UI_TEXT(D_8AF2C64C)->archive = 0x36;
+    UI_TEXT(D_8AF2C64C)->entry = 0xF;
     D_8AF2C654 = 1;
     if (D_8AF26550 == 1) {
         D_8AF2C654 = D_8AF2C656;
@@ -182,7 +182,7 @@ s16 func_8AF0769C(void) {
             func_8AF00130(0xEB);
         }
     }
-    *(s16 *)(D_8AF2C650 + 0xA) = D_8AF2C66E + D_8AF2C66A;
+    D_8AF2C650->y = D_8AF2C66E + D_8AF2C66A;
     if (D_8AF2C66A == 0) {
         // FAKE: D_8AF2C654 is read twice so the switch control lands in a 32-bit slot and the
         // pre-switch value in a 16-bit one; the cfe fuses both reads into one load and copies it

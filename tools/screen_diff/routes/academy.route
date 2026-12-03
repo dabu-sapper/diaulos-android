@@ -1,0 +1,11 @@
+# Title -> main menu -> White City -> Earl's Pokémon Academy (White City cursor starts on Stadium; RIGHT = Academy).
+# Checkpoints: White City with the cursor on the Academy, the Academy's first screen, then later ones.
+2050
+50 START
+350
+50 A
+300
+A 400 shot:white_city
+RIGHT 60 shot:academy_cursor
+A 600 shot:academy_enter
+600 shot:academy_later

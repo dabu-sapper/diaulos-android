@@ -321,7 +321,7 @@ void func_8AF15EF0(void) {
 
 
 void func_8AF15F28(void) {
-    s32 temp_v0;
+    UiNode *temp_v0;
 
     func_8004C8C0(179);
     D_8AF33DAC = func_8004C990(179, 1);
@@ -428,7 +428,7 @@ s16 func_8AF16064(void) {
         // Bit 0 of the u16 at D_8AF337E4 + 2 is raised while the grid is in mode 0 and
         // cleared in mode 3; D_8AF337E4 is the object func_8AF15F28 looks up under the
         // ASCII tag "onof".
-        D_8AF337E4->unk_02 |= 1;
+        D_8AF337E4->status |= 1;
         if (D_8AF263C0->pressed & B_BUTTON) {
             func_8AF00130(3);
             result = 7;
@@ -519,7 +519,7 @@ s16 func_8AF16064(void) {
         break;
     }
     case 3:
-        D_8AF337E4->unk_02 &= ~1;
+        D_8AF337E4->status &= ~1;
         // Either button closes the row view and restores the cursor it was opened on.
         if ((D_8AF263C0->pressed & B_BUTTON) || (D_8AF263C0->pressed & A_BUTTON)) {
             func_8AF00130(3);

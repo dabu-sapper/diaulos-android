@@ -119,36 +119,36 @@ void func_8AF1E54C(void) {
     Payload_8AF09C34 payload;
     s32 visible;
     s32 idx;
-    s32 w1;
-    s32 slif;
-    s32 title;
-    s32 page;
+    UiNode *w1;
+    UiNode *slif;
+    UiNode *title;
+    UiNode *page;
     u8 *sprite;  // FAKE: unused; diff score 8 without it.
-    s32 pic0;
-    s32 pic1;
+    UiNode *pic0;
+    UiNode *pic1;
 
     func_8AF00504(0x92);
     page = func_8AF003A8(0x92);
     func_8AC06E98((void *)page);
     pic0 = func_8AC06D8C(page, 0x70696330);
     pic1 = func_8AC06D8C(page, 0x70696363);
-    *(u16 *)((u8 *)pic0 + 2) |= 1;
+    pic0->status |= 1;
     func_8004E308(pic0, (s32 *)func_8AC03C28, (s32 *)pic1);
     w1 = func_8AC06D8C(page, 0x77695F31);
     title = func_8AC06D8C(page, 0x7469746C);
-    *(s16 *)((u8 *)title + 0x30) = 0x3B;
+    UI_TEXT(title)->archive = 0x3B;
     slif = func_8AC06D8C(page, 0x736C6966);
-    *(s16 *)((u8 *)slif + 0x30) = 0x3B;
-    *(s16 *)((u8 *)slif + 0x32) = 0x1C;
-    *(u16 *)((u8 *)slif + 2) &= ~2;
+    UI_TEXT(slif)->archive = 0x3B;
+    UI_TEXT(slif)->entry = 0x1C;
+    slif->status &= ~2;
     func_8AC02C80(page, 0x725F6C5F, 0x725F725F, D_8AF37FD8);
     func_8AC05ED4(page, 0x79613175, (s32)&D_8AF38738);
     func_8AC05ED4(page, 0x79613173, (s32)&D_8AF387B0);
-    visible = *(s16 *)((u8 *)w1 + 8);
-    height = *(s16 *)((u8 *)w1 + 0xA);
+    visible = w1->x;
+    height = w1->y;
     _bzero(&payload, 0x504);
-    *(s16 *)((u8 *)&payload + 0x0) = *(s16 *)((u8 *)w1 + 0xC);
-    *(s16 *)((u8 *)&payload + 0x2) = *(s16 *)((u8 *)w1 + 0xE);
+    *(s16 *)((u8 *)&payload + 0x0) = w1->width;
+    *(s16 *)((u8 *)&payload + 0x2) = w1->height;
     *(s32 *)((u8 *)&payload + 0x4) = 0;
     *(s32 *)((u8 *)&payload + 0x8) = 0;
     *(s16 *)((u8 *)&payload + 0xC) = 0;
@@ -169,7 +169,7 @@ void func_8AF1E54C(void) {
     }
     idx = D_8AF27944[D_8AF3779C];
     func_8004C54C(0x45, func_8004C874(0x3B, idx + 0xEB));
-    *(s16 *)((u8 *)title + 0x32) = 0xFD;
+    UI_TEXT(title)->entry = 0xFD;
     func_8AF1E32C((s16 *)D_8AF38008, idx);
     func_8AF02DA4(D_8AF27940, D_8AF38008);
     page = (s32)D_8AF27940;
@@ -177,7 +177,7 @@ void func_8AF1E54C(void) {
     page += 0x28;  // same dword as +0x48 above, now at +0x20
     func_8AC0651C(&D_8AF38828, (s16)((*(s32 *)((u8 *)page + 0x20) - 1) / 6), 0x3C, 3, 0xA);
     func_8004C594(2, *(s32 *)((u8 *)page + 0x20));
-    *(u16 *)((u8 *)slif + 2) |= 2;
+    slif->status |= 2;
 }
 /* mkdraft:func_8AF1E54C end */
 

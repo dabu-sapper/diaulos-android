@@ -76,8 +76,8 @@ void func_8AF03798(void) {
     s32 angle = D_8AF2C560;
     s32 increment;
     f32 result = D_80088E50[angle >> 4] * D_8AF28D4C + 1.0f;
-    *(f32 *)(D_8AF2C278 + 0x40) = result;
-    *(f32 *)(D_8AF2C278 + 0x44) = result;
+    D_8AF2C278->scaleX = result;
+    D_8AF2C278->scaleY = result;
     if (1) {
         increment = 0x2000;
     }
@@ -708,7 +708,7 @@ void func_8AF04C50(void *arg0, s32 arg1, u8 *arg2) {
     *(u8 **)((u8 *)arg0 + 0x528) = arg2;
     while (1) {
         s32 value = *(s32 *)(arg2 + 0x14);
-        s32 found;
+        UiNode *found;
         if (value == 0) {
             break;
         }
@@ -728,7 +728,7 @@ void func_8AF04CC8(void *arg0, s32 arg1, u8 *arg2) {
     struct Pair {s32 x; s32 y;}; *(struct Pair *)((u8 *)arg0 + 0x4E0) = *(struct Pair *)(arg2 + 4); *(u8 **)((u8 *)arg0 + 0x528) = arg2;
     while (1) {
         s32 value = *(s32 *)(arg2 + 4);
-        s32 found;
+        UiNode *found;
         if (value == 0) break;
         offset = (u8 *)arg0 + 0x28;
         found = func_8AC06D8C(arg1, value);
@@ -804,7 +804,7 @@ s32 arg1;
 // PORT: func_8AC03C28 is declared in fragment43.h
 // PORT: func_8004E308 is declared in 4EE50.h
 void func_8AF04E8C(s32 arg0) {
-    s32 result;
+    UiNode *result;
     s32 i;
     void *callback = func_8AC03C28;
     func_8AC06D8C(arg0, 0x706C7463);
@@ -823,8 +823,9 @@ void func_8AF04E8C(s32 arg0) {
 // PORT: func_8AC04604 is declared in fragment43.h
 
 void func_8AF04F38(s32 arg0) {
-    s32 value;
+    UiNode *value;
     s32 handles[6];
+    UiNode *handles;
     s32 i;
     void *callback = func_8AC04604;
 
@@ -867,17 +868,17 @@ extern u8 D_8AF284E4[];
 void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
     void *state;
     s32 heap;
-    s32 slid;
-    s32 obj;
-    u8 *mark;
-    s32 cate;
+    UiNode *slid;
+    UiNode *obj;
+    UiNode *mark;
+    UiNode *cate;
     s32 idx;
-    s32 waku;
-    s32 oya;
+    UiNode *waku;
+    UiNode *oya;
     s32 sfx;
-    s32 *ent;
-    u8 *winc;
-    u8 *su;
+    UiNode *ent;
+    UiNode *winc;
+    UiNode *su;
     u8 *base;
 
     winc = NULL;
@@ -972,11 +973,11 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     func_8004DCFC((u8 *)ent[2], 0);
                     D_8AF2BF64 = (u8 *)func_8AC06D8C(ent[0], 0x6F62695F);
                     su = (u8 *)func_8AC06D8C(ent[0], 0x735F755F);
-                    D_8AF2C088 = *(s16 *)((u8 *)func_8AC06D8C(ent[0], 0x735F645F) + 0xA) - *(s16 *)(su + 0xA);
+                    D_8AF2C088 = *(s16 *)((u8 *)func_8AC06D8C(ent[0], 0x735F645F) + 0xA) - su->y;
                     D_8AF2BF50 = func_8AC06D8C(ent[0], 0x6162746E);
                     func_8AC05E40(ent[0], 0x6162746E, D_8AF2C278);
                     func_8AC06400(D_8AF2C278, D_8AF2BF50);
-                    D_8AF2BF50->unk_02 &= ~1;
+                    D_8AF2BF50->status &= ~1;
                     mark = (u8 *)func_8AC06D8C(ent[0], 0x6D61726B);
                     *(s16 *)(mark + 0x24) = sfx;
                     *(s16 *)(mark + 0x26) = 0;
@@ -1027,7 +1028,7 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                     func_8005053C((void *)slid, D_8AF2C4E8);
                     func_80050578((void *)slid, D_8AF26498);
                     su = (u8 *)func_8AC06D8C(ent[0], 0x735F755F);
-                    D_8AF2C088 = *(s16 *)((u8 *)func_8AC06D8C(ent[0], 0x735F645F) + 0xA) - *(s16 *)(su + 0xA);
+                    D_8AF2C088 = *(s16 *)((u8 *)func_8AC06D8C(ent[0], 0x735F645F) + 0xA) - su->y;
                     func_8004E308(func_8AC06D8C(ent[0], 0x66756B69), func_8AF04A54, 0);
                     mark = (u8 *)func_8AC06D8C(ent[0], 0x6D61726B);
                     *(s16 *)(mark + 0x24) = sfx;
@@ -1051,11 +1052,11 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
                 *(s32 *)(winc + 0x40) = D_8AF2BFB8.unk_0;
             }
             if (arg2 == 1) {
-                *(u16 *)((u8 *)ent[0] + 2) |= 1;
-                *(u16 *)((u8 *)ent[0] + 2) |= 2;
+                ent[0]->status |= 1;
+                ent[0]->status |= 2;
             } else {
-                *(u16 *)((u8 *)ent[0] + 2) &= ~1;
-                *(u16 *)((u8 *)ent[0] + 2) &= ~2;
+                ent[0]->status &= ~1;
+                ent[0]->status &= ~2;
             }
             D_8AF2C548 = 0;
             D_8AF2BF6C = 0;
@@ -1253,7 +1254,21 @@ void func_8AF05EE0(void *arg0) {
     s32 *entry;
     u8 *current;
     u8 *old;
-    s32 h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15;
+    UiNode *h14;
+    UiNode *h2;
+    UiNode *h7;
+    UiNode *h6;
+    UiNode *h13;
+    UiNode *h10;
+    UiNode *h15;
+    UiNode *h8;
+    UiNode *h9;
+    UiNode *h11;
+    UiNode *h1;
+    UiNode *h3;
+    UiNode *h12;
+    UiNode *h5;
+    UiNode *h4;
     u16 *tbl;
     s32 key;
 
@@ -1339,7 +1354,7 @@ void func_8AF05EE0(void *arg0) {
     *(s32 *)(sub + 0x4E4) = 0;
     *(s32 *)(sub + 0x4E8) = 0;
     *(s32 *)(sub + 0x4EC) = 0;
-    D_8AF2BF50->unk_02 &= ~1;
+    D_8AF2BF50->status &= ~1;
     D_8AF2BF54->unk_02 &= ~1;
     D_8AF2C08A = 1;
     func_8004C594(2, D_8AF2C08A);
@@ -1404,7 +1419,7 @@ extern s32 * func_8AF04E2C();
 void func_8AF06450(void *arg0, s32 arg1) {
     u8 *sub = (u8 *)arg0 + 0x28;
     u8 *old;
-    u8 *current;
+    UiNode *current;
     s32 *entry;
     D_8AF2C322 = 0;
     func_8AF03B74();
@@ -1419,24 +1434,24 @@ void func_8AF06450(void *arg0, s32 arg1) {
         func_8AC01064(0x5273635A);
         D_8AF2BF40 = 0;
     }
-    *(u16 *)(current + 2) |= 1;
-    *(u16 *)(current + 2) |= 2;
+    current->status |= 1;
+    current->status |= 2;
     *(u16 *)(old + 2) &= ~1;
     *(u16 *)(old + 2) &= ~2;
     old = (u8 *)*func_8AF04E2C(arg0, 0x30);
     *(u16 *)(old + 2) &= ~1;
     *(u16 *)(old + 2) &= ~2;
     current = (u8 *)*func_8AF04E2C(arg0, 0x31);
-    *(u16 *)(current + 2) |= 1;
-    *(u16 *)(current + 2) |= 2;
-    *(u16 *)(D_8AF2BF60 + 2) |= 1;
+    current->status |= 1;
+    current->status |= 2;
+    D_8AF2BF60->status |= 1;
     entry = func_8AF04E2C(arg0, 0x58);
     current = (u8 *)*entry;
-    *(u16 *)(current + 2) |= 1;
-    *(u16 *)(current + 2) |= 2;
+    current->status |= 1;
+    current->status |= 2;
     current = (u8 *)func_8AC06D8C(*entry, 0x6A6F6261);
-    *(u16 *)(current + 2) |= 1;
-    *(u16 *)(current + 2) |= 2;
+    current->status |= 1;
+    current->status |= 2;
     func_80021ED8(7);
 }
 
@@ -1462,17 +1477,17 @@ s32 func_8AF065DC(void *arg0) {
     s32 pad2[1]; /* FAKE: preserve scratch-pointer stack slots. */
     if (func_8AC008E4() == 0) {
         if (D_8AF2C322 < 10) {
-            if (D_8AF2BF60) *(u16 *)(D_8AF2BF60 + 2) |= 1;
-            if (D_8AF2BF64) *(u16 *)(D_8AF2BF64 + 2) |= 1;
+            if (D_8AF2BF60) D_8AF2BF60->status |= 1;
+            if (D_8AF2BF64) D_8AF2BF64->status |= 1;
         } else {
-            if (D_8AF2BF60) *(u16 *)(D_8AF2BF60 + 2) &= ~1;
-            if (D_8AF2BF64) *(u16 *)(D_8AF2BF64 + 2) &= ~1;
+            if (D_8AF2BF60) D_8AF2BF60->status &= ~1;
+            if (D_8AF2BF64) D_8AF2BF64->status &= ~1;
         }
         D_8AF2C322++;
         if (D_8AF2C322 > 1000) D_8AF2C322 = 1000;
     } else {
-        if (D_8AF2BF60) *(u16 *)(D_8AF2BF60 + 2) |= 1;
-        if (D_8AF2BF64) *(u16 *)(D_8AF2BF64 + 2) |= 1;
+        if (D_8AF2BF60) D_8AF2BF60->status |= 1;
+        if (D_8AF2BF64) D_8AF2BF64->status |= 1;
     }
     if (*(s32 *)arg0 == 4) {
     sub = (u8 *)arg0 + 40;
@@ -1521,9 +1536,9 @@ s32 func_8AF065DC(void *arg0) {
         break;
     case 1:
         if (D_8AF2C08A == D_8AF2C08C && !D_8AF2BF74) {
-            D_8AF2BF50->unk_02 |= 1;
+            D_8AF2BF50->status |= 1;
             func_8AF03798();
-        } else D_8AF2BF50->unk_02 &= ~1;
+        } else D_8AF2BF50->status &= ~1;
         if (D_8AF2C2F0 && !D_8AF2646C &&
             !(*(u16 *)((u8 *)D_8AF263C0 + 12) & 0x800) &&
             !(*(u16 *)((u8 *)D_8AF263C0 + 12) & 0x400) &&
@@ -1538,9 +1553,9 @@ s32 func_8AF065DC(void *arg0) {
                         D_8AF2C320 = 0;
                         D_8AF2BF54->unk_02 |= 1;
                         D_8AF2C328 = 0;
-                        *(u16 *)(D_8AF2BF5C + 2) &= ~1;
-                        *(u16 *)(D_8AF2BF58 + 2) &= ~1;
-                        D_8AF2BF50->unk_02 &= ~1;
+                        D_8AF2BF5C->status &= ~1;
+                        D_8AF2BF58->status &= ~1;
+                        D_8AF2BF50->status &= ~1;
                         func_8AF00130(194);
                     } else {
                         func_8AF00130(3);
@@ -1564,7 +1579,7 @@ s32 func_8AF065DC(void *arg0) {
     case 2:
         count = D_8AF2C328;
         if (count >= 3) {
-            D_8AF2BF68->unk_02 &= ~2;
+            D_8AF2BF68->status &= ~2;
             D_8AF2C328 = 3;
         } else D_8AF2C328 = count + 1;
         if (*(u16 *)((u8 *)D_8AF263C0 + 8) & 0x8000) {
@@ -1589,10 +1604,10 @@ s32 func_8AF065DC(void *arg0) {
             func_8AF06450(arg0, result);
             func_8AC00824();
             D_8AF2BF54->unk_02 &= ~1;
-            D_8AF2BF68->unk_02 |= 2;
+            D_8AF2BF68->status |= 2;
         } else if (*(u16 *)((u8 *)D_8AF263C0 + 8) & 0x4000) {
             D_8AF2BF54->unk_02 &= ~1;
-            D_8AF2BF68->unk_02 |= 2;
+            D_8AF2BF68->status |= 2;
             func_8AF00130(3);
             result = func_8AF06404(sub);
             func_8AF06450(arg0, result);
@@ -1606,20 +1621,20 @@ s32 func_8AF065DC(void *arg0) {
         }
         switch (D_8AF2C320) {
         case 0:
-            *(u32 *)(D_8AF2BF48 + 40) = 0xFFFF00FF;
-            *(u32 *)(D_8AF2BF48 + 44) = 0xFFFF00FF;
-            *(u32 *)(D_8AF2BF4C + 40) = 0xFFFFFFFF;
-            *(u32 *)(D_8AF2BF4C + 44) = 0xFFFFFFFF;
-            *(u16 *)(D_8AF2BF58 + 2) |= 1;
-            *(u16 *)(D_8AF2BF5C + 2) &= ~1;
+            UiColor_Set(UI_TEXT(D_8AF2BF48)->color, 0xFFFF00FF);
+            UiColor_Set(UI_TEXT(D_8AF2BF48)->color2, 0xFFFF00FF);
+            UiColor_Set(UI_TEXT(D_8AF2BF4C)->color, 0xFFFFFFFF);
+            UiColor_Set(UI_TEXT(D_8AF2BF4C)->color2, 0xFFFFFFFF);
+            D_8AF2BF58->status |= 1;
+            D_8AF2BF5C->status &= ~1;
             break;
         case 1:
-            *(u32 *)(D_8AF2BF48 + 40) = 0xFFFFFFFF;
-            *(u32 *)(D_8AF2BF48 + 44) = 0xFFFFFFFF;
-            *(u32 *)(D_8AF2BF4C + 40) = 0xFFFF00FF;
-            *(u32 *)(D_8AF2BF4C + 44) = 0xFFFF00FF;
-            *(u16 *)(D_8AF2BF58 + 2) &= ~1;
-            *(u16 *)(D_8AF2BF5C + 2) |= 1;
+            UiColor_Set(UI_TEXT(D_8AF2BF48)->color, 0xFFFFFFFF);
+            UiColor_Set(UI_TEXT(D_8AF2BF48)->color2, 0xFFFFFFFF);
+            UiColor_Set(UI_TEXT(D_8AF2BF4C)->color, 0xFFFF00FF);
+            UiColor_Set(UI_TEXT(D_8AF2BF4C)->color2, 0xFFFF00FF);
+            D_8AF2BF58->status &= ~1;
+            D_8AF2BF5C->status |= 1;
             break;
         }
         break;

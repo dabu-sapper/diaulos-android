@@ -641,22 +641,22 @@ extern s16 D_8AF37798;
 extern u8 D_8AF37799;
 extern u8 D_8AF39A00[];
 extern u8 D_8AF39C00[];
-extern u8 D_8AF39E00;
-extern u8 D_8AF39E78;
-extern u8 D_8AF39EF0;
-extern u8 D_8AF39F68;
+extern F43_49A8State D_8AF39E00;
+extern F43_49A8State D_8AF39E78;
+extern F43_49A8State D_8AF39EF0;
+extern F43_49A8State D_8AF39F68;
 extern u8 D_8AF39FE0;
 extern u8 D_8AF39FF0;
-extern u8 D_8AF3A010[];
-extern u8 *D_8AF3A03C;
-extern u8 *D_8AF3A040;
-extern u8 *D_8AF3A044;
-extern u8 *D_8AF3A048;
+extern DualTexture43State D_8AF3A010[1];
+extern UiNode *D_8AF3A03C;
+extern UiNode *D_8AF3A040;
+extern UiNode *D_8AF3A044;
+extern UiNode *D_8AF3A048;
 extern s16 D_8AF3A080;
 extern s16 D_8AF3A082;
-extern u8 *D_8AF3A124;
+extern UiNode *D_8AF3A124;
 extern u8 *D_8AF3A198;
-extern void *D_8AF3A664;
+extern UiNode *D_8AF3A664;
 
 /* Accessed through D_8AF37718 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF37718 {
@@ -696,7 +696,7 @@ typedef struct unk_D_8AF31184 {
     /* 0x0C */ s16 unk_0C;
     /* 0x0E */ s16 unk_0E;
 } unk_D_8AF31184;
-extern unk_D_8AF31184 *D_8AF31184;
+extern UiNode *D_8AF31184;
 
 /* Accessed through D_8AF3118C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF3118C {
@@ -706,7 +706,7 @@ typedef struct unk_D_8AF3118C {
     /* 0x30 */ s16 unk_30;
     /* 0x32 */ s16 unk_32;
 } unk_D_8AF3118C;
-extern unk_D_8AF3118C *D_8AF3118C;
+extern UiNode *D_8AF3118C;
 
 /* Accessed through D_8AF35198 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF35198 {
@@ -716,7 +716,7 @@ typedef struct unk_D_8AF35198 {
     /* 0x30 */ s16 unk_30;
     /* 0x32 */ s16 unk_32;
 } unk_D_8AF35198;
-extern unk_D_8AF35198 *D_8AF35198;
+extern UiNode *D_8AF35198;
 
 /* Accessed through D_8AF2BF44 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF2BF44 {
@@ -737,7 +737,7 @@ typedef struct unk_D_8AF37244 {
     /* 0x00 */ char unk_00[0xA];
     /* 0x0A */ s16 unk_0A;
 } unk_D_8AF37244;
-extern unk_D_8AF37244 *D_8AF37244;
+extern UiNode *D_8AF37244;
 
 /* Accessed through D_8AF31188 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF31188 {
@@ -745,35 +745,35 @@ typedef struct unk_D_8AF31188 {
     /* 0x30 */ s16 unk_30;
     /* 0x32 */ s16 unk_32;
 } unk_D_8AF31188;
-extern unk_D_8AF31188 *D_8AF31188;
+extern UiNode *D_8AF31188;
 
 /* Accessed through D_8AF30134 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF30134 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF30134;
-extern unk_D_8AF30134 *D_8AF30134;
+extern UiNode *D_8AF30134;
 
 /* Accessed through D_8AF3013C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF3013C {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF3013C;
-extern unk_D_8AF3013C *D_8AF3013C;
+extern UiNode *D_8AF3013C;
 
 /* Accessed through D_8AF30144 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF30144 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF30144;
-extern unk_D_8AF30144 *D_8AF30144;
+extern UiNode *D_8AF30144;
 
 /* Accessed through D_8AF3014C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF3014C {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF3014C;
-extern unk_D_8AF3014C *D_8AF3014C;
+extern UiNode *D_8AF3014C;
 
 /* Accessed through D_8AF3771C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF3771C {
@@ -796,28 +796,28 @@ typedef struct unk_D_8AF34FC8 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF34FC8;
-extern unk_D_8AF34FC8 *D_8AF34FC8;
+extern UiNode *D_8AF34FC8;
 
 /* Accessed through D_8AF34FCC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF34FCC {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF34FCC;
-extern unk_D_8AF34FCC *D_8AF34FCC;
+extern UiNode *D_8AF34FCC;
 
 /* Accessed through D_8AF34FC0 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF34FC0 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF34FC0;
-extern unk_D_8AF34FC0 *D_8AF34FC0;
+extern UiNode *D_8AF34FC0;
 
 /* Accessed through D_8AF34FC4 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF34FC4 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF34FC4;
-extern unk_D_8AF34FC4 *D_8AF34FC4;
+extern UiNode *D_8AF34FC4;
 
 /* Accessed through D_8AF35194 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF35194 {
@@ -827,7 +827,7 @@ typedef struct unk_D_8AF35194 {
     /* 0x30 */ s16 unk_30;
     /* 0x32 */ s16 unk_32;
 } unk_D_8AF35194;
-extern unk_D_8AF35194 *D_8AF35194;
+extern UiNode *D_8AF35194;
 
 /* Accessed through D_8AF35184 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF35184 {
@@ -835,7 +835,7 @@ typedef struct unk_D_8AF35184 {
     /* 0x30 */ s16 unk_30;
     /* 0x32 */ s16 unk_32;
 } unk_D_8AF35184;
-extern unk_D_8AF35184 *D_8AF35184;
+extern UiNode *D_8AF35184;
 
 /* Accessed through D_8AF2CAE8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF2CAE8 {
@@ -869,14 +869,14 @@ typedef struct unk_D_8AF32E14 {
     /* 0x30 */ u16 unk_30;
     /* 0x32 */ s16 unk_32;
 } unk_D_8AF32E14;
-extern unk_D_8AF32E14 *D_8AF32E14;
+extern UiNode *D_8AF32E14;
 
 /* Accessed through D_8AF2BF50 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF2BF50 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF2BF50;
-extern unk_D_8AF2BF50 *D_8AF2BF50;
+extern UiNode *D_8AF2BF50;
 
 /* Accessed through D_8AF2BF54 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF2BF54 {
@@ -897,28 +897,28 @@ typedef struct unk_D_8AF351A0 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF351A0;
-extern unk_D_8AF351A0 *D_8AF351A0;
+extern UiNode *D_8AF351A0;
 
 /* Accessed through D_8AF2CB48 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF2CB48 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF2CB48;
-extern unk_D_8AF2CB48 *D_8AF2CB48;
+extern UiNode *D_8AF2CB48;
 
 /* Accessed through D_8AF2CB50 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF2CB50 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF2CB50;
-extern unk_D_8AF2CB50 *D_8AF2CB50;
+extern UiNode *D_8AF2CB50;
 
 /* Accessed through D_8AF31190 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF31190 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF31190;
-extern unk_D_8AF31190 *D_8AF31190;
+extern UiNode *D_8AF31190;
 
 /* Accessed through D_8AF2E8A4 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF2E8A4 {
@@ -926,56 +926,56 @@ typedef struct unk_D_8AF2E8A4 {
     /* 0x08 */ s16 unk_08;
     /* 0x0A */ s16 unk_0A;
 } unk_D_8AF2E8A4;
-extern unk_D_8AF2E8A4 *D_8AF2E8A4;
+extern UiNode *D_8AF2E8A4;
 
 /* Accessed through D_8AF2D3C4 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF2D3C4 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF2D3C4;
-extern unk_D_8AF2D3C4 *D_8AF2D3C4;
+extern UiNode *D_8AF2D3C4;
 
 /* Accessed through D_8AF2D3C8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF2D3C8 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF2D3C8;
-extern unk_D_8AF2D3C8 *D_8AF2D3C8;
+extern UiNode *D_8AF2D3C8;
 
 /* Accessed through D_8AF35020 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF35020 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF35020;
-extern unk_D_8AF35020 *D_8AF35020;
+extern UiNode *D_8AF35020;
 
 /* Accessed through D_8AF35028 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF35028 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF35028;
-extern unk_D_8AF35028 *D_8AF35028;
+extern UiNode *D_8AF35028;
 
 /* Accessed through D_8AF3518C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF3518C {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF3518C;
-extern unk_D_8AF3518C *D_8AF3518C;
+extern UiNode *D_8AF3518C;
 
 /* Accessed through D_8AF35190 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF35190 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF35190;
-extern unk_D_8AF35190 *D_8AF35190;
+extern UiNode *D_8AF35190;
 
 /* Accessed through D_8AF3519C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF3519C {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF3519C;
-extern unk_D_8AF3519C *D_8AF3519C;
+extern UiNode *D_8AF3519C;
 
 /* Accessed through D_8AF31180 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF31180 {
@@ -983,7 +983,7 @@ typedef struct unk_D_8AF31180 {
     /* 0x30 */ s16 unk_30;
     /* 0x32 */ s16 unk_32;
 } unk_D_8AF31180;
-extern unk_D_8AF31180 *D_8AF31180;
+extern UiNode *D_8AF31180;
 
 /* Accessed through D_8AF32E10 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF32E10 {
@@ -993,7 +993,7 @@ typedef struct unk_D_8AF32E10 {
     /* 0x30 */ u16 unk_30;
     /* 0x32 */ s16 unk_32;
 } unk_D_8AF32E10;
-extern unk_D_8AF32E10 *D_8AF32E10;
+extern UiNode *D_8AF32E10;
 
 /* Accessed through D_8AF3375C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF3375C {
@@ -1003,14 +1003,14 @@ typedef struct unk_D_8AF3375C {
     /* 0x24 */ s16 unk_24;
     /* 0x26 */ s16 unk_26;
 } unk_D_8AF3375C;
-extern unk_D_8AF3375C *D_8AF3375C;
+extern UiNode *D_8AF3375C;
 
 /* Accessed through D_8AF2BF68 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF2BF68 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF2BF68;
-extern unk_D_8AF2BF68 *D_8AF2BF68;
+extern UiNode *D_8AF2BF68;
 
 /* Accessed through D_8AF2E8C4 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF2E8C4 {
@@ -1018,7 +1018,7 @@ typedef struct unk_D_8AF2E8C4 {
     /* 0x30 */ s16 unk_30;
     /* 0x32 */ s16 unk_32;
 } unk_D_8AF2E8C4;
-extern unk_D_8AF2E8C4 *D_8AF2E8C4;
+extern UiNode *D_8AF2E8C4;
 
 /* Accessed through D_8AF342E8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF342E8 {
@@ -1035,7 +1035,7 @@ typedef struct unk_D_8AF337E4 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF337E4;
-extern unk_D_8AF337E4 *D_8AF337E4;
+extern UiNode *D_8AF337E4;
 
 /* Accessed through D_8AF32E0C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF32E0C {
@@ -1043,7 +1043,7 @@ typedef struct unk_D_8AF32E0C {
     /* 0x30 */ u16 unk_30;
     /* 0x32 */ s16 unk_32;
 } unk_D_8AF32E0C;
-extern unk_D_8AF32E0C *D_8AF32E0C;
+extern UiNode *D_8AF32E0C;
 
 /* Accessed through D_8AF33754 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF33754 {
@@ -1051,7 +1051,7 @@ typedef struct unk_D_8AF33754 {
     /* 0x24 */ s16 unk_24;
     /* 0x26 */ s16 unk_26;
 } unk_D_8AF33754;
-extern unk_D_8AF33754 *D_8AF33754;
+extern UiNode *D_8AF33754;
 
 /* Accessed through D_8AF33758 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF33758 {
@@ -1059,7 +1059,7 @@ typedef struct unk_D_8AF33758 {
     /* 0x24 */ s16 unk_24;
     /* 0x26 */ s16 unk_26;
 } unk_D_8AF33758;
-extern unk_D_8AF33758 *D_8AF33758;
+extern UiNode *D_8AF33758;
 
 /* Accessed through D_8AF32E08 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF32E08 {
@@ -1067,7 +1067,7 @@ typedef struct unk_D_8AF32E08 {
     /* 0x08 */ s16 unk_08;
     /* 0x0A */ s16 unk_0A;
 } unk_D_8AF32E08;
-extern unk_D_8AF32E08 *D_8AF32E08;
+extern UiNode *D_8AF32E08;
 
 /* Accessed through D_8AF2E88C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF2E88C {
@@ -1075,7 +1075,7 @@ typedef struct unk_D_8AF2E88C {
     /* 0x30 */ s16 unk_30;
     /* 0x32 */ s16 unk_32;
 } unk_D_8AF2E88C;
-extern unk_D_8AF2E88C *D_8AF2E88C;
+extern UiNode *D_8AF2E88C;
 
 /* Accessed through D_8AF2E890 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF2E890 {
@@ -1083,14 +1083,14 @@ typedef struct unk_D_8AF2E890 {
     /* 0x30 */ s16 unk_30;
     /* 0x32 */ s16 unk_32;
 } unk_D_8AF2E890;
-extern unk_D_8AF2E890 *D_8AF2E890;
+extern UiNode *D_8AF2E890;
 
 /* Accessed through D_8AF2E8CC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF2E8CC {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF2E8CC;
-extern unk_D_8AF2E8CC *D_8AF2E8CC;
+extern UiNode *D_8AF2E8CC;
 
 /* Accessed through D_8AF2E8A8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF2E8A8 {
@@ -1098,7 +1098,7 @@ typedef struct unk_D_8AF2E8A8 {
     /* 0x08 */ s16 unk_08;
     /* 0x0A */ s16 unk_0A;
 } unk_D_8AF2E8A8;
-extern unk_D_8AF2E8A8 *D_8AF2E8A8;
+extern UiNode *D_8AF2E8A8;
 
 /* Accessed through D_8AF2E8AC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF2E8AC {
@@ -1106,28 +1106,28 @@ typedef struct unk_D_8AF2E8AC {
     /* 0x08 */ s16 unk_08;
     /* 0x0A */ s16 unk_0A;
 } unk_D_8AF2E8AC;
-extern unk_D_8AF2E8AC *D_8AF2E8AC;
+extern UiNode *D_8AF2E8AC;
 
 /* Accessed through D_8AF377BC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF377BC {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF377BC;
-extern unk_D_8AF377BC *D_8AF377BC;
+extern UiNode *D_8AF377BC;
 
 /* Accessed through D_8AF377C4 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF377C4 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF377C4;
-extern unk_D_8AF377C4 *D_8AF377C4;
+extern UiNode *D_8AF377C4;
 
 /* Accessed through D_8AF377CC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF377CC {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF377CC;
-extern unk_D_8AF377CC *D_8AF377CC;
+extern UiNode *D_8AF377CC;
 
 /* Accessed through D_8AF37790 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF37790 {
@@ -1135,7 +1135,7 @@ typedef struct unk_D_8AF37790 {
     /* 0x30 */ s16 unk_30;
     /* 0x32 */ s16 unk_32;
 } unk_D_8AF37790;
-extern unk_D_8AF37790 *D_8AF37790;
+extern UiNode *D_8AF37790;
 
 /* Accessed through D_8AF37708 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF37708 {
@@ -1143,7 +1143,7 @@ typedef struct unk_D_8AF37708 {
     /* 0x48 */ f32 unk_48;
     /* 0x4C */ f32 unk_4C;
 } unk_D_8AF37708;
-extern unk_D_8AF37708 *D_8AF37708;
+extern F43_49A8State *D_8AF37708;
 
 /* Accessed through D_8AF3770C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF3770C {
@@ -1151,7 +1151,7 @@ typedef struct unk_D_8AF3770C {
     /* 0x48 */ f32 unk_48;
     /* 0x4C */ f32 unk_4C;
 } unk_D_8AF3770C;
-extern unk_D_8AF3770C *D_8AF3770C;
+extern F43_49A8State *D_8AF3770C;
 
 /* Accessed through D_8AF37710 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF37710 {
@@ -1159,7 +1159,7 @@ typedef struct unk_D_8AF37710 {
     /* 0x48 */ f32 unk_48;
     /* 0x4C */ f32 unk_4C;
 } unk_D_8AF37710;
-extern unk_D_8AF37710 *D_8AF37710;
+extern F43_49A8State *D_8AF37710;
 
 /* Accessed through D_8AF37714 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF37714 {
@@ -1174,56 +1174,56 @@ typedef struct unk_D_8AF34FE0 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF34FE0;
-extern unk_D_8AF34FE0 *D_8AF34FE0;
+extern UiNode *D_8AF34FE0;
 
 /* Accessed through D_8AF34FD0 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF34FD0 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF34FD0;
-extern unk_D_8AF34FD0 *D_8AF34FD0;
+extern UiNode *D_8AF34FD0;
 
 /* Accessed through D_8AF34FE4 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF34FE4 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF34FE4;
-extern unk_D_8AF34FE4 *D_8AF34FE4;
+extern UiNode *D_8AF34FE4;
 
 /* Accessed through D_8AF34FD4 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF34FD4 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF34FD4;
-extern unk_D_8AF34FD4 *D_8AF34FD4;
+extern UiNode *D_8AF34FD4;
 
 /* Accessed through D_8AF34FE8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF34FE8 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF34FE8;
-extern unk_D_8AF34FE8 *D_8AF34FE8;
+extern UiNode *D_8AF34FE8;
 
 /* Accessed through D_8AF34FD8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF34FD8 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF34FD8;
-extern unk_D_8AF34FD8 *D_8AF34FD8;
+extern UiNode *D_8AF34FD8;
 
 /* Accessed through D_8AF34FEC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF34FEC {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF34FEC;
-extern unk_D_8AF34FEC *D_8AF34FEC;
+extern UiNode *D_8AF34FEC;
 
 /* Accessed through D_8AF34FDC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF34FDC {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF34FDC;
-extern unk_D_8AF34FDC *D_8AF34FDC;
+extern UiNode *D_8AF34FDC;
 
 /* Accessed through D_8AF34FF0 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF34FF0 {
@@ -1239,7 +1239,7 @@ typedef struct unk_D_8AF340B4 {
     /* 0x30 */ s16 unk_30;
     /* 0x32 */ s16 unk_32;
 } unk_D_8AF340B4;
-extern unk_D_8AF340B4 *D_8AF340B4;
+extern UiNode *D_8AF340B4;
 
 /* Accessed through D_8AF340B8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF340B8 {
@@ -1247,7 +1247,7 @@ typedef struct unk_D_8AF340B8 {
     /* 0x30 */ s16 unk_30;
     /* 0x32 */ s16 unk_32;
 } unk_D_8AF340B8;
-extern unk_D_8AF340B8 *D_8AF340B8;
+extern UiNode *D_8AF340B8;
 
 /* Accessed through D_8AF342EC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF342EC {
@@ -1271,14 +1271,14 @@ typedef struct unk_D_8AF3517C {
     /* 0x30 */ s16 unk_30;
     /* 0x32 */ s16 unk_32;
 } unk_D_8AF3517C;
-extern unk_D_8AF3517C *D_8AF3517C;
+extern UiNode *D_8AF3517C;
 
 /* Accessed through D_8AF37274 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF37274 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF37274;
-extern unk_D_8AF37274 *D_8AF37274;
+extern UiNode *D_8AF37274;
 
 /* Accessed through D_8AF2CB58 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF2CB58 {
@@ -1286,7 +1286,7 @@ typedef struct unk_D_8AF2CB58 {
     /* 0x30 */ s16 unk_30;
     /* 0x32 */ s16 unk_32;
 } unk_D_8AF2CB58;
-extern unk_D_8AF2CB58 *D_8AF2CB58;
+extern UiNode *D_8AF2CB58;
 
 /* Accessed through D_8AF2CAD8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF2CAD8 {
@@ -1294,7 +1294,7 @@ typedef struct unk_D_8AF2CAD8 {
     /* 0x48 */ f32 unk_48;
     /* 0x4C */ f32 unk_4C;
 } unk_D_8AF2CAD8;
-extern unk_D_8AF2CAD8 *D_8AF2CAD8;
+extern F43_49A8State *D_8AF2CAD8;
 
 /* Accessed through D_8AF2CADC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF2CADC {
@@ -1302,7 +1302,7 @@ typedef struct unk_D_8AF2CADC {
     /* 0x48 */ f32 unk_48;
     /* 0x4C */ f32 unk_4C;
 } unk_D_8AF2CADC;
-extern unk_D_8AF2CADC *D_8AF2CADC;
+extern F43_49A8State *D_8AF2CADC;
 
 /* Accessed through D_8AF2CAE0 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF2CAE0 {
@@ -1317,21 +1317,21 @@ typedef struct unk_D_8AF300C8 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF300C8;
-extern unk_D_8AF300C8 *D_8AF300C8;
+extern UiNode *D_8AF300C8;
 
 /* Accessed through D_8AF300CC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF300CC {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF300CC;
-extern unk_D_8AF300CC *D_8AF300CC;
+extern UiNode *D_8AF300CC;
 
 /* Accessed through D_8AF300D0 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF300D0 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF300D0;
-extern unk_D_8AF300D0 *D_8AF300D0;
+extern UiNode *D_8AF300D0;
 
 /* Accessed through D_8AF30114 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF30114 {
@@ -1339,7 +1339,7 @@ typedef struct unk_D_8AF30114 {
     /* 0x30 */ s16 unk_30;
     /* 0x32 */ s16 unk_32;
 } unk_D_8AF30114;
-extern unk_D_8AF30114 *D_8AF30114;
+extern UiNode *D_8AF30114;
 
 /* Accessed through D_8AF300A8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF300A8 {
@@ -1347,7 +1347,7 @@ typedef struct unk_D_8AF300A8 {
     /* 0x48 */ f32 unk_48;
     /* 0x4C */ f32 unk_4C;
 } unk_D_8AF300A8;
-extern unk_D_8AF300A8 *D_8AF300A8;
+extern F43_49A8State *D_8AF300A8;
 
 /* Accessed through D_8AF300AC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF300AC {
@@ -1355,7 +1355,7 @@ typedef struct unk_D_8AF300AC {
     /* 0x48 */ f32 unk_48;
     /* 0x4C */ f32 unk_4C;
 } unk_D_8AF300AC;
-extern unk_D_8AF300AC *D_8AF300AC;
+extern F43_49A8State *D_8AF300AC;
 
 /* Accessed through D_8AF300B0 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF300B0 {
@@ -1363,7 +1363,7 @@ typedef struct unk_D_8AF300B0 {
     /* 0x48 */ f32 unk_48;
     /* 0x4C */ f32 unk_4C;
 } unk_D_8AF300B0;
-extern unk_D_8AF300B0 *D_8AF300B0;
+extern F43_49A8State *D_8AF300B0;
 
 /* Accessed through D_8AF300B4 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF300B4 {
@@ -1379,7 +1379,7 @@ typedef struct unk_D_8AF31178 {
     /* 0x30 */ s16 unk_30;
     /* 0x32 */ s16 unk_32;
 } unk_D_8AF31178;
-extern unk_D_8AF31178 *D_8AF31178;
+extern UiNode *D_8AF31178;
 
 /* Accessed through D_8AF3117C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF3117C {
@@ -1387,24 +1387,316 @@ typedef struct unk_D_8AF3117C {
     /* 0x30 */ s16 unk_30;
     /* 0x32 */ s16 unk_32;
 } unk_D_8AF3117C;
-extern unk_D_8AF3117C *D_8AF3117C;
+extern UiNode *D_8AF3117C;
 
 /* Accessed through D_8AF31194 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF31194 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF31194;
-extern unk_D_8AF31194 *D_8AF31194;
+extern UiNode *D_8AF31194;
 
 /* Accessed through D_8AF3A154 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
 typedef struct unk_D_8AF3A154 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u16 unk_02;
 } unk_D_8AF3A154;
-extern unk_D_8AF3A154 *D_8AF3A154;
+extern UiNode *D_8AF3A154;
 
 extern u8 *D_8AF2BDD8;
 extern u32 D_8AF2BDC4;
 extern s16 *D_8AF2BA90[];
 extern s32 D_8AF2BE28;
+// PORT: Academy globals with host types (were declared in variables.h with N64-width types)
+extern UiNode *D_8AF2BF48;
+extern UiNode *D_8AF2BF4C;
+extern UiNode *D_8AF2BF58;
+extern UiNode *D_8AF2BF5C;
+extern UiNode *D_8AF2BF60;
+extern UiNode *D_8AF2BF64;
+extern DualTexture43State D_8AF2BF88[1];
+extern F43Widget D_8AF2BFC0[1];
+extern F43Widget D_8AF2BFF0[1];
+extern F43Widget D_8AF2C028[1];
+extern F43Widget D_8AF2C058[1];
+extern F43_49A8State D_8AF2C098;
+extern F43_49A8State D_8AF2C110;
+extern F43_49A8State D_8AF2C188;
+extern F43_49A8State D_8AF2C200;
+extern F43_49A8State D_8AF2C278[1];
+extern DualTexture43State D_8AF2C330[1];
+extern DualTexture43State D_8AF2C35C[1];
+extern DualTexture43State D_8AF2C388[1];
+extern DualTexture43State D_8AF2C3B4[1];
+extern DualTexture43State D_8AF2C3E0[1];
+extern DualTexture43State D_8AF2C40C[1];
+extern F43Widget D_8AF2C5A0[1];
+extern F43Widget D_8AF2C5D0[1];
+extern F43Widget D_8AF2C600[1];
+extern UiNode *D_8AF2C638;
+extern UiNode *D_8AF2C63C;
+extern UiNode *D_8AF2C640;
+extern UiNode *D_8AF2C644;
+extern UiNode *D_8AF2C648;
+extern UiNode *D_8AF2C64C;
+extern UiNode *D_8AF2C650;
+extern Growth43State D_8AF2C670[1];
+extern F43_49A8State D_8AF2C690;
+extern F43_49A8State D_8AF2C708;
+extern F43_49A8State D_8AF2C780;
+extern F43_49A8State D_8AF2C7F8;
+extern F43_49A8State D_8AF2C870;
+extern F43_49A8State D_8AF2C8E8;
+extern UiNode *D_8AF2C964;
+extern UiNode *D_8AF2C968;
+extern UiNode *D_8AF2C96C;
+extern UiNode *D_8AF2C970;
+extern UiNode *D_8AF2C974;
+extern UiNode *D_8AF2C978;
+extern UiNode *D_8AF2C97C;
+extern UiNode *D_8AF2C980;
+extern UiNode *D_8AF2C984;
+extern UiNode *D_8AF2C988;
+extern UiNode *D_8AF2C98C;
+extern UiNode *D_8AF2C990;
+extern UiNode *D_8AF2C994;
+extern DualTexture43State D_8AF2C998;
+extern UiNode *D_8AF2C9C4;
+extern UiNode *D_8AF2C9C8;
+extern Growth43State D_8AF2C9D0;
+extern DualTexture43State D_8AF2CAF0[1];
+extern UiNode *D_8AF2CB20;
+extern UiNode *D_8AF2CB24;
+extern UiNode *D_8AF2CB28;
+extern UiNode *D_8AF2CB2C;
+extern UiNode *D_8AF2CB30;
+extern UiNode *D_8AF2CB34;
+extern UiNode *D_8AF2CB38;
+extern UiNode *D_8AF2CB3C;
+extern UiNode *D_8AF2CB40;
+extern UiNode *D_8AF2CB44;
+extern UiNode *D_8AF2CB4C;
+extern UiNode *D_8AF2CB54;
+extern DualTexture43State D_8AF2CC08;
+extern F43_49A8State D_8AF2D168[1];
+extern F43_49A8State D_8AF2D1E0[1];
+extern UiNode *D_8AF2D268;
+extern F43_49A8State D_8AF2D270;
+extern UiNode *D_8AF2D380;
+extern UiNode *D_8AF2D384;
+extern UiNode *D_8AF2D388;
+extern UiNode *D_8AF2D38C;
+extern UiNode *D_8AF2D390[];
+extern UiNode *D_8AF2D3AC;
+extern UiNode *D_8AF2D3B0;
+extern UiNode *D_8AF2D3B4;
+extern UiNode *D_8AF2D3B8;
+extern UiNode *D_8AF2D3BC;
+extern UiNode *D_8AF2D3C0;
+extern UiNode *D_8AF2D3CC;
+extern UiNode *D_8AF2D3D0;
+extern UiNode *D_8AF2D440[];
+extern UiNode *D_8AF2D47C;
+extern UiNode *D_8AF2D480;
+extern UiNode *D_8AF2D484;
+extern UiNode *D_8AF2D488;
+extern F43_49A8State D_8AF2D490;
+extern DualTexture43State D_8AF2D598;
+extern UiNode *D_8AF2E8D0;
+extern UiNode *D_8AF2E8D4;
+extern UiNode *D_8AF2E8D8;
+extern UiNode *D_8AF2E8DC;
+extern UiNode *D_8AF2E8E0;
+extern UiNode *D_8AF2F98C;
+extern DualTexture43State D_8AF2F9A0[1];
+extern UiNode *D_8AF2FA8C;
+extern UiNode *D_8AF2FA90;
+extern F43Widget D_8AF2FA98[1];
+extern F43Widget D_8AF2FAC8[1];
+extern F43Widget D_8AF2FAF8[1];
+extern F43Widget D_8AF2FB28[1];
+extern F43Widget D_8AF2FB58[1];
+extern F43Widget D_8AF2FB88[1];
+extern F43Widget D_8AF2FBB8[1];
+extern F43Widget D_8AF2FBE8[1];
+extern UiNode *D_8AF300D4;
+extern UiNode *D_8AF300D8;
+extern UiNode *D_8AF300DC;
+extern UiNode *D_8AF300E0;
+extern DualTexture43State D_8AF300E8[1];
+extern UiNode *D_8AF3011C;
+extern UiNode *D_8AF30120;
+extern UiNode *D_8AF30124;
+extern UiNode *D_8AF30128;
+extern UiNode *D_8AF3012C;
+extern UiNode *D_8AF30130;
+extern UiNode *D_8AF30138;
+extern UiNode *D_8AF30140;
+extern UiNode *D_8AF30148;
+extern UiNode *D_8AF30150;
+extern DualTexture43State D_8AF31028[1];
+extern DualTexture43State D_8AF31058[1];
+extern F43_49A8State D_8AF31088[1];
+extern F43_49A8State D_8AF31100[1];
+extern UiNode *D_8AF31D7C;
+extern F43_49A8State D_8AF31D80[1];
+extern F43_49A8State D_8AF33628[1];
+extern F43_49A8State D_8AF336A0[1];
+extern DualTexture43State D_8AF33728[1];
+extern UiNode *D_8AF337E0;
+extern DualTexture43State D_8AF33C88[1];
+extern F43_49A8State D_8AF33CB8[1];
+extern F43_49A8State D_8AF33D30[1];
+extern F43_49A8State D_8AF340C0;
+extern F43_49A8State D_8AF34138;
+extern DualTexture43State D_8AF341C0[1];
+extern UiNode *D_8AF341EC;
+extern F43_49A8State D_8AF341F0;
+extern F43_49A8State D_8AF34268;
+extern UiNode *D_8AF342E0;
+extern DualTexture43State D_8AF34D38;
+extern F43_49A8State *D_8AF34F58;
+extern F43_49A8State *D_8AF34F5C;
+extern F43_49A8State *D_8AF34F60;
+extern F43_49A8State *D_8AF34F64;
+extern DualTexture43State D_8AF34F80;
+extern UiNode *D_8AF34FB0;
+extern UiNode *D_8AF34FB4;
+extern UiNode *D_8AF34FB8;
+extern UiNode *D_8AF34FBC;
+extern UiNode *D_8AF35024;
+extern UiNode *D_8AF3502C;
+extern F43_49A8State D_8AF35058;
+extern F43_49A8State D_8AF350D0;
+extern DualTexture43State D_8AF35148;
+extern UiNode *D_8AF35180;
+extern UiNode *D_8AF37038[15];
+extern F43_49A8State D_8AF37100[1];
+extern F43_49A8State D_8AF37178[1];
+extern UiNode *D_8AF371F4;
+extern UiNode *D_8AF371F8;
+extern UiNode *D_8AF371FC;
+extern UiNode *D_8AF37200;
+extern UiNode *D_8AF37204;
+extern UiNode *D_8AF37208;
+extern DualTexture43State D_8AF37210[1];
+extern UiNode *D_8AF3723C;
+extern UiNode *D_8AF37240;
+extern UiNode *D_8AF37248;
+extern UiNode *D_8AF37250;
+extern UiNode *D_8AF37254;
+extern UiNode *D_8AF37258;
+extern UiNode *D_8AF3725C;
+extern UiNode *D_8AF37260;
+extern UiNode *D_8AF37264;
+extern UiNode *D_8AF37268;
+extern UiNode *D_8AF3726C;
+extern UiNode *D_8AF37270;
+extern F43_49A8State D_8AF37278[1];
+extern F43_49A8State D_8AF372F0[1];
+extern F43_49A8State D_8AF37368;
+extern F43Widget D_8AF37410;
+extern F43Widget D_8AF37440;
+extern F43Widget D_8AF37470;
+extern F43Widget D_8AF374A0;
+extern F43Widget D_8AF374D0;
+extern F43Widget D_8AF37500;
+extern F43Widget D_8AF37530;
+extern DualTexture43State D_8AF37568;
+extern DualTexture43State D_8AF37728[1];
+extern UiNode *D_8AF37758;
+extern UiNode *D_8AF3775C;
+extern UiNode *D_8AF37760;
+extern UiNode *D_8AF37764;
+extern UiNode *D_8AF37768;
+extern UiNode *D_8AF3776C;
+extern UiNode *D_8AF37770;
+extern UiNode *D_8AF37774;
+extern UiNode *D_8AF37778;
+extern UiNode *D_8AF3777C;
+extern UiNode *D_8AF37780;
+extern UiNode *D_8AF37784;
+extern UiNode *D_8AF37788;
+extern UiNode *D_8AF3778C;
+extern UiNode *D_8AF377C0;
+extern UiNode *D_8AF377C8;
+extern UiNode *D_8AF377D0;
+extern F43_49A8State D_8AF37D98[1];
+extern F43_49A8State D_8AF37E10[1];
+extern UiNode *D_8AF37E88;
+extern F43_49A8State D_8AF37E90[1];
+extern DualTexture43State D_8AF37F08[1];
+extern DualTexture43State D_8AF37FD8[1];
+extern F43_49A8State D_8AF38738;
+extern F43_49A8State D_8AF387B0;
+extern F43_49A8State D_8AF38DF0[1];
+extern F43_49A8State D_8AF38E68[1];
+extern DualTexture43State D_8AF38EE0[1];
+extern UiNode *D_8AF39110;
+extern F43_49A8State D_8AF39118[1];
+extern DualTexture43State D_8AF39438[1];
+extern UiNode *D_8AF39464;
+extern UiNode *D_8AF39468;
+extern UiNode *D_8AF3946C;
+extern UiNode *D_8AF39470;
+extern UiNode *D_8AF39474;
+extern UiNode *D_8AF39478;
+extern UiNode *D_8AF3947C;
+extern UiNode *D_8AF39480;
+extern UiNode *D_8AF39484;
+extern UiNode *D_8AF39488;
+extern UiNode *D_8AF3948C;
+extern UiNode *D_8AF39490;
+extern UiNode *D_8AF39494;
+extern UiNode *D_8AF39940;
+extern DualTexture43State D_8AF39948;
+extern UiNode *D_8AF3A000;
+extern UiNode *D_8AF3A004;
+extern UiNode *D_8AF3A08C;
+extern UiNode *D_8AF3A090;
+extern UiNode *D_8AF3A094;
+extern UiNode *D_8AF3A098;
+extern UiNode *D_8AF3A09C;
+extern UiNode *D_8AF3A0A0;
+extern UiNode *D_8AF3A0A4;
+extern UiNode *D_8AF3A0A8;
+extern UiNode *D_8AF3A0AC;
+extern UiNode *D_8AF3A0B0;
+extern UiNode *D_8AF3A0B4;
+extern UiNode *D_8AF3A0B8;
+extern UiNode *D_8AF3A0BC;
+extern UiNode *D_8AF3A0C0;
+extern DualTexture43State D_8AF3A0C8[1];
+extern DualTexture43State D_8AF3A0F8[1];
+extern UiNode *D_8AF3A128;
+extern UiNode *D_8AF3A12C;
+extern UiNode *D_8AF3A130;
+extern UiNode *D_8AF3A134;
+extern UiNode *D_8AF3A138;
+extern UiNode *D_8AF3A13C;
+extern UiNode *D_8AF3A150;
+extern UiNode *D_8AF3A160;
+extern UiNode *D_8AF3A164;
+extern UiNode *D_8AF3A168;
+extern F43_49A8State D_8AF3A1A8[1];
+extern F43_49A8State D_8AF3A220[1];
+extern F43_49A8State D_8AF3A298[1];
+extern F43_49A8State D_8AF3A310[1];
+extern UiNode *D_8AF3A3C0;
+extern UiNode *D_8AF3A3DC;
+extern UiNode *D_8AF3A3E0;
+extern UiNode *D_8AF3A3E4;
+extern UiNode *D_8AF3A3E8;
+extern UiNode *D_8AF3A3EC;
+extern UiNode *D_8AF3A3F0;
+extern UiNode *D_8AF3A3F4;
+extern UiNode *D_8AF3A3F8;
+extern UiNode *D_8AF3A3FC;
+extern UiNode *D_8AF3A400;
+extern UiNode *D_8AF3A404;
+extern UiNode *D_8AF3A5F4;
+extern UiNode *D_8AF3A5F8;
+extern UiNode *D_8AF3A5FC;
+extern F43_49A8State D_8AF3A668;
+
 #endif // _FRAGMENT44_H_

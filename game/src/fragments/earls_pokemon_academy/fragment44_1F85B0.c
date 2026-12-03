@@ -320,11 +320,11 @@ void func_8AF0ACDC(void) {
     s32 pad[2]; // FAKE
     u8 *data = D_8AF26944;
     s32 pad1[7]; // FAKE
-    s32 page;
+    UiNode *page;
     s32 id;
     s32 i;
     u8 sp8;
-    u8 *cwak;
+    UiNode *cwak;
     u8 *s1;
     u8 *sa;
     D_8AF2D508 = 0;
@@ -350,8 +350,8 @@ void func_8AF0ACDC(void) {
     func_8AC06E98(page);
     func_8004C594(3, (*(s16 *)D_8AF2D302));
     D_8AF2D380 = (u8 *)func_8AC06D8C(page, 0x6E616D65);
-    *(s16 *)(D_8AF2D380 + 0x30) = 0;
-    *(s16 *)(D_8AF2D380 + 0x32) = (*(s16 *)D_8AF2D302) - 1;
+    UI_TEXT(D_8AF2D380)->archive = 0;
+    UI_TEXT(D_8AF2D380)->entry = (*(s16 *)D_8AF2D302) - 1;
     func_8004C54C(0x2C, (s32)func_8004C874(2, (*(s16 *)D_8AF2D302) - 1));
     func_8004C54C(0x2D, (s32)func_8004C874(3, (*(s16 *)D_8AF2D302) - 1));
     func_8004C54C(0x2E, (s32)func_8004C874(1, (*(s16 *)D_8AF2D302) - 1));
@@ -375,7 +375,7 @@ void func_8AF0ACDC(void) {
     cwak = (u8 *)func_8AC06D8C(page, 0x6377616B);
     if (func_8AF00020() == 0) {
         D_8AF2D390[6][1] &= 0xFFFE;
-        *(u16 *)(cwak + 2) &= 0xFFFE;
+        cwak->status &= 0xFFFE;
     }
     D_8AF2D3AC = (void *)func_8AC06D8C(page, 0x6D746870);
     D_8AF2D3B0 = (void *)func_8AC06D8C(page, 0x6D746174);
@@ -524,13 +524,13 @@ s16 func_8AF0B544(void)
   }
   if (D_8AF2D304 == 1)
   {
-    D_8AF2D3C4->unk_02 = (u16) ((D_8AF2D3C4->unk_02) | 1);
-    D_8AF2D3C8->unk_02 = (u16) ((D_8AF2D3C8->unk_02) & 0xFFFE);
+    D_8AF2D3C4->status = (u16) ((D_8AF2D3C4->status) | 1);
+    D_8AF2D3C8->status = (u16) ((D_8AF2D3C8->status) & 0xFFFE);
   }
   else
   {
-    D_8AF2D3C4->unk_02 = (u16) ((D_8AF2D3C4->unk_02) & 0xFFFE);
-    D_8AF2D3C8->unk_02 = (u16) ((D_8AF2D3C8->unk_02) | 1);
+    D_8AF2D3C4->status = (u16) ((D_8AF2D3C4->status) & 0xFFFE);
+    D_8AF2D3C8->status = (u16) ((D_8AF2D3C8->status) | 1);
   }
   var_a2 = var_a2;
   func_8AC063AC(&D_8AF2D490, D_8AF2BDC6); // PORT: extra argument dropped

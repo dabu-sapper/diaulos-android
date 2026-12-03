@@ -72,11 +72,11 @@ void func_8AF1DCD4(void) {
     Buf8AF1DCD4 buf;
     s32 pad2; // FAKE
     s32 w;
-    u8 *n1;
-    u8 *n3;
-    u8 *n2;
-    u8 *n0;
-    u8 *root;
+    UiNode *n1;
+    UiNode *n3;
+    UiNode *n2;
+    UiNode *n0;
+    UiNode *root;
     u8 *snap;
     void *res; // PORT: a pointer (was 32-bit)
 
@@ -99,11 +99,11 @@ void func_8AF1DCD4(void) {
     func_8AC02C80(root, 0x725F6C5F, 0x725F725F, D_8AF37F08);
     func_8AC05ED4(root, 0x79613175, D_8AF37D98);
     func_8AC05ED4(root, 0x79613173, D_8AF37E10);
-    w = *(s16 *)(n1 + 8);
-    h = *(s16 *)(n1 + 0xA);
+    w = n1->x;
+    h = n1->y;
     _bzero(&buf, 0x504);
-    buf.f6C = *(s16 *)(n1 + 0xC);
-    buf.f6E = *(s16 *)(n1 + 0xE);
+    buf.f6C = n1->width;
+    buf.f6E = n1->height;
     buf.f80 = 0xD;
     buf.f90 = 0x55;
     buf.f94 = 0x41;

@@ -1,7 +1,7 @@
 #include "global.h"
 #include "fragment44.h"
 extern void *D_8AF37030, *D_8AF35188, *D_8AF35174, *D_8AF35178; // PORT: declaration kept from the port branch (merge)
-extern void *D_8AF351A4; // PORT: declaration kept from the port branch (merge)
+// PORT: D_8AF351A4 is declared in fragment44.h // PORT: declaration kept from the port branch (merge)
 // PORT: D_8AF3517C is declared in a header
 // PORT: D_8AF3518C is declared in a header
 // PORT: D_8AF3517C is declared in a header
@@ -445,11 +445,11 @@ void func_8AF1A2B8(void *arg0)
   }
   if ((((s32) vA) < 0xBE) || (vA == 0xFF))
   {
-    *((u16 *) (((u8 *) D_8AF3518C) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF3518C) + 2))) & 0xFFFE);
-    *((u16 *) (((u8 *) D_8AF35190) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF35190) + 2))) & 0xFFFD);
-    *((u16 *) (((u8 *) D_8AF35194) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF35194) + 2))) & 0xFFFD);
-    *((u16 *) (((u8 *) D_8AF3519C) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF3519C) + 2))) | 1);
-    *((u16 *) (((u8 *) D_8AF351A0) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF351A0) + 2))) & 0xFFFE);
+    D_8AF3518C->status = (u16) ((D_8AF3518C->status) & 0xFFFE);
+    D_8AF35190->status = (u16) ((D_8AF35190->status) & 0xFFFD);
+    D_8AF35194->status = (u16) ((D_8AF35194->status) & 0xFFFD);
+    D_8AF3519C->status = (u16) ((D_8AF3519C->status) | 1);
+    D_8AF351A0->status = (u16) ((D_8AF351A0->status) & 0xFFFE);
   }
   else
   {
@@ -457,13 +457,13 @@ void func_8AF1A2B8(void *arg0)
     if (!D_8AF35194)
     {
     }
-    *((u16 *) (((u8 *) D_8AF3519C) + 2)) = (u16) ((*((u16 *) (((u8 *) new_var) + 2))) & 0xFFFE);
-    *((u16 *) (((u8 *) D_8AF351A0) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF351A0) + 2))) | 1);
-    *((s16 *) (((u8 *) D_8AF35194) + 0x30)) = 6;
-    *((s16 *) (((u8 *) D_8AF35194) + 0x32)) = (s16) (vB - 1);
-    *((u16 *) (((u8 *) D_8AF3518C) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF3518C) + 2))) | 1);
-    *((u16 *) (((u8 *) D_8AF35190) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF35190) + 2))) | 2);
-    *((u16 *) (((u8 *) D_8AF35194) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF35194) + 2))) | 2);
+    D_8AF3519C->status = (u16) ((*((u16 *) (((u8 *) new_var) + 2))) & 0xFFFE);
+    D_8AF351A0->status = (u16) ((D_8AF351A0->status) | 1);
+    UI_TEXT(D_8AF35194)->archive = 6;
+    UI_TEXT(D_8AF35194)->entry = (s16) (vB - 1);
+    D_8AF3518C->status = (u16) ((D_8AF3518C->status) | 1);
+    D_8AF35190->status = (u16) ((D_8AF35190->status) | 2);
+    D_8AF35194->status = (u16) ((D_8AF35194->status) | 2);
     *((u8 *) (((u8 *) (&D_8AF357B6)) + 0)) = func_80062D5C(vB);
     *((u8 *) (((u8 *) (&D_8AF357B6)) + 1)) = func_80062E10(vB);
     vC = func_80062DD4(vB);
@@ -494,14 +494,14 @@ void func_8AF1A2B8(void *arg0)
   {
     case 0:
       func_8004C54C(0x3D, (s32) (&D_8AF354A8));
-      *((s16 *) (((u8 *) D_8AF35184) + 0x30)) = 0x3B;
-      *((s16 *) (((u8 *) D_8AF35184) + 0x32)) = 0xD9;
+      UI_TEXT(D_8AF35184)->archive = 0x3B;
+      UI_TEXT(D_8AF35184)->entry = 0xD9;
       break;
 
     case 2:
       func_8004C54C(0x43, (s32) (&D_8AF354A8));
-      *((s16 *) (((u8 *) D_8AF35184) + 0x30)) = 0x3B;
-      *((s16 *) (((u8 *) D_8AF35184) + 0x32)) = 0xDA;
+      UI_TEXT(D_8AF35184)->archive = 0x3B;
+      UI_TEXT(D_8AF35184)->entry = 0xDA;
       break;
 
   }
@@ -512,18 +512,18 @@ void func_8AF1A2B8(void *arg0)
   *((s16 *) (0x32 + ((u8 *) D_8AF3517C))) = 0xD1;
   if (D_8AF34D70 == 3)
   {
-    *((u16 *) (((u8 *) D_8AF35198) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF35198) + 2))) | 2);
+    D_8AF35198->status = (u16) ((D_8AF35198->status) | 2);
     if (func_8AF19BA0((s32) vA) != 0)
     {
-      *((s16 *) (((u8 *) D_8AF35198) + 0x32)) = 0x113;
+      UI_TEXT(D_8AF35198)->entry = 0x113;
       if (func_8AF00020() == 0)
       {
-        *((u16 *) (((u8 *) D_8AF35198) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF35198) + 2))) & 0xFFFD);
+        D_8AF35198->status = (u16) ((D_8AF35198->status) & 0xFFFD);
       }
     }
     else
     {
-      *((s16 *) (((u8 *) D_8AF35198) + 0x32)) = 0x111;
+      UI_TEXT(D_8AF35198)->entry = 0x111;
     }
   }
 }
@@ -560,12 +560,12 @@ extern void *D_8AF37074, *D_8AF37078;
 void func_8AF1A764(void) {
     s32 i;
     s32 pad; // FAKE: unused; reserves the stack slot that puts the er-slot handles at 0x38-0x44.
-    s32 page;
+    UiNode *page;
     s16 visible;
-    s32 ers0;
-    s32 ers1;
-    s32 ers2;
-    s32 ers3;
+    UiNode *ers0;
+    UiNode *ers1;
+    UiNode *ers2;
+    UiNode *ers3;
     u8 *p;
 
     func_8004C4B0(8);
@@ -608,14 +608,14 @@ void func_8AF1A764(void) {
         }
     }
     D_8AF35184 = (void *)func_8AC06D8C(page, 0x7469746C);
-    *(s16 *)((u8 *)D_8AF35184 + 0x30) = 0x3B;
-    *(s16 *)((u8 *)D_8AF35184 + 0x32) = 0xD9;
+    UI_TEXT(D_8AF35184)->archive = 0x3B;
+    UI_TEXT(D_8AF35184)->entry = 0xD9;
     D_8AF37030 = (void *)func_8AC06D8C(page, 0x626F6F6B);
     D_8AF35188 = (void *)func_8AC06D8C(page, 0x62756E32);
-    *(u16 *)((u8 *)D_8AF35188 + 2) &= 0xFFFD;
+    D_8AF35188->status &= 0xFFFD;
     D_8AF3517C = (void *)func_8AC06D8C(page, 0x736C6966);
-    *(s16 *)((u8 *)D_8AF3517C + 0x30) = 0x3B;
-    *(s16 *)((u8 *)D_8AF3517C + 0x32) = 0xD1;
+    UI_TEXT(D_8AF3517C)->archive = 0x3B;
+    UI_TEXT(D_8AF3517C)->entry = 0xD1;
     D_8AF35174 = (void *)func_8AC06D8C(page, 0x6974656D);
     D_8AF35178 = (void *)func_8AC06D8C(page, 0x62756E5F);
     func_8004E308(D_8AF35174, (s32 *)func_8AC02898, (s32 *)&D_8AF355A8);
@@ -624,13 +624,13 @@ void func_8AF1A764(void) {
     D_8AF35190 = (void *)func_8AC06D8C(page, 0x74797065);
     D_8AF35194 = (void *)func_8AC06D8C(page, 0x775F685F);
     D_8AF35198 = (void *)func_8AC06D8C(page, 0x635F6D67);
-    *(s16 *)((u8 *)D_8AF35198 + 0x30) = 0x3B;
+    UI_TEXT(D_8AF35198)->archive = 0x3B;
     switch (D_8AF34D70) {
     case 2:
-        *(s16 *)((u8 *)D_8AF35198 + 0x32) = 0x112;
+        UI_TEXT(D_8AF35198)->entry = 0x112;
         break;
     case 3:
-        *(s16 *)((u8 *)D_8AF35198 + 0x32) = 0x111;
+        UI_TEXT(D_8AF35198)->entry = 0x111;
         break;
     }
     D_8AF3519C = (void *)func_8AC06D8C(page, 0x70696330);
@@ -638,12 +638,12 @@ void func_8AF1A764(void) {
     D_8AF351A4 = (void *)func_8AC06D8C(page, 0x70696363);
     func_8004E308(D_8AF3519C, (s32 *)func_8AC03C28, (s32 *)D_8AF351A4);
     func_8004E308(D_8AF351A0, (s32 *)func_8AC03C28, (s32 *)D_8AF351A4);
-    *(u16 *)((u8 *)D_8AF3519C + 2) &= 0xFFFE;
-    *(u16 *)((u8 *)D_8AF351A0 + 2) &= 0xFFFE;
+    D_8AF3519C->status &= 0xFFFE;
+    D_8AF351A0->status &= 0xFFFE;
     D_8AF35180 = (u8 *)func_8AC06D8C(page, 0x69745F77);
-    D_8AF357A8 = *(s16 *)(D_8AF35180 + 8);
-    D_8AF357AA = *(s16 *)(D_8AF35180 + 0xA);
-    visible = *(s16 *)(D_8AF35180 + 0xE) / 20 - 1;
+    D_8AF357A8 = D_8AF35180->x;
+    D_8AF357AA = D_8AF35180->y;
+    visible = D_8AF35180->height / 20 - 1;
     func_8AC05ED4(page, 0x79615F75, &D_8AF35058);
     func_8AC05ED4(page, 0x79615F73, &D_8AF350D0);
     D_8AF37074 = (void *)func_8AC06D8C(page, 0x725F6C5F);
@@ -700,12 +700,12 @@ s16 func_8AF1AE30(void) {
     prevRow = D_8AF357AE;
     func_8AC007FC();
     if (D_8AF2BDDC >= 3) {
-        *(u16 *)((u8 *)D_8AF37030 + 2) &= ~2;
+        D_8AF37030->status &= ~2;
         for (i = 0; i < 15; i++) {
-            *(u16 *)((u8 *)D_8AF37038[i] + 2) &= ~2;
+            D_8AF37038[i]->status &= ~2;
         }
-        *(u16 *)((u8 *)D_8AF37074 + 2) &= ~1;
-        *(u16 *)((u8 *)D_8AF37078 + 2) &= ~1;
+        D_8AF37074->status &= ~1;
+        D_8AF37078->status &= ~1;
     }
     ret = 20;
     if (scroll->dir != 0) {
@@ -817,10 +817,10 @@ void func_8AF1B23C(void) {
     u8 temp_v1_2;
 
     sp42 = ((s32)(D_8AF36F28 - 1) / 4) + 1;
-    left = *(s16 *)(D_8AF35180 + 8) - 3;
-    right = *(s16 *)(D_8AF35180 + 12) + *(s16 *)(D_8AF35180 + 8);
-    bottom = *(s16 *)(D_8AF35180 + 14) + *(s16 *)(D_8AF35180 + 10);
-    func_8AC0077C(left, *(s16 *)(D_8AF35180 + 10), right, bottom);
+    left = D_8AF35180->x - 3;
+    right = D_8AF35180->width + D_8AF35180->x;
+    bottom = D_8AF35180->height + D_8AF35180->y;
+    func_8AC0077C(left, D_8AF35180->y, right, bottom);
     func_800498C4();
     func_800496A4(4, 0);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
@@ -833,7 +833,7 @@ void func_8AF1B23C(void) {
                 break;
             }
             if ((temp_v1_2 != 0xFFU) && ((*D_8AF357C2_ptr - 2) < var_s2) && (var_s2 < (*D_8AF357C2_ptr + 11))) {
-                func_800495BC(*(s16 *)(D_8AF35180 + 8) + (var_s0 * 130) + 6, ((*(s16 *)(D_8AF35180 + 10) + (var_s2 * 20)) - *(s16 *)&D_8AF357C0) + 4, *(s32 *)(var_s1 + 4));
+                func_800495BC(D_8AF35180->x + (var_s0 * 130) + 6, ((D_8AF35180->y + (var_s2 * 20)) - *(s16 *)&D_8AF357C0) + 4, *(s32 *)(var_s1 + 4));
             }
         }
     }
@@ -860,17 +860,17 @@ void func_8AF1B4D0(u8 *arg0, s32 arg1, s32 arg2) {
 
 extern void func_8AF1B4D0(u8 *, s32, s32);
 void func_8AF1B4DC(void) {
-    *(u16 *)(D_8AF371F4 + 2) &= 0xFFFE;
-    *(u16 *)(D_8AF371F8 + 2) &= 0xFFFE;
+    D_8AF371F4->status &= 0xFFFE;
+    D_8AF371F8->status &= 0xFFFE;
     func_8AF1B4D0(D_8AF37204, 0xC3A05AFF, 0xE1C38CFF);
     func_8AF1B4D0(D_8AF37208, 0xC3A05AFF, 0xE1C38CFF);
     switch (D_8AF3720C) {
     case 0:
-        *(u16 *)(D_8AF371F4 + 2) |= 1;
+        D_8AF371F4->status |= 1;
         func_8AF1B4D0(D_8AF37204, 0xFFFF00FF, 0xFFFF00FF);
         break;
     case 1:
-        *(u16 *)(D_8AF371F8 + 2) |= 1;
+        D_8AF371F8->status |= 1;
         func_8AF1B4D0(D_8AF37208, 0xFFFF00FF, 0xFFFF00FF);
         break;
     }
@@ -891,7 +891,7 @@ void func_8AF1B5D4(void) {
 extern s32 func_8AF013D8(s32, void *);
 
 void func_8AF1B5E0(void) {
-    s32 page;
+    UiNode *page;
 
     func_8AF00504(0x7A);
     func_8AF00504(0x35);
@@ -910,8 +910,8 @@ void func_8AF1B5E0(void) {
     page = func_8AF003A8(0x35);
     func_8AC02C80(page, 0x74697431, 0x74697432, D_8AF37210);
     D_8AF3723C = (u8 *)func_8AC06D8C(page, 0x7469746C);
-    *(s16 *)(D_8AF3723C + 0x30) = 0x36;
-    *(s16 *)(D_8AF3723C + 0x32) = 0x10;
+    UI_TEXT(D_8AF3723C)->archive = 0x36;
+    UI_TEXT(D_8AF3723C)->entry = 0x10;
 }
 /* mkdraft:func_8AF1B5E0 end */
 

@@ -63,38 +63,38 @@ extern Hdr14_8AF09CF4 D_8AF2D2E8;
 
 
 void func_8AF09CF4(void) {
-    s32 page;
+    UiNode *page;
     s32 sel;
     s32 arg2;
     s32 arg3;
     ListConfig_8AF09CF4 config;
     u8 *list;
     u8 *dst; // FAKE: never read; reserves the 0x54 stack slot. Diff score 36 without it.
-    void *node_wi;
-    void *btn;
-    void *title;
+    UiNode *node_wi;
+    UiNode *btn;
+    UiNode *title;
 
     func_8AF00504(0x89);
     page = func_8AF003A8(0x89);
     func_8AC06E98(page);
     node_wi = func_8AC06D8C(page, 0x77695F31);
     title = func_8AC06D8C(page, 0x7469746C);
-    *(s16 *)((u8 *)title + 0x30) = 0x3B;
+    UI_TEXT(title)->archive = 0x3B;
     btn = func_8AC06D8C(page, 0x736C6966);
-    *(s16 *)((u8 *)btn + 0x30) = 0x3B;
-    *(s16 *)((u8 *)btn + 0x32) = 0x1C;
-    *(u16 *)((u8 *)btn + 2) &= 0xFFFD;
+    UI_TEXT(btn)->archive = 0x3B;
+    UI_TEXT(btn)->entry = 0x1C;
+    btn->status &= 0xFFFD;
     func_8AC02C80(page, 0x725F6C5F, 0x725F725F, &D_8AF2CC08);
     D_8AF2D268 = func_8AC06D8C(page, 0x6162746E);
     func_8AC05E40(page, 0x6162746E, &D_8AF2D270);
     func_8AC06400(&D_8AF2D270, D_8AF2D268);
     func_8AC05ED4(page, 0x79613175, &D_8AF2D168);
     func_8AC05ED4(page, 0x79613173, &D_8AF2D1E0);
-    arg2 = *(s16 *)((u8 *)node_wi + 8);
-    arg3 = *(s16 *)((u8 *)node_wi + 0xA);
+    arg2 = node_wi->x;
+    arg3 = node_wi->y;
     _bzero(&config, 0x504);
-    config.unk_00 = *(s16 *)((u8 *)node_wi + 0xC);
-    config.unk_02 = *(s16 *)((u8 *)node_wi + 0xE);
+    config.unk_00 = node_wi->width;
+    config.unk_02 = node_wi->height;
     config.unk_14 = 0xD;
     config.unk_24 = 0x55;
     config.unk_28 = 0x41;
@@ -117,16 +117,16 @@ void func_8AF09CF4(void) {
     switch (D_8AF2CB80) {
     case 0:
         func_8004C54C(0x3D, func_8004C874(0x3B, D_8AF2C9E0 + 0x12));
-        *(s16 *)((u8 *)title + 0x32) = 0xC4;
+        UI_TEXT(title)->entry = 0xC4;
         sel = func_8AF01718(D_8AF2BA90[0], D_8AF2C9E0);
         break;
     case 1:
         func_8004C54C(0x3D, func_8004C874(0xC, D_8AF263C4[D_8AF2C9E2]));
-        *(s16 *)((u8 *)title + 0x32) = 0xC3;
+        UI_TEXT(title)->entry = 0xC3;
         sel = func_8AF01718(&D_8AF2BAD0, D_8AF2C9E2);
         break;
     default:
-        *(s16 *)((u8 *)title + 0x32) = 0xC4;
+        UI_TEXT(title)->entry = 0xC4;
         sel = func_8AF01718(D_8AF2BA90[0], D_8AF2C9E0);
         break;
     }
@@ -138,7 +138,7 @@ void func_8AF09CF4(void) {
         D_8AF26938 = 0;
     }
     func_8004C594(2, *(s32 *)(list + 0x20));
-    *(u16 *)((u8 *)btn + 2) |= 2;
+    btn->status |= 2;
 }
 
 

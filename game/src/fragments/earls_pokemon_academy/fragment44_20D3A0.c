@@ -373,12 +373,12 @@ s32 func_8AF1F978(void) {
     u8 *buf;
 
     func_8AC00FFC(0x4649434E);
-    x = *(s16 *)(D_8AF3946C + 8);
-    y = *(s16 *)(D_8AF3946C + 0xA);
+    x = D_8AF3946C->x;
+    y = D_8AF3946C->y;
     buf = area;
     _bzero((s32 *)buf, 0x504);
-    *(s16 *)(buf + 0x0) = *(s16 *)(D_8AF3946C + 0xC);
-    *(s16 *)(buf + 0x2) = *(s16 *)(D_8AF3946C + 0xE);
+    *(s16 *)(buf + 0x0) = D_8AF3946C->width;
+    *(s16 *)(buf + 0x2) = D_8AF3946C->height;
     *(s16 *)(buf + 0x14) = 0xD;
     *(s32 *)(buf + 0x24) = 0x55;
     *(s32 *)(buf + 0x28) = 0x41;
@@ -399,25 +399,25 @@ s32 func_8AF1F978(void) {
     // are assigned here, and mode 3 leaves the 90/94 bit-0 bits clear.
     if (D_8AF39430 == 3) {
         func_8AF1F7B8();
-        *(u16 *)(D_8AF39488 + 2) &= ~2;
-        *(u16 *)(D_8AF3948C + 2) |= 2;
-        *(u16 *)(D_8AF39490 + 2) &= ~1;
-        *(u16 *)(D_8AF39494 + 2) &= ~1;
+        D_8AF39488->status &= ~2;
+        D_8AF3948C->status |= 2;
+        D_8AF39490->status &= ~1;
+        D_8AF39494->status &= ~1;
     } else if (D_8AF39430 == 0) {
         switch (D_8AF39228) {
         case 0:
             func_8AF1F7B8();
-            *(u16 *)(D_8AF39488 + 2) |= 2;
-            *(u16 *)(D_8AF3948C + 2) &= ~2;
-            *(u16 *)(D_8AF39490 + 2) &= ~1;
-            *(u16 *)(D_8AF39494 + 2) |= 1;
+            D_8AF39488->status |= 2;
+            D_8AF3948C->status &= ~2;
+            D_8AF39490->status &= ~1;
+            D_8AF39494->status |= 1;
             break;
         case 1:
             func_8AF1F5F0();
-            *(u16 *)(D_8AF39488 + 2) &= ~2;
-            *(u16 *)(D_8AF3948C + 2) |= 2;
-            *(u16 *)(D_8AF39490 + 2) |= 1;
-            *(u16 *)(D_8AF39494 + 2) &= ~1;
+            D_8AF39488->status &= ~2;
+            D_8AF3948C->status |= 2;
+            D_8AF39490->status |= 1;
+            D_8AF39494->status &= ~1;
             break;
         default:
             func_8AF1F5F0();
@@ -443,8 +443,8 @@ void func_8AF1FC80(void) {
   }
 
 
-extern s32 D_8AF39498;
-extern s32 D_8AF39510;
+// PORT: D_8AF39498 is declared in fragment44.h
+// PORT: D_8AF39510 is declared in fragment44.h
 extern s32 D_8AF2BE60;
 // PORT: func_8AF00504 is declared in fragment44.h
 // PORT: func_8AF003A8 is declared in fragment44.h
@@ -456,15 +456,15 @@ extern s32 D_8AF2BE60;
 extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 // PORT: func_8004C54C is declared in port_types.h
 void func_8AF1FCA4(void) {
-    u8 *root;
+    UiNode *root;
     s32 pad0[1]; // FAKE
     s32 x;
     s32 y;
     u8 buf[0x504];
-    u8 *slif;
+    UiNode *slif;
     u8 *pb;
-    u8 *osu;
-    u8 *mesu;
+    UiNode *osu;
+    UiNode *mesu;
     s32 pad2[2]; // FAKE
 
     D_8AF39228 = 0;
@@ -500,9 +500,9 @@ void func_8AF1FCA4(void) {
     D_8AF39488 = func_8AC06D8C(root, 0x706C7331);
     D_8AF3948C = func_8AC06D8C(root, 0x706C7332);
     slif = func_8AC06D8C(root, 0x736C6966);
-    *(s16 *)(slif + 0x30) = 0x3B;
-    *(s16 *)(slif + 0x32) = 0x105;
-    *(u16 *)(slif + 2) &= ~2;
+    UI_TEXT(slif)->archive = 0x3B;
+    UI_TEXT(slif)->entry = 0x105;
+    slif->status &= ~2;
     func_8AC02C80(root, 0x725F6C5F, 0x725F725F, D_8AF39438);
     func_8AC05ED4(root, 0x635F755F, (u8 *)&D_8AF39498);
     func_8AC05ED4(root, 0x635F6C5F, (u8 *)&D_8AF39510);
@@ -516,7 +516,7 @@ void func_8AF1FCA4(void) {
     case 0x21:
     case 0x22:
         D_8AF39430 = 1;
-        *(s16 *)(slif + 0x32) = 0x106;
+        UI_TEXT(slif)->entry = 0x106;
         break;
     case 0xEE:
     case 0xF1:
@@ -528,7 +528,7 @@ void func_8AF1FCA4(void) {
     case 0x1E:
     case 0x1F:
         D_8AF39430 = 2;
-        *(s16 *)(slif + 0x32) = 0x107;
+        UI_TEXT(slif)->entry = 0x107;
         break;
     case 0xE9:
     case 0x51:
@@ -540,9 +540,9 @@ void func_8AF1FCA4(void) {
     case 0x84:
     case 0x89:
         D_8AF39430 = 3;
-        *(s16 *)(slif + 0x32) = 0x108;
-        *(s16 *)(mesu + 0x32) = 0xFB;
-        *(s16 *)(osu + 0x32) = 0xFB;
+        UI_TEXT(slif)->entry = 0x108;
+        UI_TEXT(mesu)->entry = 0xFB;
+        UI_TEXT(osu)->entry = 0xFB;
         break;
     default:
         D_8AF39430 = 0;
@@ -550,53 +550,53 @@ void func_8AF1FCA4(void) {
     }
     switch (D_8AF39430) {
     case 0:
-        *(u16 *)(D_8AF39478 + 2) |= 1;
-        *(u16 *)(D_8AF3947C + 2) |= 1;
-        *(u16 *)(D_8AF39480 + 2) &= ~1;
-        *(u16 *)(D_8AF39484 + 2) &= ~1;
-        *(u16 *)(D_8AF39464 + 2) |= 1;
-        *(u16 *)(D_8AF39468 + 2) |= 1;
-        *(u16 *)(D_8AF39470 + 2) &= ~1;
-        *(u16 *)(D_8AF39474 + 2) &= ~1;
+        D_8AF39478->status |= 1;
+        D_8AF3947C->status |= 1;
+        D_8AF39480->status &= ~1;
+        D_8AF39484->status &= ~1;
+        D_8AF39464->status |= 1;
+        D_8AF39468->status |= 1;
+        D_8AF39470->status &= ~1;
+        D_8AF39474->status &= ~1;
         break;
     case 1:
-        *(u16 *)(D_8AF39488 + 2) &= ~1;
-        *(u16 *)(D_8AF39490 + 2) &= ~1;
-        *(u16 *)(D_8AF39494 + 2) &= ~1;
-        *(u16 *)(D_8AF39478 + 2) &= ~1;
-        *(u16 *)(D_8AF3947C + 2) &= ~1;
-        *(u16 *)(D_8AF39480 + 2) &= ~1;
-        *(u16 *)(D_8AF39484 + 2) |= 1;
-        *(u16 *)(D_8AF39464 + 2) &= ~1;
-        *(u16 *)(D_8AF39468 + 2) &= ~1;
-        *(u16 *)(D_8AF39470 + 2) &= ~1;
-        *(u16 *)(D_8AF39474 + 2) |= 1;
+        D_8AF39488->status &= ~1;
+        D_8AF39490->status &= ~1;
+        D_8AF39494->status &= ~1;
+        D_8AF39478->status &= ~1;
+        D_8AF3947C->status &= ~1;
+        D_8AF39480->status &= ~1;
+        D_8AF39484->status |= 1;
+        D_8AF39464->status &= ~1;
+        D_8AF39468->status &= ~1;
+        D_8AF39470->status &= ~1;
+        D_8AF39474->status |= 1;
         break;
     case 2:
-        *(u16 *)(D_8AF39488 + 2) &= ~1;
-        *(u16 *)(D_8AF39490 + 2) &= ~1;
-        *(u16 *)(D_8AF39494 + 2) &= ~1;
-        *(u16 *)(D_8AF39478 + 2) &= ~1;
-        *(u16 *)(D_8AF3947C + 2) &= ~1;
-        *(u16 *)(D_8AF39480 + 2) |= 1;
-        *(u16 *)(D_8AF39484 + 2) &= ~1;
-        *(u16 *)(D_8AF39464 + 2) &= ~1;
-        *(u16 *)(D_8AF39468 + 2) &= ~1;
-        *(u16 *)(D_8AF39470 + 2) |= 1;
-        *(u16 *)(D_8AF39474 + 2) &= ~1;
+        D_8AF39488->status &= ~1;
+        D_8AF39490->status &= ~1;
+        D_8AF39494->status &= ~1;
+        D_8AF39478->status &= ~1;
+        D_8AF3947C->status &= ~1;
+        D_8AF39480->status |= 1;
+        D_8AF39484->status &= ~1;
+        D_8AF39464->status &= ~1;
+        D_8AF39468->status &= ~1;
+        D_8AF39470->status |= 1;
+        D_8AF39474->status &= ~1;
         break;
     case 3:
-        *(u16 *)(D_8AF39488 + 2) &= ~1;
-        *(u16 *)(D_8AF39490 + 2) &= ~1;
-        *(u16 *)(D_8AF39494 + 2) &= ~1;
-        *(u16 *)(D_8AF39478 + 2) &= ~1;
-        *(u16 *)(D_8AF3947C + 2) &= ~1;
-        *(u16 *)(D_8AF39480 + 2) &= ~1;
-        *(u16 *)(D_8AF39484 + 2) |= 1;
-        *(u16 *)(D_8AF39464 + 2) &= ~1;
-        *(u16 *)(D_8AF39468 + 2) &= ~1;
-        *(u16 *)(D_8AF39470 + 2) &= ~1;
-        *(u16 *)(D_8AF39474 + 2) |= 1;
+        D_8AF39488->status &= ~1;
+        D_8AF39490->status &= ~1;
+        D_8AF39494->status &= ~1;
+        D_8AF39478->status &= ~1;
+        D_8AF3947C->status &= ~1;
+        D_8AF39480->status &= ~1;
+        D_8AF39484->status |= 1;
+        D_8AF39464->status &= ~1;
+        D_8AF39468->status &= ~1;
+        D_8AF39470->status &= ~1;
+        D_8AF39474->status |= 1;
         break;
     }
     func_8004C54C(0x19, func_8004B7A4(*(s16 *)&D_8AF2D302));
@@ -642,18 +642,18 @@ void func_8AF1FCA4(void) {
         _bzero(buf, 0x504);
         pb = buf;
         if (D_8AF39430 == 2) {
-            x = *(s16 *)(D_8AF39470 + 8);
-            y = *(s16 *)(D_8AF39470 + 0xA);
-            *(s16 *)(pb + 0x0) = *(s16 *)(D_8AF39470 + 0xC);
-            *(s16 *)(pb + 0x2) = *(s16 *)(D_8AF39470 + 0xE);
+            x = D_8AF39470->x;
+            y = D_8AF39470->y;
+            *(s16 *)(pb + 0x0) = D_8AF39470->width;
+            *(s16 *)(pb + 0x2) = D_8AF39470->height;
             *(s32 *)(pb + 0x2C) = 1;
             *(s16 *)(pb + 0x3C) = 1;
             p = D_8AF27970 + 0xF84;
         } else {
-            x = *(s16 *)(D_8AF39468 + 8);
-            y = *(s16 *)(D_8AF39468 + 0xA);
-            *(s16 *)(pb + 0x0) = *(s16 *)(D_8AF39468 + 0xC);
-            *(s16 *)(pb + 0x2) = *(s16 *)(D_8AF39468 + 0xE);
+            x = D_8AF39468->x;
+            y = D_8AF39468->y;
+            *(s16 *)(pb + 0x0) = D_8AF39468->width;
+            *(s16 *)(pb + 0x2) = D_8AF39468->height;
             *(s32 *)(pb + 0x2C) = 2;
             *(s16 *)(pb + 0x3C) = 3;
             p = D_8AF27970 + 0xA58;
@@ -676,7 +676,7 @@ void func_8AF1FCA4(void) {
         *(s16 *)(p + 0x40) = 2;
         func_8AF1F978();
     }
-    *(u16 *)(slif + 2) |= 2;
+    slif->status |= 2;
 }
 
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
@@ -702,8 +702,8 @@ M2C_UNK func_8AF00130(M2C_UNK);                     /* extern */
 s32 func_8AF0326C(u8 *);                          /* extern */
 M2C_UNK func_8AF1F978();                            /* extern */
 
-extern M2C_UNK D_8AF39498;
-extern M2C_UNK D_8AF39510;
+// PORT: D_8AF39498 is declared in fragment44.h
+// PORT: D_8AF39510 is declared in fragment44.h
 extern M2C_UNK D_8AF39588;
 
 s16 func_8AF2078C(void) {
@@ -748,8 +748,8 @@ s16 func_8AF2078C(void) {
 /* PORT: func_8AC05F00 is declared in fragment43.h */                       /* extern */
 /* PORT: func_8AC0665C is declared in fragment43.h */                  /* extern */
 /* PORT: func_8AC0672C is declared in fragment43.h */                  /* extern */
-extern M2C_UNK D_8AF39498;
-extern M2C_UNK D_8AF39510;
+// PORT: D_8AF39498 is declared in fragment44.h
+// PORT: D_8AF39510 is declared in fragment44.h
 extern M2C_UNK D_8AF39588;
 
 void func_8AF208D0(void) {
