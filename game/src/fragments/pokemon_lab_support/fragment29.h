@@ -71,6 +71,8 @@ s16 func_8800230C(Fragment29Node *node);
 void func_8800254C(Fragment29Node *node);
 void func_88002640(Fragment29Node *arg0);
 void func_88002720(s16 *arg0, u16 arg1, F29TextMask *arg2);
+// Quicksort of n pointers (fragment29_16AA30.c). PORT: elements and comparator arguments are pointers.
+void func_88004B60(void **base, s32 n, s32 (*cmp)(void *, void *));
 s32 func_88002A08(u8 **arg0, u16 arg1, s32 arg2, s16 arg3);
 void func_88002EC0(s16 x, s16 y, u16 width, u16 height, u8 mode);
 u8 func_880032C4(void);

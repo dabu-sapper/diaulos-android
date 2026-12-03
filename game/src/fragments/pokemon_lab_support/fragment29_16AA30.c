@@ -12,7 +12,8 @@ void PointerList_SwapRange(void** arg0, void** arg1, s32 arg2) {
     }
 }
 
-s32* Sort_SelectMedianPointer(s32* arg0, s32* arg1, s32* arg2, s32 (*arg3)(s32, s32)) {
+// PORT: the elements are pointers and the comparator takes them as pointers (the N64 passed them as s32 words)
+void** Sort_SelectMedianPointer(void** arg0, void** arg1, void** arg2, s32 (*arg3)(void *, void *)) {
     return (arg3(*arg0, *arg1) < 0)   ? (arg3(*arg1, *arg2) < 0)   ? arg1
                                         : (arg3(*arg0, *arg2) < 0) ? arg2
                                                                    : arg0
@@ -26,7 +27,7 @@ s32* Sort_SelectMedianPointer(s32* arg0, s32* arg1, s32* arg2, s32 (*arg3)(s32, 
 // three-way partition, PointerList_SwapRange to move the equal runs to the middle, then
 // recursion on both parts (the compiled code turns the second call into a jump back to the
 // top). Same body as Pokemon Stadium 1 Sort_QuickSort (src/table_view.c there).
-void func_88004B60(void** base, s32 n, s32 (*cmp)(s32, s32)) {
+void func_88004B60(void** base, s32 n, s32 (*cmp)(void *, void *)) {
     void** sp8C;
     s32 temp_s2;
     void* temp_s4;
@@ -73,11 +74,11 @@ void func_88004B60(void** base, s32 n, s32 (*cmp)(s32, s32)) {
         var_a2 = (base + n) - 1;
         if (n > 40) {
             temp_v0_2 = n / 8;
-            var_s2 = (void**)Sort_SelectMedianPointer((s32*)base, (s32*)(base + temp_v0_2), (s32*)(base + temp_v0_2 * 2), cmp);
-            sp8C = (void**)Sort_SelectMedianPointer((s32*)(sp8C - temp_v0_2), (s32*)sp8C, (s32*)(sp8C + temp_v0_2), cmp);
-            var_a2 = (void**)Sort_SelectMedianPointer((s32*)(var_a2 - temp_v0_2 * 2), (s32*)(var_a2 - temp_v0_2), (s32*)var_a2, cmp);
+            var_s2 = Sort_SelectMedianPointer(base, base + temp_v0_2, base + temp_v0_2 * 2, cmp);
+            sp8C = Sort_SelectMedianPointer(sp8C - temp_v0_2, sp8C, sp8C + temp_v0_2, cmp);
+            var_a2 = Sort_SelectMedianPointer(var_a2 - temp_v0_2 * 2, var_a2 - temp_v0_2, var_a2, cmp);
         }
-        sp8C = (void**)Sort_SelectMedianPointer((s32*)var_s2, (s32*)sp8C, (s32*)var_a2, cmp);
+        sp8C = Sort_SelectMedianPointer(var_s2, sp8C, var_a2, cmp);
     }
 
     temp_s4 = *sp8C;

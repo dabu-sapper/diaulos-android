@@ -73,13 +73,6 @@ void StorageList_BuildPointers(s32 detect_marker) {
 
 struct MemPool3A00;
 // PORT: mem_pool_alloc is declared in main_pool.h
-typedef struct {
-    s32 references[3];
-    u8 count;
-    u8 unk_0D[3];
-    u8 entries[8][68];
-} EntryCache186690;
-extern EntryCache186690 *D_882347C4;
 extern u8 *D_882345F4;
 extern u32 D_882347B4;
 // PORT: func_800718B8 is declared in port_types.h
@@ -102,12 +95,12 @@ void StorageList_Initialize(struct MemPool3A00 *pool) {
     D_882347B8[0] = 1;
     D_882347B8[1] = 2;
     D_882347B8[2] = 0;
-    D_882347C4 = mem_pool_alloc(pool, sizeof(EntryCache186690));
-    D_882347C4->references[0] = func_800718B8(0);
-    D_882347C4->references[1] = func_800718B8(7);
-    D_882347C4->references[2] = func_800718B8(12);
+    D_882347C4 = mem_pool_alloc(pool, sizeof(LabRulesCache));
+    D_882347C4->builtin[0] = func_800718B8(0);
+    D_882347C4->builtin[1] = func_800718B8(7);
+    D_882347C4->builtin[2] = func_800718B8(12);
     handle = func_8006218C(24, 0, 0, 0);
-    D_882347C4->count = Deck_ReadEntries(D_882347C4->entries[0], 8, handle);
+    D_882347C4->count = Deck_ReadEntries((u8 *)D_882347C4->custom, 8, handle);
     func_80062304(handle);
 }
 
@@ -247,13 +240,13 @@ s32 func_8821BA34(u16 arg0, void *arg1) {
             if (match != 252) {
                 switch (*(s32 *)((u8 *)&D_88234758 + 24)) {
                 case 0: case 1: case 2:
-                    state = (u8 *)D_882347C4->references[*(s32 *)((u8 *)&D_88234758 + 24)];
+                    state = (u8 *)D_882347C4->builtin[*(s32 *)((u8 *)&D_88234758 + 24)];
                     break;
                 default:
-                    state = D_882347C4->entries[*(s32 *)((u8 *)&D_88234758 + 24) - 3];
+                    state = (u8 *)&D_882347C4->custom[*(s32 *)((u8 *)&D_88234758 + 24) - 3];
                     break;
                 }
-                result = func_80071CD0((u8 *)(state + 20), match - 1);
+                result = func_80071CD0(((BattleRules *)state)->allowed, match - 1);
             }
         }
         break;

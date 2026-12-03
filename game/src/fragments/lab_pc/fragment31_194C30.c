@@ -20,17 +20,17 @@ extern void Util_Free(void *);
 
 void func_882219D8(void) {
     Input_SetRepeatController(D_80087200);
-    D_880068B4 = (D_88234830->unk_130);
-    if ((D_88234830->unk_12D) == 1) {
-        D_8823474A = (D_88234830->unk_2C);
+    D_880068B4 = (D_88234830->reopenList);
+    if ((D_88234830->sub) == 1) {
+        D_8823474A = (D_88234830->menu.selected);
     }
     Util_Free(D_88234830);
 }
 
 void func_88221A34(s32 (*arg0)()) {
-    func_88004990(*(*(u8 **)((u8 *)D_88234830 + 0)), 0);
+    func_88004990(D_88234830->window->id, 0);
     D_880068B8 = 1;
-    (D_88234830->unk_130) = 0;
+    (D_88234830->reopenList) = 0;
     arg0();
 }
 
@@ -40,7 +40,7 @@ void func_88221A8C(s32 arg0, s32 arg1) {
     func_8821C2F4();
     func_8821B714(arg0, arg1);
     func_8800225C(D_88006880, 0, 0);
-    func_88004990(**(u8 **)D_88234830, 0);
+    func_88004990(D_88234830->window->id, 0);
     D_880068B8 = 1;
 }
 
@@ -50,24 +50,24 @@ extern void func_8821C0B0(void);
 
 void func_88221AF0(void) {
     func_8821C2F4();
-    if ((D_88234830->unk_12D == 1) && (D_88234830->unk_2C == 7)) {
+    if ((D_88234830->sub == 1) && (D_88234830->menu.selected == 7)) {
         func_8821B438();
-    } else if ((D_88234830->unk_12C == 0) && (D_88234830->unk_12D == 3)) {
-        func_8821B758(*(u8 *)((u8 *)D_88234830 + 0x2D));
-        func_8821B980(0x40, ((s32 *)((u8 *)D_88234830 + 0x120))[D_88234830->unk_2C]);
-    } else if ((D_88234830->unk_12C == 3) && (D_88234830->unk_12D == 5)) {
-        func_8821B980(0x400, ((s32 *)((u8 *)D_88234830 + 0x120))[D_88234830->unk_2C]);
-    } else if ((D_88234830->unk_12C == 3) && (D_88234830->unk_12D == 6)) {
-        if (D_88234830->unk_2C == 0) {
-            func_8821B980(0x80, ((s32 *)((u8 *)D_88234830 + 0x120))[D_88234830->unk_2C]);
+    } else if ((D_88234830->mode == 0) && (D_88234830->sub == 3)) {
+        func_8821B758((u8)D_88234830->menu.selected /* PORT: the N64 read the low byte of the s16 at 0x2D */);
+        func_8821B980(0x40, D_88234830->enabled[D_88234830->menu.selected]);
+    } else if ((D_88234830->mode == 3) && (D_88234830->sub == 5)) {
+        func_8821B980(0x400, D_88234830->enabled[D_88234830->menu.selected]);
+    } else if ((D_88234830->mode == 3) && (D_88234830->sub == 6)) {
+        if (D_88234830->menu.selected == 0) {
+            func_8821B980(0x80, D_88234830->enabled[D_88234830->menu.selected]);
         } else {
-            D_88234768 = D_88234830->unk_2C;
-            func_8821B980(0x100, ((s32 *)((u8 *)D_88234830 + 0x120))[D_88234830->unk_2C]);
+            D_88234768 = D_88234830->menu.selected;
+            func_8821B980(0x100, D_88234830->enabled[D_88234830->menu.selected]);
         }
     }
     func_8821C0B0();
     func_8800225C(D_88006880, 0, 0);
-    func_88004990(**(u8 **)D_88234830, 0);
+    func_88004990(D_88234830->window->id, 0);
     D_880068B8 = 1;
 }
 
@@ -81,8 +81,8 @@ extern void func_88221A34(s32 (*arg0)());
 void func_88221C54(void) {
     if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
         func_800226C0(0x5C);
-        if (D_88234830->unk_12D == 1) {
-            switch (*(u16 *)(((u8 *)D_88234830) + 0x2C)) {
+        if (D_88234830->sub == 1) {
+            switch ((u16)D_88234830->menu.selected) {
             case 0:
                 func_88221A8C(12, 1);
                 break;
@@ -99,9 +99,9 @@ void func_88221C54(void) {
                 func_88221A34(func_8822A534);
                 break;
             case 5:
-                func_88004990(**(u8 **)D_88234830, 0);
+                func_88004990(D_88234830->window->id, 0);
                 D_880068B8 = 1;
-                D_88234830->unk_130 = 0;
+                D_88234830->reopenList = 0;
                 func_882206A0(0);
                 break;
             case 6:
@@ -112,9 +112,9 @@ void func_88221C54(void) {
                 break;
             }
         } else {
-            switch (D_88234830->unk_12C) {
+            switch (D_88234830->mode) {
             case 0:
-                switch (D_88234830->unk_12D) {
+                switch (D_88234830->sub) {
                 case 2:
                     func_88221A8C(14, 1);
                     break;
@@ -127,14 +127,14 @@ void func_88221C54(void) {
                 }
                 break;
             case 1:
-                if (D_88234830->unk_12D == 2 && D_88234830->unk_2C == 2) {
+                if (D_88234830->sub == 2 && D_88234830->menu.selected == 2) {
                     func_88221A34(func_88223120);
                 } else {
-                    func_88221A8C(D_88234830->unk_12D - 1, D_88234830->unk_2C);
+                    func_88221A8C(D_88234830->sub - 1, D_88234830->menu.selected);
                 }
                 break;
             case 3:
-                switch (D_88234830->unk_12D) {
+                switch (D_88234830->sub) {
                 case 2:
                     func_88221A8C(11, 1);
                     break;
@@ -142,10 +142,10 @@ void func_88221C54(void) {
                     func_88221A8C(15, 1);
                     break;
                 case 4:
-                    func_88221A8C(13, D_88234830->unk_2C);
+                    func_88221A8C(13, D_88234830->menu.selected);
                     break;
                 case 5:
-                    if (D_88234830->unk_2C == 0) {
+                    if (D_88234830->menu.selected == 0) {
                         func_88221A8C(16, 1);
                     } else {
                         func_88221AF0();
@@ -160,31 +160,19 @@ void func_88221C54(void) {
         }
     } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
         func_800226C0(0x48);
-        func_88004990(**(u8 **)D_88234830, 0);
+        func_88004990(D_88234830->window->id, 0);
         D_880068B8 = 1;
     } else {
-        func_88002720(((u8 *)D_88234830) + 0x2C, D_88234830->unk_10, ((u8 *)D_88234830) + 0x30);
+        func_88002720(&D_88234830->menu.selected, D_88234830->menu.count, &D_88234830->menu.mask);
     }
 }
 
 extern void LabPC_DrawSelectableTextList(void *, void *);
 void func_88221F28(void) {
-    LabPC_DrawSelectableTextList(*(void **)D_88234830, (u8 *)D_88234830 + 4);
+    LabPC_DrawSelectableTextList(D_88234830->window, &D_88234830->menu);
 }
 
-typedef struct {
-    void *unk0;
-    u8 menu[0x34];
-    void *items[8];
-    u8 flags[8];
-    u8 bufs[3][0x40];
-    s32 enabled[3];
-    s8 mode;
-    s8 sub;
-    u8 pad12E[2];
-    s32 unk130;
-} F31Menu;
-#define M31 ((F31Menu *)D_88234830)
+#define M31 D_88234830
 
 
 extern void func_882254B8(void);
@@ -216,7 +204,7 @@ void func_88221F54(s8 arg0, s8 arg1) {
     }
     flags = *(F31Flags *)D_88006020;
     cursor = 0;
-    D_88234830 = Util_Malloc(0x134);
+    D_88234830 = Util_Malloc(sizeof(*D_88234830)); // PORT: was 0x134
     M31->mode = arg0;
     M31->sub = arg1;
     if (arg1 == 1) {
@@ -316,11 +304,11 @@ void func_88221F54(s8 arg0, s8 arg1) {
             flags.unk4[1] = 1;
         }
     }
-    func_88002AA8(M31->menu, 0, (u8 **)M31->items, count, 8, 1, 6, 15, 16, 13, 16, 1, cursor, &flags);
-    idx = func_88004804(M31->menu, 0, func_88216D98(arg0, arg1), 0x93, 0, 1, 0xDC, 0xDC, 0xB4, func_88221C54,
+    func_88002AA8(&M31->menu, 0, (u8 **)M31->items, count, 8, 1, 6, 15, 16, 13, 16, 1, cursor, &flags);
+    idx = func_88004804(&M31->menu, 0, func_88216D98(arg0, arg1), 0x93, 0, 1, 0xDC, 0xDC, 0xB4, func_88221C54,
                         func_88221F28, func_882219B0, func_882219D8, 0, 0);
-    M31->unk0 = (u8 *)&D_8800ED50[idx];
+    M31->window = &D_8800ED50[idx];
     D_880068B4 = 0;
-    M31->unk130 = 1;
+    M31->reopenList = 1;
 }
 

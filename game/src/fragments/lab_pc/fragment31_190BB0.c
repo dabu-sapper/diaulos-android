@@ -784,7 +784,6 @@ s32 func_8821FFB4(u8 *arg0, u8 *arg1) {
 /* mkdraft:func_88220050 begin */
 extern u8 *func_88A00710(s32, s32);
 extern u32 func_88A007BC(s32);
-extern void func_88004B60(u8 *, s16, s32 (*)(u8 *, u8 *));
 
 
 void func_88220050(s32 arg0, u8 *arg1) {
@@ -854,13 +853,13 @@ next:
     } while (pass != 4);
     sp42 = ok;
     if ((func_8800005C() != 0) && ((arg0 == 0) || (arg0 == 1))) {
-        *(s32 *)((u8 *)D_882347F0 + 0x4A4) = (s32)&func_80073600;
+        ((unk_D_882347F0 *)D_882347F0)->unk_4A4 = func_80073600; // PORT: was an s32 store at 0x4A4
     } else {
-        *(s32 *)((u8 *)D_882347F0 + 0x4A4) = (s32)&func_800735A0;
+        ((unk_D_882347F0 *)D_882347F0)->unk_4A4 = func_800735A0; // PORT: was an s32 store at 0x4A4
     }
     temp_a1 = *(s16 *)(arg1 + 4);
     if (temp_a1 >= 2) {
-        func_88004B60(*(u8 **)arg1, temp_a1, func_8821FFB4);
+        func_88004B60(*(void ***)arg1, temp_a1, (s32 (*)(void *, void *))func_8821FFB4);
     }
 }
 /* mkdraft:func_88220050 end */
