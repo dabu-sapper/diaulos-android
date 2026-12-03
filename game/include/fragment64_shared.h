@@ -71,6 +71,22 @@ typedef struct F2684State {
     /* 0x10 */ MinigameModelSlot *tail;
 } F2684State;
 
+/* PORT: the pre-game countdown (D_87F11768 = &D_87F11770; func_87F00030 sets it up, func_87F006BC steps it,
+ * func_87F0085C prints "%d" while count > 0 and "GO" at 0). 0x1C4 bytes on the N64; holds pointers, so typed. */
+typedef struct MinigameCountdown {
+    /* 0x000 */ s32 framesPerCount; // 20
+    /* 0x004 */ s32 timer;          // framesPerCount * 5, counted down
+    /* 0x008 */ s32 flags;          // bit 0: finished, bit 1: running
+    /* 0x00C */ s32 state;          // returned by func_87F006BC: 1 counting, 2 at one, 3 at "GO"
+    /* 0x010 */ s32 count;          // timer / framesPerCount
+    /* 0x014 */ f32 fraction;       // progress through the current count
+    /* 0x018 */ Gfx *countDL;       // drawn while count > 0 (func_87F003F8)
+    /* 0x01C */ Gfx *finalDL;       // drawn at count 0
+    /* 0x020 */ F2684State pool;    // one model slot
+    /* 0x034 */ MinigameModelSlot slots[1];
+    /* 0x1C0 */ void *geo;          // process_geo_layout(D_87F0F5B8)
+} MinigameCountdown;
+
 /* PORT: a twinkle (func_87F0328C, fragment64_325920): a pulsing six-pointed star glint drawn with texture file 147
  * entry 0 (32x32 IA8; the main-menu cursor trail uses the same texture). A slot's record. Its scalars stay at their N64 offsets, which
  * mini-games write directly (colours at 0x10, damping 0x18, velocity 0x20); the two pointers moved to the end.
