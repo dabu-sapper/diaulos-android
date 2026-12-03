@@ -160,7 +160,6 @@ void *func_80013C40(u32 devAddr, u32 size, s32 arg2, u8 *dmaIndexRef, s32 medium
 }
 
 
-extern u8 D_8011EBF0[];
 extern void *GbApu_Alloc(u8 *, s32);
 extern void *func_80010448(void *, s32);
 extern s32 func_800103C8(s32, s32);
@@ -551,7 +550,6 @@ s32 func_80014D64(s32 arg0) {
 // Same code as Majora's Mask AudioLoad_SyncLoad (src/audio/lib/load.c).
 extern s32 func_800124A4(s32, s32, s32);
 extern void *func_80010ABC(s32 tableType, s32 size, s32 cache, s32 id);// PORT: as defined in game/src/10BB0.c
-extern SoundFont *D_8011EA68;
 s32 func_80014E68(s32 arg0, s32 arg1, void *arg2) {
     u32 size;
     AudioTable *table;
@@ -697,7 +695,6 @@ s32 func_8001519C(s32 arg0) {
 // Drums keep isRelocated at 0x2, their tuned sample at 0x4 and envelope at 0xC; instruments keep
 // isRelocated, normalRangeLo and normalRangeHi at 0x0-0x2, envelope at 0x4 and tuned samples at
 // 0x8, 0x10 and 0x18; sound effects are 8-byte tuned samples.
-extern SoundFont *D_8011EA68;
 void func_80016B38(Sample **, u32, SampleBankRelocInfo *);
 void func_800151E0(s32 arg0, u32 *arg1, SampleBankRelocInfo *arg2) {
     void *sound_offset;
@@ -869,7 +866,6 @@ void func_80015664(s32 arg0, s32 arg1) { s32 value; func_80014E68(arg0, arg1, &v
 // Load status bytes are indexed by real table index: sequences at D_8011F258, fonts at
 // D_8011F1F4 and sample banks at D_8011F190. The completion message packs the caller's
 // value, table type, real index and load status into bytes 3 to 0.
-extern SoundFont *D_8011EA68;
 s32 func_80015684(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u32 size;
     AudioTable *table;
@@ -1387,12 +1383,6 @@ void func_80016624(s32 resetStatus) {
 }
 
 void func_80016748(BackgroundCopyRequest *asyncLoad, s32 resetStatus) {}
-
-// Same code as Majora's Mask AudioLoad_FinishAsyncLoad (src/audio/lib/load.c).
-// arg0 is a background copy request (see BackgroundCopyRequest below): status byte at 0x0, RAM
-// address at 0x4, completion message at 0x1C and completion queue at 0x20. The message packs the
-// table type, real table index and load status into bytes 2 to 0.
-extern SoundFont *D_8011EA68;
 void func_80016754(u8 *async_load) {
     u32 ret_msg = *(u32 *)(async_load + 0x1C);
     u32 font_id;
@@ -1735,7 +1725,6 @@ s32 func_80017224(void *arg0, s32 arg1, void **arg2) {
 }
 
 // Same code as Majora's Mask AudioLoad_GetSamplesForFont (src/audio/lib/load.c).
-extern SoundFont *D_8011EA68;
 s32 func_8001726C(s32 arg0, void **arg1) {
     s32 i;
     s32 num_samples = 0;

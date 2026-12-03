@@ -11,11 +11,9 @@ void* GeoNode_CreateContainer(void*, void*);
 
 
 extern void GeoNode_CreateModelPart(void *, u8 *, s32, u8 *, u8 *, u8 *); // PORT: void * where the definition takes a pointer
-extern u8 D_800948DC[];
 extern u8 D_800948E4[];
-extern u8 D_800948D0[];
 void func_841046E0(u8 *arg0) {
-    GeoNode_CreateModelPart(0, arg0, -1, D_800948D0, D_800948DC, D_800948E4);
+    GeoNode_CreateModelPart(0, arg0, -1, (u8 *)&D_800948D0, (u8 *)&D_800948DC, D_800948E4);
     func_80038F8C(D_84190030, arg0);
     arg0[1] &= 0xFFFE;
 }
@@ -86,7 +84,6 @@ void BattleAnim_SetModelAnimFrame(u8 *arg0, s16 arg1) {
     ModelAnim_SetFrame(arg0, arg1);
 }
 
-extern s32 D_8418CA20[];
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 void func_841048E0(u8 *arg0, s16 arg1) {
     func_8003F114(arg0, 0, -1, D_8418CA20[arg1]);
@@ -108,12 +105,10 @@ void func_841049B4(u8* arg0) {
 
 s32 BattleAnim_IsModelAnimComplete(u8 *arg0) { s32 result = 0; if (*(s32 *)(arg0 + 0x48) == 0) { result = 1; } return result; }
 
-extern u8 D_8418C958[];
 extern S1_Vec3f *GeoRender_FindAnchorPosition(u8 *object, s16 id, S1_Vec3f *out); // PORT: as defined in src/39C70.c
 extern void func_8411DCCC(u8 *arg0, f32 *arg1);
 extern s32 func_8411E1D4(s32 arg0);
 extern s32 func_8411E1F8(u8 *arg0);
-extern u8 *D_84193DD0;
 
 
 void func_84104A00(u8 *arg0) {

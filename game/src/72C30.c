@@ -321,7 +321,6 @@ void Minigame_ResetRoundPlayers(u8 *arg0) {
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 static const s16 D_800A5B00[] = { 1, 0, 3, 4, 6, 2, 5, 8, 10, 7, 9, 11 };
-extern u8 D_87F00000[];
 extern u8 D_81000000[];
 extern u8 fragment26_ROM_START[];
 extern u8 fragment27_ROM_START[];

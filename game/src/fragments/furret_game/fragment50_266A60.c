@@ -1,4 +1,5 @@
 #include "global.h"
+#include "controller.h" // PORT: D_800CE060 (was a local u8[])
 #include "geo.h" // PORT: the render globals
 #include "fragment50.h"
 #include "27590.h"
@@ -21,7 +22,6 @@ u8* Asset_LoadToSegment(s32, u8*, u8*, s32);
 void Gfx_FreeDisplayListBuffers(void);
 void Gfx_InitDisplayListBuffers(s32, s32);
 u8 StageContext_GetFadeMode(void);
-void func_80006148(void*);
 void func_80006158(void);
 // PORT: func_80008514 is declared in port_types.h
 void func_80008574(void);
@@ -44,7 +44,7 @@ void SceneMotion_ResolvePlayerContacts(void);
 
 
 
-extern void *D_8620E198;
+// PORT: D_8620E198 is declared in a header
 extern void *D_87F119DC;
 extern void func_862005B4(s32, s32, s32);
 void func_86200020(s32 arg0) {
@@ -87,7 +87,7 @@ void func_86200080(s32 arg0, u8 *arg1) {
 /* mkdraft:func_86200080 end */
 
 extern void func_86200080(s32, u8 *);
-extern void * D_8620E198;
+// PORT: D_8620E198 is declared in a header
 void func_862002A4(void) {
     s32 i;
     u8 *p;
@@ -105,7 +105,7 @@ void func_862002A4(void) {
 
 /* mkdraft:func_86200344 begin */
 extern Gfx *D_800D0510;
-extern void *D_8620E198;
+// PORT: D_8620E198 is declared in a header
 extern void GeoRender_ApplyMaterialState(void);
 
 void func_86200344(s32 arg0, s32 arg1) {
@@ -142,7 +142,7 @@ extern void func_87F0277C(void *);
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
 extern void * func_87F025B8(void *, void *);
-extern void * D_8620E198;
+// PORT: D_8620E198 is declared in a header
 void SceneMotion_CreateThreeModels(void) {
     s32 i;
     void *result;
@@ -206,7 +206,7 @@ void func_862006C8(void) {
 }
 
 extern void func_80038E14(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7);// PORT: as defined in game/src/38A00.c
-extern void *D_8620E198;
+// PORT: D_8620E198 is declared in a header
 s32 func_86200738(s32 arg0, s32 arg1) {
     func_80038E14(arg1, (*(s32 *)((u8 *)(D_8620E198) + (0x70))), (*(s32 *)((u8 *)(D_8620E198) + (0x74))), (*(s32 *)((u8 *)(D_8620E198) + (0x78))), (*(f32 *)((u8 *)(D_8620E198) + (0x7C))), (*(f32 *)((u8 *)(D_8620E198) + (0x80))), (*(f32 *)((u8 *)(D_8620E198) + (0x84))), 0);
     return 1;
@@ -318,7 +318,7 @@ s32 SceneCollision_TestBoundedPlaneHit(u8 *node, f32 *plane, f32 limit, f32 *fir
 }
 
 extern void func_800277F0(u32, void *);
-extern void * D_8620E198;
+// PORT: D_8620E198 is declared in a header
 void func_86200AD4(Candidate86200AD4Obj *arg0, Candidate86200AD4Obj1 *arg1, Vec3f *arg2, Vec3f *arg3, f32 arg4) {
     f32 temp_fv0;
     f32 temp_fv1;
@@ -483,7 +483,7 @@ void func_862014B8(s32 arg0, s32 arg1) {
 extern void *func_87F025B8(void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-extern void * D_8620E198;
+// PORT: D_8620E198 is declared in a header
 s32 func_8620157C(s32 arg0) {
     void *result; void *ptr; f32 scale;
     result = func_87F025B8((u8 *)D_8620E198 + 0xED88, (void *)func_8620148C);
@@ -499,7 +499,7 @@ s32 func_8620157C(s32 arg0) {
     return (s32)result;
 }
 
-extern void *D_8620E198;
+// PORT: D_8620E198 is declared in a header
 extern s32 func_8620157C(s32);
 extern void func_86201418(s32, s32, void *);
 void func_86201620(void) {
@@ -564,7 +564,7 @@ s32 SceneMotion_IsCrossXZNonnegative(f32 start_x, f32 start_z, f32 end_x, f32 en
 }
 
 /* mkdraft:func_862017F8 begin */
-extern void *D_8620E198;
+// PORT: D_8620E198 is declared in a header
 extern void *D_87F119DC;
 extern s32 SceneMotion_IsCrossXZNonnegative(f32, f32, f32, f32);
 
@@ -714,7 +714,7 @@ void func_86201DE4(s32 arg0, s32 arg1) {
 extern void *func_87F025B8(void *, void *);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-extern void *D_8620E198;
+// PORT: D_8620E198 is declared in a header
 
 void func_86201E70(s32 arg0) {
     void *data;
@@ -862,7 +862,7 @@ void func_8620218C(void *a0, void *a1) {
     }
 }
 
-extern void * D_8620E198;
+// PORT: D_8620E198 is declared in a header
 void func_86202574(void) {
     void *outer;
     void *inner;
@@ -905,7 +905,7 @@ void func_862025E0(void) {
     }
 }
 
-extern void *D_8620E198;
+// PORT: D_8620E198 is declared in a header
 
 // Fills word +0xC of records that func_862028F0 marks with 0x20000000. That function
 // stores 0x10000000 in the first word of a record when the record's bit is set in the byte
@@ -978,7 +978,7 @@ void func_862026C8(void) {
 }
 
 /* mkdraft:func_862028F0 begin */
-extern u8 D_86208F28[];
+// PORT: D_86208F28 is declared in a header
 
 // Initializes the four 24-byte slots at D_8620E198 + 0x73BBC. The word at slot +0x0 is
 // 0x10000000 when the slot's bit is set in the byte at +0x2182 of the object whose pointer
@@ -1027,7 +1027,7 @@ void func_862028F0(void) {
 
 extern void func_87F026E8(void *, void *);
 extern void func_87F0C094(void *, f32, f32, f32, f32, s16, s16);
-extern void *D_8620E198;
+// PORT: D_8620E198 is declared in a header
 // The 0x73BAC field is accessed through this padded struct rather than a raw
 // (u8 *)D_8620E198 + 0x73BAC sum: that keeps the 0x70000 part of the offset in
 // $at for each store instead of $s0 kept live across the calls (diff 215 without it).
@@ -1064,7 +1064,7 @@ void func_86202AC4(void) {
     func_87F0C094((u8 *)D_8620E198 + 0x70, 56.0f, 47.0f, 56.0f, 2708.0f, -0x23E1, 0x2000);
 }
 
-extern void *D_8620E198;
+// PORT: D_8620E198 is declared in a header
 // Initializes the scene parameters at the start of D_8620E198: clears bit 0x80 of the byte at
 // 0xE4, then stores constants. Values divided by func_80001FF0 (refresh rate, 50 PAL / 60
 // NTSC; //@src/dp_intro.c) are per-second amounts converted to per-frame. The float at 0x30
@@ -1237,7 +1237,7 @@ func_87F00688();
 }
 }
 
-extern void *D_8620E198;
+// PORT: D_8620E198 is declared in a header
 
 extern void func_800225C4(s32);
 extern void func_87F0C358(void *, s32, f32, f32, f32, f32, f32, f32);
@@ -1305,7 +1305,7 @@ struct F86203B08Node {
     f32 savedY;
     f32 savedZ;
 };
-extern void * D_8620E198;
+// PORT: D_8620E198 is declared in a header
 void func_86203B08(void) {
     F86203B08Node *p;
     f32 delta[3];
@@ -1327,7 +1327,7 @@ void func_86203B08(void) {
     }
 }
 
-extern void * D_8620E198;
+// PORT: D_8620E198 is declared in a header
 void SceneMotion_CopyNodePositionsToModels(void) {
     u8 *node;
     u8 *model;
@@ -1359,7 +1359,7 @@ void func_86203BEC(void) {
     }
 }
 
-extern void * D_8620E198;
+// PORT: D_8620E198 is declared in a header
 void SceneMotion_RunSubsteps(void) {
     s32 i;
     SceneMotion_CopyNodePositionsToModels();
@@ -1379,10 +1379,10 @@ void SceneMotion_RunSubsteps(void) {
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 extern void func_87F0C000(f32 *);
-extern void * D_8620E198;
+// PORT: D_8620E198 is declared in a header
 void func_86203D50(void) { if (*(s32 *)((u8 *)D_8620E198 + 0x90) == 0) { *(s16 *)((u8 *)D_8620E198 + 0x8E) += 0x2E; *(f32 *)((u8 *)D_8620E198 + 0x7C) = D_80087E50[(*(u16 *)((u8 *)D_8620E198 + 0x8E)) >> 4] * -400.0f; *(f32 *)((u8 *)D_8620E198 + 0x84) = D_80088E50[(*(u16 *)((u8 *)D_8620E198 + 0x8E)) >> 4] * -400.0f; func_87F0C000((f32 *)((u8 *)D_8620E198 + 0x70)); } }
 
-extern void * D_8620E198;
+// PORT: D_8620E198 is declared in a header
 void SceneFlags_MarkWhenCountsMatch(void) {
     s32 offset;
     s32 first_count, second_count;
@@ -1401,7 +1401,7 @@ void SceneFlags_MarkWhenCountsMatch(void) {
     }
 }
 
-extern void *D_8620E198;
+// PORT: D_8620E198 is declared in a header
 extern void *Fragment64_UpdateBounceAndConfirm(void *);
 void func_86203ED8(void) {
     if (Fragment64_UpdateBounceAndConfirm((u8 *)D_8620E198 + 0x73C54) != NULL) {
@@ -1436,7 +1436,7 @@ extern Gfx D_80094F50[];
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_87F06240(s32, s32, f32, f32, s32);
 extern Gfx * D_800D0510;
-extern void * D_8620E198;
+// PORT: D_8620E198 is declared in a header
 void func_862040AC(void) {
     s32 amount;
     u16 *p;
@@ -1569,7 +1569,7 @@ void func_86204A00(void) {
 }
 
 /* mkdraft:func_86204A9C begin */
-extern void *D_8620E198;
+// PORT: D_8620E198 is declared in a header
 extern void func_86201E70(s32);
 extern void func_862070B0(void);
 extern void func_87F0C930(void *);
@@ -1788,8 +1788,7 @@ void func_862052A0(void) {
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern u8 D_800CE060[];
-extern u8 D_800CE100[];
+// PORT: D_800CE100 is declared in a header
 s32 func_86205308(s32 arg0, s32 arg1) {
     u8 *var_v0;
     u8 *ptr;
@@ -1812,10 +1811,10 @@ s32 func_86205308(s32 arg0, s32 arg1) {
     func_80047588(*(s32 *)((u8 *)D_8620E198 + 0x73C24) | 0x28, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     // FAKE: both assignments must share one source line; split over two lines diff score 30
-    ptr = D_800CE060, end = D_800CE100;
+    ptr = (u8 *)D_800CE060, end = (u8 *)&D_800CE060[4]; // PORT: host ControllerState stride, stop at the array end (D_800CE100 is not adjacent on the host)
     do {
-        func_80006148(ptr);
-        ptr += 40;
+        func_80006148((ControllerState *)ptr);
+        ptr += sizeof(ControllerState);
     } while (ptr != end);
     func_87F061D0();
     func_86202E94();

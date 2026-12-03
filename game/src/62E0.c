@@ -47,7 +47,6 @@ void SoftReset_ClearLines640(u16* buf) {
     }
 }
 
-extern s32 D_800CE050;
 void func_800057DC(void) {
     if (D_800CE040 <= 15) {
         if (D_800CE040 == 0) {
@@ -67,7 +66,6 @@ void func_800057DC(void) {
 }
 
 
-extern u8 D_800CD020[];
 extern void func_80005568(void *);
 
 void func_800058B4(UNUSED void *arg0) {

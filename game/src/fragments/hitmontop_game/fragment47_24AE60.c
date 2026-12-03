@@ -356,7 +356,6 @@ extern void func_87C00120(void *arg0, f64 arg1, f64 arg2, f64 arg3);
 extern f64 func_86004EA8(void *arg0, void *arg1);
 extern f32 __sinf(f32 arg0);
 extern f32 __cosf(f32 arg0);
-extern s32 D_8600E038;
 
 
 s32 func_86005434(s32 arg0) {
@@ -481,7 +480,6 @@ s32 func_86005434(s32 arg0) {
     return 1;
 }
 
-extern f64 D_8600DEB0;
 extern void func_86007D98(void *arg0, f64 arg1, f64 arg2, f64 arg3);
 extern f64 func_8600853C(void *arg0, void *arg1, f64 arg2, f64 arg3, void *arg4);
 extern void func_86009674(void *arg0, void *arg1, f64 arg2);
@@ -747,7 +745,7 @@ void func_86005CB4(s32 state, f64 step, s32 enabled)
         // IDO schedules this controller tail together with the integration loop.
         if (buttons)
         {
-            func_860022F8(player); } controller++; player += 6552; } while (((u8 *) controller) != ((u8 *) (&D_800CE100))); for (left = players; (*left) != 0; left++) { func_860095B8(*left, step); }
+            func_860022F8(player); } controller++; player += 6552; } while (((u8 *) controller) != ((u8 *) (&D_800CE060[4])) /* PORT: array end, D_800CE100 is not adjacent on the host */); for (left = players; (*left) != 0; left++) { func_860095B8(*left, step); }
     for (left = players; (*left) != 0; left++)
     {
         mode = 0;
@@ -1170,7 +1168,6 @@ extern f32 func_87C039D4(void *, void *, f32 *);
 extern void func_86000C6C(u8 *, s32, void *, f32, f32);
 extern void func_86000CCC(u8 *);
 extern Vec3f D_8600D2C0;
-extern f64 D_8600DF20;
 extern s32 D_8600E03C;
 extern void func_8600B474(void *arg0, u32 hold_animation);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_2507E0.c
 extern void func_87F07FE8(void *);

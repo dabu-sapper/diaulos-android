@@ -230,7 +230,6 @@ void DisplayWorker_DrainEvents(void) {
 // PORT: func_80001FA8 is declared in dp_intro.h
 extern void Sched_InitClientQueue(void *, s32, s32);
 extern void func_80005568(void *);
-extern u8 D_800CD020[];
 
 void func_80001B20(UNUSED void *arg0) {
     OSMesg msg;

@@ -19,7 +19,6 @@
 
 // PORT: Util_Free is declared in port_types.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern s32 D_88234564;
 
 void func_8820C000(void) {
     Util_Free(D_88234564);
@@ -88,7 +87,6 @@ extern void func_88205EB0(
     s16, s16, s16, s16, s16, s16, u8, u8, void (*)(void));
 // PORT: func_8004C54C is declared in port_types.h
 
-extern void D_88000E4C(void);
 void func_8820C258(void) {
     u32 index;
     void* pool;
@@ -164,7 +162,6 @@ void func_8820C65C(u8 slot, s32 enabled) {
     }
 }
 
-extern u8* D_88A01C64;
 s32 func_8820C798(void) {
     u8* state = D_88234710;
     u8 slot = state[0];
@@ -312,7 +309,6 @@ void func_8820CCA8(void) {
     }
 }
 
-extern u8 D_88234934;
 extern void func_88A016F0(s32, u8*, s16);
 extern void func_88202AA0(u8 *arg0, s16 arg1);// PORT: as defined in game/src/fragments/lab_pc/fragment31_175260.c
 void func_8820CE2C(void) {
@@ -343,7 +339,6 @@ void func_8820CE2C(void) {
 }
 
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 D_88234564;
 
 extern void func_88206508(void *, u8 *);
 extern s32 func_88200D04(u8);

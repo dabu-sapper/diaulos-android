@@ -35,18 +35,13 @@ extern void Camera_ComputeEyeFromAngles(void *, void *, s32, s32, s32); // PORT:
 extern s32 D_88234568;
 extern s32 D_8823457C;
 extern Quad800548C4 D_88234588;
-extern void *D_80128C64;
 
 
 
 extern s32 D_8800ECDC;
 extern s32 D_8800ECF0;
-extern s32 D_8800ECF4;
-extern s32 D_8800ECF8;
 
-extern s32 D_8800ED00;
 
-extern s32 D_8800ED08;
 
 
 
@@ -84,7 +79,7 @@ void func_8821CE40(s32 arg0) {
         D_8800ECF0 = func_8004C990(0x33, 7);
         func_8004C8C0(0xBF);
         D_8800ECF4 = func_8004C990(0xBF, 5);
-        D_8800ECF8 = func_8004C990(0xBF, 4);
+        D_8800ECF8 = (u8 *)func_8004C990(0xBF, 4);
         func_8004C8C0(0x125);
         D_8800ECFC = func_8004C990(0x125, 0);
         D_8800ED00 = func_8004C990(0x125, 2);
@@ -95,8 +90,8 @@ void func_8821CE40(s32 arg0) {
         D_8823457C = func_8004C990(0x151, 1);
         D_88234580 = func_8004C990(0x151, 0);
         func_8004C8C0(0x37);
-        func_800476A0(&D_8800ED08, 2);
-        func_800476FC(&D_8800ED08, 2);
+        func_800476A0((s32 *)&D_8800ED08, 2);
+        func_800476FC((s32 *)&D_8800ED08, 2);
         func_8005487C(&sp3C);
         if (!(sp3C.flags & 0x100)) {
             func_8004C8C0(0x143);
@@ -160,7 +155,6 @@ void func_8821D308(void) {
     }
 }
 
-extern u8 *D_88234564;
 extern void BgStage_DrawFrame(void);
 extern void func_80008648(void);
 void func_8821D3FC(void) {

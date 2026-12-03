@@ -5,7 +5,6 @@
 #include "585D0.h"
 
 
-extern u32 D_80128C54;
 
 // Close to Pokemon Stadium's Particle_UpdateFrameCounters; GS copies the u16 frame
 // counter D_80094904 (advanced by GeoRender_AdvanceFrameCounter) instead of
@@ -33,7 +32,7 @@ void func_8006D2C0(void) {
     D_80128C48 = D_80128C2C & 1;
     D_80128C4C = D_80128C30 & 1;
     D_80128C50 = D_80128C34 & 1;
-    D_80128C54 = D_80128C38 & 1;
+    *(u32 *)&D_80128C54 = D_80128C38 & 1;
 }
 
 s32 func_8006D424(void) { return D_80128C00; }
@@ -49,8 +48,6 @@ extern u8 fragment29_ROM_START[]; extern u8 fragment30_ROM_START[]; extern u8 fr
 /* PORT: main_pool_push_state is declared in main_pool.h */ /* PORT: main_pool_pop_state is declared in main_pool.h */ void Fragment_Load(s32, void *, void *);
 s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *); void func_80064C94(s32); s32 func_80064C88(void);
 
-extern s32 D_80128C64;
-extern u8 D_88700000[];
 
 extern u8 fragment30_ROM_START[];
 extern u8 fragment36_ROM_START[];

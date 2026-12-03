@@ -62,7 +62,6 @@ void func_88506AA8(void) {
 
 /* mkdraft:func_88506B2C begin */
 extern u8 D_8850D6D8;
-extern u8 D_8850D678[];
 
 extern s32 func_80058FD0(s32);
 extern s32 func_80059468(s32);
@@ -221,7 +220,6 @@ s32 func_88506B2C(void) {
 /* mkdraft:func_88506B2C end */
 
 /* mkdraft:func_8850716C begin */
-extern MenuResult D_88523018;
 
 s32 GbTower_PollPortState(s8);
 s32 func_88506B2C();
@@ -286,7 +284,6 @@ void func_8850716C(void) {
 /* mkdraft:func_8850716C end */
 
 /* mkdraft:func_88507370 begin */
-extern MenuResult D_88523018;
 #ifndef M2C_FIELD /* mkdraft: m2c --valid-syntax helpers */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -396,9 +393,7 @@ extern s32 func_88002958(u8 **, s32, s32, s32); // PORT: a string array
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_880048D4(s32, s32, s16, s16, s32, s32, u8, u8, u8,
                            s32 *, s32 *, s32 *, s32 *, u8, u8, s32);
-extern void D_88000E4C(void);
 extern s32 D_8800EDE8;
-extern MenuResult D_88523018;
 void func_885075A8(void) {
     s8 pad;
     u8 *sp68[3]; // PORT: string pointers (was s32[3])
@@ -425,7 +420,6 @@ void func_885075A8(void) {
     }
 }
 
-extern MenuResult D_88523018;
 void func_88507724(void) {
     switch (D_88523018.state) {                           /* irregular */
     case 0:

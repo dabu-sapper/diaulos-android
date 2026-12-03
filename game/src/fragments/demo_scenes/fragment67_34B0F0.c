@@ -483,7 +483,6 @@ extern s32 func_8004C8C0(s32);
 // PORT: D_1000000 is declared in 229E0.h
 extern s32 D_446E30;
 extern s32 D_447D00;
-extern s32 D_82C00000;
 extern s32 fragment83_ROM_START;
 extern s32 fragment84_ROM_START;
 

@@ -4,7 +4,7 @@ This directory is the `src/`, `include/` and `lib/ultralib/` of the Pokémon Sta
 [team-hippodrome/pokestadiumgs](https://github.com/team-hippodrome/pokestadiumgs), with the port's changes edited in
 place (marked `PORT` where they are port-only).
 
-Last synced with: `69f9335b` (`master`, decomp PR #2778)
+Last synced with: `78fd1791` (`master`, decomp PR #2779)
 
 `README.md` is the decomp's own README.
 
@@ -57,3 +57,11 @@ select, ...) with structs that hold pointers, but the blocks are still allocated
 (`Util_Malloc(0x144)`). Those structs are on the hold list, their globals are `u8 *` in the port, and functions that
 reach them through `G->` keep the port text (listed in sync_held.txt). Porting one means allocating it with `sizeof`
 and typing every access in the same change.
+
+Extern unify (decomp PR #2779): the decomp removed the remaining local `extern` declarations, so each global now has
+one type, and the data lifter sizes and byte-swaps its storage from that type alone. After a sync step like this one,
+diff `lift_data.c` against the previous step (storage sizes, element types, aliases) and give the central declaration
+the port's type where the lift got worse, with a PORT note: `D_8418CA20[256]` (unsized, the table was clipped to 31
+entries) and `D_8AB11D08` as `void *` (it holds a pointer; as `u32` it had 4 bytes of storage). Also check the port's
+own lines that used a removed local declaration with a different element size; `wrapold.py` in the sync notes casts
+those uses back to the old view.

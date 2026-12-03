@@ -310,7 +310,6 @@ void func_88504EB8(void) {
 }
 
 /* mkdraft:func_88504EE8 begin */
-extern u8 D_88000E4C;
 extern void func_880048D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, void (*arg9)(void), void (*arg10)(void), void *arg11, void (*arg12)(void), s32 arg13, s32 arg14, s32 arg15);
 
 extern u8 D_8800EDE8[];
@@ -323,11 +322,11 @@ extern u8 D_8800EDE8[];
 
 
 void func_88504EE8(void) {
-    func_880048D4(0, 3, 0x5E, 0xDA, 0, 1, 0xE6, 0xFF, 0xF0, (void (*)(void)) ((u32) &D_88000E4C), (void (*)(void)) ((u32) &D_88000E4C), func_88504EAC, (void (*)(void)) ((u32) &D_88000E4C), 0, 0, 1); // FAKE: keeping the node callback address as a u32 expression makes IDO spill it at 0x4C; spelling it as a plain address rematerializes the constant (diff 2001).
+    func_880048D4(0, 3, 0x5E, 0xDA, 0, 1, 0xE6, 0xFF, 0xF0, (void (*)(void)) ((uintptr_t) &D_88000E4C), (void (*)(void)) ((uintptr_t) &D_88000E4C), func_88504EAC, (void (*)(void)) ((uintptr_t) &D_88000E4C), 0, 0, 1); // PORT: uintptr_t (was u32, cut the host address) // FAKE: keeping the node callback address as a u32 expression makes IDO spill it at 0x4C; spelling it as a plain address rematerializes the constant (diff 2001).
     *(void **)((u8 *)D_885229A0 + 4) = &D_8800ED9C;
     *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 4) + 0x10) = 0x1C7;
     *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 4) + 0x12) = 0xA7;
-    func_880048D4(0, 3, 0x5B, 0x18F, 0, 1, 0xE6, 0xFF, 0xF0, (void (*)(void)) ((u32) &D_88000E4C), (void (*)(void)) ((u32) &D_88000E4C), (void *) ((u32) &D_88000E4C), (void (*)(void)) ((u32) &D_88000E4C), 0, 0, 2);
+    func_880048D4(0, 3, 0x5B, 0x18F, 0, 1, 0xE6, 0xFF, 0xF0, (void (*)(void)) ((uintptr_t) &D_88000E4C), (void (*)(void)) ((uintptr_t) &D_88000E4C), (void *) ((uintptr_t) &D_88000E4C), (void (*)(void)) ((uintptr_t) &D_88000E4C), 0, 0, 2);
     *(void **)((u8 *)D_885229A0 + 8) = &D_8800EDE8;
     *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 8) + 0x10) = 0x1CC;
     *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 8) + 0x12) = 0x31;
@@ -665,7 +664,6 @@ void func_885059B8(void) {
 }
 
 extern void func_880048D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, void (*arg9)(void), void (*arg10)(void), void *arg11, void (*arg12)(void), s32 arg13, s32 arg14, s32 arg15);
-extern u8 D_88000E4C;
 void func_88505A7C(void) {
     *(s32 *)((u8 *)&D_885229A8 + 0) = 3;
     D_8852300A = 0;
@@ -997,7 +995,6 @@ void func_88506018(void) {
 // PORT: D_8800ED50 is declared in a header
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_880048D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, void (*arg9)(void), void (*arg10)(void), void *arg11, void (*arg12)(void), s32 arg13, s32 arg14, s32 arg15);
-extern u8 D_88000E4C;
 extern s32 D_880068B4;
 void func_88506618(void) {
     func_88504828();

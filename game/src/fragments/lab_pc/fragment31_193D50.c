@@ -21,9 +21,7 @@ u8* func_88002AA8(u8*, s32, u8**, u16, s32, s16, s16, s16, s16, s16, s16, s32, s
 extern s32 func_88203FB4(void);
 extern s32 func_8004C594(s32, s32);
 // PORT: LabPC_OpenMessageDialog is declared in fragment38.h
-extern void D_88000E4C(void);
 
-extern s32 D_88234660;
 
 void func_88220AD0(s16 arg0, s16 arg1) {
     u8 var_v0[512];
@@ -47,10 +45,7 @@ void func_88220BB8(void) {
 }
 
 
-extern u8 *D_88234620;
-extern u8 D_88234630[];
 
-extern s32 D_88234660;
 extern void func_80060D70(void *arg0, void *arg1);
 extern void func_80062C30(void *arg0);
 // PORT: Util_Free is declared in port_types.h
@@ -95,16 +90,16 @@ void func_88220BDC(void) {
     case 0:
         *((u8 *)D_882345F4 + 0x27) = 0;
         src = (s32)(*(s8 *)((u8 *)D_882345F4 + 4) * 0x76 +
-                    *(u8 **)(D_88234630 + 4));
-        *(s32 *)(D_88234630 + 8) = 1;
+                    *(u8 **)((u8 *)D_88234630 + 4));
+        *(s32 *)((u8 *)D_88234630 + 8) = 1;
         break;
     case 2:
         *((u8 *)D_882345F4 + 0x27) = func_88204050() + 1;
         D_88A01C3F[*((u8 *)D_882345F4 + 0x27)] = 1;
         D_88234660 = 1;
         src = (s32)(*((u8 *)D_882345F4 + 0x27) * 0x76 +
-                    *(u8 **)(D_88234630 + 0x1C) - 0x76);
-        *(s32 *)(D_88234630 + 0x20) = 1;
+                    *(u8 **)((u8 *)D_88234630 + 0x1C) - 0x76);
+        *(s32 *)((u8 *)D_88234630 + 0x20) = 1;
         break;
     }
 
@@ -142,7 +137,6 @@ void func_88220F40(void) {
 }
 
 extern void func_88220AD0(s16, s16);
-extern s32 D_88234660;
 void Input_SetRepeatController(s32 value);
 void func_88001900(void);
 // PORT: Util_Free is declared in port_types.h

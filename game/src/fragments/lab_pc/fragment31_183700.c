@@ -18,7 +18,6 @@ extern void func_8821CE40(s32);
 extern void func_8822EA80();
 extern void func_888002DC();
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern s32 D_88234564;
 void func_88210480(void) {
     Util_Free(D_88234564);
     Util_Free(D_88234720);
@@ -29,12 +28,10 @@ void func_88210480(void) {
     D_88234560 = 5;
 }
 
-extern s32 D_88A01C30;
-
 
 void *func_882104DC(s32 mode, u8 slot) {
     s16 index;
-    void **table = ((unk_D_88A01C30_20 *)(D_88A01C30 + 0x20))[slot].unk_00;
+    void **table = ((unk_D_88A01C30_20 *)(((u8 *)D_88A01C30) + 0x20))[slot].unk_00;
 
     switch (mode) {
         case 0:
@@ -54,7 +51,6 @@ void *func_882104DC(s32 mode, u8 slot) {
     return table[index];
 }
 
-extern s32 D_88A01C30;
 void Input_SetRepeatController(s32);
 // PORT: Util_Malloc is declared in port_types.h
 s32 func_8004C4B0(s32);
@@ -69,7 +65,6 @@ s32 func_88800020();
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: mem_pool_try_init is declared in main_pool.h
 
-extern s32 D_88000E4C;
 
 
 
@@ -135,7 +130,7 @@ void func_882105B0(void)
       var_fv0 = -0.5f;
     }
     var_fv1 = 600.0f / ((f32) temp_s2);
-    func_88001C6C((D_88234720 + var_s1) + 0xC, *((u8 *) (((u8 *) (D_88A01C30 + var_s0)) + 0x25)), 9, 0x7D, 0x1B, 0xE, (s32) (var_fv0 + var_fv1), 0x30, 0x30, 0xC, 0x46);
+    func_88001C6C((D_88234720 + var_s1) + 0xC, *((u8 *) (((u8 *) ((u8 *)D_88A01C30 + var_s0)) + 0x25)), 9, 0x7D, 0x1B, 0xE, (s32) (var_fv0 + var_fv1), 0x30, 0x30, 0xC, 0x46);
     var_s0 += 0x14;
     var_s1 = var_s1 + 0x2C;
   }
@@ -225,7 +220,6 @@ void func_882105B0(void)
 }
 
 extern s32 func_880007B0(u8 *);
-extern s32 D_88A01C30;
 s32 func_88210D48(void *arg0) {
     s32 result;
     s32 *ptr;
@@ -310,7 +304,6 @@ s32 func_88210ECC(void *arg0) {
     return result;
 }
 
-extern s32 D_88A01C30;
 
 
 s32 func_88210FAC(void) {
@@ -318,7 +311,7 @@ s32 func_88210FAC(void) {
     s32 count;
     s32 result = 0;
 
-    // The unk_D_88A01C30_20 rows start at D_88A01C30 + 0x20. Viewing the base as
+    // The unk_D_88A01C30_20 rows start at ((u8 *)D_88A01C30) + 0x20. Viewing the base as
     // 0x14-byte elements keeps the row start inside the element, so unk_00 lands
     // at +0x20 and unk_04[1] at +0x25.
     list = *(s32 **)(((u8 (*)[0x14])D_88A01C30)[1 - *(u8 *)D_88234720] + 0x20);
@@ -334,7 +327,6 @@ s32 func_88210FAC(void) {
     return result;
 }
 
-extern s32 D_88A01C30;
 
 
 s32 func_88211018(void) {
@@ -347,7 +339,7 @@ s32 func_88211018(void) {
     entries = 0; // FAKE: dead store; starting entries' live range here gives it $v0 and moves
                  // list to $a0. Diff score 9 without it.
     // The opponent's row is rows[1 - idx] of the 0x14-byte array at D_88A01C30, formed as
-    // (D_88A01C30 - idx * 0x14) + 0x14. The negated unsigned product is subtracted rather
+    // (((u8 *)D_88A01C30) - idx * 0x14) + 0x14. The negated unsigned product is subtracted rather
     // than added so IDO emits negu/addu with D_88A01C30 in $t6 and the index in $t7; a plain
     // `+ (idx * 0x14) * 0xFFFFFFFFu` scores 6 with those two registers swapped.
     list = (u8 *)D_88A01C30 - (0 - ((*(u8 *)((u8 *)D_88234720) * 0x14) * 0xFFFFFFFFu));
@@ -798,7 +790,6 @@ done:
     }
     return result;
 }
-extern s32 D_88A01C30;
 
 
 void func_882125C0(u8 arg0, u8 arg1)
@@ -810,7 +801,7 @@ void func_882125C0(u8 arg0, u8 arg1)
   u32 row;
   s32 *entry;
 
-  entry = (s32 *) ((*((s32 *) ((((u8 *) ((u32) D_88A01C30)) + (arg0 * 0x14)) + 0x20))) + ((*((s16 *) ((((u8 *) ((u32) D_88234720)) + (((u32) arg0) * 0x2C)) + 0x16))) * 4));
+  entry = (s32 *) ((*((s32 *) ((((u8 *) (D_88A01C30)) + (arg0 * 0x14)) + 0x20))) + ((*((s16 *) ((((u8 *) ((u32) D_88234720)) + (((u32) arg0) * 0x2C)) + 0x16))) * 4));
   x = (!arg0) ? (0x34) : (0x16B);
   y = 0x7D - (*((s16 *) ((((u8 *) ((u32) D_88234720)) + (((u32) arg0) * 0x2C)) + 0x2E)));
   for (row = 0; row != arg1; row++, y += 0x1B)
@@ -901,7 +892,6 @@ void func_88212A3C(s16 arg0, s16 arg1, u8 arg2) {
 }
 
 /* mkdraft:func_88212A94 begin */
-extern s32 D_88A01C30;
 extern s8 **D_8823466C[];
 extern s32 func_88005CC0(s32, void *);
 extern void func_88000488(s32 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_166060.c
@@ -928,7 +918,7 @@ void func_88212A94(u8 column, u8 limit) {
     Color88217F70 gray;
     unk_func_88212A94 **entry;
 
-    entry = (unk_func_88212A94 **)(((unk_D_88A01C30_20 *)(D_88A01C30 + 0x20))[column].unk_00 +
+    entry = (unk_func_88212A94 **)(((unk_D_88A01C30_20 *)(((u8 *)D_88A01C30) + 0x20))[column].unk_00 +
                                    ((State183700 *)D_88234720)->records[column].start);
     x = column == 0 ? 58 : 369;
     limit = limit < ((State183700 *)D_88234720)->records[column].count
@@ -980,7 +970,6 @@ void func_88212E00(void) {
     func_80048E30(D_8800687C, 0x39, 0x19C, func_8004C874(0x22, *(s16 *)((u8 *)D_88234720 + 8)), 1);
 }
 
-extern s32 D_88234564;
 extern s16 Envelope_Advance();
 extern void Gfx_SetScissorRect();
 // PORT: func_8004D19C is declared in port_types.h
@@ -1008,12 +997,12 @@ void func_88212EA0(void)
 
   if (D_880068B8 != 0)
   {
-    if ((*((s32 *) (((u8 *) ((u32) D_88234564)) + 0x1C))) != 2)
+    if ((*((s32 *) (((u8 *) (D_88234564)) + 0x1C))) != 2)
     {
       func_88206668();
       return;
     }
-    if ((*((s32 *) (((u8 *) ((u32) D_88234564)) + 0xA4))) != 2)
+    if ((*((s32 *) (((u8 *) (D_88234564)) + 0xA4))) != 2)
     {
       func_88206714(&D_88233800, *((u8 *) (((u8 *) ((u32) D_88234720)) + 0)));
       func_800498C4();

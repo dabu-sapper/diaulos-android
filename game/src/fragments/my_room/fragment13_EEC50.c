@@ -1375,7 +1375,7 @@ s32 Fragment13_StepVectorToward(Vec3f *arg0, Vec3f *arg1, f32 step) {
 /* mkdraft:func_82406060 begin */
 extern s32 Fragment13_HasSelectionChanges(struct Fragment13GroupSelection *arg0);
 // PORT: Fragment13_FindNearestGroup is declared in fragment13.h
-extern u8 D_800CE050[];
+// PORT: D_800CE050 is declared in a header
 
 // Per-frame mover for one fragment-13 record. The mode buttons at
 // D_800CE060+0xC re-target it (0x82404AE8 lookup, or a group selection through

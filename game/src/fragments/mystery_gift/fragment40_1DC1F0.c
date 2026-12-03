@@ -119,7 +119,6 @@ void func_88B00288(Func88B00288Rect *arg0, Func88B00288Rect *arg1, s32 arg2) {
 }
 
 /* mkdraft:func_88B003B0 begin */
-extern s32 D_800CDA34[];
 extern s32 func_80025D44(s32, s32);
 extern void func_80021ED8(s32);
 

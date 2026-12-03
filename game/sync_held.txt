@@ -803,3 +803,52 @@ Layout-divergent structs added to the hold list this step, and the globals now d
   D_8210418C unk_D_8210418C*
   D_885229A0 unk_D_885229A0*
 game/src/fragments/mrmime_game/fragment51_27B9E0.c: whole file from the port (the function splitter stops at an #ifdef there)
+
+## 78fd1791 (decomp PR #2779, extern unify)
+src/14640.c: func_80016754
+src/43700.c: ModelPreview_RefreshSelection
+src/fragments/battle_engine/fragment79_379E90.c: func_8410A600
+src/fragments/donphan_game/fragment52_285F60.c: func_86407D58
+src/fragments/donphan_game/fragment52_285F60.c: func_86407BF0
+src/fragments/donphan_game/fragment52_285F60.c: func_86407B54
+src/fragments/donphan_game/fragment52_285F60.c: func_86407AA0
+src/fragments/furret_game/fragment50_26BF40.c: func_862055F0
+src/fragments/furret_game/fragment50_26E090.c: SceneAux_LoadResources
+src/fragments/hitmontop_game/fragment47_24AE60.c: func_86005CB4
+src/fragments/lab_pc/fragment31_183700.c: func_88212A94
+src/fragments/lab_pc/fragment31_183700.c: func_882104DC
+Port-side conflict resolutions (whole functions):
+game/src/fragments/furret_game/fragment50_26DCC0.c: 1 (whole from the port: SceneModels_SelectAlternateAnimation)
+game/src/fragments/furret_game/fragment50_26BF40.c: 5 (whole from the port: SceneModel_InitPlayers, SceneModel_UpdateAlternateAnimation, SceneModel_UpdateAnimationState)
+game/src/fragments/donphan_game/fragment52_2853B0.c: 3 (whole from the port: func_8640708C, func_86406EF0)
+game/src/fragments/trade_machine/fragment34_1BD630.c: 1 (whole from the port: func_885009D0)
+game/src/fragments/earls_pokemon_academy/fragment44_20D3A0.c: 1 (whole from the port: func_8AF1FCA4)
+game/src/fragments/earls_pokemon_academy/fragment44_20F140.c: 2 (whole from the port: func_8AF210FC)
+game/src/fragments/battle_engine/fragment79_3A4030.c: 1
+game/src/fragments/battle_engine/fragment79_393CA0.c: 2 (whole from the port: func_841324EC)
+game/src/fragments/battle_engine/fragment79_379E90.c: 2 (whole from the port: func_8410AA18, func_8410A6A4)
+game/src/fragments/lab_pc/fragment31_1A03C0.c: 1 (whole from the port: LabPC_DrawListChoiceDialog)
+game/src/fragments/lab_pc/fragment31_197640.c: 1 (whole from the port: func_88227EE8)
+game/src/fragments/pokemon_quiz/fragment45_22FAD0.c: 1 (whole from the port: func_8AB0CD00)
+game/src/fragments/mystery_gift/fragment40_1DC1F0.c: 1 (whole from the port: func_88B03B78)
+game/src/6DEC0.c: 1 (whole from the port: func_8006D440)
+23 hunks kept on the port's side
+Layout-divergent structs added to the hold list this step, and the globals now declared as their pointers (`u8 *` in the port, as in the step above):
+  D_88A01C34 unk_func_88103D30*
+  D_841951F0 unk_D_841951F0*
+  D_8620E198 unk_D_8620E198*
+  D_88234850 unk_D_88234850*
+  D_87E1EB90 unk_D_87E1EB90*
+Functions put back in the port text because the decomp reaches those globals through `->`:
+src/fragments/pokemon_lab/fragment30_170D70.c: func_88104730
+src/fragments/battle_engine/fragment79_393CA0.c: func_841270D8, BattleDamage_ApplyTypeAndWeather, func_841283FC, BattleCommand_019, BattleCommand_080, BattleEffect_HealByWeather, BattleAnim_Table_84186004_062, Battle_QueueSwitchInHpMessage, func_8413425C
+src/fragments/battle_engine/fragment79_3A4030.c: BattleSnapshot_InitializeHeader, func_8413860C, Battle_HandleConfirmChoiceInput, func_8413C3A8, func_8413C500, func_8413C6AC, Battle_UpdatePhase, Battle_InitState
+src/fragments/battle_engine/fragment79_3B7EA0.c: func_84149928
+src/fragments/battle_engine/fragment79_3BE6B0.c: func_8414EFF0
+src/fragments/furret_game/fragment50_26BF40.c: SceneModel_InitPlayerAttachment, func_8620573C, SceneMotion_ResolvePlayerContacts, SceneModel_SelectPlayerDirection, SceneModel_UpdateAnimatedPosition
+src/fragments/furret_game/fragment50_26D1D0.c: SceneInput_SelectScoredDirection, func_86206EF8, func_862070B0
+src/fragments/furret_game/fragment50_26DCC0.c: SceneModels_CreatePairs
+src/fragments/furret_game/fragment50_26E090.c: SceneAux_RenderModel, SceneAux_CreateModels
+src/fragments/lab_pc/fragment31_1965A0.c: func_88223384, func_882233BC, func_882241B8
+src/fragments/minigame_select/fragment63_308D70.c: func_87E05400, func_87E05458, func_87E05944, func_87E05AB0
+Port lines that indexed or offset a global through a different local declaration keep that view as a cast (wrapold.py): D_86416C00, D_80087200, D_84191208, D_8419120C, D_88A01C30, D_88A01C34.

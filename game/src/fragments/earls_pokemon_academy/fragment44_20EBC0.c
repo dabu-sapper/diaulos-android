@@ -91,7 +91,6 @@ void func_8AF20A78(void *arg0, u8 *destination) {
 extern s32 D_8AF39840;
 extern s32 D_8AF398B8;
 extern s32 D_8AF39930;
-extern s32 D_8AF2BE28;
 
 extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 // PORT: func_8004C54C is declared in port_types.h

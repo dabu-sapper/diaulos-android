@@ -106,8 +106,6 @@ void func_8414A4E4(u8 *arg0, u8 arg1, u8 arg2, u8 arg3) {
     } while (i != 0x80);
 }
 
-extern u8 *D_84195200[];
-extern u8 *D_84195208[];
 extern u8 *func_8414A3A0(u8);
 #define rec ((A59CRec *)recp)
 void func_8414A59C(u8 *recp, u8 side) {
@@ -277,7 +275,6 @@ void func_8414A59C(u8 *recp, u8 side) {
 
 /* mkdraft:func_8414B574 begin */
 extern u8 *D_841951F8[];
-extern u8 *D_84195208[];
 extern s32 func_8414A3C0(u8, u32);
 
 // 0x58-byte record stride: the target indexes the same base with a
@@ -350,9 +347,7 @@ void func_8414B73C(void) {
     }
 }
 
-extern u8 *D_84195200[];
 extern u32 func_8414A258(void);
-extern u8 * D_84195208[];
 s32 func_8414B7BC(u8 side) {
     s32 result;
 
@@ -370,7 +365,6 @@ s32 func_8414B7BC(u8 side) {
 }
 
 extern u32 func_8414A258(void);
-extern u8 * D_84195208[];
 s32 func_8414B878(u8 side) {
     u8 other;
     s32 result = 0;
@@ -390,7 +384,6 @@ s32 func_8414B878(u8 side) {
 }
 
 /* mkdraft:func_8414B958 begin */
-extern u8 *D_84195208[];
 extern u32 func_8414A258(void);
 
 s32 func_8414B958(u8 arg0) {

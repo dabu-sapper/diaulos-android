@@ -150,4 +150,6 @@ typedef struct unk_D_88308DF0 {
 } unk_D_88308DF0;
 extern u8 *D_88308DF0; // PORT: untyped (was unk_D_88308DF0 *): the block is allocated and read at N64 offsets
 
+extern void **D_88601898;
+extern u8 *D_88601890;
 #endif // _FRAGMENT32_H_

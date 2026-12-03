@@ -15,7 +15,6 @@ typedef struct { f32 x, y, z; } AuxPosition3;
 struct S1_GraphNode;
 struct S1_MemoryBlock;
 
-extern u8 *D_8620E198;
 // PORT: func_8004C990 is declared in port_types.h
 extern u32 D_862091F0[];
 // PORT: func_8004C990 is declared in port_types.h
@@ -35,16 +34,16 @@ void SceneAux_UpdatePosition(s32 event, S1_unk_D_86002F58_004_000 *node) {
         index = ((u32)node->unk_000.unk_14);
         switch (index) {
             case 0:
-                *(AuxPosition3 *)&node->unk_024 = *(AuxPosition3 *)(D_8620E198 + 466576);
+                *(AuxPosition3 *)&node->unk_024 = *(AuxPosition3 *)(((u8 *)D_8620E198) + 466576);
                 break;
             case 1:
-                *(AuxPosition3 *)&node->unk_024 = *(AuxPosition3 *)(D_8620E198 + 466560);
+                *(AuxPosition3 *)&node->unk_024 = *(AuxPosition3 *)(((u8 *)D_8620E198) + 466560);
                 break;
             case 2:
-                *(AuxPosition3 *)&node->unk_024 = *(AuxPosition3 *)(D_8620E198 + 466608);
+                *(AuxPosition3 *)&node->unk_024 = *(AuxPosition3 *)(((u8 *)D_8620E198) + 466608);
                 break;
             case 3:
-                *(AuxPosition3 *)&node->unk_024 = *(AuxPosition3 *)(D_8620E198 + 466592);
+                *(AuxPosition3 *)&node->unk_024 = *(AuxPosition3 *)(((u8 *)D_8620E198) + 466592);
                 break;
         }
         node->unk_024.y += 1.0f;

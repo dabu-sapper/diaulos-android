@@ -1,4 +1,5 @@
 #include "global.h"
+#include "controller.h" // PORT: D_800CE060 (was a local u8[])
 #include "geo.h" // PORT: the render globals
 #include "fragment59.h"
 
@@ -711,7 +712,6 @@ void func_869015F0(s32 arg0) {
 extern void func_80027A28(s32, u8);
 extern void Audio_PlayDefaultSound(s32);
 extern void func_87F0277C(u8 *);
-extern u8 D_800CE060[];
 extern s16 MathUtil_Atan2s(f32 y, f32 x);
 
 #define A2A0(off) (*(s32 *)(D_8691A2A0 + (off)))
@@ -745,7 +745,7 @@ void func_86901640(void) {
         ((s32 *)D_8691A2A0)[i]++;
     }
     for (i = 0; i < 4; i++) {
-        if ((*(u16 *)(D_800CE060 + i * 40 + 8) & 0x8000) && ((s32 *)(D_8691A2A0 + 0x10))[i] < 99) {
+        if ((*(u16 *)(((u8 *)D_800CE060) + i * 40 + 8) & 0x8000) && ((s32 *)(D_8691A2A0 + 0x10))[i] < 99) {
             ModelAnim_SetEventFrame(D_86919D00 + i * 0x168, *(s16 *)(D_8690EBA0 + i * 8 + 6));
             func_8003EF60(D_86919D00 + i * 0x168);
             ((s32 *)D_8691A2A0)[i] = 0;
@@ -1038,8 +1038,7 @@ void func_869020CC(void) {
 
 /* mkdraft:func_86902134 begin */
 extern u8 D_8691AD60[];
-extern u8 D_800CE060[];
-extern u8 D_800CE100[];
+// PORT: D_800CE100 is declared in a header
 extern s32 D_1000000;
 extern u8 D_446E30[];
 extern u8 D_447D00[];
@@ -1057,7 +1056,6 @@ extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/src/4CC20.c
 extern void func_80047588(s32, s32);
 extern void Asset_LoadToSegment(s32, void *, void *, s32);
-extern void func_80006148(void *);
 // PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
 extern void func_80006158(void);
@@ -1137,11 +1135,11 @@ s32 func_86902134(s32 arg0, s32 arg1) {
     }
     func_80047588(D_8690F9F0 | 0x29 | D_8690FA40 | flags, 0);
     Asset_LoadToSegment((u32)((s32)&D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
-    var_s0 = D_800CE060;
+    var_s0 = (u8 *)D_800CE060; // PORT: host ControllerState stride, stop at the array end (D_800CE100 is not adjacent on the host)
     do {
-        func_80006148(var_s0);
-        var_s0 += 0x28;
-    } while (var_s0 != D_800CE100);
+        func_80006148((ControllerState *)var_s0);
+        var_s0 += sizeof(ControllerState);
+    } while (var_s0 != (u8 *)&D_800CE060[4]);
     func_8690073C();
     func_80008514(stage);
     func_869020CC();
@@ -4290,7 +4288,7 @@ case 1: if ((*(u8 **)(D_8691AD58 + 12))[0x2180] != 4 && ((*(u8 **)(D_8691AD58 + 
 case 2: if ((*(u8 **)(D_8691AD58 + 12))[0x2180] != 4 && ((*(u8 **)(D_8691AD58 + 12))[0x2182] & 4)) continue; break;
 case 3: if ((*(u8 **)(D_8691AD58 + 12))[0x2180] != 4 && ((*(u8 **)(D_8691AD58 + 12))[0x2182] & 8)) continue; break;
 }
-controller = D_800CE060 + i * 40;
+controller = ((u8 *)D_800CE060) + i * 40;
 *(u16 *)(controller + 8) &= ~0x8000;
 if (D_8690F998) { a = 21; b = 18; c = 15; d = 12; }
 else { a = 25; b = 21; c = 18; d = 14; }

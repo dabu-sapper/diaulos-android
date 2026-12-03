@@ -8,9 +8,6 @@ s32 Math_StepToS32(s32, s32, s32, s32);
 void* Vec3s_SetComponents(void*, s16, s16, s16);
 
 
-extern s32 D_84191208;
-extern s32 D_8419120C;
-extern u8 *D_84193DD0;
 extern void func_8411FEE8(u16);
 extern void func_841125F4(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
 
@@ -153,7 +150,6 @@ extern s32 func_8411E1F8(s32);
 extern void func_8411EFE4(void *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern void func_84108F88(u8 *, s32);
 extern void func_84108E00(u8 *, s32);
-extern u8 *D_84193DD0;
 extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 void BattleAnim_InitActorFromActionFlags(u8 *arg0) {
     func_8411EFE4((s32)arg0);
@@ -175,9 +171,6 @@ void BattleAnim_InitActorFromActionFlags(u8 *arg0) {
 }
 
 extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
-extern s32 D_84191208;
-extern s32 D_8419120C;
-extern u8 *D_84193DD0;
 void func_84120960(void *arg0, void *arg1) {
     f32 f1;
     (*(s16 *)((u8 *)(arg1) + (0x7EA))) = 0;
@@ -187,18 +180,16 @@ void func_84120960(void *arg0, void *arg1) {
     BattleAnim_InitActorFromActionFlags(D_84191208);
     BattleAnim_InitActorFromActionFlags(D_8419120C);
     if (*(u16 *)((u8 *) D_84193DD0 + 0x12) & 8) {
-        Vec3f_SetComponentsDuplicate((f32 *)((u8 *)(D_84191208) + 0x30), D_84189C4C, D_84189C4C, D_84189C4C);
+        Vec3f_SetComponentsDuplicate((f32 *)((u8 *)D_84191208 + 0x30), D_84189C4C, D_84189C4C, D_84189C4C);
     }
     f1 = D_84189C54;
     if (*(u16 *)((u8 *) D_84193DD0 + 0x22) & 8) {
-        Vec3f_SetComponentsDuplicate((f32 *)((u8 *)(D_8419120C) + 0x30), f1, f1, f1);
+        Vec3f_SetComponentsDuplicate((f32 *)((u8 *)D_8419120C + 0x30), f1, f1, f1);
     }
     func_8410B578(0.0f);
 }
 
 extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
-extern s32 D_84191208;
-extern s32 D_8419120C;
 extern s32 func_8411E164(s32 arg0);
 void func_84120A50(void *arg0, void *arg1) {
     (*(s16 *)((u8 *)(arg1) + (0x7EA))) = 0;
@@ -210,9 +201,6 @@ void func_84120A50(void *arg0, void *arg1) {
 }
 
 extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
-extern s32 D_84191208;
-extern s32 D_8419120C;
-extern u8 *D_84193DD0;
 void func_84120AC4(void *arg0, void *arg1) {
     f32 f1;
     (*(s16 *)((u8 *)(arg1) + (0x7EA))) = 0;
@@ -222,11 +210,11 @@ void func_84120AC4(void *arg0, void *arg1) {
     BattleAnim_InitActorFromActionFlags(D_84191208);
     BattleAnim_InitActorFromActionFlags(D_8419120C);
     if (*(u16 *)((u8 *) D_84193DD0 + 0x12) & 8) {
-        Vec3f_SetComponentsDuplicate((f32 *)((u8 *)(D_84191208) + 0x30), D_84189C58, D_84189C58, D_84189C58);
+        Vec3f_SetComponentsDuplicate((f32 *)((u8 *)D_84191208 + 0x30), D_84189C58, D_84189C58, D_84189C58);
     }
     f1 = D_84189C60;
     if (*(u16 *)((u8 *) D_84193DD0 + 0x22) & 8) {
-        Vec3f_SetComponentsDuplicate((f32 *)((u8 *)(D_8419120C) + 0x30), f1, f1, f1);
+        Vec3f_SetComponentsDuplicate((f32 *)((u8 *)D_8419120C + 0x30), f1, f1, f1);
     }
     func_8410B578(0.0f);
 }
@@ -256,8 +244,6 @@ void func_84120C20(void *arg0, void *arg1) {
 }
 
 extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
-extern s32 D_84191208;
-extern s32 D_8419120C;
 extern s32 func_8411E164(s32 arg0);
 extern void func_841125F4(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
 void func_84120CA4(void *arg0, void *arg1) {
@@ -271,8 +257,6 @@ void func_84120CA4(void *arg0, void *arg1) {
     func_8410B578(0.0f);
 }
 
-extern s32 D_84191208;
-extern s32 D_8419120C;
 extern void func_8411EFE4(void *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
 extern s32 func_8411E164(s32);
 extern void func_841125F4(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
@@ -390,9 +374,8 @@ void func_841210CC(s32 arg0) {
 
 void func_84121130(void *arg0) { f32 d = *(f32 *)((u8 *)arg0 + 0x28) - *(f32 *)((u8 *)arg0 + 0x650); if (((*(f32 *)((u8 *)arg0 + 0x28) - *(f32 *)((u8 *)arg0 + 0x650))) >= 200.0f) { *(f32 *)((u8 *)arg0 + 0x28) = *(f32 *)((u8 *)arg0 + 0x650) + 200.0f; return; } func_841204BC(arg0, 0x3FB9999A, 0x3C75C28F, 0x4000, 18.0f); ; if (((*(f32 *)((u8 *)arg0 + 0x28) - *(f32 *)((u8 *)arg0 + 0x650))) >= 200.0f) { *(f32 *)((u8 *)arg0 + 0x28) = *(f32 *)((u8 *)arg0 + 0x650) + 200.0f; } }
 
-extern s32 D_84191208;
 s32 func_841211CC(void *arg0, s16 arg1, s16 arg2) {
-    if ((s32)arg0 != D_84191208) {
+    if ((s32)arg0 != (s32)D_84191208) {
         arg2 = -arg2;
     }
     *(s16 *)((u8 *)arg0 + 0x604) -= arg1;
@@ -418,7 +401,6 @@ void func_84121260(void *arg0) {
 }
 
 extern s32 func_8411E1D4(s32);
-extern s32 D_84191208;
 void BattleAnim_UpdateStagedTurn(u8 *arg0) {
     f32 remaining;
     f32 fraction;
@@ -437,7 +419,7 @@ void BattleAnim_UpdateStagedTurn(u8 *arg0) {
         if (step < 3640) step = 3640;
         *(s8 *)(arg0 + 1572) = func_841211CC(arg0, step, (s16)(func_8411E1D4((s32)arg0) * 16384));
         if (*(s8 *)(arg0 + 1572) != 0) {
-            if ((s32)arg0 == D_84191208) *(s16 *)(arg0 + 1540) = 16384;
+            if ((s32)arg0 == (s32)D_84191208) *(s16 *)(arg0 + 1540) = 16384;
             else *(s16 *)(arg0 + 1540) = -16384;
         }
     }
@@ -477,7 +459,6 @@ void func_8412142C(u8 *arg0) {
 /* mkdraft:func_841214C0 begin */
 extern s32 func_8411E1D4(s32);
 extern void func_841203B4(f32 *, f32, f32);
-extern s32 D_84191208;
 
 void func_841214C0(u8 *arg0) {
     f32 remaining;
@@ -511,7 +492,7 @@ void func_841214C0(u8 *arg0) {
         }
         *(s8 *)(arg0 + 0x624) = func_841211CC(arg0, -step, (s16)(func_8411E1D4((s32)arg0) << 14));
         if (*(s8 *)(arg0 + 0x624) != 0) {
-            if ((s32)arg0 == D_84191208) {
+            if ((s32)arg0 == (s32)D_84191208) {
                 *(s16 *)(arg0 + 0x604) = 0x4000;
             } else {
                 *(s16 *)(arg0 + 0x604) = -0x4000;
@@ -1040,7 +1021,6 @@ extern S1_Vec3f D_84183D28;
 extern Vec3s D_84183D34;
 extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 extern s32 func_8411E1D4(s32);
-extern s32 D_84191208;
 void BattleAnim_InitAuxiliaryGravityMotion(u8 *arg0) {
     MtxF matrix;
     S1_Vec3f translation = D_84183D28;
@@ -1057,7 +1037,7 @@ void BattleAnim_InitAuxiliaryGravityMotion(u8 *arg0) {
     Vec3f_SetComponentsDuplicate((f32 *)(arg0 + 1508), 0.0f, 0.0f, 0.0f);
     Vec3f_SetComponentsDuplicate((f32 *)(arg0 + 1520), 0.0f, 0.0f, 0.0f);
     Vec3s_SetComponents((s16 *)(arg0 + 1694), 0, (s16)(func_8411E1D4((s32)arg0) * 16384), 0);
-    if ((s32)arg0 == D_84191208) {
+    if ((s32)arg0 == (s32)D_84191208) {
         Vec3f_SetComponentsDuplicate((f32 *)(arg0 + 1700), (f32)func_8411E1D4((s32)arg0) * D_84189D04, 20.0f, 0.0f);
     } else {
         Vec3f_SetComponentsDuplicate((f32 *)(arg0 + 1700), (f32)func_8411E1D4((s32)arg0) * D_84189D08, 20.0f, 0.0f);
@@ -1166,8 +1146,6 @@ void func_841239E8(void *arg0)
 
 extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 extern void func_8411EFE4(void *arg0);// PORT: as defined in game/src/fragments/battle_engine/fragment79_38D510.c
-extern s32 D_84191208;
-extern s32 D_8419120C;
 extern void func_8411FEE8(u16);
 extern void func_841125F4(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_380A00.c
 void func_84123A90(void *arg0) {

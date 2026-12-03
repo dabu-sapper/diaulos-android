@@ -16,21 +16,6 @@
 #include "fragment30_globals.h"
 
 
-typedef struct unk_func_88103D30 unk_func_88103D30;
-
-typedef struct {
-    unk_func_88103D30 *owner;
-    u8 index;
-    u8 unk_05[91];
-} unk_func_88103D30_entry;
-
-struct unk_func_88103D30 {
-    u8 unk_00[12];
-    s32 unk_0C;
-    unk_func_88103D30_entry **entries;
-    u8 unk_14;
-    u8 count;
-};
 
 // A cursor list: func_88002720 moves cursor with the D-pad within [0, count). func_88103BB8 frees
 // count pointers from the arrays at unk_D_88104EA0.unk_38 (lists[0]) and unk_3C (lists[1]).
@@ -230,8 +215,6 @@ void func_88103D30(unk_func_88103D30 *arg0) {
 
 
 
-extern unk_D_88A01C30 *D_88A01C30;
-extern unk_func_88103D30 *D_88A01C34;
 extern s32 GbTower_PollPortState(s8);
 // Per-frame update. unk_16C counts up to 2 and then runs the GbTower_PollPortState checks on port
 // D_88006868 that set the result byte unk_16F; with unk_16C 0 it handles input: after
@@ -305,11 +288,11 @@ void func_88103DC8(void) {
             switch (row) {
                 case 1:
                     list = &D_88104EA0->lists[0];
-                    target = D_88A01C34 + D_88A01C30->unk_10 + list->cursor;
+                    target = ((unk_func_88103D30 *)D_88A01C34) + ((unk_D_88A01C30 *)D_88A01C30)->unk_10 + list->cursor;
                     break;
                 case 2:
                     list = &D_88104EA0->lists[1];
-                    target = D_88A01C34 + D_88A01C30->unk_24 + D_88A01C30->unk_10 + list->cursor;
+                    target = ((unk_func_88103D30 *)D_88A01C34) + ((unk_D_88A01C30 *)D_88A01C30)->unk_24 + ((unk_D_88A01C30 *)D_88A01C30)->unk_10 + list->cursor;
                     break;
             }
             if (D_88104EA0->unk_40 != 0) {
@@ -379,11 +362,11 @@ void func_88104214(void)
     switch (*(s16 *)((u8 *)D_88104EA0 + 0x44)) {
     case 1:
         list = (u8 *)D_88104EA0 + 0xC;
-        entry = 0x18 * D_88A01C30->unk_10 + (u8 *)D_88A01C34;
+        entry = 0x18 * ((unk_D_88A01C30 *)D_88A01C30)->unk_10 + (u8 *)D_88A01C34;
         break;
     case 2:
         list = (u8 *)D_88104EA0 + 0x1C;
-        entry = 0x18 * D_88A01C30->unk_24 + (u8 *)D_88A01C34 + 0x18 * D_88A01C30->unk_10;
+        entry = 0x18 * ((unk_D_88A01C30 *)D_88A01C30)->unk_24 + (u8 *)D_88A01C34 + 0x18 * ((unk_D_88A01C30 *)D_88A01C30)->unk_10;
         break;
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
@@ -392,7 +375,7 @@ void func_88104214(void)
     if (*(s32 *)((u8 *)D_88104EA0 + 0x164) == 0 && func_8800005C() == 0) {
         func_8004D40C(2);
         func_8004D5B8(func_80049290(8, 1, *(s32 *)((u8 *)D_88104EA0 + 0x54)) + 0x50,
-            0xC9, 0, (const char *)D_88104E70, D_88A01C34->count, D_88A01C34->unk_14);
+            0xC9, 0, (const char *)D_88104E70, ((unk_func_88103D30 *)D_88A01C34)->count, ((unk_func_88103D30 *)D_88A01C34)->unk_14);
     }
     switch (*(s16 *)((u8 *)D_88104EA0 + 0x44)) {
     case 1:
@@ -455,8 +438,6 @@ extern void *func_8005EE88(s32 arg0, s32 arg1, void *arg2);// PORT: as defined i
 // PORT: func_8004C54C is declared in port_types.h
 extern s32 func_88004804(void *, s32, s32, s32, s32, s32, s32, s32, s32, void *, void *, void *, void *, s32, s32);
 
-extern u8 D_88000E4C[];
-
 
 
 s32 func_88104730(u8 arg0) {
@@ -477,7 +458,7 @@ s32 func_88104730(u8 arg0) {
     *(s32 *)((u8 *)D_88104EA0 + 0x2C) = 4;
     *(s16 *)((u8 *)D_88104EA0 + 0x30) = 1;
     *(s16 *)((u8 *)D_88104EA0 + 0x32) = 4;
-    entry = D_88A01C30->unk_10 * 0x18 + (u8 *)D_88A01C34;
+    entry = ((unk_D_88A01C30 *)D_88A01C30)->unk_10 * 0x18 + (u8 *)D_88A01C34;
     for (i = 0; i < 2; i++) {
         j = 0;
         if (i == 0) {
@@ -535,7 +516,7 @@ s32 func_88104730(u8 arg0) {
     _bzero((u8 *)D_88104EA0 + 0x50, 3);
     *(s32 *)((u8 *)D_88104EA0 + 0x48) = 0;
     *(u8 **)((u8 *)D_88104EA0 + 0x4C) = (u8 *)D_88104EA0 + 0x50;
-    if (func_8800005C() != 0 || D_88A01C34->unk_14 == D_88A01C34->count) {
+    if (func_8800005C() != 0 || ((unk_func_88103D30 *)D_88A01C34)->unk_14 == ((unk_func_88103D30 *)D_88A01C34)->count) {
         *(s32 *)((u8 *)D_88104EA0 + 0x48) = 1;
         *(u8 *)((u8 *)D_88104EA0 + 0x50) = 1;
         *(s16 *)((u8 *)D_88104EA0 + 0x44) = 1;

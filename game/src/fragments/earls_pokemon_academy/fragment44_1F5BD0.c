@@ -78,7 +78,6 @@ void func_8AF07A90(void) {
 
 /* mkdraft:func_8AF07AAC begin */
 extern s32 D_8AF2BDCC;
-extern u8 *D_8AF2BDD8;
 // PORT: func_8004C990 is declared in port_types.h
 
 // Copies the pending table selection into D_8AF26570 and reinitializes the
@@ -128,7 +127,6 @@ void func_8AF07AAC(s32 arg0)
 }
 /* mkdraft:func_8AF07AAC end */
 
-extern u8 *D_8AF2BDD8;
 extern void func_8AC007FC(void);
 // Returns the next value for the state D_8AF2BA6C: func_8AF00B74 calls this from
 // its switch on D_8AF2BA6C, and func_8AF00D90 starts a transition when the

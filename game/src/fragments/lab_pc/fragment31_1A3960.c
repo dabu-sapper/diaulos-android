@@ -156,8 +156,6 @@ void func_88230B2C(void) { func_889033A0((D_882349B0 + 236)); func_8821D930((D_8
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
 extern void func_880048D4(s32, s32, s16, s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32, s32);
 
-extern void D_88000E4C(void);
-extern u8 *D_88234620;
 // PORT: Util_Free is declared in port_types.h
 // PORT: func_8004C54C is declared in port_types.h
 

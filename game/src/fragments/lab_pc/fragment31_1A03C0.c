@@ -75,7 +75,6 @@ u8 LabPC_FindAlternateByteOrderIndex(u8 value) {
     return 0;
 }
 
-extern u8 *D_88A01C64;
 extern s32 func_88A008CC(u8 *);
 // Sort the selected collections and restore the selected pair's list position.
 void LabPC_ApplyBytePairSortOrder(u8 mode) {
@@ -312,8 +311,6 @@ void LabPC_UpdateListChoiceDialogInput(void) {
     }
 }
 
-extern u8 *D_88A01C30;
-extern u8 *D_88A01C34;
 extern void func_88002820(s16, s16, s8, u8 **, u16, s16, F31TextMask *);
 // Draw the menu and selected list, then mark the focused row.
 void LabPC_DrawListChoiceDialog(void) {
@@ -327,11 +324,11 @@ void LabPC_DrawListChoiceDialog(void) {
 
     switch (*(s16 *)((u8 *)D_88234950 + 16)) {
     case 1:
-        entry = D_88A01C34 + 24 * D_88A01C30[16];
+        entry = ((u8 *)D_88A01C34) + 24 * ((u8 *)D_88A01C30)[16];
         list = (u8 *)D_88234950 + 0x34;
         break;
     case 2:
-        entry = D_88A01C34 + 24 * D_88A01C30[16] + 24 * D_88A01C30[36];
+        entry = ((u8 *)D_88A01C34) + 24 * ((u8 *)D_88A01C30)[16] + 24 * ((u8 *)D_88A01C30)[36];
         list = (u8 *)D_88234950 + 0x44;
         break;
     }
@@ -340,7 +337,7 @@ void LabPC_DrawListChoiceDialog(void) {
     func_8004D334(239, 0);
     func_8004D40C(2);
     func_8004D5B8(*(s16 *)((u8 *)D_88234950 + 0x2E), *(s16 *)(*(u8 **)((u8 *)D_88234950 + 4) + 14) + 19,
-        0, D_88234540, D_88A01C34[21], D_88A01C34[20]);
+        0, D_88234540, ((u8 *)D_88A01C34)[21], ((u8 *)D_88A01C34)[20]);
     if (*(s16 *)((u8 *)D_88234950 + 16) == 1 || *(s16 *)((u8 *)D_88234950 + 16) == 2) {
         x = *(u16 *)((u8 *)D_88234950 + 0x5C) + *(s16 *)(*(u8 **)((u8 *)D_88234950 + 8) + 12) + 30;
         y = *(s16 *)(*(u8 **)((u8 *)D_88234950 + 8) + 14) + 12;
@@ -375,7 +372,6 @@ void LabPC_DrawListChoiceDialog(void) {
 }
 
 
-extern void D_88000E4C(void);
 extern s32 func_80049290(s32, s32, const char *);
 void func_8822E290(u8 arg0, LabPCBytePair *arg1, LabPCBytePair *arg2) {
     u32 i;

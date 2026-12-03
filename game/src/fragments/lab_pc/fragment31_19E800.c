@@ -52,7 +52,6 @@ void func_8822B614(void) {
     D_880068B8 = 0;
 }
 
-extern s8 D_889041B8;
 void func_8822B63C(void) {
     if (*(s32 *)((u8 *)(D_88234910) + 0x18C) == 0) {
         Input_SetRepeatController(D_80087200);
@@ -223,7 +222,6 @@ void func_8822BAF8(void) {
 /* mkdraft:func_8822BAF8 end */
 
 /* mkdraft:func_8822BC58 begin */
-extern u8 D_88234630[];
 extern void func_88002BA0(u8, u8, u8);
 extern s32 func_8004D334(s32, s32);
 extern void func_8004D40C(s32);
@@ -284,7 +282,6 @@ extern u8 D_88233910[], D_88233914[], D_8823391C[];
 // PORT: Util_Malloc is declared in port_types.h
 
 
-extern void D_88000E4C(void);
 
 extern u8 *func_88002AA8(u8 *node, s32 align, u8 **strings, u16 count, s32 font, s16 spacingX, s16 spacingY, s16 left, s16 right, s16 top, s16 bottom, s32 constrain, s16 selection, void *mask);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
 

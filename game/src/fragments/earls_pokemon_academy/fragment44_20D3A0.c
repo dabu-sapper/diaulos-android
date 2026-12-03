@@ -205,7 +205,6 @@ s32 func_8AF1F590(s16 arg0) {
 extern s16 *func_8AF01718(s16 *, s32);
 extern s32 func_80063804(u8);
 extern s32 func_8AC00FAC(u8);
-extern s16 *D_8AF2BA90[];
 extern s32 D_8AF2D302;
 
 extern s32 func_8AF1F490(u8 arg0, s32 arg1);
@@ -274,7 +273,6 @@ s32 func_80063804(u8);                               /* extern */
 u8 func_8AF01654(u8);                                /* extern */
 s32 func_8AC00FAC(u8);                               /* extern */
 s32 func_8AF1E2F0(u8, u8);                           /* extern */
-extern s16 *D_8AF2BA90[];
 extern s32 D_8AF2D302;
 
 void func_8AF1F7B8(void) {
@@ -323,7 +321,6 @@ s32 func_80063804(u8);                               /* extern */
 u8 func_8AF01654(u8);                                /* extern */
 s32 func_8AC00FAC(u8);                               /* extern */
 s32 func_8AF1E2F0(u8, u8);                           /* extern */
-extern s16 *D_8AF2BA90[];
 extern s32 D_8AF2D302;
 
 void func_8AF1F898(void) {
@@ -357,7 +354,6 @@ void func_8AF1F378(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8
 // PORT: Fragment44_InitializeScrollList is declared in fragment44.h
 extern void func_8AC0651C(void *, s16, s16, s16, s16);
 extern s32 func_8004C594(s32, s32);
-extern s32 D_8AF2BE28;
 extern s32 D_8AF39588;
 
 
@@ -449,7 +445,6 @@ void func_8AF1FC80(void) {
 
 extern s32 D_8AF39498;
 extern s32 D_8AF39510;
-extern s16 D_8AF2BE48[];
 extern s32 D_8AF2BE60;
 extern void func_8AF00504(s32);
 extern u8 *func_8AF003A8(s32);

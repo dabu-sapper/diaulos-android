@@ -14,7 +14,6 @@ extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 ModelAnim_SetAnimation(void *, s32);
 extern u8 *func_87F025B8(void *, void (*)(void));
-extern u8 *D_8620E198;
 extern void func_87F02684(void *);
 // PORT: func_8004DDF4 is declared in 4CC20.h
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -43,11 +42,11 @@ void SceneModels_SelectAlternateAnimation(void) {
 }
 
 void func_8620736C(void) {
-    func_87F02684(D_8620E198 + 0x728C8);
+    func_87F02684(((u8 *)D_8620E198) + 0x728C8);
 }
 
 void func_8620739C(void) {
-    func_87F0277C(D_8620E198 + 0x728C8);
+    func_87F0277C(((u8 *)D_8620E198) + 0x728C8);
 }
 
 void SceneModels_CreatePairs(void) {
@@ -85,7 +84,7 @@ void func_862075BC(void) {
     s32 handle;
     func_8004DDF4(0xB7);
     handle = MainPool_AllocState(main_pool_get_available(), 0);
-    *(s32 *)(D_8620E198 + 0x16C) = WidgetTree_RunMessagePanelSilent(handle, 0xB7);
+    *(s32 *)(((u8 *)D_8620E198) + 0x16C) = WidgetTree_RunMessagePanelSilent(handle, 0xB7);
     MainPool_FinalizeAllocation(handle);
-    func_87F0252C(D_87F15B70, D_8620E198 + 0x728C8, D_8620E198 + 0x728DC, 8);
+    func_87F0252C(D_87F15B70, ((u8 *)D_8620E198) + 0x728C8, ((u8 *)D_8620E198) + 0x728DC, 8);
 }

@@ -23,7 +23,6 @@ void func_88205DB0(void) {
 extern void func_88200134();
 void func_88205DE8(void) { func_88200134(0, 1); func_88200134(1, 1); }
 
-extern void D_88000E4C(void);
 void func_88205E18(void) {
     func_882000AC(2, D_882346F8->unk_0A, D_882346F8->unk_0C,
                   *(u16 *)((u8 *)D_882346F8 + 0xE), D_882346F8->unk_10, (s32)D_88000E4C,
@@ -153,7 +152,6 @@ void func_88205EB0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
 void func_88206430(void) { func_88200134(2, 2); func_88200134(3, 2); }
 
 extern void func_88003A00(u8 *arg0);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
-extern s32 D_88234564;
 void func_88206460(void) {
     func_88003A00(D_88234564 + 0x88);
     func_88003A00(D_88234564 + 0xCC);
@@ -178,7 +176,6 @@ void func_882064B4(s32 arg0, s32 *arg1, void *arg2, void *arg3) {
 extern void LabPC_OpenMessageDialog(void *, s16, s16, s32, u8, u8, u8, u8, u8,
                          s32 *, s32 *, void (*)(void), void (*)(void));
 extern void func_88903B00(void);
-extern void D_88000E4C(void);
 
 void func_88206508(void *arg0, u8 *arg1) {
     *arg1 = 2;
@@ -316,7 +313,6 @@ void func_88206714(s32 **arg0, u8 arg1) {
 
 
 
-extern u8 *D_8800ED00;
 // PORT: func_8004D19C is declared in port_types.h
 extern void func_88002EC0(s16, s16, u16, u16, u8);
 extern void func_88000A5C(s16, s16, u32);

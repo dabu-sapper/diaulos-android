@@ -1,8 +1,9 @@
 #include "global.h"
+#include "controller.h"
 #include "fragment79.h"
 #include "geo.h"
 // ControllerState (//@include/controller.h) read as halfwords: [3] buttonsHeld, [4] buttonsPressed.
-extern u16 *D_80087200;
+
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void GeoRender_AdvanceFrameCounter(void);
@@ -16,8 +17,6 @@ void Geo_RenderRootNode(u8*);
 void func_8410A600(void) {
 }
 
-extern u32 D_84190414;
-extern u32 D_84190418;
 extern void func_8411DBF4(s32);
 extern void func_84111868(s32, u8 *, u8 *);
 extern void func_8411F694(s32, u8 *, u8 *);
@@ -36,11 +35,11 @@ void func_8410A6A4(void) {
 
     func_841242B0(D_80087200, D_84193FA0 + 0x86, D_84193FA0 + 0x88);
     D_84193FA4 = 0; // PORT: the N64 stored the v0 the empty function above left
-    if (D_80087200[4] & 0x1000) {
+    if (((u16 *)D_80087200)[4] & 0x1000) {
         D_84190410 = ~D_84190410 + 2;
     }
     if (D_84190410 != 0) {
-        if ((D_80087200[3] & 0x4000) && D_84193FA4 != 0) {
+        if ((((u16 *)D_80087200)[3] & 0x4000) && D_84193FA4 != 0) {
             D_84190411 = 1;
         } else {
             D_84190411 = 0;
@@ -73,7 +72,6 @@ void func_8410A6A4(void) {
     }
 }
 
-extern s32 D_841911E4;
 void func_8410A884(void) {
     func_8410A444();
     if (D_84190410 == 0) {
@@ -140,9 +138,6 @@ void func_8411F694(s32, u8 *, u8 *);
 // PORT: main_pool_alloc is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
 extern s32 D_841910DC;
-extern s32 D_84191208;
-extern s32 D_8419120C;
-extern s32 D_84193DD0;
 
 
 void func_8410AA18(void *arg0, s32 arg1, s32 arg2) {
@@ -185,12 +180,12 @@ void func_8410AA18(void *arg0, s32 arg1, s32 arg2) {
     func_84111868(0, D_84190428, D_841910E0);
     func_8411F694(0, D_84190230, D_84190320);
     func_8410580C(0, D_84190428, 0);
-    *(s32 *)(D_84191208 + 0x5C0) = PokeIcon_AllocLoadContext(5);
-    *(s32 *)(D_8419120C + 0x5C0) = PokeIcon_AllocLoadContext(5);
+    *(s32 *)(((u8 *)D_84191208) + 0x5C0) = PokeIcon_AllocLoadContext(5);
+    *(s32 *)(((u8 *)D_8419120C) + 0x5C0) = PokeIcon_AllocLoadContext(5);
     D_8419051C = PokeIcon_AllocLoadContext(2);
     D_84190518 = PokeIcon_AllocSpecialModelContext(0xFC);
-    *(s32 *)(D_84191208 + 0x5BC) = 0;
-    func_80041FA0(D_84190518, 0xFC, *(Func80041FA0State *)(D_84191208 + 0x5BC));
+    *(s32 *)(((u8 *)D_84191208) + 0x5BC) = 0;
+    func_80041FA0(D_84190518, 0xFC, *(Func80041FA0State *)(((u8 *)D_84191208) + 0x5BC));
     func_800428F8(D_84190518);
     D_841910DC = BinArchive_Open(func_800356CC(0), 0, 1, 1);
     D_84193DD0 = arg2;

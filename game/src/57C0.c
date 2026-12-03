@@ -383,7 +383,7 @@ void Sched_HandleRdpEvent(void) {
     }
 }
 
-extern u8 D_800CD020[]; // the scheduler thread (an OSThread)
+// PORT: D_800CD020 is declared in a header
 void func_800053D4(void *arg0) {
     s32 sp24;
 
@@ -423,7 +423,7 @@ void func_800053D4(void *arg0) {
     }
 }
 
-extern u8 D_800CD020[]; // the scheduler thread (an OSThread)
+// PORT: D_800CD020 is declared in a header
 void Thread3_CreateThread(void) {
     gSched.clients = 0;
     gSched.running = 0;

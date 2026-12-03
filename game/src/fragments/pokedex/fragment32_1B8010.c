@@ -29,7 +29,6 @@ s32 func_88306DAC(u16 *arg0, u16 *arg1) {
 }
 
 extern void func_88004B60(void** base, s32 n, s32 (*cmp)(s32, s32));// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_16AA30.c
-extern s32 D_88601898;
 void func_88306E18(s32 arg0) {
     s32 *sp1C;
 

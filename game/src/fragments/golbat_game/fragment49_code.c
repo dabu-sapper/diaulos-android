@@ -1,4 +1,5 @@
 #include "global.h"
+#include "controller.h" // PORT: D_800CE060 (was a local u8[])
 #include "geo.h" // PORT: the render globals
 #include "fragment49.h"
 #include "44E70.h"
@@ -1241,7 +1242,6 @@ void func_86103194(void) {
     }
 }
 
-extern u8 D_800CE060[];
 extern void * D_87F119DC;
 s32 func_8610320C(void) {
     s32 padding;
@@ -1251,7 +1251,7 @@ s32 func_8610320C(void) {
     u16 buttons;
     u8 *controller;
 
-    controller = D_800CE060 + *(s32 *)((u8 *)D_87F119DC + 0x20) * 0x28;
+    controller = ((u8 *)D_800CE060) + *(s32 *)((u8 *)D_87F119DC + 0x20) * 0x28;
     result = 0;
     buttons = *(u16 *)(controller + 6);
     if (buttons & 0x300) {
@@ -3309,9 +3309,7 @@ void func_86109864(void) {
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void func_80027EE0(u16);
-extern u8 D_800CE060[];
-extern u8 D_800CE100[];
-extern void func_80006148(void *);
+// PORT: D_800CE100 is declared in a header
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
 extern void func_87F09EBC(void *, s32);
@@ -3343,10 +3341,10 @@ s32 fragment49_main(s32 arg0, s32 arg1) {
         func_80027EE0(0xFFF);
     }
 
-    ptr = D_800CE060, end = D_800CE100;
+    ptr = (u8 *)D_800CE060, end = (u8 *)&D_800CE060[4]; // PORT: host ControllerState stride, stop at the array end (D_800CE100 is not adjacent on the host)
     do {
-        func_80006148(ptr);
-        ptr += 0x28;
+        func_80006148((ControllerState *)ptr);
+        ptr += sizeof(ControllerState);
     } while (ptr != end);
 
     Gfx_InitDisplayListBuffers(0x20000, 0);

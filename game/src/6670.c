@@ -67,11 +67,10 @@ void func_80005CA4(ControllerState *arg0) {
     arg0->buttonsRepeat = arg0->buttonsPressed | result;
 }
 
-extern void Cont_BlockEepromQueue(void); extern OSMesgQueue D_800CE100;
+extern void Cont_BlockEepromQueue(void);
 void Cont_StartReadInputs(void) { Cont_BlockEepromQueue(); osContStartReadData(&D_800CE100); }
 
 /* mkdraft:func_80005F0C begin */
-extern OSMesgQueue D_800CE100;
 
 // Reads the four controller slots once per call: latches the raw pad buttons,
 // converts the stick through func_80005B88, folds stick directions into the
@@ -236,8 +235,6 @@ void Cont_NoBlockEepromQueue(void) { extern OSMesgQueue D_800CE150; osSendMesg(&
 void Cont_InitEepromQueue(void) { extern OSMesgQueue D_800CE150; extern OSMesg D_800CE14C; osCreateMesgQueue(&D_800CE150, &D_800CE14C, 1); osSendMesg(&D_800CE150, NULL, OS_MESG_NOBLOCK); }
 
 extern s32 osEepromProbe(OSMesgQueue *);
-extern OSMesgQueue D_800CE100;
-extern OSMesgQueue D_800CE100;
 
 u8 func_8000644C(void)
 {

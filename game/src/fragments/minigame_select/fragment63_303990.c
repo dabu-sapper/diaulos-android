@@ -662,7 +662,6 @@ extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
 
-extern u8 D_800CE100[];
 s32 func_87E01424(s32 arg0, s32 arg1) {
     void *display; // PORT: a pointer (was 32-bit)
     u8 *ptr;
@@ -673,10 +672,10 @@ s32 func_87E01424(s32 arg0, s32 arg1) {
     func_80027EE0(0xFFF);
     func_80035700(osGetTime());
     // FAKE: both pointer assignments share one source line; diff score 30 without it.
-    ptr = D_800CE060, end = D_800CE100;
+    ptr = (u8 *)D_800CE060, end = (u8 *)&D_800CE060[4]; // PORT: host ControllerState stride, stop at the array end (D_800CE100 is not adjacent on the host)
     do {
-        func_80006148(ptr);
-        ptr += 40;
+        func_80006148((ControllerState *)ptr);
+        ptr += sizeof(ControllerState);
     } while (ptr != end);
     Gfx_InitDisplayListBuffers(0x20000, 0);
     display = StageContext_Allocate(0, 0, 2, 1, 2, 1);

@@ -36,8 +36,6 @@ void func_8411F340(u8 *arg0, void *arg1) {
 }
 /* mkdraft:func_8411F340 end */
 
-extern s32 D_84191208;
-extern u8 *D_84193DD0;
 extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 // PORT: func_8003F1DC is declared in port_types.h
 void func_8411F400(s32 arg0, u8 *arg1) {
@@ -45,7 +43,7 @@ void func_8411F400(s32 arg0, u8 *arg1) {
     s32 animation;
     s32 index;
 
-    if ((s32)arg1 == D_84191208) {
+    if ((s32)arg1 == (s32)D_84191208) {
         node = D_84193F88;
         animation = 1;
     } else {
@@ -85,8 +83,6 @@ void func_8411F598(void) {
     D_84193F8C = D_84193F80[1];
 }
 
-extern s32 D_84191208;
-extern s32 D_8419120C;
 // PORT: func_8003F018 is declared in port_types.h
 void func_8411F5F4(s32 arg0, s32 arg1) {
     *(s32 *)(D_84193F88 + 0x168) = arg0;
