@@ -1,0 +1,4 @@
+# Diaulos names for decomp symbols: <decomp name> <Diaulos name>. Read by tools/port_names.py.
+func_81604024 Fragment11_DrawGradientFill
+func_816054D8 Fragment11_DrawScrollBarTrack
+func_81607440 Fragment11_DrawScrollBar

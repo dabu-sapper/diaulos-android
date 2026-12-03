@@ -7,6 +7,9 @@ root = pathlib.Path(__file__).resolve().parent.parent
 # the unmodified decomp checkout and build the game is patched from (PORT_DECOMP_DIR, default ../pokestadiumgs)
 dec = pathlib.Path(__import__("os").environ.get("PORT_DECOMP_DIR", root.parent / "pokestadiumgs"))
 mp = (dec / "build/pokestadiumgs-us.map").read_text(errors="replace").split("\n")
+__import__("sys").path.insert(0, str(root / "tools"))
+from port_names import rename_lines  # Diaulos-only names (tools/port_names.txt)
+mp = rename_lines(mp)
 syms = {}   # address -> first symbol name seen
 sympat = re.compile(r"^\s+0x([0-9a-f]{8,16})\s+([A-Za-z_]\w*)\s*(?:=.*)?$")
 frags = {}

@@ -19306,13 +19306,13 @@ extern void func_81603984(void);
 extern void Fragment11_DrawThickPanelFrame(void);
 extern void func_81603C84(void);
 extern void Fragment11_DrawTexturedPanelBorder(void);
-extern void func_81604024(void);
+extern void Fragment11_DrawGradientFill(void);
 extern void Fragment11_DrawBorderedPanelFill(void);
 extern void func_816048E0(void);
 extern void func_81604944(void);
 extern void func_816049BC(void);
 extern void func_81604A44(void);
-extern void func_816054D8(void);
+extern void Fragment11_DrawScrollBarTrack(void);
 extern void func_816054FC(void);
 extern void func_8160551C(void);
 extern void func_81605598(void);
@@ -19340,7 +19340,7 @@ extern void func_8160732C(void);
 extern void func_81607360(void);
 extern void func_816073A0(void);
 extern void func_81607408(void);
-extern void func_81607440(void);
+extern void Fragment11_DrawScrollBar(void);
 extern void func_8160762C(void);
 extern void func_81607680(void);
 extern void func_8160771C(void);
@@ -30071,13 +30071,13 @@ const LiftFunc gLiftFuncs[] = {
     { 0x816039B0, (void*)Fragment11_DrawThickPanelFrame },
     { 0x81603C84, (void*)func_81603C84 },
     { 0x81603CD0, (void*)Fragment11_DrawTexturedPanelBorder },
-    { 0x81604024, (void*)func_81604024 },
+    { 0x81604024, (void*)Fragment11_DrawGradientFill },
     { 0x816044AC, (void*)Fragment11_DrawBorderedPanelFill },
     { 0x816048E0, (void*)func_816048E0 },
     { 0x81604944, (void*)func_81604944 },
     { 0x816049BC, (void*)func_816049BC },
     { 0x81604A44, (void*)func_81604A44 },
-    { 0x816054D8, (void*)func_816054D8 },
+    { 0x816054D8, (void*)Fragment11_DrawScrollBarTrack },
     { 0x816054FC, (void*)func_816054FC },
     { 0x8160551C, (void*)func_8160551C },
     { 0x81605598, (void*)func_81605598 },
@@ -30105,7 +30105,7 @@ const LiftFunc gLiftFuncs[] = {
     { 0x81607360, (void*)func_81607360 },
     { 0x816073A0, (void*)func_816073A0 },
     { 0x81607408, (void*)func_81607408 },
-    { 0x81607440, (void*)func_81607440 },
+    { 0x81607440, (void*)Fragment11_DrawScrollBar },
     { 0x8160762C, (void*)func_8160762C },
     { 0x81607680, (void*)func_81607680 },
     { 0x8160771C, (void*)func_8160771C },

@@ -531,7 +531,7 @@ void Fragment11_DrawTexturedPanelBorder(s32 arg0, s32 arg1, s32 arg2, s32 arg3, 
 // Fills (arg1, arg2, arg3, arg4) with the gradient texture D_8160BD5C shaded from the RGB bytes arg5 (env) to
 // arg6 (prim). arg0 != 0 runs the gradient down the rectangle with a flipped texture rectangle (the scroll bar track);
 // otherwise across it.
-void func_81604024(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s32 *arg6)
+void Fragment11_DrawGradientFill(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s32 *arg6)
 {
   Gfx *gfx;
   int new_var;
@@ -583,17 +583,17 @@ void func_816048E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
 }
 
 extern void Fragment11_DrawTexturedPanelBorder(s32, s32, s32, s32, s32 *, s32 *);
-extern void func_81604024(s32, s32, s32, s32, s32, s32 *, s32 *);
+extern void Fragment11_DrawGradientFill(s32, s32, s32, s32, s32, s32 *, s32 *);
 void func_81604944(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5) {
     Fragment11_DrawTexturedPanelBorder(arg0, arg1, arg2, arg3, arg4, arg5);
-    func_81604024(0, arg0 + 5, arg1 + 5, arg2 - 0xD, arg3 - 0xD, arg4, arg5);
+    Fragment11_DrawGradientFill(0, arg0 + 5, arg1 + 5, arg2 - 0xD, arg3 - 0xD, arg4, arg5);
 }
 
 extern void Fragment11_DrawTexturedPanelBorder(s32, s32, s32, s32, s32 *, s32 *);
-extern void func_81604024(s32, s32, s32, s32, s32, s32 *, s32 *);
+extern void Fragment11_DrawGradientFill(s32, s32, s32, s32, s32, s32 *, s32 *);
 void func_816049BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     Fragment11_DrawTexturedPanelBorder(arg0, arg1, arg2, arg3, (s32 *)&D_8160BDC4, (s32 *)&D_8160BDC8);
-    func_81604024(0, arg0 + 5, arg1 + 5, arg2 - 0xD, arg3 - 0xD, (s32 *)&D_8160BDC4, (s32 *)&D_8160BDC8);
+    Fragment11_DrawGradientFill(0, arg0 + 5, arg1 + 5, arg2 - 0xD, arg3 - 0xD, (s32 *)&D_8160BDC4, (s32 *)&D_8160BDC8);
 }
 
 /* mkdraft:func_81604A44 begin */
@@ -613,13 +613,13 @@ void func_81604A44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     gSPScisTextureRectangle((*(Gfx **)&D_800D0510)++, (arg0 + arg2 - 3) << 2, (arg1 + 3) << 2, (arg0 + arg2) << 2, (arg1 + arg3 - 3) << 2, G_TX_RENDERTILE, 0x120, 0, 0x400, 0);
     gSPScisTextureRectangle((*(Gfx **)&D_800D0510)++, (arg0 + 3) << 2, (arg1 + arg3 - 3) << 2, (arg0 + arg2 - 3) << 2, (arg1 + arg3) << 2, G_TX_RENDERTILE, 0x120, 0, 0, 0x400);
     gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
-    func_81604024(arg4, arg0 + 3, arg1 + 3, arg2 - 6, arg3 - 6, (s32 *)&D_8160BDC4, (s32 *)&D_8160BDC8);
+    Fragment11_DrawGradientFill(arg4, arg0 + 3, arg1 + 3, arg2 - 6, arg3 - 6, (s32 *)&D_8160BDC4, (s32 *)&D_8160BDC8);
 }
 /* mkdraft:func_81604A44 end */
 
 extern void func_81604A44(s32, s32, s32, s32, s32);
 // The scroll bar track: a thin frame and a vertical gradient fill.
-void func_816054D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void Fragment11_DrawScrollBarTrack(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_81604A44(arg0, arg1, arg2, arg3, 1);
 }
 
@@ -1078,7 +1078,7 @@ void func_81607408(void) {
     Fragment11_SetClippedScissor(&D_800D0510, 0, 0, 640, 480);
 }
 
-/* mkdraft:func_81607440 begin */
+/* mkdraft:Fragment11_DrawScrollBar begin */
 extern void Fragment11_SetClippedScissor(void *, s16, s16, s16, s16);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
@@ -1087,11 +1087,11 @@ extern void func_81607408(void);
 
 
 // A list scroll bar at (arg0, arg1, arg2, arg3): the track, then the two-piece thumb at fraction arg4 (0 top, 1 bottom).
-void func_81607440(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
+void Fragment11_DrawScrollBar(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     Gfx *gfx;
     Gfx *gfx2;
 
-    func_816054D8(arg0, arg1, arg2, arg3);
+    Fragment11_DrawScrollBarTrack(arg0, arg1, arg2, arg3);
     Fragment11_SetClippedScissor(&D_800D0510, (s16)arg0, (s16)arg1, (s16)arg2, arg3);
     arg1 = (s32)((f32)(arg1 + 13) + ((f32)(arg3 - 26) * arg4));
     gSPDisplayList(GFX_DL++, D_80094E38);
@@ -1111,7 +1111,7 @@ void func_81607440(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     gSPDisplayList(GFX_DL++, D_80094F50);
     func_81607408();
 }
-/* mkdraft:func_81607440 end */
+/* mkdraft:Fragment11_DrawScrollBar end */
 
 f32 func_8160762C(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     f32 result;
