@@ -900,6 +900,11 @@ s32 func_800193B8(s32 flags);
 
 // PORT: was void; func_80025D44 (the title screen's timeout) reads v0, func_800193B8's count of playing notes.
 s32 func_80019378(void) {
+    if (!Port_AudioEnabled()) {
+        // PORT: no sound engine runs, so no note ever plays and the title would time out at once (ares leaves it when
+        // its music ends, ~frame 3830). Report the music as still playing until the engine is ported.
+        return 1;
+    }
     return func_800193B8(0);
 }
 
