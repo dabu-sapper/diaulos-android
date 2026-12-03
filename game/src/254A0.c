@@ -54,6 +54,9 @@ void func_80024974(s32 playerSide, s16 cueIdArg, s16 variantArg, s32 arg3, s32 p
     if (side >= 2) {
         return;
     }
+    if (!Port_AudioEnabled()) { // PORT: sound engine off (PORT_AUDIO=0): its cue table (D_800D1900) was never read
+        return;
+    }
     checkMode = TRUE;
     if (id >= 0xFE) {
         if (id < 0x117) {
