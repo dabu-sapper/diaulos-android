@@ -241,6 +241,47 @@ typedef struct MinigameRuleIcons {
     /* 0x18 */ void *geo;         // process_geo_layout(D_87E1AB30)
 } MinigameRuleIcons;              // 0x1C bytes on the N64
 
+/* PORT: the winners' podium of fragment63_317060 (main menu N64 +0x644), as host structs; N64 offsets given. */
+typedef struct MinigamePodiumMon {
+    /* 0x0 */ u8 *mon;                  // a party record in the session (session + player * 0x6C0 + i * 0x5C + 0x30)
+    /* 0x4 */ ColorAdjustment adjustment;
+    /* 0x8 */ u8 flags;                 // 0x80 grew this round (word bit 31), 0x40 present (bit 30)
+    /* 0x9 */ u8 unk_09[3];
+} MinigamePodiumMon;
+typedef struct MinigamePodiumRecord {   // slot model.unk_000.unk_14 of the confetti pool
+    /* 0x0 */ s32 state;                // 0 idle, 1 falling, 2 rising away
+    /* 0x4 */ void *data;               // the list the material callback draws
+} MinigamePodiumRecord;
+typedef struct MinigamePodiumPokemon {  // slot data of the Pokémon pool
+    /* 0x0 */ SceneLoadContext *resource;
+    /* 0x4 */ struct MinigamePodium *owner;
+    /* 0x8 */ s32 index;                // the party record shown (mons[])
+    /* 0xC */ u32 *pose;                // its row of D_87E1ADC0
+} MinigamePodiumPokemon;
+typedef struct MinigamePodium {
+    /* 0x000 */ u8 *session;
+    /* 0x004 */ F2684State confetti;    // 0x21
+    /* 0x018 */ F2684State pokemon;     // 1
+    /* 0x02C */ F2684State extras;      // 2: shadow and ball
+    /* 0x040 */ MinigameModelSlot *shadow;
+    /* 0x044 */ Gfx *displayList;       // func_87F08E3C(file 0x166)
+    /* 0x048 */ u8 *colors;             // D_87E1AD88
+    /* 0x04C */ u8 unk_4C[8];
+    /* 0x054 */ void *confettiGeo;      // process_geo_layout(D_87E1ACE0)
+    /* 0x058 */ void *streamerGeo;      // process_geo_layout(D_87E1AD14)
+    /* 0x05C */ void *ballGeo;          // archive model 0xDC
+    /* 0x060 */ void *shadowGeo;        // archive model 0xDD
+    /* 0x064 */ MinigameEffectPool effects;
+    /* 0x080 */ s32 ringCount;
+    /* 0x084 */ f32 ringAngle;
+    /* 0x088 */ MinigamePodiumMon mons[18];
+    /* 0x160 */ s32 timer;
+    /* 0x164 */ s32 state;
+    /* 0x168 */ s32 nextState;
+    /* 0x16C */ f32 progress;
+    /* 0x170 */ void *geoRoot;          // process_geo_layout(D_87E1B1B0)
+} MinigamePodium;                       // 0x174 bytes on the N64
+
 /* PORT: the up/down number picker of fragment63_30E370 (func_87E0ADA8), as a host struct: 0x3C bytes on the N64,
  * whose offsets are given. Embedded in the game menu at N64 +0x24 (fragment63_30B540). */
 typedef struct MinigamePickerMotion {
@@ -310,6 +351,90 @@ typedef struct MinigameSelectPlayerMenu {
     /* 0x200 */ void *portModel;
     /* 0x204 */ u8 *session;
 } MinigameSelectPlayerMenu;
+
+/* PORT: the difficulty / turn-count menu (func_87E18A14: three link rows on a rendered panel), as host structs.
+ * N64 offsets are given. One row's record is MinigameDifficultyRow, the panel's MinigameRenderData.data. */
+typedef struct MinigameDifficultyRow {
+    /* 0x00 */ s32 value;      // 0..2, compared against MinigameDifficultyMenu.selected
+    /* 0x04 */ s32 heldFrames; // frames the row has been selected
+    /* 0x08 */ u8 motion[0x88];
+} MinigameDifficultyRow;      // 0x90 bytes on the N64
+
+typedef struct MinigameDifficultyMenu {
+    /* 0x00 */ s32 selected;
+    /* 0x04 */ s32 phase;
+    /* 0x08 */ s32 result;     // 1..3 picked, 4 back
+    /* 0x0C */ MinigameRenderPool panel;
+    /* 0x24 */ void *geo;
+    /* 0x28 */ s32 messageId;  // 0x2C (CPU level) or 0x2D
+} MinigameDifficultyMenu;     // 0x2C bytes on the N64
+
+/* The rules flow of the select screen (func_87E17F74; D_87E1BA20->unk_2260). */
+typedef struct MinigameRulesFlow {
+    /* 0x000 */ s32 step;      // 1 CPU level, 3 player menu, 4 second level menu
+    /* 0x004 */ MinigameDifficultyMenu cpuMenu;
+    /* 0x030 */ MinigameSelectPlayerMenu playerMenu;
+    /* 0x238 */ MinigameDifficultyMenu turnMenu;
+    /* 0x264 */ u8 *session;   // read at N64 offsets (0x21F8, 0x2200, 0x2204, 0x2184)
+} MinigameRulesFlow;          // 0x268 bytes on the N64
+
+/* PORT: the who-goes-first die (func_87E179F4; main +0x7BC, D_87E1EC88), as host structs. N64 offsets are given.
+ * The die's physics block runs at main +0xB04 (die +0x348). */
+typedef struct MinigameDiePhysics {
+    /* 0x000 */ f32 matrix[16];     // orientation rows (x, y, z) and centre, copied to the model (MtxF)
+    /* 0x040 */ f32 points[8][6];   // the eight corners: position, velocity
+    /* 0x100 */ f32 speed;
+    /* 0x104 */ void *geo;          // process_geo_layout(D_87E1B310)
+    /* 0x108 */ Gfx *displayList;
+    /* 0x10C */ F2684State pool;    // not used by the code seen
+    /* 0x120 */ MinigameModelSlot slots[8];
+    /* 0xD80 */ f32 gravity;
+    /* 0xD84 */ f32 damping;
+    /* 0xD88 */ f32 spring;
+    /* 0xD8C */ f32 shot;
+} MinigameDiePhysics;              // 0xD90 bytes on the N64
+
+typedef struct MinigameDice {
+    /* 0x0000 */ s8 result;         // the face rolled, -1 none
+    /* 0x0001 */ s8 phase;          // 1 spin, 2 thrown, 3 rolling, 4 landed, 5 done
+    /* 0x0002 */ s8 port;
+    /* 0x0003 */ u8 thrown;         // set for the frame the die is thrown
+    /* 0x0004 */ s32 frames;
+    /* 0x0008 */ u8 *session;
+    /* 0x000C */ void *geo;         // its root's +0xC field is the camera (func_87C037C0)
+    /* 0x0010 */ void *model;       // archive model 0x98 (WidgetTree_RunMessagePanelSilent)
+    /* 0x0014 */ void *shadowGeo;
+    /* 0x0018 */ Gfx *displayList;
+    /* 0x001C */ F2684State pool;
+    /* 0x0030 */ MinigameModelSlot slots[2];
+    /* 0x0348 */ MinigameDiePhysics physics;
+    /* 0x10D8 */ u8 projection[0x80]; // two float matrices (func_87C037C0)
+    /* 0x1158 */ f32 camera[0x5C / 4]; // unk_func_87F0C358 (func_87F0C094): scalars only
+} MinigameDice;                    // 0x11B4 bytes on the N64
+
+/* PORT: the select screen's main menu: play, results, podium (func_87E08BEC; D_87E1BA20->unk_8C4), as a host struct:
+ * 0x199C bytes on the N64, whose offsets are given. */
+typedef struct MinigameSelectMain {
+    /* 0x0000 */ s32 result;        // func_87E0A620's return value
+    /* 0x0004 */ s32 state;
+    /* 0x0008 */ s32 substate;
+    /* 0x000C */ s32 mode;
+    /* 0x0010 */ s32 nextMode;
+    /* 0x0014 */ s32 outcome;       // 0..3 prize kinds, 4 no prize, 5 no pak player
+    /* 0x0018 */ ControllerState *controller;
+    /* 0x001C */ s32 game;          // the face the die rolled, then the game played
+    /* 0x0020 */ u8 *session;       // read at N64 offsets (scalar fields only)
+    /* 0x0024 */ MinigameCountPicker picker;
+    /* 0x0060 */ MinigameResultCards cards;
+    /* 0x008C */ MinigameScorePanels panels;
+    /* 0x0498 */ MinigameSelectGameMenu gameMenu;
+    /* 0x0628 */ MinigameRuleIcons icons;
+    /* 0x0644 */ MinigamePodium podium;
+    /* 0x07B8 */ u32 frames;
+    /* 0x07BC */ MinigameDice dice;
+    /* 0x1970 */ MinigamePlayerGlow glow;
+    /* 0x1998 */ s32 player;
+} MinigameSelectMain;             // 0x199C bytes on the N64
 
 /* PORT: the select screen's tracking model, which follows another model (func_87E13380; D_87E1BA20->unk_2E08, D_87E1EBD8), as a host struct:
  * 0x2EC bytes on the N64, whose offsets are given. */
@@ -381,54 +506,6 @@ typedef struct unk_func_87E04400 {
 
 typedef struct { s32 id; u8 pad[0x12]; u8 flags; u8 tail; } F98UnsignedRecord;
 
-typedef struct {
-    u8 high : 1;
-    u8 second : 1;
-    u8 third : 1;
-    u8 low : 5;
-} ResetRecordFlags;
-
-typedef struct {
-    u8 pad[0x16];
-    u8 a : 2;
-    u8 flag : 1;
-    u8 rest : 5;
-} F87E081A0Record;
-
-typedef struct {
-    u8 pad[0x14];
-    u32 pad14: 16;
-    u32 marked: 1;
-    u32 tested: 1;
-    u32 pad_rest: 14;
-} F63_Record;
-
-typedef struct {
-    u8 pad[0x14];
-    s16 unk14;
-    u8 pad16[0x218C - 0x16];
-    s8 value218C;
-    s8 value218D;
-    s8 value218E;
-    u8 pad218F[0x2190 - 0x218F];
-    F63_Record records[4];
-} F63_OwnerData;
-
-typedef struct {
-    u8 pad[4];
-    s32 state;
-    s32 pad8;
-    s32 mode;
-    s32 submode;
-    u8 pad14[0x20 - 0x14];
-    F63_OwnerData *data;
-    u8 pad24[0x60 - 0x24];
-    u8 widget60[0x8C - 0x60];
-    u8 widget8C[0x628 - 0x8C];
-    u8 widget628[0x1998 - 0x628];
-    s32 selection;
-} F63_088E0_Owner;
-
 
 
 
@@ -456,39 +533,17 @@ typedef struct Func87E13268_State {
     s32 field264;
 } Func87E13268_State;
 
-typedef struct {
-    u8 pad_1d[0x1D];
-    u8 alpha;
-    u8 pad_3c[0x1E];
-    u8 red;
-    u8 green;
-    u8 blue;
-} Func87E13D18Context;
 
-typedef struct {
-    u8 *mon;
-    ColorAdjustment adjustment;
-} Fragment63MonSlot;
 
-typedef struct { u16 unk_0, unk_2, unk_4; } Unk6;
 
-typedef struct { u32 unk_0; u32 unk_4; u32 unk_8; } Unk12;
 
-typedef struct { u8 pad0[0x20]; u8 *unk20; u8 pad24[0x14]; u8 *unk38; u8 pad3C[0x18C - 0x3C]; } Unk87E14FF4Elem;
 
-typedef struct { s32 x[2]; } Unk87E14FF4D;
 
-typedef struct { s32 id; u8 *owner; s32 unk8; s32 unkC; } Unk87E14FF4E;
 
-typedef struct { u8 pad0[0x24]; u8 anim[0x1D]; u8 alpha; u8 pad42[0xA]; f32 height; u8 pad50[4]; f32 scale[3]; u8 pad60[0x64]; s32 opacity; } F15334StackChild;
 
-typedef struct { u8 high : 1; u8 next : 1; u8 rest : 6; } F155E8I7Flags;
 
-typedef struct { u32 color; u32 data; F155E8I7Flags flags; u8 pad[3]; } F155E8I7Record;
 
-typedef struct { void *head; u8 pad[0x84]; F155E8I7Record records[1]; } F155E8I7Owner;
 
-typedef struct { void *head; u8 pad[0x84]; u32 color; u32 data; F155E8I7Flags flags; u8 tail[3]; } F155E8I7Overlay;
 
 typedef struct {
     u8 pad0[6];
@@ -554,7 +609,7 @@ void func_87E0123C(s32 *arg0);
 void func_87E013AC(void);
 s32 func_87E01424(s32 arg0, u8 *arg1);
 void func_87E015F4(Vec3f *arg0, s8 *arg1);
-u8 * func_87E0167C(void);
+MinigamePlayerGlow *func_87E0167C(void);
 MinigameInput *func_87E016C8(void);
 void *func_87E01800(s32 arg0);
 void func_87E01868(void);
@@ -632,33 +687,33 @@ void func_87E076E0(MinigameSelectGameMenu *arg0);
 s32 func_87E07A2C(MinigameSelectGameMenu *arg0);
 void func_87E07BD0(void);
 void func_87E07CD0(void);
-s32 func_87E07E08(void *arg0);
-void func_87E07F18(s32 arg0);
-s32 func_87E07F4C(void *arg0);
-void func_87E07F98(void *arg0);
-s32 func_87E0808C(void *arg0);
-void func_87E08168(void *arg0);
-void func_87E081A0(void *arg0);
-s32 func_87E0835C(void *arg0, s32 arg1);
+s32 func_87E07E08(u8 *arg0);
+void func_87E07F18(u8 *arg0);
+s32 func_87E07F4C(u8 *arg0);
+void func_87E07F98(u8 *arg0);
+s32 func_87E0808C(u8 *arg0);
+void func_87E08168(u8 *arg0);
+void func_87E081A0(u8 *arg0);
+s32 func_87E0835C(MinigameSelectMain *arg0, s32 arg1);
 s32 func_87E08564(s32 arg0);
-void func_87E087B0(void *arg0);
-void func_87E088E0(F63_088E0_Owner *p);
-void func_87E08B90(s32 arg0);
-void func_87E08CD8(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30B540.c
-void func_87E08D70(void *arg0);
-void func_87E08EF0(void *arg0);
-void func_87E094C0(void *arg0);
-void func_87E09514(F63_088E0_Owner *arg0);
-void func_87E09654(u8 *arg0);
-s32 func_87E09BDC(void *arg0, s32 arg1);
-void func_87E09C20(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30B540.c
-void func_87E09F20(u8 *arg0);
-void func_87E0A1B8(s32 arg0);
-void func_87E0A2D4(void *arg0);
-void func_87E0A5BC(void *arg0);
-s32 func_87E0A620(void *arg0);
-void func_87E0A724(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30B540.c
-void func_87E0A8E0(s32 arg0);
+void func_87E087B0(MinigameSelectMain *arg0);
+void func_87E088E0(MinigameSelectMain *p);
+void func_87E08B90(MinigameSelectMain *arg0);
+void func_87E08CD8(MinigameSelectMain *arg0);
+void func_87E08D70(MinigameSelectMain *arg0);
+void func_87E08EF0(MinigameSelectMain *arg0);
+void func_87E094C0(MinigameSelectMain *arg0);
+void func_87E09514(MinigameSelectMain *arg0);
+void func_87E09654(MinigameSelectMain *arg0);
+s32 func_87E09BDC(MinigameSelectMain *arg0, s32 arg1);
+void func_87E09C20(MinigameSelectMain *arg0);
+void func_87E09F20(MinigameSelectMain *arg0);
+void func_87E0A1B8(MinigameSelectMain *arg0);
+void func_87E0A2D4(MinigameSelectMain *arg0);
+void func_87E0A5BC(MinigameSelectMain *arg0);
+s32 func_87E0A620(MinigameSelectMain *arg0);
+void func_87E0A724(MinigameSelectMain *arg0);
+void func_87E0A8E0(MinigameSelectMain *arg0);
 void func_87E0AA00(MinigameCountPicker *arg0);
 
 void func_87E0B834(MinigameResultCards *arg0);
@@ -752,6 +807,38 @@ void func_87E12C84(MinigameRuleIcons *arg0);
 void func_87E12CB8(MinigameRuleIcons *arg0);
 void func_87E12D28(MinigameRuleIcons *arg0);
 s32 func_87E12D48(MinigameRuleIcons *arg0);
+s32 func_87E136F0(s32 arg0, void *arg1);
+void func_87E13924(MinigameModelSlot *arg0, MinigamePodium *arg1);
+MinigameModelSlot *func_87E13C94(MinigamePodium *arg0);
+void func_87E13F84(MinigamePodium *arg0, s32 arg1);
+void func_87E1425C(MinigamePodium *arg0);
+void func_87E14480(SceneLoadContext *resource, MinigamePodiumMon *slot, u8 *model, s32 arg3, s32 arg4);
+s32 func_87E14578(MinigamePodiumPokemon *arg0, s32 *arg1, s32 *arg2);
+s32 func_87E146DC(MinigameModelSlot *arg0, MinigamePodiumPokemon *arg1, s32 arg2);
+void func_87E14898(MinigamePodiumPokemon *arg0);
+void func_87E14984(MinigamePodiumPokemon *arg0);
+void func_87E14E08(MinigamePodium *arg0);
+void func_87E14F98(MinigamePodium *arg0);
+void func_87E14FF4(MinigamePodium *arg0, u8 *session);
+void func_87E15324(MinigamePodium *arg0);
+void func_87E1532C(MinigamePodium *arg0);
+void func_87E15334(MinigamePodium *arg0);
+void func_87E15430(MinigamePodium *arg0);
+void func_87E15478(MinigamePodium *arg0);
+void func_87E154E4(MinigamePodium *arg0);
+void func_87E15504(MinigamePodium *arg0, s32 arg1);
+void func_87E155DC(MinigamePodium *arg0);
+void func_87E155E8(MinigamePodium *arg0, s32 arg1, s32 arg2, u8 *mon, s32 grew, s32 present);
+void WidgetTree_OpenMessagePanel_fragment63(MinigamePodium *arg0);
+s32 func_87E15698(MinigamePodium *arg0);
+s32 func_87E07E38(u8 *arg0);
+s32 func_87E083CC(MinigameSelectMain *arg0, s32 arg1);
+void func_87E08BEC(MinigameSelectMain *arg0, u8 *arg1);
+void func_87E0A918(MinigameSelectMain *arg0);
+s32 func_87E17EB8(MinigameDice *arg0);
+void func_87E179F4(MinigameDice *arg0, u8 *session);
+s32 func_87E17B34(MinigameDice *arg0);
+void func_87E17D40(MinigameDice *arg0);
 void func_87E0C93C(void);
 void func_87E0C974(s32 arg0, s32 arg1);
 void func_87E0CB88(void);
@@ -812,26 +899,19 @@ void func_87E13654(void);
 void func_87E1366C(void);
 s32 func_87E13688(void);
 s32 func_87E1369C(void);
-s32 func_87E136F0(s32 arg0, s32 arg1);
 void func_87E1374C(void);
 void func_87E13848(s32 arg0, s32 arg1);
-void * func_87E13C94(u8 *arg0);
 void func_87E13D18(s32 arg0, s32 arg1);
 void func_87E13E04(void);
 void func_87E14458(void);
-void func_87E14480(u8 *resource, Fragment63MonSlot *slot, u8 *model, s32 arg3, s32 arg4);
-void func_87E14898(void *arg0);
-void func_87E14984(void *arg0);
 void func_87E14A60(void);
 void func_87E14BA8(void);
 void func_87E14D24(void);
-void func_87E14E08(u8 *arg0);
-void func_87E15430(void *arg0);
-void func_87E156A0(void *arg0);
+void func_87E156A0(MinigameDice *arg0);
 void func_87E15874(f32 *arg0, f32 *arg1, f32 *arg2);
 void func_87E15920(s32 arg0, s32 arg1);
 void func_87E15920_padding(void);
-void func_87E15A08(void *arg0);
+void func_87E15A08(MinigameDiePhysics *arg0);
 void func_87E15A78(void *arg0);
 void func_87E15AD0(f32 *arg0);
 void func_87E16200(f32 *arg0, f32 *arg1, f32 *arg2);
@@ -849,24 +929,27 @@ s32 func_87E17484(void *arg0);
 s32 func_87E176A0(s32 arg0, s32 arg1);
 void func_87E176FC(s32 arg0, s32 arg1);
 void func_87E176FC_padding(void);
-void func_87E17928(u8 *arg0);
-s32 func_87E17EA8(u8 *arg0);
-s32 func_87E17EC8(u8 *arg0);
-void func_87E17ED0(void *arg0);
+void func_87E17928(MinigameDice *arg0);
+s32 func_87E17EA8(MinigameDice *arg0);
+s32 func_87E17EC8(MinigameDice *arg0);
+void func_87E17ED0(MinigameRulesFlow *arg0);
 void func_87E17F48(void);
-void func_87E17F74(void *arg0, void *arg1);
-void func_87E18034(u8 *arg0, s32 arg1);
-s32 func_87E18054(u8 *arg0);
-s32 func_87E18120(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_319010.c
-void func_87E181B4(u8 *arg0, s32 arg1);
-s32 func_87E182A8(u8 *arg0);
-void func_87E18410(u8 *arg0);
+void func_87E17F74(MinigameRulesFlow *arg0, u8 *arg1);
+void func_87E18034(MinigameRulesFlow *arg0, s32 arg1);
+s32 func_87E18054(MinigameRulesFlow *arg0);
+s32 func_87E18120(MinigameRulesFlow *arg0);
+void func_87E181B4(MinigameRulesFlow *arg0, s32 arg1);
+s32 func_87E182A8(MinigameRulesFlow *arg0);
+void func_87E183A0(MinigameRulesFlow *arg0);
+void func_87E18410(MinigameRenderData *arg0);
 void func_87E18504(void);
 void func_87E18738(s32 arg0, s32 arg1);
-void func_87E18828(u8 *arg0);
-void func_87E18B0C(void *arg0);
-void func_87E18D20(void *arg0);
-s32 func_87E18F08(u8 *arg0);
+void func_87E18828(MinigameDifficultyMenu *arg0);
+void func_87E189E8(MinigameDifficultyMenu *arg0);
+void func_87E18A14(MinigameDifficultyMenu *arg0, s32 arg1, s32 arg2);
+void func_87E18B0C(MinigameDifficultyMenu *arg0);
+void func_87E18D20(MinigameDifficultyMenu *arg0);
+s32 func_87E18F08(MinigameDifficultyMenu *arg0);
 void func_87E191B0(u8 *arg0, s32 arg1);
 void func_87E191C4(void *arg0);
 void func_87E1921C(F87E1921C_State *state);
@@ -912,21 +995,21 @@ void func_87E07AC4(MinigameSelectGameMenu *arg0, s32 arg1);
 void func_87E07C20(s32 arg0);
 void func_87E07C90(void);
 void func_87E07CB0(void);
-s32 func_87E07DD0(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30B540.c
-s32 func_87E07ED8(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30B540.c
-void func_87E080F8(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30B540.c
-void func_87E082E4(void *arg0, s32 arg1);
-void func_87E085CC(u8 *arg0, s32 arg1);
-void func_87E08810(s32 arg0);
-void func_87E08844(u8 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30B540.c
-void func_87E08B14(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30B540.c
-s32 func_87E08E8C(u8 *state, s32 port, u32 threshold);
-void func_87E0A7A0(s32 arg0);
-void func_87E0A7C8(s32 arg0);
-void func_87E0A800(s32 arg0);
-void func_87E0A838(s32 arg0);
-void func_87E0A870(s32 arg0);
-void func_87E0A8A8(s32 arg0);
+s32 func_87E07DD0(u8 *arg0);
+s32 func_87E07ED8(u8 *arg0);
+void func_87E080F8(u8 *arg0);
+void func_87E082E4(MinigameSelectMain *arg0, s32 arg1);
+void func_87E085CC(MinigameSelectMain *arg0, s32 arg1);
+void func_87E08810(MinigameSelectMain *arg0);
+void func_87E08844(MinigameSelectMain *arg0, s32 arg1);
+void func_87E08B14(MinigameSelectMain *arg0);
+s32 func_87E08E8C(MinigameSelectMain *state, s32 port, u32 threshold);
+void func_87E0A7A0(MinigameSelectMain *arg0);
+void func_87E0A7C8(MinigameSelectMain *arg0);
+void func_87E0A800(MinigameSelectMain *arg0);
+void func_87E0A838(MinigameSelectMain *arg0);
+void func_87E0A870(MinigameSelectMain *arg0);
+void func_87E0A8A8(MinigameSelectMain *arg0);
 void func_87E0AC6C(MinigameCountPicker *arg0);
 void func_87E0ADA8(MinigameCountPicker *arg0, s32 arg1, s32 *arg2, s32 arg3, s32 arg4);
 void func_87E0B6D4(MinigameCountPicker *arg0);
@@ -947,38 +1030,20 @@ void func_87E11B30(s32 arg0);
 void func_87E11BA4(s32 arg0);
 void func_87E11C38(s32 arg0);
 MinigameModelSlot *func_87E12070(MinigameEffectPool *arg0, void (*update)(void), s32 player);
-void func_87E13924(void *arg0, u8 *arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_317060.c
-void func_87E13F84(u8 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_317060.c
-void func_87E1425C(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_317060.c
-s32 func_87E14578(u8 *arg0, s32 *arg1, s32 *arg2);
-s32 func_87E146DC(void *arg0, u8 *arg1, s32 arg2);// PORT: as defined in game/src/fragments/minigame_select/fragment63_317060.c
-void func_87E14F98(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_select/fragment63_317060.c
-void func_87E154E4(s32 arg0);
 void func_87E15E18(f32 *arg0, f32 *arg1, s32 *arg2, s32 arg3);
 void func_87E1614C(f32 *arg0, f32 *arg1, s32 *arg2, s32 arg3, s32 *arg4, s32 arg5);
 void func_87E177E0(void);
-void func_87E17DAC(u8 *arg0, s32 arg1);
-void func_87E17F14(s32 arg0);
-s32 func_87E181D0(u8 *arg0);
-s32 func_87E18ECC(void *arg0);
-void func_87E1918C(s32 arg0);
+void func_87E17DAC(MinigameDice *arg0, s32 arg1);
+void func_87E17F14(MinigameRulesFlow *arg0);
+s32 func_87E181D0(MinigameRulesFlow *arg0);
+s32 func_87E18ECC(MinigameDifficultyMenu *arg0);
+void func_87E1918C(MinigameDifficultyMenu *arg0);
+extern MinigameDifficultyMenu *D_87E1EC90; // PORT: typed (was u32 *)
 
 
 extern S1_GraphNode D_87E1EBC0; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
 
-/* Accessed through D_87E1EC88 in fragment minigame_select; fields are the offsets those accesses use. */
-typedef struct unk_D_87E1EC88 {
-    /* 0x00 */ s8 unk_00;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ s8 unk_02;
-    /* 0x03 */ u8 unk_03;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ void *unk_08;
-    /* 0x0C */ void *unk_0C;
-    /* 0x10 */ char unk_10[0x1AD];
-    /* 0x1BD */ u8 unk_1BD;
-} unk_D_87E1EC88;
-extern u8 *D_87E1EC88; // PORT: untyped (was unk_D_87E1EC88 *): the block is allocated and read at N64 offsets
+extern MinigameDice *D_87E1EC88; // PORT: typed (was u8 *)
 
 /* The Mini-Game Park select screen's state (D_87E1BA28, pointed to by D_87E1BA20; 0x3128 bytes on the N64).
  * PORT: a host struct, C-owned (fragment63_303990.c). The sub-screens' blocks (func_87E02794's at 0x28, ...) keep
@@ -997,8 +1062,8 @@ typedef struct unk_D_87E1BA20 {
     /* 0x02B0 */ MinigameSelectPlayerMenu unk_2B0;  // func_87E03594
     /* 0x04B8 */ MinigameSelectLevelMenu unk_4B8;  // func_87E0520C
     /* 0x0734 */ MinigameSelectGameMenu unk_734;  // func_87E06D8C
-    /* 0x08C4 */ u8 unk_8C4[0x199C]; // func_87E08BEC
-    /* 0x2260 */ u8 unk_2260[0x268]; // func_87E17F74
+    /* 0x08C4 */ MinigameSelectMain unk_8C4; // func_87E08BEC
+    /* 0x2260 */ MinigameRulesFlow unk_2260; // func_87E17F74
     /* 0x24C8 */ MinigameSelectView unk_24C8; // func_87E1144C (D_87E1EBB8)
     /* 0x2E04 */ s32 unk_2E04;
     /* 0x2E08 */ MinigameSelectTracker unk_2E08; // func_87E13380

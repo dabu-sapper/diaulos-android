@@ -754,7 +754,6 @@ s32 ListSlots_UpdateState(MinigameScorePanels *state) {
     return result;
 }
 
-extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 
 void ListSlots_DrawPanel(MinigameRenderData *context) {
     f32 angle;

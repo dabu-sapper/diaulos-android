@@ -2698,7 +2698,6 @@ extern void func_87F024CC(void);
 // PORT: func_87F024F4 is declared in port_types.h
 // PORT: D_80126420 is declared in geo.h
 extern void func_87F029B8(void *, s32);
-extern void func_87F0D48C(void *, void *, void *);
 extern void func_87F02CB0(void *, s32);
 extern void func_87F034F0(void *, void *, s32);
 extern void func_87F03BB0(void *, s32);
@@ -2808,7 +2807,6 @@ void func_86107EBC(s32 arg0, s32 arg1, s32 arg2, char arg3, u8 arg4, u8 arg5, u8
   func_87F06240(arg1 + 0x29, arg2 + 2, 0.57f, 0.57f, arg0 % 10);
 }
 
-extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 extern void func_87F061F0(void);
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
@@ -3217,7 +3215,6 @@ void func_86109510(void) {
 
 extern void func_87F006BC(void);
 extern s32 func_87F02104(void);
-extern void func_87F0D5B8(void *);
 extern s32 func_87F0C6F4(void *);
 void func_861095EC(void) {
     if (func_87F00930() == 0) {

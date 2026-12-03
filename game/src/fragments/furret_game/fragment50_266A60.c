@@ -1151,7 +1151,6 @@ extern void func_87F02CB0(void *,s32);
 
 extern void func_87F029B8(void *,s32);
 
-extern void func_87F0D48C(u8 *arg0, void *arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32FE10.c
 
 extern s32 func_87F04314(s16,s8,s8,s32,s8,s8,s8,s8,s8,void *,void *,void *);
 
@@ -1430,7 +1429,6 @@ void func_86203F50(s32 n, s32 x, s32 y, u8 r1, u8 g1, u8 b1, u8 r2, u8 g2, u8 b2
 }
 
 extern void GfxRect_DrawTextured(s32, s32, s16, s16, s32, s32, s32, s32, s32);
-extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 extern void func_87F061F0(void);
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
@@ -1696,7 +1694,6 @@ extern void func_87C037C0(void *, void *);
 extern void func_87F0C3EC(void *);
 extern void func_87F006BC(void);
 extern s32 func_87F02104(void);
-extern void func_87F0D5B8(void *);
 extern s32 func_87F0C6F4(void *);
 void func_86204FEC(void) {
     func_87C037C0((u8 *)D_8620E198 + 0x73CC4, *(void **)((u8 *)*(void **)((u8 *)D_8620E198 + 0xF0) + 12));

@@ -41,7 +41,6 @@ s32 func_87F01A40(void);
 s32 func_87F02104(void);
 void func_87F06EAC(s32, u8*, u8*);
 void func_87F09EBC(u8*, s32);
-void func_87F0D48C(u8*, void*, void*);
 s32 func_87F0F480(void*);
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
@@ -618,7 +617,6 @@ void StageCountdown_UpdateAndCheckExit(void) {
 
 // PORT: func_87F0277C is declared in port_types.h
 extern s32 func_87F0C6F4();
-extern void func_87F0D5B8();
 #define M(i) ((u8 *)&D_86A438B0 + (i) * 0x168)
 #define M2(i) (D_86A438D4 + (i) * 0x168)
 void func_86A0167C(void) {
@@ -3115,7 +3113,6 @@ extern s32 D_86A464DC;
 extern u8 *D_86A464E0[10];
 extern u8 *D_86A46508;
 extern u8 *D_86A46520[10];
-extern void func_87F0D600(u8 *, s32, s32, s32, f32, f32);
 // PORT: func_8004D19C is declared in port_types.h
 
 // Texture width (u16 at 0) or height (u16 at 2), unscaled.

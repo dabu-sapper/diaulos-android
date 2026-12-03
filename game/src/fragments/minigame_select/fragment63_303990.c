@@ -26,7 +26,6 @@ void func_80047610(void);
 // PORT: func_8004C09C is declared in port_types.h
 void func_8004C398(void);
 s32 func_80055948(s32);
-s32 func_87E0A620(void*);
 void func_87E13654(void);
 void func_87F0DBE0(u8*, s32);
 void func_87F0EECC(void);
@@ -65,7 +64,7 @@ void func_87E000D4(void) {
 void func_87E00100(s32 arg0) {
     *(s32 *)(D_87E1BA20->session + 0x21F8) = arg0;
     D_87E1BA20->phase = 6;
-    func_87E17F74(D_87E1BA20->unk_2260, D_87E1BA20->session);
+    func_87E17F74(&D_87E1BA20->unk_2260, D_87E1BA20->session);
 }
 
 
@@ -119,11 +118,10 @@ void func_87E0027C(void) {
     func_87E015C0(1);
 }
 
-extern void func_87E08BEC(u8 *arg0, void *arg1);// PORT: as defined in game/src/fragments/minigame_select/fragment63_30B540.c
 
 void func_87E002E4(void) {
     D_87E1BA20->phase = 5;
-    func_87E08BEC(D_87E1BA20->unk_8C4, D_87E1BA20->session);
+    func_87E08BEC(&D_87E1BA20->unk_8C4, D_87E1BA20->session);
 }
 
 extern void func_800225C4(s32);
@@ -298,8 +296,6 @@ void func_87E0072C(void) {
 
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
-extern void func_87E0A918(u8 *);
-extern void func_87E183A0(u8 *);
 extern void func_87F0DFB4(u8 *);
 extern void StageLoader_UpdateSegments(void);
 
@@ -328,10 +324,10 @@ void func_87E00A84(void) {
             func_87E00590();
             break;
         case 5:
-            func_87E0A918(D_87E1BA20->unk_8C4);
+            func_87E0A918(&D_87E1BA20->unk_8C4);
             break;
         case 6:
-            func_87E183A0(D_87E1BA20->unk_2260);
+            func_87E183A0(&D_87E1BA20->unk_2260);
             func_87E00590();
             break;
         case 2:
@@ -349,7 +345,7 @@ void func_87E00A84(void) {
 void func_87E00BDC(s32 *arg0) {
     s32 result;
     s32 state;
-    result = func_87E182A8(D_87E1BA20->unk_2260);
+    result = func_87E182A8(&D_87E1BA20->unk_2260);
     if (result != 0) {
         state = result;
         func_87E17F48();
@@ -540,7 +536,7 @@ void func_87E0101C(s32 *state) {
 }
 
 void func_87E01128(u8 *arg0) {
-    s32 mode = func_87E0A620(D_87E1BA20->unk_8C4);
+    s32 mode = func_87E0A620(&D_87E1BA20->unk_8C4);
     switch (mode) {
     case 3:
         func_87E0006C();
@@ -723,8 +719,8 @@ void func_87E01628(void) {
     func_87F02340(&D_87E1BA08);
 }
 
-u8 *func_87E0167C(void) {
-    return D_87E1BA20->unk_8C4 + 0x1970; // N64 0x2234
+MinigamePlayerGlow *func_87E0167C(void) {
+    return &D_87E1BA20->unk_8C4.glow; // N64 0x2234
 }
 
 extern void func_87F0DBFC(u8 *, s32, u8, s32);

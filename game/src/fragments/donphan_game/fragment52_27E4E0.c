@@ -2259,8 +2259,7 @@ extern void func_87F0C980(void);
 // PORT: func_87F0252C is declared in port_types.h
 extern void func_86409280(void *, void *);
 extern void func_87F029B8(s32, u8);
-extern void func_87F0D48C(u8 *arg0, void *arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32FE10.c
-extern void func_87F02CB0(s32, s32);
+extern void func_87F02CB0(void *, s32);
 extern void func_86400028(void);
 extern void func_87F00688(void);
 
@@ -2366,7 +2365,7 @@ void func_86405F28(void)
   func_86405BEC();
   func_87F029B8((s32) (((u8 *)D_86416C00) + 0xCDBC), *((u8 *) ((*((u8 **) (((u8 *)D_86416C00) + 0x70))) + 0x2182)));
   func_87F0D48C(((u8 *)D_86416C00) + 0x74, *((u8 **) (((u8 *)D_86416C00) + 0x70)), 0);
-  func_87F02CB0((s32) (((u8 *)D_86416C00) + 0xCDDC), 0x1E);
+  func_87F02CB0(((u8 *)D_86416C00) + 0xCDDC, 0x1E);
   func_86400028();
   *((s32 *) ((u8 *) ((s32) D_86416C00 + 0xCEB0))) = 0;
   func_86405CB4();
@@ -2608,7 +2607,6 @@ void func_864068A4(void) {
 
 extern void func_87F006BC(void);
 extern s32 func_87F02104(void);
-extern void func_87F0D5B8(u8 *);
 extern s32 func_87F0C6F4(u8 *);
 extern void func_87F0C9D0(s32);
 void func_864069DC(void) {

@@ -71,7 +71,7 @@ void func_87F0ACDC(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     } else {
         entry = (u8 *)arg2 + arg3 * 0x6C0 + arg1 * 0x5C + 0x30;
     }
-    *(ColorAdjustment *)arg0 = func_87F0ABA4((s32)entry, arg3);
+    *(ColorAdjustment *)arg0 = func_87F0ABA4(entry, arg3); // PORT: entry passed as a pointer (was (s32))
 }
 
 s32 func_87F0AB60(s32, s32, s32);

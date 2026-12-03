@@ -142,6 +142,28 @@ typedef struct MinigameEffectRecord {
     /* 0x94 */ void (*update)(void);
 } MinigameEffectRecord;          // 0x98 bytes on the N64
 
+/* PORT: the players' highlight (func_87F0D48C, fragment64_32FE10): a colour cycling through D_87F112F4 and a model
+ * pool of player rings. 0x28 bytes on the N64, whose offsets are given. Mini-games that embed it in a state blob
+ * at an N64 offset (furret +0xF8, donphan +0x74, golbat +4, hitmontop +0x74F0) need that blob typed too. */
+typedef struct MinigamePlayerGlow {
+    /* 0x00 */ u8 *session;        // the player records at 0x2190 (MG_SESSION_PLAYER)
+    /* 0x04 */ s32 frame;
+    /* 0x08 */ SlotPanelColor color; // set by byte (func_87F0D1A8)
+    /* 0x0C */ F2684State pool;
+    /* 0x20 */ void *geo;
+    /* 0x24 */ Gfx *displayList;
+} MinigamePlayerGlow;
+
+/* One ring's callback data (a slot's model.unk_000.unk_14; 0xC bytes on the N64). */
+typedef struct MinigamePlayerGlowRing {
+    /* 0x0 */ s32 player;
+    /* 0x4 */ struct S1_unk_D_86002F58_004_000 *source; // the model the ring follows
+    /* 0x8 */ MinigamePlayerGlow *owner;
+} MinigamePlayerGlowRing;
+
+u8 *func_87F0D1A0(MinigamePlayerGlow *arg0);
+void func_87F0D44C(MinigamePlayerGlow *arg0);
+
 extern void *D_87F119DC; // PORT: untyped (was unk_func_87F0277C *): the fragments read this object at N64 byte offsets, and unk_func_87F0277C has pointer fields
 
 /* Queue state func_87F0277C (//@src/fragments/minigame_shared_library/fragment64_324FB0.c) stores in D_87F119D8;

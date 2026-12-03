@@ -342,8 +342,6 @@ extern void ModelAnim_SetAnimation(void *, s32);
 extern int guRandom(void);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_87F029B8(u8 *, s32);
-extern void func_87F0D48C(u8 *arg0, void *arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32FE10.c
-extern void func_87F0DB3C(u8 *, s32, u8 *);
 extern void StageFade_StartFromOpaque(s32);
 extern void fragment64_main(s32);
 extern void func_87F00688(void);
@@ -829,7 +827,6 @@ extern s32 func_87F02104(void);
 extern void func_80021ED8(s32);
 extern s32 StageContext_GetFadeMode(void);
 extern s32 Fragment64_UpdateBounceAndConfirm(u8 *);
-extern void func_87F0D5B8(u8 *);
 extern s32 func_87F0C6F4(u8 *);
 #define SA ((SA_t *)D_8691A2A0)
 void func_86901AA8(void) {

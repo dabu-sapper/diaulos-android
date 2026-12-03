@@ -40,41 +40,31 @@ void func_87F023B0(void *arg0, F2684State *arg1) {
     }
 }
 
+// Resets a slot's model: no rotation or position, unit scale, white colours, no animation.
+// PORT: typed (the decomp wrote the model at N64 offsets, which miss the host fields; scale stayed 0)
 void func_87F0242C(void *arg0) {
-    *(s16 *)((u8 *)arg0 + 0x22) = 0;
-    *(s16 *)((u8 *)arg0 + 0x20) = *(s16 *)((u8 *)arg0 + 0x22);
-    *(s16 *)((u8 *)arg0 + 0x1E) = *(s16 *)((u8 *)arg0 + 0x22);
-    *(f32 *)((u8 *)arg0 + 0x2C) = 1.0f;
-    *(f32 *)((u8 *)arg0 + 0x28) = 1.0f;
-    *(f32 *)((u8 *)arg0 + 0x24) = 1.0f;
-    *(s16 *)((u8 *)arg0 + 0x18) = 0;
-    *(s16 *)((u8 *)arg0 + 0x1A) = 0;
-    ((u8 *)arg0)[0x1D] = 0xFF;
-    ((u8 *)arg0)[0x1C] = 0;
-    *(s32 *)((u8 *)arg0 + 0xA0) = -0x100;
-    *(s32 *)((u8 *)arg0 + 0x3C) = -0x100;
-    *(s16 *)((u8 *)arg0 + 0x40) = 0;
-    *(s32 *)((u8 *)arg0 + 0x44) = 0;
-    *(s32 *)((u8 *)arg0 + 0x48) = 0;
-    *(s32 *)((u8 *)arg0 + 0x4C) = 0x10000;
-    *(s16 *)((u8 *)arg0 + 0x52) = 0;
-    *(s16 *)((u8 *)arg0 + 0x54) = 0;
-    *(s32 *)((u8 *)arg0 + 0x58) = 0;
-    *(s16 *)((u8 *)arg0 + 0x5C) = 0;
-    // karodo: always-true block around the second group; without it IDO drops the first +0x1E/+0x20 stores.
-    if (1) {
-        *(s16 *)((u8 *)arg0 + 0x5E) = 0;
-        ((u8 *)arg0)[2] = 0;
-        ((u8 *)arg0)[3] = 0;
-        *(f32 *)((u8 *)arg0 + 0x38) = 1.0f;
-        *(f32 *)((u8 *)arg0 + 0x34) = 1.0f;
-        *(f32 *)((u8 *)arg0 + 0x30) = 1.0f;
-        *(f32 *)((u8 *)arg0 + 0x24) = 0.0f;
-        *(f32 *)((u8 *)arg0 + 0x28) = 0.0f;
-        *(f32 *)((u8 *)arg0 + 0x2C) = 0.0f;
-    }
-    *(s16 *)((u8 *)arg0 + 0x20) = *(s16 *)((u8 *)arg0 + 0x22);
-    *(s16 *)((u8 *)arg0 + 0x1E) = *(s16 *)((u8 *)arg0 + 0x22);
+    S1_unk_D_86002F58_004_000 *model = arg0;
+
+    model->unk_01E.x = model->unk_01E.y = model->unk_01E.z = 0;
+    model->animType = 0;
+    model->modelId = 0;
+    model->materialAlpha = 0xFF;
+    model->textureMode = 0;
+    model->unk_0A0.rgba = 0xFFFFFF00;
+    model->unk_03C.rgba = 0xFFFFFF00;
+    model->unk_040.unk_00 = 0;
+    model->unk_040.unk_04 = NULL;
+    model->unk_040.unk_08 = 0;
+    model->unk_040.unk_0C = 0x10000;
+    model->unk_040.unk_12 = 0;
+    model->unk_054.unk_00 = 0;
+    model->unk_054.unk_04 = NULL;
+    model->unk_054.unk_08 = 0;
+    model->unk_054.unk_0A = 0;
+    model->unk_000.unk_02 = 0;
+    model->unk_000.unk_03 = 0;
+    model->unk_030.x = model->unk_030.y = model->unk_030.z = 1.0f;
+    model->unk_024.x = model->unk_024.y = model->unk_024.z = 0.0f;
 }
 
 extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer

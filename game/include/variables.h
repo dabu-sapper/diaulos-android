@@ -3849,9 +3849,9 @@ extern s32 D_87E1ADA8[];
 extern u32 D_87E1ADC0[][13];
 extern f32 D_87E1B168[];
 extern u8 D_87E1B1B0[];
-extern u8 D_87E1B270;
-extern u8 D_87E1B2DC;
-extern u8 D_87E1B310;
+extern u8 D_87E1B270[]; // PORT: a geo layout (was one u8: the lifter sized it 1 byte)
+extern u8 D_87E1B2DC[]; // PORT: a geo layout (was one u8)
+extern u8 D_87E1B310[]; // PORT: a geo layout (was one u8)
 extern s32 D_87E1B3A4[4];
 extern s32 D_87E1B3B4[4];
 extern s32 D_87E1B3C4[4];
@@ -3875,11 +3875,10 @@ extern struct S1_GraphNode D_87E1BA08; // PORT: a graph container node (GeoNode_
 extern u8 D_87E1BA28[];
 extern struct S1_GraphNode D_87E1EB60;
 extern struct S1_GraphNode D_87E1EBA0; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
-extern u8 D_87E1EBE0[];
-extern u8 D_87E1EBF8[];
-extern u8 D_87E1EC10;
+extern struct S1_GraphNode D_87E1EBE0; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern struct S1_GraphNode D_87E1EBF8; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern f32 D_87E1EC10[0x60 / 4]; // PORT: the podium camera (unk_func_87F0C358, fragment64.h; 0x5C bytes), was one u8
 extern struct S1_GraphNode D_87E1EC70; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
-extern u32* D_87E1EC90;
 extern u8 D_87F0F530[];
 extern u8 D_87F0F5B8[];
 extern s32 D_87F0F5EC[];

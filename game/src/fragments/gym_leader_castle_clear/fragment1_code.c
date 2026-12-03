@@ -84,7 +84,7 @@ extern void PokeIcon_InitResourceArchives();
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 void ModelRenderer_InitDisplayRoots(void);
-void func_87F02CB0(s32 arg0, s32 arg1);
+void func_87F02CB0(void *arg0, s32 arg1);
 // PORT: func_8003F018 is declared in port_types.h
 void func_8350026C(void) {
     s32 sp1C[3];
@@ -96,7 +96,7 @@ void func_8350026C(void) {
     MainPool_FinalizeAllocation(sp1C[0]);
     ModelRenderer_InitDisplayRoots();
     PokeIcon_InitResourceArchives();
-    func_87F02CB0((s32) &D_83503F30, 0x64);
+    func_87F02CB0(&D_83503F30, 0x64);
     func_8003F018((s32) &D_83503F70);
 }
 

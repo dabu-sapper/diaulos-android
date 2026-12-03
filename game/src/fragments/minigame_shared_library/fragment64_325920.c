@@ -8,8 +8,8 @@
 
 
 
-void func_87F02CB0(s32 arg0, s32 arg1) {
-    func_87F02CE0(&D_80126420, (u8 *)arg0, arg1);
+void func_87F02CB0(void *arg0, s32 arg1) { // PORT: arg0 is a pointer (was s32)
+    func_87F02CE0(&D_80126420, arg0, arg1);
 }
 
 // PORT: main_pool_get_available is declared in main_pool.h

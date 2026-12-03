@@ -15,6 +15,9 @@
 #include "39C70.h"
 #include "controller.h"
 
+// The die camera node: the geo root's +0xC field (N64 offset), typed as in fragment63_303990.
+#define DICE_CAMERA(dice) (((S1_unk_D_86002F58_004_000_000 *)(dice)->geo)->unk_0C)
+
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
@@ -32,24 +35,19 @@ extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// POR
 // PORT: func_87F025B8 is declared in port_types.h
 extern void func_87F0455C(void);
 extern void func_87F04314(s32, s32, s32, void *, s32, s32, s32, s32, s32, void *, void *, void *);
-void func_87E156A0(void *arg0) {
-    void *p0;
-    void *p1;
-    void *p2;
-    void *p3;
-    p0 = (u8 *)arg0 + 0x10C8;
-    p1 = (u8 *)arg0 + 0x10CC;
-    p2 = (u8 *)arg0 + 0x10D0;
-    p3 = (u8 *)arg0 + 0x10D4;
-    *(f32 *)p0 = -0.1f;
-    *(f32 *)p1 = 0.9999f;
-    *(f32 *)p2 = 0.7f;
-    *(f32 *)p3 = 1.09f;
+// Sets the die physics' tuning and registers them with the debug editor.
+void func_87E156A0(MinigameDice *arg0) {
+    MinigameDiePhysics *physics = &arg0->physics;
+
+    physics->gravity = -0.1f;
+    physics->damping = 0.9999f;
+    physics->spring = 0.7f;
+    physics->shot = 1.09f;
     func_87F0455C();
-    func_87F04314(0, 0, 0, "GRAVITY", 12, 0, 10, 3, 3, p0, &D_87F0FB6C, &D_87F0FB70);
-    func_87F04314(0, 0, 1, "VL DEC ", 12, 1, 10, 3, 7, p1, &D_87F0FB6C, &D_87F0FB70);
-    func_87F04314(0, 0, 2, "SPRING ", 12, 2, 10, 3, 3, p2, &D_87F0FB6C, &D_87F0FB70);
-    func_87F04314(0, 0, 3, "SHOT   ", 12, 3, 10, 3, 3, p3, &D_87F0FB6C, &D_87F0FB70);
+    func_87F04314(0, 0, 0, "GRAVITY", 12, 0, 10, 3, 3, &physics->gravity, &D_87F0FB6C, &D_87F0FB70);
+    func_87F04314(0, 0, 1, "VL DEC ", 12, 1, 10, 3, 7, &physics->damping, &D_87F0FB6C, &D_87F0FB70);
+    func_87F04314(0, 0, 2, "SPRING ", 12, 2, 10, 3, 3, &physics->spring, &D_87F0FB6C, &D_87F0FB70);
+    func_87F04314(0, 0, 3, "SHOT   ", 12, 3, 10, 3, 3, &physics->shot, &D_87F0FB6C, &D_87F0FB70);
 }
 
 void func_87E15874(f32 *arg0, f32 *arg1, f32 *arg2) {
@@ -73,7 +71,7 @@ void func_87E15920(s32 arg0, s32 arg1) {
         gSPSegment(D_800D0510++, 0xF,
                    func_8004CA60((u8 *)func_8004C990(
                        0x1B2, ((s32)context->unk_03C.rgba) + 2)));
-        gSPDisplayList(D_800D0510++, *(void **)((u8 *)temp_v0 + 0x108));
+        gSPDisplayList(D_800D0510++, ((MinigameDiePhysics *)temp_v0)->displayList); // PORT: typed (was N64 +0x108)
         GeoRender_ApplyMaterialState();
     }
 }
@@ -82,15 +80,13 @@ void func_87E15920_padding(void) {}
 void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: func_8004C990 is declared in port_types.h
 Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
-void func_87E15A08(void *arg0) {
-    s32 sp1C;
-    s32 temp_v0;
+void func_87E15A08(MinigameDiePhysics *arg0) {
+    void *pool;
 
-    temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
-    sp1C = temp_v0;
-    (*(s32 *)((u8 *)(arg0) + (0x104))) = process_geo_layout(temp_v0, &D_87E1B310);
-    MainPool_FinalizeAllocation(sp1C);
-    (*(s32 *)((u8 *)(arg0) + (0x108))) = func_87F08E3C(func_8004C990(0x1B2, 6), 0x0F000000);
+    pool = MainPool_AllocState(main_pool_get_available(), 0);
+    arg0->geo = process_geo_layout(pool, D_87E1B310);
+    MainPool_FinalizeAllocation(pool);
+    arg0->displayList = func_87F08E3C(func_8004C990(0x1B2, 6), 0x0F000000);
 }
 
 void func_87E15A78(void *arg0) {
@@ -286,17 +282,17 @@ void func_87E16738(void *arg0) {
 
     p = (f32 *)((u8 *)arg0 + 0x40);
     for (i = 0; i < 8; i++, p += 6) {
-        p[3] *= *(f32 *)((u8 *)arg0 + 0xD84);
-        p[4] *= *(f32 *)((u8 *)arg0 + 0xD84);
-        p[5] *= *(f32 *)((u8 *)arg0 + 0xD84);
-        p[4] += *(f32 *)((u8 *)arg0 + 0xD80);
+        p[3] *= ((MinigameDiePhysics *)arg0)->damping;
+        p[4] *= ((MinigameDiePhysics *)arg0)->damping;
+        p[5] *= ((MinigameDiePhysics *)arg0)->damping;
+        p[4] += ((MinigameDiePhysics *)arg0)->gravity;
         func_87E15874(vec, D_87E1B344[i], arg0);
         d0 = vec[0] - p[0];
         d1 = vec[1] - p[1];
         d2 = vec[2] - p[2];
-        p[3] += d0 * *(f32 *)((u8 *)arg0 + 0xD88);
-        p[4] += d1 * *(f32 *)((u8 *)arg0 + 0xD88);
-        p[5] += d2 * *(f32 *)((u8 *)arg0 + 0xD88);
+        p[3] += d0 * ((MinigameDiePhysics *)arg0)->spring;
+        p[4] += d1 * ((MinigameDiePhysics *)arg0)->spring;
+        p[5] += d2 * ((MinigameDiePhysics *)arg0)->spring;
         p[0] = vec[0];
         p[1] = vec[1];
         p[2] = vec[2];
@@ -315,10 +311,7 @@ extern void func_8002781C(u16, u8, void *);
 void func_87E16894(void *arg0) {
     s32 i;
     f32 *p;
-    // FAKE: the original reserves a 12-byte vector at sp+0x64, but only this one-float declaration
-    // reproduces its 0x70 frame. func_87C03B60 writes all three floats, so the write runs into the
-    // unused stack slots of p and i above it, as in the original. See the fragment63_319010 note.
-    f32 pos;
+    s8 pos[4]; // PORT: func_87C03B60's screen position (was one f32 for the frame size; it writes two bytes)
 
     p = (f32 *)((u8 *)arg0 + 0x40);
     for (i = 0; i != 8; i++, p += 6) {
@@ -328,12 +321,12 @@ void func_87E16894(void *arg0) {
             p[3] *= 0.3f;
             p[5] *= 0.3f;
             if (p[4] > 5.0f) {
-                func_87C037C0((u8 *)D_87E1EC88 + 0x10D8, *(void **)(*(u8 **)((u8 *)D_87E1EC88 + 0xC) + 0xC));
-                func_87C03B60((u8 *)D_87E1EC88 + 0x10D8, p, &pos);
-                func_8002781C(0x8F01, ((u8 *)D_87E1EC88)[2], &pos);
+                func_87C037C0(D_87E1EC88->projection, DICE_CAMERA(D_87E1EC88));
+                func_87C03B60(D_87E1EC88->projection, (Vec3f *)p, pos);
+                func_8002781C(0x8F01, D_87E1EC88->port, pos);
             }
         }
-        if (*(s32 *)((u8 *)D_87E1EC88 + 4) < 60) {
+        if (D_87E1EC88->frames < 60) {
             if (p[0] < -500.0f) {
                 p[0] = -500.0f;
                 p[3] *= -0.4f;
@@ -389,20 +382,20 @@ void func_87E16B50(void *arg0) {
     f32 *src;
     f32 *dst;
     f32 vec[3];
-    CtrlTemp *ctrl;
+    ControllerState *ctrl;
 
     // Store through a different symbol label at the same address (D_87E1B3F4+0x10
     // == D_87E1B404): uopt shares a symbol address across references, and the
     // retail object has two folded lui/%lo references instead of a base register.
     *(s32 *)((u8 *)D_87E1B3F4 + 0x10) = D_87E1B404 + 1;
-    if ((1 << (*(s8 *)((u8 *)D_87E1EC88 + 2))) & (*(u8 **)((u8 *)D_87E1EC88 + 8))[0x2182]) {
+    if ((1 << D_87E1EC88->port) & D_87E1EC88->session[0x2182]) {
         // Array-pointer cast, not ((CtrlTemp *)D_800CE060)[i]: the array
         // subscript shares one base+index web with the two reads below and
         // emits lui a2 / addiu a2 / addu a0,a2,t3 / move v1,a0 as retail.
-        ctrl = &(*(CtrlTemp (*)[4])D_800CE060)[(*(s8 *)((u8 *)D_87E1EC88 + 2))];
+        ctrl = &D_800CE060[D_87E1EC88->port];
         if (ctrl->stickXNorm != 0.0f || ctrl->stickYNorm != 0.0f) {
-            direction[0] = (*(CtrlTemp (*)[4])D_800CE060)[(*(s8 *)((u8 *)D_87E1EC88 + 2))].stickXNorm;
-            direction[2] = -(*(CtrlTemp (*)[4])D_800CE060)[(*(s8 *)((u8 *)D_87E1EC88 + 2))].stickYNorm;
+            direction[0] = ctrl->stickXNorm;
+            direction[2] = -ctrl->stickYNorm;
         } else {
             // (x > 0) rather than (x != 0) selects the slt-zero compare the target uses.
             direction[0] = (f32)(((ctrl->buttonsHeld & 0x100) > 0) - ((ctrl->buttonsHeld & 0x200) > 0)) * 64.0f;
@@ -456,10 +449,10 @@ void func_87E16DC0(void *a0) {
     if (!zero) {} // FAKE
     p = base;
     for (i = 0; i < 8; i++) {
-        p[3] += 3.0f * *(f32 *)(arg0 + 0xD8C);
+        p[3] += 3.0f * ((MinigameDiePhysics *)arg0)->shot;
         if (zero) {} // FAKE
-        p[4] += 20.0f * *(f32 *)(arg0 + 0xD8C);
-        p[5] += -0.7f * *(f32 *)(arg0 + 0xD8C);
+        p[4] += 20.0f * ((MinigameDiePhysics *)arg0)->shot;
+        p[5] += -0.7f * ((MinigameDiePhysics *)arg0)->shot;
         p += 6;
     }
     zero = 0.0f;
@@ -476,14 +469,14 @@ void func_87E16DC0(void *a0) {
 void func_87E16FC4(void *arg0) {
     s32 i;
 
-    switch (((s8 *)D_87E1EC88)[1]) {
+    switch (D_87E1EC88->phase) {
     case 1:
         for (i = 0; i < ((((60.0f / func_80001FF0() * 8.0f)) >= 0.0f) ? (s32)((60.0f / func_80001FF0() * 8.0f) + 0.5f) : (s32)((60.0f / func_80001FF0() * 8.0f) - 0.5f)); i++) {
             func_87E16B50(arg0);
         }
         break;
     case 2:
-        *(s32 *)((u8 *)D_87E1EC88 + 4) = 0;
+        D_87E1EC88->frames = 0;
         func_87E16DC0(arg0);
         break;
     case 3:
@@ -575,307 +568,267 @@ s32 func_87E17484(void *arg0) {
 }
 /* mkdraft:func_87E17484 end */
 
+// The die camera, from the scalars at die +0x1158 (unk_func_87F0C358).
 s32 func_87E176A0(s32 arg0, s32 arg1) {
-    func_80038E14(arg1, (*(s32 *)((u8 *)D_87E1EC88 + 0x1158)), (*(s32 *)((u8 *)D_87E1EC88 + 0x115C)), (*(s32 *)((u8 *)D_87E1EC88 + 0x1160)), (*(f32 *)((u8 *)D_87E1EC88 + 0x1164)), (*(f32 *)((u8 *)D_87E1EC88 + 0x1168)), (*(f32 *)((u8 *)D_87E1EC88 + 0x116C)), 0);
+    f32 *camera = D_87E1EC88->camera;
+
+    func_80038E14((void *)(intptr_t)arg1, camera[0], camera[1], camera[2], camera[3], camera[4], camera[5], 0);
     return 1;
 }
 
-// PORT: func_8004C990 is declared in port_types.h
-// PORT: func_8004C990 is declared in port_types.h
-extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState(void);
+// In mode 5, draws the die (unk_14 is the die; N64 +0x18 is its display list).
 void func_87E176FC(s32 arg0, s32 arg1) {
     S1_unk_D_86002F58_004_000 *context;
-    void *temp_v0;
+    MinigameDice *dice;
+
     if (arg0 == 5) {
         context = D_8009491C;
-        temp_v0 = context->unk_000.unk_14;
+        dice = (MinigameDice *)context->unk_000.unk_14;
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCFC38);
-        gSPSegment(D_800D0510++, 0xF,
-                   func_8004CA60((u8 *)func_8004C990(0x1B2, 6)));
-        gSPDisplayList(D_800D0510++, *(void **)((u8 *)temp_v0 + 0x18));
+        gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)func_8004C990(0x1B2, 6)));
+        gSPDisplayList(D_800D0510++, dice->displayList);
         GeoRender_ApplyMaterialState();
     }
 }
 void func_87E176FC_padding(void) {}
 
-extern void func_87C037C0(void *, void *);
-extern void func_8002781C(u16, u8, void *);
+// The die model's update: sounds by phase, then the physics matrix.
 void func_87E177E0(void) {
+    MinigameModelSlot *slot = D_87F119DC;
     s8 screen[8];
 
-    func_87C037C0((u8 *)D_87E1EC88 + 0x10D8, *(void **)(*(u8 **)((u8 *)D_87E1EC88 + 0xC) + 0xC));
-    func_87C03B60((u8 *)D_87E1EC88 + 0x10D8, ((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024.x), screen);
-    switch (((u8 *)D_87E1EC88)[1]) {
+    func_87C037C0(D_87E1EC88->projection, DICE_CAMERA(D_87E1EC88));
+    func_87C03B60(D_87E1EC88->projection, (Vec3f *)&slot->model.unk_024, screen);
+    switch (D_87E1EC88->phase) {
     case 0:
     case 2:
     case 4:
         break;
     case 1:
-        func_8002781C(0xC009, ((u8 *)D_87E1EC88)[2], screen);
+        func_8002781C(0xC009, D_87E1EC88->port, screen);
         break;
     case 3:
-        if ((((MinigameModelSlot *)D_87F119DC)->flags << 2) < 0) {
-            func_8002781C(0xCF0D, ((u8 *)D_87E1EC88)[2], screen);
-            ((MinigameModelSlot *)D_87F119DC)->flags &= ~0x20000000;
+        if (slot->flags & 0x20000000) {
+            func_8002781C(0xCF0D, D_87E1EC88->port, screen);
+            slot->flags &= ~0x20000000;
         }
         break;
     case 5:
-        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.x *= 0.8f;
-        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.y *= 0.8f;
-        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.z *= 0.8f;
+        slot->model.unk_030.x *= 0.8f;
+        slot->model.unk_030.y *= 0.8f;
+        slot->model.unk_030.z *= 0.8f;
         break;
     }
-    MtxF_Copy(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_060.xx), (u8 *)D_87E1EC88 + 0x348);
+    MtxF_Copy((void *)&slot->model.unk_060, D_87E1EC88->physics.matrix);
 }
 
-extern void func_87E177E0();
-void func_87E17928(u8 *arg0) {
-    u8 *entry;
+void func_87E17928(MinigameDice *arg0) {
+    MinigameModelSlot *entry;
     f32 scale;
 
-    entry = func_87F025B8(arg0 + 0x1C, func_87E177E0);
+    entry = func_87F025B8(&arg0->pool, func_87E177E0);
     if (entry != NULL) {
-        func_8003F1DC(entry + 0x24);
-        func_8003F114(entry + 0x24, 0, -1, *(s32 *)(arg0 + 0x10));
+        func_8003F1DC(&entry->model);
+        func_8003F114((u8 *)&entry->model, 0, -1, arg0->model);
         scale = 1.2f;
-        entry[0x25] &= ~1;
-        entry[0x26] |= 0x10;
-        *(f32 *)(entry + 0x5C) = scale;
-        *(f32 *)(entry + 0x58) = scale;
-        *(f32 *)(entry + 0x54) = scale;
-        *(f32 *)(entry + 0x48) = -1000.0f;
-        *(f32 *)(entry + 0x4C) = 0.0f;
-        *(f32 *)(entry + 0x50) = 1000.0f;
-        *(f32 *)(entry + 0x10) = 80.0f;
-        *(f32 *)(entry + 0x14) = 400.0f;
-        *(f32 *)(entry + 0x18) = -20.0f;
+        entry->model.unk_000.unk_01 &= ~1;
+        entry->model.unk_000.unk_02 |= 0x10;
+        entry->model.unk_030.x = scale;
+        entry->model.unk_030.y = scale;
+        entry->model.unk_030.z = scale;
+        entry->model.unk_024.x = -1000.0f;
+        entry->model.unk_024.y = 0.0f;
+        entry->model.unk_024.z = 1000.0f;
+        entry->unk_10.x = 80.0f;
+        entry->unk_10.y = 400.0f;
+        entry->unk_10.z = -20.0f;
     }
 }
 
 extern void func_87F0C094(void *, f32, f32, f32, f32, s32, s32);
-// PORT: func_87F0252C is declared in port_types.h
-extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-// PORT: func_8004C990 is declared in port_types.h
-extern Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
-void func_87E179F4(u8 *arg0, s32 arg1) {
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script); // PORT: as defined in game/src/40600.c
+extern Gfx *func_87F08E3C(void *arg0, s32 arg1); // PORT: as defined in fragment64_32AEF0.c
+
+void func_87E179F4(MinigameDice *arg0, u8 *session) {
     void *pool;
 
     D_87E1EC88 = arg0;
-    *(s32 *)(arg0 + 4) = 0;
-    *(s32 *)(arg0 + 8) = arg1;
-    arg0[1] = 0;
+    arg0->frames = 0;
+    arg0->session = session;
+    arg0->phase = 0;
     func_87E156A0(arg0);
-    func_87F0C094(arg0 + 0x1158, 1274.0f, 945.0f, -1018.0f, 7139.0f, -0x238E, 0);
+    func_87F0C094(arg0->camera, 1274.0f, 945.0f, -1018.0f, 7139.0f, -0x238E, 0);
     func_8004C8C0(0x1B2);
     func_8004DDF4(0x98);
-    pool = (void *)MainPool_AllocState(main_pool_get_available(), 0);
-    *(void **)(arg0 + 0xC) = (void *)process_geo_layout(pool, &D_87E1B270);
-    *(void **)(arg0 + 0x10) = (void *)WidgetTree_RunMessagePanelSilent(pool, 0x98);
-    *(void **)(arg0 + 0x14) = (void *)process_geo_layout(pool, &D_87E1B2DC);
+    pool = MainPool_AllocState(main_pool_get_available(), 0);
+    arg0->geo = process_geo_layout(pool, D_87E1B270);
+    // TODO(port): WidgetTree_RunMessagePanelSilent's archive models are not 64-bit yet (4CC20.c).
+    arg0->model = (void *)(intptr_t)WidgetTree_RunMessagePanelSilent((s32)(intptr_t)pool, 0x98);
+    arg0->shadowGeo = process_geo_layout(pool, D_87E1B2DC);
     MainPool_FinalizeAllocation(pool);
-    *(void **)(arg0 + 0x18) = (void *)func_87F08E3C(func_8004C990(0x1B2, 6), 0x0F000000);
+    arg0->displayList = func_87F08E3C(func_8004C990(0x1B2, 6), 0x0F000000);
     GeoNode_CreateContainer(0, &D_87E1EC70);
-    func_87F0252C(&D_87E1EC70, arg0 + 0x1C, arg0 + 0x30, 2);
-    func_87F0252C(&D_87E1EC70, arg0 + 0x454, arg0 + 0x468, 8);
-    func_87E15A08(arg0 + 0x348);
+    func_87F0252C(&D_87E1EC70, &arg0->pool, arg0->slots, 2);
+    func_87F0252C(&D_87E1EC70, &arg0->physics.pool, arg0->physics.slots, 8);
+    func_87E15A08(&arg0->physics);
 }
 
-/* mkdraft:func_87E17B34 begin */
 extern void Audio_PlayDefaultSound(s32);
 
-extern void func_800279C4(s32);
-// PORT: func_87F0277C is declared in port_types.h
-
-
-s32 func_87E17B34(void *arg0) {
-    s32 result;
+// Runs the die: a human port throws it with A, a computer port after a random wait.
+s32 func_87E17B34(MinigameDice *arg0) {
+    s32 result = 0;
     s8 value;
 
-    result = 0;
     D_87E1EC88 = arg0;
-    *(s32 *)((u8 *)arg0 + 4) += 1;
-    ((u8 *)D_87E1EC88)[3] = 0;
-    if (((s8 *)D_87E1EC88)[1] != 0) {
-        func_87E16FC4((u8 *)arg0 + 0x348);
+    arg0->frames++;
+    arg0->thrown = 0;
+    if (arg0->phase != 0) {
+        func_87E16FC4(&arg0->physics);
     }
-    switch (((s8 *)D_87E1EC88)[1]) {
+    switch (arg0->phase) {
     case 1:
-        if ((1 << ((s8 *)arg0)[2]) & *(u8 *)(*(u8 **)((u8 *)arg0 + 8) + 0x2182)) {
-            if (*(u16 *)(((u8 *)D_800CE060) + ((s8 *)arg0)[2] * 40 + 8) & 0x8000) {
-                ((s8 *)D_87E1EC88)[1] = 2;
+        if ((1 << arg0->port) & arg0->session[0x2182]) {
+            if (D_800CE060[arg0->port].buttonsPressed & 0x8000) { // PORT: indexed (was port * 40 + 8)
+                arg0->phase = 2;
             }
-        } else if (*(u32 *)((u8 *)D_87E1EC88 + 4) > ((func_8003570C() % 31u) + 15u)) {
-            ((s8 *)D_87E1EC88)[1] = 2;
+        } else if ((u32)arg0->frames > ((func_8003570C() % 31u) + 15u)) {
+            arg0->phase = 2;
         }
-        if (((s8 *)D_87E1EC88)[1] == 2) {
-            *(u32 *)((u8 *)arg0 + 0x3C) |= 0x20000000;
-            ((u8 *)D_87E1EC88)[3] = 1;
+        if (arg0->phase == 2) {
+            arg0->slots[0].flags |= 0x20000000; // PORT: the first slot's flag word (N64 die +0x3C)
+            arg0->thrown = 1;
         }
         break;
     case 2:
-        ((s8 *)D_87E1EC88)[1] = 3;
+        arg0->phase = 3;
         break;
     case 3:
-        if (func_87E17484((u8 *)arg0 + 0x348)) {
-            value = func_87E1733C((u8 *)arg0 + 0x348);
-            ((s8 *)D_87E1EC88)[0] = value;
+        if (func_87E17484(&arg0->physics)) {
+            value = func_87E1733C((u8 *)&arg0->physics);
+            arg0->result = value;
             if (value != -1) {
-                ((s8 *)D_87E1EC88)[1] = 4;
-                *(s32 *)((u8 *)D_87E1EC88 + 4) = 0;
+                arg0->phase = 4;
+                arg0->frames = 0;
                 Audio_PlayDefaultSound(0xCF0A);
             }
         }
         break;
     case 4:
-        if (*(s32 *)((u8 *)D_87E1EC88 + 4) >= func_80001FF0() / 3) {
-            ((s8 *)D_87E1EC88)[1] = 5;
+        if (arg0->frames >= func_80001FF0() / 3) {
+            arg0->phase = 5;
         }
         break;
     case 5:
         result = 1;
         break;
     }
-    func_87F0277C((u8 *)arg0 + 0x1C);
+    func_87F0277C(&arg0->pool);
     return result;
 }
-/* mkdraft:func_87E17B34 end */
 
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
-extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
-void func_87E17D40(u8 *arg0) {
+extern void Geo_RenderRootNode(u8 *node); // PORT: as defined in game/src/39C70.c
+
+void func_87E17D40(MinigameDice *arg0) {
     D_87E1EC88 = arg0;
     GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 320, 240);
-    Geo_RenderRootNode(*(s32 *)(arg0 + 0xC));
-    switch (*(s8 *)((u8 *)D_87E1EC88 + 1)) {
-    case 1:
-        break;
-    case 2:
-        break;
-    case 3:
-        break;
-    case 4:
-        break;
-    }
+    Geo_RenderRootNode(arg0->geo);
 }
 
-/* mkdraft:func_87E17DAC begin */
-// PORT: func_87F02684 is declared in port_types.h
-
-// Re-initialises the record published through D_87E1EC88: the first four bytes
-// become (-1, 1, arg1, 0), the pointer is advanced 0x30 bytes to the field block
-// whose bit 0 at +0x25 and floats at +0x10..+0x5C (80/400/-20 and 1.2 x3,
-// 1000/0/-1000) are set, then bit 0 of the record's 0x1BD byte is set and
-// func_87E15AD0 is handed arg0 + 0x348.
-
-
-void func_87E17DAC(u8 *arg0, s32 arg1) {
-    u8 *p;
+// Resets the die for port arg1's throw.
+void func_87E17DAC(MinigameDice *arg0, s32 arg1) {
+    MinigameModelSlot *slot;
 
     D_87E1EC88 = arg0;
-    func_87F02684(arg0 + 0x1C);
+    func_87F02684(&arg0->pool);
     func_87E17928(arg0);
-    *(s8 *)((u8 *)D_87E1EC88 + 0) = -1;
-    *(s32 *)((u8 *)D_87E1EC88 + 4) = 0;
-    *(s8 *)((u8 *)D_87E1EC88 + 2) = (s8) arg1;
-    *(s8 *)((u8 *)D_87E1EC88 + 1) = 1;
-    p = D_87E1EC88;
-    p += 0x30;
-    p[0x25] |= 1;
-    *(f32 *)(p + 0x54) = 1.2f;
-    *(f32 *)(p + 0x58) = 1.2f;
-    *(f32 *)(p + 0x5C) = 1.2f;
-    *(f32 *)(p + 0x48) = -1000.0f;
-    *(f32 *)(p + 0x4C) = 0.0f;
-    *(f32 *)(p + 0x50) = 1000.0f;
-    *(f32 *)(p + 0x10) = 80.0f;
-    *(f32 *)(p + 0x14) = 400.0f;
-    *(f32 *)(p + 0x18) = -20.0f;
-    *(u8 *)((u8 *)D_87E1EC88 + 0x1BD) |= 1;
-    func_87E15AD0((f32 *)(arg0 + 0x348));
-}
-/* mkdraft:func_87E17DAC end */
-
-s32 func_87E17EA8(u8 *arg0) {
-    return *(s8 *)(arg0 + 1) == 5;
+    arg0->result = -1;
+    arg0->frames = 0;
+    arg0->port = arg1;
+    arg0->phase = 1;
+    slot = &arg0->slots[0];
+    slot->model.unk_000.unk_01 |= 1;
+    slot->model.unk_030.x = 1.2f;
+    slot->model.unk_030.y = 1.2f;
+    slot->model.unk_030.z = 1.2f;
+    slot->model.unk_024.x = -1000.0f;
+    slot->model.unk_024.y = 0.0f;
+    slot->model.unk_024.z = 1000.0f;
+    slot->unk_10.x = 80.0f;
+    slot->unk_10.y = 400.0f;
+    slot->unk_10.z = -20.0f;
+    // PORT: the N64 also sets bit 0 of die byte 0x1BD, byte 1 of the unused second slot's prev pointer; dropped.
+    func_87E15AD0(arg0->physics.matrix);
 }
 
-s32 func_87E17EB8(u8 *arg0) {
-    return *(s8 *)(arg0 + 3) == 1;
+s32 func_87E17EA8(MinigameDice *arg0) {
+    return arg0->phase == 5;
 }
 
-s32 func_87E17EC8(u8 *arg0) {
-    return *(s8 *)(arg0 + 1);
+s32 func_87E17EB8(MinigameDice *arg0) {
+    return arg0->thrown == 1;
 }
 
-// PORT: main_pool_push_state is declared in main_pool.h
-void func_87E17ED0(void *arg0) {
+s32 func_87E17EC8(MinigameDice *arg0) {
+    return arg0->phase;
+}
+
+// The rules flow (MinigameRulesFlow, fragment63.h): CPU level menu, player menu, then the second level menu.
+// PORT: typed with host structs (were N64 offsets). The session record keeps its N64 layout.
+#define SESSION_S32(flow, offset) (*(s32 *)((flow)->session + (offset)))
+
+void func_87E17ED0(MinigameRulesFlow *arg0) {
     main_pool_push_state(0x4D51454A);
-    // TODO(port): the menu at +0x30 still uses N64 offsets; this block (unk_2260) gets its host struct next
-    func_87E03594((MinigameSelectPlayerMenu *)((u8 *)arg0 + 0x30), *(u8 **)((u8 *)arg0 + 0x264));
-    func_87E03CEC((MinigameSelectPlayerMenu *)((u8 *)arg0 + 0x30));
+    func_87E03594(&arg0->playerMenu, arg0->session);
+    func_87E03CEC(&arg0->playerMenu);
 }
 
-extern void func_87E01628();
-// PORT: main_pool_pop_state is declared in main_pool.h
-
-void func_87E17F14(s32 arg0) {
-    func_87E03D28((MinigameSelectPlayerMenu *)((u8 *)arg0 + 0x30));
+void func_87E17F14(MinigameRulesFlow *arg0) {
+    func_87E03D28(&arg0->playerMenu);
     func_87E01628();
     main_pool_pop_state(0x4D51454A);
 }
-
 
 void func_87E17F48(void) {
     func_87E01628();
     main_pool_pop_state(0x4D514D53);
 }
 
-// PORT: main_pool_push_state is declared in main_pool.h
-extern void func_87E18A14(void *, s32, s32);
-void func_87E17F74(void *arg0, void *arg1) {
-    s32 state;
-
+void func_87E17F74(MinigameRulesFlow *arg0, u8 *arg1) {
     main_pool_push_state(0x4D514D53);
-    *(void **)((u8 *)arg0 + 0x264) = arg1;
-    state = *(s32 *)((u8 *)arg1 + 0x21F8);
-    switch (state) {
+    arg0->session = arg1;
+    switch (SESSION_S32(arg0, 0x21F8)) {
     case 0:
     case 1:
-        *(s32 *)((u8 *)arg0 + 0) = 1;
-        func_87E18A14((u8 *)arg0 + 4,
-                      *(s32 *)((u8 *)*(void **)((u8 *)arg0 + 0x264) + 0x2200),
-                      0x2C);
+        arg0->step = 1;
+        func_87E18A14(&arg0->cpuMenu, SESSION_S32(arg0, 0x2200), 0x2C);
         break;
     case 2:
-        *(s32 *)((u8 *)arg0 + 0) = 3;
+        arg0->step = 3;
         func_87E17ED0(arg0);
         break;
     case 3:
-        *(s32 *)((u8 *)arg0 + 0) = 4;
-        func_87E18A14((u8 *)arg0 + 0x238,
-                      *(s32 *)((u8 *)*(void **)((u8 *)arg0 + 0x264) + 0x2204),
-                      0x2D);
+        arg0->step = 4;
+        func_87E18A14(&arg0->turnMenu, SESSION_S32(arg0, 0x2204), 0x2D);
         break;
     }
 }
 
-void func_87E18034(u8 *arg0, s32 arg1) {
-    *(s32 *)(*(u8 **)(arg0 + 0x264) + 0x2200) = arg1;
-    *(s32 *)(*(u8 **)(arg0 + 0x264) + 0x2184) = 3;
-    *(s32 *)arg0 = 1;
+void func_87E18034(MinigameRulesFlow *arg0, s32 arg1) {
+    SESSION_S32(arg0, 0x2200) = arg1;
+    SESSION_S32(arg0, 0x2184) = 3;
+    arg0->step = 1;
 }
 
-extern void func_87E189E8(u8 *);
-s32 func_87E18054(u8 *arg0) {
-    s32 result;
+s32 func_87E18054(MinigameRulesFlow *arg0) {
+    s32 result = 0;
     s32 state;
 
-    result = 0;
-    state = func_87E18F08(arg0 + 4);
+    state = func_87E18F08(&arg0->cpuMenu);
     if (state != 0) {
-        func_87E189E8(arg0 + 4);
+        func_87E189E8(&arg0->cpuMenu);
         switch (state) {
         case 1:
             func_87E18034(arg0, 0);
@@ -897,21 +850,17 @@ s32 func_87E18054(u8 *arg0) {
     return result;
 }
 
-extern void func_87E17F14(s32);
-extern void func_87E18A14(void *, s32, s32);
-s32 func_87E18120(u8 *arg0) {
-    s32 result;
+s32 func_87E18120(MinigameRulesFlow *arg0) {
+    s32 result = 0;
     s32 state;
-    result = 0;
-    state = func_87E04114((u8 *)arg0 + 0x30);
+
+    state = func_87E04114(&arg0->playerMenu);
     if (state != 2) {
         func_87E17F14(arg0);
         switch (state) {
         case 0:
-            *(s32 *)arg0 = 4;
-            func_87E18A14((u8 *)arg0 + 0x238,
-                          *(s32 *)(*(u8 **)((u8 *)arg0 + 0x264) + 0x2204),
-                          0x2D);
+            arg0->step = 4;
+            func_87E18A14(&arg0->turnMenu, SESSION_S32(arg0, 0x2204), 0x2D);
             break;
         case 1:
             result = 1;
@@ -921,21 +870,19 @@ s32 func_87E18120(u8 *arg0) {
     return result;
 }
 
-void func_87E181B4(u8 *arg0, s32 arg1) {
-    *(s32 *)(*(u8 **)(arg0 + 0x264) + 0x2204) = arg1;
-    *(s32 *)(*(u8 **)(arg0 + 0x264) + 0x2184) = 4;
-    *(s32 *)arg0 = 4;
+void func_87E181B4(MinigameRulesFlow *arg0, s32 arg1) {
+    SESSION_S32(arg0, 0x2204) = arg1;
+    SESSION_S32(arg0, 0x2184) = 4;
+    arg0->step = 4;
 }
 
-extern void func_87E189E8(u8 *);
-s32 func_87E181D0(u8 *arg0) {
-    s32 result;
+s32 func_87E181D0(MinigameRulesFlow *arg0) {
+    s32 result = 0;
     s32 state;
 
-    result = 0;
-    state = func_87E18F08(arg0 + 0x238);
+    state = func_87E18F08(&arg0->turnMenu);
     if (state != 0) {
-        func_87E189E8(arg0 + 0x238);
+        func_87E189E8(&arg0->turnMenu);
         switch (state) {
         case 1:
             func_87E181B4(arg0, 0);
@@ -950,7 +897,7 @@ s32 func_87E181D0(u8 *arg0) {
             result = 2;
             break;
         case 4:
-            *(s32 *)arg0 = 3;
+            arg0->step = 3;
             func_87E17ED0(arg0);
             break;
         }
@@ -958,59 +905,49 @@ s32 func_87E181D0(u8 *arg0) {
     return result;
 }
 
-extern s32 func_87E181D0();
-s32 func_87E182A8(u8 *arg0) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_v1;
+s32 func_87E182A8(MinigameRulesFlow *arg0) {
+    s32 result = 0;
 
-    temp_v0 = *(s32 *)(arg0 + 0);
-    var_v1 = 0;
-    switch (temp_v0) {
+    switch (arg0->step) {
     case 1:
-        var_v1 = func_87E18054(arg0);
+        result = func_87E18054(arg0);
         break;
     case 3:
-        var_v1 = func_87E18120((s32)arg0);
+        result = func_87E18120(arg0);
         break;
     case 4:
-        var_v1 = func_87E181D0(arg0);
+        result = func_87E181D0(arg0);
         break;
     }
-    if (var_v1 == 2) {
-        temp_v0_2 = *(s32 *)(arg0 + 0);
-        switch (temp_v0_2) {
+    if (result == 2) {
+        switch (arg0->step) {
         case 0:
-            *(s32 *)(*(u8 **)(arg0 + 0x264) + 0x21F8) = 0;
+            SESSION_S32(arg0, 0x21F8) = 0;
             break;
         case 1:
-            *(s32 *)(*(u8 **)(arg0 + 0x264) + 0x21F8) = 1;
+            SESSION_S32(arg0, 0x21F8) = 1;
             break;
         case 3:
-            *(s32 *)(*(u8 **)(arg0 + 0x264) + 0x21F8) = 2;
+            SESSION_S32(arg0, 0x21F8) = 2;
             break;
         case 4:
-            *(s32 *)(*(u8 **)(arg0 + 0x264) + 0x21F8) = 3;
+            SESSION_S32(arg0, 0x21F8) = 3;
             break;
         }
     }
-    return var_v1;
+    return result;
 }
 
-extern void func_87E1918C(s32);
-extern void func_87E03448();
-void func_87E183A0(void *arg0) {
-    s32 value;
-    value = *(s32 *)arg0;
-    switch (value) {
+void func_87E183A0(MinigameRulesFlow *arg0) {
+    switch (arg0->step) {
     case 1:
-        func_87E1918C((s32)((u8 *)arg0 + 4));
+        func_87E1918C(&arg0->cpuMenu);
         break;
     case 3:
-        func_87E03448((u8 *)arg0 + 0x30);
+        func_87E03448(&arg0->playerMenu);
         break;
     case 4:
-        func_87E1918C((s32)((u8 *)arg0 + 0x238));
+        func_87E1918C(&arg0->turnMenu);
         break;
     }
 }

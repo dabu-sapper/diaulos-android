@@ -29,7 +29,6 @@ u32 func_87F006AC(void);
 s32 func_87F006BC(void);
 void func_87F02328(void);
 s32 func_87F0C6F4(void*);
-void func_87F0D5B8(u8*);
 
 
 
@@ -754,7 +753,6 @@ extern ColorAdjustment func_87F0AD50(s32, s32, s32);
 extern s32 func_8004DFEC(void *, s32, ColorAdjustment);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void ModelRenderer_InitDisplayRoots(void);
-extern void func_87F0D48C(u8 *, void *, void *);
 extern void func_87F02CB0(void *, s32);
 extern void func_87F03700(void *, s32);
 extern void func_87F034F0(void *, u8 *, s32);
@@ -1084,7 +1082,6 @@ void func_86803618(s32 arg0) {
 
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
-extern void func_87F0D600(u8 *, s32, s32, s32, f32, f32);
 extern void func_87F061F0(void);
 extern void func_86803618(s32);
 #define GROUP_I(i, t, off) (*(t *)((u8 *)&D_8682EE18[i] + (off)))

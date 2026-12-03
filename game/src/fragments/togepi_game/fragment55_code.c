@@ -2311,7 +2311,6 @@ extern f32 D_8670C04C[];
 extern f32 D_8670C05C;
 extern f32 D_8670C060[];
 // PORT: func_87F025B8 is declared in port_types.h
-extern void func_87F0DB3C(u8 *, s32, void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 void Stage55_SpawnVariantEffect(s32 arg0) {
     u8 *entry;
@@ -2457,7 +2456,6 @@ extern void func_87F03BB0(void *, s32);
 extern void func_87F03700(void *, s32);
 extern Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 // PORT: func_87F0252C is declared in port_types.h
-extern void func_87F0D48C(void *, void *, void *);
 // PORT: func_8003F03C is declared in port_types.h
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void func_80037E3C(void *, void *, void *); // PORT: void * where the definition takes a pointer
@@ -3739,7 +3737,6 @@ extern s32 Fragment64_UpdateBounceAndConfirm(void *);
 extern void func_87F02328(void);
 extern void func_86702B28(void);
 extern s32 func_87F02104(void);
-extern void func_87F0D5B8(void *);
 extern void func_87F0C9D0(s32);
 extern void StageContext_SetClearColor(u16);
 extern s32 StageFade_StartFromTransparent(s32);

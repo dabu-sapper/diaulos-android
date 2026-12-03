@@ -122,6 +122,12 @@ s32 func_80003E84(u8 *buffer, s32 block, s32 count, s32 write);
  * The decomp passes both as s32 in most callers; the types are 229E0.h's S1_unk_D_86002F58_004_000 and
  * SceneLoadContext. */
 struct S1_unk_D_86002F58_004_000;
+/* PORT: the players' highlight of the mini-game shared library (MinigamePlayerGlow, fragment64_shared.h) */
+struct MinigamePlayerGlow;
+void func_87F0D48C(struct MinigamePlayerGlow *arg0, u8 *session, void *graph);
+void func_87F0D5B8(struct MinigamePlayerGlow *arg0);
+void func_87F0D600(struct MinigamePlayerGlow *arg0, s32 player, s32 x, s32 y, f32 scaleX, f32 scaleY);
+void func_87F0DB3C(struct MinigamePlayerGlow *arg0, s32 player, void *source);
 struct SceneLoadContext;
 void func_8003F018(struct S1_unk_D_86002F58_004_000 *arg0);
 void func_8003F03C(struct S1_unk_D_86002F58_004_000 *arg0, void *arg1);

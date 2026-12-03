@@ -24,7 +24,6 @@ void func_8004C398(void);
 void func_80064D28(void);
 void func_87F06EAC(s32, u8*, u8*);
 void func_87F09EBC(u8*, s32);
-void func_87F0D48C(u8*, void*, void*);
 s32 func_87F0F480(void*);
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
@@ -656,7 +655,6 @@ extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern u8 D_86B17364[];
-extern void func_87F0D5B8(void *);
 extern s32 func_87F0C6F4(void *);
 extern void Audio_PlayDefaultSound(s32);
 extern void func_80021ED8(s32);
@@ -3316,7 +3314,6 @@ void func_86B09834(void) {
         func_8004D1FC(D_86B18108[idx]); F61_DRAW_S(D_86B18108[idx], x, y, 0.8f, 0x500) \
     }
 #define COL86B0990C(off) (*(s32 *)(D_86B17A78 + (off)))
-extern void func_87F0D600(u8 *, s32, s32, s32, f32, f32);
 // PORT: D_80094E38 is declared in a header
 
 void func_86B0990C(void) {

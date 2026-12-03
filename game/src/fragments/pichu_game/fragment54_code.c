@@ -1251,7 +1251,6 @@ extern void *process_geo_layout(void *, void *);
 extern F54Ret func_87F0AD50(void *, s32, s32);
 extern s32 func_8004DFEC(void *, s32, F54Ret);
 extern void func_87F01870(void *);
-extern void func_87F0D48C(u8 *arg0, void *arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32FE10.c
 extern void func_87F03700(void *, s32);
 extern void func_87F034F0(void *, void *, s32);
 extern void func_87F09EBC(void *, void *);
@@ -1525,7 +1524,6 @@ extern s32 D_86606E6C[][2];
 extern s32 D_86606E94[][2];
 // PORT: func_8004D150 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
-extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 // .bss block from 0x86607224, viewed as one record so the function shares its address.
 #define F54REC(r, o) (*(s32 *)((u8 *)(r) + (o)))
 void func_86603604(void) {
@@ -2620,7 +2618,6 @@ extern void func_87F006BC(void);
 extern s32 Fragment64_UpdateBounceAndConfirm(void *);
 extern void func_87F02328(void);
 extern s32 func_87F02104(void);
-extern void func_87F0D5B8(void *);
 extern void func_87F0C9D0(s32);
 extern s32 D_86606728;
 extern void StageContext_SetClearColor(s32);

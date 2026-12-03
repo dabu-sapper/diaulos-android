@@ -35,8 +35,8 @@ void func_87F034F0(void *arg0, u8 *arg1, s32 arg2) {
 extern void func_87F034F0(void *, u8 *, s32);
 
 
-void func_87F03700(s32 arg0, s32 arg1) {
-    func_87F034F0(&D_80126420, (u8 *)arg0, arg1);
+void func_87F03700(void *arg0, s32 arg1) { // PORT: arg0 is a pointer (was s32)
+    func_87F034F0(&D_80126420, arg0, arg1);
 }
 
 // PORT: func_87F026E8 is declared in port_types.h

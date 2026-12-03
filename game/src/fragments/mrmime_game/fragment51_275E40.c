@@ -846,7 +846,6 @@ extern void func_87F024CC(void);
 // PORT: func_87F024F4 is declared in port_types.h
 // PORT: func_87F0252C is declared in port_types.h
 extern Gfx *func_87F08E3C(void *, s32);
-extern void func_87F0D48C(u8 *arg0, void *arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32FE10.c
 extern void func_86303C00(void *);
 extern void func_87F00688(void);
 // PORT: func_8004C990 is declared in port_types.h
@@ -1003,7 +1002,6 @@ void func_86302634(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 extern s32 func_8004D1FC(u8 *arg0);
 extern void func_87F061F0(void);
 extern void func_87F06240(s32, s32, f32, f32, s32);
-extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 
 
 void func_8630271C(void) {
@@ -1328,7 +1326,6 @@ extern void func_87C037C0(void *, void *);
 extern u32 func_87F00930(void);
 extern void *func_87F006BC(void);
 extern s32 func_87F02104(void);
-extern void func_87F0D5B8(void *);
 extern s32 func_87F0C6F4(void *);
 void Fragment51_UpdateState(void) {
     func_87C037C0((u8 *)D_863075D8 + 0x8F5C, *(void **)((u8 *)*(void **)((u8 *)D_863075D8 + 8) + 12));
