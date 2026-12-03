@@ -208,6 +208,23 @@ typedef struct MinigamePlayerGlowRing {
     /* 0x8 */ MinigamePlayerGlow *owner;
 } MinigamePlayerGlowRing;
 
+/* PORT: the player markers (func_87F029EC, fragment64_324FB0: four models drawn with texture file 0x1B2, whose entries
+ * give the COM and 1P-4P badges; a game attaches each to a player's model by `follow`). N64 sizes: record 0x18, whole
+ * 0x20; as host structs. */
+typedef struct MinigameMarkerRecord {
+    struct S1_unk_D_86002F58_004_000 *follow; // the model the marker follows (func_87F02800 adds its position)
+    Vec3f offset;                             // added to that position
+    u8 index;                                 // the player 0-3
+    u8 humanMask;                             // bit `index` set: a human plays it (draws the 1P-4P badge palette)
+    u8 color[4];                              // env colour (RGBA bytes)
+} MinigameMarkerRecord;
+typedef struct MinigameMarkers {
+    /* 0x00 */ F2684State pool;
+    /* 0x14 */ MinigameModelSlot *slots;
+    /* 0x18 */ MinigameMarkerRecord *records;
+    /* 0x1C */ void *geo; // process_geo_layout(D_87F0F728)
+} MinigameMarkers;
+
 u8 *func_87F0D1A0(MinigamePlayerGlow *arg0);
 void func_87F0D44C(MinigamePlayerGlow *arg0);
 
