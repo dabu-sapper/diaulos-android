@@ -1,7 +1,7 @@
 [submodule "libultraship"]
 	path = libultraship
 	url = https://github.com/team-hippodrome/libultraship
-	branch = fix/loadblock-dxt0-odd-rows
+	branch = main
 [submodule "hippodrome-utils"]
 	path = hippodrome-utils
 	url = https://github.com/team-hippodrome/hippodrome-utils
