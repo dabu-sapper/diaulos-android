@@ -372,7 +372,7 @@ extern struct Fragment53Model D_8650E6C0[];
 extern u8 D_8650F200[];
 extern F53Obj D_8650FD40;
 extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
-extern void func_87F02CE0(void *, void *, s32);
+extern void func_87F02CE0(void *, MinigameTwinklePool *, s32);
 extern void func_87F03BB0(void *, s32);
 // PORT: func_8003F018 is declared in port_types.h
 // PORT: func_8003F03C is declared in port_types.h
@@ -398,7 +398,7 @@ void func_86505EA8(void) {
     GeoNode_CreateContainer(0, D_8650D9A0);
     GeoNode_CreateContainer(0, D_8650D9B8);
     func_87F0D48C(D_8650DA38, D_8650DB10, 0);
-    func_87F02CE0(D_8650D9A0, D_8650D9F8, 150);
+    func_87F02CE0(D_8650D9A0, &D_8650D9F8, 150);
     func_87F03BB0(D_8650DA18, 50);
 
     for (i = 0; i < 4; i++) {

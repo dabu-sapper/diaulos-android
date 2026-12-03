@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64_shared.h" // PORT: the twinkle pool types
 #include "controller.h"
 #include "fragment1.h"
 #include "78D0.h"
@@ -180,7 +181,7 @@ s32 func_83503720(s32 arg0) {
         case 3:
             if (StageContext_GetFadeMode() == 1) {
                 state[2] = 2;
-                ((void (*)(void *))func_87F034CC)(&D_83503F30); // PORT: fragment64.h declares it (void); the call passes a state as before
+                func_87F034CC(&D_83503F30.pool);
                 state[0] = 4;
                 state[4] = 0;
             }

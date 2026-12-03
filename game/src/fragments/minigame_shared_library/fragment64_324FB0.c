@@ -7,13 +7,17 @@
 #include "geo.h"
 
 
-extern void GraphNode_RemoveChild(F2340State *, F2340Node *);
-void func_87F02340(F2340State *arg0) {
-    F2340Node *node;
-    node = arg0->child;
+extern void GraphNode_RemoveChild(S1_GraphNode *root, S1_GraphNode *node); // PORT: as defined in game/src/38A00.c
+
+// Removes every child of graph container arg0.
+// PORT: typed S1_GraphNode (was F2340State with the first child at N64 +0xC, which read the wrong host field and never
+// emptied the list: Mini-Game Park hung on leaving the select screen).
+void func_87F02340(S1_GraphNode *arg0) {
+    S1_GraphNode *node;
+    node = (S1_GraphNode *)arg0->unk_0C;
     while (node) {
         GraphNode_RemoveChild(arg0, node);
-        node = arg0->child;
+        node = (S1_GraphNode *)arg0->unk_0C;
     }
 }
 
@@ -34,7 +38,7 @@ void func_87F023B0(void *arg0, F2684State *arg1) {
     i = 0;
     while (i < arg1->count) {
         func_87F026E8(arg1, item);
-        GraphNode_RemoveChild(arg0, (F2340Node *)&item->model);
+        GraphNode_RemoveChild(arg0, (S1_GraphNode *)&item->model);
         i += 1;
         item++;
     }

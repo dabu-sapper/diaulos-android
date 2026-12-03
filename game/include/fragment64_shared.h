@@ -71,6 +71,37 @@ typedef struct F2684State {
     /* 0x10 */ MinigameModelSlot *tail;
 } F2684State;
 
+/* PORT: a twinkle (func_87F0328C, fragment64_325920): a pulsing six-pointed star glint drawn with texture file 147
+ * entry 0 (32x32 IA8; the main-menu cursor trail uses the same texture). A slot's record. Its scalars stay at their N64 offsets, which
+ * mini-games write directly (colours at 0x10, damping 0x18, velocity 0x20); the two pointers moved to the end.
+ * 0x34 bytes on the N64. */
+typedef struct MinigameTwinkle {
+    /* 0x00 */ f32 size;
+    /* 0x04 */ s32 life;            // frames
+    /* 0x08 */ u32 unk_08;          // N64: the owner pool (now `owner`)
+    /* 0x0C */ u8 mode;             // 0 drift, 1 fall, 2 orbit `target` in view space, 3 orbit flat
+    /* 0x0D */ u8 unk_0D;
+    /* 0x0E */ u16 stamp;           // the last frame counted (D_80094904)
+    /* 0x10 */ u8 environment[4];   // r, g, b, a
+    /* 0x14 */ u8 primitive[4];
+    /* 0x18 */ f32 damping;
+    /* 0x1C */ s16 spin;
+    /* 0x1E */ u8 unk_1E[2];
+    /* 0x20 */ f32 velocity[3];
+    /* 0x2C */ u32 unk_2C;          // N64: the target model (now `target`)
+    /* 0x30 */ f32 radius;
+    struct MinigameTwinklePool *owner;
+    struct S1_unk_D_86002F58_004_000 *target;
+} MinigameTwinkle;
+
+/* The twinkle pool (func_87F02CE0): 0x20 bytes on the N64. */
+typedef struct MinigameTwinklePool {
+    /* 0x00 */ F2684State pool;
+    /* 0x14 */ MinigameModelSlot *slots;
+    /* 0x18 */ MinigameTwinkle *records;
+    /* 0x1C */ void *geo;
+} MinigameTwinklePool;
+
 /* A panel colour: named bytes in N64 (big-endian word) order. Set it by byte (func_87F0BD30), never as .packed. */
 typedef union SlotPanelColor {
     struct {

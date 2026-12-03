@@ -1407,7 +1407,7 @@ extern u8 D_82700000;
 extern u32 D_827031B8;
 extern void* D_827031C0;
 extern u8 *D_827031C8; // PORT: the model preview image (func_80043678; was s32)
-extern Gfx D_82703250;
+extern Gfx D_82703250[]; // PORT: unsized, so the lifter takes the whole list (as one Gfx it lifted only the first command)
 extern s16 *D_8270329C[5]; // PORT: Options rows' option-id lists (was u32)
 extern u8 D_827032C0[];
 extern u8 D_827032D0[];
@@ -2058,7 +2058,7 @@ extern f32 D_83503E44;
 extern f64 D_83503E48;
 extern s16 D_83503E82;
 extern s16 D_83503E84;
-extern u8 D_83503F30;
+extern struct MinigameTwinklePool D_83503F30; // PORT: twinkle pool (func_87F02CB0)
 extern s32 D_83503F50;
 extern s32 D_83503F54;
 extern u8 D_83503F58[];
@@ -3083,7 +3083,7 @@ extern u8 D_8650D9A0[];
 extern u8 D_8650D9B8[];
 extern s32 D_8650D9D4;
 extern s32 D_8650D9E0[];
-extern u8 D_8650D9F8[];
+extern struct MinigameTwinklePool D_8650D9F8; // PORT: twinkle pool (func_87F02CE0)
 extern u8 D_8650DA18[];
 extern u8 D_8650DA38[];
 extern u8 D_8650DA60[];
@@ -3772,8 +3772,8 @@ extern u8 D_87E19848[];
 extern u8 D_87E1987C[];
 extern u8 D_87E198B0[];
 extern u8 D_87E198E4[];
-extern volatile unsigned char D_87E19934;
-extern s32 D_87E19964;
+extern s32 D_87E19934[4][3]; // PORT: the guide messages by selection (was one byte: the lifter sized it 1 byte)
+extern s32 D_87E19964[3]; // PORT: the guide message with no one joined (was one s32)
 extern u8 D_87E19970[];
 extern u8 D_87E199A4[];
 extern u8 D_87E199D4[];
@@ -5655,4 +5655,7 @@ extern Color_RGBA8 D_8AC081B0[18]; // PORT: sized (18 colours are written); unsi
 extern Vec3f D_800948D0;
 extern Color_RGBA8 D_80128C5C;
 extern void *D_80094BB0;
+// PORT: twinkle pools (func_87F02CE0, MinigameTwinklePool) of the prize screen
+extern struct MinigameTwinklePool D_83404808;
+extern struct MinigameTwinklePool D_83404828;
 #endif

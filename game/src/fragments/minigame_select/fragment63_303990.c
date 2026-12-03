@@ -709,10 +709,10 @@ void func_87E015F4(Vec3f *arg0, s8 *arg1) { // PORT: pointers (were s32)
     func_87C03B60(D_87E1BA20->unk_2E08.projection, arg0, arg1); // N64 0x3074
 }
 
-extern void func_87F02340(s32 *);
+extern void func_87F02340(S1_GraphNode *);
 
 void func_87E01628(void) {
-    func_87F02340(&D_80126420);
+    func_87F02340(D_80126420);
     func_87F02340(&D_87E1B9C0);
     func_87F02340(&D_87E1B9D8);
     func_87F02340(&D_87E1B9F0);
