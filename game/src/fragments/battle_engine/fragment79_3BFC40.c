@@ -5,7 +5,7 @@
 #include "641E0.h"
 
 
-extern void *func_84156590(u8);
+extern u8 *func_84156590(u8 arg0, u8 arg1); // PORT: as defined in fragment79_3C50B0.c
 extern s32 func_84156618(u8, u8, s32);
 extern void func_8414A180(u8 *, u8, u8);
 extern void func_8414D198(void *, u8);

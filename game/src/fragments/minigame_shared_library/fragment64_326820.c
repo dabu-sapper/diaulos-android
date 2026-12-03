@@ -12,7 +12,7 @@
 // PORT: MainPool_AllocAligned is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(void *, void *);
-extern void func_87F024F4(void *, u8 *, s32);
+// PORT: func_87F024F4 is declared in port_types.h
 
 void func_87F03BB0(u8 *arg0, s32 arg1) {
     s32 i;
@@ -31,7 +31,7 @@ void func_87F03BB0(u8 *arg0, s32 arg1) {
     }
 }
 
-extern void func_87F026E8(void *, u8 *);
+// PORT: func_87F026E8 is declared in port_types.h
 extern void func_87F05FB0(f32 [4][4], f32 [4][4], f32 *, u16 *, void *);
 s32 func_87F03D9C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     u8 *object;
@@ -78,7 +78,7 @@ void func_87F03EDC(u8 *arg0, u8 *arg1) {
     }
 }
 
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h

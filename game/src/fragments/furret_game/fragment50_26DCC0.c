@@ -13,28 +13,28 @@
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 ModelAnim_SetAnimation(void *, s32);
-extern u8 *func_87F025B8(void *, void (*)(void));
-extern void func_87F02684(void *);
+// PORT: func_87F025B8 is declared in port_types.h
+// PORT: func_87F02684 is declared in port_types.h
 // PORT: func_8004DDF4 is declared in 4CC20.h
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 
-extern void func_87F0252C(void *, void *, void *, s32);
+// PORT: func_87F0252C is declared in port_types.h
 
 void SceneModels_SelectAlternateAnimation(void) {
     switch (*(s32 *)(D_8620E198 + 232)) {
     case 1: break;
     case 2:
-        if (*(s16 *)(D_87F119DC + 100) == 0) {
-            func_8003F1DC(D_87F119DC + 36);
-            func_8003F114(D_87F119DC + 36, 0, -1, (*(SceneModelResources *)(D_8620E198 + 332))[*(s32 *)(D_87F119DC + 32)][1]);
+        if (((MinigameModelSlot *)D_87F119DC)->model.unk_040.unk_00 == 0) {
+            func_8003F1DC((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00);
+            func_8003F114(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 0, -1, (*(SceneModelResources *)(D_8620E198 + 332))[((MinigameModelSlot *)D_87F119DC)->dataIndex][1]);
             if (func_8003570C() % 5 == 0) {
-                ModelAnim_SetAnimation(D_87F119DC + 36, 4);
-                ModelAnim_SetFrame(D_87F119DC + 36, 7);
+                ModelAnim_SetAnimation(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 4);
+                ModelAnim_SetFrame(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 7);
             } else {
-                ModelAnim_SetAnimation(D_87F119DC + 36, 3);
-                ModelAnim_SetFrame(D_87F119DC + 36, 7);
+                ModelAnim_SetAnimation(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 3);
+                ModelAnim_SetFrame(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 7);
             }
         }
         break;

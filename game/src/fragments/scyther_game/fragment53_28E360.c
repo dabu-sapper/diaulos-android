@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64_shared.h"
 #include "geo.h" // PORT: the render globals
 #include "controller.h"
 #include "fragment53.h"
@@ -370,9 +371,7 @@ extern u8 D_86510010[];
 extern struct Fragment53Model D_8650E6C0[];
 extern u8 D_8650F200[];
 extern F53Obj D_8650FD40;
-extern u8 D_87F15B70[];
 extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
-extern void func_87F0D48C(u8 *arg0, void *arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32FE10.c
 extern void func_87F02CE0(void *, void *, s32);
 extern void func_87F03BB0(void *, s32);
 // PORT: func_8003F018 is declared in port_types.h
@@ -802,7 +801,6 @@ extern Gfx D_80094F50[];
 extern Ctrl5E0 D_8650C5E0;
 extern s32 D_8650D3E4[];
 extern u8 *D_8650D9D8;
-extern void func_87F0D600(u8 *, s32, s32, s32, f32, f32);
 // PORT: func_8004D19C is declared in port_types.h
 extern void func_87F061F0(void);
 extern void func_86502D80(s32);
@@ -1718,7 +1716,6 @@ extern s32 func_87F00930(void);
 extern void func_87F006BC(void);
 extern s32 Fragment64_UpdateBounceAndConfirm(u8 *);
 extern void func_87F02328(void);
-extern void func_87F0D5B8(u8 *);
 
 // Per-frame scene state dispatcher. Fragment53_RunScene passes the current state
 // (D_8650C5EC) as arg0, but the dispatch reads the global directly; the state left

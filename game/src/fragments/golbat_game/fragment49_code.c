@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64_shared.h"
 #include "controller.h" // PORT: D_800CE060 (was a local u8[])
 #include "geo.h" // PORT: the render globals
 #include "fragment49.h"
@@ -212,7 +213,7 @@ void func_86100418(void) {
 extern s32 func_87F08208(void *);
 extern void func_800225C4(s32);
 extern void Audio_PlayDefaultSound(s32);
-extern void func_87F0277C(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
+/* PORT: func_87F0277C is declared in port_types.h */// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
 void func_8610068C(void) {
     s32 temp_v0;
 
@@ -234,7 +235,7 @@ void func_8610068C(void) {
 }
 
 extern void func_87F00688(void);
-extern void func_87F0277C(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
+/* PORT: func_87F0277C is declared in port_types.h */// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
 
 void func_86100728(void) {
     if (StageContext_GetFadeMode() == 1) {
@@ -248,7 +249,7 @@ void func_86100728(void) {
 }
 
 /* mkdraft:func_86100790 begin */
-extern void func_87F0277C(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
+/* PORT: func_87F0277C is declared in port_types.h */// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
 
 void func_86100790(void) {
     if (StageContext_GetFadeMode() == 0) {
@@ -651,7 +652,7 @@ f32 func_86101758(f32 arg0, f32 arg1) {
     if (ptr != NULL) {
         do {
             // func_8610167C: distance from (arg0, arg1) to the line through both points, and the projection parameter t.
-            func_8610167C(*(f32 *)((u8 *)D_87F119DC + 0x48), *(f32 *)((u8 *)D_87F119DC + 0x4C), *(f32 *)(ptr + 0x48),
+            func_8610167C(((MinigameModelSlot *)D_87F119DC)->model.unk_024.x, ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y, *(f32 *)(ptr + 0x48),
                           *(f32 *)(ptr + 0x4C), arg0, arg1, &distance, &t);
             if (t > 0.0f && t < 1.0f &&
                 distance < ((*(f32 *)((u8 *)D_8610AD20 + 0x9768) * 0.04f * 700.0f + 19.2f) * 0.65f * 1.7f)) {
@@ -664,7 +665,7 @@ f32 func_86101758(f32 arg0, f32 arg1) {
 }
 
 extern void * D_87F119DC;
-s32 func_861018D8(f32 arg0, f32 arg1) { f32 *coord; f32 y; f32 dx; f32 dy; s32 result = 1; coord = &arg1; if (arg0 < -364.41092f) { result = 0; } else { y = *(f32 *)((u8 *)D_87F119DC + 0x48); if (arg0 < y) { dx = y - arg0; dy = *(f32 *)((u8 *)D_87F119DC + 0x4C) - *coord; if ((arg0 - -364.41092f) * 2.0f < sqrtf(dx * dx + dy * dy)) result = 0; } } return result; }
+s32 func_861018D8(f32 arg0, f32 arg1) { f32 *coord; f32 y; f32 dx; f32 dy; s32 result = 1; coord = &arg1; if (arg0 < -364.41092f) { result = 0; } else { y = ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x; if (arg0 < y) { dx = y - arg0; dy = ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y - *coord; if ((arg0 - -364.41092f) * 2.0f < sqrtf(dx * dx + dy * dy)) result = 0; } } return result; }
 
 extern void * D_87F119DC;
 extern float sqrtf(float);
@@ -695,7 +696,7 @@ s32 func_86101964(f32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
                 // Base term written first: IDO then emits the base-difference multiplies
                 // ahead of the sqrt term but keeps the sqrt product as add.s's first
                 // operand, as in the target.
-                score = ((base - *(f32 *)(node + 0x48)) * 0.2f * arg3) + (sqrtf((*(f32 *)((u8 *)D_87F119DC + 0x4C) - *(f32 *)(node + 0x4C)) * (*(f32 *)((u8 *)D_87F119DC + 0x4C) - *(f32 *)(node + 0x4C)) + (*(f32 *)((u8 *)D_87F119DC + 0x48) - *(f32 *)(node + 0x48)) * (*(f32 *)((u8 *)D_87F119DC + 0x48) - *(f32 *)(node + 0x48))) * arg2);
+                score = ((base - *(f32 *)(node + 0x48)) * 0.2f * arg3) + (sqrtf((((MinigameModelSlot *)D_87F119DC)->model.unk_024.y - *(f32 *)(node + 0x4C)) * (((MinigameModelSlot *)D_87F119DC)->model.unk_024.y - *(f32 *)(node + 0x4C)) + (((MinigameModelSlot *)D_87F119DC)->model.unk_024.x - *(f32 *)(node + 0x48)) * (((MinigameModelSlot *)D_87F119DC)->model.unk_024.x - *(f32 *)(node + 0x48))) * arg2);
                 score -= func_861015AC(*(f32 *)(node + 0x48), *(f32 *)(node + 0x4C)) * a4;
                 score += func_86101758(*(f32 *)(node + 0x48), *(f32 *)(node + 0x4C)) * a5;
                 if (score < best) {
@@ -718,7 +719,7 @@ f32 func_86101AEC(s32 arg0, f32 *arg1, f32 *arg2) {
     s32 *new_var;
 
     if (arg0 != 0) {
-        origin = (f32 *)((u8 *)D_87F119DC + 0x24);
+        origin = (f32 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00;
         new_var = &arg0;
         *arg1 = (*(f32 *)((u32)*new_var + 0x48) + *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9774) * 4.0f) - origin[9];
         *arg2 = *(f32 *)((u32)arg0 + 0x4C) - origin[10];
@@ -765,8 +766,8 @@ void func_86101BD8(f32 *arg0, f32 *arg1) {
     *arg0 = 0.0f;
     if (node != NULL) {
         do {
-            delta.x = *(f32 *)((u8 *)D_87F119DC + 0x48) - *(f32 *)((u8 *)node + 0x48);
-            delta.y = *(f32 *)((u8 *)D_87F119DC + 0x4C) - *(f32 *)((u8 *)node + 0x4C);
+            delta.x = ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x - *(f32 *)((u8 *)node + 0x48);
+            delta.y = ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y - *(f32 *)((u8 *)node + 0x4C);
             delta.z = 0.0f;
             if ((delta.x > 0.0f ? delta.x : -delta.x) < (((0.04f * *(f32 *)((u8 *)D_8610AD20 + 0x9768)) * (0, 700.0f)) + 19.2f) * 0.65f * 1.7f) {
                 if ((delta.y > 0.0f ? delta.y : -delta.y) < (((0.04f * *(f32 *)((u8 *)D_8610AD20 + 0x9768)) * (0, 700.0f)) + 19.2f) * 0.65f * 1.7f) {
@@ -796,21 +797,21 @@ void func_86101E04(f32 arg0, f32 arg1, s32 arg2) {
     if (limit < value) {
         arg0 = ((arg0 > 0.0f) ? 1.0f : -1.0f) * limit;
     }
-    *(f32 *)((u8 *)D_87F119DC + 0x10) += arg0;
+    ((MinigameModelSlot *)D_87F119DC)->unk_10.x += arg0;
     if (arg2 != 0) {
         value = (arg1 > 0.0f) ? arg1 : -arg1;
         limit = *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9784);
         if (limit < value) {
             arg1 = ((arg1 > 0.0f) ? 1.0f : -1.0f) * limit;
         }
-        *(f32 *)((u8 *)D_87F119DC + 0x14) += arg1;
+        ((MinigameModelSlot *)D_87F119DC)->unk_10.y += arg1;
         return;
     }
     if (arg1 > 0.0f) {
         limit = *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9784);
-        value = *(f32 *)((u8 *)D_87F119DC + 0x14);
+        value = ((MinigameModelSlot *)D_87F119DC)->unk_10.y;
         if (value < limit) {
-            *(f32 *)((u8 *)D_87F119DC + 0x14) = value + limit;
+            ((MinigameModelSlot *)D_87F119DC)->unk_10.y = value + limit;
         }
     }
 }
@@ -837,14 +838,14 @@ s32 func_86101F60(f32 *x_delta, f32 *y_delta, s32 clamp_y) {
             if (limit < value) {
                 *x_delta = ((*x_delta > 0.0f) ? 1.0f : -1.0f) * limit;
             }
-            *(f32 *)((u8 *)D_87F119DC + 0x10) += *x_delta;
+            ((MinigameModelSlot *)D_87F119DC)->unk_10.x += *x_delta;
             if (2.0f * *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9784) < *y_delta) {
                 *y_delta = 2.0f * *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9784);
             }
             if (*y_delta < -*(f32 *)((u8 *)(u32)D_8610AD20 + 0x9784) * 0.25f) {
                 *y_delta = -*(f32 *)((u8 *)(u32)D_8610AD20 + 0x9784) * 0.25f;
             }
-            *(f32 *)((u8 *)D_87F119DC + 0x14) += *y_delta;
+            ((MinigameModelSlot *)D_87F119DC)->unk_10.y += *y_delta;
         } else {
             value = (*x_delta > 0.0f) ? *x_delta : -*x_delta;
             limit = 64.0f;
@@ -852,9 +853,9 @@ s32 func_86101F60(f32 *x_delta, f32 *y_delta, s32 clamp_y) {
             if (limit < value) {
                 *x_delta = ((*x_delta > 0.0f) ? 1.0f : -1.0f) * limit;
             }
-            *(f32 *)((u8 *)D_87F119DC + 0x10) += *x_delta;
+            ((MinigameModelSlot *)D_87F119DC)->unk_10.x += *x_delta;
             if (*y_delta > 0.0f) {
-                *(f32 *)((u8 *)D_87F119DC + 0x14) += *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9784);
+                ((MinigameModelSlot *)D_87F119DC)->unk_10.y += *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9784);
             }
         }
         moved = 1;
@@ -872,12 +873,12 @@ void func_861021A8(f32 *arg0, f32 *arg1) {
 
     min_t = 1.0f;
     node = *(void **)((u8 *)D_8610AD20 + 0xD38);
-    x_end = *(f32 *)((u8 *)D_87F119DC + 0x10) * 20.0f + *(f32 *)((u8 *)D_87F119DC + 0x48);
-    y_end = *(f32 *)((u8 *)D_87F119DC + 0x14) * 20.0f + *(f32 *)((u8 *)D_87F119DC + 0x4C);
+    x_end = ((MinigameModelSlot *)D_87F119DC)->unk_10.x * 20.0f + ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x;
+    y_end = ((MinigameModelSlot *)D_87F119DC)->unk_10.y * 20.0f + ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y;
     while (node != NULL) {
         func_8610167C(
-            *(f32 *)((u8 *)D_87F119DC + 0x48),
-            *(f32 *)((u8 *)D_87F119DC + 0x4C),
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x,
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y,
             x_end,
             y_end,
             *(f32 *)((u8 *)node + 0x48),
@@ -892,19 +893,19 @@ void func_861021A8(f32 *arg0, f32 *arg1) {
         }
         node = *(void **)((u8 *)node + 4);
     }
-    *arg0 = (((x_end - *(f32 *)((u8 *)D_87F119DC + 0x48)) * min_t) / 20.0f) - *(f32 *)((u8 *)D_87F119DC + 0x10);
-    *arg1 = (((y_end - *(f32 *)((u8 *)D_87F119DC + 0x4C)) * min_t) / 20.0f) - *(f32 *)((u8 *)D_87F119DC + 0x14);
+    *arg0 = (((x_end - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x) * min_t) / 20.0f) - ((MinigameModelSlot *)D_87F119DC)->unk_10.x;
+    *arg1 = (((y_end - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y) * min_t) / 20.0f) - ((MinigameModelSlot *)D_87F119DC)->unk_10.y;
 }
 extern void * D_87F119DC;
 void func_861023D4(void) {
-    if (((*(f32 *)((u8 *)D_87F119DC + 0x10) > 0.0f) ? *(f32 *)((u8 *)D_87F119DC + 0x10) : -*(f32 *)((u8 *)D_87F119DC + 0x10)) > 15.0f) {
-        *(f32 *)((u8 *)D_87F119DC + 0x10) = ((*(f32 *)((u8 *)D_87F119DC + 0x10) > 0.0f) ? 1.0f : -1.0f) * 15.0f;
+    if (((((MinigameModelSlot *)D_87F119DC)->unk_10.x > 0.0f) ? ((MinigameModelSlot *)D_87F119DC)->unk_10.x : -((MinigameModelSlot *)D_87F119DC)->unk_10.x) > 15.0f) {
+        ((MinigameModelSlot *)D_87F119DC)->unk_10.x = ((((MinigameModelSlot *)D_87F119DC)->unk_10.x > 0.0f) ? 1.0f : -1.0f) * 15.0f;
     }
-    if (*(f32 *)((u8 *)D_87F119DC + 0x14) > 15.0f) {
-        *(f32 *)((u8 *)D_87F119DC + 0x14) -= *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9784);
+    if (((MinigameModelSlot *)D_87F119DC)->unk_10.y > 15.0f) {
+        ((MinigameModelSlot *)D_87F119DC)->unk_10.y -= *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9784);
     }
-    if (*(f32 *)((u8 *)D_87F119DC + 0x14) < -15.0f) {
-        *(f32 *)((u8 *)D_87F119DC + 0x14) += *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9784);
+    if (((MinigameModelSlot *)D_87F119DC)->unk_10.y < -15.0f) {
+        ((MinigameModelSlot *)D_87F119DC)->unk_10.y += *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9784);
     }
 }
 
@@ -924,8 +925,8 @@ void func_861024C8(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4) {
     }
     if (arg3 > 0.0f) {
         func_861021A8(&arg1, &arg2);
-        arg1 += ((*(f32 *)((u8 *)arg0 + 0xC) * arg3) / 5.0f) - *(f32 *)((u8 *)D_87F119DC + 0x10);
-        arg2 += ((*(f32 *)((u8 *)arg0 + 0x10) * arg3) / 5.0f) - *(f32 *)((u8 *)D_87F119DC + 0x14);
+        arg1 += ((*(f32 *)((u8 *)arg0 + 0xC) * arg3) / 5.0f) - ((MinigameModelSlot *)D_87F119DC)->unk_10.x;
+        arg2 += ((*(f32 *)((u8 *)arg0 + 0x10) * arg3) / 5.0f) - ((MinigameModelSlot *)D_87F119DC)->unk_10.y;
         func_86101E04(arg1, arg2, arg4);
         func_861023D4();
         return;
@@ -977,9 +978,9 @@ void func_86102720(void *arg0, void *arg1, f32 arg2) {
                      dy * (700.0f * (0.04f * *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9768))) * arg2) -
                     *(f32 *)((u8 *)*(s32 *)arg0 + 0x4C);
             velX = (64.0f * *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9790)) * (velX > 0.0f ? 1.0f : -1.0f);
-            *(f32 *)((u8 *)D_87F119DC + 0x10) += velX;
+            ((MinigameModelSlot *)D_87F119DC)->unk_10.x += velX;
             if (velY > 0.0f) {
-                *(f32 *)((u8 *)D_87F119DC + 0x14) += *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9784);
+                ((MinigameModelSlot *)D_87F119DC)->unk_10.y += *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9784);
             }
             func_861023D4();
         }
@@ -1018,9 +1019,9 @@ void func_86102908(void *arg0, void *arg1) {
                 if (64.0f * *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9790) < ((stepX > 0.0f) ? stepX : -stepX)) {
                     stepX = (64.0f * *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9790)) * ((stepX > 0.0f) ? 1.0f : -1.0f);
                 }
-                *(f32 *)((u8 *)D_87F119DC + 0x10) += stepX;
+                ((MinigameModelSlot *)D_87F119DC)->unk_10.x += stepX;
                 if (stepY > 0.0f) {
-                    *(f32 *)((u8 *)D_87F119DC + 0x14) += *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9784);
+                    ((MinigameModelSlot *)D_87F119DC)->unk_10.y += *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9784);
                 }
                 func_861023D4();
             }
@@ -1034,21 +1035,21 @@ void func_86102908(void *arg0, void *arg1) {
 
 extern void *D_87F119DC;
 void func_86102B30(void *arg0, f32 *arg1, f32 *arg2) {
-    *arg1 = *(f32 *)((u8 *)arg0 + 0x18) - *(f32 *)((u8 *)D_87F119DC + 0x48);
-    *arg2 = *(f32 *)((u8 *)arg0 + 0x1C) - *(f32 *)((u8 *)D_87F119DC + 0x4C);
+    *arg1 = *(f32 *)((u8 *)arg0 + 0x18) - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x;
+    *arg2 = *(f32 *)((u8 *)arg0 + 0x1C) - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y;
 }
 
 void func_86102B64(void *arg0, f32 *arg1, f32 *arg2) {
     f32 temp_fv0;
     f32 temp_fv0_2;
 
-    temp_fv0 = (*(f32 *)((u8 *)(D_87F119DC) + (0x48)));
+    temp_fv0 = (((MinigameModelSlot *)D_87F119DC)->model.unk_024.x);
     if (temp_fv0 < -158.62593f) {
         *arg1 = -158.62593f - temp_fv0;
     } else {
         *arg1 = (*(f32 *)((u8 *)(arg0) + (0x18))) - temp_fv0;
     }
-    temp_fv0_2 = (*(f32 *)((u8 *)(D_87F119DC) + (0x4C)));
+    temp_fv0_2 = (((MinigameModelSlot *)D_87F119DC)->model.unk_024.y);
     if (temp_fv0_2 < -127.32945f) {
         *arg2 = -127.32945f - temp_fv0_2;
         return;
@@ -1092,7 +1093,7 @@ s32 func_86102C08(void *arg0, s32 arg1) {
     } else {
         func_86102B64(arg0, &x_delta, &y_delta);
     }
-    temp_fv0 = *(f32 *)((u8 *)D_87F119DC + 0x48);
+    temp_fv0 = ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x;
     temp_fv1 = *(f32 *)((u8 *)arg0 + 0x18);
     dx = (temp_fv0 < temp_fv1) ? temp_fv1 - temp_fv0 : -(temp_fv1 - temp_fv0);
     // FAKE: the comma expression schedules the 0.04f rodata load before the
@@ -1100,7 +1101,7 @@ s32 func_86102C08(void *arg0, s32 arg1) {
     // without it. The same expression appears in func_86105204 in this file.
     limit = (0.04f * *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9768)) * (0, 700.0f);
     if (dx < limit) {
-        temp_fv0 = *(f32 *)((u8 *)D_87F119DC + 0x4C);
+        temp_fv0 = ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y;
         temp_fv1_2 = *(f32 *)((u8 *)arg0 + 0x1C);
         dy = (temp_fv0 < temp_fv1_2) ? temp_fv1_2 - temp_fv0 : -(temp_fv1_2 - temp_fv0);
         if (dy < limit) {
@@ -1175,8 +1176,8 @@ void func_86102D50(void *arg0) {
 extern void * D_87F119DC;
 s32 func_86102E8C(void *arg0) {
     u16 result = 0;
-    f32 before_x = *(f32 *)((u8 *)D_87F119DC + 0x10);
-    f32 before_y = *(f32 *)((u8 *)D_87F119DC + 0x14);
+    f32 before_x = ((MinigameModelSlot *)D_87F119DC)->unk_10.x;
+    f32 before_y = ((MinigameModelSlot *)D_87F119DC)->unk_10.y;
     s32 flags = *(s32 *)((u8 *)arg0 + 8);
     if (flags & 4) { func_86102720(arg0, func_86102D50, 12.0f); }
     else if (flags & 0x2000) { func_86102720(arg0, func_86102D50, 7.0f); }
@@ -1184,10 +1185,10 @@ s32 func_86102E8C(void *arg0) {
     else if (flags & 0x1000) { func_86102C08(arg0, 0); }
     else if (flags & 1) { func_86102C08(arg0, 1); }
     else { func_86102D50(arg0); }
-    if (*(f32 *)((u8 *)D_87F119DC + 0x10) < before_x) { result = 0x200; }
-    else if (before_x < *(f32 *)((u8 *)D_87F119DC + 0x10)) { result = 0x100; }
-    if (before_y <= *(f32 *)((u8 *)D_87F119DC + 0x14)) {
-        if (*(s16 *)((u8 *)arg0 + 0x26) & 0x8000) *(f32 *)((u8 *)D_87F119DC + 0x14) = before_y;
+    if (((MinigameModelSlot *)D_87F119DC)->unk_10.x < before_x) { result = 0x200; }
+    else if (before_x < ((MinigameModelSlot *)D_87F119DC)->unk_10.x) { result = 0x100; }
+    if (before_y <= ((MinigameModelSlot *)D_87F119DC)->unk_10.y) {
+        if (*(s16 *)((u8 *)arg0 + 0x26) & 0x8000) ((MinigameModelSlot *)D_87F119DC)->unk_10.y = before_y;
         else result |= 0x8000;
     }
     return result;
@@ -1198,32 +1199,32 @@ void func_86102FF0(void) {
     f32 y;
     f32 ratio;
 
-    ModelAnim_SetSpeed((u8 *)D_87F119DC + 36, 0x10000);
-    if (*(s32 *)((u8 *)D_87F119DC + 12) & 0x01000000) {
-        ModelAnim_SetAnimation((u8 *)D_87F119DC + 36, 4);
-        if (ModelAnim_IsFinished((u8 *)D_87F119DC + 36)) {
-            *(s32 *)((u8 *)D_87F119DC + 12) &= 0xFEFFFFFF;
-            ModelAnim_SetAnimation((u8 *)D_87F119DC + 36, 1);
+    ModelAnim_SetSpeed(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 0x10000);
+    if (((MinigameModelSlot *)D_87F119DC)->flags & 0x01000000) {
+        ModelAnim_SetAnimation(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 4);
+        if (ModelAnim_IsFinished((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00)) {
+            ((MinigameModelSlot *)D_87F119DC)->flags &= 0xFEFFFFFF;
+            ModelAnim_SetAnimation(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 1);
         }
-    } else if (*(s32 *)((u8 *)D_87F119DC + 12) & 0x80000000) {
+    } else if (((MinigameModelSlot *)D_87F119DC)->flags & 0x80000000) {
         speed = 1.0f;
-        if (*(s32 *)((u8 *)D_87F119DC + 28) >= 9) {
-            *(s32 *)((u8 *)D_87F119DC + 12) &= 0x7FFFFFFF;
+        if (((MinigameModelSlot *)D_87F119DC)->frames >= 9) {
+            ((MinigameModelSlot *)D_87F119DC)->flags &= 0x7FFFFFFF;
         }
-        if ((*(s32 *)((u8 *)D_87F119DC + 108) >> 16) == 0) {
+        if ((((MinigameModelSlot *)D_87F119DC)->model.unk_040.unk_08 >> 16) == 0) {
             func_861000B8(D_87F119DC, 3843);
         }
-        y = *(f32 *)((u8 *)D_87F119DC + 20);
+        y = ((MinigameModelSlot *)D_87F119DC)->unk_10.y;
         if (y > 0.0f) {
             ratio = y / 15.0f;
             speed += 2.0f * ratio;
         }
-        ModelAnim_SetSpeed((u8 *)D_87F119DC + 36, (s32)(speed * 65535.0f));
-    } else if (*(s32 *)((u8 *)D_87F119DC + 12) & 0x40000000) {
-        ModelAnim_SetAnimation((u8 *)D_87F119DC + 36, 5);
+        ModelAnim_SetSpeed(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), (s32)(speed * 65535.0f));
+    } else if (((MinigameModelSlot *)D_87F119DC)->flags & 0x40000000) {
+        ModelAnim_SetAnimation(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 5);
     } else {
-        ModelAnim_SetAnimation((u8 *)D_87F119DC + 36, 2);
-        if ((*(s32 *)((u8 *)D_87F119DC + 108) >> 16) == 0) {
+        ModelAnim_SetAnimation(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 2);
+        if ((((MinigameModelSlot *)D_87F119DC)->model.unk_040.unk_08 >> 16) == 0) {
             func_861000B8(D_87F119DC, 3843);
         }
     }
@@ -1251,7 +1252,7 @@ s32 func_8610320C(void) {
     u16 buttons;
     u8 *controller;
 
-    controller = ((u8 *)D_800CE060) + *(s32 *)((u8 *)D_87F119DC + 0x20) * 0x28;
+    controller = ((u8 *)D_800CE060) + ((MinigameModelSlot *)D_87F119DC)->dataIndex * 0x28;
     result = 0;
     buttons = *(u16 *)(controller + 6);
     if (buttons & 0x300) {
@@ -1265,7 +1266,7 @@ s32 func_8610320C(void) {
             movement = -64.0f;
         }
     }
-    *(f32 *)((u8 *)D_87F119DC + 0x10) += movement * *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9790);
+    ((MinigameModelSlot *)D_87F119DC)->unk_10.x += movement * *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9790);
     switch (*(u8 *)((u8 *)(u32)D_8610AD20 + 0x9780)) {
     case 1:
         pressed = *(u16 *)(controller + 6) & 0x8000;
@@ -1276,7 +1277,7 @@ s32 func_8610320C(void) {
     }
     if (pressed != 0) {
         result = 0x8000;
-        *(f32 *)((u8 *)D_87F119DC + 0x14) += *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9784);
+        ((MinigameModelSlot *)D_87F119DC)->unk_10.y += *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9784);
     }
     if (movement > 0.0f) {
         result |= 0x100;
@@ -1352,31 +1353,31 @@ void func_8610362C(void) {
     f32 scaled;
     f32 scale;
 
-    entry = (u8 *)&((C8610 *)D_8610AD20)->entries[*(u32 *)((u8 *)D_87F119DC + 0x20)];
-    obj = (u8 *)D_87F119DC + 0x24;
+    entry = (u8 *)&((C8610 *)D_8610AD20)->entries[((MinigameModelSlot *)D_87F119DC)->dataIndex];
+    obj = ((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00);
     scale = 0.97f;
-    *(f32 *)((u8 *)D_87F119DC + 0x10) *= scale;
-    *(f32 *)((u8 *)D_87F119DC + 0x14) *= scale;
-    *(f32 *)((u8 *)D_87F119DC + 0x14) += *(f32 *)((u8 *)D_8610AD20 + 0x97CC);
-    if (*(u8 *)(**(u8 ***)&D_8610AD20 + 0x2180) != 4 && (*(s32 *)((u8 *)D_87F119DC + 0xC) << 3) < 0) {
+    ((MinigameModelSlot *)D_87F119DC)->unk_10.x *= scale;
+    ((MinigameModelSlot *)D_87F119DC)->unk_10.y *= scale;
+    ((MinigameModelSlot *)D_87F119DC)->unk_10.y += *(f32 *)((u8 *)D_8610AD20 + 0x97CC);
+    if (*(u8 *)(**(u8 ***)&D_8610AD20 + 0x2180) != 4 && (((MinigameModelSlot *)D_87F119DC)->flags << 3) < 0) {
         v = ret = func_8610320C();
     } else {
-        v = ret = func_86102E8C(&(*(C8610 **)&D_8610AD20)->entries[*(u32 *)((u8 *)D_87F119DC + 0x20)]);
+        v = ret = func_86102E8C(&(*(C8610 **)&D_8610AD20)->entries[((MinigameModelSlot *)D_87F119DC)->dataIndex]);
     }
     if ((s32)v) {} // FAKE: moves the cvt(v) spill temp to retail's stack slot (28(sp)).
     if (ret & 0x8000) {
         func_86100E20(D_87F119DC, 0x80000000);
     }
-    if (*(s32 *)((u8 *)D_87F119DC + 0xC) & 0x40000000) {
-        if (*(s32 *)((u8 *)D_87F119DC + 0x1C) >= 0x1A) {
-            *(s32 *)((u8 *)D_87F119DC + 0xC) &= ~0x40000000;
-            *(s32 *)((u8 *)D_87F119DC + 0xC4) = -0xA1;
+    if (((MinigameModelSlot *)D_87F119DC)->flags & 0x40000000) {
+        if (((MinigameModelSlot *)D_87F119DC)->frames >= 0x1A) {
+            ((MinigameModelSlot *)D_87F119DC)->flags &= ~0x40000000;
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.rgba = -0xA1;
         } else {
             *(s16 *)(obj + 0x20) = 0x3FFF;
-            *(u8 *)((u8 *)D_87F119DC + 0xC4) = 0xFF;
-            *(u8 *)((u8 *)D_87F119DC + 0xC5) = 0xFF;
-            *(u8 *)((u8 *)D_87F119DC + 0xC6) = 0xFF;
-            *(u8 *)((u8 *)D_87F119DC + 0xC7) -= 0x2F;
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.r = 0xFF;
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.g = 0xFF;
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.b = 0xFF;
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.a -= 0x2F;
             func_86103384();
         }
     } else {
@@ -1390,7 +1391,7 @@ void func_8610362C(void) {
         } else if ((v & 0x200) != 0) {
             entry[0x24] = 1;
         } else {
-            f32 x = *(f32 *)((u8 *)D_87F119DC + 0x10);
+            f32 x = ((MinigameModelSlot *)D_87F119DC)->unk_10.x;
             if (((x > 0.0f) ? x : -x) < 1.0f) {
                 entry[0x24] = 0;
             }
@@ -1407,38 +1408,38 @@ void func_8610362C(void) {
         } else {
             *(s16 *)(obj + 0x20) = (s16)(scaled - 0.5f);
         }
-        if (*(u8 *)((u8 *)D_87F119DC + 0xC7) >= 8) {
-            *(u8 *)((u8 *)D_87F119DC + 0xC7) -= 7;
+        if (((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.a >= 8) {
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.a -= 7;
         } else {
-            *(u8 *)((u8 *)D_87F119DC + 0xC7) = 0;
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.a = 0;
         }
-        scaled = sqrtf(*(f32 *)((u8 *)D_87F119DC + 0x18) * *(f32 *)((u8 *)D_87F119DC + 0x18) + (*(f32 *)((u8 *)D_87F119DC + 0x14) * *(f32 *)((u8 *)D_87F119DC + 0x14) + *(f32 *)((u8 *)D_87F119DC + 0x10) * *(f32 *)((u8 *)D_87F119DC + 0x10)));
+        scaled = sqrtf(((MinigameModelSlot *)D_87F119DC)->unk_10.z * ((MinigameModelSlot *)D_87F119DC)->unk_10.z + (((MinigameModelSlot *)D_87F119DC)->unk_10.y * ((MinigameModelSlot *)D_87F119DC)->unk_10.y + ((MinigameModelSlot *)D_87F119DC)->unk_10.x * ((MinigameModelSlot *)D_87F119DC)->unk_10.x));
         if (sqrtf(450.0f) * 0.7f < scaled) {
-            *(s32 *)((u8 *)D_87F119DC + 0xC) |= 0x20000;
-            switch (*(s32 *)((u8 *)D_87F119DC + 0x20)) {
+            ((MinigameModelSlot *)D_87F119DC)->flags |= 0x20000;
+            switch (((MinigameModelSlot *)D_87F119DC)->dataIndex) {
             case 0:
-                *(s32 *)((u8 *)D_87F119DC + 0xC4) = 0xC8C8FFD2;
+                ((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.rgba = 0xC8C8FFD2;
                 break;
             case 1:
-                *(s32 *)((u8 *)D_87F119DC + 0xC4) = 0x96DC96BE;
+                ((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.rgba = 0x96DC96BE;
                 break;
             case 2:
-                *(s32 *)((u8 *)D_87F119DC + 0xC4) = 0xFF9696BE;
+                ((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.rgba = 0xFF9696BE;
                 break;
             case 3:
-                *(s32 *)((u8 *)D_87F119DC + 0xC4) = 0xFFFF64BE;
+                ((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.rgba = 0xFFFF64BE;
                 break;
             }
         } else {
-            if (*(u8 *)((u8 *)D_87F119DC + 0xC7) > 0x40) {
-                *(u8 *)((u8 *)D_87F119DC + 0xC7) -= 0x40;
+            if (((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.a > 0x40) {
+                ((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.a -= 0x40;
             }
-            *(s32 *)((u8 *)D_87F119DC + 0xC) &= ~0x20000;
+            ((MinigameModelSlot *)D_87F119DC)->flags &= ~0x20000;
         }
     }
-    *(f32 *)(obj + 0x24) += *(f32 *)((u8 *)D_87F119DC + 0x10);
-    *(f32 *)(obj + 0x28) += *(f32 *)((u8 *)D_87F119DC + 0x14);
-    *(f32 *)(obj + 0x2C) += *(f32 *)((u8 *)D_87F119DC + 0x18);
+    *(f32 *)(obj + 0x24) += ((MinigameModelSlot *)D_87F119DC)->unk_10.x;
+    *(f32 *)(obj + 0x28) += ((MinigameModelSlot *)D_87F119DC)->unk_10.y;
+    *(f32 *)(obj + 0x2C) += ((MinigameModelSlot *)D_87F119DC)->unk_10.z;
     func_86103194();
     func_86100DA8(D_87F119DC);
     func_86100BE0(D_87F119DC);
@@ -1448,16 +1449,16 @@ void func_8610362C(void) {
 
 extern void * D_87F119DC;
 void func_86103B74(void) {
-    void *temp_v1 = (void *)((u8 *)D_87F119DC + 0x24);
-    *(f32 *)((u8 *)D_87F119DC + 0x14) += *(f32 *)((u8 *)(u32)D_8610AD20 + 0x97CC);
+    void *temp_v1 = (void *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00;
+    ((MinigameModelSlot *)D_87F119DC)->unk_10.y += *(f32 *)((u8 *)(u32)D_8610AD20 + 0x97CC);
     func_86100DA8(D_87F119DC);
     { f32 scale = 0.97f;
-      *(f32 *)((u8 *)temp_v1 + 0x24) += *(f32 *)((u8 *)D_87F119DC + 0x10);
-      *(f32 *)((u8 *)temp_v1 + 0x28) += *(f32 *)((u8 *)D_87F119DC + 0x14);
-      *(f32 *)((u8 *)temp_v1 + 0x2C) += *(f32 *)((u8 *)D_87F119DC + 0x18);
-      *(f32 *)((u8 *)D_87F119DC + 0x10) *= scale;
-      *(f32 *)((u8 *)D_87F119DC + 0x14) *= scale;
-      *(f32 *)((u8 *)D_87F119DC + 0x18) *= scale;
+      *(f32 *)((u8 *)temp_v1 + 0x24) += ((MinigameModelSlot *)D_87F119DC)->unk_10.x;
+      *(f32 *)((u8 *)temp_v1 + 0x28) += ((MinigameModelSlot *)D_87F119DC)->unk_10.y;
+      *(f32 *)((u8 *)temp_v1 + 0x2C) += ((MinigameModelSlot *)D_87F119DC)->unk_10.z;
+      ((MinigameModelSlot *)D_87F119DC)->unk_10.x *= scale;
+      ((MinigameModelSlot *)D_87F119DC)->unk_10.y *= scale;
+      ((MinigameModelSlot *)D_87F119DC)->unk_10.z *= scale;
     }
 }
 
@@ -1471,75 +1472,75 @@ void func_86103C48(void) {
     f32 x_delta;
     f32 y_delta;
 
-    model = (u8 *)D_87F119DC + 36;
-    node = ((u8 (*)[44])(u32)D_8610AD20)[*(s32 *)((u8 *)D_87F119DC + 32)] + 36320;
-    *((u8 *)D_87F119DC + 199) = 0;
+    model = ((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00);
+    node = ((u8 (*)[44])(u32)D_8610AD20)[((MinigameModelSlot *)D_87F119DC)->dataIndex] + 36320;
+    *(u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.a = 0;
     func_86103B74();
-    if (*(s32 *)((u8 *)D_87F119DC + 12) & 0x400000) {
+    if (((MinigameModelSlot *)D_87F119DC)->flags & 0x400000) {
         f32 scale;
-        entry = *(s32 *)((u8 *)D_87F119DC + 32) * 24 + *(u8 **)((u8 *)(u32)D_8610AD20 + 36848);
+        entry = ((MinigameModelSlot *)D_87F119DC)->dataIndex * 24 + *(u8 **)((u8 *)(u32)D_8610AD20 + 36848);
         *(f32 *)(entry + 8) += (700.0f * (0.04f * *(f32 *)((u8 *)(u32)D_8610AD20 + 38760))) * 0.015f;
-        duration = (*(s32 *)((u8 *)D_87F119DC + 12) & 0x100000) ? 30 : 15;
-        if (*(s32 *)((u8 *)D_87F119DC + 28) < 3 || *(f32 *)((u8 *)D_87F119DC + 16) > 0.0) {
-            *(f32 *)((u8 *)D_87F119DC + 16) -= 64.0f * (0.025f + ((f32)func_8003570C() / 4294967296.0f) * 0.05f);
+        duration = (((MinigameModelSlot *)D_87F119DC)->flags & 0x100000) ? 30 : 15;
+        if (((MinigameModelSlot *)D_87F119DC)->frames < 3 || ((MinigameModelSlot *)D_87F119DC)->unk_10.x > 0.0) {
+            ((MinigameModelSlot *)D_87F119DC)->unk_10.x -= 64.0f * (0.025f + ((f32)func_8003570C() / 4294967296.0f) * 0.05f);
         }
-        if (*(f32 *)((u8 *)D_87F119DC + 76) < -104.5001831f) {
-            *(f32 *)((u8 *)D_87F119DC + 20) += ((f32)func_8003570C() / 4294967296.0f) * 9.0f;
+        if (((MinigameModelSlot *)D_87F119DC)->model.unk_024.y < -104.5001831f) {
+            ((MinigameModelSlot *)D_87F119DC)->unk_10.y += ((f32)func_8003570C() / 4294967296.0f) * 9.0f;
         } else {
             random = -*(f32 *)((u8 *)(u32)D_8610AD20 + 38860);
-            if (*(f32 *)((u8 *)D_87F119DC + 20) < random) *(f32 *)((u8 *)D_87F119DC + 20) = random;
+            if (((MinigameModelSlot *)D_87F119DC)->unk_10.y < random) ((MinigameModelSlot *)D_87F119DC)->unk_10.y = random;
         }
         random = (f32)func_8003570C() / 4294967296.0f;
-        *(f32 *)((u8 *)D_87F119DC + 72) += ((random + random - 1.0f) * (700.0f * (0.04f * *(f32 *)((u8 *)(u32)D_8610AD20 + 38760)))) * 0.1f;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x += ((random + random - 1.0f) * (700.0f * (0.04f * *(f32 *)((u8 *)(u32)D_8610AD20 + 38760)))) * 0.1f;
         random = (f32)func_8003570C() / 4294967296.0f;
-        *(f32 *)((u8 *)D_87F119DC + 76) += ((random + random - 1.0f) * (700.0f * (0.04f * *(f32 *)((u8 *)(u32)D_8610AD20 + 38760)))) * 0.1f;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y += ((random + random - 1.0f) * (700.0f * (0.04f * *(f32 *)((u8 *)(u32)D_8610AD20 + 38760)))) * 0.1f;
         func_86100DA8(D_87F119DC);
         scale = 0.04f;
         scale *= *(f32 *)((u8 *)(u32)D_8610AD20 + 38760);
-        if (*(f32 *)((u8 *)D_87F119DC + 84) < scale * 1.25f) {
-            *(f32 *)((u8 *)D_87F119DC + 84) += scale * 0.1f;
-            *(f32 *)((u8 *)D_87F119DC + 88) = *(f32 *)((u8 *)D_87F119DC + 92) = *(f32 *)((u8 *)D_87F119DC + 84);
-            entry = *(s32 *)((u8 *)D_87F119DC + 32) * 24 + *(u8 **)((u8 *)(u32)D_8610AD20 + 36848);
+        if (((MinigameModelSlot *)D_87F119DC)->model.unk_030.x < scale * 1.25f) {
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_030.x += scale * 0.1f;
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_030.y = ((MinigameModelSlot *)D_87F119DC)->model.unk_030.z = ((MinigameModelSlot *)D_87F119DC)->model.unk_030.x;
+            entry = ((MinigameModelSlot *)D_87F119DC)->dataIndex * 24 + *(u8 **)((u8 *)(u32)D_8610AD20 + 36848);
             *(f32 *)(entry + 4) = 0.0f;
             scale = 0.04f;
             scale *= *(f32 *)((u8 *)(u32)D_8610AD20 + 38760);
-            *(f32 *)(entry + 8) = ((*(f32 *)((u8 *)D_87F119DC + 84) / scale) * (700.0f * scale)) * 1.9f;
+            *(f32 *)(entry + 8) = ((((MinigameModelSlot *)D_87F119DC)->model.unk_030.x / scale) * (700.0f * scale)) * 1.9f;
             *(f32 *)(entry + 12) = 0.0f;
         }
-        if (duration < *(s32 *)((u8 *)D_87F119DC + 28)) {
-            *(s32 *)((u8 *)D_87F119DC + 12) &= ~0x400000;
-            if (*(s32 *)((u8 *)D_87F119DC + 12) & 0x100000) {
+        if (duration < ((MinigameModelSlot *)D_87F119DC)->frames) {
+            ((MinigameModelSlot *)D_87F119DC)->flags &= ~0x400000;
+            if (((MinigameModelSlot *)D_87F119DC)->flags & 0x100000) {
                 ModelAnim_SetAnimation(model, 6);
                 ModelAnim_SetFrame(model, func_8003570C() % 26);
             }
         }
         *(s16 *)(model + 32) = 16383;
-    } else if ((*(s32 *)((u8 *)D_87F119DC + 12) & 0x100000) && !(*(s32 *)((u8 *)D_87F119DC + 12) & 0x800000)) {
+    } else if ((((MinigameModelSlot *)D_87F119DC)->flags & 0x100000) && !(((MinigameModelSlot *)D_87F119DC)->flags & 0x800000)) {
         func_86102B30(node, &x_delta, &y_delta);
         x_delta *= 0.025f;
         y_delta *= 0.025f;
-        if ((((*(f32 *)((u8 *)D_87F119DC + 72) < *(f32 *)(node + 24)) ? (*(f32 *)(node + 24) - *(f32 *)((u8 *)D_87F119DC + 72)) : -(*(f32 *)(node + 24) - *(f32 *)((u8 *)D_87F119DC + 72))) < ((0.04f * *(f32 *)((u8 *)(u32)D_8610AD20 + 38760)) * (0, 700.0f)) * 4.0f)
-         && (((*(f32 *)((u8 *)D_87F119DC + 76) < *(f32 *)(node + 28)) ? (*(f32 *)(node + 28) - *(f32 *)((u8 *)D_87F119DC + 76)) : -(*(f32 *)(node + 28) - *(f32 *)((u8 *)D_87F119DC + 76))) < ((0.04f * *(f32 *)((u8 *)(u32)D_8610AD20 + 38760)) * (0, 700.0f)) * 4.0f)) {
+        if ((((((MinigameModelSlot *)D_87F119DC)->model.unk_024.x < *(f32 *)(node + 24)) ? (*(f32 *)(node + 24) - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x) : -(*(f32 *)(node + 24) - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x)) < ((0.04f * *(f32 *)((u8 *)(u32)D_8610AD20 + 38760)) * (0, 700.0f)) * 4.0f)
+         && (((((MinigameModelSlot *)D_87F119DC)->model.unk_024.y < *(f32 *)(node + 28)) ? (*(f32 *)(node + 28) - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y) : -(*(f32 *)(node + 28) - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y)) < ((0.04f * *(f32 *)((u8 *)(u32)D_8610AD20 + 38760)) * (0, 700.0f)) * 4.0f)) {
             func_86104BEC(node);
         }
         if (64.0f * *(f32 *)((u8 *)(u32)D_8610AD20 + 38800) < ((x_delta > 0.0f) ? x_delta : -x_delta)) x_delta = (64.0f * *(f32 *)((u8 *)(u32)D_8610AD20 + 38800)) * ((x_delta > 0.0f) ? 1.0f : -1.0f);
-        *(f32 *)((u8 *)D_87F119DC + 16) += x_delta;
+        ((MinigameModelSlot *)D_87F119DC)->unk_10.x += x_delta;
         if (9.0f < ((y_delta > 0.0f) ? y_delta : -y_delta)) y_delta = ((y_delta > 0.0f) ? 1.0f : -1.0f) * 9.0f;
-        *(f32 *)((u8 *)D_87F119DC + 20) += y_delta;
-        *(f32 *)((u8 *)D_87F119DC + 20) -= *(f32 *)((u8 *)(u32)D_8610AD20 + 38860);
+        ((MinigameModelSlot *)D_87F119DC)->unk_10.y += y_delta;
+        ((MinigameModelSlot *)D_87F119DC)->unk_10.y -= *(f32 *)((u8 *)(u32)D_8610AD20 + 38860);
     } else {
-        entry = ((u8 (*)[396])*(u8 **)((u8 *)(u32)D_8610AD20 + 36844))[*(s32 *)((u8 *)D_87F119DC + 32)];
+        entry = ((u8 (*)[396])*(u8 **)((u8 *)(u32)D_8610AD20 + 36844))[((MinigameModelSlot *)D_87F119DC)->dataIndex];
         *(u32 *)(entry + 12) |= 0x10000000;
-        ModelAnim_SetSpeed((u8 *)D_87F119DC + 36, 65536);
+        ModelAnim_SetSpeed(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 65536);
         random = *(f32 *)((u8 *)(u32)D_8610AD20 + 38860);
-        *(f32 *)((u8 *)D_87F119DC + 20) += random + random;
-        if (*(s32 *)((u8 *)D_87F119DC + 12) & 0x200000) {
+        ((MinigameModelSlot *)D_87F119DC)->unk_10.y += random + random;
+        if (((MinigameModelSlot *)D_87F119DC)->flags & 0x200000) {
             if (-192.9234314f < *(f32 *)(model + 40)) *(f32 *)(model + 40) = -192.9234314f;
-            *(f32 *)((u8 *)D_87F119DC + 16) *= 0.7f;
+            ((MinigameModelSlot *)D_87F119DC)->unk_10.x *= 0.7f;
         } else if (*(f32 *)(model + 40) < -192.9234314f) {
             *(f32 *)(model + 40) = -192.9234314f;
-            if (!(*(s32 *)((u8 *)D_87F119DC + 12) & 0x200000)) {
-                *(s32 *)((u8 *)D_87F119DC + 12) |= 0x200000;
+            if (!(((MinigameModelSlot *)D_87F119DC)->flags & 0x200000)) {
+                ((MinigameModelSlot *)D_87F119DC)->flags |= 0x200000;
                 *(s16 *)(model + 32) = (s16)(func_8003570C() & 0xFFFF);
             }
             ModelAnim_SetAnimation(model, 9);
@@ -1551,7 +1552,7 @@ void func_86103C48(void) {
         func_86100874();
     }
     func_86103194();
-    if (*(s32 *)((u8 *)D_87F119DC + 12) & 0x500000) func_86100BE0(D_87F119DC);
+    if (((MinigameModelSlot *)D_87F119DC)->flags & 0x500000) func_86100BE0(D_87F119DC);
     else func_86100CFC(D_87F119DC);
 }
 /* mkdraft:func_861044EC begin */
@@ -1567,40 +1568,40 @@ s32 func_861044EC(void *arg0) {
     f32 scaled;
 
     result = 0;
-    delta = (*(f32 *)((u8 *)arg0 + 0x18) > *(f32 *)((u8 *)D_87F119DC + 0x48)) ? (*(f32 *)((u8 *)arg0 + 0x18) - *(f32 *)((u8 *)D_87F119DC + 0x48)) : -(*(f32 *)((u8 *)arg0 + 0x18) - *(f32 *)((u8 *)D_87F119DC + 0x48));
+    delta = (*(f32 *)((u8 *)arg0 + 0x18) > ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x) ? (*(f32 *)((u8 *)arg0 + 0x18) - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x) : -(*(f32 *)((u8 *)arg0 + 0x18) - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x);
     // FAKE: `(0, 700.0f)` is the comma operator: it evaluates to 700.0f and emits nothing, but
     // it forces IDO to compute the 0.04f*D[0x9768] product first and pass it to mul.s as the
     // multiplier (without it: differ 565 / 184).
     limit = (0.04f * *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9768)) * (0, 700.0f);
     if ((delta < limit)
-        && (((*(f32 *)((u8 *)arg0 + 0x1C) > *(f32 *)((u8 *)D_87F119DC + 0x4C)) ? (*(f32 *)((u8 *)arg0 + 0x1C) - *(f32 *)((u8 *)D_87F119DC + 0x4C)) : -(*(f32 *)((u8 *)arg0 + 0x1C) - *(f32 *)((u8 *)D_87F119DC + 0x4C))) < limit)
-        && (((*(f32 *)((u8 *)D_87F119DC + 0x18) > 0.0f) ? *(f32 *)((u8 *)D_87F119DC + 0x18) : -*(f32 *)((u8 *)D_87F119DC + 0x18)) < (limit * 0.25f))) {
-        *(f32 *)((u8 *)D_87F119DC + 0x18) = 0.0f;
-        *(f32 *)((u8 *)D_87F119DC + 0x50) = 0.0f;
+        && (((*(f32 *)((u8 *)arg0 + 0x1C) > ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y) ? (*(f32 *)((u8 *)arg0 + 0x1C) - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y) : -(*(f32 *)((u8 *)arg0 + 0x1C) - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y)) < limit)
+        && (((((MinigameModelSlot *)D_87F119DC)->unk_10.z > 0.0f) ? ((MinigameModelSlot *)D_87F119DC)->unk_10.z : -((MinigameModelSlot *)D_87F119DC)->unk_10.z) < (limit * 0.25f))) {
+        ((MinigameModelSlot *)D_87F119DC)->unk_10.z = 0.0f;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z = 0.0f;
         func_86102B30(arg0, &x_delta, &y_delta);
         func_86101E04(x_delta, y_delta, 0);
         func_861023D4();
         func_86103B74();
-        angle = (f32)*(s16 *)((u8 *)D_87F119DC + 0x44) * 0.005493248f;
+        angle = (f32)((MinigameModelSlot *)D_87F119DC)->model.unk_01E.y * 0.005493248f;
         if (((angle > 90.0f) ? (angle - 90.0f) : -(angle - 90.0f)) < 5.0f) {
             result = 1;
-            *(s16 *)((u8 *)D_87F119DC + 0x44) = 0x3FFF;
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_01E.y = 0x3FFF;
         } else {
             delta = ((angle >= 0.0f) && (angle <= 280.0f)) ? (90.0f - angle) : (450.0f - angle);
             angle += delta * 0.075f;
             scaled = angle * 182.04167f;
             if (scaled >= 0.0f) {
-                *(s16 *)((u8 *)D_87F119DC + 0x44) = (s16)(scaled + 0.5f);
+                ((MinigameModelSlot *)D_87F119DC)->model.unk_01E.y = (s16)(scaled + 0.5f);
             } else {
-                *(s16 *)((u8 *)D_87F119DC + 0x44) = (s16)(scaled - 0.5f);
+                ((MinigameModelSlot *)D_87F119DC)->model.unk_01E.y = (s16)(scaled - 0.5f);
             }
         }
     } else {
         func_86102B30(arg0, &x_delta, &y_delta);
-        *(s16 *)((u8 *)D_87F119DC + 0x44) = MathUtil_Atan2s(*(f32 *)((u8 *)D_87F119DC + 0x18), *(f32 *)((u8 *)D_87F119DC + 0x10));
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_01E.y = MathUtil_Atan2s(((MinigameModelSlot *)D_87F119DC)->unk_10.z, ((MinigameModelSlot *)D_87F119DC)->unk_10.x);
         func_86101E04(x_delta, y_delta, 0);
         func_861023D4();
-        *(f32 *)((u8 *)D_87F119DC + 0x18) = (*(f32 *)((u8 *)arg0 + 0x20) - *(f32 *)((u8 *)D_87F119DC + 0x50)) * 0.05f;
+        ((MinigameModelSlot *)D_87F119DC)->unk_10.z = (*(f32 *)((u8 *)arg0 + 0x20) - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z) * 0.05f;
         func_86103B74();
     }
     func_86102FF0();
@@ -1666,8 +1667,8 @@ void func_86104948(void) {
 void func_861049C0(void) {
     void **sp1C;
 
-    if (!(*(s32 *)((u8 *)D_87F119DC + 0xC) & 0x02000000)) {
-        sp1C = (void **)((*(u8 (**)[0x2C])&D_8610AD20)[*(s32 *)((u8 *)D_87F119DC + 0x20)] + 0x8DE0);
+    if (!(((MinigameModelSlot *)D_87F119DC)->flags & 0x02000000)) {
+        sp1C = (void **)((*(u8 (**)[0x2C])&D_8610AD20)[((MinigameModelSlot *)D_87F119DC)->dataIndex] + 0x8DE0);
         if (func_861044EC(sp1C) != 0) {
             func_861048FC(sp1C);
         }
@@ -1681,15 +1682,15 @@ void func_86104A3C(void) {
     case 3:
         func_861049C0();
         func_86102FF0();
-        *(f32 *)((u8 *)D_87F119DC + 0x54) =
-            *(f32 *)((u8 *)D_87F119DC + 0x58) =
-            *(f32 *)((u8 *)D_87F119DC + 0x5C) = *(f32 *)((u8 *)D_8610AD20 + 0x9768) * 0.04f;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.x =
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_030.y =
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_030.z = *(f32 *)((u8 *)D_8610AD20 + 0x9768) * 0.04f;
         break;
     case 4:
         func_8610362C();
-        *(f32 *)((u8 *)D_87F119DC + 0x54) =
-            *(f32 *)((u8 *)D_87F119DC + 0x58) =
-            *(f32 *)((u8 *)D_87F119DC + 0x5C) = *(f32 *)((u8 *)D_8610AD20 + 0x9768) * 0.04f;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.x =
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_030.y =
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_030.z = *(f32 *)((u8 *)D_8610AD20 + 0x9768) * 0.04f;
         break;
     case 5:
     case 6:
@@ -1711,7 +1712,7 @@ void func_86104BEC(void *arg0) {
     (*(f32 *)((u8 *)arg0 + 0x20)) = 0.0f;
 }
 
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
 extern void ModelAnim_SetAnimation(void *, s32);
@@ -1761,7 +1762,7 @@ void func_86104CAC(void) {
     }
 }
 
-extern void func_87F026E8(void *, void *); // PORT: void * where the definition takes a pointer
+/* PORT: func_87F026E8 is declared in port_types.h */ // PORT: void * where the definition takes a pointer
 
 void func_86105008(void) {
     s32 var_s0;
@@ -1789,8 +1790,8 @@ void func_86105070(void *arg0, f32 *arg1) {
 
 extern f32 D_80087E50[];
 void func_8610519C(void) {
-    (*(f32 *)((u8 *)(D_87F119DC) + (0x10))) = (f32) D_80087E50[(s32) (((*(s32 *)((u8 *)(D_87F119DC) + (0x1C))) * 0xFF) & 0xFFFF) >> 4];
-    (*(s16 *)((u8 *)(D_87F119DC) + (0x44))) = MathUtil_Atan2s((*(f32 *)((u8 *)(D_87F119DC) + (0x18))), (*(f32 *)((u8 *)(D_87F119DC) + (0x10))));
+    (((MinigameModelSlot *)D_87F119DC)->unk_10.x) = (f32) D_80087E50[(s32) (((((MinigameModelSlot *)D_87F119DC)->frames) * 0xFF) & 0xFFFF) >> 4];
+    (((MinigameModelSlot *)D_87F119DC)->model.unk_01E.y) = MathUtil_Atan2s((((MinigameModelSlot *)D_87F119DC)->unk_10.z), (((MinigameModelSlot *)D_87F119DC)->unk_10.x));
 }
 
 extern void func_800277C4(u16, u8, void *);
@@ -1811,39 +1812,39 @@ void func_86105204(void) {
     f32 limit;
     f32 dz;
 
-    target = *(Record86105204 **)((u8 *)D_87F119DC + 0x20);
-    delta.x = target->x - *(f32 *)((u8 *)D_87F119DC + 0x48);
-    delta.z = target->z - *(f32 *)((u8 *)D_87F119DC + 0x50);
+    target = ((MinigameModelSlot *)D_87F119DC)->data;
+    delta.x = target->x - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x;
+    delta.z = target->z - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z;
     // func_86101558 normalizes the x/z direction toward the target position.
     func_86101558(&delta.x, &delta.z);
     delta.z *= 6.0f;
-    if (*(f32 *)((u8 *)D_87F119DC + 0x4C) < target->y) {
+    if (((MinigameModelSlot *)D_87F119DC)->model.unk_024.y < target->y) {
         delta.y = 5.0f;
     } else {
         delta.y = 0.0f;
     }
     // Steer the actor's velocity (+0x10): the y bias of -1.0f sinks it when the
     // target is not above, and the position (+0x48) follows the new velocity.
-    *(f32 *)((u8 *)D_87F119DC + 0x10) += delta.x;
-    *(f32 *)((u8 *)D_87F119DC + 0x14) += delta.y - 1.0f;
-    *(f32 *)((u8 *)D_87F119DC + 0x18) += delta.z;
-    *(s16 *)((u8 *)D_87F119DC + 0x44) = MathUtil_Atan2s(*(f32 *)((u8 *)D_87F119DC + 0x18), *(f32 *)((u8 *)D_87F119DC + 0x10));
-    *(f32 *)((u8 *)D_87F119DC + 0x48) += *(f32 *)((u8 *)D_87F119DC + 0x10);
-    *(f32 *)((u8 *)D_87F119DC + 0x4C) += *(f32 *)((u8 *)D_87F119DC + 0x14);
-    *(f32 *)((u8 *)D_87F119DC + 0x50) += *(f32 *)((u8 *)D_87F119DC + 0x18);
-    dz = (target->x > *(f32 *)((u8 *)D_87F119DC + 0x48)) ? (target->x - *(f32 *)((u8 *)D_87F119DC + 0x48)) : -(target->x - *(f32 *)((u8 *)D_87F119DC + 0x48));
+    ((MinigameModelSlot *)D_87F119DC)->unk_10.x += delta.x;
+    ((MinigameModelSlot *)D_87F119DC)->unk_10.y += delta.y - 1.0f;
+    ((MinigameModelSlot *)D_87F119DC)->unk_10.z += delta.z;
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_01E.y = MathUtil_Atan2s(((MinigameModelSlot *)D_87F119DC)->unk_10.z, ((MinigameModelSlot *)D_87F119DC)->unk_10.x);
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x += ((MinigameModelSlot *)D_87F119DC)->unk_10.x;
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y += ((MinigameModelSlot *)D_87F119DC)->unk_10.y;
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z += ((MinigameModelSlot *)D_87F119DC)->unk_10.z;
+    dz = (target->x > ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x) ? (target->x - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x) : -(target->x - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x);
     // FAKE: the comma expression schedules the 0.04f load before the address
     // chain of D_8610AD20 + 0x9768; diff score 290 without it.
     limit = (0.04f * *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9768)) * (0, 700.0f) * 10.0f;
     if (dz < limit) {
-        if (((target->y > *(f32 *)((u8 *)D_87F119DC + 0x4C)) ? (target->y - *(f32 *)((u8 *)D_87F119DC + 0x4C)) : -(target->y - *(f32 *)((u8 *)D_87F119DC + 0x4C))) < limit) {
-            dz = (target->z > *(f32 *)((u8 *)D_87F119DC + 0x50)) ? (target->z - *(f32 *)((u8 *)D_87F119DC + 0x50)) : -(target->z - *(f32 *)((u8 *)D_87F119DC + 0x50));
+        if (((target->y > ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y) ? (target->y - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y) : -(target->y - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y)) < limit) {
+            dz = (target->z > ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z) ? (target->z - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z) : -(target->z - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z);
             if (dz < limit) {
                 func_86105070(D_87F119DC, (f32 *)target);
             }
         }
     }
-    if ((*(s32 *)((u8 *)D_87F119DC + 0x6C) >> 16) == 0) {
+    if ((((MinigameModelSlot *)D_87F119DC)->model.unk_040.unk_08 >> 16) == 0) {
         data[1] = 0;
         data[0] = 0;
         // The second argument is the record's index in the D_8610AD20 + 0x8DE0 array.
@@ -1864,7 +1865,7 @@ void func_861054B0(void) {
     }
 }
 
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
 extern void ModelAnim_SetAnimation(void *, s32);
@@ -1958,28 +1959,28 @@ void func_86105950(void) {
     s32 i;
 
     pool = (u8 *)(u32)D_8610AD20 + 0x8DE0;
-    record = *(u8 **)((u8 *)D_87F119DC + 0x20);
+    record = ((MinigameModelSlot *)D_87F119DC)->data;
     (*(s32 *)record) += 1;
-    *(f32 *)((u8 *)D_87F119DC + 0x48) += *(f32 *)((u32)D_8610AD20 + 0x9774);
-    *(f32 *)((u8 *)D_87F119DC + 0x4C) = *(f32 *)(record + 4) + (__sinf((f32)(*(s32 *)record) * 0.2094395012f) * 10.0f);
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x += *(f32 *)((u32)D_8610AD20 + 0x9774);
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y = *(f32 *)(record + 4) + (__sinf((f32)(*(s32 *)record) * 0.2094395012f) * 10.0f);
     for (i = 0; i < 4; i++) {
         func_861056C0(pool, D_87F119DC);
         pool += 44;
     }
-    if (*(f32 *)((u8 *)D_87F119DC + 0x48) < -464.8497925f) {
+    if (((MinigameModelSlot *)D_87F119DC)->model.unk_024.x < -464.8497925f) {
         func_87F026E8((s32)D_87F119D8, (s32)D_87F119DC);
     }
-    if (*(s32 *)((u8 *)D_87F119DC + 0xC) & 0x10000000) {
-        if (*(s32 *)((u8 *)D_87F119DC + 0x1C) >= 16) {
-            *(s32 *)((u8 *)D_87F119DC + 0xC) &= 0xEFFFFFFF;
+    if (((MinigameModelSlot *)D_87F119DC)->flags & 0x10000000) {
+        if (((MinigameModelSlot *)D_87F119DC)->frames >= 16) {
+            ((MinigameModelSlot *)D_87F119DC)->flags &= 0xEFFFFFFF;
         }
-        if ((*(s32 *)((u8 *)D_87F119DC + 0x1C) % 3) != 0) {
-            *(s32 *)((u8 *)D_87F119DC + 0xC4) = 159;
+        if ((((MinigameModelSlot *)D_87F119DC)->frames % 3) != 0) {
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.rgba = 159;
         } else {
-            *(s32 *)((u8 *)D_87F119DC + 0xC4) = -97;
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.rgba = -97;
         }
     } else {
-        *(s32 *)((u8 *)D_87F119DC + 0xC4) = -256;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.rgba = -256;
     }
 }
 
@@ -2010,7 +2011,7 @@ void func_86105AD8(s32 arg0, s32 arg1) {
     }
 }
 
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
 void func_86105C30(f32 arg0) {
@@ -2081,18 +2082,18 @@ void func_86105CD8(void) {
     s32 i;
     struct Rec *rec;
     limit = 864.0f;
-    state = *(s32 **)((u8 *)D_87F119DC + 0x20);
+    state = ((MinigameModelSlot *)D_87F119DC)->data;
     if (*state == *(u8 *)((u8 *)&D_8610A10C + 2)) {
-        pos = *(f32 *)((u8 *)D_87F119DC + 0x48);
+        pos = ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x;
         if (pos < limit * 0.95f) {
             *(u8 *)((u8 *)(u32)D_8610AD20 + 0x97D9) &= 0xFF7F;
-            pos = *(f32 *)((u8 *)D_87F119DC + 0x48);
+            pos = ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x;
         }
         if (pos < 10.0f) {
             ((struct StageContext *)(u32)D_8610AD20)->unk9774 = 0.0f;
         }
         if (*(f32 *)((u8 *)(u32)D_8610AD20 + 0x9774) != 0.0f) {
-            period = (s32)((10.0f - *(f32 *)((u8 *)D_87F119DC + 0x48)) /
+            period = (s32)((10.0f - ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x) /
                            (*(f32 *)((u8 *)(u32)D_8610AD20 + 0x9774) * 0.5f)) * 2;
             if (func_80001FF0() == period || period == func_80001FF0() * 2 ||
                 period == func_80001FF0() * 3) {
@@ -2105,13 +2106,13 @@ void func_86105CD8(void) {
             }
         }
     }
-    *(f32 *)((u8 *)D_87F119DC + 0x48) +=
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x +=
         *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9774) * 0.5f;
-    pos = *(f32 *)((u8 *)D_87F119DC + 0x48);
+    pos = ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x;
     if (pos < -limit) {
         // FAKE: the leading (0, pos) comma expression steers IDO's temp colouring;
         // plain `pos + (limit + limit)` scores 10 instead of 0.
-        *(f32 *)((u8 *)D_87F119DC + 0x48) = (0, pos) + (limit + limit);
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x = (0, pos) + (limit + limit);
         if (*(s32 *)((u8 *)(u32)D_8610AD20 + 0x97B4) < 0) {
             if (*(s32 *)((u8 *)(u32)D_8610AD20 + 0x8F18) == 0) {
                 *state = *(u8 *)((u8 *)&D_8610A10C + 1);
@@ -2141,14 +2142,14 @@ void func_86105F68(s32 arg0, s32 arg1) {
         gDPPipeSync(D_800D0510++);
         gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)func_8004C990(0xDD, *(s32 *)temp_v0)));
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
-        gSPDisplayList(D_800D0510++, *(void **)((u8 *)(u32)D_8610AD20 + 0x6E0));
+        gSPDisplayList(D_800D0510++, *(void **)((u8 *)D_8610AD20 + 0x6E0));
         GeoRender_ApplyMaterialState();
     }
 }
 
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
-extern void * func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 void func_86106044(f32 arg0) {
     u8 *obj;
     s32 *data;
@@ -2241,7 +2242,7 @@ void func_861061B0(s32 arg0) {
         obj = func_87F0328C((u8 *)(u32)D_8610AD20 + 0x8FF8, 0,
                             ((2.0f * ((f32)rand0 / 4294967296.0f)) - 1.0f) * (700.0f * (0.04f * ((Context861061B0 *)(u32)D_8610AD20)->scale)) + ((Object861061B0 *)(u8 *)D_87F119DC)->x,
                             ((2.0f * ((f32)rand1 / 4294967296.0f)) - 1.0f) * (700.0f * (0.04f * ((Context861061B0 *)(u32)D_8610AD20)->scale)) + ((Object861061B0 *)(u8 *)D_87F119DC)->y,
-                            *(f32 *)((u8 *)D_87F119DC + 0x50),
+                            ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z,
                             ((f32)rand2 / 4294967296.0f) + 1.0f,
                             (rand3 & 0xF) + 0xA);
         if (obj != 0) {
@@ -2315,7 +2316,7 @@ s32 func_86106504(void *arg0)
   result = 0;
  i = 0; do {
     other = *((u8 **) entry);
-    if (((!((*((u32 *) (other + 0xC))) & 0x200000)) && (((other != (*((u8 **) (((u8 *) D_87F119DC) + 0x20)))) && (!((*((u32 *) (((u8 *) D_87F119DC) + 0xC))) & 0x1000000))) || ((*((s32 *) (((u8 *) D_87F119DC) + 0x1C))) >= 0x10))) && func_861060F8(D_87F119DC, other))
+    if (((!((*((u32 *) (other + 0xC))) & 0x200000)) && (((other != (*((u8 **) &((MinigameModelSlot *)D_87F119DC)->dataIndex))) && (!((*((u32 *) &((MinigameModelSlot *)D_87F119DC)->flags)) & 0x1000000))) || ((*((s32 *) &((MinigameModelSlot *)D_87F119DC)->frames)) >= 0x10))) && func_861060F8(D_87F119DC, other))
     {
       if ((*((s32 *) (((u8 *) ((u32) D_8610AD20)) + 0x3C))) == 4)
       {
@@ -2366,25 +2367,25 @@ void func_86106630(void *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
 void func_86106688(void) {
     f32 var_fv0;
 
-    var_fv0 = (*(f32 *)((u8 *)(D_87F119DC) + (0x4C)));
+    var_fv0 = (((MinigameModelSlot *)D_87F119DC)->model.unk_024.y);
     if (D_8610AC74 < var_fv0) {
-        (*(f32 *)((u8 *)(D_87F119DC) + (0x4C))) = (f32) D_8610AC74;
-        (*(f32 *)((u8 *)(D_87F119DC) + (0x14))) = (f32) ((*(f32 *)((u8 *)(D_87F119DC) + (0x14))) * -1.0f);
-        var_fv0 = (*(f32 *)((u8 *)(D_87F119DC) + (0x4C)));
+        (((MinigameModelSlot *)D_87F119DC)->model.unk_024.y) = (f32) D_8610AC74;
+        (((MinigameModelSlot *)D_87F119DC)->unk_10.y) = (f32) ((((MinigameModelSlot *)D_87F119DC)->unk_10.y) * -1.0f);
+        var_fv0 = (((MinigameModelSlot *)D_87F119DC)->model.unk_024.y);
     }
     if (var_fv0 < D_8610AC78) {
-        (*(f32 *)((u8 *)(D_87F119DC) + (0x4C))) = (f32) D_8610AC78;
-        (*(f32 *)((u8 *)(D_87F119DC) + (0x14))) = (f32) ((*(f32 *)((u8 *)(D_87F119DC) + (0x14))) * -1.0f);
+        (((MinigameModelSlot *)D_87F119DC)->model.unk_024.y) = (f32) D_8610AC78;
+        (((MinigameModelSlot *)D_87F119DC)->unk_10.y) = (f32) ((((MinigameModelSlot *)D_87F119DC)->unk_10.y) * -1.0f);
     }
 }
 
 void func_86106710(void) {
     f32 scale = D_8610AC7C;
 
-    *(f32 *)((u8 *)D_87F119DC + 0x10) *= scale;
-    *(f32 *)((u8 *)D_87F119DC + 0x14) *= scale;
-    *(f32 *)((u8 *)D_87F119DC + 0x48) += *(f32 *)((u8 *)D_87F119DC + 0x10) + *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9774);
-    *(f32 *)((u8 *)D_87F119DC + 0x4C) += *(f32 *)((u8 *)D_87F119DC + 0x14);
+    ((MinigameModelSlot *)D_87F119DC)->unk_10.x *= scale;
+    ((MinigameModelSlot *)D_87F119DC)->unk_10.y *= scale;
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x += ((MinigameModelSlot *)D_87F119DC)->unk_10.x + *(f32 *)((u8 *)(u32)D_8610AD20 + 0x9774);
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y += ((MinigameModelSlot *)D_87F119DC)->unk_10.y;
 }
 
 #pragma GLOBAL_ASM("hand_asm/fragments/golbat_game/func_86106784_rodata_manual.s")
@@ -2425,23 +2426,23 @@ void func_86106C54(void) {
     flag = 0;
     // 0.174532935f is 10 degrees in radians: the wobble advances 10 degrees per
     // counter step.
-    angle = (f32) * (s32 *)((u8 *)D_87F119DC + 0x1C) * 0.174532935f;
+    angle = (f32) ((MinigameModelSlot *)D_87F119DC)->frames * 0.174532935f;
     ret = 0;
     // Wobble between 0.8 and 1.2 times the scale, the two axes 90 degrees apart.
-    *(f32 *)((u8 *)D_87F119DC + 0x54) = __sinf(angle) * 0.200000003f + 1.0f;
-    *(f32 *)((u8 *)D_87F119DC + 0x58) = __cosf(angle) * 0.200000003f + 1.0f;
-    flags = *(s32 *)((u8 *)D_87F119DC + 0xC);
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_030.x = __sinf(angle) * 0.200000003f + 1.0f;
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_030.y = __cosf(angle) * 0.200000003f + 1.0f;
+    flags = ((MinigameModelSlot *)D_87F119DC)->flags;
     if (flags & 0x40000000) {
         // Grow the wobble by 1.399999976f every frame for six frames, then end
         // the sequence.
-        if (*(s32 *)((u8 *)D_87F119DC + 0x1C) >= 6) {
+        if (((MinigameModelSlot *)D_87F119DC)->frames >= 6) {
             flag = 1;
         } else {
             // One load of 1.399999976f feeds both axes.
             f32 scale = 1.399999976f;
 
-            *(f32 *)((u8 *)D_87F119DC + 0x54) *= scale;
-            *(f32 *)((u8 *)D_87F119DC + 0x58) *= scale;
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_030.x *= scale;
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_030.y *= scale;
         }
     } else if (flags & 0x20000000) {
         // func_86106710 decays the wobble; func_86106C28 clamps the +0x4C
@@ -2455,25 +2456,25 @@ void func_86106C54(void) {
         // func_86106784 ends by returning func_86106504's result for its own
         // target search.
         ret = func_86106784();
-        if (*(s32 *)((u8 *)D_87F119DC + 0x1C) < 15) {
+        if (((MinigameModelSlot *)D_87F119DC)->frames < 15) {
             // Ramp from half size at counter 0 to full size at 15; one factor
             // feeds both axes.
-            f32 scale = (f32) * (s32 *)((u8 *)D_87F119DC + 0x1C) * 0.5f / 15.0f + 0.5f;
+            f32 scale = (f32) ((MinigameModelSlot *)D_87F119DC)->frames * 0.5f / 15.0f + 0.5f;
 
-            *(f32 *)((u8 *)D_87F119DC + 0x54) *= scale;
-            *(f32 *)((u8 *)D_87F119DC + 0x58) *= scale;
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_030.x *= scale;
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_030.y *= scale;
         }
     }
-    if (*(f32 *)((u8 *)D_87F119DC + 0x48) < -464.8497925f) {
+    if (((MinigameModelSlot *)D_87F119DC)->model.unk_024.x < -464.8497925f) {
         flag = 1;
     }
     if (ret != 0) {
         // A target was engaged: enter the growth stage and drop the counter
         // and the x/y velocity.
-        *(s32 *)((u8 *)D_87F119DC + 0xC) |= 0x40000000;
-        *(s32 *)((u8 *)D_87F119DC + 0x1C) = 0;
-        *(f32 *)((u8 *)D_87F119DC + 0x14) = 0.0f;
-        *(f32 *)((u8 *)D_87F119DC + 0x10) = *(f32 *)((u8 *)D_87F119DC + 0x14);
+        ((MinigameModelSlot *)D_87F119DC)->flags |= 0x40000000;
+        ((MinigameModelSlot *)D_87F119DC)->frames = 0;
+        ((MinigameModelSlot *)D_87F119DC)->unk_10.y = 0.0f;
+        ((MinigameModelSlot *)D_87F119DC)->unk_10.x = ((MinigameModelSlot *)D_87F119DC)->unk_10.y;
     }
     if (flag != 0) {
         func_87F026E8((s32)D_87F119D8, (s32)D_87F119DC);
@@ -2528,7 +2529,7 @@ void func_86106E7C(s32 arg0, s32 arg1) {
 
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
-extern void * func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 void func_86107098(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7) {
     u8 *obj;
 
@@ -2549,7 +2550,7 @@ void func_86107150(s32 arg0) {
     u32 rand = func_8003570C();
     u32 rem = rand % 0xA000;
     s16 angle = (s16)(rem - 0x1FFF);
-    u8 *base = (u8 *)D_87F119DC + 0xD0;
+    u8 *base = ((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.anchors[0].unk_04.x);
     if (*(s32 *)((u8 *)D_8610AD20 + 0x3C) == 5) {
         u32 idx = (u16)angle >> 4;
         func_86107098((s32)0x80000000, arg0, *(f32 *)(base + 0), *(f32 *)(base + 4),
@@ -2580,7 +2581,7 @@ void func_86107208(void) {
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
 extern void ModelAnim_SetAnimation(void *, s32);
-extern void * func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 void func_861072AC(f32 arg0) {
     u8 *obj;
     f32 scale;
@@ -2683,7 +2684,7 @@ void func_86107A10_padding(void) {}
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
-extern s32 func_87F08E3C(void *, s32);
+extern Gfx *func_87F08E3C(void *, s32);
 extern Func80041FA0State func_87F0AD50(s32, s32, s32);
 extern void *func_8004DFEC(s32, s32, Func80041FA0State);
 extern Func80041FA0State D_8610A1E4;
@@ -2693,11 +2694,10 @@ extern void PokeIcon_InitResourceArchives(void);
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 // PORT: func_800428F8 is declared in port_types.h
 extern void func_87F024CC(void);
-extern void func_87F0252C(void *, void *, void *, s32);
-extern void func_87F024F4(void *, void *, s32);
+// PORT: func_87F0252C is declared in port_types.h
+// PORT: func_87F024F4 is declared in port_types.h
 // PORT: D_80126420 is declared in geo.h
 extern void func_87F029B8(void *, s32);
-extern void func_87F0D48C(void *, void *, void *);
 extern void func_87F02CB0(void *, s32);
 extern void func_87F034F0(void *, void *, s32);
 extern void func_87F03BB0(void *, s32);
@@ -2706,8 +2706,6 @@ extern void func_87F00030(void);
 extern void fragment64_main(s32);
 extern void func_87F00688(void);
 extern void func_800225C4(s32);
-extern u8 D_87F15B70[];
-extern u8 D_87F119C0[];
 
 void func_86107A20(void) {
     void *pool;
@@ -2750,12 +2748,12 @@ void func_86107A20(void) {
     func_87F0252C(D_87F15B70, (u8 *)D_8610AD20 + 0x7C, (u8 *)D_8610AD20 + 0x90, 4);
     func_87F024F4((u8 *)D_8610AD20 + 0x6E8, (u8 *)D_8610AD20 + 0x6FC, 4);
     func_86109F78((u8 *)D_8610AD20 + 0x905C, D_80126420);
-    func_87F0252C(D_8610AD08, (u8 *)D_8610AD20 + 0xD2C, (u8 *)D_8610AD20 + 0xD40, 0x10);
+    func_87F0252C(&D_8610AD08, (u8 *)D_8610AD20 + 0xD2C, (u8 *)D_8610AD20 + 0xD40, 0x10);
     for (i = 0; i < 16; i++) {
         *(s32 *)((u8 *)D_8610AD20 + i * 0x18C + 0xD60) = (s32)((u8 *)D_8610AD20 + i * 8 + 0x8E90);
     }
-    func_87F0252C(D_8610AD08, (u8 *)D_8610AD20 + 0x2600, (u8 *)D_8610AD20 + 0x2614, 0x40);
-    func_87F0252C(D_8610ACF0, (u8 *)D_8610AD20 + 0x8914, (u8 *)D_8610AD20 + 0x8928, 2);
+    func_87F0252C(&D_8610AD08, (u8 *)D_8610AD20 + 0x2600, (u8 *)D_8610AD20 + 0x2614, 0x40);
+    func_87F0252C(&D_8610ACF0, (u8 *)D_8610AD20 + 0x8914, (u8 *)D_8610AD20 + 0x8928, 2);
     for (i = 0; i * 0x18C < 0x318; i++) {
         *(s32 *)((u8 *)D_8610AD20 + i * 0x18C + 0x8948) = (s32)((u8 *)D_8610AD20 + i * 4 + 0x8F10);
     }
@@ -2809,7 +2807,6 @@ void func_86107EBC(s32 arg0, s32 arg1, s32 arg2, char arg3, u8 arg4, u8 arg5, u8
   func_87F06240(arg1 + 0x29, arg2 + 2, 0.57f, 0.57f, arg0 % 10);
 }
 
-extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 extern void func_87F061F0(void);
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
@@ -2916,7 +2913,7 @@ void func_861086AC(void) {
     func_80008648();
 }
 
-extern void func_87F026E8(void *, void *); // PORT: void * where the definition takes a pointer
+/* PORT: func_87F026E8 is declared in port_types.h */ // PORT: void * where the definition takes a pointer
 extern void func_86109F58();
 extern void func_87F01F34(void *);
 extern void func_87F034CC(void *);
@@ -3160,7 +3157,7 @@ void func_86109318(void) {
     }
 }
 
-extern void func_87F0277C(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
+/* PORT: func_87F0277C is declared in port_types.h */// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
 void func_86109394(void) {
     func_87F0277C(D_8610AD20 + 0x6E8);
     func_87F0277C(D_8610AD20 + 0xD2C);
@@ -3218,7 +3215,6 @@ void func_86109510(void) {
 
 extern void func_87F006BC(void);
 extern s32 func_87F02104(void);
-extern void func_87F0D5B8(void *);
 extern s32 func_87F0C6F4(void *);
 void func_861095EC(void) {
     if (func_87F00930() == 0) {
@@ -3432,7 +3428,7 @@ void func_86109D64(s32 arg0, s32 arg1) {
     }
 }
 
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void func_80037E3C(void *, void *, void *); // PORT: called undeclared by the decomp (IDO declares it implicitly)
@@ -3455,17 +3451,17 @@ void func_86109EAC(void *arg0, s32 arg1, s32 arg2) {
     *(f32 *)(result + 0x54) = 2.25f;
 }
 
-extern void func_87F02684(void);
-void func_86109F58(void) {
-    func_87F02684();
+// PORT: func_87F02684 is declared in port_types.h
+void func_86109F58(struct F2684State *arg0) { // PORT: arg0 passes through in $a0 (the decomp dropped it)
+    func_87F02684(arg0);
 }
 
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void *func_87F08DF8(void *, f32, f32, s32);
-extern void func_87F0252C(void *, void *, void *, s32);
+extern Gfx *func_87F08DF8(void *, f32, f32, s32);
+// PORT: func_87F0252C is declared in port_types.h
 // PORT: func_8004C990 is declared in port_types.h
 void func_86109F78(void *arg0, void *arg1) {
     u8 *ptr;

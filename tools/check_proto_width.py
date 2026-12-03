@@ -10,7 +10,11 @@ Only pointer-vs-32-bit-integer mismatches are reported.
 With --fix, a declaration that has a 32-bit integer where the definition has a pointer is replaced by the
 definition's own prototype (and a PORT note). The other direction (the definition cuts the pointer) is only reported.
 
-Usage: tools/check_proto_width.py [--fix] [path filter substring]..."""
+With --abi, reports instead every declaration whose argument count or argument classes (pointer, integer, float,
+struct, union) disagree with the definition: a struct passed by value where the definition takes scalars (or the
+reverse) puts every argument in the wrong register on the host, as ParticleMath_RotateVec3fY's callers did.
+
+Usage: tools/check_proto_width.py [--fix | --abi] [path filter substring]..."""
 import clang.cindex as ci, pathlib, sys, json
 from concurrent.futures import ProcessPoolExecutor
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -30,16 +34,32 @@ def kind(t):
     if t.kind in INT32: return 'i32'
     return None
 
+def abi(t):
+    t = t.get_canonical()
+    if t.kind in (K.POINTER, K.INCOMPLETEARRAY, K.CONSTANTARRAY): return 'ptr'
+    if t.kind in (K.FLOAT, K.DOUBLE): return 'float'
+    if t.kind == K.RECORD:
+        return 'union' if t.get_declaration().kind == ci.CursorKind.UNION_DECL else 'struct'
+    if t.kind == K.VOID: return 'void'
+    return 'int'
+
 def scan(path):
     out = []
     tu = ci.Index.create().parse(str(path), args=args)
     for c in tu.cursor.walk_preorder():
+        if ABI and c.kind == ci.CursorKind.CALL_EXPR and c.location.file is not None:
+            # a call through a K&R declaration (`extern s32 f();`): the compiler passes whatever the call lists
+            ref = c.referenced
+            if ref is not None and ref.kind == ci.CursorKind.FUNCTION_DECL and ref.type.kind == K.FUNCTIONNOPROTO:
+                n = sum(1 for _ in c.get_arguments())
+                out.append((ref.spelling, None, c.location.file.name, c.location.line, None, None, n, None, None, None))
+            continue
         if c.kind != ci.CursorKind.FUNCTION_DECL or c.location.file is None: continue
         t = c.type
         if t.kind != K.FUNCTIONPROTO: continue
         f = c.location.file.name
         if '/game/' not in f: continue
-        ks = [kind(a) for a in t.argument_types()]
+        ks = [abi(a) for a in t.argument_types()] if ABI else [kind(a) for a in t.argument_types()]
         sp = [a.spelling for a in t.argument_types()]
         e = c.extent
         proto = None
@@ -55,18 +75,21 @@ def scan(path):
                     lines[-1] = lines[-1][:body.extent.start.column-1]
                     proto = ' '.join(l.strip() for l in lines)
                 proto = ' '.join(proto.split())
-        out.append((c.spelling, c.is_definition(), f, c.location.line, kind(t.get_result()), t.get_result().spelling, ks, sp,
+        out.append((c.spelling, c.is_definition(), f, c.location.line, abi(t.get_result()) if ABI else kind(t.get_result()), t.get_result().spelling, ks, sp,
                     (e.start.line, e.start.column, e.end.line, e.end.column), proto))
     return out
 
+ABI = '--abi' in sys.argv
+
 if __name__ == '__main__':
     fix = '--fix' in sys.argv
-    filt = [a for a in sys.argv[1:] if a != '--fix']
+    filt = [a for a in sys.argv[1:] if a not in ('--fix', '--abi')]
     files = sorted((root/'game/src').rglob('*.c'))
-    defs, decls = {}, {}
+    defs, decls, calls = {}, {}, {}
     with ProcessPoolExecutor() as ex:
         for res in ex.map(scan, files, chunksize=4):
             for name, isdef, f, line, rk, rs, ks, sp, ext, proto in res:
+                if isdef is None: calls.setdefault(name, set()).add((f, line, ks)); continue
                 if isdef: defs[name] = (f, line, rk, rs, ks, sp, proto)
                 else: decls.setdefault(name, set()).add((f, line, rk, rs, tuple(ks), tuple(sp), ext))
     n = 0; nfix = 0; fixes = {}
@@ -78,6 +101,16 @@ if __name__ == '__main__':
             rel = str(pathlib.Path(f).relative_to(root)) if f.startswith(str(root)) else f
             drel = str(pathlib.Path(df).relative_to(root))
             bad = []
+            if ABI:
+                if len(ks) != len(dks):
+                    bad.append(('argc', str(len(ks)), str(len(dks)), None))
+                if rk != drk and 'void' not in (rk, drk) and {rk, drk} != {'ptr', 'int'}:
+                    bad.append(('return', rs, drs, None))
+                for i, (a, b) in enumerate(zip(ks, dks)):
+                    if a != b and {a, b} != {'ptr', 'int'}: bad.append((f'arg{i}', sp[i], dsp[i], None))
+                for what, have, want, k in bad:
+                    print(f'{rel}:{line}\t{name}\t{what}\t{have}\t{want}\t({drel}:{dl})'); n += 1
+                continue
             if {rk, drk} == {'ptr', 'i32'}: bad.append(('return', rs, drs, rk))
             for i, (a, b) in enumerate(zip(ks, dks)):
                 if {a, b} == {'ptr', 'i32'}: bad.append((f'arg{i}', sp[i], dsp[i], a))
@@ -85,6 +118,15 @@ if __name__ == '__main__':
                 print(f'{rel}:{line}\t{name}\t{what}\t{have}\t{want}\t({drel}:{dl})'); n += 1
             if fix and bad and all(k == 'i32' for *_, k in bad) and dproto and f != df and ext[0] == ext[2]:
                 fixes.setdefault(f, []).append((ext, dproto, drel, name))
+    for name, cs in sorted(calls.items()):
+        if name not in defs: continue
+        df, dl, *_ = defs[name]
+        want = len(defs[name][4])
+        for f, line, have in sorted(cs):
+            if have == want or (filt and not any(x in f for x in filt)): continue
+            rel = str(pathlib.Path(f).relative_to(root)) if f.startswith(str(root)) else f
+            drel = str(pathlib.Path(df).relative_to(root))
+            print(f'{rel}:{line}\t{name}\tcall-argc\t{have}\t{want}\t({drel}:{dl})'); n += 1
     for f, fl in fixes.items():
         src = open(f, errors='surrogateescape').read().split('\n')
         for (l0, c0, l1, c1), proto, drel, name in sorted(fl, reverse=True):

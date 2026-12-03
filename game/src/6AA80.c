@@ -418,7 +418,7 @@ s32 func_8006A73C(u16 arg0, s32 arg1, s32 arg2) {
 /* mkdraft:func_8006A73C end */
 
 extern s32 func_8006A73C(u16, s32, s32);
-void func_8006AB68(s32 arg0, s32 arg1, s32 arg2) { s32 *p = &arg0; func_8006A73C(arg0 & 0xFFFF, arg1, arg2); }
+s32 func_8006AB68(s32 arg0, s32 arg1, s32 arg2) { s32 *p = &arg0; return func_8006A73C(arg0 & 0xFFFF, arg1, arg2); } // PORT: was void; callers read v0
 
 s32 func_8006AB8C(u16 arg0, s32 arg1, s32 arg2) {
     s32 result = 0;

@@ -8,8 +8,8 @@
 
 
 
-void func_87F02CB0(s32 arg0, s32 arg1) {
-    func_87F02CE0(&D_80126420, (u8 *)arg0, arg1);
+void func_87F02CB0(void *arg0, s32 arg1) { // PORT: arg0 is a pointer (was s32)
+    func_87F02CE0(&D_80126420, arg0, arg1);
 }
 
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -17,7 +17,7 @@ void func_87F02CB0(s32 arg0, s32 arg1) {
 // PORT: MainPool_AllocAligned is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(void *, void *);
-extern void func_87F0252C(void *, void *, u8 *, s32);
+// PORT: func_87F0252C is declared in port_types.h
 
 void func_87F02CE0(void *arg0, u8 *arg1, s32 arg2) {
     s32 i;
@@ -38,7 +38,7 @@ void func_87F02CE0(void *arg0, u8 *arg1, s32 arg2) {
 
 /* mkdraft:func_87F02F00 begin */
 
-extern void func_87F026E8(void *, u8 *);
+// PORT: func_87F026E8 is declared in port_types.h
 
 extern f32 __sinf(f32);
 
@@ -151,7 +151,7 @@ void func_87F03204(void *arg0, void *arg1)
 
 }
 
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_80037E3C(S1_GraphNode *, s32 (*)(s32, S1_GraphNode *), void *); // PORT: called undeclared by the decomp (IDO declares it implicitly)
@@ -215,8 +215,8 @@ void func_87F0339C(s32 arg0, void *arg1) {
     }
 }
 
-extern void func_87F02684();
+// PORT: func_87F02684 is declared in port_types.h
 
-void func_87F034CC(void) {
-    func_87F02684();
+void func_87F034CC(F2684State *arg0) { // PORT: arg0 passes through in $a0 (the decomp dropped it)
+    func_87F02684(arg0);
 }

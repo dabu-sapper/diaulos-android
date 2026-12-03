@@ -433,7 +433,7 @@ s32 func_87F0F2B8(unk_func_87F0F2B8 *ports, s32 port) {
                 func_87F0F234(port, &ports[port].items[i].unk_30);
             }
         }
-        if (func_81A00074((u8 *)&D_87F15BB0, port)) {
+        if (func_81A00074(&D_87F15BB0, port)) {
             result = 1;
         }
     } else {
@@ -472,5 +472,5 @@ void StageLoader_UpdateSegments(void) {
 }
 
 u32 func_87F0F468(void) {
-    return D_87F15BB8;
+    return D_87F15BB0.result; // PORT: was D_87F15BB8, the record's +8
 }

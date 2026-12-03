@@ -608,7 +608,7 @@ s32 func_80059234(s32 arg0) {
 }
 
 s32 func_80059274(s32 arg0) {
-    func_80057BCC(arg0, *(s32 *)(D_801285D4 + arg0 * 112), 0x4000, 0x3E40);
+    return func_80057BCC(arg0, *(s32 *)(D_801285D4 + arg0 * 112), 0x4000, 0x3E40); // PORT: v0; the decomp has no return
 }
 
 s32 func_800592B0(s32 arg0) {
@@ -661,8 +661,8 @@ s32 GbSave_WriteRequestedBuffers(s32 port, u8 flags) {
     return result & touched;
 }
 
-void func_80059468(s32 arg0) {
-    GbSave_WriteRequestedBuffers(arg0, 4);
+s32 func_80059468(s32 arg0) { // PORT: was void; callers read v0
+    return GbSave_WriteRequestedBuffers(arg0, 4);
 }
 
 void func_80059488(s32 arg0)
@@ -1463,8 +1463,8 @@ void func_8005AFF4(s32 arg0) {
     }
 }
 
-void func_8005B058(s32 arg0) {
-    GbSave_WriteRequestedBuffers(arg0, 1);
+s32 func_8005B058(s32 arg0) { // PORT: was void; callers read v0
+    return GbSave_WriteRequestedBuffers(arg0, 1);
 }
 
 s32 func_80057A80(s32);
@@ -1491,8 +1491,8 @@ s32 func_8005B0E8(s32 arg0) {
     return GbSave_WriteRequestedBuffers(arg0, 16);
 }
 
-void func_8005B120(s32 arg0) {
-    GbSave_WriteRequestedBuffers(arg0, 0xFF);
+s32 func_8005B120(s32 arg0) { // PORT: was void; callers read v0
+    return GbSave_WriteRequestedBuffers(arg0, 0xFF);
 }
 
 extern s32 GbPak_ValidateAndRefresh(s32, u8 *, u8 *);
@@ -2772,11 +2772,12 @@ void func_8005D9E0(s32 arg0, void *arg1) { u8 *record = D_80128570 + arg0 * 112;
 
 s32 func_8005DA1C(s32 arg0)
 {
+    s32 kind;
     if ((*(s32 *)(D_80128570 + arg0 * 112) & 1) == 0)
     {
         return -1;
     }
-    switch (func_8005D92C(arg0))
+    switch (kind = func_8005D92C(arg0))
     {
         case 1:
         case 2:
@@ -2789,6 +2790,7 @@ s32 func_8005DA1C(s32 arg0)
         case 7:
             return func_80060A4C(GB_SAVE(arg0) + 9);
     }
+    return kind; // PORT: v0 still holds func_8005D92C's result
 }
 
 extern u8 func_8005D92C(s32 index);
@@ -2816,23 +2818,21 @@ extern u16 func_80060A4C(const u8* arg0);
 s32 func_8005DB84(s32 arg0) { s32 result = -1; if ((*(s32 *)(D_80128570 + arg0 * 112) & 1) != 0) { switch (func_8005D92C(arg0)) { case 1: case 2: case 3: case 4: result = func_80060A4C(GB_SAVE(arg0) + 0x2CC) >> 8; if ((result & 0x80) != 0) result = (result & 0x7F) + 1; else result = 0; break; case 5: case 6: result = (GB_SAVE(arg0))[0x724] + 1; break; case 7: result = (GB_SAVE(arg0))[0x700] + 1; break; } } return result; }
 
 extern u8 func_8005D92C(s32 index);
-extern void func_80060E48(void *arg0, void *arg1);
-s32 func_8005DC48(s32 arg0, s32 arg1) {
+extern s8 *func_80060E48(void *arg0, void *arg1);
+s8 *func_8005DC48(s32 arg0, void *arg1) { // PORT: returns the name buffer (v0) and takes it as a pointer (was s32)
     if ((*(s32 *)(D_80128570 + arg0 * 112) & 1) == 0) {
-        return 0;
+        return NULL;
     }
     switch (func_8005D92C(arg0)) {
+        // PORT: return func_80060E48's v0 (the buffer), as the MIPS does
         case 1: case 2: case 3: case 4:
-            func_80060E48(arg1, GB_SAVE(arg0) + 0x18);
-            break;
+            return func_80060E48(arg1, GB_SAVE(arg0) + 0x18);
         case 5: case 6:
-            func_80060E48(arg1, GB_SAVE(arg0) + 0xB);
-            break;
+            return func_80060E48(arg1, GB_SAVE(arg0) + 0xB);
         case 7:
-            func_80060E48(arg1, GB_SAVE(arg0) + 0xB);
-            break;
+            return func_80060E48(arg1, GB_SAVE(arg0) + 0xB);
         default:
-            return 0;
+            return NULL;
     }
 }
 
@@ -3601,26 +3601,30 @@ u8 GbSave_GetSavedMapX(s32 index) {
     if ((*(u32 *)(D_80128570 + index * 112) & 1) == 0) {
         return 0;
     }
-    switch ((u32)func_8005D92C(index)) {
+    u32 kind;
+    switch (kind = (u32)func_8005D92C(index)) {
     case 5:
     case 6:
         return (GB_SAVE(index))[0x86B];
     case 7:
         return (GB_SAVE(index))[0x846];
     }
+    return (u8)kind; // PORT: v0 still holds func_8005D92C's result
 }
 
 u8 GbSave_GetSavedMapY(s32 index) {
     if ((*(u32 *)(D_80128570 + index * 112) & 1) == 0) {
         return 0;
     }
-    switch ((u32)func_8005D92C(index)) {
+    u32 kind;
+    switch (kind = (u32)func_8005D92C(index)) {
     case 5:
     case 6:
         return (GB_SAVE(index))[0x86A];
     case 7:
         return (GB_SAVE(index))[0x845];
     }
+    return (u8)kind; // PORT: v0 still holds func_8005D92C's result
 }
 
 extern u8 func_8005D92C(s32 index);
@@ -3658,13 +3662,15 @@ u8 *GbSave_GetRoomSpriteIds(s32 index) {
     if ((*(u32 *)(D_80128570 + index * 112) & 1) == 0) {
         return 0;
     }
-    switch ((u32)func_8005D92C(index)) {
+    u32 kind;
+    switch (kind = (u32)func_8005D92C(index)) {
     case 5:
     case 6:
         return GB_SAVE(index) + 0x3BD;
     case 7:
         return GB_SAVE(index) + 0x3BC;
     }
+    return (u8 *)(uintptr_t)kind; // PORT: v0 still holds func_8005D92C's result
 }
 
 void GbSave_SetMapObjectState(s32 index, u8 entry, u8 value) {
@@ -3685,26 +3691,30 @@ u8 *GbSave_GetMapActor(s32 index, u8 entry) {
     if ((*(u32 *)(D_80128570 + index * 112) & 1) == 0) {
         return 0;
     }
-    switch ((u32)func_8005D92C(index)) {
+    u32 kind;
+    switch (kind = (u32)func_8005D92C(index)) {
     case 5:
     case 6:
         return GB_SAVE(index) + entry * 40 + 0x65;
     case 7:
         return GB_SAVE(index) + entry * 40 + 0x64;
     }
+    return (u8 *)(uintptr_t)kind; // PORT: v0 still holds func_8005D92C's result
 }
 
 u8 *GbSave_GetMapObject(s32 index, u8 entry) {
     if ((*(u32 *)(D_80128570 + index * 112) & 1) == 0) {
         return 0;
     }
-    switch ((u32)func_8005D92C(index)) {
+    u32 kind;
+    switch (kind = (u32)func_8005D92C(index)) {
     case 5:
     case 6:
         return GB_SAVE(index) + entry * 16 + 0x2AD;
     case 7:
         return GB_SAVE(index) + entry * 16 + 0x2AC;
     }
+    return (u8 *)(uintptr_t)kind; // PORT: v0 still holds func_8005D92C's result
 }
 
 u8 GbSave_GetRoomDecoration(s32 index, u8 category) {
@@ -3737,10 +3747,11 @@ u8 GbSave_GetRoomDecoration(s32 index, u8 category) {
 
 extern u8 func_8005D92C(s32 index);
 s32 func_80060110(s32 arg0) {
+    s32 kind;
     if ((*(s32 *)(D_80128570 + arg0 * 112) & 1) == 0) {
         return 0;
     }
-    switch (func_8005D92C(arg0)) {
+    switch (kind = func_8005D92C(arg0)) {
         case 1: case 2: case 3: case 4:
             return 0;
         case 5: case 6:
@@ -3748,6 +3759,7 @@ s32 func_80060110(s32 arg0) {
         case 7:
             return (GB_SAVE(arg0))[0xA82];
     }
+    return kind; // PORT: v0 still holds func_8005D92C's result
 }
 
 extern u8 func_8005D92C(s32 index);
@@ -3877,7 +3889,7 @@ u8 func_800606F4(s32 arg0) {
 extern void func_8006136C(u8 *, u8 *);
 extern void func_80062BD4(void *, s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_80060E48(void *, void *);
+extern s8 *func_80060E48(void *, void *);
 extern s32 func_8005CF20(s32, s32, s32);
 extern u8 func_8005D92C(s32 index);
 extern u8 * func_80060EC8(void *, void *);

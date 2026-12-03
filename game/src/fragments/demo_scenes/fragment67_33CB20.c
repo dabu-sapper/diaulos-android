@@ -28,9 +28,9 @@ void func_82900020(s32 arg0, s32 arg1) {
     }
 }
 
-void func_829000A0(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (u32)D_82911B00; }
+void func_829000A0(void) { gSPDisplayList(D_800D0510++, D_82911B00); /* PORT: was a hand-built G_DL storing a (u32) host pointer */ }
 
-void func_829000CC(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (u32)D_82911B40; }
+void func_829000CC(void) { gSPDisplayList(D_800D0510++, D_82911B40); /* PORT: was a hand-built G_DL storing a (u32) host pointer */ }
 
 void func_829000F8(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
     gDPPipeSync(D_800D0510++);

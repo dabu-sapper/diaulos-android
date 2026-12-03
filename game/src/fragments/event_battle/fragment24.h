@@ -186,7 +186,7 @@ s32 func_82B00F68(s32 arg0);
 void func_82B01054(s32 arg0);
 s32 func_82B011C0(s32 arg0, s32 arg1);
 s32 func_82B01254(void *arg0, s32 arg1);
-s32 func_82B0173C(s32 arg0, s32 arg1);
+void *func_82B0173C(s32 arg0, s32 arg1);
 void * func_82B02800(s32 arg0, s32 arg1);
 void func_82B02924(void *arg0, s32 arg1);
 void func_82B029B8(u8 *arg0, s32 arg1);

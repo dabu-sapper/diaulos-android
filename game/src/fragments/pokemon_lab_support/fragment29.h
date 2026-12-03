@@ -90,7 +90,7 @@ void func_88003534(F29Rect *rect, F29TextLayout *text);
 void func_880036CC(F29Rect *rect, u8 *data);
 void func_88003858(F29Rect *rect, u8 *data);
 void func_88003FBC(void *arg0);
-void func_88004014(void);
+s32 func_88004014(void);
 void func_880040D4(void);
 void func_88004990(u8 slot, u8 amount);
 void PointerList_SwapRange(void** arg0, void** arg1, s32 arg2);

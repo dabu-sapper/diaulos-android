@@ -32,7 +32,7 @@ void func_800730BC(WholeCopyDestination1128 *arg0, unk_D_8009DF70_28 *arg1) {
 }
 
 extern void func_80051830(void *, void *);
-extern void func_80060E48(void *, void *);
+extern s8 *func_80060E48(void *, void *);
 void func_80073208(u8 *arg0, u8 *arg1) {
     s32 side;
     s32 filled;

@@ -8,7 +8,6 @@
 #include "4CC20.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void func_87F0E390(u8*, s32);
 
 
 
@@ -340,7 +339,7 @@ void func_87F01870(void *arg0) {
     *(s32 *)(D_87F0F610 + 0x30) = 2;
     D_87F0F610[0x3D] &= ~0x80; // Clears the bit func_87F00930 returns.
     D_87F0F610[0x3C] = 0;
-    func_87F0E390(D_87F0F610, *(void **)(D_87F0F610 + 0xC));
+    func_87F0E390((MinigameInput *)D_87F0F610, *(void **)(D_87F0F610 + 0xC)); // TODO(port): D_87F0F610 is read at N64 offsets; its session at 0xC overlaps the host MinigameInput
     switch ((*(u8 **)(D_87F0F610 + 0xC))[0x2180]) {
         case 0:
             *(s32 *)(D_87F0F610 + 0x10) = 0;
@@ -405,7 +404,7 @@ s32 func_87F01A40(void) {
     s32 result;
     u16 buttons;
 
-    buttons = func_87F0E610(D_87F0F610, (u8 *)-1);
+    buttons = func_87F0E610((MinigameInput *)D_87F0F610, -1);
     if (StageContext_GetFadeMode() != 0) {
         result = 2;
         goto end;

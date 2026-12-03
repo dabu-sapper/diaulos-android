@@ -94,5 +94,5 @@ void func_80026068(u32 arg0) {
     }
 }
 
- u8 func_80026098(void) { return GbAudio_GetActiveChannelMask(); } // PORT: the N64 code leaves the mask in v0 and callers test it
+ u8 func_80026098(void) { return GbAudio_GetActiveChannelMask(); } // PORT: was void; callers read v0
 

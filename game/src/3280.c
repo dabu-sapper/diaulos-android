@@ -180,7 +180,7 @@ s32 main_pool_push_state(s32 arg0) {
         POOL3280.mainState = state; // PORT: D_800CCDE0
     }
     osSendMesg(&POOL3280.queue, NULL, 0);
-// PORT: main_pool_get_available is declared in main_pool.h
+    return main_pool_get_available(); // PORT: the MIPS ends with this call (v0); the decomp dropped it
 }
 
 /* Restore through the requested checkpoint tag; zero pops one checkpoint. */
@@ -222,7 +222,7 @@ s32 main_pool_pop_state(s32 arg0) {
     POOL3280.listHeadL = list_head_l;
     POOL3280.listHeadR = list_head_r;
     osSendMesg(&POOL3280.queue, NULL, 0);
-// PORT: main_pool_get_available is declared in main_pool.h
+    return main_pool_get_available(); // PORT: the MIPS ends with this call (v0); the decomp dropped it
 }
 
 u8 *main_pool_search(uintptr_t arg0, s32 *arg1) {

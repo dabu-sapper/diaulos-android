@@ -21,7 +21,7 @@ extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as 
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void GeoNode_CreateContainer(void *, void *);
 // PORT: func_8003F03C is declared in port_types.h
-extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
+extern Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 void func_81900020(s32 arg0) {
     Fragment2State *st = &D_81900820;
     void *pool;

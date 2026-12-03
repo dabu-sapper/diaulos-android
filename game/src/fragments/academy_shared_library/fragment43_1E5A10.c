@@ -236,6 +236,7 @@ void func_8AC00738(void) {
 }
 
 // PORT: func_8AC005D8 is declared in fragment43.h
+// PORT: v0 unused: fragment44 reads it only as `r * 0` (a matching fake).
 void func_8AC0077C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_8AC08514 = (s16) arg0; D_8AC08516 = (s16) arg1; D_8AC08518 = (s16) arg2; D_8AC0851A = (s16) arg3; func_8AC005D8();
 }

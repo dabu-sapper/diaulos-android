@@ -11,7 +11,7 @@
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(void *, void *);
 extern s32 func_8004C8C0(u16);
-extern void func_87F0252C(void *, void *, u8 *, s32);
+// PORT: func_87F0252C is declared in port_types.h
 
 void func_87F034F0(void *arg0, u8 *arg1, s32 arg2) {
     s32 i;
@@ -35,11 +35,11 @@ void func_87F034F0(void *arg0, u8 *arg1, s32 arg2) {
 extern void func_87F034F0(void *, u8 *, s32);
 
 
-void func_87F03700(s32 arg0, s32 arg1) {
-    func_87F034F0(&D_80126420, (u8 *)arg0, arg1);
+void func_87F03700(void *arg0, s32 arg1) { // PORT: arg0 is a pointer (was s32)
+    func_87F034F0(&D_80126420, arg0, arg1);
 }
 
-extern void func_87F026E8(void *, u8 *);
+// PORT: func_87F026E8 is declared in port_types.h
 extern void func_87F05FB0(f32 [4][4], f32 [4][4], f32 *, u16 *, void *);
 s32 func_87F03730(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     u8 *object;
@@ -80,7 +80,7 @@ s32 func_87F03730(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     //@src/340C0.c
 }
 
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 extern void func_80037E3C(void *, s32 (*)(s32, u8 *), void *);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
@@ -178,16 +178,14 @@ void func_87F039F0(s32 arg0, s32 arg1) {
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255);
         gDPSetPrimColor(D_800D0510++, 0, 0, 255, 255, 0, 255);
-        { Gfx* segment = D_800D0510++;
-        segment->words.w0 = 0xDB06003C;
-        segment->words.w1 = (u32)texture; }
+        gSPSegment(D_800D0510++, 0xF, texture); /* PORT: was a hand-built segment word storing a (u32) host pointer */
         gSPDisplayList(D_800D0510++, list);
         GeoRender_ApplyMaterialState();
     }
 }
 /* mkdraft:func_87F039F0 end */
 
-extern void func_87F02684(void);
-void func_87F03B8C(void) {
-    func_87F02684();
+// PORT: func_87F02684 is declared in port_types.h
+void func_87F03B8C(F2684State *arg0) { // PORT: arg0 passes through in $a0 (the decomp dropped it)
+    func_87F02684(arg0);
 }

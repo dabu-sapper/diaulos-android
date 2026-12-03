@@ -1,4 +1,6 @@
 #include "global.h"
+#include "geo.h"
+extern S1_GraphNode D_87F15B70[1]; // PORT: a graph container node (fragment64_shared.h), host-sized
 #include "geo.h" // PORT: the render globals
 #include "fragment55.h"
 #include "3EA20.h"
@@ -2308,8 +2310,7 @@ extern Stage55VariantIndex D_86728458[];
 extern f32 D_8670C04C[];
 extern f32 D_8670C05C;
 extern f32 D_8670C060[];
-extern void *func_87F025B8(void *, void *);
-extern void func_87F0DB3C(u8 *, s32, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 void Stage55_SpawnVariantEffect(s32 arg0) {
     u8 *entry;
@@ -2395,7 +2396,7 @@ void func_86706B88(void) {
     from_variant = &D_86728408[target_variant];
     D_87F119DC->out48 = *(f32 *)((u8 *)from_variant + 0x78) + ((-180.0f + (120 * (f32)tier)) * D_8670B3C4);
     D_87F119DC->out4C = 120.0f;
-    *(s16 *)((u8 *)D_87F119DC + 0x42) = (s16)(D_8670C06C << 8);
+    *(s16 *)((u8 *)D_87F119DC + 0x42) = (s16)(D_8670C06C << 8); // TODO(port): togepi reads its slot through State86706A30 (N64 layout)
     variant_z = D_86710C20[tier].z;
     to_variant = &D_86728408[tier];
     D_87F119DC->out50 = (variant_z + (D_86710C20[target_variant].z - variant_z)) - ((((f32)(*(s32 *)((u8 *)to_variant + 0x24) << 5) + *(f32 *)((u8 *)to_variant + 0x28)) - (*(f32 *)((u8 *)from_variant + 0x28) + (f32)(*(s32 *)((u8 *)from_variant + 0x24) << 5))) / *camera_depth);
@@ -2453,9 +2454,8 @@ extern void PokeIcon_InitResourceArchives(void);
 extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
 extern void func_87F03BB0(void *, s32);
 extern void func_87F03700(void *, s32);
-extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
-extern void func_87F0252C(void *, void *, void *, s32);
-extern void func_87F0D48C(void *, void *, void *);
+extern Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
+// PORT: func_87F0252C is declared in port_types.h
 // PORT: func_8003F03C is declared in port_types.h
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void func_80037E3C(void *, void *, void *); // PORT: void * where the definition takes a pointer
@@ -2481,7 +2481,6 @@ extern Model86726A48 D_86727420;
 extern Model86726A48 D_86727588;
 extern Model86726A48 D_867272B8;
 extern Model86726A48 D_867268E0;
-extern u8 D_87F15B70[];
 extern s32 D_8670C070[];
 extern s32 D_8670C084[];
 
@@ -3441,7 +3440,7 @@ loop:
     }
 }
 
-extern void func_87F0277C(void *);
+// PORT: func_87F0277C is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 
 void Stage55_UpdateResourcePools(void) {
@@ -3738,7 +3737,6 @@ extern s32 Fragment64_UpdateBounceAndConfirm(void *);
 extern void func_87F02328(void);
 extern void func_86702B28(void);
 extern s32 func_87F02104(void);
-extern void func_87F0D5B8(void *);
 extern void func_87F0C9D0(s32);
 extern void StageContext_SetClearColor(u16);
 extern s32 StageFade_StartFromTransparent(s32);
@@ -3904,7 +3902,7 @@ M2C_UNK func_86706E34();                            /* extern */
 M2C_UNK func_87F00030();                            /* extern */
 M2C_UNK func_87F01F34(u8 *);                      /* extern */
 M2C_UNK func_87F06EAC(M2C_UNK, M2C_UNK *, u8 *);  /* extern */
-s32 func_87F08E3C(void *arg0, s32 arg1);                    /* extern */ // PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
+Gfx *func_87F08E3C(void *arg0, s32 arg1);                    /* extern */ // PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 M2C_UNK func_87F0C980();                            /* extern */
 M2C_UNK func_87F0F480(u8 *);                      /* extern */
 /* PORT: main_pool_pop_state is declared in main_pool.h */               /* extern */
