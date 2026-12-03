@@ -39,7 +39,9 @@ SCREEN_DIFF = os.path.join(ROOT, "tools", "screen_diff")
 PREFIX_ROUTE = os.path.join(SCREEN_DIFF, "routes", "free_battle.route")
 
 STEP, LENGTH = 15, 540  # a picture every STEP frames from the move's start ("X used Y!"), for LENGTH frames
-WINDOW = (3, 8)         # ares frames kept around each picture (compare.py keeps the closest: lag frames)
+WINDOW = (2, 8)         # ares frames kept around each picture (compare.py keeps the closest: lag frames)
+ARES_DELAY = 4          # the window's centre: ares shows a moment 3-4 frames after the port, plus a game frame per
+                        # battle load the port finishes sooner (run.py @ares_delay)
 SPLASH = 150
 C_BUTTONS = ("CU", "CR", "CD", "CL")  # move slots 1-4
 
@@ -115,7 +117,8 @@ def make_route(batch, seed):
            "@moves1 %s\n" % ",".join(str(i) for i in ids),
            "@moves2 %d,0,0,0\n" % SPLASH,
            "@hit\n",
-           "@window %d %d\n" % WINDOW]
+           "@window %d %d\n" % WINDOW,
+           "@ares_delay %d\n" % ARES_DELAY]
     out += [l + "\n" for l in prefix_lines()]
     first = True
     for slot, m in enumerate(batch):
