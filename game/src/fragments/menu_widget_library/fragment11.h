@@ -245,7 +245,6 @@ void Fragment11_SetClippedScissor(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 
 void func_81602DD8(void);
 s32 func_81603404(s32 arg0, s32 arg1);
 void Fragment11_DrawTexturedPanelBorder(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5);
-void func_81604024(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s32 *arg6);
 void func_81604944(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5);
 void func_81604A44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 // PORT: func_81605598 is declared by the port (merge)
