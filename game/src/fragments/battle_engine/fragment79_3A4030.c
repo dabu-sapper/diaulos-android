@@ -642,7 +642,7 @@ void func_84136218(u8 arg0, u8 arg1) {
 }
 
 s32 func_84136294(u8 arg0, u8 arg1) {
-    u8 *p = (u8 *)(u32)D_8419A020 + (arg0 << 6);
+    u8 *p = (u8 *)D_8419A020 + (arg0 << 6); // PORT: no u32 round trip
     return (*(u32 *)p & (1 << arg1)) != 0;
 }
 
@@ -2956,7 +2956,7 @@ void BattleSnapshot_InitializeBuffer(void) {
         *(u16 *)(fields + 0xE) = 1;
         *(u16 *)(fields + 0x10) = 0;
         *(u16 *)(fields + 0x14) = *(u16 *)(*(u8 **)right + 0x16);
-        *(ColorAdjustment *)(colors) = *((ColorAdjustment *)((u8 *)*(u32 *)left + 0x50));
+        *(ColorAdjustment *)(colors) = *((ColorAdjustment *)(*left + 0x50)); // PORT: no u32 round trip
     }
 }
 
