@@ -283,7 +283,8 @@ void func_8310065C(void *arg0, s32 arg1) {
             break;
     }
     FreeBattleSetup_SetBF05(h, 3 - base->config.unk_00);
-    FreeBattleSetup_SetBF00(h, D_831038E0[base->available[base->config.unk_07 + base->config.unk_04 - 1]]);
+    // PORT: the N64 reads the byte at state + 0xAA + unk_04 + unk_07, two before available[] (0xAC), not one
+    FreeBattleSetup_SetBF00(h, D_831038E0[base->available[base->config.unk_07 + base->config.unk_04 - 2]]);
     h->config = base->config;
     if (base->header.unk_1E == 8) {
         h->config.screen = 7;
