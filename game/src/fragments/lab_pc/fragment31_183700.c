@@ -504,8 +504,6 @@ extern void func_88001900(void);
 extern void func_880020CC(void *);
 extern void func_882064B4(s32, void *, void *, void *);
 extern s32 func_88200D04(s32);
-extern void func_882295E4(s32, s32, void *);
-extern void func_88228BCC(s32, s32, void *);
 extern void func_88206430(void);
 extern void func_88206460(void);
 extern void func_8823010C(s32);

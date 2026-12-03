@@ -4156,7 +4156,7 @@ extern u8 *D_882347E4; // PORT: the preview image (func_80043678); C-owned
 extern u32 D_882347F0;
 extern u8** D_88234800;
 extern struct LabPcTransferSelect *D_88234870;
-extern u32 D_882348B0;
+extern struct unk_D_882348B0 *D_882348B0;
 extern s32 D_882348E0;
 extern u32 D_882348F0;
 extern u8** D_88234920;

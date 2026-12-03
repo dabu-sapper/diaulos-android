@@ -46,20 +46,11 @@ typedef struct unk_D_88A01C30_20_entry {
     /* 0x04 */ u8 unk_04;
 } unk_D_88A01C30_20_entry;
 
-typedef struct unk_D_88234634 {
-    u8 *entries;
-    u8 unk_04[8];
-} unk_D_88234634;
 
 typedef struct unk_88201420_rec {
     u16 unk_00[0x3B];
 } unk_88201420_rec;
 
-typedef struct {
-    u8 pad[0xC];
-    void **entries;
-    u32 unused;
-} EntryRow_88201ED0;
 
 
 typedef struct {
@@ -190,7 +181,6 @@ typedef struct {
     u8 unk_15;
 } unk_func_88212A94;
 
-typedef struct { u8 *entries; u32 unk_04; u32 unk_08; } StorageListEntryPointerRecord;
 
 typedef struct {
     u8 unk_00[8];
@@ -205,10 +195,6 @@ typedef struct {
     u8 unk_24[8];
 } StorageListScrollRecord;
 
-typedef struct unk_D_8823463C {
-    u8 unk_00;
-    u8 unk_01[11];
-} unk_D_8823463C;
 
 typedef struct {
     u8 *entry;
@@ -443,44 +429,28 @@ typedef struct List197640 {
 
 typedef struct { u8 b[0x4C]; } T4C;
 
-typedef struct {
-    u8 unused[0x5C];
-    u8 selected;
-    u8 padding[3];
-    void (*callback)(void);
-} Cleanup_88228A48;
+// PORT: Cleanup_88228A48 is LabPcConfirmDialog.
 
-typedef struct {
-    u8 unused[0x60];
-    u8 selected;
-    u8 padding[3];
-    void (*callback)(void);
-} Cleanup_88228DA8;
+// PORT: Cleanup_88228DA8 is LabPcConfirmDialog.
 
-typedef struct {
-    u8 unused[0x1AC];
-    u8 selected;
-    u8 padding[7];
-    void (*callback)(void);
-} Cleanup_88229138;
-
-typedef struct {
-    /* 0x000 */ void *unk_00;
-    /* 0x004 */ s16 unk_04;
-    /* 0x006 */ s16 unk_06;
-    /* 0x008 */ s32 unk_08;
-    /* 0x00C */ s32 unk_0C;
-    /* 0x010 */ s32 unk_10;
-    /* 0x014 */ u8 unk_14[6];
-    /* 0x01A */ s16 unk_1A;
-    /* 0x01C */ u8 unk_1C[0x1AC - 0x1C];
-    /* 0x1AC */ u8 unk_1AC;
+/* The cartridge load dialog (fragment31_19C390.c, func_882295E4; Util_Malloc(0x1B8) on the N64): a kind-2 window
+ * whose heading is a "<COL1,LOAD,...>" string that pulses. PORT: host layout (N64 offsets noted). */
+typedef struct unk_D_882348B0 {
+    /* 0x000 */ LabWindowNode *window;
+    /* 0x004 */ LabHeadedText body;
+    /* 0x054 */ char format[0x40];
+    /* 0x094 */ u8 headingBuffer[0x100];
+    /* 0x194 */ u8 *choices[3];
+    /* 0x1A0 */ Fragment29Envelope blink;
+    /* 0x1AC */ u8 unk_1AC;               // result
     /* 0x1AD */ u8 unk_1AD;
     /* 0x1AE */ u8 unk_1AE;
     /* 0x1AF */ s8 unk_1AF;
     /* 0x1B0 */ s8 unk_1B0;
     /* 0x1B1 */ s8 unk_1B1;
+    /* 0x1B4 */ LabWindowCallback onConfirm;
 } unk_D_882348B0;
+void func_882295E4(s16 x, s16 y, LabWindowCallback onConfirm);
 
 typedef struct unk_func_88002720 {
     s32 unk_00;
@@ -1352,19 +1322,18 @@ typedef struct LabPcStorageUi {
 } LabPcStorageUi;
 extern LabPcStorageUi *D_88234740;
 
-/* Accessed through D_88234820 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
+/* The record action menu (fragment31_194450.c, func_882215A8; Util_Malloc(0x134) on the N64): nine actions for
+ * the selected Pokémon. PORT: host layout (N64 offsets noted). */
 typedef struct unk_D_88234820 {
-    /* 0x00 */ char unk_00[0x10];
-    /* 0x10 */ u16 unk_10;
-    /* 0x12 */ char unk_12[0x1A];
-    /* 0x2C */ u16 unk_2C;
-    /* 0x2E */ char unk_2E[0xA];
-    /* 0x38 */ s32 unk_38;
-    /* 0x3C */ s32 unk_3C;
-    /* 0x40 */ char unk_40[0xE8];
+    /* 0x000 */ LabWindowNode *window;
+    /* 0x004 */ LabPCTextList menu;
+    /* 0x038 */ u8 *strings[9];
+    /* 0x05C */ u8 flags[9];
+    /* 0x065 */ u8 name[0x40];
+    /* 0x0A5 */ u8 message[0x80];
     /* 0x128 */ s32 unk_128;
     /* 0x12C */ s32 unk_12C;
-    /* 0x130 */ char unk_130[0x4];
+    /* 0x130 */ s32 unk_130;
 } unk_D_88234820;
 extern unk_D_88234820 *D_88234820;
 
@@ -1397,22 +1366,17 @@ typedef struct unk_D_88234840 {
 } unk_D_88234840;
 extern unk_D_88234840 *D_88234840;
 
-/* Accessed through D_88234890 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
-typedef struct unk_D_88234890 {
-    /* 0x00 */ void *unk_00;
-    /* 0x04 */ char unk_04[0x4];
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s16 unk_14;
-    /* 0x16 */ s16 unk_16;
-    /* 0x18 */ char unk_18[0x3C];
-    /* 0x54 */ s32 unk_54;
-    /* 0x58 */ s32 unk_58;
-    /* 0x5C */ char unk_5C[0x4];
-    /* 0x60 */ s32 unk_60;
-} unk_D_88234890;
-extern u8 *D_88234890; // PORT: untyped (was unk_D_88234890 *): the block is allocated and read at N64 offsets
+/* A two- or three-choice confirmation: func_88228BCC (fragment31_19BCA0.c, D_88234890, 0x64 bytes on the N64,
+ * result at 0x5C) and func_88228F30 (fragment31_19C000.c, D_882348A0, 0x68 bytes, result at 0x60). PORT: host layout. */
+typedef struct LabPcConfirmDialog {
+    /* 0x00 */ LabWindowNode *window;
+    /* 0x04 */ LabHeadedText body;        // kind-2 window content
+    /* 0x54 */ u8 *choices[3];
+    /*      */ u8 confirmed;
+    /*      */ LabWindowCallback onConfirm;
+} LabPcConfirmDialog;
+extern LabPcConfirmDialog *D_88234890;
+void func_88228BCC(s16 x, s16 y, LabWindowCallback onConfirm);
 
 /* Accessed through D_882348C0 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
 typedef struct unk_D_882348C0 {
@@ -1442,7 +1406,8 @@ typedef struct unk_D_882348A0 {
     /* 0x18 */ char unk_18[0x4C];
     /* 0x64 */ s32 unk_64;
 } unk_D_882348A0;
-extern u8 *D_882348A0; // PORT: untyped (was unk_D_882348A0 *): the block is allocated and read at N64 offsets
+extern LabPcConfirmDialog *D_882348A0;
+void func_88228F30(s16 x, s16 y, LabWindowCallback onConfirm);
 
 /* Accessed through D_88234910 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
 typedef struct unk_D_88234910 {

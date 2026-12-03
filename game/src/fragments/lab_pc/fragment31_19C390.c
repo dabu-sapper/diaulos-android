@@ -19,10 +19,10 @@ void func_88229110(void) {
 // PORT: Util_Free is declared in port_types.h
 
 void func_88229138(void) {
-    Cleanup_88229138 *state = (Cleanup_88229138 *)D_882348B0;
+    unk_D_882348B0 *state = D_882348B0;
 
-    if (state->selected != 0) {
-        state->callback();
+    if (state->unk_1AC != 0) {
+        state->onConfirm();
     } else {
         Input_SetRepeatController(D_80087200);
         func_88001900();
@@ -49,99 +49,99 @@ extern s32 Envelope_Advance(void *);
 
 void func_882291A4(void) {
     s32 pressed;
-    u8 *p;
+    LabPCTextList *p;
 
-    if (((unk_D_882348B0 *)D_882348B0)->unk_1AE != 0) {
-        if (((unk_D_882348B0 *)D_882348B0)->unk_1AE == (((unk_D_882348B0 *)D_882348B0)->unk_1AD + 2)) {
-            if (((unk_D_882348B0 *)D_882348B0)->unk_1AF == 1) {
+    if (D_882348B0->unk_1AE != 0) {
+        if (D_882348B0->unk_1AE == (D_882348B0->unk_1AD + 2)) {
+            if (D_882348B0->unk_1AF == 1) {
                 switch (GbTower_PollPortState(D_88006868)) {
                 case 1:
-                    ((unk_D_882348B0 *)D_882348B0)->unk_1B1 = 1;
+                    D_882348B0->unk_1B1 = 1;
                     break;
                 case 3:
-                    ((unk_D_882348B0 *)D_882348B0)->unk_1B1 = 3;
+                    D_882348B0->unk_1B1 = 3;
                     break;
                 case 2:
-                    ((unk_D_882348B0 *)D_882348B0)->unk_1AF = 2;
-                    ((unk_D_882348B0 *)D_882348B0)->unk_1B0 = 3;
-                    ((unk_D_882348B0 *)D_882348B0)->unk_1B1 = 0;
+                    D_882348B0->unk_1AF = 2;
+                    D_882348B0->unk_1B0 = 3;
+                    D_882348B0->unk_1B1 = 0;
                     break;
                 }
             }
-            if (((unk_D_882348B0 *)D_882348B0)->unk_1AF == 2) {
-                ((unk_D_882348B0 *)D_882348B0)->unk_1B0 = ((unk_D_882348B0 *)D_882348B0)->unk_1B0 - 1;
-                if (((unk_D_882348B0 *)D_882348B0)->unk_1B0 == 1) {
+            if (D_882348B0->unk_1AF == 2) {
+                D_882348B0->unk_1B0 = D_882348B0->unk_1B0 - 1;
+                if (D_882348B0->unk_1B0 == 1) {
                     func_800226C0(0x12C);
-                } else if (((unk_D_882348B0 *)D_882348B0)->unk_1B0 <= 0) {
-                    ((unk_D_882348B0 *)D_882348B0)->unk_1AF = 0;
-                    ((unk_D_882348B0 *)D_882348B0)->unk_1B0 = 0;
+                } else if (D_882348B0->unk_1B0 <= 0) {
+                    D_882348B0->unk_1AF = 0;
+                    D_882348B0->unk_1B0 = 0;
                 }
             }
-            if (((unk_D_882348B0 *)D_882348B0)->unk_1AF == 0) {
+            if (D_882348B0->unk_1AF == 0) {
                 if (func_88201048() != 0) {
                     func_800226C0(0x12D);
-                    func_88004990(*(u8 *)((unk_D_882348B0 *)D_882348B0)->unk_00, 0);
+                    func_88004990(D_882348B0->window->id, 0);
                     D_880068B8 = 1;
-                    ((unk_D_882348B0 *)D_882348B0)->unk_1AC = 1;
-                    ((unk_D_882348B0 *)D_882348B0)->unk_1B1 = -1;
+                    D_882348B0->unk_1AC = 1;
+                    D_882348B0->unk_1B1 = -1;
                 } else {
-                    ((unk_D_882348B0 *)D_882348B0)->unk_1AF = 1;
+                    D_882348B0->unk_1AF = 1;
                     func_800226C0(0x61);
-                    ((unk_D_882348B0 *)D_882348B0)->unk_1B1 = 2;
+                    D_882348B0->unk_1B1 = 2;
                     switch (GbTower_PollPortState(D_88006868)) {
                     case 1:
-                        ((unk_D_882348B0 *)D_882348B0)->unk_1B1 = 1;
+                        D_882348B0->unk_1B1 = 1;
                         break;
                     case 3:
-                        ((unk_D_882348B0 *)D_882348B0)->unk_1B1 = 3;
+                        D_882348B0->unk_1B1 = 3;
                         break;
                     }
                 }
             }
         } else {
-            ((unk_D_882348B0 *)D_882348B0)->unk_1AE = ((unk_D_882348B0 *)D_882348B0)->unk_1AE + 1;
+            D_882348B0->unk_1AE = D_882348B0->unk_1AE + 1;
         }
     } else {
-        p = (u8 *)D_882348B0 + 0x20;
-        sprintf((char *)((u8 *)D_882348B0 + 0x54), "<COL1,LOAD,240,120,30,%d>", Envelope_Advance((u8 *)D_882348B0 + 0x1A0));
-        ((unk_D_882348B0 *)D_882348B0)->unk_0C = func_8004C8A0((u8 *)D_882348B0 + 0x94, 0x100, 0x27, 1);
+        p = &D_882348B0->body.text;
+        sprintf(D_882348B0->format, "<COL1,LOAD,240,120,30,%d>", Envelope_Advance(&D_882348B0->blink));
+        D_882348B0->body.heading[0] = func_8004C8A0(D_882348B0->headingBuffer, 0x100, 0x27, 1);
         pressed = D_80087200->buttonsPressed;
         if (pressed & 0x4000) {
             func_800226C0(0x48);
-            func_88004990(*(u8 *)((unk_D_882348B0 *)D_882348B0)->unk_00, 0);
+            func_88004990(D_882348B0->window->id, 0);
             D_880068B8 = 1;
-            ((unk_D_882348B0 *)D_882348B0)->unk_1AC = 0;
+            D_882348B0->unk_1AC = 0;
         } else if (pressed & 0x8000) {
-            if (*(s16 *)(p + 0x28) == 0) {
+            if (p->selected == 0) {
                 func_800226C0(0x12C);
-                ((unk_D_882348B0 *)D_882348B0)->unk_10 = 0x10;
-                ((unk_D_882348B0 *)D_882348B0)->unk_04 =
-                    (*(u16 *)((u8 *)((unk_D_882348B0 *)D_882348B0)->unk_00 + 0x10) >> 1) +
-                    *(s16 *)((u8 *)((unk_D_882348B0 *)D_882348B0)->unk_00 + 0xC);
-                ((unk_D_882348B0 *)D_882348B0)->unk_06 =
-                    ((unk_D_882348B0 *)D_882348B0)->unk_06 +
-                    ((((unk_D_882348B0 *)D_882348B0)->unk_1A - ((unk_D_882348B0 *)D_882348B0)->unk_06 - 6) >> 1) -
-                    (func_800472B8(((unk_D_882348B0 *)D_882348B0)->unk_10) >> 1);
-                ((unk_D_882348B0 *)D_882348B0)->unk_08 = 1;
-                ((unk_D_882348B0 *)D_882348B0)->unk_0C = func_8004C874(0x27, 3);
-                *(s32 *)(p + 0x24) = 2;
-                ((unk_D_882348B0 *)D_882348B0)->unk_1AE = 1;
+                D_882348B0->body.font = 0x10;
+                D_882348B0->body.x =
+                    (D_882348B0->window->window.targetWidth >> 1) +
+                    D_882348B0->window->window.targetX;
+                D_882348B0->body.y =
+                    D_882348B0->body.y +
+                    ((D_882348B0->body.ruleY - D_882348B0->body.y - 6) >> 1) -
+                    (func_800472B8(D_882348B0->body.font) >> 1);
+                D_882348B0->body.align = 1;
+                D_882348B0->body.heading[0] = func_8004C874(0x27, 3);
+                p->active = 2;
+                D_882348B0->unk_1AE = 1;
             } else {
-                func_88004990(*(u8 *)((unk_D_882348B0 *)D_882348B0)->unk_00, 0);
+                func_88004990(D_882348B0->window->id, 0);
                 D_880068B8 = 1;
-                ((unk_D_882348B0 *)D_882348B0)->unk_1AC = 2 - *(s16 *)(p + 0x28);
-                if (*(s16 *)(p + 0x28) == 1) {
+                D_882348B0->unk_1AC = 2 - p->selected;
+                if (p->selected == 1) {
                     func_800226C0(0x12E);
                 } else {
                     func_800226C0(0x48);
                 }
             }
         } else {
-            func_88002720(p + 0x28, *(u16 *)(p + 0xC), p + 0x2C);
+            func_88002720(&p->selected, p->count, &p->mask);
         }
     }
-    D_8800EF40 = ((unk_D_882348B0 *)D_882348B0)->unk_1B1;
-    if (((unk_D_882348B0 *)D_882348B0)->unk_1B1 != -1) {
+    D_8800EF40 = D_882348B0->unk_1B1;
+    if (D_882348B0->unk_1B1 != -1) {
         D_8800EF41 = D_88006868;
     }
 }
@@ -149,7 +149,7 @@ void func_882291A4(void) {
 
 extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
 void func_882295BC(void) {
-    func_8821D930((D_882348B0 + 4));
+    func_8821D930((u8 *)&D_882348B0->body);
 }
 
 // PORT: Util_Malloc is declared in port_types.h
@@ -196,7 +196,7 @@ extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
 // The struct tag `_PermuterAnon1` is a placeholder name with no known meaning.
 
 
-void func_882295E4(s16 arg0, s16 arg1, s32 arg2)
+void func_882295E4(s16 arg0, s16 arg1, LabWindowCallback arg2)
 {
   u8 i;
   struct _PermuterAnon1
@@ -209,13 +209,13 @@ void func_882295E4(s16 arg0, s16 arg1, s32 arg2)
   struct _PermuterAnon1 a;
   struct { f32 x; } e;
   f32 new_var;
-  D_882348B0 = (u32) Util_Malloc(0x1B8);
+  D_882348B0 = Util_Malloc(sizeof(*D_882348B0)); // PORT: was 0x1B8
   for (i = 0; i < 3; i++)
   {
-    ((s32 *) (((u8 *) D_882348B0) + 0x194))[i] = func_8004C874(0x27, i + 4);
+    D_882348B0->choices[i] = func_8004C874(0x27, i + 4);
   }
 
-  func_88002AA8(((u8 *) D_882348B0) + 0x20, 0, ((u8 *) D_882348B0) + 0x194, 3, 8, 1, 6, 0, 0, 0, 0, 0, 0, D_88006020);
+  func_88002AA8(&D_882348B0->body.text, 0, D_882348B0->choices, 3, 8, 1, 6, 0, 0, 0, 0, 0, 0, D_88006020);
   a.raw = func_80001FF0();
   a.spread = (((((f32) func_80001FF0()) * 19.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
   b.raw = func_80001FF0();
@@ -230,27 +230,27 @@ void func_882295E4(s16 arg0, s16 arg1, s32 arg2)
 
   new_var = (f32) b.raw;
 
-  func_88000288(((u8 *) D_882348B0) + 0x1A0, 0, 0xFF, 0x1E, (s32) (a.spread + e.x), (s32) ((b.spread * 1.0f) + ((7.0f * new_var) / 60.0f)), (s32) ((c.spread * 1.0f) + ((3.0f * ((f32) c.raw)) / 60.0f)), (s32) ((d.spread * 1.0f) + ((6.0f * ((f32) d.raw)) / 60.0f)));
+  func_88000288(&D_882348B0->blink, 0, 0xFF, 0x1E, (s32) (a.spread + e.x), (s32) ((b.spread * 1.0f) + ((7.0f * new_var) / 60.0f)), (s32) ((c.spread * 1.0f) + ((3.0f * ((f32) c.raw)) / 60.0f)), (s32) ((d.spread * 1.0f) + ((6.0f * ((f32) d.raw)) / 60.0f)));
 
-  sprintf((char *) (((u8 *) D_882348B0) + 0x54), "<COL1,LOAD,240,120,30,%d>", *((s16 *) (((u8 *) D_882348B0) + 0x1A2)));
-  func_8004C54C(0x47, (((u8 *) D_882348B0) + 0x54));
-  *((void **) (((u8 *) D_882348B0) + 0xC)) = func_8004C8A0(((u8 *) D_882348B0) + 0x94, 0x100, 0x27, 1);
-  *((s32 *) (((u8 *) D_882348B0) + 8)) = 0;
-  *((s32 *) (((u8 *) D_882348B0) + 0x10)) = 4;
-  *((s16 *) (((u8 *) D_882348B0) + 0x14)) = 1;
-  *((s16 *) (((u8 *) D_882348B0) + 0x16)) = 4;
+  sprintf(D_882348B0->format, "<COL1,LOAD,240,120,30,%d>", D_882348B0->blink.value);
+  func_8004C54C(0x47, D_882348B0->format);
+  D_882348B0->body.heading[0] = func_8004C8A0(D_882348B0->headingBuffer, 0x100, 0x27, 1);
+  D_882348B0->body.align = 0;
+  D_882348B0->body.font = 4;
+  D_882348B0->body.spacingX = 1;
+  D_882348B0->body.spacingY = 4;
 
-  *((void **) (((u8 *) D_882348B0) + 0)) = (void *) ((u8 *)&D_8800ED50[func_88004804(((u8 *) D_882348B0) + 4, 2, arg0, arg1, 4, 1, 0xDC, 0xDC, 0xB4, &func_882291A4, (s32 *) func_882295BC, (s32 *) func_88229110, (s32 *) func_88229138, 0, 0)]);
+  D_882348B0->window = &D_8800ED50[func_88004804(&D_882348B0->body, 2, arg0, arg1, 4, 1, 0xDC, 0xDC, 0xB4, &func_882291A4, (s32 *) func_882295BC, func_88229110, func_88229138, 0, 0)];
   D_880068B4 = 0;
-  *((s32 *) (((u8 *) D_882348B0) + 0x1B4)) = arg2;
+  D_882348B0->onConfirm = arg2;
 
   d.raw = func_80001FF0();
   d.spread = (((((f32) func_80001FF0()) * 30.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
 
-  *((s8 *) (((u8 *) D_882348B0) + 0x1AD)) = Credits_RandomRange((u32) ((s32) ((d.spread * 1.0f) + ((30.0f * ((f32) d.raw)) / 60.0f))));
+  D_882348B0->unk_1AD = Credits_RandomRange((u32) ((s32) ((d.spread * 1.0f) + ((30.0f * ((f32) d.raw)) / 60.0f))));
 
-  *((s8 *) (((u8 *) D_882348B0) + 0x1AE)) = 0;
-  *((s8 *) (((u8 *) D_882348B0) + 0x1AF)) = 0;
-  *((s8 *) (((u8 *) D_882348B0) + 0x1B0)) = 0;
-  *((s8 *) (((u8 *) D_882348B0) + 0x1B1)) = -1;
+  D_882348B0->unk_1AE = 0;
+  D_882348B0->unk_1AF = 0;
+  D_882348B0->unk_1B0 = 0;
+  D_882348B0->unk_1B1 = -1;
 }

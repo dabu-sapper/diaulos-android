@@ -343,8 +343,6 @@ void func_88214394(void) {
 extern void func_88206508(void *arg0, u8 *arg1); // PORT: as defined in src/fragments/lab_pc/fragment31_179030.c
 extern void func_882206A0(s32);
 extern s32 func_88200D04(s32);
-extern void func_882295E4(s32, s32, void (*)(void));
-extern void func_88228BCC(s32, s32, void (*)(void));
 extern void func_88206430(void);
 extern void func_880020CC(u8 *);
 

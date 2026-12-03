@@ -342,8 +342,6 @@ void func_8820CE2C(void) {
 
 extern void func_88206508(void *, u8 *);
 extern s32 func_88200D04(u8);
-extern void func_882295E4(s16, s16, s32);
-extern void func_88228BCC(s16, s16, s32);
 extern void func_882064B4(s32, s32 *, void *, void *);
 extern void func_880020CC(void *);
 extern u8 *func_8822CED0(u8 arg0, s16 arg1, u8 arg2, void (*arg3)(void));// PORT: as defined in game/src/fragments/lab_pc/fragment31_19F570.c

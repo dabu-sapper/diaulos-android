@@ -72,6 +72,19 @@ typedef struct LabPCTextList {
 LabPCTextList *func_88002AA8(void *node, s32 align, u8 **strings, u16 count, s32 font, s16 spacingX, s16 spacingY,
                              s16 left, s16 right, s16 top, s16 bottom, s32 constrain, s16 selection, void *mask);
 
+/* Kind-2 window content: a one-line heading over a text menu, with a rule between them (func_88003858 sizes the
+ * window, func_8821D930 draws it). N64: heading pointer at 0x08, font 0x0C, rule 0x14-0x18, menu at 0x1C (0x50 in
+ * all). PORT: host layout. */
+typedef struct LabHeadedText {
+    /* 0x00 */ s16 x, y;
+    /* 0x04 */ s32 align;
+    /* 0x08 */ u8 *heading[1];
+    /*      */ s32 font;
+    /*      */ s16 spacingX, spacingY;
+    /*      */ s16 ruleX, ruleY, ruleWidth;
+    /*      */ LabPCTextList text;
+} LabHeadedText;
+
 /* Kind-1 window content: two string columns side by side (func_880036CC sizes the window to them).
  * N64: column 0x10 bytes (strings, count, selection, mask), pair 0x30 bytes. PORT: host layout. */
 typedef struct LabListColumn {

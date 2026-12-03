@@ -473,20 +473,21 @@ void func_880036CC(F29Rect *rect, u8 *data) {
 }
 #undef DATA
 
-void func_88003858(F29Rect *rect, u8 *data) {
+void func_88003858(F29Rect *rect, u8 *arg1) {
+    LabHeadedText *data = (LabHeadedText *)arg1; // PORT: host-typed (was read at N64 offsets)
     u16 headingHeight;
-    F29TextLayout *text;
+    LabPCTextList *text;
 
-    headingHeight = func_88002A08((u8 **)(data + 8), 1, *(s32 *)(data + 12), *(s16 *)(data + 18));
-    text = (F29TextLayout *)(data + 0x1C);
-    text->width = func_88002958(text->strings, text->count, text->font, text->spacingX);
-    rect->width = (func_80049290(*(s32 *)(data + 12), *(s16 *)(data + 16), *(u8 **)(data + 8)) < text->width + 8
+    headingHeight = func_88002A08(data->heading, 1, data->font, data->spacingY);
+    text = &data->text;
+    text->width = func_88002958(text->strings, text->count, text->font, text->spacing_x);
+    rect->width = (func_80049290(data->font, data->spacingX, data->heading[0]) < text->width + 8
                        ? text->width + 8
-                       : func_80049290(*(s32 *)(data + 12), *(s16 *)(data + 16), *(u8 **)(data + 8))) + 25;
-    rect->height = func_88002A08(text->strings, text->count, text->font, text->spacingY) + headingHeight + 43;
+                       : func_80049290(data->font, data->spacingX, data->heading[0])) + 25;
+    rect->height = func_88002A08(text->strings, text->count, text->font, text->spacing_y) + headingHeight + 43;
     func_88003480(rect->anchor, rect->width, rect->height, &rect->x, &rect->y);
-    *(s16 *)data = rect->x + 11;
-    *(s16 *)(data + 2) = rect->y + 11;
+    data->x = rect->x + 11;
+    data->y = rect->y + 11;
     switch (text->align) {
     case 0:
         text->x = rect->x + 15;
@@ -499,9 +500,9 @@ void func_88003858(F29Rect *rect, u8 *data) {
         break;
     }
     text->y = rect->y + headingHeight + 27;
-    *(s16 *)(data + 0x14) = *(s16 *)data;
-    *(s16 *)(data + 0x16) = text->y - 10;
-    *(s16 *)(data + 0x18) = rect->width - 25;
+    data->ruleX = data->x;
+    data->ruleY = text->y - 10;
+    data->ruleWidth = rect->width - 25;
 }
 
 void func_88003A00(u8 *arg0) {

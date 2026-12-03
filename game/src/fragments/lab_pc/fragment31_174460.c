@@ -390,24 +390,14 @@ void *func_88201ED0(u8 arg0, u8 arg1) {
 }
 
 s32 func_88201F0C(void) {
-    struct S {
-        u8 pad[0x10];
-        void **entries;
-        u8 unk_14;
-        u8 count;
-    };
-    struct R {
-        u8 pad[0x26];
-        u8 flags;
-    };
-    struct R **entry = ((struct S *)D_88A01C34)->entries;
+    BoxEntry58 **entry = D_88A01C34[0].entries; // PORT: typed party box (was a local struct with a 4-byte pointer slot)
     u32 i;
 
-    if (((struct S *)D_88A01C34)->count == 0) {
+    if (D_88A01C34[0].count == 0) {
         return 1;
     }
-    for (i = 0; i < ((struct S *)D_88A01C34)->count; i++, entry++) {
-        if (!((*entry)->flags & 1) && *(u16 *)((u8 *)*entry + 0x2E) != 0) {
+    for (i = 0; i < D_88A01C34[0].count; i++, entry++) {
+        if (!(((u8 *)*entry)[0x26] & 1) && *(u16 *)((u8 *)*entry + 0x2E) != 0) {
             return 0;
         }
     }

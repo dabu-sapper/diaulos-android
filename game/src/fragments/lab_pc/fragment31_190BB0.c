@@ -39,21 +39,20 @@ extern void func_88002820(s16 x, s16 y, s8 style, u8 **text, u16 count, s16 spac
 
 
 void func_8821D930(u8 *arg0) {
-    u8 *entry = arg0 + 0x1C;
+    LabHeadedText *data = (LabHeadedText *)arg0; // PORT: host-typed kind-2 content (heading pointer was read as u32)
+    LabPCTextList *entry = &data->text;
 
     gSPDisplayList(D_800D0510++, D_80094DE0);
-    func_880008B0(*(s16 *)(arg0 + 0x14), *(s16 *)(arg0 + 0x16), *(s16 *)(arg0 + 0x18));
+    func_880008B0(data->ruleX, data->ruleY, data->ruleWidth);
     func_800498C4();
     func_8004989C(0x14);
-    func_800496A4(*(u32 *)(arg0 + 0xC), *(s16 *)(arg0 + 0x10));
-    func_800495F8(*(s16 *)arg0, *(s16 *)(arg0 + 2), *(u32 *)(arg0 + 4), (const char *)(*(u32 *)(arg0 + 8)));
-    func_800496A4(*(u32 *)(entry + 0x10), *(s16 *)(entry + 0x14));
+    func_800496A4(data->font, data->spacingX);
+    func_800495F8(data->x, data->y, data->align, (const char *)data->heading[0]);
+    func_800496A4(entry->font, entry->spacing_x);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_88002820(*(s16 *)entry, *(s16 *)(entry + 2), *(s8 *)(entry + 7), *(u8 **)(entry + 8),
-                  *(u16 *)(entry + 0xC), *(s16 *)(entry + 0x16), entry + 0x2C);
+    func_88002820(entry->x, entry->y, (s8)entry->align, entry->strings, entry->count, entry->spacing_y, &entry->mask);
     func_800499EC();
-    func_880009A8(*(s32 *)(entry + 0x24) == 1, *(s16 *)entry,
-                  26 * *(s16 *)(entry + 0x28) + *(s16 *)(entry + 2), *(s16 *)(entry + 0xE), 0x14, 6, 6);
+    func_880009A8(entry->active == 1, entry->x, 26 * entry->selected + entry->y, entry->width, 0x14, 6, 6);
 }
 
 u8 *func_8821DA70(s32 arg0) {

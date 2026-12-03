@@ -222,9 +222,6 @@ s32 func_88216E28(s8 arg0, s8 arg1) {
 
 s32 func_88200D04(s32);
 s32 func_88201F0C();
-s32 func_88228BCC(s32, s32, void (*)());
-s32 func_88228F30(s32, s32, void (*)());
-s32 func_882295E4(s32, s32, void (*)());
 
 void func_88216E80(void) {
     if (func_88201F0C() != 0) {

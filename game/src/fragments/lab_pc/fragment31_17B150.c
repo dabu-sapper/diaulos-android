@@ -366,9 +366,6 @@ extern void func_882064B4();
 extern void func_8822E290();
 extern void func_880020CC();
 extern s32 func_88200D04();
-extern void func_88228F30();
-extern void func_882295E4();
-extern void func_88228BCC();
 
 
 
