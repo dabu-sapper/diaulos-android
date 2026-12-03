@@ -33,14 +33,14 @@ extern void func_8410E878(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 extern void func_8410D088(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);// PORT: as defined in game/src/fragments/battle_engine/fragment79_37A6E0.c
 extern void func_8410E878(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 void BattleAnim_ModelDispatch_016(u8 *arg0, ActivePokemon *arg1) {
-    *(f32 *)(arg0 + 0x2C) = 45.0f;
+    ((S1_unk_D_86002F34_00C *)arg0)->unk_24.fovy = 45.0f; // PORT: was *(f32 *)(arg0 + 0x2C), the N64 offset
     func_8410D088(arg0, arg1);
     func_8410E878(arg0, arg1);
 }
 
 extern void func_8410E73C(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 void BattleAnim_ModelDispatch_044(u8 *arg0, void *arg1) {
-    *(f32 *)(arg0 + 0x2C) = 45.0f;
+    ((S1_unk_D_86002F34_00C *)arg0)->unk_24.fovy = 45.0f; // PORT: was *(f32 *)(arg0 + 0x2C), the N64 offset
     func_8410E73C(arg0, arg1);
 }
 

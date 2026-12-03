@@ -859,6 +859,10 @@ s32 func_8001926C(s32 arg0, s32 arg1, s32 arg2, s32 *loopEnd, s32 *samplePosInt)
     u8 *note;
     u8 *tunedSample;
 
+    // PORT: no sound engine runs while the audio engine is gated off (Audio_ThreadMain), so no layer plays a note
+    if (!Port_AudioEnabled() || seqPlayer == NULL) {
+        return FALSE;
+    }
     if ((*(u32 *)seqPlayer >> 31) && (**(u32 **)(seqPlayer + 0x38 + arg1 * 4) >> 31)) {
         layer = *(u8 **)(*(u8 **)(seqPlayer + 0x38 + arg1 * 4) + 0x54 + arg2 * 4);
         if (layer == NULL) {

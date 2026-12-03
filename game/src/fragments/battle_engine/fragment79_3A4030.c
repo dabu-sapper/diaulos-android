@@ -1770,7 +1770,9 @@ extern void func_841397FC(u8,u8);
 extern struct unk_D_84195248 D_84195248[2];
 void func_84139EB0(s32 arg0) {
     u8 *data; s32 flags;
-    data = D_84195248[arg0].inputs[D_84195248[arg0].selected]; // PORT: typed (N64 24-byte stride) flags = *(u16 *)(data + 8);
+    data = D_84195248[arg0].inputs[D_84195248[arg0].selected]; // PORT: typed (N64 24-byte stride)
+    // PORT: this read sat inside the comment above, so flags was never set and the command menu ignored A, B and Z
+    flags = ((ControllerState *)data)->buttonsPressed;
     if (flags & 0x8000) func_841397FC(arg0, 2); else if (flags & 0x4000) func_841397FC(arg0, 5); else if (flags & 0x1000) func_84139C54(arg0);
 }
 
@@ -2833,12 +2835,12 @@ void Battle_InitializeSideDisplayStates(void) {
     u8 side;
     struct unk_D_84195248 *state;
     u8 *team;
-    u8 (*inputs)[40];
-    for (inputs = (u8 (*)[40])D_800CE060, i = 0; i < 2; i++) {
+    for (i = 0; i < 2; i++) {
         state = &D_84195248[i]; // PORT: typed (N64 24-byte stride, pointers at 0/4)
         team = (u8 *)D_841951F8[i];
-        state->inputs[0] = inputs[state->input0];
-        state->inputs[1] = inputs[state->input1];
+        // PORT: index the host ControllerState array (the N64 stepped 40 bytes, its record size; the host's is larger)
+        state->inputs[0] = (u8 *)&D_800CE060[state->input0];
+        state->inputs[1] = (u8 *)&D_800CE060[state->input1];
         state->phase = 1;
         state->kind = 1;
         state->delay = 10;

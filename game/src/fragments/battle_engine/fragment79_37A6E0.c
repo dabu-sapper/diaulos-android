@@ -716,7 +716,7 @@ void BattleAnim_UpdateCameraHeightTarget(S1_unk_D_86002F34_00C *arg0, ActivePoke
     if (D_841911E8->unk_80 * 0.6 < separation) {
         func_841203B4((u8 *)&D_841911E8->unk_60, position[1], 0.3f);
     }
-    *(f32 *)(arg0 + 184) = D_841911E8->unk_60;
+    arg0->unk_60.at.y = D_841911E8->unk_60; // PORT: was *(f32 *)(arg0 + 184), the N64 offset of at.y (on a typed pointer)
 }
 
 void BattleAnim_ModelDispatch_024(S1_unk_D_86002F34_00C *arg0, s32 arg1) {
