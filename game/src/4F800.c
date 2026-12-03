@@ -28,7 +28,7 @@ extern void _bzero(void *, s32);
 void func_8004EC00(s32 arg0, s32 arg1) {
     s32 index;
     Pair4EC00G *entry;
-    Pair4EC00G *entry2;
+    unk_func_8004EC00 *entry2;
     index = D_80128120;
     if (index < 0x1F) {
         entry = (Pair4EC00G *)(D_80128128 + index * 4);
@@ -36,9 +36,9 @@ void func_8004EC00(s32 arg0, s32 arg1) {
         D_80128120 = index + 1;
         index = D_80128120;
     }
-    entry2 = (Pair4EC00G *)(D_80128128 + index * 4);
-    *(s16 *)entry2 = arg0;
-    *(s16 *)((u8 *)entry2 + 2) = arg1;
+    entry2 = (unk_func_8004EC00 *)(D_80128128 + index * 4);
+    entry2->unk_00 = arg0;
+    entry2->unk_02 = arg1;
 }
 
 void func_8004EC5C(void) { if (D_80128120 > 0) { D_80128120--; } }

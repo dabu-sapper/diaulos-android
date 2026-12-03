@@ -1442,7 +1442,7 @@ s32 func_8005AEA0(void) {
     func_80054E48(3);
 
     if (D_8012874C != 0) {
-        GbTower_SetPollMask(*(u8 *)((u8 *)&D_80128748 + 3));
+        GbTower_SetPollMask(((unk_D_80128748 *)&D_80128748)->unk_03);
     }
 
     return D_80128748;

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "4420.h"
+#include "229E0.h" // PORT: the pool state and fragment header structs (4420.h only declares them)
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 Jpeg_DecodeMcus(void*, s16*, u32, u8, void*);
@@ -134,8 +135,6 @@ void Jpeg_BuildDspOutput(S1_unk_func_80003680_sp90* arg0, u8(arg1)[2][0x80], S1_
 }
 
 typedef struct S1_unk_func_80003680_sp60 S1_unk_func_80003680_sp60;
-typedef struct S1_unk_func_80003680_sp27 S1_unk_func_80003680_sp27;
-typedef struct S1_JpegHuffmanTable S1_JpegHuffmanTable;
 struct S1_unk_func_80003680_sp60 {
       s32 readOffset;
       u8 bitCount;
@@ -239,14 +238,6 @@ s32 Jpeg_DecodeImage(u8 *addr, s32 arg1, u8 *arg2) // PORT: addr is the output b
 
 void Dma_InitializeCompletionQueue(void) { extern OSMesgQueue D_800CD000; extern OSMesg D_800CD018[]; osCreateMesgQueue(&D_800CD000, D_800CD018, 1); }
 
-typedef struct S1_PERSSZP S1_PERSSZP;
-struct S1_PERSSZP {
-    /* 0x00 */ char magic[0x8]; // PERS-SZP
-    /* 0x08 */ u32 header_size;
-    /* 0x0C */ u32 decompressed_size1; // How do these differ?
-    /* 0x10 */ u32 decompressed_size2;
-    /* 0x14 */ u32 relocationCount; // Yay0_DecompressAndRelocate: (value, offset) pair count following the header
-};
 void Yay0_DecompressAndRelocate(u8* in_header, u8* memory) {
     UNUSED s32 pad2;
     S1_PERSSZP* header = in_header;
@@ -334,7 +325,7 @@ void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2) {
 }
 
 s32 func_800040C4(u8 *arg0) {
-    return *(s32 *)(arg0 + 0xC) + 0x100;
+    return ((PresJpegHeader *)arg0)->outputSize + 0x100;
 }
 
 // Header of a "PRESJPEG" file, identified by func_800042C0 and func_80004458.
@@ -356,7 +347,7 @@ u8 *func_800040D0(void *pool, void *src, PresJpegHeader *file, s32 side) { // PO
     if (pool == NULL) {
         buffer = main_pool_alloc(func_800040C4((u8 *)file), side);
     } else {
-        previous_offset = *(s32 *)((u8 *)pool + 4);
+        previous_offset = (s32)((S1_MainPoolState *)pool)->listHeadL;
         buffer = MainPool_AllocAligned(pool, file->outputSize + 0x100, 0x10);
     }
     if (buffer != NULL) {
@@ -526,33 +517,6 @@ void func_80004718(s32 arg0, u8 *arg1) {
     Memmap_RelocateFragment(arg0, arg1);
     main_pool_realloc(arg1, ((struct Fragment *)arg1)->sizeInRam);
 }
-
-#define RELOCATIONS_SIZE 1
-typedef struct S1_Fragment S1_Fragment;
-typedef struct S1_MainPoolState S1_MainPoolState;
-typedef struct S1_MainPoolBlock S1_MainPoolBlock;
-struct S1_Fragment {
-      u32 inst[2];
-      char magic[8];
-      u32 headerSize;
-      u32 relocOffset;
-      u32 sizeInRom;
-      u32 sizeInRam;
-      char data[RELOCATIONS_SIZE];
-};
-struct S1_MainPoolState {
-      s32 freeSpace;
-      S1_MainPoolBlock *listHeadL;
-      S1_MainPoolBlock *listHeadR;
-      struct S1_MainPoolState *prev;
-};
-typedef void (*S1_AllocateFunc)(struct S1_MainPoolBlock*, u32);
-struct S1_MainPoolBlock {
-      struct S1_MainPoolBlock *prev;
-      struct S1_MainPoolBlock *next;
-      S1_AllocateFunc func;
-      s32 arg;
-};
 void func_800047B0(S1_MainPoolState* arg0, u32 arg1, S1_Fragment* arg2) {
     Memmap_NormalizeFragmentHeader((struct Fragment *)arg2); // PORT: the header words are big-endian
     arg1 = Port_FragmentSlotOf(arg2, arg1); // PORT

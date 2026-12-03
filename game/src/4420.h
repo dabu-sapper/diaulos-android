@@ -39,6 +39,26 @@ struct S1_BinArchive {
     /* 0x0C */ u32 num_files;
 };
 
+typedef struct S1_JpegHuffmanTable S1_JpegHuffmanTable; // PORT: the struct is defined in 4420.c (the input buffer is a host pointer)
+
+typedef struct S1_unk_func_80003680_sp27 S1_unk_func_80003680_sp27; // PORT: the struct is defined in 4420.c (the input buffer is a host pointer)
+
+typedef struct S1_PERSSZP {
+    /* 0x00 */ char magic[0x8];
+    /* 0x08 */ u32 header_size;
+    /* 0x0C */ u32 decompressed_size1;
+    /* 0x10 */ u32 decompressed_size2;
+    /* 0x14 */ u32 relocationCount;
+} S1_PERSSZP;
+
+struct S1_MainPoolBlock;
+typedef void (*S1_AllocateFunc)(struct S1_MainPoolBlock *, u32);
+typedef struct S1_MainPoolBlock S1_MainPoolBlock; // PORT: the struct is defined in 229E0.h
+
+typedef struct S1_MainPoolState S1_MainPoolState; // PORT: the struct is defined in 229E0.h
+
+typedef struct S1_Fragment S1_Fragment; // PORT: the struct is defined in 229E0.h
+
 typedef struct S1_BinArchiveFile4420 {
     u32 offset;
     u32 size;

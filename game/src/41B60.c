@@ -117,7 +117,7 @@ u8 *func_800411F0(void *arg0, u8 *arg1, s32 arg2, u8 *arg3) {
     u8 *sp1C;
 
     if (arg1 == NULL) {
-        var_a1 = MainPool_AllocAligned(arg0, *(u32 *)((u8 *)arg3 + 0x10), 0x10);
+        var_a1 = MainPool_AllocAligned(arg0, ((unk_func_800411F0 *)arg3)->unk_10, 0x10);
     } else {
         var_a1 = arg1;
     }

@@ -7,9 +7,14 @@
 // PORT: StageContextRecord is defined in port_types.h (the images are host pointers)
 
 typedef struct {
-    u8 pad16[0x16];
-    s8 index16;
-} Func80008944State;
+    /* 0x00 */ s8 unk_00;
+    /* 0x01 */ s8 unk_01;
+    /* 0x02 */ s8 unk_02;
+    /* 0x03 */ s8 unk_03;
+    /* 0x04 */ void *unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+} unk_D_800D0540;
 
 
 /* Function prototypes */

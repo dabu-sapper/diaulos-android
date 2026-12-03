@@ -33,8 +33,8 @@ s32 func_80067300(u8 *arg0) {
     if (sp28 == 2) {
         sp24 = 1;
     } else {
-        if (*(s8 *)(arg0 + 0x93C) >= 0 && *(s8 *)(arg0 + 0x93C) < 4 &&
-            !GbSave_GetPortAvailability(*(s8 *)(arg0 + 0x93C))) {
+        if (((unk_func_80067300_arg0 *)arg0)->unk_93C >= 0 && ((unk_func_80067300_arg0 *)arg0)->unk_93C < 4 &&
+            !GbSave_GetPortAvailability(((unk_func_80067300_arg0 *)arg0)->unk_93C)) {
             sp30 = 1;
         }
         sp24 = 0;

@@ -198,13 +198,15 @@ void func_8001BDF0(u8 *arg0) {
 }
 
 void func_8001BE1C(void *arg0, s32 arg1, s32 arg2) {
-    (*(s8 *)((u8 *)(arg0) + (0))) = 0;
-    (*(s16 *)((u8 *)(arg0) + (2))) = 0;
-    (*(s32 *)((u8 *)(arg0) + (0x1C))) = arg1;
-    (*(f32 *)((u8 *)(arg0) + (4))) = 0.0f;
-    (*(f32 *)((u8 *)(arg0) + (0x10))) = 0.0f;
-    (*(f32 *)((u8 *)(arg0) + (8))) = 0.0f;
-    (*(f32 *)((u8 *)(arg0) + (0xC))) = 0.0f;
+    unk_func_8001BE1C *adsr = arg0;
+
+    adsr->unk_00 = 0;
+    adsr->unk_02 = 0;
+    adsr->unk_1C = arg1;
+    adsr->unk_04 = 0.0f;
+    adsr->unk_10 = 0.0f;
+    adsr->unk_08 = 0.0f;
+    adsr->unk_0C = 0.0f;
 }
 
 f32 AudioAdsr_Update(void *arg0) {

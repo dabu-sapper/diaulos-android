@@ -10,8 +10,8 @@ extern void _bzero(void *, s32);
 void func_80068A50(void *arg0, void *arg1) {
     if (arg0 != NULL) {
         _bzero(arg0, 0x5C);
-        *(u8 *)arg0 = 0;
-        *(Copy9Layout *)((u8 *)arg0 + 4) = *(Copy9Layout *)arg1;
+        ((unk_func_80068A50 *)arg0)->unk_00 = 0;
+        ((unk_func_80068A50 *)arg0)->unk_04 = *(Copy9Layout *)arg1;
     }
 }
 
@@ -138,8 +138,8 @@ s32 func_80068CBC(void *arg0) {
     Fragment_Load((((u32)D_81700000 & 0x0FF00000) >> 20) - 0x10, fragment18_ROM_START, fragment19_ROM_START);
     Fragment_LoadAndCall((((u32)D_83100000 & 0x0FF00000) >> 20) - 0x10, fragment6_ROM_START, fragment7_ROM_START, 0, temp_v0);
     var_v1 = 1;
-    *(Copy9Layout *)arg0 = *(Copy9Layout *)((u8 *)temp_v0 + 4);
-    if ((*(u8 *)((u8 *)temp_v0 + 0x58) & 1) != 0) {
+    *(Copy9Layout *)arg0 = ((unk_func_80068A50 *)temp_v0)->unk_04;
+    if ((((unk_func_80068A50 *)temp_v0)->unk_58 & 1) != 0) {
         var_v1 = 0;
     } else {
         var_v1 = 1;

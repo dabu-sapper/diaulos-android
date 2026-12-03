@@ -588,27 +588,28 @@ Gfx *func_8000D710(Gfx *arg0, s32 arg1, u8 *arg2)
 {
     Gfx *cmd_gfx;
     Gfx *cmd_gfx2;
+    SynthesisReverb *reverb = (SynthesisReverb *)arg2;
 
-    if (*(s32 *)(arg2 + 0x270) != 0) {
+    if (reverb->unk_270 != 0) {
         cmd_gfx = arg0++;
         cmd_gfx->words.w0 = (arg1 & 0xFFFF) | 0x07020000;
-        cmd_gfx->words.w1 = *(s32 *)(arg2 + 0x270);
+        cmd_gfx->words.w1 = reverb->unk_270;
         cmd_gfx2 = arg0++;
         // FAKE: the shift pair folds to << 0x10; the folded first shift
         // claims one IDO temp-walk slot, which the t-register rotation of
         // both slot blocks depends on.
-        cmd_gfx2->words.w0 = ((*(u8 *)arg2 << 8) << 8) | 0x07000000 | 0xC70;
-        cmd_gfx2->words.w1 = *(s32 *)(arg2 + 0x280);
+        cmd_gfx2->words.w0 = ((reverb->resampleFlags << 8) << 8) | 0x07000000 | 0xC70;
+        cmd_gfx2->words.w1 = reverb->unk_280;
     }
-    if (*(s32 *)(arg2 + 0x274) != 0) {
+    if (reverb->unk_274 != 0) {
         cmd_gfx = arg0++;
         cmd_gfx->words.w0 = (arg1 & 0xFFFF) | 0x07020000;
-        cmd_gfx->words.w1 = *(s32 *)(arg2 + 0x274);
+        cmd_gfx->words.w1 = reverb->unk_274;
         cmd_gfx2 = arg0++;
         // FAKE: same << 0x10 fold, spelled differently from the first slot's
         // chain so uopt does not CSE the two folds into one walk-slot claim.
-        cmd_gfx2->words.w0 = ((*(u8 *)arg2 << 4) << 12) | 0x07000000 | 0xE10;
-        cmd_gfx2->words.w1 = *(s32 *)(arg2 + 0x284);
+        cmd_gfx2->words.w0 = ((reverb->resampleFlags << 4) << 12) | 0x07000000 | 0xE10;
+        cmd_gfx2->words.w1 = reverb->unk_284;
     }
     return arg0;
 }
@@ -635,7 +636,7 @@ Acmd *func_8000D7B8(Acmd *cmd, SynthesisReverb *reverb, s32 update_index)
 }
 void func_8000D7B8_padding(void) {}
 
-void func_8000D880(u8 *arg0, s32 arg1, s32 arg2) { *(u32 *)(arg0 + 0) = ((u32)arg1 & 0x00FFFFFF) | 0x02000000; *(u32 *)(arg0 + 4) = arg2; }
+void func_8000D880(u8 *arg0, s32 arg1, s32 arg2) { ((Acmd *)arg0)->words.w0 = ((u32)arg1 & 0x00FFFFFF) | 0x02000000; ((Acmd *)arg0)->words.w1 = arg2; }
 
 void func_8000D8A0(void) {}
 void func_8000D8A0_padding(void) {}
@@ -647,9 +648,9 @@ void func_8000D8A0_padding6(void) {}
 
 void func_8000D8D8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
-  *((s32 *) (((u8 *) arg0) + 0)) = (s32) ((((arg1 & 0xFF) << 0x10) | 0x08000000) | (arg2 & 0xFFFF));
-  *((s32 *) (((u8 *) arg0) + 4)) = (s32) ((arg3 << 0x10) | (arg4 & 0xFFFF));
-  *((s32 *) (((u8 *) arg0) + 4)) = (s32) (((arg3 << 3) << 13) | (arg4 & 0xFFFF));
+  ((Acmd *)arg0)->words.w0 = (s32) ((((arg1 & 0xFF) << 0x10) | 0x08000000) | (arg2 & 0xFFFF));
+  ((Acmd *)arg0)->words.w1 = (s32) ((arg3 << 0x10) | (arg4 & 0xFFFF));
+  ((Acmd *)arg0)->words.w1 = (s32) (((arg3 << 3) << 13) | (arg4 & 0xFFFF));
 }
 
 void func_8000D90C(void) {}
@@ -657,8 +658,8 @@ void func_8000D90C_padding(void) {}
 
 void func_8000D91C(void *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-  *((s32 *) (((u8 *) arg0) + 0)) = (s32) ((arg1 & 0xFFFFFF) | 0x0A000000);
-  *((s32 *) (((u8 *) arg0) + 4)) = (s32) (((arg2 << 4) << 12) | (arg3 & 0xFFFF));
+  ((Acmd *)arg0)->words.w0 = (s32) ((arg1 & 0xFFFFFF) | 0x0A000000);
+  ((Acmd *)arg0)->words.w1 = (s32) (((arg2 << 4) << 12) | (arg3 & 0xFFFF));
 }
 
 void func_8000D948(void) {}
@@ -668,22 +669,22 @@ void func_8000D948_padding3(void) {}
 
 void func_8000D968(void *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-  *((s32 *) (((u8 *) arg0) + 0)) = (arg3 & 0xFFFF) | 0x11000000;
-  *((s32 *) (((u8 *) arg0) + 4)) = (s32) (((arg1 << 8) << 8) | (arg2 & 0xFFFF));
+  ((Acmd *)arg0)->words.w0 = (arg3 & 0xFFFF) | 0x11000000;
+  ((Acmd *)arg0)->words.w1 = (s32) (((arg1 << 8) << 8) | (arg2 & 0xFFFF));
 }
 
 void func_8000D98C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
-  *((s32 *) (((u8 *) arg0) + 0)) = (s32) ((((arg1 & 0xFF) << 0x10) | 0x12000000) | (arg2 & 0xFFFF));
-  *((s32 *) (((u8 *) arg0) + 4)) = (s32) (((arg3 << 4) << 12) | (arg4 & 0xFFFF));
+  ((Acmd *)arg0)->words.w0 = (s32) ((((arg1 & 0xFF) << 0x10) | 0x12000000) | (arg2 & 0xFFFF));
+  ((Acmd *)arg0)->words.w1 = (s32) (((arg3 << 4) << 12) | (arg4 & 0xFFFF));
 }
 
 void func_8000D9C0(void) {
 }
 
 void func_8000D9C8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    (*(s32 *)((u8 *)(arg0) + (0))) = (s32) ((((arg2 >> 4) & 0xFF) << 0x10) | 0x14000000 | (arg1 & 0xFFFF));
-    (*(s32 *)((u8 *)(arg0) + (4))) = arg3;
+    ((Acmd *)arg0)->words.w0 = (s32) ((((arg2 >> 4) & 0xFF) << 0x10) | 0x14000000 | (arg1 & 0xFFFF));
+    ((Acmd *)arg0)->words.w1 = arg3;
 }
 
 void func_8000D9F0(void) {
@@ -691,17 +692,17 @@ void func_8000D9F0(void) {
 
 void func_8000D9F8(void *arg0, s32 arg1, s32 arg2)
 {
-  u8 *new_var;
-  new_var = (u8 *) arg0;
-  *((s32 *) (new_var + 0)) = 0x16000000;
- do { *((s32 *) (((u8 *) arg0) + 4)) = (s32) (((arg1 << 7) << 9) | (arg2 & 0xFFFF)); } while (0);
+  Acmd *new_var;
+  new_var = (Acmd *) arg0;
+  new_var->words.w0 = 0x16000000;
+ do { ((Acmd *)arg0)->words.w1 = (s32) (((arg1 << 7) << 9) | (arg2 & 0xFFFF)); } while (0);
 }
 
 void func_8000DA14(void) {}
 void func_8000DA14_padding(void) {}
 void func_8000DA14_padding2(void) {}
 
-void func_8000DA2C(u8 *arg0, s32 arg1, s32 arg2) { *(u32 *)(arg0 + 0) = 0x17000000 | (((u32)arg1 & 0xFF) << 16); *(u32 *)(arg0 + 4) = arg2; }
+void func_8000DA2C(u8 *arg0, s32 arg1, s32 arg2) { ((Acmd *)arg0)->words.w0 = 0x17000000 | (((u32)arg1 & 0xFF) << 16); ((Acmd *)arg0)->words.w1 = arg2; }
 
 void func_8000DA48(u32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0[0] = ((arg1 & 0xFF) << 16) | 0x0E000000 | (arg4 & 0xFFFF);
@@ -710,9 +711,9 @@ void func_8000DA48(u32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 void func_8000DA7C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
-  u8 *p = arg0;
-  *((u32 *) (p + 0x00)) = ((arg4 & 0xFF) << 16) | (arg3 & 0xFFFF);
-  *((u32 *) (p + 0x04)) = ((arg1 << 14) << 2) | (arg2 & 0xFFFF);
+  Acmd *p = arg0;
+  p->words.w0 = ((arg4 & 0xFF) << 16) | (arg3 & 0xFFFF);
+  p->words.w1 = ((arg1 << 14) << 2) | (arg2 & 0xFFFF);
 }
 
 void ParticleGfx_NoopStub2(void) {}
@@ -724,9 +725,9 @@ void func_8000DAA8_padding5(void) {}
 void func_8000DAA8_padding6(void) {}
 void func_8000DAA8_padding7(void) {}
 
-void func_8000DAE8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) { *(u32 *)(arg0 + 0) = 0x07000000 | (((u32)arg1 & 0xFF) << 16) | ((u32)arg2 & 0xFFFF); *(u32 *)(arg0 + 4) = arg3; }
+void func_8000DAE8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) { ((Acmd *)arg0)->words.w0 = 0x07000000 | (((u32)arg1 & 0xFF) << 16) | ((u32)arg2 & 0xFFFF); ((Acmd *)arg0)->words.w1 = arg3; }
 
-void func_8000DB0C(u8 *arg0, s32 arg1, s32 arg2) { *(u32 *)(arg0 + 0) = 0x07020000 | ((u32)arg1 & 0xFFFF); *(u32 *)(arg0 + 4) = arg2; }
+void func_8000DB0C(u8 *arg0, s32 arg1, s32 arg2) { ((Acmd *)arg0)->words.w0 = 0x07020000 | ((u32)arg1 & 0xFFFF); ((Acmd *)arg0)->words.w1 = arg2; }
 
 s32 func_8000DB24(s32 arg0, s32 arg1, u8 *arg2, s16 arg3)
 {

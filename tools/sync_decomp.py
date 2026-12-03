@@ -12,10 +12,14 @@ the decomp side of a port-modified hunk.
 Renamed files are moved in game/ (and in cmake/strict_sources.txt) before merging. A file the decomp deleted is
 deleted only if the port never modified it; otherwise it is reported.
 
+--hold-layout <names file>: functions the decomp changed so that they use one of the named structs (one per line;
+tools/layout_diff.py lists the structs whose host layout differs from the N64's) keep their old text on the decomp
+side, so the port's form of them survives the merge unchanged. Typing those accesses is port work, not sync work.
+
 Afterwards: resolve conflicts (`git diff --name-only --diff-filter=U` does not apply, grep for '<<<<<<<'), update
 game/UPSTREAM.md, rebuild the decomp at <to> (make extract && make rom) and run tools/regen_generated.sh.
 """
-import pathlib, subprocess, sys
+import pathlib, re, subprocess, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 game = root / "game"
@@ -32,10 +36,88 @@ def blob(repo, rev, path):
     return git(repo, "show", f"{rev}:{path}", binary=True)
 
 
+def functions(text):
+    """Top-level brace blocks of a C file: {name: (start, end)} character ranges, the declarator included."""
+    out, depth, i, n, start = {}, 0, 0, len(text), 0
+    item_start = 0
+    while i < n:
+        c = text[i]
+        if text.startswith("//", i):
+            i = text.find("\n", i)
+            i = n if i < 0 else i
+            continue
+        if text.startswith("/*", i):
+            j = text.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+            continue
+        if c in "\"'":
+            j = i + 1
+            while j < n and text[j] != c:
+                j += 2 if text[j] == "\\" else 1
+            i = j + 1
+            continue
+        if c == "{":
+            if depth == 0:
+                start = item_start
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            if depth == 0:
+                head = text[start:i]
+                m = re.search(r"\b([A-Za-z_]\w*)\s*\([^;{}]*\)\s*\{", head)
+                s = re.match(r"\s*(?:typedef\s+)?(?:struct|union)\s*(\w*)\s*\{", head)
+                if s:
+                    # a type definition: named by its tag, or by the typedef name after the closing brace
+                    t = re.match(r"\s*(\w+)\s*;", text[i + 1:i + 200])
+                    name = s.group(1) or (t.group(1) if t else "")
+                    end = i + 1 + (t.end() if t else 0)
+                    if name:
+                        out["struct " + name] = (start, end)
+                    i = end
+                    item_start = end
+                    continue
+                if m and "=" not in head[:m.start()]:
+                    out[m.group(1)] = (start, i + 1)
+                item_start = i + 1
+        elif c == ";" and depth == 0:
+            item_start = i + 1
+        i += 1
+    return out
+
+
+def hold_functions(base, theirs, names):
+    """Replaces every function the decomp changed that uses one of `names` (structs whose host layout differs from the
+    N64's) by its old text, so the port's form of it is kept."""
+    if not names:
+        return theirs, []
+    bt, tt = base.decode(errors="surrogateescape"), theirs.decode(errors="surrogateescape")
+    bf, tf = functions(bt), functions(tt)
+    held = []
+    for name, (s, e) in sorted(tf.items(), key=lambda kv: -kv[1][0]):
+        if name not in bf:
+            continue
+        new, old = tt[s:e], bt[bf[name][0]:bf[name][1]]
+        if new == old:
+            continue
+        used = set(re.findall(r"\b[A-Za-z_]\w*\b", new)) & names
+        if name.startswith("struct "):
+            continue  # type definitions merge normally; a clash with a held function is fixed by hand
+        if used:
+            tt = tt[:s] + old + tt[e:]
+            held.append(name)
+    return tt.encode(errors="surrogateescape"), held
+
+
 def main():
-    if len(sys.argv) != 4:
+    argv = sys.argv[1:]
+    names = set()
+    if argv and argv[0] == "--hold-layout":
+        names = set(pathlib.Path(argv[1]).read_text().split())
+        argv = argv[2:]
+    if len(argv) != 3:
         sys.exit(__doc__)
-    decomp, frm, to = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+    decomp, frm, to = pathlib.Path(argv[0]), argv[1], argv[2]
+    held_all = []
     tmp = root / "build" / "sync_tmp"
     tmp.mkdir(parents=True, exist_ok=True)
     changes = git(decomp, "diff", "--name-status", "-M", frm, to, "--",
@@ -84,13 +166,21 @@ def main():
             conflicted.append(f"{new} (changed by the decomp, missing in the port)")
             continue
         base, theirs = tmp / "base", tmp / "theirs"
-        base.write_bytes(blob(decomp, frm, old))
-        theirs.write_bytes(blob(decomp, to, new))
+        bb, tb = blob(decomp, frm, old), blob(decomp, to, new)
+        if new.endswith(".c"):
+            tb, held = hold_functions(bb, tb, names)
+            held_all += [f"{new}: {h}" for h in held]
+        base.write_bytes(bb)
+        theirs.write_bytes(tb)
         r = subprocess.run(["git", "merge-file", "--diff3", "-L", "port", "-L", f"decomp {frm}", "-L", f"decomp {to}",
                             str(ours_new), str(base), str(theirs)])
         (conflicted if r.returncode else clean).append(new)
     if strict.exists():
         strict.write_text(strict_text)
+    if names:
+        (root / "build" / "sync_held.txt").write_text("\n".join(held_all) + "\n")
+        print(f"held (kept in the port's form, layout-divergent structs): {len(held_all)} functions, "
+              f"listed in build/sync_held.txt")
     for name, items in (("renamed", renamed), ("added", added), ("deleted", deleted), ("merged cleanly", clean),
                         ("kept (needs a decision)", kept), ("CONFLICTS", conflicted)):
         print(f"{name}: {len(items)}")

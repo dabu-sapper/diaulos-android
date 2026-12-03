@@ -403,11 +403,11 @@ u8 *func_8004CA60(u8 *arg0) { u8 *value = NULL; if (arg0 != NULL) { value = arg0
 s32 func_8004CA74(u8 *arg0) {
     s32 result = 0;
     if (arg0 != NULL) {
-        switch (arg0[5]) {
-        case 0: result = (*(u16 *)(arg0 + 2) * *(u16 *)(arg0 + 0)) / 2; break;
-        case 1: result = *(u16 *)(arg0 + 2) * *(u16 *)(arg0 + 0); break;
-        case 2: result = (*(u16 *)(arg0 + 2) * *(u16 *)(arg0 + 0)) * 2; break;
-        case 3: result = (*(u16 *)(arg0 + 2) * *(u16 *)(arg0 + 0)) * 4; break;
+        switch (((TextureRenderHeader *)arg0)->size) {
+        case 0: result = (((TextureRenderHeader *)arg0)->width * ((TextureRenderHeader *)arg0)->height) / 2; break;
+        case 1: result = ((TextureRenderHeader *)arg0)->width * ((TextureRenderHeader *)arg0)->height; break;
+        case 2: result = (((TextureRenderHeader *)arg0)->width * ((TextureRenderHeader *)arg0)->height) * 2; break;
+        case 3: result = (((TextureRenderHeader *)arg0)->width * ((TextureRenderHeader *)arg0)->height) * 4; break;
         default: break;
         }
     }
@@ -550,7 +550,7 @@ s32 func_8004D1FC(u8 *arg0) {
     sp4C = 0;
     if (arg0 != NULL) {
         sp4C = 1;
-        func_800459AC(func_8004CA60(arg0), (*(u8 *)((u8 *)(arg0) + (4))), (*(u8 *)((u8 *)(arg0) + (5))), (*(u16 *)((u8 *)(arg0) + (0))), (s32) (*(u16 *)((u8 *)(arg0) + (2))), 1, 0, 2, 2, 0, 0, 0, 0);
+        func_800459AC(func_8004CA60(arg0), ((TextureRenderHeader *)arg0)->format, ((TextureRenderHeader *)arg0)->size, ((TextureRenderHeader *)arg0)->width, (s32)((TextureRenderHeader *)arg0)->height, 1, 0, 2, 2, 0, 0, 0, 0);
     }
     return sp4C;
 }
@@ -562,8 +562,8 @@ s32 func_8004D27C(u8 *arg0, s32 arg1, s32 arg2) {
     if (arg0 != NULL) {
         sp54 = 1;
         func_80045DB4(func_8004CA60(arg0), arg1, arg2,
-                      *(u8 *)(arg0 + 4), (s32)*(u8 *)(arg0 + 5),
-                      (s32)*(u16 *)(arg0 + 0), (s32)*(u16 *)(arg0 + 2),
+                      ((TextureRenderHeader *)arg0)->format, (s32)((TextureRenderHeader *)arg0)->size,
+                      (s32)((TextureRenderHeader *)arg0)->width, (s32)((TextureRenderHeader *)arg0)->height,
                       1, 0, 2, 2, 0, 0, 0, 0);
     }
     return sp54;
@@ -764,9 +764,9 @@ u8* func_8004D878(u8* destination, s32 id, u8* mon) {
             work.mode = 0;
             id = Pokemon_GetDisplaySpecies(mon);
             if (id == 0xEB) {
-                work.variant = func_8003F954(*(u16*)(mon + 0x16));
+                work.variant = func_8003F954(((unk_func_8004D878 *)mon)->unk_16);
             }
-            if (func_8006456C(*(u16*)(mon + 0x16)) != 0) {
+            if (func_8006456C(((unk_func_8004D878 *)mon)->unk_16) != 0) {
                 work.mode = func_8004B98C(id);
                 switch (work.mode) {
                 case 1:
@@ -964,7 +964,7 @@ s32 func_8004DE84(s32 arg0, s32 arg1) {
     s32 temp_v0;
     var_v1 = 0;
     if (D_80097120 != 0) {
-        temp_a0 = *(s32 *)((u8 *)(u32)D_80097120 + 0x24);
+        temp_a0 = ((unk_D_80097120 *)D_80097120)->unk_24;
         if (temp_a0 != 0) {
             temp_v0 = func_8004C3B0(temp_a0, arg0);
             if (temp_v0 != 0) {
@@ -994,12 +994,12 @@ u8* func_8004DF38(s32 pool, s32 id, s32 index) {
 
     entry = func_8004DE84(id, index);
     if (entry != 0) {
-        archive = *(s32*)((u8*)(u32)D_80097120 + 0x24);
+        archive = ((unk_D_80097120 *)D_80097120)->unk_24;
         result = process_geo_layout(pool, (void*)(u32)entry);
         if (result != NULL) {
             callback = func_8004C3B0(archive, id);
             descriptor = ((HandlerResult_DE84D* (*)(s32,s32))(u32)callback)(0, 0);
-            *(s32*)(result + 0x2C) = callback;
+            ((unk_func_8004DF38 *)result)->unk_2C = callback;
             if (index < ((u8*)descriptor)[3]) {
                 descriptor->table[index] = (s32)result;
             }
@@ -1024,12 +1024,12 @@ void* func_8004E018(s32 pool, s32 id, s32 index, Func8004DFECArg tint) {
     HandlerResult_DE84D* descriptor;
     entry = func_8004DE84(id, index);
     if (entry != 0) {
-        archive = *(s32*)((u8*)(u32)D_80097120 + 0x24);
+        archive = ((unk_D_80097120 *)D_80097120)->unk_24;
         result = process_geo_layout(pool, (void*)(u32)entry);
         if (result != NULL) {
             callback = func_8004C3B0(archive, id);
             descriptor = ((HandlerResult_DE84D* (*)(s32,s32))(u32)callback)(0, 0);
-            *(s32*)(result + 0x2C) = callback;
+            ((unk_func_8004DF38 *)result)->unk_2C = callback;
             if (tint.raw != 0) {
                 Model_AdjustTextureColors(result, tint);
             }
@@ -1048,9 +1048,9 @@ u8* func_8004E0F0(u8* destination, s32 id, s32 index) {
     s32 lookup;
     u8* chunk;
     u8* end;
-    s32* header;
+    unk_func_8004C7A0* header;
     if (D_80097120 != 0) {
-        lookup = *(s32*)((u8*)(u32)D_80097120 + 0x28);
+        lookup = ((unk_D_80097120 *)D_80097120)->unk_28;
         if (lookup != 0) {
             archiveAddress = (u32)lookup;
             lookup = (u32)id;
@@ -1058,14 +1058,14 @@ u8* func_8004E0F0(u8* destination, s32 id, s32 index) {
                 destination = (u8*)(u32)main_pool_alloc(0x2008, 0);
                 allocated = 1;
             }
-            if (destination != NULL && id >= 0 && (u32)lookup < (u32)*(s32*)((u8*)(u32)archiveAddress + 0xC)) {
-                chunk = (u8*)(u32)(*(s32*)((u32)archiveAddress + (u32)id * 0x10 + 0x10) + *(s32*)((u8*)(u32)archiveAddress + 4));
-                header = (s32*)(u32)main_pool_alloc(0x10, 1);
+            if (destination != NULL && id >= 0 && (u32)lookup < ((unk_func_8004C3B0 *)archiveAddress)->unk_0C) {
+                chunk = (u8*)(u32)((s32)((unk_func_8004C3B0 *)archiveAddress)->unk_10[(u32)id].unk_00 + *(s32*)((u8*)(u32)archiveAddress + 4));
+                header = (unk_func_8004C7A0*)(u32)main_pool_alloc(0x10, 1);
                 if (header != NULL) {
                     end = chunk + 0x10;
                     func_80003F74((u8*)header, chunk, end, 0);
-                    if (index >= 0 && index < header[0]) {
-                        u8* start = *(s32*)((u8*)header + index * 4 + 4) + chunk - 8;
+                    if (index >= 0 && index < (s32)header->unk_00) {
+                        u8* start = (s32)header->unk_04[index] + chunk - 8;
                         end = start;
                         end = end + 0x2008;
                         func_80003F74(destination, start, end, 0);

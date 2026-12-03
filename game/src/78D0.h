@@ -3,6 +3,8 @@
 
 #include "global.h"
 
+// PORT: DisplayListState is defined in 78D0.c (the buffers are host pointers)
+
 
 /* Function prototypes */
 void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1);

@@ -448,11 +448,11 @@ void Audio_BuildAndDispatchSoundEvent(u16 encoded, s32 offset, ResourceContext_8
     if (event->sound >= total) event->sound = total - 1;
     event->count = 0;
     for (i = 0; i < 16; i++) {
-        if ((*(u16 *)(D_80090D28[event->sound] + 10) >> i) & 1) {
+        if ((((unk_D_80090D28 *)D_80090D28)[event->sound].unk_0A >> i) & 1) {
             event->count++;
         }
     }
-    event->mask = *(u16 *)(D_80090D28[event->sound] + 10);
+    event->mask = ((unk_D_80090D28 *)D_80090D28)[event->sound].unk_0A;
     if (event->bank != 6 && ((D_80090D28[event->sound][13] >> 1) & 1)) {
         if ((u8)offset * event->count >= 49) return;
         for (i = 0; i < (u8)offset * event->count; i++) {

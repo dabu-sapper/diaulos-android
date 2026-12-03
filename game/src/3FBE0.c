@@ -245,15 +245,15 @@ SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
     low = func_8004B920(arg2, 0);
     high = func_8004B920(arg2, 1);
     result.raw = 0;
-    func_800625E0((s32)speciesName, arg1[0]);
-    storedName = (s8 *)(arg1 + 0x34);
-    func_80060F68(nickname, storedName);
-    if (arg1[0] != 0xEB && HAL_Strcmp(nickname, speciesName) != 0) {
-        sum = ((u8)*((u16 *)(arg1 + 6))) + ((u8)((*((u16 *)(arg1 + 6))) >> 8));
-        for (p = (s8 *)(arg1 + 0x34); *p; p++) {
+    func_800625E0((s32)speciesName, ((unk_func_8003F5AC_arg1 *)arg1)->species);
+    storedName = ((unk_func_8003F5AC_arg1 *)arg1)->unk_34;
+    func_80060F68(nickname, (char *)storedName);
+    if (((unk_func_8003F5AC_arg1 *)arg1)->species != 0xEB && HAL_Strcmp((const s8 *)nickname, (const s8 *)speciesName) != 0) {
+        sum = ((u8)(((unk_func_8003F5AC_arg1 *)arg1)->unk_06 >> 8)) + ((u8)((unk_func_8003F5AC_arg1 *)arg1)->unk_06);
+        for (p = ((unk_func_8003F5AC_arg1 *)arg1)->unk_34; *p; p++) {
             sum += *p & 0xff;
         }
-        for (p = (s8 *)(arg1 + 0x40); *p; p++) {
+        for (p = ((unk_func_8003F5AC_arg1 *)arg1)->unk_40; *p; p++) {
             sum += *p & 0xff;
         }
         result.value = (s16)(((high - low) << 6) * sum / 255 + (low << 6));

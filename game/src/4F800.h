@@ -7,6 +7,11 @@ typedef struct Pair4EC00G { u8 bytes[4]; } Pair4EC00G;
 
 // PORT: the UI node types (Node_8004ECD4, TreeNode_80050428) are UiNode and its kinds in 4EE50.h
 #include "4EE50.h"
+typedef struct unk_func_8004EC00 {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+} unk_func_8004EC00;
+
 
 typedef union UiPanelImageKey {
     struct { u16 archive, entry; } id;
@@ -19,12 +24,41 @@ typedef union UiPanelTint {
     struct { u8 r, g, b, a; } channels;
 } UiPanelTint;
 
+typedef struct unk_func_800505AC_entry {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+} unk_func_800505AC_entry;
+
+typedef struct unk_func_800505AC {
+    /* 0x00 */ u16 unk_00;
+    /* 0x02 */ u16 unk_02;
+    /* 0x04 */ unk_func_800505AC_entry *unk_04;
+} unk_func_800505AC;
+
+typedef struct unk_func_80050528 {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ u16 unk_04;
+    /* 0x06 */ u8 pad_06[2];
+    /* 0x08 */ unk_func_800505AC *unk_08;
+} unk_func_80050528;
+
 
 typedef void (*CallbackThread_80050700)();
 
 typedef void (*CallbackThread_800507B8)();
 
 typedef struct Copy8_80050994 { u8 bytes[8]; } Copy8_80050994;
+
+typedef struct unk_D_801281B0 {
+    /* 0x0000 */ u8 pad_0000[0x21E0];
+    /* 0x21E0 */ OSMesg unk_21E0[1];
+    /* 0x21E4 */ OSMesgQueue unk_21E4;
+    /* 0x21FC */ s32 unk_21FC;
+    /* 0x2200 */ s32 unk_2200;
+    /* 0x2204 */ u8 *unk_2204;
+    /* 0x2208 */ Copy8_80050994 unk_2208;
+} unk_D_801281B0;
 
 /* Function prototypes */
 s32 func_8004EC7C(s16 x, s16 y);

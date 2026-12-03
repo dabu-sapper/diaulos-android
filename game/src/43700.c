@@ -20,8 +20,10 @@ s32 func_80042B00(s32 arg0, s32 arg1) {
 }
 
 void func_80042B14(u8 *arg0) {
-    *(u16 *)(arg0 + 0) = 0;
-    *(u32 *)(arg0 + 4) = 0;
+    PreviewSelectionRecord *rec = (PreviewSelectionRecord *)arg0;
+
+    rec->flags = 0;
+    rec->value = 0;
 }
 
 // PORT: Pokemon_GetDisplaySpecies is declared in 641E0.h
@@ -271,19 +273,19 @@ s32 func_8004335C(s32 arg0, u8 *arg1) {
     }
     if ((D_80087200->buttonsHeld & var_v0) != 0) {
         result = 1;
-        *(s16 *)(arg1 + 0) = *(s16 *)(arg1 + 0) + 0x400;
+        ((Vec3s *)arg1)->x = ((Vec3s *)arg1)->x + 0x400;
     }
     if ((D_80087200->buttonsHeld & var_a0) != 0) {
         result = 1;
-        *(s16 *)(arg1 + 0) = *(s16 *)(arg1 + 0) - 0x400;
+        ((Vec3s *)arg1)->x = ((Vec3s *)arg1)->x - 0x400;
     }
     if ((D_80087200->buttonsHeld & var_a1) != 0) {
         result = 1;
-        *(s16 *)(arg1 + 2) = *(s16 *)(arg1 + 2) + 0x400;
+        ((Vec3s *)arg1)->y = ((Vec3s *)arg1)->y + 0x400;
     }
     if ((D_80087200->buttonsHeld & var_a2) != 0) {
         result = 1;
-        *(s16 *)(arg1 + 2) = *(s16 *)(arg1 + 2) - 0x400;
+        ((Vec3s *)arg1)->y = ((Vec3s *)arg1)->y - 0x400;
     }
     return result;
 }

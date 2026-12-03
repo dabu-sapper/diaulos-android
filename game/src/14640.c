@@ -285,7 +285,7 @@ void func_80014358(s32 arg0, s32 arg1)
 
 void func_800143B8(s32 arg0, s32 arg1) { if (arg0 != 0xFF) { u8 *ptr = D_8011BE90 + arg0; if (ptr[0x3300] != 5) ptr[0x3300] = arg1; } }
 
-void func_800143E8(void *arg0, s32 arg1, u16 arg2) { s32 i; u8 *entry; *(s32 *)((u8 *)arg0 + 4) = arg1; *(u16 *)((u8 *)arg0 + 2) = arg2; i = 0; while (i < *(s16 *)arg0) { entry = (u8 *)arg0 + i * 0x10; if (*(s32 *)(entry + 0x14) != 0 && *(s8 *)(entry + 0x18) == 2) { *(s32 *)(entry + 0x10) += arg1; } i++; } }
+void func_800143E8(void *arg0, s32 arg1, u16 arg2) { s32 i; ((AudioTable *)arg0)->romAddr = arg1; ((AudioTable *)arg0)->unkMediumParam = arg2; for (i = 0; i < ((AudioTable *)arg0)->numEntries; i++) { if (((AudioTable *)arg0)->entries[i].size != 0 && ((AudioTable *)arg0)->entries[i].medium == 2) { ((AudioTable *)arg0)->entries[i].romAddr += arg1; } } }
 
 extern u8 D_8011BE90[];
 s32 func_80014448(s32 arg0, void *arg1) { s32 index; s32 count; s32 value; s32 result; index = *(u16 *)(*(u8 **)(D_8011BE90 + 0x2BD0) + arg0 * 2); count = (*(u8 **)(D_8011BE90 + 0x2BD0))[index++]; value = 0xFF; if (count > 0) { do { value = (*(u8 **)(D_8011BE90 + 0x2BD0))[index++]; result = func_80014D64(value); --count; } while (count > 0); } *(s32 *)arg1 = value; return result; }
@@ -348,7 +348,7 @@ void func_800147C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 extern u8 D_8011BE90[];
-s32 func_8001480C(arg0, arg1) s32 arg0; s32 *arg1; { s32 offset; offset = ((u16 *)((struct { u8 pad[0x2BD0]; u8 *base; } *)D_8011BE90)->base)[arg0]; *arg1 = ((u8 *)offset)[(s32)((struct { u8 pad[0x2BD0]; u8 *base; } *)D_8011BE90)->base]; offset++; if (*arg1 == 0) { return 0; } return (s32)((struct { u8 pad[0x2BD0]; u8 *base; } *)D_8011BE90)->base + offset; }
+s32 func_8001480C(arg0, arg1) s32 arg0; s32 *arg1; { s32 offset; offset = ((u16 *)((AudioContext *)D_8011BE90)->sequenceFontTable)[arg0]; *arg1 = ((u8 *)offset)[(s32)((AudioContext *)D_8011BE90)->sequenceFontTable]; offset++; if (*arg1 == 0) { return 0; } return (s32)((AudioContext *)D_8011BE90)->sequenceFontTable + offset; }
 
 extern s32 func_8001244C();
 extern u8 D_8011BE90[];
@@ -384,16 +384,16 @@ void func_80014900(s32 arg0) {
 s32 func_8001519C(s32 arg0);
 s32 func_8001519C(s32 arg0);
 void func_800149A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *temp_v1;
+    AudioTableEntry *temp_v1;
 
-    temp_v1 = func_8001519C(arg0) + (arg1 * 0x10);
-    if ((*(s8 *)((u8 *)(temp_v1) + (0x18))) == 5) {
+    temp_v1 = &((AudioTable *)func_8001519C(arg0))->entries[arg1];
+    if (temp_v1->medium == 5) {
         switch (arg2) {                             /* irregular */
         case 0:
-            (*(s32 *)((u8 *)(temp_v1) + (0x10))) = arg3;
+            temp_v1->romAddr = arg3;
             return;
         case 1:
-            (*(s32 *)((u8 *)(temp_v1) + (0x14))) = arg3;
+            temp_v1->size = arg3;
             break;
         }
     }
@@ -478,12 +478,12 @@ s32 func_80014C28(s32 arg0, s32 arg1) {
 
 s32 func_80014C48(s32 arg0, s32 arg1, s32 arg2) {
     s32 result;
-    s32 base;
+    AudioTable *base;
     s32 index;
     s8 mode;
 
     index = func_8001510C(2, arg0);
-    base = func_8001519C(2);
+    base = (AudioTable *)func_8001519C(2);
     result = func_80015148(2, index);
     if (result != 0) {
         if (((u8 *)&D_8011F190)[index] != 1) {
@@ -492,18 +492,18 @@ s32 func_80014C48(s32 arg0, s32 arg1, s32 arg2) {
         *(s32 *)arg1 = 0;
         return result;
     }
-    mode = *(s8 *)((u8 *)base + arg0 * 0x10 + 0x19);
+    mode = base->entries[arg0].cachePolicy;
     if (mode == 4 || arg2 == 1) {
-        *(s32 *)arg1 = *(s8 *)((u8 *)base + arg0 * 0x10 + 0x18);
-        return *(s32 *)((u8 *)base + index * 0x10 + 0x10);
+        *(s32 *)arg1 = base->entries[arg0].medium;
+        return base->entries[index].romAddr;
     }
     result = func_80014E68(2, arg0, &arg2);
     if (result != 0) {
         *(s32 *)arg1 = 0;
         return result;
     }
-    *(s32 *)arg1 = *(s8 *)((u8 *)base + arg0 * 0x10 + 0x18);
-    return *(s32 *)((u8 *)base + index * 0x10 + 0x10);
+    *(s32 *)arg1 = base->entries[arg0].medium;
+    return base->entries[index].romAddr;
 }
 /* mkdraft:func_80014C48 end */
 
@@ -657,10 +657,10 @@ s32 func_80014E68(s32 arg0, s32 arg1, void *arg2) {
 
 s32 func_8001519C(s32);
 s32 func_8001510C(s32 arg0, s32 arg1) {
-    u8 *temp_v1;
-    temp_v1 = (u8 *)(u32)func_8001519C(arg0) + (arg1 << 4);
-    if (*(s32 *)(temp_v1 + 0x14) == 0) {
-        arg1 = *(s32 *)(temp_v1 + 0x10);
+    AudioTable *table;
+    table = (AudioTable *)func_8001519C(arg0);
+    if (table->entries[arg1].size == 0) {
+        arg1 = table->entries[arg1].romAddr;
     }
     return arg1;
 }
@@ -1991,7 +1991,7 @@ void func_80017A38(void) {
     struct { s32 pad; void *value[2]; } sp20;
     s8 *temp_v0;
     if (osRecvMesg(&D_800D1320, (OSMesg *)sp20.value, 0) != -1) {
-        temp_v0 = *(s8 **)((u8 *)&D_800D1378 + (((u32)sp20.value[0] >> 0x18) * 4));
+        temp_v0 = ((s8 **)&D_800D1378)[(u32)sp20.value[0] >> 0x18];
         if (temp_v0 != NULL) {
             *temp_v0 = 0;
         }
