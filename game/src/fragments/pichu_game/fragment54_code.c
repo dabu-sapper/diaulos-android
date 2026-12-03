@@ -73,10 +73,8 @@ void func_86600020(s32 arg0, s32 arg1) {
         // D_86607218 store sits between the two words, so the word writes are
         // written out instead of using gSPSegment (which would evaluate the
         // calls before w0).
-        gfx = D_800D0510++;
-        gfx->words.w0 = 0xDB06003C;
         (*counter_ptr) = counter;
-        gfx->words.w1 = (u32)func_8004CA60((u8 *)func_8004C990(0xE1, counter));
+        gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)func_8004C990(0xE1, counter))); /* PORT: was a hand-built segment word storing a (u32) host pointer */
         gSPDisplayList(D_800D0510++, D_86606600);
         GeoRender_ApplyMaterialState();
     }

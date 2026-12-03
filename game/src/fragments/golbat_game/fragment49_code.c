@@ -2142,7 +2142,7 @@ void func_86105F68(s32 arg0, s32 arg1) {
         gDPPipeSync(D_800D0510++);
         gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)func_8004C990(0xDD, *(s32 *)temp_v0)));
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
-        gSPDisplayList(D_800D0510++, *(void **)((u8 *)(u32)D_8610AD20 + 0x6E0));
+        gSPDisplayList(D_800D0510++, *(void **)((u8 *)D_8610AD20 + 0x6E0));
         GeoRender_ApplyMaterialState();
     }
 }

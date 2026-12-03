@@ -4199,18 +4199,14 @@ void func_8690B2A8(s32 arg0, s32 arg1) {
             gDPPipeSync(D_800D0510++);
             gDPSetEnvColor(D_800D0510++, 0xC0, 0xC0, 0xC0, 0x80);
             gDPSetCombine(D_800D0510++, 0x50FFFF, 0xFFFFF238);
-            { Gfx *segment = D_800D0510++;
-              segment->words.w0 = 0xDB06003C;
-              segment->words.w1 = (u32)func_8004CA60(handle); }
+            gSPSegment(D_800D0510++, 0xF, func_8004CA60(handle)); /* PORT: was a hand-built segment word storing a (u32) host pointer */
             gSPDisplayList(D_800D0510++, D_8690E438[index].dlist);
             GeoRender_ApplyMaterialState();
             return;
         }
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
-        { Gfx *segment = D_800D0510++;
-          segment->words.w0 = 0xDB06003C;
-          segment->words.w1 = (u32)func_8004CA60(handle); }
+        gSPSegment(D_800D0510++, 0xF, func_8004CA60(handle)); /* PORT: was a hand-built segment word storing a (u32) host pointer */
         gSPDisplayList(D_800D0510++, D_8690E438[index].dlist);
         GeoRender_ApplyMaterialState();
     }
@@ -4963,9 +4959,7 @@ void func_8690D000(s32 arg0, s32 arg1) {
         case 2:
             goto end;
     }
-    index = (s32)D_800D0510++; // FAKE: gDPPipeSync through `index`; a block-scoped Gfx pointer takes one more stack slot
-    ((Gfx *)index)->words.w1 = 0;
-    ((Gfx *)index)->words.w0 = 0xE7000000;
+    gDPPipeSync(D_800D0510++); // PORT: the decomp went through an s32 `index` (a matching trick) that truncated the list head
     switch (*(s32 *)(D_8691A2A0 + 0x70)) {
         case 0:
             gDPSetPrimColor(D_800D0510++, 0, 0, 255, 255, 255, 255);
@@ -4978,11 +4972,7 @@ void func_8690D000(s32 arg0, s32 arg1) {
             gDPSetCombine(D_800D0510++, 0x30FFFF, 0xFFFFF238);
             break;
     }
-    {
-        Gfx *segment = D_800D0510++;
-        segment->words.w0 = 0xDB06003C;
-        segment->words.w1 = (u32)func_8004CA60(tex);
-    }
+    gSPSegment(D_800D0510++, 0xF, func_8004CA60(tex)); /* PORT: was a hand-built segment word storing a (u32) host pointer */
     gSPDisplayList(D_800D0510++, D_86911294);
 end:
     GeoRender_ApplyMaterialState();
@@ -5083,9 +5073,7 @@ void func_8690DF90(s32 arg0, s32 arg1) {
         gDPSetEnvColor(D_800D0510++, 0x46, 0x00, 0x28, 0xFF);
         gDPSetCombineLERP(D_800D0510++, PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, 0, 0, 0, TEXEL0, K5, K5, 0, COMBINED, 0, 0, 0, COMBINED);
         texture = func_8004C990(0x1A0, 0x13);
-        { Gfx* segment = D_800D0510++;
-        segment->words.w0 = 0xDB06003C;
-        segment->words.w1 = (u32)func_8004CA60(texture); }
+        gSPSegment(D_800D0510++, 0xF, func_8004CA60(texture)); /* PORT: was a hand-built segment word storing a (u32) host pointer */
         gSPDisplayList(D_800D0510++, D_86911440);
         GeoRender_ApplyMaterialState();
     }

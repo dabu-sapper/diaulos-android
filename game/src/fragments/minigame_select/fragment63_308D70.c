@@ -404,7 +404,6 @@ void func_87E06290(MinigameSelectGameMenu *arg0) {
 }
 
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
-extern void func_87F0BD48(u8 *);
 
 // Draws the banner: its panel, then the twelve game icons at their fade alphas.
 void func_87E0664C(MinigameSelectGameMenu *arg0) {
@@ -413,7 +412,7 @@ void func_87E0664C(MinigameSelectGameMenu *arg0) {
 
     GfxImage_SetRenderTarget(&D_800D0510, image);
     GfxImage_FillRectangle(&D_800D0510, 0, 0, image->width, image->height, 0);
-    func_87F0BD48(arg0->panel);
+    func_87F0BD48(&arg0->panel);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, 0x00504340, 0);
     gDPSetCombine(D_800D0510++, 0x30D261, 0x55A6FF7F);
@@ -466,7 +465,6 @@ void func_87E06908(void) {
 
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern Gfx *func_87F08E7C(u16, u16, u8, u8, s32);
-extern void func_87F0BD30(u8 *, u16, u16, s32);
 
 // The banner: its model, display list and panel, and the twelve icons' textures (hidden at first).
 void func_87E069A4(MinigameSelectGameMenu *arg0) {
@@ -478,7 +476,7 @@ void func_87E069A4(MinigameSelectGameMenu *arg0) {
     arg0->bannerModel = process_geo_layout(state, &D_87E19AB0);
     MainPool_FinalizeAllocation(state);
     arg0->banner.displayList = func_87F08E7C(0x102, 0x17, 0, 2, 0xF000000);
-    func_87F0BD30(arg0->panel, 0x102, 0x17, 0xFFC85AFF);
+    func_87F0BD30(&arg0->panel, 0x102, 0x17, 0xFFC85AFF);
     for (i = 0; i < 12; i++) {
         arg0->banner.icons[i].alpha = 0;
     }

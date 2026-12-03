@@ -3836,9 +3836,9 @@ extern s32 D_87E1AA4C;
 extern u8 D_87E1AA80;
 extern s32 D_87E1AAE0[];
 extern s32 D_87E1AB14[];
-extern u8 D_87E1AB30;
-extern u32 D_87E1AB64;
-extern u32 D_87E1ABC4;
+extern u8 D_87E1AB30[];
+extern f32 D_87E1AB64[8][3]; // PORT: eight positions (was u32, which the lifter sized as one word)
+extern f32 D_87E1ABC4[8][3]; // PORT: eight positions (was u32)
 extern u8 D_87E1AC24[];
 extern u8 D_87E1AC40;
 extern s32 D_87E1ACA0;

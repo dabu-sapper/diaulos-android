@@ -109,8 +109,6 @@ void func_87E18738(s32 arg0, s32 arg1) {
 }
 
 extern void func_87E0168C(s32, s32, s32);
-extern void func_87F0ADE0(u8 *, u32);
-extern u8 *func_87F0AEC0(void *, void *, s32, s32, s32, s32, s32);
 extern s32 func_87F0AFD0(u8 *, f32 *, f32 *, s16 *);
 extern void func_87F0B2F4(u8 *, s16 *, f32, f32, f32, s32, s32);
 // PORT: main_pool_alloc is declared in main_pool.h

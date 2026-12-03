@@ -109,8 +109,8 @@ void func_86500354(s32 arg0, void *arg1)
       { Gfx *_g = D_800D0510++; _g->words.w0 = 0xFB000000; _g->words.w1 = -1U; }
       { Gfx *_g = D_800D0510++; _g->words.w0 = 0xFCFFFFFF; _g->words.w1 = 0xFFFEF238; }
     }
-    { Gfx *_g = D_800D0510++; _g->words.w0 = 0x0100E01C; _g->words.w1 = (u32) vtx; }
-    { Gfx *_g = D_800D0510++; _g->words.w0 = 0xDE000000; _g->words.w1 = (u32) D_8650C288; }
+    gSPVertex(D_800D0510++, vtx, 14, 0); /* PORT: was a hand-built G_VTX storing a (u32) host pointer */
+    gSPDisplayList(D_800D0510++, D_8650C288); /* PORT: was a hand-built G_DL storing a (u32) host pointer */
     GeoRender_ApplyMaterialState();
   }
 }

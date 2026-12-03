@@ -1194,9 +1194,7 @@ void func_86006F20(u8 *arg0) {
     g = D_800D0510++;
     gDPSetRenderMode(g, 0, 0x0F0A7008);
     func_8004D19C(0, 0, func_8004C990(0xDF, 0), 0, 0);
-    g = D_800D0510++;
-    g->words.w1 = (u32)D_80094F50;
-    g->words.w0 = 0xDE000000;
+    gSPDisplayList(D_800D0510++, D_80094F50); /* PORT: was a hand-built G_DL storing a (u32) host pointer */
     func_860049B8((Func860049B8Context *)arg0, *(f64 *)(arg0 + 0x6890));
     if (*(s32 *)(arg0 + 0x7518) >= 2) {
         if (func_87F00930() == 0) {

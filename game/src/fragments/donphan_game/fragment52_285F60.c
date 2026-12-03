@@ -45,9 +45,7 @@ void func_86407BF0(s32 kind, s32 unused) {
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++, 0, 0, 0, 0x80);
         gDPSetCombineLERP(D_800D0510++, 0, 0, 0, ENVIRONMENT, ENVIRONMENT, 0, TEXEL0, 0, 0, 0, 0, COMBINED, 0, 0, 0, COMBINED);
-        { Gfx* segment = D_800D0510++;
-        segment->words.w0 = 0xDB06003C;
-        segment->words.w1 = (u32)func_8004CA60(func_8004C990(0x133, 0)); }
+        gSPSegment(D_800D0510++, 0xF, func_8004CA60(func_8004C990(0x133, 0))); /* PORT: was a hand-built segment word storing a (u32) host pointer */
         gSPDisplayList(D_800D0510++, ((F52State *)D_86416C00)->displayList);
         GeoRender_ApplyMaterialState();
     }

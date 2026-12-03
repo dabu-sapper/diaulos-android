@@ -431,11 +431,7 @@ void func_86400DDC(s32 arg0, s32 arg1)
       _g->words.w1 = ((((unsigned int) ((((unsigned int) env_colors[1]) & ((0x01 << 8) - 1)) << 16)) | ((unsigned int) ((((unsigned int) env_colors[2]) & ((0x01 << 8) - 1)) << 8))) | ((unsigned int) ((((unsigned int) level) & ((0x01 << 8) - 1)) << 0))) | ((unsigned int) ((((unsigned int) env_colors[0]) & ((0x01 << 8) - 1)) << 24));
     }
     ;
-    {
-      Gfx *segment = (*((Gfx **) (&D_800D0510)))++;
-      segment->words.w0 = 0xDB06003C;
-      segment->words.w1 = (u32) func_8004CA60(func_8004C990(0x96, alpha) /* PORT: an extra argument dropped */);
-    }
+    gSPSegment(D_800D0510++, 0xF, func_8004CA60(func_8004C990(0x96, alpha) /* PORT: an extra argument dropped */)); /* PORT: was a hand-built segment word storing a (u32) host pointer */
     {
       Gfx *_g = (Gfx *) ((*((Gfx **) (&D_800D0510)))++);
       _g->words.w0 = (((unsigned int) ((((unsigned int) 0xde) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) 0x00) & ((0x01 << 8) - 1)) << 16))) | ((unsigned int) ((((unsigned int) 0) & ((0x01 << 16) - 1)) << 0));

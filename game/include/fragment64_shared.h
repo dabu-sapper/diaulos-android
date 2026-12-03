@@ -71,7 +71,76 @@ typedef struct F2684State {
     /* 0x10 */ MinigameModelSlot *tail;
 } F2684State;
 
+/* A panel colour: named bytes in N64 (big-endian word) order. Set it by byte (func_87F0BD30), never as .packed. */
+typedef union SlotPanelColor {
+    struct {
+        u8 r;
+        u8 g;
+        u8 b;
+        u8 a;
+    } channels;
+    u32 packed;
+} SlotPanelColor;
+
+typedef struct SlotPanelBackground {
+    u16 width;
+    u16 height;
+    SlotPanelColor color;
+} SlotPanelBackground;
+void func_87F0BD30(SlotPanelBackground *arg0, u16 arg1, u16 arg2, s32 arg3);
+void func_87F0BD48(SlotPanelBackground *arg0);
+
 // The pool API (func_87F0252C ...) is declared in port_types.h
+
+/* PORT: a panel drawn into its own picture (func_87F0AEC0), as a host struct: 0x10 bytes on the N64. func_87F0ADE0
+ * gives every slot of a MinigameRenderPool one of these through model.unk_000.unk_14; func_87F0AF4C points the
+ * colour image at each in-use slot's picture and calls its draw callback, and the model's material callback then
+ * maps the picture onto the slot's quad (segment 0xF = image->img_p, the list = displayList). */
+typedef struct MinigameRenderData {
+    /* 0x0 */ Gfx *displayList;                          // the textured quad (func_87F08E7C)
+    /* 0x4 */ GfxImage *image;                           // the picture (func_800071A4)
+    /* 0x8 */ void (*draw)(struct MinigameRenderData *); // draws into image
+    /* 0xC */ void *data;                                // the caller's object
+} MinigameRenderData;
+
+/* PORT: a pool of MinigameModelSlot whose slots are pictures (func_87F0ADE0): 0x18 bytes on the N64. */
+typedef struct MinigameRenderPool {
+    /* 0x00 */ F2684State pool;
+    /* 0x14 */ MinigameRenderData *data; // count of them, one a slot
+} MinigameRenderPool;
+
+void func_87F0ADE0(MinigameRenderPool *arg0, u32 count);
+MinigameModelSlot *func_87F0AEC0(MinigameRenderPool *arg0, void (*update)(void), s32 segment, s32 width, s32 height,
+                                 void (*draw)(MinigameRenderData *), void *data);
+void func_87F0AF4C(MinigameRenderPool *arg0);
+
+/* PORT: a player's record in the mini-game session (N64 session + 0x2190 + i * 0x18; the session itself is read at
+ * N64 offsets). The flags byte holds what the decomp read as bits 15..13 of the word at 0x14 (big-endian): use the
+ * byte on the host, since a bitfield or a word shift would pick other bits there. */
+typedef struct MinigamePlayerRecord {
+    /* 0x00 */ s32 score;
+    /* 0x04 */ u8 unk_04[0x12];
+    /* 0x16 */ u8 flags; // MG_PLAYER_*
+    /* 0x17 */ u8 unk_17;
+} MinigamePlayerRecord;
+#define MG_PLAYER_SELECTED 0x80 // word bit 15 (the decomp's "marked" / "selected")
+#define MG_PLAYER_TESTED 0x40   // word bit 14: (w << 17) >> 31
+#define MG_PLAYER_FLAG20 0x20   // word bit 13: (w << 18) >> 31
+#define MG_SESSION_PLAYER(session, i) ((MinigamePlayerRecord *)((u8 *)(session) + 0x2190 + (i) * 0x18))
+
+/* PORT: the pool of little effect models of fragment63_312AE0 (func_87E11E48), as host structs; N64 offsets given. */
+typedef struct MinigameEffectPool {
+    /* 0x00 */ F2684State pool;
+    /* 0x14 */ Gfx *displayList; // func_87F08E3C
+    /* 0x18 */ void *geo;        // process_geo_layout(D_87E1AAE0)
+} MinigameEffectPool;            // 0x1C bytes on the N64
+typedef struct MinigameEffectRecord {
+    /* 0x00 */ s32 player;
+    /* 0x04 */ u8 motion[0x88];  // func_87F0B1A4's record; its word at 0x84 (record 0x88) is nonzero while moving
+    /* 0x8C */ s32 frame;
+    /* 0x90 */ MinigameEffectPool *owner;
+    /* 0x94 */ void (*update)(void);
+} MinigameEffectRecord;          // 0x98 bytes on the N64
 
 extern void *D_87F119DC; // PORT: untyped (was unk_func_87F0277C *): the fragments read this object at N64 byte offsets, and unk_func_87F0277C has pointer fields
 

@@ -178,9 +178,7 @@ void func_87F039F0(s32 arg0, s32 arg1) {
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255);
         gDPSetPrimColor(D_800D0510++, 0, 0, 255, 255, 0, 255);
-        { Gfx* segment = D_800D0510++;
-        segment->words.w0 = 0xDB06003C;
-        segment->words.w1 = (u32)texture; }
+        gSPSegment(D_800D0510++, 0xF, texture); /* PORT: was a hand-built segment word storing a (u32) host pointer */
         gSPDisplayList(D_800D0510++, list);
         GeoRender_ApplyMaterialState();
     }

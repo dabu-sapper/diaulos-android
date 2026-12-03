@@ -92,52 +92,42 @@ s32 func_87F0AD98(func_87F0AD98Row *arg0, s32 arg1, s32 arg2) {
 // PORT: MainPool_AllocAligned is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 // PORT: func_87F024F4 is declared in port_types.h
-void func_87F0ADE0(u8 *arg0, u32 count) {
-    u8 *nodes;
-    u32 i;
-    u8 *extra;
+void func_87F0ADE0(MinigameRenderPool *arg0, u32 count) {
+    MinigameModelSlot *nodes;
+    MinigameRenderData *extra;
     void *pool;
-    u8 *node;
-    u8 *link;
-    s32 *clr;
+    u32 i;
 
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    nodes = MainPool_AllocAligned(pool, count * 396, 4);
-    extra = MainPool_AllocAligned(pool, count * 16, 4);
+    nodes = MainPool_AllocAligned(pool, count * sizeof(MinigameModelSlot), 4); // PORT: host sizes (were 396 and 16)
+    extra = MainPool_AllocAligned(pool, count * sizeof(MinigameRenderData), 4);
     MainPool_FinalizeAllocation(pool);
-    *(u8 **)(arg0 + 0x14) = extra;
-    func_87F024F4(arg0, nodes, count);
-    i = 0;
-    if (count != 0) {
-        node = nodes;
-        link = extra;
-        clr = (s32 *)extra;
-        do {
-            *(u8 **)(node + 0x38) = link;
-            i++;
-            link += 16;
-            node += 396;
-            clr += 4;
-            clr[-4] = 0;
-            clr[-3] = 0;
-            clr[-2] = 0;
-            clr[-1] = 0;
-        } while (i < count);
+    arg0->data = extra;
+    func_87F024F4(&arg0->pool, nodes, count);
+    for (i = 0; i < count; i++) {
+        nodes[i].model.unk_000.unk_14 = (intptr_t)&extra[i]; // (N64 slot offset 0x38)
+        extra[i].displayList = NULL;
+        extra[i].image = NULL;
+        extra[i].draw = NULL;
+        extra[i].data = NULL;
     }
 }
 
 // PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_800071A4 is declared in port_types.h
-u8 *func_87F0AEC0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    u8 *entry;
-    s32 *state;
-    entry = func_87F025B8(arg0, arg1);
+// Takes a slot of the pool and gives it a width x height RGBA16 picture and the quad that shows it.
+MinigameModelSlot *func_87F0AEC0(MinigameRenderPool *arg0, void (*update)(void), s32 segment, s32 width, s32 height,
+                                 void (*draw)(MinigameRenderData *), void *data) {
+    MinigameModelSlot *entry;
+    MinigameRenderData *state;
+
+    entry = func_87F025B8(&arg0->pool, update);
     if (entry != NULL) {
-        state = *(s32 **)(entry + 0x38);
-        state[0] = func_87F08E7C(arg3, arg4, 0, 2, arg2);
-        state[1] = (s32)func_800071A4(0, 2, arg3, arg4, 0);
-        state[2] = arg5;
-        state[3] = arg6;
+        state = (MinigameRenderData *)entry->model.unk_000.unk_14;
+        state->displayList = func_87F08E7C(width, height, 0, 2, segment);
+        state->image = func_800071A4(0, 2, width, height, 0);
+        state->draw = draw;
+        state->data = data;
     }
     return entry;
 }
@@ -161,22 +151,17 @@ u8 *func_87F0AEC0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
 void GfxImage_SetRenderTarget(Gfx **displayList, GfxImage *image);              /* extern */ // PORT: as defined in game/src/7A50.c
 M2C_UNK BgStage_DrawFrame();                            /* extern */
 
-void func_87F0AF4C(u8 *arg0) {
-    M2C_UNK (*temp_v0)(u8 *);
-    u8 *temp_s0;
-    u8 *var_s1;
+// Draws every in-use slot's picture: the colour image becomes the picture, then the slot's draw callback runs.
+void func_87F0AF4C(MinigameRenderPool *arg0) {
+    MinigameModelSlot *slot;
+    MinigameRenderData *state;
 
-    var_s1 = M2C_FIELD(arg0, u8 **, 0xC);
-    if (var_s1 != NULL) {
-        do {
-            temp_s0 = M2C_FIELD(var_s1, u8 **, 0x38);
-            GfxImage_SetRenderTarget(&D_800D0510, M2C_FIELD(temp_s0, s32 *, 4));
-            temp_v0 = M2C_FIELD(temp_s0, M2C_UNK (**)(u8 *), 8);
-            if (temp_v0 != NULL) {
-                temp_v0(temp_s0);
-            }
-            var_s1 = M2C_FIELD(var_s1, u8 **, 4);
-        } while (var_s1 != NULL);
+    for (slot = arg0->pool.head; slot != NULL; slot = slot->next) {
+        state = (MinigameRenderData *)slot->model.unk_000.unk_14;
+        GfxImage_SetRenderTarget(&D_800D0510, state->image);
+        if (state->draw != NULL) {
+            state->draw(state);
+        }
     }
     BgStage_DrawFrame();
 }

@@ -190,21 +190,6 @@ typedef struct {
     u8 *entries[0x1B0];
 } func_87F0AD98Row;
 
-typedef union SlotPanelColor {
-    struct {
-        u8 r;
-        u8 g;
-        u8 b;
-        u8 a;
-    } channels;
-    u32 packed;
-} SlotPanelColor;
-
-typedef struct SlotPanelBackground {
-    u16 width;
-    u16 height;
-    SlotPanelColor color;
-} SlotPanelBackground;
 
 typedef struct unk_func_87F0C000 {
     f32 unk_00;
@@ -438,11 +423,11 @@ void func_87F07FE8(u8 *arg0);
 s32 func_87F08208(u8 *arg0);
 Gfx *func_87F08280(F64Rec *arg0, s32 arg1, F64Image *arg2, u8 *arg3, Vtx *arg4, s32 arg5);
 void func_87F088EC(Vtx *vtx, f32 s, f32 t, f32 x_offset, f32 y_offset, f32 scale, u16 *image_size);
-s32 func_87F08A94(unk_func_87F08A94 *arg0, u16 *arg1);
+Vtx *func_87F08A94(unk_func_87F08A94 *arg0, u16 *arg1);
 void func_87F08C08(s8 *arg0, void *arg1);
 Gfx *func_87F08DF8(void *arg0, f32 arg1, f32 arg2, s32 arg3);
 void func_87F08EEC(u16 arg0, u16 arg1, u8 arg2, u8 arg3, f32 arg4, f32 arg5, s32 arg6);
-Gfx *func_87F08F58(s32 arg0, s32 arg1);
+Gfx *func_87F08F58(void *arg0, s32 arg1);
 void func_87F09040(void);
 void Fragment64_IncrementMatchingCounters(u8 *root, s32 slot);
 void func_87F09870(s32 *arg0);
@@ -459,9 +444,6 @@ void func_87F0A66C(u8 *arg0, u32 *arg1, u32 *arg2);
 void func_87F0A91C(s32 arg0, u8 *arg1);
 void func_87F0ACDC(void *arg0, s32 arg1, void *arg2, s32 arg3);
 s32 func_87F0AD98(func_87F0AD98Row *arg0, s32 arg1, s32 arg2);
-void func_87F0ADE0(u8 *arg0, u32 count);
-u8 * func_87F0AEC0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
-void func_87F0AF4C(u8 *arg0);
 s32 func_87F0AFD0(u8 *arg0, f32 *arg1, f32 *arg2, s16 *rotation);
 void func_87F0B0FC(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4);
 void func_87F0B154(void *arg0);
@@ -471,7 +453,7 @@ void func_87F0B24C(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, 
 void func_87F0B2F4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6);
 u32 func_87F0B4AC(void *state, f32 *arg1, f32 *arg2, s16 *arg3);
 void func_87F0BD10(void);
-void func_87F0BD30(u8 *arg0, u16 arg1, u16 arg2, s32 arg3);
+void func_87F0BD30(SlotPanelBackground *arg0, u16 arg1, u16 arg2, s32 arg3);
 void func_87F0BD48(SlotPanelBackground *arg0);
 void func_87F0C000(unk_func_87F0C000* arg0);
 void func_87F0C094(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s16 arg5, s16 arg6);
