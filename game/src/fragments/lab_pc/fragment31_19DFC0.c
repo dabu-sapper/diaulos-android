@@ -63,7 +63,7 @@ char *func_8822AE2C(char *arg0, u8 arg1, u8 arg2) {
 
 
 extern s32 func_8004C594(s32 index, s32 value);
-extern s32 func_88002AA8();
+// PORT: func_88002AA8 is declared in fragment30_globals.h
 // PORT: func_8004C54C is declared in port_types.h
 void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
 

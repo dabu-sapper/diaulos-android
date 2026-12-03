@@ -14,6 +14,26 @@ typedef struct unk_func_88200320_record {
 
 // PORT: BoxEntry58, Box and BoxGroup are in fragment30_globals.h
 
+/* The transfer-selection screen of fragment31_197640.c (func_88227224; Util_Malloc(0xC0) on the N64): which
+ * boxes and items go back to the cartridge. PORT: host layout; N64 offsets noted for the byte-offset code it replaced. */
+typedef struct LabPcTransferSelect {
+    /* 0x00 */ u8 windowCount;              // 2, or 3 with the heading window
+    /* 0x04 */ LabWindowNode *windows[3];   // menu, lists, heading
+    /* 0x10 */ LabListPair lists;           // the two name columns (box names, item pocket names)
+    /* 0x40 */ LabPCTextList heading;
+    /* 0x74 */ u8 *headingStrings[1];
+    /* 0x78 */ u8 **names[2];               // 9- and 18-byte name buffers
+    /* 0x80 */ s32 menuActive;
+    /* 0x84 */ s16 menuRow;                 // 0 party, 1 boxes, 2 items, 3 confirm
+    /* 0x88 */ F29TextMask menuMask;        // flags point at menuFlags
+    /* 0x90 */ u8 menuFlags[4];
+    /* 0x94 */ u8 partySelected;
+    /* 0x98 */ u8 *selected[2];             // per-row toggles of each column
+    /* 0xA0 */ s8 rowAnim[3][2];            // func_88226080 pulse per menu row
+    /* 0xA8 */ s8 (*itemAnim[2])[2];        // pulse per column entry
+    /* 0xB0 */ s16 *images[4];
+} LabPcTransferSelect;
+
 typedef struct LabPCStorageList {
     u8 count;
     u8 capacity;

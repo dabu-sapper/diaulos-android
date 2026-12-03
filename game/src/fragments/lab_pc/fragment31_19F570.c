@@ -137,7 +137,7 @@ void func_8822C6AC(void) {
 }
 
 // PORT: Util_Malloc is declared in port_types.h
-extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
+// PORT: func_88002AA8 is declared in fragment30_globals.h
 
 void func_8822C6D8(u8 arg0, s32 *arg1, u8 *arg2) {
     s32 i;

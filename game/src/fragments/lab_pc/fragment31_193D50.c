@@ -14,7 +14,7 @@ extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: func_8004C54C is declared in port_types.h
-u8* func_88002AA8(u8*, s32, u8**, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void*);
+// PORT: func_88002AA8 is declared in fragment30_globals.h
 
 
 

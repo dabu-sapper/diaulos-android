@@ -196,7 +196,7 @@ extern s32 func_8821B8C8(void);
 extern s32 func_8821B8EC(u8);
 extern s32 func_8821B95C(void);
 extern s32 func_8821B468(void);
-extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
+// PORT: func_88002AA8 is declared in fragment30_globals.h
 extern s32 func_88216D98(s8, s8);
 void func_88221F54(s8 arg0, s8 arg1) {
     u32 i;

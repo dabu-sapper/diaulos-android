@@ -64,7 +64,7 @@ void func_88228F08(void) {
 }
 
 // PORT: func_8004C874 is declared in port_types.h
-u8 *func_88002AA8(u8 *node, s32 align, u8 **strings, u16 count, s32 font, s16 spacingX, s16 spacingY, s16 left, s16 right, s16 top, s16 bottom, s32 constrain, s16 selection, void *mask);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
+// PORT: func_88002AA8 is declared in fragment30_globals.h
 
 
 // Same code as fragment31_19BCA0's func_88228BCC on a 0x68-byte state at D_882348A0;

@@ -175,7 +175,7 @@ s32 Deck_IsSaveEntryPresent(void *arg0, void *arg1);
 s32 func_800533A4(s32 arg0, s32 arg1);
 s32 func_80053440(s32 arg0, s32 arg1, u8 *arg2);
 s32 func_80053524(s32 arg0, u8 *arg1);
-void func_80053584(void *arg0, s32 arg1);
+void func_80053584(s32 arg0, u8 *arg1);
 s32 func_800535D4(s32 arg0, s32 arg1, void *arg2, u8 *arg3, u16 arg4);
 u8 func_8005370C(s32 arg0, s32 arg1);
 void func_80053808(s32 arg0, s32 arg1, s32 arg2);

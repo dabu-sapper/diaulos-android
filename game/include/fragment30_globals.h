@@ -53,6 +53,41 @@ typedef struct {
 // PORT: typed (was u8[]) so the lifter lifts it in host layout; a one-element array keeps the decomp's uses
 extern F29TextMask D_88006020[1];
 
+/* A selectable text menu: an F29TextLayout (the window's kind-0 content) followed by the cursor state.
+ * func_88002AA8 fills it. 0x34 bytes on the N64; PORT: host layout (the strings pointer is 8 bytes), so a block
+ * that embeds one must give it a host-typed field. */
+typedef F29TextMask LabPCTextMask;
+typedef struct LabPCTextList {
+    /* 0x00 */ s16 x, y;
+    /* 0x04 */ s32 align;
+    /* 0x08 */ u8 **strings;
+    /*      */ u16 count, width;
+    /*      */ s32 font;
+    /*      */ s16 spacing_x, spacing_y, left, right, top, bottom;
+    /*      */ s32 constrain;
+    /*      */ s32 active;
+    /*      */ s16 selected;
+    /*      */ LabPCTextMask mask;
+} LabPCTextList;
+LabPCTextList *func_88002AA8(void *node, s32 align, u8 **strings, u16 count, s32 font, s16 spacingX, s16 spacingY,
+                             s16 left, s16 right, s16 top, s16 bottom, s32 constrain, s16 selection, void *mask);
+
+/* Kind-1 window content: two string columns side by side (func_880036CC sizes the window to them).
+ * N64: column 0x10 bytes (strings, count, selection, mask), pair 0x30 bytes. PORT: host layout. */
+typedef struct LabListColumn {
+    u8 **strings;
+    u16 count;
+    s16 selection;
+    F29TextMask mask;
+} LabListColumn;
+typedef struct LabListPair {
+    s32 unk_00;               // nonzero widens the window for a check column
+    LabListColumn lists[2];
+    s32 font;
+    s16 spacingX, spacingY;
+    u16 width, totalWidth;
+} LabListPair;
+
 /* A Lab UI window (0x44 bytes on the N64): the framed boxes of the Lab, Lab PC, trade machine and Pokédex menus.
  * func_88003A00 animates it open (state 1) and closed (state 3), and func_880040D4/func_88004180 call its update and
  * draw callbacks while it is open.

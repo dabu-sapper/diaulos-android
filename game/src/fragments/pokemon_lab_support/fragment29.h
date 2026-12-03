@@ -35,19 +35,9 @@ typedef struct {
     s32 constrain;
 } F29TextLayout;
 
-typedef struct {
-    u8 **strings;
-    u16 count;
-    u8 unk_06[10];
-} unk_func_880036CC_list;
-
-typedef struct {
-    s32 unk_00;
-    unk_func_880036CC_list lists[2];
-    s32 font;
-    s16 spacingX, spacingY;
-    u16 width, total_width;
-} unk_func_880036CC;
+// PORT: the kind-1 content is LabListPair (fragment30_globals.h).
+typedef LabListColumn unk_func_880036CC_list;
+typedef LabListPair unk_func_880036CC;
 
 
 /* Function prototypes */

@@ -254,33 +254,37 @@ s32 func_88002A08(u8 **arg0, u16 arg1, s32 arg2, s16 arg3) {
     return (result * var_s2 + (arg3 * (var_s2 - 1))) & 0xFFFF;
 }
 
-u8 *func_88002AA8(u8 *node, s32 align, u8 **strings, u16 count,
-                  s32 font, s16 spacingX, s16 spacingY, s16 left, s16 right,
-                  s16 top, s16 bottom, s32 constrain, s16 selection, void *mask) {
-    *(s32 *)(node + 4) = align;
-    *(u8 ***)(node + 8) = strings;
-    *(u16 *)(node + 12) = count;
-    *(s32 *)(node + 16) = font;
+// PORT: writes the host LabPCTextList fields (the N64 stored them at 4-byte offsets, which clobbered the
+// upper half of the 8-byte strings pointer with count).
+LabPCTextList *func_88002AA8(void *arg0, s32 align, u8 **strings, u16 count, s32 font, s16 spacingX, s16 spacingY,
+                             s16 left, s16 right, s16 top, s16 bottom, s32 constrain, s16 selection, void *arg13) {
+    LabPCTextList *node = arg0;
+    F29TextMask *mask = arg13;
+
+    node->align = align;
+    node->strings = strings;
+    node->count = count;
+    node->font = font;
     if (func_8003514C() == 0) {
-        *(s16 *)(node + 20) = spacingX;
+        node->spacing_x = spacingX;
     } else {
-        *(s16 *)(node + 20) = 0;
+        node->spacing_x = 0;
     }
-    *(s16 *)(node + 22) = spacingY;
-    *(s16 *)(node + 24) = left;
-    *(s16 *)(node + 26) = right;
-    *(s16 *)(node + 28) = top;
-    *(s16 *)(node + 30) = bottom;
-    *(s32 *)(node + 32) = constrain;
-    *(s32 *)(node + 36) = 1;
-    *(s16 *)(node + 40) = selection;
-    *(F29TextMask *)(node + 44) = *(F29TextMask *)mask;
-    if (*(s32 *)mask) {
+    node->spacing_y = spacingY;
+    node->left = left;
+    node->right = right;
+    node->top = top;
+    node->bottom = bottom;
+    node->constrain = constrain;
+    node->active = 1;
+    node->selected = selection;
+    node->mask = *mask;
+    if (mask->enabled) {
 again:
-        if (*(*(s16 *)(node + 40) + *(u8 **)((u8 *)mask + 4))) {
-            ++*(s16 *)(node + 40);
-            if (*(s16 *)(node + 40) >= count) {
-                *(s16 *)(node + 40) = 0;
+        if (mask->flags[node->selected]) {
+            ++node->selected;
+            if (node->selected >= count) {
+                node->selected = 0;
             }
             goto again;
         }
@@ -458,11 +462,11 @@ void func_880036CC(F29Rect *rect, u8 *data) {
     DATA->width = DATA->width < 40 ? 40 : DATA->width;
     // FAKE: dead store; keeps 7 and &D_80128C60 in registers like retail.
     size = D_80128C60 == 7 ? 0x24 : 0x19;
-    DATA->total_width = DATA->width + 0x34;
+    DATA->totalWidth = DATA->width + 0x34;
     if (DATA->unk_00 != 0) {
-        DATA->total_width += 0x16;
+        DATA->totalWidth += 0x16;
     }
-    rect->width = (D_80128C60 == 7 ? 0x2A : 0x26) + DATA->total_width;
+    rect->width = (D_80128C60 == 7 ? 0x2A : 0x26) + DATA->totalWidth;
     size = func_88002A08(group->strings, group->count, DATA->font, DATA->spacingY);
     rect->height = (D_80128C60 == 7 ? 0x24 : 0x19) + size;
     func_88003480(rect->anchor, rect->width, rect->height, &rect->x, &rect->y);

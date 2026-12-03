@@ -283,7 +283,7 @@ extern u8 D_88233910[], D_88233914[], D_8823391C[];
 
 
 
-extern u8 *func_88002AA8(u8 *node, s32 align, u8 **strings, u16 count, s32 font, s16 spacingX, s16 spacingY, s16 left, s16 right, s16 top, s16 bottom, s32 constrain, s16 selection, void *mask);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
+// PORT: func_88002AA8 is declared in fragment30_globals.h
 
 void func_8822BE00(u8 arg0) {
     F31RowSet rows;

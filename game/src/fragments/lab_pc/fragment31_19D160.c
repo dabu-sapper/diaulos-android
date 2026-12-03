@@ -187,7 +187,7 @@ extern u8 *D_882347C4;
 // PORT: Util_Malloc is declared in port_types.h
 extern s32 func_80049290(s32 font, s32 flags, const char *text);// PORT: as defined in game/src/47580.c
 extern s32 func_88002958();
-extern s32 func_88002AA8();
+// PORT: func_88002AA8 is declared in fragment30_globals.h
 
 
 void func_8822A534(void) {

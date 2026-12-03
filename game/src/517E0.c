@@ -954,13 +954,13 @@ extern u8 D_801281F0[]; u8 *func_800534FC(s32 arg0){u8 *result=NULL;if(arg0>=0&&
 
 s32 func_80053524(s32 arg0, u8 *arg1) {
     s32 result = 0;
-    s32 next;
+    u8 *next; // PORT: a pointer (was s32)
     *arg1 = 0;
     if (Deck_IsSaveEntryPresent((void *)0x11, (void *)arg0) != 0) {
         next = func_80050F60(0, arg0);
-        if (next != -0x10) {
+        if (next != NULL) { // PORT: the N64 compared the record address against -0x10 before adding 0x10
             next += 0x10;
-            result = (s32)func_80060C08((s8 *)arg1, (u8 *)next);
+            result = (s32)(intptr_t)func_80060C08((s8 *)arg1, next);
         }
     }
     return result;
@@ -969,14 +969,15 @@ s32 func_80053524(s32 arg0, u8 *arg1) {
 extern void func_80060D70(u8 *, u8 *);
 extern s32 func_80051BF0(u32, void *, s16);
 
-void func_80053584(void *arg0, s32 arg1) {
+// PORT: arg0 is the box index and arg1 the name (were void * and s32, which truncated the name pointer).
+void func_80053584(s32 arg0, u8 *arg1) {
     u8 *v0;
-    if (arg1 == 0) {
+    if (arg1 == NULL) {
         return;
     }
-    v0 = func_80050F60(0, (s32)(intptr_t)arg0); // PORT: the decomp passed a third (unused) argument
+    v0 = func_80050F60(0, arg0); // PORT: the decomp passed a third (unused) argument
     func_80060D70(v0 + 0x10, arg1);
-    func_80051BF0(0x11, arg0, 2);
+    func_80051BF0(0x11, (void *)(intptr_t)arg0, 2);
 }
 
 // PORT: func_80050E88 is defined above with host types
@@ -1318,10 +1319,10 @@ s32 func_80053F04(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
             entry[arg2 + 2] = arg3[0];
             break;
         case 0x16:
-            func_80053DDC((s32)arg3, (s32)((u8 *)func_80051208(0) + arg2 * 0x2F + 2));
+            func_80053DDC(arg3, (u8 *)func_80051208(0) + arg2 * 0x2F + 2);
             break;
         case 0x17:
-            func_80053DDC((s32)arg3, (s32)((u8 *)func_80051274(0) + arg2 * 0x2F + 2));
+            func_80053DDC(arg3, (u8 *)func_80051274(0) + arg2 * 0x2F + 2);
             break;
         case 0x18:
             func_800519AC(arg3, (u8 *)func_800512E0(0) + arg2 * 0x48 + 4);

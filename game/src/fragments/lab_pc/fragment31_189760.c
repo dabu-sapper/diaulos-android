@@ -918,8 +918,8 @@ void func_8821811C(void) {
                         } break;
                     case 2: { stE4.x = s3; stE4.y = y;
                         if (func_88005CC0(1, &stE4) == 0) {
-                            u8 *v0 = *(u8 **)s5;
-                            StorageList_DrawCategoryLabel(s3, y, ((Box *)v0)->group->index, ((Box *)v0)->index, 0xFF);
+                            Box *v0 = ((BoxEntry58 *)s5)->box; // PORT: named pointer (record->box)
+                            StorageList_DrawCategoryLabel(s3, y, v0->group->index, v0->index, 0xFF);
                         } break; } case 3:
                         if (q[0x1E] & 1) {
                             break;

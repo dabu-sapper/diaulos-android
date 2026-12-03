@@ -631,153 +631,99 @@ void func_88225C48(void) {
     Input_SetRepeatController(D_80087200);
     func_88001900();
     D_880068B4 = 1;
-    for (i = 0; i < *(u16 *)(D_88234870 + 0x18); i++) {
-        Util_Free((*(s32 **)(D_88234870 + 0x78))[i]);
+    for (i = 0; i < D_88234870->lists.lists[0].count; i++) {
+        Util_Free(D_88234870->names[0][i]);
     }
-    for (i = 0; i < *(u16 *)(D_88234870 + 0x28); i++) {
-        Util_Free((*(s32 **)(D_88234870 + 0x7C))[i]);
+    for (i = 0; i < D_88234870->lists.lists[1].count; i++) {
+        Util_Free(D_88234870->names[1][i]);
     }
-    Util_Free(*(s32 *)(D_88234870 + 0x78));
-    Util_Free(*(s32 *)(D_88234870 + 0x7C));
-    Util_Free(*(s32 *)(D_88234870 + 0x98));
-    Util_Free(*(s32 *)(D_88234870 + 0x9C));
-    Util_Free(*(s32 *)(D_88234870 + 0xA8));
-    Util_Free(*(s32 *)(D_88234870 + 0xAC));
+    Util_Free(D_88234870->names[0]);
+    Util_Free(D_88234870->names[1]);
+    Util_Free(D_88234870->selected[0]);
+    Util_Free(D_88234870->selected[1]);
+    Util_Free(D_88234870->itemAnim[0]);
+    Util_Free(D_88234870->itemAnim[1]);
     Util_Free(D_88234870);
     main_pool_pop_state(0x4C53424C);
 }
 
 void func_88225D80(s32 direction) {
-    u8 *groups;
-    u8 *entries;
+    Box *box; // PORT: typed box walk (was 0x14 / 0x18 byte strides)
     s32 i;
     u32 j;
-    for (i = 0, groups = (u8 *)D_88A01C30, entries = (u8 *)D_88A01C34; i < 3; i++) {
-        for (j = 0; j < groups[0x10]; j++) {
+    for (i = 0, box = D_88A01C34; i < 3; i++) {
+        for (j = 0; j < D_88A01C30[i].count; j++) {
             switch (i) {
             case 0:
                 if (direction == 0) {
-                    D_88234870[0x94] = *(s32 *)(entries + 8);
+                    D_88234870->partySelected = box->isParty;
                 } else {
-                    *(s32 *)(entries + 8) = D_88234870[0x94];
+                    box->isParty = D_88234870->partySelected;
                 }
                 break;
             case 1:
-                if (direction == 0) {
-                    (*(u8 **)(D_88234870 + 0x98))[j] = *(s32 *)(entries + 8);
-                } else {
-                    *(s32 *)(entries + 8) = (*(u8 **)(D_88234870 + 0x98))[j];
-                }
-                break;
             case 2:
                 if (direction == 0) {
-                    (*(u8 **)(D_88234870 + 0x9C))[j] = *(s32 *)(entries + 8);
+                    D_88234870->selected[i - 1][j] = box->isParty;
                 } else {
-                    *(s32 *)(entries + 8) = (*(u8 **)(D_88234870 + 0x9C))[j];
+                    box->isParty = D_88234870->selected[i - 1][j];
                 }
                 break;
             }
-            entries += 0x18;
+            box++;
         }
-        groups += 0x14;
     }
 }
 
 s32 func_88225EA0(void) {
-    u32 index;
-    s32 result;
-    u8 *state;
-    u32 count;
-    u8 *entry;
-    result = 0;
-    index = 0;
-    state = D_88234870;
-    count = *(u16 *)(state + 0x18);
-    if (count != 0) {
-        entry = *(u8 **)(state + 0x98);
-loop:
-        if (*entry != 0) {
-            result = 1;
-            goto done;
-        }
-        index++;
-        entry++;
-        if (index < count) {
-            goto loop;
+    u32 i;
+
+    for (i = 0; i < D_88234870->lists.lists[0].count; i++) {
+        if (D_88234870->selected[0][i] != 0) {
+            return 1;
         }
     }
-done:
-    return result;
+    return 0;
 }
 
 s32 func_88225EEC(void) {
-    u32 index;
-    s32 result;
-    u8 *state;
-    u32 count;
-    u8 *entry;
-    result = 0;
-    index = 0;
-    state = D_88234870;
-    count = *(u16 *)(state + 0x28);
-    if (count != 0) {
-        entry = *(u8 **)(state + 0x9C);
-loop:
-        if (*entry != 0) {
-            result = 1;
-            goto done;
-        }
-        index++;
-        entry++;
-        if (index < count) {
-            goto loop;
+    u32 i;
+
+    for (i = 0; i < D_88234870->lists.lists[1].count; i++) {
+        if (D_88234870->selected[1][i] != 0) {
+            return 1;
         }
     }
-done:
-    return result;
+    return 0;
 }
 
-void func_88225F38(void)
-{
-  s32 first;
-  s32 second;
-  first = func_88225EA0();
-  second = func_88225EEC();
-  if (((second + (*(((u8 *) D_88234870) + 0x94))) + first) != ((0, 0)))
-  {
-    *((s32 *) (((u8 *) D_88234870) + 0x88)) = 0;
-    *(((u8 *) D_88234870) + 0x93) = 0;
-  }
-  else
-  {
-    *((s32 *) (((u8 *) D_88234870) + 0x88)) = 1;
-    *(((u8 *) D_88234870) + 0x93) = 1;
-  }
+void func_88225F38(void) {
+    s32 first = func_88225EA0();
+    s32 second = func_88225EEC();
+
+    if (second + D_88234870->partySelected + first != 0) {
+        D_88234870->menuMask.enabled = 0;
+        D_88234870->menuFlags[3] = 0;
+    } else {
+        D_88234870->menuMask.enabled = 1;
+        D_88234870->menuFlags[3] = 1;
+    }
 }
 
 s32 func_88225FA8(void) {
     u32 i;
-    s8 *p;
+    s32 c;
 
-    i = 0;
-    p = (s8 *)D_88234870 + 0xA0;
-    for (; i < 3; i++, p += 2) {
-        if (*p != 0) {
+    for (i = 0; i < 3; i++) {
+        if (D_88234870->rowAnim[i][0] != 0) {
             return 1;
         }
     }
-    i = 0;
-    p = *(s8 **)((u8 *)D_88234870 + 0xA8);
-    for (; i < *(u16 *)((u8 *)D_88234870 + 0x18); i++, p += 2) {
-        if (*p != 0) {
-            return 1;
-        }
-    }
-    i = 0;
-    p = *(s8 **)((u8 *)D_88234870 + 0xAC);
-    for (; i < *(u16 *)((u8 *)D_88234870 + 0x28); i++, p += 2) {
-        if (*p != 0) {
-            return 1;
+    for (c = 0; c < 2; c++) {
+        for (i = 0; i < D_88234870->lists.lists[c].count; i++) {
+            if (D_88234870->itemAnim[c][i][0] != 0) {
+                return 1;
+            }
         }
     }
     return 0;
@@ -816,22 +762,15 @@ void func_88226080(void *arg0) {
 
 void func_88226100(void) {
     u32 i;
-    u16 *p;
+    s32 c;
 
-    i = 0;
-    p = (u16 *)((u8 *)D_88234870 + 0xA0);
-    for (; i < 3; i++, p++) {
-        func_88226080(p);
+    for (i = 0; i < 3; i++) {
+        func_88226080(D_88234870->rowAnim[i]);
     }
-    i = 0;
-    p = *(u16 **)((u8 *)D_88234870 + 0xA8);
-    for (; i < *(u16 *)((u8 *)D_88234870 + 0x18); i++, p++) {
-        func_88226080(p);
-    }
-    i = 0;
-    p = *(u16 **)((u8 *)D_88234870 + 0xAC);
-    for (; i < *(u16 *)((u8 *)D_88234870 + 0x28); i++, p++) {
-        func_88226080(p);
+    for (c = 0; c < 2; c++) {
+        for (i = 0; i < D_88234870->lists.lists[c].count; i++) {
+            func_88226080(D_88234870->itemAnim[c][i]);
+        }
     }
 }
 
@@ -878,37 +817,37 @@ void func_88226378(void) {
     if (buttons & 0x4000) {
         if (func_88225FA8() == 0) {
             func_800226C0(0x48);
-            for (i = 0, j = 0; i < F(0, u8); i++, j += 4) {
-                func_88004990(**(u8 **)(S + 4 + j), 0);
+            for (i = 0; i < D_88234870->windowCount; i++) {
+                func_88004990(D_88234870->windows[i]->id, 0);
             }
             D_880068B8 = 1;
         }
-    } else if (F(0x80, s32) != 0) {
+    } else if (D_88234870->menuActive != 0) {
         if (buttons & 0x8000) {
             if (func_88225FA8() == 0) {
-                mode = F(0x84, s16);
+                mode = D_88234870->menuRow;
                 switch (mode) {
                 case 0:
                     func_800226C0(0x134);
-                    F(0x94, u8) ^= 1;
-                    func_88226058(S + 0xA0, F(0x94, u8));
+                    D_88234870->partySelected ^= 1;
+                    func_88226058((u8 *)D_88234870->rowAnim[0], D_88234870->partySelected);
                     break;
                 case 1:
                     func_800226C0(0x134);
                     if (func_88225EA0() != 0) { val = 0; } else { val = 1; }
-                    func_88226058(S + 0xA2, val);
-                    for (i = 0, j = 0; i < F(0x18, u16); i++, j += 2) {
-                        F(0x98, u8 *)[i] = val;
-                        func_88226058(F(0xA8, u8 *) + j, val);
+                    func_88226058((u8 *)D_88234870->rowAnim[1], val);
+                    for (i = 0; i < D_88234870->lists.lists[0].count; i++) {
+                        D_88234870->selected[0][i] = val;
+                        func_88226058((u8 *)D_88234870->itemAnim[0][i], val);
                     }
                     break;
                 case 2:
                     func_800226C0(0x134);
                     if (func_88225EEC() != 0) { val = 0; } else { val = 1; }
-                    func_88226058(S + 0xA4, val);
-                    for (i = 0, j = 0; i < F(0x28, u16); i++, j += 2) {
-                        F(0x9C, u8 *)[i] = val;
-                        func_88226058(F(0xAC, u8 *) + j, val);
+                    func_88226058((u8 *)D_88234870->rowAnim[2], val);
+                    for (i = 0; i < D_88234870->lists.lists[1].count; i++) {
+                        D_88234870->selected[1][i] = val;
+                        func_88226058((u8 *)D_88234870->itemAnim[1][i], val);
                     }
                     break;
                 case 3:
@@ -917,70 +856,70 @@ void func_88226378(void) {
                     func_8821C2C8(0);
                     func_8821C0B0();
                     func_8800225C(D_88006880, 0, 0);
-                    for (i = 0, j = 0; i < F(0, u8); i++, j += 4) {
-                        func_88004990(**(u8 **)(S + 4 + j), 0);
+                    for (i = 0; i < D_88234870->windowCount; i++) {
+                        func_88004990(D_88234870->windows[i]->id, 0);
                     }
                     D_880068B8 = 1;
                     break;
                 }
             }
-        } else if ((F(0x84, s16) == 1 || F(0x84, s16) == 2) && (buttons & 0x100)) {
+        } else if ((D_88234870->menuRow == 1 || D_88234870->menuRow == 2) && (buttons & 0x100)) {
             func_800226C0(0x46);
-            F(0x80, s32) = 0;
+            D_88234870->menuActive = 0;
         } else {
-            func_88002720(S + 0x84, 4, S + 0x88);
+            func_88002720(&D_88234870->menuRow, 4, &D_88234870->menuMask);
         }
     } else if (buttons & 0x8000) {
         if (func_88225FA8() == 0) {
             func_800226C0(0x134);
-            switch (F(0x84, s16)) {
+            switch (D_88234870->menuRow) {
             case 1: {
-                s16 idx = F(0x1A, s16);
-                F(0x98, u8 *)[idx] ^= 1;
-                func_88226058(F(0xA8, u8 *) + idx * 2, F(0x98, u8 *)[idx]);
+                s16 idx = D_88234870->lists.lists[0].selection;
+                D_88234870->selected[0][idx] ^= 1;
+                func_88226058((u8 *)D_88234870->itemAnim[0][idx], D_88234870->selected[0][idx]);
                 break;
             }
             case 2: {
-                s16 idx = F(0x2A, s16);
-                F(0x9C, u8 *)[idx] ^= 1;
-                func_88226058(F(0xAC, u8 *) + idx * 2, F(0x9C, u8 *)[idx]);
+                s16 idx = D_88234870->lists.lists[1].selection;
+                D_88234870->selected[1][idx] ^= 1;
+                func_88226058((u8 *)D_88234870->itemAnim[1][idx], D_88234870->selected[1][idx]);
                 break;
             }
             }
         }
     } else if (buttons & 0x200) {
         func_800226C0(0x46);
-        F(0x80, s32) = 1;
+        D_88234870->menuActive = 1;
     } else {
-        mode = F(0x84, s16);
+        mode = D_88234870->menuRow;
         if (mode == 1 || mode == 2) {
-            p = (F(0x84, s16) == 1) ? S + 0x14 : S + 0x24;
-            func_88002720((s16 *)(p + 6), *(u16 *)(p + 4), p + 8);
+            LabListColumn *column = &D_88234870->lists.lists[D_88234870->menuRow - 1];
+            func_88002720(&column->selection, column->count, &column->mask);
         }
     }
-    mode = F(0x84, s16);
+    mode = D_88234870->menuRow;
     switch (mode) {
     case 1:
     case 2:
-        F(8, u8 *)[0x1C] = 0xDC;
-        F(8, u8 *)[0x1D] = 0xDC;
-        F(8, u8 *)[0x1E] = 0xB4;
+        D_88234870->windows[1]->window.red = 0xDC;
+        D_88234870->windows[1]->window.green = 0xDC;
+        D_88234870->windows[1]->window.blue = 0xB4;
         break;
     default:
-        F(8, u8 *)[0x1C] = 0x96;
-        F(8, u8 *)[0x1D] = 0x96;
-        F(8, u8 *)[0x1E] = 0x82;
+        D_88234870->windows[1]->window.red = 0x96;
+        D_88234870->windows[1]->window.green = 0x96;
+        D_88234870->windows[1]->window.blue = 0x82;
         break;
     }
-    if (F(0, u8) == 3) {
-        if (F(0x84, s16) == 2) {
-            F(0xC, u8 *)[0x1C] = 0xFF;
-            F(0xC, u8 *)[0x1D] = 0xAA;
-            F(0xC, u8 *)[0x1E] = 0x8C;
+    if (D_88234870->windowCount == 3) {
+        if (D_88234870->menuRow == 2) {
+            D_88234870->windows[2]->window.red = 0xFF;
+            D_88234870->windows[2]->window.green = 0xAA;
+            D_88234870->windows[2]->window.blue = 0x8C;
         } else {
-            F(0xC, u8 *)[0x1C] = 0x96;
-            F(0xC, u8 *)[0x1D] = 0x96;
-            F(0xC, u8 *)[0x1E] = 0x82;
+            D_88234870->windows[2]->window.red = 0x96;
+            D_88234870->windows[2]->window.green = 0x96;
+            D_88234870->windows[2]->window.blue = 0x82;
         }
     }
     func_88225F38();
@@ -1005,28 +944,28 @@ extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw); /
 #define F(o, t) (*(t *)(ST + (o)))
 
 void func_88226918(s32 arg0) {
-    u8 *M;
+    LabWindow *M; // PORT: typed (were byte offsets into the transfer-select block)
     u32 i;
     s32 s0;
     s32 x;
-    u8 *A;
+    LabListColumn *A;
     u8 *B;
     s32 y;
-    s8 *C;
-    u8 *s2;
+    s8 (*C)[2];
+    Box *s2;
 
-    switch (arg0 = F(0x84, s16)) {
+    switch (arg0 = D_88234870->menuRow) {
     case 1:
-        A = ST + 0x14;
-        B = F(0x98, u8 *);
-        C = F(0xA8, s8 *);
-        s2 = (u8 *)&D_88A01C34[D_88A01C30[0].count];
+        A = &D_88234870->lists.lists[0];
+        B = D_88234870->selected[0];
+        C = D_88234870->itemAnim[0];
+        s2 = &D_88A01C34[D_88A01C30[0].count];
         break;
     case 2:
-        A = ST + 0x24;
-        B = F(0x9C, u8 *);
-        C = F(0xAC, s8 *);
-        s2 = (u8 *)&D_88A01C34[D_88A01C30[0].count + D_88A01C30[1].count];
+        A = &D_88234870->lists.lists[1];
+        B = D_88234870->selected[1];
+        C = D_88234870->itemAnim[1];
+        s2 = &D_88A01C34[D_88A01C30[0].count + D_88A01C30[1].count];
         break;
     }
 
@@ -1042,32 +981,32 @@ void func_88226918(s32 arg0) {
                   D_88A01C34[0].count, D_88A01C34[0].capacity);
     func_8004D40C(1);
     i = 0;
-    switch (arg0 = F(0x84, s16)) {
+    switch (arg0 = D_88234870->menuRow) {
     case 1:
     case 2:
-        M = F(8, u8 *);
-        s0 = F(0x3C, u16) + *(s16 *)(M + 0xC) + 0x34;
-        x = *(s16 *)(M + 0xE) + 0xC;
-        for (i = 0; i < *(u16 *)(A + 4); i++) {
-            func_88000FC4(s0, x, 1, 2, s2[0x15], s2[0x14]);
+        M = &D_88234870->windows[1]->window;
+        s0 = D_88234870->lists.width + M->targetX + 0x34;
+        x = M->targetY + 0xC;
+        for (i = 0; i < A->count; i++) {
+            func_88000FC4(s0, x, 1, 2, s2->count, s2->capacity);
             x += 0x14;
-            s2 += 0x18;
+            s2++;
         }
         i = 0;
         break;
     }
-    switch (arg0 = F(0x84, s16)) {
+    switch (arg0 = D_88234870->menuRow) {
     case 1:
     case 2:
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++, 255, 255, 0, 255);
         func_8004D1FC(D_882345CC);
-        GfxRect_DrawTextured(0x15C, (s16)(F(0x84, s16) * 0x1A + 0xBF), 0xA, *(s16 *)(D_882345CC + 2), 0, 0,
+        GfxRect_DrawTextured(0x15C, (s16)(D_88234870->menuRow * 0x1A + 0xBF), 0xA, *(s16 *)(D_882345CC + 2), 0, 0,
                              0x400, 0x400, 0);
-        if (F(0x84, s16) == 1) {
-            x = F(0x1A, s16);
+        if (D_88234870->menuRow == 1) {
+            x = D_88234870->lists.lists[0].selection;
         } else {
-            x = F(0x2A, s16);
+            x = D_88234870->lists.lists[1].selection;
         }
         if (func_8003514C() == 0) {
             x++;
@@ -1079,14 +1018,14 @@ void func_88226918(s32 arg0) {
     gDPPipeSync(D_800D0510++);
     gDPSetRenderMode(D_800D0510++, 0x504240, 0);
     gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF279);
-    func_8004D1FC(F(0xB0, u8 *));
-    func_8004D27C(F(0xB4, u8 *), 0x80, 1);
-    func_8004D27C(F(0xB8, u8 *), 0x100, 2);
-    func_8004D27C(F(0xBC, u8 *), 0x180, 3);
+    func_8004D1FC(D_88234870->images[0]);
+    func_8004D27C(D_88234870->images[1], 0x80, 1);
+    func_8004D27C(D_88234870->images[2], 0x100, 2);
+    func_8004D27C(D_88234870->images[3], 0x180, 3);
     for (i = 0; i < 3; i++) {
         switch (i) {
         case 0:
-            y = (F(0x94, u8) != 0) ? 0 : 1;
+            y = (D_88234870->partySelected != 0) ? 0 : 1;
             break;
         case 1:
             y = (func_88225EA0() != 0) ? 0 : 1;
@@ -1095,17 +1034,17 @@ void func_88226918(s32 arg0) {
             y = (func_88225EEC() != 0) ? 0 : 1;
             break;
         }
-        func_882261CC(0xB6, i * 0x1A + 0xBD, *(u16 *)F(0xB0, u8 *), *(u16 *)(F(0xB0, u8 *) + 2), y,
-                      *(s8 *)(ST + 0xA0 + i * 2) * 3);
+        func_882261CC(0xB6, i * 0x1A + 0xBD, (u16)D_88234870->images[0][0], (u16)D_88234870->images[0][1], y,
+                      D_88234870->rowAnim[i][0] * 3);
     }
-    switch (arg0 = F(0x84, s16)) {
+    switch (arg0 = D_88234870->menuRow) {
     case 1:
     case 2:
-        for (i = 0; i < *(u16 *)(A + 4); i++) {
+        for (i = 0; i < A->count; i++) {
             x = (*B != 0) ? 2 : 3;
-            M = F(8, u8 *);
-            func_882261CC(*(s16 *)(M + 0xC) + 0x18, (s16)(*(s16 *)(M + 0xE) + i * 0x14 + 0xB),
-                          *(u16 *)F(0xB8, u8 *), *(u16 *)(F(0xB8, u8 *) + 2), x, C[i * 2] * 2);
+            M = &D_88234870->windows[1]->window;
+            func_882261CC(M->targetX + 0x18, (s16)(M->targetY + i * 0x14 + 0xB),
+                          (u16)D_88234870->images[2][0], (u16)D_88234870->images[2][1], x, C[i][0] * 2);
             B++;
         }
         i = 0;
@@ -1115,12 +1054,12 @@ void func_88226918(s32 arg0) {
     func_800498C4();
     func_800496A4(4, 1);
     func_80048E30(D_8800687C, 0xB2, 0x9D, func_8004C874(0x25, 0x2A), 1);
-    switch (arg0 = F(0x84, s16)) {
+    switch (arg0 = D_88234870->menuRow) {
     case 1:
     case 2:
-        M = F(8, u8 *);
-        func_88002820((s16)(*(s16 *)(M + 0xC) + 0x2E), (s16)(*(s16 *)(M + 0xE) + 0xB), 0, *(void **)A,
-                      *(u16 *)(A + 4), *(s16 *)(ST + 0x3A), A + 8);
+        M = &D_88234870->windows[1]->window;
+        func_88002820((s16)(M->targetX + 0x2E), (s16)(M->targetY + 0xB), 0, A->strings,
+                      A->count, D_88234870->lists.spacingY, &A->mask);
         break;
     }
     func_800496A4(8, 1);
@@ -1129,31 +1068,31 @@ void func_88226918(s32 arg0) {
         func_80048E30(D_8800687C, 0xD0, x, func_8004C874(0x25, i + 0x2C), 1);
         x += 0x1A;
     }
-    if (F(0x93, u8) != 0) {
+    if (D_88234870->menuFlags[3] != 0) {
         func_8004972C(0xFF, 0xFF, 0xFF, 0x64);
     }
     func_800495F8(0x108, 0x110, 1, func_8004C874(0x25, 0x2F));
-    if (F(0, u8) == 3 && F(0x84, s16) == 2) {
-        u8 *p = ST + 0x40;
+    if (D_88234870->windowCount == 3 && D_88234870->menuRow == 2) {
+        LabPCTextList *p = &D_88234870->heading;
         func_8004989C(0x1A);
         func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_80049064(*(s16 *)p, *(s16 *)(p + 2), *(s32 *)(p + 4), **(s32 **)(p + 8));
+        func_80049064(p->x, p->y, p->align, (const char *)p->strings[0]);
     }
     func_800499EC();
-    if (F(0x80, s32) != 0) {
-        if (F(0x84, s16) == 3) {
+    if (D_88234870->menuActive != 0) {
+        if (D_88234870->menuRow == 3) {
             func_8004B314(0xE2, 0x106, 0x4E, 0x28);
         } else {
-            func_8004B314(0xB1, F(0x84, s16) * 0x1A + 0xB8, 0x9C, 0x1E);
+            func_8004B314(0xB1, D_88234870->menuRow * 0x1A + 0xB8, 0x9C, 0x1E);
         }
     } else {
-        if (F(0x84, s16) == 1) {
-            y = F(0x1A, s16);
+        if (D_88234870->menuRow == 1) {
+            y = D_88234870->lists.lists[0].selection;
         } else {
-            y = F(0x2A, s16);
+            y = D_88234870->lists.lists[1].selection;
         }
-        M = F(8, u8 *);
-        func_8004B314(*(s16 *)(M + 0xC) + 0x13, *(s16 *)(M + 0xE) + y * 0x14 + 6, F(0x3E, u16) + 0xA, 0x1A);
+        M = &D_88234870->windows[1]->window;
+        func_8004B314(M->targetX + 0x13, M->targetY + y * 0x14 + 6, D_88234870->lists.totalWidth + 0xA, 0x1A);
     }
 }
 
@@ -1173,7 +1112,7 @@ extern u16 func_800532C4(s32);
 extern void func_80053524(s32, void *);
 extern u16 func_8005CB38(s8, s32);
 extern void func_8005EE88(s8, u32, void *);
-extern void func_88002AA8(u8 *, s32, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *);
+// PORT: func_88002AA8 is declared in fragment30_globals.h
 extern s32 func_880032C4(void *);
 // PORT: main_pool_push_state is declared in main_pool.h
 
@@ -1181,80 +1120,82 @@ extern s32 func_880032C4(void *);
 
 
 void func_88227224(void) {
+    LabPcTransferSelect *st; // PORT: host-typed block (was Util_Malloc(0xC0) read at N64 offsets)
     s32 var_v0;
-    s32 var_s0;
     s32 var_s1_2;
     u32 var_s1;
+    s32 c;
 
     main_pool_push_state(0x4C53424C);
-    D_88234870 = Util_Malloc(0xC0U);
+    st = D_88234870 = Util_Malloc(sizeof(LabPcTransferSelect));
     func_8004C8C0(0x12);
-    M2C_FIELD(D_88234870, s32 *, 0xB0) = func_8004C990(0x12, 1);
-    M2C_FIELD(D_88234870, s32 *, 0xB4) = func_8004C990(0x12, 0);
-    M2C_FIELD(D_88234870, s32 *, 0xB8) = func_8004C990(0x12, 3);
-    M2C_FIELD(D_88234870, s32 *, 0xBC) = func_8004C990(0x12, 2);
+    st->images[0] = (s16 *)func_8004C990(0x12, 1);
+    st->images[1] = (s16 *)func_8004C990(0x12, 0);
+    st->images[2] = (s16 *)func_8004C990(0x12, 3);
+    st->images[3] = (s16 *)func_8004C990(0x12, 2);
     if (func_8800005C() != 0) {
-        M2C_FIELD(D_88234870, u8 *, 0) = 3;
+        st->windowCount = 3;
     } else {
-        M2C_FIELD(D_88234870, u8 *, 0) = 2;
+        st->windowCount = 2;
     }
-    M2C_FIELD(D_88234870, s32 *, 0x10) = 1;
-    M2C_FIELD(D_88234870, u16 *, 0x18) = func_8005CB38(D_88006868, 0x21);
-    M2C_FIELD(D_88234870, u16 *, 0x28) = func_800532C4(0x11);
-    M2C_FIELD(D_88234870, u8 **, 0x78) = Util_Malloc(M2C_FIELD(D_88234870, u16 *, 0x18) * 4);
-    var_s1 = 0;
-    M2C_FIELD(D_88234870, u8 **, 0x7C) = Util_Malloc(M2C_FIELD(D_88234870, u16 *, 0x28) * 4);
-    var_s0 = 0;
-    for (var_s1 = 0; var_s1 < (u16) M2C_FIELD(D_88234870, u16 *, 0x18); var_s1++) {
-        *(void **)(*(u8 **)(D_88234870 + 0x78) + var_s1 * 4) = Util_Malloc(9U);
-        func_8005EE88(D_88006868, var_s1, *(void **)(*(u8 **)(D_88234870 + 0x78) + var_s1 * 4));
+    st->lists.unk_00 = 1;
+    st->lists.lists[0].count = func_8005CB38(D_88006868, 0x21);
+    st->lists.lists[1].count = func_800532C4(0x11);
+    st->names[0] = Util_Malloc(st->lists.lists[0].count * sizeof(u8 *));
+    st->names[1] = Util_Malloc(st->lists.lists[1].count * sizeof(u8 *));
+    for (var_s1 = 0; var_s1 < st->lists.lists[0].count; var_s1++) {
+        st->names[0][var_s1] = Util_Malloc(9U);
+        func_8005EE88(D_88006868, var_s1, st->names[0][var_s1]);
     }
-    for (var_s1 = 0; var_s1 < (u16) M2C_FIELD(D_88234870, u16 *, 0x28); var_s1++) {
-        *(void **)(*(u8 **)(D_88234870 + 0x7C) + var_s1 * 4) = Util_Malloc(0x12U);
-        func_80053524(var_s1, *(void **)(*(u8 **)(D_88234870 + 0x7C) + var_s1 * 4));
+    for (var_s1 = 0; var_s1 < st->lists.lists[1].count; var_s1++) {
+        st->names[1][var_s1] = Util_Malloc(0x12U);
+        func_80053524(var_s1, st->names[1][var_s1]);
     }
-    M2C_FIELD(D_88234870, s32 *, 0x14) = (s32) M2C_FIELD(D_88234870, s32 *, 0x78);
-    M2C_FIELD(D_88234870, u8 **, 0x24) = (u8 *) M2C_FIELD(D_88234870, u8 **, 0x7C);
-    M2C_FIELD(D_88234870, s32 *, 0x34) = 4;
-    M2C_FIELD(D_88234870, s16 *, 0x38) = 1;
-    M2C_FIELD(D_88234870, s16 *, 0x3A) = 4;
-    M2C_FIELD(D_88234870, s16 *, 0x1A) = 0;
-    M2C_FIELD(D_88234870, s16 *, 0x2A) = 0;
-    *(Func88227224Pair *)(D_88234870 + 0x1C) = *(Func88227224Pair *)D_88006020;
-    *(Func88227224Pair *)(D_88234870 + 0x2C) = *(Func88227224Pair *)D_88006020;
+    st->lists.lists[0].strings = st->names[0];
+    st->lists.lists[1].strings = st->names[1];
+    st->lists.font = 4;
+    st->lists.spacingX = 1;
+    st->lists.spacingY = 4;
+    st->lists.lists[0].selection = 0;
+    st->lists.lists[1].selection = 0;
+    st->lists.lists[0].mask = D_88006020[0];
+    st->lists.lists[1].mask = D_88006020[0];
     if (func_880032C4(&D_88006020) == 0) {
         var_s1_2 = 0;
     } else {
         var_s1_2 = 2;
     }
-    M2C_FIELD(D_88234870, void **, 4) = (void *) ((u8 *)&D_8800ED50[func_88004804(NULL, 3, 0xA7, 0x92, 0, 1, 0xDC, 0xDC, 0xB4, &func_88226378, &func_88226918, func_88225C20, func_88225C48, var_s1_2, 0)]);
-    M2C_FIELD(M2C_FIELD(D_88234870, void **, 4), s16 *, 0x10) = 0xCA;
-    M2C_FIELD(M2C_FIELD(D_88234870, void **, 4), s16 *, 0x12) = 0xA7;
+    st->windows[0] = &D_8800ED50[func_88004804(NULL, 3, 0xA7, 0x92, 0, 1, 0xDC, 0xDC, 0xB4, func_88226378,
+                                               (LabWindowCallback)func_88226918, func_88225C20, func_88225C48, var_s1_2, 0)];
+    st->windows[0]->window.targetWidth = 0xCA;
+    st->windows[0]->window.targetHeight = 0xA7;
     if (func_8003514C() == 0) {
         var_v0 = 0x92;
     } else {
         var_v0 = 0x7E;
     }
-    M2C_FIELD(D_88234870, void **, 8) = (void *) ((u8 *)&D_8800ED50[func_88004804(D_88234870 + 0x10, 1, 0x175, var_v0, 0, 1, 0x96, 0x96, 0x82, D_88000E4C, D_88000E4C, (void (*)()) (s32) D_88000E4C, (void (*)()) (s32) D_88000E4C, var_s1_2, 0)]);
-    if (M2C_FIELD(D_88234870, u8 *, 0) == 3) {
-        M2C_FIELD(D_88234870, void **, 0x74) = func_8004C874(0x25, (void *)0x36);
-        func_88002AA8(D_88234870 + 0x40, 0, D_88234870 + 0x74, 1, 8, 1, 6, 0xF, 0x12, 0xD, 0x10, 0, 0, &D_88006020);
-        M2C_FIELD(D_88234870, void **, 0xC) = (void *) ((u8 *)&D_8800ED50[func_88004804(D_88234870 + 0x40, 0, 0x170, 0x13D, 2, 1, 0x96, 0x96, 0x82, D_88000E4C, D_88000E4C, (void (*)()) (s32) D_88000E4C, (void (*)()) (s32) D_88000E4C, var_s1_2, 0)]);
+    st->windows[1] = &D_8800ED50[func_88004804(&st->lists, 1, 0x175, var_v0, 0, 1, 0x96, 0x96, 0x82, D_88000E4C,
+                                               D_88000E4C, D_88000E4C, D_88000E4C, var_s1_2, 0)];
+    if (st->windowCount == 3) {
+        st->headingStrings[0] = func_8004C874(0x25, 0x36);
+        func_88002AA8(&st->heading, 0, st->headingStrings, 1, 8, 1, 6, 0xF, 0x12, 0xD, 0x10, 0, 0, &D_88006020);
+        st->windows[2] = &D_8800ED50[func_88004804(&st->heading, 0, 0x170, 0x13D, 2, 1, 0x96, 0x96, 0x82, D_88000E4C,
+                                                   D_88000E4C, D_88000E4C, D_88000E4C, var_s1_2, 0)];
     }
     D_880068B4 = 0;
-    M2C_FIELD(D_88234870, u8 **, 0x98) = Util_Malloc(M2C_FIELD(D_88234870, u16 *, 0x18));
-    M2C_FIELD(D_88234870, u8 **, 0x9C) = Util_Malloc(M2C_FIELD(D_88234870, u16 *, 0x28));
+    st->selected[0] = Util_Malloc(st->lists.lists[0].count);
+    st->selected[1] = Util_Malloc(st->lists.lists[1].count);
     func_88225D80(0);
-    M2C_FIELD(D_88234870, s32 *, 0x80) = 1;
-    M2C_FIELD(D_88234870, s16 *, 0x84) = 3;
-    _bzero(D_88234870 + 0x90, 4);
-    M2C_FIELD(D_88234870, u8 **, 0x8C) = (u8 *) (D_88234870 + 0x90);
+    st->menuActive = 1;
+    st->menuRow = 3;
+    _bzero(st->menuFlags, 4);
+    st->menuMask.flags = st->menuFlags;
     func_88225F38();
-    _bzero(D_88234870 + 0xA0, 6);
-    M2C_FIELD(D_88234870, u8 **, 0xA8) = Util_Malloc(M2C_FIELD(D_88234870, u16 *, 0x18) * 2);
-    _bzero(M2C_FIELD(D_88234870, u8 **, 0xA8), M2C_FIELD(D_88234870, u16 *, 0x18) * 2);
-    M2C_FIELD(D_88234870, u8 **, 0xAC) = Util_Malloc(M2C_FIELD(D_88234870, u16 *, 0x28) * 2);
-    _bzero(M2C_FIELD(D_88234870, u8 **, 0xAC), M2C_FIELD(D_88234870, u16 *, 0x28) * 2);
+    _bzero(st->rowAnim, 6);
+    for (c = 0; c < 2; c++) {
+        st->itemAnim[c] = Util_Malloc(st->lists.lists[c].count * 2);
+        _bzero(st->itemAnim[c], st->lists.lists[c].count * 2);
+    }
 }
 
 void func_882277D0(void) { Input_SetRepeatController(D_80087200); D_880068B8 = 0; }

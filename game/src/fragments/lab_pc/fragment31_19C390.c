@@ -160,7 +160,7 @@ void func_882295BC(void) {
 extern s32 func_8004C54C(s32 index, const void *value); // PORT: as defined in src/4CC20.c
 extern void *func_8004C874(s32 arg0, s32 arg1); // PORT: as defined in src/4CC20.c
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
-extern u8 *func_88002AA8(u8 *node, s32 align, u8 **strings, u16 count, s32 font, s16 spacingX, s16 spacingY, s16 left, s16 right, s16 top, s16 bottom, s32 constrain, s16 selection, void *mask);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
+// PORT: func_88002AA8 is declared in fragment30_globals.h
 
 
 

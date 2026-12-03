@@ -65,7 +65,7 @@ void func_88229C88(void) {
 
 // PORT: Util_Malloc is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h
-extern u8 *func_88002AA8(u8 *node, s32 align, u8 **strings, u16 count, s32 font, s16 spacingX, s16 spacingY, s16 left, s16 right, s16 top, s16 bottom, s32 constrain, s16 selection, void *mask);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
+// PORT: func_88002AA8 is declared in fragment30_globals.h
 extern s32 func_8821B924(u8);
 
 

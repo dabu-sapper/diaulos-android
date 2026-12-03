@@ -28,7 +28,7 @@ typedef struct LabPCChoiceDialog {
 } LabPCChoiceDialog;
 extern void func_88002820(s16,s16,s8,u8 **,u16,s16,LabPCTextMask *);
 // PORT: func_8004C874 is declared in port_types.h
-extern u8 *func_88002AA8(u8 *,s32,u8 **,u16,s32,s16,s16,s16,s16,s16,s16,s32,s16,void *);
+// PORT: func_88002AA8 is declared in fragment30_globals.h
 // PORT: Util_Malloc is declared in port_types.h
 // PORT: Util_Free is declared in port_types.h
 extern void Input_SetRepeatController(void *); // PORT: a pointer

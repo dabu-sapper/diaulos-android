@@ -2,26 +2,11 @@
 #define _FRAGMENT38_H_
 
 #include "global.h"
+#include "fragment30_globals.h"
 
 typedef struct ModelPreviewState ModelPreviewState;
 
-typedef struct LabPCTextMask {
-    s32 enabled;
-    u8 *flags;
-} LabPCTextMask;
-
-typedef struct LabPCTextList {
-    s16 x, y;
-    s32 align;
-    u8 **strings;
-    u16 count, width;
-    s32 font;
-    s16 spacing_x, spacing_y, left, right, top, bottom;
-    s32 constrain;
-    s32 active;
-    s16 selected;
-    LabPCTextMask mask;
-} LabPCTextList;
+// PORT: LabPCTextMask and LabPCTextList moved to fragment30_globals.h (func_88002AA8 fills them).
 
 typedef struct LabPCControllerMovePane {
     u8 *window;

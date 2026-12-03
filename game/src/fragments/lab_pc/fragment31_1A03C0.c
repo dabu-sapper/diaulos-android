@@ -181,7 +181,7 @@ void func_8822D874(void) {
 // PORT: Util_Malloc is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h
 // PORT: func_8004C54C is declared in port_types.h
-extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
+// PORT: func_88002AA8 is declared in fragment30_globals.h
 
 
 // Create the two-choice sort dialog and attach its input and lifecycle callbacks.
