@@ -2941,11 +2941,11 @@ extern Vtx D_8650C0A0[12]; // PORT: declared so the lifter sizes it: D_8650C2C8'
 extern Vtx D_8650C160[14]; // PORT: 14 vertices (G_VTX at D_8650C300); was [18], which ran into the display list at 8650C240
 extern Gfx D_8650C288[24];
 extern u8 D_8650C348[];
-extern s32 D_8650C404[];
+extern s32 D_8650C404[10]; // PORT: sized (digit texture table 0..9; D_8650C408 is [1])
 extern s32 D_8650C408;
 extern s32 D_8650C42C;
-extern s32 D_8650C434[];
-extern s32 D_8650C45C[];
+extern s32 D_8650C434[10]; // PORT: sized (badge texture table)
+extern s32 D_8650C45C[4]; // PORT: sized (one COM level per player; lifted as 1 element, [3] aliased D_8650C46C)
 extern s32 D_8650C46C;
 extern s32 D_8650C470;
 extern s32 D_8650C474;
