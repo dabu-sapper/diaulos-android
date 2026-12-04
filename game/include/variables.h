@@ -970,7 +970,7 @@ extern void* D_8220DED8[];
 extern s32 D_8220DEE0[][2];
 extern f32 D_8220DEF0;
 extern u8 D_8220DEF8[];
-extern Gfx D_8220E010;
+extern Gfx D_8220E010[]; // PORT: C-owned in fragment17_port_globals.c (the lifter cut it to one command)
 extern f32 D_8220E048;
 extern f32 D_8220E04C;
 extern f32 D_8220E050;

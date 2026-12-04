@@ -775,7 +775,7 @@ s32 func_822023D8(s32 arg0, u8 *arg1)
         {
           *((s16 *) &((UiNode *)arg1)->x) = (*((s16 *) (p + 0x1C))) + (*((s16 *) (p + 0x34)));
           *((s16 *) &((UiNode *)arg1)->y) = (*((s16 *) (p + 0x1E))) + (*((s16 *) (p + 0x36)));
-          if (q >= D_8220E338)
+          if (q >= D_8220E310 + 0x28) // PORT: D_8220E338 on the N64 (entry 2); a separate symbol on the host
           {
             offset = 0x24;
           }
@@ -937,7 +937,7 @@ s32 func_82202718(s32 arg0, u8 *arg1)
       // First source appearance of index * 0x3C; IDO assigns compiler-temp slots in
       // first-appearance order, and this places the `rec` spill at 0x28(sp) as retail has it.
       s32 keep = index * 0x3C;
-      ((UiImageNode *)arg1)->entry = func_8220268C(D_8220E311[index * 0x14], var_a1);
+      ((UiImageNode *)arg1)->entry = func_8220268C((D_8220E310 + 1)[index * 0x14], var_a1);
       p = ((u8 *) (&D_8220E378)) + keep;
       if (var_a2 != 0)
       {
@@ -1026,7 +1026,7 @@ s32 func_82202A84(s32 arg0, u8 *arg1) {
     temp_v1 = ((UiNode *)arg1)->userData;
     if (arg0 != 0) {
         if (arg0 == 1) {
-            if (D_8220E315[temp_v1 * 0x14] != 2) {
+            if ((D_8220E310 + 5)[temp_v1 * 0x14] != 2) {
                 temp_v0 = (u8 *)&D_8220E378 + (temp_v1 * 0x3C);
                 sp1C = temp_v0;
                 sp30 = temp_v1;
@@ -1297,7 +1297,7 @@ s32 func_82203210(s32 arg0, u8 *arg1) {
 
         case 1: {
             s16 *q = (s16 *)((u8 *)D_8220EB70 + index * 4);
-            switch (D_8220E311[index * 0x14]) {
+            switch ((D_8220E310 + 1)[index * 0x14]) {
             case 1: case 2: case 3: case 4: flag = 1; break;
             }
             if (flag != 0) {
