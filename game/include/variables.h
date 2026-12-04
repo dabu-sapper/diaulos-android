@@ -942,17 +942,17 @@ extern Gfx D_8220DA20[];
 extern s16 D_8220DA40;
 extern void* D_8220DA44[];
 extern s16 D_8220DA5A[];
-extern u8 D_8220DA6C[];
+extern s16 D_8220DA6C[][2]; // PORT: s16 x, y screen positions (was u8: lifted unswapped, the parts sat at garbage positions)
 extern s16 D_8220DA80[];
 extern s16 D_8220DA94;
 extern void* D_8220DA98[];
 extern s16 D_8220DAAA[];
-extern u8 D_8220DAB8[];
+extern s16 D_8220DAB8[][2]; // PORT: s16 x, y (was u8)
 extern s16 D_8220DAC8[][2];
 extern s16 D_8220DAD8;
 extern void* D_8220DADC[];
 extern s16 D_8220DAEE[];
-extern u8 D_8220DAFC[];
+extern s16 D_8220DAFC[][2]; // PORT: s16 x, y (was u8)
 extern s16 D_8220DB0C[][2];
 extern u8 D_8220DB1C[];
 extern struct unk_func_800505AC D_8220DB8C; // PORT: an image animation key list (4F800.h), lifted with its pointer
