@@ -69,7 +69,7 @@ M2C_UNK GfxImage_FillRectangle(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); 
 M2C_UNK func_80008648();                            /* extern */
 // PORT: BgStage_DrawFrame is declared in 8470.h
 /* extern */
-M2C_UNK func_800495F8(); /* extern */
+extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 M2C_UNK func_800496A4(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8004972C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_800498C4();                            /* extern */

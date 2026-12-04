@@ -208,7 +208,7 @@ void func_80021ED8(s32 arg0) {
 /* mkdraft:func_80021ED8 end */
 
 void func_800225C4(s32 arg0) {
-    func_80018728(0x83000000U, arg0 * 3, arg0);
+    func_80018728(0x83000000U, arg0 * 3); // PORT: the decomp passed arg0 as an extra, ignored argument
     func_800187AC();
     D_8009019C = 0;
     D_800901A0 = 0;

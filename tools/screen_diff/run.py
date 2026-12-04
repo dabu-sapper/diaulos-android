@@ -5,6 +5,8 @@ Usage: tools/screen_diff/run.py <route file> <out dir> [--port-only | --ares-onl
 
 The route (tools/screen_diff/routes/*.route) is a list of tokens, counted in VI frames from power-on, as tools/tour.py:
   A B Z START L R UP DOWN LEFT RIGHT CU CD CL CR, A+B ...   tap (held 6 frames, then 1 idle)
+  A@2, hold:A@3:30 ...                                     the same on controller 2, 3 or 4 (a route that names one
+                                                           plugs in controllers 1 to the highest it names, on both sides)
   hold:A:30                                                hold 30 frames (then 1 idle)
   press:UP:60                                              hold 60 frames from here without moving on: the next
                                                            tokens (taps, waits, shots) happen while it is held
@@ -30,11 +32,16 @@ and header lines:
                        usually ahead of ares after a load (it loads faster, e.g. the P-OS "NOW LOADING" screen), so
                        tools/screen_diff/compare.py compares the port picture with each of these and keeps the closest;
                        the offset it picked is reported (timing, not rendering)
+  @ares_delay <n>      centre ares's window n frames after each checkpoint (default 0). The N64 shows what the game
+                       decided 3-4 VI frames later than the port does (its display list is drawn and swapped in over
+                       the next frames; the port draws it at once), and the port's battle loads finish a game frame
+                       sooner, so after a battle sync point ares's picture of the same moment comes about 6-9 frames
+                       later (tools/move_anim uses 4 with a wider window)
   @boot_offset <n>     port frame = ares frame + n for checkpoints before the first press (default -165: the port
                        skips the N64's boot and runs the intro a few percent fast, so it is that far ahead of ares
                        until the first input; presses happen on the same frame on both sides, and the game waits for
                        them, which lines the two up again)
-  @rng <seed>          seed the battle's random numbers alike on both sides (PORT_XCHECK_RNG / ARES_REF_XCHECK_RNG:
+  @rng <seed>          seed the battle's (and Pokémon Quiz's) random numbers alike on both sides (PORT_XCHECK_RNG / ARES_REF_XCHECK_RNG:
                        Battle_InitState's osGetCount seed; guRandom and the LCG func_8003570C restart at each battle
                        and each move's presentation); without it battles differ, since both games time their random
                        numbers with the CPU counter. The seeds drawn go to <out>/port_rng.txt and <out>/ares_rng.txt
@@ -42,6 +49,8 @@ and header lines:
   @moves1 <m1>,<m2>,<m3>,<m4>  every Pokémon of 1P gets these moves (Gold/Silver move ids, tools/move_anim/moves.tsv;
                        0 = none) when the battle starts (PORT_XCHECK_MOVES1 / ARES_REF_MOVES1)
   @moves2 <m1>,...     the same for side 2 (the COM): e.g. 150 (Splash) so that only 1P's moves animate
+  @hit                 every move hits: the hit check's accuracy roll counts as 0 on both sides (PORT_XCHECK_HIT /
+                       ARES_REF_HIT; the roll is still drawn, so the random numbers after it stay the same)
 # starts a comment.
 
 The port runs hidden at 640x480 (PORT_RESOLUTION=2x, 4:3; SCREEN_DIFF_PORT_RESOLUTION overrides it), lockstep at full
@@ -61,7 +70,7 @@ BUTTONS = {"A": 0x8000, "B": 0x4000, "Z": 0x2000, "START": 0x1000, "UP": 0x0800,
 
 def parse_route(path):
     """-> dict(presses=[(frame, spec, hold)], shots=[(frame, label)], end, sram, gb, window)"""
-    r = dict(presses=[], shots=[], sram=None, gb=None, gbsav=None, gb2=None, gbsav2=None, window=(12, 120), boot_offset=-165, rng=None, syncs=[], moves=[None, None], sticks=[])
+    r = dict(presses=[], shots=[], sram=None, gb=None, gbsav=None, gb2=None, gbsav2=None, window=(12, 120), ares_delay=0, boot_offset=-165, rng=None, syncs=[], moves=[None, None], hit=False, sticks=[])
     frame = 0
     for raw in open(path, encoding="utf-8"):
         line = raw.split("#", 1)[0].strip()
@@ -81,10 +90,14 @@ def parse_route(path):
                 r["gbsav" + sfx] = "GB_SAV_" + r["gb" + sfx] + ("_" + sv.strip() if sv.strip() else "")
             elif key == "window":
                 r["window"] = tuple(int(v) for v in val.split())
+            elif key == "ares_delay":
+                r["ares_delay"] = int(val)
             elif key == "boot_offset":
                 r["boot_offset"] = int(val)
             elif key == "rng":
                 r["rng"] = str(int(val, 0))
+            elif key == "hit":
+                r["hit"] = True
             elif key in ("moves1", "moves2"):
                 r["moves"][int(key[-1]) - 1] = ",".join(str(int(v, 0)) for v in val.replace(" ", "").split(","))
             else:
@@ -120,7 +133,7 @@ def parse_route(path):
                 mask(tok)
                 r["presses"].append((frame, tok.upper(), 6))
                 frame += 7
-    r["end"] = frame + r["window"][1] + 2
+    r["end"] = frame + r["ares_delay"] + r["window"][1] + 2
     first = r["presses"][0][0] if r["presses"] else None
     r["port_shots"] = [(f + r["boot_offset"] if first is None or f <= first else f, l) for f, l in r["shots"]]
     return r
@@ -129,9 +142,24 @@ def parse_route(path):
 SYNC_EVENTS = ("cmd", "move", "anim1")  # PORT_SYNC events: src/port/xcheck.c (Port_XcheckMoveStart), tools/ares_ref (hooks)
 
 
+def pad_of(spec):
+    """the controller a press is on (1-4): "A+B@2" -> 2"""
+    if "@" not in spec:
+        return 1
+    n = int(spec.split("@", 1)[1])
+    if not 1 <= n <= 4:
+        sys.exit("controller %d in %r: 1-4" % (n, spec))
+    return n
+
+
+def pads_used(r):
+    return max([pad_of(spec) for _, spec, _ in r["presses"]] + [1])
+
+
 def mask(spec):
     m = 0
-    for n in spec.upper().split("+"):
+    pad_of(spec)
+    for n in spec.upper().split("@", 1)[0].split("+"):
         if n not in BUTTONS:
             sys.exit("unknown button %r in %r (known: %s)" % (n, spec, " ".join(BUTTONS)))
         m |= BUTTONS[n]
@@ -152,15 +180,15 @@ def run_port(r, out, extra_env):
     edges = sorted({f for f, _, _ in r["presses"]} | {f + hold for f, _, hold in r["presses"]} |
                    {f for f, _, _, _ in r["sticks"]} | {f + n for f, _, _, n in r["sticks"]})
     for e in edges:
-        m = 0
+        m = [0, 0, 0, 0]
         sx = sy = 0
         for f, spec, hold in r["presses"]:
             if f <= e < f + hold:
-                m |= mask(spec)
+                m[pad_of(spec) - 1] |= mask(spec)
         for f, x, y, n in r["sticks"]:
             if f <= e < f + n:
                 sx, sy = x, y
-        lines.append("%d %d %d %d 0 0 0 0 0 0 0 0 0\n" % (e, m, sx, sy))
+        lines.append("%d %d %d %d %d 0 0 %d 0 0 %d 0 0\n" % (e, m[0], sx, sy, m[1], m[2], m[3]))
     lines.append("# end %d\n" % r["end"])
     open(rec, "w").writelines(lines)
     shots = os.path.join(out, "port_raw")
@@ -194,6 +222,8 @@ def run_port(r, out, extra_env):
     env.setdefault("SDL_AUDIO_DRIVER", "dummy")
     # ares (no time.rtc) holds an MBC3 cartridge's clock at day 0, 00:00:00; the port's clock starts there too
     env.setdefault("PORT_GB_RTC", "0")
+    if pads_used(r) > 1:
+        env["PORT_PADS"] = str(pads_used(r))
     if r["gb"]:
         env["PORT_GB_ROM"] = os.environ["GB_ROM_" + r["gb"]]
         if r["gbsav"] in os.environ or r["gbsav"] != "GB_SAV_" + r["gb"]:
@@ -213,6 +243,8 @@ def run_port(r, out, extra_env):
         env["PORT_XCHECK_RNG"] = r["rng"]
     if r["rng"] or any(r["moves"]):
         env["PORT_XCHECK"] = os.path.join(out, "port_rng.txt")
+    if r["hit"]:
+        env["PORT_XCHECK_HIT"] = "1"
     for side, moves in enumerate(r["moves"]):
         if moves:
             env["PORT_XCHECK_MOVES%d" % (side + 1)] = moves
@@ -260,17 +292,20 @@ def run_ares(r, out):
     lines = []
     # ares frame n is the port's frame n-1 (the port's replay latches frame f's pad for the frame drawn after it)
     for f, spec, hold in r["presses"]:
-        lines.append("hold %d %d %s\n" % (f + 1, f + hold, spec))
+        lines.append("hold %d %d %s %d\n" % (f + 1, f + hold, spec.split("@", 1)[0], pad_of(spec)))
     for f, label in r["shots"]:
         d = os.path.join(adir, label)
         os.makedirs(d)
-        lines.append("window %d %d %s\n" % (max(1, f + 1 - w[0]), f + 1 + w[1], d))
+        c = f + 1 + r["ares_delay"]
+        lines.append("window %d %d %s\n" % (max(1, c - w[0]), c + w[1], d))
     for f, event in r["syncs"]:
         lines.append("sync %d %s\n" % (f + 1, event))
     lines.append("end %d\n" % (r["end"] + 1))
     scr = os.path.join(out, "ares.txt")
     open(scr, "w").writelines(lines)
     env = dict(os.environ, ARES_REF_FIRMWARE=os.path.join(src, "mia", "Firmware", "Nintendo 64"))
+    if pads_used(r) > 1:
+        env["ARES_REF_PADS"] = str(pads_used(r))
     if sys.platform == "darwin":
         env["DYLD_LIBRARY_PATH"] = "/Applications/ares.app/Contents/Frameworks"
     if r["sram"]:
@@ -290,6 +325,8 @@ def run_ares(r, out):
         env["ARES_REF_XCHECK_RNG"] = r["rng"]
     if r["rng"] or any(r["moves"]):
         env["ARES_REF_XCHECK"] = os.path.join(out, "ares_rng.txt")
+    if r["hit"]:
+        env["ARES_REF_HIT"] = "1"
     for side, moves in enumerate(r["moves"]):
         if moves:
             env["ARES_REF_MOVES%d" % (side + 1)] = moves
@@ -329,7 +366,7 @@ def main():
     r = parse_route(route)
     if "--window" in flags:
         r["window"] = tuple(int(v) for v in flags[flags.index("--window") + 1].split(","))
-        r["end"] = max([f for f, _ in r["shots"]] + [f + h for f, _, h in r["presses"]]) + r["window"][1] + 2
+        r["end"] = max([f for f, _ in r["shots"]] + [f + h for f, _, h in r["presses"]]) + r["ares_delay"] + r["window"][1] + 2
     extra = {}
     for i, f in enumerate(flags):
         if f == "--port-env":

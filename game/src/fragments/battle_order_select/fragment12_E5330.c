@@ -428,7 +428,7 @@ void Fragment12_DrawCompactValueMessagePanel(s32 x, s32 y, s32 width, s32 height
                          transition, D_8140786C, D_81407870);
     } else {
         func_81607B1C(x + 8, y + 8, width - 19, height - 19,
-                         transition, D_81407874, D_81407877);
+                         transition, D_81407874, &D_81407874[3]); // PORT: was D_81407877, an ELF-only alias
     }
     if (!(transition > 0.1f)) {
         func_8004C594(3, value);

@@ -2,55 +2,53 @@
 #include "269B0.h"
 
 
-/* mkdraft:func_80025DB0 begin */
 #include "global.h"
-extern u8 D_800D1910;
+#include "audio_functions.h"
 
-// Bitfield view of the packed state word at D_800D1930. Big-endian bit order
-// puts top at bit 31, mode at bits 28..30, clr at 26..27, en0 at 25, en1 at 24
-// and low at bits 0..23.
+// The instrument the GB sound player plays through (font instrument slot set by command 0xE2000700): one custom-source
+// sample (codec 4, rendered by Audio_RenderNextBuffer) looping forever, under a flat envelope.
+extern Instrument D_800D1910;
+extern Sample D_800D1930;
+extern AdpcmLoop D_800D1940;
+extern EnvelopePoint D_800D1980[2];
 
-
-void func_80025DB0(void)
-{
-    /* The four bitfield stores fold into one read-modify-write chain over
-       byte 0: mode=4 clears bits 28..30 and sets bit 30, clr=0 clears bits
-       26..27, en0=1 sets bit 25, en1=1 sets bit 24.  low=0x200 is lowered
-       to a whole-word store that keeps bits 24..31 and forces bit 9. */
-    *(s16 *)(&D_800D1980[0]) = 1;
-    *(s16 *)(&D_800D1980[2]) = 32000;
-    *(s16 *)(&D_800D1980[6]) = 0;
-    *(s16 *)(&D_800D1980[4]) = -1;
-    *(u8 *)((u8 *)(&D_800D1910) + 0) = 1;
-    *(u8 *)((u8 *)(&D_800D1910) + 1) = 0;
-    *(u8 *)((u8 *)(&D_800D1910) + 2) = 127;
-    *(u8 *)((u8 *)(&D_800D1910) + 3) = 240;
-    *(void **)((u8 *)(&D_800D1910) + 4) = (&D_800D1980);
-    *(void **)((u8 *)(&D_800D1910) + 0x10) = (&D_800D1930);
-    *(u32 *)(&D_800D1940[4]) = 0x10000;
-    ((unk_D_800D1930 *)D_800D1930)->mode = 4;
-    ((unk_D_800D1930 *)D_800D1930)->clr = 0;
-    ((unk_D_800D1930 *)D_800D1930)->en0 = 1;
-    *(f32 *)((u8 *)(&D_800D1910) + 0x14) = 0.5f;
-    ((unk_D_800D1930 *)D_800D1930)->en1 = 1;
-    *(u32 *)(&D_800D1940[0]) = 0;
-    *(u32 *)(&D_800D1940[8]) = 1;
-    ((unk_D_800D1930 *)D_800D1930)->low = 0x200;
-    *(u32 *)(&D_800D1930[4]) = 0;
-    *(void **)(&D_800D1930[8]) = (&D_800D1940);
-    *(u32 *)(&D_800D1930[0xC]) = 0;
+void func_80025DB0(void) {
+    // PORT: envelopes are read big-endian (ADSR_ENV_DELAY), as in the fonts
+    D_800D1980[0].delay = (s16)PORT_BE16(1);
+    D_800D1980[0].arg = (s16)PORT_BE16(32000);
+    D_800D1980[1].arg = (s16)PORT_BE16(0);
+    D_800D1980[1].delay = (s16)PORT_BE16(-1);
+    D_800D1910.isRelocated = 1;
+    D_800D1910.normalRangeLo = 0;
+    D_800D1910.normalRangeHi = 127;
+    D_800D1910.adsrDecayIndex = 240;
+    D_800D1910.envelope = D_800D1980;
+    D_800D1910.normalPitchTunedSample.sample = &D_800D1930;
+    D_800D1940.header.loopEnd = 0x10000;
+    D_800D1930.codec = CODEC_REVERB;
+    D_800D1930.medium = MEDIUM_RAM;
+    D_800D1930.unk_bit26 = 1;
+    D_800D1910.normalPitchTunedSample.tuning = 0.5f;
+    D_800D1930.isRelocated = 1;
+    D_800D1940.header.start = 0;
+    D_800D1940.header.count = 1;
+    D_800D1930.size = 0x200;
+    D_800D1930.sampleAddr = NULL;
+    D_800D1930.loop = &D_800D1940;
+    D_800D1930.book = NULL;
 }
-/* mkdraft:func_80025DB0 end */
 
 void func_80025E7C(void) {
     func_80025DB0();
-    func_80018728(0xE2000700U, &D_800D1910);
+    AudioThread_QueueCmdPtr(0xE2000700U, &D_800D1910); // PORT: pointer data
 }
 
-s32 Audio_RenderNextBuffer(s32 arg0, s32 samples, s32 initialize, s32 arg3) {
+// The custom sample source (D_80122A28) of codec-4 samples: the next buffer of GB sound, NULL to skip this update or
+// (void *)-1 to end the note. PORT: returns the pointer (was s32).
+void *Audio_RenderNextBuffer(Sample *sample, s32 samples, s8 initialize, s32 noteIndex) {
     s32 result;
     s16 *buffer;
-    if ((s8)D_80090B8C == 0) { return 0; }
+    if ((s8)D_80090B8C == 0) { return NULL; }
     buffer = D_800D1990[D_80090AC0];
     if (initialize == 1) {
         func_80031A6C(32000, D_800D198C);
@@ -58,9 +56,9 @@ s32 Audio_RenderNextBuffer(s32 arg0, s32 samples, s32 initialize, s32 arg3) {
     result = func_80031C84(buffer, samples);
     D_80090AC0++;
     D_80090AC0 %= 3;
-    if ((s8)D_80090B8C == 0) { return 0; }
-    if (result == -1) { return result; }
-    return (s32)buffer;
+    if ((s8)D_80090B8C == 0) { return NULL; }
+    if (result == -1) { return (void *)(intptr_t)-1; }
+    return buffer;
 }
 
 void Audio_InitializeBufferMemory(void *buffer) {

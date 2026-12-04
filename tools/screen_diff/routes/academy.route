@@ -1,0 +1,27 @@
+# Title -> main menu -> White City -> Earl's Pokémon Academy (White City cursor starts on Stadium; RIGHT = Academy).
+# Classroom: the first lecture (page counter 1/8) and page 4. Library: the A-C index, Abra's entry, Check moves and
+# Check evolution. Every checkpoint matches ares apart from idle-animation timing (blinking hand, Abra's pose).
+2050
+50 START
+350
+50 A
+300
+A 400 shot:white_city
+RIGHT 60 shot:academy_cursor
+A 600 shot:academy_enter
+600 shot:academy_later
+A 300 shot:classroom
+A 300 shot:classroom_a
+A 300 shot:classroom_aa
+DOWN 120 shot:lesson_p2
+DOWN 120 DOWN 120 shot:lesson_p4
+B 200 B 200 B 300 shot:back_menu
+RIGHT 60 A 300 shot:library
+A 300 shot:library_a
+A 300 shot:library_aa
+A 400 shot:library_list
+A 500 shot:library_entry
+A 400 shot:check_moves
+DOWN 120 DOWN 120 shot:check_moves_d
+B 300 shot:entry_back
+RIGHT 120 A 400 shot:check_evo
