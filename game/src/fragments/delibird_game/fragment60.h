@@ -202,10 +202,30 @@ s32 func_86A0C9B4(s32 arg0, s32 arg1);
 f32 func_86A0CF80(f32 *arg0, f32 *arg1, s32 arg2);
 
 
-extern u8 D_86A11190;
-extern u8 D_86A1AAD0;
-extern u8 D_86A2DD40;
-extern u8 D_86A40FA0;
+/* PORT: the stage's pools, host-sized: a pool (F2684State) and the MinigameModelSlot array it hands out (0x14 and 0x18C
+ * bytes per slot on the N64), and the graph nodes (S1_GraphNode) the pooled models hang off. */
+extern F2684State D_86A11190;
+extern MinigameModelSlot D_86A111A8[0x63];
+extern F2684State D_86A1AAD0;
+extern MinigameModelSlot D_86A1AAE8[0xC6];
+extern F2684State D_86A2DD40;
+extern MinigameModelSlot D_86A2DD58[0xC6];
+extern F2684State D_86A40FA0;
+extern MinigameModelSlot D_86A40FB8[3];
+extern F2684State D_86A104F0;
+extern MinigameModelSlot D_86A10508[4];
+extern F2684State D_86A0FEA0;
+extern MinigameModelSlot D_86A0FEB8[4];
+extern F2684State D_86A10B38;
+extern MinigameModelSlot D_86A10B50[4];
+extern F2684State D_86A0F9B0;
+extern MinigameModelSlot D_86A0F9C8[1];
+extern F2684State D_86A0FB58;
+extern MinigameModelSlot D_86A0FB70[1];
+extern S1_GraphNode D_86A0F880[1];
+extern S1_GraphNode D_86A0F898[1];
+extern S1_GraphNode D_86A0F8B0[1];
+extern S1_GraphNode D_86A0F8C8[1];
 extern unk_D_86A443F0 D_86A443F0;
 extern s32 D_86A452B0;
 
@@ -225,6 +245,7 @@ typedef struct DelibirdGame {
  * models 0-3, their second set 4-7 (the old D_86A43310), 8-15 (D_86A438B0, D_86A43E50). */
 extern S1_unk_D_86002F58_004_000 D_86A42D70[16];
 
+extern MinigamePlayerGlow D_86A0F988; // PORT: the players' highlight (func_87F0D48C)
 extern DelibirdGame D_86A46550;
 extern DelibirdGame *D_86A46548;
 
