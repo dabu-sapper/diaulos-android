@@ -57,6 +57,35 @@ typedef struct F52RelatedState {
 
 /* PORT: the twelve-slot pool func_86409280 builds (0xB554 in the state; the slots draw texture 384): each slot's data
  * points at its record. 0x1368 bytes on the N64. */
+/* PORT: the arena's ROM data, typed so the lifter byte-swaps its floats (and relocates the wall's pointer). */
+/* How a wall or edge bounces a rolling mon back: the direction pair it takes and its power (a halfword). */
+typedef struct DonphanBounce {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 z;
+    /* 0x8 */ u16 power;
+    /* 0xA */ u8 pad[2];
+} DonphanBounce; // size = 0xC
+/* A wall between two of the arena's corners (D_86409668); func_86400028 fills delta and normal at start-up. 0x18 bytes
+ * on the N64, whose offsets are given; the pointer was 4 bytes. */
+typedef struct DonphanWall {
+    /* 0x00 */ u8 from;                 // corner index; the wall runs to the corner `to`
+    /* 0x01 */ u8 to;
+    /* 0x02 */ u8 pad[2];
+    /* 0x04 */ f32 delta[2];            // to - from (x, z)
+    /* 0x0C */ f32 normal[2];           // the unit normal of delta
+    /* 0x14 */ const DonphanBounce *bounce;
+} DonphanWall;
+/* A corner post (D_864096E8): its corner index and the corner's position, copied at start-up. 0xC bytes. */
+typedef struct DonphanPost {
+    /* 0x0 */ u8 index;
+    /* 0x1 */ u8 pad[3];
+    /* 0x4 */ f32 pos[2];
+} DonphanPost;
+extern f32 D_86409668[8];               // the arena's four corners (x, z)
+extern DonphanWall D_86409688[4];
+extern DonphanPost D_864096E8[4];
+extern DonphanBounce D_864095F8[4];     // 0: far edge, 1: left, 2: near edge, 3: right (D_864095F8, D_86409604, D_86409610, D_8640961C)
+
 typedef struct DonphanRecord12 {
     /* 0x00 */ s32 index;                  // 0-2, the slot's place in the trio func_8640912C makes; func_864094BC matches it
     /* 0x04 */ u32 flags;
@@ -126,7 +155,7 @@ typedef struct DonphanGame {
     /* 0xCEB0 */ s32 phase;
     /* 0xCEB4 */ s32 result;                // returned by the fragment entry
     /* 0xCEB8 */ s32 unk_CEB8[4];           // func_8640... (BE0State a b c d)
-    /* 0xCEC8 */ f32 matrix[16];            // func_87C03B60's projection
+    /* 0xCEC8 */ f32 matrix[32];            // func_87C037C0 fills two MtxF: the projection at 0 and the viewport one at 0x40 (func_87C03B60 reads it)
 } DonphanGame;
 
 /* Function prototypes */
@@ -139,7 +168,7 @@ void func_864007B8(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 void func_86400804(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, s32 arg7);
 void func_864009D4(void);
 void func_864012A0_padding(void);
-void func_864013A8(MinigameModelSlot *arg0, unk_func_864013A8 *arg1, u8 *arg2);
+void func_864013A8(MinigameModelSlot *arg0, unk_func_864013A8 *arg1, const DonphanBounce *arg2);
 void func_86401550(void);
 void func_864018B0(MinigameModelSlot *arg0, u8 *arg1);
 void func_86401920(MinigameModelSlot *arg0, MinigameModelSlot *arg1);

@@ -2887,15 +2887,8 @@ extern f32 D_8630758C;
 extern u8 D_863075C0[];
 extern u8 D_863075E0[];
 extern u8 D_86400000[];
-extern u8 D_864095F8[];
-extern u8 D_86409604[];
-extern u8 D_86409610[];
-extern u8 D_8640961C[];
 extern f32* D_86409628[];
 extern f32 D_86409648[];
-extern u8 D_86409668[];
-extern u8 D_86409688[];
-extern u8 D_864096E8[];
 extern u8 D_86409718[];
 extern u8 D_86409720;
 extern u8 D_86409734[];
@@ -4004,8 +3997,8 @@ extern f32 D_87F119EC;
 extern s32 D_87F119F0;
 extern s32 D_87F119F4;
 extern s32 D_87F119F8;
-extern u8 D_87F11A00[];
-extern u8 D_87F13BD8[];
+extern u8 D_87F11A00[0x21D8]; // PORT: three 0xB48-byte grids (func_87F04314, func_87F0455C), sized to D_87F13BD8
+extern u8 D_87F13BD8[0x1F80]; // PORT: three 0xA80-byte tables of 0x60 entries (up to 0x87F15B58)
 extern struct MinigameInstructions *D_87F15B88; // PORT: the instructions screen being drawn (was u8 *)
 extern u8* D_87F15B90;
 extern u8 D_87F15B98[];

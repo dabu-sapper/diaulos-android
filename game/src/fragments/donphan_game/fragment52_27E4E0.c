@@ -46,38 +46,26 @@ void func_87F0CB24(void);
 void func_86400020(void) {
 }
 
-void func_86400028(void)
-{
-  u8 *var_s0;
-  u8 *table;
-  s32 var_s1;
-  var_s0 = D_86409688;
-  table = D_86409668;
- var_s1 = 0; do { u8 *temp_s2; u8 *temp_a1; u8 *temp_a2;
-    temp_s2 = var_s0 + 0xC;
-    temp_a1 = table + (var_s0[0] << 3);
-    temp_a2 = table + (var_s0[1] << 3);
-    *((f32 *) (var_s0 + 4)) = (*((f32 *) (temp_a2 + 0))) - (*((f32 *) (temp_a1 + 0)));
-    *((f32 *) (var_s0 + 8)) = (*((f32 *) (temp_a2 + 4))) - (*((f32 *) (temp_a1 + 4)));
-    func_87D00648(temp_s2, temp_a1, temp_a2);
-    func_87D0059C((f32 *) temp_s2, (f32 *) (var_s0 + 0x10));
-    var_s1 += 1;
-    var_s0 += 0x18;
-  }
-  while (var_s1 < 4);
-  var_s0 = D_864096E8;
-  var_s1 = 0;
-  do
-  {
-    u8 *temp_v0;
-    temp_v0 = table + (var_s0[0] << 3);
-    *((f32 *) (var_s0 + 4)) = *((f32 *) (temp_v0 + 0));
-    *((f32 *) (var_s0 + 8)) = *((f32 *) (temp_v0 + 4));
-    func_87D0059C((f32 *) (var_s0 + 4), (f32 *) (var_s0 + 8));
-    var_s1 += 1;
-    var_s0 += 0xC;
-  }
-  while (var_s1 != 4);
+void func_86400028(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        DonphanWall *wall = &D_86409688[i];
+        f32 *from = &D_86409668[wall->from * 2];
+        f32 *to = &D_86409668[wall->to * 2];
+
+        wall->delta[0] = to[0] - from[0];
+        wall->delta[1] = to[1] - from[1];
+        func_87D00648(wall->normal, from, to);
+        func_87D0059C(wall->normal, &wall->normal[1]);
+    }
+    for (i = 0; i < 4; i++) {
+        DonphanPost *post = &D_864096E8[i];
+
+        post->pos[0] = D_86409668[post->index * 2];
+        post->pos[1] = D_86409668[post->index * 2 + 1];
+        func_87D0059C(&post->pos[0], &post->pos[1]);
+    }
 }
 
 extern f32 func_87D00720(void *, void *, void *, f32 *, f32 *);
@@ -482,7 +470,7 @@ void func_864012A0_padding(void) {
 // halfword into the f32 at arg1+0x48.
 
 
-void func_864013A8(MinigameModelSlot *arg0, unk_func_864013A8 *arg1, u8 *arg2) {
+void func_864013A8(MinigameModelSlot *arg0, unk_func_864013A8 *arg1, const DonphanBounce *arg2) {
     f32 rate = 2.0f;
     s32 value;
     if ((((f32)func_80001FF0() / 60.0f) * rate) >= 0.0f) {
@@ -495,9 +483,9 @@ void func_864013A8(MinigameModelSlot *arg0, unk_func_864013A8 *arg1, u8 *arg2) {
             *(f32 *)&arg0->unk_10.x *= -0.1f;
             *(f32 *)&arg0->unk_10.z *= -0.1f;
         } else {
-            arg1->unk_48 = (f32)*(u16 *)(arg2 + 8);
-            *(f32 *)&arg0->unk_10.x = *(f32 *)(arg2 + 0);
-            *(f32 *)&arg0->unk_10.z = *(f32 *)(arg2 + 4);
+            arg1->unk_48 = (f32)arg2->power;
+            *(f32 *)&arg0->unk_10.x = arg2->x;
+            *(f32 *)&arg0->unk_10.z = arg2->z;
         }
     }
 }
@@ -519,50 +507,46 @@ void func_86401550(void) {
     state = D_86416C00->slots1;
     for (i = 0; i != 4; i++) {
         child = *(u8 **)&state->data;
-        entry = D_86409688;
-        j = 0;
-        do {
+        for (j = 0; j < 4; j++) {
+            const DonphanWall *wall = &D_86409688[j];
+
             sp94[0] = *(f32 *)&state->model.unk_024.x;
             sp94[1] = *(f32 *)&state->model.unk_024.z;
-            if (func_86400114(sp94, 23.2f, D_86409668 + (entry[0] << 3), entry + 4, entry + 0xC, &sp8C) != 0) {
-                *(f32 *)&state->model.unk_024.x += *(f32 *)(entry + 0xC) * sp8C;
-                *(f32 *)&state->model.unk_024.z += *(f32 *)(entry + 0x10) * sp8C;
-                if (*(f32 *)(entry + 0x10) * *(f32 *)&state->unk_10.z + *(f32 *)&state->unk_10.x * *(f32 *)(entry + 0xC) < 0.0f) {
-                    func_864013A8(state, child, *(u8 **)(entry + 0x14));
+            if (func_86400114(sp94, 23.2f, &D_86409668[wall->from * 2], (void *)wall->delta, (void *)wall->normal, &sp8C) != 0) {
+                *(f32 *)&state->model.unk_024.x += wall->normal[0] * sp8C;
+                *(f32 *)&state->model.unk_024.z += wall->normal[1] * sp8C;
+                if (wall->normal[1] * *(f32 *)&state->unk_10.z + *(f32 *)&state->unk_10.x * wall->normal[0] < 0.0f) {
+                    func_864013A8(state, child, wall->bounce);
                     *(s32 *)&state->flags |= 0x04000000;
                 }
             }
-            j++;
-            entry += 0x18;
-        } while (j < 4);
-        entry = D_864096E8;
-        j = 0;
-        do {
+        }
+        for (j = 0; j < 4; j++) {
+            const DonphanPost *post = &D_864096E8[j];
+
             sp94[0] = *(f32 *)&state->model.unk_024.x;
             sp94[1] = *(f32 *)&state->model.unk_024.z;
-            if (func_864001E0(sp94, 23.2f, D_86409668 + (entry[0] << 3), entry + 4, sp78, &sp8C) != 0) {
+            if (func_864001E0(sp94, 23.2f, &D_86409668[post->index * 2], (f32 *)post->pos, sp78, &sp8C) != 0) {
                 *(f32 *)&state->model.unk_024.x += sp78[0] * sp8C;
                 *(f32 *)&state->model.unk_024.z += sp78[1] * sp8C;
             }
-            entry += 0xC;
-            j++;
-        } while (j != 4);
+        }
         if (*(f32 *)&state->model.unk_024.x < -309.8f) {
             *(f32 *)&state->model.unk_024.x = -309.8f;
             if (*(f32 *)&state->unk_10.x < 0.0f) {
-                func_864013A8(state, child, D_86409604);
+                func_864013A8(state, child, &D_864095F8[1]);
             }
         }
         if (309.8f < *(f32 *)&state->model.unk_024.x) {
             *(f32 *)&state->model.unk_024.x = 309.8f;
             if (*(f32 *)&state->unk_10.x * -1.0f < 0.0f) {
-                func_864013A8(state, child, D_8640961C);
+                func_864013A8(state, child, &D_864095F8[3]);
             }
         }
         if (*(f32 *)&state->model.unk_024.z < -254.3f) {
             *(f32 *)&state->model.unk_024.z = -254.3f;
             if (*(f32 *)&state->unk_10.z < 0.0f) {
-                func_864013A8(state, child, D_864095F8);
+                func_864013A8(state, child, &D_864095F8[0]);
             }
         }
         if (254.3f < *(f32 *)&state->model.unk_024.z) {
@@ -572,7 +556,7 @@ void func_86401550(void) {
             // mul.s's fs operand. Without it the whole function scores 10 with only that
             // mul.s's operands swapped.
             if (-1.0f * *(f32 *)&state->unk_10.z < *(f32 *)&state->unk_10.z * 0.0f) {
-                func_864013A8(state, child, D_86409610);
+                func_864013A8(state, child, &D_864095F8[2]);
             }
         }
         state++;
@@ -642,18 +626,14 @@ void func_86401920(MinigameModelSlot *arg0, MinigameModelSlot *arg1) {
 
 // PORT: D_86416C00 is declared in a header
 void func_86401D1C(void) {
-    u8 *base = D_86416C00->slots1;
-    int i, j;
-    u8 *p2;
-    int n = 4;
-    int m = 3;
-    for (i = 0; i != m; i++) {
-        p2 = base + 0x18C;
-        for (j = i + 1; j < n; j++) {
-            func_86401920(base, p2);
-            p2 += 0x18C;
+    MinigameModelSlot *slots = D_86416C00->slots1;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i != 3; i++) {
+        for (j = i + 1; j < 4; j++) {
+            func_86401920(&slots[i], &slots[j]);
         }
-        base += 0x18C;
     }
 }
 
@@ -748,7 +728,7 @@ s32 func_86401F60(MinigameModelSlot *arg0) {
 void func_86402158(MinigameModelSlot *arg0, u16 arg1) {
     u8 *state;
     s32 pad;
-    u8 *record;
+    const DonphanBounce *record;
 
     state = *(u8 **)&arg0->data;
     record = NULL;
@@ -784,19 +764,19 @@ void func_86402158(MinigameModelSlot *arg0, u16 arg1) {
     }
 
     if (arg1 & 0x800) {
-        record = D_8640961C;
+        record = &D_864095F8[3];
     } else if (arg1 & 0x400) {
-        record = D_86409604;
+        record = &D_864095F8[1];
     } else if (arg1 & 0x200) {
-        record = D_864095F8;
+        record = &D_864095F8[0];
     } else if (arg1 & 0x100) {
-        record = D_86409610;
+        record = &D_864095F8[2];
     }
-    if (record != NULL && 0.0f <= (*(f32 *)&arg0->unk_10.z * *(f32 *)(record + 4)) +
-                                          (*(f32 *)(record + 0) * *(f32 *)&arg0->unk_10.x)) {
-        *(f32 *)(state + 0x48) = *(u16 *)(record + 8);
-        *(f32 *)&arg0->unk_10.x = *(f32 *)(record + 0);
-        *(f32 *)&arg0->unk_10.z = *(f32 *)(record + 4);
+    if (record != NULL && 0.0f <= (*(f32 *)&arg0->unk_10.z * record->z) +
+                                          (record->x * *(f32 *)&arg0->unk_10.x)) {
+        *(f32 *)(state + 0x48) = record->power;
+        *(f32 *)&arg0->unk_10.x = record->x;
+        *(f32 *)&arg0->unk_10.z = record->z;
     }
 }
 
@@ -868,7 +848,7 @@ void func_86402304(MinigameModelSlot *arg0) {
                     *(s32 *)&var_s0->frames = 0;
                 }
             }
-            var_s0 = *(u8 **)(var_s0 + 4);
+            var_s0 = var_s0->next;
         } while (var_s0 != NULL);
     }
 }
@@ -1291,7 +1271,7 @@ s32 func_864037C0(void *arg0, u8 *arg1, f32 arg2, f32 *arg3, f32 *arg4, void *ar
                     }
                 }
             }
-            node = *(u8 **)(node + 4);
+            node = node->next;
         } while (node != 0);
         current_x = arg3[0];
         current_y = arg3[1];
@@ -1340,7 +1320,7 @@ f32 func_86403B3C(MinigameModelSlot *arg0, void *arg1, f32 arg2, f32 *arg3, void
                 }
             }
         }
-        node = *(u8 **)(node + 4);
+        node = node->next;
     }
     return result;
 }
@@ -1351,11 +1331,11 @@ f32 func_86403B3C(MinigameModelSlot *arg0, void *arg1, f32 arg2, f32 *arg3, void
 // the walk leaves the final (NULL) link in v0, and func_86403CDC tests that value.
 // The unprototyped K&R definition lets that caller pass its arg1 as well.
 s32 func_86403CB4() {
-    void *node;
+    MinigameModelSlot *node;
 
     node = D_86416C00->pool2.head;
     while (node != NULL) {
-        node = *(void **)((u8 *)node + 4);
+        node = node->next;
     }
     return 0; // PORT: v0 is the walk's cursor, NULL at the end
 }
@@ -2424,11 +2404,11 @@ s32 func_8640633C(void) {
 extern void func_8002781C(s32, u8, void *);
 extern void func_86406660(s32 arg0);
 void func_864064DC(void) {
-    void *v1;
+    s32 v1;
 
     func_864066B4();
     v1 = Fragment64_UpdateBounceAndConfirm((&D_86416C00->panel));
-    if (v1 != NULL) {
+    if (v1 != 0) {
         if (D_86416C00->session->unk_2180 == 1) {
             func_86406660(2);
         } else {
