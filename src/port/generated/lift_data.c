@@ -40774,8 +40774,6 @@ extern unsigned char D_800971F8[];
 extern unsigned char D_800971FC[];
 extern unsigned char D_80097200[];
 extern unsigned char D_8009DF70[];
-extern unsigned char D_800A1DC4[];
-extern unsigned char D_800A1DD0[];
 extern unsigned char D_800A3990[];
 extern unsigned char D_800A5090[];
 extern unsigned char D_800A5150[];
@@ -41419,8 +41417,6 @@ const LiftFunc gLiftHostData[] = {
     { 0x800971FC, (void*)D_800971FC },
     { 0x80097200, (void*)D_80097200 },
     { 0x8009DF70, (void*)D_8009DF70 },
-    { 0x800A1DC4, (void*)D_800A1DC4 },
-    { 0x800A1DD0, (void*)D_800A1DD0 },
     { 0x800A3990, (void*)D_800A3990 },
     { 0x800A5090, (void*)D_800A5090 },
     { 0x800A5150, (void*)D_800A5150 },
@@ -42047,7 +42043,7 @@ const LiftFunc gLiftHostData[] = {
     { 0x8FB03B28, (void*)D_8FB03B28 },
     { 0x8FB03B2C, (void*)D_8FB03B2C },
 };
-const uint32_t gLiftHostDataCount = 643;
+const uint32_t gLiftHostDataCount = 641;
 
 const LiftPart gLiftParts[] = {
     { 0x80000400, 0xA7A80, 0x1000, 0 },
