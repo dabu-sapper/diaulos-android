@@ -574,7 +574,7 @@ void func_82B01F14(void *arg0) {
     *(Color_RGB8 *)((u8 *)arg0 + 0x4C) = D_82B085BC;
 }
 
-extern s32 func_80049148(s32, s32, void *);
+extern s32 func_80049148(s32 font, s32 flags, const char *format, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 // PORT: func_8004C874 is declared in port_types.h
 
 // Same code as func_82B02198, but GS takes the widest of the four strings

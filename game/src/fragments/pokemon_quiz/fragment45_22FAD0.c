@@ -18,7 +18,6 @@ extern void _bzero(void *, s32);
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 func_80025D44(void);
 void func_80027774(u16, u8);
-void func_800503A4(u8*);
 
 
 
@@ -32,14 +31,10 @@ extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/s
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 // PORT: func_8004EB58 is declared in 4EE50.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern void *func_8AC06D8C();
-extern void func_8AB01378(s32, void *, s16);
+// PORT: func_8AC06D8C is declared in fragment43.h
 extern s32 func_8AB00548(void);
 // PORT: func_8004E308 is declared in 4EE50.h
-extern void func_8AC05E40(void *, s32, s32);
-extern s32 TextLabel_DrawCallback(s32, void *);
-extern s32 TextNumber_DrawCallback(s32, void *);
-extern s32 func_8AB01C04(s32, void *);
+/* PORT: func_8AC05E40 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 
 // func_8AB0A950: VS-mode player/options menu setup.
 //
@@ -78,13 +73,13 @@ extern s32 func_8AB01C04(s32, void *);
 
 
 void *func_8AB0A950(void) {
-    u8 *slot;
+    QuizPlayerRow *slot;
     s32 temp_s0;
-    s32 temp_v0;
-    s32 temp_v0_2;
+    u8 *temp_v0; // PORT: pointers (were s32)
+    void *temp_v0_2;
     s32 var_s1;
-    void *node;
-    void *node2;
+    UiNode *node;
+    UiNode *node2;
 
     func_8004C8C0(0x99);
     D_8AB12690 = 0;
@@ -92,12 +87,12 @@ void *func_8AB0A950(void) {
     slot = D_8AB12CB0;
     for (var_s1 = 0; var_s1 < 4; var_s1++) {
         temp_s0 = (D_8AB11D0C[14] >> var_s1) & 0xFF;
-        _bzero(slot, 0x94);
+        _bzero(slot, sizeof(QuizPlayerRow));
         if (temp_s0 & 1) {
-            *(s16 *)slot = 1;
+            slot->unk_00 = 1;
             D_8AB12690 += 1;
         }
-        slot += 0x94;
+        slot++;
     }
     temp_v0 = func_8004DC6C(0xE1);
     func_8004DCFC(temp_v0, 0);
@@ -106,56 +101,56 @@ void *func_8AB0A950(void) {
     D_8AB16F78 = process_geo_layout(temp_v0_2, &D_8AB112A4);
     MainPool_FinalizeAllocation(temp_v0_2);
     func_8AC06E98(D_8AB16CF0);
-    D_8AB16CF0->unk_02 |= 1;
-    D_8AB16CF0->unk_02 |= 2;
+    D_8AB16CF0->status |= 1;
+    D_8AB16CF0->status |= 2;
     D_8AB16CF8[0] = func_8AC06D8C(D_8AB16CF0, 0x706C6931);
     D_8AB16CF8[1] = func_8AC06D8C(D_8AB16CF0, 0x706C6932);
     D_8AB16CF8[2] = func_8AC06D8C(D_8AB16CF0, 0x706C6933);
     D_8AB16CF8[3] = func_8AC06D8C(D_8AB16CF0, 0x706C6934);
-    for (var_s1 = 0, slot = D_8AB12CB0; var_s1 < 4; slot += 0x94, var_s1++) {
-        *(u16 *)((u8 *)D_8AB16CF8[var_s1] + 2) &= 0xFFFE;
-        if (*(s16 *)slot != 0) {
-            *(u16 *)((u8 *)D_8AB16CF8[var_s1] + 2) |= 1;
+    for (var_s1 = 0, slot = D_8AB12CB0; var_s1 < 4; slot++, var_s1++) {
+        D_8AB16CF8[var_s1]->status &= 0xFFFE;
+        if (slot->unk_00 != 0) {
+            D_8AB16CF8[var_s1]->status |= 1;
         }
-        func_8AB01378((s32)D_8AB16CF0, D_8AB16CF8[var_s1], (s16)var_s1);
+        func_8AB01378(D_8AB16CF0, D_8AB16CF8[var_s1], (s16)var_s1);
     }
     D_8AB16F48[0] = func_8AC06D8C(D_8AB16CF0, 0x77686F31);
     D_8AB16F48[1] = func_8AC06D8C(D_8AB16CF0, 0x77686F32);
     D_8AB16F48[2] = func_8AC06D8C(D_8AB16CF0, 0x77686F33);
     D_8AB16F48[3] = func_8AC06D8C(D_8AB16CF0, 0x77686F34);
-    *(u16 *)((u8 *)D_8AB16F48[0] + 2) &= ~2;
+    D_8AB16F48[0]->status &= ~2;
     node = D_8AB16F48[1];
-    *(u16 *)((u8 *)node + 2) &= ~2;
+    (node)->status &= ~2;
     node2 = D_8AB16F48[2];
-    *(u16 *)((u8 *)node2 + 2) &= ~2;
-    *(u16 *)((u8 *)D_8AB16F48[3] + 2) &= ~2;
-    D_8AB16ED0[0] = func_8AC06D8C(D_8AB16CF0, 0x72656131, node, node2);
+    (node2)->status &= ~2;
+    D_8AB16F48[3]->status &= ~2;
+    D_8AB16ED0[0] = func_8AC06D8C(D_8AB16CF0, 0x72656131) /* PORT: extra arguments dropped */;
     D_8AB16ED0[1] = func_8AC06D8C(D_8AB16CF0, 0x72656132);
     D_8AB16ED0[2] = func_8AC06D8C(D_8AB16CF0, 0x72656133);
     D_8AB16ED0[3] = func_8AC06D8C(D_8AB16CF0, 0x72656134);
-    *(u16 *)((u8 *)D_8AB16ED0[0] + 2) &= ~2;
+    D_8AB16ED0[0]->status &= ~2;
     node = D_8AB16ED0[1];
-    *(u16 *)((u8 *)node + 2) &= ~2;
+    (node)->status &= ~2;
     node2 = D_8AB16ED0[2];
-    *(u16 *)((u8 *)node2 + 2) &= ~2;
-    *(u16 *)((u8 *)D_8AB16ED0[3] + 2) &= ~2;
-    D_8AB16EE0 = func_8AC06D8C(D_8AB16CF0, 0x71776669, node, node2);
-    *(u16 *)((u8 *)D_8AB16EE0 + 2) &= 0xFFFE;
-    D_8AB16EE4 = func_8AC06D8C(D_8AB16CF0, 0x65666374, &D_8AB16EE0);
+    (node2)->status &= ~2;
+    D_8AB16ED0[3]->status &= ~2;
+    D_8AB16EE0 = func_8AC06D8C(D_8AB16CF0, 0x71776669) /* PORT: extra arguments dropped */;
+    D_8AB16EE0->status &= 0xFFFE;
+    D_8AB16EE4 = func_8AC06D8C(D_8AB16CF0, 0x65666374) /* PORT: extra arguments dropped */;
     func_8AB00548();
     func_8004E308(D_8AB16EE4, func_8AC033B8, &D_8AB16508);
     D_8AB16D08 = func_8AC06D8C(D_8AB16CF0, 0x6D6F6E64);
     func_8004E308(D_8AB16D08, TextLabel_DrawCallback, D_8AB16D10);
     D_8AB11D00 = func_8AC06D8C(D_8AB16CF0, 0x6D657373);
-    *(u16 *)((u8 *)D_8AB11D00 + 2) &= 0xFFFE;
+    D_8AB11D00->status &= 0xFFFE;
     func_8004E308(D_8AB11D00, TextLabel_DrawCallback, D_8AB126A8);
     D_8AB12688 = func_8AC06D8C(D_8AB16CF0, 0x72756C65);
-    D_8AB12688->unk_02 &= 0xFFFE;
+    D_8AB12688->status &= 0xFFFE;
     func_8004E308(D_8AB12688, TextLabel_DrawCallback, &D_8AB12BA8);
     D_8AB16F58 = func_8AC06D8C(D_8AB16CF0, 0x74696D77);
-    *(u16 *)((u8 *)D_8AB16F58 + 2) |= 1;
-    D_8AB16F5C = func_8AC06D8C(D_8AB16CF0, 0x6174696D, &D_8AB16F58);
-    func_8004E308(D_8AB16F5C, TextNumber_DrawCallback, &D_8AB16F6C);
+    D_8AB16F58->status |= 1;
+    D_8AB16F5C = func_8AC06D8C(D_8AB16CF0, 0x6174696D) /* PORT: extra arguments dropped */;
+    func_8004E308(D_8AB16F5C, (UiNodeCallback)TextNumber_DrawCallback, &D_8AB16F6C);
     func_8AC02C80(D_8AB16CF0, 0x71777531, 0x71777532, &D_8AB16EE8);
     func_8AC02C80(D_8AB16CF0, 0x71777331, 0x71777332, &D_8AB16F18);
     D_8AB16E10 = func_8AC06D8C(D_8AB16CF0, 0x70696331);
@@ -176,34 +171,34 @@ void *func_8AB0A950(void) {
     D_8AB16E24 = func_8AC06D8C(D_8AB16CF0, 0x6E6F6B32);
     D_8AB16E28 = func_8AC06D8C(D_8AB16CF0, 0x6E6F6B33);
     D_8AB16E20[3] = func_8AC06D8C(D_8AB16CF0, 0x6E6F6B34);
-    func_8004E308(D_8AB16E20[0], TextNumber_DrawCallback, &D_8AB12CB2);
-    func_8004E308(D_8AB16E24, TextNumber_DrawCallback, &D_8AB12D46);
-    func_8004E308(D_8AB16E28, TextNumber_DrawCallback, &D_8AB12DDA);
-    func_8004E308(D_8AB16E2C, TextNumber_DrawCallback, &D_8AB12E6E);
+    func_8004E308(D_8AB16E20[0], (UiNodeCallback)TextNumber_DrawCallback, &D_8AB12CB0[0].unk_02);
+    func_8004E308(D_8AB16E24, (UiNodeCallback)TextNumber_DrawCallback, &D_8AB12CB0[1].unk_02);
+    func_8004E308(D_8AB16E28, (UiNodeCallback)TextNumber_DrawCallback, &D_8AB12CB0[2].unk_02);
+    func_8004E308(D_8AB16E2C, (UiNodeCallback)TextNumber_DrawCallback, &D_8AB12CB0[3].unk_02);
     D_8AB16F64 = func_8AC06D8C(D_8AB16CF0, 0x676F6F6F);
     D_8AB16E4C = func_8AC06D8C(D_8AB16CF0, 0x61627531);
     func_8AC05E40(D_8AB16CF0, 0x61627531, &D_8AB16E50);
     func_8AC06400(&D_8AB16E50, D_8AB16E4C);
-    *(u16 *)((u8 *)D_8AB16E10 + 2) &= ~2;
-    *(u16 *)((u8 *)D_8AB16E14 + 2) &= ~2;
-    *(u16 *)((u8 *)D_8AB16E18 + 2) &= ~2;
-    *(u16 *)((u8 *)D_8AB16E1C + 2) &= ~2;
-    *(u16 *)((u8 *)D_8AB16E20[0] + 2) &= ~2;
-    *(u16 *)((u8 *)D_8AB16E24 + 2) &= ~2;
-    *(u16 *)((u8 *)D_8AB16E28 + 2) &= ~2;
-    *(u16 *)((u8 *)D_8AB16E2C + 2) &= ~2;
-    *(u16 *)((u8 *)D_8AB16E30 + 2) &= 0xFFFE;
-    *(u16 *)((u8 *)D_8AB16E34 + 2) &= 0xFFFE;
-    *(u16 *)((u8 *)D_8AB16E38 + 2) &= 0xFFFE;
-    D_8AB16E3C->unk_02 &= ~2;
-    D_8AB16E40->unk_02 &= ~2;
+    D_8AB16E10->status &= ~2;
+    D_8AB16E14->status &= ~2;
+    D_8AB16E18->status &= ~2;
+    D_8AB16E1C->status &= ~2;
+    D_8AB16E20[0]->status &= ~2;
+    D_8AB16E24->status &= ~2;
+    D_8AB16E28->status &= ~2;
+    D_8AB16E2C->status &= ~2;
+    D_8AB16E30->status &= 0xFFFE;
+    D_8AB16E34->status &= 0xFFFE;
+    D_8AB16E38->status &= 0xFFFE;
+    D_8AB16E3C->status &= ~2;
+    D_8AB16E40->status &= ~2;
     node = D_8AB16E44;
-    D_8AB16E44->unk_02 &= ~2;
+    D_8AB16E44->status &= ~2;
     node = D_8AB16E48;
-    D_8AB16E48->unk_02 &= ~2;
-    D_8AB16D08->unk_02 &= 0xFFFE;
-    D_8AB16D08->unk_02 &= ~2;
-    *(u16 *)((u8 *)D_8AB11D00 + 2) &= 0xFFFE;
+    D_8AB16E48->status &= ~2;
+    D_8AB16D08->status &= 0xFFFE;
+    D_8AB16D08->status &= ~2;
+    D_8AB11D00->status &= 0xFFFE;
     D_8AB16F70 = 0;
     D_8AB16F74 = 0;
     D_8AB16F68 = 0;
@@ -242,7 +237,7 @@ s32 func_8AB0B24C(s32 arg0) {
     }
     if (arg0 != 46) {
         if ((arg0 == 51) || (arg0 == 52) || (arg0 == 53)) {
-            if (((*(u16 *)((u8 *)D_8AB13F28 + 8)) & 0x1000) != 0) {
+            if (((D_8AB13F28->buttonsPressed) & 0x1000) != 0) {
                 Audio_PlayDefaultSound(0xCF07);
                 arg0 = func_8AB0CD00(0);
             }
@@ -263,7 +258,7 @@ extern s32 func_8AB0C9B0();
 
 
 void func_8AB0B3F4(s32 arg0) {
-    func_800503A4((s32) D_8AB16CF0);
+    func_800503A4(D_8AB16CF0);
     switch (arg0) {
     case 46:
         func_8AB0B67C(2);
@@ -415,29 +410,29 @@ s32 func_8AB0B7CC(s32 arg0) {
     switch (arg0) {
     case 0:
         func_8004C8A0(D_8AB126A8, 0x100, 0x39, 0x276);
-        *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16)(*(u16 *)((u8 *)D_8AB11D00 + 2) | 1);
+        D_8AB11D00->status = (u16)(D_8AB11D00->status | 1);
         func_8004C8A0(&D_8AB12BA8, 0x100, 0x39, 0x277);
-        *(u16 *)((u8 *)D_8AB12688 + 2) = (u16)(*(u16 *)((u8 *)D_8AB12688 + 2) | 1);
+        D_8AB12688->status = (u16)(D_8AB12688->status | 1);
         func_8AB00B98(D_8AB12688, -1U);
         func_8AB04AE4();
         D_8AB16F6C = 0x64;
         func_8AC06400(&D_8AB16E50, D_8AB16E4C);
-        *(u16 *)((u8 *)D_8AB16E4C + 2) = (u16)(*(u16 *)((u8 *)D_8AB16E4C + 2) | 1);
-        D_8AB12CBC = 0;
-        D_8AB12D50 = 0;
-        D_8AB12DE4 = 0;
-        D_8AB12E78 = 0;
+        D_8AB16E4C->status = (u16)(D_8AB16E4C->status | 1);
+        D_8AB12CB0[0].unk_0C = 0;
+        D_8AB12CB0[1].unk_0C = 0;
+        D_8AB12CB0[2].unk_0C = 0;
+        D_8AB12CB0[3].unk_0C = 0;
         D_8AB1269C = 0x14;
         func_8AB00548();
         break;
     case 1:
         func_8AC063AC(&D_8AB16E50, D_8AB1268E);
-        if (*(u16 *)((u8 *)D_8AB13F28 + 8) & 0x8000) {
-            *(u16 *)((u8 *)D_8AB16E4C + 2) = (u16)(*(u16 *)((u8 *)D_8AB16E4C + 2) & 0xFFFE);
-            *(u16 *)((u8 *)D_8AB12688 + 2) = (u16)(*(u16 *)((u8 *)D_8AB12688 + 2) & 0xFFFE);
+        if (D_8AB13F28->buttonsPressed & 0x8000) {
+            D_8AB16E4C->status = (u16)(D_8AB16E4C->status & 0xFFFE);
+            D_8AB12688->status = (u16)(D_8AB12688->status & 0xFFFE);
             Audio_PlayDefaultSound(0xCF0B);
             result = func_8AB0B96C(0);
-        } else if (*(u16 *)((u8 *)D_8AB13F28 + 8) & 0x4000) {
+        } else if (D_8AB13F28->buttonsPressed & 0x4000) {
             result = func_8AB0B74C(0);
             func_8AB00B78(3);
         }
@@ -457,8 +452,8 @@ s32 func_8AB0B96C(s32 arg0) {
 
     switch (arg0) {
     case 0:
-        func_87F005F0((f32)(D_8AB16F64->unk_08 - 0x140),
-                      (f32)(0xF0 - D_8AB16F64->unk_0A));
+        func_87F005F0((f32)(D_8AB16F64->x - 0x140),
+                      (f32)(0xF0 - D_8AB16F64->y));
         func_8004C8A0(D_8AB126A8, 0x100, 0x3A, 0x183);
         D_8AB16EC8 = 3;
         func_800225C4(0x5A);
@@ -497,10 +492,10 @@ s32 func_8AB0BACC(s32 arg0) {
     s32 sp18;
     s16 temp_v0;
     s32 var_v0;
-    void **D_8AB16F48_ptr = D_8AB16F48;
-    void **D_8AB16F4C_ptr = &D_8AB16F4C;
-    void **D_8AB16F54_ptr = &D_8AB16F54;
-    void **D_8AB16F50_ptr = &D_8AB16F50;
+    UiNode **D_8AB16F48_ptr = D_8AB16F48;
+    UiNode **D_8AB16F4C_ptr = &D_8AB16F4C;
+    UiNode **D_8AB16F54_ptr = &D_8AB16F54;
+    UiNode **D_8AB16F50_ptr = &D_8AB16F50;
 
     sp18 = 0x33;
     switch (arg0) {
@@ -508,7 +503,7 @@ s32 func_8AB0BACC(s32 arg0) {
         func_8AB00BA4(0x10006, 0, 0);
         (*D_8AB16F80_ptr) = 0;
         if ((D_8AB12694 + D_8AB12698) > 0) {
-            *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16)(*(u16 *)((u8 *)D_8AB11D00 + 2) | 1);
+            D_8AB11D00->status = (u16)(D_8AB11D00->status | 1);
             func_8004C594(2, D_8AB12692 + 1);
             if (D_8AB16F68 != 0) {
                 func_8004C8A0(D_8AB126A8, 0x100, 0x39, 0x283);
@@ -516,7 +511,7 @@ s32 func_8AB0BACC(s32 arg0) {
                 /* D_8AB13F2C indexes a 148-byte record; the switch subject is
                    the s16 at that record's offset 0.  The non-default cases are
                    the values 5, 10, ... 50 selecting message ids 0x285..0x28B. */
-                switch (*(s16 *)((u8 *)&D_8AB12CB2 + D_8AB13F2C * 0x94)) {
+                switch (D_8AB12CB0[D_8AB13F2C].unk_02) {
                 case 5:
                     func_8004C8A0(D_8AB126A8, 0x100, 0x39, 0x285);
                     break;
@@ -544,14 +539,14 @@ s32 func_8AB0BACC(s32 arg0) {
                 }
             }
         } else {
-            *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16)(*(u16 *)((u8 *)D_8AB11D00 + 2) & 0xFFFE);
+            D_8AB11D00->status = (u16)(D_8AB11D00->status & 0xFFFE);
         }
         func_8AB04AE4();
-        D_8AB16D08->unk_02 = (u16)(D_8AB16D08->unk_02 & 0xFFFE);
-        *(u16 *)((u8 *)(*D_8AB16F48_ptr) + 2) = (u16)(*(u16 *)((u8 *)(*D_8AB16F48_ptr) + 2) & 0xFFFD);
-        *(u16 *)((u8 *)(*D_8AB16F4C_ptr) + 2) = (u16)(*(u16 *)((u8 *)(*D_8AB16F4C_ptr) + 2) & 0xFFFD);
-        *(u16 *)((u8 *)(*D_8AB16F50_ptr) + 2) = (u16)(*(u16 *)((u8 *)(*D_8AB16F50_ptr) + 2) & 0xFFFD);
-        *(u16 *)((u8 *)(*D_8AB16F54_ptr) + 2) = (u16)(*(u16 *)((u8 *)(*D_8AB16F54_ptr) + 2) & 0xFFFD);
+        D_8AB16D08->status = (u16)(D_8AB16D08->status & 0xFFFE);
+        (*D_8AB16F48_ptr)->status = (u16)((*D_8AB16F48_ptr)->status & 0xFFFD);
+        (*D_8AB16F4C_ptr)->status = (u16)((*D_8AB16F4C_ptr)->status & 0xFFFD);
+        (*D_8AB16F50_ptr)->status = (u16)((*D_8AB16F50_ptr)->status & 0xFFFD);
+        (*D_8AB16F54_ptr)->status = (u16)((*D_8AB16F54_ptr)->status & 0xFFFD);
         func_8AB00478();
         break;
     case 1:
@@ -589,13 +584,13 @@ block_31:
 }
 
 s32 func_8AB0BE4C(void) {
-    unk_D_8AB11D00 *node;
+    UiNode *node;
     u8 *cursor;
     u8 *last;
     s32 i;
 
     node = D_8AB11D00;
-    func_8004C8A0(D_8AB16D10, 256, node->unk_30, node->unk_32);
+    func_8004C8A0(D_8AB16D10, 256, UI_TEXT(node)->archive, UI_TEXT(node)->entry);
     cursor = D_8AB16D10;
     for (i = 0; i < D_8AB16F82; i++) {
         last = cursor;
@@ -623,9 +618,9 @@ s32 func_8AB0BE4C(void) {
     return 1;
 }
 
-void func_8AB0BF70(u8 *arg0) {
-    *(s32 *)(arg0 + 0xC) = 1;
-    *(s16 *)(arg0 + 0x10) = 1;
+void func_8AB0BF70(QuizPlayerRow *arg0) {
+    arg0->unk_0C = 1;
+    arg0->unk_10 = 1;
 }
 
 
@@ -637,29 +632,29 @@ void func_8AB0BF70(u8 *arg0) {
 void func_8AB0BF80(void) {
     s32 i;
     u16 buttons;
-    u8 *row;
+    QuizPlayerRow *row;
     u8 *panel;
 
     D_8AB16F86 = 0;
     D_8AB16F88 = 0;
     for (i = 0, row = D_8AB12CB0; i < 4; i++) {
-        if (*(s16 *)(row + 4) == 0 && *(s32 *)(row + 12) == 0 && *(s16 *)row != 0) {
+        if (row->unk_04 == 0 && row->unk_0C == 0 && row->unk_00 != 0) {
             D_8AB16F88++;
             switch (i) {
             case 0:
-                buttons = *(u16 *)((u8 *)D_80087200 + 8);
+                buttons = D_80087200->buttonsPressed;
                 break;
             case 1:
-                buttons = *(u16 *)((u8 *)D_80087204 + 8);
+                buttons = D_80087204->buttonsPressed;
                 break;
             case 2:
-                buttons = *(u16 *)((u8 *)D_80087208 + 8);
+                buttons = D_80087208->buttonsPressed;
                 break;
             case 3:
-                buttons = *(u16 *)((u8 *)D_8008720C + 8);
+                buttons = D_8008720C->buttonsPressed;
                 break;
             }
-            if ((*(u16 *)((u8 *)D_8AB16F48[0] + 2) & 2) == 0 && (buttons & 8)) {
+            if ((D_8AB16F48[0]->status & 2) == 0 && (buttons & 8)) {
                 if (D_8AB1269A == 0) {
                     TextRow_SetOrangeState(i);
                     func_8AB01414(i);
@@ -674,12 +669,12 @@ void func_8AB0BF80(void) {
                 // D_8AB16F86 store that precedes it; as1 then hoists the mask's
                 // `li` above the flag store, which is retail's addiu/sh/sh order.
 #line 314
-                *(s16 *)(row + 6) = 8;
+                row->unk_06 = 8;
 #line 316
                 *(u16 *)(panel + 2) |= 2;
-                *(s16 *)((u8 *)D_8AB16F48[0] + 0x26) = i + 6;
+                UI_IMAGE(D_8AB16F48[0])->entry = i + 6;
                 func_8AB00B98(D_8AB12668[0], 0xFFFF00FFU);
-            } else if ((*(u16 *)((u8 *)D_8AB16F48[1] + 2) & 2) == 0 && (buttons & 1)) {
+            } else if ((D_8AB16F48[1]->status & 2) == 0 && (buttons & 1)) {
                 if (D_8AB1269A == 1) {
                     TextRow_SetOrangeState(i);
                     func_8AB01414(i);
@@ -690,11 +685,11 @@ void func_8AB0BF80(void) {
                 }
                 panel = (u8 *)D_8AB16F48[1];
                 D_8AB16F86 = 1;
-                *(s16 *)(row + 6) = 1;
+                row->unk_06 = 1;
                 *(u16 *)(panel + 2) |= 2;
-                *(s16 *)((u8 *)D_8AB16F48[1] + 0x26) = i + 6;
+                UI_IMAGE(D_8AB16F48[1])->entry = i + 6;
                 func_8AB00B98(D_8AB12668[1], 0xFFFF00FFU);
-            } else if ((*(u16 *)((u8 *)D_8AB16F48[2] + 2) & 2) == 0 && (buttons & 4)) {
+            } else if ((D_8AB16F48[2]->status & 2) == 0 && (buttons & 4)) {
                 if (D_8AB1269A == 2) {
                     TextRow_SetOrangeState(i);
                     func_8AB01414(i);
@@ -706,12 +701,12 @@ void func_8AB0BF80(void) {
                 panel = (u8 *)D_8AB16F48[2];
                 D_8AB16F86 = 1;
 #line 100
-                *(s16 *)(row + 6) = 4;
+                row->unk_06 = 4;
 #line 350
                 *(u16 *)(panel + 2) |= 2;
-                *(s16 *)((u8 *)D_8AB16F48[2] + 0x26) = i + 6;
+                UI_IMAGE(D_8AB16F48[2])->entry = i + 6;
                 func_8AB00B98(D_8AB12668[2], 0xFFFF00FFU);
-            } else if ((*(u16 *)((u8 *)D_8AB16F48[3] + 2) & 2) == 0 && (buttons & 2)) {
+            } else if ((D_8AB16F48[3]->status & 2) == 0 && (buttons & 2)) {
                 if (D_8AB1269A == 3) {
                     TextRow_SetOrangeState(i);
                     func_8AB01414(i);
@@ -723,18 +718,18 @@ void func_8AB0BF80(void) {
                 panel = (u8 *)D_8AB16F48[3];
                 D_8AB16F86 = 1;
 #line 100
-                *(s16 *)(row + 6) = 2;
+                row->unk_06 = 2;
 #line 367
                 *(u16 *)(panel + 2) |= 2;
-                *(s16 *)((u8 *)D_8AB16F48[3] + 0x26) = i + 6;
+                UI_IMAGE(D_8AB16F48[3])->entry = i + 6;
                 func_8AB00B98(D_8AB12668[3], 0xFFFF00FFU);
             }
-            if (*(s32 *)(row + 12) == 0 && *(s16 *)(row + 2) >= 0x8D) {
+            if (row->unk_0C == 0 && row->unk_02 >= 0x8D) {
                 D_8AB112A0 = 1;
-                *(s32 *)(row + 8) = 1;
+                row->unk_08 = 1;
             }
         }
-        row += 148;
+        row++;
     }
     TextHighlight_AnimateScales();
     func_8AB04038();
@@ -748,11 +743,11 @@ extern void func_8004C594(s32, s32);
 s32 func_8AB0C414(s32 arg0) {
     s32 result;
     s32 new_var;
-    u8 **ptr;
-    u8 **end;
-    u8 **ptr2;
-    u8 **end2;
-    u8 *temp;
+    UiNode **ptr;
+    UiNode **end;
+    UiNode **ptr2;
+    UiNode **end2;
+    UiNode *temp;
 
     new_var = 1;
     result = 52;
@@ -764,19 +759,19 @@ s32 func_8AB0C414(s32 arg0) {
             D_8AB16F82 = new_var;
             D_8AB16F84 = 0;
             _bzero(&D_8AB16D10, 0x100);
-            D_8AB16D08->unk_02 = (u16)(D_8AB16D08->unk_02 | 1);
-            *(u16 *)((u8 *)D_8AB11D00 + 2) &= 0xFFFE;
+            D_8AB16D08->status = (u16)(D_8AB16D08->status | 1);
+            D_8AB11D00->status &= 0xFFFE;
             TextPanels_UpdateVisibility();
             // FAKE: &D_8AB12668[4] is the address of D_8AB12678; spelling it through D_8AB12668
             // keeps uopt from sharing one D_8AB12678 address register between the two loops,
             // as in func_8AB09A28; diff score 620 without it.
             // FAKE: the comma expressions keep the lui/addiu order of both loop-preheader
             // pairs; diff score 65 with separate statements.
-            ptr2 = &D_8AB12668[4], end2 = (u8 **)&D_8AB12688;
+            ptr2 = &D_8AB12668[4], end2 = &D_8AB12668[8]; // PORT: the N64 ends at &D_8AB12688, the next symbol
             do {
                 temp = *ptr2;
                 ptr2++;
-                *(u16 *)((u8 *)temp + 2) = (u16)(*(u16 *)((u8 *)temp + 2) | 1);
+                (temp)->status = (u16)((temp)->status | 1);
             } while (ptr2 < end2);
             ptr = D_8AB12668, end = D_8AB12678;
             do {
@@ -797,7 +792,7 @@ s32 func_8AB0C414(s32 arg0) {
             if (new_var == D_8AB16F86) {
                 result = func_8AB0C7FC(0);
                 if (D_8AB16F84 == 0) {
-                    func_8004C8A0(D_8AB16D10, 0x100, *(u16 *)((u8 *)D_8AB11D00 + 0x30), *(u16 *)((u8 *)D_8AB11D00 + 0x32));
+                    func_8004C8A0(D_8AB16D10, 0x100, UI_TEXT(D_8AB11D00)->archive, UI_TEXT(D_8AB11D00)->entry);
                 }
             }
             result = func_8AB0B5E0(result);
@@ -851,12 +846,12 @@ s32 func_8AB0C5CC(s32 arg0) {
 }
 /* mkdraft:func_8AB0C5CC end */
 
-void func_8AB0C7C0(void *arg0, s32 arg1) {
-    if ((*(s32 *)((u8 *)(arg0) + (0xC))) == 1) {
-        (*(s16 *)((u8 *)(arg0) + (0x10))) = (s16) ((*(s16 *)((u8 *)(arg0) + (0x10))) - 1);
-        if ((*(s16 *)((u8 *)(arg0) + (0x10))) <= 0) {
-            (*(s16 *)((u8 *)(arg0) + (0x10))) = 0;
-            (*(s32 *)((u8 *)(arg0) + (0xC))) = 0;
+void func_8AB0C7C0(QuizPlayerRow *arg0, s32 arg1) {
+    if (arg0->unk_0C == 1) {
+        arg0->unk_10 = (s16) (arg0->unk_10 - 1);
+        if (arg0->unk_10 <= 0) {
+            arg0->unk_10 = 0;
+            arg0->unk_0C = 0;
         }
     }
 }
@@ -873,7 +868,7 @@ s32 func_8AB0C7FC(s32 arg0) {
     s16 *counter = &D_8AB16F90;
     s32 i;
     s32 all_wrong;
-    u8 *row;
+    QuizPlayerRow *row;
 
     result = 0x36;
     switch (arg0) {
@@ -883,14 +878,14 @@ s32 func_8AB0C7FC(s32 arg0) {
         *counter = 0;
         all_wrong = 1;
         for (i = 0; i < 4; i++) {
-            row = D_8AB12CB0 + i * 148;
-            if (*(s16 *)row != 0 && *(s16 *)(row + 4) != 2) {
+            row = &D_8AB12CB0[i];
+            if (row->unk_00 != 0 && row->unk_04 != 2) {
                 all_wrong = 0;
             }
         }
         if (all_wrong) {
             for (i = 0; i < 4; i++) {
-                row = D_8AB12CB0 + i * 148;
+                row = &D_8AB12CB0[i];
                 func_8AB0C7C0(row, i);
             }
             D_8AB16F70 = 1;
@@ -898,8 +893,8 @@ s32 func_8AB0C7FC(s32 arg0) {
             D_8AB16F68 = 1;
         } else {
             for (i = 0; i < 4; i++) {
-                row = D_8AB12CB0 + i * 148;
-                if (*(s16 *)row != 0 && *(s16 *)(row + 4) == 0) {
+                row = &D_8AB12CB0[i];
+                if (row->unk_00 != 0 && row->unk_04 == 0) {
                     func_8AB0C7C0(row, i);
                 }
             }
@@ -963,37 +958,37 @@ s32 func_8AB0C9B8(s32 arg0) {
 s32 func_8AB0CA58(s32 arg0) {
     s16 *state_frames = &D_8AB16F94;
     s32 result;
-    void **node_ptr;
-    void **end;
-    void *node;
+    UiNode **node_ptr;
+    UiNode **end;
+    UiNode *node;
     // FAKE: four copies of the addresses of D_8AB1267C/D_8AB12678/D_8AB12680/D_8AB12684
     // push the five status-halfword clears below into the register set the retail code
     // uses (v1/t3/t6/t9/t2 instead of v0/v1/...); each one is required - the clears
     // read straight from the globals score 185, 230, 140 and 350 respectively, and 355
     // with all four replaced.
-    void **D_8AB1267C_ptr = &D_8AB1267C;
-    u8 **D_8AB12678_ptr = D_8AB12678;
-    void **D_8AB12684_ptr = &D_8AB12684;
-    void **D_8AB12680_ptr = &D_8AB12680;
+    UiNode **D_8AB1267C_ptr = &D_8AB1267C;
+    UiNode **D_8AB12678_ptr = D_8AB12678;
+    UiNode **D_8AB12684_ptr = &D_8AB12684;
+    UiNode **D_8AB12680_ptr = &D_8AB12680;
 
     result = 0x39;
     switch (arg0) {
     case 0:
         *state_frames = 0;
-        node_ptr = &D_8AB16F48, end = &D_8AB16F58;
-        *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16)(*(u16 *)((u8 *)D_8AB11D00 + 2) | 1);
+        node_ptr = D_8AB16F48, end = &D_8AB16F48[4]; // PORT: the N64 ends at &D_8AB16F58, the next symbol
+        D_8AB11D00->status = (u16)(D_8AB11D00->status | 1);
         do {
             node = *node_ptr;
             node_ptr++;
-            *(u16 *)((u8 *)node + 2) = (u16)(*(u16 *)((u8 *)node + 2) & ~2);
+            (node)->status = (u16)((node)->status & ~2);
         } while (node_ptr < end);
         func_8004C8A0(D_8AB126A8, 0x100, 0x39, 0x185);
         func_8AB04AE4();
-        D_8AB16D08->unk_02 = (u16)(D_8AB16D08->unk_02 & ~1);
-        *(u16 *)((u8 *)*D_8AB12678_ptr + 2) = (u16)(*(u16 *)((u8 *)*D_8AB12678_ptr + 2) & ~1);
-        *(u16 *)((u8 *)(*D_8AB1267C_ptr) + 2) = (u16)(*(u16 *)((u8 *)(*D_8AB1267C_ptr) + 2) & ~1);
-        *(u16 *)((u8 *)(*D_8AB12680_ptr) + 2) = (u16)(*(u16 *)((u8 *)(*D_8AB12680_ptr) + 2) & ~1);
-        *(u16 *)((u8 *)(*D_8AB12684_ptr) + 2) = (u16)(*(u16 *)((u8 *)(*D_8AB12684_ptr) + 2) & ~1);
+        D_8AB16D08->status = (u16)(D_8AB16D08->status & ~1);
+        (*D_8AB12678_ptr)->status = (u16)((*D_8AB12678_ptr)->status & ~1);
+        (*D_8AB1267C_ptr)->status = (u16)((*D_8AB1267C_ptr)->status & ~1);
+        (*D_8AB12680_ptr)->status = (u16)((*D_8AB12680_ptr)->status & ~1);
+        (*D_8AB12684_ptr)->status = (u16)((*D_8AB12684_ptr)->status & ~1);
         func_8AB00BA4(0x66, 0, 0);
         Audio_PlayDefaultSound(0xCF06);
         func_800225C4(0x28);
@@ -1013,23 +1008,23 @@ s32 func_8AB0CA58(s32 arg0) {
 /* mkdraft:func_8AB0CA58 end */
 
 void func_8AB0CBCC(void) {
-    (*(u16 *)((u8 *)(D_8AB16E30) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AB16E30) + (2))) & 0xFFFE);
-    (*(u16 *)((u8 *)(D_8AB16E34) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AB16E34) + (2))) & 0xFFFE);
-    (*(u16 *)((u8 *)(D_8AB16E38) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AB16E38) + (2))) & 0xFFFE);
+    (D_8AB16E30->status) = (u16) ((D_8AB16E30->status) & 0xFFFE);
+    (D_8AB16E34->status) = (u16) ((D_8AB16E34->status) & 0xFFFE);
+    (D_8AB16E38->status) = (u16) ((D_8AB16E38->status) & 0xFFFE);
     func_8AB00B98(D_8AB16E40, -1U);
     func_8AB00B98(D_8AB16E44, -1U);
     func_8AB00B98(D_8AB16E48, -1U);
     switch (D_8AB16F96) {                           /* irregular */
     case 0:
-        (*(u16 *)((u8 *)(D_8AB16E30) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AB16E30) + (2))) | 1);
+        (D_8AB16E30->status) = (u16) ((D_8AB16E30->status) | 1);
         func_8AB00B98(D_8AB16E40, 0xFFFF00FFU);
         return;
     case 1:
-        (*(u16 *)((u8 *)(D_8AB16E34) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AB16E34) + (2))) | 1);
+        (D_8AB16E34->status) = (u16) ((D_8AB16E34->status) | 1);
         func_8AB00B98(D_8AB16E44, 0xFFFF00FFU);
         return;
     case 2:
-        (*(u16 *)((u8 *)(D_8AB16E38) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AB16E38) + (2))) | 1);
+        (D_8AB16E38->status) = (u16) ((D_8AB16E38->status) | 1);
         func_8AB00B98(D_8AB16E48, 0xFFFF00FFU);
         return;
     }
@@ -1043,25 +1038,26 @@ s32 func_8AB0CD00(s32 arg0)
     s32 temp_v0; /* Declaration order places result at 0x18 in the 0x20-byte frame. */
     s32 result;
     void *new_var; /* FAKE: dead store; splits the two loads of D_8AB16F50. Without it: 860. */
-    void **p_f48 = &D_8AB16F48; /* FAKE: address-of-extern indirection; direct use: 835. */
-    void **p_f4c = &D_8AB16F4C; /* FAKE: address-of-extern indirection; direct use: 825. */
-    void **p_f50 = &D_8AB16F50; /* FAKE: address-of-extern indirection; direct use: 990. */
-    void **p_f54 = &D_8AB16F54; /* FAKE: address-of-extern indirection; direct use: 990. */
-    if (result != 0x3A)
-    {
-        D_8AB16F98 = result;
-        result = 0x3A;
-    }
+    UiNode **p_f48 = D_8AB16F48; /* FAKE: address-of-extern indirection; direct use: 835. */
+    UiNode **p_f4c = &D_8AB16F4C; /* FAKE: address-of-extern indirection; direct use: 825. */
+    UiNode **p_f50 = &D_8AB16F50; /* FAKE: address-of-extern indirection; direct use: 990. */
+    UiNode **p_f54 = &D_8AB16F54; /* FAKE: address-of-extern indirection; direct use: 990. */
+    /* PORT: retail reads `result` uninitialised here (dead stack slot) and only
+     * stores it to D_8AB16F98, which nothing reads. Reading an uninitialised
+     * local is UB on the host and clang may fold the branch away and return
+     * garbage, so start from the state id the function always returns. */
+    result = 0x3A;
+    D_8AB16F98 = result;
     switch (arg0)
     {
         case 0:
             D_8AB16F96 = 0;
-            *((u16 *) (((u8 *) D_8AB16D08) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AB16D08) + 2))) & 0xFFFE);
-            *((u16 *) (((u8 *) D_8AB11D00) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AB11D00) + 2))) & 0xFFFE);
-            *((u16 *) (((u8 *) D_8AB16E3C) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AB16E3C) + 2))) | 2);
-            *((u16 *) (((u8 *) D_8AB16E40) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AB16E40) + 2))) | 2);
-            *((u16 *) (((u8 *) D_8AB16E44) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AB16E44) + 2))) | 2);
-            *((u16 *) (((u8 *) D_8AB16E48) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AB16E48) + 2))) | 2);
+            D_8AB16D08->status = (u16) ((D_8AB16D08->status) & 0xFFFE);
+            D_8AB11D00->status = (u16) ((D_8AB11D00->status) & 0xFFFE);
+            D_8AB16E3C->status = (u16) ((D_8AB16E3C->status) | 2);
+            D_8AB16E40->status = (u16) ((D_8AB16E40->status) | 2);
+            D_8AB16E44->status = (u16) ((D_8AB16E44->status) | 2);
+            D_8AB16E48->status = (u16) ((D_8AB16E48->status) | 2);
             *((u16 *) (((u8 *) (*p_f48)) + 2)) = (u16) ((*((u16 *) (((u8 *) (*p_f48)) + 2))) & 0xFFFD);
             *((u16 *) (((u8 *) (*p_f4c)) + 2)) = (u16) ((*((u16 *) (((u8 *) (*p_f4c)) + 2))) & 0xFFFD);
             *((u16 *) (((u8 *) (*p_f50)) + 2)) = (u16) ((*((u16 *) (((u8 *) (new_var = *p_f50)) + 2))) & 0xFFFD);
@@ -1077,7 +1073,7 @@ s32 func_8AB0CD00(s32 arg0)
             break;
 
         case 1:
-            temp_v0 = *((u16 *) (((u8 *) D_8AB13F28) + 8));
+            temp_v0 = D_8AB13F28->buttonsPressed;
             if (temp_v0 & 0x800)
         {
             D_8AB16F96 = D_8AB16F96 - 1;
@@ -1104,32 +1100,32 @@ s32 func_8AB0CD00(s32 arg0)
             {
                 case 0:
                     Audio_PlayDefaultSound(0xCF02);
-                    *((u16 *) (((u8 *) D_8AB16E3C) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AB16E3C) + 2))) & 0xFFFD);
-                    *((u16 *) (((u8 *) D_8AB16E40) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AB16E40) + 2))) & 0xFFFD);
-                    *((u16 *) (((u8 *) D_8AB16E44) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AB16E44) + 2))) & 0xFFFD);
-                    *((u16 *) (((u8 *) D_8AB16E48) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AB16E48) + 2))) & 0xFFFD);
+                    D_8AB16E3C->status = (u16) ((D_8AB16E3C->status) & 0xFFFD);
+                    D_8AB16E40->status = (u16) ((D_8AB16E40->status) & 0xFFFD);
+                    D_8AB16E44->status = (u16) ((D_8AB16E44->status) & 0xFFFD);
+                    D_8AB16E48->status = (u16) ((D_8AB16E48->status) & 0xFFFD);
                     D_8AB16F96 = -1;
                     func_8AB01288();
-                    D_8AB12CB2 = 0;
-                    D_8AB12CB4 = 0;
-                    D_8AB12CB8 = 0;
-                    D_8AB12CBC = 0;
-                    D_8AB12CC0 = 0;
-                    D_8AB12D46 = 0;
-                    D_8AB12D48 = 0;
-                    D_8AB12D4C = 0;
-                    D_8AB12D50 = 0;
-                    D_8AB12D54 = 0;
-                    D_8AB12DDA = 0;
-                    D_8AB12DDC = 0;
-                    D_8AB12DE0 = 0;
-                    D_8AB12DE4 = 0;
-                    D_8AB12DE8 = 0;
-                    D_8AB12E6E = 0;
-                    D_8AB12E70 = 0;
-                    D_8AB12E74 = 0;
-                    D_8AB12E78 = 0;
-                    D_8AB12E7C = 0;
+                    D_8AB12CB0[0].unk_02 = 0;
+                    D_8AB12CB0[0].unk_04 = 0;
+                    D_8AB12CB0[0].unk_08 = 0;
+                    D_8AB12CB0[0].unk_0C = 0;
+                    D_8AB12CB0[0].unk_10 = 0;
+                    D_8AB12CB0[1].unk_02 = 0;
+                    D_8AB12CB0[1].unk_04 = 0;
+                    D_8AB12CB0[1].unk_08 = 0;
+                    D_8AB12CB0[1].unk_0C = 0;
+                    D_8AB12CB0[1].unk_10 = 0;
+                    D_8AB12CB0[2].unk_02 = 0;
+                    D_8AB12CB0[2].unk_04 = 0;
+                    D_8AB12CB0[2].unk_08 = 0;
+                    D_8AB12CB0[2].unk_0C = 0;
+                    D_8AB12CB0[2].unk_10 = 0;
+                    D_8AB12CB0[3].unk_02 = 0;
+                    D_8AB12CB0[3].unk_04 = 0;
+                    D_8AB12CB0[3].unk_08 = 0;
+                    D_8AB12CB0[3].unk_0C = 0;
+                    D_8AB12CB0[3].unk_10 = 0;
                     TextReference_BuildModeSelection();
                     result = func_8AB0B7CC(0);
                     break;
@@ -1170,13 +1166,12 @@ s32 func_8AB0D08C(s32 arg0) {
     switch (arg0) {
     case 0:
         *timer = 0;
-        D_8AB16D08->unk_02 &= ~1;
+        D_8AB16D08->status &= ~1;
         func_8AB04AE4();
         func_8004C594(3,
-                     *(s16 *)((u8 *)&D_8AB12CB2 +
-                              D_8AB13F2C * 0x94));
+                     D_8AB12CB0[D_8AB13F2C].unk_02);
         func_8004C8A0(D_8AB126A8, 0x100, 0x39, 4);
-        *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
+        D_8AB11D00->status |= 1;
         func_80021ED8(0x37);
         func_80027774(0xCA0F, 0x24);
         D_8AB126A0 = 0;
@@ -1187,8 +1182,7 @@ s32 func_8AB0D08C(s32 arg0) {
         if ((u32)func_80025D44() < 2U && *timer >= 0x3D) {
             selection = func_80054668(*((u8 *)D_8AB11D0C + 2) - 1);
             *timer = 0x78;
-            if (selection < *(s16 *)((u8 *)&D_8AB12CB2 +
-                                     D_8AB13F2C * 0x94)) {
+            if (selection < D_8AB12CB0[D_8AB13F2C].unk_02) {
                 result = func_8AB0D20C(0);
             } else {
                 result = func_8AB0CD00(0);
@@ -1217,11 +1211,11 @@ s32 func_8AB0D20C(s32 arg0) {
     switch (arg0) {
     case 0:
         selection = D_8AB11D0C[2] - 1;
-        (*timer) = 0, func_800546E0(selection, D_8AB12CB3[D_8AB13F2C * 0x94]);
+        (*timer) = 0, func_800546E0(selection, (u8)D_8AB12CB0[D_8AB13F2C].unk_02 /* PORT: N64 D_8AB12CB3, the low byte */);
         func_80051D64(0x13, 0);
         func_80054E48(3);
         func_8004C8A0(D_8AB126A8, 0x100, 0x39, 7);
-        *(u16 *)((u8 *)D_8AB11D00 + 2) = *(u16 *)((u8 *)D_8AB11D00 + 2) | 1;
+        D_8AB11D00->status = D_8AB11D00->status | 1;
         func_8AB007E0();
         func_80021ED8(0x39);
         func_80027774(0xCA0F, 0x24);

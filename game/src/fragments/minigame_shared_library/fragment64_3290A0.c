@@ -434,30 +434,30 @@ colors3 = D_87F10E2C; break;
 }
 func_87F0A988((TreeNode_80050428 *)arg1->tree, 1, 0x57443141, 0x57443142, colors2, colors2+1);
 func_87F0A988((TreeNode_80050428 *)arg1->tree, 1, 0x57443241, 0x57443242, colors3, colors3+1);
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x535F4D31, D_87F10F98);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x535F4D31, &D_87F10F98);
 
 switch (arg0) {
 case 97:
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D31, D_87F10E98);
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x545F4D31, D_87F10FC0);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D31, &D_87F10E98);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x545F4D31, &D_87F10FC0);
 break;
 case 110:
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x4C5F4D31, D_87F11164);
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x525F4D31, D_87F11180);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x4C5F4D31, &D_87F11164);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x525F4D31, &D_87F11180);
 break;
 case 106:
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D33, D_87F10F30);
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x425F4D31, D_87F10F84);
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x4A5F4D32, D_87F11148);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D33, &D_87F10F30);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x425F4D31, &D_87F10F84);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x4A5F4D32, &D_87F11148);
 break;
 case 108:
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x545F4D33, D_87F11010);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x545F4D33, &D_87F11010);
 break;
 case 103:
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D35, D_87F10E98);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D35, &D_87F10E98);
 break;
 case 105:
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D32, D_87F10EB0);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D32, &D_87F10EB0);
 func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x45565031, func_87F06AA8, 0);
 func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x45565032, func_87F06AA8, 0);
 func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x45565033, func_87F06AA8, 0);
@@ -468,11 +468,11 @@ func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x45565037, func_87F06AA8, 0);
 func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x45565038, func_87F06AA8, 1);
 break;
 case 100:
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D34, D_87F10EC4);
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x4A5F4D33, D_87F11100);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D34, &D_87F10EC4);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x4A5F4D33, &D_87F11100);
 break;
 case 111:
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x545F4D34, D_87F10FE8);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x545F4D34, &D_87F10FE8);
 func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x44425031, func_87F0691C, 0);
 func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x44425032, func_87F0691C, 0);
 func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x44425033, func_87F0691C, 0);
@@ -486,26 +486,26 @@ if (sp48[0] & 1) func_87F0A688((TreeNode_80050428 *)arg1->tree, 0x4742415F, 0);
 if (sp48[0] & 2) func_87F0A688((TreeNode_80050428 *)arg1->tree, 0x43554245, 4);
 break;
 case 107:
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D32, D_87F10EB0);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D32, &D_87F10EB0);
 break;
 case 109:
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D32, D_87F10EB0);
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x545F4D32, D_87F11070);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D32, &D_87F10EB0);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x545F4D32, &D_87F11070);
 break;
 case 153:
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D32, D_87F10EB0);
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x545F4D31, D_87F10FC0);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D32, &D_87F10EB0);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x545F4D31, &D_87F10FC0);
 break;
 case 154:
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D33, D_87F10EDC);
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x4A5F4D31, D_87F110B8);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D33, &D_87F10EDC);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x4A5F4D31, &D_87F110B8);
 func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x4f545031, func_87F06D24, 0);
 func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x4f545032, func_87F06D24, 1);
 func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x4f545033, func_87F06D24, 2);
 func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x4f545034, func_87F06D24, 3);
 break;
-default: func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D31, D_87F10E50);
-func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x545F4D31, D_87F10FC0);
+default: func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D31, &D_87F10E50);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x545F4D31, &D_87F10FC0);
 break;
 }
 arg1->humanPorts = arg2->unk_2182;

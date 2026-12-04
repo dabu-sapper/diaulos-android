@@ -401,7 +401,7 @@ extern void func_88002EC0(s16, s16, u16, u16, u8);
 // PORT: func_8004D19C is declared in port_types.h
 extern s32 func_8004D334(s32, s32);
 extern void func_8004D40C(s32);
-extern void func_8004D5B8(s32, s32, s32, char *, s32);
+extern void func_8004D5B8(s32 x, s32 y, s32 alignment, const char *format, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 extern void func_8004D998(s32, s32, u8 *, s32, s32);
 extern u8 *func_88000308(Color_RGBA8 *, s16);
 extern void func_88000488(u8 *, s32);

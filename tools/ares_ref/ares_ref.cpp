@@ -5,7 +5,7 @@
 //
 // Usage: ARES_REF_FIRMWARE=<ares>/mia/Firmware/Nintendo\ 64 ares_ref <rom.z64> <script> [--load state.bin]
 // Script lines (frames are emulated VI frames, counted from boot or from the loaded state):
-//   hold <from> <to> <BUTTONS>   hold buttons (A, B, Z, START, L, R, UP, DOWN, LEFT, RIGHT, CU, CD, CL, CR; joined
+//   hold <from> <to> <BUTTONS> [pad]   hold buttons on controller pad (1-4, default 1) (A, B, Z, START, L, R, UP, DOWN, LEFT, RIGHT, CU, CD, CL, CR; joined
 //                                with +) for frames from..to inclusive
 //   tap <frame> <BUTTONS>         hold for 2 frames
 //   shot <frame> <file.ppm>       save the picture shown at that frame
@@ -24,7 +24,7 @@
 // as the port's saves/stadium.sra), ARES_REF_GBROM / ARES_REF_GBSAV / ARES_REF_GBSAV_OUT / ARES_REF_GBBOARD
 // (Transfer Pak cartridge; needs ares built with the Game Boy core), ARES_REF_WAV=<file> (the N64 audio output (AI),
 // resampled to 48 kHz, as raw signed 16-bit stereo little-endian PCM), ARES_REF_XCHECK_RNG=<seed> and
-// ARES_REF_XCHECK=<file>, ARES_REF_MOVES1/2, ARES_REF_PEEK (the xcheck section below).
+// ARES_REF_XCHECK=<file>, ARES_REF_MOVES1/2, ARES_REF_HIT, ARES_REF_PEEK (the xcheck section below).
 // Pictures are what ares's VI shows (normally 640x480 for Zero's 320x240 frame buffers at "Quality SD").
 #include <ares/ares.hpp>
 #include <n64/n64.hpp>
@@ -125,7 +125,7 @@ std::string detectCic(const uint8_t* ipl3) {
 }
 
 // ---- input / video ----
-std::atomic<uint32_t> gButtons{ 0 };
+std::atomic<uint32_t> gButtons[4]{}; // per controller port
 enum : uint32_t { bA = 1, bB = 2, bZ = 4, bSTART = 8, bL = 16, bR = 32, bUP = 64, bDOWN = 128, bLEFT = 256,
                   bRIGHT = 512, bCU = 1024, bCD = 2048, bCL = 4096, bCR = 8192 };
 const std::map<std::string, uint32_t> kButtonNames = {
@@ -181,13 +181,15 @@ struct RefPlatform : ares::Platform {
         }
     }
     auto input(Node::Input::Input node) -> void override {
-        // only controller port 1's gamepad is driven
+        // controller ports 1-4's gamepads are driven (2-4 are plugged in with ARES_REF_PADS)
         if (auto button = node->cast<Node::Input::Button>()) {
             auto parent = node->parent().lock();
             auto port = parent ? parent->parent().lock() : nullptr;
-            if (!port || string{ port->name() } != "Controller Port 1") return;
+            if (!port) return;
+            std::string name = string{ port->name() }.data();
+            if (name.size() != 17 || name.compare(0, 16, "Controller Port ") != 0 || name[16] < '1' || name[16] > '4') return;
             auto it = kNodeNames.find(std::string{ string{ node->name() }.data() });
-            button->setValue(it != kNodeNames.end() && (gButtons.load() & it->second));
+            button->setValue(it != kNodeNames.end() && (gButtons[name[16] - '1'].load() & it->second));
         } else if (auto axis = node->cast<Node::Input::Axis>()) {
             axis->setValue(0);
         }
@@ -239,6 +241,8 @@ uint32_t parseButtons(const std::string& s) {
 // ARES_REF_MOVES1 / ARES_REF_MOVES2=<m1>,<m2>,<m3>,<m4>: every Pokémon of side 1 (1P) / side 2 gets these moves
 //   (decimal move ids, 0 = none; PP 5 each) when the battle starts, before Battle_InitState copies the active rows
 //   into the battle state: the move-animation tests (tools/move_anim) put the move under test on 1P and Splash on the COM.
+// ARES_REF_HIT=1: every move hits: the accuracy roll of the hit check (func_84125080's result in func_841284A4) counts
+//   as 0, the lowest roll (it is still drawn), as the port's PORT_XCHECK_HIT.
 // Sync events (script "sync <frame> <event>"): "cmd": the engine asks for 1P's action (func_84134098(0), about 100
 //   frames before the command menu takes input); "move": a move's presentation starts ("<user> used <move>!",
 //   func_841125F4(actor, 2); its animation follows); "anim1": the same, when the user is 1P's Pokémon.
@@ -260,6 +264,8 @@ constexpr u32 kSetCallbacks = 0x841125F4;   // func_841125F4(actor, set): an act
 constexpr u32 kSide1Actor = 0x84191208;      // D_84191208: 1P's battle actor (D_8419120C: 2P's)
 constexpr u32 kChooseAction = 0x84134098;    // func_84134098(side): the engine asks for a side's action (side 0:
                                              // the turn's presentation is over, the command menu comes up)
+constexpr u32 kAccuracyRolled = 0x84128634;  // in func_841284A4 (the hit check), just after jal func_84125080 (the
+                                             // accuracy roll, in v0) and before it is compared with the accuracy
 // [from, to) link addresses of osGetCount's callers to replace, in any fragment (fragment id = link address bits 20-27
 // minus 0x10, as the game's Fragment_Load calls). The index is the stream key, as the port's Port_XcheckOsGetCount fn.
 // The COM's pre-battle reseeds of the resident LCG: its team pick (fragment81 func_84302148) and its order and lead
@@ -267,7 +273,18 @@ constexpr u32 kChooseAction = 0x84134098;    // func_84134098(side): the engine 
 struct Caller { u32 from, to; const char* name; };
 const Caller kCallers[] = { { kInitState, kInitStateEnd, "Battle_InitState" },
                             { 0x842033EC, 0x84203440, "func_842033EC" },
-                            { 0x84302148, 0x84302280, "func_84302148" } };
+                            { 0x84302148, 0x84302280, "func_84302148" },
+                            { 0x8AB04210, 0x8AB04AE4, "func_8AB04210" } }; // Pokémon Quiz's setup (fragment45): its
+                                                                             // question order's LCG seed
+// Mini-games: callers that seed the resident LCG (func_80035700) from osGetTime(); with a seed, func_80035700 gets a
+// splitmix64 value instead (stream index 4 on, as the port's Port_XcheckOsGetCount fn). And both generators restart
+// when a mini-game's own fragment (ids 0x50-0x5B, link 0x86000000-0x86BFFFFF) is mapped, as the port's
+// Port_XcheckFragmentMapped.
+constexpr u32 kLcgSeed = 0x80035700; // func_80035700(seed): main code
+const Caller kSeedCallers[] = { { 0x87E01424, 0x87E015C0, "func_87E01424" },   // the Mini-Game Park select screen
+                                { 0x86202AC4, 0x86202C14, "func_86202AC4" },   // Furret's Frolic
+                                { 0x86405CB4, 0x86405E08, "func_86405CB4" } }; // Rampage Rolling
+constexpr u32 kSeedStream0 = 4;
 
 // ---- sync points (script "sync <frame> <event>", tools/screen_diff sync:<event>) ----
 // The script's frames are route frames: they follow VI frames, except that at each sync point's frame they wait until
@@ -282,6 +299,7 @@ bool gSyncSeen = false;
 FILE* gSyncLog = nullptr;
 
 bool gForce = false;
+bool gHit = false; // ARES_REF_HIT
 u32 gSeed = 0, gBase = 0, gBaseSize = 0;
 FILE* gOut = nullptr;
 u64 gFrame = 0;
@@ -383,6 +401,7 @@ void unplace();
 // those addresses (battle-engine link addresses are relocated), one line "K <frame> <addr> ra=<ra> sp=<sp> a0..a3
 // [<off>=<word at sp+off>...]" (when does a function run, what does it get). ARES_REF_PEEK_AT=@<file>: the list from a
 // file (one per line); with ARES_REF_PEEK_CHANGED=1 a line is written only when the words differ from the last line's.
+// ARES_REF_PEEK_FRAMES=<first>-<last> limits the lines to those route frames (for calls made many times a frame).
 // Besides sp offsets, an item can be an absolute address (0x8xxxxxxx) or "a<off>": the word at a0 + off.
 FILE* gPeekLog = nullptr;
 struct Peek { u32 link; std::vector<long long> offs; };
@@ -390,6 +409,7 @@ const long long kPeekA0 = 1LL << 40;
 std::vector<Peek> gPeeks;
 bool gPeekChanged = false;
 std::vector<u32> gPeekLast;
+u64 gPeekFirst = 0, gPeekLastFrame = ~0ull;
 bool inBattle(u32 link) { return link >= kLinkBase && link < kLinkBase + 0x100000; }
 u32 peekAddress(u32 link) { return inBattle(link) ? rt(link) : link; }
 u32 peekWord(long long o, u32 sp) {
@@ -421,9 +441,13 @@ bool hook(u32 address) {
         u32 id = cpu.ipu.r[4].u32, vaddr = cpu.ipu.r[5].u32, size = cpu.ipu.r[6].u32;
         if (id == kBattleId) place(vaddr, size);
         else if (gBase && vaddr < gBase + gBaseSize && gBase < vaddr + size) unplace(); // other code over the old place
+        if (gForce && id >= 0x50 && id <= 0x5B) {
+            restartEffects();
+            if (gOut) fprintf(gOut, "G %u frame=%llu\n", id, (unsigned long long)gFrame), fflush(gOut);
+        }
         return false;
     }
-    if (gPeekLog) {
+    if (gPeekLog && gFrame >= gPeekFirst && gFrame <= gPeekLastFrame) {
         for (auto& pk : gPeeks) {
             if (address != peekAddress(pk.link)) continue;
             u32 sp = (u32)cpu.ipu.r[29].u64;
@@ -460,6 +484,20 @@ bool hook(u32 address) {
         }
         return false;
     }
+    if (gForce && address == kLcgSeed) {
+        u32 ra = (u32)cpu.ipu.r[31].u64;
+        for (u32 i = 0; i < sizeof kSeedCallers / sizeof kSeedCallers[0]; i++) {
+            u32 from = rtAny(kSeedCallers[i].from);
+            if (!from || ra < from || ra >= from + (kSeedCallers[i].to - kSeedCallers[i].from)) continue;
+            restartEffects();
+            u32 key = (kSeedStream0 + i) << 16, k = gCalls[key]++;
+            u32 v = streamValue(gSeed, key, k);
+            if (gOut) fprintf(gOut, "R %s %u 0 %u frame=%llu\n", kSeedCallers[i].name, k, v, (unsigned long long)gFrame), fflush(gOut);
+            cpu.ipu.r[4].u64 = (u64)(s64)(s32)v;
+            return false;
+        }
+        return false;
+    }
     if (!gBase) return false;
     if (address == rt(kInitState)) { // a battle starts (as the port's Port_XcheckBattleStart)
         gCalls.clear();
@@ -485,6 +523,11 @@ bool hook(u32 address) {
         if (gOut) fprintf(gOut, "A side=%d frame=%llu\n", side1 ? 1 : 2, (unsigned long long)gFrame), fflush(gOut);
         return false;
     }
+    if (address == rt(kAccuracyRolled)) {
+        if (gOut) fprintf(gOut, "H %u frame=%llu\n", cpu.ipu.r[2].u32, (unsigned long long)gFrame), fflush(gOut);
+        cpu.ipu.r[2].u64 = 0;
+        return false;
+    }
     if (address == rt(kChooseAction)) {
         if (cpu.ipu.r[4].u32 == 0) syncEvent("cmd");
         return false;
@@ -497,8 +540,10 @@ void setHooks() {
     cpu.hostHooks.addresses = { kSetFragmentMap };
     if (gBase) {
         for (u32 a : { rt(kInitState), rt(kCopyActiveRow), rt(kSetCallbacks), rt(kChooseAction) }) cpu.hostHooks.addresses.push_back(a);
+        if (gHit) cpu.hostHooks.addresses.push_back(rt(kAccuracyRolled));
     }
     if (gForce) cpu.hostHooks.addresses.push_back(kOsGetCount); // main code: also the COM's pre-battle reseeds
+    if (gForce) cpu.hostHooks.addresses.push_back(kLcgSeed);    // main code: the mini-games' osGetTime() seeds
     for (auto& pk : gPeeks) if (gBase || !inBattle(pk.link)) cpu.hostHooks.addresses.push_back(peekAddress(pk.link));
     std::sort(cpu.hostHooks.addresses.begin(), cpu.hostHooks.addresses.end());
     cpu.hostHooks.addresses.erase(std::unique(cpu.hostHooks.addresses.begin(), cpu.hostHooks.addresses.end()),
@@ -547,6 +592,10 @@ void init() {
             for (char& c : at) if (c == '\n' || c == ' ') c = ',';
         }
         gPeekChanged = getenv("ARES_REF_PEEK_CHANGED") != nullptr;
+        if (const char* r = getenv("ARES_REF_PEEK_FRAMES")) {
+            gPeekFirst = strtoull(r, nullptr, 10);
+            if (const char* dash = strchr(r, '-')) gPeekLastFrame = strtoull(dash + 1, nullptr, 10);
+        }
         std::stringstream all(at);
         std::string item;
         while (std::getline(all, item, ',')) {
@@ -561,7 +610,8 @@ void init() {
             gPeeks.push_back(pk);
         }
     }
-    if (!rng && gSync.empty() && !gPeekLog && gMoves[0].empty() && gMoves[1].empty()) return;
+    if (const char* h = getenv("ARES_REF_HIT")) gHit = *h && *h != '0';
+    if (!rng && gSync.empty() && !gPeekLog && gMoves[0].empty() && gMoves[1].empty() && !gHit) return;
     gForce = rng != nullptr;
     if (rng) gSeed = (u32)strtoul(rng, nullptr, 0);
     if (const char* out = getenv("ARES_REF_XCHECK")) gOut = fopen(out, "w");
@@ -574,7 +624,7 @@ void init() {
 }
 } // namespace xcheck
 
-struct Hold { uint64_t from, to; uint32_t buttons; };
+struct Hold { uint64_t from, to; uint32_t buttons; int pad = 0; }; // pad: controller port - 1
 struct Fill { uint64_t from, to; uint32_t addr, bytes; uint16_t value; };
 struct Action { std::string kind, arg; uint64_t n; };
 struct Window { uint64_t from, to; std::string dir; };
@@ -606,7 +656,13 @@ static int realMain(int argc, char** argv) {
             std::stringstream ss(line);
             std::string cmd;
             if (!(ss >> cmd) || cmd[0] == '#') continue;
-            if (cmd == "hold") { Hold h; std::string b; ss >> h.from >> h.to >> b; h.buttons = parseButtons(b); holds.push_back(h); }
+            if (cmd == "hold") {
+                Hold h; std::string b; int pad = 1;
+                ss >> h.from >> h.to >> b;
+                if (ss >> pad && pad >= 1 && pad <= 4) h.pad = pad - 1;
+                h.buttons = parseButtons(b);
+                holds.push_back(h);
+            }
             else if (cmd == "tap") { Hold h; std::string b; ss >> h.from >> b; h.to = h.from + 1; h.buttons = parseButtons(b); holds.push_back(h); }
             else if (cmd == "shot" || cmd == "save" || cmd == "dump") { Action a; a.kind = cmd; ss >> a.n >> a.arg; actions.insert({ a.n, a }); }
             else if (cmd == "fill") { Fill f; std::string a, v; ss >> f.from >> f.to >> a >> f.bytes >> v; f.addr = std::stoul(a, nullptr, 16) & 0x7fffff; f.value = (uint16_t)std::stoul(v, nullptr, 16); fills.push_back(f); }
@@ -670,6 +726,12 @@ static int realMain(int argc, char** argv) {
     }
     if (auto port = root->find<Node::Port>("Cartridge Slot")) { port->allocate(); port->connect(); }
     if (auto port = root->find<Node::Port>("Controller Port 1")) { port->allocate("Gamepad"); port->connect(); }
+    // ARES_REF_PADS=<n>: controllers 2 to n plugged in too (routes that press on them)
+    if (const char* pads = getenv("ARES_REF_PADS")) {
+        for (int i = 2; i <= atoi(pads) && i <= 4; i++) {
+            if (auto port = root->find<Node::Port>(string{ "Controller Port ", i })) { port->allocate("Gamepad"); port->connect(); }
+        }
+    }
     // ARES_REF_GBROM=<file.gb> (+ ARES_REF_GBSAV=<file.sav>, ARES_REF_GBBOARD=MBC5): a Transfer Pak with that cartridge
     // in controller 1 (needs ares built with the Game Boy core: ARES_CORES="n64;gb")
     if (const char* gbrom = getenv("ARES_REF_GBROM")) {
@@ -731,11 +793,11 @@ static int realMain(int argc, char** argv) {
         if (endFrame && frame > endFrame) break;
         const bool fresh = frame != lastFrame; // (while waiting at a sync point the route frame stays put)
         lastFrame = frame;
-        uint32_t b = 0;
+        uint32_t b[4] = {};
         for (auto& h : holds) {
-            if (frame >= h.from && frame <= h.to) b |= h.buttons;
+            if (frame >= h.from && frame <= h.to) b[h.pad] |= h.buttons;
         }
-        gButtons = b;
+        for (int i = 0; i < 4; i++) gButtons[i] = b[i];
         for (auto& f : fills) {
             if (frame < f.from || frame > f.to) continue;
             auto& ram = Nintendo64::rdram.ram;

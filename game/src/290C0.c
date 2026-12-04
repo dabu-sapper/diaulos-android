@@ -1,6 +1,6 @@
 #include "229E0.h"
 #include "290C0.h"
-#include "186C0.h"
+#include "audio_functions.h"
 #include "26CC0.h"
 #include "638E0.h"
 #include "63CF0.h"
@@ -382,17 +382,17 @@ void func_80028CA8_padding(void) {}
 
 void func_80028CA8_padding2(void) {}
 
-s32 func_80028CE8(void *arg0, s32 arg1) {
+void *func_80028CE8(void *arg0, s32 arg1) { // PORT: returns the node pointer (was s32)
     struct Node { u32 a; u32 b; struct Node *next; };
     struct Root { u32 a; struct Node *next; };
     struct Node *node = ((struct Root *)arg0)->next;
     s32 i = 0;
     while (i != arg1) {
-        if (node->next == 0) return (s32)node;
+        if (node->next == 0) return node;
         node = node->next;
         i++;
     }
-    return (s32)node;
+    return node;
 }
 
 /* mkdraft:func_80028D9C begin */
