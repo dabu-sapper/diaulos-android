@@ -24,19 +24,7 @@ typedef struct {
 
 // unk_func_87F0328C / unk_func_87F0339C: now MinigameTwinkle and MinigameTwinklePool (fragment64_shared.h)
 
-typedef struct unk_func_87F04018 {
-    f32 unk_00;
-    s32 unk_04;
-    void *unk_08;
-    u8 unk_0C;
-    u8 unk_0D;
-    u16 unk_0E;
-    Color_RGBA8 environment;
-    f32 unk_14;
-    f32 unk_18;
-    u16 unk_1C;
-    u8 unk_1E[2];
-} unk_func_87F04018;
+// unk_func_87F04018: now MinigameFx (fragment64_shared.h)
 
 typedef struct {
     s8 unk0;
@@ -360,9 +348,9 @@ void func_87F03700(void *arg0, s32 arg1);
 s32 func_87F03730(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 void func_87F039F0(s32 arg0, s32 arg1);
 void func_87F03B8C(F2684State *arg0);
-void func_87F03BB0(u8 *arg0, s32 arg1);
-void func_87F03EDC(u8 *arg0, u8 *arg1);
-u8 * func_87F03F38(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
+void func_87F03BB0(MinigameFxPool *arg0, s32 arg1);
+void func_87F03EDC(MinigameModelSlot *arg0, MinigameFx *arg1);
+MinigameModelSlot *func_87F03F38(MinigameFxPool *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
 void func_87F04018(s32 arg0, s32 arg1);
 s32 func_87F04260(s32 arg0, s32 arg1);
 s32 func_87F042D0(s32 arg0, s32 arg1);
@@ -480,7 +468,7 @@ void func_87F02CE0(void *arg0, struct MinigameTwinklePool *arg1, s32 arg2);
 s32 func_87F02F00(s32 arg0, S1_GraphNode *arg1);
 void func_87F034F0(void *arg0, u8 *arg1, s32 arg2);
 u8 * func_87F03884(u8 *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4, f32 arg5, s16 arg6, f32 arg7, s32 arg8);
-s32 func_87F03D9C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
+s32 func_87F03D9C(s32 arg0, S1_GraphNode *arg1);
 s32 func_87F056E0(void *arg0, s32 arg1);
 void func_87F057EC(void *arg0, s32 arg1, s32 arg2);
 void func_87F05954(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
