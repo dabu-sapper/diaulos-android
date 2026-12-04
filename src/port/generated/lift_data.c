@@ -5471,7 +5471,7 @@ const LiftType gLiftTypes[] = {
     { 128, 128, 101, 1 }, // ar:GbNoiseEntry@325D0.h:42[16]
     { 8, 8, 102, 2 }, // r:GbNoiseEntry@325D0.h:42
     { 4, 8, 104, 1 }, // fp
-    { 6, 6, 105, 2 }, // r:struct Func80034E5CRecord@229E0.h:796
+    { 6, 6, 105, 2 }, // r:struct Func80034E5CRecord@229E0.h:798
     { 56, 64, 107, 5 }, // r:struct AudioSpec@audio_lib.h:700
     { 24, 24, 112, 4 }, // r:struct ReverbSettings@audio_lib.h:562
     { 12, 12, 116, 1 }, // r:struct Vec3f@math.h:8
@@ -5499,7 +5499,7 @@ const LiftType gLiftTypes[] = {
     { 4, 8, 248, 1 }, // p:r:struct unk_func_800384C0@geo.h:405
     { 48, 80, 249, 11 }, // r:struct unk_func_800384C0@geo.h:405
     { 44, 44, 260, 1 }, // as4s[11]
-    { 16, 16, 261, 1 }, // r:struct S1_arg1_func_81407874_014_000_010@229E0.h:1379
+    { 16, 16, 261, 1 }, // r:struct S1_arg1_func_81407874_014_000_010@229E0.h:1381
     { 512, 512, 262, 1 }, // as2u[256]
     { 4, 8, 263, 1 }, // p:s1s
     { 2, 2, 264, 1 }, // as1u[2]
@@ -5568,11 +5568,11 @@ const LiftType gLiftTypes[] = {
     { 4, 8, 1088, 1 }, // p:r:struct SoundFont@audio_lib.h:204
     { 4, 8, 1089, 1 }, // p:f4
     { 4, 8, 1090, 1 }, // p:r:struct OSMesgQueue@message.h:47
-    { 104, 184, 1091, 22 }, // r:AudioThreadTaskBuffer@229E0.h:840
+    { 104, 184, 1091, 22 }, // r:AudioThreadTaskBuffer@229E0.h:842
     { 388, 388, 1113, 2 }, // r:SceneScaleStack@geo.h:473
-    { 24, 40, 1115, 4 }, // r:SceneMaterialParameters@229E0.h:1430
-    { 40, 72, 1119, 9 }, // r:struct SceneMaterialState@229E0.h:1405
-    { 4, 8, 1128, 1 }, // p:r:struct SceneMaterialState@229E0.h:1405
+    { 24, 40, 1115, 4 }, // r:SceneMaterialParameters@229E0.h:1432
+    { 40, 72, 1119, 9 }, // r:struct SceneMaterialState@229E0.h:1407
+    { 4, 8, 1128, 1 }, // p:r:struct SceneMaterialState@229E0.h:1407
     { 24, 48, 1129, 7 }, // r:struct S1_unk_D_800ABCC0@geo.h:187
     { 10, 10, 1136, 2 }, // r:struct S1_unk_D_800ABCC0_008@geo.h:178
     { 4, 8, 1138, 1 }, // p:r:struct S1_MainPoolState@structs.h:65
