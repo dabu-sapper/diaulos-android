@@ -1081,7 +1081,8 @@ extern void func_87F024CC(void);
 
 
 
-extern s32 func_87F04314(s16,s8,s8,const char *,s8,s8,s8,s8,s8,void *,void *,void *);
+extern s32 func_87F04314(s16 bank, s8 labelColumn, s8 labelRow, const char *label, s8 column, s8 row, s8 kind, s8 width,
+                  s8 decimals, void *value, void *min, void *max);
 
 
 extern void func_87F00688(void);
