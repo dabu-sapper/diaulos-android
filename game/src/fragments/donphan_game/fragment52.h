@@ -3,6 +3,10 @@
 
 #include "global.h"
 #include "geo.h"
+#include "fragment64_shared.h"
+#include "72C30.h"
+#include "fragments/minigame_shared_library/fragment64.h"
+#include <stddef.h>
 
 typedef struct {
     u8 pad[0x18];
@@ -10,17 +14,6 @@ typedef struct {
     u8 pad_1C[0x2C];
     f32 unk_48;
 } unk_func_864013A8;
-
-typedef struct {
-    f32 unk_00;
-} unk_D_86416C00;
-
-struct Func86405CB4State {
-    u8 pad0[0xCDFC];
-    s32 unk_CDFC;
-    u8 pad1[0xCEAC - 0xCE00];
-    s32 unk_CEAC;
-};
 
 typedef struct unk_func_86407290_1 {
     f32 unk_00;
@@ -57,71 +50,84 @@ typedef struct {
     s32 f60;
 } POSE;
 
-typedef struct unk_func_864079AC {
-    u8 unk_00[0xC];
-    u32 unk_0C_flag : 1;
-} unk_func_864079AC;
-
-typedef struct F52Group {
-    /* 0x00 */ s32 count;
-    /* 0x04 */ u8 rest[0x10];
-} F52Group;
-
 typedef struct F52RelatedState {
     u8 pad00[0x20];
     /* 0x20 */ s32 state20;
 } F52RelatedState;
 
-typedef struct F52Item {
-    u8 pad00[0x20];
-    /* 0x20 */ F52RelatedState* related;
-    u8 pad24[0x1C];
-    /* 0x40 */ s16 angles[3];
-    u8 pad46[2];
-    /* 0x48 */ f32 position[3];
-    /* 0x54 */ f32 scale[3];
-    u8 pad60[0x12C];
-} F52Item;
-
-typedef struct F52State {
-    u8 pad00[0x7B0];
-    /* 0x07B0 */ void* graph;
-    u8 pad7B4[0xA754];
-    /* 0xAF08 */ F52Group group;
-    /* 0xAF1C */ F52Item items[4];
-    /* 0xB54C */ Gfx* displayList;
-} F52State;
-
-typedef struct F52Node {
-    u8 pad00[0x14];
-    /* 0x14 */ F52Item* source;
-    u8 pad18[8];
-    /* 0x20 */ s16 angle;
-    u8 pad22[2];
-    /* 0x24 */ f32 position[3];
-    /* 0x30 */ f32 scale[3];
-} F52Node;
-
-typedef struct { u8 pad[0xCEB8]; s32 a,b,c,d; } BE0State;
-
-typedef struct unk_func_86409280_item {
-    /* 0x000 */ u8 unk_000[0x38];
-    /* 0x038 */ void *unk_038;
-    /* 0x03C */ u8 unk_03C[0x150];
-} unk_func_86409280_item;
-
-typedef struct unk_func_86409280_record {
-    /* 0x00 */ u8 unk_00[8];
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ u8 unk_0C[4];
-} unk_func_86409280_record;
+/* PORT: the twelve-slot pool func_86409280 builds (0xB554 in the state; the slots draw texture 384): each slot's data
+ * points at its record. 0x1368 bytes on the N64. */
+typedef struct DonphanRecord12 {
+    /* 0x00 */ s32 index;                  // 0-2, the slot's place in the trio func_8640912C makes; func_864094BC matches it
+    /* 0x04 */ u32 flags;
+    /* 0x08 */ Gfx *displayList;
+    /* 0x0C */ MinigameModelSlot *owner;   // the player's slot it belongs to
+} DonphanRecord12;
 
 typedef struct unk_func_86409280 {
-    /* 0x0000 */ u8 unk_0000[0x14];
-    /* 0x0014 */ unk_func_86409280_item unk_0014[12];
-    /* 0x12A4 */ unk_func_86409280_record unk_12A4[12];
-    /* 0x1364 */ s32 unk_1364;
+    /* 0x00 */ F2684State pool;
+    /* 0x14 */ MinigameModelSlot slots[12];
+    DonphanRecord12 records[12];
+    void *geo;                // process_geo_layout(D_86409840)
 } unk_func_86409280;
+
+/* PORT: Rampage Rolling's state (D_86409CB8; D_86416C00 points at it), as a host struct. The N64 block was 0xCEC8 bytes
+ * of raw fields; the names mark where each member started (the N64 offset is in the comment). Scalars at the head keep
+ * their N64 offsets (head[]): 0 / 4 / 8 are the camera constants func_86407610 sets, 0xC bit 31 the camera-debug toggle,
+ * 0x10 the game state, 0x14.. the camera pose (POSE / unk_func_86407290), 0x68 the state after the wind-down. */
+typedef struct DonphanGame {
+    union {
+        u8 head[0x6C];
+        struct {
+            /* 0x00 */ f32 unk_00;               // func_86407610: D_86409C38 / frame rate (the arena's half-width)
+            /* 0x04 */ f32 unk_04;               // 51 / frame rate
+            /* 0x08 */ s32 unk_08;               // 9
+            /* 0x0C */ u32 cameraFlags;          // bit 31: the camera debug toggle (func_864079AC)
+            /* 0x10 */ s32 state;
+            u8 pad14[0x68 - 0x14];
+            /* 0x68 */ s32 nextState;            // the state after the wind-down (8)
+        };
+    };
+    /* 0x6C */ void *geo;                   // process_geo_layout(D_86409734)
+    /* 0x70 */ MinigameSession *session;
+    /* 0x74 */ MinigamePlayerGlow glow;     // func_87F0D48C
+    /* 0x9C */ FadeTimer fade;              // func_87F0C650..
+    /* 0xA8 */ MinigameInstructions instructions;
+    /* 0xE0 */ F2684State pool0;            // func_87F0252C(D_87F15B70, ..): the four players' marks
+    /* 0xF4 */ MinigameModelSlot slots0[4];
+    /* 0x724 */ Fragment64PanelState panel; // func_87F09EBC
+    /* 0x788 */ void *tintA[4];             // func_8004E018(pool, 0x6C, 0, tint) per player
+    /* 0x798 */ void *tintB[4];             // func_8004E018(pool, 0x6C, 1, tint)
+    /* 0x7A8 */ void *model7A8;             // func_8004DF38(pool, 0x71, 0)
+    /* 0x7AC */ void *model7AC;             // func_8004DF38(pool, 0x71, 1)
+    /* 0x7B0 */ void *graph;
+    /* 0x7B4 */ void *geo7B4;               // process_geo_layout(D_86409928)
+    /* 0x7B8 */ void *geo7B8;               // process_geo_layout(D_8640995C)
+    /* 0x7BC */ F2684State pool1;           // the four players
+    /* 0x7D0 */ MinigameModelSlot slots1[4];
+    /* 0xE00 */ F2684State pool2;
+    /* 0xE14 */ MinigameModelSlot slots2[24];
+    /* 0x3334 */ F2684State pool3;
+    /* 0x3348 */ MinigameModelSlot slots3[0x50];
+    /* 0xAF08 */ F2684State pool4;
+    /* 0xAF1C */ MinigameModelSlot items[4];
+    /* 0xB54C */ Gfx *shadowDisplayList;    // func_87F08E3C(func_8004C990(0x133, 0), 0x0F000000): the shadows (func_86407BF0)
+    /* 0xB550 */ Gfx *displayList;          // func_87F08E3C(func_8004C990(0x96, ..), 0x0F000000)
+    /* 0xB554 */ unk_func_86409280 pool5;
+    /* 0xC8BC */ S1_unk_D_86002F58_004_000 objA;
+    /* 0xCA24 */ S1_unk_D_86002F58_004_000 objB;
+    /* 0xCB8C */ u8 records[4][0x5C];       // slots1[k].data
+    /* 0xCCFC */ u8 tiles[6][0x20];         // slots2[4n + m].data = tiles[n] + 8 * m
+    /* 0xCDBC */ MinigamePlayerBadgePool badges; // func_87F029B8
+    /* 0xCDDC */ MinigameTwinklePool twinkle;
+    /* 0xCDFC */ u8 *leader;               // the record of the player in front (func_864033AC): its counter at +0xC is the menu node count
+    /* 0xCE00 */ u8 tail[0xCEAC - 0xCE00];  // eased tiles (0x20 apart from 0xC) and the fade colours at 0..8
+    /* 0xCEAC */ s32 counter;
+    /* 0xCEB0 */ s32 phase;
+    /* 0xCEB4 */ s32 result;                // returned by the fragment entry
+    /* 0xCEB8 */ s32 unk_CEB8[4];           // func_8640... (BE0State a b c d)
+    /* 0xCEC8 */ f32 matrix[16];            // func_87C03B60's projection
+} DonphanGame;
 
 /* Function prototypes */
 void func_86400020(void);
@@ -133,28 +139,28 @@ void func_864007B8(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 void func_86400804(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, s32 arg7);
 void func_864009D4(void);
 void func_864012A0_padding(void);
-void func_864013A8(u8 *arg0, unk_func_864013A8 *arg1, u8 *arg2);
+void func_864013A8(MinigameModelSlot *arg0, unk_func_864013A8 *arg1, u8 *arg2);
 void func_86401550(void);
-void func_864018B0(u8 *arg0, u8 *arg1);
-void func_86401920(void *arg0, void *arg1);
+void func_864018B0(MinigameModelSlot *arg0, u8 *arg1);
+void func_86401920(MinigameModelSlot *arg0, MinigameModelSlot *arg1);
 void func_86401D1C(void);
-void func_86401DBC(void *arg0, void *arg1, f32 arg2);
-s32 func_86401F60(void *arg0);
-void func_86402304(u8 *arg0);
-s32 func_864028B8(u8 *arg0, u8 *arg1, u16 *arg2);
-void func_86402A2C(u8 *arg0);
-void func_86402B1C(u8 *arg0, u16 arg1);
+void func_86401DBC(MinigameModelSlot *arg0, u8 *arg1, f32 arg2);
+s32 func_86401F60(MinigameModelSlot *arg0);
+void func_86402304(MinigameModelSlot *arg0);
+s32 func_864028B8(MinigameModelSlot *arg0, u8 *arg1, u16 *arg2);
+void func_86402A2C(MinigameModelSlot *arg0);
+void func_86402B1C(MinigameModelSlot *arg0, u16 arg1);
 void func_864033AC(void);
 void func_86403550(u8 *arg0);
-f32 func_8640377C(void *arg0, void *arg1);
+f32 func_8640377C(MinigameModelSlot *arg0, void *arg1);
 s32 func_864037C0(void *arg0, u8 *arg1, f32 arg2, f32 *arg3, f32 *arg4, void *arg5, f32 arg6);
-f32 func_86403B3C(u8 *arg0, void *arg1, f32 arg2, f32 *arg3, void *arg4);
+f32 func_86403B3C(MinigameModelSlot *arg0, void *arg1, f32 arg2, f32 *arg3, void *arg4);
 s32 func_86403CB4();
-u16 func_86403F5C(u8 *arg0);
+u16 func_86403F5C(MinigameModelSlot *arg0);
 f32 func_86404724(void);
-s32 func_86404824(u8 *arg0);
-void func_86404A0C(u8 *arg0);
-void func_86404D48(u8 *arg0, u8 *arg1);
+s32 func_86404824(MinigameModelSlot *arg0);
+void func_86404A0C(MinigameModelSlot *arg0);
+void func_86404D48(MinigameModelSlot *arg0, u8 *arg1);
 void func_86405138(void);
 void func_86405778(void);
 void func_864057E0(void);
@@ -169,7 +175,7 @@ void func_864066B4(void);
 void func_86406710(void);
 void func_864068A4(void);
 void func_864069DC(void);
-s32 func_86406CF8(s32 arg0, s32 arg1);
+s32 func_86406CF8(s32 arg0, MinigameSession *arg1);
 void func_86407034(void);
 void func_8640708C(void);
 s32 func_864073B0(s32 arg0, void *arg1);
@@ -178,7 +184,7 @@ void func_86407A54(void);
 void func_86407AA0(void);
 void func_86407B54(void);
 void func_86407BF0(s32 kind, s32 unused);
-void func_86407CE0(s32 kind, F52Node* node);
+void func_86407CE0(s32 kind, S1_unk_D_86002F58_004_000* node);
 void func_86407E00(u8 *arg0, f32 arg1, f32 arg2);
 void func_86407E2C(u8 *arg0, f32 arg1, f32 arg2, s32 arg3);
 void func_86407E58(u8 *arg0);
@@ -209,7 +215,18 @@ void func_86408CA0(s32 arg0, s32 arg1);
 void func_86408D4C(void);
 
 
-extern u8 D_86409C70[];
+/* PORT: the three graph containers GeoNode_CreateContainer fills (0x18 bytes each on the N64), host-sized */
+extern S1_GraphNode D_86409C70[1];
+extern S1_GraphNode D_86409C88[1];
+extern S1_GraphNode D_86409CA0[1];
 
-extern unk_D_86416C00 *D_86416C00;
+extern DonphanGame *D_86416C00;
+extern DonphanGame D_86409CB8;
+
+/* prototypes the .c files rely on */
+void func_86409280(unk_func_86409280 *arg0, void *arg1);
+void func_86409378(unk_func_86409280 *arg0, MinigameModelSlot *arg1, s32 arg2);
+void func_864094BC(unk_func_86409280 *arg0, MinigameModelSlot *arg1, s32 arg2);
+void func_8640912C(unk_func_86409280 *arg0, MinigameModelSlot *arg1);
+void func_86407D58(void *argument);
 #endif // _FRAGMENT52_H_
