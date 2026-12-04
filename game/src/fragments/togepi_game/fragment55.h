@@ -6,22 +6,22 @@
 
 typedef struct {
     s32 mode;
-    u8 unk04[0xC];
+    s32 unk04[3];
     s32 time;
-    u8 unk14[8];
+    s32 unk14[2];
     f32 unk1C;
     f32 unk20;
     f32 unk24;
     f32 unk28;
-    u8 unk2C[4];
+    s32 unk2C[1];
     s32 transition_mode;
-    u8 unk34[8];
+    s32 unk34[2];
     s32 animation_frame;
     s32 unk40;
-    u8 unk44[4];
+    s32 unk44[1];
     s32 exit_result;
     s32 unk4C;
-    u8 unk50[0x14];
+    s32 unk50[5];
     s32 unk64;
 } Stage55MainState;
 
