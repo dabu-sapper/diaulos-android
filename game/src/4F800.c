@@ -1,5 +1,4 @@
 #include "global.h"
-#include <stdlib.h>
 extern Gfx D_80097218[];
 #include "4F800.h"
 #include "44E70.h"
@@ -636,67 +635,13 @@ void func_8005053C(UiImageNode *arg0, u8 *arg1) {
     }
 }
 
-// PORT: an image-animation key list lifted from the ROM data is big-endian N64 words (flags, count, the address of the
-// entries); the cursor reads host fields (a pointer), so such a list is decoded once into a host copy.
-#define UI_ANIM_CACHE 128
-static struct {
-    const void *source;
-    unk_func_800505AC list;
-} sUiAnimCache[UI_ANIM_CACHE];
-static s32 sUiAnimCacheCount;
-static unk_func_800505AC *Ui_HostAnimationList(void *list) {
-    s32 i;
-    const u8 *source = list;
-    s32 raw;
-    u32 header;
-    u32 address;
-
-    if (list == NULL) {
-        return list;
-    }
-    raw = Port_VIsRaw(list);
-    // a list declared as u32 words was swapped to host order by the lifter: (flags << 16 | count), address, then
-    // (frames << 16 | value) words; one declared as bytes is still big-endian
-    address = raw ? Port_ReadBE32(source + 4) : *(const u32 *)(source + 4);
-    if ((address >> 28) != 8) {
-        return list; // not an N64 key list (a host one: used as is)
-    }
-    for (i = 0; i < sUiAnimCacheCount; i++) {
-        if (sUiAnimCache[i].source == list) {
-            return &sUiAnimCache[i].list;
-        }
-    }
-    if (sUiAnimCacheCount >= UI_ANIM_CACHE) {
-        return list;
-    }
-    header = raw ? Port_ReadBE32(source) : *(const u32 *)source;
-    sUiAnimCache[i].source = list;
-    sUiAnimCache[i].list.unk_00 = header >> 16;
-    sUiAnimCache[i].list.unk_02 = header & 0xFFFF;
-    {
-        const u8 *entries = func_80003240(address);
-        s32 n = sUiAnimCache[i].list.unk_02;
-        unk_func_800505AC_entry *out = malloc((n > 0 ? n : 1) * sizeof(*out));
-        s32 k;
-
-        for (k = 0; k < n; k++) {
-            u32 word = raw ? Port_ReadBE32(entries + k * 4) : *(const u32 *)(entries + k * 4);
-            out[k].unk_00 = word >> 16;
-            out[k].unk_02 = word & 0xFFFF;
-        }
-        sUiAnimCache[i].list.unk_04 = out;
-    }
-    sUiAnimCacheCount++;
-    return &sUiAnimCache[i].list;
-}
-
 void func_80050578(UiImageNode *arg0, void *arg1) {
     if (arg0 != NULL) {
         unk_func_80050528 *value = (unk_func_80050528 *)arg0->animation;
         if (value != NULL) {
             value->unk_00 = -1;
             value->unk_02 = 0;
-            value->unk_08 = Ui_HostAnimationList(arg1);
+            value->unk_08 = (unk_func_800505AC *)arg1;
         }
     }
 }

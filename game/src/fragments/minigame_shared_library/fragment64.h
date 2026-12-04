@@ -26,21 +26,7 @@ typedef struct {
 
 // unk_func_87F04018: now MinigameFx (fragment64_shared.h)
 
-typedef struct {
-    s8 unk0;
-    s8 unk1;
-    u8 unk2[2];
-    s32 unk4;
-    s8 unk8;
-    s8 unk9;
-    s8 unkA;
-    s8 unkB;
-    s8 unkC;
-    u8 unkD[3];
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-} Entry;
+// MinigameDebugParam, D_87F13BD8, D_87F11A00 and func_87F04314: fragment64_shared.h
 
 typedef struct F64TextureExtent { u16 width, height; } F64TextureExtent;
 
@@ -332,10 +318,12 @@ void func_87F0455C(void);
 void func_87F04894(void);
 void func_87F05204(Gfx **arg0);
 void func_87F05930(Gfx **arg0);
-void func_87F05BC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_87F05C0C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_87F05C50(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-void func_87F05C98(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void func_87F05BC8(Gfx **gfx, s32 x, s32 y, s32 value);
+void func_87F05C0C(Gfx **gfx, s32 x, s32 y, s32 value);
+void func_87F05C50(Gfx **gfx, s32 x, s32 y, s32 value, s32 width);
+void func_87F05C98(Gfx **gfx, s32 x, s32 y, s32 value, s32 width);
+void func_87F05CE0(Gfx **gfx, s32 x, s32 y, s32 value);
+void func_87F05D34(Gfx **gfx, s32 x, s32 y, f32 value, s32 decimals);
 void func_87F06094(f32 *arg0, u16 *arg1);
 void func_87F061D0(void);
 void func_87F061F0(void);
@@ -445,8 +433,8 @@ MinigameModelSlot *func_87F03884(F34F0Pool *arg0, s32 arg1, S1_unk_D_86002F58_00
 s32 func_87F03D9C(s32 arg0, S1_GraphNode *arg1);
 s32 func_87F056E0(void *arg0, s32 arg1);
 void func_87F057EC(void *arg0, s32 arg1, s32 arg2);
-void func_87F05954(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_87F05B88(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_87F05954(Gfx **gfx, s32 x, s32 y, const char *text);
+void func_87F05B88(Gfx **gfx, s32 x, s32 y, const char *text);
 void func_87F05FB0(f32 out[4][4], f32 basis[4][4], f32 *pos, u16 *angles, void *arg4);
 void func_87F06EAC(s32 arg0, struct MinigameInstructions *arg1, struct unk_D_801291E0 *arg2);
 void func_87F08C68(s8 *arg0, void *arg1);
