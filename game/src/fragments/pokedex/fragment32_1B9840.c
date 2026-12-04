@@ -25,7 +25,7 @@ void func_88308530(s32 x, s32 y, s32 code) {
     unk_func_88308530 *texture; // 0x54
     s32 pad;                    // FAKE: unused; only this seven-local set gives the 0x58-byte
                                 // frame, and with the pad removed the score is 82.
-    s32 pixels;
+    u8 *pixels; // PORT: a pointer (was s32)
     u16 width;
     s32 glyph;   // glyph index, spilled to 0x44 across the func_800459AC call
     s32 palette; // copy of `code`, then reused for func_800459AC's palette argument

@@ -1,4 +1,6 @@
 #include "global.h"
+#include "fragment30_globals.h"
+void func_88002720(s16 *arg0, u16 arg1, F29TextMask *arg2); // PORT: as defined in fragment29_168330.c
 #include "controller.h"
 #include "fragment31.h"
 #include "641E0.h"
@@ -7,7 +9,7 @@
 #include "fragment30_globals.h"
 
 
-extern void Input_SetRepeatController(s32);
+extern void Input_SetRepeatController(void *); // PORT: a pointer
 
 void func_882211D0(void) {
     Input_SetRepeatController(D_80087200);
@@ -19,16 +21,16 @@ extern void func_88001900();
 
 void func_882211F8(void) {
     func_88001900();
-    D_880068B4 = (*(s32 *)((u8 *)D_88234820 + 0x130));
-    D_88234748 = (*(s16 *)((u8 *)D_88234820 + 0x2C));
+    D_880068B4 = D_88234820->unk_130;
+    D_88234748 = D_88234820->menu.selected;
     Util_Free(D_88234820);
 }
 
 extern void func_88004990(u8, s32);
 void func_8822123C(s32 arg0) {
-    func_88004990(*(*(u8 **)((u8 *)D_88234820 + 0)), 0);
+    func_88004990(D_88234820->window->id, 0);
     D_880068B8 = 1;
-    (*(s32 *)((u8 *)D_88234820 + 0x130)) = arg0;
+    D_88234820->unk_130 = arg0;
 }
 
 
@@ -37,7 +39,6 @@ extern void LabPC_OpenMessageDialog(s8 *title, s16 x, s16 y, s32 style, u8 red, 
                                     u8 kind, s32 *done, s32 *cancel, s32 *extra, void (*callback)(void));
 // PORT: func_8004C54C is declared in port_types.h
 extern s8 *func_8004C8A0(void *, s32, s32, s32);
-extern void func_88002720(void *, u16, void *);
 extern void func_8821B980(u16, s32);
 extern s32 func_8821C0B0(void);
 extern void func_882206A0(s32);
@@ -53,7 +54,7 @@ void func_8822128C(void) {
     if (!D_889041B8) {
         if (D_80087200->buttonsPressed & A_BUTTON) {
             func_800226C0(92);
-            switch (D_88234820->unk_2C) {
+            switch (D_88234820->menu.selected) {
                 case 0:
                     func_8821C2F4();
                     if (D_882345F4[0x26] & 1) {
@@ -88,8 +89,8 @@ void func_8822128C(void) {
                 case 5:
                     if (D_882345F4[9] != 0) {
                         func_8004C54C(24, func_800635E0(D_882345F4[9]));
-                        LabPC_OpenMessageDialog(func_8004C8A0((u8 *)D_88234820 + 0xA5, 128, 37, 102), 380, 287,
-                                                4, 255, 170, 140, 2, 1, (s32 *)(*(u8 **)D_88234820 + 0x2C), NULL,
+                        LabPC_OpenMessageDialog(func_8004C8A0(D_88234820->message, 128, 37, 102), 380, 287,
+                                                4, 255, 170, 140, 2, 1, &D_88234820->window->window.updateEnabled, NULL,
                                                 (s32 *)func_88903B00, D_88000E4C);
                     } else {
                         func_8822123C(0);
@@ -113,21 +114,20 @@ void func_8822128C(void) {
             func_800226C0(72);
             func_8822123C(1);
         } else {
-            func_88002720((u8 *)D_88234820 + 0x2C, D_88234820->unk_10, (u8 *)D_88234820 + 0x30);
+            func_88002720(&D_88234820->menu.selected, D_88234820->menu.count, &D_88234820->menu.mask);
         }
     }
 }
 
 extern void LabPC_DrawSelectableTextList(void *, void *);
 void func_8822157C(void) {
-    LabPC_DrawSelectableTextList(*(void **)D_88234820, (u8 *)D_88234820 + 4);
+    LabPC_DrawSelectableTextList(D_88234820->window, &D_88234820->menu);
 }
 
 /* mkdraft:func_882215A8 begin */
 // PORT: Util_Malloc is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h
-extern u8 *func_88002AA8(u8 *node, s32 align, u8 **strings, u16 count, s32 font, s16 spacingX, s16 spacingY, s16 left, s16 right, s16 top, s16 bottom, s32 constrain, s16 selection, void *mask);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
-extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
+// PORT: func_88002AA8 is declared in fragment30_globals.h
 extern s32 func_8821B7E4(u8 arg0);
 
 
@@ -138,7 +138,7 @@ void func_882215A8(volatile u8 arg0, s16 arg1) {
     u8 col;
     s32 i;
     F31TextMask state = *(F31TextMask *)D_88006020;
-    D_88234820 = Util_Malloc(0x134);
+    D_88234820 = Util_Malloc(sizeof(*D_88234820)); // PORT: was 0x134
     if ((D_882345F4[0x26] & 1) != 0) {
         arg0 = 0xFD;
     }
@@ -153,7 +153,7 @@ void func_882215A8(volatile u8 arg0, s16 arg1) {
             a3 = 0x19;
         }
     }
-    D_88234820->unk_38 = func_8004C8A0(((u8 *)D_88234820) + 0x65, 0x40, 0x25, a3);
+    D_88234820->strings[0] = func_8004C8A0(D_88234820->name, 0x40, 0x25, a3);
 
     if (((D_882345F4[0x26] & 1) != 0) || (D_882345F4[8] == 0xFC)) {
         a3 = 0x1B;
@@ -166,13 +166,13 @@ void func_882215A8(volatile u8 arg0, s16 arg1) {
             a3 = 0x1B;
         }
     }
-    D_88234820->unk_3C = func_8004C874(0x25, a3);
+    D_88234820->strings[1] = func_8004C874(0x25, a3);
 
     for (i = 2; i < 9; i++) {
-        *((s32 *)((((u8 *)D_88234820) + 0x38) + (i * 4))) = func_8004C874(0x25, i + 0x1B);
+        D_88234820->strings[i] = func_8004C874(0x25, i + 0x1B);
     }
 
-    state.flags = ((u8 *)D_88234820) + 0x5C;
+    state.flags = D_88234820->flags;
     _bzero(state.flags, 9);
     if (D_882345F4[8] == 0xFC) {
         state.enabled = 1;
@@ -203,11 +203,11 @@ void func_882215A8(volatile u8 arg0, s16 arg1) {
         state.enabled = 1;
         state.flags[8] = 1;
     }
-    func_88002AA8(((u8 *)D_88234820) + 4, 0, ((u8 *)D_88234820) + 0x38, 9, 8, 1, 6, 15, 16, 13, 16, 2, D_88234748,
+    func_88002AA8(&D_88234820->menu, 0, D_88234820->strings, 9, 8, 1, 6, 15, 16, 13, 16, 2, D_88234748,
                   &state);
-    *(void **)D_88234820 = (void *)((func_88004804(((u8 *)D_88234820) + 4, 0, 0xA8, arg1, 0, 1, 0xDC, 0xDC, 0xB4,
+    D_88234820->window = &D_8800ED50[func_88004804(&D_88234820->menu, 0, 0xA8, arg1, 0, 1, 0xDC, 0xDC, 0xB4,
                                                     &func_8822128C, &func_8822157C, &func_882211D0, &func_882211F8, 0,
-                                                    0) * 0x4C) + (u8 *)D_8800ED50);
+                                                    0)];
     D_880068B4 = 0;
 }
 /* mkdraft:func_882215A8 end */

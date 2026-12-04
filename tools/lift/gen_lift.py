@@ -580,7 +580,8 @@ def main():
     # data the host defines in C that the lifted data points at (e.g. pointers initialized to a C-defined array)
     hdata = []
     for im in image_names:
-        for n, a in images[im]['defined'].items():
+        # provided symbols too: linker-script names (D_8800ECE0 = 0x8800ece0) the port C-owns
+        for n, a in list(images[im]['defined'].items()) + list(images[im].get('provided', {}).items()):
             if n in host_data and n not in host_funcs: hdata.append((a, n))
     hdata = sorted(dict(sorted(set(hdata), reverse=True)).items())
 

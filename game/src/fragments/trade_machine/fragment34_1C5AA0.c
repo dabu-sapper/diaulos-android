@@ -346,7 +346,7 @@ void func_88509290(void) {
         if (i == limit) break;
     } while (1);
     if (changed != 0) {
-        u8 *q = &D_88523148;
+        u8 *q = (u8 *)&D_88523148;
         Gfx_SetScissorRect(&D_800D0510, *(s16 *)(q + 0), *(s16 *)(q + 2), *(s16 *)(q + 4), *(s16 *)(q + 6));
     }
 }
@@ -585,8 +585,7 @@ void func_88509A38(void) {
             }
         }
     }
-    Gfx_SetScissorRect(&D_800D0510, *(s16 *)(&D_88523148 + 0), *(s16 *)(&D_88523148 + 2), *(s16 *)(&D_88523148 + 4),
-                  *(s16 *)(&D_88523148 + 6));
+    Gfx_SetScissorRect(&D_800D0510, D_88523148.x, D_88523148.y, D_88523148.w, D_88523148.h);
 }
 
 // The open evolution view: the species index, its party data and the view handle.
@@ -608,7 +607,7 @@ void func_88509EC8(void) {
     func_8850A0A0(0, 0, 0x280, 0x1E0);
     D_880068B8 = 1;
     if (D_885230F0.view != 0) {
-        func_8004D878((s32)(D_885230F0.species * 0xA960 + 8 + &D_8850D6D8), 0, (s32)D_885230F0.pokemon);
+        func_8004D878((u8 *)(D_885230F0.species * 0xA960 + 8 + &D_8850D6D8), 0, (u8 *)D_885230F0.pokemon); // PORT: pointers (were s32)
     }
 }
 
@@ -648,10 +647,10 @@ void func_88509F68(s16 arg0) {
 }
 
 void func_8850A0A0(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
-    (*(s16 *)((u8 *)(&D_88523148) + (0))) = arg0;
-    (*(s16 *)((u8 *)(&D_88523148) + (2))) = arg1;
-    (*(s16 *)((u8 *)(&D_88523148) + (4))) = arg2;
-    (*(s16 *)((u8 *)(&D_88523148) + (6))) = arg3;
+    D_88523148.x = arg0;
+    D_88523148.y = arg1;
+    D_88523148.w = arg2;
+    D_88523148.h = arg3;
 }
 
 // Close to Pokemon Stadium's TradeCable_SetSequenceState: states below 18 are stored in
@@ -1135,7 +1134,7 @@ void func_8850B980(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5) {
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_8850B2DC(u8 *, u8 *, s16, s16, f32, s16, s16, s16, u16, s16);
 void func_8850B9F4(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
-    s32 local[4];
+    void *local[4]; // PORT: was s32
     gSPDisplayList(D_800D0510++, D_8850D300);
     gDPSetPrimColor(D_800D0510++, 0, 0, 0x64, 0x64, 0xFF, arg6);
     local[0] = func_8004C990(0x148, 0);
@@ -1241,16 +1240,9 @@ void func_8850C514(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5)
   sp68 = step + ((step > 0.0f) ? (0.5f) : (-0.5f));
   step = (-1024.0f) / arg2;
   step = (0, ((step > 0.0f) ? (0.5f) : (-0.5f)));
-  {
-    Gfx *_g = (Gfx *) (D_800D0510++);
-    _g->words.w1 = (_g->words.w0 = 0xDE000000, (unsigned int) D_8850D380);
-  }
+  gSPDisplayList(D_800D0510++, D_8850D380); // PORT: was a hand-expanded GW with an (unsigned int) cast
   func_8004D1FC(tex);
-  {
-    Gfx *_g = D_800D0510++;
-    _g->words.w0 = 0xFD100000;
-    _g->words.w1 = *((u32 *) (((u8 *) ((u32) D_8852304C)) + 8));
-  }
+  gDPSetTextureImage(D_800D0510++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, D_8852304C->img_p); // PORT: was 0xFD100000 with the N64 +8 word
   {
     Gfx *_g = D_800D0510++;
     _g->words.w0 = 0xF5100100;
