@@ -1180,21 +1180,21 @@ extern s32 D_82407560;
 extern s32 D_82407564;
 extern s32 D_82407568;
 extern u8 D_82407570[];
-extern s32 D_82407830;
-extern s32 D_82407834;
-extern s32 D_82407838;
-extern s32 D_8240783C;
-extern s32 D_82407840;
-extern s32 D_82407844;
-extern s32 D_82407848;
-extern s32 D_8240784C;
-extern s32 D_82407850;
-extern s32 D_82407854;
-extern s32 D_82407858;
-extern s32 D_8240785C;
-extern s32 D_82407860;
-extern s32 D_82407864;
-extern s32 D_82407868;
+extern u8 *D_82407830; // PORT: a texture pointer (was s32), C-owned in fragment13_port_globals.c
+extern u8 *D_82407834; // PORT: a texture pointer (was s32), C-owned in fragment13_port_globals.c
+extern u8 *D_82407838; // PORT: a texture pointer (was s32), C-owned in fragment13_port_globals.c
+extern u8 *D_8240783C; // PORT: a texture pointer (was s32), C-owned in fragment13_port_globals.c
+extern u8 *D_82407840; // PORT: a texture pointer (was s32), C-owned in fragment13_port_globals.c
+extern u8 *D_82407844; // PORT: a texture pointer (was s32), C-owned in fragment13_port_globals.c
+extern u8 *D_82407848; // PORT: a texture pointer (was s32), C-owned in fragment13_port_globals.c
+extern u8 *D_8240784C; // PORT: a texture pointer (was s32), C-owned in fragment13_port_globals.c
+extern u8 *D_82407850; // PORT: a texture pointer (was s32), C-owned in fragment13_port_globals.c
+extern u8 *D_82407854; // PORT: a texture pointer (was s32), C-owned in fragment13_port_globals.c
+extern u8 *D_82407858; // PORT: a texture pointer (was s32), C-owned in fragment13_port_globals.c
+extern u8 *D_8240785C; // PORT: a texture pointer (was s32), C-owned in fragment13_port_globals.c
+extern u8 *D_82407860; // PORT: a texture pointer (was s32), C-owned in fragment13_port_globals.c
+extern u8 *D_82407864; // PORT: a texture pointer (was s32), C-owned in fragment13_port_globals.c
+extern u8 *D_82407868; // PORT: a texture pointer (was s32), C-owned in fragment13_port_globals.c
 extern u8 D_82407874[];
 extern u8 D_82407DE8;
 extern u8 D_82407DF0;
@@ -1226,9 +1226,9 @@ extern s32 D_82409284;
 extern s32 D_82409288;
 extern s32 D_824092B0;
 extern u8 D_824092EC[];
-extern u8 D_82409308;
+// PORT: D_82409308 is Fragment13RoomParts in fragments/my_room/fragment13.h
 extern s32 D_82409FB8;
-extern s32 D_82409FBC;
+extern void *D_82409FBC; // PORT: the room model root (was s32), C-owned in fragment13_port_globals.c
 extern u8 D_82409FC0[];
 extern void* D_8240AA68;
 extern u8 D_82500000[];

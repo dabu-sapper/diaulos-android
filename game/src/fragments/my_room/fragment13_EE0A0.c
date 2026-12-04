@@ -14,7 +14,7 @@ extern struct S1_unk_D_86002F58_004_000 *GeoNode_CreateModelPart(struct S1_MainP
 extern Vec3f D_82407350;
 extern Vec3s D_8240735C;
 extern Vec3f D_82407364;
-void func_82400020(u8 *arg0) {
+void func_82400020(Fragment13RoomParts *arg0) { // PORT: typed (were N64 byte offsets)
     s32 i;
     Vec3f position;
     Vec3s rotation;
@@ -24,27 +24,22 @@ void func_82400020(u8 *arg0) {
     rotation = D_8240735C;
     scale = D_82407364;
     for (i = 0; i < 8; i++) {
-        GeoNode_CreateModelPart(NULL, arg0 + i * 0x168, -1, &position, &rotation, &scale);
+        GeoNode_CreateModelPart(NULL, &arg0->parts[i], -1, &position, &rotation, &scale);
     }
-    *(s32 *)(arg0 + 0xCA8) = 0;
+    arg0->unk_CA8 = NULL;
 }
 
 // PORT: func_8003F018 is declared in port_types.h
-void func_82400108(s32 arg0) {
-    s32 var_s0;
-    s32 var_s1;
+void func_82400108(Fragment13RoomParts *arg0) { // PORT: typed (was an s32 walked by 0x168)
+    s32 i;
 
-    var_s0 = 0;
-    var_s1 = arg0;
-    do {
-        func_8003F018(var_s1);
-        var_s0 += 0x168;
-        var_s1 += 0x168;
-    } while (var_s0 != 0xB40);
+    for (i = 0; i < 8; i++) {
+        func_8003F018(&arg0->parts[i]);
+    }
 }
 
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-void func_82400154(u8 *arg0, s32 arg1, void *arg2, f32 arg3, s32 arg4, s16 arg5) {
+void func_82400154(u8 *arg0, void *arg1, void *arg2, f32 arg3, s32 arg4, s16 arg5) {
     struct Transform { u8 pad[0x24]; f32 v[6]; };
     Vec3f *src = (Vec3f *)arg2;
     struct Transform *dst = (struct Transform *)arg0;
@@ -58,9 +53,9 @@ void func_82400154(u8 *arg0, s32 arg1, void *arg2, f32 arg3, s32 arg4, s16 arg5)
 }
 
 /* mkdraft:func_824001C0 begin */
-extern u8 D_82407370[];
+// PORT: D_82407370 is declared in fragment13.h (eight host-layout spots)
 
-void func_824001C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void func_824001C0(Fragment13RoomParts *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) { // PORT: typed
     /* Declaration order is load-bearing: IDO 7.1 stores the 12-byte struct copy at
        sp+0x70 (target) when `scale` precedes `local` here, and at sp+0x74 when
        `local` is the first declaration. Both frames are -0x80. */
@@ -68,18 +63,18 @@ void func_824001C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     Unk12 local;
     s32 i;
     s32 cond;
-    s32 ret;
+    void *ret; // PORT: a model (was s32)
     s32 val;
-    s32 ca8;
+    u8 *ca8;
     s32 *p;
 
     local = *(Unk12 *)D_82408BC0;
 
     for (i = 0; i < 8; i++) {
-        func_8003F1DC(arg0 + i * 0x168);
+        func_8003F1DC(&arg0->parts[i]);
     }
-    ca8 = *(u8 **)(arg0 + 0xCA8);
-    if (ca8 != 0) {
+    ca8 = arg0->unk_CA8;
+    if (ca8 != NULL) {
         func_8003F1DC(ca8);
     }
 
@@ -89,41 +84,41 @@ void func_824001C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         val = *p;
         cond = (val >= 0);
         if (cond) {
-            cond = (val < *(u16 *)(D_82407370 + i * 0x3C + 0x3A));
+            cond = (val < D_82407370[i].count);
         }
         if (cond) {
-            ret = func_80071ADC(arg5, ((Rec12 *)*(u32 *)(D_82407370 + i * 0x3C + 0x34))[p[0]].a);
+            ret = func_80071ADC(arg5, ((Rec12 *)D_82407370[i].items)[p[0]].a);
         } else {
             ret = func_80071ADC(arg5, 1);
         }
-        if (*(u8 **)(arg0 + 0xCA8) && arg2 == i) {
+        if (arg0->unk_CA8 && arg2 == i) {
             if (cond) {
                 if (arg3 != 0 || arg4 == 0) {
-                    func_82400154((u8 *)((s32)arg0 + i * 0x168), ret, D_82407370 + i * 0x3C, scale, 1, 0);
+                    func_82400154((u8 *)&arg0->parts[i], ret, &D_82407370[i], scale, 1, 0);
                 } else {
-                    func_82400154(*(u8 **)(arg0 + 0xCA8), ret, D_82407370 + i * 0x3C, scale, 0, 1);
-                    *(s16 *)(*(u8 **)(arg0 + 0xCA8) + 0x20) = 0;
+                    func_82400154(arg0->unk_CA8, ret, &D_82407370[i], scale, 0, 1);
+                    *(s16 *)(arg0->unk_CA8 + 0x20) = 0;
                 }
             } else if (arg4) {
-                func_82400154(*(u8 **)(arg0 + 0xCA8), ret, D_82407370 + i * 0x3C + 0xC,
-                              *(f32 *)(D_82407370 + i * 0x3C + 0x18), 0, 1);
-                *(s16 *)(*(u8 **)(arg0 + 0xCA8) + 0x20) = *(u16 *)(arg0 + 0xCAC);
+                func_82400154(arg0->unk_CA8, ret, (u8 *)&D_82407370[i] + 0xC,
+                              *(f32 *)((u8 *)&D_82407370[i] + 0x18), 0, 1);
+                *(s16 *)(arg0->unk_CA8 + 0x20) = arg0->unk_CAC;
             }
         } else if (cond) {
-            func_82400154((u8 *)((s32)arg0 + i * 0x168), ret, D_82407370 + i * 0x3C, scale, 1, 0);
+            func_82400154((u8 *)&arg0->parts[i], ret, &D_82407370[i], scale, 1, 0);
         }
         p--;
     }
 }
 /* mkdraft:func_824001C0 end */
 
-void func_82400438(u8 *arg0) {
-    *(u16 *)(arg0 + 0xCAC) += func_82403F10() * D_82408BD8 / 48.0f;
+void func_82400438(Fragment13RoomParts *arg0) {
+    arg0->unk_CAC += func_82403F10() * D_82408BD8 / 48.0f;
 }
 
 void *func_82400520(void *arg0, void *arg1) {
-    void *target = *(void **)((u8 *)arg1 + 0x14);
+    void *target = ((S1_GraphNode *)arg1)->unk_14; // PORT: node data (was N64 +0x14)
     if (arg0) { }
-    *(void **)((u8 *)target + 0xCA8) = arg1;
+    ((Fragment13RoomParts *)target)->unk_CA8 = arg1; // PORT: typed (was +0xCA8)
     return target;
   }

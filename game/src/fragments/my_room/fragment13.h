@@ -47,8 +47,8 @@ struct Fragment13GroupCountSpan { u16 count; u8 rest[58]; };
 
 struct Fragment13DialogView {
     s16 x, y, width, height;
-    s32 title, leftLabel, rightLabel;
-    s32 leftImage, rightImage;
+    u32 title, leftLabel, rightLabel; // PORT: handles (Port_PtrToHandle) in the N64 4-byte slots
+    u32 leftImage, rightImage;
     f32 phase;
     s8 selected;
     u8 state;
@@ -109,14 +109,30 @@ struct Fragment13GroupState {
     f32 selectionTimer;
     s32 idle;
     s32 dirty;
-    s32 field214;
+    u32 field214; // PORT: Port_PtrToHandle of the room model root (a pointer on the N64)
     s8 name[16];
     u8 panel[0x24];
 };
 
+/* PORT: the eight furniture spots (0x3C bytes each on the N64). The decomp splits the table at D_824073A4/D_824073AA
+ * (views of spot 0's items/count with a 0x3C stride) and D_82407458 (inside spot 3), so the lifter kept one spot; the
+ * declared size makes it lift all eight in host layout, and the code names the fields instead of the views. */
+extern struct Fragment13GroupAnchor D_82407370[8];
+
+/* My Room's furniture models at D_82409308 (func_82400020 creates them). N64: eight 0x168-byte model parts, a
+ * 0x168-byte block nothing here touches, the graph node a geo callback stores (func_82400520) at 0xCA8 and a u16
+ * angle at 0xCAC. PORT: host layout (a host model part is 0x198 bytes), C-owned in fragment13_port_globals.c. */
+typedef struct Fragment13RoomParts {
+    /* 0x000 */ S1_unk_D_86002F58_004_000 parts[8];
+    /* 0xB40 */ u8 unk_B40[0x168];
+    /* 0xCA8 */ u8 *unk_CA8;
+    /* 0xCAC */ u16 unk_CAC;
+} Fragment13RoomParts;
+extern Fragment13RoomParts D_82409308;
+
 /* Function prototypes */
-void func_82400154(u8 *arg0, s32 arg1, void *arg2, f32 arg3, s32 arg4, s16 arg5);
-void func_82400438(u8 *arg0);
+void func_82400154(u8 *arg0, void *arg1, void *arg2, f32 arg3, s32 arg4, s16 arg5);
+void func_82400438(Fragment13RoomParts *arg0);
 void * func_82400520(void *arg0, void *arg1);
 s32 func_82400530(s32 arg0, s32 arg1);
 void func_82400578(u8 *arg0, s32 arg1);
@@ -134,14 +150,14 @@ void func_82401198(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void Fragment13_DrawTexturedPanelBorder(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void Fragment13_DrawPanelCorners(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void Fragment13_DrawColoredPanelFill(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4);
-void Fragment13_DrawSelectionFooter(s32 arg0, s32 arg1);
-void func_824021AC(s32 arg0, s32 arg1);
-void func_8240227C(s32 arg0, s32 arg1);
+void Fragment13_DrawSelectionFooter(s32 arg0, void *arg1);
+void func_824021AC(s32 arg0, void *arg1);
+void func_8240227C(s32 arg0, void *arg1);
 void Fragment13_DrawTintedPanel(void *context, s32 x_center, s32 y_center, u16 *size, void *selector, f32 amount, u8 *color);
 void func_824027F4(void *arg0, s32 x_center, s32 y_center, u16 *size, void *arg4, f32 amount);
-void Fragment13_DrawSelectionHeader(s32 arg0, s32 arg1);
-s32 func_824029E4(s32 arg0, s16 arg1);
-s32 Fragment13_GetGroupedItemLabel(struct Fragment13GroupedList *arg0, s32 arg1, s16 arg2);
+void Fragment13_DrawSelectionHeader(s32 arg0, void *arg1);
+s32 func_824029E4(struct Fragment13GroupedList *arg0, s16 arg1);
+void *Fragment13_GetGroupedItemLabel(struct Fragment13GroupedList *arg0, s32 arg1, s16 arg2);
 f32 func_82403F10(void);
 void func_82403F58(void);
 void func_82404000(void);
@@ -184,20 +200,20 @@ void func_8240641C(void *arg0);
 void Fragment13_UpdateGroupListTransition(void *arg0, void *arg1);
 void Fragment13_UpdateGroupScene(u8 *arg0, void *arg1);
 s32 func_82406CCC(u8 *arg0);
-void func_82406CDC(void *arg0, s32 arg1);
+void func_82406CDC(void *arg0, void *arg1);
 f32 func_82407088(void *arg0);
 f32 Fragment13_GetInterpolatedListPosition(void *arg0);
 s32 Fragment13_FindNearestGroup(Vec3f *arg0);
 
 
-void func_82401DD4(s32 arg0);
+void func_82401DD4(void *arg0);
 void func_82401E30(s32 arg0, s32 arg1);
 void func_82401F08(s32 arg0, s32 arg1);
 void func_82401FE0(s32 arg0, s32 arg1);
 void Fragment13_DrawScrollIndicatorPanel(void *arg0, void *list, f32 selection, s16 group, f32 amount, s32 base_y, s32 show, s32 direction);
-void Fragment13_DrawScrollingLabelPanel(s32 context, void *list, f32 selection, s16 group, f32 amount, s32 base_y, s32 show, s32 direction);
+void Fragment13_DrawScrollingLabelPanel(void *context, void *list, f32 selection, s16 group, f32 amount, s32 base_y, s32 show, s32 direction);
 void Fragment13_DrawPageIndicatorPanel(void *arg0, s32 group, f32 amount, s32 end, s32 start, f32 progress);
-void func_82403624(s32 arg0, void *arg1, s32 group, f32 amount, s32 end, s32 start, f32 progress);
+void func_82403624(void *arg0, void *arg1, s32 group, f32 amount, s32 end, s32 start, f32 progress);
 void func_82403C84(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_824048A0(void *arg0, s32 arg1);
 s32 Fragment13_GetGroupedListItem(struct Fragment13GroupedList *arg0, s32 group, s32 index);

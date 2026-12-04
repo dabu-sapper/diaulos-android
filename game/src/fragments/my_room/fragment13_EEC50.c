@@ -37,10 +37,10 @@ s32 func_8004C4B0(s32);
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/my_room/fragment13_EEC50/D_82408F78.s")
 
 
-extern struct Fragment13GroupAnchor D_82407370[];
+// PORT: D_82407370 is declared in fragment13.h
 
 /* The item-pointer field repeats at the anchor record's 0x3C-byte stride. */
-extern struct Fragment13GroupItemSpan D_824073A4[];
+// PORT: D_824073A4[i].items is D_82407370[i].items (fragment13.h)
 
 
 extern Gfx *D_800D0510;
@@ -147,7 +147,7 @@ void func_82401198(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 void Fragment13_DrawTexturedPanelBorder(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg2 >= 4 && arg3 >= 4) {
-        func_8004D1FC((void *)(u32)D_82407844);
+        func_8004D1FC(D_82407844);
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, 0, 0x0F0A7008);
         Fragment13_DrawClippedTextureRect(arg0, arg1, 4.0f, 4.0f, 0, 0, 1.0f, 1.0f);
@@ -166,7 +166,7 @@ void Fragment13_DrawPanelCorners(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg2 >= 4 && arg3 >= 4) {
         arg2++;
         arg3++;
-        func_8004D1FC((void *)(u32)D_82407834);
+        func_8004D1FC(D_82407834);
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, 0, 0x0F0A7008);
         gDPSetEnvColor(D_800D0510++, 0xF8, 0xFF, 0x7C, 0xFF);
@@ -180,7 +180,7 @@ void Fragment13_DrawPanelCorners(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void Fragment13_DrawColoredPanelFill(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4) {
-    func_8004D1FC((void *)(u32)D_82407848);
+    func_8004D1FC(D_82407848);
     gSPDisplayList(D_800D0510++, D_80094E38);
     /* Preserve RGB bit positions and the original color-pack evaluation tree. */
     gDPSetColor(D_800D0510++, G_SETENVCOLOR, (_SHIFTL(arg4[1], 16, 8) | _SHIFTL(arg4[2], 8, 8) | _SHIFTL(arg4[0], 24, 8) | _SHIFTL(0xFF, 0, 8)));
@@ -191,38 +191,38 @@ void Fragment13_DrawColoredPanelFill(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 
 
 // PORT: func_8004C54C is declared in port_types.h
 extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
-void func_82401DD4(s32 arg0) {
+void func_82401DD4(void *arg0) { // PORT: the player name (was s32)
     s32 temp[32];
-    s32 value;
+    void *value; // PORT: a pointer (was s32)
     func_800496A4(4, 1);
     func_8004C54C(0x14, arg0);
     value = func_8004C8A0(temp, 0x40, 0x3C, 0);
-    func_800495F8(0xA0, 0x12, 1, (const char *)(u32)value);
+    func_800495F8(0xA0, 0x12, 1, (const char *)value);
 }
 
 extern Gfx *D_800D0510;
 void func_82401E30(s32 arg0, s32 arg1) {
     gDPSetEnvColor(D_800D0510++, 0xAA, 0xAA, 0xFF, 0xFF);
-    func_8004D1FC((u8 *)(u32)D_82407838);
-    Fragment13_DrawClippedTextureRect((f32)arg0, (f32)arg1, (f32)*(u16 *)(u8 *)(u32)D_82407838, (f32)*(u16 *)((u8 *)(u32)D_82407838 + 2), 0, 0, 1.0f, 1.0f);
+    func_8004D1FC(D_82407838);
+    Fragment13_DrawClippedTextureRect((f32)arg0, (f32)arg1, (f32)*(u16 *)D_82407838, (f32)*(u16 *)(D_82407838 + 2), 0, 0, 1.0f, 1.0f);
 }
 
 void func_82401F08(s32 arg0, s32 arg1) {
     gDPSetEnvColor(D_800D0510++, 0xAA, 0xFF, 0xAA, 0xFF);
-    func_8004D1FC((u8 *)(u32)D_8240783C);
-    Fragment13_DrawClippedTextureRect((f32)arg0, (f32)arg1, (f32)*(u16 *)(u8 *)(u32)D_8240783C, (f32)*(u16 *)((u8 *)(u32)D_8240783C + 2), 0, 0, 1.0f, 1.0f);
+    func_8004D1FC(D_8240783C);
+    Fragment13_DrawClippedTextureRect((f32)arg0, (f32)arg1, (f32)*(u16 *)D_8240783C, (f32)*(u16 *)(D_8240783C + 2), 0, 0, 1.0f, 1.0f);
 }
 
 extern Gfx *D_800D0510;
 void func_82401FE0(s32 arg0, s32 arg1) {
     gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, 0xFF);
-    func_8004D1FC((u8 *)(u32)D_82407830);
-    Fragment13_DrawClippedTextureRect((f32)arg0, (f32)arg1, (f32)*(u16 *)(u8 *)(u32)D_82407830, (f32)*(u16 *)((u8 *)(u32)D_82407830 + 2), 0, 0, 1.0f, 1.0f);
+    func_8004D1FC(D_82407830);
+    Fragment13_DrawClippedTextureRect((f32)arg0, (f32)arg1, (f32)*(u16 *)D_82407830, (f32)*(u16 *)(D_82407830 + 2), 0, 0, 1.0f, 1.0f);
 }
 
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);// PORT: as defined in game/src/47580.c
-void Fragment13_DrawSelectionFooter(s32 arg0, s32 arg1) {
+void Fragment13_DrawSelectionFooter(s32 arg0, void *arg1) {
     Gfx *packet;
 
     if (arg0) {
@@ -244,14 +244,14 @@ void Fragment13_DrawSelectionFooter(s32 arg0, s32 arg1) {
     func_800499EC();
 }
 
-extern void func_82401DD4(s32);
+extern void func_82401DD4(void *);
 extern void func_82401F08(s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);// PORT: as defined in game/src/47580.c
 extern Gfx *D_800D0510;
 // PORT: D_80094E38 is declared in a header
 // PORT: D_80094F50 is declared in a header
-void func_824021AC(s32 arg0, s32 arg1) {
+void func_824021AC(s32 arg0, void *arg1) {
     if (arg0 != 0) {
         func_800498C4();
         func_82401DD4(arg1);
@@ -267,7 +267,7 @@ void func_824021AC(s32 arg0, s32 arg1) {
     func_800499EC();
 }
 
-extern void func_82401DD4(s32);
+extern void func_82401DD4(void *);
 extern void func_82401FE0(s32, s32);
 extern void func_82401E30(s32, s32);
 extern void func_82401F08(s32, s32);
@@ -276,7 +276,7 @@ extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);// PORT: as
 extern Gfx *D_800D0510;
 // PORT: D_80094E38 is declared in a header
 // PORT: D_80094F50 is declared in a header
-void func_8240227C(s32 arg0, s32 arg1) {
+void func_8240227C(s32 arg0, void *arg1) {
     if (arg0 != 0) {
         func_800498C4();
         func_82401DD4(arg1);
@@ -352,7 +352,7 @@ void func_824027F4(void *arg0, s32 x_center, s32 y_center, u16 *size, void *arg4
     func_81600A34(arg0, arg4, 0, x, y, width, height);
 }
 
-void Fragment13_DrawSelectionHeader(s32 arg0, s32 arg1) {
+void Fragment13_DrawSelectionHeader(s32 arg0, void *arg1) {
     Gfx *packet;
 
     if (!arg0) {
@@ -372,22 +372,22 @@ void Fragment13_DrawSelectionHeader(s32 arg0, s32 arg1) {
     func_800499EC();
 }
 
-s32 func_824029E4(s32 arg0, s16 arg1) {
+s32 func_824029E4(struct Fragment13GroupedList *arg0, s16 arg1) { // PORT: the list (was s32)
     if (arg1 < 0) {
         return 8;
     }
-    return *(s16 *)((u8 *)(u32)arg0 + ((s32)arg1 << 1) + 0x100) + 1;
+    return arg0->counts[arg1] + 1;
 }
 
-s32 Fragment13_GetGroupedItemLabel(struct Fragment13GroupedList *arg0, s32 arg1, s16 arg2) {
-    if (arg2 >= func_824029E4((s32)arg0, (s16)arg1)) {
-        return (s32)D_82408F00;
+void *Fragment13_GetGroupedItemLabel(struct Fragment13GroupedList *arg0, s32 arg1, s16 arg2) {
+    if (arg2 >= func_824029E4(arg0, (s16)arg1)) {
+        return D_82408F00;
     } else if (arg1 < 0) {
         return func_8004C874(0x3C, arg2 + 6);
-    } else if (func_824029E4((s32)arg0, (s16)arg1) == arg2 + 1) {
+    } else if (func_824029E4(arg0, (s16)arg1) == arg2 + 1) {
         return func_8004C874(0x3C, 0x3D);
     } else {
-        return func_8004C874(0x3C, D_824073A4[arg1].items[(arg0->entries + arg0->starts[arg1])[arg2]].labelIndex);
+        return func_8004C874(0x3C, D_82407370[arg1].items[(arg0->entries + arg0->starts[arg1])[arg2]].labelIndex);
     }
 }
 
@@ -414,14 +414,14 @@ void Fragment13_DrawScrollIndicatorPanel(void *arg0, void *list, f32 selection, 
                 pulse = index > 0 ? 0.0f : -1.0f + fraction;
                 func_824027F4(context, x, base_y + 2, (u16 *)D_8240784C, (void *)11, pulse);
                 func_824027F4(context, (s32)(-90.0f * amount + 320.0f), base_y + 2, (u16 *)D_82407850, (void *)10,
-                    index < func_824029E4((s32)list, group) - 2 ? triangle :
-                    index >= func_824029E4((s32)list, group) ? D_82408F08 : -fraction);
+                    index < func_824029E4(list, group) - 2 ? triangle :
+                    index >= func_824029E4(list, group) ? D_82408F08 : -fraction);
             } else {
                 pulse = index > 0 ? triangle : -1.0f + fraction;
                 func_824027F4(context, x, base_y + 2, (u16 *)D_8240784C, (void *)11, pulse);
                 func_824027F4(context, (s32)(-90.0f * amount + 320.0f), base_y + 2, (u16 *)D_82407850, (void *)10,
-                    index < func_824029E4((s32)list, group) - 2 ? 0.0f :
-                    index >= func_824029E4((s32)list, group) ? D_82408F0C : -fraction);
+                    index < func_824029E4(list, group) - 2 ? 0.0f :
+                    index >= func_824029E4(list, group) ? D_82408F0C : -fraction);
             }
         }
     }
@@ -432,7 +432,7 @@ extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 // PORT: D_80094E38 is declared in a header
 // PORT: D_80094F50 is declared in a header
 extern Gfx * D_800D0510;
-void Fragment13_DrawScrollingLabelPanel(s32 context, void *list, f32 selection, s16 group, f32 amount, s32 base_y, s32 show, s32 direction) {
+void Fragment13_DrawScrollingLabelPanel(void *context, void *list, f32 selection, s16 group, f32 amount, s32 base_y, s32 show, s32 direction) {
     s32 y;
     s32 x;
     s32 index;
@@ -458,9 +458,9 @@ void Fragment13_DrawScrollingLabelPanel(s32 context, void *list, f32 selection, 
                 func_800498C4();
                 func_800496A4(2, 1);
                 text_y = y + 4;
-                func_800495F8((s32)(160.0f - 140.0f * fraction), text_y, 1, (const char *)(u32)Fragment13_GetGroupedItemLabel(list, group, (s16)index));
-                if (index < func_824029E4((s32)list, group)) {
-                    func_800495F8((s32)((1.0f - fraction) * 140.0f + 160.0f), text_y, 1, (const char *)(u32)Fragment13_GetGroupedItemLabel(list, group, (s16)(index + 1)));
+                func_800495F8((s32)(160.0f - 140.0f * fraction), text_y, 1, (const char *)Fragment13_GetGroupedItemLabel(list, group, (s16)index));
+                if (index < func_824029E4(list, group)) {
+                    func_800495F8((s32)((1.0f - fraction) * 140.0f + 160.0f), text_y, 1, (const char *)Fragment13_GetGroupedItemLabel(list, group, (s16)(index + 1)));
                 }
                 func_800499EC();
                 Gfx_SetScissorRect(&D_800D0510, 0, 0, 320, 240);
@@ -490,7 +490,7 @@ void Fragment13_DrawScrollingLabelPanel(s32 context, void *list, f32 selection, 
     }
 }
 
-extern struct Fragment13GroupCountSpan D_824073AA[];
+// PORT: D_824073AA[i].count is D_82407370[i].count (fragment13.h)
 void Fragment13_DrawPageIndicatorPanel(void *arg0, s32 group, f32 amount, s32 end, s32 start, f32 progress) {
     f32 pulse;
     f32 animated_y;
@@ -501,7 +501,7 @@ void Fragment13_DrawPageIndicatorPanel(void *arg0, s32 group, f32 amount, s32 en
     s32 pages;
     s32 columns = 5;
     f32 triangle;
-    pages = (D_824073AA[group].count + 4) / columns;
+    pages = (D_82407370[group].count + 4) / columns;
     last_page = (f32)(pages - 1);
     animated_y = -72.0f * amount + 240.0f;
     y = (s32)animated_y;
@@ -528,7 +528,7 @@ void Fragment13_DrawPageIndicatorPanel(void *arg0, s32 group, f32 amount, s32 en
     }
 }
 
-void func_82403624(s32 arg0, void *arg1, s32 group, f32 amount, s32 end, s32 start, f32 progress) {
+void func_82403624(void *arg0, void *arg1, s32 group, f32 amount, s32 end, s32 start, f32 progress) {
  extern s32 Fragment13_GetGroupedListItem(struct Fragment13GroupedList *, s32, s32);
  extern void func_82403C84(s32,s32,s32,s32,s32);
  extern u8 D_82407880[], D_82407884[];
@@ -609,7 +609,7 @@ extern void Fragment13_DrawClippedTextureRect(f32 arg0, f32 arg1, f32 arg2, f32 
 
 void func_82403C84(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u32 size;
-    s32 assets[2];
+    void *assets[2]; // PORT: texture pointers (were s32)
     s32 i;
 
     size = 0;
@@ -627,8 +627,8 @@ void func_82403C84(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     for (i = 0; i < 2; i++) {
         s32 scale = 8;
-        func_8004D27C((u8 *)assets[i], size >> 3, i);
-        switch (func_8004CA4C((u8 *)assets[i])) {
+        func_8004D27C(assets[i], size >> 3, i);
+        switch (func_8004CA4C(assets[i])) {
         case 1:
             break;
         case 0:
@@ -641,13 +641,13 @@ void func_82403C84(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             scale = 0x20;
             break;
         }
-        size += (s32)((u32)scale * (u32)func_8004CA10((u16 *)assets[i]) * (u32)func_8004CA24((u16 *)assets[i])) / 8;
+        size += (s32)((u32)scale * (u32)func_8004CA10(assets[i]) * (u32)func_8004CA24(assets[i])) / 8;
     }
     gSPDisplayList(D_800D0510++, D_80094EC0);
     if (arg4 != 0) {
         gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, 0x64);
     }
-    Fragment13_DrawClippedTextureRect((f32)arg0, (f32)arg1, (f32)func_8004CA10((u16 *)assets[0]), (f32)func_8004CA24((u16 *)assets[0]), 0, 0, 1.0f, 1.0f);
+    Fragment13_DrawClippedTextureRect((f32)arg0, (f32)arg1, (f32)func_8004CA10(assets[0]), (f32)func_8004CA24(assets[0]), 0, 0, 1.0f, 1.0f);
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 /* mkdraft:func_82403C84 end */
@@ -713,13 +713,14 @@ extern s32 func_800472E0(u8 *arg0);// PORT: as defined in game/src/47580.c
 extern s32 func_80049148(s32 font, s32 flags, const char *format, ...);// PORT: as defined in game/src/47580.c
 // PORT: func_8004C990 is declared in port_types.h
 void func_8240429C(u8 *arg0) {
-    *(s32 *)(arg0 + 8) = func_8004C874(0x3C, 0x3E);
-    *(s32 *)(arg0 + 0xC) = func_8004C874(0x3C, 0x3F);
-    *(s32 *)(arg0 + 0x10) = func_8004C874(0x3C, 0x40);
-    func_800472E0(*(s32 *)(arg0 + 8));
-    *(s16 *)(arg0 + 4) = func_80049148(2, 1, *(s32 *)(arg0 + 8));
-    *(s32 *)(arg0 + 0x14) = func_8004C990(0x12, 3);
-    *(s32 *)(arg0 + 0x18) = func_8004C990(0x12, 2);
+    // PORT: the strings and images are kept as handles (Port_PtrToHandle) in their N64 4-byte slots
+    *(u32 *)(arg0 + 8) = Port_PtrToHandle(func_8004C874(0x3C, 0x3E));
+    *(u32 *)(arg0 + 0xC) = Port_PtrToHandle(func_8004C874(0x3C, 0x3F));
+    *(u32 *)(arg0 + 0x10) = Port_PtrToHandle(func_8004C874(0x3C, 0x40));
+    func_800472E0(Port_HandleToPtr(*(u32 *)(arg0 + 8)));
+    *(s16 *)(arg0 + 4) = func_80049148(2, 1, Port_HandleToPtr(*(u32 *)(arg0 + 8)));
+    *(u32 *)(arg0 + 0x14) = Port_PtrToHandle(func_8004C990(0x12, 3));
+    *(u32 *)(arg0 + 0x18) = Port_PtrToHandle(func_8004C990(0x12, 2));
     *(s16 *)(arg0 + 4) = 0xAF;
     *(s16 *)(arg0 + 6) = 0x4C;
     *(s16 *)(arg0 + 0) = 0x48;
@@ -861,15 +862,15 @@ void Fragment13_DrawConfirmationDialog(struct Fragment13DialogView *arg0, void *
             Fragment13_DrawColoredPanelFill(x + 2, y + 2, width - 6, height - 6, D_82408BB0);
             Gfx_SetScissorRect(&D_800D0510, x + 2, y + 2, width - 6, height);
             gSPDisplayList(D_800D0510++, D_80094E38);
-            func_8004D19C(x + 25, y + 54, arg0->selected == 0 ? arg0->leftImage : arg0->rightImage, 0, 0);
-            func_8004D19C(x + 102, y + 54, arg0->selected == 0 ? arg0->rightImage : arg0->leftImage, 0, 0);
+            func_8004D19C(x + 25, y + 54, Port_HandleToPtr(arg0->selected == 0 ? arg0->leftImage : arg0->rightImage), 0, 0);
+            func_8004D19C(x + 102, y + 54, Port_HandleToPtr(arg0->selected == 0 ? arg0->rightImage : arg0->leftImage), 0, 0);
             gSPDisplayList(D_800D0510++, D_80094F50);
             func_800498C4();
             func_800496A4(2, 0);
             func_8004989C(14);
-            func_800495BC(x + 10, y + 8, arg0->title);
-            func_800495BC(x + 43, y + 56, arg0->leftLabel);
-            func_800495BC(x + 120, y + 56, arg0->rightLabel);
+            func_800495BC(x + 10, y + 8, Port_HandleToPtr(arg0->title));
+            func_800495BC(x + 43, y + 56, Port_HandleToPtr(arg0->leftLabel));
+            func_800495BC(x + 120, y + 56, Port_HandleToPtr(arg0->rightLabel));
             func_800499EC();
             Gfx_SetScissorRect(&D_800D0510, 0, 0, 320, 240);
         }
@@ -902,7 +903,7 @@ void Fragment13_InitGroupedList(struct Fragment13GroupedList *arg0) {
     for (group = 0; group < 8; group++) {
         arg0->counts[group] = 0;
         arg0->starts[group] = index;
-        for (item = 0; item < *(u16 *)((u8 *)&D_82407370[group] + 0x3A); item++) {
+        for (item = 0; item < D_82407370[group].count; item++) {
             arg0->entries[index] = item;
             index++;
             arg0->counts[group]++;
@@ -965,7 +966,7 @@ void Fragment13_LoadGroupSelections(struct Fragment13GroupSelection *arg0) {
         value = GbSave_GetRoomDecoration(arg0->handle, D_82408F38[group]);
         arg0->current[group] = -1;
         for (item = 0; item < arg0->list.counts[group]; item++) {
-            if (D_824073A4[group].items[arg0->list.entries[arg0->list.starts[group] + item]].value == value) {
+            if (D_82407370[group].items[arg0->list.entries[arg0->list.starts[group] + item]].value == value) {
                 arg0->current[group] = item;
                 break;
             }
@@ -1187,18 +1188,21 @@ void func_82405718(void *dst, void *state) {
 
 extern void func_80038390(void *, void *, u8, u8, u8);
 extern void func_800383DC(void *, s16, s16);
+// PORT: the light, ambient and clock-hand callbacks take typed graph nodes (geo layout D_82407570 attaches them to
+// commands 0x14 directional light, 0x16 ambient light and 0x1F model part); they wrote N64 offsets 0x14..0x22.
 void Fragment13_UpdateSceneLightNode(s32 arg0, void *arg1) {
-    u8 *data = *(u8 **)((u8 *)arg1 + 0x14);
+    SceneDirectionalLight *light = arg1;
+    u8 *data = light->node.unk_14;
     s32 kind;
     s16 vector[3];
     s16 pitch;
     s16 yaw;
 
     if (arg0 == 2) {
-        *(u8 *)((u8 *)arg1 + 0x1B) = 0;
-        *(u8 *)((u8 *)arg1 + 0x18) = data[0x24];
-        *(u8 *)((u8 *)arg1 + 0x19) = data[0x25];
-        *(u8 *)((u8 *)arg1 + 0x1A) = data[0x26];
+        light->color.a = 0;
+        light->color.r = data[0x24];
+        light->color.g = data[0x25];
+        light->color.b = data[0x26];
         kind = data[6];
         if (kind >= 19 && kind < 22) {
             Vec3s_FromVec3f(vector, data + 0x28);
@@ -1211,60 +1215,63 @@ void Fragment13_UpdateSceneLightNode(s32 arg0, void *arg1) {
 }
 
 void Fragment13_UpdateSceneDirectionalLightNode(s32 arg0, void *arg1) {
-    u8 *node = (u8 *)arg1;
-    u8 *data = *(u8 **)(node + 0x14);
+    SceneDirectionalLight *light = arg1;
+    u8 *data = light->node.unk_14;
     s16 pitch;
     s16 yaw;
 
     if (arg0 == 2) {
         func_82404FE8(&pitch, &yaw, data + 0x38);
-        *(s16 *)(node + 0x1C) = pitch;
-        *(s16 *)(node + 0x1E) = yaw;
-        node[0x1B] = 0;
-        node[0x18] = data[0x34];
-        node[0x19] = data[0x35];
-        node[0x1A] = data[0x36];
+        light->pitch = pitch;
+        light->yaw = yaw;
+        light->color.a = 0;
+        light->color.r = data[0x34];
+        light->color.g = data[0x35];
+        light->color.b = data[0x36];
     }
 }
 
 void func_82405A58(s32 arg0, void *arg1) {
-    void *temp_v0;
+    S1_unk_D_86002F34_alt19 *ambient = arg1;
+    u8 *data = ambient->unk_00.unk_14;
 
-    temp_v0 = (*(void **)((u8 *)(arg1) + (0x14)));
     if (arg0 == 2) {
-        (*(u8 *)((u8 *)(arg1) + (0x18))) = (u8) (*(u8 *)((u8 *)(temp_v0) + (0x44)));
-        (*(u8 *)((u8 *)(arg1) + (0x19))) = (u8) (*(u8 *)((u8 *)(temp_v0) + (0x45)));
-        (*(u8 *)((u8 *)(arg1) + (0x1A))) = (u8) (*(u8 *)((u8 *)(temp_v0) + (0x46)));
+        ambient->r = data[0x44];
+        ambient->g = data[0x45];
+        ambient->b = data[0x46];
     }
 }
 
 void Fragment13_UpdateClockHourHand(s32 arg0, void *arg1) {
-    u8 *data = *(u8 **)((u8 *)arg1 + 0x14);
+    S1_unk_D_86002F58_004_000 *hand = arg1;
+    u8 *data = (u8 *)hand->unk_000.unk_14;
     s32 angle;
 
     if (arg0 == 2) {
         /* Preserve the integer angle and truncate before negating. */
         angle = (s32)((((f32)data[7] + *(f32 *)data / 60.0f) / 60.0f + (f32)data[6]) / 12.0f * 65535.0f);
-        *(s16 *)((u8 *)arg1 + 0x22) = -angle;
+        hand->unk_01E.z = -angle;
     }
 }
 
 void Fragment13_UpdateClockMinuteHand(s32 arg0, void *arg1) {
-    u8 *data = *(u8 **)((u8 *)arg1 + 0x14);
+    S1_unk_D_86002F58_004_000 *hand = arg1;
+    u8 *data = (u8 *)hand->unk_000.unk_14;
     f32 value;
 
     if (arg0 == 2) {
         /* The fractional term comes first in the original IDO expression. */
         value = (f32)data[8] / 60.0f + (f32)data[7];
-        *(s16 *)((u8 *)arg1 + 0x22) = (s16)(-(value * 65535.0f / 60.0f));
+        hand->unk_01E.z = (s16)(-(value * 65535.0f / 60.0f));
     }
 }
 
 void func_82405BAC(s32 arg0, void *arg1) {
-    u8 *ptr = *(u8 **)((u8 *)arg1 + 0x14);
+    S1_unk_D_86002F58_004_000 *hand = arg1;
+    u8 *ptr = (u8 *)hand->unk_000.unk_14;
     if (arg0 == 2) {
         f32 value = (f32)ptr[8];
-        *(s16 *)((u8 *)arg1 + 0x22) = (s16)(-(value * 65535.0f / 60.0f));
+        hand->unk_01E.z = (s16)(-(value * 65535.0f / 60.0f));
     }
 }
 
@@ -1293,7 +1300,7 @@ void Fragment13_ResetGroupCamera(struct Fragment13CameraState *arg0) {
     arg0->eye.z += arg0->offsetZ;
 }
 
-void Fragment13_InitGroupState(struct Fragment13GroupState *arg0, s32 handle, s32 arg2, s32 arg3) {
+void Fragment13_InitGroupState(struct Fragment13GroupState *arg0, s32 handle, void *arg2, s32 arg3) { // PORT: arg2 is the room model root
     s32 i;
     Vec3f *target;
     s32 info[4];
@@ -1319,7 +1326,7 @@ void Fragment13_InitGroupState(struct Fragment13GroupState *arg0, s32 handle, s3
     arg0->selectionTimer = 0.0f;
     arg0->field18C = arg3;
     arg0->targetState = arg0->idle;
-    arg0->field214 = arg2;
+    arg0->field214 = Port_PtrToHandle(arg2); // PORT: a handle in the N64 4-byte slot (see Port_HandleToPtr)
     arg0->selected = -1;
     arg0->field1F4 = 0;
     /* The original counter-only loop is present at 0x82405E54-0x82405E60. */
@@ -1342,7 +1349,7 @@ extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 s32 func_82405EE0(s32 arg0, void *arg1) {
     void *record;
 
-    record = *(void **)((u8 *)arg1 + 0x14);
+    record = ((S1_GraphNode *)arg1)->unk_14; // PORT: node data (was N64 +0x14)
     if (arg0 == 0) {
         return 1;
     }
@@ -1727,7 +1734,7 @@ void Fragment13_UpdateGroupScene(u8 *arg0, void *arg1) {
     func_81600A34(arg1, (void *)5, changed, 0, 202, 320, 38);
     func_81600A34(arg1, (void *)7, changed, 0, 38, 12, 164);
     func_81600A34(arg1, (void *)6, changed, 308, 38, 12, 164);
-    func_81600A34(arg1, (void *)(u32)*(s32 *)(arg0 + 0x214), 1, 11, 37, 300, 167);
+    func_81600A34(arg1, Port_HandleToPtr(*(u32 *)(arg0 + 0x214)), 1, 11, 37, 300, 167); // PORT: handle
     switch (*(u32 *)(arg0 + 0x1E8) = *(u32 *)(arg0 + 0x1E4)) {
     case 0:
         func_82406060(arg0);
@@ -1766,9 +1773,9 @@ s32 func_82406CCC(u8 *arg0) {
     return *(s32 *)(arg0 + 0x1E4) == 4;
 }
 
-extern void Fragment13_DrawScrollingLabelPanel(s32, void *, f32, s16, f32, s32, s32, s32);
-extern void func_82403624(s32, void *, s32, f32, s32, s32, f32);
-void func_82406CDC(void *arg0, s32 arg1) { f32 scale; s32 state; scale = D_8160BD08(*(f32 *)((u8 *)arg0 + 0x204) / 10.0f); state = *(s32 *)((u8 *)arg0 + 0x1EC); switch (state) { case 0: return; case 1: Fragment13_DrawScrollingLabelPanel(arg1, (u8 *)arg0 + 0x54, func_82407088(arg0), -1, scale, 0xB8, 1, *(s32 *)((u8 *)arg0 + 0x1E0) < *(s32 *)((u8 *)arg0 + 0x1DC)); return; case 2: func_82403624(arg1, arg0, *(s32 *)((u8 *)arg0 + 0x1DC), scale, *(s32 *)((u8 *)arg0 + 0x1D4), *(s32 *)((u8 *)arg0 + 0x1D8), *(f32 *)((u8 *)arg0 + 0x208) / 6.0f); Fragment13_DrawScrollingLabelPanel(arg1, (u8 *)arg0 + 0x54, Fragment13_GetInterpolatedListPosition(arg0), (s16)*(s32 *)((u8 *)arg0 + 0x1DC), scale, 0x9A, 0, *(s32 *)((u8 *)arg0 + 0x1E0) < *(s32 *)((u8 *)arg0 + 0x1DC)); return; } }
+extern void Fragment13_DrawScrollingLabelPanel(void *, void *, f32, s16, f32, s32, s32, s32);
+extern void func_82403624(void *, void *, s32, f32, s32, s32, f32);
+void func_82406CDC(void *arg0, void *arg1) { f32 scale; s32 state; scale = D_8160BD08(*(f32 *)((u8 *)arg0 + 0x204) / 10.0f); state = *(s32 *)((u8 *)arg0 + 0x1EC); switch (state) { case 0: return; case 1: Fragment13_DrawScrollingLabelPanel(arg1, (u8 *)arg0 + 0x54, func_82407088(arg0), -1, scale, 0xB8, 1, *(s32 *)((u8 *)arg0 + 0x1E0) < *(s32 *)((u8 *)arg0 + 0x1DC)); return; case 2: func_82403624(arg1, arg0, *(s32 *)((u8 *)arg0 + 0x1DC), scale, *(s32 *)((u8 *)arg0 + 0x1D4), *(s32 *)((u8 *)arg0 + 0x1D8), *(f32 *)((u8 *)arg0 + 0x208) / 6.0f); Fragment13_DrawScrollingLabelPanel(arg1, (u8 *)arg0 + 0x54, Fragment13_GetInterpolatedListPosition(arg0), (s16)*(s32 *)((u8 *)arg0 + 0x1DC), scale, 0x9A, 0, *(s32 *)((u8 *)arg0 + 0x1E0) < *(s32 *)((u8 *)arg0 + 0x1DC)); return; } }
 
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
@@ -1780,16 +1787,16 @@ void Fragment13_DrawGroupScene(u8 *arg0, void *arg1) {
         func_82403F58();
         switch (*(s32 *)(arg0 + 0x1E4)) {
         case 0:
-            func_8240227C(1, (s32)(arg0 + 0x218));
+            func_8240227C(1, arg0 + 0x218);
             break;
         case 1:
-            Fragment13_DrawSelectionFooter(1, (s32)(arg0 + 0x218));
+            Fragment13_DrawSelectionFooter(1, arg0 + 0x218);
             break;
         case 2:
-            Fragment13_DrawSelectionHeader(1, (s32)(arg0 + 0x218));
+            Fragment13_DrawSelectionHeader(1, arg0 + 0x218);
             break;
         case 3:
-            func_824021AC(1, (s32)(arg0 + 0x218));
+            func_824021AC(1, arg0 + 0x218);
             break;
         }
     }
@@ -1797,16 +1804,16 @@ void Fragment13_DrawGroupScene(u8 *arg0, void *arg1) {
         func_82404000();
         switch (*(s32 *)(arg0 + 0x1E4)) {
         case 0:
-            func_8240227C(0, (s32)(arg0 + 0x218));
+            func_8240227C(0, arg0 + 0x218);
             break;
         case 1:
-            Fragment13_DrawSelectionFooter(0, (s32)(arg0 + 0x218));
+            Fragment13_DrawSelectionFooter(0, arg0 + 0x218);
             break;
         case 2:
-            Fragment13_DrawSelectionHeader(0, (s32)(arg0 + 0x218));
+            Fragment13_DrawSelectionHeader(0, arg0 + 0x218);
             break;
         case 3:
-            func_824021AC(0, (s32)(arg0 + 0x218));
+            func_824021AC(0, arg0 + 0x218);
             break;
         }
     }
@@ -1816,14 +1823,14 @@ void Fragment13_DrawGroupScene(u8 *arg0, void *arg1) {
     if (full || func_81600DA8(arg1, (void *)6)) {
         func_82404150();
     }
-    if (func_81600DA8(arg1, *(void **)(arg0 + 0x214))) {
+    if (func_81600DA8(arg1, Port_HandleToPtr(*(u32 *)(arg0 + 0x214)))) { // PORT: handle
         GfxImage_ClearDepthRectangle(&D_800D0510, 13, 39, 294, 161);
         Gfx_SetScissorRect(&D_800D0510, 13, 39, 294, 161);
-        Geo_RenderRootNode(*(s32 *)(arg0 + 0x214));
+        Geo_RenderRootNode(Port_HandleToPtr(*(u32 *)(arg0 + 0x214))); // PORT: handle
         Gfx_SetScissorRect(&D_800D0510, 0, 0, 320, 240);
         func_82401198(11, 37, 300, 167);
     }
-    func_82406CDC(arg0, (s32)arg1);
+    func_82406CDC(arg0, arg1);
     Fragment13_DrawConfirmationDialog((void *)(arg0 + 0x228), arg1);
     func_81A0022C(arg0 + 0x24C);
 }
