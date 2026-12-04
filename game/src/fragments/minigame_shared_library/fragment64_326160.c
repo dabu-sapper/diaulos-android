@@ -13,13 +13,13 @@ extern void *process_geo_layout(void *, void *);
 extern s32 func_8004C8C0(u16);
 // PORT: func_87F0252C is declared in port_types.h
 
-void func_87F034F0(void *arg0, MinigameFxPool *arg1, s32 arg2) {
+void func_87F034F0(void *arg0, F34F0Pool *arg1, s32 arg2) {
     s32 i;
     void *pool;
 
     pool = MainPool_AllocState(main_pool_get_available(), 0);
     arg1->slots = MainPool_AllocAligned(pool, arg2 * sizeof(MinigameModelSlot), 4); // PORT: host sizes (were 396, 32)
-    arg1->records = MainPool_AllocAligned(pool, arg2 * sizeof(MinigameFxRecord), 4);
+    arg1->records = MainPool_AllocAligned(pool, arg2 * sizeof(F34F0Record), 4);
     arg1->geo[0] = process_geo_layout(pool, D_87F0F8E8);
     arg1->geo[1] = process_geo_layout(pool, D_87F0F9C8);
     MainPool_FinalizeAllocation(pool);
@@ -34,7 +34,7 @@ void func_87F034F0(void *arg0, MinigameFxPool *arg1, s32 arg2) {
 
 
 
-void func_87F03700(MinigameFxPool *arg0, s32 arg1) {
+void func_87F03700(F34F0Pool *arg0, s32 arg1) {
     func_87F034F0(&D_80126420, arg0, arg1);
 }
 
@@ -43,7 +43,7 @@ extern void func_87F05FB0(f32 [4][4], f32 [4][4], f32 *, u16 *, void *);
 s32 func_87F03730(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     MinigameModelSlot *object = (MinigameModelSlot *)arg1->unk_000.unk_14;
     S1_unk_D_86002F58_004_000 *model = &object->model;
-    MinigameFxRecord *record = object->data;
+    F34F0Record *record = object->data;
 
     if (D_80094904 != record->stamp && arg0 == 2) {
         object->frames++;
@@ -79,10 +79,10 @@ s32 func_87F03730(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
 extern void func_80037E3C(S1_GraphNode *, S1_func_D_86002F34_000_010, void *);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(void *, s16, s16, void *);
-MinigameModelSlot *func_87F03884(MinigameFxPool *arg0, s32 arg1, S1_unk_D_86002F58_004_000 *arg2, f32 arg3, f32 arg4,
+MinigameModelSlot *func_87F03884(F34F0Pool *arg0, s32 arg1, S1_unk_D_86002F58_004_000 *arg2, f32 arg3, f32 arg4,
                      f32 arg5, s16 arg6, f32 arg7, s32 arg8) {
     MinigameModelSlot *object;
-    MinigameFxRecord *record;
+    F34F0Record *record;
     S1_unk_D_86002F58_004_000 *model;
 
     object = func_87F025B8(&arg0->pool, NULL);
@@ -146,19 +146,19 @@ void func_87F039F0(s32 arg0, s32 arg1) {
         // FAKE: the entry byte is loaded into the first parameter, whose variable
         // is already colored $a0 (it is compared with 5 and never spilled), so the
         // reassigned web keeps $a0, where the target's lbu lands. Loading into a
-        // local, into the stack-homed second parameter, or reading ((MinigameFxRecord *)entry)->kind
+        // local, into the stack-homed second parameter, or reading ((F34F0Record *)entry)->kind
         // directly colors the load $v0. Diff score 15 without this assignment.
-        arg0 = ((MinigameFxRecord *)entry)->kind;
+        arg0 = ((F34F0Record *)entry)->kind;
         switch (arg0) {
         case 0:
-            index = ((MinigameFxRecord *)entry)->age;
+            index = ((F34F0Record *)entry)->age;
             index %= 16;
             index /= 2;
             texture = func_8004CA60(func_8004C990(0xE0, D_87F0F660[index]) /* PORT: an extra argument dropped */);
             list = (u8 *)D_87F0F880;
             break;
         case 1:
-            index = ((MinigameFxRecord *)entry)->age;
+            index = ((F34F0Record *)entry)->age;
             index %= 16;
             index /= 2;
             texture = func_8004CA60(func_8004C990(0xE1, D_87F0F668[index]) /* PORT: an extra argument dropped */);

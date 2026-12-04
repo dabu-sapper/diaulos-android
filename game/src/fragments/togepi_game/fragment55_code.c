@@ -1,8 +1,8 @@
 #include "global.h"
 #include "fragment64_shared.h"
-extern MinigameModelSlot *func_87F03884(MinigameFxPool *, s32, S1_unk_D_86002F58_004_000 *, f32, f32, f32, s16, f32, s32);
-extern void func_87F03BB0(MinigameSpritePool *, s32);
-extern void func_87F03700(MinigameFxPool *, s32);
+extern MinigameModelSlot *func_87F03884(F34F0Pool *, s32, S1_unk_D_86002F58_004_000 *, f32, f32, f32, s16, f32, s32);
+extern void func_87F03BB0(MinigameFxPool *, s32);
+extern void func_87F03700(F34F0Pool *, s32);
 #include "72C30.h" // PORT: MinigameSession (MG_SESSION_MON)
 #include "geo.h"
 extern S1_GraphNode D_87F15B70[1]; // PORT: a graph container node (fragment64_shared.h), host-sized
@@ -2444,7 +2444,6 @@ extern void func_87F01870(void *);
 extern void func_87F09EBC(void *, void *);
 extern void PokeIcon_InitResourceArchives(void);
 extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
-
 extern Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 // PORT: func_87F0252C is declared in port_types.h
 // PORT: func_8003F03C is declared in port_types.h

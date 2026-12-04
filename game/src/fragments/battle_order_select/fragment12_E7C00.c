@@ -392,7 +392,7 @@ s32 Fragment12_GetInterpolatedPanelY(Fragment12Side *state) {
         case 3:
             return (f32)(D_81407950[orientation][1] - D_81407950[orientation][0]) * fraction + (f32)D_81407950[orientation][0];
         default:
-            return D_81407954[orientation][0];
+            return D_81407950[orientation][1]; // PORT: was D_81407954[orientation][0], an ELF-only alias
     }
 }
 

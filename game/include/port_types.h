@@ -51,12 +51,14 @@ void *func_800071A4(s32 fmt, s32 size, s32 width, s32 height, s32 side);
 int Port_AudioEnabled(void);
 void Port_SpinWait(void); // PORT: lets other threads run during a busy wait (src/port/os_devices.cpp)
 
-/* src/port/xcheck.c: battle cross-check hooks against ares (PORT_XCHECK_RNG, PORT_XCHECK_MOVES1/2, PORT_SYNC events) */
+/* src/port/xcheck.c: battle cross-check hooks against ares (PORT_XCHECK_RNG, PORT_XCHECK_MOVES1/2, PORT_XCHECK_HIT,
+   PORT_SYNC events) */
 void Port_XcheckBattleStart(void);
 unsigned int Port_XcheckOsGetCount(int fn, const char *name, unsigned int count);
 void Port_XcheckApplyMoves(u8 *const teams[2]);
 void Port_XcheckMoveStart(int side1);
 void Port_XcheckCommandStart(void);
+unsigned int Port_XcheckAccuracyRoll(unsigned int roll);
 
 
 /* game/src/4420.c: ROM archives (a 0x10-byte header and 0x10-byte file entries) and the loaders */

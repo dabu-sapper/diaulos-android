@@ -2,6 +2,7 @@
 #define _FRAGMENT46_H_
 
 #include "global.h"
+#include "fragments/academy_shared_library/fragment43.h" // PORT: the Academy library, declared once
 #include "geo.h"
 
 typedef struct { s16 key; u8 pad2[2]; s32 value; u8 pad8[8]; } Fragment46LookupEntry;

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+s16 Port_ModelAnimFlags(const void *curve); // PORT: game/src/3EA20.c
 #include "229E0.h" // PORT: ModelFrame
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
@@ -1117,7 +1118,7 @@ void func_8410291C(BattleParticle *arg0) {
     if (arg0->model == NULL) return;
     if (state == NULL) return;
     if (arg0->model->unk_040.unk_04 == NULL) return;
-    if ((*(s16 *)arg0->model->unk_040.unk_04 & 2) == 0) return;
+    if ((Port_ModelAnimFlags(arg0->model->unk_040.unk_04) & 2) == 0) return; // PORT: the curve's flags (raw BE data; was a native s16 read)
     if (ParticleMath_LacksBits(&state->flags, 0x2000) == 0) return;
     if (ParticleMath_HasBits(&state->flags, 0x4000) != 0) {
         if (arg0->model->unk_040.unk_08 == 0) func_84100094(arg0);
@@ -1323,7 +1324,7 @@ void func_841031F4(BattleParticle *record, BattleEffectEmitter *arg1, void *matr
     s32 i;
 
     if (arg1 != NULL && arg1->look != NULL && *(id = &arg1->look->modelId) != 0) { // PORT: typed (was the word at +0x14)
-        entry = D_8418CA20[*id];
+        entry = (u8 *)func_80003240((uintptr_t)D_8418CA20[*id]); // PORT: resource entries keep pseudo addresses
         model = Port_EffectLink(entry + 4); // PORT: big-endian blob data (see Port_EffectLink)
         type = Port_ReadBE16(entry);
         count = Port_ReadBE16(entry + 2);
@@ -1336,11 +1337,13 @@ void func_841031F4(BattleParticle *record, BattleEffectEmitter *arg1, void *matr
 }
 
 void func_841032F0(BattleParticle *record, void *matrix) { // PORT: matrix is the camera node (was s32)
+    u8 *entry;
     u8 *model;
     u16 type;
 
-    model = Port_EffectLink(D_8418CB88 + 4); // PORT: big-endian blob data (see Port_EffectLink)
-    type = Port_ReadBE16(D_8418CB88);
+    entry = (u8 *)func_80003240((uintptr_t)D_8418CB88); // PORT: resource entries keep pseudo addresses
+    model = Port_EffectLink(entry + 4); // PORT: big-endian blob data (see Port_EffectLink)
+    type = Port_ReadBE16(entry);
     func_84102B3C(record, matrix, type);
     Port_DrawEffectPart(record, model);
 }

@@ -269,53 +269,47 @@ static void **Port_SceneModelList(S1_MemoryBlock *pool, u32 list, s32 count) {
     return out;
 }
 
-// PORT: the animation side of a model-library blob (func_8004DF38 builds the geometry itself from the library's own
-// layout, so only the table the blob's entry returns is needed: the animation and event track lists, as the host
-// SceneProcessedModel that Port_SceneAnimationBank hands out). Built once per blob.
-SceneProcessedModel *Port_SceneModelAnimationOnly(S1_MemoryBlock *pool, void *blob) {
+// PORT: the animation bank of an archive-8 model blob (func_8004DF38 builds the model's layouts itself): the blob's
+// descriptor holds the track counts and big-endian address lists, which Port_SceneAnimationBank must hand out as host
+// lists. Remembered for the blob like Fragment_ProcessGeoLayout's models.
+void Port_BuildModelAnimationBank(S1_MemoryBlock *pool, void *blob) {
     const u8 *code = (const u8 *)blob;
     u32 tableLink = 0;
-    u32 pseudo;
     const u8 *table;
     SceneProcessedModel *model;
+    u32 pseudo;
     s32 i;
 
-    if (Port_SceneModelOf(blob) != NULL) {
-        return Port_SceneModelOf(blob);
+    if (blob == NULL) {
+        return;
     }
     for (i = 0; i < 12 && tableLink == 0; i++) {
         u32 w = Port_ReadBE32(code + 0x20 + i * 4);
-        if ((w >> 26) == 0x0F) { // lui
+        if ((w >> 26) == 0x0F) {
             u32 next = Port_ReadBE32(code + 0x24 + i * 4);
-            if ((next >> 26) == 0x09 && ((next >> 21) & 31) == ((w >> 16) & 31)) { // addiu on the same register
+            if ((next >> 26) == 0x09 && ((next >> 21) & 31) == ((w >> 16) & 31)) {
                 tableLink = (w << 16) + (s32)(s16)(next & 0xFFFF);
             }
         }
     }
     if (tableLink == 0) {
-        return NULL;
+        return;
     }
     pseudo = Port_VAddrOfLink(blob, tableLink);
     table = (const u8 *)func_80003240(pseudo != 0 ? pseudo : tableLink);
-    if (table == NULL) {
-        return NULL;
-    }
-    model = MainPool_AllocAligned(pool, sizeof(SceneProcessedModel), 8);
+    model = table != NULL ? MainPool_AllocAligned(pool, sizeof(SceneProcessedModel), 8) : NULL;
     if (model == NULL) {
-        return NULL;
+        return;
     }
     bzero(model, sizeof(*model));
     model->species = Port_ReadBE16(table);
     model->geometryCount = table[3];
     model->transformCount = table[4];
     model->eventCount = table[5];
-    model->unknown06[0] = table[6];
-    model->unknown06[1] = table[7];
     model->transformTracks = Port_SceneModelList(pool, Port_ReadBE32(table + 0xC), model->transformCount);
     model->eventTracks = Port_SceneModelList(pool, Port_ReadBE32(table + 0x10), model->eventCount);
     model->entry = (SceneModelEntry)blob;
     Port_RememberSceneModel(blob, model);
-    return model;
 }
 
 SceneProcessedModel *Fragment_ProcessGeoLayout(S1_MemoryBlock *pool, void *blob, S1_arg1_func_80010CA8 adjustment,

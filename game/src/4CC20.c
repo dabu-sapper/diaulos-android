@@ -1,5 +1,4 @@
 #include "global.h"
-#include <stdio.h>
 #include "color_adjustment.h"
 #include <stdarg.h>
 #include "4CC20.h"
@@ -974,6 +973,7 @@ typedef struct ModelLibraryDescriptor {
 } ModelLibraryDescriptor;
 
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
+extern void Port_BuildModelAnimationBank(S1_MemoryBlock *pool, void *blob); // PORT: 41B60.c
 static const ModelLibraryDescriptor *ModelLibrary_Descriptor(void *blob) {
     return (const ModelLibraryDescriptor *)func_80003240(Port_CallBlobEntry(blob, 0, 0));
 }
@@ -986,9 +986,8 @@ static void *ModelLibrary_Blob(s32 id) {
     return NULL;
 }
 
-// The N64 address of the geo layout `index` of model `id` (0 if the blob is not loaded).
-uintptr_t func_8004DE84(s32 arg0, s32 arg1) {
-    void *blob = ModelLibrary_Blob(arg0);
+// The N64 address of the geo layout `index` of the model blob (0 if the blob is not loaded).
+static uintptr_t ModelLibrary_Layout(void *blob, s32 index) {
     const ModelLibraryDescriptor *descriptor;
     const u32 *table;
 
@@ -1000,7 +999,12 @@ uintptr_t func_8004DE84(s32 arg0, s32 arg1) {
         return 0;
     }
     table = (const u32 *)func_80003240(PORT_BE32(descriptor->table));
-    return table != NULL ? PORT_BE32(table[arg1]) : 0;
+    return table != NULL ? PORT_BE32(table[index]) : 0;
+}
+
+// The N64 address of the geo layout `index` of model `id` (0 if the blob is not loaded).
+uintptr_t func_8004DE84(s32 arg0, s32 arg1) {
+    return ModelLibrary_Layout(ModelLibrary_Blob(arg0), arg1);
 }
 
 s32 func_8004DEF8(s32 arg0) { // PORT: was void; callers read v0
@@ -1008,16 +1012,16 @@ s32 func_8004DEF8(s32 arg0) { // PORT: was void; callers read v0
 }
 
 // Builds model `id`'s layout `index` in `pool`; the node's getAnimationBank slot holds the blob (Port_SceneAnimationBank).
-extern void *Port_SceneModelAnimationOnly(void *pool, void *blob); // PORT: 41B60.c
 u8* func_8004DF38(void *pool, s32 id, s32 index) {
     u8* result = NULL;
-    uintptr_t entry = func_8004DE84(id, index);
+    void *blob = ModelLibrary_Blob(id); // PORT: loaded once, the node and its animation bank must name the same copy
+    uintptr_t entry = ModelLibrary_Layout(blob, index);
 
     if (entry != 0) {
         result = process_geo_layout(pool, (void *)entry);
         if (result != NULL) {
-            Model_SetAnimationBlob(result, ModelLibrary_Blob(id));
-            Port_SceneModelAnimationOnly(pool, ModelLibrary_Blob(id)); // PORT: the table the animation calls read
+            Port_BuildModelAnimationBank(pool, blob); // PORT: the host bank getAnimationBank(0) returns for the blob
+            Model_SetAnimationBlob(result, blob);
         }
     }
     return result;

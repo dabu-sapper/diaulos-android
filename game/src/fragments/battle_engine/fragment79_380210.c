@@ -25,7 +25,7 @@ void BattleAnim_ModelDispatch_093(u8 *arg0, ActivePokemon *arg1) {
     extern u8 D_8418393C;
 
     D_841911E8 = func_8410B330(arg0);
-    func_841203B4(arg0 + 0x2C, D_841911E8->unk_88, 0.05f);
+    func_841203B4((u8 *)&((S1_unk_D_86002F34_00C *)arg0)->unk_24.fovy, D_841911E8->unk_88, 0.05f); // PORT: was arg0 + 0x2C, the N64 offset
     if (func_8411DC80(arg1->unk_61F,
             (s32 *)&D_8418393C, 8) == 0) {
         func_8410DFC4(arg0, arg1);

@@ -71,49 +71,25 @@ typedef struct F2684State {
     /* 0x10 */ MinigameModelSlot *tail;
 } F2684State;
 
-/* PORT: one record of the effect pool func_87F03BB0 builds (32 bytes on the N64; slot->data points here): the
- * sprite effect func_87F03F38 spawns, stepped by func_87F03D9C and drawn by func_87F04018. */
-typedef struct unk_func_87F04018 {
-    /* 0x00 */ f32 unk_00;
-    /* 0x04 */ s32 unk_04;        // life in frames
-    /* 0x08 */ struct MinigameSpritePool *owner;
-    /* 0x0C */ u8 unk_0C;
-    /* 0x0D */ u8 unk_0D;
-    /* 0x0E */ u16 unk_0E;        // frame stamp (D_80094904) of the last step
-    /* 0x10 */ Color_RGBA8 environment;
-    /* 0x14 */ s16 spin;
-    /* 0x18 */ f32 unk_18;        // scale factor per frame
-    /* 0x1C */ u16 unk_1C;        // its high byte picks the texture variant
-    /* 0x1E */ u16 unk_1E;        // added to unk_1C each frame
-} unk_func_87F04018;
-
-/* PORT: the pool of those records (func_87F03BB0): 0x20 bytes on the N64. */
-typedef struct MinigameSpritePool {
-    /* 0x00 */ F2684State pool;
-    /* 0x14 */ MinigameModelSlot *slots;
-    /* 0x18 */ unk_func_87F04018 *records;
-    /* 0x1C */ void *geo;
-} MinigameSpritePool;
-
 /* PORT: one record of the pool func_87F034F0 builds (32 bytes on the N64; slot->data points here): a sprite effect
  * stepped by func_87F03730, optionally following a model (target). */
-typedef struct MinigameFxRecord {
-    /* 0x00 */ struct MinigameFxPool *owner;
+typedef struct F34F0Record {
+    /* 0x00 */ struct F34F0Pool *owner;
     /* 0x04 */ S1_Vec3f pos;            // offset from the target when there is one
     /* 0x10 */ S1_unk_D_86002F58_004_000 *target;
     /* 0x14 */ s32 life;                // frames
     /* 0x18 */ u16 stamp;               // D_80094904 when last stepped
     /* 0x1A */ u16 age;                 // frames, picks the texture variant
     /* 0x1C */ u8 kind;                 // 0 or 1: picks the geo and textures
-} MinigameFxRecord;
+} F34F0Record;
 
 /* PORT: the pool of those records (func_87F034F0): 0x24 bytes on the N64. */
-typedef struct MinigameFxPool {
+typedef struct F34F0Pool {
     /* 0x00 */ F2684State pool;
     /* 0x14 */ MinigameModelSlot *slots;
-    /* 0x18 */ MinigameFxRecord *records;
+    /* 0x18 */ F34F0Record *records;
     /* 0x1C */ void *geo[2];            // by kind
-} MinigameFxPool;
+} F34F0Pool;
 
 typedef struct {
     s32 mode;
@@ -189,6 +165,32 @@ typedef struct MinigameTwinklePool {
     /* 0x18 */ MinigameTwinkle *records;
     /* 0x1C */ void *geo;
 } MinigameTwinklePool;
+
+/* PORT: an effect sprite (func_87F03F38, fragment64_326820): a slot's record, drawn with texture file 159 (func_87F04018).
+ * Scalars stay at their N64 offsets; the owner pointer moved to the end. 0x20 bytes on the N64. */
+typedef struct MinigameFx {
+    /* 0x00 */ f32 size;
+    /* 0x04 */ s32 life;            // frames
+    /* 0x08 */ u32 unk_08;          // N64: the owner pool (now `owner`)
+    /* 0x0C */ u8 mode;
+    /* 0x0D */ u8 unk_0D;
+    /* 0x0E */ u16 stamp;           // the last frame counted (D_80094904)
+    /* 0x10 */ Color_RGBA8 environment;
+    /* 0x14 */ s16 spin;
+    /* 0x16 */ u8 unk_16[2];
+    /* 0x18 */ f32 scaleStep;       // scale multiplier per frame
+    /* 0x1C */ u16 frame;           // high byte picks the texture entry (D_87F0F670)
+    /* 0x1E */ u16 frameStep;
+    struct MinigameFxPool *owner;
+} MinigameFx;
+
+/* The effect pool (func_87F03BB0): 0x20 bytes on the N64. */
+typedef struct MinigameFxPool {
+    /* 0x00 */ F2684State pool;
+    /* 0x14 */ MinigameModelSlot *slots;
+    /* 0x18 */ MinigameFx *records;
+    /* 0x1C */ void *geo;
+} MinigameFxPool;
 
 /* A panel colour: named bytes in N64 (big-endian word) order. Set it by byte (func_87F0BD30), never as .packed. */
 typedef union SlotPanelColor {
@@ -279,6 +281,25 @@ typedef struct MinigamePlayerGlowRing {
     /* 0x4 */ struct S1_unk_D_86002F58_004_000 *source; // the model the ring follows
     /* 0x8 */ MinigamePlayerGlow *owner;
 } MinigamePlayerGlowRing;
+
+/* PORT: a player's badge (func_87F029EC, fragment64_324FB0): the shield-shaped tag above a mini-game player's model,
+ * drawn with texture file 0x1B2 (36x28 RGBA32: entry 1 is a grey "COM", entry 6 a blue "1P"; dumped from the port).
+ * 0x18 bytes on the N64, whose offsets are given; the anchor was a 4-byte pointer. */
+typedef struct MinigamePlayerBadge {
+    /* 0x00 */ struct S1_unk_D_86002F58_004_000 *anchor; // the model whose position it follows, NULL: only the offset
+    /* 0x04 */ Vec3f offset;
+    /* 0x10 */ u8 player;                               // the port, 0-3: the texture entry is taken from D_87F0F640/50[player]
+    /* 0x11 */ u8 human;                                // 1 << player if that port is a human (session byte 0x2182): D_87F0F650
+    /* 0x12 */ u8 color[4];                             // env colour, R G B A
+} MinigamePlayerBadge;
+
+/* PORT: the four badges of a mini-game (func_87F029B8): 0x20 bytes on the N64, the layout of MinigameTwinklePool. */
+typedef struct MinigamePlayerBadgePool {
+    /* 0x00 */ F2684State pool;
+    /* 0x14 */ MinigameModelSlot *slots;
+    /* 0x18 */ MinigamePlayerBadge *badges;
+    /* 0x1C */ void *geo;       // process_geo_layout(D_87F0F728)
+} MinigamePlayerBadgePool;
 
 u8 *func_87F0D1A0(MinigamePlayerGlow *arg0);
 void func_87F0D44C(MinigamePlayerGlow *arg0);
