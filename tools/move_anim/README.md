@@ -14,6 +14,37 @@ type at a time (one agent per type), then the worst pictures are looked at by ey
    `ARES_REF_SRC` = the ares build and source directories, `PORT_BIN` = `build/diaulos`, `SDL_AUDIO_DRIVER=dummy`.
    Python needs numpy and Pillow.
 
+## One-time setup (macOS)
+
+The build, `run.py` and `ares_ref` have macOS paths (Plethron's): the port renders with Metal and its screenshots
+read the Metal screen back (Retina sizes are scaled down by `compare.py`), and `ares_ref` loads MoltenVK from an
+installed ares.app. Apple Silicon passes variadic arguments on the stack, so a declaration without `...` of a
+function defined with one (or the other way round) breaks only there: keep declarations exactly as defined.
+
+1. Tools: Xcode command line tools, then
+   `brew install cmake ninja python sdl3 libpng glew libzip nlohmann-json tinyxml2 spdlog` and
+   `python3 -m pip install numpy pillow`.
+2. Build the port: `cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo && ninja -C build`.
+3. ares: `brew install --cask ares-emulator` (only for its MoltenVK, `run.py` points `DYLD_LIBRARY_PATH` at
+   `/Applications/ares.app/Contents/Frameworks`), then `tools/ares_ref/build.sh ~/ares_ref`, which gives
+   `ARES_REF_BUILD=~/ares_ref/build` and `ARES_REF_SRC=~/ares_ref/ares`.
+4. No Xvfb: `run.py` hides the port's window. Run from a logged-in desktop session (a Terminal on the Mac), not a
+   bare SSH login, because the port still opens a (hidden) Metal window.
+5. Environment as above (`ROM`, `ARES_REF_BUILD`, `ARES_REF_SRC`, `PORT_BIN=build/diaulos`).
+
+All types, one report and one set of contact sheets per type (`--jobs` about half the performance cores: each batch
+runs one game at a time, one core each):
+
+```
+for T in FIRE WATER GRASS ELECTRIC ICE FIGHTING POISON GROUND FLYING PSYCHIC BUG ROCK GHOST DRAGON DARK STEEL NORMAL; do
+    python3 tools/move_anim/move_anim.py run ~/ma/$T $T --jobs 4
+    python3 tools/move_anim/sheets.py ~/ma/$T ~/ma/sheets/$T
+done
+```
+
+Scores from Metal are close to but not the same as OpenGL's (cloud container): compare moves with each other within
+one machine's run, not across machines.
+
 Never commit the pictures or anything taken from the ROM.
 
 ## Running a type
