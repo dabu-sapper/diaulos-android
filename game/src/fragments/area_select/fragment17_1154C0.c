@@ -95,7 +95,7 @@ s32 func_82205D78(s32 arg0, void *arg1) {
         if (D_822105F0 == 1) {
             ((UiTextNode *)arg1)->node.status |= 2;
             ((UiTextNode *)arg1)->entry =
-                *(s16 *)(D_8220D8D2 + temp_v0 * 0x34);
+                (s16)Port_ReadBE16(D_8220D8D2 + temp_v0 * 0x34); // PORT: D_8220D8D0 rows are big-endian bytes
         } else {
             ((UiTextNode *)arg1)->node.status &= 0xFFFD;
         }
