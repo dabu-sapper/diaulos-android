@@ -18,6 +18,35 @@ without timeouts and pairs all 48 captures; five visual outliers remain, so it
 is not visually accepted. Earlier `_hit` captures that timed out do not prove
 charging-attack coverage.
 
+Further effect-rendering corrections are being replayed in `parity-v15`:
+
+- The shared effect scratch area was allocated from an eight-record trail
+  declaration (6,976 host bytes), although other effects and its reset use the
+  full 0x5C90-byte N64 region. The 7,200-byte host ripple grid overwrote the
+  following shared matrix. Reserve twice the N64 scratch capacity for host
+  expansion, retaining the original N64 symbol extent and neighbouring aliases.
+- That shared matrix, `D_841A4D08`, was also declared as bytes. Graphics translation
+  consequently byte-swapped a matrix already written in native word order,
+  placing the ripple grid outside the viewport. Declare it as `Mtx[1]` and give
+  its generated symbol matrix metadata. Screech's purple overlay is restored;
+  its 36-checkpoint control improves from 10 outliers (maximum 24.363/255) to
+  three (maximum 7.759/255). Those remaining stat-lowering outliers stay open.
+- The model-relative camera at 0x8410E8E4 also needs unsigned rotation indices,
+  matching the ROM's `lhu` instructions at 0x8410E930 and 0x8410E984.
+
+`tools/test_effect_scratch.py` compiles the real ripple initializer/update with
+a next-global canary: the old allocation overwrites it; the enlarged storage
+preserves it. The data-lifter fixture checks raw versus native classification.
+Temporary GPU vertex tracing was removed, and libultraship remains at its
+original pinned commit.
+
+The isolated Bide route now explicitly commands four storing/release turns
+against Tackle: 144/144 checkpoints pass (maximum 5.847/255), with matching
+state and actual release damage. Counter, Sleep Talk and the standalone Splash
+control also have passing prerequisite-aware attempts. These findings do not
+establish full coverage of a later binary: the ledger can require an exact
+binary SHA-256 using `--port-binary`.
+
 The comparison integration is `comparison/moves-2026-12-04`; fixes are on
 `fix/move-comparison-parity`. See `TRIAGE-2026-12-04.md` for the preserved initial findings.
 The reference remains ares `9408cb43d4948fc3ea6e152a307a34348df3fe04`, libultraship remains

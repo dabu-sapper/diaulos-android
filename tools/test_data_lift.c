@@ -48,6 +48,10 @@ int main(void) {
     // Returning the earlier byte representation skips endian conversion/relocation.
     uint16_t* words = Lift_ResolveAs(0x80000010, 2);
     assert(words != (void*)pointers[0] && words[0] == 0x2122);
+    // Host-written numeric buffers must bypass the graphics raw-byte swap.
+    // Declaring an effect matrix as bytes incorrectly opts it into that swap.
+    assert(Lift_IsRaw(pointers[0]));
+    assert(!Lift_IsRaw(words));
     assert(Lift_ResolveAs(0x80000010, 2) == words);
     assert(Lift_ResolveAs(0x80000010, 0) == pointers[0]);
     // A named byte block also needs a separate pointer-bearing representation.
