@@ -188,19 +188,19 @@ void func_87F0277C(void *arg0) {
 }
 
 s32 func_87F02800(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
-    u8 *resource;
-    u8 *position;
+    MinigameModelSlot *slot;
+    MinigamePlayerBadge *badge;
 
     if (arg0 == 2) {
-        resource = arg1->unk_000.unk_14;
-        position = *(u8 **)(resource + 0x20);
-        arg1->unk_024.x = *(f32 *)(position + 4);
-        arg1->unk_024.y = *(f32 *)(position + 8);
-        arg1->unk_024.z = *(f32 *)(position + 0xC);
-        if (*(u8 **)position != NULL) {
-            arg1->unk_024.x += *(f32 *)(*(u8 **)position + 0x24);
-            arg1->unk_024.y += *(f32 *)(*(u8 **)position + 0x28);
-            arg1->unk_024.z += *(f32 *)(*(u8 **)position + 0x2C);
+        slot = (MinigameModelSlot *)arg1->unk_000.unk_14;
+        badge = slot->data;
+        arg1->unk_024.x = badge->offset.x;
+        arg1->unk_024.y = badge->offset.y;
+        arg1->unk_024.z = badge->offset.z;
+        if (badge->anchor != NULL) {
+            arg1->unk_024.x += badge->anchor->unk_024.x;
+            arg1->unk_024.y += badge->anchor->unk_024.y;
+            arg1->unk_024.z += badge->anchor->unk_024.z;
         }
     }
     return 1;
@@ -219,32 +219,23 @@ extern void func_8003CD84(void);
 
 s32 func_87F02878(s32 arg0, s32 arg1) {
     S1_unk_D_86002F58_004_000 *context;
-    void *record;
-    u8 *tex;
-    u8 index;
+    MinigameModelSlot *slot;
+    MinigamePlayerBadge *badge;
     s32 palette;
-    s32 texture;
-    Gfx *gfx;
 
     context = D_8009491C;
     if (arg0 == 5) {
-        record = context->unk_000.unk_14;
-        if (!(*(s32 *)((u8 *)record + 0xC) & 0x10000000)) {
-            tex = *(u8 **)((u8 *)record + 0x20);
-            index = tex[0x10];
-            if (tex[0x11] & (1 << index)) {
-                palette = *(s32 *)((u8 *)D_87F0F650 + index * 4);
+        slot = (MinigameModelSlot *)context->unk_000.unk_14;
+        if (!(slot->flags & 0x10000000)) {
+            badge = slot->data;
+            if (badge->human & (1 << badge->player)) {
+                palette = D_87F0F650[badge->player];
             } else {
-                palette = D_87F0F640[index];
+                palette = D_87F0F640[badge->player];
             }
-            texture = func_8004CA60(func_8004C990(0x1B2, palette));
             gDPPipeSync(D_800D0510++);
-            { Gfx *segment = D_800D0510++;
-            segment->words.w1 = texture;
-            segment->words.w0 = 0xDB06003C; }
-            { Gfx *segment = D_800D0510++;
-            segment->words.w0 = 0xFB000000;
-            segment->words.w1 = _SHIFTL(tex[0x13], 16, 8) | _SHIFTL(tex[0x14], 8, 8) | _SHIFTL(tex[0x15], 0, 8) | _SHIFTL(tex[0x12], 24, 8); }
+            gSPSegment(D_800D0510++, 0xF, func_8004CA60(func_8004C990(0x1B2, palette)));
+            gDPSetEnvColor(D_800D0510++, badge->color[0], badge->color[1], badge->color[2], badge->color[3]);
             gSPDisplayList(D_800D0510++, D_87F0F6C0);
             GeoRender_ApplyMaterialState();
         }
@@ -253,8 +244,8 @@ s32 func_87F02878(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_87F02878 end */
 
-void func_87F029B8(s32 arg0, u8 arg1) {
-    func_87F029EC(&D_87F119C0, (u8 *)arg0, arg1);
+void func_87F029B8(MinigamePlayerBadgePool *arg0, u8 arg1) {
+    func_87F029EC(&D_87F119C0, arg0, arg1);
 }
 
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -266,62 +257,36 @@ extern void func_80037E3C(void *, s32 (*)(s32, u8 *), void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 
-void func_87F029EC(void *arg0, u8 *arg1, u8 arg2) {
-    u8 *pool;
-    u8 *object;
-    u8 *model;
+void func_87F029EC(void *arg0, MinigamePlayerBadgePool *arg1, u8 arg2) {
+    S1_MemoryBlock *pool;
+    MinigameModelSlot *object;
     s32 i;
-    s32 offset;
 
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    *(u8 **)(arg1 + 20) = (u8 *)MainPool_AllocAligned(pool, 1584, 4);
-    *(u8 **)(arg1 + 24) = (u8 *)MainPool_AllocAligned(pool, 96, 4);
-    *(void **)(arg1 + 28) = process_geo_layout(pool, D_87F0F728);
+    arg1->slots = MainPool_AllocAligned(pool, 4 * sizeof(MinigameModelSlot), 4);
+    arg1->badges = MainPool_AllocAligned(pool, 4 * sizeof(MinigamePlayerBadge), 4);
+    arg1->geo = process_geo_layout(pool, D_87F0F728);
     MainPool_FinalizeAllocation(pool);
     func_8004C8C0(434);
-    func_87F0252C(arg0, (F2684State *)arg1, *(u8 **)(arg1 + 20), 4);
+    func_87F0252C(arg0, &arg1->pool, arg1->slots, 4);
     for (i = 0; i != 4; i++) {
-        object = func_87F025B8(arg1, NULL);
+        object = func_87F025B8(&arg1->pool, NULL);
         if (object != NULL) {
-            offset = i * 24;
-            model = object + 36;
-            func_80037E3C(model, func_87F02800, object);
-            *(u8 **)(object + 32) = *(u8 **)(arg1 + 24) + offset;
-            func_8003F1DC(model);
-            func_8003F114(model, 0, -1, *(void **)(arg1 + 28));
-            object[38] |= 8;
+            func_80037E3C(&object->model, func_87F02800, object);
+            object->data = &arg1->badges[i];
+            func_8003F1DC(&object->model);
+            func_8003F114((u8 *)&object->model, 0, -1, arg1->geo);
+            object->model.unk_000.unk_02 |= 8;
         }
     }
-    (*(u8 **)(arg1 + 24))[18] = 0xFF;
-    (*(u8 **)(arg1 + 24))[19] = 0xFF;
-    (*(u8 **)(arg1 + 24))[20] = 0xFF;
-    (*(u8 **)(arg1 + 24))[21] = 0xFF;
-    (*(u8 **)(arg1 + 24))[17] = arg2 & 1;
-    (*(u8 **)(arg1 + 24))[16] = 0;
-    *(s32 *)(*(u8 **)(arg1 + 24) + 0) = 0;
-    Vec3f_SetComponentsDuplicate(*(u8 **)(arg1 + 24) + 4, 0.0f, 0.0f, 0.0f);
-    (*(u8 **)(arg1 + 24))[42] = 0xFF;
-    (*(u8 **)(arg1 + 24))[43] = 0xFF;
-    (*(u8 **)(arg1 + 24))[44] = 0xFF;
-    (*(u8 **)(arg1 + 24))[45] = 0xFF;
-    (*(u8 **)(arg1 + 24))[41] = arg2 & 2;
-    (*(u8 **)(arg1 + 24))[40] = 1;
-    *(s32 *)(*(u8 **)(arg1 + 24) + 24) = 0;
-    Vec3f_SetComponentsDuplicate(*(u8 **)(arg1 + 24) + 28, 0.0f, 0.0f, 0.0f);
-    (*(u8 **)(arg1 + 24))[66] = 0xFF;
-    (*(u8 **)(arg1 + 24))[67] = 0xFF;
-    (*(u8 **)(arg1 + 24))[68] = 0xFF;
-    (*(u8 **)(arg1 + 24))[69] = 0xFF;
-    (*(u8 **)(arg1 + 24))[65] = arg2 & 4;
-    (*(u8 **)(arg1 + 24))[64] = 2;
-    *(s32 *)(*(u8 **)(arg1 + 24) + 48) = 0;
-    Vec3f_SetComponentsDuplicate(*(u8 **)(arg1 + 24) + 52, 0.0f, 0.0f, 0.0f);
-    (*(u8 **)(arg1 + 24))[90] = 0xFF;
-    (*(u8 **)(arg1 + 24))[91] = 0xFF;
-    (*(u8 **)(arg1 + 24))[92] = 0xFF;
-    (*(u8 **)(arg1 + 24))[93] = 0xFF;
-    (*(u8 **)(arg1 + 24))[89] = arg2 & 8;
-    (*(u8 **)(arg1 + 24))[88] = 3;
-    *(s32 *)(*(u8 **)(arg1 + 24) + 72) = 0;
-    Vec3f_SetComponentsDuplicate(*(u8 **)(arg1 + 24) + 76, 0.0f, 0.0f, 0.0f);
+    for (i = 0; i < 4; i++) {
+        arg1->badges[i].color[0] = 0xFF;
+        arg1->badges[i].color[1] = 0xFF;
+        arg1->badges[i].color[2] = 0xFF;
+        arg1->badges[i].color[3] = 0xFF;
+        arg1->badges[i].human = arg2 & (1 << i);
+        arg1->badges[i].player = i;
+        arg1->badges[i].anchor = NULL;
+        Vec3f_SetComponentsDuplicate(&arg1->badges[i].offset, 0.0f, 0.0f, 0.0f);
+    }
 }

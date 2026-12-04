@@ -351,7 +351,7 @@ void func_87F024CC(void);
 // PORT: func_87F0277C is declared in port_types.h
 s32 func_87F02800(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 s32 func_87F02878(s32 arg0, s32 arg1);
-void func_87F029B8(s32 arg0, u8 arg1);
+void func_87F029B8(MinigamePlayerBadgePool *arg0, u8 arg1);
 void func_87F02CB0(struct MinigameTwinklePool *arg0, s32 arg1);
 struct MinigameModelSlot *func_87F0328C(struct MinigameTwinklePool *arg0, s32 arg1, f32 x, f32 y, f32 z, f32 scale, s32 arg6);
 void func_87F0339C(s32 arg0, void *arg1);
@@ -475,7 +475,7 @@ void func_87F005F0(f32 arg0, f32 arg1);
 s32 func_87F01110(s32 arg0, u8 *arg1);
 s32 func_87F01DA0(s32 arg0, void *arg1);
 void func_87F01E8C(s32 arg0, u8 *arg1);
-void func_87F029EC(void *arg0, u8 *arg1, u8 arg2);
+void func_87F029EC(void *arg0, MinigamePlayerBadgePool *arg1, u8 arg2);
 void func_87F02CE0(void *arg0, struct MinigameTwinklePool *arg1, s32 arg2);
 s32 func_87F02F00(s32 arg0, S1_GraphNode *arg1);
 void func_87F034F0(void *arg0, u8 *arg1, s32 arg2);

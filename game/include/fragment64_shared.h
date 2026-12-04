@@ -208,6 +208,25 @@ typedef struct MinigamePlayerGlowRing {
     /* 0x8 */ MinigamePlayerGlow *owner;
 } MinigamePlayerGlowRing;
 
+/* PORT: a player's badge (func_87F029EC, fragment64_324FB0): the shield-shaped tag above a mini-game player's model,
+ * drawn with texture file 0x1B2 (36x28 RGBA32: entry 1 is a grey "COM", entry 6 a blue "1P"; dumped from the port).
+ * 0x18 bytes on the N64, whose offsets are given; the anchor was a 4-byte pointer. */
+typedef struct MinigamePlayerBadge {
+    /* 0x00 */ struct S1_unk_D_86002F58_004_000 *anchor; // the model whose position it follows, NULL: only the offset
+    /* 0x04 */ Vec3f offset;
+    /* 0x10 */ u8 player;                               // the port, 0-3: the texture entry is taken from D_87F0F640/50[player]
+    /* 0x11 */ u8 human;                                // 1 << player if that port is a human (session byte 0x2182): D_87F0F650
+    /* 0x12 */ u8 color[4];                             // env colour, R G B A
+} MinigamePlayerBadge;
+
+/* PORT: the four badges of a mini-game (func_87F029B8): 0x20 bytes on the N64, the layout of MinigameTwinklePool. */
+typedef struct MinigamePlayerBadgePool {
+    /* 0x00 */ F2684State pool;
+    /* 0x14 */ MinigameModelSlot *slots;
+    /* 0x18 */ MinigamePlayerBadge *badges;
+    /* 0x1C */ void *geo;       // process_geo_layout(D_87F0F728)
+} MinigamePlayerBadgePool;
+
 u8 *func_87F0D1A0(MinigamePlayerGlow *arg0);
 void func_87F0D44C(MinigamePlayerGlow *arg0);
 
