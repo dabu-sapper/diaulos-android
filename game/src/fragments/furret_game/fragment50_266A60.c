@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64_shared.h"
 #include "controller.h" // PORT: D_800CE060 (was a local u8[])
 #include "geo.h" // PORT: the render globals
 #include "fragment50.h"
@@ -138,10 +139,10 @@ void func_86200344(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_86200344 end */
 
-extern void func_87F0277C(void *);
+// PORT: func_87F0277C is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_8003F1DC is declared in port_types.h
-extern void * func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: D_8620E198 is declared in a header
 void SceneMotion_CreateThreeModels(void) {
     s32 i;
@@ -462,7 +463,7 @@ void func_86201418(s32 arg0, s32 arg1, void *arg2) {
 
 extern void *D_87F119D8;
 extern void *D_87F119DC;
-extern void func_87F026E8(void *, void *);
+// PORT: func_87F026E8 is declared in port_types.h
 void func_8620148C(void) {
     func_87F026E8(D_87F119D8, D_87F119DC);
 }
@@ -480,7 +481,7 @@ void func_862014B8(s32 arg0, s32 arg1) {
     }
 }
 
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: D_8620E198 is declared in a header
@@ -576,24 +577,24 @@ void func_862017F8(void *arg0) {
     index = -1;
     entry = NULL;
     if (*(s32 *)((u8 *)D_8620E198 + 0x73BAC) > 0) {
-        if ((*(s32 *)((u8 *)D_87F119DC + 0xC) << 3) < 0) return;
-        if (*(f32 *)((u8 *)D_87F119DC + 0x48) <= 0.0f &&
-            *(f32 *)((u8 *)D_87F119DC + 0x50) < 0.0f &&
+        if ((((MinigameModelSlot *)D_87F119DC)->flags << 3) < 0) return;
+        if (((MinigameModelSlot *)D_87F119DC)->model.unk_024.x <= 0.0f &&
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z < 0.0f &&
             SceneMotion_IsCrossXZNonnegative(0.0f, -1200.0f, -1200.0f, 0.0f)) {
             index = 0;
         }
-        if (0.0f < *(f32 *)((u8 *)D_87F119DC + 0x48) &&
-            *(f32 *)((u8 *)D_87F119DC + 0x50) <= 0.0f &&
+        if (0.0f < ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x &&
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z <= 0.0f &&
             SceneMotion_IsCrossXZNonnegative(1200.0f, 0.0f, 0.0f, -1200.0f)) {
             index = 1;
         }
-        if (*(f32 *)((u8 *)D_87F119DC + 0x48) < 0.0f &&
-            0.0f <= *(f32 *)((u8 *)D_87F119DC + 0x50) &&
+        if (((MinigameModelSlot *)D_87F119DC)->model.unk_024.x < 0.0f &&
+            0.0f <= ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z &&
             SceneMotion_IsCrossXZNonnegative(-1200.0f, 0.0f, 0.0f, 1200.0f)) {
             index = 2;
         }
-        if (0.0f <= *(f32 *)((u8 *)D_87F119DC + 0x48) &&
-            0.0f < *(f32 *)((u8 *)D_87F119DC + 0x50) &&
+        if (0.0f <= ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x &&
+            0.0f < ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z &&
             SceneMotion_IsCrossXZNonnegative(0.0f, 1200.0f, 1200.0f, 0.0f)) {
             index = 3;
         }
@@ -604,7 +605,7 @@ void func_862017F8(void *arg0) {
                     func_80027A28(0xBF02, (u8)i);
                 }
             }
-            *(s32 *)((u8 *)D_87F119DC + 0xC) |= 0x10000000;
+            ((MinigameModelSlot *)D_87F119DC)->flags |= 0x10000000;
             *(s32 *)entry += *(s32 *)((u8 *)arg0 + 0x30);
         }
     }
@@ -612,7 +613,7 @@ void func_862017F8(void *arg0) {
 /* mkdraft:func_862017F8 end */
 
 extern void *D_87F119D8;
-extern void func_87F026E8(void *, void *);
+// PORT: func_87F026E8 is declared in port_types.h
 #define G ((u8 *)D_8620E198)
 #define O ((u8 *)D_87F119DC)
 #define F(p, off) (*(f32 *)((p) + (off)))
@@ -711,7 +712,7 @@ void func_86201DE4(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_86201E70 begin */
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: D_8620E198 is declared in a header
@@ -1025,7 +1026,7 @@ void func_862028F0(void) {
 }
 /* mkdraft:func_862028F0 end */
 
-extern void func_87F026E8(void *, void *);
+// PORT: func_87F026E8 is declared in port_types.h
 extern void func_87F0C094(void *, f32, f32, f32, f32, s16, s16);
 // PORT: D_8620E198 is declared in a header
 // The 0x73BAC field is accessed through this padded struct rather than a raw
@@ -1042,7 +1043,7 @@ void func_86202AC4(void) {
     s32 i;
     u8 *ptr;
 
-    func_80035700(osGetTime());
+    func_80035700(Port_XcheckOsGetCount(5, "func_86202AC4", (u32)osGetTime())); // PORT: mini-game cross-check (xcheck.c)
     ptr = (u8 *)D_8620E198 + 0x188;
     for (i = 0; i < 0x80; i++) {
         func_87F026E8((u8 *)D_8620E198 + 0x174, ptr);
@@ -1146,13 +1147,13 @@ extern void func_87F024CC(void);
 
 extern void func_87F02CB0(void *,s32);
 
-extern void func_87F0252C(void *,void *,void *,s32);
+// PORT: func_87F0252C is declared in port_types.h
 
 extern void func_87F029B8(void *,s32);
 
-extern void func_87F0D48C(u8 *arg0, void *arg1, void *arg2);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32FE10.c
 
-extern s32 func_87F04314(s16,s8,s8,s32,s8,s8,s8,s8,s8,void *,void *,void *);
+extern s32 func_87F04314(s16 bank, s8 labelColumn, s8 labelRow, const char *label, s8 column, s8 row, s8 kind, s8 width,
+                  s8 decimals, void *value, void *min, void *max);
 
 
 extern void func_87F00688(void);
@@ -1208,24 +1209,24 @@ for(i=0;i!=4;i++) {
 }
 SceneAux_LoadResources();
 func_86202AC4();
-func_87F04314(0,0,0,(s32)"GRAVITY",12,0,10,1,3,(void *)(((u8 *)D_8620E198)+0),(void *)(((u8 *)D_8620E198)+4),(void *)(((u8 *)D_8620E198)+8));
-func_87F04314(0,0,1,(s32)"SP DEC",12,1,10,1,5,(void *)(((u8 *)D_8620E198)+48),(void *)(((u8 *)D_8620E198)+52),(void *)(((u8 *)D_8620E198)+56));
-func_87F04314(0,0,2,(s32)"F_BOUND",12,2,10,1,3,(void *)(((u8 *)D_8620E198)+12),(void *)(((u8 *)D_8620E198)+16),(void *)(((u8 *)D_8620E198)+20));
-func_87F04314(0,0,3,(s32)"PHYSICS",12,3,6,1,3,(void *)(((u8 *)D_8620E198)+60),(void *)(((u8 *)D_8620E198)+64),(void *)(((u8 *)D_8620E198)+68));
-func_87F04314(0,0,4,(s32)"SHOT_PW",12,4,10,4,5,(void *)(((u8 *)D_8620E198)+24),(void *)(((u8 *)D_8620E198)+28),(void *)(((u8 *)D_8620E198)+32));
-func_87F04314(0,0,5,(s32)"SPD MX",12,5,10,3,3,(void *)(((u8 *)D_8620E198)+36),(void *)(((u8 *)D_8620E198)+40),(void *)(((u8 *)D_8620E198)+44));
-func_87F04314(1,0,0,(s32)"EGGS",12,0,6,2,3,(void *)(((u8 *)D_8620E198)+72),(void *)(((u8 *)D_8620E198)+76),(void *)(((u8 *)D_8620E198)+80));
-func_87F04314(1,0,1,(s32)"EGG SIZE",12,1,10,2,3,(void *)(((u8 *)D_8620E198)+100),(void *)(((u8 *)D_8620E198)+104),(void *)(((u8 *)D_8620E198)+108));
-func_87F04314(1,16,0,(s32)"SO POS",28,0,10,2,3,(void *)(((u8 *)D_8620E198)+204),(void *)(((u8 *)D_8620E198)+208),(void *)(((u8 *)D_8620E198)+212));
-func_87F04314(1,16,1,(s32)"SO SC",28,1,10,3,3,(void *)(((u8 *)D_8620E198)+216),(void *)(((u8 *)D_8620E198)+220),(void *)(((u8 *)D_8620E198)+224));
-func_87F04314(2,0,0,(s32)"OPERATION",12,0,6,2,0,(void *)(((u8 *)D_8620E198)+84),(void *)(((u8 *)D_8620E198)+88),(void *)(((u8 *)D_8620E198)+92));
-func_87F04314(2,0,1,(s32)"CAM LOK X",12,1,10,5,3,(void *)(((u8 *)D_8620E198)+124),&D_86208030,&D_86208034);
-func_87F04314(2,0,2,(s32)"CAM LOK Y",12,2,10,5,3,(void *)(((u8 *)D_8620E198)+128),&D_86208030,&D_86208034);
-func_87F04314(2,0,3,(s32)"CAM LOK Z",12,3,10,5,3,(void *)(((u8 *)D_8620E198)+132),&D_86208030,&D_86208034);
-func_87F04314(2,0,4,(s32)"CAM DIST",12,4,10,5,3,(void *)(((u8 *)D_8620E198)+136),&D_86208030,&D_86208034);
-func_87F04314(2,0,5,(s32)"CAM AG_X",14,5,4,5,0,(void *)(((u8 *)D_8620E198)+140),&D_87F0FB08,&D_87F0FB0C);
-func_87F04314(2,0,6,(s32)"CAM AG_Y",14,6,4,5,0,(void *)(((u8 *)D_8620E198)+142),&D_87F0FB08,&D_87F0FB0C);
-func_87F04314(2,0,7,(s32)"SHUFFLE  ",12,7,3,1,0,(void *)(((u8 *)D_8620E198)+96),(void *)(((u8 *)D_8620E198)+97),(void *)(((u8 *)D_8620E198)+98));
+func_87F04314(0,0,0,"GRAVITY",12,0,10,1,3,(void *)(((u8 *)D_8620E198)+0),(void *)(((u8 *)D_8620E198)+4),(void *)(((u8 *)D_8620E198)+8));
+func_87F04314(0,0,1,"SP DEC",12,1,10,1,5,(void *)(((u8 *)D_8620E198)+48),(void *)(((u8 *)D_8620E198)+52),(void *)(((u8 *)D_8620E198)+56));
+func_87F04314(0,0,2,"F_BOUND",12,2,10,1,3,(void *)(((u8 *)D_8620E198)+12),(void *)(((u8 *)D_8620E198)+16),(void *)(((u8 *)D_8620E198)+20));
+func_87F04314(0,0,3,"PHYSICS",12,3,6,1,3,(void *)(((u8 *)D_8620E198)+60),(void *)(((u8 *)D_8620E198)+64),(void *)(((u8 *)D_8620E198)+68));
+func_87F04314(0,0,4,"SHOT_PW",12,4,10,4,5,(void *)(((u8 *)D_8620E198)+24),(void *)(((u8 *)D_8620E198)+28),(void *)(((u8 *)D_8620E198)+32));
+func_87F04314(0,0,5,"SPD MX",12,5,10,3,3,(void *)(((u8 *)D_8620E198)+36),(void *)(((u8 *)D_8620E198)+40),(void *)(((u8 *)D_8620E198)+44));
+func_87F04314(1,0,0,"EGGS",12,0,6,2,3,(void *)(((u8 *)D_8620E198)+72),(void *)(((u8 *)D_8620E198)+76),(void *)(((u8 *)D_8620E198)+80));
+func_87F04314(1,0,1,"EGG SIZE",12,1,10,2,3,(void *)(((u8 *)D_8620E198)+100),(void *)(((u8 *)D_8620E198)+104),(void *)(((u8 *)D_8620E198)+108));
+func_87F04314(1,16,0,"SO POS",28,0,10,2,3,(void *)(((u8 *)D_8620E198)+204),(void *)(((u8 *)D_8620E198)+208),(void *)(((u8 *)D_8620E198)+212));
+func_87F04314(1,16,1,"SO SC",28,1,10,3,3,(void *)(((u8 *)D_8620E198)+216),(void *)(((u8 *)D_8620E198)+220),(void *)(((u8 *)D_8620E198)+224));
+func_87F04314(2,0,0,"OPERATION",12,0,6,2,0,(void *)(((u8 *)D_8620E198)+84),(void *)(((u8 *)D_8620E198)+88),(void *)(((u8 *)D_8620E198)+92));
+func_87F04314(2,0,1,"CAM LOK X",12,1,10,5,3,(void *)(((u8 *)D_8620E198)+124),&D_86208030,&D_86208034);
+func_87F04314(2,0,2,"CAM LOK Y",12,2,10,5,3,(void *)(((u8 *)D_8620E198)+128),&D_86208030,&D_86208034);
+func_87F04314(2,0,3,"CAM LOK Z",12,3,10,5,3,(void *)(((u8 *)D_8620E198)+132),&D_86208030,&D_86208034);
+func_87F04314(2,0,4,"CAM DIST",12,4,10,5,3,(void *)(((u8 *)D_8620E198)+136),&D_86208030,&D_86208034);
+func_87F04314(2,0,5,"CAM AG_X",14,5,4,5,0,(void *)(((u8 *)D_8620E198)+140),&D_87F0FB08,&D_87F0FB0C);
+func_87F04314(2,0,6,"CAM AG_Y",14,6,4,5,0,(void *)(((u8 *)D_8620E198)+142),&D_87F0FB08,&D_87F0FB0C);
+func_87F04314(2,0,7,"SHUFFLE  ",12,7,3,1,0,(void *)(((u8 *)D_8620E198)+96),(void *)(((u8 *)D_8620E198)+97),(void *)(((u8 *)D_8620E198)+98));
 ((unk_func_86202E94 *)D_8620E198)->unk_73CBC=0;
 if ((*(u8 **)(((u8 *)D_8620E198)+244))[0x2180]==4) {
 func_8620736C();
@@ -1429,7 +1430,6 @@ void func_86203F50(s32 n, s32 x, s32 y, u8 r1, u8 g1, u8 b1, u8 r2, u8 g2, u8 b2
 }
 
 extern void GfxRect_DrawTextured(s32, s32, s16, s16, s32, s32, s32, s32, s32);
-extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 extern void func_87F061F0(void);
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
@@ -1695,7 +1695,6 @@ extern void func_87C037C0(void *, void *);
 extern void func_87F0C3EC(void *);
 extern void func_87F006BC(void);
 extern s32 func_87F02104(void);
-extern void func_87F0D5B8(void *);
 extern s32 func_87F0C6F4(void *);
 void func_86204FEC(void) {
     func_87C037C0((u8 *)D_8620E198 + 0x73CC4, *(void **)((u8 *)*(void **)((u8 *)D_8620E198 + 0xF0) + 12));

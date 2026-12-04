@@ -18,7 +18,7 @@ s32 func_80071940(s32 arg0, s32 arg1) {
 extern void *func_8004DDF4(s32);
 extern s32 func_8004DEF8(s32);
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
+extern void *WidgetTree_RunMessagePanelSilent(void *, s32);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 void func_80071984(s32 arg0, s32 arg1) {
     s32 state;

@@ -13,7 +13,7 @@ static Fragment2State D_81900820;
 // so func_8190037C's sBlinkTimer stays at 0x81900DFC.
 static u8 sFragment2StatePad[0x1C];
 
-extern s32 D_81900DE0;
+extern S1_GraphNode D_81900DE0[1]; // PORT: a graph container node (was s32)
 // PORT: func_8004C990 is declared in port_types.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -21,8 +21,8 @@ extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as 
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void GeoNode_CreateContainer(void *, void *);
 // PORT: func_8003F03C is declared in port_types.h
-extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
-void func_81900020(s32 arg0) {
+extern Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
+void func_81900020(void *arg0) {
     Fragment2State *st = &D_81900820;
     void *pool;
     s32 i;
@@ -41,9 +41,9 @@ void func_81900020(s32 arg0) {
     st->unk_014 = 0;
     func_8004C8C0(0x1B1);
     D_81900838 = func_87F08E3C(func_8004C990(0x1B1, 0), 0x0F000000);
-    GeoNode_CreateContainer(NULL, (void *)&D_81900DE0);
+    GeoNode_CreateContainer(NULL, D_81900DE0);
     for (i = 0; i < 4; i++) {
-        func_8003F03C((s32)&st->models[i], &D_81900DE0);
+        func_8003F03C(&st->models[i], D_81900DE0);
         st->active[i] = 0;
     }
 }
@@ -53,25 +53,25 @@ void func_81900154(void) {
 }
 
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-void func_81900164(s32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4) {
-    Fragment2Model *model;
+void func_81900164(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4) {
+    S1_unk_D_86002F58_004_000 *model;
 
     D_81900820.scale = arg3;
     D_81900820.active[arg4] = 1;
     D_81900820.unk_014 = 0;
     model = &D_81900820.models[arg4];
     func_8003F114(model, 0, -1, D_81900820.unk_01C);
-    D_81900820.models[arg4].unk_038 = 0.0f;
-    D_81900820.models[arg4].unk_034 = 0.0f;
-    D_81900820.models[arg4].unk_030 = 0.0f;
-    D_81900820.models[arg4].x = arg1;
-    D_81900820.models[arg4].y = arg2;
-    D_81900820.models[arg4].index = arg4;
+    D_81900820.models[arg4].unk_030.z = 0.0f;
+    D_81900820.models[arg4].unk_030.y = 0.0f;
+    D_81900820.models[arg4].unk_030.x = 0.0f;
+    D_81900820.models[arg4].unk_024.x = arg1;
+    D_81900820.models[arg4].unk_024.y = arg2;
+    D_81900820.models[arg4].unk_000.unk_14 = arg4;
 }
 
 // Each active model pulses: both scale fields get half the base scale plus a
 // sine-table term (|sin| * half) indexed by the phase in unk_014.
-void func_81900214(s32 arg0) {
+void func_81900214(void *arg0) {
     s16 phase;
     f32 halfA;
     s32 i;
@@ -92,7 +92,7 @@ void func_81900214(s32 arg0) {
             a = (v < 0.0f) ? -v : v;
             halfA = (&D_81900820)[z].scale / two;
             v = (&D_81900820)[z].scale / two;
-            D_81900820.models[i].unk_030 = D_81900820.models[i].unk_034 = a * halfA + v;
+            D_81900820.models[i].unk_030.x = D_81900820.models[i].unk_030.y = a * halfA + v;
         }
     }
     (&D_81900820)[z].unk_014 += D_81900710;
@@ -147,7 +147,7 @@ extern void GeoRender_ApplyMaterialState(void);
 
 void func_81900500(s32 arg0, s32 arg1) {
     s32 pad; // FAKE: unused stack slot the retail frame reserves (score 16 without it)
-    Fragment2SceneObject *sceneObject;
+    S1_unk_D_86002F58_004_000 *sceneObject;
     void *asset; // PORT: a pointer (was 32-bit)
 
     if (arg0 == 5) {
@@ -155,15 +155,15 @@ void func_81900500(s32 arg0, s32 arg1) {
         asset = func_8004C990(0x1B1, 0);
         gDPPipeSync(D_800D0510++);
         gDPSetPrimColor(D_800D0510++, 0, 0,
-                        D_81900784[sceneObject->colorIndex].primRed,
-                        D_81900784[sceneObject->colorIndex].primGreen,
-                        D_81900784[sceneObject->colorIndex].primBlue,
-                        D_81900784[sceneObject->colorIndex].primAlpha);
+                        D_81900784[sceneObject->unk_000.unk_14].primRed,
+                        D_81900784[sceneObject->unk_000.unk_14].primGreen,
+                        D_81900784[sceneObject->unk_000.unk_14].primBlue,
+                        D_81900784[sceneObject->unk_000.unk_14].primAlpha);
         gDPSetEnvColor(D_800D0510++,
-                       D_81900784[sceneObject->colorIndex].envRed,
-                       D_81900784[sceneObject->colorIndex].envGreen,
-                       D_81900784[sceneObject->colorIndex].envBlue,
-                       D_81900784[sceneObject->colorIndex].primAlpha);
+                       D_81900784[sceneObject->unk_000.unk_14].envRed,
+                       D_81900784[sceneObject->unk_000.unk_14].envGreen,
+                       D_81900784[sceneObject->unk_000.unk_14].envBlue,
+                       D_81900784[sceneObject->unk_000.unk_14].primAlpha);
         gDPSetCombine(D_800D0510++, 0x30B3FF, 0x5FFEFE38);
         gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)asset));
         gSPDisplayList(D_800D0510++, D_81900838);
@@ -173,20 +173,14 @@ void func_81900500(s32 arg0, s32 arg1) {
 /* mkdraft:func_81900500 end */
 
 // PORT: func_8003F1DC is declared in port_types.h
-extern s32 D_81900DE0;
+extern S1_GraphNode D_81900DE0[1]; // PORT: a graph container node (was s32)
 void func_819006A0(void *arg0)
 {
-    u8 *var_s0;
-    u8 *var_s1;
-    // FAKE: the one-line layout below is load-bearing. as1 breaks prologue
-    // scheduling ties by .loc line number; splitting the two initializations
-    // and the loop head onto separate lines swaps the lui/addiu order of the
-    // s0/s1/s2 address materialization.
-    var_s1 = (u8 *) &D_81900820; var_s0 = (u8 *) &D_81900840; do { func_8003F1DC(var_s0);
-        var_s0 += 360;
-        var_s1 += 4;
-        *((s32 *) (var_s1 - 4)) = 0;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        func_8003F1DC(&D_81900820.models[i]);
+        D_81900820.active[i] = 0;
     }
-    while (var_s0 != ((u8 *) &D_81900DE0));
     D_81900834 = 0;
 }

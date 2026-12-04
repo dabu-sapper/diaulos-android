@@ -42,7 +42,7 @@ void func_8006D430(void *arg0) {}
 void func_8006D438(s32 arg0) {}
 
 
-extern u8 D_81600000[]; extern u8 D_81800000[]; extern u8 D_82800000[]; extern u8 D_81C00000[]; extern u8 D_88000000[]; extern u8 D_88B00000[]; extern u8 D_8009DFB0[]; extern u8 D_437610[];
+extern u8 D_81600000[]; extern u8 D_81800000[]; extern u8 D_82800000[]; extern u8 D_81C00000[]; extern u8 D_88000000[]; extern u8 D_88B00000[]; extern u8 D_437610[];
 extern u8 fragment4_ROM_START[]; extern u8 fragment5_ROM_START[]; extern u8 fragment10_ROM_START[]; extern u8 fragment11_ROM_START[]; extern u8 fragment12_ROM_START[];
 extern u8 fragment29_ROM_START[]; extern u8 fragment30_ROM_START[]; extern u8 fragment40_ROM_START[]; extern u8 fragment41_ROM_START[]; extern u8 fragment88_ROM_START[];
 /* PORT: main_pool_push_state is declared in main_pool.h */ /* PORT: main_pool_pop_state is declared in main_pool.h */ void Fragment_Load(s32, void *, void *);
@@ -67,7 +67,7 @@ void func_8006D440(void) {
     main_pool_push_state(0x4353454C);
     Fragment_Load((((u32)D_81600000 & 0x0FF00000) >> 20) - 0x10, fragment11_ROM_START, fragment12_ROM_START);
     Fragment_Load((((u32)D_81800000 & 0x0FF00000) >> 20) - 0x10, fragment4_ROM_START, fragment5_ROM_START);
-    result = Fragment_LoadAndCall((((u32)D_82800000 & 0x0FF00000) >> 20) - 0x10, fragment10_ROM_START, fragment11_ROM_START, -1, D_8009DFA0);
+    result = Fragment_LoadAndCall((((u32)D_82800000 & 0x0FF00000) >> 20) - 0x10, fragment10_ROM_START, fragment11_ROM_START, -1, &D_8009DFA0[0]);
     main_pool_pop_state(0x4353454C);
 
     if (result != -1) {
@@ -137,10 +137,10 @@ void func_8006D440(void) {
                     break;
                 case 6:
                     sp.state = D_80128C60;
-                    result = (s32)D_8009DFA8;
+                    // PORT: the block is passed below as a pointer (was kept in the s32 result: D_8009DFA8)
                     Fragment_Load((((u32)D_81600000 & 0x0FF00000) >> 20) - 0x10, fragment11_ROM_START, fragment12_ROM_START);
                     Fragment_Load((((u32)D_81800000 & 0x0FF00000) >> 20) - 0x10, fragment4_ROM_START, fragment5_ROM_START);
-                    result = Fragment_LoadAndCall((((u32)D_82800000 & 0x0FF00000) >> 20) - 0x10, fragment10_ROM_START, fragment11_ROM_START, sp.controller, (void *)(s32)result);
+                    result = Fragment_LoadAndCall((((u32)D_82800000 & 0x0FF00000) >> 20) - 0x10, fragment10_ROM_START, fragment11_ROM_START, sp.controller, &D_8009DFA0[1]);
                     if (result != -1) {
                         func_80064C94(result);
                     }
@@ -172,7 +172,7 @@ void Game_State19_Run(void) {
     main_pool_push_state(0x4353454C);
     Fragment_Load((((u32)D_81600000 & 0x0FF00000) >> 20) - 0x10, fragment11_ROM_START, fragment12_ROM_START);
     Fragment_Load((((u32)D_81800000 & 0x0FF00000) >> 20) - 0x10, fragment4_ROM_START, fragment5_ROM_START);
-    result = Fragment_LoadAndCall((((u32)D_82800000 & 0x0FF00000) >> 20) - 0x10, fragment10_ROM_START, fragment11_ROM_START, -1, D_8009DFB0);
+    result = Fragment_LoadAndCall((((u32)D_82800000 & 0x0FF00000) >> 20) - 0x10, fragment10_ROM_START, fragment11_ROM_START, -1, &D_8009DFA0[2]);
     main_pool_pop_state(0x4353454C);
     if (result != -1) {
         func_80064C94(result);

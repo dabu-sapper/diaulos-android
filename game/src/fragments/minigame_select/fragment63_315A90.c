@@ -9,53 +9,46 @@
 
 
 #include "fragment64_shared.h"
+// The eight rule icons (MinigameRuleIcons, main menu N64 +0x628).
+// PORT: typed with host structs (were N64 offsets); the N64 offsets are given in fragment63.h.
 extern void func_87F0B4AC(void *, f32 *, f32 *, s16 *);
 extern void func_87F0D1A8(void *, void *, s32, s32, s32);
-void func_87E12120(void) {
-    s32 temp_v1;
-    s32 temp_v0;
+extern void GeoRender_ApplyMaterialState(void);
+extern Gfx *func_87F08E3C(void *arg0, s32 arg1); // PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
+extern void func_87F0AFD0(void *, void *, void *, void *);
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data); // PORT: as defined in game/src/3FBE0.c
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script); // PORT: as defined in game/src/40600.c
+extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
+s32 func_80001FF0(void);
 
-    temp_v1 = *(s32 *)((u8 *)D_87F119DC + 0x38);
-    func_87F0B4AC((void *)(temp_v1 + 0xC),
-        (f32 *)((u8 *)D_87F119DC + 0x48),
-        (f32 *)((u8 *)D_87F119DC + 0x54),
-        (s16 *)((u8 *)D_87F119DC + 0x42));
-    temp_v0 = *(s32 *)(temp_v1 + 0x0);
-    if ((temp_v0 == 4) || (temp_v0 == 5) ||
-        (temp_v0 == 6) || (temp_v0 == 7)) {
-        func_87F0D1A8((u8 *)D_87F119DC + 0x60, &D_87E1AC24,
-            6, *(s32 *)((u8 *)D_87F119DC + 0x1C), 10);
+#define ICON(slot) ((MinigameRuleIcon *)(slot)->model.unk_000.unk_14) // (N64 slot 0x38)
+
+void func_87E12120(void) {
+    MinigameModelSlot *slot = D_87F119DC;
+    MinigameRuleIcon *icon = ICON(slot);
+
+    func_87F0B4AC(icon->motion, &slot->model.unk_024.x, &slot->model.unk_030.x, &slot->model.unk_01E.x);
+    if ((icon->kind == 4) || (icon->kind == 5) || (icon->kind == 6) || (icon->kind == 7)) {
+        func_87F0D1A8(&slot->model.unk_03C, D_87E1AC24, 6, slot->frames, 10);
     }
 }
 
-
-
-
-extern void GeoRender_ApplyMaterialState(void);
-
 void func_87E121AC(s32 arg0, s32 arg1) {
     S1_unk_D_86002F58_004_000 *var_v0;
-    u8 *var_a3;
+    MinigameRuleIcon *var_a3;
+
     if (arg0 == 5) {
         var_v0 = D_8009491C;
-        var_a3 = var_v0->unk_000.unk_14;
-        {
-            volatile Gfx *pipe = D_800D0510++;
-            pipe->words.w1 = 0;
-            pipe->words.w0 = 0xE7000000;
-        }
-        switch (*(s32 *)var_a3) {
+        var_a3 = (MinigameRuleIcon *)var_v0->unk_000.unk_14; // PORT: typed
+        gDPPipeSync(D_800D0510++);
+        switch (var_a3->kind) {
         case 0:
             gDPSetCombine(D_800D0510++, 0x30FFFF, 0x5FFEF238);
             gDPSetPrimColor(D_800D0510++, 0, 0, 255, 255, 255, 255);
             gDPSetEnvColor(D_800D0510++, 193, 160, 6, 255);
             break;
         case 1:
-            gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
-            break;
         case 2:
-            gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
-            break;
         case 3:
             gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
             break;
@@ -64,296 +57,206 @@ void func_87E121AC(s32 arg0, s32 arg1) {
             gDPSetEnvColor(D_800D0510++, var_v0->unk_03C.r, var_v0->unk_03C.g, var_v0->unk_03C.b, var_v0->unk_03C.a);
             break;
         }
-        gSPSegment(D_800D0510++, 15, func_8004CA60(*(void **)(var_a3 + 4)));
-        gSPDisplayList(D_800D0510++, *(Gfx **)(var_a3 + 8));
+        gSPSegment(D_800D0510++, 15, func_8004CA60(var_a3->texture));
+        gSPDisplayList(D_800D0510++, var_a3->displayList);
         GeoRender_ApplyMaterialState();
     }
 }
-// PORT: func_8004C990 is declared in port_types.h
-extern void *func_87F025B8(void *, void (*)(void));
-extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
-extern void func_87F0AFD0(void *, void *, void *, void *);
-// PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 
-
-void func_87E123B8(s32 arg0) {
-    struct Vector { s32 x, y, z; };
-
+void func_87E123B8(MinigameRuleIcons *arg0) {
     s32 i;
-    u8 *node;
-    u8 *child;
-    u8 *base;
-    u8 *src;
+    MinigameModelSlot *node;
+    MinigameRuleIcon *child;
 
     for (i = 0; i != 8; i++) {
-        node = func_87F025B8((u8 *)arg0 + 4, func_87E12120);
+        node = func_87F025B8(&arg0->pool, func_87E12120);
         if (node != NULL) {
-            child = *(u8 **)(node + 0x38);
-            src = (i * 0xC) + (u8 *)&D_87E1AB64;
-            *(s32 *)(child + 0x0) = i;
+            child = ICON(node);
+            child->kind = i;
             switch (i) {
             case 0:
-                *(s32 *)(child + 0x4) = func_8004C990(0x167, 0);
+                child->texture = func_8004C990(0x167, 0);
                 break;
             case 1:
-                *(s32 *)(child + 0x4) = func_8004C990(0x1BB, 0);
+                child->texture = func_8004C990(0x1BB, 0);
                 break;
             case 2:
-                *(s32 *)(child + 0x4) = func_8004C990(0x1BB, 1);
+                child->texture = func_8004C990(0x1BB, 1);
                 break;
             case 3:
-                *(s32 *)(child + 0x4) = func_8004C990(0x1BB, 2);
+                child->texture = func_8004C990(0x1BB, 2);
                 break;
             case 4:
             case 5:
             case 6:
             case 7:
-                *(f32 *)(node + 0x54) = 0.9f;
-                *(f32 *)(node + 0x58) = 0.9f;
-                *(f32 *)(node + 0x5C) = 0.9f;
-                *(s32 *)(child + 0x4) = func_8004C990(0x175, 0);
+                node->model.unk_030.x = 0.9f;
+                node->model.unk_030.y = 0.9f;
+                node->model.unk_030.z = 0.9f;
+                child->texture = func_8004C990(0x175, 0);
                 break;
             }
-            *(s32 *)(child + 0x8) = func_87F08E3C(*(s32 *)(child + 0x4), 0x0F000000);
-            base = node + 0x24;
-            func_8003F1DC(base);
-            func_8003F114(base, 0, -1, *(s32 *)((u8 *)arg0 + 0x18));
-            *(struct Vector *)(node + 0x48) = *(struct Vector *)(src);
-            func_87F0AFD0(child + 0xC, node + 0x48, node + 0x54, node + 0x42);
+            child->displayList = func_87F08E3C(child->texture, 0x0F000000);
+            func_8003F1DC(&node->model);
+            func_8003F114(&node->model, 0, -1, arg0->geo);
+            node->model.unk_024.x = D_87E1AB64[i][0];
+            node->model.unk_024.y = D_87E1AB64[i][1];
+            node->model.unk_024.z = D_87E1AB64[i][2];
+            func_87F0AFD0(child->motion, &node->model.unk_024, &node->model.unk_030, &node->model.unk_01E);
         }
     }
 }
 
-extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern void func_87F0252C(void *, void *, void *, s32);
-void func_87E12568(s32 arg0) {
-    u8 *sp24;
-    u8 *sp20;
-    s32 sp1C;
-    s32 temp_v0;
-    s32 var_a1;
-    u8 *var_a0;
-    u8 *var_a2;
-    u8 *var_a3;
-    u8 *var_t0;
-    u8 *var_v0;
-    u8 *var_v1;
-// PORT: main_pool_alloc is declared in main_pool.h
-    extern void func_87F0252C(void *, void *, void *, s32);
-// PORT: main_pool_get_available is declared in main_pool.h
-    // PORT: MainPool_AllocState is declared in a header (memmap.h, main_pool.h)
-    extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-    // PORT: MainPool_FinalizeAllocation is declared in a header (memmap.h, main_pool.h)
+void func_87E12568(MinigameRuleIcons *arg0) {
+    MinigameModelSlot *items;
+    MinigameRuleIcon *icons;
+    void *pool;
+    s32 i;
 
-    sp24 = (u8 *)main_pool_alloc(0xC60, 0);
-    sp20 = (u8 *)main_pool_alloc(0x4A0, 0);
-    func_87F0252C(&D_87E1B9D8, (u8 *)(u32)arg0 + 4, sp24, 8);
-    var_a0 = sp20;
-    var_a1 = 0;
-    var_v1 = sp24;
-    var_v0 = sp20;
-    var_a2 = sp20 + 0x94;
-    var_a3 = sp20 + 0x128;
-    var_t0 = sp20 + 0x1BC;
-    do {
-        *(u8 **)(var_v1 + 0x38) = var_a0;
-        *(s32 *)(var_v0 + 0x4) = 0;
-        *(s32 *)(var_v0 + 0x8) = 0;
-        *(u8 **)(var_v1 + 0x1C4) = var_a2;
-        *(s32 *)(var_v0 + 0x9C) = 0;
-        *(s32 *)(var_v0 + 0x98) = 0;
-        *(u8 **)(var_v1 + 0x350) = var_a3;
-        *(s32 *)(var_v0 + 0x130) = 0;
-        *(s32 *)(var_v0 + 0x12C) = 0;
-        *(u8 **)(var_v1 + 0x4DC) = var_t0;
-        var_a1 += 4;
-        *(s32 *)(var_v0 + 0x1C4) = 0;
-        *(s32 *)(var_v0 + 0x1C0) = 0;
-        var_t0 += 0x250;
-        var_a3 += 0x250;
-        var_a2 += 0x250;
-        var_a0 += 0x250;
-        var_v1 += 0x630;
-        var_v0 += 0x250;
-    } while (var_a1 != 8);
-    temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
-    sp1C = temp_v0;
-    *(s32 *)((u8 *)(u32)arg0 + 0x18) = process_geo_layout(temp_v0, (s32 *)&D_87E1AB30);
-    MainPool_FinalizeAllocation(sp1C);
+    items = main_pool_alloc(8 * sizeof(MinigameModelSlot), 0); // PORT: host sizes (were 0xC60 and 0x4A0)
+    icons = main_pool_alloc(8 * sizeof(MinigameRuleIcon), 0);
+    func_87F0252C(&D_87E1B9D8, &arg0->pool, items, 8);
+    for (i = 0; i < 8; i++) {
+        items[i].model.unk_000.unk_14 = (intptr_t)&icons[i];
+        icons[i].texture = NULL;
+        icons[i].displayList = NULL;
+    }
+    pool = MainPool_AllocState(main_pool_get_available(), 0);
+    arg0->geo = process_geo_layout(pool, D_87E1AB30);
+    MainPool_FinalizeAllocation(pool);
     func_87E123B8(arg0);
 }
 
-void func_87E12674(s32 arg0, s32 arg1) {
-    *(s32 *)arg0 = arg1;
+void func_87E12674(MinigameRuleIcons *arg0, u8 *session) {
+    arg0->session = session;
     func_8004C8C0(0x167);
     func_8004C8C0(0x1BB);
     func_8004C8C0(0x175);
     func_87E12568(arg0);
 }
 
-extern void func_87F0277C(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_324FB0.c
-void func_87E126B4(s32 arg0) {
-    func_87F0277C((arg0 + 4));
+void func_87E126B4(MinigameRuleIcons *arg0) {
+    func_87F0277C(&arg0->pool);
 }
 
-extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
-// PORT: func_8004C990 is declared in port_types.h
-void func_87E126D4(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    u8 *var_s0;
-    u8 *var_s2 = *(u8 **)(arg0 + 12);
-    s32 var_s3;
+// Moves the icons of the given kind to their position in positions (eight rows).
+void func_87E126D4(MinigameRuleIcons *arg0, f32 (*positions)[3], s32 kind, s32 duration, s32 flags) {
+    MinigameModelSlot *slot = arg0->pool.items;
+    MinigameRuleIcon *icon;
+    s32 i;
 
-    for (var_s3 = 0; var_s3 != 8; var_s3++) {
-        var_s0 = *(u8 **)(var_s2 + 56);
-        if (*(s32 *)var_s0 == arg2) {
-            func_87F0B1A4(var_s0 + 12, (f32 *)(var_s2 + 72),
-                ((f32 *)arg1)[0], ((f32 *)arg1)[1], ((f32 *)arg1)[2], arg3, arg4);
-            if (*(s32 *)var_s0 == 0) {
-                *(s32 *)(var_s0 + 4) = func_8004C990(359, *(s32 *)(*(u8 **)arg0 + 8584) - 5);
+    for (i = 0; i != 8; i++, slot++) {
+        icon = ICON(slot);
+        if (icon->kind == kind) {
+            func_87F0B1A4(icon->motion, &slot->model.unk_024.x, positions[i][0], positions[i][1], positions[i][2], duration, flags);
+            if (icon->kind == 0) {
+                icon->texture = func_8004C990(359, *(s32 *)(arg0->session + 0x2188) - 5);
             }
         }
-        var_s2 += 396;
-        arg1 = (u8 *)arg1 + 12;
     }
 }
 
-void func_87E127B8(void *arg0, s32 arg1, void **arg2, void **arg3) {
-    void *var_v0;
-    void *temp_a0;
-    s32 var_v1;
+void func_87E127B8(MinigameRuleIcons *arg0, s32 kind, MinigameModelSlot **slot, MinigameRuleIcon **icon) {
+    MinigameModelSlot *node = arg0->pool.items;
+    s32 i;
 
-    *arg2 = 0;
-    *arg3 = 0;
-    var_v0 = *(void **)((u8 *)arg0 + 0xC);
-    var_v1 = 0;
-    while (var_v1 != 8) {
-        temp_a0 = *(void **)((u8 *)var_v0 + 0x38);
-        var_v1++;
-        if (*(s32 *)temp_a0 == arg1) {
-            *arg3 = temp_a0;
-            *arg2 = var_v0;
+    *slot = NULL;
+    *icon = NULL;
+    for (i = 0; i != 8; i++, node++) {
+        if (ICON(node)->kind == kind) {
+            *icon = ICON(node);
+            *slot = node;
             break;
         }
-        var_v0 = (void *)((u8 *)var_v0 + 0x18C);
     }
 }
 
-void func_87E127FC(s32 arg0) {
-    func_87E126D4(arg0, &D_87E1ABC4, 0, 30, 4096);
+void func_87E127FC(MinigameRuleIcons *arg0) {
+    func_87E126D4(arg0, D_87E1ABC4, 0, 30, 4096);
 }
 
-s32 func_80001FF0(void);
-s32 func_80001FF0(void);
-void func_87E12830(s32 arg0) {
-    s32 var_a3;
-
+static s32 func_87E12830_Duration(void) {
     if (((f32) func_80001FF0() * 0.33333334f) >= 0.0f) {
-        var_a3 = (s32) (((f32) func_80001FF0() * 0.33333334f) + 0.5f);
-    } else {
-        var_a3 = (s32) (((f32) func_80001FF0() * 0.33333334f) - 0.5f);
+        return (s32) (((f32) func_80001FF0() * 0.33333334f) + 0.5f);
     }
-    func_87E126D4(arg0, &D_87E1ABC4, 2, var_a3, 0x5000);
+    return (s32) (((f32) func_80001FF0() * 0.33333334f) - 0.5f);
 }
 
-s32 func_80001FF0(void);
-void func_87E12900(s32 arg0) {
-    s32 var_a3;
-
-    if (((f32) func_80001FF0() * 0.33333334f) >= 0.0f) {
-        var_a3 = (s32) (((f32) func_80001FF0() * 0.33333334f) + 0.5f);
-    } else {
-        var_a3 = (s32) (((f32) func_80001FF0() * 0.33333334f) - 0.5f);
-    }
-    func_87E126D4(arg0, &D_87E1ABC4, 1, var_a3, 0x5000);
+void func_87E12830(MinigameRuleIcons *arg0) {
+    func_87E126D4(arg0, D_87E1ABC4, 2, func_87E12830_Duration(), 0x5000);
 }
 
-s32 func_80001FF0(void);
-void func_87E129D0(s32 arg0) {
-    s32 var_a3;
-
-    if (((f32) func_80001FF0() * 0.33333334f) >= 0.0f) {
-        var_a3 = (s32) (((f32) func_80001FF0() * 0.33333334f) + 0.5f);
-    } else {
-        var_a3 = (s32) (((f32) func_80001FF0() * 0.33333334f) - 0.5f);
-    }
-    func_87E126D4(arg0, &D_87E1ABC4, 3, var_a3, 0x5000);
+void func_87E12900(MinigameRuleIcons *arg0) {
+    func_87E126D4(arg0, D_87E1ABC4, 1, func_87E12830_Duration(), 0x5000);
 }
 
-extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
-void func_87E12AA0(void *arg0, s32 arg1, void *arg2) {
-    s32 sp2C;
-    void *sp28;
+void func_87E129D0(MinigameRuleIcons *arg0) {
+    func_87E126D4(arg0, D_87E1ABC4, 3, func_87E12830_Duration(), 0x5000);
+}
 
-    func_87E127B8(arg0, arg1 + 4, (void **)&sp2C, (void **)&sp28);
-    if (sp2C != 0) {
-        *(f32 *)((u8 *)sp2C + 0x50) = 1000.0f;
-        func_87F0B1A4((u8 *)((u8 *)sp28 + 0xC),
-            (f32 *)((u8 *)sp2C + 0x48),
-            *(f32 *)((u8 *)arg2 + 0x48),
-            *(f32 *)((u8 *)arg2 + 0x4C),
-            *(f32 *)((u8 *)arg2 + 0x50) + 20.0f,
-            (arg1 * 5) + 0xA,
-            0);
+// Brings player arg1's icon (kind arg1 + 4) down onto its score panel arg2.
+void func_87E12AA0(MinigameRuleIcons *arg0, s32 arg1, MinigameModelSlot *arg2) {
+    MinigameModelSlot *slot;
+    MinigameRuleIcon *icon;
+
+    func_87E127B8(arg0, arg1 + 4, &slot, &icon);
+    if (slot != NULL) {
+        slot->model.unk_024.z = 1000.0f;
+        func_87F0B1A4(icon->motion, &slot->model.unk_024.x, arg2->model.unk_024.x, arg2->model.unk_024.y,
+                      arg2->model.unk_024.z + 20.0f, (arg1 * 5) + 0xA, 0);
     }
 }
 
-void func_87E12B34(s32 arg0) {
-    u8 *var_p;
-    u8 *var_q;
-    s32 var_s0 = 0;
+void func_87E12B34(MinigameRuleIcons *arg0) {
+    MinigameModelSlot *slot;
+    MinigameRuleIcon *icon;
+    s32 i;
 
-    // FAKE: a for loop with the same bounds assigns different saved registers;
-    // diff score 45 with one.
-loop:
-    func_87E127B8((void *)arg0, var_s0 + 4, (void **)&var_p, (void **)&var_q);
-    if (var_p != NULL) {
-        func_87F0B1A4(var_q + 0xC, (f32 *)(var_p + 0x48), *(f32 *)(var_p + 0x48), *(f32 *)(var_p + 0x4C), 1000.0f,
-                      15, 0x2000);
-    }
-    var_s0 += 1;
-    if (var_s0 != 4) {
-        goto loop;
+    for (i = 0; i != 4; i++) {
+        func_87E127B8(arg0, i + 4, &slot, &icon);
+        if (slot != NULL) {
+            func_87F0B1A4(icon->motion, &slot->model.unk_024.x, slot->model.unk_024.x, slot->model.unk_024.y, 1000.0f,
+                          15, 0x2000);
+        }
     }
 }
 
-void func_87E12BE8(s32 arg0) {
-    func_87E126D4(arg0, &D_87E1AB64, 0, 15, 8192);
+void func_87E12BE8(MinigameRuleIcons *arg0) {
+    func_87E126D4(arg0, D_87E1AB64, 0, 15, 8192);
 }
 
-void func_87E12C1C(s32 arg0) {
-    func_87E126D4(arg0, &D_87E1AB64, 2, 15, 8192);
+void func_87E12C1C(MinigameRuleIcons *arg0) {
+    func_87E126D4(arg0, D_87E1AB64, 2, 15, 8192);
 }
 
-void func_87E12C50(s32 arg0) {
-    func_87E126D4(arg0, &D_87E1AB64, 1, 15, 8192);
+void func_87E12C50(MinigameRuleIcons *arg0) {
+    func_87E126D4(arg0, D_87E1AB64, 1, 15, 8192);
 }
 
-void func_87E12C84(s32 arg0) {
-    func_87E126D4(arg0, &D_87E1AB64, 3, 15, 8192);
+void func_87E12C84(MinigameRuleIcons *arg0) {
+    func_87E126D4(arg0, D_87E1AB64, 3, 15, 8192);
 }
 
-void func_87E12CB8(s32 arg0) {
+void func_87E12CB8(MinigameRuleIcons *arg0) {
     s32 i;
     for (i = 0; i != 8; ++i) {
-        func_87E126D4(arg0, &D_87E1AB64, i, 30, 8192);
+        func_87E126D4(arg0, D_87E1AB64, i, 30, 8192);
     }
 }
 
-extern void func_87F02684(void *); // PORT: void * where the definition takes a pointer
-void func_87E12D28(s32 arg0) {
-    func_87F02684((arg0 + 4));
+void func_87E12D28(MinigameRuleIcons *arg0) {
+    func_87F02684(&arg0->pool);
 }
 
-s32 func_87E12D48(u8 *arg0) {
+// Returns 1 once no icon is moving.
+s32 func_87E12D48(MinigameRuleIcons *arg0) {
+    MinigameModelSlot *node;
     s32 result = 1;
-    u8 *node = *(u8 **)(arg0 + 0x10);
-    while (node != 0) {
-        u8 *entry = *(u8 **)(node + 0x38);
-        if (*(u8 **)(entry + 0x90) != 0) {
+
+    for (node = arg0->pool.head; node != NULL; node = node->next) {
+        if (*(s32 *)(ICON(node)->motion + 0x84) != 0) {
             result = 0;
         }
-        node = *(u8 **)(node + 4);
     }
     return result;
 }

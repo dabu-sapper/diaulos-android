@@ -23,13 +23,12 @@ s32 StageFade_StartFromOpaque(s32);
 void func_800086A4(s32);
 void func_80021ED8(s32);
 void func_80064D28(void);
-void func_81900214(s32);
+void func_81900214(void *);
 void func_87F00688(void);
 u32 func_87F006AC(void);
 s32 func_87F006BC(void);
 void func_87F02328(void);
 s32 func_87F0C6F4(void*);
-void func_87F0D5B8(u8*);
 
 
 
@@ -751,10 +750,9 @@ extern void *GeoNode_CreateContainer(void *, void *);
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
-extern s32 func_8004DFEC(void *, s32, ColorAdjustment);
+extern void *func_8004DFEC(void *, s32, ColorAdjustment);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void ModelRenderer_InitDisplayRoots(void);
-extern void func_87F0D48C(u8 *, void *, void *);
 extern void func_87F02CB0(void *, s32);
 extern void func_87F03700(void *, s32);
 extern void func_87F034F0(void *, u8 *, s32);
@@ -1084,7 +1082,6 @@ void func_86803618(s32 arg0) {
 
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
-extern void func_87F0D600(u8 *, s32, s32, s32, f32, f32);
 extern void func_87F061F0(void);
 extern void func_86803618(s32);
 #define GROUP_I(i, t, off) (*(t *)((u8 *)&D_8682EE18[i] + (off)))
@@ -2546,7 +2543,7 @@ extern void func_80027EE0(u16);
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
-extern s32 func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
+extern Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 // PORT: func_8004D690 is declared in port_types.h
 extern void func_87F06EAC(s32,s32 *,void *);
 extern void func_87F00030(void);

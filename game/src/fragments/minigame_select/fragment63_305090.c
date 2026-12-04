@@ -13,76 +13,72 @@
 
 
 // PORT: func_8004C990 is declared in port_types.h
-s32 func_87E01720(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+void *func_87E01720(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     u32 index;
 
     index = ((u32)arg0 % ((u32)arg1 * (u32)arg2)) / (u32)arg1;
     return func_8004C990(arg3, ((u8 *)arg4)[index]);
 }
 
-s32 func_87E01798(s32 arg0) {
+void *func_87E01798(s32 arg0) {
     return func_87E01720(arg0, 4, 4, 0x1A6, D_87E19720);
 }
 
-s32 func_87E017CC(s32 arg0) {
+void *func_87E017CC(s32 arg0) {
     return func_87E01720(arg0, 3, 8, 0x1A7, D_87E19724);
 }
 
-s32 func_87E01800(s32 arg0) {
+void *func_87E01800(s32 arg0) {
     return func_87E01720(arg0, 3, 6, 0x1A4, D_87E1972C);
 }
 
-s32 func_87E01834(s32 arg0) {
+void *func_87E01834(s32 arg0) {
     return func_87E01720(arg0, 3, 8, 0x1A5, D_87E19734);
 }
 
 /* mkdraft:func_87E01868 begin */
 extern void func_87F0B154(void *);
 extern void func_87F0B0FC(void *, f32, f32, f32, s32);
-extern void func_87E13558(void *, f32, f32, f32, s32);
 extern void func_87F0B4AC(void *, void *, void *, void *);
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
 
 
-void func_87E01868(void) {
-    u8 *obj;
-    Func87E01868Vec saved;
+void func_87E01868(void) { // PORT: the slot, its card and the menu by field (were N64 offsets)
+    MinigameModelSlot *slot = D_87F119DC;
+    MinigameSelectCard *obj;
+    Vec3f saved;
     u8 alpha;
 
-    obj = *(u8 **)((u8 *)D_87F119DC + 0x20);
-    if ((*(s32 *)D_87E1EB50 == 2) &&
-        (*(s32 *)((u8 *)D_87E1EB50 + 4) == *(s32 *)(obj + 4)) &&
-        (*(s32 *)(obj + 0x94) == 0)) {
-        func_87F0B2F4(obj + 0x10, (u8 *)D_87F119DC + 0x42, 0.0f, 90.0f, 0.0f,
-                      0xA, 0x8000);
+    obj = slot->data;
+    if ((D_87E1EB50->phase == 2) && (D_87E1EB50->selected == obj->kind) && (*(s32 *)(obj->motion + 0x84) == 0)) {
+        func_87F0B2F4(obj->motion, (u8 *)&slot->model.unk_01E, 0.0f, 90.0f, 0.0f, 0xA, 0x8000);
     }
-    func_87F0B4AC(obj + 0x10, (u8 *)D_87F119DC + 0x48, (u8 *)D_87F119DC + 0x54,
-                  (u8 *)D_87F119DC + 0x42);
-    if (*(s32 *)((u8 *)D_87E1EB50 + 4) == *(s32 *)(obj + 4)) {
-        if ((s32)((u8 *)D_87F119DC)[0x60] < 245) {
-            ((u8 *)D_87F119DC)[0x60] = ((u8 *)D_87F119DC)[0x60] + 0xA;
+    func_87F0B4AC(obj->motion, &slot->model.unk_024, &slot->model.unk_030, &slot->model.unk_01E);
+    if (D_87E1EB50->selected == obj->kind) {
+        if ((s32)slot->model.unk_03C.r < 245) {
+            slot->model.unk_03C.r += 0xA;
         } else {
-            ((u8 *)D_87F119DC)[0x60] = 0xFF;
+            slot->model.unk_03C.r = 0xFF;
         }
-        *(s32 *)obj += 1;
-        saved = *(Func87E01868Vec *)((u8 *)D_87F119DC + 0x48);
-        *(f32 *)((u8 *)D_87F119DC + 0x50) += 30.0f;
-        func_87E13558(D_87F119DC, -56.0f, 26.0f, 0.0f, 6);
-        *(Func87E01868Vec *)((u8 *)D_87F119DC + 0x48) = saved;
-        if (*(s32 *)D_87E1EB50 != 2) {
-            func_87F0B0FC(obj + 0x10, -50.0f, 30.0f, 10.0f, 6);
+        obj->frame += 1;
+        saved = slot->model.unk_024;
+        slot->model.unk_024.z += 30.0f;
+        func_87E13558(slot, -56.0f, 26.0f, 0.0f, 6);
+        slot->model.unk_024 = saved;
+        if (D_87E1EB50->phase != 2) {
+            func_87F0B0FC(obj->motion, -50.0f, 30.0f, 10.0f, 6);
         }
     } else {
-        ((u8 *)D_87F119DC)[0x60] = ((u8 *)D_87F119DC)[0x60] - 0xA;
-        if ((s32)((u8 *)D_87F119DC)[0x60] < 200) {
-            ((u8 *)D_87F119DC)[0x60] = 200;
+        slot->model.unk_03C.r -= 0xA;
+        if ((s32)slot->model.unk_03C.r < 200) {
+            slot->model.unk_03C.r = 200;
         }
-        *(s32 *)obj = 0;
-        func_87F0B154(obj + 0x10);
+        obj->frame = 0;
+        func_87F0B154(obj->motion);
     }
-    alpha = ((u8 *)D_87F119DC)[0x60];
-    ((u8 *)D_87F119DC)[0x62] = alpha;
-    ((u8 *)D_87F119DC)[0x61] = alpha;
+    alpha = slot->model.unk_03C.r;
+    slot->model.unk_03C.b = alpha;
+    slot->model.unk_03C.g = alpha;
 }
 /* mkdraft:func_87E01868 end */
 
@@ -91,25 +87,24 @@ extern void GeoRender_ApplyMaterialState(void);
 
 void func_87E01A5C(s32 arg0, s32 arg1) {
     S1_unk_D_86002F58_004_000 *context;
-    Func87E0375CColor *temp_a0;
-    void *temp_a1;
+    MinigameModelSlot *temp_a0; // PORT: the slot and its card by field (were N64 offsets)
+    MinigameSelectCard *temp_a1;
     if (arg0 == 5) {
         context = D_8009491C;
-        temp_a0 = context->unk_000.unk_14;
-        temp_a1 = *(void **)((u8 *)temp_a0 + 0x20);
+        temp_a0 = (MinigameModelSlot *)context->unk_000.unk_14;
+        temp_a1 = temp_a0->data;
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0x50FFFF, -0xDC8);
-        gDPSetEnvColor(D_800D0510++, temp_a0->red, temp_a0->green,
-                       temp_a0->blue, 0xFF);
-        gSPSegment(D_800D0510++, 0xF,
-                   *(void **)((u8 *)(*(void **)((u8 *)temp_a1 + 0xC)) + 8));
-        gSPDisplayList(D_800D0510++, *(void **)((u8 *)temp_a1 + 8));
+        gDPSetEnvColor(D_800D0510++, temp_a0->model.unk_03C.r, temp_a0->model.unk_03C.g,
+                       temp_a0->model.unk_03C.b, 0xFF);
+        gSPSegment(D_800D0510++, 0xF, ((GfxImage *)temp_a1->image)->img_p);
+        gSPDisplayList(D_800D0510++, temp_a1->displayList);
         GeoRender_ApplyMaterialState();
     }}
 /* mkdraft:func_87E01A5C end */
 
-extern void func_87F02684(u8 *);
-extern u8 *func_87F025B8(u8 *, void *);
+// PORT: func_87F02684 is declared in port_types.h
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern s32 func_87F0AFD0(u8 *, f32 *, f32 *, s16 *);
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
@@ -117,47 +112,47 @@ extern void func_87F0B24C(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
 
 
-void func_87E01B50(void *arg0)
+void func_87E01B50(MinigameSelectCardMenu *arg0) // PORT: typed (was void *, N64 offsets)
 {
-  u8 *node;
-  u8 *base;
+  MinigameModelSlot *node;
+  MinigameSelectCard *base;
   u8 *ptr;
   s32 i;
   s32 phase;
-  func_87F02684(((u8 *) arg0) + 8);
+  func_87F02684(&arg0->pool);
   for (i = 0; i < 4; i++)
   {
-    node = func_87F025B8(((u8 *) arg0) + 8, func_87E01868);
+    node = func_87F025B8(&arg0->pool, func_87E01868);
     if (node != NULL)
     {
-      base = *((u8 **) (node + 0x20));
-      ptr = node + 0x24;
+      base = node->data;
+      ptr = (u8 *)&node->model;
       func_8003F1DC(ptr);
-      func_8003F114(ptr, 0, -1, *((void **) (((u8 *) arg0) + 0x27C)));
-      *((u8 **) (node + 0x38)) = node;
-      *((unk_D_87E1973C *) (node + 0x48)) = *((unk_D_87E1973C *) (&D_87E1973C[(i * 3) + 0]));
-      *((f32 *) (node + 0x54)) = 2.0f;
-      *((f32 *) (node + 0x58)) = 2.0f;
-      *((f32 *) (node + 0x5C)) = 2.0f;
-      if (i == (*((s32 *) (((u8 *) arg0) + 4))))
+      func_8003F114(ptr, 0, -1, arg0->modelData);
+      node->model.unk_000.unk_14 = (intptr_t)node;
+      *(unk_D_87E1973C *)&node->model.unk_024 = *((unk_D_87E1973C *) (&D_87E1973C[(i * 3) + 0]));
+      node->model.unk_030.x = 2.0f;
+      node->model.unk_030.y = 2.0f;
+      node->model.unk_030.z = 2.0f;
+      if (i == arg0->selected)
       {
-        *((s32 *) (node + 0x60)) = -1;
+        node->model.unk_03C.rgba = -1;
       }
       else
       {
-        *((s32 *) (node + 0x60)) = 0xC8C8C8FF;
+        node->model.unk_03C.rgba = 0xC8C8C8FF;
       }
-      func_87F0AFD0(base + 0x10, (f32 *) (node + 0x48), (f32 *) (node + 0x54), (s16 *) (node + 0x42));
+      func_87F0AFD0(base->motion, &node->model.unk_024.x, &node->model.unk_030.x, &node->model.unk_01E.x);
       phase = (i % 2) ? (0x19) : (0x14);
-      func_87F0B1A4(base + 0x10, (f32 *) (node + 0x48), D_87E1976C[(i * 3) + 0], D_87E1976C[(i * 3) + 1], D_87E1976C[(i * 3) + 2], phase, 0xC000);
-      func_87F0B24C(base + 0x10, (f32 *) (node + 0x54), 1.0f, 1.0f, 1.0f, phase, 0);
+      func_87F0B1A4(base->motion, &node->model.unk_024.x, D_87E1976C[(i * 3) + 0], D_87E1976C[(i * 3) + 1], D_87E1976C[(i * 3) + 2], phase, 0xC000);
+      func_87F0B24C(base->motion, &node->model.unk_030.x, 1.0f, 1.0f, 1.0f, phase, 0);
       if (i < 2)
       {
-        func_87F0B2F4(base + 0x10, node + 0x42, 0.0f, 0.0f, -360.0f, phase, 0x8000);
+        func_87F0B2F4(base->motion, (u8 *)&node->model.unk_01E, 0.0f, 0.0f, -360.0f, phase, 0x8000);
       }
       else
       {
-        func_87F0B2F4(base + 0x10, node + 0x42, 0.0f, 0.0f, 360.0f, phase, 0x8000);
+        func_87F0B2F4(base->motion, (u8 *)&node->model.unk_01E, 0.0f, 0.0f, 360.0f, phase, 0x8000);
       }
     }
   }
@@ -166,38 +161,37 @@ void func_87E01B50(void *arg0)
 
 // PORT: main_pool_alloc is declared in main_pool.h
 extern void func_87F024CC(void);
-extern void func_87F024F4(void *, u8 *, s32);
-void func_87E01DB4(void * arg0) {
-    u8 *mem;
+// PORT: func_87F024F4 is declared in port_types.h
+void func_87E01DB4(MinigameSelectCardMenu *arg0) { // PORT: typed (were N64 sizes and offsets)
+    MinigameModelSlot *mem;
     s32 i;
 
-    mem = (u8 *)main_pool_alloc(0x630, 0);
+    mem = main_pool_alloc(4 * sizeof(MinigameModelSlot), 0);
     for (i = 0; i < 4; i++) {
-        *(u8 **)(mem + 0x20 + i * 0x18C) = (u8 *)arg0 + 0x1C + i * 0x98;
+        mem[i].data = &arg0->cards[i];
     }
     func_87F024CC();
-    func_87F024F4((u8 *)arg0 + 8, mem, 4);
+    func_87F024F4(&arg0->pool, mem, 4);
 }
 
-void func_87E01E24(F1E24StateB *arg0) {
+void func_87E01E24(MinigameSelectCardMenu *arg0) {
     s32 value;
-    switch (arg0->obj->mode) {
-        case 0: arg0->value = 0; break;
-        case 1: arg0->value = 1; break;
-        case 2: arg0->value = 2; break;
-        case 3: arg0->value = 3; break;
+    switch (arg0->session[0x2180]) {
+        case 0: arg0->selected = 0; break;
+        case 1: arg0->selected = 1; break;
+        case 2: arg0->selected = 2; break;
+        case 3: arg0->selected = 3; break;
     }
-    value = arg0->value;
-    arg0->out_284 = value % 2;
-    arg0->out_285 = value / 2;
+    value = arg0->selected;
+    arg0->column = value % 2;
+    arg0->row = value / 2;
 }
 
 extern void func_87E134C0();
 extern void func_87E13490();
-extern void func_87E13480();
 extern void func_87E0168C();
-void func_87E01EB0(void *arg0) {
-    *(s32 *)arg0 = 0;
+void func_87E01EB0(MinigameSelectCardMenu *arg0) {
+    arg0->phase = 0;
     func_87E01E24(arg0);
     func_87E01B50(arg0);
     func_87E134C0();
@@ -206,22 +200,21 @@ void func_87E01EB0(void *arg0) {
     func_87E0168C(3, 0x8C, 0x2D);
 }
 
-void func_87E01F04(u8 *arg0) {}
+void func_87E01F04(MinigameSelectCardMenu *arg0) {}
 
-s32 func_87E01F0C(u32 arg0) {
-    u8 *entry = (u8 *)arg0 + 0x1C;
+s32 func_87E01F0C(MinigameSelectCardMenu *arg0) { // PORT: typed (was u8 *)
+    MinigameSelectCard *entry = arg0->cards;
     s32 result = 1;
     s32 index;
-    arg0 = 4;
     index = 0;
     do {
         index++;
-        if (*(s32 *)(entry + 0x94) != 0) {
+        if (*(s32 *)(entry->motion + 0x84) != 0) {
             result = 0;
             break;
         }
-        entry += 0x98;
-    } while (index != arg0);
+        entry++;
+    } while (index != 4);
     return result;
 }
 
@@ -237,37 +230,37 @@ extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
 // -360.0f, priority 15) and func_87F0B2F4 randomizes the rotation from
 // three LCG draws at func_8003570C, each scaled from [0,1) over
 // 4294967296.0f to -45..45, -45..45 and -180..180 degrees.
-void func_87E01F44(void *arg0) {
+void func_87E01F44(MinigameSelectCardMenu *arg0) { // PORT: typed (was void *, N64 offsets)
     f32 var_ft1;
     f32 var_ft2;
     u32 temp_s2;
     u32 temp_s3;
     u32 temp_v0_2;
     u8 *temp_s1;
-    u8 *temp_v0;
-    u8 *var_s0;
+    MinigameSelectCard *temp_v0;
+    MinigameModelSlot *var_s0;
 
-    var_s0 = *(u8 **)((u8 *)arg0 + 0x14);
+    var_s0 = arg0->pool.head;
     if (var_s0 != NULL) {
         do {
-            temp_v0 = *(u8 **)(var_s0 + 0x20);
-            temp_s1 = temp_v0 + 0x10;
-            if (*(s32 *)((u8 *)arg0 + 4) == *(s32 *)(temp_v0 + 4)) {
-                func_87F0B1A4(temp_v0 + 0x10, var_s0 + 0x48, 0.0f, 20.0f,
-                    *(f32 *)(var_s0 + 0x50) + 200.0f, 0xA, 0x2000);
+            temp_v0 = var_s0->data;
+            temp_s1 = temp_v0->motion;
+            if (arg0->selected == temp_v0->kind) {
+                func_87F0B1A4(temp_v0->motion, &var_s0->model.unk_024.x, 0.0f, 20.0f,
+                    var_s0->model.unk_024.z + 200.0f, 0xA, 0x2000);
             } else {
-                func_87F0B1A4(temp_s1, var_s0 + 0x48, *(f32 *)(var_s0 + 0x48),
-                    *(f32 *)(var_s0 + 0x4C) + -360.0f, *(f32 *)(var_s0 + 0x50), 0xF, 0x2000);
+                func_87F0B1A4(temp_s1, &var_s0->model.unk_024.x, var_s0->model.unk_024.x,
+                    var_s0->model.unk_024.y + -360.0f, var_s0->model.unk_024.z, 0xF, 0x2000);
                 temp_s2 = func_8003570C();
                 temp_s3 = func_8003570C();
                 temp_v0_2 = func_8003570C();
                 var_ft2 = (f32)(u32)temp_s3;
                 var_ft1 = (f32)(u32)temp_v0_2;
-                func_87F0B2F4(temp_s1, var_s0 + 0x42, (((f32)temp_s2 / 4294967296.0f) * 90.0f) - 45.0f,
+                func_87F0B2F4(temp_s1, (u8 *)&var_s0->model.unk_01E, (((f32)temp_s2 / 4294967296.0f) * 90.0f) - 45.0f,
                     ((var_ft2 / 4294967296.0f) * 90.0f) - 45.0f,
                     ((var_ft1 / 4294967296.0f) * 360.0f) - 180.0f, 0xF, 0);
             }
-            var_s0 = *(u8 **)(var_s0 + 4);
+            var_s0 = var_s0->next;
         } while (var_s0 != NULL);
     }
 }
@@ -291,11 +284,10 @@ void func_87E02150(s32 *arg0) {
 /* mkdraft:func_87E021CC begin */
 extern s32 Audio_PlayDefaultSound(s32);
 extern void func_87E0168C(s32, s32, s32);
-extern void func_87F0277C(void *);
-extern s32 func_87F0E610(u8 *, u8 *);
+// PORT: func_87F0277C is declared in port_types.h
 
 
-s32 func_87E021CC(u32 arg0) {
+s32 func_87E021CC(MinigameSelectCardMenu *arg0) { // PORT: typed (was u8 *, N64 offsets)
     u32 sp34;
     s32 sp30;
     u16 temp_a1;
@@ -303,37 +295,37 @@ s32 func_87E021CC(u32 arg0) {
     sp34 = 5;
     sp30 = func_87E01F0C(arg0);
     D_87E1EB50 = arg0;
-    temp_a1 = func_87F0E610(func_87E016C8(), (u8 *)-1);
-    switch (*(s32 *)((u8 *)arg0 + 0)) {
+    temp_a1 = func_87F0E610(func_87E016C8(), -1);
+    switch (arg0->phase) {
     case 0:
         if (sp30 != 0) {
-            *(s32 *)((u8 *)arg0 + 0) = 1;
+            arg0->phase = 1;
         }
         break;
     case 1:
         if ((func_87E1369C() != 0) && !(temp_a1 & 0x8000) && !(temp_a1 & 0x4000)) {
-            *(s8 *)((u8 *)arg0 + 0x284) = (s8) ((*(s8 *)((u8 *)arg0 + 0x284) + ((temp_a1 & 0x400) > 0)) - ((temp_a1 & 0x800) > 0));
-            *(s8 *)((u8 *)arg0 + 0x285) = (s8) ((*(s8 *)((u8 *)arg0 + 0x285) + ((temp_a1 & 0x100) > 0)) - ((temp_a1 & 0x200) > 0));
-            if (*(s8 *)((u8 *)arg0 + 0x284) < 0) {
-                *(s8 *)((u8 *)arg0 + 0x284) = 1;
+            arg0->column = (s8) ((arg0->column + ((temp_a1 & 0x400) > 0)) - ((temp_a1 & 0x800) > 0));
+            arg0->row = (s8) ((arg0->row + ((temp_a1 & 0x100) > 0)) - ((temp_a1 & 0x200) > 0));
+            if (arg0->column < 0) {
+                arg0->column = 1;
             }
-            if (*(s8 *)((u8 *)arg0 + 0x284) >= 2) {
-                *(s8 *)((u8 *)arg0 + 0x284) = 0;
+            if (arg0->column >= 2) {
+                arg0->column = 0;
             }
-            if (*(s8 *)((u8 *)arg0 + 0x285) < 0) {
-                *(s8 *)((u8 *)arg0 + 0x285) = 1;
+            if (arg0->row < 0) {
+                arg0->row = 1;
             }
-            if (*(s8 *)((u8 *)arg0 + 0x285) >= 2) {
-                *(s8 *)((u8 *)arg0 + 0x285) = 0;
+            if (arg0->row >= 2) {
+                arg0->row = 0;
             }
-            *(s32 *)((u8 *)arg0 + 4) = (s32) ((*(s8 *)((u8 *)arg0 + 0x285) * 2) + *(s8 *)((u8 *)arg0 + 0x284));
+            arg0->selected = (s32) ((arg0->row * 2) + arg0->column);
             if (temp_a1 & 0xF00) {
                 Audio_PlayDefaultSound(0xCF01);
             }
         }
         if (temp_a1 & 0x8000) {
             func_87E01F44(arg0);
-            *(s32 *)((u8 *)arg0 + 0) = 2;
+            arg0->phase = 2;
             func_87E134E8();
             Audio_PlayDefaultSound(0xCF02);
             func_87E0168C(3, 0x8C, 0xE);
@@ -345,28 +337,28 @@ s32 func_87E021CC(u32 arg0) {
         break;
     case 2:
         if (sp30 != 0) {
-            switch (*(s32 *)((u8 *)arg0 + 4)) {
+            switch (arg0->selected) {
             case 0:
-                *(u8 *)((u8 *)(*(void **)((u8 *)arg0 + 0x280)) + 0x2180) = 0;
+                arg0->session[0x2180] = 0;
                 sp34 = 0;
                 break;
             case 1:
-                *(u8 *)((u8 *)(*(void **)((u8 *)arg0 + 0x280)) + 0x2180) = 1;
+                arg0->session[0x2180] = 1;
                 sp34 = 1;
                 break;
             case 2:
-                *(u8 *)((u8 *)(*(void **)((u8 *)arg0 + 0x280)) + 0x2180) = 2;
+                arg0->session[0x2180] = 2;
                 sp34 = 2;
                 break;
             case 3:
-                *(u8 *)((u8 *)(*(void **)((u8 *)arg0 + 0x280)) + 0x2180) = 3;
+                arg0->session[0x2180] = 3;
                 sp34 = 3;
                 break;
             }
         }
         break;
     }
-    func_87F0277C(arg0 + 8);
+    func_87F0277C(&arg0->pool);
     if (sp30 != 0) {
         func_87E02150((s32 *) arg0);
     }
@@ -385,87 +377,84 @@ void func_87E02438(void) {
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
+extern Gfx *func_87F08E7C(u16, u16, u8, u8, s32);
 // PORT: func_800071A4 is declared in port_types.h
 
-void func_87E02470(u8 *arg0) {
-    s32 state;
-    s32 unk;
+void func_87E02470(MinigameSelectCardMenu *arg0) { // PORT: typed (was u8 *, N64 offsets)
+    void *state;
+    Gfx *unk;
     s32 i;
-    s32 temp;
-    u8 *record;
+    MinigameSelectCard *record;
 
     state = MainPool_AllocState(main_pool_get_available(), 0);
-    *(s32 *)((u8 *)arg0 + 0x27C) = process_geo_layout(state, &D_87E197CC);
+    arg0->modelData = process_geo_layout(state, &D_87E197CC);
     MainPool_FinalizeAllocation(state);
     unk = func_87F08E7C(124, 51, 0, 2, 0xF000000);
-    record = (u8 *)arg0 + 0x1C;
-    // FAKE: the store of temp into the previous record sits in the loop's
-    // increment expression instead of the body.
-    for (i = 0; i != 4; i++, record += 0x98, *(s32 *)(record - 0x8C) = temp) {
-        *(s32 *)(record + 0) = 0;
-        *(s32 *)(record + 4) = i;
-        *(s32 *)(record + 8) = unk;
-        temp = func_800071A4(0, 2, 124, 51, 0);
+    record = arg0->cards;
+    for (i = 0; i != 4; i++, record++) {
+        record->frame = 0;
+        record->kind = i;
+        record->displayList = unk;
+        record->image = func_800071A4(0, 2, 124, 51, 0);
     }
 }
 
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16);
 // PORT: func_8004D19C is declared in port_types.h
 
-void func_87E02538(u8 *arg0) {
+void func_87E02538(MinigameSelectCardMenu *arg0) { // PORT: typed (was u8 *, N64 offsets)
     s32 width = 124;
     s32 height = 51;
     void *texture; // PORT: a pointer (was 32-bit)
-    s32 frame;
-    u8 *node;
-    u8 *state;
+    void *frame;
+    MinigameModelSlot *node;
+    MinigameSelectCard *state;
 
-    node = *(u8 **)(arg0 + 20);
+    node = arg0->pool.head;
     if (node != NULL) {
         do {
-            state = *(u8 **)(node + 32);
-            GfxImage_SetRenderTarget(&D_800D0510, *(void **)(state + 12));
+            state = node->data;
+            GfxImage_SetRenderTarget(&D_800D0510, state->image);
             GfxImage_FillRectangle(&D_800D0510, 0, 0, width, height, 0xFFFE);
             gSPDisplayList(D_800D0510++, D_80094E38);
             gDPSetTextureFilter(D_800D0510++, G_TF_POINT);
             gDPSetRenderMode(D_800D0510++, 0x0F0A7008, 0);
             gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF279);
             //!bug: a kind outside 0..3 can leave the image words uninitialized.
-            switch (*(s32 *)(state + 4)) {
+            switch (state->kind) {
             case 0:
                 texture = func_8004C990(424, 5);
-                frame = func_87E01798(*(s32 *)state);
+                frame = func_87E01798(state->frame);
                 break;
             case 1:
                 texture = func_8004C990(424, 6);
-                frame = func_87E017CC(*(s32 *)state);
+                frame = func_87E017CC(state->frame);
                 break;
             case 2:
                 texture = func_8004C990(424, 0);
-                frame = func_87E01800(*(s32 *)state);
+                frame = func_87E01800(state->frame);
                 break;
             case 3:
                 texture = func_8004C990(424, 4);
-                frame = func_87E01834(*(s32 *)state);
+                frame = func_87E01834(state->frame);
                 break;
             }
             func_8004D19C(0, 0, texture, 0, 0);
             func_8004D19C(77, 3, frame, 0, 0);
             gSPDisplayList(D_800D0510++, D_80094F50);
-            node = *(u8 **)(node + 4);
+            node = node->next;
         } while (node != NULL);
     }
 }
 
-void func_87E0276C(u8 *arg0) {
+void func_87E0276C(MinigameSelectCardMenu *arg0) {
     func_87E02538(arg0);
     BgStage_DrawFrame();
 }
 
-void func_87E02794(void *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 0x280) = arg1;
-    *(s32 *)arg0 = 0;
+void func_87E02794(MinigameSelectCardMenu *arg0, u8 *arg1) { // PORT: typed (was void *, s32)
+    arg0->session = arg1;
+    arg0->phase = 0;
     func_87E01E24(arg0);
     func_87E02438();
     func_87E02470(arg0);

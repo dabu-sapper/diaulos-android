@@ -1,4 +1,7 @@
 #include "global.h"
+
+/* PORT: file-scope prototype; func_83004218 declared it locally, func_83006F30 used it without one. */
+u8 *func_818054D0(void *, u8);
 #include "fragment7.h"
 #include "47580.h"
 #include "8470.h"

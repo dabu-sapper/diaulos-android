@@ -1,0 +1,49 @@
+# Title -> main menu -> White City -> Mini-Game Park -> Quiz for All (RIGHT, DOWN on the park menu) with 1P and 2P
+# (2P joins with A on controller 2, DOWN to Ready!), Normal level. Both answer with the C buttons for a while, then 1P
+# quits with START. @rng seeds the questions alike on both sides.
+@rng 1234
+2050
+50 START
+350
+50 A
+300
+A 400
+RIGHT 60 UP 60 LEFT 60
+A 700 shot:park_menu
+RIGHT 60 DOWN 60 shot:park_qfa_cursor
+A 600 shot:qfa_enter
+A@2 200 shot:qfa_2p
+DOWN 200 shot:qfa_ready
+A 600 shot:qfa_level
+A 400 shot:qfa_intro
+A 400
+A 600 shot:qfa_rules
+A 600
+600 shot:qfa_q1
+CU 300 shot:qfa_q1_1p
+CL@2 300 shot:qfa_q1_2p
+600 shot:qfa_q2
+CR 300
+CU@2 300
+600 shot:qfa_q3
+CD 300
+CL@2 300
+600 shot:qfa_q4
+CU 300
+CD@2 300
+600 shot:qfa_q5
+CL 300
+CR@2 300
+600 shot:qfa_q6
+CR 300
+CU@2 300
+600 shot:qfa_q7
+CD 300
+CL@2 300
+600 shot:qfa_q8
+CU 300
+CD@2 300
+600 shot:qfa_q9
+START 300 shot:qfa_quit
+A 600 shot:qfa_quit_a
+A 600 shot:qfa_quit_aa

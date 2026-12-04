@@ -346,7 +346,7 @@ void func_8290F42C(void) {
         func_8290EAC0(D_8291BC48, 0, 0xF0, 0x118, 0xD0);
     }
     gfx = D_800D0510++;
-    gSPDisplayList(gfx, (u32)D_80094E38);
+    gSPDisplayList(gfx, D_80094E38); /* PORT: (u32) cast dropped (truncated the host pointer) */
     func_8004D19C(D_8291BC50.unk_00, D_8291BC50.unk_02, func_8004C990(0x1C6, 0), 0, 0);
     switch (D_8291BC50.unk_10) {
         case 1:
@@ -378,11 +378,7 @@ void func_8290F42C(void) {
             break;
     }
     func_8290EFA0(D_8291BC68.unk_00 + 0xC, D_8291BC68.unk_02 + 0xC, 0x1C3, 0x70, D_829172B0, D_829172B4, 0xC8);
-    gfx = D_800D0510;
-    w = (s32)D_800D0510;
-    D_800D0510 = (Gfx *)w + 1;
-    gfx->words.w0 = 0xDE000000;
-    gfx->words.w1 = (u32)D_80094E38;
+    gSPDisplayList(D_800D0510++, D_80094E38); /* PORT: was a hand-built G_DL through (s32) copies of the list head */
     func_8290F374(D_8291BC68.unk_00, D_8291BC68.unk_02, 0x1C3, 0x70, func_8004C990(0x150, 1));
     func_8290F374(D_8291BC68.unk_00, D_8291BC68.unk_02 + 0x70, 0x1C3, 0x18, func_8004C990(0x150, 0));
     func_8290F374(D_8291BC68.unk_00 + 0x1C3, D_8291BC68.unk_02, 0x18, 0x70, func_8004C990(0x150, 3));
@@ -400,7 +396,7 @@ void func_8290F42C(void) {
     func_800495BC(D_8291BC68.unk_00 - w + 0x1B8, D_8291BC68.unk_02 + 0x89, "%s", func_8004C874(0x30, 1));
     func_800499EC();
     gfx = D_800D0510++;
-    gSPDisplayList(gfx, (u32)D_80094E38);
+    gSPDisplayList(gfx, D_80094E38); /* PORT: (u32) cast dropped (truncated the host pointer) */
     func_8004D19C(D_8291BC68.unk_00 - w + 0x19A, D_8291BC68.unk_02 + 0x85, func_8004C990(0x32, 1), 0, 0);
     if (D_8291BC58 == 4) {
         if (D_8291BE6F == 0) {

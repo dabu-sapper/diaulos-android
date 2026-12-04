@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64_shared.h"
 #include "fragment64.h"
 #include "4CC20.h"
 #include "38A00.h"
@@ -8,36 +9,36 @@
 #include "fragment64.h"
 
 void fragment64_main(s32 value) {
-    *(s32 *)D_87F11768 = value;
+    D_87F11768->framesPerCount = value;
 }
 
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_87F08E3C(void *, s32);
+extern Gfx *func_87F08E3C(void *, s32);
 extern void *GeoNode_CreateContainer(void *, void *);
-extern void func_87F0252C(void *, void *, u8 *, s32);
+// PORT: func_87F0252C is declared in port_types.h
 
 void func_87F00030(void) {
     u8 *var_v0;
 
-    D_87F11768 = (u8 **)D_87F11770;
-    *(s32 *)D_87F11768 = 20;
-    *(s32 *)((u8 *)D_87F11768 + 4) = *(s32 *)D_87F11768 * 5;
-    *(s32 *)((u8 *)D_87F11768 + 8) = 0;
-    *(s32 *)((u8 *)D_87F11768 + 12) = 0;
+    D_87F11768 = &D_87F11770;
+    D_87F11768->framesPerCount = 20;
+    D_87F11768->timer = D_87F11768->framesPerCount * 5;
+    D_87F11768->flags = 0;
+    D_87F11768->state = 0;
     var_v0 = MainPool_AllocState(main_pool_get_available(), 0);
-    *(void **)((u8 *)D_87F11768 + 448) = process_geo_layout(var_v0, D_87F0F5B8);
+    D_87F11768->geo = process_geo_layout(var_v0, D_87F0F5B8);
     MainPool_FinalizeAllocation(var_v0);
     func_8004C8C0(360);
-    *(s32 *)((u8 *)D_87F11768 + 24) = func_87F08E3C((void *)func_8004C990(360, 0), 0x0F000000);
-    *(s32 *)((u8 *)D_87F11768 + 28) = func_87F08E3C((void *)func_8004C990(360, 3), 0x0F000000);
+    D_87F11768->countDL = func_87F08E3C((void *)func_8004C990(360, 0), 0x0F000000);
+    D_87F11768->finalDL = func_87F08E3C((void *)func_8004C990(360, 3), 0x0F000000);
     GeoNode_CreateContainer(NULL, D_87F11750);
-    func_87F0252C(D_87F11750, (u8 *)D_87F11768 + 32, (u8 *)D_87F11768 + 52, 1);
+    func_87F0252C(D_87F11750, &D_87F11768->pool, D_87F11768->slots, 1);
 }
 
-extern void func_87F026E8(void *, void *);
+// PORT: func_87F026E8 is declared in port_types.h
 
 void func_87F00138(void) {
     f32 temp_fa0;
@@ -54,14 +55,14 @@ void func_87F00138(void) {
     s32 var_v0_2;
     s32 var_v0_3;
 
-    if (*(s32 *)((u8 *)D_87F119DC + 0xC) & 0x10000000) {
-        *(f32 *)((u8 *)D_87F119DC + 0x54) = (f32)(D_87F11438 * *(f32 *)((u8 *)D_87F119DC + 0x54) + *(f32 *)((u8 *)D_87F119DC + 0x54));
-        *(f32 *)((u8 *)D_87F119DC + 0x58) = (f32)(*(f32 *)((u8 *)D_87F119DC + 0x58) + D_87F1143C);
-        if (*(f32 *)((u8 *)D_87F119DC + 0x54) < D_87F11440) {
-            func_87F026E8((u8 *)D_87F11768 + 0x20, (u8 *)D_87F11768 + 0x34);
+    if (((MinigameModelSlot *)D_87F119DC)->flags & 0x10000000) {
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.x = (f32)(D_87F11438 * ((MinigameModelSlot *)D_87F119DC)->model.unk_030.x + ((MinigameModelSlot *)D_87F119DC)->model.unk_030.x);
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.y = (f32)(((MinigameModelSlot *)D_87F119DC)->model.unk_030.y + D_87F1143C);
+        if (((MinigameModelSlot *)D_87F119DC)->model.unk_030.x < D_87F11440) {
+            func_87F026E8(&D_87F11768->pool, D_87F11768->slots);
         }
     } else {
-        var_fv0 = (1.0f - *(f32 *)((u8 *)D_87F11768 + 0x14)) * 560.0f;
+        var_fv0 = (1.0f - D_87F11768->fraction) * 560.0f;
         if (var_fv0 > 90.0f) {
             var_fv0 = 90.0f;
         }
@@ -72,8 +73,8 @@ void func_87F00138(void) {
         // one shared line is the layout that puts sra first, as the target does.
         // The rounding and the sine-table read are one step of the same angle.
         { if (temp_fv1 >= 0.0f) { var_v0 = (s32)(temp_fv1 + 0.5f); } else { var_v0 = (s32)(temp_fv1 - 0.5f); } temp_ft5 = D_80087E50[((s32)(var_v0 & 0xFFFF)) >> 4]; }
-        temp_fa0 = (1.0f - *(f32 *)((u8 *)D_87F11768 + 0x14)) * 1080.0f;
-        temp_fv0_2 = (1.0f - *(f32 *)((u8 *)D_87F11768 + 0x14)) * 90.0f * D_87F11448;
+        temp_fa0 = (1.0f - D_87F11768->fraction) * 1080.0f;
+        temp_fv0_2 = (1.0f - D_87F11768->fraction) * 90.0f * D_87F11448;
         if (temp_fv0_2 >= 0.0f) {
             var_v0_2 = (s32)(temp_fv0_2 + 0.5f);
         } else {
@@ -88,14 +89,14 @@ void func_87F00138(void) {
         }
         temp_fa1 = temp_ft5 * D_87F11450;
         temp_fv0_3 = 2.0f * ((D_80087E50[((s32)(var_v0_3 & 0xFFFF)) >> 4] * temp_fa1 * sp18) + temp_ft5);
-        *(f32 *)((u8 *)D_87F119DC + 0x58) = temp_fv0_3;
-        *(f32 *)((u8 *)D_87F119DC + 0x54) = temp_fv0_3;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.y = temp_fv0_3;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.x = temp_fv0_3;
         if (temp_fa0_2 >= 0.0f) {
             var_v0_3 = (s32)(temp_fa0_2 + 0.5f);
         } else {
             var_v0_3 = (s32)(temp_fa0_2 - 0.5f);
         }
-        *(f32 *)((u8 *)D_87F119DC + 0x58) = (f32)(2.0f * ((D_80088E50[((s32)(var_v0_3 & 0xFFFF)) >> 4] * temp_fa1 * sp18) + temp_ft5));
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030.y = (f32)(2.0f * ((D_80088E50[((s32)(var_v0_3 & 0xFFFF)) >> 4] * temp_fa1 * sp18) + temp_ft5));
     }
 }
 
@@ -103,19 +104,19 @@ void func_87F00138(void) {
 extern void GeoRender_ApplyMaterialState(void);
 
 void func_87F003F8(s32 arg0, s32 arg1) {
-    u8 *state;
+    MinigameCountdown *state;
     void *handle; // PORT: a pointer (was 32-bit)
-    u8 *display_list;
+    Gfx *display_list;
 
     if (arg0 == 5) {
-        state = (u8 *)D_87F11768;
-        if (*(s32 *)(state + 0x10) < 4) {
-            if (*(s32 *)(state + 0x10) == 0) {
-                display_list = *(u8 **)(state + 0x1C);
+        state = D_87F11768;
+        if (state->count < 4) {
+            if (state->count == 0) {
+                display_list = state->finalDL;
             } else {
-                display_list = *(u8 **)(state + 0x18);
+                display_list = state->countDL;
             }
-            handle = func_8004C990(360, D_87F0F5EC[*(s32 *)(state + 0x10)]);
+            handle = func_8004C990(360, D_87F0F5EC[state->count]);
             gDPPipeSync(D_800D0510++);
             gDPSetPrimColor(D_800D0510++, 0, 0, 255, 150, 240, 255);
             gDPSetEnvColor(D_800D0510++, 30, 0, 25, 255);
@@ -128,34 +129,34 @@ void func_87F003F8(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_87F003F8 end */
 
-extern void func_87F026E8(void *, void *);
-extern u8 *func_87F025B8(void *, void *);
+// PORT: func_87F026E8 is declared in port_types.h
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_80037E3C(void *, void *, void *); // PORT: called undeclared by the decomp (IDO declares it implicitly)
 void func_87F00534(f32 arg0, f32 arg1) {
-    u8 *obj;
+    MinigameModelSlot *obj; // PORT: typed (was u8 *; the N64 offsets 0x24.. are the model's)
 
-    func_87F026E8((u8 *)D_87F11768 + 0x20, (u8 *)D_87F11768 + 0x34);
-    obj = func_87F025B8((u8 *)D_87F11768 + 0x20, func_87F00138);
+    func_87F026E8(&D_87F11768->pool, D_87F11768->slots);
+    obj = func_87F025B8(&D_87F11768->pool, func_87F00138);
     if (obj != NULL) {
-        func_80037E3C(obj + 0x24, NULL, obj);
-        func_8003F1DC(obj + 0x24);
-        func_8003F114(obj + 0x24, 0, -1, *(void **)((u8 *)D_87F11768 + 0x1C0));
-        *(f32 *)(obj + 0x48) = arg0;
-        *(f32 *)(obj + 0x4C) = arg1;
-        *(f32 *)(obj + 0x54) = 0.0f;
-        *(f32 *)(obj + 0x58) = 0.0f;
-        *(f32 *)(obj + 0x5C) = 1.0f;
+        func_80037E3C(&obj->model, NULL, obj);
+        func_8003F1DC(&obj->model);
+        func_8003F114((u8 *)&obj->model, 0, -1, D_87F11768->geo);
+        obj->model.unk_024.x = arg0;
+        obj->model.unk_024.y = arg1;
+        obj->model.unk_030.x = 0.0f;
+        obj->model.unk_030.y = 0.0f;
+        obj->model.unk_030.z = 1.0f;
     }
 }
 
 void func_87F005F0(f32 arg0, f32 arg1) {
-    *(s32 *)((u8 *)D_87F11768 + 4) = *(s32 *)D_87F11768 * 5;
-    *(s32 *)((u8 *)D_87F11768 + 8) = 2;
-    *(s32 *)((u8 *)D_87F11768 + 12) = 0;
-    *(s32 *)((u8 *)D_87F11768 + 16) = *(s32 *)((u8 *)D_87F11768 + 4) / *(s32 *)D_87F11768;
-    *(f32 *)((u8 *)D_87F11768 + 20) = 0.0f;
+    D_87F11768->timer = D_87F11768->framesPerCount * 5;
+    D_87F11768->flags = 2;
+    D_87F11768->state = 0;
+    D_87F11768->count = D_87F11768->timer / D_87F11768->framesPerCount;
+    D_87F11768->fraction = 0.0f;
     func_87F00534(arg0, arg1);
 }
 
@@ -164,35 +165,35 @@ void func_87F00688(void) {
 }
 
 u32 func_87F006AC(void) {
-    return *(u32 *)((u8 *)D_87F11768 + 0xC);
+    return D_87F11768->state;
 }
 
 s32 func_87F006BC(void) {
-    *(s32 *)((u8 *)D_87F11768 + 12) = 0;
-    if (*(s32 *)((u8 *)D_87F11768 + 8) & 1) {
-        *(s32 *)((u8 *)D_87F11768 + 12) = 3;
-    } else if (*(s32 *)((u8 *)D_87F11768 + 8) & 2) {
-        *(s32 *)((u8 *)D_87F11768 + 4) -= 1;
-        *(s32 *)((u8 *)D_87F11768 + 16) = *(s32 *)((u8 *)D_87F11768 + 4) / *(s32 *)D_87F11768;
-        *(f32 *)((u8 *)D_87F11768 + 20) = (f32)(*(s32 *)((u8 *)D_87F11768 + 4) % *(s32 *)D_87F11768) / *(s32 *)D_87F11768;
-        if (*(s32 *)((u8 *)D_87F11768 + 4) % *(s32 *)D_87F11768 == 0) {
-            switch (*(s32 *)((u8 *)D_87F11768 + 16)) {
+    D_87F11768->state = 0;
+    if (D_87F11768->flags & 1) {
+        D_87F11768->state = 3;
+    } else if (D_87F11768->flags & 2) {
+        D_87F11768->timer -= 1;
+        D_87F11768->count = D_87F11768->timer / D_87F11768->framesPerCount;
+        D_87F11768->fraction = (f32)(D_87F11768->timer % D_87F11768->framesPerCount) / D_87F11768->framesPerCount;
+        if (D_87F11768->timer % D_87F11768->framesPerCount == 0) {
+            switch (D_87F11768->count) {
             case 0:
-                *(s32 *)((u8 *)D_87F11768 + 12) = 3;
-                *(s32 *)((u8 *)D_87F11768 + 8) |= 1;
-                *(s32 *)((u8 *)D_87F11768 + 64) |= 0x10000000;
+                D_87F11768->state = 3;
+                D_87F11768->flags |= 1;
+                D_87F11768->slots[0].flags |= 0x10000000;
                 break;
             case 1:
-                *(s32 *)((u8 *)D_87F11768 + 12) = 2;
+                D_87F11768->state = 2;
                 break;
             default:
-                *(s32 *)((u8 *)D_87F11768 + 12) = 1;
+                D_87F11768->state = 1;
                 break;
             }
         }
     }
-    func_87F0277C((u8 *)D_87F11768 + 32);
-    return *(s32 *)((u8 *)D_87F11768 + 12);
+    func_87F0277C(&D_87F11768->pool);
+    return D_87F11768->state;
 }
 
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
@@ -221,11 +222,11 @@ extern M2C_UNK D_87F11434;
 void func_87F0085C(void) {
     s32 temp_a3;
 
-    if (!(M2C_FIELD(D_87F11768, s32 *, 8) & 1) && (M2C_FIELD(D_87F11768, s32 *, 0x10) < 4)) {
+    if (!(D_87F11768->flags & 1) && (D_87F11768->count < 4)) {
         func_800498C4();
         func_800496A4(8, 0);
-        func_8004972C(0xFF, 0xFF, 0, (s32) (M2C_FIELD(D_87F11768, f32 *, 0x14) * 255.0f));
-        temp_a3 = M2C_FIELD(D_87F11768, s32 *, 0x10);
+        func_8004972C(0xFF, 0xFF, 0, (s32) (D_87F11768->fraction * 255.0f));
+        temp_a3 = D_87F11768->count;
         if (temp_a3 == 0) {
             func_800495BC(0x80, 0x6E, &D_87F11430, temp_a3);
             return;

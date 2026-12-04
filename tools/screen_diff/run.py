@@ -5,6 +5,8 @@ Usage: tools/screen_diff/run.py <route file> <out dir> [--port-only | --ares-onl
 
 The route (tools/screen_diff/routes/*.route) is a list of tokens, counted in VI frames from power-on, as tools/tour.py:
   A B Z START L R UP DOWN LEFT RIGHT CU CD CL CR, A+B ...   tap (held 6 frames, then 1 idle)
+  A@2, hold:A@3:30 ...                                     the same on controller 2, 3 or 4 (a route that names one
+                                                           plugs in controllers 1 to the highest it names, on both sides)
   hold:A:30                                                hold 30 frames (then 1 idle)
   press:UP:60                                              hold 60 frames from here without moving on: the next
                                                            tokens (taps, waits, shots) happen while it is held
@@ -17,7 +19,9 @@ The route (tools/screen_diff/routes/*.route) is a list of tokens, counted in VI 
                                                            engine asks for 1P's action, about 100 frames before the
                                                            command menu takes input; move = a
                                                            move's presentation starts ("X used Y!"); anim1 = the
-                                                           same for a move of 1P's Pokémon);
+                                                           same for a move of 1P's Pokémon; seed = a mini-game seeds
+                                                           its random numbers, i.e. it has loaded (not all of them do); load = a mini-game's
+                                                           fragment is mapped, i.e. it starts loading);
                                                            put it right after the press that leads to the event
 and header lines:
   @sram <file>         start from this Stadium 2 SRAM (32 KiB, N64 byte order; relative to the route file or $DIAULOS_SAVES);
@@ -37,7 +41,7 @@ and header lines:
                        skips the N64's boot and runs the intro a few percent fast, so it is that far ahead of ares
                        until the first input; presses happen on the same frame on both sides, and the game waits for
                        them, which lines the two up again)
-  @rng <seed>          seed the battle's random numbers alike on both sides (PORT_XCHECK_RNG / ARES_REF_XCHECK_RNG:
+  @rng <seed>          seed the battle's (and Pokémon Quiz's and the mini-games') random numbers alike on both sides (PORT_XCHECK_RNG / ARES_REF_XCHECK_RNG:
                        Battle_InitState's osGetCount seed; guRandom and the LCG func_8003570C restart at each battle
                        and each move's presentation); without it battles differ, since both games time their random
                        numbers with the CPU counter. The seeds drawn go to <out>/port_rng.txt and <out>/ares_rng.txt
@@ -134,12 +138,27 @@ def parse_route(path):
     return r
 
 
-SYNC_EVENTS = ("cmd", "move", "anim1")  # PORT_SYNC events: src/port/xcheck.c (Port_XcheckMoveStart), tools/ares_ref (hooks)
+SYNC_EVENTS = ("cmd", "move", "anim1", "seed", "load")  # PORT_SYNC events: src/port/xcheck.c (Port_XcheckMoveStart), tools/ares_ref (hooks)
+
+
+def pad_of(spec):
+    """the controller a press is on (1-4): "A+B@2" -> 2"""
+    if "@" not in spec:
+        return 1
+    n = int(spec.split("@", 1)[1])
+    if not 1 <= n <= 4:
+        sys.exit("controller %d in %r: 1-4" % (n, spec))
+    return n
+
+
+def pads_used(r):
+    return max([pad_of(spec) for _, spec, _ in r["presses"]] + [1])
 
 
 def mask(spec):
     m = 0
-    for n in spec.upper().split("+"):
+    pad_of(spec)
+    for n in spec.upper().split("@", 1)[0].split("+"):
         if n not in BUTTONS:
             sys.exit("unknown button %r in %r (known: %s)" % (n, spec, " ".join(BUTTONS)))
         m |= BUTTONS[n]
@@ -160,15 +179,15 @@ def run_port(r, out, extra_env):
     edges = sorted({f for f, _, _ in r["presses"]} | {f + hold for f, _, hold in r["presses"]} |
                    {f for f, _, _, _ in r["sticks"]} | {f + n for f, _, _, n in r["sticks"]})
     for e in edges:
-        m = 0
+        m = [0, 0, 0, 0]
         sx = sy = 0
         for f, spec, hold in r["presses"]:
             if f <= e < f + hold:
-                m |= mask(spec)
+                m[pad_of(spec) - 1] |= mask(spec)
         for f, x, y, n in r["sticks"]:
             if f <= e < f + n:
                 sx, sy = x, y
-        lines.append("%d %d %d %d 0 0 0 0 0 0 0 0 0\n" % (e, m, sx, sy))
+        lines.append("%d %d %d %d %d 0 0 %d 0 0 %d 0 0\n" % (e, m[0], sx, sy, m[1], m[2], m[3]))
     lines.append("# end %d\n" % r["end"])
     open(rec, "w").writelines(lines)
     shots = os.path.join(out, "port_raw")
@@ -200,6 +219,8 @@ def run_port(r, out, extra_env):
                PORT_RESOLUTION=os.environ.get("SCREEN_DIFF_PORT_RESOLUTION", "2x"),
                PORT_SRAM_FILE=sram, PORT_FLASH_FILE=flash, PORT_RECORD=os.path.join(out, "port_last.rec"), SHIP_HOME=home)
     env.setdefault("SDL_AUDIO_DRIVER", "dummy")
+    if pads_used(r) > 1:
+        env["PORT_PADS"] = str(pads_used(r))
     if r["gb"]:
         env["PORT_GB_ROM"] = os.environ["GB_ROM_" + r["gb"]]
         if r["gbsav"] in os.environ or r["gbsav"] != "GB_SAV_" + r["gb"]:
@@ -285,7 +306,7 @@ def run_ares(r, out):
     lines = []
     # ares frame n is the port's frame n-1 (the port's replay latches frame f's pad for the frame drawn after it)
     for f, spec, hold in r["presses"]:
-        lines.append("hold %d %d %s\n" % (f + 1, f + hold, spec))
+        lines.append("hold %d %d %s %d\n" % (f + 1, f + hold, spec.split("@", 1)[0], pad_of(spec)))
     for f, label in r["shots"]:
         d = os.path.join(adir, label)
         os.makedirs(d)
@@ -297,6 +318,8 @@ def run_ares(r, out):
     scr = os.path.join(out, "ares.txt")
     open(scr, "w").writelines(lines)
     env = dict(os.environ, ARES_REF_FIRMWARE=os.path.join(src, "mia", "Firmware", "Nintendo 64"))
+    if pads_used(r) > 1:
+        env["ARES_REF_PADS"] = str(pads_used(r))
     if sys.platform == "darwin":
         env["DYLD_LIBRARY_PATH"] = "/Applications/ares.app/Contents/Frameworks"
     if r["sram"]:

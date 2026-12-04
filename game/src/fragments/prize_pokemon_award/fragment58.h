@@ -43,13 +43,9 @@ typedef struct {
 
 typedef struct { s32 w[17]; } Func834006A8Entry;
 
-typedef struct { s32 w[8]; } F58Blob;
-
 typedef struct { u8 unk_00[0x4C]; f32 x; f32 y; f32 z; } F58Pos;
 
-typedef struct { u8 unk_00[0x10]; u8 c[8]; f32 unk_18; u8 unk_1C[4]; f32 unk_20; f32 unk_24; f32 unk_28; } F58Sub;
-
-typedef struct { u8 unk_00[0x10]; f32 unk_10; f32 unk_14; f32 unk_18; u8 unk_1C[4]; F58Sub *unk_20; } F58Obj;
+// PORT: F58Blob / F58Obj / F58Sub were the twinkle pool, slot and spark: MinigameTwinklePool, MinigameModelSlot, MinigameTwinkle
 
 typedef struct {
     u8 color[4];

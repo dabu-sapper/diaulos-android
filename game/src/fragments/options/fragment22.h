@@ -67,7 +67,7 @@ typedef struct Fragment22RowEntry {
     s16 unk_1e;
     s16 selection;
     s16 option_count;
-    u32 payload;
+    s16 *payload; // PORT: the option-id list (D_8270329C; was u32), so the entry is larger than the N64's 0x28
 } Fragment22RowEntry;
 
 typedef struct Fragment22RowOptionCounts {
@@ -94,7 +94,6 @@ typedef struct Fragment22Menu {
     Fragment22RowEntry rows[16];
 } Fragment22Menu;
 
-typedef char Fragment22RowEntrySizeCheck[sizeof(Fragment22RowEntry) == 40 ? 1 : PORT_N64_LAYOUT_CHECK];
 
 typedef char Fragment22RowOptionCountsSizeCheck[sizeof(Fragment22RowOptionCounts) == 10 ? 1 : PORT_N64_LAYOUT_CHECK];
 

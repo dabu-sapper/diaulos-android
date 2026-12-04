@@ -1471,7 +1471,7 @@ void func_80049BDC(void) {
     gSPDisplayList(D_800D0510++, D_80095068);
 }
 
-void Font_EndTexturedTextRendering(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (u32)D_80095098; }
+void Font_EndTexturedTextRendering(void) { gSPDisplayList(D_800D0510++, D_80095098); /* PORT: was a hand-built G_DL storing a (u32) host pointer */ }
 
 void func_80049C70(s32 *first, s32 *second, u8 *text) {
     u8 *cursor;
