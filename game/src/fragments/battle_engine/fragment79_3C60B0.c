@@ -244,7 +244,7 @@ void func_84156F50(void) {
     func_84156980(&sp34);
     sp30 = func_84156940();
     BattleAnim_ResetSharedEffectMatrix();
-    Strip400_Initialize(sp34.x, sp34.y, *(s32 *)&sp34.z, *(s32 *)&sp30, 0x64, 0xC8, 0xFF, 0, 0x64, 0xC8);
+    Strip400_Initialize(sp34.x, sp34.y, sp34.z, sp30, 0x64, 0xC8, 0xFF, 0, 0x64, 0xC8);
 }
 
 // PORT: Strip400_Update is declared in fragment79.h
@@ -267,7 +267,7 @@ void func_8415703C(void) {
     func_841569C0(&sp34);
     sp30 = func_841569A0();
     BattleAnim_ResetSharedEffectMatrix();
-    Strip400_Initialize(sp34.x, sp34.y, *(s32 *)&sp34.z, *(s32 *)&sp30, 0x64, 0xC8, 0xFF, 0, 0x64, 0xC8);
+    Strip400_Initialize(sp34.x, sp34.y, sp34.z, sp30, 0x64, 0xC8, 0xFF, 0, 0x64, 0xC8);
 }
 
 void func_841570B4(void) {
@@ -391,7 +391,7 @@ void BattleAnim_EndEffect32Radial20_Init(void) {
     BattleAnim_EffectSecondaryOwnerBonePosition(&sp34);
     sp30 = BattleAnim_EffectTertiaryOwnerModelScale();
     BattleAnim_ResetSharedEffectMatrix();
-    Strip400_Initialize(sp34.x, sp34.y, *(s32 *)&sp34.z, *(s32 *)&sp30, 0xFF, 0xFF, 0xFF, 0x64, 0x96, 0x96);
+    Strip400_Initialize(sp34.x, sp34.y, sp34.z, sp30, 0xFF, 0xFF, 0xFF, 0x64, 0x96, 0x96);
 }
 
 void func_841576CC(void) {
@@ -412,7 +412,7 @@ void BattleAnim_EndEffect33Radial20_Init(void) {
     BattleAnim_EffectSecondaryOwnerBonePosition(&sp34);
     sp30 = BattleAnim_EffectTertiaryOwnerModelScale();
     BattleAnim_ResetSharedEffectMatrix();
-    Strip400_Initialize(sp34.x, sp34.y, *(s32 *)&sp34.z, *(s32 *)&sp30, 0xFF, 0xFF, 0x64, 0x96, 0x96, 0);
+    Strip400_Initialize(sp34.x, sp34.y, sp34.z, sp30, 0xFF, 0xFF, 0x64, 0x96, 0x96, 0);
 }
 
 void func_841577B8(void) {

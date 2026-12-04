@@ -17,10 +17,13 @@ deferred until the remaining cases pass.
 | Same noise fix | Mist | 6.023 | 3.517 |
 | Same noise fix | Poison Gas | 6.513 | 3.516 |
 | Compose both forced standard alpha blend cycles | Surf | 18.455 | 3.132 |
+| Pass actual float coordinates and scale to Strip400 | Bind | 7.591 | 4.524 |
+| Same four-caller argument fix | Wrap | 7.589 | 4.525 |
+| Same four-caller argument fix | Disable | 6.524 | 3.640 |
 
 All listed moves passed every in-scope checkpoint and matched post-move state.
 Artifacts are under `build/comparisons/fog-alpha-fix-v1`, `noise-fix-v1`, and
-`double-blend-v2`; immutable binaries and provenance retain the exact tested
+`double-blend-v2`, and `strip400-fix-v1`; immutable binaries and provenance retain the exact tested
 versions. Raw captures are removed after audit; scores, logs and failure panels
 remain. Controls from earlier shader versions and unsuccessful experiments remain
 distinct from accepted attempts.
@@ -40,6 +43,9 @@ Prism packing no longer sign-extends into unrelated feature bits.
 The final combined source also models the reference's five-bit blend weights and
 final-cycle alpha-255 shortcut. That precision refinement is reference-derived;
 it is not a claim that the seven older passing captures used that final source.
+The Strip400 regression compiles all four real callers against a checking
+callee; passing float bit patterns as integer values fails its coordinate/scale
+assertions, while the corrected float arguments pass.
 The new cache-key check exercises the production enum, macro, decoder and each
 backend's cache key type, including high-bit variant separation and the Prism
 sentinel. The unused combiner-key field is zero-initialized before comparison.
