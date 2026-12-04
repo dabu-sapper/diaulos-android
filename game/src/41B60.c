@@ -592,6 +592,13 @@ SceneLoadContext *PokeIcon_AllocSpecialModelContext(u16 modelId) {
         capacity = 0x4C00;
         break;
     }
+#if defined(PORT_STATIC_FRAGMENTS) && UINTPTR_MAX > UINT32_MAX
+    // Host geometry expands pointers and adds converted model/track tables to
+    // this pool. Substitute used the entire N64-sized 0xF000 buffer, leaving
+    // no space for its curve; the rejected load then waited forever. Reserve
+    // the same pointer-width headroom as the converted geometry needs.
+    capacity *= sizeof(void *) / 4;
+#endif
     if (capacity != 0) {
         context = (SceneLoadContext *)main_pool_alloc(sizeof(SceneLoadContext), 1);
     }

@@ -122,7 +122,14 @@ s32 ModelAnim_SetResourceAnimation(SceneLoadContext *resource, u8 *object, s32 a
             s32 format;
             format = func_80042ADC((u8 *)bank);
             if (format >= 0) {
-                func_800422B4(resource, format, *(u16 *)bank, (u16)(uintptr_t)bank->transformTracks[animation]); // PORT: the host list keeps each word whole; .second is its low half
+                if (!func_800422B4(resource, format, *(u16 *)bank, (u16)(uintptr_t)bank->transformTracks[animation]) &&
+                    !(resource->pending & 4)) {
+                    fprintf(stderr, "[animation-load] rejected model=%u animation=%d format=%d flags=%u pending=%u modelSize=%d capacity=%d curveCapacity=%d\n",
+                            *(u16 *)bank, animation, format, resource->flags, resource->pending,
+                            resource->modelSize, resource->modelBufferSize,
+                            format < 2 ? resource->animationBufferSizes[format] : 0);
+                    return 0; // No request was queued, so there is no completion message to wait for.
+                }
                 func_80042968(resource);
             }
         }
