@@ -977,18 +977,13 @@ extern void func_87F0C094(void *, f32, f32, f32, f32, s16, s16);
 
 void func_86202AC4(void) {
     s32 i;
-    u8 *ptr;
 
-    func_80035700(osGetTime());
-    ptr = FURRET_HOST->ballSlots;
+    func_80035700(Port_XcheckOsGetCount(5, "func_86202AC4", (u32)osGetTime())); // PORT: mini-game cross-check (xcheck.c)
     for (i = 0; i < 0x80; i++) {
-        func_87F026E8(&FURRET_HOST->ballPool, ptr);
-        ptr += 0x18C;
+        func_87F026E8(&FURRET_HOST->ballPool, &FURRET_HOST->ballSlots[i]);
     }
-    ptr = FURRET_HOST->pool1Slots;
     for (i = 0; i < 0x400; i++) {
-        func_87F026E8(&FURRET_HOST->pool1, ptr);
-        ptr += 0x18C;
+        func_87F026E8(&FURRET_HOST->pool1, &FURRET_HOST->pool1Slots[i]);
     }
     func_86206304();
     func_8620736C();
@@ -1183,7 +1178,6 @@ s32 func_8620392C(void) {
     s32 highest;
     s32 count;
     u8 *record;
-    Entry18C *e0, *e1, *e2, *e3;
 
     // Four counter records at D+0x73BBC, 0x18 apart: flag word at +0x0, count at +0x4.
     highest = *(s32 *)((u8 *)D_8620E198 + 0x73BC0);
@@ -1210,15 +1204,10 @@ s32 func_8620392C(void) {
     func_87F0C358((u8 *)D_8620E198 + 0x70, 0x3C, -282.8427124f, 0.0f, -282.8427124f,
                   1400.0f, -45.0f,
                   *(s16 *)((u8 *)D_8620E198 + 0x8E) * 0.005493247882f);
-    // Set bit 0x10000000 in the flag word of four entries 0x18C apart.
-    e0 = (Entry18C *)((u8 *)FURRET_HOST->markers.slots + 0x0);
-    e0->flags |= 0x10000000;
-    e1 = (Entry18C *)((u8 *)FURRET_HOST->markers.slots + 0x18C);
-    e1->flags |= 0x10000000;
-    e2 = (Entry18C *)((u8 *)FURRET_HOST->markers.slots + 0x318);
-    e2->flags |= 0x10000000;
-    e3 = (Entry18C *)((u8 *)FURRET_HOST->markers.slots + 0x4A4);
-    e3->flags |= 0x10000000;
+    // Set bit 0x10000000 in the flag word of the four player markers.
+    for (i = 0; i < 4; i++) {
+        FURRET_HOST->markers.slots[i].flags |= 0x10000000;
+    }
     return 1;
 }
 

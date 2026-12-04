@@ -131,6 +131,7 @@ void Memmap_SetFragmentMap(u32 id, uintptr_t vaddr, size_t size) {
     Port_GfxFlushCache(); // PORT: translated display lists depend on these maps
     gFragments[id].vaddr = vaddr;
     gFragments[id].size = size;
+    Port_XcheckFragmentMapped(id); // PORT: mini-game cross-check (src/port/xcheck.c)
 }
 
 uintptr_t Memmap_GetFragmentBaseVaddr(u32 id) {
