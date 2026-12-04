@@ -6128,7 +6128,7 @@ const LiftType gLiftTypes[] = {
     { 4, 8, 3639, 1 }, // p:r:struct BattleCameraController@fragment79.h:377
     { 164, 224, 3640, 5 }, // r:struct BattleCameraController@fragment79.h:377
     { 8, 16, 3645, 2 }, // r:struct BattleCameraStage@fragment79.h:365
-    { 16, 32, 3647, 5 }, // r:struct SceneBackgroundRequest@port_types.h:193
+    { 16, 32, 3647, 5 }, // r:struct SceneBackgroundRequest@port_types.h:194
     { 4, 8, 3652, 1 }, // p:r:struct BattlePortraitModel@fragment79.h:502
     { 412, 464, 3653, 34 }, // r:struct BattlePortraitModel@fragment79.h:502
     { 24, 32, 3687, 3 }, // r:struct unk_D_84195248@fragment79.h:673
