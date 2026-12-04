@@ -1021,6 +1021,7 @@ extern u16 D_8220EB82;
 extern s16 D_8220EB84;
 extern void* D_8220EB88;
 extern s32 D_8220EB90;
+extern s32 D_8220EB94; // PORT: C-owned in fragment17_port_globals.c (+0x14 of the D_8220EB80 record)
 extern s16 D_8220EB98;
 extern u8 D_8220EBE0[];
 extern s32 D_8220EC38;
