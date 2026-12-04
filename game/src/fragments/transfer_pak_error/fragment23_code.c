@@ -15,6 +15,39 @@
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_800504BC(s16*);
 
+// PORT: this object's .data and .bss that hold pointers, owned here at host size (0x82A01830..0x82A01A24 on the N64).
+// The eye blink key lists ('EYES' image node animation, unk_func_800505AC: flags, entry count, entries); the same
+// lists as the main menu's D_8220D6F0..D_8220D750.
+static unk_func_800505AC_entry D_82A01830[4] = { { 0x3C, -1 }, { 2, 1 }, { 2, 2 }, { 2, 1 } };
+static unk_func_800505AC D_82A01840 = { 1, 4, D_82A01830 };
+static unk_func_800505AC_entry D_82A01848[6] = { { 0x28, -1 }, { 1, 1 }, { 1, 2 }, { 2, 1 }, { 2, 2 }, { 2, 1 } };
+static unk_func_800505AC D_82A01860 = { 1, 6, D_82A01848 };
+static unk_func_800505AC_entry D_82A01868[4] = { { 0x50, -1 }, { 2, 1 }, { 2, 2 }, { 2, 1 } };
+static unk_func_800505AC D_82A01878 = { 1, 4, D_82A01868 };
+static unk_func_800505AC_entry D_82A01880[4] = { { 0x78, -1 }, { 1, 1 }, { 1, 2 }, { 1, 1 } };
+static unk_func_800505AC D_82A01890 = { 1, 4, D_82A01880 };
+static unk_func_800505AC *sEyeAnimations[4] = { &D_82A01840, &D_82A01860, &D_82A01878, &D_82A01890 }; // D_82A01898
+
+// The background render state (D_82A018B8, the same words as retail 0x82A018B8..0x82A018FF).
+static Gfx sBackgroundDl[] = {
+    gsDPPipeSync(),
+    gsDPSetCycleType(G_CYC_1CYCLE),
+    gsDPSetTexturePersp(G_TP_NONE),
+    gsDPSetCombine(0x30FE61, 0x55FEF379),
+    gsSPSetOtherMode(G_SETOTHERMODE_L, G_MDSFT_RENDERMODE, 29, 0x0F0A4000),
+    gsDPSetPrimColor(0, 0, 0x87, 0x73, 0x64, 0xFF),
+    gsDPSetEnvColor(0, 0, 0, 0xFF),
+    gsSPGeometryMode(G_ZBUFFER | G_LIGHTING, 0),
+    gsSPEndDisplayList(),
+};
+
+static Unk82A01990 sState;                    // D_82A01990..D_82A019C3
+static Node_82A005D8 sControllerNodes[4];      // D_82A019C8: one per 'CNT1'..'CNT4' controller widget
+static Fragment23PortStatus sPortStatus[4];   // D_82A01A08
+static unk_func_80050528 sEyesCursor;         // D_82A01A18 (0xC bytes on the N64, 0x10 here)
+
+#define NODE_INDEX(node) ((s32)(uintptr_t)(node)->userData)
+
 
 
 /* mkdraft:func_82A00020 begin */
@@ -41,14 +74,14 @@ void func_82A00020(void)
     u32 *pb;
 
     pa = &D_82A018A8;
-    p90 = D_82A01990;
+    p90 = (u8 *)&sState;
     pb = &D_82A018B0;
 
-    for (node = (struct unk_D_82A019C8 *)D_82A019C8, angle = *pa, index = 0, count = 4; index != count; index++, node++)
+    for (node = (struct unk_D_82A019C8 *)sControllerNodes, angle = *pa, index = 0, count = 4; index != count; index++, node++)
     {
         s32 sin_index = ((u16)angle) >> 4;
 
-        if (index != *(s32 *)p90)
+        if (index != sState.sel)
         {
             node->unk_08 = 0;
             node->unk_00 += 0x400;
@@ -78,9 +111,9 @@ void func_82A00020(void)
 
 extern s32 func_800506A4(UiImageNode *arg0); // PORT: as defined in src/4F800.c
 // PORT: func_80050578 is declared by the port (merge)
-s32 func_82A00178(s32 arg0, u8 *arg1) {
-    if ((arg0 != 0) && (arg0 == 1) && (func_800506A4(arg1) != 0)) {
-        func_80050578(arg1, D_82A01898[guRandom() & 3]);
+s32 func_82A00178(s32 arg0, UiNode *arg1) {
+    if ((arg0 != 0) && (arg0 == 1) && (func_800506A4((UiImageNode *)arg1) != 0)) {
+        func_80050578((UiImageNode *)arg1, sEyeAnimations[guRandom() & 3]);
     }
     return 0;
 }
@@ -149,77 +182,68 @@ void func_82A001DC(x0, y0, x1, y1)
 // its offset when the slot's D_82A01A0A byte is set, draws a band from it to the slot's
 // D_82A01990 point, and for the selected slot (D_82A01990 word 0) centers the 0x74 image on
 // it in D_82A01998/D_82A0199A; otherwise it clears flag 0x2 at arg1+2.
-s32 func_82A005D8(s32 arg0, u8 *arg1) {
-    s32 pad0; // FAKE: with pad below, gives the 0x40 frame and slot spill at sp+0x38.
-    s32 slot = *(s32 *)(arg1 + 0x20);
-    s32 pad[3]; // FAKE
+s32 func_82A005D8(s32 arg0, UiNode *arg1) {
+    s32 slot = NODE_INDEX(arg1);
     Node_82A005D8 *node;
     u16 *widgetImage;
     u16 *cursorImage;
     s32 offset;
 
-    node = &((Node_82A005D8 *)D_82A019C8)[slot];
+    node = &sControllerNodes[slot];
     switch (arg0) {
         case 0:
             node->angle = slot << 14;
-            node->x = *(s16 *)(arg1 + 8);
-            node->y = *(s16 *)(arg1 + 0xA);
+            node->x = arg1->x;
+            node->y = arg1->y;
             break;
         case 1:
-            if (D_82A01A0A[slot * 4] != 0) {
-                *(s16 *)(arg1 + 8) = node->x + node->dx;
-                *(s16 *)(arg1 + 0xA) = node->y + node->dy;
+            if (sPortStatus[slot].present != 0) {
+                arg1->x = node->x + node->dx;
+                arg1->y = node->y + node->dy;
                 offset = (slot >= 2) ? 0x24 : 0x42;
-                func_82A001DC(*(s16 *)(arg1 + 8) + offset, *(s16 *)(arg1 + 0xA) + 8,
-                              *(s16 *)(D_82A01990 + slot * 4 + 0xC), *(s16 *)(D_82A01990 + slot * 4 + 0xE));
-                if (slot == *(s32 *)D_82A01990) {
-                    widgetImage = (u16 *)func_8004C990(*(u16 *)(arg1 + 0x24), *(u16 *)(arg1 + 0x26));
+                func_82A001DC(arg1->x + offset, arg1->y + 8, sState.points[slot].x, sState.points[slot].y);
+                if (slot == sState.sel) {
+                    widgetImage = (u16 *)func_8004C990(((UiImageNode *)arg1)->archive, ((UiImageNode *)arg1)->entry);
                     cursorImage = (u16 *)func_8004C990(0x74, 0);
-                    D_82A01998 = *(s16 *)(arg1 + 8) + widgetImage[0] / 2 - (cursorImage[0] * 2) / 2;
-                    D_82A0199A = *(s16 *)(arg1 + 0xA) + widgetImage[1] / 2 - cursorImage[1] / 2;
+                    sState.cursorX = arg1->x + widgetImage[0] / 2 - (cursorImage[0] * 2) / 2;
+                    sState.cursorY = arg1->y + widgetImage[1] / 2 - cursorImage[1] / 2;
                 }
             } else {
-                *(u16 *)(arg1 + 2) &= 0xFFFD;
+                arg1->status &= 0xFFFD;
             }
             break;
     }
     return 0;
 }
 
-s32 func_82A00784(s32 arg0, u8 *arg1) { if (arg0 == 0) { (*(u16 *)((u8 *)arg1 + 2)) &= 0xFFFD; } return 0; }
+s32 func_82A00784(s32 arg0, UiNode *arg1) { if (arg0 == 0) { arg1->status &= 0xFFFD; } return 0; }
 
-s32 func_82A007A0(s32 arg0, u8 *arg1) {
-    void *entry;
-    u8 unused[4]; // FAKE: never used; without it the function does not match (diff score 34)
+s32 func_82A007A0(s32 arg0, UiNode *arg1) {
     s32 idx;
-    s32 i; // FAKE: never used; without it the function does not match (diff score 34)
-    u8 *p;
+    Vec2s *point;
 
-    idx = *(s32 *)(arg1 + 0x20);
-    if ((arg0 != 0) && (arg0 == 1)) { // FAKE: the arg0 != 0 test is redundant; without it the function does not match (diff score 160)
-        p = D_82A01990;
-        if (D_82A01A0A[idx * 4] != 0) {
-            entry = p + idx * 4;
-            func_800504BC((s16 *)((u8 *)entry + 0xC));
-            *(s16 *)((u8 *)entry + 0xC) += *(s16 *)(arg1 + 8) + 9;
-            *(s16 *)((u8 *)entry + 0xE) += *(s16 *)(arg1 + 0xA) + 14;
+    idx = NODE_INDEX(arg1);
+    if ((arg0 != 0) && (arg0 == 1)) {
+        if (sPortStatus[idx].present != 0) {
+            point = &sState.points[idx];
+            func_800504BC(&point->x);
+            point->x += arg1->x + 9;
+            point->y += arg1->y + 14;
         } else {
-            *(u16 *)(arg1 + 2) &= ~2;
+            arg1->status &= ~2;
         }
     }
     return 0;
 }
 
-s32 func_82A0083C(s32 arg0, void *arg1) {
+s32 func_82A0083C(s32 arg0, UiNode *arg1) {
     s32 index;
-    u8 *entry;
-    index = *(s32 *)((u8 *)arg1 + 0x20);
+    index = NODE_INDEX(arg1);
     if ((arg0 != 0) && (arg0 == 1)) {
-        if (D_82A01A0A[index * 4] != 0) {
-            entry = D_82A019C8 + index * 0x10;
-            *(s16 *)((u8 *)arg1 + 8) = *(s16 *)(entry + 8) + *(s16 *)(entry + 4);
+        if (sPortStatus[index].present != 0) {
+            arg1->x = sControllerNodes[index].dx + sControllerNodes[index].x;
         } else {
-            *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD;
+            arg1->status &= 0xFFFD;
         }
     }
     return 0;
@@ -238,31 +262,30 @@ static Vec2s sTextOrigin[1] = { 0 };
 // D_82A01994 is positive: it formats the text for +0x30 and D_82A01994 - 1, then
 // restores x and offsets y by half of (+0x26 * text width - D_82A018B4).
 // Otherwise it clears flag 2.
-s32 func_82A0089C(s32 arg0, u8 *arg1) {
+s32 func_82A0089C(s32 arg0, UiNode *arg1) {
     s32 i = 0; // FAKE: constant index written as a variable (see Vec2s)
     u32 width;
     s32 diff;
     u8 buffer[0x200];
-    s32 pad; // FAKE: never used; moves buffer to the original stack slot.
+    UiTextNode *text = (UiTextNode *)arg1;
 
     switch (arg0) {
         case 0:
-            sTextOrigin[i].x = *(s16 *)(arg1 + 8);
-            sTextOrigin[i].y = *(s16 *)(arg1 + 0xA);
-            *(s8 *)(arg1 + 0x26) = func_800472B8(*(u16 *)(arg1 + 0x24)) + D_82A018B4;
+            sTextOrigin[i].x = arg1->x;
+            sTextOrigin[i].y = arg1->y;
+            text->spacing = func_800472B8(text->font) + D_82A018B4;
             break;
         case 1:
-            if (D_82A01994 > 0) {
-                *(u16 *)(arg1 + 2) |= 2;
-                // FAKE: D_82A01994 read through D_82A01990 so IDO reloads its address.
-                *(u16 *)(arg1 + 0x32) = *(s32 *)(D_82A01990 + 4) - 1;
-                func_8004C8A0(buffer, 0x200, *(u16 *)(arg1 + 0x30), *(u16 *)(arg1 + 0x32));
+            if (sState.count > 0) {
+                arg1->status |= 2;
+                text->entry = sState.count - 1;
+                func_8004C8A0(buffer, 0x200, text->archive, text->entry);
                 width = func_800472E0(buffer);
-                diff = *(s8 *)(arg1 + 0x26) * width - D_82A018B4;
-                *(s16 *)(arg1 + 8) = sTextOrigin[i].x;
-                *(s16 *)(arg1 + 0xA) = sTextOrigin[i].y - diff / 2;
+                diff = text->spacing * width - D_82A018B4;
+                arg1->x = sTextOrigin[i].x;
+                arg1->y = sTextOrigin[i].y - diff / 2;
             } else {
-                *(u16 *)(arg1 + 2) &= ~2;
+                arg1->status &= ~2;
             }
             break;
     }
@@ -335,26 +358,24 @@ s32 func_82A00A04(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
-s32 func_82A00A90(void *arg0) {
+s32 func_82A00A90(Fragment23PortStatus *arg0) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (((*(u8 *)((u8 *)(arg0) + (1))) == 0) && ((*(u8 *)((u8 *)(arg0) + (0))) != 2)) {
+    if ((arg0->cart == 0) && (arg0->pak != 2)) {
         var_v1 = 0;
     }
     return var_v1;
 }
 
-/* mkdraft:func_82A00ABC begin */
-
-s32 func_82A00ABC(s32 arg0, u8 *arg1) {
+s32 func_82A00ABC(s32 arg0, UiNode *arg1) {
     s32 var_a1;
     s32 index;
     s16 dx;
     s16 dy;
-    u8 *entry;
+    Node_82A005D8 *entry;
 
-    index = *(s32 *)(arg1 + 0x20);
+    index = NODE_INDEX(arg1);
     if (index < 2) {
         var_a1 = 1;
     } else {
@@ -362,31 +383,26 @@ s32 func_82A00ABC(s32 arg0, u8 *arg1) {
     }
     switch (arg0) {
         case 0:
-            *(s16 *)(arg1 + 0x26) = func_82A00A04(*(&D_82A01A09 + index * 4), var_a1);
-            entry = D_82A019C8 + index * 0x10;
-            // FAKE: dead test that splits the case-0 block; IDO then schedules the
-            // case-1 index*4 shift into the beq delay slot. Diff score 160 without it.
-            if (!entry) {
-            }
-            *(s16 *)(entry + 0xC) = *(s16 *)(arg1 + 8);
-            *(s16 *)(entry + 0xE) = *(s16 *)(arg1 + 0xA);
+            ((UiImageNode *)arg1)->entry = func_82A00A04(sPortStatus[index].cart, var_a1);
+            entry = &sControllerNodes[index];
+            entry->unitPos.x = arg1->x;
+            entry->unitPos.y = arg1->y;
             break;
         case 1:
-            if (func_82A00A90(&D_82A01A08 + index * 4) != 0) {
-                *(u16 *)(arg1 + 2) |= 2;
-                entry = D_82A019C8 + index * 0x10;
-                dx = *(s16 *)(entry + 0xC) - *(s16 *)(entry + 4);
-                dy = *(s16 *)(entry + 0xE) - *(s16 *)(entry + 6);
-                *(s16 *)(arg1 + 8) = *(s16 *)(entry + 8) + *(s16 *)(entry + 4) + dx;
-                *(s16 *)(arg1 + 0xA) = *(s16 *)(entry + 0xA) + *(s16 *)(entry + 6) + dy;
+            if (func_82A00A90(&sPortStatus[index]) != 0) {
+                arg1->status |= 2;
+                entry = &sControllerNodes[index];
+                dx = entry->unitPos.x - entry->x;
+                dy = entry->unitPos.y - entry->y;
+                arg1->x = entry->dx + entry->x + dx;
+                arg1->y = entry->dy + entry->y + dy;
             } else {
-                *(u16 *)(arg1 + 2) &= 0xFFFD;
+                arg1->status &= 0xFFFD;
             }
             break;
     }
     return 0;
 }
-/* mkdraft:func_82A00ABC end */
 
 s32 func_800060E8();
 s8 func_8005D8CC(s32);
@@ -394,28 +410,16 @@ s8 func_8005D92C(s32);
 
 void func_82A00BF4(void)
 {
-  s32 temp_s3;
-  s32 temp_t8;
-  s32 var_s0;
-  s8 *temp_s2;
-  s8 *var_s1;
-  s8 temp_v0;
-  temp_s3 = func_800060E8() & 0xFF;
-  var_s1 = &D_82A01A08;
-  var_s0 = 0;
-  do
+  s32 present;
+  s32 i;
+
+  present = func_800060E8() & 0xFF;
+  for (i = 0; i != 4; i++)
   {
-    temp_s2 = var_s1;
-    *((s8 *) (((u8 *) var_s1) + 0)) = func_8005D8CC(var_s0);
-    temp_v0 = func_8005D92C(var_s0);
-    temp_t8 = 1 << var_s0;
-    temp_t8 = (temp_s3 & temp_t8) & 0xFFFFFFFFFFFFFFFFu;
-    var_s0 += 1;
-    var_s1 += 4;
-    *((s8 *) (((u8 *) temp_s2) + 1)) = temp_v0;
-    *((s8 *) (((u8 *) temp_s2) + 2)) = (s8) (temp_t8 != 0);
+    sPortStatus[i].pak = func_8005D8CC(i);
+    sPortStatus[i].cart = func_8005D92C(i);
+    sPortStatus[i].present = (present & (1 << i)) != 0;
   }
-  while (var_s0 != 4);
 }
 extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/src/4CC20.c
@@ -428,12 +432,12 @@ extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/s
 // Loads the three scene models and binds their node callbacks. The setup state is a
 // static of this function at 0x82A01990 (pinned in datamig_bss.ld); the other
 // functions in this file reach the same words through D_82A01990..D_82A019C0.
+// PORT: all of them use sState (a host struct; the lifted words were never written on the host).
 void func_82A00C84(s32 arg0, s32 arg1) {
     s32 size;
     void *pool;
     void *node;
     s32 i;
-    static Unk82A01990 sState;
 
     func_82A00BF4();
     sState.sel = arg0;
@@ -458,13 +462,13 @@ void func_82A00C84(s32 arg0, s32 arg1) {
     func_8004E308(func_8005049C(sState.sceneA, 0x4D534730), func_82A0089C, 0); // 'MSG0'
     node = func_8005049C(sState.sceneB, 0x45594553); // 'EYES'
     func_8004E308(node, func_82A00178, 0);
-    func_8005053C(node, D_82A01A18);
-    func_80050578((u8 *)node, D_82A01898[0]);
+    func_8005053C(node, (u8 *)&sEyesCursor);
+    func_80050578(node, sEyeAnimations[0]);
     for (i = 0; i < 4; i++) {
-        func_8004E308(func_8005049C(sState.sceneC, 0x504C4731 + i), func_82A007A0, i); // 'PLG1'
-        func_8004E308(func_8005049C(sState.sceneC, 0x434E5431 + i), func_82A005D8, i); // 'CNT1'
-        func_8004E308(func_8005049C(sState.sceneC, 0x53445731 + i), func_82A0083C, i); // 'SDW1'
-        func_8004E308(func_8005049C(sState.sceneC, 0x47425531 + i), func_82A00ABC, i); // 'GBU1'
+        func_8004E308(func_8005049C(sState.sceneC, 0x504C4731 + i), func_82A007A0, (void *)(uintptr_t)i); // 'PLG1'
+        func_8004E308(func_8005049C(sState.sceneC, 0x434E5431 + i), func_82A005D8, (void *)(uintptr_t)i); // 'CNT1'
+        func_8004E308(func_8005049C(sState.sceneC, 0x53445731 + i), func_82A0083C, (void *)(uintptr_t)i); // 'SDW1'
+        func_8004E308(func_8005049C(sState.sceneC, 0x47425531 + i), func_82A00ABC, (void *)(uintptr_t)i); // 'GBU1'
     }
     func_8004E308(func_8005049C(sState.sceneC, 0x57494E30), func_82A00784, 0); // 'WIN0'
     func_8004E308(func_8005049C(sState.sceneC, 0x4D534730), func_82A00784, 0); // 'MSG0'
@@ -495,7 +499,7 @@ void func_82A01098(void) {
     s32 row;
 
     texture = (u8 *)func_8004C990(115, 0);
-    gSPDisplayList(D_800D0510++, D_82A018B8);
+    gSPDisplayList(D_800D0510++, sBackgroundDl);
     row = 0;
     row_y = 0;
     do {
@@ -517,33 +521,29 @@ void func_82A01098(void) {
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: GfxRect_DrawTextured is declared in 44E70.h
 
+// Draws the blinking cursor image 0x74 (mirrored in two halves) at (arg0, arg1); its primitive and environment colours
+// cycle between D_82A01904 and D_82A0190C over 45 frames. arg2 advances the cycle.
+// PORT: the decomp's u8 * colour temporaries (IDO register fakes) are plain ints, and the PASTE macro wrapper that
+// rewrote its callers' arguments is gone.
 void func_82A011E4(s32 arg0, s16 arg1, s32 arg2) {
-#define PASTE(x, y) x##y
-#define func_82A011E4(a, b, c, d) func_82A011E4(PASTE(P_, a), PASTE(Q_, b), c)
-#define P_s16 s32
-#define P_D_82A01998 D_82A01998
-#define Q_s16 s16
-#define Q_D_82A0199A D_82A0199A
-
     u8 *resource;
     u8 *from;
     u8 *to;
     s32 elapsed;
     s32 time;
     s32 duration;
-    u8 *red;
-    u8 *green;
-    u8 *blue;
-    u8 *alpha;
+    s32 red;
+    s32 green;
+    s32 blue;
+    s32 alpha;
 
     resource = (u8 *)func_8004C990(0x74, 0);
-    alpha = (u8 *)&D_82A01900;
     if (resource != NULL) {
         if (arg2 != 0) {
             func_8004D1FC(resource);
-            (*(u32 *)alpha)++;
+            D_82A01900++;
         }
-        elapsed = *(u32 *)alpha % 45;
+        elapsed = D_82A01900 % 45;
         if (elapsed < 30) {
             time = elapsed;
             duration = 30;
@@ -556,30 +556,29 @@ void func_82A011E4(s32 arg0, s16 arg1, s32 arg2) {
             to = D_82A01904;
         }
         elapsed = arg1;
-        red = (u8 *)(from[0] + ((to[0] - from[0]) * time) / duration);
-        green = (u8 *)(from[1] + ((to[1] - from[1]) * time) / duration);
-        blue = (u8 *)(from[2] + ((to[2] - from[2]) * time) / duration);
-        gDPSetPrimColor(D_800D0510++, 0, 0, (s32)red, (s32)green, (s32)blue, 255);
-        red = (u8 *)(from[4] + ((to[4] - from[4]) * time) / duration);
-        green = (u8 *)(from[5] + ((to[5] - from[5]) * time) / duration);
-        blue = (u8 *)(from[6] + ((to[6] - from[6]) * time) / duration);
-        alpha = (u8 *)(from[7] + ((to[7] - from[7]) * time) / duration);
-        gDPSetEnvColor(D_800D0510++, (s32)red, (s32)green, (s32)blue, (s32)alpha);
+        red = from[0] + ((to[0] - from[0]) * time) / duration;
+        green = from[1] + ((to[1] - from[1]) * time) / duration;
+        blue = from[2] + ((to[2] - from[2]) * time) / duration;
+        gDPSetPrimColor(D_800D0510++, 0, 0, red, green, blue, 255);
+        red = from[4] + ((to[4] - from[4]) * time) / duration;
+        green = from[5] + ((to[5] - from[5]) * time) / duration;
+        blue = from[6] + ((to[6] - from[6]) * time) / duration;
+        alpha = from[7] + ((to[7] - from[7]) * time) / duration;
+        gDPSetEnvColor(D_800D0510++, red, green, blue, alpha);
         GfxRect_DrawTextured(arg0, elapsed, *(s16 *)(resource + 0), *(s16 *)(resource + 2), 0, 0, 1024, 1024, 0);
         GfxRect_DrawTextured((s16)(*(u16 *)(resource + 0) + arg0), elapsed, *(u16 *)(resource + 0),
                              *(s16 *)(resource + 2), (*(u16 *)(resource + 0) - 1) << 5, 0, -1024, 1024, 0);
     }
 }
 
-extern void func_82A011E4(s16, s16, s32, Gfx **);
 void func_82A015C0(void) {
     BgStage_DrawFrame();
     func_82A01098();
-    func_800503A4(D_82A019C0);
-    func_800503A4(D_82A019B8);
-    func_800503A4(D_82A019BC);
+    func_800503A4(sState.sceneC);
+    func_800503A4(sState.sceneA);
+    func_800503A4(sState.sceneB);
     gSPDisplayList(D_800D0510++, D_80094E38);
-    func_82A011E4(D_82A01998, D_82A0199A, 1, &D_800D0510);
+    func_82A011E4(sState.cursorX, sState.cursorY, 1);
     func_80008648();
 }
 
@@ -635,7 +634,7 @@ extern u8 D_447D00[];
 void func_80047610(void);
 void func_8004C398(void);
 void Gfx_FreeDisplayListBuffers(void);
-s32 fragment23_main(s32 arg0, s32 arg1) {
+s32 fragment23_main(uintptr_t arg0, uintptr_t arg1) {
     void *sp24; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x4641544C);
@@ -647,7 +646,7 @@ s32 fragment23_main(s32 arg0, s32 arg1) {
     func_8004C8C0(0xE);
     func_80047588(0x1C, 0);
     Asset_LoadToSegment((s32) ((u32) ((s32) D_1000000 & 0x0F000000) >> 0x18), &D_446E30, D_447D00, 0);
-    func_82A00C84(arg0, arg1);
+    func_82A00C84((s32)arg0, (s32)arg1);
     func_80008514(sp24);
     func_82A016C4();
     func_80008574();

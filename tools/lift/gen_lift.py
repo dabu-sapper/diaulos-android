@@ -257,6 +257,8 @@ class Gen:
 def main():
     syms_p, decls_p, nm_p, undef_p, out_c, out_s = sys.argv[1:7]
     # names the host already defines (libultraship, src/port, the game library): never given storage here
+    HOST_LIBC = {'bcmp', 'bcopy', 'bzero', 'memcmp', 'memcpy', 'memmove', 'memset', 'strlen', 'strcpy', 'strcmp',
+                 'strncpy', 'strchr', 'sprintf', 'printf', 'abs', 'sqrtf', 'sinf', 'cosf'}
     host_defined = set(open(sys.argv[7]).read().split()) if len(sys.argv) > 7 else set()
     images = json.load(open(syms_p))
     decls = json.load(open(decls_p))
@@ -377,6 +379,10 @@ def main():
         v = images.get(im, {'rom': 0, 'parts': [], 'nobits': []})
         for name, a in sorted(by_image[im], key=lambda x: x[1]):
             if name not in undef: continue
+            if name in HOST_LIBC:
+                # the host's C library has its own (the compiler emits calls to bcmp for memcmp() != 0): an alias to the
+                # game's routine at the same N64 address would capture them (bcmp = _bcmp recursed in _bcmp)
+                report['host C library name'] += 1; continue
             if name in host_defined:
                 report['defined by the host'] += 1; continue
             if im in blob_images and not (a in defined_at and defined_at[a] != name):

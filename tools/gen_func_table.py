@@ -14,7 +14,7 @@ sympat = re.compile(r"^\s+0x([0-9a-f]{8,16})\s+([A-Za-z_]\w*)\s*(?:=.*)?$")
 # fragment ranges
 frags = {}
 for l in mp:
-    m = re.match(r"^\s+0x([0-9a-f]{8,16})\s+(fragment\d+)_(ROM_START|TEXT_START|TEXT_END)\s*=", l)
+    m = re.match(r"^\s+0x([0-9a-f]{8,16})\s+(fragment\d+|gb_tower_emulator)_(ROM_START|TEXT_START|TEXT_END)\s*=", l)
     if m: frags.setdefault(m.group(2), {})[m.group(3)] = int(m.group(1), 16)
 ranges = sorted((f["TEXT_START"], f["TEXT_END"], f["ROM_START"]) for f in frags.values() if len(f) == 3)
 syms = {}

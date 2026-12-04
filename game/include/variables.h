@@ -619,8 +619,9 @@ extern u8 D_801270BA[];
 extern u8 D_801270BC[];
 // PORT: D_80128090..D_801280A0 (the UI script builder state) are defined in 4EE50.c
 // PORT: D_80128128 (the UI draw offset stack) is defined in 4F800.c
-extern s32 D_801281B0;
-extern s32 D_801281B4;
+// PORT: D_801281B0 / D_801281B4 are gGbEmuClient / gGbAudioClient (port_types.h, 4F800.c)
+extern struct GbEmuClient *gGbEmuClient;
+extern struct GbAudioClient *gGbAudioClient;
 extern u8 D_801281B8;
 extern u8 D_801281C0;
 extern u8 D_801281C4[];

@@ -228,16 +228,24 @@ def run_port(r, out, extra_env):
         env["PORT_PADS"] = str(pads_used(r))
     if r["gb"]:
         env["PORT_GB_ROM"] = os.environ["GB_ROM_" + r["gb"]]
+        # the battery RAM always lives in <out>: without PORT_GB_SAVE the port writes it next to the ROM, and a later
+        # run would then boot with that save
+        gbsav = os.path.join(out, "port_gb.sav")
+        if os.path.exists(gbsav):
+            os.remove(gbsav)
         if r["gbsav"] in os.environ or r["gbsav"] != "GB_SAV_" + r["gb"]:
-            gbsav = os.path.join(out, "port_gb.sav")
             shutil.copyfile(os.environ[r["gbsav"]], gbsav)
-            env["PORT_GB_SAVE"] = gbsav
+        env["PORT_GB_SAVE"] = gbsav
     if r["gb2"]:
         env["PORT_GB_ROM2"] = os.environ["GB_ROM_" + r["gb2"]]
+        # the battery RAM always lives in <out>: without PORT_GB_SAVE2 the port writes it next to the ROM, and a later
+        # run would then boot with that save
+        gbsav = os.path.join(out, "port_gb2.sav")
+        if os.path.exists(gbsav):
+            os.remove(gbsav)
         if r["gbsav2"] in os.environ or r["gbsav2"] != "GB_SAV_" + r["gb2"]:
-            gbsav = os.path.join(out, "port_gb2.sav")
             shutil.copyfile(os.environ[r["gbsav2"]], gbsav)
-            env["PORT_GB_SAVE2"] = gbsav
+        env["PORT_GB_SAVE2"] = gbsav
     if r["syncs"]:
         env["PORT_SYNC"] = ",".join("%d:%s" % s for s in r["syncs"])
         env["PORT_SYNC_LOG"] = os.path.join(out, "port_sync.txt")

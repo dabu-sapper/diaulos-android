@@ -13,4 +13,10 @@
 #define UNUSED
 #endif
 
+// Rounds up to a multiple of 16. ~0xF is a signed int, so it sign-extends: safe on 64-bit pointers (a ~0xFu mask
+// would cut a uintptr_t to 32 bits).
+#ifndef ALIGN16
+#define ALIGN16(val) (((val) + 0xF) & ~0xF)
+#endif
+
 #endif
