@@ -307,7 +307,7 @@ void func_88300AC4(u16 arg0) {
     D_88308E09[0] = 3;
 }
 
-extern s32 func_80026098();
+extern u8 func_80026098(void); // PORT: as defined in src/269B0.c
 extern void func_80026068();
 extern s32 func_8830609C();
 extern s32 func_88004EC0();
