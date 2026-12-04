@@ -197,6 +197,9 @@ def move_status(rows, move, port, ares, state_matches, timed_out):
         reasons.append('missing_capture')
     if any(r['score'] is not None and r['score'] > r['threshold'] for r in rows):
         reasons.append('visual_outliers')
+    if any(r.get('phase') == 'animation' and r.get('ares_frame') is not None and
+           phase_at(ares, move, r['ares_frame']) in ('pre_move', 'post_move_menu') for r in rows):
+        reasons.append('reference_frame_outside_animation')
     if timed_out:
         reasons.append('presentation_sync_timeout')
     for side, log in [('port', port), ('ares', ares)]:
@@ -267,7 +270,7 @@ def audit_run(run, out, threshold=6.0, window=60, scope='animation'):
                 return
             seen.add(path)
             if (scope == 'animation' and phase == 'animation' and
-                phase_at(ares, move, int(path.stem[2:])) == 'post_move_menu'):
+                phase_at(ares, move, int(path.stem[2:])) in ('pre_move', 'post_move_menu')):
                 return
             a = load(str(path))
             for field, p in candidates:
@@ -344,10 +347,18 @@ def main():
     parser.add_argument('--threshold', type=float, default=6)
     parser.add_argument('--window', type=int, default=60)
     parser.add_argument('--scope', choices=('animation', 'clip'), default='animation')
+    parser.add_argument('--keep-captures', action='store_true',
+                        help='retain raw images for debugging; by default keep audit scores and failure panels only')
     args = parser.parse_args()
     if args.threshold < 0 or args.window < 0:
         parser.error('threshold and window must be nonnegative')
     result = audit_run(args.run, args.out, args.threshold, args.window, args.scope)
+    if not args.keep_captures:
+        retention = runpy.run_path(str(Path(__file__).with_name('retention.py')))
+        # Incomplete runs still need their captures for diagnosis.
+        validation = Path(args.run) / 'validation.json'
+        if validation.exists() and json.loads(validation.read_text()).get('complete'):
+            retention['cleanup_captures'](args.run, args.out)
     print(result['run'], 'accepted', sum(m['accepted'] for m in result['moves']), '/', len(result['moves']),
           'outliers', sum(m['above_margin'] for m in result['moves']), flush=True)
 

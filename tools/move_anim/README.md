@@ -25,6 +25,15 @@ deal damage while asleep. Metronome and Sleep Talk require a called animation.
 The ledger lists all 251 moves, including missing coverage, and rechecks semantic
 evidence instead of trusting an older audit's pass flag.
 
+After saving an audit for a complete replay, the audit command deletes raw port
+and ares PNG/PPM captures by default. It preserves scores, state and sync logs,
+routes, provenance, and outlier comparison panels. `capture-retention.json`
+records the cleanup. Add `--keep-captures` when debugging needs the original
+images; otherwise regenerate a targeted capture to re-audit it. Shared reference
+symlinks are left to their owner's cleanup policy. Incomplete replays retain
+their captures for diagnosis. Run the audit after each case, rather than waiting
+for a full campaign, to keep storage bounded by active cases.
+
 Use route headers `@hp1 50` / `@hp2 50` to start a side at a percentage of maximum
 HP, and `@status1 3` / `@status2 3` for three sleep turns. These fixtures are
 applied once, before copying active battle rows, on both implementations. They

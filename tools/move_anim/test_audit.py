@@ -10,6 +10,15 @@ AUDIT = runpy.run_path(str(Path(__file__).with_name('audit.py')))
 
 
 class Acceptance(unittest.TestCase):
+    def test_old_alignment_to_a_pre_execution_frame_cannot_pass(self):
+        log = dict(self.logs(), timeline=[dict(event='execute', side='1', move='52', frame=20),
+                                         dict(event='cmd', side='1', move='0', frame=40)])
+        row = dict(score=0, threshold=6, phase='animation', ares_frame=19)
+        status = AUDIT['move_status']([row], 52, log, log, True, False)
+        self.assertIn('reference_frame_outside_animation', status['reasons'])
+        row['ares_frame'] = 21
+        self.assertTrue(AUDIT['move_status']([row], 52, log, log, True, False)['accepted'])
+
     def test_nightmare_requires_sleep_and_a_new_volatile_flag(self):
         log = {'Q': ['event=execute side=1 move=171 flags2=0,0,0,0,0',
                      'event=cmd side=1 move=0 flags2=1,0,0,0,0'],
