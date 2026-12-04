@@ -6,6 +6,15 @@ timeouts, missing actual effects and checkpoints above that limit remain
 unverified. The fresh instrumented campaign is under `build/comparisons/parity-v2`,
 and corrected replays and the 251-move ledger are under `build/comparisons/parity-v5`.
 
+Surf's terrain initializer also supplied a single `f32` to a helper that writes
+a three-component anchor. It now supplies a `Vec3f`. An AddressSanitizer fixture
+compiling the actual initializer reproduces `stack-buffer-overflow` in the old
+source and passes both left/right initialization branches with the fix
+(`tools/test_terrain_anchor.py`). The affected 36-checkpoint Surf replay in
+`build/comparisons/parity-v24` completes and matches S/Q battle state, but retains
+nine visual outliers (maximum 18.455/255). This memory-safety fix does not resolve
+or waive those rendering findings.
+
 The current isolated sweep is `build/comparisons/parity-v19/isolated`, with
 eight workers and all 251 prerequisite-aware routes. Its provenance locks both
 binaries, routes, ROM, cache and audit sources. Acceptance uses the user's

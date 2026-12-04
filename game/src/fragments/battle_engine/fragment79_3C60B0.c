@@ -157,12 +157,11 @@ void BattleAnim_ResetSharedEffectMatrix(void) {
 }
 
 void BattleAnim_StartEffect34TerrainGrid_Init(void) {
-    u8 pad[8];
-    f32 sp1C;
+    Vec3f anchor;
 
-    BattleAnim_EffectSecondaryOwnerAnchorPosition(&sp1C);
+    BattleAnim_EffectSecondaryOwnerAnchorPosition((f32 *)&anchor);
     BattleAnim_ResetSharedEffectMatrix();
-    if ((f64)sp1C < 0.0) {
+    if ((f64)anchor.x < 0.0) {
         BattleAnim_InitializeTerrainGrid(1, 0, 0x4650);
         return;
     }
