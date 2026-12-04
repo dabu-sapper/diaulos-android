@@ -249,6 +249,7 @@ uint32_t parseButtons(const std::string& s) {
 namespace xcheck {
 constexpr u32 kFragmentTable = 0x800CC630;   // gFragments[240] {vaddr, size}
 constexpr u32 kBattleId = 0x31, kLinkBase = 0x84100000;
+constexpr u32 kGameConfirm = 0x87E07330;     // func_87E07330 (fragment63, the select screen)
 constexpr u32 kSetFragmentMap = 0x80002470;  // Memmap_SetFragmentMap(id, vaddr, size): main code
 constexpr u32 kOsGetCount = 0x800799C0;      // osGetCount: main code
 constexpr u32 kGuRandomSeed = 0x800A1430;    // guRandom's xseed (lui 0x800A / lw 0x1430 in guRandom)
@@ -448,6 +449,13 @@ bool hook(u32 address) {
         }
         return false;
     }
+    if (address == kGameConfirm) { // the Mini-Game Park's select screen confirmed a game (func_87E07330)
+        if (gForce) {
+            restartEffects();
+            if (gOut) fprintf(gOut, "C frame=%llu\n", (unsigned long long)gFrame), fflush(gOut);
+        }
+        return false;
+    }
     if (gPeekLog && gFrame >= gPeekFirst && gFrame <= gPeekLastFrame) {
         for (auto& pk : gPeeks) {
             if (address != peekAddress(pk.link)) continue;
@@ -544,6 +552,7 @@ void setHooks() {
         for (u32 a : { rt(kInitState), rt(kCopyActiveRow), rt(kSetCallbacks), rt(kChooseAction) }) cpu.hostHooks.addresses.push_back(a);
         if (gHit) cpu.hostHooks.addresses.push_back(rt(kAccuracyRolled));
     }
+    if (gForce) cpu.hostHooks.addresses.push_back(kGameConfirm);
     if (gForce) cpu.hostHooks.addresses.push_back(kOsGetCount); // main code: also the COM's pre-battle reseeds
     if (gForce) cpu.hostHooks.addresses.push_back(kLcgSeed);    // main code: the mini-games' osGetTime() seeds
     for (auto& pk : gPeeks) if (gBase || !inBattle(pk.link)) cpu.hostHooks.addresses.push_back(peekAddress(pk.link));
