@@ -81,7 +81,7 @@ s32 func_864073B0(s32 arg0, void *arg1) {
 }
 
 /* mkdraft:func_86407610 begin */
-extern void func_87F04314(s32, s32, s32, void *, s32, s32, s32, s32, s32, void *, void *, void *);
+// PORT: func_87F04314 is declared in fragment64_shared.h
 
 void func_86407610(void) {
     D_86416C00->cameraFlags &= ~0x80000000;
