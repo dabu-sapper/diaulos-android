@@ -1648,7 +1648,7 @@ void func_86804EE0(void) {
             MODEL->unk_01E.y -= *(s16 *)ENTRY * D_868086AC;
             MODEL->unk_01E.z -= *(s16 *)ENTRY * D_868086AC;
             MODEL->unk_024.y = *(s32 *)(ENTRY + 0xC);
-            MODEL->unk_024.x = *(f32 *)(PLAYER + 0x24) + speed * D_8682F2FC;
+            MODEL->unk_024.x = PLAYER->unk_024.x + speed * D_8682F2FC;
             MODEL->unk_024.z = D_8682F2FC * 4.39;
         }
         if (SPAWN_SCRIPT[5] != 0) {
