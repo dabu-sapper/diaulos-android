@@ -236,7 +236,11 @@ void *F47Node_Field(S1_unk_D_86002F58_004_000 *n, s32 off) {
     case 0x34: return &n->unk_030.y;
     case 0x38: return &n->unk_030.z;
     case 0x3C: return &n->unk_03C;
-    case 0xA0: case 0xA1: case 0xA2: case 0xA3: return (u8 *)&n->unk_0A0 + (off - 0xA0);
+    // unk_0A0 is a Color_RGBA8_u32 whose named bytes are reversed in memory on the host: N64 byte 0xA0 is r .. 0xA3 is a
+    case 0xA0: return &n->unk_0A0.r;
+    case 0xA1: return &n->unk_0A0.g;
+    case 0xA2: return &n->unk_0A0.b;
+    case 0xA3: return &n->unk_0A0.a;
     case 0xA6: return &n->poolIndex;
     case 0xA7: return &n->anchorCount;
     }
