@@ -213,9 +213,9 @@ s32 func_86505858(s32 arg0, void *arg1) { // PORT: the camera node is a pointer
     extern Ctrl5E0 D_8650C5E0;
     GeoCamera_SetPerspective(arg1, D_8650D1E0, 100.0f, 12800.0f);
     func_80038E14(arg1,
-        *(s32 *)((u8 *)(&D_8650C5E0) + 0x24),
+        *(f32 *)((u8 *)(&D_8650C5E0) + 0x24), // PORT: floats (the decomp read them as s32: the camera ended up at z=1.1e9)
         D_8650C47C,
-        *(s32 *)((u8 *)(&D_8650C5E0) + 0x2C),
+        *(f32 *)((u8 *)(&D_8650C5E0) + 0x2C),
         0.0f, D_8650C47C, 0.0f, 0);
     return 0;
 }
