@@ -84,10 +84,10 @@ s32 func_864073B0(s32 arg0, void *arg1) {
 // PORT: func_87F04314 is declared in fragment64_shared.h
 
 void func_86407610(void) {
-    ((u8 *)D_86416C00)[0xC] &= 0xFF7F;
-    *(f32 *)((u8 *)D_86416C00 + 0) = D_86409C38 / (f32)func_80001FF0();
-    *(f32 *)((u8 *)D_86416C00 + 4) = 51.0f / (f32)func_80001FF0();
-    *(s32 *)((u8 *)D_86416C00 + 8) = 9;
+    D_86416C00->cameraFlags &= ~0x80000000;
+    D_86416C00->unk_00 = D_86409C38 / (f32)func_80001FF0();
+    D_86416C00->unk_04 = 51.0f / (f32)func_80001FF0();
+    D_86416C00->unk_08 = 9;
     func_87F0455C();
     func_87F04314(0, 0, 0, D_86409BD0, 12, 0, 10, 5, 3, (u8 *)D_86416C00 + 0x14, D_864097F0, D_864097F4);
     func_87F04314(0, 0, 1, D_86409BDC, 12, 1, 10, 5, 3, (u8 *)D_86416C00 + 0x18, D_864097F0, D_864097F4);
@@ -105,19 +105,20 @@ void func_86407610(void) {
 void func_864079AC(void) {
     if (*(u16 *)((u8 *)D_80087208 + 8) & 0x10) {
         // karodo: both arms clear the same controller bit.
-        if (((unk_func_864079AC *)D_86416C00)->unk_0C_flag ^= 1) {
+        D_86416C00->cameraFlags ^= 0x80000000;
+        if (D_86416C00->cameraFlags & 0x80000000) {
             *(u16 *)((u8 *)D_80087208 + 0x10) &= 0xFFFE;
         } else {
             *(u16 *)((u8 *)D_80087208 + 0x10) &= 0xFFFE;
         }
     }
-    if (((unk_func_864079AC *)D_86416C00)->unk_0C_flag) {
+    if (D_86416C00->cameraFlags & 0x80000000) {
         func_87F04894();
     }
 }
 
 void func_86407A54(void) {
-    if (((u32) (*(u32 *)((u8 *)(D_86416C00) + (0xC))) >> 0x1F) != 0) {
+    if ((D_86416C00->cameraFlags >> 0x1F) != 0) {
         func_87F05204(&D_800D0510);
         func_87F09040();
     }

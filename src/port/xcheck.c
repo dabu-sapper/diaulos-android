@@ -106,6 +106,7 @@ unsigned int Port_XcheckOsGetCount(int fn, const char* name, unsigned int count)
     v = StreamValue(g.seed, (uint32_t)fn << 16, g.calls[fn]);
     if (g.out) fprintf(g.out, "R %s %u 0 %u\n", name, g.calls[fn], v), fflush(g.out);
     g.calls[fn]++;
+    if (fn >= 5) Port_SyncEvent("seed"); // a mini-game's own seed (not the menu's, fn 4): sync:seed in a route
     return v;
 }
 
