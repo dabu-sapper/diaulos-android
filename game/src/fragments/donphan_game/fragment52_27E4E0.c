@@ -2141,16 +2141,9 @@ extern void func_87F0CB58(void);
 void func_86405CB4(void) {
     s32 i;
 
-<<<<<<< HEAD
-    func_80035700(osGetTime());
+    func_80035700(Port_XcheckOsGetCount(6, "func_86405CB4", (u32)osGetTime())); // PORT: mini-game cross-check (xcheck.c)
     for (i = 0; i < 4; i++) {
         func_87F026E8(&D_86416C00->pool1, &D_86416C00->slots1[i]);
-=======
-    func_80035700(Port_XcheckOsGetCount(6, "func_86405CB4", (u32)osGetTime())); // PORT: mini-game cross-check (xcheck.c)
-    entry = ((u8 *)D_86416C00) + 0x7D0;
-    for (i = 0; i < 4; i++, entry += 0x18C) {
-        func_87F026E8((s32)(((u8 *)D_86416C00) + 0x7BC), entry);
->>>>>>> origin/port/non-battle-mode-routes
     }
     for (i = 0; i < 24; i++) {
         func_87F026E8(&D_86416C00->pool2, &D_86416C00->slots2[i]);
