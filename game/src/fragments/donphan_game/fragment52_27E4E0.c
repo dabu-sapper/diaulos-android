@@ -2682,7 +2682,7 @@ s32 func_86406CF8(s32 arg0, MinigameSession *arg1) {
     func_8004C8C0(387);
     func_87F061D0();
     func_80047588(D_86416C00->instructions.status | 2, 0);
-    Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
+    Asset_LoadToSegment(1, D_446E30, D_447D00, 0); // PORT: segment of D_1000000 (0x01000000)
     // FAKE: both assignments share one source line, as in func_86205308; diff score 30
     // without it.
     ptr = (u8 *)D_800CE060, end = (u8 *)&D_800CE060[4]; // PORT: host ControllerState stride, stop at the array end (D_800CE100 is not adjacent on the host)
