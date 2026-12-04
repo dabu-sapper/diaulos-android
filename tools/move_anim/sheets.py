@@ -52,13 +52,14 @@ def main():
                 line = "- %s: %s" % (run, l.strip())
                 if "sync points reached" in l and line not in lines:
                     lines.append(line)
-        # a crash ends that side's run: the moves after it have no pictures there
+        # a crash or a hang (run.py stops a hung port) ends that side's run: the moves after it have no pictures there
         for side in ("port", "ares"):
             plog = os.path.join(out, run, side + ".log")
             if os.path.exists(plog):
-                crash = next((l.strip() for l in open(plog, errors="replace") if l.startswith("*** crash")), None)
+                crash = next((l.strip() for l in open(plog, errors="replace") if l.startswith(("*** crash", "*** hang"))), None)
                 if crash:
-                    lines.append("- %s: %s crashed (%s)" % (run, side, crash.lstrip("* ")))
+                    lines.append("- %s: %s %s (%s)" % (run, side, "hung" if crash.startswith("*** hang") else "crashed",
+                                                       crash.lstrip("* ")))
     lines.append("")
 
     for name in sorted(moves):
