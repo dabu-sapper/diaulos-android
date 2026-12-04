@@ -214,7 +214,7 @@ extern void func_87F0C694(void *, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
+extern void *WidgetTree_RunMessagePanelSilent(void *, s32);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_87F024CC(void);
@@ -230,10 +230,10 @@ extern Gfx *func_87F08DF8(void *arg0, f32 arg1, f32 arg2, s32 arg3);// PORT: as 
 extern void func_8004DDF4(s32);
 #include "color_adjustment.h"
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
-extern void *func_8004E018(s32, s32, s32, ColorAdjustment); // PORT: void * where the definition takes a pointer
+extern void *func_8004E018(void *, s32, s32, ColorAdjustment); // PORT: void * where the definition takes a pointer
 // PORT: func_8003F018 is declared in port_types.h
 extern void func_80037E3C(u8 *, void *, void *); // PORT: void * where the definition takes a pointer
-extern void func_87F03BB0(void *, s32);
+extern void func_87F03BB0(struct MinigameFxPool *, s32);
 extern void func_87F029B8(void *, s32);
 extern void func_86B0B608(s32);
 extern void func_87F00688(void);
@@ -248,7 +248,8 @@ extern s32 D_86B180F8[], D_86B18108[], D_86B18150[], D_86B18178, D_86B181A8[], D
 extern S1_GraphNode D_86B0E070; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
 extern u8 D_86B17F30, D_86B17F48;
 extern u8 D_86B16DA0[], D_86B17340[], D_86B17364[];
-extern u8 D_86B0E1A8, D_86B0E1C0, D_86B0E7F8, D_86B0E810, D_86B178E8;
+extern u8 D_86B0E1A8, D_86B0E1C0, D_86B0E7F8, D_86B0E810;
+extern struct MinigameFxPool D_86B178E8; // PORT: effect pool (func_87F03BB0), host-sized
 extern s32 func_86B023FC();
 extern s32 func_86B03228();
 // PORT: func_8003F03C is declared in port_types.h
@@ -257,18 +258,18 @@ extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// POR
 extern void ModelAnim_SetAnimation(void *, s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
 // PORT: func_8003F1DC is declared in port_types.h
-extern Unk86B181F0 D_86B181F0;
+extern MinigamePlayerBadgePool D_86B181F0; // PORT: typed (was a raw 0x20-byte block)
 void func_86B00A3C(void) {
     s32 padA[2]; // FAKE
-    Unk86B_18 *ep2;
-    Unk86B_18 *ep3;
+    MinigamePlayerBadge *ep2;
+    MinigamePlayerBadge *ep3;
     ColorAdjustment tint;
     s32 padB[1]; // FAKE
     s32 pool;
     s32 i;
     f32 sixth;
-    Unk86B_18 *ep;
-    Unk86B_18C *fp;
+    MinigamePlayerBadge *ep;
+    MinigameModelSlot *fp;
 
     if (func_80001FF0() == 0x3C) {
         D_86B0E0A0 = 1;
@@ -407,32 +408,32 @@ void func_86B00A3C(void) {
     func_87F03BB0(&D_86B178E8, 0x63);
     func_87F029B8(&D_86B181F0, *(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2182));
     for (i = 0; i < 4; i++) {
-        ep2 = &D_86B181F0.unk18[i];
-        ep2->unk00 = 0;
-        ep3 = &D_86B181F0.unk18[i];
-        ep3->unk04.x = 0;
-        ep3->unk04.y = 55;
-        ep3->unk04.z = 0;
-        fp = &D_86B181F0.unk14[i];
-        fp->unk54.x = 0.9f;
-        fp->unk54.y = 0.9f;
-        fp->unk54.z = 0.9f;
-        ep = &D_86B181F0.unk18[i];
-        ep->unk12 = 0xFF;
-        ep->unk13 = 0xFF;
-        ep->unk14 = 0xFF;
-        ep->unk15 = 0;
+        ep2 = &D_86B181F0.badges[i];
+        ep2->anchor = NULL;
+        ep3 = &D_86B181F0.badges[i];
+        ep3->offset.x = 0;
+        ep3->offset.y = 55;
+        ep3->offset.z = 0;
+        fp = &D_86B181F0.slots[i];
+        fp->model.unk_030.x = 0.9f;
+        fp->model.unk_030.y = 0.9f;
+        fp->model.unk_030.z = 0.9f;
+        ep = &D_86B181F0.badges[i];
+        ep->color[0] = 0xFF;
+        ep->color[1] = 0xFF;
+        ep->color[2] = 0xFF;
+        ep->color[3] = 0;
     }
     func_86B007D0();
     if (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2180) == 4) {
         for (i = 0; i < 4; i++) {
             func_8003F114(D_86B16DA0 + i * 0x168, 0, -1, D_86B16D90[i]);
             func_86B0B608(i);
-            ep = &D_86B181F0.unk18[i];
-            ep->unk15 = 0xB4;
-            ep->unk12 = 0xFF;
-            ep->unk13 = 0xFF;
-            ep->unk14 = 0xFF;
+            ep = &D_86B181F0.badges[i];
+            ep->color[3] = 0xB4;
+            ep->color[0] = 0xFF;
+            ep->color[1] = 0xFF;
+            ep->color[2] = 0xFF;
         }
         func_8003F1DC((u8 *)&D_86B17910);
         func_8003F114((u8 *)&D_86B17910, 0, -1, D_86B17908);
@@ -935,7 +936,7 @@ extern void ModelAnim_SetAnimation(void *, s32);
 extern s32 ModelAnim_IsFinished(void *);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern s32 func_8003EC54(s32 *);
-extern void func_8002781C(u16 resource_id, u8 mode, ...);
+extern void func_8002781C(u16 resource_id, u8 mode, void *resource); // PORT: as defined in src/27590.c (was variadic)
 #define SPEED_CALC(m, k1, k2, k3, k4, k5, k6, k7) \
     ModelAnim_SetSpeed(m, (s32)(81920.0f * sqrtf((*(f32 *)(D_86B17A78 + idx * 8 + 0x14) - *(f32 *)(D_86B17A78 + idx * 8 + 0x98)) * (*(f32 *)(D_86B17A78 + idx * 8 + 0x14) - *(f32 *)(D_86B17A78 + idx * 8 + 0x98)) + (*(f32 *)(D_86B17A78 + idx * 8 + 0x18) - *(f32 *)(D_86B17A78 + idx * 8 + 0x9C)) * (*(f32 *)(D_86B17A78 + idx * 8 + 0x18) - *(f32 *)(D_86B17A78 + idx * 8 + 0x9C))) \
         / sqrtf((130.0f * (__cosf(0.016f) - __cosf(0.0f))) * (130.0f * (__cosf(0.016f) - __cosf(0.0f))) + (130.0f * (__sinf(0.016f) - __sinf(0.0f))) * (130.0f * (__sinf(0.016f) - __sinf(0.0f))))))
@@ -2097,9 +2098,9 @@ extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
-extern void func_8002781C(u16 resource_id, u8 mode, ...);
+extern void func_8002781C(u16 resource_id, u8 mode, void *resource); // PORT: as defined in src/27590.c (was variadic)
 extern s32 func_8003EC54(s32 *);
-extern u8 *func_87F03F38(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
+extern u8 *func_87F03F38(struct MinigameFxPool *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
 
 // Per-player views of the state block at D_86B17A78: p0 = base + i * 4 (s32/f32 arrays),
 // p2 = base + i * 8 (f32 pairs), p3 = base + i * 2 (s16 / u8 pairs).
@@ -2906,7 +2907,7 @@ extern void func_86B0B608(s32);
 extern void func_87F00688(void);
 extern s32 D_86B17908;
 
-// D_86B181F0 (Unk86B181F0) is declared above func_86B00A3C; its unk18 records hold an RGBA color at 0x12..0x15.
+// D_86B181F0 (MinigamePlayerBadgePool) is declared above func_86B00A3C; its badges hold an RGBA color.
 
 // When the fade mode is 1, resets the four 0x168-byte animations at D_86B17340, starts the four
 // at D_86B16DA0 with D_86B16D90's clips and colors their records (0xFF, 0xFF, 0xFF, 0xB4), sets
@@ -2915,7 +2916,7 @@ extern s32 D_86B17908;
 // finished one at a random frame 0..5 and stores -0x1001 at offset 0x20.
 void func_86B08978(void) {
     s32 i;
-    Unk86B_18 *color;
+    MinigamePlayerBadge *color;
 
     if (StageContext_GetFadeMode() == 1) {
         for (i = 0; i < 4; i++) {
@@ -2924,11 +2925,11 @@ void func_86B08978(void) {
         for (i = 0; i < 4; i++) {
             func_8003F114(D_86B16DA0 + i * 0x168, 0, -1, D_86B16D90[i]);
             func_86B0B608(i);
-            color = &D_86B181F0.unk18[i];
-            color->unk12 = 0xFF;
-            color->unk13 = 0xFF;
-            color->unk14 = 0xFF;
-            color->unk15 = 0xB4;
+            color = &D_86B181F0.badges[i];
+            color->color[0] = 0xFF;
+            color->color[1] = 0xFF;
+            color->color[2] = 0xFF;
+            color->color[3] = 0xB4;
         }
         func_8003F1DC(&D_86B17910);
         func_8003F114(&D_86B17910, 0, -1, D_86B17908);

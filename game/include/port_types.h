@@ -51,12 +51,14 @@ void *func_800071A4(s32 fmt, s32 size, s32 width, s32 height, s32 side);
 int Port_AudioEnabled(void);
 void Port_SpinWait(void); // PORT: lets other threads run during a busy wait (src/port/os_devices.cpp)
 
-/* src/port/xcheck.c: battle cross-check hooks against ares (PORT_XCHECK_RNG, PORT_XCHECK_MOVES1/2, PORT_SYNC events) */
+/* src/port/xcheck.c: battle cross-check hooks against ares (PORT_XCHECK_RNG, PORT_XCHECK_MOVES1/2, PORT_XCHECK_HIT,
+   PORT_SYNC events) */
 void Port_XcheckBattleStart(void);
 unsigned int Port_XcheckOsGetCount(int fn, const char *name, unsigned int count);
 void Port_XcheckApplyMoves(u8 *const teams[2]);
 void Port_XcheckMoveStart(int side1);
 void Port_XcheckCommandStart(void);
+unsigned int Port_XcheckAccuracyRoll(unsigned int roll);
 
 
 /* game/src/4420.c: ROM archives (a 0x10-byte header and 0x10-byte file entries) and the loaders */
@@ -80,6 +82,7 @@ void *func_8004C4A4(void);
 s32 func_8004C54C(s32 index, const void *string);
 // The model asset's animation bank (src/3FBE0.c): the decomp called the asset's getter at N64 +0x2C
 void *Port_ModelAnimationBank(void *asset, s32 arg); // a SceneAnimationBank *
+void Model_SetAnimationBlob(void *node, void *blob); // PORT: stores a model blob in a type 0xE node (func_8004DF38)
 void *func_8004C874(s32 file, s32 entry);
 void *func_8004C990(s32 file, s32 entry);
 void *func_8004D690(s32 file);

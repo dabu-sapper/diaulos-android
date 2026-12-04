@@ -2687,7 +2687,7 @@ extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
 extern Gfx *func_87F08E3C(void *, s32);
 extern Func80041FA0State func_87F0AD50(void *, s32, s32);
-extern void *func_8004DFEC(s32, s32, Func80041FA0State);
+extern void *func_8004DFEC(void *, s32, Func80041FA0State);
 extern Func80041FA0State D_8610A1E4;
 // PORT: func_80041FA0 is declared in port_types.h
 extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
@@ -2701,7 +2701,7 @@ extern void func_87F024CC(void);
 extern void func_87F029B8(void *, s32);
 extern void func_87F02CB0(MinigameTwinklePool *, s32);
 extern void func_87F034F0(void *, void *, s32);
-extern void func_87F03BB0(void *, s32);
+extern void func_87F03BB0(struct MinigameFxPool *, s32);
 extern void func_87F01870(void *);
 extern void func_87F00030(void);
 extern void fragment64_main(s32);
@@ -2764,7 +2764,7 @@ void func_86107A20(void) {
     func_87F0D48C((u8 *)D_8610AD20 + 4, (void *)*(s32 *)((u8 *)D_8610AD20), D_87F119C0);
     func_87F02CB0((MinigameTwinklePool *)((u8 *)(uintptr_t)D_8610AD20 + 0x8FF8), 0x80); // PORT: TODO blob layout
     func_87F034F0(&D_8610ACF0, (u8 *)D_8610AD20 + 0x9018, 0x20);
-    func_87F03BB0((u8 *)D_8610AD20 + 0x903C, 0x40);
+    func_87F03BB0((struct MinigameFxPool *)((u8 *)D_8610AD20 + 0x903C), 0x40) /* PORT: the pool is embedded in the raw state block at N64 offset 0x903C; the host pool is larger than the 0x20 bytes left there (golbat's state blob still needs typing) */;
     func_87F01870((void *)*(s32 *)((u8 *)D_8610AD20));
     func_87F00030();
     fragment64_main(0x19);

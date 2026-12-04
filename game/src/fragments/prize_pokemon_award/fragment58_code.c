@@ -258,7 +258,7 @@ extern void _bzero(void *, s32);
 // PORT: func_80041FA0 is declared in port_types.h
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern s32 WidgetTree_RunMessagePanelSilent(void *, s32);
+extern void *WidgetTree_RunMessagePanelSilent(void *, s32);
 extern void func_8004DDF4(s32);
 extern void PokeIcon_InitResourceArchives(void);
 extern void func_87F024CC(void);

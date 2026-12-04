@@ -1,6 +1,6 @@
 #include "global.h"
 #include "226C0.h"
-#include "186C0.h"
+#include "audio_functions.h"
 #include "27590.h"
 #include "28D40.h"
 #include "35BE0.h"
@@ -9,39 +9,34 @@
 #include "23DA0.h"
 
 
-extern void func_80015AB8(void);
-extern void func_80018704(s32, f32);
-void func_80021AC0(s32 arg0, s32 arg1) {
-    if (arg0 || arg1) {
-        /* intentionally empty */
-    }
-    func_80015AB8();
+// The decomp calls func_80015AB8 (AudioLoad_Init) without arguments: this function's a0/a1 pass through, so the
+// sound driver gets (heap, heapSize), (NULL, 0) from Audio_InitializeTaskState.
+void func_80021AC0(void *heap, s32 heapSize) {
+    func_80015AB8(heap, heapSize);
     func_80018704(0x41010000, 0.63f);
     func_80018704(0x41000000, 0.81f);
 }
 
-extern void func_80021AC0(s32, s32);
-extern void func_80018728(s32, s32);
 
 void Audio_InitializeTaskState(void) {
-    func_80021AC0(0, 0);
+    func_80021AC0(NULL, 0);
     func_80028140();
     func_80035020(2);
     func_800248A0();
-    func_80018728(0xE40000FF, Audio_RenderNextBuffer);
+    AudioThread_QueueCmdPtr(0xE40000FF, Audio_RenderNextBuffer); // PORT: pointer data
 }
 
 void func_80021B50(void) {
     func_80018728(0x82010000, 0);
 }
 
-s32 Audio_BuildSchedulerTask(void) {
-    s32 *address;
+AudioTask *Audio_BuildSchedulerTask(void) {
+    AudioTask **address;
     address = &D_80090090;
     *address = func_80017AC0();
     func_80034FE0();
-    if (*address == 0) {
-        return 0;
+    if (*address == NULL) {
+        return NULL;
     }
     return *address;
 }

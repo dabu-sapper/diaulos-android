@@ -961,87 +961,88 @@ void *func_8004DE3C(void *arg0, s32 arg1) { // PORT: arg0 is a pool state (was s
     return var_v1;
 }
 
-// PORT: func_8004C3B0 is declared in port_types.h
-typedef struct HandlerResult_DE84D { u8 pad[8]; s32 *table; } HandlerResult_DE84D;
-s32 func_8004DE84(s32 arg0, s32 arg1) {
-    s32 var_v1;
-    s32 temp_a0;
-    s32 temp_v0;
-    var_v1 = 0;
-    if (D_80097120 != 0) {
-        temp_a0 = *(s32 *)((u8 *)(u32)D_80097120 + 0x24);
-        if (temp_a0 != 0) {
-            temp_v0 = func_8004C3B0(temp_a0, arg0);
-            if (temp_v0 != 0) {
-                var_v1 = ((HandlerResult_DE84D *(*)(s32, s32))(u32)temp_v0)(0, 0)->table[arg1];
-            }
-        }
+// PORT: archive 8 (D_80097120->archives[8]) holds the model library: each file is a relocatable blob whose entry is a
+// small MIPS function. Called with (0, 0) it returns a descriptor { u8 pad[3]; u8 count; u32 ?; u32 table } in the
+// blob's big-endian data, and table[index] is the N64 (pseudo) address of the model's geo layout. The blob's code
+// cannot run here, so Port_CallBlobEntry interprets it (as for the stage files, fragment79_379450.c). The decomp then
+// stored the processed node over table[index]; that cache is dropped (the host would have to store a pointer in a
+// 32-bit word), so every call builds the model again.
+typedef struct ModelLibraryDescriptor {
+    u8 pad[8];
+    u32 table; // N64 address of the layout address table
+} ModelLibraryDescriptor;
+
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
+extern void Port_BuildModelAnimationBank(S1_MemoryBlock *pool, void *blob); // PORT: 41B60.c
+static const ModelLibraryDescriptor *ModelLibrary_Descriptor(void *blob) {
+    return (const ModelLibraryDescriptor *)func_80003240(Port_CallBlobEntry(blob, 0, 0));
+}
+
+// the blob of archive-8 file `id`, or NULL
+static void *ModelLibrary_Blob(s32 id) {
+    if (D_80097120 != NULL && D_80097120->archives[8] != NULL) {
+        return func_8004C3B0(D_80097120->archives[8], id);
     }
-    return var_v1;
+    return NULL;
+}
+
+// The N64 address of the geo layout `index` of the model blob (0 if the blob is not loaded).
+static uintptr_t ModelLibrary_Layout(void *blob, s32 index) {
+    const ModelLibraryDescriptor *descriptor;
+    const u32 *table;
+
+    if (blob == NULL) {
+        return 0;
+    }
+    descriptor = ModelLibrary_Descriptor(blob);
+    if (descriptor == NULL) {
+        return 0;
+    }
+    table = (const u32 *)func_80003240(PORT_BE32(descriptor->table));
+    return table != NULL ? PORT_BE32(table[index]) : 0;
+}
+
+// The N64 address of the geo layout `index` of model `id` (0 if the blob is not loaded).
+uintptr_t func_8004DE84(s32 arg0, s32 arg1) {
+    return ModelLibrary_Layout(ModelLibrary_Blob(arg0), arg1);
 }
 
 s32 func_8004DEF8(s32 arg0) { // PORT: was void; callers read v0
-    return func_8004DE84(arg0, 0);
+    return (s32)func_8004DE84(arg0, 0);
 }
 
-extern u8* func_8004DF38(s32, s32, s32);
-s32 WidgetTree_RunMessagePanelSilent(s32 arg0, s32 arg1) {
-    return (s32)func_8004DF38(arg0, arg1, 0);
-}
-
-extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-u8* func_8004DF38(s32 pool, s32 id, s32 index) {
+// Builds model `id`'s layout `index` in `pool`; the node's getAnimationBank slot holds the blob (Port_SceneAnimationBank).
+u8* func_8004DF38(void *pool, s32 id, s32 index) {
     u8* result = NULL;
-    HandlerResult_DE84D* descriptor;
-    s32 archive;
-    s32 callback;
-    s32 entry;
+    void *blob = ModelLibrary_Blob(id); // PORT: loaded once, the node and its animation bank must name the same copy
+    uintptr_t entry = ModelLibrary_Layout(blob, index);
 
-    entry = func_8004DE84(id, index);
     if (entry != 0) {
-        archive = *(s32*)((u8*)(u32)D_80097120 + 0x24);
-        result = process_geo_layout(pool, (void*)(u32)entry);
+        result = process_geo_layout(pool, (void *)entry);
         if (result != NULL) {
-            callback = func_8004C3B0(archive, id);
-            descriptor = ((HandlerResult_DE84D* (*)(s32,s32))(u32)callback)(0, 0);
-            *(s32*)(result + 0x2C) = callback;
-            if (index < ((u8*)descriptor)[3]) {
-                descriptor->table[index] = (s32)result;
-            }
+            Port_BuildModelAnimationBank(pool, blob); // PORT: the host bank getAnimationBank(0) returns for the blob
+            Model_SetAnimationBlob(result, blob);
         }
     }
     return result;
 }
 
+void *WidgetTree_RunMessagePanelSilent(void *arg0, s32 arg1) { // PORT: pool and result are pointers (were s32)
+    return func_8004DF38(arg0, arg1, 0);
+}
+
 typedef ColorAdjustment Func8004DFECArg;
-extern void *func_8004E018(s32 arg0, s32 arg1, s32 arg2, Func8004DFECArg arg3);
-void *func_8004DFEC(s32 arg0, s32 arg1, Func8004DFECArg arg2) {
+extern void *func_8004E018(void *arg0, s32 arg1, s32 arg2, Func8004DFECArg arg3);
+void *func_8004DFEC(void *arg0, s32 arg1, Func8004DFECArg arg2) {
     return func_8004E018(arg0, arg1, 0, arg2);
 }
 
-extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern void Model_AdjustTextureColors(u8*, Func8004DFECArg);
-void* func_8004E018(s32 pool, s32 id, s32 index, Func8004DFECArg tint) {
-    s32 entry;
-    u8* result = NULL;
-    s32 archive;
-    s32 callback;
-    HandlerResult_DE84D* descriptor;
-    entry = func_8004DE84(id, index);
-    if (entry != 0) {
-        archive = *(s32*)((u8*)(u32)D_80097120 + 0x24);
-        result = process_geo_layout(pool, (void*)(u32)entry);
-        if (result != NULL) {
-            callback = func_8004C3B0(archive, id);
-            descriptor = ((HandlerResult_DE84D* (*)(s32,s32))(u32)callback)(0, 0);
-            *(s32*)(result + 0x2C) = callback;
-            if (tint.raw != 0) {
-                Model_AdjustTextureColors(result, tint);
-            }
-            if (index < ((u8*)descriptor)[3]) {
-                descriptor->table[index] = (s32)result;
-            }
-        }
+void* func_8004E018(void *pool, s32 id, s32 index, Func8004DFECArg tint) {
+    u8* result = func_8004DF38(pool, id, index); // PORT: the same build, then the tint
+
+    if (result != NULL && tint.raw != 0) {
+        Model_AdjustTextureColors(result, tint);
     }
     return result;
 }

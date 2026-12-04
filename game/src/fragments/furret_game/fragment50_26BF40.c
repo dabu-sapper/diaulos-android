@@ -430,8 +430,8 @@ void SceneModel_InitPlayers(void) {
 #include "3280.h"
 #include "4CC20.h"
 extern ColorAdjustment func_87F0AD50(void *, s32, s32);
-extern s32 func_8004E018(void *, s32, s32, ColorAdjustment);
-extern s32 func_8004DFEC(void *, s32, ColorAdjustment);
+extern void *func_8004E018(void *, s32, s32, ColorAdjustment);
+extern void *func_8004DFEC(void *, s32, ColorAdjustment);
 // PORT: func_87F024F4 is declared in port_types.h
 
 #define SCENE ((u8 *)D_8620E198)

@@ -1,6 +1,6 @@
 #include "229E0.h"
 #include "audio_cue_dispatch.h"
-#include "186C0.h"
+#include "audio_functions.h"
 #include "25B20.h"
 
 

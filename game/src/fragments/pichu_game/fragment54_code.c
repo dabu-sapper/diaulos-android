@@ -982,8 +982,9 @@ void func_86601F70(void *arg0, s32 arg1) {
         ModelAnim_SetAnimation(D_86607410 + arg1 * 0x168, 3);
         ModelAnim_SetEventFrame(arg0, 0);
         ModelAnim_SetEventTrack(arg0, 3);
-        *(f32 *)(position + 0x24) = (f32)*(s32 *)((u8 *)D_86606B84 + arg1 * 0x10);
-        *(f32 *)(position + 0x28) = (f32)*(s32 *)((u8 *)D_86606BC4 + arg1 * 0x10);
+        // PORT: D_86606B84 / D_86606BC4 were ELF-only aliases of [arg1][1] of these tables
+        *(f32 *)(position + 0x24) = (f32)D_86606B80[arg1][1];
+        *(f32 *)(position + 0x28) = (f32)D_86606BC0[arg1][1];
         func_80027A28((u16)(arg1 + 0x2F04), (u8)arg1);
         break;
     case 2:
@@ -1250,7 +1251,7 @@ extern void func_87F0C694(void *, s32);
 extern void *process_geo_layout(void *, void *);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern F54Ret func_87F0AD50(void *, s32, s32);
-extern s32 func_8004DFEC(void *, s32, F54Ret);
+extern void *func_8004DFEC(void *, s32, F54Ret);
 extern void func_87F01870(void *);
 extern void func_87F03700(void *, s32);
 extern void func_87F034F0(void *, void *, s32);

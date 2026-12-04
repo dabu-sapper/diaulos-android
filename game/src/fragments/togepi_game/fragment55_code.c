@@ -2442,18 +2442,18 @@ extern void func_87F0C694(void *, s32);
 extern void *func_8004DDF4(s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
+extern void *WidgetTree_RunMessagePanelSilent(void *, s32); // PORT: pool and result are pointers
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern ColorAdjustment func_87F0AD50(void *, s32, s32);
-extern void *func_8004DFEC(s32, s32, ColorAdjustment); // PORT: void * where the definition takes a pointer
+extern void *func_8004DFEC(void *, s32, ColorAdjustment); // PORT: pool is a pointer
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_87F024CC(void);
 extern void func_87F01870(void *);
 extern void func_87F09EBC(void *, void *);
 extern void PokeIcon_InitResourceArchives(void);
 extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
-extern void func_87F03BB0(void *, s32);
+extern void func_87F03BB0(struct MinigameFxPool *, s32);
 extern void func_87F03700(void *, s32);
 extern Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 // PORT: func_87F0252C is declared in port_types.h
@@ -2611,7 +2611,7 @@ M2C_UNK func_86706E34() {
     GeoNode_CreateContainer(0, D_8670C718);
     GeoNode_CreateContainer(0, D_8670C730);
     GeoNode_CreateContainer(0, D_8670C748);
-    func_87F03BB0(D_86727C90, 0x32);
+    func_87F03BB0(&D_86727C90, 0x32);
     func_87F03700(D_86727CB0, 0x28);
     D_8670C978 = (void *)func_87F08E3C(func_8004C990(0x1B2, 0), 0x0F000000);
     D_8670C95C = (void *)func_87F08E3C(func_8004C990(0x183, 0), 0x0F000000);
