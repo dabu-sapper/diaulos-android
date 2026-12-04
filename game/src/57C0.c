@@ -377,7 +377,7 @@ void Sched_HandleRspEvent(void) {
 
 void Sched_HandleRdpEvent(void) {
     Sched_HandleRdpCompletion((u8 *)gSched.gfxTask);
-    if (*(u16 *)((u8 *)gSched.gfxTask + 0x1C) == 3) {
+    if (((S1_UnkStruct80001380 *)gSched.gfxTask)->state == 3) { // PORT: was the u16 at 0x1C
         gSched.gfxTask = 0;
         gSched.unkA2C = 0;
     }
@@ -473,7 +473,9 @@ void Sched_SubmitTask(void *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         Sched_ResetTaskState((u8 *)arg0);
-        taskType = *(s32 *)((u8 *)arg0 + 0x20);
+        // PORT: was the s32 at 0x20 (task.t.type on the N64); on the host that offset is inside the message queue
+        // (its msgCount, 1 for every task), which made the audio task look like a graphics task
+        taskType = ((S1_UnkStruct80001380 *)arg0)->task.t.type;
         switch (taskType) {
         case 2:
             gSched.nextAudioTask = arg0;

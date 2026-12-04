@@ -16,7 +16,8 @@ import sys
 ld, lift_data, out_s, out_c = (pathlib.Path(p) for p in sys.argv[1:5])
 script = re.sub(r'/\*.*?\*/', '', ld.read_text(encoding='utf-8'), flags=re.S)
 lift_text = lift_data.read_text(encoding='utf-8')
-plain, inner = [], []
+lifted = set(re.findall(r'\bLIFT_STORAGE\((\w+),', lift_text))  # data_lift.h's storage macro
+plain, inner, skipped = [], [], []
 for line in script.splitlines():
     line = line.strip()
     if not line:
@@ -26,8 +27,12 @@ for line in script.splitlines():
         raise SystemExit(f'{ld}: unexpected line: {line}')
     name, target, off = m.group(1), m.group(2), m.group(3)
     if off:
-        if not re.search(r'ZLIFT_STORAGE\(%s,' % re.escape(target), lift_text):
-            raise SystemExit(f'{ld}: {name} aliases into {target}, which {lift_data.name} does not define')
+        if target not in lifted:
+            # b is defined by game C code: an assembler .set can only point into a symbol of its own translation
+            # unit, so this alias exists on ELF only. The game code indexes b instead (b[i], not the alias); a use
+            # of the alias name fails the link with an undefined symbol.
+            skipped.append(name)
+            continue
         inner.append((name, target, int(off)))
     else:
         plain.append((name, target))

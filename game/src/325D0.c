@@ -34,12 +34,14 @@ void func_80031A6C(s32 arg0, void *arg1)
   }
   D_800D2B24 = arg1;
   D_800D2B28 = ((u8 *) arg1) + 0x100;
-  Audio_ReadRomBlocking(((u32) D_154F190) + 8, D_800D2B30, 8);
-  *((u32 *) (&D_800D2B30[4])) += (u32) D_154F190;
+  Audio_ReadRomBlocking(((u32) (uintptr_t) D_154F190) + 8, D_800D2B30, 8);
+  // PORT: the ROM's header and table words are big-endian; they are swapped to host order as they are read
+  *((u32 *) (&D_800D2B30[4])) = Port_ReadBE32(&D_800D2B30[4]) + (u32) (uintptr_t) D_154F190;
   Audio_ReadRomBlocking(*((u32 *) (&D_800D2B30[4])), D_800D2B24, 0x100);
   for (i = 0; ((i - 1) + 1) <= (0x100 - 1); i += 8)
   {
-    *((u32 *) (D_800D2B24 + i)) += *((u32 *) (&D_800D2B30[4]));
+    *((u32 *) (D_800D2B24 + i)) = Port_ReadBE32(D_800D2B24 + i) + *((u32 *) (&D_800D2B30[4]));
+    *((u32 *) (D_800D2B24 + i + 4)) = Port_ReadBE32(D_800D2B24 + i + 4);
   }
 
   D_800D275C = ((u32) arg0) >> 1;

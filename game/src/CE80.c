@@ -1,88 +1,137 @@
 #include "global.h"
-#include "CE80.h"
-#include "14640.h"
+#include "audio_functions.h"
+#include "audio_stream.h"
+#include "208A0.h"
+#include "port_acmd.h"
 
-// Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void AudioStream_OpenChannel(void*, s32, void*);
-void Audio_UpdateSequencesAndNotes(s32);
-s32 GbApu_Alloc(void*, s32);
-void func_8001544C(u32, u8*, u32, s32);
-void func_80019580(void*, s32);
-u32 func_8001FFB0(u8*, u32);
-void func_80020018(u8*);
-void func_80020038(u8*);
+// The N64 sound driver's synthesis (Majora's Mask names: src/audio/lib/synthesis.c): builds the audio microcode's
+// command list for each update. Stadium 2's revision sits between Ocarina of Time and Majora's Mask: MM's command set
+// and reverb, no comb filter, and stream channels (codec 5) fed by func_8000C85C.
+//
+// PORT: commands that carry a DRAM address record the full host pointer beside the command (PORT_ACMD_ADDR,
+// src/port/audio_hle.cpp), since the 32-bit field cannot hold one. Sample data and ADPCM tables from the ROM are in
+// N64 byte order (PORT_ACMD_BE); everything the microcode or the CPU writes (state, delay lines, output) holds
+// host-order 16-bit samples (PORT_ACMD_NATIVE).
 
+void Audio_UpdateSequencesAndNotes(s32 updateIndex);
+// Copies 32 bytes from src to dst, hand-written assembly (hand_asm/20860/func_8001FC60.s); host version in
+// src/port/game_asm.c
+void func_8001FC60(void *dst, const void *src);
 
-// Audio command encoders for the RSP audio microcode this driver builds lists
-// for. Opcodes and field layouts follow Majora's Mask include/PR/abi.h
-// (A_RESAMPLE 0x05, A_SETBUFF 0x08, A_DMEMMOVE 0x0A, A_MIXER 0x0C,
-// A_INTERL 0x11, A_ENVSETUP1 0x12, A_LOADBUFF 0x14, A_SAVEBUFF 0x15,
-// A_ENVSETUP2 0x16). libultra's PR/abi.h macros encode a different opcode
-// set, so these local encoders write the two command words directly.
+extern s32 D_8008FA40;                 // number of stream channels
+extern s32 D_8008FA44;                 // next stream channel to take over
+extern u32 D_8008FA4C;                 // envelope mixer opcode word
+extern u32 D_8008FA50;                 // envelope mixer destinations: Haas delay on the left
+extern u32 D_8008FA54;                 // envelope mixer destinations: Haas delay on the right
+extern u32 D_8008FA58;                 // envelope mixer destinations: no Haas delay
+extern s16 D_8008F28A[];               // the codebook for book offset 1 (host order)
+extern f32 D_8008F708[];               // surround pan volumes
+extern f32 D_8008F904[];               // surround effect decay gains
+extern void *D_80122A28;               // custom sample source for codec 4 (MM gAudioCustomReverbFunction slot)
+extern void *D_80122A2C;               // custom pass over the final mix (MM gAudioCustomSynthFunction)
+
+// DMEM layout (MM synthesis.h names)
+#define DMEM_TEMP 0x3B0
+#define DMEM_UNCOMPRESSED_NOTE 0x570
+#define DMEM_HAAS_TEMP 0x5B0
+#define DMEM_SURROUND_TEMP 0x4B0
+#define DMEM_LEFT_CH 0x930
+#define DMEM_RIGHT_CH 0xAD0
+#define DMEM_WET_TEMP 0x3D0
+#define DMEM_WET_SCRATCH 0x710
+#define DMEM_WET_LEFT_CH 0xC70
+#define DMEM_WET_RIGHT_CH 0xE10
+#define DMEM_1CH_SIZE (13 * 16 * 2)
+#define DMEM_2CH_SIZE (2 * DMEM_1CH_SIZE)
+
 #define AUDIO_CMD(pkt, word0, word1) \
-    {                              \
-        Acmd *_cmd = (Acmd *)(pkt); \
-        _cmd->words.w0 = (word0);   \
-        _cmd->words.w1 = (word1);   \
+    {                                \
+        Acmd *_cmd = (Acmd *)(pkt);  \
+        _cmd->words.w0 = (word0);    \
+        _cmd->words.w1 = (word1);    \
     }
+#define AUDIO_CMD_ADDR(pkt, word0, addr, kind) \
+    {                                          \
+        Acmd *_cmd = (Acmd *)(pkt);            \
+        _cmd->words.w0 = (word0);              \
+        _cmd->words.w1 = PORT_ACMD_ADDR(_cmd, addr, kind); \
+    }
+
+// Command encoders of the microcode's ABI (MM include/PR/abi.h: A_ADPCM 0x01, A_CLEARBUFF 0x02, A_ADDMIXER 0x04,
+// A_RESAMPLE 0x05, A_RESAMPLE_ZOH 0x06, A_FILTER 0x07, A_SETBUFF 0x08, A_DMEMMOVE 0x0A, A_LOADADPCM 0x0B, A_MIXER 0x0C,
+// A_INTERLEAVE 0x0D, A_HILOGAIN 0x0E, A_SETLOOP 0x0F, A_INTERL 0x11, A_ENVSETUP1 0x12, A_LOADBUFF 0x14,
+// A_SAVEBUFF 0x15, A_ENVSETUP2 0x16, A_S8DEC 0x17)
+#define aADPCMdec_GS(pkt, f, s) AUDIO_CMD_ADDR(pkt, _SHIFTL(0x01, 24, 8) | _SHIFTL(f, 16, 8), s, PORT_ACMD_NATIVE)
+#define aClearBuffer_GS(pkt, d, c) AUDIO_CMD(pkt, _SHIFTL(0x02, 24, 8) | _SHIFTL(d, 0, 24), (unsigned int)(c))
+#define aAddMixer_GS(pkt, count, dmemi, dmemo, a4)                                           \
+    AUDIO_CMD(pkt, _SHIFTL(0x04, 24, 8) | _SHIFTL((count) >> 4, 16, 8) | _SHIFTL(a4, 0, 16), \
+              _SHIFTL(dmemi, 16, 16) | _SHIFTL(dmemo, 0, 16))
 #define aResample_GS(pkt, f, p, s) \
-    AUDIO_CMD(pkt, _SHIFTL(0x05, 24, 8) | _SHIFTL(f, 16, 8) | _SHIFTL(p, 0, 16), (unsigned int)(s))
+    AUDIO_CMD_ADDR(pkt, _SHIFTL(0x05, 24, 8) | _SHIFTL(f, 16, 8) | _SHIFTL(p, 0, 16), s, PORT_ACMD_NATIVE)
+#define aResampleZoh_GS(pkt, pitch, pitchAccu) \
+    AUDIO_CMD(pkt, _SHIFTL(0x06, 24, 8) | _SHIFTL(pitch, 0, 16), _SHIFTL(pitchAccu, 0, 16))
 #define aSetBuffer_GS(pkt, f, i, o, c)                                            \
     AUDIO_CMD(pkt, _SHIFTL(0x08, 24, 8) | _SHIFTL(f, 16, 8) | _SHIFTL(i, 0, 16), \
               _SHIFTL(o, 16, 16) | _SHIFTL(c, 0, 16))
 #define aDMEMMove_GS(pkt, i, o, c) \
     AUDIO_CMD(pkt, _SHIFTL(0x0A, 24, 8) | _SHIFTL(i, 0, 24), _SHIFTL(o, 16, 16) | _SHIFTL(c, 0, 16))
+#define aLoadADPCM_GS(pkt, c, d, kind) AUDIO_CMD_ADDR(pkt, _SHIFTL(0x0B, 24, 8) | _SHIFTL(c, 0, 24), d, kind)
 #define aMix_GS(pkt, f, g, i, o)                                                  \
     AUDIO_CMD(pkt, _SHIFTL(0x0C, 24, 8) | _SHIFTL(f, 16, 8) | _SHIFTL(g, 0, 16), \
               _SHIFTL(i, 16, 16) | _SHIFTL(o, 0, 16))
+#define aInterleave_GS(pkt, o, l, r, c)                                                  \
+    AUDIO_CMD(pkt, _SHIFTL(0x0D, 24, 8) | _SHIFTL((c) >> 4, 16, 8) | _SHIFTL(o, 0, 16), \
+              _SHIFTL(l, 16, 16) | _SHIFTL(r, 0, 16))
+#define aSetLoop_GS(pkt, a) AUDIO_CMD_ADDR(pkt, _SHIFTL(0x0F, 24, 8), a, PORT_ACMD_BE)
 #define aInterl_GS(pkt, i, o, c) \
     AUDIO_CMD(pkt, _SHIFTL(0x11, 24, 8) | _SHIFTL(c, 0, 16), _SHIFTL(i, 16, 16) | _SHIFTL(o, 0, 16))
-#define aLoadBuffer_GS(pkt, s, d, c) \
-    AUDIO_CMD(pkt, _SHIFTL(0x14, 24, 8) | _SHIFTL((c) >> 4, 16, 8) | _SHIFTL(d, 0, 16), (unsigned int)(s))
+#define aLoadBuffer_GS(pkt, s, d, c, kind) \
+    AUDIO_CMD_ADDR(pkt, _SHIFTL(0x14, 24, 8) | _SHIFTL((c) >> 4, 16, 8) | _SHIFTL(d, 0, 16), s, kind)
 #define aSaveBuffer_GS(pkt, s, d, c) \
-    AUDIO_CMD(pkt, _SHIFTL(0x15, 24, 8) | _SHIFTL((c) >> 4, 16, 8) | _SHIFTL(s, 0, 16), (unsigned int)(d))
+    AUDIO_CMD_ADDR(pkt, _SHIFTL(0x15, 24, 8) | _SHIFTL((c) >> 4, 16, 8) | _SHIFTL(s, 0, 16), d, PORT_ACMD_NATIVE)
 #define aEnvSetup1_GS(pkt, a, b, c, d)                                            \
     AUDIO_CMD(pkt, _SHIFTL(0x12, 24, 8) | _SHIFTL(a, 16, 8) | _SHIFTL(b, 0, 16), \
               _SHIFTL(c, 16, 16) | _SHIFTL(d, 0, 16))
-#define aEnvSetup2_GS(pkt, vol_left, vol_right) \
-    AUDIO_CMD(pkt, _SHIFTL(0x16, 24, 8), _SHIFTL(vol_left, 16, 16) | _SHIFTL(vol_right, 0, 16))
+#define aEnvSetup2_GS(pkt, volLeft, volRight) \
+    AUDIO_CMD(pkt, _SHIFTL(0x16, 24, 8), _SHIFTL(volLeft, 16, 16) | _SHIFTL(volRight, 0, 16))
 // The opcode word comes in through bits (D_8008FA4C at the only call site).
-#define aEnvMixer_GS(pkt, dmemi, count, swap_lr, x0, x1, x2, x3, m, bits)                               \
-    AUDIO_CMD(pkt,                                                                                       \
-              (bits) | _SHIFTL((dmemi) >> 4, 16, 8) | _SHIFTL(count, 8, 8) | _SHIFTL(swap_lr, 4, 1) |   \
-                  _SHIFTL(x0, 3, 1) | _SHIFTL(x1, 2, 1) | _SHIFTL(x2, 1, 1) | _SHIFTL(x3, 0, 1),        \
+#define aEnvMixer_GS(pkt, dmemi, count, swapLR, x0, x1, x2, x3, m, bits)                               \
+    AUDIO_CMD(pkt,                                                                                      \
+              (bits) | _SHIFTL((dmemi) >> 4, 16, 8) | _SHIFTL(count, 8, 8) | _SHIFTL(swapLR, 4, 1) |   \
+                  _SHIFTL(x0, 3, 1) | _SHIFTL(x1, 2, 1) | _SHIFTL(x2, 1, 1) | _SHIFTL(x3, 0, 1),       \
               (unsigned int)(m))
 
-// Reverb ring-buffer update record, laid out like Majora's Mask
-// ReverbBufferEntry (include/audio/reverb.h). Each reverb holds two frames of
-// five records at +0x40 and a second set at +0x158; func_8000C280 fills them
-// and the reverb load/save command builders read them.
+#define ALIGN64(val) (((val) + 0x3F) & ~0x3F)
 
-// Reverb state, laid out like Majora's Mask SynthesisReverb
-// (include/audio/reverb.h). D_8011BE90 + 0x18 holds an array of these with a
-// 0x2D0 stride (func_8000C280 indexes it by reverb index).
+// GB-era stream channels (decoded by 208A0.c/20C50.c), started by samples with codec 5
+typedef struct AudioStreamSlot {
+    /* 0x00 */ AudioStream *stream;
+    /* 0x04 */ s32 active;
+    /* 0x08 */ s32 mode;
+    /* 0x0C */ s16 *wrapBuffer; // 0x280 bytes: samples copied out when a read wraps the ring
+    /* 0x10 */ s32 noteIndex;
+    /* 0x14 */ s16 *pcmRing;    // the stream's decoded ring (stream + 0x198)
+} AudioStreamSlot; // size = 0x18
 
+extern AudioStreamSlot D_800D1220[7];
 
-extern u8 D_8011BE90[];
-// Same code as Majora's Mask AudioSynth_AddReverbBufferEntry (src/audio/lib/synthesis.c).
-// D_8011BE90 + 0x18 is the SynthesisReverb array.
-void func_8000C280(s32 num_samples, s32 update_index, s32 reverb_index)
-{
+// Same code as Majora's Mask AudioSynth_AddReverbBufferEntry.
+void func_8000C280(s32 numSamples, s32 updateIndex, s32 reverbIndex) {
     SynthesisReverb *reverb;
     ReverbBufferEntry *entry;
-    s32 extra_samples;
-    s32 num_samples_after_downsampling;
-    s32 reverb_buf_pos;
+    s32 extraSamples;
+    s32 numSamplesAfterDownsampling;
+    s32 reverbBufPos;
     s32 temp_t2;
     s32 temp_t4;
     s32 count1;
     s32 count2;
-    s32 next_reverb_sub_buf_pos;
+    s32 nextReverbSubBufPos;
 
-    reverb = &((SynthesisReverb *)(D_8011BE90 + 0x18))[reverb_index];
-    entry = &reverb->bufEntry[reverb->curFrame][update_index];
+    reverb = &gAudioContext.synthesisReverbs[reverbIndex];
+    entry = &reverb->bufEntry[reverb->curFrame][updateIndex];
 
-    num_samples_after_downsampling = num_samples / reverb->downsampleRate;
+    numSamplesAfterDownsampling = numSamples / reverb->downsampleRate;
 
     // Apply resampling effect
     if (reverb->resampleEffectOn) {
@@ -90,25 +139,25 @@ void func_8000C280(s32 num_samples, s32 update_index, s32 reverb_index)
             count1 = 0;
             count2 = 0;
 
-            num_samples_after_downsampling += reverb->resampleEffectExtraSamples;
+            numSamplesAfterDownsampling += reverb->resampleEffectExtraSamples;
 
-            entry->saveResampleNumSamples = num_samples_after_downsampling;
-            entry->loadResamplePitch = ((u16)num_samples_after_downsampling << 15) / num_samples;
-            entry->saveResamplePitch = (num_samples << 15) / (u16)num_samples_after_downsampling;
+            entry->saveResampleNumSamples = numSamplesAfterDownsampling;
+            entry->loadResamplePitch = ((u16)numSamplesAfterDownsampling << 15) / numSamples;
+            entry->saveResamplePitch = (numSamples << 15) / (u16)numSamplesAfterDownsampling;
 
             while (TRUE) {
-                temp_t2 = (entry->loadResamplePitch * num_samples * 2) + reverb->resampleEffectLoadUnk;
+                temp_t2 = (entry->loadResamplePitch * numSamples * 2) + reverb->resampleEffectLoadUnk;
                 temp_t4 = temp_t2 >> 16;
 
-                if ((temp_t4 != num_samples_after_downsampling) && (count1 == 0)) {
+                if ((temp_t4 != numSamplesAfterDownsampling) && (count1 == 0)) {
                     entry->loadResamplePitch =
-                        ((num_samples_after_downsampling << 16) - reverb->resampleEffectLoadUnk) / (num_samples * 2);
+                        ((numSamplesAfterDownsampling << 16) - reverb->resampleEffectLoadUnk) / (numSamples * 2);
                     count1++;
                 } else {
                     count1++;
-                    if (temp_t4 > num_samples_after_downsampling) {
+                    if (temp_t4 > numSamplesAfterDownsampling) {
                         entry->loadResamplePitch--;
-                    } else if (temp_t4 < num_samples_after_downsampling) {
+                    } else if (temp_t4 < numSamplesAfterDownsampling) {
                         entry->loadResamplePitch++;
                     } else {
                         break;
@@ -119,18 +168,18 @@ void func_8000C280(s32 num_samples, s32 update_index, s32 reverb_index)
             reverb->resampleEffectLoadUnk = temp_t2 & 0xFFFF;
 
             while (TRUE) {
-                temp_t2 = (entry->saveResamplePitch * num_samples_after_downsampling * 2) + reverb->resampleEffectSaveUnk;
+                temp_t2 = (entry->saveResamplePitch * numSamplesAfterDownsampling * 2) + reverb->resampleEffectSaveUnk;
                 temp_t4 = temp_t2 >> 16;
 
-                if ((temp_t4 != num_samples) && (count2 == 0)) {
+                if ((temp_t4 != numSamples) && (count2 == 0)) {
                     entry->saveResamplePitch =
-                        ((num_samples << 16) - reverb->resampleEffectSaveUnk) / (num_samples_after_downsampling * 2);
+                        ((numSamples << 16) - reverb->resampleEffectSaveUnk) / (numSamplesAfterDownsampling * 2);
                     count2++;
                 } else {
                     count2++;
-                    if (temp_t4 > num_samples) {
+                    if (temp_t4 > numSamples) {
                         entry->saveResamplePitch--;
-                    } else if (temp_t4 < num_samples) {
+                    } else if (temp_t4 < numSamples) {
                         entry->saveResamplePitch++;
                     } else {
                         break;
@@ -142,729 +191,699 @@ void func_8000C280(s32 num_samples, s32 update_index, s32 reverb_index)
         }
     }
 
-    extra_samples = (reverb->nextReverbBufPos + num_samples_after_downsampling) - reverb->delayNumSamples;
-    reverb_buf_pos = reverb->nextReverbBufPos;
+    extraSamples = (reverb->nextReverbBufPos + numSamplesAfterDownsampling) - reverb->delayNumSamples;
+    reverbBufPos = reverb->nextReverbBufPos;
 
     // Add a reverb entry
-    if (extra_samples < 0) {
-        entry->size = num_samples_after_downsampling * sizeof(s16);
+    if (extraSamples < 0) {
+        entry->size = numSamplesAfterDownsampling * sizeof(s16);
         entry->wrappedSize = 0;
         entry->startPos = reverb->nextReverbBufPos;
-        reverb->nextReverbBufPos += num_samples_after_downsampling;
+        reverb->nextReverbBufPos += numSamplesAfterDownsampling;
     } else {
         // End of the buffer is reached. Loop back around
-        entry->size = (num_samples_after_downsampling - extra_samples) * sizeof(s16);
-        entry->wrappedSize = extra_samples * sizeof(s16);
+        entry->size = (numSamplesAfterDownsampling - extraSamples) * sizeof(s16);
+        entry->wrappedSize = extraSamples * sizeof(s16);
         entry->startPos = reverb->nextReverbBufPos;
-        reverb->nextReverbBufPos = extra_samples;
+        reverb->nextReverbBufPos = extraSamples;
     }
 
-    entry->numSamplesAfterDownsampling = num_samples_after_downsampling;
-    entry->numSamples = num_samples;
+    entry->numSamplesAfterDownsampling = numSamplesAfterDownsampling;
+    entry->numSamples = numSamples;
 
     // Add a sub-reverb entry
     if (reverb->subDelay != 0) {
-        next_reverb_sub_buf_pos = reverb->subDelay + reverb_buf_pos;
-        if (next_reverb_sub_buf_pos >= reverb->delayNumSamples) {
-            next_reverb_sub_buf_pos -= reverb->delayNumSamples;
+        nextReverbSubBufPos = reverb->subDelay + reverbBufPos;
+        if (nextReverbSubBufPos >= reverb->delayNumSamples) {
+            nextReverbSubBufPos -= reverb->delayNumSamples;
         }
 
-        entry = &reverb->subBufEntry[reverb->curFrame][update_index];
-        num_samples_after_downsampling = num_samples / reverb->downsampleRate;
-        extra_samples = (next_reverb_sub_buf_pos + num_samples_after_downsampling) - reverb->delayNumSamples;
+        entry = &reverb->subBufEntry[reverb->curFrame][updateIndex];
+        numSamplesAfterDownsampling = numSamples / reverb->downsampleRate;
+        extraSamples = (nextReverbSubBufPos + numSamplesAfterDownsampling) - reverb->delayNumSamples;
 
-        if (extra_samples < 0) {
-            entry->size = num_samples_after_downsampling * sizeof(s16);
+        if (extraSamples < 0) {
+            entry->size = numSamplesAfterDownsampling * sizeof(s16);
             entry->wrappedSize = 0;
-            entry->startPos = next_reverb_sub_buf_pos;
+            entry->startPos = nextReverbSubBufPos;
         } else {
             // End of the buffer is reached. Loop back around
-            entry->size = (num_samples_after_downsampling - extra_samples) * sizeof(s16);
-            entry->wrappedSize = extra_samples * sizeof(s16);
-            entry->startPos = next_reverb_sub_buf_pos;
+            entry->size = (numSamplesAfterDownsampling - extraSamples) * sizeof(s16);
+            entry->wrappedSize = extraSamples * sizeof(s16);
+            entry->startPos = nextReverbSubBufPos;
         }
 
-        entry->numSamplesAfterDownsampling = num_samples_after_downsampling;
-        entry->numSamples = num_samples;
+        entry->numSamplesAfterDownsampling = numSamplesAfterDownsampling;
+        entry->numSamples = numSamples;
     }
 }
 
-// GB APU channel slots, initialized by func_8000C614 and serviced by func_8000C6D8.
-extern GbApuChannelSlot D_800D1220[7];
-void func_8000C614(s32 arg0)
-{
+// Allocates the stream channels (the audio spec's low three bits of unk_07 give their count, at most 7).
+void func_8000C614(s32 numStreams) {
     s32 i;
-    GbApuChannelSlot *entry;
+    AudioStreamSlot *slot;
 
-    if (arg0 >= 8) {
-        arg0 = 7;
+    if (numStreams >= 8) {
+        numStreams = 7;
     }
-    D_8008FA40 = arg0;
+    D_8008FA40 = numStreams;
     for (i = 0; i < 7; i++) {
-        entry = &D_800D1220[i];
-        entry->active = 0;
-        entry->mode = 0;
+        slot = &D_800D1220[i];
+        slot->active = 0;
+        slot->mode = 0;
         if (i < D_8008FA40) {
-            entry->apu = (u8 *)GbApu_Alloc(D_8011EBF0, 0x25D8);
-            entry->unk_0C = (u8 *)GbApu_Alloc(D_8011EBF0, 0x280);
-            if (entry->apu != NULL) {
-                entry->unk_14 = entry->apu + 0x198;
+            slot->stream = GbApu_Alloc(&gAudioContext.miscPool, sizeof(AudioStream)); // PORT: host size, was 0x25D8
+            slot->wrapBuffer = GbApu_Alloc(&gAudioContext.miscPool, 0x280);
+            if (slot->stream != NULL) {
+                slot->pcmRing = (s16 *)&slot->stream->pcmBuffer;
             }
         } else {
-            entry->apu = NULL;
+            slot->stream = NULL;
         }
     }
 }
 
-extern void func_8001FD50(u8 *);
-
+// Refills the active stream channels' decoded rings, once per audio frame.
 void func_8000C6D8(void) {
-    GbApuChannelSlot *slot;
-    u8 *apu;
+    AudioStreamSlot *slot;
+    AudioStream *stream;
     s32 i;
 
     for (i = 0; i < D_8008FA40; i++) {
         slot = &D_800D1220[i];
-        apu = slot->apu;
-        if (apu == NULL) {
+        stream = slot->stream;
+        if (stream == NULL) {
             continue;
         }
         if (slot->active != 0) {
-            if ((u32)(*(s32 *)(apu + 0x25CC) - *(s32 *)(apu + 0x25C8)) <= 0x500 || slot->mode == 2) {
-                func_8001FD50(apu);
+            if ((u32)(stream->samplesDecoded - stream->samplesConsumed) <= 0x500 || slot->mode == 2) {
+                func_8001FD50(stream);
             }
-            if ((u32)(*(s32 *)(apu + 0x25CC) - *(s32 *)(apu + 0x25C8)) <= 0x500 || slot->mode == 2) {
-                func_8001FD50(apu);
+            if ((u32)(stream->samplesDecoded - stream->samplesConsumed) <= 0x500 || slot->mode == 2) {
+                func_8001FD50(stream);
             }
-            if ((u32)(*(s32 *)(apu + 0x25CC) - *(s32 *)(apu + 0x25C8)) <= 0x500 || slot->mode == 2) {
-                func_8001FD50(apu);
+            if ((u32)(stream->samplesDecoded - stream->samplesConsumed) <= 0x500 || slot->mode == 2) {
+                func_8001FD50(stream);
             }
         }
     }
 }
 
-void func_8000C800(s32 arg0, s32 arg1, s32 arg2, OSMesgQueue *arg3)
-{
-    if (arg0 & 0x80000000) {
-        _bcopy(arg0, arg1, arg2);
-        osSendMesg(arg3, (OSMesg)1, 0);
-    } else {
-        func_8001544C(arg0, arg1, arg2, 2);
-        osSendMesg(arg3, (OSMesg)1, 0);
-    }
+// The streams' read function: from RAM when the address is a KSEG0 one, else a DMA from the cartridge.
+// PORT: RAM data is a host pointer; func_8000C85C passes func_8000C800_Ram for samples in RAM instead.
+void func_8000C800(s32 devAddr, void *ramAddr, s32 size, OSMesgQueue *retQueue) {
+    func_8001544C((u32)devAddr, ramAddr, size, 2);
+    osSendMesg(retQueue, (OSMesg)1, OS_MESG_NOBLOCK);
 }
 
-/* mkdraft:func_8000C85C begin */
+static uintptr_t sStreamRamBase[7]; // PORT: the host address of each RAM-resident stream, by slot
 
+static void func_8000C800_Ram(s32 offset, void *ramAddr, s32 size, OSMesgQueue *retQueue) {
+    // offset counts from the stream's start; the high bits pick the slot (see func_8000C85C)
+    memcpy(ramAddr, (u8 *)sStreamRamBase[(u32)offset >> 28] + (offset & 0x0FFFFFFF), size);
+    osSendMesg(retQueue, (OSMesg)1, OS_MESG_NOBLOCK);
+}
 
-s32 func_8000C85C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+// Returns the next count samples of the stream playing for note noteIndex (flags 1 starts it), or NULL.
+s16 *func_8000C85C(Sample *sample, s32 count, s32 flags, s32 noteIndex) {
     s32 len;
     s32 progress;
-    u16 *dst;
-    s32 offset;
-    GbApuChannelSlot *entry;
-    u8 *apu;
+    s16 *dst;
+    s32 i;
+    s32 index;
+    AudioStreamSlot *slot;
+    AudioStream *stream;
 
-    if (D_800D1220[0].apu == NULL) {
-        return 0;
+    if (D_800D1220[0].stream == NULL) {
+        return NULL;
     }
-    if (arg2 == 1) {
-        /* D_8008FA44 holds the next channel index. Reaching it through dst makes
-         * IDO materialize its address separately at each of the three accesses
-         * (lui t9 for the increment, lui a2 for the bounds fix-up, lui at for
-         * the store); a direct D_8008FA44 lvalue shares one base instead. */
-        dst = (u16 *)&D_8008FA44;
-        offset = 0;
-        for (; offset < D_8008FA40; offset++) {
-            if (arg3 == D_800D1220[offset].unk_10) {
+    if (flags == 1) {
+        for (index = 0; index < D_8008FA40; index++) {
+            if (noteIndex == D_800D1220[index].noteIndex) {
                 break;
             }
-            if (D_800D1220[offset].active == 0) {
+            if (D_800D1220[index].active == 0) {
                 break;
             }
         }
-        if (offset == D_8008FA40) {
-            offset = ((s32 *)dst)[0];
+        if (index == D_8008FA40) {
+            index = D_8008FA44;
         }
-        ((s32 *)dst)[0] = (((s32 *)dst)[0] + 1) % D_8008FA40;
-        apu = D_800D1220[offset].apu;
-        entry = &D_800D1220[offset];
-        D_800D1220[offset].active = 1;
-        D_800D1220[offset].mode = 1;
-        D_800D1220[offset].unk_10 = arg3;
-        /* IDO hoists this constant into the loop preheader. as1 orders the
-         * preheader by .loc line, and only keeps the or in the blez delay slot
-         * when this assignment carries the highest line in the block, so it
-         * stays after the channel stores. */
+        D_8008FA44 = (D_8008FA44 + 1) % D_8008FA40;
+        stream = D_800D1220[index].stream;
+        slot = &D_800D1220[index];
+        slot->active = 1;
+        slot->mode = 1;
+        slot->noteIndex = noteIndex;
         progress = 0;
     } else {
-        for (offset = 0; offset < D_8008FA40; offset++) {
-            if (arg3 == D_800D1220[offset].unk_10) {
+        for (index = 0; index < D_8008FA40; index++) {
+            if (noteIndex == D_800D1220[index].noteIndex) {
                 break;
             }
         }
-        if (offset == D_8008FA40) {
-            return 0;
+        if (index == D_8008FA40) {
+            return NULL;
         }
-        apu = D_800D1220[offset].apu;
-        entry = &D_800D1220[offset];
-        progress = *(s32 *)(apu + 0x25C8);
+        stream = D_800D1220[index].stream;
+        slot = &D_800D1220[index];
+        progress = stream->samplesConsumed;
     }
 
-    switch (D_800D1220[offset].mode) {
-    case 0:
-        break;
-    case 1:
-        AudioStream_OpenChannel(apu, *(s32 *)(arg0 + 4), (void *)func_8000C800);
-        func_8001FD50(apu);
-        func_8001FD50(apu);
-        func_8001FD50(apu);
-        func_8001FD50(apu);
-        entry->mode = 2;
-        *(s8 *)(apu + 0x25D1) = 2; /* s8: a u8 store emits a second li a0,2 */
-        break;
-    case 2:
-        if (*(s8 *)(apu + 0x25D1) == 2) {
-            func_80020018(apu);
-            D_800D1220[offset].mode = 3;
-        }
-        break;
-    case 3:
-        len = func_8001FFB0(apu, arg1);
-        if ((progress % 0xA00) + len >= 0xA00) {
-            dst = (u16 *)entry->unk_0C;
-            for (offset = 0; offset < len; offset++) {
-                dst[offset] = ((u16 *)entry->unk_14)[(progress + offset) % 0xA00];
+    switch (slot->mode) {
+        case 0:
+            break;
+        case 1:
+            if (sample->medium == MEDIUM_RAM) {
+                // PORT: the N64 passes the KSEG0 address and tells RAM from ROM by its top bit
+                sStreamRamBase[index] = (uintptr_t)sample->sampleAddr;
+                AudioStream_OpenChannel(stream, (s32)((u32)index << 28), (S1_unk_D_800FCED8_190)func_8000C800_Ram);
+            } else {
+                AudioStream_OpenChannel(stream, (s32)(uintptr_t)sample->sampleAddr,
+                                        (S1_unk_D_800FCED8_190)func_8000C800);
             }
-        } else {
-            dst = (u16 *)D_800D1220[offset].unk_14 + (progress % 0xA00);
-        }
-        func_80019580(dst, len * 2 + 0x10);
-        if (len != arg1) {
-            entry->mode = 0;
-            func_80020038(apu);
-            entry->active = 0;
-        }
-        return (s32)dst;
+            func_8001FD50(stream);
+            func_8001FD50(stream);
+            func_8001FD50(stream);
+            func_8001FD50(stream);
+            slot->mode = 2;
+            stream->state = 2;
+            break;
+        case 2:
+            if (stream->state == 2) {
+                func_80020018(stream);
+                slot->mode = 3;
+            }
+            break;
+        case 3:
+            len = func_8001FFB0(stream, count);
+            if ((progress % 0xA00) + len >= 0xA00) {
+                dst = slot->wrapBuffer;
+                for (i = 0; i < len; i++) {
+                    dst[i] = slot->pcmRing[(progress + i) % 0xA00];
+                }
+            } else {
+                dst = slot->pcmRing + (progress % 0xA00);
+            }
+            func_80019580(dst, len * 2 + 0x10);
+            if (len != count) {
+                slot->mode = 0;
+                func_80020038(stream);
+                slot->active = 0;
+            }
+            return dst;
     }
-    return 0;
+    return NULL;
 }
-/* mkdraft:func_8000C85C end */
 
-extern u8 D_8011BE90[];
-void func_8000CCF0(s32 arg0)
-{
+// MM AudioSynth_SyncSampleStates: copies each note's sample state into this update's list.
+void func_8000CCF0(s32 updateIndex) {
     s32 i;
-    s32 offset;
-    s32 target_offset;
-    s32 product;
-    u8 *entry;
-    s32 new_var;
-    u8 *target;
+    Note *note;
+    NoteSampleState *noteSampleState;
+    NoteSampleState *sampleState;
+    u32 sampleStateOffset;
 
-// Copies 32 bytes from a1 to a0, hand-written assembly (hand_asm/20860/func_8001FC60.s); host version in src/port/game_asm.c
-void func_8001FC60(void* dst, const void* src);
-
-    i = 0;
-    offset = 0;
-    product = *(s32 *)(D_8011BE90 + 0x2C28) * arg0;
-    target_offset = product << 5;
-    while (i < *(s32 *)(D_8011BE90 + 0x2C28)) {
-        entry = (u8 *)(offset + *(u32 *)(D_8011BE90 + 0x3468)) + (new_var = 0xD0);
-        target = (u8 *)(target_offset + *(u32 *)(D_8011BE90 + 0x14)) + (new_var = 0);
-        if ((*(u32 *)entry >> 31) != 0) {
-            func_8001FC60(target, entry);
-            entry[0] &= 0xFFBF;
+    sampleStateOffset = gAudioContext.numNotes * updateIndex;
+    for (i = 0; i < gAudioContext.numNotes; i++) {
+        note = &gAudioContext.notes[i];
+        noteSampleState = &note->sampleState;
+        sampleState = &gAudioContext.sampleStateList[sampleStateOffset + i];
+        if (noteSampleState->bitField0.enabled) {
+            *sampleState = *noteSampleState; // PORT: func_8001FC60 copies the N64's 32 bytes; the host state is larger
+            noteSampleState->bitField0.needsInit = FALSE;
         } else {
-            target[0] &= 0xFF7F;
+            sampleState->bitField0.enabled = FALSE;
         }
-        entry[6] = 0;
-        i++;
-        offset += 0x100;
-        target_offset += 0x20;
+        noteSampleState->harmonicIndexCurAndPrev = 0;
     }
 }
 
-// Same code as Majora's Mask AudioSynth_Update (src/audio/lib/synthesis.c).
-Acmd *func_8000CDB8(Acmd *abi_cmd_start, s32 *num_abi_cmds, s16 *ai_buf_start, s32 num_samples_per_frame)
-{
-    s32 num_samples_per_update;
-    s16 *cur_ai_buf_pos;
-    Acmd *cur_cmd = abi_cmd_start;
-    s32 reverse_update_index;
-    s32 reverb_index;
+// Same code as Majora's Mask AudioSynth_Update.
+Acmd *func_8000CDB8(Acmd *abiCmdStart, s32 *numAbiCmds, s16 *aiBufStart, s32 numSamplesPerFrame) {
+    s32 numSamplesPerUpdate;
+    s16 *curAiBufPos;
+    Acmd *curCmd = abiCmdStart;
+    s32 reverseUpdateIndex;
+    s32 reverbIndex;
     SynthesisReverb *reverb;
 
-    for (reverse_update_index = *(s16 *)(D_8011BE90 + 0x2BE8); reverse_update_index > 0;
-         reverse_update_index--) {
-        Audio_UpdateSequencesAndNotes(reverse_update_index - 1);
-        func_8000CCF0(*(s16 *)(D_8011BE90 + 0x2BE8) - reverse_update_index);
+    for (reverseUpdateIndex = gAudioContext.audioBufferParameters.updatesPerFrame; reverseUpdateIndex > 0;
+         reverseUpdateIndex--) {
+        Audio_UpdateSequencesAndNotes(reverseUpdateIndex - 1);
+        func_8000CCF0(gAudioContext.audioBufferParameters.updatesPerFrame - reverseUpdateIndex);
     }
 
-    cur_ai_buf_pos = ai_buf_start;
-    *(s32 *)(D_8011BE90 + 0x10) = 0;
+    curAiBufPos = aiBufStart;
+    gAudioContext.adpcmCodeBook = NULL;
 
     // Build the command list in several updates per frame
-    for (reverse_update_index = *(s16 *)(D_8011BE90 + 0x2BE8); reverse_update_index > 0;
-         reverse_update_index--) {
-        if (reverse_update_index == 1) {
+    for (reverseUpdateIndex = gAudioContext.audioBufferParameters.updatesPerFrame; reverseUpdateIndex > 0;
+         reverseUpdateIndex--) {
+        if (reverseUpdateIndex == 1) {
             // Final update takes the remaining samples
-            num_samples_per_update = num_samples_per_frame;
-        } else if ((num_samples_per_frame / reverse_update_index) >= *(s16 *)(D_8011BE90 + 0x2BEC)) {
-            num_samples_per_update = *(s16 *)(D_8011BE90 + 0x2BEC);
-        } else if ((num_samples_per_frame / reverse_update_index) <= *(s16 *)(D_8011BE90 + 0x2BEE)) {
-            num_samples_per_update = *(s16 *)(D_8011BE90 + 0x2BEE);
+            numSamplesPerUpdate = numSamplesPerFrame;
+        } else if ((numSamplesPerFrame / reverseUpdateIndex) >=
+                   gAudioContext.audioBufferParameters.samplesPerUpdateMax) {
+            numSamplesPerUpdate = gAudioContext.audioBufferParameters.samplesPerUpdateMax;
+        } else if ((numSamplesPerFrame / reverseUpdateIndex) <=
+                   gAudioContext.audioBufferParameters.samplesPerUpdateMin) {
+            numSamplesPerUpdate = gAudioContext.audioBufferParameters.samplesPerUpdateMin;
         } else {
-            num_samples_per_update = *(s16 *)(D_8011BE90 + 0x2BEA);
+            numSamplesPerUpdate = gAudioContext.audioBufferParameters.samplesPerUpdate;
         }
 
-        for (reverb_index = 0; reverb_index < *(s8 *)(D_8011BE90 + 1); reverb_index++) {
-            if (((SynthesisReverb *)(D_8011BE90 + 0x18))[reverb_index].useReverb) {
-                func_8000C280(num_samples_per_update, *(s16 *)(D_8011BE90 + 0x2BE8) - reverse_update_index,
-                              reverb_index);
+        for (reverbIndex = 0; reverbIndex < gAudioContext.numSynthesisReverbs; reverbIndex++) {
+            if (gAudioContext.synthesisReverbs[reverbIndex].useReverb) {
+                func_8000C280(numSamplesPerUpdate,
+                              gAudioContext.audioBufferParameters.updatesPerFrame - reverseUpdateIndex, reverbIndex);
             }
         }
 
-        cur_cmd = func_8000E1E4(cur_ai_buf_pos, num_samples_per_update, cur_cmd,
-                                *(s16 *)(D_8011BE90 + 0x2BE8) - reverse_update_index);
-        num_samples_per_frame -= num_samples_per_update;
-        cur_ai_buf_pos += num_samples_per_update * sizeof(s16);
+        curCmd = func_8000E1E4(curAiBufPos, numSamplesPerUpdate, curCmd,
+                               gAudioContext.audioBufferParameters.updatesPerFrame - reverseUpdateIndex);
+        numSamplesPerFrame -= numSamplesPerUpdate;
+        curAiBufPos += numSamplesPerUpdate * sizeof(s16);
     }
 
     // Update reverb frame info
-    for (reverb_index = 0; reverb_index < *(s8 *)(D_8011BE90 + 1); reverb_index++) {
-        if (((SynthesisReverb *)(D_8011BE90 + 0x18))[reverb_index].framesToIgnore != 0) {
-            ((SynthesisReverb *)(D_8011BE90 + 0x18))[reverb_index].framesToIgnore--;
+    for (reverbIndex = 0; reverbIndex < gAudioContext.numSynthesisReverbs; reverbIndex++) {
+        reverb = &gAudioContext.synthesisReverbs[reverbIndex];
+        if (reverb->framesToIgnore != 0) {
+            reverb->framesToIgnore--;
         }
-        ((SynthesisReverb *)(D_8011BE90 + 0x18))[reverb_index].curFrame ^= 1;
+        reverb->curFrame ^= 1;
     }
 
-    *num_abi_cmds = cur_cmd - abi_cmd_start;
-    return cur_cmd;
+    *numAbiCmds = curCmd - abiCmdStart;
+    return curCmd;
 }
 
-void func_8000CFB4(s32 arg0, s32 arg1)
-{
-    struct LocalEntry {
-        u32 unk0 : 1;
-        u32 unk1 : 1;
-        u32 unk2 : 30;
-    };
+// MM AudioSynth_DisableSampleStates: a finished note stops in the later updates of this frame too.
+void func_8000CFB4(s32 updateIndex, s32 noteIndex) {
+    NoteSampleState *sampleState;
     s32 i;
-    u8 *ptr;
 
-    i = arg0 + 1;
-    while (i < *(s16 *)(D_8011BE90 + 0x2BE8)) {
-        ptr = (u8 *)(*(u32 *)(D_8011BE90 + 0x14) + (((*(u32 *)(D_8011BE90 + 0x2C28) * i) + arg1) << 5));
-        if (((struct LocalEntry *)ptr)->unk1) {
+    for (i = updateIndex + 1; i < gAudioContext.audioBufferParameters.updatesPerFrame; i++) {
+        sampleState = &gAudioContext.sampleStateList[(gAudioContext.numNotes * i) + noteIndex];
+        if (!sampleState->bitField0.needsInit) {
+            sampleState->bitField0.enabled = FALSE;
+        } else {
             break;
         }
-        ptr[0] &= 0xFF7F;
-        i++;
     }
 }
 
-s32 func_8000D024(s32 arg0, u8 *arg1, s16 arg2)
-{
-    u8 *entry;
+// MM AudioSynth_LoadMixedReverbSamples
+Acmd *func_8000D024(Acmd *cmd, SynthesisReverb *reverb, s16 updateIndex) {
+    ReverbBufferEntry *entry = &reverb->bufEntry[reverb->curFrame][updateIndex];
 
-    entry = ((arg1 + (arg1[3] * 0x8C)) + (arg2 * 0x1C)) + ((0, 0x40));
-    arg0 = func_8000DDC8(arg0, 0x3D0, *(u16 *)(entry + 0xE), *(s16 *)(entry + 0x10), arg1);
-    if (*(s16 *)(entry + 0x12) != 0) {
-        arg0 = func_8000DDC8(arg0, (*(s16 *)(entry + 0x10) + 0x3D0) & 0xFFFF, 0, *(s16 *)(entry + 0x12), arg1);
+    cmd = func_8000DDC8(cmd, DMEM_WET_TEMP, entry->startPos, entry->size, reverb);
+    if (entry->wrappedSize != 0) {
+        cmd = func_8000DDC8(cmd, DMEM_WET_TEMP + entry->size, 0, entry->wrappedSize, reverb);
     }
-    return arg0;
-}
-
-s32 func_8000D0CC(s32 arg0, u8 *arg1, s16 arg2)
-{
-    u8 *entry;
-
-    entry = ((arg1 + (arg1[3] * 0x8C)) + (arg2 * 0x1C)) + ((0, 0x40));
-    arg0 = func_8000DE34(arg0, 0x3D0, *(u16 *)(entry + 0xE), *(s16 *)(entry + 0x10), arg1);
-    if (*(s16 *)(entry + 0x12) != 0) {
-        arg0 = func_8000DE34(arg0, (*(s16 *)(entry + 0x10) + 0x3D0) & 0xFFFF, 0, *(s16 *)(entry + 0x12), arg1);
-    }
-    return arg0;
-}
-
-// Same code as Majora's Mask AudioSynth_LeakReverb (src/audio/lib/synthesis.c).
-Acmd *func_8000D174(Acmd *cmd, SynthesisReverb *reverb)
-{
-    aDMEMMove_GS(cmd++, 0xC70, 0x710, 416);
-    aMix_GS(cmd++, 416 >> 4, reverb->leakRtl, 0xE10, 0xC70);
-    aMix_GS(cmd++, 416 >> 4, reverb->leakLtr, 0x710, 0xE10);
     return cmd;
 }
 
-// Same code as Majora's Mask AudioSynth_LoadDownsampledReverbSamples (src/audio/lib/synthesis.c).
-Acmd *func_8000D1D8(Acmd *cmd, s32 num_samples_per_update, SynthesisReverb *reverb, s16 update_index)
-{
-    ReverbBufferEntry *entry = &reverb->bufEntry[reverb->curFrame][update_index];
-    s16 offset_size = (entry->startPos & 7) * sizeof(s16);
-    s16 wrapped_offset_size = (offset_size + entry->size + 0xF) & ~0xF;
+// MM AudioSynth_SaveMixedReverbSamples
+Acmd *func_8000D0CC(Acmd *cmd, SynthesisReverb *reverb, s16 updateIndex) {
+    ReverbBufferEntry *entry = &reverb->bufEntry[reverb->curFrame][updateIndex];
 
-    cmd = func_8000DDC8(cmd, 0x3D0, entry->startPos - (offset_size / (s32)sizeof(s16)), 416, reverb);
+    cmd = func_8000DE34(cmd, DMEM_WET_TEMP, entry->startPos, entry->size, reverb);
+    if (entry->wrappedSize != 0) {
+        cmd = func_8000DE34(cmd, DMEM_WET_TEMP + entry->size, 0, entry->wrappedSize, reverb);
+    }
+    return cmd;
+}
+
+// Same code as Majora's Mask AudioSynth_LeakReverb.
+Acmd *func_8000D174(Acmd *cmd, SynthesisReverb *reverb) {
+    aDMEMMove_GS(cmd++, DMEM_WET_LEFT_CH, DMEM_WET_SCRATCH, DMEM_1CH_SIZE);
+    aMix_GS(cmd++, DMEM_1CH_SIZE >> 4, reverb->leakRtl, DMEM_WET_RIGHT_CH, DMEM_WET_LEFT_CH);
+    aMix_GS(cmd++, DMEM_1CH_SIZE >> 4, reverb->leakLtr, DMEM_WET_SCRATCH, DMEM_WET_RIGHT_CH);
+    return cmd;
+}
+
+// Same code as Majora's Mask AudioSynth_LoadDownsampledReverbSamples.
+Acmd *func_8000D1D8(Acmd *cmd, s32 numSamplesPerUpdate, SynthesisReverb *reverb, s16 updateIndex) {
+    ReverbBufferEntry *entry = &reverb->bufEntry[reverb->curFrame][updateIndex];
+    s16 offsetSize = (entry->startPos & 7) * sizeof(s16);
+    s16 wrappedOffsetSize = (offsetSize + entry->size + 0xF) & ~0xF;
+
+    cmd = func_8000DDC8(cmd, DMEM_WET_TEMP, entry->startPos - (offsetSize / (s32)sizeof(s16)), DMEM_1CH_SIZE, reverb);
 
     if (entry->wrappedSize != 0) {
-        cmd = func_8000DDC8(cmd, 0x3D0 + wrapped_offset_size, 0, 416 - wrapped_offset_size, reverb);
+        cmd = func_8000DDC8(cmd, DMEM_WET_TEMP + wrappedOffsetSize, 0, DMEM_1CH_SIZE - wrappedOffsetSize, reverb);
     }
 
-    aSetBuffer_GS(cmd++, 0, 0x3D0 + offset_size, 0xC70, num_samples_per_update * sizeof(s16));
+    aSetBuffer_GS(cmd++, 0, DMEM_WET_TEMP + offsetSize, DMEM_WET_LEFT_CH, numSamplesPerUpdate * sizeof(s16));
     aResample_GS(cmd++, reverb->resampleFlags, reverb->downsamplePitch, reverb->leftLoadResampleBuf);
-    aSetBuffer_GS(cmd++, 0, 0x3D0 + 416 + offset_size, 0xE10, num_samples_per_update * sizeof(s16));
+    aSetBuffer_GS(cmd++, 0, DMEM_WET_TEMP + DMEM_1CH_SIZE + offsetSize, DMEM_WET_RIGHT_CH,
+                  numSamplesPerUpdate * sizeof(s16));
     aResample_GS(cmd++, reverb->resampleFlags, reverb->downsamplePitch, reverb->rightLoadResampleBuf);
 
     return cmd;
 }
 
-// Same code as Majora's Mask AudioSynth_SaveResampledReverbSamples (src/audio/lib/synthesis.c).
-Acmd *func_8000D374(Acmd *cmd, SynthesisReverb *reverb, s16 update_index)
-{
-    ReverbBufferEntry *entry = &reverb->bufEntry[reverb->curFrame][update_index];
-    s16 num_samples = entry->numSamples;
-    u32 size = num_samples * sizeof(s16);
+// Same code as Majora's Mask AudioSynth_SaveResampledReverbSamples.
+Acmd *func_8000D374(Acmd *cmd, SynthesisReverb *reverb, s16 updateIndex) {
+    ReverbBufferEntry *entry = &reverb->bufEntry[reverb->curFrame][updateIndex];
+    s16 numSamples = entry->numSamples;
+    u32 size = numSamples * sizeof(s16);
 
     // Left channel
-    aDMEMMove_GS(cmd++, 0xC70, 0x3D0, size);
-    aSetBuffer_GS(cmd++, 0, 0x3D0, 0x710, entry->saveResampleNumSamples * sizeof(s16));
+    aDMEMMove_GS(cmd++, DMEM_WET_LEFT_CH, DMEM_WET_TEMP, size);
+    aSetBuffer_GS(cmd++, 0, DMEM_WET_TEMP, DMEM_WET_SCRATCH, entry->saveResampleNumSamples * sizeof(s16));
     aResample_GS(cmd++, reverb->resampleFlags, entry->saveResamplePitch, reverb->leftSaveResampleBuf);
 
-    cmd = func_8000DC7C(cmd, 0x710, entry->size, (u32)&reverb->leftReverbBuf[entry->startPos]);
+    cmd = func_8000DC7C(cmd, DMEM_WET_SCRATCH, entry->size, (uintptr_t)&reverb->leftReverbBuf[entry->startPos]);
 
     if (entry->wrappedSize != 0) {
-        cmd = func_8000DC7C(cmd, entry->size + 0x710, entry->wrappedSize, (u32)reverb->leftReverbBuf);
+        cmd = func_8000DC7C(cmd, entry->size + DMEM_WET_SCRATCH, entry->wrappedSize, (uintptr_t)reverb->leftReverbBuf);
     }
 
     // Right channel
-    aDMEMMove_GS(cmd++, 0xE10, 0x3D0, size);
-    aSetBuffer_GS(cmd++, 0, 0x3D0, 0x710, entry->saveResampleNumSamples * sizeof(s16));
+    aDMEMMove_GS(cmd++, DMEM_WET_RIGHT_CH, DMEM_WET_TEMP, size);
+    aSetBuffer_GS(cmd++, 0, DMEM_WET_TEMP, DMEM_WET_SCRATCH, entry->saveResampleNumSamples * sizeof(s16));
     aResample_GS(cmd++, reverb->resampleFlags, entry->saveResamplePitch, reverb->rightSaveResampleBuf);
 
-    cmd = func_8000DC7C(cmd, 0x710, entry->size, (u32)&reverb->rightReverbBuf[entry->startPos]);
+    cmd = func_8000DC7C(cmd, DMEM_WET_SCRATCH, entry->size, (uintptr_t)&reverb->rightReverbBuf[entry->startPos]);
 
     if (entry->wrappedSize != 0) {
-        cmd = func_8000DC7C(cmd, entry->size + 0x710, entry->wrappedSize, (u32)reverb->rightReverbBuf);
+        cmd =
+            func_8000DC7C(cmd, entry->size + DMEM_WET_SCRATCH, entry->wrappedSize, (uintptr_t)reverb->rightReverbBuf);
     }
 
     return cmd;
 }
 
-// Same code as Majora's Mask AudioSynth_LoadResampledReverbSamples (src/audio/lib/synthesis.c).
-Acmd *func_8000D56C(Acmd *cmd, s32 num_samples_per_update, SynthesisReverb *reverb, s16 update_index)
-{
-    ReverbBufferEntry *entry = &reverb->bufEntry[reverb->curFrame][update_index];
-    s16 offset_size = (entry->startPos & 7) * sizeof(s16);
-    s16 wrapped_offset_size = (offset_size + entry->size + 0xF) & ~0xF;
+// Same code as Majora's Mask AudioSynth_LoadResampledReverbSamples.
+Acmd *func_8000D56C(Acmd *cmd, s32 numSamplesPerUpdate, SynthesisReverb *reverb, s16 updateIndex) {
+    ReverbBufferEntry *entry = &reverb->bufEntry[reverb->curFrame][updateIndex];
+    s16 offsetSize = (entry->startPos & 7) * sizeof(s16);
+    s16 wrappedOffsetSize = (offsetSize + entry->size + 0xF) & ~0xF;
 
-    cmd = func_8000DDC8(cmd, 0x3D0, entry->startPos - (offset_size / (s32)sizeof(s16)), 416, reverb);
+    cmd = func_8000DDC8(cmd, DMEM_WET_TEMP, entry->startPos - (offsetSize / (s32)sizeof(s16)), DMEM_1CH_SIZE, reverb);
 
     if (entry->wrappedSize != 0) {
-        cmd = func_8000DDC8(cmd, wrapped_offset_size + 0x3D0, 0, 416 - wrapped_offset_size, reverb);
+        cmd = func_8000DDC8(cmd, wrappedOffsetSize + DMEM_WET_TEMP, 0, DMEM_1CH_SIZE - wrappedOffsetSize, reverb);
     }
 
-    aSetBuffer_GS(cmd++, 0, 0x3D0 + offset_size, 0xC70, num_samples_per_update * sizeof(s16));
+    aSetBuffer_GS(cmd++, 0, DMEM_WET_TEMP + offsetSize, DMEM_WET_LEFT_CH, numSamplesPerUpdate * sizeof(s16));
     aResample_GS(cmd++, reverb->resampleFlags, entry->loadResamplePitch, reverb->leftLoadResampleBuf);
-    aSetBuffer_GS(cmd++, 0, 0x3D0 + 416 + offset_size, 0xE10, num_samples_per_update * sizeof(s16));
+    aSetBuffer_GS(cmd++, 0, DMEM_WET_TEMP + DMEM_1CH_SIZE + offsetSize, DMEM_WET_RIGHT_CH,
+                  numSamplesPerUpdate * sizeof(s16));
     aResample_GS(cmd++, reverb->resampleFlags, entry->loadResamplePitch, reverb->rightLoadResampleBuf);
 
     return cmd;
 }
 
-// Appends the two custom-ucode commands for each of arg2's two slots
-// (slot data pointers at 0x270/0x274, second pointers at 0x280/0x284, and a
-// byte at 0 shared by both slots that lands in word 0 bits 16-23 of the
-// second command). Each command is one 8-byte Gfx entry: word 0 = opcode
-// 0x07 plus a 16-bit likely-TMEM address, word 1 = the data pointer. The
-// first command per slot is the 0x07020000 shape func_8000DB0C emits, with
-// arg1's low 16 bits as the address; the second is the 0x07000000 shape
-// func_8000DAE8 emits, with the fixed addresses 0xC70/0xE10 (0x1A0 apart,
-// the slot-pair stride func_8000DDC8 also emits). The ucode at ROM 0xA8600
-// identifies as "RSP Gfx ucode F3DEX       fifo 2.08" (F3DEX2 2.08 with the
-// name string patched), so opcode 0x07 is not stock G_QUAD; what the RSP
-// does with these commands is unverified.
-Gfx *func_8000D710(Gfx *arg0, s32 arg1, u8 *arg2)
-{
-    Gfx *cmd_gfx;
-    Gfx *cmd_gfx2;
-
-    if (*(s32 *)(arg2 + 0x270) != 0) {
-        cmd_gfx = arg0++;
-        cmd_gfx->words.w0 = (arg1 & 0xFFFF) | 0x07020000;
-        cmd_gfx->words.w1 = *(s32 *)(arg2 + 0x270);
-        cmd_gfx2 = arg0++;
-        // FAKE: the shift pair folds to << 0x10; the folded first shift
-        // claims one IDO temp-walk slot, which the t-register rotation of
-        // both slot blocks depends on.
-        cmd_gfx2->words.w0 = ((*(u8 *)arg2 << 8) << 8) | 0x07000000 | 0xC70;
-        cmd_gfx2->words.w1 = *(s32 *)(arg2 + 0x280);
+// Same code as Majora's Mask AudioSynth_FilterReverb: runs each wet channel through its filter.
+Acmd *func_8000D710(Acmd *cmd, s32 size, SynthesisReverb *reverb) {
+    if (reverb->filterLeft != NULL) {
+        func_8000DB0C(cmd++, size, reverb->filterLeft);
+        func_8000DAE8(cmd++, reverb->resampleFlags, DMEM_WET_LEFT_CH, reverb->filterLeftState);
     }
-    if (*(s32 *)(arg2 + 0x274) != 0) {
-        cmd_gfx = arg0++;
-        cmd_gfx->words.w0 = (arg1 & 0xFFFF) | 0x07020000;
-        cmd_gfx->words.w1 = *(s32 *)(arg2 + 0x274);
-        cmd_gfx2 = arg0++;
-        // FAKE: same << 0x10 fold, spelled differently from the first slot's
-        // chain so uopt does not CSE the two folds into one walk-slot claim.
-        cmd_gfx2->words.w0 = ((*(u8 *)arg2 << 4) << 12) | 0x07000000 | 0xE10;
-        cmd_gfx2->words.w1 = *(s32 *)(arg2 + 0x284);
+    if (reverb->filterRight != NULL) {
+        func_8000DB0C(cmd++, size, reverb->filterRight);
+        func_8000DAE8(cmd++, reverb->resampleFlags, DMEM_WET_RIGHT_CH, reverb->filterRightState);
     }
-    return arg0;
+    return cmd;
 }
 
-// Same code as Majora's Mask AudioSynth_MixOtherReverbIndex (src/audio/lib/synthesis.c).
-// D_8011BE90 + 1 is the reverb count and D_8011BE90 + 0x18 the SynthesisReverb array;
-// unk_005 is the index of the reverb to mix in and unk_008 its mix gain.
-Acmd *func_8000D7B8(Acmd *cmd, SynthesisReverb *reverb, s32 update_index)
-{
-    SynthesisReverb *mix_reverb;
+// Same code as Majora's Mask AudioSynth_MixOtherReverbIndex.
+Acmd *func_8000D7B8(Acmd *cmd, SynthesisReverb *reverb, s32 updateIndex) {
+    SynthesisReverb *mixReverb;
 
-    if (reverb->unk_005 >= (s8)D_8011BE90[1]) {
+    if (reverb->mixReverbIndex >= gAudioContext.numSynthesisReverbs) {
         return cmd;
     }
 
-    mix_reverb = &((SynthesisReverb *)(D_8011BE90 + 0x18))[reverb->unk_005];
-    if (mix_reverb->downsampleRate == 1) {
-        cmd = (Acmd *)func_8000D024((s32)cmd, (u8 *)mix_reverb, update_index);
-        aMix_GS(cmd++, 832 >> 4, reverb->unk_008, 0xC70, 0x3D0);
-        cmd = (Acmd *)func_8000D0CC((s32)cmd, (u8 *)mix_reverb, update_index);
+    mixReverb = &gAudioContext.synthesisReverbs[reverb->mixReverbIndex];
+    if (mixReverb->downsampleRate == 1) {
+        cmd = func_8000D024(cmd, mixReverb, updateIndex);
+        aMix_GS(cmd++, DMEM_2CH_SIZE >> 4, reverb->mixReverbStrength, DMEM_WET_LEFT_CH, DMEM_WET_TEMP);
+        cmd = func_8000D0CC(cmd, mixReverb, updateIndex);
     }
 
     return cmd;
 }
-void func_8000D7B8_padding(void) {}
-
-void func_8000D880(u8 *arg0, s32 arg1, s32 arg2) { ((Acmd *)arg0)->words.w0 = ((u32)arg1 & 0x00FFFFFF) | 0x02000000; ((Acmd *)arg0)->words.w1 = arg2; }
-
-void func_8000D8A0(void) {}
-void func_8000D8A0_padding(void) {}
-void func_8000D8A0_padding2(void) {}
-void func_8000D8A0_padding3(void) {}
-void func_8000D8A0_padding4(void) {}
-void func_8000D8A0_padding5(void) {}
-void func_8000D8A0_padding6(void) {}
-
-void func_8000D8D8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
-{
-  ((Acmd *)arg0)->words.w0 = (s32) ((((arg1 & 0xFF) << 0x10) | 0x08000000) | (arg2 & 0xFFFF));
-  ((Acmd *)arg0)->words.w1 = (s32) ((arg3 << 0x10) | (arg4 & 0xFFFF));
-  ((Acmd *)arg0)->words.w1 = (s32) (((arg3 << 3) << 13) | (arg4 & 0xFFFF));
+void func_8000D7B8_padding(void) {
 }
 
-void func_8000D90C(void) {}
-void func_8000D90C_padding(void) {}
-
-void func_8000D91C(void *arg0, s32 arg1, s32 arg2, s32 arg3)
-{
-  ((Acmd *)arg0)->words.w0 = (s32) ((arg1 & 0xFFFFFF) | 0x0A000000);
-  ((Acmd *)arg0)->words.w1 = (s32) (((arg2 << 4) << 12) | (arg3 & 0xFFFF));
+// MM AudioSynth_ClearBuffer
+void func_8000D880(Acmd *cmd, s32 dmem, s32 size) {
+    aClearBuffer_GS(cmd, dmem, size);
 }
 
-void func_8000D948(void) {}
-void func_8000D948_padding(void) {}
-void func_8000D948_padding2(void) {}
-void func_8000D948_padding3(void) {}
-
-void func_8000D968(void *arg0, s32 arg1, s32 arg2, s32 arg3)
-{
-  ((Acmd *)arg0)->words.w0 = (arg3 & 0xFFFF) | 0x11000000;
-  ((Acmd *)arg0)->words.w1 = (s32) (((arg1 << 8) << 8) | (arg2 & 0xFFFF));
+void func_8000D8A0(void) { // MM AudioSynth_Noop1..6
+}
+void func_8000D8A0_padding(void) {
+}
+void func_8000D8A0_padding2(void) {
+}
+void func_8000D8A0_padding3(void) {
+}
+void func_8000D8A0_padding4(void) {
+}
+void func_8000D8A0_padding5(void) {
+}
+void func_8000D8A0_padding6(void) {
 }
 
-void func_8000D98C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
-{
-  ((Acmd *)arg0)->words.w0 = (s32) ((((arg1 & 0xFF) << 0x10) | 0x12000000) | (arg2 & 0xFFFF));
-  ((Acmd *)arg0)->words.w1 = (s32) (((arg3 << 4) << 12) | (arg4 & 0xFFFF));
+// MM AudioSynth_SetBuffer
+void func_8000D8D8(Acmd *cmd, s32 flags, s32 dmemIn, s32 dmemOut, s32 size) {
+    aSetBuffer_GS(cmd, flags, dmemIn, dmemOut, size);
+}
+
+void func_8000D90C(void) {
+}
+void func_8000D90C_padding(void) {
+}
+
+// MM AudioSynth_DMemMove
+void func_8000D91C(Acmd *cmd, s32 dmemIn, s32 dmemOut, s32 size) {
+    aDMEMMove_GS(cmd, dmemIn, dmemOut, size);
+}
+
+void func_8000D948(void) {
+}
+void func_8000D948_padding(void) {
+}
+void func_8000D948_padding2(void) {
+}
+void func_8000D948_padding3(void) {
+}
+
+// MM AudioSynth_InterL
+void func_8000D968(Acmd *cmd, s32 dmemIn, s32 dmemOut, s32 numSamples) {
+    aInterl_GS(cmd, dmemIn, dmemOut, numSamples);
+}
+
+// MM AudioSynth_EnvSetup1
+void func_8000D98C(Acmd *cmd, s32 reverbVol, s32 rampReverb, s32 rampLeft, s32 rampRight) {
+    aEnvSetup1_GS(cmd, reverbVol, rampReverb, rampLeft, rampRight);
 }
 
 void func_8000D9C0(void) {
 }
 
-void func_8000D9C8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    ((Acmd *)arg0)->words.w0 = (s32) ((((arg2 >> 4) & 0xFF) << 0x10) | 0x14000000 | (arg1 & 0xFFFF));
-    ((Acmd *)arg0)->words.w1 = arg3;
+// MM AudioSynth_LoadBuffer (the data comes from the CPU: host-order samples)
+void func_8000D9C8(Acmd *cmd, s32 dmemDest, s32 size, void *addrSrc) {
+    aLoadBuffer_GS(cmd, addrSrc, dmemDest, size, PORT_ACMD_NATIVE);
 }
 
 void func_8000D9F0(void) {
 }
 
-void func_8000D9F8(void *arg0, s32 arg1, s32 arg2)
-{
-  Acmd *new_var;
-  new_var = (Acmd *) arg0;
-  new_var->words.w0 = 0x16000000;
- do { ((Acmd *)arg0)->words.w1 = (s32) (((arg1 << 7) << 9) | (arg2 & 0xFFFF)); } while (0);
+// MM AudioSynth_EnvSetup2
+void func_8000D9F8(Acmd *cmd, s32 volLeft, s32 volRight) {
+    aEnvSetup2_GS(cmd, volLeft, volRight);
 }
 
-void func_8000DA14(void) {}
-void func_8000DA14_padding(void) {}
-void func_8000DA14_padding2(void) {}
-
-void func_8000DA2C(u8 *arg0, s32 arg1, s32 arg2) { ((Acmd *)arg0)->words.w0 = 0x17000000 | (((u32)arg1 & 0xFF) << 16); ((Acmd *)arg0)->words.w1 = arg2; }
-
-void func_8000DA48(u32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    arg0[0] = ((arg1 & 0xFF) << 16) | 0x0E000000 | (arg4 & 0xFFFF);
-    arg0[1] = ((arg2 & 0xFFFF) << 16) | (arg3 & 0xFFFF);
+void func_8000DA14(void) {
+}
+void func_8000DA14_padding(void) {
+}
+void func_8000DA14_padding2(void) {
 }
 
-void func_8000DA7C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
-{
-  Acmd *p = arg0;
-  p->words.w0 = ((arg4 & 0xFF) << 16) | (arg3 & 0xFFFF);
-  p->words.w1 = ((arg1 << 14) << 2) | (arg2 & 0xFFFF);
+// MM AudioSynth_S8Dec
+void func_8000DA2C(Acmd *cmd, s32 flags, s16 *state) {
+    AUDIO_CMD_ADDR(cmd, _SHIFTL(0x17, 24, 8) | _SHIFTL(flags, 16, 8), state, PORT_ACMD_NATIVE);
 }
 
-void ParticleGfx_NoopStub2(void) {}
-void func_8000DAA8_padding(void) {}
-void func_8000DAA8_padding2(void) {}
-void func_8000DAA8_padding3(void) {}
-void func_8000DAA8_padding4(void) {}
-void func_8000DAA8_padding5(void) {}
-void func_8000DAA8_padding6(void) {}
-void func_8000DAA8_padding7(void) {}
+// MM AudioSynth_HiLoGain
+void func_8000DA48(Acmd *cmd, s32 gain, s32 dmemIn, s32 dmemOut, s32 size) {
+    AUDIO_CMD(cmd, _SHIFTL(0x0E, 24, 8) | _SHIFTL(gain, 16, 8) | _SHIFTL(size, 0, 16),
+              _SHIFTL(dmemIn, 16, 16) | _SHIFTL(dmemOut, 0, 16));
+}
 
-void func_8000DAE8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) { ((Acmd *)arg0)->words.w0 = 0x07000000 | (((u32)arg1 & 0xFF) << 16) | ((u32)arg2 & 0xFFFF); ((Acmd *)arg0)->words.w1 = arg3; }
+// MM AudioSynth_UnkCmd19; Stadium 2's version writes no opcode, so the microcode treats it as a no-op
+void func_8000DA7C(Acmd *cmd, s32 dmem1, s32 dmem2, s32 size, s32 arg4) {
+    AUDIO_CMD(cmd, _SHIFTL(arg4, 16, 8) | _SHIFTL(size, 0, 16), _SHIFTL(dmem1, 16, 16) | _SHIFTL(dmem2, 0, 16));
+}
 
-void func_8000DB0C(u8 *arg0, s32 arg1, s32 arg2) { ((Acmd *)arg0)->words.w0 = 0x07020000 | ((u32)arg1 & 0xFFFF); ((Acmd *)arg0)->words.w1 = arg2; }
+void ParticleGfx_NoopStub2(void) { // MM AudioSynth_Noop18..25
+}
+void func_8000DAA8_padding(void) {
+}
+void func_8000DAA8_padding2(void) {
+}
+void func_8000DAA8_padding3(void) {
+}
+void func_8000DAA8_padding4(void) {
+}
+void func_8000DAA8_padding5(void) {
+}
+void func_8000DAA8_padding6(void) {
+}
+void func_8000DAA8_padding7(void) {
+}
 
-s32 func_8000DB24(s32 arg0, s32 arg1, u8 *arg2, s16 arg3)
-{
-    u8 *entry;
+// MM AudioSynth_LoadFilterBuffer
+void func_8000DAE8(Acmd *cmd, s32 flags, s32 buf, s16 *addr) {
+    AUDIO_CMD_ADDR(cmd, _SHIFTL(0x07, 24, 8) | _SHIFTL(flags, 16, 8) | _SHIFTL(buf, 0, 16), addr, PORT_ACMD_NATIVE);
+}
 
-    entry = ((arg2 + (arg2[3] * 0x8C)) + (arg3 * 0x1C)) + ((0, 0x40));
-    arg0 = func_8000DDC8(arg0, 0xC70, *(u16 *)(entry + 0xE), *(s16 *)(entry + 0x10), arg2);
-    if (*(s16 *)(entry + 0x12) != 0) {
-        arg0 = func_8000DDC8(arg0, (*(s16 *)(entry + 0x10) + 0xC70) & 0xFFFF, 0, *(s16 *)(entry + 0x12), arg2);
+// MM AudioSynth_LoadFilterSize
+void func_8000DB0C(Acmd *cmd, s32 size, s16 *addr) {
+    AUDIO_CMD_ADDR(cmd, _SHIFTL(0x07, 24, 8) | _SHIFTL(2, 16, 8) | _SHIFTL(size, 0, 16), addr, PORT_ACMD_NATIVE);
+}
+
+// MM AudioSynth_LoadReverbSamples (without downsampling)
+Acmd *func_8000DB24(Acmd *cmd, s32 numSamplesPerUpdate, SynthesisReverb *reverb, s16 updateIndex) {
+    ReverbBufferEntry *entry = &reverb->bufEntry[reverb->curFrame][updateIndex];
+
+    cmd = func_8000DDC8(cmd, DMEM_WET_LEFT_CH, entry->startPos, entry->size, reverb);
+    if (entry->wrappedSize != 0) {
+        cmd = func_8000DDC8(cmd, DMEM_WET_LEFT_CH + entry->size, 0, entry->wrappedSize, reverb);
     }
-    return arg0;
+    return cmd;
 }
 
-s32 func_8000DBD0(s32 arg0, s32 arg1, u8 *arg2, s16 arg3)
-{
-    u8 *entry;
+// MM AudioSynth_LoadSubReverbSamples
+Acmd *func_8000DBD0(Acmd *cmd, s32 numSamplesPerUpdate, SynthesisReverb *reverb, s16 updateIndex) {
+    ReverbBufferEntry *entry = &reverb->subBufEntry[reverb->curFrame][updateIndex];
 
-    entry = ((arg2 + (arg2[3] * 0x8C)) + (arg3 * 0x1C)) + ((0, 0x158));
-    arg0 = func_8000DDC8(arg0, 0xC70, *(u16 *)(entry + 0xE), *(s16 *)(entry + 0x10), arg2);
-    if (*(s16 *)(entry + 0x12) != 0) {
-        arg0 = func_8000DDC8(arg0, (*(s16 *)(entry + 0x10) + 0xC70) & 0xFFFF, 0, *(s16 *)(entry + 0x12), arg2);
+    cmd = func_8000DDC8(cmd, DMEM_WET_LEFT_CH, entry->startPos, entry->size, reverb);
+    if (entry->wrappedSize != 0) {
+        cmd = func_8000DDC8(cmd, DMEM_WET_LEFT_CH + entry->size, 0, entry->wrappedSize, reverb);
     }
-    return arg0;
+    return cmd;
 }
 
-// Same code as Majora's Mask AudioSynth_SaveResampledReverbSamplesImpl (src/audio/lib/synthesis.c).
-Acmd *func_8000DC7C(Acmd *cmd, u16 dmem, u16 size, u32 start_addr)
-{
-    s32 start_addr_align_dropped;
-    u32 end_addr;
-    s32 end_addr_align_dropped;
+// Same code as Majora's Mask AudioSynth_SaveResampledReverbSamplesImpl. PORT: startAddr is a host address.
+Acmd *func_8000DC7C(Acmd *cmd, u16 dmem, u16 size, uintptr_t startAddr) {
+    s32 startAddrAlignDropped;
+    uintptr_t endAddr;
+    s32 endAddrAlignDropped;
 
-    end_addr = start_addr + size;
+    endAddr = startAddr + size;
 
-    end_addr_align_dropped = end_addr & 0xF;
-    if (end_addr_align_dropped != 0) {
-        aLoadBuffer_GS(cmd++, end_addr - end_addr_align_dropped, 0x3B0, 16);
-        aDMEMMove_GS(cmd++, dmem, 0x3C0, size);
-        aDMEMMove_GS(cmd++, 0x3B0 + end_addr_align_dropped, size + 0x3C0, 16 - end_addr_align_dropped);
+    endAddrAlignDropped = endAddr & 0xF;
+    if (endAddrAlignDropped != 0) {
+        aLoadBuffer_GS(cmd++, endAddr - endAddrAlignDropped, DMEM_TEMP, 16, PORT_ACMD_NATIVE);
+        aDMEMMove_GS(cmd++, dmem, DMEM_TEMP + 0x10, size);
+        aDMEMMove_GS(cmd++, DMEM_TEMP + endAddrAlignDropped, size + DMEM_TEMP + 0x10, 16 - endAddrAlignDropped);
 
-        size += 16 - end_addr_align_dropped;
-        dmem = 0x3C0;
+        size += 16 - endAddrAlignDropped;
+        dmem = DMEM_TEMP + 0x10;
     }
 
-    start_addr_align_dropped = start_addr & 0xF;
-    if (start_addr_align_dropped != 0) {
-        aLoadBuffer_GS(cmd++, start_addr - start_addr_align_dropped, 0x3B0, 16);
-        aDMEMMove_GS(cmd++, dmem, start_addr_align_dropped + 0x3B0, size);
+    startAddrAlignDropped = startAddr & 0xF;
+    if (startAddrAlignDropped != 0) {
+        aLoadBuffer_GS(cmd++, startAddr - startAddrAlignDropped, DMEM_TEMP, 16, PORT_ACMD_NATIVE);
+        aDMEMMove_GS(cmd++, dmem, startAddrAlignDropped + DMEM_TEMP, size);
 
-        size += start_addr_align_dropped;
-        dmem = 0x3B0;
+        size += startAddrAlignDropped;
+        dmem = DMEM_TEMP;
     }
 
-    aSaveBuffer_GS(cmd++, dmem, start_addr - start_addr_align_dropped, size);
+    aSaveBuffer_GS(cmd++, dmem, startAddr - startAddrAlignDropped, size);
 
     return cmd;
 }
 
-// Same code as Majora's Mask AudioSynth_LoadReverbSamplesImpl (src/audio/lib/synthesis.c).
-Acmd *func_8000DDC8(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisReverb *reverb)
-{
-    aLoadBuffer_GS(cmd++, &reverb->leftReverbBuf[start_pos], dmem, size);
-    aLoadBuffer_GS(cmd++, &reverb->rightReverbBuf[start_pos], dmem + 416, size);
+// Same code as Majora's Mask AudioSynth_LoadReverbSamplesImpl.
+Acmd *func_8000DDC8(Acmd *cmd, u16 dmem, u16 startPos, s32 size, SynthesisReverb *reverb) {
+    aLoadBuffer_GS(cmd++, &reverb->leftReverbBuf[startPos], dmem, size, PORT_ACMD_NATIVE);
+    aLoadBuffer_GS(cmd++, &reverb->rightReverbBuf[startPos], dmem + DMEM_1CH_SIZE, size, PORT_ACMD_NATIVE);
     return cmd;
 }
 
-// Same code as Majora's Mask AudioSynth_SaveReverbSamplesImpl (src/audio/lib/synthesis.c).
-Acmd *func_8000DE34(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisReverb *reverb)
-{
-    aSaveBuffer_GS(cmd++, dmem, &reverb->leftReverbBuf[start_pos], size);
-    aSaveBuffer_GS(cmd++, dmem + 416, &reverb->rightReverbBuf[start_pos], size);
+// Same code as Majora's Mask AudioSynth_SaveReverbSamplesImpl.
+Acmd *func_8000DE34(Acmd *cmd, u16 dmem, u16 startPos, s32 size, SynthesisReverb *reverb) {
+    aSaveBuffer_GS(cmd++, dmem, &reverb->leftReverbBuf[startPos], size);
+    aSaveBuffer_GS(cmd++, dmem + DMEM_1CH_SIZE, &reverb->rightReverbBuf[startPos], size);
     return cmd;
 }
 
-void func_8000DEA0(void) {
+void func_8000DEA0(void) { // MM AudioSynth_Noop26
 }
 
-s32 func_8000DEA8(s32 arg0, s32 arg1, u8 *arg2, s16 arg3)
-{
-    if (arg2[4] == 1) {
-        arg0 = func_8000DBD0(arg0, arg1, arg2, arg3);
+// MM AudioSynth_LoadSubReverbSamplesWithoutDownsample
+Acmd *func_8000DEA8(Acmd *cmd, s32 numSamplesPerUpdate, SynthesisReverb *reverb, s16 updateIndex) {
+    if (reverb->downsampleRate == 1) {
+        cmd = func_8000DBD0(cmd, numSamplesPerUpdate, reverb, updateIndex);
     }
-    return arg0;
+    return cmd;
 }
 
-s32 func_8000DEE8(s32 arg0, s32 arg1, u8 *arg2, s16 arg3)
-{
-    if (arg2[4] == 1) {
-        if (arg2[0x18] != 0) {
-            arg0 = func_8000D56C(arg0, arg1, arg2, arg3);
+// MM AudioSynth_LoadReverbSamples
+Acmd *func_8000DEE8(Acmd *cmd, s32 numSamplesPerUpdate, SynthesisReverb *reverb, s16 updateIndex) {
+    if (reverb->downsampleRate == 1) {
+        if (reverb->resampleEffectOn) {
+            cmd = func_8000D56C(cmd, numSamplesPerUpdate, reverb, updateIndex);
         } else {
-            arg0 = func_8000DB24(arg0, arg1, arg2, arg3);
+            cmd = func_8000DB24(cmd, numSamplesPerUpdate, reverb, updateIndex);
         }
     } else {
-        arg0 = func_8000D1D8(arg0, arg1, arg2, arg3);
+        cmd = func_8000D1D8(cmd, numSamplesPerUpdate, reverb, updateIndex);
     }
-    return arg0;
+    return cmd;
 }
 
-// Same code as Majora's Mask AudioSynth_SaveReverbSamples (src/audio/lib/synthesis.c).
-Acmd *func_8000DF5C(Acmd *cmd, SynthesisReverb *reverb, s16 update_index)
-{
-    ReverbBufferEntry *entry = &reverb->bufEntry[reverb->curFrame][update_index];
-    s32 downsample_rate;
-    s32 num_samples;
+// Same code as Majora's Mask AudioSynth_SaveReverbSamples.
+Acmd *func_8000DF5C(Acmd *cmd, SynthesisReverb *reverb, s16 updateIndex) {
+    ReverbBufferEntry *entry = &reverb->bufEntry[reverb->curFrame][updateIndex];
+    s32 downsampleRate;
+    s32 numSamples;
 
     if (reverb->downsampleRate == 1) {
         if (reverb->resampleEffectOn) {
-            cmd = func_8000D374(cmd, reverb, update_index);
+            cmd = func_8000D374(cmd, reverb, updateIndex);
         } else {
             // Save the wet channels to the ring buffer
-            cmd = func_8000DE34(cmd, 0xC70, entry->startPos, entry->size, reverb);
+            cmd = func_8000DE34(cmd, DMEM_WET_LEFT_CH, entry->startPos, entry->size, reverb);
             if (entry->wrappedSize != 0) {
                 // Ring buffer wrapped
-                cmd = func_8000DE34(cmd, 0xC70 + entry->size, 0, entry->wrappedSize, reverb);
+                cmd = func_8000DE34(cmd, DMEM_WET_LEFT_CH + entry->size, 0, entry->wrappedSize, reverb);
             }
         }
     } else {
-        // karodo: also present in the Majora's Mask twin; removing it gives diff score 834.
-        if (1) {}
+        downsampleRate = reverb->downsampleRate;
+        numSamples = 13 * 16;
 
-        downsample_rate = reverb->downsampleRate;
-        num_samples = 13 * 16;
-
-        while (downsample_rate >= 2) {
-            aInterl_GS(cmd++, 0xC70, 0xC70, num_samples);
-            aInterl_GS(cmd++, 0xE10, 0xE10, num_samples);
-            downsample_rate >>= 1;
-            num_samples >>= 1;
+        while (downsampleRate >= 2) {
+            aInterl_GS(cmd++, DMEM_WET_LEFT_CH, DMEM_WET_LEFT_CH, numSamples);
+            aInterl_GS(cmd++, DMEM_WET_RIGHT_CH, DMEM_WET_RIGHT_CH, numSamples);
+            downsampleRate >>= 1;
+            numSamples >>= 1;
         }
 
         if (entry->size != 0) {
-            cmd = func_8000DC7C(cmd, 0xC70, entry->size, (u32)&reverb->leftReverbBuf[entry->startPos]);
-            cmd = func_8000DC7C(cmd, 0xE10, entry->size, (u32)&reverb->rightReverbBuf[entry->startPos]);
+            cmd = func_8000DC7C(cmd, DMEM_WET_LEFT_CH, entry->size,
+                                (uintptr_t)&reverb->leftReverbBuf[entry->startPos]);
+            cmd = func_8000DC7C(cmd, DMEM_WET_RIGHT_CH, entry->size,
+                                (uintptr_t)&reverb->rightReverbBuf[entry->startPos]);
         }
 
         if (entry->wrappedSize != 0) {
-            cmd = func_8000DC7C(cmd, entry->size + 0xC70, entry->wrappedSize, (u32)reverb->leftReverbBuf);
-            cmd = func_8000DC7C(cmd, entry->size + 0xE10, entry->wrappedSize, (u32)reverb->rightReverbBuf);
+            cmd = func_8000DC7C(cmd, entry->size + DMEM_WET_LEFT_CH, entry->wrappedSize,
+                                (uintptr_t)reverb->leftReverbBuf);
+            cmd = func_8000DC7C(cmd, entry->size + DMEM_WET_RIGHT_CH, entry->wrappedSize,
+                                (uintptr_t)reverb->rightReverbBuf);
         }
     }
 
@@ -873,230 +892,141 @@ Acmd *func_8000DF5C(Acmd *cmd, SynthesisReverb *reverb, s16 update_index)
     return cmd;
 }
 
-s32 func_8000E13C(s32 arg0, u8 *arg1, s16 arg2)
-{
-    u8 *entry;
+// MM AudioSynth_SaveSubReverbSamples
+Acmd *func_8000E13C(Acmd *cmd, SynthesisReverb *reverb, s16 updateIndex) {
+    ReverbBufferEntry *entry = &reverb->subBufEntry[reverb->curFrame][updateIndex];
 
-    entry = ((arg1 + (arg1[3] * 0x8C)) + (arg2 * 0x1C)) + ((0, 0x158));
-    arg0 = func_8000DE34(arg0, 0xC70, *(u16 *)(entry + 0xE), *(s16 *)(entry + 0x10), arg1);
-    if (*(s16 *)(entry + 0x12) != 0) {
-        arg0 = func_8000DE34(arg0, (*(s16 *)(entry + 0x10) + 0xC70) & 0xFFFF, 0, *(s16 *)(entry + 0x12), arg1);
+    cmd = func_8000DE34(cmd, DMEM_WET_LEFT_CH, entry->startPos, entry->size, reverb);
+    if (entry->wrappedSize != 0) {
+        cmd = func_8000DE34(cmd, DMEM_WET_LEFT_CH + entry->size, 0, entry->wrappedSize, reverb);
     }
-    return arg0;
+    return cmd;
 }
 
-
-extern Acmd *(*D_80122A2C)(Acmd *cmd, s32 size, s32 update_index);
-
-// Same code as Majora's Mask AudioSynth_ProcessSamples (src/audio/lib/synthesis.c).
-// D_8011BE90 is the audio context: +0x01 synthesis reverb count, +0x14 pointer
-// to the 0x20-byte note sample states, +0x18 reverb array (0x2D0 stride),
-// +0x2C28 note count, +0x3468 pointer to the 0x100-byte notes.
-//
-// Two source facts the bytes pin down: func_8000E750's first parameter is a word
-// (`sw a0,0x150(sp)`, `sll t7,a0,8` in its own body), not a u8, and the note-state
-// offset is unsigned. Passing `(s32)note_indices[i]` to a u32 parameter makes IDO
-// emit the target's `lbu v0,0(s0)` / `or a0,v0,zero` / `sll t5,v0,8` sequence in the
-// voice loop; `sample_state_offset` as u32 is what makes that conversion a plain
-// copy instead of `andi a0,v0,255`.
-
-
-Acmd *func_8000E1E4(s16 *ai_buf, s32 num_samples_per_update, Acmd *cmd, s32 update_index)
-{
-// A note's sample state: bit 31 of the first word is its enabled flag
-// (src/10BB0.c reads the same bit through its AudioEnabledBit view, and
-// src/1A360.c declares the same eight flags as one 32-bit bitfield), and byte 1
-// holds the reverb index in its top three bits. The reverb index is read as a
-// 3-bit bitfield, which is why the extraction is a logical shift.
-//
-// enabled is volatile. `volatile u32 enabled : 1` makes IDO keep the loop-head
-// copy of the sample-state pointer, giving the target's `or v0,v1,zero` /
-// `lw t5,0(v0)` / `lbu t7,1(v0)` pair; without the qualifier IDO propagates the
-// copy into the word load and uses the copy for the byte load instead.
-// reverbIndex is a u8 bitfield, not u32: the u8 promotion makes the second
-// collection loop's `>= reverb_count` test `slt`, where u32 would emit `sltu`.
-typedef struct {
-    /* 0x00 */ volatile u32 enabled : 1;
-    /* 0x00 */ u32 needsInit : 1;
-    /* 0x00 */ u32 finished : 1;
-    /* 0x00 */ u32 unused : 1;
-    /* 0x00 */ u32 strongRight : 1;
-    /* 0x00 */ u32 strongLeft : 1;
-    /* 0x00 */ u32 strongReverbRight : 1;
-    /* 0x00 */ u32 strongReverbLeft : 1;
-    /* 0x01 */ u8 reverbIndex : 3;
-    /* 0x01 */ u8 unk_01 : 5;
-    /* 0x02 */ u8 unk_02[0x1E];
-} NoteSampleState; // size = 0x20
-
-    u8 note_indices[0x60];
-    s32 note_count = 0;
-    s32 reverb_index;
-    s32 use_reverb;
-    u32 sample_state_offset = *(s32 *)(D_8011BE90 + 0x2C28) * update_index;
+// Same code as Majora's Mask AudioSynth_ProcessSamples.
+Acmd *func_8000E1E4(s16 *aiBuf, s32 numSamplesPerUpdate, Acmd *cmd, s32 updateIndex) {
+    u8 noteIndices[0x60];
+    s32 noteCount = 0;
+    s32 reverbIndex;
+    s32 useReverb;
+    u32 sampleStateOffset = gAudioContext.numNotes * updateIndex;
     s32 i;
     s32 size;
-    NoteSampleState *sample_state;
+    NoteSampleState *sampleState;
 
-    if (*(s8 *)(D_8011BE90 + 1) == 0) {
-        // FAKE: `size` is the interleave byte count further down; here it is a
-        // running note index so that the walk is post-incremented in the load.
-        // Walking with the MM form `[sample_state_offset + i]` scores 2300.
-        size = sample_state_offset;
-        for (i = 0; i < *(s32 *)(D_8011BE90 + 0x2C28); i++) {
-            if (((NoteSampleState *)(*(u8 **)(D_8011BE90 + 0x14)))[size++].enabled) {
-                note_indices[note_count++] = i;
+    if (gAudioContext.numSynthesisReverbs == 0) {
+        for (i = 0; i < gAudioContext.numNotes; i++) {
+            if (gAudioContext.sampleStateList[sampleStateOffset + i].bitField0.enabled) {
+                noteIndices[noteCount++] = i;
             }
         }
     } else {
-
-        for (reverb_index = 0; reverb_index < *(s8 *)(D_8011BE90 + 1); reverb_index++) {
-            for (i = 0; i < *(s32 *)(D_8011BE90 + 0x2C28); i++) {
-                // FAKE: the comma keeps the offset in a temp of its own, so the loop
-                // preheader colours offset t2, scaled offset t3, sample-state base t4.
-                // The plain [sample_state_offset + i] subscript scores 35 (six
-                // register-only rows, same instructions).
-                sample_state = &((NoteSampleState *)(*(u8 **)(D_8011BE90 + 0x14)))[(0, sample_state_offset) + i];
-                if ((sample_state->enabled) &&
-                    (sample_state->reverbIndex == reverb_index)) {
-                    note_indices[note_count++] = i;
+        for (reverbIndex = 0; reverbIndex < gAudioContext.numSynthesisReverbs; reverbIndex++) {
+            for (i = 0; i < gAudioContext.numNotes; i++) {
+                sampleState = &gAudioContext.sampleStateList[sampleStateOffset + i];
+                if (sampleState->bitField0.enabled && (sampleState->bitField1.reverbIndex == reverbIndex)) {
+                    noteIndices[noteCount++] = i;
                 }
             }
         }
 
-        for (i = 0; i < *(s32 *)(D_8011BE90 + 0x2C28); i++) {
-            // FAKE: comma as in the loop above; the plain subscript scores 35.
-            sample_state = &((NoteSampleState *)(*(u8 **)(D_8011BE90 + 0x14)))[(0, sample_state_offset) + i];
-            if ((sample_state->enabled) &&
-                (sample_state->reverbIndex >= *(s8 *)(D_8011BE90 + 1))) {
-                note_indices[note_count++] = i;
+        for (i = 0; i < gAudioContext.numNotes; i++) {
+            sampleState = &gAudioContext.sampleStateList[sampleStateOffset + i];
+            if (sampleState->bitField0.enabled &&
+                (sampleState->bitField1.reverbIndex >= gAudioContext.numSynthesisReverbs)) {
+                noteIndices[noteCount++] = i;
             }
         }
-
     }
 
-    // A_CLEARBUFF: clear both dry channels before any voice is mixed in.
-    AUDIO_CMD(cmd++, _SHIFTL(0x02, 24, 8) | _SHIFTL(0x930, 0, 24), 0x340);
+    aClearBuffer_GS(cmd++, DMEM_LEFT_CH, DMEM_2CH_SIZE);
 
     i = 0;
-    for (reverb_index = 0; reverb_index < *(s8 *)(D_8011BE90 + 1); reverb_index++) {
-        s32 sub_delay;
+    for (reverbIndex = 0; reverbIndex < gAudioContext.numSynthesisReverbs; reverbIndex++) {
+        s32 subDelay;
         SynthesisReverb *reverb;
 
-        reverb = (SynthesisReverb *)(D_8011BE90 + 0x18 + reverb_index * 0x2D0);
-        use_reverb = reverb->useReverb;
-        if (use_reverb) {
-            cmd = (Acmd *)func_8000DEE8((s32)cmd, num_samples_per_update, (u8 *)reverb, (s16)update_index);
+        reverb = &gAudioContext.synthesisReverbs[reverbIndex];
+        useReverb = reverb->useReverb;
+        if (useReverb) {
+            cmd = func_8000DEE8(cmd, numSamplesPerUpdate, reverb, (s16)updateIndex);
 
-            // Mix the wet channel into the dry left/right pair; the volume is
-            // signed and stored at +0x00A.
-            aMix_GS(cmd++, 0x340 >> 4, *(s16 *)((u8 *)reverb + 0xA), 0xC70, 0x930);
+            // Mix the wet channels into the dry ones
+            aMix_GS(cmd++, DMEM_2CH_SIZE >> 4, reverb->volume, DMEM_WET_LEFT_CH, DMEM_LEFT_CH);
 
-            sub_delay = reverb->subDelay;
-            if (sub_delay != 0) {
-                aDMEMMove_GS(cmd++, 0xC70, 0x3D0, 0x340);
+            subDelay = reverb->subDelay;
+            if (subDelay != 0) {
+                aDMEMMove_GS(cmd++, DMEM_WET_LEFT_CH, DMEM_WET_TEMP, DMEM_2CH_SIZE);
             }
 
-            // Decay the wet channel; +0x8000 is -100%.
-            aMix_GS(cmd++, 0x340 >> 4, reverb->unk_00C + 0x8000, 0xC70, 0xC70);
+            // Decay the wet channels; +0x8000 is -100%
+            aMix_GS(cmd++, DMEM_2CH_SIZE >> 4, reverb->decayRatio + 0x8000, DMEM_WET_LEFT_CH, DMEM_WET_LEFT_CH);
 
-            if (((reverb->leakRtl != 0) || (reverb->leakLtr != 0)) && (*(s8 *)(D_8011BE90 + 0x2C2E) != 3)) {
+            if (((reverb->leakRtl != 0) || (reverb->leakLtr != 0)) && (gAudioContext.soundMode != 3)) {
                 cmd = func_8000D174(cmd, reverb);
             }
 
-            if (sub_delay != 0) {
-                if (reverb->unk_005 != -1) {
-                    cmd = func_8000D7B8(cmd, reverb, update_index);
+            if (subDelay != 0) {
+                if (reverb->mixReverbIndex != -1) {
+                    cmd = func_8000D7B8(cmd, reverb, updateIndex);
                 }
-                cmd = func_8000DF5C(cmd, reverb, (s16)update_index);
-                cmd = (Acmd *)func_8000DEA8((s32)cmd, num_samples_per_update, (u8 *)reverb, (s16)update_index);
-                aMix_GS(cmd++, 0x340 >> 4, reverb->unk_016, 0x3D0, 0xC70);
+                cmd = func_8000DF5C(cmd, reverb, (s16)updateIndex);
+                cmd = func_8000DEA8(cmd, numSamplesPerUpdate, reverb, (s16)updateIndex);
+                aMix_GS(cmd++, DMEM_2CH_SIZE >> 4, reverb->subVolume, DMEM_WET_TEMP, DMEM_WET_LEFT_CH);
             }
         }
 
-        while (i < note_count) {
-            if (((NoteSampleState *)(*(u8 **)(D_8011BE90 + 0x14) + ((sample_state_offset + note_indices[i]) << 5)))->reverbIndex != reverb_index) {
+        while (i < noteCount) {
+            sampleState = &gAudioContext.sampleStateList[sampleStateOffset + noteIndices[i]];
+            if (sampleState->bitField1.reverbIndex != reverbIndex) {
                 break;
             }
-            cmd = func_8000E750((s32)note_indices[i], *(u8 **)(D_8011BE90 + 0x14) + ((sample_state_offset + note_indices[i]) << 5),
-                                *(u8 **)(D_8011BE90 + 0x3468) + (note_indices[i] << 8) + 0x10, ai_buf,
-                                num_samples_per_update, cmd, update_index);
+            cmd = func_8000E750(noteIndices[i], sampleState, &gAudioContext.notes[noteIndices[i]].synthesisState,
+                                aiBuf, numSamplesPerUpdate, cmd, updateIndex);
             i++;
         }
 
-        if (use_reverb) {
-            // Filter buffers at +0x270/+0x274.
-            if ((*(s32 *)((u8 *)reverb + 0x270) != 0) || (*(s32 *)((u8 *)reverb + 0x274) != 0)) {
-                cmd = (Acmd *)func_8000D710((Gfx *)cmd, num_samples_per_update * 2, (u8 *)reverb);
+        if (useReverb) {
+            if ((reverb->filterLeft != NULL) || (reverb->filterRight != NULL)) {
+                cmd = func_8000D710(cmd, numSamplesPerUpdate * 2, reverb);
             }
 
-            if (sub_delay != 0) {
-                cmd = (Acmd *)func_8000E13C((s32)cmd, (u8 *)reverb, (s16)update_index);
+            if (subDelay != 0) {
+                cmd = func_8000E13C(cmd, reverb, (s16)updateIndex);
             } else {
-                if (reverb->unk_005 != -1) {
-                    cmd = func_8000D7B8(cmd, reverb, update_index);
+                if (reverb->mixReverbIndex != -1) {
+                    cmd = func_8000D7B8(cmd, reverb, updateIndex);
                 }
-                cmd = func_8000DF5C(cmd, reverb, (s16)update_index);
+                cmd = func_8000DF5C(cmd, reverb, (s16)updateIndex);
             }
         }
-
     }
 
-    while (i < note_count) {
-        cmd = func_8000E750((s32)note_indices[i],
-                            *(u8 **)(D_8011BE90 + 0x14) + ((sample_state_offset + note_indices[i]) << 5),
-                            *(u8 **)(D_8011BE90 + 0x3468) + (note_indices[i] << 8) + 0x10, ai_buf,
-                            num_samples_per_update, cmd, update_index);
+    while (i < noteCount) {
+        cmd = func_8000E750(noteIndices[i], &gAudioContext.sampleStateList[sampleStateOffset + noteIndices[i]],
+                            &gAudioContext.notes[noteIndices[i]].synthesisState, aiBuf, numSamplesPerUpdate, cmd,
+                            updateIndex);
         i++;
     }
 
-    size = num_samples_per_update * 2;
-    // A_INTERLEAVE 0x0D: interleaves 0x930/0xAD0 into 0x3B0 for the save.
-    AUDIO_CMD(cmd++, _SHIFTL(0x0D, 24, 8) | _SHIFTL(size >> 4, 16, 8) | _SHIFTL(0x3B0, 0, 16),
-              _SHIFTL(0x930, 16, 16) | _SHIFTL(0xAD0, 0, 16));
+    size = numSamplesPerUpdate * 2;
+    aInterleave_GS(cmd++, DMEM_TEMP, DMEM_LEFT_CH, DMEM_RIGHT_CH, size);
 
     if (D_80122A2C != NULL) {
-        cmd = D_80122A2C(cmd, size * 2, update_index);
+        cmd = ((Acmd * (*)(Acmd *, s32, s32)) D_80122A2C)(cmd, size * 2, updateIndex);
     }
-    aSaveBuffer_GS(cmd++, 0x3B0, ai_buf, size * 2);
+    aSaveBuffer_GS(cmd++, DMEM_TEMP, aiBuf, size * 2);
 
     return cmd;
 }
 
-// Views of the shared per-voice state structs (NoteSampleState and
-// NoteSynthesisState, defined further down this file) covering only the bytes
-// this function touches: the target envelope volumes, the surround effect
-// index, and the reverb and surround volumes.
-
-
-// Per-voice mixer input, laid out like Majora's Mask NoteSampleState
-// (include/audio/playback.h); only the fields func_8000F834 reads are named.
-
-// Per-voice mixer state, laid out like the start of Majora's Mask
-// NoteSynthesisState (include/audio/synthesis.h).
-
-Acmd *func_8000F4E0(Acmd *cmd, NoteSampleStateSurround *sample_state, NoteSynthesisStateSurround *synth_state,
-                    s32 size, s32 dmem_src, s32 flags);
-Acmd *func_8000F794(Acmd *cmd, u8 *synth_state, s32 size, u16 pitch, u16 inp_dmem, s32 resample_flags);
-Acmd *func_8000F834(Acmd *cmd, NoteSampleState *sample_state, NoteSynthesisState *synth_state,
-                    s32 num_samples_per_update, u16 dmem_src, s32 haas_effect_delay_side, s32 flags);
-Acmd *func_8000FCF0(Acmd *cmd, NoteSampleState *sample_state, NoteSynthesisState *synth_state, s32 size, s32 flags,
-                    s32 haas_effect_delay_side);
-
-#define aSetBuffer2_GS(pkt, f, i, o, c)                                            \
-    AUDIO_CMD(pkt, _SHIFTL(0x08, 24, 8) | _SHIFTL(f, 16, 8) | _SHIFTL(i, 0, 16), \
-              _SHIFTL(o, 16, 16) | _SHIFTL(c, 0, 16))
-extern NoteGS *D_8011F2F8;
-extern void *(*D_80122A28)(SampleGS *, s32, s8, s32);
-
-// Same code as Majora's Mask AudioSynth_ProcessSample (src/audio/lib/synthesis.c),
-// from an earlier revision without the wave and comb-filter paths.
-Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesisStateGS *synthState, s16 *aiBuf,
+// Same code as Majora's Mask AudioSynth_ProcessSample, from an earlier revision without the wave and comb-filter paths
+// and with stream channels (codec 5).
+Acmd *func_8000E750(u32 noteIndex, NoteSampleState *sampleState, NoteSynthesisState *synthState, s16 *aiBuf,
                     s32 numSamplesPerUpdate, Acmd *cmd, s32 updateIndex) {
-    s32 pad1[2];
-    void *reverbAddrSrc;
-    SampleGS *sample;
-    AdpcmLoopGS *loopInfo;
+    void *customSamples;
+    Sample *sample;
+    AdpcmLoop *loopInfo;
     s32 numSamplesUntilEnd;
     s32 numSamplesInThisIteration;
     s32 sampleFinished;
@@ -1106,7 +1036,6 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
     s32 gain;
     s32 frameIndex;
     s32 skipBytes;
-    void *combFilterState;
     s32 numSamplesToDecode;
     s32 numFirstFrameSamplesToIgnore;
     u8 *sampleAddr;
@@ -1116,10 +1045,8 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
     s32 sampleEndPos;
     s32 numSamplesToProcess;
     s32 dmemUncompressedAddrOffset2;
-    s32 pad2[3];
     s32 numSamplesInFirstFrame;
     s32 numTrailingSamplesToIgnore;
-    s32 pad3[3];
     s32 frameSize;
     s32 numFramesToDecode;
     s32 skipInitialSamples;
@@ -1132,30 +1059,34 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
     s32 numSamplesToLoadFirstPart;
     u16 sampleDmemBeforeResampling;
     s32 sampleAddrOffset;
-    s32 combFilterDmem;
     s32 dmemUncompressedAddrOffset1;
-    NoteGS *note;
+    Note *note;
     u32 numSamplesToLoad;
     u16 sampleDataChunkSize;
     s16 sampleDataDmemAddr;
     s16 *filter;
     s32 bookOffset;
     s32 finished;
+    s16 *streamSamples;
 
-    if (0) { func_8000CFB4((s32)&updateIndex, (s32)&sampleState); } // FAKE: address-taken args keep note/sampleState in memory like retail
     bookOffset = sampleState->bitField1.bookOffset;
     finished = sampleState->bitField0.finished;
-    note = &D_8011F2F8[noteIndex];
-    if (sampleState->tunedSample != NULL) {
+    note = &gAudioContext.notes[noteIndex];
+    if (sampleState->tunedSample == NULL) {
+        return cmd;
+    }
     flags = 0;
+    skipBytes = 0;
+    sampleDmemBeforeResampling = 0;
 
     if (sampleState->bitField0.needsInit == 1) {
         flags = 1;
         synthState->atLoopPoint = 0;
         synthState->stopLoop = 0;
-        synthState->samplePosInt = note->startSamplePos;
+        synthState->samplePosInt = note->playbackState.startSamplePos;
         synthState->samplePosFrac = 0;
-        if ((s32)note->unk_60.unk_0 == 1) {
+        // Stadium 2: a note whose envelope's first bit is set starts at its target volume instead of ramping up
+        if ((s32)note->playbackState.adsr.action.s.unused == 1) {
             synthState->curVolLeft = sampleState->targetVolLeft << 4;
             synthState->curVolRight = sampleState->targetVolRight << 4;
         } else {
@@ -1169,13 +1100,12 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
         synthState->combFilterNeedsInit = 1;
         finished = 0;
         note->sampleState.bitField0.finished = 0;
-        synthState->unk_07 = note->unk_AC;
+        synthState->unk_07 = note->playbackState.unk_7C;
     }
 
     frequencyFixedPoint = sampleState->frequencyFixedPoint;
     numParts = sampleState->bitField1.hasTwoParts + 1;
     numSamplesToLoadFixedPoint = (frequencyFixedPoint * numSamplesPerUpdate * 2) + synthState->samplePosFrac;
-    goto L_split; L_split:; // FAKE: splits the uopt block so numSamplesToLoad gets retail's spill slot
     numSamplesToLoad = numSamplesToLoadFixedPoint >> 16;
 
     if (numSamplesToLoad == 0) {
@@ -1184,24 +1114,19 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
 
     synthState->samplePosFrac = numSamplesToLoadFixedPoint & 0xFFFF;
 
-    if ((synthState->numParts == 1) && (numParts == 2)) {
-    } else if ((synthState->numParts == 2) && (numParts == 1)) {
-    } else {
-    }
-
     synthState->numParts = numParts;
 
     sample = sampleState->tunedSample->sample;
     loopInfo = sample->loop;
 
-    if (note->status != 0) {
+    if (note->playbackState.status != 0) {
         synthState->stopLoop = 1;
     }
 
-    if ((loopInfo->count == 2) && synthState->stopLoop) {
-        sampleEndPos = loopInfo->sampleEnd;
+    if ((loopInfo->header.count == 2) && synthState->stopLoop) {
+        sampleEndPos = loopInfo->header.sampleEnd;
     } else {
-        sampleEndPos = loopInfo->loopEnd;
+        sampleEndPos = loopInfo->header.loopEnd;
     }
 
     sampleAddr = sample->sampleAddr;
@@ -1217,27 +1142,29 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
             numSamplesToLoadAdj = (numSamplesToLoad & ~1) + (curPart * 2);
         } else {
             numSamplesToLoadAdj = numSamplesToLoad;
-            if (synthState) {} // FAKE
         }
 
-        if ((sample->codec == 0) || (sample->codec == 3)) {
-            if (D_8011BEA0 != sample->book->codeBook) {
+        if ((sample->codec == CODEC_ADPCM) || (sample->codec == CODEC_SMALL_ADPCM)) {
+            if (gAudioContext.adpcmCodeBook != sample->book->codeBook) {
                 u32 numEntries;
+                s32 bookKind;
 
                 switch (bookOffset) {
                     case 1:
-                        D_8011BEA0 = D_8008F28A;
+                        gAudioContext.adpcmCodeBook = &D_8008F28A[0];
+                        bookKind = PORT_ACMD_NATIVE;
                         break;
 
                     case 2:
                     case 3:
                     default:
-                        D_8011BEA0 = sample->book->codeBook;
+                        gAudioContext.adpcmCodeBook = sample->book->codeBook;
+                        bookKind = PORT_ACMD_BE;
                         break;
                 }
 
-                numEntries = 16 * sample->book->order * sample->book->numPredictors;
-                AUDIO_CMD(cmd++, _SHIFTL(0x0B, 24, 8) | _SHIFTL(numEntries, 0, 24), (unsigned int)D_8011BEA0);
+                numEntries = 16 * sample->book->header.order * sample->book->header.numPredictors;
+                aLoadADPCM_GS(cmd++, numEntries, gAudioContext.adpcmCodeBook, bookKind);
             }
         }
 
@@ -1267,8 +1194,8 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
                     numSamplesInFirstFrame = numSamplesUntilEnd;
                 }
                 numFramesToDecode = (numSamplesToDecode + 16 - 1) / 16;
-                if (loopInfo->count != 0) {
-                    if ((loopInfo->count == 2) && synthState->stopLoop) {
+                if (loopInfo->header.count != 0) {
+                    if ((loopInfo->header.count == 2) && synthState->stopLoop) {
                         sampleFinished = 1;
                     } else {
                         loopToPoint = 1;
@@ -1279,13 +1206,13 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
             }
 
             switch (sample->codec) {
-                case 0:
+                case CODEC_ADPCM:
                     frameSize = 9;
                     skipInitialSamples = 16;
                     zeroOffset = 0;
                     break;
 
-                case 3:
+                case CODEC_SMALL_ADPCM:
                     frameSize = 5;
                     skipInitialSamples = 16;
                     zeroOffset = 0;
@@ -1297,24 +1224,26 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
                     zeroOffset = 0;
                     break;
 
-                case 1:
+                case CODEC_S8:
                     frameSize = 16;
                     skipInitialSamples = 16;
                     zeroOffset = 0;
                     break;
 
                 case 4:
-                    reverbAddrSrc = (void *)0xFFFFFFFF;
+                    // Samples from a custom source (D_80122A28); (void *)-1 ends the note, NULL drops this update
+                    customSamples = (void *)(intptr_t)-1;
                     if (D_80122A28 != NULL) {
-                        reverbAddrSrc = D_80122A28(sample, numSamplesToLoadAdj, flags, noteIndex);
+                        customSamples = ((void *(*)(Sample *, s32, s8, s32))D_80122A28)(sample, numSamplesToLoadAdj,
+                                                                                         flags, noteIndex);
                     }
 
-                    if (reverbAddrSrc == (void *)0xFFFFFFFF) {
+                    if (customSamples == (void *)(intptr_t)-1) {
                         sampleFinished = 1;
-                    } else if (reverbAddrSrc == NULL) {
+                    } else if (customSamples == NULL) {
                         return cmd;
                     } else {
-                        func_8000D9C8(cmd++, 0x570, (numSamplesToLoadAdj + 16) * 2, (s32)reverbAddrSrc);
+                        func_8000D9C8(cmd++, DMEM_UNCOMPRESSED_NOTE, (numSamplesToLoadAdj + 16) * 2, customSamples);
                         flags = 0;
                         skipBytes = 0;
                         numSamplesProcessed = numSamplesToLoadAdj;
@@ -1324,7 +1253,7 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
 
                 case 2:
                 case 6:
-                    func_8000D880((u8 *)cmd++, 0x570, (numSamplesToLoadAdj + 16) * 2);
+                    func_8000D880(cmd++, DMEM_UNCOMPRESSED_NOTE, (numSamplesToLoadAdj + 16) * 2);
                     flags = 0;
                     skipBytes = 0;
                     numSamplesProcessed = numSamplesToLoadAdj;
@@ -1332,16 +1261,17 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
                     goto skip;
 
                 case 5:
-                    reverbAddrSrc = (void *)func_8000C85C((u8 *)sample, numSamplesToLoadAdj, flags, noteIndex);
+                    streamSamples = func_8000C85C(sample, numSamplesToLoadAdj, flags, noteIndex);
                     flags = 0;
                     numSamplesProcessed = numSamplesToLoadAdj;
                     dmemUncompressedAddrOffset1 = numSamplesToLoadAdj;
-                    if (reverbAddrSrc == NULL) {
-                        func_8000D880((u8 *)cmd++, 0x570, (numSamplesToLoadAdj + 16) * 2);
+                    if (streamSamples == NULL) {
+                        func_8000D880(cmd++, DMEM_UNCOMPRESSED_NOTE, (numSamplesToLoadAdj + 16) * 2);
                     } else {
-                        func_8000D9C8(cmd++, 0x570, (numSamplesToLoadAdj + 16) * 2, (u32)reverbAddrSrc & ~0xF);
+                        func_8000D9C8(cmd++, DMEM_UNCOMPRESSED_NOTE, (numSamplesToLoadAdj + 16) * 2,
+                                      (void *)((uintptr_t)streamSamples & ~0xF));
                     }
-                    skipBytes = (u32)reverbAddrSrc & 0xF;
+                    skipBytes = (uintptr_t)streamSamples & 0xF;
                     goto skip;
 
                 default:
@@ -1352,14 +1282,15 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
                 frameIndex = (synthState->samplePosInt + skipInitialSamples - numFirstFrameSamplesToIgnore) / 16;
                 sampleAddrOffset = frameIndex * frameSize;
 
-                if (sample->medium == 0) {
+                if (sample->medium == MEDIUM_RAM) {
                     samplesToLoadAddr = sampleAddr + (zeroOffset + sampleAddrOffset);
-                } else if (D_8011EBB8) {
+                } else if (gAudioContext.unk_2D28) {
                     return cmd;
-                } else if (sample->medium == 1) {
+                } else if (sample->medium == MEDIUM_UNK) {
                     return cmd;
                 } else {
-                    samplesToLoadAddr = func_80013C40((u32)(sampleAddr + (zeroOffset + sampleAddrOffset)),
+                    // PORT: a cartridge sample's address is its ROM offset
+                    samplesToLoadAddr = func_80013C40((u32)(uintptr_t)(sampleAddr + (zeroOffset + sampleAddrOffset)),
                                                       ((numFramesToDecode * frameSize) + 16 + 0xF) & ~0xF, flags,
                                                       &synthState->sampleDmaIndex, sample->medium);
                 }
@@ -1369,50 +1300,47 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
                 }
 
                 sampleDataChunkSize = ((numFramesToDecode * frameSize) + 16 + 0xF) & ~0xF;
-                sampleDataDmemAddr = 0x930 - sampleDataChunkSize;
-                sampleDataChunkAlignPad = (u32)samplesToLoadAddr & 0xF;
+                sampleDataDmemAddr = DMEM_LEFT_CH - sampleDataChunkSize;
+                sampleDataChunkAlignPad = (uintptr_t)samplesToLoadAddr & 0xF;
                 aLoadBuffer_GS(cmd++, samplesToLoadAddr - sampleDataChunkAlignPad, sampleDataDmemAddr,
-                               sampleDataChunkSize);
+                               sampleDataChunkSize, PORT_ACMD_BE);
             } else {
                 numSamplesToDecode = 0;
                 sampleDataChunkAlignPad = 0;
             }
 
             if (synthState->atLoopPoint) {
-                AUDIO_CMD(cmd++, _SHIFTL(0x0F, 24, 8), (unsigned int)sample->loop->predictorState);
+                aSetLoop_GS(cmd++, sample->loop->predictorState);
                 flags = 2;
                 synthState->atLoopPoint = 0;
             }
 
             if (numSamplesProcessed == 0) {
-                if (1) {} // FAKE
                 skipBytes = numFirstFrameSamplesToIgnore * 2;
             } else {
                 dmemUncompressedAddrOffset2 = (dmemUncompressedAddrOffset1 + 16 + 0xF) & ~0xF;
             }
 
             switch (sample->codec) {
-                case 0:
-                    sampleDataDmemAddr = 0x930 - (((numFramesToDecode * frameSize) + 16 + 0xF) & ~0xF);
-                    aSetBuffer2_GS(cmd++, 0, sampleDataDmemAddr + sampleDataChunkAlignPad,
-                                  0x570 + dmemUncompressedAddrOffset2, numSamplesToDecode * 2);
-                    AUDIO_CMD(cmd++, _SHIFTL(0x01, 24, 8) | _SHIFTL(flags, 16, 8),
-                              (unsigned int)synthState->synthesisBuffers->adpcmState);
+                case CODEC_ADPCM:
+                    sampleDataDmemAddr = DMEM_LEFT_CH - (((numFramesToDecode * frameSize) + 16 + 0xF) & ~0xF);
+                    aSetBuffer_GS(cmd++, 0, sampleDataDmemAddr + sampleDataChunkAlignPad,
+                                  DMEM_UNCOMPRESSED_NOTE + dmemUncompressedAddrOffset2, numSamplesToDecode * 2);
+                    aADPCMdec_GS(cmd++, flags, synthState->synthesisBuffers->adpcmState);
                     break;
 
-                case 3:
-                    sampleDataDmemAddr = 0x930 - (((numFramesToDecode * frameSize) + 16 + 0xF) & ~0xF);
-                    aSetBuffer2_GS(cmd++, 0, sampleDataDmemAddr + sampleDataChunkAlignPad,
-                                  0x570 + dmemUncompressedAddrOffset2, numSamplesToDecode * 2);
-                    AUDIO_CMD(cmd++, _SHIFTL(0x01, 24, 8) | _SHIFTL(flags | 4, 16, 8),
-                              (unsigned int)synthState->synthesisBuffers->adpcmState);
+                case CODEC_SMALL_ADPCM:
+                    sampleDataDmemAddr = DMEM_LEFT_CH - (((numFramesToDecode * frameSize) + 16 + 0xF) & ~0xF);
+                    aSetBuffer_GS(cmd++, 0, sampleDataDmemAddr + sampleDataChunkAlignPad,
+                                  DMEM_UNCOMPRESSED_NOTE + dmemUncompressedAddrOffset2, numSamplesToDecode * 2);
+                    aADPCMdec_GS(cmd++, flags | 4, synthState->synthesisBuffers->adpcmState);
                     break;
 
-                case 1:
-                    sampleDataDmemAddr = 0x930 - (((numFramesToDecode * frameSize) + 16 + 0xF) & ~0xF);
+                case CODEC_S8:
+                    sampleDataDmemAddr = DMEM_LEFT_CH - (((numFramesToDecode * frameSize) + 16 + 0xF) & ~0xF);
                     func_8000D8D8(cmd++, 0, sampleDataDmemAddr + sampleDataChunkAlignPad,
-                                  0x570 + dmemUncompressedAddrOffset2, numSamplesToDecode * 2);
-                    func_8000DA2C((u8 *)cmd++, flags, (s32)synthState->synthesisBuffers->adpcmState);
+                                  DMEM_UNCOMPRESSED_NOTE + dmemUncompressedAddrOffset2, numSamplesToDecode * 2);
+                    func_8000DA2C(cmd++, flags, synthState->synthesisBuffers->adpcmState);
                     break;
 
                 case 7:
@@ -1421,8 +1349,9 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
             }
 
             if (numSamplesProcessed != 0) {
-                aDMEMMove_GS(cmd++, 0x570 + dmemUncompressedAddrOffset2 + (numFirstFrameSamplesToIgnore * 2),
-                             0x570 + dmemUncompressedAddrOffset1,
+                aDMEMMove_GS(cmd++,
+                             DMEM_UNCOMPRESSED_NOTE + dmemUncompressedAddrOffset2 + (numFirstFrameSamplesToIgnore * 2),
+                             DMEM_UNCOMPRESSED_NOTE + dmemUncompressedAddrOffset1,
                              (numSamplesToDecode + numSamplesInFirstFrame - numTrailingSamplesToIgnore) * 2);
             }
 
@@ -1453,7 +1382,7 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
 
         skip:
             if (sampleFinished) {
-                func_8000D880((u8 *)cmd++, 0x570 + dmemUncompressedAddrOffset1,
+                func_8000D880(cmd++, DMEM_UNCOMPRESSED_NOTE + dmemUncompressedAddrOffset1,
                               (numSamplesToLoadAdj - numSamplesProcessed) * 2);
                 finished = 1;
                 note->sampleState.bitField0.finished = 1;
@@ -1461,7 +1390,7 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
                 break;
             } else if (loopToPoint) {
                 synthState->atLoopPoint = 1;
-                synthState->samplePosInt = loopInfo->start;
+                synthState->samplePosInt = loopInfo->header.start;
             } else {
                 synthState->samplePosInt += numSamplesToProcess;
             }
@@ -1469,24 +1398,25 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
 
         switch (numParts) {
             case 1:
-                sampleDmemBeforeResampling = 0x570 + skipBytes;
+                sampleDmemBeforeResampling = DMEM_UNCOMPRESSED_NOTE + skipBytes;
                 break;
 
             case 2:
                 switch (curPart) {
                     case 0:
-                        func_8000D968(cmd++, 0x570 + skipBytes, 0x3D0, ((numSamplesToLoadAdj / 2) + 7) & ~7);
+                        func_8000D968(cmd++, DMEM_UNCOMPRESSED_NOTE + skipBytes, DMEM_WET_TEMP,
+                                      ((numSamplesToLoadAdj / 2) + 7) & ~7);
                         numSamplesToLoadFirstPart = numSamplesToLoadAdj;
-                        sampleDmemBeforeResampling = 0x3D0;
+                        sampleDmemBeforeResampling = DMEM_WET_TEMP;
                         if (finished) {
-                            func_8000D880((u8 *)cmd++, sampleDmemBeforeResampling + numSamplesToLoadFirstPart,
+                            func_8000D880(cmd++, sampleDmemBeforeResampling + numSamplesToLoadFirstPart,
                                           numSamplesToLoadAdj + 16);
                         }
                         break;
 
                     case 1:
-                        func_8000D968(cmd++, 0x570 + skipBytes, 0x3D0 + numSamplesToLoadFirstPart,
-                                      ((numSamplesToLoadAdj / 2) + 7) & ~7);
+                        func_8000D968(cmd++, DMEM_UNCOMPRESSED_NOTE + skipBytes,
+                                      DMEM_WET_TEMP + numSamplesToLoadFirstPart, ((numSamplesToLoadAdj / 2) + 7) & ~7);
                         break;
 
                     default:
@@ -1508,11 +1438,11 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
         flags = 1;
     }
 
-    cmd = func_8000F794(cmd, (u8 *)synthState, numSamplesPerUpdate * 2, frequencyFixedPoint,
-                        sampleDmemBeforeResampling, flags);
+    cmd = func_8000F794(cmd, synthState, numSamplesPerUpdate * 2, frequencyFixedPoint, sampleDmemBeforeResampling,
+                        flags);
 
     if (bookOffset == 3) {
-        func_8000DA7C(cmd++, 0x3B0, 0x3B0, numSamplesPerUpdate * 2, 0);
+        func_8000DA7C(cmd++, DMEM_TEMP, DMEM_TEMP, numSamplesPerUpdate * 2, 0);
     }
 
     gain = sampleState->gain;
@@ -1520,13 +1450,13 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
         if (gain < 0x10) {
             gain = 0x10;
         }
-        func_8000DA48((u32 *)cmd++, gain, 0x3B0, 0, (numSamplesPerUpdate + 16) * 2);
+        func_8000DA48(cmd++, gain, DMEM_TEMP, 0, (numSamplesPerUpdate + 16) * 2);
     }
 
     filter = sampleState->filter;
-    if (filter != 0) {
-        func_8000DB0C((u8 *)cmd++, numSamplesPerUpdate * 2, (s32)filter);
-        func_8000DAE8((u8 *)cmd++, flags, 0x3B0, (s32)synthState->synthesisBuffers->filterState);
+    if (filter != NULL) {
+        func_8000DB0C(cmd++, numSamplesPerUpdate * 2, filter);
+        func_8000DAE8(cmd++, flags, DMEM_TEMP, synthState->synthesisBuffers->filterState);
     }
 
     if ((sampleState->haasEffectLeftDelaySize != 0) || (synthState->prevHaasEffectLeftDelaySize != 0)) {
@@ -1537,231 +1467,192 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
         haasEffectDelaySide = 0;
     }
 
-    if (D_8011EABE == 4) {
+    if (gAudioContext.soundMode == 4) {
         if (sampleState->surroundEffectIndex != 0xFF) {
-            cmd = func_8000F4E0(cmd, (NoteSampleStateSurround *)sampleState,
-                                (NoteSynthesisStateSurround *)synthState, numSamplesPerUpdate, 0x3B0, flags);
+            cmd = func_8000F4E0(cmd, sampleState, synthState, numSamplesPerUpdate, DMEM_TEMP, flags);
         }
     }
 
-    cmd = func_8000F834(cmd, (NoteSampleState *)sampleState, (NoteSynthesisState *)synthState, numSamplesPerUpdate,
-                        0x3B0, haasEffectDelaySide, flags);
+    cmd = func_8000F834(cmd, sampleState, synthState, numSamplesPerUpdate, DMEM_TEMP, haasEffectDelaySide, flags);
 
     if (sampleState->bitField1.useHaasEffect) {
         if (!(flags & 1)) {
             flags = 0;
         }
-        cmd = func_8000FCF0(cmd, (NoteSampleState *)sampleState, (NoteSynthesisState *)synthState,
-                            numSamplesPerUpdate * 2, flags, haasEffectDelaySide);
+        cmd = func_8000FCF0(cmd, sampleState, synthState, numSamplesPerUpdate * 2, flags, haasEffectDelaySide);
     }
 
-    }
     return cmd;
 }
 
-/* mkdraft:func_8000F4E0 begin */
+// Same code as Majora's Mask AudioSynth_ApplySurroundEffect.
+Acmd *func_8000F4E0(Acmd *cmd, NoteSampleState *sampleState, NoteSynthesisState *synthState, s32 numSamplesPerUpdate,
+                    s32 haasDmem, s32 flags) {
+    s32 wetGain;
+    u16 dryGain;
+    s32 dmem = DMEM_SURROUND_TEMP;
+    s32 size = numSamplesPerUpdate * 2;
+    f32 decayGain;
 
-
-// Same code as Majora's Mask AudioSynth_ApplySurroundEffect
-// (src/audio/lib/synthesis.c).
-
-
-Acmd *func_8000F4E0(Acmd *cmd, NoteSampleStateSurround *sample_state, NoteSynthesisStateSurround *synth_state,
-                    s32 size, s32 dmem_src, s32 flags)
-{
-    s32 wet_gain;
-    u16 dry_gain;
-    // DMEM address of the surround-effect work buffer, DMEM_SURROUND_TEMP in
-    // Majora's Mask. Declared s64: with s32 the address arithmetic around the
-    // save command differs from retail (differ score 3319).
-    s64 dmem = 0x4B0;
-    s32 count = size * 2;
-    f32 decay_gain;
-
-    func_8000D91C(cmd++, dmem_src, 0x5B0, count);
-    dry_gain = synth_state->surroundVolume;
+    func_8000D91C(cmd++, haasDmem, DMEM_HAAS_TEMP, size);
+    dryGain = synthState->surroundEffectGain;
 
     if (flags == 1) {
-        AUDIO_CMD(cmd++, 0x020004B0, 0x100);
-        synth_state->surroundVolume = 0;
+        aClearBuffer_GS(cmd++, dmem, sizeof(synthState->synthesisBuffers->combFilterState));
+        synthState->surroundEffectGain = 0;
     } else {
-        wet_gain = (dry_gain * synth_state->curReverbVol) >> 7;
-        aLoadBuffer_GS(cmd++, (u8 *)synth_state->unk_10 + 0xE0, dmem, 0x100);
-        aMix_GS(cmd++, count >> 4, dry_gain, dmem, 0x930);
-        aMix_GS(cmd++, count >> 4, dry_gain ^ 0xFFFF, dmem, 0xAD0);
-        aMix_GS(cmd++, count >> 4, wet_gain, dmem, 0xC70);
-        aMix_GS(cmd++, count >> 4, wet_gain ^ 0xFFFF, dmem, 0xE10);
+        wetGain = (dryGain * synthState->curReverbVol) >> 7;
+        aLoadBuffer_GS(cmd++, synthState->synthesisBuffers->combFilterState, dmem,
+                       sizeof(synthState->synthesisBuffers->combFilterState), PORT_ACMD_NATIVE);
+        aMix_GS(cmd++, size >> 4, dryGain, dmem, DMEM_LEFT_CH);
+        aMix_GS(cmd++, size >> 4, dryGain ^ 0xFFFF, dmem, DMEM_RIGHT_CH);
+        aMix_GS(cmd++, size >> 4, wetGain, dmem, DMEM_WET_LEFT_CH);
+        aMix_GS(cmd++, size >> 4, wetGain ^ 0xFFFF, dmem, DMEM_WET_RIGHT_CH);
     }
 
-    // aSaveBuffer_GS packs the DMEM address into the low 16 bits of w0, which the
-    // outer cast provides. Narrowing count as well is what keeps IDO's temporary
-    // pool in retail order: without the inner cast the destination and the two
-    // lhu loads of the following block swap t8/t9 (differ score 55).
-    aSaveBuffer_GS(cmd++, (u16)(dmem + (u16)count), (u8 *)synth_state->unk_10 + 0xE0, 0x100);
+    aSaveBuffer_GS(cmd++, (u16)(dmem + (u16)size), synthState->synthesisBuffers->combFilterState,
+                   sizeof(synthState->synthesisBuffers->combFilterState));
 
-    decay_gain = (sample_state->targetVolLeft + sample_state->targetVolRight) * (1.0f / 8192.0f);
-    if (decay_gain > 1.0f) {
-        decay_gain = 1.0f;
+    decayGain = (sampleState->targetVolLeft + sampleState->targetVolRight) * (1.0f / 8192.0f);
+    if (decayGain > 1.0f) {
+        decayGain = 1.0f;
     }
-    decay_gain = decay_gain * D_8008F904[0 - sample_state->surroundEffectIndex];
-    synth_state->surroundVolume = (decay_gain * 32767.0f + synth_state->surroundVolume) / 2;
+    decayGain = decayGain * D_8008F904[0 - sampleState->surroundEffectIndex];
+    synthState->surroundEffectGain = (decayGain * 32767.0f + synthState->surroundEffectGain) / 2;
 
-    func_8000D91C(cmd++, 0x5B0, dmem_src, count);
+    func_8000D91C(cmd++, DMEM_HAAS_TEMP, haasDmem, size);
     return cmd;
 }
-/* mkdraft:func_8000F4E0 end */
 
-// Same code as Majora's Mask AudioSynth_FinalResample (src/audio/lib/synthesis.c).
-Acmd *func_8000F794(Acmd *cmd, u8 *synth_state, s32 size, u16 pitch, u16 inp_dmem, s32 resample_flags)
-{
+// Same code as Majora's Mask AudioSynth_FinalResample.
+Acmd *func_8000F794(Acmd *cmd, NoteSynthesisState *synthState, s32 size, u16 pitch, u16 inpDmem, s32 resampleFlags) {
     if (pitch == 0) {
-        func_8000D880((u8 *)cmd++, 0x3B0, size);
+        func_8000D880(cmd++, DMEM_TEMP, size);
     } else {
-        aSetBuffer_GS(cmd++, 0, inp_dmem, 0x3B0, size);
-        aResample_GS(cmd++, resample_flags, pitch, *(u8 **)(synth_state + 0x10) + 0x20);
+        aSetBuffer_GS(cmd++, 0, inpDmem, DMEM_TEMP, size);
+        aResample_GS(cmd++, resampleFlags, pitch, synthState->synthesisBuffers->finalResampleState);
     }
     return cmd;
 }
 
+// Same code as Majora's Mask AudioSynth_ProcessEnvelope. Sound mode 4 selects the per-voice pan table D_8008F708;
+// D_8008FA50/D_8008FA54/D_8008FA58 are the left-delay, right-delay, and default envelope mixer DMEM destination words,
+// and D_8008FA4C is the envelope mixer opcode word.
+Acmd *func_8000F834(Acmd *cmd, NoteSampleState *sampleState, NoteSynthesisState *synthState, s32 numSamplesPerUpdate,
+                    u16 dmemSrc, s32 haasEffectDelaySide, s32 flags) {
+    u32 dmemDests;
+    u16 curVolLeft;
+    u16 targetVolLeft;
+    s32 curReverbVol;
+    u16 curVolRight;
+    s16 targetReverbVol;
+    s16 rampLeft;
+    s16 rampRight;
+    s16 rampReverb;
+    s16 curReverbVolAndFlags;
+    u16 targetVolRight;
+    f32 defaultPanVolume;
 
-// Same code as Majora's Mask AudioSynth_ProcessEnvelope (src/audio/lib/synthesis.c).
-// D_8011EABE is the sound mode (4 selects the per-voice pan table D_8008F708);
-// D_8008FA50/D_8008FA54/D_8008FA58 are the left-delay, right-delay, and default
-// envelope-mixer DMEM destination words, and D_8008FA4C is the envelope-mixer
-// opcode word.
-Acmd *func_8000F834(Acmd *cmd, NoteSampleState *sample_state, NoteSynthesisState *synth_state,
-                    s32 num_samples_per_update, u16 dmem_src, s32 haas_effect_delay_side, s32 flags)
-{
-    u32 dmem_dests;
-    u16 cur_vol_left;
-    u16 target_vol_left;
-    s32 cur_reverb_vol;
-    u16 cur_vol_right;
-    s16 target_reverb_vol;
-    s16 ramp_left;
-    s16 ramp_right;
-    s16 ramp_reverb;
-    s16 cur_reverb_vol_and_flags;
-    u16 target_vol_right;
-    f32 default_pan_volume;
-    s32 pad; // FAKE: unused stack slot, also in the Majora's Mask twin; removing it gives diff score 194.
+    targetReverbVol = sampleState->targetReverbVol;
 
-    target_reverb_vol = sample_state->targetReverbVol;
+    curVolLeft = synthState->curVolLeft;
+    curVolRight = synthState->curVolRight;
 
-    cur_vol_left = synth_state->curVolLeft;
-    cur_vol_right = synth_state->curVolRight;
+    targetVolLeft = sampleState->targetVolLeft;
+    targetVolLeft <<= 4;
+    targetVolRight = sampleState->targetVolRight;
+    targetVolRight <<= 4;
 
-    target_vol_left = sample_state->targetVolLeft;
-    target_vol_left <<= 4;
-    target_vol_right = sample_state->targetVolRight;
-    target_vol_right <<= 4;
-
-    if ((D_8011EABE == 4) && (sample_state->surroundEffectIndex != 0xFF)) {
-        default_pan_volume = D_8008F708[sample_state->surroundEffectIndex];
-        target_vol_left *= default_pan_volume;
-        target_vol_right *= default_pan_volume;
+    if ((gAudioContext.soundMode == 4) && (sampleState->surroundEffectIndex != 0xFF)) {
+        defaultPanVolume = D_8008F708[sampleState->surroundEffectIndex];
+        targetVolLeft *= defaultPanVolume;
+        targetVolRight *= defaultPanVolume;
     }
 
-    if (target_vol_left != cur_vol_left) {
-        ramp_left = (target_vol_left - cur_vol_left) / (num_samples_per_update >> 3);
+    if (targetVolLeft != curVolLeft) {
+        rampLeft = (targetVolLeft - curVolLeft) / (numSamplesPerUpdate >> 3);
     } else {
-        ramp_left = 0;
+        rampLeft = 0;
     }
 
-    if (target_vol_right != cur_vol_right) {
-        ramp_right = (target_vol_right - cur_vol_right) / (num_samples_per_update >> 3);
+    if (targetVolRight != curVolRight) {
+        rampRight = (targetVolRight - curVolRight) / (numSamplesPerUpdate >> 3);
     } else {
-        ramp_right = 0;
+        rampRight = 0;
     }
 
-    cur_reverb_vol_and_flags = synth_state->curReverbVol;
-    cur_reverb_vol = cur_reverb_vol_and_flags & 0x7F;
+    curReverbVolAndFlags = synthState->curReverbVol;
+    curReverbVol = curReverbVolAndFlags & 0x7F;
 
-    if (cur_reverb_vol_and_flags != target_reverb_vol) {
-        ramp_reverb = (((target_reverb_vol & 0x7F) - cur_reverb_vol) << 9) / (num_samples_per_update >> 3);
-        synth_state->curReverbVol = target_reverb_vol;
+    if (curReverbVolAndFlags != targetReverbVol) {
+        rampReverb = (((targetReverbVol & 0x7F) - curReverbVol) << 9) / (numSamplesPerUpdate >> 3);
+        synthState->curReverbVol = targetReverbVol;
     } else {
-        ramp_reverb = 0;
+        rampReverb = 0;
     }
 
-    synth_state->curVolLeft = cur_vol_left + (ramp_left * (num_samples_per_update >> 3));
-    synth_state->curVolRight = cur_vol_right + (ramp_right * (num_samples_per_update >> 3));
+    synthState->curVolLeft = curVolLeft + (rampLeft * (numSamplesPerUpdate >> 3));
+    synthState->curVolRight = curVolRight + (rampRight * (numSamplesPerUpdate >> 3));
 
-    if (sample_state->bitField1.useHaasEffect) {
-        func_8000D880((u8 *)cmd++, 0x5B0, 416);
-        func_8000D98C(cmd++, cur_reverb_vol * 2, ramp_reverb, ramp_left, ramp_right);
-        func_8000D9F8(cmd++, cur_vol_left, cur_vol_right);
+    if (sampleState->bitField1.useHaasEffect) {
+        func_8000D880(cmd++, DMEM_HAAS_TEMP, DMEM_1CH_SIZE);
+        func_8000D98C(cmd++, curReverbVol * 2, rampReverb, rampLeft, rampRight);
+        func_8000D9F8(cmd++, curVolLeft, curVolRight);
 
-        switch (haas_effect_delay_side) {
+        switch (haasEffectDelaySide) {
             case 1:
                 // Store the left dry channel in a temp space to be delayed
-                dmem_dests = D_8008FA50;
+                dmemDests = D_8008FA50;
                 break;
 
             case 2:
                 // Store the right dry channel in a temp space to be delayed
-                dmem_dests = D_8008FA54;
+                dmemDests = D_8008FA54;
                 break;
 
             default:
-                dmem_dests = D_8008FA58;
+                dmemDests = D_8008FA58;
                 break;
         }
     } else {
-        aEnvSetup1_GS(cmd++, cur_reverb_vol * 2, ramp_reverb, ramp_left, ramp_right);
-        aEnvSetup2_GS(cmd++, cur_vol_left, cur_vol_right);
-        dmem_dests = D_8008FA58;
+        aEnvSetup1_GS(cmd++, curReverbVol * 2, rampReverb, rampLeft, rampRight);
+        aEnvSetup2_GS(cmd++, curVolLeft, curVolRight);
+        dmemDests = D_8008FA58;
     }
 
-    aEnvMixer_GS(cmd++, dmem_src, num_samples_per_update, (cur_reverb_vol_and_flags & 0x80) >> 7,
-                 sample_state->bitField0.strongReverbRight, sample_state->bitField0.strongReverbLeft,
-                 sample_state->bitField0.strongRight, sample_state->bitField0.strongLeft, dmem_dests, D_8008FA4C);
+    aEnvMixer_GS(cmd++, dmemSrc, numSamplesPerUpdate, (curReverbVolAndFlags & 0x80) >> 7,
+                 sampleState->bitField0.strongReverbRight, sampleState->bitField0.strongReverbLeft,
+                 sampleState->bitField0.strongRight, sampleState->bitField0.strongLeft, dmemDests, D_8008FA4C);
 
     return cmd;
 }
 
-// A_CLEARBUFF 0x02, A_ADDMIXER 0x04 and A_RESAMPLE_ZOH 0x06 encoders, following
-// Majora's Mask include/PR/abi.h aClearBuffer, aAddMixer and aResampleZoh.
-#define aClearBuffer_GS(pkt, d, c) AUDIO_CMD(pkt, _SHIFTL(0x02, 24, 8) | _SHIFTL(d, 0, 24), (unsigned int)(c))
-#define aAddMixer_GS(pkt, count, dmemi, dmemo, a4)                                         \
-    AUDIO_CMD(pkt, _SHIFTL(0x04, 24, 8) | _SHIFTL((count) >> 4, 16, 8) | _SHIFTL(a4, 0, 16), \
-              _SHIFTL(dmemi, 16, 16) | _SHIFTL(dmemo, 0, 16))
-#define aResampleZoh_GS(pkt, pitch, pitch_accu) \
-    AUDIO_CMD(pkt, _SHIFTL(0x06, 24, 8) | _SHIFTL(pitch, 0, 16), _SHIFTL(pitch_accu, 0, 16))
-#define ALIGN16(val) (((val) + 0xF) & ~0xF)
-#define ALIGN64(val) (((val) + 0x3F) & ~0x3F)
-
-// Close to Majora's Mask AudioSynth_ApplyHaasEffect (src/audio/lib/synthesis.c);
-// GS clears the delay area with A_CLEARBUFF on the A_INIT path even when the
-// delay size is 0. Delay sizes: sample state bytes 3 (left) and 4 (right);
-// previous sizes: synthesis state bytes 2 (left) and 3 (right). The delay
-// state buffer is at synthesis buffers + 0xA0. DMEM: 0x930 left channel,
-// 0xAD0 right channel, 0x5B0 Haas temp, 0x3B0 temp.
-Acmd *func_8000FCF0(Acmd *cmd, NoteSampleState *sample_state, NoteSynthesisState *synth_state, s32 size, s32 flags,
-                    s32 haas_effect_delay_side)
-{
-    u16 dmem_dest;
+// Close to Majora's Mask AudioSynth_ApplyHaasEffect; Stadium 2 clears the delay area with A_CLEARBUFF on the A_INIT
+// path even when the delay size is 0.
+Acmd *func_8000FCF0(Acmd *cmd, NoteSampleState *sampleState, NoteSynthesisState *synthState, s32 size, s32 flags,
+                    s32 haasEffectDelaySide) {
+    u16 dmemDest;
     u16 pitch;
-    u8 prev_haas_effect_delay_size;
-    u8 haas_effect_delay_size;
+    u8 prevHaasEffectDelaySize;
+    u8 haasEffectDelaySize;
 
-    switch (haas_effect_delay_side) {
+    switch (haasEffectDelaySide) {
         case 1:
             // Delay the sample on the left channel
-            dmem_dest = 0x930;
-            haas_effect_delay_size = sample_state->unk_02[1];
-            prev_haas_effect_delay_size = synth_state->unk_00[2];
-            synth_state->unk_00[3] = 0;
-            synth_state->unk_00[2] = haas_effect_delay_size;
+            dmemDest = DMEM_LEFT_CH;
+            haasEffectDelaySize = sampleState->haasEffectLeftDelaySize;
+            prevHaasEffectDelaySize = synthState->prevHaasEffectLeftDelaySize;
+            synthState->prevHaasEffectRightDelaySize = 0;
+            synthState->prevHaasEffectLeftDelaySize = haasEffectDelaySize;
             break;
 
         case 2:
             // Delay the sample on the right channel
-            dmem_dest = 0xAD0;
-            haas_effect_delay_size = sample_state->unk_02[2];
-            prev_haas_effect_delay_size = synth_state->unk_00[3];
-            synth_state->unk_00[3] = haas_effect_delay_size;
-            synth_state->unk_00[2] = 0;
+            dmemDest = DMEM_RIGHT_CH;
+            haasEffectDelaySize = sampleState->haasEffectRightDelaySize;
+            prevHaasEffectDelaySize = synthState->prevHaasEffectRightDelaySize;
+            synthState->prevHaasEffectRightDelaySize = haasEffectDelaySize;
+            synthState->prevHaasEffectLeftDelaySize = 0;
             break;
 
         default:
@@ -1770,34 +1661,36 @@ Acmd *func_8000FCF0(Acmd *cmd, NoteSampleState *sample_state, NoteSynthesisState
 
     if (flags != 1) {
         // Slightly adjust the sample rate in order to fit a change in sample delay
-        if (haas_effect_delay_size != prev_haas_effect_delay_size) {
-            pitch = (((size << 15) / 2) - 1) / ((size + haas_effect_delay_size - prev_haas_effect_delay_size - 2) / 2);
-            aSetBuffer_GS(cmd++, 0, 0x5B0, 0x3B0, size + haas_effect_delay_size - prev_haas_effect_delay_size);
+        if (haasEffectDelaySize != prevHaasEffectDelaySize) {
+            pitch = (((size << 15) / 2) - 1) / ((size + haasEffectDelaySize - prevHaasEffectDelaySize - 2) / 2);
+            aSetBuffer_GS(cmd++, 0, DMEM_HAAS_TEMP, DMEM_TEMP, size + haasEffectDelaySize - prevHaasEffectDelaySize);
             aResampleZoh_GS(cmd++, pitch, 0);
         } else {
-            aDMEMMove_GS(cmd++, 0x5B0, 0x3B0, size);
+            aDMEMMove_GS(cmd++, DMEM_HAAS_TEMP, DMEM_TEMP, size);
         }
 
-        if (prev_haas_effect_delay_size != 0) {
-            aLoadBuffer_GS(cmd++, (u8 *)synth_state->unk_10 + 0xA0, 0x5B0, ALIGN16(prev_haas_effect_delay_size));
-            aDMEMMove_GS(cmd++, 0x3B0, 0x5B0 + prev_haas_effect_delay_size,
-                         size + haas_effect_delay_size - prev_haas_effect_delay_size);
+        if (prevHaasEffectDelaySize != 0) {
+            aLoadBuffer_GS(cmd++, synthState->synthesisBuffers->haasEffectDelayState, DMEM_HAAS_TEMP,
+                           ALIGN16(prevHaasEffectDelaySize), PORT_ACMD_NATIVE);
+            aDMEMMove_GS(cmd++, DMEM_TEMP, DMEM_HAAS_TEMP + prevHaasEffectDelaySize,
+                         size + haasEffectDelaySize - prevHaasEffectDelaySize);
         } else {
-            aDMEMMove_GS(cmd++, 0x3B0, 0x5B0, size + haas_effect_delay_size);
+            aDMEMMove_GS(cmd++, DMEM_TEMP, DMEM_HAAS_TEMP, size + haasEffectDelaySize);
         }
     } else {
         // Just apply a delay directly
-        aDMEMMove_GS(cmd++, 0x5B0, 0x3B0, size);
-        aClearBuffer_GS(cmd++, 0x5B0, haas_effect_delay_size);
-        aDMEMMove_GS(cmd++, 0x3B0, 0x5B0 + haas_effect_delay_size, size);
+        aDMEMMove_GS(cmd++, DMEM_HAAS_TEMP, DMEM_TEMP, size);
+        aClearBuffer_GS(cmd++, DMEM_HAAS_TEMP, haasEffectDelaySize);
+        aDMEMMove_GS(cmd++, DMEM_TEMP, DMEM_HAAS_TEMP + haasEffectDelaySize, size);
     }
 
-    if (haas_effect_delay_size) {
+    if (haasEffectDelaySize) {
         // Save excess samples for the next update
-        aSaveBuffer_GS(cmd++, 0x5B0 + size, (u8 *)synth_state->unk_10 + 0xA0, ALIGN16(haas_effect_delay_size));
+        aSaveBuffer_GS(cmd++, DMEM_HAAS_TEMP + size, synthState->synthesisBuffers->haasEffectDelayState,
+                       ALIGN16(haasEffectDelaySize));
     }
 
-    aAddMixer_GS(cmd++, ALIGN64(size), 0x5B0, dmem_dest, 0x7FFF);
+    aAddMixer_GS(cmd++, ALIGN64(size), DMEM_HAAS_TEMP, dmemDest, 0x7FFF);
 
     return cmd;
 }

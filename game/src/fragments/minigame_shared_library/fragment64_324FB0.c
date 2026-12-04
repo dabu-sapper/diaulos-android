@@ -188,17 +188,19 @@ void func_87F0277C(void *arg0) {
 }
 
 s32 func_87F02800(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
-    MinigameMarkerRecord *record; // PORT: typed (was the slot's data read at N64 offsets)
+    MinigameModelSlot *slot;
+    MinigamePlayerBadge *badge;
 
     if (arg0 == 2) {
-        record = ((MinigameModelSlot *)arg1->unk_000.unk_14)->data;
-        arg1->unk_024.x = record->offset.x;
-        arg1->unk_024.y = record->offset.y;
-        arg1->unk_024.z = record->offset.z;
-        if (record->follow != NULL) {
-            arg1->unk_024.x += record->follow->unk_024.x;
-            arg1->unk_024.y += record->follow->unk_024.y;
-            arg1->unk_024.z += record->follow->unk_024.z;
+        slot = (MinigameModelSlot *)arg1->unk_000.unk_14;
+        badge = slot->data;
+        arg1->unk_024.x = badge->offset.x;
+        arg1->unk_024.y = badge->offset.y;
+        arg1->unk_024.z = badge->offset.z;
+        if (badge->anchor != NULL) {
+            arg1->unk_024.x += badge->anchor->unk_024.x;
+            arg1->unk_024.y += badge->anchor->unk_024.y;
+            arg1->unk_024.z += badge->anchor->unk_024.z;
         }
     }
     return 1;
@@ -217,29 +219,23 @@ extern void func_8003CD84(void);
 
 s32 func_87F02878(s32 arg0, s32 arg1) {
     S1_unk_D_86002F58_004_000 *context;
-    void *record;
-    u8 *tex;
-    u8 index;
+    MinigameModelSlot *slot;
+    MinigamePlayerBadge *badge;
     s32 palette;
-    u8 *texture;
-    Gfx *gfx;
 
     context = D_8009491C;
     if (arg0 == 5) {
-        record = context->unk_000.unk_14;
-        if (!(((MinigameModelSlot *)record)->flags & 0x10000000)) {
-            tex = (u8 *)((MinigameModelSlot *)record)->data;
-            index = ((MinigameMarkerRecord *)tex)->index;
-            if (((MinigameMarkerRecord *)tex)->humanMask & (1 << index)) {
-                palette = *(s32 *)((u8 *)D_87F0F650 + index * 4);
+        slot = (MinigameModelSlot *)context->unk_000.unk_14;
+        if (!(slot->flags & 0x10000000)) {
+            badge = slot->data;
+            if (badge->human & (1 << badge->player)) {
+                palette = D_87F0F650[badge->player];
             } else {
-                palette = D_87F0F640[index];
+                palette = D_87F0F640[badge->player];
             }
-            texture = func_8004CA60(func_8004C990(0x1B2, palette));
             gDPPipeSync(D_800D0510++);
-            gSPSegment(D_800D0510++, 0xF, texture); // PORT: was a hand-built G_MOVEWORD with the pointer in an s32 word
-            gDPSetEnvColor(D_800D0510++, ((MinigameMarkerRecord *)tex)->color[0], ((MinigameMarkerRecord *)tex)->color[1],
-                           ((MinigameMarkerRecord *)tex)->color[2], ((MinigameMarkerRecord *)tex)->color[3]);
+            gSPSegment(D_800D0510++, 0xF, func_8004CA60(func_8004C990(0x1B2, palette)));
+            gDPSetEnvColor(D_800D0510++, badge->color[0], badge->color[1], badge->color[2], badge->color[3]);
             gSPDisplayList(D_800D0510++, D_87F0F6C0);
             GeoRender_ApplyMaterialState();
         }
@@ -248,7 +244,7 @@ s32 func_87F02878(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_87F02878 end */
 
-void func_87F029B8(MinigameMarkers *arg0, u8 arg1) { // PORT: arg0 is the markers (was s32)
+void func_87F029B8(MinigamePlayerBadgePool *arg0, u8 arg1) {
     func_87F029EC(&D_87F119C0, arg0, arg1);
 }
 
@@ -261,17 +257,14 @@ extern void func_80037E3C(void *, s32 (*)(s32, u8 *), void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 
-// Sets up the four player markers (texture file 0x1B2, whose entries 1-5 hold the COM and 1P-4P badges).
-// PORT: typed with host structs (were N64 offsets): slots are MinigameModelSlot, records MinigameMarkerRecord.
-void func_87F029EC(void *arg0, MinigameMarkers *arg1, u8 arg2) {
-    void *pool;
+void func_87F029EC(void *arg0, MinigamePlayerBadgePool *arg1, u8 arg2) {
+    S1_MemoryBlock *pool;
     MinigameModelSlot *object;
-    S1_unk_D_86002F58_004_000 *model;
     s32 i;
 
     pool = MainPool_AllocState(main_pool_get_available(), 0);
     arg1->slots = MainPool_AllocAligned(pool, 4 * sizeof(MinigameModelSlot), 4);
-    arg1->records = MainPool_AllocAligned(pool, 4 * sizeof(MinigameMarkerRecord), 4);
+    arg1->badges = MainPool_AllocAligned(pool, 4 * sizeof(MinigamePlayerBadge), 4);
     arg1->geo = process_geo_layout(pool, D_87F0F728);
     MainPool_FinalizeAllocation(pool);
     func_8004C8C0(434);
@@ -279,23 +272,21 @@ void func_87F029EC(void *arg0, MinigameMarkers *arg1, u8 arg2) {
     for (i = 0; i != 4; i++) {
         object = func_87F025B8(&arg1->pool, NULL);
         if (object != NULL) {
-            model = &object->model;
-            func_80037E3C(model, func_87F02800, object);
-            object->data = &arg1->records[i];
-            func_8003F1DC(model);
-            func_8003F114((u8 *)model, 0, -1, arg1->geo);
-            object->model.unk_000.unk_02 |= 8; // slot + 0x26
+            func_80037E3C(&object->model, func_87F02800, object);
+            object->data = &arg1->badges[i];
+            func_8003F1DC(&object->model);
+            func_8003F114((u8 *)&object->model, 0, -1, arg1->geo);
+            object->model.unk_000.unk_02 |= 8;
         }
     }
     for (i = 0; i < 4; i++) {
-        MinigameMarkerRecord *record = &arg1->records[i];
-        record->color[0] = 0xFF;
-        record->color[1] = 0xFF;
-        record->color[2] = 0xFF;
-        record->color[3] = 0xFF;
-        record->humanMask = arg2 & (1 << i);
-        record->index = i;
-        record->follow = NULL;
-        Vec3f_SetComponentsDuplicate(&record->offset, 0.0f, 0.0f, 0.0f);
+        arg1->badges[i].color[0] = 0xFF;
+        arg1->badges[i].color[1] = 0xFF;
+        arg1->badges[i].color[2] = 0xFF;
+        arg1->badges[i].color[3] = 0xFF;
+        arg1->badges[i].human = arg2 & (1 << i);
+        arg1->badges[i].player = i;
+        arg1->badges[i].anchor = NULL;
+        Vec3f_SetComponentsDuplicate(&arg1->badges[i].offset, 0.0f, 0.0f, 0.0f);
     }
 }

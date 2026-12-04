@@ -41,12 +41,12 @@ typedef struct S1_unk_arg1_func_80045D60 {
 
 typedef struct { char pad[0x18A]; s16 unk_18A; s16 unk_18C; s16 unk_18E; } GS_DecodeInner;
 
-typedef struct { GS_DecodeInner unk_0000; char pad_190[0x1408]; u32 unk_1598[0x400]; char pad_2598[0x24]; u32 unk_25BC; } GS_DecodeState;
 
 /* Function prototypes */
 void Anim_UpdateDoubleBufferedTransform(AnimState *arg0, AnimBlock *arg1, void *arg2, void *arg3); // PORT: host types, as in 20C50.c
 void Anim_BuildTransformCurves(S1_unk_arg0_func_80045A80* arg0, AnimBlock* arg1, s16* arg2, s16* arg3, s16* arg4, s16* arg5, S1_AnimBlock19* arg6, void* arg7); // PORT: host types, as in 20C50.c
 s32 func_80020330(S1_unk_arg0_func_80045A80 *arg0, S1_unk_arg1_func_80045D60 *arg1, void *arg2); // PORT: host types, as in 20C50.c
-s32 func_800205C0(GS_DecodeState* state, void* arg1);
+struct S1_unk_D_800FCED8;
+s32 func_800205C0(struct S1_unk_D_800FCED8* state, void* arg1); // GSM 06.10 frame decode
 
 #endif // _20C50_H_
