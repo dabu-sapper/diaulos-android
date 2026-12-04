@@ -101,7 +101,7 @@ s32 func_8AE002AC(s32 arg0, void *arg1) { u8 out[12]; if (arg0 == 2) { func_8003
 s32 func_8AE00314(s32 arg0, void *arg1) { u8 out[3][4]; if (arg0 == 2) { func_80037120((u8 *)((void *)D_80094908) + 0xB4, (u8 *)((void *)D_80094908) + 0xA8, (s32 *)&out[1][0], (s16 *)&out[0][2], (s16 *)&out[0][0]); *(s16 *)((u8 *)arg1 + 0x1C) = -0x2000 - *(s16 *)&out[0][2]; *(s16 *)((u8 *)arg1 + 0x1E) = *(s16 *)&out[0][0] + 0x6000; } return 0; }
 
 // PORT: D_80094908 is declared in a header
-extern void func_80038E14(void *, s32, s32, s32, f32, f32, f32, s32);
+extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16); // PORT: as defined in game/src/38A00.c (all f32)
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 void func_8AE00380(void) {
     u8 *temp_v0;
@@ -109,7 +109,7 @@ void func_8AE00380(void) {
     temp_v0 = (u8 *)D_8AE084BC + 0xB4;
     temp_v1 = (u8 *)D_8AE084BC + 0xA8;
     func_80038E14(D_8AE084BC,
-        *(s32 *)(temp_v1 + 0), *(s32 *)(temp_v1 + 4), *(s32 *)(temp_v1 + 8),
+        *(f32 *)(temp_v1 + 0), *(f32 *)(temp_v1 + 4), *(f32 *)(temp_v1 + 8),
         *(f32 *)(temp_v0 + 0), *(f32 *)(temp_v0 + 4), *(f32 *)(temp_v0 + 8), 0);
     GeoCamera_SetPerspective(D_8AE084BC, 30.0f, 100.0f, 12800.0f);
     D_80094908 = D_8AE084BC;

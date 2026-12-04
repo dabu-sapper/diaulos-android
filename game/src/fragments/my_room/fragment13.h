@@ -24,7 +24,8 @@ struct Fragment13GroupItem {
 
 struct Fragment13GroupAnchor {
     f32 x, y, z;
-    u8 opaque[16];
+    Vec3f placeholderPosition; // func_824001C0 puts the empty-spot model (resource 1) here
+    f32 placeholderScale;      // ROM: 1.0 for spot 0
     Vec3f eye;
     Vec3f target;
     struct Fragment13GroupItem *items;
@@ -63,8 +64,19 @@ struct Fragment13GroupSelection {
     s32 previous[8];
 };
 
+/* The room's lighting for one time of day (func_824054E4 blends two of them; the light callbacks read it from the
+ * group state at +0x24). PORT: bytes and floats by field, so the lifter byte-swaps only the floats (as u32 words
+ * the colour bytes came out reversed). */
 typedef struct {
-    u32 words[12];
+    /* 0x00 */ u8 light0Color[3];
+    /* 0x03 */ u8 pad03;
+    /* 0x04 */ Vec3f light0Direction;
+    /* 0x10 */ u8 light1Color[3];
+    /* 0x13 */ u8 pad13;
+    /* 0x14 */ Vec3f light1Direction;
+    /* 0x20 */ u8 ambientColor[3];
+    /* 0x23 */ u8 colors[4][3];
+    /* 0x2F */ u8 unk_2F;
 } Fragment13KeyframeColor;
 
 typedef struct {

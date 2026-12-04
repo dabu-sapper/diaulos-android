@@ -9,7 +9,6 @@
 
 
 struct S1_MainPoolState;
-struct S1_unk_D_86002F58_004_000;
 extern struct S1_unk_D_86002F58_004_000 *GeoNode_CreateModelPart(struct S1_MainPoolState *, void *, s16, Vec3f *, Vec3s *, Vec3f *);
 extern Vec3f D_82407350;
 extern Vec3s D_8240735C;
@@ -39,17 +38,17 @@ void func_82400108(Fragment13RoomParts *arg0) { // PORT: typed (was an s32 walke
 }
 
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
+// PORT: arg0 is a model part; the N64 offsets 0x24 / 0x30 are its position and scale (host offsets differ).
 void func_82400154(u8 *arg0, void *arg1, void *arg2, f32 arg3, s32 arg4, s16 arg5) {
-    struct Transform { u8 pad[0x24]; f32 v[6]; };
     Vec3f *src = (Vec3f *)arg2;
-    struct Transform *dst = (struct Transform *)arg0;
+    S1_unk_D_86002F58_004_000 *dst = (S1_unk_D_86002F58_004_000 *)arg0;
     func_8003F114(arg0, arg5, -1, arg1);
-    dst->v[0] = src->x;
-    dst->v[1] = src->y;
-    dst->v[2] = src->z;
-    dst->v[3] = arg3;
-    dst->v[4] = arg3;
-    dst->v[5] = arg3;
+    dst->unk_024.x = src->x;
+    dst->unk_024.y = src->y;
+    dst->unk_024.z = src->z;
+    dst->unk_030.x = arg3;
+    dst->unk_030.y = arg3;
+    dst->unk_030.z = arg3;
 }
 
 /* mkdraft:func_824001C0 begin */
@@ -97,12 +96,12 @@ void func_824001C0(Fragment13RoomParts *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 
                     func_82400154((u8 *)&arg0->parts[i], ret, &D_82407370[i], scale, 1, 0);
                 } else {
                     func_82400154(arg0->unk_CA8, ret, &D_82407370[i], scale, 0, 1);
-                    *(s16 *)(arg0->unk_CA8 + 0x20) = 0;
+                    ((S1_unk_D_86002F58_004_000 *)arg0->unk_CA8)->unk_01E.y = 0; // PORT: was +0x20
                 }
             } else if (arg4) {
-                func_82400154(arg0->unk_CA8, ret, (u8 *)&D_82407370[i] + 0xC,
-                              *(f32 *)((u8 *)&D_82407370[i] + 0x18), 0, 1);
-                *(s16 *)(arg0->unk_CA8 + 0x20) = arg0->unk_CAC;
+                func_82400154(arg0->unk_CA8, ret, &D_82407370[i].placeholderPosition,
+                              D_82407370[i].placeholderScale, 0, 1); // PORT: by field (the floats were lifted as bytes)
+                ((S1_unk_D_86002F58_004_000 *)arg0->unk_CA8)->unk_01E.y = arg0->unk_CAC; // PORT: was +0x20
             }
         } else if (cond) {
             func_82400154((u8 *)&arg0->parts[i], ret, &D_82407370[i], scale, 1, 0);

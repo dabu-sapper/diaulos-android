@@ -192,6 +192,8 @@ def run_port(r, out, extra_env):
                PORT_RESOLUTION=os.environ.get("SCREEN_DIFF_PORT_RESOLUTION", "2x"),
                PORT_SRAM_FILE=sram, PORT_FLASH_FILE=flash, PORT_RECORD=os.path.join(out, "port_last.rec"), SHIP_HOME=home)
     env.setdefault("SDL_AUDIO_DRIVER", "dummy")
+    # ares (no time.rtc) holds an MBC3 cartridge's clock at day 0, 00:00:00; the port's clock starts there too
+    env.setdefault("PORT_GB_RTC", "0")
     if r["gb"]:
         env["PORT_GB_ROM"] = os.environ["GB_ROM_" + r["gb"]]
         if r["gbsav"] in os.environ or r["gbsav"] != "GB_SAV_" + r["gb"]:
@@ -237,6 +239,18 @@ def run_port(r, out, extra_env):
         print("port: no picture for", " ".join(missing))
 
 
+def gb_board(rom):
+    """The ares board for a Game Boy ROM, from its cartridge type byte (0x147)."""
+    with open(rom, "rb") as f:
+        f.seek(0x147)
+        kind = f.read(1)[0]
+    if kind in (0x0F, 0x10, 0x11, 0x12, 0x13):
+        return "MBC3"
+    if 0x19 <= kind <= 0x1E:
+        return "MBC5"
+    return "MBC1"
+
+
 def run_ares(r, out):
     build = os.environ.get("ARES_REF_BUILD", os.path.join(ROOT, "build", "ares", "build"))
     src = os.environ.get("ARES_REF_SRC", os.path.join(ROOT, "build", "ares", "ares"))
@@ -265,7 +279,7 @@ def run_ares(r, out):
         env["ARES_REF_GBROM"] = os.environ["GB_ROM_" + r["gb"]]
         if r["gbsav"] in os.environ or r["gbsav"] != "GB_SAV_" + r["gb"]:
             env["ARES_REF_GBSAV"] = os.environ[r["gbsav"]]
-        env.setdefault("ARES_REF_GBBOARD", "MBC3" if r["gb"] in ("YELLOW", "PIKACHU") else "MBC1")
+        env.setdefault("ARES_REF_GBBOARD", gb_board(env["ARES_REF_GBROM"]))
     if r["gb2"]:
         # ares (pinned commit) has one global Game Boy cartridge shared by every Transfer Pak, so it cannot hold a
         # second cart: its side of a two-pak route runs with controller 1's pak only and is no reference there.

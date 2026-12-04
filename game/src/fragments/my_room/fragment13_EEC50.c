@@ -1343,7 +1343,9 @@ void Fragment13_InitGroupState(struct Fragment13GroupState *arg0, s32 handle, vo
 }
 
 extern Gfx *D_800D0510;
-extern void func_80038E14(void *, s32, s32, s32, f32, f32, f32, s32);
+extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
+// PORT: as defined in game/src/38A00.c (all six coordinates are f32; the s32 prototype matched the N64
+// register convention, where the first three travel in a1..a3, and on the host passed float bits as integers)
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 s32 func_82405EE0(s32 arg0, void *arg1) {
@@ -1353,7 +1355,7 @@ s32 func_82405EE0(s32 arg0, void *arg1) {
     if (arg0 == 0) {
         return 1;
     }
-    func_80038E14(arg1, *(s32 *)((u8 *)record + 0x174), *(s32 *)((u8 *)record + 0x178), *(s32 *)((u8 *)record + 0x17C), *(f32 *)((u8 *)record + 0x180), *(f32 *)((u8 *)record + 0x184), *(f32 *)((u8 *)record + 0x188), 0);
+    func_80038E14(arg1, *(f32 *)((u8 *)record + 0x174), *(f32 *)((u8 *)record + 0x178), *(f32 *)((u8 *)record + 0x17C), *(f32 *)((u8 *)record + 0x180), *(f32 *)((u8 *)record + 0x184), *(f32 *)((u8 *)record + 0x188), 0);
     GeoCamera_SetPerspective(arg1, 23.1f, 64.0f, 10000.0f);
     if (arg0 == 5) {
         Gfx_SetScissorRect(&D_800D0510, 0xD, 0x27, 0x126, 0xA1);
@@ -1432,7 +1434,7 @@ void func_82406060(void *arg0) {
         }
         func_800226C0(3);
         result = 1;
-    } else if ((*(u16 *)((u8 *)&D_800CE050 + 0x1C)) & 0x8000) {
+    } else if (D_800CE060[0].buttonsRepeat & 0x8000) { // PORT: was D_800CE050 + 0x1C (a separate symbol on the host)
         position = *((Vec3f *)((u8 *)arg0 + 0x180));
         result = Fragment13_FindNearestGroup(&position);
         *((s32 *)((u8 *)arg0 + 0x1E0)) = result;
@@ -1447,8 +1449,8 @@ void func_82406060(void *arg0) {
     if (result == 0) {
         // FAKE: D_800CE070+8 and D_800CE050+0x2C (same block, 0x10 apart) are
         // the analog X/Y inputs; the two bases keep the loads distinct.
-        x_step = *(f32 *)((u8 *)&D_800CE070 + 8) * 0.015625f;
-        z_step = 0.0f - (*(f32 *)((u8 *)&D_800CE050 + 0x2C) * 0.015625f);
+        x_step = D_800CE060[0].stickXNorm * 0.015625f; // PORT: was D_800CE070 + 8
+        z_step = 0.0f - (D_800CE060[0].stickYNorm * 0.015625f); // PORT: was D_800CE050 + 0x2C
 
         if ((*btns) & 0x800) {
             z_step = -1.0f;

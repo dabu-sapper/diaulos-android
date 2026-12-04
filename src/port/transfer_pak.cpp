@@ -26,6 +26,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <ctime>
 #include <mutex>
 #include <string>
 #include <vector>
@@ -44,6 +45,16 @@ struct Cart {
     uint32_t ramBank = 0;
     uint32_t mbc1Mode = 0;
     bool ramDirty = false;
+    // MBC3 real-time clock (Gold, Silver, Crystal): bank 0x08..0x0C selects seconds, minutes, hours, day low, and
+    // day high/halt/carry. rtcBase is the clock's value in seconds at rtcEpoch (host time); a fixed clock
+    // (PORT_GB_RTC=<seconds>) never advances, as ares's does without a time.rtc file.
+    uint32_t rtcSelect = 0; // the raw value written to 0x4000-0x5FFF; 0x08..0x0C select an RTC register
+    uint8_t rtcLatch[5] = {};
+    uint8_t rtcLatchWrite = 0xFF;
+    int64_t rtcBase = 0;
+    int64_t rtcEpoch = 0;
+    bool rtcFixed = false;
+    uint8_t rtcFlags = 0; // halt (bit 6) and day carry (bit 7), as last written
     // Japanese cartridge: 'ram' is the cartridge's own RAM; Stadium sees 'view', the international layout of it.
     bool japanese = false;
     std::vector<uint8_t> view;
@@ -51,6 +62,49 @@ struct Cart {
     bool viewWritten = false;
     Port::GbJpSaveMap jpMap;
 };
+
+int64_t RtcNow(const Cart& c) {
+    return c.rtcFixed || (c.rtcFlags & 0x40) ? c.rtcBase : c.rtcBase + ((int64_t)time(nullptr) - c.rtcEpoch);
+}
+
+// The clock starts at the host's local time of day (day counter from the Unix day number, as ares does when its
+// time.rtc holds no timestamp), or at PORT_GB_RTC seconds and stays there.
+void RtcInit(Cart& c) {
+    const char* e = getenv("PORT_GB_RTC");
+    time_t t = time(nullptr);
+    c.rtcEpoch = (int64_t)t;
+    if (e != nullptr && *e) {
+        c.rtcFixed = true;
+        c.rtcBase = strtoll(e, nullptr, 0);
+        return;
+    }
+    struct tm local = *localtime(&t);
+    c.rtcBase = (int64_t)(((int64_t)t / 86400) % 512) * 86400 + local.tm_hour * 3600 + local.tm_min * 60 + local.tm_sec;
+}
+
+void RtcLatch(Cart& c) {
+    int64_t v = RtcNow(c);
+    int64_t day = v / 86400;
+    c.rtcLatch[0] = (uint8_t)(v % 60);
+    c.rtcLatch[1] = (uint8_t)(v / 60 % 60);
+    c.rtcLatch[2] = (uint8_t)(v / 3600 % 24);
+    c.rtcLatch[3] = (uint8_t)(day & 0xFF);
+    c.rtcLatch[4] = (uint8_t)(((day >> 8) & 1) | (c.rtcFlags & 0x40) | (day >= 512 ? 0x80 : (c.rtcFlags & 0x80)));
+}
+
+void RtcWrite(Cart& c, uint32_t reg, uint8_t v) {
+    int64_t now = RtcNow(c);
+    int64_t sec = now % 60, min = now / 60 % 60, hour = now / 3600 % 24, day = now / 86400 % 512;
+    switch (reg) {
+        case 0: sec = v % 60; break;
+        case 1: min = v % 60; break;
+        case 2: hour = v % 24; break;
+        case 3: day = (day & 0x100) | v; break;
+        default: day = (day & 0xFF) | ((int64_t)(v & 1) << 8); c.rtcFlags = v & 0xC0; break;
+    }
+    c.rtcBase = ((day * 24 + hour) * 60 + min) * 60 + sec;
+    c.rtcEpoch = (int64_t)time(nullptr);
+}
 
 std::mutex gLock;
 Cart gCarts[4];
@@ -194,6 +248,7 @@ void LoadCarts() {
             fprintf(stderr, "[gbpak] controller %d: Japanese cartridge, presented as an overseas one (%zu KB ROM image, "
                             "international save layout; PORT_GB_REGION_COMPAT=0 to turn off)\n", ch + 1, c.rom.size() / 1024);
         }
+        RtcInit(c);
         c.present = true;
         fprintf(stderr, "[gbpak] controller %d: %s, MBC%d, ROM %zu KB, RAM %zu KB\n", ch + 1, romPath, c.mbc,
                 c.rom.size() / 1024, c.ram.size() / 1024);
@@ -223,6 +278,9 @@ uint8_t BusRead(Cart& c, uint32_t a, bool raw) {
         return c.rom[off % c.rom.size()];
     }
     if (a >= 0xA000 && a < 0xC000) {
+        if (c.mbc == 3 && c.ramEnabled && c.rtcSelect >= 0x08) {
+            return c.rtcSelect <= 0x0C ? c.rtcLatch[c.rtcSelect - 0x08] : 0xFF;
+        }
         if (!c.ramEnabled || c.ram.empty()) {
             return 0xFF;
         }
@@ -255,7 +313,8 @@ void BusWrite(Cart& c, uint32_t a, uint8_t v, bool raw) {
         if (c.mbc == 5) {
             c.ramBank = v & 0x0F;
         } else if (c.mbc == 3) {
-            c.ramBank = v & 0x03; // (0x08-0x0C would select the RTC registers)
+            c.ramBank = v & 0x03;
+            c.rtcSelect = v; // 0x08-0x0C select the RTC registers
         } else if (c.mbc == 1) {
             if (c.mbc1Mode) {
                 c.ramBank = v & 3;
@@ -266,8 +325,19 @@ void BusWrite(Cart& c, uint32_t a, uint8_t v, bool raw) {
     } else if (a < 0x8000) {
         if (c.mbc == 1) {
             c.mbc1Mode = v & 1;
+        } else if (c.mbc == 3) {
+            if (c.rtcLatchWrite == 0 && v == 1) {
+                RtcLatch(c);
+            }
+            c.rtcLatchWrite = v;
         }
     } else if (a >= 0xA000 && a < 0xC000) {
+        if (c.mbc == 3 && c.rtcSelect >= 0x08) {
+            if (c.ramEnabled && c.rtcSelect <= 0x0C) {
+                RtcWrite(c, c.rtcSelect - 0x08, v);
+            }
+            return;
+        }
         if (c.ramEnabled && !c.ram.empty()) {
             size_t off = ((size_t)c.ramBank * 0x2000 + (a - 0xA000)) % c.ram.size();
             if (c.japanese && !raw) {
