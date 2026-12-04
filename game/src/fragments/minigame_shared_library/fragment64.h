@@ -119,7 +119,7 @@ typedef struct {
     f32 y, velocity;
     s32 wait_frames, elapsed_frames, flags;
     Fragment64MotionState panel;
-    u8 input[12];
+    MinigameInput input; // PORT: host-sized (was u8[12]: its 24 bytes overran the next global)
 } Fragment64PanelState;
 
 typedef struct TreeNode_80050428 TreeNode_80050428;
@@ -344,7 +344,7 @@ void func_87F02CB0(struct MinigameTwinklePool *arg0, s32 arg1);
 struct MinigameModelSlot *func_87F0328C(struct MinigameTwinklePool *arg0, s32 arg1, f32 x, f32 y, f32 z, f32 scale, s32 arg6);
 void func_87F0339C(s32 arg0, void *arg1);
 void func_87F034CC(F2684State *arg0);
-void func_87F03700(void *arg0, s32 arg1);
+void func_87F03700(MinigameFollowFxPool *arg0, s32 arg1);
 s32 func_87F03730(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 void func_87F039F0(s32 arg0, s32 arg1);
 void func_87F03B8C(F2684State *arg0);
@@ -466,8 +466,8 @@ void func_87F01E8C(s32 arg0, u8 *arg1);
 void func_87F029EC(void *arg0, MinigamePlayerBadgePool *arg1, u8 arg2);
 void func_87F02CE0(void *arg0, struct MinigameTwinklePool *arg1, s32 arg2);
 s32 func_87F02F00(s32 arg0, S1_GraphNode *arg1);
-void func_87F034F0(void *arg0, u8 *arg1, s32 arg2);
-u8 * func_87F03884(u8 *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4, f32 arg5, s16 arg6, f32 arg7, s32 arg8);
+void func_87F034F0(void *arg0, MinigameFollowFxPool *arg1, s32 arg2);
+MinigameModelSlot *func_87F03884(MinigameFollowFxPool *arg0, s32 arg1, S1_unk_D_86002F58_004_000 *arg2, f32 arg3, f32 arg4, f32 arg5, s16 arg6, f32 arg7, s32 arg8);
 s32 func_87F03D9C(s32 arg0, S1_GraphNode *arg1);
 s32 func_87F056E0(void *arg0, s32 arg1);
 void func_87F057EC(void *arg0, s32 arg1, s32 arg2);

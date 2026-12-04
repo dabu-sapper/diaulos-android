@@ -144,6 +144,29 @@ typedef struct MinigameFxPool {
     /* 0x1C */ void *geo;
 } MinigameFxPool;
 
+/* PORT: an effect that follows another model (func_87F03884, fragment64_326160): the slot's record. Scalars stay at
+ * their N64 offsets; the two pointers moved to the end. 0x20 bytes on the N64. */
+typedef struct MinigameFollowFx {
+    /* 0x00 */ u32 unk_00;          // N64: the owner pool (now `owner`)
+    /* 0x04 */ S1_Vec3f offset;     // from the followed model's position
+    /* 0x10 */ u32 unk_10;          // N64: the followed model (now `target`)
+    /* 0x14 */ s32 life;            // frames
+    /* 0x18 */ u16 stamp;           // the last frame counted (D_80094904)
+    /* 0x1A */ u16 frame;           // /2 % 8 picks the texture entry
+    /* 0x1C */ u8 mode;             // 0 or 1: texture file 0xE0 / 0xE1 and its display list
+    /* 0x1D */ u8 unk_1D[3];
+    struct MinigameFollowFxPool *owner;
+    S1_unk_D_86002F58_004_000 *target; // NULL: free-standing
+} MinigameFollowFx;
+
+/* The pool of MinigameFollowFx (func_87F034F0 / func_87F03700): 0x24 bytes on the N64. */
+typedef struct MinigameFollowFxPool {
+    /* 0x00 */ F2684State pool;
+    /* 0x14 */ MinigameModelSlot *slots;
+    /* 0x18 */ MinigameFollowFx *records;
+    /* 0x1C */ void *geo[2];        // the mode 0 / mode 1 sprite
+} MinigameFollowFxPool;
+
 /* A panel colour: named bytes in N64 (big-endian word) order. Set it by byte (func_87F0BD30), never as .packed. */
 typedef union SlotPanelColor {
     struct {
