@@ -26,21 +26,7 @@ typedef struct {
 
 // unk_func_87F04018: now MinigameFx (fragment64_shared.h)
 
-typedef struct {
-    s8 unk0;
-    s8 unk1;
-    u8 unk2[2];
-    s32 unk4;
-    s8 unk8;
-    s8 unk9;
-    s8 unkA;
-    s8 unkB;
-    s8 unkC;
-    u8 unkD[3];
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-} Entry;
+// MinigameDebugParam, D_87F13BD8, D_87F11A00 and func_87F04314: fragment64_shared.h
 
 typedef struct F64TextureExtent { u16 width, height; } F64TextureExtent;
 
@@ -94,33 +80,7 @@ typedef struct { u16 enabled:1; u16 other:15; } Fragment64CounterState;
 
 typedef struct { u8 counts[18]; Fragment64CounterState state; u8 rest[4]; } Fragment64CounterRow;
 
-typedef struct {
-    s32 mode;
-    f32 x, y, width, velocity;
-    Color_RGBA8 color;
-    s32 frame;
-} Fragment64MotionState;
-
-typedef struct {
-    u8 unk_00[10];
-    s16 unk_0A;
-} Fragment64ModelPosition;
-
-typedef struct {
-    void *archives[4];                                // func_8004DC6C(0x5D + i): the UI scripts
-    union {
-        Fragment64ModelPosition *trees[4];             // func_8004EB58 of each script
-        struct {
-            Fragment64ModelPosition *model_one, *model_two, *model_three, *default_model;
-        };
-    };
-    s32 status;                                       // func_8004DCFC of each script, ORed
-    Fragment64ModelPosition * model;
-    f32 y, velocity;
-    s32 wait_frames, elapsed_frames, flags;
-    Fragment64MotionState panel;
-    u8 input[12];
-} Fragment64PanelState;
+/* PORT: Fragment64MotionState .. Fragment64PanelState are in fragment64_shared.h (the games embed them as globals) */
 
 typedef struct TreeNode_80050428 TreeNode_80050428;
 
@@ -344,7 +304,7 @@ void func_87F02CB0(struct MinigameTwinklePool *arg0, s32 arg1);
 struct MinigameModelSlot *func_87F0328C(struct MinigameTwinklePool *arg0, s32 arg1, f32 x, f32 y, f32 z, f32 scale, s32 arg6);
 void func_87F0339C(s32 arg0, void *arg1);
 void func_87F034CC(F2684State *arg0);
-void func_87F03700(void *arg0, s32 arg1);
+void func_87F03700(F34F0Pool *arg0, s32 arg1);
 s32 func_87F03730(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 void func_87F039F0(s32 arg0, s32 arg1);
 void func_87F03B8C(F2684State *arg0);
@@ -358,10 +318,12 @@ void func_87F0455C(void);
 void func_87F04894(void);
 void func_87F05204(Gfx **arg0);
 void func_87F05930(Gfx **arg0);
-void func_87F05BC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_87F05C0C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_87F05C50(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-void func_87F05C98(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void func_87F05BC8(Gfx **gfx, s32 x, s32 y, s32 value);
+void func_87F05C0C(Gfx **gfx, s32 x, s32 y, s32 value);
+void func_87F05C50(Gfx **gfx, s32 x, s32 y, s32 value, s32 width);
+void func_87F05C98(Gfx **gfx, s32 x, s32 y, s32 value, s32 width);
+void func_87F05CE0(Gfx **gfx, s32 x, s32 y, s32 value);
+void func_87F05D34(Gfx **gfx, s32 x, s32 y, f32 value, s32 decimals);
 void func_87F06094(f32 *arg0, u16 *arg1);
 void func_87F061D0(void);
 void func_87F061F0(void);
@@ -466,13 +428,13 @@ void func_87F01E8C(s32 arg0, u8 *arg1);
 void func_87F029EC(void *arg0, MinigamePlayerBadgePool *arg1, u8 arg2);
 void func_87F02CE0(void *arg0, struct MinigameTwinklePool *arg1, s32 arg2);
 s32 func_87F02F00(s32 arg0, S1_GraphNode *arg1);
-void func_87F034F0(void *arg0, u8 *arg1, s32 arg2);
-u8 * func_87F03884(u8 *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4, f32 arg5, s16 arg6, f32 arg7, s32 arg8);
+void func_87F034F0(void *arg0, F34F0Pool *arg1, s32 arg2);
+MinigameModelSlot *func_87F03884(F34F0Pool *arg0, s32 arg1, S1_unk_D_86002F58_004_000 *arg2, f32 arg3, f32 arg4, f32 arg5, s16 arg6, f32 arg7, s32 arg8);
 s32 func_87F03D9C(s32 arg0, S1_GraphNode *arg1);
 s32 func_87F056E0(void *arg0, s32 arg1);
 void func_87F057EC(void *arg0, s32 arg1, s32 arg2);
-void func_87F05954(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_87F05B88(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_87F05954(Gfx **gfx, s32 x, s32 y, const char *text);
+void func_87F05B88(Gfx **gfx, s32 x, s32 y, const char *text);
 void func_87F05FB0(f32 out[4][4], f32 basis[4][4], f32 *pos, u16 *angles, void *arg4);
 void func_87F06EAC(s32 arg0, struct MinigameInstructions *arg1, struct unk_D_801291E0 *arg2);
 void func_87F08C68(s8 *arg0, void *arg1);
@@ -494,7 +456,20 @@ void func_87F0EEFC(void *arg0, s32 arg1);
 void func_87F0F158(void *arg0, s32 arg1);
 
 
-extern u8 *D_87F0F610;
+/* PORT: the in-game "controls" start-up state (D_87F11940 on the N64, read at the N64 offsets given), as a host struct. */
+typedef struct MinigameCore {
+    /* 0x00 */ MinigameInput input;         // input.session is the same pointer as session
+    /* 0x0C */ u8 *session;                 // the mini-game's session (byte 0x2180: player count mode)
+    /* 0x10 */ s32 mode;                    // 0 one player, 1 two-player, 2 sub-menu
+    /* 0x14 */ void *resource[3];           // UI script archive per slot (func_8004DC6C)
+    /* 0x20 */ struct UiNode *node[3];      // its node tree (func_8004EB58)
+    /* 0x2C */ s32 errors;                  // func_8004DCFC status
+    /* 0x30 */ s32 selected;                // 2..4
+    /* 0x34 */ u16 controllerFlags[4];      // ControllerState.flags saved while the menu is open
+    /* 0x3C */ u8 alpha;
+    /* 0x3D */ u8 flags;                    // bit 7: menu open
+} MinigameCore;
+extern MinigameCore *D_87F0F610;
 extern u8 D_87F113D0[18];
 
 extern PakSaveHandshake D_87F15BB0; // PORT: typed (was a u32; fragment3_main fills 0x1C bytes of it, and D_87F15BB8 is its result)
