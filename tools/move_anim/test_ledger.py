@@ -9,6 +9,29 @@ LEDGER = runpy.run_path(str(Path(__file__).with_name('ledger.py')))
 
 
 class Ledger(unittest.TestCase):
+    def test_complete_state_evidence_precedes_a_lower_incomplete_visual_score(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name, score, complete in [('short', 0.1, False), ('complete', 6.1, True)]:
+                run, audit = root / 'runs' / name, root / 'audits' / name
+                run.mkdir(parents=True)
+                audit.mkdir(parents=True)
+                events = ('R seed 0 0 42\nE side=1 move=52\nV side=1 move=52\n'
+                          'S event=execute side=1 move=52 frame=10 p1=24,287,287,0\n')
+                if complete:
+                    events += 'S event=cmd side=1 move=0 frame=30 p1=24,287,287,0\n'
+                for side in ('port', 'ares'):
+                    (run / (side + '_rng.txt')).write_text(events)
+                (run / 'validation.json').write_text('{"complete":true}')
+                (audit / 'audit.json').write_text(json.dumps(dict(run=name, threshold=6,
+                    moves=[dict(id=52, maximum=score, above_margin=int(score > 6), reasons=[])],
+                    checkpoints=[dict(label='052_EMBER_000', score=score, threshold=6)])))
+            result = LEDGER['summarize']([(root / 'runs', root / 'audits')])
+            ember = next(m for m in result['moves'] if m['id'] == 52)
+            self.assertFalse(ember['accepted'])
+            self.assertTrue(ember['best']['run'].endswith('/complete'))
+            self.assertEqual(ember['best']['reasons'], ['visual_outliers'])
+
     def test_old_binary_pass_cannot_verify_a_new_binary(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

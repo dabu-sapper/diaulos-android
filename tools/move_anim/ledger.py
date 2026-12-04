@@ -50,7 +50,9 @@ def summarize(campaigns, required_binary=None):
     for move in MOVES:
         cases = attempts[move['id']]
         passed = [case for case in cases if case['accepted']]
-        selected = min(passed or cases, key=lambda case: case['maximum'] if case['maximum'] is not None else float('inf')) if cases else None
+        selected = min(passed or cases, key=lambda case: (
+            sum(reason != 'visual_outliers' for reason in case['reasons']),
+            case['maximum'] if case['maximum'] is not None else float('inf'))) if cases else None
         result.append(dict(**move, accepted=bool(passed), best=selected, attempts=cases))
     return dict(threshold=6, metric='mean absolute RGB at 320x240 using screen_diff VI-border and blur normalization',
                 required_port_sha256=required_binary,
