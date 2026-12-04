@@ -16,6 +16,37 @@ type at a time (one agent per type), then the worst pictures are looked at by ey
 
 Never commit the pictures or anything taken from the ROM.
 
+### macOS
+
+Use `port/debug-menu-move-tests` as the comparison baseline: main alone does not contain the battle runner and fixes.
+The `comparison/moves-2026-12-04` integration combines that branch at `028e687`, main at `078a424`, and the two main-menu
+fixes `212bba4` / `84a3249` from `port/non-battle-mode-routes`. Keep libultraship at `257a05c4`: it contains main's
+rendering fixes plus the fill-rectangle texture-coordinate fix. Other mode-specific branches include unfinished work
+and are not needed for the Free Battle move route.
+
+Install the build dependencies and image tools, then build both binaries:
+
+```sh
+brew install glew libzip tinyxml2 nlohmann-json pkgconf sdl3
+brew install --cask ares-emulator
+python3 -m venv build-tools
+build-tools/bin/pip install cmake ninja numpy Pillow
+export PATH="$PWD/build-tools/bin:$PATH"
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_PREFIX_PATH=/opt/homebrew
+cmake --build build -j 6
+ARES_REF_JOBS=6 tools/ares_ref/build.sh build/ares
+export ROM='/absolute/path/to/Pokemon Stadium 2 (USA).z64'
+export SDL_AUDIO_DRIVER=dummy PORT_AUDIO=0 PORT_SAFE_MODE=1
+python -I tools/move_anim/move_anim.py run build/comparisons/pilot EMBER --jobs 1
+```
+
+`PORT_SAFE_MODE=1` selects Metal on macOS. Each battle has its own settings, save and capture directories, so the
+comparison jobs can run concurrently. `PORT_AUDIO=0` disables the port audio engine for this visual comparison;
+keep that setting consistent between batches. Ares uses the original ROM with the same deterministic battle hooks.
+Start with `--jobs 5` on a 10-core, 16 GB Mac and check the pilot's sync logs before starting the full set.
+The runner now exits unsuccessfully if either game process or report generation fails; a zero exit status alone
+does not establish visual parity. Review sync counts, phase/RNG logs and the actual comparison pictures.
+
 ## Running a type
 
 ```

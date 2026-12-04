@@ -1488,7 +1488,7 @@ const u8 D_8AE0840C[8] = "ERR!";
 extern void func_800498C4(void);
 extern void func_80049668(s32);
 extern void func_800496A4(s32, s32);
-extern void func_800495F8(s32, s32, s32, const char *);
+void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_800499EC(void);
 extern void *func_8AE01564(s16, s16);

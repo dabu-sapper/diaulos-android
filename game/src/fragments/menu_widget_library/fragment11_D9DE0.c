@@ -749,7 +749,7 @@ extern void func_8004972C(u8, u8, u8, s32);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 // PORT: func_8004D19C is declared in port_types.h
-extern void func_800495BC();
+void func_800495BC(s32 x, s32 y, const char *format, ...);
 extern const char D_8160C0C0[];
 
 
@@ -772,8 +772,8 @@ extern s32 *func_80062CE0(u8 arg0);// PORT: as defined in game/src/638E0.c
 extern char *func_80063270(u8);
 extern u8 func_80062DD4(u8);
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_80049148();
-extern void func_800495BC();
+s32 func_80049148(s32 font, s32 flags, const char *format, ...);
+void func_800495BC(s32 x, s32 y, const char *format, ...);
 extern void func_800496A4();
 extern void func_8004989C();
 extern void func_800498C4();
@@ -1168,8 +1168,8 @@ void func_81607834(u16 arg0, u16 arg1, u16 arg2) {
     gDPSetEnvColor((*(Gfx **)&D_800D0510)++, color->r, color->g, color->b, 255);
 }
 
-extern s32 func_80049148();
-extern void func_800495F8();
+s32 func_80049148(s32 font, s32 flags, const char *format, ...);
+void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
 extern void func_800496A4();
 extern void func_800498C4(void);
 extern void func_800499EC(void);
@@ -1186,9 +1186,8 @@ extern void *func_8004C8A0();
 // appends a display-list pair for the row before the text is drawn. The two
 // "%s%s" objects are block-scope statics because the function's own rodata must
 // sit right after D_8160C0F0: that is where the assembly stub carried them
-// (0x8160C110 and 0x8160C118). The externs above use empty parameter lists so
-// their types stay compatible with the prototyped declarations these same
-// callees carry further down this file (func_80049148 is variadic in use).
+// (0x8160C110 and 0x8160C118). The font declarations use their full variadic
+// prototypes so Apple Silicon passes the format arguments on the stack.
 
 
 void func_816078C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -1407,7 +1406,7 @@ char *func_816087C8(u8 *arg0) {
 }
 
 extern s32 func_80064474(u8, u16);
-extern void func_800495BC(s32, s32, void *); // PORT: void * where the definition takes a pointer
+void func_800495BC(s32 x, s32 y, const char *format, ...); // PORT: variadic prototype matches 47580.c on every host ABI
 // PORT: func_8004C874 is declared in port_types.h
 void func_81608890(s32 arg0, s32 arg1, u8 *arg2) {
     s32 status;
@@ -1510,8 +1509,8 @@ void func_81608A38(s32 arg0, s32 arg1, u8 arg2, f32 arg3) {
 
 /* mkdraft:func_81609170 begin */
 extern s32 func_800472E0(u8 *arg0);// PORT: as defined in game/src/47580.c
-extern s32 func_80049148(s32, s32, void *); // PORT: void * where the definition takes a pointer
-extern void func_800495F8(s32, s32, s32, void *); // PORT: void * where the definition takes a pointer
+s32 func_80049148(s32 font, s32 flags, const char *format, ...); // PORT: variadic prototype matches 47580.c on every host ABI
+void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...); // PORT: variadic prototype matches 47580.c on every host ABI
 extern void func_800496A4(s32, s32);
 extern void func_8004989C(s32);
 extern void func_800498C4(void);
@@ -1574,7 +1573,7 @@ extern f32 func_816092FC(void);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(u8, u8, u8, s32);
-extern void func_800495F8(s32, s32, s32, void *); // PORT: void * where the definition takes a pointer
+void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...); // PORT: variadic prototype matches 47580.c on every host ABI
 extern void func_800499EC(void);
 
 

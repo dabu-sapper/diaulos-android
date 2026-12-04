@@ -192,14 +192,15 @@ def main():
         os.makedirs(run_dir, exist_ok=True)
         with open(os.path.join(run_dir, "run.log"), "w") as log:
             subprocess.run([sys.executable, "-I", os.path.join(SCREEN_DIFF, "run.py"), route, run_dir] + side,
-                           stdout=log, stderr=subprocess.STDOUT)
+                           stdout=log, stderr=subprocess.STDOUT, check=True)
         print(open(os.path.join(run_dir, "run.log")).read().strip())
         return run_dir
 
     with ThreadPoolExecutor(max_workers=jobs) as ex:
         dirs = list(ex.map(play, routes))
     if not side:
-        subprocess.run([sys.executable, "-I", os.path.join(SCREEN_DIFF, "compare.py"), os.path.join(out, "report")] + dirs)
+        subprocess.run([sys.executable, "-I", os.path.join(SCREEN_DIFF, "compare.py"), os.path.join(out, "report")] + dirs,
+                       check=True)
         print("report: %s" % os.path.join(out, "report", "report.md"))
 
 

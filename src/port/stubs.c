@@ -197,7 +197,14 @@ void rmonPrintf(const char* fmt, ...) {
 }
 
 // ---- Stadium 2 -------------------------------------------------------------------------------------------------------
-void _bzero(void* p, int n) { memset(p, 0, (size_t)n); }
+void _bzero(void* p, int n) {
+    // bzero aliases this function. Darwin's fortified memset can become a
+    // bzero call even with -fno-builtin, so keep this leaf routine as stores.
+    volatile unsigned char* bytes = (volatile unsigned char*)p;
+    while (n-- > 0) {
+        *bytes++ = 0;
+    }
+}
 int _bcmp(const void* a, const void* b, int n) { return memcmp(a, b, (size_t)n) != 0; }
 void osSyncPrintf(const char* fmt, ...) { (void)fmt; }
 // osInitialize's common part (the port's osInitialize is empty too: os_devices.cpp)

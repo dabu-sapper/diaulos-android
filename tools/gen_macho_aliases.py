@@ -8,6 +8,8 @@ ld64 reads no GNU linker scripts, so the decomp's alias names (tools/lift/gen_li
     through a wrapper that includes it and adds those lines (lift_data.c).
 The wrapper also holds one pointer to each plain alias's target, so ld64 loads the archive member that defines it
 (an -alias target alone does not pull a member out of libstadium_game.a).
+Aliases into C-owned arrays are emitted in per-source headers; the companion .cmake file includes each header
+only when compiling its owning source. This keeps their offsets in the same assembler translation unit.
 The same idea as tools/gen_coff_aliases.py (MinGW); Linux and Android read lift_aliases.ld directly.
 
 usage: gen_macho_aliases.py <lift_aliases.ld> <lift_data.c> <out alias list> <out lift_data.c>
@@ -20,6 +22,8 @@ ld, lift_data, out_list, out_c = (pathlib.Path(p) for p in sys.argv[1:5])
 script = re.sub(r'/\*.*?\*/', '', ld.read_text(encoding='utf-8'), flags=re.S)
 lift_text = lift_data.read_text(encoding='utf-8')
 plain, inner = [], []
+host_inner = {}
+game_sources = None
 for line in script.splitlines():
     line = line.strip()
     if not line:
@@ -29,9 +33,19 @@ for line in script.splitlines():
         raise SystemExit(f'{ld}: unexpected line: {line}')
     name, target, off = m.group(1), m.group(2), m.group(3)
     if off:
-        if not re.search(r'ZLIFT_STORAGE\(%s,' % re.escape(target), lift_text):
-            raise SystemExit(f'{ld}: {name} aliases into {target}, which {lift_data.name} does not define')
-        inner.append((name, target, int(off)))
+        if re.search(r'(?:Z)?LIFT_STORAGE\(%s,' % re.escape(target), lift_text):
+            inner.append((name, target, int(off)))
+        else:
+            # Mach-O cannot express an offset alias into an external symbol. Emit it
+            # in the translation unit that owns the C object, just as for lifted storage.
+            if game_sources is None:
+                game_sources = {p: p.read_text(encoding='utf-8')
+                                for p in (lift_data.resolve().parents[3] / 'game' / 'src').rglob('*.c')}
+            pattern = re.compile(r'^(?!extern\b)[^\n;{}]*\b' + re.escape(target) + r'\s*\[[^;\n]*=', re.M)
+            owners = [p for p, text in game_sources.items() if pattern.search(text)]
+            if len(owners) != 1:
+                raise SystemExit(f'{ld}: {name} aliases into {target}: expected one C definition, found {len(owners)}')
+            host_inner.setdefault(owners[0], []).append((name, target, int(off)))
     else:
         plain.append((name, target))
 
@@ -45,6 +59,18 @@ c += ['    ".section __DATA,__zalias_keep\\n.p2align 3\\n"']
 c += [f'    ".quad _{target}\\n"' for target in sorted({t for _, t in plain})]
 c += ['    ".text\\n"', ');']
 text_c = '\n'.join(c) + '\n'
-for path, text in ((out_list, text_list), (out_c, text_c)):
+outputs = [(out_list, text_list), (out_c, text_c)]
+cmake = ['# Generated offset aliases into C-owned data.']
+for owner, aliases in sorted(host_inner.items()):
+    header = out_c.parent / (owner.stem + '_aliases.h')
+    asm = ['__asm__(']
+    asm += [f'    ".globl _{name}\\n.alt_entry _{name}\\n.set _{name}, _{target} + {off}\\n"'
+            for name, target, off in aliases]
+    asm += [');']
+    outputs.append((header, '\n'.join(asm) + '\n'))
+    cmake.append(f'set_property(SOURCE "{owner.as_posix()}" APPEND PROPERTY COMPILE_OPTIONS "-include{header.resolve().as_posix()}" -fno-common)')
+    cmake.append(f'set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "{owner.as_posix()}")')
+outputs.append((out_c.with_suffix('.cmake'), '\n'.join(cmake) + '\n'))
+for path, text in outputs:
     if not path.exists() or path.read_text(encoding='utf-8') != text:  # unchanged: no rebuild
         path.write_text(text, encoding='utf-8')

@@ -222,7 +222,7 @@ def run_port(r, out, extra_env):
     binary = os.path.abspath(os.environ.get("PORT_BIN", os.path.join(ROOT, "build", "diaulos")))
     with open(os.path.join(out, "port.log"), "w") as log:
         subprocess.run([binary, os.environ["ROM"]], cwd=os.path.dirname(binary), env=env, stdout=log,
-                       stderr=subprocess.STDOUT, timeout=int(os.environ.get("SCREEN_DIFF_TIMEOUT", "3600")))
+                       stderr=subprocess.STDOUT, timeout=int(os.environ.get("SCREEN_DIFF_TIMEOUT", "3600")), check=True)
     got = sorted(int(f[5:-4]) for f in os.listdir(shots) if f.startswith("stop_") and f.endswith(".ppm"))
     missing = []
     for f, label in r["port_shots"]:
@@ -289,7 +289,7 @@ def run_ares(r, out):
     exe = os.path.join(build, "ares_ref.exe" if os.name == "nt" else "ares_ref")
     with open(os.path.join(out, "ares.log"), "w") as log:
         subprocess.run([exe, link, scr], env=env, stdout=log, stderr=subprocess.STDOUT,
-                       timeout=int(os.environ.get("SCREEN_DIFF_TIMEOUT", "3600")))
+                       timeout=int(os.environ.get("SCREEN_DIFF_TIMEOUT", "3600")), check=True)
     os.remove(link)
     # ~130 frames per checkpoint at 460 KB each as PPM: keep them as PNG (about a fifth of that)
     try:

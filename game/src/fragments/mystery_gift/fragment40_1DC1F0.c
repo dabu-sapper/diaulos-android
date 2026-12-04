@@ -717,7 +717,7 @@ extern void func_88B010A0(f32, s32);
 extern void func_88B01824(s32, s32, s32, s32);
 // PORT: func_8004D19C is declared in port_types.h
 extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);// PORT: as defined in game/src/47580.c
-extern void func_800495F8(s32, s32, s32, void *, s32);
+void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
 extern void func_800496A4(s32, s32);
 extern void func_8004989C(s32);
 extern void func_800499EC(void);
