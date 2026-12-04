@@ -339,7 +339,7 @@ void func_8220510C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-void func_822056C0(u8 *arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4) {
+void func_822056C0(UiImageNode *arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4) { // PORT: arg0 is the image node (was u8 * read at N64 offsets)
     s32 pad1;
     u16 *tex2;
     s16 x;
@@ -370,9 +370,9 @@ void func_822056C0(u8 *arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4) {
         tex2 = (u16 *)func_8004C990(9, (s16)Port_ReadBE16(base + 6) /* PORT: BE */);
     }
     if (tex2 == NULL) {
-        tex2 = (u16 *)func_8004C990(*(u16 *)(arg0 + 0x24), *(u16 *)(arg0 + 0x26));
+        tex2 = (u16 *)func_8004C990(arg0->archive, arg0->entry); // PORT: N64 +0x24, +0x26
     }
-    c = arg0 + 0x2C;
+    c = arg0->primColor; // PORT: N64 +0x2C
     img2 = func_8004CA60((u8 *)tex2);
     gSPDisplayList(D_800D0510++, D_80094EC0);
     gDPSetEnvColor2(D_800D0510++, c[0], c[1], c[2], 0xFF);
