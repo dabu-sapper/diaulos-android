@@ -20,6 +20,8 @@ deferred until the remaining cases pass.
 | Pass actual float coordinates and scale to Strip400 | Bind | 7.591 | 4.524 |
 | Same four-caller argument fix | Wrap | 7.589 | 4.525 |
 | Same four-caller argument fix | Disable | 6.524 | 3.640 |
+| Respect opaque constant RGBA16 saturation | Confuse Ray | 6.021 | 4.290 |
+| Same constant-write precision fix | Flash | 6.020 | 4.846 |
 
 All listed moves passed every in-scope checkpoint and matched post-move state.
 Artifacts are under `build/comparisons/fog-alpha-fix-v1`, `noise-fix-v1`, and
@@ -54,3 +56,20 @@ An older Stadion workaround initializing the beam strand phase to zero was
 tested and rejected as a parity fix: it worsened Ice Beam. Original stack-write
 traces show several semantic sources for that stale retail local. Investigation
 continues without replacing original behavior with a constant in the reference.
+
+## Opaque constant RGBA16 precision
+
+The remaining full-screen white flashes use actual color-buffer triangles with
+an ENV constant, a first-stage NOP blender and final standard alpha blending.
+Their depth-buffer clear is unrelated. The reference stores saturated channels
+as five bits; a uniform maximum channel reconstructs to 248 before VI gamma
+dither, while the host RGBA8 target previously kept 255. Only proven constant
+PRIM/ENV, opaque, two-cycle passthrough writes to RGBA16 receive the saturation
+ceiling. Midtones, translucent writes, textures, shade gradients, fog, grayscale,
+RGBA32 and custom Prism shaders remain outside this rule. This changes the game
+renderer, not the comparison threshold or image normalization.
+
+`constant-rgba16-v1` contains the complete paired Confuse Ray and Flash evidence.
+Substitute still failed and remains unresolved. The production-selector regression
+at `tools/test_constant_color_precision.py` covers eligible constants and rejects
+other formats, blend paths, translucent inputs and nonconstant combiners.

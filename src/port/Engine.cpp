@@ -68,6 +68,7 @@ using Fast::gPortScreenBgra;
 using Fast::gPortScreenW;
 using Fast::gPortScreenH;
 extern bool gPortDrawLog;
+extern uint64_t gPortDrawLogSerial;
 extern "C" void Port_RequestCapture(uint64_t frame) { sCaptureFrame = frame; }
 extern "C" uint64_t Port_RouteTick(void); // os_devices.cpp
 namespace {
@@ -749,6 +750,7 @@ bool RunFrameWith(void* gfxCommands, const void* mtxReplacements, bool subFrame,
     sWindow->SetTargetFps(targetFps);
     static const bool drawLog = getenv("PORT_DRAWLOG") != nullptr;
     gPortDrawLog = sCaptureFrame != 0 && drawLog; // debug: list the draw states of the captured frame
+    if (gPortDrawLog) ++gPortDrawLogSerial;
     if (gPortDrawLog) fprintf(stderr, "[draw-frame] route=%llu vi=%llu\n",
                              (unsigned long long)Port_RouteTick(), (unsigned long long)Port_ViTick());
     static const bool tracePacing = getenv("PORT_TRACE_PACING") != nullptr;
