@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Generate isolated move routes with prerequisites for successful effects.
+
+Usage: verification_routes.py OUT [MOVE ...] [--seed 1]
+Default: all 251 moves, including a separate Splash control. Each move starts a
+fresh battle, preventing fainting, copied moves and called moves from corrupting
+the following case. Outcomes still require audit; a fixture is not a pass.
+"""
+import argparse
+import json
+from pathlib import Path
+import runpy
+
+CAMPAIGN = runpy.run_path(str(Path(__file__).with_name('move_anim.py')))
+HEALING = {105, 135, 156, 208, 234, 235, 236}
+
+
+def make_case(move, seed):
+    headers = []
+    route = ''.join(CAMPAIGN['make_route']([move], seed))
+    mid = move['id']
+    if mid in HEALING | {138, 220}:
+        headers.append('@hp1 50\n')
+    if mid in {173, 214}:
+        headers.append('@status1 3\n')
+    if mid == 138:
+        headers.append('@status2 3\n')
+    if mid in {68, 117, 243}:
+        route = route.replace('@moves2 150,0,0,0', '@moves2 %d,0,0,0' % (55 if mid == 243 else 33))
+    if mid == 214:
+        route = route.replace('@moves1 214,0,0,0', '@moves1 214,33,0,0')
+    if mid in {117, 118, 144, 214}:
+        # These commands may call another move or omit the ordinary presentation.
+        route = route.replace('CU sync:anim1', 'CU sync:exec1', 1)
+    if mid == 117:
+        # Retain storing turns and release, without requiring a presentation at
+        # the first storing turn. Actual release damage is checked by the audit.
+        route = route[:route.index('shot:117_BIDE_000')]
+        route += ''.join('shot:117_BIDE_%03d 15\n' % f for f in range(0, 1800, 15)) + '60\n'
+    return ''.join(headers) + route
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('out')
+    parser.add_argument('moves', nargs='*')
+    parser.add_argument('--seed', type=int, default=1)
+    args = parser.parse_args()
+    all_moves = CAMPAIGN['load_moves']()
+    moves = CAMPAIGN['resolve'](args.moves, all_moves) if args.moves else all_moves
+    if any(arg.upper() in ('150', 'SPLASH') for arg in args.moves):
+        moves.append(all_moves[149])
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    manifest = []
+    for move in moves:
+        name = '%03d_%s.route' % (move['id'], move['name'].lower())
+        route = make_case(move, args.seed)
+        (out / name).write_text(route)
+        manifest.append(dict(**move, route=name, seed=args.seed,
+                             fixtures=[line for line in route.splitlines() if line.startswith('@')]))
+    (out / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+    print('%d isolated routes -> %s' % (len(manifest), out))
+
+
+if __name__ == '__main__':
+    main()

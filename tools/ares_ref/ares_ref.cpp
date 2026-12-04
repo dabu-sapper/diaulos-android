@@ -256,6 +256,14 @@ constexpr u32 kInitState = 0x8413DE28;       // Battle_InitState(arg0, state): a
 constexpr u32 kInitStateEnd = 0x8413E2EC;
 constexpr u32 kCopyActiveRow = 0x8413D6D4;   // func_8413D6D4(battle mon, party row): its first call in Battle_InitState
 constexpr u32 kTeams = 0x841951F8;           // D_841951F8[2]: each side's team (header 24 bytes, rows of 88 bytes)
+constexpr u32 kMoveCommand = 0x841252D0;
+constexpr u32 kAnimationRecord = 0x841146D4;
+constexpr u32 kActiveRows = 0x84195200;
+constexpr u32 kActingSide = 0x841951BC;
+constexpr u32 kPresentationPacket = 0x84193DD0;
+constexpr u32 kCameraProjection = 0x841114A8;
+constexpr u32 kRenderCamera = 0x8003A4CC;
+constexpr u32 kPerspectiveNode = 0x8003AA58;
 constexpr u32 kSetCallbacks = 0x841125F4;   // func_841125F4(actor, set): an actor's presentation callbacks for a
                                              // record; set 2 = "<user> used <move>!" on the user's actor, the move's
                                              // animation (set 4 attack, 9 stat change, ...) follows
@@ -291,8 +299,10 @@ u32 gSeed = 0, gBase = 0, gBaseSize = 0;
 FILE* gOut = nullptr;
 u64 gFrame = 0;
 std::map<u32, u32> gCalls; // per function: calls since the battle started
+int gHpPercent[2] = {-1, -1}, gStatus[2] = {-1, -1};
 std::vector<u8> gMoves[2]; // ARES_REF_MOVES1 / ARES_REF_MOVES2
 bool gMovesDone = false;
+bool gCamera = false;
 
 auto& ram() { return Nintendo64::rdram.ram; }
 u32 phys(u32 vaddr) { return vaddr & 0x1FFFFFFF; }
@@ -407,19 +417,42 @@ u32 peekWord(long long o, u32 sp) {
 // every Pokémon of both teams gets the moves of ARES_REF_MOVES1 / 2 (party row: moves at +2, PP at +24)
 void applyMoves() {
     for (int side = 0; side < 2; side++) {
-        if (gMoves[side].empty()) continue;
+        if (gMoves[side].empty() && gHpPercent[side] < 0 && gStatus[side] < 0) continue;
         u32 team = rd32(rt(kTeams) + side * 4);
         u32 count = rd8(team + 7);
         for (u32 j = 0; j < count && j < 12; j++) {
             u32 row = team + 24 + j * 88;
-            for (u32 m = 0; m < 4; m++) {
+            for (u32 m = 0; !gMoves[side].empty() && m < 4; m++) {
                 u8 move = m < gMoves[side].size() ? gMoves[side][m] : 0;
                 wr8(row + 2 + m, move);
                 wr8(row + 24 + m, move ? 5 : 0);
             }
+            if (gHpPercent[side] >= 1 && gHpPercent[side] <= 100) {
+                unsigned maximum = ((unsigned)rd8(row + 0x28) << 8) | rd8(row + 0x29);
+                unsigned hp = maximum * gHpPercent[side] / 100;
+                if (maximum && !hp) hp = 1;
+                wr16(row + 0x26, hp);
+            }
+            if (gStatus[side] >= 0 && gStatus[side] <= 255) wr8(row + 0x24, gStatus[side]);
         }
         if (gOut) fprintf(gOut, "M side=%d team=%08x count=%u\n", side + 1, team, count);
     }
+}
+
+void logState(const char* event, unsigned side, unsigned move) {
+    if (!gOut) return;
+    fprintf(gOut, "S event=%s side=%u move=%u", event, side, move);
+    for (unsigned i = 0; i < 2; i++) {
+        u32 row = rd32(rt(kActiveRows) + i * 4);
+        if (!row) { fprintf(gOut, " p%u=none", i + 1); continue; }
+        unsigned hp = ((unsigned)rd8(row + 0x26) << 8) | rd8(row + 0x27);
+        unsigned maximum = ((unsigned)rd8(row + 0x28) << 8) | rd8(row + 0x29);
+        fprintf(gOut, " p%u=%u,%u,%u,%u", i + 1, rd8(row), hp, maximum, rd8(row + 0x24));
+        for (unsigned slot = 0; slot < 4; slot++) fprintf(gOut, ",%u", rd8(row + 2 + slot));
+        for (unsigned slot = 0; slot < 4; slot++) fprintf(gOut, ",%u", rd8(row + 24 + slot));
+    }
+    fputc('\n', gOut);
+    fflush(gOut);
 }
 
 bool hook(u32 address) {
@@ -468,6 +501,31 @@ bool hook(u32 address) {
         return false;
     }
     if (!gBase) return false;
+    if (address == kPerspectiveNode) {
+        u32 camera = rd32(0x80094908);
+        if (gCamera && gOut && camera) {
+            u32 projection = rd32(camera + 0x24), view = rd32(camera + 0x60);
+            fprintf(gOut, "T frame=%llu", (unsigned long long)(gFrame - gSyncLag));
+            for (unsigned i = 0; i < 32; i++) fprintf(gOut, " %08x", rd32(i < 16 ? projection + i * 4 : view + (i - 16) * 4));
+            fputc('\n', gOut);
+            fflush(gOut);
+        }
+        return false;
+    }
+    if (address == rt(kCameraProjection) || address == kRenderCamera) {
+        if (gCamera && gOut) {
+            bool render = address == kRenderCamera;
+            for (unsigned side = 0; side < (render ? 1u : 2u); side++) {
+                u32 camera = cpu.ipu.r[4 + side].u32;
+                fprintf(gOut, "C side=%u frame=%llu", render ? 3 : side + 1, (unsigned long long)(gFrame - gSyncLag));
+                for (unsigned i = 0; i < 5; i++) fprintf(gOut, " %08x", rd32(camera + 0x2C + i * 4));
+                for (unsigned i = 0; i < 9; i++) fprintf(gOut, " %08x", rd32(camera + 0xA8 + i * 4));
+                fputc('\n', gOut);
+                fflush(gOut);
+            }
+        }
+        return false;
+    }
     if (address == rt(kInitState)) { // a battle starts (as the port's Port_XcheckBattleStart)
         gCalls.clear();
         gMovesDone = false;
@@ -483,13 +541,33 @@ bool hook(u32 address) {
         }
         return false;
     }
+    if (address == rt(kMoveCommand)) {
+        unsigned move = cpu.ipu.r[4].u32 & 255, side = rd8(rt(kActingSide)) + 1;
+        if (move && side == 1) syncEvent("exec1");
+        if (move && gOut) {
+            fprintf(gOut, "E side=%u move=%u\n", side, move);
+            logState("execute", side, move);
+        }
+        return false;
+    }
+    if (address == rt(kAnimationRecord)) {
+        int index = (int)cpu.ipu.r[5].u32;
+        bool side1 = cpu.ipu.r[4].u32 == rd32(rt(kSide1Actor));
+        if (gOut && index >= 0 && index < 251) {
+            fprintf(gOut, "V side=%u move=%d\n", side1 ? 1 : 2, index + 1);
+            fflush(gOut);
+        }
+        return false;
+    }
     if (address == rt(kSetCallbacks)) {
         if (cpu.ipu.r[5].u32 != 2) return false;
         bool side1 = cpu.ipu.r[4].u32 == rd32(rt(kSide1Actor));
         if (gForce) restartEffects();
         syncEvent("move");
         if (side1) syncEvent("anim1");
-        if (gOut) fprintf(gOut, "A side=%d frame=%llu\n", side1 ? 1 : 2, (unsigned long long)gFrame), fflush(gOut);
+        unsigned move = rd8(rd32(rt(kPresentationPacket)) + 8);
+        if (gOut) fprintf(gOut, "A side=%d move=%u frame=%llu\n", side1 ? 1 : 2, move, (unsigned long long)gFrame), fflush(gOut);
+        logState("present", side1 ? 1 : 2, move);
         return false;
     }
     if (address == rt(kAccuracyRolled)) {
@@ -498,7 +576,10 @@ bool hook(u32 address) {
         return false;
     }
     if (address == rt(kChooseAction)) {
-        if (cpu.ipu.r[4].u32 == 0) syncEvent("cmd");
+        if (cpu.ipu.r[4].u32 == 0) {
+            logState("cmd", 1, 0);
+            syncEvent("cmd");
+        }
         return false;
     }
     return false;
@@ -508,7 +589,12 @@ void setHooks() {
     auto& cpu = Nintendo64::cpu;
     cpu.hostHooks.addresses = { kSetFragmentMap };
     if (gBase) {
-        for (u32 a : { rt(kInitState), rt(kCopyActiveRow), rt(kSetCallbacks), rt(kChooseAction) }) cpu.hostHooks.addresses.push_back(a);
+        if (gCamera) {
+            cpu.hostHooks.addresses.push_back(rt(kCameraProjection));
+            cpu.hostHooks.addresses.push_back(kRenderCamera);
+            cpu.hostHooks.addresses.push_back(kPerspectiveNode);
+        }
+        for (u32 a : { rt(kInitState), rt(kCopyActiveRow), rt(kSetCallbacks), rt(kChooseAction), rt(kMoveCommand), rt(kAnimationRecord) }) cpu.hostHooks.addresses.push_back(a);
         if (gHit) cpu.hostHooks.addresses.push_back(rt(kAccuracyRolled));
     }
     if (gForce) cpu.hostHooks.addresses.push_back(kOsGetCount); // main code: also the COM's pre-battle reseeds
@@ -545,8 +631,15 @@ std::vector<u8> parseMoves(const char* s) {
 }
 
 void init() {
+    if (const char* v = getenv("ARES_REF_CAMERA")) gCamera = *v && *v != '0';
     const char* rng = getenv("ARES_REF_XCHECK_RNG");
     if (const char* l = getenv("ARES_REF_SYNC_LOG")) gSyncLog = fopen(l, "w");
+    for (int side = 0; side < 2; side++) {
+        std::string hp = "ARES_REF_HP" + std::to_string(side + 1);
+        std::string status = "ARES_REF_STATUS" + std::to_string(side + 1);
+        if (const char* v = getenv(hp.c_str())) gHpPercent[side] = std::atoi(v);
+        if (const char* v = getenv(status.c_str())) gStatus[side] = std::atoi(v);
+    }
     if (const char* m = getenv("ARES_REF_MOVES1")) gMoves[0] = parseMoves(m);
     if (const char* m = getenv("ARES_REF_MOVES2")) gMoves[1] = parseMoves(m);
     if (const char* l = getenv("ARES_REF_PEEK")) {
@@ -579,7 +672,7 @@ void init() {
         }
     }
     if (const char* h = getenv("ARES_REF_HIT")) gHit = *h && *h != '0';
-    if (!rng && gSync.empty() && !gPeekLog && gMoves[0].empty() && gMoves[1].empty() && !gHit) return;
+    if (!rng && gSync.empty() && !gPeekLog && gMoves[0].empty() && gMoves[1].empty() && !gHit && gHpPercent[0] < 0 && gHpPercent[1] < 0 && gStatus[0] < 0 && gStatus[1] < 0) return;
     gForce = rng != nullptr;
     if (rng) gSeed = (u32)strtoul(rng, nullptr, 0);
     if (const char* out = getenv("ARES_REF_XCHECK")) gOut = fopen(out, "w");

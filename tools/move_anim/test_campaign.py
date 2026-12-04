@@ -13,6 +13,22 @@ RUNNER = Path(__file__).with_name('move_anim.py')
 
 
 class CampaignFailure(unittest.TestCase):
+    def test_charging_route_captures_execution_then_attack(self):
+        campaign = runpy.run_path(str(RUNNER))
+        move = campaign['resolve'](['FLY'], campaign['load_moves']())
+        with tempfile.TemporaryDirectory() as tmp:
+            route = Path(tmp) / 'fly.route'
+            route.write_text(''.join(campaign['make_route'](move, 1)))
+            parse = runpy.run_path(str(RUNNER.parent.parent / 'screen_diff/run.py'))['parse_route']
+            data = parse(str(route))
+            self.assertEqual([event for _, event in data['syncs']], ['cmd', 'exec1', 'anim1'])
+            charge = [(f, name) for f, name in data['shots'] if '_hit_' not in name]
+            hit = [(f, name) for f, name in data['shots'] if '_hit_' in name]
+            self.assertEqual(len(charge), 12)
+            self.assertEqual(len(hit), 36)
+            self.assertLess(charge[-1][0], data['syncs'][-1][0])
+            self.assertEqual(hit[0][0], data['syncs'][-1][0])
+
     def test_reference_and_partial_capture_survive_port_failure(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

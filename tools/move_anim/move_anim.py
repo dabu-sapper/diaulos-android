@@ -49,7 +49,8 @@ C_BUTTONS = ("CU", "CR", "CD", "CL")  # move slots 1-4
 
 # effects (moves.tsv column 4) after which the next turns would not go as scripted: last in a batch
 SOLO = {"RAZOR_WIND", "SOLARBEAM", "SKULL_BASH", "SKY_ATTACK", "FLY", "HYPER_BEAM", "SELFDESTRUCT", "FORCE_SWITCH",
-        "TELEPORT", "BATON_PASS", "RAMPAGE", "ROLLOUT", "BIDE", "RAGE", "PERISH_SONG", "DESTINY_BOND", "MEMENTO"}
+        "TELEPORT", "BATON_PASS", "RAMPAGE", "ROLLOUT", "BIDE", "RAGE", "PERISH_SONG", "DESTINY_BOND", "MEMENTO",
+        "TRANSFORM", "METRONOME"}
 CHARGE = {"RAZOR_WIND", "SOLARBEAM", "SKULL_BASH", "SKY_ATTACK", "FLY"}  # a second capture: the attack turn
 
 
@@ -129,12 +130,15 @@ def make_route(batch, seed):
         # every command menu, the first too: 120 frames after sync:cmd, so that both games have shown the menu (and its
         # idle camera shots, whose cycle carries over into the next turns) for the same time when the move is picked
         out.append("# %s (slot %d)\nsync:cmd 120\n" % (label, slot + 1))
-        out.append("A 290 %s sync:anim1\n" % C_BUTTONS[slot])
+        # Charging turns do not enter the normal presentation hook. Start their
+        # first capture at command execution; the next anim1 is the actual hit.
+        charging = m["effect"] in CHARGE
+        out.append("A 290 %s sync:%s\n" % (C_BUTTONS[slot], "exec1" if charging else "anim1"))
         for capture in range(2 if m["effect"] in CHARGE else 1):
             if capture:
                 out.append("sync:anim1\n")
             tag = label + ("_hit" if capture else "")
-            for f in range(0, LENGTH, STEP):
+            for f in range(0, 180 if charging and not capture else LENGTH, STEP):
                 out.append("shot:%s_%03d %d\n" % (tag, f, STEP))
     out.append("60\n")
     return out

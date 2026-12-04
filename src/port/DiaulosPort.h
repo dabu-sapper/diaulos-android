@@ -208,6 +208,9 @@ void Port_XcheckBattleStart(void);                                  // Battle_In
 unsigned int Port_XcheckOsGetCount(int fn, const char* name, unsigned int count); // a seeded osGetCount() caller
 void Port_XcheckApplyMoves(uint8_t* const teams[2]);               // before Battle_InitState copies the active rows
 void Port_XcheckMoveStart(int side1);                               // func_841125F4(actor, 2): "<user> used <move>!"
+void Port_XcheckMoveCommand(unsigned int move);
+void Port_XcheckAnimationRecord(int side1, int index);
+void Port_XcheckCamera(unsigned int side, const float* fovy, const float* eye, const float* at);
 void Port_XcheckCommandStart(void);                                 // func_84134098(0): 1P's action is asked for
 unsigned int Port_XcheckAccuracyRoll(unsigned int roll);           // the hit check's accuracy roll (PORT_XCHECK_HIT)
 void Port_SyncEvent(const char* name); // tools/screen_diff sync points (os_devices.cpp, PORT_SYNC)

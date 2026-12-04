@@ -2,7 +2,46 @@
 
 `move_anim.py` plays chosen moves in a Free Battle on the port and on the original game in ares, takes pictures of
 each move's animation at the same moments on both sides, and ranks the differences. It is meant to be run one Pokémon
-type at a time (one agent per type), then the worst pictures are looked at by eye.
+type at a time or in parallel processes, then the worst pictures are looked at by eye.
+
+## Strict move acceptance
+
+The agreed provisional margin is mean RGB difference **<=6/255**, using the
+existing 320x240 VI-border/filter normalization. A replay completing is not a
+visual pass. Audit each completed batch with:
+
+```sh
+python -I tools/move_anim/audit.py RUN_DIR AUDIT_DIR --threshold 6 --window 60
+python -I tools/move_anim/ledger.py LEDGER_DIR --campaign RUN_ROOT AUDIT_ROOT
+```
+
+The audit retains nominal and aligned scores and writes images for every
+remaining outlier. Timing search stays within the same move and charging/attack
+group. It checks actual move-command IDs, animation records, seeds, and semantic
+HP/status/moveset/PP snapshots. Shared presentation timeouts block acceptance.
+Conditional moves additionally require an actual effect: for example, healing
+must increase injured HP, Counter/Mirror Coat must deal damage, and Snore must
+deal damage while asleep. Metronome and Sleep Talk require a called animation.
+The ledger lists all 251 moves, including missing coverage, and rechecks semantic
+evidence instead of trusting an older audit's pass flag.
+
+Use route headers `@hp1 50` / `@hp2 50` to start a side at a percentage of maximum
+HP, and `@status1 3` / `@status2 3` for three sleep turns. These fixtures are
+applied once, before copying active battle rows, on both implementations. They
+are test inputs, not gameplay fixes. Counter and Mirror Coat need an attacking
+COM moveset rather than Splash. Sleep Talk needs another usable move in its set.
+Review unsupported or unsuccessful contexts explicitly; identical failure
+screens cannot establish successful move coverage.
+
+Generate isolated prerequisite-aware routes with
+`python -I tools/move_anim/verification_routes.py ROUTE_DIR [MOVE ...] --seed 1`.
+Omitting moves generates all 251, including Splash. The manifest records every
+fixture. Run these through `tools/screen_diff/run.py`; generated fixtures still
+require successful effect and visual verification.
+
+For targeted camera debugging, set `PORT_XCHECK_CAMERA=1` and `ARES_REF_CAMERA=1`
+with the existing xcheck log variables. `C` records contain FOV, eye and target
+float bit patterns for both cameras at the same update boundary.
 
 ## One-time setup (cloud container)
 

@@ -45,6 +45,8 @@ and header lines:
   @moves1 <m1>,<m2>,<m3>,<m4>  every Pokémon of 1P gets these moves (Gold/Silver move ids, tools/move_anim/moves.tsv;
                        0 = none) when the battle starts (PORT_XCHECK_MOVES1 / ARES_REF_MOVES1)
   @moves2 <m1>,...     the same for side 2 (the COM): e.g. 150 (Splash) so that only 1P's moves animate
+  @hp1 <1..100> / @hp2 <1..100>  initial HP percentage for every party member on that side
+  @status1 <byte> / @status2 <byte>  initial status byte (e.g. 3 = asleep for three turns)
   @hit                 every move hits: the hit check's accuracy roll counts as 0 on both sides (PORT_XCHECK_HIT /
                        ARES_REF_HIT; the roll is still drawn, so the random numbers after it stay the same)
 # starts a comment.
@@ -66,7 +68,7 @@ BUTTONS = {"A": 0x8000, "B": 0x4000, "Z": 0x2000, "START": 0x1000, "UP": 0x0800,
 
 def parse_route(path):
     """-> dict(presses=[(frame, spec, hold)], shots=[(frame, label)], end, sram, gb, window)"""
-    r = dict(presses=[], shots=[], sram=None, gb=None, gbsav=None, window=(12, 120), ares_delay=0, boot_offset=-165, rng=None, syncs=[], moves=[None, None], hit=False, sticks=[])
+    r = dict(presses=[], shots=[], sram=None, gb=None, gbsav=None, window=(12, 120), ares_delay=0, boot_offset=-165, rng=None, syncs=[], moves=[None, None], fixture={}, hit=False, sticks=[])
     frame = 0
     with open(path, encoding="utf-8") as f:
         lines = f.readlines()
@@ -95,6 +97,11 @@ def parse_route(path):
                 r["rng"] = str(int(val, 0))
             elif key == "hit":
                 r["hit"] = True
+            elif key in ("hp1", "hp2", "status1", "status2"):
+                value = int(val, 0)
+                if not (1 <= value <= 100 if key.startswith("hp") else 0 <= value <= 255):
+                    sys.exit("%s: invalid @%s %s" % (path, key, val))
+                r["fixture"][key] = value
             elif key in ("moves1", "moves2"):
                 r["moves"][int(key[-1]) - 1] = ",".join(str(int(v, 0)) for v in val.replace(" ", "").split(","))
             else:
@@ -142,7 +149,7 @@ def parse_route(path):
     return r
 
 
-SYNC_EVENTS = ("cmd", "move", "anim1")  # PORT_SYNC events: src/port/xcheck.c (Port_XcheckMoveStart), tools/ares_ref (hooks)
+SYNC_EVENTS = ("cmd", "move", "anim1", "exec1")  # matching port xcheck and ares_ref hooks
 
 
 def mask(spec):
@@ -220,13 +227,15 @@ def run_port(r, out, extra_env):
         env["PORT_SYNC_LOG"] = os.path.join(out, "port_sync.txt")
     if r["rng"]:
         env["PORT_XCHECK_RNG"] = r["rng"]
-    if r["rng"] or any(r["moves"]):
+    if r["rng"] or any(r["moves"]) or r["fixture"]:
         env["PORT_XCHECK"] = os.path.join(out, "port_rng.txt")
     if r["hit"]:
         env["PORT_XCHECK_HIT"] = "1"
     for side, moves in enumerate(r["moves"]):
         if moves:
             env["PORT_XCHECK_MOVES%d" % (side + 1)] = moves
+    for key, value in r["fixture"].items():
+        env["PORT_XCHECK_" + key.upper()] = str(value)
     env.update(extra_env)
     binary = os.path.abspath(os.environ.get("PORT_BIN", os.path.join(ROOT, "build", "diaulos")))
     error = None
@@ -290,13 +299,15 @@ def run_ares(r, out):
         env["ARES_REF_SYNC_LOG"] = os.path.join(out, "ares_sync.txt")
     if r["rng"]:
         env["ARES_REF_XCHECK_RNG"] = r["rng"]
-    if r["rng"] or any(r["moves"]):
+    if r["rng"] or any(r["moves"]) or r["fixture"]:
         env["ARES_REF_XCHECK"] = os.path.join(out, "ares_rng.txt")
     if r["hit"]:
         env["ARES_REF_HIT"] = "1"
     for side, moves in enumerate(r["moves"]):
         if moves:
             env["ARES_REF_MOVES%d" % (side + 1)] = moves
+    for key, value in r["fixture"].items():
+        env["ARES_REF_" + key.upper()] = str(value)
     link = os.path.join(out, "rom.z64")  # nall rewrites path arguments with spaces
     if os.path.lexists(link):
         os.remove(link)

@@ -1,5 +1,23 @@
 # Move comparison fixes and validation, 2026-12-04
 
+**Visual acceptance is still in progress.** The execution results below are not
+a claim that all moves passed the agreed mean RGB limit of **6/255**. Shared
+timeouts, missing actual effects and checkpoints above that limit remain
+unverified. The fresh instrumented campaign is under `build/comparisons/parity-v2`,
+and corrected replays and the 251-move ledger are under `build/comparisons/parity-v5`.
+
+The subsequent camera-shake correction (`258c47a`) matches the ROM's `lhu` at
+0x84110BBC: convert the signed phase to `u16` before indexing the cosine table.
+The independent Ember control improves from three outliers (maximum 10.905/255)
+to zero outliers across 36 checkpoints (maximum 3.719/255), with identical move
+execution and HP/status/move/PP snapshots. Other visual findings remain open.
+
+The revised charging route starts at `exec1` for 180 frames, then synchronizes
+at the attack presentation. A fresh Fly control reaches all three sync points
+without timeouts and pairs all 48 captures; five visual outliers remain, so it
+is not visually accepted. Earlier `_hit` captures that timed out do not prove
+charging-attack coverage.
+
 The comparison integration is `comparison/moves-2026-12-04`; fixes are on
 `fix/move-comparison-parity`. See `TRIAGE-2026-12-04.md` for the preserved initial findings.
 The reference remains ares `9408cb43d4948fc3ea6e152a307a34348df3fe04`, libultraship remains

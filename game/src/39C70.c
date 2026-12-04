@@ -339,6 +339,7 @@ void func_8003A4CC(S1_GraphNode *arg0) {
     S1_unk_D_86002F34_00C_060 *temp_s1 = &arg->unk_60;
     S1_unk_D_86002F34_00C_024 *sp48 = &arg->unk_24;
     S1_unk_D_86002F34_00C_018 *temp_s0 = &arg->unk_18;
+    Port_XcheckCamera(3, &sp48->fovy, &temp_s1->eye.x, &temp_s1->at.x);
 
     temp_s0->vp = Gfx_AllocDisplayList(sizeof(Vp) * 1);
     temp_s2->mtx = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
@@ -430,6 +431,11 @@ void Geo_NodeOrtho(void *root) {
 }
 
 void Geo_NodePerspective(void *root) {
+    extern void Port_XcheckMatrices(const u32*, const u32*);
+    if (D_80094908 != NULL) {
+        S1_unk_D_86002F34_00C *camera = D_80094908;
+        Port_XcheckMatrices((const u32*)camera->unk_24.mtx, (const u32*)camera->unk_60.p_mtxf);
+    }
     if (D_80094914 == NULL && ((S1_GraphNode *)root)->unk_0C != NULL) {
         gSPLookAt(D_800D0510++, PORT_PHYS((((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.lookat)));
         gSPPerspNormalize(D_800D0510++, ((S1_unk_D_86002F34_00C *)D_80094908)->unk_24.perspNorm);

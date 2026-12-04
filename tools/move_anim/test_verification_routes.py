@@ -1,0 +1,35 @@
+"""Coverage routes must supply the prerequisites missing in the original batch."""
+from pathlib import Path
+import runpy
+import tempfile
+import unittest
+
+ROUTES = runpy.run_path(str(Path(__file__).with_name('verification_routes.py')))
+MOVES = ROUTES['CAMPAIGN']['load_moves']()
+PARSE = runpy.run_path(str(Path(__file__).parent.parent / 'screen_diff/run.py'))['parse_route']
+
+
+class VerificationRoutes(unittest.TestCase):
+    def route(self, mid):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'case.route'
+            path.write_text(ROUTES['make_case'](MOVES[mid - 1], 1))
+            return PARSE(str(path))
+
+    def test_recover_and_rest_start_injured(self):
+        for mid in (105, 156):
+            self.assertEqual(self.route(mid)['fixture']['hp1'], 50)
+
+    def test_counter_and_mirror_coat_have_damaging_opponents(self):
+        self.assertEqual(self.route(68)['moves'][1], '33,0,0,0')
+        self.assertEqual(self.route(243)['moves'][1], '55,0,0,0')
+
+    def test_sleep_talk_has_sleep_and_a_callable_move(self):
+        route = self.route(214)
+        self.assertEqual(route['fixture']['status1'], 3)
+        self.assertEqual(route['moves'][0], '214,33,0,0')
+        self.assertEqual(route['syncs'][-1][1], 'exec1')
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -23,15 +23,19 @@
 #include <string.h>
 #include "DiaulosPort.h"
 
+extern uint8_t *D_84195200[2];
+extern uint8_t *D_84193DD0;
+extern uint8_t D_841951BC;
 extern unsigned int D_80124D50; // func_8003570C's state (game/src/36300.c)
 
 static struct {
-    int init, force, hit;
+    int init, force, hit, camera;
     uint32_t seed;
     FILE* out;
     uint32_t calls[4];
     uint8_t moves[2][4];
     int haveMoves[2];
+    int hpPercent[2], status[2];
 } g;
 
 static void ParseMoves(const char* s, uint8_t* moves, int* have) {
@@ -56,6 +60,14 @@ static void Init(void) {
     }
     if ((v = getenv("PORT_XCHECK")) != NULL) g.out = fopen(v, "w");
     g.hit = (v = getenv("PORT_XCHECK_HIT")) != NULL && *v && *v != '0';
+    g.camera = (v = getenv("PORT_XCHECK_CAMERA")) != NULL && *v && *v != '0';
+    for (int side = 0; side < 2; side++) {
+        char key[32];
+        snprintf(key, sizeof(key), "PORT_XCHECK_HP%d", side + 1);
+        v = getenv(key); g.hpPercent[side] = v ? atoi(v) : -1;
+        snprintf(key, sizeof(key), "PORT_XCHECK_STATUS%d", side + 1);
+        v = getenv(key); g.status[side] = v ? atoi(v) : -1;
+    }
     ParseMoves(getenv("PORT_XCHECK_MOVES1"), g.moves[0], &g.haveMoves[0]);
     ParseMoves(getenv("PORT_XCHECK_MOVES2"), g.moves[1], &g.haveMoves[1]);
 }
@@ -112,17 +124,87 @@ void Port_XcheckApplyMoves(uint8_t* const teams[2]) {
     for (side = 0; side < 2; side++) {
         uint8_t* team = teams[side];
         unsigned j, m, count;
-        if (!g.haveMoves[side] || team == NULL) continue;
+        if (team == NULL || (!g.haveMoves[side] && g.hpPercent[side] < 0 && g.status[side] < 0)) continue;
         count = team[7];
         for (j = 0; j < count && j < 12; j++) {
             uint8_t* row = team + 24 + j * 88;
-            for (m = 0; m < 4; m++) {
+            for (m = 0; g.haveMoves[side] && m < 4; m++) {
                 row[2 + m] = g.moves[side][m];
                 row[24 + m] = g.moves[side][m] ? 5 : 0;
             }
+            if (g.hpPercent[side] >= 1 && g.hpPercent[side] <= 100) {
+                uint16_t maximum, hp;
+                memcpy(&maximum, row + 0x28, 2);
+                hp = maximum * g.hpPercent[side] / 100;
+                if (maximum && !hp) hp = 1;
+                memcpy(row + 0x26, &hp, 2);
+            }
+            if (g.status[side] >= 0 && g.status[side] <= 255) row[0x24] = g.status[side];
         }
         if (g.out) fprintf(g.out, "M side=%d count=%u\n", side + 1, count), fflush(g.out);
     }
+}
+
+// Stable battle fields at identical semantic boundaries on both implementations.
+// Party rows contain native halfwords on the port; ares reads CPU-order halfwords.
+static void State(const char *event, unsigned side, unsigned move) {
+    unsigned i, slot;
+    if (!g.out) return;
+    fprintf(g.out, "S event=%s side=%u move=%u", event, side, move);
+    for (i = 0; i < 2; i++) {
+        const uint8_t *row = D_84195200[i];
+        uint16_t hp = 0, maximum = 0;
+        if (row == NULL) { fprintf(g.out, " p%u=none", i + 1); continue; }
+        memcpy(&hp, row + 0x26, 2);
+        memcpy(&maximum, row + 0x28, 2);
+        fprintf(g.out, " p%u=%u,%u,%u,%u", i + 1, row[0], hp, maximum, row[0x24]);
+        for (slot = 0; slot < 4; slot++) fprintf(g.out, ",%u", row[2 + slot]);
+        for (slot = 0; slot < 4; slot++) fprintf(g.out, ",%u", row[24 + slot]);
+    }
+    fputc('\n', g.out);
+    fflush(g.out);
+}
+
+void Port_XcheckMoveCommand(unsigned int move) {
+    Init();
+    if (!move) return;
+    if (D_841951BC == 0) Port_SyncEvent("exec1");
+    if (!g.out) return;
+    fprintf(g.out, "E side=%u move=%u\n", D_841951BC + 1, move);
+    State("execute", D_841951BC + 1, move);
+}
+
+void Port_XcheckAnimationRecord(int side1, int index) {
+    Init();
+    if (g.out && index >= 0 && index < 251) {
+        fprintf(g.out, "V side=%u move=%d\n", side1 ? 1 : 2, index + 1);
+        fflush(g.out);
+    }
+}
+
+void Port_XcheckCamera(unsigned int side, const float* fovy, const float* eye, const float* at) {
+    extern uint64_t Port_RouteTick(void);
+    uint32_t bits[14];
+    Init();
+    if (!g.camera || !g.out) return;
+    // Camera projection scalars are consecutive, as are at and up.
+    memcpy(bits, fovy, 20);
+    memcpy(bits + 5, eye, 12);
+    memcpy(bits + 8, at, 24);
+    fprintf(g.out, "C side=%u frame=%llu", side, (unsigned long long)Port_RouteTick());
+    for (unsigned i = 0; i < 14; i++) fprintf(g.out, " %08x", bits[i]);
+    fputc('\n', g.out);
+    fflush(g.out);
+}
+
+void Port_XcheckMatrices(const uint32_t* projection, const uint32_t* view) {
+    extern uint64_t Port_RouteTick(void);
+    Init();
+    if (!g.camera || !g.out) return;
+    fprintf(g.out, "T frame=%llu", (unsigned long long)Port_RouteTick());
+    for (unsigned i = 0; i < 32; i++) fprintf(g.out, " %08x", i < 16 ? projection[i] : view[i - 16]);
+    fputc('\n', g.out);
+    fflush(g.out);
 }
 
 void Port_XcheckMoveStart(int side1) {
@@ -130,9 +212,12 @@ void Port_XcheckMoveStart(int side1) {
     if (g.force) RestartEffects();
     Port_SyncEvent("move");
     if (side1) Port_SyncEvent("anim1");
-    if (g.out) fprintf(g.out, "A side=%d\n", side1 ? 1 : 2), fflush(g.out);
+    if (g.out) fprintf(g.out, "A side=%d move=%u\n", side1 ? 1 : 2, D_84193DD0 ? D_84193DD0[8] : 0), fflush(g.out);
+    State("present", side1 ? 1 : 2, D_84193DD0 ? D_84193DD0[8] : 0);
 }
 
 void Port_XcheckCommandStart(void) {
+    Init();
+    State("cmd", 1, 0);
     Port_SyncEvent("cmd");
 }

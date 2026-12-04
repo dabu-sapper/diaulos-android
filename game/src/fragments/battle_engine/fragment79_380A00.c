@@ -126,6 +126,8 @@ void BattleAnim_UpdateAudioProjections(S1_unk_D_86002F34_00C *arg0, S1_unk_D_860
     f32 reference_distance;
     s16 reference_angle;
     s16 reference_pitch;
+    Port_XcheckCamera(1, &arg0->unk_24.fovy, &arg0->unk_60.eye.x, &arg0->unk_60.at.x);
+    Port_XcheckCamera(2, &arg1->unk_24.fovy, &arg1->unk_60.eye.x, &arg1->unk_60.at.x);
     func_80037120((u8 *)&D_84191208->displayObject.unk_024, &arg0->unk_60.eye, &distance, &angle, &pitch);
     func_8002421C(0, (f32)pitch, (s32)distance);
     if (*(u16 *)((u8 *)D_84193DD0 + 4) == 34 || *(u16 *)((u8 *)D_84193DD0 + 4) == 101) {
@@ -1192,6 +1194,8 @@ void func_84114678(ActivePokemon *arg0) {
 extern ActivePokemon *func_8411E164(ActivePokemon *);
 void BattleAnim_ApplyAnimationRecord(ActivePokemon *arg0, s32 index) {
     u8 *entry;
+
+    Port_XcheckAnimationRecord(arg0 == D_84191208, index);
 
     entry = arg0->animationRecords + index * 20;
     arg0->unk_616 = entry[0];
