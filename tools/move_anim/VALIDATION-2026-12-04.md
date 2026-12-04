@@ -30,7 +30,7 @@ camera/black-frame routes. The broad replay uses seven parallel workers. Five or
 are additionally replayed with the final selector correction, followed by a uniform final-build replay of all
 35 affected batches with ten workers. The final provenance identifies the tested binary by SHA-256.
 
-Final uniform-build result: **35/35 batches complete, 5,148/5,148 paired checkpoints, 283 sync records, no process
+Final uniform-build result: **35/35 batches complete, 5,148/5,148 paired checkpoints, 283 sync records, no game process
 failures, no missing captures and no asymmetric timeouts**. All 18 expected timeout points agree. The 70 initial seed
 draws and 270 move-presentation side events match ares exactly. No animation request was rejected.
 
@@ -49,6 +49,8 @@ Artifacts are local and ignored by git:
 Original ares captures are reused only for the exact original routes, ROM, seed and reference build. Fresh paired
 single-move controls and the wider Ice Punch reference provide independent checks. The preserved original campaign
 and failed intermediate builds remain available; they are not overwritten by the final result collection.
+The final strict report combines five parallel per-batch report workers; their logs are retained in `report-parts`.
+Redundant intermediate serial report jobs were stopped after their captures had been preserved.
 
 The black-frame outliers were real transition frames paired at different times: ares has Twister's transition
 48 frames later (difference about 0.7/255) and Ice Punch's 56 frames later (about 4.9/255 with the wider reference).
