@@ -145,10 +145,11 @@ s32 func_87F0D96C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
             arg1->unk_024 = ring->source->unk_024;
             arg1->unk_030 = ring->source->unk_030;
             arg1->unk_01E = ring->source->unk_01E;
-            ((u8 *)&arg1->unk_03C)[0] = func_87F0D1A0(ring->owner)[0];
-            ((u8 *)&arg1->unk_03C)[1] = func_87F0D1A0(ring->owner)[1];
-            ((u8 *)&arg1->unk_03C)[2] = func_87F0D1A0(ring->owner)[2];
-            ((u8 *)&arg1->unk_03C)[3] = func_87F0D1A0(ring->owner)[3];
+            // PORT: by name (unk_03C is a Color_RGBA8_u32, whose bytes are reversed on the host; the renderer reads .r/.g/.b)
+            arg1->unk_03C.r = func_87F0D1A0(ring->owner)[0];
+            arg1->unk_03C.g = func_87F0D1A0(ring->owner)[1];
+            arg1->unk_03C.b = func_87F0D1A0(ring->owner)[2];
+            arg1->unk_03C.a = func_87F0D1A0(ring->owner)[3];
         }
     }
     return 1;
@@ -158,7 +159,7 @@ s32 func_87F0D96C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
 void func_87F0DA08(s32 arg0, s32 arg1) {
     S1_unk_D_86002F58_004_000 *state;
     MinigamePlayerGlowRing *ring;
-    u8 *c;
+    Color_RGBA8_u32 *c;
 
     state = D_8009491C;
     if (arg0 != 5) {
@@ -166,9 +167,9 @@ void func_87F0DA08(s32 arg0, s32 arg1) {
     }
     ring = (MinigamePlayerGlowRing *)state->unk_000.unk_14;
     if (GLOW_PLAYER(ring->owner, ring->player)->flags & MG_PLAYER_FLAG20) {
-        c = (u8 *)&state->unk_03C;
+        c = &state->unk_03C;
         gDPSetCombine(D_800D0510++, 0xFCFF9BFF, 0xFFFEFE38);
-        gDPSetEnvColor(D_800D0510++, c[0], c[1], c[2], c[3]);
+        gDPSetEnvColor(D_800D0510++, c->r, c->g, c->b, c->a); // PORT: by name (was bytes 0..3, reversed on the host)
         gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)func_8004C990(0x174, 0)));
         gSPDisplayList(D_800D0510++, ring->owner->displayList);
         GeoRender_ApplyMaterialState();

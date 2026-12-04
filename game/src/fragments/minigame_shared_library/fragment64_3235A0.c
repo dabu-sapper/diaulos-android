@@ -18,9 +18,10 @@ u8 D_87F0F600[4] = { 0xFF, 0xFF, 0x64, 0xFF };
 u8 D_87F0F604[4] = { 0xA0, 0x46, 0x00, 0xFF };
 u8 D_87F0F608[4] = { 0xA0, 0x78, 0x00, 0xFF };
 u8 D_87F0F60C[4] = { 0x46, 0x28, 0x00, 0xFF };
-u8 *D_87F0F610 = D_87F11940;
+static MinigameCore sMinigameCore;
+MinigameCore *D_87F0F610 = &sMinigameCore;
 u32 func_87F00930(void) {
-    return ((u32)D_87F0F610[0x3D]) >> 7;
+    return ((u32)D_87F0F610->flags) >> 7;
 }
 
 // Color pair handed to func_87F00944. The callee reads both words byte-by-byte
@@ -41,7 +42,7 @@ extern s32 func_800504BC(s16 *);
 // between D_87F0F600/D_87F0F604 and D_87F0F608/D_87F0F60C over a 41-frame
 // cycle; otherwise arg1/arg2 are used as given. The OR operands are written in
 // the order IDO needs to evaluate the channels like retail.
-void func_87F00944(u8 *arg0, unk_func_87F01110_color arg1, unk_func_87F01110_color arg2, s32 arg3) {
+void func_87F00944(UiImageNode *arg0, unk_func_87F01110_color arg1, unk_func_87F01110_color arg2, s32 arg3) { // PORT: arg0 is the image node (was u8 * read at N64 offsets)
     static s32 sPulseTimer = 0; // D_87F0F614
     s32 pad; // keeps pos at sp+0x48
     s16 pos[2];
@@ -84,8 +85,8 @@ void func_87F00944(u8 *arg0, unk_func_87F01110_color arg1, unk_func_87F01110_col
                            ((arg2.rgba[0] & 0xFF) << 24);
         }
     }
-    func_8004D19C(*(s16 *)(arg0 + 8) + pos[0], *(s16 *)(arg0 + 0xA) + pos[1],
-                  func_8004C990(*(u16 *)(arg0 + 0x24), *(u16 *)(arg0 + 0x26)), 0, 0);
+    func_8004D19C(arg0->node.x + pos[0], arg0->node.y + pos[1],
+                  func_8004C990(arg0->archive, arg0->entry), 0, 0); // PORT: N64 +0x8, +0xA, +0x24, +0x26
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
@@ -94,7 +95,7 @@ void func_87F00944(u8 *arg0, unk_func_87F01110_color arg1, unk_func_87F01110_col
 
 /* mkdraft:func_87F01110 begin */
 
-extern void func_87F00944(u8 *arg0, unk_func_87F01110_color arg1, unk_func_87F01110_color arg2, s32 arg3);
+extern void func_87F00944(UiImageNode *arg0, unk_func_87F01110_color arg1, unk_func_87F01110_color arg2, s32 arg3);
 
 // Always returns 1. arg0 == 0 only clears bit 1 of the u16 at arg1 + 2.
 // arg0 == 1 picks a color pair for func_87F00944: the word at D_87F0F610 + 0x10
@@ -115,58 +116,59 @@ s32 func_87F01110(s32 arg0, u8 *arg1) {
         (*(u16 *)(arg1 + 2)) = (u16) ((*(u16 *)(arg1 + 2)) & 0xFFFD);
         break;
     case 1:
-        switch ((*(s32 *)(D_87F0F610 + 0x10))) {
+        switch (D_87F0F610->mode) {
         case 0:
-            switch ((mode = *(u32 *)(arg1 + 0x20))) {
+            switch ((mode = (u32)(uintptr_t)((UiNode *)arg1)->userData)) {
             case 0:
-                if ((*(s32 *)(D_87F0F610 + 0x30)) == 2) {
+                if (D_87F0F610->selected == 2) {
                     selected = 1;
                 }
                 break;
             case 1:
-                if ((*(s32 *)(D_87F0F610 + 0x30)) == 3) {
+                if (D_87F0F610->selected == 3) {
                     selected = 1;
                 }
                 break;
             case 2:
-                if ((*(s32 *)(D_87F0F610 + 0x30)) == 4) {
+                if (D_87F0F610->selected == 4) {
                     selected = 1;
                 }
                 break;
             }
             break;
         case 1:
-            switch ((mode = *(u32 *)(arg1 + 0x20))) {
+            switch ((mode = (u32)(uintptr_t)((UiNode *)arg1)->userData)) {
             case 0:
-                if ((*(s32 *)(D_87F0F610 + 0x30)) == 2) {
+                if (D_87F0F610->selected == 2) {
                     selected = 1;
                 }
                 break;
             case 1:
-                if ((*(s32 *)(D_87F0F610 + 0x30)) == 4) {
+                if (D_87F0F610->selected == 4) {
                     selected = 1;
                 }
                 break;
             }
             break;
         case 2:
-            switch ((mode = *(u32 *)(arg1 + 0x20))) {
+            switch ((mode = (u32)(uintptr_t)((UiNode *)arg1)->userData)) {
             case 0:
-                if ((*(s32 *)(D_87F0F610 + 0x30)) == 2) {
+                if (D_87F0F610->selected == 2) {
                     selected = 1;
                 }
                 break;
             case 1:
-                if ((*(s32 *)(D_87F0F610 + 0x30)) == 4) {
+                if (D_87F0F610->selected == 4) {
                     selected = 1;
                 }
                 break;
             }
             break;
         }
-        prim.word = 0xFFFFEBFF;
-        env.word = 0xAA5A00FF;
-        func_87F00944(arg1, prim, env, selected);
+        // PORT: set by byte (a word store reverses the bytes on the host): FFFFEBFF, AA5A00FF
+        prim.rgba[0] = 0xFF, prim.rgba[1] = 0xFF, prim.rgba[2] = 0xEB, prim.rgba[3] = 0xFF;
+        env.rgba[0] = 0xAA, env.rgba[1] = 0x5A, env.rgba[2] = 0x00, env.rgba[3] = 0xFF;
+        func_87F00944((UiImageNode *)arg1, prim, env, selected);
         break;
     }
     return 1;
@@ -190,27 +192,27 @@ void func_87F012BC(s32 arg0, void *arg1) {
         (*(u16 *)((u8 *)arg1 + 2)) = (u16) ((*(u16 *)((u8 *)arg1 + 2)) & 0xFFFD);
         return;
     case 1:
-        temp_v0 = (*(s32 *)(D_87F0F610 + 0x10));
+        temp_v0 = D_87F0F610->mode;
         switch (temp_v0) {                          /* irregular */
         case 0:
-            temp_v0_2 = (*(s32 *)((u8 *)arg1 + 0x20));
+            temp_v0_2 = ((s32)(intptr_t)((UiNode *)arg1)->userData);
             switch (temp_v0_2) {                    /* irregular */
             case 0:
-                if ((*(s32 *)(D_87F0F610 + 0x30)) == 2) {
+                if (D_87F0F610->selected == 2) {
                     (*(u16 *)((u8 *)arg1 + 2)) = (u16) ((*(u16 *)((u8 *)arg1 + 2)) | 2);
                     return;
                 }
                 (*(u16 *)((u8 *)arg1 + 2)) = (u16) ((*(u16 *)((u8 *)arg1 + 2)) & 0xFFFD);
                 return;
             case 1:
-                if ((*(s32 *)(D_87F0F610 + 0x30)) == 3) {
+                if (D_87F0F610->selected == 3) {
                     (*(u16 *)((u8 *)arg1 + 2)) = (u16) ((*(u16 *)((u8 *)arg1 + 2)) | 2);
                     return;
                 }
                 (*(u16 *)((u8 *)arg1 + 2)) = (u16) ((*(u16 *)((u8 *)arg1 + 2)) & 0xFFFD);
                 return;
             case 2:
-                if ((*(s32 *)(D_87F0F610 + 0x30)) == 4) {
+                if (D_87F0F610->selected == 4) {
                     (*(u16 *)((u8 *)arg1 + 2)) = (u16) ((*(u16 *)((u8 *)arg1 + 2)) | 2);
                     return;
                 }
@@ -219,17 +221,17 @@ void func_87F012BC(s32 arg0, void *arg1) {
             }
             break;
         case 1:
-            temp_v0_3 = (*(s32 *)((u8 *)arg1 + 0x20));
+            temp_v0_3 = ((s32)(intptr_t)((UiNode *)arg1)->userData);
             switch (temp_v0_3) {                    /* irregular */
             case 0:
-                if ((*(s32 *)(D_87F0F610 + 0x30)) == 2) {
+                if (D_87F0F610->selected == 2) {
                     (*(u16 *)((u8 *)arg1 + 2)) = (u16) ((*(u16 *)((u8 *)arg1 + 2)) | 2);
                     return;
                 }
                 (*(u16 *)((u8 *)arg1 + 2)) = (u16) ((*(u16 *)((u8 *)arg1 + 2)) & 0xFFFD);
                 return;
             case 1:
-                if ((*(s32 *)(D_87F0F610 + 0x30)) == 4) {
+                if (D_87F0F610->selected == 4) {
                     (*(u16 *)((u8 *)arg1 + 2)) = (u16) ((*(u16 *)((u8 *)arg1 + 2)) | 2);
                     return;
                 }
@@ -238,17 +240,17 @@ void func_87F012BC(s32 arg0, void *arg1) {
             }
             break;
         case 2:
-            temp_v0_4 = (*(s32 *)((u8 *)arg1 + 0x20));
+            temp_v0_4 = ((s32)(intptr_t)((UiNode *)arg1)->userData);
             switch (temp_v0_4) {                    /* irregular */
             case 0:
-                if ((*(s32 *)(D_87F0F610 + 0x30)) == 2) {
+                if (D_87F0F610->selected == 2) {
                     (*(u16 *)((u8 *)arg1 + 2)) = (u16) ((*(u16 *)((u8 *)arg1 + 2)) | 2);
                     return;
                 }
                 (*(u16 *)((u8 *)arg1 + 2)) = (u16) ((*(u16 *)((u8 *)arg1 + 2)) & 0xFFFD);
                 return;
             case 1:
-                if ((*(s32 *)(D_87F0F610 + 0x30)) == 4) {
+                if (D_87F0F610->selected == 4) {
                     (*(u16 *)((u8 *)arg1 + 2)) = (u16) ((*(u16 *)((u8 *)arg1 + 2)) | 2);
                     return;
                 }
@@ -285,48 +287,45 @@ extern s32 func_8004DCFC(u8 *cursor, s32 *errors);
 void func_87F014C4(s32 arg0, s32 arg1) {
     u8 *pool_block;
     s32 pad[8]; // FAKE: named-local area; without it the callback pointer spills to 0x24 instead of 0x20 (score 202)
-    s32 slot_offset;
-    s32 resource;
+    void *resource;
 
     resource = func_8004DC6C(arg1);
-    slot_offset = arg0 * 4;
-    *(s32 *)(D_87F0F610 + slot_offset + 0x14) = resource;
-    if (resource != 0) {
+    D_87F0F610->resource[arg0] = resource;
+    if (resource != NULL) {
         pool_block = MainPool_AllocState(main_pool_get_available(), 0);
-        *(s32 *)(D_87F0F610 + slot_offset + 0x20) = func_8004EB58((s32)pool_block,
-            *(s32 *)(D_87F0F610 + slot_offset + 0x14));
+        D_87F0F610->node[arg0] = func_8004EB58(pool_block, D_87F0F610->resource[arg0]);
         MainPool_FinalizeAllocation(pool_block);
-        func_8004DCFC(*(u8 **)(D_87F0F610 + slot_offset + 0x14), (s32 *)(D_87F0F610 + 0x2C));
+        func_8004DCFC(D_87F0F610->resource[arg0], &D_87F0F610->errors);
         // 'PNC1'..'PNC3' channel ids and 'PKM1'..'PKM4' sequence ids.
         // func_87F01110 and func_87F012BC are the per-sequence callbacks;
         // func_87F012BC sets or clears bit 1 of the node's flags word.
         switch (arg1) {
         case 118:
-            func_87F0AB08(*(void **)(D_87F0F610 + slot_offset + 0x20), 0x504E4331, func_87F01110, NULL);
-            func_87F0AB08(*(void **)(D_87F0F610 + slot_offset + 0x20), 0x504E4332, func_87F01110, (void *)1);
-            func_87F0AB08(*(void **)(D_87F0F610 + slot_offset + 0x20), 0x504E4333, func_87F01110, (void *)2);
-            func_87F0AB08(*(void **)(D_87F0F610 + slot_offset + 0x20), 0x504B4D31, func_87F012BC, NULL);
-            func_87F0AB08(*(void **)(D_87F0F610 + slot_offset + 0x20), 0x504B4D34, func_87F012BC, (void *)1);
-            func_87F0AB08(*(void **)(D_87F0F610 + slot_offset + 0x20), 0x504B4D32, func_87F012BC, (void *)2);
-            func_87F0AA80(*(void **)(D_87F0F610 + slot_offset + 0x20), 0x504B4D31, &D_87F1121C);
-            func_87F0AA80(*(void **)(D_87F0F610 + slot_offset + 0x20), 0x504B4D32, &D_87F11234);
-            func_87F0AA80(*(void **)(D_87F0F610 + slot_offset + 0x20), 0x504B4D34, &D_87F11298);
+            func_87F0AB08(D_87F0F610->node[arg0], 0x504E4331, func_87F01110, NULL);
+            func_87F0AB08(D_87F0F610->node[arg0], 0x504E4332, func_87F01110, (void *)1);
+            func_87F0AB08(D_87F0F610->node[arg0], 0x504E4333, func_87F01110, (void *)2);
+            func_87F0AB08(D_87F0F610->node[arg0], 0x504B4D31, func_87F012BC, NULL);
+            func_87F0AB08(D_87F0F610->node[arg0], 0x504B4D34, func_87F012BC, (void *)1);
+            func_87F0AB08(D_87F0F610->node[arg0], 0x504B4D32, func_87F012BC, (void *)2);
+            func_87F0AA80(D_87F0F610->node[arg0], 0x504B4D31, &D_87F1121C);
+            func_87F0AA80(D_87F0F610->node[arg0], 0x504B4D32, &D_87F11234);
+            func_87F0AA80(D_87F0F610->node[arg0], 0x504B4D34, &D_87F11298);
             return;
         case 194:
-            func_87F0AB08(*(void **)(D_87F0F610 + slot_offset + 0x20), 0x504E4331, func_87F01110, NULL);
-            func_87F0AB08(*(void **)(D_87F0F610 + slot_offset + 0x20), 0x504E4332, func_87F01110, (void *)1);
-            func_87F0AB08(*(void **)(D_87F0F610 + slot_offset + 0x20), 0x504B4D31, func_87F012BC, NULL);
-            func_87F0AB08(*(void **)(D_87F0F610 + slot_offset + 0x20), 0x504B4D32, func_87F012BC, (void *)1);
-            func_87F0AA80(*(void **)(D_87F0F610 + slot_offset + 0x20), 0x504B4D31, &D_87F1121C);
-            func_87F0AA80(*(void **)(D_87F0F610 + slot_offset + 0x20), 0x504B4D32, &D_87F11234);
+            func_87F0AB08(D_87F0F610->node[arg0], 0x504E4331, func_87F01110, NULL);
+            func_87F0AB08(D_87F0F610->node[arg0], 0x504E4332, func_87F01110, (void *)1);
+            func_87F0AB08(D_87F0F610->node[arg0], 0x504B4D31, func_87F012BC, NULL);
+            func_87F0AB08(D_87F0F610->node[arg0], 0x504B4D32, func_87F012BC, (void *)1);
+            func_87F0AA80(D_87F0F610->node[arg0], 0x504B4D31, &D_87F1121C);
+            func_87F0AA80(D_87F0F610->node[arg0], 0x504B4D32, &D_87F11234);
             return;
         case 121:
-            func_87F0AB08(*(void **)(D_87F0F610 + slot_offset + 0x20), 0x504E4331, func_87F01110, NULL);
-            func_87F0AB08(*(void **)(D_87F0F610 + slot_offset + 0x20), 0x504E4332, func_87F01110, (void *)1);
-            func_87F0AB08(*(void **)(D_87F0F610 + slot_offset + 0x20), 0x504B4D34, func_87F012BC, NULL);
-            func_87F0AB08(*(void **)(D_87F0F610 + slot_offset + 0x20), 0x504B4D32, func_87F012BC, (void *)1);
-            func_87F0AA80(*(void **)(D_87F0F610 + slot_offset + 0x20), 0x504B4D34, &D_87F11298);
-            func_87F0AA80(*(void **)(D_87F0F610 + slot_offset + 0x20), 0x504B4D32, &D_87F11234);
+            func_87F0AB08(D_87F0F610->node[arg0], 0x504E4331, func_87F01110, NULL);
+            func_87F0AB08(D_87F0F610->node[arg0], 0x504E4332, func_87F01110, (void *)1);
+            func_87F0AB08(D_87F0F610->node[arg0], 0x504B4D34, func_87F012BC, NULL);
+            func_87F0AB08(D_87F0F610->node[arg0], 0x504B4D32, func_87F012BC, (void *)1);
+            func_87F0AA80(D_87F0F610->node[arg0], 0x504B4D34, &D_87F11298);
+            func_87F0AA80(D_87F0F610->node[arg0], 0x504B4D32, &D_87F11234);
             break;
         }
     }
@@ -334,19 +333,19 @@ void func_87F014C4(s32 arg0, s32 arg1) {
 /* mkdraft:func_87F014C4 end */
 
 void func_87F01870(void *arg0) {
-    D_87F0F610 = D_87F11940;
-    *(void **)(D_87F0F610 + 0xC) = arg0;
-    *(s32 *)(D_87F0F610 + 0x30) = 2;
-    D_87F0F610[0x3D] &= ~0x80; // Clears the bit func_87F00930 returns.
-    D_87F0F610[0x3C] = 0;
-    func_87F0E390((MinigameInput *)D_87F0F610, *(void **)(D_87F0F610 + 0xC)); // TODO(port): D_87F0F610 is read at N64 offsets; its session at 0xC overlaps the host MinigameInput
-    switch ((*(u8 **)(D_87F0F610 + 0xC))[0x2180]) {
+    D_87F0F610 = &sMinigameCore;
+    D_87F0F610->session = arg0;
+    D_87F0F610->selected = 2;
+    D_87F0F610->flags &= ~0x80; // Clears the bit func_87F00930 returns.
+    D_87F0F610->alpha = 0;
+    func_87F0E390(&D_87F0F610->input, D_87F0F610->session); // TODO(port): D_87F0F610 is read at N64 offsets; its session at 0xC overlaps the host MinigameInput
+    switch (D_87F0F610->session[0x2180]) {
         case 0:
-            *(s32 *)(D_87F0F610 + 0x10) = 0;
+            D_87F0F610->mode = 0;
             func_87F014C4(0, 118);
             break;
         case 1:
-            *(s32 *)(D_87F0F610 + 0x10) = 1;
+            D_87F0F610->mode = 1;
             func_87F014C4(1, 194);
             func_87F014C4(2, 121);
             break;
@@ -358,7 +357,7 @@ void func_87F01934(void) {
     s32 offset;
 
     for (offset = 0; offset < 8; offset += 2) {
-        *(u16 *)(D_87F0F610 + offset + 0x34) = entry->flags;
+        D_87F0F610->controllerFlags[offset / 2] = entry->flags;
         func_80006148(entry);
         entry++;
     }
@@ -370,7 +369,7 @@ void func_87F019A4(void) {
     s32 offset;
 
     for (offset = 0; offset < 8; offset += 2) {
-        entry->flags = *(u16 *)(D_87F0F610 + offset + 0x34);
+        entry->flags = D_87F0F610->controllerFlags[offset / 2];
         entry++;
     }
 }
@@ -380,7 +379,7 @@ extern void Audio_PlayDefaultSound(s32);
 extern void func_8002809C();
 void func_87F019F0(void) {
     func_8002809C();
-    if ((*(s32 *)((u8 *)(D_87F0F610) + (0x30))) == 2) {
+    if (D_87F0F610->selected == 2) {
         Audio_PlayDefaultSound(0xCF08);
         return;
     }
@@ -393,7 +392,7 @@ extern void func_80028014(void);
 
 // FAKE: two no-op spellings that shift uopt's colour walk, both semantically
 // identical to the plain forms beside them. `>> 7` is the same test as
-// `(s8)D_87F0F610[0x3D] >= 0` (retail's `lb` + `bltzl`): uopt allocates a temp
+// `(s8)D_87F0F610->flags >= 0` (retail's `lb` + `bltzl`): uopt allocates a temp
 // for the shift, then folds the shift into the branch, so the temp claims a
 // colour and emits no instruction. `& 0xFF` is a no-op on the u8 lvalue read
 // by `|=`; its temp folds into the `ori` and claims the colour that the
@@ -404,26 +403,26 @@ s32 func_87F01A40(void) {
     s32 result;
     u16 buttons;
 
-    buttons = func_87F0E610((MinigameInput *)D_87F0F610, -1);
+    buttons = func_87F0E610(&D_87F0F610->input, -1);
     if (StageContext_GetFadeMode() != 0) {
         result = 2;
         goto end;
     }
-    if ((*(u8 **)(D_87F0F610 + 0xC))[0x2180] == 4) {
+    if (D_87F0F610->session[0x2180] == 4) {
         result = 0;
         goto end;
     }
-    if ((((u32)D_87F0F610[0x3D]) >> 7) == 0) {
+    if ((((u32)D_87F0F610->flags) >> 7) == 0) {
         if (buttons & 0x1000) {
             func_87F01934();
             result = 1;
-            D_87F0F610[0x3D] = (D_87F0F610[0x3D] & 0xFF) | 0x80;
-            switch ((*(u8 **)(D_87F0F610 + 0xC))[0x2180]) {
+            D_87F0F610->flags = (D_87F0F610->flags & 0xFF) | 0x80;
+            switch (D_87F0F610->session[0x2180]) {
             case 0:
-                *(s32 *)(D_87F0F610 + 0x10) = 0;
+                D_87F0F610->mode = 0;
                 break;
             case 1:
-                *(s32 *)(D_87F0F610 + 0x10) = 1;
+                D_87F0F610->mode = 1;
                 break;
             }
             func_80028014();
@@ -433,57 +432,57 @@ s32 func_87F01A40(void) {
         goto end;
     }
     result = 1;
-    switch (*(s32 *)(D_87F0F610 + 0x10)) {
+    switch (D_87F0F610->mode) {
     case 0:
-        *(s32 *)(D_87F0F610 + 0x30) += ((buttons & 0x400) > 0) - ((buttons & 0x800) > 0);
-        if (*(s32 *)(D_87F0F610 + 0x30) < 2) {
-            *(s32 *)(D_87F0F610 + 0x30) = 4;
+        D_87F0F610->selected += ((buttons & 0x400) > 0) - ((buttons & 0x800) > 0);
+        if (D_87F0F610->selected < 2) {
+            D_87F0F610->selected = 4;
         }
-        if (*(s32 *)(D_87F0F610 + 0x30) > 4) {
-            *(s32 *)(D_87F0F610 + 0x30) = 2;
+        if (D_87F0F610->selected > 4) {
+            D_87F0F610->selected = 2;
         }
         break;
     case 1:
     case 2:
-        *(s32 *)(D_87F0F610 + 0x30) += (((buttons & 0x400) > 0) - ((buttons & 0x800) > 0)) * 2;
-        if (*(s32 *)(D_87F0F610 + 0x30) < 2) {
-            *(s32 *)(D_87F0F610 + 0x30) = 4;
+        D_87F0F610->selected += (((buttons & 0x400) > 0) - ((buttons & 0x800) > 0)) * 2;
+        if (D_87F0F610->selected < 2) {
+            D_87F0F610->selected = 4;
         }
-        if (*(s32 *)(D_87F0F610 + 0x30) > 4) {
-            *(s32 *)(D_87F0F610 + 0x30) = 2;
+        if (D_87F0F610->selected > 4) {
+            D_87F0F610->selected = 2;
         }
         break;
     }
     if (buttons & 0xC00) {
         Audio_PlayDefaultSound(0xCF01);
     }
-    if (D_87F0F610[0x3C] < 0xA0) {
-        D_87F0F610[0x3C] += 0x14;
+    if (D_87F0F610->alpha < 0xA0) {
+        D_87F0F610->alpha += 0x14;
     } else {
-        D_87F0F610[0x3C] = 0xB4;
+        D_87F0F610->alpha = 0xB4;
     }
     if (buttons & 0x9000) {
-        if (*(s32 *)(D_87F0F610 + 0x10) == 1) {
-            if (*(s32 *)(D_87F0F610 + 0x30) == 4) {
-                *(s32 *)(D_87F0F610 + 0x10) = 2;
-                *(s32 *)(D_87F0F610 + 0x30) = 2;
+        if (D_87F0F610->mode == 1) {
+            if (D_87F0F610->selected == 4) {
+                D_87F0F610->mode = 2;
+                D_87F0F610->selected = 2;
                 func_80028014();
                 goto end;
             }
             func_87F019A4();
-            result = *(s32 *)(D_87F0F610 + 0x30);
+            result = D_87F0F610->selected;
             if (result == 2) {
-                D_87F0F610[0x3D] &= ~0x80;
-                D_87F0F610[0x3C] = 0;
+                D_87F0F610->flags &= ~0x80;
+                D_87F0F610->alpha = 0;
             }
             func_87F019F0();
             goto end;
         } else {
             func_87F019A4();
-            result = *(s32 *)(D_87F0F610 + 0x30);
+            result = D_87F0F610->selected;
             if (result == 2) {
-                D_87F0F610[0x3D] &= ~0x80;
-                D_87F0F610[0x3C] = 0;
+                D_87F0F610->flags &= ~0x80;
+                D_87F0F610->alpha = 0;
             }
             func_87F019F0();
             goto end;
@@ -494,10 +493,10 @@ end:
 }
 /* mkdraft:func_87F01A40 end */
 
-extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
+extern void func_800503A4(struct UiNode *arg0);// PORT: as defined in game/src/4F800.c
 void func_87F01D44(void) {
-    if ((u32)D_87F0F610[0x3D] >> 7) {
-        func_87F08FA0(D_87F0F610[0x3C]);
-        func_800503A4(((s32 *)(D_87F0F610 + 0x20))[*(s32 *)(D_87F0F610 + 0x10)]);
+    if ((u32)D_87F0F610->flags >> 7) {
+        func_87F08FA0(D_87F0F610->alpha);
+        func_800503A4(D_87F0F610->node[D_87F0F610->mode]);
     }
 }

@@ -269,6 +269,49 @@ static void **Port_SceneModelList(S1_MemoryBlock *pool, u32 list, s32 count) {
     return out;
 }
 
+// PORT: the animation bank of an archive-8 model blob (func_8004DF38 builds the model's layouts itself): the blob's
+// descriptor holds the track counts and big-endian address lists, which Port_SceneAnimationBank must hand out as host
+// lists. Remembered for the blob like Fragment_ProcessGeoLayout's models.
+void Port_BuildModelAnimationBank(S1_MemoryBlock *pool, void *blob) {
+    const u8 *code = (const u8 *)blob;
+    u32 tableLink = 0;
+    const u8 *table;
+    SceneProcessedModel *model;
+    u32 pseudo;
+    s32 i;
+
+    if (blob == NULL) {
+        return;
+    }
+    for (i = 0; i < 12 && tableLink == 0; i++) {
+        u32 w = Port_ReadBE32(code + 0x20 + i * 4);
+        if ((w >> 26) == 0x0F) {
+            u32 next = Port_ReadBE32(code + 0x24 + i * 4);
+            if ((next >> 26) == 0x09 && ((next >> 21) & 31) == ((w >> 16) & 31)) {
+                tableLink = (w << 16) + (s32)(s16)(next & 0xFFFF);
+            }
+        }
+    }
+    if (tableLink == 0) {
+        return;
+    }
+    pseudo = Port_VAddrOfLink(blob, tableLink);
+    table = (const u8 *)func_80003240(pseudo != 0 ? pseudo : tableLink);
+    model = table != NULL ? MainPool_AllocAligned(pool, sizeof(SceneProcessedModel), 8) : NULL;
+    if (model == NULL) {
+        return;
+    }
+    bzero(model, sizeof(*model));
+    model->species = Port_ReadBE16(table);
+    model->geometryCount = table[3];
+    model->transformCount = table[4];
+    model->eventCount = table[5];
+    model->transformTracks = Port_SceneModelList(pool, Port_ReadBE32(table + 0xC), model->transformCount);
+    model->eventTracks = Port_SceneModelList(pool, Port_ReadBE32(table + 0x10), model->eventCount);
+    model->entry = (SceneModelEntry)blob;
+    Port_RememberSceneModel(blob, model);
+}
+
 SceneProcessedModel *Fragment_ProcessGeoLayout(S1_MemoryBlock *pool, void *blob, S1_arg1_func_80010CA8 adjustment,
                                                u8 format, s32 special) {
     const u8 *code = (const u8 *)blob;

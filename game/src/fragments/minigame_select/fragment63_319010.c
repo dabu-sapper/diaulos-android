@@ -34,7 +34,7 @@ extern void func_80038E14(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f3
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: func_87F025B8 is declared in port_types.h
 extern void func_87F0455C(void);
-extern void func_87F04314(s32, s32, s32, void *, s32, s32, s32, s32, s32, void *, void *, void *);
+// PORT: func_87F04314 is declared in fragment64_shared.h
 // Sets the die physics' tuning and registers them with the debug editor.
 void func_87E156A0(MinigameDice *arg0) {
     MinigameDiePhysics *physics = &arg0->physics;

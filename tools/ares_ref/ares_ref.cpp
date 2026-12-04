@@ -276,6 +276,15 @@ const Caller kCallers[] = { { kInitState, kInitStateEnd, "Battle_InitState" },
                             { 0x84302148, 0x84302280, "func_84302148" },
                             { 0x8AB04210, 0x8AB04AE4, "func_8AB04210" } }; // Pokémon Quiz's setup (fragment45): its
                                                                              // question order's LCG seed
+// Mini-games: callers that seed the resident LCG (func_80035700) from osGetTime(); with a seed, func_80035700 gets a
+// splitmix64 value instead (stream index 4 on, as the port's Port_XcheckOsGetCount fn). And both generators restart
+// when a mini-game's own fragment (ids 0x50-0x5B, link 0x86000000-0x86BFFFFF) is mapped, as the port's
+// Port_XcheckFragmentMapped.
+constexpr u32 kLcgSeed = 0x80035700; // func_80035700(seed): main code
+const Caller kSeedCallers[] = { { 0x87E01424, 0x87E015C0, "func_87E01424" },   // the Mini-Game Park select screen
+                                { 0x86202AC4, 0x86202C14, "func_86202AC4" },   // Furret's Frolic
+                                { 0x86405CB4, 0x86405E08, "func_86405CB4" } }; // Rampage Rolling
+constexpr u32 kSeedStream0 = 4;
 
 // ---- sync points (script "sync <frame> <event>", tools/screen_diff sync:<event>) ----
 // The script's frames are route frames: they follow VI frames, except that at each sync point's frame they wait until
@@ -432,6 +441,11 @@ bool hook(u32 address) {
         u32 id = cpu.ipu.r[4].u32, vaddr = cpu.ipu.r[5].u32, size = cpu.ipu.r[6].u32;
         if (id == kBattleId) place(vaddr, size);
         else if (gBase && vaddr < gBase + gBaseSize && gBase < vaddr + size) unplace(); // other code over the old place
+        if (id >= 0x50 && id <= 0x5B) syncEvent("load"); // sync:load: a mini-game's fragment was mapped
+        if (gForce && id >= 0x50 && id <= 0x5B) {
+            restartEffects();
+            if (gOut) fprintf(gOut, "G %u frame=%llu\n", id, (unsigned long long)gFrame), fflush(gOut);
+        }
         return false;
     }
     if (gPeekLog && gFrame >= gPeekFirst && gFrame <= gPeekLastFrame) {
@@ -468,6 +482,21 @@ bool hook(u32 address) {
             u32 v = streamValue(gSeed, key, k);
             if (gOut) fprintf(gOut, "R %s %u 0 %u frame=%llu\n", kCallers[fn].name, k, v, (unsigned long long)gFrame), fflush(gOut);
             return returnWith((u64)(s64)(s32)v);
+        }
+        return false;
+    }
+    if (gForce && address == kLcgSeed) {
+        u32 ra = (u32)cpu.ipu.r[31].u64;
+        for (u32 i = 0; i < sizeof kSeedCallers / sizeof kSeedCallers[0]; i++) {
+            u32 from = rtAny(kSeedCallers[i].from);
+            if (!from || ra < from || ra >= from + (kSeedCallers[i].to - kSeedCallers[i].from)) continue;
+            restartEffects();
+            u32 key = (kSeedStream0 + i) << 16, k = gCalls[key]++;
+            u32 v = streamValue(gSeed, key, k);
+            if (gOut) fprintf(gOut, "R %s %u 0 %u frame=%llu\n", kSeedCallers[i].name, k, v, (unsigned long long)gFrame), fflush(gOut);
+            if (strcmp(kSeedCallers[i].name, "func_87E01424") != 0) syncEvent("seed"); // a mini-game's own seed (not the menu's)
+            cpu.ipu.r[4].u64 = (u64)(s64)(s32)v;
+            return false;
         }
         return false;
     }
@@ -516,6 +545,7 @@ void setHooks() {
         if (gHit) cpu.hostHooks.addresses.push_back(rt(kAccuracyRolled));
     }
     if (gForce) cpu.hostHooks.addresses.push_back(kOsGetCount); // main code: also the COM's pre-battle reseeds
+    if (gForce) cpu.hostHooks.addresses.push_back(kLcgSeed);    // main code: the mini-games' osGetTime() seeds
     for (auto& pk : gPeeks) if (gBase || !inBattle(pk.link)) cpu.hostHooks.addresses.push_back(peekAddress(pk.link));
     std::sort(cpu.hostHooks.addresses.begin(), cpu.hostHooks.addresses.end());
     cpu.hostHooks.addresses.erase(std::unique(cpu.hostHooks.addresses.begin(), cpu.hostHooks.addresses.end()),

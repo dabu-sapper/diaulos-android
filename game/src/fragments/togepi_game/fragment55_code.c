@@ -1,4 +1,10 @@
 #include "global.h"
+#include "fragment64_shared.h"
+#include <stdlib.h>
+#include <stdio.h>
+extern MinigameModelSlot *func_87F03884(F34F0Pool *, s32, S1_unk_D_86002F58_004_000 *, f32, f32, f32, s16, f32, s32);
+extern void func_87F03BB0(MinigameFxPool *, s32);
+extern void func_87F03700(F34F0Pool *, s32);
 #include "72C30.h" // PORT: MinigameSession (MG_SESSION_MON)
 #include "geo.h"
 extern S1_GraphNode D_87F15B70[1]; // PORT: a graph container node (fragment64_shared.h), host-sized
@@ -20,13 +26,7 @@ extern S1_GraphNode D_87F15B70[1]; // PORT: a graph container node (fragment64_s
 extern Stage55MainState gStage55MainState;
 
 
-struct Stage55FadeModel {
-    u8 unk00[0x1D];
-    u8 alpha;
-    u8 unk1E[0x1A];
-    f32 scale_z;
-    u8 unk3C[0x12C];
-};
+
 
 
 extern Gfx *D_800D0510;
@@ -62,21 +62,21 @@ void Stage55_DrawAnimatedResource(s32 arg0, s32 arg1) {
     u32 advance;
     s32 frame;
     void *resource; // PORT: a pointer (was 32-bit)
-    u8 *context;
+    Row86706A30 *context; // PORT: the model part being drawn (D_8009491C, a host display object)
     if (arg0 == 0) {
         func_8004C990(205, 0);
     }
     if (arg0 == 5) {
         context = D_8009491C;
-        if (*(u32 *)(context + 0x14) >= 72) {
-            *(u32 *)(context + 0x14) = 0;
+        if (*(u32 *)&PI(context, 0x14) >= 72) {
+            *(u32 *)&PI(context, 0x14) = 0;
         }
-        frame = (*(u32 *)(context + 0x14)) / 3;
+        frame = (*(u32 *)&PI(context, 0x14)) / 3;
         if (frame >= 12) {
             frame = 0;
             if (D_8670B394 == 0) {
                 advance = func_8003570C() & 1;
-                (*(u32 *)(context + 0x14)) += advance;
+                (*(u32 *)&PI(context, 0x14)) += advance;
             }
         } else if (frame >= 6) {
             frame = 11 - frame;
@@ -88,7 +88,7 @@ void Stage55_DrawAnimatedResource(s32 arg0, s32 arg1) {
         gSPDisplayList(D_800D0510++, D_8670C958);
         GeoRender_ApplyMaterialState();
         if (D_8670B394 == 0) {
-            (*(u32 *)(context + 0x14))++;
+            (*(u32 *)&PI(context, 0x14))++;
         }
     }
 }
@@ -116,7 +116,7 @@ extern void GeoRender_ApplyMaterialState(void);
 
 
 void func_86700418(s32 arg0, s32 arg1) {
-    void *context;
+    Row86706A30 *context; // PORT: the model part being drawn (D_8009491C, a host display object)
     s32 index;
     s32 spare; // FAKE: declared-only local; its home slot makes the frame 0x38 bytes and
                // moves the context spill to 0x34(sp). Without it the frame is 0x30 bytes
@@ -124,7 +124,7 @@ void func_86700418(s32 arg0, s32 arg1) {
 
     if (arg0 == 5) {
         context = D_8009491C;
-        index = *(s32 *)((u8 *)context + 0x14);
+        index = PI(context, 0x14);
         // FAKE: the 3-way read of context makes IDO place the context spill after the
         // li a0,0x1B2. Without the statement the spill moves earlier and the reloc-aware
         // diff score is 240.
@@ -143,7 +143,7 @@ void func_86700418(s32 arg0, s32 arg1) {
             gSPDisplayList(D_800D0510++, D_8670C964);
             GeoRender_ApplyMaterialState();
         } else {
-            *(f32 *)((u8 *)context + 0x2C) = -5000.0f;
+            PF(context, 0x2C) = -5000.0f;
         }
     }
 }
@@ -156,12 +156,12 @@ extern struct { s32 unk_00; u8 unk_04[0xA8]; } D_8672843C[];
 // D_8670BD64[D_8672843C[index].unk_00], and display list D_8670C95C; GS draws only
 // while D_8670BBA4 is 1 and otherwise stores -5000.0f at 0x2C of the context.
 void func_86700588(s32 arg0, s32 arg1) {
-    void *context;
+    Row86706A30 *context; // PORT: the model part being drawn (D_8009491C, a host display object)
     s32 index;
 
     if (arg0 == 5) {
         context = D_8009491C;
-        index = *(s32 *)((u8 *)context + 0x14);
+        index = PI(context, 0x14);
         if (D_8670BBA4 == 1) {
             D_8670C960 = func_8004C990(387, D_8670BD64[D_8672843C[index].unk_00]);
             gDPPipeSync(D_800D0510++);
@@ -171,7 +171,7 @@ void func_86700588(s32 arg0, s32 arg1) {
             gSPDisplayList(D_800D0510++, D_8670C95C);
             GeoRender_ApplyMaterialState();
         } else {
-            *(f32 *)((u8 *)context + 0x2C) = -5000.0f;
+            PF(context, 0x2C) = -5000.0f;
         }
     }
 }
@@ -181,12 +181,12 @@ extern Gfx *D_800D0510;
 extern u8 *func_8004CA60(u8 *);
 /* function: func_867006C4 */
 void func_867006C4(s32 arg0, s32 arg1) {
-    void *context;
+    Row86706A30 *context; // PORT: the model part being drawn (D_8009491C, a host display object)
     s32 index;
 
     if (arg0 == 5) {
         context = D_8009491C;
-        index = *(s32 *)((u8 *)context + 0x14);
+        index = PI(context, 0x14);
         D_8670C97C = func_8004C990(0x1B2, D_8670AB90[index]);
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
@@ -202,8 +202,8 @@ void func_867006C4(s32 arg0, s32 arg1) {
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
 
 
-void func_867007B4(s32 arg0, u8 *arg1) {
-    s32 index = *(s32 *)(arg1 + 0x14);
+void func_867007B4(s32 arg0, S1_GraphNode *arg1) { // PORT: arg1 is the node (its unk_14 holds the player index)
+    s32 index = (s32)(intptr_t)arg1->unk_14;
     s32 i;
 
     if (arg0 == 5) {
@@ -229,7 +229,7 @@ void func_867007B4(s32 arg0, u8 *arg1) {
         }
 
         for (i = 0; i < 16; i++) {
-            vtx[i] = D_8670B850[i];
+            memcpy(&vtx[i], (u8 *)D_8670B850 + i * sizeof(Vtx), sizeof(Vtx)); // PORT: lifted storage is only 8-aligned
             // FAKE: the byte-cast offset read is what makes IDO load the scroll offset before
             // the table entry, and keeps the table in f16 as the add destination.
             *(s16 *)((u8 *)vtx + i * 0x10 + 0xA) =
@@ -282,26 +282,26 @@ s32 func_86700FD4(s32 arg0, s32 arg1) {
     limit = 1000.0f;
     best_i = 0x3E8;
     if (arg1 == 0) {
-        limit = D_86710C20[arg0].z + (30.0f * D_8670C890);
+        limit = D_86710C20[arg0].unk_024.z + (30.0f * D_8670C890);
     }
     for (i = 0, row = D_86711760[arg0]; i != 0x3C; i += 4, row += 4) {
-        z0 = row->z;
-        if (((row->z) <= limit) && (D_86710C20[arg0].z <= z0) && (D_8670C980[arg0][i].unk04[0] >= 0)) {
+        z0 = row->unk_024.z;
+        if (((row->unk_024.z) <= limit) && (D_86710C20[arg0].unk_024.z <= z0) && (D_8670C980[arg0][i].unk04[0] >= 0)) {
             best_i = i;
             limit = z0;
         }
-        z1 = row[1].z;
-        if ((z1 <= limit) && (D_86710C20[arg0].z <= z1) && (D_8670C980[arg0][i + 1].unk04[0] >= 0)) {
+        z1 = row[1].unk_024.z;
+        if ((z1 <= limit) && (D_86710C20[arg0].unk_024.z <= z1) && (D_8670C980[arg0][i + 1].unk04[0] >= 0)) {
             best_i = i + 1;
             limit = z1;
         }
-        z2 = row[2].z;
-        if ((z2 <= limit) && (D_86710C20[arg0].z <= z2) && (D_8670C980[arg0][i + 2].unk04[0] >= 0)) {
+        z2 = row[2].unk_024.z;
+        if ((z2 <= limit) && (D_86710C20[arg0].unk_024.z <= z2) && (D_8670C980[arg0][i + 2].unk04[0] >= 0)) {
             best_i = i + 2;
             limit = z2;
         }
-        z3 = row[3].z;
-        if ((z3 <= limit) && (D_86710C20[arg0].z <= z3) && (D_8670C980[arg0][i + 3].unk04[0] >= 0)) {
+        z3 = row[3].unk_024.z;
+        if ((z3 <= limit) && (D_86710C20[arg0].unk_024.z <= z3) && (D_8670C980[arg0][i + 3].unk04[0] >= 0)) {
             best_i = i + 3;
             limit = z3;
         }
@@ -318,7 +318,6 @@ s32 func_86700FD4(s32 arg0, s32 arg1) {
 // there and keeps the fragment layout.
 void func_86701224_padding(void) {}
 
-extern s32 D_86728328;
 
 
 s32 func_8670122C(s32 arg0) {
@@ -344,13 +343,13 @@ s32 func_8670122C(s32 arg0) {
     }
     ctx = (Stage55RankCtx *) ((u8 *) &D_86728328 + arg0 * 0x38);
     cur = &D_86710C20[arg0];
-    limit = (ctx->unk00 + cur->z) - (f32) (flag * 0x96);
+    limit = (ctx->unk00 + cur->unk_024.z) - (f32) (flag * 0x96);
     found = 0x3E8;
     row = D_86711760[arg0];
     for (index = 0; index < 0x3C; index++) {
-        z = row->z;
+        z = row->unk_024.z;
         if (z <= limit) {
-            if (cur->z <= z) {
+            if (cur->unk_024.z <= z) {
                 slot_id = D_8670C984[arg0][index][0];
                 if (slot_id >= 0) {
                     flag_ptr = &D_8670B374 + arg0;
@@ -422,8 +421,8 @@ void func_867014C0(s32 idx, Ctx86701C6C *ctx) {
             j -= 60;
         }
         row = &D_86711760[idx][j];
-        if (row->z < z + 80.0f) {
-            if (row->x < tx) {
+        if (row->unk_024.z < z + 80.0f) {
+            if (row->unk_024.x < tx) {
                 left++;
             } else {
                 right++;
@@ -517,7 +516,7 @@ void func_86701874(s32 idx, Ctx86701C6C *ctx) {
     slot = &D_8670C980[idx][dir];
     sz = slot->unk04[1] * D_8670C890; st = &D_86728408[dir * 0 + idx]; wall = st->unk1C; if (&wall) {} if (0) { if (e->unk18) {} if (e->unk0C) {} } if (tx < sz + wall) { ENT_86701C6C(idx).unk18 = 1; } else if (sz + wall < tx) { ENT_86701C6C(idx).unk18 = -1; } // FAKE: one line for as1 scheduling; the if (0) block gives the e item a bitpos between D_8670C890 and sz + wall so its spill lands at 0x24
     nv = e->unk18;
-    d = z - row->z;
+    d = z - row->unk_024.z;
     dir = nv;
     e->unk24 = dir;
     if (d == 0.0f) {
@@ -555,15 +554,15 @@ void func_86701874(s32 idx, Ctx86701C6C *ctx) {
             e->unk1C = e->unk08 * -a;
         }
     }
-    if (row->z <= (((f32 (*)[2])D_8670BAE8)[slot->unk04[0]][1] + 1.0f) * D_8670C890 + z) {
+    if (row->unk_024.z <= (((f32 (*)[2])D_8670BAE8)[slot->unk04[0]][1] + 1.0f) * D_8670C890 + z) {
         v = slot->unk04[1] * D_8670C890 + st->unk1C;
         if (e->unk24 == 1) {
             if (v < tx) {
-                row->x = v;
+                row->unk_024.x = v;
                 ctx->done = 1;
             }
         } else if (tx < v) {
-            row->x = v;
+            row->unk_024.x = v;
             ctx->done = 1;
         }
     }
@@ -604,10 +603,10 @@ void func_86701C6C(s32 idx) {
         return;
     }
     ENT_86701C6C(idx).unk1C = 0;
-    sCurCtx->x = D_86711760[idx][sCurCtx->slot].x;
-    sCurCtx->z = D_86711760[idx][sCurCtx->slot].z;
-    sCurCtx->tx = D_86710C20[idx].x;
-    if (sCurCtx->z < D_86710C20[idx].z + ENT_86701C6C(idx).unk00) {
+    sCurCtx->x = D_86711760[idx][sCurCtx->slot].unk_024.x;
+    sCurCtx->z = D_86711760[idx][sCurCtx->slot].unk_024.z;
+    sCurCtx->tx = D_86710C20[idx].unk_024.x;
+    if (sCurCtx->z < D_86710C20[idx].unk_024.z + ENT_86701C6C(idx).unk00) {
         rnd = guRandom() % 100;
         if (rnd >= 51) {
             ENT_86701C6C(idx).unk34 = 1;
@@ -636,9 +635,9 @@ void func_86701C6C(s32 idx) {
         }
         ENT_86701C6C(idx).unk1C = ENT_86701C6C(idx).unk34 * (ENT_86701C6C(idx).unk2C + 1) * 10;
     }
-    if (D_86711760[idx][ENT_86701C6C(idx).unk20].z < D_86710C20[idx].z) {
+    if (D_86711760[idx][ENT_86701C6C(idx).unk20].unk_024.z < D_86710C20[idx].unk_024.z) {
         ENT_86701C6C(idx).unk1C = 0;
-        if (D_86728408[idx].unk38 == 0 || D_86710C20[idx].z < D_8670BAD8) {
+        if (D_86728408[idx].unk38 == 0 || D_86710C20[idx].unk_024.z < D_8670BAD8) {
             ENT_86701C6C(idx).unk20 = func_86700FD4(idx, 1);
         }
     }
@@ -709,8 +708,7 @@ void func_8670211C(void) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-extern M2C_UNK D_8670BDC8;
-extern M2C_UNK D_86728328;
+extern s32 D_8670BDC8[4];
 
 
 void func_86702434(void)
@@ -766,8 +764,8 @@ void func_86702434(void)
           temp_ft3 = (f32) (0x19 - (guRandom() % 10));
           *((f32 *) (((u8 *) temp_s0) + 4)) = temp_ft3;
           *((s32 *) (((u8 *) temp_s0) + (0x10 & 0xFFFFFFFF))) = 4;
-          *((f32 *) (((u8 *) temp_s0) + 8)) = (f32) (((f64) (((((f32) func_8003570C()) / 4294967296.0f) * 0.3f) * ((f32) (*((&D_8670BDC8) + (*((s32 *) (((u8 *) temp_s0) + 0x30)))))))) + 1.5);
-          *((f32 *) (((u8 *) temp_s0) + 0xC)) = (f32) (((f64) (((((f32) func_8003570C()) / 4294967296.0f) * 0.5f) * ((f32) (*((&D_8670BDC8) + (*((s32 *) (((u8 *) temp_s0) + 0x30)))))))) + 4.0);
+          *((f32 *) (((u8 *) temp_s0) + 8)) = (f32) (((f64) (((((f32) func_8003570C()) / 4294967296.0f) * 0.3f) * ((f32) (*(D_8670BDC8 + (*((s32 *) (((u8 *) temp_s0) + 0x30)))))))) + 1.5);
+          *((f32 *) (((u8 *) temp_s0) + 0xC)) = (f32) (((f64) (((((f32) func_8003570C()) / 4294967296.0f) * 0.5f) * ((f32) (*(D_8670BDC8 + (*((s32 *) (((u8 *) temp_s0) + 0x30)))))))) + 4.0);
 
           break;
 
@@ -776,8 +774,8 @@ void func_86702434(void)
           temp_ft4 = (f32) (0x19 - (guRandom() % 10));
           *((f32 *) (((u8 *) temp_s0) + 4)) = temp_ft4;
           *((s32 *) (((u8 *) temp_s0) + 0x10)) = 3;
-          *((f32 *) (((u8 *) temp_s0) + 8)) = (f32) (((f64) (((((f32) func_8003570C()) / 4294967296.0f) * 0.2f * ((f32) (*((&D_8670BDC8) + (*((s32 *) (((u8 *) temp_s0) + 0x30))))))))) + 1.3);
-          *((f32 *) (((u8 *) temp_s0) + 0xC)) = (f32) (((f64) (((((f32) func_8003570C()) / 4294967296.0f) * 0.2f * ((f32) (*((&D_8670BDC8) + (*((s32 *) (((u8 *) temp_s0) + 0x30))))))))) + 3.5);
+          *((f32 *) (((u8 *) temp_s0) + 8)) = (f32) (((f64) (((((f32) func_8003570C()) / 4294967296.0f) * 0.2f * ((f32) (*(D_8670BDC8 + (*((s32 *) (((u8 *) temp_s0) + 0x30))))))))) + 1.3);
+          *((f32 *) (((u8 *) temp_s0) + 0xC)) = (f32) (((f64) (((((f32) func_8003570C()) / 4294967296.0f) * 0.2f * ((f32) (*(D_8670BDC8 + (*((s32 *) (((u8 *) temp_s0) + 0x30))))))))) + 3.5);
           break;
 
         case 3:
@@ -787,10 +785,10 @@ void func_86702434(void)
           *((s32 *) (((u8 *) temp_s0) + 0x10)) = 2;
           temp_v0_6 = func_8003570C();
           var_ft1_4 = (f32) ((u32) temp_v0_6);
-          *((f32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 8)) = (f32) (((f64) (((f32) (*((&D_8670BDC8) + (*((s32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 0x30)))))) * ((var_ft1_4 / 4294967296.0f) * 0.15f))) + 1.15);
+          *((f32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 8)) = (f32) (((f64) (((f32) (*(D_8670BDC8 + (*((s32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 0x30)))))) * ((var_ft1_4 / 4294967296.0f) * 0.15f))) + 1.15);
           temp_v0_7 = func_8003570C();
           var_ft2 = (f32) ((u32) temp_v0_7);
-          *((f32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 0xC)) = (f32) (((f64) (((f32) (*((&D_8670BDC8) + (*((s32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 0x30)))))) * ((var_ft2 / 4294967296.0f) * 0.15f))) + 2.8);
+          *((f32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 0xC)) = (f32) (((f64) (((f32) (*(D_8670BDC8 + (*((s32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 0x30)))))) * ((var_ft2 / 4294967296.0f) * 0.15f))) + 2.8);
           break;
 
         case 4:
@@ -800,10 +798,10 @@ void func_86702434(void)
           *((s32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 0x10)) = 1;
           temp_v0_8 = func_8003570C();
           var_ft5_3 = (f32) ((u32) temp_v0_8);
-          *((f32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 8)) = (f32) (((f64) (((f32) (*((&D_8670BDC8) + (*((s32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 0x30)))))) * ((var_ft5_3 / 4294967296.0f) * 0.15f))) + 1.0);
+          *((f32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 8)) = (f32) (((f64) (((f32) (*(D_8670BDC8 + (*((s32 *) (((u8 *) (((u8 *) (&D_86728328)) + (var_s3 * 0x38))) + 0x30)))))) * ((var_ft5_3 / 4294967296.0f) * 0.15f))) + 1.0);
           temp_v0_9 = func_8003570C();
           var_ft0 = (f32) ((u32) temp_v0_9);
-          *((f32 *) (((u8 *) temp_s0) + 0xC)) = (f32) (((f64) (((f32) (*((&D_8670BDC8) + (*((s32 *) (((u8 *) temp_s0) + 0x30)))))) * ((var_ft0 / 4294967296.0f) * 0.15f))) + 2.2);
+          *((f32 *) (((u8 *) temp_s0) + 0xC)) = (f32) (((f64) (((f32) (*(D_8670BDC8 + (*((s32 *) (((u8 *) temp_s0) + 0x30)))))) * ((var_ft0 / 4294967296.0f) * 0.15f))) + 2.2);
 
       }
 
@@ -846,7 +844,7 @@ void func_86702B28(void)
   D_8670C894 = D_8670C890 * 16.0f;
   D_8670B3C8 = 18.0f;
   D_8670C8A0 = D_8670B3C8 * 39.0f;
-  D_8670C89C = (f32)D_86710C4C + 5.0f * D_8670B3C8;
+  D_8670C89C = D_86710C20[0].unk_024.z + 5.0f * D_8670B3C8;
   neg = -1;
   base = D_86727CE8;
   for (i = 0; i < 400; i++)
@@ -856,13 +854,13 @@ void func_86702B28(void)
   value = D_8670BB80;
   for (i = 0; i < 4; i++)
   {
-    *((f32 *) (((u8 *) (&D_86710C20[i])) + 0x2C)) = -280.0f;
-    *((f32 *) (((u8 *) (&D_867100C8[i])) + 0x2C)) = -280.0f;
+    D_86710C20[i].unk_024.z = -280.0f;
+    D_867100C8[i].unk_024.z = -280.0f;
     *((f32 *) (((u8 *) (&D_86728408[i])) + 0x1C)) = ((((f32) i) * 120.0f) + (-240.0f)) * scale;
-    *((s16 *) (((u8 *) (&D_86710C20[i])) + 0x20)) = 0;
-    *((f32 *) (((u8 *) (&D_86710C20[i])) + 0x38)) = value;
-    *((f32 *) (((u8 *) (&D_86710C20[i])) + 0x34)) = value;
-    *((f32 *) (((u8 *) (&D_86710C20[i])) + 0x30)) = value;
+    D_86710C20[i].unk_01E.y = 0;
+    D_86710C20[i].unk_030.z = value;
+    D_86710C20[i].unk_030.y = value;
+    D_86710C20[i].unk_030.x = value;
     *((s32 *) (((u8 *) (&D_86728408[i])) + 0x00)) = 0;
     *((s32 *) (((u8 *) (&D_86728408[i])) + 0x08)) = 0;
     *((s32 *) (((u8 *) (&D_86728408[i])) + 0x04)) = 0;
@@ -903,7 +901,7 @@ void func_86702B28(void)
     {
       D_8670C980[i][j].resource_index = -1;
       D_8670C980[i][j].unk04[0] = -1;
-      *((s32 *) (((u8 *) (&D_86711760[i][j])) + 0x14)) = 0;
+      D_86711760[i][j].unk_000.unk_14 = 0;
     }
 
   }
@@ -942,14 +940,17 @@ void func_86702B28(void)
  */
 s32 D_8670BDC0 = 0;
 s32 D_8670BDC4 = 0;
-s32 D_8670BDC8 = 5;
-s32 D_8670BDCC[3] = { 4, 3, 2 };
+// PORT: one array (retail: 5, 4, 3, 2 contiguous, indexed by character); two host globals aren't adjacent.
+s32 D_8670BDC8[4] = { 5, 4, 3, 2 };
 f32 D_8670BDD8[12][3] = {
     { 0.8f, 0.8f, 0.8f }, { 0.8f, 1.0f, 0.8f }, { 0.8f, 1.0f, 0.8f },
     { 0.6f, 0.6f, 0.6f }, { 0.6f, 0.6f, 0.6f }, { 0.6f, 0.6f, 0.6f },
     { 0.4f, 0.4f, 0.4f }, { 0.4f, 0.4f, 0.4f }, { 0.4f, 0.4f, 0.4f },
     { 4.0f, 4.0f, 4.0f }, { 0.12f, 0.12f, 0.12f }, { 3.5f, 3.5f, 3.5f },
 };
+// PORT: the byte tables of D_8670AB90 sit in word-swapped s32 storage (lifted as host-order words), so a byte at N64
+// address a is at a ^ 3 (the storage is 4-aligned).
+#define MB55(base, i) (*(u8 *)((uintptr_t)((base) + (i)) ^ 3))
 #define st (&D_86728408[idx])
 #define row (&D_86711760[idx][slotIdx])
 #define slot (&D_8670C980[idx][slotIdx])
@@ -996,7 +997,7 @@ void func_86702E50(s32 idx) {
 loop:
     if (st->unk18 < 20) {
         slotIdx = st->unk14;
-        if (D_8670C900[2] == 12U) {
+        if (MB55(D_8670C900, 2) == 12U) {
             st->unk18++;
             if (BB48(0x54) < st->unk18) {
                 BB48(0x54) = st->unk18;
@@ -1011,13 +1012,13 @@ loop:
             }
         }
         slot->unk04[2] = st->unk60;
-        c0 = D_8670C900[0];
-        cur1 = D_8670C900[1];
-        c3 = D_8670C900[3];
-        c4 = D_8670C900[4];
-        c5 = D_8670C900[5];
+        c0 = MB55(D_8670C900, 0);
+        cur1 = MB55(D_8670C900, 1);
+        c3 = MB55(D_8670C900, 3);
+        c4 = MB55(D_8670C900, 4);
+        c5 = MB55(D_8670C900, 5);
         if (D_8670BDB4[st->unk18 / 4] == 1) {
-            c0 = 18 - D_8670C900[0];
+            c0 = 18 - MB55(D_8670C900, 0);
             c3 = 18 - c3;
             c4 = 18 - c4;
             c5 = 18 - c5;
@@ -1061,46 +1062,46 @@ loop:
         if (BB48(0x44) != 0) {
             slot->unk04[1] = c3;
         }
-        slot->resource_index = D_8670C900[2];
-        slot->unk04[0] = D_8670C900[2];
-        row->scale[0] = D_8670BDD8[(s32)D_8670C900[2]][0];
-        row->scale[1] = D_8670BDD8[(s32)D_8670C900[2]][1];
-        row->scale[2] = D_8670BDD8[(s32)D_8670C900[2]][2];
-        if (D_8670C900[2] == 11) {
+        slot->resource_index = MB55(D_8670C900, 2);
+        slot->unk04[0] = MB55(D_8670C900, 2);
+        row->unk_030.x = D_8670BDD8[(s32)MB55(D_8670C900, 2)][0];
+        row->unk_030.y = D_8670BDD8[(s32)MB55(D_8670C900, 2)][1];
+        row->unk_030.z = D_8670BDD8[(s32)MB55(D_8670C900, 2)][2];
+        if (MB55(D_8670C900, 2) == 11) {
             st->unkA0 += (func_8003570C() & 1) + 1;
             if (st->unkA0 >= 3) {
                 st->unkA0 = 0;
             }
-            row->unk14 = st->unkA0 * 18;
+            row->unk_000.unk_14 = st->unkA0 * 18;
         }
         if (((s32 *)D_86727CE8)[st->unk60] == 1) {
             slot->resource_index = 10;
             slot->unk04[0] = 10;
             slot->unk04[1] = c0;
-            row->scale[0] = D_8670BDD8[10][0];
-            row->scale[1] = D_8670BDD8[10][1];
-            row->scale[2] = D_8670BDD8[10][2];
+            row->unk_030.x = D_8670BDD8[10][0];
+            row->unk_030.y = D_8670BDD8[10][1];
+            row->unk_030.z = D_8670BDD8[10][2];
         }
         st->unk60++;
         if (st->unk60 >= 401) {
             st->unk60 = 0;
         }
-        row->z = cur1 * D_8670B3C8 + base;
-        row->x = st->unk1C + D_8670C854 + c0 * D_8670C890;
+        row->unk_024.z = cur1 * D_8670B3C8 + base;
+        row->unk_024.x = st->unk1C + D_8670C854 + c0 * D_8670C890;
         if (slot->unk04[0] == 9) {
-            row->y = 120.0f;
+            row->unk_024.y = 120.0f;
         } else {
-            row->y = 90.0f;
+            row->unk_024.y = 90.0f;
         }
-        row->unk20 = 0;
-        row->unk1E = 0;
+        row->unk_01E.y = 0;
+        row->unk_01E.x = 0;
         if (slot->unk04[0] == 10) {
-            row->unk1E = 0x2C00;
+            row->unk_01E.x = 0x2C00;
         }
-        if (D_86711760[idx][st->unk20].z <= row->z) {
+        if (D_86711760[idx][st->unk20].unk_024.z <= row->unk_024.z) {
             st->unk20 = slotIdx;
         }
-        if (row->z < 450.0f) {
+        if (row->unk_024.z < 450.0f) {
             func_8003F114((u8 *)row, 0, -1, (void *)D_8670FF08[slot->resource_index]);
             D_8670BE68 += guRandom() % 5 + 6;
             if (D_8670BE68 >= 81) {
@@ -1188,16 +1189,16 @@ void func_867035A8(void) {
 
     scale = *(f32 *)((u8 *)&D_8670BB48 + 0x38); D_8670B3CC = 85.0f * scale; // FAKE: one source line
     D_8670C8A0 = D_8670B3C8 * 40.0f;
-    D_8670C89C = D_86710C20[0].z + 8.0f * D_8670B3C8;
+    D_8670C89C = D_86710C20[0].unk_024.z + 8.0f * D_8670B3C8;
     for (i = 0; i < 4; i++) {
         *(f32 *)(D_800CE060 + i * 0x28 + 0x1C) = 0.0f;
-        *(f32 *)((u8 *)&D_86710C20[i] + 0x38) = scale;
-        *(f32 *)((u8 *)&D_86710C20[i] + 0x34) = scale;
-        *(f32 *)((u8 *)&D_86710C20[i] + 0x30) = scale;
+        PF(&D_86710C20[i], 0x38) = scale;
+        PF(&D_86710C20[i], 0x34) = scale;
+        PF(&D_86710C20[i], 0x30) = scale;
         if (*(s32 *)((u8 *)&D_86728408[i] + 0x98) == 0xCE) {
-            *(f32 *)((u8 *)&D_86710C20[i] + 0x38) = *(f32 *)((u8 *)&D_8670BB48 + 0x60);
-            *(f32 *)((u8 *)&D_86710C20[i] + 0x34) = *(f32 *)((u8 *)&D_8670BB48 + 0x60);
-            *(f32 *)((u8 *)&D_86710C20[i] + 0x30) = *(f32 *)((u8 *)&D_8670BB48 + 0x60);
+            PF(&D_86710C20[i], 0x38) = *(f32 *)((u8 *)&D_8670BB48 + 0x60);
+            PF(&D_86710C20[i], 0x34) = *(f32 *)((u8 *)&D_8670BB48 + 0x60);
+            PF(&D_86710C20[i], 0x30) = *(f32 *)((u8 *)&D_8670BB48 + 0x60);
         }
     }
     if (D_8670B3D0 >= 2) {
@@ -1213,19 +1214,18 @@ void func_867036B4(s32 arg0) {
     Row86706A30 *row;
 
     for (i = 0, row = D_86711760[arg0]; i < 60; i++, row++) {
-        if (row->z < -600.0f) {
+        if (row->unk_024.z < -600.0f) {
             func_8003F1DC(row);
             D_8670C980[arg0][i].resource_index = -1;
             D_8670C980[arg0][i].unk04[0] = -1;
-            row->z = 3000.0f;
-            row->y = 90.0f;
+            row->unk_024.z = 3000.0f;
+            row->unk_024.y = 90.0f;
         }
     }
 }
 
 s32 func_867037B8(s32 arg0, f32 arg1, f32 arg2) {
-    extern struct Stage55FadeModel D_86710668[];
-    extern f32 D_8670BAE8[], D_8670B350, D_8670B354;
+    extern f32 D_8670B350, D_8670B354;
     enum { TWO = 2 };
 
     s32 one = 1;
@@ -1241,22 +1241,22 @@ s32 func_867037B8(s32 arg0, f32 arg1, f32 arg2) {
         D_86728408[arg0].unk2C = 0;
     }
     D_86728408[arg0].unk7C = 0;
-    D_8670C89C = D_86710C20[arg0].z + 8.0f * D_8670B3C8;
+    D_8670C89C = D_86710C20[arg0].unk_024.z + 8.0f * D_8670B3C8;
     for (i = 0; i != 60; i++) {
         register s32 contact = 0;
         if (D_8670C980[arg0][i].unk04[0] == -1) {
             continue;
         }
-        if (D_8670C89C < D_86711760[arg0][i].z) {
+        if (D_8670C89C < D_86711760[arg0][i].unk_024.z) {
             continue;
         }
-        z = D_86710C20[arg0].z - arg2 * (f32)TWO;
-        x = D_86710C20[arg0].x + arg1 * (f32)TWO;
+        z = D_86710C20[arg0].unk_024.z - arg2 * (f32)TWO;
+        x = D_86710C20[arg0].unk_024.x + arg1 * (f32)TWO;
         extent = ((f32 (*)[2])D_8670BAE8)[D_8670C980[arg0][i].unk04[0]];
-        if (z < D_86711760[arg0][i].z + extent[1] * D_8670C890 &&
-            D_86711760[arg0][i].z - extent[1] * D_8670C890 < z &&
-            x < D_86711760[arg0][i].x + extent[0] * D_8670C890 &&
-            D_86711760[arg0][i].x - extent[0] * D_8670C890 < x) {
+        if (z < D_86711760[arg0][i].unk_024.z + extent[1] * D_8670C890 &&
+            D_86711760[arg0][i].unk_024.z - extent[1] * D_8670C890 < z &&
+            x < D_86711760[arg0][i].unk_024.x + extent[0] * D_8670C890 &&
+            D_86711760[arg0][i].unk_024.x - extent[0] * D_8670C890 < x) {
             contact = 2;
         }
         if (contact != 2) {
@@ -1265,10 +1265,10 @@ s32 func_867037B8(s32 arg0, f32 arg1, f32 arg2) {
         if (D_86728408[arg0].unk38 > 0) {
             if (D_8670C980[arg0][i].unk04[0] == 10) {
                 D_86728408[arg0].unk84 = D_86728408[arg0].unk10 + (5.6 * D_8670B3C8) / 18.0;
-                D_86710668[arg0].alpha = 255;
+                D_86710668[arg0].materialAlpha = 255;
                 D_86728408[arg0].unk94 = one;
                 D_86728408[arg0].unk74 = one;
-                D_86710668[arg0].scale_z *= 1.5;
+                D_86710668[arg0].unk_030.z *= 1.5;
                 if (D_86728408[arg0].unk5C + D_8670BD9C < 0.75) {
                     D_86728408[arg0].unk9C += 1;
                     D_86728408[arg0].unk5C += D_8670B350;
@@ -1281,10 +1281,10 @@ s32 func_867037B8(s32 arg0, f32 arg1, f32 arg2) {
             } else {
                 switch (D_8670C980[arg0][i].unk04[0]) {
                 case 11:
-                    if ((u32)D_86711760[arg0][i].unk14 < 7 || (u32)D_86711760[arg0][i].unk14 >= 27) {
+                    if ((u32)D_86711760[arg0][i].unk_000.unk_14 < 7 || (u32)D_86711760[arg0][i].unk_000.unk_14 >= 27) {
                         return 1;
                     }
-                    if ((u32)D_86711760[arg0][i].unk14 >= 6 && (u32)D_86711760[arg0][i].unk14 < 13) {
+                    if ((u32)D_86711760[arg0][i].unk_000.unk_14 >= 6 && (u32)D_86711760[arg0][i].unk_000.unk_14 < 13) {
                         func_80027A28(0x9F00, arg0);
                         D_86728408[arg0].unk68 = one;
                         break;
@@ -1318,7 +1318,7 @@ s32 func_867037B8(s32 arg0, f32 arg1, f32 arg2) {
             } else {
                 D_86728408[arg0].unk7C = one;
             }
-            D_86710C20[arg0].y = 80.0f;
+            D_86710C20[arg0].unk_024.y = 80.0f;
             return 1;
         }
         switch (D_8670C980[arg0][i].unk04[0]) {
@@ -1334,10 +1334,10 @@ s32 func_867037B8(s32 arg0, f32 arg1, f32 arg2) {
             D_86728408[arg0].unk2C = 3;
             break;
         case 11:
-            if ((u32)D_86711760[arg0][i].unk14 < 7 || (u32)D_86711760[arg0][i].unk14 >= 27) {
+            if ((u32)D_86711760[arg0][i].unk_000.unk_14 < 7 || (u32)D_86711760[arg0][i].unk_000.unk_14 >= 27) {
                 return 1;
             }
-            if ((u32)D_86711760[arg0][i].unk14 >= 6 && (u32)D_86711760[arg0][i].unk14 < 13) {
+            if ((u32)D_86711760[arg0][i].unk_000.unk_14 >= 6 && (u32)D_86711760[arg0][i].unk_000.unk_14 < 13) {
                 func_80027A28(0x9F00, arg0);
                 D_86728408[arg0].unk68 = one;
                 break;
@@ -1356,7 +1356,7 @@ s32 func_867037B8(s32 arg0, f32 arg1, f32 arg2) {
         case 6:
         case 7:
         case 8:
-            if (D_86710C20[arg0].z < D_86711760[arg0][i].z - extent[1] * D_8670C890) {
+            if (D_86710C20[arg0].unk_024.z < D_86711760[arg0][i].unk_024.z - extent[1] * D_8670C890) {
                 D_86728408[arg0].unk4C = 0;
             } else {
                 D_86728408[arg0].unk4C = one;
@@ -1414,13 +1414,12 @@ void func_86703DF4(s32 arg0) {
         D_86728408[arg0].unk48 = 0;
         return;
     }
-    D_86710C40[arg0][0] = count << 12;
+    D_86710C20[arg0].unk_01E.y = count << 12; // PORT: was D_86710C40[arg0][0] (the object's rotation y)
 }
 
 void func_86703DF4_padding(void) {
 }
 
-extern void func_87F03884(void *, s32, void *, f32, f32, f32, s32, f32, s32);
 void func_86703E9C(s32 arg0) {
     u32 rand2;
     s32 pad; // FAKE
@@ -1430,7 +1429,7 @@ void func_86703E9C(s32 arg0) {
     rand0 = func_8003570C();
     rand1 = func_8003570C();
     rand2 = func_8003570C();
-    func_87F03884(D_86727CB0, 0, &D_86710C20[arg0], 10.0f, 90.0f, -20.0f, (rand0 % 31) * 0x200,
+    func_87F03884(&D_86727CB0, 0, &D_86710C20[arg0], 10.0f, 90.0f, -20.0f, (rand0 % 31) * 0x200,
                   ((f32)rand1 / 4294967296.0f) * 1.5f * 5.0f, (rand2 % 3) + 2);
 }
 
@@ -1447,65 +1446,62 @@ void func_86703F9C(void) {
 /* mkdraft:func_86703F9C end */
 
 void Stage55_UpdateModelSounds(s32 arg0) {
-    Stage55SoundModel *model;
-    model = (Stage55SoundModel *)&D_86710C20[arg0];
+    Row86706A30 *model = &D_86710C20[arg0];
     if (((Stage55SoundState *)D_86728408)[arg0].mode == 0) {
-        if ((model->frame >> 16) < 10) {
+        if ((model->unk_040.unk_08 >> 16) < 10) {
             ((Stage55SoundState *)D_86728408)[arg0].sound14 = 0;
             ((Stage55SoundState *)D_86728408)[arg0].sound32 = 0;
         }
-        if ((model->frame >> 16) >= 14 && ((Stage55SoundState *)D_86728408)[arg0].sound14 == 0) {
+        if ((model->unk_040.unk_08 >> 16) >= 14 && ((Stage55SoundState *)D_86728408)[arg0].sound14 == 0) {
             func_80027A28(0x9F03, arg0);
             ((Stage55SoundState *)D_86728408)[arg0].sound14 = 1;
         }
-        if ((model->frame >> 16) >= 32 && ((Stage55SoundState *)D_86728408)[arg0].sound32 == 0) {
+        if ((model->unk_040.unk_08 >> 16) >= 32 && ((Stage55SoundState *)D_86728408)[arg0].sound32 == 0) {
             func_80027A28(0x9F03, arg0);
             ((Stage55SoundState *)D_86728408)[arg0].sound32 = 1;
         }
     } else if (((Stage55SoundState *)D_86728408)[arg0].mode == 1) {
-        if ((model->frame >> 16) < 10) {
+        if ((model->unk_040.unk_08 >> 16) < 10) {
             ((Stage55SoundState *)D_86728408)[arg0].sound14 = 0;
             ((Stage55SoundState *)D_86728408)[arg0].sound32 = 0;
         }
-        if ((model->frame >> 16) >= 14 && ((Stage55SoundState *)D_86728408)[arg0].sound14 == 0) {
+        if ((model->unk_040.unk_08 >> 16) >= 14 && ((Stage55SoundState *)D_86728408)[arg0].sound14 == 0) {
             func_80027A28(0x9F04, arg0);
             ((Stage55SoundState *)D_86728408)[arg0].sound14 = 1;
         }
-        if ((model->frame >> 16) >= 32 && ((Stage55SoundState *)D_86728408)[arg0].sound32 == 0) {
+        if ((model->unk_040.unk_08 >> 16) >= 32 && ((Stage55SoundState *)D_86728408)[arg0].sound32 == 0) {
             func_80027A28(0x9F04, arg0);
             ((Stage55SoundState *)D_86728408)[arg0].sound32 = 1;
         }
     }
 }
 
-typedef struct Stage55FadeModel Stage55FadeModel;
-extern Stage55FadeModel D_86710668[];
 // PORT: func_8003F1DC is declared in port_types.h
 void Stage55_UpdateModelFade(s32 arg0) {
 
     if (((Stage55FadeState *)D_86728408)[arg0].mode == 1) {
-        D_86710668[arg0].alpha -= 10;
-        if (D_86710668[arg0].alpha <= 70) {
-            D_86710668[arg0].alpha = 70;
-            D_86710668[arg0].scale_z = 0.55f;
+        D_86710668[arg0].materialAlpha -= 10;
+        if (D_86710668[arg0].materialAlpha <= 70) {
+            D_86710668[arg0].materialAlpha = 70;
+            D_86710668[arg0].unk_030.z = 0.55f;
             ((Stage55FadeState *)D_86728408)[arg0].mode = 0;
         }
     }
 
     if (((Stage55FadeState *)D_86728408)[arg0].mode == -1) {
-        D_86710668[arg0].alpha -= 10;
-        if (D_86710668[arg0].alpha <= 20) {
-            D_86710668[arg0].alpha = 0;
+        D_86710668[arg0].materialAlpha -= 10;
+        if (D_86710668[arg0].materialAlpha <= 20) {
+            D_86710668[arg0].materialAlpha = 0;
             ((Stage55FadeState *)D_86728408)[arg0].mode = 0;
             func_8003F1DC(&D_86710668[arg0]);
 
         }
     }
-    if (D_86710668[arg0].alpha > 200) {
-        D_86710668[arg0].alpha = 200;
+    if (D_86710668[arg0].materialAlpha > 200) {
+        D_86710668[arg0].materialAlpha = 200;
     }
-    if (D_86710668[arg0].alpha < 5) {
-        D_86710668[arg0].alpha = 0;
+    if (D_86710668[arg0].materialAlpha < 5) {
+        D_86710668[arg0].materialAlpha = 0;
     }
 }
 
@@ -1533,24 +1529,20 @@ extern void func_86703E9C(s32);
 extern void func_867036B4(s32);
 extern s16 func_86703D98(s8, s8);
 
-#define PF(p, o) (*(f32 *)((u8 *)(p) + (o)))
-#define PI(p, o) (*(s32 *)((u8 *)(p) + (o)))
-#define PH(p, o) (*(s16 *)((u8 *)(p) + (o)))
-#define PUH(p, o) (*(u16 *)((u8 *)(p) + (o)))
 #define FABS(x) ((x) < 0.0f ? -(x) : (x))
 #define FRAME(m) (PI((m), 0x48) >> 16)
 
-#define row ((u8 *)&D_86710C20[idx])
+#define row (&D_86710C20[idx])
 #define st ((u8 *)&D_86728408[idx])
-#define pt ((u8 *)&D_867100C8[idx])
-#define mdl ((u8 *)&D_86710668[idx])
+#define pt (&D_867100C8[idx])
+#define mdl (&D_86710668[idx])
 #define ABS(x) ((x) < 0.0f ? -(x) : (x))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define cc vel.x
 #define dd vel.y
 #define ABSDIFF(a, b) ((a) < (b) ? -((a) - (b)) : ((a) - (b)))
 
-void func_867043AC(s32 arg0, u8 *arg1) {
+void func_867043AC(s32 arg0, S1_GraphNode *arg1) { // PORT: arg1 is the object node func_80037E3C hands over (its unk_14 holds the player index)
     // Fillers so this function static lands at retail D_8670C888 in fragment 55's reused
     // reloc-area .bss (after func_86701C6C's sCurCtx at D_8670C850). Never accessed.
     static s32 D_8670C854;
@@ -1580,7 +1572,7 @@ void func_867043AC(s32 arg0, u8 *arg1) {
     f32 fx0;
     s32 pad[2]; // FAKE
 
-    idx = PI(arg1, 0x14);
+    idx = (s32)(intptr_t)arg1->unk_14;
     flagA = 0;
     flagB = 0;
     if (arg0 == 0) {
@@ -1920,7 +1912,7 @@ void func_867043AC(s32 arg0, u8 *arg1) {
                         PF(st, 0x28) -= (cc * (D_8670BD9C + PF(st, 0x5C)) * D_8670B384) * PF(st, 0x80);
                     }
                     for (i = 0; i < 60; i++) {
-                        D_86711760[idx][i].z += cc * (D_8670BD9C + PF(st, 0x5C)) * PF(st, 0x80);
+                        D_86711760[idx][i].unk_024.z += cc * (D_8670BD9C + PF(st, 0x5C)) * PF(st, 0x80);
                     }
                     reached = 0;
                     if (v) { } // FAKE
@@ -2158,7 +2150,7 @@ void func_867043AC(s32 arg0, u8 *arg1) {
         fa0 = PF(st, 0x80);
         fv0 = (f32)a2i * ft4 * fa0;
         for (; i < 60; i++) {
-            D_86711760[idx][i].z += fv0;
+            D_86711760[idx][i].unk_024.z += fv0;
         }
         PF(st, 0x28) = PF(st, 0x28) + (f32)(-a2i) * ft4 * D_8670B384 * fa0;
         PF(row, 0x24) -= (f32)a1i * (D_8670BD98 + PF(st, 0x58));
@@ -2212,7 +2204,7 @@ void func_867043AC(s32 arg0, u8 *arg1) {
                     if (*((u8 *)D_8670FEB0 + 0x2180) == 4) {
                         func_87F0C930(D_8670FEB8);
                     } else {
-                        Fragment64_StartPlayerPanel(D_8670D8B8, D_8670FEB0, 8, PI(&D_86728408x[0], 0x44),
+                        Fragment64_StartPlayerPanel(&D_8670D8B8, D_8670FEB0, 8, PI(&D_86728408x[0], 0x44),
                                                     PI(&D_86728408x[1], 0x44), PI(&D_86728408x[2], 0x44),
                                                     PI(&D_86728408x[3], 0x44));
     if (gStage55MainState.unk64) { } // FAKE
@@ -2258,7 +2250,7 @@ extern f32 D_80088E50[];
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 
 
-s32 func_8670675C(s32 arg0, s32 arg1) {
+s32 func_8670675C(s32 arg0, S1_unk_D_86002F34_00C *arg1) { // PORT: arg1 is the camera node (was s32)
     s16 shift;
     f32 d;
     f32 t;
@@ -2314,7 +2306,7 @@ extern f32 D_8670C060[];
 // PORT: func_87F025B8 is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);
 void Stage55_SpawnVariantEffect(s32 arg0) {
-    u8 *entry;
+    MinigameModelSlot *entry;
     f32 *z;
     s32 side;
     f32 size;
@@ -2322,47 +2314,46 @@ void Stage55_SpawnVariantEffect(s32 arg0) {
     if (arg0 % 2 == 1) {
         side = 1;
     }
-    entry = func_87F025B8(D_8670D948, D_867068E4);
+    entry = func_87F025B8(&D_8670D948, D_867068E4);
     if (entry != NULL) {
         size = 4.2f;
-        *(f32 *)(entry + 0x48) = D_8670C04C[(arg0 / 2)];
+        entry->model.unk_024.x = D_8670C04C[(arg0 / 2)];
         z = &D_8670C060[side];
-        *(f32 *)(entry + 0x4C) = D_8670C05C;
-        *(f32 *)(entry + 0x50) = *z;
-        *(s16 *)(entry + 0x42) = -0x4000;
-        *(f32 *)(entry + 0x54) = size;
-        *(f32 *)(entry + 0x58) = size;
-        *(f32 *)(entry + 0x5C) = size;
-        *(s32 *)(entry + 0x38) = D_86728458[(arg0 / 2)].index;
-        func_8003F114(entry + 0x24, 0, -1, D_8670FF54);
+        entry->model.unk_024.y = D_8670C05C;
+        entry->model.unk_024.z = *z;
+        entry->model.unk_01E.x = -0x4000;
+        entry->model.unk_030.x = size;
+        entry->model.unk_030.y = size;
+        entry->model.unk_030.z = size;
+        entry->model.unk_000.unk_14 = D_86728458[(arg0 / 2)].index;
+        func_8003F114(&entry->model, 0, -1, D_8670FF54);
         if (z == D_8670C060) {
-            func_87F0DB3C(D_8670D920, (arg0 / 2), entry + 0x24);
+            func_87F0DB3C(&D_8670D920, (arg0 / 2), &entry->model);
         }
     }
 }
 
-extern State86706A30 *D_87F119DC;
-void func_86706A30(void) { f32 temp_fv0; temp_fv0 = D_87F119DC->in54; D_87F119DC->out58 = temp_fv0; D_8670C974 = temp_fv0; D_87F119DC->out48 = D_86710C20[D_87F119DC->index].x; D_87F119DC->out4C = D_86710C20[D_87F119DC->index].y + 120.0f; D_87F119DC->out50 = D_86710C20[D_87F119DC->index].z - 50.0f; }
+#define SLOT55 ((MinigameModelSlot *)D_87F119DC)
+void func_86706A30(void) { f32 temp_fv0; temp_fv0 = SLOT55->model.unk_030.x; SLOT55->model.unk_030.y = temp_fv0; D_8670C974 = temp_fv0; SLOT55->model.unk_024.x = D_86710C20[SLOT55->model.unk_000.unk_14].unk_024.x; SLOT55->model.unk_024.y = D_86710C20[SLOT55->model.unk_000.unk_14].unk_024.y + 120.0f; SLOT55->model.unk_024.z = D_86710C20[SLOT55->model.unk_000.unk_14].unk_024.z - 50.0f; }
 
 void func_86706AC8(s32 arg0) {
-    u8 *entry;
+    MinigameModelSlot *entry;
 
-    entry = func_87F025B8(D_8670F868, func_86706A30);
+    entry = func_87F025B8(&D_8670F868, func_86706A30);
     if (entry != NULL) {
-        *(f32 *)(entry + 0x48) = *(f32 *)((u8 *)&D_86710C20[arg0] + 0x24);
-        *(f32 *)(entry + 0x4C) = *(f32 *)((u8 *)&D_86710C20[arg0] + 0x28);
-        *(f32 *)(entry + 0x50) = *(f32 *)((u8 *)&D_86710C20[arg0] + 0x2C) - 5000.0f;
-        *(s16 *)(entry + 0x42) = -0x4000;
-        *(s32 *)(entry + 0x38) = arg0;
-        *(f32 *)(entry + 0x54) = 7.0f;
-        *(f32 *)(entry + 0x58) = 7.0f;
-        *(f32 *)(entry + 0x5C) = 7.0f;
-        func_8003F114(entry + 0x24, 0, -1, D_8670FF4C);
+        entry->model.unk_024.x = PF(&D_86710C20[arg0], 0x24);
+        entry->model.unk_024.y = PF(&D_86710C20[arg0], 0x28);
+        entry->model.unk_024.z = PF(&D_86710C20[arg0], 0x2C) - 5000.0f;
+        entry->model.unk_01E.x = -0x4000;
+        entry->model.unk_000.unk_14 = arg0;
+        entry->model.unk_030.x = 7.0f;
+        entry->model.unk_030.y = 7.0f;
+        entry->model.unk_030.z = 7.0f;
+        func_8003F114(&entry->model, 0, -1, D_8670FF4C);
     }
 }
 
 /* mkdraft:func_86706B88 begin */
-extern State86706A30 *D_87F119DC;
 extern f32 D_8670C068;
 extern s32 D_8670C06C;
 
@@ -2382,7 +2373,7 @@ void func_86706B88(void) {
     // retail) and one slot later without it (v1, diff 60). It emits no instructions.
     if (D_87F119DC == NULL) {
     }
-    index = D_87F119DC->index;
+    index = SLOT55->model.unk_000.unk_14;
     if ((u32) index < 3U) {
         tier = 0;
     } else if ((u32) index < 6U) {
@@ -2393,24 +2384,25 @@ void func_86706B88(void) {
         tier = 3;
     }
     target_variant = D_8670BD38[index];
-    D_87F119DC->pad3C[5] = 0x8C;
+    SLOT55->model.materialAlpha = 0x8C;
     from_variant = &D_86728408[target_variant];
-    D_87F119DC->out48 = *(f32 *)((u8 *)from_variant + 0x78) + ((-180.0f + (120 * (f32)tier)) * D_8670B3C4);
-    D_87F119DC->out4C = 120.0f;
-    *(s16 *)((u8 *)D_87F119DC + 0x42) = (s16)(D_8670C06C << 8); // TODO(port): togepi reads its slot through State86706A30 (N64 layout)
-    variant_z = D_86710C20[tier].z;
+    SLOT55->model.unk_024.x = *(f32 *)((u8 *)from_variant + 0x78) + ((-180.0f + (120 * (f32)tier)) * D_8670B3C4);
+    SLOT55->model.unk_024.y = 120.0f;
+    SLOT55->model.unk_01E.x = (s16)(D_8670C06C << 8);
+    variant_z = D_86710C20[tier].unk_024.z;
     to_variant = &D_86728408[tier];
-    D_87F119DC->out50 = (variant_z + (D_86710C20[target_variant].z - variant_z)) - ((((f32)(*(s32 *)((u8 *)to_variant + 0x24) << 5) + *(f32 *)((u8 *)to_variant + 0x28)) - (*(f32 *)((u8 *)from_variant + 0x28) + (f32)(*(s32 *)((u8 *)from_variant + 0x24) << 5))) / *camera_depth);
-    spawn_z = D_87F119DC->out50;
+    SLOT55->model.unk_024.z = (variant_z + (D_86710C20[target_variant].unk_024.z - variant_z)) - ((((f32)(*(s32 *)((u8 *)to_variant + 0x24) << 5) + *(f32 *)((u8 *)to_variant + 0x28)) - (*(f32 *)((u8 *)from_variant + 0x28) + (f32)(*(s32 *)((u8 *)from_variant + 0x24) << 5))) / *camera_depth);
+    spawn_z = SLOT55->model.unk_024.z;
     if ((spawn_z > 600.0f) || (spawn_z < -600.0f)) {
-        D_87F119DC->out50 = -5000.0f;
+        SLOT55->model.unk_024.z = -5000.0f;
     }
 }
+#undef SLOT55
 /* mkdraft:func_86706B88 end */
 
 extern void func_86706B88();
 void func_86706D3C(s32 arg0) {
-    u8 *entry;
+    MinigameModelSlot *entry;
     s32 tier;
     f32 size;
 
@@ -2423,23 +2415,24 @@ void func_86706D3C(s32 arg0) {
     } else {
         tier = 3;
     }
-    entry = (u8 *)func_87F025B8(D_8670E5C0, func_86706B88);
+    entry = func_87F025B8(&D_8670E5C0, func_86706B88);
     if (entry != NULL) {
         size = 3.2f;
-        *(f32 *)(entry + 0x50) = D_86710C20[tier].z - 5000.0f;
-        *(s16 *)(entry + 0x42) = 0;
-        *(f32 *)(entry + 0x54) = size;
-        *(f32 *)(entry + 0x58) = size;
-        *(f32 *)(entry + 0x5C) = size;
-        *(s32 *)(entry + 0x38) = arg0;
-        func_8003F114(entry + 0x24, 0, -1, D_8670FF50);
-        entry[0x41] = 0x8C;
+        entry->model.unk_024.z = D_86710C20[tier].unk_024.z - 5000.0f;
+        entry->model.unk_01E.x = 0;
+        entry->model.unk_030.x = size;
+        entry->model.unk_030.y = size;
+        entry->model.unk_030.z = size;
+        entry->model.unk_000.unk_14 = arg0;
+        func_8003F114(&entry->model, 0, -1, D_8670FF50);
+        entry->model.materialAlpha = 0x8C;
     }
 }
 
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
 extern void *func_8004DDF4(s32);
+extern void *WidgetTree_RunMessagePanelSilent(void *, s32); // PORT: pool and result are pointers
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern void *WidgetTree_RunMessagePanelSilent(void *, s32); // PORT: pool and result are pointers
@@ -2453,15 +2446,12 @@ extern void func_87F01870(void *);
 extern void func_87F09EBC(void *, void *);
 extern void PokeIcon_InitResourceArchives(void);
 extern void GeoNode_CreateContainer(void *, void *); // PORT: void * where the definition takes a pointer
-extern void func_87F03BB0(void *, s32);
-extern void func_87F03700(void *, s32);
 extern Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 // PORT: func_87F0252C is declared in port_types.h
 // PORT: func_8003F03C is declared in port_types.h
 // PORT: ModelAnim_SetEventTrack is declared in port_types.h
 extern void func_80037E3C(void *, void *, void *); // PORT: void * where the definition takes a pointer
 extern void func_86702B28(void);
-extern void func_867043AC(s32, u8 *);
 extern void func_86706AC8(s32);
 extern void func_86706D3C(s32);
 extern void Stage55_SpawnVariantEffect(s32);
@@ -2470,25 +2460,23 @@ extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 ModelAnim_SetAnimation(void *, s32);
 extern int guRandom(void);
 
-extern Row86706A30 D_867276F0[];
-extern Stage55FadeModel D_86710668[];
-extern Model86726A48 D_86726A48;
-extern Model86726A48 D_86726BB0;
-extern Model86726A48 D_86726D18;
-extern Model86726A48 D_86726E80;
-extern Model86726A48 D_86726FE8;
-extern Model86726A48 D_86727150;
-extern Model86726A48 D_86727420;
-extern Model86726A48 D_86727588;
-extern Model86726A48 D_867272B8;
-extern Model86726A48 D_867268E0;
+extern Row86706A30 D_86726A48;
+extern Row86706A30 D_86726BB0;
+extern Row86706A30 D_86726D18;
+extern Row86706A30 D_86726E80;
+extern Row86706A30 D_86726FE8;
+extern Row86706A30 D_86727150;
+extern Row86706A30 D_86727420;
+extern Row86706A30 D_86727588;
+extern Row86706A30 D_867272B8;
+extern Row86706A30 D_867268E0;
 extern s32 D_8670C070[];
 extern s32 D_8670C084[];
 
 #define F32AT(base, off) (*(f32 *)((u8 *)(base) + (off)))
 
 M2C_UNK func_86706E34() {
-    s32 pool;
+    void *pool; // PORT: a pool state pointer (was s32)
     s32 i;
     s32 n;
     f32 w;
@@ -2593,7 +2581,7 @@ M2C_UNK func_86706E34() {
     ModelRenderer_InitDisplayRoots();
     func_87F024CC();
     func_87F01870(D_8670FEB0);
-    func_87F09EBC(D_8670D8B8, D_8670FEB0);
+    func_87F09EBC(&D_8670D8B8, D_8670FEB0);
     PokeIcon_InitResourceArchives();
     n = 4;
     GeoNode_CreateContainer(0, D_8670C7C0);
@@ -2611,33 +2599,33 @@ M2C_UNK func_86706E34() {
     GeoNode_CreateContainer(0, D_8670C718);
     GeoNode_CreateContainer(0, D_8670C730);
     GeoNode_CreateContainer(0, D_8670C748);
-    func_87F03BB0(D_86727C90, 0x32);
-    func_87F03700(D_86727CB0, 0x28);
+    func_87F03BB0(&D_86727C90, 0x32);
+    func_87F03700(&D_86727CB0, 0x28);
     D_8670C978 = (void *)func_87F08E3C(func_8004C990(0x1B2, 0), 0x0F000000);
     D_8670C95C = (void *)func_87F08E3C(func_8004C990(0x183, 0), 0x0F000000);
     D_8670C964 = (void *)func_87F08E3C(func_8004C990(0x1B2, 0), 0x0F000000);
-    func_87F0252C(D_8670C7D8, D_8670D948, D_8670D960, 8);
-    func_87F0D48C(D_8670D920, D_8670FEB0, D_8670C7D8);
+    func_87F0252C(D_8670C7D8, &D_8670D948, D_8670D960, 8);
+    func_87F0D48C(&D_8670D920, D_8670FEB0, D_8670C7D8);
     for (i = 0; i < 8; i++) {
         Stage55_SpawnVariantEffect(i);
     }
-    func_87F0252C(D_8670C820, D_8670F868, D_8670F880, 4);
+    func_87F0252C(D_8670C820, &D_8670F868, D_8670F880, 4);
     for (i = 0; i < 4; i++) {
         func_86706AC8(i);
     }
-    func_87F0252C(D_8670C7A8, D_8670E5C0, D_8670E5D8, 0xC);
+    func_87F0252C(D_8670C7A8, &D_8670E5C0, D_8670E5D8, 0xC);
     for (i = 0; i < 12; i++) {
         func_86706D3C(i);
     }
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 60; j++) {
             func_8003F03C(&D_86711760[i][j], D_8670C790);
-            F32AT(&D_86711760[i][j], 0x24) = F32AT(&D_86728408[i], 0x1C);
-            F32AT(&D_86711760[i][j], 0x2C) = 3000.0f;
-            F32AT(&D_86711760[i][j], 0x28) = 90.0f;
-            F32AT(&D_86711760[i][j], 0x30) = 0.5f;
-            F32AT(&D_86711760[i][j], 0x38) = 0.5f;
-            F32AT(&D_86711760[i][j], 0x34) = 0.5f;
+            PF(&D_86711760[i][j], 0x24) = F32AT(&D_86728408[i], 0x1C);
+            PF(&D_86711760[i][j], 0x2C) = 3000.0f;
+            PF(&D_86711760[i][j], 0x28) = 90.0f;
+            PF(&D_86711760[i][j], 0x30) = 0.5f;
+            PF(&D_86711760[i][j], 0x38) = 0.5f;
+            PF(&D_86711760[i][j], 0x34) = 0.5f;
         }
     }
     func_8003F03C(&D_86726A48, D_8670C6D0);
@@ -2649,24 +2637,24 @@ M2C_UNK func_86706E34() {
     func_8003F03C(&D_86727420, D_8670C760);
     func_8003F03C(&D_86727588, D_8670C760);
     func_8003F03C(&D_867272B8, D_8670C760);
-    D_86726A48.sx = D_86726BB0.sx = D_86726D18.sx = D_86726E80.sx =
-        D_86726FE8.sx = D_86727150.sx = D_867272B8.sx = D_86727420.sx =
-        D_86727588.sx = 0.8f;
-    D_86726A48.sy = D_86726BB0.sy = D_86726D18.sy = D_86726E80.sy =
-        D_86726FE8.sy = D_86727150.sy = D_867272B8.sy = D_86727420.sy =
-        D_86727588.sy = 0.8f;
-    D_86726A48.sz = D_86726BB0.sz = D_86726D18.sz = D_86726E80.sz =
-        D_86726FE8.sz = D_86727150.sz = D_867272B8.sz = D_86727420.sz =
-        D_86727588.sz = 0.8f;
+    D_86726A48.unk_030.x = D_86726BB0.unk_030.x = D_86726D18.unk_030.x = D_86726E80.unk_030.x =
+        D_86726FE8.unk_030.x = D_86727150.unk_030.x = D_867272B8.unk_030.x = D_86727420.unk_030.x =
+        D_86727588.unk_030.x = 0.8f;
+    D_86726A48.unk_030.y = D_86726BB0.unk_030.y = D_86726D18.unk_030.y = D_86726E80.unk_030.y =
+        D_86726FE8.unk_030.y = D_86727150.unk_030.y = D_867272B8.unk_030.y = D_86727420.unk_030.y =
+        D_86727588.unk_030.y = 0.8f;
+    D_86726A48.unk_030.z = D_86726BB0.unk_030.z = D_86726D18.unk_030.z = D_86726E80.unk_030.z =
+        D_86726FE8.unk_030.z = D_86727150.unk_030.z = D_867272B8.unk_030.z = D_86727420.unk_030.z =
+        D_86727588.unk_030.z = 0.8f;
     func_8003F114(&D_86727420, 0, -1, (void *)D_8670FEF8);
     func_8003F114(&D_86727588, 0, -1, (void *)D_8670FEFC);
     func_8003F03C(&D_867268E0, D_8670C7C0);
-    D_867268E0.sx = 0.8f;
-    D_867268E0.sy = 0.8f;
-    D_867268E0.sz = 0.8f;
-    F32AT(&D_867268E0, 0x2C) = 0.0f;
-    F32AT(&D_867268E0, 0x28) = 0.0f;
-    F32AT(&D_867268E0, 0x24) = 0.0f;
+    D_867268E0.unk_030.x = 0.8f;
+    D_867268E0.unk_030.y = 0.8f;
+    D_867268E0.unk_030.z = 0.8f;
+    PF(&D_867268E0, 0x2C) = 0.0f;
+    PF(&D_867268E0, 0x28) = 0.0f;
+    PF(&D_867268E0, 0x24) = 0.0f;
     func_8003F114(&D_867268E0, 0, -1, (void *)D_8670FED8);
     ModelAnim_SetEventTrack(&D_867268E0, 0);
     func_8003EF60(&D_867268E0);
@@ -2676,11 +2664,11 @@ M2C_UNK func_86706E34() {
     for (i = 0; i != n; i++) {
         func_8003F03C(&D_867111C0[i], D_87F15B70);
         func_8003F114((u8 *)&D_867111C0[i], 0, -1, (void *)D_8670FEC8[i]);
-        func_87F06430(&D_867111E4[i], i);
-        F32AT(&D_867111C0[i], 0x38) = 0.3f;
-        F32AT(&D_867111C0[i], 0x34) = 0.3f;
-        F32AT(&D_867111C0[i], 0x30) = 0.3f;
-        F32AT(&D_867111C0[i], 0x28) = 60.0f;
+        func_87F06430(&D_867111C0[i].unk_024.x, i);
+        PF(&D_867111C0[i], 0x38) = 0.3f;
+        PF(&D_867111C0[i], 0x34) = 0.3f;
+        PF(&D_867111C0[i], 0x30) = 0.3f;
+        PF(&D_867111C0[i], 0x28) = 60.0f;
         *(s32 *)((u8 *)&D_86728408[i] + 0x40) = func_8003570C() % 0x2EF;
         *(s32 *)((u8 *)&D_86728408[i] + 0x2C) = 0;
         *(s32 *)((u8 *)&D_86728408[i] + 0x3C) = (s32)(2000.0f / (f32)D_8670C070[i]);
@@ -2691,40 +2679,40 @@ M2C_UNK func_86706E34() {
         func_8003F03C(&D_86710668[i], D_8670C808);
         func_8003F03C(&D_867100C8[i], D_8670C7F0);
         func_8003F03C(&D_867276F0[i], D_8670C778);
-        F32AT(&D_86710C20[i], 0x2C) = -280.0f;
-        F32AT(&D_86710C20[i], 0x24) = ((f32)i * 120.0f + -180.0f) * D_8670B3C4;
-        F32AT(&D_86710C20[i], 0x34) = F32AT(&D_8670BB48, 0x38);
+        PF(&D_86710C20[i], 0x2C) = -280.0f;
+        PF(&D_86710C20[i], 0x24) = ((f32)i * 120.0f + -180.0f) * D_8670B3C4;
+        PF(&D_86710C20[i], 0x34) = F32AT(&D_8670BB48, 0x38);
         if (i == 0) {} // FAKE
-        F32AT(&D_86710C20[i], 0x38) = F32AT(&D_8670BB48, 0x38);
-        F32AT(&D_86710C20[i], 0x30) = F32AT(&D_8670BB48, 0x38);
-        F32AT(&D_86710C20[i], 0x28) = 80.0f;
+        PF(&D_86710C20[i], 0x38) = F32AT(&D_8670BB48, 0x38);
+        PF(&D_86710C20[i], 0x30) = F32AT(&D_8670BB48, 0x38);
+        PF(&D_86710C20[i], 0x28) = 80.0f;
         if (*(s32 *)((u8 *)&D_86728408[i] + 0x98) == 0xCE) {
-            F32AT(&D_86710C20[i], 0x38) = F32AT(&D_8670BB48, 0x60);
-            F32AT(&D_86710C20[i], 0x34) = F32AT(&D_8670BB48, 0x60);
-            F32AT(&D_86710C20[i], 0x30) = F32AT(&D_8670BB48, 0x60);
+            PF(&D_86710C20[i], 0x38) = F32AT(&D_8670BB48, 0x60);
+            PF(&D_86710C20[i], 0x34) = F32AT(&D_8670BB48, 0x60);
+            PF(&D_86710C20[i], 0x30) = F32AT(&D_8670BB48, 0x60);
         }
-        w = F32AT(&D_86710C20[i], 0x24);
-        F32AT(&D_86710668[i], 0x2C) = -280.0f;
-        F32AT(&D_86710668[i], 0x38) = 10.0f;
-        F32AT(&D_86710668[i], 0x34) = 10.0f;
-        F32AT(&D_86710668[i], 0x28) = F32AT(&D_86710C20[i], 0x28) + 40.0f;
-        F32AT(&D_86710668[i], 0x30) = 10.0f;
-        F32AT(&D_867100C8[i], 0x2C) = -280.0f;
-        F32AT(&D_867100C8[i], 0x28) = F32AT(&D_86710C20[i], 0x28) + 10.0f;
-        F32AT(&D_867276F0[i], 0x2C) = 0.0f;
-        F32AT(&D_867276F0[i], 0x28) = 0.0f;
-        F32AT(&D_867100C8[i], 0x38) = 1.5f;
+        w = PF(&D_86710C20[i], 0x24);
+        PF(&D_86710668[i], 0x2C) = -280.0f;
+        PF(&D_86710668[i], 0x38) = 10.0f;
+        PF(&D_86710668[i], 0x34) = 10.0f;
+        PF(&D_86710668[i], 0x28) = PF(&D_86710C20[i], 0x28) + 40.0f;
+        PF(&D_86710668[i], 0x30) = 10.0f;
+        PF(&D_867100C8[i], 0x2C) = -280.0f;
+        PF(&D_867100C8[i], 0x28) = PF(&D_86710C20[i], 0x28) + 10.0f;
+        PF(&D_867276F0[i], 0x2C) = 0.0f;
+        PF(&D_867276F0[i], 0x28) = 0.0f;
+        PF(&D_867100C8[i], 0x38) = 1.5f;
         if (i == 0) {} // FAKE
-        F32AT(&D_867100C8[i], 0x34) = 1.5f;
-        F32AT(&D_867100C8[i], 0x30) = 1.5f;
-        F32AT(&D_86710668[i], 0x24) = w;
-        F32AT(&D_867100C8[i], 0x24) = w;
-        F32AT(&D_867276F0[i], 0x24) = w + (f32)D_8670C084[i];
-        F32AT(&D_867276F0[i], 0x30) = 0.8f;
-        F32AT(&D_867276F0[i], 0x34) = 0.8f;
-        F32AT(&D_867276F0[i], 0x38) = 0.8f;
+        PF(&D_867100C8[i], 0x34) = 1.5f;
+        PF(&D_867100C8[i], 0x30) = 1.5f;
+        PF(&D_86710668[i], 0x24) = w;
+        PF(&D_867100C8[i], 0x24) = w;
+        PF(&D_867276F0[i], 0x24) = w + (f32)D_8670C084[i];
+        PF(&D_867276F0[i], 0x30) = 0.8f;
+        PF(&D_867276F0[i], 0x34) = 0.8f;
+        PF(&D_867276F0[i], 0x38) = 0.8f;
         func_8003F114((u8 *)&D_867276F0[i], 0, -1, (void *)D_8670FF38[i]);
-        func_80037E3C(&D_86710C20[i], func_867043AC, i);
+        func_80037E3C((S1_GraphNode *)&D_86710C20[i], (void *)func_867043AC, (void *)(intptr_t)i);
     }
     func_86702B28();
 }
@@ -2815,7 +2803,7 @@ void func_86707E2C(void) {
     }
     func_800495F8(90, 70, 0, "オムナイトスケール:");
     if ((D_8670C098 >= 10) || (D_8670BB4C != 1)) {
-        func_800495F8(230, 70, 0, "%0.3f", (f64) D_86710C50);
+        func_800495F8(230, 70, 0, "%0.3f", (f64) D_86710C20[0].unk_030.x);
     }
     func_800495F8(90, 80, 0, "オートスクロール:");
     if ((D_8670C098 >= 10) || (D_8670BB4C != 2)) {
@@ -2903,7 +2891,6 @@ extern s32 D_8670C0D0;
 // PORT: Geo_RenderRootNode is declared in 39C70.h
 extern void func_87F0CB68(void);
 extern void func_87F07FE8(void *);
-extern s32 D_8670D880;
 extern void func_87F022F0(void);
 extern void func_87F0A5BC(void *);
 extern void func_87F0C88C(void *);
@@ -2956,7 +2943,7 @@ void func_86708720(void) {
     case 8:
     case 14:
         func_867086E4();
-        func_87F0A5BC(D_8670D8B8);
+        func_87F0A5BC(&D_8670D8B8);
         break;
     case 5:
     case 13:
@@ -2975,7 +2962,7 @@ void func_86708720(void) {
 extern s32 ModelAnim_SetAnimation(void *, s32);
 extern void func_8003F114(u8 *, s16, s16, void *);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_87F03B8C(u8 *);
+extern void func_87F03B8C(F2684State *);
 extern void func_87F06430(void *, s32);
 
 
@@ -2984,17 +2971,17 @@ void func_86708944(void) {
     s32 j;
     f32 scale;
 
-    func_87F03B8C(D_86727CB0);
+    func_87F03B8C(&D_86727CB0.pool);
     scale = 0.3f;
     for (i = 0; i < 4; i++) {
-        *(f32 *)((u8 *)&D_86710C20[i] + 0x24) = (((f32)i * 120.0f) + -180.0f) * D_8670B3C4;
+        PF(&D_86710C20[i], 0x24) = (((f32)i * 120.0f) + -180.0f) * D_8670B3C4;
         func_8003F114((u8 *)&D_867111C0[i], 0, -1, (void *)D_8670FEC8[i]);
         ModelAnim_SetSpeed((u8 *)&D_86710C20[i], 0x10000);
-        func_87F06430((u8 *)&D_867111E4[i], i);
-        *(f32 *)((u8 *)&D_867111C0[i] + 0x38) = scale;
-        *(f32 *)((u8 *)&D_867111C0[i] + 0x34) = scale;
-        *(f32 *)((u8 *)&D_867111C0[i] + 0x30) = scale;
-        *(f32 *)((u8 *)&D_867111C0[i] + 0x28) = 60.0f;
+        func_87F06430(&D_867111C0[i].unk_024.x, i);
+        PF(&D_867111C0[i], 0x38) = scale;
+        PF(&D_867111C0[i], 0x34) = scale;
+        PF(&D_867111C0[i], 0x30) = scale;
+        PF(&D_867111C0[i], 0x28) = 60.0f;
         ModelAnim_SetAnimation((u8 *)&D_867111C0[i], 0);
         ModelAnim_SetFrame((u8 *)&D_867111C0[i], guRandom() % 25);
         ModelAnim_SetEventFrame((u8 *)&D_867111C0[i], 0);
@@ -3016,7 +3003,7 @@ extern void func_87F00688(void);
 
 void func_86708B18(void)
 {
-  u8 *actor;
+  Row86706A30 *actor;
   s32 i;
   f32 val;
   if (StageContext_GetFadeMode() == 1)
@@ -3026,8 +3013,8 @@ void func_86708B18(void)
       func_8003F1DC(&D_867111C0[i]);
       func_8003F114((u8 *) (&D_86710C20[i]), 0, -1, (void *) D_8670FEC8[i]);
       func_8003F114((u8 *) (&D_867100C8[i]), 0, -1, (void *) D_8670FF00);
-      *((f32 *) (((u8 *) (&D_867100C8[i])) + 0x38)) = 1.5f;
-      *((f32 *) (((u8 *) (&D_867100C8[i])) + 0x30)) = 1.5f;
+      D_867100C8[i].unk_030.z = 1.5f;
+      D_867100C8[i].unk_030.x = 1.5f;
       ModelAnim_SetEventFrame((u8 *) (&D_86710C20[i]), 0);
       ModelAnim_SetAnimation((u8 *) (&D_86710C20[i]), 0);
       ModelAnim_SetFrame((u8 *) (&D_86710C20[i]), guRandom() % 25);
@@ -3041,29 +3028,29 @@ void func_86708B18(void)
   }
   for (i = 0; i < 4; i++)
   {
-    actor = (u8 *) (&D_867111C0[i]);
+    actor = &D_867111C0[i];
     if (D_86728408[i].unk2C == 0)
     {
-      if (((*((s32 *) (((u32) ((u32) actor)) + 0x48))) >> 16) < 10)
+      if ((PI(actor, 0x48) >> 16) < 10)
       {
         *((s32 *) (((u8 *) (&D_86728408[i])) + 0x88)) = 0;
         *((s32 *) (((u8 *) (&D_86728408[i])) + 0x8C)) = 0;
       }
-      if ((((*((s32 *) (((u32) ((u32) actor)) + 0x48))) >> 16) >= 14) && ((*((s32 *) (((u8 *) (&D_86728408[i])) + 0x88))) == 0))
+      if (((PI(actor, 0x48) >> 16) >= 14) && ((*((s32 *) (((u8 *) (&D_86728408[i])) + 0x88))) == 0))
       {
         func_80027A28(0x9F03, i);
         *((s32 *) (((u8 *) (&D_86728408[i])) + 0x88)) = 1;
       }
-      if ((((*((s32 *) (((u32) ((u32) actor)) + 0x48))) >> 16) >= 32) && ((*((s32 *) (((u8 *) (&D_86728408[i])) + 0x8C))) == 0))
+      if (((PI(actor, 0x48) >> 16) >= 32) && ((*((s32 *) (((u8 *) (&D_86728408[i])) + 0x8C))) == 0))
       {
         func_80027A28(0x9F03, i);
         *((s32 *) (((u8 *) (&D_86728408[i])) + 0x8C)) = 1;
       }
       *((s32 *) (((u8 *) (&D_8670BB48)) + 0x34)) = (*((s32 *) (((u8 *) (&D_8670BB48)) + 0x34))) + 1;
       val = ((*((s32 *) (((u8 *) (&D_8670BB48)) + 0x34))) * ((*((s32 *) (((u8 *) (&D_8670BB48)) + 0x34))) * 0.1));
-      *((f32 *) (actor + 0x2C)) = val;
-      *((f32 *) (actor + 0x24)) = (2000.0f - val) / ((f32) (*((s32 *) (((u8 *) (&D_86728408[i])) + 0x3C))));
-      *((f32 *) (actor + 0x28)) = (val * (-0.13)) + 60.0;
+      PF(actor, 0x2C) = val;
+      PF(actor, 0x24) = (2000.0f - val) / ((f32) (*((s32 *) (((u8 *) (&D_86728408[i])) + 0x3C))));
+      PF(actor, 0x28) = (val * (-0.13)) + 60.0;
       if (((f32) (*((s32 *) (((u8 *) (&D_86728408[i])) + 0x40)))) < val)
       {
         ModelAnim_SetAnimation(actor, 3);
@@ -3079,10 +3066,10 @@ void func_86708B18(void)
     {
       *((s32 *) (((u8 *) (&D_8670BB48)) + 0x34)) = (*((s32 *) (((u8 *) (&D_8670BB48)) + 0x34))) + 1;
       val = ((*((s32 *) (((u8 *) (&D_8670BB48)) + 0x34))) * ((*((s32 *) (((u8 *) (&D_8670BB48)) + 0x34))) * 0.1));
-      actor = (u8 *) (&D_867111C0[i]);
-      *((f32 *) (actor + 0x2C)) = (*((s32 *) (((u8 *) (&D_8670BB48)) + 0x34))) * ((*((s32 *) (((u8 *) (&D_8670BB48)) + 0x34))) * 0.1);
-      *((f32 *) (actor + 0x24)) = (2000.0f - val) / ((f32) (*((s32 *) (((u8 *) (&D_86728408[i])) + 0x3C))));
-      *((f32 *) (actor + 0x28)) = (val * (-0.13)) + 60.0;
+      actor = &D_867111C0[i];
+      PF(actor, 0x2C) = (*((s32 *) (((u8 *) (&D_8670BB48)) + 0x34))) * ((*((s32 *) (((u8 *) (&D_8670BB48)) + 0x34))) * 0.1);
+      PF(actor, 0x24) = (2000.0f - val) / ((f32) (*((s32 *) (((u8 *) (&D_86728408[i])) + 0x3C))));
+      PF(actor, 0x28) = (val * (-0.13)) + 60.0;
       if (ModelAnim_IsFinished(actor) == 1)
       {
         ModelAnim_SetFrame(actor, 0);
@@ -3092,7 +3079,6 @@ void func_86708B18(void)
 
 }
 
-extern s32 D_8670D880;
 extern s32 func_87F08208(void *);
 extern s32 ModelAnim_SetAnimation(void *, s32);
 extern void StageContext_SetClearColor(u16);
@@ -3447,9 +3433,9 @@ extern void func_8003F114(u8 *, s16, s16, void *);
 void Stage55_UpdateResourcePools(void) {
     s32 group;
     s32 index;
-    func_87F0277C(D_8670D948);
-    func_87F0277C(D_8670F868);
-    func_87F0277C(D_8670E5C0);
+    func_87F0277C(&D_8670D948);
+    func_87F0277C(&D_8670F868);
+    func_87F0277C(&D_8670E5C0);
     if (D_8670B394 != 1) {
         gStage55MainState.animation_frame++;
         if (gStage55MainState.animation_frame >= 6) {
@@ -3459,7 +3445,7 @@ void Stage55_UpdateResourcePools(void) {
 
             for (index = 0; index < 60; index++) {
                 if (D_8670C980[group][index].resource_index != -1) {
-                    if (D_86711760[group][index].z < 450.0f) {
+                    if (D_86711760[group][index].unk_024.z < 450.0f) {
                         func_8003F114((u8 *)&D_86711760[group][index], 0, -1, (void *)D_8670FF08[D_8670C980[group][index].resource_index]);
                         D_8670C980[group][index].resource_index = -1;
                     }
@@ -3525,8 +3511,8 @@ void func_86709AD0(void) {
                     }
                     e->unk2C = 9;
                     ModelAnim_SetAnimation(obj, 6);
-                    v = obj->x;
-                    D_8670C0E8[i] = obj->x;
+                    v = obj->unk_024.x;
+                    D_8670C0E8[i] = obj->unk_024.x;
                     D_8670C870 = i;
                     D_8670C85C = v;
                     r = v / (f32)D_8670C0F8;
@@ -3574,7 +3560,7 @@ void func_86709AD0(void) {
             }
 
             d = gStage55MainState.unk28 - 5.0f;
-            if (D_86710C20[D_8670C870].z <= d) {
+            if (D_86710C20[D_8670C870].unk_024.z <= d) {
                 gStage55MainState.unk28 = d;
                 cnt2++;
             }
@@ -3770,7 +3756,7 @@ s32 func_8670A4D4(s32 arg0) {
         func_86709AD0();
     case 8:
         func_86709128();
-        if (Fragment64_UpdateBounceAndConfirm(D_8670D8B8) != 0) {
+        if (Fragment64_UpdateBounceAndConfirm(&D_8670D8B8) != 0) {
             if (*(u8 *)((u8 *)D_8670FEB0 + 0x2180) == 1) {
                 gStage55MainState.exit_result = 2;
                 gStage55MainState.mode = 2;
@@ -3833,7 +3819,7 @@ s32 func_8670A4D4(s32 arg0) {
         }
         break;
     }
-    func_87F0D5B8(D_8670D920);
+    func_87F0D5B8(&D_8670D920);
     func_87F0C9D0(func_87F00930());
     return gStage55MainState.mode;
 }
@@ -3911,7 +3897,6 @@ M2C_UNK func_87F0F480(u8 *);                      /* extern */
 extern M2C_UNK D_1000000;
 extern M2C_UNK D_446E30;
 extern M2C_UNK D_447D00;
-extern M2C_UNK D_8670D880;
 
 s32 func_8670A96C(s32 arg0, u8 *arg1) {
     void *sp24; // PORT: a pointer (was 32-bit)
