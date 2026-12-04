@@ -1860,6 +1860,7 @@ SceneProcessedModel *Fragment_ProcessGeoLayout(S1_MemoryBlock *pool, void *blob,
 SceneProcessedModel *Port_SceneModelOf(void *blob); // PORT: 41B60.c
 void Port_BuildModelAnimationBank(S1_MemoryBlock *pool, void *blob); // PORT: 41B60.c, the host animation bank of an archive-8 model blob
 
+
 void Fragment_ProcessGeoLayoutList(S1_MemoryBlock* arg0, S1_arg1_func_80019420* arg1) ;
 
 /* mkdraft:func_800416C8 begin */

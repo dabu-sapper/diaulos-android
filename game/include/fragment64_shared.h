@@ -71,6 +71,54 @@ typedef struct F2684State {
     /* 0x10 */ MinigameModelSlot *tail;
 } F2684State;
 
+/* PORT: one record of the pool func_87F034F0 builds (32 bytes on the N64; slot->data points here): a sprite effect
+ * stepped by func_87F03730, optionally following a model (target). */
+typedef struct F34F0Record {
+    /* 0x00 */ struct F34F0Pool *owner;
+    /* 0x04 */ S1_Vec3f pos;            // offset from the target when there is one
+    /* 0x10 */ S1_unk_D_86002F58_004_000 *target;
+    /* 0x14 */ s32 life;                // frames
+    /* 0x18 */ u16 stamp;               // D_80094904 when last stepped
+    /* 0x1A */ u16 age;                 // frames, picks the texture variant
+    /* 0x1C */ u8 kind;                 // 0 or 1: picks the geo and textures
+} F34F0Record;
+
+/* PORT: the pool of those records (func_87F034F0): 0x24 bytes on the N64. */
+typedef struct F34F0Pool {
+    /* 0x00 */ F2684State pool;
+    /* 0x14 */ MinigameModelSlot *slots;
+    /* 0x18 */ F34F0Record *records;
+    /* 0x1C */ void *geo[2];            // by kind
+} F34F0Pool;
+
+typedef struct {
+    s32 mode;
+    f32 x, y, width, velocity;
+    Color_RGBA8 color;
+    s32 frame;
+} Fragment64MotionState;
+
+typedef struct {
+    u8 unk_00[10];
+    s16 unk_0A;
+} Fragment64ModelPosition;
+
+typedef struct {
+    void *archives[4];                                // func_8004DC6C(0x5D + i): the UI scripts
+    union {
+        Fragment64ModelPosition *trees[4];             // func_8004EB58 of each script
+        struct {
+            Fragment64ModelPosition *model_one, *model_two, *model_three, *default_model;
+        };
+    };
+    s32 status;                                       // func_8004DCFC of each script, ORed
+    Fragment64ModelPosition * model;
+    f32 y, velocity;
+    s32 wait_frames, elapsed_frames, flags;
+    Fragment64MotionState panel;
+    u8 input[12];
+} Fragment64PanelState;
+
 /* PORT: the pre-game countdown (D_87F11768 = &D_87F11770; func_87F00030 sets it up, func_87F006BC steps it,
  * func_87F0085C prints "%d" while count > 0 and "GO" at 0). 0x1C4 bytes on the N64; holds pointers, so typed. */
 typedef struct MinigameCountdown {
