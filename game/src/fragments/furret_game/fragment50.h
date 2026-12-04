@@ -222,7 +222,7 @@ typedef struct FurretHost {
     Vtx *triangleVertices[4];              // N64 0x72254: the vertex lists func_862002A4 fills
     F2684State playerPool;                  // N64 0x72264: the four players' models
     MinigameModelSlot playerSlots[4];       // N64 0x72278
-    MinigameMarkers markers;                // N64 0x728A8: the player markers (func_87F029B8)
+    MinigamePlayerBadgePool markers;                // N64 0x728A8: the player markers (func_87F029B8)
     F2684State pool3;                       // N64 0x728C8: SceneModels_CreatePairs' models
     MinigameModelSlot pool3Slots[8];        // N64 0x728DC
     F2684State auxPool;                     // N64 0x7353C: SceneAux_CreateModels' models

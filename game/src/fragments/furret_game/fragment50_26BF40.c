@@ -24,10 +24,10 @@ extern void func_800277F0(u16, void *);
 
 void SceneModel_InitPlayerAttachment(MinigameModelSlot *source, s32 player_index) {
     MinigameModelSlot *flag_model = &FURRET_HOST->markers.slots[player_index];
-    MinigameMarkerRecord *record = &FURRET_HOST->markers.records[player_index];
+    MinigamePlayerBadge *record = &FURRET_HOST->markers.badges[player_index];
 
     flag_model->flags &= ~0x10000000;
-    record->follow = &source->model;
+    record->anchor = &source->model;
     record->offset.x = 0.0f;
     record->offset.z = 0.0f;
     record->offset.y = 180.0f;
@@ -331,7 +331,7 @@ void SceneModel_UpdateAlternateAnimation(u8 *metadata) {
 void SceneModel_UpdateAnimatedPosition(void) {
     u8 *metadata;
     f32 *rotation;
-    MinigameMarkerRecord *attachment;
+    MinigamePlayerBadge *attachment;
     s32 frame;
 
     metadata = ((MinigameModelSlot *)D_87F119DC)->data;
@@ -346,7 +346,7 @@ void SceneModel_UpdateAnimatedPosition(void) {
     *(f32 *)(metadata + 12) = rotation[0] + ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x;
     *(f32 *)(metadata + 16) = rotation[1] + ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y;
     *(f32 *)(metadata + 20) = rotation[2] + ((MinigameModelSlot *)D_87F119DC)->model.unk_024.z;
-    attachment = &FURRET_HOST->markers.records[*(u32 *)metadata];
+    attachment = &FURRET_HOST->markers.badges[*(u32 *)metadata];
     attachment->offset.x = rotation[0];
     attachment->offset.y = rotation[1] + 180.0f;
     attachment->offset.z = rotation[2];
