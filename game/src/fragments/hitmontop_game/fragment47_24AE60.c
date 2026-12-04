@@ -169,7 +169,6 @@ s32 func_86004E84(Func86004E84State *arg0) {
 }
 
 extern f64 func_86009C58(void *, void *);
-extern f64 func_87C007DC(const f64 *, const f64 *);
 f64 func_86004EA8(void *arg0, void *arg1)
 {
     if (func_86009C08(((u8 *) arg0) + 0x66B8, arg1) != 0)
@@ -203,12 +202,21 @@ extern void func_87F00030(void);
 extern void func_87F01870(void *arg0);
 extern void func_87F01F34(void *);
 extern void func_87F06EAC(s32, void *, void *);
-extern void func_87F09EBC(u8 *arg0, s32 arg1);
+extern void func_87F09EBC(void *arg0, void *arg1);
 extern void func_87F0C650(void *arg0);
 extern void func_87F0C694(void *arg0, s32 arg1);
 
 
 Fragment47Host gF47;
+
+Fragment47Player *Fragment47_PlayerOf(const void *object) {
+    ptrdiff_t index = ((const u8 *)object - D_8600E110) / 0x1998;
+    if (((const u8 *)object - D_8600E110) < 0 || index >= 4) {
+        fprintf(stderr, "[fragment47] F47P of %p outside the player array (base %p)\n", object, (void *)D_8600E110);
+        abort();
+    }
+    return &gF47.players[index];
+}
 
 void *F47Node_Field(S1_unk_D_86002F58_004_000 *n, s32 off) {
     switch (off) {
@@ -228,7 +236,7 @@ void *F47Node_Field(S1_unk_D_86002F58_004_000 *n, s32 off) {
     case 0x34: return &n->unk_030.y;
     case 0x38: return &n->unk_030.z;
     case 0x3C: return &n->unk_03C;
-    case 0xA0: return &n->unk_0A0;
+    case 0xA0: case 0xA1: case 0xA2: case 0xA3: return (u8 *)&n->unk_0A0 + (off - 0xA0);
     case 0xA6: return &n->poolIndex;
     case 0xA7: return &n->anchorCount;
     }
@@ -257,7 +265,7 @@ void func_86004FDC(void *state, void *resource) {
     *(s32 *)((u8 *)state + 0x75BC) = 0;
     func_8004C8C0(0xDF);
     func_80071940(NULL, &gF47.resources);
-    func_80071A40(&gF47.resources, (s16 *)D_8600D760);
+    func_80071A40(&gF47.resources, D_8600D760);
     {
         void *allocation;
         allocation = MainPool_AllocState(main_pool_get_available(), 0);
@@ -270,7 +278,7 @@ void func_86004FDC(void *state, void *resource) {
     for (index = 0; index != 4; index++) {
         func_86002234((u8 *)state + index * 0x1998, index, (f32)*(f64 *)(D_8600DE30 + 0xF8),
                       func_8600062C, state);
-        func_86001A58((u8 *)state + 0x75C8 + index * 0x2D8, index);
+        func_86001A58(&gF47.ambient[index], index);
     }
     func_87F00030();
     func_87F01870(((u8 *)gF47.session));
@@ -287,10 +295,10 @@ void func_86004FDC(void *state, void *resource) {
 }
 
 /* mkdraft:func_8600520C begin */
-extern void func_87F029B8(s32, u8);
+extern void func_87F029B8(void *, u8);
 extern void func_87F02CB0(void *, s32);
-extern void func_86002470(u8 *object, s32 resource_file, s32 *models);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_2471D0.c
-extern void func_86001A60(u8 *arg0, s32 *arg1);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_2471D0.c
+extern void func_86002470(u8 *object, unk_func_80071984 *resource_file, void **models);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_2471D0.c
+extern void func_86001A60(Fragment47Ambient *arg0, void **arg1);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_2471D0.c
 // PORT: func_8003F018 is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void func_86007648(u8 *, s32);
@@ -330,34 +338,28 @@ void func_8600520C(u8 *arg0) {
     s32 i;
     s32 j;
     s32 k;
-    s32 offset;
-    s32 anim;
-    s32 object;
-    s32 *models;
-    s32 *resource_file;
+    u8 *object;
+    void **models;
+    unk_func_80071984 *resource_file;
 
     func_87F029B8(&gF47.badges, *(u8 *)(((u8 *)gF47.session) + 0x2182));
     func_87F02CB0(&gF47.twinkle, 0x63);
     object = arg0;
-    offset = 0;
-    resource_file = (s32 *)(arg0 + 0x68A0);
-    models = (s32 *)(arg0 + 0x8128);
-    anim = arg0 + 0x75C8;
-    do {
-        func_86002470(object, (s32)resource_file, (s32)models);
-        func_86001A60(anim, (s32)models);
-        offset += 0x2D8;
+    resource_file = &gF47.resources;
+    models = gF47.models;
+    for (i = 0; i < 4; i++) {
+        func_86002470(object, resource_file, models);
+        func_86001A60(&gF47.ambient[i], models);
         object += 0x1998;
-        anim += 0x2D8;
-    } while (offset != 0xB60);
+    }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) {
             for (k = 0; k < 4; k++) {
                 if (j < k) {
-                    func_8003F018((s32)&((Func8600520CContext *)arg0)->nodes[i][j][k]);
-                    func_8003F114((s32)&((Func8600520CContext *)arg0)->nodes[i][j][k], 0, -1,
-                                  func_80071ADC((s32)resource_file, i > 0 ? 0xC8 : 0xC7));
-                    ((Func8600520CContext *)arg0)->nodes[i][j][k].flags &= ~1;
+                    func_8003F018(&gF47.links[i][j][k]);
+                    func_8003F114(&gF47.links[i][j][k], 0, -1,
+                                  func_80071ADC(resource_file, i > 0 ? 0xC8 : 0xC7));
+                    gF47.links[i][j][k].unk_000.unk_01 &= ~1;
                 }
             }
         }
@@ -528,22 +530,22 @@ void func_860057D0(u8 *arg0, f64 arg1) {
     zero = 0.0;
     func_87C00120(axis, zero, -D_8600DEB0 * D_8600D8A8, D_8600D8B0 * D_8600DEB0);
     for (i = 0; i < 4; i++) {
-        func_860095B8((u8 *)arg0 + i * 0x2D8 + 0x7760, arg1);
+        func_860095B8(gF47.ambient[i].body, arg1);
     }
     for (i = 0; i < 4; i++) {
         var84 = 0.0f;
         var80 = 0.0f;
-        func_86001CE8((u8 *)arg0 + i * 0x2D8 + 0x75C8, &var84, &var80);
-        func_86007D98((u8 *)arg0 + i * 0x2D8 + 0x7760, var84, var80, arg1);
+        func_86001CE8(&gF47.ambient[i], &var84, &var80);
+        func_86007D98(gF47.ambient[i].body, var84, var80, arg1);
     }
     for (i = 0; i < 4; i++) {
-        func_86009260((u8 *)arg0 + i * 0x2D8 + 0x7760, arg1, D_8600D780, 1, vec);
+        func_86009260(gF47.ambient[i].body, arg1, D_8600D780, 1, vec);
     }
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 4; j++) {
             if (i != j) {
-                func_8600853C((u8 *)arg0 + i * 0x2D8 + 0x7760,
-                              (u8 *)arg0 + j * 0x2D8 + 0x7760,
+                func_8600853C(gF47.ambient[i].body,
+                              gF47.ambient[j].body,
                               arg1, 5.0, vec);
             }
             // FAKE: dead mention of arg0 that fixes uopt's walk so arg0 is $s3 and anim is $s4.
@@ -555,7 +557,7 @@ void func_860057D0(u8 *arg0, f64 arg1) {
         // FAKE: constant-folded dead-if that gives zero a callee-saved FPR slot without emitting code.
         if (zero == 0.0) {
         }
-        func_86009674((u8 *)arg0 + i * 0x2D8 + 0x7760, axis, arg1);
+        func_86009674(gF47.ambient[i].body, axis, arg1);
     }
 }
 
@@ -657,33 +659,29 @@ extern f64 D_8600E100;
 
 
 void func_86005B3C(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3, s32 arg4) {
-    u8 *base;
-    u8 *node;
+    S1_unk_D_86002F58_004_000 *node;
 
     if (D_8600E0DC != 0) {
-        base = (u8 *) ((u32) arg0 + arg1 * 0x5A0 + arg2 * 0x168);
-        node = base + 0x81D0;
-        ((f32 *)(base + 0x8000))[0x7D] = (f32) *(f64 *)(arg3 + 0);
-        ((f32 *)(base + 0x8000))[0x7E] = (f32) *(f64 *)(arg3 + 8);
-        ((f32 *)(base + 0x8000))[0x7F] = (f32) *(f64 *)(arg3 + 0x10);
+        node = &gF47.links[0][arg1][arg2];
+        node->unk_024.x = (f32) *(f64 *)(arg3 + 0);
+        node->unk_024.y = (f32) *(f64 *)(arg3 + 8);
+        node->unk_024.z = (f32) *(f64 *)(arg3 + 0x10);
         ModelAnim_SetAnimation(node, 0);
-        node[1] |= 1;
+        node->unk_000.unk_01 |= 1;
         ((f32 *)(arg0 + arg1 * 16 + arg2 * 4 + 0x8000))[0xBB4] = (f32) D_8600E100;
         if (arg4 != 0) {
-            ((f32 *)(base + 0x8000))[0x61D] = (f32) *(f64 *)(arg3 + 0);
-            ((f32 *)(base + 0x8000))[0x61E] = (f32) *(f64 *)(arg3 + 8);
-            ((f32 *)(base + 0x8000))[0x61F] = (f32) *(f64 *)(arg3 + 0x10);
-            node = base + 0x9850;
+            node = &gF47.links[1][arg1][arg2];
+            node->unk_024.x = (f32) *(f64 *)(arg3 + 0);
+            node->unk_024.y = (f32) *(f64 *)(arg3 + 8);
+            node->unk_024.z = (f32) *(f64 *)(arg3 + 0x10);
             ModelAnim_SetAnimation(node, 0);
-            node[1] |= 1;
+            node->unk_000.unk_01 |= 1;
             ((f32 *)(arg0 + arg1 * 16 + arg2 * 4 + 0x8000))[0xBC4] = (f32) D_8600E100;
         }
     }
 }
 /* mkdraft:func_86005B3C end */
 
-extern void * func_87C007B0(f32 *, void *);
-extern void func_87C03B60(void *, void *, void *);
 void func_86005CB4(u8 *state, f64 step, s32 enabled)
 {
     extern s32 func_860031C8(void *);
@@ -763,11 +761,11 @@ void func_86005CB4(u8 *state, f64 step, s32 enabled)
         if (func_860031C8(player))
         {
             func_86005A00(controller, &axis_x, &axis_y);
-            if ((*((void **) (player + 0x1824))) != 0)
+            if (F47P(player)->inputCallback != NULL)
             {
                 axis_x = 0.0f;
                 axis_y = 0.0f;
-                buttons = (*((s32 (**)(void *, f32 *, f32 *)) (player + 0x1824)))(player, &axis_x, &axis_y);
+                buttons = ((s32 (*)(void *, f32 *, f32 *))F47P(player)->inputCallback)(player, &axis_x, &axis_y);
             }
             func_86007D98(player, axis_x, axis_y, step);
             *((f32 *) (player + 0x1800)) = axis_x;
@@ -855,7 +853,7 @@ void func_86005CB4(u8 *state, f64 step, s32 enabled)
 
 }
 
-s32 func_860062E0(u8 *arg0, u16 arg1) {
+s32 func_860062E0(s32 arg0, u16 arg1) {
     if (D_800CE060[0].buttonsPressed & arg1) {
         return 1;
     }
@@ -863,21 +861,15 @@ s32 func_860062E0(u8 *arg0, u16 arg1) {
 }
 void func_860062E0_padding(void) {}
 
-extern void func_86001AFC(u8 *);
-void func_86006318(u8 *arg0) {
-    s32 var_s0;
-    s32 var_s1;
 
-    var_s0 = 0;
-    var_s1 = arg0 + 0x75C8;
-    do {
-        func_86001AFC(var_s1);
-        var_s0 += 0x2D8;
-        var_s1 += 0x2D8;
-    } while (var_s0 != 0xB60);
+void func_86006318(u8 *arg0) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        func_86001AFC(&gF47.ambient[i]);
+    }
 }
 
-extern void *func_87C007B0(f32 *, void *);
 extern void func_800278C0(u16, u8, void *, f32);
 void func_86006364(u8 *arg0) {
     s32 i;
@@ -885,12 +877,12 @@ void func_86006364(u8 *arg0) {
     f32 pos[3];
     void *data;
 
-    data = *(void **)(((u8 *)gF47.shared) + 0xC);
+    data = ((S1_GraphNode *)gF47.instructions.geo)->unk_0C;
     func_87C037C0((u8 *)arg0 + 0x8150, data);
     for (i = 0; i < 4; i++) {
-        if (*(s32 *)((u8 *)arg0 + i * 0x2D8 + 0x775C) != 0) {
+        if (gF47.ambient[i].active != 0) {
             obj = (u8 *)arg0 + i * 0x1998 + 0x1890;
-            func_87C03B60((u8 *)arg0 + 0x8150, func_87C007B0(pos, (u8 *)arg0 + i * 0x2D8 + 0x7760), obj);
+            func_87C03B60((u8 *)arg0 + 0x8150, func_87C007B0(pos, gF47.ambient[i].body), obj);
             func_800278C0(0x4401, i, obj, 1.25f);
         }
     }
@@ -942,11 +934,11 @@ void func_86006538(u8 *arg0) {
     }
 }
 
-extern s32 func_87F01A40(s32);
+extern s32 func_87F01A40(void);
 s32 func_860065E8(u8 *arg0) {
     typedef struct { u8 b7 : 1; u8 b6 : 1; u8 b5 : 1; u8 b4 : 1; u8 rest : 4; } StateFlags;
     s32 state;
-    switch (state = func_87F01A40(arg0)) {
+    switch (state = func_87F01A40()) {
         case 3:
             ((StateFlags *)((u8 *)arg0 + 0x75C0))->b5 = 1;
             ((StateFlags *)((u8 *)arg0 + 0x75C0))->b7 = 1;
@@ -1041,7 +1033,6 @@ void func_8600688C(u8 *arg0) {
 }
 
 extern s32 Fragment64_UpdateBounceAndConfirm(void *);
-extern void func_87C01E30(void *, void *, s32);
 
 void func_86006964(u8 *state) {
     s32 i;
@@ -1196,12 +1187,11 @@ void func_86006D64(u8 *state) {
 // PORT: func_8004D19C is declared in port_types.h
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 extern void func_8600AB6C(s32, s32, void *);
-extern f32 func_87C039D4(void *, void *, f32 *);
 extern void func_86000C6C(u8 *, s32, void *, f32, f32);
 extern void func_86000CCC(u8 *);
 extern Vec3f D_8600D2C0;
 extern s32 D_8600E03C;
-extern void func_8600B474(void *arg0, u32 hold_animation);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_2507E0.c
+extern void func_8600B474(s32 arg0, u32 hold_animation);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_2507E0.c
 extern void func_87F07FE8(void *);
 extern void func_87F01D44(void);
 extern void func_87F0A5BC(void *);
@@ -1305,35 +1295,30 @@ void func_86006F20(u8 *arg0) {
     func_87F0C88C(arg0 + 0xAF50);
 }
 
-extern void func_86001B1C(u8 *arg0);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_2471D0.c
+extern void func_86001B1C(Fragment47Ambient *arg0);
 void func_86007300(u8 *arg0) {
-    s32 var_s0;
-    s32 var_s1;
+    s32 i;
 
-    var_s0 = 0;
-    var_s1 = arg0 + 0x75C8;
-    do {
-        func_86001B1C(var_s1);
-        var_s0 += 0x2D8;
-        var_s1 += 0x2D8;
-    } while (var_s0 != 0xB60);
+    for (i = 0; i < 4; i++) {
+        func_86001B1C(&gF47.ambient[i]);
+    }
 }
 
-extern void func_86001BFC();
+
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
 extern void Audio_PlayDefaultSound(s32);
 void func_8600734C(u8 *arg0) {
     s32 i;
-    Func8600734CRecord *selected;
+    Fragment47Ambient *selected;
 
-    selected = &((Func8600734CContext *)arg0)->records[((s32)MathUtil_Random16() % 12) / 3];
+    selected = &gF47.ambient[((s32)MathUtil_Random16() % 12) / 3];
     StageContext_SetClearColor(0xFFFF);
     StageFade_StartFromTransparent(20);
     for (i = 0; i < 4; i++) {
-        func_86001BFC(&((Func8600734CContext *)arg0)->records[i]);
+        func_86001BFC(&gF47.ambient[i]);
     }
-    selected->value2D0 = selected->value2B8 < selected->value198;
+    *(s32 *)(selected->body + 0x138) = *(f64 *)(selected->body + 0x120) < *(f64 *)selected->body;
     func_800225C4(40);
     Audio_PlayDefaultSound(0xCF0B);
 }
@@ -1351,7 +1336,7 @@ extern void func_860021C4(u8 *arg0, s32 arg1, f32 arg2, void *arg3, void *arg4);
 void func_86007428(u8 *arg0) {
     s32 i;
     s32 offset;
-    s32 ptr;
+    u8 *ptr;
     void *callback;
     void *node;
     *(f64 *)(arg0 + 0x6888) = 0.0;
@@ -1457,7 +1442,7 @@ void func_860076EC(u8 *arg0) {
     for (j = 0; j < 4; j++) {
         ptr = (u8 *)arg0;
         ptr += ((*(s8 *)((u8 *)arg0 + 0x75C1) + j) % 4) * 0x1998;
-        if (*(s32 *)(ptr + 0x1824) != 0) { list[n++] = ptr; }
+        if (F47P(ptr)->inputCallback != NULL) { list[n++] = ptr; }
     }
 
     for (i = 0; i < n - 1; i++) {

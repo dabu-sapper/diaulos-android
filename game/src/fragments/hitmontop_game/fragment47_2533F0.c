@@ -26,7 +26,7 @@ void func_8600CDD0(void *arg0) {
 
 extern void GfxImage_ClearDepthRectangle(void *, s32, s32, s32, s32);
 extern void func_86006F20(void *);
-void func_8600CE2C(u8 *arg0) {
+void func_8600CE2C(s32 arg0) {
     BgStage_DrawFrame();
     GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 0x140, 0xF0);
     func_86006F20(D_8600E110);
@@ -44,7 +44,7 @@ s32 func_8600CE80(s32 arg0) {
             if (StageContext_GetFadeMode() == 0) {
                 if (((Fragment47StageFlags *)(D_8600E110 + 0x75C0))->active) {
                     result = 1;
-                    if ((*(u8 **)(D_8600E110 + 0x7580))[0x2180] == 4) {
+                    if (((u8 *)gF47.session)[0x2180] == 4) {
                         if (!((Fragment47StageFlags *)(D_8600E110 + 0x75C0))->skip) {
                             func_87F0C930(D_86019060);
                         }
@@ -112,7 +112,7 @@ s32 func_8600CFDC(u8 *arg0, void *arg1) {
     sp20 = StageContext_Allocate(0, 1, 3, 1, 2, 1);
     func_8004C09C(0x123);
     func_8004C8C0(0x97);
-    Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
+    Asset_LoadToSegment(((u32)(uintptr_t)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_8600CDD0(arg1);
     func_80047588(D_8601569C | 0xC, 0);
     func_80008514(sp20);
@@ -129,7 +129,7 @@ s32 func_8600CFDC(u8 *arg0, void *arg1) {
     // (diff score 35, 7 lines).
     if (1) {
     }
-    temp_v0 = (*(u8 **)(D_8600E110 + 0x7580))[0x2180];
+    temp_v0 = ((u8 *)gF47.session)[0x2180];
     if (temp_v0 == 4) {
         return 3;
     }

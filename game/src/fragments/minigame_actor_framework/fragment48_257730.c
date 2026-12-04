@@ -1,6 +1,8 @@
 #include "global.h"
 #include "fragment48.h"
 #include "BF50.h"
+#include "port_endian.h"
+#include "memmap.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void ModelAnim_ClearEventTrack(u8*);
@@ -9,17 +11,13 @@ void ModelAnim_SetEventFrame(u8*, s16);
 void ModelAnim_SetFrame(u8*, s16);
 s32 ModelAnim_SetSpeed(u8*, s32);
 
+// PORT: the animation player (ActorAnimPlayer, fragment48.h) was a record read at N64 offsets with the node, the
+// sequence and the table held as 32-bit words. A model's animation bank is the host SceneAnimationBank
+// (Port_ModelAnimationBank): its track lists hold N64 addresses of big-endian track headers, resolved by
+// func_80003240.
 
-
-u8 *func_87C01730(void **arg0) {
-    u8 *entry = *(u8 **)((u8 *)*arg0 + 0xC);
-    if (entry != NULL) {
-        Func87C01730Callback callback = *(Func87C01730Callback *)(entry + 0x2C);
-        if (callback != NULL) {
-            return callback(0, 0);
-        }
-    }
-    return NULL;
+SceneAnimationBank *func_87C01730(S1_unk_D_86002F58_004_000 *node) {
+    return (SceneAnimationBank *)Port_ModelAnimationBank(node->unk_000.unk_0C, 0);
 }
 
 s32 func_87C0177C(s16 *arg0) {
@@ -41,36 +39,37 @@ s32 func_87C0177C(s16 *arg0) {
     return count - 1;
 }
 
-u8 *func_87C017D0(void **arg0, s32 arg1) {
-    u8 *state = func_87C01730(arg0);
+// the transform track `index` of the node's model: its big-endian header (flags at 0, frame count at 0xA)
+u8 *func_87C017D0(S1_unk_D_86002F58_004_000 *node, s32 index) {
+    SceneAnimationBank *bank = func_87C01730(node);
 
-    if (arg1 < 0 || state == NULL || arg1 >= state[4]) {
+    if (index < 0 || bank == NULL || index >= bank->transformCount) {
         return NULL;
     }
-    return (*(u8 ***)(state + 0xC))[arg1];
+    return func_80003240((u32)(uintptr_t)bank->transformTracks[index]);
 }
 
-u8 *func_87C0182C(void **arg0, s32 arg1) {
-    u8 *state = func_87C01730(arg0);
+u8 *func_87C0182C(S1_unk_D_86002F58_004_000 *node, s32 index) {
+    SceneAnimationBank *bank = func_87C01730(node);
 
-    if (arg1 < 0 || state == NULL || arg1 >= state[5]) {
+    if (index < 0 || bank == NULL || index >= bank->eventCount) {
         return NULL;
     }
-    return (*(u8 ***)(state + 0x10))[arg1];
+    return func_80003240((u32)(uintptr_t)bank->eventTracks[index]);
 }
 
-void func_87C01888(void *arg0, s32 arg1, s32 arg2) {
-    (*(s32 *)((u8 *)(arg0) + (0))) = arg1;
-    (*(s32 *)((u8 *)(arg0) + (4))) = 0;
-    (*(s16 *)((u8 *)(arg0) + (0x14))) = -1;
-    (*(s16 *)((u8 *)(arg0) + (0x16))) = 0;
-    (*(s32 *)((u8 *)(arg0) + (0x18))) = 0;
-    (*(s32 *)((u8 *)(arg0) + (0x1C))) = 0;
-    (*(s32 *)((u8 *)(arg0) + (0x20))) = 0;
-    (*(s32 *)((u8 *)(arg0) + (0x24))) = arg2;
-    (*(f32 *)((u8 *)(arg0) + (8))) = 0.0f;
-    (*(f32 *)((u8 *)(arg0) + (0x10))) = 0.0f;
-    (*(f32 *)((u8 *)(arg0) + (0xC))) = 1.0f;
+void func_87C01888(ActorAnimPlayer *arg0, S1_unk_D_86002F58_004_000 *node, const unk_func_87C01910 *table) {
+    arg0->node = node;
+    arg0->sequence = NULL;
+    arg0->animation = -1;
+    arg0->position = 0;
+    arg0->finished = 0;
+    arg0->held = 0;
+    arg0->hasEvents = 0;
+    arg0->table = table;
+    arg0->frame = 0.0f;
+    arg0->eventFrame = 0.0f;
+    arg0->speed = 1.0f;
 }
 
 s32 func_80001FF0();
@@ -83,273 +82,213 @@ f32 func_87C018C8(void) {
     return ((f32) sp1C * 60.0f) / (f32) func_80001FF0();
 }
 
-
-
-void func_87C01910(void *arg0) {
-    u8 *var_a0 = arg0;
-
-    if (*(unk_func_87C01910 **)(var_a0 + 36) != NULL &&
-        *(s16 *)(var_a0 + 20) >= 0 &&
-        (*(unk_func_87C01910 **)(var_a0 + 36))[*(s16 *)(var_a0 + 20)].unk_00 >= 0 &&
-        MathUtil_Random_ZeroOne() <=
-            (*(unk_func_87C01910 **)(var_a0 + 36))[*(s16 *)(var_a0 + 20)].unk_08) {
-        *(s32 *)(var_a0 + 32) = 1;
-        *(f32 *)(var_a0 + 16) = 0.0f;
+void func_87C01910(ActorAnimPlayer *arg0) {
+    if (arg0->table != NULL && arg0->animation >= 0 && arg0->table[arg0->animation].unk_00 >= 0 &&
+        MathUtil_Random_ZeroOne() <= arg0->table[arg0->animation].unk_08) {
+        arg0->hasEvents = 1;
+        arg0->eventFrame = 0.0f;
     } else {
-        *(s32 *)(var_a0 + 32) = 0;
-        *(f32 *)(var_a0 + 16) = 0.0f;
+        arg0->hasEvents = 0;
+        arg0->eventFrame = 0.0f;
     }
 }
 
-void func_87C019B0(u8 *arg0, s16 arg1) {
-    *(s16 *)(arg0 + 0x14) = arg1;
+void func_87C019B0(ActorAnimPlayer *arg0, s16 arg1) {
+    arg0->animation = arg1;
     func_87C01910(arg0);
 }
 
-s32 func_87C019DC(void *arg0) {
-    s16 *indices;
-    s32 result;
+s32 func_87C019DC(ActorAnimPlayer *arg0) {
+    const s16 *indices = arg0->sequence;
 
-    result = *(s32 *)((u8 *)arg0 + 4);
-    indices = (s16 *)result;
     if (indices == NULL) {
         return 0;
     }
-    if (indices[*(s16 *)((u8 *)arg0 + 0x16)] == -2) {
-        *(s32 *)((u8 *)arg0 + 0x1C) = 1;
+    if (indices[arg0->position] == -2) {
+        arg0->held = 1;
         return 0;
     }
-    *(s16 *)((u8 *)arg0 + 0x16) += 1;
-    if (indices[*(s16 *)((u8 *)arg0 + 0x16)] == -2) {
-        *(s32 *)((u8 *)arg0 + 0x1C) = 1;
+    arg0->position += 1;
+    if (indices[arg0->position] == -2) {
+        arg0->held = 1;
         return 0;
     }
-    if (indices[*(s16 *)((u8 *)arg0 + 0x16)] < -2) {
-        *(s16 *)((u8 *)arg0 + 0x16) = -((s16)indices[*(s16 *)((u8 *)arg0 + 0x16)] + 3);
+    if (indices[arg0->position] < -2) {
+        arg0->position = -(indices[arg0->position] + 3);
     }
-    func_87C019B0(arg0, indices[*(s16 *)((u8 *)arg0 + 0x16)]);
+    func_87C019B0(arg0, indices[arg0->position]);
     return 1;
 }
 
-
-void func_87C01A90(u8 *arg0) {
+void func_87C01A90(ActorAnimPlayer *entry) {
     s32 value;
     s32 frames;
-    u8 *entry;
     f32 step;
     f32 limit;
 
-    entry = arg0;
-    if (*(s16 *)(entry + 0x14) < 0) {
-        *(s32 *)(entry + 0x1C) = 1;
+    if (entry->animation < 0) {
+        entry->held = 1;
         return;
     }
-    if (*(s32 *)(entry + 0x1C) == 0) {
+    if (entry->held == 0) {
         step = func_87C018C8();
-        *(f32 *)(entry + 8) += *(f32 *)(entry + 0xC) * step * 0.5f;
+        entry->frame += entry->speed * step * 0.5f;
     }
-    if (*(s32 *)(entry + 0x20) != 0) {
-        frames = func_87C02010((void **)entry, (*(unk_func_87C01910 **)(entry + 0x24))[*(s16 *)(entry + 0x14)].unk_00);
-        if (*(s32 *)(entry + 0x1C) == 0) {
+    if (entry->hasEvents != 0) {
+        frames = func_87C02010(entry->node, entry->table[entry->animation].unk_00);
+        if (entry->held == 0) {
             step = func_87C018C8();
-            *(f32 *)(entry + 0x10) += *(f32 *)(entry + 0xC) * step * 0.5f;
+            entry->eventFrame += entry->speed * step * 0.5f;
         }
-        limit = *(f32 *)(entry + 0x10);
+        limit = entry->eventFrame;
         if ((f32)frames <= limit) {
-            *(f32 *)(entry + 0x10) = limit - (f32)frames;
+            entry->eventFrame = limit - (f32)frames;
             func_87C01910(entry);
         }
     }
-    *(s32 *)(entry + 0x1C) = 0;
-    value = func_87C01FE0((void **)entry, *(s16 *)(entry + 0x14));
-    if ((f32)value <= *(f32 *)(entry + 8)) {
-        *(s32 *)(entry + 0x18) = 1;
-        if (func_87C02040((void **)entry, *(s16 *)(entry + 0x14)) != 0) {
-            if (*(s32 *)(entry + 4) != 0) {
+    entry->held = 0;
+    value = func_87C01FE0(entry->node, entry->animation);
+    if ((f32)value <= entry->frame) {
+        entry->finished = 1;
+        if (func_87C02040(entry->node, entry->animation) != 0) {
+            if (entry->sequence != NULL) {
                 if (func_87C019DC(entry) == 1) {
-                    *(f32 *)(entry + 8) -= (f32)value;
-                    func_87C019B0(entry, *(s16 *)(entry + 0x14));
+                    entry->frame -= (f32)value;
+                    func_87C019B0(entry, entry->animation);
                 }
             } else {
-                *(f32 *)(entry + 8) -= (f32)value;
-                func_87C019B0(entry, *(s16 *)(entry + 0x14));
+                entry->frame -= (f32)value;
+                func_87C019B0(entry, entry->animation);
             }
-        } else if (*(s32 *)(entry + 4) != 0) {
+        } else if (entry->sequence != NULL) {
             if (func_87C019DC(entry) == 0) {
-                *(f32 *)(entry + 8) = (f32)(func_87C01FE0((void **)entry, *(s16 *)(entry + 0x14)) - 1);
-                *(s32 *)(entry + 0x1C) = 1;
+                entry->frame = (f32)(func_87C01FE0(entry->node, entry->animation) - 1);
+                entry->held = 1;
             }
         } else {
-            *(f32 *)(entry + 8) = (f32)(func_87C01FE0((void **)entry, *(s16 *)(entry + 0x14)) - 1);
-            *(s32 *)(entry + 0x1C) = 1;
+            entry->frame = (f32)(func_87C01FE0(entry->node, entry->animation) - 1);
+            entry->held = 1;
         }
     }
 }
 
-/* mkdraft:func_87C01CBC begin */
-extern void ModelAnim_SetAnimation(void *, s32); /* alias of ModelAnim_SetAnimation */
-/* PORT: ModelAnim_SetEventTrack is declared in port_types.h */ /* alias of ModelAnim_SetEventTrack */
+extern void ModelAnim_SetAnimation(void *, s32);
 
-
-void func_87C01CBC(u8 *player) {
+void func_87C01CBC(ActorAnimPlayer *player) {
     s32 frame;
     s16 animation;
-    u8 *track;
+    const unk_func_87C01910 *track;
 
-    animation = *(s16 *)(player + 0x14);
+    animation = player->animation;
     if (animation >= 0) {
-        ModelAnim_SetAnimation(*(void **)player, animation);
-        ModelAnim_SetSpeed(*(u8 **)player, 0);
-        ModelAnim_SetFrame(*(u8 **)player, (s16)(s32)*(f32 *)(player + 8));
-        if (*(s32 *)(player + 0x20) != 0) {
-            frame = (s32)*(f32 *)(player + 8);
-            // Table at 0x24 holds 12-byte entries; func_87C01910 also indexes it by the 0x14 animation index.
-            track = *(s16 *)(player + 0x14) * 12 + *(u8 **)(player + 0x24);
-            if (*(s32 *)(track + 4) == 0) {
-                frame = (s32)*(f32 *)(player + 0x10);
+        ModelAnim_SetAnimation(player->node, animation);
+        ModelAnim_SetSpeed((u8 *)player->node, 0);
+        ModelAnim_SetFrame((u8 *)player->node, (s16)(s32)player->frame);
+        if (player->hasEvents != 0) {
+            frame = (s32)player->frame;
+            // the table holds 12-byte entries; func_87C01910 also indexes it by the animation index
+            track = &player->table[player->animation];
+            if (track->unk_04 == 0) {
+                frame = (s32)player->eventFrame;
             }
-            ModelAnim_SetEventTrack(*(void **)player, *(s16 *)track);
-            ModelAnim_SetEventFrame(*(u8 **)player, (s16)frame);
+            ModelAnim_SetEventTrack(player->node, track->unk_00);
+            ModelAnim_SetEventFrame((u8 *)player->node, (s16)frame);
             return;
         }
-        ModelAnim_ClearEventTrack(*(u8 **)player);
+        ModelAnim_ClearEventTrack((u8 *)player->node);
         return;
     }
-    ModelAnim_ClearTransformChannel(*(u8 **)player /* PORT: extra argument dropped: animation */);
-    ModelAnim_ClearEventTrack(*(u8 **)player);
+    ModelAnim_ClearTransformChannel((u8 *)player->node /* PORT: extra argument dropped: animation */);
+    ModelAnim_ClearEventTrack((u8 *)player->node);
 }
-/* mkdraft:func_87C01CBC end */
 
-void func_87C01DB8(u8 *arg0, s32 arg1, s32 arg2) {
+void func_87C01DB8(ActorAnimPlayer *arg0, s32 arg1, s32 arg2) {
     s32 original;
 
     original = arg1;
-    if ((arg2 != 0) || (arg1 != *(s16 *)(arg0 + 0x14))) {
-        *(f32 *)(arg0 + 8) = 0.0f;
+    if ((arg2 != 0) || (arg1 != arg0->animation)) {
+        arg0->frame = 0.0f;
     }
     func_87C019B0(arg0, (s16)arg1);
-    *(s32 *)(arg0 + 4) = 0;
+    arg0->sequence = NULL;
     if (original < 0) {
-        *(s32 *)(arg0 + 0x1C) = 1;
+        arg0->held = 1;
     } else {
-        *(s32 *)(arg0 + 0x1C) = 0;
+        arg0->held = 0;
     }
-    *(s32 *)(arg0 + 0x18) = 0;
+    arg0->finished = 0;
 }
 
-s16 func_87C01E28(u8 *arg0) {
-    return *(s16 *)(arg0 + 0x14);
+s16 func_87C01E28(ActorAnimPlayer *arg0) {
+    return arg0->animation;
 }
 
-void func_87C01E30(void *arg0, void *arg1, s32 arg2) {
-    s16 *entry = arg1;
-
-    if ((arg2 == 0) && (arg1 == *(void **)((u8 *)arg0 + 4))) {
+void func_87C01E30(ActorAnimPlayer *arg0, const s16 *entry, s32 arg2) {
+    if ((arg2 == 0) && (entry == arg0->sequence)) {
         return;
     }
-    *(void **)((u8 *)arg0 + 4) = entry;
+    arg0->sequence = entry;
     if (entry != NULL) {
-        *(s16 *)((u8 *)arg0 + 0x16) = 0;
-        func_87C019B0(arg0, entry[*(s16 *)((u8 *)arg0 + 0x16)]);
-        *(f32 *)((u8 *)arg0 + 8) = 0.0f;
+        arg0->position = 0;
+        func_87C019B0(arg0, entry[arg0->position]);
+        arg0->frame = 0.0f;
     } else {
         func_87C019B0(arg0, -1);
     }
 }
 
-#ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
-#define M2C_UNK s32
-#define M2C_UNK8 s8
-#define M2C_UNK16 s16
-#define M2C_UNK32 s32
-#define M2C_UNK64 s64
-#define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) 0
-#define M2C_TRAP_IF(cond) ((void)0)
-#define M2C_BREAK() ((void)0)
-#define M2C_SYNC() ((void)0)
-#define M2C_CARRY 0
-#define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
-#endif
-
-void func_87C01E98(u8 *arg0, f32 arg1, f32 arg2) {
+void func_87C01E98(ActorAnimPlayer *arg0, f32 arg1, f32 arg2) {
     f32 temp_fv0;
     f32 temp_fv1;
-    s16 *temp_a1;
     s32 temp_v0;
     s32 temp_v0_2;
 
-    temp_a1 = M2C_FIELD(arg0, s16 **, 4);
-    if (temp_a1 != NULL) {
-        temp_v0 = func_87C0177C(temp_a1);
-        M2C_FIELD(arg0, s16 *, 0x16) = (s16) (s32) ((f32) temp_v0 * arg1);
-        if (M2C_FIELD(arg0, s16 *, 0x16) >= temp_v0) {
-            M2C_FIELD(arg0, s16 *, 0x16) = (s16) (temp_v0 - 1);
+    if (arg0->sequence != NULL) {
+        temp_v0 = func_87C0177C((s16 *)arg0->sequence);
+        arg0->position = (s16)(s32)((f32)temp_v0 * arg1);
+        if (arg0->position >= temp_v0) {
+            arg0->position = (s16)(temp_v0 - 1);
         }
-        func_87C019B0(arg0, M2C_FIELD(arg0, s16 **, 4)[M2C_FIELD(arg0, s16 *, 0x16)]);
-        temp_v0_2 = func_87C01FE0((u8 **) arg0, (s32) M2C_FIELD(arg0, s16 *, 0x14));
-        temp_fv0 = (f32) temp_v0_2;
+        func_87C019B0(arg0, arg0->sequence[arg0->position]);
+        temp_v0_2 = func_87C01FE0(arg0->node, arg0->animation);
+        temp_fv0 = (f32)temp_v0_2;
         temp_fv1 = temp_fv0 * arg2;
-        M2C_FIELD(arg0, f32 *, 8) = temp_fv1;
+        arg0->frame = temp_fv1;
         if (temp_fv0 <= temp_fv1) {
-            M2C_FIELD(arg0, f32 *, 8) = (f32) (temp_v0_2 - 1);
+            arg0->frame = (f32)(temp_v0_2 - 1);
         }
     }
 }
-void func_87C01F6C(u8 *arg0, f32 arg1) {
-    *(f32 *)(arg0 + 0xC) = arg1;
+
+void func_87C01F6C(ActorAnimPlayer *arg0, f32 arg1) {
+    arg0->speed = arg1;
 }
 
-f32 func_87C01F78(u8 *arg0) {
-    return *(f32 *)(arg0 + 0xC);
+f32 func_87C01F78(ActorAnimPlayer *arg0) {
+    return arg0->speed;
 }
 
-s32 func_87C01F80(void **arg0) {
-    u8 *state = func_87C01730(arg0);
-    s32 result;
-    if (state != NULL) {
-        result = state[4];
-    } else {
-        result = 0;
-    }
-    return result;
+s32 func_87C01F80(S1_unk_D_86002F58_004_000 *node) {
+    SceneAnimationBank *bank = func_87C01730(node);
+    return bank != NULL ? bank->transformCount : 0;
 }
 
-s32 func_87C01FB0(void **arg0) {
-    u8 *state = func_87C01730(arg0);
-    s32 result;
-    if (state != NULL) {
-        result = state[5];
-    } else {
-        result = 0;
-    }
-    return result;
+s32 func_87C01FB0(S1_unk_D_86002F58_004_000 *node) {
+    SceneAnimationBank *bank = func_87C01730(node);
+    return bank != NULL ? bank->eventCount : 0;
 }
 
-s32 func_87C01FE0(void **arg0, s32 arg1) {
-    u8 *state = func_87C017D0(arg0, arg1);
-    s32 result;
-    if (state != NULL) {
-        result = *(u16 *)(state + 0xA);
-    } else {
-        result = 0;
-    }
-    return result;
+s32 func_87C01FE0(S1_unk_D_86002F58_004_000 *node, s32 index) {
+    u8 *track = func_87C017D0(node, index);
+    return track != NULL ? Port_ReadBE16(track + 0xA) : 0;
 }
 
-s32 func_87C02010(void **arg0, s32 arg1) {
-    u8 *state = func_87C0182C(arg0, arg1);
-    s32 result;
-    if (state != NULL) {
-        result = *(u16 *)(state + 0xA);
-    } else {
-        result = 0;
-    }
-    return result;
+s32 func_87C02010(S1_unk_D_86002F58_004_000 *node, s32 index) {
+    u8 *track = func_87C0182C(node, index);
+    return track != NULL ? Port_ReadBE16(track + 0xA) : 0;
 }
 
-s32 func_87C02040(void **arg0, s32 arg1) {
-    u8 *state = func_87C017D0(arg0, arg1);
-    return state ? ((*(s16 *)state) & 1) : 0;
+s32 func_87C02040(S1_unk_D_86002F58_004_000 *node, s32 index) {
+    u8 *track = func_87C017D0(node, index);
+    return track != NULL ? (Port_ReadBE16(track) & 1) : 0;
 }

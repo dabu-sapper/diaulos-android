@@ -52,17 +52,17 @@ s32 func_86000170(u8 *object, s32 flag_a, s32 flag_b, f64 horizon) {
     }
     offset = 0;
     do {
-        other = *(u8 **)(object + 0x1870) + offset;
+        other = F47P(object)->state + offset;
         if (*(s32 *)(other + 0x1810) == *(s32 *)(object + 0x1810)) {
             goto next_object;
         }
         if (*(s32 *)(other + 0x1828) != 3) {
             goto next_object;
         }
-        if (flag_a == 0 && *(s32 *)(other + 0x1824) == 0) {
+        if (flag_a == 0 && F47P(other)->inputCallback == NULL) {
             goto next_object;
         }
-        if (flag_b == 0 && *(s32 *)(other + 0x1824) != 0) {
+        if (flag_b == 0 && F47P(other)->inputCallback != NULL) {
             goto next_object;
         }
         if (func_86000020(object, other, horizon) <
@@ -102,17 +102,17 @@ u8 *func_860002A8(u8 *arg0, s32 flag_a, s32 flag_b, f64 horizon) {
     }
     offset = 0;
     do {
-        other = *(u8 **)(arg0 + 0x1870) + offset;
+        other = F47P(arg0)->state + offset;
         if (*(s32 *)(other + 0x1810) == *(s32 *)(arg0 + 0x1810)) {
             goto next_object;
         }
         if (*(s32 *)(other + 0x1828) != 3) {
             goto next_object;
         }
-        if (flag_a == 0 && *(s32 *)(other + 0x1824) == 0) {
+        if (flag_a == 0 && F47P(other)->inputCallback == NULL) {
             goto next_object;
         }
-        if (flag_b == 0 && *(s32 *)(other + 0x1824) != 0) {
+        if (flag_b == 0 && F47P(other)->inputCallback != NULL) {
             goto next_object;
         }
         {
@@ -138,17 +138,17 @@ u8 *func_860003DC(u8 *arg0, s32 flag_a, s32 flag_b) {
     best_score = 0;
     i = 0;
     do {
-        other = *(u8 **)(arg0 + 0x1870) + i * 0x1998;
+        other = F47P(arg0)->state + i * 0x1998;
         if (*(s32 *)(other + 0x1810) == *(s32 *)(arg0 + 0x1810)) {
             goto next_object;
         }
         if (*(s32 *)(other + 0x1828) != 3) {
             goto next_object;
         }
-        if (flag_a == 0 && *(s32 *)(other + 0x1824) == 0) {
+        if (flag_a == 0 && F47P(other)->inputCallback == NULL) {
             goto next_object;
         }
-        if (flag_b == 0 && *(s32 *)(other + 0x1824) != 0) {
+        if (flag_b == 0 && F47P(other)->inputCallback != NULL) {
             goto next_object;
         }
         if (*(s32 *)(other + 0x1814) < best_score) {
@@ -185,7 +185,7 @@ void func_8600050C(u8 *arg0, void *arg1, void *arg2, f64 arg3, f32 arg4, f32 *ar
     // The caller also passes this quotient as arg3; the body recomputes it from
     // the object at arg0 + 0x1870 instead and leaves the f64 slot unread.
     func_87C00160(&direction, &direction, func_87C002A8(&normal, &position,
-        *(f64 *)(*(u8 **)(arg0 + 0x1870) + 0x6890) / (f64)*(s32 *)D_8600DE30 * 1.0f));
+        *(f64 *)(F47P(arg0)->state + 0x6890) / (f64)*(s32 *)D_8600DE30 * 1.0f));
     if ((f64)(arg4 * arg4) < func_87C00664(&direction)) {
         func_87C00718(&direction, &direction, arg4);
     }
@@ -244,7 +244,7 @@ s32 func_8600062C(u8 *arg0, f32 *arg1, f32 *arg2) {
         }
         return 0;
     }
-    ratio = (f64)sqrtf((f32)(*(f64 *)(arg0 + 0x10) * *(f64 *)(arg0 + 0x10) + *(f64 *)arg0 * *(f64 *)arg0)) / *(f64 *)(*(u8 **)(arg0 + 0x1870) + 0x66C0);
+    ratio = (f64)sqrtf((f32)(*(f64 *)(arg0 + 0x10) * *(f64 *)(arg0 + 0x10) + *(f64 *)arg0 * *(f64 *)arg0)) / *(f64 *)(F47P(arg0)->state + 0x66C0);
     result = func_86000170(arg0, config->flags >> 31, (config->flags << 1) >> 31,
                            0.08f) ^ (MathUtil_Random_ZeroOne() < config->probability);
     if (ratio < (f64)config->threshold) {
@@ -283,7 +283,7 @@ s32 func_8600062C(u8 *arg0, f32 *arg1, f32 *arg2) {
         velocity = *(Fragment47SteeringVector *)(other + 0x18);
     }
     func_8600050C(arg0, &position, &velocity,
-                  *(f64 *)(*(u8 **)(arg0 + 0x1870) + 0x6890) / *(s32 *)D_8600DE30,
+                  *(f64 *)(F47P(arg0)->state + 0x6890) / *(s32 *)D_8600DE30,
                   config->speed, arg1, arg2);
     return result;
 }
@@ -297,7 +297,7 @@ s32 func_86000AE0(u8 *arg0, f32 *arg1, f32 *arg2) {
     func_87C002A8(&vec1, &vec1, 0.02f);
     func_87C00198(arg0, arg0, &vec1);
     func_8600050C(arg0, arg0 + 0x1878, &D_8600D4D0,
-                  *(f64 *)(*(u8 **)(arg0 + 0x1870) + 0x6890) / *(s32 *)D_8600DE30,
+                  *(f64 *)(F47P(arg0)->state + 0x6890) / *(s32 *)D_8600DE30,
                   D_8600D198, arg1, arg2);
     return 0;
 }

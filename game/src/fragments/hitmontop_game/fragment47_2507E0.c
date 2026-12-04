@@ -167,11 +167,11 @@ void func_8600AAD4(void) {
     func_8004C8C0(434);
     func_8004C8C0(401);
     func_8004C8C0(402);
-    D_8600DE10 = func_8004C990(401, 0);
-    D_8600DE14 = func_8004C990(401, 1);
-    D_8600DE18 = func_8004C990(401, 2);
-    D_8600DE1C = func_8004C990(401, 3);
-    D_8600DE20 = func_8004C990(401, 4);
+    D_8600DE10[0] = func_8004C990(401, 0);
+    D_8600DE10[1] = func_8004C990(401, 1);
+    D_8600DE10[2] = func_8004C990(401, 2);
+    D_8600DE10[3] = func_8004C990(401, 3);
+    D_8600DE10[4] = func_8004C990(401, 4);
 }
 
 void func_8600AB6C(s32 slot, s32 variant, void *context) {
@@ -182,24 +182,24 @@ void func_8600AB6C(s32 slot, s32 variant, void *context) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_8600A650(
         (f32)D_8600D990[slot][0], (f32)D_8600D990[slot][1],
-        func_8004CA10((u16 *)texture) * 0.8f, func_8004CA24((u16 *)texture) * 0.8f,
+        func_8004CA10(texture) * 0.8f, func_8004CA24((u16 *)texture) * 0.8f,
         0, 0, 1.25f, 1.25f);
     gSPDisplayList(D_800D0510++, D_80094F50);
     func_87F0D600(context, slot, D_8600D990[slot][0], D_8600D990[slot][1], 0.8f, 0.8f);
 }
 
 extern void func_87F06240(s32, s32, f32, f32, s32);
-void func_8600ACC4(void *arg0, s32 arg1, s32 arg2, void *arg3, void *arg4) {
+void func_8600ACC4(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4) {
     gDPSetPrimColor(D_800D0510++, 0, 0, ((Color_RGBA8 *)arg3)->r, ((Color_RGBA8 *)arg3)->g, ((Color_RGBA8 *)arg3)->b, ((Color_RGBA8 *)arg3)->a);
     gDPSetEnvColor(D_800D0510++, ((Color_RGBA8 *)arg4)->r, ((Color_RGBA8 *)arg4)->g, ((Color_RGBA8 *)arg4)->b, 0xFF);
-    if ((s32)arg0 >= 100) {
-        func_87F06240(arg1 + 9, arg2 + 4, 0.7f, 0.61f, (s32)arg0 / 10);
-        func_87F06240(arg1 + 25, arg2 + 4, 0.7f, 0.61f, (s32)arg0);
-    } else if ((s32)arg0 >= 10) {
-        func_87F06240(arg1 + 9, arg2 + 4, 0.7f, 0.61f, (s32)arg0 / 10);
-        func_87F06240(arg1 + 25, arg2 + 4, 0.7f, 0.61f, (s32)arg0);
-    } else if ((s32)arg0 >= 0) {
-        func_87F06240(arg1 + 17, arg2 + 4, 0.7f, 0.61f, (s32)arg0);
+    if (arg0 >= 100) {
+        func_87F06240(arg1 + 9, arg2 + 4, 0.7f, 0.61f, arg0 / 10);
+        func_87F06240(arg1 + 25, arg2 + 4, 0.7f, 0.61f, arg0);
+    } else if (arg0 >= 10) {
+        func_87F06240(arg1 + 9, arg2 + 4, 0.7f, 0.61f, arg0 / 10);
+        func_87F06240(arg1 + 25, arg2 + 4, 0.7f, 0.61f, arg0);
+    } else if (arg0 >= 0) {
+        func_87F06240(arg1 + 17, arg2 + 4, 0.7f, 0.61f, arg0);
     }
 }
 
@@ -209,24 +209,24 @@ void func_8600AE6C(u8 *arg0) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255);
     for (i = 0; i < *(s32 *)(arg0 + 0x1814); i++) {
-        const s32 texture = (&D_8600DE10)[(s8)arg0[0x1990 + i] + 1];
-        func_8004D1FC((u8 *)texture);
+        void *const texture = D_8600DE10[(s8)arg0[0x1990 + i] + 1];
+        func_8004D1FC(texture);
         func_8600A650(
             (f32)(D_8600D9B0[*(s32 *)(arg0 + 0x1810)][0] + D_8600D9C0[*(s32 *)(arg0 + 0x1810)][0] * i),
             (f32)(D_8600D9B0[*(s32 *)(arg0 + 0x1810)][1] + D_8600D9C0[*(s32 *)(arg0 + 0x1810)][1] * i),
-            (f32)func_8004CA10((u16 *)texture),
-            (f32)func_8004CA24((u16 *)texture),
+            (f32)func_8004CA10(texture),
+            (f32)func_8004CA24(texture),
             0, 0, 1.0f, 1.0f);
     }
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 255, 255, 255, 100);
-    func_8004D1FC((u8 *)D_8600DE10);
+    func_8004D1FC(D_8600DE10[0]);
     for (; i < 5; i++) {
         func_8600A650(
             (f32)(D_8600D9B0[*(s32 *)(arg0 + 0x1810)][0] + D_8600D9C0[*(s32 *)(arg0 + 0x1810)][0] * i),
             (f32)(D_8600D9B0[*(s32 *)(arg0 + 0x1810)][1] + D_8600D9C0[*(s32 *)(arg0 + 0x1810)][1] * i),
-            (f32)func_8004CA10((u16 *)D_8600DE10),
-            (f32)func_8004CA24((u16 *)D_8600DE10),
+            (f32)func_8004CA10(D_8600DE10[0]),
+            (f32)func_8004CA24(D_8600DE10[0]),
             0, 0, 1.0f, 1.0f);
     }
 }
@@ -281,7 +281,7 @@ void func_8600B468(u8 *arg0, s32 arg1) {}
 extern void func_87F061F0(void);
 u8 D_8600D43C[4] = { 60, 60, 100, 255 };
 u8 D_8600D440[4] = { 220, 190, 120, 255 };
-void func_8600B474(void *arg0, u32 hold_animation) {
+void func_8600B474(s32 arg0, u32 hold_animation) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_8600B100(hold_animation);
     func_8600B328(hold_animation);
@@ -300,16 +300,16 @@ void func_8600B51C(s32 arg0, s32 arg1) {
 
     texture = (u8 *)func_8004C990(401, 0);
     func_8004D1FC(texture);
-    width = func_8004CA10((u16 *)texture);
-    height = func_8004CA24((u16 *)texture);
-    draw_width = func_8004CA10((u16 *)texture);
+    width = func_8004CA10(texture);
+    height = func_8004CA24(texture);
+    draw_width = func_8004CA10(texture);
     left = arg0 - width / 2;
     top = arg1 - height / 2;
     func_8600A650(
         (f32)left,
         (f32)top,
         (f32)draw_width,
-        (f32)func_8004CA24((u16 *)texture),
+        (f32)func_8004CA24(texture),
         0, 0, 1.0f, 1.0f
     );
 }
