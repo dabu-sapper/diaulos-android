@@ -14,7 +14,7 @@ extern void func_87F0455C(void);
 extern void func_87F024CC(void);
 extern void func_86004FDC(void *state, void *resource);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_24AE60.c
 extern void func_8600520C(void *);
-void func_8600CDD0(s32 arg0) {
+void func_8600CDD0(void *arg0) {
     func_87F0455C();
     func_8600BA50();
     func_8600AAD4();
@@ -26,7 +26,7 @@ void func_8600CDD0(s32 arg0) {
 
 extern void GfxImage_ClearDepthRectangle(void *, s32, s32, s32, s32);
 extern void func_86006F20(void *);
-void func_8600CE2C(s32 arg0) {
+void func_8600CE2C(u8 *arg0) {
     BgStage_DrawFrame();
     GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 0x140, 0xF0);
     func_86006F20(D_8600E110);
@@ -100,7 +100,7 @@ extern u8 D_1000000[], D_446E30[], D_447D00[];
 // bits 30-26 into unk_30; the tail below tests bits 29 and 28 individually.
 
 
-s32 func_8600CFDC(s32 arg0, void *arg1) {
+s32 func_8600CFDC(u8 *arg0, void *arg1) {
     s32 temp_v0;
     void *sp20; // PORT: a pointer (was 32-bit)
 
@@ -113,7 +113,7 @@ s32 func_8600CFDC(s32 arg0, void *arg1) {
     func_8004C09C(0x123);
     func_8004C8C0(0x97);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
-    func_8600CDD0((s32)arg1);
+    func_8600CDD0(arg1);
     func_80047588(D_8601569C | 0xC, 0);
     func_80008514(sp20);
     func_8600CF80();

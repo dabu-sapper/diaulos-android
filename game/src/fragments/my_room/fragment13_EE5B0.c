@@ -92,7 +92,7 @@ s32 func_824005D8(s32 arg0, void *arg1) {
             break;
     }
     func_8003F1DC(arg1);
-    func_8003F114(arg1, 0, -1, func_80071ADC(D_82409FC0, D_82408EE0[result]));
+    func_8003F114(arg1, 0, -1, func_80071ADC(&D_82409FC0, D_82408EE0[result]));
 }
 /* mkdraft:func_824005D8 end */
 
@@ -118,10 +118,10 @@ extern void Fragment13_SyncSceneSelections(u8 *, void *, void *);
 void func_82400704(s32 arg0) {
     s32 temp_v0;
     s32 sp20;
-    s32 s0;
+    unk_func_80071984 *s0;
     func_8005A134(arg0);
-    s0 = (s32)&D_82409FC0;
-    func_80071940(0, s0);
+    s0 = &D_82409FC0;
+    func_80071940(NULL, s0);
     func_80071A40(s0, &D_82408BE0);
     func_82400020(&D_82409308);
     D_82407550 = func_80071AA0(s0, 0x36);
@@ -206,7 +206,7 @@ void func_824009AC(void) {
         Fragment13_UpdateGroupScene(D_824090A0, D_8240AA68);
         func_81600B30(D_8240AA68);
         func_82400438(&D_82409308);
-        Fragment13_SyncSceneSelections(D_824090A0, &D_82409308, D_82409FC0);
+        Fragment13_SyncSceneSelections(D_824090A0, &D_82409308, &D_82409FC0);
         func_82400880();
         state = func_824008C4(state);
     } while (state != 3);

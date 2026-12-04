@@ -1226,7 +1226,6 @@ extern u8 D_824092EC[];
 extern u8 D_82409308;
 extern s32 D_82409FB8;
 extern s32 D_82409FBC;
-extern u8 D_82409FC0[];
 extern void* D_8240AA68;
 extern u8 D_82500000[];
 extern u8 D_82508684[];

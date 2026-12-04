@@ -125,7 +125,7 @@ void func_86000CCC(Fragment47TrailBuffer *arg0) {
 }
 
 extern void func_87C01CBC();
-void func_86001838(s32 arg0, u8 *arg1) {
+void func_86001838(u8 *arg0, u8 *arg1) {
     s32 pad;
     u8 *obj = *(u8 **)(arg1 + 0x14);
     func_87C01CBC(obj + 0x16C);
@@ -206,7 +206,7 @@ void func_86001A60(u8 *arg0, s32 *arg1) {
 }
 
 extern void func_87C01A90(u8 *arg0);// PORT: as defined in game/src/fragments/minigame_actor_framework/fragment48_257730.c
-void func_86001AFC(s32 arg0) {
+void func_86001AFC(u8 *arg0) {
     func_87C01A90(arg0 + 364);
 }
 
@@ -588,7 +588,7 @@ s32 func_86002780(s32 event, u8 *node) {
     return 1;
 }
 
-s32 func_8600297C(s32 arg0, u8 *arg1) {
+s32 func_8600297C(u8 *arg0, u8 *arg1) {
     u8 *state = *(u8 **)(arg1 + 0x14);
     state[0x28A] |= 0x10;
     if (arg0 != 2) return 0;
