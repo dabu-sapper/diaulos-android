@@ -57,7 +57,7 @@ void SceneAux_RenderModel(s32 event, void *node) {
         gDPPipeSync(D_800D0510++);
         gDPSetCombineLERP(D_800D0510++, 0, 0, 0, TEXEL0, ENVIRONMENT, 0, TEXEL0, 0, 0, 0, 0, COMBINED, 0, 0, 0, COMBINED);
         gDPSetEnvColor(D_800D0510++, 0, 0, 0, 150);
-        gSPSegment(D_800D0510++, 15, func_8004CA60((u8 *)func_8004C990(434, (*(AuxTextureIds *)(D_8620E198 + 474296))[((u32)current->unk_000.unk_14)])));
+        gSPSegment(D_800D0510++, 15, func_8004CA60((u8 *)func_8004C990(434, (*(AuxTextureIds *)FURRET_ADDR(474296))[((u32)current->unk_000.unk_14)])));
         gSPDisplayList(D_800D0510++, FURRET_HOST->auxShadowDL);
         GeoRender_ApplyMaterialState();
     }

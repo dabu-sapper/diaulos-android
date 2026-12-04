@@ -298,7 +298,7 @@ void SceneModel_UpdateAlternateAnimation(u8 *metadata) {
             *(s16 *)(((MinigameModelSlot *)D_87F119DC)->model.unk_040.unk_04 + 6) = 66;
             return;
         }
-        if (ModelAnim_HasCrossedFrame(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 69) && (*(u8 **)(FURRET_HOST->session + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 1728 + 12))[4] == 162) {
+        if (ModelAnim_HasCrossedFrame(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 69) && (MG_SESSION_MON(FURRET_HOST->session, ((ScenePlayerSelectionPrefix *)metadata)->player_index, 3))[4] == 162) {
             counter = metadata[26];
             ticks = *(s32 *)((u8 *)D_8620E198 + 60);
             if ((s32)counter < ticks * 2) {
@@ -435,19 +435,19 @@ void func_86206508(void) {
     u8 *p;
 
     for (i = 0; i < 4; i++) {
-        switch ((MG_SESSION_MON(*(u8 **)(SCENE + 0xF4), i, 3))[4]) {
+        switch ((MG_SESSION_MON(FURRET_HOST->session, i, 3))[4]) {
             case 0xA2:
                 func_8004DDF4(0x8E);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
                 for (j = 0; j < 2; j++) {
-                    FURRET_HOST->playerResources[i][j] = func_8004E018(pool, 0x8E, j, func_87F0AD50(*(u8 **)(SCENE + 0xF4), 3, i));
+                    FURRET_HOST->playerResources[i][j] = func_8004E018(pool, 0x8E, j, func_87F0AD50(FURRET_HOST->session, 3, i));
                 }
                 MainPool_FinalizeAllocation(pool);
                 break;
             case 0xCB:
                 func_8004DDF4(0xDF);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
-                FURRET_HOST->playerResources[i][0] = func_8004DFEC(pool, 0xDF, func_87F0AD50(*(u8 **)(SCENE + 0xF4), 3, i));
+                FURRET_HOST->playerResources[i][0] = func_8004DFEC(pool, 0xDF, func_87F0AD50(FURRET_HOST->session, 3, i));
                 FURRET_HOST->playerResources[i][1] = FURRET_HOST->playerResources[i][0];
                 MainPool_FinalizeAllocation(pool);
                 break;

@@ -891,7 +891,7 @@ void func_862026C8(void) {
     }
 
     for (i = 0; i < 4; i++) {
-        table[i] = ((u32 *)src)[i];
+        table[i] = Port_ReadBE32((u8 *)src + i * 4); // PORT: ROM table, big-endian words
     }
 
     if (count > 0) {
@@ -1586,7 +1586,7 @@ void func_86204F20(void) {
 extern void func_87C037C0(void *, void *);
 extern s32 func_87F02104(void);
 void func_86204FEC(void) {
-    func_87C037C0((u8 *)D_8620E198 + 0x73CC4, *(void **)((u8 *)FURRET_HOST->stageGeo + 12));
+    func_87C037C0((u8 *)D_8620E198 + 0x73CC4, ((S1_GraphNode *)FURRET_HOST->stageGeo)->unk_0C);
     func_87F0C3EC((u8 *)D_8620E198 + 0x70);
     if (func_87F00930() == 0) {
         func_87F006BC();

@@ -23,7 +23,7 @@ extern s32 ModelAnim_SetAnimation(void *, s32);
 // PORT: func_87F0252C is declared in port_types.h
 
 void SceneModels_SelectAlternateAnimation(void) {
-    switch (*(s32 *)(D_8620E198 + 232)) {
+    switch (*(s32 *)(FURRET_ADDR(232))) {
     case 1: break;
     case 2:
         if (((MinigameModelSlot *)D_87F119DC)->model.unk_040.unk_00 == 0) {

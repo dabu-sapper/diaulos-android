@@ -80,7 +80,7 @@ s16 SceneInput_SelectScoredDirection(s32 index, s32 rank, f32 threshold) {
         while (object != 0) {
             metadata = object->data;
             directions = choice->directions;
-            direction_index = *(u8 *)(D_8620E198 + 474066 + index * 24);
+            direction_index = *(u8 *)(FURRET_ADDR(474066) + index * 24);
             origin = choice->origin;
             direction = directions[direction_index];
             relative[0] = 0.0f;
@@ -289,13 +289,13 @@ void func_862070B0(void)
   u8 *var_fp;
   u8 *var_s7;
   var_fp = D_800CE060;
-  var_s7 = D_8620E198 + 0x73BBC;
+  var_s7 = FURRET_ADDR(0x73BBC);
   for (var_s4 = 0; var_s4 != 4; var_s4++)
   {
     var_s3 = D_86208F28;
     var_s6 = 0;
     var_s1 = 0;
-    if (((*((u8 *) ((*((u8 **) (FURRET_HOST->session))) + 0x2180))) != 4) && ((*((u32 *) var_s7)) & 0x10000000))
+    if (((*((u8 *) ((FURRET_HOST->session) + 0x2180))) != 4) && ((*((u32 *) var_s7)) & 0x10000000))
     {
       var_v0 = func_86206EF8(var_fp, var_s7);
       var_s5 = var_v0;
@@ -322,7 +322,7 @@ void func_862070B0(void)
       }
     }
 
-    temp_v1 = *((s32 *) (D_8620E198 + 0x54));
+    temp_v1 = *((s32 *) (FURRET_ADDR(0x54)));
     switch (temp_v1)
     {
       case 2:

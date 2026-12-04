@@ -241,6 +241,10 @@ typedef struct FurretState {
 } FurretState;
 extern FurretState D_8620E1A0;
 extern FurretState *D_8620E198;
+/* PORT: graph containers (GeoNode_CreateContainer), host-sized (were u8[] at N64 size, overrun by the host node). */
+extern S1_GraphNode D_8620E150[1];
+extern S1_GraphNode D_8620E168[1];
+extern S1_GraphNode D_8620E180[1];
 #define FURRET_HOST (&D_8620E198->host)
 #define FURRET_ADDR(off) ((u8 *)D_8620E198 + (off)) // a field of the N64 part
 
