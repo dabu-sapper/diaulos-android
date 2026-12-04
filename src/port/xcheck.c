@@ -144,9 +144,21 @@ void Port_XcheckMoveStart(int side1) {
 // different states.
 void Port_XcheckFragmentMapped(unsigned int id) {
     Init();
-    if (!g.force || id < 0x50 || id > 0x5B) return;
+    if (id < 0x50 || id > 0x5B) return;
+    Port_SyncEvent("load"); // sync:load in a route: a mini-game's fragment was mapped (it starts loading)
+    if (!g.force) return;
     RestartEffects();
     if (g.out) fprintf(g.out, "G %u\n", id), fflush(g.out);
+}
+
+// The Mini-Game Park's select screen confirmed a game (func_87E07330): the cast of the mini-game (func_87F0EA40) rolls
+// ~18 frames later from the resident LCG, whose state depends on how many select-screen effect draws ran before (the
+// port loads faster than the console, so it runs ~200 more): restart the random numbers alike on both sides.
+void Port_XcheckGameConfirm(void) {
+    Init();
+    if (!g.force) return;
+    RestartEffects();
+    if (g.out) fprintf(g.out, "C\n"), fflush(g.out);
 }
 
 void Port_XcheckCommandStart(void) {

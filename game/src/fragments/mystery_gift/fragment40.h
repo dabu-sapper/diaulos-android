@@ -85,6 +85,22 @@ s32 func_88B04ADC(u16 arg0);
 s32 func_88B04C38(u16 arg0);
 s32 func_88B0552C(u16 arg0, s32 arg1, s32 arg2, s32 arg3);
 
+/* The Mystery Gift screen's table of entries (func_88B00020 walks it by id until id -1). ROM: {0x0002, 0, 1, 0},
+ * {0x0003, 0, 1, 0}, {0x0004, 1, 1, 1}, ... PORT: typed so the lifter swaps its words (it was lifted as bytes). */
+typedef struct MysteryGiftEntry {
+    /* 0x00 */ s16 id;
+    /* 0x02 */ s16 pad02;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+} MysteryGiftEntry;
+extern MysteryGiftEntry D_88B05810[46];
+
+/* PORT: the state block keeps its N64 layout; its pointer slots (0x240 and 0x244 the day and night background images,
+ * 0x450 the current MysteryGiftEntry) hold Port_PtrToHandle handles. */
+#define MG_SLOT_PTR(o) ((u8 *)Port_HandleToPtr(*(u32 *)((u8 *)D_88B05F60 + (o))))
+#define MG_SET_SLOT_PTR(o, p) (*(u32 *)((u8 *)D_88B05F60 + (o)) = Port_PtrToHandle(p))
+
 /* Accessed through D_88B05F60 in fragment mystery_gift; fields are the offsets those accesses use, size from its allocation. */
 typedef struct unk_D_88B05F60 {
     /* 0x00 */ s8 unk_00;

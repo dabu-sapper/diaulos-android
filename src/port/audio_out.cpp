@@ -270,6 +270,8 @@ void Dump(const void* data, uint32_t bytes) {
 
 } // namespace
 
+extern "C" void Port_GbAudioSetFrequency(int32_t freq); // gb_audio_out.cpp
+
 extern "C" {
 
 // osAiSetFrequency as in libultra: the DAC divides the VI clock; returns the rate actually used.
@@ -291,6 +293,7 @@ int32_t osAiSetFrequency(uint32_t frequency) {
                     (unsigned long long)Port_ViTick());
         }
     }
+    Port_GbAudioSetFrequency((int32_t)frequency); // the GB Tower's output (gb_audio_out.cpp) uses the same call
     return rate;
 }
 

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment31.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
 #include "641E0.h"
 #include "74020.h"
 
@@ -73,32 +74,39 @@ s32 func_8821C47C(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1, s32 ar
 }
 /* mkdraft:func_8821C47C end */
 
-void func_8821C690(s32 arg0, s32 arg1) {
-    func_8821C47C(arg0, arg1, 1);
+// PORT: returns the comparison (the N64 left it in v0) and takes the entries as pointers (were s32)
+s32 func_8821C690(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
+    return func_8821C47C(arg0, arg1, 1);
 }
 
-void func_8821C6B0(s32 arg0, s32 arg1) {
-    func_8821C47C(arg0, arg1, 2);
+// PORT: returns the comparison (the N64 left it in v0) and takes the entries as pointers (were s32)
+s32 func_8821C6B0(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
+    return func_8821C47C(arg0, arg1, 2);
 }
 
-void func_8821C6D0(s32 arg0, s32 arg1) {
-    func_8821C47C(arg0, arg1, 3);
+// PORT: returns the comparison (the N64 left it in v0) and takes the entries as pointers (were s32)
+s32 func_8821C6D0(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
+    return func_8821C47C(arg0, arg1, 3);
 }
 
-void func_8821C6F0(s32 arg0, s32 arg1) {
-    func_8821C47C(arg0, arg1, 4);
+// PORT: returns the comparison (the N64 left it in v0) and takes the entries as pointers (were s32)
+s32 func_8821C6F0(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
+    return func_8821C47C(arg0, arg1, 4);
 }
 
-void func_8821C710(s32 arg0, s32 arg1) {
-    func_8821C47C(arg0, arg1, 5);
+// PORT: returns the comparison (the N64 left it in v0) and takes the entries as pointers (were s32)
+s32 func_8821C710(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
+    return func_8821C47C(arg0, arg1, 5);
 }
 
-void func_8821C730(s32 arg0, s32 arg1) {
-    func_8821C47C(arg0, arg1, 6);
+// PORT: returns the comparison (the N64 left it in v0) and takes the entries as pointers (were s32)
+s32 func_8821C730(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
+    return func_8821C47C(arg0, arg1, 6);
 }
 
-void func_8821C750(s32 arg0, s32 arg1) {
-    func_8821C47C(arg0, arg1, 7);
+// PORT: returns the comparison (the N64 left it in v0) and takes the entries as pointers (were s32)
+s32 func_8821C750(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
+    return func_8821C47C(arg0, arg1, 7);
 }
 
 s32 func_8821C770(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
@@ -218,8 +226,9 @@ s32 func_8821CA24(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
     return result;
 }
 
-void func_8821CADC(s32 arg0, s32 arg1) {
-    func_8821C47C(arg0, arg1, 13);
+// PORT: returns the comparison (the N64 left it in v0) and takes the entries as pointers (were s32)
+s32 func_8821CADC(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
+    return func_8821C47C(arg0, arg1, 13);
 }
 
 s32 func_8821CAFC(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
@@ -304,65 +313,64 @@ s32 func_8821CC0C(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
     return result;
 }
 
-extern void func_88004B60(void *, s32, void *);
 
 // Sorts the D_88234744 entries at D_88234750 with the comparator selected by
 // sort_mode (1-16); mode 0 leaves the list unsorted. arg1 is stored in D_882347D0.
 void func_8821CCE8(u32 sort_mode, s32 arg1) {
-    void *compare;
+    s32 (*compare)(void *, void *);
 
     D_882347D0 = arg1;
     switch (sort_mode) {
         case 0:
             return;
         case 1:
-            compare = (void *)func_8821C690;
+            compare = (s32 (*)(void *, void *))func_8821C690;
             break;
         case 2:
-            compare = (void *)func_8821C6B0;
+            compare = (s32 (*)(void *, void *))func_8821C6B0;
             break;
         case 3:
-            compare = (void *)func_8821C6D0;
+            compare = (s32 (*)(void *, void *))func_8821C6D0;
             break;
         case 4:
-            compare = (void *)func_8821C6F0;
+            compare = (s32 (*)(void *, void *))func_8821C6F0;
             break;
         case 5:
-            compare = (void *)func_8821C710;
+            compare = (s32 (*)(void *, void *))func_8821C710;
             break;
         case 6:
-            compare = (void *)func_8821C730;
+            compare = (s32 (*)(void *, void *))func_8821C730;
             break;
         case 7:
-            compare = (void *)func_8821C750;
+            compare = (s32 (*)(void *, void *))func_8821C750;
             break;
         case 8:
-            compare = (void *)func_8821C770;
+            compare = (s32 (*)(void *, void *))func_8821C770;
             break;
         case 9:
-            compare = (void *)func_8821C820;
+            compare = (s32 (*)(void *, void *))func_8821C820;
             break;
         case 10:
-            compare = (void *)func_8821C924;
+            compare = (s32 (*)(void *, void *))func_8821C924;
             break;
         case 11:
-            compare = (void *)func_8821C970;
+            compare = (s32 (*)(void *, void *))func_8821C970;
             break;
         case 12:
-            compare = (void *)func_8821CA24;
+            compare = (s32 (*)(void *, void *))func_8821CA24;
             break;
         case 13:
-            compare = (void *)func_8821CADC;
+            compare = (s32 (*)(void *, void *))func_8821CADC;
             break;
         case 14:
-            compare = (void *)func_8821CAFC;
+            compare = (s32 (*)(void *, void *))func_8821CAFC;
             break;
         case 15:
-            compare = (void *)func_8821CB48;
+            compare = (s32 (*)(void *, void *))func_8821CB48;
             break;
         case 16:
-            compare = (void *)func_8821CC0C;
+            compare = (s32 (*)(void *, void *))func_8821CC0C;
             break;
     }
-    func_88004B60(D_88234750, D_88234744, compare);
+    func_88004B60((void **)D_88234750, D_88234744, compare);
 }

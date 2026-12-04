@@ -91,8 +91,16 @@ void func_87F0B154(void *arg0) {
 }
 
 void func_87F0B18C(u8 *arg0) {
-    arg0[0x68] &= 0xFF7F;
-    arg0[0x68] &= 0xFFBF;
+    // PORT: clears the bit31/bit30 flags of the word at +0x68 through the bitfields (the N64 cleared the top two bits
+    // of byte 0x68; on a little-endian host those bitfields are the two lowest bits, so a byte mask misses them)
+    struct State {
+        u8 pad[0x68];
+        u32 bit31 : 1;
+        u32 bit30 : 1;
+        u32 rest : 30;
+    } *state = (void *)arg0;
+    state->bit31 = 0;
+    state->bit30 = 0;
 }
 
 void func_87F0B1A4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6) {
@@ -323,7 +331,7 @@ u32 func_87F0B4AC(void *state, f32 *arg1, f32 *arg2, s16 *arg3) {
             arg1[2] -= work->unk_18 * D_87F11700;
             if (arg1[2] < work->unk_14) {
                 arg1[2] = work->unk_14;
-                ((u8 *)state)[0x68] &= 0xFFBF;
+                work->bit30 = 0; // PORT: was a byte mask of the N64's bit 30
             }
         }
     }

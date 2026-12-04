@@ -168,7 +168,7 @@ void func_82204494(s16 *arg0, UiImageNode *arg1) { // PORT: prototyped; arg1 is 
 void func_82204744(void) {
     F17TransitionState *state = (F17TransitionState *)&D_822105E8; // PORT: the record func_82206804 steps (was a separate static copy)
 
-    if (*(s16 *)(D_822105DC + 12) == 0) {
+    if (D_822105E8 == 0) { // PORT: was *(s16 *)(D_822105DC + 12), the word after that 0xC-byte cursor
         state->state = 1;
         state->unk_02 = 0;
         func_800226C0(62);

@@ -542,27 +542,27 @@ void func_8220792C(void *arg0, s32 arg1) {
     func_8004E308(func_8005049C(D_8220DA1C, 0x7475796F), func_82206304, 2);
     node = func_8005049C(D_8220DA1C, 0x31705F6D);
     func_8004E308(node, func_82206400, 0);
-    func_8005053C(node, &D_822105A0);
+    func_8005053C(node, (u8 *)&gFragment17ImageCursors[0]); // PORT: was D_822105A0
     func_80050578(node, &D_8220DB8C);
     node = func_8005049C(D_8220DA1C, 0x3270306D);
     func_8004E308(node, func_82206400, 1);
-    func_8005053C(node, &D_822105AC);
+    func_8005053C(node, (u8 *)&gFragment17ImageCursors[1]); // PORT: was D_822105AC
     func_80050578(node, &D_8220DB8C);
     node = func_8005049C(D_8220DA1C, 0x3270316D);
     func_8004E308(node, func_82206400, 1);
-    func_8005053C(node, &D_822105B8);
+    func_8005053C(node, (u8 *)&gFragment17ImageCursors[2]); // PORT: was D_822105B8
     func_80050578(node, &D_8220DB8C);
     node = func_8005049C(D_8220DA1C, 0x6D615F30);
     func_8004E308(node, func_822064DC, 0);
-    func_8005053C(node, &D_822105C4);
+    func_8005053C(node, (u8 *)&gFragment17ImageCursors[3]); // PORT: was D_822105C4
     func_80050578(node, &D_8220DB8C);
     node = func_8005049C(D_8220DA1C, 0x6D615F31);
     func_8004E308(node, func_822064DC, 1);
-    func_8005053C(node, &D_822105D0);
+    func_8005053C(node, (u8 *)&gFragment17ImageCursors[4]); // PORT: was D_822105D0
     func_80050578(node, &D_8220DB8C);
     node = func_8005049C(D_8220DA1C, 0x6D615F32);
     func_8004E308(node, func_822064DC, 2);
-    func_8005053C(node, D_822105DC);
+    func_8005053C(node, (u8 *)&gFragment17ImageCursors[5]); // PORT: was D_822105DC
     func_80050578(node, &D_8220DB8C);
     // PORT: fills sFadeState.buffers by fields (was D_8220EC28 + 0x18 .. D_8220F284 in lifted storage, which
     // func_82206A2C no longer reads). Buffer 0 takes the rectangles of the nodes "WP00".."WP99", buffer 1 "CH00".."CH99".
@@ -749,16 +749,16 @@ extern s32 func_8220ADE0(s32);
 
 s32 func_822085EC(void) {
     s32 var_v0 = 0;
-    u8 *var_v1 = (u8 *)D_8220EB80;
 
+    // PORT: the scene record by symbol (was D_8220EB80 + 0x14, past the end of the host block it is lifted in)
     if (func_82206950() == 0) {
         var_v0 = 1;
-        *(u16 *)(var_v1 + 2) |= 1;
+        D_8220EB82 |= 1;
         func_8220AC38();
-        if (*(s32 *)(var_v1 + 0x14) != 0) {
+        if (D_8220EB94 != 0) {
             func_82204744();
         }
-        if ((*(s16 *)var_v1 == -1) || (func_8220ADE0(*(s16 *)var_v1) != 0)) {
+        if ((D_8220EB80[0] == -1) || (func_8220ADE0(D_8220EB80[0]) != 0)) {
             func_800226C0(52);
         }
     }

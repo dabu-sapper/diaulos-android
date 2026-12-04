@@ -1221,7 +1221,7 @@ void func_8F803130(void) {
 }
 
 extern u16 D_8F809FE6, D_8F809FF0;
-extern void Input_SetRepeatController(s32);
+extern void Input_SetRepeatController(void *); // PORT: a pointer
 extern s32 GbSave_ReadRtcTimeWithSavedOffset(u8 port, u16 *days, u8 *hours, u8 *minutes, u8 *seconds);// PORT: as defined in game/src/585D0.c
 void func_8F8031F8(s32 id) {
     s32 index;

@@ -39,21 +39,20 @@ extern void func_88002820(s16 x, s16 y, s8 style, u8 **text, u16 count, s16 spac
 
 
 void func_8821D930(u8 *arg0) {
-    u8 *entry = arg0 + 0x1C;
+    LabHeadedText *data = (LabHeadedText *)arg0; // PORT: host-typed kind-2 content (heading pointer was read as u32)
+    LabPCTextList *entry = &data->text;
 
     gSPDisplayList(D_800D0510++, D_80094DE0);
-    func_880008B0(*(s16 *)(arg0 + 0x14), *(s16 *)(arg0 + 0x16), *(s16 *)(arg0 + 0x18));
+    func_880008B0(data->ruleX, data->ruleY, data->ruleWidth);
     func_800498C4();
     func_8004989C(0x14);
-    func_800496A4(*(u32 *)(arg0 + 0xC), *(s16 *)(arg0 + 0x10));
-    func_800495F8(*(s16 *)arg0, *(s16 *)(arg0 + 2), *(u32 *)(arg0 + 4), (const char *)(*(u32 *)(arg0 + 8)));
-    func_800496A4(*(u32 *)(entry + 0x10), *(s16 *)(entry + 0x14));
+    func_800496A4(data->font, data->spacingX);
+    func_800495F8(data->x, data->y, data->align, (const char *)data->heading[0]);
+    func_800496A4(entry->font, entry->spacing_x);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_88002820(*(s16 *)entry, *(s16 *)(entry + 2), *(s8 *)(entry + 7), *(u8 **)(entry + 8),
-                  *(u16 *)(entry + 0xC), *(s16 *)(entry + 0x16), entry + 0x2C);
+    func_88002820(entry->x, entry->y, (s8)entry->align, entry->strings, entry->count, entry->spacing_y, &entry->mask);
     func_800499EC();
-    func_880009A8(*(s32 *)(entry + 0x24) == 1, *(s16 *)entry,
-                  26 * *(s16 *)(entry + 0x28) + *(s16 *)(entry + 2), *(s16 *)(entry + 0xE), 0x14, 6, 6);
+    func_880009A8(entry->active == 1, entry->x, 26 * entry->selected + entry->y, entry->width, 0x14, 6, 6);
 }
 
 u8 *func_8821DA70(s32 arg0) {
@@ -74,17 +73,18 @@ extern s32 GbSave_GetRecordCapacity(s32);
 // PORT: mem_pool_alloc is declared in main_pool.h
 
 
-void func_8821DAC0(void *pool, u8 **arg1, u8 **arg2) {
+void func_8821DAC0(void *pool, StorageListView *arg1, StorageListView *arg2) { // PORT: typed (were u8 **)
     s16 count;
-    u8 **p;
+    StorageListView *p;
     s32 i;
 
     count = GbSave_GetRecordCapacity(0x22) + func_80053230(0x12) * 2 + 0x72;
-    *arg1 = mem_pool_alloc(pool, count * 4);
-    *arg2 = mem_pool_alloc(pool, count * 4);
+    arg1->entries = mem_pool_alloc(pool, count * 4);
+    arg2->entries = mem_pool_alloc(pool, count * 4);
     p = arg1;
     for (i = 0; i < 2; i++) {
-        func_88001C6C(p + 2, 1, 7, 0xD2, 23, 12,
+        // PORT: the scroll record at N64 +8 (was p + 2 on a u8 **, +16 on the host)
+        func_88001C6C(&p->scroll, 1, 7, 0xD2, 23, 12,
                       (s32)(540.0f / func_80001FF0() + ((540.0f / func_80001FF0() > 0.0f) ? 0.5f : -0.5f)),
                       32, 32, 0xF0C, 70);
         p = arg2;
@@ -158,7 +158,7 @@ void func_8821DE58(void) {
         return;
     }
     if (((*(u8 *)((u8 *)D_882345F4 + 0x26) & 2) != 0) && (func_88202158(D_88234620, 0x1000) != 0)) {
-        func_8004C54C(0x1A, (s32)((u8 *)D_882345F4 + 0x3C));
+        func_8004C54C(0x1A, ((u8 *)D_882345F4 + 0x3C));
         LabPC_OpenMessageDialog(
             func_8004C8A0(buffer, 0x80, 0x25, 0x65), (s16)(*(s16 *)((u8 *)D_882347F0 + 0x6C) + 0xAB),
             (s16)(*(s16 *)((u8 *)D_882347F0 + 0x6E) + 0xA3), 4, 0xFF, 0xAA, 0x8C, 2, 2,
@@ -290,7 +290,7 @@ void func_8821E4B4(void)
     {
       if (temp_v0 == 7)
       {
-        func_882033B0((s32) D_882345F4, D_88234620);
+        func_882033B0(D_882345F4, D_88234620);
         func_8821E21C(((u8 *) D_882345F4)[(s8) D_889041A0 + 0xA], 1);
       }
     }
@@ -356,7 +356,6 @@ void func_8821E710(void) {
 
 /* mkdraft:func_8821E73C begin */
 extern void LabPC_InitTwoChoiceDialog(void *);
-extern s32 func_88004804(s32,s32,s16,s16,s32,s32,s32,s32,s32, void (*)(void),void (*)(void),void (*)(void), void (*)(void),s32,s32);
 
 
 
@@ -374,7 +373,7 @@ s32 func_8821E73C(s32 arg0) {
         y = 0x162;
     }
     result = func_88004804(
-        (s32)((u8 *)(D_882347F0) + 0x18),
+        ((u8 *)(D_882347F0) + 0x18),
         0,
         0x24D,
         y,
@@ -391,7 +390,7 @@ s32 func_8821E73C(s32 arg0) {
         3
     );
     *(void **)((u8 *)(D_882347F0) + 0x14) =
-        (void *)((result * 0x4C) + (s32)D_8800ED50);
+        (void *)&D_8800ED50[result];
     *(s32 *)((u8 *)(*(void **)((u8 *)(D_882347F0) + 8)) + 0x2C) = 0;
     if (arg0 == 5 || arg0 == 6) {
         button = func_88201FE0(D_88234620);
@@ -466,9 +465,6 @@ void func_8821EAD8(void) {
 
 
 extern void func_889035A0(void *, void *, s16, s16);
-extern s32 func_88004804(s32,s32,s16,s16,s32,s32,s32,s32,s32,
-                          void (*)(void),void (*)(void),void (*)(void),
-                          void (*)(void),s32,s32);
 void func_8821EB00(void) {
     u32 *global;
     s32 result;
@@ -479,7 +475,7 @@ void func_8821EB00(void) {
                            func_8821E964, func_8821EAD8,
                            func_8821E8C8, func_8821E8EC, 0, 1);
     global = &D_882347F0;
-    (*(void **)((u8 *)(*global) + 0x58)) = (u8 *)D_8800ED50 + (result * 0x4C);
+    (*(void **)((u8 *)(*global) + 0x58)) = (u8 *)&D_8800ED50[result];
     (*(s16 *)((u8 *)(*(void **)((u8 *)(*global) + 0x58)) + 0x10)) = 0xBE;
     (*(s16 *)((u8 *)(*(void **)((u8 *)(*global) + 0x58)) + 0x12)) = 0xC5;
     (*(s32 *)((u8 *)(*(void **)((u8 *)(*global) + 8)) + 0x2C)) = 0;
@@ -789,7 +785,6 @@ s32 func_8821FFB4(u8 *arg0, u8 *arg1) {
 /* mkdraft:func_88220050 begin */
 extern u8 *func_88A00710(s32, s32);
 extern u32 func_88A007BC(s32);
-extern void func_88004B60(u8 *, s16, s32 (*)(u8 *, u8 *));
 
 
 void func_88220050(s32 arg0, u8 *arg1) {
@@ -859,13 +854,13 @@ next:
     } while (pass != 4);
     sp42 = ok;
     if ((func_8800005C() != 0) && ((arg0 == 0) || (arg0 == 1))) {
-        *(s32 *)((u8 *)D_882347F0 + 0x4A4) = (s32)&func_80073600;
+        ((unk_D_882347F0 *)D_882347F0)->unk_4A4 = func_80073600; // PORT: was an s32 store at 0x4A4
     } else {
-        *(s32 *)((u8 *)D_882347F0 + 0x4A4) = (s32)&func_800735A0;
+        ((unk_D_882347F0 *)D_882347F0)->unk_4A4 = func_800735A0; // PORT: was an s32 store at 0x4A4
     }
     temp_a1 = *(s16 *)(arg1 + 4);
     if (temp_a1 >= 2) {
-        func_88004B60(*(u8 **)arg1, temp_a1, func_8821FFB4);
+        func_88004B60(*(void ***)arg1, temp_a1, (s32 (*)(void *, void *))func_8821FFB4);
     }
 }
 /* mkdraft:func_88220050 end */
@@ -927,7 +922,7 @@ s32 func_882202E8(u8 species, u8 item) {
     return result;
 }
 
-extern u8 *D_88A01C38;
+// PORT: D_88A01C38 is declared in fragment30_globals.h
 void func_88220400(s32 mode, u8 *list) {
     u8 *entry;
     u8 **dst;
@@ -1080,7 +1075,7 @@ void func_882206A0(s32 arg0) {
                            *(s16 *)((u8 *)(*global) + 0x6E), 0, 1, 0xDC, 0xDC, 0xB4,
                            func_8821EE00, func_8821F01C,
                            func_8821EC10, func_8821EC34, 2, 0);
-    (*(void **)((u8 *)(*global) + 8)) = (u8 *)D_8800ED50 + (result * 0x4C);
+    (*(void **)((u8 *)(*global) + 8)) = (u8 *)&D_8800ED50[result];
     (*(s16 *)((u8 *)(*(void **)((u8 *)(*global) + 8)) + 0x10)) = 0x156;
     (*(s16 *)((u8 *)(*(void **)((u8 *)(*global) + 8)) + 0x12)) = 0x146;
     (*(u32 *)((u8 *)(*global) + 0)) = arg0;

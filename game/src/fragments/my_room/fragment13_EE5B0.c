@@ -1,4 +1,6 @@
 #include "global.h"
+#include "port_endian.h"
+#include "memmap.h"
 #include "fragment13.h"
 #include "3280.h"
 #include "4CC20.h"
@@ -28,7 +30,7 @@ void func_80064D28(void);
 void func_81600954(void*);
 void func_81600B30(void*);
 void func_816018CC(s32);
-void func_82400438(u8*);
+// PORT: func_82400438 is declared in fragment13.h
 void Fragment13_UpdateGroupScene(u8*, void*);
 
 
@@ -74,13 +76,15 @@ s32 func_824005D8(s32 arg0, void *arg1) {
     u8 *state;
     s32 result;
 
-    state = *(u8 **)((u8 *)arg1 + 0x14);
+    state = ((S1_GraphNode *)arg1)->unk_14; // PORT: node data (was N64 +0x14)
     result = 0;
     value = ((s16 *)((u8 *)state + *(s32 *)((u8 *)state + 0x1A0) * 2))[*(s16 *)((u8 *)state + 0x16A) + 0x2A];
     if (arg0 != 2) {
         return 0;
     }
-    switch (D_82407458[value].unk_0) {
+    // PORT: D_82407458 starts inside furniture spot 3 (D_82407370[3], now lifted in host layout), so its 12-byte
+    // records are read from the fragment's N64 image instead
+    switch ((s16)PORT_BE16(*(u16 *)func_80003240(0x82407458 + value * 12))) {
         case 9:
             result = *(s32 *)((u8 *)state + 0x1F4) + 1;
             break;
@@ -92,7 +96,7 @@ s32 func_824005D8(s32 arg0, void *arg1) {
             break;
     }
     func_8003F1DC(arg1);
-    func_8003F114(arg1, 0, -1, func_80071ADC(&D_82409FC0, D_82408EE0[result]));
+    func_8003F114(arg1, 0, -1, func_80071ADC(D_82409FC0, D_82408EE0[result]));
 }
 /* mkdraft:func_824005D8 end */
 
@@ -108,17 +112,17 @@ void func_824006C8(s32 arg0, s32 arg1) {
 
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern void *func_81600E28(void *pool, s32 arg1, s32 count);// PORT: as defined in game/src/fragments/menu_widget_library/fragment11_D7BC0.c
-extern s32 func_82400020(void *);
-extern void func_82400108(void *);
-extern void Fragment13_InitGroupState(u8 *, s32, s32, s32);
+extern void func_82400020(Fragment13RoomParts *);
+extern void func_82400108(Fragment13RoomParts *);
+extern void Fragment13_InitGroupState(u8 *, s32, void *, s32);
 extern void Fragment13_SyncSceneSelections(u8 *, void *, void *);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 void func_82400704(s32 arg0) {
-    s32 temp_v0;
-    s32 sp20;
-    unk_func_80071984 *s0;
+    void *temp_v0; // PORT: pool state pointers (were s32)
+    void *sp20;
+    void *s0; // PORT: the resource table (was s32)
     func_8005A134(arg0);
     s0 = &D_82409FC0;
     func_80071940(NULL, s0);
@@ -206,7 +210,7 @@ void func_824009AC(void) {
         Fragment13_UpdateGroupScene(D_824090A0, D_8240AA68);
         func_81600B30(D_8240AA68);
         func_82400438(&D_82409308);
-        Fragment13_SyncSceneSelections(D_824090A0, &D_82409308, &D_82409FC0);
+        Fragment13_SyncSceneSelections(D_824090A0, &D_82409308, D_82409FC0);
         func_82400880();
         state = func_824008C4(state);
     } while (state != 3);

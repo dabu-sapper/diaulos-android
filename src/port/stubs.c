@@ -84,8 +84,7 @@ void Yay0_Decompress(void* srcv, void* dstv) {
 void func_80050BA0(void* src, void* dst) { Yay0_Decompress(src, dst); }
 
 // ---- TODO(port): hand-written assembly with no host implementation yet ------------------------------
-// GB Tower emulator core (src/fragments/gb_tower_emulator/gb_tower_emulator_code_asm.s).
-// (GbEmu_InitContext, GbCpu_Execute, GbSgb_RenderBorder: native core in gb_core.c)
+// (GB Tower's Game Boy core, gb_tower_emulator_core.s: game/src/fragments/gb_tower_emulator/gb_tower_emulator_core.c)
 // (libgsm speech decoder kernels, src/libgsm.s: game/src/libgsm/libgsm.c)
 void set_watch_lohi(s32 a) { (void)a; }
 
@@ -203,18 +202,7 @@ void osSyncPrintf(const char* fmt, ...) { (void)fmt; }
 // osInitialize's common part (the port's osInitialize is empty too: os_devices.cpp)
 void __osInitialize_common(void) {}
 
-// TODO(port): the Transfer Pak. Until it is emulated, no controller has one: the game reads PFS_ERR_NOPACK (1).
-s32 osGbpakInit(void* mq, void* pfs, int channel) { (void)mq; (void)pfs; (void)channel; return 1; }
-s32 osGbpakPower(void* pfs, s32 flag) { (void)pfs; (void)flag; return 1; }
-s32 osGbpakGetStatus(void* pfs, u8* status) { (void)pfs; if (status) *status = 0; return 1; }
-s32 osGbpakReadWrite(void* pfs, uint16_t flag, uint16_t address, u8* buffer, uint16_t size) {
-    (void)pfs; (void)flag; (void)address; (void)buffer; (void)size;
-    return 1;
-}
-s32 osGbpakReadId(void* pfs, void* id, u8* status) { (void)pfs; (void)id; if (status) *status = 0; return 1; }
-s32 osGbpakCheckConnector(void* pfs, u8* status) { (void)pfs; if (status) *status = 0; return 1; }
-// No Controller Pak either: no bit set in the pattern
-s32 osPfsIsPlug(void* mq, u8* pattern) { (void)mq; if (pattern) *pattern = 0; return 0; }
+// The Transfer Pak (osPfsIsPlug and the osGbpak* calls): transfer_pak.cpp (PORT_GB_ROM / PORT_GB_SAVE).
 
 // Move-animation frame capture and battle boot (Plethron's xcheck.cpp) are not ported: always inactive
 int Port_XcheckAnimActive(void) { return 0; }

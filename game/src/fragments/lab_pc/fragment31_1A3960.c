@@ -11,12 +11,11 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: Util_Malloc is declared in port_types.h
-u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8, s32*, s32*, s32*, s32*, u8, u8);
 s32 func_882304B0(u8*, u8);
 
 
 
-extern void Input_SetRepeatController(s32);
+extern void Input_SetRepeatController(void *); // PORT: a pointer
 
 void func_882306E0(void) {
     Input_SetRepeatController(D_80087200);
@@ -35,7 +34,7 @@ void func_88230708(void) {
     }
     D_880068B4 = 1;
     D_882346F4 = 0;
-    Util_Free((s32) D_882349A0);
+    Util_Free(D_882349A0);
 }
 
 // PORT: func_8004C54C is declared in port_types.h
@@ -100,7 +99,7 @@ void func_882308A0(u8 arg0) {
         0,
         0
     );
-    *(void **)D_882349A0 = (void *)((idx * 76) + (u8 *)D_8800ED50);
+    *(void **)D_882349A0 = (void *)&D_8800ED50[idx]; // PORT: was idx * 76 bytes
     D_880068B4 = 0;
     D_882346F4 = 1;
 }
@@ -121,12 +120,12 @@ void func_882309D8(void) {
         func_88214330();
     }
     D_882346F4 = 0;
-    Util_Free((s32) D_882349B0);
+    Util_Free(D_882349B0);
 }
 
 void func_88230A38(void) {
-    func_88004990(*(*(u8 **)((u8 *)(D_882349B0) + (0))), 0);
-    func_88004990(*(*(u8 **)((u8 *)(D_882349B0) + (4))), 0);
+    func_88004990(((LabPcDialog882349B0 *)D_882349B0)->windows[0]->id, 0);
+    func_88004990(((LabPcDialog882349B0 *)D_882349B0)->windows[1]->id, 0);
     D_880068B8 = 1;
 }
 
@@ -153,8 +152,7 @@ void func_88230A88(void) {
 extern void func_889033A0(void *arg0);// PORT: as defined in game/src/fragments/lab_widget_tree/fragment38_1D8990.c
 void func_88230B2C(void) { func_889033A0((D_882349B0 + 236)); func_8821D930((D_882349B0 + 8)); }
 
-extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
-extern void func_880048D4(s32, s32, s16, s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32, s32);
+// PORT: func_88002AA8 is declared in fragment30_globals.h
 
 // PORT: Util_Free is declared in port_types.h
 // PORT: func_8004C54C is declared in port_types.h
@@ -163,22 +161,23 @@ extern void func_880048D4(s32, s32, s16, s32, s32, s32, s32, s32, s32, s32 *, s3
 void func_88230B64(void) {
     s16 x;
 
-    D_882349B0 = Util_Malloc(0x224);
+    D_882349B0 = Util_Malloc(sizeof(LabPcDialog882349B0)); // PORT: was 0x224
     if (func_882304B0(D_882349B0 + 8, ((u8 *)D_882345F4)[9]) == 0) {
         Util_Free(D_882349B0);
         return;
     }
-    func_8004C54C(24, (s32)func_800635E0(*D_88234620));
-    *(void **)(D_882349B0 + 0x120) = func_8004C8A0((u8 *)D_882349B0 + 0x124, 256, 35, 23);
-    func_88002AA8((u8 *)D_882349B0 + 0xEC, 0, (u8 **)(D_882349B0 + 0x120), 1, 8, 1, 6, 15, 18, 13, 16, 0, 0,
+    func_8004C54C(24, func_800635E0(*D_88234620));
+    ((LabPcDialog882349B0 *)D_882349B0)->strings[0] = func_8004C8A0((u8 *)D_882349B0 + 0x124, 256, 35, 23);
+    func_88002AA8((u8 *)D_882349B0 + 0xEC, 0, ((LabPcDialog882349B0 *)D_882349B0)->strings, 1, 8, 1, 6, 15, 18, 13, 16, 0, 0,
                   D_88006020);
-    func_880048D4(D_882349B0 + 0xEC, 0, 112, 208, 0, 1, 220, 220, 180, (s32 *)func_88230A88, (s32 *)func_88230B2C,
-                  (s32 *)func_882309B0, (s32 *)func_882309D8, 0, 0, 4);
-    **(u8 ***)&D_882349B0 = D_8800EE80;
-    x = *(s16 *)(*(u8 **)D_882349B0 + 0xC) + *(u16 *)(*(u8 **)D_882349B0 + 0x10) + 5;
+    func_880048D4(D_882349B0 + 0xEC, 0, 112, 208, 0, 1, 220, 220, 180, func_88230A88, func_88230B2C,
+                  func_882309B0, func_882309D8, 0, 0, 4);
+    ((LabPcDialog882349B0 *)D_882349B0)->windows[0] = &D_8800ED50[4]; // PORT: was D_8800EE80
+    x = ((LabPcDialog882349B0 *)D_882349B0)->windows[0]->window.targetX +
+        ((LabPcDialog882349B0 *)D_882349B0)->windows[0]->window.targetWidth + 5;
     func_880048D4(D_882349B0 + 8, 2, x,
-                  208, 0, 1, 220, 220, 180, (s32 *)D_88000E4C, (s32 *)D_88000E4C, (s32 *)D_88000E4C, (s32 *)D_88000E4C, 0, 0, 5);
-    *(u8 **)(D_882349B0 + 4) = D_8800EECC;
+                  208, 0, 1, 220, 220, 180, D_88000E4C, D_88000E4C, D_88000E4C, D_88000E4C, 0, 0, 5);
+    ((LabPcDialog882349B0 *)D_882349B0)->windows[1] = &D_8800ED50[5]; // PORT: was D_8800EECC
     D_880068B4 = 0;
 }
 

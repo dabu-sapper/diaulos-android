@@ -33,7 +33,8 @@ void GfxImage_ClearDepthRectangle(Gfx **displayList, s32 x, s32 y, s32 width, s3
 
 
 
-s32 func_88400020(s32 arg0, s32 arg1) {
+// PORT: arg1 is the model node (was s32); D_884017E4 is C-owned as a pointer (fragment33_port_globals.c)
+s32 func_88400020(s32 arg0, void *arg1) {
     if (arg0 == 0) {
         D_884017E4 = arg1;
     }
@@ -83,13 +84,13 @@ s32 func_88400034(s32 arg0, u8 *arg1) {
 void ModelPreview_UpdateAutoRotation_fragment33(void *state) {
     s16 step;
     s16 increment;
-    s16 *rotation = (s16 *)(*(u8 **)((u8 *)state + 0x1C) + 0x1E);
+    s16 *rotation = (s16 *)&ZOOM_MODEL((unk_D_884017E0 *)state)->unk_01E;
 
-    if (*(s16 *)((u8 *)state + 0xE) < 256) {
-        *(s16 *)((u8 *)state + 0xE) += 16;
+    if (((unk_D_884017E0 *)state)->rotationStep < 256) {
+        ((unk_D_884017E0 *)state)->rotationStep += 16;
     }
-    rotation[1] += *(s16 *)((u8 *)state + 0xE);
-    increment = *(s16 *)((u8 *)state + 0xE);
+    rotation[1] += ((unk_D_884017E0 *)state)->rotationStep;
+    increment = ((unk_D_884017E0 *)state)->rotationStep;
     step = (rotation[0] < 0 ? -rotation[0] : rotation[0]) / 12;
     if (step < 8) {
         step = 8;
@@ -117,25 +118,25 @@ void func_884001CC(u8 *arg0) {
     flags = *(u16 *)(arg0 + 0);
     result = 0;
     if (flags & 2) {
-        temp_result = func_88400034((flags & 1) != 0, (u8 *)(u32)(*(s32 *)(arg0 + 0x1C) + 0x1E));
+        temp_result = func_88400034((flags & 1) != 0, (u8 *)&ZOOM_MODEL((unk_D_884017E0 *)arg0)->unk_01E);
         result = temp_result;
         if (temp_result == 0) {
             result = 0;
         }
     }
     if (result != 0) {
-        *(s16 *)(arg0 + 0xE) = 0;
-        *(s16 *)(arg0 + 0xC) = *(s16 *)((u8 *)D_884017E0 + 0x48);
+        ((unk_D_884017E0 *)arg0)->rotationStep = 0;
+        ((unk_D_884017E0 *)arg0)->countdown = D_884017E0->unk_48;
     } else if (*(u16 *)(arg0 + 0) & 4) {
-        countdown = *(s16 *)(arg0 + 0xC);
+        countdown = ((unk_D_884017E0 *)arg0)->countdown;
         if (countdown > 0) {
-            *(s16 *)(arg0 + 0xC) = countdown - 1;
+            ((unk_D_884017E0 *)arg0)->countdown = countdown - 1;
         } else {
             ModelPreview_UpdateAutoRotation_fragment33(arg0);
         }
     }
-    scale = *(f32 *)(arg0 + 0x10);
-    Vec3f_SetComponentsDuplicate((f32 *)((u8 *)*(u32 *)(arg0 + 0x1C) + 0x30), scale, scale, scale);
+    scale = ((unk_D_884017E0 *)arg0)->scale;
+    Vec3f_SetComponentsDuplicate((f32 *)&ZOOM_MODEL((unk_D_884017E0 *)arg0)->unk_030, scale, scale, scale);
 }
 
 // PORT: GfxRect_DrawTextured is declared in 44E70.h
@@ -306,7 +307,7 @@ void func_8840104C(void) {
     exitRequested = 0;
     D_884017E0->flags |= 4;
     D_884017E0->flags |= 2;
-    *(s32 *)(D_884017E0->model + 0x4C) = 0x10000;
+    ZOOM_MODEL(D_884017E0)->unk_040.unk_0C = 0x10000;
     do {
         // Nonzero while a GB audio channel is active; input is ignored until the sound ends.
         channels = GbAudio_GetActiveChannelMask(); // PORT: the mask func_80026098 leaves in $v0 (it is void here)
@@ -329,7 +330,7 @@ void func_8840104C(void) {
             }
             D_884017E0->countdown = 0;
             D_884017E0->rotationStep = 256;
-            *(Vec3s *)(D_884017E0->model + 0x1E) = D_800948DC;
+            ZOOM_MODEL(D_884017E0)->unk_01E = D_800948DC;
         }
         func_88400610();
     } while (exitRequested == 0);
@@ -343,7 +344,7 @@ void func_88401200(void) {
     count = (u16)(((f32)func_80001FF0() * D_884017D4) / 2);
     *(u16 *)((u8 *)D_884017E0 + 0) = *(u16 *)((u8 *)D_884017E0 + 0) & 0xFFFB;
     *(u16 *)((u8 *)D_884017E0 + 0) = *(u16 *)((u8 *)D_884017E0 + 0) & 0xFFFD;
-    *(s32 *)((u8 *)*(u32 *)((u8 *)D_884017E0 + 0x1C) + 0x4C) = 0;
+    ZOOM_MODEL(D_884017E0)->unk_040.unk_0C = 0;
     StageFade_StartFromTransparent(count);
     i = 0;
     if (count != 0) {
@@ -353,10 +354,10 @@ void func_88401200(void) {
             i += 1;
         } while (i != count);
     }
-    if (*(s16 *)((u8 *)D_884017E0 + 0xC) < 0x78) {
-        *(s16 *)((u8 *)D_884017E0 + 0xC) = *(s16 *)((u8 *)D_884017E0 + 0xC);
+    if (D_884017E0->countdown < 0x78) {
+        D_884017E0->countdown = D_884017E0->countdown;
     } else {
-        *(s16 *)((u8 *)D_884017E0 + 0xC) = 0x78;
+        D_884017E0->countdown = 0x78;
     }
     func_88600020(D_884017E0);
 }
@@ -378,7 +379,7 @@ extern void GeoCamera_SetPerspective(S1_unk_D_86002F34_00C* arg0, f32 arg1, f32 
 //@src/43700.c
 //@src/fragments/35/fragment35_1CCC20.c
 void func_88401364(s32 arg0) {
-    s32 pool;
+    S1_MemoryBlock *pool; // PORT: was s32
     unk_D_884017E0 *state;
     s32 temp_v0;
     u8 table_index;
@@ -427,16 +428,16 @@ void func_88401364(s32 arg0) {
     state->layout = process_geo_layout(pool, &D_88401740);
     state->model = (u8 *)D_884017E4;
     MainPool_FinalizeAllocation(pool);
-    GeoCamera_SetViewport(*(void **)(state->layout + 0xC), 0, 0, state->width, state->height);
-    GeoCamera_SetPerspective(*(void **)(state->layout + 0xC), 30.0f, 100.0f, 12800.0f);
-    state->selectionFlags = 0;
-    state->selectionValue = 0;
+    GeoCamera_SetViewport(((S1_GraphNode *)state->layout)->unk_0C, 0, 0, state->width, state->height);
+    GeoCamera_SetPerspective(((S1_GraphNode *)state->layout)->unk_0C, 30.0f, 100.0f, 12800.0f);
+    state->selection.flags = 0;
+    state->selection.value = 0;
     state->flags &= ~4;
     state->flags &= ~2;
     state->flags |= 1;
-    func_80042FE4(state, D_884017E0->species);
+    func_80042FE4(state, (void *)(intptr_t)D_884017E0->species); // PORT: species is the selection value
     func_88600074(state);
-    *(s32 *)(state->model + 0x4C) = 0;
+    ZOOM_MODEL(state)->unk_040.unk_0C = 0;
     D_884017E0->unk_30 = 0;
     D_884017E0->unk_31 = 0;
 }

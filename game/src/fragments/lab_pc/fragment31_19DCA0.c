@@ -56,9 +56,6 @@ void func_8822AB28(void) {
     func_800499EC();
 }
 // PORT: Util_Malloc is declared in port_types.h
-extern s32 func_88004804(s32, s32, s16, s16, s32, s32, s32, s32, s32,
-                         void (*)(void), void (*)(void), void (*)(void),
-                         void (*)(void), s32, s32);
 // PORT: func_8004C54C is declared in port_types.h
 
 extern s32 func_8004C54C(s32 index, const void *value); // PORT: as defined in src/4CC20.c
@@ -70,7 +67,7 @@ void func_8822ABE8(u8 *arg0) {
     D_882348E0 = (s32)Util_Malloc(0x208);
     result = func_88004804(0, 3, 0xA7, 0x92, 0, 1, 0xDC, 0xDC, 0xB4,
                            D_88000E4C, func_8822AB28, func_8822AA20, func_8822AA50, 2, 0);
-    *(void **)D_882348E0 = (u8 *)D_8800ED50 + (result * 0x4C);
+    *(void **)D_882348E0 = (u8 *)&D_8800ED50[result];
     *(s16 *)(*(s32 *)D_882348E0 + 0x10) = 0xE5;
     *(s16 *)(*(s32 *)D_882348E0 + 0x12) = 0x81;
     *(s32 *)(*(s32 *)D_882348E0 + 0x2C) = 0;

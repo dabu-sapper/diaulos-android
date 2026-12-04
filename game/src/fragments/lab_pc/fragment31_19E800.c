@@ -1,4 +1,6 @@
 #include "global.h"
+#include "fragment30_globals.h"
+void func_88002720(s16 *arg0, u16 arg1, F29TextMask *arg2); // PORT: as defined in fragment29_168330.c
 #include "fragment31.h"
 #include "3E40.h"
 #include "controller.h"
@@ -8,7 +10,6 @@
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void LabPC_OpenMessageDialog(s8*, s16, s16, s32, u8, u8, u8, u8, u8, s32*, s32*, s32*, void*);
 void* func_8004C8A0(void*, s32, s32, s32);
-u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8, s32*, s32*, s32*, s32*, u8, u8);
 
 
 
@@ -44,7 +45,7 @@ void func_8822B580(s32 arg0) {
     }
     D_880068B8 = 1;
 }
-extern void Input_SetRepeatController(s32);
+extern void Input_SetRepeatController(void *); // PORT: a pointer
 
 
 void func_8822B614(void) {
@@ -61,7 +62,6 @@ void func_8822B63C(void) {
     }
 }
 
-extern void func_88002720(s16 *, u16, unk_func_88002720 *);
 void func_8822B6A4(void) {
     u32 buttons;
     u8 *menu;
@@ -108,7 +108,7 @@ void func_8822B80C(void) {
 
     index = func_88004804(D_88234910 + 0x58, 2, 380, 287, 4, 1, 220, 220, 180, func_8822B6A4, func_8822B7E4,
                           func_8822B614, func_8822B63C, 0, 1);
-    *(u8 **)(D_88234910 + 4) = &((u8 *)D_8800ED50)[index * 0x4C];
+    *(u8 **)(D_88234910 + 4) = (u8 *)&D_8800ED50[index];
     *(s32 *)(*(u8 **)D_88234910 + 0x2C) = 0;
     *(s32 *)(D_88234910 + 0x48) = 2;
     D_880068B8 = 1;
@@ -147,7 +147,7 @@ extern void func_88001900(void);
 
 void func_8822B9EC(void) {
     if (*(s32 *)(D_88234910 + 400) != 0) {
-        func_8004C54C(24, (s32)func_800635E0(*(u8 *)(D_88234910 + 393)));
+        func_8004C54C(24, func_800635E0(*(u8 *)(D_88234910 + 393)));
         if (*(s32 *)(D_88234910 + 404) == 4) {
             if (*(s32 *)(D_88234910 + 396) != 0) {
                 func_8822B930(116);
@@ -158,7 +158,7 @@ void func_8822B9EC(void) {
             if (*(s32 *)(D_88234910 + 404) == 3) {
                 func_8004C54C(25, D_88234910 + 329);
             } else {
-                func_8004C54C(25, (s32)func_8004C874(37, *(s32 *)(D_88234910 + 404) + 103));
+                func_8004C54C(25, func_8004C874(37, *(s32 *)(D_88234910 + 404) + 103));
             }
             if (*(s32 *)(D_88234910 + 396) != 0) {
                 func_8822B930(115);
@@ -283,7 +283,7 @@ extern u8 D_88233910[], D_88233914[], D_8823391C[];
 
 
 
-extern u8 *func_88002AA8(u8 *node, s32 align, u8 **strings, u16 count, s32 font, s16 spacingX, s16 spacingY, s16 left, s16 right, s16 top, s16 bottom, s32 constrain, s16 selection, void *mask);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
+// PORT: func_88002AA8 is declared in fragment30_globals.h
 
 void func_8822BE00(u8 arg0) {
     F31RowSet rows;
@@ -321,7 +321,7 @@ void func_8822BE00(u8 arg0) {
     if (limit != 1) {
         for (i = 0; i < limit; i++) {
             if (*rows.codes == 3) {
-                func_8004C54C(0x15, (s32)D_8800686D);
+                func_8004C54C(0x15, D_8800686D);
                 ((s32 *)(D_88234910 + 0xA8))[i] = (s32)func_8004C8A0((void *)(D_88234910 + 0x149), 0x40, 0x25, 0x6A);
             } else {
                 ((s32 *)(D_88234910 + 0xA8))[i] = func_8004C874(0x25, *rows.codes + 0x67);
@@ -344,14 +344,14 @@ void func_8822BE00(u8 arg0) {
     }
     if (limit == 1) {
         func_882026A4(D_882345F4, 4);
-        func_8004C54C(0x18, (s32)func_800635E0(arg0));
+        func_8004C54C(0x18, func_800635E0(arg0));
         func_8822B930(0x6C);
         Util_Free(D_88234910);
         return;
     }
     func_88002AA8((void *)(D_88234910 + 0x24), 0, (void *)(D_88234910 + 0xA8), rows.count, 8, 1, 6, 0, 0, 0, 0, 0,
                   sel, &mask);
-    func_8004C54C(0x18, (s32)func_800635E0(arg0));
+    func_8004C54C(0x18, func_800635E0(arg0));
     *(s32 *)(D_88234910 + 0x10) = (s32)func_8004C8A0((void *)(D_88234910 + 0xC9), 0x80, 0x25, 0x6D);
     *(s32 *)(D_88234910 + 0xC) = 0;
     *(s32 *)(D_88234910 + 0x14) = 4;
