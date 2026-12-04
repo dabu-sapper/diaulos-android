@@ -3478,8 +3478,6 @@ LIFT_STORAGE(D_87F11298, 8);
 LIFT_STORAGE(D_87F112B0, 208);
 LIFT_STORAGE(D_87F11380, 160);
 LIFT_STORAGE(D_87F113D0, 192);
-extern unsigned char D_87F11430[];
-extern unsigned char D_87F11434[];
 extern unsigned char D_87F11438[];
 extern unsigned char D_87F1143C[];
 extern unsigned char D_87F11440[];
@@ -3867,17 +3865,6 @@ extern unsigned char D_88C01A50[];
 extern unsigned char D_88C01A54[];
 LIFT_STORAGE(D_88C01A60, 2304);
 LIFT_STORAGE(D_88D00740, 1344);
-extern unsigned char D_88D00940[];
-extern unsigned char D_88D0094C[];
-extern unsigned char D_88D00984[];
-extern unsigned char D_88D00990[];
-extern unsigned char D_88D009BC[];
-extern unsigned char D_88D009EC[];
-extern unsigned char D_88D00A20[];
-extern unsigned char D_88D00A44[];
-extern unsigned char D_88D00A50[];
-extern unsigned char D_88D00A5C[];
-extern unsigned char D_88D00A68[];
 extern unsigned char D_88D00A74[];
 extern unsigned char D_88D00A78[];
 LIFT_STORAGE(D_8AB00000, 32);
@@ -13135,9 +13122,7 @@ const LiftSym gLiftSyms[] = {
     { 0x87F11298, 0x8, 8, 0, 63, 0, 0x11298, D_87F11298 }, // D_87F11298
     { 0x87F112B0, 0xD0, 208, 0, 63, 0, 0x112B0, D_87F112B0 }, // D_87F112B0
     { 0x87F11380, 0x50, 10, 10, 63, 0, 0x11380, D_87F11380 }, // D_87F11380
-    { 0x87F113D0, 0x60, 96, 0, 63, 0, 0x113D0, D_87F113D0 }, // D_87F113D0
-    { 0x87F11430, 0x4, 1, 6, 63, 0, 0x11430, D_87F11430 }, // D_87F11430
-    { 0x87F11434, 0x4, 1, 6, 63, 0, 0x11434, D_87F11434 }, // D_87F11434
+    { 0x87F113D0, 0x68, 104, 0, 63, 0, 0x113D0, D_87F113D0 }, // D_87F113D0
     { 0x87F11438, 0x4, 1, 15, 63, 0, 0x11438, D_87F11438 }, // D_87F11438
     { 0x87F1143C, 0x4, 1, 15, 63, 0, 0x1143C, D_87F1143C }, // D_87F1143C
     { 0x87F11440, 0x4, 1, 15, 63, 0, 0x11440, D_87F11440 }, // D_87F11440
@@ -13524,18 +13509,7 @@ const LiftSym gLiftSyms[] = {
     { 0x88C01A50, 0x4, 1, 15, 38, 0, 0x1A50, D_88C01A50 }, // D_88C01A50
     { 0x88C01A54, 0xC, 3, 15, 38, 0, 0x1A54, D_88C01A54 }, // D_88C01A54
     { 0x88C01A60, 0x480, 288, 299, 38, 0, 0x1A60, D_88C01A60 }, // D_88C01A60
-    { 0x88D00740, 0x200, 512, 0, 39, 0, 0x740, D_88D00740 }, // D_88D00740
-    { 0x88D00940, 0xC, 3, 6, 39, 0, 0x940, D_88D00940 }, // D_88D00940
-    { 0x88D0094C, 0x38, 14, 6, 39, 0, 0x94C, D_88D0094C }, // D_88D0094C
-    { 0x88D00984, 0xC, 3, 6, 39, 0, 0x984, D_88D00984 }, // D_88D00984
-    { 0x88D00990, 0x2C, 11, 6, 39, 0, 0x990, D_88D00990 }, // D_88D00990
-    { 0x88D009BC, 0x30, 12, 6, 39, 0, 0x9BC, D_88D009BC }, // D_88D009BC
-    { 0x88D009EC, 0x34, 13, 6, 39, 0, 0x9EC, D_88D009EC }, // D_88D009EC
-    { 0x88D00A20, 0x24, 9, 6, 39, 0, 0xA20, D_88D00A20 }, // D_88D00A20
-    { 0x88D00A44, 0xC, 3, 6, 39, 0, 0xA44, D_88D00A44 }, // D_88D00A44
-    { 0x88D00A50, 0xC, 3, 6, 39, 0, 0xA50, D_88D00A50 }, // D_88D00A50
-    { 0x88D00A5C, 0xC, 3, 6, 39, 0, 0xA5C, D_88D00A5C }, // D_88D00A5C
-    { 0x88D00A68, 0xC, 3, 6, 39, 0, 0xA68, D_88D00A68 }, // D_88D00A68
+    { 0x88D00740, 0x334, 820, 0, 39, 0, 0x740, D_88D00740 }, // D_88D00740
     { 0x88D00A74, 0x4, 1, 15, 39, 0, 0xA74, D_88D00A74 }, // D_88D00A74
     { 0x88D00A78, 0x208, 130, 15, 39, 0, 0xA78, D_88D00A78 }, // D_88D00A78
     { 0x8AB00000, 0x20, 32, 0, 42, 0, 0x0, D_8AB00000 }, // D_8AB00000
@@ -15184,7 +15158,7 @@ const LiftSym gLiftSyms[] = {
     { 0x8FD02198, 0x110, 272, 0, 86, 0, 0x2198, D_8FD02198 }, // D_8FD02198
     { 0x8FD022A8, 0x3B8, 476, 14, 86, 0, 0x22A8, D_8FD022A8 }, // D_8FD022A8
 };
-const uint32_t gLiftSymCount = 5521;
+const uint32_t gLiftSymCount = 5508;
 
 const LiftImage gLiftImages[] = {
     { "resident", 0x80000400, 0x0 },
