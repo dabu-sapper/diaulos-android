@@ -13,8 +13,9 @@ void func_80025C50(u32 arg0) {
     }
 }
 
-s32 func_80025C9C(void) {
-    return func_80018C14();
+// PORT: returned func_80018C14's v0; its only caller, Audio_StopProcessing, discards it
+void func_80025C9C(void) {
+    func_80018C14();
 }
 
 void func_80025CBC(s32 arg0) {

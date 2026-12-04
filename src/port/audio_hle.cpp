@@ -1,15 +1,17 @@
-// Host replacement for the game's audio microcode (aspMain, M_AUDTASK): the "n_audio" ABI of the SDK's n_audio
-// library, the variant whose ucode data has 0x127c at offset 0x10 (mupen64plus-rsp-hle calls it "naudio"). The
-// synthesizer (game/src/libnaudio) builds a command list per audio frame; this runs it.
+// Host replacement for the game's audio microcode: the N64 sound driver's later ABI (the one Majora's Mask also
+// uses; opcode names from its include/PR/abi.h). The synthesis code (game/src/CE80.c) builds a command list per audio
+// update; this runs it.
 //
-// DMEM is modelled byte for byte in N64 byte order. Buffers live at fixed DMEM places (offsets in the commands are
-// relative to MAIN). Commands that carry a DRAM address got the full host pointer recorded beside them when the list
-// was built (Port_AcmdAddr, called by the n_abi.h macros): the 24/32-bit command fields cannot hold one. DRAM data is
-// host-order 16-bit samples except the sample data DMA'd from ROM (PORT_ACMD_BE), and the RSP-private state blocks
-// (ADPCM / resampler / envelope state) are only read back by this file, so their layout is ours.
+// Opcodes: 0x01 ADPCM, 0x02 CLEARBUFF, 0x04 ADDMIXER, 0x05 RESAMPLE, 0x06 RESAMPLE_ZOH, 0x07 FILTER, 0x08 SETBUFF,
+// 0x0A DMEMMOVE, 0x0B LOADADPCM, 0x0C MIXER, 0x0D INTERLEAVE, 0x0E HILOGAIN, 0x0F SETLOOP, 0x11 INTERL,
+// 0x12 ENVSETUP1, 0x13 ENVMIXER, 0x14 LOADBUFF, 0x15 SAVEBUFF, 0x16 ENVSETUP2, 0x17 S8DEC. Opcode 0 is a no-op, which
+// is what Stadium 2's version of MM's AudioSynth_UnkCmd19 emits.
 //
-// Command 14 is A_POLEF in the library, but this microcode's jump table sends it into the middle of SETVOL (IMEM
-// 0x12b0: it only replaces the low half of the right-channel ramp rate), so that is what it does here as well.
+// DMEM is modelled byte for byte in N64 byte order, and command DMEM addresses are absolute. Commands that carry a
+// DRAM address got the full host pointer recorded beside them when the list was built (Port_AcmdAddr): the 32-bit
+// command word cannot hold one. That record also says how the data is stored: PORT_ACMD_BE for data in N64 byte
+// order (sample data, codebooks and loop predictor states from the ROM), PORT_ACMD_NATIVE for host-order 16-bit
+// words (everything the CPU or this file writes: state blocks, delay lines, CPU-built codebooks, the output).
 #include "Engine.h"
 
 #include <cstdint>
@@ -22,46 +24,61 @@
 
 namespace {
 
-constexpr uint16_t kCount = 0x170; // bytes per buffer: 184 samples
-constexpr uint16_t kMain = 0x4f0;
-constexpr uint16_t kMain2 = 0x660;
-constexpr uint16_t kDryL = 0x9d0;
-constexpr uint16_t kDryR = 0xb40;
-constexpr uint16_t kWetL = 0xcb0;
-constexpr uint16_t kWetR = 0xe20;
-
-enum { kInit = 1, kLoop = 2, kLeft = 2, kVol = 4 }; // A_INIT, A_LOOP, A_LEFT, A_VOL
+enum { kInit = 1, kLoop = 2, kShort = 4 }; // A_INIT, A_LOOP, A_ADPCM_SHORT
+enum { kNative = 0, kBe = 1 };             // PORT_ACMD_NATIVE, PORT_ACMD_BE
 
 struct AddrEntry {
     uintptr_t addr;
-    int kind; // 0 host-order samples, 1 N64 byte order
+    int kind;
 };
 std::mutex gAddrLock;
 std::unordered_map<const void*, AddrEntry> gAddr;
 
 uint8_t gDmem[0x1000];
 int16_t gTable[0x100]; // ADPCM codebook (LOADADPCM)
-int16_t gVol[2], gTarget[2], gDry, gWet;
-int32_t gRate[2];
-uintptr_t gLoop;
+uint16_t gIn, gOut, gCount; // SETBUFF
+AddrEntry gLoop{ 0, kBe };  // SETLOOP
+uint16_t gEnvValues[3], gEnvSteps[3]; // ENVSETUP1/2: left, right, reverb
+uint16_t gFilterCount;
+AddrEntry gFilterCoefs{ 0, kNative };
 int16_t gLut[64 * 4];
 bool gLutLoaded = false;
 
-int16_t Clamp16(int32_t v) {
+int16_t Clamp16(int64_t v) {
     return (int16_t)(v < -32768 ? -32768 : (v > 32767 ? 32767 : v));
 }
 
-int16_t Rd(uint16_t a) {
+int16_t Rd(uint32_t a) {
     a &= 0xffe;
     return (int16_t)((gDmem[a] << 8) | gDmem[a + 1]);
 }
-void Wr(uint16_t a, int16_t v) {
+void Wr(uint32_t a, int16_t v) {
     a &= 0xffe;
     gDmem[a] = (uint8_t)((uint16_t)v >> 8);
     gDmem[a + 1] = (uint8_t)v;
 }
-uint8_t Rb(uint16_t a) {
+uint8_t Rb(uint32_t a) {
     return gDmem[a & 0xfff];
+}
+
+// 16-bit word i of DRAM data of either byte order
+int16_t DramRd(const AddrEntry& e, size_t i) {
+    const uint8_t* p = (const uint8_t*)e.addr + 2 * i;
+    if (e.kind == kBe) {
+        return (int16_t)((p[0] << 8) | p[1]);
+    }
+    int16_t v;
+    memcpy(&v, p, 2);
+    return v;
+}
+void DramWr(const AddrEntry& e, size_t i, int16_t v) {
+    uint8_t* p = (uint8_t*)e.addr + 2 * i;
+    if (e.kind == kBe) {
+        p[0] = (uint8_t)((uint16_t)v >> 8);
+        p[1] = (uint8_t)v;
+    } else {
+        memcpy(p, &v, 2);
+    }
 }
 
 bool LookupAddr(const void* cmd, AddrEntry* out) {
@@ -71,120 +88,131 @@ bool LookupAddr(const void* cmd, AddrEntry* out) {
         return false;
     }
     *out = it->second;
-    return true;
+    return out->addr != 0;
+}
+
+void Warn(const char* what, uint32_t w0, uint32_t w1) {
+    static int shown = 0;
+    if (shown++ < 16) {
+        fprintf(stderr, "[audio] %s: %08x %08x\n", what, (unsigned)w0, (unsigned)w1);
+    }
 }
 
 void LoadLut() {
     if (gLutLoaded) {
         return;
     }
-    // The resampler's 64 x 4 tap table is part of the microcode data (n_aspMainData + 0xB0). Its ROM place differs
-    // between games: Stadium 1 (US) has the data at 0x7F670, Stadium Zero at 0x808F0. A fixed offset from Stadium 1
-    // read Zero's code pointers as filter taps, which turned every voice into distorted noise. So find the data in
-    // the ROM: the "naudio" ucode data has 0x127c at +0x10 and the tap table, starting 0x0c39 0x66ad, at +0xB0.
+    // The resampler's 64 x 4 tap table is part of the microcode's data. Its place differs between games and microcode
+    // versions, so find it in the ROM by its first eight taps (0x0c39 0x66ad 0x0d46 0xffdf 0x0b39 0x6696 0x0e5f 0xffd8).
     const uint8_t* rom = Port::RomData();
     const size_t size = rom != nullptr ? Port::RomSize() : 0;
-    auto be32 = [rom](size_t o) {
-        return (uint32_t)rom[o] << 24 | (uint32_t)rom[o + 1] << 16 | (uint32_t)rom[o + 2] << 8 | rom[o + 3];
-    };
-    size_t data = 0;
-    bool found = false;
-    for (size_t o = 0; o + 0xB0 + sizeof gLut <= size; o += 8) {
-        if (be32(o + 0xB0) == 0x0c3966adu && be32(o + 0x10) == 0x0000127cu) {
-            data = o;
-            found = true;
+    static const uint8_t kHead[16] = { 0x0c, 0x39, 0x66, 0xad, 0x0d, 0x46, 0xff, 0xdf,
+                                       0x0b, 0x39, 0x66, 0x96, 0x0e, 0x5f, 0xff, 0xd8 };
+    size_t found = SIZE_MAX;
+    for (size_t o = 0; o + sizeof gLut <= size; o += 2) {
+        if (memcmp(rom + o, kHead, sizeof kHead) == 0) {
+            found = o;
             break;
         }
     }
-    if (found) {
+    if (found != SIZE_MAX) {
         for (int i = 0; i < 64 * 4; i++) {
-            gLut[i] = (int16_t)((rom[data + 0xB0 + 2 * i] << 8) | rom[data + 0xB0 + 2 * i + 1]);
+            gLut[i] = (int16_t)((rom[found + 2 * i] << 8) | rom[found + 2 * i + 1]);
         }
-        fprintf(stderr, "[audio] microcode data at ROM 0x%zX\n", data);
+        fprintf(stderr, "[audio] resampler table at ROM 0x%zX\n", found);
     } else {
-        fprintf(stderr, "[audio] resampler table not found in the ROM's microcode data\n");
+        fprintf(stderr, "[audio] resampler table not found in the ROM\n");
     }
     gLutLoaded = true;
 }
 
-bool Trace() {
-    static const bool on = getenv("PORT_TRACE_ACMD") != nullptr;
-    return on;
+// PORT_TRACE_ACMD=<n>: print the command lists of tasks n, n+1 and n+2
+int64_t TraceFrom() {
+    static const int64_t from = getenv("PORT_TRACE_ACMD") != nullptr ? atoll(getenv("PORT_TRACE_ACMD")) : -1;
+    return from;
 }
 
 // ---- DMA ---------------------------------------------------------------------------------------------------------
-void Load(uint16_t dmem, const AddrEntry& e, uint16_t count) {
-    dmem &= ~3;
-    uintptr_t addr = e.addr & ~(uintptr_t)7;
-    count = (count + 7) & ~7;
-    const uint8_t* src = (const uint8_t*)addr;
-    if (e.kind == 1) {
-        for (uint16_t i = 0; i < count; i++) {
+// The RSP's DMA drops the low three address bits; the synthesis code aligns its addresses with that in mind.
+void Load(uint16_t dmem, AddrEntry e, uint32_t count) {
+    dmem &= ~7;
+    e.addr &= ~(uintptr_t)7;
+    count = (count + 7) & ~7u;
+    if (e.kind == kBe) {
+        const uint8_t* src = (const uint8_t*)e.addr;
+        for (uint32_t i = 0; i < count; i++) {
             gDmem[(dmem + i) & 0xfff] = src[i];
         }
     } else {
-        const int16_t* s = (const int16_t*)src;
-        for (uint16_t i = 0; i < count / 2; i++) {
-            Wr(dmem + 2 * i, s[i]);
+        for (uint32_t i = 0; i < count / 2; i++) {
+            Wr(dmem + 2 * i, DramRd(e, i));
         }
     }
 }
 
-void Save(uint16_t dmem, const AddrEntry& e, uint16_t count) {
-    dmem &= ~3;
-    uintptr_t addr = e.addr & ~(uintptr_t)7;
-    count = (count + 7) & ~7;
-    uint8_t* dst = (uint8_t*)addr;
-    if (e.kind == 1) {
-        for (uint16_t i = 0; i < count; i++) {
+void Save(uint16_t dmem, AddrEntry e, uint32_t count) {
+    dmem &= ~7;
+    e.addr &= ~(uintptr_t)7;
+    count = (count + 7) & ~7u;
+    if (e.kind == kBe) {
+        uint8_t* dst = (uint8_t*)e.addr;
+        for (uint32_t i = 0; i < count; i++) {
             dst[i] = gDmem[(dmem + i) & 0xfff];
         }
     } else {
-        int16_t* d = (int16_t*)dst;
-        for (uint16_t i = 0; i < count / 2; i++) {
-            d[i] = Rd(dmem + 2 * i);
+        for (uint32_t i = 0; i < count / 2; i++) {
+            DramWr(e, i, Rd(dmem + 2 * i));
         }
     }
 }
 
 // ---- commands ------------------------------------------------------------------------------------------------------
-void Adpcm(uint32_t w0, uint32_t w1, const AddrEntry& state) {
-    uint8_t flags = w1 >> 28;
-    uint16_t count = ((w1 >> 16) & 0xfff);
-    uint16_t dmemi = ((w1 >> 12) & 0xf) + kMain;
-    uint16_t dmemo = (w1 & 0xfff) + kMain;
-    (void)w0;
-    count = (count + 0x1f) & ~0x1f;
-
-    int16_t last[16];
+// The 16 samples before the decoded data: zero, the loop's predictor state, or the state saved by the last call.
+void LoadLastFrame(int16_t* last, uint8_t flags, const AddrEntry& state) {
     if (flags & kInit) {
-        memset(last, 0, sizeof last);
-    } else {
-        const int16_t* src = (const int16_t*)((flags & kLoop) ? gLoop : state.addr);
-        if (src == nullptr) {
-            memset(last, 0, sizeof last);
-        } else {
-            memcpy(last, src, sizeof last);
-        }
+        memset(last, 0, 16 * sizeof *last);
+        return;
     }
+    const AddrEntry& src = (flags & kLoop) ? gLoop : state;
+    for (int i = 0; i < 16; i++) {
+        last[i] = src.addr != 0 ? DramRd(src, i) : 0;
+    }
+}
+
+void Adpcm(uint8_t flags, const AddrEntry& state) {
+    uint32_t dmemi = gIn;
+    uint32_t dmemo = gOut;
+    int32_t count = (gCount + 0x1f) & ~0x1f;
+    int16_t last[16];
+    LoadLastFrame(last, flags, state);
     for (int i = 0; i < 16; i++, dmemo += 2) {
         Wr(dmemo, last[i]);
     }
-    while (count != 0) {
+    while (count > 0) {
         uint8_t code = Rb(dmemi++);
         unsigned scale = (code & 0xf0) >> 4;
         const int16_t* book1 = gTable + ((code & 0xf) << 4);
         const int16_t* book2 = book1 + 8;
-        unsigned rshift = scale < 12 ? 12 - scale : 0;
         int16_t frame[16];
-        for (int i = 0; i < 8; i++) {
-            uint8_t b = Rb(dmemi++);
-            frame[2 * i] = (int16_t)((uint16_t)(b & 0xf0) << 8) >> rshift;
-            frame[2 * i + 1] = (int16_t)((uint16_t)(b & 0x0f) << 12) >> rshift;
+        if (flags & kShort) { // 2 bits per sample, 5-byte frames
+            unsigned rshift = scale < 14 ? 14 - scale : 0;
+            for (int i = 0; i < 4; i++) {
+                uint8_t b = Rb(dmemi++);
+                frame[4 * i + 0] = (int16_t)((uint16_t)(b & 0xc0) << 8) >> rshift;
+                frame[4 * i + 1] = (int16_t)((uint16_t)(b & 0x30) << 10) >> rshift;
+                frame[4 * i + 2] = (int16_t)((uint16_t)(b & 0x0c) << 12) >> rshift;
+                frame[4 * i + 3] = (int16_t)((uint16_t)(b & 0x03) << 14) >> rshift;
+            }
+        } else { // 4 bits per sample, 9-byte frames
+            unsigned rshift = scale < 12 ? 12 - scale : 0;
+            for (int i = 0; i < 8; i++) {
+                uint8_t b = Rb(dmemi++);
+                frame[2 * i] = (int16_t)((uint16_t)(b & 0xf0) << 8) >> rshift;
+                frame[2 * i + 1] = (int16_t)((uint16_t)(b & 0x0f) << 12) >> rshift;
+            }
         }
         for (int half = 0; half < 2; half++) {
             const int16_t* src = frame + 8 * half;
-            int16_t* dst = last + 8 * half;
             // the predictor uses the two samples before this half: the previous frame's last two, then this frame's
             int16_t l1 = half == 0 ? last[14] : last[6];
             int16_t l2 = half == 0 ? last[15] : last[7];
@@ -197,7 +225,7 @@ void Adpcm(uint32_t w0, uint32_t w1, const AddrEntry& state) {
                 }
                 out[i] = Clamp16(accu >> 11);
             }
-            memcpy(dst, out, sizeof out);
+            memcpy(last + 8 * half, out, sizeof out);
         }
         for (int i = 0; i < 16; i++, dmemo += 2) {
             Wr(dmemo, last[i]);
@@ -205,143 +233,165 @@ void Adpcm(uint32_t w0, uint32_t w1, const AddrEntry& state) {
         count -= 32;
     }
     if (state.addr != 0) {
-        memcpy((void*)state.addr, last, sizeof last);
+        for (int i = 0; i < 16; i++) {
+            DramWr(state, i, last[i]);
+        }
     }
 }
 
-void Resample(uint32_t w1, const AddrEntry& state) {
-    uint8_t flags = w1 >> 30;
-    uint32_t pitch = ((w1 >> 14) & 0xffff) << 1; // Q16.16
-    uint16_t dmemi = ((w1 >> 2) & 0xfff) + kMain;
-    uint16_t dmemo = (w1 & 3) ? kMain2 : kMain;
-    int16_t* st = (int16_t*)state.addr; // [0..3] last input samples, [4] fractional position
+// 8-bit PCM: same framing as ADPCM (the 16 samples before, then 16 samples per 32 output bytes)
+void S8Dec(uint8_t flags, const AddrEntry& state) {
+    uint32_t dmemi = gIn;
+    uint32_t dmemo = gOut;
+    int32_t count = (gCount + 0x1f) & ~0x1f;
+    int16_t last[16];
+    LoadLastFrame(last, flags, state);
+    for (int i = 0; i < 16; i++, dmemo += 2) {
+        Wr(dmemo, last[i]);
+    }
+    while (count > 0) {
+        for (int i = 0; i < 16; i++, dmemo += 2) {
+            last[i] = (int16_t)(Rb(dmemi++) << 8);
+            Wr(dmemo, last[i]);
+        }
+        count -= 32;
+    }
+    if (state.addr != 0) {
+        for (int i = 0; i < 16; i++) {
+            DramWr(state, i, last[i]);
+        }
+    }
+}
+
+// State: the four input samples before the next output, then the fractional position.
+void Resample(uint8_t flags, uint16_t pitch16, const AddrEntry& state) {
+    uint32_t pitch = (uint32_t)pitch16 << 1; // Q16.16
+    uint32_t ipos = gIn - 8;
+    uint32_t opos = gOut;
+    uint32_t count = ((gCount + 0xf) & ~0xf) / 2;
     uint32_t accu;
-    uint16_t ipos = (uint16_t)(dmemi - 8);
     LoadLut();
-    if ((flags & kInit) || st == nullptr) {
+    if ((flags & kInit) || state.addr == 0) {
         for (int k = 0; k < 4; k++) {
             Wr(ipos + 2 * k, 0);
         }
         accu = 0;
     } else {
         for (int k = 0; k < 4; k++) {
-            Wr(ipos + 2 * k, st[k]);
+            Wr(ipos + 2 * k, DramRd(state, k));
         }
-        accu = (uint16_t)st[4];
+        accu = (uint16_t)DramRd(state, 4);
     }
-    for (uint16_t n = kCount / 2; n != 0; n--) {
+    for (; count != 0; count--) {
         const int16_t* lut = gLut + ((accu & 0xfc00) >> 8);
-        int32_t v = Rd(ipos) * lut[0] + Rd(ipos + 2) * lut[1] + Rd(ipos + 4) * lut[2] + Rd(ipos + 6) * lut[3];
-        Wr(dmemo, Clamp16(v >> 15));
-        dmemo += 2;
+        int64_t v = (int64_t)Rd(ipos) * lut[0] + (int64_t)Rd(ipos + 2) * lut[1] + (int64_t)Rd(ipos + 4) * lut[2] +
+                    (int64_t)Rd(ipos + 6) * lut[3];
+        Wr(opos, Clamp16(v >> 15));
+        opos += 2;
         accu += pitch;
-        ipos += (uint16_t)((accu >> 16) * 2);
+        ipos += (accu >> 16) * 2;
         accu &= 0xffff;
     }
-    if (st != nullptr) {
+    if (state.addr != 0) {
         for (int k = 0; k < 4; k++) {
-            st[k] = Rd(ipos + 2 * k);
+            DramWr(state, k, Rd(ipos + 2 * k));
         }
-        st[4] = (int16_t)accu;
+        DramWr(state, 4, (int16_t)accu);
     }
 }
 
-struct Ramp {
-    int64_t value, step, target;
-    int16_t Step() {
-        value += step;
-        bool reached = step <= 0 ? value <= target : value >= target;
-        if (reached) {
-            value = target;
-            step = 0;
+void ResampleZoh(uint16_t pitch16, uint16_t accu16) {
+    uint32_t pitch = (uint32_t)pitch16 << 1;
+    uint32_t accu = accu16;
+    uint32_t ipos = gIn;
+    uint32_t opos = gOut;
+    for (uint32_t count = gCount / 2; count != 0; count--) {
+        Wr(opos, Rd(ipos));
+        opos += 2;
+        accu += pitch;
+        ipos += (accu >> 16) * 2;
+        accu &= 0xffff;
+    }
+}
+
+// 8-tap FIR over count bytes at dmem. The state block holds the last eight input samples, then the coefficients of
+// the previous run; this run uses the average of those and the new ones.
+void Filter(uint8_t flags, uint16_t dmem, const AddrEntry& state) {
+    if (gFilterCoefs.addr == 0 || state.addr == 0) {
+        return;
+    }
+    int16_t coef[8], hist[8];
+    for (int k = 0; k < 8; k++) {
+        int16_t now = DramRd(gFilterCoefs, k);
+        int16_t before = (flags & kInit) ? now : DramRd(state, 8 + k);
+        coef[k] = (int16_t)(((int32_t)now + before) >> 1);
+        hist[k] = (flags & kInit) ? 0 : DramRd(state, k);
+    }
+    int16_t window[16];
+    for (uint32_t n = 0; n < gFilterCount / 2u; n += 8) {
+        memcpy(window, hist, sizeof hist);
+        for (int i = 0; i < 8; i++) {
+            window[8 + i] = Rd(dmem + 2 * (n + i));
         }
-        return (int16_t)(value >> 16);
-    }
-};
-
-// state block (ENVMIX_STATE, 80 bytes): wet, dry, two targets, two steps, two values
-struct EnvState {
-    int16_t wet, dry, target0, target1;
-    int32_t step0, step1, value0, value1;
-};
-
-void EnvMixer(uint32_t w0, const AddrEntry& state) {
-    uint8_t flags = (w0 >> 16) & 0xff;
-    gVol[1] = (int16_t)w0;
-    EnvState* st = (EnvState*)state.addr;
-    Ramp ramps[2];
-    int16_t dry = gDry, wet = gWet;
-    if ((flags & kInit) || st == nullptr) {
-        ramps[0].step = gRate[0] / 8;
-        ramps[0].value = (int64_t)gVol[0] << 16;
-        ramps[0].target = (int64_t)gTarget[0] << 16;
-        ramps[1].step = gRate[1] / 8;
-        ramps[1].value = (int64_t)gVol[1] << 16;
-        ramps[1].target = (int64_t)gTarget[1] << 16;
-    } else {
-        wet = st->wet;
-        dry = st->dry;
-        ramps[0].target = (int64_t)st->target0 << 16;
-        ramps[1].target = (int64_t)st->target1 << 16;
-        ramps[0].step = st->step0;
-        ramps[1].step = st->step1;
-        ramps[0].value = st->value0;
-        ramps[1].value = st->value1;
-    }
-    for (uint16_t k = 0; k < kCount / 2; k++) {
-        int16_t lv = ramps[0].Step();
-        int16_t rv = ramps[1].Step();
-        int16_t in = Rd(kMain + 2 * k);
-        int16_t g[4] = {
-            Clamp16((lv * dry + 0x4000) >> 15),
-            Clamp16((rv * dry + 0x4000) >> 15),
-            Clamp16((lv * wet + 0x4000) >> 15),
-            Clamp16((rv * wet + 0x4000) >> 15),
-        };
-        const uint16_t dst[4] = { kDryL, kDryR, kWetL, kWetR };
-        for (int i = 0; i < 4; i++) {
-            uint16_t a = dst[i] + 2 * k;
-            Wr(a, Clamp16(Rd(a) + ((in * g[i]) >> 15)));
+        for (int i = 0; i < 8; i++) {
+            int64_t acc = 0;
+            for (int k = 0; k < 8; k++) {
+                acc += (int64_t)coef[k] * window[8 + i - k];
+            }
+            Wr(dmem + 2 * (n + i), Clamp16(acc >> 15));
         }
+        memcpy(hist, window + 8, sizeof hist);
     }
-    if (st != nullptr) {
-        st->wet = wet;
-        st->dry = dry;
-        st->target0 = (int16_t)(ramps[0].target >> 16);
-        st->target1 = (int16_t)(ramps[1].target >> 16);
-        st->step0 = (int32_t)ramps[0].step;
-        st->step1 = (int32_t)ramps[1].step;
-        st->value0 = (int32_t)ramps[0].value;
-        st->value1 = (int32_t)ramps[1].value;
+    for (int k = 0; k < 8; k++) {
+        DramWr(state, k, hist[k]);
+        DramWr(state, 8 + k, coef[k]);
     }
 }
 
-void Mix(uint32_t w0, uint32_t w1) {
-    int16_t gain = (int16_t)w0;
-    uint16_t dmemi = (uint16_t)((w1 >> 16) + kMain);
-    uint16_t dmemo = (uint16_t)((w1 & 0xffff) + kMain);
-    for (uint16_t k = 0; k < kCount / 2; k++) {
-        uint16_t o = dmemo + 2 * k;
-        Wr(o, Clamp16(Rd(o) + ((Rd(dmemi + 2 * k) * gain) >> 15)));
+// dst += src * gain (gain Q1.15, rounded)
+void Mix(uint32_t count, int16_t gain, uint16_t dmemi, uint16_t dmemo) {
+    for (uint32_t k = 0; k < count / 2; k++) {
+        uint32_t o = dmemo + 2 * k;
+        int32_t m = Clamp16(((int32_t)Rd(dmemi + 2 * k) * gain + 0x4000) >> 15);
+        Wr(o, Clamp16((int32_t)Rd(o) + m));
     }
 }
 
-void Interleave() {
-    int16_t l[kCount / 2], r[kCount / 2];
-    for (uint16_t k = 0; k < kCount / 2; k++) {
-        l[k] = Rd(kDryL + 2 * k);
-        r[k] = Rd(kDryR + 2 * k);
+void EnvMixer(uint32_t w0, uint32_t w1) {
+    uint32_t dmemi = (w0 >> 12) & 0xff0;
+    uint32_t count = ((w0 >> 8) & 0xff);
+    count = (count + 7) & ~7u;
+    bool swapWet = (w0 >> 4) & 1;
+    int16_t xors[4] = {
+        (int16_t)-(int16_t)((w0 >> 1) & 1), // dry left
+        (int16_t)-(int16_t)(w0 & 1),        // dry right
+        (int16_t)-(int16_t)((w0 >> 3) & 1), // wet left
+        (int16_t)-(int16_t)((w0 >> 2) & 1), // wet right
+    };
+    uint32_t dl = (w1 >> 20) & 0xff0;
+    uint32_t dr = (w1 >> 12) & 0xff0;
+    uint32_t wl = (w1 >> 4) & 0xff0;
+    uint32_t wr = (w1 << 4) & 0xff0;
+    if (swapWet) {
+        uint32_t t = wl;
+        wl = wr;
+        wr = t;
     }
-    for (uint16_t k = 0; k < kCount / 2; k++) {
-        Wr(kMain + 4 * k, l[k]);
-        Wr(kMain + 4 * k + 2, r[k]);
-    }
-}
-
-void Warn(const char* what, uint32_t w0, uint32_t w1) {
-    static int shown = 0;
-    if (shown++ < 8) {
-        fprintf(stderr, "[audio] %s: %08x %08x\n", what, (unsigned)w0, (unsigned)w1);
+    for (uint32_t base = 0; base < count; base += 8) {
+        for (uint32_t i = base; i < base + 8; i++) {
+            int32_t in = Rd(dmemi + 2 * i);
+            int16_t l = (int16_t)((in * (int64_t)gEnvValues[0]) >> 16) ^ xors[0];
+            int16_t r = (int16_t)((in * (int64_t)gEnvValues[1]) >> 16) ^ xors[1];
+            int16_t l2 = (int16_t)(((int32_t)l * (int64_t)gEnvValues[2]) >> 16) ^ xors[2];
+            int16_t r2 = (int16_t)(((int32_t)r * (int64_t)gEnvValues[2]) >> 16) ^ xors[3];
+            Wr(dl + 2 * i, Clamp16((int32_t)Rd(dl + 2 * i) + l));
+            Wr(dr + 2 * i, Clamp16((int32_t)Rd(dr + 2 * i) + r));
+            Wr(wl + 2 * i, Clamp16((int32_t)Rd(wl + 2 * i) + l2));
+            Wr(wr + 2 * i, Clamp16((int32_t)Rd(wr + 2 * i) + r2));
+        }
+        for (int k = 0; k < 3; k++) {
+            gEnvValues[k] = (uint16_t)(gEnvValues[k] + gEnvSteps[k]);
+        }
     }
 }
 
@@ -349,123 +399,175 @@ void Warn(const char* what, uint32_t w0, uint32_t w1) {
 
 extern "C" {
 
-// Called by the n_abi.h macros while the list is built: remember the full address of the command's DRAM operand.
+// Called while the list is built: remember the full address of the command's DRAM operand.
 unsigned int Port_AcmdAddr(void* cmd, uintptr_t addr, int kind) {
     std::lock_guard<std::mutex> g(gAddrLock);
     gAddr[cmd] = AddrEntry{ addr, kind };
     return (unsigned int)addr;
 }
 
-// One M_AUDTASK: data is the command list, size its length in bytes.
+// One audio task: data is the command list, size its length in bytes.
 void Port_RunAudioTask(const void* data, uint32_t size) {
-    static const bool skip = getenv("PORT_AUDIO_HLE") != nullptr && atoi(getenv("PORT_AUDIO_HLE")) == 0; // debug
-    if (skip) {
-        return;
-    }
     const uint32_t* list = (const uint32_t*)data;
     uint32_t n = size / 8;
     static uint64_t sTasks = 0;
-    bool trace = Trace() && sTasks < 3;
+    bool trace = TraceFrom() >= 0 && sTasks >= (uint64_t)TraceFrom() && sTasks < (uint64_t)TraceFrom() + 3;
     sTasks++;
     for (uint32_t i = 0; i < n; i++) {
         const void* cmd = list + 2 * i;
         uint32_t w0 = list[2 * i];
         uint32_t w1 = list[2 * i + 1];
-        AddrEntry e{ 0, 0 };
-        uint8_t op = (w0 >> 24) & 0x7f;
+        AddrEntry e{ 0, kNative };
+        uint8_t op = (w0 >> 24) & 0xff;
+        uint8_t flags = (w0 >> 16) & 0xff;
         if (trace) {
             AddrEntry t{ 0, 0 };
             bool has = LookupAddr(cmd, &t);
-            fprintf(stderr, "[acmd] %2u %08x %08x", (unsigned)op, (unsigned)w0, (unsigned)w1);
+            fprintf(stderr, "[acmd] %02x %08x %08x", (unsigned)op, (unsigned)w0, (unsigned)w1);
             if (has) {
                 fprintf(stderr, "  @%p%s", (void*)t.addr, t.kind ? " be" : "");
             }
             fputc('\n', stderr);
         }
         switch (op) {
-            case 0: // SPNOOP
+            case 0x00: // SPNOOP
                 break;
-            case 1: // ADPCM
+            case 0x01: // ADPCM
                 LookupAddr(cmd, &e);
-                Adpcm(w0, w1, e);
+                Adpcm(flags, e);
                 break;
-            case 2: { // CLEARBUFF
-                uint16_t dmem = (uint16_t)(w0 + kMain);
-                for (uint16_t c = w1 & 0xfff; c != 0; c--) {
-                    gDmem[dmem++ & 0xfff] = 0;
+            case 0x02: { // CLEARBUFF
+                uint32_t dmem = w0 & 0xffff;
+                uint32_t count = ((w1 & 0xffff) + 0xf) & ~0xfu;
+                for (uint32_t c = 0; c < count; c++) {
+                    gDmem[(dmem + c) & 0xfff] = 0;
                 }
                 break;
             }
-            case 3: // ENVMIXER
-                LookupAddr(cmd, &e);
-                EnvMixer(w0, e);
+            case 0x04: { // ADDMIXER
+                uint32_t count = ((w0 >> 16) & 0xff) << 4;
+                uint16_t dmemi = w1 >> 16, dmemo = (uint16_t)w1;
+                for (uint32_t k = 0; k < count / 2; k++) {
+                    Wr(dmemo + 2 * k, Clamp16((int32_t)Rd(dmemo + 2 * k) + Rd(dmemi + 2 * k)));
+                }
                 break;
-            case 4: // LOADBUFF
-                if (LookupAddr(cmd, &e) && e.addr != 0) {
-                    Load((uint16_t)((w0 & 0xfff) + kMain), e, (w0 >> 12) & 0xfff);
+            }
+            case 0x05: // RESAMPLE
+                LookupAddr(cmd, &e);
+                Resample(flags, (uint16_t)w0, e);
+                break;
+            case 0x06: // RESAMPLE_ZOH
+                ResampleZoh((uint16_t)w0, (uint16_t)w1);
+                break;
+            case 0x07: // FILTER
+                LookupAddr(cmd, &e);
+                if (flags > 1) {
+                    gFilterCount = (uint16_t)w0;
+                    gFilterCoefs = e;
+                } else {
+                    Filter(flags, (uint16_t)w0, e);
+                }
+                break;
+            case 0x08: // SETBUFF
+                gIn = (uint16_t)w0;
+                gOut = (uint16_t)(w1 >> 16);
+                gCount = (uint16_t)w1;
+                break;
+            case 0x0A: { // DMEMMOVE
+                uint32_t dmemi = w0 & 0xffff;
+                uint32_t dmemo = w1 >> 16;
+                uint32_t count = ((w1 & 0xffff) + 0xf) & ~0xfu;
+                uint8_t tmp[0x1000];
+                for (uint32_t c = 0; c < count && c < sizeof tmp; c++) {
+                    tmp[c] = gDmem[(dmemi + c) & 0xfff];
+                }
+                for (uint32_t c = 0; c < count && c < sizeof tmp; c++) {
+                    gDmem[(dmemo + c) & 0xfff] = tmp[c];
+                }
+                break;
+            }
+            case 0x0B: // LOADADPCM
+                if (LookupAddr(cmd, &e)) {
+                    uint32_t count = (w0 & 0xffff) / 2;
+                    if (count > 0x100) {
+                        count = 0x100;
+                    }
+                    for (uint32_t k = 0; k < count; k++) {
+                        gTable[k] = DramRd(e, k);
+                    }
+                }
+                break;
+            case 0x0C: // MIXER
+                Mix(((w0 >> 16) & 0xff) << 4, (int16_t)w0, (uint16_t)(w1 >> 16), (uint16_t)w1);
+                break;
+            case 0x0D: { // INTERLEAVE: count bytes of each channel
+                uint32_t count = ((w0 >> 16) & 0xff) << 4;
+                uint32_t dmemo = w0 & 0xffff;
+                uint32_t left = w1 >> 16, right = w1 & 0xffff;
+                static int16_t l[0x800], r[0x800];
+                uint32_t samples = count / 2;
+                for (uint32_t k = 0; k < samples; k++) {
+                    l[k] = Rd(left + 2 * k);
+                    r[k] = Rd(right + 2 * k);
+                }
+                for (uint32_t k = 0; k < samples; k++) {
+                    Wr(dmemo + 4 * k, l[k]);
+                    Wr(dmemo + 4 * k + 2, r[k]);
+                }
+                break;
+            }
+            case 0x0E: { // HILOGAIN: gain Q4.4
+                uint8_t gain = flags;
+                uint32_t count = w0 & 0xffff;
+                uint32_t dmem = w1 >> 16;
+                for (uint32_t k = 0; k < count / 2; k++) {
+                    Wr(dmem + 2 * k, Clamp16(((int32_t)Rd(dmem + 2 * k) * gain) >> 4));
+                }
+                break;
+            }
+            case 0x0F: // SETLOOP
+                if (!LookupAddr(cmd, &gLoop)) {
+                    gLoop = AddrEntry{ 0, kBe };
+                }
+                break;
+            case 0x11: { // INTERL: every other sample
+                uint32_t count = w0 & 0xffff;
+                uint32_t dmemi = w1 >> 16, dmemo = w1 & 0xffff;
+                for (uint32_t k = 0; k < count; k++) {
+                    Wr(dmemo + 2 * k, Rd(dmemi + 4 * k));
+                }
+                break;
+            }
+            case 0x12: // ENVSETUP1
+                gEnvValues[2] = (uint16_t)((w0 >> 8) & 0xff00);
+                gEnvSteps[2] = (uint16_t)w0;
+                gEnvSteps[0] = (uint16_t)(w1 >> 16);
+                gEnvSteps[1] = (uint16_t)w1;
+                break;
+            case 0x13: // ENVMIXER
+                EnvMixer(w0, w1);
+                break;
+            case 0x14: // LOADBUFF
+                if (LookupAddr(cmd, &e)) {
+                    Load((uint16_t)w0, e, ((w0 >> 16) & 0xff) << 4);
                 } else {
                     Warn("LOADBUFF without address", w0, w1);
                 }
                 break;
-            case 5: // RESAMPLE
-                LookupAddr(cmd, &e);
-                Resample(w1, e);
-                break;
-            case 6: // SAVEBUFF
-                if (LookupAddr(cmd, &e) && e.addr != 0) {
-                    Save((uint16_t)((w0 & 0xfff) + kMain), e, (w0 >> 12) & 0xfff);
+            case 0x15: // SAVEBUFF
+                if (LookupAddr(cmd, &e)) {
+                    Save((uint16_t)w0, e, ((w0 >> 16) & 0xff) << 4);
                 } else {
                     Warn("SAVEBUFF without address", w0, w1);
                 }
                 break;
-            case 9: { // SETVOL
-                uint8_t flags = (w0 >> 16) & 0xff;
-                if (flags & kVol) {
-                    if (flags & kLeft) {
-                        gVol[0] = (int16_t)w0;
-                        gDry = (int16_t)(w1 >> 16);
-                        gWet = (int16_t)w1;
-                    } else {
-                        gTarget[1] = (int16_t)w0;
-                        gRate[1] = (int32_t)w1;
-                    }
-                } else {
-                    gTarget[0] = (int16_t)w0;
-                    gRate[0] = (int32_t)w1;
-                }
+            case 0x16: // ENVSETUP2
+                gEnvValues[0] = (uint16_t)(w1 >> 16);
+                gEnvValues[1] = (uint16_t)w1;
                 break;
-            }
-            case 10: { // DMEMMOVE
-                uint16_t dmemi = (uint16_t)(w0 + kMain);
-                uint16_t dmemo = (uint16_t)((w1 >> 16) + kMain);
-                uint16_t count = (uint16_t)(((w1 & 0xffff) + 3) & ~3);
-                for (; count != 0; count--) {
-                    gDmem[dmemo++ & 0xfff] = gDmem[dmemi++ & 0xfff];
-                }
-                break;
-            }
-            case 11: // LOADADPCM
-                if (LookupAddr(cmd, &e) && e.addr != 0) {
-                    uint32_t count = (w0 & 0xffff) >> 1;
-                    if (count > 0x100) {
-                        count = 0x100;
-                    }
-                    memcpy(gTable, (const void*)e.addr, count * 2);
-                }
-                break;
-            case 12: // MIXER
-                Mix(w0, w1);
-                break;
-            case 13: // INTERLEAVE
-                Interleave();
-                break;
-            case 14: // jumps into SETVOL (see the top of the file)
-                gRate[1] = (int32_t)(((uint32_t)gRate[1] & ~0xffffu) | (w1 & 0xffff));
-                break;
-            case 15: // SETLOOP
-                if (LookupAddr(cmd, &e)) {
-                    gLoop = e.addr;
-                }
+            case 0x17: // S8DEC
+                LookupAddr(cmd, &e);
+                S8Dec(flags, e);
                 break;
             default:
                 Warn("unknown audio command", w0, w1);

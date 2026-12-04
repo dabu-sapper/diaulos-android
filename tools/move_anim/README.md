@@ -31,12 +31,15 @@ ares to reach the battle plus about 2 minutes per move, and less for the port. `
 
 ## What it does
 
-- Route: `tools/screen_diff/routes/free_battle.route`'s input to the first command menu (1P: Arbok, COM: Alakazam,
-  Rental Only), then per move: A (Battle), the move's C button, a sync point at "<user> used <move>!", a picture every
-  15 frames for 540 frames, then a sync point at the next command menu.
+- Route: `tools/screen_diff/routes/free_battle.route`'s input to the battle's start (1P: Arbok, COM: Alakazam,
+  Rental Only), then per move: a sync point at the command menu (the first one too, so that both games show the menu
+  and its idle camera shots for the same time: their cycle carries over into the next turns' cameras), A (Battle) and
+  the move's C button 120 frames later, a sync point at "<user> used <move>!", and a picture every 15 frames for 540
+  frames.
 - Hooks (same rules in `src/port/xcheck.c` and `tools/ares_ref/ares_ref.cpp`): every 1P Pokémon gets the batch's four
-  moves and every COM Pokémon only Splash; the battle's random seed is fixed, and guRandom and the camera LCG restart
-  at each move, so particles and camera choices match.
+  moves and every COM Pokémon only Splash; every move hits (`@hit`: the hit check's accuracy roll counts as 0, so a
+  move still fails only for its own reasons, such as Dream Eater on an awake target); the battle's random seed is
+  fixed, and guRandom and the camera LCG restart at each move, so particles and camera choices match.
 - Moves that would derail the next turns (charging, recharge, switching, self-KO, multi-turn locks) go last in their
   batch; charging moves get a second capture (`_hit`) for the attack turn.
 
@@ -53,6 +56,9 @@ ares to reach the battle plus about 2 minutes per move, and less for the port. `
 - Two ares runs of the same batch drew the same random numbers and reached the sync points at the same frames; 1702
   of 1728 ares frames were identical and 26 differed (score up to 12). A score that low on a single picture can be
   ares's own run-to-run noise: look for differences that last over several pictures.
+- `tools/move_anim/sheets.py <out> <dest>` turns a report into one contact sheet per move (`<dest>/<id>_<NAME>.jpg`:
+  the port | ares | difference pictures every 45 frames, each labelled with its frame and score) and `<dest>/summary.md`
+  (each move's worst picture and its scores by frame, and the runs' sync lines). This is what a per-type review reads.
 - Pictures shown to Julius: always the RGB diff method of the handoff (`compare.py`'s `cmp/<batch>__<label>.png`:
   port | ares | difference, red where they differ), never a lone port or ares screenshot, unless the port side
   could not run at all.

@@ -3,7 +3,7 @@
 #include "47580.h"
 
 
-extern void func_8AF00504(s32);
+// PORT: func_8AF00504 is declared in fragment44.h
 void func_8AF07160(void) {
     func_8AF00504(27);
 }
