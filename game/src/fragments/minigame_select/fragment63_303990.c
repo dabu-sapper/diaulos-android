@@ -658,7 +658,7 @@ s32 func_87E01424(s32 arg0, u8 *arg1) { // PORT: arg1 is the session record (was
     main_pool_push_state(0x4D475345); // 'MGSE'
     func_80055948(3);
     func_80027EE0(0xFFF);
-    func_80035700(osGetTime());
+    func_80035700(Port_XcheckOsGetCount(4, "func_87E01424", (u32)osGetTime())); // PORT: mini-game cross-check (xcheck.c)
     // FAKE: both pointer assignments share one source line; diff score 30 without it.
     ptr = (u8 *)D_800CE060, end = (u8 *)&D_800CE060[4]; // PORT: host ControllerState stride, stop at the array end (D_800CE100 is not adjacent on the host)
     do {
