@@ -220,7 +220,7 @@ extern void func_87F01F34(u8 *);
 extern void func_87F00030(void);
 // PORT: func_87F0252C is declared in port_types.h
 // PORT: func_87F024F4 is declared in port_types.h
-extern void func_87F03BB0(void *, s32);
+extern void func_87F03BB0(struct MinigameFxPool *, s32);
 extern Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 extern ColorAdjustment func_87F0AD50(void *, s32, s32); // PORT: returns the struct (was its hidden result pointer)
 extern void *func_8004E018(void *, s32, s32, ColorAdjustment);
@@ -234,7 +234,8 @@ extern u8 D_86A0F184[], D_86A0D4F8[], D_86A0D52C[];
 extern s32 D_86A0FD0C, D_86A0FD10, D_86A0FD14, D_86A0FD18, D_86A0FD1C, D_86A0FD20, D_86A0FD24, D_86A0FD28, D_86A0FD2C, D_86A0FD30;
 extern u8 D_86A0F880[], D_86A0F898[], D_86A0F9B0[], D_86A0F9C8[], D_86A0FB58[], D_86A0FB70[];
 extern Fragment60Model D_86A0FD38;
-extern u8 D_86A111A8[], D_86A1AAE8[], D_86A2DD58[], D_86A40FB8[], D_86A10508[], D_86A0F8C8[], D_86A10B50[], D_86A41460[];
+extern u8 D_86A111A8[], D_86A1AAE8[], D_86A2DD58[], D_86A40FB8[], D_86A10508[], D_86A0F8C8[], D_86A10B50[];
+extern struct MinigameFxPool D_86A41460; // PORT: effect pool (func_87F03BB0), host-sized
 extern u8 D_86A0F8B0[], D_86A0FEB8[];
 extern u8 D_86A11190, D_86A1AAD0, D_86A2DD40, D_86A40FA0;
 #define MDL2 ((Fragment60Model *)&D_86A42D70)
@@ -340,7 +341,7 @@ void func_86A004B4(void) {
     func_87F024F4(&D_86A40FA0, D_86A40FB8, 3);
     GeoNode_CreateContainer(0, (void *)D_86A0F8C8);
     func_87F0252C(D_86A0F8C8, &D_86A10B38, D_86A10B50, 4);
-    func_87F03BB0(D_86A41460, 0x63);
+    func_87F03BB0(&D_86A41460, 0x63);
     func_8004C8C0(0x17D);
     func_8004C8C0(0x17C);
     func_8004C8C0(0x1B2);

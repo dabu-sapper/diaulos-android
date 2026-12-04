@@ -233,7 +233,7 @@ extern ColorAdjustment func_87F0AD50(s32, s32, s32);
 extern void *func_8004E018(void *, s32, s32, ColorAdjustment); // PORT: void * where the definition takes a pointer
 // PORT: func_8003F018 is declared in port_types.h
 extern void func_80037E3C(u8 *, void *, void *); // PORT: void * where the definition takes a pointer
-extern void func_87F03BB0(void *, s32);
+extern void func_87F03BB0(struct MinigameFxPool *, s32);
 extern void func_87F029B8(void *, s32);
 extern void func_86B0B608(s32);
 extern void func_87F00688(void);
@@ -248,7 +248,8 @@ extern s32 D_86B180F8[], D_86B18108[], D_86B18150[], D_86B18178, D_86B181A8[], D
 extern S1_GraphNode D_86B0E070; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
 extern u8 D_86B17F30, D_86B17F48;
 extern u8 D_86B16DA0[], D_86B17340[], D_86B17364[];
-extern u8 D_86B0E1A8, D_86B0E1C0, D_86B0E7F8, D_86B0E810, D_86B178E8;
+extern u8 D_86B0E1A8, D_86B0E1C0, D_86B0E7F8, D_86B0E810;
+extern struct MinigameFxPool D_86B178E8; // PORT: effect pool (func_87F03BB0), host-sized
 extern s32 func_86B023FC();
 extern s32 func_86B03228();
 // PORT: func_8003F03C is declared in port_types.h
@@ -935,7 +936,7 @@ extern void ModelAnim_SetAnimation(void *, s32);
 extern s32 ModelAnim_IsFinished(void *);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern s32 func_8003EC54(s32 *);
-extern void func_8002781C(u16 resource_id, u8 mode, ...);
+extern void func_8002781C(u16 resource_id, u8 mode, void *resource); // PORT: as defined in src/27590.c (was variadic)
 #define SPEED_CALC(m, k1, k2, k3, k4, k5, k6, k7) \
     ModelAnim_SetSpeed(m, (s32)(81920.0f * sqrtf((*(f32 *)(D_86B17A78 + idx * 8 + 0x14) - *(f32 *)(D_86B17A78 + idx * 8 + 0x98)) * (*(f32 *)(D_86B17A78 + idx * 8 + 0x14) - *(f32 *)(D_86B17A78 + idx * 8 + 0x98)) + (*(f32 *)(D_86B17A78 + idx * 8 + 0x18) - *(f32 *)(D_86B17A78 + idx * 8 + 0x9C)) * (*(f32 *)(D_86B17A78 + idx * 8 + 0x18) - *(f32 *)(D_86B17A78 + idx * 8 + 0x9C))) \
         / sqrtf((130.0f * (__cosf(0.016f) - __cosf(0.0f))) * (130.0f * (__cosf(0.016f) - __cosf(0.0f))) + (130.0f * (__sinf(0.016f) - __sinf(0.0f))) * (130.0f * (__sinf(0.016f) - __sinf(0.0f))))))
@@ -2097,9 +2098,9 @@ extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
-extern void func_8002781C(u16 resource_id, u8 mode, ...);
+extern void func_8002781C(u16 resource_id, u8 mode, void *resource); // PORT: as defined in src/27590.c (was variadic)
 extern s32 func_8003EC54(s32 *);
-extern u8 *func_87F03F38(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
+extern u8 *func_87F03F38(struct MinigameFxPool *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
 
 // Per-player views of the state block at D_86B17A78: p0 = base + i * 4 (s32/f32 arrays),
 // p2 = base + i * 8 (f32 pairs), p3 = base + i * 2 (s16 / u8 pairs).

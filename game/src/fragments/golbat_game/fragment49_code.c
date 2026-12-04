@@ -2701,7 +2701,7 @@ extern void func_87F024CC(void);
 extern void func_87F029B8(void *, s32);
 extern void func_87F02CB0(MinigameTwinklePool *, s32);
 extern void func_87F034F0(void *, void *, s32);
-extern void func_87F03BB0(void *, s32);
+extern void func_87F03BB0(struct MinigameFxPool *, s32);
 extern void func_87F01870(void *);
 extern void func_87F00030(void);
 extern void fragment64_main(s32);
@@ -2764,7 +2764,7 @@ void func_86107A20(void) {
     func_87F0D48C((u8 *)D_8610AD20 + 4, (void *)*(s32 *)((u8 *)D_8610AD20), D_87F119C0);
     func_87F02CB0((MinigameTwinklePool *)((u8 *)(uintptr_t)D_8610AD20 + 0x8FF8), 0x80); // PORT: TODO blob layout
     func_87F034F0(&D_8610ACF0, (u8 *)D_8610AD20 + 0x9018, 0x20);
-    func_87F03BB0((u8 *)D_8610AD20 + 0x903C, 0x40);
+    func_87F03BB0((struct MinigameFxPool *)((u8 *)D_8610AD20 + 0x903C), 0x40) /* PORT: the pool is embedded in the raw state block at N64 offset 0x903C; the host pool is larger than the 0x20 bytes left there (golbat's state blob still needs typing) */;
     func_87F01870((void *)*(s32 *)((u8 *)D_8610AD20));
     func_87F00030();
     fragment64_main(0x19);
