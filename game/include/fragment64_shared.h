@@ -103,6 +103,15 @@ typedef struct {
     s16 unk_0A;
 } Fragment64ModelPosition;
 
+/* PORT: the mini-games' input reader (func_87F0E390 / func_87F0E524), as a host struct: 0xC bytes on the N64, whose
+ * offsets are given. With no player on any port (session byte 0x2182), it counts frames and, past the caller's
+ * limit, presses every button once (0xFFFF). */
+typedef struct MinigameInput {
+    /* 0x0 */ s32 idleFrames;
+    /* 0x4 */ u8 *session;  // byte 0x2182: the ports players hold
+    /* 0x8 */ s8 port;      // the port that pressed, -1 none (func_87F0E650)
+} MinigameInput;
+
 typedef struct {
     void *archives[4];                                // func_8004DC6C(0x5D + i): the UI scripts
     union {
@@ -116,7 +125,7 @@ typedef struct {
     f32 y, velocity;
     s32 wait_frames, elapsed_frames, flags;
     Fragment64MotionState panel;
-    u8 input[12];
+    MinigameInput input; // PORT: 24 bytes on the host (was u8[12]); Fragment64_UpdateBounceAndConfirm writes it
 } Fragment64PanelState;
 
 /* PORT: the pre-game countdown (D_87F11768 = &D_87F11770; func_87F00030 sets it up, func_87F006BC steps it,
@@ -320,14 +329,6 @@ extern S1_GraphNode D_87F15B70[1]; // PORT: a graph container node (GeoNode_Crea
 extern S1_GraphNode D_87F119C0[1]; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
 
 
-/* PORT: the mini-games' input reader (func_87F0E390 / func_87F0E524), as a host struct: 0xC bytes on the N64, whose
- * offsets are given. With no player on any port (session byte 0x2182), it counts frames and, past the caller's
- * limit, presses every button once (0xFFFF). */
-typedef struct MinigameInput {
-    /* 0x0 */ s32 idleFrames;
-    /* 0x4 */ u8 *session;  // byte 0x2182: the ports players hold
-    /* 0x8 */ s8 port;      // the port that pressed, -1 none (func_87F0E650)
-} MinigameInput;
 
 /* The in-game menu of UI script 0x75 (func_87F01F34 builds it, func_87F02104 runs it: three options cycled with up and
  * down, START picks; mini-games call it when START is pressed mid-game). PORT: as a host struct, N64 offsets given
