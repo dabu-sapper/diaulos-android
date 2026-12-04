@@ -37,6 +37,19 @@ GRID_X, GRID_Y = 8, 6
 
 BLUR = 1.0  # see load()
 
+# ares's video output is black in a frame around the picture (N64 pixels left, right, top, bottom): on every screen,
+# menus too, so the VI / overscan and not the game; the port draws to the edges. Scores and difference pictures take
+# that frame from ares on both sides (one pixel wider for the blurred pictures, whose edge the blur spreads).
+VI_BORDER = (4, 4, 1, 3)
+
+
+def unborder(p, a, grow=1):
+    """p with ares's black frame (VI_BORDER) copied from a"""
+    l, r, t, b = (n + grow for n in VI_BORDER)
+    p = p.copy()
+    p[:, :l], p[:, W - r:], p[:t], p[H - b:] = a[:, :l], a[:, W - r:], a[:t], a[H - b:]
+    return p
+
 
 def load(path, blur=True, field=None):
     """The picture at 320x240. With blur, also softened a little (Gaussian, radius BLUR): ares shows the frame through
@@ -181,6 +194,7 @@ def compare_run(run, cmp_dir):
         for f in afiles:
             a = load(os.path.join(ad, f))
             for fld, p in cands:
+                p = unborder(p, a)
                 s = float(np.abs(p - a).mean())
                 if best is None or s < best[0]:
                     best = (s, f, a, fld, p)
@@ -193,7 +207,7 @@ def compare_run(run, cmp_dir):
         lo, hi = int(afiles[0][2:-4]), int(afiles[-1][2:-4])
         if int(af[2:-4]) in (lo, hi) and row["score"] > 2:
             row["hints"].append("best ares frame at the window's edge: timing?")
-        p0, a0 = load(pp, blur=False, field=fld), load(os.path.join(ad, af), blur=False)
+        p0, a0 = load(pp, blur=False, field=fld), load(os.path.join(ad, af), blur=False)  # (p0 as the port drew it)
         img = np.concatenate([p0.astype(np.uint8), a0.astype(np.uint8), heat(p, a)], axis=1)
         out = os.path.join(cmp_dir, "%s__%s.png" % (name, label))
         Image.fromarray(img).resize((img.shape[1] * 2, img.shape[0] * 2), Image.NEAREST).save(out, optimize=True)
@@ -219,7 +233,7 @@ def rescore(rep):
                 panel = panel.filter(ImageFilter.GaussianBlur(BLUR))
             pa.append(np.asarray(panel, dtype=np.int16))
         hints_keep = [h for h in r["hints"] if h.startswith("best ares frame")]
-        r.update(analyse(*pa))
+        r.update(analyse(unborder(pa[0], pa[1]), pa[1]))
         r["hints"] += hints_keep
     return rows
 

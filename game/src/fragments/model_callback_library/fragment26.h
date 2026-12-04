@@ -109,7 +109,8 @@ typedef struct {
 
 typedef struct { s16 first; s16 second; } Func810023ACRangeA;
 
-typedef struct { u8 pad[0x7F]; u8 value; } Func810023ACInputA;
+// PORT: the particle's frame counter (N64 byte 0x7F); was a flat view {pad[0x7F]; value}
+typedef BattleParticle Func810023ACInputA;
 
 typedef struct { u8 r; u8 g; u8 b; u8 a; u8 lod; } DispatchPrim26;
 
@@ -139,13 +140,16 @@ _Static_assert(offsetof(ParticleTextureSettings26, animation) == offsetof(Dispat
 DispatchLayers26 *Port_PdlDecodeLayers(const void *data);
 DispatchTrack26 *Port_PdlDecodeTrack(const void *data);
 
-typedef struct { u8 pad[0x84]; u8 pr; u8 pg; u8 pb; u8 pa; u8 pad88[3]; u8 er; u8 eg; u8 eb; u8 ea; } DispatchObject26;
+// PORT: the particle a part draws for (fragment79's BattleParticle, prim colour at N64 0x84, env at 0x8B); was a flat
+// view with the N64 offsets, which miss the fields on the host, where the particle's leading pointers are wider
+typedef BattleParticle DispatchObject26;
 
 typedef union { s16 packed; struct { s8 red, green, blue; u8 alpha; } color; } ParticleVertexTail26;
 
 typedef struct { s16 xyz[3]; u16 flag; s16 uv[2]; ParticleVertexTail26 tail; } ParticleVertex26;
 
-typedef struct { u8 pad[0x87]; u8 opacity; } ParticleOpacityCopy26;
+// PORT: the particle whose prim alpha (N64 byte 0x87) scales the copied vertices; was a flat view {pad[0x87]; opacity}
+typedef BattleParticle ParticleOpacityCopy26;
 
 typedef struct { s16 pad; s16 count; ParticleVertex26 *source; ParticleOpacityCopy26 *object; } ParticleCopyShort26;
 

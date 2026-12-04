@@ -28,6 +28,11 @@ and header lines:
                        usually ahead of ares after a load (it loads faster, e.g. the P-OS "NOW LOADING" screen), so
                        tools/screen_diff/compare.py compares the port picture with each of these and keeps the closest;
                        the offset it picked is reported (timing, not rendering)
+  @ares_delay <n>      centre ares's window n frames after each checkpoint (default 0). The N64 shows what the game
+                       decided 3-4 VI frames later than the port does (its display list is drawn and swapped in over
+                       the next frames; the port draws it at once), and the port's battle loads finish a game frame
+                       sooner, so after a battle sync point ares's picture of the same moment comes about 6-9 frames
+                       later (tools/move_anim uses 4 with a wider window)
   @boot_offset <n>     port frame = ares frame + n for checkpoints before the first press (default -165: the port
                        skips the N64's boot and runs the intro a few percent fast, so it is that far ahead of ares
                        until the first input; presses happen on the same frame on both sides, and the game waits for
@@ -40,6 +45,8 @@ and header lines:
   @moves1 <m1>,<m2>,<m3>,<m4>  every Pokémon of 1P gets these moves (Gold/Silver move ids, tools/move_anim/moves.tsv;
                        0 = none) when the battle starts (PORT_XCHECK_MOVES1 / ARES_REF_MOVES1)
   @moves2 <m1>,...     the same for side 2 (the COM): e.g. 150 (Splash) so that only 1P's moves animate
+  @hit                 every move hits: the hit check's accuracy roll counts as 0 on both sides (PORT_XCHECK_HIT /
+                       ARES_REF_HIT; the roll is still drawn, so the random numbers after it stay the same)
 # starts a comment.
 
 The port runs hidden at 640x480 (PORT_RESOLUTION=2x, 4:3; SCREEN_DIFF_PORT_RESOLUTION overrides it), lockstep at full
@@ -59,7 +66,7 @@ BUTTONS = {"A": 0x8000, "B": 0x4000, "Z": 0x2000, "START": 0x1000, "UP": 0x0800,
 
 def parse_route(path):
     """-> dict(presses=[(frame, spec, hold)], shots=[(frame, label)], end, sram, gb, window)"""
-    r = dict(presses=[], shots=[], sram=None, gb=None, gbsav=None, window=(12, 120), boot_offset=-165, rng=None, syncs=[], moves=[None, None], sticks=[])
+    r = dict(presses=[], shots=[], sram=None, gb=None, gbsav=None, window=(12, 120), ares_delay=0, boot_offset=-165, rng=None, syncs=[], moves=[None, None], hit=False, sticks=[])
     frame = 0
     for raw in open(path, encoding="utf-8"):
         line = raw.split("#", 1)[0].strip()
@@ -78,10 +85,14 @@ def parse_route(path):
                 r["gbsav"] = "GB_SAV_" + r["gb"] + ("_" + sv.strip() if sv.strip() else "")
             elif key == "window":
                 r["window"] = tuple(int(v) for v in val.split())
+            elif key == "ares_delay":
+                r["ares_delay"] = int(val)
             elif key == "boot_offset":
                 r["boot_offset"] = int(val)
             elif key == "rng":
                 r["rng"] = str(int(val, 0))
+            elif key == "hit":
+                r["hit"] = True
             elif key in ("moves1", "moves2"):
                 r["moves"][int(key[-1]) - 1] = ",".join(str(int(v, 0)) for v in val.replace(" ", "").split(","))
             else:
@@ -117,7 +128,7 @@ def parse_route(path):
                 mask(tok)
                 r["presses"].append((frame, tok.upper(), 6))
                 frame += 7
-    r["end"] = frame + r["window"][1] + 2
+    r["end"] = frame + r["ares_delay"] + r["window"][1] + 2
     first = r["presses"][0][0] if r["presses"] else None
     r["port_shots"] = [(f + r["boot_offset"] if first is None or f <= first else f, l) for f, l in r["shots"]]
     return r
@@ -202,6 +213,8 @@ def run_port(r, out, extra_env):
         env["PORT_XCHECK_RNG"] = r["rng"]
     if r["rng"] or any(r["moves"]):
         env["PORT_XCHECK"] = os.path.join(out, "port_rng.txt")
+    if r["hit"]:
+        env["PORT_XCHECK_HIT"] = "1"
     for side, moves in enumerate(r["moves"]):
         if moves:
             env["PORT_XCHECK_MOVES%d" % (side + 1)] = moves
@@ -241,7 +254,8 @@ def run_ares(r, out):
     for f, label in r["shots"]:
         d = os.path.join(adir, label)
         os.makedirs(d)
-        lines.append("window %d %d %s\n" % (max(1, f + 1 - w[0]), f + 1 + w[1], d))
+        c = f + 1 + r["ares_delay"]
+        lines.append("window %d %d %s\n" % (max(1, c - w[0]), c + w[1], d))
     for f, event in r["syncs"]:
         lines.append("sync %d %s\n" % (f + 1, event))
     lines.append("end %d\n" % (r["end"] + 1))
@@ -263,6 +277,8 @@ def run_ares(r, out):
         env["ARES_REF_XCHECK_RNG"] = r["rng"]
     if r["rng"] or any(r["moves"]):
         env["ARES_REF_XCHECK"] = os.path.join(out, "ares_rng.txt")
+    if r["hit"]:
+        env["ARES_REF_HIT"] = "1"
     for side, moves in enumerate(r["moves"]):
         if moves:
             env["ARES_REF_MOVES%d" % (side + 1)] = moves
@@ -302,7 +318,7 @@ def main():
     r = parse_route(route)
     if "--window" in flags:
         r["window"] = tuple(int(v) for v in flags[flags.index("--window") + 1].split(","))
-        r["end"] = max([f for f, _ in r["shots"]] + [f + h for f, _, h in r["presses"]]) + r["window"][1] + 2
+        r["end"] = max([f for f, _ in r["shots"]] + [f + h for f, _, h in r["presses"]]) + r["ares_delay"] + r["window"][1] + 2
     extra = {}
     for i, f in enumerate(flags):
         if f == "--port-env":

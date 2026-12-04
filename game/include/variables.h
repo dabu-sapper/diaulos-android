@@ -256,7 +256,7 @@ extern void* D_8008FC18;
 extern void* D_8008FC1C;
 extern u8 D_8008FC20[];
 extern u8 D_8008FC90[];
-extern s32 D_80090090;
+extern struct AudioTask *D_80090090; // the task Audio_BuildSchedulerTask got from the sound driver
 extern u8 D_80090094;
 extern s32 D_80090098;
 extern u8 D_8009009C;
@@ -509,10 +509,7 @@ extern s32 D_800D1214;
 extern u8 D_800D1218;
 extern u32 D_800D121C;
 extern s32 D_800D1300;
-extern u8 D_800D1378;
-extern u8 D_800D1930[];
-extern u8 D_800D1940[];
-extern u8 D_800D1980[];
+extern s8 *D_800D1378[16]; // the script-load completion flags (MM sScriptLoadDonePointers)
 // PORT: D_800D1B7C is D_800D1B78[1] (an N64 alias, never written on the host)
 extern u32 D_800D2638;
 extern u8 D_800D2651;

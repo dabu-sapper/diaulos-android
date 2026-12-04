@@ -1616,7 +1616,8 @@ void func_841284A4(void) {
     if (func_841283FC() != 0 || (D_84195208[D_841951BC][0x10] & 1) || D_841951C3 == 0x11 || D_84187020 != 0) return;
     func_84128438();
     if (func_80063660(D_841951C6) == 0x4D) { value = func_80063690(D_841951C6); if (D_841951C4 >= value) D_841951C4 -= value; else D_841951C4 = 0; }
-    if (D_841951C4 != 0xFF && func_84125080() >= D_841951C4) func_84128298();
+    // PORT: the accuracy roll goes through the cross-check hook (PORT_XCHECK_HIT: every move hits; ares_ref's ARES_REF_HIT)
+    if (D_841951C4 != 0xFF && Port_XcheckAccuracyRoll(func_84125080()) >= D_841951C4) func_84128298();
 }
 
 void BattleCommand_008(void) {
