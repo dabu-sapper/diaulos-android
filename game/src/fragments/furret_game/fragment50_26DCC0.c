@@ -64,7 +64,7 @@ void SceneModels_CreatePairs(void) {
             item->model.unk_030.y = 0.08f;
             item->model.unk_030.x = 0.08f;
             item->model.unk_024.y -= 7.0f;
-            item->data = index;
+            item->dataIndex = index;
         }
         item = func_87F025B8(&FURRET_HOST->pool3, 0);
         if (item != 0) {
