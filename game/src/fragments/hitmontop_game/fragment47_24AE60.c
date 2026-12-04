@@ -1068,7 +1068,7 @@ void func_86006964(u8 *state) {
                 active++;
                 ((Fragment47Mode4Flags *)((u8 *)state + 0x75C0))->bit_27 =
                     ((Fragment47Mode4Flags *)((u8 *)state + 0x75C0))->bit_27 ||
-                    (*(s16 *)(player + 0x17B4) == 9);
+                    (F47P(player)->anim.animation == 9); // PORT: N64 +0x17B4 = anim player (+0x17A0) animation
             }
         }
         if (active <= 0) {
@@ -1084,8 +1084,8 @@ void func_86006964(u8 *state) {
             func_8600688C((u8 *)state);
             for (i = 0; i != 4; i++) {
                 player = (u8 *)state + i * 6552;
-                if ((*(s32 *)(player + 0x1828) == 4) && (*(s32 *)(player + 0x17A4) == 0)) {
-                    func_87C01E30(player + 0x17A0, D_8600D7F0, 1);
+                if ((*(s32 *)(player + 0x1828) == 4) && (F47P(player)->anim.sequence == NULL)) { // PORT: N64 +0x17A0 is the host anim player
+                    func_87C01E30(&F47P(player)->anim, D_8600D7F0, 1);
                 }
             }
         }
@@ -1238,7 +1238,7 @@ void func_86006F20(u8 *arg0) {
             for (i = 0; i < 4; i++) {
                 alpha = -1.0f;
                 vec = D_8600D2C0;
-                if ((*(s32 *)(arg0 + i * 0x1998 + 0x1828) == 4U && *(s32 *)(arg0 + i * 0x1998 + 0x17A4) == 0) ||
+                if ((*(s32 *)(arg0 + i * 0x1998 + 0x1828) == 4U && F47P(arg0 + i * 0x1998)->anim.sequence == NULL) ||
                     (*(s32 *)(arg0 + i * 0x1998 + 0x1828) == 3 && *(f64 *)(arg0 + i * 0x1998 + 0x17F0) > 0.0)) {
                     alpha = func_87C039D4(arg0 + 0x8150, func_87C007B0((f32 *)&pos, arg0 + i * 0x1998), (f32 *)&vec);
                 }
@@ -1459,7 +1459,7 @@ void func_860076EC(u8 *arg0) {
         }
     }
     for (j = 0; j < n; j++) {
-        *(void **)(list[j] + 0x1894) = (void *)&D_8600D2CC[*(s8 *)(((u8 *)gF47.session) + 0x2181)][*(s32 *)((u8 *)D_8600D800 + (n - 1) * 16 + j * 4)];
+        F47P(list[j])->record = (void *)&D_8600D2CC[*(s8 *)(((u8 *)gF47.session) + 0x2181)][*(s32 *)((u8 *)D_8600D800 + (n - 1) * 16 + j * 4)]; // PORT: the host record pointer (N64 +0x1894; 8 bytes there would overwrite +0x1898)
     }
 }
 /* mkdraft:func_860076EC end */

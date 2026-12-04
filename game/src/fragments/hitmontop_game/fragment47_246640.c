@@ -215,7 +215,7 @@ s32 func_8600062C(u8 *arg0, f32 *arg1, f32 *arg2) {
     Fragment47SteeringVector direction;
     s32 pad; /* FAKE: frame pad; without it the score is 18 */
 
-    override = *(Fragment47SteeringConfig **)(arg0 + 0x1894);
+    override = (Fragment47SteeringConfig *)F47P(arg0)->record; // PORT: host pointer (N64 +0x1894)
     if (override != NULL) {
         config = override;
     } else {
@@ -267,10 +267,10 @@ s32 func_8600062C(u8 *arg0, f32 *arg1, f32 *arg2) {
                                   (config->flags << 5) >> 31);
             if (other == NULL) {
                 other = func_860002A8(arg0, (config->flags << 6) >> 31,
-                                      *(u8 *)((u8 *)config + 0xC) & 1, 0.3f);
+                                      (config->flags << 7) >> 31, 0.3f); // PORT: N64 byte +0xC bit 0 (was a host byte read)
             }
             if (other == NULL) {
-                other = func_860002A8(arg0, (u32)*(u8 *)((u8 *)config + 0xD) >> 7,
+                other = func_860002A8(arg0, (config->flags << 8) >> 31, // PORT: N64 byte +0xD bit 7 (was a host byte read)
                                       (config->flags << 9) >> 31, 0.02f);
             }
         }

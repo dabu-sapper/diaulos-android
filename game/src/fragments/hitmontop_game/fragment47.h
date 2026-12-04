@@ -18,6 +18,9 @@ typedef struct {
     f32 speed;
     u32 flags;
 } Fragment47SteeringConfig;
+// PORT: the COM steering configs by difficulty and rank (func_860076EC); declared u8[4][4][16] they were lifted as
+// raw big-endian bytes, so every COM steered with garbage thresholds, speeds and flags
+extern Fragment47SteeringConfig D_8600D2CC[4][4];
 
 typedef struct Fragment47AnimRecord {
     s16 unk_00;

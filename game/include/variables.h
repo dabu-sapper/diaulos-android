@@ -2677,17 +2677,17 @@ extern s32 D_8600D218[];
 extern s16 D_8600D21A[];
 extern u8* D_8600D234;
 extern u8 D_8600D238[];
-extern u8 D_8600D2CC[4][4][16];
+// PORT: D_8600D2CC (Topsy-Turvy COM steering configs) is declared with its type in fragments/hitmontop_game/fragment47.h
 extern u8 D_8600D490[];
 extern u8 D_8600D498[];
 extern u8 D_8600D4A0[];
 extern u8 D_8600D4A8[];
 extern u8 D_8600D4AC[];
 extern u8 D_8600D4C0[];
-extern u8 D_8600D720[];
+extern f64 D_8600D720[8]; // PORT: Topsy-Turvy outer floor plane (normal 0,1,0; d 0) copied to state+0x6848; lifted as u8 it was raw big-endian bytes, so knocked-out tops fell forever
 extern s16 D_8600D760[];
-extern u8 D_8600D780[];
-extern u8 D_8600D7F0[];
+extern f64 D_8600D780[8]; // PORT: Topsy-Turvy slope plane for the ambient bodies (func_86009260, 0x40 per plane); splat cut it at D_8600D78C/D_8600D798
+extern s16 D_8600D7F0[8]; // PORT: Topsy-Turvy anim sequence (s16 entries, func_87C01E30)
 extern s32 D_8600D800[];
 extern f64 D_8600D840;
 extern f64 D_8600D848;
