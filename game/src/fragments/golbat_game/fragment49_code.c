@@ -2658,7 +2658,8 @@ void func_86107360(void) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK func_87F04314(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
+extern s32 func_87F04314(s16 bank, s8 labelColumn, s8 labelRow, const char *label, s8 column, s8 row, s8 kind, s8 width,
+                  s8 decimals, void *value, void *min, void *max); // PORT: as defined (the value pointers were s32)
 M2C_UNK func_87F0455C();                            /* extern */
 
 void func_861075DC(void) {

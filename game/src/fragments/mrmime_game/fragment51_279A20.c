@@ -5,7 +5,7 @@
 #include "controller.h"
 
 
-extern void func_87F04314(s32, s32, s32, void *, s32, s32, s32, s32, s32, void *, void *, void *);
+// PORT: func_87F04314 is declared in fragment64_shared.h
 void func_86303C00(Fragment51Vec3 *arg0) {
     ((Fragment51SettingsState *)D_863075D8)->ballSpeed = 4.0f;
     ((Fragment51SettingsState *)D_863075D8)->smashDecay = 1.0f;

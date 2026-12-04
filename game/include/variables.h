@@ -942,17 +942,17 @@ extern Gfx D_8220DA20[];
 extern s16 D_8220DA40;
 extern void* D_8220DA44[];
 extern s16 D_8220DA5A[];
-extern u8 D_8220DA6C[];
+extern s16 D_8220DA6C[][2]; // PORT: s16 x, y screen positions (was u8: lifted unswapped, the parts sat at garbage positions)
 extern s16 D_8220DA80[];
 extern s16 D_8220DA94;
 extern void* D_8220DA98[];
 extern s16 D_8220DAAA[];
-extern u8 D_8220DAB8[];
+extern s16 D_8220DAB8[][2]; // PORT: s16 x, y (was u8)
 extern s16 D_8220DAC8[][2];
 extern s16 D_8220DAD8;
 extern void* D_8220DADC[];
 extern s16 D_8220DAEE[];
-extern u8 D_8220DAFC[];
+extern s16 D_8220DAFC[][2]; // PORT: s16 x, y (was u8)
 extern s16 D_8220DB0C[][2];
 extern u8 D_8220DB1C[];
 extern struct unk_func_800505AC D_8220DB8C; // PORT: an image animation key list (4F800.h), lifted with its pointer
@@ -970,7 +970,7 @@ extern void* D_8220DED8[];
 extern s32 D_8220DEE0[][2];
 extern f32 D_8220DEF0;
 extern u8 D_8220DEF8[];
-extern Gfx D_8220E010;
+extern Gfx D_8220E010[]; // PORT: C-owned in fragment17_port_globals.c (the lifter cut it to one command)
 extern f32 D_8220E048;
 extern f32 D_8220E04C;
 extern f32 D_8220E050;
@@ -1021,6 +1021,7 @@ extern u16 D_8220EB82;
 extern s16 D_8220EB84;
 extern void* D_8220EB88;
 extern s32 D_8220EB90;
+extern s32 D_8220EB94; // PORT: C-owned in fragment17_port_globals.c (+0x14 of the D_8220EB80 record)
 extern s16 D_8220EB98;
 extern u8 D_8220EBE0[];
 extern s32 D_8220EC38;
@@ -2887,15 +2888,8 @@ extern f32 D_8630758C;
 extern u8 D_863075C0[];
 extern u8 D_863075E0[];
 extern u8 D_86400000[];
-extern u8 D_864095F8[];
-extern u8 D_86409604[];
-extern u8 D_86409610[];
-extern u8 D_8640961C[];
 extern f32* D_86409628[];
 extern f32 D_86409648[];
-extern u8 D_86409668[];
-extern u8 D_86409688[];
-extern u8 D_864096E8[];
 extern u8 D_86409718[];
 extern u8 D_86409720;
 extern u8 D_86409734[];
@@ -2940,9 +2934,6 @@ extern u8 D_86409C18[];
 extern u8 D_86409C24[];
 extern u8 D_86409C30[];
 extern f32 D_86409C38;
-extern u8 D_86409C88[];
-extern u8 D_86409CA0[];
-extern u8 D_86409CB8[];
 extern u8 D_86500000[];
 extern Vtx D_8650BFC0;
 extern Vtx D_8650BFD0;
@@ -3113,10 +3104,10 @@ extern s32 D_86606B84[];
 extern s32 D_86606BC4[];
 extern s32 D_86607218;
 extern s32 D_8660722C;
-extern struct MinigameFollowFxPool D_86607260;
+extern struct F34F0Pool D_86607260;
 extern s32 D_86607288[4]; // PORT: real size (splat cut it at a sub-label)
-extern struct MinigameFollowFxPool D_86607298;
-extern struct MinigameFollowFxPool D_866072E8;
+extern struct F34F0Pool D_86607298;
+extern struct F34F0Pool D_866072E8;
 extern s32 D_8660731C;
 extern s32 D_86607328;
 extern s32 D_86607378;
@@ -3156,7 +3147,7 @@ extern s32 D_8660AAE4;
 extern f32 D_8660AB18[];
 extern f32 D_8660AB30[];
 extern u8 D_86700000[];
-extern s32 D_8670AB90[];
+extern s32 D_8670AB90[0x1F0]; // PORT: sized to D_8670B350 (splat sub-labels D_8670ABB8.. are part of it)
 extern s32 D_8670B35C;
 extern f32 D_8670B360;
 extern s32 D_8670B364;
@@ -3189,8 +3180,8 @@ extern s32 D_8670B414[][4];
 extern u8* D_8670B464[];
 extern u8* D_8670B4D4[];
 extern u8* D_8670B4E4[];
-extern u8* D_8670B4F4[];
-extern u8 D_8670B5E8[];
+extern u8* D_8670B4F4[0x3D]; // PORT: sized to D_8670B5E8 (sub-label D_8670B5A8)
+extern u8 D_8670B5E8[0x78]; // PORT: sized to D_8670B660 (sub-label D_8670B620)
 extern u8 D_8670B660[];
 extern u8 D_8670B70C[];
 extern u8 D_8670B740[];
@@ -3198,9 +3189,9 @@ extern u8 D_8670B774[];
 extern u8 D_8670B7A8[];
 extern u8 D_8670B7DC[];
 extern f32 D_8670B810[];
-extern Vtx D_8670B850[];
+extern Vtx D_8670B850[16]; // PORT: sized to D_8670B950 (sub-labels D_8670B860..)
 extern u8 D_8670B950[];
-extern u8 D_8670B970[];
+extern u8 D_8670B970[0x34]; // PORT: a geo layout; sized to D_8670B9A4 (sub-label D_8670B980)
 extern u8 D_8670B9A4[];
 extern u8 D_8670B9D8[];
 extern u8 D_8670BA0C[];
@@ -3240,21 +3231,6 @@ extern f32 D_8670C508;
 extern f32 D_8670C50C;
 extern f64 D_8670C550;
 extern f64 D_8670C558;
-extern u8 D_8670C6D0[];
-extern u8 D_8670C6E8[];
-extern u8 D_8670C700[];
-extern u8 D_8670C718[];
-extern u8 D_8670C730[];
-extern u8 D_8670C748[];
-extern u8 D_8670C760[];
-extern u8 D_8670C778[];
-extern u8 D_8670C790[];
-extern u8 D_8670C7A8[];
-extern u8 D_8670C7C0[];
-extern u8 D_8670C7D8[];
-extern u8 D_8670C7F0[];
-extern u8 D_8670C808[];
-extern u8 D_8670C820[];
 extern s32 D_8670C854;
 extern s32 D_8670C858;
 extern f32 D_8670C85C;
@@ -3273,54 +3249,49 @@ extern f32 D_8670C8A0;
 extern f32 D_8670C8A4;
 extern f32 D_8670C8A8;
 extern u8* D_8670C900;
-extern s32 D_8670C958;
+extern Gfx *D_8670C958; // PORT: a pointer (was s32)
 extern void* D_8670C95C;
-extern s32 D_8670C960;
+extern void *D_8670C960; // PORT: a pointer (was s32)
 extern void* D_8670C964;
-extern s32 D_8670C968;
-extern s32 D_8670C96C;
-extern s32 D_8670C970;
+extern void *D_8670C968; // PORT: a pointer (was s32)
+extern Gfx *D_8670C96C; // PORT: a pointer (was s32)
+extern void *D_8670C970; // PORT: a pointer (was s32)
 extern f32 D_8670C974;
 extern void* D_8670C978;
-extern s32 D_8670C97C;
+extern void *D_8670C97C; // PORT: a pointer (was s32)
 extern s32 D_8670C984[4][60][4];
 extern s32 D_8670D888;
-extern u8 D_8670D8B8[];
 extern s32 D_8670D8D8;
-extern u8 D_8670D920[];
-extern u8 D_8670D948[];
-extern u8 D_8670D960[];
-extern u8 D_8670E5C0[];
-extern u8 D_8670E5D8[];
-extern u8 D_8670F868[];
-extern u8 D_8670F880[];
+extern struct F2684State D_8670D948;
+extern struct F2684State D_8670E5C0;
+extern struct F2684State D_8670F868;
 extern u8 D_8670FEB8[];
 extern void* D_8670FEC4;
-extern s32 D_8670FEC8[];
-extern s32 D_8670FED8;
-extern s32 D_8670FEDC;
-extern s32 D_8670FEE0;
-extern s32 D_8670FEE4;
-extern s32 D_8670FEE8;
-extern s32 D_8670FEEC;
-extern s32 D_8670FEF0;
-extern s32 D_8670FEF4;
-extern s32 D_8670FEF8;
-extern s32 D_8670FEFC;
-extern s32 D_8670FF00;
-extern s32 D_8670FF38[];
-extern s32 D_8670FF4C;
-extern s32 D_8670FF50;
+extern void *D_8670FEC8[4]; // PORT: pointers (were s32)
+extern void *D_8670FED8; // PORT: a pointer (was s32)
+extern void *D_8670FEDC; // PORT: a pointer (was s32)
+extern void *D_8670FEE0; // PORT: a pointer (was s32)
+extern void *D_8670FEE4; // PORT: a pointer (was s32)
+extern void *D_8670FEE8; // PORT: a pointer (was s32)
+extern void *D_8670FEEC; // PORT: a pointer (was s32)
+extern void *D_8670FEF0; // PORT: a pointer (was s32)
+extern void *D_8670FEF4; // PORT: a pointer (was s32)
+extern void *D_8670FEF8; // PORT: a pointer (was s32)
+extern void *D_8670FEFC; // PORT: a pointer (was s32)
+extern void *D_8670FF00; // PORT: a pointer (was s32)
+extern void *D_8670FF38[4]; // PORT: pointers (were s32)
+extern void *D_8670FF4C; // PORT: a pointer (was s32)
+extern void *D_8670FF50; // PORT: a pointer (was s32)
 extern void* D_8670FF54;
-extern s32 D_8670FF58;
+extern void *D_8670FF58; // PORT: a pointer (was s32)
 extern f32 D_86710C08[];
 extern s16 D_86710C40[][0xB4];
 extern f32 D_86710C4C;
 extern f32 D_86710C50;
 extern struct MinigameFxPool D_86727C90; // PORT: effect pool (func_87F03BB0), host-sized
-extern u8 D_86727CB0[];
+extern struct F34F0Pool D_86727CB0; // PORT: host-sized pool (func_87F034F0)
 extern s32 D_86727CD8[];
-extern u32 D_86727CE8[];
+extern u32 D_86727CE8[400]; // PORT: real extent (splat cut it at sub-labels): 400 words up to D_86728328
 extern s32 D_86728344[];
 extern u8 D_86728348[];
 extern u8 D_86728358[];
@@ -3442,89 +3413,30 @@ extern void* D_8682F308;
 extern f32 D_8682F30C;
 extern s32 D_8682F310;
 extern u8 D_86900000[];
-extern u8 D_8690E1D0[];
 extern s32 D_8690E264[];
 extern s32 D_8690E2DC[];
-extern u32 D_8690E548;
-extern s32* D_8690E54C;
-extern u32 D_8690E554;
 extern s32 D_8690E8CC[];
 extern s32 D_8690E8EC[];
 extern s32 D_8690E928[];
 extern s32 D_8690E944[];
 extern s32 D_8690E954[];
-extern u8 D_8690E990[];
+extern s32 D_8690E990[];
 extern s32 D_8690EB28[];
 extern f32 D_8690EB3C;
 extern f32 D_8690EB40;
 extern f32 D_8690EB44;
 extern f32 D_8690EB48;
 extern f32 D_8690EB4C[];
-extern u8 D_8690EBA0[];
-extern u8 D_8690EBA6[];
-extern u8 D_8690EBC0[];
-extern u8 D_8690ECD8[];
-extern u8 D_8690EF78[];
 extern s32 D_8690EF94[];
 extern f32 D_8690F8FC;
 extern f64 D_8690F900;
 extern f32 D_8690F908;
 extern f32 D_8690F90C;
 extern f64 D_8690F910;
-extern u8 D_8690F920[];
-extern u8 D_8690F938[];
-extern u8 D_8690F950[];
-extern u8 D_8690F968[];
-extern u8 D_8690F980[];
 extern s32 D_8690F998;
-extern s32 D_8690F9E0;
-extern s32 D_8690F9E4;
-extern u8 D_8690F9E8;
-extern s32 D_8690F9F0;
-extern u8 D_8690FA20[];
-extern s32 D_8690FA40;
-extern u8 D_8690FA88[];
-extern s32 D_8690FAB0;
-extern s32 D_8690FAB8;
-extern s32 D_8690FABC;
-extern s32 D_8690FAC0;
-extern s32 D_8690FAC4;
-extern s32 D_8690FAC8;
-extern s32 D_8690FACC;
-extern s32 D_8690FAD0[];
-extern s32 D_8690FAE0[];
-extern u8 D_8690FAF0[];
-extern u8 D_8690FB08[];
-extern s32 D_8690FC94;
-extern u8 D_8690FC98[];
-extern u8 D_8690FCB0[];
-extern s32 D_8690FE3C;
-extern u8 D_8690FE40[];
-extern u8 D_8690FE58[];
-extern s32 D_8690FFE4;
-extern u8 D_8690FFE8;
-extern u8 D_86910000[];
-extern s32 D_86911290;
-extern s32 D_86911294;
-extern u8 D_86911298;
-extern u8 D_869112B0[];
-extern s32 D_8691143C;
+extern Gfx *D_86911294;
 extern Gfx* D_86911440;
-extern u8 D_86911448[];
-extern u8 D_86911460[];
-extern s32 D_86919020;
-extern s32 D_86919030[];
-extern u8 D_86919040;
-extern u8 D_86919064[];
-extern u8 D_869195E0;
 extern u8 D_86919B80[];
-extern s32 D_86919CF0[];
-extern u8 D_86919D00[];
-extern s32 D_8691A2C4;
-extern u32 D_8691A2E8;
-extern s32 D_8691A2EC;
-extern s32 D_8691A768;
-extern s32 D_8691A778;
 extern u8 D_86A00000[];
 extern s32 D_86A0D4D0;
 extern s32 D_86A0D4D4;
@@ -3533,12 +3445,9 @@ extern f32 D_86A0D4DC;
 extern f32 D_86A0D4E0;
 extern f32 D_86A0D4E4;
 extern f32 D_86A0D4E8;
-extern u8 D_86A0D560[];
-extern u8 D_86A0D570[];
 extern s32 D_86A0D638[][4];
 extern f32 D_86A0D7B8[];
 extern f32 D_86A0D890[];
-extern u8 D_86A0F004[];
 extern f32 D_86A0F154[][3];
 extern f32 D_86A0F278[];
 extern f32 D_86A0F29C[];
@@ -3552,23 +3461,6 @@ extern s32 D_86A0F380[4];
 extern f32 D_86A0F390[7];
 extern s32 D_86A0F8E0;
 extern s32 D_86A0F8E4;
-extern u8 D_86A0F8E8[];
-extern s32 D_86A0F8F0;
-extern u8 D_86A0F920[];
-extern s32 D_86A0F940;
-extern u8 D_86A0F988[];
-extern s32 D_86A0FB54[];
-extern s32 D_86A0FCFC;
-extern s32 D_86A0FD00;
-extern s32 D_86A0FD04;
-extern s32 D_86A0FD08;
-extern u8 D_86A0FEA0;
-extern s32 D_86A104E8;
-extern s32 D_86A104EC;
-extern u8 D_86A104F0;
-extern u8 D_86A10B38;
-extern s32 D_86A11180;
-extern u32 D_86A11184;
 extern u8* D_86A11188;
 extern u16 D_86A2DD30[];
 extern s32 D_86A4149C;
@@ -3576,13 +3468,6 @@ extern s32 D_86A414AC;
 extern s32 D_86A414BC;
 extern s32 D_86A414CC;
 extern u8 D_86A414D0[];
-extern u8 D_86A42D50[];
-extern s32 D_86A42D60[4];
-extern u8 D_86A42D70;
-extern u8 D_86A43310;
-extern u8 D_86A438B0;
-extern u8 D_86A438D4[];
-extern u8 D_86A43E50[];
 extern f32 D_86A443F4[][2];
 extern s32 D_86A44400;
 extern s32 D_86A44414;
@@ -3613,9 +3498,6 @@ extern u8* D_86A46480[4];
 extern u8* D_86A46490[10];
 extern u8* D_86A464B8;
 extern u8* D_86A4650C[7];
-extern u8* D_86A46548;
-extern u8 D_86A46550[];
-extern u8* D_86A46590;
 extern s32 D_86A465B8;
 extern u8 D_86B00000[];
 extern f32 D_86B0D168;
@@ -3978,8 +3860,7 @@ extern f32 D_87F119EC;
 extern s32 D_87F119F0;
 extern s32 D_87F119F4;
 extern s32 D_87F119F8;
-extern u8 D_87F11A00[];
-extern u8 D_87F13BD8[];
+// PORT: D_87F11A00, D_87F13BD8 are declared in fragment64_shared.h (the debug panel's tables, C-owned)
 extern struct MinigameInstructions *D_87F15B88; // PORT: the instructions screen being drawn (was u8 *)
 extern u8* D_87F15B90;
 extern u8 D_87F15B98[];

@@ -19,7 +19,8 @@ The route (tools/screen_diff/routes/*.route) is a list of tokens, counted in VI 
                                                            engine asks for 1P's action, about 100 frames before the
                                                            command menu takes input; move = a
                                                            move's presentation starts ("X used Y!"); anim1 = the
-                                                           same for a move of 1P's Pokémon);
+                                                           same for a move of 1P's Pokémon; seed = a mini-game seeds
+                                                           its random numbers, i.e. it has loaded);
                                                            put it right after the press that leads to the event
 and header lines:
   @sram <file>         start from this Stadium 2 SRAM (32 KiB, N64 byte order; relative to the route file or $DIAULOS_SAVES);
@@ -39,7 +40,7 @@ and header lines:
                        skips the N64's boot and runs the intro a few percent fast, so it is that far ahead of ares
                        until the first input; presses happen on the same frame on both sides, and the game waits for
                        them, which lines the two up again)
-  @rng <seed>          seed the battle's (and Pokémon Quiz's) random numbers alike on both sides (PORT_XCHECK_RNG / ARES_REF_XCHECK_RNG:
+  @rng <seed>          seed the battle's (and Pokémon Quiz's and the mini-games') random numbers alike on both sides (PORT_XCHECK_RNG / ARES_REF_XCHECK_RNG:
                        Battle_InitState's osGetCount seed; guRandom and the LCG func_8003570C restart at each battle
                        and each move's presentation); without it battles differ, since both games time their random
                        numbers with the CPU counter. The seeds drawn go to <out>/port_rng.txt and <out>/ares_rng.txt
@@ -136,7 +137,7 @@ def parse_route(path):
     return r
 
 
-SYNC_EVENTS = ("cmd", "move", "anim1")  # PORT_SYNC events: src/port/xcheck.c (Port_XcheckMoveStart), tools/ares_ref (hooks)
+SYNC_EVENTS = ("cmd", "move", "anim1", "seed")  # PORT_SYNC events: src/port/xcheck.c (Port_XcheckMoveStart), tools/ares_ref (hooks)
 
 
 def pad_of(spec):

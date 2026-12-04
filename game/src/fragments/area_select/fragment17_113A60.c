@@ -9,12 +9,9 @@ extern void func_800503A4(u8 *arg0); // PORT: declaration kept from the port bra
 
 // The fragment loader clears these two-halfword transition-control records.
 //@src/2CA0.c
-static F17TransitionState sTransition105E8;
-static F17TransitionState sTransition105EC;
-/* Transition fade state at D_822105F0: mode, step, current x/y/z/w and the
- * x/y/z/w targets. Local storage (not extern) is what lets as1 share one
- * `lui $at` across the field stores, as the retail object does. */
-static s16 sFade105F0[14];
+/* PORT: the transition records at D_822105E8/D_822105EC and the window fade state at D_822105F0 (mode, step, current
+ * x/y/z/w and the x/y/z/w targets) were static copies here, while func_82206804, func_822040A0 and the node callbacks
+ * use the lifted symbols: the window animation and the "mo_l" flash never reached the screen. All use D_822105xx now. */
 
 // PORT: extern s16 D_822106B4; (now fields of sTransitionRecord, fragment17.h)
 // PORT: extern s16 D_822106CC, D_822106CE; (now fields of sTransitionRecord, fragment17.h)
@@ -28,8 +25,8 @@ void func_822040A0(s16 *arg0) {
     v0[9] = arg0[5];
     v0[10] = arg0[6];
     v0[11] = arg0[7];
-    v0[12] = arg0[6] - arg0[0x14];
-    v0[13] = arg0[7] - arg0[0x15];
+    v0[12] = arg0[6] - ((UiPanelNode *)arg0)->fillWidth; // PORT: typed (was arg0[0x14], the N64 offset 0x28)
+    v0[13] = arg0[7] - ((UiPanelNode *)arg0)->fillHeight; // PORT: typed (was arg0[0x15])
     *(Pair16_b2 *)&D_822105F4 = *(Pair16_b2 *)&v0[8];
     v0[4] = v0[10];
     v0[5] = v0[11];
@@ -41,7 +38,7 @@ void func_82204148(void) {
     s16 step;
     s16 y;
     s32 z;
-    s16 *st = sFade105F0;
+    s16 *st = &D_822105F0; // PORT: the lifted record the other users read (was a separate static copy)
 
     switch (st[0]) {
         case 1:
@@ -169,9 +166,9 @@ void func_82204494(s16 *arg0, UiImageNode *arg1) { // PORT: prototyped; arg1 is 
 /* mkdraft:func_82204744 begin */
 
 void func_82204744(void) {
-    F17TransitionState *state = &sTransition105E8;
+    F17TransitionState *state = (F17TransitionState *)&D_822105E8; // PORT: the record func_82206804 steps (was a separate static copy)
 
-    if (*(s16 *)(D_822105DC + 12) == 0) {
+    if (D_822105E8 == 0) { // PORT: was *(s16 *)(D_822105DC + 12), the word after that 0xC-byte cursor
         state->state = 1;
         state->unk_02 = 0;
         func_800226C0(62);
