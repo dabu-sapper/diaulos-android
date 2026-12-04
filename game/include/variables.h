@@ -2763,7 +2763,7 @@ extern s32 D_8600DE14;
 extern s32 D_8600DE18;
 extern s32 D_8600DE1C;
 extern s32 D_8600DE20;
-extern u8 D_8600DE30[];
+extern u8 D_8600DE30[0x2E0]; // PORT: sized: the tuning table func_8600B610 fills runs to +0x2DC (D_8600DF20, D_8600DFD8 .. are its fields); lifted as 0x16C it left the camera FOV (+0x1A8) unset
 extern f64 D_8600DE38;
 extern f64 D_8600DE40;
 extern f64 D_8600DE48;

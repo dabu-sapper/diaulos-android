@@ -2535,33 +2535,7 @@ LIFT_STORAGE(D_8600DC58, 4);
 LIFT_STORAGE(D_8600DC70, 8);
 LIFT_STORAGE(D_8600DC84, 396);
 LIFT_STORAGE(D_8600DE10, 40);
-LIFT_STORAGE(D_8600DE30, 364);
-extern unsigned char D_8600DE38[];
-extern unsigned char D_8600DE40[];
-extern unsigned char D_8600DE48[];
-extern unsigned char D_8600DE50[];
-extern unsigned char D_8600DE68[];
-extern unsigned char D_8600DE78[];
-extern unsigned char D_8600DE88[];
-extern unsigned char D_8600DEA0[];
-extern unsigned char D_8600DEB0[];
-extern unsigned char D_8600DEB8[];
-extern unsigned char D_8600DEE0[];
-extern unsigned char D_8600DEE8[];
-extern unsigned char D_8600DF20[];
-extern unsigned char D_8600DF28[];
-LIFT_STORAGE(D_8600DFA0, 36);
-LIFT_STORAGE(D_8600DFD8, 240);
-extern unsigned char D_8600DFE0[];
-extern unsigned char D_8600DFF8[];
-extern unsigned char D_8600E018[];
-extern unsigned char D_8600E020[];
-extern unsigned char D_8600E028[];
-extern unsigned char D_8600E038[];
-extern unsigned char D_8600E03C[];
-extern unsigned char D_8600E0A8[];
-LIFT_STORAGE(D_8600E0DC, 8);
-LIFT_STORAGE(D_8600E0E8, 244);
+LIFT_STORAGE(D_8600DE30, 940);
 LIFT_STORAGE(D_8601569C, 4);
 LIFT_STORAGE(D_86019060, 4);
 LIFT_STORAGE(D_86100000, 32);
@@ -12699,33 +12673,7 @@ const LiftSym gLiftSyms[] = {
     { 0x8600DC70, 0x8, 8, 0, 44, 0, 0xDC70, D_8600DC70 }, // D_8600DC70
     { 0x8600DC84, 0x18C, 396, 0, 44, 0, 0xDC84, D_8600DC84 }, // D_8600DC84
     { 0x8600DE10, 0x14, 5, 11, 44, 0, 0xDE10, D_8600DE10 }, // D_8600DE10
-    { 0x8600DE30, 0x8, 8, 0, 44, 0, 0xDE30, D_8600DE30 }, // D_8600DE30
-    { 0x8600DE38, 0x8, 1, 84, 44, 0, 0xDE38, D_8600DE38 }, // D_8600DE38
-    { 0x8600DE40, 0x8, 1, 84, 44, 0, 0xDE40, D_8600DE40 }, // D_8600DE40
-    { 0x8600DE48, 0x8, 1, 84, 44, 0, 0xDE48, D_8600DE48 }, // D_8600DE48
-    { 0x8600DE50, 0x18, 24, 0, 44, 0, 0xDE50, D_8600DE50 }, // D_8600DE50
-    { 0x8600DE68, 0x10, 2, 84, 44, 0, 0xDE68, D_8600DE68 }, // D_8600DE68
-    { 0x8600DE78, 0x10, 2, 84, 44, 0, 0xDE78, D_8600DE78 }, // D_8600DE78
-    { 0x8600DE88, 0x18, 3, 84, 44, 0, 0xDE88, D_8600DE88 }, // D_8600DE88
-    { 0x8600DEA0, 0x10, 16, 0, 44, 0, 0xDEA0, D_8600DEA0 }, // D_8600DEA0
-    { 0x8600DEB0, 0x8, 1, 84, 44, 0, 0xDEB0, D_8600DEB0 }, // D_8600DEB0
-    { 0x8600DEB8, 0x28, 40, 0, 44, 0, 0xDEB8, D_8600DEB8 }, // D_8600DEB8
-    { 0x8600DEE0, 0x8, 1, 84, 44, 0, 0xDEE0, D_8600DEE0 }, // D_8600DEE0
-    { 0x8600DEE8, 0x38, 56, 0, 44, 0, 0xDEE8, D_8600DEE8 }, // D_8600DEE8
-    { 0x8600DF20, 0x8, 1, 84, 44, 0, 0xDF20, D_8600DF20 }, // D_8600DF20
-    { 0x8600DF28, 0x74, 116, 0, 44, 0, 0xDF28, D_8600DF28 }, // D_8600DF28
-    { 0x8600DFA0, 0x24, 36, 0, 44, 0, 0xDFA0, D_8600DFA0 }, // D_8600DFA0
-    { 0x8600DFD8, 0x8, 1, 84, 44, 0, 0xDFD8, D_8600DFD8 }, // D_8600DFD8
-    { 0x8600DFE0, 0x18, 3, 84, 44, 0, 0xDFE0, D_8600DFE0 }, // D_8600DFE0
-    { 0x8600DFF8, 0x20, 32, 0, 44, 0, 0xDFF8, D_8600DFF8 }, // D_8600DFF8
-    { 0x8600E018, 0x8, 1, 84, 44, 0, 0xE018, D_8600E018 }, // D_8600E018
-    { 0x8600E020, 0x8, 1, 84, 44, 0, 0xE020, D_8600E020 }, // D_8600E020
-    { 0x8600E028, 0x10, 2, 84, 44, 0, 0xE028, D_8600E028 }, // D_8600E028
-    { 0x8600E038, 0x4, 1, 6, 44, 0, 0xE038, D_8600E038 }, // D_8600E038
-    { 0x8600E03C, 0x6C, 108, 0, 44, 0, 0xE03C, D_8600E03C }, // D_8600E03C
-    { 0x8600E0A8, 0x20, 4, 84, 44, 0, 0xE0A8, D_8600E0A8 }, // D_8600E0A8
-    { 0x8600E0DC, 0x8, 8, 0, 44, 0, 0xE0DC, D_8600E0DC }, // D_8600E0DC
-    { 0x8600E0E8, 0xF4, 244, 0, 44, 0, 0xE0E8, D_8600E0E8 }, // D_8600E0E8
+    { 0x8600DE30, 0x3AC, 940, 0, 44, 0, 0xDE30, D_8600DE30 }, // D_8600DE30
     { 0x8601569C, 0x4, 1, 6, 44, 1, 0x0, D_8601569C }, // D_8601569C
     { 0x86019060, 0x4, 4, 0, 44, 1, 0x0, D_86019060 }, // D_86019060
     { 0x86100000, 0x20, 32, 0, 46, 0, 0x0, D_86100000 }, // D_86100000
@@ -15690,7 +15638,7 @@ const LiftSym gLiftSyms[] = {
     { 0x8FD02198, 0x110, 272, 0, 86, 0, 0x2198, D_8FD02198 }, // D_8FD02198
     { 0x8FD022A8, 0x3B8, 476, 14, 86, 0, 0x22A8, D_8FD022A8 }, // D_8FD022A8
 };
-const uint32_t gLiftSymCount = 5521;
+const uint32_t gLiftSymCount = 5495;
 
 const LiftImage gLiftImages[] = {
     { "resident", 0x80000400, 0x0 },

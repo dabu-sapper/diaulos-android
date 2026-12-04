@@ -81,21 +81,21 @@ void func_860049B8(Func860049B8Context *arg0, f64 arg1) {
     s32 j;
     s32 k;
     s32 frame;
-    Func860049B8Node *node;
+    S1_unk_D_86002F58_004_000 *node;
 
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) {
             for (k = j + 1; k < 4; k++) {
-                node = &arg0->nodes[i][j][k];
+                node = &gF47.links[i][j][k]; // PORT: the host link nodes (func_8600520C built them in gF47, not at +0x81D0)
                 if (arg0->values[i][j][k] > 0.0f) {
                     frame = 16.0 - ((f64)(arg0->values[i][j][k] * 16.0f) / *(f64 *)(D_8600DE30 + 0x2D0));
                     ModelAnim_SetAnimation(node, 0);
-                    ModelAnim_SetSpeed(node, 0);
-                    ModelAnim_SetFrame(node, frame);
-                    node->flags |= 1;
+                    ModelAnim_SetSpeed((u8 *)node, 0);
+                    ModelAnim_SetFrame((u8 *)node, frame);
+                    node->unk_000.unk_01 |= 1;
                     arg0->values[i][j][k] -= arg1;
                 } else {
-                    node->flags &= ~1;
+                    node->unk_000.unk_01 &= ~1;
                 }
             }
         }
