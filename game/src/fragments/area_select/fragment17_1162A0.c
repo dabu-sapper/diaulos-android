@@ -683,7 +683,7 @@ extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800497E4(s32, s32, s32, s32);
 extern u8 func_80050518(u8);
-extern void func_800495BC(s32, s32, const char *);
+extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 extern void func_800495F8(s32, s32, s32, const char *, ...);
 extern void Font_EnableTwoCycleTexturing(void);
 extern void Font_DisableTwoCycleTexturing(void);

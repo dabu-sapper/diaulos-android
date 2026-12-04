@@ -209,6 +209,7 @@ unsigned int Port_XcheckOsGetCount(int fn, const char* name, unsigned int count)
 void Port_XcheckApplyMoves(uint8_t* const teams[2]);               // before Battle_InitState copies the active rows
 void Port_XcheckMoveStart(int side1);                               // func_841125F4(actor, 2): "<user> used <move>!"
 void Port_XcheckCommandStart(void);                                 // func_84134098(0): 1P's action is asked for
+unsigned int Port_XcheckAccuracyRoll(unsigned int roll);           // the hit check's accuracy roll (PORT_XCHECK_HIT)
 void Port_SyncEvent(const char* name); // tools/screen_diff sync points (os_devices.cpp, PORT_SYNC)
 // Move-animation frame capture and battle boot (Plethron's xcheck.cpp; not ported: always off, src/port/stubs.c)
 int Port_XcheckWantDraw(void);

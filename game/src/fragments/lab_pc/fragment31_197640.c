@@ -260,7 +260,7 @@ extern void func_880006E0();
 extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw); // PORT: as defined in src/47580.c
 extern s32 func_8004D334(s32, s32);
 extern void func_8004D40C();
-extern void func_8004D5B8();
+extern void func_8004D5B8(s32 x, s32 y, s32 alignment, const char *format, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 // PORT: func_8004C874 is declared in port_types.h
 extern s32 Envelope_Advance();
 extern u8 *func_88000308(u8 *, s16);
@@ -997,7 +997,7 @@ extern void func_88002BA0();
 extern void func_8004D27C();
 extern void func_8004D1FC();
 extern void func_8004D40C();
-extern void func_8004D5B8();
+extern void func_8004D5B8(s32 x, s32 y, s32 alignment, const char *format, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_88000FC4();
 extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw); // PORT: as defined in src/47580.c
@@ -1426,7 +1426,7 @@ extern void func_8004D40C(s32);
 
 extern s32 func_80049290(s32,s32,void *);
 
-extern void func_8004D5B8();
+extern void func_8004D5B8(s32 x, s32 y, s32 alignment, const char *format, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 
 extern void func_88000FC4(s32,s32,s32,s32,s32,s32);
 

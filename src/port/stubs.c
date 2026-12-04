@@ -225,12 +225,13 @@ const char* Port_BattleFramePath(int* w, int* h) { (void)w; (void)h; return NULL
 void Port_BattleFrameWritten(void) {}
 int Port_MoveCoverageState(char* buf, int size) { (void)buf; (void)size; return 0; }
 
-// TODO(port): the sound engine is not ported yet (game/src/35D60.c, Audio_ThreadMain). PORT_AUDIO=1 runs it anyway.
+// The sound engine runs unless PORT_AUDIO=0 (a debugging switch: the game then runs without it, its waits on the
+// engine skipped, game/src/35D60.c). Whether it is heard is PORT_SOUND's business (src/port/audio_out.cpp).
 int Port_AudioEnabled(void) {
     static int sEnabled = -1;
     if (sEnabled < 0) {
         const char* v = getenv("PORT_AUDIO");
-        sEnabled = v != NULL && v[0] == '1';
+        sEnabled = !(v != NULL && v[0] == '0');
     }
     return sEnabled;
 }

@@ -1387,7 +1387,7 @@ extern s32 func_80001FF0();
 void func_8410F3E8(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     s16 temp_a0;
     u8 *sp28;
-    s32 sp4C;
+    f32 sp4C[3]; // PORT: the eye target, a Vec3f (was s32: Camera_ComputeEyeFromAngles wrote 12 bytes over the locals)
     f32 sp40[3];
     s32 sp3C;
     s16 sp3A;
@@ -1421,9 +1421,9 @@ void func_8410F3E8(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
             D_841911E8->unk_40 *= 1.3f;
             D_841911E8->unk_3E = sp34 * 0x1555;
         }
-        Camera_ComputeEyeFromAngles((u8 *)&D_841911E8->unk_50, &sp4C, D_841911E8->unk_40, D_841911E8->unk_3C, D_841911E8->unk_3E);
+        Camera_ComputeEyeFromAngles((u8 *)&D_841911E8->unk_50, sp4C, D_841911E8->unk_40, D_841911E8->unk_3C, D_841911E8->unk_3E);
         Vec3f_SetComponentsDuplicate(sp40, arg0->unk_60.eye.x, arg0->unk_60.eye.y, arg0->unk_60.eye.z);
-        func_80037120(sp40, &sp4C, &sp3C, &sp38, &sp3A);
+        func_80037120(sp40, sp4C, &sp3C, &sp38, &sp3A);
         Camera_ComputeEyeFromAngles((u8 *)sp40, &arg0->unk_60.eye, *(f32 *)&sp3C * D_841911E8->unk_44, sp38, (s32)sp3A);
         if (*(f32 *)&sp3C <= 1.75f) {
             D_841911E8->unk_A2 = 1;
@@ -1534,7 +1534,7 @@ extern void func_841203B4(u8 *, f32, f32);
 extern void func_8410E73C(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1);
 void BattleAnim_ModelDispatch_170(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     D_841911E8 = func_8410B330(arg0);
-    func_841203B4(arg0 + 0x2C, 45.0f, 0.02f);
+    func_841203B4((u8 *)&arg0->unk_24.fovy, 45.0f, 0.02f); // PORT: was arg0 + 0x2C, the N64 offset (on a typed pointer)
     func_8410E73C(arg0, arg1);
 }
 
@@ -1766,7 +1766,7 @@ extern void func_841203B4(u8 *, f32, f32);
 extern u8 D_8418393C;
 void func_84110718(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
     D_841911E8 = func_8410B330(arg0);
-    func_841203B4(arg0 + 0x2C, D_841911E8->unk_88, 0.05f);
+    func_841203B4((u8 *)&arg0->unk_24.fovy, D_841911E8->unk_88, 0.05f); // PORT: was arg0 + 0x2C, the N64 offset (on a typed pointer)
     if (func_8411DC80(arg1->unk_61F, (s32 *)&D_8418393C, 8) == 0) {
         func_8410DFC4(arg0, arg1);
     }
