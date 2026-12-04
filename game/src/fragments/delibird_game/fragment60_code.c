@@ -211,10 +211,6 @@ extern void func_87F024CC(void);
 extern void func_87F00030(void);
 // PORT: func_87F0252C is declared in port_types.h
 // PORT: func_87F024F4 is declared in port_types.h
-<<<<<<< HEAD
-=======
-extern void func_87F03BB0(struct MinigameFxPool *, s32);
->>>>>>> origin/port/non-battle-mode-routes
 extern Gfx *func_87F08E3C(void *arg0, s32 arg1);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32AEF0.c
 extern ColorAdjustment func_87F0AD50(void *, s32, s32); // PORT: returns the struct (was its hidden result pointer)
 extern void *func_8004E018(void *, s32, s32, ColorAdjustment);
