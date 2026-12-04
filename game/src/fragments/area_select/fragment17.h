@@ -141,6 +141,8 @@ typedef struct F17ScenePair {
     /* 0x04 */ u8 *unk_04; // PORT: a pointer, func_8004D690(6) (was s32: the main menu backdrop drew from a truncated address)
 } F17ScenePair; // size = 0x8
 
+extern unk_func_80050528 gFragment17ImageCursors[6]; // PORT: D_822105A0..D_822105DC (fragment17_port_globals.c)
+
 typedef struct F17FadeClipRectangle {
     s16 x;
     s16 y;

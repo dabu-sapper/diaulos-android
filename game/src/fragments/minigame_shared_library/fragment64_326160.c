@@ -90,7 +90,7 @@ MinigameModelSlot *func_87F03884(F34F0Pool *arg0, s32 arg1, S1_unk_D_86002F58_00
         model = &object->model;
         func_80037E3C((S1_GraphNode *)&model->unk_000, (S1_func_D_86002F34_000_010)func_87F03730, object);
         func_8003F1DC(model);
-        func_8003F114(model, 0, -1, arg0->geo[arg1 == 1 ? 1 : 0]);
+        func_8003F114(model, 0, -1, arg0->geo[0]); // PORT: both kinds use geo[0] (the decomp read +28 in each case)
         record = object->data;
         model->unk_000.unk_02 |= 0x10;
         record->kind = arg1;
@@ -129,7 +129,7 @@ extern u8 *func_8004CA60(u8 *arg0);// PORT: as defined in game/src/4CC20.c
 
 void func_87F039F0(s32 arg0, s32 arg1) {
     s32 pad[4]; // FAKE: unused frame slots at 0x20-0x2F; texture and list land at 0x1C and 0x18 only because of them; diff score 26 without.
-    s32 texture;
+    u8 *texture; // PORT: a host pointer (was s32)
     u8 *list;
     u8 *entry;
     s32 index;

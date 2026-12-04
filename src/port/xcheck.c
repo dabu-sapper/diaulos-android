@@ -144,7 +144,9 @@ void Port_XcheckMoveStart(int side1) {
 // different states.
 void Port_XcheckFragmentMapped(unsigned int id) {
     Init();
-    if (!g.force || id < 0x50 || id > 0x5B) return;
+    if (id < 0x50 || id > 0x5B) return;
+    Port_SyncEvent("load"); // sync:load in a route: a mini-game's fragment was mapped (it starts loading)
+    if (!g.force) return;
     RestartEffects();
     if (g.out) fprintf(g.out, "G %u\n", id), fflush(g.out);
 }
