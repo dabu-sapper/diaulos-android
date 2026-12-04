@@ -3328,7 +3328,7 @@ extern f32 D_86710C50;
 extern struct MinigameFxPool D_86727C90; // PORT: effect pool (func_87F03BB0), host-sized
 extern struct F34F0Pool D_86727CB0; // PORT: host-sized pool (func_87F034F0)
 extern s32 D_86727CD8[];
-extern u32 D_86727CE8[];
+extern u32 D_86727CE8[400]; // PORT: real extent (splat cut it at sub-labels): 400 words up to D_86728328
 extern s32 D_86728344[];
 extern u8 D_86728348[];
 extern u8 D_86728358[];
