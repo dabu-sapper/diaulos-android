@@ -38,6 +38,11 @@ class CampaignFailure(unittest.TestCase):
             self.assertEqual(json.loads((out / 'failures.json').read_text()),
                              [dict(batch='b00_ember', exit_code=1)])
             self.assertTrue((out / 'report/report.md').exists())
+            sheets = out / 'sheets'
+            subprocess.run([sys.executable, '-I', str(RUNNER.with_name('sheets.py')), str(out), str(sheets)],
+                           check=True, capture_output=True, text=True, timeout=20)
+            self.assertTrue((sheets / '052_EMBER.jpg').exists())
+            self.assertIn('No paired captures available.', (sheets / 'summary.md').read_text())
 
 
 if __name__ == '__main__':
