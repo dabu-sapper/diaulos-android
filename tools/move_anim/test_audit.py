@@ -8,6 +8,29 @@ AUDIT = runpy.run_path(str(Path(__file__).with_name('audit.py')))
 
 
 class Acceptance(unittest.TestCase):
+    def test_transform_requires_copied_species_and_moves(self):
+        before = [24, 3, 3, 144, 0, 0, 0] + [5, 0, 0, 0] + [7] * 7 + [24]
+        target = [63, 24, 24, 150, 0, 0, 0] + [5, 0, 0, 0] + [7] * 7 + [63]
+        encode = lambda row: ','.join(map(str, row))
+        log = {'Q': ['event=execute side=1 move=144 b1=' + encode(before) + ' b2=' + encode(target),
+                     'event=cmd side=1 move=0 b1=' + encode(target) + ' b2=' + encode(target)]}
+        self.assertTrue(AUDIT['effect_observed'](log, 144))
+        log['Q'][-1] = log['Q'][-1].replace('b1=' + encode(target), 'b1=' + encode(before))
+        self.assertFalse(AUDIT['effect_observed'](log, 144))
+
+    def test_called_move_can_finish_at_a_selection_prompt(self):
+        log = {'S': ['event=execute side=1 move=118 p1=24,287,287,0 p2=63,231,231,0',
+                     'event=execute side=1 move=226 p1=24,287,287,0 p2=63,231,231,0'],
+               'V': [(1, 226)]}
+        self.assertTrue(AUDIT['effect_observed'](log, 118))
+        log['S'].insert(1, 'event=cmd side=1 move=0 p1=24,287,287,0 p2=63,231,231,0')
+        self.assertFalse(AUDIT['effect_observed'](log, 118))
+
+    def test_extra_active_battle_state_mismatch_blocks_acceptance(self):
+        port = {'S': ['same'], 'Q': ['different stats']}
+        ares = {'S': ['same'], 'Q': ['original stats']}
+        self.assertEqual(AUDIT['state_evidence'](port, ares), (False, False))
+
     def test_conditional_animation_does_not_prove_success(self):
         log = {'E': [(1, 243)], 'V': [(1, 243)], 'S': [
             'event=execute side=1 move=243 p1=24,287,287,0 p2=63,231,231,0',

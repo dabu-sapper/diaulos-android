@@ -13,6 +13,10 @@ RUNNER = Path(__file__).with_name('move_anim.py')
 
 
 class CampaignFailure(unittest.TestCase):
+    def test_reference_windows_cover_the_gaps_between_checkpoints(self):
+        campaign = runpy.run_path(str(RUNNER))
+        self.assertGreaterEqual(sum(campaign['WINDOW']) + 1, campaign['STEP'])
+
     def test_charging_route_captures_execution_then_attack(self):
         campaign = runpy.run_path(str(RUNNER))
         move = campaign['resolve'](['FLY'], campaign['load_moves']())
@@ -21,7 +25,7 @@ class CampaignFailure(unittest.TestCase):
             route.write_text(''.join(campaign['make_route'](move, 1)))
             parse = runpy.run_path(str(RUNNER.parent.parent / 'screen_diff/run.py'))['parse_route']
             data = parse(str(route))
-            self.assertEqual([event for _, event in data['syncs']], ['cmd', 'exec1', 'anim1'])
+            self.assertEqual([event for _, event in data['syncs']], ['cmd', 'exec1', 'record1'])
             charge = [(f, name) for f, name in data['shots'] if '_hit_' not in name]
             hit = [(f, name) for f, name in data['shots'] if '_hit_' in name]
             self.assertEqual(len(charge), 12)

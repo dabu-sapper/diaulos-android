@@ -30,6 +30,11 @@ class VerificationRoutes(unittest.TestCase):
         self.assertEqual(route['moves'][0], '214,33,0,0')
         self.assertEqual(route['syncs'][-1][1], 'exec1')
 
+    def test_bide_commands_subsequent_storing_and_release_turns(self):
+        route = self.route(117)
+        self.assertEqual([event for _, event in route['syncs']], ['cmd', 'exec1'] * 4)
+        self.assertEqual(len(route['shots']), 144)
+
 
 if __name__ == '__main__':
     unittest.main()

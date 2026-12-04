@@ -47,6 +47,15 @@ control also have passing prerequisite-aware attempts. These findings do not
 establish full coverage of a later binary: the ledger can require an exact
 binary SHA-256 using `--port-binary`.
 
+The `parity-v16` instrumented controls add matching active battle-row `Q`
+snapshots. Transform passes all 36 checkpoints and copies Abra's species,
+types, moves and stats on both implementations. A `record1` attack sync resolves
+Dig's missing presentation event: its charge/hit control pairs all 48 captures
+without a timeout and passes the visual margin. Snore also passes all 36
+checkpoints after restoring the shared effect matrix. A fresh Screech reference
+with continuous capture still has the same three stat-effect outliers; its
+active battle-row snapshots agree exactly. These remain visual findings.
+
 The comparison integration is `comparison/moves-2026-12-04`; fixes are on
 `fix/move-comparison-parity`. See `TRIAGE-2026-12-04.md` for the preserved initial findings.
 The reference remains ares `9408cb43d4948fc3ea6e152a307a34348df3fe04`, libultraship remains

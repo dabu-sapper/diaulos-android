@@ -149,7 +149,7 @@ def parse_route(path):
     return r
 
 
-SYNC_EVENTS = ("cmd", "move", "anim1", "exec1")  # matching port xcheck and ares_ref hooks
+SYNC_EVENTS = ("cmd", "move", "anim1", "exec1", "record1")  # matching port xcheck and ares_ref hooks
 
 
 def mask(spec):

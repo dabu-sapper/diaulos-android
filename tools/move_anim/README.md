@@ -38,6 +38,16 @@ Generate isolated prerequisite-aware routes with
 Omitting moves generates all 251, including Splash. The manifest records every
 fixture. Run these through `tools/screen_diff/run.py`; generated fixtures still
 require successful effect and visual verification.
+For validation of a particular build, add `--port-binary PATH` to the ledger
+command. Only campaigns whose provenance records that exact SHA-256 may pass;
+an unfiltered historical ledger does not establish coverage of the latest build.
+
+New `Q` records additionally compare active species/types, transformed moves and
+PP, stat stages and original/current stats when both logs contain them. Transform
+requires copied species and moves in those records; it does not use the ordinary
+move-animation record. Charging hit turns synchronize at `record1`, because Dig
+can execute its attack without entering the `anim1` presentation hook. Reference
+windows now overlap between checkpoints, avoiding four-frame sampling gaps.
 
 For targeted camera debugging, set `PORT_XCHECK_CAMERA=1` and `ARES_REF_CAMERA=1`
 with the existing xcheck log variables. `C` records contain FOV, eye and target

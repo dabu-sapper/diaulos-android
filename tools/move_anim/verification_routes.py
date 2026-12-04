@@ -33,10 +33,13 @@ def make_case(move, seed):
         # These commands may call another move or omit the ordinary presentation.
         route = route.replace('CU sync:anim1', 'CU sync:exec1', 1)
     if mid == 117:
-        # Retain storing turns and release, without requiring a presentation at
-        # the first storing turn. Actual release damage is checked by the audit.
-        route = route[:route.index('shot:117_BIDE_000')]
-        route += ''.join('shot:117_BIDE_%03d 15\n' % f for f in range(0, 1800, 15)) + '60\n'
+        # Bide still requires commands on subsequent storing/release turns.
+        # Waiting without input only records the first command menu.
+        route = route[:route.index('# 117_BIDE (slot 1)')]
+        for turn in range(1, 5):
+            route += 'sync:cmd 120 A 290 CU sync:exec1\n'
+            route += ''.join('shot:117_BIDE_turn%d_%03d 15\n' % (turn, f) for f in range(0, 540, 15))
+        route += '60\n'
     return ''.join(headers) + route
 
 

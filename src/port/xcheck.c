@@ -24,6 +24,7 @@
 #include "DiaulosPort.h"
 
 extern uint8_t *D_84195200[2];
+extern uint8_t *D_84195208[2];
 extern uint8_t *D_84193DD0;
 extern uint8_t D_841951BC;
 extern unsigned int D_80124D50; // func_8003570C's state (game/src/36300.c)
@@ -162,6 +163,20 @@ static void State(const char *event, unsigned side, unsigned move) {
         for (slot = 0; slot < 4; slot++) fprintf(g.out, ",%u", row[24 + slot]);
     }
     fputc('\n', g.out);
+    fprintf(g.out, "Q event=%s side=%u move=%u", event, side, move);
+    for (i = 0; i < 2; i++) {
+        const uint8_t *row = D_84195208[i];
+        uint16_t half;
+        if (!row) { fprintf(g.out, " b%u=none", i + 1); continue; }
+        fprintf(g.out, " b%u=%u,%u,%u", i + 1, row[0], row[1], row[2]);
+        for (slot = 5; slot < 13; slot++) fprintf(g.out, ",%u", row[slot]);
+        for (slot = 0x1E; slot < 0x25; slot++) fprintf(g.out, ",%u", row[slot]);
+        memcpy(&half, row + 0x2C, 2); fprintf(g.out, ",%u", half);
+        for (slot = 0x32; slot < 0x46; slot += 2) {
+            memcpy(&half, row + slot, 2); fprintf(g.out, ",%u", half);
+        }
+    }
+    fputc('\n', g.out);
     fflush(g.out);
 }
 
@@ -176,6 +191,7 @@ void Port_XcheckMoveCommand(unsigned int move) {
 
 void Port_XcheckAnimationRecord(int side1, int index) {
     Init();
+    if (side1 && index >= 0 && index < 251) Port_SyncEvent("record1");
     if (g.out && index >= 0 && index < 251) {
         fprintf(g.out, "V side=%u move=%d\n", side1 ? 1 : 2, index + 1);
         fflush(g.out);

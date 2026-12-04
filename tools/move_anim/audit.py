@@ -18,11 +18,11 @@ from PIL import Image
 
 COMPARE = runpy.run_path(str(Path(__file__).parent.parent / 'screen_diff/compare.py'))
 HEALING = {105, 135, 156, 208, 234, 235, 236}
-CONDITIONAL = HEALING | {68, 117, 138, 173, 214, 220, 243}
+CONDITIONAL = HEALING | {68, 117, 138, 144, 173, 214, 220, 243}
 CALLED = {118, 214}  # Metronome / Sleep Talk execute another move's animation.
 
 
-def command_intervals(log, move):
+def command_intervals(log, move, complete=True):
     """Own move execution through the next command menu, including called moves."""
     states = [dict(t.split('=', 1) for t in line.split()) for line in log.get('S', [])]
     for i, state in enumerate(states):
@@ -32,13 +32,29 @@ def command_intervals(log, move):
             if states[j].get('event') == 'cmd':
                 yield states[i:j + 1]
                 break
+        else:
+            if not complete:
+                yield states[i:]
 
 
 def effect_observed(log, move):
     """Verify prerequisites and an actual effect for failure-prone fixtures."""
     if move not in CONDITIONAL | CALLED:
         return True
-    for interval in command_intervals(log, move):
+    if move == 144:
+        for interval in command_intervals({'S': log.get('Q', [])}, move):
+            try:
+                before = [int(v) for v in interval[0]['b1'].split(',')]
+                target = [int(v) for v in interval[0]['b2'].split(',')]
+                after = [int(v) for v in interval[-1]['b1'].split(',')]
+            except (KeyError, ValueError):
+                continue
+            if (len(before) >= 19 and len(after) >= 19 and len(target) >= 19 and
+                any(after[i] == target[i] and before[i] != target[i] for i in (0, 18)) and
+                after[3:7] == target[3:7]):
+                return True
+        return False
+    for interval in command_intervals(log, move, complete=move not in CALLED):
         try:
             before = [[int(v) for v in interval[0]['p' + str(n)].split(',')] for n in (1, 2)]
             after = [[int(v) for v in interval[-1]['p' + str(n)].split(',')] for n in (1, 2)]
@@ -64,7 +80,7 @@ def effect_observed(log, move):
 
 
 def events(path):
-    result = {kind: [] for kind in ('R', 'A', 'E', 'V', 'S')}
+    result = {kind: [] for kind in ('R', 'A', 'E', 'V', 'S', 'Q')}
     if not path.exists():
         return result
     for line in path.read_text().splitlines():
@@ -74,12 +90,18 @@ def events(path):
         kind = tokens[0]
         if kind == 'R':
             result[kind].append(tokens[1:5])
-        elif kind == 'S':
+        elif kind in ('S', 'Q'):
             result[kind].append(' '.join(t for t in tokens[1:] if not t.startswith('frame=')))
         else:
             fields = dict(t.split('=', 1) for t in tokens[1:] if '=' in t)
             result[kind].append((int(fields['side']), int(fields['move']) if 'move' in fields else None))
     return result
+
+
+def state_evidence(port, ares):
+    core = port['S'] == ares['S'] if port['S'] and ares['S'] else None
+    battle = port.get('Q') == ares.get('Q') if port.get('Q') and ares.get('Q') else None
+    return (False if battle is False else core), battle
 
 
 def move_status(rows, move, port, ares, state_matches, timed_out):
@@ -93,7 +115,7 @@ def move_status(rows, move, port, ares, state_matches, timed_out):
     for side, log in [('port', port), ('ares', ares)]:
         if (1, move) not in log['E']:
             reasons.append(side + '_execution_not_observed')
-        if (1, move) not in log['V'] and not (move in CALLED and effect_observed(log, move)):
+        if (1, move) not in log['V'] and not (move in CALLED | {144} and effect_observed(log, move)):
             reasons.append(side + '_animation_record_not_observed')
         if not effect_observed(log, move):
             reasons.append(side + '_conditional_effect_not_observed')
@@ -111,7 +133,7 @@ def audit_run(run, out, threshold=6.0, window=60):
         if tokens and tokens[0] == 'shot':
             shots.append((int(tokens[1]), tokens[2]))
     port, ares = events(run / 'port_rng.txt'), events(run / 'ares_rng.txt')
-    state_matches = (port['S'] == ares['S']) if port['S'] and ares['S'] else None
+    state_matches, battle_rows_match = state_evidence(port, ares)
     validation = json.loads((run / 'validation.json').read_text()) if (run / 'validation.json').exists() else {}
     timeout_frames = set()
     for side in ('port', 'ares'):
@@ -195,6 +217,7 @@ def audit_run(run, out, threshold=6.0, window=60):
                           **status))
     result = dict(run=run.name, threshold=threshold, timing_window=window, moves=moves, checkpoints=rows,
                   state_matches=state_matches, state_records=len(port['S']),
+                  battle_rows_match=battle_rows_match,
                   seeds_match=port['R'] == ares['R'] if port['R'] and ares['R'] else None,
                   execution_sequences_match=port['E'] == ares['E'] if port['E'] and ares['E'] else None)
     (out / 'audit.json').write_text(json.dumps(result, indent=2) + '\n')

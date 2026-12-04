@@ -259,6 +259,7 @@ constexpr u32 kTeams = 0x841951F8;           // D_841951F8[2]: each side's team 
 constexpr u32 kMoveCommand = 0x841252D0;
 constexpr u32 kAnimationRecord = 0x841146D4;
 constexpr u32 kActiveRows = 0x84195200;
+constexpr u32 kBattleRows = 0x84195208;
 constexpr u32 kActingSide = 0x841951BC;
 constexpr u32 kPresentationPacket = 0x84193DD0;
 constexpr u32 kCameraProjection = 0x841114A8;
@@ -452,6 +453,18 @@ void logState(const char* event, unsigned side, unsigned move) {
         for (unsigned slot = 0; slot < 4; slot++) fprintf(gOut, ",%u", rd8(row + 24 + slot));
     }
     fputc('\n', gOut);
+    fprintf(gOut, "Q event=%s side=%u move=%u", event, side, move);
+    for (unsigned i = 0; i < 2; i++) {
+        u32 row = rd32(rt(kBattleRows) + i * 4);
+        if (!row) { fprintf(gOut, " b%u=none", i + 1); continue; }
+        fprintf(gOut, " b%u=%u,%u,%u", i + 1, rd8(row), rd8(row + 1), rd8(row + 2));
+        for (unsigned slot = 5; slot < 13; slot++) fprintf(gOut, ",%u", rd8(row + slot));
+        for (unsigned slot = 0x1E; slot < 0x25; slot++) fprintf(gOut, ",%u", rd8(row + slot));
+        auto half = [&](unsigned slot) { return ((unsigned)rd8(row + slot) << 8) | rd8(row + slot + 1); };
+        fprintf(gOut, ",%u", half(0x2C));
+        for (unsigned slot = 0x32; slot < 0x46; slot += 2) fprintf(gOut, ",%u", half(slot));
+    }
+    fputc('\n', gOut);
     fflush(gOut);
 }
 
@@ -553,6 +566,7 @@ bool hook(u32 address) {
     if (address == rt(kAnimationRecord)) {
         int index = (int)cpu.ipu.r[5].u32;
         bool side1 = cpu.ipu.r[4].u32 == rd32(rt(kSide1Actor));
+        if (side1 && index >= 0 && index < 251) syncEvent("record1");
         if (gOut && index >= 0 && index < 251) {
             fprintf(gOut, "V side=%u move=%d\n", side1 ? 1 : 2, index + 1);
             fflush(gOut);

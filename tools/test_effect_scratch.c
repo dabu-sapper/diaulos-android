@@ -11,7 +11,6 @@ s16 D_841A4D70;
 float __sinf(float angle) { return sinf(angle); }
 
 u32 func_841094EC(void) { return 0; }
-void Port_XcheckEffect(const char *stage, int age, int alpha, int status) {}
 void func_80070C14(f32 *x, f32 *y, f32 *z) {
     float length = sqrtf(*x * *x + *y * *y + *z * *z);
     if (length > 0) { *x /= length; *y /= length; *z /= length; }

@@ -41,7 +41,7 @@ SCREEN_DIFF = os.path.join(ROOT, "tools", "screen_diff")
 PREFIX_ROUTE = os.path.join(SCREEN_DIFF, "routes", "free_battle.route")
 
 STEP, LENGTH = 15, 540  # a picture every STEP frames from the move's start ("X used Y!"), for LENGTH frames
-WINDOW = (2, 8)         # ares frames kept around each picture (compare.py keeps the closest: lag frames)
+WINDOW = (2, 14)        # contiguous reference coverage between STEP-spaced checkpoints, including lag frames
 ARES_DELAY = 4          # the window's centre: ares shows a moment 3-4 frames after the port, plus a game frame per
                         # battle load the port finishes sooner (run.py @ares_delay)
 SPLASH = 150
@@ -136,7 +136,7 @@ def make_route(batch, seed):
         out.append("A 290 %s sync:%s\n" % (C_BUTTONS[slot], "exec1" if charging else "anim1"))
         for capture in range(2 if m["effect"] in CHARGE else 1):
             if capture:
-                out.append("sync:anim1\n")
+                out.append("sync:record1\n")
             tag = label + ("_hit" if capture else "")
             for f in range(0, 180 if charging and not capture else LENGTH, STEP):
                 out.append("shot:%s_%03d %d\n" % (tag, f, STEP))
