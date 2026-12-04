@@ -321,4 +321,28 @@ s32 WidgetTree_RunMessagePanelSilent_fragment64(MinigameInput *arg0, s32 arg1);
 s32 func_87F0E610(MinigameInput *arg0, s32 arg1);
 s32 func_87F0E630(MinigameInput *arg0, s32 arg1);
 s8 func_87F0E650(MinigameInput *arg0);
+/* PORT: one parameter of the mini-games' debug tuning panel (func_87F04314 adds it, func_87F04894 edits it with the
+ * stick and C buttons, func_87F05204 draws it): the callers label them "GRAVITY", "SP DEC", "CAM LOK X" (furret),
+ * "SCROLL SPD", "FLAP TYPE" (golbat). 0x1C bytes on the N64, whose offsets are given; the four pointers were words. */
+typedef struct MinigameDebugParam {
+    /* 0x00 */ s8 labelColumn;   // grid cell of the label (7 x 10 pixel cells)
+    /* 0x01 */ s8 labelRow;
+    /* 0x04 */ const char *label;
+    /* 0x08 */ s8 column;        // grid cell of the value's last digit
+    /* 0x09 */ s8 row;
+    /* 0x0A */ s8 kind;          // 0 free, 1 label only, 2 s8, 3 u8, 4 s16, 5 u16, 6/8 s32, 7/9 u32, 10 f32, 11 f64
+    /* 0x0B */ s8 width;         // digits left of the point the cursor may edit
+    /* 0x0C */ s8 decimals;      // digits right of it
+    /* 0x10 */ void *value;
+    /* 0x14 */ void *min;
+    /* 0x18 */ void *max;
+} MinigameDebugParam;
+
+/* PORT: the panel's parameters and its 38 x 19 grid of parameter indices (-1 empty), per bank (3; L / R switch).
+ * C-owned at host size (u8 blocks of 3 * 0xA80 and 3 * 0xB48 bytes on the N64). */
+extern MinigameDebugParam D_87F13BD8[3][0x60];
+extern s32 D_87F11A00[3][38 * 19];
+s32 func_87F04314(s16 bank, s8 labelColumn, s8 labelRow, const char *label, s8 column, s8 row, s8 kind, s8 width,
+                  s8 decimals, void *value, void *min, void *max);
+
 #endif // FRAGMENT64_SHARED_H

@@ -4007,8 +4007,7 @@ extern f32 D_87F119EC;
 extern s32 D_87F119F0;
 extern s32 D_87F119F4;
 extern s32 D_87F119F8;
-extern u8 D_87F11A00[];
-extern u8 D_87F13BD8[];
+// PORT: D_87F11A00, D_87F13BD8 are declared in fragment64_shared.h (the debug panel's tables, C-owned)
 extern struct MinigameInstructions *D_87F15B88; // PORT: the instructions screen being drawn (was u8 *)
 extern u8* D_87F15B90;
 extern u8 D_87F15B98[];
