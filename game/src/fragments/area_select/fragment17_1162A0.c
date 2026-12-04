@@ -677,40 +677,33 @@ extern void Font_DisableTwoCycleTexturing(void);
 extern void func_800499EC(void);
 
 void func_822083C4(void) {
-    u8 *obj = D_8220EB88;
-    u8 *position;
-    u8 *first_rect;
-    u8 *second_rect;
-    void *result;
+    // PORT: reads the "eran" text node (func_82205A14) by UiTextNode fields; at the N64 offsets the host node
+    // gave a wrong archive/entry pair ("BULBASAUR" in place of "Please Select") and wrong colours.
+    UiTextNode *obj = (UiTextNode *)D_8220EB88;
+    const char *result;
     s32 same;
-    // FAKE: unused; its stack home is the unreferenced 0x2C slot that the
-    // retail frame (0x48) reserves. Removing it shrinks the frame and
-    // shifts the 0x30/0x34 slots (score 16).
-    s32 junk;
-    first_rect = obj + 0x28;
-    result = func_8004C874(*(u16 *)(obj + 0x30), *(u16 *)(obj + 0x32));
-    position = first_rect;
-    second_rect = obj + 0x2C;
+
+    result = func_8004C874(obj->archive, obj->entry);
     same = 0;
     func_800498C4();
-    func_800496A4(*(u16 *)(obj + 0x24), 0);
-    func_8004972C(position[0], position[1], position[2], position[3]);
-    if (*(u32 *)second_rect != *(u32 *)position) {
+    func_800496A4(obj->font, 0);
+    func_8004972C(obj->color[0], obj->color[1], obj->color[2], obj->color[3]);
+    if (UiColor_Get(obj->color2) != UiColor_Get(obj->color)) {
         same = 1;
         Font_EnableTwoCycleTexturing();
-        func_800497E4(second_rect[0], second_rect[1], second_rect[2], second_rect[3]);
+        func_800497E4(obj->color2[0], obj->color2[1], obj->color2[2], obj->color2[3]);
     }
 
     if (result) {
-        switch (func_80050518(obj[0x27])) {
+        switch (func_80050518(obj->align)) {
             case 2:
-                func_800495BC(*(s16 *)(obj + 8), *(s16 *)(obj + 0xA), result);
+                func_800495BC(obj->node.x, obj->node.y, result);
                 break;
             case 0:
-                func_800495F8(*(s16 *)(obj + 8), *(s16 *)(obj + 0xA), 1, result);
+                func_800495F8(obj->node.x, obj->node.y, 1, result);
                 break;
             case 1:
-                func_800495F8(*(s16 *)(obj + 8), *(s16 *)(obj + 0xA), 2, result);
+                func_800495F8(obj->node.x, obj->node.y, 2, result);
                 break;
         }
     }
