@@ -2164,7 +2164,7 @@ void func_86405CB4(void) {
     s32 i;
     u8 *entry;
 
-    func_80035700(osGetTime());
+    func_80035700(Port_XcheckOsGetCount(6, "func_86405CB4", (u32)osGetTime())); // PORT: mini-game cross-check (xcheck.c)
     entry = ((u8 *)D_86416C00) + 0x7D0;
     for (i = 0; i < 4; i++, entry += 0x18C) {
         func_87F026E8((s32)(((u8 *)D_86416C00) + 0x7BC), entry);

@@ -39,7 +39,7 @@ and header lines:
                        skips the N64's boot and runs the intro a few percent fast, so it is that far ahead of ares
                        until the first input; presses happen on the same frame on both sides, and the game waits for
                        them, which lines the two up again)
-  @rng <seed>          seed the battle's (and Pokémon Quiz's) random numbers alike on both sides (PORT_XCHECK_RNG / ARES_REF_XCHECK_RNG:
+  @rng <seed>          seed the battle's (and Pokémon Quiz's and the mini-games') random numbers alike on both sides (PORT_XCHECK_RNG / ARES_REF_XCHECK_RNG:
                        Battle_InitState's osGetCount seed; guRandom and the LCG func_8003570C restart at each battle
                        and each move's presentation); without it battles differ, since both games time their random
                        numbers with the CPU counter. The seeds drawn go to <out>/port_rng.txt and <out>/ares_rng.txt
