@@ -35,15 +35,7 @@ typedef struct Fragment56CatchRecord {
     u8 unk_0C[28];
 } Fragment56CatchRecord;
 
-typedef struct Fragment56PointModelView {
-    u8 unk_000[20];
-    s32 unk_014;
-    u8 unk_018[6];
-    s16 rotation[3];
-    f32 position[3];
-    f32 scale[3];
-    u8 unk_03C[300];
-} Fragment56PointModelView;
+typedef S1_unk_D_86002F58_004_000 Fragment56PointModelView; // PORT: the host model node (0x198 bytes; 0x168 on the N64)
 
 typedef struct Fragment56PointRecord {
     s32 state;
@@ -55,12 +47,7 @@ typedef struct Fragment56PointRecord {
     f32 unk_014;
 } Fragment56PointRecord;
 
-typedef struct Fragment56MovingModel {
-    u8 unk_000[36];
-    f32 position[3];
-    f32 scale[3];
-    u8 unk_03C[300];
-} Fragment56MovingModel;
+typedef S1_unk_D_86002F58_004_000 Fragment56MovingModel; // PORT: the host model node (0x198 bytes; 0x168 on the N64)
 
 typedef struct Fragment56MotionRecord {
     s32 state;
@@ -127,8 +114,13 @@ s32 func_86806E94(s32 arg0);
 
 extern s32 D_86807C70;
 extern s32 D_86807C78;
-extern u8 D_86809208[];
+extern Fragment56PointModelView D_86809208[4][40];
 extern Fragment56MovingModel D_8681E388[4];
+extern Fragment56PointModelView D_868086C8[4];
+extern Fragment56PointModelView D_86808C68[4];
+extern Fragment56PointModelView D_8681E928[2];
+extern Fragment56PointModelView D_86817308[4][20];
+extern Fragment56PointModelView D_8681EBF8[4][40];
 extern u8 D_8682CD18[];
 extern Fragment56PointGroupView D_8682EE18[4];
 
