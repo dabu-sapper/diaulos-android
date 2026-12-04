@@ -32,6 +32,13 @@ def main():
         if not m:
             continue
         moves.setdefault(m.group(1), []).append((int(m.group(2)), e))
+    # a move played again in a later battle (after a crash cut its first one short): keep the run with the most pictures
+    for name, shots in moves.items():
+        runs = {}
+        for f, e in shots:
+            runs.setdefault(e["run"], []).append((f, e))
+        if len(runs) > 1:
+            moves[name] = max(runs.values(), key=lambda r: (sum(1 for _, e in r if e.get("picture")), r[0][1]["run"]))
 
     lines = ["# Move animations: port vs ares", "",
              "Score = mean RGB difference 0-255 after a slight blur (0 = identical). With the arena matching ares, most "
