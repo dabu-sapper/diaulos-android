@@ -70,6 +70,9 @@ static void *N56(S1_unk_D_86002F58_004_000 *n, s32 off) {
     case 0x3C: return &n->unk_03C;
     case 0xA0: case 0xA1: case 0xA2: case 0xA3: return (u8 *)&n->unk_0A0 + (off - 0xA0);
     case 0xA6: return &n->poolIndex;
+    case 0xAC: return &n->anchors[0].unk_04.x;
+    case 0xB0: return &n->anchors[0].unk_04.y;
+    case 0xB4: return &n->anchors[0].unk_04.z;
     case 0xA7: return &n->anchorCount;
     }
     if (off >= 0x60 && off < 0xA0 && (off & 3) == 0) {
