@@ -10,6 +10,22 @@ AUDIT = runpy.run_path(str(Path(__file__).with_name('audit.py')))
 
 
 class Acceptance(unittest.TestCase):
+    def test_nightmare_requires_sleep_and_a_new_volatile_flag(self):
+        log = {'Q': ['event=execute side=1 move=171 flags2=0,0,0,0,0',
+                     'event=cmd side=1 move=0 flags2=1,0,0,0,0'],
+               'S': ['event=execute side=1 move=171 p1=24,287,287,0 p2=63,231,231,2',
+                     'event=cmd side=1 move=0 p1=24,287,287,0 p2=63,231,231,2']}
+        self.assertTrue(AUDIT['effect_observed'](log, 171))
+        log['Q'][-1] = log['Q'][-1].replace('flags2=1', 'flags2=0')
+        self.assertFalse(AUDIT['effect_observed'](log, 171))
+
+    def test_sketch_checks_the_original_stadium_no_copy_result(self):
+        log = {'S': ['event=execute side=1 move=166 p1=24,287,287,0,166,0,0,0,5,0,0,0 p2=63,231,231,0',
+                     'event=cmd side=1 move=0 p1=24,287,287,0,166,0,0,0,4,0,0,0 p2=63,231,231,0']}
+        self.assertTrue(AUDIT['effect_observed'](log, 166))
+        log['S'][-1] = log['S'][-1].replace(',4,0,0,0', ',5,0,0,0')
+        self.assertFalse(AUDIT['effect_observed'](log, 166))
+
     def test_equal_mid_animation_state_is_not_a_verified_end_state(self):
         log = dict(self.logs(), timeline=[dict(event='execute', side='1', move='52', frame=10)])
         status = AUDIT['move_status']([{'score': 0, 'threshold': 6}], 52, log, log, True, False)

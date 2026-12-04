@@ -6,13 +6,32 @@ timeouts, missing actual effects and checkpoints above that limit remain
 unverified. The fresh instrumented campaign is under `build/comparisons/parity-v2`,
 and corrected replays and the 251-move ledger are under `build/comparisons/parity-v5`.
 
-The current isolated sweep is `build/comparisons/parity-v17/isolated`, with
+The current isolated sweep is `build/comparisons/parity-v19/isolated`, with
 eight workers and all 251 prerequisite-aware routes. Its provenance locks both
 binaries, routes, ROM, cache and audit sources. Acceptance uses the user's
 animation-plus-matching-end-state scope: timestamped post-move command-menu tails
 are retained but excluded, and animation images cannot match reference menu
 frames. Missing end boundaries stay unresolved. Older counts below use older
 binaries or full-clip acceptance and do not establish current coverage.
+
+The v17 natural-clock sweep was superseded after 47 audited cases; its directory
+and incomplete status are retained. An independent v18 control found a six-frame
+global render-counter offset at Screech's presentation (port 2188, ares 2182).
+Resetting this texture clock on both sides at each move presentation, explicitly
+as a deterministic fixture, changed Screech from three animation outliers
+(maximum 7.760/255) to zero (maximum 3.622/255, 30 animation checkpoints plus six
+retained menu checkpoints). All measured R/A/E/V/S/Q streams were unchanged
+between the natural and controlled runs. This is a fixture correction, not a
+claim about ordinary gameplay timing. v19 records `@effect_clock 0` in every
+route, preserves incoming/reset clocks, and freezes its audit source alongside
+its binary provenance.
+
+The original ROM's Sketch script is `[1,2,61,255]`; dispatch entry 61 is
+0x8412D2D4 (`BattleAnim_Table_84185F10_037`), which does not copy a move. Its
+expected no-copy result is now audited explicitly rather than requiring a
+copy unsupported by this original handler. Nightmare now checks the original
+handler's volatile flag (battle-row 0xD bit 0), with sleep as a prerequisite,
+instead of requiring residual HP loss before the following turn.
 
 Before this sweep, the v17 cached Transform reference was independently compared
 with a fresh boot: all R/A/E/V/S/Q streams matched, and all 612 captured reference

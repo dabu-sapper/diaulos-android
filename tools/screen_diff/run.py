@@ -47,6 +47,7 @@ and header lines:
   @moves2 <m1>,...     the same for side 2 (the COM): e.g. 150 (Splash) so that only 1P's moves animate
   @hp1 <1..100> / @hp2 <1..100>  initial HP percentage for every party member on that side
   @status1 <byte> / @status2 <byte>  initial status byte (e.g. 3 = asleep for three turns)
+  @effect_clock <0..65535>  deterministic render-clock phase at each move presentation (requires @rng)
   @hit                 every move hits: the hit check's accuracy roll counts as 0 on both sides (PORT_XCHECK_HIT /
                        ARES_REF_HIT; the roll is still drawn, so the random numbers after it stay the same)
 # starts a comment.
@@ -97,9 +98,12 @@ def parse_route(path):
                 r["rng"] = str(int(val, 0))
             elif key == "hit":
                 r["hit"] = True
-            elif key in ("hp1", "hp2", "status1", "status2"):
+            elif key in ("hp1", "hp2", "status1", "status2", "effect_clock"):
+                if key == 'effect_clock' and not 0 <= int(val, 0) <= 65535:
+                    raise ValueError('effect_clock must be in 0..65535')
                 value = int(val, 0)
-                if not (1 <= value <= 100 if key.startswith("hp") else 0 <= value <= 255):
+                if not (1 <= value <= 100 if key.startswith("hp") else
+                        0 <= value <= (65535 if key == 'effect_clock' else 255)):
                     sys.exit("%s: invalid @%s %s" % (path, key, val))
                 r["fixture"][key] = value
             elif key in ("moves1", "moves2"):
@@ -146,6 +150,8 @@ def parse_route(path):
     r["port_shots"] = [(f + 1 if f in sync_frames else
                         f + r["boot_offset"] if first is None or f <= first else f, l)
                        for f, l in r["shots"]]
+    if 'effect_clock' in r['fixture'] and r['rng'] is None:
+        raise ValueError('@effect_clock requires @rng for a deterministic fixture')
     return r
 
 

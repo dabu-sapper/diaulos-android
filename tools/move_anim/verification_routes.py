@@ -16,7 +16,9 @@ HEALING = {105, 135, 156, 208, 234, 235, 236}
 
 
 def make_case(move, seed):
-    headers = []
+    # Scrolling materials use the global render counter, independently of RNG.
+    # Match its presentation phase explicitly on both implementations.
+    headers = ['@effect_clock 0\n']
     route = ''.join(CAMPAIGN['make_route']([move], seed))
     mid = move['id']
     if mid in HEALING | {138, 220}:

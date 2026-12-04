@@ -66,6 +66,24 @@ silently reusing the cache. Original scripts and restored frame coordinates are
 retained alongside the shifted script and raw cached logs. SRAM and Transfer Pak
 fixtures cannot use this cache.
 
+Isolated routes also declare `@effect_clock 0` with `@rng`. This resets the global
+render counter at each move presentation on both sides, alongside the existing
+presentation RNG resets. Scrolling texture callbacks use this counter directly;
+the independent natural-clock Screech control differed by six render frames
+(2188 versus 2182), which a camera-preserving timing search could not remove.
+The controlled-clock replay reduced its maximum from 7.760 to 3.622/255 without
+changing measured R/A/E/V/S/Q streams. This controls a test input; it does not
+change ordinary gameplay or establish real-time pacing parity. `K` records retain
+the incoming counter and requested reset, and natural-clock controls are retained.
+
+`Q` records include five volatile flag bytes at battle-row offsets 0xD..0x11.
+Nightmare requires a sleeping target and a newly set Nightmare bit (0xD bit 0);
+its first residual damage can occur on the following turn. Sketch has a special
+expected outcome: the original Stadium 2 ROM's command 61 at 0x8412D2D4 clears
+last-move bookkeeping and presents the move, without copying anything. Its audit
+requires unchanged moves, PP consumption, the actual animation and matching end
+state, and records `original_game_no_copy` explicitly.
+
 For targeted camera debugging, set `PORT_XCHECK_CAMERA=1` and `ARES_REF_CAMERA=1`
 with the existing xcheck log variables. `C` records contain FOV, eye and target
 float bit patterns for both cameras at the same update boundary.

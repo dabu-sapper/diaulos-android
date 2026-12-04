@@ -177,6 +177,8 @@ static void State(const char *event, unsigned side, unsigned move) {
         for (slot = 0x32; slot < 0x46; slot += 2) {
             memcpy(&half, row + slot, 2); fprintf(g.out, ",%u", half);
         }
+        fprintf(g.out, " flags%u=", i + 1);
+        for (slot = 0xD; slot <= 0x11; slot++) fprintf(g.out, "%s%u", slot == 0xD ? "" : ",", row[slot]);
     }
     fputc('\n', g.out);
     fflush(g.out);
@@ -227,6 +229,12 @@ void Port_XcheckMatrices(const uint32_t* projection, const uint32_t* view) {
 
 void Port_XcheckMoveStart(int side1) {
     Init();
+    {
+        extern uint16_t D_80094904;
+        const char* clock = getenv("PORT_XCHECK_EFFECT_CLOCK");
+        if (g.out) fprintf(g.out, "K effect_clock=%u reset=%s\n", D_80094904, g.force && clock ? clock : "none");
+        if (g.force && clock) D_80094904 = (uint16_t)strtoul(clock, NULL, 0);
+    }
     if (g.force) RestartEffects();
     Port_SyncEvent("move");
     if (side1) Port_SyncEvent("anim1");

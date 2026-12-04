@@ -14,9 +14,9 @@ class Fixtures(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             route = root / 'case.route'
-            route.write_text('@hp1 50\n@status1 0x03\n@hp2 75\n@status2 0\n1\n')
+            route.write_text('@rng 1\n@effect_clock 0\n@hp1 50\n@status1 0x03\n@hp2 75\n@status2 0\n1\n')
             data = RUNNER['parse_route'](str(route))
-            expected = dict(hp1=50, status1=3, hp2=75, status2=0)
+            expected = dict(hp1=50, status1=3, hp2=75, status2=0, effect_clock=0)
             self.assertEqual(data['fixture'], expected)
             with patch.dict(os.environ, ROM=str(root / 'rom.z64'),
                             ARES_REF_BUILD=tmp, ARES_REF_SRC=tmp), \

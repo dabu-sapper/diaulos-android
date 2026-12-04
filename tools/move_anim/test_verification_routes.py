@@ -10,6 +10,18 @@ PARSE = runpy.run_path(str(Path(__file__).parent.parent / 'screen_diff/run.py'))
 
 
 class VerificationRoutes(unittest.TestCase):
+    def test_isolated_fixtures_match_the_global_texture_clock_phase(self):
+        self.assertEqual(self.route(103)['fixture']['effect_clock'], 0)
+
+    def test_clock_requires_a_seed_and_accepts_the_full_halfword(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'clock.route'
+            path.write_text('@effect_clock 65535\n60\n')
+            with self.assertRaisesRegex(ValueError, 'requires @rng'):
+                PARSE(str(path))
+            path.write_text('@rng 1\n@effect_clock 65535\n60\n')
+            self.assertEqual(PARSE(str(path))['fixture']['effect_clock'], 65535)
+
     def route(self, mid):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'case.route'

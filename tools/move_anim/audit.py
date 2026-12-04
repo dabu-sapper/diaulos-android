@@ -41,6 +41,20 @@ def effect_observed(log, move):
     """Verify prerequisites and an actual effect for failure-prone fixtures."""
     if move not in CONDITIONAL | CALLED:
         return True
+    if move == 171:
+        # Nightmare is a volatile flag. With a faster sleeping opponent, its
+        # first residual HP loss occurs on the following turn, after this menu.
+        for interval in command_intervals({'S': log.get('Q', [])}, move):
+            try:
+                before = [int(v) for v in interval[0]['flags2'].split(',')]
+                after = [int(v) for v in interval[-1]['flags2'].split(',')]
+            except (KeyError, ValueError):
+                continue
+            asleep = any(int(s['p2'].split(',')[3]) & 7 for states in command_intervals(log, move)
+                         for s in states[:1] if 'p2' in s)
+            if asleep and not before[0] & 1 and after[0] & 1:
+                return True
+        # Older snapshots can only prove this through actual residual damage.
     if move in {102, 114, 144, 160, 174, 176, 187, 244}:
         for interval in command_intervals({'S': log.get('Q', [])}, move):
             try:
@@ -92,9 +106,11 @@ def effect_observed(log, move):
             if before[0][1] - after[0][1] == before[0][2] // 4 and after[0][1] > 0:
                 return True
         elif move == 166:
-            if before[0][4:8] != after[0][4:8] and 166 not in after[0][4:8]:
-                if any(n > 0 and n in before[1][4:8] for n in after[0][4:8] if n not in before[0][4:8]):
-                    return True
+            # Stadium 2's original command 61 (8412D2D4) clears last-move
+            # bookkeeping and presents Sketch, but never copies a move.
+            if (166 in before[0][4:8] and before[0][4:8] == after[0][4:8] and
+                any(a < b for a, b in zip(after[0][8:12], before[0][8:12]))):
+                return True
         elif move == 180:
             if any(a < b for a, b in zip(after[1][8:12], before[1][8:12])):
                 return True
@@ -305,6 +321,7 @@ def audit_run(run, out, threshold=6.0, window=60, scope='animation'):
         all_scores = [r['score'] for r in selected if r['score'] is not None]
         pd, ad = move_durations(port, move), move_durations(ares, move)
         moves.append(dict(id=move, checkpoints=len(selected), above_margin=sum(s > threshold for s in scores),
+                          expected_outcome='original_game_no_copy' if move == 166 else 'move_effect',
                           maximum=max(scores) if scores else None, median=statistics.median(scores) if scores else None,
                           animation_checkpoints=len(scoped), excluded_post_move_checkpoints=len(selected) - len(scoped),
                           clip_maximum=max(all_scores) if all_scores else None,

@@ -44,6 +44,7 @@ def summarize(campaigns, required_binary=None):
                     status['reasons'].append('different_or_unrecorded_port_binary')
                 status['accepted'] = bool(rows) and not status['reasons']
                 attempts[mid].append(dict(run=str(run.resolve()), audit=str(path.resolve()),
+                                          expected_outcome=move.get('expected_outcome', 'move_effect'),
                                           port_sha256=binary, maximum=move['maximum'], above_margin=move['above_margin'], **status))
     result = []
     for move in MOVES:

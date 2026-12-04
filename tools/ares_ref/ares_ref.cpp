@@ -464,6 +464,8 @@ void logState(const char* event, unsigned side, unsigned move) {
         auto half = [&](unsigned slot) { return ((unsigned)rd8(row + slot) << 8) | rd8(row + slot + 1); };
         fprintf(gOut, ",%u", half(0x2C));
         for (unsigned slot = 0x32; slot < 0x46; slot += 2) fprintf(gOut, ",%u", half(slot));
+        fprintf(gOut, " flags%u=", i + 1);
+        for (unsigned slot = 0xD; slot <= 0x11; slot++) fprintf(gOut, "%s%u", slot == 0xD ? "" : ",", rd8(row + slot));
     }
     fputc('\n', gOut);
     fflush(gOut);
@@ -577,6 +579,9 @@ bool hook(u32 address) {
     if (address == rt(kSetCallbacks)) {
         if (cpu.ipu.r[5].u32 != 2) return false;
         bool side1 = cpu.ipu.r[4].u32 == rd32(rt(kSide1Actor));
+        const char* clock = getenv("ARES_REF_EFFECT_CLOCK");
+        if (gOut) fprintf(gOut, "K effect_clock=%u reset=%s\n", (unsigned(rd8(0x80094904)) << 8) | rd8(0x80094905), gForce && clock ? clock : "none");
+        if (gForce && clock) wr16(0x80094904, (u16)strtoul(clock, nullptr, 0));
         if (gForce) restartEffects();
         syncEvent("move");
         if (side1) syncEvent("anim1");
