@@ -10,13 +10,13 @@
 /* mkdraft:func_87F01DA0 begin */
 
 
-void func_87F00944(void *arg0, Color_RGBA8_u32 c1, Color_RGBA8_u32 c2, s32 arg3);
+void func_87F00944(UiImageNode *arg0, unk_func_87F01110_color c1, unk_func_87F01110_color c2, s32 arg3); // PORT: as defined (fragment64_3235A0.c)
 
 
 s32 func_87F01DA0(s32 arg0, void *arg1) {
     s32 flag;
-    Color_RGBA8_u32 c1;
-    Color_RGBA8_u32 c2;
+    unk_func_87F01110_color c1; // PORT: the callee's byte-order colour (was Color_RGBA8_u32, whose bytes it read reversed)
+    unk_func_87F01110_color c2;
     // FAKE: unused locals that widen the frame to 0x30 so c1, c2 and the callee's
     // color home slots land at 0x24/0x28; without them the object differs in its
     // stack offsets (score 90).
@@ -46,9 +46,9 @@ s32 func_87F01DA0(s32 arg0, void *arg1) {
             }
             break;
         }
-        c1.rgba = 0xFFFFEBAA;
-        c2.rgba = 0xAA5A00FF;
-        func_87F00944(arg1, c1, c2, flag);
+        c1.rgba[0] = 0xFF, c1.rgba[1] = 0xFF, c1.rgba[2] = 0xEB, c1.rgba[3] = 0xAA; // PORT: by byte: FFFFEBAA
+        c2.rgba[0] = 0xAA, c2.rgba[1] = 0x5A, c2.rgba[2] = 0x00, c2.rgba[3] = 0xFF; // AA5A00FF
+        func_87F00944((UiImageNode *)arg1, c1, c2, flag);
         break;
     }
     return 1;

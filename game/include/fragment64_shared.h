@@ -331,7 +331,8 @@ extern S1_GraphNode D_87F119C0[1]; // PORT: a graph container node (GeoNode_Crea
 
 
 /* The in-game menu of UI script 0x75 (func_87F01F34 builds it, func_87F02104 runs it: three options cycled with up and
- * down, START picks; mini-games call it when START is pressed mid-game). PORT: as a host struct, N64 offsets given
+ * down, START picks; its images read "Play again", "Play a different game", "Quit" (seen in Delibird's results, port
+ * and ares); mini-games call it when START is pressed mid-game). PORT: as a host struct, N64 offsets given
  * (the decomp's unk_D_87F11980, completed); its storage is D_87F11988. Name its options once their text is checked. */
 typedef struct unk_D_87F11980 {
     /* 0x00 */ void *archive;           // func_8004DC6C(0x75)
