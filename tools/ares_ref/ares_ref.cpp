@@ -493,6 +493,7 @@ bool hook(u32 address) {
             u32 key = (kSeedStream0 + i) << 16, k = gCalls[key]++;
             u32 v = streamValue(gSeed, key, k);
             if (gOut) fprintf(gOut, "R %s %u 0 %u frame=%llu\n", kSeedCallers[i].name, k, v, (unsigned long long)gFrame), fflush(gOut);
+            if (strcmp(kSeedCallers[i].name, "func_87E01424") != 0) syncEvent("seed"); // a mini-game's own seed (not the menu's)
             cpu.ipu.r[4].u64 = (u64)(s64)(s32)v;
             return false;
         }
