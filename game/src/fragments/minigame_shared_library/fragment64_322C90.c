@@ -211,7 +211,7 @@ s32 func_87F006BC(void) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK func_800495BC(M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
+extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 M2C_UNK func_800496A4(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8004972C(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK func_800498C4();                            /* extern */

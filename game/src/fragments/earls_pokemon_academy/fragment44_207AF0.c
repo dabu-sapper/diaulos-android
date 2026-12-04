@@ -777,7 +777,7 @@ s16 func_8AF1AE30(void) {
 }
 
 /* mkdraft:func_8AF1B23C begin */
-extern void func_800495BC(s32, s32, s32 *);
+extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800498C4(void);
