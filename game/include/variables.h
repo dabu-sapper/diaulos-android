@@ -4303,7 +4303,7 @@ extern u8 D_88A00000[];
 extern s32 D_88A01B70[];
 extern u8 D_88A01C3F[];
 extern u8 D_88A01C40[];
-extern u8 D_88B05810[];
+// PORT: D_88B05810 is declared in fragments/mystery_gift/fragment40.h (MysteryGiftEntry)
 extern u8 D_88B05868[];
 extern Vtx D_88B05AF0[];
 extern u8 D_88B05B30[];
