@@ -118,6 +118,32 @@ typedef struct MinigameTwinklePool {
     /* 0x1C */ void *geo;
 } MinigameTwinklePool;
 
+/* PORT: an effect sprite (func_87F03F38, fragment64_326820): a slot's record, drawn with texture file 159 (func_87F04018).
+ * Scalars stay at their N64 offsets; the owner pointer moved to the end. 0x20 bytes on the N64. */
+typedef struct MinigameFx {
+    /* 0x00 */ f32 size;
+    /* 0x04 */ s32 life;            // frames
+    /* 0x08 */ u32 unk_08;          // N64: the owner pool (now `owner`)
+    /* 0x0C */ u8 mode;
+    /* 0x0D */ u8 unk_0D;
+    /* 0x0E */ u16 stamp;           // the last frame counted (D_80094904)
+    /* 0x10 */ Color_RGBA8 environment;
+    /* 0x14 */ s16 spin;
+    /* 0x16 */ u8 unk_16[2];
+    /* 0x18 */ f32 scaleStep;       // scale multiplier per frame
+    /* 0x1C */ u16 frame;           // high byte picks the texture entry (D_87F0F670)
+    /* 0x1E */ u16 frameStep;
+    struct MinigameFxPool *owner;
+} MinigameFx;
+
+/* The effect pool (func_87F03BB0): 0x20 bytes on the N64. */
+typedef struct MinigameFxPool {
+    /* 0x00 */ F2684State pool;
+    /* 0x14 */ MinigameModelSlot *slots;
+    /* 0x18 */ MinigameFx *records;
+    /* 0x1C */ void *geo;
+} MinigameFxPool;
+
 /* A panel colour: named bytes in N64 (big-endian word) order. Set it by byte (func_87F0BD30), never as .packed. */
 typedef union SlotPanelColor {
     struct {

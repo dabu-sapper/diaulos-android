@@ -3345,7 +3345,7 @@ extern f32 D_86710C08[];
 extern s16 D_86710C40[][0xB4];
 extern f32 D_86710C4C;
 extern f32 D_86710C50;
-extern u8 D_86727C90[];
+extern struct MinigameFxPool D_86727C90; // PORT: effect pool (func_87F03BB0), host-sized
 extern u8 D_86727CB0[];
 extern s32 D_86727CD8[];
 extern u32 D_86727CE8[];
@@ -3904,7 +3904,7 @@ extern u8 D_87F0FB90[];
 extern u8 D_87F0FB98[];
 extern Gfx D_87F0FBC8[];
 extern s32 D_87F10CD0[];
-extern u32 D_87F10D00[];
+extern u8 D_87F10D00[]; // PORT: a geo layout script (big-endian bytes)
 extern u32 D_87F10D6C[];
 extern u32 D_87F10D74[];
 extern u32 D_87F10D7C[];
@@ -3931,27 +3931,27 @@ extern u32 D_87F10E1C[];
 extern u32 D_87F10E24[];
 extern u32 D_87F10E2C[];
 extern u32 D_87F10E34[];
-extern u32 D_87F10E50[];
-extern u32 D_87F10E98[];
-extern u32 D_87F10EB0[];
-extern u32 D_87F10EC4[];
-extern u32 D_87F10EDC[];
-extern u32 D_87F10F30[];
-extern u32 D_87F10F84[];
-extern u32 D_87F10F98[];
-extern u32 D_87F10FC0[];
-extern u32 D_87F10FE8[];
-extern u32 D_87F11010[];
-extern u32 D_87F11070[];
-extern u32 D_87F110B8[];
-extern u32 D_87F11100[];
-extern u32 D_87F11148[];
-extern u32 D_87F11164[];
-extern u32 D_87F11180[];
+extern struct unk_func_800505AC D_87F10E50; // PORT: an image animation key list (4F800.h), lifted with its pointer
+extern struct unk_func_800505AC D_87F10E98; // PORT: an image animation key list (4F800.h), lifted with its pointer
+extern struct unk_func_800505AC D_87F10EB0; // PORT: an image animation key list (4F800.h), lifted with its pointer
+extern struct unk_func_800505AC D_87F10EC4; // PORT: an image animation key list (4F800.h), lifted with its pointer
+extern struct unk_func_800505AC D_87F10EDC; // PORT: an image animation key list (4F800.h), lifted with its pointer
+extern struct unk_func_800505AC D_87F10F30; // PORT: an image animation key list (4F800.h), lifted with its pointer
+extern struct unk_func_800505AC D_87F10F84; // PORT: an image animation key list (4F800.h), lifted with its pointer
+extern struct unk_func_800505AC D_87F10F98; // PORT: an image animation key list (4F800.h), lifted with its pointer
+extern struct unk_func_800505AC D_87F10FC0; // PORT: an image animation key list (4F800.h), lifted with its pointer
+extern struct unk_func_800505AC D_87F10FE8; // PORT: an image animation key list (4F800.h), lifted with its pointer
+extern struct unk_func_800505AC D_87F11010; // PORT: an image animation key list (4F800.h), lifted with its pointer
+extern struct unk_func_800505AC D_87F11070; // PORT: an image animation key list (4F800.h), lifted with its pointer
+extern struct unk_func_800505AC D_87F110B8; // PORT: an image animation key list (4F800.h), lifted with its pointer
+extern struct unk_func_800505AC D_87F11100; // PORT: an image animation key list (4F800.h), lifted with its pointer
+extern struct unk_func_800505AC D_87F11148; // PORT: an image animation key list (4F800.h), lifted with its pointer
+extern struct unk_func_800505AC D_87F11164; // PORT: an image animation key list (4F800.h), lifted with its pointer
+extern struct unk_func_800505AC D_87F11180; // PORT: an image animation key list (4F800.h), lifted with its pointer
 extern Gfx D_87F11190[];
-extern u8 D_87F1121C;
-extern u8 D_87F11234;
-extern u8 D_87F11298;
+extern struct unk_func_800505AC D_87F1121C; // PORT: an image animation key list (4F800.h), lifted with its pointer
+extern struct unk_func_800505AC D_87F11234; // PORT: an image animation key list (4F800.h), lifted with its pointer
+extern struct unk_func_800505AC D_87F11298; // PORT: an image animation key list (4F800.h), lifted with its pointer
 extern u8 D_87F112B0[];
 extern u8 D_87F112C0[];
 extern Gfx D_87F11380[];
