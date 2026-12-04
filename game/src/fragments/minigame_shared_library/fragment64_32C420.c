@@ -139,7 +139,7 @@ void func_87F09EBC(Fragment64PanelState *state, u8 *session) {
     s32 status;
     s32 i;
 
-    func_87F0E390((MinigameInput *)state->input, session);
+    func_87F0E390(&state->input, session);
     for (i = 0; i < 4; i++) {
         state->archives[i] = func_8004DC6C(0x5D + i);
         if (state->archives[i] != 0) {
@@ -247,7 +247,7 @@ s32 Fragment64_UpdateBounceAndConfirm(Fragment64PanelState *state) {
     u16 buttons;
 
     done = 0;
-    buttons = func_87F0E610((MinigameInput *)state->input, func_80001FF0());
+    buttons = func_87F0E610(&state->input, func_80001FF0());
     if (state->flags & 1) {
         state->velocity += 58.80000305f / (f32)func_80001FF0();
         state->y += state->velocity;
