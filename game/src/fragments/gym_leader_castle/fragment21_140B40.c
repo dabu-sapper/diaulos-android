@@ -1,5 +1,12 @@
 #include "global.h"
 #include "fragment21.h"
+#include <string.h>
+
+// PORT: the fragment's .bss state, C-owned and host-typed (see fragment21.h).
+Fragment21SelectionState gCastleScreen; // D_82508D00
+CastleSlot gCastleSlots[10];            // D_82508D10
+CastleState gCastle;                    // D_82508F68
+InitCAE0 *D_82508680;
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: func_80004B4C is declared in port_types.h
@@ -12,59 +19,52 @@ void func_82507BD0(void);
 
 /* Declarations carried over from fragment21_13FFA0.c, which this file
  * continued before func_82500780 was given its own file. */
-extern s32 D_82508F80;
 extern f32 D_80088E50[];
 extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
-extern void func_82502120(void *, void *, s32, s32, s32);
 // PORT: D_80094E78 is declared in a header
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-s32 func_825001F8(s32 arg0, void *arg1);
 #ifndef ROUND_MAX
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 #endif
 
-extern u8 D_82508798[];
-s32 func_82500BC0(s32 arg0, u8 *arg1) {
+// 'y_00'-style node of each entry: bobs next to the cursor entry while input is open.
+s32 func_82500BC0(s32 arg0, UiNode *arg1) {
     s32 index;
-    s16 *pos;
+    CastleSlot *slot;
     s32 offset;
 
-    index = *(s32 *)(arg1 + 0x20);
+    index = (s32)(intptr_t)arg1->userData;
+    slot = &gCastleSlots[index];
     switch (arg0) {
         case 0:
-            arg1[0x28] = 0x21;
-            pos = (s16 *)(D_82508D10 + index * 0x3C);
-            if (arg1) {} // FAKE
-            pos[8] = *(s16 *)(arg1 + 8);
-            pos[9] = *(s16 *)(arg1 + 0xA);
+            UI_IMAGE(arg1)->renderMode = 0x21;
+            slot->yPos.x = arg1->x;
+            slot->yPos.y = arg1->y;
             break;
         case 1:
-            if (D_82508F7E != 0) {
-                if (index != D_82508F6A) {
-                    *(u16 *)(arg1 + 2) &= 0xFFFD;
-                    // FAKE: D_825087BC read through D_82508798 so IDO does not keep its address in
-                    // a register across the three reads and the store.
-                    arg0 = *(s16 *)(D_82508798 + 0x24);
+            if (gCastle.unk_16 != 0) {
+                if (index != gCastle.cursor) {
+                    arg1->status &= 0xFFFD;
+                    arg0 = D_825087BC;
                 } else {
                     arg0 = D_825087BC;
-                    *(u16 *)(arg1 + 2) |= 2;
+                    arg1->status |= 2;
                     if (arg0 < 6) {
                         offset = arg0;
                     } else {
                         offset = 12 - arg0;
                     }
-                    pos = (s16 *)(D_82508D10 + index * 0x3C);
-                    *(s16 *)(arg1 + 8) = pos[8] + offset;
-                    *(s16 *)(arg1 + 0xA) = pos[9];
+                    arg1->x = slot->yPos.x + offset;
+                    arg1->y = slot->yPos.y;
                 }
             } else {
-                *(u16 *)(arg1 + 2) &= 0xFFFD;
+                arg1->status &= 0xFFFD;
                 arg0 = D_825087BC;
             }
-            if (index == 0 && D_82508F70 == 0) {
+            if (index == 0 && gCastle.paused == 0) {
                 arg0 = (s16)((arg0 + 1) % 12);
                 D_825087BC = arg0;
             }
@@ -73,50 +73,51 @@ s32 func_82500BC0(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-s32 func_82500CF0(s32 arg0, void *arg1) { s32 index = *(s32 *)((u8 *)arg1 + 0x20); if (arg0 != 0) { if (arg0 != 1) { } } else { D_82508FA4[index] = arg1; } return 0; }
+// 'r_cl': colour holder of the window frame.
+s32 func_82500CF0(s32 arg0, UiNode *arg1) { s32 index = (s32)(intptr_t)arg1->userData; if (arg0 != 0) { if (arg0 != 1) { } } else { gCastle.fade.clNodes[index] = arg1; } return 0; }
 
-s32 func_82500D24(s32 arg0, void *arg1) { s32 index = *(s32 *)((u8 *)arg1 + 0x20); switch (arg0) { case 0: D_82508FAC[index] = arg1; break; case 1: *(u8 *)((u8 *)arg1 + 0x2F) = D_82508F94; break; } return 0; }
+// 'r_rg': the frame image, faded with the window.
+s32 func_82500D24(s32 arg0, UiNode *arg1) { s32 index = (s32)(intptr_t)arg1->userData; switch (arg0) { case 0: gCastle.fade.rgNodes[index] = arg1; break; case 1: UI_IMAGE(arg1)->primColor[3] = gCastle.fade.alpha; break; } return 0; }
 
 extern Gfx *D_800D0510;
 // PORT: D_80094E38 is declared in a header
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-s32 func_82500D68(s32 arg0, u8 *arg1) {
-    s32 pad0; // FAKE
+// 'clmp': stretches its image left and right of the 'r_rg' frame.
+s32 func_82500D68(s32 arg0, UiNode *arg1) {
     s32 index;
-    s32 pad1[2]; // FAKE
     u8 *tex;
     s32 w;
-    u8 *bar;
-    u8 *rec;
+    u16 *bar;
+    UiImageNode *rec;
     s32 x;
     s32 y;
     s32 h;
 
-    index = *(s32 *)(arg1 + 0x20);
+    index = (s32)(intptr_t)arg1->userData;
     switch (arg0) {
         case 0:
-            *(u16 *)(arg1 + 2) &= 0xFFFD;
+            arg1->status &= 0xFFFD;
             break;
         case 1:
-            tex = (u8 *)func_8004C990(*(u16 *)(arg1 + 0x24), *(u16 *)(arg1 + 0x26));
+            tex = (u8 *)func_8004C990(UI_IMAGE(arg1)->archive, UI_IMAGE(arg1)->entry);
             if (tex == NULL) {
                 break;
             }
-            rec = (u8 *)D_82508FAC[index];
+            rec = UI_IMAGE(gCastle.fade.rgNodes[index]);
             if (rec == NULL) {
                 break;
             }
-            bar = (u8 *)func_8004C990(*(u16 *)(rec + 0x24), *(u16 *)(rec + 0x26));
+            bar = (u16 *)func_8004C990(rec->archive, rec->entry); // texture header: width, height
             gSPDisplayList(D_800D0510++, D_80094E38);
-            gDPSetEnvColor(D_800D0510++, 255, 255, 255, D_82508F94);
+            gDPSetEnvColor(D_800D0510++, 255, 255, 255, gCastle.fade.alpha);
             func_8004D1FC(tex);
-            y = *(s16 *)(rec + 0xA);
-            h = *(u16 *)(bar + 2);
-            w = *(s16 *)(rec + 8);
+            y = rec->node.y;
+            h = bar[1];
+            w = rec->node.x;
             GfxRect_DrawTextured(0, y, w, h, 0, 0, 0, 1024, 0);
-            x = *(u16 *)bar + *(s16 *)(rec + 8);
+            x = bar[0] + rec->node.x;
             GfxRect_DrawTextured(x, y, 640 - x, h, 0, 0, 0, 1024, 0);
             break;
     }
@@ -128,7 +129,7 @@ extern Gfx *D_800D0510;
 // PORT: D_80094F50 is declared in a header
 // PORT: func_8004D19C is declared in port_types.h
 
-void func_82500EF4(s32 x, s32 y, s32 tex, u8 *env, u8 *prim) {
+void func_82500EF4(s32 x, s32 y, void *tex, u8 *env, u8 *prim) {
     gSPDisplayList(D_800D0510++, D_80094E78);
     gDPSetAlphaDither(D_800D0510++, G_AD_NOISE);
     gDPSetAlphaCompare(D_800D0510++, G_AC_DITHER);
@@ -139,116 +140,111 @@ void func_82500EF4(s32 x, s32 y, s32 tex, u8 *env, u8 *prim) {
 }
 
 // PORT: func_8004C990 is declared in port_types.h
-void func_82500EF4(s32, s32, s32, u8 *, u8 *);
 
-s32 func_82501034(s32 arg0, u8 *arg1) {
+// 'r_li': drawn in the 'r_cl' colours.
+s32 func_82501034(s32 arg0, UiNode *arg1) {
     s32 index;
-    u8 *entry;
-    u8 *color0;
-    u8 *color1;
+    UiImageNode *image = UI_IMAGE(arg1);
+    UiNode *colors;
 
-    index = *(s32 *)(arg1 + 0x20);
+    index = (s32)(intptr_t)arg1->userData;
     switch (arg0) {
         case 0:
-            arg1[0x28] = 2;
-            *(u16 *)(arg1 + 2) &= 0xFFFD;
+            image->renderMode = 2;
+            arg1->status &= 0xFFFD;
             break;
         case 1:
-            entry = (u8 *)&D_82508F88 + index * 4;
-            color0 = arg1 + 0x2C;
-            color1 = arg1 + 0x30;
-            if (*(u8 **)(entry + 0x1C) != NULL) {
-                *(unk_func_82501034 *)color0 = *(unk_func_82501034 *)(*(u8 **)(entry + 0x1C) + 0x28);
-                *(unk_func_82501034 *)color1 = *(unk_func_82501034 *)(*(u8 **)(entry + 0x1C) + 0x2C);
+            colors = gCastle.fade.clNodes[index];
+            if (colors != NULL) {
+                memcpy(image->primColor, UI_TEXT(colors)->color, 4);
+                memcpy(image->envColor, UI_TEXT(colors)->color2, 4);
             }
-            arg1[0x2F] = D_82508F92;
-            func_82500EF4(*(s16 *)(arg1 + 8), *(s16 *)(arg1 + 0xA), func_8004C990(*(u16 *)(arg1 + 0x24), *(u16 *)(arg1 + 0x26)), color0, color1);
+            image->primColor[3] = gCastle.fade.unk_0A;
+            func_82500EF4(arg1->x, arg1->y, func_8004C990(image->archive, image->entry), image->primColor, image->envColor);
             break;
     }
     return 0;
 }
 
-s32 func_825010F8(s32 arg0, u8 *arg1) {
+// 'wind': the window panel; follows the fade's size while it opens.
+s32 func_825010F8(s32 arg0, UiNode *arg1) {
     s32 index;
     s32 dx;
+    Fragment21Fade *fade = &gCastle.fade;
+    UiPanelNode *panel = UI_PANEL(arg1);
 
-    index = *(s32 *)(arg1 + 0x20);
+    index = (s32)(intptr_t)arg1->userData;
     switch (arg0) {
         case 0:
-            *(s16 *)((u8 *)&D_82508F88 + index * 4 + 0x2C) = *(s16 *)(arg1 + 8);
-            *(s16 *)((u8 *)&D_82508F88 + index * 4 + 0x2E) = *(s16 *)(arg1 + 0xA);
-            *(s16 *)((u8 *)&D_82508F88 + index * 2 + 0x34) = *(s16 *)(arg1 + 0xC);
-            *(s16 *)((u8 *)&D_82508F88 + index * 2 + 0x38) = *(s16 *)(arg1 + 0xE);
-            *(s16 *)((u8 *)&D_82508F88 + index * 2 + 0x3C) = *(s16 *)(arg1 + 0x28);
-            *(s16 *)((u8 *)&D_82508F88 + index * 2 + 0x40) = *(s16 *)(arg1 + 0x2A);
+            fade->windPos[index].x = arg1->x;
+            fade->windPos[index].y = arg1->y;
+            fade->windWidth[index] = arg1->width;
+            fade->windHeight[index] = arg1->height;
+            fade->fillWidth[index] = panel->fillWidth;
+            fade->fillHeight[index] = panel->fillHeight;
             break;
         case 1:
-            if (D_82508F8A & 1) {
-                *(u16 *)(arg1 + 2) |= 2;
-                *(s16 *)(arg1 + 0xC) = D_82508F96;
-                *(s16 *)(arg1 + 0xE) = D_82508F98;
-                dx = *(s16 *)(arg1 + 0xC) - *(s16 *)((u8 *)&D_82508F88 + index * 2 + 0x34);
-                arg0 = *(s16 *)(arg1 + 0xE) - *(s16 *)((u8 *)&D_82508F88 + index * 2 + 0x38);
-                *(s16 *)(arg1 + 0x28) = *(s16 *)((u8 *)&D_82508F88 + index * 2 + 0x3C) + dx;
-                if (*(s16 *)(arg1 + 0x28) < 0) {
-                    *(s16 *)(arg1 + 0x28) = 0;
+            if (fade->flags & 1) {
+                arg1->status |= 2;
+                arg1->width = fade->width;
+                arg1->height = fade->height;
+                dx = arg1->width - fade->windWidth[index];
+                arg0 = arg1->height - fade->windHeight[index];
+                panel->fillWidth = fade->fillWidth[index] + dx;
+                if (panel->fillWidth < 0) {
+                    panel->fillWidth = 0;
                 }
-                *(s16 *)(arg1 + 0x2A) = *(s16 *)((u8 *)&D_82508F88 + index * 2 + 0x40) + arg0;
-                if (*(s16 *)(arg1 + 0x2A) < 0) {
-                    *(s16 *)(arg1 + 0x2A) = 0;
+                panel->fillHeight = fade->fillHeight[index] + arg0;
+                if (panel->fillHeight < 0) {
+                    panel->fillHeight = 0;
                 }
-                *(s16 *)(arg1 + 8) = *(s16 *)((u8 *)&D_82508F88 + index * 4 + 0x2C) + (*(s16 *)((u8 *)&D_82508F88 + index * 2 + 0x34) - *(s16 *)(arg1 + 0xC)) / 2;
+                arg1->x = fade->windPos[index].x + (fade->windWidth[index] - arg1->width) / 2;
             } else {
-                *(u16 *)(arg1 + 2) &= 0xFFFD;
+                arg1->status &= 0xFFFD;
             }
             break;
     }
     return 0;
 }
 
-s32 func_82501244(s32 arg0, void *arg1) { s32 index; u8 *entry; index = *(s32 *)((u8 *)arg1 + 0x20); if ((arg0 != 0) && (arg0 == 1)) { entry = (u8 *)&D_82508F88 + index * 2; if ((*(s16 *)(entry + 0x34) == D_82508F96) && (*(s16 *)(entry + 0x38) == D_82508F98)) { *(u16 *)((u8 *)arg1 + 2) |= 2; } else { *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD; } } return 0; }
+// 'slif': shown once the window has its full size.
+s32 func_82501244(s32 arg0, UiNode *arg1) { s32 index; Fragment21Fade *fade = &gCastle.fade; index = (s32)(intptr_t)arg1->userData; if ((arg0 != 0) && (arg0 == 1)) { if ((fade->windWidth[index] == fade->width) && (fade->windHeight[index] == fade->height)) { arg1->status |= 2; } else { arg1->status &= 0xFFFD; } } return 0; }
 
 extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void *func_8005049C(void *, s32);
-extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
 void func_825012B4(void) {
-    u8 *cfg;
-    u8 *base; // FAKE
+    CastleMenuConfig *cfg;
     s32 i;
-    u8 *slot;
-    s32 resource;
+    void *resource;
     void *pool;
+    UiNode *tree;
 
-    base = D_82508F84;
-    cfg = base;
+    cfg = gCastle.config;
     for (i = 0; i < 2; i++) {
-        slot = D_82508F68 + i * 4;
-        if (*(s16 *)(cfg + 0x44) >= 0) {
-            resource = func_8004DC6C(*(s16 *)(cfg + 0x44));
-            if (resource != 0) {
+        if (cfg->uiScripts[i] >= 0) {
+            resource = func_8004DC6C(cfg->uiScripts[i]);
+            if (resource != NULL) {
                 func_8004DCFC((u8 *)resource, NULL);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
-                *(s32 *)(slot + 0x34) = func_8004EB58((s32)pool, resource);
+                gCastle.fade.trees[i] = func_8004EB58(pool, resource);
                 MainPool_FinalizeAllocation(pool);
             } else {
-                *(s32 *)(slot + 0x34) = 0;
+                gCastle.fade.trees[i] = NULL;
             }
-            *(s32 *)(slot + 0x3C) = 0;
-            if (*(void **)(slot + 0x34) != NULL) {
-                func_8004E308(func_8005049C(*(void **)(slot + 0x34), 0x725F636C /* 'r_cl' */), func_82500CF0, i);
-                func_8004E308(func_8005049C(*(void **)(slot + 0x34), 0x725F7267 /* 'r_rg' */), func_82500D24, i);
-                func_8004E308(func_8005049C(*(void **)(slot + 0x34), 0x636C6D70 /* 'clmp' */), func_82500D68, i);
-                func_8004E308(func_8005049C(*(void **)(slot + 0x34), 0x725F6C69 /* 'r_li' */), func_82501034, i);
-                func_8004E308(func_8005049C(*(void **)(slot + 0x34), 0x77696E64 /* 'wind' */), func_825010F8, i);
-                func_8004E308(func_8005049C(*(void **)(slot + 0x34), 0x736C6966 /* 'slif' */), func_82501244, i);
+            gCastle.fade.clNodes[i] = NULL;
+            tree = gCastle.fade.trees[i];
+            if (tree != NULL) {
+                func_8004E308(func_8005049C(tree, 0x725F636C /* 'r_cl' */), func_82500CF0, (void *)(intptr_t)i);
+                func_8004E308(func_8005049C(tree, 0x725F7267 /* 'r_rg' */), func_82500D24, (void *)(intptr_t)i);
+                func_8004E308(func_8005049C(tree, 0x636C6D70 /* 'clmp' */), func_82500D68, (void *)(intptr_t)i);
+                func_8004E308(func_8005049C(tree, 0x725F6C69 /* 'r_li' */), func_82501034, (void *)(intptr_t)i);
+                func_8004E308(func_8005049C(tree, 0x77696E64 /* 'wind' */), func_825010F8, (void *)(intptr_t)i);
+                func_8004E308(func_8005049C(tree, 0x736C6966 /* 'slif' */), func_82501244, (void *)(intptr_t)i);
             }
         }
-        cfg += 2;
     }
 }
 
@@ -269,7 +265,7 @@ void func_825012B4(void) {
 //           flags bit 3 set returns 0, otherwise 0x301 if all eight low bits of
 //           D_82508FCE are set and 0 if one is clear.
 //
-s32 func_82501490(s32 mode, s32 kind, void *config, u8 flags, s32 counter) {
+s32 func_82501490(s32 mode, s32 kind, CastleMenuEntry *config, u8 flags, s32 counter) {
     s32 result = 0;
     u16 *maskBits;
     s32 index;
@@ -279,7 +275,7 @@ s32 func_82501490(s32 mode, s32 kind, void *config, u8 flags, s32 counter) {
         goto finished;
 
     case 1:
-        switch (*(s16 *)((u8 *)config + 0x26)) {
+        switch (config->trainerId) {
         case 0xB:
             if (flags & 1) {
                 break;
@@ -298,7 +294,7 @@ s32 func_82501490(s32 mode, s32 kind, void *config, u8 flags, s32 counter) {
         break;
 
     case 2:
-        switch (*(s16 *)((u8 *)config + 0x26)) {
+        switch (config->trainerId) {
         case 0xE:
             if (kind != 3) {
                 break;
@@ -306,14 +302,14 @@ s32 func_82501490(s32 mode, s32 kind, void *config, u8 flags, s32 counter) {
             result = 0x200;
             goto finished;
         case 0xF:
-            if (*(s16 *)((u8 *)D_82508680 + 2) != 0xF) {
+            if (D_82508680->value4 != 0xF) {
                 break;
             }
             result = 0x201;
             if (counter != 0) {
                 break;
             }
-            *(s16 *)((u8 *)D_82508680 + 2) = -1;
+            D_82508680->value4 = -1;
             goto finished;
         default:
             goto finished;
@@ -321,7 +317,7 @@ s32 func_82501490(s32 mode, s32 kind, void *config, u8 flags, s32 counter) {
         break;
 
     case 3:
-        if (*(s16 *)((u8 *)config + 0x26) == 0x18) {
+        if (config->trainerId == 0x18) {
             break;
         }
         if (!(flags & 4)) {
@@ -331,7 +327,7 @@ s32 func_82501490(s32 mode, s32 kind, void *config, u8 flags, s32 counter) {
         if (flags & 8) {
             break;
         }
-        maskBits = &D_82508FCE;
+        maskBits = &gCastle.save.unk_02;
         result = 0x301;
         index = 0;
         while (1) {
@@ -350,66 +346,50 @@ finished:
 }
 /* mkdraft:func_82501490 end */
 
-extern void func_825085E4(void);
 extern void Audio_RequestIfChanged(s32);
 void func_825015D8(u16 arg0)
 {
-    u16 *new_var;
-    u16 *state = (u16 *)D_82508F68;
-    u16 flags;
-    state[0x10] = arg0;
-    state[0x11] = 0;
-    state[0x12] = 1;
-    state[0x13] = 0;
-    state[0x14] = 0;
-    state[0x15] = 0;
-    state[0x16] = 0;
-    new_var = &flags;
-    state[0x17] = 0x30;
-    state[0x18] = 0x30;
-    state[0x11] &= 0xFFFE;
+    Fragment21Fade *fade = &gCastle.fade;
+    fade->id = arg0;
+    fade->flags = 0;
+    fade->mode = 1;
+    fade->timer = 0;
+    fade->state = 0;
+    fade->unk_0A = 0;
+    fade->alpha = 0;
+    fade->width = 0x30;
+    fade->height = 0x30;
+    fade->flags &= 0xFFFE;
     func_825085E4();
     switch (arg0) {
         case 0x100:
             Audio_RequestIfChanged(0x45);
-            flags = D_82508F8A;
-            flags |= 2;
-            D_82508F8A = *new_var;
+            fade->flags |= 2;
             break;
         case 0x101:
             Audio_RequestIfChanged(0x55);
-            flags = D_82508F8A;
-            flags &= 0xFFFD;
-            flags |= 8;
-            D_82508F8A = *new_var;
+            fade->flags &= 0xFFFD;
+            fade->flags |= 8;
             break;
         case 0x200:
             Audio_RequestIfChanged(0x5B);
-            flags = D_82508F8A;
-            flags |= 2;
-            flags |= 4;
-            D_82508F8A = *new_var;
+            fade->flags |= 2;
+            fade->flags |= 4;
             break;
         case 0x201:
             Audio_RequestIfChanged(0x5C);
-            flags = D_82508F8A;
-            flags |= 2;
-            D_82508F8A = *new_var;
+            fade->flags |= 2;
             break;
         case 0x300:
             Audio_RequestIfChanged(0x54);
-            flags = D_82508F8A;
-            flags |= 2;
-            flags |= 8;
-            flags |= 0x10;
-            D_82508F8A = *new_var;
+            fade->flags |= 2;
+            fade->flags |= 8;
+            fade->flags |= 0x10;
             break;
         case 0x301:
             Audio_RequestIfChanged(0x5D);
-            flags = D_82508F8A;
-            flags |= 2;
-            flags |= 4;
-            D_82508F8A = *new_var;
+            fade->flags |= 2;
+            fade->flags |= 4;
             break;
         default:
             Audio_RequestIfChanged(0x45);
@@ -417,12 +397,11 @@ void func_825015D8(u16 arg0)
     }
 }
 
-void func_82501754(u16 *arg0) {
+void func_82501754(Fragment21Fade *fade) {
     s32 mask = 0;
-    s32 i = 0; // FAKE: constant index into D_82508FD8; diff score 355 without it.
     s32 enabled;
 
-    switch (*arg0) {
+    switch (fade->id) {
         case 0x100:
             mask = 1;
             break;
@@ -438,58 +417,54 @@ void func_82501754(u16 *arg0) {
     }
 
     if (mask != 0) {
-        D_82508FD8[i] |= mask;
-        enabled = (*(s16 *)D_82508680 != 0) ? 1 : 0;
-        func_80055F6C(D_82508FCC, enabled);
+        CASTLE_SAVE_FLAGS_SET(&gCastle, mask);
+        enabled = (D_82508680->flag != 0) ? 1 : 0;
+        func_80055F6C(&gCastle.save, enabled);
         func_80051D64(20, 0);
         func_80054E48(3);
     }
 }
 
 extern void func_800226C0(s32);
-extern s32 func_8250865C(void);
-extern s32 Fragment21_SetRecordColorTransition(s32, void *, s16, s16, s16, s16, s32);
-void func_82501814(u16 *arg0_) {
+void func_82501814(Fragment21Fade *fade) {
     static s16 D_825087C0 = 0x1E;
     static s16 D_825087C4 = 0xA;
     static s16 D_825087C8 = 0x1E;
     static s16 D_825087CC = 0x4;
     static s16 D_825087D0 = 0x4;
     s32 idx;
-    s16 *cnt = (s16 *)(D_82508F68 + 2);
-    s16 *a = (s16 *)arg0_;
-    u8 *state;
-    u8 *rec;
-    u8 *slot;
+    s16 *cnt = &gCastle.cursor;
+    CastleMenuConfig *state;
+    CastleMenuEntry *rec;
+    CastleSlot *slot;
     s16 end2;
     s32 d;
     f32 x;
-    s16 *p;
 
-    idx = *arg0_ & 0xFF;
-    switch (a[4]) {
+    idx = fade->id & 0xFF;
+    switch (fade->state) {
     case 0:
         if (func_8250865C() != 0) {
-            state = D_82508F84;
-            if (((u16 *)a)[1] & 4) {
-                if (*arg0_ == 0x301) {
+            state = gCastle.config;
+            if (fade->flags & 4) {
+                if (fade->id == 0x301) {
                     *cnt = 8;
                 } else {
                     *cnt += 1;
                 }
             }
-            rec = *cnt * 0x30 + *(u8 **)(state + 0x1C);
-            slot = D_82508D10 + *cnt * 0x3C;
-            a[3] = 0;
-            a[4] = 1;
+            rec = &state->entries[*cnt];
+            slot = &gCastleSlots[*cnt];
+            fade->timer = 0;
+            fade->state = 1;
             func_800226C0(0x119);
-            func_82501754(arg0_);
+            func_82501754(fade);
             func_82502528();
-            if (((u16 *)a)[1] & 2) {
-                Fragment21_SetRecordColorTransition(0, (u8 *)(*(s32 *)(slot + 8) + 0x28), *(s16 *)(rec + 0x22), 0x31,
-                                                    *(s16 *)(rec + 0x22), func_82502924(*(u8 **)(slot + 0xC)),
-                                                    ((s32 *)(slot + 0x18))[**(u8 **)(slot + 0xC)]);
-                if (*(s16 *)(rec + 0x2C) != 0) {
+            if (fade->flags & 2) {
+                Fragment21_SetRecordColorTransition(0, UI_TEXT(slot->wiNode)->color, rec->unk_22, 0x31,
+                                                    rec->unk_22, func_82502924(slot->trainerData),
+                                                    CastleSlot_LastImage(slot));
+                if (rec->unk_2C != 0) {
                     func_82507B18();
                 } else {
                     Fragment21_RequestClose();
@@ -498,71 +473,67 @@ void func_82501814(u16 *arg0_) {
         }
         break;
     case 1:
-        a[3] += 1;
-        if (a[3] < D_825087C0) {
-            x = ((f32)a[3] * 255.0f) / (f32)D_825087C0;
-            a[5] = (s32)(x + ((x > 0.0f) ? 0.5f : -0.5f));
-        } else if (a[3] < D_825087C0 + D_825087C4) {
-            a[5] = 0xFF;
+        fade->timer += 1;
+        if (fade->timer < D_825087C0) {
+            x = ((f32)fade->timer * 255.0f) / (f32)D_825087C0;
+            fade->unk_0A = (s32)(x + ((x > 0.0f) ? 0.5f : -0.5f));
+        } else if (fade->timer < D_825087C0 + D_825087C4) {
+            fade->unk_0A = 0xFF;
         } else {
             end2 = D_825087C0 + D_825087C4 + D_825087C8;
-            if (a[3] < end2) {
-                d = a[3] - D_825087C0 - D_825087C4;
+            if (fade->timer < end2) {
+                d = fade->timer - D_825087C0 - D_825087C4;
                 x = ((f32)d * 255.0f) / (f32)D_825087C8;
-                a[6] = (s32)(x + ((x > 0.0f) ? 0.5f : -0.5f));
-                a[5] = 0xFF - a[6];
+                fade->alpha = (s32)(x + ((x > 0.0f) ? 0.5f : -0.5f));
+                fade->unk_0A = 0xFF - fade->alpha;
                 if (d == D_825087C8 / 2) {
                     func_800226C0(0x118);
                 }
             } else {
-                a[3] = 0;
-                a[4] = 2;
-                a[6] = 0xFF;
-                a[5] = 0;
-                ((u16 *)a)[1] |= 1;
+                fade->timer = 0;
+                fade->state = 2;
+                fade->alpha = 0xFF;
+                fade->unk_0A = 0;
+                fade->flags |= 1;
             }
         }
         break;
     case 2:
-        a[3] += 1;
-        if (a[3] < D_825087CC) {
-            if (a[3] == 1) {
+        fade->timer += 1;
+        if (fade->timer < D_825087CC) {
+            if (fade->timer == 1) {
                 func_800226C0(0x11A);
             }
-            x = ((f32)a[3] * (f32)(*(s16 *)((u8 *)a + 0x34 + idx * 2) - 0x30)) / (f32)D_825087CC;
-            a[7] = (s32)(x + ((x > 0.0f) ? 0.5f : -0.5f)) + 0x30;
-        } else if (a[3] < D_825087CC + D_825087D0) {
-            p = (s16 *)((u8 *)a + idx * 2);
-            d = a[3] - D_825087CC;
-            a[7] = *(s16 *)((u8 *)p + 0x34);
-            x = ((f32)(*(s16 *)((u8 *)p + 0x38) - 0x30) * (f32)d) / (f32)D_825087D0;
-            a[8] = (s32)(x + ((x > 0.0f) ? 0.5f : -0.5f)) + 0x30;
+            x = ((f32)fade->timer * (f32)(fade->windWidth[idx] - 0x30)) / (f32)D_825087CC;
+            fade->width = (s32)(x + ((x > 0.0f) ? 0.5f : -0.5f)) + 0x30;
+        } else if (fade->timer < D_825087CC + D_825087D0) {
+            d = fade->timer - D_825087CC;
+            fade->width = fade->windWidth[idx];
+            x = ((f32)(fade->windHeight[idx] - 0x30) * (f32)d) / (f32)D_825087D0;
+            fade->height = (s32)(x + ((x > 0.0f) ? 0.5f : -0.5f)) + 0x30;
         } else {
-            p = (s16 *)((u8 *)a + idx * 2);
-            a[7] = *(s16 *)((u8 *)p + 0x34);
-            a[8] = *(s16 *)((u8 *)p + 0x38);
-            a[4] = 0x64;
+            fade->width = fade->windWidth[idx];
+            fade->height = fade->windHeight[idx];
+            fade->state = 0x64;
         }
         break;
     case 0x64:
-        a[2] = 2;
-        a[3] = 0;
-        a[4] = 0;
-        a[6] = 0xFF;
-        a[5] = 0;
+        fade->mode = 2;
+        fade->timer = 0;
+        fade->state = 0;
+        fade->alpha = 0xFF;
+        fade->unk_0A = 0;
         break;
     }
 }
 
-extern void *D_80087200;
-
-void func_82501CDC(void *arg0) {
-    if ((*(u16 *)((u8 *)(D_80087200) + (8))) & 0x8000) {
-        (*(s16 *)((u8 *)(arg0) + (4))) = 3;
-        (*(s16 *)((u8 *)(arg0) + (6))) = 0;
-        (*(s16 *)((u8 *)(arg0) + (8))) = 0;
-        (*(s16 *)((u8 *)(arg0) + (0xC))) = 0xFF;
-        (*(s16 *)((u8 *)(arg0) + (0xA))) = 0;
+void func_82501CDC(Fragment21Fade *fade) {
+    if (D_80087200->buttonsPressed & 0x8000) {
+        fade->mode = 3;
+        fade->timer = 0;
+        fade->state = 0;
+        fade->alpha = 0xFF;
+        fade->unk_0A = 0;
     }
 }
 
@@ -570,7 +541,6 @@ void func_82501CDC(void *arg0) {
 extern void func_800226C0(s32);
 extern void func_800225C4(s32);
 extern s32 func_80001FF0(void);
-extern void func_82508620(void);
 
 void func_82501D18(Fragment21Fade *fade) {
     /* Timing statics; like func_82501814's, IDO only keeps them in
@@ -593,20 +563,20 @@ void func_82501D18(Fragment21Fade *fade) {
             if (fade->timer == 1) {
                 func_800226C0(0x11C);
             }
-            x = (f32)(0x30 - fade->unk_38[idx]) * t;
-            fade->unk_10 = (s32)(x + ((x > 0.0f) ? 0.5f : -0.5f)) + fade->unk_38[idx];
+            x = (f32)(0x30 - fade->windHeight[idx]) * t;
+            fade->height = (s32)(x + ((x > 0.0f) ? 0.5f : -0.5f)) + fade->windHeight[idx];
         } else if (fade->timer < D_825087D8 + D_825087DC) {
             d = fade->timer - D_825087DC;
             t2 = (f32)d / (f32)D_825087D8;
-            fade->unk_10 = 0x30;
-            fade->unk_0E = (s32)((f32)(0x30 - fade->unk_34[idx]) * t2 + (((f32)(0x30 - fade->unk_34[idx]) * t2 > 0.0f) ? 0.5f : -0.5f)) + fade->unk_34[idx];
+            fade->height = 0x30;
+            fade->width = (s32)((f32)(0x30 - fade->windWidth[idx]) * t2 + (((f32)(0x30 - fade->windWidth[idx]) * t2 > 0.0f) ? 0.5f : -0.5f)) + fade->windWidth[idx];
         } else {
             fade->timer = 0;
             fade->state = 1;
             fade->flags &= ~1;
-            fade->unk_0E = 0x30;
-            fade->unk_10 = 0x30;
-            func_800226C0(*(s32 *)(D_82508F84 + 4));
+            fade->width = 0x30;
+            fade->height = 0x30;
+            func_800226C0(gCastle.config->sfx);
         }
         break;
     case 1:
@@ -631,11 +601,11 @@ void func_82501D18(Fragment21Fade *fade) {
         }
         break;
     case 100:
-        fade->unk_04 = 0;
+        fade->mode = 0;
         fade->timer = 0;
         fade->state = 0;
         if (fade->flags & 0x10) {
-            Audio_RequestIfChanged(*(s32 *)D_82508F84);
+            Audio_RequestIfChanged(gCastle.config->bgm);
         }
         break;
     }
@@ -648,48 +618,42 @@ static u8 sFragment21DataGap[0x528] = { 0 };
 
 void func_8250202C(void) {
     func_82508268();
-    switch (D_82508F8C) {                           /* irregular */
+    switch (gCastle.fade.mode) {                    /* irregular */
     case 1:
-        func_82501814(&D_82508F88);
+        func_82501814(&gCastle.fade);
         return;
     case 2:
-        func_82501CDC(&D_82508F88);
+        func_82501CDC(&gCastle.fade);
         return;
     case 3:
-        func_82501D18((Fragment21Fade *)&D_82508F88);
+        func_82501D18(&gCastle.fade);
         return;
     }
 }
 
 extern void CellularTransition_Draw(void);
-extern s32 func_8250865C(void);
-extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
-void func_825020A8(void) { u32 index; if (D_82508F8C != 0) { CellularTransition_Draw(); if (func_8250865C() != 0) { index = D_82508F88 & 0xFF; func_800503A4(D_82508F9C[index]); } } }
+void func_825020A8(void) { u32 index; if (gCastle.fade.mode != 0) { CellularTransition_Draw(); if (func_8250865C() != 0) { index = gCastle.fade.id & 0xFF; func_800503A4(gCastle.fade.trees[index]); } } }
 
 
 s32 func_82502104(void) {
-    return D_82508F8C == 0;
+    return gCastle.fade.mode == 0;
 }
 
 s32 func_82502114(void) {
-    return D_82508F88;
+    return gCastle.fade.id;
 }
 
 #ifndef ROUND_MAX
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 #endif
 
-void func_82502120(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4)
+// Cursor colours from the 'bg_c' text node's two colours, scaled by the cursor's place in the list.
+void func_82502120(u8 *p0, u8 *p1, s32 arg2, s32 arg3, s32 arg4)
 {
-    s32 *new_var;
-    new_var = &D_82508F80;
-    if ((*new_var) != 0)
+    UiTextNode *node = UI_TEXT(gCastle.bgColorNode);
+    f32 scale;
+    if (node != NULL)
     {
-        u8 *p0;
-        u8 *p1;
-        f32 scale;
-        p0 = arg0;
-        p1 = arg1;
         if (arg4 < 0)
         {
             scale = 0.0f;
@@ -702,19 +666,20 @@ void func_82502120(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4)
                 scale = 0.0f;
             }
         }
-        p0[0] = (u8) ((s32) ROUND_MAX(((f32) (*((u8 *) (((u8 *) (*new_var)) + 0x28)))) * scale));
-        p0[1] = (u8) ((s32) ROUND_MAX(((f32) (*((u8 *) (((u8 *) (*new_var)) + 0x29)))) * scale));
-        p0[2] = (u8) ((s32) ROUND_MAX(((f32) (*((u8 *) (((u8 *) (*new_var)) + 0x2A)))) * scale));
+        p0[0] = (u8) ((s32) ROUND_MAX(((f32) node->color[0]) * scale));
+        p0[1] = (u8) ((s32) ROUND_MAX(((f32) node->color[1]) * scale));
+        p0[2] = (u8) ((s32) ROUND_MAX(((f32) node->color[2]) * scale));
         p0[3] = 0xFF;
-        p1[0] = (u8) ((s32) ROUND_MAX(((f32) (*((u8 *) (((u8 *) (*new_var)) + 0x2C)))) * scale));
-        p1[1] = (u8) ((s32) ROUND_MAX(((f32) (*((u8 *) (((u8 *) (*new_var)) + 0x2D)))) * scale));
-        p1[2] = (u8) ((s32) ROUND_MAX(((f32) (*((u8 *) (((u8 *) (*new_var)) + 0x2E)))) * scale));
+        p1[0] = (u8) ((s32) ROUND_MAX(((f32) node->color2[0]) * scale));
+        p1[1] = (u8) ((s32) ROUND_MAX(((f32) node->color2[1]) * scale));
+        p1[2] = (u8) ((s32) ROUND_MAX(((f32) node->color2[2]) * scale));
         p1[3] = 0xFF;
     }
     else
     {
-        *((u32 *) arg0) = 0xFF;
-        *((u32 *) arg1) = 0xFF;
+        // PORT: the N64 stored the word 0xFF (R, G, B = 0, A = 0xFF)
+        UiColor_Set(p0, 0xFF);
+        UiColor_Set(p1, 0xFF);
     }
 }
 
@@ -731,7 +696,7 @@ s32 func_82502404(s16 *arg0, s16 *arg1, s32 arg2, u16 arg3, u8 arg4, s32 arg5, s
         case 2:
             if (arg5 == 0) {
                 result = 1;
-            } else if (*(s16 *)((u8 *)D_82508680 + 2) == 0xE) {
+            } else if (D_82508680->value4 == 0xE) {
                 result = 1;
             }
             if (arg6 == 0xE) {
@@ -772,30 +737,27 @@ s32 func_82502404(s16 *arg0, s16 *arg1, s32 arg2, u16 arg3, u8 arg4, s32 arg5, s
     return result;
 }
 
+// Clear bits of the current menu (save.unk_00 menu 1, save.pad_04 menu 2, save.unk_02 menu 3).
+static u16 Castle_MenuClearBits(s32 menuKind) {
+    switch (menuKind) {
+    case 2:
+        return CASTLE_SAVE_MENU2_FLAGS(&gCastle);
+    case 3:
+        return gCastle.save.unk_02;
+    default:
+        return gCastle.save.unk_00;
+    }
+}
 
 void func_82502528(void) {
-    u8 *state;
     u16 flags;
     s32 index;
-    s16 *p0;
-    u8 *rp;
+    CastleMenuConfig *config = gCastle.config;
 
-    state = D_82508F68;
-    switch (*(s16 *)state) {
-    case 2:
-        flags = *(u16 *)D_82508FD0;
-        break;
-    case 3:
-        flags = D_82508FCE;
-        break;
-    default:
-        flags = *(u16 *)D_82508FCC;
-        break;
-    }
-    for (index = 0; index < *(s16 *)(*(u8 **)(state + 0x1C) + 0x18); index++) {
-        p0 = (s16 *)(D_82508D10 + index * 0x3C);
-        rp = *(u8 **)(*(u8 **)(state + 0x1C) + 0x1C) + index * 0x30;
-        func_82502404(p0, (s16 *)(D_82508D12 + index * 0x3C), *(s16 *)state, flags, *(u8 *)(state + 0x70), index, *(s16 *)(rp + 0x26));
+    flags = Castle_MenuClearBits(gCastle.menuKind);
+    for (index = 0; index < config->count; index++) {
+        func_82502404(&gCastleSlots[index].visible, &gCastleSlots[index].enabled, gCastle.menuKind, flags,
+                      CASTLE_SAVE_FLAGS(&gCastle), index, config->entries[index].trainerId);
     }
 }
 
@@ -808,33 +770,31 @@ extern u8* func_8004E0F0(u8* destination, s32 id, s32 index);// PORT: as defined
 // PORT: main_pool_pop_state is declared in main_pool.h
 
 
-void func_82502634(s32 arg0, u16 arg1, u8 arg2, void *arg3, u8 *arg4, s32 arg5) {
-    s32 pad; // FAKE
+void func_82502634(s32 arg0, u16 arg1, u8 arg2, UiNode *arg3, CastleMenuEntry *arg4, s32 arg5) {
     s32 i;
     s32 j;
-    s32 pad2; // FAKE
     s32 n;
     void *ret;
     MsgTable *tbl;
     MsgEntry *sub;
-    u8 *p0;
-    u8 *rp;
+    CastleSlot *p0;
+    CastleMenuEntry *rp;
     s32 a;
     s32 b;
 
     for (i = 0; i < arg5; i++) {
-        p0 = D_82508D10 + i * 0x3C;
-        rp = arg4 + i * 0x30;
-        func_82502404((s16 *)p0, (s16 *)(D_82508D12 + i * 0x3C), arg0, arg1, arg2, i, *(s16 *)(rp + 0x26));
-        *(void **)(p0 + 4) = func_8005049C(arg3, *(s32 *)(rp + 0x18));
-        *(void **)(p0 + 8) = func_8005049C(arg3, *(s32 *)(rp + 0x1C));
-        *(u8 **)(p0 + 0xC) = func_80004B4C(D_82508D08, func_8006AB68(0x300, *(s16 *)(rp + 0x26), *(s16 *)D_82508680));
-        if (*(u8 **)(p0 + 0xC) != NULL) {
-            n = **(u8 **)(p0 + 0xC);
+        p0 = &gCastleSlots[i];
+        rp = &arg4[i];
+        func_82502404(&p0->visible, &p0->enabled, arg0, arg1, arg2, i, rp->trainerId);
+        p0->lcNode = func_8005049C(arg3, rp->nodeLC);
+        p0->wiNode = func_8005049C(arg3, rp->nodeWI);
+        p0->trainerData = func_80004B4C(gCastleScreen.archive, func_8006AB68(0x300, rp->trainerId, D_82508680->flag));
+        if (p0->trainerData != NULL) {
+            n = p0->trainerData[0];
             for (j = 0; j < 8; j++) {
-                *(s32 *)(p0 + 0x1C + j * 4) = 0;
+                p0->images[j] = NULL;
                 if (j < n) {
-                    tbl = *(MsgTable **)(p0 + 0xC);
+                    tbl = (MsgTable *)p0->trainerData;
                     sub = &tbl->e[j];
                     a = -1;
                     b = -1;
@@ -846,7 +806,7 @@ void func_82502634(s32 arg0, u16 arg1, u8 arg2, void *arg3, u8 *arg4, s32 arg5) 
                     }
                     main_pool_pop_state(0x746D7367); // 'tmsg'
                     if (a != -1 && b != -1) {
-                        *(s32 *)(p0 + 0x1C + j * 4) = func_8004E0F0(0, a, b);
+                        p0->images[j] = func_8004E0F0(0, a, b);
                     }
                 }
             }
@@ -854,73 +814,54 @@ void func_82502634(s32 arg0, u16 arg1, u8 arg2, void *arg3, u8 *arg4, s32 arg5) 
     }
 }
 
-// Archive handle and two state halfwords at 0x82508D08 in the fragment's
-// loaded data. IDO shares one lui across the three stores, so the record is
-// defined here and pinned by datamig_bss.ld.
 // PORT: BinArchive_Open is declared in port_types.h
 extern s32 func_800356CC(s32);
 extern void func_80055EF0(void *, s32);
 void func_82502854(s32 arg0) {
-    static struct { s32 archive; s16 unk4; s16 unk6; } D_82508D08 = { 0 };
     s32 enabled;
-    D_82508D08.archive = BinArchive_Open(func_800356CC(0xB), 0, 1, 1);
-    D_82508D08.unk4 = 0;
-    D_82508D08.unk6 = -1;
-    _bzero(D_82508F68, 0x7C);
-    D_82508F72 = -1;
-    enabled = (*(s16 *)D_82508680 != 0) ? 1 : 0;
-    func_80055EF0(D_82508FCC, enabled);
+    gCastleScreen.archive = BinArchive_Open((void *)(uintptr_t)func_800356CC(0xB), 0, 1, 1);
+    gCastleScreen.cursor_index = 0;
+    gCastleScreen.result_index = -1;
+    memset(&gCastle, 0, sizeof(gCastle));
+    gCastle.nextMenu = -1;
+    enabled = (D_82508680->flag != 0) ? 1 : 0;
+    func_80055EF0(&gCastle.save, enabled);
 }
 
 s16 func_825028E8(u8 *arg0)
 {
   s16 var_v1;
-  u8 new_var;
-  int new_var2;
   var_v1 = -1;
-  if (arg0 != (0 & 0xFFFFFFFFFFFFFFFF))
+  if (arg0 != NULL)
   {
-    new_var = *arg0;
-    new_var2 = new_var * 0x98;
-    var_v1 = (*((u8 *) (((u8 *) (arg0 + new_var2)) + (-0x94)))) - 1;
+    var_v1 = ((MsgTable *)arg0)->e[*arg0 - 1].pad[0] - 1;
   }
   return var_v1;
 }
 
 s16 func_82502924(u8 *arg0) {
     s16 result = -1;
-    u8 index;
-    u32 offset;
 
     if (arg0) {
-        index = *arg0;
-        offset = index * 0x98;
-        result = *(u8 *)(arg0 + offset - 0x93) - 1;
+        result = ((MsgTable *)arg0)->e[*arg0 - 1].pad[1] - 1;
     }
     return result;
 }
 
 
-extern void Fragment21_SetRecordDefaults(void *arg0, s32 arg1, s32 arg2, s32 arg3,
-                                         void *arg4, void *arg5, void *arg6, s32 arg7, s32 arg8);
-
-
-extern void Fragment21_CreateType1Record(s32 arg0, void *arg1, s16 arg2, s16 arg3, s32 arg4);
-
-extern void Fragment21_CreateType1RecordWithValues(s32 arg0, void *arg1, s16 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
-
+// Window records of the selected entry: positions and sizes from the menu tree's nodes.
+static UiNode *Castle_FindNode(s32 id) {
+    return func_8005049C(gCastleScreen.uiTree, id);
+}
 
 void func_82502960(void) {
     s32 extra_w;
-    s32 pad1; // FAKE
-    u8 *entry = D_82508D10 + *(s16 *)(D_82508F68 + 2) * 60;
-    u8 *menu = *(u8 **)(D_82508F68 + 28);
-    u8 *selected = *(s16 *)(D_82508F68 + 2) * 48 + *(u8 **)(menu + 28);
-    u8 *node;
+    CastleSlot *entry = &gCastleSlots[gCastle.cursor];
+    CastleMenuConfig *menu = gCastle.config;
+    CastleMenuEntry *selected = &menu->entries[gCastle.cursor];
+    UiNode *node;
     s32 width;
-    s32 pad2; // FAKE
     s32 height = 0;
-    s32 pad3; // FAKE
     Vec2s p0;
     Vec2s p1;
     Vec2s p2;
@@ -933,54 +874,54 @@ void func_82502960(void) {
     Vec2s extra;
     s32 k_width;
     s32 i;
-    s32 color;
+    u8 color[4];
 
     p0.x = p0.y = 0;
     p1 = p0;
     p2 = p0;
     p3 = p0;
-    color = -1;
+    memset(color, 0xFF, sizeof(color)); // N64: s32 -1
     width = 0;
-    if (*(u8 **)(entry + 8) != NULL) {
-        color = *(s32 *)(*(u8 **)(entry + 8) + 40);
+    if (entry->wiNode != NULL) {
+        memcpy(color, UI_TEXT(entry->wiNode)->color, 4);
     }
     func_8250684C();
 
-    node = func_8005049C((void *)D_82508D04, 0x4B5F5749);
+    node = Castle_FindNode(0x4B5F5749); // 'K_WI'
     if (node != NULL) {
-        p0.x = *(s16 *)(node + 8);
-        p0.y = *(s16 *)(node + 10);
-        width = *(s16 *)(node + 12);
-        height = *(s16 *)(node + 14);
+        p0.x = node->x;
+        p0.y = node->y;
+        width = node->width;
+        height = node->height;
     }
-    node = func_8005049C((void *)D_82508D04, 0x475F4E4D);
+    node = Castle_FindNode(0x475F4E4D); // 'G_NM'
     if (node != NULL) {
-        p1.x = *(s16 *)(node + 8);
-        p1.y = *(s16 *)(node + 10);
+        p1.x = node->x;
+        p1.y = node->y;
     }
-    node = func_8005049C((void *)D_82508D04, 0x545F3031);
+    node = Castle_FindNode(0x545F3031); // 'T_01'
     if (node != NULL) {
-        p2.x = *(s16 *)(node + 8);
-        p2.y = *(s16 *)(node + 10);
+        p2.x = node->x;
+        p2.y = node->y;
     }
-    node = func_8005049C((void *)D_82508D04, 0x4B303030);
+    node = Castle_FindNode(0x4B303030); // 'K000'
     if (node != NULL) {
-        p3.x = *(s16 *)(node + 8);
-        p3.y = *(s16 *)(node + 10);
+        p3.x = node->x;
+        p3.y = node->y;
     }
-    node = func_8005049C((void *)D_82508D04, 0x6B5F7730);
-    k_width = node != NULL ? *(s16 *)(node + 12) : width;
+    node = Castle_FindNode(0x6B5F7730); // 'k_w0'
+    k_width = node != NULL ? node->width : width;
 
-    Fragment21_SetRecordDefaults(&p0, width, height, k_width, &p1, &p2, &p3, *(s16 *)(menu + 20), *(s16 *)(menu + 22));
+    Fragment21_SetRecordDefaults(&p0, width, height, k_width, &p1, &p2, &p3, menu->unk_14, menu->unk_16);
 
     extra.x = extra.y = 0;
-    if (*(s32 *)(menu + 40) != 0) {
-        node = func_8005049C((void *)D_82508D04, *(s32 *)(menu + 40));
+    if (menu->nodeIds[0] != 0) {
+        node = Castle_FindNode(menu->nodeIds[0]);
         if (node != NULL) {
-            extra.x = *(s16 *)(node + 8);
-            extra.y = *(s16 *)(node + 10);
-            extra_w = *(s16 *)(node + 12);
-            func_82506AA4((s16 *)&extra, extra_w, *(s16 *)(node + 14));
+            extra.x = node->x;
+            extra.y = node->y;
+            extra_w = node->width;
+            func_82506AA4((s16 *)&extra, extra_w, node->height);
         }
     }
 
@@ -989,98 +930,62 @@ void func_82502960(void) {
     for (i = 0; i < 4; i++) {
         corners[i] = p4;
     }
-    if (*(s32 *)(menu + 44) != 0) {
-        node = func_8005049C((void *)D_82508D04, *(s32 *)(menu + 44));
+    if (menu->nodeIds[1] != 0) {
+        node = Castle_FindNode(menu->nodeIds[1]);
         if (node != NULL) {
-            p4.x = *(s16 *)(node + 8);
-            p4.y = *(s16 *)(node + 10);
-            w1 = *(s16 *)(node + 12);
-            h1 = *(s16 *)(node + 14);
+            p4.x = node->x;
+            p4.y = node->y;
+            w1 = node->width;
+            h1 = node->height;
         }
     }
-    if (*(s32 *)(menu + 48) != 0) {
-        node = func_8005049C((void *)D_82508D04, *(s32 *)(menu + 48));
+    if (menu->nodeIds[2] != 0) {
+        node = Castle_FindNode(menu->nodeIds[2]);
         if (node != NULL) {
-            p5.x = *(s16 *)(node + 8);
-            p5.y = *(s16 *)(node + 10);
+            p5.x = node->x;
+            p5.y = node->y;
         }
     }
-    if (*(s32 *)(menu + 52) != 0) {
-        node = func_8005049C((void *)D_82508D04, *(s32 *)(menu + 52));
-        if (node != NULL) {
-            corners[0].x = *(s16 *)(node + 8);
-            corners[0].y = *(s16 *)(node + 10);
-        }
-    }
-    if (*(s32 *)(menu + 56) != 0) {
-        node = func_8005049C((void *)D_82508D04, *(s32 *)(menu + 56));
-        if (node != NULL) {
-            corners[1].x = *(s16 *)(node + 8);
-            corners[1].y = *(s16 *)(node + 10);
-        }
-    }
-    if (*(s32 *)(menu + 60) != 0) {
-        node = func_8005049C((void *)D_82508D04, *(s32 *)(menu + 60));
-        if (node != NULL) {
-            corners[2].x = *(s16 *)(node + 8);
-            corners[2].y = *(s16 *)(node + 10);
-        }
-    }
-    if (*(s32 *)(menu + 64) != 0) {
-        node = func_8005049C((void *)D_82508D04, *(s32 *)(menu + 64));
-        if (node != NULL) {
-            corners[3].x = *(s16 *)(node + 8);
-            corners[3].y = *(s16 *)(node + 10);
+    for (i = 0; i < 4; i++) {
+        if (menu->nodeIds[3 + i] != 0) {
+            node = Castle_FindNode(menu->nodeIds[3 + i]);
+            if (node != NULL) {
+                corners[i].x = node->x;
+                corners[i].y = node->y;
+            }
         }
     }
 
     func_825069F0(&p4, w1, h1, &p5, &corners[0], &corners[1], &corners[2], &corners[3]);
-    Fragment21_CreateType1Record(0, &color, *(s16 *)(selected + 34), func_82502924(*(u8 **)(entry + 12)), ((s32 *)(entry + 24))[**(u8 **)(entry + 12)]);
-    if (*(s16 *)(selected + 44) != 0) {
-        Fragment21_CreateType1RecordWithValues(1, &color, *(s16 *)(selected + 34), *(s32 *)(entry + 28), *(s32 *)(entry + 32), *(s32 *)(entry + 36), *(s32 *)(entry + 40));
+    Fragment21_CreateType1Record(0, color, selected->unk_22, func_82502924(entry->trainerData), CastleSlot_LastImage(entry));
+    if (selected->unk_2C != 0) {
+        Fragment21_CreateType1RecordWithValues(1, color, selected->unk_22, entry->images[0], entry->images[1], entry->images[2], entry->images[3]);
     }
     func_82507D90();
 }
 
-s32 func_82502DDC(void *arg0, s32 arg1, u16 arg2)
+// Index of the entry with this trainer id (0 if none).
+s32 func_82502DDC(CastleMenuEntry *arg0, s32 arg1, u16 arg2)
 {
-  void *new_var;
-  s32 result = 0;
-  s32 i = 0;
-  u8 *p;
-  new_var = arg0;
-  if (arg1 > 0)
-  {
-    p = new_var;
-    scan:
-    if (arg2 == (*((s16 *) (p + 0x26))))
-    {
-      result = i;
-      goto done;
-    }
-
-    i++;
-    p += 0x30;
-    if (i != arg1)
-    {
-      goto scan;
-    }
-  }
-  done:
-  return result;
-}
-
-s32 func_82502E20(void *arg0, s32 arg1, s32 arg2)
-{
-  s32 result = 0;
-  s16 *new_var;
   s32 i;
   for (i = 0; i < arg1; i++)
   {
-    if (1)
+    if (arg2 == arg0[i].trainerId)
     {
+      return i;
     }
-    if (arg2 == ((*(new_var = &(*((s16 *) ((((u8 *) arg0) + (i * 0x30)) + 0x26))))) ^ 0))
+  }
+  return 0;
+}
+
+// Index + 1 of the entry with this trainer id (0 if none).
+s32 func_82502E20(CastleMenuEntry *arg0, s32 arg1, s32 arg2)
+{
+  s32 result = 0;
+  s32 i;
+  for (i = 0; i < arg1; i++)
+  {
+    if (arg2 == arg0[i].trainerId)
     {
       result = i + 1;
       break;
@@ -1089,232 +994,207 @@ s32 func_82502E20(void *arg0, s32 arg1, s32 arg2)
   return result;
 }
 
-s32 func_82502E60(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4) {
+s32 func_82502E60(s32 arg0, s32 arg1, s32 arg2, CastleSlot *arg3, u16 arg4) {
     s32 result = 0;
     if (arg0 == 1 && arg2 != -1) {
         if (arg1 < 9) {
-            if (*(s16 *)((u8 *)(arg1 * 0x3C + 0x3C) + (u32)arg3) == 0) result = 1;
+            if (arg3[arg1 + 1].visible == 0) result = 1;
         } else if ((arg4 & 1) == 0) { result = 1; }
     }
     return result;
 }
 
 
-extern void func_82500780();
 // PORT: func_8004D690 is declared in port_types.h
 extern void func_800226C0(s32);
-extern void func_8004C8C0(s32);
 extern void Audio_RequestIfChanged(s32);
-extern s32 func_82502DDC(void *, s32, u16);
-extern s32 func_82502E20(void *, s32, s32);
-extern s32 func_82502E60(s32, s32, s32, void *, u16);
-extern s32 func_82501490(s32, s32, void *, u8, s32);
 extern void func_817000A4(void);
 extern s32 func_81700974(s32, s32, s32, s32, const char *, u8 *, u8 *, s32); // PORT: as defined in fragment18 (arg4 is the text)
 extern void func_81700C70(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 // PORT: func_8004C874 is declared in port_types.h
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 void func_82502EBC(s32 arg0, s32 arg1) {
-    static struct { s16 unk0; s16 unk2; s16 unk4; s16 unk6; } D_82508F70;
-    s32 res;
+    void *res;
     s32 a0v;
     u16 flags;
-    u8 *cfg;
-    u8 *list;
+    CastleMenuConfig *cfg;
+    CastleMenuEntry *list;
     s32 count;
     s32 v;
     s32 i;
     s32 v4C;
     s32 idx;
     s32 v44;
-    u8 *p;
     s32 flag3C;
     void *pool;
-    u8 *rec;
-    s32 *dlp = &D_82508D04;
-    s16 *f6a = &D_82508F6A;
-    u16 *fcc = (u16 *)D_82508FCC;
+    InitCAE0 *args = D_82508680;
 
-    *(s16 *)D_82508F68 = arg0;
-    *(s32 *)(D_82508F68 + 0x18) = 0;
-    *(s16 *)(D_82508F68 + 0x16) = 0;
+    gCastle.menuKind = arg0;
+    gCastle.bgColorNode = NULL;
+    gCastle.unk_16 = 0;
     switch (arg0) {
     case 2:
-        D_82508D00 = func_8004D690(0x1B);
+        gCastleScreen.image = func_8004D690(0x1B);
         res = func_8004DC6C(0xD1);
-        cfg = D_825086CC;
-        list = *(u8 **)(cfg + 0x1C);
-        count = *(s16 *)(cfg + 0x18);
+        cfg = &D_825086CC;
+        list = cfg->entries;
+        count = cfg->count;
         flag3C = 1;
         v4C = 0x66;
-        a0v = *(s32 *)(cfg + 4);
+        a0v = cfg->sfx;
         v44 = 0xE;
-        flags = *(u16 *)(D_82508F68 + 0x68);
-        *(s16 *)(D_82508F68 + 4) = 0;
+        flags = CASTLE_SAVE_MENU2_FLAGS(&gCastle);
+        gCastle.unk_04 = 0;
         break;
     case 3:
-        D_82508D00 = func_8004D690(0xD);
+        gCastleScreen.image = func_8004D690(0xD);
         res = func_8004DC6C(0xD4);
-        cfg = D_82508714;
-        list = *(u8 **)(cfg + 0x1C);
-        count = *(s16 *)(cfg + 0x18);
+        cfg = &D_82508714;
+        list = cfg->entries;
+        count = cfg->count;
         flag3C = 1;
         v4C = 0x47;
-        a0v = *(s32 *)(cfg + 4);
+        a0v = cfg->sfx;
         v44 = 0xF;
-        flags = *(u16 *)(D_82508F68 + 0x66);
-        *(s16 *)(D_82508F68 + 4) = 1;
+        flags = gCastle.save.unk_02;
+        gCastle.unk_04 = 1;
         break;
     default:
-        D_82508D00 = func_8004D690(0x1A);
+        gCastleScreen.image = func_8004D690(0x1A);
         res = func_8004DC6C(0xCB);
-        cfg = D_82508684;
-        list = *(u8 **)(cfg + 0x1C);
-        count = *(s16 *)(cfg + 0x18);
+        cfg = &D_82508684;
+        list = cfg->entries;
+        count = cfg->count;
         flag3C = 0;
-        if ((D_82508FD8[0] & 1) && !(*fcc & 0x40)) {
+        if ((CASTLE_SAVE_FLAGS(&gCastle) & 1) && !(gCastle.save.unk_00 & 0x40)) {
             v4C = 0x45;
         } else {
             v4C = 0x3E;
         }
-        a0v = D_82508688;
+        a0v = D_82508684.sfx;
         v44 = 0xD;
-        flags = *(u16 *)(D_82508F68 + 0x64);
-        *(s16 *)(D_82508F68 + 4) = (*(u16 *)D_82508FD0 & 2) != 0;
+        flags = gCastle.save.unk_00;
+        gCastle.unk_04 = (CASTLE_SAVE_MENU2_FLAGS(&gCastle) & 2) != 0;
         break;
     }
     func_800226C0(a0v);
-    if (res != 0) {
+    if (res != NULL) {
         func_8004DCFC((u8 *)res, 0);
     }
-    if (res != 0) {
+    if (res != NULL) {
         pool = MainPool_AllocState(main_pool_get_available(), 0);
-        *dlp = func_8004EB58((s32)pool, res);
+        gCastleScreen.uiTree = func_8004EB58(pool, res);
         MainPool_FinalizeAllocation(pool);
     }
-    func_82502634(arg0, flags, D_82508FD8[0], *dlp, list, count);
-    if (cfg != 0) {
-        switch (*(s16 *)D_82508F68) {
+    func_82502634(arg0, flags, CASTLE_SAVE_FLAGS(&gCastle), gCastleScreen.uiTree, list, count);
+    if (cfg != NULL) {
+        switch (gCastle.menuKind) {
         case 1:
-            if (*(s16 *)((u8 *)D_82508680 + 0xA) == -1) {
-                *(s16 *)((u8 *)D_82508680 + 0xA) = 0;
-                if (*(s16 *)D_82508D10 != 0) {
-                    *(s16 *)((u8 *)D_82508680 + 0xA) = 0;
+            if (args->value1 == -1) {
+                args->value1 = 0;
+                if (gCastleSlots[0].visible != 0) {
+                    args->value1 = 0;
                 }
-                p = D_82508D4C;
-                for (i = 1; i != 9; i += 4) {
-                    if (*(s16 *)p != 0) {
-                        *(s16 *)((u8 *)D_82508680 + 0xA) = i;
+                for (i = 1; i < 9; i++) {
+                    if (gCastleSlots[i].visible != 0) {
+                        args->value1 = i;
                     }
-                    if (*(s16 *)(p + 0x3C) != 0) {
-                        *(s16 *)((u8 *)D_82508680 + 0xA) = i + 1;
-                    }
-                    if (*(s16 *)(p + 0x78) != 0) {
-                        *(s16 *)((u8 *)D_82508680 + 0xA) = i + 2;
-                    }
-                    if (*(s16 *)(p + 0xB4) != 0) {
-                        *(s16 *)((u8 *)D_82508680 + 0xA) = i + 3;
-                    }
-                    p += 0xF0;
                 }
-            } else if (*(s16 *)((u8 *)D_82508680 + 0xA) == -2) {
-                *(s16 *)((u8 *)D_82508680 + 0xA) = func_82502DDC(list, count, *(u16 *)((u8 *)D_82508680 + 4));
+            } else if (args->value1 == -2) {
+                args->value1 = func_82502DDC(list, count, args->value5);
             }
-            idx = func_82502E20(*(void **)(cfg + 0x1C), *(s16 *)(cfg + 0x18), *(s16 *)((u8 *)D_82508680 + 2));
+            idx = func_82502E20(cfg->entries, cfg->count, args->value4);
             if (arg1 == 0) {
-                if (*(s16 *)((u8 *)D_82508680 + 2) != -1) {
-                    if (func_82502E60(*(s16 *)D_82508F68, *(s16 *)((u8 *)D_82508680 + 0xA) + 1,
-                                      *(s16 *)((u8 *)D_82508680 + 2), D_82508D10, *(u16 *)D_82508FD0) != 0) {
-                        *(s16 *)((u8 *)D_82508680 + 0xA) = idx;
+                if (args->value4 != -1) {
+                    if (func_82502E60(gCastle.menuKind, args->value1 + 1, args->value4, gCastleSlots,
+                                      CASTLE_SAVE_MENU2_FLAGS(&gCastle)) != 0) {
+                        args->value1 = idx;
                     }
                 }
             }
-            D_82508F6A = *(s16 *)((u8 *)D_82508680 + 0xA);
+            gCastle.cursor = args->value1;
             break;
         case 3:
-            v = *(s16 *)((u8 *)D_82508680 + 0xC);
-            if (*(s16 *)((u8 *)D_82508680 + 0xC) == -1) {
-                *(s16 *)((u8 *)D_82508680 + 0xC) = 5;
-                v = *(s16 *)((u8 *)D_82508680 + 0xC);
+            v = args->value2;
+            if (args->value2 == -1) {
+                args->value2 = 5;
+                v = args->value2;
             } else if (v == -2) {
-                *(s16 *)((u8 *)D_82508680 + 0xC) = func_82502DDC(list, count, *(u16 *)((u8 *)D_82508680 + 4));
-                v = *(s16 *)((u8 *)D_82508680 + 0xC);
+                args->value2 = func_82502DDC(list, count, args->value5);
+                v = args->value2;
             }
-            *f6a = v;
-            *(s16 *)((u8 *)D_82508680 + 0xE) = 0;
+            gCastle.cursor = v;
+            args->value3 = 0;
             break;
         case 2:
-            v = *(s16 *)((u8 *)D_82508680 + 0xE);
-            if (*(s16 *)((u8 *)D_82508680 + 0xE) == -1) {
-                *(s16 *)((u8 *)D_82508680 + 0xE) = 0;
-                v = *(s16 *)((u8 *)D_82508680 + 0xE);
+            v = args->value3;
+            if (args->value3 == -1) {
+                args->value3 = 0;
+                v = args->value3;
             } else if (v == -2) {
-                *(s16 *)((u8 *)D_82508680 + 0xE) = func_82502DDC(list, count, *(u16 *)((u8 *)D_82508680 + 4));
-                v = *(s16 *)((u8 *)D_82508680 + 0xE);
+                args->value3 = func_82502DDC(list, count, args->value5);
+                v = args->value3;
             }
-            if (v == 0 && *(s16 *)((u8 *)D_82508680 + 2) == 0xE) {
-                *(s16 *)((u8 *)D_82508680 + 0xE) = 3;
-                v = *(s16 *)((u8 *)D_82508680 + 0xE);
+            if (v == 0 && args->value4 == 0xE) {
+                args->value3 = 3;
+                v = args->value3;
             }
-            D_82508F6A = v;
-            for (i = 0; i < *(s16 *)(D_82508684 + 0x18); i++) {
-                p = (u8 *)(i * 0x30);
-                p += *(s32 *)(D_82508684 + 0x1C);
-                if (*(s16 *)(p + 0x20) != -1) {
-                    *(s16 *)((u8 *)D_82508680 + 0xA) = i - 1;
-                    if (*(s16 *)((u8 *)D_82508680 + 0xA) < 0) {
-                        *(s16 *)((u8 *)D_82508680 + 0xA) = 0;
+            gCastle.cursor = v;
+            for (i = 0; i < D_82508684.count; i++) {
+                if (D_82508684.entries[i].nextMenu != -1) {
+                    args->value1 = i - 1;
+                    if (args->value1 < 0) {
+                        args->value1 = 0;
                     }
                 }
             }
             break;
         default:
-            D_82508F6A = 0;
+            gCastle.cursor = 0;
             break;
         }
-        D_82508F6E = 1;
-        D_82508F70.unk0 = 0;
-        D_82508F70.unk2 = -1;
-        D_82508F70.unk4 = *(s16 *)(cfg + 0x18);
-        D_82508F70.unk6 = *(s16 *)(cfg + 0x20);
-        ((s16 *)&D_82508F70)[3] = *(s16 *)(cfg + 0x20);
-        D_82508F84 = cfg;
-        func_8004C8C0(*(s16 *)(cfg + 0x22));
+        gCastle.unk_06 = 1;
+        // PORT: the N64 kept this group (D_82508F70..D_82508F76) in a function static at its address.
+        gCastle.paused = 0;
+        gCastle.nextMenu = -1;
+        gCastle.entryCount = cfg->count;
+        gCastle.unk_0E = cfg->unk_20;
+        gCastle.config = cfg;
+        func_8004C8C0(cfg->unk_22);
     }
     if (flag3C != 0) {
-        if (func_82501490(arg0, D_82508F6A, list + D_82508F6A * 0x30, D_82508FD8[0], 1) != 0) {
+        if (func_82501490(arg0, gCastle.cursor, &list[gCastle.cursor], CASTLE_SAVE_FLAGS(&gCastle), 1) != 0) {
             v4C = -1;
         }
     }
     if (arg1 == 0 && v4C != -1) {
         Audio_RequestIfChanged(v4C);
     }
-    func_8004E308(func_8005049C((void *)*dlp, 0x725F6274), func_82500020, 0);
-    func_8004E308(func_8005049C((void *)*dlp, 0x72756C65), func_82500020, 0);
-    func_8004E308(func_8005049C((void *)*dlp, 0x62675F63), func_82500064, 0);
-    func_8004E308(func_8005049C((void *)*dlp, 0x79616A69), func_8250008C, 0);
-    func_8004E308(func_8005049C((void *)*dlp, 0x6D646F6C), func_82500120, 0);
-    func_8004E308(func_8005049C((void *)*dlp, 0x635F6274), func_825001B4, 0);
-    func_8004E308(func_8005049C((void *)*dlp, 0x6B616E74), func_825001B4, 1);
-    if (list != 0) {
+    func_8004E308(Castle_FindNode(0x725F6274 /* 'r_bt' */), func_82500020, (void *)0);
+    func_8004E308(Castle_FindNode(0x72756C65 /* 'rule' */), func_82500020, (void *)0);
+    func_8004E308(Castle_FindNode(0x62675F63 /* 'bg_c' */), func_82500064, (void *)0);
+    func_8004E308(Castle_FindNode(0x79616A69 /* 'yaji' */), func_8250008C, (void *)0);
+    func_8004E308(Castle_FindNode(0x6D646F6C /* 'mdol' */), func_82500120, (void *)0);
+    func_8004E308(Castle_FindNode(0x635F6274 /* 'c_bt' */), func_825001B4, (void *)0);
+    func_8004E308(Castle_FindNode(0x6B616E74 /* 'kant' */), func_825001B4, (void *)1);
+    if (list != NULL) {
         for (i = 0; i < count; i++) {
-            if (*(s32 *)(list + i * 0x30 + 8) != 0) {
-                func_8004E308(func_8005049C((void *)*dlp, *(s32 *)(list + i * 0x30 + 8)), func_825001F8, i);
+            if (list[i].nodeJ != 0) {
+                func_8004E308(Castle_FindNode(list[i].nodeJ), func_825001F8, (void *)(intptr_t)i);
             }
-            if (*(s32 *)(list + i * 0x30 + 0x10) != 0) {
-                func_8004E308(func_8005049C((void *)*dlp, *(s32 *)(list + i * 0x30 + 0x10)), func_82500780, i);
+            if (list[i].nodeL != 0) {
+                func_8004E308(Castle_FindNode(list[i].nodeL), func_82500780, (void *)(intptr_t)i);
             }
-            if (*(s32 *)(list + i * 0x30 + 0x14) != 0) {
-                func_8004E308(func_8005049C((void *)*dlp, *(s32 *)(list + i * 0x30 + 0x14)), func_82500780, i | 0x100);
+            if (list[i].nodeL2 != 0) {
+                func_8004E308(Castle_FindNode(list[i].nodeL2), func_82500780, (void *)(intptr_t)(i | 0x100));
             }
-            if (*(s32 *)(list + i * 0x30 + 0xC) != 0) {
-                func_8004E308(func_8005049C((void *)*dlp, *(s32 *)(list + i * 0x30 + 0xC)), func_82500BC0, i);
+            if (list[i].nodeY != 0) {
+                func_8004E308(Castle_FindNode(list[i].nodeY), func_82500BC0, (void *)(intptr_t)i);
             }
         }
     }
     func_817000A4();
-    func_81700974(0, 0, 0x30, 0x10, func_8004C874(0x31, v44), &D_825087E0, &D_825087E4, *(s16 *)D_82508680);
+    func_81700974(0, 0, 0x30, 0x10, func_8004C874(0x31, v44), D_825087E0, D_825087E4, args->flag);
     if (arg1 != 0) {
         func_81700C70(0);
     }
@@ -1326,34 +1206,28 @@ void func_82503748(void) {
 }
 
 extern Gfx *D_800D0510;
-extern void func_82502120();
 extern void func_80046634();
 void func_82503750(void) {
-    s32 pad[2];
     Color_RGBA8 prim;
     Color_RGBA8 env;
 
-    func_82502120(&prim, &env, *(s16 *)(D_82508F68 + 2), *(s16 *)(D_82508F68 + 0xC), *(s16 *)(*(u8 **)(D_82508F68 + 0x1C) + 0x1A));
+    func_82502120((u8 *)&prim, (u8 *)&env, gCastle.cursor, gCastle.entryCount, gCastle.config->unk_1A);
     gSPDisplayList(D_800D0510++, D_82508760);
     gDPSetPrimColor(D_800D0510++, 0, 0xFF, prim.r, prim.g, prim.b, 0xFF);
     gDPSetEnvColor(D_800D0510++, env.r, env.g, env.b, 0xFF);
-    func_80046634(D_82508D00);
+    func_80046634(gCastleScreen.image);
 }
 
 extern void func_80008648();
 extern void BgStage_DrawFrame();
-extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 extern void func_81700908();
-extern void func_825020A8();
-extern void func_82503750();
 extern void func_8250771C();
-s32 func_8250865C();
 
 void func_82503840(void) {
     BgStage_DrawFrame();
     if (func_8250865C() == 0) {
         func_82503750();
-        func_800503A4(D_82508D04);
+        func_800503A4(gCastleScreen.uiTree);
         func_8250771C();
         func_81700908();
     }
@@ -1361,115 +1235,81 @@ void func_82503840(void) {
     func_80008648();
 }
 
-extern void func_82506BEC(s32, s32, s16, s16, void *);
-void func_825038A4(u8 *arg0) {
-    s32 var_s3 = **(u8 **)(arg0 + 12) - 1;
+void func_825038A4(CastleSlot *arg0) {
+    MsgTable *tbl = (MsgTable *)arg0->trainerData;
+    s32 var_s3 = tbl->count - 1;
     s32 var_s0;
-    u8 *var_v0;
+    MsgEntry *var_v0;
 
     for (var_s0 = 0; var_s0 < var_s3; var_s0++) {
-        var_v0 = *(u8 **)(arg0 + 12) + var_s0 * 152 + 4;
-        func_82506BEC(var_s0, var_s3, (s16)(var_v0[0] - 1),
-                      (s16)(var_v0[1] - 1), *(void **)(arg0 + 28 + var_s0 * 4));
+        var_v0 = &tbl->e[var_s0];
+        func_82506BEC(var_s0, var_s3, (s16)(var_v0->pad[0] - 1),
+                      (s16)(var_v0->pad[1] - 1), arg0->images[var_s0]);
     }
 }
 
 s32 func_82503954(s32 arg0) {
     s32 result = arg0;
-    if ((arg0 >= 0) && (*(s16 *)(D_82508D10 + arg0 * 0x3C) == 0)) {
+    if ((arg0 >= 0) && (gCastleSlots[arg0].visible == 0)) {
         result = -1;
     }
     return result;
 }
 
-extern s32 func_82503954(s32);
-extern s32 func_82501490(s32, s32, void *, u8, s32);
-extern s32 Fragment21_SetRecordColorTransition(s32, void *, s16, s16, s16, s16, s32);
-extern void func_800226C0(s32);
-extern void func_825015D8(u16);
 extern s32 func_80001FF0(void);
 extern void func_800225C4(s32);
 s32 func_82503988(void) {
     s32 ret;
-    s32 pad; // FAKE
-    u8 *menu;
-    u8 *rec;
-    u8 *slot;
+    CastleMenuConfig *menu;
+    CastleMenuEntry *rec;
+    CastleSlot *slot;
     s32 prev;
-    s32 pad2; // FAKE
     s32 flag;
     u16 res;
     s32 r;
     u16 b;
-    s16 *sel; // FAKE: pointer view of D_82508F6A for the slot index and call argument
 
     ret = 0;
-    menu = *(u8 **)(D_82508F68 + 0x1C);
-    rec = *(s16 *)(D_82508F68 + 2) * 0x30 + *(u8 **)(menu + 0x1C);
-    prev = *(s16 *)(D_82508F68 + 2);
+    menu = gCastle.config;
+    rec = &menu->entries[gCastle.cursor];
+    prev = gCastle.cursor;
     flag = 0;
-    sel = &D_82508F6A;
-    if ((*(s16 *)D_82508F68 == 1) && (*(s16 *)(*(u8 **)(menu + 0x1C) + D_82508F6A * 0x30 + 0x26) == 0xE)) {
+    if ((gCastle.menuKind == 1) && (menu->entries[gCastle.cursor].trainerId == 0xE)) {
     } else if (func_82507B58() == 0) {
         return 0;
     }
-    b = *(u16 *)((u8 *)D_80087200 + 0xC);
+    b = D_80087200->buttonsRepeat;
     if (b & 0x800) {
-        switch (r = func_82503954((s8)rec[4])) {
-            case -2:
-                flag = 1;
-                break;
-            case -1:
-                break;
-            default:
-                D_82508F6A = r;
-                break;
-        }
+        r = func_82503954(rec->next[0]);
     } else if (b & 0x400) {
-        switch (r = func_82503954((s8)rec[5])) {
-            case -2:
-                flag = 1;
-                break;
-            case -1:
-                break;
-            default:
-                D_82508F6A = r;
-                break;
-        }
+        r = func_82503954(rec->next[1]);
     } else if (b & 0x200) {
-        switch (r = func_82503954((s8)rec[6])) {
-            case -2:
-                flag = 1;
-                break;
-            case -1:
-                break;
-            default:
-                D_82508F6A = r;
-                break;
-        }
+        r = func_82503954(rec->next[2]);
     } else if (b & 0x100) {
-        switch (r = func_82503954((s8)rec[7])) {
-            case -2:
-                flag = 1;
-                break;
-            case -1:
-                break;
-            default:
-                D_82508F6A = r;
-                break;
-        }
+        r = func_82503954(rec->next[3]);
+    } else {
+        r = -1;
     }
-    rec = *(u8 **)(menu + 0x1C) + D_82508F6A * 0x30;
-    slot = D_82508D10 + *sel * 0x3C;
-    // D_82508F6A is the halfword at D_82508F68 + 2, so sel[-1] is the halfword at D_82508F68 + 0.
-    res = func_82501490(sel[-1], *sel, rec, D_82508FD8[0], 0); // FAKE
-    if (prev != D_82508F6A) {
-        if (*(s32 *)(slot + 8) != 0 && res == 0) {
-            Fragment21_SetRecordColorTransition(0, (u8 *)(*(s32 *)(slot + 8) + 0x28), *(s16 *)(rec + 0x22), 0x31,
-                                                *(s16 *)(rec + 0x22), func_82502924(*(u8 **)(slot + 0xC)),
-                                                ((s32 *)(slot + 0x18))[**(u8 **)(slot + 0xC)]);
+    switch (r) {
+        case -2:
+            flag = 1;
+            break;
+        case -1:
+            break;
+        default:
+            gCastle.cursor = r;
+            break;
+    }
+    rec = &menu->entries[gCastle.cursor];
+    slot = &gCastleSlots[gCastle.cursor];
+    res = func_82501490(gCastle.menuKind, gCastle.cursor, rec, CASTLE_SAVE_FLAGS(&gCastle), 0);
+    if (prev != gCastle.cursor) {
+        if (slot->wiNode != NULL && res == 0) {
+            Fragment21_SetRecordColorTransition(0, UI_TEXT(slot->wiNode)->color, rec->unk_22, 0x31,
+                                                rec->unk_22, func_82502924(slot->trainerData),
+                                                CastleSlot_LastImage(slot));
         }
-        if (*(s16 *)(rec + 0x2C) != 0) {
+        if (rec->unk_2C != 0) {
             func_82507B18();
         } else {
             Fragment21_RequestClose();
@@ -1479,40 +1319,39 @@ s32 func_82503988(void) {
     if (res != 0) {
         ret = -4;
         func_825015D8(res);
-    } else if (*(s16 *)(rec + 0x20) != -1) {
+    } else if (rec->nextMenu != -1) {
         ret = -3;
-        D_82508F72 = *(s16 *)(rec + 0x20);
+        gCastle.nextMenu = rec->nextMenu;
         func_82507BFC();
-        ((s16 *)D_82508680)[1] = -1;
+        D_82508680->value4 = -1;
         func_800226C0(0x10E);
     } else {
-        b = *(u16 *)((u8 *)D_80087200 + 8);
+        b = D_80087200->buttonsPressed;
         if (b & 0x8000) {
-            ret = D_82508F6A + 1;
-        } else if (*(s16 *)(rec + 0x2E) != 0 && (b & 0x4000)) {
-            if (*(s16 *)(menu + 0xA) == 1) {
-                if (menu) {} // FAKE
+            ret = gCastle.cursor + 1;
+        } else if (rec->unk_2E != 0 && (b & 0x4000)) {
+            if (menu->unk_0A == 1) {
                 ret = -3;
-                D_82508F72 = *(s16 *)(menu + 0x26);
+                gCastle.nextMenu = menu->unk_26;
                 func_82507BFC();
                 func_800226C0(0x10E);
             } else {
                 ret = -1;
                 func_800226C0(3);
             }
-        } else if ((D_82508F6C != 0 && (*(u16 *)(menu + 0x24) & (b + (*(u16 *)(menu + 0x24) - *(u16 *)(menu + 0x24))))) || flag) { // FAKE
+        } else if ((gCastle.unk_04 != 0 && (menu->buttons & b)) || flag) {
             ret = -3;
-            D_82508F72 = *(s16 *)(menu + 0x26);
+            gCastle.nextMenu = menu->unk_26;
             func_82507BFC();
             func_800226C0(0x10E);
             if (!flag) {
                 func_800226C0(0x12);
                 func_800225C4(func_80001FF0());
             }
-        } else if (*(s16 *)(menu + 0xC) != 0 && (b & 0x10)) {
+        } else if (menu->unk_0C != 0 && (b & 0x10)) {
             func_82507C48();
             ret = -2;
-            D_82508F72 = 4;
+            gCastle.nextMenu = 4;
             func_800226C0(0xD2);
         }
     }
@@ -1522,19 +1361,16 @@ s32 func_82503988(void) {
 s32 func_82503DDC(void)
 {
   s32 sp1C;
-  u16 temp_v0;
   sp1C = 0;
   if (func_82507BBC() == 0)
   {
     return 0;
   }
-  ;
-  if ((*((u16 *) (((u8 *) D_80087200) + 8))) & 0x8000)
+  if (D_80087200->buttonsPressed & 0x8000)
   {
     sp1C = 1;
   }
-  else
-    if ((*((u16 *) (((u8 *) D_80087200) + 8))) & 0x4000)
+  else if (D_80087200->buttonsPressed & 0x4000)
   {
     func_82507BD0();
     sp1C = -1;

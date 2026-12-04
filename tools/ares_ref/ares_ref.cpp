@@ -400,7 +400,8 @@ void unplace();
 
 // ARES_REF_PEEK=<file> with ARES_REF_PEEK_AT="<link addr>[@<sp offset>...],...": each time the CPU reaches one of
 // those addresses (battle-engine link addresses are relocated), one line "K <frame> <addr> ra=<ra> sp=<sp> a0..a3
-// [<off>=<word at sp+off>...]" (when does a function run, what does it get). ARES_REF_PEEK_AT=@<file>: the list from a
+// [<off>=<word at sp+off>...]" (when does a function run, what does it get). Link addresses in other fragments
+// (0x81000000 and up, code and absolute data items) follow where their fragment is mapped. ARES_REF_PEEK_AT=@<file>: the list from a
 // file (one per line); with ARES_REF_PEEK_CHANGED=1 a line is written only when the words differ from the last line's.
 // ARES_REF_PEEK_FRAMES=<first>-<last> limits the lines to those route frames (for calls made many times a frame).
 // Besides sp offsets, an item can be an absolute address (0x8xxxxxxx) or "a<off>": the word at a0 + off.
@@ -408,14 +409,22 @@ FILE* gPeekLog = nullptr;
 struct Peek { u32 link; std::vector<long long> offs; };
 const long long kPeekA0 = 1LL << 40;
 std::vector<Peek> gPeeks;
+bool gFragmentMapped = false;
 bool gPeekChanged = false;
 std::vector<u32> gPeekLast;
 u64 gPeekFirst = 0, gPeekLastFrame = ~0ull;
 bool inBattle(u32 link) { return link >= kLinkBase && link < kLinkBase + 0x100000; }
-u32 peekAddress(u32 link) { return inBattle(link) ? rt(link) : link; }
+// a link address in another fragment (0x81000000 and up) -> where that fragment is mapped now (rtAny), when it is
+u32 rtAny(u32 link);
+bool inFragment(u32 link) { return link >= 0x81000000u && link < 0x90000000u; }
+u32 peekAddress(u32 link) {
+    if (inBattle(link)) return rt(link);
+    if (inFragment(link)) { u32 a = rtAny(link); return a ? a : link; }
+    return link;
+}
 u32 peekWord(long long o, u32 sp) {
     if (o >= kPeekA0) return rd32((u32)Nintendo64::cpu.ipu.r[4].u64 + (s32)(o - kPeekA0));
-    return o >= 0x80000000LL ? rd32((u32)o) : rd32(sp + (s32)o);
+    return o >= 0x80000000LL ? rd32(peekAddress((u32)o)) : rd32(sp + (s32)o);
 }
 
 // every Pokémon of both teams gets the moves of ARES_REF_MOVES1 / 2 (party row: moves at +2, PP at +24)
@@ -442,6 +451,7 @@ bool hook(u32 address) {
         u32 id = cpu.ipu.r[4].u32, vaddr = cpu.ipu.r[5].u32, size = cpu.ipu.r[6].u32;
         if (id == kBattleId) place(vaddr, size);
         else if (gBase && vaddr < gBase + gBaseSize && gBase < vaddr + size) unplace(); // other code over the old place
+        if (gPeekLog && id != kBattleId) { gFragmentMapped = true; } // (hooks re-armed after the map call returns)
         if (id >= 0x50 && id <= 0x5B) syncEvent("load"); // sync:load: a mini-game's fragment was mapped
         if (gForce && id >= 0x50 && id <= 0x5B) {
             restartEffects();
@@ -473,7 +483,7 @@ bool hook(u32 address) {
                     (u32)cpu.ipu.r[6].u64, (u32)cpu.ipu.r[7].u64);
             for (long long o : pk.offs) {
                 if (o >= kPeekA0) fprintf(gPeekLog, " a%lld=%08x", o - kPeekA0, peekWord(o, sp));
-                else if (o >= 0x80000000LL) fprintf(gPeekLog, " %08llx=%08x", o, rd32((u32)o));
+                else if (o >= 0x80000000LL) fprintf(gPeekLog, " %08llx=%08x", o, peekWord(o, sp));
                 else fprintf(gPeekLog, " %lld=%08x", o, rd32(sp + (s32)o));
             }
             fputc('\n', gPeekLog);
@@ -799,6 +809,7 @@ static int realMain(int argc, char** argv) {
     uint64_t lastFrame = 0;
     for (uint64_t tick = 1;; tick++) {
         xcheck::gFrame = tick;
+        if (xcheck::gFragmentMapped) { xcheck::gFragmentMapped = false; xcheck::setHooks(); } // (peeks in fragments)
         // the script's frames are route frames: VI frames, except that they wait at each sync point for its event
         const uint64_t frame = xcheck::routeFrame(tick);
         if (endFrame && frame > endFrame) break;
