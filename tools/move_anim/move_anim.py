@@ -32,7 +32,7 @@ cmp/<batch>__<label>.png shows port | ares | difference. A move whose sync point
 run.log, "sync points reached") did not play: e.g. it failed in the game ("But it failed!"), which is not a port bug
 unless ares played it. Environment as tools/screen_diff/run.py (ROM, PORT_BIN, ARES_REF_BUILD, ARES_REF_SRC).
 """
-import os, subprocess, sys
+import json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -182,7 +182,7 @@ def main():
     seed = int(args[args.index("--seed") + 1]) if "--seed" in args else 1
     sel = resolve(rest, moves)
     routes = write_routes(out, sel, seed)
-    print("%d moves in %d batches -> %s" % (len(sel), len(routes), os.path.join(out, "routes")))
+    print("%d moves in %d batches -> %s" % (len(sel), len(routes), os.path.join(out, "routes")), flush=True)
     if cmd == "routes":
         return
     side = [f for f in flags if f in ("--ares-only", "--port-only")]
@@ -191,17 +191,24 @@ def main():
         run_dir = os.path.join(out, os.path.basename(route)[:-6])
         os.makedirs(run_dir, exist_ok=True)
         with open(os.path.join(run_dir, "run.log"), "w") as log:
-            subprocess.run([sys.executable, "-I", os.path.join(SCREEN_DIFF, "run.py"), route, run_dir] + side,
-                           stdout=log, stderr=subprocess.STDOUT, check=True)
-        print(open(os.path.join(run_dir, "run.log")).read().strip())
-        return run_dir
+            result = subprocess.run([sys.executable, "-I", os.path.join(SCREEN_DIFF, "run.py"), route, run_dir] + side,
+                                    stdout=log, stderr=subprocess.STDOUT)
+        print(open(os.path.join(run_dir, "run.log")).read().strip(), flush=True)
+        return run_dir, result.returncode
 
     with ThreadPoolExecutor(max_workers=jobs) as ex:
-        dirs = list(ex.map(play, routes))
+        results = list(ex.map(play, routes))
+    dirs = [path for path, _ in results]
+    failures = [dict(batch=os.path.basename(path), exit_code=code) for path, code in results if code]
+    with open(os.path.join(out, "failures.json"), "w") as f:
+        json.dump(failures, f, indent=2)
     if not side:
         subprocess.run([sys.executable, "-I", os.path.join(SCREEN_DIFF, "compare.py"), os.path.join(out, "report")] + dirs,
                        check=True)
         print("report: %s" % os.path.join(out, "report", "report.md"))
+    if failures:
+        print("%d/%d batches failed; see failures.json and each batch's run.log" % (len(failures), len(results)), flush=True)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

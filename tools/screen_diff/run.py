@@ -220,9 +220,13 @@ def run_port(r, out, extra_env):
             env["PORT_XCHECK_MOVES%d" % (side + 1)] = moves
     env.update(extra_env)
     binary = os.path.abspath(os.environ.get("PORT_BIN", os.path.join(ROOT, "build", "diaulos")))
+    error = None
     with open(os.path.join(out, "port.log"), "w") as log:
-        subprocess.run([binary, os.environ["ROM"]], cwd=os.path.dirname(binary), env=env, stdout=log,
-                       stderr=subprocess.STDOUT, timeout=int(os.environ.get("SCREEN_DIFF_TIMEOUT", "3600")), check=True)
+        try:
+            subprocess.run([binary, os.environ["ROM"]], cwd=os.path.dirname(binary), env=env, stdout=log,
+                           stderr=subprocess.STDOUT, timeout=int(os.environ.get("SCREEN_DIFF_TIMEOUT", "3600")), check=True)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as exc:
+            error = exc
     got = sorted(int(f[5:-4]) for f in os.listdir(shots) if f.startswith("stop_") and f.endswith(".ppm"))
     missing = []
     for f, label in r["port_shots"]:
@@ -239,6 +243,8 @@ def run_port(r, out, extra_env):
             break
     if missing:
         print("port: no picture for", " ".join(missing))
+    if error:
+        raise error
 
 
 def run_ares(r, out):
@@ -287,9 +293,13 @@ def run_ares(r, out):
         os.remove(link)
     os.symlink(os.path.abspath(os.environ["ROM"]), link)
     exe = os.path.join(build, "ares_ref.exe" if os.name == "nt" else "ares_ref")
+    error = None
     with open(os.path.join(out, "ares.log"), "w") as log:
-        subprocess.run([exe, link, scr], env=env, stdout=log, stderr=subprocess.STDOUT,
-                       timeout=int(os.environ.get("SCREEN_DIFF_TIMEOUT", "3600")), check=True)
+        try:
+            subprocess.run([exe, link, scr], env=env, stdout=log, stderr=subprocess.STDOUT,
+                           timeout=int(os.environ.get("SCREEN_DIFF_TIMEOUT", "3600")), check=True)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as exc:
+            error = exc
     os.remove(link)
     # ~130 frames per checkpoint at 460 KB each as PPM: keep them as PNG (about a fifth of that)
     try:
@@ -305,6 +315,8 @@ def run_ares(r, out):
     empty = [l for _, l in r["shots"] if not os.listdir(os.path.join(adir, l))]
     if empty:
         print("ares: no picture for", " ".join(empty))
+    if error:
+        raise error
 
 
 def main():
@@ -329,10 +341,15 @@ def main():
         f.write("route %s\nwindow %d %d\nboot_offset %d\n" % ((os.path.abspath(route),) + r["window"] + (r["boot_offset"],)))
         for fr, label in r["shots"]:
             f.write("shot %d %s\n" % (fr, label))
-    if "--ares-only" not in flags:
-        run_port(r, out, extra)
-    if "--port-only" not in flags:
-        run_ares(r, out)
+    failures = []
+    for side, enabled, play in (("port", "--ares-only" not in flags, lambda: run_port(r, out, extra)),
+                                ("ares", "--port-only" not in flags, lambda: run_ares(r, out))):
+        if enabled:
+            try:
+                play()
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as exc:
+                failures.append(side)
+                print("%s failed: %s" % (side, exc), flush=True)
     if r["syncs"]:
         check_sync(out, len(r["syncs"]))
     if r["rng"]:
@@ -342,6 +359,8 @@ def main():
             import phase_diff
             phase_diff.report(os.path.join(out, "port_phase.txt"), os.path.join(out, "ares_phase.txt"))
     print("%s: %d checkpoints, %d frames -> %s" % (os.path.basename(route), len(r["shots"]), r["end"], out))
+    if failures:
+        sys.exit(1)
 
 
 def check_sync(out, n):

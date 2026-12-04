@@ -46,6 +46,9 @@ keep that setting consistent between batches. Ares uses the original ROM with th
 Start with `--jobs 5` on a 10-core, 16 GB Mac and check the pilot's sync logs before starting the full set.
 The runner now exits unsuccessfully if either game process or report generation fails; a zero exit status alone
 does not establish visual parity. Review sync counts, phase/RNG logs and the actual comparison pictures.
+If the port crashes, its existing captures are retained and ares still runs. Other batches continue, the final report
+marks missing pictures, and `<out>/failures.json` lists failed batches. The campaign exits unsuccessfully after
+writing that report. Generate contact sheets even for a failed campaign to review the available paired captures.
 
 ## Running a type
 
