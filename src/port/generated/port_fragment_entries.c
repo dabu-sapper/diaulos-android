@@ -87,6 +87,7 @@ extern void fragment85_main();
 extern void fragment86_main();
 extern void RoomDecor_SetBed_fragment87();
 extern void fragment88_main();
+extern void func_81500020();
 
 struct PortFragmentEntry { unsigned romStart; unsigned textStart; void* entry; const char* name; };
 const struct PortFragmentEntry gPortFragmentEntries[] = {
@@ -176,5 +177,6 @@ const struct PortFragmentEntry gPortFragmentEntries[] = {
     { 0x434720, 0x84400000, (void*)fragment86_main, "fragment86" },
     { 0x435A70, 0x81B00000, (void*)RoomDecor_SetBed_fragment87, "fragment87" },
     { 0x436C20, 0x81C00000, (void*)fragment88_main, "fragment88" },
+    { 0x15877A0, 0x81500000, (void*)func_81500020, "gb_tower_emulator" },
     { 0, 0, 0, 0 },
 };

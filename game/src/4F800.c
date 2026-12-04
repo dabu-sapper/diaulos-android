@@ -710,17 +710,21 @@ s32 func_800506A4(UiImageNode *arg0) {
 // PORT: func_80003240 is declared in memmap.h
 extern void Sched_InitClientQueue();
 extern void func_80005568();
+// PORT: C-owned host pointers (were extern s32 D_801281B0 / D_801281B4)
+GbEmuClient *gGbEmuClient;
+GbAudioClient *gGbAudioClient;
+
 void GbTower_AudioThread(s32 arg0) {
     CallbackThread_80050700 callback = (CallbackThread_80050700)func_80003240(D_815097B0);
     __osSetFpcCsr(0x01000C01);
-    Sched_InitClientQueue(D_801281B4, 0, 1);
-    func_80005568(D_801281B4);
+    Sched_InitClientQueue(gGbAudioClient, 0, 1);
+    func_80005568(gGbAudioClient);
 loop:
-    func_80004F34(D_801281B4);
+    func_80004F34(gGbAudioClient);
     if (gSched.shutdownCounter >= 0x15) {
         goto loop;
     }
-    callback(D_801281B4);
+    callback(gGbAudioClient);
     goto loop;
 }
 
@@ -728,16 +732,16 @@ void GbTower_EmuThread(s32 arg0) {
     CallbackThread_800507B8 callback1 = (CallbackThread_800507B8)func_80003240(D_81509440);
     CallbackThread_800507B8 callback2 = (CallbackThread_800507B8)func_80003240(D_81509674);
     __osSetFpcCsr(0x01000C01);
-    Sched_InitClientQueue(D_801281B0, 0, 1);
-    func_80005568(D_801281B0);
-    callback1(D_801281B0);
-    osStartThread((OSThread *)D_801281B4);
+    Sched_InitClientQueue(gGbEmuClient, 0, 1);
+    func_80005568(gGbEmuClient);
+    callback1(gGbEmuClient);
+    osStartThread(&gGbAudioClient->thread);
 loop:
-    func_80004F34(D_801281B0);
+    func_80004F34(gGbEmuClient);
     if (gSched.shutdownCounter >= 0x15) {
         goto loop;
     }
-    callback2(D_801281B0);
+    callback2(gGbEmuClient);
     goto loop;
 }
 
@@ -800,42 +804,44 @@ extern void *func_80047524(void);// PORT: as defined in game/src/47580.c
 // by func_80047524, stores GbTower_LoadPartyIcons's result at 0x2204, and keeps the poll mask
 // in D_801281B8.
 void func_80050994(void *arg0) {
-    s32 archive;
+    void *archive;
 
     main_pool_push_state(0x4742454D);
-    D_801281B0 = main_pool_alloc(0x2210, 0);
-    D_801281B4 = main_pool_alloc(0x21E0, 0);
+    gGbEmuClient = main_pool_alloc(sizeof(GbEmuClient), 0);
+    gGbAudioClient = main_pool_alloc(sizeof(GbAudioClient), 0);
     Fragment_Load((((u32)D_81500000 & 0x0FF00000) >> 20) - 0x10, D_15877A0, D_15B9B60);
     archive = func_80047524();
-    *(s32 *)((u8 *)D_801281B0 + 0x21FC) = func_80047558(archive, 1);
-    *(s32 *)((u8 *)D_801281B0 + 0x2200) = func_80047558(archive, 2);
-    *(u8 **)((u8 *)D_801281B0 + 0x2204) = GbTower_LoadPartyIcons();
-    *(Copy8_80050994 *)((u8 *)D_801281B0 + 0x2208) = *(Copy8_80050994 *)arg0;
-    osCreateMesgQueue((OSMesgQueue *)((u8 *)D_801281B0 + 0x21E4), (OSMesg *)((u8 *)D_801281B0 + 0x21E0), 1);
-    osCreateThread((OSThread *)D_801281B4, 10, GbTower_AudioThread, NULL, (u8 *)D_801281B4 + 0x21E0, 17);
-    osCreateThread((OSThread *)D_801281B0, 8, GbTower_EmuThread, NULL, (u8 *)D_801281B0 + 0x21E0, 15);
+    gGbEmuClient->font1 = (u8 *)func_80047558(archive, 1);
+    gGbEmuClient->font2 = (u8 *)func_80047558(archive, 2);
+    gGbEmuClient->partyIcons = (u16 (*)[6][0x640])GbTower_LoadPartyIcons();
+    memcpy(&gGbEmuClient->buttonBindings, arg0, GB_EMU_CLIENT_LAUNCH_SIZE);
+    osCreateMesgQueue(&gGbEmuClient->queue, &gGbEmuClient->exitMesg, 1);
+    osCreateThread(&gGbAudioClient->thread, 10, GbTower_AudioThread, NULL,
+                   gGbAudioClient->stack + sizeof(gGbAudioClient->stack), 17);
+    osCreateThread(&gGbEmuClient->thread, 8, GbTower_EmuThread, NULL,
+                   gGbEmuClient->stack + sizeof(gGbEmuClient->stack), 15);
     D_801281B8 = GbTower_SetPollMask(0);
-    osStartThread((OSThread *)D_801281B0);
+    osStartThread(&gGbEmuClient->thread);
 }
 
 
 void *GbTower_RecvExitMesg(void) {
     void *sp1C;
 
-    osRecvMesg(D_801281B0 + 0x21E4, &sp1C, 1);
+    osRecvMesg(&gGbEmuClient->queue, &sp1C, 1);
     return sp1C;
 }
 
 extern void func_800055B0();
 // PORT: main_pool_pop_state is declared in main_pool.h
 void func_80050B40(void *arg0) {
-    *(Copy8_80050994 *)arg0 = *(Copy8_80050994 *)((u8 *)D_801281B0 + 0x2208);
+    memcpy(arg0, &gGbEmuClient->buttonBindings, GB_EMU_CLIENT_LAUNCH_SIZE);
     GbTower_SetPollMask(D_801281B8);
     osViBlack(1);
     Display_ApplyPendingVideoMode();
-    func_800055B0(D_801281B0);
-    func_800055B0(D_801281B4);
-    osDestroyThread((OSThread *)D_801281B0);
-    osDestroyThread((OSThread *)D_801281B4);
+    func_800055B0(gGbEmuClient);
+    func_800055B0(gGbAudioClient);
+    osDestroyThread(&gGbEmuClient->thread);
+    osDestroyThread(&gGbAudioClient->thread);
     main_pool_pop_state(0x4742454D);
 }
