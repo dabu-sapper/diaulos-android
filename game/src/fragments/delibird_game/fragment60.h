@@ -3,6 +3,9 @@
 
 #include "global.h"
 #include "geo.h"
+#include "72C30.h" // PORT: MinigameSession
+#include "fragment64_shared.h" // PORT: MinigameInstructions
+#include "fragments/minigame_shared_library/fragment64.h" // PORT: FadeTimer, Fragment64PanelState
 
 typedef struct unk_D_86A443F0_108 {
     /* 0x00 */ s32 count;
@@ -136,7 +139,7 @@ void func_86A012D4(void);
 void StageCountdown_UpdateAndCheckExit(void);
 void func_86A0167C(void);
 void func_86A01C5C(void);
-s32 func_86A01CC4(s32 arg0, s32 arg1);
+s32 func_86A01CC4(s32 arg0, MinigameSession *arg1);
 void func_86A02A94(void);
 void func_86A02A9C(void);
 void func_86A036F4(void);
@@ -199,12 +202,45 @@ s32 func_86A0C9B4(s32 arg0, s32 arg1);
 f32 func_86A0CF80(f32 *arg0, f32 *arg1, s32 arg2);
 
 
-extern s32 D_86A0FD0C;
 extern u8 D_86A11190;
 extern u8 D_86A1AAD0;
 extern u8 D_86A2DD40;
 extern u8 D_86A40FA0;
 extern unk_D_86A443F0 D_86A443F0;
 extern s32 D_86A452B0;
+
+/* PORT: Delibird's Delivery's game state (D_86A46550; D_86A46548 points at it). The N64 block was 0x28 bytes. */
+typedef struct DelibirdGame {
+    /* 0x00 */ s32 state;
+    /* 0x04 */ s32 nextState;       // the state to go to after state 8
+    /* 0x08 */ void *geo;           // process_geo_layout(D_86A0F184): the stage's graph, drawn by Geo_RenderRootNode
+    /* 0x0C */ MinigameSession *session;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ s32 result;          // returned by the fragment entry
+    /* 0x1C */ FadeTimer fade;      // func_87F0C650.. (3 words)
+} DelibirdGame;
+
+/* PORT: the sixteen display objects at D_86A42D70..D_86A443F0 (0x168 bytes each on the N64, sizeof here): players'
+ * models 0-3, their second set 4-7 (the old D_86A43310), 8-15 (D_86A438B0, D_86A43E50). */
+extern S1_unk_D_86002F58_004_000 D_86A42D70[16];
+
+extern DelibirdGame D_86A46550;
+extern DelibirdGame *D_86A46548;
+
+/* PORT: pointers that were declared s32 / u8 (variables.h): host-wide now. */
+extern MinigameInstructions D_86A0F8E8;   // N64: 0x38 bytes at 0x86A0F8E8; its status word was D_86A0F8F0
+extern Fragment64PanelState D_86A0F920;   // N64: starts at 0x86A0F920; its status word was D_86A0F940
+extern void *D_86A0FB54[1];               // WidgetTree_RunMessagePanelSilent(state, 0x94)
+extern void *D_86A0FCFC;                  // ... 0x93
+extern void *D_86A0FD00;                  // ... 0x67
+extern void *D_86A0FD04;                  // ... 0x52
+extern void *D_86A0FD08;                  // ... 0x5C
+extern void *D_86A104E8;                  // process_geo_layout(state, D_86A0D4F8)
+extern Gfx *D_86A104EC;                   // func_87F08DF8(func_8004C990(0x133, 0), ...)
+extern void *D_86A11180;                  // process_geo_layout(state, D_86A0D52C)
+extern Gfx *D_86A11184;                   // func_87F08E3C(D_86A11188, ...)
+extern void *D_86A42D50[4];               // func_8004E018(state, 0x7F, 0, tint), one per player
+extern void *D_86A42D60[4];               // func_8004E018(state, 0x7F, 1, tint)
 
 #endif // _FRAGMENT60_H_
