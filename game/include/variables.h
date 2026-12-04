@@ -2884,8 +2884,6 @@ extern f32 D_86307580;
 extern f32 D_86307584;
 extern f32 D_86307588;
 extern f32 D_8630758C;
-extern u8 D_863075C0[];
-extern u8 D_863075E0[];
 extern u8 D_86400000[];
 extern u8 D_864095F8[];
 extern u8 D_86409604[];

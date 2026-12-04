@@ -19,7 +19,7 @@ void func_86304620(void) {
                 func_8003570C();
                 func_8003F1DC((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00);
                 func_8003F114(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 0, -1,
-                              ((s32 (*)[2])(D_863075D8 + 0xE0))[((MinigameModelSlot *)D_87F119DC)->dataIndex][D_8630745E]);
+                              MM_HOST->playerResources[((MinigameModelSlot *)D_87F119DC)->dataIndex][D_8630745E]);
                 ModelAnim_SetAnimation(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), D_8630745F);
             }
         }
@@ -40,23 +40,23 @@ void func_8630470C(void) {
     u8 *D_8630745D_ptr = &D_8630745D;
     u8 *D_8630745C_ptr = &D_8630745C;
     s32 slot;
-    u8 *anim;
-    u8 *node;
+    MinigameModelSlot *node;
+    S1_unk_D_86002F58_004_000 *anim;
 
     for (slot = 0; slot != 4; slot++) {
-        node = func_87F025B8(D_863075D8 + 0x88DC, func_86304620);
-        func_8003F1DC(node + 0x24);
-        anim = node + 0x24;
-        func_8003F114(anim, 0, -1, ((s32 (*)[2])(D_863075D8 + 0xE0))[slot][*D_8630745C_ptr]);
+        node = func_87F025B8(&MM_HOST->pool88DC, func_86304620);
+        anim = &node->model;
+        func_8003F1DC(anim);
+        func_8003F114((u8 *)anim, 0, -1, MM_HOST->playerResources[slot][*D_8630745C_ptr]);
         ModelAnim_SetAnimation(anim, *D_8630745D_ptr);
-        ModelAnim_SetFrame(anim, (s16) (func_8003570C() % 41));
-        ModelAnim_SetSpeed(anim, 0x17FFE);
-        func_87F06430(node + 0x48, slot);
-        *(s32 *)(node + 0x20) = slot;
-        *(f32 *)(node + 0x5C) = 0.1f;
-        *(f32 *)(node + 0x58) = 0.1f;
-        *(f32 *)(node + 0x54) = 0.1f;
-        *(f32 *)(node + 0x4C) = *(f32 *)(node + 0x4C) - 30.0f;
+        ModelAnim_SetFrame((u8 *)anim, (s16) (func_8003570C() % 41));
+        ModelAnim_SetSpeed((u8 *)anim, 0x17FFE);
+        func_87F06430(&node->model.unk_024, slot);
+        node->dataIndex = slot;
+        node->model.unk_030.z = 0.1f;
+        node->model.unk_030.y = 0.1f;
+        node->model.unk_030.x = 0.1f;
+        node->model.unk_024.y = node->model.unk_024.y - 30.0f;
     }
 }
 /* mkdraft:func_8630470C end */
@@ -64,15 +64,15 @@ void func_8630470C(void) {
 // PORT: func_87F02684 is declared in port_types.h
 // PORT: func_87F0277C is declared in port_types.h
 void func_8630487C(void) {
-    func_87F02684(((u8 *)D_863075D8) + 0x88DC);
+    func_87F02684(&MM_HOST->pool88DC);
 }
 
 void func_863048A8(void) {
-    func_87F0277C(((u8 *)D_863075D8) + 0x88DC);
+    func_87F0277C(&MM_HOST->pool88DC);
 }
 
 
 // PORT: func_87F0252C is declared in port_types.h
 void func_863048D4(void) {
-    func_87F0252C(D_87F15B70, ((u8 *)D_863075D8) + 0x88DC, ((u8 *)D_863075D8) + 0x88F0, 4);
+    func_87F0252C(D_87F15B70, &MM_HOST->pool88DC, MM_HOST->pool88DCSlots, 4);
 }

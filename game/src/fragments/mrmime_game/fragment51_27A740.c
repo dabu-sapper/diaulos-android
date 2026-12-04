@@ -40,12 +40,12 @@ s32 func_86304920(f32 point_x, f32 point_z, f32 first_x, f32 first_z,
 
 
 
-s32 func_86304ACC(void *arg0, Vec2f *arg1,
+s32 func_86304ACC(MinigameModelSlot *arg0, Vec2f *arg1,
                 Vec2f *arg2, Vec2f *arg3, f32 *arg4) {
     s32 result = 0;
 
-    arg3->x = *(f32 *)((u8 *)arg0 + 72) - arg1->x;
-    arg3->y = *(f32 *)((u8 *)arg0 + 76) - arg1->y;
+    arg3->x = arg0->model.unk_024.x - arg1->x;
+    arg3->y = arg0->model.unk_024.y - arg1->y;
     *arg4 = sqrtf(arg3->x * arg3->x + arg3->y * arg3->y);
     if (*arg4 < 21.0f) {
         if (0.0f == *arg4) {
@@ -61,14 +61,14 @@ s32 func_86304ACC(void *arg0, Vec2f *arg1,
 
 extern s32 func_87D00670(Vec2f *, Vec2f *, f32 *,
                          Vec2f *, Vec2f *, f32 *);
-s32 func_86304B98(void *arg0, Vec2f *arg1, Vec2f *arg2,
+s32 func_86304B98(MinigameModelSlot *arg0, Vec2f *arg1, Vec2f *arg2,
                   Vec2f *arg3, f32 *arg4, f32 *arg5) {
     Vec2f sp30;
     f32 sp2C;
     s32 result;
 
-    sp30.x = *(f32 *)((u8 *)arg0 + 72);
-    sp30.y = *(f32 *)((u8 *)arg0 + 76);
+    sp30.x = arg0->model.unk_024.x;
+    sp30.y = arg0->model.unk_024.y;
     result = 0;
     if (func_87D00670(&sp30, arg1, &sp2C, arg2, arg3, arg4) != 0) {
         sp2C *= -1.0f;
@@ -85,7 +85,7 @@ s32 func_86304B98(void *arg0, Vec2f *arg1, Vec2f *arg2,
 }
 
 /* mkdraft:func_86304CA8 begin */
-s32 func_86304CA8(void *arg0, Vec2f *arg1, Vec2f *arg2,
+s32 func_86304CA8(MinigameModelSlot *arg0, Vec2f *arg1, Vec2f *arg2,
                   Vec2f *arg3, Vec2f *arg4,
                   f32 *arg5, f32 *arg6) {
     f32 sp44;
@@ -95,8 +95,8 @@ s32 func_86304CA8(void *arg0, Vec2f *arg1, Vec2f *arg2,
     s32 result;
     Vec2f sp24;
 
-    sp24.x = *(f32 *)((u8 *)arg0 + 72);
-    sp24.y = *(f32 *)((u8 *)arg0 + 76);
+    sp24.x = arg0->model.unk_024.x;
+    sp24.y = arg0->model.unk_024.y;
     sp30.x = arg2->x + (arg4->x * 21.0f);
     result = 0;
     sp30.y = arg2->y + (arg4->y * 21.0f);
