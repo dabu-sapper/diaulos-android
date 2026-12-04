@@ -3078,7 +3078,7 @@ LIFT_STORAGE(D_8690FFE4, 8);
 LIFT_STORAGE(D_8690FFE8, 32);
 LIFT_STORAGE(D_86910000, 5568);
 LIFT_STORAGE(D_86911290, 8);
-LIFT_STORAGE(D_86911294, 4);
+LIFT_STORAGE(D_86911294, 8);
 LIFT_STORAGE(D_86911298, 32);
 LIFT_STORAGE(D_869112B0, 464);
 LIFT_STORAGE(D_8691143C, 8);
@@ -5951,13 +5951,13 @@ const LiftType gLiftTypes[] = {
     { 64, 64, 2126, 1 }, // r:Fragment58NodePair@fragment58.h:65
     { 60, 60, 2127, 1 }, // r:Fragment58State@fragment58.h:6
     { 144, 144, 2128, 9 }, // r:Fragment58State188@fragment58.h:24
-    { 16, 32, 2137, 4 }, // r:UnkE438@fragment59.h:64
-    { 36, 36, 2141, 1 }, // r:struct unk_D_8690E558@fragment59.h:75
-    { 12, 12, 2142, 1 }, // r:struct unk_D_8690E7BC@fragment59.h:87
-    { 8, 8, 2143, 1 }, // r:struct CleffaPoseFrames@fragment59.h:114
-    { 672, 672, 2144, 1 }, // r:unk_D_8690ECD8_type@fragment59.h:107
+    { 16, 32, 2137, 4 }, // r:UnkE438@fragment59.h:65
+    { 36, 36, 2141, 1 }, // r:struct unk_D_8690E558@fragment59.h:76
+    { 12, 12, 2142, 1 }, // r:struct unk_D_8690E7BC@fragment59.h:88
+    { 8, 8, 2143, 1 }, // r:struct CleffaPoseFrames@fragment59.h:115
+    { 672, 672, 2144, 1 }, // r:unk_D_8690ECD8_type@fragment59.h:108
     { 168, 168, 2145, 1 }, // aas4s[7][6]
-    { 28, 28, 2146, 1 }, // r:unk_D_8690EF78_type@fragment59.h:109
+    { 28, 28, 2146, 1 }, // r:unk_D_8690EF78_type@fragment59.h:110
     { 32, 56, 2147, 7 }, // r:struct MinigamePlayerBadgePool@fragment64_shared.h:306
     { 24, 32, 2154, 4 }, // r:struct MinigamePlayerBadge@fragment64_shared.h:297
     { 52, 96, 2158, 12 }, // r:struct Fragment4DefinitionView@fragment4.h:125
@@ -12783,7 +12783,7 @@ const LiftSym gLiftSyms[] = {
     { 0x8690FFE8, 0x14, 1, 394, 57, 0, 0xFFE8, D_8690FFE8 }, // D_8690FFE8
     { 0x86910000, 0x1290, 12, 157, 57, 0, 0x10000, D_86910000 }, // D_86910000
     { 0x86911290, 0x4, 1, 11, 57, 0, 0x11290, D_86911290 }, // D_86911290
-    { 0x86911294, 0x4, 1, 6, 57, 0, 0x11294, D_86911294 }, // D_86911294
+    { 0x86911294, 0x4, 1, 85, 57, 0, 0x11294, D_86911294 }, // D_86911294
     { 0x86911298, 0x14, 1, 394, 57, 0, 0x11298, D_86911298 }, // D_86911298
     { 0x869112B0, 0x18C, 1, 157, 57, 0, 0x112B0, D_869112B0 }, // D_869112B0
     { 0x8691143C, 0x4, 1, 11, 57, 0, 0x1143C, D_8691143C }, // D_8691143C

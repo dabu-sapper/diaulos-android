@@ -3,6 +3,7 @@
 
 #include "global.h"
 #include "geo.h"
+#include "fragments/minigame_shared_graphics/fragment2.h" // PORT: func_81900164
 #include "44300.h" // PORT: PokeIconList44300
 #include "4EE50.h" // PORT: UiNode
 #include "72C30.h" // PORT: MinigameSession

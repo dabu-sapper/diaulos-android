@@ -247,7 +247,7 @@ void func_869003C8(void) {
 void func_869004A4(void) {
 }
 
-extern void func_81900164(s32, f32, f32, f32, s32);
+
 extern u16 D_80094904;
 
 
@@ -352,7 +352,6 @@ extern void func_8003EF60(u8 *);
 extern void func_8690CF8C(s32);
 // PORT: func_87F024F4 is declared in port_types.h
 extern void func_81900154(void);
-extern void func_81900020(s32);
 // PORT: func_8003F03C is declared in port_types.h
 extern void ModelAnim_SetAnimation(void *, s32);
 extern int guRandom(void);
@@ -559,7 +558,7 @@ void func_8690073C(void) {
     func_87F0252C(D_8690F920, &D_86911298, D_869112B0, 1);
     func_8690DF18();
     func_81900154();
-    func_81900020(D_8691A424);
+    func_81900020((void *)(intptr_t)D_8691A424);
 
     for (i = 0; i < 4; i++) {
         func_8003F03C(&D_86919040[i], D_87F15B70);
@@ -574,7 +573,7 @@ void func_8690073C(void) {
     }
     for (i = 0; i < 4; i++) {
         func_8003F018(&D_869195E0[i]);
-        func_80037E3C(&D_869195E0[i], func_86900698, i);
+        func_80037E3C((u8 *)&D_869195E0[i], func_86900698, (void *)(intptr_t)i);
         D_869195E0[i].unk_030.x = 0.075f;
         D_869195E0[i].unk_030.y = 0.075f;
         D_869195E0[i].unk_030.z = 0.075f;
@@ -629,7 +628,6 @@ extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void Geo_RenderRootNode(u8 *);
 extern void func_87F022F0(void);
-extern void func_81900214(s32);
 extern void func_87F01D44(void);
 extern void func_80008648(void);
 void func_86901414(void) {
@@ -674,7 +672,7 @@ void func_86901414(void) {
         break;
     case 9:
         func_87F0A5BC(&D_8690FA20);
-        func_81900214(D_8691A424);
+        func_81900214((void *)(intptr_t)D_8691A424);
         break;
     case 10:
         func_8690AA64();
@@ -1109,7 +1107,7 @@ s32 func_86902134(s32 arg0, MinigameSession *arg1) {
         func_8004DCFC(D_8690FAD0[3], &flags);
     }
     func_80047588(D_8690F9E8.status | 0x29 | D_8690FA20.status | flags, 0);
-    Asset_LoadToSegment((u32)((s32)&D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
+    Asset_LoadToSegment(1, D_446E30, D_447D00, 0); // PORT: segment of D_1000000 (0x01000000)
     var_s0 = (u8 *)D_800CE060; // PORT: host ControllerState stride, stop at the array end (D_800CE100 is not adjacent on the host)
     do {
         func_80006148((ControllerState *)var_s0);

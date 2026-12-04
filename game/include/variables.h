@@ -3471,7 +3471,7 @@ extern f32 D_8690F908;
 extern f32 D_8690F90C;
 extern f64 D_8690F910;
 extern s32 D_8690F998;
-extern s32 D_86911294;
+extern Gfx *D_86911294;
 extern Gfx* D_86911440;
 extern u8 D_86919B80[];
 extern u8 D_86A00000[];
