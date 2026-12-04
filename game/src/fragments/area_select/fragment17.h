@@ -154,7 +154,7 @@ typedef struct F17FadeClipBuffer {
 } F17FadeClipBuffer;
 
 typedef struct F17FadeRenderState {
-    s32 resource;
+    u8 *resource; // PORT: func_8004D690(7), the backdrop image the fade draws (was s32: truncated)
     s16 alpha;
     s16 timer;
     s16 countdown;

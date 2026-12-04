@@ -26,9 +26,9 @@ extern s32 StageContext_GetFadeMode(void);
 void Fragment17_InitFadeState(void) {
     s16 *alpha = &sFadeState.alpha;
     s16 *timer = &sFadeState.timer;
-    _bzero((u8 *)&D_8220EC40, sizeof(sFadeState));
-    D_8220EC40 = func_8004D690(7);
-    D_8220EC48 = -1;
+    _bzero((u8 *)&sFadeState, sizeof(sFadeState)); // PORT: was D_8220EC40 (lifted, an s32 resource word)
+    sFadeState.resource = func_8004D690(7);
+    sFadeState.countdown = -1;
     if (StageContext_GetFadeMode() == 0) {
         *alpha = 255;
         *timer = 5;
@@ -43,7 +43,7 @@ void Fragment17_InitFadeState(void) {
 // func_822069A4, to timer * 0xFF / 5. Returns that alpha; func_822085EC waits for 0.
 s32 func_82206950(void) {
     s16 alpha;
-    s16 *timer = &D_8220EC46;
+    s16 *timer = &sFadeState.timer; // PORT: was D_8220EC46
 
     if (*timer > 0) {
         (*timer)--;
@@ -51,13 +51,20 @@ s32 func_82206950(void) {
     } else {
         alpha = 0;
     }
-    D_8220EC44 = alpha;
+    sFadeState.alpha = alpha; // PORT: was D_8220EC44
     return alpha;
 }
 
 extern Gfx *D_800D0510;
-extern void func_80046634();
-void func_822069A4(void) { s16 *count_ptr = &D_8220EC44; if (*count_ptr > 0) { gSPDisplayList(D_800D0510++, D_8220DBC8); gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, *count_ptr); func_80046634(((s32 *)D_8220DA08)[1]); } }
+void func_80046634(u8 *image); // PORT: as defined in game/src/44E70.c
+void func_822069A4(void) {
+    s16 *count_ptr = &sFadeState.alpha; // PORT: was D_8220EC44
+    if (*count_ptr > 0) {
+        gSPDisplayList(D_800D0510++, D_8220DBC8);
+        gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, *count_ptr);
+        func_80046634(((Fragment17SlideState *)D_8220DA08)->unk_04); // PORT: was ((s32 *)D_8220DA08)[1] (truncated)
+    }
+}
 
 /* mkdraft:func_82206A2C begin */
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
@@ -66,34 +73,23 @@ extern void func_81600F0C(void *, s32, s32, s32, s32);
 
 
 void func_82206A2C(void) {
-    s16 *D_8220EC48_ptr = &D_8220EC48;
-    s32 var_s2;
-    u8 *var_s4;
-    u8 *var_s0;
-    u8 *var_s1;
-    u8 *base;
-    base = (u8 *)&D_8220EC40;
-    // A count and 100 four-halfword rectangles give each buffer a 0x322-byte stride.
-    var_s4 = ((u8 (*)[802])base)[(((s16 *)base)[5])] + 0xC;
-    if (((s16 *)base)[4] != 0) {
-        func_800468A0(*(s32 *)base);
+    // PORT: reads sFadeState by fields (was D_8220EC40 + N64 offsets, the resource word truncated)
+    F17FadeRenderState *fade = &sFadeState;
+    F17FadeClipBuffer *buffer = &fade->buffers[fade->active_buffer];
+    s32 i;
+
+    if (fade->countdown != 0) {
+        func_800468A0(fade->resource);
     } else {
-        var_s2 = 0;
-        var_s0 = var_s4;
-        var_s1 = var_s4 + 2;
-        if (*(s16 *)var_s0 > 0) {
-            do {
-                Gfx_SetScissorRect(&D_800D0510, *(s16 *)(var_s0 + 2), *(s16 *)(var_s0 + 4), *(s16 *)(var_s0 + 6), *(s16 *)(var_s0 + 8));
-                func_81600F0C(*(s32 *)base, *(s16 *)var_s1, *(s16 *)(var_s1 + 2), *(s16 *)(var_s1 + 4), *(s16 *)(var_s1 + 6));
-                var_s2 += 1;
-                var_s0 += 8;
-                var_s1 += 8;
-            } while (var_s2 < *(s16 *)var_s4);
+        for (i = 0; i < buffer->count; i++) {
+            F17FadeClipRectangle *rect = &buffer->rectangles[i];
+            Gfx_SetScissorRect(&D_800D0510, rect->x, rect->y, rect->width, rect->height);
+            func_81600F0C(fade->resource, rect->x, rect->y, rect->width, rect->height);
         }
         Gfx_SetScissorRect(&D_800D0510, 0, 0, 640, 480);
     }
-    if ((*D_8220EC48_ptr) > 0) {
-        (*D_8220EC48_ptr)--;
+    if (fade->countdown > 0) {
+        fade->countdown--;
     }
 }
 /* mkdraft:func_82206A2C end */
@@ -486,8 +482,6 @@ void func_8220792C(void *arg0, s32 arg1) {
     u8 *temp_v0;
     void *temp_s0;
     s8 sp5C[4];
-    u8 *temp_v1;
-    u8 *temp_v1_2;
     u16 digits;
 
     temp_s0 = ((Fragment17SlideState *)arg0)->unk_20; // PORT: typed (was a raw +0x20)
@@ -569,38 +563,31 @@ void func_8220792C(void *arg0, s32 arg1) {
     node = func_8005049C(D_8220DA1C, 0x6D615F32);
     func_8004E308(node, func_822064DC, 2);
     func_8005053C(node, D_822105DC);
-    // Layout is load-bearing for IDO 7.1 here: the head statements below stay on
-    // one source line, and the `do { ... } while (0)` keeps the row-pointer setup
-    // as one statement; splitting either changes the register allocation.
-    // The byte offset is added with `+=` on a pointer copy because
-    // `temp_v1 + off` emits `addu idx,base`, while the increment emits
-    // `addu base,idx`.
-    func_80050578(node, &D_8220DB8C); var_s2_2 = D_8220EC28 + 0x18; do { (*(s16 *)((u8 *)(var_s2_2) + 0xC)) = 0; var_s1 = 0; loop_11: if (var_s2_2 == (u8 *)&D_8220EC40) {
-            tag = 0x57503030;
-        } else {
-            tag = 0x43483030;
+    func_80050578(node, &D_8220DB8C);
+    // PORT: fills sFadeState.buffers by fields (was D_8220EC28 + 0x18 .. D_8220F284 in lifted storage, which
+    // func_82206A2C no longer reads). Buffer 0 takes the rectangles of the nodes "WP00".."WP99", buffer 1 "CH00".."CH99".
+    {
+        s32 b;
+        for (b = 0; b < 2; b++) {
+            F17FadeClipBuffer *buffer = &sFadeState.buffers[b];
+            buffer->count = 0;
+            for (var_s1 = 0; var_s1 != 0x64; var_s1++) {
+                tag = (b == 0) ? 0x57503030 : 0x43483030;
+                sprintf(sp5C, "%02d", var_s1);
+                digits = (sp5C[0] << 8) | sp5C[1];
+                tag = (tag & 0xFFFF0000) | (digits & 0xFFFF);
+                node = func_8005049C(D_8220DA14, tag);
+                if (node != 0) {
+                    F17FadeClipRectangle *rect = &buffer->rectangles[buffer->count];
+                    rect->x = ((UiNode *)node)->x;
+                    rect->y = ((UiNode *)node)->y;
+                    rect->width = ((UiNode *)node)->width;
+                    rect->height = ((UiNode *)node)->height;
+                    buffer->count++;
+                }
+            }
         }
-        sprintf(sp5C, "%02d", var_s1);
-        digits = (sp5C[0] << 8) | sp5C[1];
-        tag = (tag & 0xFFFF0000) | (digits & 0xFFFF);
-        node = func_8005049C(D_8220DA14, tag);
-        var_s1 += 1;
-        if (node != 0) {
-            do { temp_v1 = var_s2_2 + 0xC; } while (0);
-            temp_v1_2 = temp_v1;
-            temp_v1_2 += (*(s16 *)((u8 *)(temp_v1) + 0)) * 8;
-            (*(s16 *)((u8 *)(temp_v1_2) + 2)) = (s16) (((UiNode *)node)->x);
-            temp_v1_2 += 2;
-            (*(s16 *)((u8 *)(temp_v1_2) + 2)) = (s16) (((UiNode *)node)->y);
-            (*(s16 *)((u8 *)(temp_v1_2) + 4)) = (s16) (((UiNode *)node)->width);
-            (*(s16 *)((u8 *)(temp_v1_2) + 6)) = (s16) (((UiNode *)node)->height);
-            (*(s16 *)((u8 *)(temp_v1) + 0)) = (s16) ((*(s16 *)((u8 *)(temp_v1) + 0)) + 1);
-        }
-        if (var_s1 != 0x64) {
-            goto loop_11;
-        }
-        var_s2_2 += 0x322;
-    } while (var_s2_2 != D_8220F284);
+    }
     func_8004C8C0(1);
     func_8004C8C0(0);
     func_8004C8C0(8);
