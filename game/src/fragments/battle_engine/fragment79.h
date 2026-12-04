@@ -751,8 +751,7 @@ typedef struct {
     u32 name;
     f32 value;
     u16 maximum;
-    u8 unk_0A;
-    u8 status;
+    u16 status; // PORT: the whole u16 (was u8 unk_0A + u8 status, its big-endian low byte: always 0 on the host)
     u16 dvs;
     u8 level;
     u8 species;
