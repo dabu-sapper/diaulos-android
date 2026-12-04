@@ -2811,7 +2811,7 @@ extern u8 D_8610A10C;
 extern u8 D_8610A114[];
 extern u8 D_8610A1F0[];
 extern u8 D_8610A224[];
-extern s32 D_8610A7A0[];
+extern u8 *D_8610A7A0[];
 extern u8 D_8610A890[];
 extern u8 D_8610A8F8[];
 extern Gfx D_8610A970[];
@@ -2821,8 +2821,8 @@ extern f32 D_8610AC78;
 extern f32 D_8610AC7C;
 extern struct S1_GraphNode D_8610ACF0; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
 extern struct S1_GraphNode D_8610AD08; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
-extern s32 D_8610AD20;
-extern u8 D_8610AD28[];
+
+
 extern u8 D_86200000[];
 extern s32 D_86208030;
 extern s32 D_86208034;
