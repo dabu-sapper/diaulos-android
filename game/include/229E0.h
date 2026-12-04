@@ -1858,6 +1858,7 @@ SceneProcessedModel *Fragment_ProcessGeoLayout(S1_MemoryBlock *pool, void *blob,
                                                u8 format, s32 special); // PORT: prototyped; the entry is the model blob
 SceneProcessedModel *Port_SceneModelOf(void *blob); // PORT: 41B60.c
 
+
 void Fragment_ProcessGeoLayoutList(S1_MemoryBlock* arg0, S1_arg1_func_80019420* arg1) ;
 
 /* mkdraft:func_800416C8 begin */

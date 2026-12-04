@@ -143,6 +143,7 @@ typedef struct {
     f32 unk00; f32 unk04; f32 unk08; f32 unk0C; s32 unk10; s32 unk14;
     s32 unk18; s32 unk1C; s32 unk20; s32 unk24; u8 pad28[4]; s32 unk2C; s32 unk30; s32 unk34;
 } Ent86728328;
+extern Ent86728328 D_86728328[4]; // PORT: real extent: one 0x38-byte record per player (splat cut it at sub-labels)
 
 typedef struct { s32 v[4]; } Flags8670C0D8;
 
@@ -225,11 +226,31 @@ extern s16 D_8670BE84;
 extern Stage55Slot D_8670C980[4][60];
 extern void *D_8670FF08[12]; // PORT: pointers (were s32)
 extern Row86706A30 D_867100C8[4];
+extern S1_GraphNode D_8670C6D0[1]; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern S1_GraphNode D_8670C6E8[1]; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern S1_GraphNode D_8670C700[1]; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern S1_GraphNode D_8670C718[1]; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern S1_GraphNode D_8670C730[1]; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern S1_GraphNode D_8670C748[1]; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern S1_GraphNode D_8670C760[1]; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern S1_GraphNode D_8670C778[1]; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern S1_GraphNode D_8670C790[1]; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern S1_GraphNode D_8670C7A8[1]; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern S1_GraphNode D_8670C7C0[1]; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern S1_GraphNode D_8670C7D8[1]; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern S1_GraphNode D_8670C7F0[1]; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern S1_GraphNode D_8670C808[1]; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern S1_GraphNode D_8670C820[1]; // PORT: a graph container node (GeoNode_CreateContainer), host-sized
+extern Fragment64PanelState D_8670D8B8; // PORT: host-sized
+extern MinigameInstructions D_8670D880; // PORT: host-sized (0x38 on the N64)
+extern MinigamePlayerGlow D_8670D920; // PORT: host-sized (0x28 on the N64)
+extern MinigameModelSlot D_8670D960[8], D_8670E5D8[12], D_8670F880[4]; // PORT: slot pools (func_87F0252C)
+extern Row86706A30 D_867276F0[4];
 extern Row86706A30 D_86710C20[4];
 extern Row86706A30 D_867111C0[4];
 extern Row86706A30 D_86710668[4];
 extern Row86706A30 D_86711760[4][60];
-extern State86703DF4 D_86728408[];
+extern State86703DF4 D_86728408[12]; // PORT: real extent (splat cut it at sub-labels)
 
 /* Accessed through D_8670FEB0 in fragment togepi_game; fields are the offsets those accesses use. */
 typedef struct unk_D_8670FEB0 {

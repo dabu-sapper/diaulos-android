@@ -14,101 +14,95 @@
 extern void *process_geo_layout(void *, void *);
 // PORT: func_87F024F4 is declared in port_types.h
 
-void func_87F03BB0(u8 *arg0, s32 arg1) {
+void func_87F03BB0(MinigameSpritePool *arg0, s32 arg1) {
     s32 i;
-    u8 *pool;
+    void *pool;
 
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    *(u8 **)(arg0 + 20) = (u8 *)MainPool_AllocAligned(pool, arg1 * 396, 4);
-    *(u8 **)(arg0 + 24) = (u8 *)MainPool_AllocAligned(pool, arg1 * 32, 4);
-    *(void **)(arg0 + 28) = process_geo_layout(pool, D_87F0FAA8);
+    arg0->slots = MainPool_AllocAligned(pool, arg1 * sizeof(MinigameModelSlot), 4); // PORT: host sizes (were 396, 32)
+    arg0->records = MainPool_AllocAligned(pool, arg1 * sizeof(unk_func_87F04018), 4);
+    arg0->geo = process_geo_layout(pool, D_87F0FAA8);
     MainPool_FinalizeAllocation(pool);
     func_8004C8C0(159);
-    func_87F024F4(arg0, *(u8 **)(arg0 + 20), arg1);
+    func_87F024F4(&arg0->pool, arg0->slots, arg1);
     for (i = 0; i < arg1; i++) {
-        *(u8 **)(*(u8 **)(arg0 + 24) + i * 32 + 8) = arg0;
-        *(u8 **)(*(u8 **)(arg0 + 20) + i * 396 + 32) = *(u8 **)(arg0 + 24) + i * 32;
+        arg0->records[i].owner = arg0;
+        arg0->slots[i].data = &arg0->records[i];
     }
 }
 
 // PORT: func_87F026E8 is declared in port_types.h
 extern void func_87F05FB0(f32 [4][4], f32 [4][4], f32 *, u16 *, void *);
 s32 func_87F03D9C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
-    u8 *object;
-    f32 *scale;
-    u8 *record;
+    MinigameModelSlot *object = (MinigameModelSlot *)arg1->unk_000.unk_14;
+    S1_unk_D_86002F58_004_000 *model = &object->model;
+    unk_func_87F04018 *record = object->data;
 
-    object = arg1->unk_000.unk_14;
-    record = *(u8 **)(object + 32);
-    if (D_80094904 != *(u16 *)(record + 14) && arg0 == 2) {
-        *(s32 *)(object + 28) += 1;
-        *(u16 *)(record + 28) += *(u16 *)(record + 30);
-        if (*(s32 *)(object + 28) > *(s32 *)(record + 4)) {
-            func_87F026E8(*(void **)(record + 8), object);
+    if (D_80094904 != record->unk_0E && arg0 == 2) {
+        object->frames++;
+        record->unk_1C += record->unk_1E;
+        if (object->frames > record->unk_04) {
+            func_87F026E8(&record->owner->pool, object);
         } else {
-            scale = (f32 *)(object + 84);
-            *(f32 *)(object + 72) += *(f32 *)(object + 16);
-            *(f32 *)(object + 76) += *(f32 *)(object + 20);
-            *(f32 *)(object + 80) += *(f32 *)(object + 24);
-            *(s16 *)(object + 70) += *(s16 *)(record + 20);
-            scale[0] *= *(f32 *)(record + 24);
-            scale[1] *= *(f32 *)(record + 24);
-            scale[2] *= *(f32 *)(record + 24);
-            func_87F05FB0((f32 (*)[4])(object + 132),
-                          (f32 (*)[4])(D_80094908->unk_60.mtxf.mf),
-                          (f32 *)(object + 72), (u16 *)(object + 66), scale);
+            model->unk_024.x += object->unk_10.x;
+            model->unk_024.y += object->unk_10.y;
+            model->unk_024.z += object->unk_10.z;
+            model->unk_01E.z += record->spin;
+            model->unk_030.x *= record->unk_18;
+            model->unk_030.y *= record->unk_18;
+            model->unk_030.z *= record->unk_18;
+            func_87F05FB0(model->unk_060.mf, (f32 (*)[4])(D_80094908->unk_60.mtxf.mf),
+                          &model->unk_024.x, (u16 *)&model->unk_01E, &model->unk_030.x);
         }
     }
-    *(u16 *)(record + 14) = D_80094904;
+    record->unk_0E = D_80094904;
     //!bug The graph dispatcher consumes a result, but this callback defines none.
     //@src/340C0.c
 }
 
-void func_87F03EDC(u8 *arg0, u8 *arg1) {
-    switch (arg1[0xC]) {
+void func_87F03EDC(MinigameModelSlot *arg0, unk_func_87F04018 *arg1) {
+    switch (arg1->unk_0C) {
     case 0:
-        *(f32 *)(arg1 + 0x18) = D_87F11480;
-        *(s16 *)(arg1 + 0x14) = 0xF;
+        arg1->unk_18 = D_87F11480;
+        arg1->spin = 0xF;
         break;
     case 1:
-        *(f32 *)(arg0 + 0x14) = *(f32 *)arg1;
-        *(f32 *)(arg1 + 0x18) = D_87F11484;
-        *(s16 *)(arg1 + 0x14) = 0xFF;
+        arg0->unk_10.y = arg1->unk_00;
+        arg1->unk_18 = D_87F11484;
+        arg1->spin = 0xFF;
         break;
     }
 }
 
 // PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
-// PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data); // PORT: as defined in src/3FBE0.c
+extern void func_8003F114(void *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern s32 func_87F03D9C(s32, S1_unk_D_86002F58_004_000 *);
 
 extern void func_80037E3C(S1_GraphNode* arg0, S1_func_D_86002F34_000_010 arg1, void* arg2); // PORT: as defined in src/38A00.c
-u8 *func_87F03F38(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
-    u8 *obj;
-    u8 *sub;
+MinigameModelSlot *func_87F03F38(MinigameSpritePool *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
+    MinigameModelSlot *obj;
+    unk_func_87F04018 *sub;
 
-    obj = func_87F025B8(arg0, NULL);
+    obj = func_87F025B8(&arg0->pool, NULL);
     if (obj != NULL) {
-        func_80037E3C(obj + 0x24, func_87F03D9C, obj);
-        func_8003F1DC(obj + 0x24);
-        func_8003F114(obj + 0x24, 0, -1, *(s32 *)(arg0 + 0x1C));
-        sub = *(u8 **)(obj + 0x20);
-        *(u8 *)(obj + 0x26) |= 0x10;
-        *(f32 *)(obj + 0x48) = arg2;
-        *(f32 *)(obj + 0x4C) = arg3;
-        *(f32 *)(obj + 0x50) = arg4;
-        *(f32 *)(obj + 0x54) = arg5;
-        *(f32 *)(obj + 0x58) = arg5;
-        *(f32 *)(obj + 0x5C) = arg5;
-        *(u8 *)(sub + 0xC) = arg1;
-        *(s32 *)(sub + 0x4) = arg6;
-        *(f32 *)(sub + 0x0) = arg5;
-        *(s32 *)(sub + 0x10) = -1;
-        *(s16 *)(sub + 0x1C) = 0;
-        *(s16 *)(sub + 0x1E) = 0x80;
+        func_80037E3C((S1_GraphNode *)&obj->model.unk_000, (S1_func_D_86002F34_000_010)func_87F03D9C, obj);
+        func_8003F1DC(&obj->model);
+        func_8003F114(&obj->model, 0, -1, arg0->geo);
+        sub = obj->data;
+        obj->model.unk_000.unk_02 |= 0x10;
+        obj->model.unk_024.x = arg2;
+        obj->model.unk_024.y = arg3;
+        obj->model.unk_024.z = arg4;
+        obj->model.unk_030.x = arg5;
+        obj->model.unk_030.y = arg5;
+        obj->model.unk_030.z = arg5;
+        sub->unk_0C = arg1;
+        sub->unk_04 = arg6;
+        sub->unk_00 = arg5;
+        sub->environment.r = sub->environment.g = sub->environment.b = sub->environment.a = 0xFF;
+        sub->unk_1C = 0;
+        sub->unk_1E = 0x80;
         func_87F03EDC(obj, sub);
     }
     return obj;
@@ -122,18 +116,15 @@ extern void GeoRender_ApplyMaterialState(void);
 
 void func_87F04018(s32 arg0, s32 arg1) {
     // Declaration order fixes IDO's stack slots: scale spills to 0x18(sp) and state to 0x24(sp).
-    void *context;
-    void *node;
     unk_func_87F04018 *state;
     s32 index;
     u8 *pixels;
     f32 scale;
 
     if (arg0 == 5) {
-        context = D_8009491C;
-        node = *(void **)((u8 *)context + 20);
-        state = *(unk_func_87F04018 **)((u8 *)node + 32);
-        scale = 2.0f * (1.0f - (f32)(*(s32 *)((u8 *)node + 28)) / (f32)state->unk_04);
+        MinigameModelSlot *object = (MinigameModelSlot *)D_8009491C->unk_000.unk_14;
+        state = object->data;
+        scale = 2.0f * (1.0f - (f32)object->frames / (f32)state->unk_04);
         if (scale > 1.0f) {
             scale = 1.0f;
         }

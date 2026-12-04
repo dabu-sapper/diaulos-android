@@ -1,4 +1,5 @@
 #include "global.h"
+#include <stdio.h>
 #include "color_adjustment.h"
 #include <stdarg.h>
 #include "4CC20.h"
@@ -1007,6 +1008,7 @@ s32 func_8004DEF8(s32 arg0) { // PORT: was void; callers read v0
 }
 
 // Builds model `id`'s layout `index` in `pool`; the node's getAnimationBank slot holds the blob (Port_SceneAnimationBank).
+extern void *Port_SceneModelAnimationOnly(void *pool, void *blob); // PORT: 41B60.c
 u8* func_8004DF38(void *pool, s32 id, s32 index) {
     u8* result = NULL;
     uintptr_t entry = func_8004DE84(id, index);
@@ -1015,6 +1017,7 @@ u8* func_8004DF38(void *pool, s32 id, s32 index) {
         result = process_geo_layout(pool, (void *)entry);
         if (result != NULL) {
             Model_SetAnimationBlob(result, ModelLibrary_Blob(id));
+            Port_SceneModelAnimationOnly(pool, ModelLibrary_Blob(id)); // PORT: the table the animation calls read
         }
     }
     return result;

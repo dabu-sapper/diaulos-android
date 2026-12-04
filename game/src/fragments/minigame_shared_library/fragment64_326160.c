@@ -13,116 +13,106 @@ extern void *process_geo_layout(void *, void *);
 extern s32 func_8004C8C0(u16);
 // PORT: func_87F0252C is declared in port_types.h
 
-void func_87F034F0(void *arg0, u8 *arg1, s32 arg2) {
+void func_87F034F0(void *arg0, MinigameFxPool *arg1, s32 arg2) {
     s32 i;
-    u8 *pool;
+    void *pool;
 
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    *(u8 **)(arg1 + 20) = (u8 *)MainPool_AllocAligned(pool, arg2 * 396, 4);
-    *(u8 **)(arg1 + 24) = (u8 *)MainPool_AllocAligned(pool, arg2 * 32, 4);
-    *(void **)(arg1 + 28) = process_geo_layout(pool, D_87F0F8E8);
-    *(void **)(arg1 + 32) = process_geo_layout(pool, D_87F0F9C8);
+    arg1->slots = MainPool_AllocAligned(pool, arg2 * sizeof(MinigameModelSlot), 4); // PORT: host sizes (were 396, 32)
+    arg1->records = MainPool_AllocAligned(pool, arg2 * sizeof(MinigameFxRecord), 4);
+    arg1->geo[0] = process_geo_layout(pool, D_87F0F8E8);
+    arg1->geo[1] = process_geo_layout(pool, D_87F0F9C8);
     MainPool_FinalizeAllocation(pool);
     func_8004C8C0(224);
     func_8004C8C0(225);
-    func_87F0252C(arg0, arg1, *(u8 **)(arg1 + 20), arg2);
+    func_87F0252C(arg0, &arg1->pool, arg1->slots, arg2);
     for (i = 0; i < arg2; i++) {
-        *(u8 **)(*(u8 **)(arg1 + 24) + i * 32) = arg1;
-        *(u8 **)(*(u8 **)(arg1 + 20) + i * 396 + 32) = *(u8 **)(arg1 + 24) + i * 32;
+        arg1->records[i].owner = arg1;
+        arg1->slots[i].data = &arg1->records[i];
     }
 }
 
-extern void func_87F034F0(void *, u8 *, s32);
 
 
-void func_87F03700(void *arg0, s32 arg1) { // PORT: arg0 is a pointer (was s32)
+void func_87F03700(MinigameFxPool *arg0, s32 arg1) {
     func_87F034F0(&D_80126420, arg0, arg1);
 }
 
 // PORT: func_87F026E8 is declared in port_types.h
 extern void func_87F05FB0(f32 [4][4], f32 [4][4], f32 *, u16 *, void *);
 s32 func_87F03730(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
-    u8 *object;
-    f32 *scale;
-    u8 *record;
+    MinigameModelSlot *object = (MinigameModelSlot *)arg1->unk_000.unk_14;
+    S1_unk_D_86002F58_004_000 *model = &object->model;
+    MinigameFxRecord *record = object->data;
 
-    object = arg1->unk_000.unk_14;
-    record = *(u8 **)(object + 32);
-    if (D_80094904 != *(u16 *)(record + 24) && arg0 == 2) {
-        *(s32 *)(object + 28) += 1;
-        *(u16 *)(record + 26) += 1;
-        if (*(s32 *)(object + 28) > *(s32 *)(record + 20)) {
-            func_87F026E8(*(void **)record, object);
+    if (D_80094904 != record->stamp && arg0 == 2) {
+        object->frames++;
+        record->age++;
+        if (object->frames > record->life) {
+            func_87F026E8(&record->owner->pool, object);
         } else {
-            scale = (f32 *)(object + 84);
-            switch (record[28]) {
+            switch (record->kind) {
             case 0:
-                *(s16 *)(object + 70) += 127;
+                model->unk_01E.z += 127;
                 break;
             case 1:
                 break;
             }
-            *(f32 *)(object + 72) = *(f32 *)(record + 4);
-            *(f32 *)(object + 76) = *(f32 *)(record + 8);
-            *(f32 *)(object + 80) = *(f32 *)(record + 12);
-            if (*(u8 **)(record + 16) != NULL) {
-                *(f32 *)(object + 72) += *(f32 *)(*(u8 **)(record + 16) + 36);
-                *(f32 *)(object + 76) += *(f32 *)(*(u8 **)(record + 16) + 40);
-                *(f32 *)(object + 80) += *(f32 *)(*(u8 **)(record + 16) + 44);
+            model->unk_024.x = record->pos.x;
+            model->unk_024.y = record->pos.y;
+            model->unk_024.z = record->pos.z;
+            if (record->target != NULL) {
+                model->unk_024.x += record->target->unk_024.x;
+                model->unk_024.y += record->target->unk_024.y;
+                model->unk_024.z += record->target->unk_024.z;
             }
-            func_87F05FB0((f32 (*)[4])(object + 132),
-                          (f32 (*)[4])(D_80094908->unk_60.mtxf.mf), (f32 *)(object + 72),
-                          (u16 *)(object + 66), scale);
+            func_87F05FB0(model->unk_060.mf, (f32 (*)[4])(D_80094908->unk_60.mtxf.mf), &model->unk_024.x,
+                          (u16 *)&model->unk_01E, &model->unk_030.x);
         }
     }
-    *(u16 *)(record + 24) = D_80094904;
+    record->stamp = D_80094904;
     //!bug The graph dispatcher consumes a result, but this callback defines none.
     //@src/340C0.c
 }
 
 // PORT: func_87F025B8 is declared in port_types.h
-extern void func_80037E3C(void *, s32 (*)(s32, u8 *), void *);
+extern void func_80037E3C(S1_GraphNode *, S1_func_D_86002F34_000_010, void *);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *, s16, s16, void *);
-u8 *func_87F03884(u8 *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4,
+extern void func_8003F114(void *, s16, s16, void *);
+MinigameModelSlot *func_87F03884(MinigameFxPool *arg0, s32 arg1, S1_unk_D_86002F58_004_000 *arg2, f32 arg3, f32 arg4,
                      f32 arg5, s16 arg6, f32 arg7, s32 arg8) {
-    u8 *object;
-    u8 *record;
+    MinigameModelSlot *object;
+    MinigameFxRecord *record;
+    S1_unk_D_86002F58_004_000 *model;
 
-    object = func_87F025B8(arg0, NULL);
+    object = func_87F025B8(&arg0->pool, NULL);
     if (object != NULL) {
-        func_80037E3C(object + 36, func_87F03730, object);
-        func_8003F1DC(object + 36);
-        switch (arg1) {
-        case 0:
-            func_8003F114(object + 36, 0, -1, *(void **)(arg0 + 28));
-            break;
-        case 1:
-            func_8003F114(object + 36, 0, -1, *(void **)(arg0 + 28));
-            break;
+        model = &object->model;
+        func_80037E3C((S1_GraphNode *)&model->unk_000, (S1_func_D_86002F34_000_010)func_87F03730, object);
+        func_8003F1DC(model);
+        func_8003F114(model, 0, -1, arg0->geo[arg1 == 1 ? 1 : 0]);
+        record = object->data;
+        model->unk_000.unk_02 |= 0x10;
+        record->kind = arg1;
+        record->life = arg8;
+        record->stamp = D_80094904;
+        record->age = 0;
+        record->pos.x = arg3;
+        record->pos.y = arg4;
+        record->pos.z = arg5;
+        record->target = arg2;
+        model->unk_024.x = arg3;
+        model->unk_024.y = record->pos.y;
+        model->unk_024.z = record->pos.z;
+        if (record->target != NULL) {
+            model->unk_024.x += record->target->unk_024.x;
+            model->unk_024.y += record->target->unk_024.y;
+            model->unk_024.z += record->target->unk_024.z;
         }
-        record = *(u8 **)(object + 32);
-        object[38] |= 0x10;
-        record[28] = arg1;
-        *(s32 *)(record + 20) = arg8;
-        *(u16 *)(record + 24) = D_80094904;
-        *(u16 *)(record + 26) = 0;
-        *(f32 *)(record + 4) = arg3;
-        *(f32 *)(record + 8) = arg4;
-        *(f32 *)(record + 12) = arg5;
-        *(void **)(record + 16) = arg2;
-        *(f32 *)(object + 72) = arg3;
-        *(f32 *)(object + 76) = *(f32 *)(record + 8);
-        *(f32 *)(object + 80) = *(f32 *)(record + 12);
-        if (*(u8 **)(record + 16) != NULL) {
-            *(f32 *)(object + 72) += *(f32 *)(*(u8 **)(record + 16) + 36);
-            *(f32 *)(object + 76) += *(f32 *)(*(u8 **)(record + 16) + 40);
-            *(f32 *)(object + 80) += *(f32 *)(*(u8 **)(record + 16) + 44);
-        }
-        *(f32 *)(object + 84) = arg7;
-        *(f32 *)(object + 88) = arg7;
-        *(f32 *)(object + 92) = arg7;
-        *(s16 *)(object + 70) = arg6;
+        model->unk_030.x = arg7;
+        model->unk_030.y = arg7;
+        model->unk_030.z = arg7;
+        model->unk_01E.z = arg6;
     }
     return object;
 }
@@ -152,23 +142,23 @@ void func_87F039F0(s32 arg0, s32 arg1) {
         // without the second, 230 without both.
         if (D_8009491C == 0) {}
         if (D_8009491C->unk_000.unk_14 == 0) {}
-        entry = *(u8 **)((u8 *)D_8009491C->unk_000.unk_14 + 0x20);
+        entry = (u8 *)((MinigameModelSlot *)D_8009491C->unk_000.unk_14)->data;
         // FAKE: the entry byte is loaded into the first parameter, whose variable
         // is already colored $a0 (it is compared with 5 and never spilled), so the
         // reassigned web keeps $a0, where the target's lbu lands. Loading into a
-        // local, into the stack-homed second parameter, or reading entry[0x1C]
+        // local, into the stack-homed second parameter, or reading ((MinigameFxRecord *)entry)->kind
         // directly colors the load $v0. Diff score 15 without this assignment.
-        arg0 = entry[0x1C];
+        arg0 = ((MinigameFxRecord *)entry)->kind;
         switch (arg0) {
         case 0:
-            index = *(u16 *)(entry + 0x1A);
+            index = ((MinigameFxRecord *)entry)->age;
             index %= 16;
             index /= 2;
             texture = func_8004CA60(func_8004C990(0xE0, D_87F0F660[index]) /* PORT: an extra argument dropped */);
             list = (u8 *)D_87F0F880;
             break;
         case 1:
-            index = *(u16 *)(entry + 0x1A);
+            index = ((MinigameFxRecord *)entry)->age;
             index %= 16;
             index /= 2;
             texture = func_8004CA60(func_8004C990(0xE1, D_87F0F668[index]) /* PORT: an extra argument dropped */);
