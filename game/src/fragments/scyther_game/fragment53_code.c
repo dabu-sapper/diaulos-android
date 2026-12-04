@@ -115,7 +115,7 @@ void func_86500354(s32 arg0, void *arg1)
   }
 }
 
-extern s32 D_8650C84C[], D_8650C868[];
+extern s32 D_8650C84C[7], D_8650C868[7];
 
 
 void func_86500780(s32 arg0, void *arg1) {
@@ -724,8 +724,6 @@ void Fragment53_InitActorStateAndOrder(void) {
 }
 
 extern s32 D_8650C5E0;
-extern void func_87F0C930(void *);
-extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
 extern void func_81900164(void *, f32, f32, f32, s32);
 
 
@@ -772,7 +770,7 @@ void func_86502B88(void)
     func_87F0C930(D_8650DA60);
     return;
   }
-  Fragment64_StartPlayerPanel(D_8650DA70, D_8650DB10, 2, values[0], values[1], values[2], values[3]);
+  Fragment64_StartPlayerPanel(&D_8650DA70, D_8650DB10, 2, values[0], values[1], values[2], values[3]);
   for (i = 0; i != 4; i++)
   {
     if (D_86511698[i].score == 100)

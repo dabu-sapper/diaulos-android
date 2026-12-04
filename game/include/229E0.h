@@ -1857,6 +1857,7 @@ extern void *process_geo_layout(S1_MemoryBlock *, void *);
 SceneProcessedModel *Fragment_ProcessGeoLayout(S1_MemoryBlock *pool, void *blob, S1_arg1_func_80010CA8 adjustment,
                                                u8 format, s32 special); // PORT: prototyped; the entry is the model blob
 SceneProcessedModel *Port_SceneModelOf(void *blob); // PORT: 41B60.c
+void Port_BuildModelAnimationBank(S1_MemoryBlock *pool, void *blob); // PORT: 41B60.c, the host animation bank of an archive-8 model blob
 
 void Fragment_ProcessGeoLayoutList(S1_MemoryBlock* arg0, S1_arg1_func_80019420* arg1) ;
 
