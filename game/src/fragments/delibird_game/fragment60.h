@@ -109,6 +109,13 @@ typedef struct {
     s32 pad[2];
 } F60Ent;
 
+/* PORT: the nine item kinds (ROM data, 0x18 bytes each; typed so the lifter byte-swaps the words). D_86A0D570 was the
+ * `width` of the first entry. */
+extern Fragment60QueueEntry D_86A0D560[9];
+
+/* PORT: the computer players' steering vectors (ROM data): nine directions per set, f32 x/z pairs. */
+extern Vec2f D_86A0F004[42];
+
 typedef struct {
     f32 x;
     f32 z;
