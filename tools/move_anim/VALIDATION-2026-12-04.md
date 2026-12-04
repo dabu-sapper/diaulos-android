@@ -27,18 +27,23 @@ The existing `PORT_SPEED=max` replay now also bypasses the presentation limiter.
 The affected set contains **35 original multi-move batches, 140 moves, and 5,148 checkpoints**. It includes all
 28 initially crashing batches, the Metronome exit, the three noncrashing divergent batches, and the reported
 camera/black-frame routes. The broad replay uses seven parallel workers. Five original fainting/switching sequences
-are additionally replayed with the final selector correction. Per-case binary hashes identify the exact builds.
+are additionally replayed with the final selector correction, followed by a uniform final-build replay of all
+35 affected batches with ten workers. The final provenance identifies the tested binary by SHA-256.
+
+Final uniform-build result: **35/35 batches complete, 5,148/5,148 paired checkpoints, 283 sync records, no process
+failures, no missing captures and no asymmetric timeouts**. All 18 expected timeout points agree. The 70 initial seed
+draws and 270 move-presentation side events match ares exactly. No animation request was rejected.
 
 Artifacts are local and ignored by git:
 
-- `build/comparisons/fixes/final-results/summary.json`: aggregate execution, capture, synchronization and event checks.
-- `build/comparisons/fixes/final-results/provenance.json`: per-case source directories, binary SHA-256 values,
-  validation records, seed counts and move-event counts.
-- `build/comparisons/fixes/final-results/report/report.md`: strict checkpoint comparisons.
-- `build/comparisons/fixes/final-results/timing-aligned-report/report.md`: separate timing search for the five original
+- `build/comparisons/fixes/final-port-vs-ares/summary.json`: aggregate execution, capture, synchronization and event checks.
+- `build/comparisons/fixes/final-port-vs-ares/provenance.json`: the final binary SHA-256, baseline versions, exact route selection,
+  runner hash and concurrency settings.
+- `build/comparisons/fixes/final-port-vs-ares/report/report.md`: strict checkpoint comparisons.
+- `build/comparisons/fixes/final-port-vs-ares/timing-aligned-report/report.md`: separate timing search for the five original
   camera/transition reproducers; nominal scores and offsets remain available.
-- `build/comparisons/fixes/final-results/sheets/summary.md`: contact sheets, including charging attack turns.
-- `build/comparisons/fixes/ice-punch-wide/report/report.md`: a fresh ares replay of the original Ice Punch sequence
+- `build/comparisons/fixes/final-port-vs-ares/sheets/summary.md`: contact sheets, including charging attack turns.
+- `build/comparisons/fixes/ice-punch-final-wide/report/report.md`: a fresh ares replay of the original Ice Punch sequence
   with a wider trailing capture window.
 
 Original ares captures are reused only for the exact original routes, ROM, seed and reference build. Fresh paired
