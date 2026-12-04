@@ -1,0 +1,14 @@
+# Title -> main menu -> White City -> Gym Leader Castle (Stadium -> RIGHT Academy -> UP Free Battle -> LEFT
+# Mini-Games -> LEFT Gym Leader Castle) -> the castle's first screens.
+2050
+50 START
+350
+50 A
+300
+A 400 shot:white_city
+RIGHT 60 UP 60 LEFT 60 LEFT 60 shot:wc_castle
+A 600 shot:castle_enter
+600 shot:castle_wait
+A 400 shot:castle_a1
+A 400 shot:castle_a2
+A 400 shot:castle_a3
