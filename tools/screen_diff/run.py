@@ -20,7 +20,8 @@ The route (tools/screen_diff/routes/*.route) is a list of tokens, counted in VI 
                                                            command menu takes input; move = a
                                                            move's presentation starts ("X used Y!"); anim1 = the
                                                            same for a move of 1P's Pokémon; seed = a mini-game seeds
-                                                           its random numbers, i.e. it has loaded);
+                                                           its random numbers, i.e. it has loaded (not all of them do); load = a mini-game's
+                                                           fragment is mapped, i.e. it starts loading);
                                                            put it right after the press that leads to the event
 and header lines:
   @sram <file>         start from this Stadium 2 SRAM (32 KiB, N64 byte order; relative to the route file or $DIAULOS_SAVES);
@@ -137,7 +138,7 @@ def parse_route(path):
     return r
 
 
-SYNC_EVENTS = ("cmd", "move", "anim1", "seed")  # PORT_SYNC events: src/port/xcheck.c (Port_XcheckMoveStart), tools/ares_ref (hooks)
+SYNC_EVENTS = ("cmd", "move", "anim1", "seed", "load")  # PORT_SYNC events: src/port/xcheck.c (Port_XcheckMoveStart), tools/ares_ref (hooks)
 
 
 def pad_of(spec):
