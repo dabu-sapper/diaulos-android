@@ -304,6 +304,16 @@ int gHpPercent[2] = {-1, -1}, gStatus[2] = {-1, -1};
 std::vector<u8> gMoves[2]; // ARES_REF_MOVES1 / ARES_REF_MOVES2
 bool gMovesDone = false;
 bool gCamera = false;
+bool gMesh = false;
+bool gBeamTrace = false;
+bool gLoadTrace = false;
+bool gVisualTrace = false;
+bool gReadyClock = false, gReadyClockArmed = false;
+bool gMoveActive = false;
+unsigned gPartyLogged = 0;
+unsigned gVisualMove = 0, gVisualSide = 0, gVisualActorMask = 0;
+bool gVisualBusy = false, gVisualEnded = false;
+u32 gTerrainX = 0, gTerrainZ = 0;
 
 auto& ram() { return Nintendo64::rdram.ram; }
 u32 phys(u32 vaddr) { return vaddr & 0x1FFFFFFF; }
@@ -337,6 +347,17 @@ void wr16(u32 vaddr, u16 v) { wr8(vaddr, (u8)(v >> 8)); wr8(vaddr + 1, (u8)v); }
 void wr32(u32 vaddr, u32 v) { for (int i = 0; i < 4; i++) wr8(vaddr + i, (u8)(v >> (24 - 8 * i))); }
 u32 rt(u32 link) { return gBase + (link - kLinkBase); } // link address -> runtime address
 u32 rd32(u32 vaddr);
+void invalidateActorAnimationStamps(u16 clock) {
+    // Explicit fixture clock jumps must not alias cached render timestamps.
+    // Preserve curve/event frames; only invalidate their update guards.
+    for (unsigned side = 0; side < 2; ++side) {
+        const u32 actor = rd32(rt(kSide1Actor) + 4 * side);
+        if (actor) {
+            wr16(actor + 0x52, (u16)(clock - 1));
+            wr16(actor + 0x5E, (u16)(clock - 1));
+        }
+    }
+}
 // a link address in any fragment -> its runtime address (gFragments[id].vaddr; 0 when the fragment is not mapped)
 u32 rtAny(u32 link) {
     u32 id = ((link & 0x0FF00000) >> 20) - 0x10, base = rd32(kFragmentTable + id * 8);
@@ -473,6 +494,32 @@ void logState(const char* event, unsigned side, unsigned move) {
 
 bool hook(u32 address) {
     auto& cpu = Nintendo64::cpu;
+    if (gCamera && gOut && gBase) {
+        if (address == rt(0x8415BB30)) {
+            u32 matrix = cpu.ipu.r[17].u32, vertices = cpu.ipu.r[18].u32;
+            fprintf(gOut, "WMTX frame=%llu", (unsigned long long)(gFrame - gSyncLag));
+            for (unsigned i = 0; i < 16; i++) fprintf(gOut, " %08x", rd32(matrix + i * 4));
+            fputc('\n', gOut);
+            fprintf(gOut, "WQUAD frame=%llu", (unsigned long long)(gFrame - gSyncLag));
+            for (unsigned i = 0; i < 4; i++) for (unsigned j = 0; j < 3; j++) fprintf(gOut, " %d", (short)((unsigned(rd8(vertices + i * 16 + j * 2)) << 8) | rd8(vertices + i * 16 + j * 2 + 1)));
+            fputc('\n', gOut);
+        } else if (address == rt(0x84159FA8)) {
+            gTerrainX = cpu.fpu.r[12].u32; gTerrainZ = cpu.fpu.r[14].u32;
+        } else if (address == rt(0x8415B704) || address == rt(0x8415B764)) {
+            fprintf(gOut, "HGT frame=%llu sample=%u x=%08x z=%08x height=%08x\n", (unsigned long long)(gFrame - gSyncLag), address == rt(0x8415B704) ? 1u : 2u, gTerrainX, gTerrainZ, cpu.fpu.r[0].u32);
+        }
+    }
+    if (gMesh && gOut && address == 0x8003BCB4) {
+        u32 node = cpu.ipu.r[4].u32;
+        unsigned id = (unsigned(rd8(node + 0x1A)) << 8) | rd8(node + 0x1B);
+        {
+            unsigned clock = (unsigned(rd8(0x80094904)) << 8) | rd8(0x80094905);
+            fprintf(gOut, "MESH frame=%llu id=%u flags=%u anim=%u clock=%u", (unsigned long long)(gFrame - gSyncLag), id, rd8(node + 2), rd32(node + 0x48), clock);
+            for (unsigned i = 0; i < 3; i++) fprintf(gOut, " r%u=%d", i, (short)((unsigned(rd8(node + 0x1E + i * 2)) << 8) | rd8(node + 0x1F + i * 2)));
+            for (unsigned i = 0; i < 6; i++) fprintf(gOut, " f%u=%08x", i, rd32(node + 0x24 + i * 4));
+            fputc('\n', gOut);
+        }
+    }
     if (address == kSetFragmentMap) {
         u32 id = cpu.ipu.r[4].u32, vaddr = cpu.ipu.r[5].u32, size = cpu.ipu.r[6].u32;
         if (id == kBattleId) place(vaddr, size);
@@ -517,6 +564,80 @@ bool hook(u32 address) {
         return false;
     }
     if (!gBase) return false;
+    if (gVisualTrace && gOut && gMoveActive && address == rt(0x84111BEC)) {
+        const u32 actor = cpu.ipu.r[4].u32;
+        unsigned side = actor == rd32(rt(kSide1Actor)) ? 1 : actor == rd32(rt(kSide1Actor) + 4) ? 2 : 0;
+        if (side && gVisualMove && rd8(rd32(rt(kPresentationPacket)) + 8) == gVisualMove) {
+            gVisualActorMask |= 1u << (side - 1);
+        }
+        if (side) fprintf(gOut, "VACTOR frame=%llu side=%u move=%u\n", (unsigned long long)(gFrame - gSyncLag), side, rd8(rd32(rt(kPresentationPacket)) + 8)), fflush(gOut);
+        return false;
+    }
+    if (gVisualTrace && gOut && gMoveActive && address == rt(0x84105618)) {
+        unsigned updateMask = 0, drawMask = 0, particles = 0, spawns = 0;
+        for (unsigned i = 0; i < 8; ++i) {
+            if (rd32(rt(0x841901C0) + 4 * i)) updateMask |= 1u << i;
+            if (rd32(rt(0x841901E0) + 4 * i)) drawMask |= 1u << i;
+        }
+        const u32 pool = rd32(rt(0x8418C950)), spawnPool = rd32(rt(0x84190150));
+        if (pool) for (unsigned i = 0; i < 300; ++i) if (rd8(pool + 0x9C * i + 0x98)) ++particles;
+        if (spawnPool) for (unsigned i = 0; i < 64; ++i) if (rd8(spawnPool + 0xC * i + 8) & 1) ++spawns;
+        unsigned values[] = { updateMask, drawMask, rd32(rt(0x84190170)) != 0,
+            unsigned(rd32(rt(0x84190184)) != 0) | (unsigned(rd32(rt(0x84190190)) != 0) << 1),
+            particles, spawns, rd8(rd32(rt(kPresentationPacket)) + 8) };
+        const unsigned busy = values[0] | values[1] | values[2] | values[3] | values[4] | values[5];
+        gVisualBusy |= busy != 0;
+        if (!gVisualEnded && gVisualBusy && gVisualActorMask == 3 && !busy) {
+            logState("visual_end", gVisualSide, gVisualMove);
+            gVisualEnded = true;
+        }
+        static unsigned last[7];
+        if (memcmp(values, last, sizeof last)) {
+            memcpy(last, values, sizeof last);
+            fprintf(gOut, "VPROBE frame=%llu move=%u update=%u draw=%u script=%u pending=%u particles=%u spawns=%u\n", (unsigned long long)(gFrame - gSyncLag), values[6], values[0], values[1], values[2], values[3], values[4], values[5]);
+            fflush(gOut);
+        }
+        return false;
+    }
+    if (address == rt(0x84138EA4) && cpu.ipu.r[4].u32 == 0 && gMoveActive && gPartyLogged == 1) {
+        logState("party_choice", 1, 0);
+        gPartyLogged = 2;
+        return false;
+    }
+    if ((gLoadTrace || gReadyClock) && address == rt(0x84113440)) {
+        const u32 packet = rd32(rt(kPresentationPacket));
+        const unsigned clock = (unsigned(rd8(0x80094904)) << 8) | rd8(0x80094905);
+        if (cpu.ipu.r[2].u32 == 0 && gReadyClockArmed) {
+            const char* value = getenv("ARES_REF_EFFECT_CLOCK_READY");
+            if (gOut) fprintf(gOut, "K effect_clock_ready=%u reset=%s\n", clock, value);
+            const u32 phase = (u16)strtoul(value, nullptr, 0);
+            wr16(0x80094904, (u16)phase);
+            invalidateActorAnimationStamps((u16)phase);
+            // func_8006D2C0's complete, RNG-free frame derivative set.
+            const u32 cache[] = { phase, phase & 63, phase & 31, phase & 15, phase & 7, phase & 3,
+                phase % 3, phase & 1, phase >> 6, phase >> 5, phase >> 4, phase >> 3, phase >> 2,
+                phase / 3, phase >> 1, (phase >> 6) & 1, (phase >> 5) & 1, (phase >> 4) & 1,
+                (phase >> 3) & 1, (phase >> 2) & 1, (phase / 3) & 1, (phase >> 1) & 1 };
+            for (unsigned i = 0; i < 22; ++i) wr32(0x80128C00 + 4 * i, cache[i]);
+            gReadyClockArmed = false;
+        }
+        if (gLoadTrace && gOut) {
+            fprintf(gOut, "LOAD frame=%llu side=%u move=%u ready=%u clock=%u gu=%08x lcg=%08x\n", (unsigned long long)(gFrame - gSyncLag), rd8(rt(kActingSide)) + 1, packet ? rd8(packet + 8) : 0, cpu.ipu.r[2].u32 == 0, (unsigned(rd8(0x80094904)) << 8) | rd8(0x80094905), rd32(kGuRandomSeed), rd32(kLcgState));
+            fflush(gOut);
+        }
+        return false;
+    }
+    if (gBeamTrace && gOut && address == rt(0x84168CA4)) {
+        const u32 stack = cpu.ipu.r[29].u32;
+        fprintf(gOut, "BEAM frame=%llu trail=%08x entry_sp=%08x phase=%08x\n", (unsigned long long)(gFrame - gSyncLag), cpu.ipu.r[4].u32, stack, rd32(stack - 8));
+        fflush(gOut);
+        return false;
+    }
+    if (address == rt(0x8413BBEC) && cpu.ipu.r[4].u32 == 0 && gMoveActive) {
+        if (!gPartyLogged) { logState("party", 1, 0); gPartyLogged = true; }
+        syncEvent("party1");
+        return false;
+    }
     if (address == kPerspectiveNode) {
         u32 camera = rd32(0x80094908);
         if (gCamera && gOut && camera) {
@@ -531,6 +652,21 @@ bool hook(u32 address) {
     if (address == rt(kCameraProjection) || address == kRenderCamera) {
         if (gCamera && gOut) {
             bool render = address == kRenderCamera;
+            if (!render) {
+                fprintf(gOut, "BGT frame=%llu rgba=%08x light=", (unsigned long long)(gFrame - gSyncLag), rd32(0x80128C5C));
+                for (unsigned i = 0; i < 12; i++) fprintf(gOut, "%02x", rd8(rt(0x84190218) + i));
+                fprintf(gOut, " scale=%08x\n", rd32(0x80128C58));
+                if (rd8(rd32(rt(kPresentationPacket)) + 8) == 57) {
+                    u32 water = rd32(rt(0x84187330)), bounds = rd32(rt(0x84187334));
+                    if (water && bounds) {
+                        auto half = [&](unsigned off) { return (unsigned(rd8(water + off)) << 8) | rd8(water + off + 1); };
+                        fprintf(gOut, "WATER frame=%llu counter=%u limit=%u wave=%08x", (unsigned long long)(gFrame - gSyncLag), half(4), half(8), rd32(water));
+                        for (unsigned i = 0; i < 9; i++) fprintf(gOut, " b%u=%08x", i, rd32(bounds + i * 4));
+                        for (unsigned i = 0; i < 3; i++) fprintf(gOut, " h%u=%08x", i, rd32(water + 0x1014 + i * 127 * 20));
+                        fputc('\n', gOut);
+                    }
+                }
+            }
             for (unsigned side = 0; side < (render ? 1u : 2u); side++) {
                 u32 camera = cpu.ipu.r[4 + side].u32;
                 fprintf(gOut, "C side=%u frame=%llu", render ? 3 : side + 1, (unsigned long long)(gFrame - gSyncLag));
@@ -543,6 +679,8 @@ bool hook(u32 address) {
         return false;
     }
     if (address == rt(kInitState)) { // a battle starts (as the port's Port_XcheckBattleStart)
+        gReadyClockArmed = false;
+        gMoveActive = gPartyLogged = false;
         gCalls.clear();
         gMovesDone = false;
         if (gForce) restartEffects();
@@ -559,6 +697,7 @@ bool hook(u32 address) {
     }
     if (address == rt(kMoveCommand)) {
         unsigned move = cpu.ipu.r[4].u32 & 255, side = rd8(rt(kActingSide)) + 1;
+        if (move && side == 1) { gMoveActive = true; gPartyLogged = false; }
         if (move && side == 1) syncEvent("exec1");
         if (move && gOut) {
             fprintf(gOut, "E side=%u move=%u\n", side, move);
@@ -579,13 +718,22 @@ bool hook(u32 address) {
     if (address == rt(kSetCallbacks)) {
         if (cpu.ipu.r[5].u32 != 2) return false;
         bool side1 = cpu.ipu.r[4].u32 == rd32(rt(kSide1Actor));
+        gReadyClockArmed = gForce && gReadyClock;
         const char* clock = getenv("ARES_REF_EFFECT_CLOCK");
         if (gOut) fprintf(gOut, "K effect_clock=%u reset=%s\n", (unsigned(rd8(0x80094904)) << 8) | rd8(0x80094905), gForce && clock ? clock : "none");
-        if (gForce && clock) wr16(0x80094904, (u16)strtoul(clock, nullptr, 0));
+        if (gForce && clock) {
+            const u16 phase = (u16)strtoul(clock, nullptr, 0);
+            wr16(0x80094904, phase);
+            invalidateActorAnimationStamps(phase);
+        }
         if (gForce) restartEffects();
         syncEvent("move");
         if (side1) syncEvent("anim1");
         unsigned move = rd8(rd32(rt(kPresentationPacket)) + 8);
+        gVisualMove = move;
+        gVisualSide = side1 ? 1 : 2;
+        gVisualActorMask = 0;
+        gVisualBusy = gVisualEnded = false;
         if (gOut) fprintf(gOut, "A side=%d move=%u frame=%llu\n", side1 ? 1 : 2, move, (unsigned long long)gFrame), fflush(gOut);
         logState("present", side1 ? 1 : 2, move);
         return false;
@@ -598,6 +746,7 @@ bool hook(u32 address) {
     if (address == rt(kChooseAction)) {
         if (cpu.ipu.r[4].u32 == 0) {
             logState("cmd", 1, 0);
+            gMoveActive = gPartyLogged = false;
             syncEvent("cmd");
         }
         return false;
@@ -613,8 +762,13 @@ void setHooks() {
             cpu.hostHooks.addresses.push_back(rt(kCameraProjection));
             cpu.hostHooks.addresses.push_back(kRenderCamera);
             cpu.hostHooks.addresses.push_back(kPerspectiveNode);
+            for (u32 a : { 0x84159FA8u, 0x8415B704u, 0x8415B764u, 0x8415BB30u }) cpu.hostHooks.addresses.push_back(rt(a));
         }
-        for (u32 a : { rt(kInitState), rt(kCopyActiveRow), rt(kSetCallbacks), rt(kChooseAction), rt(kMoveCommand), rt(kAnimationRecord) }) cpu.hostHooks.addresses.push_back(a);
+        if (gMesh) cpu.hostHooks.addresses.push_back(0x8003BCB4);
+        for (u32 a : { rt(kInitState), rt(kCopyActiveRow), rt(kSetCallbacks), rt(kChooseAction), rt(kMoveCommand), rt(kAnimationRecord), rt(0x8413BBEC), rt(0x84138EA4) }) cpu.hostHooks.addresses.push_back(a);
+        if (gBeamTrace) cpu.hostHooks.addresses.push_back(rt(0x84168CA4));
+        if (gLoadTrace || gReadyClock) cpu.hostHooks.addresses.push_back(rt(0x84113440));
+        if (gVisualTrace) for (u32 a : { 0x84111BECu, 0x84105618u }) cpu.hostHooks.addresses.push_back(rt(a));
         if (gHit) cpu.hostHooks.addresses.push_back(rt(kAccuracyRolled));
     }
     if (gForce) cpu.hostHooks.addresses.push_back(kOsGetCount); // main code: also the COM's pre-battle reseeds
@@ -652,6 +806,11 @@ std::vector<u8> parseMoves(const char* s) {
 
 void init() {
     if (const char* v = getenv("ARES_REF_CAMERA")) gCamera = *v && *v != '0';
+    if (const char* v = getenv("ARES_REF_MESH")) gMesh = *v && *v != '0';
+    if (const char* v = getenv("ARES_REF_BEAM_TRACE")) gBeamTrace = *v && *v != '0';
+    if (const char* v = getenv("ARES_REF_LOAD")) gLoadTrace = *v && *v != '0';
+    if (const char* v = getenv("ARES_REF_VISUAL")) gVisualTrace = *v && *v != '0';
+    gReadyClock = getenv("ARES_REF_EFFECT_CLOCK_READY") != nullptr;
     const char* rng = getenv("ARES_REF_XCHECK_RNG");
     if (const char* l = getenv("ARES_REF_SYNC_LOG")) gSyncLog = fopen(l, "w");
     for (int side = 0; side < 2; side++) {
@@ -711,6 +870,73 @@ struct Action { std::string kind, arg; uint64_t n; };
 struct Window { uint64_t from, to; std::string dir; };
 
 } // namespace
+
+// Read-only RSP output trace for diagnosing backend parity. The optional core
+// callback observes exactly the words sent to paraLLEl-RDP, without changing them.
+extern "C" void Diaulos_TraceRdp(const unsigned int* words, unsigned count) {
+    static FILE* file = []() -> FILE* {
+        const char* path = getenv("ARES_REF_RDP_TRACE");
+        return path && *path ? fopen(path, "w") : nullptr;
+    }();
+    if (!file) return;
+    static const unsigned long long first = getenv("ARES_REF_RDP_FIRST") ? strtoull(getenv("ARES_REF_RDP_FIRST"), nullptr, 0) : 12330;
+    static const unsigned long long last = getenv("ARES_REF_RDP_LAST") ? strtoull(getenv("ARES_REF_RDP_LAST"), nullptr, 0) : 12334;
+    const auto frame = xcheck::gFrame - xcheck::gSyncLag;
+    if (frame < first || frame > last) return;
+    fprintf(file, "RDP frame=%llu words=%u", (unsigned long long)frame, count);
+    for (unsigned i = 0; i < count; ++i) fprintf(file, " %08x", words[i]);
+    fputc('\n', file);
+    fflush(file);
+}
+
+namespace {
+FILE* gRdpProbeFile = nullptr;
+unsigned gRdpProbeImage = 0, gRdpProbeOp = 0;
+bool gRdpProbeCyan = false;
+}
+
+extern "C" bool Diaulos_ProbeRdp(const unsigned int* words, unsigned count) {
+    static bool initialized = false;
+    if (!initialized) {
+        initialized = true;
+        if (const char* p = getenv("ARES_REF_RDP_PROBE")) if (*p) gRdpProbeFile = fopen(p, "w");
+    }
+    if (!gRdpProbeFile || count < 2) return false;
+    const unsigned op = words[0] >> 24 & 63;
+    if (op == 0x3f) gRdpProbeImage = words[1] & 0x00ffffff;
+    if (op == 0x3a) gRdpProbeCyan = words[1] == 0x0096c882;
+    static const auto wanted = getenv("ARES_REF_RDP_PROBE_FRAME") ? strtoull(getenv("ARES_REF_RDP_PROBE_FRAME"), nullptr, 0) : 12331;
+    if (xcheck::gFrame - xcheck::gSyncLag != wanted) return false;
+    gRdpProbeOp = words[0];
+    return op == 0x29 || (gRdpProbeCyan && (op == 0x3a || (op >= 8 && op <= 15)));
+}
+
+extern "C" void Diaulos_LogRdpPixels(const unsigned int* memory, const char* stage) {
+    if (!memory || !gRdpProbeFile) return;
+    fprintf(gRdpProbeFile, "PIX frame=%llu op=%08x stage=%s cimg=%08x", (unsigned long long)(xcheck::gFrame - xcheck::gSyncLag), gRdpProbeOp, stage, gRdpProbeImage);
+    for (unsigned base : {gRdpProbeImage, 0x0078f1c0u, 0x007b4a00u, 0x007da280u}) {
+        for (unsigned y : {40u, 80u, 120u, 200u}) {
+            const unsigned address = base + (y * 320 + 160) * 2;
+            if (address < 0x800000) fprintf(gRdpProbeFile, " %08x=%08x", address, memory[address / 4]);
+        }
+    }
+    fputc('\n', gRdpProbeFile);
+    fflush(gRdpProbeFile);
+}
+
+extern "C" void Diaulos_TraceCpuWrite(unsigned long long pc, unsigned address, unsigned size, unsigned long long value) {
+    static FILE* file = []() -> FILE* {
+        const char* path = getenv("ARES_REF_BEAM_WRITES");
+        return path && *path ? fopen(path, "w") : nullptr;
+    }();
+    if (!file) return;
+    static const auto first = getenv("ARES_REF_BEAM_WRITES_FIRST") ? strtoull(getenv("ARES_REF_BEAM_WRITES_FIRST"), nullptr, 0) : 12000;
+    static const auto last = getenv("ARES_REF_BEAM_WRITES_LAST") ? strtoull(getenv("ARES_REF_BEAM_WRITES_LAST"), nullptr, 0) : 12205;
+    const auto frame = xcheck::gFrame - xcheck::gSyncLag;
+    if (frame < first || frame > last) return;
+    fprintf(file, "WRITE frame=%llu pc=%08x addr=%08x size=%u value=%016llx\n", (unsigned long long)frame, (unsigned)pc, address, size, value);
+    fflush(file);
+}
 
 static int realMain(int argc, char** argv) {
     if (argc < 3) {

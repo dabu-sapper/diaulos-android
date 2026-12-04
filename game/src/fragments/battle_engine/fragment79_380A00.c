@@ -223,7 +223,27 @@ void BattleAnim_SelectCameraPreset(BattleCameraController *arg0, u16 arg1) {
 }
 
 extern void func_841206D0(ActivePokemon *);
+// An explicit comparison-fixture clock jump must not alias an actor's cached
+// last-render stamp. Preserve animation/event frames and only invalidate the
+// update guards, symmetrically with the original reference driver.
+void Port_XcheckInvalidateActorAnimationStamps(unsigned clock) {
+    ActivePokemon *actors[2] = { D_84191208, D_8419120C };
+    s32 i;
+    for (i = 0; i < 2; i++) {
+        if (actors[i] != NULL) {
+            actors[i]->displayObject.unk_040.unk_12 = (u16)(clock - 1);
+            actors[i]->displayObject.unk_054.unk_0A = (u16)(clock - 1);
+        }
+    }
+}
+
 void func_84111BEC(ActivePokemon *arg0) {
+    // Read-only presentation completion probe; callback reset alone is not an
+    // effect-end boundary because particles and effect scripts can outlive it.
+    extern void Port_XcheckVisualActorDone(unsigned side);
+    if (arg0 == D_84191208 || arg0 == D_8419120C) {
+        Port_XcheckVisualActorDone(arg0 == D_84191208 ? 1 : 2);
+    }
     arg0->unk_7E8 = 0;
     func_8411FEE8(0);
     func_841206D0(arg0);
@@ -847,7 +867,10 @@ s32 func_84113400(ActivePokemon *arg0) {
 extern void func_8410373C(SceneBackgroundRequest *);
 
 s32 func_84113430(ActivePokemon *arg0) {
-    if (func_84113400(arg0) == 0) {
+    extern void Port_XcheckEffectLoad(int);
+    s32 pending = func_84113400(arg0);
+    Port_XcheckEffectLoad(pending == 0);
+    if (pending == 0) {
         func_8410373C(&D_84193DD8);
         return 1;
     }

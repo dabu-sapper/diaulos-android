@@ -853,6 +853,7 @@ void BattleAnim_StartEffect26DoubleTextureTrail_Draw(void) {
 
 extern f32 __cosf(f32);
 void BattleAnim_StartEffect47SixSlotTrail_Emit(void) {
+    extern void BattleAnim_RecordRetailTrailPhase(u32, u32);
     f32 x;
     f32 y;
     f32 z;
@@ -865,6 +866,7 @@ void BattleAnim_StartEffect47SixSlotTrail_Emit(void) {
     vx *= 12.0f;
     vy *= 12.0f;
     vz *= 12.0f;
+    BattleAnim_RecordRetailTrailPhase(25, 0x84158D98);
     BattleAnim_SixSlotTrail_Spawn(
         0, x, y, z, vx, vy,
         vz, 255, 255, 255, 255, 0,
@@ -1058,6 +1060,7 @@ void BattleAnim_StartEffect39CombinedTrail_EmitDoubleTexture(void) {
 
 extern f32 __cosf(f32);
 void BattleAnim_StartEffect39CombinedTrail_EmitSixSlot(void) {
+    extern void BattleAnim_RecordRetailTrailPhase(u32, u32);
     f32 x;
     f32 y;
     f32 z;
@@ -1070,6 +1073,7 @@ void BattleAnim_StartEffect39CombinedTrail_EmitSixSlot(void) {
     vx *= 12.0f;
     vy *= 12.0f;
     vz *= 12.0f;
+    BattleAnim_RecordRetailTrailPhase(25, 0x84159BA8);
     BattleAnim_SixSlotTrail_Spawn(
         0, x, y, z, vx, vy,
         vz, 255, 255, 100, 50, 200,
@@ -1466,6 +1470,8 @@ void BattleAnim_UpdateTerrainGrid(void) {
 }
 
 
+extern void Port_XcheckTerrainSample(unsigned, float, float, float);
+extern void Port_XcheckTerrainDraw(const void *, const void *);
 Gfx *func_8415ADE0(Gfx *gfx) {
     s32 i;
     s32 j;
@@ -1563,8 +1569,12 @@ Gfx *func_8415ADE0(Gfx *gfx) {
     x3 = cx + rx + ux;
     y3 = cy + ry + uy;
     z3 = cz + rz + uz;
-    h1 = BattleAnim_SampleTerrainHeightAndSlope(x2 / 10.0f, z2 / 10.0f, &slope) * 10.0f;
-    h2 = BattleAnim_SampleTerrainHeightAndSlope(x3 / 10.0f, z3 / 10.0f, &slope) * 10.0f;
+    h1 = BattleAnim_SampleTerrainHeightAndSlope(x2 / 10.0f, z2 / 10.0f, &slope);
+    Port_XcheckTerrainSample(1, x2 / 10.0f, z2 / 10.0f, h1);
+    h1 *= 10.0f;
+    h2 = BattleAnim_SampleTerrainHeightAndSlope(x3 / 10.0f, z3 / 10.0f, &slope);
+    Port_XcheckTerrainSample(2, x3 / 10.0f, z3 / 10.0f, h2);
+    h2 *= 10.0f;
     if (y2 < h1 || y3 < h2) {
         quad = Gfx_AllocDisplayList(sizeof(Vtx) * 4);
         quad[0].v.ob[0] = x0;
@@ -1594,6 +1604,7 @@ Gfx *func_8415ADE0(Gfx *gfx) {
         gDPSetTileSize(gfx++, 1, 0, D_841A4D64, 31, D_841A4D64 + 31);
         mtx = Gfx_AllocDisplayList(sizeof(Mtx));
         guScale(mtx, D_8418C61C, D_8418C61C, D_8418C61C);
+        Port_XcheckTerrainDraw(mtx, quad);
         gSPMatrix(gfx++, mtx, G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
         gSPVertex(gfx++, quad, 4, 0);
         gSP2Triangles(gfx++, 0, 2, 1, 0, 2, 3, 1, 0);

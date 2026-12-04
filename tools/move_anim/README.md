@@ -47,6 +47,12 @@ Generate isolated prerequisite-aware routes with
 Omitting moves generates all 251, including Splash. The manifest records every
 fixture. Run these through `tools/screen_diff/run.py`; generated fixtures still
 require successful effect and visual verification.
+`@effect_clock_ready 0` additionally synchronizes the render clock when the
+move's first asset load completes. The reset refreshes frame derivatives and
+invalidates both actors' curve/event update timestamps on both implementations;
+it preserves their animation frames. This prevents the clock jump from
+accidentally skipping a model update when a cached timestamp equals the new
+clock. It is a comparison fixture, not a gameplay load delay.
 For validation of a particular build, add `--port-binary PATH` to the ledger
 command. Only campaigns whose provenance records that exact SHA-256 may pass;
 an unfiltered historical ledger does not establish coverage of the latest build.
@@ -65,7 +71,29 @@ interval and match state. Excluded frames, full-clip scores and duration deltas
 remain in `audit.json`; actual animation frames cannot align to reference menu
 frames. Untimestamped historical captures retain the full-clip gate. A missing
 end boundary remains unresolved, including moves ending at a different prompt.
+CPU command timestamps include an eight-VI display tail in animation scope:
+the reference can still present queued move display lists after the CPU asks
+for the next command. Frames beyond that tail remain forbidden menu donors.
 Use `--scope clip` to audit every checkpoint explicitly.
+
+For a verified earlier visual boundary, enable `PORT_XCHECK_VISUAL=1` and
+`ARES_REF_VISUAL=1` on a paired run. The read-only probe emits `visual_end` only
+after both actors finish the same move, some visual work was observed, and all
+effect update/draw callbacks, scripts, pending dispatches, particles and spawn
+queues have drained. The audit keeps eight additional VI frames for display
+latency. It uses that boundary only when every execution has a paired drain and
+matching final command state; otherwise it retains the existing scope. Later
+faint/replacement presentation remains visible in full-clip scores and retained
+outlier panels, but is outside the completed move's visual gate. Actual move
+frames cannot align to those later reference frames.
+
+Replacement menus require paired `party` (input ready) and `party_choice`
+(accepted selection) timestamps. Only that closed interactive interval is a
+menu; both sides must still reach matching final command state. The transition
+before input is ready and switch/send-out presentation after selection remain
+in scope unless the paired visual-drain boundary above already completed the
+move. Missing choice timestamps keep the interval in scope, and an
+animation checkpoint cannot align to a reference party-menu frame.
 
 For repeated isolated fixtures, `SCREEN_DIFF_ARES_BOOT_CACHE=MANIFEST.json` can
 resume a reference state before battle initialization. Independently compare a

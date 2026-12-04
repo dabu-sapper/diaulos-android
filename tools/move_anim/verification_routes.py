@@ -37,7 +37,7 @@ def make_case(move, seed):
         route = route.replace('@moves1 160,0,0,0', '@moves1 160,33,0,0')
     if mid in {114, 244}:
         route = route.replace('@moves2 150,0,0,0', '@moves2 14,0,0,0')
-    if mid in {117, 118, 119, 144, 164, 174, 214}:
+    if mid in {117, 118, 119, 144, 164, 174, 214, 226, 251}:
         # These commands may call another move or omit the ordinary presentation.
         route = route.replace('CU sync:anim1', 'CU sync:exec1', 1)
     if mid == 117:

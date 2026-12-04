@@ -213,6 +213,30 @@ void func_841055D8(S1_unk_D_86002F34_00C *arg0) { // PORT: a camera node (was u8
     func_84107B68();
     func_841029DC();
     func_841092B8(arg0);
+    // Observe the queues after their final update, without changing lifetime or
+    // claiming that an actor callback finishing also drained its visual work.
+    {
+        extern int Port_XcheckVisualEnabled(void);
+        extern void Port_XcheckVisualProbe(unsigned, unsigned, unsigned,
+                                          unsigned, unsigned, unsigned);
+        if (Port_XcheckVisualEnabled()) {
+            unsigned updates = 0, draws = 0, particles = 0, spawns = 0;
+            s32 i;
+            for (i = 0; i < 8; i++) {
+                if (D_841901C0[i] != NULL) updates |= 1u << i;
+                if (D_841901E0[i] != NULL) draws |= 1u << i;
+            }
+            if (D_8418C950 != NULL) {
+                for (i = 0; i < 300; i++) particles += D_8418C950[i].active != 0;
+            }
+            if (D_84190150 != NULL) {
+                for (i = 0; i < 64; i++) spawns += (D_84190150[i].flags & 1) != 0;
+            }
+            Port_XcheckVisualProbe(updates, draws, D_84190170 != NULL,
+                                  (D_84190184 != 0) | ((D_84190190 != 0) << 1),
+                                  particles, spawns);
+        }
+    }
 // PORT: D_80094908 is declared in a header
 }
 

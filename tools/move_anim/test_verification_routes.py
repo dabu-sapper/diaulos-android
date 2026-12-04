@@ -10,6 +10,16 @@ PARSE = runpy.run_path(str(Path(__file__).parent.parent / 'screen_diff/run.py'))
 
 
 class VerificationRoutes(unittest.TestCase):
+    def test_special_presentations_start_at_execution(self):
+        for mid in (226, 251):
+            self.assertEqual(self.route(mid)['syncs'][-1][1], 'exec1')
+
+    def test_party_ready_is_a_supported_sync_event(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'party.route'
+            path.write_text('1 sync:party1 120 CU\n')
+            self.assertEqual(PARSE(str(path))['syncs'][-1][1], 'party1')
+
     def test_isolated_fixtures_match_the_global_texture_clock_phase(self):
         self.assertEqual(self.route(103)['fixture']['effect_clock'], 0)
 

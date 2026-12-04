@@ -48,6 +48,7 @@ and header lines:
   @hp1 <1..100> / @hp2 <1..100>  initial HP percentage for every party member on that side
   @status1 <byte> / @status2 <byte>  initial status byte (e.g. 3 = asleep for three turns)
   @effect_clock <0..65535>  deterministic render-clock phase at each move presentation (requires @rng)
+  @effect_clock_ready <0..65535>  also reset at first effect-assets-ready after presentation (requires @rng)
   @hit                 every move hits: the hit check's accuracy roll counts as 0 on both sides (PORT_XCHECK_HIT /
                        ARES_REF_HIT; the roll is still drawn, so the random numbers after it stay the same)
 # starts a comment.
@@ -98,12 +99,12 @@ def parse_route(path):
                 r["rng"] = str(int(val, 0))
             elif key == "hit":
                 r["hit"] = True
-            elif key in ("hp1", "hp2", "status1", "status2", "effect_clock"):
-                if key == 'effect_clock' and not 0 <= int(val, 0) <= 65535:
-                    raise ValueError('effect_clock must be in 0..65535')
+            elif key in ("hp1", "hp2", "status1", "status2", "effect_clock", "effect_clock_ready"):
+                if key.startswith('effect_clock') and not 0 <= int(val, 0) <= 65535:
+                    raise ValueError('%s must be in 0..65535' % key)
                 value = int(val, 0)
                 if not (1 <= value <= 100 if key.startswith("hp") else
-                        0 <= value <= (65535 if key == 'effect_clock' else 255)):
+                        0 <= value <= (65535 if key.startswith('effect_clock') else 255)):
                     sys.exit("%s: invalid @%s %s" % (path, key, val))
                 r["fixture"][key] = value
             elif key in ("moves1", "moves2"):
@@ -150,12 +151,12 @@ def parse_route(path):
     r["port_shots"] = [(f + 1 if f in sync_frames else
                         f + r["boot_offset"] if first is None or f <= first else f, l)
                        for f, l in r["shots"]]
-    if 'effect_clock' in r['fixture'] and r['rng'] is None:
-        raise ValueError('@effect_clock requires @rng for a deterministic fixture')
+    if any(k.startswith('effect_clock') for k in r['fixture']) and r['rng'] is None:
+        raise ValueError('effect clock fixture requires @rng for determinism')
     return r
 
 
-SYNC_EVENTS = ("cmd", "move", "anim1", "exec1", "record1")  # matching port xcheck and ares_ref hooks
+SYNC_EVENTS = ("cmd", "move", "anim1", "exec1", "record1", "party1")  # matching port xcheck and ares_ref hooks
 
 
 def mask(spec):

@@ -10,6 +10,78 @@ AUDIT = runpy.run_path(str(Path(__file__).with_name('audit.py')))
 
 
 class Acceptance(unittest.TestCase):
+    def test_native_current_frame_and_reference_queued_display_have_distinct_tails(self):
+        timeline = [dict(event='execute', side='1', move='52', frame=10),
+                    dict(event='visual_end', side='1', move='52', frame=20),
+                    dict(event='cmd', side='1', move='0', frame=60)]
+        native = dict(self.logs(), timeline=timeline, display_tail_frames=0)
+        reference = dict(self.logs(), timeline=timeline, display_tail_frames=8)
+        self.assertEqual(AUDIT['phase_at'](native, 52, 19), 'animation')
+        self.assertEqual(AUDIT['phase_at'](native, 52, 20), 'post_move_presentation')
+        self.assertEqual(AUDIT['phase_at'](reference, 52, 27), 'animation')
+        self.assertEqual(AUDIT['phase_at'](reference, 52, 28), 'post_move_presentation')
+        self.assertEqual(AUDIT['phase_at'](native, 52, 60), 'post_move_menu')
+        self.assertEqual(AUDIT['phase_at'](reference, 52, 67), 'post_move_presentation')
+        self.assertEqual(AUDIT['phase_at'](reference, 52, 68), 'post_move_menu')
+
+    def test_paired_hit_drain_does_not_reclassify_unproven_charge_execution(self):
+        timeline = [dict(event='execute', side='1', move='13', frame=10),
+                    dict(event='cmd', side='1', move='0', frame=40),
+                    dict(event='execute', side='1', move='13', frame=50),
+                    dict(event='visual_end', side='1', move='13', frame=80),
+                    dict(event='cmd', side='1', move='0', frame=120)]
+        log = dict(self.logs(), timeline=timeline)
+        paired = AUDIT['paired_visual_scope'](log, log, 13)
+        self.assertEqual(paired, {1})
+        self.assertEqual(AUDIT['phase_at'](log, 13, 30, paired), 'animation')
+        self.assertEqual(AUDIT['phase_at'](log, 13, 87, paired), 'animation')
+        self.assertEqual(AUDIT['phase_at'](log, 13, 88, paired), 'post_move_presentation')
+        unmatched = dict(log, timeline=[s for s in timeline if s['event'] != 'visual_end'])
+        self.assertEqual(AUDIT['paired_visual_scope'](log, unmatched, 13), set())
+
+    def test_visual_end_keeps_display_tail_and_requires_paired_final_state(self):
+        log = dict(self.logs(), timeline=[dict(event='execute', side='1', move='52', frame=10),
+                                         dict(event='visual_end', side='1', move='52', frame=20),
+                                         dict(event='cmd', side='1', move='0', frame=60)])
+        self.assertTrue(AUDIT['paired_visual_scope'](log, log, 52))
+        self.assertEqual(AUDIT['phase_at'](log, 52, 27), 'animation')
+        self.assertEqual(AUDIT['phase_at'](log, 52, 28), 'post_move_presentation')
+        self.assertEqual(AUDIT['phase_at'](log, 52, 60), 'post_move_presentation')
+        self.assertEqual(AUDIT['phase_at'](log, 52, 68), 'post_move_menu')
+        self.assertEqual(AUDIT['phase_at'](log, 52, 40, False), 'animation')
+        missing_end = dict(log, timeline=[log['timeline'][0], log['timeline'][2]])
+        self.assertFalse(AUDIT['paired_visual_scope'](log, missing_end, 52))
+        missing_cmd = dict(log, timeline=log['timeline'][:2])
+        self.assertFalse(AUDIT['paired_visual_scope'](log, missing_cmd, 52))
+        self.assertEqual(AUDIT['post_effect_intervals'](missing_cmd, 52), [])
+
+    def test_visual_end_cannot_hide_particle_tail_or_borrow_replacement_frame(self):
+        log = dict(self.logs(), timeline=[dict(event='execute', side='1', move='52', frame=10),
+                                         dict(event='visual_end', side='1', move='52', frame=20),
+                                         dict(event='cmd', side='1', move='0', frame=60)])
+        row = dict(score=7, threshold=6, phase='animation', ares_frame=27)
+        self.assertIn('visual_outliers', AUDIT['move_status']([row], 52, log, log, True, False)['reasons'])
+        row.update(score=0, ares_frame=28)
+        self.assertIn('reference_frame_outside_animation', AUDIT['move_status']([row], 52, log, log, True, False)['reasons'])
+        twice = dict(log, timeline=log['timeline'] + [dict(event='execute', side='1', move='52', frame=70),
+                                                     dict(event='cmd', side='1', move='0', frame=100)])
+        self.assertEqual(AUDIT['paired_visual_scope'](twice, twice, 52), {0})
+
+    def test_replacement_menu_requires_choice_and_keeps_switch_presentation(self):
+        log = dict(self.logs(), timeline=[dict(event='execute', side='1', move='52', frame=10),
+                                         dict(event='party', side='1', move='0', frame=20),
+                                         dict(event='party_choice', side='1', move='0', frame=40),
+                                         dict(event='cmd', side='1', move='0', frame=60)])
+        self.assertEqual(AUDIT['phase_at'](log, 52, 19), 'animation')
+        self.assertEqual(AUDIT['phase_at'](log, 52, 30), 'party_menu')
+        self.assertEqual(AUDIT['phase_at'](log, 52, 40), 'animation')
+        self.assertEqual(AUDIT['phase_at'](log, 52, 59), 'animation')
+        row = dict(score=0, threshold=6, phase='animation', ares_frame=30)
+        self.assertIn('reference_frame_outside_animation', AUDIT['move_status']([row], 52, log, log, True, False)['reasons'])
+        del log['timeline'][2]
+        self.assertEqual(AUDIT['phase_at'](log, 52, 30), 'animation')
+        self.assertEqual(AUDIT['party_intervals'](log, 52), [])
+
     def test_old_alignment_to_a_pre_execution_frame_cannot_pass(self):
         log = dict(self.logs(), timeline=[dict(event='execute', side='1', move='52', frame=20),
                                          dict(event='cmd', side='1', move='0', frame=40)])
@@ -54,6 +126,8 @@ class Acceptance(unittest.TestCase):
                             dict(event='cmd', side='1', move='0', frame=200)]}
         self.assertEqual(AUDIT['phase_at'](log, 52, 99), 'pre_move')
         self.assertEqual(AUDIT['phase_at'](log, 52, 150), 'animation')
+        self.assertEqual(AUDIT['phase_at'](log, 52, 207), 'animation')
+        self.assertEqual(AUDIT['phase_at'](log, 52, 208), 'post_move_menu')
         self.assertEqual(AUDIT['phase_at'](log, 52, 220), 'post_move_menu')
         self.assertEqual(AUDIT['phase_at']({}, 52, 220), 'unknown')
         self.assertEqual(AUDIT['move_durations'](log, 52), [100])
@@ -68,8 +142,8 @@ class Acceptance(unittest.TestCase):
                 Image.new('RGB', (320, 240), 'green').save(run / 'port' / (label + '.ppm'))
             Image.new('RGB', (320, 240), 'red').save(run / 'ares/052_EMBER_000/f_000031.png')
             Image.new('RGB', (320, 240), 'green').save(run / 'ares/052_EMBER_000/f_000051.png')
-            Image.new('RGB', (320, 240), 'green').save(run / 'ares/052_EMBER_015/f_000046.png')
-            (run / 'route.txt').write_text('shot 30 052_EMBER_000\nshot 45 052_EMBER_015\n')
+            Image.new('RGB', (320, 240), 'green').save(run / 'ares/052_EMBER_015/f_000056.png')
+            (run / 'route.txt').write_text('shot 30 052_EMBER_000\nshot 55 052_EMBER_015\n')
             (run / 'validation.json').write_text(json.dumps({'complete': True}))
             log = ('R seed 0 0 42\nE side=1 move=52\nV side=1 move=52\n'
                    'S event=execute side=1 move=52 frame=10\nS event=cmd side=1 move=0 frame=40\n')
@@ -80,6 +154,12 @@ class Acceptance(unittest.TestCase):
             self.assertIn('visual_outliers', result['moves'][0]['reasons'])
             self.assertFalse(result['checkpoints'][1]['in_scope'])
             self.assertEqual(result['checkpoints'][1]['score'], 0)
+            # A frame still inside the bounded VI display tail is animation,
+            # even though its CPU command event has already occurred.
+            Image.new('RGB', (320, 240), 'green').save(run / 'ares/052_EMBER_000/f_000043.png')
+            buffered = AUDIT['audit_run'](run, Path(tmp) / 'buffered')
+            self.assertTrue(buffered['moves'][0]['accepted'])
+            self.assertEqual(buffered['checkpoints'][0]['ares_frame'], 43)
 
     def test_transform_requires_copied_species_and_moves(self):
         before = [24, 3, 3, 144, 0, 0, 0] + [5, 0, 0, 0] + [7] * 7 + [24]

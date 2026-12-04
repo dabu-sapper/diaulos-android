@@ -775,6 +775,8 @@ void Geo_NodeModelPart(void *root) {
     MtxF matrix;
     S1_Color_RGBA8_u32 reset_color;
     S1_unk_D_86002F58_004_000 *node = (S1_unk_D_86002F58_004_000 *)root;
+    Port_XcheckModel(node->modelId, node->unk_000.unk_02, node->unk_040.unk_08,
+                     &node->unk_01E.x, &node->unk_024.x, &node->unk_030.x);
     if (node->animType == ((ModelFrame *)D_80094910)->unk_18 /* PORT: typed (was N64 offset 0x18) */ || node->animType == 10) {
         node->anchorCount = 0;
         func_8003E7B0((S1_unk_D_86002F58_004_000_040_raw *)&node->unk_040, D_80094904, (node->unk_000.unk_02 & 0x20) != 0);

@@ -28,15 +28,17 @@ extern uint8_t *D_84195208[2];
 extern uint8_t *D_84193DD0;
 extern uint8_t D_841951BC;
 extern unsigned int D_80124D50; // func_8003570C's state (game/src/36300.c)
+extern void Port_XcheckInvalidateActorAnimationStamps(unsigned clock);
 
 static struct {
-    int init, force, hit, camera;
+    int init, force, hit, camera, mesh, load, visual, readyClockArmed, moveActive, partyLogged;
     uint32_t seed;
     FILE* out;
     uint32_t calls[4];
     uint8_t moves[2][4];
     int haveMoves[2];
     int hpPercent[2], status[2];
+    unsigned visualMove, visualSide, visualActorMask, visualBusy, visualEnded;
 } g;
 
 static void ParseMoves(const char* s, uint8_t* moves, int* have) {
@@ -62,6 +64,9 @@ static void Init(void) {
     if ((v = getenv("PORT_XCHECK")) != NULL) g.out = fopen(v, "w");
     g.hit = (v = getenv("PORT_XCHECK_HIT")) != NULL && *v && *v != '0';
     g.camera = (v = getenv("PORT_XCHECK_CAMERA")) != NULL && *v && *v != '0';
+    g.mesh = (v = getenv("PORT_XCHECK_MESH")) != NULL && *v && *v != '0';
+    g.load = (v = getenv("PORT_XCHECK_LOAD")) != NULL && *v && *v != '0';
+    g.visual = (v = getenv("PORT_XCHECK_VISUAL")) != NULL && *v && *v != '0';
     for (int side = 0; side < 2; side++) {
         char key[32];
         snprintf(key, sizeof(key), "PORT_XCHECK_HP%d", side + 1);
@@ -102,6 +107,8 @@ unsigned int Port_XcheckAccuracyRoll(unsigned int roll) {
 
 void Port_XcheckBattleStart(void) {
     Init();
+    g.readyClockArmed = 0;
+    g.moveActive = g.partyLogged = 0;
     memset(g.calls, 0, sizeof g.calls);
     if (g.force) RestartEffects();
     if (g.out) fprintf(g.out, "B\n"), fflush(g.out);
@@ -187,6 +194,7 @@ static void State(const char *event, unsigned side, unsigned move) {
 void Port_XcheckMoveCommand(unsigned int move) {
     Init();
     if (!move) return;
+    if (D_841951BC == 0) { g.moveActive = 1; g.partyLogged = 0; }
     if (D_841951BC == 0) Port_SyncEvent("exec1");
     if (!g.out) return;
     fprintf(g.out, "E side=%u move=%u\n", D_841951BC + 1, move);
@@ -214,6 +222,27 @@ void Port_XcheckCamera(unsigned int side, const float* fovy, const float* eye, c
     fprintf(g.out, "C side=%u frame=%llu", side, (unsigned long long)Port_RouteTick());
     for (unsigned i = 0; i < 14; i++) fprintf(g.out, " %08x", bits[i]);
     fputc('\n', g.out);
+    if (side == 1) {
+        extern uint8_t D_80128C5C[], D_84190218[];
+        extern float D_80128C58;
+        uint32_t scale; memcpy(&scale, &D_80128C58, 4);
+        fprintf(g.out, "BGT frame=%llu rgba=", (unsigned long long)Port_RouteTick());
+        for (unsigned i = 0; i < 4; i++) fprintf(g.out, "%02x", D_80128C5C[i]);
+        fprintf(g.out, " light=");
+        for (unsigned i = 0; i < 12; i++) fprintf(g.out, "%02x", D_84190218[i]);
+        fprintf(g.out, " scale=%08x\n", scale);
+        if (D_84193DD0 && D_84193DD0[8] == 57) {
+            extern uint8_t *D_84187330, *D_84187334;
+            if (D_84187330 && D_84187334) {
+                uint16_t counter, limit; uint32_t wave;
+                memcpy(&counter, D_84187330 + 4, 2); memcpy(&limit, D_84187330 + 8, 2); memcpy(&wave, D_84187330, 4);
+                fprintf(g.out, "WATER frame=%llu counter=%u limit=%u wave=%08x", (unsigned long long)Port_RouteTick(), counter, limit, wave);
+                for (unsigned i = 0; i < 9; i++) { uint32_t bits; memcpy(&bits, D_84187334 + i * 4, 4); fprintf(g.out, " b%u=%08x", i, bits); }
+                for (unsigned i = 0; i < 3; i++) { uint32_t bits; memcpy(&bits, D_84187330 + 0x1014 + i * 127 * 20, 4); fprintf(g.out, " h%u=%08x", i, bits); }
+                fputc('\n', g.out);
+            }
+        }
+    }
     fflush(g.out);
 }
 
@@ -227,13 +256,52 @@ void Port_XcheckMatrices(const uint32_t* projection, const uint32_t* view) {
     fflush(g.out);
 }
 
+void Port_XcheckTerrainDraw(const void *matrix, const void *vertices) {
+    extern uint64_t Port_RouteTick(void);
+    if (!g.camera || !g.out) return;
+    fprintf(g.out, "WMTX frame=%llu", (unsigned long long)Port_RouteTick());
+    for (unsigned i = 0; i < 16; i++) { uint32_t value; memcpy(&value, (const uint8_t *)matrix + i * 4, 4); fprintf(g.out, " %08x", value); }
+    fputc('\n', g.out);
+    fprintf(g.out, "WQUAD frame=%llu", (unsigned long long)Port_RouteTick());
+    for (unsigned i = 0; i < 4; i++) for (unsigned j = 0; j < 3; j++) { int16_t value; memcpy(&value, (const uint8_t *)vertices + i * 16 + j * 2, 2); fprintf(g.out, " %d", value); }
+    fputc('\n', g.out);
+}
+
+void Port_XcheckTerrainSample(unsigned sample, float x, float z, float height) {
+    extern uint64_t Port_RouteTick(void);
+    uint32_t bits[3];
+    if (!g.camera || !g.out) return;
+    memcpy(bits, &x, 4); memcpy(bits + 1, &z, 4); memcpy(bits + 2, &height, 4);
+    fprintf(g.out, "HGT frame=%llu sample=%u x=%08x z=%08x height=%08x\n", (unsigned long long)Port_RouteTick(), sample, bits[0], bits[1], bits[2]);
+}
+
+void Port_XcheckModel(int id, unsigned int flags, unsigned int frame, const short* rotation, const float* position, const float* scale) {
+    extern uint64_t Port_RouteTick(void);
+    extern uint16_t D_80094904;
+    if (!g.mesh || !g.out) return;
+    fprintf(g.out, "MESH frame=%llu id=%u flags=%u anim=%u clock=%u", (unsigned long long)Port_RouteTick(), (unsigned short)id, flags, frame, D_80094904);
+    for (int i = 0; i < 3; i++) fprintf(g.out, " r%d=%d", i, rotation[i]);
+    for (int i = 0; i < 6; i++) {
+        uint32_t bits; memcpy(&bits, i < 3 ? position + i : scale + i - 3, 4);
+        fprintf(g.out, " f%d=%08x", i, bits);
+    }
+    fputc('\n', g.out);
+}
+
 void Port_XcheckMoveStart(int side1) {
     Init();
+    g.visualMove = D_84193DD0 ? D_84193DD0[8] : 0;
+    g.visualSide = side1 ? 1 : 2;
+    g.visualActorMask = g.visualBusy = g.visualEnded = 0;
+    g.readyClockArmed = g.force && getenv("PORT_XCHECK_EFFECT_CLOCK_READY") != NULL;
     {
         extern uint16_t D_80094904;
         const char* clock = getenv("PORT_XCHECK_EFFECT_CLOCK");
         if (g.out) fprintf(g.out, "K effect_clock=%u reset=%s\n", D_80094904, g.force && clock ? clock : "none");
-        if (g.force && clock) D_80094904 = (uint16_t)strtoul(clock, NULL, 0);
+        if (g.force && clock) {
+            D_80094904 = (uint16_t)strtoul(clock, NULL, 0);
+            Port_XcheckInvalidateActorAnimationStamps(D_80094904);
+        }
     }
     if (g.force) RestartEffects();
     Port_SyncEvent("move");
@@ -245,5 +313,75 @@ void Port_XcheckMoveStart(int side1) {
 void Port_XcheckCommandStart(void) {
     Init();
     State("cmd", 1, 0);
+    g.moveActive = g.partyLogged = 0;
     Port_SyncEvent("cmd");
+}
+
+void Port_XcheckPartyReady(unsigned side) {
+    Init();
+    if (side != 0 || !g.moveActive) return;
+    if (!g.partyLogged) { State("party", 1, 0); g.partyLogged = 1; }
+    Port_SyncEvent("party1");
+}
+
+void Port_XcheckEffectLoad(int ready) {
+    extern uint64_t Port_RouteTick(void);
+    extern uint16_t D_80094904;
+    extern unsigned int Port_GuRandomState(void);
+    Init();
+    if (ready && g.readyClockArmed) {
+        const char* value = getenv("PORT_XCHECK_EFFECT_CLOCK_READY");
+        if (g.out) fprintf(g.out, "K effect_clock_ready=%u reset=%s\n", D_80094904, value);
+        D_80094904 = (uint16_t)strtoul(value, NULL, 0);
+        Port_XcheckInvalidateActorAnimationStamps(D_80094904);
+        // Keep the frame-begin particle derivatives coherent with this explicit
+        // mid-frame fixture reset, before any newly loaded effect can read them.
+        { extern void func_8006D2C0(void); func_8006D2C0(); }
+        g.readyClockArmed = 0;
+    }
+    if (!g.load || !g.out) return;
+    fprintf(g.out, "LOAD frame=%llu side=%u move=%u ready=%d clock=%u gu=%08x lcg=%08x\n", (unsigned long long)Port_RouteTick(), D_841951BC + 1, D_84193DD0 ? D_84193DD0[8] : 0, ready, D_80094904, Port_GuRandomState(), D_80124D50);
+    fflush(g.out);
+}
+
+void Port_XcheckPartyChoice(unsigned side) {
+    Init();
+    if (side != 0 || !g.moveActive || g.partyLogged != 1) return;
+    State("party_choice", 1, 0);
+    g.partyLogged = 2;
+}
+
+int Port_XcheckVisualEnabled(void) {
+    Init();
+    return g.visual && g.out && g.moveActive;
+}
+
+void Port_XcheckVisualActorDone(unsigned side) {
+    extern uint64_t Port_RouteTick(void);
+    if (!Port_XcheckVisualEnabled() || side < 1 || side > 2) return;
+    if (g.visualMove && D_84193DD0 && D_84193DD0[8] == g.visualMove) {
+        g.visualActorMask |= 1u << (side - 1);
+    }
+    fprintf(g.out, "VACTOR frame=%llu side=%u move=%u\n", (unsigned long long)Port_RouteTick(), side, D_84193DD0 ? D_84193DD0[8] : 0);
+    fflush(g.out);
+}
+
+void Port_XcheckVisualProbe(unsigned updateMask, unsigned drawMask, unsigned scriptActive,
+                            unsigned pendingMask, unsigned particles, unsigned spawns) {
+    extern uint64_t Port_RouteTick(void);
+    if (!Port_XcheckVisualEnabled()) return;
+    unsigned busy = updateMask | drawMask | scriptActive | pendingMask | particles | spawns;
+    g.visualBusy |= busy != 0;
+    // Actor completion alone precedes target particles. Observe their drain
+    // after the final effect update, including when the next packet is idle.
+    if (!g.visualEnded && g.visualBusy && g.visualActorMask == 3 && !busy) {
+        State("visual_end", g.visualSide, g.visualMove);
+        g.visualEnded = 1;
+    }
+    static unsigned last[7];
+    unsigned values[] = { updateMask, drawMask, scriptActive, pendingMask, particles, spawns, D_84193DD0 ? D_84193DD0[8] : 0 };
+    if (!memcmp(values, last, sizeof last)) return;
+    memcpy(last, values, sizeof last);
+    fprintf(g.out, "VPROBE frame=%llu move=%u update=%u draw=%u script=%u pending=%u particles=%u spawns=%u\n", (unsigned long long)Port_RouteTick(), values[6], updateMask, drawMask, scriptActive, pendingMask, particles, spawns);
+    fflush(g.out);
 }

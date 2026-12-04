@@ -20,6 +20,7 @@ COMPARE = runpy.run_path(str(Path(__file__).parent.parent / 'screen_diff/compare
 HEALING = {105, 135, 156, 208, 234, 235, 236}
 CONDITIONAL = HEALING | {68, 102, 114, 117, 138, 144, 160, 164, 166, 171, 173, 174, 176, 180, 187, 214, 217, 220, 243, 244}
 CALLED = {118, 119, 214}  # Metronome / Mirror Move / Sleep Talk call another animation.
+DISPLAY_TAIL_FRAMES = 8  # CPU boundaries precede the reference's queued VI presentation.
 
 
 def command_intervals(log, move, complete=True):
@@ -132,6 +133,9 @@ def effect_observed(log, move):
 def events(path):
     result = {kind: [] for kind in ('R', 'A', 'E', 'V', 'S', 'Q')}
     result['timeline'] = []
+    # Lockstep native capture waits for the submitted graphics task and reads
+    # its current framebuffer; original screenshots come from queued VI output.
+    result['display_tail_frames'] = 0 if path.name.startswith('port_') else DISPLAY_TAIL_FRAMES
     if not path.exists():
         return result
     for line in path.read_text().splitlines():
@@ -153,10 +157,68 @@ def events(path):
     return result
 
 
-def phase_at(log, move, frame):
-    """Only timestamped command boundaries can exclude post-move menu tails."""
+def party_intervals(log, move):
+    """Interactive replacement menus require both ready and accepted-choice events."""
+    active, start, result = False, None, []
+    for state in log.get('timeline', []):
+        if state.get('event') == 'execute' and state.get('side') == '1' and state.get('move') == str(move):
+            active = True
+        if not active:
+            continue
+        if state.get('event') == 'cmd':
+            active, start = False, None
+        elif state.get('event') == 'party' and state.get('side') == '1':
+            start = state['frame']
+        elif state.get('event') == 'party_choice' and state.get('side') == '1' and start is not None:
+            result.append((start, state['frame']))
+            start = None
+    return result
+
+
+def post_effect_records(log, move):
+    """Only a proven visual drain followed by final state closes move visuals.
+
+    Keep the declared display delay after CPU completion (eight VI for ares).
+    Missing completion/drain evidence conservatively leaves the clip in scope.
+    """
+    active, end, result, ordinal = False, None, [], -1
+    tail = log.get('display_tail_frames', DISPLAY_TAIL_FRAMES)
+    for state in log.get('timeline', []):
+        if state.get('event') == 'execute' and state.get('side') == '1' and state.get('move') == str(move):
+            ordinal += 1
+            active, end = True, None
+        elif active and state.get('event') == 'visual_end' and state.get('side') == '1' and state.get('move') == str(move):
+            end = state['frame'] + tail
+        elif active and state.get('event') == 'cmd':
+            if end is not None and end < state['frame'] + tail:
+                result.append((ordinal, end, state['frame'] + tail))
+            active, end = False, None
+    return result
+
+
+def post_effect_intervals(log, move):
+    return [(first, last) for _, first, last in post_effect_records(log, move)]
+
+
+def paired_visual_scope(port, ares, move):
+    """Pair proven execution ordinals; unproven charge turns keep old scope."""
+    executions = [sum(s.get('event') == 'execute' and s.get('side') == '1' and s.get('move') == str(move)
+                      for s in log.get('timeline', [])) for log in (port, ares)]
+    if not executions[0] or executions[0] != executions[1]:
+        return set()
+    return ({n for n, _, _ in post_effect_records(port, move)} &
+            {n for n, _, _ in post_effect_records(ares, move)})
+
+
+def phase_at(log, move, frame, visual_scope=True):
+    """Timestamped boundaries distinguish menus from move/switch presentation."""
     if not log.get('timeline'):
         return 'unknown'
+    if any(first <= frame < last for first, last in party_intervals(log, move)):
+        return 'party_menu'
+    if visual_scope and any(first <= frame < last and (visual_scope is True or ordinal in visual_scope)
+                            for ordinal, first, last in post_effect_records(log, move)):
+        return 'post_move_presentation'
     started, last = False, None
     for state in log['timeline']:
         if state['frame'] > frame:
@@ -167,7 +229,8 @@ def phase_at(log, move, frame):
             last = state
     if last is None:
         return 'pre_move'
-    return 'post_move_menu' if last['event'] == 'cmd' else 'animation'
+    return ('post_move_menu' if last['event'] == 'cmd' and
+            frame >= last['frame'] + log.get('display_tail_frames', DISPLAY_TAIL_FRAMES) else 'animation')
 
 
 def move_durations(log, move):
@@ -198,7 +261,8 @@ def move_status(rows, move, port, ares, state_matches, timed_out):
     if any(r['score'] is not None and r['score'] > r['threshold'] for r in rows):
         reasons.append('visual_outliers')
     if any(r.get('phase') == 'animation' and r.get('ares_frame') is not None and
-           phase_at(ares, move, r['ares_frame']) in ('pre_move', 'post_move_menu') for r in rows):
+           phase_at(ares, move, r['ares_frame'], paired_visual_scope(port, ares, move)) in
+           ('pre_move', 'post_move_menu', 'party_menu', 'post_move_presentation') for r in rows):
         reasons.append('reference_frame_outside_animation')
     if timed_out:
         reasons.append('presentation_sync_timeout')
@@ -252,10 +316,12 @@ def audit_run(run, out, threshold=6.0, window=60, scope='animation'):
         move = int(label.split('_', 1)[0])
         frame_path = pp.with_suffix('.frame')
         port_frame = int(frame_path.read_text()) if frame_path.exists() else frame
-        phase = phase_at(port, move, port_frame)
+        visual_scope = paired_visual_scope(port, ares, move)
+        phase = phase_at(port, move, port_frame, visual_scope)
         completed_both = bool(move_durations(port, move) and move_durations(ares, move))
-        row = {'label': label, 'frame': frame, 'threshold': threshold, 'score': None, 'phase': phase,
-               'in_scope': not (scope == 'animation' and phase == 'post_move_menu' and completed_both)}
+        menu = phase in ('post_move_menu', 'post_move_presentation') or (phase == 'party_menu' and bool(party_intervals(ares, move)))
+        row = {'label': label, 'frame': frame, 'port_frame': port_frame, 'threshold': threshold, 'score': None, 'phase': phase,
+               'in_scope': not (scope == 'animation' and menu and completed_both)}
         nominal = sorted(p for p in (run / 'ares' / label).glob('f_*') if p.suffix in ('.png', '.ppm'))
         if not pp.exists() or not nominal:
             rows.append(row)
@@ -270,7 +336,8 @@ def audit_run(run, out, threshold=6.0, window=60, scope='animation'):
                 return
             seen.add(path)
             if (scope == 'animation' and phase == 'animation' and
-                phase_at(ares, move, int(path.stem[2:])) in ('pre_move', 'post_move_menu')):
+                phase_at(ares, move, int(path.stem[2:]), visual_scope) in
+                ('pre_move', 'post_move_menu', 'party_menu', 'post_move_presentation')):
                 return
             a = load(str(path))
             for field, p in candidates:
@@ -326,12 +393,18 @@ def audit_run(run, out, threshold=6.0, window=60, scope='animation'):
         moves.append(dict(id=move, checkpoints=len(selected), above_margin=sum(s > threshold for s in scores),
                           expected_outcome='original_game_no_copy' if move == 166 else 'move_effect',
                           maximum=max(scores) if scores else None, median=statistics.median(scores) if scores else None,
-                          animation_checkpoints=len(scoped), excluded_post_move_checkpoints=len(selected) - len(scoped),
+                          animation_checkpoints=len(scoped),
+                          excluded_post_move_checkpoints=sum(not r.get('in_scope', True) and r.get('phase') == 'post_move_menu' for r in selected),
+                          excluded_party_menu_checkpoints=sum(not r.get('in_scope', True) and r.get('phase') == 'party_menu' for r in selected),
+                          excluded_post_effect_checkpoints=sum(not r.get('in_scope', True) and r.get('phase') == 'post_move_presentation' for r in selected),
                           clip_maximum=max(all_scores) if all_scores else None,
                           clip_above_margin=sum(s > threshold for s in all_scores),
                           duration_delta_frames=[p - a for p, a in zip(pd, ad)],
                           **status))
     result = dict(run=run.name, threshold=threshold, timing_window=window, scope=scope, moves=moves, checkpoints=rows,
+                  display_tail_frames={side: log.get('display_tail_frames', DISPLAY_TAIL_FRAMES)
+                                       for side, log in [('port', port), ('ares', ares)]},
+                  paired_visual_executions={str(m['id']): sorted(paired_visual_scope(port, ares, m['id'])) for m in moves},
                   state_matches=state_matches, state_records=len(port['S']),
                   battle_rows_match=battle_rows_match,
                   seeds_match=port['R'] == ares['R'] if port['R'] and ares['R'] else None,

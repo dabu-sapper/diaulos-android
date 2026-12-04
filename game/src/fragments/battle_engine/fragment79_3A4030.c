@@ -1494,6 +1494,8 @@ void func_84138D74(u8 arg0) {
 }
 
 void BattleSelection_ConfirmChoice(u8 side, u8 selection) {
+    extern void Port_XcheckPartyChoice(unsigned);
+    Port_XcheckPartyChoice(side);
     switch (D_84195248[side].phase) {
     case 2:
     case 5:
@@ -2190,9 +2192,11 @@ extern void BattleSelection_HandleSmallRosterInput(u8);
 extern void BattleSelection_HandleLargeRosterInput(u8);
 extern void BattleSelection_ProcessControllerPartitions(u8);
 void func_8413BBEC(s32 arg0) {
+    extern void Port_XcheckPartyReady(unsigned);
     s32 *home = &arg0;
     u8 index = (u8)(*home & 0xFF);
     u8 *ptr = (u8 *)D_841951F8[index];
+    Port_XcheckPartyReady(index);
     if (ptr[2] == 1) {
         if (ptr[8] >= 4) BattleSelection_HandleLargeRosterInput(index);
         else BattleSelection_HandleSmallRosterInput(index);

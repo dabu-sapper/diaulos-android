@@ -1,10 +1,12 @@
-# Remaining-move renderer fixes
+# Move comparison parity checkpoint
 
-Validation continues only for previously non-passing moves. The acceptance rule
-remains mean RGB difference <=6/255 after timing alignment, with matching battle
-state and complete execution/capture evidence. Historical passes across different
-binaries do not establish full coverage of the latest build. A full sweep is
-deferred until the remaining cases pass.
+All **251/251 moves now have a passing targeted attempt**. These results combine
+versioned campaigns; they do not establish coverage of one final build. A fresh
+full sweep of all moves on the final combined source is the next verification.
+
+Acceptance remains mean RGB difference <=6/255 after timing alignment, with
+matching battle state and complete execution/capture evidence. Raw captures are
+removed after each audit; reports, logs and failure panels remain.
 
 ## Confirmed shared renderer causes
 
@@ -70,6 +72,65 @@ RGBA32 and custom Prism shaders remain outside this rule. This changes the game
 renderer, not the comparison threshold or image normalization.
 
 `constant-rgba16-v1` contains the complete paired Confuse Ray and Flash evidence.
-Substitute still failed and remains unresolved. The production-selector regression
+Substitute did not pass this constant-color fix alone. It now passes with the
+ordered RGBA16 blend/store path described below. The production-selector regression
 at `tools/test_constant_color_precision.py` covers eligible constants and rejects
 other formats, blend paths, translucent inputs and nonconstant combiners.
+
+## Beam state and coherent comparison inputs
+
+The explicit retail beam-phase cache reproduces 1,157/1,157 original stack reads
+across Ice Beam, Hyper Beam and a second Ice Beam seed. The original word is
+left by color interpolation, emitter arguments, a saved controller address and
+the audio projection angle. Recording those semantic writes replaces host stack
+undefined behavior. Ice Beam then passed its full replay at max4.706/255.
+The tested call paths are the guarantee; arbitrary outside-battle stack depths
+have not been established by this evidence.
+
+`@effect_clock_ready 0` is an explicit paired fixture input, not a production
+pacing fix. It resets at the first resource-ready callback after presentation on
+both cores. The original loader can take one additional game tick. Derived
+particle counters are refreshed, and actor curve/event update stamps are
+invalidated without changing animation frames. A matched nonzero-clock control
+proved that an old stamp collision caused Aeroblast's differing joint anchor;
+the coherent fixture passed its full replay at max3.577/255. Production gameplay
+does not enable these forced-clock inputs.
+
+## Move visuals versus subsequent battle presentation
+
+Opt-in `PORT_XCHECK_VISUAL=1` / `ARES_REF_VISUAL=1` producers record a completion
+only after both actors finish the same move, visual activity has actually been
+observed, and every effect callback/script/pending/particle/spawn queue drains.
+The audit uses the boundary only when both implementations have complete,
+matching evidence through the next command state. Bounds pair each execution
+ordinal separately, so a charging turn cannot borrow a later hit turn's boundary.
+The original renderer retains an eight-VI display tail; native task completion
+and readback use the current frame. Missing evidence keeps conservative scope.
+
+Fresh full-coverage Hyper Beam, Selfdestruct and Explosion runs passed within
+the agreed move-animation and matching-end-state scope (max3.393,5.476,5.476).
+Their later KO/replacement presentation still has large image differences;
+full-clip scores and panels remain recorded and are not claimed to match.
+Recover also passed at max3.283 after allowing the reference's queued move
+frames that remain visible shortly after the CPU reaches command state.
+Shadow Ball passed its full 96-checkpoint replay with paired visual completion
+and matching final state at max4.095; later presentation differences remain in
+the full-clip report.
+
+## Final targeted cases
+
+Quantizing interpolated coordinates to the original S10.5 grid before tile left
+shifts fixed Razor Wind (5.475), Whirlwind (4.858), Roar (4.823) and Meditate
+(5.432). Eligibility excludes scaled replacements, framebuffer textures and
+uploaded dimensions that differ from logical dimensions.
+
+The supported Apple Metal main RGBA16 target now performs ordered integer
+blend/store for the proven two-cycle NOP/final-standard path. It preserves
+five-bit destination precision and ordered RGB dither between draws. Unsupported
+formats, blend modes, noise dithering and device/target variants retain their
+existing path. Substitute passed a complete production-default replay at 3.085.
+The selector and exhaustive integer arithmetic regressions accompany the change.
+
+Guillotine passed its full 72-checkpoint replay at 4.693 with matching battle
+state. Its later KO/replacement presentation remains outside the agreed scope
+and is retained in the full-clip report.
