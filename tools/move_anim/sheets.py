@@ -28,7 +28,7 @@ def main():
 
     moves = {}
     for e in entries:
-        m = re.match(r"(\d+_[A-Z0-9_]+?)_(\d+)$", e["label"])
+        m = re.match(r"(\d+_[A-Z0-9_]+?(?:_hit)?)_(\d+)$", e["label"])
         if not m:
             continue
         moves.setdefault(m.group(1), []).append((int(m.group(2)), e))

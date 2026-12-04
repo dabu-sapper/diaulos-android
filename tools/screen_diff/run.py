@@ -1,7 +1,7 @@
 #!/usr/bin/env python3 -I
 """Plays one route on the port and on ares with the same input and saves the pictures at its checkpoints.
 
-Usage: tools/screen_diff/run.py <route file> <out dir> [--port-only | --ares-only] [--window B,A] [--port-env K=V ...]
+Usage: tools/screen_diff/run.py <route file> <out dir> [--port-only | --ares-only | --reuse-ares] [--window B,A] [--port-env K=V ...]
 
 The route (tools/screen_diff/routes/*.route) is a list of tokens, counted in VI frames from power-on, as tools/tour.py:
   A B Z START L R UP DOWN LEFT RIGHT CU CD CL CR, A+B ...   tap (held 6 frames, then 1 idle)
@@ -56,7 +56,7 @@ tools/ares_ref (build it with tools/ares_ref/build.sh). Pictures go to <out>/por
 git). Environment: ROM (Pokemon Stadium 2 (USA) .z64, or the debug menu patched copy: tools/debug_menu), PORT_BIN (default build/diaulos), ARES_REF_BUILD and
 ARES_REF_SRC (default build/ares/{build,ares}).
 """
-import os, shutil, subprocess, sys
+import json, os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -68,7 +68,9 @@ def parse_route(path):
     """-> dict(presses=[(frame, spec, hold)], shots=[(frame, label)], end, sram, gb, window)"""
     r = dict(presses=[], shots=[], sram=None, gb=None, gbsav=None, window=(12, 120), ares_delay=0, boot_offset=-165, rng=None, syncs=[], moves=[None, None], hit=False, sticks=[])
     frame = 0
-    for raw in open(path, encoding="utf-8"):
+    with open(path, encoding="utf-8") as f:
+        lines = f.readlines()
+    for raw in lines:
         line = raw.split("#", 1)[0].strip()
         if not line:
             continue
@@ -130,7 +132,13 @@ def parse_route(path):
                 frame += 7
     r["end"] = frame + r["ares_delay"] + r["window"][1] + 2
     first = r["presses"][0][0] if r["presses"] else None
-    r["port_shots"] = [(f + r["boot_offset"] if first is None or f <= first else f, l) for f, l in r["shots"]]
+    # At the sync frame the route clock is still waiting for the event. A shot
+    # there would capture the preceding command menu and consume the request.
+    # The next route tick is the first frame after that event (also on timeout).
+    sync_frames = {f for f, _ in r["syncs"]}
+    r["port_shots"] = [(f + 1 if f in sync_frames else
+                        f + r["boot_offset"] if first is None or f <= first else f, l)
+                       for f, l in r["shots"]]
     return r
 
 
@@ -196,6 +204,7 @@ def run_port(r, out, extra_env):
         os.remove(flash)
     env = dict(os.environ, PORT_REPLAY=rec, PORT_STOP_AT=str(r["end"]), PORT_SCREENSHOT_DIR=shots,
                PORT_SHOT_AT=",".join(str(f) for f, _ in r["port_shots"]), PORT_SPEED="max", PORT_HIDDEN_WINDOW="1",
+               PORT_SCREENSHOT_NOSTOP="1",  # A shared sync timeout can legitimately wait 6000 retraces.
                PORT_ASPECT=os.environ.get("SCREEN_DIFF_PORT_ASPECT", "4:3"), PORT_UPSCALE="exact",
                PORT_RESOLUTION=os.environ.get("SCREEN_DIFF_PORT_RESOLUTION", "2x"),
                PORT_SRAM_FILE=sram, PORT_FLASH_FILE=flash, PORT_RECORD=os.path.join(out, "port_last.rec"), SHIP_HOME=home)
@@ -345,13 +354,38 @@ def main():
     for side, enabled, play in (("port", "--ares-only" not in flags, lambda: run_port(r, out, extra)),
                                 ("ares", "--port-only" not in flags, lambda: run_ares(r, out))):
         if enabled:
+            if side == "ares" and "--reuse-ares" in flags:
+                print("ares: reusing this run directory's reference captures")
+                continue
             try:
                 play()
             except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as exc:
                 failures.append(side)
                 print("%s failed: %s" % (side, exc), flush=True)
-    if r["syncs"]:
-        check_sync(out, len(r["syncs"]))
+    sync = check_sync(out, len(r["syncs"])) if r["syncs"] else {}
+    validation = {"sides": {}, "issues": [], "ares_reused": "--reuse-ares" in flags}
+    for side, enabled in (("port", "--ares-only" not in flags), ("ares", "--port-only" not in flags)):
+        if not enabled:
+            continue
+        labels = [label for _, label in r["shots"]]
+        if side == "port":
+            captured = sum(os.path.isfile(os.path.join(out, "port", label + ".ppm")) for label in labels)
+        else:
+            captured = sum(any(name.endswith((".ppm", ".png")) for name in os.listdir(os.path.join(out, "ares", label)))
+                           if os.path.isdir(os.path.join(out, "ares", label)) else False for label in labels)
+        validation["sides"][side] = dict(expected_captures=len(labels), captures=captured, sync=sync.get(side))
+        if captured != len(labels):
+            validation["issues"].append("%s captured %d/%d checkpoints" % (side, captured, len(labels)))
+        if side in sync and sync[side]["recorded"] != len(r["syncs"]):
+            validation["issues"].append("%s recorded %d/%d sync points" % (side, sync[side]["recorded"], len(r["syncs"])))
+    if len(validation["sides"]) == 2 and sync:
+        if sync["port"]["timeouts"] != sync["ares"]["timeouts"]:
+            validation["issues"].append("port and ares timed out at different sync points")
+    validation["complete"] = not failures and not validation["issues"]
+    with open(os.path.join(out, "validation.json"), "w") as f:
+        json.dump(validation, f, indent=2)
+    for issue in validation["issues"]:
+        print("incomplete comparison:", issue)
     if r["rng"]:
         check_rng(out)
         if os.path.exists(os.path.join(out, "port_phase.txt")) and os.path.exists(os.path.join(out, "ares_phase.txt")):
@@ -359,17 +393,24 @@ def main():
             import phase_diff
             phase_diff.report(os.path.join(out, "port_phase.txt"), os.path.join(out, "ares_phase.txt"))
     print("%s: %d checkpoints, %d frames -> %s" % (os.path.basename(route), len(r["shots"]), r["end"], out))
-    if failures:
+    if not validation["complete"]:
         sys.exit(1)
 
 
 def check_sync(out, n):
     """How long each side waited at each sync point (a timeout: the event never came, so the two went apart)."""
+    result = {}
     for side in ("port", "ares"):
         path = os.path.join(out, side + "_sync.txt")
-        rows = [l.split() for l in open(path)] if os.path.exists(path) else []
+        rows = []
+        if os.path.exists(path):
+            with open(path) as f:
+                rows = [line.split() for line in f]
         waits = " ".join("%s:%s%s" % (r[2], r[5], "(timeout)" if "timeout" in r else "") for r in rows)
-        print("%s sync points reached %d/%d, waited %s" % (side, len(rows), n, waits or "-"))
+        timeouts = [int(r[1]) for r in rows if "timeout" in r]
+        result[side] = dict(recorded=len(rows), reached=len(rows) - len(timeouts), timeouts=timeouts)
+        print("%s sync points reached %d/%d, waited %s" % (side, result[side]["reached"], n, waits or "-"))
+    return result
 
 
 def check_rng(out):

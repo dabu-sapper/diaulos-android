@@ -44,11 +44,21 @@ python -I tools/move_anim/move_anim.py run build/comparisons/pilot EMBER --jobs 
 comparison jobs can run concurrently. `PORT_AUDIO=0` disables the port audio engine for this visual comparison;
 keep that setting consistent between batches. Ares uses the original ROM with the same deterministic battle hooks.
 Start with `--jobs 5` on a 10-core, 16 GB Mac and check the pilot's sync logs before starting the full set.
-The runner now exits unsuccessfully if either game process or report generation fails; a zero exit status alone
-does not establish visual parity. Review sync counts, phase/RNG logs and the actual comparison pictures.
+The runner exits unsuccessfully if either game process or report generation fails, captures or sync records are
+missing, or the sides time out at different sync points. Each batch writes `validation.json` with the capture counts,
+successful sync counts, timeout indices, and completion status. Matching timeouts can be expected for moves that fail
+on both sides. Completion alone does not establish visual parity. Review sync counts, phase/RNG logs and the actual comparison pictures.
 If the port crashes, its existing captures are retained and ares still runs. Other batches continue, the final report
 marks missing pictures, and `<out>/failures.json` lists failed batches. The campaign exits unsuccessfully after
 writing that report. Generate contact sheets even for a failed campaign to review the available paired captures.
+
+For a fixed-port replay against preserved reference captures, run
+`python -I tools/screen_diff/run.py ORIGINAL.route EXISTING_RUN --reuse-ares`. This runs the port and validates both
+sides, retaining the existing ares captures and logs. Use the exact same route, ROM and reference configuration; keep
+a separate output directory with a copy of the reference data to preserve the baseline.
+The runner disables screenshot-based early termination: an unchanged screen can be a legitimate wait for a shared
+6000-retrace sync timeout (Metronome). Process timeouts and the capture/sync validation still detect incomplete runs.
+A checkpoint exactly on a sync point is captured on the next port route tick, after the wait has ended.
 
 ## Running a type
 
@@ -85,6 +95,11 @@ ares to reach the battle plus about 2 minutes per move, and less for the port. `
 - `<out>/report/report.md`: every picture, worst first, with score (mean RGB difference 0-255), the ares frame offset
   that matched best, and hints (missing content, colour shift, blur, timing). `<out>/report/cmp/*.png` shows
   port | ares | difference.
+- For suspected timing drift, generate a separate aligned report with
+  `python -I tools/screen_diff/compare.py ALIGNED_REPORT RUN_DIR --timing-window 60`. It searches existing captures
+  within 60 route frames of each checkpoint, restricted to the same move and charge/attack turn. The report retains
+  `nominal_score`, the chosen offset and an explicit timing-alignment hint. Keep the strict report as well: alignment
+  diagnoses rendering separately from timing; it does not establish timing parity or full battle-state equality.
 - Report per move: the worst picture, what differs (missing particles, wrong colour/blend, wrong position, camera,
   timing), and whether it repeats across moves (the same effect type usually shares one cause).
 - Two ares runs of the same batch drew the same random numbers and reached the sync points at the same frames; 1702
