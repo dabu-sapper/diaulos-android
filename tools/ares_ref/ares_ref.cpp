@@ -5,7 +5,7 @@
 //
 // Usage: ARES_REF_FIRMWARE=<ares>/mia/Firmware/Nintendo\ 64 ares_ref <rom.z64> <script> [--load state.bin]
 // Script lines (frames are emulated VI frames, counted from boot or from the loaded state):
-//   hold <from> <to> <BUTTONS>   hold buttons (A, B, Z, START, L, R, UP, DOWN, LEFT, RIGHT, CU, CD, CL, CR; joined
+//   hold <from> <to> <BUTTONS> [pad]   hold buttons on controller pad (1-4, default 1) (A, B, Z, START, L, R, UP, DOWN, LEFT, RIGHT, CU, CD, CL, CR; joined
 //                                with +) for frames from..to inclusive
 //   tap <frame> <BUTTONS>         hold for 2 frames
 //   shot <frame> <file.ppm>       save the picture shown at that frame
@@ -125,7 +125,7 @@ std::string detectCic(const uint8_t* ipl3) {
 }
 
 // ---- input / video ----
-std::atomic<uint32_t> gButtons{ 0 };
+std::atomic<uint32_t> gButtons[4]{}; // per controller port
 enum : uint32_t { bA = 1, bB = 2, bZ = 4, bSTART = 8, bL = 16, bR = 32, bUP = 64, bDOWN = 128, bLEFT = 256,
                   bRIGHT = 512, bCU = 1024, bCD = 2048, bCL = 4096, bCR = 8192 };
 const std::map<std::string, uint32_t> kButtonNames = {
@@ -181,13 +181,15 @@ struct RefPlatform : ares::Platform {
         }
     }
     auto input(Node::Input::Input node) -> void override {
-        // only controller port 1's gamepad is driven
+        // controller ports 1-4's gamepads are driven (2-4 are plugged in with ARES_REF_PADS)
         if (auto button = node->cast<Node::Input::Button>()) {
             auto parent = node->parent().lock();
             auto port = parent ? parent->parent().lock() : nullptr;
-            if (!port || string{ port->name() } != "Controller Port 1") return;
+            if (!port) return;
+            std::string name = string{ port->name() }.data();
+            if (name.size() != 17 || name.compare(0, 16, "Controller Port ") != 0 || name[16] < '1' || name[16] > '4') return;
             auto it = kNodeNames.find(std::string{ string{ node->name() }.data() });
-            button->setValue(it != kNodeNames.end() && (gButtons.load() & it->second));
+            button->setValue(it != kNodeNames.end() && (gButtons[name[16] - '1'].load() & it->second));
         } else if (auto axis = node->cast<Node::Input::Axis>()) {
             axis->setValue(0);
         }
@@ -271,7 +273,9 @@ constexpr u32 kAccuracyRolled = 0x84128634;  // in func_841284A4 (the hit check)
 struct Caller { u32 from, to; const char* name; };
 const Caller kCallers[] = { { kInitState, kInitStateEnd, "Battle_InitState" },
                             { 0x842033EC, 0x84203440, "func_842033EC" },
-                            { 0x84302148, 0x84302280, "func_84302148" } };
+                            { 0x84302148, 0x84302280, "func_84302148" },
+                            { 0x8AB04210, 0x8AB04AE4, "func_8AB04210" } }; // Pokémon Quiz's setup (fragment45): its
+                                                                             // question order's LCG seed
 
 // ---- sync points (script "sync <frame> <event>", tools/screen_diff sync:<event>) ----
 // The script's frames are route frames: they follow VI frames, except that at each sync point's frame they wait until
@@ -592,7 +596,7 @@ void init() {
 }
 } // namespace xcheck
 
-struct Hold { uint64_t from, to; uint32_t buttons; };
+struct Hold { uint64_t from, to; uint32_t buttons; int pad = 0; }; // pad: controller port - 1
 struct Fill { uint64_t from, to; uint32_t addr, bytes; uint16_t value; };
 struct Action { std::string kind, arg; uint64_t n; };
 struct Window { uint64_t from, to; std::string dir; };
@@ -624,7 +628,13 @@ static int realMain(int argc, char** argv) {
             std::stringstream ss(line);
             std::string cmd;
             if (!(ss >> cmd) || cmd[0] == '#') continue;
-            if (cmd == "hold") { Hold h; std::string b; ss >> h.from >> h.to >> b; h.buttons = parseButtons(b); holds.push_back(h); }
+            if (cmd == "hold") {
+                Hold h; std::string b; int pad = 1;
+                ss >> h.from >> h.to >> b;
+                if (ss >> pad && pad >= 1 && pad <= 4) h.pad = pad - 1;
+                h.buttons = parseButtons(b);
+                holds.push_back(h);
+            }
             else if (cmd == "tap") { Hold h; std::string b; ss >> h.from >> b; h.to = h.from + 1; h.buttons = parseButtons(b); holds.push_back(h); }
             else if (cmd == "shot" || cmd == "save" || cmd == "dump") { Action a; a.kind = cmd; ss >> a.n >> a.arg; actions.insert({ a.n, a }); }
             else if (cmd == "fill") { Fill f; std::string a, v; ss >> f.from >> f.to >> a >> f.bytes >> v; f.addr = std::stoul(a, nullptr, 16) & 0x7fffff; f.value = (uint16_t)std::stoul(v, nullptr, 16); fills.push_back(f); }
@@ -688,6 +698,12 @@ static int realMain(int argc, char** argv) {
     }
     if (auto port = root->find<Node::Port>("Cartridge Slot")) { port->allocate(); port->connect(); }
     if (auto port = root->find<Node::Port>("Controller Port 1")) { port->allocate("Gamepad"); port->connect(); }
+    // ARES_REF_PADS=<n>: controllers 2 to n plugged in too (routes that press on them)
+    if (const char* pads = getenv("ARES_REF_PADS")) {
+        for (int i = 2; i <= atoi(pads) && i <= 4; i++) {
+            if (auto port = root->find<Node::Port>(string{ "Controller Port ", i })) { port->allocate("Gamepad"); port->connect(); }
+        }
+    }
     // ARES_REF_GBROM=<file.gb> (+ ARES_REF_GBSAV=<file.sav>, ARES_REF_GBBOARD=MBC5): a Transfer Pak with that cartridge
     // in controller 1 (needs ares built with the Game Boy core: ARES_CORES="n64;gb")
     if (const char* gbrom = getenv("ARES_REF_GBROM")) {
@@ -749,11 +765,11 @@ static int realMain(int argc, char** argv) {
         if (endFrame && frame > endFrame) break;
         const bool fresh = frame != lastFrame; // (while waiting at a sync point the route frame stays put)
         lastFrame = frame;
-        uint32_t b = 0;
+        uint32_t b[4] = {};
         for (auto& h : holds) {
-            if (frame >= h.from && frame <= h.to) b |= h.buttons;
+            if (frame >= h.from && frame <= h.to) b[h.pad] |= h.buttons;
         }
-        gButtons = b;
+        for (int i = 0; i < 4; i++) gButtons[i] = b[i];
         for (auto& f : fills) {
             if (frame < f.from || frame > f.to) continue;
             auto& ram = Nintendo64::rdram.ram;

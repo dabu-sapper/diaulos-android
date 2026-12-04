@@ -38,8 +38,8 @@ struct UiNode {
     /* 0x0A */ s16 y;
     /* 0x0C */ s16 width;
     /* 0x0E */ s16 height;
-    /* 0x10 */ UiNode *next; // circular sibling list
-    /* 0x14 */ UiNode *prev;
+    /* 0x10 */ UiNode *prev; // circular sibling list. PORT: the N64 code walks siblings through 0x14 (the decomp's
+    /* 0x14 */ UiNode *next; // Node_8004ECD4.next); appending links a node before the first, so next is creation order
     /* 0x18 */ UiNode *children;
     /* 0x1C */ UiNodeCallback callback;
     /* 0x20 */ void *userData;
@@ -57,6 +57,27 @@ typedef struct UiPanelNode {
     /* 0x40 */ u8 fillColor2[4];
     /* 0x44 */ u8 borderColor[4];      // environment color of the border
 } UiPanelNode;
+
+// PORT: the image animation cursor and its key list (the decomp's own structs, pokestadiumgs src/4F800.h): the cursor
+// holds a pointer, so it is reached through these fields rather than N64 offsets.
+typedef struct unk_func_800505AC_entry {
+    /* 0x00 */ s16 unk_00; // frames
+    /* 0x02 */ s16 unk_02; // value
+} unk_func_800505AC_entry;
+
+typedef struct unk_func_800505AC {
+    /* 0x00 */ u16 unk_00; // flags (bit 0: hold the last entry)
+    /* 0x02 */ u16 unk_02; // entry count
+    /* 0x04 */ unk_func_800505AC_entry *unk_04;
+} unk_func_800505AC;
+
+typedef struct unk_func_80050528 {
+    /* 0x00 */ s16 unk_00; // frame counter
+    /* 0x02 */ s16 unk_02; // entry index
+    /* 0x04 */ u16 unk_04; // flags (bit 0: running)
+    /* 0x06 */ u8 pad_06[2];
+    /* 0x08 */ unk_func_800505AC *unk_08;
+} unk_func_80050528;
 
 // An image from an archive, drawn at its size or as a scaled grid of 16x16 tiles (type 3, 0x38 bytes on the N64).
 typedef struct UiImageNode {
@@ -83,6 +104,31 @@ typedef struct UiTextNode {
     /* 0x30 */ u16 archive;
     /* 0x32 */ u16 entry;
 } UiTextNode;
+
+// The RGBA colors of the nodes are byte arrays (R, G, B, A). The N64 code stores them as one 32-bit word 0xRRGGBBAA;
+// on a little-endian host that word reverses the bytes, so set and read them through these.
+static inline void UiColor_Set(u8 *color, u32 rgba) {
+    color[0] = rgba >> 24;
+    color[1] = rgba >> 16;
+    color[2] = rgba >> 8;
+    color[3] = rgba;
+}
+static inline u32 UiColor_Get(const u8 *color) {
+    return ((u32)color[0] << 24) | ((u32)color[1] << 16) | ((u32)color[2] << 8) | color[3];
+}
+
+// Typed views of a node that the code knows the type of. PORT: the N64 code reached the subtype fields by offset;
+// UiNode_ReportType logs a node whose type differs (a wrong guess in the port's typing), it never changes behaviour.
+void UiNode_ReportType(const UiNode *node, u8 expected, const char *file, int line);
+static inline void *UiNode_As(void *node, u8 expected, const char *file, int line) {
+    if (node != NULL && ((UiNode *)node)->type != expected) {
+        UiNode_ReportType(node, expected, file, line);
+    }
+    return node;
+}
+#define UI_PANEL(n) ((UiPanelNode *)UiNode_As((n), UI_NODE_PANEL, __FILE__, __LINE__))
+#define UI_IMAGE(n) ((UiImageNode *)UiNode_As((n), UI_NODE_IMAGE, __FILE__, __LINE__))
+#define UI_TEXT(n) ((UiTextNode *)UiNode_As((n), UI_NODE_TEXT, __FILE__, __LINE__))
 
 // One entry of the command table (D_80097150), indexed by a command's first halfword.
 typedef struct UiScriptOp {
