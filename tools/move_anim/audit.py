@@ -18,8 +18,8 @@ from PIL import Image
 
 COMPARE = runpy.run_path(str(Path(__file__).parent.parent / 'screen_diff/compare.py'))
 HEALING = {105, 135, 156, 208, 234, 235, 236}
-CONDITIONAL = HEALING | {68, 117, 138, 144, 173, 214, 220, 243}
-CALLED = {118, 214}  # Metronome / Sleep Talk execute another move's animation.
+CONDITIONAL = HEALING | {68, 102, 114, 117, 138, 144, 160, 164, 166, 171, 173, 174, 176, 180, 187, 214, 217, 220, 243, 244}
+CALLED = {118, 119, 214}  # Metronome / Mirror Move / Sleep Talk call another animation.
 
 
 def command_intervals(log, move, complete=True):
@@ -41,7 +41,7 @@ def effect_observed(log, move):
     """Verify prerequisites and an actual effect for failure-prone fixtures."""
     if move not in CONDITIONAL | CALLED:
         return True
-    if move == 144:
+    if move in {102, 114, 144, 160, 174, 176, 187, 244}:
         for interval in command_intervals({'S': log.get('Q', [])}, move):
             try:
                 before = [int(v) for v in interval[0]['b1'].split(',')]
@@ -49,12 +49,33 @@ def effect_observed(log, move):
                 after = [int(v) for v in interval[-1]['b1'].split(',')]
             except (KeyError, ValueError):
                 continue
-            if (len(before) >= 19 and len(after) >= 19 and len(target) >= 19 and
+            if move in {160, 176}:
+                if before[1:3] != after[1:3]:
+                    return True
+            elif move == 187:
+                if len(after) >= 18 and len(before) >= 18 and after[11] > before[11]:
+                    return True
+            elif move == 244:
+                if len(target) >= 18 and len(after) >= 18 and before[11:18] != target[11:18] and after[11:18] == target[11:18]:
+                    return True
+            elif move == 114:
+                final_target = [int(v) for v in interval[-1]['b2'].split(',')]
+                if (len(target) >= 18 and len(final_target) >= 18 and target[11:18] != [7] * 7 and
+                    final_target[11:18] == [7] * 7 and after[11:18] == [7] * 7):
+                    return True
+            elif move == 174:
+                if len(before) >= 18 and len(after) >= 18 and before[11:18] != after[11:18]:
+                    return True
+            elif move == 102:
+                if (len(before) >= 7 and len(after) >= 7 and len(target) >= 7 and
+                    before[3:7] != after[3:7] and any(n in target[3:7] and n > 0 for n in after[3:7] if n not in before[3:7])):
+                    return True
+            elif (len(before) >= 19 and len(after) >= 19 and len(target) >= 19 and
                 any(after[i] == target[i] and before[i] != target[i] for i in (0, 18)) and
                 after[3:7] == target[3:7]):
                 return True
         return False
-    for interval in command_intervals(log, move, complete=move not in CALLED):
+    for interval in command_intervals(log, move, complete=move not in CALLED | {217}):
         try:
             before = [[int(v) for v in interval[0]['p' + str(n)].split(',')] for n in (1, 2)]
             after = [[int(v) for v in interval[-1]['p' + str(n)].split(',')] for n in (1, 2)]
@@ -67,13 +88,26 @@ def effect_observed(log, move):
         elif move in HEALING:
             if before[0][1] < before[0][2] and after[0][1] > before[0][1]:
                 return True
+        elif move == 164:
+            if before[0][1] - after[0][1] == before[0][2] // 4 and after[0][1] > 0:
+                return True
+        elif move == 166:
+            if before[0][4:8] != after[0][4:8] and 166 not in after[0][4:8]:
+                if any(n > 0 and n in before[1][4:8] for n in after[0][4:8] if n not in before[0][4:8]):
+                    return True
+        elif move == 180:
+            if any(a < b for a, b in zip(after[1][8:12], before[1][8:12])):
+                return True
+        elif move == 217:
+            if after[1][1] != before[1][1]:
+                return True
         elif move == 220:
             if before[0][1] != before[1][1] and (after[0][1], after[1][1]) != (before[0][1], before[1][1]):
                 return True
         elif after[1][1] < before[1][1]:
             if move == 173 and not before[0][3] & 7:
                 continue
-            if move == 138 and not before[1][3] & 7:
+            if move in {138, 171} and not before[1][3] & 7:
                 continue
             return True
     return False
@@ -81,6 +115,7 @@ def effect_observed(log, move):
 
 def events(path):
     result = {kind: [] for kind in ('R', 'A', 'E', 'V', 'S', 'Q')}
+    result['timeline'] = []
     if not path.exists():
         return result
     for line in path.read_text().splitlines():
@@ -92,9 +127,42 @@ def events(path):
             result[kind].append(tokens[1:5])
         elif kind in ('S', 'Q'):
             result[kind].append(' '.join(t for t in tokens[1:] if not t.startswith('frame=')))
+            if kind == 'S':
+                fields = dict(t.split('=', 1) for t in tokens[1:] if '=' in t)
+                if 'frame' in fields:
+                    result['timeline'].append(dict(fields, frame=int(fields['frame'])))
         else:
             fields = dict(t.split('=', 1) for t in tokens[1:] if '=' in t)
             result[kind].append((int(fields['side']), int(fields['move']) if 'move' in fields else None))
+    return result
+
+
+def phase_at(log, move, frame):
+    """Only timestamped command boundaries can exclude post-move menu tails."""
+    if not log.get('timeline'):
+        return 'unknown'
+    started, last = False, None
+    for state in log['timeline']:
+        if state['frame'] > frame:
+            break
+        if state.get('event') == 'execute' and state.get('side') == '1' and state.get('move') == str(move):
+            started = True
+        if started:
+            last = state
+    if last is None:
+        return 'pre_move'
+    return 'post_move_menu' if last['event'] == 'cmd' else 'animation'
+
+
+def move_durations(log, move):
+    start, result = None, []
+    for state in log.get('timeline', []):
+        if state['event'] == 'execute' and state.get('side') == '1' and state.get('move') == str(move):
+            if start is None:
+                start = state['frame']
+        elif state['event'] == 'cmd' and start is not None:
+            result.append(state['frame'] - start)
+            start = None
     return result
 
 
@@ -106,6 +174,9 @@ def state_evidence(port, ares):
 
 def move_status(rows, move, port, ares, state_matches, timed_out):
     reasons = []
+    rows = [row for row in rows if row.get('in_scope', True)]
+    if not rows:
+        reasons.append('animation_not_captured')
     if any(r['score'] is None for r in rows):
         reasons.append('missing_capture')
     if any(r['score'] is not None and r['score'] > r['threshold'] for r in rows):
@@ -113,9 +184,14 @@ def move_status(rows, move, port, ares, state_matches, timed_out):
     if timed_out:
         reasons.append('presentation_sync_timeout')
     for side, log in [('port', port), ('ares', ares)]:
+        if log.get('timeline'):
+            executions = sum(s['event'] == 'execute' and s.get('side') == '1' and
+                             s.get('move') == str(move) for s in log['timeline'])
+            if len(move_durations(log, move)) < executions or not executions:
+                reasons.append(side + '_post_move_end_state_not_observed')
         if (1, move) not in log['E']:
             reasons.append(side + '_execution_not_observed')
-        if (1, move) not in log['V'] and not (move in CALLED | {144} and effect_observed(log, move)):
+        if (1, move) not in log['V'] and not (move in CALLED | {144, 164, 174} and effect_observed(log, move)):
             reasons.append(side + '_animation_record_not_observed')
         if not effect_observed(log, move):
             reasons.append(side + '_conditional_effect_not_observed')
@@ -124,7 +200,7 @@ def move_status(rows, move, port, ares, state_matches, timed_out):
     return {'accepted': not reasons, 'reasons': reasons}
 
 
-def audit_run(run, out, threshold=6.0, window=60):
+def audit_run(run, out, threshold=6.0, window=60, scope='animation'):
     run, out = Path(run), Path(out)
     out.mkdir(parents=True, exist_ok=True)
     shots = []
@@ -154,7 +230,13 @@ def audit_run(run, out, threshold=6.0, window=60):
     for frame, label in shots:
         pp = run / 'port' / (label + '.ppm')
         group = re.sub(r'_[0-9]+$', '', label)
-        row = {'label': label, 'frame': frame, 'threshold': threshold, 'score': None}
+        move = int(label.split('_', 1)[0])
+        frame_path = pp.with_suffix('.frame')
+        port_frame = int(frame_path.read_text()) if frame_path.exists() else frame
+        phase = phase_at(port, move, port_frame)
+        completed_both = bool(move_durations(port, move) and move_durations(ares, move))
+        row = {'label': label, 'frame': frame, 'threshold': threshold, 'score': None, 'phase': phase,
+               'in_scope': not (scope == 'animation' and phase == 'post_move_menu' and completed_both)}
         nominal = sorted(p for p in (run / 'ares' / label).glob('f_*') if p.suffix in ('.png', '.ppm'))
         if not pp.exists() or not nominal:
             rows.append(row)
@@ -168,6 +250,9 @@ def audit_run(run, out, threshold=6.0, window=60):
             if path in seen:
                 return
             seen.add(path)
+            if (scope == 'animation' and phase == 'animation' and
+                phase_at(ares, move, int(path.stem[2:])) == 'post_move_menu'):
+                return
             a = load(str(path))
             for field, p in candidates:
                 p = COMPARE['unborder'](p, a)
@@ -177,13 +262,17 @@ def audit_run(run, out, threshold=6.0, window=60):
 
         for path in nominal:
             consider(path)
-        nominal_score = best[0]
+        nominal_score = best[0] if best is not None else None
         # Already within the agreed margin: retain the nominal match. Search
         # wider only for actual outliers, keeping the original score visible.
-        if nominal_score > threshold:
+        if nominal_score is None or nominal_score > threshold:
             for n, path in sorted(groups[group].items()):
                 if abs(n - frame - 1) <= window:
                     consider(path)
+        if best is None:
+            row['finding'] = 'no_aligned_reference_animation_frame'
+            rows.append(row)
+            continue
         score, path, a, field, p = best
         row.update(score=score, nominal_score=nominal_score,
                    ares_frame=int(path.stem[2:]), ares_offset=int(path.stem[2:]) - frame - 1,
@@ -211,11 +300,18 @@ def audit_run(run, out, threshold=6.0, window=60):
         if not port['E'] or port['E'] != ares['E']:
             status['accepted'] = False
             status['reasons'].append('execution_sequence_mismatch_or_missing')
-        scores = [r['score'] for r in selected if r['score'] is not None]
+        scoped = [r for r in selected if r.get('in_scope', True)]
+        scores = [r['score'] for r in scoped if r['score'] is not None]
+        all_scores = [r['score'] for r in selected if r['score'] is not None]
+        pd, ad = move_durations(port, move), move_durations(ares, move)
         moves.append(dict(id=move, checkpoints=len(selected), above_margin=sum(s > threshold for s in scores),
                           maximum=max(scores) if scores else None, median=statistics.median(scores) if scores else None,
+                          animation_checkpoints=len(scoped), excluded_post_move_checkpoints=len(selected) - len(scoped),
+                          clip_maximum=max(all_scores) if all_scores else None,
+                          clip_above_margin=sum(s > threshold for s in all_scores),
+                          duration_delta_frames=[p - a for p, a in zip(pd, ad)],
                           **status))
-    result = dict(run=run.name, threshold=threshold, timing_window=window, moves=moves, checkpoints=rows,
+    result = dict(run=run.name, threshold=threshold, timing_window=window, scope=scope, moves=moves, checkpoints=rows,
                   state_matches=state_matches, state_records=len(port['S']),
                   battle_rows_match=battle_rows_match,
                   seeds_match=port['R'] == ares['R'] if port['R'] and ares['R'] else None,
@@ -230,10 +326,11 @@ def main():
     parser.add_argument('out')
     parser.add_argument('--threshold', type=float, default=6)
     parser.add_argument('--window', type=int, default=60)
+    parser.add_argument('--scope', choices=('animation', 'clip'), default='animation')
     args = parser.parse_args()
     if args.threshold < 0 or args.window < 0:
         parser.error('threshold and window must be nonnegative')
-    result = audit_run(args.run, args.out, args.threshold, args.window)
+    result = audit_run(args.run, args.out, args.threshold, args.window, args.scope)
     print(result['run'], 'accepted', sum(m['accepted'] for m in result['moves']), '/', len(result['moves']),
           'outliers', sum(m['above_margin'] for m in result['moves']), flush=True)
 

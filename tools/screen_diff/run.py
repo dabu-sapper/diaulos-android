@@ -58,7 +58,7 @@ tools/ares_ref (build it with tools/ares_ref/build.sh). Pictures go to <out>/por
 git). Environment: ROM (Pokemon Stadium 2 (USA) .z64, or the debug menu patched copy: tools/debug_menu), PORT_BIN (default build/diaulos), ARES_REF_BUILD and
 ARES_REF_SRC (default build/ares/{build,ares}).
 """
-import json, os, shutil, subprocess, sys
+import json, os, runpy, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -313,14 +313,23 @@ def run_ares(r, out):
         os.remove(link)
     os.symlink(os.path.abspath(os.environ["ROM"]), link)
     exe = os.path.join(build, "ares_ref.exe" if os.name == "nt" else "ares_ref")
+    cache_frame, load_args = 0, []
+    if os.environ.get('SCREEN_DIFF_ARES_BOOT_CACHE'):
+        if r['sram'] or r['gb']:
+            raise ValueError('reference boot cache cannot be used with SRAM or Transfer Pak fixtures')
+        cache = runpy.run_path(os.path.join(HERE, 'boot_cache.py'))
+        scr, load_args, cache_frame = cache['prepare'](lines, os.environ['SCREEN_DIFF_ARES_BOOT_CACHE'],
+                                                     exe, os.environ['ROM'], out, r['rng'])
     error = None
     with open(os.path.join(out, "ares.log"), "w") as log:
         try:
-            subprocess.run([exe, link, scr], env=env, stdout=log, stderr=subprocess.STDOUT,
+            subprocess.run([exe, link, scr] + load_args, env=env, stdout=log, stderr=subprocess.STDOUT,
                            timeout=int(os.environ.get("SCREEN_DIFF_TIMEOUT", "3600")), check=True)
         except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as exc:
             error = exc
     os.remove(link)
+    if cache_frame:
+        cache['restore'](out, cache_frame)
     # ~130 frames per checkpoint at 460 KB each as PPM: keep them as PNG (about a fifth of that)
     try:
         from PIL import Image

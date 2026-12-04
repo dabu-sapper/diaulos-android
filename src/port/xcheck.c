@@ -149,9 +149,11 @@ void Port_XcheckApplyMoves(uint8_t* const teams[2]) {
 // Stable battle fields at identical semantic boundaries on both implementations.
 // Party rows contain native halfwords on the port; ares reads CPU-order halfwords.
 static void State(const char *event, unsigned side, unsigned move) {
+    extern uint64_t Port_RouteTick(void);
     unsigned i, slot;
     if (!g.out) return;
-    fprintf(g.out, "S event=%s side=%u move=%u", event, side, move);
+    fprintf(g.out, "S event=%s side=%u move=%u frame=%llu", event, side, move,
+            (unsigned long long)Port_RouteTick());
     for (i = 0; i < 2; i++) {
         const uint8_t *row = D_84195200[i];
         uint16_t hp = 0, maximum = 0;

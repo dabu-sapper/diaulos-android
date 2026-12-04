@@ -6,6 +6,22 @@ timeouts, missing actual effects and checkpoints above that limit remain
 unverified. The fresh instrumented campaign is under `build/comparisons/parity-v2`,
 and corrected replays and the 251-move ledger are under `build/comparisons/parity-v5`.
 
+The current isolated sweep is `build/comparisons/parity-v17/isolated`, with
+eight workers and all 251 prerequisite-aware routes. Its provenance locks both
+binaries, routes, ROM, cache and audit sources. Acceptance uses the user's
+animation-plus-matching-end-state scope: timestamped post-move command-menu tails
+are retained but excluded, and animation images cannot match reference menu
+frames. Missing end boundaries stay unresolved. Older counts below use older
+binaries or full-clip acceptance and do not establish current coverage.
+
+Before this sweep, the v17 cached Transform reference was independently compared
+with a fresh boot: all R/A/E/V/S/Q streams matched, and all 612 captured reference
+frames passed a +/-4-frame comparison (maximum mean RGB 0.362/255). Both controls
+passed Transform's animation and copied battle-state checks, with 14 animation
+checkpoints and 22 retained menu checkpoints. The cache is before battle loading
+and random-seed/fixture application; its state, binary, ROM, prefix and seed are
+checked on every use. These controls validate cache use, not the other 250 moves.
+
 The subsequent camera-shake correction (`258c47a`) matches the ROM's `lhu` at
 0x84110BBC: convert the signed phase to `u16` before indexing the cosine table.
 The independent Ember control improves from three outliers (maximum 10.905/255)

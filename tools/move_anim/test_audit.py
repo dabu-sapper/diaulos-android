@@ -3,11 +3,59 @@ from pathlib import Path
 import runpy
 import tempfile
 import unittest
+import json
+from PIL import Image
 
 AUDIT = runpy.run_path(str(Path(__file__).with_name('audit.py')))
 
 
 class Acceptance(unittest.TestCase):
+    def test_equal_mid_animation_state_is_not_a_verified_end_state(self):
+        log = dict(self.logs(), timeline=[dict(event='execute', side='1', move='52', frame=10)])
+        status = AUDIT['move_status']([{'score': 0, 'threshold': 6}], 52, log, log, True, False)
+        self.assertIn('port_post_move_end_state_not_observed', status['reasons'])
+        log['timeline'].append(dict(event='cmd', side='1', move='0', frame=30))
+        self.assertTrue(AUDIT['move_status']([{'score': 0, 'threshold': 6}], 52, log, log, True, False)['accepted'])
+
+    def test_excluded_menu_does_not_hide_an_animation_outlier(self):
+        rows = [{'score': 3, 'threshold': 6, 'in_scope': True},
+                {'score': 25, 'threshold': 6, 'in_scope': False}]
+        self.assertTrue(AUDIT['move_status'](rows, 52, self.logs(), self.logs(), True, False)['accepted'])
+        rows[0]['score'] = 7
+        self.assertFalse(AUDIT['move_status'](rows, 52, self.logs(), self.logs(), True, False)['accepted'])
+
+    def test_phase_requires_timestamped_execution_and_end_boundary(self):
+        log = {'timeline': [dict(event='execute', side='1', move='52', frame=100),
+                            dict(event='cmd', side='1', move='0', frame=200)]}
+        self.assertEqual(AUDIT['phase_at'](log, 52, 99), 'pre_move')
+        self.assertEqual(AUDIT['phase_at'](log, 52, 150), 'animation')
+        self.assertEqual(AUDIT['phase_at'](log, 52, 220), 'post_move_menu')
+        self.assertEqual(AUDIT['phase_at']({}, 52, 220), 'unknown')
+        self.assertEqual(AUDIT['move_durations'](log, 52), [100])
+
+    def test_animation_alignment_cannot_borrow_matching_menu_image(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run = Path(tmp) / 'run'
+            out = Path(tmp) / 'audit'
+            (run / 'port').mkdir(parents=True)
+            for label in ['052_EMBER_000', '052_EMBER_015']:
+                (run / 'ares' / label).mkdir(parents=True)
+                Image.new('RGB', (320, 240), 'green').save(run / 'port' / (label + '.ppm'))
+            Image.new('RGB', (320, 240), 'red').save(run / 'ares/052_EMBER_000/f_000031.png')
+            Image.new('RGB', (320, 240), 'green').save(run / 'ares/052_EMBER_000/f_000051.png')
+            Image.new('RGB', (320, 240), 'green').save(run / 'ares/052_EMBER_015/f_000046.png')
+            (run / 'route.txt').write_text('shot 30 052_EMBER_000\nshot 45 052_EMBER_015\n')
+            (run / 'validation.json').write_text(json.dumps({'complete': True}))
+            log = ('R seed 0 0 42\nE side=1 move=52\nV side=1 move=52\n'
+                   'S event=execute side=1 move=52 frame=10\nS event=cmd side=1 move=0 frame=40\n')
+            for side in ('port', 'ares'):
+                (run / (side + '_rng.txt')).write_text(log)
+            result = AUDIT['audit_run'](run, out)
+            self.assertFalse(result['moves'][0]['accepted'])
+            self.assertIn('visual_outliers', result['moves'][0]['reasons'])
+            self.assertFalse(result['checkpoints'][1]['in_scope'])
+            self.assertEqual(result['checkpoints'][1]['score'], 0)
+
     def test_transform_requires_copied_species_and_moves(self):
         before = [24, 3, 3, 144, 0, 0, 0] + [5, 0, 0, 0] + [7] * 7 + [24]
         target = [63, 24, 24, 150, 0, 0, 0] + [5, 0, 0, 0] + [7] * 7 + [63]

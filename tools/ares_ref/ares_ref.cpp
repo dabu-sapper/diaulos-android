@@ -442,7 +442,8 @@ void applyMoves() {
 
 void logState(const char* event, unsigned side, unsigned move) {
     if (!gOut) return;
-    fprintf(gOut, "S event=%s side=%u move=%u", event, side, move);
+    fprintf(gOut, "S event=%s side=%u move=%u frame=%llu", event, side, move,
+            (unsigned long long)(gFrame - gSyncLag));
     for (unsigned i = 0; i < 2; i++) {
         u32 row = rd32(rt(kActiveRows) + i * 4);
         if (!row) { fprintf(gOut, " p%u=none", i + 1); continue; }

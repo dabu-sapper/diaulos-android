@@ -23,13 +23,19 @@ def make_case(move, seed):
         headers.append('@hp1 50\n')
     if mid in {173, 214}:
         headers.append('@status1 3\n')
-    if mid == 138:
+    if mid in {138, 171}:
         headers.append('@status2 3\n')
-    if mid in {68, 117, 243}:
+    if mid == 217:
+        headers.append('@hp2 99\n')  # Present's healing branch must have room to heal.
+    if mid in {68, 102, 117, 119, 166, 243}:
         route = route.replace('@moves2 150,0,0,0', '@moves2 %d,0,0,0' % (55 if mid == 243 else 33))
     if mid == 214:
         route = route.replace('@moves1 214,0,0,0', '@moves1 214,33,0,0')
-    if mid in {117, 118, 144, 214}:
+    if mid == 160:
+        route = route.replace('@moves1 160,0,0,0', '@moves1 160,33,0,0')
+    if mid in {114, 244}:
+        route = route.replace('@moves2 150,0,0,0', '@moves2 14,0,0,0')
+    if mid in {117, 118, 119, 144, 164, 174, 214}:
         # These commands may call another move or omit the ordinary presentation.
         route = route.replace('CU sync:anim1', 'CU sync:exec1', 1)
     if mid == 117:

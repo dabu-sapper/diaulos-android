@@ -67,7 +67,9 @@ def write_ledger(result, out):
              'Historical attempts are combined here. This does not establish coverage of the latest build. '
              'Use --port-binary to require one exact build before claiming full validation.\n\n',
              'Limit: mean RGB difference <=6/255 with the existing VI/filter normalization. '
-             'Every checkpoint must pass after the recorded timing search. Missing execution, '
+             'Every in-scope animation checkpoint must pass after the recorded timing search. '
+             'Timestamped post-move command-menu tails remain in the audit and do not fail the animation '
+             'when both sides have reached matching post-move state. Missing execution, '
              'state, conditional effect, capture or sync evidence blocks acceptance. '
              'All attempts and artifact paths are retained in ledger.json.\n\n',
              '| ID | Move | Result | Maximum | Remaining findings |\n',

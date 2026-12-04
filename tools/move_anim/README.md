@@ -49,6 +49,23 @@ move-animation record. Charging hit turns synchronize at `record1`, because Dig
 can execute its attack without entering the `anim1` presentation hook. Reference
 windows now overlap between checkpoints, avoiding four-frame sampling gaps.
 
+Acceptance covers the move animation and matching post-move battle state. With
+timestamped `S` records, only frames after a completed execution-to-command-menu
+interval are excluded from the visual gate. Both sides must complete that
+interval and match state. Excluded frames, full-clip scores and duration deltas
+remain in `audit.json`; actual animation frames cannot align to reference menu
+frames. Untimestamped historical captures retain the full-clip gate. A missing
+end boundary remains unresolved, including moves ending at a different prompt.
+Use `--scope clip` to audit every checkpoint explicitly.
+
+For repeated isolated fixtures, `SCREEN_DIFF_ARES_BOOT_CACHE=MANIFEST.json` can
+resume a reference state before battle initialization. Independently compare a
+cached control with a fresh boot before using it. The manifest locks the state,
+reference binary, ROM, input prefix and seed by hash; mismatches fail rather than
+silently reusing the cache. Original scripts and restored frame coordinates are
+retained alongside the shifted script and raw cached logs. SRAM and Transfer Pak
+fixtures cannot use this cache.
+
 For targeted camera debugging, set `PORT_XCHECK_CAMERA=1` and `ARES_REF_CAMERA=1`
 with the existing xcheck log variables. `C` records contain FOV, eye and target
 float bit patterns for both cameras at the same update boundary.
