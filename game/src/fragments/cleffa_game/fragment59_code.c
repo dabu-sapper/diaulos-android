@@ -64,23 +64,23 @@ f32 D_8690E0EC[12] = {
 s32 D_8690E11C = 0;
 s32 D_8690E120 = 0;
 
-void *D_8690E124[13] = {
-    (void *)0x17000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x05000000, (void *)0x22090000, (void *)0x00000000, (void *)0x08000000, (void *)func_8690D000,
-    (void *)0x00000000, (void *)0x06000000, (void *)&D_1000000,
+u32 D_8690E124[13] = {
+    0x17000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x05000000, 0x22090000, 0x00000000, 0x08000000, PORT_N64_FUNC(0x8690D000) /* func_8690D000 */,
+    0x00000000, 0x06000000, 0x01000000 /* D_1000000 */,
 };
 
-void *D_8690E158[17] = {
-    (void *)0x0B00001E, (void *)0x00000000, (void *)0x014000F0, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x000003E8, (void *)0x05000000, (void *)0x0D000000, (void *)0x05000000, (void *)0x0F000000,
-    (void *)0x05000000, (void *)0x0A000000, (void *)D_8690F920, (void *)0x06000000, (void *)0x06000000,
-    (void *)0x06000000, (void *)0x04000000,
+u32 D_8690E158[17] = {
+    0x0B00001E, 0x00000000, 0x014000F0, 0x00000000, 0x00000000,
+    0x000003E8, 0x05000000, 0x0D000000, 0x05000000, 0x0F000000,
+    0x05000000, 0x0A000000, PORT_N64_DATA(0x8690F920) /* D_8690F920 */, 0x06000000, 0x06000000,
+    0x06000000, 0x04000000,
 };
 
-void *D_8690E19C[13] = {
-    (void *)0x17000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x05000000, (void *)0x22090000, (void *)0x00000000, (void *)0x08000000, (void *)func_8690DF90,
-    (void *)0x00000000, (void *)0x06000000, (void *)&D_1000000,
+u32 D_8690E19C[13] = {
+    0x17000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x05000000, 0x22090000, 0x00000000, 0x08000000, PORT_N64_FUNC(0x8690DF90) /* func_8690DF90 */,
+    0x00000000, 0x06000000, 0x01000000 /* D_1000000 */,
 };
 
 
@@ -301,7 +301,6 @@ extern s32 func_80001FF0(void);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 extern void *WidgetTree_RunMessagePanelSilent(void *, s32);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 extern s32 func_87F0AD98(void *, s32, s32); // PORT: void * where the definition takes a pointer
@@ -310,7 +309,6 @@ extern ColorAdjustment func_87F0AD50(void *, s32, s32);
 extern void *func_8004DFEC(void *, s32, ColorAdjustment);
 extern s32 PokeIcon_InitResourceArchives();
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
-extern void *func_800437B4(void *, s32, s32, s32); // PORT: void * where the definition takes a pointer
 extern u8 *func_8004BA70(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 extern void func_87F024CC(void);
 extern void func_87F01870(void *arg0);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_3235A0.c
@@ -344,10 +342,10 @@ extern void func_87F00688(void);
 extern void func_800225C4(s32);
 extern s32 func_869004AC(s32, u8 *);
 extern s32 func_86900698(s32 arg0, u8 *arg1); // PORT: as defined in src/fragments/cleffa_game/fragment59_code.c
-extern void *D_8690E124[];
-extern void *D_8690E19C[];
+extern u32 D_8690E124[];
+extern u32 D_8690E19C[];
 extern s32 D_8691A438[];
-extern UnkE438 D_8690E438[];
+extern UnkE438 D_8690E438[18]; // PORT: sized (the unsized array was cut at the sub-label D_8690E548); [17] is D_8690E548..D_8690E554
 // FAKE: D_8690E438[17]'s fields as scalars, so retail's separate luis come out.
 extern SkelF9 D_8690F9A0;
 extern SkelF9 D_8690F9C0;
@@ -358,12 +356,12 @@ void func_8690073C(void) {
     // Function-scope static: retail reloads it with its own lui every time.
     // The last word of the object's .bss (0x8691ADB8).
     static u8 *D_8691ADB8;
-    s32 pool;
+    void *pool;
     s32 i;
     u8 *p;
     u8 *m;
     u8 *obj;
-    s32 *s3;
+    void **s3;
     s32 off; // FAKE: unused, keeps retail's stack slots
     s32 type;
     f32 *fa;
@@ -413,13 +411,13 @@ void func_8690073C(void) {
                 func_8004DDF4(0xBA);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
                 tmp = func_87F0AD50(D_8691AD58->session, 7, i);
-                *s3 = (s32)func_8004DFEC(pool, 0xBA, tmp);
+                *s3 = func_8004DFEC(pool, 0xBA, tmp);
                 MainPool_FinalizeAllocation(pool);
             } else {
                 func_8004DDF4(0x72);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
                 tmp = func_87F0AD50(D_8691AD58->session, 7, i);
-                *s3 = (s32)func_8004DFEC(pool, 0x72, tmp);
+                *s3 = func_8004DFEC(pool, 0x72, tmp);
                 MainPool_FinalizeAllocation(pool);
             }
         } else if (type == 0xAE) {
@@ -429,13 +427,13 @@ void func_8690073C(void) {
                 func_8004DDF4(0xCD);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
                 tmp = func_87F0AD50(D_8691AD58->session, 7, i);
-                *s3 = (s32)func_8004DFEC(pool, 0xCD, tmp);
+                *s3 = func_8004DFEC(pool, 0xCD, tmp);
                 MainPool_FinalizeAllocation(pool);
             } else {
                 func_8004DDF4(0x77);
                 pool = MainPool_AllocState(main_pool_get_available(), 0);
                 tmp = func_87F0AD50(D_8691AD58->session, 7, i);
-                *s3 = (s32)func_8004DFEC(pool, 0x77, tmp);
+                *s3 = func_8004DFEC(pool, 0x77, tmp);
                 MainPool_FinalizeAllocation(pool);
             }
         }
@@ -493,8 +491,8 @@ void func_8690073C(void) {
         func_8004C8C0(D_8690E438[i].id);
         D_8690E438[i].dlist = func_87F08E3C(func_8004C990(D_8690E438[i].id, *D_8690E438[i].frames), 0x0F000000);
     }
-    func_8004C8C0(D_8690E548);
-    D_8690E554 = func_87F08DF8(func_8004C990(D_8690E438[17].id, *D_8690E54C), 0.0f, 0.0f, 0x0F000000);
+    func_8004C8C0(D_8690E438[17].id);
+    D_8690E438[17].dlist = func_87F08DF8(func_8004C990(D_8690E438[17].id, *D_8690E438[17].frames), 0.0f, 0.0f, 0x0F000000);
     func_8004C8C0(0x19D);
     func_8004C8C0(0x19F);
     func_8004C8C0(0x1A0);
@@ -621,7 +619,6 @@ void func_8690073C(void) {
 }
 
 
-extern s32 func_80043E70(u8 *arg0, s32 arg1);// PORT: as defined in game/src/44300.c
 extern Gfx *D_800D0510;
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(Gfx **, u16);
@@ -673,7 +670,7 @@ void func_86901414(void) {
         func_8690AA64();
         break;
     case 9:
-        func_87F0A5BC(D_8690FA20);
+        func_87F0A5BC(&D_8690FA20);
         func_81900214(D_8691A424);
         break;
     case 10:
@@ -955,7 +952,7 @@ void func_86901AA8(void) {
         break;
     case 9:
         func_86909FAC();
-        if (Fragment64_UpdateBounceAndConfirm(D_8690FA20) != 0) {
+        if (Fragment64_UpdateBounceAndConfirm(&D_8690FA20) != 0) {
             if (D_8691AD58->session->unk_2180 == 1) {
                 func_869015F0(2);
             } else {
@@ -1053,7 +1050,7 @@ s32 func_86902134(s32 arg0, MinigameSession *arg1) {
     s32 pad; // FAKE: unused stack slot; the frame layout shifts without it (score 78).
     s32 flags;
     u8 *var_s0;
-    s32 temp_v0;
+    void *temp_v0;
 
     main_pool_push_state(0x4B414D45);
     D_8691AD58 = &D_8691AD60;
@@ -1065,7 +1062,7 @@ s32 func_86902134(s32 arg0, MinigameSession *arg1) {
     stage = StageContext_Allocate(0, 0, 2, 1, 2, 1);
     func_8004C09C(303);
     func_87F06EAC(103, &D_8690F9E8, D_8691AD58->session);
-    func_87F09EBC(D_8690FA20, D_8691AD58->session);
+    func_87F09EBC(&D_8690FA20, D_8691AD58->session);
     func_8004DDF4(117);
     func_8004DDF4(116);
     func_8004DDF4(118);
@@ -2270,8 +2267,6 @@ void func_86905804(void) {
 
 
 extern void Audio_PlayDefaultSound(s32);
-extern void func_80043A0C(void* arg0, void* arg1, s32 arg2);// PORT: as defined in game/src/44300.c
-extern s32 func_8004418C(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/44300.c
 
 
 void func_8690580C(void) {
@@ -2855,7 +2850,6 @@ void func_8690580C(void) {
     }
 }
 
-extern s32 func_80044144(void *); // PORT: void * where the definition takes a pointer
 
 
 extern void func_8690C7F0(s32);
@@ -3925,7 +3919,7 @@ void func_8690AA64(void) {
         }
     }
     if (state >= 341) {
-        func_87F0A5BC(D_8690FA20);
+        func_87F0A5BC(&D_8690FA20);
     }
 }
 
@@ -4175,7 +4169,7 @@ void func_8690B2A8(s32 arg0, s32 arg1) {
                 break;
             }
         }
-        if ((UnkE438 *)&D_8690E548 == &D_8690E438[index]) {
+        if (index == 17) {
             gDPPipeSync(D_800D0510++);
             gDPSetEnvColor(D_800D0510++, 0xC0, 0xC0, 0xC0, 0x80);
             gDPSetCombine(D_800D0510++, 0x50FFFF, 0xFFFFF238);
@@ -4243,7 +4237,7 @@ void func_8690B89C(void) {
     if (D_8691AD58->session->unk_2180 == 4) {
         func_87F0C930(&D_8691AD58->fade);
     } else {
-        Fragment64_StartPlayerPanel(D_8690FA20, D_8691AD58->session, 7, D_8691AB68[0], D_8691AB68[1], D_8691AB68[2], D_8691AB68[3]);
+        Fragment64_StartPlayerPanel(&D_8690FA20, D_8691AD58->session, 7, D_8691AB68[0], D_8691AB68[1], D_8691AB68[2], D_8691AB68[3]);
     }
 }
 
@@ -4598,7 +4592,6 @@ void func_8690C6C4(s32 arg0) {
 extern Gfx *D_800D0510;
 // PORT: D_80094E38 is declared in a header
 // PORT: D_80094F50 is declared in a header
-extern s32 func_8004410C(void *, s32); // PORT: void * where the definition takes a pointer
 
 void func_8690C7F0(s32 arg0) {
     switch (arg0) {
@@ -4795,7 +4788,7 @@ void func_8690CF8C(s32 arg0) {
 }
 
 void func_8690D000(s32 arg0, s32 arg1) {
-    s32 tex;
+    void *tex;
     u8 *base;
     s32 value;
     s32 index;

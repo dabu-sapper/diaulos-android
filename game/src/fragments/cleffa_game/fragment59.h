@@ -65,7 +65,7 @@ typedef struct {
     u32 id;
     s32 *frames;
     s32 count;
-    u32 dlist;
+    Gfx *dlist;
 } UnkE438;
 
 typedef struct { u8 pad[0x14]; u8 *unk14; u8 *unk18; } SkelF9;
