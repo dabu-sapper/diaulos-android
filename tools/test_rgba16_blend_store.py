@@ -74,7 +74,9 @@ int main() {
  RDP r;
  auto allows=[&] {return Rgba16BlendStoreEligible(&r,true,1,false,false,false,"Metal");};
  assert(allows());
- assert(actualCall(&r,1));assert(!actualCall(&r,2));assert(!actualCall(&r,4));
+ assert(actualCall(&r,1));assert(actualCall(&r,2));assert(actualCall(&r,4));
+ assert(!actualCall(&r,8)); // unsupported configuration falls back, even if backend clamps to 4x
+ assert(!actualCall(&r,0));assert(!actualCall(&r,3));
  for(unsigned n: {1u,2u,4u,8u}) {
   assert(ShaderBuildSampleCount(CCFeatures{true},n)==1);
   assert(ShaderBuildSampleCount(CCFeatures{false},n)==n);
@@ -98,8 +100,8 @@ int main() {
  r=RDP{};r.other_mode_l^=1u<<20;assert(!allows());
  assert(backend(true,true,false,1));
  assert(!backend(false,true,false,1));assert(!backend(true,false,false,1));
- assert(!backend(true,true,true,1));assert(!backend(true,true,false,2));
- assert(!backend(true,true,false,4));
+ assert(!backend(true,true,true,1));assert(backend(true,true,false,2));
+ assert(backend(true,true,false,4));
 }
 '''
         with tempfile.TemporaryDirectory() as tmp:

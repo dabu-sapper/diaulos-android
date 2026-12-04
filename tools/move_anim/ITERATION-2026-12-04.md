@@ -131,6 +131,19 @@ formats, blend modes, noise dithering and device/target variants retain their
 existing path. Substitute passed a complete production-default replay at 3.085.
 The selector and exhaustive integer arithmetic regressions accompany the change.
 
+The game defaults to 4x MSAA. A conservative single-sample guard caused one
+Substitute regression in the first combined sweep (7.096); that sweep stopped
+after 16 actual replays, with the other 15 passing. Independent Apple M4 GPU
+probes checked every sample after partially covered, repeated translucent draws
+and proved exact RGB5 recurrence at 1x, 2x and 4x. The store path supports those
+sample counts using the same fragment library and separate pipeline variants.
+Unsupported sample configurations retain the ordinary renderer. The reference
+pre-battle cache was also checked against a fresh cold boot: all R/A/E/V/S/Q
+streams matched and all 612 images passed, with a maximum of 0.363/255.
+The corrected default-4x Substitute replay passed all 36 checkpoints at a maximum
+of 3.086/255, with matching final state. A second full combined sweep is required
+after this correction; the earlier stopped sweep is not full validation.
+
 Guillotine passed its full 72-checkpoint replay at 4.693 with matching battle
 state. Its later KO/replacement presentation remains outside the agreed scope
 and is retained in the full-clip report.
