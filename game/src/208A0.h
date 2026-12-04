@@ -5,8 +5,11 @@
 
 
 /* Function prototypes */
-u32 func_8001FFB0(u8 *arg0, u32 arg1);
-void func_80020018(u8 *arg0);
-void func_80020038(u8 *arg0);
+#include "audio_stream.h"
+void AudioStream_OpenChannel(AudioStream *stream, s32 devAddr, S1_unk_D_800FCED8_190 readFunc);
+void func_8001FD50(AudioStream *stream);                  // AudioStream_RefillAndDecode
+u32 func_8001FFB0(AudioStream *stream, u32 count);         // AudioStream_ConsumeSamples
+void func_80020018(AudioStream *stream);                   // AudioStream_MarkLoaded
+void func_80020038(AudioStream *stream);                   // AudioStream_Abort
 
 #endif // _208A0_H_

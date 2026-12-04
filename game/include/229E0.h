@@ -27,7 +27,7 @@ extern s32 func_800187AC(void);
 extern s8 D_8009019C;
 extern s8 D_800901A0;
 extern s8 D_800901A4;
-extern void func_80018728(u32, ...);
+void func_80018728(s32 opArgs, s32 data); // QueueCmdS32 (186C0.c; audio_functions.h)
 
 void func_800225C4(s32 arg0) ;
 
@@ -122,8 +122,8 @@ void Audio_SetPreset(s32 preset) ;
 extern s8 D_80090B90;
 void func_80025C50(u32 arg0) ;
 
-extern s32 func_80018C14(void);
-s32 func_80025C9C(void) ;
+void func_80018C14(void); // PreNMIInternal (186C0.c)
+void func_80025C9C(void) ;
 
 void Audio_DisableCommandQueue(void);
 extern u8 D_80090B9C;
@@ -139,7 +139,6 @@ s32 func_80025D44(void) ;
 void func_80025D64(u8 arg0) ;
 
 extern void func_80025DB0();
-extern u8 D_800D1910;
 
 void func_80025E7C(void) ;
 
@@ -149,12 +148,13 @@ extern s16 *D_800D1990[3];
 extern void *D_800D198C;
 extern void func_80031A6C(s32, void *);
 extern s32 func_80031C84(s16 *, s32);
-s32 Audio_RenderNextBuffer(s32 arg0, s32 samples, s32 initialize, s32 arg3) ;
+struct Sample;
+void *Audio_RenderNextBuffer(struct Sample *sample, s32 samples, s8 initialize, s32 noteIndex) ;
 
 extern void func_80034DD0(void);
 void Audio_InitializeBufferMemory(void *buffer) ;
 
-extern void func_80018728(u32, ...); extern u8 D_80090B8C; void func_8002602C(void) ;
+extern u8 D_80090B8C; void func_8002602C(void) ;
 
 extern void func_80034E5C(s32, s32);
 
@@ -162,7 +162,7 @@ void func_80026068(u32 arg0) ;
 
 extern u8 GbAudio_GetActiveChannelMask(void); u8 func_80026098(void);
 
-s32 func_80018ACC();
+s32 func_80018ACC(void);
 extern u8 D_80090B64;
 s32 func_80026298(void) ;
 
@@ -263,7 +263,8 @@ typedef struct Candidate275E8Bits {
     u8 pad02[0x3A];
     f32 value;
 } Candidate275E8Bits;
-s32 func_800275E8(u8 arg0, Candidate275E8Bits *arg1) ;
+struct SequenceChannel;
+u32 func_800275E8(s8 value, struct SequenceChannel *channel);
 
 typedef AudioChannelEvent ResourceContext_80027774;
 extern void Audio_BuildAndDispatchSoundEvent(u16, s32, ResourceContext_80027774 *);
@@ -346,7 +347,7 @@ void func_80028CA8(const void *sound_candidates);
 void func_80028CA8_padding(void) ;
 void func_80028CA8_padding2(void) ;
 
-s32 func_80028CE8(void *arg0, s32 arg1) ;
+void *func_80028CE8(void *arg0, s32 arg1);
 
 extern u8 D_800D2660[];
 s32 func_80028E60(u32 arg0)
@@ -854,7 +855,7 @@ extern void func_80005568(void *);
 extern OSMesg func_80004F34(u8 *);
 extern void profiler_log_thread4_time(void);
 extern void Audio_InitializeTaskState(void);
-extern s32 Audio_BuildSchedulerTask(void);
+extern struct AudioTask *Audio_BuildSchedulerTask(void);
 extern void Sched_SubmitTask(void *, s32);
 extern OSMesgQueue D_80122A4C;
 extern OSMesgQueue D_80122AB4;

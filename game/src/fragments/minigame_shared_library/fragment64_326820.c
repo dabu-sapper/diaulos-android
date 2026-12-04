@@ -14,13 +14,13 @@
 extern void *process_geo_layout(void *, void *);
 // PORT: func_87F024F4 is declared in port_types.h
 
-void func_87F03BB0(MinigameBurstPool *arg0, s32 arg1) {
+void func_87F03BB0(MinigameFxPool *arg0, s32 arg1) {
     s32 i;
     void *pool;
 
     pool = MainPool_AllocState(main_pool_get_available(), 0);
     arg0->slots = MainPool_AllocAligned(pool, arg1 * sizeof(MinigameModelSlot), 4); // PORT: host sizes (were 396, 32)
-    arg0->records = MainPool_AllocAligned(pool, arg1 * sizeof(MinigameBurst), 4);
+    arg0->records = MainPool_AllocAligned(pool, arg1 * sizeof(MinigameFx), 4);
     arg0->geo = process_geo_layout(pool, D_87F0FAA8);
     MainPool_FinalizeAllocation(pool);
     func_8004C8C0(159);
@@ -35,7 +35,7 @@ void func_87F03BB0(MinigameBurstPool *arg0, s32 arg1) {
 extern void func_87F05FB0(f32 [4][4], f32 [4][4], f32 *, u16 *, void *);
 s32 func_87F03D9C(s32 arg0, S1_GraphNode *arg1) {
     MinigameModelSlot *object = (MinigameModelSlot *)((S1_unk_D_86002F58_004_000 *)arg1)->unk_000.unk_14;
-    MinigameBurst *record = object->data;
+    MinigameFx *record = object->data;
     S1_unk_D_86002F58_004_000 *model = &object->model;
 
     if (D_80094904 != record->stamp && arg0 == 2) {
@@ -59,7 +59,7 @@ s32 func_87F03D9C(s32 arg0, S1_GraphNode *arg1) {
     return 0; // PORT: the decomp returned nothing; callers ignore the result
 }
 
-void func_87F03EDC(MinigameModelSlot *arg0, MinigameBurst *arg1) {
+void func_87F03EDC(MinigameModelSlot *arg0, MinigameFx *arg1) {
     switch (arg1->mode) {
     case 0:
         arg1->scaleStep = D_87F11480;
@@ -80,9 +80,9 @@ extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// POR
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data); // PORT: as defined in src/3FBE0.c
 
 extern void func_80037E3C(S1_GraphNode* arg0, S1_func_D_86002F34_000_010 arg1, void* arg2); // PORT: as defined in src/38A00.c
-MinigameModelSlot *func_87F03F38(MinigameBurstPool *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
+MinigameModelSlot *func_87F03F38(MinigameFxPool *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
     MinigameModelSlot *obj;
-    MinigameBurst *sub;
+    MinigameFx *sub;
 
     obj = func_87F025B8(&arg0->pool, NULL);
     if (obj != NULL) {
@@ -118,7 +118,7 @@ void func_87F04018(s32 arg0, s32 arg1) {
     // Declaration order fixes IDO's stack slots: scale spills to 0x18(sp) and state to 0x24(sp).
     void *context;
     void *node;
-    MinigameBurst *state;
+    MinigameFx *state;
     s32 index;
     u8 *pixels;
     f32 scale;

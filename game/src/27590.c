@@ -1,6 +1,6 @@
 #include "229E0.h"
 #include "27590.h"
-#include "186C0.h"
+#include "audio_functions.h"
 
 
 // Sounds per bank, summed by Audio_BuildAndDispatchSoundEvent.
@@ -258,12 +258,12 @@ void func_80027490(void) {
     }
 }
 
-s32 func_800275E8(u8 arg0, Candidate275E8Bits *arg1) {
-    arg1->value = D_80090BBC[arg0][0];
-    arg1->active = 1;
-    if (arg1->active == 1) {
-        return arg0;
-    }
+// Custom sequence function 0 (set by command 0xE4): the channel's pitch from the D_80090BB8 record for value.
+// The decomp's "return arg0" sits behind a test that always passes.
+u32 func_800275E8(s8 value, SequenceChannel *channel) {
+    channel->freqScale = D_80090BBC[(u8)value][0];
+    channel->changes.s.freqScale = TRUE;
+    return (u8)value;
 }
 
 // Consumes the pending mode request and advances a timed sequence of command 0x49 values.
@@ -515,9 +515,9 @@ void func_80027E30(void) {
     func_80018728(0x82020900, 0);
     func_80018704(0x41020000, 0.648f);
     for (i = 0; i < 16; i = (i + 1) & 0xFF) {
-        func_80018728(((u8)i << 8) | 0x10020000, (u32)&D_80090BB8[i]);
+        AudioThread_QueueCmdPtr(((u8)i << 8) | 0x10020000, &D_80090BB8[i]); // PORT: pointer data
     }
-    func_80018728(0xE4000000, func_800275E8);
+    AudioThread_QueueCmdPtr(0xE4000000, func_800275E8); // PORT: pointer data
 }
 /* mkdraft:func_80027E30 end */
 

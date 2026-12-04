@@ -2,6 +2,9 @@
 #include "rom_check.h"
 #include "interp.h"
 #include "port_platform.h"
+#include "launcher.h"
+#include "launcher_reliability.h"
+#include "launcher_files.h"
 #ifdef ENABLE_VULKAN
 #include <fast/backends/gfx_vulkan.h>
 #endif
@@ -9,6 +12,7 @@
 #include <SDL3/SDL_messagebox.h>
 
 #include <string>
+#include <filesystem>
 
 #include <chrono>
 #include <cstdio>
@@ -175,26 +179,66 @@ static int RunGame(int argc, char** argv) {
 #if defined(_WIN32)
     AttachToConsole();
 #endif
-    if (argc < 2 || strcmp(argv[1], "--help") == 0) {
-        fprintf(stderr, "Usage: diaulos <path to Pokemon Stadium 2 (USA) .z64>\n");
-        return argc < 2 ? 1 : 0;
+    if (argc > 1 && strcmp(argv[1], "--help") == 0) {
+        printf("diaulos [path to Pokemon Stadium 2 (USA) .z64]\n"
+               "Without a ROM the launcher shows (ROM, save, Transfer Pak cartridges, graphics, sound, controls).\n"
+               "--launcher: show the launcher even when Auto-play is on\n"
+               "--safe-mode: the launcher, with the safest renderer selected\n");
+        return 0;
+    }
+    // --launcher: the launcher even with Auto-play on (as holding Shift); --safe-mode: that, and the safest renderer
+    // (OpenGL, Metal on macOS; Engine.cpp PORT_SAFE_MODE) for a game window that stays black or crashes
+    if (argc > 1 && (strcmp(argv[1], "--launcher") == 0 || strcmp(argv[1], "--safe-mode") == 0)) {
+        const bool safe = strcmp(argv[1], "--safe-mode") == 0;
+#ifdef _WIN32
+        _putenv_s("PORT_FORCE_LAUNCHER", "1");
+        if (safe) _putenv_s("PORT_SAFE_MODE", "1");
+#else
+        setenv("PORT_FORCE_LAUNCHER", "1", 1);
+        if (safe) setenv("PORT_SAFE_MODE", "1", 1);
+#endif
+        argc = 1;
     }
     // The port tells N64 addresses (below 4 GB) from host pointers; keep host allocations above 4 GB (Windows).
     Port_ReserveLowAddressSpace();
     Port_AltSignalStack();
     InstallSignalHandlers();
-    const std::string romPath = argv[1];
-    if (!Port::LoadRom(romPath.c_str())) {
-        fprintf(stderr, "Could not read ROM '%s'\nUsage: diaulos <path to Pokemon Stadium 2 (USA) .z64>\n", romPath.c_str());
+    // With a ROM argument the game starts right away (scripts, tests, replays), its save where it always was; without
+    // one, the launcher (launcher.cpp) asks for the ROM, the save and the Transfer Pak cartridges in the game window.
+    std::string romPath = argc > 1 ? argv[1] : "";
+    if (!romPath.empty() && !Port::LoadRom(romPath.c_str())) {
+        fprintf(stderr, "Could not read ROM '%s'\nUsage: diaulos [path to Pokemon Stadium 2 (USA) .z64]\n", romPath.c_str());
         return 1;
     }
-    if (!RomIsOriginal(romPath)) {
+    if (!romPath.empty() && !RomIsOriginal(romPath)) {
         return 1;
+    }
+    if (romPath.empty()) {
+        Port::UseShipHomeDefaults(); // the save in the data folder (saves/diaulos.flash), as the launcher shows it
+        // An empty or cut-off config (an interrupted save) is set aside and the last good copy restored.
+        const std::string recovery = Port::RecoverConfigFile(std::filesystem::u8path(Port::AppPath("diaulos.cfg.json")));
+        if (!recovery.empty()) fprintf(stderr, "[config] %s\n", recovery.c_str());
     }
     if (!Port::Init()) {
         return 1;
     }
     InstallSignalHandlers();
+    if (romPath.empty()) {
+        bool restart = false;
+        romPath = Port::RunLauncher(Port::GetWindow(), restart);
+        if (romPath.empty()) { // closed, or (Windows) a restart to apply the renderer: the next start uses it
+            fflush(nullptr);
+            _exit(0);
+        }
+        if (!Port::LoadRom(romPath.c_str())) {
+            fprintf(stderr, "Could not read ROM '%s'\n", romPath.c_str());
+            return 1;
+        }
+        if (!RomIsOriginal(romPath)) { // (the launcher already checked; the file may have changed since)
+            return 1;
+        }
+    }
+    Port::EnsureGameFonts(); // (the launcher loads them when it shows)
     if (!Port::RunShaderWarmup()) {
         fflush(nullptr);
         _exit(0);

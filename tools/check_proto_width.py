@@ -14,7 +14,13 @@ With --abi, reports instead every declaration whose argument count or argument c
 struct, union) disagree with the definition: a struct passed by value where the definition takes scalars (or the
 reverse) puts every argument in the wrong register on the host, as ParticleMath_RotateVec3fY's callers did.
 
-Usage: tools/check_proto_width.py [--fix | --abi] [path filter substring]..."""
+With --apple, reports what breaks only on Apple arm64 (macOS on Apple Silicon), whose calling convention differs
+from AAPCS64 and x86-64 in two ways: the variadic arguments of a call go on the stack (a declaration without `...` of a
+function defined with one, or the other way round, passes them where the callee does not look), and arguments past
+the eighth integer or float register go on the stack at their own size (an s16 takes 2 bytes, not 8), so a
+declaration or a K&R call whose stack arguments have other sizes than the definition's moves every later one.
+
+Usage: tools/check_proto_width.py [--fix | --abi | --apple] [path filter substring]..."""
 import clang.cindex as ci, pathlib, sys, json
 from concurrent.futures import ProcessPoolExecutor
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -42,6 +48,74 @@ def abi(t):
         return 'union' if t.get_declaration().kind == ci.CursorKind.UNION_DECL else 'struct'
     if t.kind == K.VOID: return 'void'
     return 'int'
+
+def apple_sig(types):
+    # (class, size) per argument: 'f' goes to the float registers, 'g' to the integer ones
+    return [('f' if t.get_canonical().kind in (K.FLOAT, K.DOUBLE) else 'g', t.get_canonical().get_size()) for t in types]
+
+def apple_promote(t):
+    # an argument of a call through a K&R declaration: default argument promotions
+    t = t.get_canonical()
+    if t.kind == K.FLOAT: return ('f', 8)
+    if t.kind in (K.POINTER, K.INCOMPLETEARRAY, K.CONSTANTARRAY, K.FUNCTIONPROTO, K.FUNCTIONNOPROTO): return ('g', 8)
+    size = t.get_size()
+    return ('f', size) if t.kind == K.DOUBLE else ('g', max(size, 4))
+
+def apple_stack(sig):
+    # the arguments that go on the stack (index, size): the 9th and later of each register class
+    ng = nf = 0; out = []
+    for i, (cls, size) in enumerate(sig):
+        if cls == 'f': nf += 1; on = nf > 8
+        else: ng += 1; on = ng > 8
+        if on: out.append((i, size))
+    return out
+
+def scan_apple(path):
+    out = []
+    tu = ci.Index.create().parse(str(path), args=args)
+    for c in tu.cursor.walk_preorder():
+        if c.location.file is None: continue
+        f = c.location.file.name
+        if c.kind == ci.CursorKind.CALL_EXPR:
+            ref = c.referenced
+            if ref is not None and ref.kind == ci.CursorKind.FUNCTION_DECL and ref.type.kind == K.FUNCTIONNOPROTO:
+                out.append(('call', ref.spelling, f, c.location.line, False, [apple_promote(a.type) for a in c.get_arguments()]))
+            continue
+        if c.kind != ci.CursorKind.FUNCTION_DECL or c.type.kind != K.FUNCTIONPROTO: continue
+        t = c.type
+        out.append(('def' if c.is_definition() else 'decl', c.spelling, f, c.location.line, t.is_function_variadic(),
+                    apple_sig(t.argument_types())))
+    return out
+
+def report_apple(files, filt):
+    defs, uses = {}, []
+    with ProcessPoolExecutor() as ex:
+        for res in ex.map(scan_apple, files, chunksize=4):
+            for what, name, f, line, variadic, sig in res:
+                if what == 'def': defs[name] = (f, line, variadic, sig)
+                elif '/game/' in f: uses.append((what, name, f, line, variadic, sig))
+    n = 0
+    for what, name, f, line, variadic, sig in sorted(set((w, nm, f, l, v, tuple(s)) for w, nm, f, l, v, s in uses), key=lambda u: (u[2], u[3])):
+        if name not in defs or (filt and not any(x in f for x in filt)): continue
+        df, dl, dvar, dsig = defs[name]
+        if (df, dl) == (f, line): continue
+        rel = str(pathlib.Path(f).relative_to(root)) if f.startswith(str(root)) else f
+        drel = str(pathlib.Path(df).relative_to(root)) if df.startswith(str(root)) else df
+        bad = []
+        if what == 'call':
+            if dvar and len(sig) > len(dsig): bad.append('K&R call to a variadic function')
+        elif dvar and not variadic:
+            bad.append('declared without ..., defined variadic')
+        elif variadic and not dvar and len(sig) < len(dsig):
+            bad.append('declared variadic, defined with %d fixed arguments' % len(dsig))
+        n_fixed = len(dsig) if dvar else None
+        a = apple_stack(sig[:n_fixed] if n_fixed is not None else sig)
+        b = apple_stack(dsig)
+        if not bad and a != b and (what != 'call' or len(sig) >= len(dsig)):
+            bad.append('stack arguments %s, defined %s' % (a, b))
+        for msg in bad:
+            print(f'{rel}:{line}\t{name}\t{what}\t{msg}\t({drel}:{dl})'); n += 1
+    print(f'{n} Apple arm64 mismatches', file=sys.stderr)
 
 def scan(path):
     out = []
@@ -83,8 +157,11 @@ ABI = '--abi' in sys.argv
 
 if __name__ == '__main__':
     fix = '--fix' in sys.argv
-    filt = [a for a in sys.argv[1:] if a not in ('--fix', '--abi')]
+    filt = [a for a in sys.argv[1:] if a not in ('--fix', '--abi', '--apple')]
     files = sorted((root/'game/src').rglob('*.c'))
+    if '--apple' in sys.argv:
+        report_apple(files + sorted((root/'src/port').glob('*.c')), filt)
+        sys.exit(0)
     defs, decls, calls = {}, {}, {}
     with ProcessPoolExecutor() as ex:
         for res in ex.map(scan, files, chunksize=4):

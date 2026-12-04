@@ -1,0 +1,8 @@
+# Power-on to the end of the title music (ares leaves the title for the attract demo at ~frame 3830), no input.
+# Scenes for tools/audio_diff: the intro in three parts, then the title.
+@window 0 1
+300 shot:intro_1
+700 shot:intro_2
+1000 shot:title
+1700 shot:title_late
+300

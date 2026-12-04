@@ -128,6 +128,6 @@ extern S1_GraphNode D_8650D9A0[1]; // PORT: graph containers (GeoNode_CreateCont
 extern S1_GraphNode D_8650D9B8[1];
 extern MinigamePlayerGlow D_8650DA38; // PORT: host-sized (func_87F0D48C)
 extern Fragment64PanelState D_8650DA70; // PORT: host-sized (func_87F09EBC)
-extern MinigameBurstPool D_8650DA18; // PORT: burst pool (func_87F03BB0), host-sized
+extern MinigameFxPool D_8650DA18; // PORT: burst pool (func_87F03BB0), host-sized
 
 #endif // _FRAGMENT53_H_

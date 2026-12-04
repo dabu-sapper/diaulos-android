@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "global.h"
 #include "4EE50.h"
 #include "3A00.h"
@@ -42,11 +43,11 @@ void func_8004E250(UiNode *parent, UiNode *child) {
             child->prev = child;
             return;
         }
-        last = first->next;
-        child->prev = first;
-        child->next = last;
-        first->next = child;
-        last->prev = child;
+        last = first->prev; // PORT: as the decomp (unk_10 = prev, unk_14 = next): the child goes last
+        child->next = first;
+        child->prev = last;
+        first->prev = child;
+        last->next = child;
     }
 }
 
@@ -351,4 +352,16 @@ UiNode *func_8004EB58(void *pool, void *script) {
         } while (current != NULL);
     }
     return D_80128094;
+}
+
+// PORT: see UiNode_As (4EE50.h). Logs the first mismatches only.
+void UiNode_ReportType(const UiNode *node, u8 expected, const char *file, int line) {
+    static s32 sReported = 0;
+
+    if (sReported < 64) {
+        sReported++;
+        fprintf(stderr, "[ui] %s:%d: node '%c%c%c%c' is type %d, the code reads it as type %d\n", file, line,
+                (node->id >> 24) & 0xFF, (node->id >> 16) & 0xFF, (node->id >> 8) & 0xFF, node->id & 0xFF, node->type,
+                expected);
+    }
 }
