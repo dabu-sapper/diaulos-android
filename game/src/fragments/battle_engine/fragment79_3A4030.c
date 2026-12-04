@@ -633,7 +633,7 @@ void func_841362E4(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     entry[10] = arg2;
     entry[11] = arg3;
     entry += 9;
-    entry[3] = ((u8 *)&arg4)[3];
+    entry[3] = (u8)arg4; // PORT: the low byte (was ((u8 *)&arg4)[3], the high byte on a little-endian host: text 0)
     p[8] = p[8] + 1;
 }
 
