@@ -334,7 +334,7 @@ static uint32_t sPointerTails;
 // lifted on its own as the pointee type, as unnamed data is. Only for initialized data: bss is written by host code
 // in the symbol's host layout.
 static int pointsIntoForeignTail(const LiftSym* s, uint32_t v, int pointee) {
-    if (pointee < 0 || v == s->addr || s->bss || v >= s->addr + s->n64Ext) {
+    if (pointee < 0 || s->bss || v >= s->addr + s->n64Ext) {
         return 0;
     }
     if (pointee == s->type) {
@@ -401,10 +401,12 @@ static void* resolve(uint32_t v, int pointee) {
         return hostData;
     }
     const LiftSym* s = findSym(v);
-    if (s != NULL && v == s->addr + s->n64Ext && v != s->addr && pointee != s->type && findPart(v) != NULL &&
+    if (s != NULL && v == s->addr + s->n64Ext && v != s->addr && findPart(v) != NULL &&
         nextBound(v) > v) {
-        // One past a symbol, where unnamed data of another type starts (the Pokédex text after D_80060A00's display
-        // list): a pointer to that data, not an end pointer of the symbol.
+        // The next object can have the same type as the preceding one (battle command byte streams).
+        // Its N64 start is not the preceding host allocation's end: other host objects can live there.
+        // Resolve the new data independently, even when both objects are byte arrays. Addresses outside
+        // the image still retain their ordinary one-past interpretation below.
         s = NULL;
     }
     if (s != NULL && pointsIntoForeignTail(s, v, pointee)) {
@@ -430,7 +432,7 @@ static void* resolve(uint32_t v, int pointee) {
     for (uint32_t i = 0; i < sLazyCount; i++) {
         LazyBlock* b = &sLazy[i];
         if (v >= b->addr && v < b->addr + b->n64Ext) {
-            if (v != b->addr && !lazyFits(b, v, pointee)) {
+            if (!lazyFits(b, v, pointee)) {
                 if (AUDIT) {
                     fprintf(stderr, "[lift] pointer 0x%08X into the unnamed block at 0x%08X (type %d), read as type %d: "
                             "lifted on its own\n", v, b->addr, b->type, pointee);

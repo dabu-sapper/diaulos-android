@@ -1061,10 +1061,6 @@ typedef struct Strip400State_79 {
     Strip400Node_79 nodes[400];
 } Strip400State_79;
 
-typedef struct Radial20Node_79 { f32 unk_00; u8 unk_04; u8 pad_05[3]; f32 unk_08; f32 unk_0C; f32 unk_10; f32 unk_14; f32 unk_18; f32 unk_1C; f32 unk_20; f32 unk_24; u8 pad_28[0x20]; } Radial20Node_79;
-
-typedef struct Radial20_79 { s16 unk_000; s16 unk_002; s16 unk_004; s16 unk_006; u8 pad_008[0x40]; Radial20Node_79 unk_048[20]; } Radial20_79;
-
 typedef struct {
     f32 ordinal;
     u8 alpha;
@@ -1082,28 +1078,21 @@ typedef struct {
     s16 age;
     s16 duration;
     s16 type;
-    u8 r, g, b, a, er, eg, eb;
+    union {
+        struct { u8 r, g, b, a, er, eg, eb; };
+        struct { Color_RGBA8 color; Color_RGB8 environment_color; };
+    };
     u8 unknown_11[3];
     f32 field_14;
     f32 field_18;
-    u8 unknown_1C[0x1C];
+    Vtx *vertices;
+    u8 unknown_20[0x18];
     s32 field_38[3];
     u8 unknown_44[4];
     Fragment79RadialNode nodes[20];
 } Fragment79RadialState;
 
-typedef struct Radial20Complete_79 { s16 unk_000; s16 unk_002; s16 unk_004; s16 unk_006; s16 unk_008; u8 pad_00A[0x3E]; Radial20Node_79 unk_048[20]; } Radial20Complete_79;
-
-typedef struct {
-    s16 active, resource, age, duration, type;
-    Color_RGBA8 color;
-    Color_RGB8 environment_color;
-    u8 unknown_11[3];
-    f32 field_14, field_18;
-    Vtx *vertices;
-    u8 unknown_20[40];
-    Fragment79RadialNode nodes[20];
-} Fragment79RadialRenderState;
+typedef Fragment79RadialState Fragment79RadialRenderState;
 
 typedef struct {
     f32 x, y, z;
