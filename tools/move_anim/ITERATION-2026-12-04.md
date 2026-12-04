@@ -1,12 +1,31 @@
 # Move comparison parity checkpoint
 
-All **251/251 moves now have a passing targeted attempt**. These results combine
-versioned campaigns; they do not establish coverage of one final build. A fresh
-full sweep of all moves on the final combined source is the next verification.
+The fresh **251/251-move full sweep passes on one final combined build**.
+All 5,996 in-scope animation checkpoints meet the mean RGB limit <=6/255
+with timing alignment, and every fixture has matching seed, execution and
+recorded battle-state evidence. The worst score is Razor Wind at 5.550/255.
+The complete clips contain 10,405 checkpoints; later idle menus and post-move
+replacement presentation remain outside the agreed animation scope.
 
-Acceptance remains mean RGB difference <=6/255 after timing alignment, with
-matching battle state and complete execution/capture evidence. Raw captures are
-removed after each audit; reports, logs and failure panels remain.
+Verified game source: `c67dc439ced459d808627b606f8e8bf1dbef7eac`.
+Renderer: `547a8daebdd1e34ee692798bd2082b42a4f58a3f`.
+Frozen native SHA-256:
+`c092daa249ed2d2164b3218ba5ec354b81b1b757dd7c6833969d450bc5a90140`.
+The sweep used the default 4x MSAA Metal renderer and eight workers. It
+completed in 42.9 minutes. Reports, per-case provenance and the strict ledger
+are under `build/comparisons/final-sweep-v2`; `current-ledger` now points to
+these single-build results rather than combining historical targeted attempts.
+
+All raw captures were removed after audit: 187,290 files, 64,530,021,978 bytes
+(60.1 GiB). Reports, scores, logs, retention manifests and comparison panels
+remain. The final audit-integrity check verified every saved report hash,
+complete replay, state check, default MSAA setting and raw-capture cleanup.
+The sweep process exited successfully. Native/reference builds, comparison
+regressions, renderer arithmetic/selector tests and the independent MSAA GPU
+probe also passed. No GitHub Actions runs were triggered for the pushed branches.
+
+Historical targeted campaigns and unsuccessful experiments remain separate;
+none were used to fill gaps in this full sweep.
 
 ## Confirmed shared renderer causes
 
@@ -141,8 +160,8 @@ Unsupported sample configurations retain the ordinary renderer. The reference
 pre-battle cache was also checked against a fresh cold boot: all R/A/E/V/S/Q
 streams matched and all 612 images passed, with a maximum of 0.363/255.
 The corrected default-4x Substitute replay passed all 36 checkpoints at a maximum
-of 3.086/255, with matching final state. A second full combined sweep is required
-after this correction; the earlier stopped sweep is not full validation.
+of 3.086/255, with matching final state. The subsequent full combined sweep passed all 251 fixtures on the corrected
+build; the earlier stopped sweep remains a separate failed attempt.
 
 Guillotine passed its full 72-checkpoint replay at 4.693 with matching battle
 state. Its later KO/replacement presentation remains outside the agreed scope
