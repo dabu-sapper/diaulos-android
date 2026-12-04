@@ -2936,18 +2936,16 @@ extern u8 D_86409C24[];
 extern u8 D_86409C30[];
 extern f32 D_86409C38;
 extern u8 D_86500000[];
-extern Vtx D_8650BFC0;
-extern Vtx D_8650BFD0;
-extern Vtx D_8650BFE0;
-extern Vtx D_8650BFF0;
-extern Vtx D_8650C160[18];
+extern Vtx D_8650BFC0[14]; // PORT: one 14-vertex table (func_86500354 copies all 14); 8650BFD0..BFF0 are its vertices 1..3
+extern Vtx D_8650C0A0[12]; // PORT: declared so the lifter sizes it: D_8650C2C8's G_VTX loads 12 (splat cut it at 8650C0D0)
+extern Vtx D_8650C160[14]; // PORT: 14 vertices (G_VTX at D_8650C300); was [18], which ran into the display list at 8650C240
 extern Gfx D_8650C288[24];
 extern u8 D_8650C348[];
-extern s32 D_8650C404[];
+extern s32 D_8650C404[10]; // PORT: sized (digit texture table 0..9; D_8650C408 is [1])
 extern s32 D_8650C408;
 extern s32 D_8650C42C;
-extern s32 D_8650C434[];
-extern s32 D_8650C45C[];
+extern s32 D_8650C434[10]; // PORT: sized (badge texture table)
+extern s32 D_8650C45C[4]; // PORT: sized (one COM level per player; lifted as 1 element, [3] aliased D_8650C46C)
 extern s32 D_8650C46C;
 extern s32 D_8650C470;
 extern s32 D_8650C474;
