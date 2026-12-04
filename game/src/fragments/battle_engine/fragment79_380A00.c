@@ -3490,9 +3490,9 @@ void func_8411A3D4(ActivePokemon *arg0) {
     void *temp_v1;
 
     if ((arg0->unk_7EC & 1) == 0) {
-        D_841911E0->unk_98 =
-            *(u16 *)((u8 *)&D_84183C74 +
-                ((func_8003570C() % 3) * 2));
+        // The fainting selector is a raw byte table, unlike the neighboring
+        // lifted u16 selector arrays (17 must remain 17, not 0x1100).
+        D_841911E0->unk_98 = Port_ReadBE16((u8 *)&D_84183C74 + (func_8003570C() % 3) * 2);
         temp_v1 = arg0->animationRecords;
         arg0->unk_619 = *(u8 *)((u8 *)temp_v1 + 0x13CF);
         arg0->unk_61A = *(u8 *)((u8 *)temp_v1 + 0x13CE);
@@ -4192,7 +4192,8 @@ void BattleAnim_InitializePackedModelState(ActivePokemon *arg0) {
     arg0->unk_7E8 = 0;
     if (D_841911E0->unk_98 != 33) {
         func_84111248();
-        D_841911E0->unk_98 = *(u16 *)(D_84183AA8 + (func_8003570C() & 1) * 2);
+        // This selector table is also raw bytes; preserve the N64 halfword order.
+        D_841911E0->unk_98 = Port_ReadBE16(D_84183AA8 + (func_8003570C() & 1) * 2);
         func_8410C544(D_841911E0->camera, arg0, D_841911E0->unk_98);
     }
     model.side = func_8411E1F8(arg0);

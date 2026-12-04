@@ -1,0 +1,78 @@
+# Move comparison fixes and validation, 2026-12-04
+
+The comparison integration is `comparison/moves-2026-12-04`; fixes are on
+`fix/move-comparison-parity`. See `TRIAGE-2026-12-04.md` for the preserved initial findings.
+The reference remains ares `9408cb43d4948fc3ea6e152a307a34348df3fe04`, libultraship remains
+`257a05c4cfafeec485a4d3b25dba8cf9823a07fe`, and the USA ROM MD5 is
+`1561c75d11cedf356a8ddb1a4a5f9d5d`. No ROM data or game pictures are committed.
+
+## Changes
+
+| Initial finding | Cause and correction |
+| --- | --- |
+| 20 batches crash in battle command dispatch | A byte stream beginning at a preceding symbol's N64 end resolved to the preceding host allocation's end, which held an unrelated pointer table. Lift the new object independently, including same-type boundaries. |
+| Thundershock and Milk Drink resource crashes | A cached raw block was reused as a native pointer-bearing effect record at the same address, skipping endian conversion and relocation. Apply type compatibility checks at block starts and permit independent typed views of named byte data. |
+| Six apparent TMEM crashes | Radial-effect initialization wrote ten large states beyond a small lifted allocation, corrupting the heap. Give all readers/writers one typed ten-element pool and a consistent layout with widened vertex pointers. |
+| Wrong attack camera/pose | Species/preset membership tables had mixed byte and word declarations. Scan constant lists in original N64 halfword order. |
+| Sky instead of the fainted Pokemon | Two raw camera selector tables were read as native halfwords. The fainting table selected 4352 instead of 17, placing the eye and target together. Read both selectors in big-endian order. |
+| Substitute hangs after the Tri Attack crash is fixed | Converted geometry filled all 61,440 bytes of the special-model pool, leaving no animation buffer. Scale special-model capacity for widened host pointers; do not wait for a rejected animation request without an outstanding completion. |
+| Metronome silently exits with missing pictures | The screenshot monitor terminated an unchanged screen before the shared 6000-retrace sync timeouts could expire. Disable that early exit in comparison runs; retain process timeouts and completion checks. |
+| Animation frame zero shows the preceding menu | The request was consumed while the route clock waited at its sync point. Capture on the first route tick after that wait. |
+| Incomplete runs appear successful; charging attack sheets absent | Record capture/sync counts and timeout indices in `validation.json`, fail incomplete or asymmetric runs, and recognize `_hit` labels in contact sheets. |
+
+The existing `PORT_SPEED=max` replay now also bypasses the presentation limiter. Normal-speed behavior is unchanged.
+
+## Validation and artifacts
+
+The affected set contains **35 original multi-move batches, 140 moves, and 5,148 checkpoints**. It includes all
+28 initially crashing batches, the Metronome exit, the three noncrashing divergent batches, and the reported
+camera/black-frame routes. The broad replay uses seven parallel workers. Five original fainting/switching sequences
+are additionally replayed with the final selector correction. Per-case binary hashes identify the exact builds.
+
+Artifacts are local and ignored by git:
+
+- `build/comparisons/fixes/final-results/summary.json`: aggregate execution, capture, synchronization and event checks.
+- `build/comparisons/fixes/final-results/provenance.json`: per-case source directories, binary SHA-256 values,
+  validation records, seed counts and move-event counts.
+- `build/comparisons/fixes/final-results/report/report.md`: strict checkpoint comparisons.
+- `build/comparisons/fixes/final-results/timing-aligned-report/report.md`: separate timing search for the five original
+  camera/transition reproducers; nominal scores and offsets remain available.
+- `build/comparisons/fixes/final-results/sheets/summary.md`: contact sheets, including charging attack turns.
+- `build/comparisons/fixes/ice-punch-wide/report/report.md`: a fresh ares replay of the original Ice Punch sequence
+  with a wider trailing capture window.
+
+Original ares captures are reused only for the exact original routes, ROM, seed and reference build. Fresh paired
+single-move controls and the wider Ice Punch reference provide independent checks. The preserved original campaign
+and failed intermediate builds remain available; they are not overwritten by the final result collection.
+
+The black-frame outliers were real transition frames paired at different times: ares has Twister's transition
+48 frames later (difference about 0.7/255) and Ice Punch's 56 frames later (about 4.9/255 with the wider reference).
+They do not demonstrate a missing arena. The strict report deliberately retains these timing differences.
+After the selector correction, the original Megahorn fainting checkpoint at frame 450 improves from about 37 to
+3.3/255. Fresh Sweet Scent and Aeroblast controls improve from median differences around 13 and 16 to around 3.
+
+Heap/stack sanitizer replays cover Bind, Twister, the original Milk Drink sequence, and the original Substitute
+sequence. The final special-model fix completes Substitute's 144 checkpoints. Sanitizer runs disable leak checks,
+container annotations and global redzones because unrelated startup checks in those areas fail before battle;
+this is not a claim that those checks passed.
+
+Regression checks:
+
+```sh
+clang -std=c11 -Isrc/port src/port/data_lift.c tools/test_data_lift.c -o build/test_data_lift
+build/test_data_lift
+build-tools/bin/python -I tools/move_anim/test_campaign.py
+build-tools/bin/python -I tools/screen_diff/test_compare.py
+build-tools/bin/python -I tools/test_gen_macho_aliases.py
+cmake --build build -j 4
+git diff --check
+```
+
+The synthetic lifter fixture covers independent boundary objects, genuine image-end pointers, incompatible cached
+views and image reloads. Campaign tests cover process failure preservation, missing captures despite zero exit,
+sync-boundary capture timing, reference reuse, asymmetric timeouts and `_hit` sheets. Timing-search tests ensure
+alignment cannot borrow frames from another move or charge/attack turn and preserves nominal scores.
+
+Completion and matching seed/move-event sequences establish the tested route outcomes, not bitwise equality of all
+battle RAM. Renderer/filter differences and within-animation timing drift remain visible in the image reports.
+No GitHub workflows or open project issues were configured at the time of validation.
