@@ -6092,7 +6092,7 @@ const LiftType gLiftTypes[] = {
     { 26, 26, 3396, 1 }, // as2s[13]
     { 2, 2, 3397, 1 }, // r:struct AccuracyStageRatio@fragment79.h:598
     { 40, 40, 3398, 6 }, // r:struct BattlePanel@fragment79.h:421
-    { 32, 32, 3404, 1 }, // r:struct S1_unk_D_843C2C00_024@fragment79_3C60B0.c:785
+    { 32, 32, 3404, 1 }, // r:struct S1_unk_D_843C2C00_024@fragment79_3C60B0.c:794
     { 4, 8, 3405, 1 }, // p:r:struct Strip400State_79@fragment79.h:1042
     { 6456, 6464, 3406, 7 }, // r:struct Strip400State_79@fragment79.h:1042
     { 16, 16, 3413, 1 }, // r:struct Strip400Node_79@fragment79.h:1035
