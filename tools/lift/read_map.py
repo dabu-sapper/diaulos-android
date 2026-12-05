@@ -23,7 +23,7 @@ assign = re.compile(r"^\s+0x([0-9a-f]{8,16})\s+([A-Za-z_]\w*)\s+=\s+(.*)$")
 def image_of(section):
     if section in ("text", "text_bss") or section.startswith("audio_"):
         return "resident"
-    m = re.match(r"^(fragment\d+)(_bss|_relocations)?$", section)
+    m = re.match(r"^(fragment\d+|gb_tower_emulator)(_bss|_relocations)?$", section)
     if m:
         return m.group(1)
     m = re.match(r"^(fragment\d+_data\d*)$", section)

@@ -29,7 +29,7 @@ typedef struct Unk881024F8 {
 void func_881000B8(void);
 void func_88100C80(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *arg5);
 void func_881014E4(f32 arg0);
-void func_881015A8(u32 texture, s32 clipX, s32 clipY, s32 clipWidth, s32 clipHeight);
+void func_881015A8(u8 *texture, s32 clipX, s32 clipY, s32 clipWidth, s32 clipHeight);
 void func_88102234(void);
 void func_88102338(void);
 void func_881023CC(void);

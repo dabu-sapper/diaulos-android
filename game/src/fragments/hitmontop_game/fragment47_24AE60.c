@@ -224,8 +224,8 @@ void func_86004FDC(void *state, void *resource) {
     *(s32 *)((u8 *)state + 0x75BC) = 0;
     func_8004C8C0(0xDF);
     ptr = (u8 *)state + 0x68A0;
-    func_80071940(0, (s32)ptr);
-    func_80071A40((s32)ptr, (s16 *)D_8600D760);
+    func_80071940(NULL, ptr);
+    func_80071A40(ptr, (s16 *)D_8600D760);
     {
         void *allocation;
         allocation = MainPool_AllocState(main_pool_get_available(), 0);
@@ -324,7 +324,7 @@ void func_8600520C(s32 arg0) {
                 if (j < k) {
                     func_8003F018((s32)&((Func8600520CContext *)arg0)->nodes[i][j][k]);
                     func_8003F114((s32)&((Func8600520CContext *)arg0)->nodes[i][j][k], 0, -1,
-                                  func_80071ADC((s32)resource_file, i > 0 ? 0xC8 : 0xC7));
+                                  func_80071ADC((void *)resource_file, i > 0 ? 0xC8 : 0xC7));
                     ((Func8600520CContext *)arg0)->nodes[i][j][k].flags &= ~1;
                 }
             }
