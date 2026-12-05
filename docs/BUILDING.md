@@ -8,7 +8,7 @@ All platforms need Git, CMake 3.20 or newer, Ninja, Python 3 and Clang (with lld
 git submodule update --init --recursive
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
 cmake --build build
-./build/diaulos "<path to Pokemon Stadium 2 (USA).z64>"
+./build/diaulos
 ```
 
 Needs Clang, CMake, Ninja, Python 3 and libultraship's dependencies (SDL3, GLEW, libzip, nlohmann-json,
@@ -33,7 +33,7 @@ Then, from a PowerShell prompt in the diaulos checkout (paths with spaces are fi
 ```powershell
 git submodule update --init --recursive
 powershell -ExecutionPolicy Bypass -File tools\windows\build-diaulos-windows.ps1 -LlvmMingw "C:\tools\llvm-mingw-<date>-ucrt-x86_64"
-.\build-win-llvm\diaulos.exe "<path to Pokemon Stadium 2 (USA).z64>"
+.\build-win-llvm\diaulos.exe
 ```
 
 `-LlvmMingw` can be left out if `LLVM_MINGW` is set or llvm-mingw is at the script's default path. The script is
