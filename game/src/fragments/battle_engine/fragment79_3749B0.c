@@ -19,15 +19,15 @@ extern s32 D_841901A8;
 #line 21
 
 void func_84105120(void) {
-    u8 *c = (u8 *) (&D_84190218);
+    u8 *c = (u8 *)(&D_84190218);
 
     D_84190180 = 0;
     D_84190184 = 0;
     D_84190190 = 0;
     D_84190188 = 0;
-    *((f32 *) (((u8 *) (&D_84190078)) + 0x0)) = 1.0f;
-    *((f32 *) (((u8 *) (&D_84190078)) + 0x4)) = 1.0f;
-    *((f32 *) (((u8 *) (&D_84190078)) + 0x8)) = 1.0f;
+    *(f32 *)((u8 *)(&D_84190078) + 0x0) = 1.0f;
+    *(f32 *)((u8 *)(&D_84190078) + 0x4) = 1.0f;
+    *(f32 *)((u8 *)(&D_84190078) + 0x8) = 1.0f;
     D_841901A8 = 0;
 #line 26
     c[0] = 0xFF;
@@ -37,7 +37,7 @@ void func_84105120(void) {
     c[5] = c[4];
     c[6] = c[5];
     c[8] = c[6];
-    c[9] = c[8] & 0xFFFF; // FAKE: diff 50 without the truncation
+    c[9] = c[8] & 0xFFFF;  // FAKE: diff 50 without the truncation
     c[10] = c[9] & 0xFFFF; // FAKE: diff 50 without the truncation
     func_8410358C();
     func_8410474C();
