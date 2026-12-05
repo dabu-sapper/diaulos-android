@@ -13,10 +13,12 @@ s32 func_8004C4B0(s32);
 
 
 
-// Three adjacent halfwords used by the panel-state helpers.
-// The fragment loader clears their runtime storage.
-//@src/2CA0.c
-static F17State10C32 sState10C32;
+// PORT: C-owned "Suspended battle data will be deleted. Is this OK?" prompt (was the lifted D_82210C30..D_82210C70).
+// The decomp's file-static F17State10C32 is D_82210C32..D_82210C36 (func_8220BF68 stores to 0x82210C32..36), and the
+// panels at D_82210C44 are walked as &D_82210C30 + 0x14, past the end of the lifted block that held D_82210C30. One
+// typed owner keeps the N64 offsets the raw record accesses use. The N64 loader clears this bss on every fragment
+// load; func_8220BF68 (once per main-menu entry) clears it here.
+static Fragment17SuspendPrompt sSuspendPrompt;
 
 
 extern Fragment17SlotFrame D_8220E1D0[];
@@ -165,7 +167,7 @@ void func_8220BD00(void *arg0, s32 mode) {
 void func_8220BD90(s16 *arg0) {
     arg0[1] = 1;
     arg0[2] = 0;
-    D_82210C36 = arg0[0];
+    sSuspendPrompt.menu.selected_panel = arg0[0];
 }
 
 
@@ -222,20 +224,20 @@ s32 func_80054E10(void);
 
 void func_8220BF68(void *arg0) { // PORT: a pointer (was s32)
     u8 *panel;
-    F17State10C32 *state = &sState10C32;
     s32 index;
 
+    _bzero((s32 *)&sSuspendPrompt, sizeof(sSuspendPrompt)); // PORT: the N64 fragment loader zeroes this bss
     if (func_80054E10() != 0) {
-        D_82210C30 = 1;
+        sSuspendPrompt.menu.enabled = 1;
     } else {
-        D_82210C30 = 0;
+        sSuspendPrompt.menu.enabled = 0;
     }
-    state->state = 0;
-    state->unk_02 = 0;
-    state->unk_04 = -1;
-    D_82210C38 = -1;
+    sSuspendPrompt.menu.state = 0; // PORT: was sState10C32 (the same N64 storage)
+    sSuspendPrompt.menu.counter = 0;
+    sSuspendPrompt.menu.selected_panel = -1;
+    sSuspendPrompt.menu.result = -1;
     D_82210C40 = arg0;
-    panel = &D_82210C44;
+    panel = (u8 *)sSuspendPrompt.panels; // PORT: C-owned
     for (index = 0; index != 2; index++) {
         func_8220BD00(panel, index);
         panel += 22;
@@ -360,13 +362,13 @@ void func_8220C1C4(void *arg0) {
 }
 
 void func_8220C340(void) {
-    u8 *record = (u8 *)&D_82210C30;
+    u8 *record = (u8 *)&sSuspendPrompt;
     s32 index;
 
-    if (D_82210C30 == 0) {
+    if (sSuspendPrompt.menu.enabled == 0) {
         return;
     }
-    switch (D_82210C32) {
+    switch (sSuspendPrompt.menu.state) {
     case 1:
         func_8220C030(record);
         break;
@@ -378,7 +380,7 @@ void func_8220C340(void) {
         break;
     }
     for (index = 0; index != 2; index++) {
-        record = (u8 *)&D_82210C30 + index * 0x16;
+        record = (u8 *)&sSuspendPrompt + index * 0x16;
         switch (*(s16 *)(record + 0x16)) {
         case 1:
             func_8220BDAC(record + 0x14);
@@ -599,7 +601,7 @@ s32 func_8220CF9C(Fragment17Panel *panel, s32 arg1) {
         func_8004D19C(position.x + 0x43, position.y + 0x28, func_8004C990(0x11D, 0), 0, 0);
     }
     if (arg1 != 0) {
-        Ui_DrawAnimatedTextureMarker(position.x + 0x3C, position.y + D_82210C3A * 0x16 + 0xB5);
+        Ui_DrawAnimatedTextureMarker(position.x + 0x3C, position.y + sSuspendPrompt.menu.selection * 0x16 + 0xB5);
     }
     func_800498C4();
     func_800496A4(8, 0);
@@ -609,7 +611,7 @@ s32 func_8220CF9C(Fragment17Panel *panel, s32 arg1) {
     func_800495F8(position.x + 0x36, position.y + 0x92, 0, func_8004C874(0x17, 0x23));
     func_800495F8(position.x + panel->pair_06.x / 2, position.y + 0x105, 1, func_8004C874(0x17, 0x27));
     for (i = 0; i != 3; i++) {
-        if (i == D_82210C3A) {
+        if (i == sSuspendPrompt.menu.selection) {
             func_8004972C(0xFF, 0xFF, 0, 0xFF);
         } else {
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
@@ -643,7 +645,7 @@ extern s32 func_800499EC(void);
 
 
 s32 func_8220D3C4(Fragment17Panel *panel, s32 arg1) {
-    s16 *D_82210C3C_ptr = &D_82210C3C;
+    s16 *D_82210C3C_ptr = &sSuspendPrompt.menu.secondary_selection;
     Vec2s position;
     s16 *var_s1;
     s32 var_s0;
@@ -652,7 +654,7 @@ s32 func_8220D3C4(Fragment17Panel *panel, s32 arg1) {
     position.x = panel->pair_0A.x + panel->pair_12.x;
     position.y = panel->pair_0A.y + panel->pair_12.y;
     if (arg1 != 0) {
-        Ui_DrawAnimatedTextureMarker(position.x + 0xC0, position.y + D_82210C3C * 0x1B + 0x4E);
+        Ui_DrawAnimatedTextureMarker(position.x + 0xC0, position.y + sSuspendPrompt.menu.secondary_selection * 0x1B + 0x4E);
     }
     func_800498C4();
     func_800496A4(8, 0);
@@ -678,8 +680,8 @@ s32 func_8220D3C4(Fragment17Panel *panel, s32 arg1) {
 void func_8220D560(void) {
     s32 i;
     s32 selected;
-    s16 *state = &D_82210C30;
-    s16 *mode = &D_82210C36;
+    s16 *state = &sSuspendPrompt.menu.enabled;
+    s16 *mode = &sSuspendPrompt.menu.selected_panel;
 
     if (*state != 0) {
         for (i = 0; i < 2; i++) {
@@ -704,29 +706,28 @@ void func_8220D560(void) {
 
 
 s32 func_8220D630(void) {
-    F17State10C32 *state = &sState10C32;
-    if ((D_82210C30 != 0) && (D_82210C32 == 0)) {
-        state->state = 1;
-        state->unk_02 = 0;
-        D_82210C38 = -1;
+    if ((sSuspendPrompt.menu.enabled != 0) && (sSuspendPrompt.menu.state == 0)) {
+        sSuspendPrompt.menu.state = 1; // PORT: was sState10C32 (the same N64 storage)
+        sSuspendPrompt.menu.counter = 0;
+        sSuspendPrompt.menu.result = -1;
     }
     return 0;
 }
 /* mkdraft:func_8220D630 end */
 
-s32 func_8220D670(void) { s32 result = D_82210C38; return result; }
+s32 func_8220D670(void) { s32 result = sSuspendPrompt.menu.result; return result; }
 
 s32 func_8220D67C(void) {
     s32 result = 0;
-    if (D_82210C30 != 0) {
-        if (D_82210C32 != 0) result = 1;
+    if (sSuspendPrompt.menu.enabled != 0) {
+        if (sSuspendPrompt.menu.state != 0) result = 1;
     }
     return result;
 }
 
 s32 func_8220D6AC(void) {
     s32 result = 0;
-    if ((D_82210C30 != 0) && ((D_82210C32 == 2) || (D_82210C32 == 3))) {
+    if ((sSuspendPrompt.menu.enabled != 0) && ((sSuspendPrompt.menu.state == 2) || (sSuspendPrompt.menu.state == 3))) {
         result = 1;
     }
     return result;

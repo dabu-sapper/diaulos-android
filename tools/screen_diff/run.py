@@ -26,6 +26,9 @@ The route (tools/screen_diff/routes/*.route) is a list of tokens, counted in VI 
 and header lines:
   @sram <file>         start from this Stadium 2 SRAM (32 KiB, N64 byte order; relative to the route file or $DIAULOS_SAVES);
                        default: a blank save on both sides
+  @flash <file>        start the port from this flash image (128 KiB, the port's own diaulos.flash, host byte order;
+                       relative to the route file or $DIAULOS_SAVES). Port only: its records are host order, so ares
+                       gets no copy (run with --port-only)
   @save <edit>...      start from a flash save with the progress record edited by tools/save_editor.py (the debug
                        Back Up Editor's fields): ROUND:PRESET (round1:rival) or ROUND.FIELD=VALUE (round1.pokecup=15);
                        both sides get the same save (ares through ARES_REF_FLASH)
@@ -85,7 +88,7 @@ BUTTONS = {"A": 0x8000, "B": 0x4000, "Z": 0x2000, "START": 0x1000, "UP": 0x0800,
 
 def parse_route(path):
     """-> dict(presses=[(frame, spec, hold)], shots=[(frame, label)], end, sram, gb, window)"""
-    r = dict(presses=[], shots=[], sram=None, gb=None, gbsav=None, gb2=None, gbsav2=None, window=(12, 120), ares_delay=0, boot_offset=-165, rng=None, save=None, syncs=[], moves=[None, None], fixture={}, hit=False, sticks=[])
+    r = dict(presses=[], shots=[], sram=None, flash=None, gb=None, gbsav=None, gb2=None, gbsav2=None, window=(12, 120), ares_delay=0, boot_offset=-165, rng=None, save=None, syncs=[], moves=[None, None], fixture={}, hit=False, sticks=[])
     frame = 0
     with open(path, encoding="utf-8") as f:
         lines = f.readlines()
@@ -101,6 +104,11 @@ def parse_route(path):
                 if os.environ.get("DIAULOS_SAVES"):
                     cand.insert(0, os.path.join(os.environ["DIAULOS_SAVES"], val))
                 r["sram"] = next((c for c in cand if os.path.exists(c)), cand[-1])
+            elif key == "flash":
+                cand = [os.path.join(os.path.dirname(os.path.abspath(path)), val)]
+                if os.environ.get("DIAULOS_SAVES"):
+                    cand.insert(0, os.path.join(os.environ["DIAULOS_SAVES"], val))
+                r["flash"] = next((c for c in cand if os.path.exists(c)), cand[-1])
             elif key == "save":
                 r["save"] = val.split()
             elif key in ("gb", "gb2"):
@@ -207,10 +215,10 @@ def clean_dir(d):
     os.makedirs(d)
 
 
-def make_save(tokens, path, order):
+def make_save(tokens, path, order, base=None):
     """@save tokens -> tools/save_editor.py arguments: ROUND:PRESET or ROUND.FIELD=VALUE"""
     args = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "save_editor.py"), path,
-            "--order", order]
+            "--order", order] + (["--base", base] if base else [])
     for t in tokens:
         args += ["--set", t] if "=" in t else ["--preset", t]
     subprocess.run(args, check=True)
@@ -258,8 +266,10 @@ def run_port(r, out, extra_env):
     flash = os.path.join(out, "port.flash")
     if os.path.exists(flash):
         os.remove(flash)
+    if r["flash"]:
+        shutil.copyfile(r["flash"], flash)
     if r["save"]:
-        make_save(r["save"], flash, "port")
+        make_save(r["save"], flash, "port", base=flash if r["flash"] else None)
     env = dict(os.environ, PORT_REPLAY=rec, PORT_STOP_AT=str(r["end"]), PORT_SCREENSHOT_DIR=shots,
                PORT_SHOT_AT=",".join(str(f) for f, _ in r["port_shots"]), PORT_SPEED="max", PORT_HIDDEN_WINDOW="1",
                PORT_SCREENSHOT_NOSTOP="1",  # A shared sync timeout can legitimately wait 6000 retraces.

@@ -291,6 +291,15 @@ typedef struct Fragment17MenuPrefix {
     s16 secondary_selection;
 } Fragment17MenuPrefix;
 
+// The main menu's suspended-battle prompt (N64 0x82210C30, bss). Keeps the N64 offsets: func_8220C340 and
+// func_8220D560 walk the panels as raw record + 0x14 + i * 0x16.
+typedef struct Fragment17SuspendPrompt {
+    /* 0x00 */ Fragment17MenuPrefix menu;
+    /* 0x0E */ s16 pad_0E;
+    /* 0x10 */ u8 pad_10[4]; // D_82210C40 on the N64; C-owned on its own (a host pointer)
+    /* 0x14 */ Fragment17Panel panels[2];
+} Fragment17SuspendPrompt; // 0x40
+
 /* Function prototypes */
 s32 func_82200020(s32 arg0, void *arg1);
 s32 func_822000F0(s32 arg0, void *arg1);
