@@ -156,7 +156,9 @@ void func_8410AA18(void *arg0, s32 arg1, u8 *arg2) { // PORT: arg2 is the battle
     S1_MemoryBlock *temp_v0_2;
 
     D_841910D8 = arg1;
-    temp_v0 = main_pool_alloc(0x10, 0);
+    // PORT: a GfxImage is 0x18 bytes on the host (0x10 on the N64). With 0x10 its depth_p went over the next pool
+    // block's header (prev = NULL), and freeing the display list buffers at the battle's end ran off the pool's chain.
+    temp_v0 = main_pool_alloc(sizeof(GfxImage), 0);
     sp30 = temp_v0;
     // PORT: the stage context's first image's depth image's pixels (read at N64 offsets 0x18, 0xC, 8)
     GfxImage_Initialize(temp_v0, 0, 2, 0x20, 0x20, (uintptr_t)((GfxImage *)((GfxImage *)((StageContextRecord *)arg0)->images[0])->depth_p)->img_p);
