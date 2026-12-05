@@ -2850,7 +2850,7 @@ extern s32 D_86306FB8[][2];
 extern Gfx D_86307020[];
 extern u8 D_863070F0[];
 extern f32 D_86307190[][2];
-extern u8 D_863071F0[];
+extern f32 D_863071F0[][2]; // PORT: Barrier Ball wall corner points (x, y); f32 so they lift as host-order words
 extern s32 D_863072B4;
 extern s32 D_863072E8;
 extern u8 D_863072EC[4][3];
