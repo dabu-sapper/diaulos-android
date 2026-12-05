@@ -157,6 +157,19 @@ static const LiftPart* findPart(uint32_t addr) {
     return NULL;
 }
 
+static int isBound(uint32_t addr) {
+    uint32_t lo = 0, hi = gLiftBoundCount;
+    while (lo < hi) {
+        uint32_t mid = (lo + hi) / 2;
+        if (gLiftBounds[mid] < addr) {
+            lo = mid + 1;
+        } else {
+            hi = mid;
+        }
+    }
+    return lo < gLiftBoundCount && gLiftBounds[lo] == addr;
+}
+
 static uint32_t nextBound(uint32_t addr) {
     uint32_t lo = 0, hi = gLiftBoundCount;
     while (lo < hi) {
@@ -401,10 +414,18 @@ static void* resolve(uint32_t v, int pointee) {
         return hostData;
     }
     const LiftSym* s = findSym(v);
-    if (s != NULL && v == s->addr + s->n64Ext && v != s->addr && pointee != s->type && findPart(v) != NULL &&
-        nextBound(v) > v) {
-        // One past a symbol, where unnamed data of another type starts (the Pokédex text after D_80060A00's display
-        // list): a pointer to that data, not an end pointer of the symbol.
+    if (s != NULL && v == s->addr + s->n64Ext && v != s->addr && (pointee != s->type || isBound(v)) &&
+        findPart(v) != NULL && nextBound(v) > v) {
+        // One past a symbol, where other data starts: a pointer to that data, not an end pointer of the symbol. Either
+        // unnamed data of another type (the Pokédex text after D_80060A00's display list), or data with a decomp label
+        // of its own, whatever its type: the battle script table D_84185C3C starts with D_84185510, the script of
+        // every plain-hit move, right after D_84185258 (read as that table's end, the move ran the table's own
+        // pointer bytes as commands and crashed). An audit (PORT_LIFT_AUDIT) found ten such pointers, each one the
+        // start of the labelled data (a sine table, a string table's first string, AI and menu tables).
+        if (AUDIT) {
+            fprintf(stderr, "[lift] audit: pointer 0x%08X after the symbol at 0x%08X: the data there, not its end\n",
+                    v, s->addr);
+        }
         s = NULL;
     }
     if (s != NULL && pointsIntoForeignTail(s, v, pointee)) {

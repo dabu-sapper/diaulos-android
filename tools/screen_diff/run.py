@@ -260,9 +260,7 @@ def run_port(r, out, extra_env):
             env["PORT_XCHECK_MOVES%d" % (side + 1)] = moves
     env.update(extra_env)
     binary = os.path.abspath(os.environ.get("PORT_BIN", os.path.join(ROOT, "build", "diaulos")))
-    with open(os.path.join(out, "port.log"), "w") as log:
-        subprocess.run([binary, os.environ["ROM"]], cwd=os.path.dirname(binary), env=env, stdout=log,
-                       stderr=subprocess.STDOUT, timeout=int(os.environ.get("SCREEN_DIFF_TIMEOUT", "3600")))
+    hung = wait_port([binary, os.environ["ROM"]], os.path.dirname(binary), env, os.path.join(out, "port.log"))
     got = sorted(int(f[5:-4]) for f in os.listdir(shots) if f.startswith("stop_") and f.endswith(".ppm"))
     missing = []
     for f, label in r["port_shots"]:
@@ -277,6 +275,8 @@ def run_port(r, out, extra_env):
         if l.startswith("*** crash"):  # ([freeze] lines only say a screen stood still, e.g. a menu waiting)
             print("port:", l.strip())
             break
+    if hung:
+        print("port:", hung)
     if missing:
         print("port: no picture for", " ".join(missing))
 
@@ -291,6 +291,41 @@ def gb_board(rom):
     if 0x19 <= kind <= 0x1E:
         return "MBC5"
     return "MBC1"
+
+
+def wait_port(cmd, cwd, env, log_path):
+    """Runs the port until it exits. A port whose picture has not changed for SCREEN_DIFF_PORT_HANG retraces (default
+    30000: longer than any sync point waits, a few seconds at PORT_SPEED=max) is hung (e.g. a game thread waiting for a
+    message that never comes): it is stopped and "*** hang ..." is added to port.log, so the pictures it took before are
+    still kept. Returns that line, or None. SCREEN_DIFF_TIMEOUT (seconds, default 3600) stops it in any case."""
+    import re, time
+    limit = int(os.environ.get("SCREEN_DIFF_PORT_HANG", "30000"))
+    deadline = time.time() + int(os.environ.get("SCREEN_DIFF_TIMEOUT", "3600"))
+    freeze = re.compile(rb"^\[freeze\] frame (\d+): (?:picture unchanged|no new picture) since frame (\d+)", re.M)
+    hung = None
+    with open(log_path, "wb") as log:
+        p = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=log, stderr=subprocess.STDOUT)
+        pos = 0
+        while p.poll() is None:
+            time.sleep(1)
+            with open(log_path, "rb") as f:
+                f.seek(pos)
+                chunk = f.read()
+            pos += chunk.rfind(b"\n") + 1  # whole lines only
+            for m in freeze.finditer(chunk[:chunk.rfind(b"\n") + 1]):
+                if int(m.group(1)) - int(m.group(2)) >= limit:
+                    hung = "*** hang (run.py): picture unchanged since frame %s, stopped at frame %s" % (
+                        m.group(2).decode(), m.group(1).decode())
+            if hung is None and time.time() > deadline:
+                hung = "*** hang (run.py): still running after SCREEN_DIFF_TIMEOUT"
+            if hung:
+                p.kill()
+                p.wait()
+                break
+    if hung:
+        with open(log_path, "a") as log:
+            log.write(hung + "\n")
+    return hung
 
 
 def run_ares(r, out):

@@ -51,6 +51,14 @@
 .set SYM(fragment13_ROM_START), 0xEE080
 .globl SYM(fragment14_ROM_START)
 .set SYM(fragment14_ROM_START), 0xF8190
+.globl SYM(D_81500000)
+.set SYM(D_81500000), 0x81500000
+.globl SYM(D_81509440)
+.set SYM(D_81509440), 0x81509440
+.globl SYM(D_81509674)
+.set SYM(D_81509674), 0x81509674
+.globl SYM(D_815097B0)
+.set SYM(D_815097B0), 0x815097B0
 .globl SYM(D_B0000800)
 .set SYM(D_B0000800), 0xB0000800
 .globl SYM(fragment15_ROM_START)
@@ -329,12 +337,6 @@
 .set SYM(D_15877A0), 0x15877A0
 .globl SYM(D_15B9B60)
 .set SYM(D_15B9B60), 0x15B9B60
-.globl SYM(D_1600010)
-.set SYM(D_1600010), 0x1600010
-.globl SYM(D_1600630)
-.set SYM(D_1600630), 0x1600630
-.globl SYM(D_16061C0)
-.set SYM(D_16061C0), 0x16061C0
 #if defined(__linux__)
 .section .note.GNU-stack,"",@progbits
 #endif
