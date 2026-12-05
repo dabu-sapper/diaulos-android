@@ -339,6 +339,7 @@ void func_8003A4CC(S1_GraphNode *arg0) {
     S1_unk_D_86002F34_00C_060 *temp_s1 = &arg->unk_60;
     S1_unk_D_86002F34_00C_024 *sp48 = &arg->unk_24;
     S1_unk_D_86002F34_00C_018 *temp_s0 = &arg->unk_18;
+    Port_XcheckCamera(3, &sp48->fovy, &temp_s1->eye.x, &temp_s1->at.x);
 
     temp_s0->vp = Gfx_AllocDisplayList(sizeof(Vp) * 1);
     temp_s2->mtx = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
@@ -430,6 +431,11 @@ void Geo_NodeOrtho(void *root) {
 }
 
 void Geo_NodePerspective(void *root) {
+    extern void Port_XcheckMatrices(const u32*, const u32*);
+    if (D_80094908 != NULL) {
+        S1_unk_D_86002F34_00C *camera = D_80094908;
+        Port_XcheckMatrices((const u32*)camera->unk_24.mtx, (const u32*)camera->unk_60.p_mtxf);
+    }
     if (D_80094914 == NULL && ((S1_GraphNode *)root)->unk_0C != NULL) {
         gSPLookAt(D_800D0510++, PORT_PHYS((((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.lookat)));
         gSPPerspNormalize(D_800D0510++, ((S1_unk_D_86002F34_00C *)D_80094908)->unk_24.perspNorm);
@@ -769,6 +775,8 @@ void Geo_NodeModelPart(void *root) {
     MtxF matrix;
     S1_Color_RGBA8_u32 reset_color;
     S1_unk_D_86002F58_004_000 *node = (S1_unk_D_86002F58_004_000 *)root;
+    Port_XcheckModel(node->modelId, node->unk_000.unk_02, node->unk_040.unk_08,
+                     &node->unk_01E.x, &node->unk_024.x, &node->unk_030.x);
     if (node->animType == ((ModelFrame *)D_80094910)->unk_18 /* PORT: typed (was N64 offset 0x18) */ || node->animType == 10) {
         node->anchorCount = 0;
         func_8003E7B0((S1_unk_D_86002F58_004_000_040_raw *)&node->unk_040, D_80094904, (node->unk_000.unk_02 & 0x20) != 0);

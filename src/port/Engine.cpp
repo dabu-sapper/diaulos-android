@@ -68,6 +68,7 @@ using Fast::gPortScreenBgra;
 using Fast::gPortScreenW;
 using Fast::gPortScreenH;
 extern bool gPortDrawLog;
+extern uint64_t gPortDrawLogSerial;
 extern "C" void Port_RequestCapture(uint64_t frame) { sCaptureFrame = frame; }
 extern "C" uint64_t Port_RouteTick(void); // os_devices.cpp
 namespace {
@@ -742,9 +743,16 @@ bool RunFrameWith(void* gfxCommands, const void* mtxReplacements, bool subFrame,
         int64_t period = 0, vblank = 0;
         if (Port_DisplayVblank(&period, &vblank) && period > 1000000) targetFps = (int)(1e9 / period) + 8;
     }
+    // The lockstep replay already scales retraces and timers. Its explicitly
+    // requested speed must also bypass the presentation limiter.
+    const double speed = Port_Speed();
+    if (speed > 1.0) targetFps = (int)std::min(1000000.0, targetFps * speed);
     sWindow->SetTargetFps(targetFps);
     static const bool drawLog = getenv("PORT_DRAWLOG") != nullptr;
     gPortDrawLog = sCaptureFrame != 0 && drawLog; // debug: list the draw states of the captured frame
+    if (gPortDrawLog) ++gPortDrawLogSerial;
+    if (gPortDrawLog) fprintf(stderr, "[draw-frame] route=%llu vi=%llu\n",
+                             (unsigned long long)Port_RouteTick(), (unsigned long long)Port_ViTick());
     static const bool tracePacing = getenv("PORT_TRACE_PACING") != nullptr;
     auto drawStart = std::chrono::steady_clock::now();
     Port_BeforePresent();

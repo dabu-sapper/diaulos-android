@@ -751,8 +751,7 @@ typedef struct {
     u32 name;
     f32 value;
     u16 maximum;
-    u8 unk_0A;
-    u8 status;
+    u16 status; // PORT: the whole u16 (was u8 unk_0A + u8 status, its big-endian low byte: always 0 on the host)
     u16 dvs;
     u8 level;
     u8 species;
@@ -1061,10 +1060,6 @@ typedef struct Strip400State_79 {
     Strip400Node_79 nodes[400];
 } Strip400State_79;
 
-typedef struct Radial20Node_79 { f32 unk_00; u8 unk_04; u8 pad_05[3]; f32 unk_08; f32 unk_0C; f32 unk_10; f32 unk_14; f32 unk_18; f32 unk_1C; f32 unk_20; f32 unk_24; u8 pad_28[0x20]; } Radial20Node_79;
-
-typedef struct Radial20_79 { s16 unk_000; s16 unk_002; s16 unk_004; s16 unk_006; u8 pad_008[0x40]; Radial20Node_79 unk_048[20]; } Radial20_79;
-
 typedef struct {
     f32 ordinal;
     u8 alpha;
@@ -1082,28 +1077,21 @@ typedef struct {
     s16 age;
     s16 duration;
     s16 type;
-    u8 r, g, b, a, er, eg, eb;
+    union {
+        struct { u8 r, g, b, a, er, eg, eb; };
+        struct { Color_RGBA8 color; Color_RGB8 environment_color; };
+    };
     u8 unknown_11[3];
     f32 field_14;
     f32 field_18;
-    u8 unknown_1C[0x1C];
+    Vtx *vertices;
+    u8 unknown_20[0x18];
     s32 field_38[3];
     u8 unknown_44[4];
     Fragment79RadialNode nodes[20];
 } Fragment79RadialState;
 
-typedef struct Radial20Complete_79 { s16 unk_000; s16 unk_002; s16 unk_004; s16 unk_006; s16 unk_008; u8 pad_00A[0x3E]; Radial20Node_79 unk_048[20]; } Radial20Complete_79;
-
-typedef struct {
-    s16 active, resource, age, duration, type;
-    Color_RGBA8 color;
-    Color_RGB8 environment_color;
-    u8 unknown_11[3];
-    f32 field_14, field_18;
-    Vtx *vertices;
-    u8 unknown_20[40];
-    Fragment79RadialNode nodes[20];
-} Fragment79RadialRenderState;
+typedef Fragment79RadialState Fragment79RadialRenderState;
 
 typedef struct {
     f32 x, y, z;
@@ -2371,7 +2359,7 @@ void BattleAnim_CalcVectorAtToDm(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32
 void BattleAnim_CalcVectorAtToDm2(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* arg4, f32* arg5);
 void BattleAnim_ResetSharedEffectMatrix(void);
 void BattleAnim_StartEffect34TerrainGrid_Init(void);
-void func_84156C40(void);
+s32 func_84156C40(void);
 void func_84156C60(void);
 void func_84156CB4(void);
 s32 func_84156CBC(void);
@@ -2381,10 +2369,10 @@ void func_84156E58(void);
 s32 func_84156E8C(void);
 void func_84156EFC(void);
 void func_84156F50(void);
-void func_84156FC8(void);
+s32 func_84156FC8(void);
 void func_84156FE8(void);
 void func_8415703C(void);
-void func_841570B4(void);
+s32 func_841570B4(void);
 void func_841570D4(void);
 void BattleAnim_StartEffect7TexturedRibbonSheet_Emit(void);
 void BattleAnim_StartEffect7TexturedRibbonSheet_Init(void);
@@ -2395,10 +2383,10 @@ void BattleAnim_StartEffect33Radial20_Init(void);
 s32 BattleAnim_StartEffect33Radial20_Update(void);
 void BattleAnim_StartEffect33Radial20_Draw(void);
 void BattleAnim_EndEffect32Radial20_Init(void);
-void func_841576CC(void);
+s32 func_841576CC(void);
 void BattleAnim_EndEffect32Radial20_Draw(void);
 void BattleAnim_EndEffect33Radial20_Init(void);
-void func_841577B8(void);
+s32 func_841577B8(void);
 void BattleAnim_EndEffect33Radial20_Draw(void);
 void BattleAnim_StartEffect98Radial20_EmitVariantD(void);
 void BattleAnim_StartEffect98Radial20_Init(void);
@@ -2411,13 +2399,13 @@ void BattleAnim_StartEffect57Trail50_Init(void);
 s32 BattleAnim_StartEffect57Trail50_Update(void);
 void func_84157E58(void);
 void BattleAnim_StartEffect42Trail40_Init(void);
-void BattleAnim_StartEffect42Trail40_Update(void);
+s32 BattleAnim_StartEffect42Trail40_Update(void);
 void BattleAnim_StartEffect42Trail40_Draw(void);
 void BattleAnim_StartEffect43Trail40Variant_Init(void);
-void BattleAnim_StartEffect43Trail40Variant_Update(void);
+s32 BattleAnim_StartEffect43Trail40Variant_Update(void);
 void BattleAnim_StartEffect43Trail40Variant_Draw(void);
 void BattleAnim_StartEffect44Trail40GridAlt_Init(void);
-void BattleAnim_StartEffect44Trail40GridAlt_Update(void);
+s32 BattleAnim_StartEffect44Trail40GridAlt_Update(void);
 void BattleAnim_StartEffect44Trail40GridAlt_Draw(void);
 void BattleAnim_StartEffect45FourStreamTrail_Init(void);
 s32 func_841580C8(void);
@@ -2434,7 +2422,7 @@ s32 BattleAnim_StartEffect78Radial20_Update(void);
 void BattleAnim_StartEffect78Radial20_Draw(void);
 void BattleAnim_StartEffect26DoubleTextureTrail_Emit(void);
 void BattleAnim_StartEffect26DoubleTextureTrail_Init(void);
-void BattleAnim_StartEffect26DoubleTextureTrail_Update(void);
+s32 BattleAnim_StartEffect26DoubleTextureTrail_Update(void);
 void BattleAnim_StartEffect26DoubleTextureTrail_Draw(void);
 void BattleAnim_StartEffect47SixSlotTrail_Emit(void);
 void BattleAnim_StartEffect47SixSlotTrail_Init(void);
@@ -2442,25 +2430,25 @@ s32 BattleAnim_StartEffect47SixSlotTrail_Update(void);
 void BattleAnim_StartEffect47SixSlotTrail_Draw(void);
 void BattleAnim_StartEffect4DoubleTextureTrail_Emit(void);
 void BattleAnim_StartEffect4DoubleTextureTrail_Init(void);
-void BattleAnim_StartEffect4DoubleTextureTrail_Update(void);
+s32 BattleAnim_StartEffect4DoubleTextureTrail_Update(void);
 void BattleAnim_StartEffect4DoubleTextureTrail_Draw(void);
 void BattleAnim_StartEffect77DoubleTextureTrail_Emit(void);
 void BattleAnim_StartEffect77DoubleTextureTrail_Init(void);
-void BattleAnim_StartEffect77DoubleTextureTrail_Update(void);
+s32 BattleAnim_StartEffect77DoubleTextureTrail_Update(void);
 void BattleAnim_StartEffect77DoubleTextureTrail_Draw(void);
 void BattleAnim_StartEffect70DoubleTextureTrail_Emit(void);
 void BattleAnim_StartEffect70DoubleTextureTrail_Init(void);
-void BattleAnim_StartEffect70DoubleTextureTrail_Update(void);
+s32 BattleAnim_StartEffect70DoubleTextureTrail_Update(void);
 void BattleAnim_StartEffect70DoubleTextureTrail_Draw(void);
 void BattleAnim_StartEffect39CombinedTrail_EmitDoubleTexture(void);
 void BattleAnim_StartEffect39CombinedTrail_EmitSixSlot(void);
 void BattleAnim_StartEffect39CombinedTrail_Init(void);
-void BattleAnim_StartEffect39CombinedTrail_Update(void);
+s32 BattleAnim_StartEffect39CombinedTrail_Update(void);
 void BattleAnim_StartEffect39CombinedTrail_Draw(void);
 void BattleAnim_BuildTerrainCameraBounds(void *output);
 s32 func_8415A364(void);
 void BattleAnim_SetTerrainGridPointValue(u8 value);
-void BattleAnim_UpdateTerrainGrid(void);
+s32 BattleAnim_UpdateTerrainGrid(void);
 Gfx * func_8415ADE0(Gfx *gfx);
 void Strip400_Initialize(f32 x, f32 y, f32 z, f32 scale, u8 r, u8 g, u8 b, u8 er, u8 eg, u8 eb);
 f32 func_8415BCD8(void);

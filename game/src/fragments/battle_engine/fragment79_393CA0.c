@@ -373,6 +373,7 @@ void Battle_LoadMoveCommandStream(u8 move_id) {
     u8 *destination;
     u8 slot_move;
     s32 i;
+    Port_XcheckMoveCommand(move_id);
     D_841951BF = move_id;
     D_841951C0 = 0;
     D_841951C1 = func_80062D98(D_841951BF);

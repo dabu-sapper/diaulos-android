@@ -1186,9 +1186,8 @@ extern void *func_8004C8A0();
 // appends a display-list pair for the row before the text is drawn. The two
 // "%s%s" objects are block-scope statics because the function's own rodata must
 // sit right after D_8160C0F0: that is where the assembly stub carried them
-// (0x8160C110 and 0x8160C118). The externs above use empty parameter lists so
-// their types stay compatible with the prototyped declarations these same
-// callees carry further down this file (func_80049148 is variadic in use).
+// (0x8160C110 and 0x8160C118). The font declarations use their full variadic
+// prototypes so Apple Silicon passes the format arguments on the stack.
 
 
 void func_816078C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {

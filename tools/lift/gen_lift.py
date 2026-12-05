@@ -34,6 +34,16 @@ DECLARED_ONLY = {
     'D_8A11FC18',  # the Pokédex preview frame's image header, then Red's habitat encounter records (sRedEncounters)
 }
 
+# One N64 scratch region is reused by many effect layouts. Its named TrailPool
+# declaration covers only 0x1B00 bytes; grid effects and the reset routine use
+# the full 0x5C90-byte region. Reserve room for host pointer/alignment expansion
+# without changing the symbol's N64 extent or aliases into neighbouring data.
+STORAGE_CAPACITY = {'D_8419F070': 0x5C90 * 2}
+
+
+def storage_capacity(symbol, host_size):
+    return max(host_size, STORAGE_CAPACITY.get(symbol, 0), 1)
+
 
 def text_addrs():
     """N64 addresses of the game's strings (the addr column of translations/ai.csv: link addresses only, no ROM data)."""
@@ -599,7 +609,7 @@ def main():
         for sy in syms:
             if 'in_block' in sy:  # storage inside an earlier neighbour's block (an alias, lift_aliases.ld)
                 w('extern unsigned char %s[];\n' % sy['name']); continue
-            w('LIFT_STORAGE(%s, %d);\n' % (sy['name'], max(sy['hostsize'], 1)))
+            w('LIFT_STORAGE(%s, %d);\n' % (sy['name'], storage_capacity(sy['name'], sy['hostsize'])))
         w('\nconst LiftType gLiftTypes[] = {\n')
         opi = 0; allops = []
         for key, n64s, hs, n64a, ops in g.tab:
