@@ -168,8 +168,10 @@ void BattleAnim_StartEffect34TerrainGrid_Init(void) {
     BattleAnim_InitializeTerrainGrid(-1, 0, 0x4650);
 }
 
-void func_84156C40(void) {
-    BattleAnim_UpdateTerrainGrid();
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 func_84156C40(void) {
+    return BattleAnim_UpdateTerrainGrid();
 }
 
 extern Gfx *D_800D0510; // PORT: the display list head (was s32)
@@ -248,8 +250,10 @@ void func_84156F50(void) {
 }
 
 // PORT: Strip400_Update is declared in fragment79.h
-void func_84156FC8(void) {
-    Strip400_Update(0);
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 func_84156FC8(void) {
+    return Strip400_Update(0);
 }
 
 // PORT: Strip400_Draw is declared in fragment79.h
@@ -270,8 +274,10 @@ void func_8415703C(void) {
     Strip400_Initialize(sp34.x, sp34.y, sp34.z, sp30, 0x64, 0xC8, 0xFF, 0, 0x64, 0xC8);
 }
 
-void func_841570B4(void) {
-    Strip400_Update(1);
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 func_841570B4(void) {
+    return Strip400_Update(1);
 }
 
 void func_841570D4(void) {
@@ -394,8 +400,10 @@ void BattleAnim_EndEffect32Radial20_Init(void) {
     Strip400_Initialize(sp34.x, sp34.y, sp34.z, sp30, 0xFF, 0xFF, 0xFF, 0x64, 0x96, 0x96);
 }
 
-void func_841576CC(void) {
-    Strip400_Update(0);
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 func_841576CC(void) {
+    return Strip400_Update(0);
 }
 
 void BattleAnim_EndEffect32Radial20_Draw(void) {
@@ -415,8 +423,10 @@ void BattleAnim_EndEffect33Radial20_Init(void) {
     Strip400_Initialize(sp34.x, sp34.y, sp34.z, sp30, 0xFF, 0xFF, 0x64, 0x96, 0x96, 0);
 }
 
-void func_841577B8(void) {
-    Strip400_Update(0);
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 func_841577B8(void) {
+    return Strip400_Update(0);
 }
 
 void BattleAnim_EndEffect33Radial20_Draw(void) {
@@ -562,8 +572,10 @@ void BattleAnim_StartEffect42Trail40_Init(void) {
 }
 
 // PORT: RippleGrid16_Update is declared in fragment79.h
-void BattleAnim_StartEffect42Trail40_Update(void) {
-    RippleGrid16_Update();
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 BattleAnim_StartEffect42Trail40_Update(void) {
+    return RippleGrid16_Update();
 }
 
 // PORT: RippleGrid16_Draw is declared in fragment79.h
@@ -580,8 +592,10 @@ void BattleAnim_StartEffect43Trail40Variant_Init(void) {
 }
 
 // PORT: PhaseGrid16_Update is declared in fragment79.h
-void BattleAnim_StartEffect43Trail40Variant_Update(void) {
-    PhaseGrid16_Update();
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 BattleAnim_StartEffect43Trail40Variant_Update(void) {
+    return PhaseGrid16_Update();
 }
 
 // PORT: PhaseGrid16_Draw is declared in fragment79.h
@@ -599,8 +613,10 @@ void BattleAnim_StartEffect44Trail40GridAlt_Init(void) {
 }
 
 // PORT: FlatGrid16_Update is declared in fragment79.h
-void BattleAnim_StartEffect44Trail40GridAlt_Update(void) {
-    FlatGrid16_Update();
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 BattleAnim_StartEffect44Trail40GridAlt_Update(void) {
+    return FlatGrid16_Update();
 }
 
 // PORT: FlatGrid16_Draw is declared in fragment79.h
@@ -841,8 +857,10 @@ void BattleAnim_StartEffect26DoubleTextureTrail_Init(void) {
 }
 
 // PORT: DoubleTextureTrail_UpdateAll is declared in fragment79.h
-void BattleAnim_StartEffect26DoubleTextureTrail_Update(void) {
-    DoubleTextureTrail_UpdateAll();
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 BattleAnim_StartEffect26DoubleTextureTrail_Update(void) {
+    return DoubleTextureTrail_UpdateAll();
 }
 
 // PORT: DoubleTextureTrail_DrawAll is declared in fragment79.h
@@ -934,8 +952,10 @@ void BattleAnim_StartEffect4DoubleTextureTrail_Init(void) {
     BattleAnim_StartEffect4DoubleTextureTrail_Emit();
 }
 
-void BattleAnim_StartEffect4DoubleTextureTrail_Update(void) {
-    DoubleTextureTrail_UpdateAll();
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 BattleAnim_StartEffect4DoubleTextureTrail_Update(void) {
+    return DoubleTextureTrail_UpdateAll();
 }
 
 void BattleAnim_StartEffect4DoubleTextureTrail_Draw(void) {
@@ -978,8 +998,10 @@ void BattleAnim_StartEffect77DoubleTextureTrail_Init(void) {
     BattleAnim_StartEffect77DoubleTextureTrail_Emit();
 }
 
-void BattleAnim_StartEffect77DoubleTextureTrail_Update(void) {
-    DoubleTextureTrail_UpdateAll();
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 BattleAnim_StartEffect77DoubleTextureTrail_Update(void) {
+    return DoubleTextureTrail_UpdateAll();
 }
 
 void BattleAnim_StartEffect77DoubleTextureTrail_Draw(void) {
@@ -1014,8 +1036,10 @@ void BattleAnim_StartEffect70DoubleTextureTrail_Init(void) {
     BattleAnim_StartEffect70DoubleTextureTrail_Emit();
 }
 
-void BattleAnim_StartEffect70DoubleTextureTrail_Update(void) {
-    DoubleTextureTrail_UpdateAll();
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 BattleAnim_StartEffect70DoubleTextureTrail_Update(void) {
+    return DoubleTextureTrail_UpdateAll();
 }
 
 void BattleAnim_StartEffect70DoubleTextureTrail_Draw(void) {
@@ -1091,13 +1115,15 @@ void BattleAnim_StartEffect39CombinedTrail_Init(void) {
     BattleAnim_StartEffect39CombinedTrail_EmitSixSlot();
 }
 
-void BattleAnim_StartEffect39CombinedTrail_Update(void) {
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 BattleAnim_StartEffect39CombinedTrail_Update(void) {
     (*(s16 *)&D_841A4D50) = (*(s16 *)&D_841A4D50) + 1;
     if ((*(s16 *)&D_841A4D50 % 10) == 0) {
         BattleAnim_StartEffect39CombinedTrail_EmitSixSlot();
     }
     BattleAnim_SixSlotTrail_UpdateAll();
-    DoubleTextureTrail_UpdateAll();
+    return DoubleTextureTrail_UpdateAll();
 }
 
 void BattleAnim_StartEffect39CombinedTrail_Draw(void) {
@@ -1456,17 +1482,20 @@ void BattleAnim_SetTerrainGridPointValue(u8 value) {
 }
 
 
-void BattleAnim_UpdateTerrainGrid(void) {
+// PORT: v0: returns func_8415A364's result (left in v0 on the N64): -1 once the sea has run its course.
+s32 BattleAnim_UpdateTerrainGrid(void) {
     s32 status;
+    s32 result;
 
     status = (s32)func_841094EC();
     if (status == 1 && D_841A4D60 == 0) {
         *(s16 *)(D_84187330 + 8) = *(s16 *)(D_84187330 + 4) + 0x463C;
         D_841A4D60 = 1;
     }
-    func_8415A364();
+    result = func_8415A364();
     D_841A4D62 = (D_841A4D62 + 2) & 0x3FFF;
     D_841A4D64 = (D_841A4D64 - 1) & 0x3FFF;
+    return result;
 }
 
 

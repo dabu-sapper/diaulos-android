@@ -13,12 +13,20 @@ import runpy
 
 CAMPAIGN = runpy.run_path(str(Path(__file__).with_name('move_anim.py')))
 HEALING = {105, 135, 156, 208, 234, 235, 236}
+# Moves whose comparison needs the render clock reset again when the move's assets are ready: the original loader
+# can take one more game tick than the port's, which put scrolling textures (and, through stale actor update stamps,
+# Roar/Whirlwind's target and camera) a frame out of step. Measured on Linux 2026-12-05 (before -> after, max/255):
+# Razor Wind 8.8 -> 4.1, Whirlwind 7.7 -> 4.9, Roar 7.1 -> 4.8, Thunder 13.9 -> 3.2, Zap Cannon 11.1 -> 4.2,
+# Spark 14.3 -> 3.3.
+CLOCK_READY = {13, 18, 46, 87, 192, 209}
 
 
 def make_case(move, seed):
     # Scrolling materials use the global render counter, independently of RNG.
     # Match its presentation phase explicitly on both implementations.
     headers = ['@effect_clock 0\n']
+    if move['id'] in CLOCK_READY:
+        headers.append('@effect_clock_ready 0\n')
     route = ''.join(CAMPAIGN['make_route']([move], seed))
     mid = move['id']
     if mid in HEALING | {138, 220}:

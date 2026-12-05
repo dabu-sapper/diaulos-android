@@ -633,7 +633,7 @@ void func_841362E4(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     entry[10] = arg2;
     entry[11] = arg3;
     entry += 9;
-    entry[3] = ((u8 *)&arg4)[3];
+    entry[3] = (u8)arg4; // PORT: the low byte (was ((u8 *)&arg4)[3], the high byte on a little-endian host: text 0)
     p[8] = p[8] + 1;
 }
 
@@ -1070,19 +1070,21 @@ void BattleSnapshot_UpdateDisplay(void) {
     func_84137648();
 }
 
+// PORT: typed with the shared host layouts. The local N64 views (a `void *name` in both) put every later field 4 bytes
+// late on a 64-bit host: the status written here landed in dvs, so the HP panel kept "Nm" after e.g. Zap Cannon's
+// paralysis until the next panel refresh.
 void BattleSnapshot_ApplySideChanges(u8 *arg0) {
-    struct Change { u16 unk00, value, maximum, status, dvs, active; f32 delta; void *name; u8 unk14, unk15, kind, unk17; };
-    struct State { void *name; f32 value; u16 maximum, status, dvs; u8 unk0E, species; u8 unk10[8]; };
+    struct BattleSnapshotState *snapshot = (struct BattleSnapshotState *)arg0;
+    struct BattleSnapshotDisplayState *display = (struct BattleSnapshotDisplayState *)D_84195218;
     u8 i;
-    struct Change *change;
-    struct State *state;
-    u8 *status;
+    struct BattleSnapshotSideChange *change;
+    struct BattleSnapshotDisplayState *state;
     u8 *events = arg0 + 104;
 
     for (i = 0; i < 2; i++) {
-        change = (struct Change *)(arg0 + 44 + (u32)i * 24);
-        if (change->active != 0) {
-            state = (struct State *)(D_84195218 + (u32)i * 24);
+        change = &snapshot->changes[i];
+        if (change->timer != 0) {
+            state = &display[i];
             switch (change->kind) {
             case 1:
             case 2:
@@ -1098,23 +1100,21 @@ void BattleSnapshot_ApplySideChanges(u8 *arg0) {
                 state->name = change->name;
                 state->value = change->value;
                 state->dvs = change->dvs;
-                state->species = change->unk14;
+                state->species = change->species;
                 state->maximum = change->maximum;
                 state->status = change->status;
                 break;
             }
-            change->active = 0;
+            change->timer = 0;
         }
-        status = arg0 + 92;
-        status += (u32)i * 6;
-        if ((*(u16 *)(status + 2)) != 0) {
-            ((struct State *)(D_84195218 + (u32)i * 24))->status = (*(u16 *)(status + 4));
+        if (snapshot->statuses[i].timer != 0) {
+            display[i].status = snapshot->statuses[i].value;
         }
     }
     if (*(u16 *)(events + 396) > 0) {
         func_841374D0(events);
     }
-    *(u16 *)(arg0 + 6) = 0;
+    snapshot->duration = 0;
 }
 
 void func_84137BD4(void) {
@@ -1285,7 +1285,18 @@ void func_841383B4(u8 arg0, u8 arg1, u8 arg2) {
     func_84134968();
 }
 
-void func_84138530(u8 arg0, u8 *arg1) { struct Record { void *ptr; f32 value; u16 field8; u16 fieldA; u16 fieldC; u8 fieldE; u8 fieldF; u8 pad[8]; }; struct Record *record = (struct Record *)D_84195218 + arg0; record->ptr = arg1 + 0x34; record->value = *(u16 *)(arg1 + 0x26); record->field8 = *(u16 *)(arg1 + 0x28); record->fieldA = arg1[0x24]; record->fieldC = *(u16 *)(arg1 + 0x16); record->fieldF = arg1[0]; record->fieldE = arg1[0x1D]; }
+// PORT: typed with the host display layout (the N64 view held `void *ptr`, which moved every field and the 24-byte
+// stride on a 64-bit host); the nickname is kept as a handle like BattleSnapshot_SetSideChange's.
+void func_84138530(u8 arg0, u8 *arg1) {
+    struct BattleSnapshotDisplayState *record = (struct BattleSnapshotDisplayState *)D_84195218 + arg0;
+    record->name = Port_PtrToHandle(arg1 + 0x34);
+    record->value = *(u16 *)(arg1 + 0x26);
+    record->maximum = *(u16 *)(arg1 + 0x28);
+    record->status = arg1[0x24];
+    record->dvs = *(u16 *)(arg1 + 0x16);
+    record->species = arg1[0];
+    record->level = arg1[0x1D];
+}
 
 void func_841385A8(u8 arg0, u8 arg1) {
     // PORT: the battle block is a host struct (6AA80.h); its byte buffer is unk_9D8
