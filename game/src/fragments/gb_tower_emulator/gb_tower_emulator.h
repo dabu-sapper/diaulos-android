@@ -151,4 +151,5 @@ void func_815099E0(GbEmuContext* emu);
 s32 func_81509FB4(GbEmuContext* emu, s32 lines);
 s32 func_81509810(GbEmuContext* emu, u8* image);
 
+
 #endif

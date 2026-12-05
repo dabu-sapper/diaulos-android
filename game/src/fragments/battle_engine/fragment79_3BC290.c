@@ -4,6 +4,8 @@
 
 
 
+#include "moves.h"
+
 void func_8414CA00(u8 *arg0, u8 arg1, u8 arg2) {
     Fragment79DamageContext rec; // PORT: typed (was u8[0x20])
     u8 pad[8];
@@ -541,14 +543,14 @@ void func_8414D9B8(void *state) {
     other = 1 - side;
     view = (Fragment79EffectView *)((u8 *)state + 4);
     switch (func_80062D20(*((u8 *)state + other + 6))) {
-        case 0x1A:
-        case 0x27:
-        case 0x4B:
-        case 0x50:
-        case 0x91:
-            return;
+    case 0x1A:
+    case 0x27:
+    case 0x4B:
+    case 0x50:
+    case 0x91:
+        return;
     }
-    if (view->moves[side] == 0x4C && func_84154B18() == 2) {
+    if (view->moves[side] == SOLARBEAM && func_84154B18() == 2) {
         return;
     }
     view->amount_0A[other] *= 2;
@@ -660,7 +662,7 @@ void func_8414DD94(void *state) {
         case 0x92:
         case 0x95:
         case 0x98:
-            if (view->moves[side] == 0x5B) {
+            if (view->moves[side] == DIG) {
                 view->amount_0A[other] = 0;
             } else {
                 view->amount_0A[other] *= 2;
@@ -668,14 +670,14 @@ void func_8414DD94(void *state) {
             break;
         case 0x7E:
         case 0x93:
-            if (view->moves[side] == 0x13) {
+            if (view->moves[side] == FLY) {
                 view->amount_0A[other] = (u32)((f64)view->amount_0A[other] * 0.5);
             } else {
                 view->amount_0A[other] *= 3;
             }
             break;
         case 0x26:
-            if (view->moves[other] != 0x5A || view->moves[side] == 0x5B) {
+            if (view->moves[other] != FISSURE || view->moves[side] == DIG) {
                 view->amount_0A[other] = 0;
             }
             break;
@@ -691,13 +693,13 @@ void func_8414DD94(void *state) {
         case 0x92:
         case 0x95:
         case 0x98:
-            if (view->moves[side] != 0x5B) {
+            if (view->moves[side] != DIG) {
                 view->amount_0A[other] *= 2;
             }
             break;
         case 0x7E:
         case 0x93:
-            if (view->moves[side] != 0x13) {
+            if (view->moves[side] != FLY) {
                 view->amount_0A[other] *= 3;
             }
             break;

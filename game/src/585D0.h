@@ -326,4 +326,5 @@ s32 func_8005F9A4(s32 arg0, u16 arg1);
 void func_8005F9CC(s32 arg0, u16 arg1);
 void func_8005F9F4(s32 arg0, u16 arg1);
 
+
 #endif // _585D0_H_

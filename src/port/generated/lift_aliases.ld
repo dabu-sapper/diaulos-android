@@ -13,7 +13,6 @@ func_8005F37C = GbSave_ReadRtcTimeWithSavedOffset;
 func_800601A4 = GbSave_GetUnownDexEntry;
 func_80077DC0 = guPerspective;
 func_8007D454 = guRotateRPY;
-D_800AA9E0 = leoDiskID;
 D_800D1A90 = gAudioCommandQueue;
 D_800D1AD8 = gAudioRecentSoundHistory;
 D_800D1B38 = gAudioHistorySelection;

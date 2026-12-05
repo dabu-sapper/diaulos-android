@@ -17,7 +17,17 @@ kept = dropped = 0
 for img, v in new.items():
     if img not in old:
         continue
-    od, op = old[img]["defined"], old[img]["provided"]
+    od, op = dict(old[img]["defined"]), old[img]["provided"]
+    # a label the newer map renamed (same address, new name) takes the new name
+    new_at = {}
+    for n, a in v["defined"].items():
+        new_at.setdefault(a, []).append(n)
+    for n, a in list(od.items()):
+        if n not in v["defined"] and a in new_at:
+            fresh = [m for m in new_at[a] if m not in od]
+            if fresh:
+                del od[n]
+                od[fresh[0]] = a
     bounds = set(od.values()) | set(op.values())
     prov = dict(op)
     for name, addr in list(v["provided"].items()) + list(v["defined"].items()):

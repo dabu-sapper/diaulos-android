@@ -4,7 +4,7 @@ This directory is the `src/`, `include/` and `lib/ultralib/` of the Pokémon Sta
 [team-hippodrome/pokestadiumgs](https://github.com/team-hippodrome/pokestadiumgs), with the port's changes edited in
 place (marked `PORT` where they are port-only).
 
-Last synced with: `3a9853a` (`master`, decomp PR #2791)
+Last synced with: `71c7527` (`master`, decomp PR #2823)
 
 Also taken ahead of the sync: decomp PR #2798 (merge `9ca4d700`, the GB Tower fragment
 `src/fragments/gb_tower_emulator/`), whose diff only adds files and applies cleanly on `78fd1791`. The Game Boy CPU,
@@ -91,3 +91,11 @@ hand assembly until #2783, is ported from the decomp's new C with host types.
 The data migration also drops labels from the link map and adds new ones, which would re-cut the lifted storage. Run
 the lift with `LIFT_KEEP_LABELS_FROM=<the decomp built at the previous sync commit>` (tools/lift/keep_labels.py): it
 keeps the older map's cuts, which is safe while the ROM stays byte-identical.
+
+Macros, fakes, GB Tower split, annotations (decomp PRs #2814 to #2823, Dec 2026): merged the same way. The decomp's new
+`#define`s are appended to the port's headers where the port names them nowhere, its new headers (items.h, moves.h,
+pokemon.h, types.h) are added whole, and a function taken from the decomp brings its new `#include` lines along.
+`M_PI` is defined in math.h when libultraship's gu.h doesn't define it. The GB Tower files (#2798) are the port's own
+since PR #35, so they are not merged. #2823 took the Diaulos names in tools/port_names.txt upstream, so those lines are
+gone. The lift uses `LIFT_KEEP_LABELS_FROM=<decomp at edc73b6 + PR #2798>`, whose cuts match main's lift;
+keep_labels.py takes the newer map's name where only a label's name changed.
