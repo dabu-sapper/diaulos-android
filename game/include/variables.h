@@ -2995,7 +2995,7 @@ extern u8 D_8650CCEC[];
 extern u8 D_8650CDA8[];
 extern Gfx D_8650CEA8[];
 extern u8 D_8650CEE0[];
-extern Gfx D_8650CF18[];
+extern Vtx D_8650CF18[8]; // PORT: 8 vertices (two textured quads, func_86500EF8's G_VTX); was Gfx[], which the lifter swapped as commands
 extern Gfx D_8650CF98[];
 extern s32 D_8650CFB0[];
 extern s32 D_8650CFC0;
