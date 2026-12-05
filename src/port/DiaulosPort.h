@@ -122,8 +122,8 @@ float Port_WidenViewSpan(float span);
 // N64 pixels beside the 4:3 frame on each side of a widescreen picture (0 at 4:3).
 int Port_WideMarginN64(void);
 float Port_WideMarginN64Exact(void); // the same, not rounded up
-// The x of a node of the battle's camera-facing effect grids (Hypnosis' swirl: Trail40, Trail40Variant,
-// Trail40GridAlt) for the picture's shape: unchanged at 4:3, wider in widescreen so the grid covers the whole picture.
+// The x of a node of the battle's camera-facing effect grids (Hypnosis' swirl: RippleGrid16, PhaseGrid16,
+// FlatGrid16) for the picture's shape: unchanged at 4:3, wider in widescreen so the grid covers the whole picture.
 float Port_WidenEffectGridX(float x);
 // The battle's two portrait cameras (CameraNode*): their portraits are anchored like the HUD when drawn
 // (battle_engine_main.c Battle_FillActivePokemonThumbnail); set by the battle every frame it draws its HUD; a

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "DiaulosPort.h"
 #include "47580.h"
 #include "4CC20.h"
 #include "641E0.h"
@@ -553,22 +554,55 @@ u8 func_8413FD04(u8 arg0, u8 arg1, u8 arg2) {
     return result;
 }
 
+// PORT: the battle's screen wipes (the iris, the side and top/bottom shutters) blacken the screen around a box with
+// fill rectangles that end at the N64 screen's edges (0..320). In a widescreen picture they are drawn stretched over
+// the whole picture (gDPPortWideRectsBegin): the box's sides are mapped from the 4:3 frame into that stretched space,
+// rounded outward onto the box's own black edge, so the black reaches the picture's edges and still meets the wipe's
+// soft edge. sRingFullWidth: the box spans the whole width (the top/bottom shutter), so it does in the wider picture too.
+static s32 sRingFullWidth = 0;
+
+static s32 BattleWipe_WideX(s32 x, s32 roundUp) {
+    const f32 margin = Port_WideMarginN64Exact();
+    const f32 wide = (x + margin) * 320.0f / (320.0f + 2.0f * margin);
+    s32 result = (s32)wide;
+    if (roundUp && (f32)result < wide) {
+        result++;
+    }
+    return result;
+}
+
 void func_8413FDB0(void *arg0) {
     struct { s16 pad[5]; s16 x; s16 y; s16 dx; s16 dy; } *s = arg0;
+    s32 left = s->x;
+    s32 right = s->x + s->dx;
+    const s32 wide = Port_WideMarginN64Exact() > 0.0f;
     gSPDisplayList(D_800D0510++, D_80094DE0);
     func_8413E63C(0, 0, 0, 1);
-    if (s->x > 0) {
-        if (s->y > 0) gDPScisFillRectangle(D_800D0510++, 0, 0, s->x, s->y);
-        if (s->y + s->dy < 0xF0) gDPScisFillRectangle(D_800D0510++, 0, s->y + s->dy, s->x, 0xF0);
-        gDPScisFillRectangle(D_800D0510++, 0, s->y, s->x, s->y + s->dy);
+    if (wide) { // PORT: the box in the stretched picture (see sRingFullWidth)
+        gDPPortWideRectsBegin(D_800D0510++);
+        if (sRingFullWidth && left <= 0 && right >= 0x140) {
+            left = 0;
+            right = 0x140;
+        } else {
+            left = BattleWipe_WideX(left, 1);
+            right = BattleWipe_WideX(right, 0);
+        }
     }
-    if (s->x + s->dx < 0x140) {
-        if (s->y > 0) gDPScisFillRectangle(D_800D0510++, s->x + s->dx, 0, 0x140, s->y);
-        if (s->y + s->dy < 0xF0) gDPScisFillRectangle(D_800D0510++, s->x + s->dx, s->y + s->dy, 0x140, 0xF0);
-        gDPScisFillRectangle(D_800D0510++, s->x + s->dx, s->y, 0x140, s->y + s->dy);
+    if (left > 0) {
+        if (s->y > 0) gDPScisFillRectangle(D_800D0510++, 0, 0, left, s->y);
+        if (s->y + s->dy < 0xF0) gDPScisFillRectangle(D_800D0510++, 0, s->y + s->dy, left, 0xF0);
+        gDPScisFillRectangle(D_800D0510++, 0, s->y, left, s->y + s->dy);
     }
-    if (s->y > 0) gDPScisFillRectangle(D_800D0510++, s->x, 0, s->x + s->dx, s->y);
-    if (s->y + s->dy < 0xF0) gDPScisFillRectangle(D_800D0510++, s->x, s->y + s->dy, s->x + s->dx, 0xF0);
+    if (right < 0x140) {
+        if (s->y > 0) gDPScisFillRectangle(D_800D0510++, right, 0, 0x140, s->y);
+        if (s->y + s->dy < 0xF0) gDPScisFillRectangle(D_800D0510++, right, s->y + s->dy, 0x140, 0xF0);
+        gDPScisFillRectangle(D_800D0510++, right, s->y, 0x140, s->y + s->dy);
+    }
+    if (s->y > 0) gDPScisFillRectangle(D_800D0510++, left, 0, right, s->y);
+    if (s->y + s->dy < 0xF0) gDPScisFillRectangle(D_800D0510++, left, s->y + s->dy, right, 0xF0);
+    if (wide) {
+        gDPPortWideRectsEnd(D_800D0510++);
+    }
 }
 
 extern void func_8413EC88(s16, s16, u16, u16, void *);
@@ -579,12 +613,14 @@ void func_84140270(void *arg0) {
         ((unk_3ADCA0 *)arg0)->unk_23,
         ((unk_3ADCA0 *)arg0)->unk_24,
         ((unk_3ADCA0 *)arg0)->unk_25);
+    gDPPortNoCut(D_800D0510++); // PORT: the iris runs on past the 4:3 frame's sides (func_8413FDB0)
     func_8413EC88(
         ((unk_3ADCA0 *)arg0)->unk_0A,
         ((unk_3ADCA0 *)arg0)->unk_0C,
         ((unk_3ADCA0 *)arg0)->unk_0E,
         ((unk_3ADCA0 *)arg0)->unk_10,
         func_8004C990(0x157, 0));
+    gDPPortAnchorEnd(D_800D0510++);
     func_8413FDB0(arg0);
 }
 
@@ -609,10 +645,12 @@ void func_841402FC(void *arg0) {
     ParticleGfx_SetPrimColor_fragment79(((unk_3ADCA0 *)arg0)->unk_22, ((unk_3ADCA0 *)arg0)->unk_23,
                                         ((unk_3ADCA0 *)arg0)->unk_24, ((unk_3ADCA0 *)arg0)->unk_25);
     func_800459AC(texture, format, size, width, height, 1, 0, 1, 1, 6, 6, 0, 0);
+    gDPPortNoCut(D_800D0510++); // PORT: the shutter's soft edges run on past the 4:3 frame's sides (func_8413FDB0)
     GfxRect_DrawTextured(((unk_3ADCA0 *)arg0)->unk_0A, ((unk_3ADCA0 *)arg0)->unk_0C, 64,
                          (s16)((unk_3ADCA0 *)arg0)->unk_10, 0, 0, 0x400, 0, 0);
     GfxRect_DrawTextured((s16)(((unk_3ADCA0 *)arg0)->unk_0A + (s16)((unk_3ADCA0 *)arg0)->unk_0E - 64),
                          ((unk_3ADCA0 *)arg0)->unk_0C, 64, (s16)((unk_3ADCA0 *)arg0)->unk_10, 0x800, 0, 0x400, 0, 0);
+    gDPPortAnchorEnd(D_800D0510++);
     func_8413FDB0(arg0);
 }
 
@@ -643,6 +681,8 @@ void func_84140474(void *arg0) {
     ParticleGfx_SetPrimColor_fragment79(((unk_3ADCA0 *)arg0)->unk_22, ((unk_3ADCA0 *)arg0)->unk_23,
                                         ((unk_3ADCA0 *)arg0)->unk_24, ((unk_3ADCA0 *)arg0)->unk_25);
     func_800459AC(texture, format, size, width, height, 1, 0, 1, 1, 6, 6, 0, 0);
+    // PORT: the shutter's soft edges are the same in every column: stretched over a widescreen picture (func_8413FDB0)
+    gDPPortWideRectsBegin(D_800D0510++);
     gSPTextureRectangleFlip(D_800D0510++, 0, ((unk_func_84140474 *)arg0)->y << 2,
                             (((unk_func_84140474 *)arg0)->width - 1) << 2,
                             (((unk_func_84140474 *)arg0)->y + 0x3F) << 2, 0, 0, 0, 0x400, 0);
@@ -651,7 +691,10 @@ void func_84140474(void *arg0) {
                             (((unk_func_84140474 *)arg0)->width - 1) << 2,
                             (((unk_func_84140474 *)arg0)->y + ((unk_func_84140474 *)arg0)->height) << 2, 0, 0x800, 0,
                             0x400, 0);
+    gDPPortWideRectsEnd(D_800D0510++);
+    sRingFullWidth = 1;
     func_8413FDB0(arg0);
+    sRingFullWidth = 0;
 }
 /* mkdraft:func_84140474 end */
 
