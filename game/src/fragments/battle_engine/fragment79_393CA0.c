@@ -793,7 +793,7 @@ s32 func_841263D8(u8 arg0, u8 arg1) {
     ptr = D_84195208[arg0];
     i = 0;
     while (1) {
-        value = *(u8 *)((unsigned long)ptr + (unsigned long)i + 5);
+        value = ptr[i + 5]; // PORT: was *(u8 *)((unsigned long)ptr + i + 5): a long is 32 bits on Windows, the pointer was cut
         if (value != 0) {
             if (value == arg1) {
                 return (i + 1) & 0xFF;
@@ -2799,7 +2799,7 @@ s32 func_8412BD3C(void) {
     if ((D_84195208[D_841951BD][0xF] & 0x60) != 0) return 0;
     value = D_84195208[D_841951BD][0x26];
     if (value == 0 || value == 0xA5) return 0;
-    for (i = 0; i < 4; i++) if (D_84195208[D_841951BC][((unsigned long)i) + 5] == value) return 0;
+    for (i = 0; i < 4; i++) if (D_84195208[D_841951BC][i + 5] == value) return 0;
     return 1;
 }
 
@@ -2854,7 +2854,7 @@ s32 func_8412BF4C(u8 arg0) {
         return 1;
     }
     for (i = 0; i < 4; i++) {
-        if (D_84195208[D_841951BC][((unsigned long) i) + 5] == arg0) {
+        if (D_84195208[D_841951BC][i + 5] == arg0) {
             return 1;
         }
     }
