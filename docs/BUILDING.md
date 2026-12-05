@@ -1,15 +1,17 @@
 # Building Diaulos
 
+All platforms need Git, CMake 3.20 or newer, Ninja, Python 3 and Clang (with lld on Linux). GCC and MSVC are not supported.
+
 ## Linux
 
 ```sh
 git submodule update --init --recursive
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
 cmake --build build
 ./build/diaulos "<path to Pokemon Stadium 2 (USA).z64>"
 ```
 
-Needs clang or GCC, CMake, Ninja, Python 3 and libultraship's dependencies (SDL3, GLEW, libzip, nlohmann-json,
+Needs clang and lld, CMake, Ninja, Python 3 and libultraship's dependencies (SDL3, GLEW, libzip, nlohmann-json,
 tinyxml2, spdlog, fmt, zlib, bzip2) as development packages from your distro or vcpkg.
 
 ## Windows (llvm-mingw + vcpkg)
