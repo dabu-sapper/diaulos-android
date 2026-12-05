@@ -246,7 +246,11 @@ void RecordSelection_InitializePartyRecords(BattlePrepContext *context, s32 enab
                         }
                     }
                 }
-                func_84302148(&((RecordSelectionWorkingGrid *)state)->groups[group][0], state[137], initialize_flag);
+                // PORT: the COM's round (trainer index, picks its type themes) is the s16 at 0x88 (func_8006BF78 stores
+                // D_8009DF70->unk_12 there); retail reads its low byte at 0x89 (big-endian), which on the host is the high
+                // byte, always 0: every Challenge Cup trainer got round 1's rules (the Camper's team)
+                func_84302148(&((RecordSelectionWorkingGrid *)state)->groups[group][0],
+                              (u8)((RecordSelectedPartyHeader *)state)->selection, initialize_flag);
                 for (record = 0; record != 6; record++) {
                     entry = &((RecordSelectionWorkingGrid *)context->state)->groups[group][record];
                     if (entry->species > 0 && entry->species < 254) {
