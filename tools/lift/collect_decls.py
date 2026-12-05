@@ -47,7 +47,9 @@ def record(t, cx):
     key0 = (t.spelling, decl.location.file.name if decl.location.file else '', decl.location.line)
     if key0 in cx.busy: return cx.busy[key0]
     # provisional id from name+location, replaced by layout-hash id below
-    name = t.spelling
+    # anonymous records are spelled with the absolute path of their file ("struct (unnamed at /home/.../24610.c:258:8)"):
+    # made relative to the repository, so every machine (and the Lift tables workflow) generates the same type names
+    name = t.spelling.replace(str(root) + '/', '')
     loc = '%s:%d' % (pathlib.Path(key0[1]).name, key0[2])
     rid = name + '@' + loc
     cx.busy[key0] = rid

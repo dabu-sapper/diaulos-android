@@ -18,7 +18,7 @@ cmake -S "$root" -B "$root/build" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DC
     -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache >/dev/null
 ninja -C "$root/build" -k 0 diaulos >"$RUNNER_TEMP/ninja.log" 2>&1 || {
     echo "::notice::the link failed (expected while the tables are stale); the libraries are what the regen reads"
-    grep -E '^FAILED' "$RUNNER_TEMP/ninja.log" | head -20 || true; }
+    grep -E '^FAILED' "$RUNNER_TEMP/ninja.log" | head -20 || true; grep -E 'undefined reference|error:' "$RUNNER_TEMP/ninja.log" | head -20 || true; }
 for lib in libdiaulos_game.a libport_os.a libultraship/src/libultraship.a libultraship/libImGui.a; do
     test -f "$root/build/$lib" || { echo "::error::build/$lib was not built"; tail -50 "$RUNNER_TEMP/ninja.log"; exit 1; }
 done
