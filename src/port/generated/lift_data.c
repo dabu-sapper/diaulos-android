@@ -21536,7 +21536,6 @@ const uint32_t gLiftBounds[] = {
     0x800D1AB8,
     0x800D1ABA,
     0x800D1ABC,
-    0x800D1AC0,
     0x800D1ACC,
     0x800D1ACE,
     0x800D1AD0,

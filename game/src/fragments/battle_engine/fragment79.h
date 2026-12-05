@@ -3332,4 +3332,26 @@ typedef struct unk_36F8B0 {
     /* 0x99 */ u8 unk_99[0x7];
 } unk_36F8B0; // size = 0xA0
 
+
+/* Decomp additions (sync): types and declarations the port header did not have yet. */
+typedef struct { u8 pad_00[0xA8]; f32 eye[3]; } unk_func_84168B00;
+#define PARTICLE_COUNT 300
+#define MOVE_ANIM_WORD_EFFECT_PERSIST 0x1000
+#define MOVE_ANIM_WORD_EFFECT 0x2000
+#define MOVE_ANIM_WORD_INDIRECT 0x4000
+#define MOVE_ANIM_WORD_LIST 0x8000
+#define MOVE_ANIM_RESOURCE_LIST_END 131
+typedef struct MoveAnimRecord {
+    /* 0x00 */ u16 animWord;      // read by func_841052AC modes 0 and 1 and by func_8410545C
+    /* 0x02 */ u16 mode2Word;     // read by func_841052AC mode 2
+    /* 0x04 */ u8 *resources;     // resource IDs ended by MOVE_ANIM_RESOURCE_LIST_END
+} MoveAnimRecord; // size = 0x8
+#define MOVE_ANIM_RECORD_COUNT 304
+typedef struct MoveAnimIndirectWords {
+    /* 0x00 */ u16 mode0Word; // used by func_841052AC mode 0
+    /* 0x02 */ u16 mode1Word; // used by func_841052AC mode 1
+} MoveAnimIndirectWords; // size = 0x4
+#define MOVE_ANIM_EFFECT_COUNT 30
+#define MOVE_ANIM_EFFECT_SLOT_COUNT 8
+
 #endif // _FRAGMENT79_H_

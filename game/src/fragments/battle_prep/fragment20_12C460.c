@@ -15,10 +15,7 @@ s32 func_82604390(s32 arg0) {
     OSIntMask old_mask;
 
     old_mask = osSetIntMask(OS_IM_NONE);
-    // FAKE: the u-suffixed second mask is codegen load-bearing - a single & 0xFFFF
-    // on the s32-typed global emits a lui+and pair, while the doubled form emits the
-    // target's single andi.
-    if (!(IO_READ(PI_STATUS_REG) & 0x3) && ((D_B0000800 & 0xFFFF) & 0xFFFFu) != 1) {
+    if (!(IO_READ(PI_STATUS_REG) & (PI_STATUS_DMA_BUSY | PI_STATUS_IO_BUSY)) && (IO_READ(PI_DOM1_ADDR2 + 0x800) & 0xFFFF) != 1) {
         arg0 = -0x80;
     }
     osSetIntMask(old_mask);
@@ -1338,11 +1335,10 @@ void func_826067D4(arg0)
 
     done = 0;
     mode = 0;
+    a = 0;
     if (5 == arg0[0]) {
         mode = 1;
     }
-    a++; // FAKE
-    a--; // FAKE
     if (mode == 1) {
         t = arg0[4];
         if (D_826155B4 + D_826155B8 > t) {
@@ -1377,7 +1373,6 @@ void func_826067D4(arg0)
             arg0[4] = t + 1;
         } else {
             done = 1;
-            do { } while (0); // FAKE
         }
     }
     if (done) {
@@ -2657,7 +2652,7 @@ void func_8260AF30(void *arg0, s32 arg1) {
         for (i = 0; i < 4; i++) {
             x = (origin_x + x_base) + (step_x * (i % cols));
             y = (origin_y + y_base) + (step_y * (i / cols));
-            GfxRect_DrawTextured((s16)x, (s16)y, (s16)strip_width, (s16)texture_height, (s16)(strip_width * 0), 0, 1024, 1024, 0);
+            GfxRect_DrawTextured((s16)x, (s16)y, (s16)strip_width, (s16)texture_height, (s16)((strip_width * 0) << 5), 0, 1024, 1024, 0);
             GfxRect_DrawTextured((s16)(x + strip_width), (s16)y, (s16)(width - strip_width * 2), (s16)texture_height, (s16)(strip_width << 5), 0, 0, 1024, 0);
             GfxRect_DrawTextured((s16)((x + width) - strip_width), (s16)y, (s16)strip_width, (s16)texture_height, (s16)(strip_width << 5), 0, 1024, 1024, 0);
             GfxRect_DrawTextured((s16)x, (s16)(y + texture_height), (s16)strip_width, (s16)(height - texture_height * 2), (s16)((strip_width * 2) << 5), 0, 1024, 0, 0);
@@ -2710,7 +2705,7 @@ void func_8260B424(void *arg0, s32 arg1) {
         for (i = 0; i < 2; i++) {
             x = origin_x + x_base;
             y = (origin_y + y_base) + (step_y * i);
-            GfxRect_DrawTextured((s16)x, (s16)y, (s16)strip_width, (s16)texture_height, (s16)(strip_width * 0), 0, 1024, 1024, 0);
+            GfxRect_DrawTextured((s16)x, (s16)y, (s16)strip_width, (s16)texture_height, (s16)((strip_width * 0) << 5), 0, 1024, 1024, 0);
             GfxRect_DrawTextured((s16)(x + strip_width), (s16)y, (s16)(width - strip_width * 2), (s16)texture_height, (s16)(strip_width << 5), 0, 0, 1024, 0);
             GfxRect_DrawTextured((s16)((x + width) - strip_width), (s16)y, (s16)strip_width, (s16)texture_height, (s16)(strip_width << 5), 0, 1024, 1024, 0);
             GfxRect_DrawTextured((s16)x, (s16)(y + texture_height), (s16)strip_width, (s16)(height - texture_height * 2), (s16)((strip_width * 2) << 5), 0, 1024, 0, 0);
@@ -3455,7 +3450,7 @@ void func_8260E03C(u8 *arg0, s32 arg1) {
     case 6: var_v0 = 0x1E; var_v1 = 9; break;
     case 7: var_v0 = 0x1E; var_v1 = 9; break;
     }
-    // FAKE: the struct member read leaves `y + var_v1` as the left operand of the
+    // The struct member read leaves `y + var_v1` as the left operand of the
     // outer `+`, producing retail's `addu a1,t2,t4`; the plain
     // `*(s16 *)(arg0 + 0x32)` spelling orders the x25 multiply first (diff score 65).
     Ui_DrawAnimatedTextureMarker((s16)(x + var_v0),

@@ -73,4 +73,5 @@ void func_8FC021D0(void);
 extern u8 D_8FC0C6FB;
 extern Fragment84TextEntryState D_8FC0C768;
 
+
 #endif // _FRAGMENT84_H_

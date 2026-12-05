@@ -4,7 +4,7 @@ This directory is the `src/`, `include/` and `lib/ultralib/` of the Pokémon Sta
 [team-hippodrome/pokestadiumgs](https://github.com/team-hippodrome/pokestadiumgs), with the port's changes edited in
 place (marked `PORT` where they are port-only).
 
-Last synced with: `edc73b6` (`master`, decomp PR #2781)
+Last synced with: `71c7527` (`master`, decomp PR #2823)
 
 Also taken ahead of the sync: decomp PR #2798 (merge `9ca4d700`, the GB Tower fragment
 `src/fragments/gb_tower_emulator/`), whose diff only adds files and applies cleanly on `78fd1791`. The Game Boy CPU,
@@ -80,3 +80,25 @@ not) and the new text uses no layout-divergent struct; every other function and 
 port's text. fragment79.h stays the port's, with the decomp's new typedefs appended at its end (unused by port code
 until someone ports them). Check a sync result with `lost_lines.py` (port lines that disappeared without the decomp
 deleting them) before building.
+
+Deslop sweep (decomp PRs #2783 to #2791, Dec 2026): merged the same way, function by function, with three more rules.
+Headers keep the port's text; the decomp's new typedefs and declarations are appended only when the port names them
+nowhere (the decomp's new `variables.h` externs are left out: the port declares those objects where it owns them). A
+decomp function that newly declares a function-scope `static`, or names a data symbol the port never names, keeps the
+port's text: the data migration (#2791) turns labelled data into statics, which the port's lifted data would no longer
+reach. A function that the build rejects after the merge goes back to the port's text. func_86106784 (Gutsy Golbat),
+hand assembly until #2783, is ported from the decomp's new C with host types.
+
+The data migration also drops labels from the link map and adds new ones, which would re-cut the lifted storage. The
+lift keeps the cuts of the map before the migration (`edc73b6` + PR #2798), committed as
+tools/lift/decomp_map/keep-labels-from.map next to this step's map (`3a9853a` + PR #2798): regen_lift.sh reads it
+through tools/lift/keep_labels.py, so tools/lift/regen_all.sh and the Lift tables workflow cut the data the same way.
+That is safe while the ROM stays byte-identical.
+
+Macros, fakes, GB Tower split, annotations (decomp PRs #2814 to #2823, Dec 2026): merged the same way. The decomp's new
+`#define`s are appended to the port's headers where the port names them nowhere, its new headers (items.h, moves.h,
+pokemon.h, types.h) are added whole, and a function taken from the decomp brings its new `#include` lines along.
+`M_PI` is defined in math.h when libultraship's gu.h doesn't define it. The GB Tower files (#2798) are the port's own
+since PR #35, so they are not merged. #2823 took the Diaulos names in tools/port_names.txt upstream, so those lines are
+gone. The committed map is now `71c7527`'s; keep-labels-from.map
+stays the pre-migration one, and keep_labels.py takes the newer map's name where only a label's name changed.

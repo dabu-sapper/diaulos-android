@@ -861,7 +861,7 @@ void func_82502634(s32 arg0, u16 arg1, u8 arg2, void *arg3, u8 *arg4, s32 arg5) 
 extern s32 func_800356CC(s32);
 extern void func_80055EF0(void *, s32);
 void func_82502854(s32 arg0) {
-    static struct { s32 archive; s16 unk4; s16 unk6; } D_82508D08 = { 0 };
+    static struct { s32 archive; s16 unk4; s16 unk6; } D_82508D08;
     s32 enabled;
     D_82508D08.archive = BinArchive_Open(func_800356CC(0xB), 0, 1, 1);
     D_82508D08.unk4 = 0;
@@ -1077,9 +1077,6 @@ s32 func_82502E20(void *arg0, s32 arg1, s32 arg2)
   s32 i;
   for (i = 0; i < arg1; i++)
   {
-    if (1)
-    {
-    }
     if (arg2 == ((*(new_var = &(*((s16 *) ((((u8 *) arg0) + (i * 0x30)) + 0x26))))) ^ 0))
     {
       result = i + 1;

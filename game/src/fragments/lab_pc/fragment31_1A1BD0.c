@@ -68,7 +68,7 @@ void func_8822E950(void) {
 // PORT: Util_Free is declared in port_types.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 void func_8822EA80(void) {
-    Util_Free(*(volatile void **)(&D_88234970));
+    Util_Free(*(void **)(&D_88234970));
     main_pool_pop_state(0x50495550);
 }
 

@@ -189,8 +189,8 @@ s32 func_86200794(s32 a, SceneDirectionalLight *p) {
             &y,
             &z
         );
-        p->pitch = y + 0x2000;
-        p->yaw = z - 0x2000;
+        p->pitch = y + DEG_TO_BINANG(45);
+        p->yaw = z - DEG_TO_BINANG(45);
     }
     return 0;
 }
@@ -203,8 +203,8 @@ s32 func_862007FC(s32 arg0, SceneDirectionalLight *arg1) {
     s16 sp24;
     if (arg0 == 2) {
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
-        arg1->pitch = (s16)(-0x2000 - sp26);
-        arg1->yaw = (s16)(sp24 + 0x6000);
+        arg1->pitch = (s16)(-DEG_TO_BINANG(45) - sp26);
+        arg1->yaw = (s16)(sp24 + DEG_TO_BINANG(135));
     }
     return 0;
 }
@@ -604,7 +604,6 @@ void func_86201A58(void) {
     if (slot->unk_10.y) {} if (slot->unk_10.z) {} // FAKE
     if (*(f32 *)(G + 0x24) < len) {
         scale = *(f32 *)(G + 0x24) / len * f;
-    if (f) {} // FAKE
         slot->unk_10.x *= scale;
         slot->unk_10.y *= scale;
         slot->unk_10.z *= scale;

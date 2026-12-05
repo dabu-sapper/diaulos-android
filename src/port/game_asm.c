@@ -269,21 +269,5 @@ f32 func_8000B770(f32 x) {
     return __builtin_fabsf(x); // <math.h> here is the decomp's game/include/math.h
 }
 
-// ---- Not translated yet ---------------------------------------------------------------------------------------------
-// The decomp keeps these as hand-maintained assembly (hand_asm/23D10/func_80024974_manual.s,
-// hand_asm/fragments/golbat_game/func_86106784_rodata_manual.s). They are not on the way to the title
-// screen; until they are in C they say so once and do nothing.
-#define PORT_TODO_ASM(name)                                                             \
-    do {                                                                                \
-        static int sSaid;                                                               \
-        if (!sSaid) {                                                                   \
-            sSaid = 1;                                                                  \
-            fprintf(stderr, "[port] %s is still assembly in the decomp: skipped\n", name); \
-        }                                                                               \
-    } while (0)
-
-// TODO(port): hand_asm/fragments/golbat_game/func_86106784_rodata_manual.s
-s32 func_86106784(void) {
-    PORT_TODO_ASM("func_86106784");
-    return 0;
-}
+// func_80024974 (254A0.c) and func_86106784 (fragment49_code.c), which the decomp kept as hand assembly, are in C
+// now; decomp PR #2783 matched both.

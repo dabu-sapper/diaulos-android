@@ -1,6 +1,8 @@
 #include "global.h"
 #include "fragment79.h"
 
+#include "moves.h"
+
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8 func_8411E244(ActivePokemon *, s32);
 
@@ -109,7 +111,7 @@ void func_84108940(void *arg0, s32 arg1) {
 
 void func_84108974(s32 arg0) {
     s32 one = 1;
-    if ((D_841901A8 != 0) && (arg0 == one) && (one == D_84190188) && (D_84190180 == 0x5B)) {
+    if ((D_841901A8 != 0) && (arg0 == one) && (one == D_84190188) && (D_84190180 == DIG)) {
         func_8410890C(0x12D, D_84190194);
         D_841901A8 = 0;
     }
@@ -348,8 +350,8 @@ void func_841091CC(void) {
 
     D_841901B4 = 0;
     for (index = 0; index < 8; index++) {
-        D_841901C0[index] = 0;
-        D_841901E0[index] = 0;
+        D_841901C0[index] = NULL;
+        D_841901E0[index] = NULL;
     }
     D_841901AC = 0;
     D_841901B0 = 0;
@@ -404,8 +406,8 @@ void func_84109394(void) {
 
     D_841901B4 = 0;
     for (i = 0; i < 8; i++) {
-        D_841901C0[i] = 0;
-        D_841901E0[i] = 0;
+        D_841901C0[i] = NULL;
+        D_841901E0[i] = NULL;
     }
 }
 
@@ -414,8 +416,8 @@ void func_841093E8(void) {
 
     D_841901B4 = 0;
     for (var_v0 = 0; var_v0 < 8; var_v0++) {
-        D_841901C0[var_v0] = 0;
-        D_841901E0[var_v0] = 0;
+        D_841901C0[var_v0] = NULL;
+        D_841901E0[var_v0] = NULL;
     }
     D_841901AC = 0;
     D_841901B0 = 0;

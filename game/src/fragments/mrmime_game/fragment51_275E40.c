@@ -192,7 +192,7 @@ s32 func_863005B8(void) {
     MinigameModelSlot *obj;
     f32 step;
     f32 angle;
-    step = 1.5707964f;
+    step = HALF_PI_F;
     angle = 0.1f;
     for (i = 0; i < 4; i++) {
         obj = func_87F025B8(&MM_HOST->pool1488, func_863004E8);
