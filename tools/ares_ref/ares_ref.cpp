@@ -22,7 +22,9 @@
 //   end <frame>                   stop
 // Environment: ARES_REF_SRAM / ARES_REF_SRAM_OUT (Stadium Zero's 32 KiB SRAM in / out, N64 byte order, the same bytes
 // as the port's saves/stadium.sra), ARES_REF_GBROM / ARES_REF_GBSAV / ARES_REF_GBSAV_OUT / ARES_REF_GBBOARD
-// (Transfer Pak cartridge; needs ares built with the Game Boy core), ARES_REF_WAV=<file> (the N64 audio output (AI),
+// (Transfer Pak cartridge in controller 1; needs ares built with the Game Boy core), ARES_REF_GBROM2 / ARES_REF_GBSAV2 /
+// ARES_REF_GBSAV2_OUT / ARES_REF_GBBOARD2 (a second Transfer Pak cartridge in controller 2: two-cart trade, etc.; needs
+// ares-multi-transfer-pak.patch, which build.sh applies), ARES_REF_WAV=<file> (the N64 audio output (AI),
 // resampled to 48 kHz, as raw signed 16-bit stereo little-endian PCM), ARES_REF_XCHECK_RNG=<seed> and
 // ARES_REF_XCHECK=<file>, ARES_REF_MOVES1/2, ARES_REF_HIT, ARES_REF_PEEK (the xcheck section below).
 // Pictures are what ares's VI shows (normally 640x480 for Zero's 320x240 frame buffers at "Quality SD").
@@ -143,12 +145,18 @@ uint32_t gPicW = 0, gPicH = 0;
 std::atomic<uint64_t> gPictures{ 0 };
 
 struct RefPlatform : ares::Platform {
-    std::shared_ptr<vfs::directory> systemPak, cartridgePak, gbPak;
+    std::shared_ptr<vfs::directory> systemPak, cartridgePak, gbPak[2]; // gbPak[i]: the Transfer Pak in controller i+1
     auto pak(Node::Object node) -> std::shared_ptr<vfs::directory> override {
         if (!node) return {};
         string name = node->name();
         if (name == "Nintendo 64") return systemPak;
-        if (name == "Game Boy Cartridge" || name == "Game Boy Color Cartridge") return gbPak;
+        if (name == "Game Boy Cartridge" || name == "Game Boy Color Cartridge") {
+            // which controller port the cartridge's Transfer Pak hangs off
+            for (Node::Object up = node; up; up = up->parent().lock()) {
+                if (up->name() == "Controller Port 2") return gbPak[1];
+            }
+            return gbPak[0];
+        }
         if (name.endsWith("Cartridge")) return cartridgePak;
         return {};
     }
@@ -1160,31 +1168,40 @@ static int realMain(int argc, char** argv) {
         }
     }
     // ARES_REF_GBROM=<file.gb> (+ ARES_REF_GBSAV=<file.sav>, ARES_REF_GBBOARD=MBC5): a Transfer Pak with that cartridge
-    // in controller 1 (needs ares built with the Game Boy core: ARES_CORES="n64;gb")
-    if (const char* gbrom = getenv("ARES_REF_GBROM")) {
+    // in controller 1 (needs ares built with the Game Boy core: ARES_CORES="n64;gb"). ARES_REF_GBROM2 (+ GBSAV2,
+    // GBBOARD2): another one in controller 2, with its own cartridge (ares-multi-transfer-pak.patch).
+    for (int i = 0; i < 2; i++) {
+        auto env = [&](const char* base) { return getenv((std::string{ base } + (i ? "2" : "")).c_str()); };
+        const char* gbrom = env("ARES_REF_GBROM");
+        if (!gbrom) continue;
         std::ifstream gin(gbrom, std::ios::binary);
         std::vector<uint8_t> gb((std::istreambuf_iterator<char>(gin)), std::istreambuf_iterator<char>());
-        gPlatform.gbPak = std::make_shared<vfs::directory>();
+        auto& gbPak = gPlatform.gbPak[i];
+        gbPak = std::make_shared<vfs::directory>();
         std::string gtitle(gb.size() > 0x144 ? (const char*)&gb[0x134] : "", gb.size() > 0x144 ? 15 : 0);
-        gPlatform.gbPak->setAttribute("title", string{ gtitle.c_str() });
-        const char* board = getenv("ARES_REF_GBBOARD");
-        gPlatform.gbPak->setAttribute("board", string{ board ? board : "MBC5" });
-        gPlatform.gbPak->append("program.rom", gb);
+        gbPak->setAttribute("title", string{ gtitle.c_str() });
+        const char* board = env("ARES_REF_GBBOARD");
+        gbPak->setAttribute("board", string{ board ? board : "MBC5" });
+        gbPak->append("program.rom", gb);
         std::vector<uint8_t> sram(32 * 1024, 0xFF);
-        if (const char* gbsav = getenv("ARES_REF_GBSAV")) {
+        if (const char* gbsav = env("ARES_REF_GBSAV")) {
             std::ifstream sin(gbsav, std::ios::binary);
             std::vector<uint8_t> d((std::istreambuf_iterator<char>(sin)), std::istreambuf_iterator<char>());
             if (!d.empty()) sram = d;
         }
-        gPlatform.gbPak->append("save.ram", sram);
-        auto pak = root->find<Node::Port>("Controller Port 1/Gamepad/Pak");
+        gbPak->append("save.ram", sram);
+        string port{ "Controller Port ", i + 1 };
+        if (i) {
+            if (auto pad = root->find<Node::Port>(port); pad && !pad->connected()) { pad->allocate("Gamepad"); pad->connect(); }
+        }
+        auto pak = root->find<Node::Port>(string{ port, "/Gamepad/Pak" });
         if (pak) {
             pak->allocate("Transfer Pak");
             pak->connect();
-            if (auto slot = root->find<Node::Port>("Controller Port 1/Gamepad/Pak/Transfer Pak/Cartridge Slot")) {
+            if (auto slot = root->find<Node::Port>(string{ port, "/Gamepad/Pak/Transfer Pak/Cartridge Slot" })) {
                 slot->allocate();
                 slot->connect();
-                fprintf(stderr, "[ref] Transfer Pak with %s\n", gbrom);
+                fprintf(stderr, "[ref] %s: Transfer Pak with %s\n", port.data(), gbrom);
             } else {
                 fprintf(stderr, "[ref] no Game Boy cartridge slot (ares built without the Game Boy core?)\n");
             }
@@ -1286,15 +1303,18 @@ static int realMain(int argc, char** argv) {
     }
     double secs = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
     fprintf(stderr, "[ref] %llu frames in %.1f s, %llu pictures\n", (unsigned long long)endFrame, secs, (unsigned long long)gPictures.load());
-    // ARES_REF_GBSAV_OUT=<file>: the Transfer Pak cartridge's battery RAM as the game left it
-    if (const char* gbout = getenv("ARES_REF_GBSAV_OUT"); gbout && gPlatform.gbPak) {
-        Nintendo64::controllerPort1.save();
-        if (auto fp = gPlatform.gbPak->read("save.ram")) {
+    // ARES_REF_GBSAV_OUT=<file> (ARES_REF_GBSAV2_OUT for controller 2): the Transfer Pak cartridge's battery RAM as
+    // the game left it
+    for (int i = 0; i < 2; i++) {
+        const char* gbout = getenv(i ? "ARES_REF_GBSAV2_OUT" : "ARES_REF_GBSAV_OUT");
+        if (!gbout || !gPlatform.gbPak[i]) continue;
+        if (i) Nintendo64::controllerPort2.save(); else Nintendo64::controllerPort1.save();
+        if (auto fp = gPlatform.gbPak[i]->read("save.ram")) {
             std::vector<uint8_t> bytes(fp->size());
             fp->seek(0);
             fp->read({ bytes.data(), bytes.size() });
             std::ofstream(gbout, std::ios::binary).write((const char*)bytes.data(), bytes.size());
-            fprintf(stderr, "[ref] gb save -> %s (%zu bytes)\n", gbout, bytes.size());
+            fprintf(stderr, "[ref] gb save %d -> %s (%zu bytes)\n", i + 1, gbout, bytes.size());
         }
     }
     if (gPlatform.wav) fclose(gPlatform.wav);

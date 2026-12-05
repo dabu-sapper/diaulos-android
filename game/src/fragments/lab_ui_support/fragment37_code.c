@@ -14,6 +14,8 @@ typedef struct Lab37State {
     u8 *previewPixels;         // N64 0x0C: func_80043678 (the preview's rendered image)
     void (*close)(void);       // N64 0x54
     void *textures[18];        // N64 0x360..0x3A4: func_8004C990(0x14C, 0..17)
+    void (*swap)(s8, s8, u16); // N64 0x58: called with the two picked slots (the byte at 0x5C follows it)
+    u8 *picked;                // N64 0x3AC: points at the picked-slot flags at 0x3B0
 } Lab37State;
 #define LAB37 ((Lab37State *)D_88804050)
 
@@ -225,7 +227,7 @@ void func_888003EC(void)
             *((s8 *) (D_88804050 + 0x11)) = 3;
             *((s8 *) (D_88804050 + 0x27)) = *((s16 *) (D_88804050 + 0x24));
  D_88804050[(*((s8 *) (D_88804050 + 0x26))) + 0x3B0] = 0; D_88804050[(*((s8 *) (D_88804050 + 0x27))) + 0x3B0] = 0;
-            (*((void (**)(s8, s8, u16)) (D_88804050 + 0x58)))(*((s8 *) (D_88804050 + 0x26)), *((s8 *) (D_88804050 + 0x27)), *((u16 *) (D_88804050 + 0x3B4)));
+            LAB37->swap(*((s8 *) (D_88804050 + 0x26)), *((s8 *) (D_88804050 + 0x27)), *((u16 *) (D_88804050 + 0x3B4)));
           }
         }
       }
@@ -408,16 +410,16 @@ void func_88800EC8(s8 arg0) {
             case 1: ptr = LAB37->textures[5]; break;
             case 20: ptr = LAB37->textures[6]; break;
             case 2: ptr = LAB37->textures[7]; break;
-            case 8: ptr = *(void **)(D_88804050 + 0x380); break;
-            case 22: ptr = *(void **)(D_88804050 + 0x384); break;
-            case 4: ptr = *(void **)(D_88804050 + 0x388); break;
-            case 25: ptr = *(void **)(D_88804050 + 0x38C); break;
-            case 0: ptr = *(void **)(D_88804050 + 0x390); break;
-            case 3: ptr = *(void **)(D_88804050 + 0x394); break;
-            case 24: ptr = *(void **)(D_88804050 + 0x398); break;
-            case 5: ptr = *(void **)(D_88804050 + 0x39C); break;
-            case 9: ptr = *(void **)(D_88804050 + 0x3A0); break;
-            case 21: ptr = *(void **)(D_88804050 + 0x3A4); break;
+            case 8: ptr = LAB37->textures[8]; break;
+            case 22: ptr = LAB37->textures[9]; break;
+            case 4: ptr = LAB37->textures[10]; break;
+            case 25: ptr = LAB37->textures[11]; break;
+            case 0: ptr = LAB37->textures[12]; break;
+            case 3: ptr = LAB37->textures[13]; break;
+            case 24: ptr = LAB37->textures[14]; break;
+            case 5: ptr = LAB37->textures[15]; break;
+            case 9: ptr = LAB37->textures[16]; break;
+            case 21: ptr = LAB37->textures[17]; break;
         }
         func_8004D1FC(ptr);
         ((s8 *)D_88804050)[0x28] = ((s8 *)D_88804050)[0x29];
@@ -1047,14 +1049,14 @@ void func_88802DCC(s32 mode, u8 *pokemon, void (*open)(void), void (*draw)(void)
         *(s16 *)(D_88804050 + 0x24) = 0;
         D_88804050[0x11] = 0;
         *(s32 *)(D_88804050 + 0x3A8) = 1;
-        *(void **)(D_88804050 + 0x3AC) = D_88804050 + 0x3B0;
+        LAB37->picked = D_88804050 + 0x3B0; // PORT: host field (was textures[19], past the array)
         for (i = 0; i < 4; i++) {
             if (pokemon[i + 2] == 0) break;
             if (pokemon[i + 2] == 252) strings[i] = func_8004C874(38, 42);
             else strings[i] = func_80062CE0(pokemon[i + 2]);
         }
         *(s16 *)(D_88804050 + 0x3B4) = func_88002958((u8 **)strings, i, 8, 1) + 24;
-        *(void **)(D_88804050 + 0x58) = swap;
+        LAB37->swap = swap; // PORT: host field (an 8-byte pointer at N64 0x58 ran into the byte at 0x5C)
         D_88804050[0x5C] = *(u8 *)&arg7 + 1;
     }
     }

@@ -22,6 +22,11 @@ git -C "$WORK/ares" checkout -q "$ARES_COMMIT"
 if ! grep -q "hostHooks" "$WORK/ares/ares/n64/cpu/cpu.hpp"; then
     git -C "$WORK/ares" apply "$HERE/ares-host-hooks.patch"
 fi
+# one Game Boy cartridge per Transfer Pak (stock ares shares one global cartridge between all four paks, so two paks
+# always showed the same game): two-cart features (trade, two-player Transfer Pak modes) need it
+if ! grep -q "CartridgeSlot slot" "$WORK/ares/ares/n64/controller/gamepad/gamepad.hpp"; then
+    git -C "$WORK/ares" apply "$HERE/ares-multi-transfer-pak.patch"
+fi
 # add the driver target before the top-level CMakeLists' final return()
 if ! grep -q "ares_ref" "$WORK/ares/CMakeLists.txt"; then
     python3 -I - "$WORK/ares/CMakeLists.txt" "$HERE/ares_ref.cpp" <<'EOF'

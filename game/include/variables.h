@@ -2466,7 +2466,7 @@ extern u8 D_8419E84C[];
 extern u8 D_8419E918;
 extern u8 D_8419E91A;
 extern u8 D_8419E920[];
-extern u8 D_8419EE00[];
+extern u8 D_8419EE00[0x264]; // PORT: sized (two 0x132-byte COM memory sides); unsized it was lifted only up to D_8419EE20
 extern u8 D_8419EE01[];
 extern u8 D_8419EE03[];
 extern u8 D_8419EE12[];

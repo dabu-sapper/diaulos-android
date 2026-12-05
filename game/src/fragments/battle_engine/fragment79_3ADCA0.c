@@ -2422,10 +2422,12 @@ void func_84145B2C(void *arg0) {
     }
 }
 
-// PORT: in a widescreen picture each side's HUD (its name plate, status box, portrait frame, Poké Ball row and command
-// bar: panel kinds 0-8, side in byte 1) sits at its screen edge and slides in from there instead of out of the middle
-// of the picture (gDPPortAnchorLeft/Right in DiaulosPort.h). The message box and the wipes stay where they are. Emits
-// a marker only when the anchor changes; BattleHud_AnchorEnd closes it. Nothing is emitted at 4:3.
+// PORT: in a widescreen picture each side's HUD sits at its screen edge and slides in from there instead of out of the
+// middle of the picture (gDPPortAnchorLeft/Right in DiaulosPort.h): every panel of a side (side in byte 1) moves with
+// it: name plate, status box, portrait frame, Poké Ball row, command bar (kinds 0-8), the move list (9), the switch
+// menu (12), the quit prompt (14), their "MOVE"/"STATUS" hints (19, 20) and the side's other panels. The message box
+// (kinds 16, 17), the trainer portrait beside it (18) and the wipes (23-27) stay where they are. Emits a marker only
+// when the anchor changes; BattleHud_AnchorEnd closes it. Nothing is emitted at 4:3.
 static s32 sHudAnchor = 0;
 
 static void BattleHud_AnchorFor(u8 *panel) {
@@ -2433,7 +2435,7 @@ static void BattleHud_AnchorFor(u8 *panel) {
     if (Port_WideMarginN64Exact() <= 0.0f) {
         return;
     }
-    if (!(panel[8] & 1) && panel[0] <= 8) {
+    if (!(panel[8] & 1) && panel[0] != 16 && panel[0] != 17 && panel[0] != 18 && !(panel[0] >= 23 && panel[0] <= 27)) {
         anchor = panel[1] == 0 ? -1 : 1;
     }
     if (anchor == sHudAnchor) {
