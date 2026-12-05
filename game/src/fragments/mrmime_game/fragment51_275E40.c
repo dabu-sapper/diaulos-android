@@ -234,7 +234,7 @@ s32 func_863006F8(void) {
 
 u32 func_8003570C();
 void func_863007B8(void *arg0) {
-    (*(f32 *)((u8 *)(arg0) + (0x38))) = (f32) ((((f32) func_8003570C() / 4294967296.0f) - 0.5f) * 0.5f);
+    (*(f32 *)((u8 *)(arg0) + (0x38))) = (f32) (((Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f) - 0.5f) * 0.5f);
 }
 
 extern void func_87D00720(f32 *, f32 *, f32 *, f32 *, f32 *);
@@ -742,7 +742,7 @@ void Fragment51_InitPlayerActor(s32 player_index) {
         player->score = 0;
         player->position_x = actor->model.unk_024.x;
         player->position_y = actor->model.unk_024.y;
-        player->unk_38 = func_8003570C() / 4294967296.0f - 0.5f;
+        player->unk_38 = Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f - 0.5f;
         player->unk_34 = 0.5;
         player->companion = Fragment51_CloneScaledActor(actor);
         player->companion_x = player->companion->model.unk_024.x;
@@ -1176,7 +1176,8 @@ void Fragment51_UpdateSpawnCount(void) {
             }
             ((Fragment51SpawnContext *)D_863075D8)->elapsed_frames = 0;
         }
-        if (((Fragment51SpawnContext *)D_863075D8)->actor_count < ((Fragment51SpawnContext *)D_863075D8)->desired_count) {
+        // PORT: the ball pool's in-use count lives in the host pool (was N64 offset 0xDB8, poolDB4.used)
+        if (MM_HOST->poolDB4.used < ((Fragment51SpawnContext *)D_863075D8)->desired_count) {
             func_86306D3C();
         }
     }

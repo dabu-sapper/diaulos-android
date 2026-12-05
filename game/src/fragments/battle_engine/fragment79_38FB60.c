@@ -58,13 +58,8 @@ s32 BattleAnim_StepToS16(s16* arg0, s16 arg1, s16 arg2) {
 }
 
 void func_841203B4(f32 *arg0, f32 arg1, f32 arg2) {
-    f32 temp_fv0;
-    f64 temp_fv1;
-
-    temp_fv0 = *arg0;
-    *arg0 = ((arg1 - temp_fv0) * arg2) + temp_fv0;
-    temp_fv1 = (f64)*(volatile f32 *)arg0;
-    if ((temp_fv1 < D_84189C30) && (D_84189C38 < temp_fv1)) {
+    *arg0 = *arg0 + (arg1 - *arg0) * arg2;
+    if (*arg0 < D_84189C30 && *arg0 > D_84189C38) {
         *arg0 = 0.0f;
     }
 }

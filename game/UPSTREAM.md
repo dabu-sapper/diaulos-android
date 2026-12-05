@@ -4,7 +4,7 @@ This directory is the `src/`, `include/` and `lib/ultralib/` of the Pokémon Sta
 [team-hippodrome/pokestadiumgs](https://github.com/team-hippodrome/pokestadiumgs), with the port's changes edited in
 place (marked `PORT` where they are port-only).
 
-Last synced with: `78fd1791` (`master`, decomp PR #2779)
+Last synced with: `edc73b6` (`master`, decomp PR #2781)
 
 Also taken ahead of the sync: decomp PR #2798 (merge `9ca4d700`, the GB Tower fragment
 `src/fragments/gb_tower_emulator/`), whose diff only adds files and applies cleanly on `78fd1791`. The Game Boy CPU,
@@ -31,7 +31,8 @@ then update the commit above. Go one decomp PR (first-parent merge on `master`) 
    leaves undeclared (IDO's implicit declarations) get the port's old declaration back.
 4. `tools/check_proto_width.py` (libclang) and `tools/audit_width.py <build dir>` on the old and new trees: no new
    declaration/definition width mismatches, and every new pointer/integer warning explained.
-5. Build the decomp at `<to>` (`make extract && make rom`), then `tools/lift/regen_lift.sh`, `tools/gen_func_table.py`
+5. Build the decomp at `<to>` (`make extract && make rom`), copy its `build/pokestadiumgs-us.map` to
+   `tools/lift/decomp_map/` (the tables are regenerated from that copy), then `tools/lift/regen_lift.sh`, `tools/gen_func_table.py`
    and `tools/gen_fragment_entries.py` with `PORT_DECOMP_DIR` pointing at it.
 6. Boot to game frame 1540 (`PORT_SHOT_AT=300,600,900,1200,1540 PORT_STOP_AT=1540`) and byte-compare the pictures
    with the same run of the tree before the sync; the boot is deterministic at those frames.
@@ -70,3 +71,12 @@ the port's type where the lift got worse, with a PORT note: `D_8418CA20[256]` (u
 entries) and `D_8AB11D08` as `void *` (it holds a pointer; as `u32` it had 4 bytes of storage). Also check the port's
 own lines that used a removed local declaration with a different element size; `wrapold.py` in the sync notes casts
 those uses back to the old view.
+
+Battle engine raw offsets (decomp PR #2781, Dec 2026): the port's fragment 79 is host-typed (ActivePokemon and friends)
+well past the decomp's typing, and the line-level merge of this PR silently dropped whole port functions (diff3 on
+reformatted code). This step was merged function by function instead (`fmerge.py` in the sync notes): a function takes
+the decomp's text only if the port had left it as the decomp base had it (identifier renames allowed, PORT comments
+not) and the new text uses no layout-divergent struct; every other function and all top-level declarations keep the
+port's text. fragment79.h stays the port's, with the decomp's new typedefs appended at its end (unused by port code
+until someone ports them). Check a sync result with `lost_lines.py` (port lines that disappeared without the decomp
+deleting them) before building.

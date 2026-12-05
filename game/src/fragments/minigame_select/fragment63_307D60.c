@@ -270,7 +270,7 @@ void func_87E04AFC(MinigameSelectLevelMenu *arg0) { // PORT: typed (was void *, 
                 second_angle = (f32)(u32)second_draw;
                 third_angle = (f32)(u32)third_draw;
                 func_87F0B2F4(state, (u8 *)&node->model.unk_01E,
-                    (((f32)first_draw / 4294967296.0f) * 90.0f) - 45.0f,
+                    ((Port_IdoU32ToF32(first_draw) / 4294967296.0f) * 90.0f) - 45.0f,
                     ((second_angle / 4294967296.0f) * 90.0f) - 45.0f,
                     ((third_angle / 4294967296.0f) * 360.0f) - 180.0f, 0xF, 0);
             }
@@ -318,7 +318,7 @@ void func_87E04D2C(MinigameSelectLevelMenu *arg0) { // PORT: typed (was void *, 
             second_angle = (f32)(u32)second_draw;
             third_angle = (f32)(u32)third_draw;
             func_87F0B2F4(state, (u8 *)&node->model.unk_01E,
-                (((f32)first_draw / 4294967296.0f) * 90.0f) - 45.0f,
+                ((Port_IdoU32ToF32(first_draw) / 4294967296.0f) * 90.0f) - 45.0f,
                 ((second_angle / 4294967296.0f) * 90.0f) - 45.0f,
                 ((third_angle / 4294967296.0f) * 360.0f) - 180.0f, 0xF, 0);
             node = node->next;

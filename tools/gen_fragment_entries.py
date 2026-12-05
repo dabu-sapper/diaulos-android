@@ -4,9 +4,13 @@ base address and the C function the fragment header jumps to. Fragment code is s
 so loading a fragment only needs to find that function."""
 import re, struct, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
-# the unmodified decomp checkout and build the game is patched from (PORT_DECOMP_DIR, default ../pokestadiumgs)
+# the unmodified decomp checkout and build the game is patched from (PORT_DECOMP_DIR, default ../pokestadiumgs); its link
+# map is read from PORT_DECOMP_MAP if set, else from that checkout, else the copy committed at tools/lift/decomp_map/
 dec = pathlib.Path(__import__("os").environ.get("PORT_DECOMP_DIR", root.parent / "pokestadiumgs"))
-mp = (dec / "build/pokestadiumgs-us.map").read_text(errors="replace").split("\n")
+_mapf = __import__("os").environ.get("PORT_DECOMP_MAP") or dec / "build/pokestadiumgs-us.map"
+if not pathlib.Path(_mapf).exists() and not __import__("os").environ.get("PORT_DECOMP_DIR"):
+    _mapf = root / "tools/lift/decomp_map/pokestadiumgs-us.map"
+mp = pathlib.Path(_mapf).read_text(errors="replace").split("\n")
 __import__("sys").path.insert(0, str(root / "tools"))
 from port_names import rename_lines  # Diaulos-only names (tools/port_names.txt)
 mp = rename_lines(mp)

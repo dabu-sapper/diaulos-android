@@ -2163,20 +2163,16 @@ s32 func_80056024(s32 arg0) { s32 result = 0; switch (arg0) { case 5: result = 1
 
 extern void func_80055EF0(void *, s32);
 s32 func_800560F0(s32 arg0) {
+    // PORT: the N64 code copied the 0x18-byte record to 4 bytes below a 0x18-byte local array (its stack frame had room
+    // there); on the host that wrote over the saved return address and the White City menu jumped to a truncated one.
+    unk_func_80055EF0 rec;
     s32 result = 1;
-    u8 local[0x18];
-    s32 mode;
-    if (arg0 != 0) {
-        mode = 1;
-    } else {
-        mode = 0;
-    }
-    func_80055EF0((u8 *)local - 4, mode);
-    if ((((u8 *)local - 4)[6] & 1) != 1) result = 0;
-    if ((((u8 *)local - 4)[7] & 0xF) != 0xF) result = 0;
-    if ((((u8 *)local - 4)[8] & 0xF) != 0xF) result = 0;
-    if ((((u8 *)local - 4)[9] & 1) != 1) result = 0;
-    if ((*(u16 *)((u8 *)local - 2) & 0x100) == 0) result = 0;
+    func_80055EF0(&rec, arg0 != 0 ? 1 : 0);
+    if ((rec.unk_06 & 1) != 1) result = 0;
+    if ((rec.unk_07 & 0xF) != 0xF) result = 0;
+    if ((rec.unk_08 & 0xF) != 0xF) result = 0;
+    if ((rec.unk_09 & 1) != 1) result = 0;
+    if ((rec.unk_02 & 0x100) == 0) result = 0;
     return result;
 }
 

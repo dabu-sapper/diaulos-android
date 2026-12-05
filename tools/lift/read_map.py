@@ -5,11 +5,11 @@ and the extra data segments such as fragment25_data2) its ROM offset, link addre
 symbol it defines. Names the decomp's aliases.ld assigns (`D_x = D_y + n`) are listed under "provided" with their
 address. The output holds names and addresses only, nothing from the ROM.
 
-Usage: tools/lift/read_map.py <pokestadiumgs checkout> <out.json>"""
+Usage: tools/lift/read_map.py <pokestadiumgs checkout, or its build/pokestadiumgs-us.map> <out.json>"""
 import json, re, sys, pathlib
 
 dec = pathlib.Path(sys.argv[1])
-mp = (dec / "build/pokestadiumgs-us.map").read_text(errors="replace").splitlines()
+mp = (dec if dec.is_file() else dec / "build/pokestadiumgs-us.map").read_text(errors="replace").splitlines()
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from port_names import rename_lines  # Diaulos-only names (tools/port_names.txt)
 mp = rename_lines(mp)

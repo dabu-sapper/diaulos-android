@@ -564,7 +564,7 @@ void func_86601188(s32 arg0, s32 arg1) {
     rand2 = func_8003570C();
     func_87F03884(&D_86607260, 0, (&D_86607410[arg0]), (f32)type, (f32)color, (f32)zscale,
                   (rand0 % 31) * 0x200,
-                  ((f32)rand1 / 4294967296.0f) * 1.5f * (f32)scale,
+                  (Port_IdoU32ToF32(rand1) / 4294967296.0f) * 1.5f * (f32)scale,
                   rand2 % (count + 1) + 1);
 }
 
@@ -641,7 +641,7 @@ void func_86601408(s32 arg0) {
             (f32)D_86606B1C * D_80088E50[table_index] + (f32)*(s32 *)((u8 *)D_86606B20 + *(s32 *)(player + 0x28) * 2 * 4 - 8),
             (f32)D_86606B1C * D_80087E50[table_index] + (f32)*(s32 *)((u8 *)D_86606B20 + *(s32 *)(player + 0x28) * 2 * 4 - 4),
             -260.0f, angle - 0x3FFF,
-            ((f32)rand0 / 4294967296.0f) * 0.7f * 6.0f,
+            (Port_IdoU32ToF32(rand0) / 4294967296.0f) * 0.7f * 6.0f,
             (rand1 % 5) + 2);
     }
 }
@@ -661,7 +661,7 @@ void func_866016D0(s32 arg0) {
     rand2 = func_8003570C();
     coords = D_86606B40[arg0];
     ptr = (&D_866079B0[arg0]);
-    func_87F03884(&D_866072E8, 0, ptr, (f32)coords[0], (f32)coords[1], 0.0f, (rand0 % 31) * 0x200, ((f32)rand1 / 4294967296.0f) * 0.5f * (f32)2, rand2 & 3);
+    func_87F03884(&D_866072E8, 0, ptr, (f32)coords[0], (f32)coords[1], 0.0f, (rand0 % 31) * 0x200, (Port_IdoU32ToF32(rand1) / 4294967296.0f) * 0.5f * (f32)2, rand2 & 3);
 }
 
 /* mkdraft:func_866017E0 begin */

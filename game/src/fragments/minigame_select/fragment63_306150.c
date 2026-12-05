@@ -606,9 +606,9 @@ void func_87E03E48(MinigameSelectPlayerMenu *arg0) {
             rand_x = func_8003570C();
             rand_y = func_8003570C();
             rand_z = func_8003570C();
-            func_87F0B2F4(state, (u8 *)&node->model.unk_01E, (((f32)rand_x / 4294967296.0f) * 90.0f) - 45.0f,
-                (((f32)rand_y / 4294967296.0f) * 90.0f) - 45.0f,
-                (((f32)rand_z / 4294967296.0f) * 360.0f) - 180.0f, 0xF, 0);
+            func_87F0B2F4(state, (u8 *)&node->model.unk_01E, ((Port_IdoU32ToF32(rand_x) / 4294967296.0f) * 90.0f) - 45.0f,
+                ((Port_IdoU32ToF32(rand_y) / 4294967296.0f) * 90.0f) - 45.0f,
+                ((Port_IdoU32ToF32(rand_z) / 4294967296.0f) * 360.0f) - 180.0f, 0xF, 0);
             node = node->next;
         } while (node != NULL);
     }

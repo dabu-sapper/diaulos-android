@@ -188,7 +188,7 @@ void func_86800594(void) {
         case 0:
             break;
         case 1:
-            *(f32 *)((u8 *)&D_8682EE18[i] + 0x100) = func_8003570C() / 4294967296.0f * 0.1f;
+            *(f32 *)((u8 *)&D_8682EE18[i] + 0x100) = Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f * 0.1f;
             *(f32 *)((u8 *)&D_8682EE18[i] + 0xF4) = (f32)((f64)(func_8003570C() / 4294967296.0f * 0.2f) + 0.2);
             if (i == *(s32 *)((u8 *)&D_8682F2A8 + 0x38)) {
                 *(f32 *)((u8 *)&D_8682EE18[i] + 0x100) = 0.0f;
@@ -198,7 +198,7 @@ void func_86800594(void) {
             *(f32 *)((u8 *)&D_8682EE18[i] + 0xFC) = 0.0f;
             break;
         case 2:
-            *(f32 *)((u8 *)&D_8682EE18[i] + 0x100) = func_8003570C() / 4294967296.0f * 0.20f; // FAKE: "0.2f" here scores 0; all five plain scores 2120
+            *(f32 *)((u8 *)&D_8682EE18[i] + 0x100) = Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f * 0.20f; // FAKE: "0.2f" here scores 0; all five plain scores 2120
             if (i == *(s32 *)((u8 *)&D_8682F2A8 + 0x38)) {
                 *(f32 *)((u8 *)&D_8682EE18[i] + 0x100) = 0.10f; // FAKE: "0.1f" here scores 0; all five plain scores 2120
             }
@@ -392,7 +392,7 @@ void func_8680105C(s32 arg0) {
     func_8003570C();
     ptr = D_868086C8 + arg0 * 0x168;
     zero = 0.0f;
-    func_87F03884(D_868085C0, 0, ptr, 20.0f, *(f32 *)(ptr + 0xB0) - *(f32 *)(ptr + 0x28) + 30.0f, zero, (rand0 % 31) * 0x200, ((f32)rand1 / 4294967296.0f) * 1.8f * (f32)scale_multiplier, 1);
+    func_87F03884(D_868085C0, 0, ptr, 20.0f, *(f32 *)(ptr + 0xB0) - *(f32 *)(ptr + 0x28) + 30.0f, zero, (rand0 % 31) * 0x200, (Port_IdoU32ToF32(rand1) / 4294967296.0f) * 1.8f * (f32)scale_multiplier, 1);
 }
 
 extern f32 __cosf(f32);
@@ -497,12 +497,12 @@ void func_868014C0(s32 arg0) {
             case 3:
                 D_8682EE18[arg0].timer = 120 - ((func_8003570C() % 21) * D_8682F2D4) / 4;
                 D_8682EE18[arg0].unk_10C = -1;
-                D_8682EE18[arg0].speed = (D_8682EE18[arg0].base_speed + func_8003570C() / 4294967296.0f * 0.3f) * D_86807DFC;
+                D_8682EE18[arg0].speed = (D_8682EE18[arg0].base_speed + Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f * 0.3f) * D_86807DFC;
                 break;
             case 4:
                 D_8682EE18[arg0].timer = 80 - ((func_8003570C() % 21) * D_8682F2D4) / 2;
                 D_8682EE18[arg0].unk_10C = -1;
-                D_8682EE18[arg0].speed = (D_8682EE18[arg0].base_speed + func_8003570C() / 4294967296.0f * 0.5f) * D_86807DFC;
+                D_8682EE18[arg0].speed = (D_8682EE18[arg0].base_speed + Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f * 0.5f) * D_86807DFC;
                 break;
             }
             D_8682EE18[arg0].target = -1;
@@ -2036,7 +2036,7 @@ void func_86806044(s32 arg0) {
     rand1 = func_8003570C();
     rand2 = func_8003570C();
     ptr = D_86808C68 + arg0 * 0x168;
-    func_87F03884(D_868085E8, 0, ptr, 0.0f, *(f32 *)(ptr + 0xB0) - 20.0f, -20.0f, (rand0 % 31) * 0x200, ((f32)rand1 / 4294967296.0f) * 1.5f * D_8682F30C, (rand2 % (D_8682F310 + 1)) + 1);
+    func_87F03884(D_868085E8, 0, ptr, 0.0f, *(f32 *)(ptr + 0xB0) - 20.0f, -20.0f, (rand0 % 31) * 0x200, (Port_IdoU32ToF32(rand1) / 4294967296.0f) * 1.5f * D_8682F30C, (rand2 % (D_8682F310 + 1)) + 1);
 }
 
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
