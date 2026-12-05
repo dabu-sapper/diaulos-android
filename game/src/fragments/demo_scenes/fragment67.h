@@ -16,8 +16,15 @@ typedef struct Fragment67CameraPreset {
     /* 0x0C */ s16 pitch;
     /* 0x0E */ s16 yaw;
     /* 0x10 */ f32 dist;
-    /* 0x14 */ u8 unk_14[8];
+    /* 0x14 */ f32 modelY;   // the Pokémon's height offset (D_82911B94 in the decomp; Lugia's shot uses -17)
+    /* 0x18 */ s16 modelYaw; // the Pokémon's turn (D_82911B98 in the decomp; Skarmory 4320, Lugia -4860)
+    /* 0x1A */ s16 pad1A;
 } Fragment67CameraPreset; // size = 0x1C
+
+// The opening's eight shots (Scizor, Donphan, Bellossom, Skarmory, Umbreon, Pichu, Lugia, Ho-Oh), indexed by
+// D_82918858. PORT: sized: unsized, the lifter took only the first preset and shots 1-7 read past it (the Pokémon after
+// Scizor were placed off camera).
+extern Fragment67CameraPreset D_82911B80[8];
 
 typedef struct unk_D_82911E50_Bytes {
     s8 bytes[4];

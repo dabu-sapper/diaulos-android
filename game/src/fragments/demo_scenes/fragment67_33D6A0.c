@@ -13,6 +13,7 @@ u16 Port_ModelAnimEndFrame(const void *curve); // PORT: game/src/3EA20.c
 #include "7A50.h"
 #include "25B20.h"
 #include "3280.h"
+#include "DiaulosPort.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 StageFade_StartFromTransparent(s32);
@@ -71,15 +72,12 @@ void func_82900C40(unk_D_8291A7C0_000 *record) { // PORT: typed record accesses 
                   *(void **)*(void **)((u8 *)record->loadContext->loadedModel + 8));
     model->unk_000.unk_02 &= ~0x40;
     ModelAnim_SetResourceAnimation((SceneAnimationResource *)record->loadContext, (u8 *)model, 0);
-    Vec3f_SetComponentsDuplicate((f32 *)&model->unk_024,
-        0.0f, *(f32 *)((u8 *)&D_82911B94 + (D_82918858 * 0x1C)), 0.0f);
-    Vec3s_SetComponents(&model->unk_01E,
-        0, *(s16 *)((u8 *)&D_82911B98 + (D_82918858 * 0x1C)), 0);
+    Vec3f_SetComponentsDuplicate((f32 *)&model->unk_024, 0.0f, D_82911B80[D_82918858].modelY, 0.0f); // PORT: typed
+    Vec3s_SetComponents(&model->unk_01E, 0, D_82911B80[D_82918858].modelYaw, 0); // PORT: typed (was D_82911B98 + i * 0x1C)
     record->active = 0;
     D_829188C8 = 0;
 }
 
-extern Fragment67CameraPreset D_82911B80[];
 // PORT: D_829188A0 is the scene camera (S1_unk_D_86002F34_00C); its fields were raw N64 offsets. The decomp's s32
 // reads of fovy and the eye were register-passing stand-ins for the f32 parameters the callees take.
 void func_82900D78(void) {
@@ -109,8 +107,28 @@ void func_82900E98(void) {
 }
 
 void func_82900EFC(void) {
-    GeoCamera_SetViewport(D_829188A0, D_829188A0->unk_18.x, D_829188A0->unk_18.y, D_829188A0->unk_18.width,
-                          D_829188A0->unk_18.height);
+    s16 x = D_829188A0->unk_18.x;
+    s16 width = D_829188A0->unk_18.width;
+    // PORT: widescreen. The shot's panel (background, clear and black strips: rectangles) is drawn in the 4:3 area at
+    // the picture's centre, but a viewport and its scissor map onto the whole wide picture, so the Pokémon reached past
+    // the panel into margins nothing clears (Scizor's hall of mirrors). The viewport is put where the panel is; its
+    // narrower width also narrows the perspective's aspect, which cancels libultraship's widescreen squeeze of the
+    // vertices, so the shot looks as at 4:3. The intro's picture is 640 wide; rounded inwards to stay inside the panel.
+    // Nothing changes at 4:3.
+    const f32 squeeze = 1.0f / Port_WidenViewSpan(1.0f);
+    if (squeeze < 1.0f) {
+        const f32 left = 320.0f + (x - 320.0f) * squeeze;
+        const f32 right = 320.0f + (x + width - 320.0f) * squeeze;
+        s32 x0 = (s32)left;  // (both positive: truncation is floor)
+        s32 x1 = (s32)right;
+
+        if (x0 < left) {
+            x0++;
+        }
+        x = (s16)x0;
+        width = (s16)(x1 - x0);
+    }
+    GeoCamera_SetViewport(D_829188A0, x, D_829188A0->unk_18.y, width, D_829188A0->unk_18.height);
     GeoCamera_SetPerspective(D_829188A0, D_829188A0->unk_24.fovy, 20.0f, 6400.0f);
     func_80038E14(D_829188A0, D_829188A0->unk_60.eye.x, D_829188A0->unk_60.eye.y, D_829188A0->unk_60.eye.z,
                   D_829188A0->unk_60.at.x, D_829188A0->unk_60.at.y, D_829188A0->unk_60.at.z, 0);

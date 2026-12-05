@@ -1,0 +1,13 @@
+# Boot: N64 logo -> the opening (fragment67 mode 0: eight Pokémon shown in panels) -> title. No input. One checkpoint
+# in each Pokémon's shot, then the title. The port runs the boot faster than ares and gains on it through the opening,
+# hence the wide ares window.
+@window 60 300
+430 shot:scizor
+145 shot:donphan
+140 shot:bellossom
+145 shot:skarmory
+140 shot:umbreon
+150 shot:pichu
+150 shot:lugia
+170 shot:ho_oh
+580 shot:title

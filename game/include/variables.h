@@ -1319,8 +1319,6 @@ extern u8 D_828029AC[];
 extern s32 D_82802A5C;
 extern u8 D_82911B00[];
 extern u8 D_82911B40[];
-extern s32 D_82911B94;
-extern s16 D_82911B98;
 extern u8 D_82911C60[];
 extern u8 D_82911C68[];
 extern u8 D_82911C6A[];
