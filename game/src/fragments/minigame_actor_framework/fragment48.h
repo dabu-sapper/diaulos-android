@@ -2,6 +2,7 @@
 #define _FRAGMENT48_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef u8 *(*Func87C01730Callback)(s32, s32);
 
@@ -64,6 +65,44 @@ typedef struct F48Camera {
 } F48Camera;
 
 /* Function prototypes */
+/* the animation player: a node, the animation list it follows and the playback state (N64 offsets 0x00-0x27, as 0x28
+ * bytes; its pointers were 32-bit words) */
+typedef struct ActorAnimPlayer {
+    /* 0x00 */ S1_unk_D_86002F58_004_000 *node;
+    /* 0x04 */ const s16 *sequence;   // animation indices; -1 stops, -2 holds, below -2 jumps to -(n + 3)
+    /* 0x08 */ f32 frame;
+    /* 0x0C */ f32 speed;
+    /* 0x10 */ f32 eventFrame;
+    /* 0x14 */ s16 animation;         // -1 none
+    /* 0x16 */ s16 position;          // in `sequence`
+    /* 0x18 */ s32 finished;
+    /* 0x1C */ s32 held;
+    /* 0x20 */ s32 hasEvents;
+    /* 0x24 */ const unk_func_87C01910 *table; // 12-byte entries: event track, flag, probability
+} ActorAnimPlayer;
+
+SceneAnimationBank *func_87C01730(S1_unk_D_86002F58_004_000 *node);
+s32 func_87C0177C(s16 *arg0);
+u8 *func_87C017D0(S1_unk_D_86002F58_004_000 *node, s32 index);
+u8 *func_87C0182C(S1_unk_D_86002F58_004_000 *node, s32 index);
+void func_87C01888(ActorAnimPlayer *arg0, S1_unk_D_86002F58_004_000 *node, const unk_func_87C01910 *table);
+void func_87C01910(ActorAnimPlayer *arg0);
+void func_87C019B0(ActorAnimPlayer *arg0, s16 arg1);
+s32 func_87C019DC(ActorAnimPlayer *arg0);
+void func_87C01A90(ActorAnimPlayer *arg0);
+void func_87C01CBC(ActorAnimPlayer *player);
+void func_87C01DB8(ActorAnimPlayer *arg0, s32 arg1, s32 arg2);
+s16 func_87C01E28(ActorAnimPlayer *arg0);
+void func_87C01E30(ActorAnimPlayer *arg0, const s16 *entry, s32 arg2);
+void func_87C01E98(ActorAnimPlayer *arg0, f32 arg1, f32 arg2);
+void func_87C01F6C(ActorAnimPlayer *arg0, f32 arg1);
+f32 func_87C01F78(ActorAnimPlayer *arg0);
+s32 func_87C01F80(S1_unk_D_86002F58_004_000 *node);
+s32 func_87C01FB0(S1_unk_D_86002F58_004_000 *node);
+s32 func_87C01FE0(S1_unk_D_86002F58_004_000 *node, s32 index);
+s32 func_87C02010(S1_unk_D_86002F58_004_000 *node, s32 index);
+s32 func_87C02040(S1_unk_D_86002F58_004_000 *node, s32 index);
+
 f64 func_87C00090(f64 arg0, f64 arg1, f64 arg4);
 void func_87C000E4(f64 arg0, f64 arg1);
 void * func_87C00144(void *arg0);
@@ -104,32 +143,13 @@ void func_87C013CC(void *arg0, void *arg1);
 void func_87C01540(void *arg0, void *arg1);
 void func_87C015E4(void *arg0, void *arg1);
 void func_87C01684(void *arg0, void *arg1);
-u8 * func_87C01730(void **arg0);
-s32 func_87C0177C(s16 *arg0);
-void func_87C01888(void *arg0, s32 arg1, s32 arg2);
 f32 func_87C018C8(void);
-void func_87C01910(void *arg0);
-void func_87C019B0(u8 *arg0, s16 arg1);
-s32 func_87C019DC(void *arg0);
-void func_87C01A90(u8 *arg0);
-void func_87C01CBC(u8 *player);
-void func_87C01DB8(u8 *arg0, s32 arg1, s32 arg2);
-s16 func_87C01E28(u8 *arg0);
-void func_87C01E30(void *arg0, void *arg1, s32 arg2);
-void func_87C01E98(u8 *arg0, f32 arg1, f32 arg2);
-void func_87C01F6C(u8 *arg0, f32 arg1);
-f32 func_87C01F78(u8 *arg0);
-s32 func_87C01F80(void **arg0);
-s32 func_87C01FB0(void **arg0);
-s32 func_87C01FE0(void **arg0, s32 arg1);
-s32 func_87C02010(void **arg0, s32 arg1);
-s32 func_87C02040(void **arg0, s32 arg1);
 void func_87C02138(u8 *arg0, f64 arg3, f64 arg4);
-void func_87C021A4(u8 *arg0, s32 arg1, u8 *arg2);
+void func_87C021A4(u8 *arg0, void *arg1, u8 *arg2);
 void func_87C02488(void* arg0, s32 arg1, void* arg2);
-void func_87C02508(s32 arg0);
+void func_87C02508(u8 *arg0);
 void func_87C02538(u8 *arg0);
-void func_87C02594(u8 *arg0, s32 arg1, s32 arg2);
+void func_87C02594(u8 *arg0, void *arg1, void *arg2);
 f64 func_87C025FC(u8 *arg0, u8 *arg1, u8 *arg2);
 f64 func_87C02690(u8 *arg0, u8 *arg1, f64 arg2, u8 *arg3, u8 *arg4, f64 arg5);
 f64 func_87C02764(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, f64 arg4, f64 arg6, f64 arg8);
@@ -157,15 +177,13 @@ void func_87C03B60(u8 *arg0, Vec3f *arg1, s8 *arg2);
 
 f64 fragment48_main(f64 arg0);
 void * func_87C002A8(void *arg0, void *arg1, f64 arg2);
-void func_87C00628(s32 arg0, s32 arg1, s32 arg2);
+void func_87C00628(void *arg0, void *arg1, void *arg2);
 void * func_87C00718(void *arg0, void *arg1, f64 arg2);
 void func_87C00BC8(void *arg0, void *arg1);
 void* func_87C00BF4(void* arg0, void* arg1, f64 arg2);
 f64 MathUtil_Atan2d_fragment48(f64 arg0, f64 arg1);
 f64 func_87C00F9C(f64 arg0);
 void func_87C01048(void *arg0, void *arg1, void *arg2, f64 arg3);
-u8 * func_87C017D0(void **arg0, s32 arg1);
-u8 * func_87C0182C(void **arg0, s32 arg1);
 void func_87C02080(u8 *arg0, f64 arg3, u8 *arg4);
 f64 func_87C022A0(void *arg0, void *arg1, void *arg2, f64 arg3, f64 arg4, f64 arg5, f64 arg6);
 

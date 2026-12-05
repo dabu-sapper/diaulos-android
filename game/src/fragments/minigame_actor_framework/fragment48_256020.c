@@ -1,3 +1,5 @@
+#include <stdio.h>
+#include <stdlib.h>
 #include "global.h"
 #include "fragment48.h"
 
@@ -179,10 +181,10 @@ void *func_87C004C4(void *arg0, void *arg1, void *arg2) {
     return arg0;
 }
 
-void func_87C00628(s32 arg0, s32 arg1, s32 arg2) {
+void func_87C00628(void *arg0, void *arg1, void *arg2) {
     s32 sp18[8];
     func_87C00BC8(sp18, arg2);
-    func_87C004C4((void *)arg0, (void *)arg1, sp18);
+    func_87C004C4(arg0, arg1, sp18);
 }
 
 f64 func_87C00664(void *arg0) {
