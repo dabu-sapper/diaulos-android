@@ -34,8 +34,8 @@ and header lines:
                        both sides get the same save (ares through ARES_REF_FLASH)
   @gb <name> [<save>]  a Transfer Pak with the Game Boy ROM $GB_ROM_<NAME> and the save $GB_SAV_<NAME> (if set), or
                        with <save>, $GB_SAV_<NAME>_<SAVE> (e.g. `@gb green lab`: $GB_SAV_GREEN_LAB, the Lab routes' save)
-  @gb2 <name> [<save>] the same for a second Transfer Pak, in controller 2 (the Lab's trade needs two paks). Port
-                       only: ares shares one Game Boy cartridge between all paks, so it has no two-pak reference
+  @gb2 <name> [<save>] the same for a second Transfer Pak, in controller 2 (the Lab's trade needs two paks). ares
+                       gets it too (each pak holds its own cartridge with tools/ares_ref/ares-multi-transfer-pak.patch)
   @window <before> <after>  the ares frames kept around each checkpoint (default 12 before, 120 after): the port is
                        usually ahead of ares after a load (it loads faster, e.g. the P-OS "NOW LOADING" screen), so
                        tools/screen_diff/compare.py compares the port picture with each of these and keeps the closest;
@@ -437,9 +437,12 @@ def run_ares(r, out):
             env["ARES_REF_GBSAV"] = os.environ[r["gbsav"]]
         env.setdefault("ARES_REF_GBBOARD", gb_board(env["ARES_REF_GBROM"]))
     if r["gb2"]:
-        # ares (pinned commit) has one global Game Boy cartridge shared by every Transfer Pak, so it cannot hold a
-        # second cart: its side of a two-pak route runs with controller 1's pak only and is no reference there.
-        print("[run] @gb2: ares has a single Game Boy cartridge; its frames are not a reference for two-pak screens")
+        # controller 2's Transfer Pak holds its own cartridge (tools/ares_ref/ares-multi-transfer-pak.patch)
+        env["ARES_REF_GBROM2"] = os.environ["GB_ROM_" + r["gb2"]]
+        if r["gbsav2"] in os.environ or r["gbsav2"] != "GB_SAV_" + r["gb2"]:
+            env["ARES_REF_GBSAV2"] = os.environ[r["gbsav2"]]
+        env.setdefault("ARES_REF_GBBOARD2", gb_board(env["ARES_REF_GBROM2"]))
+        env["ARES_REF_PADS"] = str(max(2, int(env.get("ARES_REF_PADS", "1"))))
     if r["syncs"]:
         env["ARES_REF_SYNC_LOG"] = os.path.join(out, "ares_sync.txt")
     if r["rng"]:

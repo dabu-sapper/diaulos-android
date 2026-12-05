@@ -1,0 +1,75 @@
+diff --git a/ares/n64/controller/gamepad/gamepad.hpp b/ares/n64/controller/gamepad/gamepad.hpp
+index 5a4f9e8e2..323b42464 100644
+--- a/ares/n64/controller/gamepad/gamepad.hpp
++++ b/ares/n64/controller/gamepad/gamepad.hpp
+@@ -51,6 +51,10 @@ struct Gamepad : Controller {
+     n1 cartEnable;
+     n2 resetState;
+     n2 addressBank;
++#if defined(CORE_GB)
++    //each Transfer Pak holds its own Game Boy cartridge (two paks can carry two different games)
++    ares::GameBoy::CartridgeSlot slot{"Cartridge Slot"};
++#endif
+   } transferPak;
+ 
+   struct BioSensor {
+diff --git a/ares/n64/controller/gamepad/transfer-pak.cpp b/ares/n64/controller/gamepad/transfer-pak.cpp
+index 556b22ae9..eb9b45e07 100644
+--- a/ares/n64/controller/gamepad/transfer-pak.cpp
++++ b/ares/n64/controller/gamepad/transfer-pak.cpp
+@@ -3,19 +3,19 @@
+ 
+ auto Gamepad::TransferPak::load(Node::Object parent) -> void {
+ #if defined(CORE_GB)
+-  ares::GameBoy::cartridgeSlot.load(parent);
++  slot.load(parent);
+ #endif
+ }
+ 
+ auto Gamepad::TransferPak::unload() -> void {
+ #if defined(CORE_GB)
+-  ares::GameBoy::cartridgeSlot.unload();
++  slot.unload();
+ #endif
+ }
+ 
+ auto Gamepad::TransferPak::save() -> void {
+ #if defined(CORE_GB)
+-  ares::GameBoy::cartridge.save();
++  slot.cartridge.save();
+ #endif
+ }
+ 
+@@ -32,7 +32,7 @@ auto Gamepad::TransferPak::read(u16 address) -> u8 {
+     status.bit(1)   = 0;
+     status.bit(2,3) = resetState;
+     status.bit(4,5) = 0;
+-    status.bit(6)   = !(bool)ares::GameBoy::cartridge.board;
++    status.bit(6)   = !(bool)slot.cartridge.board;
+     status.bit(7)   = pakEnable;
+     if(cartEnable && resetState == 3) resetState = 2;
+     else if(!cartEnable && resetState == 2) resetState = 1;
+@@ -41,7 +41,7 @@ auto Gamepad::TransferPak::read(u16 address) -> u8 {
+   }
+   if(!cartEnable) return 0;
+   n8 data = 0;
+-  return ares::GameBoy::cartridge.read(2, 0x4000 * addressBank + address - 0x4000, data);
++  return slot.cartridge.read(2, 0x4000 * addressBank + address - 0x4000, data);
+ #endif
+   return 0;
+ }
+@@ -73,12 +73,12 @@ auto Gamepad::TransferPak::write(u16 address, u8 data) -> void {
+     cartEnable = data & 1;
+     if(!enabled && cartEnable) {
+       resetState = 3;
+-      ares::GameBoy::cartridge.power();
++      slot.cartridge.power();
+     }
+     return;
+   }
+ 
+   if(!cartEnable) return;
+-  ares::GameBoy::cartridge.write(2, 0x4000 * addressBank + address - 0x4000, data);
++  slot.cartridge.write(2, 0x4000 * addressBank + address - 0x4000, data);
+ #endif
+ };
