@@ -775,7 +775,7 @@ s32 func_822023D8(s32 arg0, u8 *arg1)
         {
           *((s16 *) &((UiNode *)arg1)->x) = (*((s16 *) (p + 0x1C))) + (*((s16 *) (p + 0x34)));
           *((s16 *) &((UiNode *)arg1)->y) = (*((s16 *) (p + 0x1E))) + (*((s16 *) (p + 0x36)));
-          if (q >= D_8220E338)
+          if (q >= D_8220E310 + 0x28) // PORT: D_8220E338 on the N64 (entry 2); a separate symbol on the host
           {
             offset = 0x24;
           }
@@ -937,7 +937,7 @@ s32 func_82202718(s32 arg0, u8 *arg1)
       // First source appearance of index * 0x3C; IDO assigns compiler-temp slots in
       // first-appearance order, and this places the `rec` spill at 0x28(sp) as retail has it.
       s32 keep = index * 0x3C;
-      ((UiImageNode *)arg1)->entry = func_8220268C(D_8220E311[index * 0x14], var_a1);
+      ((UiImageNode *)arg1)->entry = func_8220268C((D_8220E310 + 1)[index * 0x14], var_a1);
       p = ((u8 *) (&D_8220E378)) + keep;
       if (var_a2 != 0)
       {
@@ -1026,7 +1026,7 @@ s32 func_82202A84(s32 arg0, u8 *arg1) {
     temp_v1 = ((UiNode *)arg1)->userData;
     if (arg0 != 0) {
         if (arg0 == 1) {
-            if (D_8220E315[temp_v1 * 0x14] != 2) {
+            if ((D_8220E310 + 5)[temp_v1 * 0x14] != 2) {
                 temp_v0 = (u8 *)&D_8220E378 + (temp_v1 * 0x3C);
                 sp1C = temp_v0;
                 sp30 = temp_v1;
@@ -1297,7 +1297,7 @@ s32 func_82203210(s32 arg0, u8 *arg1) {
 
         case 1: {
             s16 *q = (s16 *)((u8 *)D_8220EB70 + index * 4);
-            switch (D_8220E311[index * 0x14]) {
+            switch ((D_8220E310 + 1)[index * 0x14]) {
             case 1: case 2: case 3: case 4: flag = 1; break;
             }
             if (flag != 0) {
@@ -1381,27 +1381,22 @@ void func_822033BC(void *arg0)
 /* mkdraft:func_822037E4 begin */
 
 void func_822037E4(void) {
-    u8 **slot;
+    // PORT: reads each slot's text node by UiTextNode fields (was N64 offsets +0x8..+0x2C) and walks the four slots
+    // by index (was a pointer compare against the next lifted symbol, D_8220E4E0).
     u8 *record;
-    s32 flag; // FAKE: never read; diff score 18 without it.
+    s32 i;
     s32 result;
     s32 dirty;
-    u8 *text;
-    u8 *style; // FAKE: never read; diff score 10 without it and its assignment.
-    u8 *old_color;
-    u8 *new_color;
+    UiTextNode *text;
     void *font_id; // PORT: a pointer (was 32-bit)
 
     if (((*(u16 *)((u8 *)&D_8220E4C0)) & 8) == 0) {
         return;
     }
     func_800498C4();
-    record = D_8220E310; slot = D_8220E4D0;
-    do {
-        text = *slot;
-        style = text + 0x28; // FAKE: same value as new_color below.
-        old_color = text + 0x2C;
-        new_color = text + 0x28;
+    record = D_8220E310;
+    for (i = 0; i < 4; i++, record += 0x14) {
+        text = (UiTextNode *)D_8220E4D0[i];
         dirty = 0;
         font_id = 0;
         switch (record[5]) {
@@ -1412,34 +1407,31 @@ void func_822037E4(void) {
         }
         if (font_id != 0) {
             Font_EnableTwoCycleTexturing();
-            func_800496A4(*(u16 *)(text + 0x24), 1);
-            func_8004989C(*(s8 *)(text + 0x26));
-            func_8004972C(new_color[0], new_color[1], new_color[2], new_color[3]);
-            if (*(u32 *)old_color != *(u32 *)new_color) {
+            func_800496A4(text->font, 1);
+            func_8004989C(text->spacing);
+            func_8004972C(text->color[0], text->color[1], text->color[2], text->color[3]);
+            if (UiColor_Get(text->color2) != UiColor_Get(text->color)) {
                 dirty = 1;
                 Font_EnableTwoCycleTexturing();
-                func_800497E4(old_color[0], old_color[1], old_color[2], old_color[3]);
+                func_800497E4(text->color2[0], text->color2[1], text->color2[2], text->color2[3]);
             }
-            if (font_id != 0) {
-                result = func_80050518(text[0x27]);
-                switch (result) {
-                case 2:
-                    func_800495BC(*(s16 *)(text + 8), *(s16 *)(text + 0xA), font_id);
-                    break;
-                case 0:
-                    func_800495F8(*(s16 *)(text + 8), *(s16 *)(text + 0xA), 1, font_id);
-                    break;
-                case 1:
-                    func_800495F8(*(s16 *)(text + 8), *(s16 *)(text + 0xA), 2, font_id);
-                    break;
-                }
+            result = func_80050518(text->align);
+            switch (result) {
+            case 2:
+                func_800495BC(text->node.x, text->node.y, font_id);
+                break;
+            case 0:
+                func_800495F8(text->node.x, text->node.y, 1, font_id);
+                break;
+            case 1:
+                func_800495F8(text->node.x, text->node.y, 2, font_id);
+                break;
             }
             if (dirty != 0) {
                 Font_DisableTwoCycleTexturing();
             }
         }
-        record += 0x14;
-    } while (++slot != (u8 **)&D_8220E4E0);
+    }
     func_800499EC();
 }
 /* mkdraft:func_822037E4 end */

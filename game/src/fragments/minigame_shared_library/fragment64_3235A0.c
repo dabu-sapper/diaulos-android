@@ -42,7 +42,7 @@ extern s32 func_800504BC(s16 *);
 // between D_87F0F600/D_87F0F604 and D_87F0F608/D_87F0F60C over a 41-frame
 // cycle; otherwise arg1/arg2 are used as given. The OR operands are written in
 // the order IDO needs to evaluate the channels like retail.
-void func_87F00944(u8 *arg0, unk_func_87F01110_color arg1, unk_func_87F01110_color arg2, s32 arg3) {
+void func_87F00944(UiImageNode *arg0, unk_func_87F01110_color arg1, unk_func_87F01110_color arg2, s32 arg3) { // PORT: arg0 is the image node (was u8 * read at N64 offsets)
     static s32 sPulseTimer = 0; // D_87F0F614
     s32 pad; // keeps pos at sp+0x48
     s16 pos[2];
@@ -85,8 +85,8 @@ void func_87F00944(u8 *arg0, unk_func_87F01110_color arg1, unk_func_87F01110_col
                            ((arg2.rgba[0] & 0xFF) << 24);
         }
     }
-    func_8004D19C(*(s16 *)(arg0 + 8) + pos[0], *(s16 *)(arg0 + 0xA) + pos[1],
-                  func_8004C990(*(u16 *)(arg0 + 0x24), *(u16 *)(arg0 + 0x26)), 0, 0);
+    func_8004D19C(arg0->node.x + pos[0], arg0->node.y + pos[1],
+                  func_8004C990(arg0->archive, arg0->entry), 0, 0); // PORT: N64 +0x8, +0xA, +0x24, +0x26
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
@@ -95,7 +95,7 @@ void func_87F00944(u8 *arg0, unk_func_87F01110_color arg1, unk_func_87F01110_col
 
 /* mkdraft:func_87F01110 begin */
 
-extern void func_87F00944(u8 *arg0, unk_func_87F01110_color arg1, unk_func_87F01110_color arg2, s32 arg3);
+extern void func_87F00944(UiImageNode *arg0, unk_func_87F01110_color arg1, unk_func_87F01110_color arg2, s32 arg3);
 
 // Always returns 1. arg0 == 0 only clears bit 1 of the u16 at arg1 + 2.
 // arg0 == 1 picks a color pair for func_87F00944: the word at D_87F0F610 + 0x10
@@ -118,7 +118,7 @@ s32 func_87F01110(s32 arg0, u8 *arg1) {
     case 1:
         switch (D_87F0F610->mode) {
         case 0:
-            switch ((mode = *(u32 *)(arg1 + 0x20))) {
+            switch ((mode = (u32)(uintptr_t)((UiNode *)arg1)->userData)) {
             case 0:
                 if (D_87F0F610->selected == 2) {
                     selected = 1;
@@ -137,7 +137,7 @@ s32 func_87F01110(s32 arg0, u8 *arg1) {
             }
             break;
         case 1:
-            switch ((mode = *(u32 *)(arg1 + 0x20))) {
+            switch ((mode = (u32)(uintptr_t)((UiNode *)arg1)->userData)) {
             case 0:
                 if (D_87F0F610->selected == 2) {
                     selected = 1;
@@ -151,7 +151,7 @@ s32 func_87F01110(s32 arg0, u8 *arg1) {
             }
             break;
         case 2:
-            switch ((mode = *(u32 *)(arg1 + 0x20))) {
+            switch ((mode = (u32)(uintptr_t)((UiNode *)arg1)->userData)) {
             case 0:
                 if (D_87F0F610->selected == 2) {
                     selected = 1;
@@ -165,9 +165,10 @@ s32 func_87F01110(s32 arg0, u8 *arg1) {
             }
             break;
         }
-        prim.word = 0xFFFFEBFF;
-        env.word = 0xAA5A00FF;
-        func_87F00944(arg1, prim, env, selected);
+        // PORT: set by byte (a word store reverses the bytes on the host): FFFFEBFF, AA5A00FF
+        prim.rgba[0] = 0xFF, prim.rgba[1] = 0xFF, prim.rgba[2] = 0xEB, prim.rgba[3] = 0xFF;
+        env.rgba[0] = 0xAA, env.rgba[1] = 0x5A, env.rgba[2] = 0x00, env.rgba[3] = 0xFF;
+        func_87F00944((UiImageNode *)arg1, prim, env, selected);
         break;
     }
     return 1;
@@ -194,7 +195,7 @@ void func_87F012BC(s32 arg0, void *arg1) {
         temp_v0 = D_87F0F610->mode;
         switch (temp_v0) {                          /* irregular */
         case 0:
-            temp_v0_2 = (*(s32 *)((u8 *)arg1 + 0x20));
+            temp_v0_2 = ((s32)(intptr_t)((UiNode *)arg1)->userData);
             switch (temp_v0_2) {                    /* irregular */
             case 0:
                 if (D_87F0F610->selected == 2) {
@@ -220,7 +221,7 @@ void func_87F012BC(s32 arg0, void *arg1) {
             }
             break;
         case 1:
-            temp_v0_3 = (*(s32 *)((u8 *)arg1 + 0x20));
+            temp_v0_3 = ((s32)(intptr_t)((UiNode *)arg1)->userData);
             switch (temp_v0_3) {                    /* irregular */
             case 0:
                 if (D_87F0F610->selected == 2) {
@@ -239,7 +240,7 @@ void func_87F012BC(s32 arg0, void *arg1) {
             }
             break;
         case 2:
-            temp_v0_4 = (*(s32 *)((u8 *)arg1 + 0x20));
+            temp_v0_4 = ((s32)(intptr_t)((UiNode *)arg1)->userData);
             switch (temp_v0_4) {                    /* irregular */
             case 0:
                 if (D_87F0F610->selected == 2) {

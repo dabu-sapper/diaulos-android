@@ -4,7 +4,7 @@
 #include "global.h"
 #include "fragment30_globals.h"
 
-typedef struct { s16 tick, value, start, end; u8 delay, rise, hold, fall; } Fragment29Envelope;
+// PORT: Fragment29Envelope is in fragment30_globals.h
 
 typedef struct {
     u8 red;
@@ -12,7 +12,7 @@ typedef struct {
     u8 blue;
 } Color_88000510;
 
-typedef struct { u8 pad0[4]; s16 mode; u8 pad6[2]; s32 status; u8 padC[4]; u16 x; u16 alt; s16 out; } Fragment29Node;
+// PORT: Fragment29Node is in fragment30_globals.h
 
 typedef struct { u8 pad0[8]; u16 flags; } Fragment29Input;
 
@@ -35,19 +35,9 @@ typedef struct {
     s32 constrain;
 } F29TextLayout;
 
-typedef struct {
-    u8 **strings;
-    u16 count;
-    u8 unk_06[10];
-} unk_func_880036CC_list;
-
-typedef struct {
-    s32 unk_00;
-    unk_func_880036CC_list lists[2];
-    s32 font;
-    s16 spacingX, spacingY;
-    u16 width, total_width;
-} unk_func_880036CC;
+// PORT: the kind-1 content is LabListPair (fragment30_globals.h).
+typedef LabListColumn unk_func_880036CC_list;
+typedef LabListPair unk_func_880036CC;
 
 
 /* Function prototypes */
@@ -80,7 +70,9 @@ void func_880022F0(void);
 s16 func_8800230C(Fragment29Node *node);
 void func_8800254C(Fragment29Node *node);
 void func_88002640(Fragment29Node *arg0);
-void func_88002720(s16 *arg0, u16 arg1, s32 *arg2);
+void func_88002720(s16 *arg0, u16 arg1, F29TextMask *arg2);
+// Quicksort of n pointers (fragment29_16AA30.c). PORT: elements and comparator arguments are pointers.
+void func_88004B60(void **base, s32 n, s32 (*cmp)(void *, void *));
 s32 func_88002A08(u8 **arg0, u16 arg1, s32 arg2, s16 arg3);
 void func_88002EC0(s16 x, s16 y, u16 width, u16 height, u8 mode);
 u8 func_880032C4(void);
@@ -113,7 +105,6 @@ void func_880024FC(Fragment29Node *node, s8 *selection, u8 count, u16 period, u1
 void func_88002BA0(u8 arg0, u8 arg1, u8 arg2);
 void func_88003480(s32 mode, u16 width, u16 height, s16 *x, s16 *y);
 void func_88004180(void);
-void func_880046EC(s32 payload, s32 mode, s16 x, s16 y, s32 a, s32 b, u8 r, u8 g, u8 blue, s32 *p0, s32 *p1, s32 *p2, s32 *p3, u8 delay, u8 kind, void *storage);
 void func_88005714(void *arg0);
 void func_88005740(void);
 void func_88005B60(s32 mode, void (*update)(void), void (*tick)(void), void (*done)(void));

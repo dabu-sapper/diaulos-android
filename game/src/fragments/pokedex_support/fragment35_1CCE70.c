@@ -8,10 +8,10 @@
 // PORT: func_8004C990 is declared in port_types.h
 void func_88600270(void) {
     func_8004C8C0(2);
-    D_886018A8 = func_8004C990(2, 0);
-    D_886018AC = func_8004C990(2, 1);
-    D_886018B0 = func_8004C990(2, 5);
-    D_886018B4 = func_8004C990(2, 6);
+    D_886018A8.first = func_8004C990(2, 0);
+    D_886018A8.second = func_8004C990(2, 1);
+    D_886018B0.first = func_8004C990(2, 5);
+    D_886018B0.second = func_8004C990(2, 6);
     D_886018B8 = ((((((((((s8)((u32)(((f32)func_80001FF0() * 4.0f) / 2))) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF; // FAKE: redundant masks affect the later conversion's temporary-register order.
     D_886018B9 = (s8)((u32)(((f32)func_80001FF0() * 0.5f) / 2));
 }
@@ -227,11 +227,11 @@ void func_88600D64(s32 translucent) {
                   ((TextureRenderHeader *)D_88601930.first)->width,
                   ((TextureRenderHeader *)D_88601930.first)->height,
                   1, 0, 0, 0, 5, 5, D_88601920, D_88601921);
-    func_80045DB4((u8 *)func_8004CA60((u8 *)D_88601934), 256, 1,
-                  ((TextureRenderHeader *)D_88601934)->format,
-                  ((TextureRenderHeader *)D_88601934)->size,
-                  ((TextureRenderHeader *)D_88601934)->width,
-                  ((TextureRenderHeader *)D_88601934)->height,
+    func_80045DB4((u8 *)func_8004CA60((u8 *)D_88601930.second), 256, 1,
+                  ((TextureRenderHeader *)D_88601930.second)->format,
+                  ((TextureRenderHeader *)D_88601930.second)->size,
+                  ((TextureRenderHeader *)D_88601930.second)->width,
+                  ((TextureRenderHeader *)D_88601930.second)->height,
                   1, 0, 0, 0, 5, 5, D_88601922, D_88601923);
     gDPSetTileSize(D_800D0510++, 0, D_886018A0, D_886018A1, D_886018A0 + 124, D_886018A1 + 124);
     gDPSetTileSize(D_800D0510++, 1, D_886018A2, D_886018A3, D_886018A2 + 124, D_886018A3 + 124);
@@ -282,8 +282,8 @@ void func_88600D64(s32 translucent) {
 }
 
 extern void GfxRect_DrawTextured(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_886013BC(s32 arg0, s32 arg1) {
-    Func886013BCRecord *ptr = (Func886013BCRecord *)((u32)arg0);
+void func_886013BC(void *arg0, s32 arg1) { // PORT: arg0 is the record (was s32)
+    Func886013BCRecord *ptr = (Func886013BCRecord *)arg0;
     f32 temp_fa0;
     f32 temp_fv0;
     f32 var_fa1;
@@ -311,6 +311,6 @@ void func_886013BC(s32 arg0, s32 arg1) {
         (s32)(var_fa1 + temp_fa0), (s32)(var_fv1 + temp_fv0), 0x100000);
 }
 
-void func_886014D8(s32 arg0) {
+void func_886014D8(void *arg0) { // PORT: arg0 is the preview record (was s32)
     func_886013BC(arg0, 0);
 }

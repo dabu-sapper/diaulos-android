@@ -567,8 +567,8 @@ typedef struct GbAudioStreamRecord {
     /* 0x04 */ u8 flags_04;
     /* 0x05 */ u8 unk_05;
     /* 0x06 */ u8 pad_06[2];
-    /* 0x08 */ u8 *unk_08;
-    /* 0x0C */ u8 *unk_0C;
+    /* 0x08 */ u32 unk_08; // PORT: the N64 address of the channel's next stream byte (was u8 *); see func_800347E8
+    /* 0x0C */ u32 unk_0C; // PORT: an N64 address (was u8 *)
     /* 0x10 */ s32 unk_10;
     /* 0x14 */ u8 flags_14;
     /* 0x15 */ u8 unk_15;
@@ -594,6 +594,8 @@ typedef struct GbAudioStreamRecord {
     /* 0x36 */ u8 unk_36;
     /* 0x37 */ u8 unk_37[5];
 } GbAudioStreamRecord;
+// PORT: kept at its N64 size; 340C0.c indexes the eight records at D_800D2B78 by the N64 stride.
+_Static_assert(sizeof(GbAudioStreamRecord) == 0x3C, "GbAudioStreamRecord must keep its N64 layout");
 
 typedef struct unk_func_80034CA0 {
     /* 0x00 */ u8 unk_00;

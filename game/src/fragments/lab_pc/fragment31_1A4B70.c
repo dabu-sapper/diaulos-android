@@ -87,7 +87,7 @@ void LabPC_DrawListSwapEntries(void) {
         alpha *= -1;
         if (half == D_8800EF50.count) {
             func_88201CF4(motion->lists[0], motion->lists[1]);
-            func_8820030C((u32 *)&motion->lists[0], (u32 *)&motion->lists[1]);
+            func_8820030C(&motion->lists[0], &motion->lists[1]);
         }
     }
     func_8004972C(255, 255, 255, alpha);

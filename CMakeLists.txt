@@ -212,7 +212,8 @@ target_compile_options(diaulos_game PRIVATE
 # headers (src/port/sdk/ultra64.h etc.); the LUS-facing code in the executable must not, because libultraship
 # headers include <ultra64.h> themselves.
 add_library(port_os STATIC src/port/os_thread.cpp src/port/os_devices.cpp src/port/audio_out.cpp
-  src/port/sound_settings.cpp src/port/audio_hle.cpp src/port/jpeg_task.cpp src/port/gfx_translate.cpp)
+  src/port/sound_settings.cpp src/port/audio_hle.cpp src/port/jpeg_task.cpp src/port/gfx_translate.cpp
+  src/port/transfer_pak.cpp src/port/gb_jp_save.cpp src/port/gb_audio_out.cpp)
 target_include_directories(port_os PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/src/port
   ${CMAKE_CURRENT_SOURCE_DIR}/src/port/sdk
@@ -228,7 +229,7 @@ target_compile_definitions(port_os PRIVATE LANGUAGE_C _LANGUAGE_C F3DEX_GBI_2 ND
 target_compile_options(port_os PRIVATE ${PORT_DEBUG_INFO} ${PORT_FORCE_INCLUDE}${CMAKE_CURRENT_SOURCE_DIR}/src/port/sdk/port_compat.h
   ${PORT_ALL_WARNINGS} -Wno-error)
 find_path(PORT_SDL3_INCLUDE SDL3/SDL.h HINTS /opt/homebrew/include /usr/local/include)
-set_source_files_properties(src/port/audio_out.cpp PROPERTIES INCLUDE_DIRECTORIES "${PORT_SDL3_INCLUDE}")
+set_source_files_properties(src/port/audio_out.cpp src/port/gb_audio_out.cpp PROPERTIES INCLUDE_DIRECTORIES "${PORT_SDL3_INCLUDE}")
 target_link_libraries(diaulos PRIVATE port_os diaulos_game port_os)
 if(WIN32)
   target_link_libraries(diaulos PRIVATE winmm) # timeBeginPeriod (pacing.cpp)

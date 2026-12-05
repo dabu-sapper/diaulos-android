@@ -33,7 +33,8 @@ void func_88305B30(State_88305B30 *arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4)
  * across the first node's stores only for a symbol defined in this file, and
  * because the count is in the same object IDO reloads it after each node store. */
 
-static F32AnimState sAnimState = { 0 };
+F32AnimState gPokedexWindowAnim = { 0 }; // PORT: was static sAnimState (see fragment32.h)
+#define sAnimState gPokedexWindowAnim
 
 
 // Sets the wind-up length (8 frames at 60 Hz, otherwise 6), arms the four nodes
@@ -59,7 +60,6 @@ void func_88305B84(void) {
 }
 
 /* mkdraft:func_88305CA8 begin */
-extern u8 D_88308E38;
 extern u16 D_88308DF8;
 extern u8 D_88308E09;
 extern void func_88307FB0(void *);
@@ -170,7 +170,6 @@ void func_88305CA8(void) {
 /* mkdraft:func_88305CA8 end */
 
 
-extern u8 D_88308E38;
 
 s32 func_8830602C(void) {
     unk_D_88308E38* var_v0;
@@ -219,7 +218,6 @@ void func_8830610C(s16 x, s16 y, u16 width, u16 height) {
 }
 /* mkdraft:func_8830610C end */
 
-extern u8 D_88308E38;
 void func_8830639C(void) {
     s32 var_s1;
     u8 *var_s0;

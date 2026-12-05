@@ -5,7 +5,7 @@ void func_87F0DBE0(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0x0) = 0;
     *(s32 *)(arg0 + 0x4) = arg1;
     arg0[0x10] = 0;
-    arg0[0x12] &= 0xFF7F;
+    ((State *)arg0)->active = 0; // PORT: by field (N64: byte mask 0xFF7F)
 }
 
 void func_87F0DBFC(u8 *arg0, s32 arg1, u8 arg2, s32 arg3) {
@@ -28,7 +28,7 @@ void func_87F0DBFC(u8 *arg0, s32 arg1, u8 arg2, s32 arg3) {
     }
 }
 
-void func_87F0DC3C(u8 *arg0) { arg0[0x12] &= 0xFF7F; }
+void func_87F0DC3C(u8 *arg0) { ((State *)arg0)->active = 0; } // PORT: by field
 
 /* mkdraft:func_87F0DC4C begin */
 

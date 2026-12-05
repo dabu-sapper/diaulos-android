@@ -1,4 +1,6 @@
 #include "global.h"
+#include "fragment30_globals.h"
+void func_88002720(s16 *arg0, u16 arg1, F29TextMask *arg2); // PORT: as defined in fragment29_168330.c
 #include "fragment31.h"
 #include "3A00.h"
 #include "44E70.h"
@@ -25,8 +27,6 @@ void func_880006BC(u8*);
 void func_88005C7C(void);
 void func_88005F08(void);
 void func_88206668(void);
-void func_88206714(s32**, u8);
-void func_88206CC0(s32**, u8, s32, s16, void*, void*, void*);
 void func_88207D80(u8, s32, s16, void*, void*, u16);
 void Gfx_SetScissorRect(Gfx**, s16, s16, s16, s16);
 
@@ -51,14 +51,14 @@ extern u8 *func_88201ED0(u8, u8);
 // +0x10 is the array base and the switch below picks its halfword index.
 // The same entry layout is spelled out in func_88201F0C (pad[0x10]; void **entries;
 // count at 0x15). //@src/fragments/31/fragment31_174460.c
-s32 func_88207F18(s32 kind, u8 slot) {
+void *func_88207F18(s32 kind, u8 slot) { // PORT: returns a record pointer (was s32)
     s16 index;
     void **entries;
 
     // Header bytes of the slot pair: the two bytes func_88208010 also hands to
     // func_88201ED0. //@src/fragments/31/fragment31_17B150.c
-    entries = *(void ***)((u8 *)func_88201ED0(((u8 *)D_88234700)[slot * 2 + 0xA],
-                                                ((u8 *)D_88234700)[slot * 2 + 0xB]) + 0x10);
+    entries = (void **)((Box *)func_88201ED0(((u8 *)D_88234700)[slot * 2 + 0xA],
+                                             ((u8 *)D_88234700)[slot * 2 + 0xB]))->entries; // PORT: named pointer
     // Only kinds 0..3 assign index; retail has no default arm, so any other kind
     // indexes the table with the uninitialized halfword. //!bug
     switch (kind) {
@@ -77,7 +77,7 @@ s32 func_88207F18(s32 kind, u8 slot) {
         index = *(s16 *)((u8 *)D_88234700 + 0x74);
         break;
     }
-    return (s32)entries[index];
+    return entries[index];
 }
 
 extern u8 *func_88201ED0(u8, u8);
@@ -104,7 +104,7 @@ extern s32 func_8004C4B0(s32);
 extern void func_882011E0(void *);
 extern void func_88A00D0C(void *);
 extern void func_88203744(void *);
-extern void Input_SetRepeatController(s32);
+extern void Input_SetRepeatController(void *); // PORT: a pointer
 // PORT: func_8004C874 is declared in port_types.h
 
 
@@ -203,7 +203,7 @@ void func_882089E4(u8 arg0, s32 arg1) {
 extern s32 func_8800005C();
 extern s32 func_880007B0();
 extern s32 func_88203FB4();
-extern s32 func_88207F18(s32, u8);
+extern void *func_88207F18(s32, u8);
 
 
 s32 func_88208B38(u8 *arg0) {
@@ -289,7 +289,7 @@ s32 func_88208B38(u8 *arg0) {
 // 8-byte record allocated by func_88208FF0 and published through D_8800EF54.
 
 // PORT: Util_Malloc is declared in port_types.h
-extern s32 func_88207F18(s32, u8);
+extern void *func_88207F18(s32, u8);
 
 void func_88208FF0(void) {
     unk_func_88208FF0 *record;
@@ -305,7 +305,7 @@ void func_88208FF0(void) {
 
 /* mkdraft:func_8820908C begin */
 extern u8 *func_88201ED0(u8, u8);
-extern s32 func_88207F18(s32, u8);
+extern void *func_88207F18(s32, u8);
 extern void func_88001900(void);
 extern void func_882017F8(u8 *arg0, u8 *arg1, s8 arg2);// PORT: as defined in game/src/fragments/lab_pc/fragment31_174460.c
 extern void func_88220AD0(s32, s32);
@@ -319,7 +319,7 @@ extern void func_88220AD0(s32, s32);
 
 void func_8820908C(void) {
     u8 *pair;
-    s32 obj; // func_88207F18 result; func_882017F8 dereferences it as a pointer
+    void *obj; // func_88207F18 result (a record pointer)
 
     if (*(s16 *)((u8 *)D_88234700 + 8) == 5) {
         func_800226C0(0x136);
@@ -364,12 +364,8 @@ void func_8820908C(void) {
 extern void func_88206508(void *arg0, u8 *arg1); // PORT: as defined in src/fragments/lab_pc/fragment31_179030.c
 extern void func_882064B4();
 extern void func_8822E290();
-extern void func_88002720();
 extern void func_880020CC();
 extern s32 func_88200D04();
-extern void func_88228F30();
-extern void func_882295E4();
-extern void func_88228BCC();
 
 
 
@@ -388,18 +384,18 @@ void func_88209278(void) {
     s32 i;
     u8 *tmp;
     Pair9278 cur;
-    s32 obj;
+    void *obj; // PORT: a record pointer
     s32 sel;
-    u8 *p8;
+    LabPCCrossListMove *p8; // PORT: host-typed motion records (pointer slots)
     s16 diff;
     s16 base;
-    u8 *p12;
-    u8 *p12b;
+    LabPCListSwapMotion *p12;
+    LabPCCrossListSwap *p12b;
 
     if (D_8800EF58 != 0) {
         return;
     }
-    if (*(s32 *)((u8 *)D_88234564 + 0xA4) == 2 && D8(0x68) == 0 && D_880068B4 == 1) {
+    if (D_88234564[2].state == 2 && D8(0x68) == 0 && D_880068B4 == 1) {
         if ((IDLE_A() ? 1 : 0) != 0 && (IDLE_B() ? 1 : 0) != 0 && D_882346F0 == 0) {
             if ((D8(0) == 0 && (PAD() & 0x10)) || (D8(0) == 1 && (PAD() & 0x20))) {
                 func_800226C0(0x135);
@@ -612,11 +608,11 @@ void func_88209278(void) {
                     goto end;
                 }
                 if ((IDLE_A() ? 1 : 0) != 0 && (IDLE_B() ? 1 : 0) != 0 && (PAD() & 0x8000)) {
-                    p8 = Util_Malloc(8);
-                    *(s32 *)p8 = func_88207F18(1, (1 - D8(0)) & 0xFF);
-                    p8[6] = 1 - D8(0);
+                    p8 = Util_Malloc(sizeof(LabPCCrossListMove));
+                    p8->list = func_88207F18(1, (1 - D8(0)) & 0xFF);
+                    p8->column = 1 - D8(0);
                     for (i = 0; i != 2; i++) {
-                        p8[4 + i] = *(s16 *)(REC(i) + 0x18) - *(s16 *)(REC(i) + 0x1A);
+                        p8->rows[i] = *(s16 *)(REC(i) + 0x18) - *(s16 *)(REC(i) + 0x1A);
                     }
                     D_8800EF54 = p8;
                     func_800226C0(0x5D);
@@ -639,17 +635,17 @@ void func_88209278(void) {
                         goto end;
                     }
                     base = *(s16 *)(REC(D8(0)) + 0x1A);
-                    p12 = Util_Malloc(0xC);
-                    *(s32 *)p12 = func_88207F18(3, D8(0));
-                    *(s32 *)(p12 + 4) = func_88207F18(1, D8(0));
+                    p12 = Util_Malloc(sizeof(LabPCListSwapMotion));
+                    p12->lists[0] = func_88207F18(3, D8(0));
+                    p12->lists[1] = func_88207F18(1, D8(0));
                     diff = D16(0x74) - base;
                     if (diff >= 0 && diff < 6) {
-                        p12[8] = diff;
+                        p12->rows[0] = diff;
                     } else {
-                        ((s8 *)p12)[8] = -1;
+                        p12->rows[0] = -1;
                     }
-                    p12[9] = *(s16 *)(REC(D8(0)) + 0x18) - base;
-                    p12[0xA] = D8(0);
+                    p12->rows[1] = *(s16 *)(REC(D8(0)) + 0x18) - base;
+                    p12->column = D8(0);
                     D_8800EF54 = p12;
                     func_800226C0(0x5D);
                     func_800226C0(0x63);
@@ -684,10 +680,10 @@ void func_88209278(void) {
                             func_88206508(func_8004C874(0x1F, 0x11), DP + 0x68);
                             break;
                         case 0:
-                            p12b = Util_Malloc(0xC);
+                            p12b = Util_Malloc(sizeof(LabPCCrossListSwap));
                             for (i = 0; i != 2; i++) {
-                                *(s32 *)(p12b + i * 4) = func_88207F18(1, i);
-                                p12b[8 + i] = *(s16 *)(REC(i) + 0x18) - *(s16 *)(REC(i) + 0x1A);
+                                p12b->lists[i] = func_88207F18(1, i);
+                                p12b->rows[i] = *(s16 *)(REC(i) + 0x18) - *(s16 *)(REC(i) + 0x1A);
                             }
                             D_8800EF54 = p12b;
                             func_800226C0(0x5D);
@@ -1036,14 +1032,14 @@ void func_8820B124(void) {
     s32 j;
     void *tmp; // PORT: a pointer (was 32-bit)
 
-    record = (u8 *)(func_88207F18(1, D_88234700->index) + 8);
+    record = (u8 *)func_88207F18(1, D_88234700->index) + 8;
     func_800496A4(8, 2);
     if (func_880007B0(record) == 0) {
         func_88000488((s32 *)((u8 *)D_88234700 + 0x84), 1);
     } else {
         func_88000488((s32 *)((u8 *)D_88234700 + 0x84), 0);
     }
-    func_80049064(0x6E, 0x14F, 1, (s32)(record + 0x34));
+    func_80049064(0x6E, 0x14F, 1, (record + 0x34));
     i = 0;
     y = 0x14F;
     if (!(record[0x1E] & 1)) {
@@ -1149,7 +1145,7 @@ void func_8820B6C8(void) {
     extern void func_88207D14(u8 *);
     extern s32 func_880032C4(void);
     extern Gfx D_80094E00[], D_80094F50[], D_80094DE0[];
-    extern u8 D_882337C0[], D_8800686C;
+    extern u8 **D_882337C0[8]; extern u8 D_8800686C; // PORT: pointers to the frame image globals
     extern s8 D_88006868;
     extern s16 Envelope_Advance(void *);
     extern void func_88000308(void *, s16);
@@ -1163,9 +1159,9 @@ void func_8820B6C8(void) {
     s32 active;
     u8 *record;
     if (D_880068B8) {
-        if (*(s32 *)((u8 *)D_88234564+28)!=2) {
+        if (D_88234564[0].state!=2) {
             func_88206668();
-        } else if (*(s32 *)((u8 *)D_88234564+164)!=2) {
+        } else if (D_88234564[2].state!=2) {
             func_88206714(D_882337C0,D_88234700->index);
             func_800498C4();
             func_8820B020();

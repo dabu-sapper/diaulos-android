@@ -2,6 +2,7 @@
 #define _FRAGMENT32_H_
 
 #include "global.h"
+#include "fragment30_globals.h"
 
 
 typedef struct { s32 unk0; char pad4[0xA]; s16 unkE; s16 unk10; u16 unk12; u16 unk14; s16 unk16; } Ent88308E38;
@@ -56,15 +57,10 @@ typedef struct {
     s32 unk4; // FAKE: unused second word; sizes the record so the two locals land at 0x50/0x48 (diff score 12 with plain s32 locals).
 } unk_func_8830780C_pos;
 
-typedef struct unk_D_88308ED0 {
-    /* 0x00 */ u8 unk_00[4];
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ u8 unk_06[2];
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ u8 unk_0C[0xA];
-    /* 0x16 */ s16 unk_16;
-    /* 0x18 */ u8 unk_18[8];
-} unk_D_88308ED0; // size = 0x20
+// D_88308ED0 / D_88308EF0: the Pokédex's two scrolling selections (Fragment29Node; N64 0x20 bytes each, adjacent).
+// PORT: C-owned as one host-size array (fragment32_port_globals.c); D_88308EF0 is element 1.
+extern Fragment29Node D_88308ED0[2];
+#define D_88308EF0 (D_88308ED0[1])
 
 typedef struct {
     u8 pad0[0xA];
@@ -82,7 +78,7 @@ typedef struct unk_func_88308530 {
 
 
 /* Function prototypes */
-void func_88300020(s32 arg0, s32 arg1);
+void func_88300020(u8 *arg0, u8 *arg1);
 void func_88300054(s16 arg0, u8 arg1, u8 arg2);
 void func_88300230(u16 species);
 void func_883002B8(void);
@@ -131,14 +127,22 @@ void func_883067C4(s32 arg0);
 void func_88306F90(void);
 void func_8830700C(void);
 void func_883074E4(s32 arg0, s16 arg1, s16 arg2, u16 arg3);
-s32 func_88307BCC(s32 arg0, u8 arg1);
+u8 *func_88307BCC(s32 arg0, u8 arg1); // PORT: returns a string (was s32)
 void func_88307DA4(void);
 s32 func_88307F28(void);
 void func_88308530(s32 x, s32 y, s32 code);
 void func_8830865C(s32 x, s32 y, s32 align, s8 *str);
 
 
-extern s32 D_88308948[5];
+extern u8 *D_88308948[5];
+
+/* PORT: the window animation state at 0x88308E30 (frame count) and 0x88308E38 (four nodes). The decomp defines it in
+ * fragment32_1B6E40.c as a static while other functions reach it as D_88308E30/D_88308E38, which the lifter split
+ * into separate storage, so the nodes func_88305B84 armed were never the ones func_88305CA8 animated. One object here;
+ * D_88308E38 names the first node byte (take its address). */
+extern F32AnimState gPokedexWindowAnim;
+#define D_88308E30 (gPokedexWindowAnim.frames)
+#define D_88308E38 (*(u8 *)gPokedexWindowAnim.nodes)
 
 /* Accessed through D_88308DF0 in fragment pokedex; fields are the offsets those accesses use. */
 typedef struct unk_D_88308DF0 {

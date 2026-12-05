@@ -191,17 +191,17 @@ void func_881033FC(void) {
     func_800498C4();
     func_800496A4(8, 1);
     if (((State *)D_88104E90)->d0 != 0) {
-        func_80049064(0x13F, 0xCB, 1, (s32)func_8004C874(0x1E, 0x1B));
+        func_80049064(0x13F, 0xCB, 1, func_8004C874(0x1E, 0x1B));
         func_800499EC();
         return;
     }
     if (((State *)D_88104E90)->c8 != 0) {
-        sp34 = (func_800472E0((s32)func_8004C874(0x1E, 0x14)) * 0x1A) - 6;
+        sp34 = (func_800472E0(func_8004C874(0x1E, 0x14)) * 0x1A) - 6;
         func_8004989C(0x1A);
-        func_8004C54C(0x2A, (s32)func_800635E0(*(u8 *)((u8 *)D_88104E90 + 0xC7)));
+        func_8004C54C(0x2A, func_800635E0(*(u8 *)((u8 *)D_88104E90 + 0xC7)));
         func_8004C54C(0x4A, ((TableState *)D_88104E90)->entries[*(s16 *)((u8 *)D_88104E90 + 0x2C)]);
         func_80049064(0x13F, 0xD5 - (sp34 >> 1), 1,
-                       (s32)func_8004C8A0(sp38.data, 0x100, 0x1E, 0x14));
+                       func_8004C8A0(sp38.data, 0x100, 0x1E, 0x14));
         func_800499EC();
         return;
     }
@@ -221,8 +221,7 @@ void func_881033FC(void) {
 
 
 extern u8 func_88A01074(u8, u8, s32);
-extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
-extern u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8, s32 *, s32 *, s32 *, s32 *, u8, u8);
+// PORT: func_88002AA8 is declared in fragment30_globals.h
 
 s32 func_881035C0(u8 arg0) {
     u32 i;
@@ -233,10 +232,10 @@ s32 func_881035C0(u8 arg0) {
 
     D_88104E90 = Util_Malloc(212);
     *((u8 *)D_88104E90 + 199) = arg0;
-    func_8004C54C(42, (s32)func_800635E0(arg0));
+    func_8004C54C(42, func_800635E0(arg0));
     func_8004C8A0((u8 *)D_88104E90 + 56, 64, 30, 16);
     *(void **)((u8 *)D_88104E90 + 184) = func_8004C874(30, 17);
-    func_8004C54C(21, (s32)D_8800686D);
+    func_8004C54C(21, D_8800686D);
     *(void **)((u8 *)D_88104E90 + 188) = func_8004C8A0((u8 *)D_88104E90 + 120, 64, 30, 18);
     *(void **)((u8 *)D_88104E90 + 192) = func_8004C874(30, 19);
     mask.flags = (u8 *)D_88104E90 + 196;
@@ -258,7 +257,7 @@ s32 func_881035C0(u8 arg0) {
     slot = func_88004804(0, 3, 80, 140, 0, 3, 255, 255, 255,
                          (s32 *)func_881030F4, (s32 *)func_881033FC,
                          (s32 *)func_88103058, (s32 *)func_88103080, 0, 0);
-    node = (u8 *)D_8800ED50 + slot * 76;
+    node = (u8 *)&D_8800ED50[slot];
     *(u8 **)D_88104E90 = node;
     *(s16 *)(*(u8 **)D_88104E90 + 16) = 479;
     *(s16 *)(*(u8 **)D_88104E90 + 18) = 146;

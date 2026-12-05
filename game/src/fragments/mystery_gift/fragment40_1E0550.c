@@ -520,7 +520,7 @@ s32 func_88B0552C(u16 arg0, s32 arg1, s32 arg2, s32 arg3) {
                 func_88B04FB0(arg0);
             }
             func_88B052B0(arg0);
-            func_81C00740(*(u8 *)&D_88006868, (s16 *)&D_88B05F6C, (s16 *)&D_88B05F6E, (s32)D_88B069CE, D_88B05F64);
+            func_81C00740(*(u8 *)&D_88006868, (s16 *)&D_88B05F6C, (s16 *)&D_88B05F6E, D_88B069CE, D_88B05F64);
             func_88B04420(D_88B05F6C);
             func_88B04420(D_88B05F6E);
             func_88B05494(D_88B05F6E);

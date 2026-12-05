@@ -92,7 +92,7 @@ void func_8220B478(void) {
         texture = D_822109D4;
         slot = D_822109D8;
         if (texture != 0) {
-            gSPDisplayList(D_800D0510++, &D_8220E010);
+            gSPDisplayList(D_800D0510++, D_8220E010);
             gDPSetColor(D_800D0510++, 0xFA, _SHIFTL(D_822109CC[1], 16, 8) | _SHIFTL(D_822109CC[2], 8, 8) | _SHIFTL(D_822109CC[0], 24, 8) | _SHIFTL(D_822109C8, 0, 8));
             gDPSetColor(D_800D0510++, 0xFB, _SHIFTL(D_822109CF[1], 16, 8) | _SHIFTL(D_822109CF[2], 8, 8) | _SHIFTL(D_822109CF[0], 24, 8) | _SHIFTL(255, 0, 8));
             func_8004D1FC((u8 *)texture);

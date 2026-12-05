@@ -9,13 +9,13 @@
 #include "fragment30_globals.h"
 
 
-extern void Input_SetRepeatController(s32);
+extern void Input_SetRepeatController(void *); // PORT: a pointer
 
 void func_88231170(void) {
     func_800226C0(0x5E);
     Input_SetRepeatController(D_80087200);
     func_88800B24();
-    (*(s32 *)((u8 *)(*(u8 **)D_882345F4) + (0xC))) = 1;
+    ((BoxEntry58 *)D_882345F4)->box->changed = 1;
 }
 
 extern s32 func_8004D334(s32, s32);
