@@ -5,7 +5,7 @@
 set -e
 root=$(cd "$(dirname "$0")/../.." && pwd)
 sudo apt-get update -qq
-sudo apt-get install -y -qq ninja-build ccache libglew-dev libzip-dev zipcmp zipmerge ziptool nlohmann-json3-dev \
+sudo apt-get install -y -qq clang ninja-build ccache libglew-dev libzip-dev zipcmp zipmerge ziptool nlohmann-json3-dev \
     libspdlog-dev libtinyxml2-dev libgles-dev libegl-dev libpng-dev libbz2-dev libclang-common-18-dev >/dev/null
 if [ ! -f "$SDL3_PREFIX/lib/cmake/SDL3/SDL3Config.cmake" ]; then
     git clone -q --depth 1 -b release-3.2.x https://github.com/libsdl-org/SDL "$RUNNER_TEMP/sdl3"
@@ -15,6 +15,7 @@ if [ ! -f "$SDL3_PREFIX/lib/cmake/SDL3/SDL3Config.cmake" ]; then
     cmake --install "$RUNNER_TEMP/sdl3/build" >/dev/null
 fi
 cmake -S "$root" -B "$root/build" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_PREFIX_PATH="$SDL3_PREFIX" \
+    -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ \
     -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache >/dev/null
 ninja -C "$root/build" -k 0 diaulos >"$RUNNER_TEMP/ninja.log" 2>&1 || {
     echo "::notice::the link failed (expected while the tables are stale); the libraries are what the regen reads"
