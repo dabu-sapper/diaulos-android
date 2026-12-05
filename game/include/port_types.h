@@ -111,6 +111,38 @@ typedef struct SchedState {
 } SchedState;
 extern SchedState gSched;
 
+/* game/src/4F800.c + fragment gb_tower_emulator: the GB Tower thread blocks (N64: D_801281B0 0x2210 bytes,
+ * D_801281B4 0x21E0 bytes). The head is the scheduler client (57C0.c S1_unk_D_800AA660's first fields), then the
+ * N64 thread stack. PORT: host pointers; the scheduler only touches the head. */
+typedef struct GbAudioClient {
+    /* 0x0000 */ OSThread thread;
+    /* 0x01B0 */ OSMesg clientMesgs[4];
+    /* 0x01C0 */ OSMesgQueue clientQueue;
+    /* 0x01D8 */ struct S1_unk_D_800AA660 *nextClient;
+    /* 0x01DC */ s32 eventFilter;
+    /* 0x01E0 */ u8 stack[0x2000];
+} GbAudioClient; // size = 0x21E0 on the N64
+
+typedef struct GbEmuClient {
+    /* 0x0000 */ OSThread thread;
+    /* 0x01B0 */ OSMesg clientMesgs[4];
+    /* 0x01C0 */ OSMesgQueue clientQueue;
+    /* 0x01D8 */ struct S1_unk_D_800AA660 *nextClient;
+    /* 0x01DC */ s32 eventFilter;
+    /* 0x01E0 */ u8 stack[0x2000];
+    /* 0x21E0 */ OSMesg exitMesg;
+    /* 0x21E4 */ OSMesgQueue queue; // carries the fragment id to load on exit (0 = back to the menu)
+    /* 0x21FC */ u8 *font1;
+    /* 0x2200 */ u8 *font2;
+    /* 0x2204 */ u16 (*partyIcons)[6][0x640];
+    /* 0x2208 */ s16 buttonBindings; // launch parameters: 8 bytes copied in by func_80050994, out by func_80050B40
+    /* 0x220A */ u8 unk_220A;
+    /* 0x220B */ u8 unk_220B;
+    /* 0x220C */ u8 unk_220C;
+    /* 0x220D */ u8 unk_220D[3];
+} GbEmuClient; // size = 0x2210 on the N64
+#define GB_EMU_CLIENT_LAUNCH_SIZE 8
+
 
 /* game/src/78D0.c: the frame's display list buffers */
 Gfx *Gfx_AllocDisplayList(s32 arg0); // PORT: as defined in src/78D0.c

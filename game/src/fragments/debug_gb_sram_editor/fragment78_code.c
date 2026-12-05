@@ -577,7 +577,7 @@ void func_8F90132C(void) {
     } while (var_s0 != 0);
 }
 
-extern void Input_SetRepeatController(s32);
+extern void Input_SetRepeatController(void *); // PORT: a pointer
 
 void func_8F9013E4(s32 arg0) {
     D_8F911668 = arg0;

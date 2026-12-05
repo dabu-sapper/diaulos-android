@@ -327,7 +327,8 @@ void func_865059A0(void) {
         // to D_8650C460-D_8650C468, which as1 only does for an object defined
         // in this file (an extern gets a lui per store). The address is the same.
         for (i = 0; i < 4; i++) {
-            (&D_8650D1B0 - (0xD1B0 - 0xC45C) / 4)[i] = 4 - *((s8 *)D_8650DB10 + 0x2181);
+            // PORT: written straight to D_8650C45C (the host doesn't lay D_8650D1B0 out 0xD54 bytes above it)
+            D_8650C45C[i] = 4 - *((s8 *)D_8650DB10 + 0x2181);
         }
     }
     *(f32 *)((u8 *)&D_8650C5E0 + 0x2C) = 760.0f;

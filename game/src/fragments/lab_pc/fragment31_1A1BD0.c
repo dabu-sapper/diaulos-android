@@ -1,4 +1,6 @@
 #include "global.h"
+#include "fragment30_globals.h"
+void func_88002720(s16 *arg0, u16 arg1, F29TextMask *arg2); // PORT: as defined in fragment29_168330.c
 #include "controller.h"
 #include "fragment31.h"
 #include "47580.h"
@@ -9,7 +11,6 @@
 #include "fragment30_globals.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-void func_88002720(s16*, u16, s32*);
 
 
 
@@ -46,23 +47,23 @@ void func_8822E950(void) {
     s32 temp_v0;
 
     main_pool_push_state(0x50495550);
-    D_88234970 = Util_Malloc(0x30);
+    D_88234970 = Util_Malloc(sizeof(LabPcBoxGrid)); // PORT: was 0x30
     sp20 = GbSave_GetRecordCapacity(0x21);
     if (func_800532C4(0x11) < sp20) {
-        M2C_FIELD(D_88234970, s8 *, 0x1C) = GbSave_GetRecordCapacity(0x21);
+        D_88234970->capacity = GbSave_GetRecordCapacity(0x21);
     } else {
-        M2C_FIELD(D_88234970, s8 *, 0x1C) = func_800532C4(0x11);
+        D_88234970->capacity = func_800532C4(0x11);
     }
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
     sp24 = temp_v0;
-    M2C_FIELD(D_88234970, s32 *, 0xC) = MainPool_AllocAligned(temp_v0, (u8) M2C_FIELD(D_88234970, s8 *, 0x1C) * 0xC80, 8);
+    D_88234970->iconBuffer = MainPool_AllocAligned(temp_v0, D_88234970->capacity * 0xC80, 8);
     MainPool_FinalizeAllocation(sp24);
     func_8004C8C0(0x9A);
-    M2C_FIELD(D_88234970, s32 *, 0x10) = func_8004C990(0x9A, 0);
+    D_88234970->images[0] = func_8004C990(0x9A, 0);
     func_8004C8C0(0xF1);
-    M2C_FIELD(D_88234970, s32 *, 0x14) = func_8004C990(0xF1, 0);
+    D_88234970->images[1] = func_8004C990(0xF1, 0);
     func_8004C8C0(0xF3);
-    M2C_FIELD(D_88234970, s32 *, 0x18) = func_8004C990(0xF3, 0);
+    D_88234970->images[2] = func_8004C990(0xF3, 0);
 }
 // PORT: Util_Free is declared in port_types.h
 // PORT: main_pool_pop_state is declared in main_pool.h
@@ -73,19 +74,19 @@ void func_8822EA80(void) {
 
 
 void func_8822EAB0(void) {
-    *(u32 *)(*D_88234970 + 0x30) = 0;
+    D_88234970->node->window.drawEnabled = 0;
 }
 
 
 void func_8822EAC4(void) {
-    *(u32 *)(*D_88234970 + 0x30) = 1;
+    D_88234970->node->window.drawEnabled = 1;
 }
 
 extern void func_8000612C();
 
 void func_8822EADC(void) {
     func_8000612C();
-    (*(s32 *)((u8 *)(*D_88234970) + (0x2C))) = 1;
+    D_88234970->node->window.updateEnabled = 1;
 }
 
 void func_88802DCC(s32 mode, u8 *pokemon, void (*open)(void), void (*draw)(void), void (*close)(void), void *swap, u8 arg6, u8 arg7);// PORT: as defined in game/src/fragments/lab_ui_support/fragment37_code.c
@@ -93,7 +94,7 @@ extern u8 func_882313A4;
 
 void func_8822EB10(s32 arg0) {
     func_88802DCC(0, arg0, func_8822EAB0, func_8822EADC, func_8822EAC4, &func_882313A4, 0, 1);
-    (*(s32 *)((u8 *)(*D_88234970) + (0x2C))) = 0;
+    D_88234970->node->window.updateEnabled = 0;
 }
 
 
@@ -108,49 +109,49 @@ void func_8822EB78(void) {
     if (D_80087200->buttonsPressed & 0x4000) {
         func_800226C0(0x48);
         D_880068B8 = 1;
-        func_88004990(**(u8 **)D_88234970, 0);
+        func_88004990(D_88234970->node->id, 0);
         return;
     }
     if (D_80087200->buttonsPressed & 0x8000) {
-        index = ((Grid *)D_88234970)->x + ((Grid *)D_88234970)->y * 6;
-        if (index >= ((Grid *)D_88234970)->unk8->unk15) {
+        index = D_88234970->x + D_88234970->y * 6;
+        if (index >= D_88234970->box->count) {
             func_800226C0(0x49);
             return;
         }
         func_800226C0(0x47);
-        D_882345F4 = ((Grid *)D_88234970)->unk8->unk10[index];
+        D_882345F4 = (u8 *)D_88234970->box->entries[index];
         func_8822EB10(D_882345F4 + 8);
         return;
     }
-    start[0] = ((Grid *)D_88234970)->x;
-    start[1] = ((Grid *)D_88234970)->y;
+    start[0] = D_88234970->x;
+    start[1] = D_88234970->y;
     if (D_80087200->buttonsRepeat & 0x800) {
-        ((Grid *)D_88234970)->y--;
-        if (((Grid *)D_88234970)->y < 0) {
-            ((Grid *)D_88234970)->y = 4;
+        D_88234970->y--;
+        if (D_88234970->y < 0) {
+            D_88234970->y = 4;
         }
     } else if (D_80087200->buttonsRepeat & 0x400) {
-        ((Grid *)D_88234970)->y++;
-        if (((Grid *)D_88234970)->y >= 5) {
-            ((Grid *)D_88234970)->y = 0;
+        D_88234970->y++;
+        if (D_88234970->y >= 5) {
+            D_88234970->y = 0;
         }
     }
     if (D_80087200->buttonsRepeat & 0x200) {
-        ((Grid *)D_88234970)->x--;
-        if (((Grid *)D_88234970)->x < 0) {
-            ((Grid *)D_88234970)->x = 5;
+        D_88234970->x--;
+        if (D_88234970->x < 0) {
+            D_88234970->x = 5;
         }
     } else if (D_80087200->buttonsRepeat & 0x100) {
-        ((Grid *)D_88234970)->x++;
-        if (((Grid *)D_88234970)->x >= 6) {
-            ((Grid *)D_88234970)->x = 0;
+        D_88234970->x++;
+        if (D_88234970->x >= 6) {
+            D_88234970->x = 0;
         }
     }
     // FAKE: these are the same x/y reads as the Grid fields above; written as byte
     // offsets because only this form makes IDO load start[] before the grid fields
     // in each compare (t3=start[0], t4=grid->x, t5=start[1], t6=grid->y). The typed
-    // `((Grid *)D_88234970)->x/y` form scores 60.
-    if (start[0] != (*(s16 *)((u8 *)D_88234970 + 4)) || start[1] != (*(s16 *)((u8 *)D_88234970 + 6))) {
+    // `D_88234970->x/y` form scores 60.
+    if (start[0] != D_88234970->x || start[1] != D_88234970->y) {
         func_800226C0(0x46);
     }
 }
@@ -161,7 +162,6 @@ void func_8822EB78(void) {
 
 
 
-extern char **D_8823466C[];
 extern void func_88002BA0(u8, u8, u8);
 extern void func_88002C2C(u8, u8, u8);
 extern void func_88002EC0(s16, s16, u16, u16, u8);
@@ -185,7 +185,7 @@ extern void func_880009A8(s32, s16, s16, s16, s16, s16, s16);
 #define GP(p, off) (*(u8 **)((u8 *)(p) + (off)))
 #define GH(p, off) (*(s16 *)((u8 *)(p) + (off)))
 #define GW(p, off) (*(s32 *)((u8 *)(p) + (off)))
-#define GRID ((u8 *)D_88234970)
+#define GRID ((u8 *)D_88234970) // scalars only; pointers are named fields
 
 void func_8822EDA8(void) {
     u8 **ent;
@@ -222,22 +222,22 @@ void func_8822EDA8(void) {
     func_88002BA0(0xFF, 0xFF, 0xFF);
     func_8004D334(0xEF, 0);
     func_8004D40C(1);
-    func_8004D27C(GP(GRID, 0x14), 0x100, 1);
-    func_8004D27C(GP(GRID, 0x18), 0x180, 2);
+    func_8004D27C(D_88234970->images[1], 0x100, 1);
+    func_8004D27C(D_88234970->images[2], 0x180, 2);
 
     o = 0;
-    ent = *(u8 ***)(GP(GRID, 8) + 0x10);
+    ent = (u8 **)D_88234970->box->entries;
     for (y = 0x91; o < 5; o++, y += 0x42) {
         for (j = 0, x = 0x49, idx = o * 6; j < 6U; j++, x += 0x57, idx++, ent++) {
-            if (G8(GP(GRID, 8), 0x15) == idx + (G8(GP(GRID, 8), 0x15) - G8(GP(GRID, 8), 0x15))) { // FAKE: see above
+            if (D_88234970->box->count == idx + (D_88234970->box->count - D_88234970->box->count)) { // FAKE: see above
                 o = 5;
                 break;
             }
             if (!(G8(*ent, 0x26) & 1)) {
-                func_80044424(x - 9, y, GH(GP(GRID, 0x14), 0), GH(GP(GRID, 0x14), 2), 0, 0, 0x400, 0x400, 0, 1);
+                func_80044424(x - 9, y, GH(D_88234970->images[1], 0), GH(D_88234970->images[1], 2), 0, 0, 0x400, 0x400, 0, 1);
                 if (G8(*ent, 8) == 0xFC) {
                     for (l = 0; l < 2; l++) {
-                        func_80044424(x + l * 9, y, GH(GP(GRID, 0x18), 0), GH(GP(GRID, 0x18), 2), 0, 0, 0x400, 0x400, 0, 2);
+                        func_80044424(x + l * 9, y, GH(D_88234970->images[2], 0), GH(D_88234970->images[2], 2), 0, 0, 0x400, 0x400, 0, 2);
                     }
                 } else {
                     func_8004D5B8(x, y, 0, "%d", G8(*ent, 0x25));
@@ -245,10 +245,10 @@ void func_8822EDA8(void) {
             }
         }
     }
-    buf = GP(GRID, 0xC);
+    buf = D_88234970->iconBuffer;
     for (o = 0, y = 0x77; o < 5; o++, y += 0x42) {
         for (j = 0, x = 0x64, idx = o * 6; j < 6; j++, x += 0x57, idx++, buf += 0xC80) {
-            if (G8(GP(GRID, 8), 0x15) == idx + (G8(GP(GRID, 8), 0x15) - G8(GP(GRID, 8), 0x15))) { // FAKE: see above
+            if (D_88234970->box->count == idx + (D_88234970->box->count - D_88234970->box->count)) { // FAKE: see above
                 o = 5;
                 break;
             }
@@ -257,17 +257,17 @@ void func_8822EDA8(void) {
     }
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 0xFF, 0xAA, 0x00, 0xFF);
-    func_8004D1FC(GP(GRID, 0x10));
+    func_8004D1FC(D_88234970->images[0]);
     o = 0;
-    ent = *(u8 ***)(GP(GRID, 8) + 0x10);
+    ent = (u8 **)D_88234970->box->entries;
     for (y = 0x7D; o < 5; o++, y += 0x42) {
         for (j = 0, x = 0x52, idx = o * 6; j < 6; j++, x += 0x57, idx++, ent++) {
-            if (G8(GP(GRID, 8), 0x15) == idx + (G8(GP(GRID, 8), 0x15) - G8(GP(GRID, 8), 0x15))) { // FAKE: see above
+            if (D_88234970->box->count == idx + (D_88234970->box->count - D_88234970->box->count)) { // FAKE: see above
                 o = 5;
                 break;
             }
             if (!(G8(*ent, 0x26) & 1) && G8(*ent, 9) != 0) {
-                GfxRect_DrawTextured(x, y, GH(GP(GRID, 0x10), 0), GH(GP(GRID, 0x10), 2), 0, 0, 0x400, 0x400, 0);
+                GfxRect_DrawTextured(x, y, GH(D_88234970->images[0], 0), GH(D_88234970->images[0], 2), 0, 0, 0x400, 0x400, 0);
             }
         }
     }
@@ -281,7 +281,7 @@ void func_8822EDA8(void) {
     gSPDisplayList(D_800D0510++, D_80094F50);
     func_800498C4();
     GW(GRID, 0x2C) = 0;
-    if (GW(GP(GRID, 0), 0x2C) == 0) {
+    if (D_88234970->node->window.updateEnabled == 0) {
         func_880002F4(GRID + 0x1E, (s16)((s32)RAND_OFFSET(5) + (s32)RAND_OFFSET(8) + (s32)RAND_OFFSET(30)));
     }
     func_88000308(col, (s16)Envelope_Advance(GRID + 0x1E));
@@ -292,10 +292,10 @@ void func_8822EDA8(void) {
     }
     func_800496A4(4, 1);
     o = 0;
-    ent = *(u8 ***)(GP(GRID, 8) + 0x10);
+    ent = (u8 **)D_88234970->box->entries;
     for (y = 0xA0; o < 5; o++, y += 0x42) {
         for (j = 0, x = 0x40, idx = o * 6; j < 6; j++, x += 0x57, idx++, ent++) {
-            if (G8(GP(GRID, 8), 0x15) == idx + (G8(GP(GRID, 8), 0x15) - G8(GP(GRID, 8), 0x15))) { // FAKE: see above
+            if (D_88234970->box->count == idx + (D_88234970->box->count - D_88234970->box->count)) { // FAKE: see above
                 o = 5;
                 break;
             }
@@ -314,9 +314,9 @@ void func_8822EDA8(void) {
         }
     }
     func_800496A4(0x10, 1);
-    func_80049064(0x13F, 0x53, 1, D_8823466C[G8(GP(GP(GRID, 8), 0), 8)][G8(GP(GRID, 8), 4)]);
+    func_80049064(0x13F, 0x53, 1, D_8823466C[D_88234970->box->group->index][D_88234970->box->index]);
     func_800499EC();
-    func_880009A8(GW(GP(GRID, 0), 0x2C), GH(GRID, 4) * 87 + 0x3B, GH(GRID, 6) * 66 + 0x73, 0x56, 0x41, 0, 0);
+    func_880009A8(D_88234970->node->window.updateEnabled, GH(GRID, 4) * 87 + 0x3B, GH(GRID, 6) * 66 + 0x73, 0x56, 0x41, 0, 0);
 }
 
 
@@ -338,7 +338,6 @@ void func_8822FA30(void) {
 
 
 extern u8 *func_8004D878(u8 *destination, s32 id, u8 *mon);
-extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern void func_88000288(void *arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7);
 
 #define RAND_OFFSET(k) ((f32)(k) * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)(k) / 60.0f > 0.0f) ? 0.5f : -0.5f))
@@ -349,15 +348,15 @@ void func_8822FA58(void *arg0) {
     u8 **src;
     u8 *node;
 
-    src = *(u8 ***)((u8 *)arg0 + 0x10);
-    node = (u8 *)D_8800ED50 + func_88004804(0, 3, 0x33, 0x49, 0, 2, 0xDC, 0xDC, 0xB4, &func_8822EB78, &func_8822EDA8, (s32 *)func_8822FA0C, (s32 *)func_8822FA30, 0, 0) * 0x4C;
-    *(void **)((u8 *)D_88234970 + 0) = node;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_88234970 + 0) + 0x10) = 0x21C;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_88234970 + 0) + 0x12) = 0x17E;
-    *(void **)((u8 *)D_88234970 + 8) = arg0;
-    *(s16 *)((u8 *)D_88234970 + 6) = 0;
-    *(s16 *)((u8 *)D_88234970 + 4) = *(s16 *)((u8 *)D_88234970 + 6);
-    node = *(u8 **)((u8 *)D_88234970 + 0xC);
+    src = (u8 **)((Box *)arg0)->entries;
+    node = (u8 *)&D_8800ED50[func_88004804(0, 3, 0x33, 0x49, 0, 2, 0xDC, 0xDC, 0xB4, &func_8822EB78, &func_8822EDA8, (s32 *)func_8822FA0C, (s32 *)func_8822FA30, 0, 0)];
+    D_88234970->node = (LabWindowNode *)node;
+    D_88234970->node->window.targetWidth = 0x21C;
+    D_88234970->node->window.targetHeight = 0x17E;
+    D_88234970->box = arg0;
+    D_88234970->y = 0;
+    D_88234970->x = D_88234970->y;
+    node = D_88234970->iconBuffer;
     for (i = 0; i < *(u8 *)((u8 *)arg0 + 0x15); i++) {
         u8 *obj = *src;
         func_8004D878(node, obj[8], obj + 8);
@@ -369,7 +368,7 @@ void func_8822FA58(void *arg0) {
 }
 /* mkdraft:func_8822FA58 end */
 
-extern void Input_SetRepeatController(s32);
+extern void Input_SetRepeatController(void *); // PORT: a pointer
 
 void func_8822FF80(void) {
     Input_SetRepeatController(D_80087200);
@@ -423,8 +422,7 @@ void func_882300E4(void) {
 
 
 extern void *func_8004C874(s32, s32);
-extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
-extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
+// PORT: func_88002AA8 is declared in fragment30_globals.h
 
 
 void func_8823010C(s32 arg0) {
@@ -443,7 +441,7 @@ void func_8823010C(s32 arg0) {
     M2C_FIELD(D_88234980, s32 *, 0x10) = 4;
     M2C_FIELD(D_88234980, s16 *, 0x14) = 1;
     M2C_FIELD(D_88234980, s16 *, 0x16) = 4;
-    M2C_FIELD(D_88234980, void **, 0) = (void *) ((func_88004804(((u8 *)D_88234980) + 4, 2, 0x140, 0xF0, 4, 1, 0xDC, 0xDC, 0xB4, (s32 *) func_88230048, (s32 *) func_882300E4, (s32 *) func_8822FF80, (s32 *) func_8822FFA8, 0, 0) * 0x4C) + (u8 *)D_8800ED50);
+    M2C_FIELD(D_88234980, void **, 0) = (void *) ((u8 *)&D_8800ED50[func_88004804(((u8 *)D_88234980) + 4, 2, 0x140, 0xF0, 4, 1, 0xDC, 0xDC, 0xB4, (s32 *) func_88230048, (s32 *) func_882300E4, (s32 *) func_8822FF80, (s32 *) func_8822FFA8, 0, 0)]);
     D_880068B4 = 0;
     D_88234724 = 1;
 }

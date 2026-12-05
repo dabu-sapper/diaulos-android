@@ -17,15 +17,16 @@ extern void _bzero(void *, s32);
 
 
 
-u16 func_88A00020(void *arg0, void *arg1, void *arg2, u8 arg3)
-{
+// Reads every box of the n groups from the saves into the records: fills each box's entries and the records' box
+// pointers and indices, and returns the number of records read. PORT: typed (the decomp walked the arrays at N64 strides).
+u16 func_88A00020(BoxGroup *groups, Box *boxes, BoxEntry58 *records, u8 n) {
     u32 i;
     u32 j;
     u32 k;
-    u8 *q;
-    u8 *rec;
-    u8 *p;
-    u8 **entries;
+    BoxGroup *p;
+    Box *q;
+    BoxEntry58 *rec;
+    BoxEntry58 **entries;
     u8 *mp;
     u16 count;
     u8 *handle;
@@ -33,44 +34,45 @@ u16 func_88A00020(void *arg0, void *arg1, void *arg2, u8 arg3)
     count = 0;
     _bzero(D_88A01C40, 0x1E);
     i = 0;
-    p = (u8 *)arg0;
-    q = (u8 *)arg1;
-    rec = (u8 *)arg2;
-    for (; i < arg3; i++, p += 0x14) {
-        for (j = 0; j < p[0x10]; j++, q += 0x18) {
-            handle = func_8006218C(*(s32 *)p, *(s32 *)(p + 4), j, 0);
+    p = groups;
+    q = boxes;
+    rec = records;
+    for (; i < n; i++, p++) {
+        for (j = 0; j < p->count; j++, q++) {
+            handle = func_8006218C(p->type, p->port, j, 0);
             if (handle != NULL) {
-                entries = *(u8 ***)(q + 0x10);
-                q[0x15] = 0;
+                entries = q->entries;
+                q->count = 0;
                 do {
-                    _bzero(rec + 8, 0x58);
-                    if (Deck_ReadEntries(rec + 8, 1, handle) == 0) {
+                    _bzero(rec->data, 0x58);
+                    if (Deck_ReadEntries(rec->data, 1, handle) == 0) {
                         break;
                     }
                     k = 0;
-                    if (rec[0x27]) {
-                        if (i != 2 || rec[0x27] <= 0 || func_80053230(0x17) < rec[0x27] || D_88A01C40[rec[0x27] - 1] != 0) {
-                            rec[0x27] = 0;
+                    if (rec->data[0x1F]) {
+                        if (i != 2 || rec->data[0x1F] <= 0 || func_80053230(0x17) < rec->data[0x1F] ||
+                            D_88A01C40[rec->data[0x1F] - 1] != 0) {
+                            rec->data[0x1F] = 0;
                         } else {
-                            D_88A01C40[rec[0x27] - 1] = 1;
+                            D_88A01C40[rec->data[0x1F] - 1] = 1;
                         }
                     }
-                    mp = rec + 0xA;
+                    mp = rec->data + 2;
                     for (; k != 4; k++, mp++) {
                         if (*mp == 0) {
                             break;
                         }
                         if (*mp == 0xA5 || *mp >= 0xFC) {
-                            func_8004B7A4(rec[8]);
+                            func_8004B7A4(rec->data[0]);
                             *mp = 0xFC;
                         }
                     }
-                    *(u8 **)rec = q;
-                    rec[4] = q[0x15];
-                    q[0x15] = q[0x15] + 1;
+                    rec->box = q;
+                    rec->index = q->count;
+                    q->count = q->count + 1;
                     *entries++ = rec;
                     count++;
-                    rec += 0x60;
+                    rec++;
                 } while (1);
                 func_8006229C(handle);
             }
@@ -79,19 +81,18 @@ u16 func_88A00020(void *arg0, void *arg1, void *arg2, u8 arg3)
     return count;
 }
 
-
-u16 func_88A00248(void *pool, Unk88A00248Rec **arg1, Unk88A00248Slot **arg2, Unk88A00248Entry **arg3, u8 n, u8 arg5) {
-    Unk88A00248Buf *buf;
-    Unk88A00248Slot *q;
+// PORT: groups, boxes and records are typed (were Unk88A00248Rec/Slot/Entry walked at N64 sizes); pointer arrays are
+// sized with sizeof.
+u16 func_88A00248(void *pool, BoxGroup **arg1, Box **arg2, BoxEntry58 **arg3, u8 n, u8 arg5) {
+    Box *q;
     u32 i;
     u8 sum;
     u16 total;
     u32 j;
     u32 k;
-    Unk88A00248Rec *p;
-    Unk88A00248Entry *r;
-    u8 **slot;
-    Unk88A00248Slots *sub;
+    BoxGroup *p;
+    BoxEntry58 *r;
+    Box **slot;
     u8 counts[3];
     s32 caps[3];
 
@@ -105,54 +106,51 @@ u16 func_88A00248(void *pool, Unk88A00248Rec **arg1, Unk88A00248Slot **arg2, Unk
         }
     }
 
-    *arg1 = mem_pool_alloc(pool, n * sizeof(Unk88A00248Rec));
+    *arg1 = mem_pool_alloc(pool, n * sizeof(BoxGroup));
     sum = 0;
     total = 0;
     for (i = 0, p = *arg1; i < n; i++, p++) {
-        p->id = D_88A01B70[i];
+        p->type = D_88A01B70[i];
         if (i == 2) {
-            p->arg = 0;
+            p->port = 0;
         } else {
-            p->arg = arg5;
+            p->port = arg5;
         }
         p->index = i;
-        sub = &p->sub;
-        sub->count = counts[i];
-        sub->count2 = sub->count;
-        sub->capacity = caps[i];
-        sub->slots = mem_pool_alloc(pool, sub->count * 4);
-        sum += sub->count;
-        total += sub->count * sub->capacity;
+        p->count = counts[i];
+        p->count2 = p->count;
+        p->capacity = caps[i];
+        p->boxes = mem_pool_alloc(pool, p->count * sizeof(Box *));
+        sum += p->count;
+        total += p->count * p->capacity;
     }
 
-    q = mem_pool_alloc(pool, sum * sizeof(Unk88A00248Slot));
+    q = mem_pool_alloc(pool, sum * sizeof(Box));
     *arg2 = q;
     p = *arg1;
     for (i = 0; i < n; i++, p++) {
-        sub = &p->sub;
-        slot = sub->slots;
-        for (j = 0; j < sub->count; j++, slot++, q++) {
-            *slot = (u8 *)q;
-            q->owner = p;
+        slot = p->boxes;
+        for (j = 0; j < p->count; j++, slot++, q++) {
+            *slot = q;
+            q->group = p;
             q->index = j;
             if (i == 0) {
-                q->flag = 1;
+                q->isParty = 1;
             } else {
-                q->flag = 0;
+                q->isParty = 0;
             }
-            q->unkC = 0;
-            buf = &q->sub;
-            buf->capacity = caps[i];
-            buf->unk5 = 0;
-            buf->unk6 = 0;
-            buf->buf = mem_pool_alloc(pool, buf->capacity * 4);
+            q->changed = 0;
+            q->capacity = caps[i];
+            q->count = 0;
+            q->unk_16 = 0;
+            q->entries = mem_pool_alloc(pool, q->capacity * sizeof(BoxEntry58 *));
         }
     }
 
-    *arg3 = mem_pool_alloc(pool, total * sizeof(Unk88A00248Entry));
+    *arg3 = mem_pool_alloc(pool, total * sizeof(BoxEntry58));
     for (k = 0, r = *arg3; k < total; k++, r++) {
-        r->unk0 = 0;
-        r->unk4 = -1;
+        r->box = NULL;
+        r->index = -1;
     }
     return func_88A00020(*arg1, *arg2, *arg3, n); // PORT: was void; func_882011E0 reads v0
 }
@@ -161,38 +159,39 @@ u16 func_88A00248(void *pool, Unk88A00248Rec **arg1, Unk88A00248Slot **arg2, Unk
 
 
 
+// Writes back every changed box. PORT: typed.
 void func_88A0057C(void) {
     u32 i;
-    u8 *record;
-    u8 **table;
-    u8 **subtable;
+    BoxGroup *record;
+    Box **table;
+    BoxEntry58 **subtable;
     u8 *handle;
     u32 j;
     u32 k;
 
-    for (i = 0, record = (u8 *)D_88A01C30; i != 3; i++) {
-        table = (u8 **)*(u32 *)(record + 0xC);
-        for (j = 0; j < record[0x10]; j++) {
-            if (*(s32 *)((u8 *)table[0] + 0xC) != 0) {
-                handle = func_8006218C(*(s32 *)record, *(s32 *)(record + 4), j, 1);
+    for (i = 0, record = D_88A01C30; i != 3; i++) {
+        table = record->boxes;
+        for (j = 0; j < record->count; j++) {
+            if (table[0]->changed != 0) {
+                handle = func_8006218C(record->type, record->port, j, 1);
                 if (handle != NULL) {
-                    subtable = *(u8 ***)((u8 *)table[0] + 0x10);
-                    for (k = 0; k < ((u8 *)table[0])[0x15]; k++) {
-                        Deck_WriteEntries((u8 *)*subtable + 8, 1, handle);
-                        if ((*(s32 *)record == 0x20 || *(s32 *)record == 0x21) &&
-                            (*subtable)[8] > 0 && (*subtable)[8] < 0xFC &&
-                            !((*subtable)[0x26] & 1)) {
-                            GbSave_SetSeenOwnedBits(D_88006868, (*subtable)[8], *(u16 *)(*subtable + 0x1E), 3);
+                    subtable = table[0]->entries;
+                    for (k = 0; k < table[0]->count; k++) {
+                        Deck_WriteEntries((*subtable)->data, 1, handle);
+                        if ((record->type == 0x20 || record->type == 0x21) &&
+                            (*subtable)->data[0] > 0 && (*subtable)->data[0] < 0xFC &&
+                            !((*subtable)->data[0x1E] & 1)) {
+                            GbSave_SetSeenOwnedBits(D_88006868, (*subtable)->data[0], *(u16 *)((*subtable)->data + 0x16), 3);
                         }
                         subtable++;
                     }
                     func_8006229C(handle);
                 }
-                *(s32 *)((u8 *)table[0] + 0xC) = 0;
+                table[0]->changed = 0;
             }
             table++;
         }
-        record += 0x14;
+        record++;
     }
 }
 /* mkdraft:func_88A0057C end */

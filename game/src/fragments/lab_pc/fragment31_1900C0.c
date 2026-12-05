@@ -32,14 +32,14 @@ extern void func_88200020(s32);
 extern void Camera_ComputeEyeFromAngles(S1_Vec3f *from, S1_Vec3f *to, f32 dist, s16 pitch, s16 yaw); // PORT: as defined in src/36300.c
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 
-extern s32 D_88234568;
-extern s32 D_8823457C;
-extern Quad800548C4 D_88234588;
+extern u8 *D_88234568[]; // PORT: string pointers (was s32, written with a 4-byte stride)
+extern u8 *D_8823457C; // PORT: pointers (fragment31_port_globals.c)
+extern void *D_88234588[4];
 
 
 
-extern s32 D_8800ECDC;
-extern s32 D_8800ECF0;
+extern u8 *D_8800ECDC; // PORT: a pointer (fragment29_port_globals.c)
+extern u8 *D_8800ECF0; // PORT: a pointer (fragment29_port_globals.c)
 
 
 
@@ -48,7 +48,7 @@ extern s32 D_8800ECF0;
 void func_8821CE40(s32 arg0) {
     u32 i;
     Quad8821CE40 sp3C;
-    s32 tv;
+    S1_unk_D_86002F34_00C *camera;
 
     if (arg0 == 6) {
         D_88234560 = 5;
@@ -108,7 +108,7 @@ void func_8821CE40(s32 arg0) {
         func_8004C4B0(8);
         func_8004C4B0(0xA);
         for (i = 0; i != 5; i++) {
-            *(&D_88234568 + i) = func_8004C874(0x1F, i + 1);
+            D_88234568[i] = (u8 *)func_8004C874(0x1F, i + 1);
         }
 
         D_80128C64 = (void *)PokeIcon_AllocLoadContext(1);
@@ -120,20 +120,20 @@ void func_8821CE40(s32 arg0) {
     func_88200020(1);
     main_pool_push_state(0x50435345);
     func_8004C8C0(0xFB);
-    D_88234588.a = func_8004C990(0xFB, 0);
-    D_88234588.b = func_8004C990(0xFB, 1);
-    D_88234588.c = func_8004C990(0xFB, 2);
-    D_88234588.d = func_8004C990(0xFB, 3);
+    D_88234588[0] = func_8004C990(0xFB, 0);
+    D_88234588[1] = func_8004C990(0xFB, 1);
+    D_88234588[2] = func_8004C990(0xFB, 2);
+    D_88234588[3] = func_8004C990(0xFB, 3);
     if ((func_8800005C() != 0) || (func_8005ED78(D_88006868) >= 0x96)) {
         D_882345D4 = 1;
         D_882347E0 = ModelPreview_Create(D_80128C64, 0x64, 0x3C);
-        *(u16 *)D_882347E0 &= 0xFFFB;
-        *(u16 *)D_882347E0 &= 0xFFFD;
-        func_80042D54(D_882347E0, 0);
+        D_882347E0->flags &= 0xFFFB;
+        D_882347E0->flags &= 0xFFFD;
+        func_80042D54((u8 *)D_882347E0, 0);
         func_80042FBC(D_882347E0, 0xAC);
-        tv = *(s32 *)(*(u8 **)(D_882347E0 + 0x18) + 0xC);
-        Camera_ComputeEyeFromAngles(tv + 0xB4, tv + 0xA8, 0x449C4000, 0x71C, 0);
-        ModelAnim_SetResourceAnimation(D_80128C64, *(s32 *)(D_882347E0 + 0x1C), 7);
+        camera = ((S1_GraphNode *)D_882347E0->layout)->unk_0C;
+        Camera_ComputeEyeFromAngles(&camera->unk_60.at, &camera->unk_60.eye, 1250.0f, 0x71C, 0);
+        ModelAnim_SetResourceAnimation(D_80128C64, D_882347E0->model, 7);
         return;
     }
     D_882345D4 = 0;
@@ -151,7 +151,7 @@ void func_8821D308(void) {
     func_882052F8();
     if (D_882345D4 != 0 && func_88205D7C()) {
         gSPDisplayList(D_800D0510++, D_80094E00);
-        func_880015F4(50, 355, 100, 60, D_882347E4, 0, 2, 0);
+        func_880015F4(50, 355, 100, 60, (s16 *)D_882347E4, 0, 2, 0);
     }
 }
 
@@ -161,12 +161,12 @@ void func_8821D3FC(void) {
     u8 *anim;
 
     if (D_882345D4 != 0 && D_88234560 == 5 && func_88205D7C() != 0) {
-        anim = *(u8 **)(D_882347E0 + 0x1C);
+        anim = D_882347E0->model;
         if (ModelAnim_IsFinished(anim) != 0) {
             ModelAnim_SetFrame(anim, 0);
         }
-        *(f32 *)(D_882347E0 + 0x10) = func_8004B888(0xAC) * (f32)*(s8 *)(D_88234564 + 0x20) / (f32)D_8800EF18;
-        D_882347E4 = func_80043678(D_882347E0);
+        D_882347E0->scale = func_8004B888(0xAC) * (f32)D_88234564[0].timer / (f32)D_8800EF18;
+        D_882347E4 = func_80043678((u8 *)D_882347E0);
     }
     BgStage_DrawFrame();
     switch (D_88234560) {

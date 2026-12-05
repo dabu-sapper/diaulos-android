@@ -32,7 +32,7 @@ void func_8800528C(s32 mode) {
     gSPDisplayList(D_800D0510++, D_88006030);
     if (mode) {
         gDPSetRenderMode(D_800D0510++, 0x00504340, 0);
-        gDPSetEnvColor(D_800D0510++, 150, D_8800EF32, 255, 128);
+        gDPSetEnvColor(D_800D0510++, 150, ((Fragment29Envelope *)D_8800EF30)->value, 255, 128);
     } else {
         gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
         gDPSetEnvColor(D_800D0510++, 150, Envelope_Advance(D_8800EF30), 255, 255);
@@ -51,8 +51,8 @@ s16 width;
 s16 height;
 {
 #endif
-    s16 textureWidth = *(s16 *)(u32)D_8800EF3C;
-    s16 textureHeight = *(s16 *)((u8 *)(u32)D_8800EF3C + 2);
+    s16 textureWidth = *(s16 *)D_8800EF3C;
+    s16 textureHeight = *(s16 *)(D_8800EF3C + 2);
     s16 halfWidth = width >> 1;
     s16 halfHeight = height >> 1;
     s32 stepX = (s32)((((f32)textureWidth * 1024.0f / (f32)halfWidth > 0.0f) ? 0.5f : -0.5f) +
@@ -61,7 +61,7 @@ s16 height;
     stepY = (s32)((((f32)textureHeight * 1024.0f / (f32)halfHeight > 0.0f) ? 0.5f : -0.5f) +
                  ((f32)textureHeight * 1024.0f / (f32)halfHeight));
     func_8800528C(mode);
-    func_8004D1FC((u8 *)(u32)D_8800EF3C);
+    func_8004D1FC(D_8800EF3C);
     GfxRect_DrawTextured(0, 0, halfWidth, halfHeight, -16, -16, stepX, stepY, 0);
     GfxRect_DrawTextured(halfWidth, 0, halfWidth, halfHeight, ((textureWidth - 1) << 5) + 16, -16, -stepX, stepY, 0);
     GfxRect_DrawTextured(0, halfHeight, halfWidth, halfHeight, -16, ((textureHeight - 1) << 5) + 16, stepX, -stepY, 0);

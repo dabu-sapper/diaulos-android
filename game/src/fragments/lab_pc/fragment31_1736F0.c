@@ -160,7 +160,6 @@ s32 func_882005F8(void) {
 }
 /* mkdraft:func_882005F8 end */
 
-extern u8 D_88A01C60[];
 extern s32 func_88A00978(u8 *, u8 *);
 
 // For each of the four slots marked changed, reloads the current byte/word and
@@ -180,34 +179,34 @@ s32 func_882007B0(void) {
     u16 prev;
 
     for (group = 0; group != 4; group++) {
-        if (*(s32 *)((u8 *)(u32)*(u32 *)&D_88A01C64 + group * 4 + 0x104) != 0) {
-            *(s32 *)((u8 *)(u32)*(u32 *)&D_88A01C64 + group * 4 + 0x104) = 0;
+        if (ITEM_STORAGE->dirty[group] != 0) {
+            ITEM_STORAGE->dirty[group] = 0;
             switch (group) {
                 case 0:
-                    func_88A00978(*(u8 **)(u32 *)D_88A01C60, buf);
+                    func_88A00978(D_88A01C60, buf); // PORT: named pointers throughout (were (u32) casts)
                     data = buf + 9;
                     cur = buf[0];
-                    prev = *(u8 *)(u32 *)*(u32 *)&D_88A01C64;
+                    prev = ITEM_STORAGE->total;
                     break;
                 case 1:
-                    cur = *(u8 *)((u8 *)*(u32 *)D_88A01C60 + 0x98);
-                    prev = *(u8 *)((u8 *)*(u32 *)&D_88A01C64 + 0xEF);
-                    data = *(u8 **)((u8 *)*(u32 *)D_88A01C60 + 0x9C);
+                    cur = ITEM_SOURCE->count1;
+                    prev = ITEM_STORAGE->count1;
+                    data = ITEM_SOURCE->lists[0];
                     break;
                 case 2:
-                    cur = *(u8 *)((u8 *)*(u32 *)D_88A01C60 + 0xA0);
-                    prev = *(u8 *)((u8 *)*(u32 *)&D_88A01C64 + 0xF4);
-                    data = *(u8 **)((u8 *)*(u32 *)D_88A01C60 + 0xA4);
+                    cur = ITEM_SOURCE->count2;
+                    prev = ITEM_STORAGE->count2;
+                    data = ITEM_SOURCE->lists[1];
                     break;
                 case 3:
-                    cur = *(u8 *)((u8 *)*(u32 *)D_88A01C60 + 0xA8);
-                    prev = *(u8 *)((u8 *)*(u32 *)&D_88A01C64 + 0xFC);
-                    data = *(u8 **)((u8 *)*(u32 *)D_88A01C60 + 0xAC);
+                    cur = ITEM_SOURCE->count3;
+                    prev = ITEM_STORAGE->count3;
+                    data = ITEM_SOURCE->lists[2];
                     break;
             }
             if (cur != prev) {
-                *(s32 *)((u8 *)(u32)*(u32 *)&D_88A01C64 + group * 4 + 0x104) = 1;
-                result = *(s32 *)((u8 *)(u32)*(u32 *)&D_88A01C64 + group * 4 + 0x104);
+                ITEM_STORAGE->dirty[group] = 1;
+                result = ITEM_STORAGE->dirty[group];
             } else {
                 p = func_88A00710(group, 0);
                 // FAKE: the xor-zero on the bound is an arithmetic no-op that makes
@@ -215,13 +214,13 @@ s32 func_882007B0(void) {
                 // 190 without it.
                 for (i = 0; i != (prev ^ 0); i++, p += 2, data += 2) {
                     if (_bcmp(p, data, 2) != 0) {
-                        *(s32 *)((u8 *)(u32)*(u32 *)&D_88A01C64 + group * 4 + 0x104) = 1;
-                        result = *(s32 *)((u8 *)(u32)*(u32 *)&D_88A01C64 + group * 4 + 0x104);
+                        ITEM_STORAGE->dirty[group] = 1;
+                        result = ITEM_STORAGE->dirty[group];
                         break;
                     }
                 }
             }
-            if (*(s32 *)((u8 *)(u32)*(u32 *)&D_88A01C64 + group * 4 + 0x104) != 0) {
+            if (ITEM_STORAGE->dirty[group] != 0) {
                 func_88200470(2, group);
             }
         }
@@ -320,16 +319,17 @@ extern void *func_8005EE88(s32 arg0, s32 arg1, void *arg2);
 
 s32 func_88200BC4(void) {
     s32 result = 0;
-    u8 **items;
-    u8 *entry;
+    Box **items;
+    Box *entry;
     s8 buffer[0x20];
     u32 group;
     u32 i;
     u8 count;
 
     for (group = 0; group != 2; group++) {
-        count = ((u8 *)D_88A01C30)[group * 0x14 + 0x25];
-        items = *(u8 ***)((u8 *)D_88A01C30 + group * 0x14 + 0x20);
+        // PORT: typed (the N64 read the next group's count2 and boxes at +0x25/+0x20)
+        count = D_88A01C30[group + 1].count2;
+        items = D_88A01C30[group + 1].boxes;
         for (i = 0; i != count; i++, items++) {
             if (group == 0) {
                 func_8005EE88(D_88006868, i, buffer);
@@ -337,7 +337,7 @@ s32 func_88200BC4(void) {
                 func_80053524(i, (u8 *)buffer);
             }
             entry = *items;
-            if (HAL_Strcmp(D_88234670[(*(u8 **)entry)[8] - 1][entry[4]], buffer) != 0) {
+            if (HAL_Strcmp(D_88234670[entry->group->index - 1][entry->index], buffer) != 0) {
                 func_88200470(8, (u8)(group + 1));
                 result = 1;
                 break;
@@ -440,20 +440,20 @@ void func_88200EDC(void) {
     u32 i;
     s32 j;
     s32 count;
-    u8 *list;
-    unk_D_88A01C30_20_entry **entries;
+    BoxGroup *list;
+    Box **entries;
 
     for (i = 0; i != 2; i++) {
         if (i == 0 && !(D_882345E0 & 0x40)) continue;
         if (i == 1 && !(D_882345E0 & 0x80)) continue;
-        list = (u8 *)((u8 *)D_88A01C30 + i * 20);
-        count = list[0x25];
-        entries = *(unk_D_88A01C30_20_entry ***)(list + 0x20);
+        list = &D_88A01C30[i + 1]; // PORT: typed (was the bytes at +0x20/+0x25 of row i)
+        count = list->count2;
+        entries = list->boxes;
         for (j = 0; j != count; j++) {
             if (i == 0) {
-                GbSave_WriteGen2BoxName(D_88006868, j, ((u8 **)D_88234670[(*entries)->unk_00[8] - 1])[(*entries)->unk_04]);
+                GbSave_WriteGen2BoxName(D_88006868, j, ((u8 **)D_88234670[(*entries)->group->index - 1])[(*entries)->index]);
             } else if (i == 1) {
-                func_80053584(j, ((u8 **)D_88234670[(*entries)->unk_00[8] - 1])[(*entries)->unk_04]);
+                func_80053584(j, ((u8 **)D_88234670[(*entries)->group->index - 1])[(*entries)->index]);
             }
             entries++;
         }

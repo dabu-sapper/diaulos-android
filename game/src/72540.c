@@ -2,15 +2,15 @@
 #include "72540.h"
 #include "3280.h"
 #include "3A00.h"
-extern void _bzero(s32, s32);
+extern void _bzero(void *, s32);
 
 
 // PORT: MainPool_AllocAligned is declared in main_pool.h
-s32 func_80071940(s32 arg0, s32 arg1) {
-    if (arg1 == 0) {
-        arg1 = MainPool_AllocAligned(arg0, 0xAA8, 4);
+void *func_80071940(void *arg0, void *arg1) { // PORT: pointers (were s32); host size of the table
+    if (arg1 == NULL) {
+        arg1 = MainPool_AllocAligned(arg0, sizeof(unk_func_80071984), 4);
     }
-    _bzero(arg1, 0xAA8);
+    _bzero(arg1, sizeof(unk_func_80071984));
     return arg1;
 }
 
@@ -20,8 +20,8 @@ extern s32 func_8004DEF8(s32);
 // PORT: MainPool_AllocState is declared in main_pool.h
 extern void *WidgetTree_RunMessagePanelSilent(void *, s32);
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-void func_80071984(s32 arg0, s32 arg1) {
-    s32 state;
+void func_80071984(void *arg0, s32 arg1) {
+    void *state; // PORT: a pool state pointer (was s32)
     s32 before;
     s32 sp24;
     s32 delta;
@@ -40,7 +40,7 @@ void func_80071984(s32 arg0, s32 arg1) {
     ((unk_func_80071984 *)arg0)->unk_AA4 += delta;
 }
 
-void func_80071A40(s32 arg0, s16 *arg1) {
+void func_80071A40(void *arg0, s16 *arg1) {
     s16 *ptr;
 
     ptr = arg1;
@@ -50,7 +50,7 @@ void func_80071A40(s32 arg0, s16 *arg1) {
     }
 }
 
-s32 func_80071AA0(s32 arg0, s32 arg1)
+s32 func_80071AA0(void *arg0, s32 arg1)
 {
   s32 temp_v1;
   int new_var2;
@@ -68,14 +68,14 @@ s32 func_80071AA0(s32 arg0, s32 arg1)
   return 0;
 }
 
-s32 func_80071ADC(s32 arg0, s32 arg1) {
-    s32 value;
+void *func_80071ADC(void *arg0, s32 arg1) {
+    void *value;
 
     if ((arg1 >= 0) && (arg1 < 0xE3)) {
         value = ((unk_func_80071984 *)arg0)->unk_000[arg1].unk_00;
-        if (value != 0) {
+        if (value != NULL) {
             return value;
         }
     }
-    return 0;
+    return NULL;
 }

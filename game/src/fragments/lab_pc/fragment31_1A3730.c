@@ -12,7 +12,7 @@ extern void LabPC_OpenMessageDialog(s8 *title, s16 x, s16 y, s32 style, u8 red, 
                                     u8 kind, s32 *done, s32 *cancel, s32 *extra, void (*callback)(void));
 
 extern s32 func_88903B00[];
-extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
+// PORT: func_88002AA8 is declared in fragment30_globals.h
 extern s32 *func_800635E0(u8 arg0);// PORT: as defined in game/src/641E0.c
 // PORT: func_8004C54C is declared in port_types.h
 extern s32 func_80063754(u8);

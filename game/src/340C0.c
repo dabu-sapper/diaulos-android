@@ -1,5 +1,12 @@
 #include "229E0.h"
 #include "340C0.h"
+#include "port_endian.h"
+#include "memmap.h"
+
+// PORT: the decomp names some bytes inside the eight channel records at D_800D2B78 as symbols of their own
+// (D_800D2B8C = record 0 + 0x14, D_800D2C6B = record 4 + 3, ...); the lifter gave them storage of their own, so
+// they are spelled here as offsets into D_800D2B78.
+#define D_800D2B78_AT(offset) ((&D_800D2B78)[offset])
 
 
 void GbAudio_UpdateSquare1Registers(u8 channel) {
@@ -37,7 +44,7 @@ void func_8003364C(s32 arg0) { s32 *p = &arg0; GbAudio_UpdateSquare2Registers(ar
 
 void GbAudio_UpdateSquare2Registers(u8 channel)
 {
-  s32 flags = (&D_800D2B8C)[channel * 0x3C];
+  s32 flags = ((&D_800D2B78 + 0x14))[channel * 0x3C];
   if (flags & 0x20)
   {
     s32 value;
@@ -95,7 +102,7 @@ void func_80033864(s32 arg0) {}
 void func_8003386C(s32 arg0) { s32 *p = &arg0; GbAudio_UpdateNoiseRegisters(arg0 & 0xFF); }
 
 void GbAudio_UpdateNoiseRegisters(u8 channel) {
-    s32 flags = (&D_800D2B8C)[channel * 0x3C];
+    s32 flags = ((&D_800D2B78 + 0x14))[channel * 0x3C];
     if (flags & 0x20) {
         s32 value;
         value = GbAudio_GetRegisterValue(0xFF26);
@@ -112,16 +119,16 @@ void GbAudio_UpdateNoiseRegisters(u8 channel) {
 
 extern u8 D_800D2C6B;
 s32 func_80033950(void) {
-    if (D_800D2C6B & 1) {
+    if (D_800D2B78_AT(0xF3) & 1) {
         return 1;
     }
-    if (D_800D2CA7 & 1) {
+    if (D_800D2B78_AT(0x12F) & 1) {
         return 1;
     }
-    if (D_800D2CE3 & 1) {
+    if (D_800D2B78_AT(0x16B) & 1) {
         return 1;
     }
-    if (D_800D2D1F & 1) {
+    if (D_800D2B78_AT(0x1A7) & 1) {
         return 1;
     }
     return 0;
@@ -157,7 +164,7 @@ void func_80033A78(u8 arg0) {
 }
 
 void func_80033ACC(u8 arg0) {
-    D_800D2B44 += *(s16 *)((u8 *)&D_800D2BA8 + (arg0 * 0x3C));
+    D_800D2B44 += *(s16 *)((u8 *)(&D_800D2B78 + 0x30) + (arg0 * 0x3C));
 }
 
 
@@ -244,7 +251,7 @@ void GbAudio_ProcessChannelStream(u8 channel) {
             if (record->flags_03 & 2) {
                 goto dispatch_command;
             }
-            if (!(channel < 4 && (D_800D2C6B & 1))) {
+            if (!(channel < 4 && (D_800D2B78_AT(0xF3) & 1))) {
                 if (record->flags_03 & 0x20) {
                     func_80033C58(channel);
                 }
@@ -299,8 +306,22 @@ void GbAudio_ReadChannelParameters(u8 channel, u8 value) {
 void func_80033ED0(void) {
 }
 
+// PORT: the GB sound engine's command handlers, for command bytes 0xD0-0xFF. The N64 indexes D_800921E4 by the
+// command byte, which reaches the 48-word table at 0x80092524 (0x800921E4 + 0xD0 * 4) past D_800921E4's own data;
+// the table holds the handlers' N64 addresses (ROM bytes at 0x80092524, decomp asm/us/data/906A0.data.s).
+static const u32 sGbAudioCommandHandlers[48] = {
+    0x800345E8, 0x800345E8, 0x800345E8, 0x800345E8, 0x800345E8, 0x800345E8,
+    0x800345E8, 0x800345E8, 0x80034464, 0x80034614, 0x8003459C, 0x80034518,
+    0x8003455C, 0x800344C4, 0x8003428C, 0x80034348, 0x800341BC, 0x80034118,
+    0x800340C8, 0x80034394, 0x800346A4, 0x800346F8, 0x800341C8, 0x80034238,
+    0x800342F4, 0x80034738, 0x800347D0, 0x800347DC, 0x800347A4, 0x800347BC,
+    0x800340A4, 0x80034654, 0x800343FC, 0x80033F14, 0x80033F14, 0x80033F14,
+    0x80033F14, 0x80033F14, 0x80033F14, 0x80033F14, 0x80033F14, 0x800340B0,
+    0x80034058, 0x80034098, 0x80033F68, 0x80033F74, 0x80033F5C, 0x80033F20,
+};
+
 void func_80033ED8(u8 a, u8 b) {
-    D_800921E4[b](a, b);
+    ((void (*)(u8, u8))Port_ResolveCode(sGbAudioCommandHandlers[b - 0xD0]))(a, b);
 }
 
 void func_80033F14(s32 arg0, s32 arg1) {}
@@ -342,7 +363,7 @@ void func_80033F74(u8 channel, u8 arg1) {
 }
 
 void func_80034058(u8 arg0, s32 arg1) {
-    *(&D_800D2B8D + (arg0 * 0x3C)) = func_800347E8(arg0);
+    *((&D_800D2B78 + 0x15) + (arg0 * 0x3C)) = func_800347E8(arg0);
 }
 
 void func_80034098(s32 arg0, s32 arg1) {}
@@ -459,7 +480,7 @@ void func_800343FC(u8 arg0, s32 arg1) {
 
 void func_80034464(u8 arg0, u8 arg1) {
     s8 result = func_800347E8(arg0);
-    D_800D2BAE[arg0 * 0x3C] = result;
+    (&D_800D2B78 + 0x36)[arg0 * 0x3C] = result;
     if ((arg0 & 3) != 3) {
         func_8003455C(arg0, arg1);
     }
@@ -477,11 +498,11 @@ void func_80034518(u8 arg0, s32 arg1)
 {
   unsigned char new_var;
   new_var = (s8)func_800347E8(arg0);
-  (&D_800D2B8E)[0x3C * arg0] = (new_var << 1) << 5;
+  ((&D_800D2B78 + 0x16))[0x3C * arg0] = (new_var << 1) << 5;
 }
 
 void func_8003455C(u8 arg0, s32 arg1) {
-    *(&D_800D2B8F + (arg0 * 0x3C)) = func_800347E8(arg0);
+    *((&D_800D2B78 + 0x17) + (arg0 * 0x3C)) = func_800347E8(arg0);
 }
 
 void func_8003459C(u8 arg0, s32 arg1) {
@@ -496,11 +517,11 @@ void func_800345E8(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     arg0 = *p0 & 0xFF;
-    *(u8 *)(D_800D2B93 + (arg0 * 0x3C)) = *p1 & 7;
+    *(u8 *)((&D_800D2B78 + 0x1B) + (arg0 * 0x3C)) = *p1 & 7;
 }
 
 void func_80034614(u8 arg0, s32 arg1) {
-    *(&D_800D2B94 + (arg0 * 0x3C)) = func_800347E8(arg0);
+    *((&D_800D2B78 + 0x1C) + (arg0 * 0x3C)) = func_800347E8(arg0);
 }
 
 void func_80034654(u8 arg0, u8 arg1) {
@@ -525,7 +546,7 @@ void func_80034738(u8 arg0, s32 arg1) {
     s32 result = func_800347E8(arg0);
     u16 value = result;
     if (result >= 0x80) value = result + 0xFF00;
-    value += *(u16 *)((u8 *)&D_800D2B9A + arg0 * 0x3C);
+    value += *(u16 *)((u8 *)(&D_800D2B78 + 0x22) + arg0 * 0x3C);
     func_8003492C(arg0, value);
 }
 
@@ -541,10 +562,12 @@ void func_800347D0(s32 arg0, s32 arg1) { }
 
 void func_800347DC(s32 arg0, s32 arg1) { }
 
+// PORT: the record keeps the stream position as an N64 address (its slot is 4 bytes); read the byte through the
+// host copy of the data at that address.
 u8 func_800347E8(u8 arg0) {
     u8 *entry = &D_800D2B78 + arg0 * 0x3C;
-    u8 result = func_80034D98(*(const u8 **)(entry + 8));
-    *(u8 **)(entry + 8) += 1;
+    u8 result = func_80034D98((const u8 *)func_80003240(*(u32 *)(entry + 8)));
+    *(u32 *)(entry + 8) += 1;
     return result;
 }
 
@@ -559,9 +582,9 @@ s32 func_80034838(u8 arg0, u8 arg1, u8 arg2)
   u32 i;
   u16 bit;
   u32 v0; // PORT: the decomp has no return; v0 is the shift when the loop is skipped, else the last bit
-  shift = ((u32) ((&D_800D2B94)[arg0 * 0x3C] & 0xFF)) >> 4;
+  shift = ((u32) (((&D_800D2B78 + 0x1C))[arg0 * 0x3C] & 0xFF)) >> 4;
   shift = shift + arg2;
-  index = (&D_800D2B94)[arg0 * 0x3C] & 0xF;
+  index = ((&D_800D2B78 + 0x1C))[arg0 * 0x3C] & 0xF;
   index = index + arg1;
   value = D_800925EC[index];
   v0 = shift;
@@ -624,7 +647,7 @@ void func_80034A50(u8 arg0) {
 
     table = func_80034DA0();
     offset = arg0 & 3;
-    D_800D2B9C[arg0 * 0x3C] = *(offset + table);
+    (&D_800D2B78 + 0x24)[arg0 * 0x3C] = *(offset + table);
 }
 
 void func_80034A94(u16 arg0) {
@@ -694,7 +717,7 @@ u8 GbAudio_StartSequenceChannel(const u8 *command) {
     record = &D_800D2B78 + channel * 0x3C;
     *(u16 *)(record + 0x22) = 0x100;
     record[0x36] = 1;
-    *(u32 *)(record + 8) = *(const u32 *)(command + 4);
+    *(u32 *)(record + 8) = PORT_BE32(*(const u32 *)(command + 4)); // PORT: the header is N64 bytes; keep the N64 address
     *(u16 *)record = D_800D2B4C;
     record[2] = D_800D2B4E;
     return channel;
@@ -766,9 +789,16 @@ void func_80034EF0(s32 arg0)
   }
 }
 
+extern int Port_AudioEnabled(void);
 u8 GbAudio_GetActiveChannelMask(void) {
     u8 mask = 0;
     s32 channel;
+    // PORT: with the sound engine off (Port_AudioEnabled) nothing steps the GB sequencer (func_80034FE0 runs from
+    // Audio_BuildSchedulerTask), so a cry started by func_80026068 would stay "playing" forever and the Pokedex, which
+    // waits for it before taking input, would never respond. No sound plays, so no channel is active.
+    if (!Port_AudioEnabled()) {
+        return 0;
+    }
     for (channel = 0; channel < 8; channel++) {
         if ((&D_800D2B78 + channel * 0x3C)[3] & 1) {
             mask |= 1 << channel;
