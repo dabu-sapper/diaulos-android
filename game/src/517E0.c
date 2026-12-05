@@ -2164,19 +2164,21 @@ s32 func_80056024(s32 arg0) { s32 result = 0; switch (arg0) { case 5: result = 1
 extern void func_80055EF0(void *, s32);
 s32 func_800560F0(s32 arg0) {
     s32 result = 1;
-    u8 local[0x18];
+    // PORT: the round record as one local (the decomp addressed a 0x18-byte array from 4 bytes before it, matching
+    // retail's stack slots: on the host the copy landed below the array)
+    unk_func_80055EF0 record;
     s32 mode;
     if (arg0 != 0) {
         mode = 1;
     } else {
         mode = 0;
     }
-    func_80055EF0((u8 *)local - 4, mode);
-    if ((((u8 *)local - 4)[6] & 1) != 1) result = 0;
-    if ((((u8 *)local - 4)[7] & 0xF) != 0xF) result = 0;
-    if ((((u8 *)local - 4)[8] & 0xF) != 0xF) result = 0;
-    if ((((u8 *)local - 4)[9] & 1) != 1) result = 0;
-    if ((*(u16 *)((u8 *)local - 2) & 0x100) == 0) result = 0;
+    func_80055EF0(&record, mode);
+    if ((record.unk_06 & 1) != 1) result = 0;
+    if ((record.unk_07 & 0xF) != 0xF) result = 0;
+    if ((record.unk_08 & 0xF) != 0xF) result = 0;
+    if ((record.unk_09 & 1) != 1) result = 0;
+    if ((record.unk_02 & 0x100) == 0) result = 0;
     return result;
 }
 
@@ -2206,7 +2208,7 @@ s32 func_800561E4(void) {
     s32 index;
     s32 slot;
     s32 score;
-    u8 record[0x14];
+    u8 record[0x18]; // PORT: the whole round record (was 0x14: func_80055EF0 copies 0x18 bytes past it on the host)
     slot = func_80050D20(0x14, -1);
     index = 0;
     if ((*(s32 *)((u8 *)&sSaveBanks[slot]) & 1) != 0) {
