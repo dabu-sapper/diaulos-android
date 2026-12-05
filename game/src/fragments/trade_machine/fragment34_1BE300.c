@@ -398,8 +398,9 @@ extern void func_880009A8(s32, s16, s16, s16, s16, s16, s16);
 
 /* Accessors for the state block at D_8850D6D0. */
 #define ST D_8850D6D0
-/* Row selected on the current side (byte 0x30 picks sel[0] or sel[1]). */
-#define CUR_SEL (((Fragment34SelView *)ST)->sel[((Fragment34SelView *)ST)->cur])
+/* Row selected on the current side: list[listSelected] (N64 bytes 0x31 + byte 0x30). PORT: typed; the N64-offset
+ * view read pointer bytes of the host struct, a random row (crashed now and then in the trade's box grid). */
+#define CUR_SEL (ST->list[ST->listSelected])
 /* Mixes a and b by env / 255 (env = 255 gives a). */
 #define LERP(a, b) ((f32)((a) * env + (b) * (255 - env)) / 255.0f)
 /* Rounds to the nearest integer, halves away from zero. */
@@ -470,7 +471,7 @@ void func_88501AE8(void) {
             x = xoff - D_8850D6D0->listScroll.phase + 59;
             for (i = 0; i < 6; i++, x += 87) {
                 if (found == 0) {
-                    if ((sel[col] == 0 && GbSave_GetRecordCapacity(32) == k) || (sel[col] != 0 && k == ((Fragment34RecordView *)ST)->curRecord)) {
+                    if ((sel[col] == 0 && GbSave_GetRecordCapacity(32) == k) || (sel[col] != 0 && k == ST->capacity /* PORT: typed (N64 byte 0x2C) */)) {
                         gDPPipeSync(D_800D0510++);
                         gDPSetFillColor(D_800D0510++, 0x39CF39CF);
                         found = 1;
