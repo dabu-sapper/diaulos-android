@@ -202,7 +202,7 @@ s16 SceneInput_UpdateCpuSelection(s32 index) {
 }
 
 
-s16 func_86206EF8(void *arg0, void *arg1) {
+s16 func_86206EF8(ControllerState *arg0, void *arg1) {
     unsigned int current;
     s16 selected;
     unsigned int btn;
@@ -213,26 +213,26 @@ s16 func_86206EF8(void *arg0, void *arg1) {
         selected = 0;
         goto out;
     case 1:
-        selected = *(s16 *)((u8 *)arg0 + 8);
+        selected = (s16)arg0->buttonsPressed;
         goto out;
     case 2:
-        if (*(u16 *)((u8 *)arg0 + 6) & 0x200) {
+        if (arg0->buttonsHeld & 0x200) {
             selected = 0x200;
-        } else if (*(u16 *)((u8 *)arg0 + 6) & 0x100) {
+        } else if (arg0->buttonsHeld & 0x100) {
             selected = 0x100;
-        } else if (*(u16 *)((u8 *)arg0 + 6) & 0x800) {
+        } else if (arg0->buttonsHeld & 0x800) {
             selected = 0x800;
-        } else if (*(u16 *)((u8 *)arg0 + 6) & 0x400) {
+        } else if (arg0->buttonsHeld & 0x400) {
             selected = 0x400;
         } else {
             selected = -0x8000;
         }
-        if (*(u16 *)((u8 *)arg0 + 8) & 0x8000) {
+        if (arg0->buttonsPressed & 0x8000) {
             selected |= 0x4000;
         }
         goto out;
     case 0:
-        btn = *(u16 *)((u8 *)arg0 + 6);
+        btn = arg0->buttonsHeld;
         if (btn != 0) {
             current = *(u16 *)((u8 *)arg1 + 0x14);
             if (current == 0) {
@@ -265,7 +265,7 @@ s16 func_86206EF8(void *arg0, void *arg1) {
             goto out;
         }
     case 3:
-        if (*(u16 *)((u8 *)arg0 + 8) & 0x8000) {
+        if (arg0->buttonsPressed & 0x8000) {
             selected = 0x4000;
         }
         goto out;
@@ -286,7 +286,7 @@ void func_862070B0(void)
   s32 var_s4;
   s16 var_s5;
   s32 var_s6;
-  u8 *var_fp;
+  ControllerState *var_fp; // PORT: typed (was stepped by the N64 size 0x28)
   u8 *var_s7;
   var_fp = D_800CE060;
   var_s7 = FURRET_ADDR(0x73BBC);
@@ -354,7 +354,7 @@ void func_862070B0(void)
 
     }
 
-    var_fp += 0x28;
+    var_fp++;
     var_s7 += 0x18;
   }
 

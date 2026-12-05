@@ -477,19 +477,17 @@ extern s32 func_82801718(u8 *, s32, s32);
 // The selected slot is the s32 at +0x10 (-1 when nothing is selected) and the four bytes at
 // +0x18 are per-slot enable flags; func_82801718 walks those flags from a start index in steps
 // of +1/-1 and returns the index it reached.
-// D_800CE060 holds four 0x28-byte controller records; +0x8 is the pressed-button mask.
-//@include/controller.h
 
 
 s32 func_82801774(u8 *arg0) {
     s32 next;
-    u8 *record;
+    ControllerState *record;
     s32 index;
 
-    record = (u8 *)&D_800CE060[arg0[0xD]] /* PORT: typed (0x28 stride on the N64, 0x30 on the host) */;
+    record = &D_800CE060[arg0[0xD]];
     *(f32 *)(arg0 + 4) = 12.0f;
     if (func_82800B94(arg0) != 0 && arg0[0x90] == 0) {
-        if (*(u16 *)(record + 8) & 0x200) {
+        if (record->buttonsPressed & 0x200) {
             next = func_82801718(arg0, *(s32 *)(arg0 + 0x10), -1);
             if (next < *(s32 *)(arg0 + 0x10)) {
                 func_800226C0(1);
@@ -497,7 +495,7 @@ s32 func_82801774(u8 *arg0) {
                 return 1;
             }
         }
-        if (*(u16 *)(record + 8) & 0x100) {
+        if (record->buttonsPressed & 0x100) {
             next = func_82801718(arg0, *(s32 *)(arg0 + 0x10), 1);
             if (*(s32 *)(arg0 + 0x10) < next) {
                 func_800226C0(1);
@@ -509,15 +507,15 @@ s32 func_82801774(u8 *arg0) {
     // The +0x18 flags are read through an array subscript because that is the ROM's
     // addressing form: it puts the base in the first addu operand, where a pointer sum
     // puts the index there.
-    if (*(u16 *)(record + 8) & 0x4000) {
+    if (record->buttonsPressed & 0x4000) {
         func_800226C0(3);
         *(s32 *)(arg0 + 0x10) = -1;
         arg0[0xC] = 3;
-    } else if (*(u16 *)(record + 8) & 0x8000) {
+    } else if (record->buttonsPressed & 0x8000) {
         if (arg0[0x90] != 0) {
             // FAKE: the enclosing `else if` already tested this bit; the ROM repeats the
             // test (diff score 380 without the repetition).
-            if (*(u16 *)(record + 8) & 0x8000) {
+            if (record->buttonsPressed & 0x8000) {
                 func_800226C0(2);
                 arg0[0x90] = 0;
             }
@@ -534,7 +532,7 @@ s32 func_82801774(u8 *arg0) {
         } else {
             func_800226C0(5);
         }
-    } else if (func_82800B94(arg0) != 0 && (*(u16 *)(record + 8) & 1) && (*(s32 *)(arg0) & 0x20000)) {
+    } else if (func_82800B94(arg0) != 0 && (record->buttonsPressed & 1) && (*(s32 *)(arg0) & 0x20000)) {
         *(s32 *)(arg0 + 0x84) = !*(s32 *)(arg0 + 0x84);
         func_800226C0(0x12);
     }
