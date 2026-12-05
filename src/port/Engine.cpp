@@ -344,6 +344,9 @@ bool Init() {
     WindowSetWindowComponent(sWindow);
     GfxSetFast3dWindow(sWindow);
     sWindow->Init();
+    // libultraship hides the mouse cursor over the game window after a few idle seconds; keep it visible so the
+    // window's close button and the crash dialog stay easy to click
+    sWindow->SetForceCursorVisibility(true);
     ApplyAspect(); // again: the renderer's Init read the scale from gInternalResolution (PORT_RESOLUTION=window:n)
     // PORT_WINDOW_ON_TOP=1: the window stays above other windows without taking the keyboard focus (measuring the
     // frame pacing with PORT_TRACE_PACING while working in another app: macOS stops presenting a covered window)
