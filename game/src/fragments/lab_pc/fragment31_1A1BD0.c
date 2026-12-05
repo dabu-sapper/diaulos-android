@@ -42,9 +42,9 @@ s32 GbSave_GetRecordCapacity(M2C_UNK);                         /* extern */
 /* PORT: main_pool_push_state is declared in main_pool.h */              /* extern */
 
 void func_8822E950(void) {
-    s32 sp24;
+    void *sp24; // PORT: the pool state is a pointer (was s32, truncated)
     s32 sp20;
-    s32 temp_v0;
+    void *temp_v0;
 
     main_pool_push_state(0x50495550);
     D_88234970 = Util_Malloc(sizeof(LabPcBoxGrid)); // PORT: was 0x30
@@ -377,10 +377,10 @@ void func_8822FF80(void) {
 
 extern void func_88211168(s32 arg0, s8 *arg1);// PORT: as defined in game/src/fragments/lab_pc/fragment31_183700.c
 void func_8822FFA8(void) {
-    if ((D_88234980->unk_5C) != 0) {
+    if (D_88234980->confirmed != 0) {
         func_88001900();
     } else {
-        func_88211168(1 - (*(s16 *)((u8 *)D_88234980 + 0x48)), 0);
+        func_88211168(1 - D_88234980->body.text.selected, 0);
     }
     D_880068B4 = 1;
     Util_Free((void *) D_88234980);
@@ -388,33 +388,32 @@ void func_8822FFA8(void) {
 
 extern void func_88004990(u8 arg0, s32 arg1);
 void func_88230010(void) {
-    func_88004990(**(u8 **)D_88234980, 0);
+    func_88004990(D_88234980->window->id, 0);
     D_880068B8 = 1;
 }
 
 void func_88230048(void) {
-    u8 *temp_v0;
+    LabPCTextList *menu = &D_88234980->body.text; // PORT: named fields (were N64 offsets)
 
-    temp_v0 = (u8 *)D_88234980 + 0x20;
     if (D_80087200->buttonsPressed & 0x4000) {
         func_800226C0(72);
         func_88230010();
-        D_88234980->unk_5C = 1;
+        D_88234980->confirmed = 1;
         D_88234724 = 0;
         return;
     }
     if (D_80087200->buttonsPressed & 0x8000) {
         func_800226C0(93);
         func_88230010();
-        D_88234980->unk_5C = 0;
+        D_88234980->confirmed = 0;
         return;
     }
-    func_88002720(temp_v0 + 0x28, *(u16 *)(temp_v0 + 0xC), temp_v0 + 0x2C);
+    func_88002720(&menu->selected, menu->count, &menu->mask);
 }
 
 extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
 void func_882300E4(void) {
-    func_8821D930(((u8 *)D_88234980) + 4);
+    func_8821D930((u8 *)&D_88234980->body);
 }
 
 /* mkdraft:func_8823010C begin */
@@ -425,23 +424,21 @@ extern void *func_8004C874(s32, s32);
 // PORT: func_88002AA8 is declared in fragment30_globals.h
 
 
-void func_8823010C(s32 arg0) {
-    s32 var_s0;
-    u32 var_s1;
-    void *temp_v0;
+void func_8823010C(u8 *heading) {
+    s32 i;
 
-    D_88234980 = Util_Malloc(0x60);
-    for (var_s0 = 0; var_s0 != 2; var_s0++) {
-        temp_v0 = func_8004C874(0x22, var_s0 + 0x13);
-        M2C_FIELD(((u8 *)D_88234980) + var_s0 * 4, void **, 0x54) = temp_v0;
+    D_88234980 = Util_Malloc(sizeof(LabPcConfirmDialog)); // PORT: host layout (was 0x60 with N64 offsets)
+    for (i = 0; i != 2; i++) {
+        D_88234980->choices[i] = func_8004C874(0x22, i + 0x13);
     }
-    func_88002AA8(((u8 *)D_88234980) + 0x20, 0, ((u8 *)D_88234980) + 0x54, 2U, 8, 1, 6, 0, 0, 0, 0, 0, 0, D_88006020);
-    M2C_FIELD(D_88234980, s32 *, 0xC) = arg0;
-    M2C_FIELD(D_88234980, s32 *, 8) = 0;
-    M2C_FIELD(D_88234980, s32 *, 0x10) = 4;
-    M2C_FIELD(D_88234980, s16 *, 0x14) = 1;
-    M2C_FIELD(D_88234980, s16 *, 0x16) = 4;
-    M2C_FIELD(D_88234980, void **, 0) = (void *) ((u8 *)&D_8800ED50[func_88004804(((u8 *)D_88234980) + 4, 2, 0x140, 0xF0, 4, 1, 0xDC, 0xDC, 0xB4, (s32 *) func_88230048, (s32 *) func_882300E4, (s32 *) func_8822FF80, (s32 *) func_8822FFA8, 0, 0)]);
+    func_88002AA8(&D_88234980->body.text, 0, D_88234980->choices, 2U, 8, 1, 6, 0, 0, 0, 0, 0, 0, D_88006020);
+    D_88234980->body.heading[0] = heading;
+    D_88234980->body.align = 0;
+    D_88234980->body.font = 4;
+    D_88234980->body.spacingX = 1;
+    D_88234980->body.spacingY = 4;
+    D_88234980->window = &D_8800ED50[func_88004804(&D_88234980->body, 2, 0x140, 0xF0, 4, 1, 0xDC, 0xDC, 0xB4,
+                                                   func_88230048, func_882300E4, func_8822FF80, func_8822FFA8, 0, 0)];
     D_880068B4 = 0;
     D_88234724 = 1;
 }

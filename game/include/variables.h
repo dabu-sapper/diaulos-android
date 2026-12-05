@@ -3785,7 +3785,7 @@ extern u16 D_882346CA; // PORT: C-owned
 extern u8* D_882346D0[];
 extern s32 D_88234714;
 extern s32 D_88234718;
-extern s32 D_88234720;
+extern u8 *D_88234720; // PORT: C-owned (fragment31_port_globals.c), Util_Malloc result
 extern s32 D_88234724;
 extern s16 D_88234748;
 extern s16 D_8823474A;

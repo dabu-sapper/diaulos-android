@@ -729,7 +729,7 @@ extern s16 func_88A00248(void *pool, BoxGroup **groups, Box **boxes, BoxEntry58 
 
 #define ctx ((Unk881024F8 *)D_88104E80)
 s32 func_881024F8(s32 arg0) {
-    u32 pool;
+    void *pool; // PORT: mem_pool_try_init result (was u32, truncated)
     u8 buf[16];
 
     pool = mem_pool_try_init(0x18000, 0);

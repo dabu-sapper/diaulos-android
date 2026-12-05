@@ -1015,7 +1015,7 @@ void func_8820F74C(s16 arg0, s16 arg1, u8 *arg2, u8 arg3);
 void * func_882104DC(s32 mode, u8 slot);
 void func_882105B0(void);
 void func_882125C0(u8 arg0, u8 arg1);
-void func_882129DC(s16 arg0, s16 arg1, s32 arg2);
+void func_882129DC(s16 arg0, s16 arg1, const char *arg2);
 void func_88212A3C(s16 arg0, s16 arg1, u8 arg2);
 void func_88212EA0(void);
 u8 * StorageList_GetEntry(s32 mode, u8 column);
@@ -1065,7 +1065,7 @@ void func_8822C374(s32 arg0);
 void LabPC_CreateSortDialog(s32 collection, void *selection, void *label_override);
 void func_8822E8D8(s32 arg0, s32 arg1);
 void func_8822EA80(void);
-void func_8823010C(s32 arg0);
+void func_8823010C(u8 *heading);
 void func_882310A0(void);
 void func_88231D30(void);
 void func_88231F24(void);
@@ -1520,12 +1520,9 @@ typedef struct unk_D_88234810 {
 } unk_D_88234810;
 extern unk_D_88234810 *D_88234810;
 
-/* Accessed through D_88234980 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
-typedef struct unk_D_88234980 {
-    /* 0x00 */ char unk_00[0x5C];
-    /* 0x5C */ s32 unk_5C;
-} unk_D_88234980;
-extern unk_D_88234980 *D_88234980;
+/* D_88234980: the Boxes-screen yes/no prompt (func_8823010C, fragment31_1A1BD0.c; 0x60 bytes on the N64, result at
+ * 0x5C), the same layout as LabPcConfirmDialog. PORT: host layout (was raw N64 offsets). */
+extern LabPcConfirmDialog *D_88234980;
 
 extern LabWindow *D_88234564; // PORT: the Lab PC's windows (func_88200020), typed
 extern LabPCStorageList D_88234630[];
