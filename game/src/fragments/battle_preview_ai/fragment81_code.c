@@ -133,7 +133,7 @@ u8 ByteList_ChooseRandom_fragment81(u8 *list) {
     u8 index;
     u32 offset;
 
-    fraction = (f32)((f64)Port_IdoU32ToF32(func_8003570C()) / 4294967296.0);
+    fraction = (f32)((f64)func_8003570C() / 4294967296.0);
     //!bug The count is read before the null-pointer guard.
     count = list[0];
     offset = (u32)((f32)count * fraction);
