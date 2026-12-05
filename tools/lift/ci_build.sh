@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds what tools/lift/regen_all.sh reads (the game, port and libultraship libraries) on a GitHub Ubuntu 24.04 runner,
 # for .github/workflows/lift-tables.yml. No ROM is involved. SDL3 is not packaged for 24.04: built from git into
-# $SDL3_PREFIX (cached by the workflow). The final link may fail while the tables are stale; the libraries are enough.
+# $SDL3_PREFIX (cached by the workflow), without X11/Wayland: the regen only needs the libraries, never a window. The final link may fail while the tables are stale; the libraries are enough.
 set -e
 root=$(cd "$(dirname "$0")/../.." && pwd)
 sudo apt-get update -qq
@@ -10,7 +10,7 @@ sudo apt-get install -y -qq ninja-build ccache libglew-dev libzip-dev zipcmp zip
 if [ ! -f "$SDL3_PREFIX/lib/cmake/SDL3/SDL3Config.cmake" ]; then
     git clone -q --depth 1 -b release-3.2.x https://github.com/libsdl-org/SDL "$RUNNER_TEMP/sdl3"
     cmake -S "$RUNNER_TEMP/sdl3" -B "$RUNNER_TEMP/sdl3/build" -G Ninja -DCMAKE_BUILD_TYPE=Release \
-        -DSDL_TESTS=OFF -DSDL_EXAMPLES=OFF -DCMAKE_INSTALL_PREFIX="$SDL3_PREFIX" >/dev/null
+        -DSDL_TESTS=OFF -DSDL_EXAMPLES=OFF -DSDL_UNIX_CONSOLE_BUILD=ON -DCMAKE_INSTALL_PREFIX="$SDL3_PREFIX" >/dev/null
     cmake --build "$RUNNER_TEMP/sdl3/build" >/dev/null
     cmake --install "$RUNNER_TEMP/sdl3/build" >/dev/null
 fi
