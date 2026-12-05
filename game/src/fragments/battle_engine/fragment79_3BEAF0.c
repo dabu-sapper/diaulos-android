@@ -36,7 +36,7 @@ extern u8 *func_8414C960(u8);
 
 // Stores the magnitude at +0x14 of arg0, negated, at +0x18: scaled by (level + 10) / 255
 // when the level is below 0x80, stored unscaled otherwise. The level is the largest of the
-// four bytes at +3 of the u16 selected by the side in the D_8419D7C0 record that
+// four low bytes of the u16 selected by the side (at +2) in the D_8419D7C0 record that
 // func_8414C960 returns; the record is selected by byte 0xA of the side record times 4 plus i.
 // func_8414F268 applies the same scaling to a single level read from a u16 table.
 
@@ -58,7 +58,8 @@ void func_8414F2F4(void *arg0) {
     side_offset = side * 2;
     max = 0;
     for (i = 0; i != 4; i++) {
-        level = ((u8 *)func_8414C960((((*entry)[0xA] * 4) + i)))[side_offset + 3];
+        // PORT: the u16 at +2 + side * 2 (A59CRec u2/u4) is native; retail reads its low byte, +3 on the N64
+        level = *(u16 *)((u8 *)func_8414C960((((*entry)[0xA] * 4) + i)) + side_offset + 2) & 0xFF;
         if (max < level) {
             max = level;
         }
