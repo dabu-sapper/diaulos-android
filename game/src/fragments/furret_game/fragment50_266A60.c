@@ -666,7 +666,7 @@ void func_86201E70(s32 arg0) {
         data = func_87F025B8(&FURRET_HOST->ballPool, func_86201A58);
         if (data != NULL) {
             child = data->data;
-            data->model.unk_000.unk_14 = (long)data; // the model's callback data is its slot
+            data->model.unk_000.unk_14 = (intptr_t)data; // PORT: intptr_t (a long is 32 bits on Windows) // the model's callback data is its slot
             switch (arg0) {
             case 1:
                 value = FURRET_HOST->ballModels[0];
