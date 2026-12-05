@@ -24,6 +24,7 @@ func_8AF02C28 = Fragment44_InitializeScrollList;
 func_8AF0AB84_word_arg = func_8AF0AB84;
 D_86606B84 = D_86606B80 + 4;
 D_86606BC4 = D_86606BC0 + 4;
+func_84125080_u16 = func_84125080;
 D_81509440 = func_81509440;
 D_81509674 = func_81509674;
 D_815097B0 = func_815097B0;
