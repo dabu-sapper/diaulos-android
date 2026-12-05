@@ -3357,9 +3357,9 @@ extern s32 D_86807EF4;
 extern s32 D_86807EF8;
 extern s32 D_86807F04;
 extern u32 D_86807F08;
-extern u8 D_86807F10[];
-extern u8 D_86807F88[];
-extern u8 D_86807FD0[];
+extern s32 D_86807F10[30]; // PORT: Egg Emergency per-level egg patterns (5 rows of 6 words; func_8680537C reads them as u32): as u8 they were lifted as raw big-endian bytes
+extern s32 D_86807F88[18]; // PORT: level thresholds (3 rows of 6 words; read from row -1 = D_86807F10's tail)
+extern s32 D_86807FD0[30]; // PORT: per-level speed-up periods (5 rows of 6 words)
 extern s32 D_8680804C;
 extern f32 D_86808050[4];
 extern f32 D_86808060;
@@ -3367,11 +3367,8 @@ extern f32 D_86808064;
 extern s32 D_8680806C;
 extern s32 D_86808070;
 extern u8* D_868084E8;
-extern u8 D_86808598[];
-extern u8 D_868085C0[];
-extern u8 D_868085E8[];
-extern u8 D_86808610[];
-extern u8 D_86808630[];
+// PORT: D_86808598 .. D_86808630 (Egg Emergency's glow, effect pools, twinkle pool, fade timer) are C-owned in
+// fragments/chansey_game/fragment56_code.c
 extern void *D_8680863C;
 extern void *D_86808640;
 extern void *D_86808644;

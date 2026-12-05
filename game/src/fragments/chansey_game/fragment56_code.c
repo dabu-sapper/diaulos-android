@@ -3,6 +3,15 @@
 #include "global.h"
 #include "geo.h" // PORT: the render globals
 #include "fragment56.h"
+
+// PORT: C-owned shared-library objects. On the N64 they sit back to back at their N64 sizes (0x28 apart, in the space
+// of the fragment's relocation table, reused as bss once it is loaded); lifted as one 0xA4-byte block, each host-sized
+// object overwrote the next (the glow's pool pointers over the egg effect pool, that pool over the next, ...).
+MinigamePlayerGlow D_86808598[1];   // func_87F0D48C
+F34F0Pool D_868085C0[1];            // func_87F03700 / func_87F03884
+F34F0Pool D_868085E8[1];            // func_87F034F0 / func_87F03884 / func_87F03B8C
+MinigameTwinklePool D_86808610[1];  // func_87F02CB0
+u32 D_86808630[3];                  // a FadeTimer (fragment64.h; 12 bytes on both sides): func_87F0C650 / func_87F0C6F4
 #include "27590.h"
 #include "4420.h"
 #include "44E70.h"

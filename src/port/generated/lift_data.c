@@ -3026,6 +3026,8 @@ extern unsigned char D_86807EF8[];
 extern unsigned char D_86807F04[];
 extern unsigned char D_86807F08[];
 extern unsigned char D_86807F10[];
+extern unsigned char D_86807F88[];
+extern unsigned char D_86807FD0[];
 LIFT_STORAGE(D_8680804C, 1156);
 extern unsigned char D_86808050[];
 extern unsigned char D_86808060[];
@@ -3034,7 +3036,6 @@ extern unsigned char D_8680806C[];
 extern unsigned char D_86808070[];
 LIFT_STORAGE(D_868084E8, 16);
 LIFT_STORAGE(D_86808590, 16);
-LIFT_STORAGE(D_86808598, 164);
 LIFT_STORAGE(D_8680863C, 8);
 LIFT_STORAGE(D_86808640, 8);
 LIFT_STORAGE(D_86808644, 8);
@@ -13157,7 +13158,9 @@ const LiftSym gLiftSyms[] = {
     { 0x86807EF8, 0xC, 3, 6, 54, 0, 0x7EF8, D_86807EF8 }, // D_86807EF8
     { 0x86807F04, 0x4, 1, 6, 54, 0, 0x7F04, D_86807F04 }, // D_86807F04
     { 0x86807F08, 0x8, 2, 2, 54, 0, 0x7F08, D_86807F08 }, // D_86807F08
-    { 0x86807F10, 0x138, 312, 0, 54, 0, 0x7F10, D_86807F10 }, // D_86807F10
+    { 0x86807F10, 0x78, 30, 6, 54, 0, 0x7F10, D_86807F10 }, // D_86807F10
+    { 0x86807F88, 0x48, 18, 6, 54, 0, 0x7F88, D_86807F88 }, // D_86807F88
+    { 0x86807FD0, 0x78, 30, 6, 54, 0, 0x7FD0, D_86807FD0 }, // D_86807FD0
     { 0x8680804C, 0x4, 1, 6, 54, 0, 0x804C, D_8680804C }, // D_8680804C
     { 0x86808050, 0x10, 4, 15, 54, 0, 0x8050, D_86808050 }, // D_86808050
     { 0x86808060, 0x4, 1, 15, 54, 0, 0x8060, D_86808060 }, // D_86808060
@@ -13166,7 +13169,6 @@ const LiftSym gLiftSyms[] = {
     { 0x86808070, 0x460, 280, 6, 54, 0, 0x8070, D_86808070 }, // D_86808070
     { 0x868084E8, 0x8, 2, 13, 54, 0, 0x84E8, D_868084E8 }, // D_868084E8
     { 0x86808590, 0x8, 2, 420, 54, 0, 0x8590, D_86808590 }, // D_86808590
-    { 0x86808598, 0xA4, 164, 0, 54, 0, 0x8598, D_86808598 }, // D_86808598
     { 0x8680863C, 0x4, 1, 11, 54, 0, 0x863C, D_8680863C }, // D_8680863C
     { 0x86808640, 0x4, 1, 11, 54, 0, 0x8640, D_86808640 }, // D_86808640
     { 0x86808644, 0x4, 1, 11, 54, 0, 0x8644, D_86808644 }, // D_86808644
@@ -15639,7 +15641,7 @@ const LiftSym gLiftSyms[] = {
     { 0x8FD02198, 0x110, 272, 0, 86, 0, 0x2198, D_8FD02198 }, // D_8FD02198
     { 0x8FD022A8, 0x3B8, 476, 14, 86, 0, 0x22A8, D_8FD022A8 }, // D_8FD022A8
 };
-const uint32_t gLiftSymCount = 5502;
+const uint32_t gLiftSymCount = 5503;
 
 const LiftImage gLiftImages[] = {
     { "resident", 0x80000400, 0x0 },
@@ -41835,6 +41837,11 @@ extern unsigned char D_8670C104[];
 extern unsigned char D_868084D0[];
 extern unsigned char D_868084F0[];
 extern unsigned char D_86808558[];
+extern unsigned char D_86808598[];
+extern unsigned char D_868085C0[];
+extern unsigned char D_868085E8[];
+extern unsigned char D_86808610[];
+extern unsigned char D_86808630[];
 extern unsigned char D_8690E0B0[];
 extern unsigned char D_8690E0EC[];
 extern unsigned char D_8690E11C[];
@@ -42660,6 +42667,11 @@ const LiftFunc gLiftHostData[] = {
     { 0x868084D0, (void*)D_868084D0 },
     { 0x868084F0, (void*)D_868084F0 },
     { 0x86808558, (void*)D_86808558 },
+    { 0x86808598, (void*)D_86808598 },
+    { 0x868085C0, (void*)D_868085C0 },
+    { 0x868085E8, (void*)D_868085E8 },
+    { 0x86808610, (void*)D_86808610 },
+    { 0x86808630, (void*)D_86808630 },
     { 0x8690E0B0, (void*)D_8690E0B0 },
     { 0x8690E0EC, (void*)D_8690E0EC },
     { 0x8690E11C, (void*)D_8690E11C },
@@ -42972,7 +42984,7 @@ const LiftFunc gLiftHostData[] = {
     { 0x8FC0C768, (void*)D_8FC0C768 },
     { 0x8FE00118, (void*)D_8FE00118 },
 };
-const uint32_t gLiftHostDataCount = 823;
+const uint32_t gLiftHostDataCount = 828;
 
 const LiftPart gLiftParts[] = {
     { 0x80000400, 0xA7A80, 0x1000, 0 },
