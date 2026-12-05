@@ -191,9 +191,8 @@ s32 func_8200070C(void) {
 // mode-2 blink; mode 3 pulses until the overlay is opaque past the limit, then
 // mode 4 ramps it back to clear and finishes in mode 5.
 void func_82000794(void) {
-    // Phase lengths in frames (retail D_82001CD8..D_82001CEC; datamig_bss.ld
-    // pins this object's .rodata there). IDO reloads them after calls only
-    // as statics of this function.
+    // Phase lengths in frames (D_82001CD8..D_82001CEC). IDO reloads them
+    // after calls only as statics of this function.
     static s32 sBlinkFadeIn = 16;
     static s32 sBlinkHold = 20;
     static s32 sBlinkFadeOut = 16;

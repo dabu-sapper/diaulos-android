@@ -1,0 +1,34 @@
+#!/usr/bin/env python3 -I
+"""Keeps the lifter's data splits when a newer decomp's map drops or moves labels.
+
+    tools/lift/keep_labels.py <syms.json> <older syms.json>
+
+The decomp's data migration turns labelled .data into function-scope statics (their names leave the link map) and
+names new labels inside old objects. The lifter splits and types storage at map symbols, so either change re-cuts
+storage the port's declarations were written against: a vanished label merges its data into the previous symbol's
+storage, typed as that symbol (a word table can end up lifted as bytes), and a new label cuts off the tail of a typed
+object. Deslop PRs keep the ROM byte-identical, so every address is the same in both maps: this keeps the older map's
+symbols as the defining set; a name only the newer map has is kept when it sits at an address the older map already
+cuts at, and left out otherwise (a D_<address> name the port's code uses still splits there). Rewrites <syms.json>."""
+import json, sys
+
+new, old = json.load(open(sys.argv[1])), json.load(open(sys.argv[2]))
+kept = dropped = 0
+for img, v in new.items():
+    if img not in old:
+        continue
+    od, op = old[img]["defined"], old[img]["provided"]
+    bounds = set(od.values()) | set(op.values())
+    prov = dict(op)
+    for name, addr in list(v["provided"].items()) + list(v["defined"].items()):
+        if name in prov or name in od:
+            continue
+        if addr in bounds:
+            prov[name] = addr  # a new name for an address the older map already cut at
+        else:
+            dropped += 1       # a new cut: left out (port code naming a D_<address> still splits there)
+    kept += sum(1 for n in od if n not in v["defined"])
+    v["defined"] = dict(od)
+    v["provided"] = prov
+json.dump(new, open(sys.argv[1], "w"))
+print(f"older map's cuts kept ({kept} labels the newer map lacks); {dropped} new cuts left out")

@@ -141,4 +141,5 @@ void Pokemon_ValidateMovesForGbPort(void *record, u8 port);
 void func_80062978(void *record, s32 mode);
 s32 func_80062C24(void *arg0);
 
+
 #endif // _615D0_H_

@@ -219,7 +219,6 @@ void func_86600678(void) {
     s32 pad[4]; // FAKE
     s32 flagB;
     s32 flagA;
-    s32 pad2; // FAKE
     s32 r;
     s32 a0;
     s32 base;

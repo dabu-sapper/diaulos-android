@@ -3,11 +3,16 @@
 # Needs: a built pokestadiumgs checkout (`make init && make rom`: build/pokestadiumgs-us.map), a configured build/ here
 # whose libraries are built (`ninja -C build diaulos` may fail to link; the libraries are enough), and libclang
 # (`pip install libclang`).
-# Usage: tools/lift/regen_lift.sh <pokestadiumgs checkout>
+# Usage: [LIFT_KEEP_LABELS_FROM=<older built pokestadiumgs>] tools/lift/regen_lift.sh <pokestadiumgs checkout>
 set -e
 root=$(cd "$(dirname "$0")/../.." && pwd)
 tmp=$(mktemp -d)
 python3 "$root/tools/lift/read_map.py" "$1" "$tmp/syms.json"
+# LIFT_KEEP_LABELS_FROM=<older built decomp>: keep the data labels a newer decomp dropped (tools/lift/keep_labels.py)
+if [ -n "$LIFT_KEEP_LABELS_FROM" ]; then
+    python3 "$root/tools/lift/read_map.py" "$LIFT_KEEP_LABELS_FROM" "$tmp/syms_old.json"
+    python3 "$root/tools/lift/keep_labels.py" "$tmp/syms.json" "$tmp/syms_old.json"
+fi
 nm "$root/build/libdiaulos_game.a" > "$tmp/nm.txt"
 awk 'NF==2 && $1=="U"{print $2}' "$tmp/nm.txt" | sort -u > "$tmp/u.txt"
 awk 'NF==3 && $2 ~ /[TDBRCSVW]/{print $3}' "$tmp/nm.txt" | sort -u > "$tmp/d.txt"

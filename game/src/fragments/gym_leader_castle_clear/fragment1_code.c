@@ -474,7 +474,6 @@ void func_83501DC0(void) {
             {
                 done = 0;
                 if (BA8(0x18, s32) < D_83503E88.unk_00[30 + idx]) {
-                    if (idx == 0) {} // FAKE
                     continue;
                 }
                 D_83503E88.unk_00[36 + idx]++;
@@ -900,10 +899,10 @@ void func_83503324(void) {
     // Arena timer read: D_83503AD4+0x14 holds the countdown (580 = 10 s of frames).
     temp_fa0 = ((f32) (*((s32 *) (((u8 *) (&D_83503AD4)) + 0x14)))) - ((*D_83503DA8_ptr) * (*D_83503DA8_ptr));
     if (temp_fa0 <= ((f32) ((s32) (var_fv1 + var_fa0)))) {
-        if (D_83503AC8 == 0) {
+        if (D_83503AC0[2] == 0) {
             func_800226C0(0x66);
             var_fa1 = D_83503E44;
-            D_83503AC8 = 1;
+            D_83503AC0[2] = 1;
             var_fv0 = 32.0f * D_83503BE8;
             var_fa0 = var_fa1 - var_fv0;
         }

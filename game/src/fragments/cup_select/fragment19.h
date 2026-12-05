@@ -201,4 +201,5 @@ extern s16 D_82305E68[];
 extern void *D_82305EA8; // PORT: the chosen cup's rules record (a pointer; was s32)
 extern Vec2s D_82306AF4;
 
+
 #endif // _FRAGMENT19_H_

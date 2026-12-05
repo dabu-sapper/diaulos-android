@@ -2022,4 +2022,24 @@ typedef struct unk_func_8003C38C {
     /* 0x18 */ s16 unk_18;
 } unk_func_8003C38C;
 
+
+/* Decomp additions (sync): types and declarations the port header did not have yet. */
+typedef struct {
+    S1_GraphNode node;
+    S1_Color_RGBA8_u32 color;
+} SceneAmbientLightNode;
+typedef struct {
+    s16 kind;
+    s16 id;
+    s16 buffer;
+    s8 variant;
+    u8 unknown07;
+    OSMesgQueue *reply;
+    void *data;
+    s32 source;
+    u8 *destination;
+    s32 size;
+    S1_arg1_func_80010CA8 adjustment;
+} SceneWorkerMessage;
+
 #endif // CORE_229E0_H

@@ -1933,9 +1933,6 @@ s32 func_8AC0672C(void *arg0, s16 arg1)
   if (1 == 0)
   {
     s1++;
-    if (1)
-    {
-    }
   }
   return res;
 }
