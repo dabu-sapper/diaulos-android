@@ -3,6 +3,7 @@
 
 #include "global.h"
 #include "geo.h"
+#include "fragment64_shared.h"
 
 typedef struct {
     u8 unk_00[0x14];
@@ -111,29 +112,72 @@ void func_86B0CB1C(s32 arg0);
 
 
 extern s32 D_86B0D160;
-extern s32 D_86B0E188;
-extern s32 D_86B0E194;
-extern s32 D_86B0E198;
-extern u8 D_86B0E1A8;
-extern u8 D_86B0E7F8;
-extern u8 D_86B0E9A0;
-extern u8 D_86B0EE60;
-extern u8 D_86B12AD0;
-extern u8 D_86B13A68;
-extern u8 D_86B16DA0[]; // PORT: N64-sized lifted storage, read as bytes by the port's fragment61_code.c (decomp: S1_unk_D_86002F58_004_000[])
-extern u8 D_86B17340[]; // PORT: as D_86B16DA0
-extern u8 D_86B17F30;
+extern S1_unk_D_86002F58_004_000 D_86B16DA0[4]; // PORT: host-typed (the lifted storage is host-sized)
+extern S1_unk_D_86002F58_004_000 D_86B17340[4]; // PORT: as D_86B16DA0; D_86B17364 is D_86B17340[0].unk_024
+extern S1_unk_D_86002F58_004_000 D_86B17910;
 
-/* Accessed through D_86B181C0 in fragment eevee_game; fields are the offsets those accesses use. */
-typedef struct unk_D_86B181C0 {
-    /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ void *unk_08;
-    /* 0x0C */ void *unk_0C;
-    /* 0x10 */ char unk_10[0x8];
-    /* 0x18 */ s32 unk_18;
-} unk_D_86B181C0;
-extern u8 *D_86B181C0; // PORT: untyped (was unk_D_86B181C0 *): the block is allocated and read at N64 offsets
+/* PORT: the game's main state block (D_86B181C8, 0x28 bytes on the N64), as a host struct: the session and scene
+ * pointers are host pointers. */
+typedef struct EeveeMainState {
+    /* 0x00 */ s32 state;
+    /* 0x04 */ s32 nextState;
+    /* 0x08 */ void *scene;    // process_geo_layout(D_86B0D9A8)
+    /* 0x0C */ u8 *session;    // the Mini-Game Park session (players at 0x2180..)
+    /* 0x10 */ u8 unk_10[8];
+    /* 0x18 */ s32 result;     // func_86B021E8's return value
+    /* 0x1C */ u8 fade[0xC]; // a FadeTimer (fragment64.h: func_87F0C650 / func_87F0C88C)
+} EeveeMainState;
+extern EeveeMainState D_86B181C8;
+// PORT: the instructions/results panel and the players' highlight, typed so the lifter sizes them for the host
+// (were u8[0x20] / u8[0x40]; both sit past the image's data, so they start zeroed).
+extern Fragment64PanelState D_86B0E0E0;
+extern MinigamePlayerGlow D_86B0E148;
+// PORT: the instructions screen (func_87F06EAC), typed (was void *); D_86B0E0B0 was its status word.
+extern MinigameInstructions D_86B0E0A8;
+extern EeveeMainState *D_86B181C0;
+
+/* PORT: pointers the game keeps in bss (were s32 or N64-sized), with their real extents */
+extern void *D_86B0E7F0;
+extern void *D_86B0E99C;
+extern void *D_86B180D4;
+extern void *D_86B0E188;
+extern void *D_86B0E18C;
+extern void *D_86B0E190;
+extern void *D_86B0E194;
+extern void *D_86B0E198;
+extern void *D_86B0E19C;
+extern void *D_86B0E1A0;
+extern void *D_86B0E1A4;
+extern void *D_86B17908;
+extern void *D_86B18178;
+extern Gfx *D_86B0E7F4;
+extern void *D_86B0E0A4; // func_8004D690(44)
+extern void *D_86B180F8[4];
+extern void *D_86B18108[4];
+extern void *D_86B18118[4];
+extern void *D_86B18128[10];
+extern void *D_86B18150[10];
+extern s32 D_86B181A8[6];
+extern u8 *D_86B18180[10];
+extern u8 *D_86B180E0[6];
+extern void *D_86B16D90[4];
+
+/* PORT: the model pools (func_87F024F4 / func_87F0252C) and their slots, host-typed so the lifted storage is
+ * host-sized (N64 slot count = bss extent / 0x18C) */
+extern F2684State D_86B0E9A0;
+extern MinigameModelSlot D_86B0E9B8[3];
+extern F2684State D_86B0EE60;
+extern MinigameModelSlot D_86B0EE78[39];
+extern F2684State D_86B12AD0;
+extern MinigameModelSlot D_86B12AF0[10];
+extern F2684State D_86B13A68;
+extern MinigameModelSlot D_86B13A80[33];
+extern F2684State D_86B0E1A8;
+extern MinigameModelSlot D_86B0E1C0[4];
+extern F2684State D_86B0E7F8;
+extern MinigameModelSlot D_86B0E810[1];
+extern F2684State D_86B17F30;
+extern MinigameModelSlot D_86B17F48[1];
 
 /* Accessed through D_86B1817C in fragment eevee_game; fields are the offsets those accesses use. */
 typedef struct unk_D_86B1817C {
