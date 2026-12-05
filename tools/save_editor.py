@@ -3,7 +3,7 @@
 
 Writes a 128 KiB flash image (the game's save) with the progress record (save record type 20, func_80051138: flash
 bank 3 + 0x1A0, 0x60 bytes, a copy at +0x10000) changed, for the port (PORT_FLASH_FILE, host byte order) or for ares
-(ARES_REF_FLASH, N64 byte order). screen_diff routes take it with `@flash <file>`: run.py writes both orders.
+(ARES_REF_FLASH, N64 byte order). screen_diff routes take it with `@save <edit>...`: run.py writes both orders.
 
     python3 tools/save_editor.py out.flash --order n64 --set round1.rival_arrives=1 --preset round1_clear
     python3 tools/save_editor.py out.flash --base port.flash --order port --show
