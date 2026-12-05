@@ -3163,10 +3163,10 @@ extern f32 D_8670B3C4;
 extern f32 D_8670B3C8;
 extern f32 D_8670B3CC;
 extern s32 D_8670B3D0;
-extern s32 D_8670B3D4[][4];
+extern s32 D_8670B3D4[4][4]; // PORT: real extent (to D_8670B414): func_86702E50 reads row D_8670B374[idx] (3 for COMs), which the lifted blob cut at D_8670B3E4
 extern s32 D_8670B3DC;
 extern s16 D_8670B3E0;
-extern s32 D_8670B414[][4];
+extern s32 D_8670B414[5][4]; // PORT: real extent (to D_8670B464)
 extern u8* D_8670B464[];
 extern u8* D_8670B4D4[];
 extern u8* D_8670B4E4[];
