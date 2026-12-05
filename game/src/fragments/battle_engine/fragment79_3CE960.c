@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "DiaulosPort.h"
 #include "6E850.h"
 extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *); // PORT: declaration kept from the port branch (merge)
 
@@ -23,7 +24,7 @@ void RippleGrid16_Initialize(s16 duration) {
         for (column = 0; column < 16; column++) {
             row_uv = row * 32;
 
-            node->x = (row * 6.75f) - 54.0f;
+            node->x = Port_WidenEffectGridX((row * 6.75f) - 54.0f); // PORT: covers a widescreen picture
             node->y = 1.0f;
             node->z = (column * 5.25f) - 42.0f;
 

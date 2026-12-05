@@ -934,9 +934,9 @@ extern "C" float Port_WidenViewSpan(float span) {
     return Port::AspectSetting() == 1 ? span * (4.0f / 3.0f) : span;
 }
 
-// Port_WidenEffectGridX (port_compat.h): the effect grids span x -72..63 at 4:3, which puts their right edge at 0.94 of
-// the screen's half-width (their left edge at 1.08); in 16:9 the right edge has to reach 4/3 of it, so the grid is
-// widened by 1.45 about its centre (x 0: the screen's centre)
+// Port_WidenEffectGridX (DiaulosPort.h): the effect grids (RippleGrid16, PhaseGrid16, FlatGrid16) span x -54..47.25 at
+// 4:3, which ends them short of the right edge of a 16:9 picture (Hypnosis' swirl stopped at about 0.95 of its width);
+// they are widened by 1.45 about their centre (x 0: the screen's centre), as Stadion widens Stadium 1's grids
 extern "C" float Port_WidenEffectGridX(float x) {
     return Port::AspectSetting() == 1 ? x * 1.45f : x;
 }
